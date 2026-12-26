@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Topology.Algebra.PointTopology.Functoriality
 public import TauCeti.RingTheory.TensorProduct.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of affine fibre products
 
-The evaluation topology identifies the points of `Spec (A ⊗[C] B)` over `k` with the
-subspace of pairs of points of `Spec A` and `Spec B` having the same image in `Spec C`.
-The comparison `relativeTensorProductHomeomorph` requires no finiteness or separation
-hypotheses. When the coefficient semiring is Hausdorff (for example, any T1 topological ring),
-this subspace is closed.
+The evaluation topology identifies the points of $`\operatorname{Spec} (A \otimes_{C} B)` over $`k`
+with the subspace of pairs of points of $`\operatorname{Spec} A` and $`\operatorname{Spec} B` having
+the same image in $`\operatorname{Spec} C`. The comparison
+{forward (full := TauCeti.PointTopology.relativeTensorProductHomeomorph)}`relativeTensorProductHomeomorph`
+requires no finiteness or separation hypotheses. When the coefficient semiring is Hausdorff (for
+example, any T1 topological ring), this subspace is closed.
 
-The forward map is restriction to each tensor factor, and its inverse multiplies the two
-coordinate values on pure tensors. In particular the common point of `Spec C` is allowed
-to vary; the coefficient ring is not given a fixed `C`-algebra structure.
+The forward map is restriction to each tensor factor, and its inverse multiplies the two coordinate
+values on pure tensors. In particular the common point of $`\operatorname{Spec} C` is allowed to
+vary; the coefficient ring is not given a fixed $`C`-algebra structure.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 2.1 and its proof,
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 2.1 and its proof,
   pp. 2–3 (affine presentations and compatibility with fibre products).
 -/
 

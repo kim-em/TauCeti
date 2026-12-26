@@ -7,21 +7,29 @@ module
 
 public import TauCeti.Topology.Constructions.DoubleAlong.Basic
 public import TauCeti.Analysis.Normed.Operator.IntrinsicStar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an operator-valued function to the double by conjugation
 
-For a subset `A ⊆ X` and an operator-valued function `g : X → E →L[ℂ] F` between complex spaces
-with a conjugation, `TauCeti.DoubleAlong.conjExtend A g` is the function on the double
-`TauCeti.DoubleAlong A` which is `g` at the folded point on the first sheet and its intrinsic
-conjugate `star ∘ g ∘ star` on the second sheet. Where `g` is real, at the points of `A`, the two
-prescriptions agree (`conjExtend_inr`). The extension commutes with composition
-(`conjExtend_comp`), turns the sheet swap into conjugation when `g` is real along `A`
-(`conjExtend_swap`), and is continuous over an open set on which `g` is continuous and real along
-`A` (`continuousOn_conjExtend`).
+For a subset $`A \subseteq X` and an operator-valued function
+$`g : X \to \mathcal{L}_{\mathbb{C}}(E, F)` (continuous $`\mathbb{C}`-linear maps) between complex
+spaces with a conjugation, {forward}`TauCeti.DoubleAlong.conjExtend` applied to $`A` and $`g` is the
+function on the double {name}`TauCeti.DoubleAlong` along $`A` which is $`g` at the folded point on
+the first sheet and its intrinsic conjugate $`\operatorname{star} \circ g \circ \operatorname{star}`
+on the second sheet. Where $`g` is real, at the points of $`A`, the two prescriptions agree
+({forward (full := TauCeti.DoubleAlong.conjExtend_inr)}`conjExtend_inr`). The extension commutes
+with composition ({forward (full := TauCeti.DoubleAlong.conjExtend_comp)}`conjExtend_comp`), turns
+the sheet swap into conjugation when $`g` is real along $`A`
+({forward (full := TauCeti.DoubleAlong.conjExtend_swap)}`conjExtend_swap`), and is continuous over
+an open set on which $`g` is continuous and real along $`A`
+({forward (full := TauCeti.DoubleAlong.continuousOn_conjExtend)}`continuousOn_conjExtend`).
 
 The transitions and bundle maps of the doubled bundle
-(`TauCeti.FiniteRankBundleCore.doubleAlong`) are extensions of this form.
+({name (scope := "TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong")}`TauCeti.FiniteRankBundleCore.doubleAlong`)
+are extensions of this form.
 -/
 
 public section
@@ -39,21 +47,22 @@ variable {X : Type u} [TopologicalSpace X] (A : Set X)
   [ContinuousStar G]
 
 open Classical in
-/-- The extension of an operator-valued function `g` on `X` to the double along `A` by
-conjugation: `g` at the folded point on the first sheet, and its intrinsic conjugate
-`star ∘ g ∘ star` on the second sheet. Where `g` is real, at the points of `A`, the two
-prescriptions agree (`conjExtend_inr`). -/
+/-- The extension of an operator-valued function {lean}`g` on {lean}`X` to the double along
+{lean}`A` by conjugation: {lean}`g` at the folded point on the first sheet, and its intrinsic
+conjugate $`\operatorname{star} \circ g \circ \operatorname{star}` on the second sheet. Where
+{lean}`g` is real, at the points of {lean}`A`, the two prescriptions agree
+({forward}`conjExtend_inr`). -/
 noncomputable def conjExtend (g : X → E →L[ℂ] F) : DoubleAlong A → E →L[ℂ] F :=
   (range (inl A)).piecewise (fun y => g (fold A y))
     fun y => (star (toConv (g (fold A y)))).ofConv
 
-/-- On the first sheet the extension is `g` at the folded point. -/
+/-- On the first sheet the extension is {lean}`g` at the folded point. -/
 theorem conjExtend_of_mem (g : X → E →L[ℂ] F) {y : DoubleAlong A} (hy : y ∈ range (inl A)) :
     conjExtend A g y = g (fold A y) := by
   classical
   exact piecewise_eq_of_mem _ _ _ hy
 
-/-- Off the first sheet the extension is the conjugate of `g` at the folded point. -/
+/-- Off the first sheet the extension is the conjugate of {lean}`g` at the folded point. -/
 theorem conjExtend_of_notMem (g : X → E →L[ℂ] F) {y : DoubleAlong A} (hy : y ∉ range (inl A)) :
     conjExtend A g y = (star (toConv (g (fold A y)))).ofConv := by
   classical
@@ -62,7 +71,7 @@ theorem conjExtend_of_notMem (g : X → E →L[ℂ] F) {y : DoubleAlong A} (hy :
 @[simp] theorem conjExtend_inl (g : X → E →L[ℂ] F) (x : X) : conjExtend A g (inl A x) = g x := by
   rw [conjExtend_of_mem A g (mem_range_self x), fold_inl]
 
-/-- On the second sheet, away from `A`, the extension is the conjugate of `g`. -/
+/-- On the second sheet, away from {lean}`A`, the extension is the conjugate of {lean}`g`. -/
 theorem conjExtend_inr_of_notMem (g : X → E →L[ℂ] F) {x : X} (hx : x ∉ A) :
     conjExtend A g (inr A x) = (star (toConv (g x))).ofConv := by
   have : inr A x ∉ range (inl A) := by
@@ -71,8 +80,8 @@ theorem conjExtend_inr_of_notMem (g : X → E →L[ℂ] F) {x : X} (hx : x ∉ A
     exact hx hyA
   rw [conjExtend_of_notMem A g this, fold_inr]
 
-/-- On the second sheet the extension is the conjugate of `g`, at points where `g` is real if they
-lie in `A`. -/
+/-- On the second sheet the extension is the conjugate of {lean}`g`, at points where {lean}`g` is
+real if they lie in {lean}`A`. -/
 theorem conjExtend_inr (g : X → E →L[ℂ] F) {x : X} (hx : x ∈ A → IsSelfAdjoint (toConv (g x))) :
     conjExtend A g (inr A x) = (star (toConv (g x))).ofConv := by
   by_cases hxA : x ∈ A
@@ -80,7 +89,8 @@ theorem conjExtend_inr (g : X → E →L[ℂ] F) {x : X} (hx : x ∈ A → IsSel
     exact congrArg ofConv (hx hxA).star_eq.symm
   · exact conjExtend_inr_of_notMem A g hxA
 
-/-- If `g` is real everywhere, its extension is `g` at the folded point on both sheets. -/
+/-- If {lean}`g` is real everywhere, its extension is {lean}`g` at the folded point on both sheets.
+-/
 theorem conjExtend_of_forall_isSelfAdjoint {g : X → E →L[ℂ] F}
     (hg : ∀ x, IsSelfAdjoint (toConv (g x))) (y : DoubleAlong A) :
     conjExtend A g y = g (fold A y) := by
@@ -88,7 +98,7 @@ theorem conjExtend_of_forall_isSelfAdjoint {g : X → E →L[ℂ] F}
   | hl x => rw [conjExtend_inl, fold_inl]
   | hr x => rw [conjExtend_inr A g fun _ ↦ hg x, (hg x).star_eq, ofConv_toConv, fold_inr]
 
-/-- The extension at a point depends only on the value of `g` at the folded point. -/
+/-- The extension at a point depends only on the value of {lean}`g` at the folded point. -/
 theorem conjExtend_congr {g g' : X → E →L[ℂ] F} {y : DoubleAlong A}
     (h : g (fold A y) = g' (fold A y)) : conjExtend A g y = conjExtend A g' y := by
   by_cases hy : y ∈ range (inl A)
@@ -110,8 +120,8 @@ theorem conjExtend_comp (g : X → F →L[ℂ] G) (f : X → E →L[ℂ] F) (y :
   · simp only [conjExtend_of_mem A _ hy]
   · simp only [conjExtend_of_notMem A _ hy, ContinuousLinearMap.intrinsicStar_id, ofConv_toConv]
 
-/-- If `g` is real at the points of `A`, its extension at the swapped point is the conjugate of its
-extension. -/
+/-- If {lean}`g` is real at the points of {lean}`A`, its extension at the swapped point is the
+conjugate of its extension. -/
 theorem conjExtend_swap {g : X → E →L[ℂ] F} (hg : ∀ x ∈ A, IsSelfAdjoint (toConv (g x)))
     (y : DoubleAlong A) :
     conjExtend A g (swap A y) = (star (toConv (conjExtend A g y))).ofConv := by
@@ -120,8 +130,8 @@ theorem conjExtend_swap {g : X → E →L[ℂ] F} (hg : ∀ x ∈ A, IsSelfAdjoi
   | hr x => rw [swap_inr, conjExtend_inl, conjExtend_inr A g (hg x), toConv_ofConv, star_star,
       ofConv_toConv]
 
-/-- If `g` is continuous on an open set `U` and real at the points of `A` in `U`, its extension is
-continuous on the preimage of `U` under the fold. -/
+/-- If {lean}`g` is continuous on an open set {lean}`U` and real at the points of {lean}`A` in
+{lean}`U`, its extension is continuous on the preimage of {lean}`U` under the fold. -/
 theorem continuousOn_conjExtend [FiniteDimensional ℂ E] {g : X → E →L[ℂ] F} {U : Set X}
     (hU : IsOpen U) (hg : ContinuousOn g U)
     (hgA : ∀ x ∈ A ∩ U, IsSelfAdjoint (toConv (g x))) :

@@ -14,46 +14,50 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of polynomial families
 
-For a family of polynomials `f x` over a topological semiring, indexed by a parameter `x`, the
+For a family of polynomials $`f(x)` over a topological semiring, indexed by a parameter $`x`, the
 coefficients of a product are finite sums of products of coefficients of the factors. Hence if
 every coefficient of each factor is continuous at a point, so is every coefficient of the product.
 This is used to treat the product of a finite family of polynomials with continuous coefficients
 as a single polynomial family.
 
 If the degrees of the family are bounded and its coefficients are continuous, then the evaluation
-`(x, t) ↦ (f x).eval t` is jointly continuous, since it is a finite sum of products of
-coefficients with powers of `t`. The basic example of a family with continuous coefficients is
-the monic polynomial `TauCeti.Polynomial.monicOfCoeff a` as a function of its coefficient tuple
-`a`.
+$`(x, t) \mapsto \operatorname{eval}(t, f(x))` is jointly continuous, since it is a finite sum of
+products of coefficients with powers of $`t`. The basic example of a family with continuous
+coefficients is the monic polynomial {name}`TauCeti.Polynomial.monicOfCoeff` $`a` as a function of
+its coefficient tuple $`a`.
 
 ## Main results
 
-* `Polynomial.tendsto_eval`: evaluation along a filter under a common degree bound.
-* `Polynomial.continuousAt_eval`: evaluation along a continuous point for a family of locally
-  bounded degree.
-* `Polynomial.tendsto_coeff_mul`: coefficients of a product of two families along a filter.
-* `Polynomial.continuousAt_coeff_mul`: coefficients of a product of two families.
-* `Polynomial.continuousAt_coeff_prod`: coefficients of a finite product of families.
-* `Polynomial.continuousOn_coeff_of_monic`: for a monic family of fixed degree, continuity of
-  the lower coefficients gives continuity of the leading one.
-* `Polynomial.continuous_eval_of_continuous_coeff`: joint continuity of the evaluation of a family
-  of bounded degree.
-* `Polynomial.continuous_evalEval`: joint continuity of bivariate polynomial evaluation.
-* `Polynomial.tendsto_resultant`: continuity of the resultant at fixed formal degrees in the
-  coefficients of its arguments.
-* `TauCeti.Polynomial.continuous_coeff_monicOfCoeff`: the coefficients of `monicOfCoeff a` are
-  continuous in `a`.
-* `TauCeti.Polynomial.continuous_coeff_prod_X_sub_C`: the coefficients of `∏ i ∈ s, (X - C (f i))`
-  are continuous in the tuple of roots `f`.
-* `TauCeti.Polynomial.eq_prod_X_sub_C_of_continuousAt`: over a Hausdorff topological commutative
-  ring, a splitting into linear factors with roots continuous at a point passes to the limit;
-  `TauCeti.Polynomial.eq_prod_X_sub_C_pow_of_continuousAt` is its version with multiplicities.
-* `TauCeti.isProperMap_pow`: on a proper normed ring with multiplicative norm, `x ↦ xᵏ` is proper
-  for `k ≠ 0`.
+* {forward}`Polynomial.tendsto_eval`: evaluation along a filter under a common degree bound.
+* {forward}`Polynomial.continuousAt_eval`: evaluation along a continuous point for a family of
+  locally bounded degree.
+* {forward}`Polynomial.tendsto_coeff_mul`: coefficients of a product of two families along a filter.
+* {forward}`Polynomial.continuousAt_coeff_mul`: coefficients of a product of two families.
+* {forward}`Polynomial.continuousAt_coeff_prod`: coefficients of a finite product of families.
+* {forward}`Polynomial.continuousOn_coeff_of_monic`: for a monic family of fixed degree, continuity
+  of the lower coefficients gives continuity of the leading one.
+* {forward}`Polynomial.continuous_eval_of_continuous_coeff`: joint continuity of the evaluation of a
+  family of bounded degree.
+* {forward}`Polynomial.continuous_evalEval`: joint continuity of bivariate polynomial evaluation.
+* {forward}`Polynomial.tendsto_resultant`: continuity of the resultant at fixed formal degrees in
+  the coefficients of its arguments.
+* {forward}`TauCeti.Polynomial.continuous_coeff_monicOfCoeff`: the coefficients of
+  $`\operatorname{monicOfCoeff}(a)` are continuous in $`a`.
+* {forward}`TauCeti.Polynomial.continuous_coeff_prod_X_sub_C`: the coefficients of
+  $`\prod_{i \in s} (X - C(f(i)))` are continuous in the tuple of roots $`f`.
+* {forward}`TauCeti.Polynomial.eq_prod_X_sub_C_of_continuousAt`: over a Hausdorff topological
+  commutative ring, a splitting into linear factors with roots continuous at a point passes to the
+  limit; {forward}`TauCeti.Polynomial.eq_prod_X_sub_C_pow_of_continuousAt` is its version with
+  multiplicities.
+* {forward}`TauCeti.isProperMap_pow`: on a proper normed ring with multiplicative norm,
+  $`x \mapsto x^k` is proper for $`k \ne 0`.
 -/
 
 public section
@@ -92,8 +96,9 @@ theorem tendsto_eval {ι R : Type*} [Semiring R] [TopologicalSpace R] [IsTopolog
     (hcoeff i (Finset.mem_range_succ_iff.mp hi)).mul (ht.pow i)).congr' ?_
   exact hdeg.mono fun y hy ↦ (eval_eq_sum_range' (Nat.lt_succ_of_le hy) (f y)).symm
 
-/-- Evaluation along a point continuous at `x₀` is continuous at `x₀` if the coefficients of
-index at most `d` are continuous there and the family has degree bounded by `d` nearby. -/
+/-- Evaluation along a point continuous at {lean}`x₀` is continuous at {lean}`x₀` if the
+coefficients of index at most {lean}`d` are continuous there and the family has degree bounded by
+{lean}`d` nearby. -/
 theorem continuousAt_eval {X R : Type*} [TopologicalSpace X] [TopologicalSpace R]
     [Semiring R] [IsTopologicalSemiring R] {f : X → R[X]} {r : X → R} {x₀ : X} {d : ℕ}
     (hf : ∀ i ≤ d, ContinuousAt (fun x ↦ (f x).coeff i) x₀)
@@ -101,8 +106,9 @@ theorem continuousAt_eval {X R : Type*} [TopologicalSpace X] [TopologicalSpace R
     ContinuousAt (fun x ↦ (f x).eval (r x)) x₀ :=
   tendsto_eval (q := f x₀) (p := f) (f := r) hf hd (mem_of_mem_nhds hd) hr
 
-/-- If, along a filter `l`, the coefficients of index at most `i` of `f` and `g` converge to those
-of `p` and `q`, then the `i`-th coefficient of `f * g` converges to that of `p * q`. -/
+/-- If, along a filter {lean}`l`, the coefficients of index at most {lean}`i` of {lean}`f` and
+{lean}`g` converge to those of {lean}`p` and {lean}`q`, then the {lean}`i`-th coefficient of
+$`f \cdot g` converges to that of $`p \cdot q`. -/
 theorem tendsto_coeff_mul {α R : Type*} [Semiring R] [TopologicalSpace R]
     [IsTopologicalSemiring R] {l : Filter α} {f g : α → R[X]} {p q : R[X]} {i : ℕ}
     (hf : ∀ j ≤ i, Tendsto (fun x ↦ (f x).coeff j) l (𝓝 (p.coeff j)))
@@ -115,16 +121,16 @@ theorem tendsto_coeff_mul {α R : Type*} [Semiring R] [TopologicalSpace R]
 
 variable {X R ι : Type*} [TopologicalSpace X] [TopologicalSpace R] {x₀ : X}
 
-/-- The coefficient of index `i` in a product of two polynomial families is continuous at `x₀`
-if the coefficients of indices at most `i` in both factors are continuous there. -/
+/-- The coefficient of index {lean}`i` in a product of two polynomial families is continuous at
+{lean}`x₀` if the coefficients of indices at most {lean}`i` in both factors are continuous there. -/
 theorem continuousAt_coeff_mul [Semiring R] [IsTopologicalSemiring R] {f g : X → R[X]} {i : ℕ}
     (hf : ∀ j ≤ i, ContinuousAt (fun x ↦ (f x).coeff j) x₀)
     (hg : ∀ j ≤ i, ContinuousAt (fun x ↦ (g x).coeff j) x₀) :
     ContinuousAt (fun x ↦ (f x * g x).coeff i) x₀ :=
   tendsto_coeff_mul hf hg
 
-/-- The coefficient of index `i` in a finite product of polynomial families is continuous at `x₀`
-if the coefficients of indices at most `i` in every factor are continuous there. -/
+/-- The coefficient of index {lean}`i` in a finite product of polynomial families is continuous at
+{lean}`x₀` if the coefficients of indices at most {lean}`i` in every factor are continuous there. -/
 theorem continuousAt_coeff_prod [CommSemiring R] [IsTopologicalSemiring R]
     {f : ι → X → R[X]} (s : Finset ι) {i : ℕ}
     (hf : ∀ k ∈ s, ∀ j ≤ i, ContinuousAt (fun x ↦ (f k x).coeff j) x₀) :
@@ -139,9 +145,9 @@ theorem continuousAt_coeff_prod [CommSemiring R] [IsTopologicalSemiring R]
     exact continuousAt_coeff_mul (hf k (Finset.mem_insert_self k s))
       (fun j hj ↦ ih fun l hl m hm ↦ hf l (Finset.mem_insert_of_mem hl) m (hm.trans hj))
 
-/-- For a family of monic polynomials of degree `n` on `s`, continuity of the coefficients of
-index less than `n` on `s` gives continuity of every coefficient of index at most `n`, the leading
-one being `1`. -/
+/-- For a family of monic polynomials of degree {lean}`n` on {lean}`s`, continuity of the
+coefficients of index less than {lean}`n` on {lean}`s` gives continuity of every coefficient of
+index at most {lean}`n`, the leading one being $`1`. -/
 theorem continuousOn_coeff_of_monic [Semiring R] {f : X → R[X]} {s : Set X} {n : ℕ}
     (hm : ∀ x ∈ s, (f x).Monic) (hd : ∀ x ∈ s, (f x).natDegree = n)
     (hc : ∀ k < n, ContinuousOn (fun x ↦ (f x).coeff k) s) {k : ℕ} (hk : k ≤ n) :
@@ -150,8 +156,9 @@ theorem continuousOn_coeff_of_monic [Semiring R] {f : X → R[X]} {s : Set X} {n
   · exact hc k hk
   · exact continuousOn_const.congr fun x hx ↦ by rw [← hd x hx, (hm x hx).coeff_natDegree]
 
-/-- If a family of polynomials has degree at most `d` and its coefficients of index at most `d` are
-continuous, then its evaluation is jointly continuous in the parameter and the point. -/
+/-- If a family of polynomials has degree at most {lean}`d` and its coefficients of index at most
+{lean}`d` are continuous, then its evaluation is jointly continuous in the parameter and the point.
+-/
 theorem continuous_eval_of_continuous_coeff [Semiring R] [IsTopologicalSemiring R]
     {f : X → R[X]} {d : ℕ}
     (hf : ∀ i ≤ d, Continuous fun x => (f x).coeff i) (hd : ∀ x, (f x).natDegree ≤ d) :
@@ -160,9 +167,10 @@ theorem continuous_eval_of_continuous_coeff [Semiring R] [IsTopologicalSemiring 
   exact continuousAt_eval (fun i hi ↦ ((hf i hi).comp continuous_fst).continuousAt)
     (.of_forall fun y ↦ hd y.1) continuous_snd.continuousAt
 
-/-- The resultant at fixed formal degrees `m` and `n` depends continuously on the coefficients:
-if, along a filter, the coefficients of index at most `m` of `f i` and those of index at most `n`
-of `g i` converge to those of `f₀` and `g₀`, then the resultants converge. -/
+/-- The resultant at fixed formal degrees {lean}`m` and {lean}`n` depends continuously on the
+coefficients: if, along a filter, the coefficients of index at most {lean}`m` of $`f(i)` and those
+of index at most {lean}`n` of $`g(i)` converge to those of {lean}`f₀` and {lean}`g₀`, then the
+resultants converge. -/
 theorem tendsto_resultant [CommRing R] [IsTopologicalRing R] {l : Filter ι} {f g : ι → R[X]}
     {f₀ g₀ : R[X]} {m n : ℕ} (hf : ∀ k ≤ m, Tendsto (fun i ↦ (f i).coeff k) l (𝓝 (f₀.coeff k)))
     (hg : ∀ k ≤ n, Tendsto (fun i ↦ (g i).coeff k) l (𝓝 (g₀.coeff k))) :
@@ -188,8 +196,8 @@ namespace TauCeti.Polynomial
 
 open _root_.Polynomial
 
-/-- Each coefficient of the monic polynomial `monicOfCoeff a` is a continuous function of the
-coefficient tuple `a`: it is either constant or a coordinate of `a`. -/
+/-- Each coefficient of the monic polynomial $`\operatorname{monicOfCoeff}(a)` is a continuous
+function of the coefficient tuple $`a`: it is either constant or a coordinate of $`a`. -/
 theorem continuous_coeff_monicOfCoeff {R : Type*} [CommSemiring R] [TopologicalSpace R]
     {n : ℕ} (j : ℕ) : Continuous fun a : Fin n → R ↦ (monicOfCoeff a).coeff j := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -202,7 +210,8 @@ theorem continuous_coeff_monicOfCoeff {R : Type*} [CommSemiring R] [TopologicalS
   · rw [funext fun a ↦ coeff_eq_zero_of_natDegree_lt ((natDegree_monicOfCoeff a).trans_lt hj)]
     exact continuous_const
 
-/-- The coefficients of `∏ i ∈ s, (X - C (f i))` depend continuously on the tuple `f` of roots.
+/-- The coefficients of $`\prod_{i \in s} (X - C(f(i)))` depend continuously on the tuple $`f` of
+roots.
 
 Each coefficient is, up to sign, an elementary symmetric function of the roots, so continuity of the
 ring operations is all that is used. -/
@@ -217,10 +226,11 @@ theorem continuous_coeff_prod_X_sub_C {ι R : Type*} [CommRing R] [TopologicalSp
     | exact continuousAt_const
     | exact (continuous_const.sub (continuous_apply i)).continuousAt
 
-/-- **Splitting passes to the limit.** Let `F y` be polynomials over a Hausdorff topological
-commutative ring, of degree at most `d` near `c`, with coefficients continuous at `c`, that split
-into linear factors `X - u_i(y)` on a punctured neighbourhood of `c`, the roots `u_i` being
-continuous at `c`. Then `F c` splits into the limiting factors `X - u_i(c)`. -/
+/-- *Splitting passes to the limit.* Let $`F(y)` be polynomials over a Hausdorff topological
+commutative ring, of degree at most {lean}`d` near {lean}`c`, with coefficients continuous at
+{lean}`c`, that split into linear factors $`X - u_i(y)` on a punctured neighbourhood of {lean}`c`,
+the roots $`u_i` being continuous at {lean}`c`. Then {lean}`F c` splits into the limiting factors
+$`X - u_i(c)`. -/
 theorem eq_prod_X_sub_C_of_continuousAt {R B : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [T2Space R] [TopologicalSpace B] {F : B → R[X]}
     {c : B} [(𝓝[≠] c).NeBot] {d : ℕ} {u : Fin d → B → R}
@@ -245,10 +255,11 @@ theorem eq_prod_X_sub_C_of_continuousAt {R B : Type*} [CommRing R] [TopologicalS
       coeff_eq_zero_of_natDegree_lt (hle.trans_lt hk)]
 
 
-/-- **A factorization with multiplicities passes to the limit.** Over a Hausdorff topological
-commutative ring, if `F y = ∏ᵢ (X - C (u i y)) ^ l i` on a punctured neighbourhood of a
-non-isolated point `c`, with the roots `u i` continuous at `c` and the coefficients of `F`
-continuous at `c` up to the degree bound `∑ᵢ l i`, then the factorization holds at `c` as well. -/
+/-- *A factorization with multiplicities passes to the limit.* Over a Hausdorff topological
+commutative ring, if $`F(y) = \prod_i (X - C(u(i, y)))^{l(i)}` on a punctured neighbourhood of a
+non-isolated point {lean}`c`, with the roots $`u(i)` continuous at {lean}`c` and the coefficients of
+{lean}`F` continuous at {lean}`c` up to the degree bound $`\sum_i l(i)`, then the factorization
+holds at {lean}`c` as well. -/
 theorem eq_prod_X_sub_C_pow_of_continuousAt {R B : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [T2Space R] [TopologicalSpace B] {F : B → R[X]} {c : B}
     [(𝓝[≠] c).NeBot] {e : ℕ} {u : Fin e → B → R} {l : Fin e → ℕ}
@@ -270,7 +281,7 @@ end TauCeti.Polynomial
 namespace TauCeti
 
 /-- On a proper normed ring with multiplicative norm, such as a proper normed field, the power
-map `x ↦ xᵏ` is proper for `k ≠ 0`, as evaluation of the nonconstant monomial `Xᵏ`. -/
+map $`x \mapsto x^k` is proper for $`k \ne 0`, as evaluation of the nonconstant monomial $`X^k`. -/
 theorem isProperMap_pow {R : Type*} [NormedRing R] [IsAbsoluteValue (norm : R → ℝ)]
     [ProperSpace R] {k : ℕ} (hk : k ≠ 0) : IsProperMap fun x : R ↦ x ^ k := by
   cases subsingleton_or_nontrivial R

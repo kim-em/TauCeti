@@ -23,32 +23,32 @@ Over a topological commutative semiring $`R`, we give the homogeneous polynomial
 $`\operatorname{homogeneousSubmodule}(\sigma, R, n)` of degree $`n` the module topology: the finest
 topology making addition and scalar multiplication continuous. For finitely many variables
 ({forward_lean}`[Finite σ]`) they form a finite free $`R`-module, and this is the topology
-transported from the monomial coordinates: the coefficient map `TauCeti.homogeneousCoeffEquiv n` is
-a continuous linear equivalence with $`R^S`, where $`S` is the finite set of exponent vectors of
-degree $`n`. Being the module topology, it involves no choice of basis; over a complete field such
-as $`\mathbb{C}` it is the unique Hausdorff topological vector space topology on this
-finite-dimensional space.
+transported from the monomial coordinates: the coefficient map
+{forward}`TauCeti.homogeneousCoeffEquiv` (in degree $`n`) is a continuous linear equivalence with
+$`R^S`, where $`S` is the finite set of exponent vectors of degree $`n`. Being the module topology,
+it involves no choice of basis; over a complete field such as $`\mathbb{C}` it is the unique
+Hausdorff topological vector space topology on this finite-dimensional space.
 
 A family of degrees $`d : \iota \to \mathbb{N}` then gives the coefficient space
-`∀ i, homogeneousSubmodule σ R (d i)` of families of homogeneous equations, with the product
-topology; for a finite family ({forward_lean}`[Finite ι]`) this is again the module topology. It
-parametrizes families of homogeneous equations of fixed degrees, the zero equations included,
-and so families of projective zero loci.
-Arguments about such families, such as closedness of the incidence variety of pairs (equations,
-common zero) or of the locus where the Jacobian drops rank, need evaluation and differentiation
-to depend continuously on the coefficients and the point jointly.
-This file provides those continuity statements; their analytic counterparts are in
-{module -checked}`TauCeti.Analysis.MvPolynomial.Homogeneous.Submodule`.
+$`\prod_i \operatorname{homogeneousSubmodule}(\sigma, R, d(i))` of families of homogeneous
+equations, with the product topology; for a finite family ({forward_lean}`[Finite ι]`) this is again
+the module topology. It parametrizes families of homogeneous equations of fixed degrees, the zero
+equations included, and so families of projective zero loci. Arguments about such families, such as
+closedness of the incidence variety of pairs (equations, common zero) or of the locus where the
+Jacobian drops rank, need evaluation and differentiation to depend continuously on the coefficients
+and the point jointly. This file provides those continuity statements; their analytic counterparts
+are in {module -checked}`TauCeti.Analysis.MvPolynomial.Homogeneous.Submodule`.
 
 ## Main definitions
 
-* `TauCeti.homogeneousCoeffEquiv n`: the monomial-coefficient equivalence of the degree-$`n`
-  homogeneous polynomials with {forward_lean}`{s : σ →₀ ℕ // s.degree = n} → R`, as a continuous
-  linear equivalence.
-* `TauCeti.homogeneousPDeriv j n`: the partial derivative $`\partial/\partial X_j`, from degree $`n`
-  to degree $`n - 1`, as a continuous linear map.
-* `TauCeti.homogeneousCoeffCLM n l`: the coefficient of the monomial with exponent vector $`l`,
-  as a continuous linear functional on the degree-$`n` homogeneous polynomials.
+* {forward}`TauCeti.homogeneousCoeffEquiv` (in degree $`n`): the monomial-coefficient equivalence of
+  the degree-$`n` homogeneous polynomials with {forward_lean}`{s : σ →₀ ℕ // s.degree = n} → R`, as
+  a continuous linear equivalence.
+* {forward}`TauCeti.homogeneousPDeriv` (for $`j` and $`n`): the partial derivative
+  $`\partial/\partial X_j`, from degree $`n` to degree $`n - 1`, as a continuous linear map.
+* {forward}`TauCeti.homogeneousCoeffCLM` (for $`n` and $`l`): the coefficient of the monomial with
+  exponent vector $`l`, as a continuous linear functional on the degree-$`n` homogeneous
+  polynomials.
 
 ## Main results
 
@@ -126,8 +126,8 @@ noncomputable def homogeneousCoeffEquiv [Finite σ] (n : ℕ) :
     continuous_invFun := IsModuleTopology.continuous_of_linearMap
       (homogeneousMonomialBasis n).equivFun.symm.toLinearMap }
 
-/-- The underlying linear equivalence of `homogeneousCoeffEquiv n` is the coordinate equivalence
-of the monomial basis. -/
+/-- The underlying linear equivalence of {lean}`homogeneousCoeffEquiv (σ := σ) (R := R) n` is the
+coordinate equivalence of the monomial basis. -/
 theorem homogeneousCoeffEquiv_toLinearEquiv [Finite σ] (n : ℕ) :
     (homogeneousCoeffEquiv (σ := σ) (R := R) n).toLinearEquiv =
       (homogeneousMonomialBasis n).equivFun :=

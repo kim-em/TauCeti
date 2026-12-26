@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Separation.Hausdorff
 import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness and local injectivity
@@ -16,21 +19,23 @@ For a map continuous on a compact set with Hausdorff target, local injectivity i
 relative topology makes the distinct equal-image pairs compact. This supplies the compact
 collision set used to attain a first collision radius.
 
-In a family of maps `x ↦ φ (p, x)` indexed by `p`, local injectivity of the map
-`(p, x) ↦ (p, φ (p, x))` together with injectivity of one slice on a compact set `L` gives
-injectivity on `L` of the nearby slices: near the diagonal of `L × L` local injectivity separates
-the points, away from it continuity does, and compactness of `L × L` makes this uniform.
+In a family of maps $`x \mapsto \varphi (p, x)` indexed by $`p`, local injectivity of the map
+$`(p, x) \mapsto (p, \varphi (p, x))` together with injectivity of one slice on a compact set $`L`
+gives injectivity on $`L` of the nearby slices: near the diagonal of $`L \times L` local injectivity
+separates the points, away from it continuity does, and compactness of $`L \times L` makes this
+uniform.
 
 ## Main results
 
-* `IsCompact.isCompact_setOf_apply_eq_and_ne`: compactness of distinct equal-image pairs
+* {forward}`IsCompact.isCompact_setOf_apply_eq_and_ne`: compactness of distinct equal-image pairs
   after restriction to a compact set.
-* `TauCeti.eventually_injOn_of_injOn_fst_prodMk`: injectivity on a compact set persists near a
-  slice where `φ : P × M → N` is continuous and `(p, x) ↦ (p, φ (p, x))` is locally injective.
+* {forward}`TauCeti.eventually_injOn_of_injOn_fst_prodMk`: injectivity on a compact set persists
+  near a slice where $`\varphi : P \times M \to N` is continuous and
+  $`(p, x) \mapsto (p, \varphi (p, x))` is locally injective.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -75,10 +80,11 @@ namespace TauCeti
 
 open Function
 
-/-- **Injectivity on a compact set persists in families.** Let `φ : P × M → N`, with `N`
-Hausdorff, be continuous at every point of `{p₀} × L` for a compact set `L ⊆ M`, and let
-`(p, x) ↦ (p, φ (p, x))` be injective on a neighbourhood of every such point. If the slice
-`x ↦ φ (p₀, x)` is injective on `L`, then so is every slice `x ↦ φ (p, x)` for `p` near `p₀`. -/
+/-- *Injectivity on a compact set persists in families.* Let $`\varphi : P \times M \to N`, with
+{lean}`N` Hausdorff, be continuous at every point of {lean}`({p₀} : Set P) ×ˢ L` for a compact set
+$`L \subseteq M`, and let $`(p, x) \mapsto (p, \varphi (p, x))` be injective on a neighbourhood of
+every such point. If the slice $`x \mapsto \varphi (p_0, x)` is injective on {lean}`L`, then so is
+every slice $`x \mapsto \varphi (p, x)` for $`p` near {lean}`p₀`. -/
 theorem eventually_injOn_of_injOn_fst_prodMk {P M N : Type*} [TopologicalSpace P]
     [TopologicalSpace M] [TopologicalSpace N] [T2Space N] {φ : P × M → N} {p₀ : P} {L : Set M}
     (hL : IsCompact L) (hφc : ∀ x ∈ L, ContinuousAt φ (p₀, x))

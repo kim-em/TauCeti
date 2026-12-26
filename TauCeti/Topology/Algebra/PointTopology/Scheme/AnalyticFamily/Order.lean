@@ -17,61 +17,66 @@ import TauCeti.Algebra.DualNumber.Basic
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Chart
 import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Jet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic and analytic orders on smooth curves
 
-Let `K` be a nontrivially normed field, such as `ℂ`, and `x` a `K`-point of a scheme `X` over
-`Spec K`, with the `K`-points in the point topology. Let `t` be a regular function on an open `U`
-containing `x`, whose values form a chart `e` of the `K`-points at `x` with inverse an analytic
-family of points at `e x`, as for the charts of
-`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`. Then the germ of
-`t - t(x)` is irreducible in the local ring at `x`, a uniformizer when this local ring is a discrete
-valuation ring, and algebraic and analytic orders at `x` agree.
+Let $`K` be a nontrivially normed field, such as $`\mathbb{C}`, and $`x` a $`K`-point of a scheme
+$`X` over $`\operatorname{Spec} K`, with the $`K`-points in the point topology. Let $`t` be a
+regular function on an open $`U` containing $`x`, whose values form a chart $`e` of the $`K`-points
+at $`x` with inverse an analytic family of points at $`e(x)`, as for the charts of
+{name}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`. Then the germ of
+$`t - t(x)` is irreducible in the local ring at $`x`, a uniformizer when this local ring is a
+discrete valuation ring, and algebraic and analytic orders at $`x` agree.
 
-* The jet of the inverse chart in the direction `1` is a point with values in the dual numbers
-  `K[ε]`, reducing to `x` modulo `ε`, at which `t` has `ε`-part `1`. Evaluation at such a point
-  kills the square of the maximal ideal `𝔪` of the local ring at `x`, but not the germ of
-  `t - t(x)`, which lies in `𝔪`. So this germ is irreducible.
-* If the germ of a regular function `a` is a unit times `(t - t(x)) ^ n`, its values in the
-  coordinate `t` are `(w - e x) ^ n` times a function analytic and nonzero at `e x`, so they
-  vanish to order exactly `n` at `e x`.
+* The jet of the inverse chart in the direction $`1` is a point with values in the dual numbers
+  $`K[\varepsilon]`, reducing to $`x` modulo $`\varepsilon`, at which $`t` has $`\varepsilon`-part
+  $`1`. Evaluation at such a point kills the square of the maximal ideal $`\mathfrak{m}` of the
+  local ring at $`x`, but not the germ of $`t - t(x)`, which lies in $`\mathfrak{m}`. So this germ
+  is irreducible.
+* If the germ of a regular function $`a` is a unit times $`(t - t(x))^n`, its values in the
+  coordinate $`t` are $`(w - e x)^n` times a function analytic and nonzero at $`e(x)`, so they
+  vanish to order exactly $`n` at $`e(x)`.
 
-When the local ring at `x` is a discrete valuation ring, as at every `K`-point of a scheme smooth
-of relative dimension one over `Spec K` (see
-`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`),
-every nonzero germ is a unit times a power of `t - t(x)`.
-So the order of vanishing at `x` of a regular function, its valuation in the local ring or, when
-`X` is integral, `AlgebraicGeometry.Scheme.ord`, is the analytic order at `e x` of its values in
-the coordinate `t`, and the order of a rational function `a / b` is the meromorphic order of the
-quotient of the values of `a` and `b`. In particular a rational function is regular at `x` exactly
-when its values have no pole at `e x`.
+When the local ring at $`x` is a discrete valuation ring, as at every $`K`-point of a scheme smooth
+of relative dimension one over $`\operatorname{Spec} K` (see
+{name}`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`),
+every nonzero germ is a unit times a power of $`t - t(x)`. So the order of vanishing at $`x` of a
+regular function, its valuation in the local ring or, when $`X` is integral,
+{name}`AlgebraicGeometry.Scheme.ord`, is the analytic order at $`e(x)` of its values in the
+coordinate $`t`, and the order of a rational function $`a / b` is the meromorphic order of the
+quotient of the values of $`a` and $`b`. In particular a rational function is regular at $`x`
+exactly when its values have no pole at $`e(x)`.
 
-Over a complete field, such as `ℂ`, every `K`-point of a scheme smooth of relative dimension one
-over `Spec K` has such a chart
-(`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`): smoothness gives
-a regular function with nonzero differential, whose values form a chart with analytic inverse. So
-algebraic and analytic orders agree at every complex point of a smooth curve.
+Over a complete field, such as $`\mathbb{C}`, every $`K`-point of a scheme smooth of relative
+dimension one over $`\operatorname{Spec} K` has such a chart
+({name}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`): smoothness
+gives a regular function with nonzero differential, whose values form a chart with analytic inverse.
+So algebraic and analytic orders agree at every complex point of a smooth curve.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.irreducible_germ_sub_germ_app`: for a regular function `t` with
-  nonzero differential at `x`, the germ of `t - t(x)` is irreducible in the local ring at `x`.
-* `TauCeti.SchemePointTopology.exists_sectionValue_snd_eq_one_of_isAnalyticFamilyAt`: the
-  coordinate `t` of an analytic chart has `ε`-part `1` at the jet of the inverse chart in the
-  direction `1`, so nonzero differential.
-* `TauCeti.SchemePointTopology.analyticOrderAt_sectionValue_eq_addVal` and
-  `TauCeti.SchemePointTopology.analyticOrderAt_sectionValue_eq_ord`: the algebraic and analytic
-  orders of regular functions agree.
-* `TauCeti.SchemePointTopology.meromorphicOrderAt_sectionValue_div_eq_addVal` and
-  `TauCeti.SchemePointTopology.meromorphicOrderAt_sectionValue_div_eq_ord`: so do those of
+* {forward}`TauCeti.SchemePointTopology.irreducible_germ_sub_germ_app`: for a regular function $`t`
+  with nonzero differential at $`x`, the germ of $`t - t(x)` is irreducible in the local ring at
+  $`x`.
+* {forward}`TauCeti.SchemePointTopology.exists_sectionValue_snd_eq_one_of_isAnalyticFamilyAt`: the
+  coordinate $`t` of an analytic chart has $`\varepsilon`-part $`1` at the jet of the inverse chart
+  in the direction $`1`, so nonzero differential.
+* {forward}`TauCeti.SchemePointTopology.analyticOrderAt_sectionValue_eq_addVal` and
+  {forward}`TauCeti.SchemePointTopology.analyticOrderAt_sectionValue_eq_ord`: the algebraic and
+  analytic orders of regular functions agree.
+* {forward}`TauCeti.SchemePointTopology.meromorphicOrderAt_sectionValue_div_eq_addVal` and
+  {forward}`TauCeti.SchemePointTopology.meromorphicOrderAt_sectionValue_div_eq_ord`: so do those of
   rational functions.
-* `TauCeti.SchemePointTopology.germ_dvd_germ_iff_meromorphicOrderAt_nonneg` and
-  `TauCeti.SchemePointTopology.exists_algebraMap_eq_div_iff_meromorphicOrderAt_nonneg`: a rational
-  function is regular at `x` exactly when its values have no pole at `e x`.
-* `TauCeti.SchemePointTopology.exists_openPartialHomeomorph_analyticOrderAt_eq_addVal`: over a
-  complete field, every `K`-point of a smooth curve has a chart in which the algebraic and analytic
-  orders of regular functions agree.
+* {forward}`TauCeti.SchemePointTopology.germ_dvd_germ_iff_meromorphicOrderAt_nonneg` and
+  {forward}`TauCeti.SchemePointTopology.exists_algebraMap_eq_div_iff_meromorphicOrderAt_nonneg`: a
+  rational function is regular at $`x` exactly when its values have no pole at $`e(x)`.
+* {forward}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_analyticOrderAt_eq_addVal`:
+  over a complete field, every $`K`-point of a smooth curve has a chart in which the algebraic and
+  analytic orders of regular functions agree.
 -/
 
 public section
@@ -88,8 +93,8 @@ section IsLocalRing
 
 variable {K : Type u} [CommRing K] [IsLocalRing K] {X : Scheme.{u}} {f : X ⟶ Spec (.of K)}
 
-/-- The germ at a `K`-point `x` of `t - t(x)`, for a regular function `t` near `x`, lies in the
-maximal ideal of the local ring at `x`. -/
+/-- The germ at a {lean}`K`-point {lean}`x` of $`t - t(x)`, for a regular function {lean}`t` near
+{lean}`x`, lies in the maximal ideal of the local ring at {lean}`x`. -/
 theorem germ_sub_germ_app_mem_maximalIdeal (x : Points (R := K) f) {U : X.Opens}
     (hU : x.val (closedPoint K) ∈ U) (t : Γ(X, U)) :
     X.presheaf.germ U _ hU t - X.presheaf.germ (f ⁻¹ᵁ ⊤) _ trivial
@@ -110,12 +115,13 @@ section Field
 
 variable {K : Type u} [Field K] {X : Scheme.{u}} {f : X ⟶ Spec (.of K)}
 
-/-- **A nonzero differential keeps `t - t(x)` out of `𝔪²`.** Let `t` be a regular function near a
-`K`-point `x` with nonzero differential at `x`: some point `y` with values in the dual numbers
-`K[ε]`, reducing to `x` modulo `ε`, has nonzero `ε`-part at `t`. Then the germ of `t - t(x)` is
-not in the square of the maximal ideal `𝔪` of the local ring at `x`: evaluation at `y` is a local
-homomorphism to `K[ε]`, so it maps `𝔪²` into the square of the maximal ideal `ε K` of `K[ε]`,
-which is zero, but not this germ. -/
+/-- *A nonzero differential keeps $`t - t(x)` out of $`\mathfrak{m}^2`.* Let {lean}`t` be a regular
+function near a {lean}`K`-point {lean}`x` with nonzero differential at {lean}`x`: some point $`y`
+with values in the dual numbers $`K[\varepsilon]`, reducing to {lean}`x` modulo $`\varepsilon`, has
+nonzero $`\varepsilon`-part at {lean}`t`. Then the germ of $`t - t(x)` is not in the square of the
+maximal ideal $`\mathfrak{m}` of the local ring at {lean}`x`: evaluation at $`y` is a local
+homomorphism to $`K[\varepsilon]`, so it maps $`\mathfrak{m}^2` into the square of the maximal ideal
+$`\varepsilon K` of $`K[\varepsilon]`, which is zero, but not this germ. -/
 theorem germ_sub_germ_app_notMem_maximalIdeal_sq {x : Points (R := K) f} {U : X.Opens}
     (hU : x.val (closedPoint K) ∈ U) {t : Γ(X, U)}
     (ht : ∃ y : Points (R := K[ε]) f, mapAlgHom (fstHom K K K) y = x ∧
@@ -154,12 +160,13 @@ theorem germ_sub_germ_app_notMem_maximalIdeal_sq {x : Points (R := K) f} {U : X.
   rw [DualNumber.maximalIdeal_sq_eq_bot, Ideal.mem_bot, map_sub, hev, hcy] at h0
   exact hyt (by simpa [TrivSqZeroExt.algebraMap_eq_inl] using congrArg TrivSqZeroExt.snd h0)
 
-/-- **An algebraic uniformizer.** Let `t` be a regular function near a `K`-point `x` with nonzero
-differential at `x`: some point `y` with values in the dual numbers `K[ε]`, reducing to `x` modulo
-`ε`, has nonzero `ε`-part at `t`. Then the germ of `t - t(x)` is irreducible in the local ring at
-`x`, since it lies in the maximal ideal `𝔪` but not in `𝔪²`. When `X` is smooth of relative
-dimension one over `Spec K`, that local ring is a discrete valuation ring, of which the germ is a
-uniformizer. -/
+/-- *An algebraic uniformizer.* Let {lean}`t` be a regular function near a {lean}`K`-point {lean}`x`
+with nonzero differential at {lean}`x`: some point $`y` with values in the dual numbers
+$`K[\varepsilon]`, reducing to {lean}`x` modulo $`\varepsilon`, has nonzero $`\varepsilon`-part at
+{lean}`t`. Then the germ of $`t - t(x)` is irreducible in the local ring at {lean}`x`, since it lies
+in the maximal ideal $`\mathfrak{m}` but not in $`\mathfrak{m}^2`. When {lean}`X` is smooth of
+relative dimension one over $`\operatorname{Spec} K`, that local ring is a discrete valuation ring,
+of which the germ is a uniformizer. -/
 theorem irreducible_germ_sub_germ_app {x : Points (R := K) f} {U : X.Opens}
     (hU : x.val (closedPoint K) ∈ U) {t : Γ(X, U)}
     (ht : ∃ y : Points (R := K[ε]) f, mapAlgHom (fstHom K K K) y = x ∧
@@ -180,10 +187,11 @@ variable {K : Type u} [NontriviallyNormedField K] {X : Scheme.{u}} {f : X ⟶ Sp
   {e : OpenPartialHomeomorph (Points (R := K) f) K} {x : Points (R := K) f} {U : X.Opens}
   {t : Γ(X, U)}
 
-/-- **The coordinate of an analytic chart has differential `1`.** If the values of a regular
-function `t` form a chart `e` at `x` whose inverse is analytic at `e x`, then the jet of the inverse
-in the direction `1` is a point with values in the dual numbers `K[ε]`, reducing to `x` modulo `ε`,
-at which `t` has `ε`-part `1`. In particular `t` has nonzero differential at `x`. -/
+/-- *The coordinate of an analytic chart has differential $`1`.* If the values of a regular function
+{lean}`t` form a chart {lean}`e` at {lean}`x` whose inverse is analytic at {lean}`e x`, then the jet
+of the inverse in the direction $`1` is a point with values in the dual numbers $`K[\varepsilon]`,
+reducing to {lean}`x` modulo $`\varepsilon`, at which {lean}`t` has $`\varepsilon`-part $`1`. In
+particular {lean}`t` has nonzero differential at {lean}`x`. -/
 theorem exists_sectionValue_snd_eq_one_of_isAnalyticFamilyAt (hx : x ∈ e.source)
     (hU : x.val (closedPoint K) ∈ U) (he : ∀ z ∈ e.source, e z = z.val.sectionValue t)
     (han : IsAnalyticFamilyAt e.symm (e x)) :
@@ -199,10 +207,11 @@ theorem exists_sectionValue_snd_eq_one_of_isAnalyticFamilyAt (hx : x ∈ e.sourc
     rw [← he _ (e.map_target hw), e.right_inv hw, id]
   rw [hid.fderiv_eq, fderiv_id, ContinuousLinearMap.id_apply]
 
-/-- **Analytic order of a factorization.** Let `t` be a regular function whose values form a chart
-`e` at `x` with inverse analytic at `e x`. If the germ at `x` of a regular function `a` is a unit
-times the `n`-th power of the germ of `t - t(x)`, then the values of `a` in the coordinate `t`
-vanish to order exactly `n` at `e x`. -/
+/-- *Analytic order of a factorization.* Let {lean}`t` be a regular function whose values form a
+chart {lean}`e` at {lean}`x` with inverse analytic at {lean}`e x`. If the germ at {lean}`x` of a
+regular function {lean}`a` is a unit times the {lean}`n`-th power of the germ of $`t - t(x)`, then
+the values of {lean}`a` in the coordinate {lean}`t` vanish to order exactly {lean}`n` at
+{lean}`e x`. -/
 theorem analyticOrderAt_sectionValue_of_germ_eq (hx : x ∈ e.source)
     (hU : x.val (closedPoint K) ∈ U) (he : ∀ z ∈ e.source, e z = z.val.sectionValue t)
     (han : IsAnalyticFamilyAt e.symm (e x)) {V : X.Opens} (hV : x.val (closedPoint K) ∈ V)
@@ -241,8 +250,8 @@ theorem analyticOrderAt_sectionValue_of_germ_eq (hx : x ∈ e.source)
   exact (isAnalyticFamilyAt_iff.mp han V (by rwa [hex]) a).analyticOrderAt_eq_natCast.mpr
     ⟨_, isAnalyticFamilyAt_iff.mp han U₁ (by rwa [hex]) b, hbx, hval⟩
 
-/-- If the germ at `x` of a regular function `a` vanishes, the values of `a` along an analytic
-family through `x` vanish to infinite order. -/
+/-- If the germ at {lean}`x` of a regular function {lean}`a` vanishes, the values of {lean}`a` along
+an analytic family through {lean}`x` vanish to infinite order. -/
 private theorem analyticOrderAt_sectionValue_of_germ_eq_zero (hx : x ∈ e.source)
     (han : IsAnalyticFamilyAt e.symm (e x)) {V : X.Opens} (hV : x.val (closedPoint K) ∈ V)
     {a : Γ(X, V)} (ha : X.presheaf.germ V _ hV a = 0) :
@@ -254,13 +263,14 @@ private theorem analyticOrderAt_sectionValue_of_germ_eq_zero (hx : x ∈ e.sourc
   rw [← Scheme.Hom.sectionValue_res _ iV (Scheme.preimage_eq_top_of_closedPoint_mem _ hwW), haW,
     Scheme.Hom.sectionValue_zero]
 
-/-- **Algebraic and analytic orders of regular functions agree.** Let `t` be a regular function on
-an open `U` containing the `K`-point `x`, whose values form a chart `e` at `x` with inverse
-analytic at `e x`, and suppose that the local ring at `x` is a discrete valuation ring, as on a
-scheme smooth of relative dimension one over `Spec K` (see
-`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`).
-Then the values of a regular function `a` in the coordinate `t` vanish at `e x` to the order of
-the germ of `a` in that local ring. -/
+/-- *Algebraic and analytic orders of regular functions agree.* Let {lean}`t` be a regular function
+on an open {lean}`U` containing the {lean}`K`-point {lean}`x`, whose values form a chart {lean}`e`
+at {lean}`x` with inverse analytic at {lean}`e x`, and suppose that the local ring at {lean}`x` is a
+discrete valuation ring, as on a scheme smooth of relative dimension one over
+$`\operatorname{Spec} K` (see
+{name}`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`).
+Then the values of a regular function {lean}`a` in the coordinate {lean}`t` vanish at {lean}`e x` to
+the order of the germ of {lean}`a` in that local ring. -/
 theorem analyticOrderAt_sectionValue_eq_addVal
     [IsDomain (X.presheaf.stalk (x.val (closedPoint K)))]
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
@@ -278,10 +288,11 @@ theorem analyticOrderAt_sectionValue_eq_addVal
   rw [analyticOrderAt_sectionValue_of_germ_eq hx hU he han hV a u n hn,
     IsDiscreteValuationRing.addVal_def _ u hπ n hn]
 
-/-- **The meromorphic order of a quotient.** In the setting of
-`analyticOrderAt_sectionValue_eq_addVal`, the quotient of the values of regular functions `a` and
-`b` in the coordinate `t` has meromorphic order at `e x` the difference of the valuations of the
-germs of `a` and `b` in the local ring at `x`. -/
+/-- *The meromorphic order of a quotient.* In the setting of
+{name}`analyticOrderAt_sectionValue_eq_addVal`, the quotient of the values of regular functions
+{lean}`a` and {lean}`b` in the coordinate {lean}`t` has meromorphic order at {lean}`e x` the
+difference of the valuations of the germs of {lean}`a` and {lean}`b` in the local ring at {lean}`x`.
+-/
 theorem meromorphicOrderAt_sectionValue_div_eq_addVal
     [IsDomain (X.presheaf.stalk (x.val (closedPoint K)))]
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
@@ -299,12 +310,13 @@ theorem meromorphicOrderAt_sectionValue_div_eq_addVal
     hB.meromorphicOrderAt_eq, analyticOrderAt_sectionValue_eq_addVal hx hU he han hV a,
     analyticOrderAt_sectionValue_eq_addVal hx hU he han hV b]
 
-/-- **Quotients without a pole are regular.** In the setting of
-`analyticOrderAt_sectionValue_eq_addVal`, let `a` and `b` be regular functions near `x`, `b` with
-nonzero germ at `x`. The germ of `b` divides that of `a` in the local ring at `x` exactly when the
-quotient of their values in the coordinate `t` has nonnegative meromorphic order at `e x`, that is,
-agrees near `e x`, away from `e x`, with a function analytic at `e x`
-(`MeromorphicAt.meromorphicOrderAt_nonneg_iff`). -/
+/-- *Quotients without a pole are regular.* In the setting of
+{name}`analyticOrderAt_sectionValue_eq_addVal`, let {lean}`a` and {lean}`b` be regular functions
+near {lean}`x`, {lean}`b` with nonzero germ at {lean}`x`. The germ of {lean}`b` divides that of
+{lean}`a` in the local ring at {lean}`x` exactly when the quotient of their values in the coordinate
+{lean}`t` has nonnegative meromorphic order at {lean}`e x`, that is, agrees near {lean}`e x`, away
+from {lean}`e x`, with a function analytic at {lean}`e x`
+({name}`MeromorphicAt.meromorphicOrderAt_nonneg_iff`). -/
 theorem germ_dvd_germ_iff_meromorphicOrderAt_nonneg
     [IsDomain (X.presheaf.stalk (x.val (closedPoint K)))]
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
@@ -325,12 +337,12 @@ theorem germ_dvd_germ_iff_meromorphicOrderAt_nonneg
 
 variable [IsIntegral X]
 
-/-- **Rational functions without a pole are regular.** In the setting of
-`analyticOrderAt_sectionValue_eq_addVal`, on an integral scheme, let `a` and `b` be regular
-functions near `x`. The rational function `a / b` is regular at `x`, that is, comes from the local
-ring at `x`, exactly when the quotient of the values of `a` and `b` in the coordinate `t` has
-nonnegative meromorphic order at `e x`, that is, agrees near `e x`, away from `e x`, with a
-function analytic at `e x`. -/
+/-- *Rational functions without a pole are regular.* In the setting of
+{name}`analyticOrderAt_sectionValue_eq_addVal`, on an integral scheme, let {lean}`a` and {lean}`b`
+be regular functions near {lean}`x`. The rational function $`a / b` is regular at {lean}`x`, that
+is, comes from the local ring at {lean}`x`, exactly when the quotient of the values of {lean}`a` and
+{lean}`b` in the coordinate {lean}`t` has nonnegative meromorphic order at {lean}`e x`, that is,
+agrees near {lean}`e x`, away from {lean}`e x`, with a function analytic at {lean}`e x`. -/
 theorem exists_algebraMap_eq_div_iff_meromorphicOrderAt_nonneg
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
     (hU : x.val (closedPoint K) ∈ U) (he : ∀ z ∈ e.source, e z = z.val.sectionValue t)
@@ -361,14 +373,15 @@ theorem exists_algebraMap_eq_div_iff_meromorphicOrderAt_nonneg
 
 variable [IsLocallyNoetherian X]
 
-/-- **Algebraic and analytic orders of regular functions agree,** with Mathlib's order of vanishing
-`AlgebraicGeometry.Scheme.ord`. On a locally Noetherian integral scheme, let `t` be a regular
-function on an open `U` containing the `K`-point `x`, whose values form a chart `e` at `x` with
-inverse analytic at `e x`, and suppose that the local ring at `x` is a discrete valuation ring, as
-on a scheme smooth of relative dimension one over `Spec K` (see
-`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`).
-Then for a regular function `a` with nonzero germ at `x`, the values of `a` in the coordinate `t`
-vanish at `e x` to the order of vanishing of `a` at `x`. -/
+/-- *Algebraic and analytic orders of regular functions agree,* with Mathlib's order of vanishing
+{name}`AlgebraicGeometry.Scheme.ord`. On a locally Noetherian integral scheme, let {lean}`t` be a
+regular function on an open {lean}`U` containing the {lean}`K`-point {lean}`x`, whose values form a
+chart {lean}`e` at {lean}`x` with inverse analytic at {lean}`e x`, and suppose that the local ring
+at {lean}`x` is a discrete valuation ring, as on a scheme smooth of relative dimension one over
+$`\operatorname{Spec} K` (see
+{name}`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isClosed_of_smoothOfRelativeDimension`).
+Then for a regular function {lean}`a` with nonzero germ at {lean}`x`, the values of {lean}`a` in the
+coordinate {lean}`t` vanish at {lean}`e x` to the order of vanishing of {lean}`a` at {lean}`x`. -/
 theorem analyticOrderAt_sectionValue_eq_ord
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
     (hU : x.val (closedPoint K) ∈ U) (he : ∀ z ∈ e.source, e z = z.val.sectionValue t)
@@ -385,10 +398,11 @@ theorem analyticOrderAt_sectionValue_eq_ord
     Int.toNat_natCast, Ring.ord_eq_addVal,
     ENat.natCast_toNat (IsDiscreteValuationRing.addVal_eq_top_iff.not.mpr ha)]
 
-/-- **Algebraic and analytic orders of rational functions agree.** In the setting of
-`analyticOrderAt_sectionValue_eq_ord`, for regular functions `a` and `b` with nonzero germs at `x`,
-the quotient of their values in the coordinate `t` has meromorphic order at `e x` equal to the
-order of vanishing at `x` of the rational function `a / b`. -/
+/-- *Algebraic and analytic orders of rational functions agree.* In the setting of
+{name}`analyticOrderAt_sectionValue_eq_ord`, for regular functions {lean}`a` and {lean}`b` with
+nonzero germs at {lean}`x`, the quotient of their values in the coordinate {lean}`t` has meromorphic
+order at {lean}`e x` equal to the order of vanishing at {lean}`x` of the rational function $`a / b`.
+-/
 theorem meromorphicOrderAt_sectionValue_div_eq_ord
     [IsDiscreteValuationRing (X.presheaf.stalk (x.val (closedPoint K)))] (hx : x ∈ e.source)
     (hU : x.val (closedPoint K) ∈ U) (he : ∀ z ∈ e.source, e z = z.val.sectionValue t)
@@ -420,12 +434,13 @@ variable {K : Type u} [NontriviallyNormedField K] [CompleteSpace K] {X : Scheme.
   {f : X ⟶ Spec (.of K)} [SmoothOfRelativeDimension 1 f]
 
 open TauCeti.AlgebraicGeometry in
-/-- **Algebraic and analytic orders agree at every rational point of a smooth curve.** Over a
-complete field, every `K`-point `x` of a scheme smooth of relative dimension one over `Spec K` has
-a regular function `t` on an open neighbourhood `U` whose values form a chart `e` at `x` with
-analytic inverse (`exists_openPartialHomeomorph_isAnalyticFamilyAt`). In this chart every regular
-function near `x` vanishes at `e x` to the order of its germ in the local ring at `x`, a discrete
-valuation ring, so the other results of this file apply to `e`. -/
+/-- *Algebraic and analytic orders agree at every rational point of a smooth curve.* Over a complete
+field, every {lean}`K`-point {lean}`x` of a scheme smooth of relative dimension one over
+$`\operatorname{Spec} K` has a regular function $`t` on an open neighbourhood $`U` whose values form
+a chart $`e` at {lean}`x` with analytic inverse
+({name}`exists_openPartialHomeomorph_isAnalyticFamilyAt`). In this chart every regular function near
+{lean}`x` vanishes at $`e(x)` to the order of its germ in the local ring at {lean}`x`, a discrete
+valuation ring, so the other results of this file apply to $`e`. -/
 theorem exists_openPartialHomeomorph_analyticOrderAt_eq_addVal (x : Points (R := K) f) :
     haveI := SmoothOfRelativeDimension.smooth 1 f
     haveI := isRegularLocalRing_stalk_of_smooth f (x.val (closedPoint K))

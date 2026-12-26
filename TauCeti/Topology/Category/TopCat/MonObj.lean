@@ -9,17 +9,21 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Category.TopCat.Monoidal
 
+set_option doc.verso true
+
 /-!
-# Topological monoids as monoid objects in `TopCat`
+# Topological monoids as monoid objects in {name}`TopCat`
 
-A topological monoid `M` is a monoid object in the cartesian monoidal category `TopCat`: the
-multiplication is the continuous map `M × M → M`, `(x, y) ↦ x * y`, and the unit is the point
-`1`. This file records the instance `MonObj (TopCat.of M)`, the commutativity
-`IsCommMonObj (TopCat.of M)` for a commutative topological monoid, and the fact that a continuous
-monoid homomorphism `φ : M →ₜ* N` induces a morphism of monoid objects `TopCat.ofHom φ`.
+A topological monoid $`M` is a monoid object in the cartesian monoidal category {name}`TopCat`: the
+multiplication is the continuous map $`M \times M \to M`, $`(x, y) \mapsto x \cdot y`, and the unit
+is the point $`1`. This file records the instance {name (full := CategoryTheory.MonObj)}`MonObj` on
+{name}`TopCat.of` $`M`, the commutativity {name (full := CategoryTheory.IsCommMonObj)}`IsCommMonObj`
+on {name}`TopCat.of` $`M` for a commutative topological monoid, and the fact that a continuous
+monoid homomorphism $`\varphi` (a {name}`ContinuousMonoidHom` from $`M` to $`N`) induces a morphism
+of monoid objects {name}`TopCat.ofHom` $`\varphi`.
 
-These instances let constructions on monoid objects of `TopCat`, such as the Pontryagin product
-on singular homology, be applied to topological monoids and topological groups.
+These instances let constructions on monoid objects of {name}`TopCat`, such as the Pontryagin
+product on singular homology, be applied to topological monoids and topological groups.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TopCat
 
 variable (M : Type w) [Monoid M] [TopologicalSpace M] [ContinuousMul M]
 
-/-- A topological monoid is a monoid object in `TopCat`, with multiplication
-`(x, y) ↦ x * y` and unit `1`. -/
+/-- A topological monoid is a monoid object in {name}`TopCat`, with multiplication
+$`(x, y) \mapsto x \cdot y` and unit $`1`. -/
 instance instMonObjOf : MonObj (TopCat.of M) where
   one := ofHom ⟨fun _ ↦ 1, continuous_const⟩
   mul := ofHom ⟨fun x ↦ x.1 * x.2, continuous_mul⟩
@@ -51,12 +55,12 @@ theorem of_mul_apply (x : ↑(TopCat.of M ⊗ TopCat.of M)) : μ[TopCat.of M] x 
 theorem of_one_apply (x : ↑(𝟙_ TopCat.{w})) : η[TopCat.of M] x = 1 :=
   (rfl)
 
-/-- A commutative topological monoid is a commutative monoid object in `TopCat`. -/
+/-- A commutative topological monoid is a commutative monoid object in {name}`TopCat`. -/
 instance instIsCommMonObjOf (M : Type w) [CommMonoid M] [TopologicalSpace M] [ContinuousMul M] :
     IsCommMonObj (TopCat.of M) where
   mul_comm := by ext x; exact mul_comm x.2 x.1
 
-/-- A continuous monoid homomorphism is a morphism of monoid objects in `TopCat`. -/
+/-- A continuous monoid homomorphism is a morphism of monoid objects in {name}`TopCat`. -/
 instance instIsMonHomOfHom {N : Type w} [Monoid N] [TopologicalSpace N] [ContinuousMul N]
     (φ : M →ₜ* N) : IsMonHom (ofHom φ.toContinuousMap) where
   one_hom := by ext; exact map_one φ

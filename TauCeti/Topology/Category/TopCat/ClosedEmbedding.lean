@@ -11,43 +11,49 @@ public import Mathlib.CategoryTheory.Limits.Types.Coproducts
 public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 public import TauCeti.Topology.Category.TopCat.Limits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed embeddings in `TopCat`
+# Closed embeddings in {name}`TopCat`
 
-This file introduces the morphism property `TauCeti.TopCat.isClosedEmbedding` of `TopCat`, the
-closed embeddings, and proves that it is stable under the operations used to build relative cell
-complexes:
+This file introduces the morphism property {forward}`TauCeti.TopCat.isClosedEmbedding` of
+{name}`TopCat`, the closed embeddings, and proves that it is stable under the operations used to
+build relative cell complexes:
 
 * cobase change: in a pushout square, the map opposite to a closed embedding is a closed
-  embedding (`TauCeti.TopCat.isClosedEmbedding_of_isPushout`). Along the way, injectivity
-  transfers to the opposite map (`TauCeti.TopCat.injective_of_isPushout`), and when the
+  embedding ({forward}`TauCeti.TopCat.isClosedEmbedding_of_isPushout`). Along the way, injectivity
+  transfers to the opposite map ({forward}`TauCeti.TopCat.injective_of_isPushout`), and when the
   attaching map is injective, a point of one piece equals a point of the other exactly when both
-  come from the same attaching point (`TauCeti.TopCat.inl_eq_inr_iff_of_isPushout`);
+  come from the same attaching point ({forward}`TauCeti.TopCat.inl_eq_inr_iff_of_isPushout`);
 * coproducts: a coproduct of closed embeddings is a closed embedding
-  (`TauCeti.TopCat.isClosedEmbedding_sigmaMap`);
+  ({forward}`TauCeti.TopCat.isClosedEmbedding_sigmaMap`);
 * transfinite composition: if every successor map of a well-order-continuous diagram is a closed
   embedding, then so is every transition map
-  (`TauCeti.TopCat.isClosedEmbedding_map_of_isWellOrderContinuous`), so the maps from the stages
-  of a sequence of closed embeddings to its colimit are closed embeddings
-  (`TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit_of_succ`), and a transfinite composition
-  of closed embeddings is a closed embedding (the `IsStableUnderTransfiniteComposition` instance).
-  Mathlib's `MorphismProperty.TransfiniteCompositionOfShape.mem_incl_app` then shows that the map
-  from each stage of such a composition to the composite is a closed embedding.
+  ({forward}`TauCeti.TopCat.isClosedEmbedding_map_of_isWellOrderContinuous`), so the maps from the
+  stages of a sequence of closed embeddings to its colimit are closed embeddings
+  ({forward}`TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit_of_succ`), and a transfinite
+  composition of closed embeddings is a closed embedding (the
+  {name (full := CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition)}`IsStableUnderTransfiniteComposition`
+  instance). Mathlib's
+  {name (full := CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.mem_incl_app)}`MorphismProperty.TransfiniteCompositionOfShape.mem_incl_app`
+  then shows that the map from each stage of such a composition to the composite is a closed
+  embedding.
 
-The last point comes from a statement about directed colimits: if all transition maps of a
-directed diagram are closed embeddings, so are the maps to its colimit
-(`TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit`), refining the corresponding statement for
-injective maps (`TauCeti.TopCat.injective_ι_of_isColimit`).
+The last point comes from a statement about directed colimits: if all transition maps of a directed
+diagram are closed embeddings, so are the maps to its colimit
+({forward}`TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit`), refining the corresponding statement
+for injective maps ({name}`TauCeti.TopCat.injective_ι_of_isColimit`).
 
 With Mathlib's description of a relative cell complex as a transfinite composition of pushouts of
 coproducts of its basic cells, these stability properties show that a relative cell complex in
-`TopCat` whose basic cells are closed embeddings is a closed embedding; see
-`TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding`.
+{name}`TopCat` whose basic cells are closed embeddings is a closed embedding; see
+{module -checked}`TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, on the topology of cell complexes.
 -/
 
@@ -59,7 +65,7 @@ universe w u
 
 namespace TauCeti.TopCat
 
-/-- The closed embeddings, as a class of morphisms of `TopCat`. -/
+/-- The closed embeddings, as a class of morphisms of {name}`TopCat`. -/
 def isClosedEmbedding : MorphismProperty TopCat.{u} := fun _ _ f ↦ IsClosedEmbedding f
 
 @[simp]
@@ -78,8 +84,8 @@ section Pushout
 
 variable {A A' B B' : TopCat.{u}} {f : A ⟶ A'} {g : A ⟶ B} {f' : B ⟶ B'} {g' : A' ⟶ B'}
 
-/-- A subset of the corner of a pushout square in `TopCat` is closed if and only if its preimages
-under the two maps into the corner are closed. -/
+/-- A subset of the corner of a pushout square in {name}`TopCat` is closed if and only if its
+preimages under the two maps into the corner are closed. -/
 theorem isClosed_iff_of_isPushout (sq : IsPushout g f f' g') (s : Set B') :
     IsClosed s ↔ IsClosed (f' ⁻¹' s) ∧ IsClosed (g' ⁻¹' s) := by
   refine ⟨fun hs ↦ ⟨hs.preimage f'.hom.continuous, hs.preimage g'.hom.continuous⟩,
@@ -106,7 +112,7 @@ theorem inl_eq_inr_iff_of_isPushout (sq : IsPushout g f f' g') (hg : Function.In
   Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
     ((forget TopCat).map_isPushout sq).isColimit hg x y
 
-/-- In `TopCat`, the cobase change of a closed embedding is a closed embedding: in a pushout
+/-- In {name}`TopCat`, the cobase change of a closed embedding is a closed embedding: in a pushout
 square, the map opposite to a closed embedding is a closed embedding. -/
 theorem isClosedEmbedding_of_isPushout (sq : IsPushout g f f' g') (hf : IsClosedEmbedding f) :
     IsClosedEmbedding f' := by
@@ -131,7 +137,7 @@ end Pushout
 
 section Coproduct
 
-/-- In `TopCat`, a coproduct of closed embeddings is a closed embedding. -/
+/-- In {name}`TopCat`, a coproduct of closed embeddings is a closed embedding. -/
 theorem isClosedEmbedding_sigmaMap {ι : Type w} {X₁ X₂ : ι → TopCat.{u}} [HasCoproduct X₁]
     [HasCoproduct X₂] (f : ∀ i, X₁ i ⟶ X₂ i) (hf : ∀ i, IsClosedEmbedding (f i)) :
     IsClosedEmbedding (Limits.Sigma.map f) := by
@@ -168,8 +174,8 @@ end Coproduct
 
 section TransfiniteComposition
 
-/-- If all transition maps of a directed diagram in `TopCat` are closed embeddings, then so are
-the maps from the objects of the diagram to its colimit. -/
+/-- If all transition maps of a directed diagram in {name}`TopCat` are closed embeddings, then so
+are the maps from the objects of the diagram to its colimit. -/
 theorem isClosedEmbedding_ι_of_isColimit {J : Type w} [Preorder J] [IsDirectedOrder J]
     {F : J ⥤ TopCat.{u}}
     (hF : ∀ ⦃i j : J⦄ (hij : i ≤ j), IsClosedEmbedding (F.map (homOfLE hij)))
@@ -190,8 +196,8 @@ theorem isClosedEmbedding_ι_of_isColimit {J : Type w} [Preorder J] [IsDirectedO
 variable {J : Type w} [LinearOrder J] [OrderBot J] [SuccOrder J] [WellFoundedLT J]
 
 omit [OrderBot J] in
-/-- If every successor map of a well-order-continuous diagram in `TopCat` is a closed embedding,
-then so is every transition map. -/
+/-- If every successor map of a well-order-continuous diagram in {name}`TopCat` is a closed
+embedding, then so is every transition map. -/
 theorem isClosedEmbedding_map_of_isWellOrderContinuous (F : J ⥤ TopCat.{u})
     [F.IsWellOrderContinuous]
     (hF : ∀ j : J, ¬IsMax j → IsClosedEmbedding (F.map (homOfLE (Order.le_succ j))))
@@ -212,17 +218,18 @@ theorem isClosedEmbedding_map_of_isWellOrderContinuous (F : J ⥤ TopCat.{u})
         (F.isColimitOfIsWellOrderContinuous j hj) ⟨i, hij⟩
     · simpa using IsClosedEmbedding.id
 
-/-- If every successor map of a sequence in `TopCat` is a closed embedding, then so is the map from
-each stage to its colimit. -/
+/-- If every successor map of a sequence in {name}`TopCat` is a closed embedding, then so is the map
+from each stage to its colimit. -/
 theorem isClosedEmbedding_ι_of_isColimit_of_succ {F : ℕ ⥤ TopCat.{u}}
     (hF : ∀ k : ℕ, IsClosedEmbedding (F.map (homOfLE k.le_succ))) {c : Cocone F}
     (hc : IsColimit c) (k : ℕ) : IsClosedEmbedding (c.ι.app k) :=
   isClosedEmbedding_ι_of_isColimit
     (fun _ _ hij ↦ isClosedEmbedding_map_of_isWellOrderContinuous F (fun n _ ↦ hF n) hij) hc k
 
-/-- In a transfinite composition of closed embeddings in `TopCat`, the map from each stage to the
-composite is a closed embedding. Once the `IsStableUnderTransfiniteComposition` instance below is
-available, use Mathlib's `MorphismProperty.TransfiniteCompositionOfShape.mem_incl_app` instead. -/
+/-- In a transfinite composition of closed embeddings in {name}`TopCat`, the map from each stage to
+the composite is a closed embedding. Once the {name}`IsStableUnderTransfiniteComposition` instance
+below is available, use Mathlib's
+{name}`MorphismProperty.TransfiniteCompositionOfShape.mem_incl_app` instead. -/
 private theorem isClosedEmbedding_incl_app_of_transfiniteCompositionOfShape {X Y : TopCat.{u}}
     {f : X ⟶ Y} (h : isClosedEmbedding.TransfiniteCompositionOfShape J f) (j : J) :
     IsClosedEmbedding (h.incl.app j) := by

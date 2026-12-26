@@ -8,24 +8,29 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 public import TauCeti.Topology.Category.TopCat.Cech.Nerve
 import Mathlib.Topology.ContinuousMap.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nerve of a family of open sets
 
-Let `U : ι → Opens X` be a family of open subsets of a topological space `X`. Its nerve
-`TauCeti.TopCat.openCoverNerve U` is the simplicial set whose `p`-simplices are the tuples
-`a : Fin (p + 1) → ι` of indices, repetitions allowed, whose members `U (a 0), …, U (a p)` have a
-common point; faces and degeneracies forget and repeat indices.
+Let $`U : \iota \to \operatorname{Opens}(X)` be a family of open subsets of a topological space
+$`X`. Its nerve {forward_lean}`TauCeti.TopCat.openCoverNerve U` is the simplicial set whose
+$`p`-simplices are the tuples $`a : \operatorname{Fin}(p + 1) \to \iota` of indices, repetitions
+allowed, whose members $`U(a(0)), \ldots, U(a(p))` have a common point; faces and degeneracies
+forget and repeat indices.
 
-A point of the `p`-th term of the Čech nerve of `U` has a tuple of indices, the indices of the
-members through which its `p + 1` projections pass
-(`TauCeti.TopCat.openCoverNerveTuple`). Taking tuples commutes with the simplicial operators
-and is constant along connected families of points.
+A point of the $`p`-th term of the Čech nerve of $`U` has a tuple of indices, the indices of the
+members through which its $`p + 1` projections pass ({forward}`TauCeti.TopCat.openCoverNerveTuple`).
+Taking tuples commutes with the simplicial operators and is constant along connected families of
+points.
 
-A map `f : X ⟶ Y` carrying each member `U i` into the member `V (r i)` of a family of open subsets
-of `Y` induces a map of nerves, `a ↦ r ∘ a` on tuples (`TauCeti.TopCat.openCoverNerveMap`). For a
-refinement of open covers of one space, `f` is the identity. Taking tuples is natural for these
-maps and the induced maps of Čech nerves (`TauCeti.TopCat.openCoverNerveTuple_mapCechNerve_app`).
+A map $`f : X \longrightarrow Y` carrying each member $`U(i)` into the member $`V(r(i))` of a family
+of open subsets of $`Y` induces a map of nerves, $`a \mapsto r \circ a` on tuples
+({forward}`TauCeti.TopCat.openCoverNerveMap`). For a refinement of open covers of one space, $`f` is
+the identity. Taking tuples is natural for these maps and the induced maps of Čech nerves
+({forward}`TauCeti.TopCat.openCoverNerveTuple_mapCechNerve_app`).
 -/
 
 public section
@@ -41,8 +46,9 @@ namespace TauCeti.TopCat
 
 variable {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
 
-/-- The nerve of a family of open sets: its `n`-simplices are the tuples `a : Fin (n + 1) → ι` of
-indices whose members have a common point, and a map of simplices acts by precomposition. -/
+/-- The nerve of a family of open sets: its $`n`-simplices are the tuples
+$`a : \operatorname{Fin}(n + 1) \to \iota` of indices whose members have a common point, and a map
+of simplices acts by precomposition. -/
 @[expose] def openCoverNerve : SSet.{u} where
   obj n := {a : Fin (n.unop.len + 1) → ι // (openCoverTupleIntersection U a).Nonempty}
   map f := TypeCat.ofHom fun a ↦
@@ -55,8 +61,8 @@ theorem openCoverNerve_map_coe {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n)
     Subtype.val ((openCoverNerve U).map f a) = Subtype.val a ∘ f.unop.toOrderHom :=
   rfl
 
-/-- The tuple of indices of a point of the `p`-th term of the Čech nerve of a family of open
-sets: the indices of the members through which its `p + 1` projections pass. Their intersection
+/-- The tuple of indices of a point of the {lean}`p`-th term of the Čech nerve of a family of open
+sets: the indices of the members through which its $`p + 1` projections pass. Their intersection
 contains the image of the point in the ambient space. -/
 def openCoverNerveTuple {p : ℕ} (x : (openCoverArrow U).cechNerve _⦋p⦌) :
     (openCoverNerve U) _⦋p⦌ :=
@@ -67,8 +73,8 @@ def openCoverNerveTuple {p : ℕ} (x : (openCoverArrow U).cechNerve _⦋p⦌) :
         simp only [CategoryTheory.comp_apply, openCoverMap_apply] at h
         exact h ▸ (WidePullback.π (fun _ ↦ openCoverMap U) j x).2.property⟩
 
-/-- The `j`-th index of the tuple of a point of the Čech nerve is the member through which its
-`j`-th projection passes. -/
+/-- The {lean}`j`-th index of the tuple of a point of the Čech nerve is the member through which its
+{lean}`j`-th projection passes. -/
 @[simp]
 theorem openCoverNerveTuple_coe_apply {p : ℕ} (x : (openCoverArrow U).cechNerve _⦋p⦌)
     (j : Fin (p + 1)) :
@@ -116,17 +122,17 @@ variable {Y Z : TopCat.{u}} {κ τ : Type u} (V : κ → Opens Y) (W : τ → Op
   (f : X ⟶ Y) (g : Y ⟶ Z) (r : ι → κ) (s : κ → τ)
   (hf : ∀ i, Set.MapsTo f (U i) (V (r i))) (hg : ∀ j, Set.MapsTo g (V j) (W (s j)))
 
-/-- The map of nerves induced by a map of covered spaces: if `f` carries each member `U i` into
-`V (r i)`, a nerve simplex with tuple `a` goes to the nerve simplex with tuple `r ∘ a`, whose
-members meet at the image under `f` of a common point of the members of `a`. For a refinement of
-open covers of one space, `f` is the identity. -/
+/-- The map of nerves induced by a map of covered spaces: if {lean}`f` carries each member $`U(i)`
+into $`V(r(i))`, a nerve simplex with tuple $`a` goes to the nerve simplex with tuple $`r \circ a`,
+whose members meet at the image under {lean}`f` of a common point of the members of $`a`. For a
+refinement of open covers of one space, {lean}`f` is the identity. -/
 def openCoverNerveMap : openCoverNerve U ⟶ openCoverNerve V where
   app _ := TypeCat.ofHom fun a ↦
     ⟨r ∘ a.val, (a.property.image f).mono
       (mapsTo_openCoverTupleIntersection U V f r hf a.val).image_subset⟩
   naturality _ _ _ := rfl
 
-/-- The map of nerves acts on the tuple of a simplex by composition with `r`. -/
+/-- The map of nerves acts on the tuple of a simplex by composition with {lean}`r`. -/
 @[simp]
 theorem openCoverNerveMap_app_coe {n : SimplexCategoryᵒᵖ} (a : (openCoverNerve U).obj n) :
     Subtype.val ((openCoverNerveMap U V f r hf).app n a) = r ∘ Subtype.val a :=
@@ -144,8 +150,8 @@ theorem openCoverNerveMap_comp :
       openCoverNerveMap U V f r hf ≫ openCoverNerveMap V W g s hg :=
   (rfl)
 
-/-- **Taking tuples is natural.** The tuple of the image of a point of the Čech nerve of `U` under
-the map of Čech nerves induced by a map of covered spaces is the image of its tuple under the
+/-- *Taking tuples is natural.* The tuple of the image of a point of the Čech nerve of {lean}`U`
+under the map of Čech nerves induced by a map of covered spaces is the image of its tuple under the
 induced map of nerves. -/
 theorem openCoverNerveTuple_mapCechNerve_app {p : ℕ}
     (x : (openCoverArrow U).cechNerve _⦋p⦌) :

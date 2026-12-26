@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological double along a subset
 
-`TauCeti.DoubleAlong A` is the native topological pushout of the inclusion `A ↪ X` with itself.
-The subset need not be open or closed. The two copies have a common continuous retraction, the
-fold, so each copy is embedded even for arbitrary `A`. The swap exchanges the two copies and
-fixes precisely their common image, namely the image of `A`. A homeomorphism carrying `A` onto a
-subset `B` glues to a homeomorphism of the doubles (`TauCeti.DoubleAlong.congr`), which commutes
-with the swaps and the folds.
+{forward}`TauCeti.DoubleAlong` of $`A` is the native topological pushout of the inclusion
+$`A \hookrightarrow X` with itself. The subset need not be open or closed. The two copies have a
+common continuous retraction, the fold, so each copy is embedded even for arbitrary $`A`. The swap
+exchanges the two copies and fixes precisely their common image, namely the image of $`A`. A
+homeomorphism carrying $`A` onto a subset $`B` glues to a homeomorphism of the doubles
+({forward}`TauCeti.DoubleAlong.congr`), which commutes with the swaps and the folds.
 
-Closedness of `A` is reserved for the separation and countability results in `Separation`.
-This construction concerns topological spaces: an analytic doubled atlas and an antiholomorphic
-involution require additional chart compatibility.
+Closedness of $`A` is reserved for the separation and countability results in the companion
+Separation file. This construction concerns topological spaces: an analytic doubled atlas and an
+antiholomorphic involution require additional chart compatibility.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, the double of a
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, the double of a
   bordered Riemann surface.
 -/
 
@@ -310,13 +313,13 @@ section Congr
 variable {A} {Y : Type v} [TopologicalSpace Y] (e : X ≃ₜ Y) {B : Set Y} (h : e '' A = B)
 
 include h in
-/-- The two sheet maps of `DoubleAlong B`, composed with a homeomorphism carrying `A` onto `B`,
-agree on `A`. -/
+/-- The two sheet maps of {lean}`DoubleAlong B`, composed with a homeomorphism carrying {lean}`A`
+onto {lean}`B`, agree on {lean}`A`. -/
 private theorem inl_comp_eq_inr_comp (x : A) : inl B (e x) = inr B (e x) :=
   inl_coe_eq_inr B ⟨e x, h ▸ mem_image_of_mem e x.property⟩
 
-/-- Two copies of a homeomorphism that carries `A` onto `B` glue to a homeomorphism of the
-doubles. -/
+/-- Two copies of a homeomorphism that carries {lean}`A` onto {lean}`B` glue to a homeomorphism of
+the doubles. -/
 noncomputable def congr : DoubleAlong A ≃ₜ DoubleAlong B where
   toFun := desc A ((inl B).comp e.toContinuousMap) ((inr B).comp e.toContinuousMap)
     fun x ↦ by simpa using inl_comp_eq_inr_comp e h x

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinite topology under pullbacks
 
-Pulling back the cofinite topology `TopologicalSpace.cofinite` along an injective map recovers the
-cofinite topology on the domain (`Function.Injective.induced_cofinite`).
+Pulling back the cofinite topology {name}`TopologicalSpace.cofinite` along an injective map recovers
+the cofinite topology on the domain ({forward}`Function.Injective.induced_cofinite`).
 
 ## Main results
 
-* `Function.Injective.induced_cofinite`: an injective map induces `TopologicalSpace.cofinite` from
-  `TopologicalSpace.cofinite`.
+* {forward}`Function.Injective.induced_cofinite`: an injective map induces
+  {name}`TopologicalSpace.cofinite` from {name}`TopologicalSpace.cofinite`.
 -/
 
 public section

@@ -8,24 +8,27 @@ module
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic
 public import TauCeti.Topology.Homeomorph.Quotient
 
+set_option doc.verso true
+
 /-!
 # The coarse space of an action groupoid
 
-The native orbit quotient `MulAction.orbitRel.Quotient G X` is homeomorphic to the quotient
-of `CategoryTheory.ActionCategory G X` by isomorphism. The homeomorphism upgrades
-`CategoryTheory.ActionCategory.orbitQuotientEquivIsomorphismClasses` using the transported
+The native orbit quotient {name}`MulAction.orbitRel.Quotient` of $`G` acting on $`X` is
+homeomorphic to the quotient of the action category {name}`CategoryTheory.ActionCategory` of
+$`G` and $`X` by isomorphism. The homeomorphism upgrades
+{name}`CategoryTheory.ActionCategory.orbitQuotientEquivIsomorphismClasses` using the transported
 object topology. This comparison needs no continuity assumption on the action: both spaces
 have the quotient topology from the same object space and orbit relation.
 
 This identifies the categorical coarse topology with the usual orbit topology without
-identifying the objects with `X` definitionally or forgetting labels of ineffective arrows.
+identifying the objects with $`X` definitionally or forgetting labels of ineffective arrows.
 For a continuous discrete-group action the source is continuous and the target is open;
-properness then gives a Hausdorff coarse space, which is also paracompact when `X` is
+properness then gives a Hausdorff coarse space, which is also paracompact when $`X` is
 locally compact and second countable.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section

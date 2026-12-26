@@ -8,40 +8,44 @@ module
 public import TauCeti.Topology.ComplexProjectiveSpace.Basic
 public import TauCeti.Topology.CWComplex.Classical.ComplexProjective
 public import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion `CPⁿ ⊆ CPⁿ⁺¹`
+# The inclusion $`CP^n \subseteq CP^{n+1}`
 
 Appending a zero last coordinate is Mathlib's linear isometry
-`LinearIsometry.piLpExtendByZero 2 ℂ ℂ (Fin.castLEEmb _) : ℂⁿ⁺¹ → ℂⁿ⁺²`, the zero extension along
-`Fin.castLE`. It carries unit vectors to
-unit vectors (`TauCeti.ComplexProjectiveSpace.sphereInclusion`) and commutes with unit complex
-scalars, so it descends to the sphere-quotient models of complex projective space: the inclusion
-`TauCeti.ComplexProjectiveSpace.inclusion n : CPⁿ → CPⁿ⁺¹`, a closed embedding
-(`TauCeti.ComplexProjectiveSpace.isClosedEmbedding_inclusion`). Its image consists of the classes
-of the unit vectors whose last coordinate vanishes
-(`TauCeti.ComplexProjectiveSpace.mk_mem_range_inclusion_iff`).
+{name}`LinearIsometry.piLpExtendByZero` (in $`L^2` norm, over $`\mathbb{C}`) from
+$`\mathbb{C}^{n+1}` to $`\mathbb{C}^{n+2}`, the zero extension along {name}`Fin.castLE`. It
+carries unit vectors to unit vectors
+({forward}`TauCeti.ComplexProjectiveSpace.sphereInclusion`) and commutes with unit complex scalars,
+so it descends to the sphere-quotient models of complex projective space: the inclusion
+{forward}`TauCeti.ComplexProjectiveSpace.inclusion` at $`n`, a map $`CP^n \to CP^{n+1}` and a
+closed embedding ({forward}`TauCeti.ComplexProjectiveSpace.isClosedEmbedding_inclusion`). Its image
+consists of the classes of the unit vectors whose last coordinate vanishes
+({forward}`TauCeti.ComplexProjectiveSpace.mk_mem_range_inclusion_iff`).
 
-In the CW structure `TauCeti.ComplexProjectiveSpace.cwComplex (n + 1)`, the cells of dimension
-`2i` are the classes of the unit vectors whose last nonzero coordinate is the `i`-th. So the cells
-of dimension at most `2n + 1` make up the image of `CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.skeletonLT_eq_range_inclusion`), and adding the single cell of
-dimension `2n + 2` gives all of `CPⁿ⁺¹`
-(`TauCeti.ComplexProjectiveSpace.skeletonLT_cwComplex_eq_univ`, for the CW structure alone).
+In the CW structure {forward_lean}`TauCeti.ComplexProjectiveSpace.cwComplex (n + 1)`, the cells of
+dimension $`2i` are the classes of the unit vectors whose last nonzero coordinate is the $`i`-th. So
+the cells of dimension at most $`2n + 1` make up the image of $`CP^n`
+({forward}`TauCeti.ComplexProjectiveSpace.skeletonLT_eq_range_inclusion`), and adding the single
+cell of dimension $`2n + 2` gives all of $`CP^{n+1}`
+({name}`TauCeti.ComplexProjectiveSpace.skeletonLT_cwComplex_eq_univ`, for the CW structure alone).
 
-These inclusions model the finite stages of the infinite complex projective space `CP∞`.
+These inclusions model the finite stages of the infinite complex projective space $`CP^\infty`.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.inclusion`: the inclusion `CPⁿ → CPⁿ⁺¹`.
-* `TauCeti.ComplexProjectiveSpace.mk_mem_range_inclusion_iff`: its image.
-* `TauCeti.ComplexProjectiveSpace.skeletonLT_eq_range_inclusion`: `CPⁿ` is the
-  `(2n + 1)`-skeleton of `CPⁿ⁺¹`.
+* {forward}`TauCeti.ComplexProjectiveSpace.inclusion`: the inclusion $`CP^n \to CP^{n+1}`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mk_mem_range_inclusion_iff`: its image.
+* {forward}`TauCeti.ComplexProjectiveSpace.skeletonLT_eq_range_inclusion`: $`CP^n` is the
+  $`(2n + 1)`-skeleton of $`CP^{n+1}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, Example 0.6 (`CPⁿ⁺¹` as `CPⁿ` with a `2(n + 1)`-cell attached).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, Example 0.6 ($`CP^{n+1}` as $`CP^n` with a $`2(n + 1)`-cell attached).
 -/
 
 public section
@@ -54,7 +58,7 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable (n : ℕ)
 
-/-- Appending a zero last coordinate, `ℂⁿ⁺¹ → ℂⁿ⁺²`, on unit vectors. -/
+/-- Appending a zero last coordinate, $`\mathbb{C}^{n+1} \to \mathbb{C}^{n+2}`, on unit vectors. -/
 def sphereInclusion (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     sphere (0 : EuclideanSpace ℂ (Fin (n + 2))) 1 :=
   ⟨LinearIsometry.piLpExtendByZero 2 ℂ ℂ (Fin.castLEEmb (Nat.le_succ (n + 1))) x, by
@@ -79,16 +83,16 @@ theorem sphereInclusion_injective : Function.Injective (sphereInclusion n) := fu
   Subtype.ext ((LinearIsometry.piLpExtendByZero 2 ℂ ℂ _).injective (congrArg Subtype.val h))
 
 /-- Appending a zero last coordinate is a closed embedding of unit spheres
-`S²ⁿ⁺¹ → S²ⁿ⁺³`. -/
+$`S^{2n+1} \to S^{2n+3}`. -/
 theorem isClosedEmbedding_sphereInclusion : IsClosedEmbedding (sphereInclusion n) :=
   (continuous_sphereInclusion n).isClosedEmbedding (sphereInclusion_injective n)
 
-/-- The only index `j` of `Fin (n + 2)` with `n + 1 ≤ j` is the last one. -/
+/-- The only index {lean}`j` of {lean}`Fin (n + 2)` with $`n + 1 \le j` is the last one. -/
 private theorem eq_last_of_le (j : Fin (n + 2)) (hj : n + 1 ≤ (j : ℕ)) : j = Fin.last (n + 1) :=
   Fin.ext (by have := j.is_lt; rw [Fin.val_last]; omega)
 
-/-- **The inclusion `CPⁿ → CPⁿ⁺¹`**, sending the class of a unit vector `x` to the class of
-`(x, 0)` (`TauCeti.ComplexProjectiveSpace.inclusion_mk`). -/
+/-- *The inclusion $`CP^n \to CP^{n+1}`*, sending the class of a unit vector $`x` to the class of
+$`(x, 0)` ({forward}`TauCeti.ComplexProjectiveSpace.inclusion_mk`). -/
 def inclusion : C(ComplexProjectiveSpace n, ComplexProjectiveSpace (n + 1)) where
   toFun := ComplexProjectiveSpace.lift n (fun x ↦ mk (n + 1) (sphereInclusion n x))
     fun c x ↦ by rw [sphereInclusion_smul, mk_smul]
@@ -98,13 +102,16 @@ def inclusion : C(ComplexProjectiveSpace n, ComplexProjectiveSpace (n + 1)) wher
         continuous_subtypeVal).subtype_mk _).congr fun x ↦
         (ComplexProjectiveSpace.lift_mk n _ _ x).symm
 
-/-- The inclusion `CPⁿ → CPⁿ⁺¹` sends the class of a unit vector `x` to the class of `(x, 0)`. -/
+/-- The inclusion $`CP^n \to CP^{n+1}` sends the class of a unit vector {lean}`x` to the class of
+$`(x, 0)`. -/
 @[simp]
 theorem inclusion_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     inclusion n (mk n x) = mk (n + 1) (sphereInclusion n x) :=
   ComplexProjectiveSpace.lift_mk n _ _ x
 
-/-- The inclusion `CPⁿ → CPⁿ⁺¹` is injective: if `(x, 0) = c • (y, 0)` then `x = c • y`. -/
+/-- The inclusion $`CP^n \to CP^{n+1}` is injective: if $`(x, 0) = c \cdot (y, 0)` then
+$`x = c \cdot y`.
+-/
 theorem inclusion_injective : Function.Injective (inclusion n) := by
   intro p q h
   induction p using ComplexProjectiveSpace.inductionOn with | h x => ?_
@@ -116,11 +123,11 @@ theorem inclusion_injective : Function.Injective (inclusion n) := by
     ((LinearIsometry.piLpExtendByZero 2 ℂ ℂ (Fin.castLEEmb (Nat.le_succ (n + 1)))).injective
       (congrArg Subtype.val hc))⟩
 
-/-- The inclusion `CPⁿ → CPⁿ⁺¹` is a closed embedding. -/
+/-- The inclusion $`CP^n \to CP^{n+1}` is a closed embedding. -/
 theorem isClosedEmbedding_inclusion : IsClosedEmbedding (inclusion n) :=
   (inclusion n).continuous.isClosedEmbedding (inclusion_injective n)
 
-/-- **The image of `CPⁿ` in `CPⁿ⁺¹`** consists of the classes of the unit vectors whose last
+/-- *The image of $`CP^n` in $`CP^{n+1}`* consists of the classes of the unit vectors whose last
 coordinate vanishes. -/
 theorem mk_mem_range_inclusion_iff (y : sphere (0 : EuclideanSpace ℂ (Fin (n + 2))) 1) :
     mk (n + 1) y ∈ range (inclusion n) ↔
@@ -142,8 +149,8 @@ theorem mk_mem_range_inclusion_iff (y : sphere (0 : EuclideanSpace ℂ (Fin (n +
     · rw [inclusion_mk]
       exact congrArg (mk (n + 1)) (Subtype.ext hv)
 
-/-- **`CPⁿ` is the `(2n + 1)`-skeleton of `CPⁿ⁺¹`**: the cells of `CPⁿ⁺¹` of dimension below
-`2n + 2` make up the image of the inclusion `CPⁿ → CPⁿ⁺¹`. -/
+/-- *$`CP^n` is the $`(2n + 1)`-skeleton of $`CP^{n+1}`*: the cells of $`CP^{n+1}` of dimension
+below $`2n + 2` make up the image of the inclusion $`CP^n \to CP^{n+1}`. -/
 theorem skeletonLT_eq_range_inclusion :
     letI := cwComplex (n + 1)
     (skeletonLT (univ : Set (ComplexProjectiveSpace (n + 1))) ((2 * n + 2 : ℕ) : ℕ∞) :

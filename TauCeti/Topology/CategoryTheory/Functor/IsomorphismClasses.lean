@@ -8,23 +8,25 @@ module
 public import TauCeti.CategoryTheory.IsomorphismClasses
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse maps of refinement functors
 
 Give the isomorphism classes of a category the quotient topology from its objects. A functor
-continuous on objects induces a continuous map on these quotients. If its object map is a
-quotient map, so is the induced map. Consequently a full functor reflecting isomorphisms whose
-object map is quotient induces a homeomorphism
-`CategoryTheory.Functor.isomorphismClassesHomeomorph`. This covers fully faithful functors and
-full functors out of groupoids. In particular this applies to fully faithful refinements with
-open surjective object map. The object map need not be surjective: a full, essentially surjective
-functor reflecting isomorphisms whose continuous object map becomes open after projecting to the
-target's isomorphism classes also induces a homeomorphism
-(`CategoryTheory.Functor.isHomeomorph_isomorphismClasses_map`).
-A full functor reflecting isomorphisms whose object map is continuous and closed, with range
-closed under isomorphisms, induces a closed embedding
-(`CategoryTheory.Functor.isClosedEmbedding_isomorphismClasses_map`).
+continuous on objects induces a continuous map on these quotients. If its object map is a quotient
+map, so is the induced map. Consequently a full functor reflecting isomorphisms whose object map is
+quotient induces a homeomorphism {forward}`CategoryTheory.Functor.isomorphismClassesHomeomorph`.
+This covers fully faithful functors and full functors out of groupoids. In particular this applies
+to fully faithful refinements with open surjective object map. The object map need not be
+surjective: a full, essentially surjective functor reflecting isomorphisms whose continuous object
+map becomes open after projecting to the target's isomorphism classes also induces a homeomorphism
+({forward}`CategoryTheory.Functor.isHomeomorph_isomorphismClasses_map`). A full functor reflecting
+isomorphisms whose object map is continuous and closed, with range closed under isomorphisms,
+induces a closed embedding
+({forward}`CategoryTheory.Functor.isClosedEmbedding_isomorphismClasses_map`).
 
 For groupoids these quotients are the coarse spaces. The construction keeps all arrows and
 requires no faithfulness of an isotropy action. It does not require a continuous choice of
@@ -33,7 +35,7 @@ isomorphic functors, as required when comparing different refinements of a prese
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Sections 2–3.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Sections 2–3.
 -/
 
 public noncomputable section
@@ -99,11 +101,12 @@ theorem isClosedEmbedding_isomorphismClasses_map (F : C ⥤ D) [F.Full] [F.Refle
 
 /-- A full, essentially surjective functor reflecting isomorphisms induces a homeomorphism of
 isomorphism classes when its object map is continuous and becomes open after projecting to the
-isomorphism classes of `D`. Unlike `isomorphismClassesHomeomorph`, the object map need not be
-surjective: it suffices that it meets every isomorphism class. For a groupoid `D` with continuous
-source and open target, this applies to the induced functor from the pullback along a continuous
-open map whose image meets every orbit
-(`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`). -/
+isomorphism classes of {lean}`D`. Unlike {forward}`isomorphismClassesHomeomorph`, the object map
+need not be surjective: it suffices that it meets every isomorphism class. For a groupoid {lean}`D`
+with continuous source and open target, this applies to the induced functor from the pullback along
+a continuous open map whose image meets every orbit
+({name (scope := "TauCeti.Topology.CategoryTheory.InducedCategory")}`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`).
+-/
 theorem isHomeomorph_isomorphismClasses_map (F : C ⥤ D) [F.Full] [F.ReflectsIsomorphisms]
     [F.EssSurj] (hF : Continuous F.obj)
     (hF' : IsOpenMap (Quotient.mk (isIsomorphicSetoid D) ∘ F.obj)) :

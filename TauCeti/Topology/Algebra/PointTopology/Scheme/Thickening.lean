@@ -7,37 +7,45 @@ module
 
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Reduction
 public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thickenings on scheme-valued points
 
-A thickening `i : Z ⟶ X` over `Spec k`, that is, a surjective closed immersion, is bijective
-on `R`-points when the coefficient ring `R` is reduced: a point `Spec R ⟶ X` kills the
-nilpotent sections of `X`, hence the ideal sheaf of `i`, and so lifts uniquely along `i`. A
-thickening induces a homeomorphism of point spaces over a reduced local coefficient ring with
-continuous multiplication, open units and continuous inversion on its units, such as `ℂ`.
-Indeed, the lift of points along `i` is the lift to the reduction `X.nilradical.subscheme`,
-which is continuous, followed by the map induced by the lift of `X.nilradical.subschemeι`
-along `i`.
+A thickening $`i : Z \longrightarrow X` over $`\operatorname{Spec} k`, that is, a surjective closed
+immersion, is bijective on $`R`-points when the coefficient ring $`R` is reduced: a point
+$`\operatorname{Spec} R \longrightarrow X` kills the nilpotent sections of $`X`, hence the ideal
+sheaf of $`i`, and so lifts uniquely along $`i`. A thickening induces a homeomorphism of point
+spaces over a reduced local coefficient ring with continuous multiplication, open units and
+continuous inversion on its units, such as $`\mathbb{C}`. Indeed, the lift of points along $`i` is
+the lift to the reduction {name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of
+{name}`AlgebraicGeometry.Scheme.nilradical` of $`X`, which is continuous, followed by the map
+induced by the lift of {lean}`fun X : AlgebraicGeometry.Scheme => X.nilradical.subschemeι` along
+$`i`.
 
-This generalises the reduction `X.nilradical.subscheme ⟶ X`, a thickening, for which
-`TauCeti.SchemePointTopology.reductionHomeomorph` gives the homeomorphism of points directly.
-No finiteness or separation hypothesis on the schemes is needed. Reducedness of `R` is
-needed: over the dual numbers `R = ℂ[ε]/(ε²)`, the identity of `Spec R` is an `R`-point of
-`Spec R` which does not factor through its reduction `Spec ℂ`.
+This generalises the reduction {name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι` of
+{name}`AlgebraicGeometry.Scheme.nilradical` of $`X`, from
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` to $`X`, a thickening, for which
+{name}`TauCeti.SchemePointTopology.reductionHomeomorph` gives the homeomorphism of points directly.
+No finiteness or separation hypothesis on the schemes is needed. Reducedness of $`R` is needed: over
+the dual numbers $`R = \mathbb{C}[\varepsilon]/(\varepsilon^2)`, the identity of
+$`\operatorname{Spec} R` is an $`R`-point of $`\operatorname{Spec} R` which does not factor through
+its reduction $`\operatorname{Spec} \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.map_bijective_of_isThickening`: a thickening is bijective on
+* {forward}`TauCeti.SchemePointTopology.map_bijective_of_isThickening`: a thickening is bijective on
   points with reduced coefficients.
-* `TauCeti.SchemePointTopology.isHomeomorph_map_of_isThickening` and
-  `TauCeti.SchemePointTopology.homeomorphOfIsThickening`: it is a homeomorphism on points.
+* {forward}`TauCeti.SchemePointTopology.isHomeomorph_map_of_isThickening` and
+  {forward}`TauCeti.SchemePointTopology.homeomorphOfIsThickening`: it is a homeomorphism on points.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII, §1.1 and
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII, §1.1 and
   Proposition 2.1, pp. 239–242.
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1, pp. 3–4.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1, pp. 3–4.
 -/
 
 public section

@@ -7,41 +7,45 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic families of points of subschemes
 
-A family of points of a scheme `X` is analytic when the values of the regular functions along it
-are analytic (`TauCeti.SchemePointTopology.IsAnalyticFamilyAt`), and its image under a morphism
-`g : X ⟶ Y` is then analytic (`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.map`). For an
-immersion `g` the converse holds: a family of points of a locally closed subscheme is analytic
-exactly when it is analytic as a family of points of the ambient scheme. Near a point, every
-regular function on `X` is the restriction of a regular function on `Y`: for a closed immersion,
-restriction of sections over an affine open is surjective, and an open immersion identifies the
-sections over an open of `X` with those over its image. An immersion is a closed immersion into
-an open subscheme (`AlgebraicGeometry.Scheme.Hom.liftCoborder`).
+A family of points of a scheme $`X` is analytic when the values of the regular functions along it
+are analytic ({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt`), and its image under a
+morphism $`g : X \longrightarrow Y` is then analytic
+({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.map`). For an immersion $`g` the converse
+holds: a family of points of a locally closed subscheme is analytic exactly when it is analytic as a
+family of points of the ambient scheme. Near a point, every regular function on $`X` is the
+restriction of a regular function on $`Y`: for a closed immersion, restriction of sections over an
+affine open is surjective, and an open immersion identifies the sections over an open of $`X` with
+those over its image. An immersion is a closed immersion into an open subscheme
+({name}`AlgebraicGeometry.Scheme.Hom.liftCoborder`).
 
 So the analyticity of a family of points of a locally closed subscheme of an affine scheme
-`Spec A` is that of the coordinates `z ↦ φ z a`, `a ∈ A`
-(`TauCeti.SchemePointTopology.isAnalyticFamilyAt_homEquivAlgHom_symm_iff`).
+$`\operatorname{Spec} A` is that of the coordinates $`z \mapsto \varphi z a`, $`a \in A`
+({name}`TauCeti.SchemePointTopology.isAnalyticFamilyAt_homEquivAlgHom_symm_iff`).
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_surjective_app`: analyticity descends
-  along `g` near a point at which the sections of `X` over an affine neighbourhood are
-  restrictions of sections of `Y`.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isClosedImmersion`,
-  `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isOpenImmersion`,
-  `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isImmersion`: analyticity descends
-  along closed, open and locally closed immersions.
-* `TauCeti.SchemePointTopology.isAnalyticFamilyAt_map_iff`: for an immersion, a family of points
-  is analytic exactly when its image is.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_surjective_app`: analyticity
+  descends along $`g` near a point at which the sections of $`X` over an affine neighbourhood are
+  restrictions of sections of $`Y`.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isClosedImmersion`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isOpenImmersion`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.of_map_of_isImmersion`: analyticity
+  descends along closed, open and locally closed immersions.
+* {forward}`TauCeti.SchemePointTopology.isAnalyticFamilyAt_map_iff`: for an immersion, a family of
+  points is analytic exactly when its image is.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, 1977,
-  Exercise II.3.11(b): a closed subscheme of an affine scheme `Spec A` is `Spec A/𝔞`, so the
-  regular functions on it are restrictions.
+* R. Hartshorne, _Algebraic Geometry_, Graduate Texts in Mathematics 52, Springer, 1977, Exercise
+  II.3.11(b): a closed subscheme of an affine scheme $`\operatorname{Spec} A` is
+  $`\operatorname{Spec} A/\mathfrak{a}`, so the regular functions on it are restrictions.
 -/
 
 public section
@@ -59,10 +63,11 @@ variable {k 𝕜 : Type u} [CommRing k] [NontriviallyNormedField 𝕜] [Algebra 
 
 namespace IsAnalyticFamilyAt
 
-/-- **Descending analyticity along a morphism.** Let `g : X ⟶ Y` be a morphism over the base and
-`W` an open of `Y` such that `g⁻¹(W)` is an affine neighbourhood of the point `φ w` on which every
-section of `X` is the restriction of a section of `Y` over `W`. If the image of the family `φ` in
-`Y` is analytic at `w`, then so is `φ`. -/
+/-- *Descending analyticity along a morphism.* Let $`g : X \longrightarrow Y` be a morphism over the
+base and {lean}`W` an open of {lean}`Y` such that $`g^{-1}(W)` is an affine neighbourhood of the
+point {lean}`φ w` on which every section of {lean}`X` is the restriction of a section of {lean}`Y`
+over {lean}`W`. If the image of the family {lean}`φ` in {lean}`Y` is analytic at {lean}`w`, then so
+is {lean}`φ`. -/
 theorem of_map_of_surjective_app (g : X ⟶ Y) (hg : g ≫ fY = f)
     (hφ : IsAnalyticFamilyAt (fun z ↦ SchemePointTopology.map g hg (φ z)) w) {W : Y.Opens}
     (hW : IsAffineOpen (g ⁻¹ᵁ W)) (hw : (φ w).val (closedPoint 𝕜) ∈ g ⁻¹ᵁ W)
@@ -74,9 +79,9 @@ theorem of_map_of_surjective_app (g : X ⟶ Y) (hg : g ≫ fY = f)
     exact hw
   simpa only [map_val, Scheme.Hom.sectionValue_comp] using isAnalyticFamilyAt_iff.1 hφ W hw' t
 
-/-- **Analyticity descends along closed immersions.** A family of points of a closed subscheme is
-analytic at `w` if its image in the ambient scheme is: on an affine open of the ambient scheme,
-every regular function on the subscheme is a restriction. -/
+/-- *Analyticity descends along closed immersions.* A family of points of a closed subscheme is
+analytic at {lean}`w` if its image in the ambient scheme is: on an affine open of the ambient
+scheme, every regular function on the subscheme is a restriction. -/
 theorem of_map_of_isClosedImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsClosedImmersion g]
     (hφ : IsAnalyticFamilyAt (fun z ↦ SchemePointTopology.map g hg (φ z)) w) :
     IsAnalyticFamilyAt φ w := by
@@ -84,8 +89,8 @@ theorem of_map_of_isClosedImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsClosedI
     (x := g ((φ w).val (closedPoint 𝕜))) (U := ⊤) trivial
   exact hφ.of_map_of_surjective_app g hg (hW.preimage g) hw (g.app_surjective W hW)
 
-/-- **Analyticity descends along open immersions.** A family of points of an open subscheme is
-analytic at `w` if its image in the ambient scheme is: the regular functions on an open of the
+/-- *Analyticity descends along open immersions.* A family of points of an open subscheme is
+analytic at {lean}`w` if its image in the ambient scheme is: the regular functions on an open of the
 subscheme are those on its image. -/
 theorem of_map_of_isOpenImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsOpenImmersion g]
     (hφ : IsAnalyticFamilyAt (fun z ↦ SchemePointTopology.map g hg (φ z)) w) :
@@ -97,8 +102,8 @@ theorem of_map_of_isOpenImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsOpenImmer
   · rwa [Scheme.Hom.preimage_image_eq]
   · rwa [Scheme.Hom.preimage_image_eq]
 
-/-- **Analyticity descends along immersions.** A family of points of a locally closed subscheme
-is analytic at `w` if its image in the ambient scheme is. The immersion is a closed immersion
+/-- *Analyticity descends along immersions.* A family of points of a locally closed subscheme
+is analytic at {lean}`w` if its image in the ambient scheme is. The immersion is a closed immersion
 into an open subscheme, along both of which analyticity descends. -/
 theorem of_map_of_isImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsImmersion g]
     (hφ : IsAnalyticFamilyAt (fun z ↦ SchemePointTopology.map g hg (φ z)) w) :
@@ -112,8 +117,9 @@ theorem of_map_of_isImmersion (g : X ⟶ Y) (hg : g ≫ fY = f) [IsImmersion g]
 
 end IsAnalyticFamilyAt
 
-/-- **Analytic families of points of a locally closed subscheme.** For an immersion `g : X ⟶ Y`
-over the base, a family of points of `X` is analytic at `w` exactly when its image in `Y` is. -/
+/-- *Analytic families of points of a locally closed subscheme.* For an immersion
+$`g : X \longrightarrow Y` over the base, a family of points of {lean}`X` is analytic at {lean}`w`
+exactly when its image in {lean}`Y` is. -/
 @[simp]
 theorem isAnalyticFamilyAt_map_iff (g : X ⟶ Y) (hg : g ≫ fY = f) [IsImmersion g] :
     IsAnalyticFamilyAt (fun z ↦ map g hg (φ z)) w ↔ IsAnalyticFamilyAt φ w :=

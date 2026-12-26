@@ -9,72 +9,77 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import TauCeti.Algebra.AlgebraicGroup.BaseChange.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 public import TauCeti.Topology.Algebra.PointTopology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological group of points of an affine group scheme
 
-Let `H` be a Hopf algebra over `k` and `R` a commutative topological `k`-algebra. The points
-`WithConv (H →ₐ[k] R)` form a group under convolution, with `(f * g)(h) = ∑ f(h₍₁₎) * g(h₍₂₎)` and
-`f⁻¹ = f ∘ S` for the antipode `S`. When `H` is commutative, these are the `R`-points of the affine
-group scheme `Spec H`. With the point topology, the coarsest topology making every evaluation
-continuous, this group is a topological group. Each value of a product is a finite sum of products
-of values of the factors, so multiplication is continuous when `R` is a topological semiring; each
-value of an inverse is a value of the point itself, so inversion is continuous for every topology
-on `R`. The coefficients `R` must be commutative, but `H` need not be, and no finiteness or
-separation hypothesis on `H` or `R` is needed.
+Let $`H` be a Hopf algebra over $`k` and $`R` a commutative topological $`k`-algebra. The points,
+{name}`WithConv` of the $`k`-algebra homomorphisms $`H \to R`, form a group under convolution, with
+$`(f * g)(h) = \sum f(h_{(1)}) * g(h_{(2)})` and $`f^{-1} = f \circ S` for the antipode $`S`. When
+$`H` is commutative, these are the $`R`-points of the affine group scheme $`\operatorname{Spec} H`.
+With the point topology, the coarsest topology making every evaluation continuous, this group is a
+topological group. Each value of a product is a finite sum of products of values of the factors, so
+multiplication is continuous when $`R` is a topological semiring; each value of an inverse is a
+value of the point itself, so inversion is continuous for every topology on $`R`. The coefficients
+$`R` must be commutative, but $`H` need not be, and no finiteness or separation hypothesis on $`H`
+or $`R` is needed.
 
-This is the topology on rational points used for groups of points over local fields and adeles:
-for an affine group `G` over a nonarchimedean local field `E`, the group `G(E)` is a topological
-group in this way, as is `𝒢(O)` for an affine group `𝒢` over the valuation ring `O` of `E`. When
-`G` is of finite type over `E`, the points are locally compact
-(`TauCeti.PointTopology.locallyCompactSpace_of_finiteType`), so these topological groups carry
+This is the topology on rational points used for groups of points over local fields and adeles: for
+an affine group $`G` over a nonarchimedean local field $`E`, the group $`G(E)` is a topological
+group in this way, as is $`\mathcal{G}(O)` for an affine group $`\mathcal{G}` over the valuation
+ring $`O` of $`E`. When $`G` is of finite type over $`E`, the points are locally compact
+({name}`TauCeti.PointTopology.locallyCompactSpace_of_finiteType`), so these topological groups carry
 the Haar measures and the open subgroups of local representation theory. Without a finiteness
 hypothesis the points need not be locally compact: for a polynomial ring in infinitely many
-variables they form an infinite product of copies of `E`.
+variables they form an infinite product of copies of $`E`.
 
 The group of points is functorial in both variables, and the induced maps are continuous: a
-bialgebra map `H₁ → H₂` induces the continuous homomorphism `BialgHom.mapDomain` from the points of
-`H₂` to those of `H₁`, and a continuous algebra map `R → R'` of coefficients induces the continuous
-homomorphism `AlgHom.mapValue`. Since the group of points carries the point topology of the
-underlying homomorphisms, `AlgHom.mapValue ψ` is an embedding or a closed embedding whenever `ψ`
-is, and an open embedding when `ψ` is and the coordinate algebra is of finite type. An
-isomorphism of topological coefficient algebras induces an isomorphism of topological monoids of
-points. No topology on the source of `ψ` is needed to locate its points among those with values in
-the target: when `ψ` is injective with closed image, its image on points is closed, and when the
-image of `ψ` is discrete and the coordinate algebra is commutative of finite type, its image on
-points is discrete. This is how the rational points of an affine group over a number field sit in
-its adelic points.
+bialgebra map $`H_1 \to H_2` induces the continuous homomorphism {name}`BialgHom.mapDomain` from the
+points of $`H_2` to those of $`H_1`, and a continuous algebra map $`R \to R'` of coefficients
+induces the continuous homomorphism {name}`AlgHom.mapValue`. Since the group of points carries the
+point topology of the underlying homomorphisms, {name}`AlgHom.mapValue` along $`\psi` is an
+embedding or a closed embedding whenever $`\psi` is, and an open embedding when $`\psi` is and the
+coordinate algebra is of finite type. An isomorphism of topological coefficient algebras induces an
+isomorphism of topological monoids of points. No topology on the source of $`\psi` is needed to
+locate its points among those with values in the target: when $`\psi` is injective with closed
+image, its image on points is closed, and when the image of $`\psi` is discrete and the coordinate
+algebra is commutative of finite type, its image on points is discrete. This is how the rational
+points of an affine group over a number field sit in its adelic points.
 
 ## Main declarations
 
-* `TauCeti.PointTopology.instContinuousMulWithConv`: the convolution product on the points of a
-  bialgebra is continuous.
-* `TauCeti.PointTopology.instContinuousInvWithConv`: the convolution inverse on the points of a
-  Hopf algebra is continuous.
-* `TauCeti.PointTopology.isTopologicalGroup`: the points of a Hopf algebra form a topological
-  group.
-* `BialgHom.continuous_mapDomain` and `AlgHom.continuous_mapValue`: functoriality of the points is
-  continuous in the coordinate algebra and in continuous maps of coefficients.
-* `AlgHom.isEmbedding_mapValue`, `AlgHom.isClosedEmbedding_mapValue` and
-  `AlgHom.isOpenEmbedding_mapValue`: change of coefficients along an embedding, closed embedding
-  or open embedding of coefficient rings.
-* `AlgHom.isClosed_range_mapValue` and `AlgHom.isDiscrete_range_mapValue`: change of
-  coefficients along an injective map with closed, respectively discrete, image.
-* `BialgHom.isEmbedding_mapDomain_of_surjective`: a surjection of coordinate bialgebras induces
-  an embedding of point spaces.
-* `BialgHom.isClosedEmbedding_mapDomain_of_surjective`: a closed immersion of affine groups induces
-  a closed embedding of groups of points over a T1 ring.
-* `ContinuousAlgEquiv.mapValueContinuousMulEquiv`: change of coefficients along an isomorphism of
-  topological coefficient algebras, as an isomorphism of topological monoids of points.
-* `BialgEquiv.mapDomainContinuousMulEquiv`: pre-composition with an isomorphism of bialgebras, as
-  an isomorphism of topological monoids of points.
-* `TauCeti.PointTopology.coe_baseChangeConvHomeomorph_symm`: for a bialgebra, the inverse of the
-  base-change homeomorphism of points is the convolution-monoid isomorphism
-  `AlgHom.baseChangePointsMulEquiv`.
+* {forward}`TauCeti.PointTopology.instContinuousMulWithConv`: the convolution product on the points
+  of a bialgebra is continuous.
+* {forward}`TauCeti.PointTopology.instContinuousInvWithConv`: the convolution inverse on the points
+  of a Hopf algebra is continuous.
+* {forward}`TauCeti.PointTopology.isTopologicalGroup`: the points of a Hopf algebra form a
+  topological group.
+* {forward}`BialgHom.continuous_mapDomain` and {forward}`AlgHom.continuous_mapValue`: functoriality
+  of the points is continuous in the coordinate algebra and in continuous maps of coefficients.
+* {forward}`AlgHom.isEmbedding_mapValue`, {forward}`AlgHom.isClosedEmbedding_mapValue` and
+  {forward}`AlgHom.isOpenEmbedding_mapValue`: change of coefficients along an embedding, closed
+  embedding or open embedding of coefficient rings.
+* {forward}`AlgHom.isClosed_range_mapValue` and {forward}`AlgHom.isDiscrete_range_mapValue`: change
+  of coefficients along an injective map with closed, respectively discrete, image.
+* {forward}`BialgHom.isEmbedding_mapDomain_of_surjective`: a surjection of coordinate bialgebras
+  induces an embedding of point spaces.
+* {forward}`BialgHom.isClosedEmbedding_mapDomain_of_surjective`: a closed immersion of affine groups
+  induces a closed embedding of groups of points over a T1 ring.
+* {forward}`ContinuousAlgEquiv.mapValueContinuousMulEquiv`: change of coefficients along an
+  isomorphism of topological coefficient algebras, as an isomorphism of topological monoids of
+  points.
+* {forward}`BialgEquiv.mapDomainContinuousMulEquiv`: pre-composition with an isomorphism of
+  bialgebras, as an isomorphism of topological monoids of points.
+* {forward}`TauCeti.PointTopology.coe_baseChangeConvHomeomorph_symm`: for a bialgebra, the inverse
+  of the base-change homeomorphism of points is the convolution-monoid isomorphism
+  {name (full := TauCeti.AlgHom.baseChangePointsMulEquiv)}`AlgHom.baseChangePointsMulEquiv`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Prop. 2.1 and the discussion after it, p. 2, and Ex. 2.2–2.3, p. 3.
 -/
 
@@ -111,15 +116,16 @@ section HopfAlgebra
 
 variable [HopfAlgebra k H]
 
-/-- The convolution inverse `f ↦ f ∘ S` on the points of a Hopf algebra is continuous for the
-point topology, for every topology on the coefficients. -/
+/-- The convolution inverse $`f \mapsto f \circ S` on the points of a Hopf algebra is continuous for
+the point topology, for every topology on the coefficients. -/
 instance instContinuousInvWithConv : ContinuousInv (WithConv (H →ₐ[k] R)) where
   continuous_inv := continuous_withConv_iff.2 fun h ↦ by
     simp_rw [WithConv.algHom_inv_apply]
     exact continuous_eval_ofConv _
 
-/-- The points `WithConv (H →ₐ[k] R)` of a Hopf algebra, with the convolution group structure and
-the point topology, form a topological group when the coefficients form a topological semiring. -/
+/-- The points {lean}`WithConv (H →ₐ[k] R)` of a Hopf algebra, with the convolution group structure
+and the point topology, form a topological group when the coefficients form a topological semiring.
+-/
 instance isTopologicalGroup [IsTopologicalSemiring R] :
     IsTopologicalGroup (WithConv (H →ₐ[k] R)) where
 
@@ -135,8 +141,8 @@ variable {k H₁ H₂ R R' : Type*} [CommSemiring k] [Semiring H₁] [Bialgebra 
 
 open Topology TauCeti.PointTopology
 
-/-- Precomposition with a bialgebra map `φ : H₁ → H₂` is a continuous homomorphism from the points
-of `H₂` to those of `H₁`. -/
+/-- Precomposition with a bialgebra map $`\varphi : H_1 \to H_2` is a continuous homomorphism from
+the points of {lean}`H₂` to those of {lean}`H₁`. -/
 @[continuity, fun_prop]
 theorem BialgHom.continuous_mapDomain (φ : H₁ →ₐc[k] H₂) :
     Continuous (mapDomain (A := R) φ) :=
@@ -152,8 +158,8 @@ theorem BialgHom.isEmbedding_mapDomain_of_surjective (φ : H₁ →ₐc[k] H₂)
   exact (isEmbedding_comap_of_surjective (φ : H₁ →ₐ[k] H₂) hφ).comp
     isHomeomorph_ofConv.isEmbedding
 
-/-- Postcomposition with a continuous algebra map `ψ : R → R'` of coefficients is a continuous
-homomorphism from the points with values in `R` to those with values in `R'`. -/
+/-- Postcomposition with a continuous algebra map $`\psi : R \to R'` of coefficients is a continuous
+homomorphism from the points with values in {lean}`R` to those with values in {lean}`R'`. -/
 @[fun_prop]
 theorem AlgHom.continuous_mapValue {ψ : R →ₐ[k] R'} (hψ : Continuous ψ) :
     Continuous (mapValue (H := H₁) ψ) :=
@@ -181,10 +187,10 @@ theorem AlgHom.isOpenEmbedding_mapValue [Algebra.FiniteType k H₁] {ψ : R →�
     AlgHom.ofConv_comp_mapValue]
   exact (isOpenEmbedding_map_codomain ψ hψ).comp isHomeomorph_ofConv.isOpenEmbedding
 
-/-- An isomorphism `e : R ≃A[k] R'` of topological coefficient algebras induces, by
+/-- An isomorphism {lean}`e : R ≃A[k] R'` of topological coefficient algebras induces, by
 post-composition, an isomorphism of topological monoids of points
-`WithConv (H₁ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R')`; it is `AlgEquiv.mapValueMulEquiv` with its
-continuity in both directions. -/
+{lean}`WithConv (H₁ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R')`; it is {name}`AlgEquiv.mapValueMulEquiv`
+with its continuity in both directions. -/
 noncomputable def ContinuousAlgEquiv.mapValueContinuousMulEquiv (e : R ≃A[k] R') :
     WithConv (H₁ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R') where
   toMulEquiv := e.toAlgEquiv.mapValueMulEquiv
@@ -213,24 +219,25 @@ theorem ContinuousAlgEquiv.mapValueContinuousMulEquiv_symm_apply_apply (e : R �
   obtain ⟨y, rfl⟩ := (e.mapValueContinuousMulEquiv (H₁ := H₁)).surjective x
   simp
 
-/-- Forgetting continuity from `ContinuousAlgEquiv.mapValueContinuousMulEquiv` recovers
-`AlgEquiv.mapValueMulEquiv`. -/
+/-- Forgetting continuity from {name}`ContinuousAlgEquiv.mapValueContinuousMulEquiv` recovers
+{name}`AlgEquiv.mapValueMulEquiv`. -/
 @[simp]
 theorem ContinuousAlgEquiv.toMulEquiv_mapValueContinuousMulEquiv (e : R ≃A[k] R') :
     (e.mapValueContinuousMulEquiv (H₁ := H₁) :
         WithConv (H₁ →ₐ[k] R) ≃* WithConv (H₁ →ₐ[k] R')) =
       e.toAlgEquiv.mapValueMulEquiv := (rfl)
 
-/-- `ContinuousAlgEquiv.mapValueContinuousMulEquiv` acts by `AlgHom.mapValue` in the forward
-direction. -/
+/-- {name}`ContinuousAlgEquiv.mapValueContinuousMulEquiv` acts by {name}`AlgHom.mapValue` in the
+forward direction. -/
 theorem ContinuousAlgEquiv.mapValueContinuousMulEquiv_apply (e : R ≃A[k] R')
     (f : WithConv (H₁ →ₐ[k] R)) :
     e.mapValueContinuousMulEquiv f = AlgHom.mapValue (e : R →ₐ[k] R') f := by
   have he : (e.toAlgEquiv : R →ₐ[k] R') = (e : R →ₐ[k] R') := AlgHom.ext fun _ ↦ rfl
   exact (e.toAlgEquiv.mapValueMulEquiv_apply f).trans (by rw [he])
 
-/-- Inverting `ContinuousAlgEquiv.mapValueContinuousMulEquiv` is `mapValueContinuousMulEquiv` of
-the inverse continuous algebra equivalence. -/
+/-- Inverting {name}`ContinuousAlgEquiv.mapValueContinuousMulEquiv` is
+{name (full := ContinuousAlgEquiv.mapValueContinuousMulEquiv)}`mapValueContinuousMulEquiv` of the
+inverse continuous algebra equivalence. -/
 theorem ContinuousAlgEquiv.mapValueContinuousMulEquiv_symm (e : R ≃A[k] R') :
     (e.mapValueContinuousMulEquiv (H₁ := H₁)).symm = e.symm.mapValueContinuousMulEquiv :=
   ContinuousMulEquiv.ext fun f ↦ e.mapValueContinuousMulEquiv.symm_apply_eq.2 <| by
@@ -239,9 +246,10 @@ theorem ContinuousAlgEquiv.mapValueContinuousMulEquiv_symm (e : R ≃A[k] R') :
     simp only [ContinuousAlgEquiv.mapValueContinuousMulEquiv_apply, ← MonoidHom.comp_apply,
       ← AlgHom.mapValue_comp, hcomp, AlgHom.mapValue_id, MonoidHom.id_apply]
 
-/-- An isomorphism `e : H₁ ≃ₐc[k] H₂` of bialgebras induces, by pre-composition, an isomorphism of
-topological monoids of points `WithConv (H₂ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R)`; it is
-`BialgEquiv.mapDomainMulEquiv` with its continuity in both directions. -/
+/-- An isomorphism {lean}`e : H₁ ≃ₐc[k] H₂` of bialgebras induces, by pre-composition, an
+isomorphism of topological monoids of points
+{lean}`WithConv (H₂ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R)`; it is {name}`BialgEquiv.mapDomainMulEquiv`
+with its continuity in both directions. -/
 noncomputable def BialgEquiv.mapDomainContinuousMulEquiv (e : H₁ ≃ₐc[k] H₂) :
     WithConv (H₂ →ₐ[k] R) ≃ₜ* WithConv (H₁ →ₐ[k] R) where
   toMulEquiv := e.mapDomainMulEquiv
@@ -250,19 +258,25 @@ noncomputable def BialgEquiv.mapDomainContinuousMulEquiv (e : H₁ ≃ₐc[k] H�
   continuous_invFun := (BialgHom.continuous_mapDomain _).congr fun x ↦
     (e.mapDomainMulEquiv_symm_apply x).symm
 
-/-- As a function, `mapDomainContinuousMulEquiv` is the pre-composition map `BialgHom.mapDomain`. -/
+/-- As a function,
+{name (full := BialgEquiv.mapDomainContinuousMulEquiv)}`mapDomainContinuousMulEquiv` is the
+pre-composition map {name}`BialgHom.mapDomain`. -/
 theorem BialgEquiv.coe_mapDomainContinuousMulEquiv (e : H₁ ≃ₐc[k] H₂) :
     ⇑(e.mapDomainContinuousMulEquiv (R := R)) = BialgHom.mapDomain (A := R) e.toBialgHom :=
   funext e.mapDomainMulEquiv_apply
 
-/-- The forward map of `mapDomainContinuousMulEquiv` is pre-composition with `e`. -/
+/-- The forward map of
+{name (full := BialgEquiv.mapDomainContinuousMulEquiv)}`mapDomainContinuousMulEquiv` is
+pre-composition with {lean}`e`. -/
 @[simp]
 theorem BialgEquiv.mapDomainContinuousMulEquiv_apply (e : H₁ ≃ₐc[k] H₂)
     (x : WithConv (H₂ →ₐ[k] R)) :
     e.mapDomainContinuousMulEquiv x = BialgHom.mapDomain e.toBialgHom x :=
   e.mapDomainMulEquiv_apply x
 
-/-- The inverse map of `mapDomainContinuousMulEquiv` is pre-composition with `e.symm`. -/
+/-- The inverse map of
+{name (full := BialgEquiv.mapDomainContinuousMulEquiv)}`mapDomainContinuousMulEquiv` is
+pre-composition with {lean}`e.symm`. -/
 @[simp]
 theorem BialgEquiv.mapDomainContinuousMulEquiv_symm_apply (e : H₁ ≃ₐc[k] H₂)
     (x : WithConv (H₁ →ₐ[k] R)) :
@@ -270,16 +284,17 @@ theorem BialgEquiv.mapDomainContinuousMulEquiv_symm_apply (e : H₁ ≃ₐc[k] H
       BialgHom.mapDomain e.symm.toBialgHom x :=
   e.mapDomainMulEquiv_symm_apply x
 
-/-- Forgetting continuity from `BialgEquiv.mapDomainContinuousMulEquiv` recovers
-`BialgEquiv.mapDomainMulEquiv`. -/
+/-- Forgetting continuity from {name}`BialgEquiv.mapDomainContinuousMulEquiv` recovers
+{name}`BialgEquiv.mapDomainMulEquiv`. -/
 @[simp]
 theorem BialgEquiv.toMulEquiv_mapDomainContinuousMulEquiv (e : H₁ ≃ₐc[k] H₂) :
     (e.mapDomainContinuousMulEquiv (R := R) :
         WithConv (H₂ →ₐ[k] R) ≃* WithConv (H₁ →ₐ[k] R)) =
       e.mapDomainMulEquiv := (rfl)
 
-/-- Inverting `BialgEquiv.mapDomainContinuousMulEquiv` is `mapDomainContinuousMulEquiv` of the
-inverse bialgebra equivalence. -/
+/-- Inverting {name}`BialgEquiv.mapDomainContinuousMulEquiv` is
+{name (full := BialgEquiv.mapDomainContinuousMulEquiv)}`mapDomainContinuousMulEquiv` of the inverse
+bialgebra equivalence. -/
 theorem BialgEquiv.mapDomainContinuousMulEquiv_symm (e : H₁ ≃ₐc[k] H₂) :
     (e.mapDomainContinuousMulEquiv (R := R)).symm = e.symm.mapDomainContinuousMulEquiv :=
   ContinuousMulEquiv.ext fun f ↦ e.mapDomainContinuousMulEquiv.symm_apply_eq.2 <| by
@@ -295,18 +310,18 @@ variable {k H R R' : Type*} [CommSemiring k] [CommSemiring R] [Algebra k R] [Com
 
 open TauCeti.PointTopology
 
-/-- If an injective coefficient map `ψ : R → R'` has closed image, then the points with values in
-`R` form a closed subset of the convolution monoid of points with values in `R'`, with no topology
-on `R` and no finiteness assumption on the bialgebra. -/
+/-- If an injective coefficient map $`\psi : R \to R'` has closed image, then the points with values
+in {lean}`R` form a closed subset of the convolution monoid of points with values in {lean}`R'`,
+with no topology on {lean}`R` and no finiteness assumption on the bialgebra. -/
 theorem AlgHom.isClosed_range_mapValue [Semiring H] [Bialgebra k H] {ψ : R →ₐ[k] R'}
     (hψ : Function.Injective ψ) (hc : IsClosed (Set.range ψ)) :
     IsClosed (Set.range (mapValue (H := H) ψ)) := by
   rw [AlgHom.range_mapValue]
   exact (isClosed_range_map_codomain ψ hψ hc).preimage isHomeomorph_ofConv.continuous
 
-/-- If an injective coefficient map `ψ : R → R'` has discrete image, then the points with values
-in `R` of a commutative bialgebra of finite type form a discrete subset of the convolution monoid of
-points with values in `R'`. -/
+/-- If an injective coefficient map $`\psi : R \to R'` has discrete image, then the points with
+values in {lean}`R` of a commutative bialgebra of finite type form a discrete subset of the
+convolution monoid of points with values in {lean}`R'`. -/
 theorem AlgHom.isDiscrete_range_mapValue [CommSemiring H] [Bialgebra k H] [Algebra.FiniteType k H]
     {ψ : R →ₐ[k] R'} (hψ : Function.Injective ψ) (hd : IsDiscrete (Set.range ψ)) :
     IsDiscrete (Set.range (mapValue (H := H) ψ)) := by
@@ -323,8 +338,9 @@ variable {k H₁ H₂ R : Type*} [CommSemiring k] [Ring H₁] [Bialgebra k H₁]
 
 open Topology TauCeti.PointTopology
 
-/-- Over a T1 ring of coefficients, precomposition with a surjective bialgebra map `φ : H₁ → H₂`,
-that is, a closed immersion of affine groups, is a closed embedding of groups of points. -/
+/-- Over a T1 ring of coefficients, precomposition with a surjective bialgebra map
+$`\varphi : H_1 \to H_2`, that is, a closed immersion of affine groups, is a closed embedding of
+groups of points. -/
 theorem BialgHom.isClosedEmbedding_mapDomain_of_surjective {φ : H₁ →ₐc[k] H₂}
     (hφ : Function.Surjective φ) : IsClosedEmbedding (mapDomain (A := R) φ) := by
   rw [← isHomeomorph_ofConv.isClosedEmbedding.of_comp_iff, ofConv_comp_mapDomain]
@@ -341,9 +357,9 @@ variable {k K A R : Type*} [CommSemiring k] [CommSemiring K] [Algebra k K]
   [Semiring A] [Bialgebra k A] [CommSemiring R] [Algebra k R] [Algebra K R]
   [IsScalarTower k K R] [TopologicalSpace R] [IsTopologicalSemiring R]
 
-/-- For a bialgebra `A`, the inverse of `baseChangeConvHomeomorph` is the convolution-monoid
-isomorphism `AlgHom.baseChangePointsMulEquiv`, so base change of points is at once a homeomorphism
-and a monoid isomorphism. -/
+/-- For a bialgebra {lean}`A`, the inverse of {name}`baseChangeConvHomeomorph` is the
+convolution-monoid isomorphism {name}`AlgHom.baseChangePointsMulEquiv`, so base change of points is
+at once a homeomorphism and a monoid isomorphism. -/
 theorem coe_baseChangeConvHomeomorph_symm :
     ⇑(baseChangeConvHomeomorph k K A R).symm =
       AlgHom.baseChangePointsMulEquiv (k := k) (K := K) (A := A) (R := R) := by

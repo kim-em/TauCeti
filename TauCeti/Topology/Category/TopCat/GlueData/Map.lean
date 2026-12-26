@@ -6,49 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Category.TopCat.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and isomorphisms of open gluing data
 
-Let `D` and `D'` be open gluing data, `a : D.J → D'.J` a map of indices, and `φ i` continuous
-maps from the pieces of `D` to the pieces of `D'` indexed by `a`. If the maps agree on the
-overlaps, that is, send points identified in `D` to points identified in `D'`, they glue to a
-continuous map `TopCat.GlueData.gluedMap a φ hφ` of the existing glued spaces, through the
-universal property of the multicoequalizer. Gluing piece maps is functorial (`gluedMap_id`,
-`gluedMap_comp`).
+Let $`D` and $`D'` be open gluing data, $`a` a map from the indices of $`D` to those of $`D'`, and
+$`\varphi i` continuous maps from the pieces of $`D` to the pieces of $`D'` indexed by $`a`. If the
+maps agree on the overlaps, that is, send points identified in $`D` to points identified in $`D'`,
+they glue to a continuous map {forward}`TopCat.GlueData.gluedMap` of the existing glued spaces,
+through the universal property of the multicoequalizer. Gluing piece maps is functorial
+({forward (full := TopCat.GlueData.gluedMap_id)}`gluedMap_id`,
+{forward (full := TopCat.GlueData.gluedMap_comp)}`gluedMap_comp`).
 
 The glued map is injective, open, an open embedding, or surjective exactly when the piece maps
 reflect identifications, are open, are both, or have images covering the target
-(`TopCat.GlueData.gluedMap_injective_iff`, `TopCat.GlueData.isOpenMap_gluedMap_iff`,
-`TopCat.GlueData.isOpenEmbedding_gluedMap_iff`, `TopCat.GlueData.gluedMap_surjective_iff`).
-In particular, an *isomorphism of gluing data*, a map of indices whose pieces cover the target
-with homeomorphisms of the pieces under which two points are identified in `D'` exactly when
-their preimages are identified in `D`, induces a homeomorphism
-`TopCat.GlueData.gluedHomeomorph` of the glued spaces. The index map need be neither injective
-nor surjective: repeated pieces are identified by the gluing relation, and pieces covered by
-the others may be omitted.
+({forward}`TopCat.GlueData.gluedMap_injective_iff`,
+{forward}`TopCat.GlueData.isOpenMap_gluedMap_iff`,
+{forward}`TopCat.GlueData.isOpenEmbedding_gluedMap_iff`,
+{forward}`TopCat.GlueData.gluedMap_surjective_iff`). In particular, an _isomorphism of gluing data_,
+a map of indices whose pieces cover the target with homeomorphisms of the pieces under which two
+points are identified in $`D'` exactly when their preimages are identified in $`D`, induces a
+homeomorphism {forward}`TopCat.GlueData.gluedHomeomorph` of the glued spaces. The index map need be
+neither injective nor surjective: repeated pieces are identified by the gluing relation, and pieces
+covered by the others may be omitted.
 
 Piece maps which preserve and reflect identifications match the data entering the criteria of
-`TauCeti.Topology.Category.TopCat.GlueData` for the glued space:
+{module}`TauCeti.Topology.Category.TopCat.GlueData` for the glued space:
 
-* the relations between corresponding charts correspond, so for homeomorphisms of the pieces one
-  is closed exactly when the other is (`TopCat.GlueData.isClosed_chartRel_iff_of_homeomorph`);
-  this is the input of the Hausdorff criterion `TopCat.GlueData.t2Space_iff_isClosed_chartRel`;
+* the relations between corresponding charts correspond, so for homeomorphisms of the pieces one is
+  closed exactly when the other is ({forward}`TopCat.GlueData.isClosed_chartRel_iff_of_homeomorph`);
+  this is the input of the Hausdorff criterion
+  {name}`TopCat.GlueData.t2Space_iff_isClosed_chartRel`;
 * for surjective piece maps, corresponding overlaps are nonempty together
-  (`TopCat.GlueData.nonempty_V_iff_of_surjective`), and for a surjective index map, chains of
-  nonempty overlaps starting at a nonempty piece correspond
-  (`TopCat.GlueData.reflTransGen_nonempty_V_iff_of_surjective`); these chains are the input of
-  the connectedness criterion `TopCat.GlueData.connectedSpace_iff_reflTransGen`;
+  ({forward}`TopCat.GlueData.nonempty_V_iff_of_surjective`), and for a surjective index map, chains
+  of nonempty overlaps starting at a nonempty piece correspond
+  ({forward}`TopCat.GlueData.reflTransGen_nonempty_V_iff_of_surjective`); these chains are the input
+  of the connectedness criterion {name}`TopCat.GlueData.connectedSpace_iff_reflTransGen`;
 * under an isomorphism of gluing data the glued spaces are homeomorphic, so separation, second
   countability, connectedness and properness of maps into or out of them, which are Mathlib's
-  typeclasses and predicates, transfer along `gluedHomeomorph`.
+  typeclasses and predicates, transfer along
+  {forward (full := TopCat.GlueData.gluedHomeomorph)}`gluedHomeomorph`.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter I, §3 and §8.3 (quotient spaces and Hausdorff
+* N. Bourbaki, _General Topology_, Chapter I, §3 and §8.3 (quotient spaces and Hausdorff
   quotients).
-* The glued carrier and its universal property are Mathlib's `CategoryTheory.GlueData.glued`
-  and `CategoryTheory.Limits.Multicoequalizer.desc`.
+* The glued carrier and its universal property are Mathlib's {name}`CategoryTheory.GlueData.glued`
+  and {name}`CategoryTheory.Limits.Multicoequalizer.desc`.
 -/
 
 public section
@@ -233,7 +240,7 @@ include hf in
 /-- Under a surjective index map and surjective piece maps which preserve and reflect
 identifications, an index with a nonempty piece is joined to another by a chain of nonempty
 overlaps exactly when the corresponding indices are. Such chains decide connectedness of the
-glued spaces (`TopCat.GlueData.connectedSpace_iff_reflTransGen`). -/
+glued spaces ({name}`TopCat.GlueData.connectedSpace_iff_reflTransGen`). -/
 theorem reflTransGen_nonempty_V_iff_of_surjective (ha : Function.Surjective a)
     (hsurj : ∀ i, Function.Surjective (f i)) {i : D.J} (hi : Nonempty (D.U i)) (j : D.J) :
     Relation.ReflTransGen (fun k l ↦ Nonempty (D'.V (k, l))) (a i) (a j) ↔
@@ -261,7 +268,7 @@ theorem reflTransGen_nonempty_V_iff_of_surjective (ha : Function.Surjective a)
 /-- Under homeomorphisms of the pieces which preserve and reflect identifications, the relation
 between two charts is closed exactly when the relation between the corresponding charts is. These
 relations decide whether the glued space is Hausdorff
-(`TopCat.GlueData.t2Space_iff_isClosed_chartRel`). -/
+({name}`TopCat.GlueData.t2Space_iff_isClosed_chartRel`). -/
 theorem isClosed_chartRel_iff_of_homeomorph {i j : D.J} {i' j' : D'.J}
     (φi : D.U i ≃ₜ D'.U i') (φj : D.U j ≃ₜ D'.U j')
     (hφ : ∀ x y, D'.toGlueData.ι i' (φi x) = D'.toGlueData.ι j' (φj y) ↔

@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Topology.Category.TopCat.GlueData.Map
 public import TauCeti.Topology.Category.TopCat.GlueData.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of open gluing data
 
-An isomorphism `α : D.Iso D'` of open gluing data consists of a bijection between the index
-types together with homeomorphisms between corresponding pieces and between corresponding
-overlaps, which commute with the inclusions of the overlaps and with the transition maps.
-The two gluing data may live in different universes. Isomorphisms compose
-(`TopCat.GlueData.Iso.trans`) and invert (`TopCat.GlueData.Iso.symm`), and reindexing along a
-bijection gives an isomorphism (`TopCat.GlueData.reindexIso`).
+An isomorphism $`\alpha` (a {forward}`TopCat.GlueData.Iso` from $`D` to $`D'`) of open gluing data
+consists of a bijection between the index types together with homeomorphisms between corresponding
+pieces and between corresponding overlaps, which commute with the inclusions of the overlaps and
+with the transition maps. The two gluing data may live in different universes. Isomorphisms compose
+({forward}`TopCat.GlueData.Iso.trans`) and invert ({forward}`TopCat.GlueData.Iso.symm`), and
+reindexing along a bijection gives an isomorphism ({forward}`TopCat.GlueData.reindexIso`).
 
 An isomorphism is a bundled special case of the unbundled isomorphisms of gluing data in
-`TauCeti.Topology.Category.TopCat.GlueData.Map`: its index map is a bijection, and it
-preserves and reflects the identifications made by the gluing (`TopCat.GlueData.Iso.ι_eq_iff`).
-So for gluing data in one universe it induces the homeomorphism
-`TopCat.GlueData.gluedHomeomorph` of the existing glued carriers, given on each piece by the
-piece homeomorphism; this is `TopCat.GlueData.Iso.gluedHomeomorph`. An isomorphism is determined
-by its index bijection and this homeomorphism (`TopCat.GlueData.Iso.ext`), and the isomorphisms
-form a groupoid.
+{module}`TauCeti.Topology.Category.TopCat.GlueData.Map`: its index map is a bijection, and it
+preserves and reflects the identifications made by the gluing
+({forward}`TopCat.GlueData.Iso.ι_eq_iff`). So for gluing data in one universe it induces the
+homeomorphism {name}`TopCat.GlueData.gluedHomeomorph` of the existing glued carriers, given on each
+piece by the piece homeomorphism; this is {forward}`TopCat.GlueData.Iso.gluedHomeomorph`. An
+isomorphism is determined by its index bijection and this homeomorphism
+({forward}`TopCat.GlueData.Iso.ext`), and the isomorphisms form a groupoid.
 
 The hypotheses of the separation, countability and connectedness criteria for glued spaces in
-`TauCeti.Topology.Category.TopCat.GlueData` are invariant under isomorphisms:
+{module}`TauCeti.Topology.Category.TopCat.GlueData` are invariant under isomorphisms:
 
-* by `TopCat.GlueData.Iso.ι_eq_iff`, the piece homeomorphisms satisfy the hypothesis of
-  `TopCat.GlueData.isClosed_chartRel_iff_of_homeomorph`, which transfers the input of
-  `TopCat.GlueData.t2Space_iff_isClosed_chartRel`;
-* the chains of nonempty overlaps correspond (`TopCat.GlueData.Iso.reflTransGen_iff`, which
-  needs no nonempty piece, unlike `TopCat.GlueData.reflTransGen_nonempty_V_iff_of_surjective`),
-  which is the input of `TopCat.GlueData.connectedSpace_iff_reflTransGen` and
-  `TopCat.GlueData.preconnectedSpace_iff_reflTransGen`;
+* by {forward}`TopCat.GlueData.Iso.ι_eq_iff`, the piece homeomorphisms satisfy the hypothesis of
+  {name}`TopCat.GlueData.isClosed_chartRel_iff_of_homeomorph`, which transfers the input of
+  {name}`TopCat.GlueData.t2Space_iff_isClosed_chartRel`;
+* the chains of nonempty overlaps correspond ({forward}`TopCat.GlueData.Iso.reflTransGen_iff`, which
+  needs no nonempty piece, unlike
+  {name}`TopCat.GlueData.reflTransGen_nonempty_V_iff_of_surjective`), which is the input of
+  {name}`TopCat.GlueData.connectedSpace_iff_reflTransGen` and
+  {name}`TopCat.GlueData.preconnectedSpace_iff_reflTransGen`;
 * the index types are equivalent and the pieces are homeomorphic, which transfers the
-  countability hypotheses of `TopCat.GlueData.secondCountableTopology`.
+  countability hypotheses of {name}`TopCat.GlueData.secondCountableTopology`.
 
-The conclusions of these criteria are Mathlib typeclasses on the glued carriers, and they
-transfer along `gluedHomeomorph` by Mathlib's `Homeomorph.t2Space`,
-`Homeomorph.secondCountableTopology` and `Homeomorph.connectedSpace_iff`, and preconnectedness
-by `DenseRange.preconnectedSpace` along the surjective `gluedHomeomorph`. Likewise compactness of
-the glued carriers transfers by `Homeomorph.compactSpace`, and properness of maps out of or into
-them by composing with `Homeomorph.isProperMap`. No separation, countability or nonemptiness
-assumption is needed anywhere.
+The conclusions of these criteria are Mathlib typeclasses on the glued carriers, and they transfer
+along {forward (full := TopCat.GlueData.Iso.gluedHomeomorph)}`gluedHomeomorph` by Mathlib's
+{name}`Homeomorph.t2Space`, {name}`Homeomorph.secondCountableTopology` and
+{name}`Homeomorph.connectedSpace_iff`, and preconnectedness by {name}`DenseRange.preconnectedSpace`
+along the surjective {forward (full := TopCat.GlueData.Iso.gluedHomeomorph)}`gluedHomeomorph`.
+Likewise compactness of the glued carriers transfers by {name}`Homeomorph.compactSpace`, and
+properness of maps out of or into them by composing with
+{name (scope := "Mathlib.Topology.Maps.Proper.Basic")}`Homeomorph.isProperMap`. No separation,
+countability or nonemptiness assumption is needed anywhere.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter I, §3 (quotient spaces).
-* The glued carriers and the gluing relation are Mathlib's `TopCat.GlueData`.
+* N. Bourbaki, _General Topology_, Chapter I, §3 (quotient spaces).
+* The glued carriers and the gluing relation are Mathlib's {name}`TopCat.GlueData`.
 -/
 
 public section
@@ -63,15 +69,16 @@ namespace TopCat.GlueData
 
 universe u v w
 
-/-- An isomorphism of open gluing data: a bijection `indexEquiv` of the index types and
-homeomorphisms between corresponding pieces and between corresponding overlaps, which commute
-with the inclusions `f` of the overlaps and with the transition maps `t`. -/
+/-- An isomorphism of open gluing data: a bijection
+{forward (full := TopCat.GlueData.Iso.indexEquiv)}`indexEquiv` of the index types and homeomorphisms
+between corresponding pieces and between corresponding overlaps, which commute with the inclusions
+$`f` of the overlaps and with the transition maps $`t`. -/
 structure Iso (D : TopCat.GlueData.{u}) (D' : TopCat.GlueData.{v}) where
   /-- The bijection between the index types. -/
   indexEquiv : D.J ≃ D'.J
-  /-- The homeomorphism between the `i`-th piece and the corresponding piece. -/
+  /-- The homeomorphism between the {lean}`i`-th piece and the corresponding piece. -/
   pieceHomeomorph (i : D.J) : D.U i ≃ₜ D'.U (indexEquiv i)
-  /-- The homeomorphism between the overlap `V (i, j)` and the corresponding overlap. -/
+  /-- The homeomorphism between the overlap $`V(i, j)` and the corresponding overlap. -/
   overlapHomeomorph (i j : D.J) : D.V (i, j) ≃ₜ D'.V (indexEquiv i, indexEquiv j)
   /-- The piece homeomorphisms commute with the inclusions of the overlaps. -/
   pieceHomeomorph_f (i j : D.J) (x : D.V (i, j)) :
@@ -141,8 +148,9 @@ private theorem ι_homeoOfIso_eqToIso (D : TopCat.GlueData.{u}) {i i' : D.J} (hi
   rfl
 
 /-- The inverse of an isomorphism of gluing data. Its piece and overlap homeomorphisms are the
-inverses of those of `α`, after identifying the `i`-th piece (or overlap) of `D'` with the
-piece (or overlap) indexed by `α.indexEquiv (α.indexEquiv.symm i)`. -/
+inverses of those of {lean}`α`, after identifying the $`i`-th piece (or overlap) of {lean}`D'` with
+the piece (or overlap) indexed by {lean}`fun i => α.indexEquiv (α.indexEquiv.symm i)` evaluated at
+$`i`. -/
 -- Exposed so that the index bijection computes in the types of the piece homeomorphisms.
 @[expose, simps]
 def symm (α : D.Iso D') : D'.Iso D where
@@ -168,8 +176,8 @@ def symm (α : D.Iso D') : D'.Iso D where
 
 variable (α : D.Iso D')
 
-/-- **Isomorphisms preserve and reflect the gluing.** Two points of pieces of `D` are identified
-in the glued space exactly when their images in the corresponding pieces of `D'` are. -/
+/-- *Isomorphisms preserve and reflect the gluing.* Two points of pieces of {lean}`D` are identified
+in the glued space exactly when their images in the corresponding pieces of {lean}`D'` are. -/
 @[simp]
 theorem ι_eq_iff {i j : D.J} (x : D.U i) (y : D.U j) :
     D'.toGlueData.ι (α.indexEquiv i) (α.pieceHomeomorph i x) =
@@ -191,8 +199,8 @@ theorem ι_eq_iff {i j : D.J} (x : D.U i) (y : D.U j) :
 
 /-- Two pieces are joined by a chain of pieces with consecutive nonempty overlaps exactly when
 the corresponding pieces are. This transfers the hypothesis of the connectedness criteria
-`TopCat.GlueData.connectedSpace_iff_reflTransGen` and
-`TopCat.GlueData.preconnectedSpace_iff_reflTransGen`. -/
+{name}`TopCat.GlueData.connectedSpace_iff_reflTransGen` and
+{name}`TopCat.GlueData.preconnectedSpace_iff_reflTransGen`. -/
 theorem reflTransGen_iff (i j : D.J) :
     Relation.ReflTransGen (fun a b ↦ Nonempty (D'.V (a, b))) (α.indexEquiv i) (α.indexEquiv j) ↔
       Relation.ReflTransGen (fun a b ↦ Nonempty (D.V (a, b))) i j := by
@@ -217,8 +225,8 @@ end
 variable {D D' D'' : TopCat.GlueData.{u}} (α : D.Iso D')
 
 /-- The homeomorphism of glued spaces induced by an isomorphism of gluing data: the
-`TopCat.GlueData.gluedHomeomorph` of its piece homeomorphisms, which is the corresponding piece
-homeomorphism on each piece (`TopCat.GlueData.gluedHomeomorph_ι`). -/
+{name}`TopCat.GlueData.gluedHomeomorph` of its piece homeomorphisms, which is the corresponding
+piece homeomorphism on each piece ({name}`TopCat.GlueData.gluedHomeomorph_ι`). -/
 noncomputable abbrev gluedHomeomorph : D.toGlueData.glued ≃ₜ D'.toGlueData.glued :=
   TopCat.GlueData.gluedHomeomorph α.pieceHomeomorph (fun _ _ x y ↦ α.ι_eq_iff x y)
     ((α.indexEquiv.surjective.iUnion_comp fun k ↦ range (D'.toGlueData.ι k)).trans
@@ -337,8 +345,8 @@ end Iso
 /-! ### Reindexing along a bijection -/
 
 /-- Reindexing gluing data along a bijection of index types gives isomorphic gluing data. The
-pieces, overlaps and transition maps of `D.reindex e` are literally those of `D`, so the piece
-and overlap homeomorphisms are identities. -/
+pieces, overlaps and transition maps of {lean}`D.reindex e` are literally those of {lean}`D`, so the
+piece and overlap homeomorphisms are identities. -/
 -- Exposed so that the index bijection computes in the types of the piece homeomorphisms.
 @[expose, simps]
 def reindexIso (D : TopCat.GlueData.{u}) {K : Type u} (e : K ≃ D.J) : (D.reindex e).Iso D where
@@ -349,7 +357,7 @@ def reindexIso (D : TopCat.GlueData.{u}) {K : Type u} (e : K ≃ D.J) : (D.reind
   overlapHomeomorph_t _ _ _ := rfl
 
 /-- The homeomorphism induced by reindexing along a bijection is the canonical map
-`TopCat.GlueData.reindexMap` from the reindexed gluing. -/
+{name}`TopCat.GlueData.reindexMap` from the reindexed gluing. -/
 @[simp]
 theorem coe_gluedHomeomorph_reindexIso (D : TopCat.GlueData.{u}) {K : Type u} (e : K ≃ D.J) :
     ⇑(D.reindexIso e).gluedHomeomorph = D.reindexMap e := by

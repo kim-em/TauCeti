@@ -10,20 +10,23 @@ import Mathlib.CategoryTheory.Limits.Types.Pushouts
 import Mathlib.Topology.CompactOpen
 import Mathlib.Topology.Homeomorph.Quotient
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open topological cone
 
-`TauCeti.OpenCone X` is the topological pushout that identifies the height-zero slice of
-`X × NNReal` with an explicit apex. The radial coordinate has no upper endpoint. This
-construction gives an apex even when `X` is empty. Maps out of the cone are determined by
+{forward_lean}`TauCeti.OpenCone X` is the topological pushout that identifies the height-zero slice
+of {forward_lean}`X × NNReal` with an explicit apex. The radial coordinate has no upper endpoint.
+This construction gives an apex even when $`X` is empty. Maps out of the cone are determined by
 their values on the apex and the rays.
 
-The pushout has the quotient topology. For compact `X`, every neighbourhood of the apex
+The pushout has the quotient topology. For compact $`X`, every neighbourhood of the apex
 contains all rays up to some common positive height, as in the uniform cone topology.
-For noncompact `X`, a common height need not exist.
+For noncompact $`X`, a common height need not exist.
 
-See Ayala, Francis and Tanaka, *Local structures on stratified spaces*, Definition 2.1.14.
+See Ayala, Francis and Tanaka, _Local structures on stratified spaces_, Definition 2.1.14.
 -/
 
 public section
@@ -44,8 +47,8 @@ private def openConeApexMap (X : Type u) : X ⟶ PUnit.{u + 1} :=
 private instance (X : Type u) : Mono (openConeZeroSection X) :=
   (mono_iff_injective _).mpr fun _ _ h ↦ by simpa using congrArg Prod.fst h
 
-/-- The **open topological cone** over `X`, obtained from `(X × NNReal) ⊕ PUnit` by
-collapsing all height-zero points `(q, 0)` to the explicit apex. (When `X` is empty, the
+/-- The *open topological cone* over {lean}`X`, obtained from {lean}`(X × NNReal) ⊕ PUnit` by
+collapsing all height-zero points $`(q, 0)` to the explicit apex. (When {lean}`X` is empty, the
 cone consists of the apex alone.) -/
 def OpenCone (X : Type u) : Type u := Pushout (openConeZeroSection X) (openConeApexMap X)
 
@@ -53,15 +56,15 @@ namespace OpenCone
 
 variable {X : Type u}
 
-/-- The apex of the open topological cone `OpenCone X`. -/
+/-- The apex of the open topological cone {lean}`OpenCone X`. -/
 def apex (X : Type u) : OpenCone X :=
   Pushout.inr (openConeZeroSection X) (openConeApexMap X) PUnit.unit
 
-/-- The point of `OpenCone X` at base `q : X` and height `r : NNReal`. -/
+/-- The point of {lean}`OpenCone X` at base $`q : X` and height {lean}`r : NNReal`. -/
 def mk (q : X) (r : NNReal) : OpenCone X := Pushout.inl (openConeZeroSection X) (openConeApexMap X)
   (q, r)
 
-/-- Every height-zero point in `OpenCone X` equals the apex. -/
+/-- Every height-zero point in {lean}`OpenCone X` equals the apex. -/
 @[simp] theorem mk_zero (q : X) : mk q 0 = apex X :=
   types_congr_hom (Pushout.condition (openConeZeroSection X) (openConeApexMap X)) q
 
@@ -94,7 +97,8 @@ instance [IsEmpty X] : Subsingleton (OpenCone X) where
       OpenCone.induction rfl (fun q ↦ isEmptyElim q) z
     exact (h x).trans (h y).symm
 
-/-- Every point of `OpenCone X` is either `apex` or `mk q r` with `0 < r`. -/
+/-- Every point of {lean}`OpenCone X` is either {name}`apex` or {forward_lean}`mk q r` with
+$`0 < r`. -/
 theorem eq_apex_or_exists_pos (x : OpenCone X) :
     x = apex X ∨ ∃ (q : X) (r : NNReal), 0 < r ∧ x = mk q r := by
   refine OpenCone.induction (P := fun y ↦ y = apex X ∨ ∃ q r, 0 < r ∧ y = mk q r)
@@ -103,20 +107,20 @@ theorem eq_apex_or_exists_pos (x : OpenCone X) :
   · exact Or.inl (mk_zero q)
   · exact Or.inr ⟨q, r, hpos, rfl⟩
 
-/-- Universal property of `OpenCone X` on sets. -/
+/-- Universal property of {lean}`OpenCone X` on sets. -/
 def lift {Z : Sort*} (z₀ : Z) (g : X → NNReal → Z) (hg : ∀ q, g q 0 = z₀) :
     OpenCone X → Z :=
   Quot.lift (Sum.elim (fun qr ↦ g qr.1 qr.2) (fun _ ↦ z₀)) fun _ _ h ↦ by
     cases h with
     | inl_inr q => exact hg q
 
-/-- Evaluating `OpenCone.lift` at the apex. -/
+/-- Evaluating {name}`OpenCone.lift` at the apex. -/
 @[simp] theorem lift_apex {Z : Sort*} (z₀ : Z) (g : X → NNReal → Z)
     (hg : ∀ q, g q 0 = z₀) : lift z₀ g hg (apex X) = z₀ := by
   rw [← quot_mk_inr (X := X) PUnit.unit]
   rfl
 
-/-- Evaluating `OpenCone.lift` on a cone ray `mk q r`. -/
+/-- Evaluating {name}`OpenCone.lift` on a cone ray {lean}`mk q r`. -/
 @[simp] theorem lift_mk {Z : Sort*} (z₀ : Z) (g : X → NNReal → Z)
     (hg : ∀ q, g q 0 = z₀) (q : X) (r : NNReal) :
     lift z₀ g hg (mk q r) = g q r := by
@@ -147,25 +151,26 @@ private theorem rel_inl_iff (q q' : X) (r r' : NNReal) :
     (.inl (q, r)) (.inl (q', r'))).trans ?_
   exact rel_inl_iff q q' r r'
 
-/-- Extensionality for functions out of `OpenCone X`. -/
+/-- Extensionality for functions out of {lean}`OpenCone X`. -/
 protected theorem funext {Z : Sort*} {f g : OpenCone X → Z}
     (ha : f (apex X) = g (apex X)) (hm : ∀ q r, f (mk q r) = g (mk q r)) : f = g := by
   exact _root_.funext (OpenCone.induction ha hm)
 
-/-- The map out of `OpenCone X` induced by `g` is the only one sending the apex to `z₀` and
-`mk q r` to `g q r`. -/
+/-- The map out of {lean}`OpenCone X` induced by {lean}`g` is the only one sending the apex to
+{lean}`z₀` and {forward_lean}`mk q r` to $`g(q, r)`. -/
 theorem lift_unique {Z : Sort*} (z₀ : Z) (g : X → NNReal → Z) (hg : ∀ q, g q 0 = z₀)
     {f : OpenCone X → Z} (ha : f (apex X) = z₀) (hm : ∀ q r, f (mk q r) = g q r) :
     f = lift z₀ g hg :=
   OpenCone.funext (by rw [ha, lift_apex]) fun q r ↦ by rw [hm, lift_mk]
 
-/-- The open cone on the empty space is the single point `apex`. -/
+/-- The open cone on the empty space is the single point {name}`apex`. -/
 instance instUniqueOfIsEmpty [IsEmpty X] : Unique (OpenCone X) :=
   Unique.mk' _
 
 variable (X) in
-/-- The presentation `(X × NNReal) ⊕ Unit → OpenCone X` of the open cone, sending `inl (q, r)` to
-`mk q r` and the extra point to the apex. -/
+/-- The presentation {lean}`(X × NNReal) ⊕ Unit → OpenCone X` of the open cone, sending
+{forward_lean}`(Sum.inl (q, r) : (X × NNReal) ⊕ Unit)` to {forward_lean}`mk q r` and the extra point
+to the apex. -/
 def proj : (X × NNReal) ⊕ Unit → OpenCone X :=
   Sum.elim (fun qr ↦ mk qr.1 qr.2) fun _ ↦ apex X
 
@@ -240,12 +245,12 @@ noncomputable instance : MulAction NNReal (OpenCone X) where
 
 variable [TopologicalSpace X]
 
-/-- Quotient topology on `OpenCone X` coinduced from `PUnit ⊕ (X × NNReal)`. -/
+/-- Quotient topology on {lean}`OpenCone X` coinduced from {lean}`PUnit ⊕ (X × NNReal)`. -/
 noncomputable instance instTopologicalSpace : TopologicalSpace (OpenCone X) :=
   coinduced (Sum.elim (fun _ : PUnit.{u + 1} ↦ apex X)
     (fun qr : X × NNReal ↦ mk qr.1 qr.2)) inferInstance
 
-/-- The quotient map `PUnit ⊕ (X × NNReal) → OpenCone X`. -/
+/-- The quotient map {lean}`PUnit ⊕ (X × NNReal) → OpenCone X`. -/
 theorem isQuotientMap_sumElim_apex_mk (X : Type u) [TopologicalSpace X] :
     IsQuotientMap (Sum.elim (fun _ : PUnit.{u + 1} ↦ apex X)
       (fun qr : X × NNReal ↦ mk qr.1 qr.2)) :=
@@ -255,7 +260,8 @@ theorem isQuotientMap_sumElim_apex_mk (X : Type u) [TopologicalSpace X] :
       | ha => exact ⟨Sum.inl PUnit.unit, Sum.elim_inl ..⟩
       | hm q r => exact ⟨Sum.inr (q, r), Sum.elim_inr ..⟩ }
 
-/-- A map out of `OpenCone X` is continuous iff `q, r ↦ f (mk q r)` is continuous. -/
+/-- A map out of {lean}`OpenCone X` is continuous iff $`(q, r) \mapsto f(\operatorname{mk}(q, r))`
+is continuous. -/
 theorem continuous_iff {Z : Type*} [TopologicalSpace Z] {f : OpenCone X → Z} :
     Continuous f ↔ Continuous (fun qr : X × NNReal ↦ f (mk qr.1 qr.2)) := by
   rw [(isQuotientMap_sumElim_apex_mk X).continuous_iff, continuous_sum_dom]
@@ -278,7 +284,7 @@ theorem continuous_height : Continuous (height (X := X)) := by
   simp only [height_mk]
   exact continuous_snd
 
-/-- The cone ray map `(q, r) ↦ mk q r` is continuous. -/
+/-- The cone ray map $`(q, r) \mapsto mk q r` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_mk : Continuous (fun qr : X × NNReal ↦ mk qr.1 qr.2) :=
   continuous_iff.mp continuous_id
@@ -336,7 +342,7 @@ theorem mapContinuousMap_comp {X Y Z : Type*} [TopologicalSpace X] [TopologicalS
     mapContinuousMap (g.comp f) = (mapContinuousMap g).comp (mapContinuousMap f) :=
   ContinuousMap.ext fun x ↦ congrFun (map_comp g f) x
 
-/-- Universal property of `OpenCone X` for continuous maps. -/
+/-- Universal property of {lean}`OpenCone X` for continuous maps. -/
 noncomputable def liftContinuousMap {Z : Type*} [TopologicalSpace Z] (z₀ : Z)
     (g : C(X × NNReal, Z)) (hg : ∀ q, g (q, 0) = z₀) : C(OpenCone X, Z) where
   toFun := lift z₀ (fun q r ↦ g (q, r)) hg
@@ -346,19 +352,19 @@ noncomputable def liftContinuousMap {Z : Type*} [TopologicalSpace Z] (z₀ : Z)
     (g : C(X × NNReal, Z)) (hg : ∀ q, g (q, 0) = z₀) (x : OpenCone X) :
     liftContinuousMap z₀ g hg x = lift z₀ (fun q r ↦ g (q, r)) hg x := (rfl)
 
-/-- Evaluating `OpenCone.liftContinuousMap` at the apex. -/
+/-- Evaluating {name}`OpenCone.liftContinuousMap` at the apex. -/
 theorem liftContinuousMap_apex {Z : Type*} [TopologicalSpace Z] (z₀ : Z)
     (g : C(X × NNReal, Z)) (hg : ∀ q, g (q, 0) = z₀) :
     liftContinuousMap z₀ g hg (apex X) = z₀ :=
   lift_apex z₀ (fun q r ↦ g (q, r)) hg
 
-/-- Evaluating `OpenCone.liftContinuousMap` on a cone ray `mk q r`. -/
+/-- Evaluating {name}`OpenCone.liftContinuousMap` on a cone ray {lean}`mk q r`. -/
 theorem liftContinuousMap_mk {Z : Type*} [TopologicalSpace Z] (z₀ : Z)
     (g : C(X × NNReal, Z)) (hg : ∀ q, g (q, 0) = z₀) (q : X)
     (r : NNReal) : liftContinuousMap z₀ g hg (mk q r) = g (q, r) :=
   lift_mk z₀ (fun q r ↦ g (q, r)) hg q r
 
-/-- Extensionality for bundled continuous maps out of `OpenCone X`. -/
+/-- Extensionality for bundled continuous maps out of {lean}`OpenCone X`. -/
 theorem continuousMap_ext {Z : Type*} [TopologicalSpace Z] {f g : C(OpenCone X, Z)}
     (ha : f (apex X) = g (apex X)) (hm : ∀ q r, f (mk q r) = g (mk q r)) : f = g :=
   DFunLike.coe_injective (OpenCone.funext ha hm)
@@ -378,9 +384,10 @@ theorem continuous_proj : Continuous (proj X) :=
 
 variable {Y : Type*} [TopologicalSpace Y] {f : (X × NNReal) ⊕ Unit → Y}
 
-/-- **A quotient map with the fibres of the cone presents the open cone.** If a quotient map
-`f : (X × NNReal) ⊕ Unit → Y` identifies two points exactly when `TauCeti.OpenCone.proj` does,
-then `Y` is homeomorphic to `OpenCone X`, by the map sending `proj X p` to `f p`. -/
+/-- *A quotient map with the fibres of the cone presents the open cone.* If a quotient map
+{lean}`f : (X × NNReal) ⊕ Unit → Y` identifies two points exactly when {name}`TauCeti.OpenCone.proj`
+does, then {lean}`Y` is homeomorphic to {lean}`OpenCone X`, by the map sending
+{forward_lean}`proj X p` to $`f(p)`. -/
 noncomputable def homeomorphOfIsQuotientMap (hf : IsQuotientMap f)
     (h : ∀ a b, f a = f b ↔ proj X a = proj X b) : OpenCone X ≃ₜ Y :=
   ((isQuotientMap_proj X).homeomorph (f := ⟨proj X, continuous_proj X⟩)).symm.trans <|

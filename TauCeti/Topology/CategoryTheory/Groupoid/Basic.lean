@@ -10,32 +10,37 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.CategoryTheory.Category.QuiverTotal
 public import TauCeti.Topology.Maps.LocalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological groupoids on total arrows
 
-`TauCeti.IsTopologicalGroupoid` records continuity of the structure maps of a categorical
+{forward}`TauCeti.IsTopologicalGroupoid` records continuity of the structure maps of a categorical
 groupoid, with separate topologies on objects and total arrows. Composable pairs have the
 subspace topology from the product of total-arrow spaces. There is no topology on individual
 hom types and no separation assumption on the arrow space.
 
-Inversion is a homeomorphism, units embed the object space, and openness of source and target
-are equivalent, as is their being local homeomorphisms. Composites of converging families of
-composable arrows converge to the composite of the limits
-(`Filter.Tendsto.totalComp`), so a composite of arrows depending continuously on a point is
-continuous where they are composable (`ContinuousAt.dite_totalComp`). These facts let smooth
-groupoids use the same topology when their smooth structure is forgotten.
+Inversion is a homeomorphism, units embed the object space, and openness of source and target are
+equivalent, as is their being local homeomorphisms. Composites of converging families of composable
+arrows converge to the composite of the limits ({forward}`Filter.Tendsto.totalComp`), so a composite
+of arrows depending continuously on a point is continuous where they are composable
+({forward}`ContinuousAt.dite_totalComp`). These facts let smooth groupoids use the same topology
+when their smooth structure is forgotten.
 
-When the source is an open map, composition is open: every arrow near a composite `a ≫ b` is a
-composite of an arrow near `a` with an arrow near `b` (`TauCeti.eventually_exists_comp_eq`). The
-proof factors a nearby arrow through an arrow near `a` with the same source.
+When the source is an open map, composition is open: every arrow near a composite $`a \gg b` is a
+composite of an arrow near $`a` with an arrow near $`b`
+({forward}`TauCeti.eventually_exists_comp_eq`). The proof factors a nearby arrow through an arrow
+near $`a` with the same source.
 
-Composition follows categorical order: `a.comp b h` first traverses `a`, then `b`.
-Thus the product written `gh` in the opposite, geometric order is `h.comp g`.
+Composition follows categorical order: $`\operatorname{comp}(a, b, h)` first traverses $`a`, then
+$`b`. Thus the product written $`gh` in the opposite, geometric order is
+$`\operatorname{comp}(h, g)`.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section
@@ -97,9 +102,9 @@ theorem continuous_comp_const_left (g : Quiver.Total C) :
   continuous_comp.comp
     ((continuous_const.prodMk continuous_subtypeVal).subtype_mk fun a ↦ a.property.symm)
 
-/-- Right translation by `g` in geometric multiplication order, namely precomposition by `g`
-in categorical order, is a homeomorphism from the source fibre over its target to the source
-fibre over its source. -/
+/-- Right translation by {lean}`g` in geometric multiplication order, namely precomposition by
+{lean}`g` in categorical order, is a homeomorphism from the source fibre over its target to the
+source fibre over its source. -/
 noncomputable def rightMulHomeomorph (g : Quiver.Total C) :
     {a : Quiver.Total C // a.left = g.right} ≃ₜ {a : Quiver.Total C // a.left = g.left} where
   toFun a := ⟨g.comp a.val a.property.symm, Quiver.Total.comp_left ..⟩
@@ -152,7 +157,7 @@ theorem isLocalHomeomorph_source_iff_target :
   · exact h.comp (inverseHomeomorph C).isLocalHomeomorph
 
 /-- Continuous local source sections through every arrow make target open, by inversion.
-Source itself is open by `IsOpenMap.of_local_sections`. For a Lie groupoid these sections
+Source itself is open by {name}`IsOpenMap.of_local_sections`. For a Lie groupoid these sections
 are supplied by the source-submersion charts. -/
 theorem isOpenMap_target_of_local_source_sections
     (h : ∀ a : Quiver.Total C, ∃ σ : C → Quiver.Total C,
@@ -163,8 +168,8 @@ theorem isOpenMap_target_of_local_source_sections
 
 end IsTopologicalGroupoid
 
-/-- In a topological groupoid, composites of composable arrows converging to `a` and `b` converge
-to `a ≫ b`. -/
+/-- In a topological groupoid, composites of composable arrows converging to {lean}`a` and {lean}`b`
+converge to $`a \gg b`. -/
 theorem _root_.Filter.Tendsto.totalComp {C : Type*} [Category C] [IsGroupoid C]
     [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)] [IsTopologicalGroupoid C]
     {α : Type*} {l : Filter α} {u v : α → Quiver.Total C} {a b : Quiver.Total C}
@@ -175,9 +180,9 @@ theorem _root_.Filter.Tendsto.totalComp {C : Type*} [Category C] [IsGroupoid C]
     (⟨(a, b), h₀⟩ : {p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left})).comp
       ((tendsto_subtype_rng (f := fun x ↦ ⟨(u x, v x), h x⟩)).2 (hu.prodMk_nhds hv))
 
-/-- In a topological groupoid, if `u` and `v` are continuous at `x` and composable near `x`, the
-composite `u x' ≫ v x'`, defined by an arbitrary `w x'` where it does not make sense, is
-continuous at `x`. -/
+/-- In a topological groupoid, if {lean}`u` and {lean}`v` are continuous at {lean}`x` and composable
+near {lean}`x`, the composite $`u x' \gg v x'`, defined by an arbitrary $`w(x')` where it does not
+make sense, is continuous at {lean}`x`. -/
 theorem _root_.ContinuousAt.dite_totalComp {C : Type*} [Category C] [IsGroupoid C]
     [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)] [IsTopologicalGroupoid C]
     {X : Type*} [TopologicalSpace X] {u v w : X → Quiver.Total C} {x : X}
@@ -205,10 +210,11 @@ section OpenSource
 variable {C : Type*} [Category C] [IsGroupoid C] [TopologicalSpace C]
   [TopologicalSpace (Quiver.Total C)] [IsTopologicalGroupoid C]
 
-/-- **Composition is open when the source is open.** If the source is an open map, then every
-arrow near a composite `a ≫ b` is the composite of an arrow near `a` with an arrow near `b`:
-for neighbourhoods `A` of `a` and `B` of `b`, the composites of arrows of `A` with arrows of `B`
-form a neighbourhood of `a ≫ b`. This applies in particular to étale groupoids. -/
+/-- *Composition is open when the source is open.* If the source is an open map, then every arrow
+near a composite $`a \gg b` is the composite of an arrow near {lean}`a` with an arrow near
+{lean}`b`: for neighbourhoods {lean}`A` of {lean}`a` and {lean}`B` of {lean}`b`, the composites of
+arrows of {lean}`A` with arrows of {lean}`B` form a neighbourhood of $`a \gg b`. This applies in
+particular to étale groupoids. -/
 theorem eventually_exists_comp_eq
     (hs : IsOpenMap (Quiver.Total.left : Quiver.Total C → C))
     {a b : Quiver.Total C} (h : a.right = b.left) {A B : Set (Quiver.Total C)} (hA : A ∈ 𝓝 a)

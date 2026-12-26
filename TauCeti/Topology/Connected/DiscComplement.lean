@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Module.Ball.Exterior
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.SeparatedBalls
 
+set_option doc.verso true
+
 /-!
 # Complements of finitely many embedded closed discs
 

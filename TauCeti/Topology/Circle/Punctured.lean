@@ -8,23 +8,27 @@ module
 public import TauCeti.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The punctured circle contracts onto a point
 
-The circle with the point `-1` removed deformation retracts onto `1`: for `z ≠ -1` the chord from
-`z` to `1` never meets the closed negative real axis, in particular never meets `0`, so its radial
-projection back to the circle is a path from `z` to `1` avoiding `-1`.  These paths depend
-continuously on `z` and are constant at `z = 1`, which gives a homotopy relative to `{1}` from the
-identity of `Circle ∖ {-1}` to the constant map at `1`.
+The circle with the point $`-1` removed deformation retracts onto $`1`: for $`z \ne -1` the chord
+from $`z` to $`1` never meets the closed negative real axis, in particular never meets $`0`, so its
+radial projection back to the circle is a path from $`z` to $`1` avoiding $`-1`. These paths depend
+continuously on $`z` and are constant at $`z = 1`, which gives a homotopy relative to $`\{1\}` from
+the identity of $`\operatorname{Circle} \setminus \{-1\}` to the constant map at $`1`.
 
 A deformation retraction of a neighbourhood of the base point onto it is what the computation of
 the fundamental group of a wedge of circles needs from each circle.
 
 ## Main declarations
 
-* `TauCeti.circleChordHomotopy`: the deformation retraction of `Circle ∖ {-1}` onto `1`, with
-  `TauCeti.coe_circleChordHomotopy_apply` its formula.
+* {forward}`TauCeti.circleChordHomotopy`: the deformation retraction of
+  $`\operatorname{Circle} \setminus \{-1\}` onto $`1`, with
+  {forward}`TauCeti.coe_circleChordHomotopy_apply` its formula.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TauCeti
 
 open unitInterval
 
-/-- For `z ≠ -1` on the unit circle, the chord from `z` to `1` avoids the closed negative real
-axis. -/
+/-- For $`z \ne -1` on the unit circle, the chord from {lean}`z` to $`1` avoids the closed negative
+real axis. -/
 private lemma chord_mem_slitPlane {z : Circle} (hz : z ≠ -1) (t : I) :
     ((1 - t : ℝ) : ℂ) * z + (t : ℝ) ∈ Complex.slitPlane := by
   rw [Complex.mem_slitPlane_iff]
@@ -54,7 +58,7 @@ private lemma chord_mem_slitPlane {z : Circle} (hz : z ≠ -1) (t : I) :
   · have hre1 : (z : ℂ).re = -1 := by nlinarith
     exact hz (Circle.ext (Complex.ext (by simp [hre1]) (by simp [h1])))
 
-/-- The radial projection of the chord from `z ≠ -1` to `1`, at time `t`. -/
+/-- The radial projection of the chord from $`z \ne -1` to $`1`, at time $`t`. -/
 private def chord (p : I × {z : Circle | z ≠ -1}) : Circle :=
   ⟨NormedSpace.normalize (((1 - p.1 : ℝ) : ℂ) * p.2.val + (p.1 : ℝ)),
     mem_sphere_zero_iff_norm.2 (NormedSpace.norm_normalize
@@ -73,9 +77,9 @@ private lemma chord_ne_neg_one (p : I × {z : Circle | z ≠ -1}) : chord p ≠ 
   rw [hw, Complex.neg_ofReal_mem_slitPlane] at hmem
   exact (norm_nonneg w).not_gt hmem
 
-/-- **`Circle ∖ {-1}` deformation retracts onto `1`**: at time `t` a point `z ≠ -1` is moved to
-the radial projection of the point `(1 - t) z + t` of the chord from `z` to `1`
-(`TauCeti.coe_circleChordHomotopy_apply`).  The homotopy fixes `1` throughout. -/
+/-- *$`\operatorname{Circle} \setminus \{-1\}` deformation retracts onto $`1`*: at time $`t` a point
+$`z \ne -1` is moved to the radial projection of the point $`(1 - t) z + t` of the chord from $`z`
+to $`1` ({forward}`TauCeti.coe_circleChordHomotopy_apply`). The homotopy fixes $`1` throughout. -/
 def circleChordHomotopy :
     (ContinuousMap.id {z : Circle | z ≠ -1}).HomotopyRel
       (.const _ ⟨1, (Circle.neg_ne_self 1).symm⟩) {⟨1, (Circle.neg_ne_self 1).symm⟩} where

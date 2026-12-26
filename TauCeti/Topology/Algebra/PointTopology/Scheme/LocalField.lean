@@ -13,39 +13,44 @@ public import TauCeti.Topology.Algebra.ValuativeRel.Integer
 import TauCeti.NumberTheory.LocalField.NormedField
 import TauCeti.Topology.Algebra.PointTopology.Scheme.Smooth
 
+set_option doc.verso true
+
 /-!
 # Points of schemes over a nonarchimedean local field
 
-Let `E` be a nonarchimedean local field with valuation ring `𝒪[E]`. Both `E` and `𝒪[E]` are
-Hausdorff, locally compact local topological rings with open units and continuous inversion on
-the units: for `E` because it is a topological field, for `𝒪[E]` by
-`TauCeti.instIsOpenUnitsInteger`, its units being the open subset of elements of valuation one.
-So the chart topology on scheme-valued points applies over both rings, and
-`TauCeti.SchemePointTopology.t2Space_of_isSeparated` and
-`TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType` apply to them.
+Let $`E` be a nonarchimedean local field with valuation ring $`\mathcal{O}[E]`. Both $`E` and
+$`\mathcal{O}[E]` are Hausdorff, locally compact local topological rings with open units and
+continuous inversion on the units: for $`E` because it is a topological field, for $`\mathcal{O}[E]`
+by {name}`TauCeti.instIsOpenUnitsInteger`, its units being the open subset of elements of valuation
+one. So the chart topology on scheme-valued points applies over both rings, and
+{name}`TauCeti.SchemePointTopology.t2Space_of_isSeparated` and
+{name}`TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType` apply to them.
 
-For a scheme `X` separated and locally of finite type over `E`, the points `X(E)` form a
-Hausdorff, locally compact space; for a scheme `𝒳` locally of finite type over `𝒪[E]`, such as an
-integral model of finite type of an algebraic group, the points `𝒳(𝒪[E])` form a locally compact
-space. These are the spaces of points of groups over local fields on which Haar measures and
-compact open subgroups live. A smooth morphism over a commutative ring `k` induces an open map on
-`E`-points for any ring map `k →+* E`, with the valuative point topology. This follows by using
-the normalized norm and transporting openness back to the valuative topology.
+For a scheme $`X` separated and locally of finite type over $`E`, the points $`X(E)` form a
+Hausdorff, locally compact space; for a scheme $`\mathcal{X}` locally of finite type over
+$`\mathcal{O}[E]`, such as an integral model of finite type of an algebraic group, the points
+$`\mathcal{X}(\mathcal{O}[E])` form a locally compact space. These are the spaces of points of
+groups over local fields on which Haar measures and compact open subgroups live. A smooth morphism
+over a commutative ring $`k` induces an open map on $`E`-points for any ring map ring homomorphism
+from $`k` to $`E`, with the valuative point topology. This follows by using the normalized norm and
+transporting openness back to the valuative topology.
 
 ## Applying the general results
 
-With `TauCeti.SchemePointTopology` open, the general results apply over `E` and `𝒪[E]`, as the
-examples below show.
+With
+{name (scope := "TauCeti.Topology.Algebra.PointTopology.Scheme.Basic")}`TauCeti.SchemePointTopology`
+open, the general results apply over $`E` and $`\mathcal{O}[E]`, as the examples below show.
 
-* `TauCeti.SchemePointTopology.t2Space_of_isSeparated` and
-  `TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`: `X(E)` is Hausdorff
-  and locally compact for `X` separated and locally of finite type over `E`.
-* `TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`: `𝒳(𝒪[E])` is locally
-  compact for `𝒳` locally of finite type over `𝒪[E]`.
+* {name}`TauCeti.SchemePointTopology.t2Space_of_isSeparated` and
+  {name}`TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`: $`X(E)` is
+  Hausdorff and locally compact for $`X` separated and locally of finite type over $`E`.
+* {name}`TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`:
+  $`\mathcal{X}(\mathcal{O}[E])` is locally compact for $`\mathcal{X}` locally of finite type over
+  $`\mathcal{O}[E]`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Prop. 2.1, p. 2, and Prop. 3.1 and Rem. 3.2, p. 4.
 -/
 

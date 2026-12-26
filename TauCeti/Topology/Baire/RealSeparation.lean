@@ -12,22 +12,27 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.GDelta.MetrizableSpace
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Baire category separation criterion on the real line
 
-Let an open preconnected set `T ⊆ ℝ` be covered by two sets `P` and `N`, each covered by countably
-many closed sets disjoint from the other. If no point of a closed piece of `P` is followed, on
-either side, by a segment contained in `N`, and symmetrically, then `T` misses `P` or misses `N`
-(`TauCeti.disjoint_or_disjoint_of_isPreconnected_of_closed_covers`). The proof applies the Baire
-category theorem to the `G_δ` set of points of `T` in the closures of both `P` and `N`, which is
-completely metrizable: one closed piece has nonempty interior there, and from a point of that
-interior one walks along the line to a point of the closures of `P` and `N` followed by a segment
-in `N` (`TauCeti.exists_mem_closure_inter_closure_Ioc_subset`).
+Let an open preconnected set $`T \subseteq \mathbb{R}` be covered by two sets $`P` and $`N`, each
+covered by countably many closed sets disjoint from the other. If no point of a closed piece of $`P`
+is followed, on either side, by a segment contained in $`N`, and symmetrically, then $`T` misses
+$`P` or misses $`N` ({forward}`TauCeti.disjoint_or_disjoint_of_isPreconnected_of_closed_covers`).
+The proof applies the Baire category theorem to the $`G_{\delta}` set of points of $`T` in the
+closures of both $`P` and $`N`, which is completely metrizable: one closed piece has nonempty
+interior there, and from a point of that interior one walks along the line to a point of the
+closures of $`P` and $`N` followed by a segment in $`N`
+({name}`TauCeti.exists_mem_closure_inter_closure_Ioc_subset`).
 
 ## Main results
 
-* `TauCeti.disjoint_or_disjoint_of_isPreconnected_of_closed_covers`: the separation criterion.
+* {forward}`TauCeti.disjoint_or_disjoint_of_isPreconnected_of_closed_covers`: the separation
+  criterion.
 -/
 
 public section
@@ -36,9 +41,10 @@ open Set Metric
 
 namespace TauCeti
 
-/-- Let `P` and `N` cover an open set `T`, and let `W` be open. If every point of `T ∩ W` in the
-closures of both `P` and `N` lies in a set `g` disjoint from `N`, and there is such a point, then
-some point of `g` is followed, on one side, by a segment contained in `N`. -/
+/-- Let {lean}`P` and {lean}`N` cover an open set {lean}`T`, and let {lean}`W` be open. If every
+point of $`T \cap W` in the closures of both {lean}`P` and {lean}`N` lies in a set {lean}`g`
+disjoint from {lean}`N`, and there is such a point, then some point of {lean}`g` is followed, on one
+side, by a segment contained in {lean}`N`. -/
 private theorem exists_mem_forall_add_mul_mem (T W P N g : Set ℝ) (hT : IsOpen T) (hW : IsOpen W)
     (hTPN : T ⊆ P ∪ N) (hgN : Disjoint g N)
     (hZ : T ∩ (closure P ∩ closure N) ∩ W ⊆ g) {t₀ : ℝ}
@@ -66,10 +72,12 @@ private theorem exists_mem_forall_add_mul_mem (T W P N g : Set ℝ) (hT : IsOpen
     refine ⟨a, hg' a (hIcc hoball (mem_ball_self hε) (Ioc_subset_Icc_self ha)) haPN.1 haPN.2,
       a - o, sub_pos.2 ha.1, -1, Or.inr rfl, fun τ hτ => hN ⟨?_, ?_⟩⟩ <;> linarith [hτ.1, hτ.2]
 
-/-- **A Baire category argument on a line.** Let an open preconnected set `T ⊆ ℝ` be covered by
-sets `P` and `N`, and cover `P` and `N` by countably many closed sets `gP k`, disjoint from `N`,
-and `gN k`, disjoint from `P`. If no point of a `gP k` is followed on either side by a segment in
-`N`, and no point of a `gN k` by a segment in `P`, then `T` misses `P` or misses `N`. -/
+/-- *A Baire category argument on a line.* Let an open preconnected set $`T \subseteq \mathbb{R}` be
+covered by sets {lean}`P` and {lean}`N`, and cover {lean}`P` and {lean}`N` by countably many closed
+sets $`\operatorname{gP}(k)`, disjoint from {lean}`N`, and $`\operatorname{gN}(k)`, disjoint from
+{lean}`P`. If no point of a $`\operatorname{gP}(k)` is followed on either side by a segment in
+{lean}`N`, and no point of a $`\operatorname{gN}(k)` by a segment in {lean}`P`, then {lean}`T`
+misses {lean}`P` or misses {lean}`N`. -/
 theorem disjoint_or_disjoint_of_isPreconnected_of_closed_covers {T P N : Set ℝ} (hT : IsOpen T)
     (hTc : IsPreconnected T) (hTPN : T ⊆ P ∪ N) (gP gN : ℕ → Set ℝ)
     (hgP : ∀ k, IsClosed (gP k)) (hgN : ∀ k, IsClosed (gN k)) (hPg : P ⊆ ⋃ k, gP k)

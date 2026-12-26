@@ -7,43 +7,52 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Finite
 import TauCeti.Topology.Maps.IsInducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending and pushing forward relative CW complexes along embeddings
 
-Let `C` be a CW complex relative to `D` in `X`, and let `f : X → Y` be a map.
+Let $`C` be a CW complex relative to $`D` in $`X`, and let $`f : X \to Y` be a map.
 
-* Suppose that `f` restricts to an embedding on a closed set `S ⊇ C`. Let `D'` be a closed subset
-  of `Y` with `f ⁻¹' D' ∩ C = D`, and suppose that the cells of `C` do not accumulate outside
-  `f '' S`: `closure (f '' (C \ D)) ⊆ f '' S`. Then `C' = D' ∪ f '' C` is a CW complex relative
-  to `D'` in `Y` (`Topology.IsEmbedding.relCWComplex`), with the same cells
-  (`Topology.IsEmbedding.relCWComplexCellEquiv`), characteristic maps `f ∘ map n i`
-  (`Topology.IsEmbedding.coe_map_relCWComplex`, `Topology.IsEmbedding.map_relCWComplex_symm_apply`),
-  skeleta `D' ∪ f '' skeletonLT C n` (`Topology.IsEmbedding.coe_skeletonLT_relCWComplex`),
-  and finiteness properties (`Topology.IsEmbedding.finiteDimensional_relCWComplex`,
-  `Topology.IsEmbedding.finiteType_relCWComplex`, and `Topology.IsEmbedding.finite_relCWComplex`).
-  Away from `S` the map `f` is arbitrary. Without the closure condition, cells of `C` may
-  accumulate at points outside `f '' S`, and then `D' ∪ f '' C` need not carry the weak topology
-  in `Y`. For an embedding `f` and `S = univ`, the condition holds when `range f` is closed, and
-  when `(range f)ᶜ ⊆ interior D'`, as for the open manifold part of a space whose complement lies
-  in the interior of a sublevel set `D'`.
-* When `f` is a closed embedding, `f '' C` is a CW complex relative to `f '' D` in `Y`
-  (`Topology.IsClosedEmbedding.relCWComplex`, the case `S = univ` and `D' = f '' D` of the
-  above), with the same cells (`Topology.IsClosedEmbedding.relCWComplexCellEquiv`), the
-  characteristic maps of `C` followed by `f` (`Topology.IsClosedEmbedding.coe_map_relCWComplex`),
-  skeleta `f '' skeletonLT C n` (`Topology.IsClosedEmbedding.coe_skeletonLT_relCWComplex`),
-  and the same finiteness properties (`Topology.IsClosedEmbedding.finite_relCWComplex` and its
-  siblings). For an absolute CW complex, the base is `f '' ∅ = ∅`, and
-  `Topology.RelCWComplex.toCWComplex` turns the result into an absolute CW complex.
+* Suppose that $`f` restricts to an embedding on a closed set $`S \supseteq C`. Let $`D'` be a
+  closed subset of $`Y` with {forward_lean}`f ⁻¹' D' ∩ C = D`, and suppose that the cells of $`C` do
+  not accumulate outside $`f '' S`:
+  $`\operatorname{closure}(f '' (C \setminus D)) \subseteq f '' S`. Then $`C' = D' \cup f '' C` is a
+  CW complex relative to $`D'` in $`Y` ({forward}`Topology.IsEmbedding.relCWComplex`), with the same
+  cells ({forward}`Topology.IsEmbedding.relCWComplexCellEquiv`), characteristic maps
+  $`f \circ \operatorname{map}(n, i)` ({forward}`Topology.IsEmbedding.coe_map_relCWComplex`,
+  {forward}`Topology.IsEmbedding.map_relCWComplex_symm_apply`), skeleta
+  $`D' \cup f '' \operatorname{skeletonLT}(C, n)`
+  ({forward}`Topology.IsEmbedding.coe_skeletonLT_relCWComplex`), and finiteness properties
+  ({forward}`Topology.IsEmbedding.finiteDimensional_relCWComplex`,
+  {forward}`Topology.IsEmbedding.finiteType_relCWComplex`, and
+  {forward}`Topology.IsEmbedding.finite_relCWComplex`). Away from $`S` the map $`f` is arbitrary.
+  Without the closure condition, cells of $`C` may accumulate at points outside $`f '' S`, and then
+  $`D' \cup f '' C` need not carry the weak topology in $`Y`. For an embedding $`f` and
+  {forward_lean}`S = Set.univ`, the condition holds when {forward_lean}`Set.range f` is closed, and
+  when $`(\operatorname{range}(f))^c \subseteq \operatorname{interior}(D')`, as for the open
+  manifold part of a space whose complement lies in the interior of a sublevel set $`D'`.
+* When $`f` is a closed embedding, $`f '' C` is a CW complex relative to $`f '' D` in $`Y`
+  ({forward}`Topology.IsClosedEmbedding.relCWComplex`, the case {forward_lean}`S = Set.univ` and
+  $`D' = f '' D` of the above), with the same cells
+  ({forward}`Topology.IsClosedEmbedding.relCWComplexCellEquiv`), the characteristic maps of $`C`
+  followed by $`f` ({forward}`Topology.IsClosedEmbedding.coe_map_relCWComplex`), skeleta
+  $`f '' \operatorname{skeletonLT}(C, n)`
+  ({forward}`Topology.IsClosedEmbedding.coe_skeletonLT_relCWComplex`), and the same finiteness
+  properties ({forward}`Topology.IsClosedEmbedding.finite_relCWComplex` and its siblings). For an
+  absolute CW complex, the base is $`f '' \emptyset = \emptyset`, and
+  {name}`Topology.RelCWComplex.toCWComplex` turns the result into an absolute CW complex.
 
 In both cases the two spaces lie in a common universe, since the cells of a CW complex are indexed
 by types in the universe of its ambient space.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 and the Appendix, for CW complexes, relative CW complexes, and the weak topology.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Section 7.
 -/
 
@@ -61,7 +70,8 @@ section Map
 
 variable {X Y : Type u} [TopologicalSpace X] {f : X → Y} {S C D : Set X} [RelCWComplex C D]
 
-/-- The characteristic map of a cell of `C`, followed by a map `f` that is injective on `S`. -/
+/-- The characteristic map of a cell of {lean}`C`, followed by a map {lean}`f` that is injective on
+{lean}`S`. -/
 private def imageCellMap (hinj : InjOn f S) (n : ℕ) (i : cell C n) :
     PartialEquiv (Fin n → ℝ) Y :=
   haveI : Nonempty X := ⟨map n i 0⟩
@@ -94,10 +104,11 @@ private lemma continuousOn_symm_imageCellMap (n : ℕ) (i : cell C n) :
   exact (continuousOn_symm n i).comp
     ((hf.isInducing.continuousOn_toPartialEquiv_symm _).mono inter_subset_left) fun y hy ↦ hy.2
 
-/-- **The weak topology of `D' ∪ f '' C`.** Let `f` restrict to an embedding on a closed set
-`S ⊇ C`, let `D ⊆ f ⁻¹' D'`, and suppose that `closure (f '' (C \ D)) ⊆ f '' S`. Then a set
-`A ⊆ D' ∪ f '' C` is closed in `Y` if `A ∩ D'` and `A ∩ f '' closedCell n j`, for every cell `j`
-of `C`, are closed in `Y`. -/
+/-- *The weak topology of $`D' \cup f '' C`.* Let {lean}`f` restrict to an embedding on a closed set
+$`S \supseteq C`, let {lean}`D ⊆ f ⁻¹' D'`, and suppose that
+{lean}`closure (f '' (C \ D)) ⊆ f '' S`. Then a set $`A \subseteq D' \cup f '' C` is closed in
+{lean}`Y` if $`A \cap D'` and $`A \cap f '' \operatorname{closedCell}(n, j)`, for every cell $`j` of
+{lean}`C`, are closed in {lean}`Y`. -/
 private lemma isClosed_of_isClosed_inter_imageCellMap (hS : IsClosed S) (hCS : C ⊆ S)
     (hDD' : D ⊆ f ⁻¹' D') (hcl : closure (f '' (C \ D)) ⊆ f '' S) {A : Set Y}
     (hAC : A ⊆ D' ∪ f '' C)
@@ -143,11 +154,13 @@ private lemma isClosed_of_isClosed_inter_imageCellMap (hS : IsClosed S) (hCS : C
   rw [hAeq]
   exact (hF.inter isClosed_closure).union hA.2
 
-/-- **Extending a relative CW complex along an embedding.** Let `C` be a CW complex relative to `D`
-in `X`, and let `f : X → Y` restrict to an embedding on a closed set `S ⊇ C`. Let `D'` be a closed
-subset of `Y` with `f ⁻¹' D' ∩ C = D` such that the cells of `C` do not accumulate outside `f '' S`:
-`closure (f '' (C \ D)) ⊆ f '' S`. Then `C' = D' ∪ f '' C` is a CW complex relative to `D'` in
-`Y`, with the cells of `C` and their characteristic maps followed by `f`. -/
+/-- *Extending a relative CW complex along an embedding.* Let {lean}`C` be a CW complex relative to
+{lean}`D` in {lean}`X`, and let $`f : X \to Y` restrict to an embedding on a closed set
+$`S \supseteq C`. Let {lean}`D'` be a closed subset of {lean}`Y` with {lean}`f ⁻¹' D' ∩ C = D` such
+that the cells of {lean}`C` do not accumulate outside $`f '' S`:
+{lean}`closure (f '' (C \ D)) ⊆ f '' S`. Then $`C' = D' \cup f '' C` is a CW complex relative to
+{lean}`D'` in {lean}`Y`, with the cells of {lean}`C` and their characteristic maps followed by
+{lean}`f`. -/
 @[instance_reducible]
 def relCWComplex (hS : IsClosed S) (hCS : C ⊆ S) (hD' : IsClosed D') (hpre : f ⁻¹' D' ∩ C = D)
     (hcl : closure (f '' (C \ D)) ⊆ f '' S) (hC' : D' ∪ f '' C = C') : RelCWComplex C' D' where
@@ -198,7 +211,7 @@ def relCWComplex (hS : IsClosed S) (hCS : C ⊆ S) (hD' : IsClosed D') (hpre : f
 variable (hS : IsClosed S) (hCS : C ⊆ S) (hD' : IsClosed D') (hpre : f ⁻¹' D' ∩ C = D)
   (hcl : closure (f '' (C \ D)) ⊆ f '' S) (hC' : D' ∪ f '' C = C')
 
-/-- The cells of `D' ∪ f '' C` relative to `D'` are the cells of `C`. -/
+/-- The cells of $`D' \cup f '' C` relative to {lean}`D'` are the cells of {lean}`C`. -/
 def relCWComplexCellEquiv (n : ℕ) :
     @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n ≃ cell C n :=
   Equiv.refl _
@@ -210,7 +223,8 @@ private lemma map_relCWComplex_eq_imageCellMap (n : ℕ)
         (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' n i) :=
   rfl
 
-/-- The characteristic maps of `D' ∪ f '' C` relative to `D'` are those of `C` followed by `f`. -/
+/-- The characteristic maps of $`D' \cup f '' C` relative to {lean}`D'` are those of {lean}`C`
+followed by {lean}`f`. -/
 @[simp]
 lemma coe_map_relCWComplex (n : ℕ)
     (i : @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n) :
@@ -218,9 +232,10 @@ lemma coe_map_relCWComplex (n : ℕ)
       f ∘ map n (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' n i) := by
   rw [map_relCWComplex_eq_imageCellMap, coe_imageCellMap]
 
-/-- At `f x`, for `x ∈ S`, the inverse of a characteristic map of `D' ∪ f '' C` relative to `D'`
-takes the value at `x` of the inverse of the corresponding characteristic map of `C`. For `x` in
-the open cell, these are the coordinates of `x` in that cell. -/
+/-- At {lean}`f x`, for $`x \in S`, the inverse of a characteristic map of $`D' \cup f '' C`
+relative to {lean}`D'` takes the value at {lean}`x` of the inverse of the corresponding
+characteristic map of {lean}`C`. For {lean}`x` in the open cell, these are the coordinates of
+{lean}`x` in that cell. -/
 @[simp]
 lemma map_relCWComplex_symm_apply (n : ℕ)
     (i : @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n) {x : X} (hx : x ∈ S) :
@@ -231,7 +246,8 @@ lemma map_relCWComplex_symm_apply (n : ℕ)
   rw [map_relCWComplex_eq_imageCellMap, imageCellMap, PartialEquiv.coe_trans_symm, comp_apply,
     InjOn.toPartialEquiv, BijOn.toPartialEquiv_symm_apply, hinj.leftInvOn_invFunOn hx]
 
-/-- The open cells of `D' ∪ f '' C` relative to `D'` are the images of the open cells of `C`. -/
+/-- The open cells of $`D' \cup f '' C` relative to {lean}`D'` are the images of the open cells of
+{lean}`C`. -/
 @[simp]
 lemma openCell_relCWComplex (n : ℕ)
     (i : @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n) :
@@ -239,7 +255,8 @@ lemma openCell_relCWComplex (n : ℕ)
       f '' openCell n (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' n i) := by
   simp only [openCell, map_relCWComplex_eq_imageCellMap, image_imageCellMap]
 
-/-- The closed cells of `D' ∪ f '' C` relative to `D'` are the images of the closed cells of `C`. -/
+/-- The closed cells of $`D' \cup f '' C` relative to {lean}`D'` are the images of the closed cells
+of {lean}`C`. -/
 @[simp]
 lemma closedCell_relCWComplex (n : ℕ)
     (i : @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n) :
@@ -247,8 +264,8 @@ lemma closedCell_relCWComplex (n : ℕ)
       f '' closedCell n (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' n i) := by
   simp only [closedCell, map_relCWComplex_eq_imageCellMap, image_imageCellMap]
 
-/-- The cell frontiers of `D' ∪ f '' C` relative to `D'` are the images of the cell frontiers of
-`C`. -/
+/-- The cell frontiers of $`D' \cup f '' C` relative to {lean}`D'` are the images of the cell
+frontiers of {lean}`C`. -/
 @[simp]
 lemma cellFrontier_relCWComplex (n : ℕ)
     (i : @cell Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n) :
@@ -256,8 +273,8 @@ lemma cellFrontier_relCWComplex (n : ℕ)
       f '' cellFrontier n (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' n i) := by
   simp only [cellFrontier, map_relCWComplex_eq_imageCellMap, image_imageCellMap]
 
-/-- The `< n`-skeleton of `D' ∪ f '' C` relative to `D'` is `D'` together with the image of the
-`< n`-skeleton of `C`. -/
+/-- The $`< n`-skeleton of $`D' \cup f '' C` relative to {lean}`D'` is {lean}`D'` together with the
+image of the $`< n`-skeleton of {lean}`C`. -/
 @[simp]
 lemma coe_skeletonLT_relCWComplex [T2Space X] [T2Space Y] (n : ℕ∞) :
     (@skeletonLT Y _ _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') n : Set Y) =
@@ -270,19 +287,19 @@ lemma coe_skeletonLT_relCWComplex [T2Space X] [T2Space Y] (n : ℕ∞) :
     (hf.relCWComplexCellEquiv hS hCS hD' hpre hcl hC' m).surjective.iUnion_comp
       (fun j ↦ f '' closedCell m j))
 
-/-- Finite-dimensionality transfers from `C` to `D' ∪ f '' C` relative to `D'`. -/
+/-- Finite-dimensionality transfers from {lean}`C` to $`D' \cup f '' C` relative to {lean}`D'`. -/
 lemma finiteDimensional_relCWComplex [RelCWComplex.FiniteDimensional C] :
     @RelCWComplex.FiniteDimensional Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') :=
   @RelCWComplex.FiniteDimensional.mk Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC')
     (FiniteDimensional.eventually_isEmpty_cell (C := C) (D := D))
 
-/-- Finite type transfers from `C` to `D' ∪ f '' C` relative to `D'`. -/
+/-- Finite type transfers from {lean}`C` to $`D' \cup f '' C` relative to {lean}`D'`. -/
 lemma finiteType_relCWComplex [RelCWComplex.FiniteType C] :
     @RelCWComplex.FiniteType Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') :=
   @RelCWComplex.FiniteType.mk Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC')
     (FiniteType.finite_cell (C := C) (D := D))
 
-/-- Finiteness transfers from `C` to `D' ∪ f '' C` relative to `D'`. -/
+/-- Finiteness transfers from {lean}`C` to $`D' \cup f '' C` relative to {lean}`D'`. -/
 lemma finite_relCWComplex [RelCWComplex.Finite C] :
     @RelCWComplex.Finite Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC') :=
   @finite_of_finiteDimensional_finiteType Y _ C' D' (hf.relCWComplex hS hCS hD' hpre hcl hC')
@@ -296,11 +313,11 @@ namespace Topology.IsClosedEmbedding
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
   (hf : IsClosedEmbedding f) {C D : Set X} [RelCWComplex C D] {C' D' : Set Y}
 
-/-- **The image of a relative CW complex under a closed embedding.** If `f` is a closed embedding
-and `C` is a CW complex relative to `D`, then `C' = f '' C` is a CW complex relative to
-`D' = f '' D`, with the cells of `C` and their characteristic maps followed by `f`. This is
-`Topology.IsEmbedding.relCWComplex` for `S = univ`, whose closure condition holds since `range f`
-is closed. -/
+/-- *The image of a relative CW complex under a closed embedding.* If {lean}`f` is a closed
+embedding and {lean}`C` is a CW complex relative to {lean}`D`, then $`C' = f '' C` is a CW complex
+relative to $`D' = f '' D`, with the cells of {lean}`C` and their characteristic maps followed by
+{lean}`f`. This is {name}`Topology.IsEmbedding.relCWComplex` for {forward_lean}`S = univ`, whose
+closure condition holds since {lean}`range f` is closed. -/
 @[instance_reducible]
 def relCWComplex (hC : f '' C = C') (hD : f '' D = D') : RelCWComplex C' D' :=
   IsEmbedding.relCWComplex (S := univ) (hf.isEmbedding.comp .subtypeVal) isClosed_univ
@@ -311,42 +328,44 @@ def relCWComplex (hC : f '' C = C') (hD : f '' D = D') : RelCWComplex C' D' :=
 
 variable (hC : f '' C = C') (hD : f '' D = D')
 
-/-- The cells of the image of `C` under a closed embedding are the cells of `C`. -/
+/-- The cells of the image of {lean}`C` under a closed embedding are the cells of {lean}`C`. -/
 def relCWComplexCellEquiv (n : ℕ) : @cell Y _ C' D' (hf.relCWComplex hC hD) n ≃ cell C n :=
   Equiv.refl _
 
-/-- The characteristic maps of the image of `C` under a closed embedding `f` are those of `C`
-followed by `f`. -/
+/-- The characteristic maps of the image of {lean}`C` under a closed embedding {lean}`f` are those
+of {lean}`C` followed by {lean}`f`. -/
 @[simp]
 lemma coe_map_relCWComplex (n : ℕ) (i : @cell Y _ C' D' (hf.relCWComplex hC hD) n) :
     ⇑(@map Y _ C' D' (hf.relCWComplex hC hD) n i) =
       f ∘ map n (hf.relCWComplexCellEquiv hC hD n i) :=
   (rfl)
 
-/-- The open cells of the image of `C` under `f` are the images of the open cells of `C`. -/
+/-- The open cells of the image of {lean}`C` under {lean}`f` are the images of the open cells of
+{lean}`C`. -/
 @[simp]
 lemma openCell_relCWComplex (n : ℕ) (i : @cell Y _ C' D' (hf.relCWComplex hC hD) n) :
     @openCell Y _ C' D' (hf.relCWComplex hC hD) n i =
       f '' openCell n (hf.relCWComplexCellEquiv hC hD n i) :=
   IsEmbedding.openCell_relCWComplex _ _ _ _ _ _ _ n i
 
-/-- The closed cells of the image of `C` under `f` are the images of the closed cells of `C`. -/
+/-- The closed cells of the image of {lean}`C` under {lean}`f` are the images of the closed cells of
+{lean}`C`. -/
 @[simp]
 lemma closedCell_relCWComplex (n : ℕ) (i : @cell Y _ C' D' (hf.relCWComplex hC hD) n) :
     @closedCell Y _ C' D' (hf.relCWComplex hC hD) n i =
       f '' closedCell n (hf.relCWComplexCellEquiv hC hD n i) :=
   IsEmbedding.closedCell_relCWComplex _ _ _ _ _ _ _ n i
 
-/-- The boundaries of the cells of the image of `C` under `f` are the images of the boundaries of
-the cells of `C`. -/
+/-- The boundaries of the cells of the image of {lean}`C` under {lean}`f` are the images of the
+boundaries of the cells of {lean}`C`. -/
 @[simp]
 lemma cellFrontier_relCWComplex (n : ℕ) (i : @cell Y _ C' D' (hf.relCWComplex hC hD) n) :
     @cellFrontier Y _ C' D' (hf.relCWComplex hC hD) n i =
       f '' cellFrontier n (hf.relCWComplexCellEquiv hC hD n i) :=
   IsEmbedding.cellFrontier_relCWComplex _ _ _ _ _ _ _ n i
 
-/-- The `< n`-skeleton of the image of `C` under a closed embedding `f` is the image of the
-`< n`-skeleton of `C`. -/
+/-- The $`< n`-skeleton of the image of {lean}`C` under a closed embedding {lean}`f` is the image of
+the $`< n`-skeleton of {lean}`C`. -/
 @[simp]
 lemma coe_skeletonLT_relCWComplex [T2Space X] [T2Space Y] (n : ℕ∞) :
     (@skeletonLT Y _ _ C' D' (hf.relCWComplex hC hD) n : Set Y) =
@@ -354,26 +373,27 @@ lemma coe_skeletonLT_relCWComplex [T2Space X] [T2Space Y] (n : ℕ∞) :
   (IsEmbedding.coe_skeletonLT_relCWComplex _ _ _ _ _ _ _ n).trans <| by
     rw [← hD, union_eq_right.2 (image_mono (skeletonLT C n).base_subset)]
 
-/-- At `f x`, the inverse of a characteristic map of the image of `C` under a closed embedding `f`
-takes the value at `x` of the inverse of the corresponding characteristic map of `C`. For `x` in
-the open cell, these are the coordinates of `x` in that cell. -/
+/-- At {lean}`f x`, the inverse of a characteristic map of the image of {lean}`C` under a closed
+embedding {lean}`f` takes the value at {lean}`x` of the inverse of the corresponding characteristic
+map of {lean}`C`. For {lean}`x` in the open cell, these are the coordinates of {lean}`x` in that
+cell. -/
 @[simp]
 lemma map_relCWComplex_symm_apply (n : ℕ) (i : @cell Y _ C' D' (hf.relCWComplex hC hD) n) (x : X) :
     (@map Y _ C' D' (hf.relCWComplex hC hD) n i).symm (f x) =
       (map n (hf.relCWComplexCellEquiv hC hD n i)).symm x :=
   IsEmbedding.map_relCWComplex_symm_apply _ _ _ _ _ _ _ n i (mem_univ x)
 
-/-- Finite-dimensionality transfers from `C` to its image under a closed embedding. -/
+/-- Finite-dimensionality transfers from {lean}`C` to its image under a closed embedding. -/
 lemma finiteDimensional_relCWComplex [RelCWComplex.FiniteDimensional C] :
     @RelCWComplex.FiniteDimensional Y _ C' D' (hf.relCWComplex hC hD) :=
   IsEmbedding.finiteDimensional_relCWComplex _ _ _ _ _ _ _
 
-/-- Finite type transfers from `C` to its image under a closed embedding. -/
+/-- Finite type transfers from {lean}`C` to its image under a closed embedding. -/
 lemma finiteType_relCWComplex [RelCWComplex.FiniteType C] :
     @RelCWComplex.FiniteType Y _ C' D' (hf.relCWComplex hC hD) :=
   IsEmbedding.finiteType_relCWComplex _ _ _ _ _ _ _
 
-/-- Finiteness transfers from `C` to its image under a closed embedding. -/
+/-- Finiteness transfers from {lean}`C` to its image under a closed embedding. -/
 lemma finite_relCWComplex [RelCWComplex.Finite C] :
     @RelCWComplex.Finite Y _ C' D' (hf.relCWComplex hC hD) :=
   IsEmbedding.finite_relCWComplex _ _ _ _ _ _ _

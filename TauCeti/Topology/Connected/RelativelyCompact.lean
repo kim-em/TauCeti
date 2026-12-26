@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+
 /-!
 # Preconnected open enlargements with compact closure
 
@@ -16,8 +18,8 @@ locally connected Hausdorff space has an open preconnected enlargement containin
 The enlargement has compact proper closure and contains a point outside the original closure.
 This supplies strict domain enlargements for scalar Dirichlet eigenvalue monotonicity.
 
-Adapted from Otis Chodosh's original formalization in
-`ForTauCeti.Topology.Connected.RelativelyCompact`:
+Adapted from Otis Chodosh's original formalization in the module
+ForTauCeti.Topology.Connected.RelativelyCompact of that project:
 https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/8aec9bbc07081bb020b19f55d4aaa32c13db6667/ForTauCeti/Topology/Connected/RelativelyCompact.lean
 -/
 

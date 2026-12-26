@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of isometric transport of orthogonal groups
 
-An isometric equivalence `e : Q₁ ≃ Q₂` of quadratic maps identifies `O(Q₁)` with `O(Q₂)`, and
-`SO(Q₁)` with `SO(Q₂)`, by conjugation. Both groups carry the subspace topology from the
-forward-and-inverse topology on linear automorphisms, in which conjugation by a linear equivalence
-is continuous (`LinearEquiv.continuous_autCongr`). So the transport is continuous, and, its inverse
-being transport along `e.symm`, it is a homeomorphism. In particular it carries compact and open
-subgroups of one orthogonal group onto compact and open subgroups of the other, which is what lets
-compact-open reference subgroups be moved along an isometry of local quadratic spaces.
+An isometric equivalence $`e : Q_1 \simeq Q_2` of quadratic maps identifies $`O(Q_1)` with
+$`O(Q_2)`, and $`\operatorname{SO}(Q_1)` with $`\operatorname{SO}(Q_2)`, by conjugation. Both groups
+carry the subspace topology from the forward-and-inverse topology on linear automorphisms, in which
+conjugation by a linear equivalence is continuous ({name}`LinearEquiv.continuous_autCongr`). So the
+transport is continuous, and, its inverse being transport along
+{name}`QuadraticMap.IsometryEquiv.symm` of $`e`, it is a homeomorphism. In particular it carries
+compact and open subgroups of one orthogonal group onto compact and open subgroups of the other,
+which is what lets compact-open reference subgroups be moved along an isometry of local quadratic
+spaces.
 
 ## Main results
 
-* `QuadraticMap.IsometryEquiv.continuous_orthogonalGroupCongr`: transport of orthogonal groups
-  along an isometry is continuous.
-* `QuadraticMap.IsometryEquiv.continuous_specialOrthogonalGroupCongr`: the same for special
+* {forward}`QuadraticMap.IsometryEquiv.continuous_orthogonalGroupCongr`: transport of orthogonal
+  groups along an isometry is continuous.
+* {forward}`QuadraticMap.IsometryEquiv.continuous_specialOrthogonalGroupCongr`: the same for special
   orthogonal groups.
 -/
 

@@ -8,13 +8,17 @@ module
 public import Mathlib.Topology.Algebra.StarSubalgebra
 public import TauCeti.Algebra.Star.Idealizer
 
-/-!
-# Closedness of the idealizer of a closed nonunital `⋆`-subalgebra
+set_option doc.verso true
 
-In a semitopological `⋆`-algebra `A`, the idealizer `S.idealizer` of any closed nonunital
-`⋆`-subalgebra `S` is closed, as an intersection of preimages of `S` under left and right
-multiplication. When `A` is a unital C⋆-algebra, Mathlib's `StarSubalgebra.cstarAlgebra` instance
-then automatically equips `S.idealizer` with a unital C⋆-algebra structure.
+/-!
+# Closedness of the idealizer of a closed nonunital $`\star`-subalgebra
+
+In a semitopological $`\star`-algebra $`A`, the idealizer $`\operatorname{idealizer}(S)` of any
+closed nonunital $`\star`-subalgebra $`S` is closed, as an intersection of preimages of $`S` under
+left and right multiplication. When $`A` is a unital C⋆-algebra, Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.Classes")}`StarSubalgebra.cstarAlgebra` instance then
+automatically equips {name}`NonUnitalStarSubalgebra.idealizer` of $`S` with a unital C⋆-algebra
+structure.
 -/
 
 public section
@@ -24,7 +28,7 @@ namespace NonUnitalStarSubalgebra
 variable {R A : Type*} [CommSemiring R] [StarRing R] [Semiring A] [StarRing A] [Algebra R A]
   [StarModule R A] [TopologicalSpace A] [IsSemitopologicalSemiring A]
 
-/-- The idealizer of a closed nonunital `⋆`-subalgebra in a semitopological `⋆`-algebra is
+/-- The idealizer of a closed nonunital $`\star`-subalgebra in a semitopological $`\star`-algebra is
 closed. -/
 instance isClosed_idealizer (S : NonUnitalStarSubalgebra R A) [hS : IsClosed (S : Set A)] :
     IsClosed (S.idealizer : Set A) := by

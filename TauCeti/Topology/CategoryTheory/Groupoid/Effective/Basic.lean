@@ -13,67 +13,78 @@ public import TauCeti.Topology.CategoryTheory.Functor.IsomorphismClasses
 public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 import Mathlib.GroupTheory.Coset.Card
 import TauCeti.CategoryTheory.Groupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ineffective kernel and effective quotient of an étale groupoid
 
-Let `C` be a topological groupoid whose source is a local homeomorphism. An arrow `a` from `x`
-induces a germ at `x` of a local homeomorphism of objects: follow a local section of the source
-through `a`, then take the target. The arrow is *ineffective* when this germ is the identity. In
-terms of arrows alone, this means that source and target agree on a neighbourhood of `a`, and
-`TauCeti.ineffectiveArrows C` is the interior of the set of arrows with equal endpoints
-(`TauCeti.mem_ineffectiveArrows_iff_eventually_right_eq` compares the two descriptions).
+Let $`C` be a topological groupoid whose source is a local homeomorphism. An arrow $`a` from $`x`
+induces a germ at $`x` of a local homeomorphism of objects: follow a local section of the source
+through $`a`, then take the target. The arrow is _ineffective_ when this germ is the identity. In
+terms of arrows alone, this means that source and target agree on a neighbourhood of $`a`, and
+{forward}`TauCeti.ineffectiveArrows` of $`C` is the interior of the set of arrows with equal
+endpoints ({forward}`TauCeti.mem_ineffectiveArrows_iff_eventually_right_eq` compares the two
+descriptions).
 
 The ineffective arrows contain the identities and are closed under inversion, composition and
-conjugation by arbitrary arrows. Closure under composition and conjugation holds because
-composition is open when the source is open (`TauCeti.eventually_exists_comp_eq`). Consequently
-the ineffective automorphisms of an object `x` form a normal subgroup
-`TauCeti.ineffectiveKernel hs x` of `Aut x`, the ineffective kernel, and an isomorphism `x ≅ y`
-carries the ineffective kernel at `x` onto the one at `y`. In particular its order only depends
-on the isomorphism class of `x`. When the source-target map is also proper, the automorphism
-groups are finite (`TauCeti.finite_aut_of_proper_source_target`), hence so are the ineffective
-kernels (`TauCeti.finite_ineffectiveKernel`).
+conjugation by arbitrary arrows. Closure under composition and conjugation holds because composition
+is open when the source is open ({name}`TauCeti.eventually_exists_comp_eq`). Consequently the
+ineffective automorphisms of an object $`x` form a normal subgroup
+{forward}`TauCeti.ineffectiveKernel` applied to hs and $`x` of $`\operatorname{Aut} x`, the
+ineffective kernel, and an isomorphism $`x \cong y` carries the ineffective kernel at $`x` onto the
+one at $`y`. In particular its order only depends on the isomorphism class of $`x`. When the
+source-target map is also proper, the automorphism groups are finite
+({name}`TauCeti.finite_aut_of_proper_source_target`), hence so are the ineffective kernels
+({forward}`TauCeti.finite_ineffectiveKernel`).
 
-Two parallel arrows are related by the germ relation `TauCeti.germRel C` when they induce the same
-germ, that is, when one followed by the inverse of the other is ineffective. This is a congruence,
-and the quotient groupoid `TauCeti.EffectiveQuotient C` is the effective quotient. Its objects are
-those of `C` (`TauCeti.EffectiveQuotient.objEquiv`), with the same topology
-(`TauCeti.EffectiveQuotient.objHomeomorph`), and it has the same isomorphism classes, so effective
-reduction does not change the coarse space. Its isotropy group at `x` is `Aut x` divided by the
-ineffective kernel. Ineffective isotropy is retained by `C` itself: distinct arrows inducing the
-same germ remain distinct there. The arrow topology of the effective quotient is not constructed
-in this file.
+Two parallel arrows are related by the germ relation {forward}`TauCeti.germRel` of $`C` when they
+induce the same germ, that is, when one followed by the inverse of the other is ineffective. This is
+a congruence, and the quotient groupoid {forward}`TauCeti.EffectiveQuotient` of $`C` is the
+effective quotient. Its objects are those of $`C` ({forward}`TauCeti.EffectiveQuotient.objEquiv`),
+with the same topology ({forward}`TauCeti.EffectiveQuotient.objHomeomorph`), and it has the same
+isomorphism classes, so effective reduction does not change the coarse space. Its isotropy group at
+$`x` is $`\operatorname{Aut} x` divided by the ineffective kernel. Ineffective isotropy is retained
+by $`C` itself: distinct arrows inducing the same germ remain distinct there. The arrow topology of
+the effective quotient is not constructed in this file.
 
 For the action groupoid of a discrete group acting on a space, these notions are the germ kernel
-`TauCeti.MulAction.germKernel` of the action and the effective quotient
-`TauCeti.ActionGroupoid.Effective` (see `TauCeti.germRel_actionCategory`).
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.GermKernel")}`TauCeti.MulAction.germKernel` of
+the action and the effective quotient
+{name (scope := "TauCeti.Topology.CategoryTheory.ActionGroupoid.Effective")}`TauCeti.ActionGroupoid.Effective`
+(see
+{name (scope := "TauCeti.Topology.CategoryTheory.ActionGroupoid.Effective")}`TauCeti.germRel_actionCategory`).
 
 ## Main declarations
 
-* `TauCeti.ineffectiveArrows C`: the arrows near which source and target agree.
-* `TauCeti.mem_ineffectiveArrows_fullSubcategory_of_mem`: an arrow of a full subcategory which is
-  ineffective in the ambient category is ineffective in the full subcategory.
-* `TauCeti.ineffectiveKernel hs x`: the normal subgroup of ineffective automorphisms of `x`.
-* `TauCeti.map_autMulEquivOfIso_ineffectiveKernel`: isomorphisms transport ineffective kernels.
-* `TauCeti.EffectiveQuotient C`: the quotient of `C` by the germ relation `TauCeti.germRel C`,
-  with its projection `TauCeti.toEffectiveQuotient C`. Both are exposed definitions unfolding to
-  `CategoryTheory.Quotient (germRel C)` and its projection, so the universal property is
-  `CategoryTheory.Quotient.lift (germRel C)` with `CategoryTheory.Quotient.lift_spec` and
-  `CategoryTheory.Quotient.lift_unique`.
-* `TauCeti.toEffectiveQuotient_map_eq_iff`: two parallel arrows have the same image exactly when
-  they induce the same germ.
-* `TauCeti.quotientIneffectiveKernelMulEquivAut`: the isotropy of the effective quotient at `x` is
-  `Aut x` divided by the ineffective kernel.
-* `TauCeti.natCard_hom_eq_natCard_ineffectiveKernel_mul`: there are as many arrows `x ⟶ y` as
-  ineffective automorphisms of `x` times arrows between the images of `x` and `y` in the effective
-  quotient.
-* `TauCeti.EffectiveQuotient.isomorphismClassesHomeomorph`: the coarse spaces of `C` and of its
-  effective quotient are homeomorphic.
+* {forward}`TauCeti.ineffectiveArrows` of $`C`: the arrows near which source and target agree.
+* {forward}`TauCeti.mem_ineffectiveArrows_fullSubcategory_of_mem`: an arrow of a full subcategory
+  which is ineffective in the ambient category is ineffective in the full subcategory.
+* {forward}`TauCeti.ineffectiveKernel` applied to hs and $`x`: the normal subgroup of ineffective
+  automorphisms of $`x`.
+* {forward}`TauCeti.map_autMulEquivOfIso_ineffectiveKernel`: isomorphisms transport ineffective
+  kernels.
+* {forward}`TauCeti.EffectiveQuotient` of $`C`: the quotient of $`C` by the germ relation
+  {forward}`TauCeti.germRel` of $`C`, with its projection {forward}`TauCeti.toEffectiveQuotient` of
+  $`C`. Both are exposed definitions unfolding to {name}`CategoryTheory.Quotient` of
+  {forward}`TauCeti.germRel` (germRel C) and its projection, so the universal property is
+  {name}`CategoryTheory.Quotient.lift` for {forward}`TauCeti.germRel` (germRel C) with
+  {name}`CategoryTheory.Quotient.lift_spec` and {name}`CategoryTheory.Quotient.lift_unique`.
+* {forward}`TauCeti.toEffectiveQuotient_map_eq_iff`: two parallel arrows have the same image exactly
+  when they induce the same germ.
+* {forward}`TauCeti.quotientIneffectiveKernelMulEquivAut`: the isotropy of the effective quotient at
+  $`x` is $`\operatorname{Aut} x` divided by the ineffective kernel.
+* {forward}`TauCeti.natCard_hom_eq_natCard_ineffectiveKernel_mul`: there are as many arrows
+  $`x \longrightarrow y` as ineffective automorphisms of $`x` times arrows between the images of
+  $`x` and $`y` in the effective quotient.
+* {forward}`TauCeti.EffectiveQuotient.isomorphismClassesHomeomorph`: the coarse spaces of $`C` and
+  of its effective quotient are homeomorphic.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 1, for ineffective orbifolds and
   their effective reductions.
 -/
@@ -91,7 +102,7 @@ variable {C : Type*} [Quiver C] [TopologicalSpace (Quiver.Total C)]
 variable (C) in
 /-- The ineffective arrows of a quiver whose total arrows carry a topology: the arrows near which
 source and target agree. When the source is a local homeomorphism, these are the arrows inducing
-the identity germ on objects (`TauCeti.mem_ineffectiveArrows_iff_eventually_right_eq`). -/
+the identity germ on objects ({forward}`TauCeti.mem_ineffectiveArrows_iff_eventually_right_eq`). -/
 def ineffectiveArrows : Set (Quiver.Total C) :=
   interior {a | a.left = a.right}
 
@@ -108,10 +119,10 @@ theorem left_eq_right_of_mem_ineffectiveArrows {a : Quiver.Total C}
     (ha : a ∈ ineffectiveArrows C) : a.left = a.right :=
   interior_subset ha
 
-/-- **Ineffective arrows induce the identity germ.** Let the source be a local homeomorphism and
-let `σ` be a local section of the source through `a`, continuous at the source of `a`. Then `a` is
-ineffective exactly when `σ` followed by the target, a representative of the germ of the map of
-objects induced by `a`, is the identity near the source of `a`. -/
+/-- *Ineffective arrows induce the identity germ.* Let the source be a local homeomorphism and let
+{lean}`σ` be a local section of the source through {lean}`a`, continuous at the source of {lean}`a`.
+Then {lean}`a` is ineffective exactly when {lean}`σ` followed by the target, a representative of the
+germ of the map of objects induced by {lean}`a`, is the identity near the source of {lean}`a`. -/
 theorem mem_ineffectiveArrows_iff_eventually_right_eq [TopologicalSpace C]
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) {a : Quiver.Total C}
     {σ : C → Quiver.Total C} (hσ : ContinuousAt σ a.left) (hσa : σ a.left = a)
@@ -160,9 +171,9 @@ variable {C : Type*} [Groupoid C]
 variable [TopologicalSpace (Quiver.Total C)]
 
 variable (C) in
-/-- The germ relation on parallel arrows of a groupoid whose total arrows carry a topology: `f`
-and `f'` are related when `f` followed by the inverse of `f'` is ineffective. In an étale groupoid
-this means that `f` and `f'` induce the same germ at their source. -/
+/-- The germ relation on parallel arrows of a groupoid whose total arrows carry a topology: $`f` and
+$`f'` are related when $`f` followed by the inverse of $`f'` is ineffective. In an étale groupoid
+this means that $`f` and $`f'` induce the same germ at their source. -/
 def germRel : HomRel C :=
   fun x _ f f' ↦ (⟨x, x, f ≫ inv f'⟩ : Quiver.Total C) ∈ ineffectiveArrows C
 
@@ -174,7 +185,7 @@ theorem germRel_iff {x y : C} {f f' : x ⟶ y} :
 variable (C) in
 /-- The effective quotient of a groupoid whose total arrows carry a topology: the quotient groupoid
 by the germ relation. For an étale groupoid, two parallel arrows have the same image exactly when
-they induce the same germ (`TauCeti.toEffectiveQuotient_map_eq_iff`). -/
+they induce the same germ ({forward}`TauCeti.toEffectiveQuotient_map_eq_iff`). -/
 @[expose] def EffectiveQuotient : Type _ :=
   CategoryTheory.Quotient (germRel C)
 
@@ -332,8 +343,8 @@ theorem comp_mem_ineffectiveArrows (ho : IsOpenMap (Quiver.Total.left : Quiver.T
   exact (ha' : a'.left = a'.right).trans (h'.trans hb')
 
 include hs in
-/-- In an étale groupoid, conjugating an ineffective automorphism of `y` by an arrow `f : x ⟶ y`
-gives an ineffective automorphism of `x`. -/
+/-- In an étale groupoid, conjugating an ineffective automorphism of {lean}`y` by an arrow
+$`f : x \longrightarrow y` gives an ineffective automorphism of {lean}`x`. -/
 private theorem conj_mem_ineffectiveArrows {x y : C} (f : x ⟶ y) {g : y ⟶ y}
     (hg : (⟨y, y, g⟩ : Quiver.Total C) ∈ ineffectiveArrows C) :
     (⟨x, x, f ≫ g ≫ inv f⟩ : Quiver.Total C) ∈ ineffectiveArrows C := by
@@ -366,8 +377,8 @@ private theorem conj_mem_ineffectiveArrows {x y : C} (f : x ⟶ y) {g : y ⟶ y}
     _ = c.right := by rw [← hc, Quiver.Total.comp_right]
 
 include hs in
-/-- In an étale groupoid, conjugation by an arrow `f : x ⟶ y` identifies the ineffective
-automorphisms of `y` with those of `x`. -/
+/-- In an étale groupoid, conjugation by an arrow $`f : x \longrightarrow y` identifies the
+ineffective automorphisms of {lean}`y` with those of {lean}`x`. -/
 theorem conj_mem_ineffectiveArrows_iff {x y : C} (f : x ⟶ y) {g : y ⟶ y} :
     (⟨x, x, f ≫ g ≫ inv f⟩ : Quiver.Total C) ∈ ineffectiveArrows C ↔
       (⟨y, y, g⟩ : Quiver.Total C) ∈ ineffectiveArrows C :=
@@ -375,8 +386,8 @@ theorem conj_mem_ineffectiveArrows_iff {x y : C} (f : x ⟶ y) {g : y ⟶ y} :
     conj_mem_ineffectiveArrows hs f⟩
 
 include hs in
-/-- The ineffective kernel at an object `x` of an étale groupoid: the automorphisms of `x`
-inducing the identity germ at `x`. It is a normal subgroup of `Aut x`. -/
+/-- The ineffective kernel at an object {lean}`x` of an étale groupoid: the automorphisms of
+{lean}`x` inducing the identity germ at {lean}`x`. It is a normal subgroup of {lean}`Aut x`. -/
 def ineffectiveKernel (x : C) : Subgroup (Aut x) where
   carrier := {g | (⟨x, x, g.asIso.hom⟩ : Quiver.Total C) ∈ ineffectiveArrows C}
   one_mem' := by simpa using id_mem_ineffectiveArrows hs x
@@ -395,13 +406,14 @@ instance ineffectiveKernel_normal (x : C) : (ineffectiveKernel hs x).Normal wher
     rw [mem_ineffectiveKernel] at hn ⊢
     simpa using (conj_mem_ineffectiveArrows_iff hs g.asIso.inv).mpr hn
 
-/-- An isomorphism `e : x ≅ y` carries the ineffective kernel at `x` onto the one at `y`, by
-conjugation. -/
+/-- An isomorphism $`e : x \cong y` carries the ineffective kernel at {lean}`x` onto the one at
+{lean}`y`, by conjugation. -/
 theorem autMulEquivOfIso_mem_ineffectiveKernel_iff {x y : C} (e : x ≅ y) {g : Aut x} :
     Aut.autMulEquivOfIso e g ∈ ineffectiveKernel hs y ↔ g ∈ ineffectiveKernel hs x := by
   simpa using conj_mem_ineffectiveArrows_iff hs e.inv (g := g.asIso.hom)
 
-/-- An isomorphism `e : x ≅ y` maps the ineffective kernel at `x` onto the one at `y`. -/
+/-- An isomorphism $`e : x \cong y` maps the ineffective kernel at {lean}`x` onto the one at
+{lean}`y`. -/
 theorem map_autMulEquivOfIso_ineffectiveKernel {x y : C} (e : x ≅ y) :
     (ineffectiveKernel hs x).map (Aut.autMulEquivOfIso e).toMonoidHom = ineffectiveKernel hs y := by
   ext g
@@ -470,7 +482,7 @@ theorem ineffectiveKernelEquivFiber_symm_apply (x : C) (f : x ⟶ x)
   apply (ineffectiveKernelEquivFiber hs x).symm_apply_eq.mpr
   rfl
 
-/-- The order of the ineffective kernel on the coarse quotient. As usual, `Nat.card` is zero
+/-- The order of the ineffective kernel on the coarse quotient. As usual, {name}`Nat.card` is zero
 for infinite groups; proper étale groupoids have finite ineffective kernels. -/
 noncomputable def coarseCardIneffectiveKernel : _root_.Quotient (isIsomorphicSetoid C) → ℕ :=
   _root_.Quotient.lift (fun x ↦ Nat.card (ineffectiveKernel hs x)) fun _ _ ⟨e⟩ ↦
@@ -524,8 +536,8 @@ theorem toEffectiveQuotient_map_eq_id_iff {x : C} {f : x ⟶ x} :
   rw [← (toEffectiveQuotient C).map_id, toEffectiveQuotient_map_eq_iff hs, IsIso.inv_id,
     Category.comp_id]
 
-/-- The kernel of the passage from the isotropy of an étale groupoid at `x` to the isotropy of its
-effective quotient is the ineffective kernel. -/
+/-- The kernel of the passage from the isotropy of an étale groupoid at {lean}`x` to the isotropy of
+its effective quotient is the ineffective kernel. -/
 theorem ker_mapAut_toEffectiveQuotient (x : C) :
     ((toEffectiveQuotient C).mapAut x).ker = ineffectiveKernel hs x := by
   ext g
@@ -533,8 +545,9 @@ theorem ker_mapAut_toEffectiveQuotient (x : C) :
     Aut.ext_iff, Iso.ext_iff]
   simp
 
-/-- The isotropy group of the effective quotient of an étale groupoid at `x` is `Aut x` divided by
-the ineffective kernel: effective reduction keeps exactly the effective part of the isotropy. -/
+/-- The isotropy group of the effective quotient of an étale groupoid at {lean}`x` is {lean}`Aut x`
+divided by the ineffective kernel: effective reduction keeps exactly the effective part of the
+isotropy. -/
 noncomputable def quotientIneffectiveKernelMulEquivAut (x : C) :
     Aut x ⧸ ineffectiveKernel hs x ≃* Aut ((toEffectiveQuotient C).obj x) :=
   (QuotientGroup.quotientMulEquivOfEq (ker_mapAut_toEffectiveQuotient hs x).symm).trans
@@ -546,10 +559,11 @@ theorem quotientIneffectiveKernelMulEquivAut_mk (x : C) (g : Aut x) :
       (toEffectiveQuotient C).mapAut x g :=
   (rfl)
 
-/-- In an étale groupoid, the arrows `x ⟶ y` are as many as the ineffective automorphisms of `x`
-times the arrows between the images of `x` and `y` in the effective quotient: the projection
-identifies two arrows exactly when they induce the same germ, and the arrows inducing a given germ
-form a coset of the ineffective kernel. As usual, `Nat.card` is zero for infinite types. -/
+/-- In an étale groupoid, the arrows $`x \longrightarrow y` are as many as the ineffective
+automorphisms of {lean}`x` times the arrows between the images of {lean}`x` and {lean}`y` in the
+effective quotient: the projection identifies two arrows exactly when they induce the same germ, and
+the arrows inducing a given germ form a coset of the ineffective kernel. As usual, {name}`Nat.card`
+is zero for infinite types. -/
 theorem natCard_hom_eq_natCard_ineffectiveKernel_mul (x y : C) :
     Nat.card (x ⟶ y) = Nat.card (ineffectiveKernel hs x) *
       Nat.card ((toEffectiveQuotient C).obj x ⟶ (toEffectiveQuotient C).obj y) := by

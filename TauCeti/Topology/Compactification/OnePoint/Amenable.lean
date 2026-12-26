@@ -12,18 +12,22 @@ import TauCeti.GroupTheory.Amenable.Affine
 import TauCeti.GroupTheory.Amenable.Abelian
 import TauCeti.GroupTheory.Amenable.Extension
 import TauCeti.Topology.Compactification.OnePoint.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenable stabilizers on the projective line
 
-Point stabilizers for the action of `PGL(2, K)` on `OnePoint K` are amenable for
-every group topology: transitivity identifies each with the stabilizer of infinity,
-and `OnePoint.pglStabilizerInftyEquiv` identifies the latter with the affine group.
-The stabilizers in `PSL(2, K)` and `GL(2, K)` are amenable too: `PSL(2, K)` embeds
-into `PGL(2, K)` compatibly with the action, and the kernel of the projection from
-`GL(2, K)` to `PGL(2, K)` is central. Thus every subgroup of `GL(2, K)` or `PSL(2, K)`
-has amenable point stabilizers, including subgroups of `SL(2, ℤ)` acting on the real
-projective line.
+Point stabilizers for the action of $`\operatorname{PGL}(2, K)` on {forward_lean}`OnePoint K` are
+amenable for every group topology: transitivity identifies each with the stabilizer of infinity, and
+{name}`OnePoint.pglStabilizerInftyEquiv` identifies the latter with the affine group. The
+stabilizers in $`\operatorname{PSL}(2, K)` and $`\operatorname{GL}(2, K)` are amenable too:
+$`\operatorname{PSL}(2, K)` embeds into $`\operatorname{PGL}(2, K)` compatibly with the action, and
+the kernel of the projection from $`\operatorname{GL}(2, K)` to $`\operatorname{PGL}(2, K)` is
+central. Thus every subgroup of $`\operatorname{GL}(2, K)` or $`\operatorname{PSL}(2, K)` has
+amenable point stabilizers, including subgroups of $`\operatorname{SL}(2, \mathbb{Z})` acting on the
+real projective line.
 
 We first establish amenability with the discrete topology; the subgroup transfer
 then applies to every group topology on the represented group.

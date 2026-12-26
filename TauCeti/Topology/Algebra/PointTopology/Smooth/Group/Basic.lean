@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.RingHom.Smooth
 public import TauCeti.Topology.Algebra.PointTopology.Group
 import TauCeti.Topology.Algebra.PointTopology.Smooth.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth homomorphisms are open on field-valued points
 
@@ -16,7 +18,7 @@ A smooth map of commutative bialgebras induces an open map on convolution points
 complete nontrivially normed field algebra. In the Hopf-algebra case these are groups of points;
 the range subgroup is open and compact open subgroups have compact open images. The corresponding
 valuative-topology statements are in
-`TauCeti.Topology.Algebra.PointTopology.Smooth.Group.LocalField`.
+{module -checked}`TauCeti.Topology.Algebra.PointTopology.Smooth.Group.LocalField`.
 -/
 
 public section

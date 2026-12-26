@@ -12,60 +12,71 @@ public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 public import TauCeti.Topology.PiCurry
 import TauCeti.Topology.CWComplex.Classical.Quotient
 import TauCeti.Topology.MetricSpace.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of CW complexes
 
-For finite CW complexes `C` in `X` and `D` in `Y`, the product `C ×ˢ D` in `X × Y` is a finite CW
-complex whose `n`-cells are the pairs of a `p`-cell of `C` and a `q`-cell of `D` with `p + q = n`
-(`TauCeti.cwComplexProd`, `TauCeti.cellProdEquiv`).  Mathlib's classical CW complexes parametrise
-an `n`-cell by the unit ball of `Fin n → ℝ` in the sup norm, and appending coordinates
-`Fin.appendIsometryOfEq : (Fin p → ℝ) × (Fin q → ℝ) ≃ᵢ (Fin n → ℝ)` is an isometry, so it
-identifies the product of the unit balls of the factors with the unit ball, and similarly for
-closed balls.  The characteristic map of a product cell is the product of the characteristic maps
-of its factors after this isometry.  The unit sphere of a product is
-`(sphere × closedBall) ∪ (closedBall × sphere)`, so the boundary of a product cell lies in
-products of cells of smaller total dimension.  With finitely many cells the weak topology
-condition is automatic (`Topology.CWComplex.mkFinite`).
+For finite CW complexes $`C` in $`X` and $`D` in $`Y`, the product {forward_lean}`C ×ˢ D` in
+$`X \times Y` is a finite CW complex whose $`n`-cells are the pairs of a $`p`-cell of $`C` and a
+$`q`-cell of $`D` with $`p + q = n` ({forward}`TauCeti.cwComplexProd`,
+{forward}`TauCeti.cellProdEquiv`). Mathlib's classical CW complexes parametrise an $`n`-cell by the
+unit ball of {forward_lean}`Fin n → ℝ` in the sup norm, and appending coordinates
+is an isometric equivalence ({name}`Fin.appendIsometryOfEq`)
+$`(\mathrm{Fin}\,p \to \mathbb{R}) \times (\mathrm{Fin}\,q \to \mathbb{R}) \simeq_{i} (\mathrm{Fin}\,n \to \mathbb{R})`
+(with $`p + q = n`), so it identifies the product of the unit balls of the factors with the unit
+ball, and similarly for closed balls. The characteristic map of a product cell is the product of
+the characteristic maps of its factors after this isometry. The unit sphere of a product is
+$`(\operatorname{sphere} \times \operatorname{closedBall}) \cup (\operatorname{closedBall} \times \operatorname{sphere})`,
+so the boundary of a product cell lies in products of cells of smaller total dimension. With
+finitely many cells the weak topology condition is automatic ({name}`Topology.CWComplex.mkFinite`).
 
 ## Main declarations
 
-* `TauCeti.cwComplexProd`: the product CW structure on `C ×ˢ D`, an instance, which is finite
-  (`TauCeti.finite_cwComplexProd`).
-* `TauCeti.cellProdEquiv`: the `n`-cells of `C ×ˢ D` are the pairs of a `p`-cell of `C` and a
-  `q`-cell of `D` with `p + q = n`.  The characteristic map, open cell, closed cell and boundary
-  of a product cell are described by `TauCeti.map_cellProdEquiv_symm_apply`,
-  `TauCeti.openCell_cellProdEquiv_symm`, `TauCeti.closedCell_cellProdEquiv_symm` and
-  `TauCeti.cellFrontier_cellProdEquiv_symm`.
-* `TauCeti.skeletonLT_cwComplexProd`, `TauCeti.skeleton_cwComplexProd`: the `(< n)`-skeleton
-  (`m`-skeleton) of `C ×ˢ D` is the union of the products `skeleton C p ×ˢ skeleton D q` with
-  `p + q < n` (`p + q ≤ m`).
-* `TauCeti.nat_card_cell_prod`: `C ×ˢ D` has `∑_{p + q = n} #(p-cells of C) · #(q-cells of D)`
-  cells of dimension `n`.
-* `TauCeti.cwComplexProdOfLocallyCompactSpace`: the product CW structure on `C ×ˢ D` for `D`
-  locally compact, with its cells `TauCeti.cellProdEquivOfLocallyCompactSpace` and the same
-  descriptions of characteristic maps, open cells, closed cells, boundaries and skeleta
-  (`TauCeti.skeletonLT_cwComplexProdOfLocallyCompactSpace`,
-  `TauCeti.skeleton_cwComplexProdOfLocallyCompactSpace`). It is not an instance, since it
-  agrees with `TauCeti.cwComplexProd` on finite complexes only up to unfolding
-  (`TauCeti.cwComplexProdOfLocallyCompactSpace_eq_cwComplexProd`).
-* `TauCeti.FiniteCWType.prod`: a product of two spaces of finite CW type has finite CW type.
-* `TauCeti.FiniteCWType.pi`: a finite product of spaces of finite CW type has finite CW type.
+* {forward}`TauCeti.cwComplexProd`: the product CW structure on {forward_lean}`C ×ˢ D`, an instance,
+  which is finite ({forward}`TauCeti.finite_cwComplexProd`).
+* {forward}`TauCeti.cellProdEquiv`: the $`n`-cells of {forward_lean}`C ×ˢ D` are the pairs of a
+  $`p`-cell of $`C` and a $`q`-cell of $`D` with $`p + q = n`. The characteristic map, open cell,
+  closed cell and boundary of a product cell are described by
+  {forward}`TauCeti.map_cellProdEquiv_symm_apply`, {forward}`TauCeti.openCell_cellProdEquiv_symm`,
+  {forward}`TauCeti.closedCell_cellProdEquiv_symm` and
+  {forward}`TauCeti.cellFrontier_cellProdEquiv_symm`.
+* {forward}`TauCeti.skeletonLT_cwComplexProd`, {forward}`TauCeti.skeleton_cwComplexProd`: the
+  $`(< n)`-skeleton ($`m`-skeleton) of {forward_lean}`C ×ˢ D` is the union of the products
+  $`\operatorname{skeleton}(C, p) \times \operatorname{skeleton}(D, q)` with $`p + q < n`
+  ($`p + q \le m`).
+* {forward}`TauCeti.nat_card_cell_prod`: {forward_lean}`C ×ˢ D` has
+  $`\sum_{p + q = n} \#(p\text{-cells of } C) \cdot \#(q\text{-cells of } D)` cells of dimension
+  $`n`.
+* {forward}`TauCeti.cwComplexProdOfLocallyCompactSpace`: the product CW structure on
+  {forward_lean}`C ×ˢ D` for $`D` locally compact, with its cells
+  {forward}`TauCeti.cellProdEquivOfLocallyCompactSpace` and the same descriptions of characteristic
+  maps, open cells, closed cells, boundaries and skeleta
+  ({forward}`TauCeti.skeletonLT_cwComplexProdOfLocallyCompactSpace`,
+  {forward}`TauCeti.skeleton_cwComplexProdOfLocallyCompactSpace`). It is not an instance, since it
+  agrees with {forward}`TauCeti.cwComplexProd` on finite complexes only up to unfolding
+  ({forward}`TauCeti.cwComplexProdOfLocallyCompactSpace_eq_cwComplexProd`).
+* {forward}`TauCeti.FiniteCWType.prod`: a product of two spaces of finite CW type has finite CW
+  type.
+* {forward}`TauCeti.FiniteCWType.pi`: a finite product of spaces of finite CW type has finite CW
+  type.
 
 For infinite complexes the product topology can be strictly coarser than the weak topology of the
 product cells. The two agree when one factor is locally compact (Hatcher, Theorem A.6): for a CW
-complex `C` in a Hausdorff space and a locally compact CW complex `D` in a Hausdorff space, the same
-cells and characteristic maps make `C ×ˢ D` a CW complex
-(`TauCeti.cwComplexProdOfLocallyCompactSpace`). A subset of `C ×ˢ D` meeting each product of closed
-cells in a closed set is closed because products with a locally compact space preserve the quotient
-map from the closed cells onto a CW complex (`TauCeti.continuous_prod_complex_iff`), applied once
-with `D` and once with a closed ball as the locally compact factor. A finite CW complex in a
-Hausdorff space is compact, hence locally compact, so this applies to the product of an arbitrary
-CW complex with a finite one.
+complex $`C` in a Hausdorff space and a locally compact CW complex $`D` in a Hausdorff space, the
+same cells and characteristic maps make {forward_lean}`C ×ˢ D` a CW complex
+({forward}`TauCeti.cwComplexProdOfLocallyCompactSpace`). A subset of {forward_lean}`C ×ˢ D` meeting
+each product of closed cells in a closed set is closed because products with a locally compact space
+preserve the quotient map from the closed cells onto a CW complex
+({name}`TauCeti.continuous_prod_complex_iff`), applied once with $`D` and once with a closed ball as
+the locally compact factor. A finite CW complex in a Hausdorff space is compact, hence locally
+compact, so this applies to the product of an arbitrary CW complex with a finite one.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, products of CW complexes, and Appendix, Theorem A.6.
 -/
 
@@ -84,13 +95,13 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
   [CWComplex C] [CWComplex D]
 
 variable (C D) in
-/-- The `n`-cells of the product of two CW complexes: a `p`-cell of `C` and a `q`-cell of `D`
-with `p + q = n`. -/
+/-- The {lean}`n`-cells of the product of two CW complexes: a $`p`-cell of {lean}`C` and a $`q`-cell
+of {lean}`D` with $`p + q = n`. -/
 private abbrev ProdCell (n : ℕ) : Type (max u v) :=
   Σ pq : Finset.antidiagonal n, cell C pq.val.1 × cell D pq.val.2
 
-/-- The identification of `Fin n → ℝ` with `(Fin p → ℝ) × (Fin q → ℝ)` used to parametrise the
-product cell indexed by `c`. -/
+/-- The identification of {lean}`Fin n → ℝ` with {forward_lean}`(Fin p → ℝ) × (Fin q → ℝ)` used to
+parametrise the product cell indexed by {lean}`c`. -/
 private abbrev prodCellIsometry {n : ℕ} (c : ProdCell C D n) :
     (Fin n → ℝ) ≃ᵢ (Fin c.1.val.1 → ℝ) × (Fin c.1.val.2 → ℝ) :=
   (Fin.appendIsometryOfEq (Finset.mem_antidiagonal.1 c.1.property)).symm
@@ -139,8 +150,8 @@ private theorem continuousOn_symm_prodCellMap {n : ℕ} (c : ProdCell C D n) :
   (prodCellIsometry c).symm.continuous.comp_continuousOn
     ((continuousOn_symm _ c.2.1).prodMap (continuousOn_symm _ c.2.2))
 
-/-- The product cells of a given dimension form a finite type when `C` and `D` have finitely
-many cells in every dimension. -/
+/-- The product cells of a given dimension form a finite type when {lean}`C` and {lean}`D` have
+finitely many cells in every dimension. -/
 private theorem finite_prodCell [RelCWComplex.Finite C] [RelCWComplex.Finite D] (n : ℕ) :
     _root_.Finite (ProdCell C D n) :=
   have (p : ℕ) : _root_.Finite (cell C p) := FiniteType.finite_cell p
@@ -228,7 +239,7 @@ private theorem mapsTo_prodCellMap (n : ℕ) (c : ProdCell C D n) :
   exact hI.mono_right (iUnion₂_mono fun m _ ↦ iUnion₂_subset fun c' _ ↦
     subset_iUnion (fun c' : ProdCell C D m ↦ prodCellMap c' '' closedBall 0 1) c')
 
-/-- The closed product cells cover `C ×ˢ D`. -/
+/-- The closed product cells cover {lean}`C ×ˢ D`. -/
 private theorem iUnion_prodCellMap :
     ⋃ (n : ℕ) (c : ProdCell C D n), prodCellMap c '' closedBall 0 1 = C ×ˢ D := by
   simp_rw [image_closedBall_prodCellMap]
@@ -241,9 +252,9 @@ private theorem iUnion_prodCellMap :
   · rintro ⟨⟨p, i, hx⟩, q, j, hy⟩
     exact ⟨p + q, ⟨⟨(p, q), Finset.mem_antidiagonal.2 rfl⟩, i, j⟩, hx, hy⟩
 
-/-- The skeleta of a CW structure on `C ×ˢ D` whose open cells are the products of the open cells
-of `C` and `D`, indexed as in `ProdCell`, are the unions of the products of the skeleta of `C` and
-`D` of total dimension below `n`. -/
+/-- The skeleta of a CW structure on {lean}`C ×ˢ D` whose open cells are the products of the open
+cells of {lean}`C` and {lean}`D`, indexed as in {name}`ProdCell`, are the unions of the products of
+the skeleta of {lean}`C` and {lean}`D` of total dimension below {lean}`n`. -/
 private theorem skeletonLT_prod [T2Space X] [T2Space Y] [CWComplex (C ×ˢ D)]
     (e : ∀ m, cell (C ×ˢ D) m ≃ ProdCell C D m)
     (he : ∀ m (c : ProdCell C D m),
@@ -272,10 +283,12 @@ section
 
 variable [RelCWComplex.Finite C] [RelCWComplex.Finite D]
 
-/-- **The product of two finite CW complexes.**  The `n`-cells of `C ×ˢ D` are the pairs of a
-`p`-cell of `C` and a `q`-cell of `D` with `p + q = n` (`TauCeti.cellProdEquiv`), and the
-characteristic map of such a pair is the product of the characteristic maps after the isometry
-`Fin.appendIsometryOfEq : (Fin p → ℝ) × (Fin q → ℝ) ≃ᵢ (Fin n → ℝ)`. -/
+/-- *The product of two finite CW complexes.* The $`n`-cells of {lean}`C ×ˢ D` are the pairs of a
+$`p`-cell of {lean}`C` and a $`q`-cell of {lean}`D` with $`p + q = n`
+({forward}`TauCeti.cellProdEquiv`), and the characteristic map of such a pair is the product of the
+characteristic maps after the isometry {name}`Fin.appendIsometryOfEq` from
+$`(\mathrm{Fin}\,p \to \mathbb{R}) \times (\mathrm{Fin}\,q \to \mathbb{R})` to
+$`\mathrm{Fin}\,n \to \mathbb{R}`. -/
 @[instance_reducible]
 def cwComplexProd : CWComplex (C ×ˢ D) :=
   CWComplex.mkFinite (C ×ˢ D) (ProdCell C D) (fun _ c ↦ prodCellMap c)
@@ -290,22 +303,24 @@ instance finite_cwComplexProd : RelCWComplex.Finite (C ×ˢ D) where
   eventually_isEmpty_cell := eventually_isEmpty_prodCell
   finite_cell := finite_prodCell
 
-/-- The `n`-cells of `C ×ˢ D` are the pairs of a `p`-cell of `C` and a `q`-cell of `D` with
-`p + q = n`. -/
+/-- The {lean}`n`-cells of {lean}`C ×ˢ D` are the pairs of a $`p`-cell of {lean}`C` and a $`q`-cell
+of {lean}`D` with $`p + q = n`. -/
 def cellProdEquiv (n : ℕ) :
     cell (C ×ˢ D) n ≃ Σ pq : Finset.antidiagonal n, cell C pq.val.1 × cell D pq.val.2 :=
   Equiv.refl _
 
 variable {n : ℕ} (c : Σ pq : Finset.antidiagonal n, cell C pq.val.1 × cell D pq.val.2)
 
-/-- The characteristic maps of `TauCeti.cwComplexProd` are the maps `prodCellMap`, by
-construction (`Topology.CWComplex.mkFinite` takes the supplied family as its `map` field). -/
+/-- The characteristic maps of {name}`TauCeti.cwComplexProd` are the maps {name}`prodCellMap`, by
+construction ({name}`Topology.CWComplex.mkFinite` takes the supplied family as its {name}`map`
+field). -/
 private theorem map_cellProdEquiv_symm_eq_prodCellMap :
     map n ((cellProdEquiv n).symm c) = prodCellMap c :=
   (rfl)
 
 /-- The characteristic map of a product cell is the product of the characteristic maps of its
-factors, after splitting the coordinates of `Fin n → ℝ` into `(Fin p → ℝ) × (Fin q → ℝ)`. -/
+factors, after splitting the coordinates of {lean}`Fin n → ℝ` into
+{forward_lean}`(Fin p → ℝ) × (Fin q → ℝ)`. -/
 @[simp]
 theorem map_cellProdEquiv_symm_apply (x : Fin n → ℝ) :
     map n ((cellProdEquiv n).symm c) x =
@@ -336,8 +351,9 @@ theorem cellFrontier_cellProdEquiv_symm :
 
 omit c in
 variable [T2Space X] [T2Space Y] in
-/-- The skeleta of `TauCeti.cwComplexProd` are the product-cell skeleta: a point lies in the
-`(< n)`-skeleton of `C ×ˢ D` iff it lies in `skeleton C p ×ˢ skeleton D q` for some `p + q < n`. -/
+/-- The skeleta of {name}`TauCeti.cwComplexProd` are the product-cell skeleta: a point lies in the
+$`(< n)`-skeleton of {lean}`C ×ˢ D` iff it lies in
+$`\operatorname{skeleton}(C, p) \times \operatorname{skeleton}(D, q)` for some $`p + q < n`. -/
 theorem skeletonLT_cwComplexProd (n : ℕ∞) :
     (skeletonLT (C ×ˢ D) n : Set (X × Y)) =
       ⋃ (p : ℕ) (q : ℕ) (_ : ((p + q : ℕ) : ℕ∞) < n),
@@ -346,8 +362,9 @@ theorem skeletonLT_cwComplexProd (n : ℕ∞) :
 
 omit c in
 variable [T2Space X] [T2Space Y] in
-/-- The skeleta of `TauCeti.cwComplexProd` are the product-cell skeleta: a point lies in the
-`m`-skeleton of `C ×ˢ D` iff it lies in `skeleton C p ×ˢ skeleton D q` for some `p + q ≤ m`. -/
+/-- The skeleta of {name}`TauCeti.cwComplexProd` are the product-cell skeleta: a point lies in the
+{lean}`m`-skeleton of {lean}`C ×ˢ D` iff it lies in
+$`\operatorname{skeleton}(C, p) \times \operatorname{skeleton}(D, q)` for some $`p + q \le m`. -/
 theorem skeleton_cwComplexProd (m : ℕ∞) :
     (skeleton (C ×ˢ D) m : Set (X × Y)) =
       ⋃ (p : ℕ) (q : ℕ) (_ : ((p + q : ℕ) : ℕ∞) ≤ m),
@@ -355,7 +372,8 @@ theorem skeleton_cwComplexProd (m : ℕ∞) :
   simp_rw [skeleton, skeletonLT_cwComplexProd, ENat.natCast_lt_add_one_iff]
 
 omit c in
-/-- The number of `n`-cells of `C ×ˢ D` is `∑_{p + q = n} #(p-cells of C) · #(q-cells of D)`. -/
+/-- The number of {lean}`n`-cells of {lean}`C ×ˢ D` is
+$`\sum_{p + q = n} \#(p\text{-cells of } C) \cdot \#(q\text{-cells of } D)`. -/
 theorem nat_card_cell_prod (n : ℕ) :
     Nat.card (cell (C ×ˢ D) n) =
       ∑ pq ∈ Finset.antidiagonal n, Nat.card (cell C pq.1) * Nat.card (cell D pq.2) := by
@@ -372,10 +390,10 @@ section LocallyCompact
 
 variable [T2Space X] [T2Space Y] [LocallyCompactSpace D]
 
-/-- **The weak topology of a product with a locally compact CW complex.** A subset of `C ×ˢ D`
-meeting every product of a closed cell of `C` and a closed cell of `D` in a closed set is closed.
-Products with a locally compact space preserve the quotient map from the closed cells, which is
-applied once with `D` and once with a closed ball as the locally compact factor. -/
+/-- *The weak topology of a product with a locally compact CW complex.* A subset of {lean}`C ×ˢ D`
+meeting every product of a closed cell of {lean}`C` and a closed cell of {lean}`D` in a closed set
+is closed. Products with a locally compact space preserve the quotient map from the closed cells,
+which is applied once with {lean}`D` and once with a closed ball as the locally compact factor. -/
 private theorem isClosed_of_forall_isClosed_inter_prodCellMap (A : Set (X × Y))
     (hA : A ⊆ C ×ˢ D)
     (h : ∀ n (c : ProdCell C D n), IsClosed (A ∩ prodCellMap c '' closedBall 0 1)) :
@@ -409,13 +427,14 @@ private theorem isClosed_of_forall_isClosed_inter_prodCellMap (A : Set (X × Y))
   simp only [Function.comp_apply, Homeomorph.coe_prodComm, Prod.swap_prod_mk, mem_preimage,
     mem_compl_iff, Prod.map_apply, mem_ofPred_eq]
 
-/-- **The product of a CW complex with a locally compact CW complex** (Hatcher, Theorem A.6).
-When `D` is locally compact, for instance when it is finite (`Topology.CWComplex.compactSpace`),
-`C ×ˢ D` with the product topology is a CW complex whose `n`-cells are the pairs of a `p`-cell of
-`C` and a `q`-cell of `D` with `p + q = n` (`TauCeti.cellProdEquivOfLocallyCompactSpace`), with the
-products of the characteristic maps of the factors as characteristic maps. When `C` is finite as
-well, this is `TauCeti.cwComplexProd`
-(`TauCeti.cwComplexProdOfLocallyCompactSpace_eq_cwComplexProd`). -/
+/-- *The product of a CW complex with a locally compact CW complex* (Hatcher, Theorem A.6). When
+{lean}`D` is locally compact, for instance when it is finite
+({name}`Topology.CWComplex.compactSpace`), {lean}`C ×ˢ D` with the product topology is a CW complex
+whose $`n`-cells are the pairs of a $`p`-cell of {lean}`C` and a $`q`-cell of {lean}`D` with
+$`p + q = n` ({forward}`TauCeti.cellProdEquivOfLocallyCompactSpace`), with the products of the
+characteristic maps of the factors as characteristic maps. When {lean}`C` is finite as well, this is
+{name}`TauCeti.cwComplexProd`
+({forward}`TauCeti.cwComplexProdOfLocallyCompactSpace_eq_cwComplexProd`). -/
 @[instance_reducible]
 def cwComplexProdOfLocallyCompactSpace : CWComplex (C ×ˢ D) where
   cell := ProdCell C D
@@ -430,22 +449,23 @@ def cwComplexProdOfLocallyCompactSpace : CWComplex (C ×ˢ D) where
 
 attribute [local instance] cwComplexProdOfLocallyCompactSpace
 
-/-- The `n`-cells of `C ×ˢ D`, for `D` locally compact, are the pairs of a `p`-cell of `C` and a
-`q`-cell of `D` with `p + q = n`. -/
+/-- The {lean}`n`-cells of {lean}`C ×ˢ D`, for {lean}`D` locally compact, are the pairs of a
+$`p`-cell of {lean}`C` and a $`q`-cell of {lean}`D` with $`p + q = n`. -/
 def cellProdEquivOfLocallyCompactSpace (n : ℕ) :
     cell (C ×ˢ D) n ≃ Σ pq : Finset.antidiagonal n, cell C pq.val.1 × cell D pq.val.2 :=
   Equiv.refl _
 
 variable {n : ℕ} (c : Σ pq : Finset.antidiagonal n, cell C pq.val.1 × cell D pq.val.2)
 
-/-- The characteristic maps of `TauCeti.cwComplexProdOfLocallyCompactSpace` are the maps
-`prodCellMap`, by construction (its `map` field is `prodCellMap`). -/
+/-- The characteristic maps of {name}`TauCeti.cwComplexProdOfLocallyCompactSpace` are the maps
+{name}`prodCellMap`, by construction (its {name}`map` field is {name}`prodCellMap`). -/
 private theorem map_cellProdEquivOfLocallyCompactSpace_symm_eq_prodCellMap :
     map n ((cellProdEquivOfLocallyCompactSpace n).symm c) = prodCellMap c :=
   (rfl)
 
 /-- The characteristic map of a product cell is the product of the characteristic maps of its
-factors, after splitting the coordinates of `Fin n → ℝ` into `(Fin p → ℝ) × (Fin q → ℝ)`. -/
+factors, after splitting the coordinates of {lean}`Fin n → ℝ` into
+{forward_lean}`(Fin p → ℝ) × (Fin q → ℝ)`. -/
 @[simp]
 theorem map_cellProdEquivOfLocallyCompactSpace_symm_apply (x : Fin n → ℝ) :
     map n ((cellProdEquivOfLocallyCompactSpace n).symm c) x =
@@ -480,9 +500,9 @@ theorem cellFrontier_cellProdEquivOfLocallyCompactSpace_symm :
     cellFrontier_prodCellMap]
 
 omit c in
-/-- The skeleta of `TauCeti.cwComplexProdOfLocallyCompactSpace` are the product-cell skeleta: a
-point lies in the `(< n)`-skeleton of `C ×ˢ D` iff it lies in `skeleton C p ×ˢ skeleton D q` for
-some `p + q < n`. -/
+/-- The skeleta of {name}`TauCeti.cwComplexProdOfLocallyCompactSpace` are the product-cell skeleta:
+a point lies in the $`(< n)`-skeleton of {lean}`C ×ˢ D` iff it lies in
+$`\operatorname{skeleton}(C, p) \times \operatorname{skeleton}(D, q)` for some $`p + q < n`. -/
 theorem skeletonLT_cwComplexProdOfLocallyCompactSpace (n : ℕ∞) :
     (skeletonLT (C ×ˢ D) n : Set (X × Y)) =
       ⋃ (p : ℕ) (q : ℕ) (_ : ((p + q : ℕ) : ℕ∞) < n),
@@ -491,9 +511,9 @@ theorem skeletonLT_cwComplexProdOfLocallyCompactSpace (n : ℕ∞) :
     (fun _ ↦ openCell_cellProdEquivOfLocallyCompactSpace_symm) n
 
 omit c in
-/-- The skeleta of `TauCeti.cwComplexProdOfLocallyCompactSpace` are the product-cell skeleta: a
-point lies in the `m`-skeleton of `C ×ˢ D` iff it lies in `skeleton C p ×ˢ skeleton D q` for some
-`p + q ≤ m`. -/
+/-- The skeleta of {name}`TauCeti.cwComplexProdOfLocallyCompactSpace` are the product-cell skeleta:
+a point lies in the {lean}`m`-skeleton of {lean}`C ×ˢ D` iff it lies in
+$`\operatorname{skeleton}(C, p) \times \operatorname{skeleton}(D, q)` for some $`p + q \le m`. -/
 theorem skeleton_cwComplexProdOfLocallyCompactSpace (m : ℕ∞) :
     (skeleton (C ×ˢ D) m : Set (X × Y)) =
       ⋃ (p : ℕ) (q : ℕ) (_ : ((p + q : ℕ) : ℕ∞) ≤ m),
@@ -506,9 +526,9 @@ section
 
 variable [T2Space X] [T2Space Y] [RelCWComplex.Finite C] [RelCWComplex.Finite D]
 
-/-- On two finite CW complexes, `TauCeti.cwComplexProdOfLocallyCompactSpace` is the instance
-`TauCeti.cwComplexProd`: both have `ProdCell` and `prodCellMap` as their `cell` and `map` fields,
-and the remaining fields are propositions. -/
+/-- On two finite CW complexes, {name}`TauCeti.cwComplexProdOfLocallyCompactSpace` is the instance
+{name}`TauCeti.cwComplexProd`: both have {name}`ProdCell` and {name}`prodCellMap` as their
+{name}`cell` and {name}`map` fields, and the remaining fields are propositions. -/
 theorem cwComplexProdOfLocallyCompactSpace_eq_cwComplexProd :
     cwComplexProdOfLocallyCompactSpace = cwComplexProd (C := C) (D := D) :=
   (rfl)

@@ -7,25 +7,31 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts from maps injective on a compact neighbourhood
 
-Let `Ξ : L → Y` be a map into a metric space that is continuous and injective on a compact
-neighbourhood `N` of a point `w`, with values in a set `S ⊆ Y` there, and let `S'` be a set whose
-closure contains `S`. Suppose that the points `y` of `S'` near `Ξ w` are hit, `Ξ (Λ y) = y`, by
-points `Λ y` that converge to `w` as `y` tends to `Ξ w` in `S'`. Then `Ξ` restricts to a
-homeomorphism from an open neighbourhood of `w` inside `N` onto `S ∩ B(Ξ w, δ)` for some `δ > 0`
-(`TauCeti.exists_homeomorph_inter_ball_of_injOn`). When `Ξ w = 0` and `S ∩ B(0, δ)` is a model
-set `T δ`, the chart lands in `T δ` (`TauCeti.exists_homeomorph_of_injOn_of_inter_ball_eq`).
+Let $`\Xi : L \to Y` be a map into a metric space that is continuous and injective on a compact
+neighbourhood $`N` of a point $`w`, with values in a set $`S \subseteq Y` there, and let $`S'` be a
+set whose closure contains $`S`. Suppose that the points $`y` of $`S'` near $`\Xi w` are hit,
+$`\Xi(\Lambda(y)) = y`, by points $`\Lambda y` that converge to $`w` as $`y` tends to $`\Xi w` in
+$`S'`. Then $`\Xi` restricts to a homeomorphism from an open neighbourhood of $`w` inside $`N` onto
+$`S \cap B(\Xi w, \delta)` for some $`\delta > 0`
+({forward}`TauCeti.exists_homeomorph_inter_ball_of_injOn`). When $`\Xi w = 0` and
+$`S \cap B(0, \delta)` is a model set $`T \delta`, the chart lands in $`T \delta`
+({forward}`TauCeti.exists_homeomorph_of_injOn_of_inter_ball_eq`).
 
-Compactness of `N` turns the continuous injection into an embedding of `N`, which keeps the points
-of `N` with values near `Ξ w` in the interior of `N`. The image of `N` is closed and contains the
-points of `S'` near `Ξ w`, so it contains the points of `S` near `Ξ w` too, which are limits of
-those. The half-ball `[0, δ) × B(0, δ)` and the corner balls `[0, δ)^ι × B(0, δ)` of
-`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall` and
-`TauCeti.Geometry.Manifold.Corners.CornerBall` are the cases where `S` is a closed half-space or
-orthant and `S'` its interior.
+Compactness of $`N` turns the continuous injection into an embedding of $`N`, which keeps the points
+of $`N` with values near $`\Xi w` in the interior of $`N`. The image of $`N` is closed and contains
+the points of $`S'` near $`\Xi w`, so it contains the points of $`S` near $`\Xi w` too, which are
+limits of those. The half-ball $`[0, \delta) \times B(0, \delta)` and the corner balls
+$`[0, \delta)^{\iota} \times B(0, \delta)` of
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall` and
+{module -checked}`TauCeti.Geometry.Manifold.Corners.CornerBall` are the cases where $`S` is a closed
+half-space or orthant and $`S'` its interior.
 -/
 
 public section
@@ -36,11 +42,12 @@ namespace TauCeti
 
 variable {L Y : Type*} [TopologicalSpace L] [MetricSpace Y]
 
-/-- **A chart onto `S ∩ B(Ξ w, δ)` from a map injective on a compact neighbourhood.** Let `Ξ` be
-continuous and injective on a compact neighbourhood `N` of `w`, with values in `S` on `N`, and let
-`S ⊆ closure S'`. If the points `y ∈ S'` near `Ξ w` are values `Ξ (Λ y) = y`, where `Λ y` tends to
-`w` as `y` tends to `Ξ w` in `S'`, then `Ξ` maps an open neighbourhood of `w` inside `N`
-homeomorphically onto `S ∩ B(Ξ w, δ)` for some `δ > 0`. -/
+/-- *A chart onto $`S \cap B(\Xi w, \delta)` from a map injective on a compact neighbourhood.* Let
+{lean}`Ξ` be continuous and injective on a compact neighbourhood {lean}`N` of {lean}`w`, with values
+in {lean}`S` on {lean}`N`, and let {lean}`S ⊆ closure S'`. If the points $`y \in S'` near
+{lean}`Ξ w` are values $`\Xi(\Lambda(y)) = y`, where $`\Lambda y` tends to {lean}`w` as $`y` tends
+to {lean}`Ξ w` in {lean}`S'`, then {lean}`Ξ` maps an open neighbourhood of {lean}`w` inside
+{lean}`N` homeomorphically onto $`S \cap B(\Xi w, \delta)` for some $`\delta > 0`. -/
 theorem exists_homeomorph_inter_ball_of_injOn {S S' : Set Y} (hS : S ⊆ closure S') {Ξ : L → Y}
     {w : L} {N : Set L} (hNw : N ∈ 𝓝 w) (hNc : IsCompact N) (hcont : ContinuousOn Ξ N)
     (hinj : InjOn Ξ N) (hmem : ∀ ρ ∈ N, Ξ ρ ∈ S) {Λ : Y → L}
@@ -88,9 +95,9 @@ theorem exists_homeomorph_inter_ball_of_injOn {S S' : Set Y} (hS : S ⊆ closure
     ⟨mem_interior_iff_mem_nhds.2 hNw, mem_ball_self hδ⟩, fun _ h ↦ interior_subset h.1, hδ,
     fun ρ ↦ congrArg Subtype.val (IsEmbedding.toHomeomorphOfSurjective_apply _ _ ρ)⟩
 
-/-- **A chart onto a model set.** The case `Ξ w = 0` of
-`TauCeti.exists_homeomorph_inter_ball_of_injOn`, with the target retyped along identities
-`S ∩ B(0, δ) = T δ` for `δ > 0`. -/
+/-- *A chart onto a model set.* The case {lean}`Ξ w = 0` of
+{name}`TauCeti.exists_homeomorph_inter_ball_of_injOn`, with the target retyped along identities
+$`S \cap B(0, \delta) = T \delta` for $`\delta > 0`. -/
 theorem exists_homeomorph_of_injOn_of_inter_ball_eq [Zero Y] {S S' : Set Y} (hS : S ⊆ closure S')
     {T : ℝ → Set Y} (hT : ∀ δ > 0, S ∩ ball 0 δ = T δ) {Ξ : L → Y} {w : L} {N : Set L}
     (hNw : N ∈ 𝓝 w) (hNc : IsCompact N) (hcont : ContinuousOn Ξ N) (hinj : InjOn Ξ N)

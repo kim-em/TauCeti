@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-countability of the one-point compactification
 
-For a weakly locally compact, second-countable `R₁` space `X`, the Alexandroff one-point
-compactification `OnePoint X` is second-countable: the images of a countable topological basis of
-`X` together with the complements of the closures of a compact exhaustion
-`CompactExhaustion.choice X` form a countable basis of `OnePoint X` at both finite points and `∞`.
+For a weakly locally compact, second-countable $`R_1` space $`X`, the Alexandroff one-point
+compactification {forward_lean}`OnePoint X` is second-countable: the images of a countable
+topological basis of $`X` together with the complements of the closures of a compact exhaustion
+{name}`CompactExhaustion.choice` applied to $`X` form a countable basis of
+{forward_lean}`OnePoint X` at both finite points and $`\infty`.
 
 ## Main results
 
-* `OnePoint.instSecondCountableTopology`: `SecondCountableTopology (OnePoint X)` for a weakly
-  locally compact, second-countable `R₁` space `X`.
+* {forward}`OnePoint.instSecondCountableTopology`: {name}`SecondCountableTopology` holds for
+  {forward_lean}`OnePoint X`, for a weakly locally compact, second-countable $`R_1` space $`X`.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Theorem 5.3.
 -/
 
@@ -34,7 +38,7 @@ open scoped OnePoint
 
 namespace OnePoint
 
-/-- The one-point compactification of a weakly locally compact, second-countable `R₁` space is
+/-- The one-point compactification of a weakly locally compact, second-countable $`R_1` space is
 second-countable. -/
 instance instSecondCountableTopology {X : Type*} [TopologicalSpace X] [WeaklyLocallyCompactSpace X]
     [SecondCountableTopology X] [R1Space X] : SecondCountableTopology (OnePoint X) := by

@@ -10,6 +10,8 @@ public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
 import Mathlib.Topology.Algebra.Star.Unitary
 import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Closed
 
+set_option doc.verso true
+
 /-!
 # Orthogonal groups in continuous matrix coordinates
 

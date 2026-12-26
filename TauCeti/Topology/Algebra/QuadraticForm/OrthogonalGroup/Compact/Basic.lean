@@ -10,30 +10,33 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.HyperbolicPair
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Closed
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
 import Mathlib.LinearAlgebra.Transvection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the orthogonal group over a local field
 
-Let `Q` be a quadratic form on a finite-dimensional space `V` over a locally compact
-nontrivially normed field `K`, such as `ℝ` or `ℚ_p`. The orthogonal group `O(Q)`, with the
-canonical topology of the linear automorphism group `V ≃ₗ[K] V`, is compact exactly when `Q` is
-anisotropic. No nondegeneracy assumption is needed.
+Let $`Q` be a quadratic form on a finite-dimensional space $`V` over a locally compact nontrivially
+normed field $`K`, such as $`\mathbb{R}` or $`\mathbb{Q}_p`. The orthogonal group $`O(Q)`, with the
+canonical topology of the linear automorphism group of $`K`-linear equivalences from $`V` to $`V`,
+is compact exactly when $`Q` is anisotropic. No nondegeneracy assumption is needed.
 
-For an isotropic form, `O(Q)` is not compact over any nontrivially normed field, without local
+For an isotropic form, $`O(Q)` is not compact over any nontrivially normed field, without local
 compactness or finite-dimensionality. More generally, any set of automorphisms containing the
 split torus of a hyperbolic pair at every square parameter is not compact; this also applies to
-the image of the Spin group. None of these results requires a condition on `2`.
+the image of the Spin group. None of these results requires a condition on $`2`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.not_isCompact_of_hyperbolicPairTorus_sq_mem`: a set of automorphisms
-  containing the split torus at every square parameter is not compact.
-* `TauCeti.QuadraticMap.isCompact_orthogonalGroup`: the orthogonal group of an anisotropic form
-  is compact.
-* `TauCeti.QuadraticMap.not_isCompact_orthogonalGroup`: the orthogonal group of an isotropic form
-  is not compact.
-* `TauCeti.QuadraticMap.isCompact_orthogonalGroup_iff`: the orthogonal group is compact exactly
-  when the form is anisotropic.
+* {forward}`TauCeti.QuadraticMap.not_isCompact_of_hyperbolicPairTorus_sq_mem`: a set of
+  automorphisms containing the split torus at every square parameter is not compact.
+* {forward}`TauCeti.QuadraticMap.isCompact_orthogonalGroup`: the orthogonal group of an anisotropic
+  form is compact.
+* {forward}`TauCeti.QuadraticMap.not_isCompact_orthogonalGroup`: the orthogonal group of an
+  isotropic form is not compact.
+* {forward}`TauCeti.QuadraticMap.isCompact_orthogonalGroup_iff`: the orthogonal group is compact
+  exactly when the form is anisotropic.
 -/
 
 public section
@@ -110,7 +113,7 @@ section Compact
 variable {K V : Type*} [NontriviallyNormedField K] [WeaklyLocallyCompactSpace K]
   [AddCommGroup V] [Module K V] [FiniteDimensional K V] (Q : QuadraticForm K V)
 
-/-- **The orthogonal group of an anisotropic form is compact.** For an anisotropic quadratic form
+/-- *The orthogonal group of an anisotropic form is compact.* For an anisotropic quadratic form
 on a finite-dimensional space over a locally compact nontrivially normed field, the orthogonal
 group is a compact subset of the linear automorphism group. -/
 theorem isCompact_orthogonalGroup (hQ : Q.Anisotropic) :

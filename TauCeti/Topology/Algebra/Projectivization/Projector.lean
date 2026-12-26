@@ -8,35 +8,40 @@ module
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Projectivization.Projector
 public import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological properties of the rank-one projector embedding
 
-The projector map `Projectivization.projector : ℙ K (ι → K) → Matrix ι ι K` sends a line spanned
-by `x` to the matrix `x xᵀ / (xᵀ x)`, and over an ordered field is a bijection onto the *projector
-locus* `TauCeti.projectorLocus ι K` of symmetric idempotent matrices of trace one
-(`Projectivization.range_projector`). Here we establish its topological properties.
+The projector map {name}`Projectivization.projector`, a map from the projective space
+$`\mathbb{P}_K(\iota \to K)` to {name}`Matrix` $`\iota\ \iota\ K`, sends a line spanned by $`x` to
+the matrix $`x x^T / (x^T x)`, and over an ordered field is a bijection onto the *projector locus*
+{name}`TauCeti.projectorLocus` of $`\iota` and $`K`, consisting of symmetric idempotent matrices of
+trace one ({name}`Projectivization.range_projector`). Here we establish its topological
+properties.
 
 The projector map is continuous for the quotient topology on projective space. Over any Hausdorff
 topological ordered field with continuous inversion, the projector locus is closed and recovering a
 line from a nonzero-diagonal row gives a continuous inverse on the locus, so the projector map is a
-closed embedding: a homeomorphism from projective space onto the projector locus. Over `ℝ`,
-projective space is compact, hence the real projector locus is compact as well. The semialgebraic
-and Nash properties of the same embedding are in
-`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
+closed embedding: a homeomorphism from projective space onto the projector locus. Over
+$`\mathbb{R}`, projective space is compact, hence the real projector locus is compact as well. The
+semialgebraic and Nash properties of the same embedding are in
+{module -checked}`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
 
 ## Main results
 
-* `TauCeti.isClosed_projectorLocus`: the projector locus is closed over a field with a Hausdorff
-  ring topology.
-* `Projectivization.continuous_projector`: the projector map is continuous.
-* `Projectivization.isClosedEmbedding_projector`: over a Hausdorff topological ordered field with
-  continuous inversion, the projector map is a closed embedding.
-* `TauCeti.isCompact_projectorLocus`: over `ℝ`, the projector locus is compact.
+* {forward}`TauCeti.isClosed_projectorLocus`: the projector locus is closed over a field with a
+  Hausdorff ring topology.
+* {forward}`Projectivization.continuous_projector`: the projector map is continuous.
+* {forward}`Projectivization.isClosedEmbedding_projector`: over a Hausdorff topological ordered
+  field with continuous inversion, the projector map is a closed embedding.
+* {forward}`TauCeti.isCompact_projectorLocus`: over $`\mathbb{R}`, the projector locus is compact.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §3, p. 464.
 -/
 
@@ -78,7 +83,7 @@ theorem continuous_projector : Continuous (projector : ℙ K (ι → K) → Matr
 
 /-- Over a Hausdorff topological ordered field with continuous inversion, the projector map is a
 closed embedding, hence a homeomorphism from projective space onto the projector locus
-`TauCeti.projectorLocus ι K`. -/
+{lean}`TauCeti.projectorLocus ι K`. -/
 theorem isClosedEmbedding_projector [T2Space K] :
     IsClosedEmbedding (projector : ℙ K (ι → K) → Matrix ι ι K) := by
   let g : range (projector : ℙ K (ι → K) → Matrix ι ι K) → ℙ K (ι → K) := fun A ↦ A.property.choose

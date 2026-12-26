@@ -9,36 +9,40 @@ public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.Topology.Compactification.OnePoint.UnitBall
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on a sphere
 
-The unit sphere `Sⁿ` of a Euclidean space `EuclideanSpace ℝ ι` of dimension `n + 1` is a finite
-CW complex with one `0`-cell, a pole, and one `n`-cell attached along the constant map to it
-(`TauCeti.sphereCWComplex`).  The characteristic map of the `n`-cell collapses the boundary of the
-closed unit cube `closedBall (0 : Fin n → ℝ) 1` to `∞` (`TauCeti.unitBallToOnePoint`) and then
-identifies the one-point compactification of `Fin n → ℝ` with `Sⁿ`
-(`onePointEquivSphereOfFinrankEq`); the pole is the image of `∞`.  For `n = 0` the two cells are
-the two points of `S⁰`.
+The unit sphere $`S^n` of a Euclidean space {forward_lean}`EuclideanSpace ℝ ι` of dimension $`n + 1`
+is a finite CW complex with one $`0`-cell, a pole, and one $`n`-cell attached along the constant map
+to it ({forward}`TauCeti.sphereCWComplex`). The characteristic map of the $`n`-cell collapses the
+boundary of the closed unit cube {forward_lean (ns := Metric)}`closedBall (0 : Fin n → ℝ) 1` to
+$`\infty` ({name}`TauCeti.unitBallToOnePoint`) and then identifies the one-point compactification of
+{forward_lean}`Fin n → ℝ` with $`S^n` ({name}`onePointEquivSphereOfFinrankEq`); the pole is the
+image of $`\infty`. For $`n = 0` the two cells are the two points of $`S^0`.
 
-* `TauCeti.spherePole h`: the `0`-cell of `Sⁿ`, for `h : Fintype.card ι = n + 1`, and
-  `TauCeti.spherePolePoint h`, the same point as a point of the sphere.
-* `TauCeti.sphereTopCellMap h`: the characteristic map of the `n`-cell, a bijection from the open
-  unit cube onto the complement of the pole.
-* `TauCeti.sphereCWComplex h`: the CW structure, which is finite
-  (`TauCeti.finite_sphereCWComplex`) with one cell in dimension `0` and one in dimension `n`
-  (`TauCeti.nat_card_cell_sphereCWComplex`), unique for `n ≠ 0`
-  (`TauCeti.uniqueCellZeroSphereCWComplex`, `TauCeti.uniqueCellSphereCWComplex`); for
-  `1 ≤ k ≤ n`, `skeletonLT k` (the `(k - 1)`-skeleton) is the pole
-  (`TauCeti.skeletonLT_sphereCWComplex`).
-* `TauCeti.finiteCWType_sphere`: the unit sphere of every finite-dimensional real normed space has
-  finite CW type.
-* `TauCeti.finiteCWType_onePoint`: so has the one-point compactification of every
-  finite-dimensional real vector space, for instance the Riemann sphere `OnePoint ℂ`.
+* {forward}`TauCeti.spherePole` $`h`: the $`0`-cell of $`S^n`, for $`h` :
+  {forward_lean}`Fintype.card ι = n + 1`, and {forward}`TauCeti.spherePolePoint` $`h`, the same
+  point as a point of the sphere.
+* {forward}`TauCeti.sphereTopCellMap` $`h`: the characteristic map of the $`n`-cell, a bijection
+  from the open unit cube onto the complement of the pole.
+* {forward}`TauCeti.sphereCWComplex` $`h`: the CW structure, which is finite
+  ({forward}`TauCeti.finite_sphereCWComplex`) with one cell in dimension $`0` and one in dimension
+  $`n` ({forward}`TauCeti.nat_card_cell_sphereCWComplex`), unique for $`n \ne 0`
+  ({forward}`TauCeti.uniqueCellZeroSphereCWComplex`, {forward}`TauCeti.uniqueCellSphereCWComplex`);
+  for $`1 \le k \le n`, $`\operatorname{skeletonLT}(k)` (the $`(k - 1)`-skeleton) is the pole
+  ({forward}`TauCeti.skeletonLT_sphereCWComplex`).
+* {forward}`TauCeti.finiteCWType_sphere`: the unit sphere of every finite-dimensional real normed
+  space has finite CW type.
+* {forward}`TauCeti.finiteCWType_onePoint`: so has the one-point compactification of every
+  finite-dimensional real vector space, for instance the Riemann sphere {lean}`OnePoint ℂ`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Example 0.3.
 -/
 
@@ -54,20 +58,21 @@ namespace TauCeti
 
 variable {ι : Type u} [Fintype ι] {n : ℕ} (h : Fintype.card ι = n + 1)
 
-/-- The homeomorphism from the one-point compactification of `Fin n → ℝ` to the unit sphere of
-the `(n + 1)`-dimensional Euclidean space `EuclideanSpace ℝ ι`. -/
+/-- The homeomorphism from the one-point compactification of {lean}`Fin n → ℝ` to the unit sphere of
+the $`(n + 1)`-dimensional Euclidean space {lean}`EuclideanSpace ℝ ι`. -/
 private def sphereOnePointEquiv : OnePoint (Fin n → ℝ) ≃ₜ sphere (0 : EuclideanSpace ℝ ι) 1 :=
   onePointEquivSphereOfFinrankEq (by simp [h])
 
-/-- The pole of the unit sphere `Sⁿ` of `EuclideanSpace ℝ ι`, for `ι` of cardinality `n + 1`: the
-`0`-cell of its CW structure, onto which the boundary of the `n`-cell is collapsed. -/
+/-- The pole of the unit sphere $`S^n` of {lean}`EuclideanSpace ℝ ι`, for {lean}`ι` of cardinality
+$`n + 1`: the $`0`-cell of its CW structure, onto which the boundary of the {lean}`n`-cell is
+collapsed. -/
 def spherePole : EuclideanSpace ℝ ι :=
   sphereOnePointEquiv h ∞
 
 theorem spherePole_mem_sphere : spherePole h ∈ sphere (0 : EuclideanSpace ℝ ι) 1 :=
   (sphereOnePointEquiv h ∞).property
 
-/-- A point of `Sⁿ` other than the pole comes from a finite point of the one-point
+/-- A point of $`S^n` other than the pole comes from a finite point of the one-point
 compactification. -/
 private theorem sphereOnePointEquiv_symm_mem_target {y : EuclideanSpace ℝ ι}
     (hy : y ∈ sphere 0 1 \ {spherePole h}) :
@@ -78,9 +83,10 @@ private theorem sphereOnePointEquiv_symm_mem_target {y : EuclideanSpace ℝ ι}
   rw [Set.mem_singleton_iff, spherePole, ← h', Homeomorph.apply_symm_apply]
 
 open scoped Classical in
-/-- The characteristic map of the top cell of the unit sphere `Sⁿ` of `EuclideanSpace ℝ ι`, for
-`ι` of cardinality `n + 1`: it maps the open unit cube of `Fin n → ℝ` bijectively onto the
-complement of `TauCeti.spherePole h` and collapses the boundary of the cube to the pole. -/
+/-- The characteristic map of the top cell of the unit sphere $`S^n` of {lean}`EuclideanSpace ℝ ι`,
+for {lean}`ι` of cardinality $`n + 1`: it maps the open unit cube of {lean}`Fin n → ℝ` bijectively
+onto the complement of {lean}`TauCeti.spherePole h` and collapses the boundary of the cube to the
+pole. -/
 def sphereTopCellMap : PartialEquiv (Fin n → ℝ) (EuclideanSpace ℝ ι) where
   toFun x := sphereOnePointEquiv h (unitBallToOnePoint x)
   invFun y := if hy : y ∈ sphere 0 1 then
@@ -110,16 +116,17 @@ theorem sphereTopCellMap_target :
     (sphereTopCellMap h).target = sphere 0 1 \ {spherePole h} :=
   (rfl)
 
-/-- The characteristic map of the top cell of `Sⁿ` is the boundary collapse
-`TauCeti.unitBallToOnePoint` followed by `onePointEquivSphereOfFinrankEq`. -/
+/-- The characteristic map of the top cell of $`S^n` is the boundary collapse
+{name}`TauCeti.unitBallToOnePoint` followed by {name}`onePointEquivSphereOfFinrankEq`. -/
 theorem sphereTopCellMap_apply (x : Fin n → ℝ) :
     sphereTopCellMap h x =
       ↑(onePointEquivSphereOfFinrankEq (ι := ι) (V := Fin n → ℝ) (by simp [h])
         (unitBallToOnePoint x)) :=
   (rfl)
 
-/-- On `Sⁿ`, the inverse of the characteristic map of the top cell is the inverse of
-`onePointEquivSphereOfFinrankEq` followed by the inverse of `TauCeti.unitBallToOnePoint`. -/
+/-- On $`S^n`, the inverse of the characteristic map of the top cell is the inverse of
+{name}`onePointEquivSphereOfFinrankEq` followed by the inverse of
+{name}`TauCeti.unitBallToOnePoint`. -/
 theorem sphereTopCellMap_symm_apply {y : EuclideanSpace ℝ ι} (hy : y ∈ sphere 0 1) :
     (sphereTopCellMap h).symm y = unitBallToOnePoint.symm
       ((onePointEquivSphereOfFinrankEq (ι := ι) (V := Fin n → ℝ) (by simp [h])).symm ⟨y, hy⟩) :=
@@ -129,7 +136,7 @@ theorem sphereTopCellMap_mem_sphere (x : Fin n → ℝ) :
     sphereTopCellMap h x ∈ sphere (0 : EuclideanSpace ℝ ι) 1 :=
   (sphereOnePointEquiv h _).property
 
-/-- The pole `TauCeti.spherePole h`, as a point of the unit sphere `Sⁿ`. -/
+/-- The pole {lean}`TauCeti.spherePole h`, as a point of the unit sphere $`S^n`. -/
 def spherePolePoint : sphere (0 : EuclideanSpace ℝ ι) 1 :=
   ⟨spherePole h, spherePole_mem_sphere h⟩
 
@@ -137,8 +144,8 @@ def spherePolePoint : sphere (0 : EuclideanSpace ℝ ι) 1 :=
 theorem coe_spherePolePoint : (spherePolePoint h : EuclideanSpace ℝ ι) = spherePole h :=
   (rfl)
 
-/-- The centre of the top cell of the unit sphere `Sⁿ`, the image of the origin under its
-characteristic map `TauCeti.sphereTopCellMap h`, as a point of the sphere. -/
+/-- The centre of the top cell of the unit sphere $`S^n`, the image of the origin under its
+characteristic map {lean}`TauCeti.sphereTopCellMap h`, as a point of the sphere. -/
 def sphereTopCellCenter : sphere (0 : EuclideanSpace ℝ ι) 1 :=
   ⟨sphereTopCellMap h 0, sphereTopCellMap_mem_sphere h 0⟩
 
@@ -154,14 +161,14 @@ theorem sphereTopCellMap_apply_of_norm_eq_one {x : Fin n → ℝ} (hx : ‖x‖ 
   rw [sphereTopCellMap_apply, unitBallToOnePoint_apply_of_one_le_norm hx.ge, spherePole,
     sphereOnePointEquiv]
 
-/-- The characteristic map of the top cell of `Sⁿ` is continuous on the closed unit ball, as a
+/-- The characteristic map of the top cell of $`S^n` is continuous on the closed unit ball, as a
 CW characteristic map must be. -/
 theorem continuousOn_sphereTopCellMap : ContinuousOn (sphereTopCellMap h) (closedBall 0 1) :=
   (continuous_subtypeVal.comp ((sphereOnePointEquiv h).continuous.comp
     continuous_unitBallToOnePoint)).continuousOn
 
-/-- The inverse of the characteristic map of the top cell of `Sⁿ` is continuous on the open
-cell `Sⁿ \ {pole}`. -/
+/-- The inverse of the characteristic map of the top cell of $`S^n` is continuous on the open
+cell $`S^n \setminus \{\mathrm{pole}\}`. -/
 theorem continuousOn_sphereTopCellMap_symm :
     ContinuousOn (sphereTopCellMap h).symm (sphereTopCellMap h).target := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -172,11 +179,12 @@ theorem continuousOn_sphereTopCellMap_symm :
     fun y ↦ sphereOnePointEquiv_symm_mem_target h y.property).congr fun y ↦ ?_
   exact (sphereTopCellMap_symm_apply h y.property.1).symm
 
-/-- The cells of dimension `m` of the CW structure on `Sⁿ`: one if `m = 0` and one if `m = n`. -/
+/-- The cells of dimension {lean}`m` of the CW structure on $`S^n`: one if $`m = 0` and one if
+$`m = n`. -/
 private abbrev SphereCell (n m : ℕ) : Type u := ULift.{u} (PLift (m = 0) ⊕ PLift (m = n))
 
 include h in
-/-- The characteristic maps of the CW structure on `Sⁿ`: the constant map to the pole and the
+/-- The characteristic maps of the CW structure on $`S^n`: the constant map to the pole and the
 characteristic map of the top cell. -/
 private def sphereCellMap :
     (m : ℕ) → SphereCell.{u} n m → PartialEquiv (Fin m → ℝ) (EuclideanSpace ℝ ι)
@@ -186,7 +194,7 @@ private def sphereCellMap :
 private theorem isEmpty_sphereCell {m : ℕ} (hm : n + 1 ≤ m) : IsEmpty (SphereCell.{u} n m) :=
   ⟨fun i ↦ by rcases i with ⟨⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩⟩ <;> omega⟩
 
-/-- The open cells of `Sⁿ`, the pole and its complement, are disjoint. -/
+/-- The open cells of $`S^n`, the pole and its complement, are disjoint. -/
 private theorem pairwiseDisjoint_sphereCellMap :
     (univ : Set (Σ m, SphereCell.{u} n m)).PairwiseDisjoint
       (fun i ↦ sphereCellMap h i.1 i.2 '' ball 0 1) := by
@@ -202,7 +210,7 @@ private theorem pairwiseDisjoint_sphereCellMap :
   · subst h'
     exact absurd rfl hne
 
-/-- The boundary of every cell of `Sⁿ` lies in the closed cells of lower dimension. -/
+/-- The boundary of every cell of $`S^n` lies in the closed cells of lower dimension. -/
 private theorem mapsTo_sphereCellMap (m : ℕ) (i : SphereCell.{u} n m) :
     MapsTo (sphereCellMap h m i) (sphere 0 1)
       (⋃ (k < m) (j : SphereCell.{u} n k), sphereCellMap h k j '' closedBall 0 1) := by
@@ -215,7 +223,7 @@ private theorem mapsTo_sphereCellMap (m : ℕ) (i : SphereCell.{u} n m) :
   refine mem_iUnion₂.2 ⟨0, k.succ_pos, mem_iUnion.2 ⟨⟨.inl ⟨rfl⟩⟩, 0, by simp, ?_⟩⟩
   exact (sphereTopCellMap_apply_of_norm_eq_one h (mem_sphere_zero_iff_norm.1 hx)).symm
 
-/-- The closed cells of `Sⁿ` cover it. -/
+/-- The closed cells of $`S^n` cover it. -/
 private theorem iUnion_sphereCellMap :
     ⋃ (m : ℕ) (j : SphereCell.{u} n m), sphereCellMap h m j '' closedBall 0 1 =
       sphere (0 : EuclideanSpace ℝ ι) 1 := by
@@ -230,9 +238,9 @@ private theorem iUnion_sphereCellMap :
       ball_subset_closedBall ((sphereTopCellMap h).map_target hy),
       (sphereTopCellMap h).right_inv hy⟩
 
-/-- The CW structure on the unit sphere `Sⁿ` of `EuclideanSpace ℝ ι`, for `ι` of cardinality
-`n + 1`: one `0`-cell, the pole `TauCeti.spherePole h`, and one `n`-cell with characteristic map
-`TauCeti.sphereTopCellMap h`. -/
+/-- The CW structure on the unit sphere $`S^n` of {lean}`EuclideanSpace ℝ ι`, for {lean}`ι` of
+cardinality $`n + 1`: one $`0`-cell, the pole {lean}`TauCeti.spherePole h`, and one {lean}`n`-cell
+with characteristic map {lean}`TauCeti.sphereTopCellMap h`. -/
 @[instance_reducible]
 def sphereCWComplex : CWComplex (sphere (0 : EuclideanSpace ℝ ι) 1) :=
   CWComplex.mkFinite _ (SphereCell.{u} n) (sphereCellMap h)
@@ -253,7 +261,10 @@ def sphereCWComplex : CWComplex (sphere (0 : EuclideanSpace ℝ ι) 1) :=
       · exact continuousOn_sphereTopCellMap_symm h)
     (pairwiseDisjoint_sphereCellMap h) (mapsTo_sphereCellMap h) (iUnion_sphereCellMap h)
 
-/-- The characteristic map of the `0`-cell `⟨.inl _⟩` of `Sⁿ` is the constant map to the pole. -/
+/--
+The characteristic map of the $`0`-cell of $`S^n` (the cell indexed by {name}`Sum.inl`) is the
+constant map to the pole.
+-/
 private theorem map_sphereCWComplex_inl {m : ℕ} (hm : m = 0) (x : Fin m → ℝ) :
     letI := sphereCWComplex h
     map (C := sphere (0 : EuclideanSpace ℝ ι) 1) m (⟨.inl ⟨hm⟩⟩ : SphereCell.{u} n m) x =
@@ -263,7 +274,8 @@ private theorem map_sphereCWComplex_inl {m : ℕ} (hm : m = 0) (x : Fin m → �
   -- is `sphereCellMap h 0 ⟨.inl _⟩ = PartialEquiv.single 0 (spherePole h)` by definition.
   rfl
 
-/-- For `n ≠ 0`, the characteristic map of the `n`-cell of `Sⁿ` is `TauCeti.sphereTopCellMap h`. -/
+/-- For $`n \ne 0`, the characteristic map of the {lean}`n`-cell of $`S^n` is
+{lean}`TauCeti.sphereTopCellMap h`. -/
 theorem map_sphereCWComplex_of_ne_zero (hn : n ≠ 0)
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) n) :
     letI := sphereCWComplex h
@@ -275,7 +287,7 @@ theorem map_sphereCWComplex_of_ne_zero (hn : n ≠ 0)
   · exact absurd h₀ hn
   · rfl
 
-/-- The CW structure on `Sⁿ` is finite. -/
+/-- The CW structure on $`S^n` is finite. -/
 theorem finite_sphereCWComplex :
     letI := sphereCWComplex h
     RelCWComplex.Finite (sphere (0 : EuclideanSpace ℝ ι) 1) :=
@@ -283,8 +295,8 @@ theorem finite_sphereCWComplex :
   { eventually_isEmpty_cell := Filter.eventually_atTop.2 ⟨n + 1, fun _ ↦ isEmpty_sphereCell⟩
     finite_cell _ := inferInstanceAs (Finite (SphereCell.{u} n _)) }
 
-/-- The CW structure on `Sⁿ` has one cell in dimension `0` and one in dimension `n` (two `0`-cells
-when `n = 0`). -/
+/-- The CW structure on $`S^n` has one cell in dimension $`0` and one in dimension {lean}`n` (two
+$`0`-cells when $`n = 0`). -/
 theorem nat_card_cell_sphereCWComplex (m : ℕ) :
     letI := sphereCWComplex h
     Nat.card (cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) =
@@ -296,13 +308,13 @@ theorem nat_card_cell_sphereCWComplex (m : ℕ) :
   rw [Nat.card_ulift, Nat.card_sum]
   congr 1 <;> split_ifs with h' <;> simp [h']
 
-/-- The CW structure on `Sⁿ` has no cells of dimension greater than `n`. -/
+/-- The CW structure on $`S^n` has no cells of dimension greater than {lean}`n`. -/
 theorem isEmpty_cell_sphereCWComplex {m : ℕ} (hm : n + 1 ≤ m) :
     letI := sphereCWComplex h
     IsEmpty (cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) :=
   isEmpty_sphereCell hm
 
-/-- For `n ≠ 0`, the CW structure on `Sⁿ` has a unique `0`-cell, the pole. -/
+/-- For $`n \ne 0`, the CW structure on $`S^n` has a unique $`0`-cell, the pole. -/
 @[instance_reducible]
 def uniqueCellZeroSphereCWComplex (hn : n ≠ 0) :
     letI := sphereCWComplex h
@@ -312,7 +324,7 @@ def uniqueCellZeroSphereCWComplex (hn : n ≠ 0) :
   { default := (⟨.inl ⟨rfl⟩⟩ : SphereCell.{u} n 0)
     uniq := fun ⟨i⟩ ↦ by rcases i with ⟨⟨⟩⟩ | ⟨⟨h₁⟩⟩; exacts [rfl, absurd h₁.symm hn] }
 
-/-- For `n ≠ 0`, the CW structure on `Sⁿ` has a unique `n`-cell, the top cell. -/
+/-- For $`n \ne 0`, the CW structure on $`S^n` has a unique {lean}`n`-cell, the top cell. -/
 @[instance_reducible]
 def uniqueCellSphereCWComplex (hn : n ≠ 0) :
     letI := sphereCWComplex h
@@ -322,8 +334,8 @@ def uniqueCellSphereCWComplex (hn : n ≠ 0) :
   { default := (⟨.inr ⟨rfl⟩⟩ : SphereCell.{u} n n)
     uniq := fun ⟨i⟩ ↦ by rcases i with ⟨⟨h₀⟩⟩ | ⟨⟨⟩⟩; exacts [absurd h₀ hn, rfl] }
 
-/-- For `1 ≤ k ≤ n`, `skeletonLT k` of the CW structure on `Sⁿ`, the `(k - 1)`-skeleton (the union
-of the cells of dimension less than `k`), is the pole. -/
+/-- For $`1 \le k \le n`, $`\operatorname{skeletonLT}(k)` of the CW structure on $`S^n`, the
+$`(k - 1)`-skeleton (the union of the cells of dimension less than {lean}`k`), is the pole. -/
 theorem skeletonLT_sphereCWComplex {k : ℕ∞} (hk : 1 ≤ k) (hkn : k ≤ n) :
     letI := sphereCWComplex h
     (skeletonLT (sphere (0 : EuclideanSpace ℝ ι) 1) k : Set (EuclideanSpace ℝ ι)) =
@@ -339,8 +351,8 @@ theorem skeletonLT_sphereCWComplex {k : ℕ∞} (hk : 1 ≤ k) (hkn : k ≤ n) :
       exact mem_singleton _
     exact skeletonLT_mono (by exact_mod_cast hk) (closedCell_subset_skeletonLT _ _ hp)
 
-/-- The unit sphere of a finite-dimensional real normed space has finite CW type: it is
-homeomorphic to the unit sphere of `EuclideanSpace ℝ (ULift (Fin (n + 1)))` for `n + 1` the
+/-- The unit sphere of a finite-dimensional real normed space has finite CW type: it is homeomorphic
+to the unit sphere of {forward_lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))` for $`n + 1` the
 dimension, or empty in dimension zero. -/
 instance finiteCWType_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : FiniteCWType (sphere (0 : E) 1) := by
@@ -355,9 +367,9 @@ instance finiteCWType_sphere {E : Type u} [NormedAddCommGroup E] [NormedSpace �
   exact (sphereHomeomorphOfFinrankEq (F := EuclideanSpace ℝ (ULift.{u} (Fin (n + 1))))
     (by simp [hn])).finiteCWType
 
-/-- The one-point compactification of a finite-dimensional real vector space `V` has finite CW
-type: it is homeomorphic to the unit sphere of dimension `dim V`. In particular the Riemann sphere
-`OnePoint ℂ` has finite CW type. -/
+/-- The one-point compactification of a finite-dimensional real vector space {lean}`V` has finite CW
+type: it is homeomorphic to the unit sphere of dimension $`\dim V`. In particular the Riemann sphere
+{lean}`OnePoint ℂ` has finite CW type. -/
 instance finiteCWType_onePoint {V : Type u} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] :
     FiniteCWType (OnePoint V) :=

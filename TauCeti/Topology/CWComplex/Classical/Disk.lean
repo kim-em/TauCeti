@@ -10,62 +10,70 @@ public import TauCeti.AlgebraicTopology.Disk
 public import TauCeti.Topology.CWComplex.Classical.Pushout
 public import TauCeti.Topology.CWComplex.Classical.Sigma
 import TauCeti.Topology.Homotopy.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disk relative to its boundary sphere, and disjoint unions of disks
 
-The Euclidean disk `TopCat.disk n` is a classical relative CW complex over its boundary sphere,
-the range of `TopCat.diskBoundaryInclusion n`, with a single cell, of dimension `n`
-(`TauCeti.diskRelCWComplex`). Its characteristic map is the inverse of the radial comparison
-`TauCeti.diskHomeomorphClosedBall` of the disk with the closed unit ball of the sup norm on
-`Fin n → ℝ`, the domain of characteristic maps in Mathlib's `Topology.RelCWComplex`. For `n = 0`
-the boundary is empty and the disk is a single `0`-cell.
+The Euclidean disk {forward_lean}`TopCat.disk n` is a classical relative CW complex over its
+boundary sphere, the range of {forward_lean}`TopCat.diskBoundaryInclusion n`, with a single cell, of
+dimension $`n` ({forward}`TauCeti.diskRelCWComplex`). Its characteristic map is the inverse of the
+radial comparison {name}`TauCeti.diskHomeomorphClosedBall` of the disk with the closed unit ball of
+the sup norm on {forward_lean}`Fin n → ℝ`, the domain of characteristic maps in Mathlib's
+{name}`Topology.RelCWComplex`. For $`n = 0` the boundary is empty and the disk is a single
+$`0`-cell.
 
-For a family of dimensions `n : ι → ℕ`, the disjoint union `Σ i, TopCat.disk (n i)` is then a
-relative CW complex over the disjoint union of the boundary spheres
-(`TauCeti.sigmaDiskRelCWComplex`), with one cell for each index `i`, of dimension `n i`, and
-characteristic map the characteristic map of the `i`-th disk followed by the summand inclusion.
-The base is homeomorphic to `Σ i, TopCat.diskBoundary (n i)`
-(`TauCeti.sigmaDiskBoundaryHomeomorph`), so a family of attaching maps
-`a i : TopCat.diskBoundary (n i) → Z` becomes a single continuous map from the base to `Z`
-(`TauCeti.sigmaDiskAttachingMap`).
+For a family of dimensions $`n : \iota \to \mathbb{N}`, the disjoint union $`\Sigma_i D^{n(i)}` of
+the disks $`D^{n(i)}` ({name}`TopCat.disk` at $`n(i)`) is then a relative CW complex over the
+disjoint union of the boundary spheres
+({forward}`TauCeti.sigmaDiskRelCWComplex`), with one cell for each index $`i`, of dimension $`n(i)`,
+and characteristic map the characteristic map of the $`i`-th disk followed by the summand inclusion.
+The base is homeomorphic to the disjoint union $`\Sigma_i S^{n(i)-1}` of the boundary spheres
+$`S^{n(i)-1}` ({name}`TopCat.diskBoundary` at $`n(i)`)
+({forward}`TauCeti.sigmaDiskBoundaryHomeomorph`), so a family of attaching maps
+$`a(i) : S^{n(i)-1} \to Z` becomes a single continuous map from the base to $`Z`
+({forward}`TauCeti.sigmaDiskAttachingMap`).
 
-This is the input of `TauCeti.relativeCWPushout`: gluing the disjoint union of disks to a space
-`Z` along `TauCeti.sigmaDiskAttachingMap a` attaches one `n i`-cell to `Z` along each `a i`, and
-the adjunction space is a relative CW complex over `Z` with these cells
-(`TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`). This is the form of a cell attachment along a
-family of maps, such as the attachment of one cell to a sublevel of a Morse function for each
-critical point of a critical level, of dimension its index.
+This is the input of {name}`TauCeti.relativeCWPushout`: gluing the disjoint union of disks to a
+space $`Z` along {forward}`TauCeti.sigmaDiskAttachingMap` applied to $`a` attaches one $`n(i)`-cell
+to $`Z` along each $`a(i)`, and the adjunction space is a relative CW complex over $`Z` with these
+cells ({forward}`TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`). This is the form of a cell attachment
+along a family of maps, such as the attachment of one cell to a sublevel of a Morse function for
+each critical point of a critical level, of dimension its index.
 
 ## Main definitions
 
-* `TauCeti.diskRelCWComplex n`: the disk `TopCat.disk n` as a relative CW complex over its
-  boundary sphere, with one `n`-cell.
-* `TauCeti.sigmaDiskRelCWComplex n`: the disjoint union of the disks `TopCat.disk (n i)` as a
-  relative CW complex over the disjoint union of their boundaries.
-* `TauCeti.sigmaDiskBoundaryHomeomorph n`: the base of `TauCeti.sigmaDiskRelCWComplex n` is the
-  disjoint union of the boundary spheres `TopCat.diskBoundary (n i)`.
-* `TauCeti.sigmaDiskAttachingMap a`: a family of maps out of the boundary spheres, as a map out of
-  the base of `TauCeti.sigmaDiskRelCWComplex n`.
+* {forward_lean}`TauCeti.diskRelCWComplex n`: the disk {forward_lean}`TopCat.disk n` as a relative
+  CW complex over its boundary sphere, with one $`n`-cell.
+* {forward_lean}`TauCeti.sigmaDiskRelCWComplex n`: the disjoint union of the disks
+  {name}`TopCat.disk` at $`n(i)` as a relative CW complex over the disjoint union of their
+  boundaries.
+* {forward_lean}`TauCeti.sigmaDiskBoundaryHomeomorph n`: the base of
+  {forward_lean}`TauCeti.sigmaDiskRelCWComplex n` is the disjoint union of the boundary spheres
+  {name}`TopCat.diskBoundary` at $`n(i)`.
+* {forward}`TauCeti.sigmaDiskAttachingMap` applied to $`a`: a family of maps out of the boundary
+  spheres, as a map out of the base of {forward_lean}`TauCeti.sigmaDiskRelCWComplex n`.
 
 ## Main results
 
-* `TauCeti.diskRelCWComplexCellEquiv` and `TauCeti.sigmaDiskRelCWComplexCellEquiv`: the disk has
-  one cell, of dimension `n`, and the `m`-cells of the disjoint union are the indices `i` with
-  `n i = m`.
-* `TauCeti.diskRelCWComplex_map_apply` and `TauCeti.sigmaDiskRelCWComplex_map_apply`: the
-  characteristic maps.
-* `TauCeti.finite_diskRelCWComplex`: the disk is a finite relative CW complex.
-* `TauCeti.exists_map_sigmaDiskRelCWComplex_eq`: the characteristic map of an `m`-cell of the
-  disjoint union of disks maps the boundary sphere into the boundary of an `m`-disk.
-* `TauCeti.homotopic_sigmaDiskAttachingMap`: homotopic attaching maps combine to homotopic
+* {forward}`TauCeti.diskRelCWComplexCellEquiv` and
+  {forward}`TauCeti.sigmaDiskRelCWComplexCellEquiv`: the disk has one cell, of dimension $`n`, and
+  the $`m`-cells of the disjoint union are the indices $`i` with $`n(i) = m`.
+* {forward}`TauCeti.diskRelCWComplex_map_apply` and
+  {forward}`TauCeti.sigmaDiskRelCWComplex_map_apply`: the characteristic maps.
+* {forward}`TauCeti.finite_diskRelCWComplex`: the disk is a finite relative CW complex.
+* {forward}`TauCeti.exists_map_sigmaDiskRelCWComplex_eq`: the characteristic map of an $`m`-cell of
+  the disjoint union of disks maps the boundary sphere into the boundary of an $`m`-disk.
+* {forward}`TauCeti.homotopic_sigmaDiskAttachingMap`: homotopic attaching maps combine to homotopic
   attaching maps of the disjoint union.
-* `TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`: gluing the disjoint union of disks to a space along
-  a family of attaching maps attaches one `n i`-cell for each `i`.
+* {forward}`TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`: gluing the disjoint union of disks to a
+  space along a family of attaching maps attaches one $`n(i)`-cell for each $`i`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, cell
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, cell
   attachments.
 -/
 
@@ -82,7 +90,7 @@ namespace TauCeti
 variable (n : ℕ)
 
 open Classical in
-/-- The inverse of the radial comparison `TauCeti.diskHomeomorphClosedBall` on the closed unit
+/-- The inverse of the radial comparison {name}`TauCeti.diskHomeomorphClosedBall` on the closed unit
 ball of the sup norm, extended by the centre outside it. -/
 private def diskCellFun (x : Fin n → ℝ) : TopCat.disk.{u} n :=
   if hx : x ∈ closedBall 0 1 then (diskHomeomorphClosedBall n).symm ⟨x, hx⟩ else diskCenter n
@@ -92,8 +100,8 @@ private theorem diskCellFun_of_mem {x : Fin n → ℝ} (hx : x ∈ closedBall 0 
   unfold diskCellFun
   exact dite_eq_left hx
 
-/-- The characteristic map of the top cell of the disk: `TauCeti.diskCellFun` with source the open
-unit ball. -/
+/-- The characteristic map of the top cell of the disk: {name}`TauCeti.diskCellFun` with source the
+open unit ball. -/
 private def diskCellMap : PartialEquiv (Fin n → ℝ) (TopCat.disk.{u} n) where
   toFun := diskCellFun n
   invFun z := diskHomeomorphClosedBall n z
@@ -114,7 +122,8 @@ private theorem diskCellMap_apply {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1
     diskCellMap n x = (diskHomeomorphClosedBall n).symm ⟨x, hx⟩ :=
   diskCellFun_of_mem n hx
 
-/-- The cells of dimension `m` of the disk `TopCat.disk n`: one if `m = n`, none otherwise. -/
+/-- The cells of dimension {lean}`m` of the disk {lean}`TopCat.disk n`: one if $`m = n`, none
+otherwise. -/
 private abbrev DiskCell (m : ℕ) : Type u := ULift.{u} (PLift (m = n))
 
 /-- The characteristic maps of the cells of the disk. -/
@@ -127,10 +136,10 @@ private theorem diskCellMapOfCell_self (c : DiskCell.{u} n n) :
   rcases c with ⟨⟨h⟩⟩
   rfl
 
-/-- **The disk relative to its boundary sphere.** The Euclidean disk `TopCat.disk n` is a finite
-relative CW complex over its boundary sphere with exactly one cell, of dimension `n`, whose
-characteristic map is the inverse of `TauCeti.diskHomeomorphClosedBall`
-(`TauCeti.diskRelCWComplex_map_apply`). -/
+/-- *The disk relative to its boundary sphere.* The Euclidean disk {lean}`TopCat.disk n` is a finite
+relative CW complex over its boundary sphere with exactly one cell, of dimension {lean}`n`, whose
+characteristic map is the inverse of {name}`TauCeti.diskHomeomorphClosedBall`
+({forward}`TauCeti.diskRelCWComplex_map_apply`). -/
 @[instance_reducible]
 def diskRelCWComplex :
     RelCWComplex (univ : Set (TopCat.disk.{u} n)) (range (TopCat.diskBoundaryInclusion.{u} n)) :=
@@ -185,7 +194,8 @@ theorem finite_diskRelCWComplex :
     RelCWComplex.Finite (univ : Set (TopCat.disk.{u} n)) :=
   RelCWComplex.finite_mkFinite ..
 
-/-- The disk has exactly one cell, of dimension `n`: its `m`-cells are the proofs of `m = n`. -/
+/-- The disk has exactly one cell, of dimension {lean}`n`: its {lean}`m`-cells are the proofs of
+$`m = n`. -/
 def diskRelCWComplexCellEquiv (m : ℕ) :
     cell (univ : Set (TopCat.disk.{u} n)) m ≃ PLift (m = n) :=
   Equiv.ulift
@@ -196,7 +206,7 @@ def diskRelCWComplexTopCell :
   (diskRelCWComplexCellEquiv n n).symm ⟨rfl⟩
 
 /-- The characteristic map of the top cell of the disk is the inverse of the radial comparison
-`TauCeti.diskHomeomorphClosedBall` on the closed unit ball of the sup norm. -/
+{name}`TauCeti.diskHomeomorphClosedBall` on the closed unit ball of the sup norm. -/
 @[simp]
 theorem diskRelCWComplex_map_apply (x : closedBall (0 : Fin n → ℝ) 1) :
     map n (diskRelCWComplexTopCell n) x = (diskHomeomorphClosedBall n).symm x :=
@@ -208,11 +218,13 @@ section Sigma
 
 variable {ι : Type u} (n : ι → ℕ)
 
-/-- **Disjoint unions of disks relative to their boundaries.** For a family of dimensions
-`n : ι → ℕ`, the disjoint union of the disks `TopCat.disk (n i)` is a relative CW complex over the
-disjoint union of their boundary spheres, with one cell for each `i`, of dimension `n i`
-(`TauCeti.sigmaDiskRelCWComplexCellEquiv`), whose characteristic map is that of the `i`-th disk
-followed by the summand inclusion (`TauCeti.sigmaDiskRelCWComplex_map_apply`). -/
+/-- *Disjoint unions of disks relative to their boundaries.* For a family of dimensions
+$`n : \iota \to \mathbb{N}`, the disjoint union of the disks {name}`TopCat.disk` at $`n(i)` is a
+relative CW complex over the disjoint union of their boundary spheres, with one cell for each $`i`,
+of dimension $`n(i)` ({forward}`TauCeti.sigmaDiskRelCWComplexCellEquiv`), whose characteristic map
+is that of the $`i`-th disk followed by the summand inclusion
+({forward}`TauCeti.sigmaDiskRelCWComplex_map_apply`).
+-/
 @[instance_reducible]
 def sigmaDiskRelCWComplex :
     RelCWComplex (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i))))
@@ -221,21 +233,22 @@ def sigmaDiskRelCWComplex :
 
 attribute [local instance] sigmaDiskRelCWComplex
 
-/-- The `m`-cells of the disjoint union of the disks `TopCat.disk (n i)` are the indices `i` with
-`n i = m`. -/
+/-- The {lean}`m`-cells of the disjoint union of the disks {name}`TopCat.disk` at $`n(i)` are the
+indices $`i` with $`n(i) = m`. -/
 def sigmaDiskRelCWComplexCellEquiv (m : ℕ) :
     cell (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))) m ≃ {i // n i = m} :=
   (RelCWComplex.sigmaCellEquiv _ _ m).trans
     ((Equiv.sigmaULiftPLiftEquivSubtype fun i ↦ m = n i).trans
       (Equiv.subtypeEquivRight fun _ ↦ eq_comm))
 
-/-- The cell of the disjoint union of disks given by the `i`-th disk, of dimension `n i`. -/
+/-- The cell of the disjoint union of disks given by the {lean}`i`-th disk, of dimension
+{lean}`n i`. -/
 def sigmaDiskRelCWComplexCell (i : ι) :
     cell (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))) (n i) :=
   (RelCWComplex.sigmaCellEquiv _ _ (n i)).symm ⟨i, diskRelCWComplexTopCell (n i)⟩
 
-/-- Under `TauCeti.sigmaDiskRelCWComplexCellEquiv`, the cell of the `i`-th disk is the index
-`i`. -/
+/-- Under {name}`TauCeti.sigmaDiskRelCWComplexCellEquiv`, the cell of the {lean}`i`-th disk is the
+index {lean}`i`. -/
 @[simp]
 theorem sigmaDiskRelCWComplexCellEquiv_cell (i : ι) :
     sigmaDiskRelCWComplexCellEquiv n (n i) (sigmaDiskRelCWComplexCell n i) = ⟨i, rfl⟩ := by
@@ -243,7 +256,7 @@ theorem sigmaDiskRelCWComplexCellEquiv_cell (i : ι) :
     Equiv.apply_symm_apply]
   rfl
 
-/-- The characteristic map of the cell of the `i`-th disk in the disjoint union is the
+/-- The characteristic map of the cell of the {lean}`i`-th disk in the disjoint union is the
 characteristic map of that disk followed by the summand inclusion. -/
 @[simp]
 theorem sigmaDiskRelCWComplex_map_apply (i : ι) (x : closedBall (0 : Fin (n i) → ℝ) 1) :
@@ -253,8 +266,8 @@ theorem sigmaDiskRelCWComplex_map_apply (i : ι) (x : closedBall (0 : Fin (n i) 
     diskRelCWComplex_map_apply]
 
 variable {n} in
-/-- On its boundary sphere, the characteristic map of an `m`-cell of the disjoint union of disks
-lands on the boundary sphere of a disk of dimension `m`. -/
+/-- On its boundary sphere, the characteristic map of an {lean}`m`-cell of the disjoint union of
+disks lands on the boundary sphere of a disk of dimension {lean}`m`. -/
 theorem exists_map_sigmaDiskRelCWComplex_eq {m : ℕ}
     (j : cell (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))) m)
     {x : Fin m → ℝ} (hx : x ∈ sphere 0 1) :
@@ -285,7 +298,8 @@ private theorem isEmbedding_sigmaDiskBoundaryInclusion :
       (TopCat.isClosedEmbedding_diskBoundaryInclusion (n i)).isEmbedding
 
 /-- The base of the disjoint union of disks, the disjoint union of their boundary spheres as a
-subset of `Σ i, TopCat.disk (n i)`, is homeomorphic to `Σ i, TopCat.diskBoundary (n i)`. -/
+subset of {lean}`Σ i, TopCat.disk (n i)`, is homeomorphic to {lean}`Σ i, TopCat.diskBoundary (n i)`.
+-/
 def sigmaDiskBoundaryHomeomorph :
     (univ.sigma fun i ↦ range (TopCat.diskBoundaryInclusion.{u} (n i))) ≃ₜ
       Σ i, TopCat.diskBoundary.{u} (n i) :=
@@ -293,8 +307,8 @@ def sigmaDiskBoundaryHomeomorph :
     (Homeomorph.setCongr
       (sigma_univ_range_eq (f := fun i ↦ ⇑(TopCat.diskBoundaryInclusion.{u} (n i)))).symm)).symm
 
-/-- The point of the base of the disjoint union of disks corresponding to a point `s` of the
-boundary of the `i`-th disk is the image of `s` in that disk. -/
+/-- The point of the base of the disjoint union of disks corresponding to a point {lean}`s` of the
+boundary of the $`i`-th disk is the image of {lean}`s` in that disk. -/
 @[simp]
 theorem coe_sigmaDiskBoundaryHomeomorph_symm_apply (s : Σ i, TopCat.diskBoundary.{u} (n i)) :
     ((sigmaDiskBoundaryHomeomorph n).symm s : Σ i, TopCat.disk.{u} (n i)) =
@@ -303,29 +317,31 @@ theorem coe_sigmaDiskBoundaryHomeomorph_symm_apply (s : Σ i, TopCat.diskBoundar
 
 variable {n} {Z : Type*} [TopologicalSpace Z]
 
-/-- A family of attaching maps `a i` out of the boundary spheres of the disks `TopCat.disk (n i)`,
-as a single map out of the base of `TauCeti.sigmaDiskRelCWComplex n`. Gluing the disjoint union
-of disks to `Z` along it attaches one `n i`-cell to `Z` along each `a i`. -/
+/-- A family of attaching maps $`a(i)` out of the boundary spheres of the disks
+{name}`TopCat.disk` at $`n(i)`, as a single map out of the base of
+{lean}`TauCeti.sigmaDiskRelCWComplex n`. Gluing the disjoint union of disks to {lean}`Z` along it
+attaches one $`n(i)`-cell to {lean}`Z` along each $`a(i)`. -/
 def sigmaDiskAttachingMap (a : ∀ i, C(TopCat.diskBoundary.{u} (n i), Z)) :
     C(univ.sigma fun i ↦ range (TopCat.diskBoundaryInclusion.{u} (n i)), Z) :=
   (ContinuousMap.sigma a).comp (sigmaDiskBoundaryHomeomorph n).toContinuousMap
 
-/-- The attaching map of the disjoint union of disks is `a i` on the boundary of the `i`-th
-disk. -/
+/-- The attaching map of the disjoint union of disks is {lean}`a i` on the boundary of the
+{lean}`i`-th disk. -/
 @[simp]
 theorem sigmaDiskAttachingMap_apply (a : ∀ i, C(TopCat.diskBoundary.{u} (n i), Z)) (i : ι)
     (s : TopCat.diskBoundary.{u} (n i)) :
     sigmaDiskAttachingMap a ((sigmaDiskBoundaryHomeomorph n).symm ⟨i, s⟩) = a i s := by
   simp [sigmaDiskAttachingMap]
 
-/-- Following the attaching maps `a i` by a map `f` follows their combined attaching map by `f`. -/
+/-- Following the attaching maps $`a(i)` by a map {lean}`f` follows their combined attaching map by
+{lean}`f`. -/
 theorem _root_.ContinuousMap.sigmaDiskAttachingMap_comp {Z' : Type*} [TopologicalSpace Z']
     (f : C(Z, Z')) (a : ∀ i, C(TopCat.diskBoundary.{u} (n i), Z)) :
     sigmaDiskAttachingMap (fun i ↦ f.comp (a i)) = f.comp (sigmaDiskAttachingMap a) :=
   (rfl)
 
-/-- Attaching maps `a i` and `a' i` that are homotopic for each `i` combine to homotopic attaching
-maps of the disjoint union of disks. -/
+/-- Attaching maps $`a(i)` and $`a'(i)` that are homotopic for each $`i` combine to homotopic
+attaching maps of the disjoint union of disks. -/
 theorem homotopic_sigmaDiskAttachingMap {a a' : ∀ i, C(TopCat.diskBoundary.{u} (n i), Z)}
     (h : ∀ i, (a i).Homotopic (a' i)) :
     (sigmaDiskAttachingMap a).Homotopic (sigmaDiskAttachingMap a') :=
@@ -333,10 +349,11 @@ theorem homotopic_sigmaDiskAttachingMap {a a' : ∀ i, C(TopCat.diskBoundary.{u}
 
 attribute [local instance] relativeCWPushout
 
-/-- **Attaching cells along a family of maps.** Gluing the disjoint union of the disks
-`TopCat.disk (n i)` to a space `Y` along `TauCeti.sigmaDiskAttachingMap b` gives a relative CW
-complex over `Y` (`TauCeti.relativeCWPushout`) whose `m`-cells are the indices `i` with
-`n i = m`: one `n i`-cell is attached along each `b i`. -/
+/-- *Attaching cells along a family of maps.* Gluing the disjoint union of the disks
+{name}`TopCat.disk` at $`n(i)` to a space {lean}`Y` along
+{lean}`TauCeti.sigmaDiskAttachingMap b` gives a relative CW complex over {lean}`Y`
+({name}`TauCeti.relativeCWPushout`) whose {lean}`m`-cells are the indices $`i` with $`n(i) = m`:
+one $`n(i)`-cell is attached along each $`b(i)`. -/
 def sigmaDiskAdjunctionSpaceCellEquiv {Y : Type u} [TopologicalSpace Y]
     (b : ∀ i, C(TopCat.diskBoundary.{u} (n i), Y)) (m : ℕ) :
     cell (univ : Set (relCWAdjunctionSpace
@@ -344,7 +361,8 @@ def sigmaDiskAdjunctionSpaceCellEquiv {Y : Type u} [TopologicalSpace Y]
         {i // n i = m} :=
   (relativeCWPushoutCellEquiv _ _ m).trans (sigmaDiskRelCWComplexCellEquiv n m)
 
-/-- The cell of `Y ∪_b ⨆ᵢ Dⁿⁱ` with index `i` is the cell of the `i`-th disk. -/
+/-- The cell of $`Y \cup_b \bigsqcup_i D^{n(i)}` with index {lean}`i` is the cell of the
+{lean}`i`-th disk. -/
 theorem sigmaDiskAdjunctionSpaceCellEquiv_symm_mk {Y : Type u} [TopologicalSpace Y]
     (b : ∀ i, C(TopCat.diskBoundary.{u} (n i), Y)) (i : ι) :
     (sigmaDiskAdjunctionSpaceCellEquiv b (n i)).symm ⟨i, rfl⟩ =

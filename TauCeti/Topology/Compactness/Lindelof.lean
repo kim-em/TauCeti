@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Lindelöf spaces with compact spaces
 
-The product `s ×ˢ t` of a Lindelöf set `s : Set X` and a compact set `t : Set Y` is Lindelöf
-(`IsLindelof.prod_isCompact`). Each vertical slice `{x} ×ˢ t` is compact, so it is covered by
-finitely many members of an open cover, and by the tube lemma (`generalized_tube_lemma_left`) so
-is a whole tube `u ×ˢ t` around it. Countably many of these tubes cover `s ×ˢ t`, since `s` is
-Lindelöf. Specializing to `univ` yields the whole-space instance
-`TauCeti.lindelofSpace_prod_of_compactSpace`.
+The product {forward_lean}`s ×ˢ t` of a Lindelöf set {forward_lean}`(s : Set X)` and a compact set
+{forward_lean}`(t : Set Y)` is Lindelöf ({forward}`IsLindelof.prod_isCompact`). Each vertical slice
+{forward_lean}`{x} ×ˢ t` is compact, so it is covered by finitely many members of an open cover, and
+by the tube lemma ({name}`generalized_tube_lemma_left`) so is a whole tube {forward_lean}`u ×ˢ t`
+around it. Countably many of these tubes cover {forward_lean}`s ×ˢ t`, since $`s` is Lindelöf.
+Specializing to {name}`Set.univ` yields the whole-space instance
+{forward}`TauCeti.lindelofSpace_prod_of_compactSpace`.
 
-Products of two Lindelöf spaces need not be Lindelöf (the Sorgenfrey plane), so some
-compactness assumption on one factor is needed. This is used for the levels `Xₙ × Δⁿ` of
-geometric realizations, where `Δⁿ` is a topological simplex.
+Products of two Lindelöf spaces need not be Lindelöf (the Sorgenfrey plane), so some compactness
+assumption on one factor is needed. This is used for the levels $`X_n \times \Delta^n` of geometric
+realizations, where $`\Delta^n` is a topological simplex.
 
-In a nonempty Lindelöf space, neighbourhoods `U x` of all points `x` are covered by the
-neighbourhoods of a sequence of points (`TauCeti.exists_seq_iUnion_eq_univ_of_mem_nhds`), the
-sequence form of `countable_cover_nhds` used to enumerate countable covers by local charts.
+In a nonempty Lindelöf space, neighbourhoods $`U(x)` of all points $`x` are covered by the
+neighbourhoods of a sequence of points ({forward}`TauCeti.exists_seq_iUnion_eq_univ_of_mem_nhds`),
+the sequence form of {name}`countable_cover_nhds` used to enumerate countable covers by local
+charts.
 
 ## References
 
-* R. Engelking, *General Topology*, Revised and completed edition, Heldermann Verlag, 1989,
+* R. Engelking, _General Topology_, Revised and completed edition, Heldermann Verlag, 1989,
   Theorem 3.8.10.
 -/
 
@@ -70,8 +75,8 @@ instance TauCeti.lindelofSpace_prod_of_compactSpace [LindelofSpace X] [CompactSp
     rw [← univ_prod_univ]
     exact isLindelof_univ.prod_isCompact isCompact_univ
 
-/-- A nonempty Lindelöf space in which each point `x` has a neighbourhood `U x` is covered by the
-neighbourhoods `U (s n)` of a sequence of points `s n`. -/
+/-- A nonempty Lindelöf space in which each point $`x` has a neighbourhood $`U(x)` is covered by the
+neighbourhoods $`U(s(n))` of a sequence of points $`s(n)`. -/
 theorem TauCeti.exists_seq_iUnion_eq_univ_of_mem_nhds [LindelofSpace X] [Nonempty X]
     {U : X → Set X} (hU : ∀ x, U x ∈ 𝓝 x) : ∃ s : ℕ → X, ⋃ n, U (s n) = univ := by
   obtain ⟨t, htc, ht⟩ := countable_cover_nhds hU

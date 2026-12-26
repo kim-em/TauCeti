@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.Connected.Basic
 public import TauCeti.Topology.CategoryTheory.Subgroupoid
 public import TauCeti.Topology.CategoryTheory.Groupoid.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The source-connected component of a topological groupoid
 
 The component of the unit in each source fibre determines a wide subgroupoid,
-`TauCeti.sourceConnectedComponent`. Right translation identifies the component of a unit with
-the component of the translating arrow. This proves closure under composition and inversion
+{forward}`TauCeti.sourceConnectedComponent`. Right translation identifies the component of a unit
+with the component of the translating arrow. This proves closure under composition and inversion
 without separation or local connectedness assumptions.
 
 The source slices of this subgroupoid are connected in the inherited topology. Moreover, it is
@@ -33,7 +36,7 @@ section Components
 
 variable (C : Type*) [Category C] [TopologicalSpace (Quiver.Total C)]
 
-/-- The connected component of the unit in the source fibre over `x`, viewed as a subset of
+/-- The connected component of the unit in the source fibre over {lean}`x`, viewed as a subset of
 the total arrow space. -/
 noncomputable def sourceComponent (x : C) : Set (Quiver.Total C) :=
   connectedComponentIn {a | a.left = x} ⟨x, x, 𝟙 x⟩
@@ -47,7 +50,7 @@ theorem mem_sourceComponent_iff (x : C) (a : {a : Quiver.Total C // a.left = x})
     (⟨x, x, 𝟙 x⟩ : Quiver.Total C) ∈ {a | a.left = x})]
   exact Subtype.val_injective.mem_set_image
 
-/-- Every arrow in the source component over `x` has source `x`. -/
+/-- Every arrow in the source component over {lean}`x` has source {lean}`x`. -/
 theorem sourceComponent_subset (x : C) : sourceComponent C x ⊆ {a | a.left = x} :=
   connectedComponentIn_subset _ _
 

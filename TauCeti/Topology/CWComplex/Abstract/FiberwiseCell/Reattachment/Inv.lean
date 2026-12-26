@@ -9,50 +9,56 @@ public import TauCeti.AlgebraicTopology.Disk.LinearIsometry
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 import TauCeti.Topology.MetricSpace.Isometry.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of a fiberwise reattachment map
 
-Let `E : (P × A) ∪_{α₁} ⨆ᵢ (P × D^{k i}) → (P × A) ∪_{α₀} ⨆ᵢ (P × D^{k i})` be the fiberwise
-reattachment map (`TauCeti.fiberwiseCellReattachment`) of self-maps `h i` of `P × D^{k i}` over `P`
-and of homotopies `K i : χ₁ i ≃ χ₀ i ∘ (p, h i)` keeping the boundary spheres in `A`.
-When each `h i (p, ·)` is a linear isometry `e i p` of the disc, as for the polar factors in
-Milnor's comparison of two charts, `E` is a homotopy equivalence over `P` relative to `P × A`. Its
-inverse (`TauCeti.fiberwiseCellReattachmentInv`) is the reattachment map of the inverse isometries
-`(e i p)⁻¹` and of the reversed homotopies `(t, (p, x)) ↦ K i (1 - t, (p, (e i p)⁻¹ x))`, and both
-composites are homotopic to the identity relative to `P × A` through maps over `P`, by the explicit
-homotopies `TauCeti.fiberwiseCellReattachmentCompInvHomotopy` (from `E⁻¹ ∘ E`) and
-`TauCeti.fiberwiseCellReattachmentInvCompHomotopy` (from `E ∘ E⁻¹`). On each cell the composite
-runs out along the track of the boundary sphere and back; the homotopy contracts this out-and-back
-track and then undoes a radial push of the disc.
+Let
+$`E : (P \times A) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i}) \to (P \times A) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i})`
+be the fiberwise reattachment map ({name}`TauCeti.fiberwiseCellReattachment`) of self-maps $`h i` of
+$`P \times D^{k i}` over $`P` and of homotopies $`K i : \chi_1 i \simeq \chi_0 i \circ (p, h i)`
+keeping the boundary spheres in $`A`. When each $`h i (p, \cdot)` is a linear isometry $`e i p` of
+the disc, as for the polar factors in Milnor's comparison of two charts, $`E` is a homotopy
+equivalence over $`P` relative to $`P \times A`. Its inverse
+({forward}`TauCeti.fiberwiseCellReattachmentInv`) is the reattachment map of the inverse isometries
+$`(e i p)^{-1}` and of the reversed homotopies
+$`(t, (p, x)) \mapsto K i (1 - t, (p, (e i p)^{-1} x))`, and both composites are homotopic to the
+identity relative to $`P \times A` through maps over $`P`, by the explicit homotopies
+{forward}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy` (from $`E^{-1} \circ E`) and
+{forward}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy` (from $`E \circ E^{-1}`). On each cell
+the composite runs out along the track of the boundary sphere and back; the homotopy contracts this
+out-and-back track and then undoes a radial push of the disc.
 
 The inverse is natural in the parameter space
-(`TauCeti.fiberwiseCellReattachmentInv_comp_fiberwiseCellAttachmentMap`), and, like `E`, it is
-compatible with the comparison maps up to a homotopy over `P` relative to `P × A`
-(`TauCeti.fiberwiseCellReattachmentInvHomotopy`, from `Φ₁ ∘ E⁻¹` to `Φ₀`). The two homotopies to
-the identity are natural in the parameter space as well
-(`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap`,
-`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentMap`): for data restricted
-along a map `g : P' → P`, such as the inclusion of a subcomplex, the homotopies over `P` restrict to
-the homotopies over `P'` of the restricted data. Together with the naturality of `E` and of the
-homotopy `Φ₀ ∘ E ≃ Φ₁`, this makes the whole homotopy equivalence over `P` compatible with
-restriction of the parameter space.
+({forward}`TauCeti.fiberwiseCellReattachmentInv_comp_fiberwiseCellAttachmentMap`), and, like $`E`,
+it is compatible with the comparison maps up to a homotopy over $`P` relative to $`P \times A`
+({forward}`TauCeti.fiberwiseCellReattachmentInvHomotopy`, from $`\Phi_1 \circ E^{-1}` to $`\Phi_0`).
+The two homotopies to the identity are natural in the parameter space as well
+({forward}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap`,
+{forward}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentMap`): for data
+restricted along a map $`g : P' \to P`, such as the inclusion of a subcomplex, the homotopies over
+$`P` restrict to the homotopies over $`P'` of the restricted data. Together with the naturality of
+$`E` and of the homotopy $`\Phi_0 \circ E \simeq \Phi_1`, this makes the whole homotopy equivalence
+over $`P` compatible with restriction of the parameter space.
 
-So `E` is a fibre homotopy equivalence over `P`
-(`TauCeti.fiberwiseCellReattachmentFiberHomotopyEquiv`). In particular, two families of cell
-attachments whose characteristic families are homotopic as maps of pairs up to a family of linear
-isometries of the discs, continuous in the operator norm, are fibre homotopy equivalent relative to
-`P × A`, compatibly with their comparison maps
-(`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_of_homotopy`).
+So $`E` is a fibre homotopy equivalence over $`P`
+({forward}`TauCeti.fiberwiseCellReattachmentFiberHomotopyEquiv`). In particular, two families of
+cell attachments whose characteristic families are homotopic as maps of pairs up to a family of
+linear isometries of the discs, continuous in the operator norm, are fibre homotopy equivalent
+relative to $`P \times A`, compatibly with their comparison maps
+({forward}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_of_homotopy`).
 
-Through `E` and `E⁻¹`, homotopy inverses of the comparison maps transfer from one attachment to
-the other, since `Φ₀ ∘ E ≃ Φ₁` and `Φ₁ ∘ E⁻¹ ≃ Φ₀`
-(`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`,
-`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`).
+Through $`E` and $`E^{-1}`, homotopy inverses of the comparison maps transfer from one attachment to
+the other, since $`\Phi_0 \circ E \simeq \Phi_1` and $`\Phi_1 \circ E^{-1} \simeq \Phi_0`
+({name}`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`,
+{name}`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -69,8 +75,8 @@ namespace TauCeti
 variable {P Y : Type u} [TopologicalSpace P] [TopologicalSpace Y] {A : Set Y} {ι : Type u}
   {k : ι → ℕ}
 
-/-- The time `(1 - u) · min (3s) ((3 - 3s) / 2)`: for fixed `u` a tent in `s`, vanishing at both
-ends, peaking at `s = 1/3`, and vanishing identically at `u = 1`. -/
+/-- The time $`(1 - u) \cdot \min (3s) ((3 - 3s) / 2)`: for fixed {lean}`u` a tent in {lean}`s`,
+vanishing at both ends, peaking at $`s = 1/3`, and vanishing identically at $`u = 1`. -/
 private def reattachmentLoopTime (u s : I) : I :=
   projIcc 0 1 zero_le_one ((1 - (u : ℝ)) * min (3 * (s : ℝ)) ((3 - 3 * (s : ℝ)) / 2))
 
@@ -107,8 +113,9 @@ private theorem reattachmentLoopTime_one_right (u : I) : reattachmentLoopTime u 
 private theorem reattachmentLoopTime_one_left (s : I) : reattachmentLoopTime 1 s = 0 :=
   Subtype.ext (by rw [coe_reattachmentLoopTime]; norm_num)
 
-/-- At `u = 0` and a point `w` of the annulus `1/4 ≤ ‖w‖`, the time is the tent `4‖w‖ - 1` on
-`‖w‖ ≤ 1/2` and `2 - 2‖w‖` on `1/2 ≤ ‖w‖`, that is, `min (4‖w‖ - 1) (2 - 2‖w‖)`. -/
+/-- At $`u = 0` and a point {lean}`w` of the annulus $`1/4 \le \|w\|`, the time is the tent
+$`4\|w\| - 1` on $`\|w\| \le 1/2` and $`2 - 2\|w\|` on $`1/2 \le \|w\|`, that is,
+$`\min (4\|w\| - 1) (2 - 2\|w\|)`. -/
 private theorem coe_reattachmentLoopTime_zero_annulusParam {n : ℕ} {w : TopCat.disk.{u} n}
     (hw : 1 / 4 ≤ ‖w.down.val‖) :
     (reattachmentLoopTime 0 (TopCat.annulusParam (1 / 4) w) : ℝ) =
@@ -119,7 +126,7 @@ private theorem coe_reattachmentLoopTime_zero_annulusParam {n : ℕ} {w : TopCat
 
 variable (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
 
-/-- The inclusion of the ball of radius `1/4` into the disk. -/
+/-- The inclusion of the ball of radius $`1/4` into the disk. -/
 private def quarterBallInclusion (n : ℕ) :
     C(closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 / 4), TopCat.disk.{u} n) :=
   ⟨fun v ↦ (ULift.up ⟨v.val, closedBall_subset_closedBall
@@ -132,7 +139,8 @@ private theorem coe_quarterBallInclusion_apply_down {n : ℕ}
     ((quarterBallInclusion.{u} n v).down : EuclideanSpace ℝ (Fin n)) = v :=
   rfl
 
-/-- The radial push of radius `1/4` at time `1` of the point `(1/4) θ` of the disk is `θ`. -/
+/-- The radial push of radius $`1/4` at time $`1` of the point $`(1/4) \theta` of the disk is
+{lean}`θ`. -/
 private theorem diskRadialPush_one_quarterBallInclusion {n : ℕ} (θ : TopCat.diskBoundary.{u} n) :
     TopCat.diskRadialPush.{u} n (by norm_num : (0 : ℝ) ≤ 1 / 4) (1, quarterBallInclusion n
       ⟨(1 / 4 : ℝ) • θ.down.val, TopCat.smul_diskBoundary_mem_closedBall (by norm_num) θ⟩) =
@@ -147,8 +155,8 @@ private theorem diskRadialPush_one_quarterBallInclusion {n : ℕ} (θ : TopCat.d
     coe_quarterBallInclusion_apply_down, smul_smul]
   norm_num
 
-/-- The inner piece of `TauCeti.reattachmentLoop`: `(p, v) ↦ (p, 4v)` in the `i`-th cell, written
-with the radial push of radius `1/4`. -/
+/-- The inner piece of {forward}`TauCeti.reattachmentLoop`: $`(p, v) \mapsto (p, 4v)` in the
+{lean}`i`-th cell, written with the radial push of radius $`1/4`. -/
 private def reattachmentLoopInner (i : ι) :
     C((I × P) × closedBall (0 : EuclideanSpace ℝ (Fin (k i))) (1 / 4), fiberwiseCellAttachment α) :=
   ⟨fun q ↦ fiberwiseCellAttachmentCell α i (q.1.2, TopCat.diskRadialPush (k i)
@@ -159,8 +167,9 @@ private def reattachmentLoopInner (i : ι) :
         (continuous_const.prodMk ((quarterBallInclusion (k i)).continuous.comp continuous_snd))))⟩
 
 variable {α} in
-/-- The outer piece of `TauCeti.reattachmentLoop`: `(s, θ)` goes along the track `H` of `θ` for the
-time `reattachmentLoopTime u s`, read in `P × A`. -/
+/-- The outer piece of {forward}`TauCeti.reattachmentLoop`: $`(s, \theta)` goes along the track
+{lean}`H` of $`\theta` for the time {name}`TauCeti.reattachmentLoopTime` of $`u` and $`s`, read in
+$`P \times A`. -/
 private def reattachmentLoopOuter (i : ι) (H : C(I × (P × TopCat.diskBoundary.{u} (k i)), A)) :
     C((I × P) × (I × TopCat.diskBoundary.{u} (k i)), fiberwiseCellAttachment α) :=
   ⟨fun q ↦ fiberwiseCellAttachmentIncl α
@@ -170,12 +179,13 @@ private def reattachmentLoopOuter (i : ι) (H : C(I × (P × TopCat.diskBoundary
         ((continuous_fst.comp continuous_fst).prodMk (continuous_fst.comp continuous_snd))).prodMk
         ((continuous_snd.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd)))))⟩
 
-/-- **The loop homotopy on a cell.** For a track `H : I × (P × ∂D^{k i}) → A` starting at the
-attaching map `α i`, this is the map `I × (P × D^{k i}) → (P × A) ∪_α ⨆ᵢ (P × D^{k i})` sending
-`(u, (p, w))` to the point `(p, 4w)` of the `i`-th cell when `‖w‖ ≤ 1/4`, and, when
-`‖w‖ = 1/4 + 3s/4` with `s ∈ [0, 1]`, to the point `(p, H((1 - u) τ(s), (p, w/‖w‖)))` of `P × A`,
-where `τ(s) = min (3s) ((3 - 3s)/2)`. At `u = 1` it is the `i`-th cell composed with the radial
-push of radius `1/4`. -/
+/-- *The loop homotopy on a cell.* For a track $`H : I \times (P \times \partial D^{k i}) \to A`
+starting at the attaching map {lean}`α i`, this is the map
+$`I \times (P \times D^{k i}) \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` sending
+$`(u, (p, w))` to the point $`(p, 4w)` of the {lean}`i`-th cell when $`\|w\| \le 1/4`, and, when
+$`\|w\| = 1/4 + 3s/4` with $`s \in [0, 1]`, to the point $`(p, H((1 - u) \tau(s), (p, w/\|w\|)))` of
+$`P \times A`, where $`\tau(s) = \min (3s) ((3 - 3s)/2)`. At $`u = 1` it is the {lean}`i`-th cell
+composed with the radial push of radius $`1/4`. -/
 private def reattachmentLoop (i : ι) (H : C(I × (P × TopCat.diskBoundary.{u} (k i)), A))
     (hH : ∀ p s, H (0, (p, s)) = α i (p, s)) :
     C(I × (P × TopCat.disk.{u} (k i)), fiberwiseCellAttachment α) :=
@@ -222,8 +232,8 @@ private theorem reattachmentLoop_diskBoundaryInclusion (t : I) (p : P)
     TopCat.annulusParam_of_norm_eq_one (by norm_num) (TopCat.norm_diskBoundaryInclusion s),
     reattachmentLoopTime_one_right, hH]
 
-/-- At time `1` the loop homotopy is the `i`-th cell composed with the radial push of radius
-`1/4`. -/
+/-- At time $`1` the loop homotopy is the {lean}`i`-th cell composed with the radial push of radius
+$`1/4`. -/
 private theorem reattachmentLoop_one (p : P) (w : TopCat.disk.{u} (k i)) :
     reattachmentLoop α i H hH (1, (p, w)) = fiberwiseCellAttachmentCell α i
       (p, TopCat.diskRadialPush (k i) (by norm_num : (0 : ℝ) ≤ 1 / 4) (1, w)) := by
@@ -232,7 +242,7 @@ private theorem reattachmentLoop_one (p : P) (w : TopCat.disk.{u} (k i)) :
   · rw [reattachmentLoop_of_le_norm 1 p hw, reattachmentLoopTime_one_left, hH,
       ← fiberwiseCellAttachmentCell_diskBoundaryInclusion, TopCat.diskBoundaryInclusion_annulusDir]
 
-/-- The loop homotopy lies over `P`. -/
+/-- The loop homotopy lies over {lean}`P`. -/
 private theorem fiberwiseCellAttachmentProj_reattachmentLoop (t : I) (p : P)
     (w : TopCat.disk.{u} (k i)) :
     fiberwiseCellAttachmentProj α (reattachmentLoop α i H hH (t, (p, w))) = p := by
@@ -243,11 +253,11 @@ private theorem fiberwiseCellAttachmentProj_reattachmentLoop (t : I) (p : P)
 end Loop
 
 variable (α) in
-/-- **The loop homotopy followed by the radial unpush.** For a track `H` of the attaching map
-`α i`, the loop homotopy `TauCeti.reattachmentLoop`, followed by the homotopy
-`(t, (p, w)) ↦ (p, ρ (1 - t) w)` in the `i`-th cell, where `ρ` is the radial push of radius `1/4`.
-It runs over `P` from the loop homotopy at time `0` to the `i`-th cell and is constant on the
-boundary spheres. -/
+/-- *The loop homotopy followed by the radial unpush.* For a track {lean}`H` of the attaching map
+{lean}`α i`, the loop homotopy {name}`TauCeti.reattachmentLoop`, followed by the homotopy
+$`(t, (p, w)) \mapsto (p, \rho (1 - t) w)` in the {lean}`i`-th cell, where $`\rho` is the radial
+push of radius $`1/4`. It runs over {lean}`P` from the loop homotopy at time $`0` to the
+{lean}`i`-th cell and is constant on the boundary spheres. -/
 private def reattachmentLoopCylinder (i : ι)
     (H : C(I × (P × TopCat.diskBoundary.{u} (k i)), A)) (hH : ∀ p s, H (0, (p, s)) = α i (p, s)) :
     C(I × (P × TopCat.disk.{u} (k i)), fiberwiseCellAttachment α) :=
@@ -281,8 +291,8 @@ section Cylinder
 variable {i : ι} {H : C(I × (P × TopCat.diskBoundary.{u} (k i)), A)}
   {hH : ∀ p s, H (0, (p, s)) = α i (p, s)}
 
-/-- The loop cylinder runs along the loop homotopy for `t ≤ 1/2`, then undoes the radial push of
-radius `1/4` in the `i`-th cell. -/
+/-- The loop cylinder runs along the loop homotopy for $`t \le 1/2`, then undoes the radial push of
+radius $`1/4` in the {lean}`i`-th cell. -/
 private theorem reattachmentLoopCylinder_apply (t : I) (x : P × TopCat.disk.{u} (k i)) :
     reattachmentLoopCylinder α i H hH (t, x) =
       if ht : (t : ℝ) ≤ 1 / 2 then
@@ -314,7 +324,7 @@ private theorem reattachmentLoopCylinder_diskBoundaryInclusion (t : I) (p : P)
   · rw [TopCat.diskRadialPush_diskBoundaryInclusion (by norm_num) (by norm_num),
       fiberwiseCellAttachmentCell_diskBoundaryInclusion]
 
-/-- The loop cylinder lies over `P`. -/
+/-- The loop cylinder lies over {lean}`P`. -/
 private theorem fiberwiseCellAttachmentProj_reattachmentLoopCylinder (t : I)
     (x : P × TopCat.disk.{u} (k i)) :
     fiberwiseCellAttachmentProj α (reattachmentLoopCylinder α i H hH (t, x)) = x.1 := by
@@ -327,7 +337,7 @@ variable {P' : Type u} [TopologicalSpace P'] (g : C(P', P))
   {α' : ∀ i, C(P' × TopCat.diskBoundary.{u} (k i), A)} (hα : ∀ i p s, α' i (p, s) = α i (g p, s))
   {H' : C(I × (P' × TopCat.diskBoundary.{u} (k i)), A)} {hH' : ∀ p s, H' (0, (p, s)) = α' i (p, s)}
 
-/-- The loop homotopy is natural in the parameter space, for a track restricted along `g`. -/
+/-- The loop homotopy is natural in the parameter space, for a track restricted along {lean}`g`. -/
 private theorem fiberwiseCellAttachmentMap_reattachmentLoop
     (hH'H : ∀ t p s, H' (t, (p, s)) = H (t, (g p, s))) (t : I) (p : P')
     (w : TopCat.disk.{u} (k i)) :
@@ -339,7 +349,7 @@ private theorem fiberwiseCellAttachmentMap_reattachmentLoop
   · rw [reattachmentLoop_of_le_norm t p hw, reattachmentLoop_of_le_norm t (g p) hw,
       fiberwiseCellAttachmentMap_fiberwiseCellAttachmentIncl, hH'H]
 
-/-- The loop cylinder is natural in the parameter space, for a track restricted along `g`. -/
+/-- The loop cylinder is natural in the parameter space, for a track restricted along {lean}`g`. -/
 private theorem fiberwiseCellAttachmentMap_reattachmentLoopCylinder
     (hH'H : ∀ t p s, H' (t, (p, s)) = H (t, (g p, s))) (t : I) (p : P')
     (w : TopCat.disk.{u} (k i)) :
@@ -357,9 +367,10 @@ section Desc
 variable (α) (H : ∀ i, C(I × (P × TopCat.diskBoundary.{u} (k i)), A))
   (hH : ∀ i p s, H i (0, (p, s)) = α i (p, s))
 
-/-- The homotopy of the fiberwise adjunction space `(P × A) ∪_α ⨆ᵢ (P × D^{k i})` which is constant
-on `P × A` and is the loop cylinder `TauCeti.reattachmentLoopCylinder` of the track `H i` on the
-`i`-th family of discs. At time `1` it is the identity. -/
+/-- The homotopy of the fiberwise adjunction space
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` which is constant on $`P \times A` and is
+the loop cylinder {name}`TauCeti.reattachmentLoopCylinder` of the track $`H i` on the $`i`-th family
+of discs. At time $`1` it is the identity. -/
 private def reattachmentLoopDesc : C(I × fiberwiseCellAttachment α, fiberwiseCellAttachment α) :=
   fiberwiseCellAttachmentCylinderDesc α ((fiberwiseCellAttachmentIncl α).hom.comp ContinuousMap.snd)
     (fun i ↦ reattachmentLoopCylinder α i (H i) (hH i))
@@ -397,8 +408,8 @@ variable {P' : Type u} [TopologicalSpace P'] (g : C(P', P))
   (H' : ∀ i, C(I × (P' × TopCat.diskBoundary.{u} (k i)), A))
   (hH' : ∀ i p s, H' i (0, (p, s)) = α' i (p, s))
 
-/-- The homotopy `TauCeti.reattachmentLoopDesc` is natural in the parameter space, for tracks
-restricted along `g`. -/
+/-- The homotopy {name}`TauCeti.reattachmentLoopDesc` is natural in the parameter space, for tracks
+restricted along {lean}`g`. -/
 private theorem reattachmentLoopDesc_fiberwiseCellAttachmentMap
     (hH'H : ∀ i t p s, H' i (t, (p, s)) = H i (t, (g p, s))) (t : I)
     (y : fiberwiseCellAttachment α') :
@@ -436,7 +447,7 @@ variable (α₀ α₁ : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (he' : ∀ i p w, ((h' i (p, w)).down : EuclideanSpace ℝ (Fin (k i))) = (e i p).symm w.down)
   (hKK' : ∀ i t x, K' i (t, x) = K i (σ t, (x.1, h' i x)))
 
-/-- The track `(t, (p, s)) ↦ K i (t, (p, s))` of the boundary spheres in `A`. -/
+/-- The track $`(t, (p, s)) \mapsto K i (t, (p, s))` of the boundary spheres in {lean}`A`. -/
 private def reattachmentTrack (i : ι) : C(I × (P × TopCat.diskBoundary.{u} (k i)), A) :=
   ⟨fun q ↦ ⟨K i (q.1, (q.2.1, TopCat.diskBoundaryInclusion (k i) q.2.2)), hK i _ _ _⟩,
     ((K i).continuous.comp (continuous_fst.prodMk ((continuous_fst.comp continuous_snd).prodMk
@@ -454,8 +465,8 @@ private theorem reattachmentTrack_zero (i : ι) (p : P) (s : TopCat.diskBoundary
   Subtype.ext ((K i).apply_zero _ |>.trans (hχ₁ i p s))
 
 include he he' hKK' in
-/-- On the `i`-th cell, the composite of the two reattachment maps is the loop homotopy at time
-`0`, built on the track of the boundary spheres along `K i`. -/
+/-- On the {lean}`i`-th cell, the composite of the two reattachment maps is the loop homotopy at
+time $`0`, built on the track of the boundary spheres along {lean}`K i`. -/
 private theorem fiberwiseCellReattachment_fiberwiseCellReattachment_fiberwiseCellAttachmentCell
     (i : ι) (p : P) (w : TopCat.disk.{u} (k i)) :
     fiberwiseCellReattachment α₁ α₀ χ₁ χ₀ hχ₁ hχ₀ h' hh' K' hK'
@@ -520,12 +531,13 @@ private theorem fiberwiseCellReattachment_fiberwiseCellReattachment_fiberwiseCel
 -- (`reattachmentLoop`) and then undoing the radial push of radius `1/4`
 -- (`reattachmentLoopCylinder`) gives the homotopy, with no left inverse of `Φ₀`.
 include he he' hKK' in
-/-- **Reattaching back along the reversed homotopy undoes a reattachment, over `P` and relative to
-`P × A`.** Let `h i (p, ·)` act on the disc by linear isometries `e i p`, let `h' i (p, ·)` act by
-their inverses, and let `K' i (t, (p, x)) = K i (1 - t, (p, h' i (p, x)))`. Then the fiberwise
-reattachment map of `(h, K)` followed by that of `(h', K')` is homotopic to the identity relative to
-`P × A`, by the homotopy `TauCeti.reattachmentLoopDesc` of the tracks of the boundary spheres
-along `K i`. -/
+/-- *Reattaching back along the reversed homotopy undoes a reattachment, over {lean}`P` and relative
+to $`P \times A`.* Let $`h i (p, \cdot)` act on the disc by linear isometries $`e i p`, let
+$`h' i (p, \cdot)` act by their inverses, and let
+$`K' i (t, (p, x)) = K i (1 - t, (p, h' i (p, x)))`. Then the fiberwise reattachment map of
+$`(h, K)` followed by that of $`(h', K')` is homotopic to the identity relative to $`P \times A`, by
+the homotopy {name}`TauCeti.reattachmentLoopDesc` of the tracks of the boundary spheres along
+$`K i`. -/
 private def reattachmentCompHomotopy :
     (fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK ≫
         fiberwiseCellReattachment α₁ α₀ χ₁ χ₀ hχ₁ hχ₀ h' hh' K' hK').hom.HomotopyRel
@@ -567,9 +579,10 @@ variable (α₀ α₁ : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (he : ∀ i p w, ((h i (p, w)).down : EuclideanSpace ℝ (Fin (k i))) = e i p w.down)
 
 include h he in
-/-- The family `(p, w) ↦ (e i p)⁻¹ w` of inverse isometries of the disc. It is continuous because
-`p ↦ e i p v` is, being `p ↦ c • h i (p, c⁻¹ v)` for `c = ‖v‖ + 1`, and inversion of isometric
-equivalences is continuous for pointwise convergence (`IsometryEquiv.continuous_symm`). -/
+/-- The family $`(p, w) \mapsto (e i p)^{-1} w` of inverse isometries of the disc. It is continuous
+because $`p \mapsto e i p v` is, being $`p \mapsto c \cdot h i (p, c^{-1} v)` for $`c = \|v\| + 1`,
+and inversion of isometric equivalences is continuous for pointwise convergence
+({name}`IsometryEquiv.continuous_symm`). -/
 private def fiberwiseDiskInv (i : ι) : C(P × TopCat.disk.{u} (k i), TopCat.disk.{u} (k i)) where
   toFun x := (ULift.up ⟨(e i x.1).symm x.2.down.val, by
     rw [mem_closedBall_zero_iff, LinearIsometryEquiv.norm_map]
@@ -614,8 +627,8 @@ private theorem mapsTo_fiberwiseDiskInv (i : ι) (p : P) :
     LinearIsometryEquiv.norm_map]
   exact TopCat.norm_diskBoundaryInclusion s
 
-/-- The reversed homotopy `(t, (p, x)) ↦ K i (1 - t, (p, (e i p)⁻¹ x))` from `χ₀ i` to
-`χ₁ i ∘ (p, (e i p)⁻¹)`. -/
+/-- The reversed homotopy $`(t, (p, x)) \mapsto K i (1 - t, (p, (e i p)^{-1} x))` from {lean}`χ₀ i`
+to $`\chi_1 i \circ (p, (e i p)^{-1})`. -/
 private def fiberwiseReversedHomotopy (i : ι) :
     (χ₀ i).Homotopy ((χ₁ i).comp (ContinuousMap.fst.prodMk (fiberwiseDiskInv h e he i))) where
   toFun q := K i (σ q.1, (q.2.1, fiberwiseDiskInv h e he i q.2))
@@ -646,26 +659,29 @@ private theorem fiberwiseReversedHomotopy_mem (i : ι) (t : I) (p : P)
   rw [← hs']
   exact hK i _ p s'
 
-/-- **The inverse of a fiberwise reattachment map** along isometries of the discs. When `h i (p, ·)`
-is a linear isometry `e i p` of the disc for every `p`, this is the fiberwise reattachment map
-`(P × A) ∪_{α₀} ⨆ᵢ (P × D^{k i}) → (P × A) ∪_{α₁} ⨆ᵢ (P × D^{k i})` of the inverse isometries
-`(e i p)⁻¹` and the reversed homotopies `(t, (p, x)) ↦ K i (1 - t, (p, (e i p)⁻¹ x))` from `χ₀ i`
-to `χ₁ i ∘ (p, (e i p)⁻¹)`. It is a homotopy inverse of `TauCeti.fiberwiseCellReattachment` over
-`P`, relative to `P × A` (`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`,
-`TauCeti.fiberwiseCellReattachmentInvCompHomotopy`). -/
+/-- *The inverse of a fiberwise reattachment map* along isometries of the discs. When
+$`h i (p, \cdot)` is a linear isometry $`e i p` of the disc for every $`p`, this is the fiberwise
+reattachment map
+$`(P \times A) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i}) \to (P \times A) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i})`
+of the inverse isometries $`(e i p)^{-1}` and the reversed homotopies
+$`(t, (p, x)) \mapsto K i (1 - t, (p, (e i p)^{-1} x))` from $`\chi_0 i` to
+$`\chi_1 i \circ (p, (e i p)^{-1})`. It is a homotopy inverse of
+{name}`TauCeti.fiberwiseCellReattachment` over {lean}`P`, relative to $`P \times A`
+({forward}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`,
+{forward}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy`). -/
 def fiberwiseCellReattachmentInv : fiberwiseCellAttachment α₀ ⟶ fiberwiseCellAttachment α₁ :=
   fiberwiseCellReattachment α₁ α₀ χ₁ χ₀ hχ₁ hχ₀ (fiberwiseDiskInv h e he)
     (mapsTo_fiberwiseDiskInv h e he) (fiberwiseReversedHomotopy χ₀ χ₁ h K e he)
     (fiberwiseReversedHomotopy_mem χ₀ χ₁ h K hK e he)
 
-/-- The inverse of a fiberwise reattachment map is the identity on `P × A`. -/
+/-- The inverse of a fiberwise reattachment map is the identity on $`P \times A`. -/
 @[simp]
 theorem fiberwiseCellReattachmentInv_fiberwiseCellAttachmentIncl (x : P × A) :
     fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he
         (fiberwiseCellAttachmentIncl α₀ x) = fiberwiseCellAttachmentIncl α₁ x :=
   fiberwiseCellReattachment_fiberwiseCellAttachmentIncl _ _ _ _ _ _ _ _ _ _ x
 
-/-- The inverse of a fiberwise reattachment map lies over `P`. -/
+/-- The inverse of a fiberwise reattachment map lies over {lean}`P`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInv
     (y : fiberwiseCellAttachment α₀) :
@@ -674,8 +690,8 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInv
       fiberwiseCellAttachmentProj α₀ y :=
   fiberwiseCellAttachmentProj_fiberwiseCellReattachment _ _ _ _ _ _ _ _ _ _ y
 
-/-- On the disc of radius `1/2` of the `i`-th cell over `p`, the inverse of a fiberwise
-reattachment map is `x ↦ (e i p)⁻¹ (2x)`, read in the `i`-th cell over `p`. -/
+/-- On the disc of radius $`1/2` of the {lean}`i`-th cell over {lean}`p`, the inverse of a fiberwise
+reattachment map is $`x \mapsto (e i p)^{-1} (2x)`, read in the {lean}`i`-th cell over {lean}`p`. -/
 theorem fiberwiseCellReattachmentInv_fiberwiseCellAttachmentCell_of_norm_le (i : ι) (p : P)
     {w v : TopCat.disk.{u} (k i)} (hw : ‖w.down.val‖ ≤ 1 / 2)
     (hv : v.down.val = (e i p).symm ((2 : ℝ) • w.down.val)) :
@@ -687,8 +703,9 @@ theorem fiberwiseCellReattachmentInv_fiberwiseCellAttachmentCell_of_norm_le (i :
   refine congrArg (fun v ↦ fiberwiseCellAttachmentCell α₁ i (p, v)) (ULift.ext (Subtype.ext ?_))
   rw [coe_fiberwiseDiskInv_apply_down, TopCat.coe_reattachmentRadial_of_norm_le hw, hv]
 
-/-- Outside the disc of radius `1/2` of the `i`-th cell over `p`, the inverse of a fiberwise
-reattachment map is `x ↦ K i (2‖x‖ - 1, (p, (e i p)⁻¹ (x/‖x‖)))`, read in `P × A`. -/
+/-- Outside the disc of radius $`1/2` of the {lean}`i`-th cell over {lean}`p`, the inverse of a
+fiberwise reattachment map is $`x \mapsto K i (2\|x\| - 1, (p, (e i p)^{-1} (x/\|x\|)))`, read in
+$`P \times A`. -/
 theorem fiberwiseCellReattachmentInv_fiberwiseCellAttachmentCell_of_le_norm (i : ι) (p : P)
     {w : TopCat.disk.{u} (k i)} (hw : 1 / 2 ≤ ‖w.down.val‖) {t : I}
     (ht : (t : ℝ) = 2 * ‖w.down.val‖ - 1) {s : TopCat.diskBoundary.{u} (k i)}
@@ -706,14 +723,15 @@ theorem fiberwiseCellReattachmentInv_fiberwiseCellAttachmentCell_of_le_norm (i :
   rw [coe_fiberwiseDiskInv_apply_down, TopCat.coe_diskBoundaryInclusion_apply_down,
     TopCat.coe_annulusDir, TopCat.coe_diskBoundaryInclusion_apply_down, hs]
 
-/-- **`E` followed by its inverse is homotopic to the identity over `P`, relative to `P × A`.** The
-homotopy contracts, on each cell, the track of the boundary sphere along `K i` that the composite
-runs out and back along, and then undoes a radial push of the disc. It fixes the points of
-`P × A` (`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentIncl`), lies
-over `P` at all times
-(`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellReattachmentCompInvHomotopy`) and is natural in
-the parameter space
-(`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap`). -/
+/-- *$`E` followed by its inverse is homotopic to the identity over {lean}`P`, relative to
+$`P \times A`.* The homotopy contracts, on each cell, the track of the boundary sphere along $`K i`
+that the composite runs out and back along, and then undoes a radial push of the disc. It fixes the
+points of $`P \times A`
+({forward}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentIncl`), lies over
+{lean}`P` at all times
+({forward}`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellReattachmentCompInvHomotopy`) and is
+natural in the parameter space
+({forward}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap`). -/
 def fiberwiseCellReattachmentCompInvHomotopy :
     (fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK ≫
         fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he).hom.HomotopyRel
@@ -724,13 +742,15 @@ def fiberwiseCellReattachmentCompInvHomotopy :
     (fun i p w ↦ coe_fiberwiseDiskInv_apply_down h e he i (p, w))
     (fiberwiseReversedHomotopy_apply χ₀ χ₁ h K e he)
 
-/-- **The inverse followed by `E` is homotopic to the identity over `P`, relative to `P × A`.** It
-is the homotopy `TauCeti.fiberwiseCellReattachmentCompInvHomotopy` for the reattachment data of the
-inverse, whose own inverse data are the original ones. It fixes the points of `P × A`
-(`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentIncl`), lies over `P`
-at all times (`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInvCompHomotopy`) and
-is natural in the parameter space
-(`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentMap`). -/
+/-- *The inverse followed by $`E` is homotopic to the identity over {lean}`P`, relative to
+$`P \times A`.* It is the homotopy {name}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy` for the
+reattachment data of the inverse, whose own inverse data are the original ones. It fixes the points
+of $`P \times A`
+({forward}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentIncl`), lies over
+{lean}`P` at all times
+({forward}`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInvCompHomotopy`) and is
+natural in the parameter space
+({forward}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentMap`). -/
 def fiberwiseCellReattachmentInvCompHomotopy :
     (fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he ≫
         fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK).hom.HomotopyRel
@@ -742,8 +762,8 @@ def fiberwiseCellReattachmentInvCompHomotopy :
     (fun i p w ↦ by rw [LinearIsometryEquiv.symm_symm]; exact he i p w)
     fun i t x ↦ by rw [fiberwiseReversedHomotopy_apply, symm_symm, fiberwiseDiskInv_apply]
 
-/-- The homotopy from `E⁻¹ ∘ E` to the identity is `TauCeti.reattachmentLoopDesc` of the tracks of
-the boundary spheres along `K i`. -/
+/-- The homotopy from $`E^{-1} \circ E` to the identity is {name}`TauCeti.reattachmentLoopDesc` of
+the tracks of the boundary spheres along $`K i`. -/
 private theorem fiberwiseCellReattachmentCompInvHomotopy_apply
     (q : I × fiberwiseCellAttachment α₁) :
     fiberwiseCellReattachmentCompInvHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK e he q =
@@ -751,8 +771,8 @@ private theorem fiberwiseCellReattachmentCompInvHomotopy_apply
         (reattachmentTrack_zero α₁ χ₀ χ₁ hχ₁ h K hK) q :=
   rfl
 
-/-- The homotopy from `E ∘ E⁻¹` to the identity is `TauCeti.reattachmentLoopDesc` of the tracks of
-the boundary spheres along the reversed homotopies. -/
+/-- The homotopy from $`E \circ E^{-1}` to the identity is {name}`TauCeti.reattachmentLoopDesc` of
+the tracks of the boundary spheres along the reversed homotopies. -/
 private theorem fiberwiseCellReattachmentInvCompHomotopy_apply
     (q : I × fiberwiseCellAttachment α₀) :
     fiberwiseCellReattachmentInvCompHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK e he q =
@@ -764,7 +784,7 @@ private theorem fiberwiseCellReattachmentInvCompHomotopy_apply
           (fiberwiseReversedHomotopy_mem χ₀ χ₁ h K hK e he)) q :=
   rfl
 
-/-- The homotopy from `E⁻¹ ∘ E` to the identity is constant on `P × A`. -/
+/-- The homotopy from $`E^{-1} \circ E` to the identity is constant on $`P \times A`. -/
 @[simp]
 theorem fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentIncl (t : I)
     (x : P × A) :
@@ -773,7 +793,7 @@ theorem fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentIncl (t 
   rw [fiberwiseCellReattachmentCompInvHomotopy_apply,
     reattachmentLoopDesc_fiberwiseCellAttachmentIncl]
 
-/-- The homotopy from `E ∘ E⁻¹` to the identity is constant on `P × A`. -/
+/-- The homotopy from $`E \circ E^{-1}` to the identity is constant on $`P \times A`. -/
 @[simp]
 theorem fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentIncl (t : I)
     (x : P × A) :
@@ -782,7 +802,7 @@ theorem fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentIncl (t 
   rw [fiberwiseCellReattachmentInvCompHomotopy_apply,
     reattachmentLoopDesc_fiberwiseCellAttachmentIncl]
 
-/-- The homotopy from `E⁻¹ ∘ E` to the identity lies over `P` at all times. -/
+/-- The homotopy from $`E^{-1} \circ E` to the identity lies over {lean}`P` at all times. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentCompInvHomotopy (t : I)
     (y : fiberwiseCellAttachment α₁) :
@@ -792,7 +812,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentCompInvHomotopy (t 
   rw [fiberwiseCellReattachmentCompInvHomotopy_apply,
     fiberwiseCellAttachmentProj_reattachmentLoopDesc]
 
-/-- The homotopy from `E ∘ E⁻¹` to the identity lies over `P` at all times. -/
+/-- The homotopy from $`E \circ E^{-1}` to the identity lies over {lean}`P` at all times. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInvCompHomotopy (t : I)
     (y : fiberwiseCellAttachment α₀) :
@@ -802,8 +822,8 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInvCompHomotopy (t 
   rw [fiberwiseCellReattachmentInvCompHomotopy_apply,
     fiberwiseCellAttachmentProj_reattachmentLoopDesc]
 
-/-- **`E` followed by its inverse is homotopic to the identity over `P`, relative to `P × A`**, by
-`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`. -/
+/-- *$`E` followed by its inverse is homotopic to the identity over {lean}`P`, relative to
+$`P \times A`*, by {name}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`. -/
 theorem exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachmentInv :
     ∃ G : (fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK ≫
         fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he).hom.HomotopyRel
@@ -812,8 +832,8 @@ theorem exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachm
   ⟨fiberwiseCellReattachmentCompInvHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK e he,
     fiberwiseCellAttachmentProj_fiberwiseCellReattachmentCompInvHomotopy _ _ _ _ _ _ _ _ _ _ _ _⟩
 
-/-- **The inverse followed by `E` is homotopic to the identity over `P`, relative to `P × A`**, by
-`TauCeti.fiberwiseCellReattachmentInvCompHomotopy`. -/
+/-- *The inverse followed by $`E` is homotopic to the identity over {lean}`P`, relative to
+$`P \times A`*, by {name}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy`. -/
 theorem exists_homotopyRel_fiberwiseCellReattachmentInv_comp_fiberwiseCellReattachment :
     ∃ G : (fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he ≫
         fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK).hom.HomotopyRel
@@ -822,11 +842,11 @@ theorem exists_homotopyRel_fiberwiseCellReattachmentInv_comp_fiberwiseCellReatta
   ⟨fiberwiseCellReattachmentInvCompHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h hh K hK e he,
     fiberwiseCellAttachmentProj_fiberwiseCellReattachmentInvCompHomotopy _ _ _ _ _ _ _ _ _ _ _ _⟩
 
-/-- **`Φ₁ ∘ E⁻¹` is homotopic to `Φ₀` over `P`, relative to `P × A`.** The homotopy from the
-inverse of a fiberwise reattachment map followed by the comparison map `Φ₁` to the comparison map
-`Φ₀`: it is `TauCeti.fiberwiseCellReattachmentHomotopy` for the reattachment data of the inverse. It
-fixes the points of `P × A` and lies over `P` at all times
-(`TauCeti.fst_fiberwiseCellReattachmentInvHomotopy`). -/
+/-- *$`\Phi_1 \circ E^{-1}` is homotopic to $`\Phi_0` over {lean}`P`, relative to $`P \times A`.*
+The homotopy from the inverse of a fiberwise reattachment map followed by the comparison map
+$`\Phi_1` to the comparison map $`\Phi_0`: it is {name}`TauCeti.fiberwiseCellReattachmentHomotopy`
+for the reattachment data of the inverse. It fixes the points of $`P \times A` and lies over
+{lean}`P` at all times ({forward}`TauCeti.fst_fiberwiseCellReattachmentInvHomotopy`). -/
 def fiberwiseCellReattachmentInvHomotopy :
     (fiberwiseCellReattachmentInv α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he ≫
         fiberwiseCellComparison α₁ χ₁ hχ₁).hom.HomotopyRel
@@ -835,16 +855,16 @@ def fiberwiseCellReattachmentInvHomotopy :
     (mapsTo_fiberwiseDiskInv h e he) (fiberwiseReversedHomotopy χ₀ χ₁ h K e he)
     (fiberwiseReversedHomotopy_mem χ₀ χ₁ h K hK e he)
 
-/-- The homotopy from `Φ₁ ∘ E⁻¹` to `Φ₀` is constant on `P × A`. -/
+/-- The homotopy from $`\Phi_1 \circ E^{-1}` to $`\Phi_0` is constant on $`P \times A`. -/
 @[simp]
 theorem fiberwiseCellReattachmentInvHomotopy_fiberwiseCellAttachmentIncl (t : I) (x : P × A) :
     fiberwiseCellReattachmentInvHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he
         (t, fiberwiseCellAttachmentIncl α₀ x) = (x.1, (x.2 : Y)) :=
   fiberwiseCellReattachmentHomotopy_fiberwiseCellAttachmentIncl _ _ _ _ _ _ _ _ _ _ t x
 
-/-- On the `i`-th cell over `p`, the homotopy from `Φ₁ ∘ E⁻¹` to `Φ₀` is the reversed homotopy
-`(s, x) ↦ K i (1 - s, (p, (e i p)⁻¹ x))` read along the straight-line homotopy
-`TauCeti.TopCat.reattachmentPath` in the cylinder `I × D^{k i}`. -/
+/-- On the {lean}`i`-th cell over $`p`, the homotopy from $`\Phi_1 \circ E^{-1}` to $`\Phi_0` is the
+reversed homotopy $`(s, x) \mapsto K i (1 - s, (p, (e i p)^{-1} x))` read along the straight-line
+homotopy {name}`TauCeti.TopCat.reattachmentPath` in the cylinder $`I \times D^{k i}`. -/
 @[simp]
 theorem fiberwiseCellReattachmentInvHomotopy_fiberwiseCellAttachmentCell (t : I) (i : ι)
     (x : P × TopCat.disk.{u} (k i)) :
@@ -856,17 +876,17 @@ theorem fiberwiseCellReattachmentInvHomotopy_fiberwiseCellAttachmentCell (t : I)
           exact mem_closedBall_zero_iff.1 (TopCat.reattachmentPath (x.2, t)).2.down.property⟩))) :=
   fiberwiseCellReattachmentHomotopy_fiberwiseCellAttachmentCell _ _ _ _ _ _ _ _ _ _ t i x
 
-/-- The homotopy from `Φ₁ ∘ E⁻¹` to `Φ₀` lies over `P` at all times. -/
+/-- The homotopy from $`\Phi_1 \circ E^{-1}` to $`\Phi_0` lies over {lean}`P` at all times. -/
 @[simp]
 theorem fst_fiberwiseCellReattachmentInvHomotopy (t : I) (y : fiberwiseCellAttachment α₀) :
     (fiberwiseCellReattachmentInvHomotopy α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h K hK e he (t, y)).1 =
       fiberwiseCellAttachmentProj α₀ y :=
   fst_fiberwiseCellReattachmentHomotopy _ _ _ _ _ _ _ _ _ _ t y
 
-/-- **The fiberwise reattachment map as a fibre homotopy equivalence over `P`.** When the self-maps
-`h i (p, ·)` of the discs are the linear isometries `e i p`, the fiberwise reattachment map along
-`K` is a fibre homotopy equivalence over `P`, with inverse
-`TauCeti.fiberwiseCellReattachmentInv`. -/
+/-- *The fiberwise reattachment map as a fibre homotopy equivalence over {lean}`P`.* When the
+self-maps $`h i (p, \cdot)` of the discs are the linear isometries $`e i p`, the fiberwise
+reattachment map along {lean}`K` is a fibre homotopy equivalence over {lean}`P`, with inverse
+{name}`TauCeti.fiberwiseCellReattachmentInv`. -/
 def fiberwiseCellReattachmentFiberHomotopyEquiv :
     FiberHomotopyEquiv (fiberwiseCellAttachmentProj α₁).hom
       (fiberwiseCellAttachmentProj α₀).hom where
@@ -920,10 +940,11 @@ private theorem fiberwiseDiskInv_comp_prodMap (he'e : ∀ i p, e' i p = e i (g p
   ULift.ext (Subtype.ext (by
     rw [coe_fiberwiseDiskInv_apply_down, coe_fiberwiseDiskInv_apply_down, he'e]))
 
-/-- **The inverse of a fiberwise reattachment map is natural in the parameter space.** For data
-restricted along a continuous map `g : P' → P`, with isometries `e' i p = e i (g p)` and homotopies
-`K' i (t, (p, x)) = K i (t, (g p, x))`, the inverse over `P'` followed by the map of fiberwise
-adjunction spaces over `g` is the map over `g` followed by the inverse over `P`. -/
+/-- *The inverse of a fiberwise reattachment map is natural in the parameter space.* For data
+restricted along a continuous map $`g : P' \to P`, with isometries {lean}`∀ i p, e' i p = e i (g p)`
+and homotopies {lean}`∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))`, the inverse over {lean}`P'`
+followed by the map of fiberwise adjunction spaces over {lean}`g` is the map over {lean}`g` followed
+by the inverse over {lean}`P`. -/
 theorem fiberwiseCellReattachmentInv_comp_fiberwiseCellAttachmentMap
     (he'e : ∀ i p, e' i p = e i (g p))
     (hK'K : ∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))) :
@@ -938,10 +959,11 @@ theorem fiberwiseCellReattachmentInv_comp_fiberwiseCellAttachmentMap
     (fiberwiseReversedHomotopy_mem χ₀' χ₁' h' K' hK' e' he') hα₁ hα₀ hd fun i t p x ↦ by
       rw [fiberwiseReversedHomotopy_apply, fiberwiseReversedHomotopy_apply, hK'K, hd]
 
-/-- **The homotopy `Φ₁ ∘ E⁻¹ ≃ Φ₀` is natural in the parameter space.** For data restricted along a
-continuous map `g : P' → P`, with isometries `e' i p = e i (g p)` and homotopies
-`K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy over `P` read on the image of the map of
-fiberwise adjunction spaces over `g` is the homotopy over `P'` followed by `g × id`. -/
+/-- *The homotopy $`\Phi_1 \circ E^{-1} \simeq \Phi_0` is natural in the parameter space.* For data
+restricted along a continuous map $`g : P' \to P`, with isometries {lean}`∀ i p, e' i p = e i (g p)`
+and homotopies {lean}`∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy over {lean}`P`
+read on the image of the map of fiberwise adjunction spaces over {lean}`g` is the homotopy over
+{lean}`P'` followed by $`g \times id`. -/
 theorem fiberwiseCellReattachmentInvHomotopy_fiberwiseCellAttachmentMap
     (he'e : ∀ i p, e' i p = e i (g p))
     (hK'K : ∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))) (t : I)
@@ -959,10 +981,11 @@ theorem fiberwiseCellReattachmentInvHomotopy_fiberwiseCellAttachmentMap
     (fiberwiseReversedHomotopy_mem χ₀' χ₁' h' K' hK' e' he') hα₀ (fun i t p x ↦ by
       rw [fiberwiseReversedHomotopy_apply, fiberwiseReversedHomotopy_apply, hK'K, hd]) t y
 
-/-- **The homotopy `E⁻¹ ∘ E ≃ id` is natural in the parameter space.** For data restricted along a
-continuous map `g : P' → P`, with homotopies `K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy
-over `P` read on the image of the map of fiberwise adjunction spaces over `g` is the homotopy over
-`P'` followed by that map. -/
+/-- *The homotopy $`E^{-1} \circ E \simeq id` is natural in the parameter space.* For data
+restricted along a continuous map $`g : P' \to P`, with homotopies
+{lean}`∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy over {lean}`P` read on the
+image of the map of fiberwise adjunction spaces over {lean}`g` is the homotopy over {lean}`P'`
+followed by that map. -/
 theorem fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap
     (hK'K : ∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))) (t : I)
     (y : fiberwiseCellAttachment α₁') :
@@ -976,10 +999,11 @@ theorem fiberwiseCellReattachmentCompInvHomotopy_fiberwiseCellAttachmentMap
   refine reattachmentLoopDesc_fiberwiseCellAttachmentMap α₁ _ _ g α₁' hα₁ _ _ (fun i t p s ↦ ?_) t y
   rw [reattachmentTrack_apply, reattachmentTrack_apply, Subtype.mk.injEq, hK'K]
 
-/-- **The homotopy `E ∘ E⁻¹ ≃ id` is natural in the parameter space.** For data restricted along a
-continuous map `g : P' → P`, with isometries `e' i p = e i (g p)` and homotopies
-`K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy over `P` read on the image of the map of
-fiberwise adjunction spaces over `g` is the homotopy over `P'` followed by that map. -/
+/-- *The homotopy $`E \circ E^{-1} \simeq id` is natural in the parameter space.* For data
+restricted along a continuous map $`g : P' \to P`, with isometries {lean}`∀ i p, e' i p = e i (g p)`
+and homotopies {lean}`∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))`, the homotopy over {lean}`P`
+read on the image of the map of fiberwise adjunction spaces over {lean}`g` is the homotopy over
+{lean}`P'` followed by that map. -/
 theorem fiberwiseCellReattachmentInvCompHomotopy_fiberwiseCellAttachmentMap
     (he'e : ∀ i p, e' i p = e i (g p))
     (hK'K : ∀ i t p x, K' i (t, (p, x)) = K i (t, (g p, x))) (t : I)
@@ -1014,15 +1038,15 @@ variable (α₀ α₁ : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (hK : ∀ i t p s, K i (t, (p, TopCat.diskBoundaryInclusion (k i) s)) ∈ A)
 
 include hK in
-/-- **Cell attachments with characteristic maps homotopic up to isometries are fibre homotopy
-equivalent.** Let `g i p` be linear isometries of `ℝ^{k i}`, continuous in `p` in the operator
-norm, and let `K i : χ₁ i ≃ χ₀ i ∘ (p, g i p)` be homotopies of families of characteristic maps
-keeping the boundary spheres in `A`. Then there is a fibre homotopy equivalence over `P` from the
-attachment along `α₁` to the attachment along `α₀` which is the identity on `P × A` in both
-directions, whose composite with the comparison map `Φ₀` is homotopic to `Φ₁`, and whose two
-composites are homotopic to the identities, all by homotopies relative to `P × A` which stay over
-`P`. It is the fiberwise reattachment map along `K`, with inverse
-`TauCeti.fiberwiseCellReattachmentInv`. -/
+/-- *Cell attachments with characteristic maps homotopic up to isometries are fibre homotopy
+equivalent.* Let $`g i p` be linear isometries of $`\mathbb{R}^{k i}`, continuous in $`p` in the
+operator norm, and let $`K i : \chi_1 i \simeq \chi_0 i \circ (p, g i p)` be homotopies of families
+of characteristic maps keeping the boundary spheres in {lean}`A`. Then there is a fibre homotopy
+equivalence over {lean}`P` from the attachment along {lean}`α₁` to the attachment along {lean}`α₀`
+which is the identity on $`P \times A` in both directions, whose composite with the comparison map
+$`\Phi_0` is homotopic to $`\Phi_1`, and whose two composites are homotopic to the identities, all
+by homotopies relative to $`P \times A` which stay over {lean}`P`. It is the fiberwise reattachment
+map along {lean}`K`, with inverse {name}`TauCeti.fiberwiseCellReattachmentInv`. -/
 theorem exists_fiberHomotopyEquiv_fiberwiseCellAttachment_of_homotopy :
     ∃ Ψ : FiberHomotopyEquiv (fiberwiseCellAttachmentProj α₁).hom
         (fiberwiseCellAttachmentProj α₀).hom,

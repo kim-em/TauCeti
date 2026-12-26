@@ -17,7 +17,7 @@ set_option doc.verso true
 # Continuity of linear changes of variables
 
 For a polynomial $`p` in the variables $`\sigma` over a topological commutative semiring $`R`, each
-coefficient of the linear change of variables `{forward_lean (ns := MvPolynomial)}`MvPolynomial.linearSubst M p`` is a polynomial
+coefficient of the linear change of variables $`\operatorname{linearSubst}(M, p)` is a polynomial
 function of the entries of the matrix $`M`, hence continuous in $`M`. Applied to the monomial basis
 of the forms of a fixed degree, this says that the matrix coefficients of the representations of the
 general linear group on forms, and so on symmetric powers of the standard representation, are
@@ -26,8 +26,8 @@ which the universal property of a completed group algebra applies.
 
 ## Main results
 
-* {forward}`MvPolynomial.continuous_coeff_linearSubst`: `{forward_lean (ns := MvPolynomial)}`fun M => (linearSubst M p).coeff s`` is
-  continuous.
+* {forward}`MvPolynomial.continuous_coeff_linearSubst`:
+  $`M \mapsto \operatorname{coeff}(s, \operatorname{linearSubst}(M, p))` is continuous.
 -/
 
 public section

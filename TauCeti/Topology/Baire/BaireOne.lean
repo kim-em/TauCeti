@@ -14,39 +14,46 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.MetricSpace.ThickenedIndicator
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Topology.Instances.Real.IndicatorRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions of the first Baire class
 
-A function `f : X → Y` between topological spaces is of the first Baire class when it is the
+A function $`f : X \to Y` between topological spaces is of the first Baire class when it is the
 pointwise limit of a sequence of continuous functions.
 
 ## Main definitions
 
-* `TauCeti.IsBaireOne f`: `f` is a pointwise limit of a sequence of continuous functions.
+* {forward}`TauCeti.IsBaireOne` of $`f`: $`f` is a pointwise limit of a sequence of continuous
+  functions.
 
 ## Main results
 
-* `TauCeti.IsBaireOne.setOf_continuousAt_mem_residual` (**Baire's continuity theorem**): the
+* {forward}`TauCeti.IsBaireOne.setOf_continuousAt_mem_residual` (*Baire's continuity theorem*): the
   points of continuity of a function of the first Baire class into a pseudometrizable space
   form a residual set. No hypothesis on the domain is needed.
-* `TauCeti.isBaireOne_indicator_singleton`: the indicator of `{0}` on `ℝ` is of the first Baire
-  class, as the limit of the continuous thickened indicators of `{0}`.
-* `TauCeti.not_isBaireOne_indicator_rat`: the indicator of `ℚ` on `ℝ` is not of the first Baire
-  class, since it is continuous nowhere (`Real.not_continuousAt_indicator_rat`).
+* {forward}`TauCeti.isBaireOne_indicator_singleton`: the indicator of {lean}`({0} : Set ℝ)` on
+  $`\mathbb{R}` is of the first Baire class, as the limit of the continuous thickened
+  indicators of {lean}`({0} : Set ℝ)`.
+* {forward}`TauCeti.not_isBaireOne_indicator_rat`: the indicator of $`\mathbb{Q}` on $`\mathbb{R}`
+  is not of the first Baire class, since it is continuous nowhere
+  ({name}`Real.not_continuousAt_indicator_rat`).
 
 ## Method
 
-For Baire's theorem, fix `ε > 0` and continuous `gₙ → f`. The sets
-`F_N = {x | dist (gₘ x) (gₙ x) ≤ ε for all m, n ≥ N}` are closed and cover the space, so the
-union of their frontiers is meagre, and on the interior of `F_N` the function `f` is within `ε`
-of the continuous `g_N`. Hence the oscillation of `f` is at most `3 ε` off a meagre set.
+For Baire's theorem, fix $`\varepsilon > 0` and continuous $`g_n \to f`. The sets
+$`F_N = \{x \mid d(g_m(x), g_n(x)) \le \varepsilon \text{ for all } m, n \ge N\}` are closed
+and cover the space, so the union of their frontiers is meagre, and on the interior of $`F_N`
+the function $`f` is within $`\varepsilon` of the continuous $`g_N`. Hence the oscillation of
+$`f` is at most $`3 \varepsilon` off a meagre set.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, §24.A, p. 190, and Theorem (24.14), p. 193.
-* J. C. Oxtoby, *Measure and Category*, 2nd ed., Springer, 1980, Theorem 7.3.
+* J. C. Oxtoby, _Measure and Category_, 2nd ed., Springer, 1980, Theorem 7.3.
 -/
 
 public section
@@ -62,7 +69,7 @@ functions. -/
 def IsBaireOne [TopologicalSpace Y] (f : X → Y) : Prop :=
   ∃ g : ℕ → X → Y, (∀ n, Continuous (g n)) ∧ ∀ x, Tendsto (fun n ↦ g n x) atTop (𝓝 (f x))
 
-/-- The defining property of `TauCeti.IsBaireOne`. -/
+/-- The defining property of {name}`TauCeti.IsBaireOne`. -/
 theorem isBaireOne_iff [TopologicalSpace Y] {f : X → Y} :
     IsBaireOne f ↔
       ∃ g : ℕ → X → Y, (∀ n, Continuous (g n)) ∧ ∀ x, Tendsto (fun n ↦ g n x) atTop (𝓝 (f x)) :=
@@ -87,8 +94,9 @@ theorem IsBaireOne.comp_continuous [TopologicalSpace Y] {W : Type*} [Topological
   obtain ⟨g, hg, hlim⟩ := hf
   exact ⟨fun n ↦ g n ∘ h, fun n ↦ (hg n).comp hh, fun x ↦ hlim (h x)⟩
 
-/-- For a pointwise limit `f` of continuous functions into a pseudometric space and `ε > 0`, the
-points at which `f` stays within `3 ε` of its value on a neighbourhood form a residual set. -/
+/-- For a pointwise limit {lean}`f` of continuous functions into a pseudometric space and
+$`\varepsilon > 0`, the points at which {lean}`f` stays within $`3 \varepsilon` of its value on a
+neighbourhood form a residual set. -/
 private theorem eventually_dist_le_mem_residual [PseudoMetricSpace Y] {f : X → Y}
     {g : ℕ → X → Y} (hg : ∀ n, Continuous (g n))
     (hlim : ∀ x, Tendsto (fun n ↦ g n x) atTop (𝓝 (f x))) {ε : ℝ} (hε : 0 < ε) :
@@ -127,7 +135,7 @@ private theorem eventually_dist_le_mem_residual [PseudoMetricSpace Y] {f : X →
         linarith [hgy.le]
     _ = 3 * ε := by ring
 
-/-- **Baire's continuity theorem** (Kechris, Theorem (24.14)): the points of continuity of a
+/-- *Baire's continuity theorem* (Kechris, Theorem (24.14)): the points of continuity of a
 function of the first Baire class into a pseudometrizable space form a residual set. -/
 theorem IsBaireOne.setOf_continuousAt_mem_residual [TopologicalSpace Y]
     [TopologicalSpace.PseudoMetrizableSpace Y] {f : X → Y} (hf : IsBaireOne f) :
@@ -145,8 +153,9 @@ theorem IsBaireOne.setOf_continuousAt_mem_residual [TopologicalSpace Y]
     linarith
   exact hy.trans_lt this
 
-/-- The indicator of `{0}` on `ℝ` is of the first Baire class: it is the pointwise limit of the
-continuous thickened indicators of `{0}` with radii `1 / (n + 1)`. -/
+/-- The indicator of {lean}`({0} : Set ℝ)` on $`\mathbb{R}` is of the first Baire class: it is the
+pointwise limit of the continuous thickened indicators of {lean}`({0} : Set ℝ)` with radii
+$`1 / (n + 1)`. -/
 theorem isBaireOne_indicator_singleton :
     IsBaireOne (Set.indicator {(0 : ℝ)} fun _ ↦ (1 : ℝ)) := by
   have hpos (n : ℕ) : (0 : ℝ) < 1 / ((n : ℝ) + 1) := Nat.one_div_pos_of_nat
@@ -158,8 +167,8 @@ theorem isBaireOne_indicator_singleton :
   simpa only [NNReal.coe_indicator, NNReal.coe_one, Function.comp_def] using
     (NNReal.continuous_coe.tendsto _).comp (tendsto_pi_nhds.1 hlim x)
 
-/-- The indicator of `ℚ` on `ℝ` is not of the first Baire class, although it vanishes almost
-everywhere: it is continuous at no point, against Baire's continuity theorem. -/
+/-- The indicator of $`\mathbb{Q}` on $`\mathbb{R}` is not of the first Baire class, although it
+vanishes almost everywhere: it is continuous at no point, against Baire's continuity theorem. -/
 theorem not_isBaireOne_indicator_rat :
     ¬ IsBaireOne (Set.indicator (Set.range ((↑) : ℚ → ℝ)) fun _ ↦ (1 : ℝ)) := by
   intro hf

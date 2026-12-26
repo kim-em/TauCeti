@@ -10,25 +10,28 @@ public import Mathlib.Order.PartialSups
 import Mathlib.Order.Atoms.Finite
 import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.UnitInterval.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path-connected unions and intersections
 
-If every member of a family of path-connected sets contains a path-connected set `C`, and two
-distinct members meet inside `C`, then every pairwise intersection of the family is path
-connected: it is a member of the family or `C` itself. This is the hypothesis on pairwise
+If every member of a family of path-connected sets contains a path-connected set $`C`, and two
+distinct members meet inside $`C`, then every pairwise intersection of the family is path
+connected: it is a member of the family or $`C` itself. This is the hypothesis on pairwise
 intersections in the generation half of the Seifert--van Kampen theorem, and the form in which it
 holds for the summands of a wedge sum.
 
 Every space has a choice of base point in each path component, the representative of its class
-in `ZerothHomotopy`.
+in {name}`ZerothHomotopy`.
 
-Finite partial unions are path connected when each member is path connected and, whenever an
-index `k` covers an index `i`, the member `U k` meets the union of the `U j` with `j ≤ i`. The
-partial unions use Mathlib's `partialSups`, indexed by any partial order with finite lower
-intervals `Iic i`, such as `ℕ`, `Fin (n + 1)` or `Finset α`. The index need not be linear
-and need not have a successor function: an index may cover several others, and each such cover
-carries its own overlap condition.
+Finite partial unions are path connected when each member is path connected and, whenever an index
+$`k` covers an index $`i`, the member $`U(k)` meets the union of the $`U(j)` with $`j \le i`. The
+partial unions use Mathlib's {name}`partialSups`, indexed by any partial order with finite lower
+intervals {name (full := Set.Iic)}`Iic` $`i`, such as $`\mathbb{N}`, {forward_lean}`Fin (n + 1)` or
+{forward_lean}`Finset α`. The index need not be linear and need not have a successor function: an
+index may cover several others, and each such cover carries its own overlap condition.
 
 If a set is covered by two path-connected subsets but is not itself path connected, then each of
 the two subsets is a path component of it.
@@ -39,18 +42,19 @@ points joined inside some neighbourhood of each point.
 
 ## Main declarations
 
-* `TauCeti.isPathConnected_inter_of_pairwise`: pairwise intersections of such a family are path
-  connected.
-* `TauCeti.isPathConnected_partialSups`: path connectedness of successive finite unions.
-* `IsPathConnected.pathComponentIn_eq_of_not_isPathConnected`: if a set that is not path connected
-  is covered by two path-connected subsets, each of them is one of its path components.
-* `PathConnectedSpace.pathComponent_eq_univ`: in a path-connected space, every path component
-  is `Set.univ`.
-* `TauCeti.exists_pathComponent_representative`: a choice of base point in each path component.
-* `Path.eq_of_eventually_eq`: a function locally constant along a path takes the same value at its
-  two ends.
-* `Path.eq_of_joinedIn_nhds`: a function constant on pairs of points joined inside a neighbourhood
-  of each point takes the same value at the two ends of a path.
+* {forward}`TauCeti.isPathConnected_inter_of_pairwise`: pairwise intersections of such a family are
+  path connected.
+* {forward}`TauCeti.isPathConnected_partialSups`: path connectedness of successive finite unions.
+* {forward}`IsPathConnected.pathComponentIn_eq_of_not_isPathConnected`: if a set that is not path
+  connected is covered by two path-connected subsets, each of them is one of its path components.
+* {forward}`PathConnectedSpace.pathComponent_eq_univ`: in a path-connected space, every path
+  component is {name}`Set.univ`.
+* {forward}`TauCeti.exists_pathComponent_representative`: a choice of base point in each path
+  component.
+* {forward}`Path.eq_of_eventually_eq`: a function locally constant along a path takes the same value
+  at its two ends.
+* {forward}`Path.eq_of_joinedIn_nhds`: a function constant on pairs of points joined inside a
+  neighbourhood of each point takes the same value at the two ends of a path.
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} {U : ι → Set X} {C : Set X}
 
-/-- If every member of the family contains `C` and two distinct members meet inside `C`, then
-every pairwise intersection is path connected as soon as `C` and the members are. -/
+/-- If every member of the family contains {lean}`C` and two distinct members meet inside {lean}`C`,
+then every pairwise intersection is path connected as soon as {lean}`C` and the members are. -/
 theorem isPathConnected_inter_of_pairwise (hUp : ∀ i, IsPathConnected (U i))
     (hC : IsPathConnected C) (hCU : ∀ i, C ⊆ U i) (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C)
     (i j : ι) : IsPathConnected (U i ∩ U j) := by
@@ -70,11 +74,11 @@ theorem isPathConnected_inter_of_pairwise (hUp : ∀ i, IsPathConnected (U i))
   · simpa using hUp i
   · rwa [(hUC hij).antisymm (subset_inter (hCU i) (hCU j))]
 
-/-- Finite partial unions are path connected if every member `U i` with `i ≤ n` is path
-connected and, for every index `i` covered by an index `k ≤ n`, the member `U k` meets the union
-of the `U j` with `j ≤ i`. On `ℕ` the covers are `i ⋖ i + 1`, so this asks that each new member
-meet the preceding union. The index need not be linear: an index may cover several others, and the
-overlap condition is asked of each of these covers. -/
+/-- Finite partial unions are path connected if every member $`U(i)` with $`i \le n` is path
+connected and, for every index $`i` covered by an index $`k \le n`, the member $`U(k)` meets the
+union of the $`U(j)` with $`j \le i`. On $`\mathbb{N}` the covers are {forward_lean}`i ⋖ i + 1`, so
+this asks that each new member meet the preceding union. The index need not be linear: an index may
+cover several others, and the overlap condition is asked of each of these covers. -/
 theorem isPathConnected_partialSups [PartialOrder ι] [LocallyFiniteOrderBot ι] (U : ι → Set X)
     (n : ι) (hU : ∀ i ≤ n, IsPathConnected (U i))
     (hOverlap : ∀ ⦃i k : ι⦄, i ⋖ k → k ≤ n → (partialSups U i ∩ U k).Nonempty) :
@@ -95,8 +99,8 @@ theorem isPathConnected_partialSups [PartialOrder ι] [LocallyFiniteOrderBot ι]
   exact (hi.joinedIn x (.inr hx) y (.inl (le_partialSups_of_le U hji hy))).mono
     (union_subset ((partialSups U).monotone hin.le) (le_partialSups U n))
 
-/-- If a set `A` is covered by two path-connected subsets `B` and `C` but is not itself path
-connected, then `B` is a path component of `A`. -/
+/-- If a set {lean}`A` is covered by two path-connected subsets {lean}`B` and {lean}`C` but is not
+itself path connected, then {lean}`B` is a path component of {lean}`A`. -/
 theorem _root_.IsPathConnected.pathComponentIn_eq_of_not_isPathConnected {A B : Set X} {x : X}
     (hB : IsPathConnected B) (hC : IsPathConnected C) (hBA : B ⊆ A) (hCA : C ⊆ A)
     (hABC : A ⊆ B ∪ C) (hx : x ∈ B) (hA : ¬IsPathConnected A) : pathComponentIn A x = B := by
@@ -113,7 +117,7 @@ theorem _root_.PathConnectedSpace.pathComponent_eq_univ [PathConnectedSpace X] (
     pathComponent x = Set.univ :=
   Set.eq_univ_of_forall (PathConnectedSpace.joined x)
 
-/-- **Base points of path components.** There is a map sending each point to a point joined to
+/-- *Base points of path components.* There is a map sending each point to a point joined to
 it, constant on path components. -/
 theorem exists_pathComponent_representative :
     ∃ b : X → X, (∀ y, Joined (b y) y) ∧ ∀ {x y}, Joined x y → b x = b y :=

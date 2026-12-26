@@ -11,18 +11,21 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and equalizers of topological commutative rings
 
-Mathlib's `TopCommRingCat` carries no limit constructions at all. This file provides the two
+Mathlib's {name}`TopCommRingCat` carries no limit constructions at all. This file provides the two
 shapes the sheaf condition consumes — products and equalizers — by exhibiting the explicit
 cones: the pointwise ring with the product topology, and the agreement subring with the
 subspace topology.
 
-The forgetful functor to `CommRingCat` does not *create* these limits in the technical sense:
+The forgetful functor to {name}`CommRingCat` does not _create_ these limits in the technical sense:
 it does not reflect them, since the topology on a cone apex is not determined by the
-underlying ring — the same reason `TopCat`'s own forgetful functor does not create products
+underlying ring — the same reason {name}`TopCat`'s own forgetful functor does not create products
 or arbitrary limits (it does create some shapes, such as terminal objects). What is true, and
 what later files use, is that it preserves limits: the constructions below have the expected
 underlying rings, and preservation of products and equalizers implies preservation of all
@@ -30,29 +33,37 @@ small limits. The forgetful functor to types consequently preserves these limits
 
 ## Main definitions
 
-* `TauCeti.TopCommRingCat.piFan` and `TauCeti.TopCommRingCat.piFanIsLimit` : the product of a
-  family, as the pointwise ring under the product topology.
-* `TauCeti.TopCommRingCat.equalizerFork` and `TauCeti.TopCommRingCat.equalizerForkIsLimit` :
-  the equalizer of a parallel pair, as the agreement subring under the subspace topology.
-* The resulting `HasProducts` and `HasEqualizers` instances.
-* `PreservesLimitsOfSize` instances for the forgetful functors to `CommRingCat` and types.
+* {forward}`TauCeti.TopCommRingCat.piFan` and {forward}`TauCeti.TopCommRingCat.piFanIsLimit` : the
+  product of a family, as the pointwise ring under the product topology.
+* {forward}`TauCeti.TopCommRingCat.equalizerFork` and
+  {forward}`TauCeti.TopCommRingCat.equalizerForkIsLimit` : the equalizer of a parallel pair, as the
+  agreement subring under the subspace topology.
+* The resulting {name}`CategoryTheory.Limits.HasProducts` and
+  {name}`CategoryTheory.Limits.HasEqualizers` instances.
+* {name}`CategoryTheory.Limits.PreservesLimitsOfSize` instances for the forgetful functors to
+  {name}`CommRingCat` and types.
 
 The equalizer fork's inclusion is the inclusion of the agreement subring
-(`TauCeti.TopCommRingCat.coe_equalizerFork_ι`). Over a Hausdorff codomain that subring is closed,
-by Mathlib's `isClosed_eq` applied to the continuity of the two morphisms; this is what keeps
-equalizers of complete separated rings complete.
+({forward}`TauCeti.TopCommRingCat.coe_equalizerFork_ι`). Over a Hausdorff codomain that subring is
+closed, by Mathlib's {name}`isClosed_eq` applied to the continuity of the two morphisms; this is
+what keeps equalizers of complete separated rings complete.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1 — the sheaf condition of §8.2 is stated in
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1 — the sheaf condition of §8.2 is stated in
   complete Hausdorff topological rings, whose products and equalizers this file prepares.
-* The constructions adapt Mathlib's to continuous ring homomorphisms: `piFan`/`piFanIsLimit`
-  follow `TopCat.piFan`/`TopCat.piFanIsLimit`
-  (`Mathlib/Topology/Category/TopCat/Limits/Products.lean`) on the topological side and
-  `CommRingCat.piFan`/`CommRingCat.piFanIsLimit` on the algebraic side, and
-  `equalizerFork`/`equalizerForkIsLimit` follow `CommRingCat.equalizerFork`/
-  `CommRingCat.equalizerForkIsLimit` (`Mathlib/Algebra/Category/Ring/Constructions.lean`),
-  with the topology carried through each construction.
+* The constructions adapt Mathlib's to continuous ring homomorphisms:
+  {forward (full := TauCeti.TopCommRingCat.piFan)}`piFan` and
+  {forward (full := TauCeti.TopCommRingCat.piFanIsLimit)}`piFanIsLimit` follow
+  {name (scope := "Mathlib.Topology.Category.TopCat.Limits.Products")}`TopCat.piFan` and
+  {name (scope := "Mathlib.Topology.Category.TopCat.Limits.Products")}`TopCat.piFanIsLimit`
+  ({module -checked}`Mathlib.Topology.Category.TopCat.Limits.Products`) on the topological side and
+  {name}`CommRingCat.piFan`/{name}`CommRingCat.piFanIsLimit` on the algebraic side, and
+  {forward (full := TauCeti.TopCommRingCat.equalizerFork)}`equalizerFork` and
+  {forward (full := TauCeti.TopCommRingCat.equalizerForkIsLimit)}`equalizerForkIsLimit`
+  follow {name}`CommRingCat.equalizerFork`/ {name}`CommRingCat.equalizerForkIsLimit`
+  ({module}`Mathlib.Algebra.Category.Ring.Constructions`), with the topology carried through each
+  construction.
 -/
 
 public section
@@ -69,7 +80,7 @@ under the product topology, with the evaluation projections. -/
 def piFan {β : Type v} (f : β → TopCommRingCat.{max u v}) : Fan f :=
   Fan.mk (TopCommRingCat.of (∀ b, f b)) fun b => ⟨Pi.evalRingHom _ b, continuous_apply b⟩
 
-/-- The pointwise ring under the product topology is the product in `TopCommRingCat`. -/
+/-- The pointwise ring under the product topology is the product in {name}`TopCommRingCat`. -/
 def piFanIsLimit {β : Type v} (f : β → TopCommRingCat.{max u v}) : IsLimit (piFan f) where
   lift s := ⟨RingHom.pi fun b => (s.π.app ⟨b⟩).val, continuous_pi fun b => (s.π.app ⟨b⟩).property⟩
   fac _ _ := rfl
@@ -84,7 +95,7 @@ instance : HasProducts.{v} TopCommRingCat.{max u v} := .mk fun _ =>
 variable {R S : TopCommRingCat.{u}} (f g : R ⟶ S)
 
 /-- The explicit equalizer fork of a parallel pair: the agreement subring
-`RingHom.eqLocus` under the subspace topology. -/
+{name}`RingHom.eqLocus` under the subspace topology. -/
 @[expose, simps! pt]
 def equalizerFork : Fork f g :=
   Fork.ofι (P := TopCommRingCat.of (RingHom.eqLocus f.val g.val))
@@ -99,7 +110,7 @@ theorem coe_equalizerFork_ι :
   (rfl)
 
 /-- The agreement subring under the subspace topology is the equalizer in
-`TopCommRingCat`. -/
+{name}`TopCommRingCat`. -/
 def equalizerForkIsLimit : IsLimit (equalizerFork f g) :=
   Fork.IsLimit.mk _
     (fun s => ⟨s.ι.val.codRestrict _ fun x => congr($(s.condition).val x),
@@ -120,7 +131,7 @@ noncomputable instance {β : Type u} (f : β → TopCommRingCat.{u}) :
     (CommRingCat.piFanIsLimit fun b => (forget₂ TopCommRingCat CommRingCat).obj (f b))
 
 /-- Forgetting the topology preserves discrete limits. The index type may live in a smaller
-universe than the rings: reindexing along `ULift` reduces this to products indexed in the
+universe than the rings: reindexing along {name}`ULift` reduces this to products indexed in the
 rings' own universe. -/
 noncomputable instance {β : Type v} :
     PreservesLimitsOfShape (Discrete β) (forget₂ TopCommRingCat.{max u v} CommRingCat.{max u v}) :=

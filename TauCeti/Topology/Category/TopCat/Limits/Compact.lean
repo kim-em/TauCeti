@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Limits.Konig
 public import Mathlib.CategoryTheory.Filtered.Final
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-stage emptiness in compact Hausdorff limits
@@ -18,13 +21,13 @@ limits, including spectral limits after passage to constructible topologies.
 
 ## Main results
 
-* `TopCat.exists_preimage_eq_empty_of_isLimit`: a closed subset of a stage that misses the image
-  of the limit misses the image of a later stage.
-* `TopCat.exists_range_map_subset_of_isLimit`: an open subset of a stage that contains the image
-  of the limit contains the image of a later stage.
-* `TopCat.exists_comp_map_eq_of_isLimit`: two continuous maps from a stage to a discrete space
-  that agree on the limit agree after a transition map. This is the uniqueness half of
-  `Profinite.exists_locallyConstant`.
+* {forward}`TopCat.exists_preimage_eq_empty_of_isLimit`: a closed subset of a stage that misses the
+  image of the limit misses the image of a later stage.
+* {forward}`TopCat.exists_range_map_subset_of_isLimit`: an open subset of a stage that contains the
+  image of the limit contains the image of a later stage.
+* {forward}`TopCat.exists_comp_map_eq_of_isLimit`: two continuous maps from a stage to a discrete
+  space that agree on the limit agree after a transition map. This is the uniqueness half of
+  {name (scope := "Mathlib.Topology.Category.Profinite.CofilteredLimit")}`Profinite.exists_locallyConstant`.
 
 ## References
 

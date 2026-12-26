@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform local comparisons on compact subsets
@@ -16,15 +19,17 @@ Eventual local multiplicative comparisons to a neighbourhood's centre propagate 
 a preconnected set. On a compact subset, one constant and one set of indices work at every
 point. A family with nonzero values at the base point can then be normalized by those values.
 
-This turns local Harnack estimates into the uniform bound in `IsCompact.harnack_inequality`
-and supplies normalized two-sided bounds for extracting positive limits.
+This turns local Harnack estimates into the uniform bound in
+{name (scope := "TauCeti.Analysis.PDE.Harnack.Basic")}`IsCompact.harnack_inequality` and supplies
+normalized two-sided bounds for extracting positive limits.
 
 ## Main results
 
-* `IsPreconnected.exists_eventually_le_mul_of_locally`: comparison of any two points.
-* `IsPreconnected.exists_eventually_forall_le_mul_of_locally`: two-sided compact comparison.
-* `IsPreconnected.exists_eventually_forall_inv_le_div_le_of_locally`: bounds after normalizing
-  by the base value.
+* {forward}`IsPreconnected.exists_eventually_le_mul_of_locally`: comparison of any two points.
+* {forward}`IsPreconnected.exists_eventually_forall_le_mul_of_locally`: two-sided compact
+  comparison.
+* {forward}`IsPreconnected.exists_eventually_forall_inv_le_div_le_of_locally`: bounds after
+  normalizing by the base value.
 -/
 
 public section

@@ -19,69 +19,82 @@ import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.Analysis.Normed.Ring.UnitBall
 -- Proof-only: integers of a field form a domain, and powers of `ϖ` clear denominators.
 import TauCeti.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completeness of the ring of integers of a complete nonarchimedean field
 
-Let `K` be a complete nonarchimedean normed field and let `O` be its ring of integers, in the
-sense that `O` is a ring of integers (`Valuation.Integers`) for the valuation
-`NormedField.valuation` given by the norm. Divisibility in `O` is governed by the norm: `ϖ ^ n`
-divides `x` exactly when `‖x‖ ≤ ‖ϖ‖ ^ n`. Consequently, if `0 < ‖ϖ‖ < 1`, the `ϖ`-adic
-filtration of `O` is cofinal with the balls about zero; and whenever `‖ϖ‖ < 1` (including
-`ϖ = 0`), `O` is `ϖ`-adically complete and Hausdorff. Likewise any two pseudouniformisers,
-nonzero elements of norm less than one, each divide a power of the other, so the `ϖ`-adic
-topology does not depend on the choice of pseudouniformiser `ϖ`.
+Let $`K` be a complete nonarchimedean normed field and let $`O` be its ring of integers, in the
+sense that $`O` is a ring of integers ({name}`Valuation.Integers`) for the valuation
+{name}`NormedField.valuation` given by the norm. Divisibility in $`O` is governed by the norm:
+$`\varpi^n` divides $`x` exactly when $`\|x\| \le \|\varpi\|^n`. Consequently, if
+$`0 < \|\varpi\| < 1`, the $`\varpi`-adic filtration of $`O` is cofinal with the balls about zero;
+and whenever $`\|\varpi\| < 1` (including $`\varpi = 0`), $`O` is $`\varpi`-adically complete and
+Hausdorff. Likewise any two pseudouniformisers, nonzero elements of norm less than one, each divide
+a power of the other, so the $`\varpi`-adic topology does not depend on the choice of
+pseudouniformiser $`\varpi`.
 
-When the maximal ideal of `O` is principal, for instance when `O` is a discrete valuation ring,
-its generators have norm less than one, so `O` is complete for its maximal ideal. In particular the
-valuation ring `(NormedField.valuation (K := K)).integer` of a complete discretely valued field
-carries an `IsAdicComplete` instance for its maximal ideal, which is the hypothesis of the
-ideal-adic Weierstrass preparation theorem over a complete discrete valuation ring.
+When the maximal ideal of $`O` is principal, for instance when $`O` is a discrete valuation ring,
+its generators have norm less than one, so $`O` is complete for its maximal ideal. In particular the
+valuation ring $`\mathcal{O}[K]`, the {name}`Valuation.integer` of {name}`NormedField.valuation`,
+of a complete discretely valued field carries an {name}`IsAdicComplete` instance for its maximal
+ideal, which is the hypothesis of the ideal-adic Weierstrass preparation theorem over a complete
+discrete valuation ring.
 
-For a complete perfect nonarchimedean field `F` of characteristic `p` with pseudouniformiser `ϖ`,
-this is the completeness input for the ring of integers `𝒪_F` required to make the Witt vectors
-`A_inf = W(𝒪_F)` complete for their `(p, [ϖ])`-adic topology.
+For a complete perfect nonarchimedean field $`F` of characteristic $`p` with pseudouniformiser
+$`\varpi`, this is the completeness input for the ring of integers $`\mathcal{O}_F` required to make
+the Witt vectors $`A_{\mathrm{inf}} = W(\mathcal{O}_F)` complete for their $`(p, [\varpi])`-adic
+topology.
 
 ## Main results
 
-* `TauCeti.NormedField.v_eq_valuation`: `Valued.v x = NormedField.valuation x` for any ultrametric
-  normed field `K`, without requiring the norm to be nontrivial.
-* `Valuation.Integers.norm_algebraMap_le_one` and `Valuation.Integers.norm_algebraMap_lt_one_iff`:
-  `O` maps into the closed unit ball, and its nonunits are exactly the elements of norm less than
-  one.
-* `Valuation.Integers.mem_span_singleton_pow_iff_norm_le`: `x ∈ (ϖ) ^ n` exactly when
-  `‖x‖ ≤ ‖ϖ‖ ^ n`.
-* `Valuation.Integers.exists_algebraMap_eq_of_norm_le_one` and
-  `Valuation.Integers.isLocalization_powers`: the closed unit ball of `K` is the image of `O`, and
-  `K` is the localization of `O` at the powers of any `ϖ` with `0 < ‖ϖ‖ < 1`.
-* `Valuation.Integers.radical_span_singleton_eq_of_norm_lt_one`: any two pseudouniformisers,
-  nonzero elements of norm less than one, generate ideals with the same radical.
-* `Valuation.Integers.isAdicComplete_span_singleton`: if `‖ϖ‖ < 1`, then `O` is
-  `ϖ`-adically complete.
-* `Valued.integer.isAdicComplete_maximalIdeal`: if `K` is complete and `𝒪[K]` is a discrete
-  valuation ring, then `𝒪[K]` is complete for its maximal ideal, hence a Henselian local ring
-  through `TauCeti.IsAdicComplete.henselianLocalRing`.
-* `Valuation.Integers.isAdicComplete_maximalIdeal`: if the maximal ideal of `O` is principal, then
-  `O` is complete for its maximal ideal.
-* `Valued.integer.fact_not_isUnit_natCast`, `Valued.integer.norm_natCast_lt_one` and
-  `Valued.integer.isAdicComplete_span_natCast`: if `p` is topologically nilpotent in `K`, then `p`
-  is not a unit of `𝒪[K]`; if `p` is not a unit of `𝒪[K]`, then `‖p‖ < 1`, and `𝒪[K]` is
-  `p`-adically complete when `K` is complete. These make Mathlib's tilt `PreTilt 𝒪[K] p` and its
-  untilt available.
-* `NormedField.fact_valuation_natCast_ne_one`: if `p` is not a unit of `𝒪[K]`, then
-  `NormedField.valuation p ≠ 1`, the hypothesis of Mathlib's tilt
-  `Tilt K NormedField.valuation 𝒪[K] _ p`.
+* {forward}`TauCeti.NormedField.v_eq_valuation`: the valuations {name}`Valued.v` and
+  {name}`NormedField.valuation` agree on every $`x` for any ultrametric normed field $`K`, without
+  requiring the norm to be nontrivial.
+* {forward}`Valuation.Integers.norm_algebraMap_le_one` and
+  {forward}`Valuation.Integers.norm_algebraMap_lt_one_iff`: $`O` maps into the closed unit ball, and
+  its nonunits are exactly the elements of norm less than one.
+* {forward}`Valuation.Integers.mem_span_singleton_pow_iff_norm_le`: $`x \in (\varpi)^n` exactly when
+  $`\|x\| \le \|\varpi\|^n`.
+* {forward}`Valuation.Integers.exists_algebraMap_eq_of_norm_le_one` and
+  {forward}`Valuation.Integers.isLocalization_powers`: the closed unit ball of $`K` is the image of
+  $`O`, and $`K` is the localization of $`O` at the powers of any $`\varpi` with
+  $`0 < \|\varpi\| < 1`.
+* {forward}`Valuation.Integers.radical_span_singleton_eq_of_norm_lt_one`: any two
+  pseudouniformisers, nonzero elements of norm less than one, generate ideals with the same radical.
+* {forward}`Valuation.Integers.isAdicComplete_span_singleton`: if $`\|\varpi\| < 1`, then $`O` is
+  $`\varpi`-adically complete.
+* {forward}`Valued.integer.isAdicComplete_maximalIdeal`: if $`K` is complete and $`\mathcal{O}[K]`
+  is a discrete valuation ring, then $`\mathcal{O}[K]` is complete for its maximal ideal, hence a
+  Henselian local ring through
+  {name (scope := "TauCeti.RingTheory.Henselian.Basic")}`TauCeti.IsAdicComplete.henselianLocalRing`.
+* {forward}`Valuation.Integers.isAdicComplete_maximalIdeal`: if the maximal ideal of $`O` is
+  principal, then $`O` is complete for its maximal ideal.
+* {forward}`Valued.integer.fact_not_isUnit_natCast`, {forward}`Valued.integer.norm_natCast_lt_one`
+  and {forward}`Valued.integer.isAdicComplete_span_natCast`: if $`p` is topologically nilpotent in
+  $`K`, then $`p` is not a unit of $`\mathcal{O}[K]`; if $`p` is not a unit of $`\mathcal{O}[K]`,
+  then $`\|p\| < 1`, and $`\mathcal{O}[K]` is $`p`-adically complete when $`K` is complete. These
+  make available Mathlib's tilt, the
+  {name (scope := "Mathlib.RingTheory.Perfection")}`PreTilt`
+  of $`\mathcal{O}[K]` at $`p`, and its untilt.
+* {forward}`NormedField.fact_valuation_natCast_ne_one`: if $`p` is not a unit of $`\mathcal{O}[K]`,
+  then {name}`NormedField.valuation` does not take the value one at $`p`, the hypothesis of
+  Mathlib's tilt of $`K` along {name}`NormedField.valuation`,
+  {name (scope := "Mathlib.RingTheory.Perfection")}`Tilt`
 
 ## Absolute values
 
-* `NormedField.toValuation_toAbsoluteValue`: `NormedField.valuation` is the valuation
-  `AbsoluteValue.toValuation` attached to the norm, viewed as a nonarchimedean absolute value.
-* `Valuation.isNonarchimedean_absoluteValue`: Mathlib's absolute value `Valuation.absoluteValue`
-  of a valuation of rank at most one is nonarchimedean.
-* `Valuation.norm_le_norm_iff`, `Valuation.norm_mul`, `Valuation.norm_one`,
-  `Valuation.norm_pos_iff` and `Valuation.norm_eq_zero_iff`: Mathlib's norm `Valuation.norm` of a
-  valuation of rank at most one reflects the order of the valuation, is multiplicative, and
-  vanishes exactly where the valuation does.
+* {forward}`NormedField.toValuation_toAbsoluteValue`: {name}`NormedField.valuation` is the valuation
+  {name}`AbsoluteValue.toValuation` attached to the norm, viewed as a nonarchimedean absolute value.
+* {forward}`Valuation.isNonarchimedean_absoluteValue`: Mathlib's absolute value
+  {name}`Valuation.absoluteValue` of a valuation of rank at most one is nonarchimedean.
+* {forward}`Valuation.norm_le_norm_iff`, {forward}`Valuation.norm_mul`,
+  {forward}`Valuation.norm_one`, {forward}`Valuation.norm_pos_iff` and
+  {forward}`Valuation.norm_eq_zero_iff`: Mathlib's norm {name}`Valuation.norm` of a valuation of
+  rank at most one reflects the order of the valuation, is multiplicative, and vanishes exactly
+  where the valuation does.
 -/
 
 public section
@@ -94,9 +107,9 @@ open scoped NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- On an ultrametric normed field `K` equipped with `NormedField.toValued`, `Valued.v` agrees with
-`NormedField.valuation`, without requiring the norm to be nontrivial (generalizing Mathlib's
-`NormedField.v_eq_valuation`). -/
+/-- On an ultrametric normed field {lean}`K` equipped with {name}`NormedField.toValued`,
+{name}`Valued.v` agrees with {name}`NormedField.valuation`, without requiring the norm to be
+nontrivial (generalizing Mathlib's {name}`NormedField.v_eq_valuation`). -/
 @[simp]
 theorem TauCeti.NormedField.v_eq_valuation (x : K) : Valued.v x = NormedField.valuation x := rfl
 
@@ -119,8 +132,8 @@ theorem norm_algebraMap_lt_one_iff (hv : (NormedField.valuation (K := K)).Intege
     coe_nnNorm]
   exact ⟨ne_of_lt, (hv.norm_algebraMap_le_one x).lt_of_ne⟩
 
-/-- In the ring of integers of a nonarchimedean normed field, `x` lies in `(ϖ) ^ n` exactly when
-`‖x‖ ≤ ‖ϖ‖ ^ n`. -/
+/-- In the ring of integers of a nonarchimedean normed field, {lean}`x` lies in $`(\varpi)^n`
+exactly when $`\|x\| \le \|\varpi\|^n`. -/
 theorem mem_span_singleton_pow_iff_norm_le (hv : (NormedField.valuation (K := K)).Integers O)
     {ϖ x : O} {n : ℕ} :
     x ∈ Ideal.span {ϖ} ^ n ↔ ‖algebraMap O K x‖ ≤ ‖algebraMap O K ϖ‖ ^ n := by
@@ -140,7 +153,7 @@ theorem exists_algebraMap_eq_of_norm_le_one (hv : (NormedField.valuation (K := K
   hv.exists_of_le_one (by simpa [NormedField.valuation_apply, ← NNReal.coe_le_coe] using hx)
 
 /-- A nonarchimedean normed field is the localization of its integers at the powers of an element
-`ϖ` with `0 < ‖ϖ‖ < 1`. -/
+{lean}`ϖ` with $`0 < \|\varpi\| < 1`. -/
 theorem isLocalization_powers (hv : (NormedField.valuation (K := K)).Integers O) {ϖ : O}
     (hϖ : ϖ ≠ 0) (hϖ₁ : ‖algebraMap O K ϖ‖ < 1) : IsLocalization (Submonoid.powers ϖ) K where
   map_units := by
@@ -161,9 +174,9 @@ theorem powers_le_nonZeroDivisors (hv : (NormedField.valuation (K := K)).Integer
   haveI := hv.isDomain
   powers_le_nonZeroDivisors_of_noZeroDivisors hϖ
 
-/-- In the ring of integers of a nonarchimedean normed field, an element `ϖ` of norm less than one
-lies in the radical of the principal ideal generated by any nonzero `ϖ'`: some power of `ϖ` has
-norm at most `‖ϖ'‖`, so is divisible by `ϖ'`. -/
+/-- In the ring of integers of a nonarchimedean normed field, an element {lean}`ϖ` of norm less than
+one lies in the radical of the principal ideal generated by any nonzero {lean}`ϖ'`: some power of
+{lean}`ϖ` has norm at most $`\|\varpi'\|`, so is divisible by {lean}`ϖ'`. -/
 theorem mem_radical_span_singleton_of_norm_lt_one
     (hv : (NormedField.valuation (K := K)).Integers O) {ϖ ϖ' : O}
     (hϖ : ‖algebraMap O K ϖ‖ < 1) (hϖ' : ϖ' ≠ 0) : ϖ ∈ (Ideal.span {ϖ'}).radical := by
@@ -173,7 +186,7 @@ theorem mem_radical_span_singleton_of_norm_lt_one
   exact ⟨n, Ideal.mem_span_singleton.mpr <| hv.dvd_iff_le.mpr <| by
     simpa [← NNReal.coe_le_coe] using hn.le⟩
 
-/-- **Pseudouniformisers generate ideals with the same radical.** In the ring of integers of a
+/-- *Pseudouniformisers generate ideals with the same radical.* In the ring of integers of a
 nonarchimedean normed field, two nonzero elements of norm less than one each divide a power of the
 other. -/
 theorem radical_span_singleton_eq_of_norm_lt_one
@@ -188,8 +201,8 @@ theorem radical_span_singleton_eq_of_norm_lt_one
 
 variable [CompleteSpace K]
 
-/-- **The ring of integers of a complete nonarchimedean field is `ϖ`-adically complete** for
-every `ϖ` of norm less than one. -/
+/-- *The ring of integers of a complete nonarchimedean field is {lean}`ϖ`-adically complete* for
+every {lean}`ϖ` of norm less than one. -/
 theorem isAdicComplete_span_singleton (hv : (NormedField.valuation (K := K)).Integers O)
     {ϖ : O} (hϖ : ‖algebraMap O K ϖ‖ < 1) : IsAdicComplete (Ideal.span {ϖ}) O := by
   have hhaus : IsHausdorff (Ideal.span {ϖ}) O := by
@@ -221,8 +234,8 @@ theorem isAdicComplete_span_singleton (hv : (NormedField.valuation (K := K)).Int
     exact ⟨l, fun n ↦ by simpa [dist_eq_norm] using hdist n⟩
   exact {}
 
-/-- **The ring of integers of a complete nonarchimedean field is complete for a principal maximal
-ideal.** This applies in particular when `O` is a discrete valuation ring. -/
+/-- *The ring of integers of a complete nonarchimedean field is complete for a principal maximal
+ideal.* This applies in particular when {lean}`O` is a discrete valuation ring. -/
 theorem isAdicComplete_maximalIdeal [IsLocalRing O]
     (hv : (NormedField.valuation (K := K)).Integers O)
     (h : (IsLocalRing.maximalIdeal O).IsPrincipal) :
@@ -241,10 +254,12 @@ open scoped NormedField
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [IsDiscreteValuationRing 𝒪[K]]
 
-/-- If `K` is a complete nonarchimedean field whose ring of integers `𝒪[K]` is a discrete
-valuation ring, then `𝒪[K]` is complete for its maximal ideal: the maximal ideal is generated by a
-uniformiser, which has norm less than one. In particular `𝒪[K]` is a Henselian local ring, through
-`TauCeti.IsAdicComplete.henselianLocalRing`. -/
+/-- If {lean}`K` is a complete nonarchimedean field whose ring of integers $`\mathcal{O}[K]` is a
+discrete valuation ring, then $`\mathcal{O}[K]` is complete for its maximal ideal: the maximal ideal
+is generated by a uniformiser, which has norm less than one. In particular $`\mathcal{O}[K]` is a
+Henselian local ring, through
+{name (scope := "TauCeti.RingTheory.Henselian.Basic")}`TauCeti.IsAdicComplete.henselianLocalRing`.
+-/
 instance isAdicComplete_maximalIdeal : IsAdicComplete (IsLocalRing.maximalIdeal 𝒪[K]) 𝒪[K] := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
   rw [hϖ.maximalIdeal_eq]
@@ -268,31 +283,37 @@ open scoped NormedField
 
 variable {p : ℕ} {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- If `p` is topologically nilpotent in the nonarchimedean field `K`, then `p` is not a unit of
-`𝒪[K]`, as `‖p‖ < 1`; so for a prime `p` Mathlib's tilt `PreTilt 𝒪[K] p` is a ring of
-characteristic `p`. -/
+/-- If {lean}`p` is topologically nilpotent in the nonarchimedean field {lean}`K`, then {lean}`p` is
+not a unit of $`\mathcal{O}[K]`, as $`\|p\| < 1`; so for a prime {lean}`p` Mathlib's tilt
+{name (scope := "Mathlib.RingTheory.Perfection")}`PreTilt`
+of $`\mathcal{O}[K]` at {lean}`p` is a ring of characteristic {lean}`p`. -/
 instance fact_not_isUnit_natCast [hp : Fact (IsTopologicallyNilpotent (p : K))] :
     Fact ¬IsUnit (p : 𝒪[K]) :=
   ⟨(Valuation.integer.integers (NormedField.valuation (K := K))).norm_algebraMap_lt_one_iff.mp <| by
     simpa using (TauCeti.isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul
       fun x n _ ↦ norm_pow x n).mp hp.out⟩
 
-/-- If `p` is not a unit of the valuation ring `𝒪[K]` of the nonarchimedean field `K`, then
-`‖p‖ < 1`. -/
+/-- If {lean}`p` is not a unit of the valuation ring $`\mathcal{O}[K]` of the nonarchimedean field
+{lean}`K`, then $`\|p\| < 1`. -/
 theorem norm_natCast_lt_one [h : Fact ¬IsUnit (p : 𝒪[K])] : ‖(p : K)‖ < 1 := by
   simpa using
     (Valuation.integer.integers (NormedField.valuation (K := K))).norm_algebraMap_lt_one_iff.2 h.out
 
-/-- If `p` is not a unit of the valuation ring `𝒪[K]` of the nonarchimedean field `K`, then
-`‖p‖ < 1`, so `p` does not have valuation one; this is the hypothesis of Mathlib's
-`Tilt K NormedField.valuation 𝒪[K] _ p`. -/
+/-- If {lean}`p` is not a unit of the valuation ring $`\mathcal{O}[K]` of the nonarchimedean field
+{lean}`K`, then $`\|p\| < 1`, so {lean}`p` does not have valuation one; this is the hypothesis of
+Mathlib's tilt of {lean}`K` along {name}`NormedField.valuation`,
+{name (scope := "Mathlib.RingTheory.Perfection")}`Tilt`
+-/
 instance _root_.NormedField.fact_valuation_natCast_ne_one [Fact ¬IsUnit (p : 𝒪[K])] :
     Fact (NormedField.valuation (p : K) ≠ 1) :=
   ⟨fun h ↦ (norm_natCast_lt_one (p := p) (K := K)).ne <| by
     simpa using congrArg ((↑) : NNReal → ℝ) h⟩
 
-/-- If `K` is complete and `p` is not a unit of `𝒪[K]`, then `𝒪[K]` is `p`-adically complete, as
-`‖p‖ < 1`; so for a prime `p` the untilt `PreTilt 𝒪[K] p → 𝒪[K]` is defined. -/
+/-- If {lean}`K` is complete and {lean}`p` is not a unit of $`\mathcal{O}[K]`, then
+$`\mathcal{O}[K]` is {lean}`p`-adically complete, as $`\|p\| < 1`; so for a prime {lean}`p` the
+untilt, from
+{name (scope := "Mathlib.RingTheory.Perfection")}`PreTilt`
+of $`\mathcal{O}[K]` at {lean}`p` to $`\mathcal{O}[K]`, is defined. -/
 instance isAdicComplete_span_natCast [CompleteSpace K] [Fact ¬IsUnit (p : 𝒪[K])] :
     IsAdicComplete (Ideal.span {(p : 𝒪[K])}) 𝒪[K] :=
   (Valuation.integer.integers (NormedField.valuation (K := K))).isAdicComplete_span_singleton <| by

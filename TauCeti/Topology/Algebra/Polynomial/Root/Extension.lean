@@ -12,6 +12,9 @@ public import TauCeti.Topology.ClusterSet
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import TauCeti.Analysis.Polynomial.CauchyBound
 import TauCeti.Topology.Algebra.Polynomial.Root.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous extension of polynomial root sections
@@ -22,27 +25,28 @@ set is preconnected and is contained in the finite root set of the specializatio
 singleton. No simplicity or constant multiplicity of the roots is required: roots may merge at the
 boundary.
 
-Over any proper normed field `K` (such as `ℝ` or `ℂ`), the same argument applies locally at an
-individual frontier point `x ∈ closure U`, or along any subset `B ⊆ closure U`, using only
-coefficient convergence and a degree bound along `𝓝[U] x` together with local boundedness of the
-root section near `x`. When the nearby degrees along `U` do not exceed `(p x).natDegree` (in
-particular for monic or constant-degree families), `TauCeti.eventually_norm_le_of_isRoot` supplies
-local boundedness automatically from Cauchy's root bound without any bounded-image assumption on
-the section.
+Over any proper normed field $`K` (such as $`\mathbb{R}` or $`\mathbb{C}`), the same argument
+applies locally at an individual frontier point $`x \in \operatorname{closure}(U)`, or along any
+subset $`B \subseteq \operatorname{closure}(U)`, using only coefficient convergence and a degree
+bound along $`\mathcal{N}[U] x` together with local boundedness of the root section near $`x`. When
+the nearby degrees along $`U` do not exceed {name}`Polynomial.natDegree` of $`p(x)` (in particular
+for monic or constant-degree families), {name}`TauCeti.eventually_norm_le_of_isRoot` supplies local
+boundedness automatically from Cauchy's root bound without any bounded-image assumption on the
+section.
 
-The coefficients lie in a commutative ring `R`, an integral domain wherever root sets must be
-finite. The cluster-set lemmas need only a `T1` topology on `R` and continuity of polynomial
-evaluation at the approach point; the extension theorem takes `R` to be a proper metric space,
+The coefficients lie in a commutative ring $`R`, an integral domain wherever root sets must be
+finite. The cluster-set lemmas need only a $`T_1` topology on $`R` and continuity of polynomial
+evaluation at the approach point; the extension theorem takes $`R` to be a proper metric space,
 so that a bounded root section has compact closure. Both the real and the complex case are
 covered.
 
-The extension is Mathlib's `extendFrom`. In the global bounded case, joint continuity of
+The extension is Mathlib's {name}`extendFrom`. In the global bounded case, joint continuity of
 polynomial evaluation is the only continuity assumption on the polynomial family; this allows
 families restricted to closed parameter sets as well as bounded-degree families with continuous
 coefficients.
 
 This supplies both the bounded-section extension argument used in semialgebraic triangulation
-(Bochnak, Coste and Roy, *Real Algebraic Geometry*, §9.2) and the frontier root-matching step
+(Bochnak, Coste and Roy, _Real Algebraic Geometry_, §9.2) and the frontier root-matching step
 for polynomial stacks over open decompositions where ambient polynomial data are only defined on
 an open neighborhood of the strata.
 -/
@@ -53,10 +57,11 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- A cluster value of an eventual polynomial root section at `x` along `U` is a root of `p x`
-whenever the coefficients up to a local degree bound `d` converge along `𝓝[U] x` to those of
-`p x`. Unlike `TauCeti.eval_eq_zero_of_mem_clusterSetOn`, no joint continuity of evaluation
-is required. -/
+/-- A cluster value of an eventual polynomial root section at {lean}`x` along {lean}`U` is a root of
+{lean}`p x` whenever the coefficients up to a local degree bound {lean}`d` converge along
+$`\mathcal{N}[U] x` to those of {lean}`p x`. Unlike
+{forward}`TauCeti.eval_eq_zero_of_mem_clusterSetOn`, no joint continuity of evaluation is required.
+-/
 theorem eval_eq_zero_of_mem_clusterSetOn_of_tendsto_coeff
     {X R : Type*} [TopologicalSpace X] [Semiring R] [TopologicalSpace R]
     [IsTopologicalSemiring R] [T1Space R] {U : Set X}
@@ -80,10 +85,11 @@ section NormedField
 variable {X K : Type*} [TopologicalSpace X] [NormedField K] [ProperSpace K]
   {U : Set X} {p : X → Polynomial K} {f : X → K} {x : X}
 
-/-- Over a proper normed field `K`, a continuous root section on `U` that is eventually bounded
-along `𝓝[U] x` converges along `𝓝[U] x` to a root of `p x`, provided `x ∈ closure U`, `U` has
-preconnected approach regions at `x`, `p x ≠ 0`, and the coefficients of `p` up to a local degree
-bound converge along `𝓝[U] x` to those of `p x`. -/
+/-- Over a proper normed field {lean}`K`, a continuous root section on {lean}`U` that is eventually
+bounded along $`\mathcal{N}[U] x` converges along $`\mathcal{N}[U] x` to a root of {lean}`p x`,
+provided {lean}`x ∈ closure U`, {lean}`U` has preconnected approach regions at {lean}`x`,
+{lean}`p x ≠ 0`, and the coefficients of {lean}`p` up to a local degree bound converge along
+$`\mathcal{N}[U] x` to those of {lean}`p x`. -/
 theorem exists_tendsto_nhdsWithin_of_isRoot_of_eventually_norm_le {d : ℕ}
     (hx : x ∈ closure U) (hconn : IsPreconnectedApproachAt U x)
     (hf : ContinuousOn f U) (hroot : ∀ᶠ y in 𝓝[U] x, (p y).eval (f y) = 0)
@@ -119,10 +125,11 @@ theorem exists_tendsto_nhdsWithin_of_isRoot_of_eventually_norm_le {d : ℕ}
     exact mem_singleton t
   exact ⟨t, eval_eq_zero_of_mem_clusterSetOn_of_tendsto_coeff hcoeff hdeg hdeg₀ hroot ht_mem, htU⟩
 
-/-- Over a proper normed field `K`, a continuous root section on `U` converges along `𝓝[U] x` to a
-root of `p x` whenever `x ∈ closure U`, `U` has preconnected approach regions at `x`, `p x ≠ 0`,
-the coefficients of `p` up to `(p x).natDegree` converge along `𝓝[U] x` to those of `p x`, and the
-nearby degrees along `U` do not exceed `(p x).natDegree`. No boundedness assumption on the root
+/-- Over a proper normed field {lean}`K`, a continuous root section on {lean}`U` converges along
+$`\mathcal{N}[U] x` to a root of {lean}`p x` whenever {lean}`x ∈ closure U`, {lean}`U` has
+preconnected approach regions at {lean}`x`, {lean}`p x ≠ 0`, the coefficients of {lean}`p` up to
+{lean}`(p x).natDegree` converge along $`\mathcal{N}[U] x` to those of {lean}`p x`, and the nearby
+degrees along {lean}`U` do not exceed {lean}`(p x).natDegree`. No boundedness assumption on the root
 section is needed. -/
 theorem exists_tendsto_nhdsWithin_of_isRoot
     (hx : x ∈ closure U) (hconn : IsPreconnectedApproachAt U x)
@@ -133,9 +140,10 @@ theorem exists_tendsto_nhdsWithin_of_isRoot
   exists_tendsto_nhdsWithin_of_isRoot_of_eventually_norm_le hx hconn hf hroot hcoeff hdeg le_rfl
     hne (eventually_norm_le_of_isRoot hne hcoeff hdeg hroot)
 
-/-- Over a proper normed field `K`, under local coefficient convergence without degree increase at
-`x ∈ closure U` where `p x ≠ 0` and `U` has preconnected approach regions, a continuous root
-section `f` on `U` tends along `𝓝[U] x` to `extendFrom U f x`. -/
+/-- Over a proper normed field {lean}`K`, under local coefficient convergence without degree
+increase at $`x \in \operatorname{closure}(U)` where {lean}`p x ≠ 0` and {lean}`U` has preconnected
+approach regions, a continuous root section {lean}`f` on {lean}`U` tends along $`\mathcal{N}[U] x`
+to $`\operatorname{extendFrom}(U, f, x)`. -/
 theorem tendsto_extendFrom_of_isRoot
     (hx : x ∈ closure U) (hconn : IsPreconnectedApproachAt U x)
     (hf : ContinuousOn f U) (hroot : ∀ᶠ y in 𝓝[U] x, (p y).eval (f y) = 0)
@@ -145,9 +153,9 @@ theorem tendsto_extendFrom_of_isRoot
   obtain ⟨t, _, ht⟩ := exists_tendsto_nhdsWithin_of_isRoot hx hconn hf hroot hcoeff hdeg hne
   exact tendsto_extendFrom ⟨t, ht⟩
 
-/-- Over a proper normed field `K`, under local coefficient convergence without degree increase at
-`x ∈ closure U` where `p x ≠ 0` and `U` has preconnected approach regions, `extendFrom U f x` is a
-root of `p x`. -/
+/-- Over a proper normed field {lean}`K`, under local coefficient convergence without degree
+increase at {lean}`x ∈ closure U` where {lean}`p x ≠ 0` and {lean}`U` has preconnected approach
+regions, {lean}`extendFrom U f x` is a root of {lean}`p x`. -/
 theorem eval_extendFrom_eq_zero_of_isRoot
     (hx : x ∈ closure U) (hconn : IsPreconnectedApproachAt U x)
     (hf : ContinuousOn f U) (hroot : ∀ᶠ y in 𝓝[U] x, (p y).eval (f y) = 0)
@@ -157,9 +165,10 @@ theorem eval_extendFrom_eq_zero_of_isRoot
   obtain ⟨t, ht0, ht⟩ := exists_tendsto_nhdsWithin_of_isRoot hx hconn hf hroot hcoeff hdeg hne
   rwa [extendFrom_eq hx ht]
 
-/-- Over a proper normed field `K`, along any subset `B ⊆ closure U` where `U` has preconnected
-approach regions, `p` is nonzero, and the coefficients up to `(p x).natDegree` converge along
-`𝓝[U] x` without degree increase, `extendFrom U f` is continuous on `B`. -/
+/-- Over a proper normed field {lean}`K`, along any subset $`B \subseteq \operatorname{closure}(U)`
+where {lean}`U` has preconnected approach regions, {lean}`p` is nonzero, and the coefficients up to
+{lean}`(p x).natDegree` converge along $`\mathcal{N}[U] x` without degree increase,
+$`\operatorname{extendFrom}(U, f)` is continuous on {lean}`B`. -/
 theorem continuousOn_extendFrom_of_isRoot_of_subset_closure {B : Set X} (hB : B ⊆ closure U)
     (hconn : ∀ x ∈ B, IsPreconnectedApproachAt U x)
     (hf : ContinuousOn f U) (hroot : ∀ y ∈ U, (p y).eval (f y) = 0)

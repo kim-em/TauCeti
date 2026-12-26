@@ -13,54 +13,61 @@ import TauCeti.Topology.CellularSet.InverseSet.Sphere
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.Sphere.Stereographic
 import TauCeti.Topology.Compactification.OnePoint.Collapse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compact space covered by two Euclidean open sets is a sphere
 
-Let `X` be a compact Hausdorff space covered by two open sets `U` and `V`, each homeomorphic to a
-real normed space `E` of dimension `m > 0`. Then `X` is homeomorphic to the sphere `Sᵐ`
-(`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). This is the topological form of
-Milnor's recognition of spheres (Milnor 1959, Theorem 1 (3) and Corollary 1; Rosen 1960, Lemma 1),
-and it is what identifies a closed manifold carrying a function with exactly two critical points,
-possibly degenerate, with a sphere.
+Let $`X` be a compact Hausdorff space covered by two open sets $`U` and $`V`, each homeomorphic to a
+real normed space $`E` of dimension $`m > 0`. Then $`X` is homeomorphic to the sphere $`S^m`
+({forward}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). This is the topological form
+of Milnor's recognition of spheres (Milnor 1959, Theorem 1 (3) and Corollary 1; Rosen 1960, Lemma
+1), and it is what identifies a closed manifold carrying a function with exactly two critical
+points, possibly degenerate, with a sphere.
 
-The proof collapses the complement `C = X \ U` to a point. The collapse `X → OnePoint U` is
-continuous, and `OnePoint U ≃ₜ OnePoint E` is the sphere `Sᵐ`. Since `C` is a compact subset of
-`V ≃ₜ E`, it lies in the open unit ball of suitably scaled coordinates `κ : E → V`. It remains to
-see that `C` is cellular in these coordinates, for then collapsing it does not change `X`
-(`TauCeti.IsCellularSet.nonempty_homeomorph_onePoint`).
+The proof collapses the complement $`C = X \setminus U` to a point. The collapse
+{forward_lean}`X → OnePoint U` is continuous, and
+$`\operatorname{OnePoint}(U) \simeq_{t} \operatorname{OnePoint}(E)` is the sphere $`S^m`. Since $`C`
+is a compact subset of $`V \simeq_{t} E`, it lies in the open unit ball of suitably scaled
+coordinates $`\kappa : E \to V`. It remains to see that $`C` is cellular in these coordinates, for
+then collapsing it does not change $`X`
+({forward}`TauCeti.IsCellularSet.nonempty_homeomorph_onePoint`).
 
-The collapse restricted to the closed unit ball of `E`, read through `κ`, maps the ball into `Sᵐ`
-and is injective off `C`; so `C` is the only inverse set of a map of an `m`-cell into `Sᵐ`, and it
-is cellular by M. Brown's theorem on inverse sets
-(`TauCeti.isCellularSet_closedBall_inter_preimage`).
+The collapse restricted to the closed unit ball of $`E`, read through $`\kappa`, maps the ball into
+$`S^m` and is injective off $`C`; so $`C` is the only inverse set of a map of an $`m`-cell into
+$`S^m`, and it is cellular by M. Brown's theorem on inverse sets
+({name}`TauCeti.isCellularSet_closedBall_inter_preimage`).
 
-Conversely, the sphere `Sᵐ` has such a cover: the complement of any point of `Sᵐ` is homeomorphic
-to `ℝᵐ` (`TauCeti.nonempty_homeomorph_sphere_compl_singleton`), so the complements of two antipodal
-points, the poles, cover `Sᵐ` (`TauCeti.exists_two_euclidean_opens_sphere`). Hence for `m > 0` a
-space is homeomorphic to `Sᵐ` exactly when it is compact, Hausdorff and covered by two open sets
-homeomorphic to `ℝᵐ` (`TauCeti.nonempty_homeomorph_sphere_iff_exists_two_euclidean_opens`). The
-examples at the end of the file show that neither `m > 0` nor compactness can be dropped: a point
-is covered twice by `ℝ⁰` but is not `S⁰`, and `ℝᵐ` is covered twice by itself but is not compact.
+Conversely, the sphere $`S^m` has such a cover: the complement of any point of $`S^m` is
+homeomorphic to $`\mathbb{R}^m` ({name}`TauCeti.nonempty_homeomorph_sphere_compl_singleton`), so the
+complements of two antipodal points, the poles, cover $`S^m`
+({name}`TauCeti.exists_two_euclidean_opens_sphere`). Hence for $`m > 0` a space is homeomorphic to
+$`S^m` exactly when it is compact, Hausdorff and covered by two open sets homeomorphic to
+$`\mathbb{R}^m` ({forward}`TauCeti.nonempty_homeomorph_sphere_iff_exists_two_euclidean_opens`). The
+examples at the end of the file show that neither $`m > 0` nor compactness can be dropped: a point
+is covered twice by $`\mathbb{R}^0` but is not $`S^0`, and $`\mathbb{R}^m` is covered twice by
+itself but is not compact.
 
 ## Main results
 
-* `TauCeti.IsCellularSet.nonempty_homeomorph_onePoint`: if the complement of an open set `U` of a
-  compact Hausdorff space `X` is cellular in Euclidean coordinates, then `X` is the one-point
-  compactification of `U`.
-* `TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`: a compact Hausdorff space covered
-  by two open sets homeomorphic to `ℝᵐ`, `m > 0`, is homeomorphic to `Sᵐ`.
-* `TauCeti.nonempty_homeomorph_sphere_iff_exists_two_euclidean_opens`: for `m > 0`, a space is
-  homeomorphic to `Sᵐ` if and only if it is compact, Hausdorff and covered by two open sets
-  homeomorphic to `ℝᵐ`.
+* {forward}`TauCeti.IsCellularSet.nonempty_homeomorph_onePoint`: if the complement of an open set
+  $`U` of a compact Hausdorff space $`X` is cellular in Euclidean coordinates, then $`X` is the
+  one-point compactification of $`U`.
+* {forward}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`: a compact Hausdorff space
+  covered by two open sets homeomorphic to $`\mathbb{R}^m`, $`m > 0`, is homeomorphic to $`S^m`.
+* {forward}`TauCeti.nonempty_homeomorph_sphere_iff_exists_two_euclidean_opens`: for $`m > 0`, a
+  space is homeomorphic to $`S^m` if and only if it is compact, Hausdorff and covered by two open
+  sets homeomorphic to $`\mathbb{R}^m`.
 
 ## References
 
-* J. Milnor, *Sommes de variétés différentiables et structures différentiables des sphères*,
+* J. Milnor, _Sommes de variétés différentiables et structures différentiables des sphères_,
   Bull. Soc. Math. France 87 (1959), 439–444, Theorem 1 and Corollary 1.
-* R. H. Rosen, *A weak form of the star conjecture for manifolds*, Notices Amer. Math. Soc. 7
+* R. H. Rosen, _A weak form of the star conjecture for manifolds_, Notices Amer. Math. Soc. 7
   (1960), abstract 570-28, p. 380, Lemma 1.
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorems 2 and 3.
 -/
 
@@ -72,10 +79,11 @@ namespace TauCeti
 
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **A cellular complement of an open set.** Let `U` be an open subset of a compact Hausdorff
-space `X` whose complement is the image of a cellular set `A ⊆ E` under an open embedding
-`κ : E → X` of a finite-dimensional real normed space. Then `X` is homeomorphic to the one-point
-compactification of `U`: collapsing `X \ U` to a point does not change `X`. -/
+/-- *A cellular complement of an open set.* Let {lean}`U` be an open subset of a compact Hausdorff
+space {lean}`X` whose complement is the image of a cellular set $`A \subseteq E` under an open
+embedding $`\kappa : E \to X` of a finite-dimensional real normed space. Then {lean}`X` is
+homeomorphic to the one-point compactification of {lean}`U`: collapsing $`X \setminus U` to a point
+does not change {lean}`X`. -/
 theorem IsCellularSet.nonempty_homeomorph_onePoint [FiniteDimensional ℝ E] [CompactSpace X]
     [T2Space X] {U : Set X} (hU : IsOpen U) {A : Set E} (hA : IsCellularSet E A) {κ : E → X}
     (hκ : IsOpenEmbedding κ) (hAU : κ '' A = Uᶜ) : Nonempty (X ≃ₜ OnePoint U) := by
@@ -93,9 +101,9 @@ theorem IsCellularSet.nonempty_homeomorph_onePoint [FiniteDimensional ℝ E] [Co
     exact ⟨x, onePointCollapse_of_notMem_range (by rwa [Subtype.range_coe])⟩
   | coe u => exact ⟨u, onePointCollapse_apply Subtype.val_injective id u⟩
 
-/-- The complement of `U` read in coordinates `κ` which carry the open unit ball over it is
-cellular. It is the only inverse set of the collapse of `X \ U` to `∞`, restricted to the closed
-unit ball, so this is M. Brown's theorem on inverse sets. -/
+/-- The complement of {lean}`U` read in coordinates {lean}`κ` which carry the open unit ball over it
+is cellular. It is the only inverse set of the collapse of $`X \setminus U` to $`\infty`, restricted
+to the closed unit ball, so this is M. Brown's theorem on inverse sets. -/
 private theorem exists_isCellularSet_image_eq_compl [FiniteDimensional ℝ E] [T2Space X]
     {U : Set X} (hU : IsOpen U) (eU : U ≃ₜ E) {κ : E → X}
     (hκ : IsOpenEmbedding κ) (hUκ : Uᶜ ⊆ κ '' ball 0 1) (hne : Uᶜ.Nonempty) :
@@ -128,13 +136,13 @@ private theorem exists_isCellularSet_image_eq_compl [FiniteDimensional ℝ E] [T
     obtain ⟨v, hv, rfl⟩ := hUκ hx
     exact ⟨v, ⟨ball_subset_closedBall hv, (hfy v).2 hx⟩, rfl⟩
 
-/-- **A compact space covered by two Euclidean open sets is a sphere.** Let `X` be a compact
-Hausdorff space covered by two open sets `U` and `V`, each homeomorphic to a real normed space `E`
-of dimension `m > 0`. Then `X` is homeomorphic to the unit sphere of any real normed space of
-dimension `m + 1` (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1).
+/-- *A compact space covered by two Euclidean open sets is a sphere.* Let {lean}`X` be a compact
+Hausdorff space covered by two open sets {lean}`U` and {lean}`V`, each homeomorphic to a real normed
+space {lean}`E` of dimension $`m > 0`. Then {lean}`X` is homeomorphic to the unit sphere of any real
+normed space of dimension $`m + 1` (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1).
 
-Neither `m > 0` nor compactness can be dropped: a point is covered twice by `ℝ⁰` and is not `S⁰`,
-and `ℝᵐ` is covered by two copies of itself but is not compact. -/
+Neither $`m > 0` nor compactness can be dropped: a point is covered twice by $`\mathbb{R}^0` and is
+not $`S^0`, and $`\mathbb{R}^m` is covered by two copies of itself but is not compact. -/
 theorem nonempty_homeomorph_sphere_of_two_euclidean_opens [CompactSpace X] [T2Space X]
     {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) (eU : U ≃ₜ E)
     (eV : V ≃ₜ E) (hE : 0 < finrank ℝ E) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -173,14 +181,14 @@ section Converse
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Recognition of the topological sphere.** A space `X` is homeomorphic to the sphere `Sᵐ`,
-`m > 0`, if and only if it is a compact Hausdorff space covered by two open sets, each
-homeomorphic to a real normed space `E` of dimension `m`. Here `Sᵐ` is the unit sphere of any real
-normed space of dimension `m + 1`.
+/-- *Recognition of the topological sphere.* A space {lean}`X` is homeomorphic to the sphere $`S^m`,
+$`m > 0`, if and only if it is a compact Hausdorff space covered by two open sets, each homeomorphic
+to a real normed space {lean}`E` of dimension $`m`. Here $`S^m` is the unit sphere of any real
+normed space of dimension $`m + 1`.
 
-The reverse direction is `TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`; the forward
-direction carries over the cover of `Sᵐ` by the complements of its two poles
-(`TauCeti.exists_two_euclidean_opens_sphere`). -/
+The reverse direction is {name}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`; the
+forward direction carries over the cover of $`S^m` by the complements of its two poles
+({name}`TauCeti.exists_two_euclidean_opens_sphere`). -/
 theorem nonempty_homeomorph_sphere_iff_exists_two_euclidean_opens (hE : 0 < finrank ℝ E)
     (hEF : finrank ℝ F = finrank ℝ E + 1) :
     Nonempty (X ≃ₜ sphere (0 : F) 1) ↔ CompactSpace X ∧ T2Space X ∧

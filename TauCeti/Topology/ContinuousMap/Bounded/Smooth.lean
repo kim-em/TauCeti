@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Topology.ContinuousMap.Bounded.ZeroAtInfty
 public import TauCeti.Analysis.Calculus.ContDiff.BoundedDerivatives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bounded functions with bounded derivatives
 
 The smooth functions with globally bounded derivatives of each order form a vector subspace
-`TauCeti.smoothBoundedDerivatives` of `E → F`, and hence a vector subspace of bounded uniformly
-continuous functions. Each derivative has its own bound; no common bound
-across orders is required. This is the natural smooth test space for graph approximation of
-diffusion generators in supremum norm, where compactly supported functions need not be dense.
+{name}`TauCeti.smoothBoundedDerivatives` of $`E \to F`, and hence a vector subspace of bounded
+uniformly continuous functions. Each derivative has its own bound; no common bound across orders is
+required. This is the natural smooth test space for graph approximation of diffusion generators in
+supremum norm, where compactly supported functions need not be dense.
 
 The smooth compactly supported functions form a smaller subspace,
-`BoundedContinuousFunction.smoothCompactlySupportedSubmodule`, contained in the former
-(`smoothCompactlySupportedSubmodule_le_smoothBoundedDerivativesSubmodule`, in the
-`BoundedContinuousFunction` namespace). On a noncompact space, and for nontrivial `F`, it is not
-dense
-(`BoundedContinuousFunction.not_dense_smoothCompactlySupportedSubmodule`), since its elements
-vanish at infinity while the nonzero constants do not.
+{forward}`BoundedContinuousFunction.smoothCompactlySupportedSubmodule`, contained in the former
+({forward (full := BoundedContinuousFunction.smoothCompactlySupportedSubmodule_le_smoothBoundedDerivativesSubmodule)}`smoothCompactlySupportedSubmodule_le_smoothBoundedDerivativesSubmodule`,
+in the {name}`BoundedContinuousFunction` namespace). On a noncompact space, and for nontrivial $`F`,
+it is not dense ({forward}`BoundedContinuousFunction.not_dense_smoothCompactlySupportedSubmodule`),
+since its elements vanish at infinity while the nonzero constants do not.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜]
 namespace BoundedContinuousFunction
 
 /-- Smooth bounded uniformly continuous functions whose derivatives of every order are bounded,
-the preimage of `TauCeti.smoothBoundedDerivatives` under the coercion to functions. The bounds
+the preimage of {name}`TauCeti.smoothBoundedDerivatives` under the coercion to functions. The bounds
 may depend on the derivative order. -/
 noncomputable def smoothBoundedDerivativesSubmodule :
     Submodule 𝕜 (uniformContinuousSubmodule 𝕜 E F) :=
@@ -78,9 +80,9 @@ theorem smoothCompactlySupportedSubmodule_le_smoothBoundedDerivativesSubmodule :
   exact ⟨hf.1, fun m => (hf.1.continuous_iteratedFDeriv (by simp)).bounded_above_of_compact_support
     (hf.2.iteratedFDeriv m)⟩
 
-/-- **Smooth compactly supported functions are not dense among bounded uniformly continuous
-functions** on a noncompact space, when `F` has a nonzero vector: their uniform limits vanish at
-infinity, while the nonzero constants do not. -/
+/-- *Smooth compactly supported functions are not dense among bounded uniformly continuous
+functions* on a noncompact space, when {lean}`F` has a nonzero vector: their uniform limits vanish
+at infinity, while the nonzero constants do not. -/
 theorem not_dense_smoothCompactlySupportedSubmodule [NoncompactSpace E] [Nontrivial F] :
     ¬ Dense (smoothCompactlySupportedSubmodule 𝕜 E F : Set (uniformContinuousSubmodule 𝕜 E F)) :=
   not_dense_of_forall_tendsto_cocompact fun _ hf =>

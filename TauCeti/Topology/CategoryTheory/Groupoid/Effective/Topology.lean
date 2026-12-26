@@ -8,30 +8,33 @@ module
 public import Mathlib.Topology.LocalAtTarget
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Basic
 public import TauCeti.Topology.CategoryTheory.Functor.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arrow topology of the effective quotient
 
-The total arrows of `EffectiveQuotient C` carry the quotient topology of the total arrows of
-`C`. For an étale topological groupoid the arrow projection is an open quotient map and a
-local homeomorphism. Source and target remain local homeomorphisms, and properness of the
+The total arrows of {name}`TauCeti.EffectiveQuotient` of $`C` carry the quotient topology of the
+total arrows of $`C`. For an étale topological groupoid the arrow projection is an open quotient
+map and a local homeomorphism. Source and target remain local homeomorphisms, and properness of the
 source-target map descends. Thus passing to germs preserves the local topology of arrow
 charts, while identifying ineffective labels globally. The quotient is a topological groupoid,
 and its only ineffective arrows are units.
 
-No Hausdorffness or properness is needed for the local-homeomorphism statements. Second
-countability descends directly along the open arrow quotient. The effective arrow space is
-Hausdorff precisely when the object space is Hausdorff and the ineffective arrows of `C` form
-a closed set (`TauCeti.EffectiveQuotient.t2Space_arrows_iff`). Because only unit arrows remain
+No Hausdorffness or properness is needed for the local-homeomorphism statements. Second countability
+descends directly along the open arrow quotient. The effective arrow space is Hausdorff precisely
+when the object space is Hausdorff and the ineffective arrows of $`C` form a closed set
+({forward}`TauCeti.EffectiveQuotient.t2Space_arrows_iff`). Because only unit arrows remain
 ineffective in the quotient, its ineffective kernels are trivial
-(`TauCeti.EffectiveQuotient.ineffectiveKernel_eq_bot`). Moreover, for any groupoid whose total
-arrows carry a topology, effective reduction is idempotent
-(`TauCeti.EffectiveQuotient.isEquivalence_toEffectiveQuotient`).
+({forward}`TauCeti.EffectiveQuotient.ineffectiveKernel_eq_bot`). Moreover, for any groupoid whose
+total arrows carry a topology, effective reduction is idempotent
+({forward}`TauCeti.EffectiveQuotient.isEquivalence_toEffectiveQuotient`).
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -263,7 +266,7 @@ theorem secondCountableTopology_arrows [SecondCountableTopology (Quiver.Total C)
     SecondCountableTopology (Quiver.Total (EffectiveQuotient C)) :=
   (isOpenQuotientMap_mapTotal hs).secondCountableTopology
 
-/-- **Separation of the effective arrow space.** For an étale topological groupoid, the total
+/-- *Separation of the effective arrow space.* For an étale topological groupoid, the total
 arrow space of its effective quotient is Hausdorff if and only if the object space is Hausdorff
 and the ineffective arrows form a closed set. -/
 theorem t2Space_arrows_iff :
@@ -336,14 +339,14 @@ theorem ineffectiveKernel_eq_bot (y : EffectiveQuotient C) :
   obtain ⟨rfl, -, hhom⟩ := Quiver.Total.mk.inj hz.symm
   exact Aut.ext (Iso.ext (eq_of_heq hhom))
 
-/-- The ineffective-kernel order on objects of the effective quotient is identically `1`. -/
+/-- The ineffective-kernel order on objects of the effective quotient is identically $`1`. -/
 theorem card_ineffectiveKernel_eq_one (y : EffectiveQuotient C) :
     letI := isTopologicalGroupoid hs
     Nat.card (ineffectiveKernel (isLocalHomeomorph_source hs) y) = 1 := by
   let := isTopologicalGroupoid hs
   simp [ineffectiveKernel_eq_bot hs y]
 
-/-- The coarse ineffective-kernel order on the effective quotient is identically `1`. -/
+/-- The coarse ineffective-kernel order on the effective quotient is identically $`1`. -/
 @[simp]
 theorem coarseCardIneffectiveKernel_eq_one
     (q : _root_.Quotient (isIsomorphicSetoid (EffectiveQuotient C))) :
@@ -377,8 +380,8 @@ instance faithful_toEffectiveQuotient :
     (𝟭 (EffectiveQuotient C)) hrel).faithful_of_comp
 
 omit hs [TopologicalSpace C] [IsTopologicalGroupoid C] in
-/-- **Idempotence of effective reduction.** Applying `toEffectiveQuotient` a second time gives an
-equivalence of categories. -/
+/-- *Idempotence of effective reduction.* Applying {name}`toEffectiveQuotient` a second time gives
+an equivalence of categories. -/
 instance isEquivalence_toEffectiveQuotient :
     (toEffectiveQuotient (EffectiveQuotient C)).IsEquivalence :=
   {}

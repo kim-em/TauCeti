@@ -9,6 +9,8 @@ public import TauCeti.Topology.ContinuousMap.CompactConvergence.Dense
 public import Mathlib.Topology.ContinuousMap.Polynomial
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
+set_option doc.verso true
+
 /-!
 # Polynomial approximation on compact subsets of the real line
 

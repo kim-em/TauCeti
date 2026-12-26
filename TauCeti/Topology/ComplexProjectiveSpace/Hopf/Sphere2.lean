@@ -11,47 +11,55 @@ import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The higher homotopy groups of `S²` and the Hopf map `S³ → S²`
+# The higher homotopy groups of $`S^2` and the Hopf map $`S^3 \to S^2`
 
-The Hopf map `h : S³ → S²` (`TauCeti.hopfSphere2`) is the Hopf fibration `S³ → CP¹` followed by
-the homeomorphism `CP¹ ≃ₜ S²` (`TauCeti.ComplexProjectiveSpace.homeomorphSphere2`). Its fibres are
-circles, whose homotopy groups vanish above degree one, so the exact homotopy sequence of the Hopf
-fibration makes `h` induce isomorphisms
+The Hopf map $`h : S^3 \to S^2` ({name}`TauCeti.hopfSphere2`) is the Hopf fibration $`S^3 \to CP^1`
+followed by the homeomorphism $`CP^1 \simeq_{t} S^2`
+({name}`TauCeti.ComplexProjectiveSpace.homeomorphSphere2`). Its fibres are circles, whose homotopy
+groups vanish above degree one, so the exact homotopy sequence of the Hopf fibration makes $`h`
+induce isomorphisms
 
-`π_k(S³) ≅ π_k(S²)` for every `k ≥ 3`
+$`\pi_k(S^3) \cong \pi_k(S^2)` for every $`k \ge 3`
 
-(`TauCeti.bijective_homotopyGroupMap_hopfSphere2`, `TauCeti.hopfSphere2HomotopyGroupMulEquiv`).
-Here `π_k` is modelled on the cube `I^N` for any finite type `N` of cardinality `k`, such as `Fin k`
-in Mathlib's notation `π_ k`.
+({forward}`TauCeti.bijective_homotopyGroupMap_hopfSphere2`,
+{forward}`TauCeti.hopfSphere2HomotopyGroupMulEquiv`). Here $`\pi_k` is modelled on the cube $`I^N`
+for any finite type $`N` of cardinality $`k`, such as {forward_lean}`Fin k` in Mathlib's notation
+$`\pi_k`.
 
-In degree three the source is `π₃(S³) ≅ ℤ`, so
+In degree three the source is $`\pi_3(S^3) \cong \mathbb{Z}`, so
 
-`π₃(S²) ≅ ℤ`
+$`\pi_3(S^2) \cong \mathbb{Z}`
 
-at every base point (`TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`). So, unlike its
-homology, the homotopy of `S²` does not vanish above its dimension. The bound `k ≥ 3` is needed:
-in degree two the same exact sequence gives instead the boundary isomorphism
-`π₂(CP¹) ≅ π₁(S¹)` (`TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`), while `π₂(S³)`
-vanishes.
+at every base point ({forward}`TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`). So,
+unlike its homology, the homotopy of $`S^2` does not vanish above its dimension. The bound
+$`k \ge 3` is needed: in degree two the same exact sequence gives instead the boundary isomorphism
+$`\pi_2(CP^1) \cong \pi_1(S^1)` ({name}`TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`), while
+$`\pi_2(S^3)` vanishes.
 
 ## Main declarations
 
-* `TauCeti.bijective_homotopyGroupMap_hopfSphere2`: the Hopf map induces a bijection
-  `π_k(S³) → π_k(S²)` for `k ≥ 3`.
-* `TauCeti.hopfSphere2HomotopyGroupMulEquiv`: the induced isomorphism of homotopy groups.
-* `TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`: `π₃(S²) ≅ ℤ`.
-* `TauCeti.hopfSphere2Hom_mem_serreFibrations`: the Hopf map `S³ → S²` is a Serre fibration.
-* `TauCeti.isHurewiczFibration_hopfSphere2`: it is a Hurewicz fibration.
-* `TauCeti.hopfSphere2FiberHomeomorph`: its fibres are circles, those of the Hopf fibration
-  `S³ → CP¹` (`TauCeti.preimage_hopfSphere2_singleton`).
+* {forward}`TauCeti.bijective_homotopyGroupMap_hopfSphere2`: the Hopf map induces a bijection
+  $`\pi_k(S^3) \to \pi_k(S^2)` for $`k \ge 3`.
+* {forward}`TauCeti.hopfSphere2HomotopyGroupMulEquiv`: the induced isomorphism of homotopy groups.
+* {forward}`TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`:
+  $`\pi_3(S^2) \cong \mathbb{Z}`.
+* {forward}`TauCeti.hopfSphere2Hom_mem_serreFibrations`: the Hopf map $`S^3 \to S^2` is a Serre
+  fibration.
+* {forward}`TauCeti.isHurewiczFibration_hopfSphere2`: it is a Hurewicz fibration.
+* {forward}`TauCeti.hopfSphere2FiberHomeomorph`: its fibres are circles, those of the Hopf fibration
+  $`S^3 \to CP^1` ({forward}`TauCeti.preimage_hopfSphere2_singleton`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Example 4.45 (the Hopf
-  fibration and `π₃(S²) ≅ ℤ`) and Theorem 4.41 (the exact homotopy sequence of a fibration).
-* H. Hopf, *Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche*, Math. Ann.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Example 4.45 (the Hopf
+  fibration and $`\pi_3(S^2) \cong \mathbb{Z}`) and Theorem 4.41 (the exact homotopy sequence of a
+  fibration).
+* H. Hopf, _Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche_, Math. Ann.
   104 (1931), 637–665.
 -/
 
@@ -68,8 +76,9 @@ universe w
 
 open ComplexProjectiveSpace
 
-/-- **`π_k(S³) ≅ π_k(S²)` for `k ≥ 3`.** The Hopf map induces a bijection on the homotopy groups
-modelled on `I^N` for every finite type `N` with at least three elements, at every base point. -/
+/-- *$`\pi_k(S^3) \cong \pi_k(S^2)` for $`k \ge 3`.* The Hopf map induces a bijection on the
+homotopy groups modelled on $`I^N` for every finite type {lean}`N` with at least three elements, at
+every base point. -/
 theorem bijective_homotopyGroupMap_hopfSphere2 {N : Type*} [Finite N] (hN : 3 ≤ Nat.card N)
     (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     Function.Bijective (HomotopyGroup.map (N := N) hopfSphere2 (rfl : hopfSphere2 v = _)) := by
@@ -86,8 +95,8 @@ theorem bijective_homotopyGroupMap_hopfSphere2 {N : Type*} [Finite N] (hN : 3 �
   exact (HomotopyGroup.homeomorphEquivOfEq homeomorphSphere2
     (homeomorphSphere2_mk v)).bijective.comp (bijective_homotopyGroupMap_mk v)
 
-/-- For `k ≥ 3`, the isomorphism `π_k(S³, v) ≃* π_k(S², h v)` induced by the Hopf map `h`, with
-`π_k` modelled on `I^N` for a finite type `N` of cardinality `k`. -/
+/-- For $`k \ge 3`, the isomorphism $`\pi_k(S^3, v) \simeq_{*} \pi_k(S^2, h(v))` induced by the Hopf
+map $`h`, with $`\pi_k` modelled on $`I^N` for a finite type {lean}`N` of cardinality $`k`. -/
 def hopfSphere2HomotopyGroupMulEquiv {N : Type*} [Finite N] [DecidableEq N] [Nonempty N]
     (hN : 3 ≤ Nat.card N) (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     HomotopyGroup N (sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) v ≃*
@@ -102,8 +111,8 @@ theorem hopfSphere2HomotopyGroupMulEquiv_apply {N : Type*} [Finite N] [Decidable
     hopfSphere2HomotopyGroupMulEquiv hN v a = HomotopyGroup.map hopfSphere2 rfl a :=
   (rfl)
 
-/-- **`π₃(S²) ≅ ℤ`**, at every base point of the two-sphere: the Hopf map identifies `π₃(S²)` with
-`π₃(S³)`, which is infinite cyclic. -/
+/-- *$`\pi_3(S^2) \cong \mathbb{Z}`*, at every base point of the two-sphere: the Hopf map identifies
+$`\pi_3(S^2)` with $`\pi_3(S^3)`, which is infinite cyclic. -/
 theorem nonempty_addEquiv_int_homotopyGroup_three_sphere2 (x : Sphere2) :
     Nonempty (Additive (π_ 3 Sphere2 x) ≃+ ℤ) := by
   obtain ⟨v, rfl⟩ := hopfSphere2_surjective x
@@ -116,13 +125,14 @@ theorem nonempty_addEquiv_int_homotopyGroup_three_sphere2 (x : Sphere2) :
 
 /-! ### The Hopf map as a fibration -/
 
-/-- The Hopf map `S³ → S²` (`TauCeti.hopfSphere2`), as a morphism of topological spaces. -/
+/-- The Hopf map $`S^3 \to S^2` ({name}`TauCeti.hopfSphere2`), as a morphism of topological spaces.
+-/
 abbrev hopfSphere2Hom : TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) ⟶ TopCat.of Sphere2 :=
   TopCat.ofHom hopfSphere2
 
 open CategoryTheory in
-/-- **The Hopf map `S³ → S²` is a Serre fibration**: it is the Hopf fibration `S³ → CP¹` followed
-by the homeomorphism `CP¹ ≃ₜ S²`. -/
+/-- *The Hopf map $`S^3 \to S^2` is a Serre fibration*: it is the Hopf fibration $`S^3 \to CP^1`
+followed by the homeomorphism $`CP^1 \simeq_{t} S^2`. -/
 theorem hopfSphere2Hom_mem_serreFibrations : TopCat.serreFibrations hopfSphere2Hom := by
   have : hopfHom 1 ≫ (TopCat.isoOfHomeo homeomorphSphere2).hom = hopfSphere2Hom := by
     ext v : 1
@@ -130,10 +140,10 @@ theorem hopfSphere2Hom_mem_serreFibrations : TopCat.serreFibrations hopfSphere2H
   rw [← this]
   exact MorphismProperty.RespectsIso.postcomp _ _ _ (mk_mem_serreFibrations 1)
 
-/-- **The Hopf map `S³ → S²` is a Hurewicz fibration**, for test spaces in every universe: it is
-the Hopf fibration `S³ → CP¹`, a Hurewicz fibration
-(`TauCeti.ComplexProjectiveSpace.isHurewiczFibration_mk`), followed by the homeomorphism
-`CP¹ ≃ₜ S²`. -/
+/-- *The Hopf map $`S^3 \to S^2` is a Hurewicz fibration*, for test spaces in every universe: it is
+the Hopf fibration $`S^3 \to CP^1`, a Hurewicz fibration
+({name}`TauCeti.ComplexProjectiveSpace.isHurewiczFibration_mk`), followed by the homeomorphism
+$`CP^1 \simeq_{t} S^2`. -/
 theorem isHurewiczFibration_hopfSphere2 : IsHurewiczFibration.{w} hopfSphere2 := by
   have : (hopfSphere2 : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 → Sphere2) =
       homeomorphSphere2 ∘ mk 1 :=
@@ -141,24 +151,26 @@ theorem isHurewiczFibration_hopfSphere2 : IsHurewiczFibration.{w} hopfSphere2 :=
   rw [this]
   exact homeomorphSphere2.isHurewiczFibration.comp (isHurewiczFibration_mk 1)
 
-/-- The fibre of the Hopf map `S³ → S²` over `x` is the fibre of the Hopf fibration `S³ → CP¹`
-over the point of `CP¹` corresponding to `x` under `CP¹ ≃ₜ S²`. -/
+/-- The fibre of the Hopf map $`S^3 \to S^2` over {lean}`x` is the fibre of the Hopf fibration
+$`S^3 \to CP^1` over the point of $`CP^1` corresponding to {lean}`x` under $`CP^1 \simeq_{t} S^2`.
+-/
 theorem preimage_hopfSphere2_singleton (x : Sphere2) :
     hopfSphere2 ⁻¹' {x} = mk 1 ⁻¹' {homeomorphSphere2.symm x} := by
   ext w
   simp [homeomorphSphere2.eq_symm_apply]
 
-/-- **The fibres of the Hopf map `S³ → S²` are circles**: the fibre over `x` is homeomorphic to the
-unit circle, through the orbit map `u ↦ u • v` of a point `v` of the fibre. It is the fibre of the
-Hopf fibration `S³ → CP¹` (`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`), carried along
-`CP¹ ≃ₜ S²` (`TauCeti.preimage_hopfSphere2_singleton`). -/
+/-- *The fibres of the Hopf map $`S^3 \to S^2` are circles*: the fibre over {lean}`x` is
+homeomorphic to the unit circle, through the orbit map $`u \mapsto u \cdot v` of a point {lean}`v`
+of the fibre. It is the fibre of the Hopf fibration $`S^3 \to CP^1`
+({name}`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`), carried along $`CP^1 \simeq_{t} S^2`
+({name}`TauCeti.preimage_hopfSphere2_singleton`). -/
 def hopfSphere2FiberHomeomorph {x : Sphere2} (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1)
     (hv : hopfSphere2 v = x) : sphere (0 : ℂ) 1 ≃ₜ (hopfSphere2 ⁻¹' {x} : Set _) :=
   (hopfFiberHomeomorph v).trans (Homeomorph.setCongr (by
     rw [preimage_hopfSphere2_singleton, ← hv, homeomorphSphere2_symm_hopfSphere2]))
 
 /-- The homeomorphism of the unit circle with a fibre of the Hopf map is the orbit map
-`u ↦ u • v`. -/
+$`u \mapsto u \cdot v`. -/
 @[simp]
 theorem coe_hopfSphere2FiberHomeomorph_apply {x : Sphere2}
     (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (hv : hopfSphere2 v = x)
@@ -166,7 +178,7 @@ theorem coe_hopfSphere2FiberHomeomorph_apply {x : Sphere2}
     (hopfSphere2FiberHomeomorph v hv u : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) = u • v :=
   coe_hopfFiberHomeomorph_apply v u
 
-/-- The unit `1` of the circle corresponds to `v` itself in the fibre of the Hopf map. -/
+/-- The unit $`1` of the circle corresponds to {lean}`v` itself in the fibre of the Hopf map. -/
 @[simp]
 theorem hopfSphere2FiberHomeomorph_one {x : Sphere2}
     (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (hv : hopfSphere2 v = x) :

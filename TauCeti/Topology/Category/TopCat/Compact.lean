@@ -9,47 +9,53 @@ public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import TauCeti.Topology.UnitInterval.PathConnected
 public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Topology.Category.TopCat.Limits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact subsets of colimits in `TopCat`
+# Compact subsets of colimits in {name}`TopCat`
 
-A space built as a sequential colimit of `T1` spaces along injective maps, such as the skeletal
+A space built as a sequential colimit of $`T_1` spaces along injective maps, such as the skeletal
 filtration of the realization of a simplicial space, carries the final topology of its stages.
 This file shows that compact subsets of such a colimit cannot spread over infinitely many stages,
 and that the final topology is compactly generated as soon as the stages are.
 
-* In the colimit of any diagram of `T1` spaces, a set whose preimage in every stage is finite is
-  closed (`CategoryTheory.Limits.IsColimit.isClosed_of_forall_finite_preimage`), and since the
+* In the colimit of any diagram of $`T_1` spaces, a set whose preimage in every stage is finite is
+  closed ({name}`CategoryTheory.Limits.IsColimit.isClosed_of_forall_finite_preimage`), and since the
   same holds for all of its subsets, it is discrete
-  (`TauCeti.TopCat.isDiscrete_of_forall_finite_preimage`).
-* For a sequence of `T1` spaces along injective maps, every compact subset of the colimit lies in
-  the image of one stage (`TauCeti.TopCat.exists_subset_range_ι_of_isCompact`). If the maps from
-  the stages to the colimit are embeddings, the maps of the sequence are injective
-  (`TauCeti.TopCat.injective_map_of_injective_ι_app`), and every continuous map from a compact
-  space into the colimit therefore factors continuously through one stage
-  (`TauCeti.TopCat.exists_lift_of_compactSpace`). This supplies the compact-support hypothesis
-  of `TauCeti.isColimitMapCoconeToSSet` and `TauCeti.isColimitMapCoconeSingularHomology`, so
-  that singular chains and singular homology of such a colimit are computed stagewise. A compact
+  ({forward}`TauCeti.TopCat.isDiscrete_of_forall_finite_preimage`).
+* For a sequence of $`T_1` spaces along injective maps, every compact subset of the colimit lies in
+  the image of one stage ({forward}`TauCeti.TopCat.exists_subset_range_ι_of_isCompact`). If the maps
+  from the stages to the colimit are embeddings, the maps of the sequence are injective
+  ({forward}`TauCeti.TopCat.injective_map_of_injective_ι_app`), and every continuous map from a
+  compact space into the colimit therefore factors continuously through one stage
+  ({forward}`TauCeti.TopCat.exists_lift_of_compactSpace`). This supplies the compact-support
+  hypothesis of
+  {name (scope := "TauCeti.AlgebraicTopology.Singular.DirectedUnion")}`TauCeti.isColimitMapCoconeToSSet`
+  and
+  {name (scope := "TauCeti.AlgebraicTopology.Singular.DirectedUnion")}`TauCeti.isColimitMapCoconeSingularHomology`,
+  so that singular chains and singular homology of such a colimit are computed stagewise. A compact
   path-connected subset of the path component of a base point even lies in the image of the path
   component of the base point of one stage
-  (`TauCeti.TopCat.exists_subset_image_pathComponent_of_isCompact`), so the same holds for the
-  parts of the stages over these path components.
-* A colimit of compactly generated spaces in `TopCat` is compactly generated
-  (`TauCeti.TopCat.uCompactlyGeneratedSpace_of_isColimit`), so such a colimit needs no
+  ({forward}`TauCeti.TopCat.exists_subset_image_pathComponent_of_isCompact`), so the same holds for
+  the parts of the stages over these path components.
+* A colimit of compactly generated spaces in {name}`TopCat` is compactly generated
+  ({forward}`TauCeti.TopCat.uCompactlyGeneratedSpace_of_isColimit`), so such a colimit needs no
   replacement of its topology by the associated compactly generated one.
 
-For the compactness statement, a compact set `K` meeting points outside every stage contains a
-sequence of points `x k` lying in a stage of strictly increasing index `n (k + 1)` but outside the
-stage of index `n k`. Every stage meets the set of these points in finitely many of them, so the
-set is closed and discrete in the colimit, and as a closed subset of `K` it is compact, hence
+For the compactness statement, a compact set $`K` meeting points outside every stage contains a
+sequence of points $`x(k)` lying in a stage of strictly increasing index $`n(k + 1)` but outside the
+stage of index $`n(k)`. Every stage meets the set of these points in finitely many of them, so the
+set is closed and discrete in the colimit, and as a closed subset of $`K` it is compact, hence
 finite, which is impossible.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition A.1, that a compact subset of a CW complex meets only finitely many cells.
-* M. Hovey, *Model Categories*, Mathematical Surveys and Monographs 63, American Mathematical
-  Society, 1999, Section 2.4, on compact spaces and sequential colimits of `T1` spaces.
+* M. Hovey, _Model Categories_, Mathematical Surveys and Monographs 63, American Mathematical
+  Society, 1999, Section 2.4, on compact spaces and sequential colimits of $`T_1` spaces.
 -/
 
 public section
@@ -64,7 +70,7 @@ section Colimit
 
 variable {J : Type w} [Category.{w'} J] {F : J ⥤ TopCat.{u}} {c : Cocone F}
 
-/-- In the colimit of a diagram of `T1` spaces in `TopCat`, a set meeting every stage in
+/-- In the colimit of a diagram of $`T_1` spaces in {name}`TopCat`, a set meeting every stage in
 finitely many points is discrete. -/
 theorem isDiscrete_of_forall_finite_preimage [∀ j, T1Space (F.obj j)] (hc : IsColimit c)
     {S : Set c.pt} (hS : ∀ j, (c.ι.app j ⁻¹' S).Finite) : IsDiscrete S :=
@@ -72,13 +78,13 @@ theorem isDiscrete_of_forall_finite_preimage [∀ j, T1Space (F.obj j)] (hc : Is
     ⟨t, hc.isClosed_of_forall_finite_preimage fun j ↦ (hS j).subset (preimage_mono ht),
       inter_eq_left.2 ht⟩
 
-/-- If the maps from the objects of a diagram in `TopCat` to the vertex of a cocone are injective,
-then so are the maps of the diagram. -/
+/-- If the maps from the objects of a diagram in {name}`TopCat` to the vertex of a cocone are
+injective, then so are the maps of the diagram. -/
 theorem injective_map_of_injective_ι_app (hι : ∀ j, Function.Injective (c.ι.app j)) {i j : J}
     (f : i ⟶ j) : Function.Injective (F.map f) :=
   ((hι j).of_comp_iff _).1 (by rw [← TopCat.coe_comp, c.w]; exact hι i)
 
-/-- A colimit of compactly generated spaces in `TopCat` is compactly generated. -/
+/-- A colimit of compactly generated spaces in {name}`TopCat` is compactly generated. -/
 theorem uCompactlyGeneratedSpace_of_isColimit [∀ j, UCompactlyGeneratedSpace.{v} (F.obj j)]
     (hc : IsColimit c) : UCompactlyGeneratedSpace.{v} c.pt :=
   uCompactlyGeneratedSpace_of_isClosed fun s hs ↦ (TopCat.isClosed_iff_of_isColimit _ hc s).2
@@ -90,8 +96,8 @@ section Sequential
 
 variable {F : ℕ ⥤ TopCat.{u}} {c : Cocone F}
 
-/-- In a sequential colimit of `T1` spaces in `TopCat` along injective maps, every compact subset
-lies in the image of a single stage. -/
+/-- In a sequential colimit of $`T_1` spaces in {name}`TopCat` along injective maps, every compact
+subset lies in the image of a single stage. -/
 theorem exists_subset_range_ι_of_isCompact
     (hF : ∀ ⦃i j : ℕ⦄ (hij : i ≤ j), Function.Injective (F.map (homOfLE hij)))
     [∀ n, T1Space (F.obj n)] (hc : IsColimit c) {K : Set c.pt} (hK : IsCompact K) :
@@ -128,8 +134,9 @@ theorem exists_subset_range_ι_of_isCompact
   exact infinite_range_of_injective hinj
     (hcpt.finite (isDiscrete_of_forall_finite_preimage hc hfin))
 
-/-- In a sequential colimit of `T1` spaces in `TopCat` whose maps from the stages are embeddings,
-every continuous map from a compact space factors continuously through a single stage. -/
+/-- In a sequential colimit of $`T_1` spaces in {name}`TopCat` whose maps from the stages are
+embeddings, every continuous map from a compact space factors continuously through a single stage.
+-/
 theorem exists_lift_of_compactSpace [∀ n, T1Space (F.obj n)] (hc : IsColimit c)
     (hι : ∀ n, IsEmbedding (c.ι.app n)) {X : Type*} [TopologicalSpace X] [CompactSpace X]
     (g : C(X, c.pt)) : ∃ n, ∃ g' : C(X, F.obj n), (c.ι.app n).hom.comp g' = g := by
@@ -140,10 +147,10 @@ theorem exists_lift_of_compactSpace [∀ n, T1Space (F.obj n)] (hc : IsColimit c
   have hfg : c.ι.app n ∘ f = g := funext hf
   exact ⟨n, ⟨f, (hι n).isInducing.continuous_iff.2 (hfg ▸ g.continuous)⟩, ContinuousMap.ext hf⟩
 
-/-- In a sequential colimit of `T1` spaces in `TopCat` whose maps from the stages are embeddings,
-let `b n` be points of the stages with a common image `x` in the colimit. Then every compact
-path-connected subset of the path component of `x` lies in the image of the path component of
-`b n` in a single stage `n`. -/
+/-- In a sequential colimit of $`T_1` spaces in {name}`TopCat` whose maps from the stages are
+embeddings, let $`b(n)` be points of the stages with a common image {lean}`x` in the colimit. Then
+every compact path-connected subset of the path component of {lean}`x` lies in the image of the path
+component of $`b(n)` in a single stage $`n`. -/
 theorem exists_subset_image_pathComponent_of_isCompact [∀ n, T1Space (F.obj n)]
     (hc : IsColimit c) (hι : ∀ n, IsEmbedding (c.ι.app n)) {b : ∀ n, F.obj n} {x : c.pt}
     (hb : ∀ n, c.ι.app n (b n) = x) {K : Set c.pt} (hK : IsCompact K) (hK' : IsPathConnected K)

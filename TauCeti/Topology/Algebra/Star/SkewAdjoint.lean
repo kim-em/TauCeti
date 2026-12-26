@@ -11,20 +11,24 @@ public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew-adjoint elements of a topological star group
 
 In a Hausdorff additive group with continuous negation and continuous star operation, the
-skew-adjoint elements `{x | star x = -x}` form a closed subgroup
-(`TauCeti.isClosed_skewAdjoint`). In particular they form a locally compact group when the
+skew-adjoint elements {lean}`{x | star x = -x}` form a closed subgroup
+({forward}`TauCeti.isClosed_skewAdjoint`). In particular they form a locally compact group when the
 ambient group is locally compact, which is what a Haar measure on them needs.
 
 ## Main results
 
-* `TauCeti.isClosed_skewAdjoint`: the skew-adjoint elements form a closed set.
-* `skewAdjoint.instLocallyCompactSpace`, `skewAdjoint.instSecondCountableTopology`: they form a
-  locally compact (resp. second countable) space when the ambient space does.
+* {forward}`TauCeti.isClosed_skewAdjoint`: the skew-adjoint elements form a closed set.
+* {forward}`skewAdjoint.instLocallyCompactSpace`,
+  {forward}`skewAdjoint.instSecondCountableTopology`: they form a locally compact (resp. second
+  countable) space when the ambient space does.
 -/
 
 public section
@@ -48,7 +52,7 @@ instance skewAdjoint.instLocallyCompactSpace [LocallyCompactSpace R] :
 
 /-- The skew-adjoint elements of a second countable topological star group form a second
 countable space. Mathlib's subtype instance is stated for sets, so typeclass search does not find
-it for the additive subgroup `skewAdjoint R` directly. -/
+it for the additive subgroup {lean}`skewAdjoint R` directly. -/
 instance skewAdjoint.instSecondCountableTopology {R : Type*} [AddCommGroup R] [StarAddMonoid R]
     [TopologicalSpace R] [SecondCountableTopology R] : SecondCountableTopology (skewAdjoint R) :=
   TopologicalSpace.Subtype.secondCountableTopology _

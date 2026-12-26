@@ -10,47 +10,54 @@ public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 public import TauCeti.Topology.Algebra.Quaternion.Symplectic.FirstColumn
 public import TauCeti.Topology.Homotopy.SerreFibration.Connected
 public import TauCeti.Topology.Homotopy.SerreFibration.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectivity and homotopy stability of the compact symplectic groups
 
-The first-column projection `Sp(n + 1) → S^(4n + 3)` is locally trivial with fibre `Sp(n)`
-(`TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`), and hence a Serre fibration
-(`TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`). Every base sphere `S^(4n + 3)`
-(`n ≥ 0`) has real dimension at least `3`, so it is `2`-connected
-(`TauCeti.subsingleton_homotopyGroup_sphere_piLp_quaternion`).
+The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is locally trivial with fibre
+$`\operatorname{Sp}(n)` ({name}`TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`), and
+hence a Serre fibration ({name}`TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`). Every
+base sphere $`S^{4n + 3}` ($`n \ge 0`) has real dimension at least $`3`, so it is $`2`-connected
+({name}`TauCeti.subsingleton_homotopyGroup_sphere_piLp_quaternion`).
 
-Starting from the one-point group `Sp(0)`, induction along the fibration tower
-`Sp(0) → Sp(1) → Sp(2) → ⋯` shows that the compact symplectic group
-`Sp(ι) = unitary (Matrix ι ι ℍ)` is `2`-connected for every finite index type `ι`
-(`TauCeti.subsingleton_homotopyGroup_unitary_matrix_quaternion`), and in particular simply
+Starting from the one-point group $`\operatorname{Sp}(0)`, induction along the fibration tower
+$`\operatorname{Sp}(0) \to \operatorname{Sp}(1) \to \operatorname{Sp}(2) \to \cdots` shows that the
+compact symplectic group $`\operatorname{Sp}(\iota)` = {forward_lean}`unitary (Matrix ι ι ℍ)` is
+$`2`-connected for every finite index type $`\iota`
+({forward}`TauCeti.subsingleton_homotopyGroup_unitary_matrix_quaternion`), and in particular simply
 connected — hence path-connected and connected
-(`TauCeti.instSimplyConnectedSpaceUnitaryMatrixQuaternion`).
+({forward}`TauCeti.instSimplyConnectedSpaceUnitaryMatrixQuaternion`).
 
-Furthermore, since `S^(4n + 3)` is `(4n + 2)`-connected, the long exact homotopy sequence of the
-first-column fibration implies that the block-diagonal embedding `Sp(n) → Sp(n + 1)`,
-`B ↦ diag(1, B)`, is `(4n + 2)`-connected (`TauCeti.isNConnected_unitaryOneBlockSucc_quaternion`):
-it induces bijections on `π_k` for `k < 4n + 2` and a surjection for `k = 4n + 2`.
+Furthermore, since $`S^{4n + 3}` is $`(4n + 2)`-connected, the long exact homotopy sequence of the
+first-column fibration implies that the block-diagonal embedding
+$`\operatorname{Sp}(n) \to \operatorname{Sp}(n + 1)`, $`B \mapsto \operatorname{diag}(1, B)`, is
+$`(4n + 2)`-connected ({forward}`TauCeti.isNConnected_unitaryOneBlockSucc_quaternion`): it induces
+bijections on $`\pi_k` for $`k < 4n + 2` and a surjection for $`k = 4n + 2`.
 
 ## Main results
 
-* `TauCeti.subsingleton_homotopyGroup_unitary_matrix_quaternion`: `unitary (Matrix ι ι ℍ)` is
-  `2`-connected (`π_N(Sp(ι), A)` is trivial whenever `Nat.card N ≤ 2`).
-* `TauCeti.instSimplyConnectedSpaceUnitaryMatrixQuaternion`: `unitary (Matrix ι ι ℍ)` is simply
-  connected (and hence path-connected and connected) for every finite index type `ι`.
-* `TauCeti.isNConnected_unitaryOneBlockSucc_quaternion`: the block-diagonal embedding
-  `Sp(n) → Sp(n + 1)` is `(4n + 2)`-connected.
+* {forward}`TauCeti.subsingleton_homotopyGroup_unitary_matrix_quaternion`:
+  $`\operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H}))` is $`2`-connected
+  ($`\pi_N(\operatorname{Sp}(\iota), A)` is trivial whenever {forward_lean}`Nat.card N ≤ 2`).
+* {forward}`TauCeti.instSimplyConnectedSpaceUnitaryMatrixQuaternion`:
+  $`\operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H}))` is simply connected
+  (and hence path-connected and connected) for every finite index type $`\iota`.
+* {forward}`TauCeti.isNConnected_unitaryOneBlockSucc_quaternion`: the block-diagonal embedding
+  $`\operatorname{Sp}(n) \to \operatorname{Sp}(n + 1)` is $`(4n + 2)`-connected.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.6 and §25.4.
-* C. Chevalley, *Theory of Lie Groups I*, Princeton University Press, 1946, Chapter II, §VIII,
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.6 and §25.4.
+* C. Chevalley, _Theory of Lie Groups I_, Princeton University Press, 1946, Chapter II, §VIII,
   Theorem 5.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2, Theorem 4.41 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2, Theorem 4.41 and
   Example 4.55.
 * The fibre-inclusion stability argument follows
-  `TauCeti.Matrix.SpecialOrthogonalGroup.isNConnected_fromBlocksOne` in
-  `TauCeti.Topology.Grassmannian.StiefelFibration.Stability`.
+  {name (scope := "TauCeti.Topology.Grassmannian.StiefelFibration.Stability")}`TauCeti.Matrix.SpecialOrthogonalGroup.isNConnected_fromBlocksOne`
+  in {module -checked}`TauCeti.Topology.Grassmannian.StiefelFibration.Stability`.
 -/
 
 public section
@@ -75,8 +82,9 @@ private theorem subsingleton_homotopyGroup_unitary_matrix_fin_quaternion
       (subsingleton_homotopyGroup_sphere_piLp_quaternion (by simp; omega) _)
       (subsingleton_homotopyGroup_unitary_matrix_fin_quaternion hN n)
 
-/-- **The compact symplectic group `Sp(ι)` is `2`-connected**: its homotopy set `π_N(Sp(ι), A)` is
-trivial whenever `Nat.card N ≤ 2` (in particular `π₀`, `π₁`, and `π₂` vanish at every basepoint). -/
+/-- *The compact symplectic group $`\operatorname{Sp}(\iota)` is $`2`-connected*: its homotopy set
+$`\pi_N(\operatorname{Sp}(\iota), A)` is trivial whenever {lean}`Nat.card N ≤ 2` (in particular
+$`\pi_0`, $`\pi_1`, and $`\pi_2` vanish at every basepoint). -/
 theorem subsingleton_homotopyGroup_unitary_matrix_quaternion
     {ι : Type*} [Fintype ι] [DecidableEq ι] {N : Type*} (hN : Nat.card N ≤ 2)
     (A : unitary (Matrix ι ι ℍ)) :
@@ -89,8 +97,8 @@ theorem subsingleton_homotopyGroup_unitary_matrix_quaternion
   have := subsingleton_homotopyGroup_unitary_matrix_fin_quaternion hN (Fintype.card ι) (e A)
   exact (HomotopyGroup.homeomorphEquiv (N := N) e A).subsingleton
 
-/-- **The compact symplectic group `Sp(ι)` is simply connected** (and therefore path-connected and
-connected) for every finite index type `ι`. -/
+/-- *The compact symplectic group $`\operatorname{Sp}(\iota)` is simply connected* (and therefore
+path-connected and connected) for every finite index type {lean}`ι`. -/
 instance instSimplyConnectedSpaceUnitaryMatrixQuaternion
     {ι : Type*} [Fintype ι] [DecidableEq ι] :
     SimplyConnectedSpace (unitary (Matrix ι ι ℍ)) := by
@@ -104,9 +112,10 @@ instance instSimplyConnectedSpaceUnitaryMatrixQuaternion
     HomotopyGroup.pi1EquivFundamentalGroup.symm.subsingleton
   exact simplyConnectedSpace_of_subsingleton_fundamentalGroup (1 : unitary (Matrix ι ι ℍ))
 
-/-- **Homotopy stability of the compact symplectic groups.** The block-diagonal embedding
-`Sp(n) → Sp(n + 1)`, `B ↦ diag(1, B)`, is `(4n + 2)`-connected: it induces bijections on `π_k` for
-`k < 4n + 2` and a surjection for `k = 4n + 2`. -/
+/-- *Homotopy stability of the compact symplectic groups.* The block-diagonal embedding
+$`\operatorname{Sp}(n) \to \operatorname{Sp}(n + 1)`, $`B \mapsto \operatorname{diag}(1, B)`, is
+$`(4n + 2)`-connected: it induces bijections on $`\pi_k` for $`k < 4n + 2` and a surjection for
+$`k = 4n + 2`. -/
 theorem isNConnected_unitaryOneBlockSucc_quaternion (n : ℕ) :
     (⟨Matrix.unitaryOneBlockSucc ℍ n, Matrix.continuous_unitaryOneBlockSucc⟩ :
       C(unitary (Matrix (Fin n) (Fin n) ℍ),

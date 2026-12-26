@@ -12,54 +12,62 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.SchemePoints
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.ClosedImmersion
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.FiberProduct
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Projective.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of projective schemes over a topological field
 
-Let `K` be a topological field and `A` a `K`-algebra, and let `X` be a scheme projective over `A`,
-in the sense of `AlgebraicGeometry.Scheme.IsProjectiveOver`: a closed subscheme over `A` of
-`Proj (Sym_A M)` for a finite `A`-module `M`. Give the `K`-points of `X` and of `Spec A`, the
-morphisms from `Spec K` over `Spec K`, the chart topology `TauCeti.SchemePointTopology.topology`.
-Suppose that the `K`-points of every projective space `ℙⁿ_K = Proj (Sym_K K^{n+1})` form a
-compact space. Then the structure morphism `X ⟶ Spec A` induces a proper map
-`X(K) → (Spec A)(K)`, in the sense of Mathlib's `IsProperMap`. Over `A = K` this says that the
-`K`-points of a projective `K`-scheme form a compact space.
+Let $`K` be a topological field and $`A` a $`K`-algebra, and let $`X` be a scheme projective over
+$`A`, in the sense of {name}`AlgebraicGeometry.Scheme.IsProjectiveOver`: a closed subscheme over
+$`A` of $`\operatorname{Proj}(\operatorname{Sym}_A M)` for a finite $`A`-module $`M`. Give the
+$`K`-points of $`X` and of $`\operatorname{Spec} A`, the morphisms from $`\operatorname{Spec} K`
+over $`\operatorname{Spec} K`, the chart topology {name}`TauCeti.SchemePointTopology.topology`.
+Suppose that the $`K`-points of every projective space
+$`\mathbb{P}^n_K = \operatorname{Proj}(\operatorname{Sym}_K K^{n+1})` form a compact space. Then the
+structure morphism $`X \longrightarrow \operatorname{Spec} A` induces a proper map
+$`X(K) \to (\operatorname{Spec} A)(K)`, in the sense of Mathlib's {name}`IsProperMap`. Over $`A = K`
+this says that the $`K`-points of a projective $`K`-scheme form a compact space.
 
-The compactness of `ℙⁿ(K)` holds for `K = ℂ`
-(`TauCeti.Toric.compactSpace_points_projToSpec`, through toric geometry) and for every
-nonarchimedean local field `K : Type`
-(`TauCeti.SchemePointTopology.compactSpace_points_projToSpec_of_isNonarchimedeanLocalField`, by
-normalizing homogeneous coordinates), so both cases are covered.
+The compactness of $`\mathbb{P}^n(K)` holds for $`K = \mathbb{C}`
+({name}`TauCeti.Toric.compactSpace_points_projToSpec`, through toric geometry) and for every
+nonarchimedean local field $`K` in {lean}`Type`
+({name}`TauCeti.SchemePointTopology.compactSpace_points_projToSpec_of_isNonarchimedeanLocalField`,
+by normalizing homogeneous coordinates), so both cases are covered.
 
 The proof factors the structure morphism through closed immersions
-`X ⟶ Proj (Sym_A M) ⟶ ℙⁿ_A`, where `ℙⁿ_A = Proj (Sym_A (A ⊗[K] K^{n+1}))` is induced by a
-surjection `A ⊗[K] K^{n+1} → M`. Closed immersions induce closed embeddings of `K`-points
-(`TauCeti.SchemePointTopology.isClosedEmbedding_of_isClosedImmersion`), and these are proper
-maps. The projective space `ℙⁿ_A` is the base change of `ℙⁿ_K` along `Spec A ⟶ Spec K`
-(`AlgebraicGeometry.Proj.isPullback_symmetricAlgebra_baseChange`), so its `K`-points are the
-product of those of `ℙⁿ_K` and of `Spec A`
-(`TauCeti.SchemePointTopology.pointsProdHomeomorphOfIsPullback`). The projection from this
-product is proper because `ℙⁿ(K)` is compact.
+$`X \longrightarrow \operatorname{Proj}(\operatorname{Sym}_A M) \longrightarrow \mathbb{P}^n_A`,
+where $`\mathbb{P}^n_A = \operatorname{Proj} (\operatorname{Sym}_A (A \otimes_{K} K^{n+1}))` is
+induced by a surjection $`A \otimes_{K} K^{n+1} \to M`. Closed immersions induce closed embeddings
+of $`K`-points ({name}`TauCeti.SchemePointTopology.isClosedEmbedding_of_isClosedImmersion`), and
+these are proper maps. The projective space $`\mathbb{P}^n_A` is the base change of
+$`\mathbb{P}^n_K` along $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} K`
+({name}`AlgebraicGeometry.Proj.isPullback_symmetricAlgebra_baseChange`), so its $`K`-points are the
+product of those of $`\mathbb{P}^n_K` and of $`\operatorname{Spec} A`
+({name}`TauCeti.SchemePointTopology.pointsProdHomeomorphOfIsPullback`). The projection from this
+product is proper because $`\mathbb{P}^n(K)` is compact.
 
 ## Main results
 
-All three assume that the `K`-points of every `ℙⁿ_K` are compact.
+All three assume that the $`K`-points of every $`\mathbb{P}^n_K` are compact.
 
-* `TauCeti.SchemePointTopology.isProperMap_map_projToSpec`: for a finite `A`-module `M`, the
-  projection `Proj (Sym_A M)(K) → (Spec A)(K)` is proper.
-* `TauCeti.SchemePointTopology.isProperMap_map_of_isProjectiveOver`: a projective scheme over a
-  `K`-algebra `A` has a proper map of `K`-points to `Spec A`.
-* `TauCeti.SchemePointTopology.compactSpace_of_isProjectiveOver`: the `K`-points of a
-  projective `K`-scheme are compact; in particular the complex points of a projective
-  `ℂ`-scheme and the `K`-points of a projective scheme over a nonarchimedean local field
-  `K : Type`.
+* {forward}`TauCeti.SchemePointTopology.isProperMap_map_projToSpec`: for a finite $`A`-module $`M`,
+  the projection $`\operatorname{Proj}(\operatorname{Sym}_A M)(K) \to (\operatorname{Spec} A)(K)` is
+  proper.
+* {forward}`TauCeti.SchemePointTopology.isProperMap_map_of_isProjectiveOver`: a projective scheme
+  over a $`K`-algebra $`A` has a proper map of $`K`-points to $`\operatorname{Spec} A`.
+* {forward}`TauCeti.SchemePointTopology.compactSpace_of_isProjectiveOver`: the $`K`-points of a
+  projective $`K`-scheme are compact; in particular the complex points of a projective
+  $`\mathbb{C}`-scheme and the $`K`-points of a projective scheme over a nonarchimedean local field
+  $`K` in {lean}`Type`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII, Propositions
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII, Propositions
   3.1(viii) and 3.2(v).
-* J.-P. Serre, *Géométrie algébrique et géométrie analytique*, Ann. Inst. Fourier 6 (1956), §2.
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* J.-P. Serre, _Géométrie algébrique et géométrie analytique_, Ann. Inst. Fourier 6 (1956), §2.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   proof of Prop. 4.4, p. 11, and Cor. 5.6, p. 16.
 -/
 
@@ -78,8 +86,10 @@ variable {K : Type u} [Field K] [TopologicalSpace K] [IsTopologicalDivisionRing 
   [∀ n : ℕ, CompactSpace (Points (R := K) (projToSpec K (Option (Fin n) → K)))]
   {A : Type u} [CommRing A] [Algebra K A]
 
-/-- The projection from `ℙⁿ_A = Proj (Sym_A (A ⊗[K] K^{n+1}))` is proper on `K`-points: these
-points are the product of those of `ℙⁿ_K`, which are compact, and those of `Spec A`. -/
+/-- The projection from
+$`\mathbb{P}^n_A = \operatorname{Proj} (\operatorname{Sym}_A (A \otimes_{K} K^{n+1}))` is proper on
+{lean}`K`-points: these points are the product of those of $`\mathbb{P}^n_K`, which are compact, and
+those of $`\operatorname{Spec} A`. -/
 private theorem isProperMap_map_projToSpec_tensorProduct (n : ℕ) :
     IsProperMap (map (R := K) (projToSpec A (A ⊗[K] (Option (Fin n) → K)))
       (fX := projToSpec A (A ⊗[K] (Option (Fin n) → K)) ≫ Spec.algebraMap K A) rfl) := by
@@ -93,9 +103,11 @@ private theorem isProperMap_map_projToSpec_tensorProduct (n : ℕ) :
   rw [he]
   exact isProperMap_snd_of_compactSpace.comp e.isProperMap
 
-/-- **Projective space over a `K`-algebra is proper on `K`-points.** When the `K`-points of every
-`ℙⁿ_K` are compact, for a finite module `M` over a `K`-algebra `A`, the structure morphism of
-`Proj (Sym_A M)` induces a proper map of `K`-points `Proj (Sym_A M)(K) → (Spec A)(K)`. -/
+/-- *Projective space over a {lean}`K`-algebra is proper on {lean}`K`-points.* When the
+{lean}`K`-points of every $`\mathbb{P}^n_K` are compact, for a finite module {lean}`M` over a
+{lean}`K`-algebra {lean}`A`, the structure morphism of
+$`\operatorname{Proj}(\operatorname{Sym}_A M)` induces a proper map of {lean}`K`-points
+$`\operatorname{Proj}(\operatorname{Sym}_A M)(K) \to (\operatorname{Spec} A)(K)`. -/
 theorem isProperMap_map_projToSpec (M : Type u) [AddCommMonoid M] [Module A M]
     [Module.Finite A M] :
     IsProperMap (map (R := K) (projToSpec A M)
@@ -126,9 +138,10 @@ theorem isProperMap_map_projToSpec (M : Type u) [AddCommMonoid M] [Module A M]
   exact (isProperMap_map_projToSpec_tensorProduct n).comp
     (isClosedEmbedding_of_isClosedImmersion q hq).isProperMap
 
-/-- **Projective schemes are proper on `K`-points.** When the `K`-points of every `ℙⁿ_K` are
-compact, if `X` is projective over a `K`-algebra `A`, its structure morphism induces a proper map
-of `K`-points `X(K) → (Spec A)(K)`. -/
+/-- *Projective schemes are proper on {lean}`K`-points.* When the {lean}`K`-points of every
+$`\mathbb{P}^n_K` are compact, if {lean}`X` is projective over a {lean}`K`-algebra {lean}`A`, its
+structure morphism induces a proper map of {lean}`K`-points $`X(K) \to (\operatorname{Spec} A)(K)`.
+-/
 theorem isProperMap_map_of_isProjectiveOver {X : Scheme.{u}} [X.Over (Spec (.of A))]
     [X.IsProjectiveOver A] :
     IsProperMap (map (R := K) (X ↘ Spec (.of A))
@@ -150,9 +163,10 @@ theorem isProperMap_map_of_isProjectiveOver {X : Scheme.{u}} [X.Over (Spec (.of 
   exact (isProperMap_map_projToSpec M).comp
     (isClosedEmbedding_of_isClosedImmersion j hj').isProperMap
 
-/-- **The `K`-points of a projective `K`-scheme are compact.** When the `K`-points of every `ℙⁿ_K`
-are compact, the `K`-points of a projective `K`-scheme are compact. This applies to `K = ℂ` and to
-every nonarchimedean local field `K : Type`. -/
+/-- *The {lean}`K`-points of a projective {lean}`K`-scheme are compact.* When the {lean}`K`-points
+of every $`\mathbb{P}^n_K` are compact, the {lean}`K`-points of a projective {lean}`K`-scheme are
+compact. This applies to $`K = \mathbb{C}` and to every nonarchimedean local field {lean}`K : Type`.
+-/
 instance compactSpace_of_isProjectiveOver {X : Scheme.{u}} [X.Over (Spec (.of K))]
     [X.IsProjectiveOver K] : CompactSpace (Points (R := K) (X ↘ Spec (.of K))) := by
   have hid : Spec.algebraMap K K = 𝟙 _ := by simp

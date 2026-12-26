@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Topology.Category.BasedTopologicalSpace
 public import TauCeti.Topology.WedgeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wedge sum is the coproduct of based spaces
 
-The wedge sum `⋁ᵢ Xᵢ` of a family of based spaces, based at its wedge point
-(`TauCeti.BasedTopologicalSpace.wedgeSum`), is their coproduct in the category of based spaces.
-The coprojections are the inclusions of the summands, and a family of based maps `Xᵢ ⟶ Y`
-assembles into a based map out of the wedge sum through the universal property
-`TauCeti.WedgeSum.lift` of the underlying space. In particular, the category of based spaces has
-all coproducts indexed by types of its universe.
+The wedge sum $`\bigvee_i X_i` of a family of based spaces, based at its wedge point
+({forward}`TauCeti.BasedTopologicalSpace.wedgeSum`), is their coproduct in the category of based
+spaces. The coprojections are the inclusions of the summands, and a family of based maps
+$`X_i \longrightarrow Y` assembles into a based map out of the wedge sum through the universal
+property {name}`TauCeti.WedgeSum.lift` of the underlying space. In particular, the category of based
+spaces has all coproducts indexed by types of its universe.
 
 The wedge sum is also the coproduct in the pointed homotopy category, which is the form in which
 it enters the wedge axiom of reduced cohomology theories; see
-`TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.WedgeSum`.
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.WedgeSum`.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.wedgeSum`: the wedge sum of a family of based spaces.
-* `TauCeti.BasedTopologicalSpace.wedgeSumι` and `TauCeti.BasedTopologicalSpace.wedgeSumDesc`: the
-  inclusions of the summands, and the based map out of the wedge sum induced by a family of based
-  maps.
-* `TauCeti.BasedTopologicalSpace.wedgeSum_hom_ext`: based maps out of a wedge sum agreeing on every
-  summand are equal.
-* `TauCeti.BasedTopologicalSpace.wedgeSumCofanIsColimit`: the wedge sum is a coproduct.
+* {forward}`TauCeti.BasedTopologicalSpace.wedgeSum`: the wedge sum of a family of based spaces.
+* {forward}`TauCeti.BasedTopologicalSpace.wedgeSumι` and
+  {forward}`TauCeti.BasedTopologicalSpace.wedgeSumDesc`: the inclusions of the summands, and the
+  based map out of the wedge sum induced by a family of based maps.
+* {forward}`TauCeti.BasedTopologicalSpace.wedgeSum_hom_ext`: based maps out of a wedge sum agreeing
+  on every summand are equal.
+* {forward}`TauCeti.BasedTopologicalSpace.wedgeSumCofanIsColimit`: the wedge sum is a coproduct.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, the wedge sum in
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, the wedge sum in
   "Operations on spaces".
 -/
 
@@ -50,8 +53,8 @@ namespace TauCeti.BasedTopologicalSpace
 
 variable {ι : Type u} (X : ι → BasedTopologicalSpace.{u})
 
-/-- The **wedge sum** `⋁ᵢ Xᵢ` of a family of based spaces: the wedge sum of the underlying spaces
-at their base points, based at the wedge point. -/
+/-- The *wedge sum* $`\bigvee_i X_i` of a family of based spaces: the wedge sum of the underlying
+spaces at their base points, based at the wedge point. -/
 @[expose, implicit_reducible] def wedgeSum : BasedTopologicalSpace.{u} where
   carrier := WedgeSum fun i ↦ (X i).basepoint
   basepoint := WedgeSum.base _
@@ -61,7 +64,8 @@ at their base points, based at the wedge point. -/
 lemma wedgeSum_basepoint : (wedgeSum X).basepoint = WedgeSum.base fun i ↦ (X i).basepoint :=
   (rfl)
 
-/-- The inclusion `Xᵢ ⟶ ⋁ᵢ Xᵢ` of a summand into the wedge sum, a based map. -/
+/-- The inclusion $`X_i \longrightarrow \bigvee_i X_i` of a summand into the wedge sum, a based map.
+-/
 def wedgeSumι (i : ι) : X i ⟶ wedgeSum X :=
   ⟨WedgeSum.incl (fun i ↦ (X i).basepoint) i, WedgeSum.incl_apply_self i⟩
 
@@ -70,7 +74,7 @@ lemma wedgeSumι_toContinuousMap (i : ι) :
     (wedgeSumι X i).toContinuousMap = WedgeSum.incl (fun i ↦ (X i).basepoint) i :=
   (rfl)
 
-/-- The inclusion of a summand sends a point `y` of `Xᵢ` to its image in the wedge sum. -/
+/-- The inclusion of a summand sends a point {lean}`y` of $`X_i` to its image in the wedge sum. -/
 @[simp]
 lemma wedgeSumι_apply (i : ι) (y : (X i).carrier) :
     DFunLike.coe (F := Hom (X i) (wedgeSum X)) (wedgeSumι X i) y =
@@ -79,7 +83,7 @@ lemma wedgeSumι_apply (i : ι) (y : (X i).carrier) :
 
 variable {X} {Y : BasedTopologicalSpace.{u}}
 
-/-- The based map `⋁ᵢ Xᵢ ⟶ Y` which is `f i` on the summand `Xᵢ`. -/
+/-- The based map $`\bigvee_i X_i \longrightarrow Y` which is $`f(i)` on the summand $`X_i`. -/
 def wedgeSumDesc (f : ∀ i, X i ⟶ Y) : wedgeSum X ⟶ Y :=
   ⟨WedgeSum.lift (fun i ↦ (f i).toContinuousMap) Y.basepoint fun i ↦ (f i).map_basepoint,
     WedgeSum.lift_base _ _ _⟩
@@ -90,10 +94,11 @@ lemma wedgeSumDesc_toContinuousMap (f : ∀ i, X i ⟶ Y) :
       WedgeSum.lift (fun i ↦ (f i).toContinuousMap) Y.basepoint fun i ↦ (f i).map_basepoint :=
   (rfl)
 
-/-- The based map out of the wedge sum is `f i` on the image of the summand `Xᵢ`.
+/-- The based map out of the wedge sum is {lean}`f i` on the image of the summand $`X_i`.
 
-The domain of the coercion is stated as the carrier `(wedgeSum X).carrier`, the form produced by
-`Hom.coe_toContinuousMap`, rather than the underlying `WedgeSum`, so that `simp` can match it. -/
+The domain of the coercion is stated as the carrier {lean}`(wedgeSum X).carrier`, the form produced
+by {name}`Hom.coe_toContinuousMap`, rather than the underlying {name}`WedgeSum`, so that
+{tactic}`simp` can match it. -/
 @[simp]
 lemma wedgeSumDesc_apply_incl (f : ∀ i, X i ⟶ Y) (i : ι) (y : (X i).carrier) :
     DFunLike.coe (F := Hom (wedgeSum X) Y) (α := (wedgeSum X).carrier) (wedgeSumDesc f)
@@ -109,20 +114,20 @@ lemma wedgeSumDesc_apply_base (f : ∀ i, X i ⟶ Y) :
       (WedgeSum.base fun i ↦ (X i).basepoint) = Y.basepoint := by
   rw [← Hom.coe_toContinuousMap, wedgeSumDesc_toContinuousMap, WedgeSum.lift_base]
 
-/-- The based map out of the wedge sum restricts to `f i` on the summand `Xᵢ`. -/
+/-- The based map out of the wedge sum restricts to {lean}`f i` on the summand $`X_i`. -/
 @[reassoc]
 lemma wedgeSumι_wedgeSumDesc (f : ∀ i, X i ⟶ Y) (i : ι) : wedgeSumι X i ≫ wedgeSumDesc f = f i :=
   Hom.ext <| (Hom.toContinuousMap_comp _ _).trans <|
     ContinuousMap.ext fun _ ↦ WedgeSum.lift_incl _ _ _ i _
 
-/-- The based map out of the wedge sum restricts to `f i` on the summand `Xᵢ`, in the simp normal
-form `Hom.comp` of composition of based maps. -/
+/-- The based map out of the wedge sum restricts to {lean}`f i` on the summand $`X_i`, in the simp
+normal form {name}`Hom.comp` of composition of based maps. -/
 @[simp]
 lemma wedgeSumDesc_comp_wedgeSumι (f : ∀ i, X i ⟶ Y) (i : ι) :
     (wedgeSumDesc f).comp (wedgeSumι X i) = f i :=
   wedgeSumι_wedgeSumDesc f i
 
-/-- **Based maps out of a wedge sum are determined by their restrictions to the summands.** -/
+/-- *Based maps out of a wedge sum are determined by their restrictions to the summands.* -/
 @[ext]
 theorem wedgeSum_hom_ext {f g : wedgeSum X ⟶ Y}
     (h : ∀ i, wedgeSumι X i ≫ f = wedgeSumι X i ≫ g) : f = g :=
@@ -130,7 +135,7 @@ theorem wedgeSum_hom_ext {f g : wedgeSum X ⟶ Y}
     simpa [Hom.toContinuousMap_comp] using congrArg Hom.toContinuousMap (h i)
 
 variable (X) in
-/-- **The wedge sum is the coproduct of based spaces**, with the inclusions of the summands as
+/-- *The wedge sum is the coproduct of based spaces*, with the inclusions of the summands as
 coprojections. -/
 def wedgeSumCofanIsColimit : IsColimit (Cofan.mk (wedgeSum X) (wedgeSumι X)) :=
   Cofan.IsColimit.mk _ (fun s ↦ wedgeSumDesc s.inj) (fun s i ↦ wedgeSumι_wedgeSumDesc s.inj i)

@@ -9,31 +9,39 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import Mathlib.Topology.Category.TopPair
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based topological spaces
 
-A `TauCeti.BasedTopologicalSpace` is a topological space together with a basepoint. It is the
-carrier for constructions that need a distinguished point of the space itself, such as loop spaces
-and based mapping spaces. `TauCeti.BasedTopologicalSpace.Hom` is the type of
+A {forward}`TauCeti.BasedTopologicalSpace` is a topological space together with a basepoint. It is
+the carrier for constructions that need a distinguished point of the space itself, such as loop
+spaces and based mapping spaces. {forward}`TauCeti.BasedTopologicalSpace.Hom` is the type of
 continuous maps preserving the basepoint.
 
-A based space `X` gives the topological pair `(X, *)` whose subspace is the one-point space
-mapped to the basepoint (`TauCeti.BasedTopologicalSpace.toTopPair`). Relative invariants of this
-pair, such as the relative groups of a homology theory, are the reduced invariants of `X`.
-Adding a disjoint basepoint to a space `X` gives the based space `X₊ = * ⊔ X`
-(`TauCeti.BasedTopologicalSpace.addBasepoint`), the coproduct of the point and `X`
-(`TauCeti.BasedTopologicalSpace.addBasepointIsColimit`).
+A based space $`X` gives the topological pair $`(X, \cdot)` whose subspace is the one-point space
+mapped to the basepoint ({forward}`TauCeti.BasedTopologicalSpace.toTopPair`). Relative invariants of
+this pair, such as the relative groups of a homology theory, are the reduced invariants of $`X`.
+Adding a disjoint basepoint to a space $`X` gives the based space $`X_+ = \cdot \sqcup X`
+({forward}`TauCeti.BasedTopologicalSpace.addBasepoint`), the coproduct of the point and $`X`
+({forward}`TauCeti.BasedTopologicalSpace.addBasepointIsColimit`).
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace`: a topological space with a basepoint.
-* `TauCeti.BasedTopologicalSpace.Hom`: basepoint-preserving continuous maps, with `Hom.id` and
-  `Hom.comp`, forming a category.
-* `TauCeti.BasedTopologicalSpace.toTopPair`: the functor `X ↦ (X, *)` to topological pairs.
-* `TauCeti.BasedTopologicalSpace.addBasepoint`: the functor `X ↦ X₊` adding a disjoint basepoint.
-* `TauCeti.BasedTopologicalSpace.addBasepointInr` and `addBasepointIsColimit`: the inclusion
-  `X ⟶ X₊`, which with the basepoint exhibits `X₊` as the coproduct `* ⊔ X`.
+* {forward}`TauCeti.BasedTopologicalSpace`: a topological space with a basepoint.
+* {forward}`TauCeti.BasedTopologicalSpace.Hom`: basepoint-preserving continuous maps, with
+  {forward (full := TauCeti.BasedTopologicalSpace.Hom.id)}`Hom.id` and
+  {forward (full := TauCeti.BasedTopologicalSpace.Hom.comp)}`Hom.comp`, forming a category.
+* {forward}`TauCeti.BasedTopologicalSpace.toTopPair`: the functor $`X \mapsto (X, \cdot)` to
+  topological pairs.
+* {forward}`TauCeti.BasedTopologicalSpace.addBasepoint`: the functor $`X \mapsto X_+` adding a
+  disjoint basepoint.
+* {forward}`TauCeti.BasedTopologicalSpace.addBasepointInr` and
+  {forward (full := TauCeti.BasedTopologicalSpace.addBasepointIsColimit)}`addBasepointIsColimit`:
+  the inclusion $`X \longrightarrow X_+`, which with the basepoint exhibits $`X_+` as the coproduct
+  $`\cdot \sqcup X`.
 -/
 
 public section
@@ -145,19 +153,19 @@ instance : Category BasedTopologicalSpace.{u} where
   comp_id := Hom.id_comp
   assoc f g h := (Hom.comp_assoc h g f).symm
 
-/-- The identity of the category of based spaces is `Hom.id`. -/
+/-- The identity of the category of based spaces is {name}`Hom.id`. -/
 @[simp]
 theorem id_eq_hom_id (X : BasedTopologicalSpace.{u}) : (𝟙 X : X ⟶ X) = Hom.id X :=
   rfl
 
-/-- Composition in the category of based spaces is `Hom.comp`, in the opposite order. -/
+/-- Composition in the category of based spaces is {name}`Hom.comp`, in the opposite order. -/
 @[simp]
 theorem comp_eq_hom_comp {X Y Z : BasedTopologicalSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ g = Hom.comp g f :=
   rfl
 
-/-- The topological pair `(X, *)` of a based space: the one-point space, embedded at the
-basepoint, as a subspace of `X`. A based map is a map of pairs which is the identity on the
+/-- The topological pair $`(X, \cdot)` of a based space: the one-point space, embedded at the
+basepoint, as a subspace of $`X`. A based map is a map of pairs which is the identity on the
 point. -/
 @[expose, implicit_reducible, simps obj_left obj_right obj_hom map_left map_right]
 def toTopPair : BasedTopologicalSpace.{u} ⥤ TopPair.{u} where
@@ -173,7 +181,7 @@ def toTopPair : BasedTopologicalSpace.{u} ⥤ TopPair.{u} where
       prop_hom_left := trivial
       prop_hom_right := trivial }
 
-/-- The space `X₊ = * ⊔ X` obtained by adding a disjoint basepoint to a space `X`. -/
+/-- The space $`X_+ = \cdot \sqcup X` obtained by adding a disjoint basepoint to a space $`X`. -/
 @[expose, implicit_reducible, simps]
 def addBasepoint : TopCat.{u} ⥤ BasedTopologicalSpace.{u} where
   obj X := ⟨PUnit.{u + 1} ⊕ X, Sum.inl PUnit.unit⟩
@@ -181,17 +189,18 @@ def addBasepoint : TopCat.{u} ⥤ BasedTopologicalSpace.{u} where
   map_id _ := Hom.ext <| ContinuousMap.ext fun x ↦ by cases x <;> rfl
   map_comp _ _ := Hom.ext <| ContinuousMap.ext fun x ↦ by cases x <;> rfl
 
-/-- The inclusion `X ⟶ X₊` of a space into the space with a disjoint basepoint added. -/
+/-- The inclusion $`X \longrightarrow X_+` of a space into the space with a disjoint basepoint
+added. -/
 def addBasepointInr (X : TopCat.{u}) : X ⟶ TopCat.of (PUnit.{u + 1} ⊕ X) :=
   TopCat.ofHom ⟨Sum.inr, continuous_inr⟩
 
-/-- The inclusion `X ⟶ X₊` sends a point `x` to `Sum.inr x`. -/
+/-- The inclusion $`X \longrightarrow X_+` sends a point {lean}`x` to {lean}`Sum.inr x`. -/
 @[simp]
 lemma addBasepointInr_apply (X : TopCat.{u}) (x : X) : addBasepointInr X x = Sum.inr x :=
   (rfl)
 
-/-- The space `X₊` is the coproduct `* ⊔ X`, with inclusions the basepoint of the pair `(X₊, *)`
-and `addBasepointInr`. -/
+/-- The space $`X_+` is the coproduct $`\cdot \sqcup X`, with inclusions the basepoint of the pair
+$`(X_+, \cdot)` and {name}`addBasepointInr`. -/
 def addBasepointIsColimit (X : TopCat.{u}) :
     Limits.IsColimit
       (Limits.BinaryCofan.mk (toTopPair.obj (addBasepoint.obj X)).hom (addBasepointInr X)) :=
@@ -200,7 +209,7 @@ def addBasepointIsColimit (X : TopCat.{u}) :
     -- constant map at the basepoint `Sum.inl PUnit.unit` agree, and on `X` both maps are `Sum.inr`.
     Limits.BinaryCofan.ext (Iso.refl _) (by ext ⟨⟩; rfl) (by ext; rfl)
 
-/-- The inclusion `X ⟶ X₊` is natural in `X`. -/
+/-- The inclusion $`X \longrightarrow X_+` is natural in {lean}`X`. -/
 @[reassoc]
 lemma addBasepointInr_comp_addBasepoint_map {X Y : TopCat.{u}} (f : X ⟶ Y) :
     addBasepointInr X ≫ TopCat.ofHom (addBasepoint.map f).toContinuousMap =

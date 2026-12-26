@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open restriction of the fat classifying space of an action groupoid
 
-Let a group `G` act on a space `X`, and let `Γ = G ⋉ X` be the action groupoid with its
-label-source topology on arrows. Its fat classifying space `BΓ` maps to the orbit space `X/G` by
-the coarse map `q` (`TauCeti.ActionGroupoid.coarseMap`), which sends a point `[F, t]` to the orbit
-of any vertex of `F`.
+Let a group $`G` act on a space $`X`, and let $`\Gamma = G \ltimes X` be the action groupoid with
+its label-source topology on arrows. Its fat classifying space $`B\Gamma` maps to the orbit space
+$`X/G` by the coarse map $`q` ({name}`TauCeti.ActionGroupoid.coarseMap`), which sends a point
+$`[F, t]` to the orbit of any vertex of $`F`.
 
-Let `U` be a `G`-invariant open subset of `X`, that is, a saturated open set of objects of `Γ`, and
-let `Γ|U = G ⋉ U` be the full subgroupoid on `U` (`CategoryTheory.ActionCategory.restrict`). A
-string of composable arrows of `Γ` lies in the nerve of `Γ|U` exactly when its first vertex lies
-in `U`, and the restricted nerve is levelwise an open subspace. Hence the induced map
-`B(Γ|U) → BΓ` is an open embedding
-(`TauCeti.ActionGroupoid.isOpenEmbedding_fatClassifyingSpaceMap_restrict`) whose image is the
-preimage under `q` of the image of `U` in `X/G`
-(`TauCeti.ActionGroupoid.preimage_coarseMap_eq_range_fatClassifyingSpaceMap_restrict`): the part
-of `BΓ` over a saturated open set is the fat classifying space of the restricted groupoid, with its
-own quotient topology. No continuity of the action is needed, and labels acting trivially are
-kept, so ineffective isotropy survives in `BΓ`.
+Let $`U` be a $`G`-invariant open subset of $`X`, that is, a saturated open set of objects of
+$`\Gamma`, and let $`\Gamma|U = G \ltimes U` be the full subgroupoid on $`U`
+({name}`CategoryTheory.ActionCategory.restrict`). A string of composable arrows of $`\Gamma` lies in
+the nerve of $`\Gamma|U` exactly when its first vertex lies in $`U`, and the restricted nerve is
+levelwise an open subspace. Hence the induced map $`B(\Gamma|U) \to B\Gamma` is an open embedding
+({forward}`TauCeti.ActionGroupoid.isOpenEmbedding_fatClassifyingSpaceMap_restrict`) whose image is
+the preimage under $`q` of the image of $`U` in $`X/G`
+({forward}`TauCeti.ActionGroupoid.preimage_coarseMap_eq_range_fatClassifyingSpaceMap_restrict`): the
+part of $`B\Gamma` over a saturated open set is the fat classifying space of the restricted
+groupoid, with its own quotient topology. No continuity of the action is needed, and labels acting
+trivially are kept, so ineffective isotropy survives in $`B\Gamma`.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS **34** (1968), 105–112.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS *34* (1968), 105–112.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public noncomputable section
@@ -47,8 +50,8 @@ section Monoid
 variable {M X : Type*} [Monoid M] [MulAction M X] (U : SubMulAction M X)
   [TopologicalSpace M] [TopologicalSpace X]
 
-/-- For an open invariant subset `U`, the nerve of `M ⋉ U` is levelwise an open subspace of the
-nerve of `M ⋉ X`. -/
+/-- For an open invariant subset {lean}`U`, the nerve of $`M \ltimes U` is levelwise an open
+subspace of the nerve of $`M \ltimes X`. -/
 theorem isOpenEmbedding_topologicalNerveMap_restrict (hU : IsOpen (U : Set X))
     (Δ : SimplexCategoryᵒᵖ) :
     IsOpenEmbedding
@@ -67,8 +70,8 @@ end Monoid
 variable {G X : Type u} [Group G] [MulAction G X] [TopologicalSpace G] [TopologicalSpace X]
   (U : SubMulAction G X)
 
-/-- The image of the nerve of `G ⋉ U` in each level of the nerve of `G ⋉ X` is the preimage, under
-the coarse augmentation, of the image of `U` in the orbit space. -/
+/-- The image of the nerve of $`G \ltimes U` in each level of the nerve of $`G \ltimes X` is the
+preimage, under the coarse augmentation, of the image of {lean}`U` in the orbit space. -/
 theorem range_topologicalNerveMap_restrict (m : SemiSimplexCategoryᵒᵖ) :
     range ((topologicalNerveMap (restrict U) (isEmbedding_mapTotal_restrict U).continuous).app
         (SemiSimplexCategory.toSimplexCategory.op.obj m)) =
@@ -80,8 +83,8 @@ theorem range_topologicalNerveMap_restrict (m : SemiSimplexCategoryᵒᵖ) :
   obtain ⟨g, rfl⟩ := Quotient.exact (hxF.trans (coarseAugmentation_app_apply m F))
   simpa using U.smul_mem g⁻¹ hx
 
-/-- **Open restriction.** For a `G`-invariant open subset `U`, the map of fat classifying spaces
-induced by the inclusion `G ⋉ U ⥤ G ⋉ X` is an open embedding. -/
+/-- *Open restriction.* For a {lean}`G`-invariant open subset {lean}`U`, the map of fat classifying
+spaces induced by the inclusion $`G \ltimes U \to G \ltimes X` is an open embedding. -/
 theorem isOpenEmbedding_fatClassifyingSpaceMap_restrict (hU : IsOpen (U : Set X)) :
     IsOpenEmbedding (fatClassifyingSpaceMap (restrict U)
       (isEmbedding_mapTotal_restrict U).continuous) := by
@@ -91,8 +94,9 @@ theorem isOpenEmbedding_fatClassifyingSpaceMap_restrict (hU : IsOpen (U : Set X)
     (fun _ => isOpenEmbedding_topologicalNerveMap_restrict U hU _)
     (range_topologicalNerveMap_restrict U)
 
-/-- **Open restriction.** The part of the fat classifying space of `G ⋉ X` lying over the image of
-a `G`-invariant subset `U` is the image of the fat classifying space of `G ⋉ U`. -/
+/-- *Open restriction.* The part of the fat classifying space of $`G \ltimes X` lying over the image
+of a {lean}`G`-invariant subset {lean}`U` is the image of the fat classifying space of
+$`G \ltimes U`. -/
 theorem preimage_coarseMap_eq_range_fatClassifyingSpaceMap_restrict :
     coarseMap G X ⁻¹' (Quotient.mk _ '' (U : Set X)) =
       range (fatClassifyingSpaceMap (restrict U) (isEmbedding_mapTotal_restrict U).continuous) := by

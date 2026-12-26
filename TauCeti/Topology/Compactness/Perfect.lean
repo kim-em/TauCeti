@@ -9,6 +9,8 @@ public import Mathlib.Topology.Perfect
 public import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.Topology.MetricSpace.CantorScheme
 
+set_option doc.verso true
+
 /-!
 # Cardinality of compact perfect sets
 
@@ -16,11 +18,12 @@ A nonempty compact perfect set in a Hausdorff space with disjoint closed neighbo
 least continuum many points. Unlike the corresponding result for completely metrizable spaces,
 this cardinal bound does not require a continuous injection from Cantor space.
 
-The construction follows Mathlib's `Perfect.exists_nat_bool_injection`: repeatedly split a perfect
-set into disjoint nonempty perfect subsets. Compactness makes every branch intersection nonempty,
-and `CantorScheme.Disjoint.map_injective` separates the selected points on distinct branches.
-This applies in particular to compact Hausdorff spaces, including products with uncountably many
-coordinates, where metrizability need not hold.
+The construction follows Mathlib's
+{name (scope := "Mathlib.Topology.MetricSpace.Perfect")}`Perfect.exists_nat_bool_injection`:
+repeatedly split a perfect set into disjoint nonempty perfect subsets. Compactness makes every
+branch intersection nonempty, and {name}`CantorScheme.Disjoint.map_injective` separates the selected
+points on distinct branches. This applies in particular to compact Hausdorff spaces, including
+products with uncountably many coordinates, where metrizability need not hold.
 -/
 
 public section
@@ -31,7 +34,7 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- A nonempty compact perfect set in a `T₂.₅` space has at least continuum many points.
+/-- A nonempty compact perfect set in a $`T_{2.5}` space has at least continuum many points.
 In particular this applies to every nonempty perfect subset of a compact Hausdorff space. -/
 theorem Perfect.continuum_le_mk_of_isCompact [T25Space X] {C : Set X} (hC : Perfect C)
     (hne : C.Nonempty) (hcompact : IsCompact C) : 𝔠 ≤ #C := by

@@ -6,56 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A CW complex relative to a subcomplex
 
-Let `E` be a subcomplex of a relative CW complex `(C, D)`. Mathlib makes `E` itself a CW complex
-relative to `D` (`Topology.RelCWComplex.Subcomplex.instRelCWComplex`), with the cells of `C` that
-lie in `E`. This file supplies the complementary structure: `C` is a CW complex relative to `E`,
-whose `n`-cells are the `n`-cells of `C` that do not lie in `E`, with the same characteristic maps
-(`Topology.RelCWComplex.Subcomplex.relCWComplex`). Together the two structures split the cells of
-`C` along `E`; this is how cellular invariants of the pair `(C, E)`, such as relative cellular
-homology and the relative Euler characteristic, are computed from those of `C` and `E`.
+Let $`E` be a subcomplex of a relative CW complex $`(C, D)`. Mathlib makes $`E` itself a CW complex
+relative to $`D` ({name}`Topology.RelCWComplex.Subcomplex.instRelCWComplex`), with the cells of $`C`
+that lie in $`E`. This file supplies the complementary structure: $`C` is a CW complex relative to
+$`E`, whose $`n`-cells are the $`n`-cells of $`C` that do not lie in $`E`, with the same
+characteristic maps ({forward}`Topology.RelCWComplex.Subcomplex.relCWComplex`). Together the two
+structures split the cells of $`C` along $`E`; this is how cellular invariants of the pair
+$`(C, E)`, such as relative cellular homology and the relative Euler characteristic, are computed
+from those of $`C` and $`E`.
 
-The structure is not an instance: the base of a relative CW complex is an `outParam`, so `C`
+The structure is not an instance: the base of a relative CW complex is an {name}`outParam`, so $`C`
 cannot carry one instance for each of its subcomplexes.
 
-A subcomplex `F` contained in another subcomplex `E` uses a subset of the cells of `E`
-(`Topology.RelCWComplex.Subcomplex.le_iff_I_subset`), so it is a subcomplex of the CW complex `E`
-(`Topology.RelCWComplex.Subcomplex.ofLE`). Combined with the relative structure, this makes `E`
-a CW complex relative to `F`, and so lets cellular arguments run along a filtration of `C` by
-subcomplexes.
+A subcomplex $`F` contained in another subcomplex $`E` uses a subset of the cells of $`E`
+({forward}`Topology.RelCWComplex.Subcomplex.le_iff_I_subset`), so it is a subcomplex of the CW
+complex $`E` ({forward}`Topology.RelCWComplex.Subcomplex.ofLE`). Combined with the relative
+structure, this makes $`E` a CW complex relative to $`F`, and so lets cellular arguments run along a
+filtration of $`C` by subcomplexes.
 
 ## Main definitions and results
 
-* `Topology.RelCWComplex.Subcomplex.relCWComplex`: the CW structure on `C` relative to a
-  subcomplex `E`.
-* `Topology.RelCWComplex.Subcomplex.relCWComplexCellEquiv`: its `n`-cells are the `n`-cells of `C`
-  not in `E`.
-* `Topology.RelCWComplex.Subcomplex.finite_relCWComplex`: it is finite when `C` is.
-* `Topology.RelCWComplex.Subcomplex.mem_I_iff_of_mem_openCell`: a cell belongs to a subcomplex
-  exactly when any point of its open cell does.
-* `Topology.RelCWComplex.Subcomplex.mem_iff_mem_base_or_exists_mem_openCell`: a point lies in a
-  subcomplex exactly when it lies in the base or in an open cell of the subcomplex.
-* `Topology.RelCWComplex.Subcomplex.coe_inf`, `Topology.RelCWComplex.Subcomplex.coe_sup`,
-  `Topology.RelCWComplex.Subcomplex.mem_inf`, `Topology.RelCWComplex.Subcomplex.mem_sup`:
-  subcomplexes form a distributive lattice, whose meet and join are intersection and union.
-* `Topology.RelCWComplex.Subcomplex.coe_bot`, `Topology.RelCWComplex.Subcomplex.coe_top`: it is
-  bounded, by the base and the whole complex.
-* `Topology.RelCWComplex.Subcomplex.le_iff_I_subset`: one subcomplex lies in another exactly when
-  its cells do.
-* `Topology.RelCWComplex.Subcomplex.ofLE`: a subcomplex `F ≤ E`, as a subcomplex of `E`.
-* `Topology.RelCWComplex.coe_skeletonLT_skeletonLT`: the skeleta of a skeleton of `C` are skeleta
-  of `C`.
-* `Topology.RelCWComplex.coe_skeletonLT_subcomplex`: the skeleta of a subcomplex are the traces
-  on it of the skeleta of `C`; in particular they lie in the skeleta of `C`
-  (`Topology.RelCWComplex.skeletonLT_subcomplex_subset`).
+* {forward}`Topology.RelCWComplex.Subcomplex.relCWComplex`: the CW structure on $`C` relative to a
+  subcomplex $`E`.
+* {forward}`Topology.RelCWComplex.Subcomplex.relCWComplexCellEquiv`: its $`n`-cells are the
+  $`n`-cells of $`C` not in $`E`.
+* {forward}`Topology.RelCWComplex.Subcomplex.finite_relCWComplex`: it is finite when $`C` is.
+* {forward}`Topology.RelCWComplex.Subcomplex.mem_I_iff_of_mem_openCell`: a cell belongs to a
+  subcomplex exactly when any point of its open cell does.
+* {forward}`Topology.RelCWComplex.Subcomplex.mem_iff_mem_base_or_exists_mem_openCell`: a point lies
+  in a subcomplex exactly when it lies in the base or in an open cell of the subcomplex.
+* {forward}`Topology.RelCWComplex.Subcomplex.coe_inf`,
+  {forward}`Topology.RelCWComplex.Subcomplex.coe_sup`,
+  {forward}`Topology.RelCWComplex.Subcomplex.mem_inf`,
+  {forward}`Topology.RelCWComplex.Subcomplex.mem_sup`: subcomplexes form a distributive lattice,
+  whose meet and join are intersection and union.
+* {forward}`Topology.RelCWComplex.Subcomplex.coe_bot`,
+  {forward}`Topology.RelCWComplex.Subcomplex.coe_top`: it is bounded, by the base and the whole
+  complex.
+* {forward}`Topology.RelCWComplex.Subcomplex.le_iff_I_subset`: one subcomplex lies in another
+  exactly when its cells do.
+* {forward}`Topology.RelCWComplex.Subcomplex.ofLE`: a subcomplex $`F \le E`, as a subcomplex of
+  $`E`.
+* {forward}`Topology.RelCWComplex.coe_skeletonLT_skeletonLT`: the skeleta of a skeleton of $`C` are
+  skeleta of $`C`.
+* {forward}`Topology.RelCWComplex.coe_skeletonLT_subcomplex`: the skeleta of a subcomplex are the
+  traces on it of the skeleta of $`C`; in particular they lie in the skeleta of $`C`
+  ({forward}`Topology.RelCWComplex.skeletonLT_subcomplex_subset`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0 and Section 2.2, for CW pairs `(X, A)` with `A` a subcomplex.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0 and Section 2.2, for CW pairs $`(X, A)` with $`A` a subcomplex.
 -/
 
 public section
@@ -72,8 +80,9 @@ section
 
 variable [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- A relative CW complex `(C, D)` is a CW complex relative to any subcomplex `E`: its `n`-cells
-are the `n`-cells of `C` that do not lie in `E`, with the characteristic maps of `C`. -/
+/-- A relative CW complex $`(C, D)` is a CW complex relative to any subcomplex {lean}`E`: its
+$`n`-cells are the $`n`-cells of {lean}`C` that do not lie in {lean}`E`, with the characteristic
+maps of {lean}`C`. -/
 @[instance_reducible]
 def relCWComplex (E : Subcomplex C) : RelCWComplex C E where
   cell n := ↥(E.I n)ᶜ
@@ -119,31 +128,34 @@ def relCWComplex (E : Subcomplex C) : RelCWComplex C E where
     · exact subset_union_of_subset_right
         (subset_iUnion₂ (s := fun n (j : ↥(E.I n)ᶜ) ↦ closedCell n (j : cell C n)) n ⟨j, hj⟩) _
 
-/-- The `n`-cells of `C` relative to a subcomplex `E` are the `n`-cells of `C` not in `E`. -/
+/-- The {lean}`n`-cells of {lean}`C` relative to a subcomplex {lean}`E` are the {lean}`n`-cells of
+{lean}`C` not in {lean}`E`. -/
 def relCWComplexCellEquiv (E : Subcomplex C) (n : ℕ) :
     @cell X _ C E E.relCWComplex n ≃ ↥(E.I n)ᶜ :=
   Equiv.refl _
 
-/-- The characteristic maps of `C` relative to `E` are characteristic maps of `C`. -/
+/-- The characteristic maps of {lean}`C` relative to {lean}`E` are characteristic maps of {lean}`C`.
+-/
 @[simp]
 lemma map_relCWComplex (E : Subcomplex C) (n : ℕ) (i : @cell X _ C E E.relCWComplex n) :
     @map X _ C E E.relCWComplex n i = map n (E.relCWComplexCellEquiv n i : cell C n) :=
   (rfl)
 
-/-- The open cells of `C` relative to `E` are open cells of `C`. -/
+/-- The open cells of {lean}`C` relative to {lean}`E` are open cells of {lean}`C`. -/
 @[simp]
 lemma openCell_relCWComplex (E : Subcomplex C) (n : ℕ) (i : @cell X _ C E E.relCWComplex n) :
     @openCell X _ C E E.relCWComplex n i = openCell n (E.relCWComplexCellEquiv n i : cell C n) :=
   (rfl)
 
-/-- The closed cells of `C` relative to `E` are closed cells of `C`. -/
+/-- The closed cells of {lean}`C` relative to {lean}`E` are closed cells of {lean}`C`. -/
 @[simp]
 lemma closedCell_relCWComplex (E : Subcomplex C) (n : ℕ) (i : @cell X _ C E E.relCWComplex n) :
     @closedCell X _ C E E.relCWComplex n i =
       closedCell n (E.relCWComplexCellEquiv n i : cell C n) :=
   (rfl)
 
-/-- The boundaries of the cells of `C` relative to `E` are boundaries of cells of `C`. -/
+/-- The boundaries of the cells of {lean}`C` relative to {lean}`E` are boundaries of cells of
+{lean}`C`. -/
 @[simp]
 lemma cellFrontier_relCWComplex (E : Subcomplex C) (n : ℕ)
     (i : @cell X _ C E E.relCWComplex n) :
@@ -151,21 +163,22 @@ lemma cellFrontier_relCWComplex (E : Subcomplex C) (n : ℕ)
       cellFrontier n (E.relCWComplexCellEquiv n i : cell C n) :=
   (rfl)
 
-/-- The CW structure on `C` relative to a subcomplex is finite dimensional when `C` is. -/
+/-- The CW structure on {lean}`C` relative to a subcomplex is finite dimensional when {lean}`C` is.
+-/
 lemma finiteDimensional_relCWComplex [FiniteDimensional C] (E : Subcomplex C) :
     @FiniteDimensional X _ C E E.relCWComplex :=
   @FiniteDimensional.mk X _ C E E.relCWComplex <| by
     filter_upwards [FiniteDimensional.eventually_isEmpty_cell (C := C) (D := D)] with n _
     exact (E.relCWComplexCellEquiv n).isEmpty_congr.2 inferInstance
 
-/-- The CW structure on `C` relative to a subcomplex is of finite type when `C` is. -/
+/-- The CW structure on {lean}`C` relative to a subcomplex is of finite type when {lean}`C` is. -/
 lemma finiteType_relCWComplex [FiniteType C] (E : Subcomplex C) :
     @FiniteType X _ C E E.relCWComplex :=
   @FiniteType.mk X _ C E E.relCWComplex fun n ↦
     have := FiniteType.finite_cell (C := C) (D := D) n
     (E.relCWComplexCellEquiv n).finite_iff.2 Subtype.finite
 
-/-- The CW structure on `C` relative to a subcomplex is finite when `C` is. -/
+/-- The CW structure on {lean}`C` relative to a subcomplex is finite when {lean}`C` is. -/
 lemma finite_relCWComplex [Finite C] (E : Subcomplex C) :
     @Finite X _ C E E.relCWComplex :=
   @finite_of_finiteDimensional_finiteType X _ C E E.relCWComplex
@@ -339,8 +352,8 @@ section
 
 variable [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- A subcomplex `F` of `C` contained in a subcomplex `E`, as a subcomplex of the CW complex `E`.
-Its cells are the cells of `E` that are cells of `F`. -/
+/-- A subcomplex {lean}`F` of {lean}`C` contained in a subcomplex {lean}`E`, as a subcomplex of the
+CW complex {lean}`E`. Its cells are the cells of {lean}`E` that are cells of {lean}`F`. -/
 def ofLE {F E : Subcomplex C} (h : F ≤ E) : Subcomplex (E : Set X) where
   carrier := F
   I n := (Subtype.val : E.I n → cell C n) ⁻¹' F.I n
@@ -352,12 +365,13 @@ def ofLE {F E : Subcomplex C} (h : F ≤ E) : Subcomplex (E : Set X) where
       (fun j ↦ ⟨(j.val : E.I n).val, j.property⟩)
       (fun j ↦ ⟨⟨⟨j.val, le_iff_I_subset.1 h n j.property⟩, j.property⟩, rfl⟩) fun j ↦ rfl
 
-/-- As a set, `ofLE h` is the subcomplex `F`. -/
+/-- As a set, {lean}`ofLE h` is the subcomplex {lean}`F`. -/
 @[simp]
 lemma coe_ofLE {F E : Subcomplex C} (h : F ≤ E) : (ofLE h : Set X) = F :=
   (rfl)
 
-/-- The `n`-cells of `ofLE h` are the `n`-cells of `E` that are `n`-cells of `F`. -/
+/-- The {lean}`n`-cells of {lean}`ofLE h` are the {lean}`n`-cells of {lean}`E` that are
+{lean}`n`-cells of {lean}`F`. -/
 @[simp]
 lemma ofLE_I {F E : Subcomplex C} (h : F ≤ E) (n : ℕ) :
     (ofLE h).I n = (Subtype.val : E.I n → cell C n) ⁻¹' F.I n :=
@@ -371,10 +385,10 @@ namespace Topology.RelCWComplex
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- The subcomplex `skeletonLT C m`, viewed as a relative CW complex in its own right, has
-`skeletonLT C (min n m)` as its `skeletonLT _ n`: both are the union of the base `D` with the cells
-of dimension strictly less than both `n` and `m`. In particular, for `n ≤ m` it has the same
-`skeletonLT _ n` as `C`. -/
+/-- The subcomplex {lean}`skeletonLT C m`, viewed as a relative CW complex in its own right, has
+{lean}`skeletonLT C (min n m)` as its {name}`skeletonLT` at level $`n`: both are the union of the
+base {lean}`D` with the cells of dimension strictly less than both {lean}`n` and {lean}`m`. In
+particular, for $`n \le m` it has the same {name}`skeletonLT` at level $`n` as {lean}`C`. -/
 @[simp]
 lemma coe_skeletonLT_skeletonLT (n m : ℕ∞) :
     (skeletonLT (skeletonLT C m : Set X) n : Set X) = skeletonLT C (min n m) := by
@@ -385,8 +399,8 @@ lemma coe_skeletonLT_skeletonLT (n m : ℕ∞) :
   · simpa only [skeletonLT_I, mem_ofPred_eq] using j.property
   · simpa only [skeletonLT_I, mem_ofPred_eq] using hk.2
 
-/-- The skeleta of a subcomplex `E` of `C`, viewed as a relative CW complex in its own right, are
-the traces on `E` of the skeleta of `C`. -/
+/-- The skeleta of a subcomplex {lean}`E` of {lean}`C`, viewed as a relative CW complex in its own
+right, are the traces on {lean}`E` of the skeleta of {lean}`C`. -/
 lemma coe_skeletonLT_subcomplex (E : Subcomplex C) (n : ℕ∞) :
     (skeletonLT (E : Set X) n : Set X) = (E : Set X) ∩ skeletonLT C n := by
   ext x
@@ -400,8 +414,8 @@ lemma coe_skeletonLT_subcomplex (E : Subcomplex C) (n : ℕ∞) :
     · exact .inl hx
     · exact .inr ⟨k, hk, ⟨j, (E.mem_I_iff_of_mem_openCell hj).2 hxE⟩, by simpa using hj⟩
 
-/-- The skeleta of a subcomplex `E` of `C`, viewed as a relative CW complex in its own right, lie
-in the skeleta of `C`. -/
+/-- The skeleta of a subcomplex {lean}`E` of {lean}`C`, viewed as a relative CW complex in its own
+right, lie in the skeleta of {lean}`C`. -/
 lemma skeletonLT_subcomplex_subset (E : Subcomplex C) (n : ℕ∞) :
     (skeletonLT (E : Set X) n : Set X) ⊆ skeletonLT C n :=
   fun _ hx ↦ ((coe_skeletonLT_subcomplex E n).subset hx).2

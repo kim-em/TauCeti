@@ -9,6 +9,9 @@ public import TauCeti.Topology.CWComplex.Abstract.Classical
 public import TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
 public import TauCeti.Topology.CWComplex.Classical.RelativeCWComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of categorical and classical CW structures
@@ -22,21 +25,21 @@ the closed unit ball after inclusion into the original ambient space.
 
 These comparisons use the specified CW structures throughout: no replacement CW model or
 choice of characteristic maps is made. The target of the categorical round trip is the
-subspace `Set.univ` of the original target, identified with it by `Homeomorph.Set.univ`.
+subspace {name}`Set.univ` of the original target, identified with it by {name}`Homeomorph.Set.univ`.
 
-Starting with a classical CW complex `C` in a Hausdorff space, the round trip is a classical CW
-structure on the whole subspace `C` (`TauCeti.cwComplexUniv`), with the cells of `C`
-(`TauCeti.cwComplexUnivCellEquiv`), finite when `C` is
-(`TauCeti.finite_cwComplexUniv`), whose skeleta are those of `C`
-(`TauCeti.image_cwComplexUniv_skeletonLT`).
-Consequently the finite CW model of a space of finite CW type can be taken to be a whole space
-(`TauCeti.FiniteCWType.exists_homotopyEquiv_univ`), which is the form needed to lift the model
-along a covering map of it.
+Starting with a classical CW complex $`C` in a Hausdorff space, the round trip is a classical CW
+structure on the whole subspace $`C` ({forward}`TauCeti.cwComplexUniv`), with the cells of $`C`
+({forward}`TauCeti.cwComplexUnivCellEquiv`), finite when $`C` is
+({forward}`TauCeti.finite_cwComplexUniv`), whose skeleta are those of $`C`
+({forward}`TauCeti.image_cwComplexUniv_skeletonLT`). Consequently the finite CW model of a space of
+finite CW type can be taken to be a whole space
+({forward}`TauCeti.FiniteCWType.exists_homotopyEquiv_univ`), which is the form needed to lift the
+model along a covering map of it.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Proposition A.2.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* A. Hatcher, _Algebraic Topology_, Appendix, Proposition A.2.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990.
 -/
 
@@ -116,7 +119,7 @@ lemma classicalRoundTripIso_inv_app_apply (n : ℕ)
   (rfl)
 
 /-- The comparison of sequential diagrams commutes with their maps to the original target,
-using the canonical identification of the round trip's target `Set.univ` with that target. -/
+using the canonical identification of the round trip's target {name}`Set.univ` with that target. -/
 lemma classicalRoundTripIso_hom_app_incl (n : ℕ) :
     letI := c.toRelCWComplex
     (c.classicalRoundTripIso.hom.app n) ≫
@@ -191,10 +194,10 @@ section Univ
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X] (C : Set X) [CWComplex C]
 
-/-- **A CW complex is a CW structure on its own underlying space.** The classical CW structure
-on the whole subspace `C` of a Hausdorff space given by the categorical round trip
-`(toRelativeCWComplex C).toRelCWComplex`: it has the cells of `C`, and its base, the range of the
-map out of the empty subspace, is empty. -/
+/-- *A CW complex is a CW structure on its own underlying space.* The classical CW structure on the
+whole subspace {lean}`C` of a Hausdorff space given by the categorical round trip
+{lean}`(toRelativeCWComplex C).toRelCWComplex`: it has the cells of {lean}`C`, and its base, the
+range of the map out of the empty subspace, is empty. -/
 @[instance_reducible] def cwComplexUniv : CWComplex (univ : Set C) :=
   letI := (toRelativeCWComplex C).toRelCWComplex
   have hD : range (ContinuousMap.inclusion (base_subset_complex (C := C))) = ∅ :=
@@ -209,14 +212,15 @@ map out of the empty subspace, is empty. -/
     closed' A hA h := RelCWComplex.closed' A hA ⟨h, by simp [hD]⟩
     union' := by simpa [hD] using RelCWComplex.union' (C := (univ : Set C)) }
 
-/-- The `n`-cells of the CW structure `cwComplexUniv C` on the whole subspace `C` are the
-`n`-cells of `C`. -/
+/-- The {lean}`n`-cells of the CW structure {lean}`cwComplexUniv C` on the whole subspace {lean}`C`
+are the {lean}`n`-cells of {lean}`C`. -/
 def cwComplexUnivCellEquiv (n : ℕ) :
     letI := cwComplexUniv C
     cell (univ : Set C) n ≃ cell C n :=
   (toRelativeCWComplex C).toRelCWComplexCellEquiv n
 
-/-- The CW structure `cwComplexUniv C` on the whole subspace `C` is finite when `C` is. -/
+/-- The CW structure {lean}`cwComplexUniv C` on the whole subspace {lean}`C` is finite when
+{lean}`C` is. -/
 theorem finite_cwComplexUniv [RelCWComplex.Finite C] :
     letI := cwComplexUniv C
     RelCWComplex.Finite (univ : Set C) :=
@@ -226,8 +230,8 @@ theorem finite_cwComplexUniv [RelCWComplex.Finite C] :
   RelCWComplex.finite_of_finite_cells (.of_equiv (Σ n, cell C n) (Equiv.sigmaCongrRight fun n ↦
     ((toRelativeCWComplex C).toRelCWComplexCellEquiv n).symm))
 
-/-- The skeleta of the CW structure `cwComplexUniv C` on the whole subspace `C` are exactly the
-skeleta of `C`, after inclusion into the ambient space. -/
+/-- The skeleta of the CW structure {lean}`cwComplexUniv C` on the whole subspace {lean}`C` are
+exactly the skeleta of {lean}`C`, after inclusion into the ambient space. -/
 lemma image_cwComplexUniv_skeletonLT (n : ℕ) :
     letI := cwComplexUniv C
     Subtype.val '' (skeletonLT (univ : Set C) n : Set C) = (skeletonLT C n : Set X) := by

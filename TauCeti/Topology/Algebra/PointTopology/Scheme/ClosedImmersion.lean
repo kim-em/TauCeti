@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # Closed immersions on scheme-valued points
 
@@ -23,7 +25,7 @@ vanishes. These affine descriptions glue using the open-chart topology.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 2.1 and
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 2.1 and
   Prop. 3.1, pp. 2–4.
 -/
 

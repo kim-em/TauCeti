@@ -9,30 +9,34 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement of the zero section in the one-point compactification of a product
 
-Let `S` be a Hausdorff space and `V` a real normed space. The one-point compactification
-`OnePoint (S × V)` of the trivial bundle `S × V → S` contains the zero section
-`x ↦ (x, 0)`. Its complement is contractible
-(`TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`): pushing every point radially to
-infinity, `(x, v) ↦ (x, (1 - t)⁻¹ • v)` for `t < 1` and `∞` at `t = 1`, contracts it onto `∞`.
+Let $`S` be a Hausdorff space and $`V` a real normed space. The one-point compactification
+{forward_lean}`OnePoint (S × V)` of the trivial bundle $`S \times V \to S` contains the zero section
+$`x \mapsto (x, 0)`. Its complement is contractible
+({forward}`TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`): pushing every point
+radially to infinity, $`(x, v) \mapsto (x, (1 - t)^{-1} \cdot v)` for $`t < 1` and $`\infty` at
+$`t = 1`, contracts it onto $`\infty`.
 
-For compact `S`, `OnePoint (S × V)` is the Thom space `S₊ ∧ Sᵏ` of the trivial bundle of rank
-`k = dim V`, and the contractibility of the complement of the zero section identifies its
-homology in positive degrees with its homology relative to that complement, the local homology
-along the zero section. This is how the Thom isomorphism of the trivial bundle is read off the
-Thom space.
+For compact $`S`, {forward_lean}`OnePoint (S × V)` is the Thom space $`S_+ \land S^k` of the trivial
+bundle of rank $`k = \dim V`, and the contractibility of the complement of the zero section
+identifies its homology in positive degrees with its homology relative to that complement, the local
+homology along the zero section. This is how the Thom isomorphism of the trivial bundle is read off
+the Thom space.
 
 ## Main results
 
-* `TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`: the complement of the zero section
-  is contractible.
+* {forward}`TauCeti.contractibleSpace_compl_range_onePoint_zeroSection`: the complement of the zero
+  section is contractible.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §18 (Thom spaces).
 -/
 
@@ -46,8 +50,9 @@ namespace TauCeti
 
 variable {S V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The radial push of `OnePoint (S × V)` to infinity at time `t`: the point `(x, v)` goes to
-`(x, (1 - t)⁻¹ • v)` for `t ≠ 1`, and everything goes to `∞` at `t = 1`. -/
+/-- The radial push of {lean}`OnePoint (S × V)` to infinity at time {lean}`t`: the point $`(x, v)`
+goes to $`(x, (1 - t)^{-1} \cdot v)` for $`t \ne 1`, and everything goes to $`\infty` at $`t = 1`.
+-/
 private def onePointPushOut (t : ℝ) (y : OnePoint (S × V)) : OnePoint (S × V) :=
   if t = 1 then ∞ else OnePoint.map (fun z : S × V ↦ (z.1, (1 - t)⁻¹ • z.2)) y
 
@@ -88,8 +93,9 @@ private lemma onePointPushOut_notMem_range_zeroSection {t : ℝ} {y : OnePoint (
     rw [coe_eq_coe, Prod.ext_iff]
     exact ⟨hx.1, h2.symm⟩
 
-/-- The radial push of a point `z` of `S × V` at a time `t ∈ [0, 1]` lands at `∞` or outside a set
-`K` as soon as, for `t < 1`, the rescaled point `(z.1, (1 - t)⁻¹ • z.2)` is outside `K`. -/
+/-- The radial push of a point {lean}`z` of $`S \times V` at a time $`t \in [0, 1]` lands at
+$`\infty` or outside a set {lean}`K` as soon as, for $`t < 1`, the rescaled point
+{lean}`(z.1, (1 - (t : ℝ))⁻¹ • z.2)` is outside {lean}`K`. -/
 private lemma onePointPushOut_mem_image_compl_union {K : Set (S × V)} {t : I} {z : S × V}
     (h : 0 < 1 - (t : ℝ) → (z.1, (1 - (t : ℝ))⁻¹ • z.2) ∉ K) :
     onePointPushOut (t : ℝ) (z : OnePoint (S × V)) ∈ (↑) '' Kᶜ ∪ {∞} := by
@@ -100,8 +106,9 @@ private lemma onePointPushOut_mem_image_compl_union {K : Set (S × V)} {t : I} {
 
 variable [TopologicalSpace S]
 
-/-- The radial push at time `1`, near a point `(x₀, v₀)` with `v₀ ≠ 0`, lands outside every compact
-set: the push of `(x, v)` at a time `t` close to `1` has norm `(1 - t)⁻¹ ‖v‖`, which is large. -/
+/-- The radial push at time $`1`, near a point $`(x_0, v_0)` with $`v_0 \ne 0`, lands outside every
+compact set: the push of $`(x, v)` at a time $`t` close to $`1` has norm $`(1 - t)^{-1} \|v\|`,
+which is large. -/
 private lemma tendsto_onePointPushOut_coe_one {z₀ : S × V} (hz₀ : z₀.2 ≠ 0) :
     Tendsto (fun q : I × (S × V) ↦ onePointPushOut (q.1 : ℝ) (q.2 : OnePoint (S × V)))
       (𝓝 (1, z₀)) (𝓝 ∞) := by
@@ -131,9 +138,9 @@ private lemma tendsto_onePointPushOut_coe_one {z₀ : S × V} (hz₀ : z₀.2 �
 
 variable [T2Space S]
 
-/-- Near `∞`, the radial push at any time stays near `∞`: a point outside the compact set of
-the rescalings `(x, λ • v)`, `λ ∈ [0, 1]`, of the points of a compact set `K` is pushed outside
-`K`. -/
+/-- Near $`\infty`, the radial push at any time stays near $`\infty`: a point outside the compact
+set of the rescalings $`(x, \lambda \cdot v)`, $`\lambda \in [0, 1]`, of the points of a compact set
+$`K` is pushed outside $`K`. -/
 private lemma tendsto_onePointPushOut_infty (t₀ : I) :
     Tendsto (fun q : I × OnePoint (S × V) ↦ onePointPushOut (q.1 : ℝ) q.2) (𝓝 (t₀, ∞)) (𝓝 ∞) := by
   rw [Tendsto, le_nhds_infty]
@@ -153,8 +160,8 @@ private lemma tendsto_onePointPushOut_infty (t₀ : I) :
   · simp only [mem_preimage, onePointPushOut_infty]
     exact Or.inr rfl
 
-/-- **The radial push to infinity is continuous** at every point except the points of the zero
-section at time `1`. -/
+/-- *The radial push to infinity is continuous* at every point except the points of the zero
+section at time $`1`. -/
 private theorem continuousAt_onePointPushOut {t : I} {y : OnePoint (S × V)}
     (h : y ∉ (range fun x : S ↦ ((x, (0 : V)) : OnePoint (S × V))) ∨ (t : ℝ) ≠ 1) :
     ContinuousAt (fun q : I × OnePoint (S × V) ↦ onePointPushOut (q.1 : ℝ) q.2) (t, y) := by
@@ -191,7 +198,7 @@ private theorem continuousAt_onePointPushOut {t : I} {y : OnePoint (S × V)}
         exact (onePointPushOut_coe hq q.2).symm
 
 /-- The radial push to infinity, as a homotopy from the identity of the complement of the zero
-section to the constant map at `∞`. -/
+section to the constant map at $`\infty`. -/
 private def onePointPushOutHomotopy :
     ContinuousMap.Homotopy
       (ContinuousMap.id ↥(range fun x : S ↦ ((x, (0 : V)) : OnePoint (S × V)))ᶜ)
@@ -207,8 +214,8 @@ private def onePointPushOutHomotopy :
   map_zero_left y := Subtype.ext (onePointPushOut_zero (y : OnePoint (S × V)))
   map_one_left y := Subtype.ext (onePointPushOut_one (y : OnePoint (S × V)))
 
-/-- **The complement of the zero section of `OnePoint (S × V)` is contractible**: the radial push
-`(x, v) ↦ (x, (1 - t)⁻¹ • v)` contracts it onto `∞`. -/
+/-- *The complement of the zero section of {lean}`OnePoint (S × V)` is contractible*: the radial
+push $`(x, v) \mapsto (x, (1 - t)^{-1} \cdot v)` contracts it onto $`\infty`. -/
 theorem contractibleSpace_compl_range_onePoint_zeroSection :
     ContractibleSpace ↥(range fun x : S ↦ ((x, (0 : V)) : OnePoint (S × V)))ᶜ :=
   (contractible_iff_id_nullhomotopic _).2 ⟨_, ⟨onePointPushOutHomotopy⟩⟩

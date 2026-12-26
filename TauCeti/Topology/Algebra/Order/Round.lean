@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding is locally constant away from the half-integers
 
-`round x` is the integer nearest to `x`. At a point which is not halfway between two integers,
-rounding is locally constant (`TauCeti.eventually_round_eq`).
+$`\operatorname{round}(x)` is the integer nearest to $`x`. At a point which is not halfway between
+two integers, rounding is locally constant ({forward}`TauCeti.eventually_round_eq`).
 -/
 
 public section

@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.PointTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation, countability and local compactness of the point topology
 
-Let `A` be a `k`-algebra and `R` a topological `k`-algebra. The point topology on the `R`-points
-`A →ₐ[k] R` is induced from the product topology on `A → R`, and for `A` of finite type also from
-`R ^ n` by evaluation at finitely many generators. Point-set properties of `R` therefore pass to the
-points:
+Let $`A` be a $`k`-algebra and $`R` a topological $`k`-algebra. The point topology on the
+$`R`-points $`k`-algebra homomorphisms from $`A` to $`R` is induced from the product topology on
+$`A \to R`, and for $`A` of finite type also from $`R^n` by evaluation at finitely many generators.
+Point-set properties of $`R` therefore pass to the points:
 
-* if `R` is Hausdorff, so are the points;
-* if `R` is totally disconnected, so are the points;
-* if `R` is second countable and `A` is of finite type, so are the points;
-* if `R` is locally compact and T1 and `A` is of finite type, so are the points (this is
-  `TauCeti.PointTopology.locallyCompactSpace_of_finiteType`, made an instance here).
+* if $`R` is Hausdorff, so are the points;
+* if $`R` is totally disconnected, so are the points;
+* if $`R` is second countable and $`A` is of finite type, so are the points;
+* if $`R` is locally compact and T1 and $`A` is of finite type, so are the points (this is
+  {name}`TauCeti.PointTopology.locallyCompactSpace_of_finiteType`, made an instance here).
 
-All four are instances, both on `A →ₐ[k] R` and on the convolution type `WithConv (A →ₐ[k] R)`
-carrying the group of points of an affine group scheme. Over a nonarchimedean local field `E`, which
-is Hausdorff, totally disconnected, locally compact and second countable
-(`TauCeti/NumberTheory/LocalField/Topology.lean`), they make the group `G(E)` of points of an affine
-group `G = Spec H` over `E` a Hausdorff and totally disconnected topological group, locally compact
-and second countable when `H` is of finite type.
+All four are instances, both on $`k`-algebra homomorphisms from $`A` to $`R` and on the convolution
+type {name}`WithConv` of that type, carrying the group of points of an affine group scheme. Over a
+nonarchimedean local field $`E`, which is Hausdorff, totally disconnected, locally compact and
+second countable ({module -checked}`TauCeti.NumberTheory.LocalField.Topology`), they make the group
+$`G(E)` of points of an affine group $`G = \operatorname{Spec} H` over $`E` a Hausdorff and totally
+disconnected topological group, locally compact and second countable when $`H` is of finite type.
 
 ## Main declarations
 
-* `TauCeti.PointTopology.instT2Space`, `TauCeti.PointTopology.instT2SpaceWithConv`.
-* `TauCeti.PointTopology.instTotallyDisconnectedSpace`,
-  `TauCeti.PointTopology.instTotallyDisconnectedSpaceWithConv`.
-* `TauCeti.PointTopology.instSecondCountableTopology`,
-  `TauCeti.PointTopology.instSecondCountableTopologyWithConv`.
-* `TauCeti.PointTopology.instLocallyCompactSpaceWithConv`, with
-  `TauCeti.PointTopology.locallyCompactSpace_of_finiteType` made an instance.
+* {forward}`TauCeti.PointTopology.instT2Space`,
+  {forward}`TauCeti.PointTopology.instT2SpaceWithConv`.
+* {forward}`TauCeti.PointTopology.instTotallyDisconnectedSpace`,
+  {forward}`TauCeti.PointTopology.instTotallyDisconnectedSpaceWithConv`.
+* {forward}`TauCeti.PointTopology.instSecondCountableTopology`,
+  {forward}`TauCeti.PointTopology.instSecondCountableTopologyWithConv`.
+* {forward}`TauCeti.PointTopology.instLocallyCompactSpaceWithConv`, with
+  {name}`TauCeti.PointTopology.locallyCompactSpace_of_finiteType` made an instance.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Prop. 2.1, p. 2.
 -/
 
@@ -59,7 +63,7 @@ variable {k A R : Type*} [CommSemiring k] [Semiring A] [Algebra k A] [Semiring R
 instance instT2Space [T2Space R] : T2Space (A →ₐ[k] R) :=
   isEmbedding_coeFn.t2Space
 
-/-- The convolution type `WithConv (A →ₐ[k] R)` of points with values in a Hausdorff ring is a
+/-- The convolution type {lean}`WithConv (A →ₐ[k] R)` of points with values in a Hausdorff ring is a
 Hausdorff space. -/
 instance instT2SpaceWithConv [T2Space R] : T2Space (WithConv (A →ₐ[k] R)) :=
   isHomeomorph_ofConv.isEmbedding.t2Space
@@ -70,8 +74,8 @@ instance instTotallyDisconnectedSpace [TotallyDisconnectedSpace R] :
   isEmbedding_coeFn.isTotallyDisconnected_range.mp
     (isTotallyDisconnected_of_totallyDisconnectedSpace _)
 
-/-- The convolution type `WithConv (A →ₐ[k] R)` of points with values in a totally disconnected
-ring is a totally disconnected space. -/
+/-- The convolution type {lean}`WithConv (A →ₐ[k] R)` of points with values in a totally
+disconnected ring is a totally disconnected space. -/
 instance instTotallyDisconnectedSpaceWithConv [TotallyDisconnectedSpace R] :
     TotallyDisconnectedSpace (WithConv (A →ₐ[k] R)) :=
   isHomeomorph_ofConv.isEmbedding.isTotallyDisconnected_range.mp
@@ -92,8 +96,8 @@ instance instSecondCountableTopology [SecondCountableTopology R] [Algebra.Finite
   exact (isEmbedding_eval_generators (a := ((↑) : s → A))
     (by simpa using hs)).secondCountableTopology
 
-/-- The convolution type `WithConv (A →ₐ[k] R)` of points of a finite type algebra with values in a
-second countable ring is a second countable space. -/
+/-- The convolution type {lean}`WithConv (A →ₐ[k] R)` of points of a finite type algebra with values
+in a second countable ring is a second countable space. -/
 instance instSecondCountableTopologyWithConv [SecondCountableTopology R]
     [Algebra.FiniteType k A] : SecondCountableTopology (WithConv (A →ₐ[k] R)) :=
   isHomeomorph_ofConv.isEmbedding.secondCountableTopology
@@ -108,8 +112,8 @@ variable {k A R : Type*} [CommRing k] [CommRing A] [Algebra k A] [CommRing R] [A
 
 attribute [instance] locallyCompactSpace_of_finiteType
 
-/-- The convolution type `WithConv (A →ₐ[k] R)` of points of a finite type algebra with values in a
-locally compact T1 ring is a locally compact space. -/
+/-- The convolution type {lean}`WithConv (A →ₐ[k] R)` of points of a finite type algebra with values
+in a locally compact T1 ring is a locally compact space. -/
 instance instLocallyCompactSpaceWithConv : LocallyCompactSpace (WithConv (A →ₐ[k] R)) :=
   isHomeomorph_ofConv.isClosedEmbedding.locallyCompactSpace
 

@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Polynomial.Cubic.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Homeomorph.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient topology on cubics
 
 A binary cubic has four ordered coefficients, including the leading coefficient even when it
-vanishes. Giving `Cubic R` the product topology lets us transport continuity and density of
-coefficient maps to the space of forms. In particular, reduction of p-adic cubics to a finite
-residue ring is continuous and integral cubics are dense in the p-adic ones.
+vanishes. Giving {forward_lean}`Cubic R` the product topology lets us transport continuity and
+density of coefficient maps to the space of forms. In particular, reduction of p-adic cubics to a
+finite residue ring is continuous and integral cubics are dense in the p-adic ones.
 -/
 
 public section

@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic
 public import TauCeti.GroupTheory.DoubleCoset.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of reference family and double cosets
 
-The coordinatewise identity comparison `restrictedProductCongr` identifies the ambient
-restricted products only. It need not carry the everywhere-integral subgroup of one family onto
-that of the other; the counterexample `exists_map_integralSubgroup_ne` is recorded alongside the
-isomorphism in `TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic`. For this reason
-`doubleCosetCongr` is stated along the transported subgroups rather than along the integral
-subgroup of the new family.
+The coordinatewise identity comparison
+{name (full := TauCeti.restrictedProductCongr)}`restrictedProductCongr` identifies the ambient
+restricted products only. It need not carry the everywhere-integral subgroup of one family onto that
+of the other; the counterexample
+{name (full := TauCeti.exists_map_integralSubgroup_ne)}`exists_map_integralSubgroup_ne` is recorded
+alongside the isomorphism in {module}`TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic`. For
+this reason {forward (full := TauCeti.doubleCosetCongr)}`doubleCosetCongr` is stated along the
+transported subgroups rather than along the integral subgroup of the new family.
 
 ## References
 
-* A. Weil, *Basic Number Theory*.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -36,8 +41,8 @@ variable {ι : Type u} {G : ι → Type v}
 variable [∀ i, Group (G i)]
 
 /-- Transport of a double-coset space along a change of reference family. The subgroups on the
-right are the images of those on the left under `restrictedProductCongr`, not the integral
-subgroups of the new family; see `exists_map_integralSubgroup_ne`. -/
+right are the images of those on the left under {name}`restrictedProductCongr`, not the integral
+subgroups of the new family; see {name}`exists_map_integralSubgroup_ne`. -/
 def doubleCosetCongr (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i)
     (Γ K : Subgroup (Πʳ i, [G i, (U i : Set (G i))])) :
@@ -51,12 +56,14 @@ def doubleCosetCongr (U U' : ∀ i, Subgroup (G i))
           Set (Πʳ i, [G i, (U' i : Set (G i))])) :=
   DoubleCoset.quotientCongr Γ K (restrictedProductCongr U U' h) rfl rfl
 
-/-- The transported double-coset space sends the double coset of `x` to the double coset of its
-image under the change-of-family equivalence.
+/-- The transported double-coset space sends the double coset of {lean}`x` to the double coset of
+its image under the change-of-family equivalence.
 
-Not a `simp` lemma: the type of `doubleCosetCongr` mentions the coercions `↑(Γ.map e)` and
-`↑(K.map e)`, which `Subgroup.coe_map` rewrites, so the left-hand side is not in simp-normal form.
-Use `DoubleCoset.quotientCongr_apply_mk` after unfolding, or rewrite with this lemma directly. -/
+Not a {tactic}`simp` lemma: the type of {name}`doubleCosetCongr` mentions the coercions the coercion
+↑ of the image of {lean}`Γ` under $`e` via {name}`Subgroup.map` and the coercion ↑ of the image of
+{lean}`K` under $`e` via {name}`Subgroup.map`, which {name}`Subgroup.coe_map` rewrites, so the
+left-hand side is not in simp-normal form. Use {name}`DoubleCoset.quotientCongr_apply_mk` after
+unfolding, or rewrite with this lemma directly. -/
 theorem doubleCosetCongr_apply_mk (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i)
     (Γ K : Subgroup (Πʳ i, [G i, (U i : Set (G i))]))
@@ -70,10 +77,10 @@ theorem doubleCosetCongr_apply_mk (U U' : ∀ i, Subgroup (G i))
         (restrictedProductCongr U U' h x) :=
   DoubleCoset.quotientCongr_apply_mk Γ K _ rfl rfl x
 
-/-- The inverse of the transported double-coset space sends the double coset of `y` to the double
-coset of its image under the inverse change-of-family equivalence.
+/-- The inverse of the transported double-coset space sends the double coset of {lean}`y` to the
+double coset of its image under the inverse change-of-family equivalence.
 
-Not a `simp` lemma, for the same reason as `doubleCosetCongr_apply_mk`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`doubleCosetCongr_apply_mk`. -/
 theorem doubleCosetCongr_symm_apply_mk (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i)
     (Γ K : Subgroup (Πʳ i, [G i, (U i : Set (G i))]))

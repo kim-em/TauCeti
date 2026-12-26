@@ -9,23 +9,27 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.RingTheory.Valuation.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue field of an algebraically closed valued field
 
-Let `K` be a valued field with valuation ring `𝒪[K]` and residue field `𝓀[K]`. If `K` is
-algebraically closed then so is `𝓀[K]`: a monic polynomial over `𝓀[K]` lifts to a monic
-polynomial over `𝒪[K]`, whose roots in `K` are integral over `𝒪[K]` and so lie in `𝒪[K]`; their
-residues are roots of the given polynomial.
+Let $`K` be a valued field with valuation ring $`\mathcal{O}[K]` and residue field
+$`\mathcal{k}[K]`. If $`K` is algebraically closed then so is $`\mathcal{k}[K]`: a monic polynomial
+over $`\mathcal{k}[K]` lifts to a monic polynomial over $`\mathcal{O}[K]`, whose roots in $`K` are
+integral over $`\mathcal{O}[K]` and so lie in $`\mathcal{O}[K]`; their residues are roots of the
+given polynomial.
 
 ## Main results
 
-* `Valued.instIsAlgClosedResidueField`: the residue field of an algebraically closed valued field
-  is algebraically closed.
+* {forward}`Valued.instIsAlgClosedResidueField`: the residue field of an algebraically closed valued
+  field is algebraically closed.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §6.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace Valued
 
 variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
 
-/-- **The residue field of an algebraically closed valued field is algebraically closed.** -/
+/-- *The residue field of an algebraically closed valued field is algebraically closed.* -/
 instance instIsAlgClosedResidueField [IsAlgClosed K] : IsAlgClosed 𝓀[K] := by
   refine IsAlgClosed.of_exists_root _ fun g hg hirr ↦ ?_
   have hinj : Function.Injective (algebraMap 𝒪[K] K) := FaithfulSMul.algebraMap_injective _ _

@@ -9,26 +9,31 @@ public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of topological groupoids
 
-Let `C` and `D` be categories whose objects and total arrows carry topologies, as for topological
-groupoids. The objects of the product category `C × D` carry the product topology. A total arrow
-of `C × D` is a pair of total arrows of `C` and `D`, and `TauCeti.totalProdHomeomorph` gives the
-total arrows of `C × D` the product topology of `Quiver.Total C × Quiver.Total D`.
+Let $`C` and $`D` be categories whose objects and total arrows carry topologies, as for topological
+groupoids. The objects of the product category $`C \times D` carry the product topology. A total
+arrow of $`C \times D` is a pair of total arrows of $`C` and $`D`, and
+{forward}`TauCeti.totalProdHomeomorph` gives the total arrows of $`C \times D` the product topology
+of the product of the types {name}`Quiver.Total` of $`C` and of $`D`.
 
-The hypotheses of a Hausdorff proper étale presentation pass to products: the total arrows
-remain Hausdorff and second countable, source and target remain local homeomorphisms
-(`TauCeti.isLocalHomeomorph_source_prod`, `TauCeti.isLocalHomeomorph_target_prod`), the
-source-target map remains proper (`TauCeti.isProperMap_source_target_prod`), and continuity of
-source, target, units, composition and inversion is inherited. Isotropy groups of products are
-products of isotropy groups, with every arrow of both factors retained.
+The hypotheses of a Hausdorff proper étale presentation pass to products: the total arrows remain
+Hausdorff and second countable, source and target remain local homeomorphisms
+({forward}`TauCeti.isLocalHomeomorph_source_prod`,
+{forward}`TauCeti.isLocalHomeomorph_target_prod`), the source-target map remains proper
+({forward}`TauCeti.isProperMap_source_target_prod`), and continuity of source, target, units,
+composition and inversion is inherited. Isotropy groups of products are products of isotropy groups,
+with every arrow of both factors retained.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section

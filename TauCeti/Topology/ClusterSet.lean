@@ -10,95 +10,104 @@ public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 public import TauCeti.Topology.MapClusterPt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cluster sets and the continuous extension they produce
 
-The **cluster set** of a map `f` on `U` at a point `w` is the set of values approached by `f z` as
-`z → w` inside `U`. It is the standard tool for reading off boundary behaviour: `f` extends
-continuously across `w` exactly when it has a limit along `𝓝[U] w`, and — *once the values of `f`
-are confined to a compact set* — that happens as soon as the cluster set at `w` has at most one
-element. The compactness is not decoration: the cluster set of `z ↦ 1 / z` on `ball 0 1 \ {0}` at
-`0` is empty, so it is a subsingleton while the map has no limit.
+The *cluster set* of a map $`f` on $`U` at a point $`w` is the set of values approached by $`f(z)`
+as $`z \to w` inside $`U`. It is the standard tool for reading off boundary behaviour: $`f` extends
+continuously across $`w` exactly when it has a limit along $`\mathcal{N}[U] w`, and — *once the
+values of $`f` are confined to a compact set* — that happens as soon as the cluster set at $`w` has
+at most one element. The compactness is not decoration: the cluster set of $`z \mapsto 1 / z` on
+$`\operatorname{ball}(0, 1) \setminus \{0\}` at $`0` is empty, so it is a subsingleton while the map
+has no limit.
 
-The second classical property of a cluster set, in the same spirit, is that it is a **continuum**:
-when the approach regions `U ∩ t` are connected along a neighbourhood basis of `w` — as they are at
-every boundary point of a convex domain — a cluster set with compact ambient values is nonempty,
-compact and connected. So a boundary cluster set is either a single point or a nondegenerate
-connected set; it is never a scattered pair of values, and a boundary correspondence theorem has
-only to rule out the nondegenerate case.
+The second classical property of a cluster set, in the same spirit, is that it is a *continuum*:
+when the approach regions $`U \cap t` are connected along a neighbourhood basis of $`w` — as they
+are at every boundary point of a convex domain — a cluster set with compact ambient values is
+nonempty, compact and connected. So a boundary cluster set is either a single point or a
+nondegenerate connected set; it is never a scattered pair of values, and a boundary correspondence
+theorem has only to rule out the nondegenerate case.
 
 Nothing in this file is specific to one geometry. The definition and its basic API live over an
-arbitrary pair of topological spaces, the `ε`-`δ` characterization over metric spaces, and the
-extension theorem over an arbitrary `T3` codomain, into a compact subset of which the map is
-assumed to take its values; a proper metric codomain with a bounded image is the special case in
-which that compact set is supplied by the boundedness. The complex-analytic consequences — that the
-boundary cluster set of a conformal map lies on the frontier of the image — are in
-`TauCeti/Analysis/Complex/Conformal/ClusterSet.lean`, the consumer this file was written for.
-Carathéodory's continuity theorem, in `TauCeti/Analysis/Complex/Conformal/Caratheodory.lean`, is
-proved by checking that the boundary cluster sets of a conformal map of a disc are singletons and
-feeding that into the bounded form `TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` of the
-extension theorem `TauCeti.exists_continuousOn_closure_eqOn`.
+arbitrary pair of topological spaces, the $`\varepsilon`-$`\delta` characterization over metric
+spaces, and the extension theorem over an arbitrary $`T_3` codomain, into a compact subset of which
+the map is assumed to take its values; a proper metric codomain with a bounded image is the special
+case in which that compact set is supplied by the boundedness. The complex-analytic consequences —
+that the boundary cluster set of a conformal map lies on the frontier of the image — are in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.ClusterSet`, the consumer this file was written
+for. Carathéodory's continuity theorem, in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Caratheodory`, is proved by checking that the
+boundary cluster sets of a conformal map of a disc are singletons and feeding that into the bounded
+form {forward}`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` of the extension theorem
+{forward}`TauCeti.exists_continuousOn_closure_eqOn`.
 
-The cluster set is `{v | MapClusterPt v (𝓝[U] w) f}`; Mathlib has the `ClusterPt`/`MapClusterPt`
-API, on which everything below is built, but no name for this set. The extension itself is
-Mathlib's `extendFrom U f`, whose continuity comes from `continuousOn_extendFrom`: all the
-criterion adds is the production of the pointwise limits that theorem asks for.
+The cluster set is $`\{v \mid \operatorname{MapClusterPt}(v, \mathcal{N}[U] w, f)\}`; Mathlib has
+the {name}`ClusterPt`/{name}`MapClusterPt` API, on which everything below is built, but no name for
+this set. The extension itself is Mathlib's $`\operatorname{extendFrom}(U, f)`, whose continuity
+comes from {name}`continuousOn_extendFrom`: all the criterion adds is the production of the
+pointwise limits that theorem asks for.
 
 ## Main definitions
 
-* `TauCeti.clusterSetOn` — the cluster set of `f` on `U` at `w`.
-* `TauCeti.IsPreconnectedApproachAt` — a set has preconnected approach regions at a point.
+* {forward}`TauCeti.clusterSetOn` — the cluster set of $`f` on $`U` at $`w`.
+* {forward}`TauCeti.IsPreconnectedApproachAt` — a set has preconnected approach regions at a point.
 
 ## Main results
 
-* `TauCeti.clusterSetOn_eq_iInter` and `TauCeti.mem_clusterSetOn_iff_forall_exists` — the two
-  textbook characterizations, as a nested intersection and in `ε`-`δ` form.
-* `TauCeti.isClosed_clusterSetOn`, `TauCeti.clusterSetOn_subset_closure_image`,
-  `TauCeti.isCompact_clusterSetOn` and `TauCeti.clusterSetOn_nonempty` — the cluster set is a closed
-  subset of `closure (f '' U)`, and is compact and nonempty at every point of `closure U` once `f`
-  maps `U` into a compact set.
-* `TauCeti.clusterSetOn_eq_singleton_of_tendsto`,
-  `TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt` and
-  `TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` — a limit along `𝓝[U] w` makes the cluster
-  set a singleton, in particular at a point of `U` where `f` is continuous; conversely a
-  subsingleton cluster set at a point of `closure U` produces a limit, provided `f` maps `U` into a
-  compact set.
-* `ContinuousOn.subsingleton_clusterSetOn_of_notMem_frontier` — off the frontier of `U` a cluster
-  set of a continuous map is a point or empty.
-* `TauCeti.exists_mem_closure_mem_clusterSetOn`,
-  `TauCeti.exists_mem_frontier_mem_clusterSetOn_of_notMem_image`,
-  `TauCeti.closure_image_eq_biUnion_clusterSetOn` and
-  `TauCeti.closure_image_eq_image_union_biUnion_clusterSetOn` — **the cluster sets cover the closure
-  of the image** once `closure U` is compact: every adherent value of `f '' U` is a cluster value at
-  some point of `closure U` — at a point of `frontier U`, if the value is not attained and `f` is
-  continuous — so `closure (f '' U)` is the union of the cluster sets, and — for continuous `f` —
-  is the image together with the *boundary* cluster values.
-* `ContinuousOn.continuousOn_extendFrom_closure` — a continuous map on `U` with a limit at every
-  point of `frontier U` extends continuously to `closure U` by Mathlib's `extendFrom`.
-* `TauCeti.exists_continuousOn_closure_eqOn` — **the extension criterion**: a continuous map into a
-  compact set, with subsingleton boundary cluster sets, extends continuously to `closure U`;
-  `TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` is the proper-metric form, where the
-  compact set is the closure of the bounded image.
-* `TauCeti.exists_tendsto_of_forall_exists` and
-  `TauCeti.exists_continuousOn_closure_eqOn_of_forall_exists` — **the Cauchy criterion**: in a
-  complete metric codomain, an oscillation of `f` near `w` that tends to zero gives a limit along
-  `𝓝[U] w`, with no compactness assumed, and at every boundary point a continuous extension to
-  `closure U`.
-* `TauCeti.isPreconnected_clusterSetOn` and `TauCeti.isConnected_clusterSetOn` — **the cluster set
-  is a continuum** once the approach regions `U ∩ t` are preconnected along a neighbourhood basis
-  of `w`; `TauCeti.isCompact_clusterSetOn_of_isBounded` and
-  `TauCeti.isConnected_clusterSetOn_of_isBounded` are again the proper-metric forms.
-* `TauCeti.isPreconnectedApproachAt_of_forall_exists_isPreconnected_superset`,
-  `TauCeti.isPreconnectedApproachAt_of_notMem_closure`,
-  `TauCeti.IsPreconnectedApproachAt.congr`, and
-  `TauCeti.isPreconnectedApproachAt_inter_of_mem_nhds` — metric-space, exterior, and set-germ
-  properties of preconnected approach regions.
+* {forward}`TauCeti.clusterSetOn_eq_iInter` and
+  {forward}`TauCeti.mem_clusterSetOn_iff_forall_exists` — the two textbook characterizations, as a
+  nested intersection and in $`\varepsilon`-$`\delta` form.
+* {forward}`TauCeti.isClosed_clusterSetOn`, {forward}`TauCeti.clusterSetOn_subset_closure_image`,
+  {forward}`TauCeti.isCompact_clusterSetOn` and {forward}`TauCeti.clusterSetOn_nonempty` — the
+  cluster set is a closed subset of $`\operatorname{closure}(f '' U)`, and is compact and nonempty
+  at every point of $`\operatorname{closure}(U)` once $`f` maps $`U` into a compact set.
+* {forward}`TauCeti.clusterSetOn_eq_singleton_of_tendsto`,
+  {forward}`TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt` and
+  {forward}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` — a limit along $`\mathcal{N}[U] w`
+  makes the cluster set a singleton, in particular at a point of $`U` where $`f` is continuous;
+  conversely a subsingleton cluster set at a point of $`\operatorname{closure}(U)` produces a limit,
+  provided $`f` maps $`U` into a compact set.
+* {forward}`ContinuousOn.subsingleton_clusterSetOn_of_notMem_frontier` — off the frontier of $`U` a
+  cluster set of a continuous map is a point or empty.
+* {forward}`TauCeti.exists_mem_closure_mem_clusterSetOn`,
+  {forward}`TauCeti.exists_mem_frontier_mem_clusterSetOn_of_notMem_image`,
+  {forward}`TauCeti.closure_image_eq_biUnion_clusterSetOn` and
+  {forward}`TauCeti.closure_image_eq_image_union_biUnion_clusterSetOn` — *the cluster sets cover the
+  closure of the image* once $`\operatorname{closure}(U)` is compact: every adherent value of
+  $`f '' U` is a cluster value at some point of $`\operatorname{closure}(U)` — at a point of
+  $`\operatorname{frontier}(U)`, if the value is not attained and $`f` is continuous — so
+  $`\operatorname{closure}(f '' U)` is the union of the cluster sets, and — for continuous $`f` — is
+  the image together with the _boundary_ cluster values.
+* {forward}`ContinuousOn.continuousOn_extendFrom_closure` — a continuous map on $`U` with a limit at
+  every point of $`\operatorname{frontier}(U)` extends continuously to $`\operatorname{closure}(U)`
+  by Mathlib's {name}`extendFrom`.
+* {forward}`TauCeti.exists_continuousOn_closure_eqOn` — *the extension criterion*: a continuous map
+  into a compact set, with subsingleton boundary cluster sets, extends continuously to
+  $`\operatorname{closure}(U)`; {forward}`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` is
+  the proper-metric form, where the compact set is the closure of the bounded image.
+* {forward}`TauCeti.exists_tendsto_of_forall_exists` and
+  {forward}`TauCeti.exists_continuousOn_closure_eqOn_of_forall_exists` — *the Cauchy criterion*: in
+  a complete metric codomain, an oscillation of $`f` near $`w` that tends to zero gives a limit
+  along $`\mathcal{N}[U] w`, with no compactness assumed, and at every boundary point a continuous
+  extension to $`\operatorname{closure}(U)`.
+* {forward}`TauCeti.isPreconnected_clusterSetOn` and {forward}`TauCeti.isConnected_clusterSetOn` —
+  *the cluster set is a continuum* once the approach regions $`U \cap t` are preconnected along a
+  neighbourhood basis of $`w`; {forward}`TauCeti.isCompact_clusterSetOn_of_isBounded` and
+  {forward}`TauCeti.isConnected_clusterSetOn_of_isBounded` are again the proper-metric forms.
+* {forward}`TauCeti.isPreconnectedApproachAt_of_forall_exists_isPreconnected_superset`,
+  {forward}`TauCeti.isPreconnectedApproachAt_of_notMem_closure`,
+  {forward}`TauCeti.IsPreconnectedApproachAt.congr`, and
+  {forward}`TauCeti.isPreconnectedApproachAt_inter_of_mem_nhds` — metric-space, exterior, and
+  set-germ properties of preconnected approach regions.
 
 ## References
 
-* E. F. Collingwood and A. J. Lohwater, *The Theory of Cluster Sets*, Ch. 1.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+* E. F. Collingwood and A. J. Lohwater, _The Theory of Cluster Sets_, Ch. 1.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
 -/
 
 public section
@@ -114,28 +123,29 @@ section TopologicalSpace
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {U : Set X} {K : Set Y}
   {f : X → Y} {v : Y} {w : X}
 
-/-- The **cluster set** of `f` on `U` at `w`: the set of values approached by `f z` as `z` tends to
-`w` from inside `U`. Equivalently, the set of cluster points of the filter `𝓝[U] w` pushed forward
-by `f`.
+/-- The *cluster set* of {lean}`f` on {lean}`U` at {lean}`w`: the set of values approached by
+$`f(z)` as $`z` tends to {lean}`w` from inside {lean}`U`. Equivalently, the set of cluster points of
+the filter $`\mathcal{N}[U] w` pushed forward by {lean}`f`.
 
-The point `w` is not required to lie in `U`, and the interesting case is `w ∈ frontier U`, where
-the cluster set records the boundary behaviour of `f`. If `w ∉ closure U` the filter `𝓝[U] w` is
-trivial and the cluster set is empty. -/
+The point {lean}`w` is not required to lie in {lean}`U`, and the interesting case is
+{lean}`w ∈ frontier U`, where the cluster set records the boundary behaviour of {lean}`f`. If
+{lean}`w ∉ closure U` the filter $`\mathcal{N}[U] w` is trivial and the cluster set is empty. -/
 def clusterSetOn (f : X → Y) (U : Set X) (w : X) : Set Y := {v | MapClusterPt v (𝓝[U] w) f}
 
-/-- Membership in the cluster set is exactly Mathlib's `MapClusterPt` for the filter `𝓝[U] w`. This
-is the normal form: the alternative characterizations below are deliberately left untagged. -/
+/-- Membership in the cluster set is exactly Mathlib's {name}`MapClusterPt` for the filter
+$`\mathcal{N}[U] w`. This is the normal form: the alternative characterizations below are
+deliberately left untagged. -/
 @[simp]
 lemma mem_clusterSetOn_iff : v ∈ clusterSetOn f U w ↔ MapClusterPt v (𝓝[U] w) f := Iff.rfl
 
-/-- Membership in the cluster set, unfolded: every neighbourhood of `v` is hit by `f` frequently
-along `𝓝[U] w`. -/
+/-- Membership in the cluster set, unfolded: every neighbourhood of {lean}`v` is hit by {lean}`f`
+frequently along $`\mathcal{N}[U] w`. -/
 lemma mem_clusterSetOn_iff_frequently :
     v ∈ clusterSetOn f U w ↔ ∀ s ∈ 𝓝 v, ∃ᶠ z in 𝓝[U] w, f z ∈ s :=
   mapClusterPt_iff_frequently
 
-/-- The cluster set of `f` along `U` at `w` is the intersection of the closures of the images
-under `f` of all sets in the neighbourhood filter `𝓝[U] w`. -/
+/-- The cluster set of {lean}`f` along {lean}`U` at {lean}`w` is the intersection of the closures of
+the images under {lean}`f` of all sets in the neighbourhood filter $`\mathcal{N}[U] w`. -/
 lemma clusterSetOn_eq_iInter : clusterSetOn f U w = ⋂ s ∈ 𝓝[U] w, closure (f '' s) := by
   ext v
   rw [mem_clusterSetOn_iff, MapClusterPt, clusterPt_iff_forall_mem_closure, mem_iInter₂]
@@ -145,14 +155,14 @@ lemma clusterSetOn_eq_iInter : clusterSetOn f U w = ⋂ s ∈ 𝓝[U] w, closure
 /-- The cluster set is closed: it is a set of cluster points of a filter. -/
 lemma isClosed_clusterSetOn : IsClosed (clusterSetOn f U w) := isClosed_setOfPred_clusterPt
 
-/-- Enlarging the set along which `f` is followed enlarges the cluster set. -/
+/-- Enlarging the set along which {lean}`f` is followed enlarges the cluster set. -/
 lemma clusterSetOn_mono {V : Set X} (h : U ⊆ V) : clusterSetOn f U w ⊆ clusterSetOn f V w :=
   fun _ hv => hv.mono (nhdsWithin_mono w h)
 
-/-- **The cluster set is local**: cutting the approach set down by a neighbourhood of the point
-leaves it unchanged, since `𝓝[U ∩ V] w = 𝓝[U] w` when `V ∈ 𝓝 w`. The converse inclusion to
-`TauCeti.clusterSetOn_mono` therefore holds for such a `V`, and a cluster set may be computed
-inside any ball about `w`. -/
+/-- *The cluster set is local*: cutting the approach set down by a neighbourhood of the point leaves
+it unchanged, since $`\mathcal{N}[U \cap V] w = \mathcal{N}[U] w` when {lean}`V ∈ 𝓝 w`. The converse
+inclusion to {name}`TauCeti.clusterSetOn_mono` therefore holds for such a {lean}`V`, and a cluster
+set may be computed inside any ball about {lean}`w`. -/
 @[simp]
 lemma clusterSetOn_inter_of_mem_nhds {V : Set X} (hV : V ∈ 𝓝 w) :
     clusterSetOn f (U ∩ V) w = clusterSetOn f U w := by
@@ -161,19 +171,20 @@ lemma clusterSetOn_inter_of_mem_nhds {V : Set X} (hV : V ∈ 𝓝 w) :
     nhdsWithin_inter_of_mem' (nhdsWithin_le_nhds hV)]
 
 /-- Every cluster value is a limit of image points: the cluster set sits inside
-`closure (f '' U)`. -/
+{lean}`closure (f '' U)`. -/
 lemma clusterSetOn_subset_closure_image : clusterSetOn f U w ⊆ closure (f '' U) :=
   fun _ hv => hv.clusterPt.mem_closure_of_mem _ (image_mem_map self_mem_nhdsWithin)
 
-/-- The cluster set is compact whenever `f` maps `U` into a compact set: it is a closed subset of
-that set. -/
+/-- The cluster set is compact whenever {lean}`f` maps {lean}`U` into a compact set: it is a closed
+subset of that set. -/
 lemma isCompact_clusterSetOn [T2Space Y] (hK : IsCompact K) (hfK : MapsTo f U K) :
     IsCompact (clusterSetOn f U w) :=
   hK.of_isClosed_subset isClosed_clusterSetOn <|
     clusterSetOn_subset_closure_image.trans <|
       hK.isClosed.closure_subset_iff.mpr hfK.image_subset
 
-/-- **Off the closure of `U` the cluster set is empty**: the filter `𝓝[U] w` is then trivial. -/
+/-- *Off the closure of {lean}`U` the cluster set is empty*: the filter $`\mathcal{N}[U] w` is then
+trivial. -/
 @[simp]
 lemma clusterSetOn_eq_empty_of_notMem_closure (hw : w ∉ closure U) : clusterSetOn f U w = ∅ := by
   have hbot : 𝓝[U] w = ⊥ := not_neBot.mp fun h => hw (mem_closure_iff_nhdsWithin_neBot.mpr h)
@@ -181,9 +192,9 @@ lemma clusterSetOn_eq_empty_of_notMem_closure (hw : w ∉ closure U) : clusterSe
   rw [mem_clusterSetOn_iff_frequently, hbot]
   simpa using (⟨univ, univ_mem⟩ : ∃ s : Set Y, s ∈ 𝓝 v)
 
-/-- **The cluster set is nonempty at every point of the closure**, provided `f` maps `U` into a
-compact set. Some such hypothesis is needed: the cluster set of `z ↦ 1 / z` on
-`ball 0 1 \ {0}` at `0` is empty, the values escaping to infinity. -/
+/-- *The cluster set is nonempty at every point of the closure*, provided {lean}`f` maps {lean}`U`
+into a compact set. Some such hypothesis is needed: the cluster set of $`z \mapsto 1 / z` on
+$`\operatorname{ball}(0, 1) \setminus \{0\}` at $`0` is empty, the values escaping to infinity. -/
 lemma clusterSetOn_nonempty (hK : IsCompact K) (hfK : MapsTo f U K) (hw : w ∈ closure U) :
     (clusterSetOn f U w).Nonempty := by
   have : (𝓝[U] w).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hw
@@ -194,30 +205,34 @@ lemma clusterSetOn_nonempty (hK : IsCompact K) (hfK : MapsTo f U K) (hw : w ∈ 
 
 /-! ## Cluster sets and limits -/
 
-/-- If `f` has a limit `v` along `𝓝[U] w`, the cluster set is exactly `{v}`. -/
+/-- If {lean}`f` has a limit {lean}`v` along $`\mathcal{N}[U] w`, the cluster set is exactly
+{lean}`({v} : Set Y)`.
+-/
 lemma clusterSetOn_eq_singleton_of_tendsto [T2Space Y] (hw : w ∈ closure U)
     (hv : Tendsto f (𝓝[U] w) (𝓝 v)) : clusterSetOn f U w = {v} := by
   have : (𝓝[U] w).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hw
   exact hv.setOf_mapClusterPt_eq_singleton
 
-/-- **At a point of `U` where `f` is continuous the cluster set is the value.** Nothing but `f w`
-is approached, so a cluster set carries information only at points off `U` — which is why a
-boundary-correspondence theorem never has to say anything about the interior.
+/-- *At a point of {lean}`U` where {lean}`f` is continuous the cluster set is the value.* Nothing
+but {lean}`f w` is approached, so a cluster set carries information only at points off {lean}`U` —
+which is why a boundary-correspondence theorem never has to say anything about the interior.
 
-This is the normal form of a cluster set at an interior continuity point, and is tagged `@[simp]`:
-with the two hypotheses to hand, `simp [*]` rewrites `clusterSetOn f U w` to `{f w}`. -/
+This is the normal form of a cluster set at an interior continuity point, and is tagged
+{attr}`@[simp]`: with the two hypotheses to hand, {tactic}`simp [*]` rewrites
+{lean}`clusterSetOn f U w` to {lean}`({f w} : Set Y)`. -/
 @[simp]
 lemma clusterSetOn_eq_singleton_of_continuousWithinAt [T2Space Y] (hw : w ∈ U)
     (hfc : ContinuousWithinAt f U w) : clusterSetOn f U w = {f w} :=
   clusterSetOn_eq_singleton_of_tendsto (subset_closure hw) hfc
 
-/-- **A subsingleton cluster set is an honest limit.** If `f` maps `U` into a compact set and the
-cluster set at `w ∈ closure U` has at most one element, then `f` converges along `𝓝[U] w`.
+/-- *A subsingleton cluster set is an honest limit.* If {lean}`f` maps {lean}`U` into a compact set
+and the cluster set at {lean}`w ∈ closure U` has at most one element, then {lean}`f` converges along
+$`\mathcal{N}[U] w`.
 
 The compactness hypothesis is what makes this a genuine converse to
-`TauCeti.clusterSetOn_eq_singleton_of_tendsto` rather than a vacuous one: it forces the cluster set
-to be nonempty, by `TauCeti.clusterSetOn_nonempty`, and a filter with values in a compact set and a
-unique cluster point converges to it. -/
+{name}`TauCeti.clusterSetOn_eq_singleton_of_tendsto` rather than a vacuous one: it forces the
+cluster set to be nonempty, by {name}`TauCeti.clusterSetOn_nonempty`, and a filter with values in a
+compact set and a unique cluster point converges to it. -/
 theorem exists_tendsto_of_clusterSetOn_subsingleton (hK : IsCompact K) (hfK : MapsTo f U K)
     (hw : w ∈ closure U) (hsub : (clusterSetOn f U w).Subsingleton) :
     ∃ v, Tendsto f (𝓝[U] w) (𝓝 v) := by
@@ -226,8 +241,9 @@ theorem exists_tendsto_of_clusterSetOn_subsingleton (hK : IsCompact K) (hfK : Ma
   exact ⟨v, hK.tendsto_nhds_of_unique_mapClusterPt
     (mem_of_superset self_mem_nhdsWithin hfK) fun _ _ hu => hsub hu hv⟩
 
-/-- **Off the frontier of a set the cluster set is a subsingleton.** At a point of the interior of
-`U` it is the single value `f w` by continuity, and at a point outside `closure U` it is empty. -/
+/-- *Off the frontier of a set the cluster set is a subsingleton.* At a point of the interior of
+{lean}`U` it is the single value {lean}`f w` by continuity, and at a point outside {lean}`closure U`
+it is empty. -/
 theorem _root_.ContinuousOn.subsingleton_clusterSetOn_of_notMem_frontier [T2Space Y]
     (hfc : ContinuousOn f U) (hw : w ∉ frontier U) : (clusterSetOn f U w).Subsingleton := by
   by_cases hwU : w ∈ U
@@ -239,20 +255,22 @@ theorem _root_.ContinuousOn.subsingleton_clusterSetOn_of_notMem_frontier [T2Spac
 
 /-! ## The cluster sets cover the closure of the image -/
 
-/-- **Every adherent value of the image is a cluster value at some point of `closure U`**, provided
-`closure U` is compact.
+/-- *Every adherent value of the image is a cluster value at some point of {lean}`closure U`*,
+provided {lean}`closure U` is compact.
 
-Aggregated over `w`, this is the converse of `TauCeti.clusterSetOn_subset_closure_image`, and it is
-where compactness of the *domain* side enters. That hypothesis cannot be dropped: on
-`U = Set.Ici (0 : ℝ)`, whose closure is not compact, the map `f x = 1 / (1 + x)` has image
-`Set.Ioc 0 1` and so has `0` adherent to it, yet `0` is a cluster value of `f` at no point at all —
-the approach points have escaped to infinity.
+Aggregated over $`w`, this is the converse of {name}`TauCeti.clusterSetOn_subset_closure_image`, and
+it is where compactness of the _domain_ side enters. That hypothesis cannot be dropped: on
+{forward_lean}`U = Set.Ici (0 : ℝ)`, whose closure is not compact, the map $`f(x) = 1 / (1 + x)` has
+image {lean}`Set.Ioc 0 1` and so has $`0` adherent to it, yet $`0` is a cluster value of {lean}`f`
+at no point at all — the approach points have escaped to infinity.
 
-No continuity is needed, and the proof is pure filter theory. The filter
-`comap f (𝓝 v) ⊓ 𝓟 U` — "inside `U`, with image near `v`" — is nontrivial *because* `v` is adherent
-to `f '' U`, and it is carried by `𝓟 (closure U)`; compactness supplies a cluster point `w` of it,
-and the witnessing filter `𝓝 w ⊓ (comap f (𝓝 v) ⊓ 𝓟 U)` is a nontrivial filter refining `𝓝[U] w`
-whose image under `f` refines `𝓝 v`, which is exactly what `v ∈ clusterSetOn f U w` asserts. -/
+No continuity is needed, and the proof is pure filter theory. The filter {lean}`comap f (𝓝 v) ⊓ 𝓟 U`
+— "inside {lean}`U`, with image near {lean}`v`" — is nontrivial _because_ {lean}`v` is adherent to
+$`f '' U`, and it is carried by {lean}`𝓟 (closure U)`; compactness supplies a cluster point $`w` of
+it, and the witnessing filter
+$`\mathcal{N}(w) \sqcap (\operatorname{comap}(f, \mathcal{N}(v)) \sqcap \mathcal{P}(U))` is a
+nontrivial filter refining $`\mathcal{N}[U] w` whose image under {lean}`f` refines {lean}`𝓝 v`,
+which is exactly what $`v \in \operatorname{clusterSetOn}(f, U, w)` asserts. -/
 theorem exists_mem_closure_mem_clusterSetOn (hU : IsCompact (closure U))
     (hv : v ∈ closure (f '' U)) : ∃ w ∈ closure U, v ∈ clusterSetOn f U w := by
   have : (comap f (𝓝 v) ⊓ 𝓟 U).NeBot := by
@@ -271,13 +289,14 @@ theorem exists_mem_closure_mem_clusterSetOn (hU : IsCompact (closure U))
     le_inf inf_le_left (inf_le_right.trans inf_le_right)
   exact (hnb.map f).mono (le_inf hv' (map_mono hw'))
 
-/-- **An unattained adherent value of the image is a cluster value at a boundary point.** The
-sharpening of `TauCeti.exists_mem_closure_mem_clusterSetOn` that puts the witness on `frontier U`
-rather than merely on `closure U`, for a `f` continuous on `U`: a witness inside `U` would have the
-single cluster value `f w`, by `TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt`, and `v` is
-assumed not to be a value of `f` on `U`.
+/-- *An unattained adherent value of the image is a cluster value at a boundary point.* The
+sharpening of {name}`TauCeti.exists_mem_closure_mem_clusterSetOn` that puts the witness on
+{lean}`frontier U` rather than merely on {lean}`closure U`, for a {lean}`f` continuous on {lean}`U`:
+a witness inside {lean}`U` would have the single cluster value $`f(w)`, by
+{name}`TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt`, and {lean}`v` is assumed not to be
+a value of {lean}`f` on {lean}`U`.
 
-Neither openness of `U` nor any hypothesis on `frontier U` is needed. -/
+Neither openness of {lean}`U` nor any hypothesis on {lean}`frontier U` is needed. -/
 theorem exists_mem_frontier_mem_clusterSetOn_of_notMem_image [T2Space Y]
     (hU : IsCompact (closure U)) (hfc : ContinuousOn f U) (hvc : v ∈ closure (f '' U))
     (hvn : v ∉ f '' U) : ∃ w ∈ frontier U, v ∈ clusterSetOn f U w := by
@@ -289,11 +308,12 @@ theorem exists_mem_frontier_mem_clusterSetOn_of_notMem_image [T2Space Y]
   rw [← closure_sdiff_interior]
   exact ⟨hw, fun hwi => hwU (interior_subset hwi)⟩
 
-/-- **The cluster sets cover the closure of the image.** For a compact `closure U`, the closure of
-`f '' U` is exactly the union of the cluster sets of `f` on `U` over the points of `closure U`.
+/-- *The cluster sets cover the closure of the image.* For a compact {lean}`closure U`, the closure
+of $`f '' U` is exactly the union of the cluster sets of {lean}`f` on {lean}`U` over the points of
+{lean}`closure U`.
 
-Both inclusions have already been recorded: `TauCeti.clusterSetOn_subset_closure_image` gives one
-and `TauCeti.exists_mem_closure_mem_clusterSetOn` the other. -/
+Both inclusions have already been recorded: {name}`TauCeti.clusterSetOn_subset_closure_image` gives
+one and {name}`TauCeti.exists_mem_closure_mem_clusterSetOn` the other. -/
 theorem closure_image_eq_biUnion_clusterSetOn (hU : IsCompact (closure U)) :
     closure (f '' U) = ⋃ w ∈ closure U, clusterSetOn f U w :=
   subset_antisymm
@@ -302,17 +322,19 @@ theorem closure_image_eq_biUnion_clusterSetOn (hU : IsCompact (closure U)) :
       exact mem_biUnion hw hvw)
     (iUnion₂_subset fun _ _ => clusterSetOn_subset_closure_image)
 
-/-- **The closure of the image is the image together with the boundary cluster values.** The
-refinement of `TauCeti.closure_image_eq_biUnion_clusterSetOn` for a continuous `f`: the points of
-`U` contribute only the values `f w` themselves, by
-`TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt`, so the whole of the new material sits
-over `frontier U`.
+/-- *The closure of the image is the image together with the boundary cluster values.* The
+refinement of {name}`TauCeti.closure_image_eq_biUnion_clusterSetOn` for a continuous {lean}`f`: the
+points of {lean}`U` contribute only the values $`f(w)` themselves, by
+{name}`TauCeti.clusterSetOn_eq_singleton_of_continuousWithinAt`, so the whole of the new material
+sits over {lean}`frontier U`.
 
-This is the form in which the covering is used: subtracting `f '' U` from both sides identifies
-`closure (f '' U) \ f '' U` with the union of the boundary cluster sets, as soon as one knows that
-the boundary cluster values avoid `f '' U`. That difference is the *frontier* of the image only
-when `f '' U` is open — which is an extra hypothesis, not part of this theorem, and is what
-conformality supplies in `TauCeti.biUnion_clusterSetOn_eq_frontier_image`. -/
+This is the form in which the covering is used: subtracting $`f '' U` from both sides identifies
+{lean}`closure (f '' U) \ f '' U` with the union of the boundary cluster sets, as soon as one knows
+that the boundary cluster values avoid $`f '' U`. That difference is the _frontier_ of the image
+only when $`f '' U` is open — which is an extra hypothesis, not part of this theorem, and is what
+conformality supplies in
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ClusterSet")}`TauCeti.biUnion_clusterSetOn_eq_frontier_image`.
+-/
 theorem closure_image_eq_image_union_biUnion_clusterSetOn [T2Space Y] (hU : IsCompact (closure U))
     (hfc : ContinuousOn f U) :
     closure (f '' U) = f '' U ∪ ⋃ w ∈ frontier U, clusterSetOn f U w := by
@@ -337,8 +359,8 @@ section PseudoMetricSpace
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {U : Set X} {f : X → Y}
   {v : Y} {w : X}
 
-/-- The `ε`-`δ` form of membership in the cluster set: `f` takes values arbitrarily close to `v` at
-points of `U` arbitrarily close to `w`. -/
+/-- The $`\varepsilon`-$`\delta` form of membership in the cluster set: {lean}`f` takes values
+arbitrarily close to {lean}`v` at points of {lean}`U` arbitrarily close to {lean}`w`. -/
 lemma mem_clusterSetOn_iff_forall_exists :
     v ∈ clusterSetOn f U w ↔ ∀ ε > 0, ∀ δ > 0, ∃ z ∈ U, dist z w < δ ∧ dist (f z) v < ε := by
   rw [mem_clusterSetOn_iff_frequently]
@@ -363,17 +385,18 @@ section MetricSpace
 
 variable {X Y : Type*} [PseudoMetricSpace X] [MetricSpace Y] {U : Set X} {f : X → Y} {w : X}
 
-/-- **A uniformly small oscillation on the approach regions makes the cluster set a
-subsingleton.** If, for every `ε > 0`, the values of `f` on `U ∩ ball w δ` are within `ε` of one
-another for some `δ > 0`, then `f` has at most one cluster value at `w` along `U`.
+/-- *A uniformly small oscillation on the approach regions makes the cluster set a subsingleton.*
+If, for every $`\varepsilon > 0`, the values of {lean}`f` on
+$`U \cap \operatorname{ball}(w, \delta)` are within $`\varepsilon` of one another for some
+$`\delta > 0`, then {lean}`f` has at most one cluster value at {lean}`w` along {lean}`U`.
 
-This is the Cauchy criterion in cluster-set form, and it is how a *quantitative* boundary estimate
-is turned into the hypothesis of `TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` and of
-`TauCeti.exists_continuousOn_closure_eqOn`: two cluster values are approached at points of
-`U` arbitrarily close to `w`, hence at two points of a single approach region, where the
-hypothesis holds them within `ε` of each other.
+This is the Cauchy criterion in cluster-set form, and it is how a _quantitative_ boundary estimate
+is turned into the hypothesis of {name}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` and of
+{forward}`TauCeti.exists_continuousOn_closure_eqOn`: two cluster values are approached at points of
+{lean}`U` arbitrarily close to {lean}`w`, hence at two points of a single approach region, where the
+hypothesis holds them within $`\varepsilon` of each other.
 
-Nothing is claimed about *existence* of a cluster value, which is a compactness matter; the
+Nothing is claimed about _existence_ of a cluster value, which is a compactness matter; the
 codomain is a genuine metric space rather than a pseudometric one because the conclusion is an
 equality of points. -/
 theorem subsingleton_clusterSetOn_of_forall_exists
@@ -398,13 +421,15 @@ section CompleteSpace
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [CompleteSpace Y] {U : Set X}
   {f : X → Y} {w : X}
 
-/-- **A uniformly small oscillation on the approach regions gives a limit in a complete space.**
-If, for every `ε > 0`, the values of `f` on `U ∩ ball w δ` are within `ε` of one another for some
-`δ > 0`, and the codomain is complete, then `f` has a limit at `w` along `U`.
+/-- *A uniformly small oscillation on the approach regions gives a limit in a complete space.* If,
+for every $`\varepsilon > 0`, the values of {lean}`f` on $`U \cap \operatorname{ball}(w, \delta)`
+are within $`\varepsilon` of one another for some $`\delta > 0`, and the codomain is complete, then
+{lean}`f` has a limit at {lean}`w` along {lean}`U`.
 
-This is the Cauchy criterion: the hypothesis says that `f` maps `𝓝[U] w` to a Cauchy filter. Unlike
-`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`, no compact set containing the values of `f`
-is needed, and `w` need not lie in `closure U`, the filter `𝓝[U] w` being trivial otherwise. -/
+This is the Cauchy criterion: the hypothesis says that {lean}`f` maps $`\mathcal{N}[U] w` to a
+Cauchy filter. Unlike {name}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`, no compact set
+containing the values of {lean}`f` is needed, and {lean}`w` need not lie in {lean}`closure U`, the
+filter $`\mathcal{N}[U] w` being trivial otherwise. -/
 theorem exists_tendsto_of_forall_exists
     (h : ∀ ε > 0, ∃ δ > 0, ∀ x ∈ U ∩ Metric.ball w δ, ∀ y ∈ U ∩ Metric.ball w δ,
       dist (f x) (f y) ≤ ε) :
@@ -426,10 +451,11 @@ section RegularExtension
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [RegularSpace Y] {U : Set X}
   {f : X → Y}
 
-/-- A function continuous on `U` with a limit along `𝓝[U] w` at every point `w` of `frontier U`
-extends continuously to `closure U`: `extendFrom U f` is continuous on `closure U`. `U` need not
-be open: a point of `closure U` outside `U` lies in `frontier U`, and at a point of `U` continuity
-supplies the limit that Mathlib's `continuousOn_extendFrom` asks for. -/
+/-- A function continuous on {lean}`U` with a limit along $`\mathcal{N}[U] w` at every point $`w` of
+{lean}`frontier U` extends continuously to {lean}`closure U`: $`\operatorname{extendFrom}(U, f)` is
+continuous on {lean}`closure U`. {lean}`U` need not be open: a point of {lean}`closure U` outside
+{lean}`U` lies in {lean}`frontier U`, and at a point of {lean}`U` continuity supplies the limit that
+Mathlib's {name}`continuousOn_extendFrom` asks for. -/
 theorem _root_.ContinuousOn.continuousOn_extendFrom_closure (hfc : ContinuousOn f U)
     (hlim : ∀ w ∈ frontier U, ∃ v, Tendsto f (𝓝[U] w) (𝓝 v)) :
     ContinuousOn (extendFrom U f) (closure U) := by
@@ -445,26 +471,29 @@ section Extension
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T3Space Y] {U : Set X}
   {K : Set Y} {f : X → Y}
 
-/-- **The extension criterion.** A continuous function on `U`, taking values in a compact set and
-whose cluster set at each boundary point has at most one element, extends continuously to
-`closure U`. `U` need not be open: a point of `closure U` outside `U` lies in `frontier U`.
+/-- *The extension criterion.* A continuous function on {lean}`U`, taking values in a compact set
+and whose cluster set at each boundary point has at most one element, extends continuously to
+{lean}`closure U`. {lean}`U` need not be open: a point of {lean}`closure U` outside {lean}`U` lies
+in {lean}`frontier U`.
 
-The compactness is what `TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` consumes to turn each
-subsingleton boundary cluster set into a limit. Having a limit at every point of `frontier U`, the
-map extends by Mathlib's `extendFrom`, which is continuous on `closure U` by
-`ContinuousOn.continuousOn_extendFrom_closure` and agrees with `f` on `U` by
-`extendFrom_extends`. `TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` is the common special
-case of a bounded-image map into a proper metric space.
+The compactness is what {name}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton` consumes to turn
+each subsingleton boundary cluster set into a limit. Having a limit at every point of
+{lean}`frontier U`, the map extends by Mathlib's {name}`extendFrom`, which is continuous on
+{lean}`closure U` by {name}`ContinuousOn.continuousOn_extendFrom_closure` and agrees with {lean}`f`
+on {lean}`U` by {name}`extendFrom_extends`.
+{forward}`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` is the common special case of a
+bounded-image map into a proper metric space.
 
 This is the form in which a boundary-correspondence theorem is applied: whatever geometric
-hypothesis one places on `frontier U`, it is used only to check that the boundary cluster sets are
-singletons, and this theorem converts that check into a continuous extension. No cluster-set
-hypothesis is needed at the *interior* points of `U`, where continuity already makes the cluster
-set the singleton `{f w}`.
+hypothesis one places on {lean}`frontier U`, it is used only to check that the boundary cluster sets
+are singletons, and this theorem converts that check into a continuous extension. No cluster-set
+hypothesis is needed at the _interior_ points of {lean}`U`, where continuity already makes the
+cluster set the singleton $`\{f(w)\}`.
 
-The conclusion is exactly a continuous extension: `F` is continuous on `closure U` and agrees with
-`f` on `U`. Nothing is claimed about injectivity of `F` on `closure U`; that is an independent
-matter, requiring a separate proof that `F` is injective on `frontier U`. -/
+The conclusion is exactly a continuous extension: $`F` is continuous on {lean}`closure U` and agrees
+with {lean}`f` on {lean}`U`. Nothing is claimed about injectivity of $`F` on {lean}`closure U`; that
+is an independent matter, requiring a separate proof that $`F` is injective on {lean}`frontier U`.
+-/
 theorem exists_continuousOn_closure_eqOn (hfc : ContinuousOn f U)
     (hK : IsCompact K) (hfK : MapsTo f U K)
     (hsub : ∀ w ∈ frontier U, (clusterSetOn f U w).Subsingleton) :
@@ -479,9 +508,10 @@ section ProperExtension
 
 variable {X Y : Type*} [TopologicalSpace X] [MetricSpace Y] [ProperSpace Y] {U : Set X} {f : X → Y}
 
-/-- **The extension criterion for a bounded map into a proper metric space.** The special case of
-`TauCeti.exists_continuousOn_closure_eqOn` in which the compact set containing the values of `f` is
-the closure of a bounded image, properness of the codomain being what makes that closure compact. -/
+/-- *The extension criterion for a bounded map into a proper metric space.* The special case of
+{name}`TauCeti.exists_continuousOn_closure_eqOn` in which the compact set containing the values of
+{lean}`f` is the closure of a bounded image, properness of the codomain being what makes that
+closure compact. -/
 theorem exists_continuousOn_closure_eqOn_of_isBounded (hfc : ContinuousOn f U)
     (hfb : Bornology.IsBounded (f '' U))
     (hsub : ∀ w ∈ frontier U, (clusterSetOn f U w).Subsingleton) :
@@ -496,13 +526,14 @@ section CompleteExtension
 variable {X Y : Type*} [PseudoMetricSpace X] [MetricSpace Y] [CompleteSpace Y] {U : Set X}
   {f : X → Y}
 
-/-- **The extension criterion for a complete metric codomain.** A continuous function on `U` whose
-oscillation on the approach regions `U ∩ ball w δ` tends to zero at every boundary point `w`
-extends continuously to `closure U`.
+/-- *The extension criterion for a complete metric codomain.* A continuous function on {lean}`U`
+whose oscillation on the approach regions $`U \cap \operatorname{ball}(w, \delta)` tends to zero at
+every boundary point $`w` extends continuously to {lean}`closure U`.
 
 The limits at the boundary points come from the Cauchy criterion
-`TauCeti.exists_tendsto_of_forall_exists`, so, unlike `TauCeti.exists_continuousOn_closure_eqOn`,
-no compact set containing the values of `f` is needed. Neither theorem assumes `U` open. -/
+{name}`TauCeti.exists_tendsto_of_forall_exists`, so, unlike
+{name}`TauCeti.exists_continuousOn_closure_eqOn`, no compact set containing the values of {lean}`f`
+is needed. Neither theorem assumes {lean}`U` open. -/
 theorem exists_continuousOn_closure_eqOn_of_forall_exists (hfc : ContinuousOn f U)
     (h : ∀ w ∈ frontier U, ∀ ε > 0, ∃ δ > 0, ∀ x ∈ U ∩ Metric.ball w δ,
       ∀ y ∈ U ∩ Metric.ball w δ, dist (f x) (f y) ≤ ε) :
@@ -518,24 +549,25 @@ section ApproachRegions
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A set has **preconnected approach regions at `a`** if every
-neighbourhood of `a` contains a smaller neighbourhood whose trace on
+/-- A set has *preconnected approach regions at {lean}`a`* if every
+neighbourhood of {lean}`a` contains a smaller neighbourhood whose trace on
 the set is preconnected.  This is the exact local input in the
-cluster-set continuum theorem (`TauCeti.isPreconnected_clusterSetOn`). -/
+cluster-set continuum theorem ({forward}`TauCeti.isPreconnected_clusterSetOn`). -/
 def IsPreconnectedApproachAt (U : Set X) (a : X) : Prop :=
   ∀ s ∈ nhds a, ∃ t ∈ nhds a, t ⊆ s ∧ IsPreconnected (U ∩ t)
 
-/-- `TauCeti.IsPreconnectedApproachAt` restated as an `Iff`, so that it can be established and
-consumed in its neighbourhood-basis form without unfolding the definition — which downstream
-modules cannot do, the definition being public but not exposed. -/
+/-- {name}`TauCeti.IsPreconnectedApproachAt` restated as an {name}`Iff`, so that it can be
+established and consumed in its neighbourhood-basis form without unfolding the definition — which
+downstream modules cannot do, the definition being public but not exposed. -/
 theorem isPreconnectedApproachAt_def {U : Set X} {a : X} :
     IsPreconnectedApproachAt U a ↔
       ∀ s ∈ 𝓝 a, ∃ t ∈ 𝓝 a, t ⊆ s ∧ IsPreconnected (U ∩ t) :=
   Iff.rfl
 
-/-- **Local connectedness gives preconnected approach regions.**  If for every
-`ε > 0` some preconnected `C ⊆ U ∩ ball a ε` contains `U ∩ ball a δ` for a
-`δ > 0`, then `U` has preconnected approach regions at `a`. -/
+/-- *Local connectedness gives preconnected approach regions.* If for every $`\varepsilon > 0` some
+preconnected $`C \subseteq U \cap \operatorname{ball}(a, \varepsilon)` contains
+$`U \cap \operatorname{ball}(a, \delta)` for a $`\delta > 0`, then {lean}`U` has preconnected
+approach regions at {lean}`a`. -/
 theorem isPreconnectedApproachAt_of_forall_exists_isPreconnected_superset
     {Y : Type*} [PseudoMetricSpace Y] {U : Set Y} {a : Y}
     (h : ∀ ε > 0, ∃ δ > 0, ∃ C ⊆ U ∩ ball a ε,
@@ -557,8 +589,8 @@ theorem isPreconnectedApproachAt_of_forall_exists_isPreconnected_superset
     rw [heq]
     exact hCpre
 
-/-- A set with preconnected traces on the balls `ball a δ`, `0 < δ ≤ ρ`, has preconnected approach
-regions at `a`. -/
+/-- A set with preconnected traces on the balls $`\operatorname{ball}(a, \delta)`,
+$`0 < \delta \le \rho`, has preconnected approach regions at {lean}`a`. -/
 theorem isPreconnectedApproachAt_of_isPreconnected_inter_ball {Y : Type*} [PseudoMetricSpace Y]
     {U : Set Y} {a : Y} {ρ : ℝ} (hρ : 0 < ρ)
     (h : ∀ δ, 0 < δ → δ ≤ ρ → IsPreconnected (U ∩ ball a δ)) :
@@ -568,10 +600,11 @@ theorem isPreconnectedApproachAt_of_isPreconnected_inter_ball {Y : Type*} [Pseud
       inter_subset_inter_right _ (ball_subset_ball (min_le_left _ _)),
       h _ (lt_min hε hρ) (min_le_right _ _), subset_rfl⟩
 
-/-- **Preconnected approach regions are carried along a map with a continuous left inverse.**
-Let `φ` be continuous on `U` and at `a`, and let `κ` be a left inverse of `φ` on `U` which is
-continuous at `φ a` and sends it back to `a`. If `U` has preconnected approach regions at `a`, then
-`φ '' U` has preconnected approach regions at `φ a`. -/
+/-- *Preconnected approach regions are carried along a map with a continuous left inverse.* Let
+{lean}`φ` be continuous on {lean}`U` and at {lean}`a`, and let {lean}`κ` be a left inverse of
+{lean}`φ` on {lean}`U` which is continuous at {lean}`φ a` and sends it back to {lean}`a`. If
+{lean}`U` has preconnected approach regions at {lean}`a`, then $`\varphi '' U` has preconnected
+approach regions at {lean}`φ a`. -/
 theorem IsPreconnectedApproachAt.image {Y : Type*} [TopologicalSpace Y] {U : Set X} {a : X}
     {φ : X → Y} {κ : Y → X} (h : IsPreconnectedApproachAt U a) (hφa : ContinuousAt φ a)
     (hφU : ContinuousOn φ U) (hκ : ContinuousAt κ (φ a)) (hκa : κ (φ a) = a)
@@ -590,8 +623,8 @@ theorem IsPreconnectedApproachAt.image {Y : Type*} [TopologicalSpace Y] {U : Set
   rw [heq]
   exact htU.image _ (hφU.mono inter_subset_left)
 
-/-- Off the closure of `U`, a neighbourhood disjoint from `U` witnesses preconnected approach
-regions trivially. -/
+/-- Off the closure of {lean}`U`, a neighbourhood disjoint from {lean}`U` witnesses preconnected
+approach regions trivially. -/
 theorem isPreconnectedApproachAt_of_notMem_closure {U : Set X} {a : X} (ha : a ∉ closure U) :
     IsPreconnectedApproachAt U a := by
   refine fun s hs =>
@@ -616,13 +649,13 @@ theorem IsPreconnectedApproachAt.congr {U V : Set X} {a : X}
       fun ⟨hxU, hxt⟩ => ⟨(hts hxt).2.mp hxU, hxt⟩⟩
   rwa [heq]
 
-/-- Germ-equivalent sets at `a` have the same preconnected-approach property at `a`. -/
+/-- Germ-equivalent sets at {lean}`a` have the same preconnected-approach property at {lean}`a`. -/
 theorem isPreconnectedApproachAt_congr {U V : Set X} {a : X} (hUV : U =ᶠ[𝓝 a] V) :
     IsPreconnectedApproachAt U a ↔ IsPreconnectedApproachAt V a :=
   ⟨fun h => h.congr hUV, fun h => h.congr hUV.symm⟩
 
-/-- Cutting the set down by a neighbourhood of `a` leaves `IsPreconnectedApproachAt` unchanged,
-parallel to `TauCeti.clusterSetOn_inter_of_mem_nhds`. -/
+/-- Cutting the set down by a neighbourhood of {lean}`a` leaves {name}`IsPreconnectedApproachAt`
+unchanged, parallel to {name}`TauCeti.clusterSetOn_inter_of_mem_nhds`. -/
 @[simp]
 theorem isPreconnectedApproachAt_inter_of_mem_nhds {U V : Set X} {a : X} (hV : V ∈ 𝓝 a) :
     IsPreconnectedApproachAt (U ∩ V) a ↔ IsPreconnectedApproachAt U a :=
@@ -641,10 +674,10 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {U 
   {K : Set Y} {f : X → Y} {w : X}
 
 /-- The cluster set of a map into a Hausdorff space is connected if the approach regions in
-`U` at `w` are preconnected, `w ∈ closure U`, and `f` is continuous on `U` and maps it into a
-compact set. The closure hypothesis ensures the cluster set is nonempty. Together with
-`TauCeti.isCompact_clusterSetOn` this gives the classical continuum statement of
-Collingwood–Lohwater. -/
+{lean}`U` at {lean}`w` are preconnected, {lean}`w ∈ closure U`, and {lean}`f` is continuous on
+{lean}`U` and maps it into a compact set. The closure hypothesis ensures the cluster set is
+nonempty. Together with {name}`TauCeti.isCompact_clusterSetOn` this gives the classical continuum
+statement of Collingwood–Lohwater. -/
 theorem isConnected_clusterSetOn (hK : IsCompact K) (hfK : MapsTo f U K) (hfc : ContinuousOn f U)
     (hw : w ∈ closure U)
     (hconn : IsPreconnectedApproachAt U w) :
@@ -660,14 +693,15 @@ theorem isConnected_clusterSetOn (hK : IsCompact K) (hfK : MapsTo f U K) (hfc : 
     (fun _ ht ↦ ht.2) (fun _ _ ↦ hfc.mono inter_subset_right) hK
     (eventually_mem_nhdsWithin.mono hfK)
 
-/-- **The cluster set is preconnected when the approach regions are.** If `f` is continuous on `U`
-with values in a compact set, and `w` has a neighbourhood basis of sets `t` whose trace `U ∩ t` on
-`U` is preconnected, then the cluster set of `f` on `U` at `w` is preconnected.
+/-- *The cluster set is preconnected when the approach regions are.* If {lean}`f` is continuous on
+{lean}`U` with values in a compact set, and {lean}`w` has a neighbourhood basis of sets $`t` whose
+trace $`U \cap t` on {lean}`U` is preconnected, then the cluster set of {lean}`f` on {lean}`U` at
+{lean}`w` is preconnected.
 
 The basis hypothesis is what a domain contributes: it holds at every point of the closure of a
-convex `U`, and more generally whenever `U` is locally connected along its boundary. It cannot be
-dropped — the cluster set of a map on a disconnected `U` is a union of the cluster sets along the
-pieces, which have no reason to meet. -/
+convex {lean}`U`, and more generally whenever {lean}`U` is locally connected along its boundary. It
+cannot be dropped — the cluster set of a map on a disconnected {lean}`U` is a union of the cluster
+sets along the pieces, which have no reason to meet. -/
 theorem isPreconnected_clusterSetOn (hK : IsCompact K) (hfK : MapsTo f U K)
     (hfc : ContinuousOn f U)
     (hconn : IsPreconnectedApproachAt U w) :
@@ -685,15 +719,15 @@ variable {X Y : Type*} [TopologicalSpace X] [MetricSpace Y] [ProperSpace Y] {U :
   {f : X → Y} {w : X}
 
 /-- The cluster set of a map with bounded image into a proper metric space is compact: the special
-case of `TauCeti.isCompact_clusterSetOn` in which the compact set containing the values is the
+case of {name}`TauCeti.isCompact_clusterSetOn` in which the compact set containing the values is the
 closure of the bounded image. -/
 lemma isCompact_clusterSetOn_of_isBounded (hfb : Bornology.IsBounded (f '' U)) :
     IsCompact (clusterSetOn f U w) :=
   isCompact_clusterSetOn hfb.isCompact_closure fun z hz => subset_closure ⟨z, hz, rfl⟩
 
-/-- **The continuum form for a bounded map into a proper metric space**, the special case of
-`TauCeti.isConnected_clusterSetOn` in which the compact set containing the values is the closure of
-the bounded image. -/
+/-- *The continuum form for a bounded map into a proper metric space*, the special case of
+{name}`TauCeti.isConnected_clusterSetOn` in which the compact set containing the values is the
+closure of the bounded image. -/
 theorem isConnected_clusterSetOn_of_isBounded (hfc : ContinuousOn f U)
     (hfb : Bornology.IsBounded (f '' U)) (hw : w ∈ closure U)
     (hconn : IsPreconnectedApproachAt U w) :

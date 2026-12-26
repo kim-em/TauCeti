@@ -7,12 +7,15 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.BaseChange
 public import TauCeti.Topology.Algebra.Module.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous scalar extension for orthogonal point groups
 
-Let `K → L` be a continuous homomorphism of commutative rings carrying topologies, with `2`
-invertible in `K`. Extending scalars from a quadratic space over `K` to `L` induces continuous
+Let $`K \to L` be a continuous homomorphism of commutative rings carrying topologies, with $`2`
+invertible in $`K`. Extending scalars from a quadratic space over $`K` to $`L` induces continuous
 homomorphisms on its orthogonal group, and, for finite free modules, on its special orthogonal
 group. The topology on each group is the subtype topology from the forward-and-inverse topology
 on linear automorphisms.
@@ -22,10 +25,10 @@ point groups with local point groups.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.continuous_orthogonalGroupBaseChange`: scalar extension on orthogonal
-  groups is continuous.
-* `TauCeti.QuadraticMap.continuous_specialOrthogonalGroupBaseChange`: scalar extension on special
+* {forward}`TauCeti.QuadraticMap.continuous_orthogonalGroupBaseChange`: scalar extension on
   orthogonal groups is continuous.
+* {forward}`TauCeti.QuadraticMap.continuous_specialOrthogonalGroupBaseChange`: scalar extension on
+  special orthogonal groups is continuous.
 -/
 
 public section

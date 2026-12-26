@@ -12,34 +12,40 @@ import Mathlib.Topology.MetricSpace.Completion
 import TauCeti.Topology.ContinuousMap.Ascoli
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact operators into spaces of bounded continuous functions
 
-Let `F` be a pseudometric space and `α` a compact space. An operator `T : E → α →ᵇ F` is
-compact as soon as it maps a neighborhood of `0` to an equicontinuous family whose values at
-each point lie in a compact set (`TauCeti.isCompactOperator_of_equicontinuous`). This is the
-Arzelà–Ascoli theorem in operator form.
+Let $`F` be a pseudometric space and $`\alpha` a compact space. An operator $`T` from $`E` to the
+bounded continuous functions from $`\alpha` to $`F` is compact as soon as it maps a neighborhood of
+$`0` to an equicontinuous family whose values at each point lie in a compact set
+({forward}`TauCeti.isCompactOperator_of_equicontinuous`). This is the Arzelà–Ascoli theorem in
+operator form.
 
-In the form used for restriction maps, an operator `E → β →ᵇ F` that reads the functions
-`Φ f : α → F` along a continuous map `j : β → α` with values in a compact set `K` is compact as
-soon as a neighborhood of `0` gives a family that is equicontinuous on `K` with pointwise
-relatively compact values there (`IsCompact.isCompactOperator_of_equicontinuousOn`). For spaces
-of bounded holomorphic functions, Cauchy estimates give the equicontinuity, and the result is
-Montel's theorem.
+In the form used for restriction maps, an operator from $`E` to the bounded continuous functions
+from $`\beta` to $`F` that reads the functions $`\Phi f : \alpha \to F` along a continuous map
+$`j : \beta \to \alpha` with values in a compact set $`K` is compact as soon as a neighborhood of
+$`0` gives a family that is equicontinuous on $`K` with pointwise relatively compact values there
+({forward}`IsCompact.isCompactOperator_of_equicontinuousOn`). For spaces of bounded holomorphic
+functions, Cauchy estimates give the equicontinuity, and the result is Montel's theorem.
 
-In sequential form, a sequence of functions on a compact set `S` with a common modulus of
-continuity, whose values on `S` are uniformly close to compact sets, has a subsequence that is
-uniformly Cauchy on `S` (`IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus`).
+In sequential form, a sequence of functions on a compact set $`S` with a common modulus of
+continuity, whose values on $`S` are uniformly close to compact sets, has a subsequence that is
+uniformly Cauchy on $`S`
+({forward}`IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus`).
 
 On a domain that is only totally bounded, such as a bounded open set of a finite-dimensional space,
 a uniformly equicontinuous set of bounded continuous functions with values in a totally bounded set
-is totally bounded for the supremum distance (`TauCeti.totallyBounded_of_uniformEquicontinuous`).
+is totally bounded for the supremum distance
+({forward}`TauCeti.totallyBounded_of_uniformEquicontinuous`).
 
 On a domain that is not compact, a set of bounded continuous functions vanishing outside a fixed
-compact set `K`, with values on `K` in a compact set and equicontinuous on `K`, is totally bounded
-(`IsCompact.totallyBounded_of_equicontinuousOn`). This gives the relative compactness of bounded
-sets of smooth functions supported in a fixed compact set.
+compact set $`K`, with values on $`K` in a compact set and equicontinuous on $`K`, is totally
+bounded ({forward}`IsCompact.totallyBounded_of_equicontinuousOn`). This gives the relative
+compactness of bounded sets of smooth functions supported in a fixed compact set.
 -/
 
 public section
@@ -52,9 +58,9 @@ variable {E α β F : Type*} [TopologicalSpace E] [Zero E] [TopologicalSpace α]
 
 namespace TauCeti
 
-/-- **Arzelà–Ascoli for operators.** Let `α` be compact. If an operator `T : E → α →ᵇ F` maps
-a neighborhood `V` of `0` to an equicontinuous family whose values at each point lie in a
-compact set, then `T` is a compact operator. -/
+/-- *Arzelà–Ascoli for operators.* Let {lean}`α` be compact. If an operator {lean}`T : E → α →ᵇ F`
+maps a neighborhood {lean}`V` of $`0` to an equicontinuous family whose values at each point lie in
+a compact set, then {lean}`T` is a compact operator. -/
 theorem isCompactOperator_of_equicontinuous [CompactSpace α] {T : E → α →ᵇ F} {V : Set E}
     (hV : V ∈ 𝓝 0) (hTV : ∀ x, ∃ Q : Set F, IsCompact Q ∧ ∀ f ∈ V, T f x ∈ Q)
     (hT : Equicontinuous fun f : V => (T f : α → F)) :
@@ -67,10 +73,11 @@ theorem isCompactOperator_of_equicontinuous [CompactSpace α] {T : E → α →�
 
 end TauCeti
 
-/-- **Arzelà–Ascoli for sequences.** Let `S` be a compact set in a pseudometric space and let the
-functions `v n` have the common modulus of continuity `b` on `S`, with `b d → 0` as `d → 0`. If for
-every `δ > 0` the values of all `v n` on `S` lie within `δ` of some compact set, then a subsequence
-of `v n` is uniformly Cauchy on `S`. The target `G` need not be complete. -/
+/-- *Arzelà–Ascoli for sequences.* Let {lean}`S` be a compact set in a pseudometric space and let
+the functions $`v(n)` have the common modulus of continuity {lean}`b` on {lean}`S`, with
+$`b d \to 0` as $`d \to 0`. If for every $`\delta > 0` the values of all $`v(n)` on {lean}`S` lie
+within $`\delta` of some compact set, then a subsequence of $`v(n)` is uniformly Cauchy on
+{lean}`S`. The target {lean}`G` need not be complete. -/
 theorem IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus {T G : Type*}
     [PseudoMetricSpace T] [PseudoMetricSpace G] {S : Set T} (hS : IsCompact S)
     {b : ℝ → ℝ} (hb : Tendsto b (𝓝 0) (𝓝 0)) {v : ℕ → T → G}
@@ -116,10 +123,11 @@ theorem IsCompact.exists_subseq_uniformCauchySeqOn_of_continuity_modulus {T G : 
   rw [← UniformSpace.Completion.dist_eq]
   exact (BoundedContinuousFunction.dist_coe_le_dist ⟨t, ht⟩).trans_lt (hN m hm n hn)
 
-/-- **Arzelà–Ascoli for restriction operators.** Let `T` send `f : E` to the function
-`Φ f ∘ j` in `β →ᵇ F`, where `j` takes values in a compact set `K`. If `Φ` maps a neighborhood
-`V` of `0` to a family that is equicontinuous on `K` and whose values at each point of `K` lie in
-a compact set, then `T` is a compact operator. -/
+/-- *Arzelà–Ascoli for restriction operators.* Let {lean}`T` send $`f : E` to the function
+$`\Phi f \circ j` in {lean}`β →ᵇ F`, where {lean}`j` takes values in a compact set {lean}`K`. If
+{lean}`Φ` maps a neighborhood {lean}`V` of $`0` to a family that is equicontinuous on {lean}`K` and
+whose values at each point of {lean}`K` lie in a compact set, then {lean}`T` is a compact operator.
+-/
 theorem IsCompact.isCompactOperator_of_equicontinuousOn {K : Set α} (hK : IsCompact K)
     (j : C(β, α)) (hjK : ∀ z, j z ∈ K) {Φ : E → α → F} {T : E → β →ᵇ F}
     (hT : ∀ f z, T f z = Φ f (j z)) {V : Set E} (hV : V ∈ 𝓝 0)
@@ -142,11 +150,11 @@ theorem IsCompact.isCompactOperator_of_equicontinuousOn {K : Set α} (hK : IsCom
 
 namespace TauCeti
 
-/-- **Arzelà–Ascoli on a totally bounded space.** Let `X` be a totally bounded pseudometric space.
-A set of bounded continuous functions `X → Y` that is uniformly equicontinuous and takes its values
-in a totally bounded set is totally bounded for the supremum distance. Compactness of `X` is not
-needed once equicontinuity is uniform: the values on a finite `δ`-dense set, rounded to a finite
-net of the values, determine a function of the set up to a small error. -/
+/-- *Arzelà–Ascoli on a totally bounded space.* Let {lean}`X` be a totally bounded pseudometric
+space. A set of bounded continuous functions $`X \to Y` that is uniformly equicontinuous and takes
+its values in a totally bounded set is totally bounded for the supremum distance. Compactness of
+{lean}`X` is not needed once equicontinuity is uniform: the values on a finite $`\delta`-dense set,
+rounded to a finite net of the values, determine a function of the set up to a small error. -/
 theorem totallyBounded_of_uniformEquicontinuous {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] (hX : TotallyBounded (univ : Set X)) {s : Set Y} (hs : TotallyBounded s)
     {A : Set (X →ᵇ Y)} (hAs : ∀ f ∈ A, ∀ x, f x ∈ s)
@@ -180,10 +188,10 @@ theorem totallyBounded_of_uniformEquicontinuous {X Y : Type*} [PseudoMetricSpace
 
 end TauCeti
 
-/-- **Arzelà–Ascoli for functions vanishing outside a compact set.** A set of bounded continuous
-functions which vanish outside a fixed compact set `K`, take their values on `K` in a fixed compact
-set and are equicontinuous on `K` is totally bounded for the supremum distance: restriction to `K`
-preserves the distance between such functions. -/
+/-- *Arzelà–Ascoli for functions vanishing outside a compact set.* A set of bounded continuous
+functions which vanish outside a fixed compact set {lean}`K`, take their values on {lean}`K` in a
+fixed compact set and are equicontinuous on {lean}`K` is totally bounded for the supremum distance:
+restriction to {lean}`K` preserves the distance between such functions. -/
 theorem IsCompact.totallyBounded_of_equicontinuousOn [T2Space F] [Zero F] {K : Set α}
     (hK : IsCompact K) {A : Set (α →ᵇ F)} (hA0 : ∀ f ∈ A, ∀ x ∉ K, f x = 0) {Q : Set F}
     (hQ : IsCompact Q) (hAQ : ∀ f ∈ A, ∀ x ∈ K, f x ∈ Q)

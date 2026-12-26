@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.CWComplex.Classical.Image
 
+set_option doc.verso true
+
 /-!
 # Disjoint unions of CW complexes
 
@@ -22,9 +24,11 @@ of CW models to be assembled without a connectedness hypothesis.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 and the Appendix (CW complexes).
+* A. Hatcher, _Algebraic Topology_, Chapter 0 and the Appendix (CW complexes).
 
-The characteristic maps reuse `IsClosedEmbedding.relCWComplex` for each summand.
+The characteristic maps reuse
+{name (full := Topology.IsClosedEmbedding.relCWComplex)}`IsClosedEmbedding.relCWComplex` for each
+summand.
 -/
 
 public noncomputable section

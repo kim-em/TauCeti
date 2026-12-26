@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.CategoryTheory.Groupoid.Examples
 public import TauCeti.Topology.CategoryTheory.ThinClassifyingSpace
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classifying space of a one-object category
@@ -17,10 +20,10 @@ the corresponding one-object categories.
 
 ## Main results
 
-* `ContinuousMonoidHom.thinClassifyingSpaceMap` is the induced map.
-* `ContinuousMonoidHom.thinClassifyingSpaceMap_ι` describes its action on simplices.
-* `ContinuousMonoidHom.thinClassifyingSpaceMap_id` and
-  `ContinuousMonoidHom.thinClassifyingSpaceMap_comp` give the functoriality laws.
+* {forward}`ContinuousMonoidHom.thinClassifyingSpaceMap` is the induced map.
+* {forward}`ContinuousMonoidHom.thinClassifyingSpaceMap_ι` describes its action on simplices.
+* {forward}`ContinuousMonoidHom.thinClassifyingSpaceMap_id` and
+  {forward}`ContinuousMonoidHom.thinClassifyingSpaceMap_comp` give the functoriality laws.
 -/
 
 public noncomputable section

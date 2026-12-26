@@ -9,31 +9,43 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
 public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the reduction of a scheme
 
-Let `X` be a scheme over `Spec k` and `R` a reduced `k`-algebra. Since `Spec R` is reduced,
-every `R`-point of `X` factors uniquely through the reduction `X.nilradical.subscheme`, so the
-closed immersion `X.nilradical.subschemeι` is a bijection on `R`-points
-(`reductionEquiv`). Over a local topological ring with open units and continuous inversion on
-the units, such as `ℂ`, this bijection is a homeomorphism for the chart topology
-(`reductionHomeomorph`). No finiteness or separation hypothesis is needed.
+Let $`X` be a scheme over $`\operatorname{Spec} k` and $`R` a reduced $`k`-algebra. Since
+$`\operatorname{Spec} R` is reduced, every $`R`-point of $`X` factors uniquely through the reduction
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of the nilradical of $`X`, so the closed
+immersion {name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι` of the nilradical of $`X` is a
+bijection on $`R`-points
+({forward (full := TauCeti.SchemePointTopology.reductionEquiv)}`reductionEquiv`). Over a local
+topological ring with open units and continuous inversion on the units, such as $`\mathbb{C}`, this
+bijection is a homeomorphism for the chart topology
+({forward (full := TauCeti.SchemePointTopology.reductionHomeomorph)}`reductionHomeomorph`). No
+finiteness or separation hypothesis is needed.
 
-On an affine open chart `Spec A → X`, points with values in a reduced ring are the points of
-`A ⧸ nilradical A` (`TauCeti.PointTopology.quotientNilradicalHomeomorph`), and
-`Spec (A ⧸ nilradical A) → Spec A → X` lifts to an affine open chart of the reduction, namely
-the pullback of `Spec A → X` along `X.nilradical.subschemeι`. Hence lifting points to the
-reduction is continuous over every reduced topological ring (`continuous_reductionLift`); the
-locality and unit hypotheses on `R` are needed only for continuity of `reductionMap`.
+On an affine open chart $`\operatorname{Spec} A \to X`, points with values in a reduced ring are the
+points of $`A / \operatorname{nilradical}(A)`
+({name}`TauCeti.PointTopology.quotientNilradicalHomeomorph`), and
+$`\operatorname{Spec}(A / \operatorname{nilradical}(A)) \to \operatorname{Spec} A \to X` lifts to an
+affine open chart of the reduction, namely the pullback of $`\operatorname{Spec} A \to X` along
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι` of the nilradical of $`X`. Hence lifting
+points to the reduction is continuous over every reduced topological ring
+({forward (full := TauCeti.SchemePointTopology.continuous_reductionLift)}`continuous_reductionLift`);
+the locality and unit hypotheses on $`R` are needed only for continuity of
+{forward (full := TauCeti.SchemePointTopology.reductionMap)}`reductionMap`.
 
-The algebraic local rings of `X` and of its reduction differ in general: on `Spec ℂ[ε]/(ε²)`
-both point spaces are a single point. The statement concerns points only.
+The algebraic local rings of $`X` and of its reduction differ in general: on
+$`\operatorname{Spec} \mathbb{C}[\varepsilon]/(\varepsilon^2)` both point spaces are a single point.
+The statement concerns points only.
 
 ## References
 
-* M. Raynaud, *Géométrie algébrique et géométrie analytique*, Exposé XII in A. Grothendieck and
-  M. Raynaud, *Revêtements étales et groupe fondamental (SGA 1)*, revised edition
+* M. Raynaud, _Géométrie algébrique et géométrie analytique_, Exposé XII in A. Grothendieck and
+  M. Raynaud, _Revêtements étales et groupe fondamental (SGA 1)_, revised edition
   (arXiv:math/0206203), §§1.1–1.2 and Proposition 2.1, pp. 239–242.
 -/
 
@@ -49,7 +61,7 @@ namespace TauCeti.SchemePointTopology
 variable {k R : Type u} [CommRing k] [CommRing R] [Algebra k R]
   {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
-/-- The map on `R`-points induced by the reduction `X.nilradical.subscheme → X`. -/
+/-- The map on {lean}`R`-points induced by the reduction {lean}`X.nilradical.subscheme → X`. -/
 noncomputable abbrev reductionMap :
     Points (R := R) (X.nilradical.subschemeι ≫ f) → Points (R := R) f :=
   map X.nilradical.subschemeι rfl
@@ -60,7 +72,8 @@ theorem reductionMap_injective : Function.Injective (reductionMap (R := R) f) :=
 
 variable [IsReduced R]
 
-/-- The `R`-point of the reduction through which an `R`-point of `X` factors, for `R` reduced. -/
+/-- The {lean}`R`-point of the reduction through which an {lean}`R`-point of {lean}`X` factors, for
+{lean}`R` reduced. -/
 noncomputable def reductionLift (x : Points (R := R) f) :
     Points (R := R) (X.nilradical.subschemeι ≫ f) :=
   ⟨IsClosedImmersion.lift X.nilradical.subschemeι x.val (by
@@ -68,7 +81,7 @@ noncomputable def reductionLift (x : Points (R := R) f) :
       exact x.val.nilradical_le_ker),
     by rw [← Category.assoc, IsClosedImmersion.lift_fac, x.property]⟩
 
-/-- The lift of a point to the reduction composes with `X.nilradical.subschemeι` to the
+/-- The lift of a point to the reduction composes with {lean}`X.nilradical.subschemeι` to the
 original morphism. -/
 @[reassoc (attr := simp)]
 theorem reductionLift_val_subschemeι (x : Points (R := R) f) :
@@ -100,13 +113,13 @@ noncomputable def reductionEquiv :
   left_inv := reductionLift_reductionMap f
   right_inv := reductionMap_reductionLift f
 
-/-- The bijection `reductionEquiv` is the map induced by the reduction. -/
+/-- The bijection {name}`reductionEquiv` is the map induced by the reduction. -/
 @[simp]
 theorem reductionEquiv_apply (x : Points (R := R) (X.nilradical.subschemeι ≫ f)) :
     reductionEquiv f x = reductionMap f x :=
   (rfl)
 
-/-- The inverse of `reductionEquiv` lifts points to the reduction. -/
+/-- The inverse of {name}`reductionEquiv` lifts points to the reduction. -/
 @[simp]
 theorem reductionEquiv_symm_apply (x : Points (R := R) f) :
     (reductionEquiv f).symm x = reductionLift f x :=
@@ -159,26 +172,26 @@ theorem continuous_reductionLift : Continuous (reductionLift (R := R) f) := by
 variable [ContinuousMul R] [IsLocalRing R] [IsOpenUnits R]
 
 /-- Over a reduced local topological ring with open units and continuous inversion on the
-units, for instance `ℂ`, the reduction induces a homeomorphism on points. -/
+units, for instance $`\mathbb{C}`, the reduction induces a homeomorphism on points. -/
 noncomputable def reductionHomeomorph :
     Points (R := R) (X.nilradical.subschemeι ≫ f) ≃ₜ Points (R := R) f where
   toEquiv := reductionEquiv f
   continuous_toFun := continuous_map _ _
   continuous_invFun := continuous_reductionLift f
 
-/-- The underlying bijection of `reductionHomeomorph` is `reductionEquiv`. -/
+/-- The underlying bijection of {name}`reductionHomeomorph` is {name}`reductionEquiv`. -/
 @[simp]
 theorem toEquiv_reductionHomeomorph :
     (reductionHomeomorph (R := R) f).toEquiv = reductionEquiv f :=
   (rfl)
 
-/-- The homeomorphism `reductionHomeomorph` is the map induced by the reduction. -/
+/-- The homeomorphism {name}`reductionHomeomorph` is the map induced by the reduction. -/
 @[simp]
 theorem reductionHomeomorph_apply (x : Points (R := R) (X.nilradical.subschemeι ≫ f)) :
     reductionHomeomorph f x = reductionMap f x :=
   (rfl)
 
-/-- The inverse of `reductionHomeomorph` lifts points to the reduction. -/
+/-- The inverse of {name}`reductionHomeomorph` lifts points to the reduction. -/
 @[simp]
 theorem reductionHomeomorph_symm_apply (x : Points (R := R) f) :
     (reductionHomeomorph f).symm x = reductionLift f x :=

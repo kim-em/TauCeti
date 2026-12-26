@@ -15,6 +15,9 @@ public import TauCeti.Topology.CategoryTheory.QuiverTotal
 public import TauCeti.Topology.ContinuousOn.Invariant
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite local arrow charts for proper étale presentations
@@ -22,7 +25,7 @@ public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 Give the objects and the total arrows of a quiver their own topologies. If the source is a
 local homeomorphism and the source-target map is proper, there are finitely many arrows between
 any two objects. In particular, the isotropy of a category with these properties is finite
-(`TauCeti.finite_aut_of_proper_source_target`).
+({forward}`TauCeti.finite_aut_of_proper_source_target`).
 
 If target is also a local homeomorphism and the arrow space is Hausdorff, the arrows at an
 object admit pairwise disjoint open bisection neighborhoods. After shrinking the object
@@ -30,31 +33,32 @@ neighborhood, these bisections contain every arrow with both endpoints in that n
 This is the finite retained-arrow neighborhood needed to reconstruct local finite actions:
 different isotropy arrows remain separate, even if their induced object maps coincide.
 
-For a groupoid whose units and composition are also continuous, these bisections assemble into
-a local action of the isotropy group (`TauCeti.exists_isotropy_action_of_proper_source_target`).
-Following each bisection from a nearby source gives a local homeomorphism for each isotropy arrow
-`g`. Continuity of composition makes these maps compose like `Aut x` near `x`, and an invariant
-shrinking gives an open neighbourhood `U` with a continuous action of `Aut x`. The resulting
-functor from the action groupoid `Aut x ⋉ U` is fully faithful and the inclusion on objects, so
-it identifies `Aut x ⋉ U` with the full subgroupoid on `U`. The arrows of each label form an open
-set, parametrized homeomorphically by their sources. The isotropy group acts with its
-multiplication `g * h = h ≫ g`, and each isotropy arrow is its own label even when it acts
-trivially near `x`.
+For a groupoid whose units and composition are also continuous, these bisections assemble into a
+local action of the isotropy group
+({forward}`TauCeti.exists_isotropy_action_of_proper_source_target`). Following each bisection from a
+nearby source gives a local homeomorphism for each isotropy arrow $`g`. Continuity of composition
+makes these maps compose like $`\operatorname{Aut} x` near $`x`, and an invariant shrinking gives an
+open neighbourhood $`U` with a continuous action of $`\operatorname{Aut} x`. The resulting functor
+from the action groupoid $`\operatorname{Aut} x \ltimes U` is fully faithful and the inclusion on
+objects, so it identifies $`\operatorname{Aut} x \ltimes U` with the full subgroupoid on $`U`. The
+arrows of each label form an open set, parametrized homeomorphically by their sources. The isotropy
+group acts with its multiplication $`g \cdot h = h \gg g`, and each isotropy arrow is its own label
+even when it acts trivially near $`x`.
 
 For a category with continuous units, the identity arrows are open when the source is a local
-homeomorphism, as the image of a continuous section of the source (`TauCeti.isOpen_range_unit`),
-and closed when the source is continuous and the arrow space Hausdorff, as a retract of the arrow
-space (`TauCeti.isClosed_range_unit`). So they are clopen in an étale category with Hausdorff
-arrow space (`TauCeti.isClopen_range_unit`).
+homeomorphism, as the image of a continuous section of the source
+({forward}`TauCeti.isOpen_range_unit`), and closed when the source is continuous and the arrow space
+Hausdorff, as a retract of the arrow space ({forward}`TauCeti.isClosed_range_unit`). So they are
+clopen in an étale category with Hausdorff arrow space ({forward}`TauCeti.isClopen_range_unit`).
 
 No new groupoid carrier or topology on individual hom types is introduced. The results apply
-to native categorical groupoids through `Quiver.Total`, and only use the displayed topological
+to native categorical groupoids through {name}`Quiver.Total`, and only use the displayed topological
 hypotheses. Inversion is never needed, and the neighbourhood statements need no composition.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Chapter 1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Chapter 1.
 -/
 
 public section
@@ -196,9 +200,9 @@ section Groupoid
 
 variable {C : Type*} [Groupoid C]
 
-/-- Fullness of the local isotropy action: if the bisection `W f` of each isotropy arrow `f` is
-injective under the source, and `σ g y` is the arrow of `W g` with source `y`, then every arrow
-from `y` lying in some bisection is `σ g y` for some `g`. -/
+/-- Fullness of the local isotropy action: if the bisection $`W(f)` of each isotropy arrow $`f` is
+injective under the source, and $`\sigma g y` is the arrow of $`W(g)` with source {lean}`y`, then
+every arrow from {lean}`y` lying in some bisection is $`\sigma g y` for some $`g`. -/
 private theorem exists_section_eq {x y : C} {W : (x ⟶ x) → Set (Quiver.Total C)}
     (hinj : ∀ f, InjOn Quiver.Total.left (W f)) {σ : Aut x → C → Quiver.Total C}
     (hσW : ∀ g : Aut x, σ g y ∈ W g.asIso.hom) (hσl : ∀ g : Aut x, (σ g y).left = y)
@@ -218,9 +222,9 @@ private theorem eq_of_section_eq {x y : C} {W : (x ⟶ x) → Set (Quiver.Total 
 
 variable [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)]
 
-/-- Near `x`, sections `σ g` of the source through the bisections of the isotropy arrows compose
-like the isotropy group: `σ 1` is the unit section and `σ (g * h)` is the composite of `σ h`
-followed by `σ g`. -/
+/-- Near {lean}`x`, sections $`\sigma g` of the source through the bisections of the isotropy arrows
+compose like the isotropy group: {lean}`σ 1` is the unit section and $`\sigma(g \cdot h)` is the
+composite of $`\sigma h` followed by $`\sigma g`. -/
 private theorem exists_nhds_section_one_mul {x : C} [Finite (Aut x)]
     {W : (x ⟶ x) → Set (Quiver.Total C)}
     (hu : Continuous fun y : C ↦ (⟨y, y, 𝟙 y⟩ : Quiver.Total C))
@@ -259,9 +263,9 @@ private theorem exists_nhds_section_one_mul {x : C} [Finite (Aut x)]
     ⟨(hσl g _ (hyTT g h)).symm, hinj _ (hσW _ y (hyT _)) (hycomp g h _)
       ((hσl _ y (hyT _)).trans ((Quiver.Total.comp_left _ _ _).trans (hσl h y (hyT h))).symm)⟩⟩
 
-/-- A functor from the local isotropy action category that sends the arrow labelled `g` at `a` to
-the section `σ g a` through the bisection `W g` is full and faithful, parametrizes each label
-openly, and sends the label `g` at `x` to the isotropy arrow `g`. -/
+/-- A functor from the local isotropy action category that sends the arrow labelled $`g` at $`a` to
+the section $`\sigma g a` through the bisection $`W(g)` is full and faithful, parametrizes each
+label openly, and sends the label $`g` at {lean}`x` to the isotropy arrow $`g`. -/
 private theorem isotropy_functor_properties {x : C} {U₀ U : Set C}
     {W : (x ⟶ x) → Set (Quiver.Total C)} {σ : Aut x → C → Quiver.Total C}
     (hinj : ∀ f, InjOn Quiver.Total.left (W f))
@@ -307,14 +311,15 @@ private theorem isotropy_functor_properties {x : C} {U₀ U : Set C}
       hback]
     exact hσx g
 
-/-- **Local isotropy actions of proper étale groupoids.** Near an object `x` of a Hausdorff
-proper étale groupoid with continuous units and composition, the groupoid is the action
-groupoid of its isotropy group: there is an open neighbourhood `U` of `x` with a continuous
-action of `Aut x`, and a fully faithful functor `Aut x ⋉ U ⥤ C` which is the inclusion on
-objects. Hence it identifies the action groupoid with the full subgroupoid on `U`. For each label
-`g`, the arrows labelled `g` form an open set of arrows, parametrized homeomorphically by their
-sources, and the arrow labelled `g` at `x` is the isotropy arrow `g` itself. Every isotropy arrow
-is retained as its own label, even when it acts trivially on `U`. -/
+/-- *Local isotropy actions of proper étale groupoids.* Near an object {lean}`x` of a Hausdorff
+proper étale groupoid with continuous units and composition, the groupoid is the action groupoid of
+its isotropy group: there is an open neighbourhood $`U` of {lean}`x` with a continuous action of
+{lean}`Aut x`, and a fully faithful functor from $`\operatorname{Aut}(x) \ltimes U` to {lean}`C`
+which is the inclusion on objects. Hence it identifies the action groupoid with the full subgroupoid
+on $`U`. For each label $`g`, the arrows labelled $`g` form an open set of arrows, parametrized
+homeomorphically by their sources, and the arrow labelled $`g` at {lean}`x` is the isotropy arrow
+$`g` itself. Every isotropy arrow is retained as its own label, even when it acts trivially on $`U`.
+-/
 theorem exists_isotropy_action_of_proper_source_target [T2Space (Quiver.Total C)]
     (hp : IsProperMap (fun a : Quiver.Total C ↦ (a.left, a.right)))
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))

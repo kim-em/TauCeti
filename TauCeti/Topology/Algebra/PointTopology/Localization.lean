@@ -8,43 +8,48 @@ module
 public import TauCeti.Topology.Algebra.PointTopology.Functoriality
 public import TauCeti.RingTheory.Localization.AlgHom
 public import Mathlib.Topology.Algebra.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations give open embeddings of point spaces
 
-Let `B` be a localization of a commutative `k`-algebra `A` away from `f`, so that `Spec B` is the
-basic open subset `D(f)` of `Spec A`. For a topological `k`-algebra `R`, restriction along
-`A → B` maps the points `B →ₐ[k] R` injectively onto the points `x : A →ₐ[k] R` with `x f` a unit
-(`IsLocalization.Away.range_comp_toAlgHom`). This file compares the point topologies.
+Let $`B` be a localization of a commutative $`k`-algebra $`A` away from $`f`, so that
+$`\operatorname{Spec} B` is the basic open subset $`D(f)` of $`\operatorname{Spec} A`. For a
+topological $`k`-algebra $`R`, restriction along $`A \to B` maps the points $`k`-algebra
+homomorphisms $`B \to R` injectively onto the points $`x`, $`k`-algebra homomorphisms $`A \to R`,
+with $`x(f)` a unit ({name}`IsLocalization.Away.range_comp_toAlgHom`). This file compares the point
+topologies.
 
-* If inversion is continuous on the units of `R` with the subspace topology, that is, if
-  `Units.val : Rˣ → R` is an embedding, then the restriction map is an embedding. The value of a
-  point of `B` at a fraction `a / fⁿ` is `x a * (x f)⁻¹ ^ n`, which depends continuously on the
-  restricted point `x` as long as `x f` stays among the units.
-* If moreover the units are open in `R`, then the restriction map is an open embedding.
+* If inversion is continuous on the units of $`R` with the subspace topology, that is, if the
+  coercion $`R^\times \to R` is an embedding, then the restriction map is an embedding. The value of
+  a point of $`B` at a fraction $`a / f^n` is $`x(a) \cdot \left(x(f)^{-1}\right)^n`, which depends
+  continuously on the restricted point $`x` as long as $`x(f)` stays among the units.
+* If moreover the units are open in $`R`, then the restriction map is an open embedding.
 
-Both hypotheses are needed: for `A = k[X]` and `f = X`, the points of `A` are identified with `R`,
-and the restriction map with the inclusion of the units of `R`. So it is an embedding exactly when
-inversion is continuous on the units, and an open embedding exactly when the units are moreover
+Both hypotheses are needed: for $`A = k[X]` and $`f = X`, the points of $`A` are identified with
+$`R`, and the restriction map with the inclusion of the units of $`R`. So it is an embedding exactly
+when inversion is continuous on the units, and an open embedding exactly when the units are moreover
 open. Both hold for fields with a nontrivial absolute value and for complete normed rings, while
 both fail for the adeles. The open embeddings of basic open subsets are the gluing input for the
 point topology on the points of a scheme over a local topological ring.
 
 ## Main results
 
-* `TauCeti.PointTopology.isEmbedding_localization`: restriction to `A` embeds the points of a
-  localization away from `f`, when `Units.val : Rˣ → R` is an embedding.
-* `TauCeti.PointTopology.isOpenEmbedding_localization`: it is an open embedding when moreover the
-  units of `R` are open.
-* `TauCeti.PointTopology.localizationAwayXHomeomorph`: the points of the localization of `k[X]`
-  away from `X` are homeomorphic to the units of `R`.
-* `TauCeti.PointTopology.isEmbedding_localization_X_iff` and
-  `TauCeti.PointTopology.isOpenEmbedding_localization_X_iff`: for the localization of `k[X]` away
-  from `X`, these hypotheses are also necessary.
+* {forward}`TauCeti.PointTopology.isEmbedding_localization`: restriction to $`A` embeds the points
+  of a localization away from $`f`, when the coercion $`R^\times \to R` is an embedding.
+* {forward}`TauCeti.PointTopology.isOpenEmbedding_localization`: it is an open embedding when
+  moreover the units of $`R` are open.
+* {forward}`TauCeti.PointTopology.localizationAwayXHomeomorph`: the points of the localization of
+  $`k[X]` away from $`X` are homeomorphic to the units of $`R`.
+* {forward}`TauCeti.PointTopology.isEmbedding_localization_X_iff` and
+  {forward}`TauCeti.PointTopology.isOpenEmbedding_localization_X_iff`: for the localization of
+  $`k[X]` away from $`X`, these hypotheses are also necessary.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   §3 and the proof of Prop. 3.1, pp. 3–4.
 -/
 
@@ -59,8 +64,8 @@ section Sufficiency
 variable {k A B R : Type*} [CommSemiring k] [CommSemiring A] [Algebra k A]
   [CommSemiring B] [Algebra k B] [Algebra A B] [IsScalarTower k A B]
 
-/-- If inversion is continuous on the units of `R`, restriction to `A` embeds the points of a
-localization of `A` away from `f` in the points of `A`. -/
+/-- If inversion is continuous on the units of {lean}`R`, restriction to {lean}`A` embeds the points
+of a localization of {lean}`A` away from {lean}`f` in the points of {lean}`A`. -/
 theorem isEmbedding_localization [Semiring R] [Algebra k R] [TopologicalSpace R]
     [ContinuousMul R] (f : A) [IsLocalization.Away f B]
     (hR : IsEmbedding (Units.val : Rˣ → R)) :
@@ -86,9 +91,9 @@ theorem isEmbedding_localization [Semiring R] [Algebra k R] [TopologicalSpace R]
     simp [r, ← ha b]
   exact IsEmbedding.subtypeVal.comp (.of_comp hr hg (hgr ▸ isEmbedding_coeFn))
 
-/-- If the units of `R` are open and inversion is continuous on them, restriction to `A` is an
-open embedding of the points of a localization of `A` away from `f` in the points of `A`, onto
-the points at which `f` takes a unit value. -/
+/-- If the units of {lean}`R` are open and inversion is continuous on them, restriction to {lean}`A`
+is an open embedding of the points of a localization of {lean}`A` away from {lean}`f` in the points
+of {lean}`A`, onto the points at which {lean}`f` takes a unit value. -/
 theorem isOpenEmbedding_localization [CommSemiring R] [Algebra k R] [TopologicalSpace R]
     [ContinuousMul R] (f : A) [IsLocalization.Away f B]
     (hR : IsEmbedding (Units.val : Rˣ → R)) (hU : IsOpen {r : R | IsUnit r}) :
@@ -108,10 +113,10 @@ variable {k L R : Type*} [CommSemiring k] [CommSemiring L] [Algebra k L] [Algebr
   [CommSemiring R] [Algebra k R] [TopologicalSpace R] [IsTopologicalSemiring R]
 
 variable (k L R) in
-/-- The points of the localization `L` of `k[X]` away from `X` are the units of `R`: a point is
-determined by its values at `X` and at `1 / X`, which are inverse units. This is a homeomorphism
-onto `Rˣ` with the topology induced by `Units.embedProduct`; the inverse sends `u` to the extension
-of `Polynomial.aeval u` to `L`. -/
+/-- The points of the localization {lean}`L` of $`k[X]` away from {name}`X` are the units of
+{lean}`R`: a point is determined by its values at {name}`X` and at $`1 / X`, which are inverse
+units. This is a homeomorphism onto $`R^x` with the topology induced by {name}`Units.embedProduct`;
+the inverse sends $`u` to the extension of {name}`Polynomial.aeval` at $`u` to {lean}`L`. -/
 noncomputable def localizationAwayXHomeomorph : (L →ₐ[k] R) ≃ₜ Rˣ where
   toFun x :=
     { val := x (algebraMap k[X] L X)
@@ -140,22 +145,23 @@ noncomputable def localizationAwayXHomeomorph : (L →ₐ[k] R) ≃ₜ Rˣ where
     rw [← Units.val_pow_eq_pow_val, inv_pow, Units.mul_inv_eq_iff_eq_mul]
     simpa using hb.symm
 
-/-- The unit attached to a point of the localization of `k[X]` away from `X` is its value at
-`X`. -/
+/-- The unit attached to a point of the localization of $`k[X]` away from {name}`X` is its value at
+{name}`X`. -/
 @[simp]
 theorem val_localizationAwayXHomeomorph_apply (x : L →ₐ[k] R) :
     (localizationAwayXHomeomorph k L R x : R) = x (algebraMap k[X] L X) :=
   (rfl)
 
-/-- The point attached to a unit `u` restricts to `Polynomial.aeval u` on `k[X]`. -/
+/-- The point attached to a unit {lean}`u` restricts to {name}`Polynomial.aeval` at $`u` on $`k[X]`.
+-/
 @[simp]
 theorem localizationAwayXHomeomorph_symm_apply_algebraMap (u : Rˣ) (p : k[X]) :
     (localizationAwayXHomeomorph k L R).symm u (algebraMap k[X] L p) = aeval (u : R) p :=
   IsLocalization.lift_eq _ p
 
-/-- Restriction to `k[X]` embeds the points of the localization of `k[X]` away from `X` exactly
-when inversion is continuous on the units of `R`. Up to the identification of the points of
-`k[X]` with `R`, the restriction map is the inclusion of the units. -/
+/-- Restriction to $`k[X]` embeds the points of the localization of $`k[X]` away from {name}`X`
+exactly when inversion is continuous on the units of {lean}`R`. Up to the identification of the
+points of $`k[X]` with {lean}`R`, the restriction map is the inclusion of the units. -/
 theorem isEmbedding_localization_X_iff :
     IsEmbedding (fun x : L →ₐ[k] R ↦ x.comp (IsScalarTower.toAlgHom k k[X] L)) ↔
       IsEmbedding (Units.val : Rˣ → R) := by
@@ -165,8 +171,9 @@ theorem isEmbedding_localization_X_iff :
   funext u
   simp
 
-/-- Restriction to `k[X]` is an open embedding of the points of the localization of `k[X]` away
-from `X` exactly when inversion is continuous on the units of `R` and the units are open. -/
+/-- Restriction to $`k[X]` is an open embedding of the points of the localization of $`k[X]` away
+from {name}`X` exactly when inversion is continuous on the units of {lean}`R` and the units are
+open. -/
 theorem isOpenEmbedding_localization_X_iff :
     IsOpenEmbedding (fun x : L →ₐ[k] R ↦ x.comp (IsScalarTower.toAlgHom k k[X] L)) ↔
       IsEmbedding (Units.val : Rˣ → R) ∧ IsOpen {r : R | IsUnit r} := by

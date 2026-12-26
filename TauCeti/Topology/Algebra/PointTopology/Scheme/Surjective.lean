@@ -7,17 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.RationalPoint.Image
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective morphisms are surjective on rational points
 
-Over an algebraically closed field `K`, a surjective morphism of `K`-schemes that is locally of
-finite type induces a surjective map on `K`-points
-(`TauCeti.SchemePointTopology.map_surjective_of_surjective`). This is the surjectivity
-counterpart of `TauCeti.SchemePointTopology.map_injective`. It is purely algebraic: no topology
-on the points and no properness is involved. It is kept out of the root point-topology module so
-that module does not depend on the Jacobson-scheme theory behind
-`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_mem_range`.
+Over an algebraically closed field $`K`, a surjective morphism of $`K`-schemes that is locally of
+finite type induces a surjective map on $`K`-points
+({forward}`TauCeti.SchemePointTopology.map_surjective_of_surjective`). This is the surjectivity
+counterpart of {name}`TauCeti.SchemePointTopology.map_injective`. It is purely algebraic: no
+topology on the points and no properness is involved. It is kept out of the root point-topology
+module so that module does not depend on the Jacobson-scheme theory behind
+{name}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_mem_range`.
 -/
 
 public section
@@ -28,9 +31,9 @@ universe u
 
 namespace TauCeti.SchemePointTopology
 
-/-- **Surjective morphisms are surjective on rational points over an algebraically closed field.**
-A surjective morphism `g : X ⟶ Y` of `K`-schemes that is locally of finite type induces a
-surjective map `X(K) → Y(K)`. -/
+/-- *Surjective morphisms are surjective on rational points over an algebraically closed field.* A
+surjective morphism $`g : X \longrightarrow Y` of {lean}`K`-schemes that is locally of finite type
+induces a surjective map $`X(K) \to Y(K)`. -/
 theorem map_surjective_of_surjective {K : Type u} [Field K] [IsAlgClosed K] {X Y : Scheme.{u}}
     {fX : X ⟶ Spec (.of K)}
     {fY : Y ⟶ Spec (.of K)} (g : X ⟶ Y) (hg : g ≫ fY = fX) [Surjective g]

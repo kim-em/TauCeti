@@ -15,27 +15,29 @@ public import Mathlib.Topology.Metrizable.Basic
 
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Unit, pair and one-object topological groupoids
 
-The native categories `Discrete X`, `Codiscrete X` and `SingleObj G` become topological
-groupoids with arrow spaces homeomorphic to `X`, `X × X` and `G`, respectively. In particular,
-a discrete *category* on a space does not replace the topology of that space by the discrete
-topology.
+The native categories {name}`CategoryTheory.Discrete` $`X`, {name}`CategoryTheory.Codiscrete` $`X`
+and {name}`CategoryTheory.SingleObj` $`G` become topological groupoids with arrow spaces
+homeomorphic to $`X`, $`X \times X` and $`G`, respectively. In particular, a discrete _category_ on
+a space does not replace the topology of that space by the discrete topology.
 
 Pair-groupoid arrow coordinates are (target, source). Its composable pairs are homeomorphic
 to triples (final, middle, initial), and composition discards the middle coordinate. For a
-group over a point, categorical composition of the arrow labelled `h` followed by the arrow
-labelled `g` has label `g * h`. These descriptions make both the topology and the order of
+group over a point, categorical composition of the arrow labelled $`h` followed by the arrow
+labelled $`g` has label $`g \cdot h`. These descriptions make both the topology and the order of
 multiplication explicit for subsequent smooth constructions.
 
-The unit groupoid `Discrete X` is always étale, and proper when `X` is Hausdorff. The one-object
-groupoid `SingleObj G` is étale when `G` is discrete, and proper when `G` is compact (for
-instance, finite and discrete).
+The unit groupoid {name}`CategoryTheory.Discrete` $`X` is always étale, and proper when $`X` is
+Hausdorff. The one-object groupoid {name}`CategoryTheory.SingleObj` $`G` is étale when $`G` is
+discrete, and proper when $`G` is compact (for instance, finite and discrete).
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section
@@ -48,7 +50,7 @@ namespace UnitGroupoid
 
 variable (X : Type*) [TopologicalSpace X]
 
-/-- The objects of the unit groupoid retain the topology of `X`. -/
+/-- The objects of the unit groupoid retain the topology of {lean}`X`. -/
 instance instTopologicalSpaceObjects : TopologicalSpace (Discrete X) :=
   .induced Discrete.as inferInstance
 
@@ -192,7 +194,7 @@ namespace PairGroupoid
 
 variable (X : Type*) [TopologicalSpace X]
 
-/-- The objects of the pair groupoid retain the topology of `X`. -/
+/-- The objects of the pair groupoid retain the topology of {lean}`X`. -/
 instance instTopologicalSpaceObjects : TopologicalSpace (Codiscrete X) :=
   .induced Codiscrete.as inferInstance
 
@@ -204,7 +206,7 @@ def objectHomeomorph : Codiscrete X ≃ₜ X :=
 instance instTopologicalSpaceArrows : TopologicalSpace (Quiver.Total (Codiscrete X)) :=
   .induced (fun a ↦ (a.right.as, a.left.as)) inferInstance
 
-/-- The unique arrow from `x` to `y` has coordinates `(y, x)`. -/
+/-- The unique arrow from $`x` to $`y` has coordinates $`(y, x)`. -/
 def arrowHomeomorph : Quiver.Total (Codiscrete X) ≃ₜ X × X where
   toFun a := (a.right.as, a.left.as)
   invFun p := ⟨⟨p.2⟩, ⟨p.1⟩, default⟩
@@ -274,8 +276,8 @@ instance instSecondCountableTopologyArrows [SecondCountableTopology X] :
     SecondCountableTopology (Quiver.Total (Codiscrete X)) :=
   (arrowHomeomorph X).isInducing.secondCountableTopology
 
-/-- Composable arrows, in categorical order, have coordinates `(z, y, x)` when they run
-from `x` to `y` and then from `y` to `z`. The topology is the inherited subspace topology. -/
+/-- Composable arrows, in categorical order, have coordinates $`(z, y, x)` when they run
+from $`x` to $`y` and then from $`y` to $`z`. The topology is the inherited subspace topology. -/
 def composablePairsHomeomorph :
     {p : Quiver.Total (Codiscrete X) × Quiver.Total (Codiscrete X) //
       p.1.right = p.2.left} ≃ₜ X × X × X where
@@ -407,7 +409,7 @@ theorem composablePairsHomeomorph_symm_apply (p : G × G) :
       ⟨((arrowHomeomorph G).symm p.1, (arrowHomeomorph G).symm p.2), rfl⟩ := (rfl)
 
 /-- Categorical composition reverses the order of the two labels. Thus the geometric
-product `gh`, first `h` and then `g`, is the original monoid product `g * h`. -/
+product $`gh`, first {lean}`h` and then $`g`, is the original monoid product $`g \cdot h`. -/
 @[simp high]
 theorem arrowHomeomorph_comp [Monoid G]
     (a b : Quiver.Total (SingleObj G)) (h : a.right = b.left) :
@@ -453,23 +455,23 @@ instance instMetrizableSpaceArrows [TopologicalSpace.MetrizableSpace G] :
     TopologicalSpace.MetrizableSpace (Quiver.Total (SingleObj G)) :=
   (arrowHomeomorph G).isEmbedding.metrizableSpace
 
-/-- For a discrete label space, the source map of `SingleObj G` is a local homeomorphism. -/
+/-- For a discrete label space, the source map of {lean}`SingleObj G` is a local homeomorphism. -/
 theorem isLocalHomeomorph_source [DiscreteTopology G] :
     IsLocalHomeomorph (Quiver.Total.left : Quiver.Total (SingleObj G) → SingleObj G) :=
   isLocalHomeomorph_of_discreteTopology
 
-/-- For a discrete label space, the target map of `SingleObj G` is a local homeomorphism. -/
+/-- For a discrete label space, the target map of {lean}`SingleObj G` is a local homeomorphism. -/
 theorem isLocalHomeomorph_target [DiscreteTopology G] :
     IsLocalHomeomorph (Quiver.Total.right : Quiver.Total (SingleObj G) → SingleObj G) :=
   isLocalHomeomorph_of_discreteTopology
 
-/-- For a compact label space, the source-target map of `SingleObj G` is proper. -/
+/-- For a compact label space, the source-target map of {lean}`SingleObj G` is proper. -/
 theorem isProperMap_source_target [CompactSpace G] :
     IsProperMap fun a : Quiver.Total (SingleObj G) ↦ (a.left, a.right) :=
   (continuous_of_const fun _ _ ↦ Subsingleton.elim _ _).isProperMap
 
-/-- The identity arrows of `SingleObj G` form a closed subset of `Quiver.Total (SingleObj G)`
-if and only if `{1}` is closed in `G`. -/
+/-- The identity arrows of {lean}`SingleObj G` form a closed subset of
+{lean}`Quiver.Total (SingleObj G)` if and only if {lean}`({1} : Set G)` is closed in {lean}`G`. -/
 @[simp]
 theorem isClosed_range_unit_iff [Monoid G] :
     IsClosed (Set.range fun x : SingleObj G ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total (SingleObj G))) ↔

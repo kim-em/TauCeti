@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Attachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrizing the discs of a fiberwise cell attachment
 
-Self-maps `h i (p, ·)` of the disc pairs `(D^{k i}, ∂D^{k i})`, continuous in `p`, reparametrize the
-discs of a fiberwise adjunction space `(P × A) ∪_α ⨆ᵢ (P × D^{k i})`:
-`TauCeti.fiberwiseCellAttachmentReparam` is the map over `P` from the attachment along
-`α' i (p, s) = α i (p, h i (p, s))` to the attachment along `α`, the identity on `P × A` and
-`(p, x) ↦ (p, h i (p, x))` on the discs. It need not be a homeomorphism. It composes along
-composites of disc self-maps (`TauCeti.fiberwiseCellAttachmentReparam_comp`), is the identity when
-`h i (p, w) = w` (`TauCeti.fiberwiseCellAttachmentReparam_eq_id`), is natural in the parameter space
-(`TauCeti.fiberwiseCellAttachmentReparam_comp_fiberwiseCellAttachmentMap`), and intertwines
-comparison maps (`TauCeti.fiberwiseCellAttachmentReparam_comp_fiberwiseCellComparison`).
+Self-maps $`h i (p, \cdot)` of the disc pairs $`(D^{k i}, \partial D^{k i})`, continuous in $`p`,
+reparametrize the discs of a fiberwise adjunction space
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`:
+{forward}`TauCeti.fiberwiseCellAttachmentReparam` is the map over $`P` from the attachment along
+$`\alpha' i (p, s) = \alpha i (p, h i (p, s))` to the attachment along $`\alpha`, the identity on
+$`P \times A` and $`(p, x) \mapsto (p, h i (p, x))` on the discs. It need not be a homeomorphism. It
+composes along composites of disc self-maps
+({forward}`TauCeti.fiberwiseCellAttachmentReparam_comp`), is the identity when $`h i (p, w) = w`
+({forward}`TauCeti.fiberwiseCellAttachmentReparam_eq_id`), is natural in the parameter space
+({forward}`TauCeti.fiberwiseCellAttachmentReparam_comp_fiberwiseCellAttachmentMap`), and intertwines
+comparison maps ({forward}`TauCeti.fiberwiseCellAttachmentReparam_comp_fiberwiseCellComparison`).
 
 When the attaching maps agree on the nose up to fiberwise homeomorphisms of the disc pairs, it is
-the family version of the adjunction homeomorphism `id ⊔ h`, relative to `P × A`:
-`TauCeti.fiberwiseCellAttachmentIso` takes, besides `h`, a family `h' i` of self-maps of the discs,
-jointly continuous in `(p, x)` and preserving the boundary spheres, with
-`h' i (p, h i (p, x)) = x` and `h i (p, h' i (p, x)) = x`, and gives the homeomorphism over `P`
-whose inverse is the reparametrization by `h'`.
+the family version of the adjunction homeomorphism $`id \sqcup h`, relative to $`P \times A`:
+{forward}`TauCeti.fiberwiseCellAttachmentIso` takes, besides $`h`, a family $`h' i` of self-maps of
+the discs, jointly continuous in $`(p, x)` and preserving the boundary spheres, with
+$`h' i (p, h i (p, x)) = x` and $`h i (p, h' i (p, x)) = x`, and gives the homeomorphism over $`P`
+whose inverse is the reparametrization by $`h'`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -55,11 +60,13 @@ variable (α α' : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (hα : ∀ i p s s', h i (p, TopCat.diskBoundaryInclusion (k i) s) =
     TopCat.diskBoundaryInclusion (k i) s' → α' i (p, s) = α i (p, s'))
 
-/-- **Reparametrizing the discs of a fiberwise adjunction space.** Let `h i (p, ·)` be self-maps of
-the disc pairs `(D^{k i}, ∂D^{k i})`, continuous in `p`, and let `α' i (p, s) = α i (p, h i (p, s))`
-on the boundary spheres. This is the map `(P × A) ∪_{α'} ⨆ᵢ (P × D^{k i}) → (P × A) ∪_α ⨆ᵢ
-(P × D^{k i})` which is the identity on `P × A` and `(p, x) ↦ (p, h i (p, x))` on the `i`-th family
-of discs. It lies over `P` (`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam`).
+/-- *Reparametrizing the discs of a fiberwise adjunction space.* Let $`h i (p, \cdot)` be self-maps
+of the disc pairs $`(D^{k i}, \partial D^{k i})`, continuous in $`p`, and let
+$`\alpha' i (p, s) = \alpha i (p, h i (p, s))` on the boundary spheres. This is the map
+$`(P \times A) \cup_{\alpha'} \bigsqcup_i (P \times D^{k i}) \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`
+which is the identity on $`P \times A` and $`(p, x) \mapsto (p, h i (p, x))` on the $`i`-th family
+of discs. It lies over {lean}`P`
+({forward}`TauCeti.fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam`).
 -/
 def fiberwiseCellAttachmentReparam : fiberwiseCellAttachment α' ⟶ fiberwiseCellAttachment α :=
   fiberwiseCellAttachmentDesc α' (fiberwiseCellAttachmentIncl α)
@@ -94,7 +101,7 @@ theorem fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentCell (i : ι)
       fiberwiseCellAttachmentCell α i (x.1, h i x) :=
   ConcreteCategory.congr_hom (fiberwiseCellAttachmentCell_desc α' _ _ _ i) x
 
-/-- The reparametrization of the discs lies over `P`. -/
+/-- The reparametrization of the discs lies over {lean}`P`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam
     (y : fiberwiseCellAttachment α') :
@@ -108,7 +115,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam
       fiberwiseCellAttachmentProj_fiberwiseCellAttachmentCell,
       fiberwiseCellAttachmentProj_fiberwiseCellAttachmentCell]) y
 
-/-- The reparametrization of the discs lies over `P`, as a composite of morphisms. -/
+/-- The reparametrization of the discs lies over {lean}`P`, as a composite of morphisms. -/
 @[reassoc (attr := simp)]
 theorem fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentProj :
     fiberwiseCellAttachmentReparam α α' h hh hα ≫ fiberwiseCellAttachmentProj α =
@@ -116,8 +123,8 @@ theorem fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentProj :
   ext y
   exact fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam ..
 
-/-- Reparametrizing the discs by `g` and then by `h` is reparametrizing them by
-`(p, x) ↦ h i (p, g i (p, x))`. -/
+/-- Reparametrizing the discs by {lean}`g` and then by {lean}`h` is reparametrizing them by
+$`(p, x) \mapsto h i (p, g i (p, x))`. -/
 @[reassoc (attr := simp)]
 theorem fiberwiseCellAttachmentReparam_comp (α'' : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
     (g : ∀ i, C(P × TopCat.disk.{u} (k i), TopCat.disk.{u} (k i)))
@@ -151,7 +158,8 @@ theorem fiberwiseCellAttachmentReparam_eq_id (hα : ∀ i p s s',
   · rw [fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentIncl, ConcreteCategory.id_apply]
   · rw [fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentCell, ConcreteCategory.id_apply, hid]
 
-/-- Reparametrizing the discs by the second projection `P × D^{k i} → D^{k i}` is the identity. -/
+/-- Reparametrizing the discs by the second projection $`P \times D^{k i} \to D^{k i}` is the
+identity. -/
 @[simp]
 theorem fiberwiseCellAttachmentReparam_snd
     (hh : ∀ i p, MapsTo
@@ -164,8 +172,9 @@ theorem fiberwiseCellAttachmentReparam_snd
   fiberwiseCellAttachmentReparam_eq_id _ _ _ _ fun _ _ _ ↦ rfl
 
 /-- Reparametrizing the discs commutes with the maps of fiberwise adjunction spaces over
-`g : P' → P`, for families `β i (p, s) = α i (g p, s)`, `β' i (p, s) = α' i (g p, s)` and
-self-maps `h' i (p, x) = h i (g p, x)` of the discs restricted along `g`. -/
+$`g : P' \to P`, for families $`\beta i (p, s) = \alpha i (g(p), s)`,
+$`\beta' i (p, s) = \alpha' i (g(p), s)` and self-maps $`h' i (p, x) = h i (g(p), x)` of the discs
+restricted along {lean}`g`. -/
 @[reassoc]
 theorem fiberwiseCellAttachmentReparam_comp_fiberwiseCellAttachmentMap {P' : Type u}
     [TopologicalSpace P'] (g : C(P', P)) (β β' : ∀ i, C(P' × TopCat.diskBoundary.{u} (k i), A))
@@ -191,7 +200,7 @@ theorem fiberwiseCellAttachmentReparam_comp_fiberwiseCellAttachmentMap {P' : Typ
       fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentCell, hhh']
 
 /-- Reparametrizing the discs intertwines the comparison maps of characteristic families
-`χ' i (p, x) = χ i (p, h i (p, x))`. -/
+$`\chi' i (p, x) = \chi i (p, h i (p, x))`. -/
 @[reassoc]
 theorem fiberwiseCellAttachmentReparam_comp_fiberwiseCellComparison
     (χ : ∀ i, C(P × TopCat.disk.{u} (k i), Y))
@@ -225,12 +234,12 @@ variable (α α' : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (hα : ∀ i p s s', h i (p, TopCat.diskBoundaryInclusion (k i) s) =
     TopCat.diskBoundaryInclusion (k i) s' → α' i (p, s) = α i (p, s'))
 
-/-- **Reparametrizing the discs of a fiberwise adjunction space by homeomorphisms.** When the
-self-maps `h i (p, ·)` of the disc pairs have inverses `h' i (p, ·)`, continuous in `p` and also
-preserving the boundary spheres, the reparametrization of the discs by `h`
-(`TauCeti.fiberwiseCellAttachmentReparam`) is a homeomorphism
-`(P × A) ∪_{α'} ⨆ᵢ (P × D^{k i}) ≅ (P × A) ∪_α ⨆ᵢ (P × D^{k i})` over `P`, with inverse the
-reparametrization of the discs by `h'`. -/
+/-- *Reparametrizing the discs of a fiberwise adjunction space by homeomorphisms.* When the
+self-maps $`h i (p, \cdot)` of the disc pairs have inverses $`h' i (p, \cdot)`, continuous in $`p`
+and also preserving the boundary spheres, the reparametrization of the discs by {lean}`h`
+({name}`TauCeti.fiberwiseCellAttachmentReparam`) is a homeomorphism
+$`(P \times A) \cup_{\alpha'} \bigsqcup_i (P \times D^{k i}) \cong (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`
+over {lean}`P`, with inverse the reparametrization of the discs by {lean}`h'`. -/
 def fiberwiseCellAttachmentIso : fiberwiseCellAttachment α' ≅ fiberwiseCellAttachment α where
   hom := fiberwiseCellAttachmentReparam α α' h hh hα
   inv := fiberwiseCellAttachmentReparam α' α h' hh' fun i p s s' hs ↦
@@ -319,7 +328,7 @@ theorem fiberwiseCellAttachmentIso_inv_fiberwiseCellAttachmentCell (i : ι)
   rw [fiberwiseCellAttachmentIso_inv]
   exact fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentCell ..
 
-/-- The reparametrization of the discs by homeomorphisms lies over `P`. -/
+/-- The reparametrization of the discs by homeomorphisms lies over {lean}`P`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentIso_hom
     (y : fiberwiseCellAttachment α') :
@@ -329,7 +338,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentIso_hom
   rw [fiberwiseCellAttachmentIso_hom]
   exact fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam ..
 
-/-- The inverse of the reparametrization of the discs by homeomorphisms lies over `P`. -/
+/-- The inverse of the reparametrization of the discs by homeomorphisms lies over {lean}`P`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentIso_inv
     (y : fiberwiseCellAttachment α) :
@@ -339,7 +348,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentIso_inv
   rw [fiberwiseCellAttachmentIso_inv]
   exact fiberwiseCellAttachmentProj_fiberwiseCellAttachmentReparam ..
 
-/-- The reparametrization of the discs by homeomorphisms lies over `P`, as a composite of
+/-- The reparametrization of the discs by homeomorphisms lies over {lean}`P`, as a composite of
 morphisms. -/
 @[reassoc (attr := simp)]
 theorem fiberwiseCellAttachmentIso_hom_fiberwiseCellAttachmentProj :
@@ -349,7 +358,7 @@ theorem fiberwiseCellAttachmentIso_hom_fiberwiseCellAttachmentProj :
   rw [fiberwiseCellAttachmentIso_hom]
   exact fiberwiseCellAttachmentReparam_fiberwiseCellAttachmentProj ..
 
-/-- The inverse of the reparametrization of the discs by homeomorphisms lies over `P`, as a
+/-- The inverse of the reparametrization of the discs by homeomorphisms lies over {lean}`P`, as a
 composite of morphisms. -/
 @[reassoc (attr := simp)]
 theorem fiberwiseCellAttachmentIso_inv_fiberwiseCellAttachmentProj :

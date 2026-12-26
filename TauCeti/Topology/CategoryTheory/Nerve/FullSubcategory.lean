@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.ComposableArrows.FullSubcategory
 public import TauCeti.Topology.CategoryTheory.ComposableArrows
 public import TauCeti.Topology.CategoryTheory.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Nerves of open and closed full subcategories
 

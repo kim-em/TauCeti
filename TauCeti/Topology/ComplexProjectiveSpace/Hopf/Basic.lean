@@ -14,51 +14,59 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Charts
 public import TauCeti.Topology.Homotopy.HurewiczFibration.LocallyTrivial
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 import all TauCeti.Topology.ComplexProjectiveSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf fibration `S¹ → S²ⁿ⁺¹ → CPⁿ`
+# The Hopf fibration $`S^1 \to S^{2n+1} \to \mathbb{CP}^n`
 
-Complex projective space `CPⁿ` is the quotient of the unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` by the unit
-complex numbers (`TauCeti.ComplexProjectiveSpace`), and the quotient map
-`TauCeti.ComplexProjectiveSpace.mk` is the **Hopf fibration**. This file shows that it is a locally
-trivial bundle with fibre the unit circle `S¹ ⊆ ℂ`, and hence a Serre fibration. Since `CPⁿ` is
-compact Hausdorff, hence normal and paracompact, it is moreover a Hurewicz fibration: it lifts
-homotopies from every space, not only from discs.
+Complex projective space $`\mathbb{CP}^n` is the quotient of the unit sphere $`S^{2n+1}` of
+$`\mathbb{C}^{n+1}` by the unit complex numbers ({name}`TauCeti.ComplexProjectiveSpace`), and the
+quotient map {name}`TauCeti.ComplexProjectiveSpace.mk` is the *Hopf fibration*. This file shows that
+it is a locally trivial bundle with fibre the unit circle $`S^1 \subseteq \mathbb{C}`, and hence a
+Serre fibration. Since $`\mathbb{CP}^n` is compact Hausdorff, hence normal and paracompact, it is
+moreover a Hurewicz fibration: it lifts homotopies from every space, not only from discs.
 
-The charts live over the standard affine opens `{X_k ≠ 0}`. Over such an open, the direction
-`v_k / |v_k|` of the `k`th coordinate is a continuous map to the unit circle that is equivariant
-for the circle action, so it trivializes the orbit projection (`TauCeti.orbitTrivialization`),
-giving the chart `v ↦ ([v], v_k / |v_k|)` (`TauCeti.ComplexProjectiveSpace.hopfTrivialization`).
+The charts live over the standard affine opens $`\{X_k \ne 0\}`. Over such an open, the direction
+$`v_k / |v_k|` of the $`k`th coordinate is a continuous map to the unit circle that is equivariant
+for the circle action, so it trivializes the orbit projection ({name}`TauCeti.orbitTrivialization`),
+giving the chart $`v \mapsto ([v], v_k / |v_k|)`
+({forward}`TauCeti.ComplexProjectiveSpace.hopfTrivialization`).
 
-The chart fibre `sphere (0 : ℂ) 1` is definitionally `Circle`: the carrier of
-`Submonoid.unitSphere ℂ`, which defines `Circle`, is that metric sphere. The same subtype and
-underlying complex coordinate are used for the inverse chart input and the transition value.
+The chart fibre $`\operatorname{sphere}(0 : \mathbb{C}, 1)` is definitionally {name}`Circle`: the
+carrier of {lean}`Submonoid.unitSphere ℂ`, which defines {name}`Circle`, is that metric sphere. The
+same subtype and underlying complex coordinate are used for the inverse chart input and the
+transition value.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.hopfTrivialization`: the chart of the Hopf fibration over
-  `{X_k ≠ 0}`, with fibre the unit circle.
-* `TauCeti.ComplexProjectiveSpace.hopfSection` and `TauCeti.ComplexProjectiveSpace.hopfTransition`:
-  the normalized affine representatives and the right multipliers relating them on overlaps.
-* `TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`: the fibre of the Hopf fibration over `[v]`
-  is homeomorphic to the unit circle, through `u ↦ u • v`.
-* `TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`: the same fibre parametrized by
-  `ℝ / ℤ`, through `t ↦ e^{2πit} v`.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfTrivialization`: the chart of the Hopf fibration over
+  $`\{X_k \ne 0\}`, with fibre the unit circle.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfSection` and
+  {forward}`TauCeti.ComplexProjectiveSpace.hopfTransition`: the normalized affine representatives
+  and the right multipliers relating them on overlaps.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`: the fibre of the Hopf fibration
+  over $`[v]` is homeomorphic to the unit circle, through $`u \mapsto u \cdot v`.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfFiberCircleHomeomorph`: the same fibre parametrized
+  by $`\mathbb{R} / \mathbb{Z}`, through $`t \mapsto e^{2\pi i t} v`.
 
 ## Main results
 
-* `hopfTransition_self`, `hopfTransition_mul_hopfTransition`, and `hopfTransition_inv`:
-  the identity, cocycle, and inverse laws on affine overlaps.
-* `TauCeti.ComplexProjectiveSpace.exists_trivialization_mk`: the Hopf fibration is locally trivial
-  with fibre the unit circle.
-* `TauCeti.ComplexProjectiveSpace.mk_mem_serreFibrations`: the Hopf fibration is a Serre
+* {forward (full := TauCeti.ComplexProjectiveSpace.hopfTransition_self)}`hopfTransition_self`,
+  {forward (full := TauCeti.ComplexProjectiveSpace.hopfTransition_mul_hopfTransition)}`hopfTransition_mul_hopfTransition`,
+  and {forward (full := TauCeti.ComplexProjectiveSpace.hopfTransition_inv)}`hopfTransition_inv`: the
+  identity, cocycle, and inverse laws on affine overlaps.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_trivialization_mk`: the Hopf fibration is locally
+  trivial with fibre the unit circle.
+* {forward}`TauCeti.ComplexProjectiveSpace.mk_mem_serreFibrations`: the Hopf fibration is a Serre
   fibration.
-* `TauCeti.ComplexProjectiveSpace.isHurewiczFibration_mk`: the Hopf fibration is a Hurewicz
+* {forward}`TauCeti.ComplexProjectiveSpace.isHurewiczFibration_mk`: the Hopf fibration is a Hurewicz
   fibration.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   §4.2, Example 4.45.
 -/
 
@@ -77,8 +85,8 @@ variable {n : ℕ}
 
 variable (k : Fin (n + 1))
 
-/-- The direction `v_k / |v_k|` of the `k`th coordinate is equivariant for the unit complex
-numbers on the unit vectors with `v_k ≠ 0`. -/
+/-- The direction $`v_k / |v_k|` of the {lean}`k`th coordinate is equivariant for the unit complex
+numbers on the unit vectors with $`v_k \ne 0`. -/
 private theorem sphereDirection_smul_apply (c : sphere (0 : ℂ) 1)
     (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) (hv : mk n v ∈ affineOpen k) :
     sphereDirection 1 ((c • v).val k) = c * sphereDirection 1 (v.val k) := by
@@ -88,8 +96,8 @@ private theorem sphereDirection_smul_apply (c : sphere (0 : ℂ) 1)
     simp [← mul_smul_comm]
   rw [h, sphereDirection_smul_of_pos _ (norm_pos_iff.2 hv')]
 
-/-- The direction `v_k / |v_k|` of the `k`th coordinate is continuous on the unit vectors with
-`v_k ≠ 0`. -/
+/-- The direction $`v_k / |v_k|` of the {lean}`k`th coordinate is continuous on the unit vectors
+with $`v_k \ne 0`. -/
 private theorem continuousOn_sphereDirection_apply :
     ContinuousOn (fun v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 ↦ sphereDirection 1
         (v.val k))
@@ -99,10 +107,10 @@ private theorem continuousOn_sphereDirection_apply :
     ((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℂ) k).comp
       continuous_subtypeVal).continuousAt).continuousWithinAt
 
-/-- The **chart of the Hopf fibration** over the affine open `{X_k ≠ 0}` of `CPⁿ`, with fibre the
-unit circle. It is the orbit trivialization (`TauCeti.orbitTrivialization`) determined by the
-equivariant map `v ↦ v_k / |v_k|`, so it sends a unit vector `v` with `v_k ≠ 0` to
-`([v], v_k / |v_k|)`. -/
+/-- The *chart of the Hopf fibration* over the affine open $`\{X_k \ne 0\}` of $`\mathbb{CP}^n`,
+with fibre the unit circle. It is the orbit trivialization ({name}`TauCeti.orbitTrivialization`)
+determined by the equivariant map $`v \mapsto v_k / |v_k|`, so it sends a unit vector $`v` with
+$`v_k \ne 0` to $`([v], v_k / |v_k|)`. -/
 def hopfTrivialization : Bundle.Trivialization (sphere (0 : ℂ) 1) (mk n) :=
   orbitTrivialization (affineOpen k) (isOpen_affineOpen k)
     (fun v ↦ sphereDirection 1 (v.val k)) (continuousOn_sphereDirection_apply k)
@@ -114,8 +122,8 @@ variable {k}
 theorem hopfTrivialization_baseSet : (hopfTrivialization (n := n) k).baseSet = affineOpen k :=
   orbitTrivialization_baseSet
 
-/-- The fibre coordinate of the chart over `{X_k ≠ 0}` is the direction `v_k / |v_k|` of the
-`k`th coordinate. -/
+/-- The fibre coordinate of the chart over $`\{X_k \ne 0\}` is the direction $`v_k / |v_k|` of the
+{lean}`k`th coordinate. -/
 @[simp]
 theorem hopfTrivialization_apply (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     hopfTrivialization k v = (mk n v, sphereDirection 1 (v.val k)) :=
@@ -129,7 +137,8 @@ theorem hopfTrivialization_snd_smul (c : sphere (0 : ℂ) 1)
   congrArg Prod.snd (orbitTrivialization_apply_smul (hu := continuousOn_sphereDirection_apply k)
     (hu_smul := sphereDirection_smul_apply k) c hv)
 
-/-- The inverse of the chart over `{X_k ≠ 0}` sends `([v], u)` to `(u * (v_k / |v_k|)⁻¹) • v`. -/
+/-- The inverse of the chart over $`\{X_k \ne 0\}` sends $`([v], u)` to
+$`(u \cdot (v_k / |v_k|)^{-1}) \cdot v`. -/
 @[simp]
 theorem hopfTrivialization_symm_apply_mk {v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1}
     (hv : mk n v ∈ affineOpen k) (u : sphere (0 : ℂ) 1) :
@@ -137,7 +146,8 @@ theorem hopfTrivialization_symm_apply_mk {v : sphere (0 : EuclideanSpace ℂ (Fi
       (u * (sphereDirection 1 (v.val k))⁻¹) • v :=
   orbitTrivialization_symm_apply_mk hv u
 
-/-- The Hopf section over the `k`th affine open. Its `k`th coordinate is positive real. -/
+/-- The Hopf section over the {lean}`k`th affine open. Its {lean}`k`th coordinate is positive real.
+-/
 def hopfSection (k : Fin (n + 1)) (b : ComplexProjectiveSpace n) :
     sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 :=
   affineUnitVector k (affineChart k b)
@@ -153,7 +163,7 @@ theorem mk_hopfSection {k : Fin (n + 1)} {b : ComplexProjectiveSpace n} (hb : b 
   rw [hopfSection_apply, ← affineParam_def, ← affineChart_symm_apply]
   exact (affineChart k).left_inv (by rwa [affineChart_source])
 
-/-- The normalized affine representative has fibre coordinate `1` in its Hopf chart. -/
+/-- The normalized affine representative has fibre coordinate $`1` in its Hopf chart. -/
 @[simp↓] -- Read the section before the general chart formula expands its coordinates.
 theorem hopfTrivialization_hopfSection {k : Fin (n + 1)} {b : ComplexProjectiveSpace n}
     (hb : b ∈ affineOpen k) : hopfTrivialization k (hopfSection k b) = (b, 1) := by
@@ -186,8 +196,8 @@ theorem hopfTrivialization_symm_apply {k : Fin (n + 1)} {b : ComplexProjectiveSp
   refine h.trans (Subtype.ext ?_)
   rw [Sphere.coe_sphere_smul, Circle.coe_smul_sphere]
 
-/-- The Hopf transition `gᵢⱼ` is the coordinate of the `j`th section in the `i`th Hopf chart,
-viewed in the definitionally equal type `Circle`. -/
+/-- The Hopf transition $`g_{ij}` is the coordinate of the {lean}`j`th section in the {lean}`i`th
+Hopf chart, viewed in the definitionally equal type {name}`Circle`. -/
 def hopfTransition (i j : Fin (n + 1)) (b : ComplexProjectiveSpace n) : Circle :=
   (hopfTrivialization i (hopfSection j b)).2
 
@@ -195,7 +205,7 @@ def hopfTransition (i j : Fin (n + 1)) (b : ComplexProjectiveSpace n) : Circle :
 theorem hopfTransition_apply (i j : Fin (n + 1)) (b : ComplexProjectiveSpace n) :
     hopfTransition i j b = (hopfTrivialization i (hopfSection j b)).2 := (rfl)
 
-/-- In the Hopf charts the coordinate change from `i` to `j` takes `1` to `gⱼᵢ`. -/
+/-- In the Hopf charts the coordinate change from {lean}`i` to {lean}`j` takes $`1` to $`g_{ji}`. -/
 theorem hopfTrivialization_coordChange_one {i j : Fin (n + 1)} {b : ComplexProjectiveSpace n}
     (hi : b ∈ affineOpen i) :
     (hopfTrivialization i).coordChange (hopfTrivialization j) b 1 = hopfTransition j i b := by
@@ -203,7 +213,8 @@ theorem hopfTrivialization_coordChange_one {i j : Fin (n + 1)} {b : ComplexProje
     (hopfTrivialization i).coordChange_apply_snd (hopfTrivialization j)
       ((hopfTrivialization i).mem_source.1 (hopfSection_mem_source hi hi))
 
-/-- The Hopf transition gives the right multiplier taking the `i`th section to the `j`th. -/
+/-- The Hopf transition gives the right multiplier taking the {lean}`i`th section to the
+{lean}`j`th. -/
 theorem hopfTransition_smul_hopfSection {i j : Fin (n + 1)} {b : ComplexProjectiveSpace n}
     (hi : b ∈ affineOpen i) (hj : b ∈ affineOpen j) :
     hopfTransition i j b • hopfSection i b = hopfSection j b := by
@@ -233,8 +244,8 @@ theorem hopfTransition_inv {i j : Fin (n + 1)} {b : ComplexProjectiveSpace n}
   eq_inv_of_mul_eq_one_right ((hopfTransition_mul_hopfTransition hi hj hi).trans
     (hopfTransition_self hi))
 
-/-- On an affine overlap the transition `gᵢⱼ` is the direction of the homogeneous ratio
-`Xᵢ / Xⱼ`. -/
+/-- On an affine overlap the transition $`g_{ij}` is the direction of the homogeneous ratio
+$`X_i / X_j`. -/
 theorem coe_hopfTransition_eq_normalize_ratio {i j : Fin (n + 1)} {b : ComplexProjectiveSpace n}
     (hi : b ∈ affineOpen i) (hj : b ∈ affineOpen j) :
     (hopfTransition i j b : ℂ) = NormedSpace.normalize (ratio j i b) := by
@@ -252,8 +263,8 @@ theorem coe_hopfTransition_eq_normalize_ratio {i j : Fin (n + 1)} {b : ComplexPr
   rw [hopfTransition_apply, hopfTrivialization_apply, coe_sphereDirection_of_ne_zero _ hw, hcoord]
   exact NormedSpace.normalize_smul_of_pos ha _
 
-/-- On `CP¹`, the transition from the section over `X₀ ≠ 0` to the section over `X₁ ≠ 0`
-at `[1:z]` is the unit complex number `conj z / ‖z‖`. -/
+/-- On $`\mathbb{CP}^1`, the transition from the section over $`X_0 \ne 0` to the section over
+$`X_1 \ne 0` at $`[1:z]` is the unit complex number {lean}`conj z / ‖z‖`. -/
 theorem coe_hopfTransition_zero_one_affineParam (z : ℂ) (hz : z ≠ 0) :
     (hopfTransition 0 1 (affineParam 0 (fun _ : Fin 1 ↦ z)) : ℂ) = conj z / ‖z‖ := by
   have h₀ : affineParam 0 (fun _ : Fin 1 ↦ z) ∈ affineOpen 0 := by
@@ -269,30 +280,30 @@ theorem coe_hopfTransition_zero_one_affineParam (z : ℂ) (hz : z ≠ 0) :
   rw [map_div₀, Complex.conj_ofReal]
 
 variable (n) in
-/-- **The Hopf fibration is locally trivial**: every point of `CPⁿ` lies in the base of a chart of
-`S²ⁿ⁺¹ → CPⁿ` with fibre the unit circle. -/
+/-- *The Hopf fibration is locally trivial*: every point of $`\mathbb{CP}^n` lies in the base of a
+chart of $`S^{2n+1} \to \mathbb{CP}^n` with fibre the unit circle. -/
 theorem exists_trivialization_mk (p : ComplexProjectiveSpace n) :
     ∃ e : Bundle.Trivialization (sphere (0 : ℂ) 1) (mk n), p ∈ e.baseSet :=
   let ⟨k, hk⟩ := exists_mem_affineOpen p
   ⟨hopfTrivialization k, by rwa [hopfTrivialization_baseSet]⟩
 
 variable (n) in
-/-- The Hopf fibration `S²ⁿ⁺¹ → CPⁿ` as a morphism of `TopCat`. -/
+/-- The Hopf fibration $`S^{2n+1} \to \mathbb{CP}^n` as a morphism of {name}`TopCat`. -/
 abbrev hopfHom :
     _root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) ⟶
       _root_.TopCat.of (ComplexProjectiveSpace n) :=
   _root_.TopCat.ofHom ⟨mk n, continuous_mk n⟩
 
 variable (n) in
-/-- **The Hopf fibration `S²ⁿ⁺¹ → CPⁿ` is a Serre fibration**, being locally trivial with fibre the
-unit circle. -/
+/-- *The Hopf fibration $`S^{2n+1} \to \mathbb{CP}^n` is a Serre fibration*, being locally trivial
+with fibre the unit circle. -/
 theorem mk_mem_serreFibrations : TopCat.serreFibrations (hopfHom n) :=
   TopCat.mem_serreFibrations_of_exists_trivialization (exists_trivialization_mk n)
 
 variable (n) in
-/-- **The Hopf fibration `S²ⁿ⁺¹ → CPⁿ` is a Hurewicz fibration**, for test spaces in every
-universe: it is locally trivial with fibre the unit circle, and `CPⁿ` is compact Hausdorff, hence
-normal and paracompact. -/
+/-- *The Hopf fibration $`S^{2n+1} \to \mathbb{CP}^n` is a Hurewicz fibration*, for test spaces in
+every universe: it is locally trivial with fibre the unit circle, and $`\mathbb{CP}^n` is compact
+Hausdorff, hence normal and paracompact. -/
 theorem isHurewiczFibration_mk : IsHurewiczFibration.{w} (mk n) :=
   isHurewiczFibration_of_exists_trivialization (exists_trivialization_mk n)
 
@@ -300,13 +311,13 @@ theorem isHurewiczFibration_mk : IsHurewiczFibration.{w} (mk n) :=
 
 variable (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
 
-/-- The orbit map `u ↦ u • v` of the unit circle on a unit vector `v` lands in the fibre of the Hopf
-fibration over `[v]`. -/
+/-- The orbit map $`u \mapsto u \cdot v` of the unit circle on a unit vector {lean}`v` lands in the
+fibre of the Hopf fibration over $`[v]`. -/
 private def orbitFiber (u : sphere (0 : ℂ) 1) : mk n ⁻¹' {mk n v} :=
   ⟨u • v, by simp⟩
 
-/-- The **fibre of the Hopf fibration** over `[v]` is homeomorphic to the unit circle, through the
-orbit map `u ↦ u • v`. -/
+/-- The *fibre of the Hopf fibration* over $`[v]` is homeomorphic to the unit circle, through the
+orbit map $`u \mapsto u \cdot v`. -/
 def hopfFiberHomeomorph : sphere (0 : ℂ) 1 ≃ₜ mk n ⁻¹' {mk n v} :=
   have hc : Continuous (orbitFiber v) :=
     (continuous_id.smul continuous_const).subtype_mk _
@@ -324,13 +335,13 @@ theorem coe_hopfFiberHomeomorph_apply (u : sphere (0 : ℂ) 1) :
     (hopfFiberHomeomorph v u : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) = u • v :=
   (rfl)
 
-/-- The unit `1` of the circle corresponds to `v` itself in the fibre over `[v]`. -/
+/-- The unit $`1` of the circle corresponds to {lean}`v` itself in the fibre over $`[v]`. -/
 @[simp]
 theorem hopfFiberHomeomorph_one : hopfFiberHomeomorph v 1 = ⟨v, rfl⟩ :=
   Subtype.ext (one_smul _ v)
 
-/-- The parametrization `t ↦ e^{2πit} v` of the fibre of the Hopf fibration over `[v]` by the
-circle `ℝ / ℤ`. -/
+/-- The parametrization $`t \mapsto e^{2\pi i t} v` of the fibre of the Hopf fibration over $`[v]`
+by the circle $`\mathbb{R} / \mathbb{Z}`. -/
 def hopfFiberCircleHomeomorph : AddCircle (1 : ℝ) ≃ₜ mk n ⁻¹' {mk n v} :=
   (AddCircle.homeomorphUnitSphere one_ne_zero).trans (hopfFiberHomeomorph v)
 

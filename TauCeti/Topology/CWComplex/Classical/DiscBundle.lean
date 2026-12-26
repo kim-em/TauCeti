@@ -15,71 +15,82 @@ import TauCeti.Topology.CWComplex.Classical.OpenCells
 import TauCeti.Topology.FiberBundle.Separation
 import TauCeti.Topology.MetricSpace.Isometry.Basic
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc bundle of a vector bundle over a CW complex
 
-Let `E → B` be a real vector bundle of rank `r` over a Hausdorff space, with finite-dimensional
-model fibre and fibre inner products whose norm is continuous on the total space, and let `C` be a
-CW complex relative to `D` in `B`. Write `D(E)` and `S(E)` for the unit disc and sphere bundles
-(`TauCeti.discBundle`, `TauCeti.sphereBundle`). This file shows that the part `D(E)|_C` of the disc
-bundle over `C` is a CW complex relative to `S(E)|_C ∪ D(E)|_D`, with one `(m + r)`-cell for each
-`m`-cell of `C` (`TauCeti.relCWComplexDiscBundle`, `TauCeti.cellDiscBundleEquiv`). No orientation
-of `E` is needed. The closed cell over a closed cell `e` of `C` is the part `D(E)|_e` of the disc
-bundle over `e` (`TauCeti.closedCell_relCWComplexDiscBundle`), its open cell consists of the
-vectors of norm less than one over the open cell of `e`
-(`TauCeti.openCell_relCWComplexDiscBundle`), and its boundary is `S(E)|_e ∪ D(E)|_∂e`
-(`TauCeti.cellFrontier_relCWComplexDiscBundle`). For an absolute CW complex `C` the base is the
-sphere bundle `S(E)|_C`, so gluing `D(E)` to a space along a map out of `S(E)`
-(`TauCeti.relativeCWPushout`) attaches one `(m + r)`-cell for each `m`-cell of `C`; these are the
-cells of the Thom space `D(E)/S(E)` outside its base point. Over the whole of a CW complex `B`
-this is a CW structure on `D(E)` relative to `S(E)` (`TauCeti.relCWComplexDiscBundleSphereBundle`,
-`TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`).
-A finite CW complex gives a finite relative CW complex (`TauCeti.finite_relCWComplexDiscBundle`,
-`TauCeti.finite_relCWComplexDiscBundleSphereBundle`).
+Let $`E \to B` be a real vector bundle of rank $`r` over a Hausdorff space, with finite-dimensional
+model fibre and fibre inner products whose norm is continuous on the total space, and let $`C` be a
+CW complex relative to $`D` in $`B`. Write $`D(E)` and $`S(E)` for the unit disc and sphere bundles
+({name}`TauCeti.discBundle`, {name}`TauCeti.sphereBundle`). This file shows that the part $`D(E)|_C`
+of the disc bundle over $`C` is a CW complex relative to $`S(E)|_C \cup D(E)|_D`, with one
+$`(m + r)`-cell for each $`m`-cell of $`C` ({forward}`TauCeti.relCWComplexDiscBundle`,
+{forward}`TauCeti.cellDiscBundleEquiv`). No orientation of $`E` is needed. The closed cell over a
+closed cell $`e` of $`C` is the part $`D(E)|_e` of the disc bundle over $`e`
+({forward}`TauCeti.closedCell_relCWComplexDiscBundle`), its open cell consists of the vectors of
+norm less than one over the open cell of $`e` ({forward}`TauCeti.openCell_relCWComplexDiscBundle`),
+and its boundary is $`S(E)|_e \cup D(E)|_{\partial e}`
+({forward}`TauCeti.cellFrontier_relCWComplexDiscBundle`). For an absolute CW complex $`C` the base
+is the sphere bundle $`S(E)|_C`, so gluing $`D(E)` to a space along a map out of $`S(E)`
+({name (scope := "TauCeti.Topology.CWComplex.Classical.Pushout")}`TauCeti.relativeCWPushout`)
+attaches one $`(m + r)`-cell for each $`m`-cell of $`C`; these are the cells of the Thom space
+$`D(E)/S(E)` outside its base point. Over the whole of a CW complex $`B` this is a CW structure on
+$`D(E)` relative to $`S(E)` ({forward}`TauCeti.relCWComplexDiscBundleSphereBundle`,
+{forward}`TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`). A finite CW complex gives a finite
+relative CW complex ({forward}`TauCeti.finite_relCWComplexDiscBundle`,
+{forward}`TauCeti.finite_relCWComplexDiscBundleSphereBundle`).
 
-The characteristic map of the cell over an `m`-cell `j` of `C` is built from a continuous
-orthonormal frame `φ` of `E` along the characteristic map `χ` of `j`
-(`TauCeti.exists_orthonormalFrameBundle_lift_of_contractibleSpace`): splitting the coordinates of
-`Fin (m + r) → ℝ` into base coordinates `y : Fin m → ℝ` and fibre coordinates `z : Fin r → ℝ`, it
-sends `(y, z)` to the vector `φ_y (σ z)` over `χ y`. Here `σ` carries the unit ball of the sup norm
-on `Fin r → ℝ` radially onto the unit ball of the Euclidean space of dimension `r`, matching unit
-balls and unit spheres (`ContinuousLinearEquiv.unitBallHomeomorph`). The unit sphere of the sup
-norm on `Fin (m + r) → ℝ` is `(Sᵐ⁻¹ × Dʳ) ∪ (Dᵐ × Sʳ⁻¹)`, so the boundary of the cell lies in
-`D(E)|_∂j ∪ S(E)`.
+The characteristic map of the cell over an $`m`-cell $`j` of $`C` is built from a continuous
+orthonormal frame $`\varphi` of $`E` along the characteristic map $`\chi` of $`j`
+({name}`TauCeti.exists_orthonormalFrameBundle_lift_of_contractibleSpace`): splitting the coordinates
+of {forward_lean}`Fin (m + r) → ℝ` into base coordinates {forward_lean}`(y : Fin m → ℝ)` and fibre
+coordinates {forward_lean}`(z : Fin r → ℝ)`, it sends $`(y, z)` to the vector
+$`\varphi_y(\sigma(z))` over $`\chi y`. Here $`\sigma` carries the unit ball of the sup norm on
+{forward_lean}`Fin r → ℝ` radially onto the unit ball of the Euclidean space of dimension $`r`,
+matching unit balls and unit spheres ({name}`ContinuousLinearEquiv.unitBallHomeomorph`). The unit
+sphere of the sup norm on {forward_lean}`Fin (m + r) → ℝ` is
+$`(S^{m-1} \times D^r) \cup (D^m \times S^{r-1})`, so the boundary of the cell lies in
+$`D(E)|_{\partial j} \cup S(E)`.
 
-The inverse of the characteristic map is continuous on the open cell because the closed unit ball
-is compact and its boundary sphere is mapped outside the open cell. The weak topology comes from
-that of `C`, because the projection of the disc bundle onto the base is proper
-(`TauCeti.isProperMap_discBundle_proj`). Let `v` be a point outside a set `A` which meets every
-closed cell and the base in closed sets. The points of `A` over `π v` form a compact set, which
-has a neighbourhood `W` missing a neighbourhood of `v`; the projection of the rest of `A`, outside
-`W`, is closed in the weak topology of `C` and misses `π v`.
+The inverse of the characteristic map is continuous on the open cell because the closed unit ball is
+compact and its boundary sphere is mapped outside the open cell. The weak topology comes from that
+of $`C`, because the projection of the disc bundle onto the base is proper
+({name}`TauCeti.isProperMap_discBundle_proj`). Let $`v` be a point outside a set $`A` which meets
+every closed cell and the base in closed sets. The points of $`A` over $`\pi v` form a compact set,
+which has a neighbourhood $`W` missing a neighbourhood of $`v`; the projection of the rest of $`A`,
+outside $`W`, is closed in the weak topology of $`C` and misses $`\pi v`.
 
 ## Main definitions
 
-* `TauCeti.relCWComplexDiscBundle`: the relative CW structure on `D(E)|_C`, relative to
-  `S(E)|_C ∪ D(E)|_D`.
-* `TauCeti.cellDiscBundleEquiv`: its `n`-cells are the `m`-cells of `C` with `m + r = n`.
-* `TauCeti.relCWComplexDiscBundleSphereBundle`: the relative CW structure on `D(E)`, relative to
-  `S(E)`, for a CW complex `B`, with cells `TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`.
+* {forward}`TauCeti.relCWComplexDiscBundle`: the relative CW structure on $`D(E)|_C`, relative to
+  $`S(E)|_C \cup D(E)|_D`.
+* {forward}`TauCeti.cellDiscBundleEquiv`: its $`n`-cells are the $`m`-cells of $`C` with
+  $`m + r = n`.
+* {forward}`TauCeti.relCWComplexDiscBundleSphereBundle`: the relative CW structure on $`D(E)`,
+  relative to $`S(E)`, for a CW complex $`B`, with cells
+  {forward}`TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`.
 
 ## Main results
 
-* `TauCeti.isEmpty_cell_relCWComplexDiscBundle_of_lt`: there are no cells below the rank.
-* `TauCeti.closedCell_relCWComplexDiscBundle`, `TauCeti.openCell_relCWComplexDiscBundle` and
-  `TauCeti.cellFrontier_relCWComplexDiscBundle`: the closed cells, open cells and cell boundaries.
-* `TauCeti.proj_map_relCWComplexDiscBundle`: the characteristic maps cover the characteristic maps
-  of `C`.
-* `TauCeti.finite_relCWComplexDiscBundle`: the disc bundle over a finite CW complex is a finite
-  relative CW complex.
+* {forward}`TauCeti.isEmpty_cell_relCWComplexDiscBundle_of_lt`: there are no cells below the rank.
+* {forward}`TauCeti.closedCell_relCWComplexDiscBundle`,
+  {forward}`TauCeti.openCell_relCWComplexDiscBundle` and
+  {forward}`TauCeti.cellFrontier_relCWComplexDiscBundle`: the closed cells, open cells and cell
+  boundaries.
+* {forward}`TauCeti.proj_map_relCWComplexDiscBundle`: the characteristic maps cover the
+  characteristic maps of $`C`.
+* {forward}`TauCeti.finite_relCWComplexDiscBundle`: the disc bundle over a finite CW complex is a
+  finite relative CW complex.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §18 (the cell structure of the Thom space of a bundle over a
   CW complex).
-* A. Hatcher, *Vector Bundles and K-Theory*, §4.D (disc bundles and Thom spaces).
+* A. Hatcher, _Vector Bundles and K-Theory_, §4.D (disc bundles and Thom spaces).
 -/
 
 public section
@@ -100,15 +111,15 @@ variable {B : Type u} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
 section Cells
 
 variable (F C) in
-/-- The `n`-cells of the disc bundle over `C`: the `m`-cells of `C` with `m + r = n`, where `r` is
-the rank of the bundle. -/
+/-- The {lean}`n`-cells of the disc bundle over {lean}`C`: the $`m`-cells of {lean}`C` with
+$`m + r = n`, where $`r` is the rank of the bundle. -/
 private abbrev DiscCell (n : ℕ) : Type u :=
   Σ m : {m : ℕ // m + Module.finrank ℝ F = n}, cell C m
 
 variable (F) in
-/-- The radial identification of the sup-norm coordinates `Fin r → ℝ` of the fibre directions of a
-cell with the Euclidean space of dimension `r`. It matches the open unit balls, the closed unit
-balls and the unit spheres. -/
+/-- The radial identification of the sup-norm coordinates {forward_lean}`Fin r → ℝ` of the fibre
+directions of a cell with the Euclidean space of dimension $`r`. It matches the open unit balls, the
+closed unit balls and the unit spheres. -/
 private def fibreCoord :
     (Fin (Module.finrank ℝ F) → ℝ) ≃ₜ EuclideanSpace ℝ (Fin (Module.finrank ℝ F)) :=
   (EuclideanSpace.equiv (Fin (Module.finrank ℝ F)) ℝ).symm.unitBallHomeomorph
@@ -125,8 +136,8 @@ private theorem norm_fibreCoord_eq_one_iff {z : Fin (Module.finrank ℝ F) → �
     ‖fibreCoord F z‖ = 1 ↔ ‖z‖ = 1 :=
   ContinuousLinearEquiv.norm_unitBallHomeomorph_eq_one_iff _
 
-/-- The splitting of the coordinates of an `n`-cell of the disc bundle into the coordinates of the
-cell of `C` and the fibre coordinates. -/
+/-- The splitting of the coordinates of an {lean}`n`-cell of the disc bundle into the coordinates of
+the cell of {lean}`C` and the fibre coordinates. -/
 private abbrev cellSplit {n : ℕ} (c : DiscCell F C n) :
     (Fin n → ℝ) ≃ᵢ (Fin c.1.val → ℝ) × (Fin (Module.finrank ℝ F) → ℝ) :=
   (Fin.appendIsometryOfEq c.1.property).symm
@@ -134,7 +145,7 @@ private abbrev cellSplit {n : ℕ} (c : DiscCell F C n) :
 variable [FiniteDimensional ℝ F]
 
 variable (F E) in
-/-- A continuous orthonormal frame of `E` along `cellRetractMap m j`. -/
+/-- A continuous orthonormal frame of {lean}`E` along {lean}`cellRetractMap m j`. -/
 private def cellFrame {m : ℕ} (j : cell C m) :
     C(Fin m → ℝ, OrthonormalFrameBundle ℝ F E (EuclideanSpace ℝ (Fin (Module.finrank ℝ F)))) :=
   (exists_orthonormalFrameBundle_lift_of_contractibleSpace F E finrank_euclideanSpace_fin
@@ -145,9 +156,9 @@ private theorem proj_cellFrame {m : ℕ} (j : cell C m) (y : Fin m → ℝ) :
   (exists_orthonormalFrameBundle_lift_of_contractibleSpace F E finrank_euclideanSpace_fin
     (cellRetractMap m j)).choose_spec y
 
-/-- The characteristic map of the cell of the disc bundle over the cell `c.2` of `C`: the base
-coordinates are read through the characteristic map of `c.2`, and the fibre coordinates through
-the frame `cellFrame` over the base point. -/
+/-- The characteristic map of the cell of the disc bundle over the cell {lean}`c.2` of {lean}`C`:
+the base coordinates are read through the characteristic map of {lean}`c.2`, and the fibre
+coordinates through the frame {name}`cellFrame` over the base point. -/
 private def discCellFun {n : ℕ} (c : DiscCell F C n) (x : Fin n → ℝ) : TotalSpace F E :=
   ⟨(cellFrame F E c.2 (cellSplit c x).1).proj,
     (cellFrame F E c.2 (cellSplit c x).1).frame (fibreCoord F (cellSplit c x).2)⟩
@@ -169,8 +180,9 @@ private theorem norm_discCellFun {n : ℕ} (c : DiscCell F C n) (x : Fin n → �
     ‖(discCellFun (E := E) c x).snd‖ = ‖fibreCoord F (cellSplit c x).2‖ :=
   (cellFrame F E c.2 (cellSplit c x).1).frame.norm_map _
 
-/-- A vector over the image of a point `y` of the closed unit ball under the characteristic map of
-`c.2` is the value of `discCellFun c` at a point with base coordinates `y`. -/
+/-- A vector over the image of a point {lean}`y` of the closed unit ball under the characteristic
+map of {lean}`c.2` is the value of {name}`TauCeti.discCellFun` applied to {lean}`c` at a point with
+base coordinates {lean}`y`. -/
 private theorem exists_discCellFun_eq {n : ℕ} (c : DiscCell F C n) {y : Fin c.1.val → ℝ}
     (hy : y ∈ closedBall 0 1) {v : TotalSpace F E} (hv : v.proj = map c.1.val c.2 y) :
     ∃ z, ‖fibreCoord F z‖ = ‖v.snd‖ ∧ discCellFun c ((cellSplit c).symm (y, z)) = v := by
@@ -263,7 +275,7 @@ private theorem image_sphere_discCellFun {n : ℕ} (c : DiscCell F C n) :
         (norm_fibreCoord_le_one_iff.1 (hz ▸ mem_discBundle.1 hv))⟩
 
 /-- The characteristic map of a cell of the disc bundle is injective on the open unit ball: the
-base coordinates are determined by the base point, since the characteristic map of `c.2` is
+base coordinates are determined by the base point, since the characteristic map of {lean}`c.2` is
 injective there, and then the fibre coordinates by the frame over it. -/
 private theorem injOn_discCellFun {n : ℕ} (c : DiscCell F C n) :
     InjOn (discCellFun (E := E) c) (ball 0 1) := by
@@ -292,7 +304,7 @@ private theorem coe_discCellMap {n : ℕ} (c : DiscCell F C n) :
   rw [discCellMap, InjOn.toPartialEquiv, BijOn.toPartialEquiv_apply]
 
 /-- Distinct cells of the disc bundle have disjoint open cells, since they lie over distinct open
-cells of `C`. -/
+cells of {lean}`C`. -/
 private theorem pairwiseDisjoint_discCellMap :
     (univ : Set (Σ n, DiscCell F C n)).PairwiseDisjoint
       (fun c ↦ discCellMap (E := E) c.2 '' ball 0 1) := by
@@ -306,7 +318,7 @@ private theorem pairwiseDisjoint_discCellMap :
   rfl
 
 /-- An open cell of the disc bundle misses the base: its vectors have norm less than one, and it
-lies over an open cell of `C`, which misses `D`. -/
+lies over an open cell of {lean}`C`, which misses {lean}`D`. -/
 private theorem disjoint_discCellMap_base {n : ℕ} (c : DiscCell F C n) :
     Disjoint (discCellMap (E := E) c '' ball 0 1)
       (sphereBundle F E ∩ TotalSpace.proj ⁻¹' C ∪ discBundle F E ∩ TotalSpace.proj ⁻¹' D) := by
@@ -315,9 +327,10 @@ private theorem disjoint_discCellMap_base {n : ℕ} (c : DiscCell F C n) :
     Disjoint.mono inter_subset_right inter_subset_right ((disjointBase _ _).preimage _)⟩
   exact disjoint_norm_lt_one_sphereBundle
 
-/-- The boundary of a cell of the disc bundle lies in the base together with finitely many cells
-of smaller dimension: its part over the boundary of the cell of `C` lies over `D` or over finitely
-many closed cells of `C` of smaller dimension, and the rest lies in the sphere bundle. -/
+/-- The boundary of a cell of the disc bundle lies in the base together with finitely many cells of
+smaller dimension: its part over the boundary of the cell of {lean}`C` lies over {lean}`D` or over
+finitely many closed cells of {lean}`C` of smaller dimension, and the rest lies in the sphere
+bundle. -/
 private theorem mapsTo_discCellMap {n : ℕ} (c : DiscCell F C n) :
     ∃ I : Π k, Finset (DiscCell F C k), MapsTo (discCellMap (E := E) c) (sphere 0 1)
       (sphereBundle F E ∩ TotalSpace.proj ⁻¹' C ∪ discBundle F E ∩ TotalSpace.proj ⁻¹' D ∪
@@ -339,7 +352,7 @@ private theorem mapsTo_discCellMap {n : ℕ} (c : DiscCell F C n) :
   rw [coe_discCellMap, image_closedBall_discCellFun]
   exact ⟨hv, hvj⟩
 
-/-- The base and the closed cells of the disc bundle cover the disc bundle over `C`. -/
+/-- The base and the closed cells of the disc bundle cover the disc bundle over {lean}`C`. -/
 private theorem union_discCellMap :
     sphereBundle F E ∩ TotalSpace.proj ⁻¹' C ∪ discBundle F E ∩ TotalSpace.proj ⁻¹' D ∪
         ⋃ (n : ℕ) (c : DiscCell F C n), discCellMap (E := E) c '' closedBall 0 1 =
@@ -374,9 +387,9 @@ private theorem continuousOn_symm_discCellMap {n : ℕ} (c : DiscCell F C n) :
         (cellFrontier_subset_skeletonLT c.1.val c.2))).preimage _)⟩
   exact disjoint_norm_lt_one_sphereBundle.symm
 
-/-- **The disc bundle over `C` has the weak topology.** A set `A` in the disc bundle over `C`
-which meets the part of the disc bundle over every closed cell of `C` and over `D` in a closed set
-is closed. -/
+/-- *The disc bundle over {lean}`C` has the weak topology.* A set {lean}`A` in the disc bundle over
+{lean}`C` which meets the part of the disc bundle over every closed cell of {lean}`C` and over
+{lean}`D` in a closed set is closed. -/
 private theorem isClosed_of_isClosed_inter_proj_preimage {A : Set (TotalSpace F E)}
     (hA : A ⊆ discBundle F E ∩ TotalSpace.proj ⁻¹' C)
     (hcell : ∀ m (j : cell C m), IsClosed (A ∩ TotalSpace.proj ⁻¹' closedCell m j))
@@ -422,12 +435,13 @@ private theorem isClosed_of_isClosed_inter_proj_preimage {A : Set (TotalSpace F 
   · exact haT ⟨a, ⟨haA, haW⟩, rfl⟩
 
 variable (F E C) in
-/-- **The disc bundle over a CW complex.** Let `E` be a real vector bundle of rank `r` over a
+/-- *The disc bundle over a CW complex.* Let {lean}`E` be a real vector bundle of rank $`r` over a
 Hausdorff space, with finite-dimensional model fibre and fibre inner products whose norm is
-continuous on the total space, and let `C` be a CW complex relative to `D`. Then the part
-`D(E)|_C` of the unit disc bundle over `C` is a CW complex relative to `S(E)|_C ∪ D(E)|_D`. Its
-`n`-cells are the `m`-cells of `C` with `m + r = n` (`TauCeti.cellDiscBundleEquiv`), the closed
-cell over a closed cell `e` of `C` being `D(E)|_e`. -/
+continuous on the total space, and let {lean}`C` be a CW complex relative to {lean}`D`. Then the
+part $`D(E)|_C` of the unit disc bundle over {lean}`C` is a CW complex relative to
+$`S(E)|_C \cup D(E)|_D`. Its $`n`-cells are the $`m`-cells of {lean}`C` with $`m + r = n`
+({forward}`TauCeti.cellDiscBundleEquiv`), the closed cell over a closed cell $`e` of {lean}`C` being
+$`D(E)|_e`. -/
 @[instance_reducible]
 def relCWComplexDiscBundle :
     RelCWComplex (discBundle F E ∩ TotalSpace.proj ⁻¹' C)
@@ -459,8 +473,8 @@ def relCWComplexDiscBundle :
   union' := union_discCellMap
 
 variable (F E C) in
-/-- The `n`-cells of the disc bundle over `C` are the `m`-cells of `C` with `m + r = n`, where `r`
-is the rank of the bundle. -/
+/-- The {lean}`n`-cells of the disc bundle over {lean}`C` are the $`m`-cells of {lean}`C` with
+$`m + r = n`, where $`r` is the rank of the bundle. -/
 def cellDiscBundleEquiv (n : ℕ) :
     letI := relCWComplexDiscBundle F E C
     cell (discBundle F E ∩ TotalSpace.proj ⁻¹' C) n ≃
@@ -476,17 +490,17 @@ theorem isEmpty_cell_relCWComplexDiscBundle_of_lt {n : ℕ} (hn : n < Module.fin
 
 variable {n : ℕ} (c : Σ m : {m : ℕ // m + Module.finrank ℝ F = n}, cell C m)
 
-/-- The characteristic map of the cell of the disc bundle over a cell of `C` is `discCellFun`. This
-unfolds the `map` field of `relCWComplexDiscBundle` and `cellDiscBundleEquiv`, which is
-`Equiv.refl`. -/
+/-- The characteristic map of the cell of the disc bundle over a cell of {lean}`C` is
+{name}`discCellFun`. This unfolds the {name}`map` field of {name}`relCWComplexDiscBundle` and
+{name}`cellDiscBundleEquiv`, which is {name}`Equiv.refl`. -/
 private theorem coe_map_relCWComplexDiscBundle :
     letI := relCWComplexDiscBundle F E C
     ⇑(map n ((cellDiscBundleEquiv F E C n).symm c)) = discCellFun c :=
   coe_discCellMap c
 
-/-- The characteristic maps of the disc bundle cover those of `C`: on the closed unit ball, the
-characteristic map of the cell over an `m`-cell `j` of `C` lies over the characteristic map of `j`
-applied to the first `m` coordinates. -/
+/-- The characteristic maps of the disc bundle cover those of {lean}`C`: on the closed unit ball,
+the characteristic map of the cell over an $`m`-cell $`j` of {lean}`C` lies over the characteristic
+map of $`j` applied to the first $`m` coordinates. -/
 theorem proj_map_relCWComplexDiscBundle {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     letI := relCWComplexDiscBundle F E C
     (map n ((cellDiscBundleEquiv F E C n).symm c) x).proj =
@@ -494,8 +508,8 @@ theorem proj_map_relCWComplexDiscBundle {x : Fin n → ℝ} (hx : x ∈ closedBa
   rw [coe_map_relCWComplexDiscBundle]
   exact proj_discCellFun c hx
 
-/-- The closed cell of the disc bundle over an `m`-cell `j` of `C` is the part of the disc bundle
-over the closed cell of `j`. -/
+/-- The closed cell of the disc bundle over an $`m`-cell $`j` of {lean}`C` is the part of the disc
+bundle over the closed cell of $`j`. -/
 @[simp]
 theorem closedCell_relCWComplexDiscBundle :
     letI := relCWComplexDiscBundle F E C
@@ -505,8 +519,8 @@ theorem closedCell_relCWComplexDiscBundle :
   rw [closedCell, coe_map_relCWComplexDiscBundle]
   exact image_closedBall_discCellFun c
 
-/-- The open cell of the disc bundle over an `m`-cell `j` of `C` consists of the vectors of norm
-less than one over the open cell of `j`. -/
+/-- The open cell of the disc bundle over an $`m`-cell $`j` of {lean}`C` consists of the vectors of
+norm less than one over the open cell of $`j`. -/
 @[simp]
 theorem openCell_relCWComplexDiscBundle :
     letI := relCWComplexDiscBundle F E C
@@ -516,9 +530,9 @@ theorem openCell_relCWComplexDiscBundle :
   rw [openCell, coe_map_relCWComplexDiscBundle]
   exact image_ball_discCellFun c
 
-/-- The boundary of the cell of the disc bundle over an `m`-cell `j` of `C` is the part of the
-sphere bundle over the closed cell of `j` together with the part of the disc bundle over the
-boundary of `j`. -/
+/-- The boundary of the cell of the disc bundle over an $`m`-cell $`j` of {lean}`C` is the part of
+the sphere bundle over the closed cell of $`j` together with the part of the disc bundle over the
+boundary of $`j`. -/
 @[simp]
 theorem cellFrontier_relCWComplexDiscBundle :
     letI := relCWComplexDiscBundle F E C
@@ -558,12 +572,12 @@ section Sets
 
 variable {B : Type u} (F : Type*) (E : B → Type u) [∀ b, NormedAddCommGroup (E b)]
 
-/-- The part of the disc bundle over all of `B` is the disc bundle. -/
+/-- The part of the disc bundle over all of {lean}`B` is the disc bundle. -/
 private theorem image_id_discBundle_inter_preimage_univ :
     id '' (discBundle F E ∩ TotalSpace.proj ⁻¹' (univ : Set B)) = discBundle F E := by
   simp
 
-/-- The base of the relative CW structure of the disc bundle over all of `B` is the sphere
+/-- The base of the relative CW structure of the disc bundle over all of {lean}`B` is the sphere
 bundle. -/
 private theorem image_id_sphereBundle_union :
     id '' (sphereBundle F E ∩ TotalSpace.proj ⁻¹' (univ : Set B) ∪
@@ -579,19 +593,19 @@ variable {B : Type u} [TopologicalSpace B] [T2Space B] (F : Type*) [NormedAddCom
 
 section DiscBundle
 
-/-- **The disc bundle over a CW complex, relative to the sphere bundle.** If `B` is a CW complex,
-the unit disc bundle `D(E)` is a CW complex relative to the unit sphere bundle `S(E)`, with one
-`(m + r)`-cell for each `m`-cell of `B`, `r` the rank
-(`TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`). It is `TauCeti.relCWComplexDiscBundle`
-for the whole of `B`. -/
+/-- *The disc bundle over a CW complex, relative to the sphere bundle.* If {lean}`B` is a CW
+complex, the unit disc bundle $`D(E)` is a CW complex relative to the unit sphere bundle $`S(E)`,
+with one $`(m + r)`-cell for each $`m`-cell of {lean}`B`, $`r` the rank
+({forward}`TauCeti.relCWComplexDiscBundleSphereBundleCellEquiv`). It is
+{name}`TauCeti.relCWComplexDiscBundle` for the whole of {lean}`B`. -/
 @[instance_reducible]
 def relCWComplexDiscBundleSphereBundle : RelCWComplex (discBundle F E) (sphereBundle F E) :=
   letI := relCWComplexDiscBundle F E (univ : Set B)
   IsClosedEmbedding.id.relCWComplex (image_id_discBundle_inter_preimage_univ F E)
     (image_id_sphereBundle_union F E)
 
-/-- The `n`-cells of the disc bundle relative to the sphere bundle are the `m`-cells of `B` with
-`m + r = n`, where `r` is the rank of the bundle. -/
+/-- The {lean}`n`-cells of the disc bundle relative to the sphere bundle are the $`m`-cells of
+{lean}`B` with $`m + r = n`, where $`r` is the rank of the bundle. -/
 def relCWComplexDiscBundleSphereBundleCellEquiv (n : ℕ) :
     letI := relCWComplexDiscBundleSphereBundle F E
     cell (discBundle F E) n ≃
@@ -602,8 +616,8 @@ def relCWComplexDiscBundleSphereBundleCellEquiv (n : ℕ) :
 
 variable {F E} {n : ℕ} (c : Σ m : {m : ℕ // m + Module.finrank ℝ F = n}, cell (univ : Set B) m)
 
-/-- The characteristic maps of `TauCeti.relCWComplexDiscBundleSphereBundle` are those of
-`TauCeti.relCWComplexDiscBundle` for the whole of `B`. -/
+/-- The characteristic maps of {name}`TauCeti.relCWComplexDiscBundleSphereBundle` are those of
+{name}`TauCeti.relCWComplexDiscBundle` for the whole of {lean}`B`. -/
 private theorem map_relCWComplexDiscBundleSphereBundle :
     letI := relCWComplexDiscBundleSphereBundle F E
     letI := relCWComplexDiscBundle F E (univ : Set B)
@@ -613,8 +627,8 @@ private theorem map_relCWComplexDiscBundleSphereBundle :
   rw [IsClosedEmbedding.coe_map_relCWComplex, relCWComplexDiscBundleSphereBundleCellEquiv,
     Equiv.symm_trans_apply, Equiv.apply_symm_apply, Function.id_comp]
 
-/-- The characteristic map of the cell of the disc bundle over an `m`-cell of `B` lies over the
-characteristic map of that cell, applied to the first `m` coordinates. -/
+/-- The characteristic map of the cell of the disc bundle over an $`m`-cell of {lean}`B` lies over
+the characteristic map of that cell, applied to the first $`m` coordinates. -/
 theorem proj_map_relCWComplexDiscBundleSphereBundle {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     letI := relCWComplexDiscBundleSphereBundle F E
     (map n ((relCWComplexDiscBundleSphereBundleCellEquiv F E n).symm c) x).proj =
@@ -623,8 +637,8 @@ theorem proj_map_relCWComplexDiscBundleSphereBundle {x : Fin n → ℝ} (hx : x 
   rw [map_relCWComplexDiscBundleSphereBundle]
   exact proj_map_relCWComplexDiscBundle c hx
 
-/-- The closed cell of the disc bundle over an `m`-cell `j` of `B` is the part of the disc bundle
-over the closed cell of `j`. -/
+/-- The closed cell of the disc bundle over an $`m`-cell $`j` of {lean}`B` is the part of the disc
+bundle over the closed cell of $`j`. -/
 theorem closedCell_relCWComplexDiscBundleSphereBundle :
     letI := relCWComplexDiscBundleSphereBundle F E
     closedCell n ((relCWComplexDiscBundleSphereBundleCellEquiv F E n).symm c) =
@@ -634,8 +648,8 @@ theorem closedCell_relCWComplexDiscBundleSphereBundle :
     relCWComplexDiscBundleSphereBundleCellEquiv, Equiv.symm_trans_apply, Equiv.apply_symm_apply]
   exact closedCell_relCWComplexDiscBundle (E := E) c
 
-/-- The open cell of the disc bundle over an `m`-cell `j` of `B` consists of the vectors of norm
-less than one over the open cell of `j`. -/
+/-- The open cell of the disc bundle over an $`m`-cell $`j` of {lean}`B` consists of the vectors of
+norm less than one over the open cell of $`j`. -/
 theorem openCell_relCWComplexDiscBundleSphereBundle :
     letI := relCWComplexDiscBundleSphereBundle F E
     openCell n ((relCWComplexDiscBundleSphereBundleCellEquiv F E n).symm c) =
@@ -645,9 +659,9 @@ theorem openCell_relCWComplexDiscBundleSphereBundle :
     relCWComplexDiscBundleSphereBundleCellEquiv, Equiv.symm_trans_apply, Equiv.apply_symm_apply]
   exact openCell_relCWComplexDiscBundle (E := E) c
 
-/-- The boundary of the cell of the disc bundle over an `m`-cell `j` of `B` is the part of the
-sphere bundle over the closed cell of `j` together with the part of the disc bundle over the
-boundary of `j`. -/
+/-- The boundary of the cell of the disc bundle over an $`m`-cell $`j` of {lean}`B` is the part of
+the sphere bundle over the closed cell of $`j` together with the part of the disc bundle over the
+boundary of $`j`. -/
 theorem cellFrontier_relCWComplexDiscBundleSphereBundle :
     letI := relCWComplexDiscBundleSphereBundle F E
     cellFrontier n ((relCWComplexDiscBundleSphereBundleCellEquiv F E n).symm c) =

@@ -6,46 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a restricted product over a sum of index types
 
-A restricted product indexed by `ι₁ ⊕ ι₂` is the product of the restricted products over the two
-summands.  The factors need only carry a multiplication and the reference sets need only be closed
-under it (`MulMemClass`), so the splitting is a `MulEquiv` for submonoids and subgroups alike.
-For a filter `𝓕` on `ι₁ ⊕ ι₂` the summand filters are the comaps `𝓕.comap Sum.inl` and
-`𝓕.comap Sum.inr`, and the algebraic content is that `𝓕` is recovered from them
-(`Filter.map_comap_inl_sup_map_comap_inr`), so the restrictedness conditions match up in both
-directions; the equivalence `restrictedProductSum` is the restriction of
-`Equiv.sumPiEquivProdPi` to the restricted subtypes.  It takes the two summand filters as
-arguments together with the equations identifying them with the comaps, so that each can be given
-in its preferred form: for the cofinite filter both comaps are cofinite again, because `Sum.inl`
-and `Sum.inr` are injective (`Function.Injective.comap_cofinite_eq`).  The summand filters need not
-be cofinite in general: for `𝓕 = 𝓟 (Set.range Sum.inl)` the second comap is `⊥`, and the right
-factor is the unrestricted product `Π j, G (Sum.inr j)`.
+A restricted product indexed by $`\iota_1 \oplus \iota_2` is the product of the restricted products
+over the two summands. The factors need only carry a multiplication and the reference sets need only
+be closed under it ({name}`MulMemClass`), so the splitting is a {name}`MulEquiv` for submonoids and
+subgroups alike. For a filter $`\mathcal{F}` on $`\iota_1 \oplus \iota_2` the summand filters are
+the comaps of $`\mathcal{F}` along {name}`Sum.inl` and {name}`Sum.inr`, and the algebraic content
+is that $`\mathcal{F}` is recovered from them ({name}`Filter.map_comap_inl_sup_map_comap_inr`), so
+the restrictedness conditions match up in both directions; the equivalence
+{forward (full := TauCeti.restrictedProductSum)}`restrictedProductSum` is the restriction of
+{name}`Equiv.sumPiEquivProdPi` to the restricted subtypes. It takes the two summand filters as
+arguments together with the equations identifying them with the comaps, so that each can be given in
+its preferred form: for the cofinite filter both comaps are cofinite again, because {name}`Sum.inl`
+and {name}`Sum.inr` are injective ({name}`Function.Injective.comap_cofinite_eq`). The summand
+filters need not be cofinite in general: for $`\mathcal{F}` the principal filter of the range of
+{name}`Sum.inl` the second comap is $`\bot`, and the right factor is the unrestricted product
+$`\prod_j G(\operatorname{inr}(j))`.
 
 The forward map is continuous for every filter and every reference family
-(`continuous_restrictedProductSum`).  The inverse is a map out of a product of two restricted
-products, and its continuity depends on the filter and on the reference family.  For a principal
-filter it is continuous for every family (`continuous_restrictedProductSum_symm_of_principal`),
+({forward (full := TauCeti.continuous_restrictedProductSum)}`continuous_restrictedProductSum`). The
+inverse is a map out of a product of two restricted products, and its continuity depends on the
+filter and on the reference family. For a principal filter it is continuous for every family
+({forward (full := TauCeti.continuous_restrictedProductSum_symm_of_principal)}`continuous_restrictedProductSum_symm_of_principal`),
 and hence so is its composite with the inclusions of principal stages
-(`continuous_restrictedProductSum_symm_comp_prodMap_inclusion`).  For the cofinite filter,
-Mathlib's universal property with parameters passes from the stages to the restricted products
-when the reference subsets are open: over both summands (`continuous_restrictedProductSum_symm`,
-the openness hypothesis under which `RestrictedProduct.isTopologicalGroup` holds), or over the
+({forward (full := TauCeti.continuous_restrictedProductSum_symm_comp_prodMap_inclusion)}`continuous_restrictedProductSum_symm_comp_prodMap_inclusion`).
+For the cofinite filter, Mathlib's universal property with parameters passes from the stages to the
+restricted products when the reference subsets are open: over both summands
+({forward (full := TauCeti.continuous_restrictedProductSum_symm)}`continuous_restrictedProductSum_symm`,
+the openness hypothesis under which {name}`RestrictedProduct.isTopologicalGroup` holds), or over the
 right summand alone when the left summand is finite
-(`continuous_restrictedProductSum_symm_of_finite_left`).  Under either hypothesis
-`restrictedProductSum` is a homeomorphism.  Openness cannot be dropped altogether:
-`not_continuous_restrictedProductSum_symm`, in
-`TauCeti.Topology.Algebra.RestrictedProduct.NotContinuousMul`, exhibits a family with trivial
-reference subgroups for which the inverse is discontinuous.
+({forward (full := TauCeti.continuous_restrictedProductSum_symm_of_finite_left)}`continuous_restrictedProductSum_symm_of_finite_left`).
+Under either hypothesis {forward (full := TauCeti.restrictedProductSum)}`restrictedProductSum` is a
+homeomorphism. Openness cannot be dropped altogether:
+{name (scope := "TauCeti.Topology.Algebra.RestrictedProduct.NotContinuousMul")}`TauCeti.not_continuous_restrictedProductSum_symm`,
+in {module -checked}`TauCeti.Topology.Algebra.RestrictedProduct.NotContinuousMul`, exhibits a family
+with trivial reference subgroups for which the inverse is discontinuous.
 
-Everything here is also stated for additive structures (`addRestrictedProductSum`, …).
+Everything here is also stated for additive structures
+({forward (full := TauCeti.addRestrictedProductSum)}`addRestrictedProductSum`, …).
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -61,13 +70,13 @@ variable {ι₁ : Type u₁} {ι₂ : Type u₂} {G : ι₁ ⊕ ι₂ → Type v
 variable [∀ k, Mul (G k)] [∀ k, SetLike (S k) (G k)] [∀ k, MulMemClass (S k) (G k)]
 variable {𝓕 : Filter (ι₁ ⊕ ι₂)} {𝓕₁ : Filter ι₁} {𝓕₂ : Filter ι₂}
 
-/-- A restricted product over `ι₁ ⊕ ι₂` with respect to a filter `𝓕` is the product of the
-restricted products over the two summands with respect to the comaps of `𝓕` along `Sum.inl` and
-`Sum.inr`, coordinatewise the identity in both directions. -/
-@[to_additive addRestrictedProductSum /-- An additive restricted product over `ι₁ ⊕ ι₂` with
-respect to a filter `𝓕` is the product of the restricted products over the two summands with
-respect to the comaps of `𝓕` along `Sum.inl` and `Sum.inr`, coordinatewise the identity in both
-directions. -/]
+/-- A restricted product over $`\iota_1 \oplus \iota_2` with respect to a filter {lean}`𝓕` is the
+product of the restricted products over the two summands with respect to the comaps of {lean}`𝓕`
+along {name}`Sum.inl` and {name}`Sum.inr`, coordinatewise the identity in both directions. -/
+@[to_additive addRestrictedProductSum /-- An additive restricted product over
+$`\iota_1 \oplus \iota_2` with respect to a filter {lean}`𝓕` is the product of the restricted
+products over the two summands with respect to the comaps of {lean}`𝓕` along {name}`Sum.inl` and
+{name}`Sum.inr`, coordinatewise the identity in both directions. -/]
 def restrictedProductSum (U : ∀ k, S k) (h₁ : 𝓕.comap Sum.inl = 𝓕₁)
     (h₂ : 𝓕.comap Sum.inr = 𝓕₂) :
     (Πʳ k, [G k, (U k : Set (G k))]_[𝓕]) ≃*
@@ -91,32 +100,32 @@ def restrictedProductSum (U : ∀ k, S k) (h₁ : 𝓕.comap Sum.inl = 𝓕₁)
 
 variable (U : ∀ k, S k) (h₁ : 𝓕.comap Sum.inl = 𝓕₁) (h₂ : 𝓕.comap Sum.inr = 𝓕₂)
 
-/-- The left component of the splitting is the restriction of coordinates to `ι₁`. -/
+/-- The left component of the splitting is the restriction of coordinates to {lean}`ι₁`. -/
 @[to_additive (attr := simp) addRestrictedProductSum_apply_inl /-- The left component of the
-additive splitting is the restriction of coordinates to `ι₁`. -/]
+additive splitting is the restriction of coordinates to {lean}`ι₁`. -/]
 theorem restrictedProductSum_apply_inl (x : Πʳ k, [G k, (U k : Set (G k))]_[𝓕]) (i : ι₁) :
     (restrictedProductSum U h₁ h₂ x).1 i = x (Sum.inl i) := by
   rfl
 
-/-- The right component of the splitting is the restriction of coordinates to `ι₂`. -/
+/-- The right component of the splitting is the restriction of coordinates to {lean}`ι₂`. -/
 @[to_additive (attr := simp) addRestrictedProductSum_apply_inr /-- The right component of the
-additive splitting is the restriction of coordinates to `ι₂`. -/]
+additive splitting is the restriction of coordinates to {lean}`ι₂`. -/]
 theorem restrictedProductSum_apply_inr (x : Πʳ k, [G k, (U k : Set (G k))]_[𝓕]) (j : ι₂) :
     (restrictedProductSum U h₁ h₂ x).2 j = x (Sum.inr j) := by
   rfl
 
-/-- The inverse of the splitting reads its `Sum.inl` coordinates off the left factor. -/
+/-- The inverse of the splitting reads its {name}`Sum.inl` coordinates off the left factor. -/
 @[to_additive (attr := simp) addRestrictedProductSum_symm_apply_inl /-- The inverse of the additive
-splitting reads its `Sum.inl` coordinates off the left factor. -/]
+splitting reads its {name}`Sum.inl` coordinates off the left factor. -/]
 theorem restrictedProductSum_symm_apply_inl
     (y : (Πʳ i, [G (Sum.inl i), (U (Sum.inl i) : Set (G (Sum.inl i)))]_[𝓕₁]) ×
       (Πʳ j, [G (Sum.inr j), (U (Sum.inr j) : Set (G (Sum.inr j)))]_[𝓕₂])) (i : ι₁) :
     (restrictedProductSum U h₁ h₂).symm y (Sum.inl i) = y.1 i := by
   rfl
 
-/-- The inverse of the splitting reads its `Sum.inr` coordinates off the right factor. -/
+/-- The inverse of the splitting reads its {name}`Sum.inr` coordinates off the right factor. -/
 @[to_additive (attr := simp) addRestrictedProductSum_symm_apply_inr /-- The inverse of the additive
-splitting reads its `Sum.inr` coordinates off the right factor. -/]
+splitting reads its {name}`Sum.inr` coordinates off the right factor. -/]
 theorem restrictedProductSum_symm_apply_inr
     (y : (Πʳ i, [G (Sum.inl i), (U (Sum.inl i) : Set (G (Sum.inl i)))]_[𝓕₁]) ×
       (Πʳ j, [G (Sum.inr j), (U (Sum.inr j) : Set (G (Sum.inr j)))]_[𝓕₂])) (j : ι₂) :
@@ -139,13 +148,13 @@ theorem continuous_restrictedProductSum : Continuous (restrictedProductSum U h�
       (tendsto_iff_comap.mpr h₂.ge) (fun _ ↦ id) (.of_forall fun _ ↦ Set.mapsTo_id _)
       fun _ ↦ continuous_id
 
-/-- For a principal filter on `ι₁ ⊕ ι₂` the inverse of the splitting is continuous for every
-reference family, so that the splitting is a homeomorphism: the target is a principal stage,
-whose topology is induced from the product. -/
+/-- For a principal filter on $`\iota_1 \oplus \iota_2` the inverse of the splitting is continuous
+for every reference family, so that the splitting is a homeomorphism: the target is a principal
+stage, whose topology is induced from the product. -/
 @[to_additive continuous_addRestrictedProductSum_symm_of_principal /-- For a principal filter on
-`ι₁ ⊕ ι₂` the inverse of the additive splitting is continuous for every reference family, so that
-the splitting is a homeomorphism: the target is a principal stage, whose topology is induced from
-the product. -/]
+$`\iota_1 \oplus \iota_2` the inverse of the additive splitting is continuous for every reference
+family, so that the splitting is a homeomorphism: the target is a principal stage, whose topology is
+induced from the product. -/]
 theorem continuous_restrictedProductSum_symm_of_principal {T : Set (ι₁ ⊕ ι₂)}
     (hT₁ : (𝓟 T).comap Sum.inl = 𝓕₁) (hT₂ : (𝓟 T).comap Sum.inr = 𝓕₂) :
     Continuous (restrictedProductSum U hT₁ hT₂).symm := by
@@ -189,12 +198,12 @@ theorem continuous_restrictedProductSum_symm_comp_prodMap_inclusion {S₁ : Set 
 
 /-- The inverse of the splitting over a sum, for the cofinite filter, is continuous when every
 reference subset is open. This is the same openness hypothesis under which Mathlib's
-`RestrictedProduct.isTopologicalGroup` holds; the forward direction
-`continuous_restrictedProductSum` needs no such hypothesis. -/
+{name}`RestrictedProduct.isTopologicalGroup` holds; the forward direction
+{name}`continuous_restrictedProductSum` needs no such hypothesis. -/
 @[to_additive continuous_addRestrictedProductSum_symm /-- The inverse of the additive splitting over
-a sum, for the cofinite filter, is continuous when every reference subset is open. This is the
-same openness hypothesis under which Mathlib's `RestrictedProduct.isTopologicalAddGroup` holds; the
-forward direction `continuous_addRestrictedProductSum` needs no such hypothesis. -/]
+a sum, for the cofinite filter, is continuous when every reference subset is open. This is the same
+openness hypothesis under which Mathlib's {name}`RestrictedProduct.isTopologicalAddGroup` holds; the
+forward direction {name}`continuous_addRestrictedProductSum` needs no such hypothesis. -/]
 theorem continuous_restrictedProductSum_symm (hU : ∀ k, IsOpen (U k : Set (G k))) :
     Continuous (restrictedProductSum U Sum.inl_injective.comap_cofinite_eq
       Sum.inr_injective.comap_cofinite_eq).symm := by

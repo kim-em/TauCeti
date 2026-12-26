@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Algebra.PontryaginDual
 
+set_option doc.verso true
+
 /-!
 # Functoriality and evaluation of Pontryagin characters
 
@@ -70,8 +72,9 @@ noncomputable section
 
 variable {G H : Type*} [Monoid G] [Monoid H] [TopologicalSpace G] [TopologicalSpace H]
 
-/-- Dual precomposition is composition of continuous homomorphisms. This is not tagged `@[simp]`
-because `map_apply` already provides the preferred pointwise simplification rule. -/
+/-- Dual precomposition is composition of continuous homomorphisms. This is not tagged
+{attr}`@[simp]` because {name}`map_apply` already provides the preferred pointwise simplification
+rule. -/
 theorem map_eq_comp (f : G →ₜ* H) (χ : PontryaginDual H) : map f χ = χ.comp f :=
   PontryaginDual.ext fun x ↦ map_apply f χ x
 

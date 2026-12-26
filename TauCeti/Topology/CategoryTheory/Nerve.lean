@@ -7,55 +7,67 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.FatRealization.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological nerve of a category and its fat classifying space
 
-Let `C` be a category whose total set of arrows `Quiver.Total C` carries a topology, as for a
-topological groupoid. Its *topological nerve* `TauCeti.topologicalNerve C` is the simplicial
-space whose `n`-simplices are the strings `F : ComposableArrows C n` of `n` composable arrows,
-with the coarsest topology making each arrow `F.obj i ⟶ F.obj j` (`i ≤ j`) of the string,
-viewed as a total arrow `F.totalArrow i j hij`, depend continuously on `F`. The face and
-degeneracy maps are those of Mathlib's `CategoryTheory.nerve C`, which is the underlying
-simplicial set (`TauCeti.topologicalNerve_map_apply`).
+Let $`C` be a category whose total set of arrows {name}`Quiver.Total` of $`C` carries a topology, as
+for a topological groupoid. Its _topological nerve_ {forward}`TauCeti.topologicalNerve` of $`C` is
+the simplicial space whose $`n`-simplices are the strings $`F` in
+{name (full := CategoryTheory.ComposableArrows)}`ComposableArrows` $`C` $`n` of $`n` composable
+arrows, with the coarsest topology making each arrow $`F(i) \longrightarrow F(j)` ($`i \le j`) of
+the string, viewed as a total arrow
+{name (full := CategoryTheory.ComposableArrows.totalArrow)}`totalArrow` of $`F` at $`i`, $`j` and
+hij, depend continuously on $`F`. The face and degeneracy maps are those of Mathlib's
+{name}`CategoryTheory.nerve` of $`C`, which is the underlying simplicial set
+({forward}`TauCeti.topologicalNerve_map_apply`).
 
-Recording every arrow `i ⟶ j` rather than only the consecutive ones makes all simplicial
-operators continuous with no hypothesis on `C`: an operator only reindexes the arrows of the
-string. Identity arrows are among them, so the objects of the string are recorded too. When
+Recording every arrow $`i \longrightarrow j` rather than only the consecutive ones makes all
+simplicial operators continuous with no hypothesis on $`C`: an operator only reindexes the arrows of
+the string. Identity arrows are among them, so the objects of the string are recorded too. When
 source, target, units and composition are continuous, every arrow of a string is a continuous
 function of its consecutive arrows, so this is the subspace topology of composable strings in the
 product of arrow spaces. The general recursive identification is
-`CategoryTheory.ComposableArrows.precompHomeomorph` in
-`TauCeti.Topology.CategoryTheory.ComposableArrows`. For action groupoids the explicit coordinates
-are given by `TauCeti.ActionGroupoid.nerveHomeomorph`.
+{name (scope := "TauCeti.Topology.CategoryTheory.ComposableArrows")}`CategoryTheory.ComposableArrows.precompHomeomorph`
+in {module -checked}`TauCeti.Topology.CategoryTheory.ComposableArrows`. For action groupoids the
+explicit coordinates are given by
+{name (scope := "TauCeti.Topology.CategoryTheory.ActionGroupoid.Nerve")}`TauCeti.ActionGroupoid.nerveHomeomorph`.
 
-The *fat classifying space* `TauCeti.fatClassifyingSpace C` is the fat realization
-(`TauCeti.fatRealization`) of the underlying semi-simplicial space, obtained by forgetting
-degeneracies along `SemiSimplexCategory.toSimplexCategory`.
+The _fat classifying space_ {forward}`TauCeti.fatClassifyingSpace` of $`C` is the fat realization
+({name}`TauCeti.fatRealization`) of the underlying semi-simplicial space, obtained by forgetting
+degeneracies along {name}`SemiSimplexCategory.toSimplexCategory`.
 
-When the total arrows form a regular, `T1`, second-countable space, so do the strings of
-composable arrows (the `T1Space`, `RegularSpace` and `SecondCountableTopology` instances on
-`ComposableArrows C n`). The levels of the topological nerve are then regular, `T1` and Lindelöf,
-so the fat classifying space is paracompact and `T4`
-(`TauCeti.fatClassifyingSpace.paracompactSpace`, `TauCeti.fatClassifyingSpace.t4Space`), by
-paracompactness of fat realizations (`TauCeti.fatRealization.paracompactSpace`).
+When the total arrows form a regular, $`T_1`, second-countable space, so do the strings of
+composable arrows (the {name}`T1Space`, {name}`RegularSpace` and {name}`SecondCountableTopology`
+instances on {name (full := CategoryTheory.ComposableArrows)}`ComposableArrows` $`C` $`n`). The
+levels of the topological nerve are then regular, $`T_1` and Lindelöf, so the fat classifying space
+is paracompact and $`T_4` ({forward}`TauCeti.fatClassifyingSpace.paracompactSpace`,
+{forward}`TauCeti.fatClassifyingSpace.t4Space`), by paracompactness of fat realizations
+({name}`TauCeti.fatRealization.paracompactSpace`).
 
-A functor `Φ : C ⥤ D` whose action on total arrows (`Prefunctor.mapTotal`) is continuous induces
-maps `TauCeti.topologicalNerveMap Φ` of topological nerves and `TauCeti.fatClassifyingSpaceMap Φ`
-of fat classifying spaces, by applying `Φ` to strings of composable arrows. A family of functors
-`Φ s`, `s ∈ [0, 1]`, depending continuously on `s` and the total arrow induces a homotopy
-`TauCeti.fatClassifyingSpaceHomotopy` from the map induced by `Φ 0` to that induced by `Φ 1`.
-If `Φ` is an embedding on total arrows, it induces levelwise embeddings
-(`CategoryTheory.ComposableArrows.isEmbedding_mapComposableArrows_obj`). Recording all arrows
-`i ⟶ j` (`i ≤ j`) embeds `ComposableArrows C n` into a finite product of copies of `Quiver.Total C`
-(`CategoryTheory.ComposableArrows.isEmbedding_totalArrowTuple`), so both `ComposableArrows C n` and
-`(topologicalNerve C).obj Δ` inherit separation, regularity, countability and metrizability from
-`Quiver.Total C`.
+A functor $`\Phi : C \to D` whose action on total arrows ({name}`Prefunctor.mapTotal`) is continuous
+induces maps {forward}`TauCeti.topologicalNerveMap` Φ of topological nerves and
+{forward}`TauCeti.fatClassifyingSpaceMap` Φ of fat classifying spaces, by applying $`\Phi` to
+strings of composable arrows. A family of functors $`\Phi s`, $`s \in [0, 1]`, depending
+continuously on $`s` and the total arrow induces a homotopy
+{forward}`TauCeti.fatClassifyingSpaceHomotopy` from the map induced by $`\Phi 0` to that induced by
+$`\Phi 1`. If $`\Phi` is an embedding on total arrows, it induces levelwise embeddings
+({forward}`CategoryTheory.ComposableArrows.isEmbedding_mapComposableArrows_obj`). Recording all
+arrows $`i \longrightarrow j` ($`i \le j`) embeds
+{name (full := CategoryTheory.ComposableArrows)}`ComposableArrows` $`C` $`n` into a finite product
+of copies of {name}`Quiver.Total` of $`C`
+({forward}`CategoryTheory.ComposableArrows.isEmbedding_totalArrowTuple`), so both
+{name (full := CategoryTheory.ComposableArrows)}`ComposableArrows` $`C` $`n` and
+$`\operatorname{topologicalNerve}(C)(\Delta)` inherit separation, regularity, countability and
+metrizability from {name}`Quiver.Total` of $`C`.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS **34** (1968), 105–112.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS *34* (1968), 105–112.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public noncomputable section
@@ -70,8 +82,9 @@ variable {C : Type u} [Category.{v} C] {n : ℕ}
 
 variable [TopologicalSpace (Quiver.Total C)]
 
-/-- The topology on strings of `n` composable arrows: the coarsest topology making each arrow of
-the string, `F.totalArrow i j hij`, depend continuously on the string `F`. -/
+/-- The topology on strings of {lean}`n` composable arrows: the coarsest topology making each arrow
+of the string, {name (full := CategoryTheory.ComposableArrows.totalArrow)}`totalArrow` of $`F` at
+$`i`, $`j` and hij, depend continuously on the string $`F`. -/
 instance instTopologicalSpace : TopologicalSpace (ComposableArrows C n) :=
   ⨅ (i : Fin (n + 1)) (j : Fin (n + 1)) (hij : i ≤ j),
     .induced (fun F : ComposableArrows C n ↦ F.totalArrow i j hij) inferInstance
@@ -87,7 +100,7 @@ theorem continuous_totalArrow (i j : Fin (n + 1)) (hij : i ≤ j) :
     Continuous fun F : ComposableArrows C n ↦ F.totalArrow i j hij :=
   continuous_iff.1 continuous_id i j hij
 
-/-- Strings of composable arrows form a `T1` space when the total arrows do. -/
+/-- Strings of composable arrows form a $`T_1` space when the total arrows do. -/
 instance [T1Space (Quiver.Total C)] : T1Space (ComposableArrows C n) where
   t1 F := by
     have : ({F} : Set (ComposableArrows C n)) =
@@ -152,9 +165,10 @@ theorem isEmbedding_mapComposableArrows_obj {Φ : C ⥤ D} (hΦ : IsEmbedding Φ
   · simpa only [totalArrow_mapComposableArrows_obj] using
       congrArg (fun F ↦ totalArrow F i j hij) h
 
-/-- Recording all total arrows `F.totalArrow i j hij` (`i ≤ j`) embeds strings of `n` composable
-arrows into a finite product of copies of `Quiver.Total C`. No continuity of source, target,
-units or composition is needed. -/
+/-- Recording all total arrows
+{name (full := CategoryTheory.ComposableArrows.totalArrow)}`totalArrow` of $`F` at $`i`, $`j` and
+hij ($`i \le j`) embeds strings of {lean}`n` composable arrows into a finite product of copies of
+{lean}`Quiver.Total C`. No continuity of source, target, units or composition is needed. -/
 theorem isEmbedding_totalArrowTuple :
     IsEmbedding fun (F : ComposableArrows C n)
       (p : (i : Fin (n + 1)) × (j : Fin (n + 1)) × PLift (i ≤ j)) ↦
@@ -188,9 +202,9 @@ namespace TauCeti
 
 variable (C : Type u) [Category.{v} C] [TopologicalSpace (Quiver.Total C)]
 
-/-- The topological nerve of a category whose total arrows carry a topology: the simplicial space
-of strings of composable arrows, topologized by `ComposableArrows.instTopologicalSpace`, with the
-simplicial operators of `CategoryTheory.nerve C`. -/
+/-- The topological nerve of a category whose total arrows carry a topology: the simplicial space of
+strings of composable arrows, topologized by {name}`ComposableArrows.instTopologicalSpace`, with the
+simplicial operators of {lean}`CategoryTheory.nerve C`. -/
 @[expose] def topologicalNerve : SimplexCategoryᵒᵖ ⥤ TopCat.{max u v} where
   obj Δ := TopCat.of (ComposableArrows C Δ.unop.len)
   map f := TopCat.ofHom ⟨fun F ↦ F.whiskerLeft (SimplexCategory.toCat.map f.unop).toFunctor,
@@ -265,14 +279,14 @@ private instance (n : SemiSimplexCategoryᵒᵖ) :
     LindelofSpace ((SemiSimplexCategory.toSimplexCategory.op ⋙ topologicalNerve C).obj n) :=
   inferInstanceAs (LindelofSpace (ComposableArrows C _))
 
-/-- **Paracompactness of fat classifying spaces.** The fat classifying space of a category whose
-total arrows form a regular, `T1`, second-countable space, such as a groupoid whose arrows form a
+/-- *Paracompactness of fat classifying spaces.* The fat classifying space of a category whose
+total arrows form a regular, $`T_1`, second-countable space, such as a groupoid whose arrows form a
 second-countable Hausdorff manifold, is paracompact. -/
 instance fatClassifyingSpace.paracompactSpace : ParacompactSpace (fatClassifyingSpace C) :=
   fatRealization.paracompactSpace
 
-/-- The fat classifying space of a category whose total arrows form a regular, `T1`,
-second-countable space is normal and `T1`, in particular Hausdorff. -/
+/-- The fat classifying space of a category whose total arrows form a regular, $`T_1`,
+second-countable space is normal and $`T_1`, in particular Hausdorff. -/
 instance fatClassifyingSpace.t4Space : T4Space (fatClassifyingSpace C) :=
   fatRealization.t4Space
 
@@ -340,8 +354,8 @@ theorem fatClassifyingSpaceMap_eq (Φ : C ⥤ D) (hΦ : Continuous Φ.toPrefunct
   (rfl)
 
 /-- The map of fat classifying spaces induced by a functor applies the functor to the string of
-composable arrows of each simplex. This is not a `simp` lemma: `simp` rewrites the dependent type
-of the string `F` on its left-hand side. -/
+composable arrows of each simplex. This is not a {tactic}`simp` lemma: {tactic}`simp` rewrites the
+dependent type of the string {lean}`F` on its left-hand side. -/
 theorem fatClassifyingSpaceMap_ι (Φ : C ⥤ D) (hΦ : Continuous Φ.toPrefunctor.mapTotal)
     (n : SemiSimplexCategory)
     (F : ComposableArrows C (SemiSimplexCategory.toSimplexCategory.obj n).len)
@@ -377,9 +391,9 @@ theorem fatClassifyingSpaceMap_comp {E : Type u} [Category.{v} E]
   fatRealization.map_comp (Functor.whiskerLeft toSimplexCategory.op (topologicalNerveMap Φ hΦ))
     (Functor.whiskerLeft toSimplexCategory.op (topologicalNerveMap Ψ hΨ))
 
-/-- A family of functors `Φ s`, `s ∈ [0, 1]`, depending continuously on `s` and the total arrow,
-induces the homotopy `(s, [F, t]) ↦ [Φ s ∘ F, t]` from the map of fat classifying spaces induced by
-`Φ 0` to that induced by `Φ 1`. -/
+/-- A family of functors $`\Phi s`, $`s \in [0, 1]`, depending continuously on $`s` and the total
+arrow, induces the homotopy $`(s, [F, t]) \mapsto [\Phi s \circ F, t]` from the map of fat
+classifying spaces induced by {lean}`Φ 0` to that induced by {lean}`Φ 1`. -/
 def fatClassifyingSpaceHomotopy (Φ : unitInterval → C ⥤ D)
     (hΦ : Continuous fun p : unitInterval × Quiver.Total C ↦ (Φ p.1).toPrefunctor.mapTotal p.2) :
     ContinuousMap.Homotopy (fatClassifyingSpaceMap (Φ 0) (hΦ.comp (.prodMk_right 0))).hom

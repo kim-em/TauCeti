@@ -12,30 +12,34 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.BigOperators.Sum.Slack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds that saturate a limit of the sum are limits
 
-Let `f i` be a finite family of functions into a linearly ordered field. If every `f i` is
-eventually above each value below `c i`, so that `c i` is a lower bound for its lower limit, and
-the sum `∑ i, f i` is eventually below each value above `∑ i, c i`, then every `f i` tends to
-`c i`: the lower bounds of the other members leave room for no more than `c i` in the sum.
+Let $`f(i)` be a finite family of functions into a linearly ordered field. If every $`f(i)` is
+eventually above each value below $`c(i)`, so that $`c(i)` is a lower bound for its lower limit, and
+the sum $`\sum_i f(i)` is eventually below each value above $`\sum_i c(i)`, then every $`f(i)` tends
+to $`c(i)`: the lower bounds of the other members leave room for no more than $`c(i)` in the sum.
 
-The two hypotheses are the two halves of `tendsto_order`, the lower half for each member and the
-upper half for the sum. No boundedness is assumed, so the statement avoids the side conditions of
-`Filter.liminf` and `Filter.limsup`.
+The two hypotheses are the two halves of {name}`tendsto_order`, the lower half for each member and
+the upper half for the sum. No boundedness is assumed, so the statement avoids the side conditions
+of {name (scope := "Mathlib.Order.LiminfLimsup")}`Filter.liminf` and
+{name (scope := "Mathlib.Order.LiminfLimsup")}`Filter.limsup`.
 
 This is how a one-sided estimate becomes an asymptotic: an argument that exhibits enough mass in
 each member of a finite partition, and cannot see that there is no more, still determines every
 member once the total is known.
 
 The analogous Dirichlet-density squeeze is
-`NumberField.Set.hasDirichletDensity_of_squeeze`.
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Basic")}`NumberField.Set.hasDirichletDensity_of_squeeze`.
 
 ## Main results
 
-* `TauCeti.tendsto_of_forall_eventually_lt_of_eventually_sum_lt`: lower bounds on the members of
-  a finite family whose sum is bounded above by the sum of the bounds are limits.
+* {forward}`TauCeti.tendsto_of_forall_eventually_lt_of_eventually_sum_lt`: lower bounds on the
+  members of a finite family whose sum is bounded above by the sum of the bounds are limits.
 -/
 
 public section
@@ -44,13 +48,13 @@ namespace TauCeti
 
 open Filter Topology
 
-/-- **Lower bounds that saturate the sum are limits.** Let `f i`, for `i ∈ s`, be functions into a
-linearly ordered field with the order topology. If for every `i ∈ s` each value below `c i` is
-eventually exceeded by `f i`, and each value above `∑ i ∈ s, c i` eventually exceeds
-`∑ i ∈ s, f i`, then `f i₀` tends to `c i₀` for every `i₀ ∈ s`.
+/-- *Lower bounds that saturate the sum are limits.* Let $`f(i)`, for $`i \in s`, be functions into
+a linearly ordered field with the order topology. If for every $`i \in s` each value below $`c(i)`
+is eventually exceeded by $`f(i)`, and each value above {lean}`∑ i ∈ s, c i` eventually exceeds
+{lean}`∑ i ∈ s, f i`, then {lean}`f i₀` tends to {lean}`c i₀` for every $`i_0 \in s`.
 
-The hypotheses are the lower half of `tendsto_order` for each member and the upper half for the
-sum; the upper half for a member is manufactured from the other members' lower bounds. -/
+The hypotheses are the lower half of {name}`tendsto_order` for each member and the upper half for
+the sum; the upper half for a member is manufactured from the other members' lower bounds. -/
 theorem tendsto_of_forall_eventually_lt_of_eventually_sum_lt {ι α 𝕜 : Type*} [Field 𝕜]
     [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
     {l : Filter α} {s : Finset ι} {f : ι → α → 𝕜} {c : ι → 𝕜}

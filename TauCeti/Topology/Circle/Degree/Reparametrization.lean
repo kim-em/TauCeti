@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Circle.Degree
 public import TauCeti.Topology.Homotopy.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Angle change and degree under reparametrization and reversal
 

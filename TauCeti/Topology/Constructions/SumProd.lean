@@ -10,43 +10,49 @@ public import Mathlib.Topology.ClusterPt
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Topology.LocalAtTarget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interiors and fibres in product spaces
 
-A subset of a product has empty interior if its vertical fibres over a dense set of base
-points have empty interior. This lets fibrewise empty-interior results apply to subsets of
-arbitrary topological products, without countability, separation, or finite-dimensionality
-assumptions on either factor.
-In particular, graphs with values in a space without isolated points have empty interior.
-The interior of the preimage of a set under a projection is the preimage of its interior
-(`TauCeti.interior_preimage_fst`, `TauCeti.interior_preimage_snd`), so the vertical and
-horizontal lines through non-isolated points have empty interior.
+A subset of a product has empty interior if its vertical fibres over a dense set of base points have
+empty interior. This lets fibrewise empty-interior results apply to subsets of arbitrary topological
+products, without countability, separation, or finite-dimensionality assumptions on either factor.
+In particular, graphs with values in a space without isolated points have empty interior. The
+interior of the preimage of a set under a projection is the preimage of its interior
+({forward}`TauCeti.interior_preimage_fst`, {forward}`TauCeti.interior_preimage_snd`), so the
+vertical and horizontal lines through non-isolated points have empty interior.
 
-The file also records the underlying function of the homeomorphism between functions on a
-sum type and pairs of functions, identifies a disjoint union of copies of one space, indexed by
-a discrete space, with a product (`Homeomorph.sigmaEquivProd`), bundles a family of fibre
-homeomorphisms into a homeomorphism of sigma types (`Homeomorph.sigmaCongrRight`), and splits a
-subspace of a disjoint union into its parts in the two summands (`Homeomorph.subtypeSum`).
+The file also records the underlying function of the homeomorphism between functions on a sum type
+and pairs of functions, identifies a disjoint union of copies of one space, indexed by a discrete
+space, with a product ({forward}`Homeomorph.sigmaEquivProd`), bundles a family of fibre
+homeomorphisms into a homeomorphism of sigma types ({forward}`Homeomorph.sigmaCongrRight`), and
+splits a subspace of a disjoint union into its parts in the two summands
+({forward}`Homeomorph.subtypeSum`).
 
 Finally, a function on a product that is eventually constant near a point has eventually constant
-slices through that point (`Filter.EventuallyEq.prodMk_right_nhds`,
-`Filter.EventuallyEq.prodMk_left_nhds`). If `g` has a cluster point `b` along a filter along
-which `f` tends to `a`, then `(a, b)` is a cluster point of `t ↦ (f t, g t)`
-(`MapClusterPt.prodMk_of_tendsto`). A map on `α × β`, with `α` linearly ordered, that is
-equal to `(s, t) ↦ g t` on a closed half-space `s ≤ a` or `s ≥ a` agrees with it near every point
-of the open half-space (`TauCeti.eventuallyEq_comp_snd_of_lt`,
-`TauCeti.eventuallyEq_comp_snd_of_gt`). A function on a product that is continuous at every
-point of the graph of a map over a set, where the map is continuous, restricts to a continuous map
-on that graph (`TauCeti.continuousOn_comp_prodMk_of_continuousAt`,
-`TauCeti.continuous_comp_prodMk_of_continuousAt`). The slice `t ↦ G (c, t)` of a jointly
-continuous family `G : P × S → X → Z` is jointly continuous (`TauCeti.continuous_uncurry_of_eq`).
-Pairing with a fixed point `x` sends a filter `l` to `𝓝 x ×ˢ l`
-(`TauCeti.tendsto_prodMk_right_nhds`). A map of `X × Y` continuous on
-`univ ×ˢ S` and sending it into `univ ×ˢ S'` restricts to a continuous map `X × S → X' × S'`
-(`ContinuousOn.continuous_restrict_univ_prod`). If a family `g i` tends jointly to a filter `la`
-near `z` along a filter `l`, then each member of `la` receives a common open neighbourhood of `z`
-under `g i` for all `i` eventually along `l` (`Filter.Tendsto.exists_isOpen_eventually_mapsTo`).
+slices through that point ({forward}`Filter.EventuallyEq.prodMk_right_nhds`,
+{forward}`Filter.EventuallyEq.prodMk_left_nhds`). If $`g` has a cluster point $`b` along a filter
+along which $`f` tends to $`a`, then $`(a, b)` is a cluster point of $`t \mapsto (f t, g t)`
+({forward}`MapClusterPt.prodMk_of_tendsto`). A map on $`\alpha \times \beta`, with $`\alpha`
+linearly ordered, that is equal to $`(s, t) \mapsto g t` on a closed half-space $`s \le a` or
+$`s \ge a` agrees with it near every point of the open half-space
+({forward}`TauCeti.eventuallyEq_comp_snd_of_lt`, {forward}`TauCeti.eventuallyEq_comp_snd_of_gt`). A
+function on a product that is continuous at every point of the graph of a map over a set, where the
+map is continuous, restricts to a continuous map on that graph
+({forward}`TauCeti.continuousOn_comp_prodMk_of_continuousAt`,
+{forward}`TauCeti.continuous_comp_prodMk_of_continuousAt`). The slice $`t \mapsto G (c, t)` of a
+jointly continuous family $`G : P \times S \to X \to Z` is jointly continuous
+({forward}`TauCeti.continuous_uncurry_of_eq`). Pairing with a fixed point $`x` sends a filter $`l`
+to $`\mathcal{N}(x) \times l` ({forward}`TauCeti.tendsto_prodMk_right_nhds`). A map of $`X \times Y`
+continuous on {forward_lean (ns := Set)}`univ ×ˢ S` and sending it into
+{forward_lean (ns := Set)}`univ ×ˢ S'` restricts to a continuous map $`X \times S \to X' \times S'`
+({forward}`ContinuousOn.continuous_restrict_univ_prod`). If a family $`g(i)` tends jointly to a
+filter $`\mathit{la}` near $`z` along a filter $`l`, then each member of $`\mathit{la}` receives a
+common open neighbourhood of $`z` under $`g(i)` for all $`i` eventually along $`l`
+({forward}`Filter.Tendsto.exists_isOpen_eventually_mapsTo`).
 -/
 
 public section
@@ -59,8 +65,8 @@ theorem Homeomorph.coe_sumArrowHomeomorphProdArrow {X ι ι' : Type*} [Topologic
     ⇑(sumArrowHomeomorphProdArrow (X := X) (ι := ι) (ι' := ι')) =
       ⇑(Equiv.sumArrowEquivProdArrow ι ι' X) := (rfl)
 
-/-- A disjoint union of copies of `X` indexed by a discrete space `ι` is homeomorphic to the
-product `ι × X`. -/
+/-- A disjoint union of copies of {lean}`X` indexed by a discrete space {lean}`ι` is homeomorphic to
+the product $`\iota \times X`. -/
 def Homeomorph.sigmaEquivProd (ι X : Type*) [TopologicalSpace ι] [DiscreteTopology ι]
     [TopologicalSpace X] : (Σ _ : ι, X) ≃ₜ ι × X where
   toEquiv := Equiv.sigmaEquivProd ι X
@@ -68,22 +74,23 @@ def Homeomorph.sigmaEquivProd (ι X : Type*) [TopologicalSpace ι] [DiscreteTopo
   continuous_invFun := continuous_prod_of_discrete_left.2 fun i ↦
     continuous_sigmaMk (σ := fun _ : ι ↦ X) (i := i)
 
-/-- `Homeomorph.sigmaEquivProd` sends the point `x` of the copy of index `i` to `(i, x)`. -/
+/-- {name}`Homeomorph.sigmaEquivProd` sends the point $`x` of the copy of index $`i` to $`(i, x)`.
+-/
 @[simp]
 theorem Homeomorph.sigmaEquivProd_apply {ι X : Type*} [TopologicalSpace ι] [DiscreteTopology ι]
     [TopologicalSpace X] (p : Σ _ : ι, X) : Homeomorph.sigmaEquivProd ι X p = (p.1, p.2) :=
   (rfl)
 
-/-- The inverse of `Homeomorph.sigmaEquivProd` sends `(i, x)` to the point `x` of the copy of
-index `i`. -/
+/-- The inverse of {name}`Homeomorph.sigmaEquivProd` sends $`(i, x)` to the point $`x` of the copy
+of index $`i`. -/
 @[simp]
 theorem Homeomorph.sigmaEquivProd_symm_apply {ι X : Type*} [TopologicalSpace ι]
     [DiscreteTopology ι] [TopologicalSpace X] (p : ι × X) :
     (Homeomorph.sigmaEquivProd ι X).symm p = ⟨p.1, p.2⟩ :=
   (rfl)
 
-/-- A family of homeomorphisms `∀ a, β₁ a ≃ₜ β₂ a` induces a homeomorphism between
-`Σ a, β₁ a` and `Σ a, β₂ a`. -/
+/-- A family of homeomorphisms {lean}`∀ a, β₁ a ≃ₜ β₂ a` induces a homeomorphism between
+{lean}`Σ a, β₁ a` and {lean}`Σ a, β₂ a`. -/
 def Homeomorph.sigmaCongrRight {α : Type*} {β₁ β₂ : α → Type*}
     [∀ a, TopologicalSpace (β₁ a)] [∀ a, TopologicalSpace (β₂ a)]
     (F : ∀ a, β₁ a ≃ₜ β₂ a) : (Σ a, β₁ a) ≃ₜ Σ a, β₂ a where
@@ -91,8 +98,8 @@ def Homeomorph.sigmaCongrRight {α : Type*} {β₁ β₂ : α → Type*}
   continuous_toFun := Continuous.sigma_map (f₁ := id) fun a ↦ (F a).continuous
   continuous_invFun := Continuous.sigma_map (f₁ := id) fun a ↦ (F a).symm.continuous
 
-/-- The underlying equivalence of `Homeomorph.sigmaCongrRight F` is `Equiv.sigmaCongrRight` of
-the underlying equivalences. -/
+/-- The underlying equivalence of {lean}`Homeomorph.sigmaCongrRight F` is
+{name}`Equiv.sigmaCongrRight` of the underlying equivalences. -/
 @[simp]
 theorem Homeomorph.sigmaCongrRight_toEquiv {α : Type*} {β₁ β₂ : α → Type*}
     [∀ a, TopologicalSpace (β₁ a)] [∀ a, TopologicalSpace (β₂ a)]
@@ -100,7 +107,7 @@ theorem Homeomorph.sigmaCongrRight_toEquiv {α : Type*} {β₁ β₂ : α → Ty
     (Homeomorph.sigmaCongrRight F).toEquiv = Equiv.sigmaCongrRight fun a ↦ (F a).toEquiv :=
   (rfl)
 
-/-- `Homeomorph.sigmaCongrRight F` applies `F a` on each summand `a`. -/
+/-- {lean}`Homeomorph.sigmaCongrRight F` applies $`F(a)` on each summand $`a`. -/
 @[simp]
 theorem Homeomorph.sigmaCongrRight_apply {α : Type*} {β₁ β₂ : α → Type*}
     [∀ a, TopologicalSpace (β₁ a)] [∀ a, TopologicalSpace (β₂ a)]
@@ -108,7 +115,7 @@ theorem Homeomorph.sigmaCongrRight_apply {α : Type*} {β₁ β₂ : α → Type
     Homeomorph.sigmaCongrRight F p = ⟨p.1, F p.1 p.2⟩ :=
   (rfl)
 
-/-- Bundled `Homeomorph.sigmaCongrRight` of identity homeomorphisms is the identity. -/
+/-- Bundled {name}`Homeomorph.sigmaCongrRight` of identity homeomorphisms is the identity. -/
 @[simp]
 theorem Homeomorph.sigmaCongrRight_refl {α : Type*} {β : α → Type*}
     [∀ a, TopologicalSpace (β a)] :
@@ -116,7 +123,7 @@ theorem Homeomorph.sigmaCongrRight_refl {α : Type*} {β : α → Type*}
       Homeomorph.refl (Σ a, β a) :=
   Homeomorph.ext fun p ↦ by simp
 
-/-- The inverse of `Homeomorph.sigmaCongrRight F` is `Homeomorph.sigmaCongrRight` of the
+/-- The inverse of {lean}`Homeomorph.sigmaCongrRight F` is {name}`Homeomorph.sigmaCongrRight` of the
 componentwise inverses. -/
 @[simp]
 theorem Homeomorph.sigmaCongrRight_symm {α : Type*} {β₁ β₂ : α → Type*}
@@ -125,7 +132,7 @@ theorem Homeomorph.sigmaCongrRight_symm {α : Type*} {β₁ β₂ : α → Type*
     (Homeomorph.sigmaCongrRight F).symm = Homeomorph.sigmaCongrRight fun a ↦ (F a).symm :=
   Homeomorph.ext fun _ ↦ rfl
 
-/-- Composing two `Homeomorph.sigmaCongrRight` homeomorphisms composes the component
+/-- Composing two {name}`Homeomorph.sigmaCongrRight` homeomorphisms composes the component
 homeomorphisms. -/
 @[simp]
 theorem Homeomorph.sigmaCongrRight_trans {α : Type*} {β₁ β₂ β₃ : α → Type*}
@@ -136,8 +143,8 @@ theorem Homeomorph.sigmaCongrRight_trans {α : Type*} {β₁ β₂ β₃ : α �
       Homeomorph.sigmaCongrRight fun a ↦ (F a).trans (G a) :=
   Homeomorph.ext fun p ↦ by simp
 
-/-- A subspace of a disjoint union `X ⊕ Y` is homeomorphic to the disjoint union of its parts in
-`X` and in `Y`: `Equiv.subtypeSum` as a homeomorphism. -/
+/-- A subspace of a disjoint union $`X \oplus Y` is homeomorphic to the disjoint union of its parts
+in {lean}`X` and in {lean}`Y`: {name}`Equiv.subtypeSum` as a homeomorphism. -/
 def Homeomorph.subtypeSum {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {p : X ⊕ Y → Prop} : {z // p z} ≃ₜ {x // p (.inl x)} ⊕ {y // p (.inr y)} :=
   -- Each summand is included by an open embedding, since `X` and `Y` are open in `X ⊕ Y`.
@@ -178,31 +185,31 @@ theorem Homeomorph.subtypeSum_symm_apply_inr {X Y : Type*} [TopologicalSpace X]
     (Homeomorph.subtypeSum (p := p)).symm (.inr y) = ⟨.inr y.val, y.property⟩ :=
   (rfl)
 
-/-- The underlying equivalence of `Homeomorph.subtypeSum` is `Equiv.subtypeSum`. -/
+/-- The underlying equivalence of {name}`Homeomorph.subtypeSum` is {name}`Equiv.subtypeSum`. -/
 @[simp]
 theorem Homeomorph.toEquiv_subtypeSum {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {p : X ⊕ Y → Prop} :
     (Homeomorph.subtypeSum (p := p)).toEquiv = Equiv.subtypeSum :=
   (rfl)
 
-/-- If `f` is eventually constant near `(x, y)`, then its slice `y' ↦ f (x, y')` is eventually
-equal to `f (x, y)` near `y`. -/
+/-- If {lean}`f` is eventually constant near $`(x, y)`, then its slice $`y' \mapsto f (x, y')` is
+eventually equal to {lean}`f (x, y)` near {lean}`y`. -/
 theorem Filter.EventuallyEq.prodMk_right_nhds {X Y A : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X × Y → A} {x : X} {y : Y} {a : A} (h : f =ᶠ[𝓝 (x, y)] fun _ ↦ a) :
     (fun y' ↦ f (x, y')) =ᶠ[𝓝 y] fun _ ↦ f (x, y) := by
   rw [h.self_of_nhds]
   exact h.comp_tendsto ((Continuous.prodMk_right x).tendsto y)
 
-/-- If `f` is eventually constant near `(x, y)`, then its slice `x' ↦ f (x', y)` is eventually
-equal to `f (x, y)` near `x`. -/
+/-- If {lean}`f` is eventually constant near $`(x, y)`, then its slice $`x' \mapsto f (x', y)` is
+eventually equal to {lean}`f (x, y)` near {lean}`x`. -/
 theorem Filter.EventuallyEq.prodMk_left_nhds {X Y A : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X × Y → A} {x : X} {y : Y} {a : A} (h : f =ᶠ[𝓝 (x, y)] fun _ ↦ a) :
     (fun x' ↦ f (x', y)) =ᶠ[𝓝 x] fun _ ↦ f (x, y) := by
   rw [h.self_of_nhds]
   exact h.comp_tendsto ((Continuous.prodMk_left y).tendsto x)
 
-/-- If `g` has a cluster point `b` along `l` and `f` tends to `a` along `l`, then `(a, b)` is a
-cluster point of `t ↦ (f t, g t)` along `l`. -/
+/-- If {lean}`g` has a cluster point {lean}`b` along {lean}`l` and {lean}`f` tends to {lean}`a`
+along {lean}`l`, then $`(a, b)` is a cluster point of $`t \mapsto (f t, g t)` along {lean}`l`. -/
 theorem MapClusterPt.prodMk_of_tendsto {α X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {l : Filter α} {f : α → X} {g : α → Y} {a : X} {b : Y} (hg : MapClusterPt b l g)
     (hf : Tendsto f l (𝓝 a)) : MapClusterPt (a, b) l fun t ↦ (f t, g t) := by
@@ -211,8 +218,8 @@ theorem MapClusterPt.prodMk_of_tendsto {α X Y : Type*} [TopologicalSpace X] [To
   exact ((mapClusterPt_iff_frequently.1 hg W hW).and_eventually (hf hU)).mono
     fun t ht ↦ hUW ⟨ht.2, ht.1⟩
 
-/-- A map `f : X × Y → X' × Y'` that is continuous on `univ ×ˢ S` and sends it into
-`univ ×ˢ S'` restricts to a continuous map `X × S → X' × S'`. -/
+/-- A map $`f : X \times Y \to X' \times Y'` that is continuous on {lean}`univ ×ˢ S` and sends it
+into {lean}`univ ×ˢ S'` restricts to a continuous map $`X \times S \to X' \times S'`. -/
 theorem ContinuousOn.continuous_restrict_univ_prod {X Y X' Y' : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace X'] [TopologicalSpace Y'] {S : Set Y} {S' : Set Y'}
     {f : X × Y → X' × Y'} (hf : ContinuousOn f (univ ×ˢ S))
@@ -222,9 +229,9 @@ theorem ContinuousOn.continuous_restrict_univ_prod {X Y X' Y' : Type*} [Topologi
     fun x ↦ ⟨mem_univ _, x.2.property⟩
   exact (continuous_fst.comp h).prodMk ((continuous_snd.comp h).subtype_mk hmaps)
 
-/-- If `g i : Z → A` tends jointly to a filter `la` at `z` along the filter `l` on the indices,
-then every set `s ∈ la` receives a common open neighbourhood `O` of `z` under `g i`, for all `i`
-eventually along `l`. -/
+/-- If $`g i : Z \to A` tends jointly to a filter {lean}`la` at {lean}`z` along the filter {lean}`l`
+on the indices, then every set $`s \in la` receives a common open neighbourhood $`O` of {lean}`z`
+under $`g(i)`, for all $`i` eventually along {lean}`l`. -/
 theorem Filter.Tendsto.exists_isOpen_eventually_mapsTo {κ Z A : Type*} [TopologicalSpace Z]
     {l : Filter κ} {z : Z} {g : κ → Z → A} {la : Filter A}
     (hg : Tendsto (fun x : κ × Z ↦ g x.1 x.2) (l ×ˢ 𝓝 z) la) {s : Set A} (hs : s ∈ la) :
@@ -237,30 +244,30 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Pairing with a fixed point `x` sends a filter `l` to `𝓝 x ×ˢ l`: the map `a ↦ (x, a)` tends
-to `𝓝 x ×ˢ l` along `l`. -/
+/-- Pairing with a fixed point {lean}`x` sends a filter {lean}`l` to {lean}`𝓝 x ×ˢ l`: the map
+$`a \mapsto (x, a)` tends to {lean}`𝓝 x ×ˢ l` along {lean}`l`. -/
 theorem tendsto_prodMk_right_nhds {α : Type*} (x : X) {l : Filter α} :
     Tendsto (fun a : α ↦ (x, a)) l (𝓝 x ×ˢ l) :=
   tendsto_const_nhds.prodMk tendsto_id
 
-/-- If `F` is continuous at every point `(x, u x)` with `x ∈ s` and `u` is continuous on `s`,
-then `x ↦ F (x, u x)` is continuous on `s`. -/
+/-- If {lean}`F` is continuous at every point {lean}`(x, u x)` with $`x \in s` and {lean}`u` is
+continuous on {lean}`s`, then {lean}`fun x ↦ F (x, u x)` is continuous on {lean}`s`. -/
 theorem continuousOn_comp_prodMk_of_continuousAt {Z : Type*} [TopologicalSpace Z]
     {F : X × Y → Z} {u : X → Y} {s : Set X} (hF : ∀ x ∈ s, ContinuousAt F (x, u x))
     (hu : ContinuousOn u s) : ContinuousOn (fun x ↦ F (x, u x)) s :=
   fun x hx ↦ (hF x hx).comp₂_continuousWithinAt continuousWithinAt_id (hu x hx)
 
-/-- If `F` is continuous at every point `(x, u x)` of the graph of a continuous map `u`, then
-`x ↦ F (x, u x)` is continuous. -/
+/-- If {lean}`F` is continuous at every point $`(x, u(x))` of the graph of a continuous map
+{lean}`u`, then {lean}`fun x ↦ F (x, u x)` is continuous. -/
 theorem continuous_comp_prodMk_of_continuousAt {Z : Type*} [TopologicalSpace Z] {F : X × Y → Z}
     {u : X → Y} (hF : ∀ x, ContinuousAt F (x, u x)) (hu : Continuous u) :
     Continuous fun x ↦ F (x, u x) :=
   continuousOn_univ.1 <|
     continuousOn_comp_prodMk_of_continuousAt (fun x _ ↦ hF x) hu.continuousOn
 
-/-- **The slices of a jointly continuous family are jointly continuous.** If the family
-`G : P × S → X → Z` is jointly continuous and its slice at `c : P` is `H`, that is
-`G (c, t) = H t` for every `t`, then `H` is jointly continuous. -/
+/-- *The slices of a jointly continuous family are jointly continuous.* If the family
+$`G : P \times S \to X \to Z` is jointly continuous and its slice at $`c : P` is {lean}`H`, that is
+$`G(c, t) = H(t)` for every $`t`, then {lean}`H` is jointly continuous. -/
 theorem continuous_uncurry_of_eq {P S Z : Type*} [TopologicalSpace P] [TopologicalSpace S]
     [TopologicalSpace Z] {G : P × S → X → Z} {H : S → X → Z} {c : P}
     (hG : Continuous (Function.uncurry G)) (hc : ∀ t, G (c, t) = H t) :
@@ -270,8 +277,8 @@ theorem continuous_uncurry_of_eq {P S Z : Type*} [TopologicalSpace P] [Topologic
   rw [h]
   exact hG.comp (by fun_prop)
 
-/-- If `f (s, t) = g t` for `s ≤ a`, then `f` agrees with `(s, t) ↦ g t` near every point with
-`s < a`. -/
+/-- If $`f(s, t) = g(t)` for $`s \le a`, then {lean}`f` agrees with $`(s, t) \mapsto g t` near every
+point with $`s < a`. -/
 theorem eventuallyEq_comp_snd_of_lt {α E : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {f : α × Y → E} {g : Y → E} {a : α}
     (h : ∀ s ≤ a, ∀ t, f (s, t) = g t) {z : α × Y} (hz : z.1 < a) :
@@ -279,8 +286,8 @@ theorem eventuallyEq_comp_snd_of_lt {α E : Type*} [TopologicalSpace α] [Linear
   Filter.eventually_of_mem ((isOpen_lt continuous_fst continuous_const).mem_nhds
     (show z ∈ {w : α × Y | w.1 < a} from hz)) fun w hw ↦ h w.1 (le_of_lt hw) w.2
 
-/-- If `f (s, t) = g t` for `s ≥ a`, then `f` agrees with `(s, t) ↦ g t` near every point with
-`s > a`. -/
+/-- If $`f(s, t) = g(t)` for $`s \ge a`, then {lean}`f` agrees with $`(s, t) \mapsto g t` near every
+point with $`s > a`. -/
 theorem eventuallyEq_comp_snd_of_gt {α E : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {f : α × Y → E} {g : Y → E} {a : α}
     (h : ∀ s, a ≤ s → ∀ t, f (s, t) = g t) {z : α × Y} (hz : a < z.1) :
@@ -323,12 +330,13 @@ theorem interior_preimage_snd (s : Set Y) :
     interior (Prod.snd ⁻¹' s : Set (X × Y)) = Prod.snd ⁻¹' interior s :=
   (isOpenMap_snd.preimage_interior_eq_interior_preimage continuous_snd s).symm
 
-/-- A vertical line `{x} × Y` through a non-isolated point `x` has empty interior. -/
+/-- A vertical line $`\{x\} \times Y` through a non-isolated point {lean}`x` has empty interior. -/
 theorem interior_preimage_fst_singleton (x : X) [NeBot (𝓝[≠] x)] :
     interior (Prod.fst ⁻¹' {x} : Set (X × Y)) = ∅ := by
   rw [interior_preimage_fst, interior_singleton, preimage_empty]
 
-/-- A horizontal line `X × {y}` through a non-isolated point `y` has empty interior. -/
+/-- A horizontal line $`X \times \{y\}` through a non-isolated point {lean}`y` has empty interior.
+-/
 theorem interior_preimage_snd_singleton (y : Y) [NeBot (𝓝[≠] y)] :
     interior (Prod.snd ⁻¹' {y} : Set (X × Y)) = ∅ := by
   rw [interior_preimage_snd, interior_singleton, preimage_empty]

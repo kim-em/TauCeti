@@ -8,25 +8,32 @@ module
 public import TauCeti.Topology.CategoryTheory.Groupoid.OneObject.ClassifyingSpace
 public import TauCeti.Topology.CategoryTheory.Groupoid.Pair.ClassifyingSpace
 import TauCeti.Topology.CategoryTheory.Groupoid.Pair.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological bar projection
 
-The topologically enriched bar construction of a group uses the existing topological nerves:
-the total simplicial space is `topologicalNerve (Codiscrete G)`, and its base is
-`topologicalNerve (SingleObj G)`. The pair-groupoid coordinates are homogeneous tuples.
-The functor `projection` sends the unique arrow `x → y` to `y⁻¹ * x`; its nerve divides out
-simultaneous left translation, with the quotient topology in every degree.
+The topologically enriched bar construction of a group uses the existing topological nerves: the
+total simplicial space is $`\operatorname{topologicalNerve}(\operatorname{Codiscrete}(G))`, and its
+base is $`\operatorname{topologicalNerve}(\operatorname{SingleObj}(G))`. The pair-groupoid
+coordinates are homogeneous tuples. The functor
+{forward (full := TauCeti.TopologicalBar.projection)}`projection` sends the unique arrow $`x \to y`
+to $`y^{-1} \cdot x`; its nerve divides out simultaneous left translation, with the quotient
+topology in every degree.
 
-Its thin realization `realizationProjection` is a quotient map between the canonical thin
-classifying spaces `thinClassifyingSpace (Codiscrete G)` and
-`thinClassifyingSpace (SingleObj G)`. The homogeneous total space is contractible by the
-pair-groupoid contraction. These constructions require only a topological group;
+Its thin realization
+{forward (full := TauCeti.TopologicalBar.realizationProjection)}`realizationProjection` is a
+quotient map between the canonical thin classifying spaces
+$`\operatorname{thinClassifyingSpace}(\operatorname{Codiscrete}(G))` and
+$`\operatorname{thinClassifyingSpace}(\operatorname{SingleObj}(G))`. The homogeneous total space is
+contractible by the pair-groupoid contraction. These constructions require only a topological group;
 well-pointedness enters the universal principal bundle theorem.
 
 ## References
 
-* J. P. May, *A Concise Course in Algebraic Topology*, Chapter 16, §5, p. 128,
+* J. P. May, _A Concise Course in Algebraic Topology_, Chapter 16, §5, p. 128,
   and Chapter 23, §8, pp. 200–201.
 -/
 
@@ -42,7 +49,7 @@ namespace TauCeti.TopologicalBar
 variable (G : Type u) [Group G]
 
 /-- The homogeneous bar projection. The inverse in the coordinate function accounts for
-Mathlib's convention `h ≫ g = g * h` in `SingleObj G`. -/
+Mathlib's convention $`h \gg g = g \cdot h` in {lean}`SingleObj G`. -/
 def projection : Codiscrete G ⥤ SingleObj G :=
   SingleObj.differenceFunctor (fun x : Codiscrete G ↦ x.as⁻¹)
 
@@ -87,7 +94,7 @@ theorem projection_naturality (f : G →* H) :
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- The bar projection is continuous on total arrows, where it sends an arrow
-from `x` to `y` to `y⁻¹ * x`. -/
+from $`x` to $`y` to $`y^{-1} \cdot x`. -/
 theorem continuous_mapTotal_projection : Continuous (projection G).toPrefunctor.mapTotal := by
   apply (OneObjectGroupoid.continuous_mapTotal_iff G _).mpr
   simpa only [Pi.mul_def, Pi.inv_def, Function.comp_def, PairGroupoid.arrowHomeomorph_apply,
@@ -95,7 +102,7 @@ theorem continuous_mapTotal_projection : Continuous (projection G).toPrefunctor.
     (continuous_fst.comp (PairGroupoid.arrowHomeomorph G).continuous).inv.mul
       (continuous_snd.comp (PairGroupoid.arrowHomeomorph G).continuous)
 
-/-- The normalized homogeneous lift of a string of group arrows. Its first vertex is `1`. -/
+/-- The normalized homogeneous lift of a string of group arrows. Its first vertex is $`1`. -/
 def normalizedLift (n : ℕ) : C(ComposableArrows (SingleObj G) n,
     ComposableArrows (Codiscrete G) n) where
   toFun F := (PairGroupoid.nerveHomeomorph G n).symm
@@ -141,7 +148,7 @@ theorem isQuotientMap_mapComposableArrows_obj_projection (n : ℕ) :
     (ComposableArrows.continuous_mapComposableArrows_obj (continuous_mapTotal_projection G))
     (projection_normalizedLift G n)
 
-/-- The simplicial homogeneous bar projection. Both nerves lie in `TopCat` even though
+/-- The simplicial homogeneous bar projection. Both nerves lie in {name}`TopCat` even though
 the native pair and one-object categories have different morphism universes. -/
 def simplicialProjection : topologicalNerve (Codiscrete G) ⟶
     topologicalNerve (SingleObj G) where

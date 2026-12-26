@@ -8,20 +8,23 @@ module
 public import TauCeti.Topology.CategoryTheory.CoarseSpace
 public import TauCeti.Topology.CategoryTheory.Functor.IsomorphismClasses
 public import TauCeti.Topology.CategoryTheory.Nerve.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated open and closed restrictions of classifying spaces
 
-For a groupoid `C` with continuous source, let `P` be an isomorphism-invariant property of
-objects. In every degree, the nerve of the full restriction to `P` is precisely the part
-of the nerve whose coarse image lies in the image of `P`. If `P` is open, realization of
-this inclusion is an open embedding, and its range is exactly the preimage of that coarse
-subset. `CategoryTheory.ObjectProperty.fatClassifyingSpaceRestrictionHomeomorph` identifies
-this preimage, with its subspace topology, with the fat classifying space of the restriction.
-If `P` is closed, realization of the inclusion is instead a closed embedding with the same range
-(`CategoryTheory.ObjectProperty.isClosedEmbedding_fatClassifyingSpaceMap_ι`), and the coarse
-space of the restriction is the closed subspace of the coarse space over the image of `P`
-(`CategoryTheory.ObjectProperty.isClosedEmbedding_isomorphismClasses_map_ι`).
+For a groupoid $`C` with continuous source, let $`P` be an isomorphism-invariant property of
+objects. In every degree, the nerve of the full restriction to $`P` is precisely the part of the
+nerve whose coarse image lies in the image of $`P`. If $`P` is open, realization of this inclusion
+is an open embedding, and its range is exactly the preimage of that coarse subset.
+{forward}`CategoryTheory.ObjectProperty.fatClassifyingSpaceRestrictionHomeomorph` identifies this
+preimage, with its subspace topology, with the fat classifying space of the restriction. If $`P` is
+closed, realization of the inclusion is instead a closed embedding with the same range
+({forward}`CategoryTheory.ObjectProperty.isClosedEmbedding_fatClassifyingSpaceMap_ι`), and the
+coarse space of the restriction is the closed subspace of the coarse space over the image of $`P`
+({forward}`CategoryTheory.ObjectProperty.isClosedEmbedding_isomorphismClasses_map_ι`).
 
 No properness, étaleness, effectiveness or continuity of composition is needed here.
 The closed statement identifies the fat classifying space of a closed saturated restriction, such
@@ -29,13 +32,13 @@ as a closed union of faces, as a closed subspace. It supplies no neighbourhood-d
 for that pair.
 
 The realization arguments use the augmented open-subspace and closed-subspace theorems in
-`TauCeti.AlgebraicTopology.FatRealization`, as in the action-groupoid specialization
-`TauCeti.Topology.CategoryTheory.ActionGroupoid.Restrict` of the open case.
+{module}`TauCeti.AlgebraicTopology.FatRealization`, as in the action-groupoid specialization
+{module -checked}`TauCeti.Topology.CategoryTheory.ActionGroupoid.Restrict` of the open case.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Section 3.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* G. Segal, _Classifying spaces and spectral sequences_, Section 3.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public noncomputable section
@@ -89,7 +92,7 @@ theorem isOpenEmbedding_fatClassifyingSpaceMap_ι (hP : IsOpen {x | P x}) :
 
 omit [IsGroupoid C] [TopologicalSpace (Quiver.Total C)] in
 /-- The coarse space of a saturated closed full subcategory is a closed subspace of the coarse
-space. Its image consists of the classes of objects satisfying `P`. -/
+space. Its image consists of the classes of objects satisfying {lean}`P`. -/
 theorem isClosedEmbedding_isomorphismClasses_map_ι (hP : IsClosed {x | P x}) :
     IsClosedEmbedding (X := Quotient (isIsomorphicSetoid P.FullSubcategory))
       (Y := Quotient (isIsomorphicSetoid C)) (isomorphismClasses.map P.ι.toCatHom) :=

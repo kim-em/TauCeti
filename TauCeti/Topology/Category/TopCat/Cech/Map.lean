@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Category.TopCat.Cech.Refinement
 import all TauCeti.Topology.Category.TopCat.Cech.Diagram
 
+set_option doc.verso true
+
 /-!
 # Maps of topological Čech diagrams
 
@@ -21,7 +23,7 @@ functor to a Čech diagram, in particular the fundamental-groupoid van Kampen co
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 -/
 
 public section

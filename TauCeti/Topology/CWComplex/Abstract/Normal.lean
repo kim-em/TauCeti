@@ -9,24 +9,30 @@ public import TauCeti.Topology.Category.TopCat.Limits.Basic
 public import TauCeti.Topology.Category.TopCat.Normal
 public import TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding
 public import TauCeti.Topology.Separation.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW complexes on normal spaces are normal
 
-For a morphism `f : X ⟶ Y` of `TopCat`, `c : TopCat.RelativeCWComplex f` presents `Y` as the
-sequential colimit of stages starting at `X`, each obtained by attaching disks along boundary
-spheres. This file proves that `Y` is normal when `X` is (`TopCat.RelativeCWComplex.normalSpace`),
-and hence every categorical CW complex is normal (`TopCat.CWComplex.normalSpace`). At each step,
-the coproduct of attached disks is normal via `TopCat.sigmaCofanIsColimit` and `Sigma.normalSpace`,
-so `TauCeti.TopCat.normalSpace_of_isPushout` (`HomotopicalAlgebra.AttachCells.normalSpace`) and
-`TauCeti.TopCat.normalSpace_of_isColimit` (`HomotopicalAlgebra.RelativeCellComplex.normalSpace`)
-propagate normality along the closed stage inclusions.
+For a morphism $`f : X \longrightarrow Y` of {name}`TopCat`, $`c` : {name}`TopCat.RelativeCWComplex`
+$`f` presents $`Y` as the sequential colimit of stages starting at $`X`, each obtained by attaching
+disks along boundary spheres. This file proves that $`Y` is normal when $`X` is
+({forward}`TopCat.RelativeCWComplex.normalSpace`), and hence every categorical CW complex is normal
+({forward}`TopCat.CWComplex.normalSpace`). At each step, the coproduct of attached disks is normal
+via {name}`TopCat.sigmaCofanIsColimit` and {name}`Sigma.normalSpace`, so
+{name}`TauCeti.TopCat.normalSpace_of_isPushout`
+({forward}`HomotopicalAlgebra.AttachCells.normalSpace`) and
+{name}`TauCeti.TopCat.normalSpace_of_isColimit`
+({forward}`HomotopicalAlgebra.RelativeCellComplex.normalSpace`) propagate normality along the closed
+stage inclusions.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Proposition A.3.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section
@@ -62,8 +68,9 @@ variable {α : ℕ → Type t} {A B : (n : ℕ) → α n → TopCat.{u}}
   {basicCell : (n : ℕ) → (i : α n) → A n i ⟶ B n i} {X Y : TopCat.{u}} {f : X ⟶ Y}
   (c : RelativeCellComplex.{u} basicCell f)
 
-/-- A sequential relative cell complex `f : X ⟶ Y` in `TopCat` on a normal space `X` has a normal
-target `Y`, provided its basic cells are closed embeddings into normal spaces. -/
+/-- A sequential relative cell complex $`f : X \longrightarrow Y` in {name}`TopCat` on a normal
+space {lean}`X` has a normal target {lean}`Y`, provided its basic cells are closed embeddings into
+normal spaces. -/
 theorem normalSpace [NormalSpace X] [∀ n i, NormalSpace (B n i)]
     (hc : ∀ s : c.Cells, IsClosedEmbedding (basicCell s.j s.i)) : NormalSpace Y := by
   have _ (n : ℕ) : NormalSpace (c.F.obj n) := by
@@ -79,13 +86,13 @@ end HomotopicalAlgebra
 
 namespace TopCat
 
-/-- **A relative CW complex on a normal space is normal.** -/
+/-- *A relative CW complex on a normal space is normal.* -/
 theorem RelativeCWComplex.normalSpace {X Y : TopCat.{u}} {f : X ⟶ Y} (c : RelativeCWComplex f)
     [NormalSpace X] : NormalSpace Y :=
   HomotopicalAlgebra.RelativeCellComplex.normalSpace c
     fun s ↦ TauCeti.TopCat.isClosedEmbedding_diskBoundaryInclusion s.j
 
-/-- **A CW complex is normal.** -/
+/-- *A CW complex is normal.* -/
 theorem CWComplex.normalSpace {X : TopCat.{u}} (c : CWComplex X) : NormalSpace X :=
   RelativeCWComplex.normalSpace c
 

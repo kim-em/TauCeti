@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.EMetricSpace.Defs
 
+set_option doc.verso true
+
 /-!
 # Preconnected subsets of extended pseudometric spaces
 
@@ -26,8 +28,9 @@ open scoped ENNReal
 namespace IsPreconnected
 
 /-- In a preconnected subset of an extended pseudometric space, any two points are at finite
-distance. This is Mathlib's `IsPreconnected.edist_ne_top` with `EMetricSpace` weakened to
-`PseudoEMetricSpace`. -/
+distance. This is Mathlib's
+{name (scope := "Mathlib.Topology.Connected.HausdorffMeasure")}`IsPreconnected.edist_ne_top` with
+{name}`EMetricSpace` weakened to {name}`PseudoEMetricSpace`. -/
 theorem edist_ne_top' {X : Type*} [PseudoEMetricSpace X] {s : Set X}
     (hs : IsPreconnected s) {x y : X} (hx : x ∈ s) (hy : y ∈ s) : edist x y ≠ ∞ := by
   rw [edist_comm, ← lt_top_iff_ne_top, ← Metric.mem_eball]

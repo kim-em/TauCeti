@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.FittingIdeal.ColengthDvd
 public import TauCeti.Topology.Algebra.Valued.NormedValued
 
+set_option doc.verso true
+
 /-!
 # The supremum of product colength bounds over a densely normed ultrametric field
 
-For an element `a` of the ring of integers, the norms of admissible colength bounds for the
-product submodule `(a) × 𝔪` have supremum `‖a‖`.
+For an element $`a` of the ring of integers, the norms of admissible colength bounds for the
+product submodule $`(a) \times \mathfrak{m}` have supremum $`\|a\|`.
 -/
 
 public section
@@ -21,7 +23,7 @@ open IsLocalRing Submodule
 open scoped NormedField Valued
 
 /-- In any presentation of the ring of integers of a densely normed ultrametric field, admissible
-colength bounds for `(a) × 𝔪` have norms with supremum the norm of `a`. -/
+colength bounds for $`(a) \times \mathfrak{m}` have norms with supremum the norm of {lean}`a`. -/
 theorem Valuation.Integers.isLUB_norm_colengthDvd_top_prod_span_maximalIdeal {K O : Type*}
     [DenselyNormedField K] [IsUltrametricDist K] [CommRing O]
     [Algebra O K] (hv : (NormedField.valuation (K := K)).Integers O) (a : O) :
@@ -58,7 +60,7 @@ theorem Valuation.Integers.isLUB_norm_colengthDvd_top_prod_span_maximalIdeal {K 
     (IsLUB.mul_left (_root_.norm_nonneg (algebraMap O K a)) hunit)
 
 /-- In the integer subring of a densely normed ultrametric field the norms of the colength
-bounds for `(a) × 𝓂[K]` have supremum `‖a‖`. -/
+bounds for $`(a) \times \mathcal{m}[K]` have supremum $`\|a\|`. -/
 theorem Valued.integer.isLUB_norm_colengthDvd_top_prod_span_maximalIdeal {K : Type*}
     [DenselyNormedField K] [IsUltrametricDist K] (a : 𝒪[K]) :
     IsLUB ((fun z : 𝒪[K] ↦ ‖(z : K)‖) '' {z |

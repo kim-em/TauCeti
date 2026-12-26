@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact support of real and imaginary parts
 
 The real and imaginary parts of a compactly supported complex-valued function are compactly
-supported, as instances of Mathlib's `HasCompactSupport.comp_left`, since `Complex.re` and
-`Complex.im` vanish at `0`.
+supported, as instances of Mathlib's {name}`HasCompactSupport.comp_left`, since {name}`Complex.re`
+and {name}`Complex.im` vanish at $`0`.
 
 ## Main results
 
-* `HasCompactSupport.re`, `HasCompactSupport.im`: the real and imaginary parts of a compactly
-  supported function `X → ℂ` are compactly supported.
+* {forward}`HasCompactSupport.re`, {forward}`HasCompactSupport.im`: the real and imaginary parts of
+  a compactly supported function $`X \to \mathbb{C}` are compactly supported.
 -/
 
 public section

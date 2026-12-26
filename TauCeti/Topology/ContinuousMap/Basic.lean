@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about continuous maps
 
-For a nontrivial space `Y`, the space `C(X, Y)` of continuous maps is a subsingleton exactly when
-`X` is empty (`TauCeti.subsingleton_continuousMap_iff_isEmpty`). In particular, for a nontrivial
-topological ring `R`, the ring `C(X, R)` is the zero ring exactly when `X` is empty.
+For a nontrivial space $`Y`, the space $`C(X, Y)` of continuous maps is a subsingleton exactly when
+$`X` is empty ({forward}`TauCeti.subsingleton_continuousMap_iff_isEmpty`). In particular, for a
+nontrivial topological ring $`R`, the ring $`C(X, R)` is the zero ring exactly when $`X` is empty.
 
-The iterates `φ^[n]` of a continuous self-map `φ`, as continuous maps, compose by adding the
-numbers of iterations (`ContinuousMap.mk_iterate_comp_mk_iterate`).
+The iterates $`\varphi^n` of a continuous self-map $`\varphi`, as continuous maps, compose by adding
+the numbers of iterations ({forward}`ContinuousMap.mk_iterate_comp_mk_iterate`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- For a nontrivial space `Y`, the continuous maps `X → Y` form a subsingleton exactly when `X` is
-empty. -/
+/-- For a nontrivial space {lean}`Y`, the continuous maps $`X \to Y` form a subsingleton exactly
+when {lean}`X` is empty. -/
 @[simp]
 theorem subsingleton_continuousMap_iff_isEmpty {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [Nontrivial Y] : Subsingleton C(X, Y) ↔ IsEmpty X :=
@@ -34,8 +37,8 @@ end TauCeti
 
 namespace ContinuousMap
 
-/-- The composite of the iterates `φ^[m]` and `φ^[n]` of a continuous self-map `φ`, as continuous
-maps, is the iterate `φ^[m + n]`. -/
+/-- The composite of the iterates $`\varphi^m` and $`\varphi^n` of a continuous self-map {lean}`φ`,
+as continuous maps, is the iterate {lean}`φ^[m + n]`. -/
 theorem mk_iterate_comp_mk_iterate {X : Type*} [TopologicalSpace X] (φ : C(X, X)) (m n : ℕ) :
     (⟨φ^[m], φ.continuous.iterate m⟩ : C(X, X)).comp ⟨φ^[n], φ.continuous.iterate n⟩ =
       ⟨φ^[m + n], φ.continuous.iterate (m + n)⟩ :=

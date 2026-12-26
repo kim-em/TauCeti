@@ -10,28 +10,32 @@ public import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual action of a quotient group on an orbit space
 
-Let a group `G` with separately continuous multiplication act on a space `X`, and let `N` be a
-normal subgroup of `G`. The quotient group `G ⧸ N` acts on the orbit space `X ⧸ N` by
-`[g] • [x] = [g • x]` (`MulAction.orbitRel.Quotient.instMulActionQuotientGroup`). This file shows
-that this residual action inherits properness from the action of `G`. Its continuity
-(`MulAction.orbitRel.Quotient.continuousSMul_quotientGroup`) is proved in
-`TauCeti.Topology.Algebra.GroupAction.Quotient`.
+Let a group $`G` with separately continuous multiplication act on a space $`X`, and let $`N` be a
+normal subgroup of $`G`. The quotient group $`G / N` acts on the orbit space $`X / N` by
+$`[g] \cdot [x] = [g \cdot x]` ({name}`MulAction.orbitRel.Quotient.instMulActionQuotientGroup`).
+This file shows that this residual action inherits properness from the action of $`G`. Its
+continuity ({name}`MulAction.orbitRel.Quotient.continuousSMul_quotientGroup`) is proved in
+{module}`TauCeti.Topology.Algebra.GroupAction.Quotient`.
 
-If `G` acts properly on a weakly locally compact space `X` and `N` is closed, then
-`G ⧸ N` acts properly on `X ⧸ N` (`MulAction.orbitRel.Quotient.properSMul_quotientGroup`). The
-orbit space is Hausdorff, since the closed subgroup `N` acts properly
-(`t2Space_quotient_mulAction_of_properSMul`), and weakly locally compact, so properness is tested
-on compact sets (`MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty`). Every compact
-set `U'` of `X ⧸ N` is the image of a compact set `U` of `X`, the intersection of the preimage of
-`U'` with a compact set whose image covers `U'` (`IsOpenMap.exists_isCompact_image_eq`). For
-compact sets `U` and `V` of `X` with images `U'` and `V'`, the elements `[g]` with
-`[g] • U' ∩ V' ≠ ∅` are the images of the elements `h` with `h • U ∩ V ≠ ∅`: if `n • g • u = v`
-with `n ∈ N`, then `h = n g` has the same image as `g`. These form a compact set because `G`
-acts properly, so their image in `G ⧸ N` is compact.
+If $`G` acts properly on a weakly locally compact space $`X` and $`N` is closed, then $`G / N` acts
+properly on $`X / N` ({forward}`MulAction.orbitRel.Quotient.properSMul_quotientGroup`). The orbit
+space is Hausdorff, since the closed subgroup $`N` acts properly
+({name}`t2Space_quotient_mulAction_of_properSMul`), and weakly locally compact, so properness is
+tested on compact sets ({name}`MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty`). Every
+compact set $`U'` of $`X / N` is the image of a compact set $`U` of $`X`, the intersection of the
+preimage of $`U'` with a compact set whose image covers $`U'`
+({name}`IsOpenMap.exists_isCompact_image_eq`). For compact sets $`U` and $`V` of $`X` with images
+$`U'` and $`V'`, the elements $`[g]` with $`[g] \cdot U' \cap V' \ne \emptyset` are the images of
+the elements $`h` with $`h \cdot U \cap V \ne \emptyset`: if $`n \cdot g \cdot u = v` with
+$`n \in N`, then $`h = n g` has the same image as $`g`. These form a compact set because $`G` acts
+properly, so their image in $`G / N` is compact.
 
 This is the topological input for reduction in stages: a Lie group acting properly on a regular
 level, reduced first by a closed normal subgroup, leaves a proper action of the quotient group on
@@ -40,11 +44,11 @@ for the second stage; freeness and smoothness of the residual action are supplie
 
 ## Main results
 
-* `MulAction.orbitRel.Quotient.properSMul_quotientGroup`: the residual action is proper.
+* {forward}`MulAction.orbitRel.Quotient.properSMul_quotientGroup`: the residual action is proper.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter III, §4 (proper actions and their quotients).
+* N. Bourbaki, _General Topology_, Chapter III, §4 (proper actions and their quotients).
 * J. E. Marsden, G. Misiołek, J.-P. Ortega, M. Perlmutter, T. S. Ratiu, *Hamiltonian Reduction by
   Stages*, Lecture Notes in Mathematics 1913, Springer, 2007, Chapter 5 (the residual action in
   reduction by a normal subgroup).
@@ -59,13 +63,14 @@ namespace MulAction.orbitRel.Quotient
 variable {G X : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
   (N : Subgroup G) [N.Normal]
 
-/-- **The residual action is proper.** If a group `G` with separately continuous multiplication
-acts properly on a weakly locally compact space `X`, then for a closed normal subgroup `N` the
-quotient group `G ⧸ N` acts properly on the orbit space `X ⧸ N` by `[g] • [x] = [g • x]`. -/
-@[to_additive /-- **The residual action is proper.** If an additive group `G` with separately
-continuous addition acts properly on a weakly locally compact space `X`, then for a closed normal
-subgroup `N` the quotient group `G ⧸ N` acts properly on the orbit space `X ⧸ N` by
-`[g] +ᵥ [x] = [g +ᵥ x]`. -/]
+/-- *The residual action is proper.* If a group {lean}`G` with separately continuous multiplication
+acts properly on a weakly locally compact space {lean}`X`, then for a closed normal subgroup
+{lean}`N` the quotient group $`G / N` acts properly on the orbit space $`X / N` by
+$`[g] \cdot [x] = [g \cdot x]`. -/
+@[to_additive /-- *The residual action is proper.* If an additive group {lean}`G` with separately
+continuous addition acts properly on a weakly locally compact space {lean}`X`, then for a closed
+normal subgroup {lean}`N` the quotient group $`G / N` acts properly on the orbit space $`X / N` by
+$`[g] +_v [x] = [g +_v x]`. -/]
 instance properSMul_quotientGroup [SeparatelyContinuousMul G] [ProperSMul G X]
     [WeaklyLocallyCompactSpace X] [IsClosed (N : Set G)] :
     ProperSMul (G ⧸ N) (orbitRel.Quotient N X) := by

@@ -9,55 +9,60 @@ public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent covers: gluing maps, products, compact subsets and compact generation
 
-A space `X` carries the topology coherent with a family of subsets `S i`
-(`Topology.IsCoherentWith (Set.range S)`) when a set is open as soon as its trace on each `S i` is
-open in `S i`. The union of the skeleta of a CW complex carries such a topology, and so does any
-space covered by a family of subsets each point has a neighbourhood in.
+A space $`X` carries the topology coherent with a family of subsets $`S(i)`
+({name}`Topology.IsCoherentWith` ({name}`Set.range` $`S`)) when a set is open as soon as its trace
+on each $`S(i)` is open in $`S(i)`. The union of the skeleta of a CW complex carries such a
+topology, and so does any space covered by a family of subsets each point has a neighbourhood in.
 
-When the `S i` cover `X`, this file records four consequences.
+When the $`S(i)` cover $`X`, this file records four consequences.
 
-* Continuous maps on the `S i` which agree on overlaps glue to a continuous map on `X`
-  (`ContinuousMap.liftCoherent`). This is the coherent analogue of Mathlib's
-  `ContinuousMap.liftCover`, which asks instead that every point have a neighbourhood in some
-  `S i`.
-* If `Z` is locally compact, then `Z × X` carries the topology coherent with the products
-  `Z × S i` (`Topology.IsCoherentWith.univ_prod`). In particular, with `Z` the unit interval,
-  homotopies defined on the `S i` and agreeing on overlaps glue to a homotopy on `X`.
-* If `X` and `Z` are the unions of increasing sequences `A n` and `B n` of locally compact
-  subspaces and carry the topologies coherent with them, then `X × Z` carries the topology
-  coherent with the products `A n ×ˢ B n` (`Topology.IsCoherentWith.prod`), although neither
-  factor need be locally compact. Around a point of a set whose traces on the `A n ×ˢ B n` are
-  open, the tube lemma and the local compactness of the `A n` and `B n` grow compact
-  neighbourhoods `P k ×ˢ Q k` inside it stage by stage
-  (`TauCeti.exists_mem_nhdsSetWithin_isCompact_prod_subset`). The unions of the `P k` and of the
-  `Q k` are open, as each `P k` is a neighbourhood of the previous one within an `A n`
-  (`Topology.IsCoherentWith.isOpen_iUnion_of_mem_nhdsSetWithin`). This is Hatcher's argument for
-  products of CW complexes with countably many cells.
-* If `X` is `T1` and the cover is an increasing sequence `A 0 ⊆ A 1 ⊆ ⋯`, every compact subset
-  of `X` lies in some `A n` (`Topology.IsCoherentWith.exists_subset_of_isCompact`), so maps from
-  compact spaces factor through a finite stage.
+* Continuous maps on the $`S(i)` which agree on overlaps glue to a continuous map on $`X`
+  ({forward}`ContinuousMap.liftCoherent`). This is the coherent analogue of Mathlib's
+  {name}`ContinuousMap.liftCover`, which asks instead that every point have a neighbourhood in some
+  $`S(i)`.
+* If $`Z` is locally compact, then $`Z \times X` carries the topology coherent with the products
+  $`Z \times S i` ({forward}`Topology.IsCoherentWith.univ_prod`). In particular, with $`Z` the unit
+  interval, homotopies defined on the $`S(i)` and agreeing on overlaps glue to a homotopy on $`X`.
+* If $`X` and $`Z` are the unions of increasing sequences $`A(n)` and $`B(n)` of locally compact
+  subspaces and carry the topologies coherent with them, then $`X \times Z` carries the topology
+  coherent with the products $`A(n) \times B(n)` ({forward}`Topology.IsCoherentWith.prod`), although
+  neither factor need be locally compact. Around a point of a set whose traces on the
+  $`A(n) \times B(n)` are open, the tube lemma and the local compactness of the $`A(n)` and $`B(n)`
+  grow compact neighbourhoods $`P(k) \times Q(k)` inside it stage by stage
+  ({name}`TauCeti.exists_mem_nhdsSetWithin_isCompact_prod_subset`). The unions of the $`P(k)` and of
+  the $`Q(k)` are open, as each $`P(k)` is a neighbourhood of the previous one within an $`A(n)`
+  ({forward}`Topology.IsCoherentWith.isOpen_iUnion_of_mem_nhdsSetWithin`). This is Hatcher's
+  argument for products of CW complexes with countably many cells.
+* If $`X` is $`T_1` and the cover is an increasing sequence $`A 0 \subseteq A 1 \subseteq \cdots`,
+  every compact subset of $`X` lies in some $`A(n)`
+  ({forward}`Topology.IsCoherentWith.exists_subset_of_isCompact`), so maps from compact spaces
+  factor through a finite stage.
 
-The covering hypothesis cannot be dropped in the second statement: points outside every `S i`
-form an open discrete subspace of `X`, while their products with `Z` need not be discrete.
+The covering hypothesis cannot be dropped in the second statement: points outside every $`S(i)`
+form an open discrete subspace of $`X`, while their products with $`Z` need not be discrete.
 
 A space carrying the topology coherent with compactly generated subspaces is compactly generated
-(`Topology.IsCoherentWith.uCompactlyGeneratedSpace`). With the third statement, the product of two
-`k_ω`-spaces, unions of increasing sequences of compact Hausdorff subspaces carrying the topologies
-coherent with them, is compactly generated.
+({forward}`Topology.IsCoherentWith.uCompactlyGeneratedSpace`). With the third statement, the product
+of two $`k_{\omega}`-spaces, unions of increasing sequences of compact Hausdorff subspaces carrying
+the topologies coherent with them, is compactly generated.
 
-Finally, a set is closed as soon as it meets every member of the family in a closed subset of `X`
-(`Topology.IsCoherentWith.isClosed_of_forall_isClosed_inter`), a restatement of
-`Topology.IsCoherentWith.isClosed_iff` with intersections in place of preimages in the subtypes.
+Finally, a set is closed as soon as it meets every member of the family in a closed subset of $`X`
+({forward}`Topology.IsCoherentWith.isClosed_of_forall_isClosed_inter`), a restatement of
+{name}`Topology.IsCoherentWith.isClosed_iff` with intersections in place of preimages in the
+subtypes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Appendix, Theorem A.6.
-* S. P. Franklin and B. V. Smith Thomas, *A survey of `k_ω`-spaces*, Topology Proc. 2 (1977),
-  111–124.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Appendix, Theorem A.6.
+* S. P. Franklin and B. V. Smith Thomas, _A survey of $`k_{\omega}`-spaces_, Topology Proc. 2
+  (1977), 111–124.
 -/
 
 public section
@@ -70,9 +75,9 @@ variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {ι : Type*} {S
 
 namespace Topology.IsCoherentWith
 
-/-- **Products with a locally compact space.** If `X` carries the topology coherent with a cover
-`S i` and `Z` is locally compact, then `Z × X` carries the topology coherent with the products
-`Z × S i`. -/
+/-- *Products with a locally compact space.* If {lean}`X` carries the topology coherent with a cover
+$`S(i)` and {lean}`Z` is locally compact, then $`Z \times X` carries the topology coherent with the
+products $`Z \times S i`. -/
 theorem univ_prod [LocallyCompactSpace Z] (hS : IsCoherentWith (range S)) (hSX : ⋃ i, S i = univ) :
     IsCoherentWith (range fun i ↦ (univ : Set Z) ×ˢ S i) := by
   refine .of_continuous_prop fun g hg ↦ ?_
@@ -93,9 +98,9 @@ theorem univ_prod [LocallyCompactSpace Z] (hS : IsCoherentWith (range S)) (hSX :
     exact (ContinuousMap.curry ⟨_, hc⟩).continuous
   exact continuous_eval.comp ((hG.comp continuous_snd).prodMk continuous_fst)
 
-/-- **Open unions of growing sets.** In a space carrying the topology coherent with an increasing
-sequence `A n`, an increasing sequence of sets `P k`, each a neighbourhood of the previous one
-within `A (k + 1)`, has an open union. -/
+/-- *Open unions of growing sets.* In a space carrying the topology coherent with an increasing
+sequence $`A(n)`, an increasing sequence of sets $`P(k)`, each a neighbourhood of the previous one
+within $`A(k + 1)`, has an open union. -/
 theorem isOpen_iUnion_of_mem_nhdsSetWithin {A P : ℕ → Set X} (hA : Monotone A)
     (hAc : IsCoherentWith (range A)) (hPm : Monotone P)
     (hP : ∀ k, P (k + 1) ∈ 𝓝ˢ[A (k + 1)] (P k)) : IsOpen (⋃ k, P k) := by
@@ -107,10 +112,11 @@ theorem isOpen_iUnion_of_mem_nhdsSetWithin {A P : ℕ → Set X} (hA : Monotone 
     fun (w : A n) (hw : (w : X) ∈ O) ↦ mem_iUnion.2 ⟨_, hOP ⟨hw, hA (by omega) w.property⟩⟩,
     hO.preimage continuous_subtypeVal, hPO (hPm (le_max_left k n) hk)⟩
 
-/-- **Products of `k_ω`-spaces.** Let `X` and `Z` be the unions of increasing sequences `A n` and
-`B n` of subsets, locally compact in their subspace topologies, and carry the topologies coherent
-with them. Then `X × Z` carries the topology coherent with the products `A n ×ˢ B n`. For
-`k_ω`-spaces the `A n` and `B n` are compact Hausdorff. -/
+/-- *Products of $`k_{\omega}`-spaces.* Let {lean}`X` and {lean}`Z` be the unions of increasing
+sequences $`A(n)` and $`B(n)` of subsets, locally compact in their subspace topologies, and carry
+the topologies coherent with them. Then $`X \times Z` carries the topology coherent with the
+products $`A(n) \times B(n)`. For $`k_{\omega}`-spaces the $`A(n)` and $`B(n)` are compact
+Hausdorff. -/
 theorem prod {A : ℕ → Set X} {B : ℕ → Set Z} (hA : Monotone A) (hAc : IsCoherentWith (range A))
     (hAX : ⋃ n, A n = univ) (hAL : ∀ n, LocallyCompactSpace (A n)) (hB : Monotone B)
     (hBc : IsCoherentWith (range B)) (hBZ : ⋃ n, B n = univ)
@@ -164,9 +170,9 @@ theorem prod {A : ℕ → Set X} {B : ℕ → Set Z} (hA : Monotone A) (hAc : Is
   rw [← iUnion_prod_of_monotone hPm hQm]
   exact iUnion_subset fun k ↦ (hseq k).2.2.2.2
 
-/-- **Compact subsets of an increasing union lie in a finite stage.** If a `T1` space `X` is the
-union of an increasing sequence `A n` and carries the topology coherent with it, then every compact
-subset of `X` lies in some `A n`. -/
+/-- *Compact subsets of an increasing union lie in a finite stage.* If a $`T_1` space {lean}`X` is
+the union of an increasing sequence $`A(n)` and carries the topology coherent with it, then every
+compact subset of {lean}`X` lies in some $`A(n)`. -/
 theorem exists_subset_of_isCompact [T1Space X] {A : ℕ → Set X} (hA : Monotone A)
     (hAc : IsCoherentWith (range A)) (hAX : ⋃ n, A n = univ) {K : Set X} (hK : IsCompact K) :
     ∃ n, K ⊆ A n := by
@@ -204,8 +210,9 @@ variable (S) (φ : ∀ i, C(S i, Z))
   (hφ : ∀ (i j) (x : X) (hxi : x ∈ S i) (hxj : x ∈ S j), φ i ⟨x, hxi⟩ = φ j ⟨x, hxj⟩)
   (hS : Topology.IsCoherentWith (range S)) (hSX : ⋃ i, S i = univ)
 
-/-- Continuous maps `φ i` on the members of a cover `S i` of `X` which agree on overlaps glue to a
-continuous map on `X`, provided `X` carries the topology coherent with the cover. -/
+/-- Continuous maps $`\varphi i` on the members of a cover $`S(i)` of {lean}`X` which agree on
+overlaps glue to a continuous map on {lean}`X`, provided {lean}`X` carries the topology coherent
+with the cover. -/
 noncomputable def liftCoherent : C(X, Z) :=
   mk (Set.liftCover S (fun i ↦ φ i) hφ hSX) <| hS.continuous_iff.2 <| forall_mem_range.2 fun i ↦ by
     rw [continuousOn_iff_continuous_domRestrict]
@@ -224,8 +231,8 @@ theorem liftCoherent_restrict {i : ι} : (liftCoherent S φ hφ hS hSX).restrict
 
 end ContinuousMap
 
-/-- If `X` carries the topology coherent with a family `S` of subsets, then a set which meets every
-member of `S` in a closed set is closed. -/
+/-- If {lean}`X` carries the topology coherent with a family {lean}`S` of subsets, then a set which
+meets every member of {lean}`S` in a closed set is closed. -/
 theorem Topology.IsCoherentWith.isClosed_of_forall_isClosed_inter {X : Type*} [TopologicalSpace X]
     {S : Set (Set X)} (hS : IsCoherentWith S) {t : Set X} (ht : ∀ s ∈ S, IsClosed (t ∩ s)) :
     IsClosed t := by

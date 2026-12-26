@@ -9,48 +9,57 @@ public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocal affine distance on projective space
 
-Fix a standard affine open `U_i = {[v] | v i ≠ 0}` of `ℙ 𝕜 (Fin (n + 1) → 𝕜)`, over `ℝ` or `ℂ`,
-and a centre `a` in the Euclidean space `𝕜ⁿ`. On `U_i` the squared Euclidean distance
-`ρ(x) = dist (z(x), a)²` from the centre, read in the affine chart `z = affineChart i`, is a
-proper exhaustion of `U_i`. Its reciprocal transform `F = (1 + ρ)⁻¹`, extended by `0` on the
-hyperplane `H_i = {v i = 0}`, is `Projectivization.affineChartInvOneAddDistSq i a`.
+Fix a standard affine open $`U_i = \{[v] \mid v(i) \neq 0\}` of $`\mathbb{P}(\mathbb{k}^{n+1})`,
+over $`\mathbb{R}` or $`\mathbb{C}`, and a centre $`a` in the Euclidean space $`\mathbb{k}^n`. On
+$`U_i` the squared Euclidean distance $`\rho(x) = \operatorname{dist} (z(x), a)^2` from the centre,
+read in the affine chart $`z = \operatorname{affineChart}(i)`, is a proper exhaustion of $`U_i`. Its
+reciprocal transform $`F = (1 + \rho)^{-1}`, extended by $`0` on the hyperplane
+$`H_i = \{v(i) = 0\}`, is {forward}`Projectivization.affineChartInvOneAddDistSq` applied to $`i` and
+$`a`.
 
-The main point is that `F` is continuous on the whole projective space: as a point approaches the
-hyperplane its affine coordinates leave every bounded set, so `ρ` tends to infinity and `F` to `0`.
-Concretely, in homogeneous coordinates
-`F [v] = ‖v i‖² / (‖v i‖² + ‖v' - v i • a‖²)`, where `v'` lists the other coordinates of `v`
-(`Projectivization.affineChartInvOneAddDistSq_mk`). The denominator vanishes only at `v = 0` and
-the expression is invariant under scaling, so it descends to a continuous function.
+The main point is that $`F` is continuous on the whole projective space: as a point approaches the
+hyperplane its affine coordinates leave every bounded set, so $`\rho` tends to infinity and $`F` to
+$`0`. Concretely, in homogeneous coordinates
+$`F([v]) = \|v(i)\|^2 / (\|v(i)\|^2 + \|v' - v(i) \cdot a\|^2)`, where $`v'` lists the other
+coordinates of $`v` ({forward}`Projectivization.affineChartInvOneAddDistSq_mk`). The denominator
+vanishes only at $`v = 0` and the expression is invariant under scaling, so it descends to a
+continuous function.
 
-Consequently `F` takes values in `[0, 1]`, vanishes exactly on the hyperplane, equals `1` exactly at
-the centre, and for every `ε > 0` the superlevel set `{ε ≤ F}` is a compact subset of `U_i`: it is
-the image under the inverse chart of the closed ball of radius `√(ε⁻¹ - 1)` about `a`. For a closed
-subset `X` of projective space, `F` therefore restricts to a continuous function on `X` which
-vanishes exactly on `X ∩ H_i` and whose positive superlevel sets are compact subsets of `X \ H_i`.
-This is how Morse theory of a squared-distance exhaustion of the affine part `X \ H_i` is turned
-into a statement about the compact pair `(X, X ∩ H_i)`: the regular bands `{ε ≤ F ≤ c}` are the
-compact bands `{1/c - 1 ≤ ρ ≤ 1/ε - 1}` of the exhaustion, traversed in the opposite direction.
+Consequently $`F` takes values in $`[0, 1]`, vanishes exactly on the hyperplane, equals $`1` exactly
+at the centre, and for every $`\varepsilon > 0` the superlevel set $`\{\varepsilon \le F\}` is a
+compact subset of $`U_i`: it is the image under the inverse chart of the closed ball of radius
+$`\sqrt{\varepsilon^{-1} - 1}` about $`a`. For a closed subset $`X` of projective space, $`F`
+therefore restricts to a continuous function on $`X` which vanishes exactly on $`X \cap H_i` and
+whose positive superlevel sets are compact subsets of $`X \setminus H_i`. This is how Morse theory
+of a squared-distance exhaustion of the affine part $`X \setminus H_i` is turned into a statement
+about the compact pair $`(X, X \cap H_i)`: the regular bands $`\{\varepsilon \le F \le c\}` are the
+compact bands $`\{1/c - 1 \le \rho \le 1/\varepsilon - 1\}` of the exhaustion, traversed in the
+opposite direction.
 
 ## Main declarations
 
-* `Projectivization.affineChartInvOneAddDistSq i a`: the function `F`.
-* `Projectivization.affineChartInvOneAddDistSq_mk`: its formula in homogeneous coordinates.
-* `Projectivization.continuous_affineChartInvOneAddDistSq`: `F` is continuous.
-* `Projectivization.affineChartInvOneAddDistSq_eq_zero_iff`: `F` vanishes exactly on the
+* {forward}`Projectivization.affineChartInvOneAddDistSq` applied to $`i` and $`a`: the function
+  $`F`.
+* {forward}`Projectivization.affineChartInvOneAddDistSq_mk`: its formula in homogeneous coordinates.
+* {forward}`Projectivization.continuous_affineChartInvOneAddDistSq`: $`F` is continuous.
+* {forward}`Projectivization.affineChartInvOneAddDistSq_eq_zero_iff`: $`F` vanishes exactly on the
   hyperplane.
-* `Projectivization.setOf_le_affineChartInvOneAddDistSq`: superlevel sets are images of closed
-  balls under the inverse chart.
-* `Projectivization.isCompact_setOf_le_affineChartInvOneAddDistSq` and
-  `Projectivization.setOf_le_affineChartInvOneAddDistSq_subset_affineOpen`: positive superlevel
-  sets are compact subsets of the affine open.
+* {forward}`Projectivization.setOf_le_affineChartInvOneAddDistSq`: superlevel sets are images of
+  closed balls under the inverse chart.
+* {forward}`Projectivization.isCompact_setOf_le_affineChartInvOneAddDistSq` and
+  {forward}`Projectivization.setOf_le_affineChartInvOneAddDistSq_subset_affineOpen`: positive
+  superlevel sets are compact subsets of the affine open.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7.
 -/
 
@@ -63,9 +72,9 @@ namespace Projectivization
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} (i : Fin (n + 1)) (a : EuclideanSpace 𝕜 (Fin n))
 
-/-- The reciprocal transform `(1 + ρ)⁻¹` of the squared Euclidean distance `ρ` from a centre `a`,
-read in the standard affine chart at `i`, extended by `0` on the hyperplane where the `i`-th
-homogeneous coordinate vanishes. -/
+/-- The reciprocal transform $`(1 + \rho)^{-1}` of the squared Euclidean distance $`\rho` from a
+centre {lean}`a`, read in the standard affine chart at {lean}`i`, extended by $`0` on the hyperplane
+where the {lean}`i`-th homogeneous coordinate vanishes. -/
 noncomputable def affineChartInvOneAddDistSq : ℙ 𝕜 (Fin (n + 1) → 𝕜) → ℝ :=
   (affineOpen i).indicator fun x ↦ (1 + dist (WithLp.toLp 2 (affineChart i x)) a ^ 2)⁻¹
 
@@ -77,22 +86,25 @@ theorem affineChartInvOneAddDistSq_of_mem {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} 
     affineChartInvOneAddDistSq i a x = (1 + dist (WithLp.toLp 2 (affineChart i x)) a ^ 2)⁻¹ :=
   indicator_of_mem hx _
 
-/-- On the hyperplane where the `i`-th homogeneous coordinate vanishes, the function is `0`. -/
+/-- On the hyperplane where the {lean}`i`-th homogeneous coordinate vanishes, the function is $`0`.
+-/
 theorem affineChartInvOneAddDistSq_of_notMem {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∉ affineOpen i) : affineChartInvOneAddDistSq i a x = 0 :=
   indicator_of_notMem hx _
 
 variable (i a)
 
-/-- The function read in the affine chart is `z ↦ (1 + dist (z, a)²)⁻¹`. -/
+/-- The function read in the affine chart is $`z \mapsto (1 + \operatorname{dist} (z, a)^2)^{-1}`.
+-/
 theorem affineChartInvOneAddDistSq_affineChart_symm (z : Fin n → 𝕜) :
     affineChartInvOneAddDistSq i a ((affineChart i).symm z) =
       (1 + dist (WithLp.toLp 2 z) a ^ 2)⁻¹ := by
   rw [affineChartInvOneAddDistSq_of_mem (by simp), (affineChart i).right_inv (by simp)]
 
-/-- **The function in homogeneous coordinates.** For a nonzero vector `v`, with `v'` its
-coordinates other than the `i`-th one,
-`F [v] = ‖v i‖² / (‖v i‖² + ‖v' - v i • a‖²)`. Both sides vanish when `v i = 0`. -/
+/-- *The function in homogeneous coordinates.* For a nonzero vector {lean}`v`, with $`v'` its
+coordinates other than the {lean}`i`-th one,
+$`F([v]) = \|v(i)\|^2 / (\|v(i)\|^2 + \|v' - v(i) \cdot a\|^2)`. Both sides vanish when
+{lean}`v i = 0`. -/
 @[simp]
 theorem affineChartInvOneAddDistSq_mk (v : Fin (n + 1) → 𝕜) (hv : v ≠ 0) :
     affineChartInvOneAddDistSq i a (mk 𝕜 v hv) = ‖v i‖ ^ 2 /
@@ -125,8 +137,8 @@ private theorem norm_sq_add_norm_sq_sub_smul_ne_zero (v : Fin (n + 1) → 𝕜) 
   obtain rfl | ⟨j, rfl⟩ := Fin.eq_self_or_eq_succAbove i k
   exacts [hi, hrest j]
 
-/-- **The reciprocal affine distance is continuous on projective space**, including at the
-hyperplane where it is extended by `0`. -/
+/-- *The reciprocal affine distance is continuous on projective space*, including at the
+hyperplane where it is extended by $`0`. -/
 theorem continuous_affineChartInvOneAddDistSq :
     Continuous (affineChartInvOneAddDistSq i a) := by
   rw [continuous_iff]
@@ -149,7 +161,7 @@ theorem affineChartInvOneAddDistSq_nonneg (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) 
     0 ≤ affineChartInvOneAddDistSq i a x :=
   indicator_nonneg (fun _ _ ↦ by positivity) x
 
-/-- The reciprocal affine distance is at most `1`. -/
+/-- The reciprocal affine distance is at most $`1`. -/
 theorem affineChartInvOneAddDistSq_le_one (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     affineChartInvOneAddDistSq i a x ≤ 1 :=
   indicator_apply_le' (fun _ ↦ dist_eq_norm (E := EuclideanSpace 𝕜 (Fin n)) _ a ▸
@@ -165,7 +177,7 @@ theorem affineChartInvOneAddDistSq_pos_iff {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
   · rw [affineChartInvOneAddDistSq_of_mem hx]
     positivity
 
-/-- **The reciprocal affine distance vanishes exactly on the hyperplane** where the `i`-th
+/-- *The reciprocal affine distance vanishes exactly on the hyperplane* where the {lean}`i`-th
 homogeneous coordinate vanishes. -/
 @[simp]
 theorem affineChartInvOneAddDistSq_eq_zero_iff {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} :
@@ -173,7 +185,7 @@ theorem affineChartInvOneAddDistSq_eq_zero_iff {x : ℙ 𝕜 (Fin (n + 1) → �
   rw [← affineChartInvOneAddDistSq_pos_iff i a, not_lt]
   exact ⟨le_of_eq, fun h ↦ h.antisymm (affineChartInvOneAddDistSq_nonneg i a x)⟩
 
-/-- The reciprocal affine distance attains its maximum `1` exactly at the centre. -/
+/-- The reciprocal affine distance attains its maximum $`1` exactly at the centre. -/
 @[simp]
 theorem affineChartInvOneAddDistSq_eq_one_iff {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} :
     affineChartInvOneAddDistSq i a x = 1 ↔ x = (affineChart i).symm (WithLp.ofLp a) := by
@@ -191,9 +203,9 @@ theorem affineChartInvOneAddDistSq_eq_one_iff {x : ℙ 𝕜 (Fin (n + 1) → �
     rw [affineChartInvOneAddDistSq_affineChart_symm]
     simp
 
-/-- **Superlevel sets of the reciprocal affine distance.** For `ε > 0`, the set `{ε ≤ F}` is the
-image under the inverse affine chart of the closed Euclidean ball about the centre of squared
-radius `ε⁻¹ - 1`. -/
+/-- *Superlevel sets of the reciprocal affine distance.* For $`\varepsilon > 0`, the set
+$`\{\varepsilon \le F\}` is the image under the inverse affine chart of the closed Euclidean ball
+about the centre of squared radius $`\varepsilon^{-1} - 1`. -/
 theorem setOf_le_affineChartInvOneAddDistSq {ε : ℝ} (hε : 0 < ε) :
     {x | ε ≤ affineChartInvOneAddDistSq i a x} =
       (affineChart i).symm '' {z | dist (WithLp.toLp 2 z) a ^ 2 ≤ ε⁻¹ - 1} := by
@@ -213,13 +225,13 @@ theorem setOf_le_affineChartInvOneAddDistSq {ε : ℝ} (hε : 0 < ε) :
     simp only [mem_ofPred_eq] at hz
     linarith
 
-/-- For `ε > 0`, the superlevel set `{ε ≤ F}` lies in the affine open. -/
+/-- For $`\varepsilon > 0`, the superlevel set $`\{\varepsilon \le F\}` lies in the affine open. -/
 theorem setOf_le_affineChartInvOneAddDistSq_subset_affineOpen {ε : ℝ} (hε : 0 < ε) :
     {x | ε ≤ affineChartInvOneAddDistSq i a x} ⊆ affineOpen i := fun _ hx ↦
   (affineChartInvOneAddDistSq_pos_iff i a).1 (hε.trans_le hx)
 
-/-- Every superlevel set `{ε ≤ F}` is compact; for `ε > 0` it lies in the affine open by
-`Projectivization.setOf_le_affineChartInvOneAddDistSq_subset_affineOpen`. -/
+/-- Every superlevel set $`\{\varepsilon \le F\}` is compact; for $`\varepsilon > 0` it lies in the
+affine open by {name}`Projectivization.setOf_le_affineChartInvOneAddDistSq_subset_affineOpen`. -/
 theorem isCompact_setOf_le_affineChartInvOneAddDistSq (ε : ℝ) :
     IsCompact {x | ε ≤ affineChartInvOneAddDistSq i a x} :=
   (isClosed_le continuous_const (continuous_affineChartInvOneAddDistSq i a)).isCompact

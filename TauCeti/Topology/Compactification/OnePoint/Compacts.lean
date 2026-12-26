@@ -7,21 +7,27 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a compact subset of a one-point compactification
 
-Let `Z ⊆ M` be a subset of a topological space, with one-point compactification
-`Z⁺ = Z ∪ {∞}` (`OnePoint Z`). A compact set `K ⊆ Z⁺` has a trace `K ∩ Z` in `M`, the points of
-`Z` that lie in `K` (`TauCeti.onePointPreimage`). This trace is monotone in `K` and sends `⊥`,
-`⊤` and `⊔` to `∅`, `Z` and `∪`, the singleton of a point `z` of `Z` to `{z}`, and the singleton of
-`∞` to `∅`. When `Z⁺` is Hausdorff it also sends `⊓` to `∩`, and the trace is closed in `M` when
-`Z` is (`TauCeti.isClosed_onePointPreimage`). It is how sheaf-theoretic data on `M` along a closed,
-possibly noncompact, set `Z` is transported to the compact space `Z⁺`.
+Let $`Z \subseteq M` be a subset of a topological space, with one-point compactification
+$`Z^+ = Z \cup \{\infty\}` ({forward_lean}`OnePoint Z`). A compact set $`K \subseteq Z^+` has a
+trace $`K \cap Z` in $`M`, the points of $`Z` that lie in $`K`
+({forward}`TauCeti.onePointPreimage`). This trace is monotone in $`K` and sends $`\bot`, $`\top` and
+$`\sqcup` to $`\emptyset`, $`Z` and $`\cup`, the singleton of a point $`z` of $`Z` to $`\{z\}`, and
+the singleton of $`\infty` to $`\emptyset`. When $`Z^+` is Hausdorff it also sends $`\sqcap` to
+$`\cap`, and the trace is closed in $`M` when $`Z` is
+({forward}`TauCeti.isClosed_onePointPreimage`). It is how sheaf-theoretic data on $`M` along a
+closed, possibly noncompact, set $`Z` is transported to the compact space $`Z^+`.
 
 ## Main definitions
 
-* `TauCeti.onePointPreimage`: the trace `K ↦ K ∩ Z` in `M` of the compact subsets of `Z⁺`.
+* {forward}`TauCeti.onePointPreimage`: the trace $`K \mapsto K \cap Z` in $`M` of the compact
+  subsets of $`Z^+`.
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace TauCeti
 
 variable {M : Type w} [TopologicalSpace M]
 
-/-- The trace `K ∩ Z` in `M` of a compact subset `K` of the one-point compactification `Z⁺` of a
-subset `Z ⊆ M`: the points of `Z` that lie in `K`. -/
+/-- The trace $`K \cap Z` in {lean}`M` of a compact subset $`K` of the one-point compactification
+$`Z^+` of a subset $`Z \subseteq M`: the points of {lean}`Z` that lie in $`K`. -/
 def onePointPreimage (Z : Set M) : Compacts (OnePoint Z) →o Set M where
   toFun K := {x | ∃ h : x ∈ Z, ((⟨x, h⟩ : Z) : OnePoint Z) ∈ K}
   monotone' _ _ h _ := fun ⟨hx, hK⟩ ↦ ⟨hx, h hK⟩
@@ -47,16 +53,16 @@ lemma mem_onePointPreimage {K : Compacts (OnePoint Z)} {x : M} :
     x ∈ onePointPreimage Z K ↔ ∃ h : x ∈ Z, ((⟨x, h⟩ : Z) : OnePoint Z) ∈ K :=
   Iff.rfl
 
-/-- A point of `Z` lies in the trace `K ∩ Z` exactly when it lies in `K`. -/
+/-- A point of {lean}`Z` lies in the trace $`K \cap Z` exactly when it lies in {lean}`K`. -/
 lemma coe_mem_onePointPreimage {K : Compacts (OnePoint Z)} {z : Z} :
     (z : M) ∈ onePointPreimage Z K ↔ (z : OnePoint Z) ∈ K :=
   ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨z.property, h⟩⟩
 
-/-- The trace `K ∩ Z` lies in `Z`. -/
+/-- The trace $`K \cap Z` lies in {lean}`Z`. -/
 lemma onePointPreimage_subset (K : Compacts (OnePoint Z)) : onePointPreimage Z K ⊆ Z :=
   fun _ h ↦ h.1
 
-/-- The trace `K ∩ Z` is the image in `M` of the preimage of `K` in `Z`. -/
+/-- The trace $`K \cap Z` is the image in {lean}`M` of the preimage of {lean}`K` in {lean}`Z`. -/
 lemma onePointPreimage_eq_image (K : Compacts (OnePoint Z)) :
     onePointPreimage Z K = Subtype.val '' (((↑) : Z → OnePoint Z) ⁻¹' (K : Set (OnePoint Z))) := by
   ext; simp
@@ -91,7 +97,7 @@ lemma onePointPreimage_singleton_infty :
     onePointPreimage Z {(OnePoint.infty : OnePoint Z)} = ∅ := by
   ext; simp [← SetLike.mem_coe]
 
-/-- The trace `K ∩ Z` of a compact subset of `Z⁺` is closed in `M` when `Z` is. -/
+/-- The trace $`K \cap Z` of a compact subset of $`Z^+` is closed in {lean}`M` when {lean}`Z` is. -/
 lemma isClosed_onePointPreimage [T2Space (OnePoint Z)] (hZ : IsClosed Z)
     (K : Compacts (OnePoint Z)) : IsClosed (onePointPreimage Z K) :=
   onePointPreimage_eq_image K ▸ hZ.isClosedEmbedding_subtypeVal.isClosedMap _

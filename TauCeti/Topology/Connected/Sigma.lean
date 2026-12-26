@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps from preconnected spaces into disjoint unions
 
-Each summand `Y j` of a disjoint union `Σ j, Y j` is clopen, so a continuous map out of a
+Each summand $`Y j` of a disjoint union $`\Sigma j, Y j` is clopen, so a continuous map out of a
 preconnected space lands in a single summand.  This needs no nonemptiness assumption, unlike
-`Continuous.exists_lift_sigma`, which lifts a map out of a connected space.
+{name}`Continuous.exists_lift_sigma`, which lifts a map out of a connected space.
 
 ## Main declarations
 
-* `Continuous.fst_apply_eq_fst_apply`: a continuous map from a preconnected space into
-  `Σ j, Y j` sends all points into the same summand.
+* {forward}`Continuous.fst_apply_eq_fst_apply`: a continuous map from a preconnected space into
+  $`\Sigma j, Y j` sends all points into the same summand.
 -/
 
 public section

@@ -8,59 +8,69 @@ module
 public import TauCeti.Analysis.Fourier.Pontryagin.ClosedSubgroup
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus.Character
 public import TauCeti.Topology.VectorBundle.Associated.Circle.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero weights kill the equivariant cohomology of a torus space without fixed points
 
-Let `T = (S¹)^ι` be the torus of a finite type `ι`, and let `ETₙ ×_T M → (CPⁿ)^ι` be the `n`-th
-finite Borel construction of a space `M` with a continuous action of `T`
-(`TauCeti.ComplexProjectiveSpace.TorusBorel`). Write `pᵢ : (CPⁿ)^ι → CPⁿ` for the projections and
-`c ∈ H²(CPⁿ; ℤ)` for the first Chern class of the Hopf line
-(`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), so that a weight `a ∈ ℤ^ι` has the
-class `∑ᵢ aᵢ pᵢ^* c ∈ H²((CPⁿ)^ι; ℤ)`, the first Chern class of the line of the character
-`t ↦ ∏ᵢ tᵢ ^ aᵢ` (`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`).
+Let $`T = (S^1)^{\iota}` be the torus of a finite type $`\iota`, and let
+$`ET_n \times_T M \to (\mathbb{CP}^n)^{\iota}` be the $`n`-th finite Borel construction of a space
+$`M` with a continuous action of $`T`
+({name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Hopf.Borel")}`TauCeti.ComplexProjectiveSpace.TorusBorel`).
+Write $`p_i : (\mathbb{CP}^n)^{\iota} \to \mathbb{CP}^n` for the projections and
+$`c \in H^2(\mathbb{CP}^n; \mathbb{Z})` for the first Chern class of the Hopf line
+({name}`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), so that a weight
+$`a \in \mathbb{Z}^{\iota}` has the class
+$`\sum_i a_i p_i^* c \in H^2((\mathbb{CP}^n)^{\iota}; \mathbb{Z})`, the first Chern class of the
+line of the character $`t \mapsto \prod_i t_i^{a_i}`
+({name}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`).
 
-This file proves that if `M` is compact Hausdorff and `T` has no fixed point in `M`, then there
-are finitely many **nonzero** weights `a¹, …, aʳ` whose product kills the equivariant cohomology of
-`M` at every finite stage:
+This file proves that if $`M` is compact Hausdorff and $`T` has no fixed point in $`M`, then there
+are finitely many *nonzero* weights $`a^1, \ldots, a^r` whose product kills the equivariant
+cohomology of $`M` at every finite stage:
 
-`π^* ∏ⱼ (∑ᵢ aʲᵢ pᵢ^* c) = 0` in the integral cohomology ring of `ETₙ ×_T M`, for every `n`
+$`\pi^* \prod_j \left(\sum_i a^j_i p_i^* c\right) = 0` in the integral cohomology ring of
+$`ET_n \times_T M`, for every $`n`
 
-(`exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero`, in the namespace
-`TauCeti.ComplexProjectiveSpace`).
-The weights do not depend on `n`, so their product is one class of the cohomology of the
-classifying space, read at every stage. Since the cohomology of `ETₙ ×_T M` is a module over that
-of `(CPⁿ)^ι` through `π^*` and cup product, this says that the equivariant cohomology of a compact
-torus space without fixed points is torsion for the nonzero weights. This is the vanishing on which
-the localization theorem of Atiyah–Bott and Quillen rests: after inverting the nonzero weights, the
-equivariant cohomology of a compact torus space is concentrated on its fixed locus.
+({forward (full := TauCeti.ComplexProjectiveSpace.exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero)}`exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero`,
+in the namespace {name}`TauCeti.ComplexProjectiveSpace`). The weights do not depend on $`n`, so
+their product is one class of the cohomology of the classifying space, read at every stage. Since
+the cohomology of $`ET_n \times_T M` is a module over that of $`(\mathbb{CP}^n)^{\iota}` through
+$`\pi^*` and cup product, this says that the equivariant cohomology of a compact torus space without
+fixed points is torsion for the nonzero weights. This is the vanishing on which the localization
+theorem of Atiyah–Bott and Quillen rests: after inverting the nonzero weights, the equivariant
+cohomology of a compact torus space is concentrated on its fixed locus.
 
 The proof has three steps.
 
-* **A weight for each stabilizer.** The stabilizer of a point `v` is a closed subgroup of `T`, and
-  it is proper since `v` is not fixed. So some nonzero weight `aᵥ` has its character trivial on
-  it (`TauCeti.exists_ne_zero_circleProductCharacter_mem_pontryaginAnnihilator`).
-* **A finite cover.** By compactness, finitely many continuous functions `Fᵥ : M → ℂ` of weights
-  `aᵥ` have no common zero (`IsCompact.exists_finset_smul_eq_mul_ne_zero`).
-* **Assembly.** The product of the classes of their weights then pulls back to zero on the Borel
-  construction (`singularCohomologyAlgHom_projHom_list_prod_characterFirstChernClass_eq_zero`, in
-  the namespace `TauCeti.PrincipalBundle`).
+* *A weight for each stabilizer.* The stabilizer of a point $`v` is a closed subgroup of $`T`, and
+  it is proper since $`v` is not fixed. So some nonzero weight $`a_v` has its character trivial on
+  it ({name}`TauCeti.exists_ne_zero_circleProductCharacter_mem_pontryaginAnnihilator`).
+* *A finite cover.* By compactness, finitely many continuous functions $`F_v : M \to \mathbb{C}` of
+  weights $`a_v` have no common zero ({name}`IsCompact.exists_finset_smul_eq_mul_ne_zero`).
+* *Assembly.* The product of the classes of their weights then pulls back to zero on the Borel
+  construction
+  ({name (full := TauCeti.PrincipalBundle.singularCohomologyAlgHom_projHom_list_prod_characterFirstChernClass_eq_zero)}`singularCohomologyAlgHom_projHom_list_prod_characterFirstChernClass_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle`).
 
-The hypothesis on fixed points cannot be dropped: if `T` acts trivially on a nonempty `M`, the
-Borel construction is `(CPⁿ)^ι × M` and `π^*` is injective, so no product of nonzero weights
-vanishes on it once `n` is large.
+The hypothesis on fixed points cannot be dropped: if $`T` acts trivially on a nonempty $`M`, the
+Borel construction is $`(\mathbb{CP}^n)^{\iota} \times M` and $`\pi^*` is injective, so no product
+of nonzero weights vanishes on it once $`n` is large.
 
 ## Main results
 
-* `exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero`, in the namespace
-  `TauCeti.ComplexProjectiveSpace`: a product of nonzero weights kills the equivariant cohomology
-  of a compact Hausdorff torus space without fixed points, at every finite stage.
+* {forward (full := TauCeti.ComplexProjectiveSpace.exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero)}`exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero`,
+  in the namespace {name}`TauCeti.ComplexProjectiveSpace`: a product of nonzero weights kills the
+  equivariant cohomology of a compact Hausdorff torus space without fixed points, at every finite
+  stage.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §3.
-* D. Quillen, *The spectrum of an equivariant cohomology ring: I*, Annals of Mathematics 94
+* D. Quillen, _The spectrum of an equivariant cohomology ring: I_, Annals of Mathematics 94
   (1971), 549–572, §§2–4.
 -/
 
@@ -75,11 +85,12 @@ namespace TauCeti.ComplexProjectiveSpace
 variable {ι : Type} [Fintype ι] {M : Type} [TopologicalSpace M]
   [MulAction (ι → sphere (0 : ℂ) 1) M] [ContinuousSMul (ι → sphere (0 : ℂ) 1) M]
 
-/-- **Nonzero weights kill the equivariant cohomology of a torus space without fixed points.**
-Let the torus `T = (S¹)^ι` act continuously on a compact Hausdorff space `M` without fixed points.
-Then there are finitely many nonzero weights `a¹, …, aʳ ∈ ℤ^ι` such that, for every `n`, the
-product `∏ⱼ (∑ᵢ aʲᵢ pᵢ^* c)` of their classes in the integral cohomology ring of `(CPⁿ)^ι` pulls
-back to zero along the projection `ETₙ ×_T M → (CPⁿ)^ι` of the `n`-th finite Borel construction.
+/-- *Nonzero weights kill the equivariant cohomology of a torus space without fixed points.* Let the
+torus $`T = (S^1)^{\iota}` act continuously on a compact Hausdorff space {lean}`M` without fixed
+points. Then there are finitely many nonzero weights $`a^1, \ldots, a^r \in \mathbb{Z}^{\iota}` such
+that, for every $`n`, the product $`\prod_j \left(\sum_i a^j_i p_i^* c\right)` of their classes in
+the integral cohomology ring of $`(\mathbb{CP}^n)^{\iota}` pulls back to zero along the projection
+$`ET_n \times_T M \to (\mathbb{CP}^n)^{\iota}` of the $`n`-th finite Borel construction.
 -/
 theorem exists_forall_ne_zero_singularCohomologyAlgHom_projHom_list_prod_eq_zero
     [CompactSpace M] [T2Space M] (hM : ∀ v : M, ∃ t : ι → sphere (0 : ℂ) 1, t • v ≠ v) :

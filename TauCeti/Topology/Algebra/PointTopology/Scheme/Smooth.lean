@@ -10,19 +10,25 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
 import Mathlib.Analysis.Normed.Field.Lemmas
 import TauCeti.Topology.Algebra.PointTopology.Smooth.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth morphisms are open on field-valued points
 
 A smooth morphism of schemes over a commutative ring is open on points valued in a complete
-nontrivially normed field algebra over that ring. Around each source point, take
-affine charts in which the morphism is standard smooth and use the implicit function
-theorem on the relative presentation. Mathlib's `Smooth.exists_isStandardSmooth` supplies the
-affine reduction, `isOpenEmbedding_chartPoint` supplies the point charts, and
-`PointTopology.isOpenMap_comap_of_isStandardSmooth` is the affine openness input.
+nontrivially normed field algebra over that ring. Around each source point, take affine charts in
+which the morphism is standard smooth and use the implicit function theorem on the relative
+presentation. Mathlib's
+{name (full := AlgebraicGeometry.Smooth.exists_isStandardSmooth)}`Smooth.exists_isStandardSmooth`
+supplies the affine reduction,
+{name (full := TauCeti.SchemePointTopology.isOpenEmbedding_chartPoint)}`isOpenEmbedding_chartPoint`
+supplies the point charts, and
+{name (full := TauCeti.PointTopology.isOpenMap_comap_of_isStandardSmooth)}`PointTopology.isOpenMap_comap_of_isStandardSmooth`
+is the affine openness input.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, §4, p. 11.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, §4, p. 11.
 -/
 
 public section

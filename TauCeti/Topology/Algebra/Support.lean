@@ -13,88 +13,97 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of a translate
 
 The topological support of a right translate of a function on a topological group, and of a
-function transported along a homeomorphism, next to Mathlib's `mulTSupport_comp_eq_preimage`.
+function transported along a homeomorphism, next to Mathlib's {name}`mulTSupport_comp_eq_preimage`.
 
 ## Main results
 
-* `TauCeti.mulTSupport_comp_mul_right`: the topological multiplicative support of
-  `fun y => f (y * x)` is the preimage of that of `f` under `(· * x)`, with additive version
-  `TauCeti.tsupport_comp_add_right`.
-* `TauCeti.mulTSupport_comp_div_right`: the topological multiplicative support of
-  `fun y => f (y / x)` is the preimage of that of `f` under `(· / x)`, with additive version
-  `TauCeti.tsupport_comp_sub_right`.
-* `Homeomorph.tsupport_comp_symm`: transporting a function `F` along a homeomorphism `e` gives
-  `F ∘ e⁻¹`, whose topological support is `e(tsupport F)`, with multiplicative version
-  `Homeomorph.mulTSupport_comp_symm`.
-* `Homeomorph.tsupport_comp_symm_subset_interior_image`: support in the interior of a set is
-  transported to support in the interior of its image, with multiplicative version
-  `Homeomorph.mulTSupport_comp_symm_subset_interior_image`.
-* `TauCeti.preimage_one_subset_tsupport`: the set where a function equals one lies in its
+* {forward}`TauCeti.mulTSupport_comp_mul_right`: the topological multiplicative support of
+  $`y \mapsto f(y \cdot x)` is the preimage of that of $`f` under $`(\cdot \cdot x)`, with additive
+  version {forward}`TauCeti.tsupport_comp_add_right`.
+* {forward}`TauCeti.mulTSupport_comp_div_right`: the topological multiplicative support of
+  $`y \mapsto f(y / x)` is the preimage of that of $`f` under $`(\cdot / x)`, with additive version
+  {forward}`TauCeti.tsupport_comp_sub_right`.
+* {forward}`Homeomorph.tsupport_comp_symm`: transporting a function $`F` along a homeomorphism $`e`
+  gives $`F \circ e^{-1}`, whose topological support is $`e(\operatorname{tsupport}(F))`, with
+  multiplicative version {forward}`Homeomorph.mulTSupport_comp_symm`.
+* {forward}`Homeomorph.tsupport_comp_symm_subset_interior_image`: support in the interior of a set
+  is transported to support in the interior of its image, with multiplicative version
+  {forward}`Homeomorph.mulTSupport_comp_symm_subset_interior_image`.
+* {forward}`TauCeti.preimage_one_subset_tsupport`: the set where a function equals one lies in its
   topological support.
-* `TauCeti.eq_zero_of_notMem_tsupport_norm`: a section of a family of normed groups vanishes off
-  the topological support of its fibre norm, and `TauCeti.tsupport_norm_smul_subset_left`: the
-  topological support of the fibre norm of `c • X` lies in that of `c`.
-* `Continuous.smul_of_continuousOn_of_tsupport_subset`: a continuous function supported
-  in `U`, times a function continuous on `U`, is continuous.
-* `Continuous.continuousOn_smul_comp_snd_of_continuousAt`: for `f` continuous,
-  `(x, y) ↦ F (x, y) • f y` is continuous on `s ×ˢ univ` when `F` is continuous at every `(x, y)`
-  with `x ∈ s` and `y ∈ tsupport f`.
-* `TauCeti.tsupport_snd_smul_fst_subset`: the topological support of `(x, y) ↦ f y • g x` lies in
-  `tsupport g ×ˢ tsupport f`.
-* `IsClosed.tsupport_subset_iff`: a function has topological support in a closed set `s` exactly
-  when it vanishes off `s`, with multiplicative version `IsClosed.mulTSupport_subset_iff`.
-* `TauCeti.disjoint_tsupport_iff_eventuallyEq`: a set is disjoint from the topological support of
-  `f` exactly when `f` vanishes near it, with multiplicative version
-  `TauCeti.disjoint_mulTSupport_iff_eventuallyEq`.
-* `TauCeti.eventuallyEq_zero_of_tsupport_subset_Ioi`: a function whose topological support lies
-  in `Set.Ioi a` vanishes near every point `r ≤ a`.
-* `HasCompactSupport.comp_of_forall_mem_imp_mem`: a function of `Ψ y` that vanishes outside `T` is
-  compactly supported when the preimage of `T` under `Ψ` lies in a compact set.
-* `HasCompactSupport.comp_subtypeVal`: the restriction of a compactly supported function to a set
-  containing its topological support is compactly supported.
-* `HasCompactSupport.comp_cocompactMap`: the pullback of a compactly supported function along a
-  cocompact map is compactly supported, with multiplicative version
-  `HasCompactMulSupport.comp_cocompactMap`.
-* `HasCompactSupport.comp_prodMk_right` and `HasCompactSupport.comp_prodMk_left`: the slices
-  `y ↦ f (x, y)` and `x ↦ f (x, y)` of a compactly supported function on a product are compactly
-  supported, with multiplicative versions `HasCompactMulSupport.comp_prodMk_right` and
-  `HasCompactMulSupport.comp_prodMk_left`.
-* `HasCompactSupport.of_tsupport_subset_ball`: in a proper space, a function whose topological
-  support lies in a ball is compactly supported, with multiplicative version
-  `HasCompactMulSupport.of_mulTSupport_subset_ball`.
-* `HasCompactSupport.of_tsupport_subset_image`: a function whose topological support lies in the
-  image of a compact set under a map continuous on it is compactly supported, with multiplicative
-  version `HasCompactMulSupport.of_mulTSupport_subset_image`.
-* `HasCompactSupport.mono_of_eq_zero`: a function vanishing wherever a compactly supported
+* {forward}`TauCeti.eq_zero_of_notMem_tsupport_norm`: a section of a family of normed groups
+  vanishes off the topological support of its fibre norm, and
+  {forward}`TauCeti.tsupport_norm_smul_subset_left`: the topological support of the fibre norm of
+  $`c \cdot X` lies in that of $`c`.
+* {forward}`Continuous.smul_of_continuousOn_of_tsupport_subset`: a continuous function supported
+  in $`U`, times a function continuous on $`U`, is continuous.
+* {forward}`Continuous.continuousOn_smul_comp_snd_of_continuousAt`: for $`f` continuous,
+  $`(x, y) \mapsto F (x, y) \cdot f y` is continuous on $`s \times \operatorname{univ}` when $`F` is
+  continuous at every $`(x, y)` with $`x \in s` and $`y \in \operatorname{tsupport}(f)`.
+* {forward}`TauCeti.tsupport_snd_smul_fst_subset`: the topological support of
+  $`(x, y) \mapsto f y \cdot g x` lies in
+  $`\operatorname{tsupport}(g) \times \operatorname{tsupport}(f)`.
+* {forward}`IsClosed.tsupport_subset_iff`: a function has topological support in a closed set $`s`
+  exactly when it vanishes off $`s`, with multiplicative version
+  {forward}`IsClosed.mulTSupport_subset_iff`.
+* {forward}`TauCeti.disjoint_tsupport_iff_eventuallyEq`: a set is disjoint from the topological
+  support of $`f` exactly when $`f` vanishes near it, with multiplicative version
+  {forward}`TauCeti.disjoint_mulTSupport_iff_eventuallyEq`.
+* {forward}`TauCeti.eventuallyEq_zero_of_tsupport_subset_Ioi`: a function whose topological support
+  lies in {name}`Set.Ioi` $`a` vanishes near every point $`r \le a`.
+* {forward}`HasCompactSupport.comp_of_forall_mem_imp_mem`: a function of $`\Psi y` that vanishes
+  outside $`T` is compactly supported when the preimage of $`T` under $`\Psi` lies in a compact set.
+* {forward}`HasCompactSupport.comp_subtypeVal`: the restriction of a compactly supported function to
+  a set containing its topological support is compactly supported.
+* {forward}`HasCompactSupport.comp_cocompactMap`: the pullback of a compactly supported function
+  along a cocompact map is compactly supported, with multiplicative version
+  {forward}`HasCompactMulSupport.comp_cocompactMap`.
+* {forward}`HasCompactSupport.comp_prodMk_right` and {forward}`HasCompactSupport.comp_prodMk_left`:
+  the slices $`y \mapsto f (x, y)` and $`x \mapsto f (x, y)` of a compactly supported function on a
+  product are compactly supported, with multiplicative versions
+  {forward}`HasCompactMulSupport.comp_prodMk_right` and
+  {forward}`HasCompactMulSupport.comp_prodMk_left`.
+* {forward}`HasCompactSupport.of_tsupport_subset_ball`: in a proper space, a function whose
+  topological support lies in a ball is compactly supported, with multiplicative version
+  {forward}`HasCompactMulSupport.of_mulTSupport_subset_ball`.
+* {forward}`HasCompactSupport.of_tsupport_subset_image`: a function whose topological support lies
+  in the image of a compact set under a map continuous on it is compactly supported, with
+  multiplicative version {forward}`HasCompactMulSupport.of_mulTSupport_subset_image`.
+* {forward}`HasCompactSupport.mono_of_eq_zero`: a function vanishing wherever a compactly supported
   function vanishes is compactly supported, with multiplicative version
-  `HasCompactMulSupport.mono_of_eq_one`.
-* `HasCompactSupport.of_forall_mem_support_eq_one`: a function is compactly supported when a
-  compactly supported function is equal to `1` on its support.
-* `TauCeti.tsupport_subset_tsupport_of_forall_eq_one`: the topological support of `f` lies in that
-  of `g` when `g` is equal to `1` on the topological support of `f`; likewise for their images
-  under a map (`TauCeti.image_tsupport_subset_of_forall_eq_one`).
-* `IsCompact.hasCompactSupport_indicator_sub`: a translate `x ↦ s.indicator f (x - a)` of the
-  indicator of a compact set in a topological additive group is compactly supported.
-* `TauCeti.hasCompactSupport_pi_iff`: a function with values in a finite product is compactly
-  supported exactly when every coordinate is, with multiplicative version
-  `TauCeti.hasCompactMulSupport_pi_iff`.
-* `TauCeti.tsupport_pi`: the topological support of a function with values in a finite product is
-  the union of those of its coordinates, with multiplicative version `TauCeti.mulTSupport_pi`.
-* `HasCompactSupport.fintype_prod`: a product `x ↦ ∏ᵢ gᵢ (xᵢ)` of compactly supported functions
-  of the coordinates is compactly supported on the product space.
-* `TauCeti.sum_eventuallyEq_of_notMem_tsupport`: near a point outside the topological supports
-  of all summands but one, a finite sum agrees with that summand, with multiplicative version
-  `TauCeti.prod_eventuallyEq_of_notMem_mulTSupport`.
-* `TauCeti.apply_sum_smul_eq_sum_sq_mul_of_notMem_tsupport`: a functional that depends only on
-  the germ at `x` and is quadratic under scaling does not mix functions whose topological
-  supports at `x` are disjoint.
-* `TauCeti.exists_continuous_abs_le_fun_smul_eq`: a continuous scalar function multiplying a
-  compactly supported function can be replaced by a globally bounded continuous one.
+  {forward}`HasCompactMulSupport.mono_of_eq_one`.
+* {forward}`HasCompactSupport.of_forall_mem_support_eq_one`: a function is compactly supported when
+  a compactly supported function is equal to $`1` on its support.
+* {forward}`TauCeti.tsupport_subset_tsupport_of_forall_eq_one`: the topological support of $`f` lies
+  in that of $`g` when $`g` is equal to $`1` on the topological support of $`f`; likewise for their
+  images under a map ({forward}`TauCeti.image_tsupport_subset_of_forall_eq_one`).
+* {forward}`IsCompact.hasCompactSupport_indicator_sub`: a translate
+  $`x \mapsto \operatorname{indicator}(s, f)(x - a)` of the indicator of a compact set in a
+  topological additive group is compactly supported.
+* {forward}`TauCeti.hasCompactSupport_pi_iff`: a function with values in a finite product is
+  compactly supported exactly when every coordinate is, with multiplicative version
+  {forward}`TauCeti.hasCompactMulSupport_pi_iff`.
+* {forward}`TauCeti.tsupport_pi`: the topological support of a function with values in a finite
+  product is the union of those of its coordinates, with multiplicative version
+  {forward}`TauCeti.mulTSupport_pi`.
+* {forward}`HasCompactSupport.fintype_prod`: a product $`x \mapsto \prod_i g_i(x_i)` of compactly
+  supported functions of the coordinates is compactly supported on the product space.
+* {forward}`TauCeti.sum_eventuallyEq_of_notMem_tsupport`: near a point outside the topological
+  supports of all summands but one, a finite sum agrees with that summand, with multiplicative
+  version {forward}`TauCeti.prod_eventuallyEq_of_notMem_mulTSupport`.
+* {forward}`TauCeti.apply_sum_smul_eq_sum_sq_mul_of_notMem_tsupport`: a functional that depends only
+  on the germ at $`x` and is quadratic under scaling does not mix functions whose topological
+  supports at $`x` are disjoint.
+* {forward}`TauCeti.exists_continuous_abs_le_fun_smul_eq`: a continuous scalar function multiplying
+  a compactly supported function can be replaced by a globally bounded continuous one.
 -/
 
 public section
@@ -103,10 +112,10 @@ namespace TauCeti
 
 variable {X G : Type*} [TopologicalSpace X] [Group X] [SeparatelyContinuousMul X] [One G]
 
-/-- The topological multiplicative support of a right translate `fun y => f (y * x)` is the
+/-- The topological multiplicative support of a right translate {lean}`fun y => f (y * x)` is the
 preimage of the topological multiplicative support under the translation. -/
-@[to_additive /-- The topological support of a translate `fun y => f (y + x)` is the preimage of
-the topological support under the translation. -/]
+@[to_additive /-- The topological support of a translate {lean}`fun y => f (y + x)` is the preimage
+of the topological support under the translation. -/]
 theorem mulTSupport_comp_mul_right (f : X → G) (x : X) :
     (mulTSupport fun y => f (y * x)) = (· * x) ⁻¹' mulTSupport f :=
   mulTSupport_comp_eq_preimage f (Homeomorph.mulRight x)
@@ -125,13 +134,15 @@ section Prod
 variable {Y R M : Type*} [Zero R] [Zero M] [SMulWithZero R M]
 
 omit [TopologicalSpace X] [Group X] [SeparatelyContinuousMul X] in
-/-- The function `(x, y) ↦ f y • g x` is supported in `support g ×ˢ support f`. -/
+/-- The function $`(x, y) \mapsto f y \cdot g x` is supported in
+{lean}`Function.support g ×ˢ Function.support f`. -/
 theorem support_snd_smul_fst_subset (f : Y → R) (g : X → M) :
     Function.support (fun p : X × Y ↦ f p.2 • g p.1) ⊆ Function.support g ×ˢ Function.support f :=
   fun _ hp ↦ ⟨right_ne_zero_of_smul hp, left_ne_zero_of_smul hp⟩
 
 omit [Group X] [SeparatelyContinuousMul X] in
-/-- The function `(x, y) ↦ f y • g x` is supported in `tsupport g ×ˢ tsupport f`. -/
+/-- The function $`(x, y) \mapsto f y \cdot g x` is supported in {lean}`tsupport g ×ˢ tsupport f`.
+-/
 theorem tsupport_snd_smul_fst_subset [TopologicalSpace Y] (f : Y → R) (g : X → M) :
     tsupport (fun p : X × Y ↦ f p.2 • g p.1) ⊆ tsupport g ×ˢ tsupport f :=
   closure_minimal ((support_snd_smul_fst_subset f g).trans
@@ -141,10 +152,10 @@ theorem tsupport_snd_smul_fst_subset [TopologicalSpace Y] (f : Y → R) (g : X �
 end Prod
 
 open scoped Topology in
-/-- A set `s` is disjoint from the topological multiplicative support of `f` exactly when `f` is
-equal to `1` near `s`. -/
-@[to_additive /-- A set `s` is disjoint from the topological support of `f` exactly when `f`
-vanishes near `s`. -/]
+/-- A set {lean}`s` is disjoint from the topological multiplicative support of {lean}`f` exactly
+when {lean}`f` is equal to $`1` near {lean}`s`. -/
+@[to_additive /-- A set {lean}`s` is disjoint from the topological support of {lean}`f` exactly when
+{lean}`f` vanishes near {lean}`s`. -/]
 theorem disjoint_mulTSupport_iff_eventuallyEq {Y M : Type*} [TopologicalSpace Y] [One M]
     {f : Y → M} {s : Set Y} : Disjoint s (mulTSupport f) ↔ f =ᶠ[𝓝ˢ s] 1 := by
   simp only [Set.disjoint_left, Filter.EventuallyEq, eventually_nhdsSet_iff_forall,
@@ -156,7 +167,8 @@ theorem preimage_one_subset_tsupport {Y M : Type*} [TopologicalSpace Y] [Zero M]
   fun x hx => subset_tsupport χ <| by simp [Set.mem_singleton_iff.mp (Set.mem_preimage.mp hx)]
 
 open scoped Topology in
-/-- A function whose topological support lies in `Set.Ioi a` vanishes near every point `r ≤ a`. -/
+/-- A function whose topological support lies in {lean}`Set.Ioi a` vanishes near every point
+$`r \le a`. -/
 theorem eventuallyEq_zero_of_tsupport_subset_Ioi {Y M : Type*} [TopologicalSpace Y] [Preorder Y]
     [Zero M] {f : Y → M} {a : Y} (hf : tsupport f ⊆ Set.Ioi a) {r : Y} (hr : r ≤ a) :
     f =ᶠ[𝓝 r] 0 :=
@@ -168,8 +180,8 @@ theorem eq_zero_of_notMem_tsupport_norm {B : Type*} [TopologicalSpace B] {E : B 
     (hx : x ∉ tsupport fun x ↦ ‖X x‖) : X x = 0 :=
   norm_eq_zero.1 (image_eq_zero_of_notMem_tsupport (f := fun x ↦ ‖X x‖) hx)
 
-/-- The closed support of the fibre norm of `c • X`, for a section `X` of a family of seminormed
-groups with a scalar action, lies in the closed support of `c`. -/
+/-- The closed support of the fibre norm of $`c \cdot X`, for a section {lean}`X` of a family of
+seminormed groups with a scalar action, lies in the closed support of {lean}`c`. -/
 theorem tsupport_norm_smul_subset_left {B R : Type*} [TopologicalSpace B] [Zero R]
     {E : B → Type*} [∀ x, SeminormedAddGroup (E x)] [∀ x, SMulWithZero R (E x)] (c : B → R)
     (X : ∀ x, E x) : tsupport (fun x ↦ ‖c x • X x‖) ⊆ tsupport c :=
@@ -178,19 +190,19 @@ theorem tsupport_norm_smul_subset_left {B R : Type*} [TopologicalSpace B] [Zero 
 
 end TauCeti
 
-/-- A function has topological multiplicative support in a closed set `s` exactly when it is equal
-to `1` off `s`. -/
-@[to_additive /-- A function has topological support in a closed set `s` exactly when it vanishes
-off `s`. -/]
+/-- A function has topological multiplicative support in a closed set {lean}`s` exactly when it is
+equal to $`1` off {lean}`s`. -/
+@[to_additive /-- A function has topological support in a closed set {lean}`s` exactly when it
+vanishes off {lean}`s`. -/]
 theorem IsClosed.mulTSupport_subset_iff {Y M : Type*} [TopologicalSpace Y] [One M] {f : Y → M}
     {s : Set Y} (hs : IsClosed s) : mulTSupport f ⊆ s ↔ ∀ x ∉ s, f x = 1 :=
   hs.closure_subset_iff.trans Function.mulSupport_subset_iff'
 
 namespace Continuous
 
-/-- A function `b` continuous with topological support in `U`, times a function `a` continuous
-on `U`, is continuous. The function `a` need not be continuous off `U`, and `U` need not be
-open. -/
+/-- A function {lean}`b` continuous with topological support in {lean}`U`, times a function
+{lean}`a` continuous on {lean}`U`, is continuous. The function {lean}`a` need not be continuous off
+{lean}`U`, and {lean}`U` need not be open. -/
 theorem smul_of_continuousOn_of_tsupport_subset {Z 𝕜 F : Type*} [TopologicalSpace Z]
     [TopologicalSpace 𝕜] [Zero F] [TopologicalSpace F] [SMulZeroClass 𝕜 F]
     [ContinuousSMul 𝕜 F] {a : Z → 𝕜} {b : Z → F} {U : Set Z} (hb : Continuous b)
@@ -204,9 +216,10 @@ theorem smul_of_continuousOn_of_tsupport_subset {Z 𝕜 F : Type*} [TopologicalS
   exact (continuousWithinAt_const.smul hb.continuousAt.continuousWithinAt).congr
     (fun y hy ↦ by simp [hzero y hy]) rfl
 
-/-- For `f` continuous, the function `(x, y) ↦ F (x, y) • f y` is continuous on `s ×ˢ univ` as
-soon as `F` is continuous at every `(x, y)` with `x ∈ s` and `y ∈ tsupport f`: off the support
-of `f` the function vanishes near `(x, y)`. -/
+/-- For {lean}`f` continuous, the function $`(x, y) \mapsto F (x, y) \cdot f y` is continuous on
+$`s \times \operatorname{univ}` as soon as {lean}`F` is continuous at every $`(x, y)` with
+$`x \in s` and $`y \in \operatorname{tsupport}(f)`: off the support of {lean}`f` the function
+vanishes near $`(x, y)`. -/
 theorem continuousOn_smul_comp_snd_of_continuousAt {X Y 𝕜 M : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace 𝕜] [Zero M] [TopologicalSpace M] [SMulZeroClass 𝕜 M]
     [ContinuousSMul 𝕜 M] {F : X × Y → 𝕜} {f : Y → M} {s : Set X} (hf : Continuous f)
@@ -227,18 +240,19 @@ namespace Homeomorph
 
 variable {X Y α : Type*} [TopologicalSpace X] [TopologicalSpace Y] [One α]
 
-/-- The topological multiplicative support of a function transported along a homeomorphism `e`
-is the image under `e` of its topological multiplicative support. -/
-@[to_additive /-- The topological support of a function transported along a homeomorphism `e` is
-the image under `e` of its topological support. -/]
+/-- The topological multiplicative support of a function transported along a homeomorphism {lean}`e`
+is the image under {lean}`e` of its topological multiplicative support. -/
+@[to_additive /-- The topological support of a function transported along a homeomorphism {lean}`e`
+is the image under {lean}`e` of its topological support. -/]
 theorem mulTSupport_comp_symm (e : X ≃ₜ Y) (F : X → α) :
     mulTSupport (F ∘ e.symm) = e '' mulTSupport F := by
   rw [e.image_eq_preimage_symm, mulTSupport_comp_eq_preimage]
 
-/-- A function whose topological multiplicative support lies in the interior of `s`, transported
-along a homeomorphism `e`, has topological multiplicative support in the interior of `e(s)`. -/
-@[to_additive /-- A function supported in the interior of `s`, transported along a homeomorphism
-`e`, is supported in the interior of `e(s)`. -/]
+/-- A function whose topological multiplicative support lies in the interior of {lean}`s`,
+transported along a homeomorphism {lean}`e`, has topological multiplicative support in the interior
+of $`e(s)`. -/
+@[to_additive /-- A function supported in the interior of {lean}`s`, transported along a
+homeomorphism {lean}`e`, is supported in the interior of $`e(s)`. -/]
 theorem mulTSupport_comp_symm_subset_interior_image (e : X ≃ₜ Y) {F : X → α} {s : Set X}
     (h : mulTSupport F ⊆ interior s) : mulTSupport (F ∘ e.symm) ⊆ interior (e '' s) := by
   rw [e.mulTSupport_comp_symm, ← e.image_interior]
@@ -246,16 +260,16 @@ theorem mulTSupport_comp_symm_subset_interior_image (e : X ≃ₜ Y) {F : X → 
 
 end Homeomorph
 
-/-- A function of `Ψ y` that vanishes outside `T` is compactly supported when the preimage under
-`Ψ` of `T` lies in a compact set. -/
+/-- A function of $`\Psi y` that vanishes outside {lean}`T` is compactly supported when the preimage
+under {lean}`Ψ` of {lean}`T` lies in a compact set. -/
 theorem HasCompactSupport.comp_of_forall_mem_imp_mem {X Y Z : Type*} [TopologicalSpace X]
     [R1Space X] [Zero Z] {Ψ : X → Y} {T : Set Y} {K : Set X} (hK : IsCompact K)
     (hΨK : ∀ y, Ψ y ∈ T → y ∈ K) {k : Y → Z}
     (hkz : ∀ z ∉ T, k z = 0) : HasCompactSupport fun y ↦ k (Ψ y) :=
   HasCompactSupport.intro hK fun y hy ↦ hkz _ fun h ↦ hy (hΨK y h)
 
-/-- The restriction of a function to a set `U` containing its support closure has compact support
-if the function does. -/
+/-- The restriction of a function to a set {lean}`U` containing its support closure has compact
+support if the function does. -/
 theorem HasCompactSupport.comp_subtypeVal {X M : Type*} [TopologicalSpace X] [Zero M]
     {f : X → M} {U : Set X} (hf : HasCompactSupport f) (h : tsupport f ⊆ U) :
     HasCompactSupport (fun x : U ↦ f x) :=
@@ -264,19 +278,19 @@ theorem HasCompactSupport.comp_subtypeVal {X M : Type*} [TopologicalSpace X] [Ze
     ((isClosed_tsupport f).preimage continuous_subtypeVal) fun x hx ↦
       image_eq_zero_of_notMem_tsupport (x := (x : X)) hx
 
-/-- The pullback `g ∘ f` of a function with compact multiplicative support along a cocompact map
-`f` has compact multiplicative support. -/
-@[to_additive /-- The pullback `g ∘ f` of a compactly supported function along a cocompact map `f`
-is compactly supported. -/]
+/-- The pullback $`g \circ f` of a function with compact multiplicative support along a cocompact
+map {lean}`f` has compact multiplicative support. -/
+@[to_additive /-- The pullback $`g \circ f` of a compactly supported function along a cocompact map
+{lean}`f` is compactly supported. -/]
 theorem HasCompactMulSupport.comp_cocompactMap {X Y M : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [One M] {g : Y → M} (hg : HasCompactMulSupport g) (f : CocompactMap X Y) :
     HasCompactMulSupport (g ∘ f) :=
   (f.isCompact_preimage_of_isClosed hg (isClosed_mulTSupport g)).of_isClosed_subset
     (isClosed_mulTSupport _) (mulTSupport_comp_subset_preimage g (map_continuous f))
 
-/-- A slice `y ↦ f (x, y)` of a function with compact multiplicative support on a product has
+/-- A slice $`y \mapsto f (x, y)` of a function with compact multiplicative support on a product has
 compact multiplicative support. -/
-@[to_additive HasCompactSupport.comp_prodMk_right /-- A slice `y ↦ f (x, y)` of a compactly
+@[to_additive HasCompactSupport.comp_prodMk_right /-- A slice $`y \mapsto f (x, y)` of a compactly
 supported function on a product is compactly supported. -/]
 theorem HasCompactMulSupport.comp_prodMk_right {X Y M : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [One M] {f : X × Y → M} (hf : HasCompactMulSupport f)
@@ -286,9 +300,9 @@ theorem HasCompactMulSupport.comp_prodMk_right {X Y M : Type*} [TopologicalSpace
   .intro' ((hf.isCompact.image continuous_snd).of_isClosed_subset hK fun y hy ↦ ⟨(x, y), hy, rfl⟩)
     hK fun _ hy ↦ image_eq_one_of_notMem_mulTSupport hy
 
-/-- A slice `x ↦ f (x, y)` of a function with compact multiplicative support on a product has
+/-- A slice $`x \mapsto f (x, y)` of a function with compact multiplicative support on a product has
 compact multiplicative support. -/
-@[to_additive HasCompactSupport.comp_prodMk_left /-- A slice `x ↦ f (x, y)` of a compactly
+@[to_additive HasCompactSupport.comp_prodMk_left /-- A slice $`x \mapsto f (x, y)` of a compactly
 supported function on a product is compactly supported. -/]
 theorem HasCompactMulSupport.comp_prodMk_left {X Y M : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [One M] {f : X × Y → M} (hf : HasCompactMulSupport f)
@@ -308,17 +322,17 @@ theorem HasCompactMulSupport.of_mulTSupport_subset_ball {X β : Type*} [PseudoMe
   .of_mulSupport_subset_isCompact (isCompact_closedBall c r)
     ((subset_mulTSupport g).trans (h.trans Metric.ball_subset_closedBall))
 
-/-- A function whose topological multiplicative support lies in the image `g '' K` of a compact
-set `K` under a map `g` continuous on `K` has compact multiplicative support. -/
-@[to_additive /-- A function whose topological support lies in the image `g '' K` of a compact set
-`K` under a map `g` continuous on `K` has compact support. -/]
+/-- A function whose topological multiplicative support lies in the image $`g '' K` of a compact
+set {lean}`K` under a map {lean}`g` continuous on {lean}`K` has compact multiplicative support. -/
+@[to_additive /-- A function whose topological support lies in the image $`g '' K` of a compact set
+{lean}`K` under a map {lean}`g` continuous on {lean}`K` has compact support. -/]
 theorem HasCompactMulSupport.of_mulTSupport_subset_image {X Y β : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [One β] {K : Set X} (hK : IsCompact K) {g : X → Y}
     (hg : ContinuousOn g K) {ψ : Y → β} (h : mulTSupport ψ ⊆ g '' K) : HasCompactMulSupport ψ :=
   (hK.image_of_continuousOn hg).of_isClosed_subset (isClosed_mulTSupport ψ) h
 
-/-- A function equal to `1` wherever a function with compact multiplicative support is equal to
-`1` has compact multiplicative support. -/
+/-- A function equal to $`1` wherever a function with compact multiplicative support is equal to
+$`1` has compact multiplicative support. -/
 @[to_additive /-- A function vanishing wherever a compactly supported function vanishes is
 compactly supported. -/]
 theorem HasCompactMulSupport.mono_of_eq_one {X β γ : Type*} [TopologicalSpace X] [One β] [One γ]
@@ -326,7 +340,7 @@ theorem HasCompactMulSupport.mono_of_eq_one {X β γ : Type*} [TopologicalSpace 
     HasCompactMulSupport g :=
   hf.mono <| Function.mulSupport_subset_iff'.2 fun x hx ↦ hg x (Function.notMem_mulSupport.1 hx)
 
-/-- A function is compactly supported when a compactly supported function is equal to `1` on its
+/-- A function is compactly supported when a compactly supported function is equal to $`1` on its
 support. -/
 theorem HasCompactSupport.of_forall_mem_support_eq_one {X β γ : Type*} [TopologicalSpace X]
     [Zero β] [One β] [NeZero (1 : β)] [Zero γ] {f : X → β} {g : X → γ} (hf : HasCompactSupport f)
@@ -335,8 +349,8 @@ theorem HasCompactSupport.of_forall_mem_support_eq_one {X β γ : Type*} [Topolo
     rw [Function.mem_support, hfg x hx]
     exact one_ne_zero
 
-/-- The topological support of `f` lies in that of `g` when `g` is equal to `1` on the topological
-support of `f`. -/
+/-- The topological support of {lean}`f` lies in that of {lean}`g` when {lean}`g` is equal to $`1`
+on the topological support of {lean}`f`. -/
 theorem TauCeti.tsupport_subset_tsupport_of_forall_eq_one {X β γ : Type*} [TopologicalSpace X]
     [Zero β] [Zero γ] [One γ] [NeZero (1 : γ)] {f : X → β} {g : X → γ}
     (hfg : ∀ x ∈ tsupport f, g x = 1) : tsupport f ⊆ tsupport g :=
@@ -344,15 +358,16 @@ theorem TauCeti.tsupport_subset_tsupport_of_forall_eq_one {X β γ : Type*} [Top
     rw [Function.mem_support, hfg x hx]
     exact one_ne_zero
 
-/-- The image of the topological support of `f` under a map `h` lies in a set `U` when the image of
-the topological support of `g` does and `g` is equal to `1` on the topological support of `f`. -/
+/-- The image of the topological support of {lean}`f` under a map {lean}`h` lies in a set {lean}`U`
+when the image of the topological support of {lean}`g` does and {lean}`g` is equal to $`1` on the
+topological support of {lean}`f`. -/
 theorem TauCeti.image_tsupport_subset_of_forall_eq_one {X Y β γ : Type*} [TopologicalSpace X]
     [Zero β] [Zero γ] [One γ] [NeZero (1 : γ)] {f : X → β} {g : X → γ} {h : X → Y} {U : Set Y}
     (hfg : ∀ x ∈ tsupport f, g x = 1) (hg : h '' tsupport g ⊆ U) : h '' tsupport f ⊆ U :=
   (Set.image_mono (tsupport_subset_tsupport_of_forall_eq_one hfg)).trans hg
 
-/-- The indicator of a compact set `s`, translated by `a`, has compact support: the support of
-`x ↦ s.indicator f (x - a)` lies in the compact set `s + a`. -/
+/-- The indicator of a compact set {lean}`s`, translated by {lean}`a`, has compact support: the
+support of $`x \mapsto \operatorname{indicator}(s, f)(x - a)` lies in the compact set $`s + a`. -/
 theorem IsCompact.hasCompactSupport_indicator_sub {G M : Type*} [AddGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [Zero M] {s : Set G} (hs : IsCompact s) (f : G → M) (a : G) :
     HasCompactSupport fun x ↦ s.indicator f (x - a) := by
@@ -362,8 +377,9 @@ theorem IsCompact.hasCompactSupport_indicator_sub {G M : Type*} [AddGroup G] [To
   by_contra h
   exact hx (Set.indicator_of_notMem h _)
 
-/-- A product `x ↦ ∏ᵢ gᵢ (xᵢ)` of compactly supported functions of the coordinates is compactly
-supported on the product space: it vanishes off the compact set `∏ᵢ tsupport gᵢ`. -/
+/-- A product $`x \mapsto \prod_i g_i(x_i)` of compactly supported functions of the coordinates is
+compactly supported on the product space: it vanishes off the compact set
+$`\prod_i \operatorname{tsupport}(g_i)`. -/
 theorem HasCompactSupport.fintype_prod {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, TopologicalSpace (X i)] {M : Type*} [CommMonoidWithZero M] {g : ∀ i, X i → M}
     (hg : ∀ i, HasCompactSupport (g i)) :
@@ -397,10 +413,10 @@ theorem mulTSupport_pi {X ι : Type*} [TopologicalSpace X] [Finite ι] {M : ι �
   simp [Function.ne_iff]
 
 open scoped Topology in
-/-- Near a point outside the topological multiplicative supports of all `f j` with `j ∈ s` and
-`j ≠ i`, the product `∏ j ∈ s, f j` agrees with `f i`. -/
-@[to_additive /-- Near a point outside the topological supports of all `f j` with `j ∈ s` and
-`j ≠ i`, the sum `∑ j ∈ s, f j` agrees with `f i`. -/]
+/-- Near a point outside the topological multiplicative supports of all $`f(j)` with $`j \in s` and
+$`j \ne i`, the product {lean}`∏ j ∈ s, f j` agrees with {lean}`f i`. -/
+@[to_additive /-- Near a point outside the topological supports of all $`f(j)` with $`j \in s` and
+$`j \ne i`, the sum {lean}`∑ j ∈ s, f j` agrees with {lean}`f i`. -/]
 theorem prod_eventuallyEq_of_notMem_mulTSupport {X M κ : Type*} [TopologicalSpace X]
     [CommMonoid M] {s : Finset κ} {f : κ → X → M} {x : X} {i : κ} (hi : i ∈ s)
     (h : ∀ j ∈ s, j ≠ i → x ∉ mulTSupport (f j)) : (∏ j ∈ s, f j) =ᶠ[𝓝 x] f i := by
@@ -412,9 +428,9 @@ theorem prod_eventuallyEq_of_notMem_mulTSupport {X M κ : Type*} [TopologicalSpa
   rw [Finset.prod_apply, ← Finset.mul_prod_erase s _ hi, Finset.prod_eq_one hy, mul_one]
 
 open scoped Topology in
-/-- Let `Q` be a functional of functions `X → M` that depends only on the germ at `x` and satisfies
-`Q (a • φ) = a ^ 2 * Q φ`. If `x` lies in the topological support of at most one `v j`, then
-`Q (∑ j, c j • v j) = ∑ j, c j ^ 2 * Q (v j)`. -/
+/-- Let {lean}`Q` be a functional of functions $`X \to M` that depends only on the germ at {lean}`x`
+and satisfies $`Q(a \cdot \varphi) = a^2 \cdot Q(\varphi)`. If {lean}`x` lies in the topological
+support of at most one $`v(j)`, then {lean}`Q (∑ j, c j • v j) = ∑ j, c j ^ 2 * Q (v j)`. -/
 theorem apply_sum_smul_eq_sum_sq_mul_of_notMem_tsupport {X R M κ : Type*} [TopologicalSpace X]
     [Semiring R] [AddCommMonoid M] [SMulZeroClass R M] [Fintype κ] {v : κ → X → M} {x : X}
     (Q : (X → M) → R) (hQ : ∀ (a : R) φ, Q (a • φ) = a ^ 2 * Q φ)
@@ -440,10 +456,11 @@ theorem apply_sum_smul_eq_sum_sq_mul_of_notMem_tsupport {X R M κ : Type*} [Topo
       notMem_tsupport_iff_eventuallyEq.1 (hx j)).mono fun y hy ↦ ?_)
     simp [Finset.sum_apply, hy]
 
-/-- For a continuous scalar function `g` valued in a linearly ordered additive group with an
-order-closed topology and a function `f` with compact topological support, there exists a globally
-bounded continuous function `g'` (with `0 ≤ C` and `∀ x, |g' x| ≤ C`) such that
-`(fun x ↦ g' x • f x) = fun x ↦ g x • f x`, obtained by clamping `g` to `[-C, C]`. -/
+/-- For a continuous scalar function {lean}`g` valued in a linearly ordered additive group with an
+order-closed topology and a function {lean}`f` with compact topological support, there exists a
+globally bounded continuous function $`g'` (with $`0 \le C` and $`\forall x, |g'(x)| \le C`) such
+that $`(x \mapsto g'(x) \cdot f(x)) = (x \mapsto g(x) \cdot f(x))`, obtained by clamping {lean}`g`
+to $`[-C, C]`. -/
 theorem exists_continuous_abs_le_fun_smul_eq {X R V : Type*} [TopologicalSpace X]
     [AddGroup R] [LinearOrder R] [AddLeftMono R] [AddRightMono R]
     [TopologicalSpace R] [OrderClosedTopology R] [Zero V] [SMulZeroClass R V]

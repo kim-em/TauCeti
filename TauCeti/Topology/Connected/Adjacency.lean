@@ -12,6 +12,8 @@ public import TauCeti.Topology.ConnectedComponents
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 
+set_option doc.verso true
+
 /-!
 # Adjacency of actual connected components
 
@@ -26,10 +28,13 @@ No local connectedness or separation assumption on the ambient space is needed.
 
 ## Attribution
 
-The component-adjacency material is adapted from `Mei/Topology/Connected/Adjacency.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors; original author: Codex.
+The component-adjacency material is adapted from [Mei/Topology/Connected/Adjacency.lean][Adjacency]
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original copyright (c) 2026
+Mei contributors; original author: Codex.
+
+[Adjacency]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Topology/Connected/Adjacency.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -77,8 +82,9 @@ theorem reachable_componentAdjacencyGraph_of_mem_closure {s R : Set X}
   (componentAdjacencyGraph_adj_or_eq_of_mem_closure hx hc hd).elim
     SimpleGraph.Adj.reachable (· ▸ .rfl)
 
-/-- If a curve stays in `s` on `[a, t)` and `(t, b]`, with its value at `t` in `R`, then its
-endpoint components are adjacent in `componentAdjacencyGraph s R` or equal. -/
+/-- If a curve stays in {lean}`s` on $`[a, t)` and $`(t, b]`, with its value at {lean}`t` in
+{lean}`R`, then its endpoint components are adjacent in {lean}`componentAdjacencyGraph s R` or
+equal. -/
 theorem componentAdjacencyGraph_adj_or_eq_of_Ico_of_Ioc {s R : Set X} {f : ℝ → X}
     {a b t : ℝ} (hf : ContinuousOn f (Icc a b)) (hat : a < t) (htb : t < b)
     (hsa : ∀ u ∈ Ico a t, f u ∈ s) (hsb : ∀ u ∈ Ioc t b, f u ∈ s) (ht : f t ∈ R) :
@@ -102,8 +108,8 @@ theorem componentAdjacencyGraph_adj_or_eq_of_Ico_of_Ioc {s R : Set X} {f : ℝ �
     (by rwa [ConnectedComponents.carrierIn_mk])
     (by rwa [ConnectedComponents.carrierIn_mk])
 
-/-- If a curve stays in `s` on `[a, t)` and `(t, b]`, with its value at `t` in `R`, then its
-endpoint components are reachable in `componentAdjacencyGraph s R`. -/
+/-- If a curve stays in {lean}`s` on $`[a, t)` and $`(t, b]`, with its value at {lean}`t` in
+{lean}`R`, then its endpoint components are reachable in {lean}`componentAdjacencyGraph s R`. -/
 theorem reachable_componentAdjacencyGraph_of_Ico_of_Ioc {s R : Set X} {f : ℝ → X}
     {a b t : ℝ} (hf : ContinuousOn f (Icc a b)) (hat : a < t) (htb : t < b)
     (hsa : ∀ u ∈ Ico a t, f u ∈ s) (hsb : ∀ u ∈ Ioc t b, f u ∈ s) (ht : f t ∈ R) :

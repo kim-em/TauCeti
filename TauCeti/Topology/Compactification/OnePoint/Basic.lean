@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic topological lemmas for the one-point compactification
 
-Mathlib characterizes open images under the canonical inclusion `X → OnePoint X`
-(`OnePoint.isOpen_image_coe`). This file records the singleton specialization: a point of `X` is
-isolated in `OnePoint X` if and only if it is isolated in `X` (`OnePoint.isOpen_singleton_coe`).
-For a discrete space `X`, a map into `OnePoint X` is continuous exactly when its fibres over the
-points of `X` are clopen (`OnePoint.continuous_iff_isClopen_preimage_coe`).
+Mathlib characterizes open images under the canonical inclusion {forward_lean}`X → OnePoint X`
+({name}`OnePoint.isOpen_image_coe`). This file records the singleton specialization: a point of $`X`
+is isolated in {forward_lean}`OnePoint X` if and only if it is isolated in $`X`
+({forward}`OnePoint.isOpen_singleton_coe`). For a discrete space $`X`, a map into
+{forward_lean}`OnePoint X` is continuous exactly when its fibres over the points of $`X` are clopen
+({forward}`OnePoint.continuous_iff_isClopen_preimage_coe`).
 -/
 
 public section
@@ -23,8 +27,8 @@ open Set
 
 namespace OnePoint
 
-/-- A singleton `{x}` of a point of `X` is open in `OnePoint X` if and only if `{x}` is open
-in `X`. -/
+/-- A singleton $`\{x\}` of a point of {lean}`X` is open in {lean}`OnePoint X` if and only if
+$`\{x\}` is open in {lean}`X`. -/
 @[simp]
 theorem isOpen_singleton_coe {X : Type*} [TopologicalSpace X] {x : X} :
     IsOpen ({(x : OnePoint X)} : Set (OnePoint X)) ↔ IsOpen ({x} : Set X) := by

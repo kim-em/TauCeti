@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign of polynomial evaluation over an ordered topological semiring
 
-Over a linearly ordered topological semiring, if `q.eval x * s.eval x` is nonnegative for every `x`
-and `q` is positive on a dense set, then `s` is nonnegative everywhere.
+Over a linearly ordered topological semiring, if $`q(x) \cdot s(x)` is nonnegative for every $`x`
+and $`q` is positive on a dense set, then $`s` is nonnegative everywhere.
 
 ## Main results
 
-* `Polynomial.eval_nonneg_of_eval_mul_nonneg`: nonnegativity of a cofactor.
+* {forward}`Polynomial.eval_nonneg_of_eval_mul_nonneg`: nonnegativity of a cofactor.
 -/
 
 public section
@@ -24,8 +27,8 @@ open Set
 
 namespace Polynomial
 
-/-- If `q.eval x * s.eval x` is nonnegative for every `x` and `q` is positive on a dense set, then
-`s` is nonnegative everywhere. -/
+/-- If {lean}`q.eval x * s.eval x` is nonnegative for every {lean}`x` and {lean}`q` is positive on a
+dense set, then {lean}`s` is nonnegative everywhere. -/
 theorem eval_nonneg_of_eval_mul_nonneg {R : Type*} [Semiring R] [LinearOrder R]
     [IsStrictOrderedRing R] [TopologicalSpace R] [OrderClosedTopology R] [IsTopologicalSemiring R]
     {q s : R[X]} (hqs : ∀ x, 0 ≤ q.eval x * s.eval x) (hq : Dense {x | 0 < q.eval x}) (x : R) :

@@ -11,55 +11,72 @@ import TauCeti.Algebra.TrivSqZeroExt.Basic
 import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.FiberProduct
 import TauCeti.Topology.Algebra.PointTopology.Scheme.Group.FirstOrder
 import TauCeti.Topology.Algebra.PointTopology.Scheme.TopologicalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic families and jets on group schemes
 
-Let `A` be a monoid or group scheme over `Spec k`, and let `𝕜` be a nontrivially normed `k`-algebra
-field. Pointwise multiplication, inversion, division and integer powers preserve analyticity of
-families of `𝕜`-points of `A` and act compatibly on their jets over the dual numbers `𝕜[ε]`.
+Let $`A` be a monoid or group scheme over $`\operatorname{Spec} k`, and let $`\mathbb{k}` be a
+nontrivially normed $`k`-algebra field. Pointwise multiplication, inversion, division and integer
+powers preserve analyticity of families of $`\mathbb{k}`-points of $`A` and act compatibly on their
+jets over the dual numbers $`\mathbb{k}[\varepsilon]`.
 
 Combining jet functoriality with first-order power cancellation on group schemes
-(`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`, proved without
-smoothness via [Stacks Project, Tag 0BF5](https://stacks.math.columbia.edu/tag/0BF5)) yields the
-group-scheme criterion for first-order constancy: for a commutative group scheme `A` over `Spec k`,
-a family `φ` analytic at `w`, and an integer (or natural number) `n` with `(n : 𝕜) ≠ 0`,
-`z ↦ φ z ^ n` is constant to first order at `w` in the direction `v` if and only if `φ` is
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`), and `z ↦ φ z ^ n`
-is an analytic immersion at `w` if and only if `φ` is
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`). At the identity
-point `φ w = 1`, commutativity is not needed.
+({name}`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`, proved
+without smoothness via [Stacks Project, Tag 0BF5](https://stacks.math.columbia.edu/tag/0BF5)) yields
+the group-scheme criterion for first-order constancy: for a commutative group scheme $`A` over
+$`\operatorname{Spec} k`, a family $`\varphi` analytic at $`w`, and an integer (or natural number)
+$`n` with $`(n : \mathbb{k}) \ne 0`, $`z \mapsto \varphi z^n` is constant to first order at $`w` in
+the direction $`v` if and only if $`\varphi` is
+({forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`), and
+$`z \mapsto \varphi z^n` is an analytic immersion at $`w` if and only if $`\varphi` is
+({forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`). At the
+identity point $`\varphi w = 1`, commutativity is not needed.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mul`, `.inv`, `.div`, `.pow`, `.zpow` and
-  `TauCeti.SchemePointTopology.isAnalyticFamilyAt_inv_iff`: group operations preserve (and
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mul`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.inv`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.div`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.pow`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.zpow` and
+  {forward}`TauCeti.SchemePointTopology.isAnalyticFamilyAt_inv_iff`: group operations preserve (and
   inversion reflects) analyticity of families of points.
-* `TauCeti.SchemePointTopology.IsJet.mul`, `.inv`, `.div`, `.pow`, `.zpow`: group operations act
-  pointwise on jets of analytic families.
-* `TauCeti.SchemePointTopology.IsFirstOrderConstAt.mul`, `.pow`, `.inv`, `.div`, `.zpow` and
-  `TauCeti.SchemePointTopology.isFirstOrderConstAt_inv_iff`: group operations preserve
+* {forward}`TauCeti.SchemePointTopology.IsJet.mul`,
+  {forward}`TauCeti.SchemePointTopology.IsJet.inv`,
+  {forward}`TauCeti.SchemePointTopology.IsJet.div`,
+  {forward}`TauCeti.SchemePointTopology.IsJet.pow`,
+  {forward}`TauCeti.SchemePointTopology.IsJet.zpow`: group operations act pointwise on jets of
+  analytic families.
+* {forward}`TauCeti.SchemePointTopology.IsFirstOrderConstAt.mul`,
+  {forward}`TauCeti.SchemePointTopology.IsFirstOrderConstAt.pow`,
+  {forward}`TauCeti.SchemePointTopology.IsFirstOrderConstAt.inv`,
+  {forward}`TauCeti.SchemePointTopology.IsFirstOrderConstAt.div`,
+  {forward}`TauCeti.SchemePointTopology.IsFirstOrderConstAt.zpow` and
+  {forward}`TauCeti.SchemePointTopology.isFirstOrderConstAt_inv_iff`: group operations preserve
   constancy to first order for analytic families, and inversion preserves and reflects it
   unconditionally.
-* `TauCeti.SchemePointTopology.IsAnalyticImmersionAt.const_mul`: left translation preserves
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.const_mul`: left translation preserves
   analytic immersions.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one`:
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one`:
   cancellation of powers for first-order constancy at the identity of any group scheme.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow`,
-  `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`,
-  `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_pow_iff`: cancellation of
-  powers for first-order constancy on a commutative group scheme.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`,
-  `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_pow_iff`: on a
-  commutative group scheme, for `φ` analytic at `w`, passing to the `n`-th power preserves and
-  reflects analytic immersions when `(n : 𝕜) ≠ 0`.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isFirstOrderConstAt_pow_iff`:
+  cancellation of powers for first-order constancy on a commutative group scheme.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`,
+  {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.isAnalyticImmersionAt_pow_iff`: on a
+  commutative group scheme, for $`\varphi` analytic at $`w`, passing to the $`n`-th power preserves
+  and reflects analytic immersions when $`(n : \mathbb{k}) \ne 0`.
 
 ## References
 
 * [Stacks Project, Tag 0BF5](https://stacks.math.columbia.edu/tag/0BF5), for the action of powers
   on first-order infinitesimal points of a group scheme without smoothness.
-* Compare `New.HolomorphicAt.isFirstOrderConst_of_nsmul`
-  (`Lib/Shimura/Uniformisation/HolomorphicFamilies`, in the folder `grh` of
+* Compare the source's lemma that a family is first-order constant when one of its multiples is
+  (the file Lib/Shimura/Uniformisation/HolomorphicFamilies, in the folder grh of
   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
   Copyright 2026 Anthropic, PBC), where smoothness of the commutative group scheme is assumed.
 -/
@@ -82,22 +99,22 @@ section Monoid
 variable {A : Over (Spec (.of k))} [MonObj A]
   {φ ψ : P → Points (R := 𝕜) A.hom} {x y : Points (R := 𝕜[ε]) A.hom}
 
-/-- **Pointwise multiplication preserves analyticity** of families of points of a monoid scheme. -/
+/-- *Pointwise multiplication preserves analyticity* of families of points of a monoid scheme. -/
 theorem IsAnalyticFamilyAt.mul (hφ : IsAnalyticFamilyAt φ w) (hψ : IsAnalyticFamilyAt ψ w) :
     IsAnalyticFamilyAt (fun z ↦ φ z * ψ z) w := by
   simpa only [mul_eq_map_mul] using
     (hφ.pair (IsPullback.of_hasPullback A.hom A.hom) (Over.tensorObj_hom A A).symm hψ).map
       μ[A].left (Over.w μ[A])
 
-/-- **Pointwise natural powers preserve analyticity** of families of points of a monoid scheme. -/
+/-- *Pointwise natural powers preserve analyticity* of families of points of a monoid scheme. -/
 theorem IsAnalyticFamilyAt.pow (hφ : IsAnalyticFamilyAt φ w) (n : ℕ) :
     IsAnalyticFamilyAt (fun z ↦ φ z ^ n) w := by
   induction n with
   | zero => simpa using isAnalyticFamilyAt_const (P := P) (w := w) (1 : Points (R := 𝕜) A.hom)
   | succ n ih => simpa only [pow_succ] using ih.mul hφ
 
-/-- **Product rule for jets**: for families `φ` and `ψ` analytic at `w` with jets `x` and `y`,
-the jet of `φ * ψ` is `x * y`. -/
+/-- *Product rule for jets*: for families {lean}`φ` and {lean}`ψ` analytic at {lean}`w` with jets
+{lean}`x` and {lean}`y`, the jet of $`\varphi \cdot \psi` is $`x \cdot y`. -/
 theorem IsJet.mul (hφ : IsAnalyticFamilyAt φ w) (hψ : IsAnalyticFamilyAt ψ w)
     (hx : IsJet φ w v x) (hy : IsJet ψ w v y) :
     IsJet (fun z ↦ φ z * ψ z) w v (x * y) := by
@@ -105,8 +122,8 @@ theorem IsJet.mul (hφ : IsAnalyticFamilyAt φ w) (hψ : IsAnalyticFamilyAt ψ w
     (hx.pair (IsPullback.of_hasPullback A.hom A.hom) (Over.tensorObj_hom A A).symm hφ hψ hy).map
       μ[A].left (Over.w μ[A])
 
-/-- **Power rule for jets**: for a family `φ` analytic at `w` with jet `x`, the jet of `z ↦ φ z ^ n`
-is `x ^ n`. -/
+/-- *Power rule for jets*: for a family {lean}`φ` analytic at {lean}`w` with jet {lean}`x`, the jet
+of $`z \mapsto \varphi z^n` is $`x^n`. -/
 theorem IsJet.pow (hφ : IsAnalyticFamilyAt φ w) (hx : IsJet φ w v x) (n : ℕ) :
     IsJet (fun z ↦ φ z ^ n) w v (x ^ n) := by
   induction n with
@@ -136,7 +153,7 @@ section Group
 variable {A : Over (Spec (.of k))} [GrpObj A]
   {φ ψ : P → Points (R := 𝕜) A.hom} {x y : Points (R := 𝕜[ε]) A.hom}
 
-/-- **Pointwise inversion preserves analyticity** of families of points of a group scheme. -/
+/-- *Pointwise inversion preserves analyticity* of families of points of a group scheme. -/
 theorem IsAnalyticFamilyAt.inv (hφ : IsAnalyticFamilyAt φ w) :
     IsAnalyticFamilyAt (fun z ↦ (φ z)⁻¹) w := by
   simpa only [inv_eq_map_inv] using hφ.map ι[A].left (Over.w ι[A])
@@ -147,31 +164,31 @@ theorem isAnalyticFamilyAt_inv_iff :
     IsAnalyticFamilyAt (fun z ↦ (φ z)⁻¹) w ↔ IsAnalyticFamilyAt φ w :=
   ⟨fun h ↦ by simpa using h.inv, IsAnalyticFamilyAt.inv⟩
 
-/-- **Pointwise division preserves analyticity** of families of points of a group scheme. -/
+/-- *Pointwise division preserves analyticity* of families of points of a group scheme. -/
 theorem IsAnalyticFamilyAt.div (hφ : IsAnalyticFamilyAt φ w) (hψ : IsAnalyticFamilyAt ψ w) :
     IsAnalyticFamilyAt (fun z ↦ φ z / ψ z) w := by
   simpa only [div_eq_mul_inv] using hφ.mul hψ.inv
 
-/-- **Pointwise integer powers preserve analyticity** of families of points of a group scheme. -/
+/-- *Pointwise integer powers preserve analyticity* of families of points of a group scheme. -/
 theorem IsAnalyticFamilyAt.zpow (hφ : IsAnalyticFamilyAt φ w) (n : ℤ) :
     IsAnalyticFamilyAt (fun z ↦ φ z ^ n) w := by
   cases n with
   | ofNat n => simpa using hφ.pow n
   | negSucc n => simpa only [zpow_negSucc] using (hφ.pow (n + 1)).inv
 
-/-- **Inversion rule for jets**: the jet of `z ↦ (φ z)⁻¹` is `x⁻¹`. -/
+/-- *Inversion rule for jets*: the jet of $`z \mapsto (\varphi z)^{-1}` is $`x^{-1}`. -/
 theorem IsJet.inv (hx : IsJet φ w v x) : IsJet (fun z ↦ (φ z)⁻¹) w v x⁻¹ := by
   simpa only [inv_eq_map_inv] using hx.map ι[A].left (Over.w ι[A])
 
-/-- **Division rule for jets**: for analytic families `φ` and `ψ` with jets `x` and `y`, the jet
-of `φ / ψ` is `x / y`. -/
+/-- *Division rule for jets*: for analytic families {lean}`φ` and {lean}`ψ` with jets {lean}`x` and
+{lean}`y`, the jet of $`\varphi / \psi` is $`x / y`. -/
 theorem IsJet.div (hφ : IsAnalyticFamilyAt φ w) (hψ : IsAnalyticFamilyAt ψ w)
     (hx : IsJet φ w v x) (hy : IsJet ψ w v y) :
     IsJet (fun z ↦ φ z / ψ z) w v (x / y) := by
   simpa only [div_eq_mul_inv] using hx.mul hφ hψ.inv hy.inv
 
-/-- **Integer-power rule for jets**: for a family `φ` analytic at `w` with jet `x`, the jet of
-`z ↦ φ z ^ n` is `x ^ n`. -/
+/-- *Integer-power rule for jets*: for a family {lean}`φ` analytic at {lean}`w` with jet {lean}`x`,
+the jet of $`z \mapsto \varphi z^n` is $`x^n`. -/
 theorem IsJet.zpow (hφ : IsAnalyticFamilyAt φ w) (hx : IsJet φ w v x) (n : ℤ) :
     IsJet (fun z ↦ φ z ^ n) w v (x ^ n) := by
   cases n with
@@ -205,8 +222,8 @@ theorem IsFirstOrderConstAt.zpow (hφ : IsAnalyticFamilyAt φ w)
   rw [← mapAlgHom_zpow] at h
   exact isFirstOrderConstAt_iff_isJet.2 h
 
-/-- **Left translation preserves analytic immersions.** If `φ` is an analytic immersion at `w`, so
-is `z ↦ a * φ z` for every point `a` of the group scheme. -/
+/-- *Left translation preserves analytic immersions.* If {lean}`φ` is an analytic immersion at
+{lean}`w`, so is {lean}`fun z ↦ a * φ z` for every point {lean}`a` of the group scheme. -/
 theorem IsAnalyticImmersionAt.const_mul (a : Points (R := 𝕜) A.hom)
     (hφ : IsAnalyticImmersionAt φ w) : IsAnalyticImmersionAt (fun z ↦ a * φ z) w := by
   have ha := (isAnalyticFamilyAt_const a w).mul hφ.isAnalyticFamilyAt
@@ -214,9 +231,10 @@ theorem IsAnalyticImmersionAt.const_mul (a : Points (R := 𝕜) A.hom)
   -- multiply back by `a⁻¹`
   simpa using (isFirstOrderConstAt_const a⁻¹ w u).mul (isAnalyticFamilyAt_const _ w) ha hu
 
-/-- **Power cancellation at the identity of any group scheme.** If `φ` is analytic at `w` with
-`φ w = 1`, `(n : 𝕜) ≠ 0`, and `z ↦ φ z ^ n` is constant to first order at `w` in the direction `v`,
-then `φ` is constant to first order at `w` in the direction `v`. -/
+/-- *Power cancellation at the identity of any group scheme.* If {lean}`φ` is analytic at {lean}`w`
+with {lean}`φ w = 1`, $`(n : \mathbb{k}) \ne 0`, and $`z \mapsto \varphi z^n` is constant to first
+order at {lean}`w` in the direction {lean}`v`, then {lean}`φ` is constant to first order at
+{lean}`w` in the direction {lean}`v`. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one
     (hφ : IsAnalyticFamilyAt φ w) (hw : φ w = 1) {n : ℤ} (hn : (n : 𝕜) ≠ 0)
     (hc : IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v) : IsFirstOrderConstAt φ w v := by
@@ -228,7 +246,7 @@ theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one
     eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one (hx.mapAlgHom_fstHom.trans hw) hn.isUnit hxn
   exact isFirstOrderConstAt_iff_isJet.2 (by simpa [hw, hx1] using hx)
 
-/-- Natural-power form of `IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one`. -/
+/-- Natural-power form of {name}`IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow_of_apply_eq_one`. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_pow_of_apply_eq_one
     (hφ : IsAnalyticFamilyAt φ w) (hw : φ w = 1) {n : ℕ} (hn : (n : 𝕜) ≠ 0)
     (hc : IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v) : IsFirstOrderConstAt φ w v :=
@@ -242,9 +260,10 @@ section CommGroup
 variable {A : Over (Spec (.of k))} [GrpObj A] [IsCommMonObj A]
   {φ : P → Points (R := 𝕜) A.hom}
 
-/-- **Power cancellation on a commutative group scheme.** Let `A` be a commutative group scheme
-over `Spec k`, `φ` a family of `𝕜`-points analytic at `w`, and `n : ℤ` with `(n : 𝕜) ≠ 0`. If
-`z ↦ φ z ^ n` is constant to first order at `w` in the direction `v`, then so is `φ`. -/
+/-- *Power cancellation on a commutative group scheme.* Let {lean}`A` be a commutative group scheme
+over $`\operatorname{Spec} k`, {lean}`φ` a family of {lean}`𝕜`-points analytic at {lean}`w`, and
+$`n : \mathbb{Z}` with $`(n : \mathbb{k}) \ne 0`. If $`z \mapsto \varphi z^n` is constant to first
+order at {lean}`w` in the direction {lean}`v`, then so is {lean}`φ`. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow (hφ : IsAnalyticFamilyAt φ w)
     {n : ℤ} (hn : (n : 𝕜) ≠ 0) (hc : IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v) :
     IsFirstOrderConstAt φ w v := by
@@ -262,34 +281,36 @@ theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow (hφ : IsAnalyticFamilyAt
   rw [isFirstOrderConstAt_iff_isJet]
   rwa [mul_inv_eq_one.mp h1] at hx
 
-/-- On a commutative group scheme, for an analytic family `φ` and an integer `n` with `(n : 𝕜) ≠ 0`,
-`z ↦ φ z ^ n` is constant to first order at `w` in the direction `v` if and only if `φ` is. -/
+/-- On a commutative group scheme, for an analytic family {lean}`φ` and an integer {lean}`n` with
+$`(n : \mathbb{k}) \ne 0`, $`z \mapsto \varphi z^n` is constant to first order at {lean}`w` in the
+direction {lean}`v` if and only if {lean}`φ` is. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff (hφ : IsAnalyticFamilyAt φ w)
     {n : ℤ} (hn : (n : 𝕜) ≠ 0) :
     IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v ↔ IsFirstOrderConstAt φ w v :=
   ⟨hφ.isFirstOrderConstAt_of_zpow hn, fun hc ↦ hc.zpow hφ n⟩
 
-/-- Natural-power form of `IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow`. -/
+/-- Natural-power form of {name}`IsAnalyticFamilyAt.isFirstOrderConstAt_of_zpow`. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_of_pow (hφ : IsAnalyticFamilyAt φ w)
     {n : ℕ} (hn : (n : 𝕜) ≠ 0) (hc : IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v) :
     IsFirstOrderConstAt φ w v :=
   hφ.isFirstOrderConstAt_of_zpow (n := (n : ℤ)) (by simpa using hn) (by simpa using hc)
 
-/-- Natural-power form of `IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`. -/
+/-- Natural-power form of {name}`IsAnalyticFamilyAt.isFirstOrderConstAt_zpow_iff`. -/
 theorem IsAnalyticFamilyAt.isFirstOrderConstAt_pow_iff (hφ : IsAnalyticFamilyAt φ w)
     {n : ℕ} (hn : (n : 𝕜) ≠ 0) :
     IsFirstOrderConstAt (fun z ↦ φ z ^ n) w v ↔ IsFirstOrderConstAt φ w v :=
   ⟨hφ.isFirstOrderConstAt_of_pow hn, fun hc ↦ hc.pow hφ n⟩
 
-/-- On a commutative group scheme, for an analytic family `φ` and an integer `n` with `(n : 𝕜) ≠ 0`,
-`z ↦ φ z ^ n` is an analytic immersion at `w` if and only if `φ` is. -/
+/-- On a commutative group scheme, for an analytic family {lean}`φ` and an integer {lean}`n` with
+$`(n : \mathbb{k}) \ne 0`, $`z \mapsto \varphi z^n` is an analytic immersion at {lean}`w` if and
+only if {lean}`φ` is. -/
 theorem IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff (hφ : IsAnalyticFamilyAt φ w)
     {n : ℤ} (hn : (n : 𝕜) ≠ 0) :
     IsAnalyticImmersionAt (fun z ↦ φ z ^ n) w ↔ IsAnalyticImmersionAt φ w := by
   simp only [isAnalyticImmersionAt_iff, hφ, hφ.zpow n, true_and,
     hφ.isFirstOrderConstAt_zpow_iff hn]
 
-/-- Natural-power form of `IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`. -/
+/-- Natural-power form of {name}`IsAnalyticFamilyAt.isAnalyticImmersionAt_zpow_iff`. -/
 theorem IsAnalyticFamilyAt.isAnalyticImmersionAt_pow_iff (hφ : IsAnalyticFamilyAt φ w)
     {n : ℕ} (hn : (n : 𝕜) ≠ 0) :
     IsAnalyticImmersionAt (fun z ↦ φ z ^ n) w ↔ IsAnalyticImmersionAt φ w :=

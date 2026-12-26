@@ -8,42 +8,48 @@ module
 public import TauCeti.Topology.CWComplex.Classical.Map
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Compression
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cellular approximation theorem
 
-Let `C` and `C'` be relative CW complexes with bases `D` and `E`. This file proves that every map
-`f : C → C'` sending `D` into `E` is homotopic, relative to `D`, to a cellular map: one sending
-the skeleton `skeletonLT C n` into `skeletonLT C' n` for every `n`
-(`TauCeti.exists_isCellular_homotopicRel`). For CW complexes, with empty bases, every map is
-homotopic to a cellular map (`TauCeti.exists_isCellular_homotopic`). Constructions defined only
-for cellular maps, such as induced maps of cellular chain complexes, therefore apply to every map
-of CW complexes up to homotopy.
+Let $`C` and $`C'` be relative CW complexes with bases $`D` and $`E`. This file proves that every
+map $`f : C \to C'` sending $`D` into $`E` is homotopic, relative to $`D`, to a cellular map: one
+sending the skeleton $`\operatorname{skeletonLT}(C, n)` into $`\operatorname{skeletonLT}(C', n)` for
+every $`n` ({forward}`TauCeti.exists_isCellular_homotopicRel`). For CW complexes, with empty bases,
+every map is homotopic to a cellular map ({forward}`TauCeti.exists_isCellular_homotopic`).
+Constructions defined only for cellular maps, such as induced maps of cellular chain complexes,
+therefore apply to every map of CW complexes up to homotopy.
 
-The proof is Hatcher's. Suppose `f` already sends `skeletonLT C n` into `skeletonLT C' n`.
-Through the characteristic map of an `n`-cell of `C`, `f` is a map of a closed `n`-ball sending
-its boundary sphere into `skeletonLT C' n`. Since the ball has dimension `n`,
-`TauCeti.exists_homotopicRel_skeletonLT_finrank` homotopes it, relative to its boundary,
-into `skeletonLT C' (n + 1)`. These homotopies are the restrictions of a homotopy of `f` relative
-to `skeletonLT C n` (`TauCeti.exists_homotopicRel_cellMap`), which gives the inductive step
-`TauCeti.exists_homotopicRel_mapsTo_skeletonLT_succ`. Performing the successive homotopies one
-after the other (`TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`) gives a single homotopy
-to a cellular map.
+The proof is Hatcher's. Suppose $`f` already sends $`\operatorname{skeletonLT}(C, n)` into
+$`\operatorname{skeletonLT}(C', n)`. Through the characteristic map of an $`n`-cell of $`C`, $`f` is
+a map of a closed $`n`-ball sending its boundary sphere into $`\operatorname{skeletonLT}(C', n)`.
+Since the ball has dimension $`n`, {name}`TauCeti.exists_homotopicRel_skeletonLT_finrank` homotopes
+it, relative to its boundary, into $`\operatorname{skeletonLT}(C', n + 1)`. These homotopies are the
+restrictions of a homotopy of $`f` relative to $`\operatorname{skeletonLT}(C, n)`
+({name}`TauCeti.exists_homotopicRel_cellMap`), which gives the inductive step
+{forward}`TauCeti.exists_homotopicRel_mapsTo_skeletonLT_succ`. Performing the successive homotopies
+one after the other ({name}`TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`) gives a single
+homotopy to a cellular map.
 
 ## Main results
 
-* `TauCeti.exists_homotopicRel_mapsTo_skeletonLT_succ`: the inductive step, a map sending
-  `skeletonLT C n` into `skeletonLT C' n` is homotopic relative to `skeletonLT C n` to one that
-  also sends `skeletonLT C (n + 1)` into `skeletonLT C' (n + 1)`.
-* `TauCeti.exists_isCellular_homotopicRel`: **the cellular approximation theorem** for relative
-  CW complexes.
-* `TauCeti.exists_isCellular_homotopic`: the cellular approximation theorem for CW complexes.
+* {forward}`TauCeti.exists_homotopicRel_mapsTo_skeletonLT_succ`: the inductive step, a map sending
+  $`\operatorname{skeletonLT}(C, n)` into $`\operatorname{skeletonLT}(C', n)` is homotopic relative
+  to $`\operatorname{skeletonLT}(C, n)` to one that also sends
+  $`\operatorname{skeletonLT}(C, n + 1)` into $`\operatorname{skeletonLT}(C', n + 1)`.
+* {forward}`TauCeti.exists_isCellular_homotopicRel`: *the cellular approximation theorem* for
+  relative CW complexes.
+* {forward}`TauCeti.exists_isCellular_homotopic`: the cellular approximation theorem for CW
+  complexes.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Theorem 4.8.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter II, Section 4.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter II, Section 4.
 -/
 
 public section
@@ -61,9 +67,10 @@ section Step
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
   {Y : Type v} [TopologicalSpace Y] [T2Space Y] {C' E : Set Y} [RelCWComplex C' E]
 
-/-- **The inductive step of cellular approximation.** A map `f : C → C'` sending the skeleton
-`skeletonLT C n` into `skeletonLT C' n` is homotopic, relative to `skeletonLT C n`, to a map that
-also sends `skeletonLT C (n + 1)` into `skeletonLT C' (n + 1)`. -/
+/-- *The inductive step of cellular approximation.* A map $`f : C \to C'` sending the skeleton
+{lean}`skeletonLT C n` into {lean}`skeletonLT C' n` is homotopic, relative to
+{lean}`skeletonLT C n`, to a map that also sends {lean}`skeletonLT C (n + 1)` into
+{lean}`skeletonLT C' (n + 1)`. -/
 theorem exists_homotopicRel_mapsTo_skeletonLT_succ (n : ℕ) (f : C(C, C'))
     (hf : MapsTo f {x : C | (x : X) ∈ skeletonLT C n} {y : C' | (y : Y) ∈ skeletonLT C' n}) :
     ∃ g : C(C, C'), f.HomotopicRel g {x : C | (x : X) ∈ skeletonLT C n} ∧
@@ -88,9 +95,9 @@ end Step
 variable {X Y : Type w} [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] [T2Space Y]
   {C D : Set X} [RelCWComplex C D] {C' E : Set Y} [RelCWComplex C' E]
 
-/-- **The cellular approximation theorem** (Hatcher, Theorem 4.8). Every map `f : C → C'` of
-relative CW complexes sending the base `D` into the base `E` is homotopic, relative to `D`, to a
-cellular map. -/
+/-- *The cellular approximation theorem* (Hatcher, Theorem 4.8). Every map $`f : C \to C'` of
+relative CW complexes sending the base {lean}`D` into the base {lean}`E` is homotopic, relative to
+{lean}`D`, to a cellular map. -/
 theorem exists_isCellular_homotopicRel (f : TopCat.of C ⟶ TopCat.of C')
     (hf : MapsTo f {x : C | (x : X) ∈ D} {y : C' | (y : Y) ∈ E}) :
     ∃ g : TopCat.of C ⟶ TopCat.of C', IsCellular C C' g ∧
@@ -101,7 +108,7 @@ theorem exists_isCellular_homotopicRel (f : TopCat.of C ⟶ TopCat.of C')
     (by simpa only [Nat.cast_zero, ← SetLike.mem_coe, skeletonLT_zero_eq_base] using hf)
   exact ⟨TopCat.ofHom g, fun n _ hx ↦ hg n hx, hfg⟩
 
-/-- **The cellular approximation theorem for CW complexes** (Hatcher, Theorem 4.8). Every map of
+/-- *The cellular approximation theorem for CW complexes* (Hatcher, Theorem 4.8). Every map of
 CW complexes is homotopic to a cellular map. -/
 theorem exists_isCellular_homotopic {C : Set X} [CWComplex C] {C' : Set Y} [CWComplex C']
     (f : TopCat.of C ⟶ TopCat.of C') :

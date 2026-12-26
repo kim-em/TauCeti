@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and compatibility of valued field homomorphisms
@@ -21,51 +24,54 @@ extensions satisfy this condition, with no restriction on the rank of the valuat
 completeness of the fields. Compatibility alone does not imply continuity for transcendental
 extensions.
 
-Let `K` and `L` be division rings whose topologies are induced by their valuative relations, with
-archimedean value groups (that is, of rank at most one), and with the valuation of `K`
-nontrivial. This file proves that every continuous ring homomorphism `f : K →+* L` preserves and
-reflects the valuative relation: `f x ≤ᵥ f y ↔ x ≤ᵥ y`. Nonarchimedean local fields satisfy these
-hypotheses. So a field isomorphism of nonarchimedean local fields that is a homeomorphism is
-compatible with their valuations, and an algebra between such fields whose structure map is
-continuous is a `ValuativeExtension`; this is what allows constructions made from the valuation of
-a local field to be compared along an isomorphism that is only known to be topological.
+Let $`K` and $`L` be division rings whose topologies are induced by their valuative relations, with
+archimedean value groups (that is, of rank at most one), and with the valuation of $`K` nontrivial.
+This file proves that every continuous ring homomorphism $`f` from $`K` to $`L` preserves and
+reflects the valuative relation: $`f(x) \le_v f(y) \iff x \le_v y`. Nonarchimedean local fields
+satisfy these hypotheses. So a field isomorphism of nonarchimedean local fields that is a
+homeomorphism is compatible with their valuations, and an algebra between such fields whose
+structure map is continuous is a {name}`ValuativeExtension`; this is what allows constructions made
+from the valuation of a local field to be compared along an isomorphism that is only known to be
+topological.
 
 The bridge between topology and valuation is topological nilpotence. In a valuative topology the
-open unit ball `{x | v x < 1}` is a neighbourhood of `0`, so a topologically nilpotent element has
-valuation `< 1` (`IsTopologicallyNilpotent.valuation_lt_one`); conversely, when the value group is
-archimedean, the powers of an element of valuation `< 1` enter every ball around `0`
-(`isTopologicallyNilpotent_iff_valuation_lt_one`, in
-`TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent`). Since a continuous homomorphism
-preserves topological nilpotence, `v_K x < 1` implies `v_L (f x) < 1`. For the reverse
-implication, let `v_K x ≥ 1` and pick `π` with `0 < v_K π < 1`. Then `v_K (π / xⁿ) < 1` for
-every `n`, so `v_L (f π) < v_L (f x) ^ n` for every `n`, which, the value group of `L` being
-archimedean, forces `v_L (f x) ≥ 1`. Two valuations on a division ring with the same open unit
-ball are equivalent (`Valuation.isEquiv_iff_val_lt_one`). This is the argument of Neukirch,
-Chapter II, Proposition (3.3), for absolute values.
+open unit ball $`\{x \mid v(x) < 1\}` is a neighbourhood of $`0`, so a topologically nilpotent
+element has valuation $`< 1` ({name}`IsTopologicallyNilpotent.valuation_lt_one`); conversely, when
+the value group is archimedean, the powers of an element of valuation $`< 1` enter every ball around
+$`0`
+({name (full := TauCeti.isTopologicallyNilpotent_iff_valuation_lt_one)}`isTopologicallyNilpotent_iff_valuation_lt_one`,
+in {module}`TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent`). Since a continuous
+homomorphism preserves topological nilpotence, $`v_K x < 1` implies $`v_L(f(x)) < 1`. For the
+reverse implication, let $`v_K x \ge 1` and pick $`\pi` with $`0 < v_K \pi < 1`. Then
+$`v_K (\pi / x^n) < 1` for every $`n`, so $`v_L (f \pi) < v_L (f x)^n` for every $`n`, which, the
+value group of $`L` being archimedean, forces $`v_L(f(x)) \ge 1`. Two valuations on a division ring
+with the same open unit ball are equivalent ({name}`Valuation.isEquiv_iff_val_lt_one`). This is the
+argument of Neukirch, Chapter II, Proposition (3.3), for absolute values.
 
 ## Main results
 
-* `TauCeti.continuous_algebraMap_of_coinitial`, `TauCeti.isEmbedding_algebraMap_of_coinitial`,
-  `TauCeti.isUniformEmbedding_algebraMap_of_coinitial`, and
-  `TauCeti.isClosedEmbedding_algebraMap_of_coinitial`: coinitiality of nonzero base-field values
-  implies that the algebra map of a compatible extension is continuous, a topological and uniform
-  embedding, and a closed embedding when the base field is complete.
-* `TauCeti.continuous_algebraMap_of_valuativeExtension`,
-  `TauCeti.isEmbedding_algebraMap_of_valuativeExtension`, and
-  `TauCeti.isClosedEmbedding_algebraMap_of_valuativeExtension`: the specializations to algebraic
-  compatible extensions.
-* `TauCeti.continuous_algebraMap_integerRing`: continuity of the restriction to the rings of
-  integers.
-* `RingHom.isEquiv_comap_valuation_of_continuous`: the pullback of the valuation of `L` along a
-  continuous `f : K →+* L` is equivalent to the valuation of `K`.
-* `RingHom.map_vle_map_iff_of_continuous`: a continuous `f : K →+* L` satisfies
-  `f x ≤ᵥ f y ↔ x ≤ᵥ y`.
-* `ValuativeExtension.of_continuous_algebraMap`: an algebra whose structure map is continuous is a
-  valuative extension.
+* {forward}`TauCeti.continuous_algebraMap_of_coinitial`,
+  {forward}`TauCeti.isEmbedding_algebraMap_of_coinitial`,
+  {forward}`TauCeti.isUniformEmbedding_algebraMap_of_coinitial`, and
+  {forward}`TauCeti.isClosedEmbedding_algebraMap_of_coinitial`: coinitiality of nonzero base-field
+  values implies that the algebra map of a compatible extension is continuous, a topological and
+  uniform embedding, and a closed embedding when the base field is complete.
+* {forward}`TauCeti.continuous_algebraMap_of_valuativeExtension`,
+  {forward}`TauCeti.isEmbedding_algebraMap_of_valuativeExtension`, and
+  {forward}`TauCeti.isClosedEmbedding_algebraMap_of_valuativeExtension`: the specializations to
+  algebraic compatible extensions.
+* {forward}`TauCeti.continuous_algebraMap_integerRing`: continuity of the restriction to the rings
+  of integers.
+* {forward}`RingHom.isEquiv_comap_valuation_of_continuous`: the pullback of the valuation of $`L`
+  along a continuous $`f` from $`K` to $`L` is equivalent to the valuation of $`K`.
+* {forward}`RingHom.map_vle_map_iff_of_continuous`: a continuous $`f` from $`K` to $`L` satisfies
+  $`f(x) \le_v f(y) \iff x \le_v y`.
+* {forward}`ValuativeExtension.of_continuous_algebraMap`: an algebra whose structure map is
+  continuous is a valuative extension.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (3.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (3.3).
 -/
 
 public section
@@ -98,8 +104,8 @@ theorem continuous_algebraMap_of_coinitial
     (((valuation L).vle_iff_le.mp hxy).trans_eq hy)
 
 /-- The algebra map of a compatible extension is inducing if the nonzero base-field values are
-coinitial among the nonzero target values: every open ball in `K` is the pullback of the
-corresponding open ball in `L`. -/
+coinitial among the nonzero target values: every open ball in {lean}`K` is the pullback of the
+corresponding open ball in {lean}`L`. -/
 theorem isInducing_algebraMap_of_coinitial
     (h : ∀ y : L, y ≠ 0 → ∃ x : K, x ≠ 0 ∧ algebraMap K L x ≤ᵥ y) :
     IsInducing (algebraMap K L) := by
@@ -140,8 +146,8 @@ theorem isUniformEmbedding_algebraMap_of_coinitial
   AddMonoidHom.isUniformEmbedding_of_isEmbedding (f := (algebraMap K L).toAddMonoidHom)
     (isEmbedding_algebraMap_of_coinitial K L h)
 
-/-- When the base field `K` is complete, the algebra map of a compatible extension with coinitial
-nonzero base-field values is a closed embedding. -/
+/-- When the base field {lean}`K` is complete, the algebra map of a compatible extension with
+coinitial nonzero base-field values is a closed embedding. -/
 theorem isClosedEmbedding_algebraMap_of_coinitial [CompleteSpace K]
     (h : ∀ y : L, y ≠ 0 → ∃ x : K, x ≠ 0 ∧ algebraMap K L x ≤ᵥ y) :
     IsClosedEmbedding (algebraMap K L) :=
@@ -205,8 +211,9 @@ variable {K L : Type*} [DivisionRing K] [ValuativeRel K] [TopologicalSpace K]
 
 namespace RingHom
 
-/-- **A continuous ring homomorphism preserves the valuation up to equivalence**: the pullback of
-the valuation of `L` along a continuous `f : K →+* L` is equivalent to the valuation of `K`. -/
+/-- *A continuous ring homomorphism preserves the valuation up to equivalence*: the pullback of the
+valuation of {lean}`L` along a continuous {lean}`f : K →+* L` is equivalent to the valuation of
+{lean}`K`. -/
 theorem isEquiv_comap_valuation_of_continuous (f : K →+* L) (hf : Continuous f) :
     ((valuation L).comap f).IsEquiv (valuation K) := by
   refine Valuation.isEquiv_iff_val_lt_one.mpr fun {x} ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
@@ -233,7 +240,7 @@ theorem isEquiv_comap_valuation_of_continuous (f : K →+* L) (hf : Continuous f
     div_lt_one₀ (pow_pos (pos_iff_ne_zero.mpr (by simpa using f.injective.ne hx0)) n)] at hlt'
   exact hn.not_gt hlt'
 
-/-- **A continuous ring homomorphism preserves and reflects the valuative relation.** -/
+/-- *A continuous ring homomorphism preserves and reflects the valuative relation.* -/
 @[simp]
 theorem map_vle_map_iff_of_continuous (f : K →+* L) (hf : Continuous f) (x y : K) :
     f x ≤ᵥ f y ↔ x ≤ᵥ y := by
@@ -251,8 +258,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsValuat
   [DivisionRing L] [ValuativeRel L] [TopologicalSpace L] [IsValuativeTopology L]
   [MulArchimedean (ValueGroupWithZero L)]
 
-/-- **An algebra whose structure map is continuous is a valuative extension**: the valuative
-relation of `L` restricts to that of `K`. -/
+/-- *An algebra whose structure map is continuous is a valuative extension*: the valuative
+relation of {lean}`L` restricts to that of {lean}`K`. -/
 theorem ValuativeExtension.of_continuous_algebraMap [Algebra K L]
     (hf : Continuous (algebraMap K L)) : ValuativeExtension K L :=
   ⟨fun {a b} ↦ (algebraMap K L).map_vle_map_iff_of_continuous hf a b⟩

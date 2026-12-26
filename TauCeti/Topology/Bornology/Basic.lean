@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Bornology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded sets in an unbounded space
 
-When the cobounded filter is nontrivial, that is, when the whole space is not bounded, a bounded
-set has a nonempty complement (`Bornology.IsBounded.nonempty_compl`). This applies to every
-nontrivial real normed space (`RealNormedSpace.cobounded_neBot`), so a bounded open set there has a
-point outside it to measure distances to.
+When the cobounded filter is nontrivial, that is, when the whole space is not bounded, a bounded set
+has a nonempty complement ({forward}`Bornology.IsBounded.nonempty_compl`). This applies to every
+nontrivial real normed space ({forward}`RealNormedSpace.cobounded_neBot`), so a bounded open set
+there has a point outside it to measure distances to.
 -/
 
 public section

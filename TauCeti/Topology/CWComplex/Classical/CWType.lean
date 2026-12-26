@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.Homotopy.Equiv
 
+set_option doc.verso true
+
 /-!
 # Spaces of CW type
 
@@ -22,7 +24,7 @@ equivalences and homeomorphisms.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 and Section 4.1.
+* A. Hatcher, _Algebraic Topology_, Chapter 0 and Section 4.1.
 -/
 
 public section
@@ -33,7 +35,7 @@ universe u
 
 namespace TauCeti
 
-/-- A space has **CW type** if it is homotopy equivalent to a classical CW complex
+/-- A space has *CW type* if it is homotopy equivalent to a classical CW complex
 in a Hausdorff ambient space in the same universe. -/
 class CWType (X : Type u) [TopologicalSpace X] : Prop where
   /-- A CW complex homotopy equivalent to the space. -/

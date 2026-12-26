@@ -11,38 +11,47 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Topology.MappingSpace.Based
 public import TauCeti.Topology.MappingSpace.Group
 import TauCeti.Topology.Circle.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based maps into the circle from a simply connected compact space
 
-Let `Y` be a compact, simply connected and locally path-connected space with a basepoint `y₀`.
-Every based map `f : (Y, y₀) → (S¹, 1)` lifts uniquely through the covering `Circle.exp : ℝ → S¹`
-to an angle function `θ : Y → ℝ` with `θ y₀ = 0` (Mathlib's
-`IsCoveringMap.existsUnique_continuousMap_lifts`). The lift depends continuously on `f` for the
-compact-open topologies: near a based map `f₀`, the lift of `f` is the lift of `f₀` plus the
-principal argument of `f / f₀`, which is continuous because `Y` is compact and `f / f₀` stays
-uniformly close to `1`. So postcomposition with `Circle.exp` is a homeomorphism
-`Map_*(Y, ℝ) ≃ₜ Map_*(Y, S¹)`. Since `Map_*(Y, ℝ)` is a linear subspace of `C(Y, ℝ)`, it is
-contractible, and therefore so is `Map_*(Y, S¹)`. Combined with the decomposition
-`C(Y, S¹) ≃ₜ S¹ × Map_*(Y, S¹)` of maps into a topological group, evaluation at `y₀` is a
-homotopy equivalence `C(Y, S¹) ≃ₕ S¹`: this is `TauCeti.mappingSpaceGroupHomotopyEquiv y₀`
-for `G = Circle`, whose contractibility hypothesis `Circle.contractibleSpace_basedMap` supplies.
+Let $`Y` be a compact, simply connected and locally path-connected space with a basepoint $`y_0`.
+Every based map $`f : (Y, y_0) \to (S^1, 1)` lifts uniquely through the covering
+{name}`Circle.exp` $`\colon \mathbb{R} \to S^1` to an angle function
+$`\theta : Y \to \mathbb{R}` with $`\theta y_0 = 0`
+(Mathlib's {name}`IsCoveringMap.existsUnique_continuousMap_lifts`). The lift depends continuously
+on $`f` for the compact-open topologies: near a based map $`f_0`, the lift of $`f` is the lift of
+$`f_0` plus the principal argument of $`f / f_0`, which is continuous because $`Y` is compact and
+$`f / f_0` stays uniformly close to $`1`. So postcomposition with {name}`Circle.exp` is a
+homeomorphism $`\operatorname{Map}_*(Y, \mathbb{R}) \simeq_t \operatorname{Map}_*(Y, S^1)`. Since
+$`\operatorname{Map}_*(Y, \mathbb{R})` is a linear subspace of $`C(Y, \mathbb{R})`, it is
+contractible, and therefore so is $`\operatorname{Map}_*(Y, S^1)`. Combined with the decomposition
+$`C(Y, S^1) \simeq_t S^1 \times \operatorname{Map}_*(Y, S^1)` of maps into a topological group,
+evaluation at $`y_0` is a homotopy equivalence $`C(Y, S^1) \simeq_h S^1`: this is
+{name}`TauCeti.mappingSpaceGroupHomotopyEquiv` applied to y₀ for {forward_lean}`G = Circle`, whose
+contractibility hypothesis {forward}`Circle.contractibleSpace_basedMap` supplies.
 
-For `Y = S²` this is the statement that `Map_*(S², S¹)`, a model of `Ω²S¹`, is contractible and
-that `Map(S², S¹) ≃ S¹ × Map_*(S², S¹)` is homotopy equivalent to `S¹`.
+For $`Y = S^2` this is the statement that $`\operatorname{Map}_*(S^2, S^1)`, a model of
+$`\Omega^2S^1`, is contractible and that
+$`\operatorname{Map}(S^2, S^1) \simeq S^1 \times \operatorname{Map}_*(S^2, S^1)` is homotopy
+equivalent to $`S^1`.
 
 ## Main declarations
 
-* `Circle.basedMapLift`: the angle function of a based circle-valued map, characterized by
-  `Circle.exp_basedMapLift_apply` and `Circle.eq_basedMapLift`.
-* `Circle.continuous_basedMapLift`: the angle function depends continuously on the map.
-* `Circle.basedMapExpHomeomorph`: `Map_*(Y, ℝ) ≃ₜ Map_*(Y, S¹)`, postcomposition with
-  `Circle.exp`.
-* `Circle.contractibleSpace_basedMap`: `Map_*(Y, S¹)` is contractible.
+* {forward}`Circle.basedMapLift`: the angle function of a based circle-valued map, characterized by
+  {forward}`Circle.exp_basedMapLift_apply` and {forward}`Circle.eq_basedMapLift`.
+* {forward}`Circle.continuous_basedMapLift`: the angle function depends continuously on the map.
+* {forward}`Circle.basedMapExpHomeomorph`:
+  $`\operatorname{Map}_*(Y, \mathbb{R}) \simeq_t \operatorname{Map}_*(Y, S^1)`, postcomposition with
+  {name}`Circle.exp`.
+* {forward}`Circle.contractibleSpace_basedMap`: $`\operatorname{Map}_*(Y, S^1)` is contractible.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.
 -/
@@ -64,31 +73,31 @@ private theorem existsUnique_basedMapLift (f : BasedMap Y Circle y₀ 1) :
     ∃! θ : C(Y, ℝ), θ y₀ = 0 ∧ exp ∘ θ = f.val :=
   isCoveringMap_exp.existsUnique_continuousMap_lifts f.val y₀ 0 (by rw [exp_zero, f.property])
 
-/-- The **angle function** of a based map `f : (Y, y₀) → (S¹, 1)` on a simply connected, locally
-path-connected space: the unique continuous `θ : Y → ℝ` with `θ y₀ = 0` and
-`Circle.exp (θ y) = f y` for every `y`. -/
+/-- The *angle function* of a based map $`f : (Y, y_0) \to (S^1, 1)` on a simply connected, locally
+path-connected space: the unique continuous $`\theta : Y \to \mathbb{R}` with $`\theta y_0 = 0` and
+{name}`Circle.exp` $`(\theta(y)) = f(y)` for every $`y`. -/
 def basedMapLift (f : BasedMap Y Circle y₀ 1) : BasedMap Y ℝ y₀ 0 :=
   ⟨(existsUnique_basedMapLift f).exists.choose, (existsUnique_basedMapLift f).exists.choose_spec.1⟩
 
-/-- The angle function of `f` lifts `f` through `Circle.exp`. -/
+/-- The angle function of {lean}`f` lifts {lean}`f` through {name}`Circle.exp`. -/
 @[simp]
 theorem exp_basedMapLift_apply (f : BasedMap Y Circle y₀ 1) (y : Y) :
     exp ((basedMapLift f).val y) = f.val y :=
   congr_fun (existsUnique_basedMapLift f).exists.choose_spec.2 y
 
-/-- A based angle function of `f` is the angle function of `f`. -/
+/-- A based angle function of {lean}`f` is the angle function of {lean}`f`. -/
 theorem eq_basedMapLift {f : BasedMap Y Circle y₀ 1} {θ : BasedMap Y ℝ y₀ 0}
     (h : ∀ y, exp (θ.val y) = f.val y) : θ = basedMapLift f :=
   Subtype.ext <| (existsUnique_basedMapLift f).unique ⟨θ.property, funext h⟩
     ⟨(basedMapLift f).property, funext (exp_basedMapLift_apply f)⟩
 
-/-- The angle function of the based map `y ↦ Circle.exp (θ y)` is `θ`. -/
+/-- The angle function of the based map {lean}`fun y ↦ Circle.exp (θ.val y)` is {lean}`θ`. -/
 @[simp]
 theorem basedMapLift_map_exp (θ : BasedMap Y ℝ y₀ 0) :
     basedMapLift (BasedMap.map exp exp_zero θ) = θ :=
   (eq_basedMapLift fun _ ↦ (BasedMap.map_apply _ _ _ _).symm).symm
 
-/-- Postcomposing the angle function of `f` with `Circle.exp` gives back `f`. -/
+/-- Postcomposing the angle function of {lean}`f` with {name}`Circle.exp` gives back {lean}`f`. -/
 @[simp]
 theorem map_exp_basedMapLift (f : BasedMap Y Circle y₀ 1) :
     BasedMap.map exp exp_zero (basedMapLift f) = f :=
@@ -99,8 +108,8 @@ end Lift
 
 section Continuity
 
-/-- Near `f₀`, the angle function of `f` is that of `f₀` plus the principal argument of
-`f / f₀`, as long as `f / f₀` avoids `-1`. -/
+/-- Near {lean}`f₀`, the angle function of {lean}`f` is that of {lean}`f₀` plus the principal
+argument of $`f / f_0`, as long as $`f / f_0` avoids $`-1`. -/
 private theorem basedMapLift_apply_eq_add_arg {f₀ f : BasedMap Y Circle y₀ 1}
     (hf : ∀ y, f.val y * (f₀.val y)⁻¹ ≠ -1) (y : Y) :
     (basedMapLift f).val y =
@@ -124,9 +133,10 @@ section Compact
 
 variable [CompactSpace Y]
 
-/-- The **angle function depends continuously on the map**: for a compact, simply connected and
-locally path-connected space `Y`, the lift `Map_*(Y, S¹) → Map_*(Y, ℝ)` through `Circle.exp` is
-continuous for the compact-open topologies. -/
+/-- The *angle function depends continuously on the map*: for a compact, simply connected and
+locally path-connected space {lean}`Y`, the lift
+$`\operatorname{Map}_*(Y, S^1) \to \operatorname{Map}_*(Y, \mathbb{R})` through {name}`Circle.exp`
+is continuous for the compact-open topologies. -/
 theorem continuous_basedMapLift :
     Continuous (basedMapLift : BasedMap Y Circle y₀ 1 → BasedMap Y ℝ y₀ 0) := by
   have h1 : (1 : Circle) ≠ -1 := fun h ↦ by
@@ -154,9 +164,10 @@ theorem continuous_basedMapLift :
     (ContinuousAt.comp (g := fun w : Circle ↦ Complex.arg w) ?_ hev.continuousAt)
   simpa only [mul_inv_cancel] using continuousAt_arg h1
 
-/-- **Based maps into the circle are based angle functions.** For a compact, simply connected and
-locally path-connected space `Y`, postcomposition with `Circle.exp` is a homeomorphism
-`Map_*(Y, ℝ) ≃ₜ Map_*(Y, S¹)`, with inverse the angle function `Circle.basedMapLift`. -/
+/-- *Based maps into the circle are based angle functions.* For a compact, simply connected and
+locally path-connected space {lean}`Y`, postcomposition with {name}`Circle.exp` is a homeomorphism
+$`\operatorname{Map}_*(Y, \mathbb{R}) \simeq_t \operatorname{Map}_*(Y, S^1)`, with inverse the angle
+function {name}`Circle.basedMapLift`. -/
 def basedMapExpHomeomorph (y₀ : Y) : BasedMap Y ℝ y₀ 0 ≃ₜ BasedMap Y Circle y₀ 1 where
   toFun := BasedMap.map exp exp_zero
   invFun := basedMapLift
@@ -165,20 +176,21 @@ def basedMapExpHomeomorph (y₀ : Y) : BasedMap Y ℝ y₀ 0 ≃ₜ BasedMap Y C
   continuous_toFun := BasedMap.continuous_map _ _
   continuous_invFun := continuous_basedMapLift
 
-/-- `Circle.basedMapExpHomeomorph` postcomposes with `Circle.exp`. -/
+/-- {name}`Circle.basedMapExpHomeomorph` postcomposes with {name}`Circle.exp`. -/
 @[simp]
 theorem basedMapExpHomeomorph_apply_val_apply (θ : BasedMap Y ℝ y₀ 0) (y : Y) :
     (basedMapExpHomeomorph y₀ θ).val y = exp (θ.val y) :=
   BasedMap.map_apply _ _ _ _
 
-/-- The inverse of `Circle.basedMapExpHomeomorph` is the angle function. -/
+/-- The inverse of {name}`Circle.basedMapExpHomeomorph` is the angle function. -/
 @[simp]
 theorem basedMapExpHomeomorph_symm_apply (f : BasedMap Y Circle y₀ 1) :
     (basedMapExpHomeomorph y₀).symm f = basedMapLift f :=
   (rfl)
 
-/-- **`Map_*(Y, S¹)` is contractible** for a compact, simply connected and locally path-connected
-space `Y`. For `Y = S²` this is the contractibility of `Map_*(S², S¹)`, a model of `Ω²S¹`. -/
+/-- *$`\operatorname{Map}_*(Y, S^1)` is contractible* for a compact, simply connected and locally
+path-connected space {lean}`Y`. For $`Y = S^2` this is the contractibility of
+$`\operatorname{Map}_*(S^2, S^1)`, a model of $`\Omega^2S^1`. -/
 instance contractibleSpace_basedMap (y₀ : Y) : ContractibleSpace (BasedMap Y Circle y₀ 1) := by
   -- `Map_*(Y, ℝ)` is a linear subspace of `C(Y, ℝ)`, hence contractible
   have hconv : Convex ℝ {θ : C(Y, ℝ) | θ y₀ = 0} := by

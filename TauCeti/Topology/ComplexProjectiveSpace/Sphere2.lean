@@ -7,27 +7,36 @@ module
 
 public import TauCeti.Topology.ComplexProjectiveSpace.Homogeneous
 public import TauCeti.Topology.Sphere.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf map `S³ → S²` and `CP¹ = S²`
+# The Hopf map $`S^3 \to S^2` and $`\mathrm{CP}^1 = S^2`
 
-The **Hopf map** `h : S³ → S²` (`TauCeti.hopfSphere2`) sends a unit vector `(a, b)` of `ℂ²` to
-`(|a|² - |b|², 2 Re (a conj b), 2 Im (a conj b))`. It is invariant under unit complex scalars and
-its fibres are exactly the circle orbits, so it descends to a homeomorphism `CP¹ ≃ₜ S²`
-(`TauCeti.ComplexProjectiveSpace.homeomorphSphere2`) sending `[e₀]` to the north pole
-and `[e₁]` to the south pole.
+The *Hopf map* $`h : S^3 \to S^2` ({forward}`TauCeti.hopfSphere2`) sends a unit vector $`(a, b)` of
+$`\mathbb{C}^2` to
+$`(|a|^2 - |b|^2, 2 \operatorname{Re}(a \operatorname{conj}(b)), 2 \operatorname{Im}(a \operatorname{conj}(b)))`.
+It is invariant under unit complex scalars and its fibres are exactly the circle orbits, so it
+descends to a homeomorphism $`\mathrm{CP}^1 \simeq_{t} S^2`
+({forward}`TauCeti.ComplexProjectiveSpace.homeomorphSphere2`) sending $`[e_0]` to the north pole and
+$`[e_1]` to the south pole.
 
 ## Main declarations
 
-* `TauCeti.hopfSphere2`: the Hopf map `S³ → S²`, with `TauCeti.hopfSphere2_eq_hopfSphere2_iff`
-  (its fibres are the circle orbits) and `TauCeti.hopfSphere2_surjective`.
-* `TauCeti.ComplexProjectiveSpace.homeomorphSphere2`: `CP¹ ≃ₜ S²`, induced by the Hopf map, with
-  `homeomorphSphere2_basePoint` and `homeomorphSphere2_symm_north`.
+* {forward}`TauCeti.hopfSphere2`: the Hopf map $`S^3 \to S^2`, with
+  {forward}`TauCeti.hopfSphere2_eq_hopfSphere2_iff` (its fibres are the circle orbits) and
+  {forward}`TauCeti.hopfSphere2_surjective`.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphSphere2`: $`\mathrm{CP}^1 \simeq_{t} S^2`,
+  induced by the Hopf map, with
+  {forward (full := TauCeti.ComplexProjectiveSpace.homeomorphSphere2_basePoint)}`homeomorphSphere2_basePoint`
+  and
+  {forward (full := TauCeti.ComplexProjectiveSpace.homeomorphSphere2_symm_north)}`homeomorphSphere2_symm_north`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Example 4.45 (the Hopf
-  map) and Example 0.6 (`CP¹ = S²`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Example 4.45 (the Hopf
+  map) and Example 0.6 ($`\mathrm{CP}^1 = S^2`).
 -/
 
 public section
@@ -38,12 +47,13 @@ open Metric Real ComplexConjugate Matrix
 
 namespace TauCeti
 
-/-! ### The Hopf map and `CP¹ = S²` -/
+/-! ### The Hopf map and $`\mathrm{CP}^1 = S^2` -/
 
 section Hopf
 
-/-- The coordinates `(|a|² - |b|², 2 Re (a conj b), 2 Im (a conj b))` of the Hopf map at
-`(a, b)`. -/
+/-- The coordinates
+$`(|a|^2 - |b|^2, 2 \operatorname{Re}(a \operatorname{conj}(b)), 2 \operatorname{Im}(a \operatorname{conj}(b)))`
+of the Hopf map at $`(a, b)`. -/
 private def hopfVector (a b : ℂ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[‖a‖ ^ 2 - ‖b‖ ^ 2, 2 * (a * conj b).re, 2 * (a * conj b).im]
 
@@ -63,15 +73,16 @@ private theorem norm_hopfVector {a b : ℂ} (h : ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1) 
     Matrix.tail_cons, Matrix.head_cons]
   linear_combination (‖a‖ ^ 2 + ‖b‖ ^ 2 + 1) * h + 4 * hz
 
-/-- The two coordinates of a unit vector of `ℂ²` have square norms summing to `1`. -/
+/-- The two coordinates of a unit vector of $`\mathbb{C}^2` have square norms summing to $`1`. -/
 private theorem norm_sq_add_norm_sq (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     ‖(v : EuclideanSpace ℂ (Fin 2)) 0‖ ^ 2 + ‖(v : EuclideanSpace ℂ (Fin 2)) 1‖ ^ 2 = 1 := by
   have h := EuclideanSpace.norm_sq_eq (v : EuclideanSpace ℂ (Fin 2))
   rw [norm_eq_of_mem_sphere v, Fin.sum_univ_two] at h
   linarith
 
-/-- **The Hopf map** `S³ → S²`, `(a, b) ↦ (|a|² - |b|², 2 Re (a conj b), 2 Im (a conj b))`, from
-the unit sphere of `ℂ²` to the unit sphere of `ℝ³`. -/
+/-- *The Hopf map* $`S^3 \to S^2`,
+$`(a, b) \mapsto (|a|^2 - |b|^2, 2 \operatorname{Re}(a \operatorname{conj}(b)), 2 \operatorname{Im}(a \operatorname{conj}(b)))`,
+from the unit sphere of $`\mathbb{C}^2` to the unit sphere of $`\mathbb{R}^3`. -/
 def hopfSphere2 : C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, Sphere2) where
   toFun v := ⟨hopfVector ((v : EuclideanSpace ℂ (Fin 2)) 0) ((v : EuclideanSpace ℂ (Fin 2)) 1),
     mem_sphere_zero_iff_norm.2 (norm_hopfVector (norm_sq_add_norm_sq v))⟩
@@ -88,8 +99,8 @@ theorem coe_hopfSphere2_apply (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
         2 * ((v : EuclideanSpace ℂ (Fin 2)) 0 * conj ((v : EuclideanSpace ℂ (Fin 2)) 1)).im] :=
   (rfl)
 
-/-- **The Hopf map is invariant under unit complex scalars**: `|c a| = |a|`, `|c b| = |b|` and
-`(c a) conj (c b) = |c|² a conj b = a conj b`. -/
+/-- *The Hopf map is invariant under unit complex scalars*: $`|c a| = |a|`, $`|c b| = |b|` and
+$`(c a) \operatorname{conj}(c b) = |c|^2 a \operatorname{conj}(b) = a \operatorname{conj}(b)`. -/
 @[simp]
 theorem hopfSphere2_smul (c : sphere (0 : ℂ) 1) (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     hopfSphere2 (c • v) = hopfSphere2 v := by
@@ -104,8 +115,9 @@ theorem hopfSphere2_smul (c : sphere (0 : ℂ) 1) (v : sphere (0 : EuclideanSpac
   simp only [coe_hopfSphere2_apply, Sphere.coe_sphere_smul, PiLp.smul_apply, smul_eq_mul,
     norm_mul, hc, one_mul, h]
 
-/-- Two pairs `(a, b)`, `(a', b')` of complex numbers with `|a|² + |b|² = 1 = |a'|² + |b'|²`,
-`|a|² - |b|² = |a'|² - |b'|²` and `a conj b = a' conj b'` differ by a unit complex scalar. -/
+/-- Two pairs $`(a, b)`, $`(a', b')` of complex numbers with $`|a|^2 + |b|^2 = 1 = |a'|^2 + |b'|^2`,
+$`|a|^2 - |b|^2 = |a'|^2 - |b'|^2` and $`a \operatorname{conj}(b) = a' \operatorname{conj}(b')`
+differ by a unit complex scalar. -/
 private theorem exists_norm_eq_one_mul_eq {a b a' b' : ℂ} (hv : ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1)
     (hw : ‖a'‖ ^ 2 + ‖b'‖ ^ 2 = 1) (h0 : ‖a‖ ^ 2 - ‖b‖ ^ 2 = ‖a'‖ ^ 2 - ‖b'‖ ^ 2)
     (hz : a * conj b = a' * conj b') : ∃ c : ℂ, ‖c‖ = 1 ∧ c * a' = a ∧ c * b' = b := by
@@ -137,8 +149,8 @@ private theorem exists_norm_eq_one_mul_eq {a b a' b' : ℂ} (hv : ‖a‖ ^ 2 + 
       div_mul_cancel₀ _ ha', ?_⟩
     rw [div_mul_eq_mul_div, hb'b, mul_div_cancel_left₀ _ ha']
 
-/-- **The fibres of the Hopf map are the circle orbits**: two unit vectors of `ℂ²` have the same
-image exactly when they differ by a unit complex scalar. -/
+/-- *The fibres of the Hopf map are the circle orbits*: two unit vectors of $`\mathbb{C}^2` have the
+same image exactly when they differ by a unit complex scalar. -/
 theorem hopfSphere2_eq_hopfSphere2_iff {v w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1} :
     hopfSphere2 v = hopfSphere2 w ↔ ∃ c : sphere (0 : ℂ) 1, c • w = v := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc⟩ ↦ by rw [← hc, hopfSphere2_smul]⟩
@@ -153,7 +165,8 @@ theorem hopfSphere2_eq_hopfSphere2_iff {v w : sphere (0 : EuclideanSpace ℂ (Fi
   ext i
   fin_cases i <;> simp [hca, hcb]
 
-/-- The Hopf map at `(α, β conj z)`, for real `α`, `β` and a unit complex number `z`. -/
+/-- The Hopf map at $`(\alpha, \beta \operatorname{conj}(z))`, for real {lean}`α`, {lean}`β` and a
+unit complex number {lean}`z`. -/
 private theorem hopfVector_ofReal_mul_conj (α β : ℝ) {z : ℂ} (hz : ‖z‖ = 1) :
     hopfVector α (β * conj z) = !₂[α ^ 2 - β ^ 2, 2 * α * β * z.re, 2 * α * β * z.im] := by
   have h : (α : ℂ) * conj ((β : ℂ) * conj z) = ((α * β : ℝ) : ℂ) * z := by
@@ -163,8 +176,8 @@ private theorem hopfVector_ofReal_mul_conj (α β : ℝ) {z : ℂ} (hz : ‖z‖
   simp only [hopfVector, h, norm_mul, Complex.norm_conj, hz, mul_one, Complex.norm_real,
     Real.norm_eq_abs, sq_abs, Complex.re_ofReal_mul, Complex.im_ofReal_mul, mul_assoc]
 
-/-- **The Hopf map is surjective**: the point `(cos πt, sin πt · z)` of `S²` is the image of
-`(cos (πt / 2), sin (πt / 2) conj z)`. -/
+/-- *The Hopf map is surjective*: the point $`(\cos \pi t, \sin \pi t \cdot z)` of $`S^2` is the
+image of $`(\cos(\pi t / 2), \sin(\pi t / 2) \operatorname{conj}(z))`. -/
 theorem hopfSphere2_surjective : Function.Surjective hopfSphere2 := by
   intro x
   obtain ⟨⟨t, z⟩, rfl⟩ := suspensionToSphere_surjective x
@@ -184,7 +197,8 @@ theorem hopfSphere2_surjective : Function.Surjective hopfSphere2 := by
   ext i
   fin_cases i <;> simp [hθ, cos_two_mul', sin_two_mul, mul_assoc, mul_left_comm]
 
-/-- The Hopf map sends the first standard basis vector `e₀` of `ℂ²` to the north pole. -/
+/-- The Hopf map sends the first standard basis vector $`e_0` of $`\mathbb{C}^2` to the north pole.
+-/
 @[simp]
 theorem hopfSphere2_single_zero :
     hopfSphere2 ⟨EuclideanSpace.single 0 1, by simp⟩ = Sphere2.north := by
@@ -192,7 +206,8 @@ theorem hopfSphere2_single_zero :
   rw [coe_hopfSphere2_apply, Sphere2.coe_north]
   simp
 
-/-- The Hopf map sends the second standard basis vector `e₁` of `ℂ²` to the south pole. -/
+/-- The Hopf map sends the second standard basis vector $`e_1` of $`\mathbb{C}^2` to the south pole.
+-/
 @[simp]
 theorem hopfSphere2_single_one :
     hopfSphere2 ⟨EuclideanSpace.single 1 1, by simp⟩ = Sphere2.south := by
@@ -204,11 +219,11 @@ end Hopf
 
 namespace ComplexProjectiveSpace
 
-/-! ### `CP¹ = S²` -/
+/-! ### $`\mathrm{CP}^1 = S^2` -/
 
 section Sphere2
 
-/-- The Hopf map, descended to `CP¹`. -/
+/-- The Hopf map, descended to $`\mathrm{CP}^1`. -/
 private def toSphere2 : ComplexProjectiveSpace 1 → Sphere2 :=
   ComplexProjectiveSpace.lift 1 hopfSphere2 hopfSphere2_smul
 
@@ -229,29 +244,31 @@ private theorem toSphere2_bijective : Function.Bijective toSphere2 := by
   · obtain ⟨v, rfl⟩ := hopfSphere2_surjective x
     exact ⟨mk 1 v, toSphere2_mk v⟩
 
-/-- **`CP¹` is the two-sphere**: the Hopf map `S³ → S²` descends to a homeomorphism from the circle
-quotient `CP¹` of `S³`. -/
+/-- *$`\mathrm{CP}^1` is the two-sphere*: the Hopf map $`S^3 \to S^2` descends to a homeomorphism
+from the circle quotient $`\mathrm{CP}^1` of $`S^3`. -/
 def homeomorphSphere2 : ComplexProjectiveSpace 1 ≃ₜ Sphere2 :=
   continuous_toSphere2.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ toSphere2_bijective)
 
-/-- The homeomorphism `CP¹ ≃ₜ S²` sends `[v]` to the image of `v` under the Hopf map. -/
+/-- The homeomorphism $`\mathrm{CP}^1 \simeq_{t} S^2` sends $`[v]` to the image of {lean}`v` under
+the Hopf map. -/
 @[simp]
 theorem homeomorphSphere2_mk (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     homeomorphSphere2 (mk 1 v) = hopfSphere2 v :=
   toSphere2_mk v
 
-/-- The inverse of `CP¹ ≃ₜ S²` sends the image of `v` under the Hopf map to `[v]`. -/
+/-- The inverse of $`\mathrm{CP}^1 \simeq_{t} S^2` sends the image of {lean}`v` under the Hopf map
+to $`[v]`. -/
 @[simp]
 theorem homeomorphSphere2_symm_hopfSphere2 (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     homeomorphSphere2.symm (hopfSphere2 v) = mk 1 v :=
   homeomorphSphere2.symm_apply_eq.2 (homeomorphSphere2_mk v).symm
 
-/-- The base point `[e₀]` of `CP¹` goes to the north pole. -/
+/-- The base point $`[e_0]` of $`\mathrm{CP}^1` goes to the north pole. -/
 @[simp]
 theorem homeomorphSphere2_basePoint : homeomorphSphere2 (basePoint 1) = Sphere2.north := by
   rw [basePoint_def, homeomorphSphere2_mk, hopfSphere2_single_zero]
 
-/-- The inverse of `CP¹ ≃ₜ S²` sends the north pole to `[e₀]`. -/
+/-- The inverse of $`\mathrm{CP}^1 \simeq_{t} S^2` sends the north pole to $`[e_0]`. -/
 @[simp]
 theorem homeomorphSphere2_symm_north :
     homeomorphSphere2.symm Sphere2.north = mk 1 ⟨EuclideanSpace.single 0 1, by simp⟩ := by

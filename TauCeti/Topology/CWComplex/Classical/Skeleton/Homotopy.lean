@@ -6,46 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.Extension.CWComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotoping maps out of a relative CW complex skeleton by skeleton
 
-Let `C` be a relative CW complex with base `D`. Several classical theorems homotope a map
-`f : C → Y` to a map with better behaviour on each skeleton, one skeleton at a time: the cellular
+Let $`C` be a relative CW complex with base $`D`. Several classical theorems homotope a map
+$`f : C \to Y` to a map with better behaviour on each skeleton, one skeleton at a time: the cellular
 approximation theorem homotopes a map of CW complexes to a cellular one, and the compression lemma
-homotopes a map of pairs `(C, D) → (Y, B)` into `B`. This file supplies the two steps they share.
+homotopes a map of pairs $`(C, D) \to (Y, B)` into $`B`. This file supplies the two steps they
+share.
 
-* **One dimension at a time.** Homotopies of the maps `f ∘ Φⱼ` on the closed unit ball, one for
-  each `n`-cell `j` with characteristic map `Φⱼ` and each relative to the boundary sphere, are the
-  restrictions of a single homotopy of `f` relative to `skeletonLT C n`
-  (`TauCeti.exists_homotopicRel_cellMap`). The cell homotopies glue over the closed `n`-cells
-  (`TauCeti.exists_continuousMap_prod_skeletonLT_succ`) to a homotopy on
-  `skeletonLT C (n + 1)`, which the homotopy extension property of that skeleton
-  (`TauCeti.hasHomotopyExtensionProperty_skeletonLT`) extends over `C`.
-* **All dimensions.** Let `S n` be sets of `Y`, and suppose that every map sending
-  `skeletonLT C n` into `S n` is homotopic relative to `skeletonLT C n` to a map that also sends
-  `skeletonLT C (n + 1)` into `S (n + 1)`. Then every map sending the base `D` into `S 0` is
-  homotopic relative to `D` to a map sending `skeletonLT C n` into `S n` for every `n`
-  (`TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`). The `n`-th of the successive
-  homotopies is performed during the time interval `[1 - 2⁻ⁿ, 1 - 2⁻ⁿ⁻¹]`. The resulting single
-  homotopy is continuous because on `skeletonLT C n` all the later homotopies are stationary, so
-  there it is a finite concatenation, and a map out of `I × C` is continuous as soon as it is
-  continuous on `I` times every skeleton
-  (`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
+* *One dimension at a time.* Homotopies of the maps $`f \circ \Phi_j` on the closed unit ball, one
+  for each $`n`-cell $`j` with characteristic map $`\Phi_j` and each relative to the boundary
+  sphere, are the restrictions of a single homotopy of $`f` relative to
+  $`\operatorname{skeletonLT}(C, n)` ({forward}`TauCeti.exists_homotopicRel_cellMap`). The cell
+  homotopies glue over the closed $`n`-cells
+  ({name}`TauCeti.exists_continuousMap_prod_skeletonLT_succ`) to a homotopy on
+  $`\operatorname{skeletonLT}(C, n + 1)`, which the homotopy extension property of that skeleton
+  ({name}`TauCeti.hasHomotopyExtensionProperty_skeletonLT`) extends over $`C`.
+* *All dimensions.* Let $`S(n)` be sets of $`Y`, and suppose that every map sending
+  $`\operatorname{skeletonLT}(C, n)` into $`S(n)` is homotopic relative to
+  $`\operatorname{skeletonLT}(C, n)` to a map that also sends $`\operatorname{skeletonLT}(C, n + 1)`
+  into $`S(n + 1)`. Then every map sending the base $`D` into $`S(0)` is homotopic relative to $`D`
+  to a map sending $`\operatorname{skeletonLT}(C, n)` into $`S(n)` for every $`n`
+  ({forward}`TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`). The $`n`-th of the successive
+  homotopies is performed during the time interval $`[1 - 2^{-n}, 1 - 2^{-n-1}]`. The resulting
+  single homotopy is continuous because on $`\operatorname{skeletonLT}(C, n)` all the later
+  homotopies are stationary, so there it is a finite concatenation, and a map out of $`I \times C`
+  is continuous as soon as it is continuous on $`I` times every skeleton
+  ({name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
 
 ## Main results
 
-* `TauCeti.exists_homotopicRel_cellMap`: homotopies of the closed `n`-cells relative to their
-  boundaries extend to a homotopy of the complex relative to `skeletonLT C n`.
-* `TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`: the infinite concatenation of homotopies
-  improving a map one skeleton at a time.
+* {forward}`TauCeti.exists_homotopicRel_cellMap`: homotopies of the closed $`n`-cells relative to
+  their boundaries extend to a homotopy of the complex relative to
+  $`\operatorname{skeletonLT}(C, n)`.
+* {forward}`TauCeti.exists_homotopicRel_forall_mapsTo_skeletonLT`: the infinite concatenation of
+  homotopies improving a map one skeleton at a time.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, the proofs of Lemma 4.6 (the compression lemma) and Theorem 4.8 (cellular
   approximation).
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter II.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter II.
 -/
 
 public section
@@ -63,10 +70,11 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWCompl
 
 section Step
 
-/-- **Homotoping a map one dimension at a time.** Let `f : C → Y` be a map out of a relative CW
-complex, and for every `n`-cell `j` let `f ∘ Φⱼ` be homotopic, relative to the boundary sphere, to
-a map `ψ j` of the closed unit ball, where `Φⱼ` is the characteristic map of `j`. Then `f` is
-homotopic relative to `skeletonLT C n` to a map `g` with `g ∘ Φⱼ = ψ j` for every `n`-cell `j`. -/
+/-- *Homotoping a map one dimension at a time.* Let $`f : C \to Y` be a map out of a relative CW
+complex, and for every {lean}`n`-cell $`j` let $`f \circ \Phi_j` be homotopic, relative to the
+boundary sphere, to a map $`\psi j` of the closed unit ball, where $`\Phi_j` is the characteristic
+map of $`j`. Then {lean}`f` is homotopic relative to {lean}`skeletonLT C n` to a map $`g` with
+$`g \circ \Phi_j = \psi j` for every {lean}`n`-cell $`j`. -/
 theorem exists_homotopicRel_cellMap (n : ℕ) (f : C(C, Y))
     (ψ : cell C n → C(closedBall (0 : Fin n → ℝ) 1, Y))
     (hψ : ∀ j, (f.comp (cellMap j)).HomotopicRel (ψ j) {y | (y : Fin n → ℝ) ∈ sphere 0 1}) :
@@ -109,22 +117,22 @@ variable (S : ℕ → Set Y)
       MapsTo g' {x : C | (x : X) ∈ skeletonLT C ((n + 1 : ℕ) : ℕ∞)} (S (n + 1)))
   (f : C(C, Y)) (hf : MapsTo f {x : C | (x : X) ∈ D} (S 0))
 
-/-- The successive improvements of `f`: the `m`-th one sends `skeletonLT C m` into `S m`, and is
-obtained from the previous one by `step`. -/
+/-- The successive improvements of {lean}`f`: the {lean}`m`-th one sends {lean}`skeletonLT C m` into
+{lean}`S m`, and is obtained from the previous one by {lean}`step`. -/
 private def approx : (m : ℕ) →
     {g : C(C, Y) // MapsTo g {x : C | (x : X) ∈ skeletonLT C m} (S m)}
   | 0 => ⟨f, by simpa only [Nat.cast_zero, ← SetLike.mem_coe, skeletonLT_zero_eq_base] using hf⟩
   | m + 1 => ⟨(step m _ (approx m).property).choose, (step m _ (approx m).property).choose_spec.2⟩
 
-/-- The homotopy from the `m`-th to the `(m + 1)`-st improvement of `f`, stationary on
-`skeletonLT C m`. -/
+/-- The homotopy from the {lean}`m`-th to the $`(m + 1)`-st improvement of {lean}`f`, stationary on
+{lean}`skeletonLT C m`. -/
 private def approxHomotopy (m : ℕ) :
     (approx S step f hf m).val.HomotopyRel (approx S step f hf (m + 1)).val
       {x : C | (x : X) ∈ skeletonLT C m} :=
   (step m _ (approx S step f hf m).property).choose_spec.1.some
 
-/-- The time `1 - 2⁻ᵐ` at which the homotopy from the `m`-th to the `(m + 1)`-st improvement
-starts. -/
+/-- The time $`1 - 2^{-m}` at which the homotopy from the {lean}`m`-th to the $`(m + 1)`-st
+improvement starts. -/
 private def stageTime (m : ℕ) : ℝ := 1 - 2⁻¹ ^ m
 
 private lemma stageTime_lt_succ (m : ℕ) : stageTime m < stageTime (m + 1) := by
@@ -139,8 +147,8 @@ private lemma stageTime_le_one (m : ℕ) : stageTime m ≤ 1 := by
   simp only [stageTime, sub_le_self_iff]
   positivity
 
-/-- The time reparametrisation running the `m`-th homotopy during
-`[stageTime m, stageTime (m + 1)]`. -/
+/-- The time reparametrisation running the {lean}`m`-th homotopy during
+{lean}`[stageTime m, stageTime (m + 1)]`. -/
 private def stageParam (m : ℕ) : C(I, I) :=
   ⟨fun t ↦ projIcc 0 1 zero_le_one (2 ^ (m + 1) * ((t : ℝ) - stageTime m)),
     continuous_projIcc.comp (by fun_prop)⟩
@@ -159,9 +167,10 @@ private lemma stageParam_of_ge {m : ℕ} {t : I} (ht : stageTime (m + 1) ≤ t) 
   rw [← h]
   gcongr
 
-/-- The concatenation of the first `m` homotopies between successive improvements of `f`, the
-`k`-th one run during `[stageTime k, stageTime (k + 1)]`, followed by the constant homotopy at
-the `m`-th improvement. -/
+/-- The concatenation of the first {lean}`m` homotopies between successive improvements of
+{lean}`f`, the $`k`-th one run during
+$`[\operatorname{stageTime}(k), \operatorname{stageTime}(k + 1)]`, followed by the constant homotopy
+at the {lean}`m`-th improvement. -/
 private def approxConcat : (m : ℕ) → {Φ : C(I × C, Y) //
     ∀ (t : I) x, stageTime m ≤ t → Φ (t, x) = (approx S step f hf m).val x}
   | 0 => ⟨(approx S step f hf 0).val.comp .snd, fun _ _ _ ↦ rfl⟩
@@ -193,11 +202,12 @@ private lemma approxConcat_succ_of_mem {m : ℕ} (t : I) {x : C}
       (not_le.1 ht).le]
 
 include step hf in
-/-- **Homotoping a map skeleton by skeleton.** Let `S n` be sets of `Y` such that every map
-`C → Y` sending `skeletonLT C n` into `S n` is homotopic, relative to `skeletonLT C n`, to a map
-that also sends `skeletonLT C (n + 1)` into `S (n + 1)`. Then every map `f : C → Y` sending the
-base `D` into `S 0` is homotopic, relative to `D`, to a map sending `skeletonLT C n` into `S n`
-for every `n`. -/
+/-- *Homotoping a map skeleton by skeleton.* Let $`S(n)` be sets of {lean}`Y` such that every map
+$`C \to Y` sending $`\operatorname{skeletonLT}(C, n)` into $`S(n)` is homotopic, relative to
+$`\operatorname{skeletonLT}(C, n)`, to a map that also sends $`\operatorname{skeletonLT}(C, n + 1)`
+into $`S(n + 1)`. Then every map $`f : C \to Y` sending the base {lean}`D` into {lean}`S 0` is
+homotopic, relative to {lean}`D`, to a map sending $`\operatorname{skeletonLT}(C, n)` into $`S(n)`
+for every $`n`. -/
 theorem exists_homotopicRel_forall_mapsTo_skeletonLT :
     ∃ g : C(C, Y), (∀ n : ℕ, MapsTo g {x : C | (x : X) ∈ skeletonLT C n} (S n)) ∧
       f.HomotopicRel g {x : C | (x : X) ∈ D} := by

@@ -10,53 +10,60 @@ public import TauCeti.Topology.Category.TopCat.Pushout
 import TauCeti.Topology.Category.TopCat.OpenEmbedding
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Topology.Homotopy.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching families of cells over a parameter space
 
-Let `A` be a subspace of a space `Y`, and let `α i : P × ∂D^{k i} → A` be continuous families of
-attaching maps, parametrized by a space `P`. Attaching, over each `p ∈ P`, one disc `D^{k i}` along
-each `α i p` gives the *fiberwise adjunction space*
+Let $`A` be a subspace of a space $`Y`, and let $`\alpha i : P \times \partial D^{k i} \to A` be
+continuous families of attaching maps, parametrized by a space $`P`. Attaching, over each
+$`p \in P`, one disc $`D^{k i}` along each $`\alpha i p` gives the _fiberwise adjunction space_
 
-`(P × A) ∪_α ⨆ᵢ (P × D^{k i})`,
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`,
 
-the pushout in `TopCat` of `(p, s) ↦ (p, α i (p, s))` along the inclusions
-`P × ∂D^{k i} → P × D^{k i}` (`TauCeti.fiberwiseCellAttachment`). It lies over `P`
-(`TauCeti.fiberwiseCellAttachmentProj`), and its points over `p` are those of the attachment
-`A ∪_{α p} ⨆ᵢ D^{k i}`.
-Characteristic families `χ i : P × D^{k i} → Y` restricting to `α i` on the boundary spheres induce
-the comparison map `(P × A) ∪_α ⨆ᵢ (P × D^{k i}) → P × Y` over `P`
-(`TauCeti.fiberwiseCellComparison`). These are the families of cell attachments met when the charts
-of a Morse function at a critical level vary continuously with a parameter.
+the pushout in {name}`TopCat` of $`(p, s) \mapsto (p, \alpha i (p, s))` along the inclusions
+$`P \times \partial D^{k i} \to P \times D^{k i}` ({forward}`TauCeti.fiberwiseCellAttachment`). It
+lies over $`P` ({forward}`TauCeti.fiberwiseCellAttachmentProj`), and its points over $`p` are those
+of the attachment $`A \cup_{\alpha(p)} \bigsqcup_i D^{k i}`. Characteristic families
+$`\chi i : P \times D^{k i} \to Y` restricting to $`\alpha i` on the boundary spheres induce the
+comparison map $`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times Y` over $`P`
+({forward}`TauCeti.fiberwiseCellComparison`). These are the families of cell attachments met when
+the charts of a Morse function at a critical level vary continuously with a parameter.
 
-Homotopy inverses of comparison maps come from two sources. A left homotopy inverse of `Φ₀`
-transfers to `Φ₁` along a map `X₁ → X₀` over `P` which is a homotopy equivalence relative to
-`P × A` compatible with the comparison maps, such as a fiberwise reattachment map with its inverse
-(`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`), and so does a right homotopy
-inverse (`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`). And when the attaching
-maps do not depend on the parameter, factoring through an attachment `X = Z ∪_a ⨆ᵢ D^{k i}`,
-the map `P × X → (P × A) ∪_α ⨆ᵢ (P × D^{k i})` sending `(p, x)` to the point `x` over `p`
-(`TauCeti.fiberwiseCellAttachmentOfProd`, for locally compact `P`) turns a homotopy inverse of a
-map `X → Y` through which the characteristic maps factor into a homotopy inverse over `P` of the
-comparison map: a left one relative to `Z` gives one relative to `P × A`
-(`TauCeti.exists_homotopyRel_fiberwiseCellAttachmentOfProd_comp_fiberwiseCellComparison`, when
-`e : Z → A` is surjective), and a right one relative to `S ⊆ Y` gives one relative to `P × S`
-(`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentOfProd`).
+Homotopy inverses of comparison maps come from two sources. A left homotopy inverse of $`\Phi_0`
+transfers to $`\Phi_1` along a map $`X_1 \to X_0` over $`P` which is a homotopy equivalence relative
+to $`P \times A` compatible with the comparison maps, such as a fiberwise reattachment map with its
+inverse ({forward}`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`), and so does a right
+homotopy inverse ({forward}`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`). And when
+the attaching maps do not depend on the parameter, factoring through an attachment
+$`X = Z \cup_a \bigsqcup_i D^{k i}`, the map
+$`P \times X \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` sending $`(p, x)` to the
+point $`x` over $`p` ({forward}`TauCeti.fiberwiseCellAttachmentOfProd`, for locally compact $`P`)
+turns a homotopy inverse of a map $`X \to Y` through which the characteristic maps factor into a
+homotopy inverse over $`P` of the comparison map: a left one relative to $`Z` gives one relative to
+$`P \times A`
+({forward}`TauCeti.exists_homotopyRel_fiberwiseCellAttachmentOfProd_comp_fiberwiseCellComparison`,
+when $`e : Z \to A` is surjective), and a right one relative to $`S \subseteq Y` gives one relative
+to $`P \times S`
+({forward}`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentOfProd`).
 
-The construction is natural in the parameter space: along a continuous map `g : P' → P`, the
-attachments of the restricted families map to the original ones over `g`
-(`TauCeti.fiberwiseCellAttachmentMap`), compatibly with the comparison maps
-(`TauCeti.fiberwiseCellComparison_fiberwiseCellAttachmentMap`). In particular, for the inclusion of
-a subspace `P' ⊆ P`, restricting the data to `P'` gives the same construction over `P'`.
+The construction is natural in the parameter space: along a continuous map $`g : P' \to P`, the
+attachments of the restricted families map to the original ones over $`g`
+({forward}`TauCeti.fiberwiseCellAttachmentMap`), compatibly with the comparison maps
+({forward}`TauCeti.fiberwiseCellComparison_fiberwiseCellAttachmentMap`). In particular, for the
+inclusion of a subspace $`P' \subseteq P`, restricting the data to $`P'` gives the same construction
+over $`P'`.
 
 For Milnor's fiberwise reattachment map between two characteristic families, see
-`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic`; for disc reparametrizations
-and strict adjunction homeomorphisms, see
-`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reparam`.
+{module -checked}`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic`; for disc
+reparametrizations and strict adjunction homeomorphisms, see
+{module -checked}`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reparam`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -75,33 +82,37 @@ variable {P Y : Type u} [TopologicalSpace P] [TopologicalSpace Y] {A : Set Y} {�
 
 section Attachment
 
-/-- The coproduct of the maps `(p, s) ↦ (p, α i (p, s))` from `P × ∂D^{k i}` to `P × A`. -/
+/-- The coproduct of the maps $`(p, s) \mapsto (p, \alpha i (p, s))` from
+$`P \times \partial D^{k i}` to $`P \times A`. -/
 def fiberwiseAttachingMap (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A)) :
     (∐ fun i ↦ TopCat.of (P × TopCat.diskBoundary.{u} (k i))) ⟶ TopCat.of (P × A) :=
   Sigma.desc fun i ↦ TopCat.ofHom (ContinuousMap.fst.prodMk (α i))
 
 variable (P k) in
-/-- The coproduct of the inclusions `P × ∂D^{k i} → P × D^{k i}`. -/
+/-- The coproduct of the inclusions $`P \times \partial D^{k i} \to P \times D^{k i}`. -/
 def fiberwiseBoundaryInclusion :
     (∐ fun i ↦ TopCat.of (P × TopCat.diskBoundary.{u} (k i))) ⟶
       ∐ fun i ↦ TopCat.of (P × TopCat.disk.{u} (k i)) :=
   Limits.Sigma.map fun i ↦
     TopCat.ofHom ((ContinuousMap.id P).prodMap (TopCat.diskBoundaryInclusion (k i)).hom)
 
-/-- The **fiberwise adjunction space** `(P × A) ∪_α ⨆ᵢ (P × D^{k i})` of a family of attaching maps
-`α i : P × ∂D^{k i} → A`: over each `p`, one disc `D^{k i}` is attached to `A` along each
-`α i (p, ·)`. It is the pushout in `TopCat` of `TauCeti.fiberwiseAttachingMap α` along
-`TauCeti.fiberwiseBoundaryInclusion` (`TauCeti.isPushout_fiberwiseCellAttachment`). -/
+/-- The *fiberwise adjunction space* $`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` of a
+family of attaching maps $`\alpha i : P \times \partial D^{k i} \to A`: over each $`p`, one disc
+$`D^{k i}` is attached to {lean}`A` along each $`\alpha i (p, \cdot)`. It is the pushout in
+{name}`TopCat` of {lean}`TauCeti.fiberwiseAttachingMap α` along
+{name}`TauCeti.fiberwiseBoundaryInclusion` ({forward}`TauCeti.isPushout_fiberwiseCellAttachment`).
+-/
 def fiberwiseCellAttachment (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A)) : TopCat.{u} :=
   pushout (fiberwiseAttachingMap α) (fiberwiseBoundaryInclusion P k)
 
-/-- The inclusion of `P × A` into the fiberwise adjunction space. -/
+/-- The inclusion of $`P \times A` into the fiberwise adjunction space. -/
 def fiberwiseCellAttachmentIncl (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A)) :
     TopCat.of (P × A) ⟶ fiberwiseCellAttachment α :=
   pushout.inl _ _
 
-/-- The family over `P` of characteristic maps `P × D^{k i} → (P × A) ∪_α ⨆ᵢ (P × D^{k i})` of the
-cells attached along `α i`. -/
+/-- The family over {lean}`P` of characteristic maps
+$`P \times D^{k i} \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` of the cells
+attached along {lean}`α i`. -/
 def fiberwiseCellAttachmentCell (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A)) (i : ι) :
     TopCat.of (P × TopCat.disk.{u} (k i)) ⟶ fiberwiseCellAttachment α :=
   Sigma.ι (fun i ↦ TopCat.of (P × TopCat.disk.{u} (k i))) i ≫ pushout.inr _ _
@@ -109,7 +120,8 @@ def fiberwiseCellAttachmentCell (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i
 variable (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
 
 /-- The fiberwise adjunction space is the pushout of the attaching maps along the boundary
-inclusions, with the inclusion of `P × A` and the characteristic maps of the cells as its legs. -/
+inclusions, with the inclusion of $`P \times A` and the characteristic maps of the cells as its
+legs. -/
 theorem isPushout_fiberwiseCellAttachment :
     IsPushout (fiberwiseAttachingMap α) (fiberwiseBoundaryInclusion P k)
       (fiberwiseCellAttachmentIncl α) (Sigma.desc (fiberwiseCellAttachmentCell α)) := by
@@ -119,7 +131,8 @@ theorem isPushout_fiberwiseCellAttachment :
   rw [h]
   exact IsPushout.of_hasPushout _ _
 
-/-- On the `i`-th summand, the coproduct of the attaching maps is `(p, s) ↦ (p, α i (p, s))`. -/
+/-- On the {lean}`i`-th summand, the coproduct of the attaching maps is
+$`(p, s) \mapsto (p, \alpha i (p, s))`. -/
 @[simp]
 theorem fiberwiseAttachingMap_ι (i : ι) (x : P × TopCat.diskBoundary.{u} (k i)) :
     fiberwiseAttachingMap α
@@ -128,8 +141,8 @@ theorem fiberwiseAttachingMap_ι (i : ι) (x : P × TopCat.diskBoundary.{u} (k i
   rw [← ConcreteCategory.comp_apply, fiberwiseAttachingMap, Sigma.ι_comp_desc]
   rfl
 
-/-- On the `i`-th summand, the coproduct of the boundary inclusions is the inclusion
-`P × ∂D^{k i} → P × D^{k i}`. -/
+/-- On the {lean}`i`-th summand, the coproduct of the boundary inclusions is the inclusion
+$`P \times \partial D^{k i} \to P \times D^{k i}`. -/
 @[simp]
 theorem fiberwiseBoundaryInclusion_ι (i : ι) (x : P × TopCat.diskBoundary.{u} (k i)) :
     fiberwiseBoundaryInclusion P k
@@ -140,7 +153,7 @@ theorem fiberwiseBoundaryInclusion_ι (i : ι) (x : P × TopCat.diskBoundary.{u}
   rfl
 
 /-- On the boundary spheres, the characteristic maps of the cells are the attaching maps followed by
-the inclusion of `P × A`. -/
+the inclusion of $`P \times A`. -/
 theorem fiberwiseCellAttachmentCell_diskBoundaryInclusion (i : ι) (p : P)
     (s : TopCat.diskBoundary.{u} (k i)) :
     fiberwiseCellAttachmentCell α i (p, TopCat.diskBoundaryInclusion (k i) s) =
@@ -151,8 +164,8 @@ theorem fiberwiseCellAttachmentCell_diskBoundaryInclusion (i : ι) (p : P)
     Sigma.ι_comp_desc] at h
   exact h.symm
 
-/-- A map on `P × A` and maps on the families of discs which agree along the attaching maps induce
-a map out of the fiberwise adjunction space. -/
+/-- A map on $`P \times A` and maps on the families of discs which agree along the attaching maps
+induce a map out of the fiberwise adjunction space. -/
 def fiberwiseCellAttachmentDesc {Z : TopCat.{u}} (g : TopCat.of (P × A) ⟶ Z)
     (G : ∀ i, TopCat.of (P × TopCat.disk.{u} (k i)) ⟶ Z)
     (hG : ∀ i p s, G i (p, TopCat.diskBoundaryInclusion (k i) s) = g (p, α i (p, s))) :
@@ -194,8 +207,8 @@ theorem fiberwiseCellAttachmentDesc_fiberwiseCellAttachmentCell (i : ι)
 
 end Desc
 
-/-- Continuous maps out of the fiberwise adjunction space agree as soon as they agree on `P × A`
-and on the cells. -/
+/-- Continuous maps out of the fiberwise adjunction space agree as soon as they agree on
+$`P \times A` and on the cells. -/
 theorem fiberwiseCellAttachment_continuousMap_ext {W : Type u} [TopologicalSpace W]
     {g g' : C(fiberwiseCellAttachment α, W)}
     (h₀ : ∀ x, g (fiberwiseCellAttachmentIncl α x) = g' (fiberwiseCellAttachmentIncl α x))
@@ -206,15 +219,15 @@ theorem fiberwiseCellAttachment_continuousMap_ext {W : Type u} [TopologicalSpace
   rw [← ConcreteCategory.comp_apply, Sigma.ι_comp_desc]
   exact h i x
 
-/-- Maps out of the fiberwise adjunction space are determined by their restrictions to `P × A` and
-to the cells. -/
+/-- Maps out of the fiberwise adjunction space are determined by their restrictions to $`P \times A`
+and to the cells. -/
 theorem fiberwiseCellAttachment_hom_ext {Z : TopCat.{u}} {g g' : fiberwiseCellAttachment α ⟶ Z}
     (h₀ : ∀ x, g (fiberwiseCellAttachmentIncl α x) = g' (fiberwiseCellAttachmentIncl α x))
     (h : ∀ i x, g (fiberwiseCellAttachmentCell α i x) = g' (fiberwiseCellAttachmentCell α i x)) :
     g = g' :=
   TopCat.hom_ext (fiberwiseCellAttachment_continuousMap_ext α h₀ h)
 
-/-- Every point of the fiberwise adjunction space lies in `P × A` or in a cell. -/
+/-- Every point of the fiberwise adjunction space lies in $`P \times A` or in a cell. -/
 theorem range_fiberwiseCellAttachmentIncl_union_iUnion_range_fiberwiseCellAttachmentCell :
     range (fiberwiseCellAttachmentIncl α) ∪ ⋃ i, range (fiberwiseCellAttachmentCell α i) =
       univ := by
@@ -232,9 +245,10 @@ section CylinderDesc
 
 variable {W : Type u} [TopologicalSpace W]
 
-/-- The map `I × ((P × A) ∪_α ⨆ᵢ (P × D^{k i})) → W` glued from `L : I × (P × A) → W` and maps
-`C i : I × (P × D^{k i}) → W` that agree along the attaching maps: the form of
-`TauCeti.fiberwiseCellAttachmentDesc` for homotopies out of the fiberwise adjunction space. -/
+/-- The map $`I \times ((P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})) \to W` glued from
+$`L : I \times (P \times A) \to W` and maps $`C i : I \times (P \times D^{k i}) \to W` that agree
+along the attaching maps: the form of {name}`TauCeti.fiberwiseCellAttachmentDesc` for homotopies out
+of the fiberwise adjunction space. -/
 def fiberwiseCellAttachmentCylinderDesc (L : C(I × (P × A), W))
     (C : ∀ i, C(I × (P × TopCat.disk.{u} (k i)), W))
     (hC : ∀ i t p s, C i (t, (p, TopCat.diskBoundaryInclusion (k i) s)) = L (t, (p, α i (p, s)))) :
@@ -264,8 +278,8 @@ theorem fiberwiseCellAttachmentCylinderDesc_fiberwiseCellAttachmentCell (t : I) 
 
 end CylinderDesc
 
-/-- The projection of the fiberwise adjunction space `(P × A) ∪_α ⨆ᵢ (P × D^{k i})` to the parameter
-space `P`. -/
+/-- The projection of the fiberwise adjunction space
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` to the parameter space {lean}`P`. -/
 def fiberwiseCellAttachmentProj : fiberwiseCellAttachment α ⟶ TopCat.of P :=
   fiberwiseCellAttachmentDesc α (TopCat.ofHom (ContinuousMap.fst : C(P × A, P)))
     (fun i ↦ TopCat.ofHom (ContinuousMap.fst : C(P × TopCat.disk.{u} (k i), P)))
@@ -283,7 +297,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentCell (i : ι)
   ConcreteCategory.congr_hom (fiberwiseCellAttachmentCell_desc α _ _ _ i) x
 
 /-- A property of the points of the fiberwise adjunction space holds as soon as it holds at the
-points of `P × A` and of the cells. -/
+points of $`P \times A` and of the cells. -/
 @[elab_as_elim]
 theorem fiberwiseCellAttachment_induction {motive : fiberwiseCellAttachment α → Prop}
     (h₀ : ∀ x : P × A, motive (fiberwiseCellAttachmentIncl α x))
@@ -301,9 +315,10 @@ section Comparison
 variable (χ : ∀ i, C(P × TopCat.disk.{u} (k i), Y))
   (hχ : ∀ i p s, χ i (p, TopCat.diskBoundaryInclusion (k i) s) = α i (p, s))
 
-/-- The **comparison map** `(P × A) ∪_α ⨆ᵢ (P × D^{k i}) → P × Y` over `P` of a family of
-characteristic maps `χ i : P × D^{k i} → Y` restricting to the attaching maps `α i` on the boundary
-spheres: it is the inclusion on `P × A` and `(p, x) ↦ (p, χ i (p, x))` on the `i`-th cell. -/
+/-- The *comparison map* $`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times Y`
+over {lean}`P` of a family of characteristic maps $`\chi i : P \times D^{k i} \to Y` restricting to
+the attaching maps $`\alpha i` on the boundary spheres: it is the inclusion on $`P \times A` and
+$`(p, x) \mapsto (p, \chi i (p, x))` on the $`i`-th cell. -/
 def fiberwiseCellComparison : fiberwiseCellAttachment α ⟶ TopCat.of (P × Y) :=
   fiberwiseCellAttachmentDesc α
     (TopCat.ofHom ((ContinuousMap.id P).prodMap ⟨Subtype.val, continuous_subtypeVal⟩))
@@ -320,7 +335,7 @@ theorem fiberwiseCellComparison_fiberwiseCellAttachmentCell (i : ι)
     fiberwiseCellComparison α χ hχ (fiberwiseCellAttachmentCell α i x) = (x.1, χ i x) :=
   ConcreteCategory.congr_hom (fiberwiseCellAttachmentCell_desc α _ _ _ i) x
 
-/-- The comparison map lies over `P`. -/
+/-- The comparison map lies over {lean}`P`. -/
 @[simp]
 theorem fst_fiberwiseCellComparison (y : fiberwiseCellAttachment α) :
     (fiberwiseCellComparison α χ hχ y).1 = fiberwiseCellAttachmentProj α y :=
@@ -357,12 +372,14 @@ variable (α₀ α₁ : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (hG₀ : ∀ t y, fiberwiseCellAttachmentProj α₀ (G₀ (t, y)) = fiberwiseCellAttachmentProj α₀ y)
 
 include hΨ hΨP hΨ'P hH hH' hg₀P hG₀ in
-/-- **Left homotopy inverses of comparison maps transfer along homotopy equivalences.** Let
-`Ψ : X₁ → X₀` be a map over `P` between two fiberwise adjunction spaces which is the identity on
-`P × A`, with a map `Ψ'` over `P` in the other direction such that `Ψ' ∘ Ψ` is homotopic to the
-identity, and with `Φ₀ ∘ Ψ` homotopic to `Φ₁`, both relative to `P × A` through maps over `P`. If
-`g₀` is a left homotopy inverse over `P` of `Φ₀`, then `Ψ' ∘ g₀ ∘ Φ₁` is homotopic to the identity
-relative to `P × A` through maps over `P`: `Ψ' ∘ g₀` is a left homotopy inverse of `Φ₁`. -/
+/-- *Left homotopy inverses of comparison maps transfer along homotopy equivalences.* Let
+$`\Psi : X_1 \to X_0` be a map over {lean}`P` between two fiberwise adjunction spaces which is the
+identity on $`P \times A`, with a map {lean}`Ψ'` over {lean}`P` in the other direction such that
+$`\Psi' \circ \Psi` is homotopic to the identity, and with $`\Phi_0 \circ \Psi` homotopic to
+$`\Phi_1`, both relative to $`P \times A` through maps over {lean}`P`. If {lean}`g₀` is a left
+homotopy inverse over {lean}`P` of $`\Phi_0`, then $`\Psi' \circ g_0 \circ \Phi_1` is homotopic to
+the identity relative to $`P \times A` through maps over {lean}`P`: $`\Psi' \circ g_0` is a left
+homotopy inverse of $`\Phi_1`. -/
 theorem exists_homotopyRel_comp_fiberwiseCellComparison_id :
     ∃ G : ((Ψ'.comp g₀).comp (fiberwiseCellComparison α₁ χ₁ hχ₁).hom).HomotopyRel
         (ContinuousMap.id _) (range (fiberwiseCellAttachmentIncl α₁)),
@@ -397,13 +414,15 @@ variable (hΨ' : ∀ x, Ψ' (fiberwiseCellAttachmentIncl α₀ x) = fiberwiseCel
   (hG₀' : ∀ t y, (G₀' (t, y)).1 = y.1)
 
 include hΨ'P hH hg₀P hΨ' hH'' hT hG₀' in
-/-- **Right homotopy inverses of comparison maps transfer along homotopy equivalences.** Let
-`Ψ : X₁ → X₀` and `Ψ' : X₀ → X₁` be maps over `P` between two fiberwise adjunction spaces, with
-`Ψ'` the identity on `P × A`, `Ψ ∘ Ψ'` homotopic to the identity relative to `P × A`, and `Φ₀ ∘ Ψ`
-homotopic to `Φ₁` relative to `P × A`, both through maps over `P`. If `g₀` is a right homotopy
-inverse over `P` of `Φ₀`, with `Φ₀ ∘ g₀` homotopic to the identity relative to a set `T` which `g₀`
-sends into `P × A` through maps over `P`, then `Φ₁ ∘ Ψ' ∘ g₀` is homotopic to the identity relative
-to `T` through maps over `P`: `Ψ' ∘ g₀` is a right homotopy inverse of `Φ₁`. -/
+/-- *Right homotopy inverses of comparison maps transfer along homotopy equivalences.* Let
+$`\Psi : X_1 \to X_0` and $`\Psi' : X_0 \to X_1` be maps over {lean}`P` between two fiberwise
+adjunction spaces, with {lean}`Ψ'` the identity on $`P \times A`, $`\Psi \circ \Psi'` homotopic to
+the identity relative to $`P \times A`, and $`\Phi_0 \circ \Psi` homotopic to $`\Phi_1` relative to
+$`P \times A`, both through maps over {lean}`P`. If {lean}`g₀` is a right homotopy inverse over
+{lean}`P` of $`\Phi_0`, with $`\Phi_0 \circ g_0` homotopic to the identity relative to a set
+{lean}`T` which {lean}`g₀` sends into $`P \times A` through maps over {lean}`P`, then
+$`\Phi_1 \circ \Psi' \circ g_0` is homotopic to the identity relative to {lean}`T` through maps over
+{lean}`P`: $`\Psi' \circ g_0` is a right homotopy inverse of $`\Phi_1`. -/
 theorem exists_homotopyRel_fiberwiseCellComparison_comp_id :
     ∃ G : ((fiberwiseCellComparison α₁ χ₁ hχ₁).hom.comp (Ψ'.comp g₀)).HomotopyRel
         (ContinuousMap.id _) T,
@@ -434,8 +453,10 @@ variable [LocallyCompactSpace P] (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k 
   (he : ∀ i p s, α i (p, s) = e (a (Sigma.ι (fun i ↦ TopCat.diskBoundary.{u} (k i)) i s)))
 
 omit [LocallyCompactSpace P] in
-/-- The cells of `(P × A) ∪_α ⨆ᵢ (P × D^{k i})`, curried in `P`, send the point `w` of the `i`-th
-disc to the family over `P` of the points `w` of the `i`-th cell. -/
+/-- The cells of $`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`, curried in {lean}`P`,
+send the point {lean}`w` of the {lean}`i`-th disc to the family over {lean}`P` of the points
+{lean}`w` of the {lean}`i`-th cell.
+-/
 private theorem sigmaDesc_curry_fiberwiseCellAttachmentCell_apply (i : ι)
     (w : TopCat.disk.{u} (k i)) (p : P) :
     (Sigma.desc (f := fun i ↦ TopCat.disk.{u} (k i)) fun i ↦ TopCat.ofHom
@@ -451,8 +472,9 @@ private theorem sigmaDesc_curry_fiberwiseCellAttachmentCell_apply (i : ι)
   change ((fiberwiseCellAttachmentCell α i).hom.comp ContinuousMap.prodSwap).curry w p = _
   simp only [ContinuousMap.curry_apply, ContinuousMap.comp_apply, ContinuousMap.prodSwap_apply]
 
-/-- The map `X → C(P, (P × A) ∪_α ⨆ᵢ (P × D^{k i}))` sending a point of the attachment
-`X = Z ∪_a ⨆ᵢ D^{k i}` to the family over `P` of the corresponding points. -/
+/-- The map $`X \to C(P, (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i}))` sending a point
+of the attachment $`X = Z \cup_a \bigsqcup_i D^{k i}` to the family over {lean}`P` of the
+corresponding points. -/
 private def fiberwiseCellAttachmentOfProdCurry
     (he : ∀ i p s, α i (p, s) = e (a (Sigma.ι (fun i ↦ TopCat.diskBoundary.{u} (k i)) i s))) :
     X ⟶ TopCat.of C(P, fiberwiseCellAttachment α) :=
@@ -470,10 +492,12 @@ private def fiberwiseCellAttachmentOfProdCurry
       rw [he] at h
       exact h.symm)
 
-/-- For a family of attaching maps `α` which does not depend on the parameter, factoring as
-`α i (p, s) = e (a s)` through the attaching map `a` of an attachment `X = Z ∪_a ⨆ᵢ D^{k i}`, the
-map `P × X → (P × A) ∪_α ⨆ᵢ (P × D^{k i})` sending `(p, x)` to the point `x` over `p`. It is
-`(p, z) ↦ (p, e z)` on `P × Z` and the identity on the cells (`P` is locally compact). -/
+/-- For a family of attaching maps {lean}`α` which does not depend on the parameter, factoring as
+$`\alpha i (p, s) = e(a(s))` through the attaching map {lean}`a` of an attachment
+$`X = Z \cup_a \bigsqcup_i D^{k i}`, the map
+$`P \times X \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` sending $`(p, x)` to the
+point $`x` over $`p`. It is $`(p, z) \mapsto (p, e z)` on $`P \times Z` and the identity on the
+cells ({lean}`P` is locally compact). -/
 def fiberwiseCellAttachmentOfProd
     (he : ∀ i p s, α i (p, s) = e (a (Sigma.ι (fun i ↦ TopCat.diskBoundary.{u} (k i)) i s))) :
     C(P × X, fiberwiseCellAttachment α) :=
@@ -502,7 +526,8 @@ theorem fiberwiseCellAttachmentOfProd_apply_inr (p : P) (i : ι) (w : TopCat.dis
     ← ConcreteCategory.comp_apply, IsPushout.inr_desc,
     sigmaDesc_curry_fiberwiseCellAttachmentCell_apply]
 
-/-- The map `P × X → (P × A) ∪_α ⨆ᵢ (P × D^{k i})` lies over `P`. -/
+/-- The map $`P \times X \to (P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})` lies over
+{lean}`P`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentOfProd (x : P × X) :
     fiberwiseCellAttachmentProj α (fiberwiseCellAttachmentOfProd α hX e he x) = x.1 := by
@@ -523,9 +548,9 @@ variable (χ : ∀ i, C(P × TopCat.disk.{u} (k i), Y))
   (hΦ₀χ : ∀ i p w, Φ₀ (j' (Sigma.ι (fun i ↦ TopCat.disk.{u} (k i)) i w)) = χ i (p, w))
 
 include hΦ₀Z hΦ₀χ in
-/-- If the characteristic maps factor as `χ i (p, w) = Φ₀ w` through a map `Φ₀ : X → Y` from the
-attachment `X = Z ∪_a ⨆ᵢ D^{k i}` which is `e` on `Z`, the comparison map sends the point `x` over
-`p` to `(p, Φ₀ x)`. -/
+/-- If the characteristic maps factor as $`\chi i (p, w) = \Phi_0 w` through a map
+$`\Phi_0 : X \to Y` from the attachment $`X = Z \cup_a \bigsqcup_i D^{k i}` which is {lean}`e` on
+{lean}`Z`, the comparison map sends the point {lean}`x` over $`p` to $`(p, \Phi_0 x)`. -/
 theorem fiberwiseCellComparison_fiberwiseCellAttachmentOfProd (x : P × X) :
     fiberwiseCellComparison α χ hχ (fiberwiseCellAttachmentOfProd α hX e he x) = (x.1, Φ₀ x.2) := by
   obtain ⟨p, x⟩ := x
@@ -542,13 +567,14 @@ theorem fiberwiseCellComparison_fiberwiseCellAttachmentOfProd (x : P × X) :
         (Prod.ext rfl (hΦ₀χ i p w).symm))
 
 include hΦ₀Z hΦ₀χ in
-/-- **A right homotopy inverse over `P` for an attachment which does not depend on the
-parameter.** Let the attaching maps factor as `α i (p, s) = e (a s)` through an attachment
-`X = Z ∪_a ⨆ᵢ D^{k i}`, and the characteristic maps as `χ i (p, w) = Φ₀ w` through a map
-`Φ₀ : X → Y` which is `e` on `Z`. If `Φ₀ ∘ g` is homotopic to the identity of `Y` relative to `S`,
-then the comparison map `(P × A) ∪_α ⨆ᵢ (P × D^{k i}) → P × Y` composed with `(p, y) ↦ (p, g y)` is
-homotopic to the identity relative to `P × S`, by the homotopy `(t, (p, y)) ↦ (p, H (t, y))` over
-`P`. -/
+/-- *A right homotopy inverse over {lean}`P` for an attachment which does not depend on the
+parameter.* Let the attaching maps factor as $`\alpha i (p, s) = e(a(s))` through an attachment
+$`X = Z \cup_a \bigsqcup_i D^{k i}`, and the characteristic maps as $`\chi i (p, w) = \Phi_0 w`
+through a map $`\Phi_0 : X \to Y` which is {lean}`e` on {lean}`Z`. If $`\Phi_0 \circ g` is homotopic
+to the identity of {lean}`Y` relative to {lean}`S`, then the comparison map
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times Y` composed with
+$`(p, y) \mapsto (p, g y)` is homotopic to the identity relative to $`P \times S`, by the homotopy
+$`(t, (p, y)) \mapsto (p, H (t, y))` over {lean}`P`. -/
 theorem exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentOfProd
     (g : C(Y, X)) {S : Set Y} (H : (Φ₀.comp g).HomotopyRel (ContinuousMap.id Y) S) :
     ∃ G : ((fiberwiseCellComparison α χ hχ).hom.comp ((fiberwiseCellAttachmentOfProd α hX e he).comp
@@ -566,15 +592,16 @@ theorem exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentO
     rw [H.eq_fst t hy, ContinuousMap.comp_apply]
   exact h.trans (hΦ y).symm
 
-/-- The map `(t, (p, w)) ↦ (p, H (t, w))` on the cylinder over the `i`-th family of discs, for a
-homotopy `H` of `X`. -/
+/-- The map $`(t, (p, w)) \mapsto (p, H (t, w))` on the cylinder over the {lean}`i`-th family of
+discs, for a homotopy {lean}`H` of {lean}`X`. -/
 private def fiberwiseCellAttachmentOfProdCellHomotopy (H : C(I × X, X)) (i : ι) :
     C(I × (P × TopCat.disk.{u} (k i)), fiberwiseCellAttachment α) :=
   ⟨fun q ↦ fiberwiseCellAttachmentOfProd α hX e he
     (q.2.1, H (q.1, j' (Sigma.ι (fun i ↦ TopCat.disk.{u} (k i)) i q.2.2))), by fun_prop⟩
 
-/-- The homotopy `(t, (p, x)) ↦ (p, H (t, x))` of `(P × A) ∪_α ⨆ᵢ (P × D^{k i})`, for a homotopy
-`H` of `X = Z ∪_a ⨆ᵢ D^{k i}` fixing `Z`. -/
+/-- The homotopy $`(t, (p, x)) \mapsto (p, H (t, x))` of
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i})`, for a homotopy {lean}`H` of
+$`X = Z \cup_a \bigsqcup_i D^{k i}` fixing {lean}`Z`. -/
 private def fiberwiseCellAttachmentOfProdHomotopy (H : C(I × X, X))
     (hH : ∀ t z, H (t, j z) = j z) : C(I × fiberwiseCellAttachment α, fiberwiseCellAttachment α) :=
   fiberwiseCellAttachmentCylinderDesc α ((fiberwiseCellAttachmentIncl α).hom.comp ContinuousMap.snd)
@@ -601,14 +628,16 @@ private theorem fiberwiseCellAttachmentOfProdHomotopy_fiberwiseCellAttachmentCel
   fiberwiseCellAttachmentCylinderDesc_fiberwiseCellAttachmentCell α _ _ _ t i x
 
 include hΦ₀Z hΦ₀χ in
-/-- **A left homotopy inverse over `P` for an attachment which does not depend on the parameter.**
-Let the attaching maps factor as `α i (p, s) = e (a s)` through an attachment
-`X = Z ∪_a ⨆ᵢ D^{k i}` with `e : Z → A` surjective, and the characteristic maps as
-`χ i (p, w) = Φ₀ w` through a map `Φ₀ : X → Y` which is `e` on `Z`. If `g ∘ Φ₀` is homotopic to the
-identity of `X` relative to `Z`, then `(p, y) ↦ (p, g y)` composed with the comparison map
-`(P × A) ∪_α ⨆ᵢ (P × D^{k i}) → P × Y` is homotopic to the identity relative to `P × A`, by the
-homotopy `(t, (p, x)) ↦ (p, H (t, x))` over `P`. When `g ∘ Φ₀` is the identity, the constant
-homotopy shows that `(p, y) ↦ (p, g y)` is a left inverse of the comparison map. -/
+/-- *A left homotopy inverse over {lean}`P` for an attachment which does not depend on the
+parameter.* Let the attaching maps factor as $`\alpha i (p, s) = e(a(s))` through an attachment
+$`X = Z \cup_a \bigsqcup_i D^{k i}` with $`e : Z \to A` surjective, and the characteristic maps as
+$`\chi i (p, w) = \Phi_0 w` through a map $`\Phi_0 : X \to Y` which is {lean}`e` on {lean}`Z`. If
+$`g \circ \Phi_0` is homotopic to the identity of {lean}`X` relative to {lean}`Z`, then
+$`(p, y) \mapsto (p, g y)` composed with the comparison map
+$`(P \times A) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times Y` is homotopic to the
+identity relative to $`P \times A`, by the homotopy $`(t, (p, x)) \mapsto (p, H (t, x))` over
+{lean}`P`. When $`g \circ \Phi_0` is the identity, the constant homotopy shows that
+$`(p, y) \mapsto (p, g y)` is a left inverse of the comparison map. -/
 theorem exists_homotopyRel_fiberwiseCellAttachmentOfProd_comp_fiberwiseCellComparison
     (hes : Function.Surjective e) (g : C(Y, X))
     (H : (g.comp Φ₀).HomotopyRel (ContinuousMap.id X) (range j)) :
@@ -666,10 +695,11 @@ variable {P' : Type u} [TopologicalSpace P'] (g : C(P', P))
 variable (α : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
   (α' : ∀ i, C(P' × TopCat.diskBoundary.{u} (k i), A)) (hα : ∀ i p s, α' i (p, s) = α i (g p, s))
 
-/-- The map of fiberwise adjunction spaces over a map `g : P' → P` of parameter spaces, for
-families of attaching maps `α' i (p, s) = α i (g p, s)` restricted along `g`: it is `g × id` on
-`P' × A` and on each family of discs. For the inclusion of a subspace `P' ⊆ P`, it includes the
-attachment of the restricted families into the attachment over `P`. -/
+/-- The map of fiberwise adjunction spaces over a map $`g : P' \to P` of parameter spaces, for
+families of attaching maps $`\alpha' i (p, s) = \alpha i (g(p), s)` restricted along {lean}`g`: it
+is $`g \times id` on $`P' \times A` and on each family of discs. For the inclusion of a subspace
+$`P' \subseteq P`, it includes the attachment of the restricted families into the attachment over
+{lean}`P`. -/
 def fiberwiseCellAttachmentMap : fiberwiseCellAttachment α' ⟶ fiberwiseCellAttachment α :=
   fiberwiseCellAttachmentDesc α'
     (TopCat.ofHom (g.prodMap (ContinuousMap.id A)) ≫ fiberwiseCellAttachmentIncl α)
@@ -691,7 +721,7 @@ theorem fiberwiseCellAttachmentMap_fiberwiseCellAttachmentCell (i : ι)
       fiberwiseCellAttachmentCell α i (g x.1, x.2) :=
   ConcreteCategory.congr_hom (fiberwiseCellAttachmentCell_desc α' _ _ _ i) x
 
-/-- The map of fiberwise adjunction spaces lies over `g`. -/
+/-- The map of fiberwise adjunction spaces lies over {lean}`g`. -/
 @[simp]
 theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentMap (y : fiberwiseCellAttachment α') :
     fiberwiseCellAttachmentProj α (fiberwiseCellAttachmentMap g α α' hα y) =
@@ -704,7 +734,7 @@ theorem fiberwiseCellAttachmentProj_fiberwiseCellAttachmentMap (y : fiberwiseCel
       fiberwiseCellAttachmentProj_fiberwiseCellAttachmentCell,
       fiberwiseCellAttachmentProj_fiberwiseCellAttachmentCell]) y
 
-/-- The map of fiberwise adjunction spaces over the identity of `P` is the identity. -/
+/-- The map of fiberwise adjunction spaces over the identity of {lean}`P` is the identity. -/
 @[simp]
 theorem fiberwiseCellAttachmentMap_id
     (hα : ∀ i p s, α i (p, s) = α i (ContinuousMap.id P p, s)) :
@@ -731,8 +761,8 @@ theorem fiberwiseCellAttachmentMap_comp {P'' : Type u} [TopologicalSpace P''] (g
       fiberwiseCellAttachmentMap_fiberwiseCellAttachmentCell,
       fiberwiseCellAttachmentMap_fiberwiseCellAttachmentCell, ContinuousMap.comp_apply]
 
-/-- The map of fiberwise adjunction spaces over `g` intertwines the comparison maps of
-characteristic families `χ' i (p, x) = χ i (g p, x)` restricted along `g`. -/
+/-- The map of fiberwise adjunction spaces over {lean}`g` intertwines the comparison maps of
+characteristic families $`\chi' i (p, x) = \chi i (g(p), x)` restricted along {lean}`g`. -/
 theorem fiberwiseCellComparison_fiberwiseCellAttachmentMap
     (χ : ∀ i, C(P × TopCat.disk.{u} (k i), Y))
     (hχ : ∀ i p s, χ i (p, TopCat.diskBoundaryInclusion (k i) s) = α i (p, s))

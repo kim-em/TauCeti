@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.Real
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Compact.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of real orthogonal groups and definiteness
@@ -16,11 +19,13 @@ is compact exactly when the form is positive or negative definite. The topology 
 topology on linear automorphisms, recording each automorphism and its inverse; no topology on the
 underlying vector space needs to be chosen. The criterion includes the zero-dimensional space.
 
-The criteria are `QuadraticForm.isCompact_orthogonalGroup_iff_posDef_or_negDef` and, for a
+The criteria are {forward}`QuadraticForm.isCompact_orthogonalGroup_iff_posDef_or_negDef` and, for a
 nondegenerate form,
-`TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup_iff_posDef_or_negDef`.
-Open `TauCeti` to use the special orthogonal criterion as
-`Q.isCompact_specialOrthogonalGroup_iff_posDef_or_negDef hQ`, where `hQ : Q.Nondegenerate`.
+{forward}`TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup_iff_posDef_or_negDef`. Open the
+namespace TauCeti to use the special orthogonal criterion as
+{forward}`TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup_iff_posDef_or_negDef` in dot
+notation on $`Q`, applied to $`hQ`, where $`hQ` is a proof that $`Q` is nondegenerate
+({name}`QuadraticMap.Nondegenerate`).
 -/
 
 public section

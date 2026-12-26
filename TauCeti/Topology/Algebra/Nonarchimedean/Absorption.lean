@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorption of fixed elements in a nonarchimedean ring
 
-When multiplication by a fixed element `a` is continuous and the additive group is
-nonarchimedean, every neighbourhood `V` of zero absorbs `a`: some open additive subgroup `Z`
-satisfies `a * Z ⊆ V`. For a single element in a nonarchimedean ring this is Mathlib's
-`NonarchimedeanRing.left_mul_subset`. This file adds the finite-family form: one open subgroup
+When multiplication by a fixed element $`a` is continuous and the additive group is
+nonarchimedean, every neighbourhood $`V` of zero absorbs $`a`: some open additive subgroup $`Z`
+satisfies $`a \cdot Z \subseteq V`. For a single element in a nonarchimedean ring this is Mathlib's
+{name}`NonarchimedeanRing.left_mul_subset`. This file adds the finite-family form: one open subgroup
 absorbs each of finitely many fixed elements into its own target neighbourhood.
 
 ## Main results
 
-* `NonarchimedeanAddGroup.exists_openAddSubgroup_forall_mul_mem`: finitely many fixed elements
-  are absorbed into their own targets by a single open subgroup.
+* {forward}`NonarchimedeanAddGroup.exists_openAddSubgroup_forall_mul_mem`: finitely many fixed
+  elements are absorbed into their own targets by a single open subgroup.
 -/
 
 public section
@@ -29,10 +32,10 @@ namespace NonarchimedeanAddGroup
 variable {A : Type*} [NonUnitalNonAssocRing A] [TopologicalSpace A] [SeparatelyContinuousMul A]
   [NonarchimedeanAddGroup A]
 
-/-- **The finite-family absorption lemma**: one open additive subgroup `Z` absorbs each of
-finitely many fixed elements `a i` into its own neighbourhood `V i` of zero, i.e.
-`a i * z ∈ V i` for all `i ∈ s` and `z ∈ Z`. The single-element case in a nonarchimedean ring is
-Mathlib's `NonarchimedeanRing.left_mul_subset`. -/
+/-- *The finite-family absorption lemma*: one open additive subgroup $`Z` absorbs each of finitely
+many fixed elements $`a(i)` into its own neighbourhood $`V(i)` of zero, i.e.
+$`a(i) \cdot z \in V(i)` for all $`i \in s` and $`z \in Z`. The single-element case in a
+nonarchimedean ring is Mathlib's {name}`NonarchimedeanRing.left_mul_subset`. -/
 theorem exists_openAddSubgroup_forall_mul_mem {ι : Type*} (s : Finset ι) (a : ι → A)
     (V : ι → Set A) (hV : ∀ i ∈ s, V i ∈ nhds (0 : A)) :
     ∃ Z : OpenAddSubgroup A, ∀ i ∈ s, ∀ z ∈ Z, a i * z ∈ V i := by

@@ -9,36 +9,47 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import TauCeti.Topology.Algebra.PointwiseTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive homomorphisms with the topology of pointwise convergence as a topological module
 
-For an additive group `M` and a topological additive group `N`, the additive homomorphisms
-`M →+ N` with the topology of pointwise convergence (`TauCeti.PointwiseTopology.addTopology`) form
-a topological additive group, and a topological module over every ring `R` acting continuously on
-`N`. A basis `b` of `M` as a `ℤ`-module identifies `M →+ N` with the product `ι → N` by evaluation
-at the basis vectors, and this identification is both `R`-linear and a homeomorphism
-(`Module.Basis.addMonoidHomEquivFunL`). For `M` free of finite rank, `M →+ N` is therefore a finite
-product of copies of `N`: it is locally compact when `N` is.
+For an additive group $`M` and a topological additive group $`N`, the additive homomorphisms
+{lean}`fun (M N : Type) [AddCommGroup M] [AddCommGroup N] => M →+ N` with the topology of pointwise
+convergence ({name}`TauCeti.PointwiseTopology.addTopology`) form a topological additive group, and a
+topological module over every ring $`R` acting continuously on $`N`. A basis $`b` of $`M` as a
+$`\mathbb{Z}`-module identifies {lean}`fun (M N : Type) [AddCommGroup M] [AddCommGroup N] => M →+ N`
+with the product $`\iota \to N` by evaluation at the basis vectors, and this identification is both
+$`R`-linear and a homeomorphism ({forward}`Module.Basis.addMonoidHomEquivFunL`). For $`M` free of
+finite rank, {lean}`fun (M N : Type) [AddCommGroup M] [AddCommGroup N] => M →+ N` is therefore a
+finite product of copies of $`N`: it is locally compact when $`N` is.
 
-The main example is the space `Λ →+ ℂ` of central charges on a lattice `Λ ≅ ℤʳ`, which evaluation
-at a basis identifies, `ℂ`-linearly and homeomorphically, with `ℂʳ`. Its real-linear extension
-`W ↦ W_ℝ : ℝ ⊗[ℤ] Λ →ₗ[ℝ] ℂ` is continuous for the topology of pointwise convergence on the target
-(`TauCeti.continuous_coe_toIntLinearMap_liftBaseChange`).
+The main example is the space $`\Lambda \to_{+} \mathbb{C}` of central charges on a lattice
+$`\Lambda \cong \mathbb{Z}^r`, which evaluation at a basis identifies, $`\mathbb{C}`-linearly and
+homeomorphically, with $`\mathbb{C}^r`. Its real-linear extension $`W \mapsto W_{\mathbb{R}}`, an
+$`\mathbb{R}`-linear map from $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` to $`\mathbb{C}`, is
+continuous for the topology of pointwise convergence on the target
+({forward}`TauCeti.continuous_coe_toIntLinearMap_liftBaseChange`).
 
 ## Main definitions
 
-* `Module.Basis.addMonoidHomEquivFunL`: evaluation at a `ℤ`-basis of `M` as an `R`-linear
-  homeomorphism `(M →+ N) ≃L[R] (ι → N)`.
+* {forward}`Module.Basis.addMonoidHomEquivFunL`: evaluation at a $`\mathbb{Z}`-basis of $`M` as an
+  $`R`-linear homeomorphism from the additive homomorphisms from $`M` to $`N` onto the families
+  $`\iota \to N`.
 
 ## Main results
 
-* `TauCeti.PointwiseTopology.instIsTopologicalAddGroupAddMonoidHom` and
-  `TauCeti.PointwiseTopology.instContinuousSMulAddMonoidHom`: `M →+ N` is a topological module.
-* `TauCeti.PointwiseTopology.instLocallyCompactSpaceAddMonoidHom`: for `M` free of finite rank
-  and `N` locally compact, `M →+ N` is locally compact.
-* `TauCeti.continuous_coe_toIntLinearMap_liftBaseChange`: the extension of scalars
-  `W ↦ W.toIntLinearMap.liftBaseChange A` is continuous for pointwise convergence.
+* {forward}`TauCeti.PointwiseTopology.instIsTopologicalAddGroupAddMonoidHom` and
+  {forward}`TauCeti.PointwiseTopology.instContinuousSMulAddMonoidHom`:
+  {lean}`fun (M N : Type) [AddCommGroup M] [AddCommGroup N] => M →+ N` is a topological module.
+* {forward}`TauCeti.PointwiseTopology.instLocallyCompactSpaceAddMonoidHom`: for $`M` free of finite
+  rank and $`N` locally compact,
+  {lean}`fun (M N : Type) [AddCommGroup M] [AddCommGroup N] => M →+ N` is locally compact.
+* {forward}`TauCeti.continuous_coe_toIntLinearMap_liftBaseChange`: the extension of scalars
+  {lean}`fun (M N A : Type) [AddCommGroup M] [AddCommGroup N] [CommRing A] [Module A N] (W : M →+ N) => W.toIntLinearMap.liftBaseChange A`
+  is continuous for pointwise convergence.
 -/
 
 public section
@@ -78,10 +89,11 @@ namespace Module.Basis
 variable {ι M N : Type*} (R : Type*) [AddCommGroup M] [AddCommGroup N] [TopologicalSpace N]
   [IsTopologicalAddGroup N] [Semiring R] [Module R N]
 
-/-- **Evaluation at a basis.** A basis `b` of the `ℤ`-module `M` identifies the additive
-homomorphisms `M →+ N` with the families `ι → N`, by `W ↦ (i ↦ W (b i))`. This identification is
-`R`-linear for every ring `R` acting on `N`, and a homeomorphism for the topology of pointwise
-convergence on `M →+ N` and the product topology on `ι → N`. -/
+/-- *Evaluation at a basis.* A basis {lean}`b` of the $`\mathbb{Z}`-module {lean}`M` identifies the
+additive homomorphisms {lean}`M →+ N` with the families $`\iota \to N`, by
+{lean}`fun W : M →+ N => fun i => W (b i)`. This identification is {lean}`R`-linear for every ring
+{lean}`R` acting on {lean}`N`, and a homeomorphism for the topology of pointwise convergence on
+{lean}`M →+ N` and the product topology on $`\iota \to N`. -/
 noncomputable def addMonoidHomEquivFunL (b : Basis ι ℤ M) : (M →+ N) ≃L[R] (ι → N) where
   toLinearEquiv := (addMonoidHomLequivInt R).trans (b.constr R).symm
   continuous_toFun :=
@@ -109,8 +121,8 @@ namespace TauCeti.PointwiseTopology
 variable {M N : Type*} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M] [AddCommGroup N]
   [TopologicalSpace N] [IsTopologicalAddGroup N]
 
-/-- For `M` free of finite rank, `M →+ N` is homeomorphic to a finite power of `N`, so it is
-locally compact when `N` is. -/
+/-- For {lean}`M` free of finite rank, {lean}`M →+ N` is homeomorphic to a finite power of
+{lean}`N`, so it is locally compact when {lean}`N` is. -/
 instance instLocallyCompactSpaceAddMonoidHom [LocallyCompactSpace N] :
     LocallyCompactSpace (M →+ N) :=
   ((Module.Free.chooseBasis ℤ M).addMonoidHomEquivFunL ℤ).toHomeomorph.isClosedEmbedding
@@ -123,8 +135,8 @@ namespace TauCeti
 variable {M N : Type*} (A : Type*) [AddCommGroup M] [AddCommGroup N] [TopologicalSpace N]
   [ContinuousAdd N] [CommRing A] [Module A N] [ContinuousConstSMul A N]
 
-/-- The extension of scalars `W ↦ W_A`, from `M →+ N` to `A`-linear maps `A ⊗[ℤ] M →ₗ[A] N`, is
-continuous at each point of `A ⊗[ℤ] M`. -/
+/-- The extension of scalars $`W \mapsto W_A`, from {lean}`M →+ N` to {lean}`A`-linear maps
+{lean}`A ⊗[ℤ] M →ₗ[A] N`, is continuous at each point of $`A \otimes_{\mathbb{Z}} M`. -/
 @[fun_prop]
 theorem continuous_toIntLinearMap_liftBaseChange_apply (x : A ⊗[ℤ] M) :
     Continuous fun W : M →+ N ↦ W.toIntLinearMap.liftBaseChange A x := by
@@ -136,9 +148,10 @@ theorem continuous_toIntLinearMap_liftBaseChange_apply (x : A ⊗[ℤ] M) :
     simp only [map_add]
     exact hx.add hy
 
-/-- The extension of scalars `W ↦ W_A`, from `M →+ N` to `A`-linear maps `A ⊗[ℤ] M →ₗ[A] N`, is
-continuous for the topology of pointwise convergence on `A ⊗[ℤ] M →ₗ[A] N`, the topology induced
-from the product topology on `A ⊗[ℤ] M → N`. -/
+/-- The extension of scalars $`W \mapsto W_A`, from {lean}`M →+ N` to {lean}`A`-linear maps
+{lean}`A ⊗[ℤ] M →ₗ[A] N`, is continuous for the topology of pointwise convergence on
+{lean}`A ⊗[ℤ] M →ₗ[A] N`, the topology induced from the product topology on
+$`A \otimes_{\mathbb{Z}} M \to N`. -/
 theorem continuous_coe_toIntLinearMap_liftBaseChange :
     Continuous fun W : M →+ N ↦ ⇑(W.toIntLinearMap.liftBaseChange A) :=
   continuous_pi (continuous_toIntLinearMap_liftBaseChange_apply A)

@@ -9,22 +9,27 @@ public import Mathlib.Algebra.Torsor.Defs
 public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete and dense degree-zero periods of torsors
 
-Let `N : H →+ ℝ` and `δ : H →+ D` be jointly injective homomorphisms, `Disjoint N.ker δ.ker`,
-thought of as a period and a degree. The subgroup `N (ker δ)` of `ℝ` of *degree-zero periods*
-controls how many elements of a fixed degree have period in a bounded window.
+Let $`N` an additive group homomorphism from $`H` to $`\mathbb{R}` and $`\delta` an additive group
+homomorphism from $`H` to $`D` be jointly injective homomorphisms, $`\ker N` and $`\ker \delta` are
+{name}`Disjoint`, thought of as a period and a degree. The subgroup $`N(\ker \delta)` of
+$`\mathbb{R}` of _degree-zero periods_ controls how many elements of a fixed degree have period in a
+bounded window.
 
-* If the degree-zero periods are discrete, only finitely many elements of `H` of a given degree
-  have period in a bounded window (`TauCeti.AddTorsor.finite_setOf_eq_and_mem_Icc`). The same
-  holds on a finite union `Σ k, P k` of torsors under `H` for a potential and a degree shifted by
-  `N` and `δ` (`TauCeti.AddTorsor.finite_setOf_sigma_eq_and_mem_Icc`).
-* If the degree-zero periods are dense, every open interval contains the periods of infinitely
-  many elements of degree zero (`TauCeti.AddTorsor.infinite_setOf_eq_zero_and_mem_Ioo`), and of
+* If the degree-zero periods are discrete, only finitely many elements of $`H` of a given degree
+  have period in a bounded window ({forward}`TauCeti.AddTorsor.finite_setOf_eq_and_mem_Icc`). The
+  same holds on a finite union $`\Sigma k, P k` of torsors under $`H` for a potential and a degree
+  shifted by $`N` and $`\delta` ({forward}`TauCeti.AddTorsor.finite_setOf_sigma_eq_and_mem_Icc`).
+* If the degree-zero periods are dense, every open interval contains the periods of infinitely many
+  elements of degree zero ({forward}`TauCeti.AddTorsor.infinite_setOf_eq_zero_and_mem_Ioo`), and of
   infinitely many elements of each attained degree
-  (`TauCeti.AddTorsor.infinite_setOf_eq_and_mem_Ioo`).
+  ({forward}`TauCeti.AddTorsor.infinite_setOf_eq_and_mem_Ioo`).
 -/
 
 public section
@@ -37,8 +42,9 @@ variable {H D : Type*} [AddGroup H] [AddGroup D] {N : H →+ ℝ} {δ : H →+ D
 
 namespace AddTorsor
 
-/-- If `N` and `δ` are jointly injective and the degree-zero periods `N (ker δ)` are discrete,
-only finitely many elements of a given degree `e` have period in a bounded window. -/
+/-- If {lean}`N` and {lean}`δ` are jointly injective and the degree-zero periods $`N(\ker \delta)`
+are discrete, only finitely many elements of a given degree {lean}`e` have period in a bounded
+window. -/
 theorem finite_setOf_eq_and_mem_Icc (hNδ : Disjoint N.ker δ.ker)
     (hdisc : DiscreteTopology (δ.ker.map N)) (e : D) (a b : ℝ) :
     {h : H | δ h = e ∧ N h ∈ Icc a b}.Finite := by
@@ -59,8 +65,8 @@ theorem finite_setOf_eq_and_mem_Icc (hNδ : Disjoint N.ker δ.ker)
   refine ⟨N h - N h₀, ⟨⟨by linarith [hmem.1], by linarith [hmem.2]⟩,
     ⟨h - h₀, by simp [AddMonoidHom.mem_ker, hδ, he₀], by simp⟩⟩, sub_add_cancel _ _⟩
 
-/-- If the degree-zero periods `N (ker δ)` are dense in `ℝ`, every open interval contains the
-periods of infinitely many elements of degree zero. -/
+/-- If the degree-zero periods $`N(\ker \delta)` are dense in $`\mathbb{R}`, every open interval
+contains the periods of infinitely many elements of degree zero. -/
 theorem infinite_setOf_eq_zero_and_mem_Ioo (hdense : Dense ((δ.ker.map N : AddSubgroup ℝ) : Set ℝ))
     {a b : ℝ} (hab : a < b) : {h : H | δ h = 0 ∧ N h ∈ Ioo a b}.Infinite := by
   have hK : (((δ.ker.map N : AddSubgroup ℝ) : Set ℝ) ∩ Ioo a b).Infinite := fun hfin => by
@@ -71,8 +77,8 @@ theorem infinite_setOf_eq_zero_and_mem_Ioo (hdense : Dense ((δ.ker.map N : AddS
   rintro _ ⟨⟨h, hh, rfl⟩, hmem⟩
   exact ⟨h, ⟨hh, hmem⟩, rfl⟩
 
-/-- If the degree-zero periods `N (ker δ)` are dense in `ℝ`, every open interval contains the
-periods of infinitely many elements of each degree `δ h₀` that is attained. -/
+/-- If the degree-zero periods $`N(\ker \delta)` are dense in $`\mathbb{R}`, every open interval
+contains the periods of infinitely many elements of each degree {lean}`δ h₀` that is attained. -/
 theorem infinite_setOf_eq_and_mem_Ioo (hdense : Dense ((δ.ker.map N : AddSubgroup ℝ) : Set ℝ))
     (h₀ : H) {a b : ℝ} (hab : a < b) : {h : H | δ h = δ h₀ ∧ N h ∈ Ioo a b}.Infinite := by
   refine ((infinite_setOf_eq_zero_and_mem_Ioo hdense (sub_lt_sub_right hab (N h₀))).image
@@ -85,9 +91,9 @@ theorem infinite_setOf_eq_and_mem_Ioo (hdense : Dense ((δ.ker.map N : AddSubgro
 variable {ι : Type*} {P : ι → Type*} [∀ k, AddTorsor H (P k)] {F : (Σ k, P k) → ℝ}
   {d : (Σ k, P k) → D}
 
-/-- On a finite union of torsors with potential `F` and degree `d` shifted by jointly injective
-homomorphisms `N` and `δ` with discrete degree-zero periods, only finitely many generators of a
-given degree have potential in a bounded window. -/
+/-- On a finite union of torsors with potential {lean}`F` and degree {lean}`d` shifted by jointly
+injective homomorphisms {lean}`N` and {lean}`δ` with discrete degree-zero periods, only finitely
+many generators of a given degree have potential in a bounded window. -/
 theorem finite_setOf_sigma_eq_and_mem_Icc [Finite ι]
     (hF : ∀ k (h : H) (p : P k), F ⟨k, h +ᵥ p⟩ = N h + F ⟨k, p⟩)
     (hd : ∀ k (h : H) (p : P k), d ⟨k, h +ᵥ p⟩ = δ h + d ⟨k, p⟩) (hNδ : Disjoint N.ker δ.ker)

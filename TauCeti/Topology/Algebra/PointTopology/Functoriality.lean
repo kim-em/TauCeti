@@ -10,29 +10,33 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.Algebra.Algebra.Hom
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the affine point topology
 
 Precomposition and continuous change of coefficients are continuous for the evaluation topology.
-`AlgEquiv.pointComapHomeomorph` upgrades Mathlib's `AlgEquiv.arrowCongr` to a homeomorphism
-for a coordinate algebra equivalence. A surjection of coordinate rings gives a closed embedding
-of points over a T1 ring. Change of coefficients preserves embeddings and closed embeddings,
-and preserves open embeddings when the coordinate algebra is of finite type. Along an injective
-map of coefficients `R → S`, with no topology on `R`, the points with values in `R` form a closed
-subset of those with values in `S` when the image of `R` is closed, and a discrete subset when it
-is discrete and the coordinate algebra is commutative of finite type.
-Over a reduced ring, passing to the quotient by the nilradical does not change the point space.
-Tensor products give products of point spaces, and base change does not alter the point topology.
+{forward}`AlgEquiv.pointComapHomeomorph` upgrades Mathlib's {name}`AlgEquiv.arrowCongr` to a
+homeomorphism for a coordinate algebra equivalence. A surjection of coordinate rings gives a closed
+embedding of points over a T1 ring. Change of coefficients preserves embeddings and closed
+embeddings, and preserves open embeddings when the coordinate algebra is of finite type. Along an
+injective map of coefficients $`R \to S`, with no topology on $`R`, the points with values in $`R`
+form a closed subset of those with values in $`S` when the image of $`R` is closed, and a discrete
+subset when it is discrete and the coordinate algebra is commutative of finite type. Over a reduced
+ring, passing to the quotient by the nilradical does not change the point space. Tensor products
+give products of point spaces, and base change does not alter the point topology.
 
 These results allow affine presentations and changes of coefficient rings to be used in the
 construction of topological groups of rational points and integral points.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 2.1 and Exercises 2.2–2.3.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 2.1 and Exercises 2.2–2.3.
 * The surjective-precomposition argument follows Andrew Yang and Christian Merten's
-  `CommRingCat.HomTopology.isClosedEmbedding_precomp_of_surjective` in Mathlib.
+  {name (scope := "Mathlib.Algebra.Category.Ring.Topology")}`CommRingCat.HomTopology.isClosedEmbedding_precomp_of_surjective`
+  in Mathlib.
 -/
 
 public section
@@ -92,9 +96,9 @@ theorem isEmbedding_map_codomain (ψ : R →ₐ[k] S) (hψ : IsEmbedding ψ) :
   exact (IsEmbedding.piMap (fun _ : A ↦ hψ)).comp isEmbedding_coeFn
 
 omit [TopologicalSpace R] in
-/-- If an injective coefficient map `ψ : R → S` has closed image, then the points with values in
-`R` form a closed subset of the points with values in `S`. No topology on `R` and no finiteness
-or separation assumption on the coordinate algebra or on `S` is needed. -/
+/-- If an injective coefficient map $`\psi : R \to S` has closed image, then the points with values
+in {lean}`R` form a closed subset of the points with values in {lean}`S`. No topology on {lean}`R`
+and no finiteness or separation assumption on the coordinate algebra or on {lean}`S` is needed. -/
 theorem isClosed_range_map_codomain (ψ : R →ₐ[k] S) (hψ : Function.Injective ψ)
     (hc : IsClosed (Set.range ψ)) :
     IsClosed (Set.range fun x : A →ₐ[k] R ↦ ψ.comp x) := by
@@ -137,10 +141,11 @@ section Discrete
 variable {k A R S : Type*} [CommSemiring k] [CommSemiring A] [Algebra k A]
   [CommSemiring R] [Algebra k R] [Semiring S] [Algebra k S] [TopologicalSpace S]
 
-/-- If an injective coefficient map `ψ : R → S` has discrete image, then the points with values in
-`R` of a finite type algebra form a discrete subset of the points with values in `S`. Finite type
-is needed: for a polynomial ring in infinitely many variables the points over a discrete ring are
-not discrete (`TauCeti.PointTopology.not_discreteTopology_mvPolynomial`). -/
+/-- If an injective coefficient map $`\psi : R \to S` has discrete image, then the points with
+values in {lean}`R` of a finite type algebra form a discrete subset of the points with values in
+{lean}`S`. Finite type is needed: for a polynomial ring in infinitely many variables the points over
+a discrete ring are not discrete ({name}`TauCeti.PointTopology.not_discreteTopology_mvPolynomial`).
+-/
 theorem isDiscrete_range_map_codomain [Algebra.FiniteType k A] (ψ : R →ₐ[k] S)
     (hψ : Function.Injective ψ) (hd : IsDiscrete (Set.range ψ)) :
     IsDiscrete (Set.range fun x : A →ₐ[k] R ↦ ψ.comp x) := by
@@ -180,7 +185,7 @@ variable {k A R : Type*} [CommSemiring k] [CommRing A] [Algebra k A]
   [Semiring R] [Algebra k R] [IsReduced R] [TopologicalSpace R]
 
 variable (k A R) in
-/-- Over a reduced ring, every point of `A` factors uniquely through `A ⧸ nilradical A`:
+/-- Over a reduced ring, every point of {lean}`A` factors uniquely through {lean}`A ⧸ nilradical A`:
 precomposition with the quotient map is a homeomorphism of point spaces. No separation or
 finiteness hypothesis is needed. -/
 noncomputable def quotientNilradicalHomeomorph :
@@ -198,20 +203,21 @@ noncomputable def quotientNilradicalHomeomorph :
     funext x
     exact Ideal.Quotient.liftₐ_comp _ _ _
 
-/-- The homeomorphism `quotientNilradicalHomeomorph` is precomposition with the quotient map. -/
+/-- The homeomorphism {name}`quotientNilradicalHomeomorph` is precomposition with the quotient map.
+-/
 @[simp]
 theorem quotientNilradicalHomeomorph_apply (x : A ⧸ nilradical A →ₐ[k] R) :
     quotientNilradicalHomeomorph k A R x = x.comp (Ideal.Quotient.mkₐ k (nilradical A)) :=
   (rfl)
 
-/-- The inverse of `quotientNilradicalHomeomorph` is the lift of a point to the quotient by the
-nilradical. -/
+/-- The inverse of {name}`quotientNilradicalHomeomorph` is the lift of a point to the quotient by
+the nilradical. -/
 theorem quotientNilradicalHomeomorph_symm_apply (x : A →ₐ[k] R) :
     (quotientNilradicalHomeomorph k A R).symm x = Ideal.Quotient.liftₐ (nilradical A) x
       fun _ ha ↦ IsReduced.eq_zero _ ((mem_nilradical.mp ha).map x) :=
   (rfl)
 
-/-- The inverse of `quotientNilradicalHomeomorph` sends a point to the map it induces on
+/-- The inverse of {name}`quotientNilradicalHomeomorph` sends a point to the map it induces on
 the quotient by the nilradical. -/
 @[simp]
 theorem quotientNilradicalHomeomorph_symm_apply_mk (x : A →ₐ[k] R) (a : A) :
@@ -258,14 +264,14 @@ noncomputable def tensorProductHomeomorph :
         ((continuous_eval b).comp continuous_snd)
 
 /-- The tensor-product comparison restricts a point to the left factor, by precomposing with the
-left inclusion `a ↦ a ⊗ₜ 1`. -/
+left inclusion {lean}`fun a : A ↦ a ⊗ₜ[k] (1 : B)`. -/
 @[simp]
 theorem tensorProductHomeomorph_apply_fst (x : A ⊗[k] B →ₐ[k] R) :
     (tensorProductHomeomorph k A B R x).1 = x.comp Algebra.TensorProduct.includeLeft :=
   (rfl)
 
 /-- The tensor-product comparison restricts a point to the right factor, by precomposing with the
-right inclusion `b ↦ 1 ⊗ₜ b`. -/
+right inclusion {lean}`fun b : B ↦ (1 : A) ⊗ₜ[k] b`. -/
 @[simp]
 theorem tensorProductHomeomorph_apply_snd (x : A ⊗[k] B →ₐ[k] R) :
     (tensorProductHomeomorph k A B R x).2 = x.comp Algebra.TensorProduct.includeRight :=
@@ -301,7 +307,7 @@ noncomputable def baseChangeHomeomorph :
       (continuous_const (y := algebraMap K R c)).fun_mul
         (continuous_eval (k := k) (A := A) a)
 
-/-- Restriction along base change evaluates at `1 ⊗ a`. -/
+/-- Restriction along base change evaluates at $`1 \otimes a`. -/
 @[simp]
 theorem baseChangeHomeomorph_apply (x : K ⊗[k] A →ₐ[K] R) (a : A) :
     baseChangeHomeomorph k K A R x a = x (1 ⊗ₜ[k] a) := by
@@ -315,7 +321,7 @@ theorem baseChangeHomeomorph_symm_apply_tmul (x : A →ₐ[k] R) (c : K) (a : A)
   AlgHom.liftEquiv_tmul x c a
 
 variable (k K A R) in
-/-- The base-change adjunction `baseChangeHomeomorph` on the convolution types of points. -/
+/-- The base-change adjunction {name}`baseChangeHomeomorph` on the convolution types of points. -/
 noncomputable def baseChangeConvHomeomorph :
     WithConv (K ⊗[k] A →ₐ[K] R) ≃ₜ WithConv (A →ₐ[k] R) where
   toEquiv := WithConv.congr (baseChangeHomeomorph k K A R).toEquiv
@@ -324,7 +330,7 @@ noncomputable def baseChangeConvHomeomorph :
   continuous_invFun := isHomeomorph_ofConv.isEmbedding.isInducing.continuous_iff.2 <|
     (baseChangeHomeomorph k K A R).symm.continuous.comp isHomeomorph_ofConv.continuous
 
-/-- Restriction along base change of convolution points evaluates at `1 ⊗ a`. -/
+/-- Restriction along base change of convolution points evaluates at $`1 \otimes a`. -/
 @[simp]
 theorem baseChangeConvHomeomorph_apply (x : WithConv (K ⊗[k] A →ₐ[K] R)) (a : A) :
     (baseChangeConvHomeomorph k K A R x).ofConv a = x.ofConv (1 ⊗ₜ[k] a) :=

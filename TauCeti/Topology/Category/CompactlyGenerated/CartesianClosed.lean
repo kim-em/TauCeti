@@ -11,53 +11,64 @@ public import TauCeti.Topology.Category.CompactlyGenerated.Coreflection
 public import TauCeti.Topology.Category.TopCat.MappingSpace
 public import TauCeti.Topology.Category.TopCat.Monoidal
 import TauCeti.CategoryTheory.Monoidal.Closed.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convenient products and Cartesian closed structure on `CompactlyGenerated`
+# Convenient products and Cartesian closed structure on {name}`CompactlyGenerated`
 
-Passing from `TopCat` to `CompactlyGenerated.{u, w}` and forming binary products via
-`TopCat.toCompactlyGenerated` yields a Cartesian closed category for every test universe `u` and
-object universe `w`.
+Passing from {name}`TopCat` to {forward_lean}`CompactlyGenerated.{u, w}` and forming binary products
+via {name}`TopCat.toCompactlyGenerated` yields a Cartesian closed category for every test universe
+$`u` and object universe $`w`.
 
 ## Main declarations
 
-* `CompactlyGenerated.isInitialPEmpty`, `CompactlyGenerated.isTerminalPUnit`,
-  `CompactlyGenerated.prodBinaryFanIsLimit`: initial object (`PEmpty`) and chosen finite products
-  giving `CartesianMonoidalCategory` and `BraidedCategory` with binary product carrier `k(X × Y)`.
-* `CompactlyGenerated.prodComparison_compactlyGeneratedToTop`,
-  `CompactlyGenerated.isIso_prodComparison_compactlyGeneratedToTop_iff`,
-  `CompactlyGenerated.tensorHomeomorphProd`,
-  `CompactlyGenerated.toCompactlyGeneratedProdRightIso`,
-  `CompactlyGenerated.toCompactlyGeneratedProdLeftIso`: the product comparison in `TopCat` is the
-  coreflection counit on `X × Y`, so `X ⊗ Y ≃ₜ X × Y` whenever `X × Y` is `u`-compactly generated
-  (in particular whenever either factor is locally compact, with no separation or smallness needed
-  on the factors; for `u`-small locally compact Hausdorff `L`, `Y ⊗ of L ≃ₜ Y × L` and
-  `k(X × L) ≅ kX ⊗ of L`).
-* `CompactlyGenerated.ihomFunctor`, `CompactlyGenerated.curryEquiv`,
-  `CompactlyGenerated.tensorLeftAdjunction`: the `MonoidalClosed` structure on
-  `CompactlyGenerated.{u, w}` with internal hom `k(ContinuousMapGeneratedBy CompHaus.{u} Y Z)`.
-* `CompactlyGenerated.compactOpenToIhom`,
-  `CompactlyGenerated.ihomHomeomorphToCompactlyGeneratedContinuousMap`,
-  `CompactlyGenerated.ihomIsoToCompactlyGeneratedMappingSpace`,
-  `CompactlyGenerated.toCompactlyGeneratedMappingSpaceCurryIso`,
-  `CompactlyGenerated.toCompactlyGeneratedMappingSpaceCurryHomeomorph`,
-  `CompactlyGenerated.ihomULiftBoolIso`, `CompactlyGenerated.ihomULiftBoolHomeomorph`: compact-open
-  comparisons, exponential law `k(C(X ⊗ Y, Z)) ≃ₜ k(C(X, k(C(Y, Z))))`, and
-  `(ihom S⁰).obj Z ≅ Z ⊗ Z`.
+* {forward}`CompactlyGenerated.isInitialPEmpty`, {forward}`CompactlyGenerated.isTerminalPUnit`,
+  {forward}`CompactlyGenerated.prodBinaryFanIsLimit`: initial object ({name}`PEmpty`) and chosen
+  finite products giving
+  {name (full := CategoryTheory.CartesianMonoidalCategory)}`CartesianMonoidalCategory` and
+  {name (full := CategoryTheory.BraidedCategory)}`BraidedCategory` with binary product carrier
+  $`k(X \times Y)`.
+* {forward}`CompactlyGenerated.prodComparison_compactlyGeneratedToTop`,
+  {forward}`CompactlyGenerated.isIso_prodComparison_compactlyGeneratedToTop_iff`,
+  {forward}`CompactlyGenerated.tensorHomeomorphProd`,
+  {forward}`CompactlyGenerated.toCompactlyGeneratedProdRightIso`,
+  {forward}`CompactlyGenerated.toCompactlyGeneratedProdLeftIso`: the product comparison in
+  {name}`TopCat` is the coreflection counit on $`X \times Y`, so
+  $`X \otimes Y \simeq_{t} X \times Y` whenever $`X \times Y` is $`u`-compactly generated (in
+  particular whenever either factor is locally compact, with no separation or smallness needed on
+  the factors; for $`u`-small locally compact Hausdorff $`L`,
+  $`Y \otimes \operatorname{of}(L) \simeq_{t} Y \times L` and
+  $`k(X \times L) \cong kX \otimes \operatorname{of}(L)`).
+* {forward}`CompactlyGenerated.ihomFunctor`, {forward}`CompactlyGenerated.curryEquiv`,
+  {forward}`CompactlyGenerated.tensorLeftAdjunction`: the
+  {name (full := CategoryTheory.MonoidalClosed)}`MonoidalClosed` structure on
+  {forward_lean}`CompactlyGenerated.{u, w}` with internal hom
+  $`k(\operatorname{ContinuousMapGeneratedBy}_{\operatorname{CompHaus}_u}(Y, Z))`.
+* {forward}`CompactlyGenerated.compactOpenToIhom`,
+  {forward}`CompactlyGenerated.ihomHomeomorphToCompactlyGeneratedContinuousMap`,
+  {forward}`CompactlyGenerated.ihomIsoToCompactlyGeneratedMappingSpace`,
+  {forward}`CompactlyGenerated.toCompactlyGeneratedMappingSpaceCurryIso`,
+  {forward}`CompactlyGenerated.toCompactlyGeneratedMappingSpaceCurryHomeomorph`,
+  {forward}`CompactlyGenerated.ihomULiftBoolIso`,
+  {forward}`CompactlyGenerated.ihomULiftBoolHomeomorph`: compact-open comparisons, exponential law
+  $`k(C(X \otimes Y, Z)) \simeq_{t} k(C(X, k(C(Y, Z))))`, and
+  $`\operatorname{ihom}(S^0)(Z) \cong Z \otimes Z`.
 
 ## References
 
-* J. H. C. Whitehead, *Note on a theorem due to Borsuk*, Bull. Amer. Math. Soc. 54 (1948),
-  1125–1132 (quotient-product lemma for locally compact factors, specialized from
-  `Topology.IsGeneratedBy.prod_right` via `TauCeti.Topology.Convenient.GeneratedBy` and
-  `TauCeti.Topology.Convenient.CompactlyGenerated`).
-* N. E. Steenrod, *A convenient category of topological spaces*, Michigan Math. J. 14 (1967),
+* J. H. C. Whitehead, _Note on a theorem due to Borsuk_, Bull. Amer. Math. Soc. 54 (1948), 1125–1132
+  (quotient-product lemma for locally compact factors, specialized from
+  {name}`Topology.IsGeneratedBy.prod_right` via {module}`TauCeti.Topology.Convenient.GeneratedBy`
+  and {module}`TauCeti.Topology.Convenient.CompactlyGenerated`).
+* N. E. Steenrod, _A convenient category of topological spaces_, Michigan Math. J. 14 (1967),
   133–152.
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory*, Arch. Math.
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_, Arch. Math.
   (Basel) 22 (1971), 545–555.
 * M. Escardó, J. Lawson, and A. Simpson, *Comparing Cartesian closed categories of (core)
   compactly generated spaces*, Topology Appl. 143 (2004), 105–145.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix
   (compactly generated spaces and the compact-open topology).
 -/
 
@@ -73,7 +84,7 @@ namespace CompactlyGenerated
 
 /-! ### Chosen finite products and Cartesian monoidal structure -/
 
-/-- `PEmpty` is initial in `CompactlyGenerated.{u, w}`. -/
+/-- {name}`PEmpty` is initial in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def isInitialPEmpty : IsInitial (of PEmpty.{w + 1} : CompactlyGenerated.{u, w}) :=
   have : ∀ X : CompactlyGenerated.{u, w},
@@ -81,7 +92,7 @@ def isInitialPEmpty : IsInitial (of PEmpty.{w + 1} : CompactlyGenerated.{u, w}) 
     fun _ ↦ ⟨⟨ofHom ⟨PEmpty.elim, continuous_of_discreteTopology⟩⟩, fun _ ↦ by ext ⟨⟩⟩
   IsInitial.ofUnique _
 
-/-- `PUnit` is terminal in `CompactlyGenerated.{u, w}`. -/
+/-- {name}`PUnit` is terminal in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def isTerminalPUnit : IsTerminal (of PUnit.{w + 1} : CompactlyGenerated.{u, w}) :=
   have : ∀ X : CompactlyGenerated.{u, w},
@@ -90,13 +101,13 @@ def isTerminalPUnit : IsTerminal (of PUnit.{w + 1} : CompactlyGenerated.{u, w}) 
       fun _ ↦ by ext⟩
   IsTerminal.ofUnique _
 
-/-- First projection from the convenient product `k(X × Y)`. -/
+/-- First projection from the convenient product $`k(X \times Y)`. -/
 @[expose]
 def prodFst (X Y : CompactlyGenerated.{u, w}) :
     TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of (X × Y)) ⟶ X :=
   InducedCategory.homMk (adj.{u, w}.counit.app (TopCat.of (X × Y)) ≫ TopCat.ofHom ContinuousMap.fst)
 
-/-- Second projection from the convenient product `k(X × Y)`. -/
+/-- Second projection from the convenient product $`k(X \times Y)`. -/
 @[expose]
 def prodSnd (X Y : CompactlyGenerated.{u, w}) :
     TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of (X × Y)) ⟶ Y :=
@@ -110,12 +121,13 @@ theorem prodFst_apply (X Y : CompactlyGenerated.{u, w})
 theorem prodSnd_apply (X Y : CompactlyGenerated.{u, w})
     (p : TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of (X × Y))) : prodSnd X Y p = p.2 := rfl
 
-/-- Explicit binary product fan in `CompactlyGenerated.{u, w}`, with carrier `k(X × Y)`. -/
+/-- Explicit binary product fan in {lean}`CompactlyGenerated.{u, w}`, with carrier $`k(X \times Y)`.
+-/
 @[expose]
 def prodBinaryFan (X Y : CompactlyGenerated.{u, w}) : BinaryFan X Y :=
   BinaryFan.mk (prodFst X Y) (prodSnd X Y)
 
-/-- `k(X × Y)` is a categorical binary product in `CompactlyGenerated.{u, w}`. -/
+/-- $`k(X \times Y)` is a categorical binary product in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def prodBinaryFanIsLimit (X Y : CompactlyGenerated.{u, w}) : IsLimit (prodBinaryFan X Y) where
   lift := fun S : BinaryFan X Y ↦ adj.{u, w}.homEquiv S.pt (TopCat.of (X × Y))
@@ -200,8 +212,8 @@ section ProdComparison
 
 variable (X Y : CompactlyGenerated.{u, w})
 
-/-- The canonical product comparison `(X ⊗ Y).toTop ⟶ X.toTop ⊗ Y.toTop` in `TopCat` is the
-compact-generation counit on `X × Y`. -/
+/-- The canonical product comparison {lean}`(X ⊗ Y).toTop ⟶ X.toTop ⊗ Y.toTop` in {name}`TopCat` is
+the compact-generation counit on $`X \times Y`. -/
 theorem prodComparison_compactlyGeneratedToTop :
     CartesianMonoidalCategory.prodComparison compactlyGeneratedToTop.{u, w} X Y =
       adj.{u, w}.counit.app (X.toTop ⊗ Y.toTop) :=
@@ -214,21 +226,21 @@ theorem prodComparison_compactlyGeneratedToTop_apply (p : ↑(X ⊗ Y)) :
   rw [prodComparison_compactlyGeneratedToTop, adj_counit]
   exact adjCounit_app_apply.{u, w} (X.toTop ⊗ Y.toTop) p
 
-/-- The convenient product `X ⊗ Y` has the ordinary product topology if and only if `X × Y` is
-`u`-compactly generated. -/
+/-- The convenient product $`X \otimes Y` has the ordinary product topology if and only if
+$`X \times Y` is $`u`-compactly generated. -/
 theorem isIso_prodComparison_compactlyGeneratedToTop_iff :
     IsIso (CartesianMonoidalCategory.prodComparison compactlyGeneratedToTop.{u, w} X Y) ↔
       UCompactlyGeneratedSpace.{u} (X × Y) := by
   rw [prodComparison_compactlyGeneratedToTop]; exact isIso_counit_app_iff (X.toTop ⊗ Y.toTop)
 
-/-- When `X × Y` is `u`-compactly generated, the product comparison in `TopCat` is an
+/-- When $`X \times Y` is $`u`-compactly generated, the product comparison in {name}`TopCat` is an
 isomorphism. -/
 instance instIsIsoProdComparisonCompactlyGeneratedToTop [UCompactlyGeneratedSpace.{u} (X × Y)] :
     IsIso (CartesianMonoidalCategory.prodComparison compactlyGeneratedToTop.{u, w} X Y) :=
   (isIso_prodComparison_compactlyGeneratedToTop_iff X Y).2 inferInstance
 
-/-- When `X × Y` is `u`-compactly generated, the convenient product `X ⊗ Y` is homeomorphic to the
-ordinary product `X × Y` by the identity on points. -/
+/-- When $`X \times Y` is $`u`-compactly generated, the convenient product $`X \otimes Y` is
+homeomorphic to the ordinary product $`X \times Y` by the identity on points. -/
 def tensorHomeomorphProd [UCompactlyGeneratedSpace.{u} (X × Y)] : ↑(X ⊗ Y) ≃ₜ X × Y :=
   counitHomeomorph.{u, w} (TopCat.of (X × Y))
 
@@ -242,8 +254,9 @@ theorem tensorHomeomorphProd_symm_apply [UCompactlyGeneratedSpace.{u} (X × Y)] 
 
 end ProdComparison
 
-/-- Isomorphism `k(X × L) ≅ kX ⊗ of L` in `CompactlyGenerated.{u, w}` for any `X : TopCat.{w}` and
-any `u`-small locally compact Hausdorff space `L`. -/
+/-- Isomorphism $`k(X \times L) \cong kX \otimes \operatorname{of}(L)` in
+{lean}`CompactlyGenerated.{u, w}` for any {lean}`X : TopCat.{w}` and any $`u`-small locally compact
+Hausdorff space {lean}`L`. -/
 @[expose]
 def toCompactlyGeneratedProdRightIso (X : TopCat.{w}) (L : Type w)
     [TopologicalSpace L] [LocallyCompactSpace L] [T2Space L] [Small.{u} L] :
@@ -265,7 +278,8 @@ theorem toCompactlyGeneratedProdRightIso_inv_apply (X : TopCat.{w}) (L : Type w)
     (p : ↑(TopCat.toCompactlyGenerated.{u, w}.obj X ⊗ (of L : CompactlyGenerated.{u, w}))) :
     (toCompactlyGeneratedProdRightIso X L).inv p = p := (rfl)
 
-/-- Symmetric isomorphism `k(L × X) ≅ of L ⊗ kX` in `CompactlyGenerated.{u, w}`. -/
+/-- Symmetric isomorphism $`k(L \times X) \cong \operatorname{of}(L) \otimes kX` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def toCompactlyGeneratedProdLeftIso (L : Type w) (X : TopCat.{w})
     [TopologicalSpace L] [LocallyCompactSpace L] [T2Space L] [Small.{u} L] :
@@ -287,14 +301,14 @@ theorem toCompactlyGeneratedProdLeftIso_inv_apply (L : Type w) (X : TopCat.{w})
     (p : ↑((of L : CompactlyGenerated.{u, w}) ⊗ TopCat.toCompactlyGenerated.{u, w}.obj X)) :
     (toCompactlyGeneratedProdLeftIso L X).inv p = p := (rfl)
 
-/-- The convenient product `X ⊗ Y` carries the `u`-compactly generated refinement of the
-ordinary product topology on `X × Y`. -/
+/-- The convenient product $`X \otimes Y` carries the $`u`-compactly generated refinement of the
+ordinary product topology on $`X \times Y`. -/
 theorem topologicalSpace_tensor_eq (X Y : CompactlyGenerated.{u, w}) :
     (X ⊗ Y).toTop.str = TopologicalSpace.compactlyGenerated.{u} (X × Y) :=
   rfl
 
-/-- Any map into `↑(X ⊗ Y)` from a `u`-compactly generated space that is continuous into the
-ordinary product `X × Y` is continuous into the convenient product `X ⊗ Y`. -/
+/-- Any map into {lean}`↑(X ⊗ Y)` from a $`u`-compactly generated space that is continuous into the
+ordinary product $`X \times Y` is continuous into the convenient product $`X \otimes Y`. -/
 theorem continuous_toCompactlyGeneratedProd {A : Type*} [TopologicalSpace A]
     [UCompactlyGeneratedSpace.{u} A] {X Y : CompactlyGenerated.{u, w}}
     {g : A → ↑(X ⊗ Y)} (hg : Continuous fun a ↦ ((g a).1, (g a).2)) :
@@ -303,8 +317,8 @@ theorem continuous_toCompactlyGeneratedProd {A : Type*} [TopologicalSpace A]
   exact TopologicalSpace.continuous_to_compactlyGenerated_of_uCompactlyGeneratedSpace.{u}
     (Y := X × Y) (hg.congr fun a ↦ Prod.eta (g a))
 
-/-- A map from a `u`-compactly generated space into the convenient product `X ⊗ Y` is continuous
-if and only if both coordinate maps are continuous. -/
+/-- A map from a $`u`-compactly generated space into the convenient product $`X \otimes Y` is
+continuous if and only if both coordinate maps are continuous. -/
 theorem continuous_toCompactlyGeneratedProd_iff {A : Type*} [TopologicalSpace A]
     [UCompactlyGeneratedSpace.{u} A] {X Y : CompactlyGenerated.{u, w}}
     {g : A → ↑(X ⊗ Y)} :
@@ -318,8 +332,10 @@ theorem continuous_toCompactlyGeneratedProd_iff {A : Type*} [TopologicalSpace A]
 
 /-! ### Cartesian closed structure -/
 
-/-- The internal hom functor on `CompactlyGenerated.{u, w}`, sending `Z` to `k` of the
-`CompHaus.{u}`-probed mapping space `ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) Y Z`. -/
+/-- The internal hom functor on {lean}`CompactlyGenerated.{u, w}`, sending $`Z` to $`k` of the
+{lean}`CompHaus.{u}`-probed mapping space
+{lean}`ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) Y` applied to $`Z`.
+-/
 @[expose, simps! obj]
 def ihomFunctor (Y : CompactlyGenerated.{u, w}) :
     CompactlyGenerated.{u, w} ⥤ CompactlyGenerated.{u, w} where
@@ -333,7 +349,7 @@ def ihomFunctor (Y : CompactlyGenerated.{u, w}) :
 instance (Y Z : CompactlyGenerated.{u, w}) : FunLike ↑((ihomFunctor Y).obj Z) Y Z :=
   inferInstanceAs (FunLike (ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) Y Z) Y Z)
 
-/-- Currying a morphism `Y ⊗ Z ⟶ T` in `CompactlyGenerated.{u, w}`. -/
+/-- Currying a morphism $`Y \otimes Z \longrightarrow T` in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def curryHom {Y Z T : CompactlyGenerated.{u, w}} (f : Y ⊗ Z ⟶ T) : Z ⟶ (ihomFunctor Y).obj T :=
   let f₀ : ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) (Y × Z) T :=
@@ -345,7 +361,7 @@ def curryHom {Y Z T : CompactlyGenerated.{u, w}} (f : Y ⊗ Z ⟶ T) : Z ⟶ (ih
   adj.{u, w}.homEquiv Z (TopCat.of (ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) Y T))
     (TopCat.ofHom (ContinuousMapGeneratedBy.curryEquiv f₀).toContinuousMap)
 
-/-- Uncurrying a morphism `Z ⟶ (ihomFunctor Y).obj T` in `CompactlyGenerated.{u, w}`. -/
+/-- Uncurrying a morphism {lean}`Z ⟶ (ihomFunctor Y).obj T` in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def uncurryHom {Y Z T : CompactlyGenerated.{u, w}} (g : Z ⟶ (ihomFunctor Y).obj T) : Y ⊗ Z ⟶ T :=
   let g₀ : C(Z, ContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K) Y T) :=
@@ -355,8 +371,8 @@ def uncurryHom {Y Z T : CompactlyGenerated.{u, w}} (g : Z ⟶ (ihomFunctor Y).ob
         (g₀.toContinuousMapGeneratedBy (fun K : CompHaus.{u} ↦ K))) ≫
     adjUnitIso.{u, w}.inv.app T
 
-/-- Currying equivalence `(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in
-`CompactlyGenerated.{u, w}`. -/
+/-- Currying equivalence {lean}`(Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T)` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def curryEquiv (Y Z T : CompactlyGenerated.{u, w}) :
     (Y ⊗ Z ⟶ T) ≃ (Z ⟶ (ihomFunctor Y).obj T) where
@@ -373,7 +389,7 @@ theorem curryEquiv_apply {Y Z T : CompactlyGenerated.{u, w}} (f : Y ⊗ Z ⟶ T)
 theorem curryEquiv_symm_apply {Y Z T : CompactlyGenerated.{u, w}} (g : Z ⟶ (ihomFunctor Y).obj T) :
     (curryEquiv Y Z T).symm g = uncurryHom g := rfl
 
-/-- `Y ⊗ -` is left adjoint to `ihomFunctor Y` in `CompactlyGenerated.{u, w}`. -/
+/-- $`Y \otimes -` is left adjoint to {lean}`ihomFunctor Y` in {lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def tensorLeftAdjunction (Y : CompactlyGenerated.{u, w}) : tensorLeft Y ⊣ ihomFunctor Y :=
   Adjunction.mkOfHomEquiv
@@ -404,8 +420,8 @@ theorem curryHom_apply {Y Z T : CompactlyGenerated.{u, w}} (f : Y ⊗ Z ⟶ T) (
 theorem uncurryHom_apply {Y Z T : CompactlyGenerated.{u, w}} (g : Z ⟶ (ihomFunctor Y).obj T)
     (p : ↑(Y ⊗ Z)) : uncurryHom g p = g p.2 p.1 := (rfl)
 
-/-- The hom-set equivalence of `ihom.adjunction Y` in `CompactlyGenerated.{u, w}` is
-`curryEquiv Y`. -/
+/-- The hom-set equivalence of {lean}`ihom.adjunction Y` in {lean}`CompactlyGenerated.{u, w}` is
+{lean}`curryEquiv Y`. -/
 theorem ihom_adjunction_homEquiv (Y Z T : CompactlyGenerated.{u, w}) :
     (ihom.adjunction Y).homEquiv Z T = curryEquiv Y Z T :=
   congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) _) _
@@ -434,8 +450,8 @@ theorem ihom_coev_app_apply (Y Z : CompactlyGenerated.{u, w}) (z : Z) (y : Y) :
       (((ihom.coev Y).app Z z) y) = (y, z) := by
   rw [← MonoidalClosed.curry_id_eq_coev]; exact curry_apply (𝟙 _) z y
 
-/-- Pointwise formula for precomposition `(MonoidalClosed.pre f).app Z` in
-`CompactlyGenerated.{u, w}`. -/
+/-- Pointwise formula for precomposition {lean}`(MonoidalClosed.pre f).app Z` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[simp]
 theorem pre_app_apply {A B : CompactlyGenerated.{u, w}} (f : B ⟶ A)
     (Z : CompactlyGenerated.{u, w}) (g : ↑((ihom A).obj Z)) (b : B) :
@@ -445,8 +461,8 @@ theorem pre_app_apply {A B : CompactlyGenerated.{u, w}} (f : B ⟶ A)
   rw [MonoidalClosed.uncurry_pre, CategoryTheory.comp_apply, whiskerRight_apply] at h
   exact h.symm.trans (ihom_ev_app_apply A Z fbg)
 
-/-- Pointwise formula for internal currying `MonoidalClosed.ihomCurry` in
-`CompactlyGenerated.{u, w}`. -/
+/-- Pointwise formula for internal currying {name}`MonoidalClosed.ihomCurry` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[simp]
 theorem ihomCurry_apply (Y X Z : CompactlyGenerated.{u, w})
     (g : ↑((ihom (Y ⊗ X)).obj Z)) (x : X) (y : Y) :
@@ -464,8 +480,8 @@ theorem ihomCurry_apply (Y X Z : CompactlyGenerated.{u, w})
     _ = (ihom.ev (Y ⊗ X)).app Z yx_g := congrArg _ (associator_inv_apply y x g)
     _ = g (y, x) := ihom_ev_app_apply (Y ⊗ X) Z yx_g
 
-/-- Evaluation at a point `y : Y` as a morphism `(ihom Y).obj Z ⟶ Z` in
-`CompactlyGenerated.{u, w}`. -/
+/-- Evaluation at a point $`y : Y` as a morphism {lean}`(ihom Y).obj Z ⟶ Z` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def evalAt (Y Z : CompactlyGenerated.{u, w}) (y : Y) : (ihom Y).obj Z ⟶ Z :=
   TopCat.toCompactlyGeneratedOfContinuousGeneratedBy.{u}
@@ -479,8 +495,9 @@ theorem evalAt_apply (Y Z : CompactlyGenerated.{u, w}) (y : Y) (f : ↑((ihom Y)
 
 /-! ### Compact-open mapping space comparisons and exponential homeomorphism -/
 
-/-- Canonical morphism `k(C(Y, Z)) ⟶ (ihom Y).obj Z` in `CompactlyGenerated.{u, w}` induced by
-viewing continuous maps as `CompHaus.{u}`-continuous maps. -/
+/-- Canonical morphism $`k(C(Y, Z)) \longrightarrow` {lean}`(ihom Y).obj Z` in
+{lean}`CompactlyGenerated.{u, w}` induced by viewing continuous maps as
+{lean}`CompHaus.{u}`-continuous maps. -/
 def compactOpenToIhom (Y Z : CompactlyGenerated.{u, w}) :
     TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of C(Y, Z)) ⟶ (ihom Y).obj Z :=
   TopCat.toCompactlyGeneratedOfContinuousGeneratedBy.{u}
@@ -492,7 +509,7 @@ theorem compactOpenToIhom_apply (Y Z : CompactlyGenerated.{u, w})
     (f : TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of C(Y, Z))) (y : Y) :
     (compactOpenToIhom Y Z f) y = f y := (rfl)
 
-/-- `compactOpenToIhom Y` is natural in the target `Z`. -/
+/-- {lean}`compactOpenToIhom Y` is natural in the target {lean}`Z`. -/
 @[reassoc]
 theorem compactOpenToIhom_naturality (Y : CompactlyGenerated.{u, w})
     {Z T : CompactlyGenerated.{u, w}} (f : Z ⟶ T) :
@@ -506,9 +523,9 @@ instance (Y Z : CompactlyGenerated.{u, w}) :
       TopCat.toCompactlyGenerated.{u, w}).obj Z) Y Z :=
   inferInstanceAs (FunLike C(Y, Z) Y Z)
 
-/-- When `Y : CompactlyGenerated.{u, w}` is `u`-small and Hausdorff, the internal hom
-`(ihom Y).obj Z` is homeomorphic to `k(C(Y, Z))`, the compact-generation coreflection of the
-compact-open mapping space `C(Y, Z)`. -/
+/-- When {lean}`Y : CompactlyGenerated.{u, w}` is $`u`-small and Hausdorff, the internal hom
+{lean}`(ihom Y).obj Z` is homeomorphic to $`k(C(Y, Z))`, the compact-generation coreflection of the
+compact-open mapping space $`C(Y, Z)`. -/
 @[expose]
 def ihomHomeomorphToCompactlyGeneratedContinuousMap (Y Z : CompactlyGenerated.{u, w})
     [T2Space Y] [Small.{u} Y] :
@@ -530,9 +547,9 @@ theorem ihomHomeomorphToCompactlyGeneratedContinuousMap_symm_apply
     (f : TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of C(Y, Z))) (y : Y) :
     ((ihomHomeomorphToCompactlyGeneratedContinuousMap Y Z).symm f) y = f y := (rfl)
 
-/-- For a `u`-small Hausdorff space `Y : CompactlyGenerated.{u, w}`, the internal hom functor
-`ihom Y` is naturally isomorphic to forming the compact-open mapping space `TopCat.mappingSpace Y`
-followed by `TopCat.toCompactlyGenerated`. -/
+/-- For a $`u`-small Hausdorff space {lean}`Y : CompactlyGenerated.{u, w}`, the internal hom functor
+{lean}`ihom Y` is naturally isomorphic to forming the compact-open mapping space
+{forward_lean}`TopCat.mappingSpace Y` followed by {name}`TopCat.toCompactlyGenerated`. -/
 @[expose]
 def ihomIsoToCompactlyGeneratedMappingSpace (Y : CompactlyGenerated.{u, w})
     [T2Space Y] [Small.{u} Y] :
@@ -566,16 +583,17 @@ theorem ihomIsoToCompactlyGeneratedMappingSpace_inv_app
     (ihomIsoToCompactlyGeneratedMappingSpace_inv_app_apply Y Z f y).trans
       (compactOpenToIhom_apply Y Z f y).symm
 
-/-- When `Y` is `u`-small and Hausdorff, `compactOpenToIhom Y Z` is an isomorphism in
-`CompactlyGenerated.{u, w}`. -/
+/-- When {lean}`Y` is $`u`-small and Hausdorff, {lean}`compactOpenToIhom Y Z` is an isomorphism in
+{lean}`CompactlyGenerated.{u, w}`. -/
 instance instIsIsoCompactOpenToIhom (Y Z : CompactlyGenerated.{u, w})
     [T2Space Y] [Small.{u} Y] : IsIso (compactOpenToIhom Y Z) := by
   rw [← ihomIsoToCompactlyGeneratedMappingSpace_inv_app Y Z]
   exact inferInstanceAs (IsIso ((ihomIsoToCompactlyGeneratedMappingSpace Y).app Z).inv)
 
-/-- When `Y` is locally compact, `u`-small, and Hausdorff, currying `Y ⊗ X ⟶ Z` into `k(C(Y, Z))`
-agrees with currying on the ordinary product `Y × X` in `TopCat` (`TopCat.curryEquiv`) followed by
-`CompactlyGenerated.adj.homEquiv`. -/
+/-- When {lean}`Y` is locally compact, $`u`-small, and Hausdorff, currying
+$`Y \otimes X \longrightarrow Z` into $`k(C(Y, Z))` agrees with currying on the ordinary product
+$`Y \times X` in {name}`TopCat` ({name}`TopCat.curryEquiv`) followed by
+{lean}`CompactlyGenerated.adj.homEquiv`. -/
 theorem curry_comp_ihomIsoToCompactlyGeneratedMappingSpace
     {Y X Z : CompactlyGenerated.{u, w}} [LocallyCompactSpace Y] [T2Space Y] [Small.{u} Y]
     (f : Y ⊗ X ⟶ Z) :
@@ -597,9 +615,10 @@ theorem curry_comp_ihomIsoToCompactlyGeneratedMappingSpace
     _ = (adj.{u, w}.homEquiv X (TopCat.of C(Y, Z)) g x) y :=
         congrArg (fun h : C(Y, Z) ↦ h y) (adj_homEquiv_apply g x).symm
 
-/-- Exponential isomorphism on `k`-ified compact-open mapping spaces: when both source factors `X`
-and `Y` are `u`-small and Hausdorff (and `Z : CompactlyGenerated.{u, w}` is arbitrary), currying
-identifies `k(C(X ⊗ Y, Z))` with `k(C(X, k(C(Y, Z))))` in `CompactlyGenerated.{u, w}`. -/
+/-- Exponential isomorphism on $`k`-ified compact-open mapping spaces: when both source factors
+{lean}`X` and {lean}`Y` are $`u`-small and Hausdorff (and {lean}`Z : CompactlyGenerated.{u, w}` is
+arbitrary), currying identifies $`k(C(X \otimes Y, Z))` with $`k(C(X, k(C(Y, Z))))` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[expose]
 def toCompactlyGeneratedMappingSpaceCurryIso (X Y Z : CompactlyGenerated.{u, w})
     [T2Space X] [Small.{u} X] [T2Space Y] [Small.{u} Y] :
@@ -612,9 +631,10 @@ def toCompactlyGeneratedMappingSpaceCurryIso (X Y Z : CompactlyGenerated.{u, w})
     isoOfHomeo (ihomHomeomorphToCompactlyGeneratedContinuousMap X
       (TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of C(Y, Z))))
 
-/-- Homeomorphism underlying `toCompactlyGeneratedMappingSpaceCurryIso`: for `u`-small Hausdorff
-`u`-compactly generated `X` and `Y` and arbitrary `u`-compactly generated `Z`, currying gives a
-homeomorphism `k(C(X ⊗ Y, Z)) ≃ₜ k(C(X, k(C(Y, Z))))` sending `f` to `x ↦ (y ↦ f (x, y))`. -/
+/-- Homeomorphism underlying {name}`toCompactlyGeneratedMappingSpaceCurryIso`: for $`u`-small
+Hausdorff $`u`-compactly generated {lean}`X` and {lean}`Y` and arbitrary $`u`-compactly generated
+{lean}`Z`, currying gives a homeomorphism $`k(C(X \otimes Y, Z)) \simeq_{t} k(C(X, k(C(Y, Z))))`
+sending $`f` to $`x \mapsto (y \mapsto f (x, y))`. -/
 @[expose]
 def toCompactlyGeneratedMappingSpaceCurryHomeomorph (X Y Z : CompactlyGenerated.{u, w})
     [T2Space X] [Small.{u} X] [T2Space Y] [Small.{u} Y] :
@@ -623,7 +643,7 @@ def toCompactlyGeneratedMappingSpaceCurryHomeomorph (X Y Z : CompactlyGenerated.
         (TopCat.of C(X, TopCat.toCompactlyGenerated.{u, w}.obj (TopCat.of C(Y, Z)))) :=
   homeoOfIso (toCompactlyGeneratedMappingSpaceCurryIso X Y Z)
 
-/-- Pointwise evaluation formula for `toCompactlyGeneratedMappingSpaceCurryIso`. -/
+/-- Pointwise evaluation formula for {name}`toCompactlyGeneratedMappingSpaceCurryIso`. -/
 @[simp]
 theorem toCompactlyGeneratedMappingSpaceCurryIso_hom_apply
     (X Y Z : CompactlyGenerated.{u, w}) [T2Space X] [Small.{u} X] [T2Space Y] [Small.{u} Y]
@@ -648,7 +668,7 @@ theorem toCompactlyGeneratedMappingSpaceCurryIso_hom_apply
     _ = g4 xy := congrArg g4 (braiding_hom_apply y x)
     _ = f xy := ihomHomeomorphToCompactlyGeneratedContinuousMap_symm_apply (X ⊗ Y) Z f xy
 
-/-- Pointwise evaluation formula for `toCompactlyGeneratedMappingSpaceCurryHomeomorph`. -/
+/-- Pointwise evaluation formula for {name}`toCompactlyGeneratedMappingSpaceCurryHomeomorph`. -/
 @[simp]
 theorem toCompactlyGeneratedMappingSpaceCurryHomeomorph_apply
     (X Y Z : CompactlyGenerated.{u, w}) [T2Space X] [Small.{u} X] [T2Space Y] [Small.{u} Y]
@@ -658,7 +678,8 @@ theorem toCompactlyGeneratedMappingSpaceCurryHomeomorph_apply
 
 /-! ### Concrete exponential identifications -/
 
-/-- Pointwise formula for `(MonoidalClosed.unitIsoSelf Z).hom` in `CompactlyGenerated.{u, w}`. -/
+/-- Pointwise formula for {lean}`(MonoidalClosed.unitIsoSelf Z).hom` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[simp]
 theorem unitIsoSelf_hom_apply (Z : CompactlyGenerated.{u, w})
     (f : ↑((ihom (𝟙_ CompactlyGenerated.{u, w})).obj Z)) :
@@ -677,14 +698,16 @@ theorem unitIsoSelf_hom_apply (Z : CompactlyGenerated.{u, w})
         congrArg _ (leftUnitor_inv_apply f)
     _ = f PUnit.unit := ihom_ev_app_apply _ Z pf
 
-/-- Pointwise formula for `(MonoidalClosed.unitIsoSelf Z).inv` in `CompactlyGenerated.{u, w}`. -/
+/-- Pointwise formula for {lean}`(MonoidalClosed.unitIsoSelf Z).inv` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[simp]
 theorem unitIsoSelf_inv_apply (Z : CompactlyGenerated.{u, w}) (z : Z) (p : PUnit.{w + 1}) :
     ((MonoidalClosed.unitIsoSelf Z).inv z) p = z := by
   rw [MonoidalClosed.unitIsoSelf_inv, curry_apply, leftUnitor_hom_apply]
 
-/-- Auxiliary evaluation morphism `S⁰ ⊗ (Z ⊗ Z) ⟶ Z` sending `(⟨false⟩, z₀, z₁)` to `z₀` and
-`(⟨true⟩, z₀, z₁)` to `z₁`. -/
+/-- Auxiliary evaluation morphism $`S^0 \otimes (Z \otimes Z) \longrightarrow Z` sending
+$`(\langle \mathrm{false} \rangle, z_0, z_1)` to $`z_0` and
+$`(\langle \mathrm{true} \rangle, z_0, z_1)` to $`z_1`. -/
 @[expose]
 def uliftBoolEval (Z : CompactlyGenerated.{u, w}) :
     (of.{u, w} (ULift.{w} Bool)) ⊗ (Z ⊗ Z) ⟶ Z :=
@@ -707,8 +730,9 @@ theorem uliftBoolEval_apply_false (Z : CompactlyGenerated.{u, w}) (p : ↑(Z ⊗
 theorem uliftBoolEval_apply_true (Z : CompactlyGenerated.{u, w}) (p : ↑(Z ⊗ Z)) :
     uliftBoolEval Z (ULift.up true, p) = p.2 := (rfl)
 
-/-- The exponential `(ihom S⁰).obj Z` out of the discrete two-point space `ULift Bool` is
-canonically isomorphic to the convenient square `Z ⊗ Z`, sending `f` to `(f ⟨false⟩, f ⟨true⟩)`. -/
+/-- The exponential $`\operatorname{ihom}(S^0)(Z)` out of the discrete two-point space
+{lean}`ULift Bool` is canonically isomorphic to the convenient square $`Z \otimes Z`, sending $`f`
+to $`(f(\langle \mathrm{false} \rangle), f(\langle \mathrm{true} \rangle))`. -/
 @[expose]
 def ihomULiftBoolIso (Z : CompactlyGenerated.{u, w}) :
     (ihom (of.{u, w} (ULift.{w} Bool))).obj Z ≅ Z ⊗ Z where
@@ -740,9 +764,10 @@ theorem ihomULiftBoolIso_inv_apply_true (Z : CompactlyGenerated.{u, w}) (p : ↑
     ((ihomULiftBoolIso Z).inv p) (ULift.up true) = p.2 :=
   curry_apply (uliftBoolEval Z) p (ULift.up true)
 
-/-- For any `u`-small locally compact Hausdorff space `L`, the exponential `(ihom S⁰).obj (of L)`
-in `CompactlyGenerated.{u, w}` is homeomorphic to the ordinary product `L × L`, sending `f` to
-`(f ⟨false⟩, f ⟨true⟩)`. -/
+/-- For any $`u`-small locally compact Hausdorff space {lean}`L`, the exponential
+$`\operatorname{ihom}(S^0)(\operatorname{of}(L))` in {lean}`CompactlyGenerated.{u, w}` is
+homeomorphic to the ordinary product $`L \times L`, sending $`f` to
+$`(f(\langle \mathrm{false} \rangle), f(\langle \mathrm{true} \rangle))`. -/
 @[expose]
 def ihomULiftBoolHomeomorph (L : Type w) [TopologicalSpace L] [LocallyCompactSpace L] [T2Space L]
     [Small.{u} L] :

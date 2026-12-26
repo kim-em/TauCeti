@@ -8,20 +8,24 @@ module
 public import Mathlib.Algebra.Group.Action.TypeTags
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper actions: compact groups, invariant subspaces, and type tags
 
-A continuous action of a compact group `G` on a Hausdorff space `X` is proper: the map
-`(g, x) ↦ (g • x, x)` is proper because its first coordinate ranges over a compact space. In
-particular the orbit space `X ⧸ G` is Hausdorff (`t2Space_quotient_mulAction_of_properSMul`), which
-is how quotients such as complex projective space, the orbit space of the circle acting on an odd
-sphere, are shown to be Hausdorff.
+A continuous action of a compact group $`G` on a Hausdorff space $`X` is proper: the map
+$`(g, x) \mapsto (g \cdot x, x)` is proper because its first coordinate ranges over a compact space.
+In particular the orbit space $`X / G` is Hausdorff
+({name}`t2Space_quotient_mulAction_of_properSMul`), which is how quotients such as complex
+projective space, the orbit space of the circle acting on an odd sphere, are shown to be Hausdorff.
 
-Even without a separation axiom on `X`, the quotient map `X → X ⧸ G` of a continuous action of a
-compact group is closed, because the saturation of a closed set `A` is the projection to `X` of the
-closed set `{(g, x) | g • x ∈ A}` of `G × X`, and the projection `G × X → X` is a closed map. Its
-fibres are orbits, continuous images of `G`, so it is proper.
+Even without a separation axiom on $`X`, the quotient map $`X \to X / G` of a continuous action of a
+compact group is closed, because the saturation of a closed set $`A` is the projection to $`X` of
+the closed set $`\{(g, x) \mid g \bullet x \in A\}` of $`G \times X`, and the projection
+$`G \times X \to X` is a closed map. Its fibres are orbits, continuous images of $`G`, so it is
+proper.
 
 A proper action also restricts to a proper action on every invariant subspace, and more generally
 pulls back along any equivariant topological embedding. It even pulls back to a subgroup acting on
@@ -31,49 +35,52 @@ to a level of an equivariant map, acted on by the stabilizer of the value, befor
 quotient. Properness also pulls back along continuous equivariant maps out of Hausdorff spaces,
 such as the projection of a cotangent bundle carrying the cotangent-lifted action.
 
-This file also transfers `ProperVAdd` and `ProperSMul` across the `Multiplicative` and `Additive`
-type tags (`Multiplicative.properSMul`, `Additive.properVAdd`).
+This file also transfers {name}`ProperVAdd` and {name}`ProperSMul` across the {name}`Multiplicative`
+and {name}`Additive` type tags ({forward}`Multiplicative.properSMul`,
+{forward}`Additive.properVAdd`).
 
 ## Main results
 
-* `TauCeti.properSMul_of_compactSpace`, `TauCeti.properVAdd_of_compactSpace`: a continuous action
-  of a compact group, or of a compact additive group, on a Hausdorff space is proper.
-* `Multiplicative.properSMul`, `Additive.properVAdd`: properness transfers across the
-  `Multiplicative` and `Additive` type tags on the acting group.
-* `MulAction.isClosedMap_quotientMk_of_compactSpace`,
-  `MulAction.isProperMap_quotientMk_of_compactSpace`: for a continuous action of a compact group,
-  with no separation axiom, the quotient map `X → X ⧸ G` is closed and proper.
-* `TauCeti.properSMul_prod`: a diagonal action is proper as soon as it is proper on the first
-  factor and continuous on a Hausdorff second factor.
-* `Topology.IsEmbedding.properSMul`: an action which a topological embedding intertwines with a
-  proper action is proper.
-* `Topology.IsEmbedding.properSMul_of_isEmbedding`: the same along a topological embedding of
-  the acting groups, provided the elements of the larger group carrying a point of the image into
+* {forward}`TauCeti.properSMul_of_compactSpace`, {forward}`TauCeti.properVAdd_of_compactSpace`: a
+  continuous action of a compact group, or of a compact additive group, on a Hausdorff space is
+  proper.
+* {forward}`Multiplicative.properSMul`, {forward}`Additive.properVAdd`: properness transfers across
+  the {name}`Multiplicative` and {name}`Additive` type tags on the acting group.
+* {forward}`MulAction.isClosedMap_quotientMk_of_compactSpace`,
+  {forward}`MulAction.isProperMap_quotientMk_of_compactSpace`: for a continuous action of a compact
+  group, with no separation axiom, the quotient map $`X \to X / G` is closed and proper.
+* {forward}`TauCeti.properSMul_prod`: a diagonal action is proper as soon as it is proper on the
+  first factor and continuous on a Hausdorff second factor.
+* {forward}`Topology.IsEmbedding.properSMul`: an action which a topological embedding intertwines
+  with a proper action is proper.
+* {forward}`Topology.IsEmbedding.properSMul_of_isEmbedding`: the same along a topological embedding
+  of the acting groups, provided the elements of the larger group carrying a point of the image into
   the image come from the smaller group.
-* `Continuous.properSMul`: a continuous action on a Hausdorff space which a continuous map
+* {forward}`Continuous.properSMul`: a continuous action on a Hausdorff space which a continuous map
   intertwines with a proper action is proper.
-* `ProperSMul.prod_of_smul_eq`: a factorwise action of a product of groups, each acting properly
-  on its factor, is proper.
+* {forward}`ProperSMul.prod_of_smul_eq`: a factorwise action of a product of groups, each acting
+  properly on its factor, is proper.
 -/
 
 public section
 
-/-- A proper additive group action becomes a proper multiplicative action of `Multiplicative G`. -/
+/-- A proper additive group action becomes a proper multiplicative action of
+{lean}`Multiplicative G`. -/
 instance Multiplicative.properSMul {G X : Type*} [TopologicalSpace G] [TopologicalSpace X]
     [AddGroup G] [AddAction G X] [ProperVAdd G X] : ProperSMul (Multiplicative G) X where
   isProperMap_smul_pair := ProperVAdd.isProperMap_vadd_pair (G := G) (X := X)
 
-/-- A proper multiplicative group action becomes a proper additive action of `Additive G`. -/
+/-- A proper multiplicative group action becomes a proper additive action of {lean}`Additive G`. -/
 instance Additive.properVAdd {G X : Type*} [TopologicalSpace G] [TopologicalSpace X]
     [Group G] [MulAction G X] [ProperSMul G X] : ProperVAdd (Additive G) X where
   isProperMap_vadd_pair := ProperSMul.isProperMap_smul_pair (G := G) (X := X)
 
 namespace TauCeti
 
-/-- **A continuous action of a compact group on a Hausdorff space is proper.** This is not an
-instance, since `ProperSMul` itself provides `ContinuousSMul`. -/
-@[to_additive /-- **A continuous action of a compact additive group on a Hausdorff space is
-proper.** This is not an instance, since `ProperVAdd` itself provides `ContinuousVAdd`. -/]
+/-- *A continuous action of a compact group on a Hausdorff space is proper.* This is not an
+instance, since {name}`ProperSMul` itself provides {name}`ContinuousSMul`. -/
+@[to_additive /-- *A continuous action of a compact additive group on a Hausdorff space is proper.*
+This is not an instance, since {name}`ProperVAdd` itself provides {name}`ContinuousVAdd`. -/]
 theorem properSMul_of_compactSpace (G X : Type*) [Group G] [TopologicalSpace G] [CompactSpace G]
     [MulAction G X] [TopologicalSpace X] [T2Space X] [ContinuousSMul G X] : ProperSMul G X :=
   properSMul_iff_continuousSMul_ultrafilter_tendsto.2 ⟨inferInstance, fun 𝒰 _ _ hxx ↦ by
@@ -91,10 +98,10 @@ namespace MulAction
 variable {G X : Type*} [Group G] [TopologicalSpace G] [CompactSpace G] [MulAction G X]
   [TopologicalSpace X] [ContinuousSMul G X]
 
-/-- **The orbit map of a compact group is closed.** For a continuous action of a compact group `G`
-on `X`, the quotient map `X → X ⧸ G` is closed. -/
-@[to_additive /-- **The orbit map of a compact additive group is closed.** For a continuous
-additive action of a compact additive group `G` on `X`, the quotient map `X → X ⧸ G` is
+/-- *The orbit map of a compact group is closed.* For a continuous action of a compact group
+{lean}`G` on {lean}`X`, the quotient map $`X \to X / G` is closed. -/
+@[to_additive /-- *The orbit map of a compact additive group is closed.* For a continuous additive
+action of a compact additive group {lean}`G` on {lean}`X`, the quotient map $`X \to X / G` is
 closed. -/]
 theorem isClosedMap_quotientMk_of_compactSpace : IsClosedMap (Quotient.mk (orbitRel G X)) :=
   fun A hA ↦ by
@@ -105,10 +112,10 @@ theorem isClosedMap_quotientMk_of_compactSpace : IsClosedMap (Quotient.mk (orbit
       Prod.exists]
     exact ⟨fun ⟨_, ha, g, hg⟩ ↦ ⟨g, x, hg ▸ ha, rfl⟩, fun ⟨g, _, ha, rfl⟩ ↦ ⟨_, ha, g, rfl⟩⟩
 
-/-- **The orbit map of a compact group is proper.** For a continuous action of a compact group `G`
-on `X`, the quotient map `X → X ⧸ G` is proper. -/
-@[to_additive /-- **The orbit map of a compact additive group is proper.** For a continuous
-additive action of a compact additive group `G` on `X`, the quotient map `X → X ⧸ G` is
+/-- *The orbit map of a compact group is proper.* For a continuous action of a compact group
+{lean}`G` on {lean}`X`, the quotient map $`X \to X / G` is proper. -/
+@[to_additive /-- *The orbit map of a compact additive group is proper.* For a continuous additive
+action of a compact additive group {lean}`G` on {lean}`X`, the quotient map $`X \to X / G` is
 proper. -/]
 theorem isProperMap_quotientMk_of_compactSpace : IsProperMap (Quotient.mk (orbitRel G X)) := by
   refine isProperMap_iff_isClosedMap_and_compact_fibers.mpr
@@ -122,17 +129,18 @@ theorem isProperMap_quotientMk_of_compactSpace : IsProperMap (Quotient.mk (orbit
 end MulAction
 
 open Filter Topology in
-/-- **Proper actions pull back along slices.** Let `φ : H → G` be a topological embedding between
-groups and `f : Y → X` a topological embedding intertwining an action of `H` on `Y` with a proper
-action of `G` on `X`, `f (h • y) = φ h • f y`. If every element of `G` carrying a point of the image
-of `f` into the image of `f` comes from `H`, then the action of `H` on `Y` is proper. For instance
-the coadjoint stabilizer of a value of an equivariant map acts properly on the corresponding
-level. -/
-@[to_additive /-- **Proper additive actions pull back along slices.** Let `φ : H → G` be a
-topological embedding between additive groups and `f : Y → X` a topological embedding
-intertwining an additive action of `H` on `Y` with a proper additive action of `G` on `X`. If every
-element of `G` carrying a point of the image of `f` into the image of `f` comes from `H`, then the
-additive action of `H` on `Y` is proper. -/]
+/-- *Proper actions pull back along slices.* Let $`\varphi : H \to G` be a topological embedding
+between groups and $`f : Y \to X` a topological embedding intertwining an action of {lean}`H` on
+{lean}`Y` with a proper action of {lean}`G` on {lean}`X`, $`f (h \cdot y) = \varphi h \cdot f y`. If
+every element of {lean}`G` carrying a point of the image of {lean}`f` into the image of {lean}`f`
+comes from {lean}`H`, then the action of {lean}`H` on {lean}`Y` is proper. For instance the
+coadjoint stabilizer of a value of an equivariant map acts properly on the corresponding level. -/
+@[to_additive /-- *Proper additive actions pull back along slices.* Let $`\varphi : H \to G` be a
+topological embedding between additive groups and $`f : Y \to X` a topological embedding
+intertwining an additive action of {lean}`H` on {lean}`Y` with a proper additive action of {lean}`G`
+on {lean}`X`. If every element of {lean}`G` carrying a point of the image of {lean}`f` into the
+image of {lean}`f` comes from {lean}`H`, then the additive action of {lean}`H` on {lean}`Y` is
+proper. -/]
 theorem Topology.IsEmbedding.properSMul_of_isEmbedding {G H X Y : Type*} [Group G]
     [TopologicalSpace G] [MulAction G X] [TopologicalSpace X] [ProperSMul G X] [Group H]
     [TopologicalSpace H] [MulAction H Y] [TopologicalSpace Y] {f : Y → X} (hf : IsEmbedding f)
@@ -153,12 +161,13 @@ theorem Topology.IsEmbedding.properSMul_of_isEmbedding {G H X Y : Type*} [Group 
       exact ⟨(h, y), rfl⟩
 
 open Topology in
-/-- **Proper actions restrict to invariant subspaces.** If a topological embedding `f : Y → X`
-intertwines an action of `G` on `Y` with a proper action of `G` on `X`, then the action on `Y` is
-proper. For instance a proper action restricts to a proper action on an invariant subset, with the
-action of the corresponding `SubMulAction`. -/
-@[to_additive /-- If a topological embedding `f : Y → X` intertwines an additive action of `G` on
-`Y` with a proper additive action of `G` on `X`, then the additive action on `Y` is proper. -/]
+/-- *Proper actions restrict to invariant subspaces.* If a topological embedding $`f : Y \to X`
+intertwines an action of {lean}`G` on {lean}`Y` with a proper action of {lean}`G` on {lean}`X`, then
+the action on {lean}`Y` is proper. For instance a proper action restricts to a proper action on an
+invariant subset, with the action of the corresponding {name}`SubMulAction`. -/
+@[to_additive /-- If a topological embedding $`f : Y \to X` intertwines an additive action of
+{lean}`G` on {lean}`Y` with a proper additive action of {lean}`G` on {lean}`X`, then the additive
+action on {lean}`Y` is proper. -/]
 theorem Topology.IsEmbedding.properSMul {G X Y : Type*} [Group G] [TopologicalSpace G]
     [MulAction G X] [TopologicalSpace X] [ProperSMul G X] [MulAction G Y] [TopologicalSpace Y]
     {f : Y → X} (hf : IsEmbedding f) (hsmul : ∀ (g : G) (y : Y), f (g • y) = g • f y) :
@@ -166,10 +175,10 @@ theorem Topology.IsEmbedding.properSMul {G X Y : Type*} [Group G] [TopologicalSp
   hf.properSMul_of_isEmbedding IsEmbedding.id hsmul fun g _ _ _ ↦ ⟨g, rfl⟩
 
 open Filter in
-/-- **Proper actions pull back along continuous equivariant maps.** If a continuous map
-`f : Y → X` into a space with a proper action of `G` intertwines it with a continuous action of `G`
-on a Hausdorff space `Y`, then the action on `Y` is proper. For instance the cotangent lift of a
-proper action is proper, through the bundle projection. -/
+/-- *Proper actions pull back along continuous equivariant maps.* If a continuous map $`f : Y \to X`
+into a space with a proper action of {lean}`G` intertwines it with a continuous action of {lean}`G`
+on a Hausdorff space {lean}`Y`, then the action on {lean}`Y` is proper. For instance the cotangent
+lift of a proper action is proper, through the bundle projection. -/
 theorem Continuous.properSMul {G X Y : Type*} [Group G] [TopologicalSpace G] [MulAction G X]
     [TopologicalSpace X] [ProperSMul G X] [MulAction G Y] [TopologicalSpace Y] [T2Space Y]
     [ContinuousSMul G Y] {f : Y → X} (hf : Continuous f)
@@ -188,14 +197,14 @@ theorem Continuous.properSMul {G X Y : Type*} [Group G] [TopologicalSpace G] [Mu
 namespace TauCeti
 
 open Filter Topology in
-/-- **A diagonal action is proper when it is proper on the first factor and continuous on a
-Hausdorff second factor.** If `G` acts properly on `X` and continuously on a Hausdorff space `Y`,
-then its diagonal action on `X × Y` is proper: when `(g • x, x)` converges, so does `g`, to an
-element `g₀`, and then `g • y` converges both to `g₀ • y₀` and to the limit of the first
-coordinates. -/
-@[to_additive /-- **A diagonal additive action is proper when it is proper on the first factor
-and continuous on a Hausdorff second factor.** If `G` acts properly on `X` and continuously on a
-Hausdorff space `Y`, then its diagonal additive action on `X × Y` is proper. -/]
+/-- *A diagonal action is proper when it is proper on the first factor and continuous on a Hausdorff
+second factor.* If {lean}`G` acts properly on {lean}`X` and continuously on a Hausdorff space
+{lean}`Y`, then its diagonal action on $`X \times Y` is proper: when $`(g \cdot x, x)` converges, so
+does $`g`, to an element $`g_0`, and then $`g \cdot y` converges both to $`g_0 \cdot y_0` and to the
+limit of the first coordinates. -/
+@[to_additive /-- *A diagonal additive action is proper when it is proper on the first factor and
+continuous on a Hausdorff second factor.* If {lean}`G` acts properly on {lean}`X` and continuously
+on a Hausdorff space {lean}`Y`, then its diagonal additive action on $`X \times Y` is proper. -/]
 instance properSMul_prod {G X Y : Type*} [Group G] [TopologicalSpace G] [MulAction G X]
     [TopologicalSpace X] [ProperSMul G X] [MulAction G Y] [TopologicalSpace Y] [ContinuousSMul G Y]
     [T2Space Y] : ProperSMul G (X × Y) := by
@@ -215,13 +224,14 @@ instance properSMul_prod {G X Y : Type*} [Group G] [TopologicalSpace G] [MulActi
 
 end TauCeti
 
-/-- **Products of proper actions are proper.** If `G` acts properly on `X` and `K` acts properly on
-`Y`, then an action of `G × K` on `X × Y` acting factorwise, `(g, k) • (x, y) = (g • x, k • y)`,
-is proper: up to reordering the factors, its map `((g, k), (x, y)) ↦ ((g, k) • (x, y), (x, y))` is
-the product of the proper maps of the two actions. -/
-@[to_additive /-- **Products of proper additive actions are proper.** If `G` acts properly on `X`
-and `K` acts properly on `Y`, then an additive action of `G × K` on `X × Y` acting factorwise,
-`(g, k) +ᵥ (x, y) = (g +ᵥ x, k +ᵥ y)`, is proper. -/]
+/-- *Products of proper actions are proper.* If {lean}`G` acts properly on {lean}`X` and {lean}`K`
+acts properly on {lean}`Y`, then an action of $`G \times K` on $`X \times Y` acting factorwise,
+$`(g, k) \cdot (x, y) = (g \cdot x, k \cdot y)`, is proper: up to reordering the factors, its map
+$`((g, k), (x, y)) \mapsto ((g, k) \cdot (x, y), (x, y))` is the product of the proper maps of the
+two actions. -/
+@[to_additive /-- *Products of proper additive actions are proper.* If {lean}`G` acts properly on
+{lean}`X` and {lean}`K` acts properly on {lean}`Y`, then an additive action of $`G \times K` on
+$`X \times Y` acting factorwise, $`(g, k) +_v (x, y) = (g +_v x, k +_v y)`, is proper. -/]
 theorem ProperSMul.prod_of_smul_eq {G K X Y : Type*} [Group G] [Group K] [TopologicalSpace G]
     [TopologicalSpace K] [TopologicalSpace X] [TopologicalSpace Y] [MulAction G X]
     [MulAction K Y] [ProperSMul G X] [ProperSMul K Y] [MulAction (G × K) (X × Y)]

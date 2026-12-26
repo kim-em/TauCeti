@@ -9,15 +9,18 @@ public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lindelöf colimits in `TopCat`
+# Lindelöf colimits in {name}`TopCat`
 
-The corner of a pushout square in `TopCat` is a quotient of the disjoint union of the two sides
-opposite the source, and the colimit of a diagram is a quotient of the disjoint union of its
+The corner of a pushout square in {name}`TopCat` is a quotient of the disjoint union of the two
+sides opposite the source, and the colimit of a diagram is a quotient of the disjoint union of its
 objects. Hence attaching a Lindelöf space to a Lindelöf space gives a Lindelöf space
-(`TauCeti.TopCat.lindelofSpace_of_isPushout`), and the colimit of a countable diagram of Lindelöf
-spaces is Lindelöf (`TauCeti.TopCat.lindelofSpace_of_isColimit`).
+({forward}`TauCeti.TopCat.lindelofSpace_of_isPushout`), and the colimit of a countable diagram of
+Lindelöf spaces is Lindelöf ({forward}`TauCeti.TopCat.lindelofSpace_of_isColimit`).
 -/
 
 public section
@@ -28,8 +31,9 @@ universe w v u
 
 namespace TauCeti.TopCat
 
-/-- Attaching a Lindelöf space `B` to a Lindelöf space `X` gives a Lindelöf space: the corner of
-a pushout square in `TopCat` is Lindelöf when the two sides opposite the source are. -/
+/-- Attaching a Lindelöf space {lean}`B` to a Lindelöf space {lean}`X` gives a Lindelöf space: the
+corner of a pushout square in {name}`TopCat` is Lindelöf when the two sides opposite the source are.
+-/
 theorem lindelofSpace_of_isPushout {A B X P : TopCat.{u}} {g : A ⟶ X} {m : A ⟶ B} {f : X ⟶ P}
     {g₂ : B ⟶ P} (sq : IsPushout g m f g₂) [LindelofSpace X] [LindelofSpace B] :
     LindelofSpace P := by
@@ -38,7 +42,7 @@ theorem lindelofSpace_of_isPushout {A B X P : TopCat.{u}} {g : A ⟶ X} {m : A �
   obtain ⟨x, rfl⟩ | ⟨b, rfl⟩ := Types.eq_or_eq_of_isPushout ((forget TopCat).map_isPushout sq) p
   exacts [⟨.inl x, rfl⟩, ⟨.inr b, rfl⟩]
 
-/-- The colimit of a countable diagram of Lindelöf spaces in `TopCat` is Lindelöf. -/
+/-- The colimit of a countable diagram of Lindelöf spaces in {name}`TopCat` is Lindelöf. -/
 theorem lindelofSpace_of_isColimit {J : Type w} [Category.{v} J] [Countable J]
     {F : J ⥤ TopCat.{u}} {c : Cocone F} (hc : IsColimit c) [∀ j, LindelofSpace (F.obj j)] :
     LindelofSpace c.pt :=

@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Category.TopCat.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of open gluing data
 
-`TopCat.GlueData.MkCore.prod` forms the product of two systems of open transition maps.
+{forward}`TopCat.GlueData.MkCore.prod` forms the product of two systems of open transition maps.
 Its pieces are the products of pieces, its overlaps are the products of overlaps, and its
-transitions act componentwise. `TopCat.GlueData.MkCore.prodGlueHomeomorph` identifies the
+transitions act componentwise. {forward}`TopCat.GlueData.MkCore.prodGlueHomeomorph` identifies the
 resulting glued space with the product of the two original glued spaces. No local compactness,
 separation, countability, or nonemptiness assumption is needed: openness of the canonical
 inclusions suffices.
@@ -22,9 +25,9 @@ structures defined locally on those pieces, such as smooth or complex atlases.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter I, §4 (quotient spaces).
-* The glued carriers and their universal property are Mathlib's `TopCat.GlueData.mk'` and
-  `CategoryTheory.Limits.Multicoequalizer.desc`.
+* N. Bourbaki, _General Topology_, Chapter I, §4 (quotient spaces).
+* The glued carriers and their universal property are Mathlib's {name}`TopCat.GlueData.mk'` and
+  {name}`CategoryTheory.Limits.Multicoequalizer.desc`.
 -/
 
 public section
@@ -165,7 +168,7 @@ theorem prodGlueMap_surjective : Function.Surjective (D.prodGlueMap E) := by
   exact ⟨(TopCat.GlueData.mk' (D.prod E)).toGlueData.ι (i, j) (x, y),
     prodGlueMap_ι D E _ _⟩
 
-/-- The product comparison `prodGlueMap` is an open map. -/
+/-- The product comparison {name}`prodGlueMap` is an open map. -/
 theorem isOpenMap_prodGlueMap : IsOpenMap (D.prodGlueMap E) := by
   apply (TopCat.GlueData.mk' (D.prod E)).isOpenQuotientMap_sigma_ι.isOpenMap_iff.2
   apply isOpenMap_sigma.2

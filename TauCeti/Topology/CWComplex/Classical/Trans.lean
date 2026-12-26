@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.CWComplex.Classical.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing relative CW complexes
 
-Let `C` be a CW complex relative to `D`, and let `D` in turn be a CW complex relative to `E`, in a
-Hausdorff space. Then `C` is a CW complex relative to `E` (`TauCeti.relCWComplexTrans`), whose
-`n`-cells are the `n`-cells of `D` together with the `n`-cells of `C`, with their characteristic
-maps (`TauCeti.relCWComplexTransCellEquiv`). Taking `E = ∅` and passing to an absolute CW complex
-with `Topology.RelCWComplex.toCWComplex`, a complex built by attaching cells to a CW complex is a
-CW complex.
+Let $`C` be a CW complex relative to $`D`, and let $`D` in turn be a CW complex relative to $`E`, in
+a Hausdorff space. Then $`C` is a CW complex relative to $`E`
+({forward}`TauCeti.relCWComplexTrans`), whose $`n`-cells are the $`n`-cells of $`D` together with
+the $`n`-cells of $`C`, with their characteristic maps
+({forward}`TauCeti.relCWComplexTransCellEquiv`). Taking $`E = \emptyset` and passing to an absolute
+CW complex with {name}`Topology.RelCWComplex.toCWComplex`, a complex built by attaching cells to a
+CW complex is a CW complex.
 
-One compatibility condition between the two structures is needed. The boundary of an `n`-cell of
-`C` must lie in finitely many cells of dimension less than `n`, so the part of it in `D` must lie
-in the skeleton `skeletonLT D n`. This is the only hypothesis. It holds, for instance, when all
-cells of `D` have dimension less than all cells of `C`, the situation of a tower of cell
-attachments of increasing dimension. Without it the cells of `D` and of `C` together need not
-satisfy the closure-finiteness axiom: attaching a `1`-cell to the closed `2`-disk, with its usual
-cells, along two interior points of the disk gives a CW complex relative to the disk, but the
-boundary of the `1`-cell lies in the open `2`-cell.
+One compatibility condition between the two structures is needed. The boundary of an $`n`-cell of
+$`C` must lie in finitely many cells of dimension less than $`n`, so the part of it in $`D` must lie
+in the skeleton $`\operatorname{skeletonLT}(D, n)`. This is the only hypothesis. It holds, for
+instance, when all cells of $`D` have dimension less than all cells of $`C`, the situation of a
+tower of cell attachments of increasing dimension. Without it the cells of $`D` and of $`C` together
+need not satisfy the closure-finiteness axiom: attaching a $`1`-cell to the closed $`2`-disk, with
+its usual cells, along two interior points of the disk gives a CW complex relative to the disk, but
+the boundary of the $`1`-cell lies in the open $`2`-cell.
 
-Given the condition, the boundary of a cell of `C` is compact, so it meets only finitely many open
-cells of `D` (`TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`); those of them that
-meet the boundary have dimension less than `n`. The weak topology of the composite combines the
-weak topologies of the two structures, because every closed cell of `D` lies in `D`.
+Given the condition, the boundary of a cell of $`C` is compact, so it meets only finitely many open
+cells of $`D` ({name}`TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`); those of them
+that meet the boundary have dimension less than $`n`. The weak topology of the composite combines
+the weak topologies of the two structures, because every closed cell of $`D` lies in $`D`.
 
-The simplest relative CW complex is a closed set `C` relative to itself, with no cells
-(`TauCeti.relCWComplexSelf`). It is the starting point for building a space from a given base,
-which need not carry any CW structure, by attaching cells.
+The simplest relative CW complex is a closed set $`C` relative to itself, with no cells
+({forward}`TauCeti.relCWComplexSelf`). It is the starting point for building a space from a given
+base, which need not carry any CW structure, by attaching cells.
 
 ## Main definitions
 
-* `TauCeti.relCWComplexTrans`: the CW structure on `C` relative to `E`.
-* `TauCeti.relCWComplexTransCellEquiv`: its `n`-cells are the `n`-cells of `D` and of `C`.
-* `TauCeti.relCWComplexSelf`: a closed set as a CW complex relative to itself, with no cells.
+* {forward}`TauCeti.relCWComplexTrans`: the CW structure on $`C` relative to $`E`.
+* {forward}`TauCeti.relCWComplexTransCellEquiv`: its $`n`-cells are the $`n`-cells of $`D` and of
+  $`C`.
+* {forward}`TauCeti.relCWComplexSelf`: a closed set as a CW complex relative to itself, with no
+  cells.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 for CW complexes built by attaching cells inductively, and the Appendix,
   Proposition A.1, for the compactness argument.
 -/
@@ -59,9 +65,10 @@ namespace TauCeti
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {C D E : Set X} [RelCWComplex C D]
   [RelCWComplex D E]
 
-/-- The boundary of an `n`-cell of `C` lies in `E` together with finitely many closed cells of `D`
-of dimension less than `n` and finitely many closed cells of `C` of dimension less than `n`, as
-soon as its part in `D` lies in the skeleton `skeletonLT D n`. -/
+/-- The boundary of an {lean}`n`-cell of {lean}`C` lies in {lean}`E` together with finitely many
+closed cells of {lean}`D` of dimension less than {lean}`n` and finitely many closed cells of
+{lean}`C` of dimension less than {lean}`n`, as soon as its part in {lean}`D` lies in the skeleton
+{lean}`skeletonLT D n`. -/
 private lemma exists_mapsTo_sphere_trans {n : ℕ} (i : cell C n)
     (h : cellFrontier n i ∩ D ⊆ skeletonLT D n) :
     ∃ I : Π m, Finset (cell D m ⊕ cell C m), MapsTo (map n i) (sphere 0 1)
@@ -86,13 +93,14 @@ private lemma exists_mapsTo_sphere_trans {n : ℕ} (i : cell C n)
       (Finset.mem_union_right _ (Finset.mem_map_of_mem _ hj)) hxj))
 
 variable (C D E) in
-/-- **Composing relative CW complexes.** If `C` is a CW complex relative to `D`, and `D` is a CW
-complex relative to `E`, then `C` is a CW complex relative to `E`, as soon as the part in `D` of
-the boundary of each `n`-cell of `C` lies in the skeleton `skeletonLT D n`. Its `n`-cells are the
-`n`-cells of `D` together with those of `C`, with the same characteristic maps.
+/-- *Composing relative CW complexes.* If {lean}`C` is a CW complex relative to {lean}`D`, and
+{lean}`D` is a CW complex relative to {lean}`E`, then {lean}`C` is a CW complex relative to
+{lean}`E`, as soon as the part in {lean}`D` of the boundary of each $`n`-cell of {lean}`C` lies in
+the skeleton $`\operatorname{skeletonLT}(D, n)`. Its $`n`-cells are the $`n`-cells of {lean}`D`
+together with those of {lean}`C`, with the same characteristic maps.
 
-The structure is not an instance: the base of a relative CW complex is an `outParam`, so `C`
-cannot carry one instance for each base. -/
+The structure is not an instance: the base of a relative CW complex is an {name}`outParam`, so
+{lean}`C` cannot carry one instance for each base. -/
 @[instance_reducible]
 def relCWComplexTrans (h : ∀ n (i : cell C n), cellFrontier n i ∩ D ⊆ skeletonLT D n) :
     RelCWComplex C E where
@@ -136,68 +144,70 @@ def relCWComplexTrans (h : ∀ n (i : cell C n), cellFrontier n i ∩ D ⊆ skel
 
 variable (h : ∀ n (i : cell C n), cellFrontier n i ∩ D ⊆ skeletonLT D n)
 
-/-- The `n`-cells of `C` relative to `E` are the `n`-cells of `D` together with the `n`-cells of
-`C`. -/
+/-- The {lean}`n`-cells of {lean}`C` relative to {lean}`E` are the {lean}`n`-cells of {lean}`D`
+together with the {lean}`n`-cells of {lean}`C`. -/
 def relCWComplexTransCellEquiv (n : ℕ) :
     @cell X _ C E (relCWComplexTrans C D E h) n ≃ cell D n ⊕ cell C n :=
   Equiv.refl _
 
-/-- The characteristic map of a cell of `D`, as a cell of `C` relative to `E`, is its
-characteristic map in `D`. -/
+/-- The characteristic map of a cell of {lean}`D`, as a cell of {lean}`C` relative to {lean}`E`, is
+its characteristic map in {lean}`D`. -/
 @[simp]
 lemma map_relCWComplexTrans_inl (n : ℕ) (i : cell D n) :
     @map X _ C E (relCWComplexTrans C D E h) n ((relCWComplexTransCellEquiv h n).symm (.inl i)) =
       map n i :=
   (rfl)
 
-/-- The characteristic map of a cell of `C`, as a cell of `C` relative to `E`, is its
-characteristic map relative to `D`. -/
+/-- The characteristic map of a cell of {lean}`C`, as a cell of {lean}`C` relative to {lean}`E`, is
+its characteristic map relative to {lean}`D`. -/
 @[simp]
 lemma map_relCWComplexTrans_inr (n : ℕ) (i : cell C n) :
     @map X _ C E (relCWComplexTrans C D E h) n ((relCWComplexTransCellEquiv h n).symm (.inr i)) =
       map n i :=
   (rfl)
 
-/-- The open cells of `C` relative to `E` coming from `D` are the open cells of `D`. -/
+/-- The open cells of {lean}`C` relative to {lean}`E` coming from {lean}`D` are the open cells of
+{lean}`D`. -/
 @[simp]
 lemma openCell_relCWComplexTrans_inl (n : ℕ) (i : cell D n) :
     @openCell X _ C E (relCWComplexTrans C D E h) n
       ((relCWComplexTransCellEquiv h n).symm (.inl i)) = openCell n i :=
   (rfl)
 
-/-- The open cells of `C` relative to `E` coming from `C` are the open cells of `C` relative to
-`D`. -/
+/-- The open cells of {lean}`C` relative to {lean}`E` coming from {lean}`C` are the open cells of
+{lean}`C` relative to {lean}`D`. -/
 @[simp]
 lemma openCell_relCWComplexTrans_inr (n : ℕ) (i : cell C n) :
     @openCell X _ C E (relCWComplexTrans C D E h) n
       ((relCWComplexTransCellEquiv h n).symm (.inr i)) = openCell n i :=
   (rfl)
 
-/-- The closed cells of `C` relative to `E` coming from `D` are the closed cells of `D`. -/
+/-- The closed cells of {lean}`C` relative to {lean}`E` coming from {lean}`D` are the closed cells
+of {lean}`D`. -/
 @[simp]
 lemma closedCell_relCWComplexTrans_inl (n : ℕ) (i : cell D n) :
     @closedCell X _ C E (relCWComplexTrans C D E h) n
       ((relCWComplexTransCellEquiv h n).symm (.inl i)) = closedCell n i :=
   (rfl)
 
-/-- The closed cells of `C` relative to `E` coming from `C` are the closed cells of `C` relative
-to `D`. -/
+/-- The closed cells of {lean}`C` relative to {lean}`E` coming from {lean}`C` are the closed cells
+of {lean}`C` relative to {lean}`D`. -/
 @[simp]
 lemma closedCell_relCWComplexTrans_inr (n : ℕ) (i : cell C n) :
     @closedCell X _ C E (relCWComplexTrans C D E h) n
       ((relCWComplexTransCellEquiv h n).symm (.inr i)) = closedCell n i :=
   (rfl)
 
-/-- The boundaries of the cells of `C` relative to `E` coming from `D` are the boundaries of the
-cells of `D`. -/
+/-- The boundaries of the cells of {lean}`C` relative to {lean}`E` coming from {lean}`D` are the
+boundaries of the cells of {lean}`D`. -/
 @[simp]
 lemma cellFrontier_relCWComplexTrans_inl (n : ℕ) (i : cell D n) :
     @cellFrontier X _ C E (relCWComplexTrans C D E h) n
       ((relCWComplexTransCellEquiv h n).symm (.inl i)) = cellFrontier n i :=
   (rfl)
 
-/-- The boundaries of the cells of `C` relative to `E` coming from `C` are the boundaries of the
-cells of `C` relative to `D`. -/
+/-- The boundaries of the cells of {lean}`C` relative to {lean}`E` coming from {lean}`C` are the
+boundaries of the cells of {lean}`C` relative to {lean}`D`. -/
 @[simp]
 lemma cellFrontier_relCWComplexTrans_inr (n : ℕ) (i : cell C n) :
     @cellFrontier X _ C E (relCWComplexTrans C D E h) n
@@ -209,7 +219,7 @@ section Self
 variable {Y : Type*} [TopologicalSpace Y]
 
 variable (C : Set Y) in
-/-- A closed set `C` is a CW complex relative to itself, with no cells. -/
+/-- A closed set {lean}`C` is a CW complex relative to itself, with no cells. -/
 @[instance_reducible]
 def relCWComplexSelf (hC : IsClosed C) : RelCWComplex C C where
   cell _ := PEmpty

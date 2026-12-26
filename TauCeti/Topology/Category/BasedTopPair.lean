@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based topological pairs
 
-Relative homology is a functor on Mathlib's category `TopPair` of embeddings `A ↪ X`, with no
-basepoint. Relative homotopy groups `π_n(X, A, a₀)` instead need a basepoint, and that basepoint
-must lie in the subspace `A`: the boundary map `π_n(X, A, a₀) → π_{n-1}(A, a₀)` lands in a
-homotopy group of `A` based at `a₀`. This file introduces the corresponding carrier.
+Relative homology is a functor on Mathlib's category {name}`TopPair` of embeddings
+$`A \hookrightarrow X`, with no basepoint. Relative homotopy groups $`\pi_n(X, A, a_0)` instead need
+a basepoint, and that basepoint must lie in the subspace $`A`: the boundary map
+$`\pi_n(X, A, a_0) \to \pi_{n-1}(A, a_0)` lands in a homotopy group of $`A` based at $`a_0`. This
+file introduces the corresponding carrier.
 
-A `TauCeti.BasedTopPair` is a `TopPair` together with an actual point of its subspace, and a
-morphism of based pairs is a morphism of pairs whose subspace component preserves that point.
-In particular the pair `(X, ∅)` admits no based structure, and no declaration chooses a point
-from a bare pair.
+A {forward}`TauCeti.BasedTopPair` is a {name}`TopPair` together with an actual point of its
+subspace, and a morphism of based pairs is a morphism of pairs whose subspace component preserves
+that point. In particular the pair $`(X, \emptyset)` admits no based structure, and no declaration
+chooses a point from a bare pair.
 
 ## Main declarations
 
-* `TauCeti.BasedTopPair`: a topological pair with a basepoint in its subspace.
-* `TauCeti.BasedTopPair.Hom`: basepoint-preserving maps of pairs, forming the category
-  `TauCeti.BasedTopPair` with faithful forgetful functor `TauCeti.BasedTopPair.forget` to
-  `TopPair`.
+* {forward}`TauCeti.BasedTopPair`: a topological pair with a basepoint in its subspace.
+* {forward}`TauCeti.BasedTopPair.Hom`: basepoint-preserving maps of pairs, forming the category
+  {forward}`TauCeti.BasedTopPair` with faithful forgetful functor
+  {forward}`TauCeti.BasedTopPair.forget` to {name}`TopPair`.
 -/
 
 public section
@@ -36,8 +40,8 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- A based topological pair: a topological pair `A ↪ X` together with a basepoint lying in the
-subspace `A`. This is the carrier of relative homotopy groups `π_n(X, A, a₀)`. -/
+/-- A based topological pair: a topological pair $`A \hookrightarrow X` together with a basepoint
+lying in the subspace $`A`. This is the carrier of relative homotopy groups $`\pi_n(X, A, a_0)`. -/
 structure BasedTopPair where
   /-- The underlying topological pair. -/
   pair : TopPair.{u}

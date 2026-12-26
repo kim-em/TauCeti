@@ -9,51 +9,62 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative definiteness of a quadratic form on a kernel
 
-Let `Q` be a quadratic form on a finite-dimensional real vector space `V`, and let `L x : V →ₗ[ℝ] F`
-be a family of linear maps into a Hausdorff real topological vector space `F`, depending
-continuously on a parameter `x` for the topology of pointwise convergence. The parameters `x` for
-which `Q` is negative definite on the kernel of `L x` form an open set
-(`QuadraticMap.isOpen_setOf_negDef_on_ker`).
+Let $`Q` be a quadratic form on a finite-dimensional real vector space $`V`, and let $`L(x)`,
+$`\mathbb{R}`-linear from $`V` to $`F`, be a family of linear maps into a Hausdorff real topological
+vector space $`F`, depending continuously on a parameter $`x` for the topology of pointwise
+convergence. The parameters $`x` for which $`Q` is negative definite on the kernel of $`L(x)` form
+an open set ({forward}`QuadraticMap.isOpen_setOf_negDef_on_ker`).
 
-Negative definiteness on `ker (L x)` says that `L x` does not vanish on the compact set of unit
-vectors `v` with `Q v ≥ 0`; nonvanishing on a fixed compact set is an open condition on `x`. For a
-linear equivalence `e : V ≃ₗ[ℝ] W` onto a finite-dimensional normed space, the unit vectors `y` of
-`W` with `Q (e.symm y) ≥ 0` form a compact set (`QuadraticMap.isCompact_sphere_inter`), and every
-nonzero `v` with `Q v ≥ 0` rescales to one of them (`QuadraticMap.norm_inv_smul_mem_sphere_inter`).
+Negative definiteness on $`\ker(L(x))` says that $`L(x)` does not vanish on the compact set of unit
+vectors $`v` with $`Q v \ge 0`; nonvanishing on a fixed compact set is an open condition on $`x`.
+For a linear equivalence $`e` from $`V` to $`W` onto a finite-dimensional normed space, the unit
+vectors $`y` of $`W` with $`Q(e^{-1}(y)) \ge 0` form a compact set
+({forward}`QuadraticMap.isCompact_sphere_inter`), and every nonzero $`v` with $`Q v \ge 0` rescales
+to one of them ({forward}`QuadraticMap.norm_inv_smul_mem_sphere_inter`).
 
 This is the openness of the set of central charges with negative definite kernel in the theory of
-Bridgeland stability conditions with the support property, where `V = ℝ ⊗[ℤ] Λ` for a lattice `Λ`
-and `L` is the real-linear extension of a central charge `Λ →+ ℂ` (Bayer–Macrì–Stellari,
-Appendix A; Bayer, §2).
+Bridgeland stability conditions with the support property, where
+$`V = \mathbb{R} \otimes_{\mathbb{Z}} \Lambda` for a lattice $`\Lambda` and $`L` is the real-linear
+extension of a central charge from $`\Lambda` to $`\mathbb{C}`, an additive group homomorphism,
+(Bayer–Macrì–Stellari, Appendix A; Bayer, §2).
 
-For a fixed linear map `T : V →ₗ[ℝ] F` from a finite-dimensional real seminormed space, negative
-definiteness on `ker T` gives a norm bound on the cone where `Q` is nonnegative: if `Q` is negative
-definite on `ker T` and `F` is normed, then `‖x‖ ≤ C ‖T x‖` whenever `Q x ≥ 0`, for some `C > 0`
-(`QuadraticMap.exists_norm_le_of_negDef_on_ker`). Conversely, if `V` is normed, every such bound
-comes from a quadratic form: for every `C`, some quadratic form is negative definite on `ker T` and
-nonnegative wherever `‖x‖ ≤ C ‖T x‖` (`LinearMap.exists_negDef_on_ker_nonneg_of_norm_le`). For
-stability conditions these two lemmas give the equivalence of the quadratic-form and the norm forms
-of the support property (Bayer–Macrì–Stellari, Definitions A.2 and A.3, Lemma A.4).
+For a fixed linear map $`T \colon V \to_{\mathbb{R}} F` from a finite-dimensional real seminormed
+space, negative definiteness on $`\ker T` gives a norm bound on the cone where $`Q` is nonnegative:
+if $`Q` is negative definite on $`\ker T` and $`F` is normed, then $`\|x\| \le C \|T x\|` whenever
+$`Q x \ge 0`, for some $`C > 0` ({forward}`QuadraticMap.exists_norm_le_of_negDef_on_ker`).
+Conversely, if $`V` is normed, every such bound comes from a quadratic form: for every $`C`, some
+quadratic form is negative definite on $`\ker T` and nonnegative wherever $`\|x\| \le C \|T x\|`
+({forward}`LinearMap.exists_negDef_on_ker_nonneg_of_norm_le`). For stability conditions these two
+lemmas give the equivalence of the quadratic-form and the norm forms of the support property
+(Bayer–Macrì–Stellari, Definitions A.2 and A.3, Lemma A.4).
 
 ## References
 
 * A. Bayer, E. Macrì, P. Stellari, *The space of stability conditions on abelian threefolds, and
   on some Calabi–Yau threefolds*, Invent. Math. 206 (2016), Appendix A.
-* A. Bayer, *A short proof of the deformation property of Bridgeland stability conditions*,
+* A. Bayer, _A short proof of the deformation property of Bridgeland stability conditions_,
   Math. Ann. 375 (2019), §2.
-* `derived-alg-geo-lean`, https://github.com/chris-dare-dev/derived-alg-geo-lean, at commit
-  `0f72cbc2`, file `Basic.lean` of the folder
-  `DerivedAlgGeo/CategoryTheory/Triangulated/StabilityCondition/Weak/Support/Predicate/`
-  (MIT licence). Its `isCompact_slice` and `norm_inv_smul_mem_slice` are followed by
-  `QuadraticMap.isCompact_sphere_inter` and `QuadraticMap.norm_inv_smul_mem_sphere_inter`, and its
-  `hasSupportProperty_of_isCompatible` and `exists_isCompatible_of_hasSupportProperty` by
-  `QuadraticMap.exists_norm_le_of_negDef_on_ker` and
-  `LinearMap.exists_negDef_on_ker_nonneg_of_norm_le`. There they are stated for continuous
+* derived-alg-geo-lean, https://github.com/chris-dare-dev/derived-alg-geo-lean, at commit
+  [0f72cbc2][derivedalggeolean-0f72cbc], file
+  [Basic.lean](https://github.com/chris-dare-dev/derived-alg-geo-lean/blob/0f72cbc2/DerivedAlgGeo/CategoryTheory/Triangulated/StabilityCondition/Weak/Support/Predicate/Basic.lean)
+  of the folder
+  [DerivedAlgGeo/CategoryTheory/Triangulated/StabilityCondition/Weak/Support/Predicate/](https://github.com/chris-dare-dev/derived-alg-geo-lean/tree/0f72cbc2/DerivedAlgGeo/CategoryTheory/Triangulated/StabilityCondition/Weak/Support/Predicate)
+  (MIT licence). Its compactness lemma for slices and lemma rescaling nonzero vectors into slices
+  are followed by {forward}`QuadraticMap.isCompact_sphere_inter` and
+  {forward}`QuadraticMap.norm_inv_smul_mem_sphere_inter`, and its lemma deriving the support
+  property from compatibility and lemma producing a compatible form from the support property by
+  {forward}`QuadraticMap.exists_norm_le_of_negDef_on_ker` and
+  {forward}`LinearMap.exists_negDef_on_ker_nonneg_of_norm_le`. There they are stated for continuous
   functions homogeneous of degree two.
+
+[derivedalggeolean-0f72cbc]: https://github.com/chris-dare-dev/derived-alg-geo-lean/tree/0f72cbc21799dac75b232d0eaa8e4ca1561ef828
 -/
 
 public section
@@ -62,8 +73,8 @@ open Topology Filter
 
 namespace QuadraticMap
 
-/-- In coordinates `e : V ≃ₗ[ℝ] W`, a nonzero `x` with `Q x ≥ 0` rescales to the unit vector
-`‖e x‖⁻¹ • e x`, at which `Q ∘ e.symm` is still nonnegative. -/
+/-- In coordinates {lean}`e : V ≃ₗ[ℝ] W`, a nonzero {lean}`x` with {lean}`Q x ≥ 0` rescales to the
+unit vector {lean}`‖e x‖⁻¹ • e x`, at which {lean}`Q ∘ e.symm` is still nonnegative. -/
 theorem norm_inv_smul_mem_sphere_inter {V W : Type*} [AddCommMonoid V] [Module ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] (Q : QuadraticForm ℝ V) (e : V ≃ₗ[ℝ] W) {x : V}
     (hx : x ≠ 0) (hQ : 0 ≤ Q x) :
@@ -72,8 +83,8 @@ theorem norm_inv_smul_mem_sphere_inter {V W : Type*} [AddCommMonoid V] [Module �
   refine ⟨by simp [norm_smul, hx'], ?_⟩
   simpa [QuadraticMap.map_smul] using mul_nonneg (mul_self_nonneg ‖e x‖⁻¹) hQ
 
-/-- In coordinates `e : V ≃ₗ[ℝ] W` with `W` finite-dimensional, the unit vectors `y` with
-`Q (e.symm y) ≥ 0` form a compact set. -/
+/-- In coordinates {lean}`e : V ≃ₗ[ℝ] W` with {lean}`W` finite-dimensional, the unit vectors $`y`
+with $`Q(e^{-1}(y)) \ge 0` form a compact set. -/
 theorem isCompact_sphere_inter {V W : Type*} [AddCommMonoid V] [Module ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] (Q : QuadraticForm ℝ V)
     (e : V ≃ₗ[ℝ] W) : IsCompact (Metric.sphere 0 1 ∩ {y | 0 ≤ Q (e.symm y)}) := by
@@ -87,10 +98,11 @@ variable {V F X : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ 
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [ContinuousAdd F] [ContinuousSMul ℝ F]
   [T1Space F] [TopologicalSpace X]
 
-/-- **Negative definiteness on the kernel is an open condition.** For a quadratic form `Q` on a
-finite-dimensional real vector space `V` and a family of linear maps `L x : V →ₗ[ℝ] F` into a
-Hausdorff real topological vector space, depending continuously on `x` at every point of `V`, the
-set of `x` such that `Q` is negative definite on the kernel of `L x` is open. -/
+/-- *Negative definiteness on the kernel is an open condition.* For a quadratic form {lean}`Q` on a
+finite-dimensional real vector space {lean}`V` and a family of linear maps $`L(x)`,
+$`\mathbb{R}`-linear from $`V` to $`F`, into a Hausdorff real topological vector space, depending
+continuously on $`x` at every point of {lean}`V`, the set of $`x` such that {lean}`Q` is negative
+definite on the kernel of $`L(x)` is open. -/
 theorem isOpen_setOf_negDef_on_ker (Q : QuadraticForm ℝ V) {L : X → V →ₗ[ℝ] F}
     (hL : ∀ v, Continuous fun x ↦ L x v) :
     IsOpen {x | ∀ v, L x v = 0 → v ≠ 0 → Q v < 0} := by
@@ -119,10 +131,10 @@ theorem isOpen_setOf_negDef_on_ker (Q : QuadraticForm ℝ V) {L : X → V →ₗ
 
 end Openness
 
-/-- **Negative definiteness on the kernel gives a norm bound** (Bayer–Macrì–Stellari, Lemma A.4).
-If a quadratic form `Q` on a finite-dimensional real seminormed space `V` is negative definite on
-the kernel of a linear map `T : V →ₗ[ℝ] F` into a normed space, then there is `C > 0` with
-`‖x‖ ≤ C ‖T x‖` for every `x` with `Q x ≥ 0`. -/
+/-- *Negative definiteness on the kernel gives a norm bound* (Bayer–Macrì–Stellari, Lemma A.4). If a
+quadratic form {lean}`Q` on a finite-dimensional real seminormed space {lean}`V` is negative
+definite on the kernel of a linear map {lean}`T : V →ₗ[ℝ] F` into a normed space, then there is
+$`C > 0` with $`\|x\| \le C \|T x\|` for every $`x` with $`Q x \ge 0`. -/
 theorem exists_norm_le_of_negDef_on_ker {V F : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] (Q : QuadraticForm ℝ V)
     {T : V →ₗ[ℝ] F} (hT : ∀ x, T x = 0 → x ≠ 0 → Q x < 0) :
@@ -152,10 +164,10 @@ theorem exists_norm_le_of_negDef_on_ker {V F : Type*} [SeminormedAddCommGroup V]
 
 end QuadraticMap
 
-/-- **A norm bound gives a quadratic form negative definite on the kernel** (Bayer–Macrì–Stellari,
-proof of Lemma A.4). For a linear map `T : V →ₗ[ℝ] F` from a finite-dimensional real normed space
-into a seminormed space and any `C`, some quadratic form on `V` is negative definite on the kernel
-of `T` and nonnegative at every `x` with `‖x‖ ≤ C ‖T x‖`. -/
+/-- *A norm bound gives a quadratic form negative definite on the kernel* (Bayer–Macrì–Stellari,
+proof of Lemma A.4). For a linear map {lean}`T : V →ₗ[ℝ] F` from a finite-dimensional real normed
+space into a seminormed space and any {lean}`C`, some quadratic form on {lean}`V` is negative
+definite on the kernel of {lean}`T` and nonnegative at every $`x` with $`\|x\| \le C \|T x\|`. -/
 theorem LinearMap.exists_negDef_on_ker_nonneg_of_norm_le {V F : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     (T : V →ₗ[ℝ] F) (C : ℝ) :

@@ -9,58 +9,62 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy filtrations of topological groups
 
-An *energy filtration* of a topological additive group `M` is a decreasing family of subgroups
-`F c`, indexed by real cutoffs `c`, which exhausts `M` and whose members form a basis of
-neighbourhoods of `0` (`TauCeti.IsEnergyFiltration`). An element of `F c` has *energy at least
-`c`*, so that `x ∈ F c` reads `ν(x) ≥ c` for the valuation `ν` of the filtration; small elements
-are those of large energy. The motivating example is the ring of Novikov series with its period
-filtration, and the completed modules and Hom spaces built over it; in Floer theory `c` is
-symplectic area.
+An _energy filtration_ of a topological additive group $`M` is a decreasing family of subgroups
+$`F(c)`, indexed by real cutoffs $`c`, which exhausts $`M` and whose members form a basis of
+neighbourhoods of $`0` ({forward}`TauCeti.IsEnergyFiltration`). An element of $`F(c)` has *energy at
+least $`c`*, so that $`x \in F c` reads $`\nu(x) \ge c` for the valuation $`\nu` of the filtration;
+small elements are those of large energy. The motivating example is the ring of Novikov series with
+its period filtration, and the completed modules and Hom spaces built over it; in Floer theory $`c`
+is symplectic area.
 
 Every member of an energy filtration is an open, hence closed, subgroup, and the topology is
 nonarchimedean. On a complete group this gives the convergence criterion used throughout filtered
-`A∞` algebra: a family whose energies tend to infinity is unconditionally summable
-(`TauCeti.IsEnergyFiltration.summable_of_mem`), and its sum has energy at least any common lower
-bound of the energies of its terms (`TauCeti.IsEnergyFiltration.tsum_mem`).
+$`A_\infty` algebra: a family whose energies tend to infinity is unconditionally summable
+({forward}`TauCeti.IsEnergyFiltration.summable_of_mem`), and its sum has energy at least any common
+lower bound of the energies of its terms ({forward}`TauCeti.IsEnergyFiltration.tsum_mem`).
 
-Filtrations also turn identities that hold only below each cutoff into exact ones. Let `f` be
-defined on a preconnected space of parameters, with values in `M`, and suppose that below every
+Filtrations also turn identities that hold only below each cutoff into exact ones. Let $`f` be
+defined on a preconnected space of parameters, with values in $`M`, and suppose that below every
 cutoff its values at nearby points of a dense set of regular parameters agree up to sign. Then its
 values at any two regular parameters agree up to sign
-(`TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`). For an energy filtration of a `T₁` group, it
-suffices that near every parameter the regular parameters fall into finitely many pieces along
-which `f` converges, with limits agreeing up to sign
-(`TauCeti.IsEnergyFiltration.eq_or_eq_neg_of_tendsto_nhdsWithin`). This is the form of
-invariance arguments in Floer–Novikov theory, where finitely many events occur below each
-cutoff but infinitely many may occur in all.
+({forward}`TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`). For an energy filtration of a $`T_1`
+group, it suffices that near every parameter the regular parameters fall into finitely many pieces
+along which $`f` converges, with limits agreeing up to sign
+({forward}`TauCeti.IsEnergyFiltration.eq_or_eq_neg_of_tendsto_nhdsWithin`). This is the form of
+invariance arguments in Floer–Novikov theory, where finitely many events occur below each cutoff but
+infinitely many may occur in all.
 
 ## Main definitions
 
-* `TauCeti.IsEnergyFiltration`: a decreasing, exhaustive real filtration by subgroups that is a
-  basis of neighbourhoods of `0`.
+* {forward}`TauCeti.IsEnergyFiltration`: a decreasing, exhaustive real filtration by subgroups that
+  is a basis of neighbourhoods of $`0`.
 
 ## Main results
 
-* `TauCeti.IsEnergyFiltration.isOpen` and `TauCeti.IsEnergyFiltration.isClosed`: the members of
-  the filtration are open and closed.
-* `TauCeti.IsEnergyFiltration.nonarchimedeanAddGroup`: the topology is nonarchimedean.
-* `TauCeti.IsEnergyFiltration.tendsto_nhds_zero_iff`: a family tends to `0` exactly when it
-  eventually has energy at least `c`, for every `c`.
-* `TauCeti.IsEnergyFiltration.summable_of_mem`: on a complete group, a family whose energies
-  tend to infinity is summable.
-* `TauCeti.IsEnergyFiltration.tsum_mem`: an infinite sum of elements of energy at least `c` has
-  energy at least `c`.
-* `TauCeti.IsEnergyFiltration.iInf_eq_bot`: in a `T₁` group the filtration meets only in `0`.
-* `TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`: agreement up to sign below every cutoff near
-  every parameter gives agreement up to sign on a preconnected parameter space.
-* `TauCeti.IsEnergyFiltration.exists_mem_nhds_forall_sub_mem_or_add_mem`: limits along finitely
-  many pieces agreeing up to sign give agreement up to sign below every cutoff nearby.
-* `TauCeti.IsEnergyFiltration.eq_or_eq_neg_of_tendsto_nhdsWithin`: invariance up to sign from the
-  limits at every parameter.
+* {forward}`TauCeti.IsEnergyFiltration.isOpen` and {forward}`TauCeti.IsEnergyFiltration.isClosed`:
+  the members of the filtration are open and closed.
+* {forward}`TauCeti.IsEnergyFiltration.nonarchimedeanAddGroup`: the topology is nonarchimedean.
+* {forward}`TauCeti.IsEnergyFiltration.tendsto_nhds_zero_iff`: a family tends to $`0` exactly when
+  it eventually has energy at least $`c`, for every $`c`.
+* {forward}`TauCeti.IsEnergyFiltration.summable_of_mem`: on a complete group, a family whose
+  energies tend to infinity is summable.
+* {forward}`TauCeti.IsEnergyFiltration.tsum_mem`: an infinite sum of elements of energy at least
+  $`c` has energy at least $`c`.
+* {forward}`TauCeti.IsEnergyFiltration.iInf_eq_bot`: in a $`T_1` group the filtration meets only in
+  $`0`.
+* {forward}`TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`: agreement up to sign below every cutoff
+  near every parameter gives agreement up to sign on a preconnected parameter space.
+* {forward}`TauCeti.IsEnergyFiltration.exists_mem_nhds_forall_sub_mem_or_add_mem`: limits along
+  finitely many pieces agreeing up to sign give agreement up to sign below every cutoff nearby.
+* {forward}`TauCeti.IsEnergyFiltration.eq_or_eq_neg_of_tendsto_nhdsWithin`: invariance up to sign
+  from the limits at every parameter.
 
 ## References
 
@@ -80,11 +84,11 @@ section CutoffInvariance
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Agreement up to sign below every cutoff, near every parameter, is agreement up to sign.**
-Let `F` be a decreasing family of subgroups of `M` meeting only in `0`, `S` a dense set of
-parameters in a preconnected space `X`, and `f : X → M`. Suppose that for every cutoff `c` every
-parameter, in `S` or not, has a neighbourhood whose points `y, z` in `S` satisfy
-`f y ≡ ± f z` modulo `F c`. Then `f b = ± f a` for all `a, b ∈ S`.
+/-- *Agreement up to sign below every cutoff, near every parameter, is agreement up to sign.* Let
+{lean}`F` be a decreasing family of subgroups of {lean}`M` meeting only in $`0`, {lean}`S` a dense
+set of parameters in a preconnected space {lean}`X`, and $`f : X \to M`. Suppose that for every
+cutoff $`c` every parameter, in {lean}`S` or not, has a neighbourhood whose points $`y, z` in
+{lean}`S` satisfy $`f y \equiv \pm f z` modulo $`F(c)`. Then $`f b = \pm f a` for all $`a, b \in S`.
 
 The sign may differ from one cutoff to the next and between pairs of parameters; only the final
 identity carries a single sign. This is how a quantity defined at the regular parameters of a
@@ -123,15 +127,15 @@ section TopologicalSpace
 
 variable [TopologicalSpace M]
 
-/-- An **energy filtration** of a topological additive group `M`: a decreasing family of subgroups
-`F c`, `c : ℝ`, which exhausts `M` and whose members form a basis of neighbourhoods of `0`.
-An element of `F c` has energy at least `c`. -/
+/-- An *energy filtration* of a topological additive group {lean}`M`: a decreasing family of
+subgroups $`F(c)`, $`c : \mathbb{R}`, which exhausts {lean}`M` and whose members form a basis of
+neighbourhoods of $`0`. An element of $`F(c)` has energy at least $`c`. -/
 structure IsEnergyFiltration (F : ℝ → AddSubgroup M) : Prop where
   /-- Raising the cutoff shrinks the subgroup. -/
   antitone : Antitone F
   /-- Every element has some finite energy. -/
   exists_mem (x : M) : ∃ c, x ∈ F c
-  /-- The subgroups `F c` form a basis of neighbourhoods of `0`. -/
+  /-- The subgroups $`F(c)` form a basis of neighbourhoods of $`0`. -/
   hasBasis_nhds_zero : (𝓝 (0 : M)).HasBasis (fun _ : ℝ ↦ True) fun c ↦ (F c : Set M)
 
 namespace IsEnergyFiltration
@@ -139,24 +143,24 @@ namespace IsEnergyFiltration
 variable {F : ℝ → AddSubgroup M} (hF : IsEnergyFiltration F)
 include hF
 
-/-- Each member of an energy filtration is a neighbourhood of `0`. -/
+/-- Each member of an energy filtration is a neighbourhood of $`0`. -/
 theorem mem_nhds_zero (c : ℝ) : (F c : Set M) ∈ 𝓝 (0 : M) :=
   hF.hasBasis_nhds_zero.mem_of_mem trivial
 
-/-- A family tends to `0` exactly when, for every cutoff `c`, it eventually has energy at
-least `c`. -/
+/-- A family tends to $`0` exactly when, for every cutoff $`c`, it eventually has energy at
+least $`c`. -/
 theorem tendsto_nhds_zero_iff {ι : Type*} {l : Filter ι} {f : ι → M} :
     Tendsto f l (𝓝 0) ↔ ∀ c, ∀ᶠ i in l, f i ∈ F c := by
   simp [hF.hasBasis_nhds_zero.tendsto_right_iff]
 
-/-- A family whose energies tend to infinity tends to `0`. -/
+/-- A family whose energies tend to infinity tends to $`0`. -/
 theorem tendsto_nhds_zero_of_mem {ι : Type*} {l : Filter ι} {f : ι → M} {e : ι → ℝ}
     (hf : ∀ i, f i ∈ F (e i)) (he : Tendsto e l atTop) : Tendsto f l (𝓝 0) :=
   hF.tendsto_nhds_zero_iff.2 fun c ↦
     (he.eventually_ge_atTop c).mono fun i hi ↦ hF.antitone hi (hf i)
 
-/-- In a `T₁` group the members of an energy filtration meet only in `0`: an element of every
-`F c` lies in every neighbourhood of `0`. -/
+/-- In a $`T_1` group the members of an energy filtration meet only in $`0`: an element of every
+$`F(c)` lies in every neighbourhood of $`0`. -/
 theorem iInf_eq_bot [T1Space M] : ⨅ c, F c = ⊥ :=
   SetLike.coe_injective <| by
     simpa [AddSubgroup.coe_iInf] using biInter_basis_nhds hF.hasBasis_nhds_zero
@@ -171,15 +175,15 @@ theorem isOpen (c : ℝ) : IsOpen (F c : Set M) :=
 theorem isClosed (c : ℝ) : IsClosed (F c : Set M) :=
   AddSubgroup.isClosed_of_isOpen _ (hF.isOpen c)
 
-/-- A topological group with an energy filtration is nonarchimedean: the open subgroups `F c`
-form a basis of neighbourhoods of `0`. -/
+/-- A topological group with an energy filtration is nonarchimedean: the open subgroups $`F(c)`
+form a basis of neighbourhoods of $`0`. -/
 theorem nonarchimedeanAddGroup : NonarchimedeanAddGroup M where
   is_nonarchimedean U hU := by
     obtain ⟨c, -, hc⟩ := hF.hasBasis_nhds_zero.mem_iff.1 hU
     exact ⟨⟨F c, hF.isOpen c⟩, hc⟩
 
-/-- **Infinite sums do not lower energy.** An infinite sum of elements of energy at least `c` has
-energy at least `c`, since `F c` is closed. -/
+/-- *Infinite sums do not lower energy.* An infinite sum of elements of energy at least {lean}`c`
+has energy at least {lean}`c`, since {lean}`F c` is closed. -/
 theorem tsum_mem {ι : Type*} {f : ι → M} {c : ℝ} (hf : ∀ i, f i ∈ F c) : ∑' i, f i ∈ F c :=
   _root_.tsum_mem (hF.isClosed c) hf
 
@@ -187,11 +191,11 @@ section CutoffInvariance
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Limits along the pieces of a neighbourhood agreeing up to sign give agreement up to sign
-below every cutoff.** Let `x` be a parameter near which the points of `S` lie in finitely many
-pieces `P j`, along each of which `f` tends to a limit `v j`, and suppose any two of these limits
-agree up to sign. Then for every cutoff `c`, the values of `f` at the points of `S` in some
-neighbourhood of `x` agree up to sign modulo `F c`.
+/-- *Limits along the pieces of a neighbourhood agreeing up to sign give agreement up to sign below
+every cutoff.* Let {lean}`x` be a parameter near which the points of {lean}`S` lie in finitely many
+pieces $`P(j)`, along each of which {lean}`f` tends to a limit $`v(j)`, and suppose any two of these
+limits agree up to sign. Then for every cutoff {lean}`c`, the values of {lean}`f` at the points of
+{lean}`S` in some neighbourhood of {lean}`x` agree up to sign modulo {lean}`F c`.
 
 At a regular parameter there is one piece, the limit being the value there. At an event the
 pieces are the regular parameters on either side of it, and the limits on the two sides are
@@ -215,18 +219,18 @@ theorem exists_mem_nhds_forall_sub_mem_or_add_mem {S : Set X} {f : X → M} {x :
   · exact Or.inl (by simpa [hjk] using sub_mem hy hz)
   · exact Or.inr (by convert add_mem hy hz using 1; rw [hjk]; abel)
 
-/-- **Invariance up to sign from the limits at every parameter.** Let `S` be a dense set of
-parameters in a preconnected space `X` and `f : X → M` a map into a `T₁` group with an energy
-filtration. Suppose that near every parameter the points of `S` lie in finitely many pieces, along
-each of which `f` has a limit, any two of these limits agreeing up to sign. Then `f b = ± f a` for
-all `a, b ∈ S`.
+/-- *Invariance up to sign from the limits at every parameter.* Let {lean}`S` be a dense set of
+parameters in a preconnected space {lean}`X` and $`f : X \to M` a map into a $`T_1` group with an
+energy filtration. Suppose that near every parameter the points of {lean}`S` lie in finitely many
+pieces, along each of which {lean}`f` has a limit, any two of these limits agreeing up to sign. Then
+$`f b = \pm f a` for all $`a, b \in S`.
 
-This is the invariance of a quantity defined at the regular parameters of a generic family, read
-off from its continuity between events and the identities relating its limits on the two sides of
-each event, on the whole parameter space at once
-(`TauCeti.IsEnergyFiltration.exists_mem_nhds_forall_sub_mem_or_add_mem`,
-`TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`). The events may accumulate: no induction over
-them, and no completeness of `M`, is used. -/
+This is the invariance of a quantity defined at the regular parameters of a generic family, read off
+from its continuity between events and the identities relating its limits on the two sides of each
+event, on the whole parameter space at once
+({name}`TauCeti.IsEnergyFiltration.exists_mem_nhds_forall_sub_mem_or_add_mem`,
+{name}`TauCeti.eq_or_eq_neg_of_forall_exists_mem_nhds`). The events may accumulate: no induction
+over them, and no completeness of {lean}`M`, is used. -/
 theorem eq_or_eq_neg_of_tendsto_nhdsWithin [T1Space M] [PreconnectedSpace X] {S : Set X}
     (hS : Dense S) {f : X → M}
     (h : ∀ x, ∃ (n : ℕ) (P : Fin n → Set X) (v : Fin n → M),
@@ -248,7 +252,7 @@ namespace IsEnergyFiltration
 
 variable [UniformSpace M] [IsUniformAddGroup M] [CompleteSpace M] {F : ℝ → AddSubgroup M}
 
-/-- **Convergence by energy.** On a complete group with an energy filtration, a family whose
+/-- *Convergence by energy.* On a complete group with an energy filtration, a family whose
 energies tend to infinity along the cofinite filter is unconditionally summable. -/
 theorem summable_of_mem (hF : IsEnergyFiltration F) {ι : Type*} {f : ι → M} {e : ι → ℝ}
     (hf : ∀ i, f i ∈ F (e i)) (he : Tendsto e cofinite atTop) : Summable f :=

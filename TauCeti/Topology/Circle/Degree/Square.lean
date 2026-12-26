@@ -11,96 +11,107 @@ public import TauCeti.Topology.Homotopy.Cube.Basic
 public import TauCeti.Topology.Homotopy.Cube.Radius
 
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a circle-valued map around the boundary of the square
 
-Let `Γ` be a map from the square `I^(Fin 2)` to the unit circle that is continuous on the boundary
-`∂I² = Cube.boundary (Fin 2)`. Running once counterclockwise around the boundary, starting from
-the corner `(0, 0)` (`TauCeti.squareBoundaryLoop`), turns `Γ` into a loop in the circle. Its
-degree is `TauCeti.squareBoundaryDegree Γ`. When the square is the sphere `I² / ∂I²` underlying
-the second homotopy group, this is the winding number of a clutching function along the boundary
-of the disc, which is how the first Chern number of a complex vector bundle over a sphere is read
-off.
+Let $`\Gamma` be a map from the square $`I^{\operatorname{Fin} 2}` to the unit circle that is
+continuous on the boundary $`\partial I^2`, that is {lean}`Cube.boundary (Fin 2)`. Running once
+counterclockwise around the boundary, starting from the corner $`(0, 0)`
+({forward}`TauCeti.squareBoundaryLoop`), turns $`\Gamma` into a loop in the circle. Its degree is
+{forward_lean}`TauCeti.squareBoundaryDegree Γ`. When the square is the sphere $`I^2 / \partial I^2`
+underlying the second homotopy group, this is the winding number of a clutching function along the
+boundary of the disc, which is how the first Chern number of a complex vector bundle over a sphere
+is read off.
 
-The degree only sees `Γ` on the boundary (`TauCeti.squareBoundaryDegree_congr`), and it has the
-laws of a winding number:
+The degree only sees $`\Gamma` on the boundary ({forward}`TauCeti.squareBoundaryDegree_congr`), and
+it has the laws of a winding number:
 
-* **products:** for `Γ` and `Γ'` continuous on the boundary,
-  `deg (Γ * Γ') = deg Γ + deg Γ'` (`TauCeti.squareBoundaryDegree_mul`), and hence
-  `deg (Γ ^ n) = n deg Γ` (`TauCeti.squareBoundaryDegree_pow`);
-* **inverses:** `deg Γ⁻¹ = -deg Γ` (`TauCeti.squareBoundaryDegree_inv`);
-* **maps defined on the whole square:** if `Γ` is continuous on all of `I²`, its boundary loop is
-  null-homotopic, so `deg Γ = 0` (`TauCeti.squareBoundaryDegree_eq_zero_of_continuous`), and
-  multiplying any map by `Γ` does not change its degree
-  (`TauCeti.squareBoundaryDegree_mul_of_continuous`);
-* **homotopy:** a family `H (τ, ·)`, `τ ∈ I`, continuous on `I × ∂I²`, has constant degree
-  (`TauCeti.squareBoundaryDegree_eq_of_homotopy`);
-* **transposition:** the transposition `(s, t) ↦ (t, s)` of the square
-  (`TauCeti.SingularCube.squareSwap`) runs the boundary clockwise, so
-  `deg (Γ ∘ swap) = -deg Γ` (`TauCeti.squareBoundaryDegree_comp_squareSwap`);
-* **reflection:** the reflection `(s, t) ↦ (1 - s, t)` of the square
-  (`TauCeti.SingularCube.squareReflect`) also runs the boundary clockwise, so
-  `deg (Γ ∘ reflect) = -deg Γ` (`TauCeti.squareBoundaryDegree_comp_squareReflect`);
-* **subdivision:** if `Γ` is also continuous on the vertical segment `s = 1/2`, the degree of `Γ`
-  is the sum of the degrees of its two halves, read through the affine maps
-  `TauCeti.cubeLeftHalf 0` and `TauCeti.cubeRightHalf 0` of `I²` onto `s ≤ 1/2` and `s ≥ 1/2`
-  (`TauCeti.squareBoundaryDegree_eq_add`). This is the subdivision along the first coordinate
-  that Mathlib uses to multiply classes of `π₂` (`GenLoop.transAt 0`).
+* *products:* for $`\Gamma` and $`\Gamma'` continuous on the boundary,
+  $`\deg (\Gamma \cdot \Gamma') = \deg \Gamma + \deg \Gamma'`
+  ({forward}`TauCeti.squareBoundaryDegree_mul`), and hence $`\deg (\Gamma^n) = n \deg \Gamma`
+  ({forward}`TauCeti.squareBoundaryDegree_pow`);
+* *inverses:* $`\deg \Gamma^{-1} = -\deg \Gamma` ({forward}`TauCeti.squareBoundaryDegree_inv`);
+* *maps defined on the whole square:* if $`\Gamma` is continuous on all of $`I^2`, its boundary loop
+  is null-homotopic, so $`\deg \Gamma = 0`
+  ({forward}`TauCeti.squareBoundaryDegree_eq_zero_of_continuous`), and multiplying any map by
+  $`\Gamma` does not change its degree ({forward}`TauCeti.squareBoundaryDegree_mul_of_continuous`);
+* *homotopy:* a family $`H (\tau, \cdot)`, $`\tau \in I`, continuous on $`I \times \partial I^2`,
+  has constant degree ({forward}`TauCeti.squareBoundaryDegree_eq_of_homotopy`);
+* *transposition:* the transposition $`(s, t) \mapsto (t, s)` of the square
+  ({name}`TauCeti.SingularCube.squareSwap`) runs the boundary clockwise, so
+  $`\deg (\Gamma \circ \operatorname{swap}) = -\deg \Gamma`
+  ({forward}`TauCeti.squareBoundaryDegree_comp_squareSwap`);
+* *reflection:* the reflection $`(s, t) \mapsto (1 - s, t)` of the square
+  ({name}`TauCeti.SingularCube.squareReflect`) also runs the boundary clockwise, so
+  $`\deg (\Gamma \circ \operatorname{reflect}) = -\deg \Gamma`
+  ({forward}`TauCeti.squareBoundaryDegree_comp_squareReflect`);
+* *subdivision:* if $`\Gamma` is also continuous on the vertical segment $`s = 1/2`, the degree of
+  $`\Gamma` is the sum of the degrees of its two halves, read through the affine maps
+  {lean}`TauCeti.cubeLeftHalf 0` and {lean}`TauCeti.cubeRightHalf 0` of $`I^2` onto $`s \le 1/2` and
+  $`s \ge 1/2` ({forward}`TauCeti.squareBoundaryDegree_eq_add`). This is the subdivision along the
+  first coordinate that Mathlib uses to multiply classes of $`\pi_2` ({name}`GenLoop.transAt` at
+  $`0`).
 
 The proofs read the degree as the sum of the angles swept along the four edges
-(`Circle.angleChange`): the shared edge `s = 1/2` of the two halves is run once in each
+({name}`Circle.angleChange`): the shared edge $`s = 1/2` of the two halves is run once in each
 direction and cancels.
 
-The basic map of nonzero degree is the direction `TauCeti.squareCenterDirection` of a point from
-the centre of the square, the point `c / ‖c‖` of the circle for its offset
-`c = (s - 1/2) + (t - 1/2) i` from the centre (`TauCeti.squareCenterOffset`). Its degree is `1`
-(`TauCeti.squareBoundaryDegree_squareCenterDirection`): along each edge the direction sweeps a
-quarter turn, as the arguments of the corners `(±1 ± i) / 2` show.
+The basic map of nonzero degree is the direction {forward}`TauCeti.squareCenterDirection` of a point
+from the centre of the square, the point $`c / \|c\|` of the circle for its offset
+$`c = (s - 1/2) + (t - 1/2) i` from the centre ({forward}`TauCeti.squareCenterOffset`). Its degree
+is $`1` ({forward}`TauCeti.squareBoundaryDegree_squareCenterDirection`): along each edge the
+direction sweeps a quarter turn, as the arguments of the corners $`(\pm1 \pm i) / 2` show.
 
 ## Main definitions
 
-* `TauCeti.squareBoundaryLoop`: the boundary of the square as a loop based at `(0, 0)`.
-* `TauCeti.squareBoundaryDegree`: the degree of a circle-valued map around the boundary.
-* `TauCeti.squareCenterOffset`, `TauCeti.squareCenterDirection`: the offset of a point of the
-  square from the centre, as a complex number, and its direction.
+* {forward}`TauCeti.squareBoundaryLoop`: the boundary of the square as a loop based at $`(0, 0)`.
+* {forward}`TauCeti.squareBoundaryDegree`: the degree of a circle-valued map around the boundary.
+* {forward}`TauCeti.squareCenterOffset`, {forward}`TauCeti.squareCenterDirection`: the offset of a
+  point of the square from the centre, as a complex number, and its direction.
 
 ## Main results
 
-* `TauCeti.continuousOn_boundary_of_edges`: a map on `P × I²` continuous on each closed edge of
-  the square is continuous on `P × ∂I²`.
-* `TauCeti.exists_continuousOn_boundary_of_edges`: functions continuous on the four edges of the
-  square and agreeing at the corners glue to a function continuous on `∂I²`.
-* `TauCeti.squareBoundaryDegree_eq_degree`: the degree is that of the loop `Γ ∘ ∂I²`.
-* `TauCeti.squareBoundaryDegree_mul_two_pi_eq_sweptAngle`: `2π` times the degree from the angles
-  swept along the four edges.
-* `TauCeti.squareBoundaryDegree_congr`, `TauCeti.squareBoundaryDegree_mul`,
-  `TauCeti.squareBoundaryDegree_pow`, `TauCeti.squareBoundaryDegree_inv`,
-  `TauCeti.squareBoundaryDegree_eq_zero_of_continuous`,
-  `TauCeti.squareBoundaryDegree_mul_of_continuous`,
-  `TauCeti.squareBoundaryDegree_eq_of_homotopy`, `TauCeti.squareBoundaryDegree_comp_squareSwap`,
-  `TauCeti.squareBoundaryDegree_comp_squareReflect`,
-  `TauCeti.squareBoundaryDegree_eq_add`: the laws above.
-* `TauCeti.SingularCube.squareSwap_mem_boundary`: the transposition `(s, t) ↦ (t, s)` of the
-  square preserves its boundary.
-* `TauCeti.SingularCube.squareReflect_mem_boundary`: so does the reflection `(s, t) ↦ (1 - s, t)`.
-* `TauCeti.mapsTo_cubeLeftHalf`, `TauCeti.mapsTo_cubeRightHalf`: the affine maps onto the two
-  halves send the boundary of the square into the boundary and the segment `s = 1/2`.
-* `TauCeti.squareBoundaryDegree_mul_two_pi_eq`: the degree read from continuous lifts of `Γ`
-  along the four edges.
-* `TauCeti.squareBoundaryDegree_mul_two_pi_eq_of_edges`: a map constant on three edges and
-  equal to `g` on the fourth has the winding of `g` as its degree.
-* `TauCeti.squareBoundaryDegree_eq_zero_of_periodic`: a map that agrees on opposite edges, so
-  that it factors through the torus, has degree `0`.
-* `TauCeti.squareBoundaryDegree_mul_two_pi_eq_sweptAngle_sub`: a map that agrees on the top and
-  bottom edges has the angle swept along the right edge minus that along the left edge as `2π`
-  times its degree.
-* `TauCeti.squareBoundaryDegree_squareCenterDirection`: the direction from the centre has
-  degree `1`.
+* {forward}`TauCeti.continuousOn_boundary_of_edges`: a map on $`P \times I^2` continuous on each
+  closed edge of the square is continuous on $`P \times \partial I^2`.
+* {forward}`TauCeti.exists_continuousOn_boundary_of_edges`: functions continuous on the four edges
+  of the square and agreeing at the corners glue to a function continuous on $`\partial I^2`.
+* {forward}`TauCeti.squareBoundaryDegree_eq_degree`: the degree is that of the loop
+  $`\Gamma \circ \partial I^2`.
+* {forward}`TauCeti.squareBoundaryDegree_mul_two_pi_eq_sweptAngle`: $`2\pi` times the degree from
+  the angles swept along the four edges.
+* {forward}`TauCeti.squareBoundaryDegree_congr`, {forward}`TauCeti.squareBoundaryDegree_mul`,
+  {forward}`TauCeti.squareBoundaryDegree_pow`, {forward}`TauCeti.squareBoundaryDegree_inv`,
+  {forward}`TauCeti.squareBoundaryDegree_eq_zero_of_continuous`,
+  {forward}`TauCeti.squareBoundaryDegree_mul_of_continuous`,
+  {forward}`TauCeti.squareBoundaryDegree_eq_of_homotopy`,
+  {forward}`TauCeti.squareBoundaryDegree_comp_squareSwap`,
+  {forward}`TauCeti.squareBoundaryDegree_comp_squareReflect`,
+  {forward}`TauCeti.squareBoundaryDegree_eq_add`: the laws above.
+* {forward}`TauCeti.SingularCube.squareSwap_mem_boundary`: the transposition
+  $`(s, t) \mapsto (t, s)` of the square preserves its boundary.
+* {forward}`TauCeti.SingularCube.squareReflect_mem_boundary`: so does the reflection
+  $`(s, t) \mapsto (1 - s, t)`.
+* {forward}`TauCeti.mapsTo_cubeLeftHalf`, {forward}`TauCeti.mapsTo_cubeRightHalf`: the affine maps
+  onto the two halves send the boundary of the square into the boundary and the segment $`s = 1/2`.
+* {forward}`TauCeti.squareBoundaryDegree_mul_two_pi_eq`: the degree read from continuous lifts of
+  $`\Gamma` along the four edges.
+* {forward}`TauCeti.squareBoundaryDegree_mul_two_pi_eq_of_edges`: a map constant on three edges and
+  equal to $`g` on the fourth has the winding of $`g` as its degree.
+* {forward}`TauCeti.squareBoundaryDegree_eq_zero_of_periodic`: a map that agrees on opposite edges,
+  so that it factors through the torus, has degree $`0`.
+* {forward}`TauCeti.squareBoundaryDegree_mul_two_pi_eq_sweptAngle_sub`: a map that agrees on the top
+  and bottom edges has the angle swept along the right edge minus that along the left edge as
+  $`2\pi` times its degree.
+* {forward}`TauCeti.squareBoundaryDegree_squareCenterDirection`: the direction from the centre has
+  degree $`1`.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, Section 1.2 (clutching functions and the winding
+* A. Hatcher, _Vector Bundles and K-Theory_, Section 1.2 (clutching functions and the winding
   number of a map from the boundary of a disc to the circle).
 -/
 
@@ -115,28 +126,28 @@ namespace TauCeti
 
 /-! ### The boundary loop -/
 
-/-- The bottom edge `s ↦ (s, 0)` of the square. -/
+/-- The bottom edge $`s \mapsto (s, 0)` of the square. -/
 private def squareBottom : Path (![0, 0] : Fin 2 → I) ![1, 0] where
   toFun s := ![s, 0]
   continuous_toFun := by fun_prop
   source' := rfl
   target' := rfl
 
-/-- The right edge `t ↦ (1, t)` of the square. -/
+/-- The right edge $`t \mapsto (1, t)` of the square. -/
 private def squareRight : Path (![1, 0] : Fin 2 → I) ![1, 1] where
   toFun t := ![1, t]
   continuous_toFun := by fun_prop
   source' := rfl
   target' := rfl
 
-/-- The top edge `s ↦ (s, 1)` of the square. -/
+/-- The top edge $`s \mapsto (s, 1)` of the square. -/
 private def squareTop : Path (![0, 1] : Fin 2 → I) ![1, 1] where
   toFun s := ![s, 1]
   continuous_toFun := by fun_prop
   source' := rfl
   target' := rfl
 
-/-- The left edge `t ↦ (0, t)` of the square. -/
+/-- The left edge $`t \mapsto (0, t)` of the square. -/
 private def squareLeft : Path (![0, 0] : Fin 2 → I) ![0, 1] where
   toFun t := ![0, t]
   continuous_toFun := by fun_prop
@@ -159,9 +170,9 @@ private theorem range_squareLeft : range squareLeft ⊆ Cube.boundary (Fin 2) :=
   rintro _ ⟨t, rfl⟩
   exact ⟨0, Or.inl rfl⟩
 
-/-- The boundary of the square `I^(Fin 2)` as a loop based at the corner `(0, 0)`, run once
-counterclockwise: along the bottom edge, up the right edge, back along the top edge and down the
-left edge. -/
+/-- The boundary of the square $`I^{\operatorname{Fin} 2}` as a loop based at the corner $`(0, 0)`,
+run once counterclockwise: along the bottom edge, up the right edge, back along the top edge and
+down the left edge. -/
 def squareBoundaryLoop : Path (![0, 0] : Fin 2 → I) ![0, 0] :=
   squareBottom.trans (squareRight.trans (squareTop.symm.trans squareLeft.symm))
 
@@ -170,9 +181,9 @@ theorem range_squareBoundaryLoop_subset : range squareBoundaryLoop ⊆ Cube.boun
   simp only [squareBoundaryLoop, Path.trans_range, Path.symm_range, union_subset_iff]
   exact ⟨range_squareBottom, range_squareRight, range_squareTop, range_squareLeft⟩
 
-/-- **Continuity along the boundary, edge by edge.** A map on `P × I²`, for a parameter space `P`,
-that is continuous on each of the four closed edges `y₁ = 0`, `y₀ = 0`, `y₀ = 1` and `y₁ = 1` of
-the square is continuous on `P × ∂I²`. -/
+/-- *Continuity along the boundary, edge by edge.* A map on $`P \times I^2`, for a parameter space
+{lean}`P`, that is continuous on each of the four closed edges $`y_1 = 0`, $`y_0 = 0`, $`y_0 = 1`
+and $`y_1 = 1` of the square is continuous on $`P \times \partial I^2`. -/
 theorem continuousOn_boundary_of_edges {P Z : Type*} [TopologicalSpace P] [TopologicalSpace Z]
     {g : P × (Fin 2 → I) → Z} (hB : ContinuousOn g {q | q.2 1 = 0})
     (hL : ContinuousOn g {q | q.2 0 = 0}) (hR : ContinuousOn g {q | q.2 0 = 1})
@@ -186,10 +197,10 @@ theorem continuousOn_boundary_of_edges {P Z : Type*} [TopologicalSpace P] [Topol
   rintro q ⟨-, i, hi⟩
   fin_cases i <;> rcases hi with hi | hi <;> simp_all
 
-/-- **Gluing along the edges of the square.** Functions `fB`, `fL`, `fR` and `fT` continuous on
-the bottom edge `s ↦ (s, 0)`, the left edge `t ↦ (0, t)`, the right edge `t ↦ (1, t)` and the top
-edge `s ↦ (s, 1)` of the square, agreeing at the four corners, are the restrictions of one function
-continuous on the boundary `∂I²`. -/
+/-- *Gluing along the edges of the square.* Functions {lean}`fB`, {lean}`fL`, {lean}`fR` and
+{lean}`fT` continuous on the bottom edge $`s \mapsto (s, 0)`, the left edge $`t \mapsto (0, t)`, the
+right edge $`t \mapsto (1, t)` and the top edge $`s \mapsto (s, 1)` of the square, agreeing at the
+four corners, are the restrictions of one function continuous on the boundary $`\partial I^2`. -/
 theorem exists_continuousOn_boundary_of_edges {Z : Type*} [TopologicalSpace Z]
     {fB fL fR fT : I → Z} (hB : Continuous fB) (hL : Continuous fL) (hR : Continuous fR)
     (hT : Continuous fT) (h₀₀ : fB 0 = fL 0) (h₁₀ : fB 1 = fR 0) (h₀₁ : fL 1 = fT 0)
@@ -225,10 +236,10 @@ theorem exists_continuousOn_boundary_of_edges {Z : Type*} [TopologicalSpace Z]
 /-! ### The degree around the boundary -/
 
 open Classical in
-/-- The **degree of a circle-valued map around the boundary of the square**: the degree of the
-loop `t ↦ Γ (∂I² t)` obtained by running once counterclockwise around the boundary of the square
-`I^(Fin 2)` (`TauCeti.squareBoundaryLoop`). It is defined when `Γ` is continuous on the boundary,
-and is `0` otherwise. -/
+/-- The *degree of a circle-valued map around the boundary of the square*: the degree of the loop
+$`t \mapsto \Gamma(\partial I^2(t))` obtained by running once counterclockwise around the boundary
+of the square $`I^{\operatorname{Fin} 2}` ({name}`TauCeti.squareBoundaryLoop`). It is defined when
+{lean}`Γ` is continuous on the boundary, and is $`0` otherwise. -/
 def squareBoundaryDegree (Γ : (Fin 2 → I) → Circle) : ℤ :=
   if h : ContinuousOn Γ (Cube.boundary (Fin 2)) then
     Circle.degree (squareBoundaryLoop.map' (h.mono range_squareBoundaryLoop_subset))
@@ -236,14 +247,14 @@ def squareBoundaryDegree (Γ : (Fin 2 → I) → Circle) : ℤ :=
 
 variable {Γ Γ' : (Fin 2 → I) → Circle}
 
-/-- For a map continuous on the boundary of the square, `TauCeti.squareBoundaryDegree` is the
+/-- For a map continuous on the boundary of the square, {name}`TauCeti.squareBoundaryDegree` is the
 degree of its boundary loop. -/
 theorem squareBoundaryDegree_eq_degree (h : ContinuousOn Γ (Cube.boundary (Fin 2))) :
     squareBoundaryDegree Γ =
       Circle.degree (squareBoundaryLoop.map' (h.mono range_squareBoundaryLoop_subset)) :=
   dite_eq_left h
 
-/-- A map that is not continuous on the boundary of the square is given degree `0`. -/
+/-- A map that is not continuous on the boundary of the square is given degree $`0`. -/
 theorem squareBoundaryDegree_of_not_continuousOn (h : ¬ContinuousOn Γ (Cube.boundary (Fin 2))) :
     squareBoundaryDegree Γ = 0 :=
   dite_eq_right h
@@ -258,13 +269,13 @@ theorem squareBoundaryDegree_congr (h : EqOn Γ Γ' (Cube.boundary (Fin 2))) :
   · have hΓ' : ¬ContinuousOn Γ' (Cube.boundary (Fin 2)) := fun hΓ' ↦ hΓ (hΓ'.congr h)
     rw [squareBoundaryDegree_of_not_continuousOn hΓ, squareBoundaryDegree_of_not_continuousOn hΓ']
 
-/-- A constant map has degree `0` around the boundary of the square. -/
+/-- A constant map has degree $`0` around the boundary of the square. -/
 @[simp]
 theorem squareBoundaryDegree_const (c : Circle) : squareBoundaryDegree (fun _ ↦ c) = 0 := by
   rw [squareBoundaryDegree_eq_degree continuousOn_const, ← Circle.degree_refl c]
   exact Circle.degree_congr _ _ fun _ ↦ rfl
 
-/-- **Products.** The degree around the boundary of the square of a pointwise product of maps
+/-- *Products.* The degree around the boundary of the square of a pointwise product of maps
 continuous on the boundary is the sum of their degrees. -/
 theorem squareBoundaryDegree_mul (hΓ : ContinuousOn Γ (Cube.boundary (Fin 2)))
     (hΓ' : ContinuousOn Γ' (Cube.boundary (Fin 2))) :
@@ -273,8 +284,8 @@ theorem squareBoundaryDegree_mul (hΓ : ContinuousOn Γ (Cube.boundary (Fin 2)))
     squareBoundaryDegree_eq_degree hΓ', ← Circle.degree_mul]
   exact Circle.degree_congr _ _ fun _ ↦ rfl
 
-/-- **Powers.** The degree around the boundary of the square of the `n`-th power of a map
-continuous on the boundary is `n` times its degree. -/
+/-- *Powers.* The degree around the boundary of the square of the {lean}`n`-th power of a map
+continuous on the boundary is {lean}`n` times its degree. -/
 theorem squareBoundaryDegree_pow (hΓ : ContinuousOn Γ (Cube.boundary (Fin 2))) (n : ℕ) :
     squareBoundaryDegree (Γ ^ n) = n * squareBoundaryDegree Γ := by
   induction n with
@@ -284,9 +295,9 @@ theorem squareBoundaryDegree_pow (hΓ : ContinuousOn Γ (Cube.boundary (Fin 2)))
     push_cast
     ring
 
-/-- **Inverses.** The degree around the boundary of the square of the pointwise inverse of a map
-is the negative of its degree. No continuity is assumed: if `Γ` is not continuous on the boundary,
-neither is `Γ⁻¹`, and both degrees are `0`. -/
+/-- *Inverses.* The degree around the boundary of the square of the pointwise inverse of a map is
+the negative of its degree. No continuity is assumed: if {lean}`Γ` is not continuous on the
+boundary, neither is $`\Gamma^{-1}`, and both degrees are $`0`. -/
 @[simp]
 theorem squareBoundaryDegree_inv : squareBoundaryDegree Γ⁻¹ = -squareBoundaryDegree Γ := by
   by_cases hΓ : ContinuousOn Γ (Cube.boundary (Fin 2))
@@ -296,8 +307,8 @@ theorem squareBoundaryDegree_inv : squareBoundaryDegree Γ⁻¹ = -squareBoundar
   · rw [squareBoundaryDegree_of_not_continuousOn hΓ,
       squareBoundaryDegree_of_not_continuousOn fun h ↦ hΓ (by simpa using h.inv), neg_zero]
 
-/-- **Homotopy invariance.** If `H` is continuous on `I × ∂I²`, the maps `H (0, ·)` and
-`H (1, ·)` have the same degree around the boundary of the square. -/
+/-- *Homotopy invariance.* If {lean}`H` is continuous on $`I \times \partial I^2`, the maps
+$`H (0, \cdot)` and $`H (1, \cdot)` have the same degree around the boundary of the square. -/
 theorem squareBoundaryDegree_eq_of_homotopy {H : I × (Fin 2 → I) → Circle}
     (hH : ContinuousOn H (univ ×ˢ Cube.boundary (Fin 2))) :
     squareBoundaryDegree (fun y ↦ H (0, y)) = squareBoundaryDegree (fun y ↦ H (1, y)) := by
@@ -311,7 +322,7 @@ theorem squareBoundaryDegree_eq_of_homotopy {H : I × (Fin 2 → I) → Circle}
   exact Circle.degree_eq_of_homotopy _ _ ⟨_, hcont⟩ (fun _ ↦ rfl) (fun _ ↦ rfl)
     fun τ ↦ by simp
 
-/-- **Maps on the whole square.** A map continuous on the whole square has degree `0` around its
+/-- *Maps on the whole square.* A map continuous on the whole square has degree $`0` around its
 boundary: its boundary loop contracts within the image of the square. -/
 theorem squareBoundaryDegree_eq_zero_of_continuous (h : Continuous Γ) :
     squareBoundaryDegree Γ = 0 := by
@@ -322,9 +333,9 @@ theorem squareBoundaryDegree_eq_zero_of_continuous (h : Continuous Γ) :
     ContinuousMap.const_apply, ContinuousMap.id_apply, squareBoundaryDegree_const] at hH
   exact hH.symm
 
-/-- **Factors defined on the whole square.** Multiplying by a map continuous on the whole square
-does not change the degree around the boundary. No continuity of `Γ` is assumed: if `Γ` is not
-continuous on the boundary, neither is the product, and both degrees are `0`. -/
+/-- *Factors defined on the whole square.* Multiplying by a map continuous on the whole square does
+not change the degree around the boundary. No continuity of {lean}`Γ` is assumed: if {lean}`Γ` is
+not continuous on the boundary, neither is the product, and both degrees are $`0`. -/
 theorem squareBoundaryDegree_mul_of_continuous (hΓ' : Continuous Γ') :
     squareBoundaryDegree (Γ * Γ') = squareBoundaryDegree Γ := by
   by_cases hΓ : ContinuousOn Γ (Cube.boundary (Fin 2))
@@ -343,8 +354,8 @@ private theorem square_ext {y z : Fin 2 → I} (h₀ : (y 0 : ℝ) = z 0) (h₁ 
   fin_cases i
   exacts [h₀, h₁]
 
-/-- The affine map of the square onto its left half `s ≤ 1/2` maps the boundary of the square into
-the boundary together with the vertical segment `s = 1/2`. -/
+/-- The affine map of the square onto its left half $`s \le 1/2` maps the boundary of the square
+into the boundary together with the vertical segment $`s = 1/2`. -/
 theorem mapsTo_cubeLeftHalf :
     MapsTo (cubeLeftHalf (0 : Fin 2)) (Cube.boundary (Fin 2))
       (Cube.boundary (Fin 2) ∪ {y | (y 0 : ℝ) = 1 / 2}) := by
@@ -355,8 +366,8 @@ theorem mapsTo_cubeLeftHalf :
   · exact Or.inr (by simp [hi])
   · exact Or.inl ⟨1, by simpa using hi⟩
 
-/-- The affine map of the square onto its right half `s ≥ 1/2` maps the boundary of the square into
-the boundary together with the vertical segment `s = 1/2`. -/
+/-- The affine map of the square onto its right half $`s \ge 1/2` maps the boundary of the square
+into the boundary together with the vertical segment $`s = 1/2`. -/
 theorem mapsTo_cubeRightHalf :
     MapsTo (cubeRightHalf (0 : Fin 2)) (Cube.boundary (Fin 2))
       (Cube.boundary (Fin 2) ∪ {y | (y 0 : ℝ) = 1 / 2}) := by
@@ -367,7 +378,7 @@ theorem mapsTo_cubeRightHalf :
   · exact Or.inl ⟨0, Or.inr (Subtype.ext (by norm_num [hi]))⟩
   · exact Or.inl ⟨1, by simpa using hi⟩
 
-/-- The angle swept by a map along a path of the square on which it is continuous, and `0` when it
+/-- The angle swept by a map along a path of the square on which it is continuous, and $`0` when it
 is not continuous there. -/
 private def pathAngle {a b : Fin 2 → I} (γ : Path a b) (Γ : (Fin 2 → I) → Circle) : ℝ :=
   open Classical in
@@ -386,7 +397,7 @@ private theorem pathAngle_congr {a b a' b' : Fin 2 → I} (γ : Path a b) (γ' :
   exact Circle.angleChange_congr _ _ hγ
 
 /-- The degree around the boundary of the square is the sum of the angles swept along the bottom
-and right edges minus those swept along the top and left edges, over `2π`. -/
+and right edges minus those swept along the top and left edges, over $`2\pi`. -/
 private theorem squareBoundaryDegree_mul_two_pi (h : ContinuousOn Γ (Cube.boundary (Fin 2))) :
     (squareBoundaryDegree Γ : ℝ) * (2 * Real.pi) = pathAngle squareBottom Γ +
       pathAngle squareRight Γ - pathAngle squareTop Γ - pathAngle squareLeft Γ := by
@@ -404,18 +415,19 @@ private theorem squareBoundaryDegree_mul_two_pi (h : ContinuousOn Γ (Cube.bound
     split_ifs <;> rfl
 
 /-- Along a path of the square, the angle swept by a map is the change of any continuous lift of
-it along `Circle.exp`. -/
+it along {name}`Circle.exp`. -/
 private theorem pathAngle_eq_sub {a b : Fin 2 → I} (γ : Path a b) (h : ContinuousOn Γ (range γ))
     {θ : I → ℝ} (hθ : Continuous θ) (hθΓ : ∀ t, Circle.exp (θ t) = Γ (γ t)) :
     pathAngle γ Γ = θ 1 - θ 0 := by
   rw [pathAngle_eq γ h]
   exact Circle.angleChange_eq_sub _ hθ hθΓ
 
-/-- **The degree from lifts along the edges.** If `Γ` is continuous on the boundary of the square,
-and `θB`, `θR`, `θT`, `θL` are continuous lifts along `Circle.exp` of `Γ` on the bottom edge
-`s ↦ (s, 0)`, the right edge `t ↦ (1, t)`, the top edge `s ↦ (s, 1)` and the left edge `t ↦ (0, t)`,
-then `2π` times the degree of `Γ` around the boundary is the change of `θB` plus that of `θR`
-minus those of `θT` and `θL`. -/
+/-- *The degree from lifts along the edges.* If {lean}`Γ` is continuous on the boundary of the
+square, and {lean}`θB`, {lean}`θR`, {lean}`θT`, {lean}`θL` are continuous lifts along
+{name}`Circle.exp` of {lean}`Γ` on the bottom edge $`s \mapsto (s, 0)`, the right edge
+$`t \mapsto (1, t)`, the top edge $`s \mapsto (s, 1)` and the left edge $`t \mapsto (0, t)`, then
+$`2\pi` times the degree of {lean}`Γ` around the boundary is the change of {lean}`θB` plus that of
+{lean}`θR` minus those of {lean}`θT` and {lean}`θL`. -/
 theorem squareBoundaryDegree_mul_two_pi_eq (h : ContinuousOn Γ (Cube.boundary (Fin 2)))
     {θB θR θT θL : I → ℝ} (hθB : Continuous θB) (hθR : Continuous θR) (hθT : Continuous θT)
     (hθL : Continuous θL) (hB : ∀ s, Circle.exp (θB s) = Γ ![s, 0])
@@ -429,9 +441,11 @@ theorem squareBoundaryDegree_mul_two_pi_eq (h : ContinuousOn Γ (Cube.boundary (
     pathAngle_eq_sub squareTop (h.mono range_squareTop) hθT hT,
     pathAngle_eq_sub squareLeft (h.mono range_squareLeft) hθL hL]
 
-/-- The degree around the boundary of the square of a circle-valued map that is constant, equal
-to `c`, on the bottom, top and left edges and equal to `g t` on the right edge, is the winding of
-`g`: `2π` times it is `θ 1 - θ 0` for every continuous lift `θ` of `g`. -/
+/-- The degree around the boundary of the square of a circle-valued map that is constant, equal to
+{lean}`c`, on the bottom, top and left edges and equal to $`g(t)` on the right edge, is the winding
+of {lean}`g`: $`2\pi` times it is {lean}`θ 1 - θ 0` for every continuous lift {lean}`θ` of
+{lean}`g`.
+-/
 theorem squareBoundaryDegree_mul_two_pi_eq_of_edges (hΓ : ContinuousOn Γ (Cube.boundary (Fin 2)))
     {c : Circle} {g : I → Circle} (hB : ∀ s, Γ ![s, 0] = c) (hT : ∀ s, Γ ![s, 1] = c)
     (hL : ∀ t, Γ ![0, t] = c) (hR : ∀ t, Γ ![1, t] = g t) {θ : I → ℝ}
@@ -445,7 +459,7 @@ theorem squareBoundaryDegree_mul_two_pi_eq_of_edges (hΓ : ContinuousOn Γ (Cube
     (fun t ↦ by rw [hL, hθc])]
   ring
 
-/-- Along a horizontal edge, the angle swept by `Γ` is the sum of the angles swept by its two
+/-- Along a horizontal edge, the angle swept by {lean}`Γ` is the sum of the angles swept by its two
 halves. -/
 private theorem pathAngle_horizontal_eq_add {a b : Fin 2 → I} (γ : Path a b) (c : I)
     (hγ : ∀ s, γ s = ![s, c]) (h : ContinuousOn Γ (Cube.boundary (Fin 2) ∪ {y | (y 0 : ℝ) = 1 / 2}))
@@ -461,17 +475,18 @@ private theorem pathAngle_horizontal_eq_add {a b : Fin 2 → I} (γ : Path a b) 
     simp only [Path.map', Path.coe_mk_mk, comp_apply, hγ] <;>
     exact congrArg Γ (square_ext (by simp [ht]) (by simp))
 
-/-- An integer is the degree of `Γ` around the boundary of the square once its multiple of `2π`
-is the multiple `squareBoundaryDegree Γ * 2π`. -/
+/-- An integer is the degree of {lean}`Γ` around the boundary of the square once its multiple of
+$`2\pi` is the multiple $`\operatorname{squareBoundaryDegree}(\Gamma) \cdot 2\pi`. -/
 private theorem squareBoundaryDegree_eq_of_mul_two_pi {n : ℤ}
     (h : (squareBoundaryDegree Γ : ℝ) * (2 * Real.pi) = n * (2 * Real.pi)) :
     squareBoundaryDegree Γ = n := by
   exact_mod_cast mul_right_cancel₀ (by positivity : (2 * Real.pi : ℝ) ≠ 0) h
 
-/-- **Maps that agree on opposite edges.** If `Γ` is continuous on the boundary of the square and
-takes the same values on opposite edges, `Γ (1, t) = Γ (0, t)` and `Γ (s, 1) = Γ (s, 0)`, so that
-it factors through the torus obtained by identifying them, then its degree around the boundary is
-`0`: the boundary loop runs along each of the two circles of the torus once in each direction. -/
+/-- *Maps that agree on opposite edges.* If {lean}`Γ` is continuous on the boundary of the square
+and takes the same values on opposite edges, $`\Gamma (1, t) = \Gamma (0, t)` and
+$`\Gamma (s, 1) = \Gamma (s, 0)`, so that it factors through the torus obtained by identifying them,
+then its degree around the boundary is $`0`: the boundary loop runs along each of the two circles of
+the torus once in each direction. -/
 theorem squareBoundaryDegree_eq_zero_of_periodic (h : ContinuousOn Γ (Cube.boundary (Fin 2)))
     (hR : ∀ t, Γ ![1, t] = Γ ![0, t]) (hT : ∀ s, Γ ![s, 1] = Γ ![s, 0]) :
     squareBoundaryDegree Γ = 0 := by
@@ -485,10 +500,10 @@ theorem squareBoundaryDegree_eq_zero_of_periodic (h : ContinuousOn Γ (Cube.boun
   push_cast
   ring
 
-/-- **The degree from the angles swept along the edges.** If `Γ` is continuous on the boundary of
-the square, `2π` times its degree around the boundary is the angle it sweeps along the bottom edge
-`s ↦ (s, 0)` and the right edge `t ↦ (1, t)` minus the angles it sweeps along the top edge
-`s ↦ (s, 1)` and the left edge `t ↦ (0, t)`. -/
+/-- *The degree from the angles swept along the edges.* If {lean}`Γ` is continuous on the boundary
+of the square, $`2\pi` times its degree around the boundary is the angle it sweeps along the bottom
+edge $`s \mapsto (s, 0)` and the right edge $`t \mapsto (1, t)` minus the angles it sweeps along the
+top edge $`s \mapsto (s, 1)` and the left edge $`t \mapsto (0, t)`. -/
 theorem squareBoundaryDegree_mul_two_pi_eq_sweptAngle (h : ContinuousOn Γ (Cube.boundary (Fin 2))) :
     (squareBoundaryDegree Γ : ℝ) * (2 * Real.pi) =
       Circle.sweptAngle (fun s ↦ Γ ![s, 0]) + Circle.sweptAngle (fun t ↦ Γ ![1, t]) -
@@ -503,11 +518,11 @@ theorem squareBoundaryDegree_mul_two_pi_eq_sweptAngle (h : ContinuousOn Γ (Cube
     (h.comp_continuous (by fun_prop) fun _ ↦ ⟨0, Or.inl rfl⟩)
   rw [squareBoundaryDegree_mul_two_pi_eq h hθB hθR hθT hθL hθBΓ hθRΓ hθTΓ hθLΓ, hB, hR, hT, hL]
 
-/-- **Maps that agree on the top and bottom edges.** If `Γ` is continuous on the boundary of the
-square and `Γ (s, 1) = Γ (s, 0)`, so that it factors through the boundary of the cylinder obtained
-by identifying these edges, then `2π` times its degree around the boundary is the angle swept along
-the right edge minus the angle swept along the left edge: the boundary loop runs along the seam
-once in each direction. -/
+/-- *Maps that agree on the top and bottom edges.* If {lean}`Γ` is continuous on the boundary of the
+square and $`\Gamma (s, 1) = \Gamma (s, 0)`, so that it factors through the boundary of the cylinder
+obtained by identifying these edges, then $`2\pi` times its degree around the boundary is the angle
+swept along the right edge minus the angle swept along the left edge: the boundary loop runs along
+the seam once in each direction. -/
 theorem squareBoundaryDegree_mul_two_pi_eq_sweptAngle_sub
     (h : ContinuousOn Γ (Cube.boundary (Fin 2))) (hT : ∀ s, Γ ![s, 1] = Γ ![s, 0]) :
     (squareBoundaryDegree Γ : ℝ) * (2 * Real.pi) =
@@ -517,8 +532,8 @@ theorem squareBoundaryDegree_mul_two_pi_eq_sweptAngle_sub
   simp only [hT]
   ring
 
-/-- **Subdivision.** If `Γ` is continuous on the boundary of the square and on the vertical
-segment `s = 1/2`, its degree around the boundary is the sum of the degrees of its restrictions
+/-- *Subdivision.* If {lean}`Γ` is continuous on the boundary of the square and on the vertical
+segment $`s = 1/2`, its degree around the boundary is the sum of the degrees of its restrictions
 to the left and right halves of the square. -/
 theorem squareBoundaryDegree_eq_add
     (h : ContinuousOn Γ (Cube.boundary (Fin 2) ∪ {y | (y 0 : ℝ) = 1 / 2})) :
@@ -557,15 +572,16 @@ theorem squareBoundaryDegree_eq_add
 
 /-! ### The transposition of the square -/
 
-/-- The transposition `(s, t) ↦ (t, s)` of the square preserves its boundary. -/
+/-- The transposition $`(s, t) \mapsto (t, s)` of the square preserves its boundary. -/
 theorem SingularCube.squareSwap_mem_boundary {y : Fin 2 → I} :
     SingularCube.squareSwap y ∈ Cube.boundary (Fin 2) ↔ y ∈ Cube.boundary (Fin 2) :=
   ⟨fun ⟨i, hi⟩ ↦ ⟨Equiv.swap 0 1 i, by simpa using hi⟩,
     fun ⟨i, hi⟩ ↦ ⟨Equiv.swap 0 1 i, by simpa using hi⟩⟩
 
-/-- **The transposition of the square reverses the degree.** For `Γ` on the square, the degree of
-`(s, t) ↦ Γ (t, s)` around the boundary is minus that of `Γ`: the transposition runs the boundary
-loop clockwise, through the left edge, the top edge, the right edge and the bottom edge. -/
+/-- *The transposition of the square reverses the degree.* For {lean}`Γ` on the square, the degree
+of $`(s, t) \mapsto \Gamma (t, s)` around the boundary is minus that of {lean}`Γ`: the transposition
+runs the boundary loop clockwise, through the left edge, the top edge, the right edge and the bottom
+edge. -/
 theorem squareBoundaryDegree_comp_squareSwap (Γ : (Fin 2 → I) → Circle) :
     squareBoundaryDegree (Γ ∘ SingularCube.squareSwap) = -squareBoundaryDegree Γ := by
   have hmaps : MapsTo SingularCube.squareSwap (Cube.boundary (Fin 2)) (Cube.boundary (Fin 2)) :=
@@ -599,7 +615,7 @@ theorem squareBoundaryDegree_comp_squareSwap (Γ : (Fin 2 → I) → Circle) :
 
 /-! ### The reflection of the square -/
 
-/-- The reflection `(s, t) ↦ (1 - s, t)` of the square preserves its boundary. -/
+/-- The reflection $`(s, t) \mapsto (1 - s, t)` of the square preserves its boundary. -/
 theorem SingularCube.squareReflect_mem_boundary {y : Fin 2 → I} :
     squareReflect y ∈ Cube.boundary (Fin 2) ↔ y ∈ Cube.boundary (Fin 2) := by
   have h (y : Fin 2 → I) (hy : y ∈ Cube.boundary (Fin 2)) :
@@ -611,10 +627,10 @@ theorem SingularCube.squareReflect_mem_boundary {y : Fin 2 → I} :
   exact ⟨fun hy ↦ squareReflect_squareReflect y ▸ h _ hy, h y⟩
 
 open SingularCube in
-/-- **The reflection of the square reverses the degree.** For `Γ` on the square, the degree of
-`(s, t) ↦ Γ (1 - s, t)` around the boundary is minus that of `Γ`: the reflection runs the
-boundary loop clockwise, along the bottom edge backwards, up the left edge, back along the top
-edge and down the right edge. -/
+/-- *The reflection of the square reverses the degree.* For {lean}`Γ` on the square, the degree of
+$`(s, t) \mapsto \Gamma (1 - s, t)` around the boundary is minus that of {lean}`Γ`: the reflection
+runs the boundary loop clockwise, along the bottom edge backwards, up the left edge, back along the
+top edge and down the right edge. -/
 theorem squareBoundaryDegree_comp_squareReflect (Γ : (Fin 2 → I) → Circle) :
     squareBoundaryDegree (Γ ∘ squareReflect) = -squareBoundaryDegree Γ := by
   have hmaps : MapsTo squareReflect (Cube.boundary (Fin 2)) (Cube.boundary (Fin 2)) :=
@@ -650,17 +666,17 @@ theorem squareBoundaryDegree_comp_squareReflect (Γ : (Fin 2 → I) → Circle) 
 
 /-! ### The direction from the centre -/
 
-/-- The position of a point `(s, t)` of the square relative to the centre `(1/2, 1/2)`, as the
-complex number `(s - 1/2) + (t - 1/2) i`. -/
+/-- The position of a point $`(s, t)` of the square relative to the centre $`(1/2, 1/2)`, as the
+complex number $`(s - 1/2) + (t - 1/2) i`. -/
 def squareCenterOffset (y : Fin 2 → I) : ℂ :=
   ((y 0 : ℝ) - 1 / 2 : ℝ) + ((y 1 : ℝ) - 1 / 2 : ℝ) * Complex.I
 
-/-- The real part of the offset from the centre is `s - 1/2`. -/
+/-- The real part of the offset from the centre is $`s - 1/2`. -/
 @[simp]
 theorem re_squareCenterOffset (y : Fin 2 → I) : (squareCenterOffset y).re = (y 0 : ℝ) - 1 / 2 := by
   simp [squareCenterOffset]
 
-/-- The imaginary part of the offset from the centre is `t - 1/2`. -/
+/-- The imaginary part of the offset from the centre is $`t - 1/2`. -/
 @[simp]
 theorem im_squareCenterOffset (y : Fin 2 → I) : (squareCenterOffset y).im = (y 1 : ℝ) - 1 / 2 := by
   simp [squareCenterOffset]
@@ -670,8 +686,8 @@ theorem continuous_squareCenterOffset : Continuous squareCenterOffset := by
   unfold squareCenterOffset
   fun_prop
 
-/-- Shrinking the square towards its centre by a factor `s ∈ [0, 1]` scales the offset from the
-centre by `s`. -/
+/-- Shrinking the square towards its centre by a factor $`s \in [0, 1]` scales the offset from the
+centre by {lean}`s`. -/
 theorem squareCenterOffset_cubeScale {s : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (y : Fin 2 → I) :
     squareCenterOffset (cubeScale s y) = (s : ℂ) * squareCenterOffset y := by
   apply Complex.ext <;> simp [cubeScale_apply_coe_of_le_one hs₀ hs₁] <;> ring
@@ -685,12 +701,13 @@ theorem squareCenterOffset_ne_zero_of_mem {y : Fin 2 → I} (hy : y ∈ Cube.bou
   obtain ⟨i, hi | hi⟩ := hy <;> fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one] at hi <;>
     norm_num [hi] at h0
 
-/-- The direction of a point of the square from its centre, the point `c / ‖c‖` of the circle for
-`c = squareCenterOffset y` (`TauCeti.coe_squareCenterDirection`). It is `1` at the centre. -/
+/-- The direction of a point of the square from its centre, the point $`c / \|c\|` of the circle for
+{forward_lean}`c = squareCenterOffset y` ({forward}`TauCeti.coe_squareCenterDirection`). It is $`1`
+at the centre. -/
 def squareCenterDirection (y : Fin 2 → I) : Circle :=
   Circle.exp (Complex.arg (squareCenterOffset y))
 
-/-- Away from the centre, the direction from the centre is `c / ‖c‖` for the offset `c`. -/
+/-- Away from the centre, the direction from the centre is $`c / \|c\|` for the offset $`c`. -/
 theorem coe_squareCenterDirection {y : Fin 2 → I} (hy : squareCenterOffset y ≠ 0) :
     (squareCenterDirection y : ℂ) = squareCenterOffset y / ‖squareCenterOffset y‖ := by
   rw [squareCenterDirection, Circle.coe_exp, Complex.exp_arg_mul_I hy]
@@ -736,7 +753,7 @@ private theorem pathAngle_squareCenterDirection_eq_arg_neg_sub {a b : Fin 2 → 
     coe_squareCenterDirection hne, Circle.coe_exp, Complex.exp_pi_mul_I, norm_neg]
   ring
 
-/-- **The direction from the centre has degree one.** Running once counterclockwise around the
+/-- *The direction from the centre has degree one.* Running once counterclockwise around the
 boundary of the square, the direction of the point from the centre of the square turns once
 counterclockwise around the circle. -/
 theorem squareBoundaryDegree_squareCenterDirection :

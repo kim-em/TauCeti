@@ -6,46 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Category.TopCat.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubling a space along an open subset
 
-Gluing two copies of a topological space `X` along an open subset `U` by the identity gives the
-gluing data `TauCeti.doubleGlueData X U`. Two points of the glued space coming from the charts
-are equal exactly when they are images of the same point of `X`, lying in `U` if the charts
-differ (`TauCeti.doubleGlueData_ι_eq_iff`). The fold map sends both images back to the original
-point of `X`.
+Gluing two copies of a topological space $`X` along an open subset $`U` by the identity gives the
+gluing data {forward}`TauCeti.doubleGlueData` of $`X` and $`U`. Two points of the glued space coming
+from the charts are equal exactly when they are images of the same point of $`X`, lying in $`U` if
+the charts differ ({forward}`TauCeti.doubleGlueData_ι_eq_iff`). The fold map sends both images back
+to the original point of $`X`.
 
-Each chart of the double is an open copy of `X`, but the double is Hausdorff only when `X` is
-Hausdorff and `U` is closed (`TauCeti.t2Space_doubleGlueData_iff`). The failure happens at the
-points `x` in the closure of `U` but not in `U`: such a point has two distinct images in the
-double that have no disjoint neighbourhoods (`TauCeti.not_disjoint_nhds_doubleGlueData_ι`), and
-the pair `(x, x)` lies in the closure of the relation between the two charts without belonging
-to it (`TauCeti.mk_mem_closure_diff_doubleGlueData_chartRel`), so that relation is not closed
-(`TauCeti.not_isClosed_doubleGlueData_chartRel`). This makes the double the basic test
-case for the Hausdorff criterion `TopCat.GlueData.t2Space_iff_isClosed_chartRel`: the standard
-example is the plane with a doubled origin, the double of `ℂ` along `ℂ \ {0}`, which is locally
-homeomorphic to `ℂ` but not Hausdorff.
+Each chart of the double is an open copy of $`X`, but the double is Hausdorff only when $`X` is
+Hausdorff and $`U` is closed ({forward}`TauCeti.t2Space_doubleGlueData_iff`). The failure happens at
+the points $`x` in the closure of $`U` but not in $`U`: such a point has two distinct images in the
+double that have no disjoint neighbourhoods ({forward}`TauCeti.not_disjoint_nhds_doubleGlueData_ι`),
+and the pair $`(x, x)` lies in the closure of the relation between the two charts without belonging
+to it ({forward}`TauCeti.mk_mem_closure_diff_doubleGlueData_chartRel`), so that relation is not
+closed ({forward}`TauCeti.not_isClosed_doubleGlueData_chartRel`). This makes the double the basic
+test case for the Hausdorff criterion {name}`TopCat.GlueData.t2Space_iff_isClosed_chartRel`: the
+standard example is the plane with a doubled origin, the double of $`\mathbb{C}` along
+$`\mathbb{C} \setminus \{0\}`, which is locally homeomorphic to $`\mathbb{C}` but not Hausdorff.
 
 ## Main declarations
 
-* `TauCeti.doubleGlueData`: two copies of `X` glued along `U` by the identity.
-* `TauCeti.doubleGlueData_ι_eq_iff`, `TauCeti.mem_doubleGlueData_chartRel_iff`: the gluing
-  relation.
-* `TauCeti.doubleFold` restricts to the identity on each copy of `X`.
-* `TauCeti.doubleFoldFiberEquiv` identifies the fibre over a point outside `U` with `Bool`,
-  one point from each copy.
-* `TauCeti.t2Space_doubleGlueData_iff`: the double is Hausdorff exactly when `X` is Hausdorff and
-  `U` is closed.
-* `TauCeti.not_isClosed_doubleGlueData_chartRel`: a point of `closure U` outside `U` makes the
-  relation between the two charts not closed.
-* `TauCeti.not_disjoint_nhds_doubleGlueData_ι`: the two images of a point of `closure U` cannot
-  be separated by open sets.
+* {forward}`TauCeti.doubleGlueData`: two copies of $`X` glued along $`U` by the identity.
+* {forward}`TauCeti.doubleGlueData_ι_eq_iff`, {forward}`TauCeti.mem_doubleGlueData_chartRel_iff`:
+  the gluing relation.
+* {forward}`TauCeti.doubleFold` restricts to the identity on each copy of $`X`.
+* {forward}`TauCeti.doubleFoldFiberEquiv` identifies the fibre over a point outside $`U` with
+  {name}`Bool`, one point from each copy.
+* {forward}`TauCeti.t2Space_doubleGlueData_iff`: the double is Hausdorff exactly when $`X` is
+  Hausdorff and $`U` is closed.
+* {forward}`TauCeti.not_isClosed_doubleGlueData_chartRel`: a point of $`\operatorname{closure}(U)`
+  outside $`U` makes the relation between the two charts not closed.
+* {forward}`TauCeti.not_disjoint_nhds_doubleGlueData_ι`: the two images of a point of
+  $`\operatorname{closure}(U)` cannot be separated by open sets.
 
 ## References
 
-* Nicolas Bourbaki, *General Topology*, Chapter I, §8.3 (Hausdorff quotient spaces).
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* Nicolas Bourbaki, _General Topology_, Chapter I, §8.3 (Hausdorff quotient spaces).
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 1 (the line with two origins).
 -/
 
@@ -59,9 +62,9 @@ namespace TauCeti
 
 variable (X : Type u) [TopologicalSpace X] (U : Opens X)
 
-/-- The double of `X` along an open subset `U`: two copies of `X`, indexed by `ULift Bool`, glued
-along `U` by the identity. The overlap of distinct copies is `U`, and the transition maps are the
-identity. -/
+/-- The double of {lean}`X` along an open subset {lean}`U`: two copies of {lean}`X`, indexed by
+{lean}`ULift Bool`, glued along {lean}`U` by the identity. The overlap of distinct copies is
+{lean}`U`, and the transition maps are the identity. -/
 @[expose] noncomputable def doubleGlueData : TopCat.GlueData.{u} :=
   TopCat.GlueData.mk'
     { J := ULift.{u} Bool
@@ -76,26 +79,26 @@ identity. -/
       t_inter := fun _ _ _ x hx ↦ x.property.elim (fun h ↦ hx.imp (h ▸ id) id) Or.inr
       cocycle := fun _ _ _ _ _ ↦ rfl }
 
-/-- The double is indexed by `ULift Bool`, one index for each copy of `X`. -/
+/-- The double is indexed by {lean}`ULift Bool`, one index for each copy of {lean}`X`. -/
 @[simp] theorem doubleGlueData_J : (doubleGlueData X U).J = ULift.{u} Bool := (rfl)
 
-/-- Each piece of the double is a copy of `X`. -/
+/-- Each piece of the double is a copy of {lean}`X`. -/
 @[simp] theorem doubleGlueData_U (i : (doubleGlueData X U).J) :
     (doubleGlueData X U).U i = TopCat.of X := (rfl)
 
-/-- The overlap of the charts `i` and `j` of the double is the subspace of points of `X` lying in
-`U` if `i ≠ j`. -/
+/-- The overlap of the charts {lean}`i` and {lean}`j` of the double is the subspace of points of
+{lean}`X` lying in {lean}`U` if $`i \ne j`. -/
 @[simp] theorem doubleGlueData_V (i j : (doubleGlueData X U).J) :
     (doubleGlueData X U).V (i, j) = TopCat.of {x : X // i = j ∨ x ∈ U} := (rfl)
 
-/-- The overlap of the charts `i` and `j` of the double includes into the chart `i` as a subspace
-of `X`. -/
+/-- The overlap of the charts {lean}`i` and {lean}`j` of the double includes into the chart
+{lean}`i` as a subspace of {lean}`X`. -/
 @[simp] theorem doubleGlueData_f (i j : (doubleGlueData X U).J) :
     (doubleGlueData X U).f i j =
       TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // i = j ∨ x ∈ U}, X)) :=
   (rfl)
 
-/-- The transition maps of the double are the identity on underlying points of `X`. -/
+/-- The transition maps of the double are the identity on underlying points of {lean}`X`. -/
 @[simp] theorem doubleGlueData_t (i j : (doubleGlueData X U).J) :
     (doubleGlueData X U).t i j =
       TopCat.ofHom (⟨fun x ↦ ⟨x.val, x.property.imp Eq.symm id⟩, by fun_prop⟩ :
@@ -104,12 +107,12 @@ of `X`. -/
 
 variable {X U}
 
-/-- The two copies of `X` in the double are indexed by different charts. -/
+/-- The two copies of $`X` in the double are indexed by different charts. -/
 theorem doubleGlueData_false_ne_true : (⟨false⟩ : (doubleGlueData X U).J) ≠ ⟨true⟩ :=
   ULift.up_injective.ne Bool.false_ne_true
 
-/-- Two points of the double coming from the charts `i` and `j` are equal exactly when they come
-from the same point of `X`, which lies in `U` if `i ≠ j`. -/
+/-- Two points of the double coming from the charts {lean}`i` and {lean}`j` are equal exactly when
+they come from the same point of {lean}`X`, which lies in {lean}`U` if $`i \ne j`. -/
 @[simp, grind =]
 theorem doubleGlueData_ι_eq_iff {i j : (doubleGlueData X U).J} {x y : X} :
     (doubleGlueData X U).toGlueData.ι i x = (doubleGlueData X U).toGlueData.ι j y ↔
@@ -123,8 +126,8 @@ theorem doubleGlueData_ι_eq_iff {i j : (doubleGlueData X U).J} {x y : X} :
   · rintro ⟨rfl, h⟩
     exact ⟨⟨x, h⟩, rfl, rfl⟩
 
-/-- The fold map from the double of `X` along `U` to `X`, equal to the identity on both
-copies. -/
+/-- The fold map from the double of {lean}`X` along {lean}`U` to {lean}`X`, equal to the identity on
+both copies. -/
 noncomputable def doubleFold (U : Opens X) : C((doubleGlueData X U).toGlueData.glued, X) :=
   (Multicoequalizer.desc (doubleGlueData X U).toGlueData.diagram (TopCat.of X)
     (fun _ ↦ 𝟙 (TopCat.of X)) (by rintro ⟨i, j⟩; rfl)).hom
@@ -136,7 +139,7 @@ theorem doubleFold_ι (i : (doubleGlueData X U).J) (x : X) :
     (TopCat.of X) (fun _ ↦ 𝟙 (TopCat.of X)) _ i) x
 
 /-- Away from the gluing locus, the fibre of the fold map consists of one point from each
-copy of `X`. -/
+copy of {lean}`X`. -/
 noncomputable def doubleFoldFiberEquiv {x : X} (hx : x ∉ U) :
     Bool ≃ {p // doubleFold U p = x} :=
   Equiv.ofBijective (fun b ↦ ⟨(doubleGlueData X U).toGlueData.ι ⟨b⟩ x, doubleFold_ι _ _⟩) <| by
@@ -153,23 +156,24 @@ noncomputable def doubleFoldFiberEquiv {x : X} (hx : x ∉ U) :
 theorem doubleFoldFiberEquiv_apply_coe {x : X} (hx : x ∉ U) (b : Bool) :
     (doubleFoldFiberEquiv hx b).val = (doubleGlueData X U).toGlueData.ι ⟨b⟩ x := (rfl)
 
-/-- A point of the relation between the charts `i` and `j` of the double is a point of the
-diagonal of `X`, lying in `U` if `i ≠ j`. -/
+/-- A point of the relation between the charts {lean}`i` and {lean}`j` of the double is a point of
+the diagonal of {lean}`X`, lying in {lean}`U` if $`i \ne j`. -/
 @[simp, grind =]
 theorem mem_doubleGlueData_chartRel_iff {i j : (doubleGlueData X U).J} {p : X × X} :
     p ∈ (doubleGlueData X U).chartRel i j ↔ p.1 = p.2 ∧ (i = j ∨ p.1 ∈ U) :=
   ((doubleGlueData X U).mem_chartRel_iff).trans doubleGlueData_ι_eq_iff
 
-/-- For a point `x` in the closure of `U`, the pair `(x, x)` lies in the closure of the relation
-between any two charts of the double. -/
+/-- For a point {lean}`x` in the closure of {lean}`U`, the pair $`(x, x)` lies in the closure of the
+relation between any two charts of the double. -/
 theorem mk_mem_closure_doubleGlueData_chartRel {x : X} (hx : x ∈ closure (U : Set X))
     (i j : (doubleGlueData X U).J) :
     ((x, x) : X × X) ∈ closure ((doubleGlueData X U).chartRel i j) :=
   map_mem_closure (f := fun y : X ↦ (y, y)) (continuous_id.prodMk continuous_id) hx fun _ hy ↦
     mem_doubleGlueData_chartRel_iff.2 ⟨rfl, Or.inr hy⟩
 
-/-- For a point `x` in the closure of `U` but not in `U`, the pair `(x, x)` lies in the closure of
-the relation between two different charts of the double but not in that relation. -/
+/-- For a point {lean}`x` in the closure of {lean}`U` but not in {lean}`U`, the pair $`(x, x)` lies
+in the closure of the relation between two different charts of the double but not in that relation.
+-/
 theorem mk_mem_closure_diff_doubleGlueData_chartRel {x : X} (hx : x ∈ closure (U : Set X))
     (hxU : x ∉ U) {i j : (doubleGlueData X U).J} (hij : i ≠ j) :
     ((x, x) : X × X) ∈
@@ -177,15 +181,16 @@ theorem mk_mem_closure_diff_doubleGlueData_chartRel {x : X} (hx : x ∈ closure 
   ⟨mk_mem_closure_doubleGlueData_chartRel hx i j, fun h ↦
     (mem_doubleGlueData_chartRel_iff.1 h).2.elim hij hxU⟩
 
-/-- If some point of the closure of `U` is not in `U`, then the relation between two different
-charts of the double is not closed. -/
+/-- If some point of the closure of {lean}`U` is not in {lean}`U`, then the relation between two
+different charts of the double is not closed. -/
 theorem not_isClosed_doubleGlueData_chartRel {x : X} (hx : x ∈ closure (U : Set X)) (hxU : x ∉ U)
     {i j : (doubleGlueData X U).J} (hij : i ≠ j) :
     ¬ IsClosed ((doubleGlueData X U).chartRel i j) := fun h ↦
   (mk_mem_closure_diff_doubleGlueData_chartRel hx hxU hij).2
     (h.closure_subset (mk_mem_closure_doubleGlueData_chartRel hx i j))
 
-/-- The double of `X` along `U` is Hausdorff exactly when `X` is Hausdorff and `U` is closed. -/
+/-- The double of {lean}`X` along {lean}`U` is Hausdorff exactly when {lean}`X` is Hausdorff and
+{lean}`U` is closed. -/
 theorem t2Space_doubleGlueData_iff :
     T2Space (doubleGlueData X U).toGlueData.glued ↔ T2Space X ∧ IsClosed (U : Set X) := by
   refine (doubleGlueData X U).t2Space_iff_isClosed_chartRel.trans ⟨fun h ↦ ⟨?_, ?_⟩, ?_⟩
@@ -206,9 +211,9 @@ theorem t2Space_doubleGlueData_iff :
     · simp [hij]
     · simpa [hij] using hU
 
-/-- The images of a point `x` in the closure of `U` under any two chart inclusions of the double
-have no disjoint neighbourhoods. When `i ≠ j` and `x ∉ U` these images are distinct points, by
-`TauCeti.doubleGlueData_ι_eq_iff`, so the double is not Hausdorff. -/
+/-- The images of a point {lean}`x` in the closure of {lean}`U` under any two chart inclusions of
+the double have no disjoint neighbourhoods. When $`i \ne j` and $`x \notin U` these images are
+distinct points, by {name}`TauCeti.doubleGlueData_ι_eq_iff`, so the double is not Hausdorff. -/
 theorem not_disjoint_nhds_doubleGlueData_ι {x : X} (hx : x ∈ closure (U : Set X))
     (i j : (doubleGlueData X U).J) :
     ¬ Disjoint (𝓝 ((doubleGlueData X U).toGlueData.ι i x))

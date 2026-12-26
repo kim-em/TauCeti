@@ -7,18 +7,23 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded functions on an infinite discrete space are not separable
 
-For an infinite discrete space `X` and a metric space `E` with two distinct points `a ≠ b`, the
-space `X →ᵇ E` is not separable: the functions equal to `a` on `s` and to `b` off `s`, for
-`s : Set X`, are uncountably many elements at mutual distance at least `dist a b`. For `X = ℕ`
-and `E = ℂ` this is the non-separability of `ℓ∞`.
+For an infinite discrete space $`X` and a metric space $`E` with two distinct points $`a \ne b`, the
+space `X →ᵇ E` is not separable: the functions equal to $`a` on $`s` and to $`b` off $`s`, for
+$`s \subseteq X`, are uncountably many elements at mutual distance at least
+$`\operatorname{dist}(a, b)`. For $`X = \mathbb{N}` and $`E = \mathbb{C}` this is the
+non-separability of $`\ell^\infty`.
 
 ## Main statements
 
-* `BoundedContinuousFunction.not_separableSpace_of_infinite`: `X →ᵇ E` is not separable.
+* {forward}`BoundedContinuousFunction.not_separableSpace_of_infinite`: the space of bounded
+  continuous functions from $`X` to $`E` is not separable.
 -/
 
 public section
@@ -28,10 +33,10 @@ open scoped BoundedContinuousFunction
 
 namespace BoundedContinuousFunction
 
-/-- **Bounded functions on an infinite discrete space are not separable**: for `a ≠ b` in `E`,
-the functions equal to `a` on a subset of `X` and to `b` off it are uncountably many elements of
-`X →ᵇ E` at mutual distance at least `dist a b`. For `X = ℕ`, `E = ℂ` this says that `ℓ∞` is
-not separable. -/
+/-- *Bounded functions on an infinite discrete space are not separable*: for $`a \ne b` in
+{lean}`E`, the functions equal to $`a` on a subset of {lean}`X` and to $`b` off it are uncountably
+many elements of {lean}`X →ᵇ E` at mutual distance at least $`\operatorname{dist}(a, b)`. For
+$`X = \mathbb{N}`, $`E = \mathbb{C}` this says that $`\ell^\infty` is not separable. -/
 theorem not_separableSpace_of_infinite {X E : Type*} [TopologicalSpace X] [DiscreteTopology X]
     [Infinite X] [MetricSpace E] [Nontrivial E] : ¬ SeparableSpace (X →ᵇ E) := by
   intro _

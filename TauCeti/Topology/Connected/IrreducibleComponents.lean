@@ -7,37 +7,45 @@ module
 
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Propagating a property along irreducible components through a preconnected core
 
-Let `X` be a topological space with finitely many irreducible components, and let `TI` and `Good`
-be subsets of `X`. This file gives a criterion for every point of `TI` to lie in `Good`, read off
-from one irreducible component and from the way the components meet along a preconnected subset
-`Core`: if one irreducible component meeting `TI` lies in `Good`, and goodness passes between the
-components meeting `TI` that cross at a point of a subset `Cl`, then every component meeting `TI`
-lies in `Good`, as soon as `Core` is preconnected, every component meeting `TI` reaches `Core`, and
-`Core` is covered by the closure of the points of `Cl` outside an exceptional set `EE`, each lying
-on a component meeting `TI`. The unions of the components meeting `TI` that do, respectively do
-not, lie in `Good` are then two closed sets covering `Core`, and a common point on `Cl` would
-contradict the local hypothesis.
+Let $`X` be a topological space with finitely many irreducible components, and let
+$`\operatorname{TI}` and $`\operatorname{Good}` be subsets of $`X`. This file gives a criterion for
+every point of $`\operatorname{TI}` to lie in $`\operatorname{Good}`, read off from one irreducible
+component and from the way the components meet along a preconnected subset $`\operatorname{Core}`:
+if one irreducible component meeting $`\operatorname{TI}` lies in $`\operatorname{Good}`, and
+goodness passes between the components meeting $`\operatorname{TI}` that cross at a point of a
+subset $`\operatorname{Cl}`, then every component meeting $`\operatorname{TI}` lies in
+$`\operatorname{Good}`, as soon as $`\operatorname{Core}` is preconnected, every component meeting
+$`\operatorname{TI}` reaches $`\operatorname{Core}`, and $`\operatorname{Core}` is covered by the
+closure of the points of $`\operatorname{Cl}` outside an exceptional set $`\operatorname{EE}`, each
+lying on a component meeting $`\operatorname{TI}`. The unions of the components meeting
+$`\operatorname{TI}` that do, respectively do not, lie in $`\operatorname{Good}` are then two closed
+sets covering $`\operatorname{Core}`, and a common point on $`\operatorname{Cl}` would contradict
+the local hypothesis.
 
-This is the global form of the propagation of a property, such as modularity, along the
-irreducible components of the spectrum of a deformation ring: components meeting at suitable points
-share the property, and preconnectedness carries it across all of them. For the spectrum of a
-Noetherian ring, finiteness of the irreducible components is
-`TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`.
+This is the global form of the propagation of a property, such as modularity, along the irreducible
+components of the spectrum of a deformation ring: components meeting at suitable points share the
+property, and preconnectedness carries it across all of them. For the spectrum of a Noetherian ring,
+finiteness of the irreducible components is
+{name (scope := "Mathlib.Topology.NoetherianSpace")}`TopologicalSpace.NoetherianSpace.finite_irreducibleComponents`.
 
 ## Main results
 
-* `IsPreconnected.subset_of_irreducibleComponents`: under the hypotheses above, `TI ⊆ Good`.
+* {forward}`IsPreconnected.subset_of_irreducibleComponents`: under the hypotheses above,
+  $`\operatorname{TI} \subseteq \operatorname{Good}`.
 
 ## References
 
-* L. Pan, *The Fontaine–Mazur conjecture in the residually reducible case*, J. Amer. Math. Soc. 35
+* L. Pan, _The Fontaine–Mazur conjecture in the residually reducible case_, J. Amer. Math. Soc. 35
   (2022): the propagation of modularity across irreducible components by this partition argument.
 * The formal proof of the Riemann hypothesis by L. Alpöge (2026), whose propagation statement
-  `UpperTheory.V.Pr.globProp` has these hypotheses.
+  in that development has these hypotheses.
 -/
 
 public section
@@ -46,13 +54,15 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Propagation along irreducible components.** Let `X` have finitely many irreducible
-components, and let `TI, Good, Core, Cl, EE` be subsets of `X` such that `Core` is preconnected,
-every closed set meeting `Core` meets `Cl`, `Core` lies in the closure of `Cl \ EE`, every
-irreducible component meeting `TI` meets `Core`, every point of `Cl \ EE` lies on an irreducible
-component meeting `TI`, and at each point of `Cl`, if one irreducible component through it meeting
-`TI` lies in `Good`, then so does every irreducible component through it meeting `TI`. If some
-irreducible component meeting `TI` lies in `Good`, then `TI ⊆ Good`. -/
+/-- *Propagation along irreducible components.* Let {lean}`X` have finitely many irreducible
+components, and let {lean}`TI`, {lean}`Good`, {lean}`Core`, {lean}`Cl`, {lean}`EE` be subsets of
+{lean}`X` such that {lean}`Core` is preconnected, every closed set meeting {lean}`Core` meets
+{lean}`Cl`, {lean}`Core` lies in the closure of {lean}`Cl \ EE`, every irreducible component meeting
+{lean}`TI` meets {lean}`Core`, every point of {lean}`Cl \ EE` lies on an irreducible component
+meeting {lean}`TI`, and at each point of {lean}`Cl`, if one irreducible component through it meeting
+{lean}`TI` lies in {lean}`Good`, then so does every irreducible component through it meeting
+{lean}`TI`. If some irreducible component meeting {lean}`TI` lies in {lean}`Good`, then
+{lean}`TI ⊆ Good`. -/
 theorem IsPreconnected.subset_of_irreducibleComponents {TI Good Core Cl EE : Set X}
     (hCore : IsPreconnected Core) (hfin : (irreducibleComponents X).Finite)
     (hCl : ∀ s, IsClosed s → (s ∩ Core).Nonempty → (s ∩ Cl).Nonempty)

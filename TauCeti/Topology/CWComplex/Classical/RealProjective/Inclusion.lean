@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.CWComplex.Classical.RealProjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion `RPⁿ ⊆ RPⁿ⁺¹`
+# The inclusion $`\mathrm{RP}^n \subseteq \mathrm{RP}^{n+1}`
 
 Appending a zero last coordinate is Mathlib's linear isometry
-`LinearIsometry.piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb _) : ℝⁿ⁺¹ → ℝⁿ⁺²`, the zero extension along
-`Fin.castLE`. It carries unit vectors to unit vectors
-(`TauCeti.RealProjectiveSpace.sphereInclusion`) and commutes with the antipodal map, so it descends
-to the sphere-quotient models of real projective space: the inclusion
-`TauCeti.RealProjectiveSpace.inclusion n : RPⁿ → RPⁿ⁺¹`, a closed embedding
-(`TauCeti.RealProjectiveSpace.isClosedEmbedding_inclusion`). Its image consists of the classes of
-the unit vectors whose last coordinate vanishes
-(`TauCeti.RealProjectiveSpace.mk_mem_range_inclusion_iff`).
+$`\mathbb{R}^{n+1} \to \mathbb{R}^{n+2}`, the zero extension
+{name}`LinearIsometry.piLpExtendByZero` (with $`p = 2` over $`\mathbb{R}`) along
+{name}`Fin.castLE`. It carries unit vectors to unit vectors
+({forward}`TauCeti.RealProjectiveSpace.sphereInclusion`) and commutes with the antipodal map, so it
+descends to the sphere-quotient models of real projective space: the inclusion
+{forward}`TauCeti.RealProjectiveSpace.inclusion` of $`n`, a map
+$`\mathrm{RP}^n \to \mathrm{RP}^{n+1}` and a closed embedding
+({forward}`TauCeti.RealProjectiveSpace.isClosedEmbedding_inclusion`). Its image consists of the
+classes of the unit vectors whose last coordinate vanishes
+({forward}`TauCeti.RealProjectiveSpace.mk_mem_range_inclusion_iff`).
 
-In the CW structure `TauCeti.RealProjectiveSpace.cwComplex (n + 1)`, the cell of dimension `i` is
-the set of classes of the unit vectors whose last nonzero coordinate is the `i`-th. So the cells of
-dimension at most `n` make up the image of `RPⁿ`
-(`TauCeti.RealProjectiveSpace.skeletonLT_eq_range_inclusion`): `RPⁿ⁺¹` is `RPⁿ` with one cell of
-dimension `n + 1` attached.
+In the CW structure {forward_lean}`TauCeti.RealProjectiveSpace.cwComplex (n + 1)`, the cell of
+dimension $`i` is the set of classes of the unit vectors whose last nonzero coordinate is the
+$`i`-th. So the cells of dimension at most $`n` make up the image of $`\mathrm{RP}^n`
+({forward}`TauCeti.RealProjectiveSpace.skeletonLT_eq_range_inclusion`): $`\mathrm{RP}^{n+1}` is
+$`\mathrm{RP}^n` with one cell of dimension $`n + 1` attached.
 
-These inclusions model the finite stages of the CW complex `⋃ₙ RPⁿ`.
+These inclusions model the finite stages of the CW complex $`\bigcup_n \mathrm{RP}^n`.
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace.inclusion`: the inclusion `RPⁿ → RPⁿ⁺¹`.
-* `TauCeti.RealProjectiveSpace.mk_mem_range_inclusion_iff`: its image.
-* `TauCeti.RealProjectiveSpace.skeletonLT_eq_range_inclusion`: `RPⁿ` is the `n`-skeleton of
-  `RPⁿ⁺¹`.
+* {forward}`TauCeti.RealProjectiveSpace.inclusion`: the inclusion
+  $`\mathrm{RP}^n \to \mathrm{RP}^{n+1}`.
+* {forward}`TauCeti.RealProjectiveSpace.mk_mem_range_inclusion_iff`: its image.
+* {forward}`TauCeti.RealProjectiveSpace.skeletonLT_eq_range_inclusion`: $`\mathrm{RP}^n` is the
+  $`n`-skeleton of $`\mathrm{RP}^{n+1}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, Example 0.4 (`RPⁿ⁺¹` as `RPⁿ` with an `(n + 1)`-cell attached).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Chapter 0,
+  Example 0.4 ($`\mathrm{RP}^{n+1}` as $`\mathrm{RP}^n` with an $`(n + 1)`-cell attached).
 * The construction and its API are adapted from the complex analogue
-  `TauCeti.Topology.ComplexProjectiveSpace.Inclusion` (the inclusion `CPⁿ ⊆ CPⁿ⁺¹`).
+  {module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Inclusion` (the inclusion
+  $`\mathrm{CP}^n \subseteq \mathrm{CP}^{n+1}`).
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace TauCeti.RealProjectiveSpace
 
 variable (n : ℕ)
 
-/-- Appending a zero last coordinate, `ℝⁿ⁺¹ → ℝⁿ⁺²`, on unit vectors. -/
+/-- Appending a zero last coordinate, $`\mathbb{R}^{n+1} \to \mathbb{R}^{n+2}`, on unit vectors. -/
 def sphereInclusion (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1 :=
   ⟨LinearIsometry.piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb (Nat.le_succ (n + 1))) x, by
@@ -71,12 +78,12 @@ theorem sphereInclusion_neg (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
     sphereInclusion n (-x) = -sphereInclusion n x :=
   Subtype.ext (LinearIsometry.map_neg _ _)
 
-/-- The only index `j` of `Fin (n + 2)` with `n + 1 ≤ j` is the last one. -/
+/-- The only index {lean}`j` of {lean}`Fin (n + 2)` with $`n + 1 \le j` is the last one. -/
 private theorem eq_last_of_le (j : Fin (n + 2)) (hj : n + 1 ≤ (j : ℕ)) : j = Fin.last (n + 1) :=
   Fin.ext (by have := j.is_lt; rw [Fin.val_last]; omega)
 
-/-- **The inclusion `RPⁿ → RPⁿ⁺¹`**, sending the class of a unit vector `x` to the class of
-`(x, 0)` (`TauCeti.RealProjectiveSpace.inclusion_mk`). -/
+/-- *The inclusion $`\mathrm{RP}^n \to \mathrm{RP}^{n+1}`*, sending the class of a unit vector $`x`
+to the class of $`(x, 0)` ({forward}`TauCeti.RealProjectiveSpace.inclusion_mk`). -/
 def inclusion : C(RealProjectiveSpace n, RealProjectiveSpace (n + 1)) where
   toFun := RealProjectiveSpace.lift n (fun x ↦ mk (n + 1) (sphereInclusion n x))
     fun x ↦ by rw [sphereInclusion_neg, mk_neg]
@@ -86,13 +93,15 @@ def inclusion : C(RealProjectiveSpace n, RealProjectiveSpace (n + 1)) where
         continuous_subtypeVal).subtype_mk _).congr fun x ↦
         (RealProjectiveSpace.lift_mk n _ _ x).symm
 
-/-- The inclusion `RPⁿ → RPⁿ⁺¹` sends the class of a unit vector `x` to the class of `(x, 0)`. -/
+/-- The inclusion $`\mathrm{RP}^n \to \mathrm{RP}^{n+1}` sends the class of a unit vector {lean}`x`
+to the class of $`(x, 0)`. -/
 @[simp]
 theorem inclusion_mk (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     inclusion n (mk n x) = mk (n + 1) (sphereInclusion n x) :=
   RealProjectiveSpace.lift_mk n _ _ x
 
-/-- The inclusion `RPⁿ → RPⁿ⁺¹` is injective: if `(x, 0) = ±(y, 0)` then `x = ±y`. -/
+/-- The inclusion $`\mathrm{RP}^n \to \mathrm{RP}^{n+1}` is injective: if $`(x, 0) = \pm(y, 0)` then
+$`x = \pm y`. -/
 theorem inclusion_injective : Function.Injective (inclusion n) := by
   intro p q h
   induction p using RealProjectiveSpace.inductionOn with | h x => ?_
@@ -103,12 +112,12 @@ theorem inclusion_injective : Function.Injective (inclusion n) := by
       (congrArg Subtype.val hxy))
   exact (mk_eq_mk_iff n x y).2 (h.imp (fun h ↦ hinj h) fun h ↦ hinj h)
 
-/-- The inclusion `RPⁿ → RPⁿ⁺¹` is a closed embedding. -/
+/-- The inclusion $`\mathrm{RP}^n \to \mathrm{RP}^{n+1}` is a closed embedding. -/
 theorem isClosedEmbedding_inclusion : IsClosedEmbedding (inclusion n) :=
   (inclusion n).continuous.isClosedEmbedding (inclusion_injective n)
 
-/-- **The image of `RPⁿ` in `RPⁿ⁺¹`** consists of the classes of the unit vectors whose last
-coordinate vanishes. -/
+/-- *The image of $`\mathrm{RP}^n` in $`\mathrm{RP}^{n+1}`* consists of the classes of the unit
+vectors whose last coordinate vanishes. -/
 theorem mk_mem_range_inclusion_iff (y : sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :
     mk (n + 1) y ∈ range (inclusion n) ↔
       (y : EuclideanSpace ℝ (Fin (n + 2))) (Fin.last (n + 1)) = 0 := by
@@ -130,8 +139,9 @@ theorem mk_mem_range_inclusion_iff (y : sphere (0 : EuclideanSpace ℝ (Fin (n +
     · rw [inclusion_mk]
       exact congrArg (mk (n + 1)) (Subtype.ext hv)
 
-/-- **`RPⁿ` is the `n`-skeleton of `RPⁿ⁺¹`**: the cells of `RPⁿ⁺¹` of dimension at most `n` make up
-the image of the inclusion `RPⁿ → RPⁿ⁺¹`. -/
+/-- *$`\mathrm{RP}^n` is the {lean}`n`-skeleton of $`\mathrm{RP}^{n+1}`*: the cells of
+$`\mathrm{RP}^{n+1}` of dimension at most {lean}`n` make up the image of the inclusion
+$`\mathrm{RP}^n \to \mathrm{RP}^{n+1}`. -/
 theorem skeletonLT_eq_range_inclusion :
     letI := cwComplex (n + 1)
     (skeletonLT (univ : Set (RealProjectiveSpace (n + 1))) (n + 1) :

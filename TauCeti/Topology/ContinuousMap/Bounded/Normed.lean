@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds and pointwise operators on bounded continuous functions
@@ -18,84 +21,91 @@ import TauCeti.Topology.MetricSpace.Equicontinuity
 This file records norm estimates for operations on bounded continuous functions, and the operator
 of pointwise application of a bounded continuous family of continuous linear maps.
 
-The main estimate, `BoundedContinuousFunction.norm_comp_le`, bounds the sup norm of the
-postcomposition `N ∘ f` of a bounded continuous function `f` by an `ε`-Lipschitz map `N` by
-`‖N 0‖ + ε * ‖f‖`. Thus a globally Lipschitz nonlinearity maps bounded continuous functions to
-bounded ones with an explicit affine norm bound. In `TauCeti.Analysis.ODE.LyapunovPerron.Basic` it
-supplies the uniform bound on the forcing term `s ↦ N (γ s)` that makes the Lyapunov–Perron
-integral converge and defines the Lyapunov–Perron operator on bounded continuous curves.
+The main estimate, {forward}`BoundedContinuousFunction.norm_comp_le`, bounds the sup norm of the
+postcomposition $`N \circ f` of a bounded continuous function $`f` by an $`\varepsilon`-Lipschitz
+map $`N` by $`\|N(0)\| + \varepsilon \cdot \|f\|`. Thus a globally Lipschitz nonlinearity maps bounded continuous
+functions to bounded ones with an explicit affine norm bound. In
+{module -checked}`TauCeti.Analysis.ODE.LyapunovPerron.Basic` it supplies the uniform bound on the
+forcing term $`s \mapsto N(\gamma(s))` that makes the Lyapunov–Perron integral converge and defines the
+Lyapunov–Perron operator on bounded continuous curves.
 
-`BoundedContinuousFunction.applyCLM` applies a bounded continuous family `φ` of continuous linear
-maps pointwise, `(φ, h) ↦ (t ↦ φ t (h t))`, as a continuous bilinear map, and
-`BoundedContinuousFunction.norm_applyCLM_apply_le` bounds the operator norm of `applyCLM φ`
-by `‖φ‖`. `BoundedContinuousFunction.diagCLM` is the diagonal `F ↦ (t ↦ F t t)` of a bounded
-continuous family of bounded continuous functions on the same space, a continuous linear map of
-norm at most one (`BoundedContinuousFunction.norm_diagCLM_apply_le`).
-`BoundedContinuousFunction.constCLM` embeds constants as constant functions, and
-`BoundedContinuousFunction.constProdCLM` pairs a constant with a bounded continuous function,
-`(c, f) ↦ (t ↦ (c, f t))`; both are continuous linear maps.
-The derivative of a superposition operator `f ↦ G ∘ f` at `f` is `applyCLM` of the family
-`t ↦ G' (f t)` of derivatives of `G`; see
-`TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction`.
+{forward}`BoundedContinuousFunction.applyCLM` applies a bounded continuous family $`\varphi` of
+continuous linear maps pointwise, $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))`, as a continuous bilinear map, and
+{forward}`BoundedContinuousFunction.norm_applyCLM_apply_le` bounds the operator norm of {forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` applied to $`φ`
+by $`\|\varphi\|`. {forward}`BoundedContinuousFunction.diagCLM` is the diagonal
+$`F \mapsto (t \mapsto F t t)` of a bounded continuous family of bounded continuous functions on the
+same space, a continuous linear map of norm at most one
+({forward}`BoundedContinuousFunction.norm_diagCLM_apply_le`).
+{forward}`BoundedContinuousFunction.constCLM` embeds constants as constant functions, and
+{forward}`BoundedContinuousFunction.constProdCLM` pairs a constant with a bounded continuous
+function, $`(c, f) \mapsto (t \mapsto (c, f t))`; both are continuous linear maps. The derivative of
+a superposition operator $`f \mapsto G \circ f` at $`f` is
+{forward (full := BoundedContinuousFunction.applyCLM)}`applyCLM` of the family $`t \mapsto G'(f(t))` of
+derivatives of $`G`; see
+{module -checked}`TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction`.
 
-`BoundedContinuousFunction.continuousAt_of_forall_apply_eq` says that an operator that is given
-near `f₀` by `Θ f t = G (f t)`, with `G` uniformly continuous on a set containing a tube around the
-range of `f₀`, is continuous at `f₀` (`BoundedContinuousFunction.apply_mem_of_mem_ball` and
-`BoundedContinuousFunction.ball_half_subset_of_mem_ball` are the facts about the tube).
-`BoundedContinuousFunction.uniformEquicontinuousOn_of_uniformContinuousOn` says that a family
-`g : α → X → Y` whose bundling `F x t = g t x` into bounded continuous functions is uniformly
-continuous on a set is uniformly equicontinuous on it, and
-`BoundedContinuousFunction.uniformEquicontinuous_of_uniformContinuous` is its global form.
+{forward}`BoundedContinuousFunction.continuousAt_of_forall_apply_eq` says that an operator that is
+given near $`f_0` by $`\Theta(f)(t) = G(f(t))`, with $`G` uniformly continuous on a set containing a tube
+around the range of $`f_0`, is continuous at $`f_0`
+({forward}`BoundedContinuousFunction.apply_mem_of_mem_ball` and
+{forward}`BoundedContinuousFunction.ball_half_subset_of_mem_ball` are the facts about the tube).
+{forward}`BoundedContinuousFunction.uniformEquicontinuousOn_of_uniformContinuousOn` says that a
+family $`g : \alpha \to X \to Y` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is
+uniformly continuous on a set is uniformly equicontinuous on it, and
+{forward}`BoundedContinuousFunction.uniformEquicontinuous_of_uniformContinuous` is its global form.
 
-`BoundedContinuousFunction.compContinuousₗᵢ` is precomposition with a homeomorphism, as a linear
-isometry equivalence of a submodule of `α →ᵇ β` that it preserves,
-`BoundedContinuousFunction.compContinuousPositiveLinearMap` is precomposition with any continuous
-map, as a positive linear map between lattices of bounded continuous functions over a semiring
-with a bounded scalar action, and
-`ContinuousLinearMap.compLeftContinuousBounded_compContinuous`,
-`ContinuousLinearMap.norm_compLeftContinuousBounded_apply_le`, and
-`ContinuousLinearMap.norm_compLeftContinuousBounded_le` record naturality and operator-norm bounds
-for postcomposition with a continuous linear map, and
-`ContinuousLinearMap.norm_apply_sub_apply_le` bounds `‖f x a - f y a‖` by `‖f‖ * ‖x - y‖` for a
-continuous linear map `f` into bounded continuous functions.
-`ContinuousLinearMap.compLeftContinuousBounded₂` is the pointwise action
-`(f, g) ↦ (t ↦ B (f t) (g t))` of a continuous bilinear map `B` on bounded continuous functions,
-of operator norm at most `‖B‖` (`ContinuousLinearMap.norm_compLeftContinuousBounded₂_le`), and
-`LinearIsometry.norm_compLeftContinuousBounded` says that postcomposition with a linear isometry
-preserves the norm.
+{forward}`BoundedContinuousFunction.compContinuousₗᵢ` is precomposition with a homeomorphism, as a
+linear isometry equivalence of a submodule of `α →ᵇ β` that it preserves,
+{forward}`BoundedContinuousFunction.compContinuousPositiveLinearMap` is precomposition with any
+continuous map, as a positive linear map between lattices of bounded continuous functions over a
+semiring with a bounded scalar action, and
+{forward}`ContinuousLinearMap.compLeftContinuousBounded_compContinuous`,
+{forward}`ContinuousLinearMap.norm_compLeftContinuousBounded_apply_le`, and
+{forward}`ContinuousLinearMap.norm_compLeftContinuousBounded_le` record naturality and operator-norm
+bounds for postcomposition with a continuous linear map, and
+{forward}`ContinuousLinearMap.norm_apply_sub_apply_le` bounds $`\|f x a - f y a\|` by
+$`\|f\| \cdot \|x - y\|` for a continuous linear map $`f` into bounded continuous functions.
+{forward}`ContinuousLinearMap.compLeftContinuousBounded₂` is the pointwise action
+$`(f, g) \mapsto (t \mapsto B(f(t))(g(t)))` of a continuous bilinear map $`B` on bounded continuous functions, of
+operator norm at most $`\|B\|` ({forward}`ContinuousLinearMap.norm_compLeftContinuousBounded₂_le`),
+and {forward}`LinearIsometry.norm_compLeftContinuousBounded` says that postcomposition with a linear
+isometry preserves the norm.
 
-`BoundedContinuousFunction.compContinuousₗ` is linear precomposition over a semiring
-with a bounded scalar action; `BoundedContinuousFunction.compContinuousCLM_toLinearMap` rewrites
-Mathlib's continuous linear precomposition `compContinuousCLM` over a normed field to it.
+{forward}`BoundedContinuousFunction.compContinuousₗ` is linear precomposition over a semiring with a
+bounded scalar action; {forward}`BoundedContinuousFunction.compContinuousCLM_toLinearMap` rewrites
+Mathlib's continuous linear precomposition
+{forward_lean (ns := BoundedContinuousFunction)}`compContinuousCLM` over a normed field to it.
 
-`BoundedContinuousFunction.ofContinuousOn` is the bounded continuous function on a set given by
-a function continuous and bounded on that set.
+{forward}`BoundedContinuousFunction.ofContinuousOn` is the bounded continuous function on a set
+given by a function continuous and bounded on that set.
 
-`BoundedContinuousFunction.exists_finite_range_dist_lt` says that on a discrete space every bounded
-function to a proper space is a uniform limit of finite-valued bounded functions.
+{forward}`BoundedContinuousFunction.exists_finite_range_dist_lt` says that on a discrete space every
+bounded function to a proper space is a uniform limit of finite-valued bounded functions.
 
-`BoundedContinuousFunction.norm_smul_apply_le` bounds `‖c • f x‖` by `‖c‖ * ‖f‖`.
+{forward}`BoundedContinuousFunction.norm_smul_apply_le` bounds $`\|c \cdot f x\|` by
+$`\|c\| \cdot \|f\|`.
 
-`BoundedContinuousFunction.norm_norm_smul_one_sub_le_of_nonneg` says that a nonnegative real
-bounded continuous function `f` lies within `‖f‖` of the constant `‖f‖`.
+{forward}`BoundedContinuousFunction.norm_norm_smul_one_sub_le_of_nonneg` says that a nonnegative
+real bounded continuous function $`f` lies within $`\|f\|` of the constant $`\|f\|`.
 
-`BoundedContinuousFunction.ringInverse_apply` says that the ring inverse `Ring.inverse` of a unit
-of the ring of bounded continuous functions with values in a seminormed ring is computed pointwise.
+{forward}`BoundedContinuousFunction.ringInverse_apply` says that the ring inverse
+{name}`Ring.inverse` of a unit of the ring of bounded continuous functions with values in a
+seminormed ring is computed pointwise.
 
-`BoundedContinuousFunction.dilate` is the dilation `n ↦ f (n / k)` of a bounded sequence, with
-natural-number division; dilations compose multiplicatively and commute with the pointwise
-operations. They are the operators under which Dixmier's generalized limits are invariant, see
-`TauCeti.Analysis.Normed.Order.GeneralizedLimit`.
+{forward}`BoundedContinuousFunction.dilate` is the dilation $`n \mapsto f (n / k)` of a bounded
+sequence, with natural-number division; dilations compose multiplicatively and commute with the
+pointwise operations. They are the operators under which Dixmier's generalized limits are invariant,
+see {module -checked}`TauCeti.Analysis.Normed.Order.GeneralizedLimit`.
 
-`LipschitzWith.offDiagSlope` sends a `K`-Lipschitz map `g : 𝕜 → E` on a normed division ring
-`𝕜` to its bounded continuous difference-quotient `(t, s) ↦ (t - s)⁻¹ • (g t - g s)` on
-`offDiag univ` of norm at most `K`, with converse
-`BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul`, and
-`BoundedContinuousFunction.pinnedCurve` recovers `t ↦ g t - g 0` from an off-diagonal difference
-quotient by pinning at `0`.
+{forward}`LipschitzWith.offDiagSlope` sends a $`K`-Lipschitz map $`g : \mathbb{k} \to E` on a normed
+division ring $`\mathbb{k}` to its bounded continuous difference-quotient
+$`(t, s) \mapsto (t - s)^{-1} \cdot (g t - g s)` on $`\operatorname{offDiag}(\operatorname{univ})` of norm at most $`K`, with
+converse {forward}`BoundedContinuousFunction.lipschitzWith_of_sub_eq_smul`, and
+{forward}`BoundedContinuousFunction.pinnedCurve` recovers $`t \mapsto g t - g 0` from an
+off-diagonal difference quotient by pinning at $`0`.
 
-`BoundedContinuousFunction.compactSlice` views a compactly supported continuous function
-on space-time `V × T` as a bounded continuous spatial function at a fixed time `t : T`.
+{forward}`BoundedContinuousFunction.compactSlice` views a compactly supported continuous function
+on space-time $`V \times T` as a bounded continuous spatial function at a fixed time $`t : T`.
 
 Formalization references for compact slices:
 https://github.com/frenzymath/lean-eval-submissions and
@@ -110,8 +120,8 @@ open scoped NNReal BoundedContinuousFunction Ring
 
 namespace BoundedContinuousFunction
 
-/-- Postcomposition by an `ε`-Lipschitz map `N` has norm at most
-`‖N 0‖ + ε * ‖f‖`. -/
+/-- Postcomposition by an {lean}`ε`-Lipschitz map {lean}`N` has norm at most
+{lean}`‖N 0‖ + ε * ‖f‖`. -/
 theorem norm_comp_le {T X Y : Type*} [TopologicalSpace T] [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup Y] {N : X → Y} {ε : ℝ≥0} (hN : LipschitzWith ε N) (f : T →ᵇ X) :
     ‖f.comp N hN‖ ≤ ‖N 0‖ + ε * ‖f‖ := by
@@ -123,7 +133,8 @@ theorem norm_comp_le {T X Y : Type*} [TopologicalSpace T] [SeminormedAddCommGrou
   simp only [comp_apply]
   nlinarith [ε.coe_nonneg]
 
-/-- Scaling a value `f x` of a bounded continuous function by `c` has norm at most `‖c‖ * ‖f‖`. -/
+/-- Scaling a value {lean}`f x` of a bounded continuous function by {lean}`c` has norm at most
+$`\|c\| \cdot \|f\|`. -/
 theorem norm_smul_apply_le {α 𝕜 E : Type*} [TopologicalSpace α] [SeminormedAddGroup 𝕜]
     [SeminormedAddCommGroup E] [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E]
     (f : α →ᵇ E) (c : 𝕜) (x : α) : ‖c • f x‖ ≤ ‖c‖ * ‖f‖ :=
@@ -132,8 +143,8 @@ theorem norm_smul_apply_le {α 𝕜 E : Type*} [TopologicalSpace α] [Seminormed
 variable {α 𝕜 X Y : Type*} [TopologicalSpace α] [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- Pointwise application `(φ, h) ↦ (t ↦ φ t (h t))` of a bounded continuous family `φ` of
-continuous linear maps to a bounded continuous function `h`, as a continuous bilinear map. -/
+/-- Pointwise application $`(\varphi, h) \mapsto (t \mapsto \varphi(t)(h(t)))` of a bounded continuous family $`\varphi` of
+continuous linear maps to a bounded continuous function $`h`, as a continuous bilinear map. -/
 noncomputable def applyCLM : (α →ᵇ (X →L[𝕜] Y)) →L[𝕜] (α →ᵇ X) →L[𝕜] α →ᵇ Y :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ 𝕜
@@ -152,14 +163,14 @@ theorem applyCLM_apply (φ : α →ᵇ (X →L[𝕜] Y)) (h : α →ᵇ X) (t : 
     applyCLM φ h t = φ t (h t) :=
   (rfl)
 
-/-- Pointwise application of `φ` has operator norm at most the sup norm of `φ`. -/
+/-- Pointwise application of {lean}`φ` has operator norm at most the sup norm of {lean}`φ`. -/
 theorem norm_applyCLM_apply_le (φ : α →ᵇ (X →L[𝕜] Y)) : ‖applyCLM φ‖ ≤ ‖φ‖ :=
   (applyCLM φ).opNorm_le_bound (norm_nonneg φ) fun h ↦ (norm_le (by positivity)).2 fun t ↦
     (φ t).le_of_opNorm_le_of_le (φ.norm_coe_le_norm t) (h.norm_coe_le_norm t)
 
 variable (𝕜) in
-/-- The **diagonal** of a bounded continuous family of bounded continuous functions on the same
-space, `F ↦ (t ↦ F t t)`, as a continuous linear map. -/
+/-- The *diagonal* of a bounded continuous family of bounded continuous functions on the same
+space, $`F \mapsto (t \mapsto F t t)`, as a continuous linear map. -/
 noncomputable def diagCLM : (α →ᵇ (α →ᵇ Y)) →L[𝕜] α →ᵇ Y :=
   LinearMap.mkContinuous
     { toFun F := ofNormedAddCommGroup (fun t ↦ F t t) (F.continuous.eval continuous_id) ‖F‖
@@ -175,14 +186,14 @@ noncomputable def diagCLM : (α →ᵇ (α →ᵇ Y)) →L[𝕜] α →ᵇ Y :=
 theorem diagCLM_apply (F : α →ᵇ (α →ᵇ Y)) (t : α) : diagCLM 𝕜 F t = F t t := by
   simp [diagCLM]
 
-/-- The diagonal of `F` has sup norm at most that of `F`. -/
+/-- The diagonal of {lean}`F` has sup norm at most that of {lean}`F`. -/
 theorem norm_diagCLM_apply_le (F : α →ᵇ (α →ᵇ Y)) : ‖diagCLM 𝕜 F‖ ≤ ‖F‖ :=
   (norm_le (norm_nonneg F)).2 fun t ↦ by
     simpa using ((F t).norm_coe_le_norm t).trans (F.norm_coe_le_norm t)
 
 variable (α 𝕜) in
-/-- The constant functions `c ↦ (t ↦ c)`, as a continuous linear map into bounded continuous
-functions. -/
+/-- The constant functions $`c \mapsto (t \mapsto c)`, as a continuous linear map into bounded
+continuous functions. -/
 noncomputable def constCLM : X →L[𝕜] α →ᵇ X :=
   LinearMap.mkContinuous
     { toFun := const α
@@ -197,8 +208,8 @@ theorem constCLM_apply (c : X) (t : α) : constCLM α 𝕜 c t = c := by
   simp [constCLM]
 
 variable (𝕜) in
-/-- Pairing a constant with a bounded continuous function, `(c, f) ↦ (t ↦ (c, f t))`, as a
-continuous linear map. -/
+/-- Pairing a constant with a bounded continuous function, $`(c, f) \mapsto (t \mapsto (c, f t))`,
+as a continuous linear map. -/
 noncomputable def constProdCLM : X × (α →ᵇ Y) →L[𝕜] α →ᵇ (X × Y) :=
   (constCLM α 𝕜 ∘L .inl 𝕜 X Y).coprod ((ContinuousLinearMap.inr 𝕜 X Y).compLeftContinuousBounded α)
 
@@ -212,21 +223,22 @@ section PseudoMetricSpace
 variable {α X Y : Type*} [TopologicalSpace α] [PseudoMetricSpace X] [PseudoMetricSpace Y]
   {s : Set X} {f₀ : α →ᵇ X} {δ : ℝ} {G : X → Y} {Θ : (α →ᵇ X) → α →ᵇ Y}
 
-/-- If the values of `f₀` stay `δ > 0` inside `s`, then every function in the `δ`-ball about `f₀`
-has its values in `s`. -/
+/-- If the values of {lean}`f₀` stay $`\delta > 0` inside {lean}`s`, then every function in the
+{lean}`δ`-ball about {lean}`f₀` has its values in {lean}`s`. -/
 theorem apply_mem_of_mem_ball {f : α →ᵇ X} (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s)
     (hf : f ∈ ball f₀ δ) (t : α) : f t ∈ s :=
   hf₀ t (mem_ball.2 ((dist_coe_le_dist t).trans_lt (mem_ball.1 hf)))
 
-/-- If the values of `f₀` stay `δ > 0` inside `s`, then so do the values of every function
-uniformly within `δ / 2` of `f₀`, with the margin `δ / 2`. -/
+/-- If the values of {lean}`f₀` stay $`\delta > 0` inside {lean}`s`, then so do the values of every
+function uniformly within $`\delta / 2` of {lean}`f₀`, with the margin $`\delta / 2`. -/
 theorem ball_half_subset_of_mem_ball {f : α →ᵇ X} (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s)
     (hf : f ∈ ball f₀ (δ / 2)) (t : α) : ball (f t) (δ / 2) ⊆ s :=
   (ball_subset_ball' (by linarith [dist_coe_le_dist (f := f) (g := f₀) t, mem_ball.1 hf])).trans
     (hf₀ t)
 
-/-- If `G` is uniformly continuous on `s`, the values of `f₀` stay a distance `δ > 0` inside `s`,
-and `Θ f t = G (f t)` on the ball of radius `δ` about `f₀`, then `Θ` is continuous at `f₀`. -/
+/-- If {lean}`G` is uniformly continuous on {lean}`s`, the values of {lean}`f₀` stay a distance
+$`\delta > 0` inside {lean}`s`, and $`\Theta(f)(t) = G(f(t))` on the ball of radius {lean}`δ` about
+{lean}`f₀`, then {lean}`Θ` is continuous at {lean}`f₀`. -/
 theorem continuousAt_of_forall_apply_eq (hG : UniformContinuousOn G s) (hδ : 0 < δ)
     (hf₀ : ∀ t, ball (f₀ t) δ ⊆ s) (hΘ : ∀ f ∈ ball f₀ δ, ∀ t, Θ f t = G (f t)) :
     ContinuousAt Θ f₀ := by
@@ -239,9 +251,9 @@ theorem continuousAt_of_forall_apply_eq (hG : UniformContinuousOn G s) (hδ : 0 
   exact hGη _ (apply_mem_of_mem_ball hf₀ hfδ t) _
     (hf₀ t (mem_ball_self hδ)) ((dist_coe_le_dist t).trans (hf.le.trans (min_le_right _ _)))
 
-/-- A family `g` whose bundling `F x t = g t x` into bounded continuous functions is uniformly
-continuous on `s` is uniformly equicontinuous on `s`: uniformly continuous on `s` in the value,
-uniformly in the point. -/
+/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is uniformly
+continuous on {lean}`s` is uniformly equicontinuous on {lean}`s`: uniformly continuous on {lean}`s`
+in the value, uniformly in the point. -/
 theorem uniformEquicontinuousOn_of_uniformContinuousOn {g : α → X → Y} {F : X → α →ᵇ Y}
     (hF : ∀ x t, F x t = g t x) (hFu : UniformContinuousOn F s) :
     UniformEquicontinuousOn g s := by
@@ -250,7 +262,7 @@ theorem uniformEquicontinuousOn_of_uniformContinuousOn {g : α → X → Y} {F :
   exact ⟨δ, hδ, fun x hx x' hx' hxx' t ↦ by
     simpa only [hF] using (dist_coe_le_dist t).trans_lt (hFδ x hx x' hx' hxx')⟩
 
-/-- A family `g` whose bundling `F x t = g t x` into bounded continuous functions is uniformly
+/-- A family {lean}`g` whose bundling $`F(x)(t) = g(t)(x)` into bounded continuous functions is uniformly
 continuous is uniformly equicontinuous: uniformly continuous in the value, uniformly in the
 point. -/
 theorem uniformEquicontinuous_of_uniformContinuous {g : α → X → Y} {F : X → α →ᵇ Y}
@@ -264,8 +276,8 @@ section OfContinuousOn
 
 variable {α β : Type*} [TopologicalSpace α] [PseudoMetricSpace β] {s : Set α}
 
-/-- The bounded continuous function on a set `s` given by a function continuous on `s` with bounded
-image of `s`. -/
+/-- The bounded continuous function on a set {lean}`s` given by a function continuous on {lean}`s`
+with bounded image of {lean}`s`. -/
 noncomputable def ofContinuousOn (f : α → β) (hf : ContinuousOn f s)
     (hb : Bornology.IsBounded (f '' s)) : s →ᵇ β :=
   ⟨⟨s.domRestrict f, continuousOn_iff_continuous_domRestrict.mp hf⟩,
@@ -298,20 +310,22 @@ theorem compLeftContinuousBounded_compContinuous
       (g.compLeftContinuousBounded α f).compContinuous a :=
   (rfl)
 
-/-- Postcomposition of `f : α →ᵇ β` with `g : β →L[𝕜] γ` has sup norm at most `‖g‖ * ‖f‖`. -/
+/-- Postcomposition of {lean}`f : α →ᵇ β` with {lean}`g : β →L[𝕜] γ` has sup norm at most
+$`\|g\| \cdot \|f\|`. -/
 theorem norm_compLeftContinuousBounded_apply_le (g : β →L[𝕜] γ) (f : α →ᵇ β) :
     ‖g.compLeftContinuousBounded α f‖ ≤ ‖g‖ * ‖f‖ :=
   (BoundedContinuousFunction.norm_le (mul_nonneg (norm_nonneg g) (norm_nonneg f))).2 fun x ↦
     (g.le_opNorm (f x)).trans (mul_le_mul_of_nonneg_left (f.norm_coe_le_norm x) (norm_nonneg g))
 
-/-- Postcomposition with `g : β →L[𝕜] γ` on `α →ᵇ β` has operator norm at most `‖g‖`. -/
+/-- Postcomposition with {lean}`g : β →L[𝕜] γ` on {lean}`α →ᵇ β` has operator norm at most $`\|g\|`.
+-/
 theorem norm_compLeftContinuousBounded_le (g : β →L[𝕜] γ) (α : Type*) [TopologicalSpace α] :
     ‖g.compLeftContinuousBounded α‖ ≤ ‖g‖ :=
   (g.compLeftContinuousBounded α).opNorm_le_bound (norm_nonneg g)
     (g.norm_compLeftContinuousBounded_apply_le)
 
-/-- For a continuous linear map `f` into bounded continuous functions, the values of `f x` and
-`f y` at every point are within `‖f‖ * ‖x - y‖` of each other. -/
+/-- For a continuous linear map {lean}`f` into bounded continuous functions, the values of
+{lean}`f x` and {lean}`f y` at every point are within $`\|f\| \cdot \|x - y\|` of each other. -/
 theorem norm_apply_sub_apply_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     (f : E →L[𝕜] (α →ᵇ β)) (x y : E) (a : α) : ‖f x a - f y a‖ ≤ ‖f‖ * ‖x - y‖ := by
   rw [← _root_.sub_apply, ← map_sub]
@@ -321,8 +335,9 @@ section Bilinear
 
 variable {ζ : Type*} [SeminormedAddCommGroup ζ] [NormedSpace 𝕜 ζ]
 
-/-- The pointwise action `(f, g) ↦ (t ↦ B (f t) (g t))` of a continuous bilinear map
-`B : β × γ → ζ` on bounded continuous functions, as a continuous bilinear map. -/
+/-- The pointwise action $`(f, g) \mapsto (t \mapsto B(f(t))(g(t)))` of a continuous bilinear map
+$`B : \beta \times \gamma \to \zeta` on bounded continuous functions, as a continuous bilinear map.
+-/
 noncomputable def compLeftContinuousBounded₂ (B : β →L[𝕜] γ →L[𝕜] ζ) (α : Type*)
     [TopologicalSpace α] : (α →ᵇ β) →L[𝕜] (α →ᵇ γ) →L[𝕜] α →ᵇ ζ :=
   BoundedContinuousFunction.applyCLM ∘L B.compLeftContinuousBounded α
@@ -332,14 +347,15 @@ theorem compLeftContinuousBounded₂_apply_apply (B : β →L[𝕜] γ →L[𝕜
     (g : α →ᵇ γ) (t : α) : B.compLeftContinuousBounded₂ α f g t = B (f t) (g t) :=
   (rfl)
 
-/-- The pointwise action of `B` on `f` and `g` has sup norm at most `‖B‖ * ‖f‖ * ‖g‖`. -/
+/-- The pointwise action of {lean}`B` on {lean}`f` and {lean}`g` has sup norm at most
+$`\|B\| \cdot \|f\| \cdot \|g\|`. -/
 theorem norm_compLeftContinuousBounded₂_apply_apply_le (B : β →L[𝕜] γ →L[𝕜] ζ) (f : α →ᵇ β)
     (g : α →ᵇ γ) : ‖B.compLeftContinuousBounded₂ α f g‖ ≤ ‖B‖ * ‖f‖ * ‖g‖ :=
   (BoundedContinuousFunction.norm_le (by positivity)).2 fun t ↦
     B.le_of_opNorm₂_le_of_le le_rfl (f.norm_coe_le_norm t) (g.norm_coe_le_norm t)
 
-/-- The pointwise action of `B` on bounded continuous functions has operator norm at most
-`‖B‖`. -/
+/-- The pointwise action of {lean}`B` on bounded continuous functions has operator norm at most
+$`\|B\|`. -/
 theorem norm_compLeftContinuousBounded₂_le (B : β →L[𝕜] γ →L[𝕜] ζ) (α : Type*)
     [TopologicalSpace α] : ‖B.compLeftContinuousBounded₂ α‖ ≤ ‖B‖ :=
   opNorm_le_bound₂ _ (norm_nonneg B) B.norm_compLeftContinuousBounded₂_apply_apply_le
@@ -404,8 +420,8 @@ theorem compContinuousPositiveLinearMap_toLinearMap (g : C(Y, X)) :
 
 end LinearPrecomposition
 
-/-- The linear map underlying Mathlib's continuous linear precomposition `compContinuousCLM` is
-`compContinuousₗ`, the simp normal form of linear precomposition. -/
+/-- The linear map underlying Mathlib's continuous linear precomposition {name}`compContinuousCLM`
+is {name}`compContinuousₗ`, the simp normal form of linear precomposition. -/
 @[simp]
 theorem compContinuousCLM_toLinearMap {X Y V 𝕜 : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] (g : C(Y, X)) :
@@ -427,9 +443,9 @@ variable {α 𝕜 β S : Type*} [TopologicalSpace α] [Semiring 𝕜] [PseudoMet
   [SeminormedAddCommGroup β] [Module 𝕜 β] [IsBoundedSMul 𝕜 β] [SetLike S (α →ᵇ β)]
   [AddSubgroupClass S (α →ᵇ β)] [SMulMemClass S 𝕜 (α →ᵇ β)]
 
-/-- Precomposition with a continuous map `a` of `α` that has a continuous inverse `b`, as a linear
-isometry equivalence of a submodule `s` of `α →ᵇ β`, such as a `Submodule` or a `Subalgebra`,
-preserved by both `a` and `b`. -/
+/-- Precomposition with a continuous map {lean}`a` of {lean}`α` that has a continuous inverse
+{lean}`b`, as a linear isometry equivalence of a submodule {lean}`s` of {lean}`α →ᵇ β`, such as a
+{name}`Submodule` or a {name}`Subalgebra`, preserved by both {lean}`a` and {lean}`b`. -/
 def compContinuousₗᵢ (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x) (hba : ∀ x, b (a x) = x)
     (ha : ∀ f ∈ s, f.compContinuous a ∈ s) (hb : ∀ f ∈ s, f.compContinuous b ∈ s) :
     s ≃ₗᵢ[𝕜] s where
@@ -448,7 +464,7 @@ def compContinuousₗᵢ (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x) (h
           exact congrArg (f : α →ᵇ β) (hab x).symm
       _ ≤ ‖(f : α →ᵇ β).compContinuous a‖ := norm_compContinuous_le _ _
 
-/-- `compContinuousₗᵢ s a b … f` is the precomposition of `f` with `a`. -/
+/-- {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb f` is the precomposition of {lean}`f` with {lean}`a`. -/
 @[simp]
 theorem compContinuousₗᵢ_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x)
     (hba : ∀ x, b (a x) = x) (ha : ∀ f ∈ s, f.compContinuous a ∈ s)
@@ -457,7 +473,7 @@ theorem compContinuousₗᵢ_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b 
       (f : α →ᵇ β).compContinuous a :=
   (rfl)
 
-/-- The inverse of `compContinuousₗᵢ s a b …` is precomposition with `b`. -/
+/-- The inverse of {lean}`compContinuousₗᵢ (𝕜 := 𝕜) s a b hab hba ha hb` is precomposition with {lean}`b`. -/
 @[simp]
 theorem compContinuousₗᵢ_symm_apply (s : S) (a b : C(α, α)) (hab : ∀ x, a (b x) = x)
     (hba : ∀ x, b (a x) = x) (ha : ∀ f ∈ s, f.compContinuous a ∈ s)
@@ -485,7 +501,8 @@ theorem exists_finite_range_dist_lt {X E : Type*} [TopologicalSpace X] [Discrete
       dist_le_diam_of_mem hrange.isBounded (Set.mem_range_self x) (Set.mem_range_self y),
     hrange, lt_of_le_of_lt ((f.dist_le (half_pos hε).le).2 fun x => (hg x).le) (by linarith)⟩
 
-/-- A nonnegative real bounded continuous function `f` lies within `‖f‖` of the constant `‖f‖`. -/
+/-- A nonnegative real bounded continuous function {lean}`f` lies within $`\|f\|` of the constant
+$`\|f\|`. -/
 theorem norm_norm_smul_one_sub_le_of_nonneg {X : Type*} [TopologicalSpace X] {f : X →ᵇ ℝ}
     (hf : 0 ≤ f) : ‖‖f‖ • (1 : X →ᵇ ℝ) - f‖ ≤ ‖f‖ :=
   (norm_le (norm_nonneg f)).2 fun x => by
@@ -497,8 +514,8 @@ theorem norm_norm_smul_one_sub_le_of_nonneg {X : Type*} [TopologicalSpace X] {f 
     rw [abs_of_nonneg (by linarith)]
     linarith
 
-/-- Evaluating `F⁻¹ʳ` at a point `x` gives `(F x)⁻¹ʳ` whenever `F` is a unit of the ring of
-bounded continuous functions with values in a seminormed ring. -/
+/-- Evaluating $`F^{-1r}` at a point {lean}`x` gives {lean}`(F x)⁻¹ʳ` whenever {lean}`F` is a unit
+of the ring of bounded continuous functions with values in a seminormed ring. -/
 theorem ringInverse_apply {α R : Type*} [TopologicalSpace α] [SeminormedRing R]
     {F : α →ᵇ R} (hF : IsUnit F) (x : α) : F⁻¹ʳ x = (F x)⁻¹ʳ := by
   simpa using
@@ -509,8 +526,9 @@ section Dilate
 
 variable {β : Type*} [PseudoMetricSpace β]
 
-/-- The dilation of a bounded sequence `f` by `k`: the sequence `n ↦ f (n / k)`, with
-natural-number division. For `k ≥ 1` it repeats every entry of `f` exactly `k` times. -/
+/-- The dilation of a bounded sequence {lean}`f` by {lean}`k`: the sequence $`n \mapsto f (n / k)`,
+with natural-number division. For $`k \ge 1` it repeats every entry of {lean}`f` exactly {lean}`k`
+times. -/
 def dilate (f : ℕ →ᵇ β) (k : ℕ) : ℕ →ᵇ β :=
   f.compContinuous ⟨(· / k), continuous_of_discreteTopology⟩
 
@@ -523,7 +541,7 @@ theorem dilate_one (f : ℕ →ᵇ β) : f.dilate 1 = f := by
   ext n
   simp
 
-/-- Dilations compose multiplicatively, since `n / l / k = n / (k * l)`. -/
+/-- Dilations compose multiplicatively, since $`n / l / k = n / (k \cdot l)`. -/
 @[simp]
 theorem dilate_dilate (f : ℕ →ᵇ β) (k l : ℕ) : (f.dilate k).dilate l = f.dilate (k * l) := by
   ext n
@@ -552,8 +570,8 @@ theorem sub_dilate [Sub β] [BoundedSub β] [ContinuousSub β] (f g : ℕ →ᵇ
 
 end Dilate
 
-/-- Dilations commute with negation. This is stated for a `SeminormedAddCommGroup` codomain, the
-setting of Mathlib's `Neg` instance on bounded continuous functions. -/
+/-- Dilations commute with negation. This is stated for a {name}`SeminormedAddCommGroup` codomain,
+the setting of Mathlib's {name}`Neg` instance on bounded continuous functions. -/
 @[simp]
 theorem neg_dilate {β : Type*} [SeminormedAddCommGroup β] (f : ℕ →ᵇ β) (k : ℕ) :
     (-f).dilate k = -f.dilate k := by
@@ -564,9 +582,10 @@ section PinnedCurve
 
 variable {𝕜 E : Type*}
 
-/-- From a bounded continuous off-diagonal function `q : offDiag univ →ᵇ E`, recover the curve
-`t ↦ t • q (t, 0)` pinned to vanish at `t = 0`. When `q` is the difference quotient of `g : 𝕜 → E`,
-`q.pinnedCurve t = g t - g 0` (`LipschitzWith.pinnedCurve_offDiagSlope`). -/
+/-- From a bounded continuous off-diagonal function {lean}`q : offDiag univ →ᵇ E`, recover the curve
+$`t \mapsto t \cdot q (t, 0)` pinned to vanish at $`t = 0`. When {lean}`q` is the difference
+quotient of $`g : \mathbb{k} \to E`, {lean}`q.pinnedCurve t` $`= g(t) - g(0)`
+({forward}`LipschitzWith.pinnedCurve_offDiagSlope`). -/
 noncomputable def pinnedCurve [TopologicalSpace 𝕜] [Zero 𝕜] [PseudoMetricSpace E] [Zero E]
     [SMul 𝕜 E] (q : offDiag (univ : Set 𝕜) →ᵇ E) (t : 𝕜) : E :=
   open Classical in if h : t = 0 then 0 else t • q ⟨(t, 0), ⟨trivial, trivial, h⟩⟩
@@ -617,8 +636,9 @@ theorem norm_pinnedCurve_le [SeminormedAddGroup 𝕜] [SeminormedAddCommGroup E]
   rw [q.pinnedCurve_of_ne_zero ht]
   exact (norm_smul_le t _).trans (mul_le_mul_of_nonneg_left (q.norm_coe_le_norm _) (norm_nonneg t))
 
-/-- Converse to `LipschitzWith.offDiagSlope`: if the increments of `g : 𝕜 → E` are given off the
-diagonal by `(t - s) • q (t, s)` for `q : offDiag univ →ᵇ E`, then `g` is `‖q‖₊`-Lipschitz. -/
+/-- Converse to {forward}`LipschitzWith.offDiagSlope`: if the increments of $`g : \mathbb{k} \to E`
+are given off the diagonal by $`(t - s) \cdot q (t, s)` for {lean}`q : offDiag univ →ᵇ E`, then
+{lean}`g` is {lean}`‖q‖₊`-Lipschitz. -/
 theorem lipschitzWith_of_sub_eq_smul [SeminormedAddCommGroup 𝕜] [SeminormedAddCommGroup E]
     [SMulZeroClass 𝕜 E] [IsBoundedSMul 𝕜 E] {q : offDiag (univ : Set 𝕜) →ᵇ E} {g : 𝕜 → E}
     (hg : ∀ {t s : 𝕜} (h : t ≠ s), g t - g s = (t - s) • q ⟨(t, s), ⟨trivial, trivial, h⟩⟩) :
@@ -638,8 +658,8 @@ namespace LipschitzWith
 variable {𝕜 E : Type*} [NormedDivisionRing 𝕜] [SeminormedAddCommGroup E] [MulActionWithZero 𝕜 E]
   [IsBoundedSMul 𝕜 E] {K : ℝ≥0} {g : 𝕜 → E}
 
-/-- The bounded continuous difference-quotient `(t, s) ↦ (t - s)⁻¹ • (g t - g s)` on
-`offDiag (univ : Set 𝕜)` associated with a `K`-Lipschitz map `g : 𝕜 → E`. -/
+/-- The bounded continuous difference-quotient $`(t, s) \mapsto (t - s)^{-1} \cdot (g t - g s)` on
+{lean}`offDiag (univ : Set 𝕜)` associated with a {lean}`K`-Lipschitz map $`g : \mathbb{k} \to E`. -/
 noncomputable def offDiagSlope (hg : LipschitzWith K g) : offDiag (univ : Set 𝕜) →ᵇ E :=
   BoundedContinuousFunction.ofNormedAddCommGroup
     (fun p ↦ (p.val.1 - p.val.2)⁻¹ • (g p.val.1 - g p.val.2))
@@ -676,8 +696,8 @@ namespace BoundedContinuousFunction
 
 variable {V T F : Type*} [TopologicalSpace V] [TopologicalSpace T] [SeminormedAddCommGroup F]
 
-/-- A continuous compactly supported function on space-time `V × T`, viewed as a curve of bounded
-continuous spatial functions. -/
+/-- A continuous compactly supported function on space-time $`V \times T`, viewed as a curve of
+bounded continuous spatial functions. -/
 noncomputable def compactSlice (f : V × T → F) (hf : Continuous f)
     (hc : HasCompactSupport f) (t : T) : V →ᵇ F :=
   ofNormedAddCommGroup (fun x ↦ f (x, t))

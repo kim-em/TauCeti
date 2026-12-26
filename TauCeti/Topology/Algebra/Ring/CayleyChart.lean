@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Ring.CayleyChart
 public import TauCeti.Topology.Algebra.IsOpenUnits
 
+set_option doc.verso true
+
 /-!
 # Continuity of Cayley coordinates
 

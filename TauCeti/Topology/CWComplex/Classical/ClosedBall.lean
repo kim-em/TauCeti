@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import TauCeti.Topology.CWComplex.Classical.FiniteCWType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls and closed intervals have finite CW type
 
 A closed ball of nonnegative radius in a real normed space is contractible, and a closed ball of
 negative radius is empty, so closed balls have finite CW type for every radius. A closed interval
-of `ℝ` is a closed ball, so it has finite CW type for all endpoints.
+of $`\mathbb{R}` is a closed ball, so it has finite CW type for all endpoints.
 
 ## Main declarations
 
-* `TauCeti.finiteCWType_closedBall`: every closed ball of a real normed space has finite CW type.
-* `TauCeti.finiteCWType_Icc`: every closed interval of `ℝ` has finite CW type.
+* {forward}`TauCeti.finiteCWType_closedBall`: every closed ball of a real normed space has finite CW
+  type.
+* {forward}`TauCeti.finiteCWType_Icc`: every closed interval of $`\mathbb{R}` has finite CW type.
 -/
 
 public section
@@ -40,7 +44,7 @@ instance finiteCWType_closedBall (x : E) (r : ℝ) : FiniteCWType (closedBall x 
       exact hr
     exact FiniteCWType.of_discreteTopology _
 
-/-- A closed interval of `ℝ` has finite CW type, being a closed ball. -/
+/-- A closed interval of $`\mathbb{R}` has finite CW type, being a closed ball. -/
 instance finiteCWType_Icc (a b : ℝ) : FiniteCWType (Set.Icc a b) := by
   rw [Real.Icc_eq_closedBall]
   infer_instance

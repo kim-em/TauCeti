@@ -8,15 +8,18 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Connected.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Propagation of uniform closeness along an interval
 
 Suppose each member of a family of maps indexed by a real interval is uniformly close to
-some map with property `P`. If nearby parameters can only select the same map with property `P`,
+some map with property $`P`. If nearby parameters can only select the same map with property $`P`,
 then one such map is close to the whole family
-(`TauCeti.forall_dist_lt_of_forall_exists_dist_lt`). The proof applies
-`IsPreconnected.constant` to the locally constant predicate of being close to a fixed map.
+({forward}`TauCeti.forall_dist_lt_of_forall_exists_dist_lt`). The proof applies
+{name}`IsPreconnected.constant` to the locally constant predicate of being close to a fixed map.
 
 This lets local estimates select a single limiting map throughout a connected parameter window.
 -/
@@ -27,10 +30,11 @@ open Set Filter Topology
 
 namespace TauCeti
 
-/-- Let `P` be a property of maps `ι → V`, and suppose that along `[p, q]` every slice of `u`
-is uniformly within `e` of a map with property `P`. Suppose two such maps near slices at
-parameters at most `η > 0` apart coincide. Then a map with property `P` near the slice at `p`
-is near every slice along `[p, q]`: closeness is locally constant along the interval. -/
+/-- Let {lean}`P` be a property of maps $`\iota \to V`, and suppose that along $`[p, q]` every slice
+of {lean}`u` is uniformly within {lean}`e` of a map with property {lean}`P`. Suppose two such maps
+near slices at parameters at most $`\eta > 0` apart coincide. Then a map with property {lean}`P`
+near the slice at {lean}`p` is near every slice along $`[p, q]`: closeness is locally constant along
+the interval. -/
 theorem forall_dist_lt_of_forall_exists_dist_lt {ι V : Type*} [PseudoMetricSpace V]
     {u : ℝ × ι → V} {P : (ι → V) → Prop} {p q e η : ℝ}
     (hη : 0 < η)

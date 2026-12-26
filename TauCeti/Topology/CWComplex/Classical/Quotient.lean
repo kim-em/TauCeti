@@ -7,36 +7,40 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A CW complex is a quotient of its base and its closed cells
 
-The weak-topology axiom of a relative CW complex `C` with base `D` says that a subset of `C` is
-closed as soon as its intersections with `D` and with every closed cell are.  Equivalently, the
-map from the disjoint union of `D` and of one closed unit ball for each cell, given by the
-inclusion of `D` and by the characteristic maps, is a quotient map onto `C`.
+The weak-topology axiom of a relative CW complex $`C` with base $`D` says that a subset of $`C` is
+closed as soon as its intersections with $`D` and with every closed cell are.  Equivalently, the
+map from the disjoint union of $`D` and of one closed unit ball for each cell, given by the
+inclusion of $`D` and by the characteristic maps, is a quotient map onto $`C`.
 
-Products with a locally compact space preserve quotient maps, so a map out of `Z × C`, for `Z`
-locally compact, is continuous as soon as it is continuous on `Z × D` and on the product of `Z`
-with every closed cell, the latter read through the characteristic maps.  This is how homotopies
-out of a CW complex (the case `Z = I`) are built cell by cell.  The criterion also holds for maps
-out of `Z × U` with `U` open in `C`, where continuity is only required at the points over `U`.
+Products with a locally compact space preserve quotient maps, so a map out of $`Z \times C`, for
+$`Z` locally compact, is continuous as soon as it is continuous on $`Z \times D` and on the product
+of $`Z` with every closed cell, the latter read through the characteristic maps. This is how
+homotopies out of a CW complex (the case $`Z = I`) are built cell by cell. The criterion also holds
+for maps out of $`Z \times U` with $`U` open in $`C`, where continuity is only required at the
+points over $`U`.
 
 ## Main results
 
-* `TauCeti.isQuotientMap_sumElim_base_map`: the base inclusion and the characteristic maps
+* {forward}`TauCeti.isQuotientMap_sumElim_base_map`: the base inclusion and the characteristic maps
   together form a quotient map onto the complex.
-* `TauCeti.continuous_complex_iff`: a map out of a CW complex is continuous exactly when it is
-  continuous on the base and along every characteristic map.
-* `TauCeti.continuous_prod_complex_iff`: the same criterion for maps out of `Z × C` with `Z`
-  locally compact.
-* `TauCeti.continuous_prod_subtype_of_continuousOn_map`,
-  `TauCeti.continuousOn_prod_of_continuousOn_map`: the same criterion for maps out of `Z × U`
-  with `U` open in `C`.
+* {forward}`TauCeti.continuous_complex_iff`: a map out of a CW complex is continuous exactly when it
+  is continuous on the base and along every characteristic map.
+* {forward}`TauCeti.continuous_prod_complex_iff`: the same criterion for maps out of $`Z \times C`
+  with $`Z` locally compact.
+* {forward}`TauCeti.continuous_prod_subtype_of_continuousOn_map`,
+  {forward}`TauCeti.continuousOn_prod_of_continuousOn_map`: the same criterion for maps out of
+  $`Z \times U` with $`U` open in $`C`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 and the Appendix "Topology of Cell Complexes": the topology of a CW complex is the
   quotient topology from its cells, and products with locally compact spaces.
 -/
@@ -49,9 +53,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- **A relative CW complex is a quotient of its base and its closed cells.**  The map from the
-disjoint union of the base `D` and of one closed unit ball for every cell, given by the inclusion
-of `D` and by the characteristic maps, is a quotient map onto `C`. -/
+/-- *A relative CW complex is a quotient of its base and its closed cells.* The map from the
+disjoint union of the base {lean}`D` and of one closed unit ball for every cell, given by the
+inclusion of {lean}`D` and by the characteristic maps, is a quotient map onto {lean}`C`. -/
 theorem isQuotientMap_sumElim_base_map :
     IsQuotientMap (Sum.elim (fun d : D ↦ (⟨d, base_subset_complex d.property⟩ : C))
       fun p : Σ m : Σ n, cell C n, closedBall (0 : Fin m.1 → ℝ) 1 ↦
@@ -84,8 +88,8 @@ theorem isClosedMap_map_closedBall (n : ℕ) (i : cell C n) :
     IsClosedMap (fun x : closedBall (0 : Fin n → ℝ) 1 ↦ map (C := C) n i x) :=
   (continuousOn n i).domRestrict.isClosedMap
 
-/-- **The topology of a Hausdorff classical CW complex on `Set.univ` is coinduced by its
-characteristic maps.** -/
+/-- *The topology of a Hausdorff classical CW complex on {name}`Set.univ` is coinduced by its
+characteristic maps.* -/
 theorem topologicalSpace_eq_iSup_coinduced_map_closedBall {Y : Type*} [tY : TopologicalSpace Y]
     [T2Space Y] [CWComplex (univ : Set Y)] :
     tY = ⨆ (n : ℕ) (i : cell (univ : Set Y) n),
@@ -109,10 +113,10 @@ theorem continuous_complex_iff {Y : Type*} [TopologicalSpace Y] {g : C → Y} :
     and_comm]
   exact and_congr_left' ⟨fun h n j ↦ h ⟨n, j⟩, fun h m ↦ h m.1 m.2⟩
 
-/-- **Continuity criterion for maps out of `Z × C`.**  For a locally compact space `Z`, a map out
-of `Z × C` is continuous exactly when it is continuous on `Z × D` and on the product of `Z` with
-every closed cell, the latter read through the characteristic maps.  For `Z = I` this builds
-homotopies out of a CW complex cell by cell. -/
+/-- *Continuity criterion for maps out of $`Z \times C`.* For a locally compact space {lean}`Z`, a
+map out of $`Z \times C` is continuous exactly when it is continuous on $`Z \times D` and on the
+product of {lean}`Z` with every closed cell, the latter read through the characteristic maps. For
+$`Z = I` this builds homotopies out of a CW complex cell by cell. -/
 theorem continuous_prod_complex_iff {Z Y : Type*} [TopologicalSpace Z] [LocallyCompactSpace Z]
     [TopologicalSpace Y] {g : Z × C → Y} :
     Continuous g ↔ (∀ n (j : cell C n), Continuous fun p : Z × closedBall (0 : Fin n → ℝ) 1 ↦
@@ -130,10 +134,11 @@ theorem continuous_prod_complex_iff {Z Y : Type*} [TopologicalSpace Z] [LocallyC
     continuous_sigma_iff]
   exact fun m ↦ (hcell m.1 m.2).comp continuous_swap
 
-/-- **Continuity criterion for maps out of `Z × U`, for `U` open in a CW complex.** Let `U ⊆ C`
-be open in `C` and `Z` locally compact. A map `g` on `Z × X` restricts to a continuous map on
-`Z × U` as soon as it is continuous on `Z × D` and on the product of `Z` with every closed cell,
-read through the characteristic maps, at the points lying over `U`. -/
+/-- *Continuity criterion for maps out of $`Z \times U`, for {lean}`U` open in a CW complex.* Let
+$`U \subseteq C` be open in {lean}`C` and {lean}`Z` locally compact. A map {lean}`g` on
+$`Z \times X` restricts to a continuous map on $`Z \times U` as soon as it is continuous on
+$`Z \times D` and on the product of {lean}`Z` with every closed cell, read through the
+characteristic maps, at the points lying over {lean}`U`. -/
 theorem continuous_prod_subtype_of_continuousOn_map {Z Y : Type*} [TopologicalSpace Z]
     [LocallyCompactSpace Z] [TopologicalSpace Y] {U : Set X} (hUC : U ⊆ C)
     (hU : IsOpen ((↑) ⁻¹' U : Set C)) {g : Z × X → Y}
@@ -161,8 +166,8 @@ theorem continuous_prod_subtype_of_continuousOn_map {Z Y : Type*} [TopologicalSp
   ext p
   exact ⟨fun h ↦ ⟨p.2.property, h⟩, fun h ↦ h.2⟩
 
-/-- **Continuity criterion on `Z × U`, for `U` open in a CW complex**, in the form of continuity
-on `univ ×ˢ U`; see `TauCeti.continuous_prod_subtype_of_continuousOn_map`. -/
+/-- *Continuity criterion on $`Z \times U`, for {lean}`U` open in a CW complex*, in the form of
+continuity on {lean}`univ ×ˢ U`; see {name}`TauCeti.continuous_prod_subtype_of_continuousOn_map`. -/
 theorem continuousOn_prod_of_continuousOn_map {Z Y : Type*} [TopologicalSpace Z]
     [LocallyCompactSpace Z] [TopologicalSpace Y] {U : Set X} (hUC : U ⊆ C)
     (hU : IsOpen ((↑) ⁻¹' U : Set C)) {g : Z × X → Y}

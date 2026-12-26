@@ -15,45 +15,53 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit Hamilton quaternions, spheres and SU(2)
 
 The unitary Hamilton quaternions are exactly the unit sphere in the four-dimensional real normed
 space of quaternions. This gives a canonical homeomorphism between the two subtype presentations.
-The algebraic equivalence `Quaternion.unitaryEquivSpecialUnitaryGroup` with the special unitary
-group of degree two is an isomorphism of topological groups. Reading off the unique entry of a
-`1 × 1` quaternionic unitary matrix extends both identifications to the rank-one compact symplectic
-group `Sp(1) = unitary (Matrix ι ι ℍ)` for any singleton index type `ι`.
-The group of unit Hamilton quaternions is simply connected. The circle of unit complex quaternions
-and the presentation `Sp(1) × U(1) → U(2)`, `(q, w) ↦ w • q`, of the unitary group are continuous.
+The algebraic equivalence {name}`Quaternion.unitaryEquivSpecialUnitaryGroup` with the special
+unitary group of degree two is an isomorphism of topological groups. Reading off the unique entry of
+a $`1 \times 1` quaternionic unitary matrix extends both identifications to the rank-one compact
+symplectic group
+$`\operatorname{Sp}(1) = \operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H}))`
+for any singleton index type $`\iota`. The group of unit Hamilton quaternions is simply connected.
+The circle of unit complex quaternions and the presentation
+$`\operatorname{Sp}(1) \times \operatorname{U}(1) \to \operatorname{U}(2)`,
+$`(q, w) \mapsto w \cdot q`, of the unitary group are continuous.
 
 ## Main definitions and results
 
-* `Quaternion.unitaryHomeomorphSphere` identifies the unitary Hamilton quaternions with their unit
-  sphere.
-* `Quaternion.unitaryHomeomorphEuclideanSphere` identifies them with the unit sphere `S³` of
-  `EuclideanSpace ℝ (Fin 4)`.
-* `Quaternion.unitaryContinuousMulEquivSpecialUnitaryGroup` identifies the unit quaternions with
-  the special unitary group of degree two as topological groups.
-* `Quaternion.instSimplyConnectedSpaceUnitary`: the unit Hamilton quaternions are simply
+* {forward}`Quaternion.unitaryHomeomorphSphere` identifies the unitary Hamilton quaternions with
+  their unit sphere.
+* {forward}`Quaternion.unitaryHomeomorphEuclideanSphere` identifies them with the unit sphere $`S^3`
+  of {lean}`EuclideanSpace ℝ (Fin 4)`.
+* {forward}`Quaternion.unitaryContinuousMulEquivSpecialUnitaryGroup` identifies the unit quaternions
+  with the special unitary group of degree two as topological groups.
+* {forward}`Quaternion.instSimplyConnectedSpaceUnitary`: the unit Hamilton quaternions are simply
   connected.
-* `Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex`: the complex special
+* {forward}`Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex`: the complex special
   unitary group of degree two is simply connected.
-* `Quaternion.continuous_circleToUnitary` and
-  `Quaternion.continuous_unitaryProdCircleToUnitaryGroup`: the circle `U(1) → Sp(1)` and the
-  surjection `Sp(1) × U(1) → U(2)` are continuous.
-* `TauCeti.specialUnitaryGroupTwoHomeomorphSphere`: `SU(2)` is homeomorphic to the unit sphere
-  `S³ ⊆ ℍ`.
-* `TauCeti.unitaryMatrixQuaternionUniqueHomeomorphSphere`: for a singleton index type `ι`, the
-  homeomorphism `unitary (Matrix ι ι ℍ) ≃ₜ sphere (0 : ℍ) 1`.
-* `TauCeti.unitaryMatrixQuaternionUniqueContinuousMulEquivSpecialUnitaryGroup`: for a singleton
-  index type `ι`, the topological group isomorphism
-  `unitary (Matrix ι ι ℍ) ≃ₜ* Matrix.specialUnitaryGroup (Fin 2) ℂ`.
+* {forward}`Quaternion.continuous_circleToUnitary` and
+  {forward}`Quaternion.continuous_unitaryProdCircleToUnitaryGroup`: the circle
+  $`\operatorname{U}(1) \to \operatorname{Sp}(1)` and the surjection
+  $`\operatorname{Sp}(1) \times \operatorname{U}(1) \to \operatorname{U}(2)` are continuous.
+* {forward}`TauCeti.specialUnitaryGroupTwoHomeomorphSphere`: $`\operatorname{SU}(2)` is homeomorphic
+  to the unit sphere $`S^3 \subseteq \mathbb{H}`.
+* {forward}`TauCeti.unitaryMatrixQuaternionUniqueHomeomorphSphere`: for a singleton index type
+  $`\iota`, the homeomorphism
+  $`\operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H})) \simeq_{t} \operatorname{sphere}(0 : \mathbb{H}, 1)`.
+* {forward}`TauCeti.unitaryMatrixQuaternionUniqueContinuousMulEquivSpecialUnitaryGroup`: for a
+  singleton index type $`\iota`, the topological group isomorphism
+  $`\operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H})) \simeq_{t*} \operatorname{specialUnitaryGroup}(\operatorname{Fin}(2), \mathbb{C})`.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Example 2.5(5) and Exercise 2.11.
 -/
 
@@ -77,7 +85,7 @@ theorem mem_unitary_iff_mem_sphere_zero_one (q : ℍ[ℝ]) :
     rw [h]
     norm_num
 
-/-- The unitary Hamilton quaternions are homeomorphic to the unit sphere in `ℍ`. -/
+/-- The unitary Hamilton quaternions are homeomorphic to the unit sphere in $`\mathbb{H}`. -/
 noncomputable def unitaryHomeomorphSphere :
     unitary ℍ[ℝ] ≃ₜ sphere (0 : ℍ[ℝ]) 1 :=
   Homeomorph.ofEqSubtypes (by
@@ -99,28 +107,29 @@ theorem coe_unitaryHomeomorphSphere_symm_apply (q : sphere (0 : ℍ[ℝ]) 1) :
   rw [unitaryHomeomorphSphere]
   rfl
 
-/-- **The unit Hamilton quaternions are the unit sphere `S³` of `ℝ⁴`**, through the coordinates
-`(re, imI, imJ, imK)` of `Quaternion.linearIsometryEquivTuple`. -/
+/-- *The unit Hamilton quaternions are the unit sphere $`S^3` of $`\mathbb{R}^4`*, through the
+coordinates $`(\operatorname{re}, \operatorname{imI}, \operatorname{imJ}, \operatorname{imK})` of
+{name}`Quaternion.linearIsometryEquivTuple`. -/
 noncomputable def unitaryHomeomorphEuclideanSphere :
     unitary ℍ[ℝ] ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   unitaryHomeomorphSphere.trans (linearIsometryEquivTuple.toHomeomorph.subtype fun q ↦ by
     simp [-linearIsometryEquivTuple_apply])
 
-/-- The point of `S³` attached to a unit quaternion is its coordinate vector. -/
+/-- The point of $`S^3` attached to a unit quaternion is its coordinate vector. -/
 @[simp]
 theorem coe_unitaryHomeomorphEuclideanSphere_apply (q : unitary ℍ[ℝ]) :
     (unitaryHomeomorphEuclideanSphere q : EuclideanSpace ℝ (Fin 4)) =
       linearIsometryEquivTuple (q : ℍ[ℝ]) :=
   (rfl)
 
-/-- The unit quaternion attached to a point of `S³` has that point as coordinate vector. -/
+/-- The unit quaternion attached to a point of $`S^3` has that point as coordinate vector. -/
 @[simp]
 theorem coe_unitaryHomeomorphEuclideanSphere_symm_apply
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     (unitaryHomeomorphEuclideanSphere.symm x : ℍ[ℝ]) = linearIsometryEquivTuple.symm x :=
   (rfl)
 
-/-- Antipodal points of `S³` correspond to opposite unit quaternions. -/
+/-- Antipodal points of $`S^3` correspond to opposite unit quaternions. -/
 @[simp]
 theorem unitaryHomeomorphEuclideanSphere_symm_neg (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     unitaryHomeomorphEuclideanSphere.symm (-x) = -unitaryHomeomorphEuclideanSphere.symm x :=
@@ -171,7 +180,8 @@ instance _root_.Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex 
   let e := unitaryContinuousMulEquivSpecialUnitaryGroup.symm.toHomeomorph
   exact e.toHomotopyEquiv.simplyConnectedSpace
 
-/-- The circle `U(1) → Sp(1)` of unit complex quaternions is continuous. -/
+/-- The circle $`\operatorname{U}(1) \to \operatorname{Sp}(1)` of unit complex quaternions is
+continuous. -/
 @[fun_prop]
 theorem continuous_circleToUnitary : Continuous circleToUnitary :=
   continuous_induced_rng.mpr
@@ -180,7 +190,8 @@ theorem continuous_circleToUnitary : Continuous circleToUnitary :=
         simp only [Function.comp_apply, AlgHom.toLinearMap_apply, coe_ofComplex]
         exact (coe_circleToUnitary w).symm)
 
-/-- The surjection `Sp(1) × U(1) → U(2)`, `(q, w) ↦ w • q`, is continuous. -/
+/-- The surjection $`\operatorname{Sp}(1) \times \operatorname{U}(1) \to \operatorname{U}(2)`,
+$`(q, w) \mapsto w \cdot q`, is continuous. -/
 @[fun_prop]
 theorem continuous_unitaryProdCircleToUnitaryGroup :
     Continuous unitaryProdCircleToUnitaryGroup := by
@@ -196,15 +207,15 @@ end Quaternion
 
 namespace TauCeti
 
-/-- **`SU(2)` is the three-sphere**: the unit quaternions form the group `SU(2)`, and they are the
-unit sphere of `ℍ`. -/
+/-- *$`\operatorname{SU}(2)` is the three-sphere*: the unit quaternions form the group
+$`\operatorname{SU}(2)`, and they are the unit sphere of $`\mathbb{H}`. -/
 noncomputable def specialUnitaryGroupTwoHomeomorphSphere :
     Matrix.specialUnitaryGroup (Fin 2) ℂ ≃ₜ sphere (0 : ℍ[ℝ]) 1 :=
   Quaternion.unitaryContinuousMulEquivSpecialUnitaryGroup.symm.toHomeomorph.trans
     Quaternion.unitaryHomeomorphSphere
 
-/-- The point of the three-sphere attached to `A ∈ SU(2)` is the unit quaternion whose complex
-matrix is `A`. -/
+/-- The point of the three-sphere attached to $`A \in \operatorname{SU}(2)` is the unit quaternion
+whose complex matrix is {lean}`A`. -/
 @[simp]
 theorem toComplexMatrix_specialUnitaryGroupTwoHomeomorphSphere_apply
     (A : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
@@ -218,8 +229,8 @@ theorem toComplexMatrix_specialUnitaryGroupTwoHomeomorphSphere_apply
     Quaternion.coe_unitaryHomeomorphSphere_apply, h]
   exact Quaternion.coe_unitaryEquivSpecialUnitaryGroup_symm_apply A
 
-/-- The element of `SU(2)` attached to a point `q` of the three-sphere is the complex matrix of
-the quaternion `q`. -/
+/-- The element of $`\operatorname{SU}(2)` attached to a point {lean}`q` of the three-sphere is the
+complex matrix of the quaternion {lean}`q`. -/
 @[simp]
 theorem coe_specialUnitaryGroupTwoHomeomorphSphere_symm_apply (q : sphere (0 : ℍ[ℝ]) 1) :
     (specialUnitaryGroupTwoHomeomorphSphere.symm q : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -232,9 +243,10 @@ section RankOne
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Unique ι]
 
 variable (ι) in
-/-- **Rank-one symplectic group and the `3`-sphere**: on a singleton index type `ι`, reading off the
-unique entry identifies `Sp(1) = unitary (Matrix ι ι ℍ)` homeomorphically with the unit quaternion
-sphere `S³ ⊆ ℍ`. -/
+/-- *Rank-one symplectic group and the $`3`-sphere*: on a singleton index type {lean}`ι`, reading
+off the unique entry identifies
+$`\operatorname{Sp}(1) = \operatorname{unitary}(\operatorname{Matrix}(\iota, \iota, \mathbb{H}))`
+homeomorphically with the unit quaternion sphere $`S^3 \subseteq \mathbb{H}`. -/
 noncomputable def unitaryMatrixQuaternionUniqueHomeomorphSphere :
     unitary (Matrix ι ι ℍ) ≃ₜ sphere (0 : ℍ) 1 :=
   (Matrix.unitaryUniqueContinuousMulEquiv ι ℍ).toHomeomorph.trans
@@ -257,8 +269,9 @@ theorem coe_unitaryMatrixQuaternionUniqueHomeomorphSphere_symm_apply
   exact (Matrix.coe_unitaryUniqueContinuousMulEquiv_symm_apply _).trans (by simp)
 
 variable (ι) in
-/-- **Rank-one symplectic group and `SU(2)`**: on a singleton index type `ι`, `Sp(1)` is isomorphic
-as a topological group to `Matrix.specialUnitaryGroup (Fin 2) ℂ`. -/
+/-- *Rank-one symplectic group and $`\operatorname{SU}(2)`*: on a singleton index type {lean}`ι`,
+$`\operatorname{Sp}(1)` is isomorphic as a topological group to
+{lean}`Matrix.specialUnitaryGroup (Fin 2) ℂ`. -/
 noncomputable def unitaryMatrixQuaternionUniqueContinuousMulEquivSpecialUnitaryGroup :
     unitary (Matrix ι ι ℍ) ≃ₜ* Matrix.specialUnitaryGroup (Fin 2) ℂ :=
   (Matrix.unitaryUniqueContinuousMulEquiv ι ℍ).trans

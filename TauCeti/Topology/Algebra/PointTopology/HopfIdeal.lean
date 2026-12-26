@@ -8,21 +8,25 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Basic
 import TauCeti.Topology.Algebra.PointTopology.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups cut out by Hopf ideals in the point topology
 
-Let `H` be a commutative Hopf algebra over `R` and `I` a Hopf ideal of `H`, cutting out the closed
-subgroup scheme `Spec (H ⧸ I)` of `Spec H`. Over a topological `R`-algebra `A` whose points are
-closed, its `A`-points `TauCeti.CommHopfAlgCat.quotientPointsSubgroup H I A`, the points vanishing
-on `I`, form a closed subgroup of `G(A)` for the point topology: they are the intersection of the
-zero sets of the continuous evaluations at the elements of `I`.
+Let $`H` be a commutative Hopf algebra over $`R` and $`I` a Hopf ideal of $`H`, cutting out the
+closed subgroup scheme $`\operatorname{Spec} (H / I)` of $`\operatorname{Spec} H`. Over a
+topological $`R`-algebra $`A` whose points are closed, its $`A`-points
+{name}`TauCeti.CommHopfAlgCat.quotientPointsSubgroup` of $`H`, $`I`, $`A`, the points vanishing
+on $`I`, form a closed subgroup of $`G(A)` for the point topology: they are the intersection of
+the zero sets of the continuous evaluations at the elements of $`I`.
 
 ## Main declarations
 
-* `TauCeti.PointTopology.isEmbedding_quotientPointsHom`: the point topology on a quotient
+* {forward}`TauCeti.PointTopology.isEmbedding_quotientPointsHom`: the point topology on a quotient
   coordinate algebra agrees with the subspace topology on its image.
-* `TauCeti.PointTopology.isClosed_quotientPointsSubgroup`.
+* {forward}`TauCeti.PointTopology.isClosed_quotientPointsSubgroup`.
 -/
 
 public section
@@ -46,8 +50,9 @@ theorem isEmbedding_quotientPointsHom (H : _root_.CommHopfAlgCat.{u} R) (I : Hop
 
 variable [T1Space A]
 
-/-- Over a T1 topological algebra `A`, the `A`-points of the closed subgroup scheme cut out by a
-Hopf ideal `I` form a closed subgroup of the `A`-points of `Spec H`. -/
+/-- Over a T1 topological algebra {lean}`A`, the {lean}`A`-points of the closed subgroup scheme cut
+out by a Hopf ideal {lean}`I` form a closed subgroup of the {lean}`A`-points of
+$`\operatorname{Spec} H`. -/
 theorem isClosed_quotientPointsSubgroup (H : _root_.CommHopfAlgCat.{u} R) (I : HopfIdeal R H) :
     IsClosed (quotientPointsSubgroup H I (CommAlgCat.of R A) : Set (WithConv (H →ₐ[R] A))) := by
   convert isClosed_biInter (fun h (_ : h ∈ I) ↦

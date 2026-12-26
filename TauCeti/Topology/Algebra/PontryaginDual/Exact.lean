@@ -14,6 +14,9 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Descent
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of Pontryagin duality for locally profinite groups
@@ -31,18 +34,19 @@ for profinite abelian groups and for discrete abelian groups.
 
 ## Main results
 
-* `Topology.IsInducing.pontryaginDualMap_surjective` — extension along a homomorphism that induces
-  the topology on its domain.
-* `PontryaginDual.map_pontryaginAnnihilator` — the dual image of the annihilator of
+* {forward}`Topology.IsInducing.pontryaginDualMap_surjective` — extension along a homomorphism that
+  induces the topology on its domain.
+* {forward}`PontryaginDual.map_pontryaginAnnihilator` — the dual image of the annihilator of
   an open subgroup is the annihilator of its preimage.
-* `Topology.IsClosedEmbedding.isOpenQuotientMap_pontryaginDualMap` — openness of dual restriction.
-* `IsOpenQuotientMap.isClosedEmbedding_pontryaginDualMap` — precomposition with an
+* {forward}`Topology.IsClosedEmbedding.isOpenQuotientMap_pontryaginDualMap` — openness of dual
+  restriction.
+* {forward}`IsOpenQuotientMap.isClosedEmbedding_pontryaginDualMap` — precomposition with an
   open surjection from a weakly locally compact group is a closed embedding.
-* `TopologicalGroup.IsSES.pontryaginDualMap` — duals of strict short exact sequences.
+* {forward}`TopologicalGroup.IsSES.pontryaginDualMap` — duals of strict short exact sequences.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Interscience (1962), §2.1.
+* W. Rudin, _Fourier Analysis on Groups_, Interscience (1962), §2.1.
 -/
 
 public section

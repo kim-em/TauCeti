@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A function equal to one on a topological support
 
-A cutoff `g` equal to `1` on the topological support of `f` is absorbed by `f`: at every point,
-either `f` vanishes or `g` equals `1`. This is the pointwise case split behind identities such as
-`f • g • u = f • u` for cutoffs, wherever the two factors are separated by other operations.
+A cutoff $`g` equal to $`1` on the topological support of $`f` is absorbed by $`f`: at every point,
+either $`f` vanishes or $`g` equals $`1`. This is the pointwise case split behind identities such as
+$`f \cdot g \cdot u = f \cdot u` for cutoffs, wherever the two factors are separated by other
+operations.
 
 ## Main results
 
-* `TauCeti.eq_zero_or_eq_one_of_forall_eq_one`: if `g = 1` on `tsupport f`, then `f x = 0` or
-  `g x = 1` at every point `x`.
+* {forward}`TauCeti.eq_zero_or_eq_one_of_forall_eq_one`: if $`g = 1` on
+  $`\operatorname{tsupport}(f)`, then $`f(x) = 0` or $`g(x) = 1` at every point $`x`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `g` is equal to `1` on the topological support of `f`, then at every point `x` either
-`f x = 0` or `g x = 1`. -/
+/-- If {lean}`g` is equal to $`1` on the topological support of {lean}`f`, then at every point
+{lean}`x` either {lean}`f x = 0` or {lean}`g x = 1`. -/
 theorem eq_zero_or_eq_one_of_forall_eq_one {X β γ : Type*} [TopologicalSpace X] [Zero β] [One γ]
     {f : X → β} {g : X → γ} (hfg : ∀ x ∈ tsupport f, g x = 1) (x : X) : f x = 0 ∨ g x = 1 :=
   or_iff_not_imp_left.2 fun hx ↦ hfg x (subset_tsupport f hx)

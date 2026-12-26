@@ -9,6 +9,8 @@ public import TauCeti.Topology.Constructions.DoubleAlong.Basic
 public import TauCeti.Topology.Category.TopCat.OpenEmbedding
 public import TauCeti.Topology.Maps.Proper.SecondCountable
 
+set_option doc.verso true
+
 /-!
 # Separation and countability of a double along a closed subset
 

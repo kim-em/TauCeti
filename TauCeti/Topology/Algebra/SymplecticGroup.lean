@@ -10,35 +10,39 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Sum
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Reindex
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the matrix symplectic group
 
-The defining equation `M J Mᵀ = J` of `Matrix.symplecticGroup` is polynomial in the entries, so it
-is a closed condition in the entrywise matrix topology, and closedness is proved directly from that
-equation here.
+The defining equation $`M J M^T = J` of {name}`Matrix.symplecticGroup` is polynomial in the entries,
+so it is a closed condition in the entrywise matrix topology, and closedness is proved directly from
+that equation here.
 
-`TauCeti.GLSymplectic` is the same condition on the underlying matrix of a unit, so its carrier is
-the preimage of the symplectic group under the continuous inclusion of the units. The
-canonical multiplicative equivalence identifies the two subspace topologies. Its continuity
-in the matrix-to-units direction uses the formula `A⁻¹ = -J Aᵀ J`.
+{name}`TauCeti.GLSymplectic` is the same condition on the underlying matrix of a unit, so its
+carrier is the preimage of the symplectic group under the continuous inclusion of the units. The
+canonical multiplicative equivalence identifies the two subspace topologies. Its continuity in the
+matrix-to-units direction uses the formula $`A^{-1} = -J A^T J`.
 
-The symplectic direct sum `Matrix.symplecticSum` of matrices is a reindexed block-diagonal matrix,
-so it is continuous, and so is the induced direct sum `TauCeti.GLSymplectic.sum` of symplectic
-matrices.
+The symplectic direct sum {name}`Matrix.symplecticSum` of matrices is a reindexed block-diagonal
+matrix, so it is continuous, and so is the induced direct sum {name}`TauCeti.GLSymplectic.sum` of
+symplectic matrices.
 
 ## Main results
 
-* `Matrix.isClosed_symplecticGroup`: the matrix symplectic group is closed over any `T₁`
+* {forward}`Matrix.isClosed_symplecticGroup`: the matrix symplectic group is closed over any $`T_1`
   topological commutative ring.
-* `TauCeti.isClosed_GLSymplectic`: the symplectic subgroup of the general linear group is closed.
-* `TauCeti.isClosed_GLSymplecticFin`: so is its `Fin (n + n)` version.
-* `TauCeti.GLSymplectic.symplecticGroupContinuousMulEquiv`: the canonical equivalence for
+* {forward}`TauCeti.isClosed_GLSymplectic`: the symplectic subgroup of the general linear group is
+  closed.
+* {forward}`TauCeti.isClosed_GLSymplecticFin`: so is its {forward_lean}`Fin (n + n)` version.
+* {forward}`TauCeti.GLSymplectic.symplecticGroupContinuousMulEquiv`: the canonical equivalence for
   the matrix and unit subspace topologies.
-* `Topology.IsClosedEmbedding.GLSymplectic_map`: base change along a closed embedding of rings,
-  such as `ℤ → ℝ`, is a closed embedding of symplectic groups.
-* `Continuous.matrix_symplecticSum` and `TauCeti.GLSymplectic.continuous_sum`: the symplectic
-  direct sum of matrices, and of symplectic matrices, is continuous.
+* {forward}`Topology.IsClosedEmbedding.GLSymplectic_map`: base change along a closed embedding of
+  rings, such as $`\mathbb{Z} \to \mathbb{R}`, is a closed embedding of symplectic groups.
+* {forward}`Continuous.matrix_symplecticSum` and {forward}`TauCeti.GLSymplectic.continuous_sum`: the
+  symplectic direct sum of matrices, and of symplectic matrices, is continuous.
 -/
 
 public section
@@ -78,8 +82,8 @@ theorem isClosed_GLSymplectic :
   rw [hpre]
   exact (Matrix.isClosed_symplecticGroup l R).preimage Units.continuous_val
 
-/-- The `Fin (n + n)` symplectic subgroup `TauCeti.GLSymplecticFin` is closed: it is the image of
-the closed `TauCeti.GLSymplectic` under the reindexing homeomorphism. -/
+/-- The {lean}`Fin (n + n)` symplectic subgroup {name}`TauCeti.GLSymplecticFin` is closed: it is the
+image of the closed {name}`TauCeti.GLSymplectic` under the reindexing homeomorphism. -/
 theorem isClosed_GLSymplecticFin (n : ℕ) :
     IsClosed (GLSymplecticFin n R : Set (GL (Fin (n + n)) R)) := by
   rw [GLSymplecticFin_eq_map_reindexGL]
@@ -186,10 +190,11 @@ theorem isClosedEmbedding_coe [T1Space R] :
 end TauCeti.GLSymplectic
 
 open TauCeti in
-/-- **Base change along a closed embedding.** The map of symplectic groups induced by a ring
-homomorphism that is a closed embedding is a closed embedding; for instance, `Sp_{2g}(ℤ)` is a
-closed discrete subgroup of `Sp_{2g}(ℝ)`. This is the symplectic analogue of Mathlib's
-`Topology.IsClosedEmbedding.specialLinearGroup_map`. -/
+/-- *Base change along a closed embedding.* The map of symplectic groups induced by a ring
+homomorphism that is a closed embedding is a closed embedding; for instance,
+$`\operatorname{Sp}_{2g}(\mathbb{Z})` is a closed discrete subgroup of
+$`\operatorname{Sp}_{2g}(\mathbb{R})`. This is the symplectic analogue of Mathlib's
+{name}`Topology.IsClosedEmbedding.specialLinearGroup_map`. -/
 theorem Topology.IsClosedEmbedding.GLSymplectic_map {l R S : Type*} [Fintype l] [DecidableEq l]
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [T1Space R] [CommRing S]
     [TopologicalSpace S] {f : R →+* S} (hf : IsClosedEmbedding f) :

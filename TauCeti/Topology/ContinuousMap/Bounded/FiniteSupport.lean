@@ -8,11 +8,14 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.Order.Interval.Set.Infinite
 
+set_option doc.verso true
+
 /-!
 # Uniform closure of finitely supported bounded continuous functions
 
 A bounded continuous family is in the uniform closure of the finitely supported families exactly
-when it tends to zero along the cofinite filter; on sequences, this is convergence along `atTop`.
+when it tends to zero along the cofinite filter; on sequences, this is convergence along
+{name (full := Filter.atTop)}`atTop`.
 -/
 
 public section
@@ -58,7 +61,7 @@ theorem BoundedContinuousFunction.mem_closure_setOf_hasFiniteSupport_iff_tendsto
     · simpa only [indicator_of_notMem hi] using (not_lt.mp hi : d i ≤ r)
 
 /-- A bounded sequence is in the uniform closure of the finitely supported sequences if and only
-if it tends to zero along `atTop`. -/
+if it tends to zero along {name}`atTop`. -/
 theorem BoundedContinuousFunction.mem_closure_setOf_hasFiniteSupport_iff_tendsto_atTop
     {β : Type*} [PseudoMetricSpace β] [Zero β] (f : ℕ →ᵇ β) :
     f ∈ closure {g : ℕ →ᵇ β | Function.HasFiniteSupport g} ↔ Tendsto f atTop (𝓝 0) := by

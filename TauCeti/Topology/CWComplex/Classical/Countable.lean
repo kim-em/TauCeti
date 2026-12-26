@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# CW complexes with countably many cells are `k_ω`-spaces
+# CW complexes with countably many cells are $`k_{\omega}`-spaces
 
 The topology of a Hausdorff CW complex is coherent with its closed cells, which are compact. When
-there are countably many cells, number them; the unions of the closed cells with number at most
-`k` are compact, increase with `k`, cover the complex, and each closed cell lies in one of them. So
-the complex carries the topology coherent with this increasing sequence of compact sets: it is a
-`k_ω`-space (`TauCeti.exists_isCoherentWith_monotone_isCompact`). This is how Hatcher proves that
-the product topology of two CW complexes with countably many cells is the CW topology of the
-product cells.
+there are countably many cells, number them; the unions of the closed cells with number at most $`k`
+are compact, increase with $`k`, cover the complex, and each closed cell lies in one of them. So the
+complex carries the topology coherent with this increasing sequence of compact sets: it is a
+$`k_{\omega}`-space ({forward}`TauCeti.exists_isCoherentWith_monotone_isCompact`). This is how
+Hatcher proves that the product topology of two CW complexes with countably many cells is the CW
+topology of the product cells.
 
 ## Main results
 
-* `TauCeti.exists_isCoherentWith_monotone_isCompact`: a Hausdorff CW complex with countably many
-  cells is the union of an increasing sequence of compact subsets and carries the topology
+* {forward}`TauCeti.exists_isCoherentWith_monotone_isCompact`: a Hausdorff CW complex with countably
+  many cells is the union of an increasing sequence of compact subsets and carries the topology
   coherent with them.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Appendix, Theorem A.6.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Appendix, Theorem A.6.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)]
 
-/-- **CW complexes with countably many cells are `k_ω`-spaces.** A Hausdorff CW complex with
+/-- *CW complexes with countably many cells are $`k_{\omega}`-spaces.* A Hausdorff CW complex with
 countably many cells is the union of an increasing sequence of compact subsets, finite unions of
 closed cells, and carries the topology coherent with them. -/
 theorem exists_isCoherentWith_monotone_isCompact [Countable (Σ n, cell (univ : Set X) n)] :

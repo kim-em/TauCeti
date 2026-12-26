@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 public import TauCeti.Topology.CategoryTheory.Functor.Groupoid
 
+set_option doc.verso true
+
 /-!
 # Subspace topologies on subgroupoids
 

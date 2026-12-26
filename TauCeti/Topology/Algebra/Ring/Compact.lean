@@ -12,32 +12,35 @@ import Mathlib.Topology.Algebra.Field
 import Mathlib.Topology.Algebra.Module.Compact
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of a compact Hausdorff noetherian local ring is adic
 
-Let `R` be a compact Hausdorff noetherian local ring with maximal ideal `m`, for instance the
+Let $`R` be a compact Hausdorff noetherian local ring with maximal ideal $`m`, for instance the
 valuation ring of a nonarchimedean local field or a complete noetherian local ring with finite
-residue field and its `m`-adic topology. Mathlib shows that every power `m ^ n` is open
-(`IsLocalRing.isOpen_maximalIdeal_pow`). Conversely, the powers `m ^ n` are compact, they decrease,
-and they meet only in `0` by the Krull intersection theorem, so every neighbourhood of `0`
-contains one of them. Hence the topology of `R` is its `m`-adic topology, with no completeness
-or discreteness hypothesis. This identifies the neighbourhoods of the identity in the groups of
-points over `R` of an affine group of finite type with its congruence subgroups.
+residue field and its $`m`-adic topology. Mathlib shows that every power $`m^n` is open
+({name}`IsLocalRing.isOpen_maximalIdeal_pow`). Conversely, the powers $`m^n` are compact, they
+decrease, and they meet only in $`0` by the Krull intersection theorem, so every neighbourhood of
+$`0` contains one of them. Hence the topology of $`R` is its $`m`-adic topology, with no
+completeness or discreteness hypothesis. This identifies the neighbourhoods of the identity in the
+groups of points over $`R` of an affine group of finite type with its congruence subgroups.
 
 More generally, whenever the maximal ideal of a local ring with continuous translations (for
 instance a topological ring) is open, as it is for a compact Hausdorff noetherian local ring
-(`IsLocalRing.isOpen_maximalIdeal`), the residue map is continuous for every topology on the
+({name}`IsLocalRing.isOpen_maximalIdeal`), the residue map is continuous for every topology on the
 residue field, being constant on the open cosets of the maximal ideal.
 
 ## Main results
 
-* `IsLocalRing.isAdic_maximalIdeal`: the topology of a compact Hausdorff noetherian local ring is
-  its `m`-adic topology.
-* `IsLocalRing.continuous_residue`: the residue map of a local ring with continuous translations
-  and open maximal ideal is continuous for every topology on its residue field.
-* `RingHom.finite_codomain_of_surjective_of_isClosed_ker`: a field that is the quotient of a
-  compact ring by a closed ideal is finite.
+* {forward}`IsLocalRing.isAdic_maximalIdeal`: the topology of a compact Hausdorff noetherian local
+  ring is its $`m`-adic topology.
+* {forward}`IsLocalRing.continuous_residue`: the residue map of a local ring with continuous
+  translations and open maximal ideal is continuous for every topology on its residue field.
+* {forward}`RingHom.finite_codomain_of_surjective_of_isClosed_ker`: a field that is the quotient of
+  a compact ring by a closed ideal is finite.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace IsLocalRing
 variable (R : Type*) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R]
   [T2Space R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **The topology of a compact Hausdorff noetherian local ring is its `m`-adic topology**: the
-powers of the maximal ideal are open, and every neighbourhood of `0` contains one of them. -/
+/-- *The topology of a compact Hausdorff noetherian local ring is its $`m`-adic topology*: the
+powers of the maximal ideal are open, and every neighbourhood of $`0` contains one of them. -/
 theorem isAdic_maximalIdeal : IsAdic (maximalIdeal R) := by
   refine isAdic_iff.mpr ⟨isOpen_maximalIdeal_pow R, fun s hs ↦ ?_⟩
   -- The powers `m ^ n` are compact, decreasing, and meet in `{0}` by Krull's intersection theorem.
@@ -62,8 +65,8 @@ theorem isAdic_maximalIdeal : IsAdic (maximalIdeal R) := by
   · exact Ideal.pow_le_pow_right (le_max_left i j)
   · exact Ideal.pow_le_pow_right (le_max_right i j)
 
-/-- **The residue map is continuous when translations are continuous and the maximal ideal is
-open**, for every topology on the residue field. -/
+/-- *The residue map is continuous when translations are continuous and the maximal ideal is
+open*, for every topology on the residue field. -/
 theorem continuous_residue {S : Type*} [CommRing S] [IsLocalRing S] [TopologicalSpace S]
     [ContinuousConstVAdd S S] [TopologicalSpace (ResidueField S)]
     (h : IsOpen (maximalIdeal S : Set S)) : Continuous (residue S) :=
@@ -74,10 +77,10 @@ theorem continuous_residue {S : Type*} [CommRing S] [IsLocalRing S] [Topological
 
 end IsLocalRing
 
-/-- **A field quotient of a compact ring by a closed ideal is finite.** If `φ : R →+* k` is a
-surjection from a compact topological ring onto a field and its kernel is closed, then `k` is
-finite: it is the compact Hausdorff field `R ⧸ ker φ`. For instance the residue field of a compact
-local ring with closed maximal ideal is finite. -/
+/-- *A field quotient of a compact ring by a closed ideal is finite.* If {lean}`φ : R →+* k` is a
+surjection from a compact topological ring onto a field and its kernel is closed, then {lean}`k` is
+finite: it is the compact Hausdorff field $`R / \ker \varphi`. For instance the residue field of a
+compact local ring with closed maximal ideal is finite. -/
 theorem RingHom.finite_codomain_of_surjective_of_isClosed_ker {R k : Type*} [CommRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R] [Field k] (φ : R →+* k)
     (hφ : Function.Surjective φ) (hφc : IsClosed (RingHom.ker φ : Set R)) : _root_.Finite k := by

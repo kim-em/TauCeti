@@ -11,41 +11,44 @@ import Mathlib.Topology.Separation.Hausdorff
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.FilledHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite proper rays
 
-Let `X` be a locally compact, σ-compact Hausdorff space which is locally path-connected and has
-no compact connected component; for instance a second-countable manifold none of whose components
-is compact. Then every point of `X` starts a ray, given as a sequence of paths, which leaves
-every compact set, and these rays can be chosen locally finitely: for a locally finite family of
-points `p i` there are paths `q i k` from `z i k` to `z i (k + 1)` with `z i 0 = p i` such that
-the whole family of path images, indexed by `i` and `k`, is locally finite.
+Let $`X` be a locally compact, σ-compact Hausdorff space which is locally path-connected and has no
+compact connected component; for instance a second-countable manifold none of whose components is
+compact. Then every point of $`X` starts a ray, given as a sequence of paths, which leaves every
+compact set, and these rays can be chosen locally finitely: for a locally finite family of points
+$`p(i)` there are paths $`q(i, k)` from $`z(i, k)` to $`z(i, k + 1)` with $`z(i, 0) = p(i)` such
+that the whole family of path images, indexed by $`i` and $`k`, is locally finite.
 
 This is the topological input for the vanishing of degree-zero Borel–Moore homology on spaces
-with no compact connected component. Each path `q i k` is a singular `1`-simplex with boundary
-`[z i (k + 1)] - [z i k]`, and the paths of all the rays form a locally finite `1`-chain. Taking
-every path with coefficient `-1`, the boundary telescopes along each ray to the starting point
-`[p i]`.
+with no compact connected component. Each path $`q(i, k)` is a singular $`1`-simplex with boundary
+$`[z(i, k + 1)] - [z(i, k)]`, and the paths of all the rays form a locally finite $`1`-chain. Taking
+every path with coefficient $`-1`, the boundary telescopes along each ray to the starting point
+$`[p(i)]`.
 
 The construction goes through the relatively compact connected components of the complement of a
-compact set `K`. Their union with `K` is the filled hull of `K` for the bornology of relatively
+compact set $`K`. Their union with $`K` is the filled hull of $`K` for the bornology of relatively
 compact sets, and it is again compact
-(`IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl`, in
-`TauCeti/Topology/FilledHull.lean`). Along a compact exhaustion `K n` one then chooses nested
-components of the complements `(K n)ᶜ` with noncompact closure, and joins successive points by
+({name}`IsCompact.isCompact_setOf_isCompact_closure_connectedComponentIn_compl`, in
+{module}`TauCeti.Topology.FilledHull`). Along a compact exhaustion $`K(n)` one then chooses nested
+components of the complements $`(K n)^c` with noncompact closure, and joins successive points by
 paths inside them.
 
 ## Main results
 
-* `TauCeti.exists_locallyFinite_range_path`: a locally finite family of points starts a locally
-  finite family of subdivided proper rays.
+* {forward}`TauCeti.exists_locallyFinite_range_path`: a locally finite family of points starts a
+  locally finite family of subdivided proper rays.
 
 ## References
 
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V
   (Borel–Moore homology of noncompact spaces).
-* H. Freudenthal, *Über die Enden topologischer Räume und Gruppen*, Math. Z. 33 (1931), 692–713
+* H. Freudenthal, _Über die Enden topologischer Räume und Gruppen_, Math. Z. 33 (1931), 692–713
   (ends of a space and the components of complements of compact sets).
 -/
 
@@ -61,8 +64,8 @@ section Rays
 
 variable [LocallyPathConnectedSpace X] [SigmaCompactSpace X]
 
-/-- Along the chosen compact exhaustion, the component of `y` in the complement of the `n`-th
-compact set has noncompact closure. -/
+/-- Along the chosen compact exhaustion, the component of {lean}`y` in the complement of the
+{lean}`n`-th compact set has noncompact closure. -/
 private def Escapes (n : ℕ) (y : X) : Prop :=
   ¬IsCompact (closure (connectedComponentIn (CompactExhaustion.choice X n)ᶜ y))
 
@@ -71,8 +74,8 @@ private lemma Escapes.mono {m n : ℕ} {y : X} (h : Escapes n y) (hmn : m ≤ n)
   fun hc ↦ h <| hc.of_isClosed_subset isClosed_closure <| closure_mono <|
     connectedComponentIn_mono _ <| compl_subset_compl.2 <| (CompactExhaustion.choice X).subset hmn
 
-/-- From a point escaping past the `m`-th compact set, a ray leaves every compact set, staying
-past the `(m + k)`-th compact set along its `k`-th path. -/
+/-- From a point escaping past the {lean}`m`-th compact set, a ray leaves every compact set, staying
+past the $`(m + k)`-th compact set along its $`k`-th path. -/
 private lemma exists_path_seq (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) {m : ℕ}
     {y : X} (hy : Escapes m y) :
     ∃ z : ℕ → X, z 0 = y ∧ ∀ k, ∃ γ : Path (z k) (z (k + 1)),
@@ -86,8 +89,8 @@ private lemma exists_path_seq (hX : ∀ x : X, ¬IsCompact (connectedComponent x
   exact ⟨hjoin.somePath, range_subset_iff.2 fun t ↦
     connectedComponentIn_subset _ _ (hjoin.somePath_mem t)⟩
 
-/-- Every point starts a subdivided ray whose `k`-th path avoids the `n`-th compact set of the
-exhaustion whenever `n < k`, and avoids it from the start whenever the point itself escapes past
+/-- Every point starts a subdivided ray whose $`k`-th path avoids the $`n`-th compact set of the
+exhaustion whenever $`n < k`, and avoids it from the start whenever the point itself escapes past
 it. -/
 private lemma exists_path_seq_of_mem (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) (x : X) :
     ∃ z : ℕ → X, z 0 = x ∧ ∀ k, ∃ γ : Path (z k) (z (k + 1)), ∀ n, (Escapes n x ∨ n < k) →
@@ -129,12 +132,12 @@ private lemma exists_path_seq_of_mem (hX : ∀ x : X, ¬IsCompact (connectedComp
       · exact absurd hn (hx n)
       · simpa using Nat.lt_succ_iff.1 hn
 
-/-- **Locally finite proper rays.** In a locally compact, σ-compact Hausdorff, locally
-path-connected space with no compact connected component, every locally finite family of points
-`p i` starts a locally finite family of subdivided rays: there are points `z i k` with
-`z i 0 = p i` and paths `q i k` from `z i k` to `z i (k + 1)` whose images form a locally finite
-family indexed by `(i, k)`. In particular every compact set meets only finitely many of these
-paths, so each ray `k ↦ q i k` eventually leaves every compact set. -/
+/-- *Locally finite proper rays.* In a locally compact, σ-compact Hausdorff, locally path-connected
+space with no compact connected component, every locally finite family of points $`p(i)` starts a
+locally finite family of subdivided rays: there are points $`z(i, k)` with $`z(i, 0) = p(i)` and
+paths $`q(i, k)` from $`z(i, k)` to $`z(i, k + 1)` whose images form a locally finite family indexed
+by $`(i, k)`. In particular every compact set meets only finitely many of these paths, so each ray
+$`k \mapsto q i k` eventually leaves every compact set. -/
 theorem exists_locallyFinite_range_path (hX : ∀ x : X, ¬IsCompact (connectedComponent x))
     {ι : Type*} (p : ι → X)
     (hp : LocallyFinite fun i ↦ ({p i} : Set X)) :

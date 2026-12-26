@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Category.TopCat.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fibre inclusions and discrete-factor products in `TopCat`
+# Fibre inclusions and discrete-factor products in {name}`TopCat`
 
-For spaces `X` and `F` and a point `x : X`, `TopCat.prodFiberInclusion X F x : F ⟶ X ⊗ F` is the
-inclusion `f ↦ (x, f)` of the fibre of the first projection over `x`, built from the cartesian
-monoidal structure of `TopCat`. Its composites with the projections are the constant map at `x`
-and the identity, so it is a split monomorphism, and it is natural in `X` and in `F`.
+For spaces $`X` and $`F` and a point $`x : X`, {forward}`TopCat.prodFiberInclusion` $`X` $`F` $`x`,
+a morphism $`F \longrightarrow X \otimes F`, is the inclusion $`f \mapsto (x, f)` of the fibre of
+the first projection over $`x`, built from the cartesian monoidal structure of {name}`TopCat`. Its
+composites with the projections are the constant map at $`x` and the identity, so it is a split
+monomorphism, and it is natural in $`X` and in $`F`.
 
-When `X` has the discrete topology, `TopCat.sigmaConstIsoProd X Y` identifies the disjoint union
-`TopCat.of (Σ _ : X, Y)` with the product `X ⊗ Y`, matching each summand inclusion `TopCat.sigmaι`
-with `TopCat.prodFiberInclusion`.
+When $`X` has the discrete topology, {forward}`TopCat.sigmaConstIsoProd` $`X` $`Y` identifies the
+disjoint union $`\Sigma_{\_ : X} Y` with the product $`X \otimes Y`, matching each summand inclusion
+{name}`TopCat.sigmaι` with {forward}`TopCat.prodFiberInclusion`.
 -/
 
 public section
@@ -28,16 +32,16 @@ universe u
 
 namespace TopCat
 
-/-- The first projection from `X ⊗ Y` in `TopCat` acts as `Prod.fst`. -/
+/-- The first projection from $`X \otimes Y` in {name}`TopCat` acts as {name}`Prod.fst`. -/
 @[simp]
 theorem fst_apply {X Y : TopCat.{u}} (p : ↑(X ⊗ Y)) : fst X Y p = p.1 := (rfl)
 
-/-- The second projection from `X ⊗ Y` in `TopCat` acts as `Prod.snd`. -/
+/-- The second projection from $`X \otimes Y` in {name}`TopCat` acts as {name}`Prod.snd`. -/
 @[simp]
 theorem snd_apply {X Y : TopCat.{u}} (p : ↑(X ⊗ Y)) : snd X Y p = p.2 := (rfl)
 
-/-- The product comparison morphism `prodComparison F X Y` into `TopCat` evaluates pointwise to
-the pair `(F.map (fst X Y) p, F.map (snd X Y) p)`. -/
+/-- The product comparison morphism {lean}`prodComparison F X Y` into {name}`TopCat` evaluates
+pointwise to the pair {lean}`(F.map (fst X Y) p, F.map (snd X Y) p)`. -/
 @[simp]
 theorem prodComparison_apply {C : Type*} [Category* C] [CartesianMonoidalCategory C]
     (F : C ⥤ TopCat.{u}) (X Y : C) (p : F.obj (X ⊗ Y)) :
@@ -46,7 +50,8 @@ theorem prodComparison_apply {C : Type*} [Category* C] [CartesianMonoidalCategor
 
 variable (X F : TopCat.{u})
 
-/-- The inclusion `f ↦ (x, f)` of the fibre `F` over `x : X` into the product `X × F`. -/
+/-- The inclusion $`f \mapsto (x, f)` of the fibre {lean}`F` over $`x : X` into the product
+$`X \times F`. -/
 def prodFiberInclusion (x : X) : F ⟶ X ⊗ F :=
   lift (TopCat.const x) (𝟙 F)
 
@@ -90,8 +95,9 @@ lemma prodFiberInclusion_tensorHom {Y G : TopCat.{u}} (f : X ⟶ Y) (g : F ⟶ G
     prodFiberInclusion X F x ≫ (f ⊗ₘ g) = g ≫ prodFiberInclusion Y G (f x) := by
   ext <;> simp
 
-/-- For a discrete space `X` and any space `Y`, the isomorphism `(Σ _ : X, Y) ≅ X ⊗ Y` in `TopCat`
-identifying the product with the disjoint union of copies of `Y` indexed by `X`. -/
+/-- For a discrete space {lean}`X` and any space {lean}`Y`, the isomorphism
+{lean}`(TopCat.of (Σ _ : X, Y) ≅ X ⊗ Y)` in {name}`TopCat` identifying the product with the disjoint
+union of copies of {lean}`Y` indexed by {lean}`X`. -/
 def sigmaConstIsoProd (X Y : TopCat.{u}) [DiscreteTopology X] :
     TopCat.of (Σ _ : X, Y) ≅ X ⊗ Y where
   hom := ConcreteCategory.ofHom ⟨fun p ↦ (p.1, p.2),
@@ -102,26 +108,27 @@ def sigmaConstIsoProd (X Y : TopCat.{u}) [DiscreteTopology X] :
   hom_inv_id := TopCat.ext fun ⟨_, _⟩ ↦ rfl
   inv_hom_id := TopCat.ext fun ⟨_, _⟩ ↦ rfl
 
-/-- The forward map of `TopCat.sigmaConstIsoProd` pairs the index `p.1` with `p.2`. -/
+/-- The forward map of {name}`TopCat.sigmaConstIsoProd` pairs the index {lean}`p.1` with
+{lean}`p.2`. -/
 @[simp]
 theorem sigmaConstIsoProd_hom_apply (X Y : TopCat.{u}) [DiscreteTopology X] (p : Σ _ : X, Y) :
     (sigmaConstIsoProd X Y).hom p = (p.1, p.2) := (rfl)
 
-/-- The inverse map of `TopCat.sigmaConstIsoProd` indexes `q.2` by `q.1`. -/
+/-- The inverse map of {name}`TopCat.sigmaConstIsoProd` indexes {lean}`q.2` by {lean}`q.1`. -/
 @[simp]
 theorem sigmaConstIsoProd_inv_apply (X Y : TopCat.{u}) [DiscreteTopology X]
     (q : (X ⊗ Y : TopCat.{u})) :
     (sigmaConstIsoProd X Y).inv q = ⟨q.1, q.2⟩ := (rfl)
 
-/-- Each summand inclusion composes with `(sigmaConstIsoProd X Y).hom` to
-`TopCat.prodFiberInclusion`. -/
+/-- Each summand inclusion composes with {lean}`(sigmaConstIsoProd X Y).hom` to
+{name}`TopCat.prodFiberInclusion`. -/
 @[reassoc (attr := simp)]
 theorem sigmaι_comp_sigmaConstIsoProd_hom (X Y : TopCat.{u}) [DiscreteTopology X] (x : X) :
     sigmaι (fun _ : X ↦ Y) x ≫ (sigmaConstIsoProd X Y).hom = prodFiberInclusion X Y x :=
   TopCat.ext fun y ↦ (prodFiberInclusion_apply X Y x y).symm
 
-/-- Fibre inclusion at `x : X` composes with `(sigmaConstIsoProd X Y).inv` to the summand
-inclusion `TopCat.sigmaι`. -/
+/-- Fibre inclusion at $`x : X` composes with {lean}`(sigmaConstIsoProd X Y).inv` to the summand
+inclusion {name}`TopCat.sigmaι`. -/
 @[reassoc (attr := simp)]
 theorem prodFiberInclusion_comp_sigmaConstIsoProd_inv (X Y : TopCat.{u}) [DiscreteTopology X]
     (x : X) :

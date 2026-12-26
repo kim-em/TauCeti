@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of restricted products
 
-For a finite type `n`, a family `(j : n) → Πʳ i, [G j i, U j i]_[𝓕]` of elements of restricted
-products is the same as one element of
-`Πʳ i, [(j : n) → G j i, Set.univ.pi fun j ↦ U j i]_[𝓕]`, by swapping the two arguments. A family
-is restricted coordinatewise exactly
-when it is restricted jointly, because the filter is closed under finite intersections. This file
-records that identification `TauCeti.piRestrictedProduct` as a multiplicative equivalence for every
-filter, and shows that it is a homeomorphism for the cofinite filter when the reference sets are
-open (`TauCeti.piRestrictedProductContinuousMulEquiv`). The finite powers `B iⁿ` of open reference
-subgroups `B i` are again open (`TauCeti.fact_isOpen_subgroupPi`).
+For a finite type $`n`, a family $`(j : n) \to \prod^{r}_{i} [G(j, i), U(j, i)]_{𝓕}` of elements of
+restricted products is the same as one element of
+$`\prod^{r}_{i} \left[(j : n) \to G(j, i), \prod_{j} U(j, i)\right]_{𝓕}`, by swapping the two
+arguments. A family is restricted coordinatewise exactly when it is restricted jointly, because the
+filter is closed under finite intersections. This file records that identification
+{forward}`TauCeti.piRestrictedProduct` as a multiplicative equivalence for every filter, and shows
+that it is a homeomorphism for the cofinite filter when the reference sets are open
+({forward}`TauCeti.piRestrictedProductContinuousMulEquiv`). The finite powers $`B i^n` of open
+reference subgroups $`B(i)` are again open ({forward}`TauCeti.fact_isOpen_subgroupPi`).
 
-Its use is to identify column vectors `n → 𝔸` over a restricted product ring `𝔸`, such as the
-finite adeles of a Dedekind domain, with the restricted product of the column vectors over the
-factors; a matrix over `𝔸` then acts factorwise.
+Its use is to identify column vectors $`n \to \mathbb{A}` over a restricted product ring
+$`\mathbb{A}`, such as the finite adeles of a Dedekind domain, with the restricted product of the
+column vectors over the factors; a matrix over $`\mathbb{A}` then acts factorwise.
 
-Everything here is also stated for additive groups (`addPiRestrictedProduct`, …).
+Everything here is also stated for additive groups
+({forward (full := TauCeti.addPiRestrictedProduct)}`addPiRestrictedProduct`, …).
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter IV, §1.
+* A. Weil, _Basic Number Theory_, Chapter IV, §1.
 -/
 
 public section
@@ -152,8 +156,9 @@ section IsOpen
 variable {H : ι → Type*} [∀ i, Group (H i)] [∀ i, TopologicalSpace (H i)]
   {T : ι → Type*} [∀ i, SetLike (T i) (H i)] [∀ i, SubgroupClass (T i) (H i)]
 
-/-- If every `B i` is open, so is every power `B iⁿ` for a finite type `n`. -/
-@[to_additive /-- If every `B i` is open, so is every power `B iⁿ` for a finite type `n`. -/]
+/-- If every $`B(i)` is open, so is every power $`B i^n` for a finite type {lean}`n`. -/
+@[to_additive /-- If every $`B(i)` is open, so is every power $`B i^n` for a finite type {lean}`n`.
+-/]
 instance fact_isOpen_subgroupPi [Finite n] {B : ∀ i, T i}
     [hBopen : Fact (∀ i, IsOpen (B i : Set (H i)))] :
     Fact (∀ i, IsOpen ((Subgroup.pi univ fun _ : n ↦ Subgroup.ofClass (B i) :

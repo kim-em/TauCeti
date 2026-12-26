@@ -7,25 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple functions on a discrete space as bounded continuous functions
 
-On a discrete space `X`, a simple function has finite range, so it is a bounded continuous
-function. When every subset of `X` is measurable, every finite-valued function is simple, and so
-simple functions are uniformly dense among bounded real functions on `X`.
+On a discrete space $`X`, a simple function has finite range, so it is a bounded continuous
+function. When every subset of $`X` is measurable, every finite-valued function is simple, and so
+simple functions are uniformly dense among bounded real functions on $`X`.
 
 ## Main definitions
 
-* `MeasureTheory.SimpleFunc.toBoundedContinuousFunction`: a simple function on a discrete space
-  as a bounded continuous function.
-* `MeasureTheory.SimpleFunc.toBoundedContinuousFunctionLinearMap`: the same inclusion, as a
+* {forward}`MeasureTheory.SimpleFunc.toBoundedContinuousFunction`: a simple function on a discrete
+  space as a bounded continuous function.
+* {forward}`MeasureTheory.SimpleFunc.toBoundedContinuousFunctionLinearMap`: the same inclusion, as a
   linear map.
 
 ## Main results
 
-* `MeasureTheory.SimpleFunc.denseRange_toBoundedContinuousFunction`: on a discrete space where
-  every subset is measurable, simple functions are uniformly dense among bounded real functions.
+* {forward}`MeasureTheory.SimpleFunc.denseRange_toBoundedContinuousFunction`: on a discrete space
+  where every subset is measurable, simple functions are uniformly dense among bounded real
+  functions.
 -/
 
 public section
@@ -55,8 +59,8 @@ theorem toBoundedContinuousFunction_apply (g : SimpleFunc X E) (x : X) :
 
 end PseudoMetricSpace
 
-/-- A simple function equal to `c` on `s` and to `0` off `s` is `c` times the characteristic
-function of `s`. -/
+/-- A simple function equal to {lean}`c` on {lean}`s` and to $`0` off {lean}`s` is {lean}`c` times
+the characteristic function of {lean}`s`. -/
 theorem toBoundedContinuousFunction_piecewise_const {s : Set X} (hs : MeasurableSet s) (c : ℝ) :
     (piecewise s hs (const X c) (const X 0)).toBoundedContinuousFunction =
       c • BoundedContinuousFunction.indicator s (isClopen_discrete s) := by

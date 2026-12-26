@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Algebra.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Limits of polynomial roots
 

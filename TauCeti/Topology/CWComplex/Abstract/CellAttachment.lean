@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.CWComplex.Abstract.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching a family of cells
 
-For a family of maps `φ i : ∂𝔻 n ⟶ X`, this file constructs the space obtained by attaching
-one `n`-disk along each `φ i`.  The construction is the pushout of the coproduct of the boundary
-inclusions.  It comes with its inclusion of `X`, characteristic maps for the new cells, the
-pushout universal property, and an `AttachCells` witness.
+For a family of maps $`\varphi i : \partial\mathbb{D} n \longrightarrow X`, this file constructs the
+space obtained by attaching one $`n`-disk along each $`\varphi i`. The construction is the pushout
+of the coproduct of the boundary inclusions. It comes with its inclusion of $`X`, characteristic
+maps for the new cells, the pushout universal property, and an
+{name}`HomotopicalAlgebra.AttachCells` witness.
 
 The inclusion of the old space is a closed embedding, and the attachment is Hausdorff when the
 old space is.  Each attaching map becomes null-homotopic after inclusion, since it extends over
@@ -23,23 +27,24 @@ killing chosen homotopy classes by cell attachment.
 
 ## Main definitions
 
-* `TauCeti.cellAttachment`: the space obtained by attaching the disks.
-* `TauCeti.cellAttachmentIncl`: the inclusion of the old space.
-* `TauCeti.cellAttachmentCell`: the characteristic map of an attached cell.
-* `TauCeti.cellAttachmentAttachCells`: the categorical cell-attachment witness.
-* `TauCeti.cellAttachmentLift`: the map induced by compatible maps from the old space and disks.
+* {forward}`TauCeti.cellAttachment`: the space obtained by attaching the disks.
+* {forward}`TauCeti.cellAttachmentIncl`: the inclusion of the old space.
+* {forward}`TauCeti.cellAttachmentCell`: the characteristic map of an attached cell.
+* {forward}`TauCeti.cellAttachmentAttachCells`: the categorical cell-attachment witness.
+* {forward}`TauCeti.cellAttachmentLift`: the map induced by compatible maps from the old space and
+  disks.
 
 ## Main results
 
-* `HomotopicalAlgebra.AttachCells.exists_comp_eq_iff_nullhomotopic`: a map extends along a
+* {forward}`HomotopicalAlgebra.AttachCells.exists_comp_eq_iff_nullhomotopic`: a map extends along a
   categorical attachment of disks exactly when it makes every attaching map null-homotopic.
-* `TauCeti.exists_cellAttachmentIncl_comp_eq_iff_nullhomotopic`: the same criterion for the
-  concrete cell attachment `TauCeti.cellAttachment φ`.
+* {forward}`TauCeti.exists_cellAttachmentIncl_comp_eq_iff_nullhomotopic`: the same criterion for the
+  concrete cell attachment {forward_lean}`TauCeti.cellAttachment φ`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0 and Section 4.1.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* A. Hatcher, _Algebraic Topology_, Chapter 0 and Section 4.1.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990.
 -/
 
@@ -55,8 +60,8 @@ namespace TauCeti
 
 variable {X Y : TopCat.{u}} {n : ℕ} {ι : Type u}
 
-/-- The space obtained from `X` by attaching one `n`-disk along each map
-`φ i : ∂𝔻 n ⟶ X`. -/
+/-- The space obtained from {lean}`X` by attaching one {lean}`n`-disk along each map
+$`\varphi i : \partial\mathbb{D} n \longrightarrow X`. -/
 abbrev cellAttachment (φ : ι → (TopCat.diskBoundary n ⟶ X)) : TopCat.{u} :=
   pushout (Sigma.desc φ) (Limits.Sigma.map fun _ ↦ TopCat.diskBoundaryInclusion n)
 
@@ -65,7 +70,7 @@ abbrev cellAttachmentIncl (φ : ι → (TopCat.diskBoundary n ⟶ X)) : X ⟶ ce
   pushout.inl (Sigma.desc φ)
     (Limits.Sigma.map fun _ ↦ TopCat.diskBoundaryInclusion n)
 
-/-- The characteristic map of the cell attached along `φ i`. -/
+/-- The characteristic map of the cell attached along {lean}`φ i`. -/
 def cellAttachmentCell (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i : ι) :
     TopCat.disk n ⟶ cellAttachment φ :=
   Sigma.ι (fun _ : ι ↦ TopCat.disk.{u} n) i ≫
@@ -82,8 +87,8 @@ theorem cellAttachment_boundary (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i :
       (g := Limits.Sigma.map fun _ ↦ TopCat.diskBoundaryInclusion n))
   simpa [cellAttachmentIncl, cellAttachmentCell, Category.assoc] using h
 
-/-- The inclusion into `cellAttachment φ` is obtained by attaching `n`-disks in the sense of
-Mathlib's categorical `AttachCells` structure. -/
+/-- The inclusion into {lean}`cellAttachment φ` is obtained by attaching {lean}`n`-disks in the
+sense of Mathlib's categorical {name}`AttachCells` structure. -/
 @[expose] def cellAttachmentAttachCells (φ : ι → (TopCat.diskBoundary n ⟶ X)) :
     AttachCells.{u} (TopCat.RelativeCWComplex.basicCell n) (cellAttachmentIncl φ) where
   ι := ι
@@ -99,7 +104,7 @@ Mathlib's categorical `AttachCells` structure. -/
   cofan₁ := _
   cofan₂ := _
 
-/-- The cells in `cellAttachmentAttachCells` have the prescribed characteristic maps. -/
+/-- The cells in {name}`cellAttachmentAttachCells` have the prescribed characteristic maps. -/
 @[simp]
 theorem cellAttachmentAttachCells_cell (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i : ι) :
     (cellAttachmentAttachCells φ).cell i = cellAttachmentCell φ i := by
@@ -158,10 +163,10 @@ theorem cellAttachment_attachingMap_nullhomotopic
   exact (TopCat.Hom.nullhomotopic_iff_exists_diskBoundaryInclusion_comp_eq _).2
     ⟨_, (cellAttachment_boundary φ i).symm⟩
 
-/-- **A map extends over attached cells exactly when it kills their attaching maps.** If
-`j : X ⟶ X'` attaches `n`-disks in the sense of Mathlib's categorical `AttachCells`, a map
-`f : X ⟶ Y` extends along `j` if and only if every attaching map followed by `f` is
-null-homotopic. -/
+/-- *A map extends over attached cells exactly when it kills their attaching maps.* If
+$`j : X \longrightarrow X'` attaches {lean}`n`-disks in the sense of Mathlib's categorical
+{name}`AttachCells`, a map $`f : X \longrightarrow Y` extends along {lean}`j` if and only if every
+attaching map followed by {lean}`f` is null-homotopic. -/
 theorem _root_.HomotopicalAlgebra.AttachCells.exists_comp_eq_iff_nullhomotopic.{w}
     {X' : TopCat.{u}} {j : X ⟶ X'}
     (c : AttachCells.{w} (TopCat.RelativeCWComplex.basicCell n) j) (f : X ⟶ Y) :
@@ -179,9 +184,10 @@ theorem _root_.HomotopicalAlgebra.AttachCells.exists_comp_eq_iff_nullhomotopic.{
     refine Cofan.IsColimit.hom_ext c.isColimit₁ _ _ fun i ↦ ?_
     rw [c.hm_assoc, Cofan.IsColimit.fac, ← hF i]
 
-/-- **A map extends over attached cells exactly when it kills their attaching maps.** A map
-`f : X ⟶ Y` extends over the space obtained by attaching cells along the maps `φ i` if and only if
-every attaching map `φ i` followed by `f` is null-homotopic. -/
+/-- *A map extends over attached cells exactly when it kills their attaching maps.* A map
+$`f : X \longrightarrow Y` extends over the space obtained by attaching cells along the maps
+$`\varphi i` if and only if every attaching map $`\varphi i` followed by {lean}`f` is
+null-homotopic. -/
 theorem exists_cellAttachmentIncl_comp_eq_iff_nullhomotopic
     (φ : ι → (TopCat.diskBoundary n ⟶ X)) (f : X ⟶ Y) :
     (∃ F : cellAttachment φ ⟶ Y, cellAttachmentIncl φ ≫ F = f) ↔

@@ -10,18 +10,21 @@ public import TauCeti.RingTheory.TwoSidedIdeal.Basic
 public import TauCeti.RingTheory.TwoSidedIdeal.Essential
 public import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Annihilator
 
+set_option doc.verso true
+
 /-!
 # Closed-essential two-sided ideals in topological rings
 
-Two-sided ideals meeting every nonzero closed two-sided ideal (`TwoSidedIdeal.IsClosedEssential`),
-lattice/homeomorphism API, and equivalences with `IsEssential` and `annihilator = ⊥` for
-arbitrary two-sided ideals in `T₁` proper star rings with separately continuous multiplication.
+Two-sided ideals meeting every nonzero closed two-sided ideal
+({name}`TwoSidedIdeal.IsClosedEssential`), lattice/homeomorphism API, and equivalences with
+{name}`TauCeti.IsEssential` and with {name}`TwoSidedIdeal.annihilator` being $`\bot` for
+arbitrary two-sided ideals in $`T_1` proper star rings with separately continuous multiplication.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, §II.5.4.7.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, §3.1.
-* T. Y. Lam, *Lectures on Modules and Rings*, §3D.
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_, §II.5.4.7.
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, §3.1.
+* T. Y. Lam, _Lectures on Modules and Rings_, §3D.
 -/
 
 public section
@@ -34,9 +37,9 @@ section ClosedEssential
 
 variable {A : Type*} [NonUnitalNonAssocRing A] [TopologicalSpace A]
 
-/-- An arbitrary (not necessarily closed) two-sided ideal `I` of a ring `A` equipped with a
-topology is *essential among closed ideals* if it meets every nonzero closed two-sided ideal of `A`
-nontrivially. -/
+/-- An arbitrary (not necessarily closed) two-sided ideal {lean}`I` of a ring {lean}`A` equipped
+with a topology is _essential among closed ideals_ if it meets every nonzero closed two-sided ideal
+of {lean}`A` nontrivially. -/
 def IsClosedEssential (I : TwoSidedIdeal A) : Prop :=
   ∀ J : TwoSidedIdeal A, IsClosed (J : Set A) → J ≠ ⊥ → I ⊓ J ≠ ⊥
 
@@ -44,8 +47,8 @@ theorem isClosedEssential_def {I : TwoSidedIdeal A} :
     I.IsClosedEssential ↔ ∀ J : TwoSidedIdeal A, IsClosed (J : Set A) → J ≠ ⊥ → I ⊓ J ≠ ⊥ :=
   (Iff.rfl)
 
-/-- Contrapositive characterization: `I.IsClosedEssential` iff `I ⊓ J = ⊥` forces `J = ⊥` for every
-closed two-sided ideal `J`. -/
+/-- Contrapositive characterization: {lean}`I.IsClosedEssential` iff $`I \sqcap J = \bot` forces
+$`J = \bot` for every closed two-sided ideal $`J`. -/
 theorem isClosedEssential_iff {I : TwoSidedIdeal A} :
     I.IsClosedEssential ↔ ∀ J : TwoSidedIdeal A, IsClosed (J : Set A) → I ⊓ J = ⊥ → J = ⊥ :=
   ⟨fun h J hJ hIJ => by_contra fun hJ0 => h J hJ hJ0 hIJ,
@@ -125,7 +128,7 @@ theorem isClosedEssential_of_rightAnnihilator_eq_bot {I : TwoSidedIdeal A}
     (hI : I.rightAnnihilator = ⊥) : I.IsClosedEssential :=
   (isEssential_of_rightAnnihilator_eq_bot hI).isClosedEssential
 
-/-- In a `T₁` ring with separately continuous multiplication and proper involution, any two-sided
+/-- In a $`T_1` ring with separately continuous multiplication and proper involution, any two-sided
 ideal is essential among closed ideals if and only if its left annihilator is trivial. -/
 theorem isClosedEssential_iff_annihilator_eq_bot
     [SeparatelyContinuousMul A] [T1Space A] [StarRing A] [IsProperStar A]
@@ -141,7 +144,7 @@ theorem isClosedEssential_iff_rightAnnihilator_eq_bot
     I.IsClosedEssential ↔ I.rightAnnihilator = ⊥ := by
   rw [isClosedEssential_iff_annihilator_eq_bot, I.annihilator_eq_rightAnnihilator]
 
-/-- In a `T₁` ring with separately continuous multiplication and proper involution, essentiality
+/-- In a $`T_1` ring with separately continuous multiplication and proper involution, essentiality
 among closed two-sided ideals and algebraic essentiality coincide for arbitrary two-sided ideals. -/
 theorem isClosedEssential_iff_isEssential
     [SeparatelyContinuousMul A] [T1Space A] [StarRing A] [IsProperStar A]
@@ -149,7 +152,7 @@ theorem isClosedEssential_iff_isEssential
     I.IsClosedEssential ↔ IsEssential I := by
   rw [isClosedEssential_iff_annihilator_eq_bot, annihilator_eq_bot_iff_isEssential]
 
-/-- In a `T₁` topological proper star ring, a two-sided ideal is essential exactly when it meets
+/-- In a $`T_1` topological proper star ring, a two-sided ideal is essential exactly when it meets
 every nonzero closed two-sided ideal. -/
 theorem isEssential_iff_forall_isClosed
     [SeparatelyContinuousMul A] [T1Space A] [StarRing A] [IsProperStar A]
@@ -188,8 +191,8 @@ theorem isEssential_topologicalClosure_iff
   rw [← isClosedEssential_iff_isEssential, ← isClosedEssential_iff_isEssential,
     isClosedEssential_topologicalClosure_iff]
 
-/-- Pulling back along a ring equivalence between `T₁` proper star rings with separately continuous
-multiplication preserves and reflects closed-essentiality. -/
+/-- Pulling back along a ring equivalence between $`T_1` proper star rings with separately
+continuous multiplication preserves and reflects closed-essentiality. -/
 @[simp]
 theorem isClosedEssential_comap_iff {B E : Type*} [NonUnitalRing B] [TopologicalSpace B]
     [SeparatelyContinuousMul A] [T1Space A] [StarRing A] [IsProperStar A]

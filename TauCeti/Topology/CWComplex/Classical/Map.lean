@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 import TauCeti.Topology.Category.TopCat.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular maps of relative CW complexes
 
-A cellular map preserves the skeletal filtration of a relative CW complex. This condition
-ensures that the map restricts to each skeleton and to each consecutive skeletal pair, the
-restrictions used to act on cellular chains, with commuting squares inducing commuting skeletal
-restrictions (`TauCeti.skeletonMap_comm`, `TauCeti.skeletonMap_univ_comm`). On `Set.univ`,
-`TauCeti.isCellular_univ_iff` characterizes cellularity via `Set.MapsTo` on skeleta. A map carrying
-the base into the base and the characteristic map of every cell onto the characteristic map of a
-cell of the same dimension is cellular (`TauCeti.isCellular_of_map_eq`,
-`TauCeti.isCellular_univ_of_map_eq`, `TauCeti.isCellular_univ_of_cwComplex_of_map_eq`).
+A cellular map preserves the skeletal filtration of a relative CW complex. This condition ensures
+that the map restricts to each skeleton and to each consecutive skeletal pair, the restrictions used
+to act on cellular chains, with commuting squares inducing commuting skeletal restrictions
+({forward}`TauCeti.skeletonMap_comm`, {forward}`TauCeti.skeletonMap_univ_comm`). On
+{name}`Set.univ`, {forward}`TauCeti.isCellular_univ_iff` characterizes cellularity via
+{name}`Set.MapsTo` on skeleta. A map carrying the base into the base and the characteristic map of
+every cell onto the characteristic map of a cell of the same dimension is cellular
+({forward}`TauCeti.isCellular_of_map_eq`, {forward}`TauCeti.isCellular_univ_of_map_eq`,
+{forward}`TauCeti.isCellular_univ_of_cwComplex_of_map_eq`).
 
-The mathematical source is Hatcher, *Algebraic Topology*, Section 2.2.
+The mathematical source is Hatcher, _Algebraic Topology_, Section 2.2.
 -/
 
 public section
@@ -68,8 +72,9 @@ lemma isCellular_of_map_eq {f : TopCat.of C ⟶ TopCat.of C'}
   · obtain ⟨i', hi'⟩ := hf m i
     exact Or.inr ⟨m, hm, i', y, hy, (hi' y (ball_subset_closedBall hy) hxC).symm⟩
 
-/-- For relative CW structures on `Set.univ`, `f : C(X, Y)` is cellular via
-`f.restrictPreimage Set.univ` iff `f` maps each skeleton of `X` into that of `Y`. -/
+/-- For relative CW structures on {name}`Set.univ`, $`f : C(X, Y)` is cellular via
+{lean}`f.restrictPreimage Set.univ` iff {lean}`f` maps each skeleton of {lean}`X` into that of
+{lean}`Y`. -/
 theorem isCellular_univ_iff [RelCWComplex (Set.univ : Set X) D] [RelCWComplex (Set.univ : Set Y) E]
     {f : C(X, Y)} :
     IsCellular (Set.univ : Set X) (Set.univ : Set Y)
@@ -79,8 +84,8 @@ theorem isCellular_univ_iff [RelCWComplex (Set.univ : Set X) D] [RelCWComplex (S
   rw [TopCat.ofHom_restrictPreimage_univ_eq]
   exact forall_congr' fun _ ↦ ⟨fun hf x hx ↦ @hf ⟨x, trivial⟩ hx, fun hf x hx ↦ @hf x.val hx⟩
 
-/-- A continuous map between relative CW structures on `Set.univ` carrying the base into the base
-and each characteristic map onto one of the same dimension on the closed ball is cellular. -/
+/-- A continuous map between relative CW structures on {name}`Set.univ` carrying the base into the
+base and each characteristic map onto one of the same dimension on the closed ball is cellular. -/
 theorem isCellular_univ_of_map_eq [RelCWComplex (Set.univ : Set X) D]
     [RelCWComplex (Set.univ : Set Y) E] {f : C(X, Y)} (hD : Set.MapsTo f D E)
     (hf : ∀ (n : ℕ) (i : cell (Set.univ : Set X) n), ∃ i' : cell (Set.univ : Set Y) n,
@@ -92,8 +97,9 @@ theorem isCellular_univ_of_map_eq [RelCWComplex (Set.univ : Set X) D]
   obtain ⟨i', hi'⟩ := hf n i
   exact ⟨i', fun x hx _ ↦ by simpa [TopCat.ofHom_apply] using hi' x hx⟩
 
-/-- A continuous map from a CW structure on `Set.univ` to a relative CW structure on `Set.univ`
-sending each characteristic map onto one of the same dimension on the closed ball is cellular. -/
+/-- A continuous map from a CW structure on {name}`Set.univ` to a relative CW structure on
+{name}`Set.univ` sending each characteristic map onto one of the same dimension on the closed ball
+is cellular. -/
 theorem isCellular_univ_of_cwComplex_of_map_eq [CWComplex (Set.univ : Set X)]
     [RelCWComplex (Set.univ : Set Y) E] {f : C(X, Y)}
     (hf : ∀ (n : ℕ) (i : cell (Set.univ : Set X) n), ∃ i' : cell (Set.univ : Set Y) n,
@@ -104,7 +110,7 @@ theorem isCellular_univ_of_cwComplex_of_map_eq [CWComplex (Set.univ : Set X)]
 
 variable {f : TopCat.of C ⟶ TopCat.of C'} (hf : IsCellular C C' f)
 
-/-- The restriction of a cellular map to the `n`-th stage of the skeletal filtration. -/
+/-- The restriction of a cellular map to the {lean}`n`-th stage of the skeletal filtration. -/
 def skeletonMap (n : ℕ) : skeletonObj C n ⟶ skeletonObj C' n :=
   TopCat.ofHom ⟨fun x ↦ ⟨(f ⟨x.val, (skeletonLT C (n : ℕ∞)).subset_complex x.property⟩).val,
     hf n x.property⟩, by fun_prop⟩
@@ -159,7 +165,7 @@ lemma skeletonMap_comp (n : ℕ) :
   rfl
 
 /-- For a commuting square of cellular morphisms of relative CW complexes, the induced
-restrictions `skeletonMap` commute on every skeleton. -/
+restrictions {name}`skeletonMap` commute on every skeleton. -/
 @[reassoc]
 theorem skeletonMap_comm {X₁ X₂ Y₁ Y₂ : Type w}
     [TopologicalSpace X₁] [T2Space X₁] [TopologicalSpace X₂] [T2Space X₂]
@@ -175,8 +181,8 @@ theorem skeletonMap_comm {X₁ X₂ Y₁ Y₂ : Type w}
   rw [← skeletonMap_comp, ← skeletonMap_comp]
   exact skeletonMap_congr C₁ C₂' hcomm _ _ n
 
-/-- For a commuting square of continuous maps that are cellular on `Set.univ`, the induced
-restrictions `skeletonMap` commute on every skeleton. -/
+/-- For a commuting square of continuous maps that are cellular on {name}`Set.univ`, the induced
+restrictions {name}`skeletonMap` commute on every skeleton. -/
 @[reassoc]
 theorem skeletonMap_univ_comm {X₁ X₂ Y₁ Y₂ : Type w}
     [TopologicalSpace X₁] [T2Space X₁] [TopologicalSpace X₂] [T2Space X₂]

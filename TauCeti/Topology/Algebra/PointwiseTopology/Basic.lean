@@ -8,66 +8,77 @@ module
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.Topology.Algebra.Group.Basic
 public import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of pointwise convergence on monoid homomorphisms
 
-For monoids `M` and `N` with `N` topological, the set `M →* N` of monoid homomorphisms carries the
-topology of pointwise convergence, induced from the product topology on `M → N`. For a finitely
-generated group `Γ` and a topological group `H`, the space `Γ →* H` with this topology is the
-space of representations of `Γ` in `H` on which `H` acts by conjugation, and whose quotient by that
-action is the starting point of character varieties.
+For monoids $`M` and $`N` with $`N` topological, the set $`\operatorname{Hom}(M, N)` of monoid
+homomorphisms carries the topology of pointwise convergence, induced from the product topology on
+$`M \to N`. For a finitely generated group $`\Gamma` and a topological group $`H`, the space
+$`\operatorname{Hom}(\Gamma, H)` with this topology is the space of representations of $`\Gamma` in
+$`H` on which $`H` acts by conjugation, and whose quotient by that action is the starting point of
+character varieties.
 
-The topology is a scoped instance, `TauCeti.PointwiseTopology.topology`, available after
-`open scoped TauCeti.PointwiseTopology`. The same topology on additive homomorphisms `M →+ N` is
-the scoped instance `TauCeti.PointwiseTopology.addTopology`, with the additive forms
-`TauCeti.PointwiseTopology.isEmbedding_coeFn_addMonoidHom`,
-`TauCeti.PointwiseTopology.continuous_eval_addMonoidHom`,
-`TauCeti.PointwiseTopology.continuous_iff_addMonoidHom` and
-`TauCeti.PointwiseTopology.isClosedEmbedding_coeFn_addMonoidHom` of the basic results below.
+The topology is a scoped instance, {forward}`TauCeti.PointwiseTopology.topology`, available after
+{syntax command}`open scoped TauCeti.PointwiseTopology`. The same topology on additive homomorphisms
+$`\operatorname{Hom}_{+}(M, N)` is the scoped instance
+{forward}`TauCeti.PointwiseTopology.addTopology`, with the additive forms
+{forward}`TauCeti.PointwiseTopology.isEmbedding_coeFn_addMonoidHom`,
+{forward}`TauCeti.PointwiseTopology.continuous_eval_addMonoidHom`,
+{forward}`TauCeti.PointwiseTopology.continuous_iff_addMonoidHom` and
+{forward}`TauCeti.PointwiseTopology.isClosedEmbedding_coeFn_addMonoidHom` of the basic results
+below.
 
-A generating family `s : S → Γ` of a group identifies `Γ →* H` with a subspace of `H^S` by
-evaluation (`TauCeti.PointwiseTopology.isEmbedding_eval_generators`), a closed subspace when `H` is
-Hausdorff (`TauCeti.PointwiseTopology.isClosedEmbedding_eval_generators`). In particular a
+A generating family $`s : S \to \Gamma` of a group identifies $`\operatorname{Hom}(\Gamma, H)` with
+a subspace of $`H^S` by evaluation
+({forward}`TauCeti.PointwiseTopology.isEmbedding_eval_generators`), a closed subspace when $`H` is
+Hausdorff ({forward}`TauCeti.PointwiseTopology.isClosedEmbedding_eval_generators`). In particular a
 homomorphism-valued map is continuous as soon as its values at the generators are
-(`TauCeti.PointwiseTopology.continuous_iff_of_closure_eq_top`). For a free group the evaluation at
-a basis is a homeomorphism (`FreeGroupBasis.liftHomeomorph`). Both results come from the
-behaviour of precomposition: precomposition with a surjective homomorphism is an embedding, closed
-when the source monoids are groups and the target is T1
-(`MonoidHom.isClosedEmbedding_precomp_of_surjective`). These precomposition
-lemmas, and the layout of the induced topology with its `T2Space` and `CompactSpace` instances,
-adapt `CommRingCat.HomTopology.isEmbedding_precomp_of_surjective` and
-`CommRingCat.HomTopology.isClosedEmbedding_precomp_of_surjective` in
-`Mathlib/Algebra/Category/Ring/Topology.lean` (Andrew Yang and Christian Merten) from ring
-homomorphisms to monoid homomorphisms.
+({forward}`TauCeti.PointwiseTopology.continuous_iff_of_closure_eq_top`). For a free group the
+evaluation at a basis is a homeomorphism ({forward}`FreeGroupBasis.liftHomeomorph`). Both results
+come from the behaviour of precomposition: precomposition with a surjective homomorphism is an
+embedding, closed when the source monoids are groups and the target is T1
+({forward}`MonoidHom.isClosedEmbedding_precomp_of_surjective`). These precomposition lemmas, and the
+layout of the induced topology with its {name}`T2Space` and {name}`CompactSpace` instances, adapt
+{name (scope := "Mathlib.Algebra.Category.Ring.Topology")}`CommRingCat.HomTopology.isEmbedding_precomp_of_surjective`
+and
+{name (scope := "Mathlib.Algebra.Category.Ring.Topology")}`CommRingCat.HomTopology.isClosedEmbedding_precomp_of_surjective`
+in {module -checked}`Mathlib.Algebra.Category.Ring.Topology` (Andrew Yang and Christian Merten) from
+ring homomorphisms to monoid homomorphisms.
 
-The conjugation action of `H` on `M →* H` is jointly continuous
-(`TauCeti.PointwiseTopology.continuous_conjAct_smul`), and automorphisms of `M` act by
+The conjugation action of $`H` on $`\operatorname{Hom}(M, H)` is jointly continuous
+({forward}`TauCeti.PointwiseTopology.continuous_conjAct_smul`), and automorphisms of $`M` act by
 homeomorphisms.
 
 ## Main definitions
 
-* `TauCeti.PointwiseTopology.topology`: the topology of pointwise convergence on `M →* N`, and
-  `TauCeti.PointwiseTopology.addTopology` on `M →+ N`.
-* `MulEquiv.monoidHomCongrLeftHomeomorph`: precomposition with an isomorphism, as a
+* {forward}`TauCeti.PointwiseTopology.topology`: the topology of pointwise convergence on
+  $`\operatorname{Hom}(M, N)`, and {forward}`TauCeti.PointwiseTopology.addTopology` on
+  $`\operatorname{Hom}_{+}(M, N)`.
+* {forward}`MulEquiv.monoidHomCongrLeftHomeomorph`: precomposition with an isomorphism, as a
   homeomorphism.
-* `FreeGroupBasis.liftHomeomorph`: for a free group with basis indexed by `ι`, the homeomorphism
-  `(ι → H) ≃ₜ (G →* H)`.
+* {forward}`FreeGroupBasis.liftHomeomorph`: for a free group with basis indexed by $`\iota`, the
+  homeomorphism $`(\iota \to H) \simeq_t \operatorname{Hom}(G, H)`.
 
 ## Main results
 
-* `TauCeti.PointwiseTopology.isClosedEmbedding_coeFn`: for Hausdorff `N`, the homomorphisms form a
-  closed subspace of `M → N`.
-* `MonoidHom.isEmbedding_precomp_of_surjective` and
-  `MonoidHom.isClosedEmbedding_precomp_of_surjective`: precomposition with a surjection.
-* `TauCeti.PointwiseTopology.isEmbedding_eval_generators` and
-  `TauCeti.PointwiseTopology.isClosedEmbedding_eval_generators`: evaluation at a generating family.
-* `TauCeti.PointwiseTopology.continuous_conjAct_smul`: continuity of conjugation.
+* {forward}`TauCeti.PointwiseTopology.isClosedEmbedding_coeFn`: for Hausdorff $`N`, the
+  homomorphisms form a closed subspace of $`M \to N`.
+* {forward}`MonoidHom.isEmbedding_precomp_of_surjective` and
+  {forward}`MonoidHom.isClosedEmbedding_precomp_of_surjective`: precomposition with a surjection.
+* {forward}`TauCeti.PointwiseTopology.isEmbedding_eval_generators` and
+  {forward}`TauCeti.PointwiseTopology.isClosedEmbedding_eval_generators`: evaluation at a generating
+  family.
+* {forward}`TauCeti.PointwiseTopology.continuous_conjAct_smul`: continuity of conjugation.
 
 ## References
 
-* A. S. Sikora, *Character varieties*, Trans. Amer. Math. Soc. 364 (2012), 5173–5208, §5
-  (the space `Hom(Γ, G)` and its embedding in `G^m` given by `m` generators of `Γ`).
+* A. S. Sikora, _Character varieties_, Trans. Amer. Math. Soc. 364 (2012), 5173–5208, §5 (the space
+  $`\operatorname{Hom}(\Gamma, G)` and its embedding in $`G^m` given by $`m` generators of
+  $`\Gamma`).
 -/
 
 public section
@@ -80,9 +91,9 @@ section MulOneClass
 
 variable {M N : Type*} [MulOneClass M] [MulOneClass N] [TopologicalSpace N]
 
-/-- The topology of pointwise convergence on the monoid homomorphisms `M →* N`: the coarsest
-topology for which every evaluation `ρ ↦ ρ x` is continuous, induced from the product topology on
-`M → N`. It is a scoped instance in the namespace `TauCeti.PointwiseTopology`. -/
+/-- The topology of pointwise convergence on the monoid homomorphisms {lean}`M →* N`: the coarsest
+topology for which every evaluation $`\rho \mapsto \rho x` is continuous, induced from the product
+topology on $`M \to N`. It is a scoped instance in the namespace TauCeti.PointwiseTopology. -/
 @[expose, implicit_reducible, to_additive addTopology
 /-- The topology of pointwise convergence on the additive homomorphisms `M →+ N`: the coarsest
 topology for which every evaluation `ρ ↦ ρ x` is continuous, induced from the product topology on
@@ -99,7 +110,7 @@ theorem topology_eq_induced :
     (topology : TopologicalSpace (M →* N)) = .induced (fun ρ ↦ ⇑ρ) Pi.topologicalSpace :=
   (rfl)
 
-/-- Forgetting that a homomorphism is multiplicative embeds `M →* N` in `M → N`. -/
+/-- Forgetting that a homomorphism is multiplicative embeds {lean}`M →* N` in $`M \to N`. -/
 @[to_additive isEmbedding_coeFn_addMonoidHom
 /-- Forgetting that a homomorphism is additive embeds `M →+ N` in `M → N`. -/]
 theorem isEmbedding_coeFn : IsEmbedding fun ρ : M →* N ↦ (ρ : M → N) :=
@@ -110,7 +121,7 @@ theorem isEmbedding_coeFn : IsEmbedding fun ρ : M →* N ↦ (ρ : M → N) :=
 theorem continuous_eval (x : M) : Continuous fun ρ : M →* N ↦ ρ x :=
   (continuous_apply x).comp isEmbedding_coeFn.continuous
 
-/-- A map into `M →* N` is continuous exactly when its composite with every evaluation is. -/
+/-- A map into {lean}`M →* N` is continuous exactly when its composite with every evaluation is. -/
 @[to_additive continuous_iff_addMonoidHom
 /-- A map into `M →+ N` is continuous exactly when its composite with every evaluation is. -/]
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → M →* N} :
@@ -122,7 +133,7 @@ instance instT2Space [T2Space N] : T2Space (M →* N) :=
   isEmbedding_coeFn.t2Space
 
 /-- For a Hausdorff target with continuous multiplication, the homomorphisms form a closed
-subspace of `M → N`. -/
+subspace of $`M \to N`. -/
 @[to_additive isClosedEmbedding_coeFn_addMonoidHom
 /-- For a Hausdorff target with continuous addition, the homomorphisms form a closed subspace of
 `M → N`. -/]
@@ -170,8 +181,8 @@ theorem continuous_postcomp (β : N →* P) (hβ : Continuous β) :
 theorem continuous_precomp (α : M' →* M) : Continuous fun ρ : M →* N ↦ ρ.comp α :=
   TauCeti.PointwiseTopology.continuous_iff.2 fun x ↦ TauCeti.PointwiseTopology.continuous_eval (α x)
 
-/-- Precomposition with a surjective homomorphism is an embedding: a homomorphism `ρ` is
-determined by `ρ ∘ α`, and each value of `ρ` is a value of `ρ ∘ α`. -/
+/-- Precomposition with a surjective homomorphism is an embedding: a homomorphism $`\rho` is
+determined by $`\rho \circ \alpha`, and each value of $`\rho` is a value of $`\rho \circ \alpha`. -/
 theorem isEmbedding_precomp_of_surjective {α : M' →* M} (hα : Function.Surjective α) :
     IsEmbedding fun ρ : M →* N ↦ ρ.comp α := by
   refine ⟨.of_comp (continuous_precomp α)
@@ -181,9 +192,9 @@ theorem isEmbedding_precomp_of_surjective {α : M' →* M} (hα : Function.Surje
   ext ρ x
   simp [Function.surjInv_eq hα x]
 
-/-- For groups `Γ`, `Γ'` and a T1 target monoid, precomposition with a surjective
-homomorphism `α : Γ' →* Γ` is a closed embedding: its image consists of the homomorphisms that are
-trivial on the kernel of `α`. -/
+/-- For groups {lean}`Γ`, {lean}`Γ'` and a T1 target monoid, precomposition with a surjective
+homomorphism {lean}`α : Γ' →* Γ` is a closed embedding: its image consists of the homomorphisms that
+are trivial on the kernel of {lean}`α`. -/
 theorem isClosedEmbedding_precomp_of_surjective {Γ Γ' N : Type*} [Group Γ] [Group Γ'] [Monoid N]
     [TopologicalSpace N] [T1Space N] {α : Γ' →* Γ} (hα : Function.Surjective α) :
     IsClosedEmbedding fun ρ : Γ →* N ↦ ρ.comp α := by
@@ -207,8 +218,8 @@ namespace MulEquiv
 
 variable {M M' N : Type*} [MulOneClass M] [MulOneClass M'] [Monoid N] [TopologicalSpace N]
 
-/-- Precomposition with the inverse of an isomorphism `e : M ≃* M'` is a homeomorphism
-`(M →* N) ≃ₜ (M' →* N)` for the topologies of pointwise convergence. -/
+/-- Precomposition with the inverse of an isomorphism {lean}`e : M ≃* M'` is a homeomorphism
+{lean}`(M →* N) ≃ₜ (M' →* N)` for the topologies of pointwise convergence. -/
 def monoidHomCongrLeftHomeomorph (e : M ≃* M') : (M →* N) ≃ₜ (M' →* N) where
   toEquiv := e.monoidHomCongrLeftEquiv
   continuous_toFun := MonoidHom.continuous_precomp e.symm.toMonoidHom
@@ -230,9 +241,9 @@ namespace FreeGroupBasis
 
 variable {ι G H : Type*} [Group G] [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- For a free group `G` with basis `b` indexed by `ι`, the bijection `b.lift` between families
-`ι → H` and homomorphisms `G →* H` is a homeomorphism for the product topology and the topology of
-pointwise convergence. -/
+/-- For a free group {lean}`G` with basis {lean}`b` indexed by {lean}`ι`, the bijection
+{name}`FreeGroupBasis.lift` of $`b` between families $`\iota \to H` and homomorphisms {lean}`G →* H`
+is a homeomorphism for the product topology and the topology of pointwise convergence. -/
 def liftHomeomorph (b : FreeGroupBasis ι G) : (ι → H) ≃ₜ (G →* H) where
   toEquiv := b.lift
   continuous_toFun := TauCeti.PointwiseTopology.continuous_iff.2 fun x ↦ by
@@ -258,8 +269,9 @@ section Generators
 variable {Γ H S : Type*} [Group Γ] [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   {s : S → Γ}
 
-/-- **Evaluation at generators is an embedding.** For a family `s : S → Γ` generating the group
-`Γ`, the map `ρ ↦ ρ ∘ s` embeds `Γ →* H` in the product `S → H`. -/
+/-- *Evaluation at generators is an embedding.* For a family $`s : S \to \Gamma` generating the
+group {lean}`Γ`, the map $`\rho \mapsto \rho \circ s` embeds {lean}`Γ →* H` in the product
+$`S \to H`. -/
 theorem isEmbedding_eval_generators (hs : Subgroup.closure (Set.range s) = ⊤) :
     IsEmbedding fun ρ : Γ →* H ↦ ρ ∘ s := by
   have hsurj := FreeGroup.lift_surjective_iff_closure_range_eq_top.2 hs
@@ -268,9 +280,9 @@ theorem isEmbedding_eval_generators (hs : Subgroup.closure (Set.range s) = ⊤) 
   ext ρ i
   simp [FreeGroupBasis.ofFreeGroup_apply]
 
-/-- **Evaluation at generators is a closed embedding.** For a family `s : S → Γ` generating the
-group `Γ` and a Hausdorff topological group `H`, the map `ρ ↦ ρ ∘ s` identifies `Γ →* H` with a
-closed subspace of `S → H`. -/
+/-- *Evaluation at generators is a closed embedding.* For a family $`s : S \to \Gamma` generating
+the group {lean}`Γ` and a Hausdorff topological group {lean}`H`, the map
+$`\rho \mapsto \rho \circ s` identifies {lean}`Γ →* H` with a closed subspace of $`S \to H`. -/
 theorem isClosedEmbedding_eval_generators [T2Space H] (hs : Subgroup.closure (Set.range s) = ⊤) :
     IsClosedEmbedding fun ρ : Γ →* H ↦ ρ ∘ s := by
   have hsurj := FreeGroup.lift_surjective_iff_closure_range_eq_top.2 hs
@@ -279,8 +291,8 @@ theorem isClosedEmbedding_eval_generators [T2Space H] (hs : Subgroup.closure (Se
   ext ρ i
   simp [FreeGroupBasis.ofFreeGroup_apply]
 
-/-- A map into `Γ →* H` is continuous exactly when its values at a generating family of `Γ` depend
-continuously on the argument. -/
+/-- A map into {lean}`Γ →* H` is continuous exactly when its values at a generating family of
+{lean}`Γ` depend continuously on the argument. -/
 theorem continuous_iff_of_closure_eq_top (hs : Subgroup.closure (Set.range s) = ⊤)
     {X : Type*} [TopologicalSpace X] {f : X → Γ →* H} :
     Continuous f ↔ ∀ i, Continuous fun y ↦ f y (s i) :=
@@ -292,8 +304,8 @@ section Conjugation
 
 variable {M H : Type*} [Monoid M] [Group H] [TopologicalSpace H]
 
-/-- **Conjugation is jointly continuous**: the map `(h, ρ) ↦ h ρ h⁻¹` from `H × (M →* H)` to
-`M →* H` is continuous. -/
+/-- *Conjugation is jointly continuous*: the map $`(h, \rho) \mapsto h \rho h^{-1}` from
+{lean}`H × (M →* H)` to {lean}`M →* H` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_conjAct_smul [IsTopologicalGroup H] :
     Continuous fun p : H × (M →* H) ↦ ConjAct.toConjAct p.1 • p.2 :=
@@ -302,14 +314,15 @@ theorem continuous_conjAct_smul [IsTopologicalGroup H] :
       Function.comp_apply, MulAut.conj_apply, ConjAct.ofConjAct_toConjAct]
     exact (continuous_fst.mul ((continuous_eval x).comp continuous_snd)).mul continuous_fst.inv
 
-/-- Conjugation by a fixed element of `H` is continuous on `M →* H`. -/
+/-- Conjugation by a fixed element of {lean}`H` is continuous on {lean}`M →* H`. -/
 instance instContinuousConstSMulConjAct [ContinuousMul H] :
     ContinuousConstSMul (ConjAct H) (M →* H) where
   continuous_const_smul k :=
     MonoidHom.continuous_postcomp (MulAut.conj (ConjAct.ofConjAct k)).toMonoidHom
       ((continuous_mul_const _).comp (continuous_const_mul _))
 
-/-- The based action `φ • ρ = ρ ∘ φ⁻¹` of an automorphism of `M` is continuous on `M →* N`. -/
+/-- The based action $`\varphi \cdot \rho = \rho \circ \varphi^{-1}` of an automorphism of {lean}`M`
+is continuous on {lean}`M →* N`. -/
 instance instContinuousConstSMulMulAut {N : Type*} [Monoid N] [TopologicalSpace N] :
     ContinuousConstSMul (MulAut M) (M →* N) where
   continuous_const_smul φ := MonoidHom.continuous_precomp φ.symm.toMonoidHom

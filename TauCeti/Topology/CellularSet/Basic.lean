@@ -16,75 +16,82 @@ import TauCeti.Topology.Homeomorph.CompactQuotient
 import TauCeti.Topology.Homeomorph.Extend
 import TauCeti.Topology.Homeomorph.Shrink
 import TauCeti.Topology.MetricSpace.NestedCollapse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular sets and their collapse
 
-A subset `X` of a space `M` is **cellular** (`TauCeti.IsCellularSet`) if it is the intersection of a
-sequence of closed cells `Q₀ ⊇ Q₁ ⊇ ⋯`, each lying in the open cell of the previous one. Here a
-closed cell is the image of the closed unit ball of a real normed space `E` under a map which is
-continuous and injective on it, and the corresponding open cell is the image of the open unit ball
-under the same map. When `M` is a topological manifold modelled on a finite-dimensional `E`,
-invariance of domain shows that the open cell is the interior of the closed cell in `M`. A closed
-ball of `E` is cellular in `E` (`TauCeti.isCellularSet_closedBall`).
+A subset $`X` of a space $`M` is *cellular* ({forward}`TauCeti.IsCellularSet`) if it is the
+intersection of a sequence of closed cells $`Q_0 \supseteq Q_1 \supseteq \cdots`, each lying in the
+open cell of the previous one. Here a closed cell is the image of the closed unit ball of a real
+normed space $`E` under a map which is continuous and injective on it, and the corresponding open
+cell is the image of the open unit ball under the same map. When $`M` is a topological manifold
+modelled on a finite-dimensional $`E`, invariance of domain shows that the open cell is the interior
+of the closed cell in $`M`. A closed ball of $`E` is cellular in $`E`
+({forward}`TauCeti.isCellularSet_closedBall`).
 
-The main theorem is that a cellular set can be collapsed to a point without changing the space:
-if `M` is a metric space which is a topological manifold modelled on a finite-dimensional `E`, and
-`X ⊆ M` is cellular, then for every open `U ⊇ X` there is a continuous surjection `g : M → M` which
-collapses `X` to a single point, whose other fibres are all singletons, and which is the identity
-outside `U` (`TauCeti.IsCellularSet.exists_collapse`). For compact `M` such a map is a quotient
-map onto `M`, so any continuous surjection onto a Hausdorff space which collapses exactly `X` has
-a target homeomorphic to `M` (`TauCeti.IsCellularSet.nonempty_homeomorph`). More generally, if
-`K` is compact and `X ⊆ U ⊆ K` with `U` open, a map collapsing exactly `X` on `K` identifies `K`
-with its image by a homeomorphism agreeing with the map outside `U`
-(`TauCeti.IsCellularSet.exists_homeomorph_image`). This is how M. Brown's proof of the generalized
-Schoenflies theorem recognizes the closures of the complementary regions of a bicollared sphere as
-cells: each is mapped onto a closed hemisphere by a map whose only fibre with more than one point
-is a cellular set inside the region.
+The main theorem is that a cellular set can be collapsed to a point without changing the space: if
+$`M` is a metric space which is a topological manifold modelled on a finite-dimensional $`E`, and
+$`X \subseteq M` is cellular, then for every open $`U \supseteq X` there is a continuous surjection
+$`g : M \to M` which collapses $`X` to a single point, whose other fibres are all singletons, and
+which is the identity outside $`U` ({forward}`TauCeti.IsCellularSet.exists_collapse`). For compact
+$`M` such a map is a quotient map onto $`M`, so any continuous surjection onto a Hausdorff space
+which collapses exactly $`X` has a target homeomorphic to $`M`
+({forward}`TauCeti.IsCellularSet.nonempty_homeomorph`). More generally, if $`K` is compact and
+$`X \subseteq U \subseteq K` with $`U` open, a map collapsing exactly $`X` on $`K` identifies $`K`
+with its image by a homeomorphism agreeing with the map outside $`U`
+({forward}`TauCeti.IsCellularSet.exists_homeomorph_image`). This is how M. Brown's proof of the
+generalized Schoenflies theorem recognizes the closures of the complementary regions of a bicollared
+sphere as cells: each is mapped onto a closed hemisphere by a map whose only fibre with more than
+one point is a cellular set inside the region.
 
-The proof shrinks the cells one after another. If `K` is a compact subset of an open set `V` of `M`
-homeomorphic to `E`, a radial squeeze of `E` (`TauCeti.exists_homeomorph_mapsTo_closedBall`), read
-through `V` and extended by the identity, is a homeomorphism of `M` fixing every point outside `V`
-which makes `K` as small as we like
-(`Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`). Applying this to the cells in turn,
-each step supported inside the image of the previous cell, gives homeomorphisms `G₀, G₁, …` of `M`
-which eventually stabilize at every point outside `X` and squeeze the image of `X` into a sequence
-of compact sets with diameters tending to `0`. The collapse is their pointwise limit
-(`TauCeti.exists_collapse_iInter`); invariance of domain makes the open cells open in `M`.
+The proof shrinks the cells one after another. If $`K` is a compact subset of an open set $`V` of
+$`M` homeomorphic to $`E`, a radial squeeze of $`E`
+({name (scope := "TauCeti.Analysis.Normed.Module.Ball.Radial.OrderIso")}`TauCeti.exists_homeomorph_mapsTo_closedBall`),
+read through $`V` and extended by the identity, is a homeomorphism of $`M` fixing every point
+outside $`V` which makes $`K` as small as we like
+({name}`Topology.IsOpenEmbedding.exists_homeomorph_diam_image_lt`). Applying this to the cells in
+turn, each step supported inside the image of the previous cell, gives homeomorphisms
+$`G_0, G_1, \ldots` of $`M` which eventually stabilize at every point outside $`X` and squeeze the
+image of $`X` into a sequence of compact sets with diameters tending to $`0`. The collapse is their
+pointwise limit ({forward}`TauCeti.exists_collapse_iInter`); invariance of domain makes the open
+cells open in $`M`.
 
 ## Main definitions
 
-* `TauCeti.IsCellularSet`: a cellular subset of a space.
+* {forward}`TauCeti.IsCellularSet`: a cellular subset of a space.
 
 ## Main results
 
-* `TauCeti.isCellularSet_iff`: the witnesses of cellularity.
-* `TauCeti.isCellularSet_of_forall_isOpen`: a closed set with arbitrarily small cell
+* {forward}`TauCeti.isCellularSet_iff`: the witnesses of cellularity.
+* {forward}`TauCeti.isCellularSet_of_forall_isOpen`: a closed set with arbitrarily small cell
   neighbourhoods is cellular.
-* `TauCeti.IsCellularSet.isCompact`, `TauCeti.IsCellularSet.nonempty`: in a Hausdorff space, a
-  cellular set is a nonempty compact set.
-* `TauCeti.IsCellularSet.image`: the image of a cellular set under a map continuous and injective
-  on an open neighbourhood of it is cellular.
-* `TauCeti.exists_collapse_iInter`: the intersection of a nested sequence of compact sets with
-  Euclidean interiors is collapsed to one point by a continuous surjection whose other fibres are
-  singletons.
-* `TauCeti.IsCellularSet.exists_collapse`: a cellular subset of a manifold is collapsed to one point
-  by a continuous surjection, supported in any of its neighbourhoods, whose other fibres are
-  singletons.
-* `TauCeti.IsCellularSet.exists_homeomorph_image`: a map into a Hausdorff space, continuous on a
-  compact set `K`, which collapses a cellular set inside `K` and is otherwise injective on `K`
-  identifies `K` homeomorphically with its image.
-* `TauCeti.IsCellularSet.nonempty_homeomorph`: collapsing a cellular set in a compact manifold to a
-  point gives a space homeomorphic to the manifold.
-* `TauCeti.IsCellularSet.nonempty_homeomorph_of_isOpenEmbedding`: the same for a cellular set
-  inside an open copy of `E` in any compact Hausdorff space.
-* `TauCeti.isCellularSet_closedBall`: closed balls are cellular.
+* {forward}`TauCeti.IsCellularSet.isCompact`, {forward}`TauCeti.IsCellularSet.nonempty`: in a
+  Hausdorff space, a cellular set is a nonempty compact set.
+* {forward}`TauCeti.IsCellularSet.image`: the image of a cellular set under a map continuous and
+  injective on an open neighbourhood of it is cellular.
+* {forward}`TauCeti.exists_collapse_iInter`: the intersection of a nested sequence of compact sets
+  with Euclidean interiors is collapsed to one point by a continuous surjection whose other fibres
+  are singletons.
+* {forward}`TauCeti.IsCellularSet.exists_collapse`: a cellular subset of a manifold is collapsed to
+  one point by a continuous surjection, supported in any of its neighbourhoods, whose other fibres
+  are singletons.
+* {forward}`TauCeti.IsCellularSet.exists_homeomorph_image`: a map into a Hausdorff space, continuous
+  on a compact set $`K`, which collapses a cellular set inside $`K` and is otherwise injective on
+  $`K` identifies $`K` homeomorphically with its image.
+* {forward}`TauCeti.IsCellularSet.nonempty_homeomorph`: collapsing a cellular set in a compact
+  manifold to a point gives a space homeomorphic to the manifold.
+* {forward}`TauCeti.IsCellularSet.nonempty_homeomorph_of_isOpenEmbedding`: the same for a cellular
+  set inside an open copy of $`E` in any compact Hausdorff space.
+* {forward}`TauCeti.isCellularSet_closedBall`: closed balls are cellular.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* N. Sahoo, *The Generalized Schoenflies Theorem*, expository notes on Brown's paper, Lemma 3.2
+* N. Sahoo, _The Generalized Schoenflies Theorem_, expository notes on Brown's paper, Lemma 3.2
   (the recognition of a compact set from a map collapsing exactly a cellular set).
 -/
 
@@ -97,10 +104,10 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- The shrinking homeomorphisms behind `TauCeti.exists_collapse_iInter`: homeomorphisms `G k` of
-`M`, each obtained from the previous one by a homeomorphism supported in the image of the next
-open piece, which stabilize outside `K (k + 1)` from `k` on and squeeze `K (k + 1)` to diameter less
-than `1 / (k + 1)`. -/
+/-- The shrinking homeomorphisms behind {forward}`TauCeti.exists_collapse_iInter`: homeomorphisms
+$`G(k)` of {lean}`M`, each obtained from the previous one by a homeomorphism supported in the image
+of the next open piece, which stabilize outside $`K(k + 1)` from $`k` on and squeeze $`K(k + 1)` to
+diameter less than $`1 / (k + 1)`. -/
 private theorem exists_homeomorph_seq {θ : ℕ → E → M} (hθ : ∀ i, IsOpenEmbedding (θ i))
     {K : ℕ → Set M} (hK : ∀ i, IsCompact (K i)) (hKθ : ∀ i, K (i + 1) ⊆ range (θ i))
     (hθK : ∀ i, range (θ i) ⊆ K i) :
@@ -148,11 +155,11 @@ private theorem exists_homeomorph_seq {θ : ℕ → E → M} (hθ : ∀ i, IsOpe
       rw [himg]
       exact hψdiam (G k) (k + 1)
 
-/-- **Collapsing a nested intersection.** Let `K₀ ⊇ K₁ ⊇ ⋯` be compact subsets of a metric space
-`M`, and `θᵢ : E → M` open embeddings of a finite-dimensional real normed space with
-`K (i + 1) ⊆ range θᵢ ⊆ Kᵢ`. Then there is a continuous surjection `g : M → M` which collapses
-`X = ⋂ i, K i` to a single point, whose other fibres are all singletons, and which fixes every point
-outside the range of `θ₀`.
+/-- *Collapsing a nested intersection.* Let $`K_0 \supseteq K_1 \supseteq \cdots` be compact subsets
+of a metric space {lean}`M`, and $`\theta_i : E \to M` open embeddings of a finite-dimensional real
+normed space with $`K(i + 1) \subseteq \operatorname{range}(\theta_i) \subseteq K_i`. Then there is
+a continuous surjection $`g : M \to M` which collapses $`X = \bigcap i, K i` to a single point,
+whose other fibres are all singletons, and which fixes every point outside the range of $`\theta_0`.
 -/
 theorem exists_collapse_iInter {θ : ℕ → E → M} (hθ : ∀ i, IsOpenEmbedding (θ i))
     {K : ℕ → Set M} (hK : ∀ i, IsCompact (K i)) (hKθ : ∀ i, K (i + 1) ⊆ range (θ i))
@@ -201,21 +208,22 @@ theorem exists_collapse_iInter {θ : ℕ → E → M} (hθ : ∀ i, IsOpenEmbedd
       · rw [hgX x hx, hgX y hy]
   · rw [hgG 0 x fun h ↦ hx (hKθ 0 h), hG0 x hx]
 
-/-- A subset `X` of a space `M` is **cellular** (modelled on the real normed space `E`) if it is the
-intersection of a sequence of closed cells, each contained in the open cell of the previous one.
-Here the `i`-th closed cell is the image of the closed unit ball of `E` under a map `e i` which is
-continuous and injective on it, and the `i`-th open cell is the image of the open unit ball under
-`e i`. When `M` is a topological manifold modelled on a finite-dimensional `E`, invariance of domain
-shows that the open cell is the interior of the closed cell. -/
+/-- A subset {lean}`X` of a space {lean}`M` is *cellular* (modelled on the real normed space
+{lean}`E`) if it is the intersection of a sequence of closed cells, each contained in the open cell
+of the previous one. Here the $`i`-th closed cell is the image of the closed unit ball of {lean}`E`
+under a map $`e(i)` which is continuous and injective on it, and the $`i`-th open cell is the image
+of the open unit ball under $`e(i)`. When {lean}`M` is a topological manifold modelled on a
+finite-dimensional {lean}`E`, invariance of domain shows that the open cell is the interior of the
+closed cell. -/
 def IsCellularSet (E : Type*) [NormedAddCommGroup E] {M : Type*}
     [TopologicalSpace M] (X : Set M) : Prop :=
   ∃ e : ℕ → E → M, (∀ i, ContinuousOn (e i) (closedBall 0 1)) ∧
     (∀ i, InjOn (e i) (closedBall 0 1)) ∧
     (∀ i, e (i + 1) '' closedBall 0 1 ⊆ e i '' ball 0 1) ∧ ⋂ i, e i '' closedBall 0 1 = X
 
-/-- The witnesses of cellularity: maps `e i : E → M`, continuous and injective on the closed unit
+/-- The witnesses of cellularity: maps $`e i : E \to M`, continuous and injective on the closed unit
 ball, whose closed cells are each contained in the open cell of the previous one and intersect in
-`X`. -/
+{lean}`X`. -/
 theorem isCellularSet_iff (E : Type*) [NormedAddCommGroup E] {M : Type*} [TopologicalSpace M]
     {X : Set M} :
     IsCellularSet E X ↔ ∃ e : ℕ → E → M, (∀ i, ContinuousOn (e i) (closedBall 0 1)) ∧
@@ -248,9 +256,10 @@ theorem IsCellularSet.nonempty {E : Type*} [NormedAddCommGroup E] [ProperSpace E
     fun i ↦ (hQc i).isClosed
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- **Cellularity from small cell neighbourhoods.** A closed subset `X` of a metric space `M` is
-cellular if every open set `U ⊇ X` contains a closed cell, the image of the closed unit ball of `E`
-under a map continuous and injective on it, whose open cell contains `X` in its interior. -/
+/-- *Cellularity from small cell neighbourhoods.* A closed subset {lean}`X` of a metric space
+{lean}`M` is cellular if every open set $`U \supseteq X` contains a closed cell, the image of the
+closed unit ball of {lean}`E` under a map continuous and injective on it, whose open cell contains
+{lean}`X` in its interior. -/
 theorem isCellularSet_of_forall_isOpen {X : Set M} (hX : IsClosed X)
     (h : ∀ U : Set M, IsOpen U → X ⊆ U → ∃ e : E → M, ContinuousOn e (closedBall 0 1) ∧
       InjOn e (closedBall 0 1) ∧ X ⊆ interior (e '' ball 0 1) ∧ e '' closedBall 0 1 ⊆ U) :
@@ -311,10 +320,11 @@ theorem IsCellularSet.image {E : Type*} [NormedAddCommGroup E] [ProperSpace E] {
     rw [← (hi.mono (iUnion_subset fun i ↦ (hQU i).image_subset)).image_iInter_eq,
       hQanti.iInter_nat_add n]
 
-/-- **Collapsing a cellular set.** Let `M` be a metric space which is a topological manifold
-modelled on a finite-dimensional real normed space `E`, and `X ⊆ M` a cellular set. For every open
-`U ⊇ X` there is a continuous surjection `g : M → M` which collapses `X` to a single point, whose
-other fibres are all singletons, and which fixes every point outside `U`. -/
+/-- *Collapsing a cellular set.* Let {lean}`M` be a metric space which is a topological manifold
+modelled on a finite-dimensional real normed space {lean}`E`, and $`X \subseteq M` a cellular set.
+For every open $`U \supseteq X` there is a continuous surjection $`g : M \to M` which collapses
+{lean}`X` to a single point, whose other fibres are all singletons, and which fixes every point
+outside {lean}`U`. -/
 theorem IsCellularSet.exists_collapse [ChartedSpace E M] {X : Set M} (hX : IsCellularSet E X)
     {U : Set M} (hU : IsOpen U) (hXU : X ⊆ U) :
     ∃ g : M → M, Continuous g ∧ Surjective g ∧ (∀ x y, g x = g y ↔ x = y ∨ x ∈ X ∧ y ∈ X) ∧
@@ -344,12 +354,13 @@ theorem IsCellularSet.exists_collapse [ChartedSpace E M] {X : Set M} (hX : IsCel
   rw [hθr, zero_add] at h
   exact image_mono ball_subset_closedBall h
 
-/-- **A map collapsing only a cellular set is a homeomorphism up to that collapse.** Let `M` be a
-metric space which is a topological manifold modelled on a finite-dimensional real normed space
-`E`, let `K ⊆ M` be compact, and let `X` be a cellular set lying in an open set `U ⊆ K`. If a map
-`φ` from `M` to a Hausdorff space is continuous on `K`, collapses `X` to a point and is injective on
-`K` otherwise, then `K` is homeomorphic to its image `φ '' K`, by a homeomorphism which agrees with
-`φ` outside `U` and sends exactly the points of `U` into `φ '' U`. -/
+/-- *A map collapsing only a cellular set is a homeomorphism up to that collapse.* Let {lean}`M` be
+a metric space which is a topological manifold modelled on a finite-dimensional real normed space
+{lean}`E`, let $`K \subseteq M` be compact, and let {lean}`X` be a cellular set lying in an open set
+$`U \subseteq K`. If a map {lean}`φ` from {lean}`M` to a Hausdorff space is continuous on {lean}`K`,
+collapses {lean}`X` to a point and is injective on {lean}`K` otherwise, then {lean}`K` is
+homeomorphic to its image $`\varphi '' K`, by a homeomorphism which agrees with {lean}`φ` outside
+{lean}`U` and sends exactly the points of {lean}`U` into $`\varphi '' U`. -/
 theorem IsCellularSet.exists_homeomorph_image [ChartedSpace E M] {X : Set M}
     (hX : IsCellularSet E X) {Y : Type*} [TopologicalSpace Y] [T2Space Y] {φ : M → Y}
     {K U : Set M} (hφ : ContinuousOn φ K) (hK : IsCompact K) (hU : IsOpen U) (hXU : X ⊆ U)
@@ -397,11 +408,11 @@ theorem IsCellularSet.exists_homeomorph_image [ChartedSpace E M] {X : Set M}
     · exact hXU h.2
   exact ⟨e.symm, hoff, hin⟩
 
-/-- **Collapsing a cellular set in a compact manifold.** Let `M` be a compact metric space which is
-a topological manifold modelled on a finite-dimensional real normed space `E`, and `X ⊆ M` a
-cellular set. If a continuous surjection `f : M → Y` onto a Hausdorff space collapses `X` to a point
-and is injective elsewhere, then `Y` is homeomorphic to `M`: the quotient of `M` collapsing `X` to a
-point is `M` again. -/
+/-- *Collapsing a cellular set in a compact manifold.* Let {lean}`M` be a compact metric space which
+is a topological manifold modelled on a finite-dimensional real normed space {lean}`E`, and
+$`X \subseteq M` a cellular set. If a continuous surjection $`f : M \to Y` onto a Hausdorff space
+collapses {lean}`X` to a point and is injective elsewhere, then {lean}`Y` is homeomorphic to
+{lean}`M`: the quotient of {lean}`M` collapsing {lean}`X` to a point is {lean}`M` again. -/
 theorem IsCellularSet.nonempty_homeomorph [ChartedSpace E M] [CompactSpace M] {X : Set M}
     (hX : IsCellularSet E X) {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : M → Y}
     (hf : Continuous f) (hfs : Surjective f) (hfX : ∀ x y, f x = f y ↔ x = y ∨ x ∈ X ∧ y ∈ X) :
@@ -411,12 +422,13 @@ theorem IsCellularSet.nonempty_homeomorph [ChartedSpace E M] [CompactSpace M] {X
   exact ⟨((Homeomorph.Set.univ M).symm.trans h).trans
     ((Homeomorph.setCongr (image_univ_of_surjective hfs)).trans (Homeomorph.Set.univ Y))⟩
 
-/-- **Collapsing a cellular set inside a Euclidean open set.** Let `X` be a compact Hausdorff
-space, `κ : E → X` an open embedding of a finite-dimensional real normed space, and `A ⊆ E` a
-cellular set. If a continuous surjection `f : X → Y` onto a Hausdorff space collapses `κ '' A` to a
-point and is injective elsewhere, then `Y` is homeomorphic to `X`. Unlike
-`TauCeti.IsCellularSet.nonempty_homeomorph`, `X` need not be a manifold or a metric space: the
-collapse of `A` in `E` is transported to `X` along `κ`. -/
+/-- *Collapsing a cellular set inside a Euclidean open set.* Let {lean}`X` be a compact Hausdorff
+space, $`\kappa : E \to X` an open embedding of a finite-dimensional real normed space, and
+$`A \subseteq E` a cellular set. If a continuous surjection $`f : X \to Y` onto a Hausdorff space
+collapses $`\kappa '' A` to a point and is injective elsewhere, then {lean}`Y` is homeomorphic to
+{lean}`X`. Unlike {name}`TauCeti.IsCellularSet.nonempty_homeomorph`, {lean}`X` need not be a
+manifold or a metric space: the collapse of {lean}`A` in {lean}`E` is transported to {lean}`X` along
+{lean}`κ`. -/
 theorem IsCellularSet.nonempty_homeomorph_of_isOpenEmbedding {X Y : Type*} [TopologicalSpace X]
     [CompactSpace X] [T2Space X] [TopologicalSpace Y] [T2Space Y] {A : Set E}
     (hA : IsCellularSet E A) {κ : E → X} (hκ : IsOpenEmbedding κ) {f : X → Y} (hf : Continuous f)
@@ -467,8 +479,9 @@ theorem IsCellularSet.nonempty_homeomorph_of_isOpenEmbedding {X Y : Type*} [Topo
     (Homeomorph.Set.univ X)).symm.trans h⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- A closed ball `closedBall x r` with `r ≥ 0` is cellular in `E`: it is the intersection of the
-closed balls `closedBall x (r + 1 / (i + 1))`, each in the interior of the previous one. -/
+/-- A closed ball {lean}`closedBall x r` with $`r \ge 0` is cellular in {lean}`E`: it is the
+intersection of the closed balls $`\operatorname{closedBall}(x, r + 1 / (i + 1))`, each in the
+interior of the previous one. -/
 theorem isCellularSet_closedBall (x : E) {r : ℝ} (hr : 0 ≤ r) :
     IsCellularSet E (closedBall x r) := by
   have hpos (i : ℕ) : 0 < r + 1 / ((i : ℝ) + 1) := by positivity

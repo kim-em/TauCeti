@@ -10,16 +10,18 @@ public import TauCeti.Topology.CategoryTheory.ThinClassifyingSpace
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.AlgebraicTopology.SimplexCategory.TopologicalJoinVertex
 
+set_option doc.verso true
+
 /-!
 # The classifying space of a pair groupoid
 
-The thin classifying space of the pair groupoid on a space `X` contracts to any chosen vertex.
-On a simplex of objects of `X`, append the chosen object and move the barycentric mass to it.
+The thin classifying space of the pair groupoid on a space $`X` contracts to any chosen vertex.
+On a simplex of objects of $`X`, append the chosen object and move the barycentric mass to it.
 In particular, the homogeneous bar space of a topological group is contractible.
 
 ## References
 
-* J. P. May, *A Concise Course in Algebraic Topology*, Chapter 16, §5.
+* J. P. May, _A Concise Course in Algebraic Topology_, Chapter 16, §5.
 -/
 
 public noncomputable section
@@ -125,7 +127,7 @@ private theorem contractionAt_one (a : X) (p : thinClassifyingSpace (Codiscrete 
   rw [contractionAt_apply, ht, ← ι_map (topologicalNerve (Codiscrete X)) f, hF,
     thinClassifyingSpaceVertex_eq]
 
-/-- Appending `a` to each simplex contracts the classifying space to the vertex `a`. -/
+/-- Appending {lean}`a` to each simplex contracts the classifying space to the vertex {lean}`a`. -/
 def thinClassifyingSpaceContraction (a : X) :
     ContinuousMap.Homotopy (ContinuousMap.id (thinClassifyingSpace (Codiscrete X)))
       (ContinuousMap.const _ (thinClassifyingSpaceVertex a)) where

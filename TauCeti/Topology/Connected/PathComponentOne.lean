@@ -7,15 +7,19 @@ module
 
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of path components of a topological group
 
-For a topological group `G`, the path component `G₀` of the identity is a normal subgroup
-(`Subgroup.pathComponentOne`), and the quotient `G ⧸ G₀` is the group `π₀(G)` of path components of
-`G`. An element lies in `G₀` exactly when it is joined to `1` by a path
-(`Subgroup.mem_pathComponentOne_iff`), and two elements have the same image in `π₀(G)` exactly when
-they are joined by a path (`QuotientGroup.mk_eq_mk_iff_joined_pathComponentOne`).
+For a topological group $`G`, the path component $`G_0` of the identity is a normal subgroup
+({name}`Subgroup.pathComponentOne`), and the quotient $`G / G_0` is the group $`\pi_0(G)` of path
+components of $`G`. An element lies in $`G_0` exactly when it is joined to $`1` by a path
+({forward}`Subgroup.mem_pathComponentOne_iff`), and two elements have the same image in $`\pi_0(G)`
+exactly when they are joined by a path
+({forward}`QuotientGroup.mk_eq_mk_iff_joined_pathComponentOne`).
 -/
 
 public section
@@ -23,7 +27,7 @@ public section
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- An element of a topological group lies in the path component of the identity exactly when it
-is joined to `1` by a path. -/
+is joined to $`1` by a path. -/
 @[simp]
 theorem Subgroup.mem_pathComponentOne_iff {g : G} :
     g ∈ Subgroup.pathComponentOne G ↔ Joined g 1 := by
@@ -32,8 +36,8 @@ theorem Subgroup.mem_pathComponentOne_iff {g : G} :
 
 namespace QuotientGroup
 
-/-- Two elements of a topological group have the same image in `π₀(G) = G ⧸ G₀` exactly when they
-are joined by a path. -/
+/-- Two elements of a topological group have the same image in $`\pi_0(G) = G / G_0` exactly when
+they are joined by a path. -/
 @[simp]
 theorem mk_eq_mk_iff_joined_pathComponentOne {g h : G} :
     (g : G ⧸ Subgroup.pathComponentOne G) = h ↔ Joined g h := by
@@ -43,7 +47,7 @@ theorem mk_eq_mk_iff_joined_pathComponentOne {g h : G} :
   · simpa using (hgh.map (f := (g⁻¹ * ·)) (by fun_prop)).symm
 
 /-- An element of a topological group lies in the path component of the identity exactly when its
-image in `π₀(G)` is trivial. -/
+image in $`\pi_0(G)` is trivial. -/
 theorem mk_eq_one_iff_joined_pathComponentOne {g : G} :
     (g : G ⧸ Subgroup.pathComponentOne G) = 1 ↔ Joined g 1 := by
   rw [QuotientGroup.eq_one_iff, Subgroup.mem_pathComponentOne_iff]

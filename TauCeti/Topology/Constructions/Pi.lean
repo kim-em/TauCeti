@@ -15,67 +15,74 @@ public import TauCeti.Data.Finset.Pi
 public import TauCeti.Data.Finset.Update
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Basic.Finite.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking open sets into dense open sets of finite products
 
-The open unit cube in a finite product of copies of `ℝ` is open.
+The open unit cube in a finite product of copies of $`\mathbb{R}` is open.
 
-Given nonempty open sets `V i` in a topological space `X` and a dense open set `U ⊆ κ → X` for a
-finite type `κ`, the sets `V i` can be shrunk to nonempty open subsets so that the box
-`∏ j, W (t j)` along one given injective tuple `t : κ → I` lies in `U`. When the index type `I`
-is also finite, iterating this shrinks the `V i` so that, for finitely many dense open sets
-`U c ⊆ κ c → X` with each `κ c` finite, every box along every injective tuple `t : κ c → I` lies
-in `U c`. Such shrinking steps are the
-basic move in Baire category constructions of perfect sets of independent points, such as the
+Given nonempty open sets $`V i` in a topological space $`X` and a dense open set
+$`U \subseteq \kappa \to X` for a finite type $`\kappa`, the sets $`V i` can be shrunk to nonempty
+open subsets so that the box $`\prod_j W(t(j))` along one given injective tuple $`t : \kappa \to I`
+lies in $`U`. When the index type $`I` is also finite, iterating this shrinks the $`V i` so that,
+for finitely many dense open sets $`U c \subseteq \kappa c \to X` with each $`\kappa c` finite,
+every box along every injective tuple $`t : \kappa c \to I` lies in $`U c`. Such shrinking steps are
+the basic move in Baire category constructions of perfect sets of independent points, such as the
 proof of Mycielski's theorem.
 
 In a Hausdorff space the injective tuples indexed by a finite type form an open subset of the
 product, such as the ordered triples of distinct points of the Riemann sphere. The tuples
-`(z₁, …, zₙ)` of pairwise distinct points form the open set `TauCeti.injectiveTupleOpens X n`.
+$`(z_1, \ldots, z_n)` of pairwise distinct points form the open set
+{forward}`TauCeti.injectiveTupleOpens` applied to $`X` and $`n`.
 
-Repeating the first entry of a finite tuple, `(q₀, …, qₙ) ↦ (q₀, q₀, q₁, …, qₙ)`, is an embedding,
-and contracting two adjacent entries of a tuple by a jointly continuous binary operation
-(`Fin.contractNth`) is continuous.
+Repeating the first entry of a finite tuple,
+$`(q_0, \ldots, q_n) \mapsto (q_0, q_0, q_1, \ldots, q_n)`, is an embedding, and contracting two
+adjacent entries of a tuple by a jointly continuous binary operation ({name}`Fin.contractNth`) is
+continuous.
 
 Density in a product only has to be checked on finitely many coordinates at a time, which is how
 approximation theorems at finitely many places give density in a product of completions. The
-finitely supported functions are dense in `ι → M`, whatever the index type `ι`.
-In an infinite product of noncompact spaces, such as Baire space `ℕ → ℕ`, compact sets have empty
-interior.
+finitely supported functions are dense in $`\iota \to M`, whatever the index type $`\iota`. In an
+infinite product of noncompact spaces, such as Baire space $`\mathbb{N} \to \mathbb{N}`, compact
+sets have empty interior.
 
 ## Main results
 
-* `TauCeti.isOpen_setOf_forall_abs_lt_one`: the finite-dimensional open unit cube is open.
-* `TauCeti.exists_univ_pi_subset`: shrinking along one injective tuple.
-* `TauCeti.exists_forall_univ_pi_subset`: when the index type is finite, shrinking along all
-  injective tuples for finitely many dense open sets at once.
-* `TauCeti.isOpen_setOf_injective`: in a Hausdorff space, the injective finite tuples form an open
-  set.
-* `TauCeti.injectiveTupleOpens`, `TauCeti.mem_injectiveTupleOpens`,
-  `TauCeti.coe_injectiveTupleOpens`: the open set of tuples of pairwise distinct points.
-* `TauCeti.continuous_extend_subtypeVal`: extending functions on a subset along `Subtype.val`,
-  with a fixed fallback, is continuous.
-* `TauCeti.continuous_updateFinset_left`: overwriting a function on a finite set by fixed values
-  (`Function.updateFinset`) is continuous.
-* `TauCeti.isEmbedding_cons_apply_zero`: repeating the first entry of a tuple is an embedding.
-* `Continuous.finContractNth`: contracting two adjacent entries of a continuous tuple-valued
-  function by a jointly continuous binary operation (`Fin.contractNth`) gives a continuous
-  function.
-* `TauCeti.denseRange_pi_subtype_of_forall_finset`: a map into a product over a set `T` has dense
-  range if it hits finitely many nonempty open sets at finitely many coordinates in `T`.
-* `IsOpen.exists_isOpen_fin_preimage_subset`: an open set of sequences contains, around each of
-  its points, an open cylinder over a finite prefix.
-* `TauCeti.exists_finset_forall_mem_of_mem_nhds`: for a neighbourhood of a point of a product,
-  there is a finite set of indices such that the neighbourhood contains every point agreeing with
-  the given one there.
-* `IsCompact.interior_eq_empty_pi`: in an infinite product of noncompact spaces, every compact
-  set has empty interior.
-* `TauCeti.exists_finset_forall_exists_mem_set_pi`: finitely many basic open cylinders, each
-  around its own point, cover a compact product.
-* `TauCeti.dense_setOf_support_finite`: the finitely supported functions are dense in a product.
-* `Finset.continuous_extendByZero₂`: extension by zero of dependent functions on a finite set
-  `s` to a finite set `t` is continuous.
+* {forward}`TauCeti.isOpen_setOf_forall_abs_lt_one`: the finite-dimensional open unit cube is open.
+* {forward}`TauCeti.exists_univ_pi_subset`: shrinking along one injective tuple.
+* {forward}`TauCeti.exists_forall_univ_pi_subset`: when the index type is finite, shrinking along
+  all injective tuples for finitely many dense open sets at once.
+* {forward}`TauCeti.isOpen_setOf_injective`: in a Hausdorff space, the injective finite tuples form
+  an open set.
+* {forward}`TauCeti.injectiveTupleOpens`, {forward}`TauCeti.mem_injectiveTupleOpens`,
+  {forward}`TauCeti.coe_injectiveTupleOpens`: the open set of tuples of pairwise distinct points.
+* {forward}`TauCeti.continuous_extend_subtypeVal`: extending functions on a subset along
+  {name}`Subtype.val`, with a fixed fallback, is continuous.
+* {forward}`TauCeti.continuous_updateFinset_left`: overwriting a function on a finite set by fixed
+  values ({name}`Function.updateFinset`) is continuous.
+* {forward}`TauCeti.isEmbedding_cons_apply_zero`: repeating the first entry of a tuple is an
+  embedding.
+* {forward}`Continuous.finContractNth`: contracting two adjacent entries of a continuous
+  tuple-valued function by a jointly continuous binary operation ({name}`Fin.contractNth`) gives a
+  continuous function.
+* {forward}`TauCeti.denseRange_pi_subtype_of_forall_finset`: a map into a product over a set $`T`
+  has dense range if it hits finitely many nonempty open sets at finitely many coordinates in $`T`.
+* {forward}`IsOpen.exists_isOpen_fin_preimage_subset`: an open set of sequences contains, around
+  each of its points, an open cylinder over a finite prefix.
+* {forward}`TauCeti.exists_finset_forall_mem_of_mem_nhds`: for a neighbourhood of a point of a
+  product, there is a finite set of indices such that the neighbourhood contains every point
+  agreeing with the given one there.
+* {forward}`IsCompact.interior_eq_empty_pi`: in an infinite product of noncompact spaces, every
+  compact set has empty interior.
+* {forward}`TauCeti.exists_finset_forall_exists_mem_set_pi`: finitely many basic open cylinders,
+  each around its own point, cover a compact product.
+* {forward}`TauCeti.dense_setOf_support_finite`: the finitely supported functions are dense in a
+  product.
+* {forward}`Finset.continuous_extendByZero₂`: extension by zero of dependent functions on a finite
+  set $`s` to a finite set $`t` is continuous.
 -/
 
 public section
@@ -84,7 +91,7 @@ open Set Function Topology
 
 namespace TauCeti
 
-/-- The open unit cube in a finite product of copies of `ℝ` is open. -/
+/-- The open unit cube in a finite product of copies of $`\mathbb{R}` is open. -/
 theorem isOpen_setOf_forall_abs_lt_one {ι : Type*} [Finite ι] :
     IsOpen {z : ι → ℝ | ∀ i, |z i| < 1} := by
   -- Express the coordinatewise bound as a finite product of open intervals.
@@ -94,8 +101,8 @@ theorem isOpen_setOf_forall_abs_lt_one {ι : Type*} [Finite ι] :
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Extending functions on a subset `s` along `Subtype.val`, with a fixed fallback `e` outside `s`,
-is continuous for the product topologies. -/
+/-- Extending functions on a subset {lean}`s` along {name}`Subtype.val`, with a fixed fallback
+{lean}`e` outside {lean}`s`, is continuous for the product topologies. -/
 theorem continuous_extend_subtypeVal {ι : Type*} {s : Set ι} (e : ι → X) :
     Continuous fun g : s → X ↦ extend Subtype.val g e := by
   refine continuous_pi fun j ↦ ?_
@@ -103,9 +110,9 @@ theorem continuous_extend_subtypeVal {ι : Type*} {s : Set ι} (e : ι → X) :
   · exact (continuous_apply _).congr fun g ↦ (extend_val_apply (g := g) (j := e) hj).symm
   · exact continuous_const.congr fun g ↦ (extend_val_apply' (g := g) (j := e) hj).symm
 
-/-- Overwriting a function on a finite set `s` by fixed values `y` is continuous for the product
-topology: each coordinate of `Function.updateFinset x s y` is either constant or a coordinate of
-`x`. -/
+/-- Overwriting a function on a finite set {lean}`s` by fixed values {lean}`y` is continuous for the
+product topology: each coordinate of {name}`Function.updateFinset` applied to $`x`, {lean}`s` and
+{lean}`y` is either constant or a coordinate of $`x`. -/
 theorem continuous_updateFinset_left {ι : Type*} {π : ι → Type*} [∀ i, TopologicalSpace (π i)]
     [DecidableEq ι] {s : Finset ι} {y : ∀ i : s, π i} : Continuous (updateFinset · s y) :=
   continuous_pi fun i ↦ by
@@ -127,25 +134,27 @@ theorem isOpen_setOf_injective [T2Space X] {κ : Type*} [Finite κ] :
   exact isOpen_iInter_of_finite fun i ↦ isOpen_iInter_of_finite fun j ↦
     isOpen_iInter_of_finite fun _ ↦ isOpen_ne_fun (continuous_apply i) (continuous_apply j)
 
-/-- The open set of tuples `(z₁, …, zₙ)` of pairwise distinct points of a Hausdorff space `X`. -/
+/-- The open set of tuples $`(z_1, \ldots, z_n)` of pairwise distinct points of a Hausdorff space
+{lean}`X`. -/
 def injectiveTupleOpens (X : Type*) [TopologicalSpace X] [T2Space X] (n : ℕ) :
     TopologicalSpace.Opens (Fin n → X) :=
   ⟨{p | Injective p}, isOpen_setOf_injective⟩
 
-/-- A tuple lies in `injectiveTupleOpens X n` exactly when its points are pairwise distinct. -/
+/-- A tuple lies in {lean}`injectiveTupleOpens X n` exactly when its points are pairwise distinct.
+-/
 @[simp]
 theorem mem_injectiveTupleOpens [T2Space X] {n : ℕ} {p : Fin n → X} :
     p ∈ injectiveTupleOpens X n ↔ Injective p :=
   Iff.rfl
 
-/-- The underlying set of `injectiveTupleOpens X n` is the set of injective tuples. -/
+/-- The underlying set of {lean}`injectiveTupleOpens X n` is the set of injective tuples. -/
 @[simp]
 theorem coe_injectiveTupleOpens [T2Space X] (n : ℕ) :
     (injectiveTupleOpens X n : Set (Fin n → X)) = {p | Injective p} :=
   (rfl)
 
-/-- Repeating the first entry, `(q₀, …, qₙ) ↦ (q₀, q₀, q₁, …, qₙ)`, is an embedding of tuples:
-forgetting the first entry is a continuous left inverse. -/
+/-- Repeating the first entry, $`(q_0, \ldots, q_n) \mapsto (q_0, q_0, q_1, \ldots, q_n)`, is an
+embedding of tuples: forgetting the first entry is a continuous left inverse. -/
 theorem isEmbedding_cons_apply_zero {n : ℕ} :
     IsEmbedding fun q : Fin (n + 1) → X ↦ (Fin.cons (q 0) q : Fin (n + 2) → X) :=
   IsEmbedding.of_comp ((continuous_apply 0).finCons (A := fun _ ↦ X) continuous_id)
@@ -154,9 +163,10 @@ theorem isEmbedding_cons_apply_zero {n : ℕ} :
       simp only [Function.comp_def, id_eq, Fin.tail_cons]
       exact IsEmbedding.id
 
-/-- Shrinking along one injective tuple: nonempty open sets `V i` can be shrunk to nonempty open
-sets `W i ⊆ V i` so that the box `∏ j, W (t j)` along an injective finite tuple `t` of indices
-lies in a given dense open set. This is the inductive step of `exists_forall_univ_pi_subset`. -/
+/-- Shrinking along one injective tuple: nonempty open sets $`V i` can be shrunk to nonempty open
+sets $`W i \subseteq V i` so that the box $`\prod_j W(t(j))` along an injective finite tuple
+{lean}`t` of indices lies in a given dense open set. This is the inductive step of
+{forward}`exists_forall_univ_pi_subset`. -/
 theorem exists_univ_pi_subset {I κ : Type*} [Finite κ] {V : I → Set X}
     (hVo : ∀ i, IsOpen (V i)) (hVne : ∀ i, (V i).Nonempty) {t : κ → I} (ht : Injective t)
     {U : Set (κ → X)} (hUo : IsOpen U) (hUd : Dense U) :
@@ -182,9 +192,10 @@ theorem exists_univ_pi_subset {I κ : Type*} [Finite κ] {V : I → Set X}
     · simpa [u', extend_apply' _ _ _ hi] using hVne i
   · simpa [u', ht.extend_apply] using (hx j (mem_univ j)).2
 
-/-- **Shrinking along all injective tuples.** Nonempty open sets `V i`, indexed by a finite type,
-can be shrunk to nonempty open sets `W i ⊆ V i` so that for each of finitely many dense open sets
-`U c ⊆ κ c → X`, every box `∏ j, W (t j)` along an injective tuple `t : κ c → I` lies in `U c`. -/
+/-- *Shrinking along all injective tuples.* Nonempty open sets $`V i`, indexed by a finite type, can
+be shrunk to nonempty open sets $`W i \subseteq V i` so that for each of finitely many dense open
+sets $`U c \subseteq \kappa c \to X`, every box $`\prod_j W(t(j))` along an injective tuple
+$`t : \kappa c \to I` lies in $`U c`. -/
 theorem exists_forall_univ_pi_subset {I C : Type*} [Finite I] [Finite C] {κ : C → Type*}
     {V : I → Set X} (hVo : ∀ i, IsOpen (V i)) (hVne : ∀ i, (V i).Nonempty)
     {U : ∀ c, Set (κ c → X)} (hUo : ∀ c, IsOpen (U c)) (hUd : ∀ c, Dense (U c)) :
@@ -229,9 +240,10 @@ theorem not_discreteTopology_pi {ι : Type*} {Y : ι → Type*} [∀ i, Topologi
   simp only [Function.update_self] at this
   exact hxy j this.symm
 
-/-- A map into the product of spaces `Y i` over the points of a set `T` has dense range if, for
-every finite subset `J` of `T` and all nonempty open sets `u i ⊆ Y i` for `i ∈ J`, some value of
-the map lies in `u i` at every coordinate `i ∈ J`. The sets `u i` for `i ∉ J` are unconstrained. -/
+/-- A map into the product of spaces $`Y i` over the points of a set {lean}`T` has dense range if,
+for every finite subset $`J` of {lean}`T` and all nonempty open sets $`u i \subseteq Y i` for
+$`i \in J`, some value of the map lies in $`u i` at every coordinate $`i \in J`. The sets $`u i` for
+$`i \notin J` are unconstrained. -/
 theorem denseRange_pi_subtype_of_forall_finset {ι α : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] {T : Set ι} {f : α → ∀ i : T, Y i}
     (h : ∀ (J : Finset ι), (J : Set ι) ⊆ T → ∀ u : ∀ i, Set (Y i),
@@ -251,9 +263,9 @@ theorem denseRange_pi_subtype_of_forall_finset {ι α : Type*} {Y : ι → Type*
   refine ⟨f x, hIU fun i hi ↦ ?_, x, rfl⟩
   simpa only [i.property, ↓reduceDIte] using hx i ((hI i).2 ⟨i.property, hi⟩)
 
-/-- For a neighbourhood `U` of a point `x` of an indexed product, there is a finite set `s` of
-indices such that `U` contains every point agreeing with `x` on `s`. Unlike
-`exists_finset_piecewise_mem_of_mem_nhds`, the finite set does not depend on the point. -/
+/-- For a neighbourhood {lean}`U` of a point {lean}`x` of an indexed product, there is a finite set
+$`s` of indices such that {lean}`U` contains every point agreeing with {lean}`x` on $`s`. Unlike
+{name}`exists_finset_piecewise_mem_of_mem_nhds`, the finite set does not depend on the point. -/
 theorem exists_finset_forall_mem_of_mem_nhds {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] {x : ∀ i, Y i} {U : Set (∀ i, Y i)} (hU : U ∈ 𝓝 x) :
     ∃ s : Finset ι, ∀ y : ∀ i, Y i, (∀ i ∈ s, y i = x i) → y ∈ U := by
@@ -261,9 +273,9 @@ theorem exists_finset_forall_mem_of_mem_nhds {ι : Type*} {Y : ι → Type*}
   obtain ⟨s, V, hV, hs⟩ := Filter.mem_pi'.1 hU
   exact ⟨s, fun y hy ↦ hs fun i hi ↦ (hy i hi).symm ▸ mem_of_mem_nhds (hV i)⟩
 
-/-- In an infinite product of noncompact spaces, such as Baire space `ℕ → ℕ`, every compact set
-has empty interior: a neighbourhood of a point leaves some coordinate free, so its image under that
-coordinate is a whole noncompact factor. -/
+/-- In an infinite product of noncompact spaces, such as Baire space $`\mathbb{N} \to \mathbb{N}`,
+every compact set has empty interior: a neighbourhood of a point leaves some coordinate free, so its
+image under that coordinate is a whole noncompact factor. -/
 theorem _root_.IsCompact.interior_eq_empty_pi {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] [Infinite ι] [∀ i, NoncompactSpace (Y i)]
     {K : Set (∀ i, Y i)} (hK : IsCompact K) : interior K = ∅ := by
@@ -276,8 +288,8 @@ theorem _root_.IsCompact.interior_eq_empty_pi {ι : Type*} {Y : ι → Type*}
     exact Function.update_of_ne (by rintro rfl; exact hj hi) _ _
   exact noncompact_univ (Y j) (himage ▸ hK.image (continuous_apply j))
 
-/-- On a compact product, finitely many basic open cylinders `(Δ x).pi (u x)`, each around its
-own point `x`, cover the product. -/
+/-- On a compact product, finitely many basic open cylinders {name}`Set.pi` of {lean}`Δ` at $`x` and
+{lean}`u` at $`x`, each around its own point $`x`, cover the product. -/
 theorem exists_finset_forall_exists_mem_set_pi {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] [CompactSpace (∀ i, Y i)] (Δ : (∀ i, Y i) → Finset ι)
     (u : (∀ i, Y i) → ∀ i, Set (Y i)) (hu : ∀ x, ∀ i ∈ Δ x, IsOpen (u x i) ∧ x i ∈ u x i) :
@@ -289,7 +301,7 @@ theorem exists_finset_forall_exists_mem_set_pi {ι : Type*} {Y : ι → Type*}
   obtain ⟨x, hx, hy⟩ := mem_iUnion₂.1 (hF (mem_univ y))
   exact ⟨x, hx, hy⟩
 
-/-- The finitely supported functions are dense in `ι → M` with the product topology. -/
+/-- The finitely supported functions are dense in $`\iota \to M` with the product topology. -/
 theorem dense_setOf_support_finite {ι M : Type*} [Zero M] [TopologicalSpace M] :
     Dense {x : ι → M | x.support.Finite} := by
   classical
@@ -306,7 +318,7 @@ theorem dense_setOf_support_finite {ι M : Type*} [Zero M] [TopologicalSpace M] 
 end TauCeti
 
 /-- An open set of sequences contains, around each of its points, the cylinder over an open set
-of the first `k` coordinates for some `k`. -/
+of the first $`k` coordinates for some $`k`. -/
 theorem IsOpen.exists_isOpen_fin_preimage_subset {S : ℕ → Type*}
     [∀ i, TopologicalSpace (S i)] {G : Set (∀ i, S i)} (hG : IsOpen G)
     {x : ∀ i, S i} (hx : x ∈ G) :
@@ -318,9 +330,9 @@ theorem IsOpen.exists_isOpen_fin_preimage_subset {S : ℕ → Type*}
     fun y hy ↦ hsub fun i hi ↦ ?_⟩
   exact hy ⟨i, Nat.lt_succ_of_le (s.le_sup (f := id) hi)⟩ hi
 
-/-- **Contracting adjacent entries of a continuous tuple is continuous.** Combining the entries
-`j` and `j + 1` of a continuous tuple-valued function by a jointly continuous binary operation
-`op`, as `Fin.contractNth j op` does, gives a continuous function. -/
+/-- *Contracting adjacent entries of a continuous tuple is continuous.* Combining the entries
+{lean}`j` and $`j + 1` of a continuous tuple-valued function by a jointly continuous binary
+operation {lean}`op`, as {lean}`Fin.contractNth j op` does, gives a continuous function. -/
 theorem Continuous.finContractNth {Y M : Type*} [TopologicalSpace Y] [TopologicalSpace M] {n : ℕ}
     {f : Y → Fin (n + 1) → M} (hf : Continuous f) {op : M → M → M}
     (hop : Continuous fun p : M × M ↦ op p.1 p.2) (j : Fin (n + 1)) :
@@ -332,8 +344,8 @@ theorem Continuous.finContractNth {Y M : Type*} [TopologicalSpace Y] [Topologica
   · exact hop.comp (((continuous_apply _).comp hf).prodMk ((continuous_apply _).comp hf))
   · fun_prop
 
-/-- Extension by zero of dependent functions on a finite set `s` to a finite set `t` is continuous
-for the product topologies. -/
+/-- Extension by zero of dependent functions on a finite set {lean}`s` to a finite set {lean}`t` is
+continuous for the product topologies. -/
 @[continuity, fun_prop]
 theorem Finset.continuous_extendByZero₂ {ι : Type*} [DecidableEq ι] {π : ι → Type*}
     [∀ i, Zero (π i)] [∀ i, TopologicalSpace (π i)] {s : Finset ι} (t : Finset ι) :

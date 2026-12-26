@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.Algebra.Polynomial.Basic
 import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient loci for roots in a compact set
 
-For a compact subset `S` of a T₁ topological algebra, the monic polynomials of fixed
-degree having a root in `S` form a closed set in coefficient space. Thus their indicators are
+For a compact subset $`S` of a T₁ topological algebra, the monic polynomials of fixed
+degree having a root in $`S` form a closed set in coefficient space. Thus their indicators are
 measurable whenever open sets are measurable. This applies in particular to compact valuation
 balls, whose root loci occur in finite decompositions of root-count integrals.
 

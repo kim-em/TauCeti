@@ -10,56 +10,64 @@ public import Mathlib.Topology.Subpath
 public import TauCeti.Topology.Category.TopPair
 public import TauCeti.Topology.Category.TopPair.Quotient
 public import TauCeti.Topology.Homotopy.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced suspension
 
-The **reduced suspension** of a pointed space `(X, x₀)` is the quotient
+The *reduced suspension* of a pointed space $`(X, x_0)` is the quotient
 
-`ΣX = (X × I) / (X × ∂I ∪ {x₀} × I)`
+$`\Sigma X = (X \times I) / (X \times \partial I \cup \{x_0\} \times I)`
 
-of the cylinder on `X` in which both ends and the segment over the basepoint are collapsed to a
-single basepoint (`TauCeti.ReducedSuspension`). It is the pointed quotient
-`TopPair.ordinaryPairQuotient` of the pair `(X × I, X × ∂I ∪ {x₀} × I)`, so it carries the
-quotient topology of the cylinder, with no compact-generation correction, and its basepoint is the
-image of the collapsed locus. Write `[x, s]` for the image of `(x, s)`
-(`TauCeti.ReducedSuspension.mk`).
+of the cylinder on $`X` in which both ends and the segment over the basepoint are collapsed to a
+single basepoint ({forward}`TauCeti.ReducedSuspension`). It is the pointed quotient
+{name}`TopPair.ordinaryPairQuotient` of the pair
+$`(X \times I, X \times \partial I \cup \{x_0\} \times I)`, so it carries the quotient topology of
+the cylinder, with no compact-generation correction, and its basepoint is the image of the collapsed
+locus. Write $`[x, s]` for the image of $`(x, s)` ({forward}`TauCeti.ReducedSuspension.mk`).
 
 * Two points of the cylinder have the same image exactly when they are equal or both collapsed
-  (`TauCeti.ReducedSuspension.mk_eq_mk_iff`), and the projection is a quotient map
-  (`TauCeti.ReducedSuspension.isQuotientMap_mk`).
+  ({forward}`TauCeti.ReducedSuspension.mk_eq_mk_iff`), and the projection is a quotient map
+  ({forward}`TauCeti.ReducedSuspension.isQuotientMap_mk`).
 * A continuous map out of the cylinder that is constant on the collapsed locus descends to the
-  reduced suspension (`TauCeti.ReducedSuspension.lift`), uniquely
-  (`TauCeti.ReducedSuspension.continuousMap_ext`). In particular a based map `f : X → Y` induces
-  the based map `Σf : [x, s] ↦ [f x, s]` (`TauCeti.ReducedSuspension.map`), functorially, and a
-  based homeomorphism induces a homeomorphism (`TauCeti.ReducedSuspension.congr`).
-* A homotopy `F` of based maps relative to the basepoint suspends to the homotopy
-  `(t, [x, s]) ↦ [F (t, x), s]` relative to the basepoint
-  (`ContinuousMap.HomotopyRel.reducedSuspensionMap`), so pointed-homotopic maps have
-  pointed-homotopic suspensions (`ContinuousMap.HomotopicRel.reducedSuspensionMap`).
-* The **reversal** `[x, s] ↦ [x, 1 - s]` (`TauCeti.ReducedSuspension.reverse`) is an involution
-  commuting with suspended maps. It carries the sign of the cofiber sequence of a based map.
-* Maps `ΣX → ΣY` of the form `[x, s] ↦ [g x, r s]` are homotopic relative to the basepoint
-  whenever their reparametrizations `r` of the meridians are joined by a homotopy keeping the ends
-  of the interval in `{0, 1}` (`TauCeti.ReducedSuspension.homotopicRel_of_reparam`).
+  reduced suspension ({forward}`TauCeti.ReducedSuspension.lift`), uniquely
+  ({forward}`TauCeti.ReducedSuspension.continuousMap_ext`). In particular a based map $`f : X \to Y`
+  induces the based map $`\Sigma f : [x, s] \mapsto [f(x), s]`
+  ({forward}`TauCeti.ReducedSuspension.map`), functorially, and a based homeomorphism induces a
+  homeomorphism ({forward}`TauCeti.ReducedSuspension.congr`).
+* A homotopy $`F` of based maps relative to the basepoint suspends to the homotopy
+  $`(t, [x, s]) \mapsto [F (t, x), s]` relative to the basepoint
+  ({forward}`ContinuousMap.HomotopyRel.reducedSuspensionMap`), so pointed-homotopic maps have
+  pointed-homotopic suspensions ({forward}`ContinuousMap.HomotopicRel.reducedSuspensionMap`).
+* The *reversal* $`[x, s] \mapsto [x, 1 - s]` ({forward}`TauCeti.ReducedSuspension.reverse`) is an
+  involution commuting with suspended maps. It carries the sign of the cofiber sequence of a based
+  map.
+* Maps $`\Sigma X \to \Sigma Y` of the form $`[x, s] \mapsto [g x, r s]` are homotopic relative to
+  the basepoint whenever their reparametrizations $`r` of the meridians are joined by a homotopy
+  keeping the ends of the interval in $`\{0, 1\}`
+  ({forward}`TauCeti.ReducedSuspension.homotopicRel_of_reparam`).
 * The identity is a homeomorphism onto the pointed quotient of the pair
-  (`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient`), through which the results on
-  pointed quotients of pairs apply to the reduced suspension.
-* The **meridian** through `x` is the loop `s ↦ [x, s]` at the basepoint
-  (`TauCeti.ReducedSuspension.meridian`). It depends continuously on `x`, and the meridian through
-  the basepoint is the constant loop. As a based map `X → Ω(ΣX)` it is the unit of the
-  suspension–loop adjunction. Normalized to the unit interval, the James map sends the letter `x`
-  to the meridian through `x` (`TauCeti.JamesReducedProduct.toPath_jamesMap_letter`).
-* Every point `[x, s]` lies on the meridian through `x`, so the reduced suspension of any pointed
+  ({forward}`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient`), through which the results
+  on pointed quotients of pairs apply to the reduced suspension.
+* The *meridian* through $`x` is the loop $`s \mapsto [x, s]` at the basepoint
+  ({forward}`TauCeti.ReducedSuspension.meridian`). It depends continuously on $`x`, and the meridian
+  through the basepoint is the constant loop. As a based map $`X \to \Omega(\Sigma X)` it is the
+  unit of the suspension–loop adjunction. Normalized to the unit interval, the James map sends the
+  letter $`x` to the meridian through $`x`
+  ({name (scope := "TauCeti.AlgebraicTopology.JamesReducedProduct.JamesMap")}`TauCeti.JamesReducedProduct.toPath_jamesMap_letter`).
+* Every point $`[x, s]` lies on the meridian through $`x`, so the reduced suspension of any pointed
   space is path connected.
-* The reduced suspension of a completely regular `T₁` space is Hausdorff
-  (`TauCeti.ReducedSuspension.instT2Space`); this covers metric spaces and Hausdorff CW complexes.
+* The reduced suspension of a completely regular $`T_1` space is Hausdorff
+  ({forward}`TauCeti.ReducedSuspension.instT2Space`); this covers metric spaces and Hausdorff CW
+  complexes.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 (suspension) and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 (suspension) and
   Section 4.3 (the reduced suspension and the suspension–loop adjunction).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 -/
 
 public section
@@ -76,19 +84,20 @@ namespace TauCeti
 variable (X : Type u) [TopologicalSpace X] (x₀ : X)
 
 omit [TopologicalSpace X] in
-/-- The part `X × ∂I ∪ {x₀} × I` of the cylinder `X × I` that the reduced suspension collapses to
-its basepoint. -/
+/-- The part $`X \times \partial I \cup \{x_0\} \times I` of the cylinder $`X \times I` that the
+reduced suspension collapses to its basepoint. -/
 def reducedSuspensionLocus : Set (X × I) :=
   {p | p.1 = x₀ ∨ p.2 = 0 ∨ p.2 = 1}
 
-/-- The topological pair `(X × I, X × ∂I ∪ {x₀} × I)` whose pointed quotient is the reduced
-suspension. -/
+/-- The topological pair $`(X \times I, X \times \partial I \cup \{x_0\} \times I)` whose pointed
+quotient is the reduced suspension. -/
 abbrev reducedSuspensionPair : TopPair.{u} :=
   TopPair.ofSubset (X := TopCat.of (X × I)) (reducedSuspensionLocus X x₀)
 
-/-- The **reduced suspension** `ΣX = (X × I) / (X × ∂I ∪ {x₀} × I)` of a pointed space `(X, x₀)`:
-the pointed quotient of the cylinder `X × I` collapsing both ends and the segment over the
-basepoint to a single point, with the quotient topology. -/
+/-- The *reduced suspension*
+$`\Sigma X = (X \times I) / (X \times \partial I \cup \{x_0\} \times I)` of a pointed space
+$`(X, x_0)`: the pointed quotient of the cylinder $`X \times I` collapsing both ends and the segment
+over the basepoint to a single point, with the quotient topology. -/
 def ReducedSuspension : Type u :=
   (reducedSuspensionPair X x₀).ordinaryPairQuotient
 
@@ -104,8 +113,9 @@ theorem mem_reducedSuspensionLocus {p : X × I} :
   Iff.rfl
 
 omit [TopologicalSpace X] in
-/-- A map `f` sending `x₀` to `y₀`, applied to the first coordinate, carries the collapsed locus of
-the cylinder on `X` into the collapsed locus of the cylinder on `Y`. -/
+/-- A map {lean}`f` sending {lean}`x₀` to {lean}`y₀`, applied to the first coordinate, carries the
+collapsed locus of the cylinder on {lean}`X` into the collapsed locus of the cylinder on {lean}`Y`.
+-/
 theorem map_fst_mem_reducedSuspensionLocus {Y : Type v} {y₀ : Y} {f : X → Y} (hf : f x₀ = y₀)
     {p : X × I} (hp : p ∈ reducedSuspensionLocus X x₀) :
     (f p.1, p.2) ∈ reducedSuspensionLocus Y y₀ := by
@@ -114,7 +124,7 @@ theorem map_fst_mem_reducedSuspensionLocus {Y : Type v} {y₀ : Y} {f : X → Y}
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
 
-/-- The collapsed locus `X × ∂I ∪ {x₀} × I` of the cylinder is closed. -/
+/-- The collapsed locus $`X \times \partial I \cup \{x_0\} \times I` of the cylinder is closed. -/
 theorem isClosed_reducedSuspensionLocus [T1Space X] : IsClosed (reducedSuspensionLocus X x₀) := by
   simp only [reducedSuspensionLocus, Set.ofPred_or]
   exact (isClosed_singleton.preimage continuous_fst).union
@@ -123,7 +133,7 @@ theorem isClosed_reducedSuspensionLocus [T1Space X] : IsClosed (reducedSuspensio
 
 namespace ReducedSuspension
 
-/-- The projection `X × I → ΣX`, `(x, s) ↦ [x, s]`. -/
+/-- The projection $`X \times I \to \Sigma X`, $`(x, s) \mapsto [x, s]`. -/
 def mk : C(X × I, ReducedSuspension X x₀) :=
   (reducedSuspensionPair X x₀).ordinaryPairQuotientπ.hom
 
@@ -135,11 +145,12 @@ instance : Inhabited (ReducedSuspension X x₀) :=
   ⟨basepoint⟩
 
 variable (X x₀) in
-/-- The reduced suspension is the pointed quotient of the pair `(X × I, X × ∂I ∪ {x₀} × I)`,
-through the identity map. This identifies `[x, s]` with the collapse of `(x, s)` and the basepoint
-with the collapsed point (`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient_mk`,
-`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient_basepoint`), so that the results on
-pointed quotients of pairs apply to the reduced suspension. -/
+/-- The reduced suspension is the pointed quotient of the pair
+$`(X \times I, X \times \partial I \cup \{x_0\} \times I)`, through the identity map. This
+identifies $`[x, s]` with the collapse of $`(x, s)` and the basepoint with the collapsed point
+({forward}`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient_mk`,
+{forward}`TauCeti.ReducedSuspension.homeomorphOrdinaryPairQuotient_basepoint`), so that the results
+on pointed quotients of pairs apply to the reduced suspension. -/
 def homeomorphOrdinaryPairQuotient :
     ReducedSuspension X x₀ ≃ₜ (reducedSuspensionPair X x₀).ordinaryPairQuotient :=
   .refl _
@@ -218,10 +229,10 @@ section Lift
 
 variable {Y : Type v} [TopologicalSpace Y]
 
-/-- The **universal property** of the reduced suspension: a continuous map `f` out of the
-cylinder `X × I` sending the collapsed locus to a point `y` descends to the continuous map
-`[x, s] ↦ f (x, s)` out of the reduced suspension, which sends the basepoint to `y`. It is the
-only such map (`TauCeti.ReducedSuspension.continuousMap_ext`). -/
+/-- The *universal property* of the reduced suspension: a continuous map {lean}`f` out of the
+cylinder $`X \times I` sending the collapsed locus to a point {lean}`y` descends to the continuous
+map $`[x, s] \mapsto f (x, s)` out of the reduced suspension, which sends the basepoint to
+{lean}`y`. It is the only such map ({name}`TauCeti.ReducedSuspension.continuousMap_ext`). -/
 def lift (f : C(X × I, Y)) (y : Y) (hf : ∀ p ∈ reducedSuspensionLocus X x₀, f p = y) :
     C(ReducedSuspension X x₀, Y) :=
   isQuotientMap_mk.lift f fun p q hpq ↦ by
@@ -252,9 +263,10 @@ section Separation
 
 variable [T35Space X]
 
-/-- A point `[p]` of the reduced suspension of a completely regular `T₁` space, with `p` off the
-collapsed locus, is separated from every other point `[q]` by a continuous real function: the
-descent of a function on the cylinder equal to `1` at `p` and vanishing on the locus and at `q`. -/
+/-- A point $`[p]` of the reduced suspension of a completely regular $`T_1` space, with {lean}`p`
+off the collapsed locus, is separated from every other point $`[q]` by a continuous real function:
+the descent of a function on the cylinder equal to $`1` at {lean}`p` and vanishing on the locus and
+at {lean}`q`. -/
 private theorem exists_continuousMap_ne {p q : X × I} (hp : p ∉ reducedSuspensionLocus X x₀)
     (hpq : (mk p : ReducedSuspension X x₀) ≠ mk q) :
     ∃ f : C(ReducedSuspension X x₀, ℝ), f (mk p) ≠ f (mk q) := by
@@ -271,8 +283,8 @@ private theorem exists_continuousMap_ne {p q : X × I} (hp : p ∉ reducedSuspen
   rw [lift_mk, lift_mk, hφ q (.inr rfl)]
   simp [φ, hgp]
 
-/-- The reduced suspension of a completely regular `T₁` space, for instance of a metric space or of
-a Hausdorff CW complex, is Hausdorff. -/
+/-- The reduced suspension of a completely regular $`T_1` space, for instance of a metric space or
+of a Hausdorff CW complex, is Hausdorff. -/
 instance instT2Space : T2Space (ReducedSuspension X x₀) where
   t2 a b hab := by
     obtain ⟨p, rfl⟩ := mk_surjective a
@@ -293,7 +305,9 @@ section Map
 
 variable {Y : Type v} [TopologicalSpace Y] {y₀ : Y} {Z : Type w} [TopologicalSpace Z] {z₀ : Z}
 
-/-- The based map `Σf : ΣX → ΣY`, `[x, s] ↦ [f x, s]`, induced by a based map `f : X → Y`. -/
+/-- The based map $`\Sigma f : \Sigma X \to \Sigma Y`, $`[x, s] \mapsto [f x, s]`, induced by a
+based map $`f : X \to Y`.
+-/
 def map (f : C(X, Y)) (hf : f x₀ = y₀) : C(ReducedSuspension X x₀, ReducedSuspension Y y₀) :=
   lift (mk.comp (f.prodMap (.id I))) basepoint fun _ hp ↦
     mk_eq_basepoint (map_fst_mem_reducedSuspensionLocus hf hp)
@@ -316,8 +330,8 @@ theorem map_comp (g : C(Y, Z)) (hg : g y₀ = z₀) (f : C(X, Y)) (hf : f x₀ =
     map (g.comp f) ((congrArg g hf).trans hg) = (map g hg).comp (map f hf) :=
   continuousMap_ext fun p ↦ by simp
 
-/-- The homeomorphism `ΣX ≃ₜ ΣY`, `[x, s] ↦ [e x, s]`, induced by a based homeomorphism
-`e : X ≃ₜ Y`. -/
+/-- The homeomorphism $`\Sigma X \simeq_{t} \Sigma Y`, $`[x, s] \mapsto [e x, s]`, induced by a
+based homeomorphism {lean}`e : X ≃ₜ Y`. -/
 def congr (e : X ≃ₜ Y) (he : e x₀ = y₀) :
     ReducedSuspension X x₀ ≃ₜ ReducedSuspension Y y₀ where
   toFun := map ⟨e, e.continuous⟩ he
@@ -350,7 +364,7 @@ end Map
 
 /-! ### Reversing the suspension coordinate -/
 
-/-- The **reversal** `[x, s] ↦ [x, 1 - s]` of the reduced suspension, which runs every meridian
+/-- The *reversal* $`[x, s] \mapsto [x, 1 - s]` of the reduced suspension, which runs every meridian
 backwards. -/
 def reverse : C(ReducedSuspension X x₀, ReducedSuspension X x₀) :=
   lift (mk.comp ((ContinuousMap.id X).prodMap ⟨σ, unitInterval.continuous_symm⟩)) basepoint
@@ -380,9 +394,9 @@ theorem map_comp_reverse {Y : Type v} [TopologicalSpace Y] {y₀ : Y} (f : C(X, 
 
 /-! ### Meridians -/
 
-/-- The **meridian** through a point `x`: the loop `s ↦ [x, s]` at the basepoint of the reduced
-suspension. It depends continuously on `x`, so it is a map `X → Ω(ΣX)`; this is the unit of the
-suspension–loop adjunction. -/
+/-- The *meridian* through a point $`x`: the loop $`s \mapsto [x, s]` at the basepoint of the
+reduced suspension. It depends continuously on $`x`, so it is a map $`X \to \Omega(\Sigma X)`; this
+is the unit of the suspension–loop adjunction. -/
 def meridian : C(X, Path (basepoint : ReducedSuspension X x₀) basepoint) where
   toFun x :=
     { toContinuousMap := mk.comp ((ContinuousMap.const I x).prodMk (.id I))
@@ -401,8 +415,8 @@ theorem meridian_basepoint :
     (meridian x₀ : Path (basepoint : ReducedSuspension X x₀) basepoint) = .refl basepoint :=
   Path.ext <| funext fun s ↦ mk_basepoint s
 
-/-- The meridians are natural in based maps: the meridian through `f x` is the image under `Σf` of
-the meridian through `x`. -/
+/-- The meridians are natural in based maps: the meridian through {lean}`f x` is the image under
+$`\Sigma f` of the meridian through {lean}`x`. -/
 theorem meridian_map {Y : Type v} [TopologicalSpace Y] {y₀ : Y} (f : C(X, Y)) (hf : f x₀ = y₀)
     (x : X) :
     (meridian (f x) : Path (basepoint : ReducedSuspension Y y₀) basepoint) =
@@ -410,8 +424,8 @@ theorem meridian_map {Y : Type v} [TopologicalSpace Y] {y₀ : Y} (f : C(X, Y)) 
         (map_basepoint f hf).symm :=
   Path.ext <| funext fun s ↦ by simp
 
-/-- The reduced suspension of any pointed space is path connected: every point `[x, s]` is joined
-to the basepoint along the meridian through `x`. -/
+/-- The reduced suspension of any pointed space is path connected: every point $`[x, s]` is joined
+to the basepoint along the meridian through $`x`. -/
 instance : PathConnectedSpace (ReducedSuspension X x₀) := by
   refine pathConnectedSpace_iff_eq.2 ⟨basepoint, Set.eq_univ_of_forall fun z ↦ ?_⟩
   obtain ⟨⟨x, s⟩, rfl⟩ := mk_surjective z
@@ -428,9 +442,10 @@ open TauCeti TauCeti.ReducedSuspension
 variable {X : Type u} [TopologicalSpace X] {x₀ : X} {Y : Type v} [TopologicalSpace Y] {y₀ : Y}
   {f₀ f₁ : C(X, Y)}
 
-/-- **The suspension of a pointed homotopy.** A homotopy `F` between based maps `f₀ f₁ : X → Y`
-relative to the basepoint `x₀` suspends to the homotopy `(t, [x, s]) ↦ [F (t, x), s]` between
-`Σf₀` and `Σf₁`, relative to the basepoint of `ΣX`. -/
+/-- *The suspension of a pointed homotopy.* A homotopy {lean}`F` between based maps
+$`f_0 f_1 : X \to Y` relative to the basepoint {lean}`x₀` suspends to the homotopy
+$`(t, [x, s]) \mapsto [F (t, x), s]` between $`\Sigma f_0` and $`\Sigma f_1`, relative to the
+basepoint of $`\Sigma X`. -/
 def HomotopyRel.reducedSuspensionMap (F : f₀.HomotopyRel f₁ {x₀}) (h₀ : f₀ x₀ = y₀)
     (h₁ : f₁ x₀ = y₀) :
     (map f₀ h₀).HomotopyRel (map f₁ h₁) {(basepoint : ReducedSuspension X x₀)} where
@@ -462,8 +477,9 @@ theorem HomotopyRel.reducedSuspensionMap_apply_mk (F : f₀.HomotopyRel f₁ {x�
   rw [← HomotopyWith.coe_toHomotopy (F.reducedSuspensionMap h₀ h₁)]
   exact Topology.IsQuotientMap.liftHomotopy_apply _ _ _ _ _ t p
 
-/-- **Pointed-homotopic maps have pointed-homotopic suspensions.** If the based maps
-`f₀ f₁ : X → Y` are homotopic relative to the basepoint, then so are `Σf₀` and `Σf₁`. -/
+/-- *Pointed-homotopic maps have pointed-homotopic suspensions.* If the based maps
+$`f_0 f_1 : X \to Y` are homotopic relative to the basepoint, then so are $`\Sigma f_0` and
+$`\Sigma f_1`. -/
 theorem HomotopicRel.reducedSuspensionMap (h : f₀.HomotopicRel f₁ {x₀}) (h₀ : f₀ x₀ = y₀)
     (h₁ : f₁ x₀ = y₀) :
     (map f₀ h₀).HomotopicRel (map f₁ h₁) {(basepoint : ReducedSuspension X x₀)} :=
@@ -475,10 +491,11 @@ namespace TauCeti.ReducedSuspension
 
 variable {X : Type u} [TopologicalSpace X] {x₀ : X} {Y : Type v} [TopologicalSpace Y] {y₀ : Y}
 
-/-- **Reparametrizing meridians.** Let `g : X → Y` send `x₀` to `y₀`, and let `r` be a family of
-self-maps of the interval sending both ends into `{0, 1}`. Maps `ΣX → ΣY` given by
-`[x, s] ↦ [g x, r (0, s)]` and `[x, s] ↦ [g x, r (1, s)]` are homotopic relative to the basepoint,
-through `[x, s] ↦ [g x, r (t, s)]`. -/
+/-- *Reparametrizing meridians.* Let $`g : X \to Y` send {lean}`x₀` to {lean}`y₀`, and let {lean}`r`
+be a family of self-maps of the interval sending both ends into $`\{0, 1\}`. Maps
+$`\Sigma X \to \Sigma Y` given by $`[x, s] \mapsto [g x, r (0, s)]` and
+$`[x, s] \mapsto [g x, r (1, s)]` are homotopic relative to the basepoint, through
+$`[x, s] \mapsto [g x, r (t, s)]`. -/
 theorem homotopicRel_of_reparam (g : C(X, Y)) (hg : g x₀ = y₀) (r : C(I × I, I))
     (h0 : ∀ t, r (t, 0) = 0 ∨ r (t, 0) = 1) (h1 : ∀ t, r (t, 1) = 0 ∨ r (t, 1) = 1)
     {k₀ k₁ : C(ReducedSuspension X x₀, ReducedSuspension Y y₀)}

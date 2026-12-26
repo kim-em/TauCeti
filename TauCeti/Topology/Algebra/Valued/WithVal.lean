@@ -11,63 +11,70 @@ public import TauCeti.Algebra.GroupWithZero.Range
 public import TauCeti.RingTheory.Valuation.Integers
 public import TauCeti.RingTheory.Valuation.RingEquiv
 public import TauCeti.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valued rings and their completions
 
-If `O` is a ring of integers for a valuation `v` on `R`, the same algebra map identifies `O`
-with the integers for the canonical valuation on `WithVal v` (`Valuation.Integers.withVal`).
+If $`O` is a ring of integers for a valuation $`v` on $`R`, the same algebra map identifies $`O`
+with the integers for the canonical valuation on {name}`WithVal` of $`v`
+({forward}`Valuation.Integers.withVal`).
 
-Let `σ : K ≃+* K'` be a ring isomorphism carrying a valuation `v` on `K` to a valuation `w`
-on `K'`, in the sense that `w (σ x) = v x`. Then `σ` is uniformly continuous for the uniform
-structures that `v` and `w` define, so it extends to an isomorphism of the completions
-`v.Completion ≃+* w.Completion`. This is how an automorphism of a field fixing a place acts on the
-completion at that place.
+Let $`\sigma : K \simeq_{+*} K'` be a ring isomorphism carrying a valuation $`v` on $`K` to a
+valuation $`w` on $`K'`, in the sense that $`w(\sigma(x)) = v(x)`. Then $`\sigma` is uniformly
+continuous for the uniform structures that $`v` and $`w` define, so it extends to an isomorphism of
+the completions $`\operatorname{Completion}(v) \simeq_{+*} \operatorname{Completion}(w)`. This is
+how an automorphism of a field fixing a place acts on the completion at that place.
 
-The completion `q.Completion` of a field at a valuation `q` carries two descriptions of its
-valuation: the completed valuation `Valued.v` of the `Valued` structure, and Mathlib's valuative
-relation `UniformSpace.Completion.valuativeRel`, induced by the extension of the valuation of
-`WithVal q`. They are the same valuation, so `Valued.v` is compatible with the valuative relation.
-This lets results about fields with a valuative relation, such as nonarchimedean local fields, be
-read through the concrete completed valuation.
+The completion {name}`Valuation.Completion` of a field at a valuation $`q` carries two descriptions
+of its valuation: the completed valuation {name}`Valued.v` of the {name}`Valued` structure, and
+Mathlib's valuative relation {name}`UniformSpace.Completion.valuativeRel`, induced by the extension
+of the valuation of $`\operatorname{WithVal}(q)`. They are the same valuation, so {name}`Valued.v`
+is compatible with the valuative relation. This lets results about fields with a valuative relation,
+such as nonarchimedean local fields, be read through the concrete completed valuation.
 
 The uniform-continuity and completion-transport arguments are extracted and generalized from
-`IsDedekindDomain.HeightOneSpectrum.uniformContinuous_withValCongr` and
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr` in
-`TauCeti/RingTheory/DedekindDomain/AdicValuation/Transport.lean`.
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport")}`IsDedekindDomain.HeightOneSpectrum.uniformContinuous_withValCongr`
+and
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport")}`IsDedekindDomain.HeightOneSpectrum.adicCompletionCongr`
+in {module -checked}`TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport`.
 
 ## Main definitions
 
-* `ValuationRing.equivIntegerWithVal`: identifies a valuation domain with the integer subring in
-  its fraction field equipped with the canonical valuation.
+* {forward}`ValuationRing.equivIntegerWithVal`: identifies a valuation domain with the integer
+  subring in its fraction field equipped with the canonical valuation.
 
-* `Valuation.Completion.congr`: the isomorphism of completions `v.Completion ≃+* w.Completion`
-  extending `σ`.
+* {forward}`Valuation.Completion.congr`: the isomorphism of completions
+  $`\operatorname{Completion}(v) \simeq_{+*} \operatorname{Completion}(w)` extending $`\sigma`.
 
 ## Main results
 
-* `WithVal.uniformContinuous_congr`: the map
-  `WithVal.congr v w σ : WithVal v ≃+* WithVal w` is uniformly continuous.
-* `Valuation.Completion.continuous_valued`: if every value of `v` is attained, the completed
-  valuation on `v.Completion` is continuous.
-* `Valuation.Completion.congr_coe`: `Valuation.Completion.congr` extends `σ`.
-* `Valuation.Completion.eq_congr_of_continuous`: it is the only continuous ring homomorphism
-  extending `σ`.
-* `Valuation.Completion.valued_congr`: it preserves the completed valuations.
-* `Valuation.Completion.congr_refl`, `Valuation.Completion.congr_trans` and
-  `Valuation.Completion.congr_symm`: functoriality.
-* `Valuation.Completion.valued_eq_extension`: the completed valuation is the extension
-  `Valuation.extension` of the valuation of `WithVal q`.
-* `Valuation.Completion.compatible_valued`: the completed valuation is compatible with the
-  valuative relation of `q.Completion`.
+* {forward}`WithVal.uniformContinuous_congr`: the ring isomorphism {name}`WithVal.congr` of $`v`,
+  $`w` and $`\sigma`, from $`\operatorname{WithVal}(v)` to $`\operatorname{WithVal}(w)`, is
+  uniformly continuous.
+* {forward}`Valuation.Completion.continuous_valued`: if every value of $`v` is attained, the
+  completed valuation on {name}`Valuation.Completion` of $`v` is continuous.
+* {forward}`Valuation.Completion.congr_coe`: {forward}`Valuation.Completion.congr` extends
+  $`\sigma`.
+* {forward}`Valuation.Completion.eq_congr_of_continuous`: it is the only continuous ring
+  homomorphism extending $`\sigma`.
+* {forward}`Valuation.Completion.valued_congr`: it preserves the completed valuations.
+* {forward}`Valuation.Completion.congr_refl`, {forward}`Valuation.Completion.congr_trans` and
+  {forward}`Valuation.Completion.congr_symm`: functoriality.
+* {forward}`Valuation.Completion.valued_eq_extension`: the completed valuation is the extension
+  {name}`Valuation.extension` of the valuation of $`\operatorname{WithVal}(q)`.
+* {forward}`Valuation.Completion.compatible_valued`: the completed valuation is compatible with the
+  valuative relation of {name}`Valuation.Completion` of $`q`.
 -/
 
 public section
 
 open Filter WithZeroTopology MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
 
-/-- A ring of integers for `v` is also a ring of integers for the canonical valuation on
-`WithVal v`. -/
+/-- A ring of integers for {lean}`v` is also a ring of integers for the canonical valuation on
+{lean}`WithVal v`. -/
 theorem Valuation.Integers.withVal {O R Γ₀ : Type*} [CommRing O] [CommRing R] [Algebra O R]
     [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation R Γ₀} (hv : v.Integers O) :
     (Valued.v (R := WithVal v)).Integers O where
@@ -83,8 +90,9 @@ variable {O : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
   (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K]
 
 variable (O) in
-/-- The canonical ring isomorphism from `O` to the valuation subring `(Valued.v).integer` of
-`WithVal (ValuationRing.valuation O K)`. -/
+/-- The canonical ring isomorphism from {lean}`O` to the valuation subring
+{lean}`(Valued.v : Valuation (WithVal (ValuationRing.valuation O K)) _).integer` of
+{lean}`WithVal (ValuationRing.valuation O K)`. -/
 noncomputable def equivIntegerWithVal :
     O ≃+* (Valued.v : Valuation (WithVal (ValuationRing.valuation O K)) _).integer :=
   (ValuationRing.integers O K).withVal.equivInteger
@@ -104,8 +112,9 @@ namespace WithVal
 variable {K K' : Type*} [Ring K] [Ring K'] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
   {v : Valuation K Γ₀} {w : Valuation K' Γ₀}
 
-/-- **A valuation-preserving isomorphism is uniformly continuous.** If `σ : K ≃+* K'` carries the
-valuation `v` to `w`, then `σ` is uniformly continuous as a map `WithVal v → WithVal w`. -/
+/-- *A valuation-preserving isomorphism is uniformly continuous.* If {lean}`σ : K ≃+* K'` carries
+the valuation {lean}`v` to {lean}`w`, then {lean}`σ` is uniformly continuous as a map
+{lean}`WithVal v → WithVal w`. -/
 theorem uniformContinuous_congr (σ : K ≃+* K')
     (hσ : ∀ x, w (σ x) = v x) : UniformContinuous (WithVal.congr v w σ) := by
   refine uniformContinuous_of_continuousAt_zero _ ?_
@@ -145,16 +154,16 @@ variable {K K' K'' : Type*} [Ring K] [Ring K'] [Ring K''] {Γ₀ : Type*}
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {w : Valuation K' Γ₀}
   {u : Valuation K'' Γ₀}
 
-/-- **The completed valuation is continuous.** If every value of `v` is attained, the extension of
-`v` to the completion `v.Completion` is continuous. -/
+/-- *The completed valuation is continuous.* If every value of $`v` is attained, the extension of
+$`v` to the completion {name}`Valuation.Completion` of $`v` is continuous. -/
 theorem continuous_valued {L : Type*} [Field L] {q : Valuation L Γ₀}
     (hq : Function.Surjective q) : Continuous (Valued.v : Valuation q.Completion Γ₀) :=
   Valued.continuous_valuation_of_surjective <|
     Valued.valuedCompletion_surjective_iff.mpr (.of_comp hq)
 
-/-- **The isomorphism of completions extending `σ`**: an isomorphism `σ : K ≃+* K'` carrying the
-valuation `v` to `w` extends by continuity to
-`v.Completion ≃+* w.Completion`. -/
+/-- *The isomorphism of completions extending {lean}`σ`*: an isomorphism {lean}`σ : K ≃+* K'`
+carrying the valuation {lean}`v` to {lean}`w` extends by continuity to
+{lean}`v.Completion ≃+* w.Completion`. -/
 noncomputable def congr (σ : K ≃+* K') (hσ : ∀ x, w (σ x) = v x) :
     v.Completion ≃+* w.Completion :=
   UniformSpace.Completion.mapRingEquiv (WithVal.congr v w σ)
@@ -163,22 +172,22 @@ noncomputable def congr (σ : K ≃+* K') (hσ : ∀ x, w (σ x) = v x) :
 
 variable {σ : K ≃+* K'} (hσ : ∀ x, w (σ x) = v x)
 
-/-- `Valuation.Completion.congr` is the completion of `WithVal.congr v w σ`. -/
+/-- {name}`Valuation.Completion.congr` is the completion of {lean}`WithVal.congr v w σ`. -/
 theorem congr_apply (x : v.Completion) :
     congr σ hσ x = UniformSpace.Completion.map (WithVal.congr v w σ) x :=
   UniformSpace.Completion.mapRingEquiv_apply _ _ _ x
 
-/-- `Valuation.Completion.congr` extends `σ`. -/
+/-- {name}`Valuation.Completion.congr` extends {lean}`σ`. -/
 @[simp]
 theorem congr_coe (x : K) : congr σ hσ (x : v.Completion) = (σ x : w.Completion) := by
   rw [congr_apply, UniformSpace.Completion.map_coe (WithVal.uniformContinuous_congr σ hσ),
     WithVal.congr_apply, WithVal.ofVal_toVal]
 
-/-- `Valuation.Completion.congr` is continuous. -/
+/-- {name}`Valuation.Completion.congr` is continuous. -/
 theorem continuous_congr : Continuous (congr σ hσ) :=
   UniformSpace.Completion.continuous_mapRingEquiv _ _ _
 
-/-- **`Valuation.Completion.congr` is the only continuous extension of `σ`.** -/
+/-- *{name}`Valuation.Completion.congr` is the only continuous extension of {lean}`σ`.* -/
 theorem eq_congr_of_continuous {f : v.Completion →+* w.Completion} (hf : Continuous f)
     (hfK : ∀ x : K, f (x : v.Completion) = (σ x : w.Completion)) :
     f = (congr σ hσ).toRingHom :=
@@ -186,7 +195,7 @@ theorem eq_congr_of_continuous {f : v.Completion →+* w.Completion} (hf : Conti
     rw [← WithVal.toVal_ofVal _ x]
     exact (hfK x.ofVal).trans (congr_coe hσ x.ofVal).symm
 
-/-- `Valuation.Completion.congr` preserves the completed valuations. -/
+/-- {name}`Valuation.Completion.congr` preserves the completed valuations. -/
 @[simp]
 theorem valued_congr {L L' : Type*} [Field L] [Field L'] {q : Valuation L Γ₀}
     {q' : Valuation L' Γ₀} (hq : Function.Surjective q) {τ : L ≃+* L'}
@@ -197,13 +206,13 @@ theorem valued_congr {L L' : Type*} [Field L] [Field L'] {q : Valuation L Γ₀}
   rw [← WithVal.toVal_ofVal _ y, Function.comp_apply, congr_coe, Valued.valuedCompletion_apply,
     Valued.valuedCompletion_apply, WithVal.valued_toVal, hτ, WithVal.apply_ofVal]
 
-/-- `Valuation.Completion.congr` of the identity is the identity. -/
+/-- {name}`Valuation.Completion.congr` of the identity is the identity. -/
 @[simp]
 theorem congr_refl : congr (RingEquiv.refl K) (fun _ ↦ rfl) = RingEquiv.refl v.Completion :=
   RingEquiv.toRingHom_injective
     (eq_congr_of_continuous (fun _ ↦ rfl) (f := RingHom.id _) continuous_id fun _ ↦ rfl).symm
 
-/-- `Valuation.Completion.congr` is compatible with composition. -/
+/-- {name}`Valuation.Completion.congr` is compatible with composition. -/
 @[simp]
 theorem congr_trans {τ : K' ≃+* K''} (hτ : ∀ y, u (τ y) = w y) :
     (congr σ hσ).trans (congr τ hτ) =
@@ -213,7 +222,8 @@ theorem congr_trans {τ : K' ≃+* K''} (hτ : ∀ y, u (τ y) = w y) :
   rw [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.trans_apply]
   rw [congr_coe, congr_coe, RingEquiv.trans_apply]
 
-/-- The inverse of `Valuation.Completion.congr` is `Valuation.Completion.congr` of the inverse. -/
+/-- The inverse of {name}`Valuation.Completion.congr` is {name}`Valuation.Completion.congr` of the
+inverse. -/
 @[simp]
 theorem congr_symm :
     (congr σ hσ).symm = congr σ.symm (Valuation.apply_symm_eq_of_apply_eq hσ) := by
@@ -226,10 +236,10 @@ section ValuativeRel
 
 variable {L : Type*} [Field L] (q : Valuation L Γ₀)
 
-/-- **The completed valuation is the extended valuation.** On the completion of a field `L` at a
-valuation `q`, the completed valuation `Valued.v` of the `Valued` structure is the extension
-`Valuation.extension` of the valuation of `WithVal q`, which defines Mathlib's valuative relation
-on `q.Completion`. -/
+/-- *The completed valuation is the extended valuation.* On the completion of a field {lean}`L` at a
+valuation {lean}`q`, the completed valuation {name}`Valued.v` of the {name}`Valued` structure is the
+extension {name}`Valuation.extension` of the valuation of {lean}`WithVal q`, which defines Mathlib's
+valuative relation on {lean}`q.Completion`. -/
 theorem valued_eq_extension :
     (Valued.v : Valuation q.Completion Γ₀) = (WithVal.valuation q).extension := by
   ext x
@@ -244,7 +254,7 @@ theorem valued_eq_extension :
   exact (Valued.valuedCompletion_apply r).trans
     ((WithVal.apply_ofVal q r).symm.trans (WithVal.valuation_apply_eq_ofVal q r).symm)
 
-/-- The completed valuation of `q.Completion` is compatible with its valuative relation. -/
+/-- The completed valuation of {lean}`q.Completion` is compatible with its valuative relation. -/
 instance compatible_valued : (Valued.v : Valuation q.Completion Γ₀).Compatible := by
   rw [valued_eq_extension]
   infer_instance

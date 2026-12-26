@@ -7,26 +7,32 @@ module
 
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division on the projective line
 
-For a division ring `F`, the projective line `ℙ¹(F) = F ∪ {∞}` is `OnePoint F`. This file
-defines the quotient `a / b` of two of its points by the usual extended arithmetic:
-`a / 0 = ∞` for `a ≠ 0`, `a / ∞ = 0` for `a ≠ ∞`, `∞ / b = ∞` for `b ≠ ∞`, and the quotient
-in `F` of two finite points with nonzero denominator. In particular `1 / 0 = ∞` and
-`1 / ∞ = 0`, so `X ↦ 1 / X` is the inversion of the projective line.
+For a division ring $`F`, the projective line $`\mathbb{P}^1(F) = F \cup \{\infty\}` is
+{forward_lean}`OnePoint F`. This file defines the quotient $`a / b` of two of its points by the
+usual extended arithmetic: $`a / 0 = \infty` for $`a \ne 0`, $`a / \infty = 0` for $`a \ne \infty`,
+$`\infty / b = \infty` for $`b \ne \infty`, and the quotient in $`F` of two finite points with
+nonzero denominator. In particular $`1 / 0 = \infty` and $`1 / \infty = 0`, so $`X \mapsto 1 / X` is
+the inversion of the projective line.
 
-The two *indeterminate* quotients `0 / 0` and `∞ / ∞` have no meaningful value. The predicate
-`OnePoint.IsIndeterminateDiv` singles them out, so that constructions using projective
-quotients, such as the five-term relations of projective presentations of Bloch groups, can
-exclude them. `OnePoint.projDiv` gives them the value `∞`, which agrees with the rule for a zero
-denominator and with the rule for an infinite numerator.
+The two _indeterminate_ quotients $`0 / 0` and $`\infty / \infty` have no meaningful value. The
+predicate {forward}`OnePoint.IsIndeterminateDiv` singles them out, so that constructions using
+projective quotients, such as the five-term relations of projective presentations of Bloch groups,
+can exclude them. {forward}`OnePoint.projDiv` gives them the value $`\infty`, which agrees with the
+rule for a zero denominator and with the rule for an infinite numerator.
 
 ## Main definitions
 
-* `OnePoint.projDiv a b`: the quotient `a / b` of two points of the projective line.
-* `OnePoint.IsIndeterminateDiv a b`: the quotient `a / b` is `0 / 0` or `∞ / ∞`.
+* {forward}`OnePoint.projDiv` applied to $`a` and $`b`: the quotient $`a / b` of two points of the
+  projective line.
+* {forward}`OnePoint.IsIndeterminateDiv` applied to $`a` and $`b`: the quotient $`a / b` is $`0 / 0`
+  or $`\infty / \infty`.
 -/
 
 public section
@@ -38,10 +44,11 @@ section DivisionRing
 variable {F : Type*} [DivisionRing F]
 
 open scoped Classical in
-/-- The quotient `a / b` of two points of the projective line `OnePoint F`: `a / 0 = ∞` for
-`a ≠ 0`, `a / ∞ = 0` for `a ≠ ∞`, `∞ / b = ∞` for `b ≠ ∞`, and the quotient in `F` for finite
-`a` and finite nonzero `b`. The indeterminate quotients `0 / 0` and `∞ / ∞`
-(`OnePoint.IsIndeterminateDiv`) are given the value `∞`. -/
+/-- The quotient $`a / b` of two points of the projective line {lean}`OnePoint F`: $`a / 0 = \infty`
+for $`a \ne 0`, $`a / \infty = 0` for $`a \ne \infty`, $`\infty / b = \infty` for $`b \ne \infty`,
+and the quotient in {lean}`F` for finite $`a` and finite nonzero $`b`. The indeterminate quotients
+$`0 / 0` and $`\infty / \infty` ({forward}`OnePoint.IsIndeterminateDiv`) are given the value
+$`\infty`. -/
 noncomputable def projDiv : OnePoint F → OnePoint F → OnePoint F
   | ∞, _ => ∞
   | some _, ∞ => ((0 : F) : OnePoint F)
@@ -70,8 +77,8 @@ section Zero
 
 variable {F : Type*} [Zero F]
 
-/-- The quotient `a / b` of two points of the projective line is *indeterminate* when it is
-`0 / 0` or `∞ / ∞`. -/
+/-- The quotient $`a / b` of two points of the projective line is _indeterminate_ when it is
+$`0 / 0` or $`\infty / \infty`. -/
 def IsIndeterminateDiv (a b : OnePoint F) : Prop :=
   a = ((0 : F) : OnePoint F) ∧ b = ((0 : F) : OnePoint F) ∨ a = ∞ ∧ b = ∞
 

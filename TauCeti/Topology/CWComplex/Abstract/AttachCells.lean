@@ -10,63 +10,70 @@ public import Mathlib.CategoryTheory.Filtered.Final
 public import TauCeti.AlgebraicTopology.RelativeCellComplex.AttachCells
 public import TauCeti.Topology.CWComplex.Abstract.Classical
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching cells of a single dimension is a relative CW complex
 
-Let `c : AttachCells (TopCat.RelativeCWComplex.basicCell n) f` express that `Y` is obtained from
-`X` by attaching `n`-disks along their boundary spheres, `f : X ⟶ Y` being the inclusion. Then
-`f` is a categorical relative CW complex (`HomotopicalAlgebra.AttachCells.toRelativeCWComplex`):
-its sequence of stages is constantly `X` up to stage `n` and constantly `Y` from stage `n + 1` on
-(`TauCeti.attachStageFunctor`), the cells attached at stage `n` are those of `c`, and no cells are
-attached at the other stages (`HomotopicalAlgebra.AttachCells.ofIsIso`).
+Let
+{forward_lean (ns := HomotopicalAlgebra)}`(c : AttachCells (TopCat.RelativeCWComplex.basicCell n) f)`
+express that $`Y` is obtained from $`X` by attaching $`n`-disks along their boundary spheres,
+$`f : X \longrightarrow Y` being the inclusion. Then $`f` is a categorical relative CW complex
+({forward}`HomotopicalAlgebra.AttachCells.toRelativeCWComplex`): its sequence of stages is
+constantly $`X` up to stage $`n` and constantly $`Y` from stage $`n + 1` on
+({forward}`TauCeti.attachStageFunctor`), the cells attached at stage $`n` are those of $`c`, and no
+cells are attached at the other stages ({name}`HomotopicalAlgebra.AttachCells.ofIsIso`).
 
-Through the comparison `TopCat.RelativeCWComplex.toRelCWComplex`, `Y` is therefore a classical
-relative CW complex relative to the range of `f`, whose cells all have dimension `n`
-(`HomotopicalAlgebra.AttachCells.isEmpty_cell_toRelCWComplex`,
-`HomotopicalAlgebra.AttachCells.cellToRelCWComplexEquiv`), with the characteristic maps of `c`
-(`HomotopicalAlgebra.AttachCells.map_cellToRelCWComplexEquiv_symm`). In particular its skeleta
-up to dimension `n` are the range of `f`
-(`HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex`), so the cellular theory of classical
-relative CW complexes, such as Hatcher's Corollary 4.12, applies to a single attachment of cells.
-This is how cells are attached to kill homotopy groups.
+Through the comparison {name}`TopCat.RelativeCWComplex.toRelCWComplex`, $`Y` is therefore a
+classical relative CW complex relative to the range of $`f`, whose cells all have dimension $`n`
+({forward}`HomotopicalAlgebra.AttachCells.isEmpty_cell_toRelCWComplex`,
+{forward}`HomotopicalAlgebra.AttachCells.cellToRelCWComplexEquiv`), with the characteristic maps of
+$`c` ({forward}`HomotopicalAlgebra.AttachCells.map_cellToRelCWComplexEquiv_symm`). In particular its
+skeleta up to dimension $`n` are the range of $`f`
+({forward}`HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex`), so the cellular theory of
+classical relative CW complexes, such as Hatcher's Corollary 4.12, applies to a single attachment of
+cells. This is how cells are attached to kill homotopy groups.
 
 ## Main definitions
 
-* `TauCeti.attachStageFunctor f n`: the sequence `X = ⋯ = X → Y = Y = ⋯`, with `f` from stage `n`
-  to stage `n + 1`.
-* `HomotopicalAlgebra.AttachCells.toRelativeCWComplex`: the relative CW complex of a single
-  attachment of `n`-cells.
-* `HomotopicalAlgebra.AttachCells.cellToRelCWComplexEquiv`: its classical `n`-cells are the cells
-  of `c`.
+* {forward}`TauCeti.attachStageFunctor` applied to $`f` and $`n`: the sequence
+  $`X = \cdots = X \to Y = Y = \cdots`, with $`f` from stage $`n` to stage $`n + 1`.
+* {forward}`HomotopicalAlgebra.AttachCells.toRelativeCWComplex`: the relative CW complex of a single
+  attachment of $`n`-cells.
+* {forward}`HomotopicalAlgebra.AttachCells.cellToRelCWComplexEquiv`: its classical $`n`-cells are
+  the cells of $`c`.
 
 ## Main results
 
-* `HomotopicalAlgebra.AttachCells.toRelativeCWComplex_cells_ι`: its cells are included as in `c`.
-* `HomotopicalAlgebra.AttachCells.isEmpty_cell_toRelCWComplex`: it has no classical cells outside
-  dimension `n`.
-* `HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex`: its skeleta up to dimension `n` are
-  the range of `f`.
-* `HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex_eq_univ`: its skeleta above dimension
-  `n` are all of `Y`.
-* `HomotopicalAlgebra.AttachCells.coe_cellAttachingMap_toRelCWComplex_apply`: the attaching maps
-  of its classical cells are those of `c`.
+* {forward}`HomotopicalAlgebra.AttachCells.toRelativeCWComplex_cells_ι`: its cells are included as
+  in $`c`.
+* {forward}`HomotopicalAlgebra.AttachCells.isEmpty_cell_toRelCWComplex`: it has no classical cells
+  outside dimension $`n`.
+* {forward}`HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex`: its skeleta up to dimension
+  $`n` are the range of $`f`.
+* {forward}`HomotopicalAlgebra.AttachCells.skeletonLT_toRelCWComplex_eq_univ`: its skeleta above
+  dimension $`n` are all of $`Y`.
+* {forward}`HomotopicalAlgebra.AttachCells.coe_cellAttachingMap_toRelCWComplex_apply`: the attaching
+  maps of its classical cells are those of $`c`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 for attaching cells, and Section 4.1 for attaching cells to kill homotopy groups.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990, for the categorical definition of relative CW complexes.
 
 ## Implementation notes
 
 The stages and their colimit follow the pattern of Mathlib's
-`CategoryTheory.TransfiniteCompositionOfShape.iic`, which restricts a transfinite composition
-along a monotone reindexing: here the fixed diagram `ComposableArrows.mk₁ f` over `Fin 2` is
-reindexed along the monotone step function `TauCeti.attachStageIndex n`, its colimit cocone comes
-from the terminal object `Fin.last 1` (`CategoryTheory.Limits.colimitOfDiagramTerminal`), and it
-is transported along the final reindexing by `CategoryTheory.Functor.Final.isColimitWhiskerEquiv`.
+{name}`CategoryTheory.TransfiniteCompositionOfShape.iic`, which restricts a transfinite composition
+along a monotone reindexing: here the fixed diagram {name}`CategoryTheory.ComposableArrows.mk₁`
+applied to $`f` over {lean}`Fin 2` is reindexed along the monotone step function
+{forward_lean}`TauCeti.attachStageIndex n`, its colimit cocone comes from the terminal object
+{lean}`Fin.last 1` ({name}`CategoryTheory.Limits.colimitOfDiagramTerminal`), and it is transported
+along the final reindexing by {name}`CategoryTheory.Functor.Final.isColimitWhiskerEquiv`.
 -/
 
 public section
@@ -79,16 +86,16 @@ universe v u
 
 namespace TauCeti
 
-/-- The step function `ℕ → Fin 2` which is `0` up to `n` and `1` afterwards: stage `k` of the
-relative CW complex attaching `n`-cells is the source of the attachment for `k ≤ n` and its
-target for `n < k`. -/
+/-- The step function {lean}`ℕ → Fin 2` which is $`0` up to {lean}`n` and $`1` afterwards: stage
+{lean}`k` of the relative CW complex attaching {lean}`n`-cells is the source of the attachment for
+$`k \le n` and its target for $`n < k`. -/
 @[expose] def attachStageIndex (n k : ℕ) : Fin 2 := if k ≤ n then 0 else 1
 
-/-- Up to stage `n`, the index is `0`. -/
+/-- Up to stage {lean}`n`, the index is $`0`. -/
 @[simp] lemma attachStageIndex_of_le {n k : ℕ} (h : k ≤ n) : attachStageIndex n k = 0 := by
   simp [attachStageIndex, h]
 
-/-- After stage `n`, the index is `1`. -/
+/-- After stage {lean}`n`, the index is $`1`. -/
 @[simp] lemma attachStageIndex_of_lt {n k : ℕ} (h : n < k) : attachStageIndex n k = 1 := by
   simp [attachStageIndex, not_le.2 h]
 
@@ -100,14 +107,15 @@ lemma monotone_attachStageIndex (n : ℕ) : Monotone (attachStageIndex n) := by
   · rw [attachStageIndex_of_lt (not_le.1 hl)]
     exact Fin.le_last _
 
-/-- The index changes only from stage `n` to stage `n + 1`. -/
+/-- The index changes only from stage {lean}`n` to stage $`n + 1`. -/
 lemma attachStageIndex_succ_of_ne {n k : ℕ} (h : k ≠ n) :
     attachStageIndex n (k + 1) = attachStageIndex n k := by
   rcases lt_or_gt_of_ne h with h | h
   · rw [attachStageIndex_of_le h, attachStageIndex_of_le h.le]
   · rw [attachStageIndex_of_lt h, attachStageIndex_of_lt (by omega)]
 
-/-- The reindexing `ℕ ⥤ Fin 2` along `attachStageIndex n` is final: its value `1` is reached. -/
+/-- The reindexing {lean}`ℕ ⥤ Fin 2` along {lean}`attachStageIndex n` is final: its value $`1` is
+reached. -/
 instance final_monotone_attachStageIndex_functor (n : ℕ) :
     (monotone_attachStageIndex n).functor.Final :=
   (Monotone.final_functor_iff _).2 fun _ ↦ ⟨n + 1, by
@@ -116,8 +124,9 @@ instance final_monotone_attachStageIndex_functor (n : ℕ) :
 
 variable {C : Type u} [Category.{v} C] {X Y : C} (f : X ⟶ Y) (n : ℕ)
 
-/-- The sequence `X = ⋯ = X → Y = Y = ⋯` which is constantly `X` up to stage `n`, constantly `Y`
-from stage `n + 1` on, and `f` from stage `n` to stage `n + 1`. -/
+/-- The sequence $`X = \cdots = X \to Y = Y = \cdots` which is constantly {lean}`X` up to stage
+{lean}`n`, constantly {lean}`Y` from stage $`n + 1` on, and {lean}`f` from stage {lean}`n` to stage
+$`n + 1`. -/
 abbrev attachStageFunctor : ℕ ⥤ C :=
   (monotone_attachStageIndex n).functor ⋙ ComposableArrows.mk₁ f
 
@@ -127,7 +136,7 @@ private lemma isIso_mk₁_map_of_eq {a b : Fin 2} (hab : a ≤ b) (h : a = b) :
   rw [Subsingleton.elim (homOfLE hab) (𝟙 a), CategoryTheory.Functor.map_id]
   infer_instance
 
-/-- Away from stage `n`, the steps of `attachStageFunctor f n` are isomorphisms. -/
+/-- Away from stage {lean}`n`, the steps of {lean}`attachStageFunctor f n` are isomorphisms. -/
 lemma isIso_attachStageFunctor_map {k : ℕ} (hk : k ≠ n) :
     IsIso ((attachStageFunctor f n).map (homOfLE (Order.le_succ k))) :=
   isIso_mk₁_map_of_eq f (monotone_attachStageIndex n (Order.le_succ k))
@@ -145,7 +154,8 @@ private lemma mk₁ArrowIso_hom_right_comp {a b : Fin 2} (hab : a ≤ b) (ha : a
   rw [Subsingleton.elim hb' (𝟙 _), CategoryTheory.Functor.map_id]
   exact (Category.comp_id _).trans rfl
 
-/-- The step of `attachStageFunctor f n` from stage `n` to stage `n + 1` is `f`. -/
+/-- The step of {lean}`attachStageFunctor f n` from stage {lean}`n` to stage $`n + 1` is {lean}`f`.
+-/
 def attachStageArrowIso :
     Arrow.mk f ≅ Arrow.mk ((attachStageFunctor f n).map (homOfLE (Order.le_succ n))) :=
   mk₁ArrowIso f (monotone_attachStageIndex n (Order.le_succ n)) (attachStageIndex_of_le le_rfl)
@@ -166,13 +176,14 @@ open TauCeti
 variable {X Y : TopCat.{u}} {f : X ⟶ Y} {n : ℕ}
   (c : AttachCells.{u} (TopCat.RelativeCWComplex.basicCell n) f)
 
-/-- **Attaching cells of a single dimension is a relative CW complex.** If `Y` is obtained from
-`X` by attaching `n`-disks along `f`, then `f` is a relative CW complex whose stages are `X` up to
-stage `n` and `Y` afterwards; the cells attached at stage `n` are those of `c`, and no cells are
-attached at the other stages. The body is exposed so that the stages are those of
-`TauCeti.attachStageFunctor f n` by definition, which the statements about its attached cells
-need in order to typecheck; the stages and their inclusions into `Y` are characterised by
-`toRelativeCWComplex_F` and `toRelativeCWComplex_incl_app`. -/
+/-- *Attaching cells of a single dimension is a relative CW complex.* If {lean}`Y` is obtained from
+{lean}`X` by attaching {lean}`n`-disks along {lean}`f`, then {lean}`f` is a relative CW complex
+whose stages are {lean}`X` up to stage {lean}`n` and {lean}`Y` afterwards; the cells attached at
+stage {lean}`n` are those of {lean}`c`, and no cells are attached at the other stages. The body is
+exposed so that the stages are those of {lean}`TauCeti.attachStageFunctor f n` by definition, which
+the statements about its attached cells need in order to typecheck; the stages and their inclusions
+into {lean}`Y` are characterised by {forward}`toRelativeCWComplex_F` and
+{forward}`toRelativeCWComplex_incl_app`. -/
 @[expose] def toRelativeCWComplex : TopCat.RelativeCWComplex.{u} f where
   F := attachStageFunctor f n
   isoBot := Iso.refl _
@@ -187,35 +198,37 @@ need in order to typecheck; the stages and their inclusions into `Y` are charact
       have := isIso_attachStageFunctor_map f n hk
       ofIsIso _ _
 
-/-- The stages of `c.toRelativeCWComplex` are those of `TauCeti.attachStageFunctor f n`. -/
+/-- The stages of {lean}`c.toRelativeCWComplex` are those of {lean}`TauCeti.attachStageFunctor f n`.
+-/
 lemma toRelativeCWComplex_F : c.toRelativeCWComplex.F = attachStageFunctor f n := rfl
 
-/-- The inclusion of stage `k` of `c.toRelativeCWComplex` into `Y` is the image under
-`ComposableArrows.mk₁ f` of the morphism to the last object of `Fin 2`. -/
+/-- The inclusion of stage {lean}`k` of {lean}`c.toRelativeCWComplex` into {lean}`Y` is the image
+under {lean}`ComposableArrows.mk₁ f` of the morphism to the last object of {lean}`Fin 2`. -/
 lemma toRelativeCWComplex_incl_app (k : ℕ) :
     c.toRelativeCWComplex.incl.app k =
       (ComposableArrows.mk₁ f).map ((Fin.isTerminalLast 1).from (attachStageIndex n k)) :=
   rfl
 
-/-- At stage `n`, the cells of `c.toRelativeCWComplex` are attached as in `c`. -/
+/-- At stage {lean}`n`, the cells of {lean}`c.toRelativeCWComplex` are attached as in {lean}`c`. -/
 lemma toRelativeCWComplex_attachCells_self :
     c.toRelativeCWComplex.attachCells n (not_isMax n) =
       c.ofArrowIso (attachStageArrowIso f n) := by
   simp [toRelativeCWComplex]
 
-/-- No cells of `c.toRelativeCWComplex` are attached at the stages other than `n`. -/
+/-- No cells of {lean}`c.toRelativeCWComplex` are attached at the stages other than {lean}`n`. -/
 theorem isEmpty_toRelativeCWComplex_attachCells_ι {k : ℕ} (hk : k ≠ n) (h : ¬ IsMax k) :
     IsEmpty (c.toRelativeCWComplex.attachCells k h).ι := by
   simp only [toRelativeCWComplex, hk, dite_false]
   infer_instance
 
-/-- The cells of `c.toRelativeCWComplex` attached at stage `n` are the cells of `c`. -/
+/-- The cells of {lean}`c.toRelativeCWComplex` attached at stage {lean}`n` are the cells of
+{lean}`c`. -/
 def toRelativeCWComplexAttachCellsEquiv :
     (c.toRelativeCWComplex.attachCells n (not_isMax n)).ι ≃ c.ι :=
   Equiv.cast (congrArg ι c.toRelativeCWComplex_attachCells_self)
 
-/-- The inclusion of a cell attached at stage `n` of `c.toRelativeCWComplex` is the inclusion of
-the corresponding cell of `c`. -/
+/-- The inclusion of a cell attached at stage {lean}`n` of {lean}`c.toRelativeCWComplex` is the
+inclusion of the corresponding cell of {lean}`c`. -/
 lemma toRelativeCWComplex_cells_ι (k : (c.toRelativeCWComplex.attachCells n (not_isMax n)).ι) :
     (⟨n, not_isMax n, k⟩ : c.toRelativeCWComplex.Cells).ι =
       c.cell (c.toRelativeCWComplexAttachCellsEquiv k) := by
@@ -236,24 +249,24 @@ lemma toRelativeCWComplex_cells_ι (k : (c.toRelativeCWComplex.attachCells n (no
     rfl
   exact key _ c.toRelativeCWComplex_attachCells_self k
 
-/-- The classical relative CW structure on `Y`, relative to the range of `f`, read off
-`c.toRelativeCWComplex`, has no cells outside dimension `n`. -/
+/-- The classical relative CW structure on {lean}`Y`, relative to the range of {lean}`f`, read off
+{lean}`c.toRelativeCWComplex`, has no cells outside dimension {lean}`n`. -/
 theorem isEmpty_cell_toRelCWComplex {m : ℕ} (hm : m ≠ n) :
     letI := c.toRelativeCWComplex.toRelCWComplex
     IsEmpty (RelCWComplex.cell (univ : Set Y) m) :=
   (c.toRelativeCWComplex.toRelCWComplexCellEquiv m).isEmpty_congr.2
     (c.isEmpty_toRelativeCWComplex_attachCells_ι hm (not_isMax m))
 
-/-- The `n`-cells of the classical relative CW structure read off `c.toRelativeCWComplex` are the
-cells of `c`. -/
+/-- The {lean}`n`-cells of the classical relative CW structure read off
+{lean}`c.toRelativeCWComplex` are the cells of {lean}`c`. -/
 def cellToRelCWComplexEquiv :
     letI := c.toRelativeCWComplex.toRelCWComplex
     RelCWComplex.cell (univ : Set Y) n ≃ c.ι :=
   (c.toRelativeCWComplex.toRelCWComplexCellEquiv n).trans c.toRelativeCWComplexAttachCellsEquiv
 
-/-- The characteristic map of an `n`-cell of the classical relative CW structure read off
-`c.toRelativeCWComplex` is the inclusion of the corresponding cell of `c`, read on the closed
-ball through the radial homeomorphism `TauCeti.diskHomeomorphClosedBall`. -/
+/-- The characteristic map of an {lean}`n`-cell of the classical relative CW structure read off
+{lean}`c.toRelativeCWComplex` is the inclusion of the corresponding cell of {lean}`c`, read on the
+closed ball through the radial homeomorphism {name}`TauCeti.diskHomeomorphClosedBall`. -/
 theorem map_cellToRelCWComplexEquiv_symm (i : c.ι) (x : closedBall (0 : Fin n → ℝ) 1) :
     letI := c.toRelativeCWComplex.toRelCWComplex
     RelCWComplex.map n (c.cellToRelCWComplexEquiv.symm i) x =
@@ -261,25 +274,27 @@ theorem map_cellToRelCWComplexEquiv_symm (i : c.ι) (x : closedBall (0 : Fin n �
   rw [TopCat.RelativeCWComplex.toRelCWComplex_map_apply, toRelativeCWComplex_cells_ι]
   simp [cellToRelCWComplexEquiv]
 
-/-- Up to dimension `n`, the skeleta of the classical relative CW structure read off
-`c.toRelativeCWComplex` are the range of `f`: there are no cells of dimension less than `n`. -/
+/-- Up to dimension {lean}`n`, the skeleta of the classical relative CW structure read off
+{lean}`c.toRelativeCWComplex` are the range of {lean}`f`: there are no cells of dimension less than
+{lean}`n`. -/
 theorem skeletonLT_toRelCWComplex [T2Space Y] {m : ℕ} (hm : m ≤ n) :
     letI := c.toRelativeCWComplex.toRelCWComplex
     (RelCWComplex.skeletonLT (univ : Set Y) m : Set Y) = range f :=
   c.toRelativeCWComplex.skeletonLT_toRelCWComplex_eq_range fun _ hk ↦
     c.isEmpty_toRelativeCWComplex_attachCells_ι (by omega) _
 
-/-- From dimension `n + 1` on, the skeleta of the classical relative CW structure read off
-`c.toRelativeCWComplex` are all of `Y`: there are no cells of dimension greater than `n`. -/
+/-- From dimension $`n + 1` on, the skeleta of the classical relative CW structure read off
+{lean}`c.toRelativeCWComplex` are all of {lean}`Y`: there are no cells of dimension greater than
+{lean}`n`. -/
 theorem skeletonLT_toRelCWComplex_eq_univ [T2Space Y] {m : ℕ} (hm : n < m) :
     letI := c.toRelativeCWComplex.toRelCWComplex
     (RelCWComplex.skeletonLT (univ : Set Y) m : Set Y) = univ :=
   letI := c.toRelativeCWComplex.toRelCWComplex
   skeletonLT_eq_complex_of_isEmpty_cell _ _ fun _ hl ↦ c.isEmpty_cell_toRelCWComplex (by omega)
 
-/-- The attaching map of an `n`-cell of the classical relative CW structure read off
-`c.toRelativeCWComplex` is the inclusion of the corresponding cell of `c`, restricted to the
-boundary sphere. -/
+/-- The attaching map of an {lean}`n`-cell of the classical relative CW structure read off
+{lean}`c.toRelativeCWComplex` is the inclusion of the corresponding cell of {lean}`c`, restricted to
+the boundary sphere. -/
 theorem coe_cellAttachingMap_toRelCWComplex_apply [T2Space Y] :
     letI := c.toRelativeCWComplex.toRelCWComplex
     ∀ (j : RelCWComplex.cell (univ : Set Y) n) (z : TopCat.diskBoundary.{u} n),

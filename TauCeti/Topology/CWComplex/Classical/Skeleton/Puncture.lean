@@ -9,53 +9,62 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.PuncturedBall
 public import TauCeti.Topology.CWComplex.Classical.OpenCells
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A skeleton punctured at the centre of a top cell
 
-Let `C` be a relative CW complex, `Xⁿ = skeletonLT C (n + 1)` its `n`-skeleton and `j` an
-`n`-cell with characteristic map `χ = map n j` and centre `b = χ 0`. Removing the centre from
-`Xⁿ` leaves `TauCeti.skeletonDiffCenter j`, and removing the whole inner half `χ(ball 0 2⁻¹)` of
-the open cell leaves the smaller set `TauCeti.skeletonDiffCore j`. The first deforms into the
-second relative to the second (`TauCeti.skeletonDiffCenterHomotopyRel`): inside the open cell,
-read through `χ`, a point `y ≠ 0` of norm less than `2⁻¹` moves along its ray out to the sphere
-of radius `2⁻¹` (`TauCeti.puncturedBallPush`), and every other point stays fixed.
+Let $`C` be a relative CW complex, $`X^n = \operatorname{skeletonLT}(C, n + 1)` its $`n`-skeleton
+and $`j` an $`n`-cell with characteristic map $`\chi = \operatorname{map}(n, j)` and centre
+$`b = \chi 0`. Removing the centre from $`X^n` leaves {forward}`TauCeti.skeletonDiffCenter` of $`j`,
+and removing the whole inner half $`\chi(\operatorname{ball}(0, 2^{-1}))` of the open cell leaves
+the smaller set {forward}`TauCeti.skeletonDiffCore` of $`j`. The first deforms into the second
+relative to the second ({forward}`TauCeti.skeletonDiffCenterHomotopyRel`): inside the open cell,
+read through $`\chi`, a point $`y \ne 0` of norm less than $`2^{-1}` moves along its ray out to the
+sphere of radius $`2^{-1}` ({name}`TauCeti.puncturedBallPush`), and every other point stays fixed.
 
-When `j` is the only `n`-cell, `TauCeti.skeletonDiffCore j` is the neighbourhood
-`TauCeti.skeletonNeighborhood C n` of the `(n-1)`-skeleton
-(`TauCeti.skeletonDiffCore_eq_skeletonNeighborhood`), which in turn deforms onto `Xⁿ⁻¹ =
-skeletonLT C n` relative to `Xⁿ⁻¹` (`TauCeti.skeletonNeighborhoodHomotopyRel`). Together these
-say that the `n`-skeleton punctured at the centre of its only `n`-cell deforms onto its
-`(n-1)`-skeleton. This is the topological input of the identification, for a fibration over a CW
-complex with a single top cell, of the homology relative to the part over the `(n-1)`-skeleton
-with the local homology along the fibre over the centre of the top cell.
+When $`j` is the only $`n`-cell, {forward}`TauCeti.skeletonDiffCore` of $`j` is the neighbourhood
+$`\operatorname{skeletonNeighborhood}(C, n)` of the $`(n-1)`-skeleton
+({forward}`TauCeti.skeletonDiffCore_eq_skeletonNeighborhood`), which in turn deforms onto
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)` relative to $`X^{n-1}`
+({name}`TauCeti.skeletonNeighborhoodHomotopyRel`). Together these say that the $`n`-skeleton
+punctured at the centre of its only $`n`-cell deforms onto its $`(n-1)`-skeleton. This is the
+topological input of the identification, for a fibration over a CW complex with a single top cell,
+of the homology relative to the part over the $`(n-1)`-skeleton with the local homology along the
+fibre over the centre of the top cell.
 
-The radial push is defined only off the centre, so it cannot be read through `χ` on the whole
-closed cell, as `TauCeti.cellDeformation` does. It is continuous on the punctured skeleton
-because it is the identity outside the closed core `χ(closedBall 0 2⁻¹)`, which is compact, while
-on the open cell, which is open in every subset of `Xⁿ` (`TauCeti.isOpen_preimage_val_openCell`),
-the inverse of `χ` is continuous.
+The radial push is defined only off the centre, so it cannot be read through $`\chi` on the whole
+closed cell, as {name}`TauCeti.cellDeformation` does. It is continuous on the punctured skeleton
+because it is the identity outside the closed core $`\chi(\operatorname{closedBall}(0, 2^{-1}))`,
+which is compact, while on the open cell, which is open in every subset of $`X^n`
+({name}`TauCeti.isOpen_preimage_val_openCell`), the inverse of $`\chi` is continuous.
 
 ## Main definitions
 
-* `TauCeti.skeletonDiffCenter j`: the `n`-skeleton with the centre of the `n`-cell `j` removed.
-* `TauCeti.skeletonDiffCore j`: the `n`-skeleton with the inner half of the `n`-cell `j` removed.
-* `TauCeti.skeletonDiffCenterEndpoint j`: the endpoint of the deformation.
-* `TauCeti.skeletonDiffCenterHomotopyRel j`: the deformation of `TauCeti.skeletonDiffCenter j`
-  into `TauCeti.skeletonDiffCore j`, relative to `TauCeti.skeletonDiffCore j`.
+* {forward}`TauCeti.skeletonDiffCenter` of $`j`: the $`n`-skeleton with the centre of the $`n`-cell
+  $`j` removed.
+* {forward}`TauCeti.skeletonDiffCore` of $`j`: the $`n`-skeleton with the inner half of the
+  $`n`-cell $`j` removed.
+* {forward}`TauCeti.skeletonDiffCenterEndpoint` of $`j`: the endpoint of the deformation.
+* {forward}`TauCeti.skeletonDiffCenterHomotopyRel` of $`j`: the deformation of
+  {forward}`TauCeti.skeletonDiffCenter` of $`j` into {forward}`TauCeti.skeletonDiffCore` of $`j`,
+  relative to {forward}`TauCeti.skeletonDiffCore` of $`j`.
 
 ## Main results
 
-* `TauCeti.skeletonDiffCenterHomotopyRel_map`, `TauCeti.skeletonDiffCenterEndpoint_map`: inside
-  the open cell, read through its characteristic map, the deformation is the radial push.
-* `TauCeti.skeletonDiffCenterEndpoint_mem`: the endpoint takes values in
-  `TauCeti.skeletonDiffCore j`.
-* `TauCeti.skeletonDiffCore_eq_skeletonNeighborhood`: for a single `n`-cell, the complement of the
-  inner half of the cell is `TauCeti.skeletonNeighborhood C n`.
+* {forward}`TauCeti.skeletonDiffCenterHomotopyRel_map`,
+  {forward}`TauCeti.skeletonDiffCenterEndpoint_map`: inside the open cell, read through its
+  characteristic map, the deformation is the radial push.
+* {forward}`TauCeti.skeletonDiffCenterEndpoint_mem`: the endpoint takes values in
+  {forward}`TauCeti.skeletonDiffCore` of $`j`.
+* {forward}`TauCeti.skeletonDiffCore_eq_skeletonNeighborhood`: for a single $`n`-cell, the
+  complement of the inner half of the cell is {name}`TauCeti.skeletonNeighborhood` of $`C` and $`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2 and the Appendix "Topology of Cell Complexes".
 -/
 
@@ -76,25 +85,25 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] {D : Set X} {C : Set X} [
 
 variable (j : cell C n)
 
-/-- The `n`-skeleton `skeletonLT C (n + 1)` with the centre `map n j 0` of the `n`-cell `j`
-removed. -/
+/-- The {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` with the centre {lean}`map n j 0` of the
+{lean}`n`-cell {lean}`j` removed. -/
 def skeletonDiffCenter : Set X :=
   (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) \ {map n j 0}
 
-/-- The `n`-skeleton `skeletonLT C (n + 1)` with the inner half `map n j '' ball 0 2⁻¹` of the
-`n`-cell `j` removed. -/
+/-- The {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` with the inner half
+{lean}`map n j '' ball 0 2⁻¹` of the {lean}`n`-cell {lean}`j` removed. -/
 def skeletonDiffCore : Set X :=
   (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) \ map n j '' ball 0 2⁻¹
 
-/-- A point lies in the punctured skeleton when it lies in the `n`-skeleton and is not the centre
-of the cell `j`. -/
+/-- A point lies in the punctured skeleton when it lies in the {lean}`n`-skeleton and is not the
+centre of the cell {lean}`j`. -/
 lemma mem_skeletonDiffCenter {x : X} :
     x ∈ skeletonDiffCenter j ↔
       x ∈ (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) ∧ x ≠ map n j 0 :=
   Iff.rfl
 
-/-- A point lies in the complement of the inner half of the cell `j` when it lies in the
-`n`-skeleton and is not the image of a vector of norm less than `2⁻¹`. -/
+/-- A point lies in the complement of the inner half of the cell {lean}`j` when it lies in the
+{lean}`n`-skeleton and is not the image of a vector of norm less than $`2^{-1}`. -/
 lemma mem_skeletonDiffCore {x : X} :
     x ∈ skeletonDiffCore j ↔ x ∈ (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) ∧
       ∀ y : Fin n → ℝ, ‖y‖ < 2⁻¹ → map n j y ≠ x := by
@@ -104,18 +113,20 @@ lemma mem_skeletonDiffCore {x : X} :
 lemma skeletonDiffCore_subset_skeletonDiffCenter : skeletonDiffCore j ⊆ skeletonDiffCenter j :=
   sdiff_subset_sdiff_right <| singleton_subset_iff.2 ⟨0, mem_ball_self (by norm_num), rfl⟩
 
-/-- The `(n-1)`-skeleton lies in the complement of the inner half of the `n`-cell `j`. -/
+/-- The $`(n-1)`-skeleton lies in the complement of the inner half of the {lean}`n`-cell {lean}`j`.
+-/
 lemma skeletonLT_subset_skeletonDiffCore : (skeletonLT C n : Set X) ⊆ skeletonDiffCore j := by
   refine fun x hx ↦ ⟨skeletonLT_mono (mod_cast n.le_succ) hx, ?_⟩
   rintro ⟨y, hy, rfl⟩
   exact map_notMem_skeletonLT j ((mem_ball_zero_iff.1 hy).trans (by norm_num)) hx
 
-/-- The `(n-1)`-skeleton lies in the complement of the centre of the `n`-cell `j`. -/
+/-- The $`(n-1)`-skeleton lies in the complement of the centre of the {lean}`n`-cell {lean}`j`. -/
 lemma skeletonLT_subset_skeletonDiffCenter : (skeletonLT C n : Set X) ⊆ skeletonDiffCenter j :=
   (skeletonLT_subset_skeletonDiffCore j).trans (skeletonDiffCore_subset_skeletonDiffCenter j)
 
-/-- **For a single `n`-cell, removing the inner half of the cell is removing the inner halves of
-all `n`-cells**: the complement of the inner half of `j` is `TauCeti.skeletonNeighborhood C n`. -/
+/-- *For a single {lean}`n`-cell, removing the inner half of the cell is removing the inner halves
+of all {lean}`n`-cells*: the complement of the inner half of {lean}`j` is
+{lean}`TauCeti.skeletonNeighborhood C n`. -/
 lemma skeletonDiffCore_eq_skeletonNeighborhood [Subsingleton (cell C n)] :
     skeletonDiffCore j = skeletonNeighborhood C n := by
   ext x
@@ -124,19 +135,19 @@ lemma skeletonDiffCore_eq_skeletonNeighborhood [Subsingleton (cell C n)] :
   refine and_congr_right fun _ ↦ ⟨fun h i y hy ↦ Subsingleton.elim i j ▸ h y hy, fun h ↦ h j⟩
 
 omit [T2Space X] in
-/-- A point of the open cell `j` that lies outside the inner half of the cell has coordinates of
-norm at least `2⁻¹`. -/
+/-- A point of the open cell {lean}`j` that lies outside the inner half of the cell has coordinates
+of norm at least $`2^{-1}`. -/
 private lemma le_norm_map_symm {x : X} (hx : x ∈ openCell (C := C) n j)
     (hxc : x ∉ map n j '' ball 0 2⁻¹) : (2 : ℝ)⁻¹ ≤ ‖(map n j).symm x‖ :=
   not_lt.1 fun h ↦ hxc ⟨_, mem_ball_zero_iff.2 h, map_map_symm n hx⟩
 
-/-- The push of the punctured ball of radius `2⁻¹` stays in the open unit ball. -/
+/-- The push of the punctured ball of radius $`2^{-1}` stays in the open unit ball. -/
 private lemma norm_puncturedBallPush_lt_one (t : I) {y : Fin n → ℝ} (hy : ‖y‖ < 1) :
     ‖puncturedBallPush 2⁻¹ t y‖ < 1 :=
   (norm_puncturedBallPush_le _ t y).trans_lt (max_lt hy (by norm_num))
 
-/-- The radial push read through the characteristic map of `j` on its open cell, and the identity
-elsewhere. -/
+/-- The radial push read through the characteristic map of {lean}`j` on its open cell, and the
+identity elsewhere. -/
 private def pushFun (q : I × X) : X :=
   open Classical in
   if q.2 ∈ openCell (C := C) n j then map n j (puncturedBallPush 2⁻¹ q.1 ((map n j).symm q.2))
@@ -215,7 +226,7 @@ private lemma continuous_pushFun :
     exact (pushFun_of_notMem_image j q.1 fun ⟨y, hy, hyx⟩ ↦
       hq.2 ⟨y, ball_subset_closedBall hy, hyx⟩).symm
 
-/-- The radial push off the centre of the `n`-cell `j`, as a homotopy of the punctured
+/-- The radial push off the centre of the {lean}`n`-cell {lean}`j`, as a homotopy of the punctured
 skeleton. -/
 private def pushMap : C(I × skeletonDiffCenter j, skeletonDiffCenter j) :=
   ⟨fun q ↦ ⟨pushFun j (q.1, q.2), pushFun_mem_skeletonDiffCenter j q.1 q.2.property⟩,
@@ -225,17 +236,17 @@ private lemma pushMap_apply (q : I × skeletonDiffCenter j) :
     (pushMap j q : X) = pushFun j (q.1, q.2) :=
   rfl
 
-/-- The endpoint of `TauCeti.skeletonDiffCenterHomotopyRel`: inside the open `n`-cell `j`, read
-through its characteristic map, it sends a point `y ≠ 0` of norm less than `2⁻¹` to `(2 ‖y‖)⁻¹ • y`
-on the sphere of radius `2⁻¹`, and it fixes every other point. It takes values in
-`TauCeti.skeletonDiffCore j`. -/
+/-- The endpoint of {forward}`TauCeti.skeletonDiffCenterHomotopyRel`: inside the open {lean}`n`-cell
+{lean}`j`, read through its characteristic map, it sends a point $`y \ne 0` of norm less than
+$`2^{-1}` to $`(2 \|y\|)^{-1} \cdot y` on the sphere of radius $`2^{-1}`, and it fixes every other
+point. It takes values in {lean}`TauCeti.skeletonDiffCore j`. -/
 def skeletonDiffCenterEndpoint : C(skeletonDiffCenter j, skeletonDiffCenter j) :=
   (pushMap j).curry 1
 
-/-- **The `n`-skeleton punctured at the centre of an `n`-cell deforms into the complement of the
-inner half of the cell, relative to that complement.** Inside the open cell `j`, read through its
-characteristic map, a point `y ≠ 0` with `‖y‖ < 2⁻¹` moves along its ray at time `t` to
-`(1 - t + t (2 ‖y‖)⁻¹) • y`; every other point stays fixed. -/
+/-- *The {lean}`n`-skeleton punctured at the centre of an {lean}`n`-cell deforms into the complement
+of the inner half of the cell, relative to that complement.* Inside the open cell {lean}`j`, read
+through its characteristic map, a point $`y \ne 0` with $`\|y\| < 2^{-1}` moves along its ray at
+time $`t` to $`(1 - t + t (2 \|y\|)^{-1}) \cdot y`; every other point stays fixed. -/
 def skeletonDiffCenterHomotopyRel :
     (ContinuousMap.id (skeletonDiffCenter j)).HomotopyRel (skeletonDiffCenterEndpoint j)
       (Subtype.val ⁻¹' skeletonDiffCore j) where
@@ -252,8 +263,8 @@ private lemma coe_skeletonDiffCenterHomotopyRel_apply (t : I) (x : skeletonDiffC
     (skeletonDiffCenterHomotopyRel j (t, x) : X) = pushFun j (t, x) :=
   rfl
 
-/-- Inside the open cell `j`, read through its characteristic map, the deformation at time `t` is
-the radial push `TauCeti.puncturedBallPush 2⁻¹ t`. -/
+/-- Inside the open cell {lean}`j`, read through its characteristic map, the deformation at time
+{lean}`t` is the radial push {lean}`TauCeti.puncturedBallPush (E := Fin n → ℝ) 2⁻¹ t`. -/
 lemma skeletonDiffCenterHomotopyRel_map (t : I) {y : Fin n → ℝ} (hy : ‖y‖ < 1)
     (x : skeletonDiffCenter j) (hx : (x : X) = map n j y) :
     (skeletonDiffCenterHomotopyRel j (t, x) : X) = map n j (puncturedBallPush 2⁻¹ t y) := by
@@ -262,21 +273,22 @@ lemma skeletonDiffCenterHomotopyRel_map (t : I) {y : Fin n → ℝ} (hy : ‖y�
     pushFun_of_mem j (hx ▸ mem_image_of_mem _ (mem_ball_zero_iff.2 hy)), hx,
     (map n j).left_inv hy']
 
-/-- Inside the open cell `j`, read through its characteristic map, the endpoint of the
-deformation is the radial push `TauCeti.puncturedBallPush 2⁻¹ 1`. -/
+/-- Inside the open cell {lean}`j`, read through its characteristic map, the endpoint of the
+deformation is the radial push {lean}`TauCeti.puncturedBallPush (E := Fin n → ℝ) 2⁻¹ 1`. -/
 lemma skeletonDiffCenterEndpoint_map {y : Fin n → ℝ} (hy : ‖y‖ < 1)
     (x : skeletonDiffCenter j) (hx : (x : X) = map n j y) :
     (skeletonDiffCenterEndpoint j x : X) = map n j (puncturedBallPush 2⁻¹ 1 y) := by
   rw [← (skeletonDiffCenterHomotopyRel j).apply_one, skeletonDiffCenterHomotopyRel_map j 1 hy x hx]
 
-/-- The deformation fixes every point outside the inner half of the cell `j`. -/
+/-- The deformation fixes every point outside the inner half of the cell {lean}`j`. -/
 @[simp]
 lemma skeletonDiffCenterHomotopyRel_apply_of_notMem (t : I) (x : skeletonDiffCenter j)
     (hx : (x : X) ∉ map n j '' ball 0 2⁻¹) : skeletonDiffCenterHomotopyRel j (t, x) = x :=
   Subtype.ext ((coe_skeletonDiffCenterHomotopyRel_apply j t x).trans
     (pushFun_of_notMem_image j t hx))
 
-/-- The endpoint of the deformation fixes every point outside the inner half of the cell `j`. -/
+/-- The endpoint of the deformation fixes every point outside the inner half of the cell {lean}`j`.
+-/
 @[simp]
 lemma skeletonDiffCenterEndpoint_apply_of_notMem (x : skeletonDiffCenter j)
     (hx : (x : X) ∉ map n j '' ball 0 2⁻¹) : skeletonDiffCenterEndpoint j x = x := by

@@ -12,44 +12,51 @@ public import Mathlib.Topology.Separation.Regular
 public import TauCeti.Topology.Homotopy.Extension.Basic
 import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 import TauCeti.Topology.Category.TopCat.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending disjoint open sets along maps of `TopCat`
+# Extending disjoint open sets along maps of {name}`TopCat`
 
-A map `f : X ⟶ Y` of topological spaces *extends disjoint open sets*
-(`TauCeti.TopCat.extendsDisjointOpens`) if every pair of disjoint open subsets of `X` is the
-preimage of a pair of disjoint open subsets of `Y` (`TauCeti.TopCat.extendsDisjointOpens_iff`).
-A pair of disjoint open subsets of `X` is the same as a continuous map from `X` to the space
-`TauCeti.TopCat.disjointOpensClassifier` of pairs of propositions which are not both true, a
-subspace of the square of the Sierpiński space `Prop`. So these are the maps with the left lifting
-property with respect to the map from that space to a point, and the general theory of lifting
-properties shows that they are stable under cobase change, coproducts and transfinite composition.
-In particular a relative cell complex in `TopCat` whose cells extend disjoint open sets extends
-disjoint open sets. A map with a continuous retraction on a neighbourhood of its range extends
-disjoint open sets (`TauCeti.TopCat.extendsDisjointOpens_of_continuousOn`), and so does an
-inducing map whose range has the homotopy extension property
-(`TauCeti.TopCat.extendsDisjointOpens_of_hasHomotopyExtensionProperty`).
+A map $`f : X \longrightarrow Y` of topological spaces _extends disjoint open sets_
+({forward}`TauCeti.TopCat.extendsDisjointOpens`) if every pair of disjoint open subsets of $`X` is
+the preimage of a pair of disjoint open subsets of $`Y`
+({forward}`TauCeti.TopCat.extendsDisjointOpens_iff`). A pair of disjoint open subsets of $`X` is the
+same as a continuous map from $`X` to the space {forward}`TauCeti.TopCat.disjointOpensClassifier` of
+pairs of propositions which are not both true, a subspace of the square of the Sierpiński space
+{lean}`Prop`. So these are the maps with the left lifting property with respect to the map from that
+space to a point, and the general theory of lifting properties shows that they are stable under
+cobase change, coproducts and transfinite composition. In particular a relative cell complex in
+{name}`TopCat` whose cells extend disjoint open sets extends disjoint open sets. A map with a
+continuous retraction on a neighbourhood of its range extends disjoint open sets
+({forward}`TauCeti.TopCat.extendsDisjointOpens_of_continuousOn`), and so does an inducing map whose
+range has the homotopy extension property
+({forward}`TauCeti.TopCat.extendsDisjointOpens_of_hasHomotopyExtensionProperty`).
 
 The application is to Hausdorffness of cell complexes: two points separated by open sets stay
 separated after a map which extends disjoint open sets.
 
-* `TauCeti.TopCat.t2Space_of_isColimit`: the colimit of a filtered diagram of Hausdorff spaces is
-  Hausdorff if the maps to the colimit extend disjoint open sets. For a sequence it suffices that
-  the bonding maps extend disjoint open sets (`TauCeti.TopCat.t2Space_of_isColimit_nat`).
-* `TauCeti.TopCat.t2Space_of_isPushout`: attaching a regular Hausdorff space `B` to a Hausdorff
-  space along a map `m : A ⟶ B` with closed range which extends disjoint open sets gives a
-  Hausdorff space.
-* `TauCeti.TopCat.t2Space_of_isPushout_of_isClosedEmbedding`: gluing two Hausdorff spaces along
-  closed embeddings of a common subspace gives a Hausdorff space, with no regularity assumption.
+* {forward}`TauCeti.TopCat.t2Space_of_isColimit`: the colimit of a filtered diagram of Hausdorff
+  spaces is Hausdorff if the maps to the colimit extend disjoint open sets. For a sequence it
+  suffices that the bonding maps extend disjoint open sets
+  ({forward}`TauCeti.TopCat.t2Space_of_isColimit_nat`).
+* {forward}`TauCeti.TopCat.t2Space_of_isPushout`: attaching a regular Hausdorff space $`B` to a
+  Hausdorff space along a map $`m : A \longrightarrow B` with closed range which extends disjoint
+  open sets gives a Hausdorff space.
+* {forward}`TauCeti.TopCat.t2Space_of_isPushout_of_isClosedEmbedding`: gluing two Hausdorff spaces
+  along closed embeddings of a common subspace gives a Hausdorff space, with no regularity
+  assumption.
 
-All three rest on the description of the open sets of a colimit in `TopCat` through their preimages:
-in a pushout square, two compatible pairs of disjoint open sets of the two sides glue to a pair of
-disjoint open sets of the corner (`TauCeti.TopCat.exists_disjoint_isOpen_of_isPushout`).
+All three rest on the description of the open sets of a colimit in {name}`TopCat` through their
+preimages: in a pushout square, two compatible pairs of disjoint open sets of the two sides glue to
+a pair of disjoint open sets of the corner
+({forward}`TauCeti.TopCat.exists_disjoint_isOpen_of_isPushout`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Appendix: the open neighbourhoods `N_ε(A)` of subsets of a cell complex, which are built cell by
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix: the
+  open neighbourhoods $`N_{\varepsilon}(A)` of subsets of a cell complex, which are built cell by
   cell in the same way, and the proof of Proposition A.3 that cell complexes are normal.
 -/
 
@@ -61,18 +68,18 @@ universe w u
 
 namespace TauCeti.TopCat
 
-/-- The space classifying pairs of disjoint open sets: the pairs `(p, q)` of propositions which
-are not both true, as a subspace of the square of the Sierpiński space `Prop`, lifted to universe
-`u`. A pair `(U, V)` of disjoint open subsets of a space `X` corresponds to the continuous map
-`x ↦ (x ∈ U, x ∈ V)`. -/
+/-- The space classifying pairs of disjoint open sets: the pairs $`(p, q)` of propositions which are
+not both true, as a subspace of the square of the Sierpiński space {lean}`Prop`, lifted to universe
+$`u`. A pair $`(U, V)` of disjoint open subsets of a space $`X` corresponds to the continuous map
+$`x \mapsto (x \in U, x \in V)`. -/
 abbrev disjointOpensClassifier : TopCat.{u} :=
   TopCat.of (ULift.{u} {p : Prop × Prop // ¬(p.1 ∧ p.2)})
 
-/-- The maps of `TopCat` which extend disjoint open sets: the maps with the left lifting property
-with respect to the map from `TauCeti.TopCat.disjointOpensClassifier` to a point. By
-`TauCeti.TopCat.extendsDisjointOpens_iff`, a map `f : X ⟶ Y` extends disjoint open sets if and
-only if every pair of disjoint open subsets of `X` is the preimage under `f` of a pair of disjoint
-open subsets of `Y`. -/
+/-- The maps of {name}`TopCat` which extend disjoint open sets: the maps with the left lifting
+property with respect to the map from {name}`TauCeti.TopCat.disjointOpensClassifier` to a point. By
+{forward}`TauCeti.TopCat.extendsDisjointOpens_iff`, a map $`f : X \longrightarrow Y` extends
+disjoint open sets if and only if every pair of disjoint open subsets of {lean}`X` is the preimage
+under $`f` of a pair of disjoint open subsets of {lean}`Y`. -/
 def extendsDisjointOpens : MorphismProperty TopCat.{u} :=
   (MorphismProperty.ofHoms fun _ : Unit ↦
     TopCat.isTerminalPUnit.from disjointOpensClassifier.{u}).llp
@@ -96,7 +103,7 @@ section Classifier
 
 variable {X : TopCat.{u}}
 
-/-- The map to `disjointOpensClassifier` classifying two disjoint open sets. -/
+/-- The map to {name}`disjointOpensClassifier` classifying two disjoint open sets. -/
 private def classify {U V : Set X} (hU : IsOpen U) (hV : IsOpen V) (h : Disjoint U V) :
     X ⟶ disjointOpensClassifier.{u} :=
   TopCat.ofHom ⟨fun x ↦ ULift.up ⟨(x ∈ U, x ∈ V), fun hx ↦ Set.disjoint_left.1 h hx.1 hx.2⟩,
@@ -135,7 +142,8 @@ private lemma disjoint_setOf (σ : X ⟶ disjointOpensClassifier.{u}) :
     Disjoint {x | (σ x).down.val.1} {x | (σ x).down.val.2} :=
   Set.disjoint_left.2 fun x h₁ h₂ ↦ (σ x).down.property ⟨h₁, h₂⟩
 
-/-- Two maps to `disjointOpensClassifier` agree if they classify the same pair of open sets. -/
+/-- Two maps to {name}`disjointOpensClassifier` agree if they classify the same pair of open sets.
+-/
 private lemma hom_ext_classifier {σ τ : X ⟶ disjointOpensClassifier.{u}}
     (h₁ : {x | (σ x).down.val.1} = {x | (τ x).down.val.1})
     (h₂ : {x | (σ x).down.val.2} = {x | (τ x).down.val.2}) : σ = τ := by
@@ -144,8 +152,9 @@ private lemma hom_ext_classifier {σ τ : X ⟶ disjointOpensClassifier.{u}}
 
 end Classifier
 
-/-- A map `f : X ⟶ Y` of `TopCat` extends disjoint open sets if and only if every pair of disjoint
-open subsets of `X` is the preimage under `f` of a pair of disjoint open subsets of `Y`. -/
+/-- A map $`f : X \longrightarrow Y` of {name}`TopCat` extends disjoint open sets if and only if
+every pair of disjoint open subsets of {lean}`X` is the preimage under {lean}`f` of a pair of
+disjoint open subsets of {lean}`Y`. -/
 theorem extendsDisjointOpens_iff {X Y : TopCat.{u}} (f : X ⟶ Y) :
     extendsDisjointOpens f ↔ ∀ U V : Set X, IsOpen U → IsOpen V → Disjoint U V →
       ∃ U' V' : Set Y, IsOpen U' ∧ IsOpen V' ∧ Disjoint U' V' ∧ f ⁻¹' U' = U ∧ f ⁻¹' V' = V := by
@@ -165,11 +174,13 @@ theorem extendsDisjointOpens_iff {X Y : TopCat.{u}} (f : X ⟶ Y) :
     exact hom_ext_classifier (by rw [← preimage_setOf_fst, setOf_classify_fst, hU])
       (by rw [← preimage_setOf_snd, setOf_classify_snd, hV])
 
-/-- A map `m : X ⟶ Y` of `TopCat` extends disjoint open sets if it has a continuous retraction
-near its range, read through an inducing map `μ : X → Z`: a map `ρ : Y → Z` continuous on an open
-neighbourhood `N` of the range of `m`, sending `N` into the range of `μ`, with `ρ ∘ m = μ`. An open
-subset `μ ⁻¹' W` of `X` is then the trace of the open set `N ∩ ρ ⁻¹' W`, and these sets are
-disjoint over disjoint sets. For the boundary sphere of a disk, `ρ` is the radial projection. -/
+/-- A map $`m : X \longrightarrow Y` of {name}`TopCat` extends disjoint open sets if it has a
+continuous retraction near its range, read through an inducing map $`\mu : X \to Z`: a map
+$`\rho : Y \to Z` continuous on an open neighbourhood {lean}`N` of the range of {lean}`m`, sending
+{lean}`N` into the range of {lean}`μ`, with $`\rho \circ m = \mu`. An open subset
+{forward_lean}`μ ⁻¹' W` of {lean}`X` is then the trace of the open set {forward_lean}`N ∩ ρ ⁻¹' W`,
+and these sets are disjoint over disjoint sets. For the boundary sphere of a disk, {lean}`ρ` is the
+radial projection. -/
 theorem extendsDisjointOpens_of_continuousOn {X Y : TopCat.{u}} {Z : Type*} [TopologicalSpace Z]
     (m : X ⟶ Y) {μ : X → Z} (hμ : IsInducing μ) {N : Set Y} (hN : IsOpen N) {ρ : Y → Z}
     (hρ : ContinuousOn ρ N) (hmN : ∀ x, m x ∈ N) (hρN : Set.MapsTo ρ N (Set.range μ))
@@ -189,10 +200,10 @@ theorem extendsDisjointOpens_of_continuousOn {X Y : TopCat.{u}} {Z : Type*} [Top
   · ext x
     simp [hmN, hρm]
 
-/-- **An inducing map whose image has the homotopy extension property extends disjoint open
-sets.** If `m : X ⟶ Y` is inducing and `range m` has the homotopy extension property in `Y`, then
-any two disjoint open subsets of `X` are the preimages under `m` of two disjoint open subsets
-of `Y`. -/
+/-- *An inducing map whose image has the homotopy extension property extends disjoint open sets.* If
+$`m : X \longrightarrow Y` is inducing and {lean}`Set.range m` has the homotopy extension property
+in {lean}`Y`, then any two disjoint open subsets of {lean}`X` are the preimages under {lean}`m` of
+two disjoint open subsets of {lean}`Y`. -/
 theorem extendsDisjointOpens_of_hasHomotopyExtensionProperty {X Y : TopCat.{u}}
     (m : X ⟶ Y) (hm : IsInducing m) (h : HasHomotopyExtensionProperty (Set.range m)) :
     extendsDisjointOpens m := by
@@ -208,8 +219,9 @@ theorem extendsDisjointOpens_of_hasHomotopyExtensionProperty {X Y : TopCat.{u}}
   · simp [hrm]
   · exact (mem_cylinderExtensionDomain_iff.1 (hr (1, y))).resolve_left (ne_of_gt hy)
 
-/-- If two points of a Hausdorff space `X` are mapped by `f : X ⟶ Y` to distinct points and `f`
-extends disjoint open sets, then their images are separated by disjoint open sets of `Y`. -/
+/-- If two points of a Hausdorff space {lean}`X` are mapped by $`f : X \longrightarrow Y` to
+distinct points and {lean}`f` extends disjoint open sets, then their images are separated by
+disjoint open sets of {lean}`Y`. -/
 private lemma exists_disjoint_isOpen_apply {X Y : TopCat.{u}} [T2Space X] {f : X ⟶ Y}
     (hf : extendsDisjointOpens f) {x x' : X} (h : f x ≠ f x') :
     ∃ U V : Set Y, IsOpen U ∧ IsOpen V ∧ f x ∈ U ∧ f x' ∈ V ∧ Disjoint U V := by
@@ -235,9 +247,9 @@ theorem t2Space_of_isColimit {J : Type*} [Category J] [IsFilteredOrEmpty J] {F :
   rw [← hy, ← hy'] at hyy' ⊢
   exact exists_disjoint_isOpen_apply (h _) hyy'
 
-/-- The colimit of a sequence of Hausdorff spaces in `TopCat` is Hausdorff if the bonding maps
+/-- The colimit of a sequence of Hausdorff spaces in {name}`TopCat` is Hausdorff if the bonding maps
 extend disjoint open sets, for instance if they are embeddings whose images have the homotopy
-extension property (`TauCeti.TopCat.extendsDisjointOpens_of_hasHomotopyExtensionProperty`). -/
+extension property ({name}`TauCeti.TopCat.extendsDisjointOpens_of_hasHomotopyExtensionProperty`). -/
 theorem t2Space_of_isColimit_nat {F : ℕ ⥤ TopCat.{u}} [∀ n, T2Space (F.obj n)]
     (hF : ∀ n : ℕ, extendsDisjointOpens (F.map (homOfLE n.le_succ))) {c : Cocone F}
     (hc : IsColimit c) : T2Space c.pt :=
@@ -254,8 +266,8 @@ section Pushout
 
 variable {A B X P : TopCat.{u}} {g : A ⟶ X} {m : A ⟶ B} {f : X ⟶ P} {g₂ : B ⟶ P}
 
-/-- In a pushout square in `TopCat`, compatible pairs of disjoint open sets of the two sides glue
-to a pair of disjoint open sets of the corner. -/
+/-- In a pushout square in {name}`TopCat`, compatible pairs of disjoint open sets of the two sides
+glue to a pair of disjoint open sets of the corner. -/
 theorem exists_disjoint_isOpen_of_isPushout (sq : IsPushout g m f g₂) {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (h : Disjoint U V) {U' V' : Set B} (hU' : IsOpen U')
     (hV' : IsOpen V') (h' : Disjoint U' V') (hUU' : g ⁻¹' U = m ⁻¹' U')
@@ -275,9 +287,9 @@ theorem exists_disjoint_isOpen_of_isPushout (sq : IsPushout g m f g₂) {U V : S
     by rw [preimage_setOf_fst, sq.inr_desc, setOf_classify_fst],
     by rw [preimage_setOf_snd, sq.inr_desc, setOf_classify_snd]⟩
 
-/-- In a pushout square in `TopCat` along a map `m : A ⟶ B` with closed range to a regular space,
-a point coming from `B` but not from `A` is separated from every point coming from the other
-side. -/
+/-- In a pushout square in {name}`TopCat` along a map $`m : A \longrightarrow B` with closed range
+to a regular space, a point coming from {lean}`B` but not from {lean}`A` is separated from every
+point coming from the other side. -/
 private lemma exists_disjoint_isOpen_of_isPushout_of_notMem [RegularSpace B]
     (sq : IsPushout g m f g₂) (hm : IsClosed (Set.range m)) {b : B} (hb : b ∉ Set.range m)
     (x : X) : ∃ W W' : Set P, IsOpen W ∧ IsOpen W' ∧ g₂ b ∈ W ∧ f x ∈ W' ∧ Disjoint W W' := by
@@ -297,9 +309,10 @@ private lemma exists_disjoint_isOpen_of_isPushout_of_notMem [RegularSpace B]
   · rw [← Set.mem_preimage, hfW']
     trivial
 
-/-- Attaching a regular Hausdorff space `B` to a Hausdorff space `X` along a map `m : A ⟶ B`
-with closed range which extends disjoint open sets gives a Hausdorff space: in a pushout square
-in `TopCat` with sides `m : A ⟶ B` and `f : X ⟶ P`, the corner `P` is Hausdorff. -/
+/-- Attaching a regular Hausdorff space {lean}`B` to a Hausdorff space {lean}`X` along a map
+$`m : A \longrightarrow B` with closed range which extends disjoint open sets gives a Hausdorff
+space: in a pushout square in {name}`TopCat` with sides $`m : A \longrightarrow B` and
+$`f : X \longrightarrow P`, the corner {lean}`P` is Hausdorff. -/
 theorem t2Space_of_isPushout (sq : IsPushout g m f g₂) [T2Space X] [T2Space B] [RegularSpace B]
     (hm : extendsDisjointOpens m) (hm' : IsClosed (Set.range m)) : T2Space P := by
   have hf : extendsDisjointOpens f := MorphismProperty.of_isPushout sq hm
@@ -320,21 +333,22 @@ theorem t2Space_of_isPushout (sq : IsPushout g m f g₂) [T2Space X] [T2Space B]
     exact ⟨W, W', hW, hW', (Set.ext_iff.1 hg₂W b).2 ⟨hbU, hb⟩,
       (Set.ext_iff.1 hg₂W' b').2 ⟨hbU', hb'⟩, hWW'⟩
 
-/-- An open set `U` of `X` with the image of the complement of an open set `S` of `A` removed, for
-a closed embedding `g : A ⟶ X`, is open. -/
+/-- An open set {lean}`U` of {lean}`X` with the image of the complement of an open set {lean}`S` of
+{lean}`A` removed, for a closed embedding $`g : A \longrightarrow X`, is open. -/
 private lemma isOpen_diff_image_compl (hg : IsClosedEmbedding g) {U : Set X} (hU : IsOpen U)
     {S : Set A} (hS : IsOpen S) : IsOpen (U \ g '' Sᶜ) :=
   hU.sdiff (hg.isClosedMap _ hS.isClosed_compl)
 
-/-- Removing from `U` the image of the complement of `S ⊆ g ⁻¹' U` under an injective map `g`
-leaves a set whose preimage is `S`. -/
+/-- Removing from {lean}`U` the image of the complement of {lean}`S ⊆ g ⁻¹' U` under an injective
+map {lean}`g` leaves a set whose preimage is {lean}`S`. -/
 private lemma preimage_diff_image_compl (hg : Function.Injective g) {U : Set X} {S : Set A}
     (hSU : S ⊆ g ⁻¹' U) : g ⁻¹' (U \ g '' Sᶜ) = S := by
   rw [Set.preimage_sdiff, hg.preimage_image, Set.sdiff_compl, Set.inter_eq_right.2 hSU]
 
-/-- In a pushout square in `TopCat`, a point `p` lies in an open set `W` of the corner whose
-preimages are `U` and `U'` with the images of the complement of `g ⁻¹' U ∩ m ⁻¹' U'` removed, as
-soon as all preimages of `p` lie in `U` and `U'`. -/
+/-- In a pushout square in {name}`TopCat`, a point {lean}`p` lies in an open set {lean}`W` of the
+corner whose preimages are {lean}`U` and {lean}`U'` with the images of the complement of
+{lean}`g ⁻¹' U ∩ m ⁻¹' U'` removed, as soon as all preimages of {lean}`p` lie in {lean}`U` and
+{lean}`U'`. -/
 private lemma mem_of_preimage_eq_diff_image_compl (sq : IsPushout g m f g₂) {U : Set X}
     {U' : Set B} {W : Set P} (hW : f ⁻¹' W = U \ g '' (g ⁻¹' U ∩ m ⁻¹' U')ᶜ)
     (hW' : g₂ ⁻¹' W = U' \ m '' (g ⁻¹' U ∩ m ⁻¹' U')ᶜ) {p : P} (hp : f ⁻¹' {p} ⊆ U)
@@ -350,9 +364,9 @@ private lemma mem_of_preimage_eq_diff_image_compl (sq : IsPushout g m f g₂) {U
     exact ha ⟨hp (sq.w_apply a), hp' rfl⟩
 
 /-- Gluing two Hausdorff spaces along closed embeddings of a common subspace gives a Hausdorff
-space: in a pushout square in `TopCat` whose two legs `g : A ⟶ X` and `m : A ⟶ B` are closed
-embeddings, the corner `P` is Hausdorff. Unlike `TauCeti.TopCat.t2Space_of_isPushout`, no
-regularity is needed. -/
+space: in a pushout square in {name}`TopCat` whose two legs $`g : A \longrightarrow X` and
+$`m : A \longrightarrow B` are closed embeddings, the corner {lean}`P` is Hausdorff. Unlike
+{name}`TauCeti.TopCat.t2Space_of_isPushout`, no regularity is needed. -/
 theorem t2Space_of_isPushout_of_isClosedEmbedding (sq : IsPushout g m f g₂) [T2Space X]
     [T2Space B] (hg : IsClosedEmbedding g) (hm : IsClosedEmbedding m) : T2Space P := by
   have hf := injective_of_isPushout sq hm.injective

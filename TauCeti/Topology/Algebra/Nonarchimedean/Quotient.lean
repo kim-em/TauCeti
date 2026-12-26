@@ -9,46 +9,50 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.Basic
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A quotient of a nonarchimedean group is nonarchimedean
 
-`NonarchimedeanGroup G` asks that every neighbourhood of `1` contain an *open subgroup*. That
-property passes to `G ⧸ N`, and the proof is the one-line reason it should: the quotient map is
-open, so it carries an open subgroup at `1` to one downstairs.
+{name}`NonarchimedeanGroup` for $`G` asks that every neighbourhood of $`1` contain an _open
+subgroup_. That property passes to $`G / N`, and the proof is the one-line reason it should: the
+quotient map is open, so it carries an open subgroup at $`1` to one downstairs.
 
-This is a statement about topological groups, not about rings: nothing in it uses
-multiplication on a ring or the ideal structure of `I`. It is therefore proved at the group
-level and transported with `@[to_additive]`, and the ring statement is derived from the additive
-one rather than reproved — the same way Mathlib derives `NonarchimedeanRing (R × S)` from the
+This is a statement about topological groups, not about rings: nothing in it uses multiplication on
+a ring or the ideal structure of $`I`. It is therefore proved at the group level and transported
+with {attr}`@[to_additive]`, and the ring statement is derived from the additive one rather than
+reproved — the same way Mathlib derives {name}`NonarchimedeanRing` for $`R \times S` from the
 additive group instance on a product.
 
 Both instances factor through one transport lemma,
-`NonarchimedeanGroup.nonarchimedean_of_isOpenMap` in
-`TauCeti.Topology.Algebra.Nonarchimedean.Basic`: the property passes along *any* open homomorphism
-continuous at the identity, which is all the quotient map is ever used for here. The group
-instance applies it to `QuotientGroup.mk'`, and the ring instance applies
-its additive form to `Ideal.Quotient.mk` through `QuotientRing.isOpenMap_coe` — so no
-identification of `R ⧸ I` with a quotient by `I.toAddSubgroup` is involved. The module instance
-applies the additive form to `Submodule.mkQ` through `Submodule.isOpenMap_mkQ` in the same way.
+{name}`NonarchimedeanGroup.nonarchimedean_of_isOpenMap` in
+{module}`TauCeti.Topology.Algebra.Nonarchimedean.Basic`: the property passes along _any_ open
+homomorphism continuous at the identity, which is all the quotient map is ever used for here. The
+group instance applies it to {name}`QuotientGroup.mk'`, and the ring instance applies its additive
+form to {name}`Ideal.Quotient.mk` through {name}`QuotientRing.isOpenMap_coe` — so no identification
+of $`R / I` with a quotient by {name}`Submodule.toAddSubgroup` of $`I` is involved. The module
+instance applies the additive form to {name}`Submodule.mkQ` through {name}`Submodule.isOpenMap_mkQ`
+in the same way.
 
 The consumer is the universal property of a rational localisation
-(`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`), which
-requires `[NonarchimedeanRing B]` on its target. Wedhorn's Example 6.38 presents a rational
-localisation as a quotient `C ⧸ a` of a ring of restricted power series, so applying that
-universal property to `C ⧸ a` needs exactly the ring instance below.
+({name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Completion")}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`),
+which requires an instance {name}`NonarchimedeanRing` for $`B` on its target. Wedhorn's Example 6.38
+presents a rational localisation as a quotient $`C / a` of a ring of restricted power series, so
+applying that universal property to $`C / a` needs exactly the ring instance below.
 
 ## Main results
 
-* `QuotientGroup.instNonarchimedeanGroup`, and its additive form
-  `QuotientAddGroup.instNonarchimedeanAddGroup`: `G ⧸ N` is nonarchimedean when `G` is.
-* `Ideal.Quotient.instNonarchimedeanRing`: `R ⧸ I` is nonarchimedean when `R` is.
-* `Submodule.Quotient.instNonarchimedeanAddGroup`: `M ⧸ N` is nonarchimedean when the topological
-  module `M` is.
+* {forward}`QuotientGroup.instNonarchimedeanGroup`, and its additive form
+  {forward}`QuotientAddGroup.instNonarchimedeanAddGroup`: $`G / N` is nonarchimedean when $`G` is.
+* {forward}`Ideal.Quotient.instNonarchimedeanRing`: $`R / I` is nonarchimedean when $`R` is.
+* {forward}`Submodule.Quotient.instNonarchimedeanAddGroup`: $`M / N` is nonarchimedean when the
+  topological module $`M` is.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Example 6.38.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Example 6.38.
 -/
 
 public section
@@ -61,7 +65,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [NonarchimedeanGroup G] (N :
   [N.Normal]
 
 /-- A quotient of a nonarchimedean group is nonarchimedean: the quotient map is continuous and
-open, so this is `NonarchimedeanGroup.nonarchimedean_of_isOpenMap`. -/
+open, so this is {name}`NonarchimedeanGroup.nonarchimedean_of_isOpenMap`. -/
 @[to_additive /-- A quotient of a nonarchimedean additive group is nonarchimedean. -/]
 instance instNonarchimedeanGroup : NonarchimedeanGroup (G ⧸ N) :=
   .nonarchimedean_of_isOpenMap (QuotientGroup.mk' N) continuous_mk.continuousAt isOpenMap_coe
@@ -74,7 +78,8 @@ variable {R : Type*} [CommRing R] [TopologicalSpace R] [NonarchimedeanRing R] (I
 
 /-- A quotient of a nonarchimedean ring by an ideal is nonarchimedean. The quotient map is
 continuous and open, so the additive transport lemma applies directly; the nonarchimedean field is
-then inherited, as for `NonarchimedeanRing (R × S)` in Mathlib. -/
+then inherited, as for the product instance
+{name}`NonarchimedeanRing.instProd` in Mathlib. -/
 instance instNonarchimedeanRing : NonarchimedeanRing (R ⧸ I) :=
   haveI : NonarchimedeanAddGroup (R ⧸ I) :=
     .nonarchimedean_of_isOpenMap (Ideal.Quotient.mk I)

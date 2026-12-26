@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Evaluation of a Lagrange interpolant at a moving argument
 

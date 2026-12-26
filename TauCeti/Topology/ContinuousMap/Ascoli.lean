@@ -28,138 +28,148 @@ import Mathlib.Topology.UniformSpace.Completion
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.UniformSpace.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Arzelà–Ascoli theorem in `C(X, Y)`
+# The Arzelà–Ascoli theorem in $`C(X, Y)`
 
-Mathlib proves the Arzelà–Ascoli theorem for a family of functions viewed inside a space of
-uniform convergence on a family of compact sets
-(`ArzelaAscoli.isCompact_closure_of_isClosedEmbedding`), and shows that an equicontinuous set of
-continuous maps that is compact for pointwise convergence is compact
-(`ArzelaAscoli.isCompact_of_equicontinuous`).
-This file states it directly for subsets of the space `C(X, Y)` of continuous maps with its
-compact-open topology, which is the space of continuous curves when `X` is a compact interval,
-and adds companion statements used for compactness and finite approximation of families of curves.
+Mathlib proves the Arzelà–Ascoli theorem for a family of functions viewed inside a space of uniform
+convergence on a family of compact sets
+({name}`ArzelaAscoli.isCompact_closure_of_isClosedEmbedding`), and shows that an equicontinuous set
+of continuous maps that is compact for pointwise convergence is compact
+({name}`ArzelaAscoli.isCompact_of_equicontinuous`). This file states it directly for subsets of the
+space $`C(X, Y)` of continuous maps with its compact-open topology, which is the space of continuous
+curves when $`X` is a compact interval, and adds companion statements used for compactness and
+finite approximation of families of curves.
 
-* An equicontinuous family in `C(X, Y)` whose values at each point lie in a common compact set has
+* An equicontinuous family in $`C(X, Y)` whose values at each point lie in a common compact set has
   relatively compact range.
-* If `Y` is complete, it is enough that the values are totally bounded at the points of a dense
-  set `D ⊆ X`: equicontinuity spreads total boundedness from `D` to every point
-  (`EquicontinuousWithinAt.totallyBounded_range_eval`), and completeness turns it into
+* If $`Y` is complete, it is enough that the values are totally bounded at the points of a dense
+  set $`D \subseteq X`: equicontinuity spreads total boundedness from $`D` to every point
+  ({name}`EquicontinuousWithinAt.totallyBounded_range_eval`), and completeness turns it into
   compactness of the closure.
 * For an equicontinuous family into a complete locally compact target on a preconnected domain,
   total boundedness of the values at one parameter propagates to every parameter. When the
   domain is also compact, such a sequence has a uniformly convergent subsequence.
 * An equicontinuous family with pointwise totally bounded values has finite uniform
   approximations on compact sets, with approximants drawn from the family itself.
-* Conversely, on a weakly locally compact domain, a compact subset of `C(X, Y)` is equicontinuous.
-* On an open subset `U` of a second-countable locally compact space, a sequence that is
-  equicontinuous on `U` with pointwise relatively compact values has a subsequence converging
-  locally uniformly on `U`. In particular this applies to maps that are Hölder on each compact
-  subset of `U` with a common constant, and the limit inherits those Hölder bounds.
-* A sequence of maps with values on a compact interval `[a, b]` in a compact subset of a
-  pseudometric space, with a common modulus of continuity on `[a, b]`, has a subsequence
-  converging uniformly on `[a, b]`.
-* A sequence of continuous `1`-periodic loops in a compact subset of a pseudometric space, with a
-  common modulus of continuity on `[0, 1]`, has a subsequence converging uniformly on `ℝ`. In
-  particular the `1`-periodic `L`-Lipschitz loops in a compact set form a compact subset of
-  `ℝ →ᵤ M`.
-* A sequence of maps on `ℝ × ℝ` that are uniformly Lipschitz with values in a compact set on
-  exhausting bands `[-Rₙ, Rₙ] × ℝ` has a subsequence converging locally uniformly on the plane.
-  In particular, so do the translates `(s, t) ↦ u(s + σₙ, t)`, `σₙ → ∞`, of a Lipschitz map on a
-  half-plane `s ≥ b` with values in a compact set. The same holds pointwise on any set `T`
-  parametrized by the plane through a Lipschitz map `Q`, for maps that are uniformly Lipschitz
-  with values in a compact set on the pieces of `T` in exhausting balls about `Q 0`.
-* The `C`-Lipschitz maps `X → Y` whose value at a fixed point `x₀` lies in a closed set `K` form a
-  compact subset of `C(X, Y)` when the closed `(C * dist x x₀)`-thickening of `K` is compact for
-  every `x`, in particular when `Y` is proper and `K` is compact. For paths on `I`, compactness
-  of the closed `C`-thickening suffices; for `K = {y}` this is the closed ball about `y`.
-* For a compact target `Y` the condition at `x₀` can be dropped: the `C`-Lipschitz maps form a
-  compact subset of `C(X, Y)`. When `X` is compact too, the pairs of such a map and a point from
-  which it is antilipschitz with a fixed constant (`TauCeti.AntilipschitzWithFrom`, the global
+* Conversely, on a weakly locally compact domain, a compact subset of $`C(X, Y)` is equicontinuous.
+* On an open subset $`U` of a second-countable locally compact space, a sequence that is
+  equicontinuous on $`U` with pointwise relatively compact values has a subsequence converging
+  locally uniformly on $`U`. In particular this applies to maps that are Hölder on each compact
+  subset of $`U` with a common constant, and the limit inherits those Hölder bounds.
+* A sequence of maps with values on a compact interval $`[a, b]` in a compact subset of a
+  pseudometric space, with a common modulus of continuity on $`[a, b]`, has a subsequence
+  converging uniformly on $`[a, b]`.
+* A sequence of continuous $`1`-periodic loops in a compact subset of a pseudometric space, with a
+  common modulus of continuity on $`[0, 1]`, has a subsequence converging uniformly on
+  $`\mathbb{R}`. In particular the $`1`-periodic $`L`-Lipschitz loops in a compact set form a
+  compact subset of $`\mathbb{R} \to M` with the topology of uniform convergence
+  ({name}`UniformFun`).
+* A sequence of maps on $`\mathbb{R} \times \mathbb{R}` that are uniformly Lipschitz with values in
+  a compact set on exhausting bands $`[-R_n, R_n] \times \mathbb{R}` has a subsequence converging
+  locally uniformly on the plane. In particular, so do the translates
+  $`(s, t) \mapsto u(s + \sigma_n, t)`, $`\sigma_n \to \infty`, of a Lipschitz map on a half-plane
+  $`s \ge b` with values in a compact set. The same holds pointwise on any set $`T` parametrized by
+  the plane through a Lipschitz map $`Q`, for maps that are uniformly Lipschitz with values in a
+  compact set on the pieces of $`T` in exhausting balls about $`Q(0)`.
+* The $`C`-Lipschitz maps $`X \to Y` whose value at a fixed point $`x_0` lies in a closed set $`K`
+  form a compact subset of $`C(X, Y)` when the closed
+  $`(C \cdot \operatorname{dist}(x, x_0))`-thickening of $`K` is compact for every $`x`, in
+  particular when $`Y` is proper and $`K` is compact. For paths on $`I`, compactness of the closed
+  $`C`-thickening suffices; for $`K = \{y\}` this is the closed ball about $`y`.
+* For a compact target $`Y` the condition at $`x_0` can be dropped: the $`C`-Lipschitz maps form a
+  compact subset of $`C(X, Y)`. When $`X` is compact too, the pairs of such a map and a point from
+  which it is antilipschitz with a fixed constant ({name}`TauCeti.AntilipschitzWithFrom`, the global
   self-point floor at an anchor) form a compact set.
 
-A common starting point supplies pointwise relative compactness for an equicontinuous sequence
-when the target is complete and locally compact and the domain is compact and preconnected.
-Local compactness of the target is needed. The curves `γₙ(t) = t • eₙ`, `t ∈ [0, 1]`, along the
-standard basis vectors of `ℓ²` are `1`-Lipschitz and all start at `0`. Their endpoints `eₙ` stay
-at distance at least `1` from each other, so no subsequence converges uniformly
-(`TauCeti.exists_lipschitzWith_one_not_isCompact_closure_range`).
+A common starting point supplies pointwise relative compactness for an equicontinuous sequence when
+the target is complete and locally compact and the domain is compact and preconnected. Local
+compactness of the target is needed. The curves $`\gamma_n(t) = t \cdot e_n`, $`t \in [0, 1]`, along
+the standard basis vectors of $`\mathcal{l}^2` are $`1`-Lipschitz and all start at $`0`. Their
+endpoints $`e_n` stay at distance at least $`1` from each other, so no subsequence converges
+uniformly
+({name (scope := "TauCeti.Analysis.Normed.Lp.AscoliCounterexample")}`TauCeti.exists_lipschitzWith_one_not_isCompact_closure_range`).
 
 ## Main results
 
-* `ArzelaAscoli.isCompact_closure_range_of_equicontinuous`: equicontinuity and pointwise relative
-  compactness give compact closure.
-* `ArzelaAscoli.exists_strictMono_tendsto`: in a first-countable compact-open topology,
+* {forward}`ArzelaAscoli.isCompact_closure_range_of_equicontinuous`: equicontinuity and pointwise
+  relative compactness give compact closure.
+* {forward}`ArzelaAscoli.exists_strictMono_tendsto`: in a first-countable compact-open topology,
   an equicontinuous sequence with pointwise relatively compact values has a convergent
   subsequence.
-* `EquicontinuousAt.exists_mem_nhds_isCompact_forall_apply_mem`: near a parameter with totally
-  bounded values, an equicontinuous family has values in one compact set.
-* `Equicontinuous.totallyBounded_range_eval_of_totallyBounded`: on a preconnected domain, one
-  totally bounded fiber suffices for a complete locally compact target.
-* `Equicontinuous.exists_tendstoUniformly_subseq_of_totallyBounded`: on a compact preconnected
-  domain, an equicontinuous sequence into a complete locally compact pseudometric space with one
-  totally bounded fiber has a uniformly convergent subsequence.
-* `Equicontinuous.exists_tendstoUniformlyOn_Icc_subseq_of_fixed_endpoints`: fixed-endpoint
+* {forward}`EquicontinuousAt.exists_mem_nhds_isCompact_forall_apply_mem`: near a parameter with
+  totally bounded values, an equicontinuous family has values in one compact set.
+* {forward}`Equicontinuous.totallyBounded_range_eval_of_totallyBounded`: on a preconnected domain,
+  one totally bounded fiber suffices for a complete locally compact target.
+* {forward}`Equicontinuous.exists_tendstoUniformly_subseq_of_totallyBounded`: on a compact
+  preconnected domain, an equicontinuous sequence into a complete locally compact pseudometric space
+  with one totally bounded fiber has a uniformly convergent subsequence.
+* {forward}`Equicontinuous.exists_tendstoUniformlyOn_Icc_subseq_of_fixed_endpoints`: fixed-endpoint
   equicontinuous paths into a complete locally compact metric space have a uniformly convergent
   subsequence on the closed interval with a continuous extension preserving the endpoints.
-* `EquicontinuousOn.exists_finite_approx_of_isCompact`: finite uniform approximation on a compact
-  set by members of the family.
-* `ContinuousMap.isClosedEmbedding_toUniformOnFunIsCompact`: `C(X, Y)` is a closed subspace of
-  the space of functions with the topology of uniform convergence on compacts.
-* `ArzelaAscoli.isCompact_closure_of_equicontinuous_of_totallyBounded`: for a complete target,
-  total boundedness of the values at the points of a dense set suffices.
-* `ArzelaAscoli.totallyBounded_range_mkOfCompact_of_equicontinuous`: on a compact space, an
+* {forward}`EquicontinuousOn.exists_finite_approx_of_isCompact`: finite uniform approximation on a
+  compact set by members of the family.
+* {forward}`ContinuousMap.isClosedEmbedding_toUniformOnFunIsCompact`: $`C(X, Y)` is a closed
+  subspace of the space of functions with the topology of uniform convergence on compacts.
+* {forward}`ArzelaAscoli.isCompact_closure_of_equicontinuous_of_totallyBounded`: for a complete
+  target, total boundedness of the values at the points of a dense set suffices.
+* {forward}`ArzelaAscoli.totallyBounded_range_mkOfCompact_of_equicontinuous`: on a compact space, an
   equicontinuous and pointwise totally bounded family into a pseudometric space has totally bounded
-  range in `X →ᵇ Y`.
-* `IsCompact.equicontinuous`: a compact set of continuous maps on a weakly locally compact space
-  is equicontinuous.
-* `EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn`: a locally uniformly convergent
-  subsequence of a sequence that is equicontinuous on an open set.
-* `TauCeti.exists_strictMono_tendsto_of_lipschitzWith_one`: a pointwise convergent subsequence
-  of 1-Lipschitz maps on `ℝ≥0` into a proper space with a common value at zero.
-* `TauCeti.exists_tendstoUniformly_subseq_of_periodic_of_modulus`: Arzelà–Ascoli for periodic
-  loops with a common modulus of continuity.
-* `TauCeti.isCompact_setOf_periodic_lipschitzWith`: the `1`-periodic `L`-Lipschitz loops in a
-  compact set are compact for uniform convergence on `ℝ`.
-* `TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_holderOnWith`: Arzelà–Ascoli for families
-  with a common Hölder bound on each compact subset of an open set.
-* `TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith`: Arzelà–Ascoli for maps that
-  are uniformly Lipschitz with values in a compact set on exhausting bands of the plane.
-* `TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_equicontinuousOn`: an equicontinuous
-  sequence of maps on an open subset of a second-countable locally compact space, with values at
-  each point in a compact set, has a locally uniformly convergent subsequence, with a limit
-  continuous on that subset.
-* `TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall`: Arzelà–Ascoli
-  for uniformly Lipschitz maps with values in a compact set on exhausting discs of the plane.
-* `TauCeti.exists_subseq_tendsto_of_lipschitzOnWith_inter_closedBall`: Arzelà–Ascoli for maps
-  that are uniformly Lipschitz with values in a compact set on exhausting pieces of a set
+  range in the space {name}`BoundedContinuousFunction` of bounded continuous maps $`X \to Y`.
+* {forward}`IsCompact.equicontinuous`: a compact set of continuous maps on a weakly locally compact
+  space is equicontinuous.
+* {forward}`EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn`: a locally uniformly
+  convergent subsequence of a sequence that is equicontinuous on an open set.
+* {forward}`TauCeti.exists_strictMono_tendsto_of_lipschitzWith_one`: a pointwise convergent
+  subsequence of 1-Lipschitz maps on $`\mathbb{R}\ge0` into a proper space with a common value at
+  zero.
+* {forward}`TauCeti.exists_tendstoUniformly_subseq_of_periodic_of_modulus`: Arzelà–Ascoli for
+  periodic loops with a common modulus of continuity.
+* {forward}`TauCeti.isCompact_setOf_periodic_lipschitzWith`: the $`1`-periodic $`L`-Lipschitz loops
+  in a compact set are compact for uniform convergence on $`\mathbb{R}`.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_holderOnWith`: Arzelà–Ascoli for
+  families with a common Hölder bound on each compact subset of an open set.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith`: Arzelà–Ascoli for
+  maps that are uniformly Lipschitz with values in a compact set on exhausting bands of the plane.
+* {forward}`TauCeti.exists_strictMono_tendstoLocallyUniformlyOn_of_equicontinuousOn`: an
+  equicontinuous sequence of maps on an open subset of a second-countable locally compact space,
+  with values at each point in a compact set, has a locally uniformly convergent subsequence, with a
+  limit continuous on that subset.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall`:
+  Arzelà–Ascoli for uniformly Lipschitz maps with values in a compact set on exhausting discs of the
+  plane.
+* {forward}`TauCeti.exists_subseq_tendsto_of_lipschitzOnWith_inter_closedBall`: Arzelà–Ascoli for
+  maps that are uniformly Lipschitz with values in a compact set on exhausting pieces of a set
   parametrized by the plane through a Lipschitz map, with a pointwise convergent subsequence.
-* `TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add`: translates `u(s + σₙ, t)`, `σₙ → ∞`,
-  of a Lipschitz map on a half-plane `s ≥ b` with values in a compact set have a locally
-  uniformly convergent subsequence.
-* `TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith`: translates
-  `uₙ(s + σₙ, t)` of uniformly Lipschitz maps with values in a compact set, by arbitrary shifts,
-  have a locally uniformly convergent subsequence.
-* `TauCeti.isCompact_setOf_lipschitzWith_apply_mem`: for a proper target, uniformly Lipschitz
-  maps whose value at a fixed point lies in a compact set form a compact set, with
-  `TauCeti.isCompact_setOf_lipschitzWith_apply_mem_of_forall_isCompact_cthickening` its form for
-  a closed set with compact closed thickenings and
-  `TauCeti.isCompact_setOf_lipschitzWith_apply_mem_of_isCompact_cthickening` its interval form.
-* `TauCeti.isCompact_setOfPred_lipschitzWith`: the uniformly Lipschitz maps into a compact space
-  form a compact set, and
-  `TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom` adds an anchor with a
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add`: translates
+  $`u(s + \sigma_n, t)`, $`\sigma_n \to \infty`, of a Lipschitz map on a half-plane $`s \ge b` with
+  values in a compact set have a locally uniformly convergent subsequence.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith`: translates
+  $`u_n(s + \sigma_n, t)` of uniformly Lipschitz maps with values in a compact set, by arbitrary
+  shifts, have a locally uniformly convergent subsequence.
+* {forward}`TauCeti.isCompact_setOf_lipschitzWith_apply_mem`: for a proper target, uniformly
+  Lipschitz maps whose value at a fixed point lies in a compact set form a compact set, with
+  {forward}`TauCeti.isCompact_setOf_lipschitzWith_apply_mem_of_forall_isCompact_cthickening` its
+  form for a closed set with compact closed thickenings and
+  {forward}`TauCeti.isCompact_setOf_lipschitzWith_apply_mem_of_isCompact_cthickening` its interval
+  form.
+* {forward}`TauCeti.isCompact_setOfPred_lipschitzWith`: the uniformly Lipschitz maps into a compact
+  space form a compact set, and
+  {forward}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom` adds an anchor with a
   fixed antilipschitz constant, and
-  `TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist` a lower bound on
-  the distance from the image of the anchor to a fixed set.
-* `TauCeti.isCompact_setOf_lipschitzWith_apply_eq`: for a proper target, uniformly Lipschitz
-  maps with a common value at a fixed point form a compact set, with
-  `TauCeti.isCompact_setOf_lipschitzWith_apply_eq_of_isCompact_closedBall` its interval form for
-  a compact closed ball.
+  {forward}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist` a lower
+  bound on the distance from the image of the anchor to a fixed set.
+* {forward}`TauCeti.isCompact_setOf_lipschitzWith_apply_eq`: for a proper target, uniformly
+  Lipschitz maps with a common value at a fixed point form a compact set, with
+  {forward}`TauCeti.isCompact_setOf_lipschitzWith_apply_eq_of_isCompact_closedBall` its interval
+  form for a compact closed ball.
 
 ## References
 
-* J. R. Munkres, *Topology*, 2nd ed., Prentice Hall 2000, §47 (Ascoli's theorem).
+* J. R. Munkres, _Topology_, 2nd ed., Prentice Hall 2000, §47 (Ascoli's theorem).
 -/
 
 public section
@@ -170,10 +180,10 @@ variable {X Y : Type*} [TopologicalSpace X]
 
 namespace ContinuousMap
 
-/-- `C(X, Y)` sits inside the space of functions with the topology of uniform convergence on
-compacts as a closed subspace, when the topology of `X` is coherent with its compact sets: the
-coercion is a uniform embedding (`ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact`), and
-its range is the set of continuous maps, which is closed. -/
+/-- $`C(X, Y)` sits inside the space of functions with the topology of uniform convergence on
+compacts as a closed subspace, when the topology of {lean}`X` is coherent with its compact sets: the
+coercion is a uniform embedding ({name}`ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact`),
+and its range is the set of continuous maps, which is closed. -/
 theorem isClosedEmbedding_toUniformOnFunIsCompact [CompactlyCoherentSpace X] [UniformSpace Y] :
     IsClosedEmbedding (toUniformOnFunIsCompact : C(X, Y) → UniformOnFun X Y {K | IsCompact K}) := by
   refine ⟨isUniformEmbedding_toUniformOnFunIsCompact.isEmbedding, ?_⟩
@@ -184,9 +194,9 @@ end ContinuousMap
 
 namespace ArzelaAscoli
 
-/-- **The Arzelà–Ascoli theorem in `C(X, Y)`.** An equicontinuous family of continuous maps
+/-- *The Arzelà–Ascoli theorem in $`C(X, Y)`.* An equicontinuous family of continuous maps
 whose values at each point lie in a common compact set has relatively compact range in the
-compact-open topology. No assumption on the topology of `X` is needed. -/
+compact-open topology. No assumption on the topology of {lean}`X` is needed. -/
 theorem isCompact_closure_range_of_equicontinuous [UniformSpace Y]
     {ι : Type*} {f : ι → C(X, Y)} (hf : Equicontinuous fun i ↦ ⇑(f i))
     (hfpt : ∀ x, ∃ Q, IsCompact Q ∧ ∀ i, f i x ∈ Q) : IsCompact (closure (range f)) := by
@@ -254,9 +264,9 @@ theorem EquicontinuousOn.exists_finite_approx_of_isCompact [UniformSpace Y]
 
 namespace ArzelaAscoli
 
-/-- **The Arzelà–Ascoli theorem in `C(X, Y)`, with a dense set of points.** For a complete
-target `Y`, an equicontinuous set of continuous maps whose values are totally bounded at
-the points of a dense set `D ⊆ X` has compact closure in the compact-open topology. -/
+/-- *The Arzelà–Ascoli theorem in $`C(X, Y)`, with a dense set of points.* For a complete
+target {lean}`Y`, an equicontinuous set of continuous maps whose values are totally bounded at
+the points of a dense set $`D \subseteq X` has compact closure in the compact-open topology. -/
 theorem isCompact_closure_of_equicontinuous_of_totallyBounded [UniformSpace Y] [CompleteSpace Y]
     {A : Set C(X, Y)} {D : Set X} (hD : Dense D)
     (hA : Equicontinuous fun f : A ↦ ⇑(f : C(X, Y)))
@@ -267,7 +277,8 @@ theorem isCompact_closure_of_equicontinuous_of_totallyBounded [UniformSpace Y] [
       isClosed_closure, fun f ↦ subset_closure (mem_range_self f)⟩
 
 /-- On a compact space, an equicontinuous and pointwise totally bounded family of functions into a
-pseudometric space has totally bounded range when bundled into `X →ᵇ Y`. -/
+pseudometric space has totally bounded range when bundled into the space
+{name}`BoundedContinuousFunction` of bounded continuous maps $`X \to Y`. -/
 theorem totallyBounded_range_mkOfCompact_of_equicontinuous [CompactSpace X] [PseudoMetricSpace Y]
     {ι : Type*} {g : ι → X → Y} (hequi : Equicontinuous g)
     (hg : ∀ x, TotallyBounded (range fun i ↦ g i x)) :
@@ -291,9 +302,9 @@ theorem totallyBounded_range_mkOfCompact_of_equicontinuous [CompactSpace X] [Pse
 
 end ArzelaAscoli
 
-/-- **A compact set of continuous maps is equicontinuous.** On a weakly locally compact space `X`
-(for instance a compact space), every compact subset of `C(X, Y)` is equicontinuous; this is a
-converse of `ArzelaAscoli.isCompact_closure_range_of_equicontinuous`. -/
+/-- *A compact set of continuous maps is equicontinuous.* On a weakly locally compact space
+{lean}`X` (for instance a compact space), every compact subset of $`C(X, Y)` is equicontinuous; this
+is a converse of {name}`ArzelaAscoli.isCompact_closure_range_of_equicontinuous`. -/
 theorem IsCompact.equicontinuous [WeaklyLocallyCompactSpace X] [UniformSpace Y]
     {K : Set C(X, Y)} (hK : IsCompact K) : Equicontinuous fun f : K ↦ ⇑(f : C(X, Y)) := by
   intro x U hU
@@ -321,10 +332,10 @@ theorem ArzelaAscoli.exists_strictMono_tendsto [UniformSpace Y]
     (fun n ↦ subset_closure (mem_range_self n))
   exact ⟨g, φ, hφ, hlim⟩
 
-/-- **Arzelà–Ascoli on an open set.** On an open subset `U` of a second-countable locally compact
-space, a sequence of maps into a uniform space with countably generated uniformity, for instance a
-pseudometric space, that is equicontinuous on `U`, with values at each point of `U` in a common
-compact set, has a subsequence converging locally uniformly on `U`. -/
+/-- *Arzelà–Ascoli on an open set.* On an open subset {lean}`U` of a second-countable locally
+compact space, a sequence of maps into a uniform space with countably generated uniformity, for
+instance a pseudometric space, that is equicontinuous on {lean}`U`, with values at each point of
+{lean}`U` in a common compact set, has a subsequence converging locally uniformly on {lean}`U`. -/
 theorem EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn [LocallyCompactSpace X]
     [SecondCountableTopology X] [UniformSpace Y] [(𝓤 Y).IsCountablyGenerated] {u : ℕ → X → Y}
     {U : Set X} (hequi : EquicontinuousOn u U) (hU : IsOpen U)
@@ -442,8 +453,8 @@ namespace TauCeti
 open Function
 open scoped NNReal UniformConvergence
 
-/-- A sequence of 1-Lipschitz maps on `ℝ≥0` into a proper space with a common value at zero
-has a pointwise convergent subsequence whose limit has the same value at zero. -/
+/-- A sequence of 1-Lipschitz maps on $`\mathbb{R}\ge0` into a proper space with a common value at
+zero has a pointwise convergent subsequence whose limit has the same value at zero. -/
 theorem exists_strictMono_tendsto_of_lipschitzWith_one {M : Type*}
     [PseudoMetricSpace M] [ProperSpace M] {p : M} {f : ℕ → ℝ≥0 → M}
     (hf : ∀ n, LipschitzWith 1 (f n)) (hzero : ∀ n, f n 0 = p) :
@@ -467,9 +478,10 @@ theorem exists_strictMono_tendsto_of_lipschitzWith_one {M : Type*}
     simpa only [γ, ite_eq_left rfl, hzero] using tendsto_const_nhds
   · simpa only [γ, ite_eq_right ht] using hconv.tendsto_at (mem_univ t)
 
-/-- **Arzelà–Ascoli on a compact interval.** A sequence of maps `y n : ℝ → M` with values on
-`[a, b]` in a compact set `K`, sharing a modulus of continuity `ρ` on `[a, b]` with `ρ(h) → 0` as
-`h → 0`, has a subsequence converging uniformly on `[a, b]` to a map continuous on `[a, b]`. -/
+/-- *Arzelà–Ascoli on a compact interval.* A sequence of maps $`y n : \mathbb{R} \to M` with values
+on $`[a, b]` in a compact set {lean}`K`, sharing a modulus of continuity {lean}`ρ` on $`[a, b]` with
+$`\rho(h) \to 0` as $`h \to 0`, has a subsequence converging uniformly on $`[a, b]` to a map
+continuous on $`[a, b]`. -/
 theorem exists_tendstoUniformlyOn_Icc_subseq_of_modulus {M : Type*} [PseudoMetricSpace M]
     {K : Set M} (hK : IsCompact K) {a b : ℝ} {y : ℕ → ℝ → M}
     (hyK : ∀ n, ∀ t ∈ Icc a b, y n t ∈ K) {ρ : ℝ → ℝ} (hρ : Tendsto ρ (𝓝 0) (𝓝 0))
@@ -501,9 +513,10 @@ theorem exists_tendstoUniformlyOn_Icc_subseq_of_modulus {M : Type*} [PseudoMetri
   rw [hrestrict]
   exact ContinuousMap.tendsto_iff_tendstoUniformly.1 hlim
 
-/-- **Periodic Arzelà–Ascoli.** A sequence of continuous `1`-periodic loops in a compact set `K`,
-sharing a modulus of continuity `ρ` with `ρ(h) → 0` as `h → 0` on `[0, 1]`, has a subsequence
-converging uniformly on `ℝ` to a continuous `1`-periodic loop. -/
+/-- *Periodic Arzelà–Ascoli.* A sequence of continuous $`1`-periodic loops in a compact set
+{lean}`K`, sharing a modulus of continuity {lean}`ρ` with $`\rho(h) \to 0` as $`h \to 0` on
+$`[0, 1]`, has a subsequence converging uniformly on $`\mathbb{R}` to a continuous $`1`-periodic
+loop. -/
 theorem exists_tendstoUniformly_subseq_of_periodic_of_modulus {M : Type*} [PseudoMetricSpace M]
     {K : Set M} (hK : IsCompact K) {y : ℕ → ℝ → M} (hy : ∀ n, Continuous (y n))
     (hper : ∀ n, Periodic (y n) 1) (hyK : ∀ n t, y n t ∈ K) {ρ : ℝ → ℝ}
@@ -528,8 +541,9 @@ theorem exists_tendstoUniformly_subseq_of_periodic_of_modulus {M : Type*} [Pseud
     · rfl
   exact ⟨ψ, hψ, x, hxper, hux.continuous (Frequently.of_forall fun n ↦ hy _), hux⟩
 
-/-- **Periodic Arzelà–Ascoli, compact form.** In the topology of uniform convergence on `ℝ`, the
-`1`-periodic `L`-Lipschitz loops with values in a compact set `K` form a compact set. -/
+/-- *Periodic Arzelà–Ascoli, compact form.* In the topology of uniform convergence on $`\mathbb{R}`,
+the $`1`-periodic {lean}`L`-Lipschitz loops with values in a compact set {lean}`K` form a compact
+set. -/
 theorem isCompact_setOf_periodic_lipschitzWith {M : Type*} [MetricSpace M] {K : Set M}
     (hK : IsCompact K) (L : ℝ≥0) :
     IsCompact {f : ℝ →ᵤ M | Periodic (UniformFun.toFun f) 1 ∧
@@ -548,11 +562,11 @@ theorem isCompact_setOf_periodic_lipschitzWith {M : Type*} [MetricSpace M] {K : 
         (Eventually.of_forall fun n ↦ (hf (ψ n)).2.2.dist_le_mul t t')⟩, ψ, hψ,
     UniformFun.tendsto_iff_tendstoUniformly.2 hux⟩
 
-/-- **Arzelà–Ascoli on an open set, with a continuous limit.** Let `u n` be an equicontinuous
-sequence of maps on an open subset `Ω` of a second-countable locally compact space, for instance a
-proper metric space, with values in a pseudometric space, such that for each `x ∈ Ω` the values
-`u n x` lie in a common compact set. A subsequence of the `u n` converges locally uniformly on `Ω`
-to a map continuous on `Ω`. -/
+/-- *Arzelà–Ascoli on an open set, with a continuous limit.* Let $`u(n)` be an equicontinuous
+sequence of maps on an open subset {lean}`Ω` of a second-countable locally compact space, for
+instance a proper metric space, with values in a pseudometric space, such that for each
+$`x \in \Omega` the values $`u(n, x)` lie in a common compact set. A subsequence of the $`u(n)`
+converges locally uniformly on {lean}`Ω` to a map continuous on {lean}`Ω`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_of_equicontinuousOn {X M : Type*}
     [TopologicalSpace X] [LocallyCompactSpace X] [SecondCountableTopology X] [PseudoMetricSpace M]
     {Ω : Set X} (hΩ : IsOpen Ω)
@@ -613,11 +627,12 @@ private theorem exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedB
   have h2 := hclamp z.2 (by simpa using norm_snd_le z)
   simp only [G, ContinuousMap.coe_mk, w', p, Function.comp_apply, h1, h2]
 
-/-- **Arzelà–Ascoli along exhausting discs.** Let `w n` be `L`-Lipschitz on the closed disc
-`closedBall 0 (R n)` of `ℝ × ℝ` (for the sup norm, the square `[-R n, R n]²`), with values there in
-a compact subset `K` of a pseudometric space, where `R n → ∞`. A subsequence of the `w n`
-converges locally uniformly on `ℝ × ℝ` to a continuous map. For instance, `w n` may be a sequence
-of rescaled solutions of an equation, on discs where their derivatives are known to be bounded. -/
+/-- *Arzelà–Ascoli along exhausting discs.* Let $`w(n)` be {lean}`L`-Lipschitz on the closed disc
+$`\operatorname{closedBall}(0, R(n))` of $`\mathbb{R} \times \mathbb{R}` (for the sup norm, the
+square $`[-R n, R n]^2`), with values there in a compact subset {lean}`K` of a pseudometric space,
+where $`R n \to \infty`. A subsequence of the $`w(n)` converges locally uniformly on
+$`\mathbb{R} \times \mathbb{R}` to a continuous map. For instance, $`w(n)` may be a sequence of
+rescaled solutions of an equation, on discs where their derivatives are known to be bounded. -/
 theorem exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall {M : Type*}
     [PseudoMetricSpace M] {K : Set M} (hK : IsCompact K) {w : ℕ → ℝ × ℝ → M} {R : ℕ → ℝ}
     {L : NNReal} (hR : Tendsto R atTop atTop)
@@ -633,11 +648,13 @@ theorem exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall {M :
       (fun n ↦ hL (n + N)) fun n ↦ hwK (n + N)
   exact ⟨fun n ↦ φ n + N, fun m n hmn ↦ Nat.add_lt_add_right (hφ hmn) N, g, hg⟩
 
-/-- **Arzelà–Ascoli on a set parametrized by the plane.** Let `Q : ℝ × ℝ → X` be a Lipschitz map
-onto a subset `T` of a pseudometric space, and let the maps `w n` eventually be `L`-Lipschitz on
-`T ∩ closedBall (Q 0) (ρ n)`, with values there in a compact subset `K` of a pseudometric space,
-where `ρ n → ∞`. Then a subsequence of the `w n` converges pointwise on `T`. For instance, `T` may
-be the closed upper half-plane of `ℂ`, parametrized by clamping the imaginary part at zero. -/
+/-- *Arzelà–Ascoli on a set parametrized by the plane.* Let
+$`Q : \mathbb{R} \times \mathbb{R} \to X` be a Lipschitz map onto a subset {lean}`T` of a
+pseudometric space, and let the maps $`w(n)` eventually be {lean}`L`-Lipschitz on
+$`T \cap \operatorname{closedBall}(Q(0), \rho(n))`, with values there in a compact subset {lean}`K`
+of a pseudometric space, where $`\rho n \to \infty`. Then a subsequence of the $`w(n)` converges
+pointwise on {lean}`T`. For instance, {lean}`T` may be the closed upper half-plane of $`\mathbb{C}`,
+parametrized by clamping the imaginary part at zero. -/
 theorem exists_subseq_tendsto_of_lipschitzOnWith_inter_closedBall {X M : Type*}
     [PseudoMetricSpace X] [PseudoMetricSpace M] {K : Set M} (hK : IsCompact K) {T : Set X}
     {Q : ℝ × ℝ → X} {C : NNReal} (hQ : LipschitzWith C Q) (hQT : range Q = T) {w : ℕ → X → M}
@@ -668,11 +685,12 @@ theorem exists_subseq_tendsto_of_lipschitzOnWith_inter_closedBall {X M : Type*}
   simpa only [hQy] using
     (tendstoLocallyUniformlyOn_univ.2 hg').tendsto_at (mem_univ (Function.invFun Q y))
 
-/-- **Arzelà–Ascoli along exhausting bands.** Let `w n` be `L`-Lipschitz on the band
-`[-R n, R n] × ℝ` of `ℝ × ℝ`, with values there in a compact subset `K` of a pseudometric space,
-where `R n → ∞`. A subsequence of the `w n` converges locally uniformly on `ℝ × ℝ` to a
-continuous map. For instance, `w n` may be a sequence of solutions of an equation translated along
-an end, on bands where the solutions are known to have bounded derivatives. -/
+/-- *Arzelà–Ascoli along exhausting bands.* Let $`w(n)` be {lean}`L`-Lipschitz on the band
+$`[-R n, R n] \times \mathbb{R}` of $`\mathbb{R} \times \mathbb{R}`, with values there in a compact
+subset {lean}`K` of a pseudometric space, where $`R n \to \infty`. A subsequence of the $`w(n)`
+converges locally uniformly on $`\mathbb{R} \times \mathbb{R}` to a continuous map. For instance,
+$`w(n)` may be a sequence of solutions of an equation translated along an end, on bands where the
+solutions are known to have bounded derivatives. -/
 theorem exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith {M : Type*}
     [PseudoMetricSpace M] {K : Set M} (hK : IsCompact K) {w : ℕ → ℝ × ℝ → M} {R : ℕ → ℝ}
     {L : NNReal} (hR : Tendsto R atTop atTop)
@@ -687,10 +705,11 @@ theorem exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith {M : Type*}
   exact exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith_closedBall hK hR
     (fun n ↦ (hL n).mono (hsub n)) fun n ↦ (hwK n).mono_left (hsub n)
 
-/-- **Arzelà–Ascoli for translates along an end.** Let `u` be Lipschitz on the half-plane
-`s ≥ b` of `ℝ × ℝ`, with values there in a compact subset of a pseudometric space, and let
-`σₙ → ∞`. A subsequence of the translates `(s, t) ↦ u(s + σₙ, t)` converges locally uniformly on
-`ℝ × ℝ` to a continuous map. -/
+/-- *Arzelà–Ascoli for translates along an end.* Let {lean}`u` be Lipschitz on the half-plane
+$`s \ge b` of $`\mathbb{R} \times \mathbb{R}`, with values there in a compact subset of a
+pseudometric space, and let $`\sigma_n \to \infty`. A subsequence of the translates
+$`(s, t) \mapsto u(s + \sigma_n, t)` converges locally uniformly on $`\mathbb{R} \times \mathbb{R}`
+to a continuous map. -/
 theorem exists_subseq_tendstoLocallyUniformly_comp_add {M : Type*} [PseudoMetricSpace M]
     {K : Set M} (hK : IsCompact K) {u : ℝ × ℝ → M} {b : ℝ} {L : NNReal}
     (hL : LipschitzOnWith L u (Ici b ×ˢ univ)) (huK : MapsTo u (Ici b ×ˢ univ) K) {σ : ℕ → ℝ}
@@ -708,10 +727,11 @@ theorem exists_subseq_tendstoLocallyUniformly_comp_add {M : Type*} [PseudoMetric
     (fun n ↦ by simpa using hL.comp ((hadd n).lipschitzOnWith) (hmaps n))
     fun n ↦ huK.comp (hmaps n)
 
-/-- **Arzelà–Ascoli for translates of a sequence.** Let `u n` be `L`-Lipschitz maps on `ℝ × ℝ`
-with values in a compact subset of a pseudometric space, and let `σ n` be arbitrary shifts. A
-subsequence of the translates `(s, t) ↦ u n (s + σ n, t)` converges locally uniformly on `ℝ × ℝ`
-to a continuous map. -/
+/-- *Arzelà–Ascoli for translates of a sequence.* Let $`u(n)` be {lean}`L`-Lipschitz maps on
+$`\mathbb{R} \times \mathbb{R}` with values in a compact subset of a pseudometric space, and let
+$`\sigma n` be arbitrary shifts. A subsequence of the translates
+$`(s, t) \mapsto u(n)(s + \sigma(n), t)` converges locally uniformly on
+$`\mathbb{R} \times \mathbb{R}` to a continuous map. -/
 theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith {M : Type*}
     [PseudoMetricSpace M] {K : Set M} (hK : IsCompact K) {u : ℕ → ℝ × ℝ → M} {L : NNReal}
     (hL : ∀ n, LipschitzWith L (u n)) (huK : ∀ n z, u n z ∈ K) (σ : ℕ → ℝ) :
@@ -723,12 +743,13 @@ theorem exists_subseq_tendstoLocallyUniformly_comp_add_of_lipschitzWith {M : Typ
   exact exists_subseq_tendstoLocallyUniformly_of_lipschitzOnWith hK (R := fun n ↦ (n : ℝ))
     tendsto_natCast_atTop_atTop (fun n ↦ (hw n).lipschitzOnWith) fun _ _ _ ↦ huK _ _
 
-/-- **Arzelà–Ascoli for locally Hölder families.** Let `U` be an open subset of a second-countable
-locally compact pseudometric space, let `r > 0`, and let `u n` be maps into a pseudometric space
-that are Hölder continuous of exponent `r` on each compact subset of `U` with a constant
-independent of `n`, with the values at each point of `U` lying in a common compact set. Then a
-subsequence of the `u n` converges locally uniformly on `U` to a map that is continuous on `U`,
-and the limit satisfies every Hölder bound on a subset of `U` shared by all the `u n`. -/
+/-- *Arzelà–Ascoli for locally Hölder families.* Let {lean}`U` be an open subset of a
+second-countable locally compact pseudometric space, let $`r > 0`, and let $`u(n)` be maps into a
+pseudometric space that are Hölder continuous of exponent {lean}`r` on each compact subset of
+{lean}`U` with a constant independent of $`n`, with the values at each point of {lean}`U` lying in a
+common compact set. Then a subsequence of the $`u(n)` converges locally uniformly on {lean}`U` to a
+map that is continuous on {lean}`U`, and the limit satisfies every Hölder bound on a subset of
+{lean}`U` shared by all the $`u(n)`. -/
 theorem exists_subseq_tendstoLocallyUniformlyOn_of_holderOnWith {Z M : Type*}
     [PseudoMetricSpace Z] [LocallyCompactSpace Z] [SecondCountableTopology Z]
     [PseudoMetricSpace M] {U : Set Z} (hU : IsOpen U) {r : ℝ≥0} (hr : 0 < r) {u : ℕ → Z → M}
@@ -753,8 +774,8 @@ section Lipschitz
 open ContinuousMap
 open scoped ENNReal NNReal unitInterval
 
-/-- **Arzelà–Ascoli for Lipschitz maps.** The `C`-Lipschitz maps into a compact space form a
-compact subset of `C(X, Y)`. -/
+/-- *Arzelà–Ascoli for Lipschitz maps.* The {name}`C`-Lipschitz maps into a compact space form a
+compact subset of $`C(X, Y)`. -/
 theorem isCompact_setOfPred_lipschitzWith {X Y : Type*} [PseudoEMetricSpace X]
     [PseudoEMetricSpace Y] [CompactSpace Y] (C : ℝ≥0) :
     IsCompact {f : C(X, Y) | LipschitzWith C f} := by
@@ -767,8 +788,8 @@ theorem isCompact_setOfPred_lipschitzWith {X Y : Type*} [PseudoEMetricSpace X]
   rw [Subtype.range_coe] at hrange
   exact hrange.of_isClosed_subset hA subset_closure
 
-/-- Between compact spaces, the continuous maps that are `C`-Lipschitz and antilipschitz from an
-anchor point with constant `L` form, together with that point, a compact set. -/
+/-- Between compact spaces, the continuous maps that are {name}`C`-Lipschitz and antilipschitz from
+an anchor point with constant {lean}`L` form, together with that point, a compact set. -/
 theorem isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom {X Y : Type*}
     [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [CompactSpace X] [CompactSpace Y] (C L : ℝ≥0) :
     IsCompact {p : C(X, Y) × X | LipschitzWith C p.1 ∧ AntilipschitzWithFrom L p.1 p.2} := by
@@ -776,10 +797,11 @@ theorem isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom {X Y : Type*}
     ((isCompact_setOfPred_lipschitzWith (X := X) (Y := Y) C).prod isCompact_univ).inter_right
       (isClosed_setOfPred_antilipschitzWithFrom L)
 
-/-- Between compact spaces, the continuous maps that are `C`-Lipschitz and antilipschitz from an
-anchor point with constant `L`, the image of the anchor lying at extended distance at least `δ` from
-a set `s`, form, together with that point, a compact set. These are the compact pieces of the
-exhaustion of the curves with an injective point away from a fixed region `s`. -/
+/-- Between compact spaces, the continuous maps that are {name}`C`-Lipschitz and antilipschitz from
+an anchor point with constant {lean}`L`, the image of the anchor lying at extended distance at least
+{lean}`δ` from a set {lean}`s`, form, together with that point, a compact set. These are the compact
+pieces of the exhaustion of the curves with an injective point away from a fixed region {lean}`s`.
+-/
 theorem isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist {X Y : Type*}
     [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [CompactSpace X] [CompactSpace Y] (C L : ℝ≥0)
     (δ : ℝ≥0∞) (s : Set Y) :
@@ -789,8 +811,9 @@ theorem isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist {X Y
     ((isCompact_setOfPred_lipschitzWith (X := X) (Y := Y) C).prod isCompact_univ).inter_right
       (isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist L δ s)
 
-/-- The `C`-Lipschitz maps whose value at `x₀` lies in a closed set `K` form a compact subset
-of `C(X, Y)` when the closed `(C * dist x x₀)`-thickening of `K` is compact for every `x`. -/
+/-- The {name}`C`-Lipschitz maps whose value at {lean}`x₀` lies in a closed set {lean}`K` form a
+compact subset of $`C(X, Y)` when the closed $`(C \cdot \operatorname{dist}(x, x_0))`-thickening of
+{lean}`K` is compact for every $`x`. -/
 theorem isCompact_setOf_lipschitzWith_apply_mem_of_forall_isCompact_cthickening
     {X Y : Type*} [PseudoMetricSpace X] [PseudoEMetricSpace Y] (C : ℝ≥0) (x₀ : X)
     {K : Set Y} (hK : IsClosed K)
@@ -810,8 +833,9 @@ theorem isCompact_setOf_lipschitzWith_apply_mem_of_forall_isCompact_cthickening
   rw [Subtype.range_coe] at hrange
   exact hrange.of_isClosed_subset hA subset_closure
 
-/-- The `C`-Lipschitz paths on the unit interval whose value at a time `t₀` lies in a closed set
-`K` form a compact subset of `C(I, Y)` when the closed `C`-thickening of `K` is compact. -/
+/-- The {name}`C`-Lipschitz paths on the unit interval whose value at a time {lean}`t₀` lies in a
+closed set {lean}`K` form a compact subset of $`C(I, Y)` when the closed {name}`C`-thickening of
+{lean}`K` is compact. -/
 theorem isCompact_setOf_lipschitzWith_apply_mem_of_isCompact_cthickening
     {Y : Type*} [PseudoEMetricSpace Y] (C : ℝ≥0) (t₀ : I)
     {K : Set Y} (hK : IsClosed K) (hKC : IsCompact (Metric.cthickening C K)) :
@@ -822,8 +846,8 @@ theorem isCompact_setOf_lipschitzWith_apply_mem_of_isCompact_cthickening
         (mul_le_of_le_one_right C.val_nonneg (Real.dist_le_of_mem_Icc_01 t.property t₀.property))
             K)
 
-/-- For a proper target `Y`, the `C`-Lipschitz maps whose value at `x₀` lies in a compact set `K`
-form a compact subset of `C(X, Y)`. -/
+/-- For a proper target {lean}`Y`, the {name}`C`-Lipschitz maps whose value at {lean}`x₀` lies in a
+compact set {lean}`K` form a compact subset of $`C(X, Y)`. -/
 theorem isCompact_setOf_lipschitzWith_apply_mem {X Y : Type*} [PseudoMetricSpace X]
     [MetricSpace Y] [ProperSpace Y] (C : ℝ≥0) (x₀ : X) {K : Set Y}
     (hK : IsCompact K) : IsCompact {f : C(X, Y) | LipschitzWith C f ∧ f x₀ ∈ K} :=
@@ -832,8 +856,8 @@ theorem isCompact_setOf_lipschitzWith_apply_mem {X Y : Type*} [PseudoMetricSpace
 
 variable {Y : Type*} [MetricSpace Y]
 
-/-- The `C`-Lipschitz paths on the unit interval taking value `x` at `t₀` form a compact subset of
-`C(I, Y)` when the closed ball of radius `C` about `x` is compact. -/
+/-- The {name}`C`-Lipschitz paths on the unit interval taking value {lean}`x` at {lean}`t₀` form a
+compact subset of $`C(I, Y)` when the closed ball of radius {name}`C` about {lean}`x` is compact. -/
 theorem isCompact_setOf_lipschitzWith_apply_eq_of_isCompact_closedBall (C : ℝ≥0) (t₀ : I)
     (x : Y) (hx : IsCompact (Metric.closedBall x C)) :
     IsCompact {f : C(I, Y) | LipschitzWith C f ∧ f t₀ = x} := by
@@ -841,8 +865,8 @@ theorem isCompact_setOf_lipschitzWith_apply_eq_of_isCompact_closedBall (C : ℝ�
     isCompact_setOf_lipschitzWith_apply_mem_of_isCompact_cthickening C t₀ isClosed_singleton
       ((Metric.cthickening_singleton x C.val_nonneg).symm ▸ hx)
 
-/-- For a proper target `Y`, the `C`-Lipschitz maps taking value `y` at `x₀` form a compact
-subset of `C(X, Y)`. -/
+/-- For a proper target {lean}`Y`, the {name}`C`-Lipschitz maps taking value {lean}`y` at {lean}`x₀`
+form a compact subset of $`C(X, Y)`. -/
 theorem isCompact_setOf_lipschitzWith_apply_eq {X Y : Type*} [PseudoMetricSpace X]
     [MetricSpace Y] [ProperSpace Y] (C : ℝ≥0) (x₀ : X) (y : Y) :
     IsCompact {f : C(X, Y) | LipschitzWith C f ∧ f x₀ = y} := by

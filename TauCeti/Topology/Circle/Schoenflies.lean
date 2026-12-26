@@ -16,66 +16,72 @@ import TauCeti.Topology.Circle.Arc
 import TauCeti.Topology.Closure
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Path.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Schoenflies theorem in dimension one
 
-M. Brown's generalized Schoenflies theorem says that if `β : Sᵐ⁻¹ × [-1, 1] → Sᵐ` is a topological
-embedding, then the complement of the image `Σ` of its zero slice `Sᵐ⁻¹ × {0}` has exactly two
-components, and the closure of each is homeomorphic to the closed disc `Dᵐ` by a homeomorphism
-carrying its frontier `Σ` onto the boundary sphere `∂Dᵐ`. This file proves the case `m = 1`, which
-is elementary and is treated separately from `m ≥ 2`.
+M. Brown's generalized Schoenflies theorem says that if $`\beta : S^{m-1} \times [-1, 1] \to S^m` is
+a topological embedding, then the complement of the image $`\Sigma` of its zero slice
+$`S^{m-1} \times \{0\}` has exactly two components, and the closure of each is homeomorphic to the
+closed disc $`D^m` by a homeomorphism carrying its frontier $`\Sigma` onto the boundary sphere
+$`\partial D^m`. This file proves the case $`m = 1`, which is elementary and is treated separately
+from $`m \ge 2`.
 
-For `m = 1`, `Σ` is a pair of distinct points `p`, `q` of the circle `S¹`, and the collar is
-irrelevant to the first two conclusions: the complement of `{p, q}` consists of the two open arcs
-between them, and the closure of each is the corresponding closed arc, which is an arc in the sense
-of an injective path from `p` to `q`, hence a closed one-dimensional disc with boundary `{p, q}`
-(`Path.exists_homeomorph_range_closedBall`).
-The open arcs are read off Mathlib's `Circle.path`, which traces the arc from one point to another
-counterclockwise; that they are open, connected and disjoint and cover the complement of `{p, q}` is
-in `TauCeti/Topology/Circle/Arc.lean`. The circle is then transported to the unit sphere
-of any two-dimensional real normed space. The collar does govern how the two sides of `Σ`
-meet the two components: at each point of `S⁰` the two collar arcs lie in different components,
-since otherwise, by invariance of domain, the corresponding point of `Σ` would have a neighbourhood
-missing one component, whose closure contains `Σ`. Unlike for `m ≥ 2`, the two sides
-`β(S⁰ × (0, 1])` and `β(S⁰ × [-1, 0))` of the collar need not lie in different components: each
-side has two pieces, one at each point of `Σ`, and the two pieces of one side may lie in different
-components, so neither side need be contained in a single component.
+For $`m = 1`, $`\Sigma` is a pair of distinct points $`p`, $`q` of the circle $`S^1`, and the collar
+is irrelevant to the first two conclusions: the complement of $`\{p, q\}` consists of the two open
+arcs between them, and the closure of each is the corresponding closed arc, which is an arc in the
+sense of an injective path from $`p` to $`q`, hence a closed one-dimensional disc with boundary
+$`\{p, q\}` ({name}`Path.exists_homeomorph_range_closedBall`). The open arcs are read off Mathlib's
+{name}`Circle.path`, which traces the arc from one point to another counterclockwise; that they are
+open, connected and disjoint and cover the complement of $`\{p, q\}` is in
+{module}`TauCeti.Topology.Circle.Arc`. The circle is then transported to the unit sphere of any
+two-dimensional real normed space. The collar does govern how the two sides of $`\Sigma` meet the
+two components: at each point of $`S^0` the two collar arcs lie in different components, since
+otherwise, by invariance of domain, the corresponding point of $`\Sigma` would have a neighbourhood
+missing one component, whose closure contains $`\Sigma`. Unlike for $`m \ge 2`, the two sides
+$`\beta(S^0 \times (0, 1])` and $`\beta(S^0 \times [-1, 0))` of the collar need not lie in different
+components: each side has two pieces, one at each point of $`\Sigma`, and the two pieces of one side
+may lie in different components, so neither side need be contained in a single component.
 
-The last section states the theorem for an injective map `σ : S⁰ → S¹` with image `Σ`, in terms
-of the connected components of `S¹ ∖ Σ`, of which there are exactly two by the Jordan–Brouwer
-separation theorem (`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`). Being open,
-preconnected and disjoint, the two open arcs between the points of `Σ` are these components
-(`IsPreconnected.connectedComponentIn_union_eq_left`). A homeomorphism of a closed arc onto `D¹`
-carrying `Σ` onto `S⁰` either inverts `σ` or does so after composing with the negation of `D¹`.
-For a bicollar `b` of `σ`, the slice of `b` through a point of the discrete domain `S⁰` is an open
-neighbourhood of a point of `Σ`, and so meets both components. On the unit circle, with `Σ` the
-points at angles `0` and `π`, a bicollar whose angle increases with `t` at the first point and
-decreases with `t` at the second has both positive arcs in the upper half of the circle.
+The last section states the theorem for an injective map $`\sigma : S^0 \to S^1` with image
+$`\Sigma`, in terms of the connected components of $`S^1 \setminus \Sigma`, of which there are
+exactly two by the Jordan–Brouwer separation theorem
+({name}`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`). Being open, preconnected
+and disjoint, the two open arcs between the points of $`\Sigma` are these components
+({name}`IsPreconnected.connectedComponentIn_union_eq_left`). A homeomorphism of a closed arc onto
+$`D^1` carrying $`\Sigma` onto $`S^0` either inverts $`\sigma` or does so after composing with the
+negation of $`D^1`. For a bicollar $`b` of $`\sigma`, the slice of $`b` through a point of the
+discrete domain $`S^0` is an open neighbourhood of a point of $`\Sigma`, and so meets both
+components. On the unit circle, with $`\Sigma` the points at angles $`0` and $`\pi`, a bicollar
+whose angle increases with $`t` at the first point and decreases with $`t` at the second has both
+positive arcs in the upper half of the circle.
 
 ## Main results
 
-* `TauCeti.exists_closure_homeomorph_closedBall_circle` and
-  `TauCeti.exists_closure_homeomorph_closedBall_sphere`: two distinct points cut the circle, or the
-  unit sphere of a two-dimensional real normed space, into two open connected sets whose
-  closures are closed discs bounded by the two points.
-* `TauCeti.exists_closure_homeomorph_closedBall_of_finrank_eq_one`: **the generalized Schoenflies
-  theorem in dimension one**, for a continuous injection `β : S⁰ × [-1, 1] → S¹`, including the
-  position of the collar arcs at each point.
-* `TauCeti.closure_connectedComponentIn_compl_range_of_finrank_eq_one` and
-  `TauCeti.frontier_connectedComponentIn_compl_range_of_finrank_eq_one`: for an injective
-  `σ : S⁰ → S¹` with image `Σ`, the closure of each component `U` of `S¹ ∖ Σ` is `U ∪ Σ`, and its
-  frontier is `Σ`.
-* `TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`: the
-  closure of each component is homeomorphic to `D¹` by a homeomorphism which inverts `σ` on `Σ`
-  and carries exactly `Σ` onto `S⁰`.
-* `TauCeti.IsBicollar.connectedComponentIn_compl_range_ne_of_finrank_eq_one`: for a bicollar `b`
-  of `σ`, the collar arcs `b (x, t)` with `t > 0` and with `t < 0` at each point `σ x` lie in
-  different components.
+* {forward}`TauCeti.exists_closure_homeomorph_closedBall_circle` and
+  {forward}`TauCeti.exists_closure_homeomorph_closedBall_sphere`: two distinct points cut the
+  circle, or the unit sphere of a two-dimensional real normed space, into two open connected sets
+  whose closures are closed discs bounded by the two points.
+* {forward}`TauCeti.exists_closure_homeomorph_closedBall_of_finrank_eq_one`: *the generalized
+  Schoenflies theorem in dimension one*, for a continuous injection
+  $`\beta : S^0 \times [-1, 1] \to S^1`, including the position of the collar arcs at each point.
+* {forward}`TauCeti.closure_connectedComponentIn_compl_range_of_finrank_eq_one` and
+  {forward}`TauCeti.frontier_connectedComponentIn_compl_range_of_finrank_eq_one`: for an injective
+  $`\sigma : S^0 \to S^1` with image $`\Sigma`, the closure of each component $`U` of
+  $`S^1 \setminus \Sigma` is $`U \cup \Sigma`, and its frontier is $`\Sigma`.
+* {forward}`TauCeti.exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one`:
+  the closure of each component is homeomorphic to $`D^1` by a homeomorphism which inverts $`\sigma`
+  on $`\Sigma` and carries exactly $`\Sigma` onto $`S^0`.
+* {forward}`TauCeti.IsBicollar.connectedComponentIn_compl_range_ne_of_finrank_eq_one`: for a
+  bicollar $`b` of $`\sigma`, the collar arcs $`b(x, t)` with $`t > 0` and with $`t < 0` at each
+  point $`\sigma x` lie in different components.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorem 5.
 -/
 
@@ -100,11 +106,11 @@ private theorem closure_path_image_Ioo_homeomorph_closedBall {z w : Circle} (hzw
     (z.path w).exists_homeomorph_range_closedBall (Circle.path_injective_of_ne hzw) hE
   exact ⟨hcl, (Homeomorph.setCongr hcl).trans e, fun y ↦ he (Homeomorph.setCongr hcl y)⟩
 
-/-- **Two points cut the circle into two discs.** The complement of two distinct points `z` and
-`w` of the circle is the union of two disjoint open connected sets, which are therefore its two
-connected components. The closure of each consists of it together with `z` and `w`, and is
-homeomorphic to the closed unit ball of a one-dimensional real normed space by a homeomorphism
-carrying `{z, w}` onto the unit sphere. -/
+/-- *Two points cut the circle into two discs.* The complement of two distinct points {lean}`z` and
+{lean}`w` of the circle is the union of two disjoint open connected sets, which are therefore its
+two connected components. The closure of each consists of it together with {lean}`z` and {lean}`w`,
+and is homeomorphic to the closed unit ball of a one-dimensional real normed space by a
+homeomorphism carrying {lean}`({z, w} : Set Circle)` onto the unit sphere. -/
 theorem exists_closure_homeomorph_closedBall_circle {z w : Circle} (hzw : z ≠ w)
     (hE : finrank ℝ E = 1) :
     ∃ A B : Set Circle, IsOpen A ∧ IsOpen B ∧ IsConnected A ∧ IsConnected B ∧ Disjoint A B ∧
@@ -139,11 +145,11 @@ theorem exists_closure_homeomorph_closedBall_circle {z w : Circle} (hzw : z ≠ 
   · rw [hAcl, ← compl_compl (range _), ← hB, hcompl hdisj hunion]
   · rw [hBcl, ← compl_compl (range _), ← hA, hcompl hdisj.symm (union_comm _ _ ▸ hunion)]
 
-/-- **Two points cut a circle into two discs**, for the unit sphere `S¹` of a two-dimensional real
-normed space: the complement of two distinct points `p` and `q` of `S¹` is the union of two
-disjoint open connected sets, which are therefore its two connected components; the closure of
-each is it together with `p` and `q`, and is homeomorphic to the closed unit ball of a
-one-dimensional real normed space by a homeomorphism carrying `{p, q}` onto the unit sphere. -/
+/-- *Two points cut a circle into two discs*, for the unit sphere $`S^1` of a two-dimensional real
+normed space: the complement of two distinct points {lean}`p` and {lean}`q` of $`S^1` is the union
+of two disjoint open connected sets, which are therefore its two connected components; the closure
+of each is it together with {lean}`p` and {lean}`q`, and is homeomorphic to the closed unit ball of
+a one-dimensional real normed space by a homeomorphism carrying $`\{p, q\}` onto the unit sphere. -/
 theorem exists_closure_homeomorph_closedBall_sphere [NormedSpace ℝ F] (hE : finrank ℝ E = 1)
     (hF : finrank ℝ F = 2) {p q : sphere (0 : F) 1} (hpq : p ≠ q) :
     ∃ A B : Set (sphere (0 : F) 1), IsOpen A ∧ IsOpen B ∧ IsConnected A ∧ IsConnected B ∧
@@ -182,8 +188,9 @@ theorem exists_closure_homeomorph_closedBall_sphere [NormedSpace ℝ F] (hE : fi
 
 omit [NormedSpace ℝ E] in
 /-- The collar clause of the one-dimensional Schoenflies theorem: if the complement of the zero
-slice `Σ` of a continuous injection `β : S⁰ × [-1, 1] → S¹` is split into open sets `A` and `B`
-whose closures add exactly `Σ`, then the two collar arcs at each point lie on different sides. -/
+slice $`\Sigma` of a continuous injection $`\beta : S^0 \times [-1, 1] \to S^1` is split into open
+sets {lean}`A` and {lean}`B` whose closures add exactly $`\Sigma`, then the two collar arcs at each
+point lie on different sides. -/
 private theorem collar_mapsTo [NormedSpace ℝ F] (hF : finrank ℝ F = 2)
     {β : sphere (0 : E) 1 × Icc (-1 : ℝ) 1 → sphere (0 : F) 1} (hβ : Continuous β)
     (hinj : Injective β) {A B : Set (sphere (0 : F) 1)} (hAo : IsOpen A) (hBo : IsOpen B)
@@ -265,20 +272,22 @@ private theorem collar_mapsTo [NormedSpace ℝ F] (hF : finrank ℝ F = 2)
   · exact (not_subset_union_singleton_of_mem_closure hN h0N (hAcl ▸ Or.inr h0S) hdisj.symm
       (fun h ↦ h0AB (Or.inl h)) (hNsub hP hM)).elim
 
-/-- **The generalized Schoenflies theorem in dimension one.** Let `β : S⁰ × [-1, 1] → S¹` be a
-continuous injection, where `S⁰` is the unit sphere of a one-dimensional real normed space `E` and
-`S¹` is the unit sphere of a two-dimensional real normed space, and let `Σ` be the image of
-its zero slice `S⁰ × {0}`, a pair of points. Then:
+/-- *The generalized Schoenflies theorem in dimension one.* Let
+$`\beta : S^0 \times [-1, 1] \to S^1` be a continuous injection, where $`S^0` is the unit sphere of
+a one-dimensional real normed space {lean}`E` and $`S^1` is the unit sphere of a two-dimensional
+real normed space, and let $`\Sigma` be the image of its zero slice $`S^0 \times \{0\}`, a pair of
+points. Then:
 
-* the complement of `Σ` is the union of two disjoint open connected sets `A` and `B`, which are
-  therefore its two connected components;
-* the closure of each of `A` and `B` is it together with `Σ`, and is homeomorphic to the closed
-  unit ball `D¹` of `E` by a homeomorphism carrying its frontier `Σ` onto the unit sphere `∂D¹`;
-* at each point `x` of `S⁰`, one of the two collar arcs `β({x} × (0, 1])` and
-  `β({x} × [-1, 0))` lies in `A` and the other in `B`.
+* the complement of $`\Sigma` is the union of two disjoint open connected sets $`A` and $`B`, which
+  are therefore its two connected components;
+* the closure of each of $`A` and $`B` is it together with $`\Sigma`, and is homeomorphic to the
+  closed unit ball $`D^1` of {lean}`E` by a homeomorphism carrying its frontier $`\Sigma` onto the
+  unit sphere $`\partial D^1`;
+* at each point $`x` of $`S^0`, one of the two collar arcs $`\beta(\{x\} \times (0, 1])` and
+  $`\beta(\{x\} \times [-1, 0))` lies in $`A` and the other in $`B`.
 
-Unlike in higher dimensions, the two sides `β(S⁰ × (0, 1])` and `β(S⁰ × [-1, 0))` of the collar
-need not lie in different components. -/
+Unlike in higher dimensions, the two sides $`\beta(S^0 \times (0, 1])` and
+$`\beta(S^0 \times [-1, 0))` of the collar need not lie in different components. -/
 theorem exists_closure_homeomorph_closedBall_of_finrank_eq_one [NormedSpace ℝ F]
     (hE : finrank ℝ E = 1) (hF : finrank ℝ F = 2)
     {β : sphere (0 : E) 1 × Icc (-1 : ℝ) 1 → sphere (0 : F) 1} (hβ : Continuous β)
@@ -327,15 +336,15 @@ theorem exists_closure_homeomorph_closedBall_of_finrank_eq_one [NormedSpace ℝ 
   exact ⟨A, B, hAo, hBo, hAc, hBc, hdisj, hunion, hAcl, hBcl, eA, eB,
     collar_mapsTo hF hβ hinj hAo hBo hdisj hunion hAcl hBcl⟩
 
-/-! ### The complementary domains of an injective image of `S⁰` -/
+/-! ### The complementary domains of an injective image of $`S^0` -/
 
 section Complement
 
 variable [NormedSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
 
-/-- An open set `A` of the circle which is one of the two complementary arcs of the image of
-`σ`: it is preconnected, its closure adds the image of `σ`, and the closure is a closed `1`-cell
-by a homeomorphism inverting `σ` on its boundary. -/
+/-- An open set {lean}`A` of the circle which is one of the two complementary arcs of the image of
+{lean}`σ`: it is preconnected, its closure adds the image of {lean}`σ`, and the closure is a closed
+$`1`-cell by a homeomorphism inverting {lean}`σ` on its boundary. -/
 private def IsComplementaryArc (σ : sphere (0 : E) 1 → sphere (0 : F) 1)
     (A : Set (sphere (0 : F) 1)) : Prop :=
   IsOpen A ∧ IsPreconnected A ∧ closure A = A ∪ range σ ∧
@@ -343,8 +352,8 @@ private def IsComplementaryArc (σ : sphere (0 : E) 1 → sphere (0 : F) 1)
       ∀ (z : closure A) x, (z : sphere (0 : F) 1) = σ x → (h z : E) = x
 
 /-- The complement of the image of an injective map from the unit sphere of a space of dimension
-`1` into the unit sphere of a space of dimension `2` is the union of two disjoint complementary
-arcs. These are the arcs of `TauCeti.exists_closure_homeomorph_closedBall_sphere`. -/
+$`1` into the unit sphere of a space of dimension $`2` is the union of two disjoint complementary
+arcs. These are the arcs of {name}`TauCeti.exists_closure_homeomorph_closedBall_sphere`. -/
 private theorem exists_isComplementaryArc (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hE : finrank ℝ E = 1) (hσ : Function.Injective σ) :
     ∃ A₁ A₂ : Set (sphere (0 : F) 1), (range σ)ᶜ = A₁ ∪ A₂ ∧ Disjoint A₁ A₂ ∧
@@ -372,8 +381,8 @@ private theorem exists_isComplementaryArc (hEF : finrank ℝ F = finrank ℝ E +
   exact ⟨A, B, hunion.symm, hdisj, ⟨hAo, hAc.isPreconnected, hAcl, hA, hhA⟩,
     ⟨hBo, hBc.isPreconnected, hBcl, hB, hhB⟩⟩
 
-/-- The connected component of a point `y` off the image of `σ` is one of the two complementary
-arcs, and the other arc is the rest of the complement. -/
+/-- The connected component of a point {lean}`y` off the image of {lean}`σ` is one of the two
+complementary arcs, and the other arc is the rest of the complement. -/
 private theorem exists_connectedComponentIn_eq (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hE : finrank ℝ E = 1) (hσ : Function.Injective σ) {y : sphere (0 : F) 1}
     (hy : y ∉ range σ) :
@@ -390,10 +399,10 @@ private theorem exists_connectedComponentIn_eq (hEF : finrank ℝ F = finrank �
       rw [hcompl, h₂.2.1.connectedComponentIn_union_eq_left h₂.1 h₁.1 hdisj.symm hy'], hcompl,
       hdisj.symm, h₂, h₁⟩
 
-/-- **The closure of a complementary domain of two points of a circle.** Let `σ` be an injective
-map from the unit sphere of a real normed space of dimension `1`, a pair of points, into the unit
-sphere of a real normed space of dimension `2`. The closure of each connected component of
-the complement of its image `Σ` adds exactly `Σ`. -/
+/-- *The closure of a complementary domain of two points of a circle.* Let {lean}`σ` be an injective
+map from the unit sphere of a real normed space of dimension $`1`, a pair of points, into the unit
+sphere of a real normed space of dimension $`2`. The closure of each connected component of
+the complement of its image $`\Sigma` adds exactly $`\Sigma`. -/
 theorem closure_connectedComponentIn_compl_range_of_finrank_eq_one
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : finrank ℝ E = 1) (hσ : Function.Injective σ)
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
@@ -402,10 +411,10 @@ theorem closure_connectedComponentIn_compl_range_of_finrank_eq_one
   rw [hA]
   exact hA'.2.2.1
 
-/-- **The frontier of a complementary domain of two points of a circle.** Let `σ` be an injective
-map from the unit sphere of a real normed space of dimension `1` into the unit sphere of a real
-normed space of dimension `2`. Each connected component of the complement of its image `Σ`
-has frontier `Σ`. -/
+/-- *The frontier of a complementary domain of two points of a circle.* Let {lean}`σ` be an
+injective map from the unit sphere of a real normed space of dimension $`1` into the unit sphere of
+a real normed space of dimension $`2`. Each connected component of the complement of its image
+$`\Sigma` has frontier $`\Sigma`. -/
 theorem frontier_connectedComponentIn_compl_range_of_finrank_eq_one
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : finrank ℝ E = 1) (hσ : Function.Injective σ)
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
@@ -415,11 +424,12 @@ theorem frontier_connectedComponentIn_compl_range_of_finrank_eq_one
   rw [hA, hA'.1.frontier_eq, hA'.2.2.1, union_sdiff_left]
   exact (subset_compl_iff_disjoint_left.1 hsub).sdiff_eq_left
 
-/-- **Brown's generalized Schoenflies theorem in dimension `1`.** Let `σ` be an injective map from
-the unit sphere `S⁰` of a real normed space `E` of dimension `1` into the unit sphere `S¹` of a
-real normed space of dimension `2`, with image `Σ`. The closure of each connected component
-of `S¹ ∖ Σ` is homeomorphic to the closed unit ball `D¹` of `E`, by a homeomorphism `h` which
-inverts `σ` on `Σ` and carries exactly `Σ` onto the boundary sphere `S⁰` of `D¹`. -/
+/-- *Brown's generalized Schoenflies theorem in dimension $`1`.* Let {lean}`σ` be an injective map
+from the unit sphere $`S^0` of a real normed space {lean}`E` of dimension $`1` into the unit sphere
+$`S^1` of a real normed space of dimension $`2`, with image $`\Sigma`. The closure of each connected
+component of $`S^1 \setminus \Sigma` is homeomorphic to the closed unit ball $`D^1` of {lean}`E`, by
+a homeomorphism $`h` which inverts {lean}`σ` on $`\Sigma` and carries exactly $`\Sigma` onto the
+boundary sphere $`S^0` of $`D^1`. -/
 theorem exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq_one
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : finrank ℝ E = 1) (hσ : Function.Injective σ)
     {y : sphere (0 : F) 1} (hy : y ∉ range σ) :
@@ -439,15 +449,16 @@ theorem exists_homeomorph_closure_connectedComponentIn_compl_range_of_finrank_eq
     rw [hh z x hx.symm]
     exact x.property
 
-/-- **The collar arcs at a point of a pair in a circle.** Let `b` be a bicollar of a map `σ` from
-the unit sphere `S⁰` of a real normed space of dimension `1` into the unit sphere `S¹` of a real
-normed space of dimension `2`. At each point `σ x`, a point `b (x, s)` with `s > 0` and a
-point `b (x, t)` with `t < 0` lie in different components of the complement of the image of `σ`.
+/-- *The collar arcs at a point of a pair in a circle.* Let {lean}`b` be a bicollar of a map
+{lean}`σ` from the unit sphere $`S^0` of a real normed space of dimension $`1` into the unit sphere
+$`S^1` of a real normed space of dimension $`2`. At each point {lean}`σ x`, a point {lean}`b (x, s)`
+with $`s > 0` and a point {lean}`b (x, t)` with $`t < 0` lie in different components of the
+complement of the image of {lean}`σ`.
 
-Each collar arc at `σ x` lies in a single component
-(`TauCeti.IsBicollar.image_singleton_prod_subset_connectedComponentIn`), and there are exactly
-two components (`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`), so each
-component contains exactly one of the two arcs at `σ x`. -/
+Each collar arc at {lean}`σ x` lies in a single component
+({name}`TauCeti.IsBicollar.image_singleton_prod_subset_connectedComponentIn`), and there are exactly
+two components ({name}`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`), so each
+component contains exactly one of the two arcs at {lean}`σ x`. -/
 theorem IsBicollar.connectedComponentIn_compl_range_ne_of_finrank_eq_one
     {b : sphere (0 : E) 1 × ℝ → sphere (0 : F) 1} (h : IsBicollar σ b)
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hE : finrank ℝ E = 1) (x : sphere (0 : E) 1)

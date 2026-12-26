@@ -9,6 +9,8 @@ public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Basic
 public import TauCeti.Topology.Covering.Degree
 public import TauCeti.Topology.Covering.Proper
 
+set_option doc.verso true
+
 /-!
 # The covering of ineffective arrows
 
@@ -16,19 +18,19 @@ For a quiver with proper source-target map, the source map on closed ineffective
 proper. If the total-arrow space is Hausdorff and source is locally homeomorphic, this restricted
 source map is a covering map.
 
-For topological groupoids, `TauCeti.ineffectiveKernelEquivFiber` identifies each ineffective kernel
-with a source fibre. Its order equals the covering degree and is locally constant on objects and
-the coarse quotient when ineffective arrows are closed. The smooth closedness theorem and
-`TauCeti.isLocallyConstant_card_ineffectiveKernel` are in
-`TauCeti.Geometry.Manifold.Etale.IneffectiveKernel`.
+For topological groupoids, {name}`TauCeti.ineffectiveKernelEquivFiber` identifies each ineffective
+kernel with a source fibre. Its order equals the covering degree and is locally constant on objects
+and the coarse quotient when ineffective arrows are closed. The smooth closedness theorem and
+{name (scope := "TauCeti.Geometry.Manifold.Etale.IneffectiveKernel")}`TauCeti.isLocallyConstant_card_ineffectiveKernel`
+are in {module -checked}`TauCeti.Geometry.Manifold.Etale.IneffectiveKernel`.
 
 Closedness is a separate hypothesis here: it need not hold for arbitrary topological étale
 groupoids.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public noncomputable section

@@ -12,6 +12,9 @@ public import TauCeti.Analysis.Normed.Order.PositiveLinearMap
 public import TauCeti.MeasureTheory.Integral.AddContent
 public import TauCeti.MeasureTheory.Measure.AddContent.Basic
 public import TauCeti.Topology.ContinuousMap.Bounded.SimpleFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals on bounded functions and contents on all subsets
@@ -20,44 +23,46 @@ On a discrete space, applying a linear functional to characteristic functions gi
 content on all subsets. It is nonnegative when the functional is positive, and its total mass is
 the functional's value at one.
 
-Conversely, every nonnegative real content `ν` on all subsets of a discrete space `X` arises in
-this way from exactly one positive linear functional on `X →ᵇ ℝ`. A finite-valued function `f` is
-integrated by the finite sum `∑ c, c * ν {x | f x = c}`. These sums are bounded by `ν univ` times
-the supremum norm, and finite-valued functions are uniformly dense among bounded functions, so the
-integral extends uniquely by continuity. The extension is positive because it has norm at most its
-value `ν univ` at the constant one. This is the correspondence between means and finitely additive
-probabilities; neither side involves countable additivity.
+Conversely, every nonnegative real content $`\nu` on all subsets of a discrete space $`X` arises in
+this way from exactly one positive linear functional on the bounded continuous functions
+$`X \to \mathbb{R}`. A finite-valued function $`f` is integrated by the finite sum
+$`\sum_c c \cdot \nu(\{x \mid f(x) = c\})`. These sums are bounded by $`\nu(\operatorname{univ})`
+times the supremum norm, and finite-valued functions are uniformly dense among bounded functions, so
+the integral extends uniquely by continuity. The extension is positive because it has norm at most
+its value $`\nu(\operatorname{univ})` at the constant one. This is the correspondence between means
+and finitely additive probabilities; neither side involves countable additivity.
 
 We use Mathlib's bounded continuous characteristic functions, with a small API for clopen sets
 that also applies without discreteness. The finite sums are
-`MeasureTheory.AddContent.integralSimple`, the density of finite-valued functions is
-`MeasureTheory.SimpleFunc.denseRange_toBoundedContinuousFunction`, and the extension is
-`LinearMap.extendOfNorm`.
+{name}`MeasureTheory.AddContent.integralSimple`, the density of finite-valued functions is
+{name}`MeasureTheory.SimpleFunc.denseRange_toBoundedContinuousFunction`, and the extension is
+{name}`LinearMap.extendOfNorm`.
 
 ## Main definitions
 
-* `LinearMap.toAddContent`: the real content `s ↦ m (indicator s)` of a linear functional `m`.
-* `PositiveLinearMap.addContentEquiv`: positive linear functionals on bounded functions on a
-  discrete space correspond to nonnegative real contents on all subsets.
+* {forward}`LinearMap.toAddContent`: the real content $`s \mapsto m(\operatorname{indicator}(s))` of
+  a linear functional $`m`.
+* {forward}`PositiveLinearMap.addContentEquiv`: positive linear functionals on bounded functions on
+  a discrete space correspond to nonnegative real contents on all subsets.
 
 ## Main results
 
-* `PositiveLinearMap.addContentEquiv_symm_apply_indicator`: the functional associated to a content
-  `ν` takes the value `ν s` at the characteristic function of `s`.
-* `LinearMap.toAddContent_comp_compContinuousₗ` and
-  `PositiveLinearMap.addContentEquiv_symm_mapNonneg` (pointwise:
-  `PositiveLinearMap.addContentEquiv_symm_mapNonneg_apply`): the correspondence is natural,
-  precomposition with a map `r` of discrete spaces matching the pushforward of contents along `r`.
-* `PositiveLinearMap.forall_apply_compContinuous_smul_iff_toAddContent_smul`: for a group action,
-  a positive functional is invariant under translation of functions exactly when its content is
-  invariant under translation of sets.
-* `PositiveLinearMap.map_eq_zero_of_finite_support_of_indicator_singleton_eq`: on an infinite
-  discrete space, a positive functional taking the same value at the characteristic functions of
-  all points vanishes on finitely supported functions.
+* {forward}`PositiveLinearMap.addContentEquiv_symm_apply_indicator`: the functional associated to a
+  content $`\nu` takes the value $`\nu s` at the characteristic function of $`s`.
+* {forward}`LinearMap.toAddContent_comp_compContinuousₗ` and
+  {forward}`PositiveLinearMap.addContentEquiv_symm_mapNonneg` (pointwise:
+  {forward}`PositiveLinearMap.addContentEquiv_symm_mapNonneg_apply`): the correspondence is natural,
+  precomposition with a map $`r` of discrete spaces matching the pushforward of contents along $`r`.
+* {forward}`PositiveLinearMap.forall_apply_compContinuous_smul_iff_toAddContent_smul`: for a group
+  action, a positive functional is invariant under translation of functions exactly when its content
+  is invariant under translation of sets.
+* {forward}`PositiveLinearMap.map_eq_zero_of_finite_support_of_indicator_singleton_eq`: on an
+  infinite discrete space, a positive functional taking the same value at the characteristic
+  functions of all points vanishes on finitely supported functions.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Theorem 1.15.
+* A. Garrido, _An introduction to amenable groups_, Theorem 1.15.
 -/
 
 public section
@@ -180,18 +185,19 @@ section ofAddContent
 
 /-! ### Integration against a nonnegative content
 
-A nonnegative real content `ν` on all subsets of `X` is integrated first on finite-valued
-functions, by `∑ c, c * ν {x | f x = c}`, and then on all bounded functions by uniform
-approximation. For the finite sums we use `AddContent.integralSimple`, with every subset
-measurable. -/
+A nonnegative real content $`\nu` on all subsets of $`X` is integrated first on finite-valued
+functions, by $`\sum_c c \cdot \nu(\{x \mid f(x) = c\})`, and then on all bounded functions by
+uniform approximation. For the finite sums we use {name}`AddContent.integralSimple`, with every
+subset measurable. -/
 
-/-- Every subset is measurable, so every finite-valued function on `X` is a simple function. -/
+/-- Every subset is measurable, so every finite-valued function on {lean}`X` is a simple function.
+-/
 private local instance : MeasurableSpace X := ⊤
 
 variable (ν : AddContent ℝ (univ : Set (Set X)))
 
-/-- The integral of bounded functions against `ν`, extending `AddContent.integralSimple` by
-continuity. It is meaningful when `ν` is nonnegative. -/
+/-- The integral of bounded functions against {lean}`ν`, extending {name}`AddContent.integralSimple`
+by continuity. It is meaningful when {lean}`ν` is nonnegative. -/
 private def integral : (X →ᵇ ℝ) →L[ℝ] ℝ :=
   (ν.integralSimple isSetRing_univ fun _ _ => mem_univ _).extendOfNorm
     (SimpleFunc.toBoundedContinuousFunctionLinearMap ℝ)
@@ -282,8 +288,8 @@ theorem coe_addContentEquiv_apply (m : (X →ᵇ ℝ) →ₚ[ℝ] ℝ) :
     (addContentEquiv X m : AddContent ℝ (univ : Set (Set X))) = m.toLinearMap.toAddContent :=
   (rfl)
 
-/-- The functional associated to a content takes the value `ν s` at the characteristic
-function of `s`. -/
+/-- The functional associated to a content takes the value $`\nu s` at the characteristic
+function of {lean}`s`. -/
 @[simp]
 theorem addContentEquiv_symm_apply_indicator
     (ν : {ν : AddContent ℝ (univ : Set (Set X)) // ∀ s, 0 ≤ ν s}) (s : Set X) :
@@ -302,9 +308,10 @@ end PositiveLinearMap
 
 /-! ### Naturality and equivariance
 
-Precomposition with a map `r : X → Y` of discrete spaces corresponds to pushing contents forward
-along `r`. In particular, for an action of a group `Γ` on `X`, a positive functional is invariant
-under `f ↦ f (γ⁻¹ • ·)` exactly when its content is invariant under translation of sets. -/
+Precomposition with a map $`r : X \to Y` of discrete spaces corresponds to pushing contents forward
+along $`r`. In particular, for an action of a group $`\Gamma` on $`X`, a positive functional is
+invariant under $`f \mapsto f (\gamma^{-1} \cdot \cdot)` exactly when its content is invariant under
+translation of sets. -/
 
 section Naturality
 
@@ -313,8 +320,8 @@ open scoped Pointwise
 variable {X Y : Type*} [TopologicalSpace X] [DiscreteTopology X] [TopologicalSpace Y]
   [DiscreteTopology Y]
 
-/-- Precomposing a functional with a map `r` of discrete spaces pushes its content forward
-along `r`. -/
+/-- Precomposing a functional with a map {lean}`r` of discrete spaces pushes its content forward
+along {lean}`r`. -/
 @[simp]
 theorem LinearMap.toAddContent_comp_compContinuousₗ (m : (X →ᵇ ℝ) →ₗ[ℝ] ℝ) (r : X → Y) :
     (m ∘ₗ BoundedContinuousFunction.compContinuousₗ ℝ ℝ
@@ -325,9 +332,9 @@ theorem LinearMap.toAddContent_comp_compContinuousₗ (m : (X →ᵇ ℝ) →ₗ
 
 namespace PositiveLinearMap
 
-/-- **Naturality of the correspondence between functionals and contents.** The functional
-associated to the pushforward of a content `ν` along a map `r` of discrete spaces is the
-functional associated to `ν` composed with precomposition by `r`. -/
+/-- *Naturality of the correspondence between functionals and contents.* The functional
+associated to the pushforward of a content {lean}`ν` along a map {lean}`r` of discrete spaces is the
+functional associated to {lean}`ν` composed with precomposition by {lean}`r`. -/
 theorem addContentEquiv_symm_mapNonneg
     (ν : {ν : AddContent ℝ (univ : Set (Set X)) // ∀ s, 0 ≤ ν s}) (r : X → Y) :
     (addContentEquiv Y).symm (AddContent.mapNonneg r ν) =
@@ -339,8 +346,9 @@ theorem addContentEquiv_symm_mapNonneg
   rw [coe_addContentEquiv_apply] at hν
   simp [hν]
 
-/-- The functional associated to the pushforward of a content `ν` along a map `r` of discrete
-spaces integrates `f` as the functional associated to `ν` integrates `f ∘ r`. -/
+/-- The functional associated to the pushforward of a content {lean}`ν` along a map {lean}`r` of
+discrete spaces integrates {lean}`f` as the functional associated to {lean}`ν` integrates
+$`f \circ r`. -/
 @[simp]
 theorem addContentEquiv_symm_mapNonneg_apply
     (ν : {ν : AddContent ℝ (univ : Set (Set X)) // ∀ s, 0 ≤ ν s}) (r : X → Y) (f : Y →ᵇ ℝ) :
@@ -350,10 +358,10 @@ theorem addContentEquiv_symm_mapNonneg_apply
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ X]
 
-/-- **Equivariance of the correspondence between functionals and contents.** For an action of a
-group `Γ` on a discrete space `X`, a positive functional on `X →ᵇ ℝ` is invariant under
-`f ↦ f (γ⁻¹ • ·)` for every `γ` exactly when its content is invariant under translation of sets
-by every `γ`. -/
+/-- *Equivariance of the correspondence between functionals and contents.* For an action of a group
+{lean}`Γ` on a discrete space {lean}`X`, a positive functional on {lean}`X →ᵇ ℝ` is invariant under
+$`f \mapsto f (\gamma^{-1} \cdot \cdot)` for every $`\gamma` exactly when its content is invariant
+under translation of sets by every $`\gamma`. -/
 theorem forall_apply_compContinuous_smul_iff_toAddContent_smul
     (m : (X →ᵇ ℝ) →ₚ[ℝ] ℝ) :
     (∀ (γ : Γ) (f : X →ᵇ ℝ),

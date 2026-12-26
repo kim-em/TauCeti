@@ -9,39 +9,44 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.SetTheory.Cardinal.Continuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second countability and cardinality
 
-A second-countable `T₀` space has at most continuum many points, since a point is determined by
+A second-countable $`T_0` space has at most continuum many points, since a point is determined by
 the basic open sets containing it. An open-cover criterion also establishes second countability
 of a preconnected space from second-countable pieces with countably many neighbours.
 
 ## Main results
 
-* `Subtype.instSecondCountableTopology`: every subtype `Subtype p` of a second-countable space is
-  second countable, covering `SetLike` carriers as well as `Set` subtypes.
-* `TauCeti.secondCountableTopology_of_isOpen_cover`: a preconnected space covered by open
+* {forward}`Subtype.instSecondCountableTopology`: every subtype {forward_lean}`Subtype p` of a
+  second-countable space is second countable, covering {name}`SetLike` carriers as well as
+  {name}`Set` subtypes.
+* {forward}`TauCeti.secondCountableTopology_of_isOpen_cover`: a preconnected space covered by open
   second-countable subsets, each meeting only countably many cover members, is second countable.
-* `TauCeti.secondCountableTopology_union`: the union of two open second-countable subsets is
-  second countable.
-* `TauCeti.secondCountableTopology_of_preimage_isOpen_cover`: a preconnected space mapping into a
-  second-countable space whose image is covered by open sets with preimages covered by pairwise
-  disjoint open second-countable pieces is second countable.
-* `WellFounded.countable_range_min_of_isOpen_cover`: a least-index choice in a well-ordered open
-  cover takes countably many values on any second-countable subset of the union.
-* `TauCeti.mk_le_continuum_of_secondCountableTopology`: a second-countable `T₀` space has at most
-  `𝔠` points; in particular so does every Polish space.
-* `Pairwise.lift_mk_le_of_isOpen_disjoint_of_denseRange`: a pairwise disjoint family of nonempty
-  open sets has cardinality at most that of any dense-range index type.
-* `countable_setOf_eventually_nhdsNE_of_asymm`: a countable basis bounds the number of
-  points where an asymmetric relation holds against all sufficiently close distinct points.
+* {forward}`TauCeti.secondCountableTopology_union`: the union of two open second-countable subsets
+  is second countable.
+* {forward}`TauCeti.secondCountableTopology_of_preimage_isOpen_cover`: a preconnected space mapping
+  into a second-countable space whose image is covered by open sets with preimages covered by
+  pairwise disjoint open second-countable pieces is second countable.
+* {forward}`WellFounded.countable_range_min_of_isOpen_cover`: a least-index choice in a well-ordered
+  open cover takes countably many values on any second-countable subset of the union.
+* {forward}`TauCeti.mk_le_continuum_of_secondCountableTopology`: a second-countable $`T_0` space has
+  at most $`\mathfrak{c}` points; in particular so does every Polish space.
+* {forward}`Pairwise.lift_mk_le_of_isOpen_disjoint_of_denseRange`: a pairwise disjoint family of
+  nonempty open sets has cardinality at most that of any dense-range index type.
+* {forward (full := TauCeti.countable_setOf_eventually_nhdsNE_of_asymm)}`countable_setOf_eventually_nhdsNE_of_asymm`:
+  a countable basis bounds the number of points where an asymmetric relation holds against all
+  sufficiently close distinct points.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Corollary 6.3.
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 4.40, for the open-cover chain argument.
 -/
 
@@ -53,8 +58,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For an asymmetric relation `r` on a second-countable space, there are only countably many
-points `x` such that `r y x` holds for all sufficiently close `y ≠ x`. -/
+/-- For an asymmetric relation {lean}`r` on a second-countable space, there are only countably many
+points $`x` such that $`r(y, x)` holds for all sufficiently close $`y \ne x`. -/
 theorem countable_setOf_eventually_nhdsNE_of_asymm {α : Type*} [TopologicalSpace α]
     [SecondCountableTopology α] (r : α → α → Prop) [Std.Asymm r] :
     {x | ∀ᶠ y in 𝓝[≠] x, r y x}.Countable := by
@@ -95,9 +100,9 @@ theorem _root_.Pairwise.lift_mk_le_of_isOpen_disjoint_of_denseRange
 
 namespace TauCeti
 
-/-- **A second-countable `T₀` space has at most continuum many points.** A point is determined
-by the members of a countable basis containing it. In particular a Polish space has at most `𝔠`
-points. -/
+/-- *A second-countable $`T_0` space has at most continuum many points.* A point is determined by
+the members of a countable basis containing it. In particular a Polish space has at most
+$`\mathfrak{c}` points. -/
 theorem mk_le_continuum_of_secondCountableTopology (X : Type u) [TopologicalSpace X]
     [SecondCountableTopology X] [T0Space X] : #X ≤ 𝔠 := by
   obtain ⟨b, hbc, hb⟩ := exists_countable_basis X
@@ -111,7 +116,7 @@ theorem mk_le_continuum_of_secondCountableTopology (X : Type u) [TopologicalSpac
 
 variable {E : Type*} [TopologicalSpace E]
 
-/-- Let `V` be a cover of a preconnected space by open second-countable subsets, each of which
+/-- Let {lean}`V` be a cover of a preconnected space by open second-countable subsets, each of which
 meets only countably many members of the cover. Then the space is second countable. -/
 theorem secondCountableTopology_of_isOpen_cover [PreconnectedSpace E] {ι : Type*}
     (V : ι → Set E) (hVo : ∀ i, IsOpen (V i)) (hcover : ⋃ i, V i = Set.univ)
@@ -148,10 +153,10 @@ theorem secondCountableTopology_of_isOpen_cover [PreconnectedSpace E] {ι : Type
   exact secondCountableTopology_of_countable_cover (U := fun a : R ↦ V a) (fun a ↦ hVo a)
     (by rw [← hWu, hW, biUnion_eq_iUnion])
 
-/-- Let `f : E → X` map a preconnected space `E` into a second-countable space `X`. Suppose `U` is a
-family of open sets in `X` covering `range f`, and for each `i` the preimage `f ⁻¹' U i` is covered
-by a pairwise disjoint family `S i` of open second-countable subsets of `E`. Then `E` is second
-countable. -/
+/-- Let $`f : E \to X` map a preconnected space {lean}`E` into a second-countable space {lean}`X`.
+Suppose {lean}`U` is a family of open sets in {lean}`X` covering {lean}`range f`, and for each $`i`
+the preimage $`f^{-1}(U(i))` is covered by a pairwise disjoint family $`S(i)` of open
+second-countable subsets of {lean}`E`. Then {lean}`E` is second countable. -/
 theorem secondCountableTopology_of_preimage_isOpen_cover [PreconnectedSpace E]
     {X : Type*} [TopologicalSpace X] [SecondCountableTopology X]
     {ι : Type*} {κ : ι → Type*} (f : E → X)
@@ -202,9 +207,9 @@ theorem secondCountableTopology_union {X : Type*} [TopologicalSpace X] {s t : Se
     (fun b ↦ by cases b <;> exact IsOpen.preimage continuous_subtypeVal ‹_›) ?_
   rw [← union_eq_iUnion, ← preimage_union, Subtype.coe_preimage_self]
 
-/-- Let `V` be an open cover, indexed by a well-founded trichotomous order, of a subset `t` of
-`X` that is second countable in the subspace topology. Choosing for each point of `t` the least
-index of a cover member containing it takes only countably many values. -/
+/-- Let {lean}`V` be an open cover, indexed by a well-founded trichotomous order, of a subset
+{lean}`t` of {lean}`X` that is second countable in the subspace topology. Choosing for each point of
+{lean}`t` the least index of a cover member containing it takes only countably many values. -/
 theorem _root_.WellFounded.countable_range_min_of_isOpen_cover {X ι : Type*} [TopologicalSpace X]
     {r : ι → ι → Prop} [Std.Trichotomous r] (wf : WellFounded r) {V : ι → Set X}
     (hV : ∀ i, IsOpen (V i)) {t : Set X} [SecondCountableTopology t] (ht : t ⊆ ⋃ i, V i) :

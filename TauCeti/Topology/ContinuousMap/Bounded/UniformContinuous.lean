@@ -8,15 +8,18 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded uniformly continuous functions
 
-`BoundedContinuousFunction.uniformContinuousSubmodule` is the closed vector subspace of bounded
-continuous functions consisting of uniformly continuous functions. Its norm is the inherited
+{forward}`BoundedContinuousFunction.uniformContinuousSubmodule` is the closed vector subspace of
+bounded continuous functions consisting of uniformly continuous functions. Its norm is the inherited
 supremum norm, and its carrier is a Banach space whenever the target is complete. This is the
-natural space for initial data whose diffusion evolution attains its trace in supremum norm;
-bounded continuity alone does not imply uniform attainment on a noncompact domain.
+natural space for initial data whose diffusion evolution attains its trace in supremum norm; bounded
+continuity alone does not imply uniform attainment on a noncompact domain.
 -/
 
 public section
@@ -34,7 +37,7 @@ theorem isClosed_setOf_uniformContinuous [PseudoMetricSpace F] :
     (Filter.Eventually.of_forall hf).frequently
 
 /-- The closed vector subspace of bounded uniformly continuous functions, with the inherited
-supremum norm. Its carrier is complete when `F` is complete. -/
+supremum norm. Its carrier is complete when {lean}`F` is complete. -/
 def uniformContinuousSubmodule (𝕜 X F : Type*) [NormedField 𝕜] [UniformSpace X]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] : ClosedSubmodule 𝕜 (X →ᵇ F) where
   carrier := {f | UniformContinuous f}

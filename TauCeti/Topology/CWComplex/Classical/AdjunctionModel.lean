@@ -11,81 +11,91 @@ public import TauCeti.Topology.CWComplex.Classical.Image
 public import TauCeti.Topology.CWComplex.Classical.Trans
 import TauCeti.Topology.CWComplex.Classical.Sphere.CellularApproximation
 import TauCeti.Topology.Homotopy.Extension.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CW models of cell attachments
 
-Let `W` be a CW complex and let `b i : ∂Dⁿⁱ → W` be a family of maps of the boundary spheres of
-disks into `W`. If each `b i` lands in the skeleton `skeletonLT W (n i)`, the union of the cells of
-`W` of dimension less than `n i`, then the space `W ∪_b ⨆ᵢ Dⁿⁱ` obtained by attaching the disks
-along the `b i` is again a CW complex (`TauCeti.sigmaDiskAdjunctionCWComplex`). Its `m`-cells are
-the `m`-cells of `W` together with the indices `i` with `n i = m`
-(`TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`). The cells of `W` keep their characteristic
-maps, followed by the closed embedding of `W` into the adjunction space
-(`TauCeti.sigmaDiskAdjunctionCWComplex_map_inl`), and the new cells have the characteristic maps
-of the disks (`TauCeti.sigmaDiskAdjunctionCWComplex_map_inr`), which on the boundary sphere of the
-`i`-th disk are `b i` (`TauCeti.sigmaDiskAdjunctionCWComplex_map_inr_diskBoundaryInclusion`). The
-image of `W` is a subcomplex, made of the cells of `W` (`TauCeti.sigmaDiskAdjunctionSubcomplex`).
+Let $`W` be a CW complex and let $`b i : \partial D^{ni} \to W` be a family of maps of the boundary
+spheres of disks into $`W`. If each $`b(i)` lands in the skeleton
+$`\operatorname{skeletonLT}(W, n(i))`, the union of the cells of $`W` of dimension less than
+$`n(i)`, then the space $`W \cup_b \bigsqcup_i D^{ni}` obtained by attaching the disks along the
+$`b(i)` is again a CW complex ({forward}`TauCeti.sigmaDiskAdjunctionCWComplex`). Its $`m`-cells are
+the $`m`-cells of $`W` together with the indices $`i` with $`n(i) = m`
+({forward}`TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`). The cells of $`W` keep their
+characteristic maps, followed by the closed embedding of $`W` into the adjunction space
+({forward}`TauCeti.sigmaDiskAdjunctionCWComplex_map_inl`), and the new cells have the characteristic
+maps of the disks ({forward}`TauCeti.sigmaDiskAdjunctionCWComplex_map_inr`), which on the boundary
+sphere of the $`i`-th disk are $`b(i)`
+({forward}`TauCeti.sigmaDiskAdjunctionCWComplex_map_inr_diskBoundaryInclusion`). The image of $`W`
+is a subcomplex, made of the cells of $`W` ({forward}`TauCeti.sigmaDiskAdjunctionSubcomplex`).
 Attaching finitely many cells to a finite CW complex gives a finite CW complex
-(`TauCeti.finite_sigmaDiskAdjunctionCWComplex`).
-More generally, if `W` is a CW complex relative to a base `D` and each `b i` lands in the relative
-skeleton `skeletonLT W (n i)`, which contains `D`, then `W ∪_b ⨆ᵢ Dⁿⁱ` is a CW complex relative to
-the image of `D`, with the same cells (`TauCeti.sigmaDiskAdjunctionRelCWComplex`).
+({forward}`TauCeti.finite_sigmaDiskAdjunctionCWComplex`). More generally, if $`W` is a CW complex
+relative to a base $`D` and each $`b(i)` lands in the relative skeleton
+$`\operatorname{skeletonLT}(W, n(i))`, which contains $`D`, then $`W \cup_b \bigsqcup_i D^{ni}` is a
+CW complex relative to the image of $`D`, with the same cells
+({forward}`TauCeti.sigmaDiskAdjunctionRelCWComplex`).
 
 These structures are the gluing of a relative CW complex to a CW complex along a cellular map
-(`CategoryTheory.IsPushout.relCWComplexOfMapsToSkeletonLT`,
-`CategoryTheory.IsPushout.cwComplexOfMapsToSkeletonLT`), applied to the disjoint union of the
-disks: the boundary of the cell of the `i`-th
-disk is its boundary sphere, which `b i` maps into `skeletonLT W (n i)`.
+({name}`CategoryTheory.IsPushout.relCWComplexOfMapsToSkeletonLT`,
+{name}`CategoryTheory.IsPushout.cwComplexOfMapsToSkeletonLT`), applied to the disjoint union of the
+disks: the boundary of the cell of the $`i`-th
+disk is its boundary sphere, which $`b(i)` maps into $`\operatorname{skeletonLT}(W, n(i))`.
 
 Every map of a sphere into a CW complex, or a relative CW complex, can be moved into the required
-skeleton by a homotopy
-(`ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`), by cellular approximation for
-the CW structure of the sphere with one `0`-cell and one top cell. Since attaching along homotopic
-maps, or to homotopy equivalent spaces, does not change the homotopy type, this gives CW models of
-cell attachments: if `h : W ≃ₕ Z` is a homotopy equivalence from a CW complex to a space `Z`, and
-`a i : ∂Dⁿⁱ → Z` are attaching maps, then there are attaching maps `b i` into the skeleta of `W`,
-with `h ∘ b i` homotopic to `a i`, and a homotopy equivalence `W ∪_b ⨆ᵢ Dⁿⁱ ≃ₕ Z ∪_a ⨆ᵢ Dⁿⁱ`
-which is `h` on `W` (`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`). So
-the attachment `Z ∪_a ⨆ᵢ Dⁿⁱ` has a CW model whose cells are the cells of the given model of `Z`,
-with their characteristic maps, and one new `n i`-cell for each `i`. The same holds for a model
-`W` which is a CW complex relative to a base `D`. Iterating this is how a space built by successive
-cell attachments, such as the sublevels of a Morse function across their critical levels, receives
-a CW model, or a relative CW model over its first stage.
+skeleton by a homotopy ({name}`ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`), by
+cellular approximation for the CW structure of the sphere with one $`0`-cell and one top cell. Since
+attaching along homotopic maps, or to homotopy equivalent spaces, does not change the homotopy type,
+this gives CW models of cell attachments: if $`h : W \simeq_h Z` is a homotopy equivalence from a CW
+complex to a space $`Z`, and $`a i : \partial D^{ni} \to Z` are attaching maps, then there are
+attaching maps $`b(i)` into the skeleta of $`W`, with $`h \circ b i` homotopic to $`a(i)`, and a
+homotopy equivalence $`W \cup_b \bigsqcup_i D^{ni} \simeq_h Z \cup_a \bigsqcup_i D^{ni}` which is
+$`h` on $`W` ({forward}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`). So
+the attachment $`Z \cup_a \bigsqcup_i D^{ni}` has a CW model whose cells are the cells of the given
+model of $`Z`, with their characteristic maps, and one new $`n(i)`-cell for each $`i`. The same
+holds for a model $`W` which is a CW complex relative to a base $`D`. Iterating this is how a space
+built by successive cell attachments, such as the sublevels of a Morse function across their
+critical levels, receives a CW model, or a relative CW model over its first stage.
 
-Such attachments are often built in `TopCat` as the pushout of `∐ᵢ a i : ∐ᵢ ∂Dⁿⁱ ⟶ Z` along the
-coproduct of the boundary inclusions `∐ᵢ ∂Dⁿⁱ ⟶ ∐ᵢ Dⁿⁱ`. That pushout is homeomorphic to the
-adjunction space `Z ∪_a ⨆ᵢ Dⁿⁱ` used here, compatibly with the inclusions of `Z` and of the disks
-(`TauCeti.sigmaDiskAdjunctionIsoPushout`).
+Such attachments are often built in {name}`TopCat` as the pushout of
+$`\coprod_i a(i) : \coprod_i \partial D^{ni} \to Z` along the coproduct of the boundary inclusions
+$`\coprod_i \partial D^{ni} \to \coprod_i D^{ni}`. That pushout is homeomorphic to the adjunction
+space $`Z \cup_a \bigsqcup_i D^{ni}` used here, compatibly with the inclusions of $`Z` and of the
+disks ({forward}`TauCeti.sigmaDiskAdjunctionIsoPushout`).
 
-The homotopy equivalence composes the change of base along `h`
-(`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_relCWAdjunctionSpace`) with the reattachment
-along a homotopy `h ∘ b ≃ a` (`CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`).
+The homotopy equivalence composes the change of base along $`h`
+({name}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_relCWAdjunctionSpace`) with the
+reattachment along a homotopy $`h \circ b \simeq a`
+({name}`CategoryTheory.IsPushout.exists_homotopicRel_id_of_homotopy`).
 
 ## Main definitions
 
-* `TauCeti.sigmaDiskAdjunctionCWComplex`: the CW structure on `W ∪_b ⨆ᵢ Dⁿⁱ`.
-* `TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`: its `m`-cells are those of `W` and the indices
-  `i` with `n i = m`.
-* `TauCeti.sigmaDiskAdjunctionRelCWComplex` and `TauCeti.sigmaDiskAdjunctionRelCWComplexCellEquiv`:
-  the same for a CW complex `W` relative to a base `D`, giving a CW complex relative to the image of
-  `D`.
-* `TauCeti.sigmaDiskAdjunctionSubcomplex`: `W` as a subcomplex of `W ∪_b ⨆ᵢ Dⁿⁱ`.
-* `TauCeti.sigmaDiskAdjunctionIsoPushout`: `Z ∪_a ⨆ᵢ Dⁿⁱ` is the pushout of `∐ᵢ a i` along
-  `∐ᵢ ∂Dⁿⁱ ⟶ ∐ᵢ Dⁿⁱ`.
+* {forward}`TauCeti.sigmaDiskAdjunctionCWComplex`: the CW structure on
+  $`W \cup_b \bigsqcup_i D^{ni}`.
+* {forward}`TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`: its $`m`-cells are those of $`W` and the
+  indices $`i` with $`n(i) = m`.
+* {forward}`TauCeti.sigmaDiskAdjunctionRelCWComplex` and
+  {forward}`TauCeti.sigmaDiskAdjunctionRelCWComplexCellEquiv`: the same for a CW complex $`W`
+  relative to a base $`D`, giving a CW complex relative to the image of $`D`.
+* {forward}`TauCeti.sigmaDiskAdjunctionSubcomplex`: $`W` as a subcomplex of
+  $`W \cup_b \bigsqcup_i D^{ni}`.
+* {forward}`TauCeti.sigmaDiskAdjunctionIsoPushout`: $`Z \cup_a \bigsqcup_i D^{ni}` is the pushout of
+  $`\coprod_i a(i)` along $`\coprod_i \partial D^{ni} \to \coprod_i D^{ni}`.
 
 ## Main results
 
-* `TauCeti.finite_sigmaDiskAdjunctionCWComplex`: attaching finitely many cells to a finite CW
-  complex gives a finite CW complex.
-* `ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`: **CW models of cell
-  attachments.**
+* {forward}`TauCeti.finite_sigmaDiskAdjunctionCWComplex`: attaching finitely many cells to a finite
+  CW complex gives a finite CW complex.
+* {forward}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`: *CW models of
+  cell attachments.*
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.18, and Section 4.1, Theorem 4.8 (cellular approximation).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemmas 3.6 and 3.7 and the proof of Theorem 3.5, where cells attached to a space are moved by
   cellular approximation onto a CW model.
 -/
@@ -113,9 +123,10 @@ variable {D : Set W} [RelCWComplex (univ : Set W) D]
 
 variable (b : ∀ i, C(TopCat.diskBoundary.{u} (n i), W))
 
-/-- The part in the boundary spheres of the boundary of an `m`-cell of the disjoint union of disks
-is sent by the attaching map `TauCeti.sigmaDiskAttachingMap b` into `skeletonLT W m`, if each `b i`
-lands in `skeletonLT W (n i)`. -/
+/-- The part in the boundary spheres of the boundary of an {lean}`m`-cell of the disjoint union of
+disks is sent by the attaching map {lean}`TauCeti.sigmaDiskAttachingMap b` into
+$`\operatorname{skeletonLT}(W, m)`, if each $`b(i)` lands in $`\operatorname{skeletonLT}(W, n(i))`.
+-/
 private theorem sigmaDiskAttachingMap_mem_skeletonLT
     (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Set W) (n i) : Set W)) (m : ℕ)
     (c : cell (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))) m)
@@ -130,8 +141,8 @@ private theorem sigmaDiskAttachingMap_mem_skeletonLT
   exact hb s.1 s.2
 
 omit [T2Space W] in
-/-- The characteristic map of the cell of the `i`-th disk, followed by the map of the disjoint union
-of the disks into the adjunction space `W ∪_b ⨆ᵢ Dⁿⁱ`. -/
+/-- The characteristic map of the cell of the {lean}`i`-th disk, followed by the map of the disjoint
+union of the disks into the adjunction space $`W \cup_b \bigsqcup_i D^{ni}`. -/
 private theorem pushout_inl_map_sigmaDiskRelCWComplexCellEquiv_symm (i : ι)
     (x : closedBall (0 : Fin (n i) → ℝ) 1) :
     pushout.inl (relCWBaseInclusion (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))))
@@ -148,8 +159,8 @@ private theorem pushout_inl_map_sigmaDiskRelCWComplexCellEquiv_symm (i : ι)
   exact sigmaDiskRelCWComplex_map_apply n i x
 
 omit [T2Space W] in
-/-- A point of the boundary sphere of the `i`-th disk is glued in the adjunction space
-`W ∪_b ⨆ᵢ Dⁿⁱ` to its image under `b i`. -/
+/-- A point of the boundary sphere of the {lean}`i`-th disk is glued in the adjunction space
+$`W \cup_b \bigsqcup_i D^{ni}` to its image under {lean}`b i`. -/
 theorem pushout_inl_diskBoundaryInclusion (i : ι) (s : TopCat.diskBoundary.{u} (n i)) :
     pushout.inl (relCWBaseInclusion (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))))
         (TopCat.ofHom (sigmaDiskAttachingMap b))
@@ -167,12 +178,13 @@ theorem pushout_inl_diskBoundaryInclusion (i : ι) (s : TopCat.diskBoundary.{u} 
 
 variable (n)
 
-/-- **Attaching cells to a relative CW complex along maps into skeleta.** Let `W` be a CW complex
-relative to `D` and let `b i : ∂Dⁿⁱ → W` be maps into the skeleta `skeletonLT W (n i)`. The space
-`W ∪_b ⨆ᵢ Dⁿⁱ` obtained by attaching the disks `Dⁿⁱ` to `W` along the `b i` is a CW complex relative
-to the image of `D`. Its `m`-cells are the `m`-cells of `W` and the indices `i` with `n i = m`
-(`TauCeti.sigmaDiskAdjunctionRelCWComplexCellEquiv`). For an absolute CW complex `W` this is
-`TauCeti.sigmaDiskAdjunctionCWComplex`. -/
+/-- *Attaching cells to a relative CW complex along maps into skeleta.* Let {lean}`W` be a CW
+complex relative to {lean}`D` and let $`b i : \partial D^{ni} \to W` be maps into the skeleta
+$`\operatorname{skeletonLT}(W, n(i))`. The space $`W \cup_b \bigsqcup_i D^{ni}` obtained by
+attaching the disks $`D^{ni}` to {lean}`W` along the $`b(i)` is a CW complex relative to the image
+of {lean}`D`. Its $`m`-cells are the $`m`-cells of {lean}`W` and the indices $`i` with $`n(i) = m`
+({forward}`TauCeti.sigmaDiskAdjunctionRelCWComplexCellEquiv`). For an absolute CW complex {lean}`W`
+this is {forward}`TauCeti.sigmaDiskAdjunctionCWComplex`. -/
 @[instance_reducible]
 def sigmaDiskAdjunctionRelCWComplex
     (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Set W) (n i) : Set W)) :
@@ -185,8 +197,8 @@ def sigmaDiskAdjunctionRelCWComplex
 
 variable (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Set W) (n i) : Set W))
 
-/-- The `m`-cells of `W ∪_b ⨆ᵢ Dⁿⁱ` relative to the image of `D` are the `m`-cells of `W` together
-with the indices `i` with `n i = m`. -/
+/-- The {lean}`m`-cells of $`W \cup_b \bigsqcup_i D^{ni}` relative to the image of {lean}`D` are the
+{lean}`m`-cells of {lean}`W` together with the indices $`i` with $`n(i) = m`. -/
 def sigmaDiskAdjunctionRelCWComplexCellEquiv (m : ℕ) :
     letI := sigmaDiskAdjunctionRelCWComplex n b hb
     cell (univ : Set (relCWAdjunctionSpace
@@ -196,8 +208,9 @@ def sigmaDiskAdjunctionRelCWComplexCellEquiv (m : ℕ) :
     (sigmaDiskAttachingMap_mem_skeletonLT b hb) m).trans
       (Equiv.sumCongr (.refl _) (sigmaDiskRelCWComplexCellEquiv n m))
 
-/-- The characteristic map of a cell of `W`, as a cell of `W ∪_b ⨆ᵢ Dⁿⁱ` relative to the image of
-`D`, is its characteristic map in `W` followed by the inclusion of `W`. -/
+/-- The characteristic map of a cell of {lean}`W`, as a cell of $`W \cup_b \bigsqcup_i D^{ni}`
+relative to the image of {lean}`D`, is its characteristic map in {lean}`W` followed by the inclusion
+of {lean}`W`. -/
 @[simp]
 theorem sigmaDiskAdjunctionRelCWComplex_map_inl (m : ℕ) (j : cell (univ : Set W) m)
     (x : Fin m → ℝ) :
@@ -209,9 +222,9 @@ theorem sigmaDiskAdjunctionRelCWComplex_map_inl (m : ℕ) (j : cell (univ : Set 
   (IsPushout.of_hasPushout _ _).relCWComplexOfMapsToSkeletonLT_map_inl
     (sigmaDiskAttachingMap_mem_skeletonLT b hb) m j x
 
-/-- The characteristic map of the cell of the `i`-th disk in `W ∪_b ⨆ᵢ Dⁿⁱ` relative to the image
-of `D` is the characteristic map of that disk followed by the map of the disjoint union of the disks
-into the adjunction space. -/
+/-- The characteristic map of the cell of the {lean}`i`-th disk in $`W \cup_b \bigsqcup_i D^{ni}`
+relative to the image of {lean}`D` is the characteristic map of that disk followed by the map of the
+disjoint union of the disks into the adjunction space. -/
 @[simp]
 theorem sigmaDiskAdjunctionRelCWComplex_map_inr (i : ι) (x : closedBall (0 : Fin (n i) → ℝ) 1) :
     letI := sigmaDiskAdjunctionRelCWComplex n b hb
@@ -225,9 +238,9 @@ theorem sigmaDiskAdjunctionRelCWComplex_map_inr (i : ι) (x : closedBall (0 : Fi
     (sigmaDiskAttachingMap_mem_skeletonLT b hb) (n i) _ x).trans
       (pushout_inl_map_sigmaDiskRelCWComplexCellEquiv_symm b i x)
 
-/-- On the boundary sphere of the `i`-th disk, the characteristic map of its cell in
-`W ∪_b ⨆ᵢ Dⁿⁱ` relative to the image of `D` is the attaching map `b i` followed by the inclusion of
-`W`: the cell is attached along `b i`. -/
+/-- On the boundary sphere of the {lean}`i`-th disk, the characteristic map of its cell in
+$`W \cup_b \bigsqcup_i D^{ni}` relative to the image of {lean}`D` is the attaching map {lean}`b i`
+followed by the inclusion of {lean}`W`: the cell is attached along {lean}`b i`. -/
 theorem sigmaDiskAdjunctionRelCWComplex_map_inr_diskBoundaryInclusion (i : ι)
     (s : TopCat.diskBoundary.{u} (n i)) :
     letI := sigmaDiskAdjunctionRelCWComplex n b hb
@@ -247,10 +260,11 @@ variable [CWComplex (univ : Set W)] (b : ∀ i, C(TopCat.diskBoundary.{u} (n i),
 
 variable (n)
 
-/-- **Attaching cells to a CW complex along maps into skeleta.** Let `W` be a CW complex and let
-`b i : ∂Dⁿⁱ → W` be maps into the skeleta `skeletonLT W (n i)`. The space `W ∪_b ⨆ᵢ Dⁿⁱ` obtained by
-attaching the disks `Dⁿⁱ` to `W` along the `b i` is a CW complex. Its `m`-cells are the `m`-cells
-of `W` and the indices `i` with `n i = m` (`TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`). -/
+/-- *Attaching cells to a CW complex along maps into skeleta.* Let {lean}`W` be a CW complex and let
+$`b i : \partial D^{ni} \to W` be maps into the skeleta $`\operatorname{skeletonLT}(W, n(i))`. The
+space $`W \cup_b \bigsqcup_i D^{ni}` obtained by attaching the disks $`D^{ni}` to {lean}`W` along
+the $`b(i)` is a CW complex. Its $`m`-cells are the $`m`-cells of {lean}`W` and the indices $`i`
+with $`n(i) = m` ({forward}`TauCeti.sigmaDiskAdjunctionCWComplexCellEquiv`). -/
 @[instance_reducible]
 def sigmaDiskAdjunctionCWComplex (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Set W) (n i) : Set W)) :
     CWComplex (univ : Set (relCWAdjunctionSpace
@@ -260,8 +274,8 @@ def sigmaDiskAdjunctionCWComplex (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Se
 
 variable (hb : ∀ i x, b i x ∈ (skeletonLT (univ : Set W) (n i) : Set W))
 
-/-- The `m`-cells of `W ∪_b ⨆ᵢ Dⁿⁱ` are the `m`-cells of `W` together with the indices `i` with
-`n i = m`. -/
+/-- The {lean}`m`-cells of $`W \cup_b \bigsqcup_i D^{ni}` are the {lean}`m`-cells of {lean}`W`
+together with the indices $`i` with $`n(i) = m`. -/
 def sigmaDiskAdjunctionCWComplexCellEquiv (m : ℕ) :
     letI := sigmaDiskAdjunctionCWComplex n b hb
     cell (univ : Set (relCWAdjunctionSpace
@@ -284,8 +298,8 @@ theorem finite_sigmaDiskAdjunctionCWComplex [Finite ι] [RelCWComplex.Finite (un
       ((Equiv.sigmaSumDistrib _ _).symm.trans
         (Equiv.sigmaCongrRight fun m ↦ (sigmaDiskAdjunctionCWComplexCellEquiv n b hb m).symm))))
 
-/-- The characteristic map of a cell of `W`, as a cell of `W ∪_b ⨆ᵢ Dⁿⁱ`, is its characteristic
-map in `W` followed by the inclusion of `W`. -/
+/-- The characteristic map of a cell of {lean}`W`, as a cell of $`W \cup_b \bigsqcup_i D^{ni}`, is
+its characteristic map in {lean}`W` followed by the inclusion of {lean}`W`. -/
 @[simp]
 theorem sigmaDiskAdjunctionCWComplex_map_inl (m : ℕ) (j : cell (univ : Set W) m)
     (x : Fin m → ℝ) :
@@ -297,9 +311,9 @@ theorem sigmaDiskAdjunctionCWComplex_map_inl (m : ℕ) (j : cell (univ : Set W) 
   (IsPushout.of_hasPushout _ _).cwComplexOfMapsToSkeletonLT_map_inl
     (sigmaDiskAttachingMap_mem_skeletonLT b hb) m j x
 
-/-- The characteristic map of the cell of the `i`-th disk in `W ∪_b ⨆ᵢ Dⁿⁱ` is the characteristic
-map of that disk followed by the map of the disjoint union of the disks into the adjunction
-space. -/
+/-- The characteristic map of the cell of the {lean}`i`-th disk in $`W \cup_b \bigsqcup_i D^{ni}` is
+the characteristic map of that disk followed by the map of the disjoint union of the disks into the
+adjunction space. -/
 @[simp]
 theorem sigmaDiskAdjunctionCWComplex_map_inr (i : ι) (x : closedBall (0 : Fin (n i) → ℝ) 1) :
     letI := sigmaDiskAdjunctionCWComplex n b hb
@@ -313,9 +327,9 @@ theorem sigmaDiskAdjunctionCWComplex_map_inr (i : ι) (x : closedBall (0 : Fin (
     (sigmaDiskAttachingMap_mem_skeletonLT b hb) (n i) _ x).trans
       (pushout_inl_map_sigmaDiskRelCWComplexCellEquiv_symm b i x)
 
-/-- On the boundary sphere of the `i`-th disk, the characteristic map of its cell in
-`W ∪_b ⨆ᵢ Dⁿⁱ` is the attaching map `b i` followed by the inclusion of `W`: the cell is attached
-along `b i`. -/
+/-- On the boundary sphere of the {lean}`i`-th disk, the characteristic map of its cell in
+$`W \cup_b \bigsqcup_i D^{ni}` is the attaching map {lean}`b i` followed by the inclusion of
+{lean}`W`: the cell is attached along {lean}`b i`. -/
 theorem sigmaDiskAdjunctionCWComplex_map_inr_diskBoundaryInclusion (i : ι)
     (s : TopCat.diskBoundary.{u} (n i)) :
     letI := sigmaDiskAdjunctionCWComplex n b hb
@@ -327,8 +341,8 @@ theorem sigmaDiskAdjunctionCWComplex_map_inr_diskBoundaryInclusion (i : ι)
   rw [sigmaDiskAdjunctionCWComplex_map_inr, Homeomorph.symm_apply_apply]
   exact pushout_inl_diskBoundaryInclusion b i s
 
-/-- **`W` is a subcomplex of `W ∪_b ⨆ᵢ Dⁿⁱ`.** Its image in the adjunction space is the
-subcomplex of `TauCeti.sigmaDiskAdjunctionCWComplex` made of the cells of `W`. -/
+/-- *{lean}`W` is a subcomplex of $`W \cup_b \bigsqcup_i D^{ni}`.* Its image in the adjunction space
+is the subcomplex of {name}`TauCeti.sigmaDiskAdjunctionCWComplex` made of the cells of {lean}`W`. -/
 def sigmaDiskAdjunctionSubcomplex :
     letI := sigmaDiskAdjunctionCWComplex n b hb
     Subcomplex (univ : Set (relCWAdjunctionSpace
@@ -354,7 +368,7 @@ def sigmaDiskAdjunctionSubcomplex :
             (CWComplex.iUnion_openCell_eq_complex (C := (univ : Set W))).symm.subset (mem_univ w)
         exact ⟨m, j, y, hy, sigmaDiskAdjunctionCWComplex_map_inl n b hb m j y⟩
 
-/-- The subcomplex `TauCeti.sigmaDiskAdjunctionSubcomplex` is the image of `W`. -/
+/-- The subcomplex {name}`TauCeti.sigmaDiskAdjunctionSubcomplex` is the image of {lean}`W`. -/
 @[simp]
 theorem coe_sigmaDiskAdjunctionSubcomplex :
     letI := sigmaDiskAdjunctionCWComplex n b hb
@@ -365,8 +379,8 @@ theorem coe_sigmaDiskAdjunctionSubcomplex :
           (TopCat.ofHom (sigmaDiskAttachingMap b))) :=
   (rfl)
 
-/-- The `m`-cells of the subcomplex `TauCeti.sigmaDiskAdjunctionSubcomplex` are the `m`-cells of
-`W`. -/
+/-- The {lean}`m`-cells of the subcomplex {name}`TauCeti.sigmaDiskAdjunctionSubcomplex` are the
+{lean}`m`-cells of {lean}`W`. -/
 theorem sigmaDiskAdjunctionSubcomplex_I (m : ℕ) :
     letI := sigmaDiskAdjunctionCWComplex n b hb
     (sigmaDiskAdjunctionSubcomplex n b hb).I m =
@@ -377,14 +391,15 @@ end Absolute
 
 variable {D : Set W} [RelCWComplex (univ : Set W) D] {Z : Type u} [TopologicalSpace Z]
 
-/-- **CW models of cell attachments.** Let `h : W ≃ₕ Z` be a homotopy equivalence from a CW complex
-`W`, or a CW complex relative to some base `D`, to a space `Z`, and let `a i : ∂Dⁿⁱ → Z` be
-attaching maps of disks. Then there are attaching maps `b i : ∂Dⁿⁱ → W` into the skeleta
-`skeletonLT W (n i)`, with `h ∘ b i` homotopic to `a i`, and a homotopy equivalence
-`W ∪_b ⨆ᵢ Dⁿⁱ ≃ₕ Z ∪_a ⨆ᵢ Dⁿⁱ` which is `h` on `W`. By the first property `W ∪_b ⨆ᵢ Dⁿⁱ` is a CW
-complex, or a CW complex relative to the image of `D`, whose cells are those of `W` and one new
-`n i`-cell for each `i` (`TauCeti.sigmaDiskAdjunctionCWComplex`,
-`TauCeti.sigmaDiskAdjunctionRelCWComplex`). -/
+/-- *CW models of cell attachments.* Let {lean}`h : W ≃ₕ Z` be a homotopy equivalence from a CW
+complex {lean}`W`, or a CW complex relative to some base {lean}`D`, to a space {lean}`Z`, and let
+$`a i : \partial D^{ni} \to Z` be attaching maps of disks. Then there are attaching maps
+$`b i : \partial D^{ni} \to W` into the skeleta $`\operatorname{skeletonLT}(W, n(i))`, with
+$`h \circ b i` homotopic to $`a(i)`, and a homotopy equivalence
+$`W \cup_b \bigsqcup_i D^{ni} \simeq_h Z \cup_a \bigsqcup_i D^{ni}` which is {lean}`h` on {lean}`W`.
+By the first property $`W \cup_b \bigsqcup_i D^{ni}` is a CW complex, or a CW complex relative to
+the image of {lean}`D`, whose cells are those of {lean}`W` and one new $`n(i)`-cell for each $`i`
+({name}`TauCeti.sigmaDiskAdjunctionCWComplex`, {name}`TauCeti.sigmaDiskAdjunctionRelCWComplex`). -/
 theorem _root_.ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction
     (h : W ≃ₕ Z) (a : ∀ i, C(TopCat.diskBoundary.{u} (n i), Z)) :
     ∃ (b : ∀ i, C(TopCat.diskBoundary.{u} (n i), W)),
@@ -432,8 +447,8 @@ section Pushout
 
 variable {ι : Type u} (n : ι → ℕ) {Z : TopCat.{u}}
 
-/-- The disjoint union of the disks `Dⁿⁱ`, as the subset `univ.sigma fun i ↦ univ` of
-`Σ i, Dⁿⁱ`, is their coproduct in `TopCat`. -/
+/-- The disjoint union of the disks $`D^{ni}`, as the subset {lean}`univ.sigma fun i ↦ univ` of
+$`\Sigma i, D^{ni}`, is their coproduct in {name}`TopCat`. -/
 private def sigmaDiskIsoCoproduct :
     TopCat.of (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))) ≅
       ∐ fun i ↦ TopCat.disk.{u} (n i) :=
@@ -441,8 +456,8 @@ private def sigmaDiskIsoCoproduct :
       (Homeomorph.Set.univ (Σ i, TopCat.disk.{u} (n i)))) ≪≫
     (TopCat.sigmaIsoSigma _).symm
 
-/-- The disjoint union of the boundary spheres `∂Dⁿⁱ`, as a subset of `Σ i, Dⁿⁱ`, is their
-coproduct in `TopCat`. -/
+/-- The disjoint union of the boundary spheres $`\partial D^{ni}`, as a subset of
+$`\Sigma i, D^{ni}`, is their coproduct in {name}`TopCat`. -/
 private def sigmaDiskBoundaryIsoCoproduct :
     TopCat.of (univ.sigma fun i ↦ range (TopCat.diskBoundaryInclusion.{u} (n i))) ≅
       ∐ fun i ↦ TopCat.diskBoundary.{u} (n i) :=
@@ -450,9 +465,10 @@ private def sigmaDiskBoundaryIsoCoproduct :
 
 variable {n}
 
-/-- The pushout of the attaching maps `∐ᵢ ∂Dⁿⁱ ⟶ Z` along the coproduct of the boundary
-inclusions `∐ᵢ ∂Dⁿⁱ ⟶ ∐ᵢ Dⁿⁱ` is also a pushout of the inclusion of the boundary spheres into the
-disjoint union of disks, as subsets of `Σ i, Dⁿⁱ`. -/
+/-- The pushout of the attaching maps $`\coprod_i \partial D^{ni} \to Z` along the coproduct of the
+boundary inclusions $`\coprod_i \partial D^{ni} \to \coprod_i D^{ni}` is also a pushout of the
+inclusion of the boundary spheres into the disjoint union of disks, as subsets of
+$`\Sigma i, D^{ni}`. -/
 private theorem isPushout_relCWBaseInclusion_sigmaDiskAttachingMap
     (a : ∀ i, TopCat.diskBoundary.{u} (n i) ⟶ Z) :
     IsPushout (relCWBaseInclusion (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))))
@@ -474,19 +490,20 @@ private theorem isPushout_relCWBaseInclusion_sigmaDiskAttachingMap
       simp [sigmaDiskBoundaryIsoCoproduct])
     (by simp) (by simp)
 
-/-- **Cell attachments as adjunction spaces.** The adjunction space `Z ∪_a ⨆ᵢ Dⁿⁱ` of the disjoint
-union of disks relative to their boundary spheres is homeomorphic to the pushout of the attaching
-maps `∐ᵢ ∂Dⁿⁱ ⟶ Z` along the coproduct of the boundary inclusions `∐ᵢ ∂Dⁿⁱ ⟶ ∐ᵢ Dⁿⁱ`, the form in
-which cell attachments are built in `TopCat`, by a homeomorphism compatible with the inclusions of
-`Z` (`TauCeti.inr_sigmaDiskAdjunctionIsoPushout_hom`). -/
+/-- *Cell attachments as adjunction spaces.* The adjunction space $`Z \cup_a \bigsqcup_i D^{ni}` of
+the disjoint union of disks relative to their boundary spheres is homeomorphic to the pushout of the
+attaching maps $`\coprod_i \partial D^{ni} \to Z` along the coproduct of the boundary inclusions
+$`\coprod_i \partial D^{ni} \to \coprod_i D^{ni}`, the form in which cell attachments are built in
+{name}`TopCat`, by a homeomorphism compatible with the inclusions of {lean}`Z`
+({forward}`TauCeti.inr_sigmaDiskAdjunctionIsoPushout_hom`). -/
 def sigmaDiskAdjunctionIsoPushout (a : ∀ i, TopCat.diskBoundary.{u} (n i) ⟶ Z) :
     relCWAdjunctionSpace (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i))))
         (sigmaDiskAttachingMap fun i ↦ (a i).hom) ≅
       pushout (Sigma.desc a) (Limits.Sigma.map fun i ↦ TopCat.diskBoundaryInclusion.{u} (n i)) :=
   (isPushout_relCWBaseInclusion_sigmaDiskAttachingMap a).isoPushout.symm
 
-/-- The homeomorphism `TauCeti.sigmaDiskAdjunctionIsoPushout` is compatible with the inclusions
-of `Z`. -/
+/-- The homeomorphism {name}`TauCeti.sigmaDiskAdjunctionIsoPushout` is compatible with the
+inclusions of {lean}`Z`. -/
 @[reassoc (attr := simp)]
 theorem inr_sigmaDiskAdjunctionIsoPushout_hom (a : ∀ i, TopCat.diskBoundary.{u} (n i) ⟶ Z) :
     pushout.inr (relCWBaseInclusion (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (n i)))))
@@ -495,8 +512,8 @@ theorem inr_sigmaDiskAdjunctionIsoPushout_hom (a : ∀ i, TopCat.diskBoundary.{u
       pushout.inl (Sigma.desc a) (Limits.Sigma.map fun i ↦ TopCat.diskBoundaryInclusion (n i)) :=
   (isPushout_relCWBaseInclusion_sigmaDiskAttachingMap a).inr_isoPushout_inv
 
-/-- The homeomorphism `TauCeti.sigmaDiskAdjunctionIsoPushout` is compatible with the inclusions
-of the disks. -/
+/-- The homeomorphism {name}`TauCeti.sigmaDiskAdjunctionIsoPushout` is compatible with the
+inclusions of the disks. -/
 @[simp]
 theorem sigmaDiskAdjunctionIsoPushout_hom_inl_apply (a : ∀ i, TopCat.diskBoundary.{u} (n i) ⟶ Z)
     (i : ι) (x : TopCat.disk.{u} (n i)) :

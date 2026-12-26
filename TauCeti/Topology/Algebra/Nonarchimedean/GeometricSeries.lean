@@ -10,64 +10,76 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import TauCeti.Topology.Algebra.InfiniteSum.NeumannSeries
 public import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric series in a complete nonarchimedean ring, and its operator form
 
-**Wedhorn, *Adic Spaces*, Proposition 5.38.** In a complete nonarchimedean topological ring,
-`1 - a` is a unit for every topologically nilpotent `a`.
+*Wedhorn, _Adic Spaces_, Proposition 5.38.* In a complete nonarchimedean topological ring,
+$`1 - a` is a unit for every topologically nilpotent $`a`.
 
-Nonarchimedean is what makes this cheap. In a general topological ring the geometric series need
-not converge just because its terms tend to `0`, but in a complete nonarchimedean additive group
-summability is *equivalent* to the terms tending to zero along the cofinite filter
-(`NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero`, which is where completeness is
-consumed) — and for the powers of `a` that is precisely topological nilpotence. Mathlib's
-`Summable.one_sub_mul_tsum_pow` and `Summable.tsum_pow_mul_one_sub` then exhibit `∑ aⁿ` as a
-two-sided inverse.
+Nonarchimedean is what makes this cheap. In a general topological ring the geometric series need not
+converge just because its terms tend to $`0`, but in a complete nonarchimedean additive group
+summability is _equivalent_ to the terms tending to zero along the cofinite filter
+({name}`NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero`, which is where completeness is
+consumed) — and for the powers of $`a` that is precisely topological nilpotence. Mathlib's
+{name}`Summable.one_sub_mul_tsum_pow` and {name}`Summable.tsum_pow_mul_one_sub` then exhibit
+$`\sum a^n` as a two-sided inverse.
 
 For a ring element what is exported is unit-hood alone; a consumer wanting the inverse should use
-`ha.summable_pow.one_sub_mul_tsum_pow` directly. The file also exports the operator form, the
-Neumann series in a complete nonarchimedean group: for a continuous additive endomorphism `N`
-whose iterates `Nⁿ x` tend to zero, `y = ∑ Nⁿ x` converges and solves `y - N y = x`. So
-`x ↦ ∑ Nⁿ x` is a right inverse of `1 - N` on such `x`, for maps that are not multiplication by an
-element. The identity itself, for any convergent Neumann series, is
-`Summable.tsum_iterate_sub_apply_tsum_iterate`, in
-`TauCeti/Topology/Algebra/InfiniteSum/NeumannSeries.lean`.
+{name}`Summable.one_sub_mul_tsum_pow` applied to {forward}`IsTopologicallyNilpotent.summable_pow` of
+the hypothesis ha directly. The file also exports the operator form, the Neumann series in a
+complete nonarchimedean group: for a continuous additive endomorphism $`N` whose iterates $`N^n x`
+tend to zero, $`y = \sum N^n x` converges and solves $`y - N(y) = x`. So $`x \mapsto \sum N^n x` is
+a right inverse of $`1 - N` on such $`x`, for maps that are not multiplication by an element. The
+identity itself, for any convergent Neumann series, is
+{name}`Summable.tsum_iterate_sub_apply_tsum_iterate`, in
+{module}`TauCeti.Topology.Algebra.InfiniteSum.NeumannSeries`.
 
-Mathlib has the analytic counterpart, `isUnit_one_sub_of_norm_lt_one`, which needs a norm; the
-nonarchimedean-topological statement is what the Huber theory uses, since a Huber ring carries no
-canonical norm.
+Mathlib has the analytic counterpart,
+{name (scope := "Mathlib.Analysis.SpecificLimits.Normed")}`isUnit_one_sub_of_norm_lt_one`, which
+needs a norm; the nonarchimedean-topological statement is what the Huber theory uses, since a Huber
+ring carries no canonical norm.
 
 ## Main results
 
-* `IsTopologicallyNilpotent.summable_pow` : the geometric series `∑ aⁿ` is summable.
-* `IsTopologicallyNilpotent.summable_mul_pow` : in a linearly topologized ring, the power series
-  `∑ cₙ aⁿ` is summable for every family of coefficients `cₙ`.
-* `IsTopologicallyNilpotent.isUnit_one_sub` : the unit-hood half of Proposition 5.38.
-* `IsTopologicallyNilpotent.isUnit_one_add` : the `1 + a` form, which is the one consumers want.
-* `NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate` : the Neumann series of a
-  continuous additive endomorphism `N` of a complete nonarchimedean group. If the iterates `Nⁿ x`
-  tend to zero then `y = ∑ Nⁿ x` solves `y - N y = x`. This is the operator form of the geometric
-  series, for maps that are not multiplication by an element of a ring.
+* {forward}`IsTopologicallyNilpotent.summable_pow` : the geometric series $`\sum a^n` is summable.
+* {forward}`IsTopologicallyNilpotent.summable_mul_pow` : in a linearly topologized ring, the power
+  series $`\sum c_n a^n` is summable for every family of coefficients $`c_n`.
+* {forward}`IsTopologicallyNilpotent.isUnit_one_sub` : the unit-hood half of Proposition 5.38.
+* {forward}`IsTopologicallyNilpotent.isUnit_one_add` : the $`1 + a` form, which is the one consumers
+  want.
+* {forward}`NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate` : the Neumann series of a
+  continuous additive endomorphism $`N` of a complete nonarchimedean group. If the iterates $`N^n x`
+  tend to zero then $`y = \sum N^n x` solves $`y - N(y) = x`. This is the operator form of the
+  geometric series, for maps that are not multiplication by an element of a ring.
 
 ## Provenance
 
-Ported from AINTLIB's `projects/AdicSpaces/Adic spaces/GeometricSeries.lean`, branch
-`dev/adic-spaces`, commit `37bbdaeb`, Apache-2.0, Chris Birkbeck. The proofs of the ring results are
+Ported from AINTLIB's projects/AdicSpaces/Adic spaces/GeometricSeries.lean, branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+[37bbdaeb][AINTLIB-37bbdae], Apache-2.0, Chris Birkbeck. The proofs of the ring results are
 AINTLIB's and rest entirely on Mathlib primitives. Two deliberate differences from the source: the
-ring here is only a `Ring`, the unit being built from both one-sided geometric identities instead of
-from commutativity; and the negation-stability lemma the `1 + a` form needs lives in
-`TauCeti/Topology/Algebra/TopologicallyNilpotent/Basic.lean`, stated at the hypotheses it actually
-requires rather than under this file's uniform nonarchimedean block. The `omit` annotations record
-which hypotheses each proof uses. The `NeumannSeries` section
-(`NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate`) is not from AINTLIB: it was written
-for Tau Ceti, as the operator form of the ported geometric-series identity.
+ring here is only a {name}`Ring`, the unit being built from both one-sided geometric identities
+instead of from commutativity; and the negation-stability lemma the $`1 + a` form needs lives in
+{module}`TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic`, stated at the hypotheses it
+actually requires rather than under this file's uniform nonarchimedean block. The
+{name (full := Lean.Parser.Command.omit)}`omit` annotations record which hypotheses each proof uses.
+The {lit}`NeumannSeries` section
+({forward}`NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate`) is not from AINTLIB: it
+was written for Tau Ceti, as the operator form of the ported geometric-series identity.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.38.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb`, `projects/AdicSpaces/Adic spaces/GeometricSeries.lean`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.38.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+  [37bbdaeb][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+  spaces/GeometricSeries.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/GeometricSeries.lean).
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 open Filter Topology
@@ -78,7 +90,7 @@ variable {A : Type*} [Ring A] [UniformSpace A] [T2Space A] [CompleteSpace A]
   [IsTopologicalRing A] [IsUniformAddGroup A] [NonarchimedeanAddGroup A]
 
 omit [T2Space A] [IsTopologicalRing A] in
-/-- **The geometric series of a topologically nilpotent element is summable.** In a complete
+/-- *The geometric series of a topologically nilpotent element is summable.* In a complete
 nonarchimedean additive group summability is equivalent to the terms tending to zero cofinitely,
 which for powers is topological nilpotence. -/
 theorem IsTopologicallyNilpotent.summable_pow {a : A} (ha : IsTopologicallyNilpotent a) :
@@ -87,25 +99,25 @@ theorem IsTopologicallyNilpotent.summable_pow {a : A} (ha : IsTopologicallyNilpo
   exact ha
 
 omit [T2Space A] [IsTopologicalRing A] [NonarchimedeanAddGroup A] in
-/-- For a topologically nilpotent `a`, the series `∑ cₙ aⁿ` converges for every family of
-coefficients `cₙ`, since the topology is linear. -/
+/-- For a topologically nilpotent {lean}`a`, the series $`\sum c_n a^n` converges for every family
+of coefficients $`c_n`, since the topology is linear. -/
 theorem IsTopologicallyNilpotent.summable_mul_pow [IsLinearTopology A A] {a : A}
     (ha : IsTopologicallyNilpotent a) (c : ℕ → A) : Summable fun n ↦ c n * a ^ n := by
   have := IsLinearTopology.nonarchimedeanAddGroup A (M := A)
   rw [NonarchimedeanAddGroup.summable_iff_tendsto_cofinite_zero, Nat.cofinite_eq_atTop]
   exact IsLinearTopology.tendsto_mul_zero_of_right c _ ha
 
-/-- **Wedhorn Proposition 5.38**: in a complete nonarchimedean ring, `1 - a` is a unit for every
-topologically nilpotent `a`. The inverse is `∑ aⁿ`, which the proof exhibits and
-`ha.summable_pow.one_sub_mul_tsum_pow` states. -/
+/-- *Wedhorn Proposition 5.38*: in a complete nonarchimedean ring, $`1 - a` is a unit for every
+topologically nilpotent {lean}`a`. The inverse is $`\sum a^n`, which the proof exhibits and
+{lean}`ha.summable_pow.one_sub_mul_tsum_pow` states. -/
 theorem IsTopologicallyNilpotent.isUnit_one_sub {a : A} (ha : IsTopologicallyNilpotent a) :
     IsUnit (1 - a) :=
   ⟨⟨1 - a, ∑' i : ℕ, a ^ i, ha.summable_pow.one_sub_mul_tsum_pow,
     ha.summable_pow.tsum_pow_mul_one_sub⟩, rfl⟩
 
-/-- **`1 + a` is a unit for topologically nilpotent `a`**, by Proposition 5.38 applied to `-a`.
-This is the form consumers use: the units of a complete nonarchimedean ring contain the coset
-`1 + A°°`, which is what makes the unit group open. -/
+/-- *$`1 + a` is a unit for topologically nilpotent {lean}`a`*, by Proposition 5.38 applied to
+$`-a`. This is the form consumers use: the units of a complete nonarchimedean ring contain the coset
+$`1 + A^{\circ\circ}`, which is what makes the unit group open. -/
 theorem IsTopologicallyNilpotent.isUnit_one_add {a : A} (ha : IsTopologicallyNilpotent a) :
     IsUnit (1 + a) := by
   rw [← sub_neg_eq_add]
@@ -115,10 +127,10 @@ section NeumannSeries
 
 variable {G F : Type*} [AddCommGroup G] [FunLike F G G] [AddMonoidHomClass F G G]
 
-/-- **The Neumann series in a complete nonarchimedean group.** In a complete Hausdorff
-nonarchimedean additive group, if the iterates `Nⁿ x` of a continuous additive endomorphism `N`
-tend to zero, then `y = ∑ Nⁿ x` solves `y - N y = x`; the series converges by
-`NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero`. -/
+/-- *The Neumann series in a complete nonarchimedean group.* In a complete Hausdorff nonarchimedean
+additive group, if the iterates $`N^n x` of a continuous additive endomorphism {lean}`N` tend to
+zero, then $`y = \sum N^n x` solves $`y - N(y) = x`; the series converges by
+{name}`NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero`. -/
 theorem NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate [UniformSpace G]
     [IsUniformAddGroup G] [NonarchimedeanAddGroup G] [CompleteSpace G] [T2Space G] {N : F}
     (hN : Continuous N) {x : G} (hx : Tendsto (fun n ↦ N^[n] x) atTop (𝓝 0)) :

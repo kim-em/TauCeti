@@ -9,16 +9,20 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Principal
 public import TauCeti.Topology.FiberBundle.Separation
 public import TauCeti.Topology.VectorBundle.Associated.Metric
 public import TauCeti.Topology.VectorBundle.SphereBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit sphere bundle of the Hopf line
 
-The Hopf line `L = S²ⁿ⁺¹ ×_{U(1)} ℂ → CPⁿ` is the complex line bundle associated with the
-principal Hopf bundle, on which `U(1)` acts on `ℂ` by multiplication. Its unit sphere bundle is
-the Hopf sphere: `x ↦ [x, 1]` is a homeomorphism `S²ⁿ⁺¹ ≃ S(L)` over the Hopf projection
-(`TauCeti.ComplexProjectiveSpace.hopfLineSphereBundleHomeomorph`). The point `[x, 1]` determines
-`x`, and every unit vector `[p, c]`, `|c| = 1`, is `[p · c, 1]`; a continuous bijection from the
-compact sphere onto the Hausdorff sphere bundle is a homeomorphism.
+The Hopf line $`L = S^{2n+1} \times_{U(1)} \mathbb{C} \to \mathbb{CP}^n` is the complex line bundle
+associated with the principal Hopf bundle, on which $`U(1)` acts on $`\mathbb{C}` by multiplication.
+Its unit sphere bundle is the Hopf sphere: $`x \mapsto [x, 1]` is a homeomorphism
+$`S^{2n+1} \simeq S(L)` over the Hopf projection
+({forward}`TauCeti.ComplexProjectiveSpace.hopfLineSphereBundleHomeomorph`). The point $`[x, 1]`
+determines $`x`, and every unit vector $`[p, c]`, $`|c| = 1`, is $`[p \cdot c, 1]`; a continuous
+bijection from the compact sphere onto the Hausdorff sphere bundle is a homeomorphism.
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {n : ℕ}
 
 local notation "Sph" => sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1
 
-/-- The class `[q, v]` of a point `q` of the fibre of the Hopf projection over `b` does not change
-when `q` is read as a point of the fibre over its own image `[q]`. -/
+/-- The class $`[q, v]` of a point {lean}`q` of the fibre of the Hopf projection over {lean}`b` does
+not change when {lean}`q` is read as a point of the fibre over its own image $`[q]`. -/
 private theorem totalSpaceMk_mk_val {b : ComplexProjectiveSpace n} (q : MapFiber (mk n) b) (v : ℂ) :
     (TotalSpace.mk' ℂ (mk n q.val)
         (AssociatedBundle.mk Circle (⟨q.val, rfl⟩ : MapFiber (mk n) (mk n q.val)) v) :
@@ -44,7 +48,7 @@ private theorem totalSpaceMk_mk_val {b : ComplexProjectiveSpace n} (q : MapFiber
   rfl
 
 variable (n) in
-/-- The map `x ↦ [x, 1]` from the Hopf sphere to the unit sphere bundle of the Hopf line. -/
+/-- The map $`x \mapsto [x, 1]` from the Hopf sphere to the unit sphere bundle of the Hopf line. -/
 private def toHopfLineSphereBundle :
     C(Sph, sphereBundle ℂ (AssociatedBundle Circle (MapFiber (mk n)) ℂ)) where
   toFun x := ⟨TotalSpace.mk' ℂ (mk n x)
@@ -57,8 +61,8 @@ private def toHopfLineSphereBundle :
         (MapFiber.totalSpaceHomeomorph Circle (mk n)).symm.continuous
     exact (Continuous.totalSpaceMk_associatedBundleMk h continuous_const).subtype_mk _
 
-/-- The map `x ↦ [x, 1]` is a bijection onto the unit sphere bundle of the Hopf line: `[x, 1]`
-determines `x`, and every unit vector `[p, c]`, `|c| = 1`, is `[p · c, 1]`. -/
+/-- The map $`x \mapsto [x, 1]` is a bijection onto the unit sphere bundle of the Hopf line:
+$`[x, 1]` determines $`x`, and every unit vector $`[p, c]`, $`|c| = 1`, is $`[p \cdot c, 1]`. -/
 private theorem bijective_toHopfLineSphereBundle :
     Function.Bijective (toHopfLineSphereBundle n) := by
   constructor
@@ -86,16 +90,17 @@ private theorem bijective_toHopfLineSphereBundle :
     simp [g]
 
 variable (n) in
-/-- **The unit sphere bundle of the Hopf line is the Hopf sphere**: `x ↦ [x, 1]` is a
-homeomorphism from the unit sphere `S²ⁿ⁺¹ ⊆ ℂⁿ⁺¹` onto the unit sphere bundle of the Hopf line
-`S²ⁿ⁺¹ ×_{U(1)} ℂ → CPⁿ`, over the Hopf projection. -/
+/-- *The unit sphere bundle of the Hopf line is the Hopf sphere*: $`x \mapsto [x, 1]` is a
+homeomorphism from the unit sphere $`S^{2n+1} \subseteq \mathbb{C}^{n+1}` onto the unit sphere
+bundle of the Hopf line $`S^{2n+1} \times_{U(1)} \mathbb{C} \to \mathbb{CP}^n`, over the Hopf
+projection. -/
 def hopfLineSphereBundleHomeomorph :
     Sph ≃ₜ sphereBundle ℂ (AssociatedBundle Circle (MapFiber (mk n)) ℂ) :=
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ bijective_toHopfLineSphereBundle)
     (toHopfLineSphereBundle n).continuous
 
-/-- The homeomorphism `hopfLineSphereBundleHomeomorph` sends `x` to the class `[x, 1]` over the
-point `[x]` of `CPⁿ`. -/
+/-- The homeomorphism {name}`hopfLineSphereBundleHomeomorph` sends {lean}`x` to the class $`[x, 1]`
+over the point $`[x]` of $`\mathbb{CP}^n`. -/
 @[simp]
 theorem coe_hopfLineSphereBundleHomeomorph_apply (x : Sph) :
     (hopfLineSphereBundleHomeomorph n x :

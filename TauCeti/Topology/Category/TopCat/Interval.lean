@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Monoidal
 public import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit interval `TopCat.I`
+# The unit interval {name}`TopCat.I`
 
-The unit interval `TopCat.I`, as an object of `TopCat`, is contractible. Its midpoint
-`TopCat.I.midpoint`, and the self-maps `TopCat.I.firstHalf` and `TopCat.I.secondHalf` which
-reparametrize it onto its first and second halves, are the reparametrizations along which the
-concatenation of two paths restricts to each of the two paths.
+The unit interval {name}`TopCat.I`, as an object of {name}`TopCat`, is contractible. Its midpoint
+{forward}`TopCat.I.midpoint`, and the self-maps {forward}`TopCat.I.firstHalf` and
+{forward}`TopCat.I.secondHalf` which reparametrize it onto its first and second halves, are the
+reparametrizations along which the concatenation of two paths restricts to each of the two paths.
 -/
 
 public section
@@ -25,23 +28,23 @@ universe u
 
 namespace TopCat.I
 
-/-- The unit interval `TopCat.I` is contractible. -/
+/-- The unit interval {name}`TopCat.I` is contractible. -/
 instance : ContractibleSpace I.{u} :=
   homeomorph.contractibleSpace
 
-/-- The midpoint of the unit interval `TopCat.I`. -/
+/-- The midpoint of the unit interval {name}`TopCat.I`. -/
 def midpoint : I.{u} :=
   homeomorph.symm ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- The first half of the interval, as a self-map of `TopCat.I`, along which the concatenation of
-two paths restricts to the first path. -/
+/-- The first half of the interval, as a self-map of {name}`TopCat.I`, along which the concatenation
+of two paths restricts to the first path. -/
 def firstHalf : I.{u} ⟶ I.{u} :=
   ofHom ⟨fun t ↦ homeomorph.symm ⟨homeomorph t / 2,
     div_nonneg (homeomorph t).property.1 zero_le_two, by linarith [(homeomorph t).property.2]⟩,
         by fun_prop⟩
 
-/-- The second half of the interval, as a self-map of `TopCat.I`, along which the concatenation
-of two paths restricts to the second path. -/
+/-- The second half of the interval, as a self-map of {name}`TopCat.I`, along which the
+concatenation of two paths restricts to the second path. -/
 def secondHalf : I.{u} ⟶ I.{u} :=
   ofHom ⟨fun t ↦ homeomorph.symm ⟨(homeomorph t + 1) / 2,
     by linarith [(homeomorph t).property.1], by linarith [(homeomorph t).property.2]⟩, by fun_prop⟩

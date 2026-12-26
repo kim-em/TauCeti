@@ -7,44 +7,48 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preconnected sets compatible with clipped projections
 
-Let `s ⊆ X × Y` and let `O ⊆ Y`. The *clipped projection* of `s` is the projection to `X` of the
-part `s ∩ (X × O)` of `s` lying over `O`. When `O` is a bounded strip, clipped projections of a
-locally finite family stay locally finite (`LocallyFinite.image_fst_of_subset`), while the
-projections of the members themselves need not. This file shows that, under mild conditions on
-`s`, a preconnected set which is contained in or disjoint from the clipped projection of `s` is
-already contained in or disjoint from the full projection of `s`.
+Let $`s \subseteq X \times Y` and let $`O \subseteq Y`. The _clipped projection_ of $`s` is the
+projection to $`X` of the part $`s \cap (X \times O)` of $`s` lying over $`O`. When $`O` is a
+bounded strip, clipped projections of a locally finite family stay locally finite
+({name (scope := "TauCeti.Topology.LocallyFinite.Projection")}`LocallyFinite.image_fst_of_subset`),
+while the projections of the members themselves need not. This file shows that, under mild
+conditions on $`s`, a preconnected set which is contained in or disjoint from the clipped projection
+of $`s` is already contained in or disjoint from the full projection of $`s`.
 
-The conditions are that the projection of `s` is open and that the part of `s` lying over `Oᶜ` is
-closed and lies, locally over `X`, over compact subsets of `Y`. The projection of that part is then
-closed (`IsClosed.isClosed_image_fst_of_locally_subset_isCompact`, a form of the tube lemma), so
-the complement of the clipped projection inside `X` is covered by two disjoint closed sets: the
-complement of the projection of `s` and the projection of the part over `Oᶜ`. A preconnected set
-missing the clipped projection lies in one of them. No compactness of the complement of the
-projection of `s` is needed.
+The conditions are that the projection of $`s` is open and that the part of $`s` lying over $`O^c`
+is closed and lies, locally over $`X`, over compact subsets of $`Y`. The projection of that part is
+then closed ({forward}`IsClosed.isClosed_image_fst_of_locally_subset_isCompact`, a form of the tube
+lemma), so the complement of the clipped projection inside $`X` is covered by two disjoint closed
+sets: the complement of the projection of $`s` and the projection of the part over $`O^c`. A
+preconnected set missing the clipped projection lies in one of them. No compactness of the
+complement of the projection of $`s` is needed.
 
-In Łojasiewicz's triangulation of semianalytic sets, `s` is the graph of a function over an open
-subset of the base, `O` is the strip `|t| < 2` and the part of the graph with `|t| ≥ 2` is closed
-and bounded over bounded subsets of the base
-(`IsPreconnected.subset_or_disjoint_image_fst_of_isBounded`). A base triangulation compatible with
-the clipped projections of a family of such graphs is then compatible with their projections, so
-the graphs can be pulled back over its open simplices.
+In Łojasiewicz's triangulation of semianalytic sets, $`s` is the graph of a function over an open
+subset of the base, $`O` is the strip $`|t| < 2` and the part of the graph with $`|t| \ge 2` is
+closed and bounded over bounded subsets of the base
+({forward}`IsPreconnected.subset_or_disjoint_image_fst_of_isBounded`). A base triangulation
+compatible with the clipped projections of a family of such graphs is then compatible with their
+projections, so the graphs can be pulled back over its open simplices.
 
 ## Main results
 
-* `IsClosed.isClosed_image_fst_of_locally_subset_isCompact`: the projection of a closed set lying
-  locally over compact subsets of the fibre is closed.
-* `IsPreconnected.subset_or_disjoint_image_fst`: a preconnected set compatible with the clipped
-  projection of `s` is compatible with the projection of `s`.
-* `IsPreconnected.subset_or_disjoint_image_fst_of_isBounded`: the same in metric spaces, for `s`
-  whose parts over `Oᶜ` and over bounded subsets of `X` are bounded.
+* {forward}`IsClosed.isClosed_image_fst_of_locally_subset_isCompact`: the projection of a closed set
+  lying locally over compact subsets of the fibre is closed.
+* {forward}`IsPreconnected.subset_or_disjoint_image_fst`: a preconnected set compatible with the
+  clipped projection of $`s` is compatible with the projection of $`s`.
+* {forward}`IsPreconnected.subset_or_disjoint_image_fst_of_isBounded`: the same in metric spaces,
+  for $`s` whose parts over $`O^c` and over bounded subsets of $`X` are bounded.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §4, step II.
 -/
 
@@ -58,8 +62,8 @@ section Topology
 
 variable [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The projection to `X` of a closed set `s ⊆ X × Y` is closed if, locally over `X`, the points of
-`s` lie over a compact subset of `Y`. -/
+/-- The projection to {lean}`X` of a closed set $`s \subseteq X \times Y` is closed if, locally over
+{lean}`X`, the points of {lean}`s` lie over a compact subset of {lean}`Y`. -/
 theorem IsClosed.isClosed_image_fst_of_locally_subset_isCompact {s : Set (X × Y)}
     (hs : IsClosed s) (h : ∀ x, ∃ V ∈ 𝓝 x, ∃ K, IsCompact K ∧ ∀ p ∈ s, p.1 ∈ V → p.2 ∈ K) :
     IsClosed (Prod.fst '' s) := by
@@ -74,10 +78,11 @@ theorem IsClosed.isClosed_image_fst_of_locally_subset_isCompact {s : Set (X × Y
   rintro ⟨p, hp, rfl⟩
   exact hUW ⟨hyU, hKW (hVK p hp hyV)⟩ hp
 
-/-- Let `s ⊆ X × Y` have open projection to `X`, and let `O ⊆ Y` be such that the part of `s`
-lying over `Oᶜ` is closed and lies, locally over `X`, over compact subsets of `Y`. A preconnected
-set which is contained in, or disjoint from, the projection of the part of `s` lying over `O` is
-contained in, or disjoint from, the projection of `s`. -/
+/-- Let $`s \subseteq X \times Y` have open projection to {lean}`X`, and let $`O \subseteq Y` be
+such that the part of {lean}`s` lying over $`O^c` is closed and lies, locally over {lean}`X`, over
+compact subsets of {lean}`Y`. A preconnected set which is contained in, or disjoint from, the
+projection of the part of {lean}`s` lying over {lean}`O` is contained in, or disjoint from, the
+projection of {lean}`s`. -/
 theorem IsPreconnected.subset_or_disjoint_image_fst {C : Set X} (hC : IsPreconnected C)
     {s : Set (X × Y)} {O : Set Y} (hs : IsOpen (Prod.fst '' s))
     (hsO : IsClosed (s ∩ Prod.snd ⁻¹' Oᶜ))
@@ -109,10 +114,10 @@ section Metric
 
 variable [PseudoMetricSpace X] [PseudoMetricSpace Y] [ProperSpace Y]
 
-/-- Let `s ⊆ X × Y` have open projection to `X`, and suppose that the part of `s` lying over `Oᶜ`
-is closed and that its part over each bounded subset of `X` is bounded. Then a preconnected set
-which is contained in, or disjoint from, the projection of the part of `s` lying over `O` is
-contained in, or disjoint from, the projection of `s`. -/
+/-- Let $`s \subseteq X \times Y` have open projection to {lean}`X`, and suppose that the part of
+{lean}`s` lying over $`O^c` is closed and that its part over each bounded subset of {lean}`X` is
+bounded. Then a preconnected set which is contained in, or disjoint from, the projection of the part
+of {lean}`s` lying over {lean}`O` is contained in, or disjoint from, the projection of {lean}`s`. -/
 theorem IsPreconnected.subset_or_disjoint_image_fst_of_isBounded {C : Set X}
     (hC : IsPreconnected C) {s : Set (X × Y)} {O : Set Y} (hs : IsOpen (Prod.fst '' s))
     (hsO : IsClosed (s ∩ Prod.snd ⁻¹' Oᶜ))

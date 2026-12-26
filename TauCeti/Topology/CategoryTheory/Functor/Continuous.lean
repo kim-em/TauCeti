@@ -9,12 +9,15 @@ public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 public import TauCeti.Topology.CategoryTheory.FullSubcategory
 public import TauCeti.Topology.CategoryTheory.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous functors on total arrows
 
-`CategoryTheory.Functor.IsTopologicallyContinuous` asks for continuity on objects and on
-`Quiver.Total` arrows, with their separately supplied topologies. Unlike continuity on each
+{forward}`CategoryTheory.Functor.IsTopologicallyContinuous` asks for continuity on objects and on
+{name}`Quiver.Total` arrows, with their separately supplied topologies. Unlike continuity on each
 hom type, this controls arrows whose endpoints vary. It is unrelated to continuity of functors
 between sites.
 
@@ -26,7 +29,7 @@ separation assumptions, or topology on individual hom types, are needed.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section

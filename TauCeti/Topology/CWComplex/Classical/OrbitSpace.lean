@@ -9,27 +9,31 @@ public import TauCeti.Topology.CWComplex.Classical.CellAction
 public import TauCeti.Topology.CWComplex.Classical.FreeAction
 public import TauCeti.Topology.CWComplex.Classical.OpenCells
 public import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on the orbit space of a free cellular action
 
-Let `G` act on a Hausdorff CW complex `E`, and let `p : E → B` be the quotient covering map of
-the action (`IsQuotientCoveringMap p G`). Suppose that each element of `G` carries every open
-`n`-cell of `E` onto an open `n`-cell, and that `G` acts freely on the set of cells: `g` carries
-an open cell onto itself only when `g = 1`. Then `B` is a CW complex
-(`IsQuotientCoveringMap.cwComplexQuotient`):
+Let $`G` act on a Hausdorff CW complex $`E`, and let $`p : E \to B` be the quotient covering map of
+the action ({name}`IsQuotientCoveringMap` for $`p` and $`G`). Suppose that each element of $`G`
+carries every open $`n`-cell of $`E` onto an open $`n`-cell, and that $`G` acts freely on the set of
+cells: $`g` carries an open cell onto itself only when $`g = 1`. Then $`B` is a CW complex
+({forward}`IsQuotientCoveringMap.cwComplexQuotient`):
 
-* the translation of open cells is an action of `G` on the `n`-cells of `E`
-  (`TauCeti.cellMulAction`, characterised by `TauCeti.smul_openCell`), free by hypothesis
-  (`TauCeti.isCancelSMul_cell_iff`), and the `n`-cells of `B` are its orbits
-  (`IsQuotientCoveringMap.cellQuotientEquiv`);
-* the characteristic map of an orbit is `p ∘ φ` for the characteristic map `φ` of its chosen
-  representative (`IsQuotientCoveringMap.map_cellQuotientEquiv_symm`);
-* the covering map carries each open and each closed cell of `E` onto the open and closed cell of
-  its orbit (`IsQuotientCoveringMap.image_openCell` and `IsQuotientCoveringMap.image_closedCell`),
-  carries each skeleton of `E` onto the corresponding skeleton of `B`
-  (`IsQuotientCoveringMap.image_skeletonLT` and `IsQuotientCoveringMap.image_skeleton`), and is
-  therefore cellular (`IsQuotientCoveringMap.isCellular_cwComplexQuotient`).
+* the translation of open cells is an action of $`G` on the $`n`-cells of $`E`
+  ({name}`TauCeti.cellMulAction`, characterised by {name}`TauCeti.smul_openCell`), free by
+  hypothesis ({name}`TauCeti.isCancelSMul_cell_iff`), and the $`n`-cells of $`B` are its orbits
+  ({forward}`IsQuotientCoveringMap.cellQuotientEquiv`);
+* the characteristic map of an orbit is $`p \circ \varphi` for the characteristic map $`\varphi` of
+  its chosen representative ({forward}`IsQuotientCoveringMap.map_cellQuotientEquiv_symm`);
+* the covering map carries each open and each closed cell of $`E` onto the open and closed cell of
+  its orbit ({forward}`IsQuotientCoveringMap.image_openCell` and
+  {forward}`IsQuotientCoveringMap.image_closedCell`), carries each skeleton of $`E` onto the
+  corresponding skeleton of $`B` ({forward}`IsQuotientCoveringMap.image_skeletonLT` and
+  {forward}`IsQuotientCoveringMap.image_skeleton`), and is therefore cellular
+  ({forward}`IsQuotientCoveringMap.isCellular_cwComplexQuotient`).
 
 Only the characteristic maps of the representatives are used, and the hypotheses on the action
 concern open cells rather than characteristic maps: a translation need not carry the
@@ -37,16 +41,16 @@ characteristic map of a cell to the characteristic map of the translated cell. T
 situation of a group acting by simplicial automorphisms on a realization, whose cells are
 parametrized through an order on the vertices that the action need not preserve.
 
-The key point is that `p` restricts to a homeomorphism from each open cell onto its image
-(`IsQuotientCoveringMap.injOn_openCell` and `IsQuotientCoveringMap.continuousOn_invFunOn_openCell`).
-It is injective there, since a translate of an open cell meeting it is the cell itself, and hence
-translation by `1`.
-Its inverse is continuous because near a point `y` of an open `n`-cell `c` there is an open set
-that misses every other closed `n`-cell and the `(n - 1)`-skeleton, so a point of the image of
-`c` close to `p y` has exactly one preimage close to `y`, the one in `c`, and it is given by a
-local inverse of `p`.
+The key point is that $`p` restricts to a homeomorphism from each open cell onto its image
+({forward}`IsQuotientCoveringMap.injOn_openCell` and
+{forward}`IsQuotientCoveringMap.continuousOn_invFunOn_openCell`). It is injective there, since a
+translate of an open cell meeting it is the cell itself, and hence translation by $`1`. Its inverse
+is continuous because near a point $`y` of an open $`n`-cell $`c` there is an open set that misses
+every other closed $`n`-cell and the $`(n - 1)`-skeleton, so a point of the image of $`c` close to
+$`p(y)` has exactly one preimage close to $`y`, the one in $`c`, and it is given by a local inverse
+of $`p`.
 
-The construction does not use that `B` is Hausdorff; Mathlib's classical CW complexes do not
+The construction does not use that $`B` is Hausdorff; Mathlib's classical CW complexes do not
 require it.
 
 The action on cells is constructed more generally for a monoid acting on a relative CW complex
@@ -56,9 +60,9 @@ each other as well.
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1 (free `G`-CW complexes
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1 (free $`G`-CW complexes
   and their orbit spaces).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.3 (covering spaces) and the Appendix "Topology of Cell Complexes".
 -/
 
@@ -84,8 +88,8 @@ variable {B : Type u} [TopologicalSpace B] [CWComplex (univ : Set E)]
   (hfree : ∀ (g : G) (n : ℕ) (i : cell (univ : Set E) n), g • openCell n i = openCell n i → g = 1)
 
 include hcell hfree in
-/-- If the translate by `g` of a point of an open `n`-cell lies outside the `(n - 1)`-skeleton
-and every other closed `n`-cell, then `g = 1`. -/
+/-- If the translate by {lean}`g` of a point of an open {lean}`n`-cell lies outside the
+$`(n - 1)`-skeleton and every other closed {lean}`n`-cell, then $`g = 1`. -/
 private theorem eq_one_of_smul_mem_openCell {n : ℕ} {i : cell (univ : Set E) n} {g : G} {y : E}
     (hy : y ∈ openCell n i)
     (hgy : g • y ∉ (skeletonLT (univ : Set E) (n : ℕ∞) : Set E) ∪
@@ -100,7 +104,8 @@ private theorem eq_one_of_smul_mem_openCell {n : ℕ} {i : cell (univ : Set E) n
 
 omit [T2Space E] in
 include hp hcell hfree in
-/-- The covering map is injective on every open cell, without any separation assumption on `E`. -/
+/-- The covering map is injective on every open cell, without any separation assumption on
+{lean}`E`. -/
 theorem _root_.IsQuotientCoveringMap.injOn_openCell {n : ℕ} (i : cell (univ : Set E) n) :
     InjOn p (openCell n i) := by
   intro x hx y hy hxy
@@ -109,7 +114,7 @@ theorem _root_.IsQuotientCoveringMap.injOn_openCell {n : ℕ} (i : cell (univ : 
 
 include hp hcell hfree in
 /-- The inverse of the restriction of the covering map to an open cell is continuous on the
-image: together with `IsQuotientCoveringMap.injOn_openCell`, `p` maps each open cell
+image: together with {name}`IsQuotientCoveringMap.injOn_openCell`, {lean}`p` maps each open cell
 homeomorphically onto its image. -/
 theorem _root_.IsQuotientCoveringMap.continuousOn_invFunOn_openCell [Nonempty E] {n : ℕ}
     (i : cell (univ : Set E) n) :
@@ -144,7 +149,7 @@ theorem _root_.IsQuotientCoveringMap.continuousOn_invFunOn_openCell [Nonempty E]
   · rw [hinv, hpe]
     exact (e.left_inv hye).symm
 
-/-- The characteristic map of an orbit of `n`-cells: the characteristic map of its chosen
+/-- The characteristic map of an orbit of {lean}`n`-cells: the characteristic map of its chosen
 representative, followed by the covering map, which is injective on the open cell. -/
 private def quotientCellMap (n : ℕ)
     (o : letI := cellMulAction (hcell · n); MulAction.orbitRel.Quotient G (cell (univ : Set E) n)) :
@@ -283,13 +288,13 @@ private theorem iUnion_quotientCellMap :
   rw [image_quotientCellMap_mk_closedBall hp hcell hfree j]
   exact mem_image_of_mem p hx
 
-/-- **The orbit space of a free cellular action is a CW complex.** Let `p : E → B` be the quotient
-covering map of an action of `G` on the Hausdorff CW complex `E` that carries every open `n`-cell
-onto an open `n`-cell, and carries an open cell onto itself only by `1`. Then `B` is a CW complex
-whose `n`-cells are the `G`-orbits of `n`-cells of `E`
-(`IsQuotientCoveringMap.cellQuotientEquiv`). The characteristic map of an orbit is `p ∘ φ`, for
-`φ` the characteristic map of the chosen representative of the orbit
-(`IsQuotientCoveringMap.map_cellQuotientEquiv_symm`). -/
+/-- *The orbit space of a free cellular action is a CW complex.* Let $`p : E \to B` be the quotient
+covering map of an action of {lean}`G` on the Hausdorff CW complex {lean}`E` that carries every open
+$`n`-cell onto an open $`n`-cell, and carries an open cell onto itself only by $`1`. Then {lean}`B`
+is a CW complex whose $`n`-cells are the {lean}`G`-orbits of $`n`-cells of {lean}`E`
+({forward}`IsQuotientCoveringMap.cellQuotientEquiv`). The characteristic map of an orbit is
+$`p \circ \varphi`, for $`\varphi` the characteristic map of the chosen representative of the orbit
+({forward}`IsQuotientCoveringMap.map_cellQuotientEquiv_symm`). -/
 @[instance_reducible]
 def _root_.IsQuotientCoveringMap.cwComplexQuotient : CWComplex (univ : Set B) where
   cell n := letI := cellMulAction (hcell · n); MulAction.orbitRel.Quotient G (cell (univ : Set E) n)
@@ -302,7 +307,8 @@ def _root_.IsQuotientCoveringMap.cwComplexQuotient : CWComplex (univ : Set B) wh
   closed' A _ := isClosed_of_isClosed_inter_quotientCellMap hp hcell hfree A
   union' := iUnion_quotientCellMap hp hcell hfree
 
-/-- The `n`-cells of the orbit space are the `G`-orbits of `n`-cells of `E`. -/
+/-- The {lean}`n`-cells of the orbit space are the {lean}`G`-orbits of {lean}`n`-cells of {lean}`E`.
+-/
 def _root_.IsQuotientCoveringMap.cellQuotientEquiv (n : ℕ) :
     letI := hp.cwComplexQuotient hcell hfree
     letI := cellMulAction (hcell · n)
@@ -333,8 +339,8 @@ theorem _root_.IsQuotientCoveringMap.image_closedCell {n : ℕ} (i : cell (univ 
       closedCell n ((hp.cellQuotientEquiv hcell hfree n).symm (Quotient.mk'' i)) :=
   (image_quotientCellMap_mk_closedBall hp hcell hfree i).symm
 
-/-- An `n`-cell of `E` represents an `n`-cell `b` of the orbit space `B` if and only if the
-covering map carries its open cell onto the open cell of `b`. -/
+/-- An {lean}`n`-cell of {lean}`E` represents an {lean}`n`-cell {lean}`b` of the orbit space
+{lean}`B` if and only if the covering map carries its open cell onto the open cell of {lean}`b`. -/
 theorem _root_.IsQuotientCoveringMap.quotient_mk_eq_cellQuotientEquiv_iff {n : ℕ}
     {i : cell (univ : Set E) n}
     {b : letI := hp.cwComplexQuotient hcell hfree; cell (univ : Set B) n} :
@@ -348,8 +354,8 @@ theorem _root_.IsQuotientCoveringMap.quotient_mk_eq_cellQuotientEquiv_iff {n : �
   rw [hp.image_openCell hcell hfree i, ← Equiv.symm_apply_eq]
   exact ⟨fun h ↦ h ▸ rfl, openCell_congr n⟩
 
-/-- Every `n`-cell of the orbit space has a lift in `E` whose open cell maps onto its open
-cell. -/
+/-- Every {lean}`n`-cell of the orbit space has a lift in {lean}`E` whose open cell maps onto its
+open cell. -/
 theorem _root_.IsQuotientCoveringMap.exists_image_openCell_eq {n : ℕ}
     (b : letI := hp.cwComplexQuotient hcell hfree; cell (univ : Set B) n) :
     letI := hp.cwComplexQuotient hcell hfree
@@ -359,8 +365,8 @@ theorem _root_.IsQuotientCoveringMap.exists_image_openCell_eq {n : ℕ}
   exact ⟨(hp.cellQuotientEquiv hcell hfree n b).out,
     (hp.quotient_mk_eq_cellQuotientEquiv_iff hcell hfree).1 (Quotient.out_eq' _)⟩
 
-/-- The covering map carries each stage of the skeletal filtration of `E` onto the corresponding
-stage of the orbit space `B`. -/
+/-- The covering map carries each stage of the skeletal filtration of {lean}`E` onto the
+corresponding stage of the orbit space {lean}`B`. -/
 theorem _root_.IsQuotientCoveringMap.image_skeletonLT (n : ℕ∞) :
     letI := hp.cwComplexQuotient hcell hfree
     haveI := hp.t2Space_of_cwComplex hcell hfree
@@ -380,7 +386,8 @@ theorem _root_.IsQuotientCoveringMap.image_skeletonLT (n : ℕ∞) :
     obtain ⟨i, hi⟩ := hp.exists_image_openCell_eq hcell hfree b
     exact hi ▸ subset_iUnion (fun i : cell (univ : Set E) m ↦ p '' openCell m i) i
 
-/-- The covering map carries each skeleton of `E` onto the corresponding skeleton of `B`. -/
+/-- The covering map carries each skeleton of {lean}`E` onto the corresponding skeleton of
+{lean}`B`. -/
 theorem _root_.IsQuotientCoveringMap.image_skeleton (n : ℕ∞) :
     letI := hp.cwComplexQuotient hcell hfree
     haveI := hp.t2Space_of_cwComplex hcell hfree
@@ -389,8 +396,8 @@ theorem _root_.IsQuotientCoveringMap.image_skeleton (n : ℕ∞) :
   hp.image_skeletonLT hcell hfree (n + 1)
 
 open CategoryTheory in
-/-- **The quotient covering map of a free cellular action is cellular** for the orbit-space CW
-structure, as a map from `univ : Set E` to `univ : Set B`. -/
+/-- *The quotient covering map of a free cellular action is cellular* for the orbit-space CW
+structure, as a map from {lean}`univ : Set E` to {lean}`univ : Set B`. -/
 theorem _root_.IsQuotientCoveringMap.isCellular_cwComplexQuotient :
     letI := hp.cwComplexQuotient hcell hfree
     haveI := hp.t2Space_of_cwComplex hcell hfree

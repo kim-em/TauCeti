@@ -10,6 +10,8 @@ public import TauCeti.Topology.Algebra.RestrictedProduct.Principal
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 import TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace
 
+set_option doc.verso true
+
 /-!
 # Product levels in restricted products
 
@@ -27,7 +29,7 @@ local levels.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, §1.7, p. 8.
+* A. Borel, _Some finiteness properties of adele groups over number fields_, §1.7, p. 8.
 -/
 
 public section

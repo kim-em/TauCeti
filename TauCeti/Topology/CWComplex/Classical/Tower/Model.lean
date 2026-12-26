@@ -13,50 +13,55 @@ import TauCeti.Topology.Category.TopCat.DisjointOpens
 import TauCeti.Logic.Equiv.Sum
 import TauCeti.Topology.CWComplex.Abstract.Hausdorff
 import TauCeti.Topology.CWComplex.Classical.SequentialColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CW models of towers of cell attachments
 
-Let a space `X` be the union of an increasing sequence of subsets `Z 0 ⊆ Z 1 ⊆ ⋯`, carrying the
-topology coherent with them, each `Z k` having the homotopy extension property in `Z (k + 1)`.
-Suppose that each `Z (k + 1)` is obtained from `Z k`, up to homotopy, by attaching disks: there
-are maps `a k i : ∂Dⁿ⁽ᵏ ⁱ⁾ → Z k` and a homotopy equivalence
-`Φ k : Z k ∪_{a k} ⨆ᵢ Dⁿ⁽ᵏ ⁱ⁾ ≃ₕ Z (k + 1)` which is the inclusion on `Z k`. If `Z 0` is
-homotopy equivalent to a Hausdorff CW complex `W₀`, then `X` is homotopy equivalent to a Hausdorff
-CW complex whose `m`-cells are the `m`-cells of `W₀` together with one `m`-cell for each pair
-`(k, i)` with `n k i = m` (`TauCeti.exists_cwComplex_homotopyEquiv_of_isCoherentWith`).
+Let a space $`X` be the union of an increasing sequence of subsets
+$`Z 0 \subseteq Z 1 \subseteq \cdots`, carrying the topology coherent with them, each $`Z(k)` having
+the homotopy extension property in $`Z(k + 1)`. Suppose that each $`Z(k + 1)` is obtained from
+$`Z(k)`, up to homotopy, by attaching disks: there are maps
+$`a(k, i) : \partial D^{n(k, i)} \to Z(k)` and a homotopy equivalence
+$`\Phi(k) : Z(k) \cup_{a(k)} \coprod_i D^{n(k, i)} \simeq_h Z(k + 1)` which is the inclusion on
+$`Z(k)`. If $`Z(0)` is homotopy equivalent to a Hausdorff CW complex $`W_0`, then $`X` is homotopy
+equivalent to a Hausdorff CW complex whose $`m`-cells are the $`m`-cells of $`W_0` together with one
+$`m`-cell for each pair $`(k, i)` with $`n(k, i) = m`
+({forward}`TauCeti.exists_cwComplex_homotopyEquiv_of_isCoherentWith`).
 
 Each stage may attach infinitely many cells, of any dimensions, and a later stage may attach cells
 of lower dimension than an earlier one. This is the situation of a proper Morse function bounded
 below: its sublevels at an increasing sequence of regular values exhaust the manifold, their
 inclusions are closed cofibrations, and crossing the critical levels between two of them attaches
-one cell for each critical point, of dimension its index (Milnor, *Morse Theory*, Theorem 3.5).
+one cell for each critical point, of dimension its index (Milnor, _Morse Theory_, Theorem 3.5).
 
 ## Proof
 
-The CW models `W k ≃ₕ Z k` are built by induction. Given `W k`, the attaching maps `a k i` are
-moved by cellular approximation into the skeleta of `W k`, and attaching the disks along them gives
-a CW complex `W (k + 1)` containing `W k` as a subcomplex, with a homotopy equivalence to
-`Z (k + 1)` which restricts exactly to that of `W k`
-(`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`). The model of `X` is the
-colimit `W` of the tower of closed embeddings `W 0 → W 1 → ⋯` in `TopCat`.
+The CW models $`W(k) \simeq_h Z(k)` are built by induction. Given $`W(k)`, the attaching maps
+$`a(k, i)` are moved by cellular approximation into the skeleta of $`W(k)`, and attaching the disks
+along them gives a CW complex $`W(k + 1)` containing $`W(k)` as a subcomplex, with a homotopy
+equivalence to $`Z(k + 1)` which restricts exactly to that of $`W(k)`
+({name}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_sigmaDiskAdjunction`). The model of $`X` is
+the colimit $`W` of the tower of closed embeddings $`W 0 \to W 1 \to \cdots` in {name}`TopCat`.
 
-* `W` is Hausdorff because each `W k → W (k + 1)` is a relative CW complex, so each `W k → W`
-  extends disjoint open sets (`TauCeti.TopCat.t2Space_of_isColimit`).
-* Each `W k → W (k + 1)` is a closed embedding carrying cells onto cells, so `W` is a CW complex
-  (`TauCeti.cwComplexOfIsColimit`), whose cells are those of `W 0` and the attached cells
-  (`TauCeti.cwComplexOfIsColimitCellEquiv`).
-* The homotopy equivalences `W k ≃ₕ Z k` commute strictly with the inclusions, so they induce a
-  map `W → X`, which is a homotopy equivalence because both sides are unions of towers of
-  cofibrations (`TauCeti.hasHomotopyExtensionProperty_preimage_range_ι` and
-  `TauCeti.exists_homotopyEquiv_of_isCoherentWith`).
+* $`W` is Hausdorff because each $`W k \to W (k + 1)` is a relative CW complex, so each $`W k \to W`
+  extends disjoint open sets ({name}`TauCeti.TopCat.t2Space_of_isColimit`).
+* Each $`W k \to W (k + 1)` is a closed embedding carrying cells onto cells, so $`W` is a CW complex
+  ({name}`TauCeti.cwComplexOfIsColimit`), whose cells are those of $`W(0)` and the attached cells
+  ({name}`TauCeti.cwComplexOfIsColimitCellEquiv`).
+* The homotopy equivalences $`W(k) \simeq_h Z(k)` commute strictly with the inclusions, so they
+  induce a map $`W \to X`, which is a homotopy equivalence because both sides are unions of towers
+  of cofibrations ({name}`TauCeti.hasHomotopyExtensionProperty_preimage_range_ι` and
+  {name}`TauCeti.exists_homotopyEquiv_of_isCoherentWith`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5 and its proof, where a manifold is assembled from the cells attached at its
   critical levels.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Cambridge
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Cambridge
   University Press, 2002, Proposition 0.18 and Section 4.1, Theorem 4.8, for the homotopy
   invariance of attachments and cellular approximation, and the Appendix for the weak topology
   of a union of cell complexes.
@@ -77,27 +82,29 @@ variable {X : Type u} [TopologicalSpace X] {Z : ℕ → Set X} {ι : ℕ → Typ
 
 namespace TowerModel
 
-/-- The space obtained by attaching the disks `Dⁿⁱ` to `Y` along the maps `b i`. -/
+/-- The space obtained by attaching the disks $`D^{ni}` to {lean}`Y` along the maps
+{lean}`fun i ↦ b i`. -/
 abbrev Adj {Y : Type u} [TopologicalSpace Y] {κ : Type u} {m : κ → ℕ}
     (b : ∀ i, C(TopCat.diskBoundary.{u} (m i), Y)) : TopCat.{u} :=
   letI := sigmaDiskRelCWComplex m
   relCWAdjunctionSpace (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (m i))))
     (sigmaDiskAttachingMap b)
 
-/-- The inclusion of `Y` into `Y ∪_b ⨆ᵢ Dⁿⁱ`. -/
+/-- The inclusion of {lean}`Y` into $`Y \cup_b \coprod_i D^{ni}`. -/
 abbrev adjInr {Y : Type u} [TopologicalSpace Y] {κ : Type u} {m : κ → ℕ}
     (b : ∀ i, C(TopCat.diskBoundary.{u} (m i), Y)) : TopCat.of Y ⟶ Adj b :=
   letI := sigmaDiskRelCWComplex m
   pushout.inr (relCWBaseInclusion (univ.sigma fun i ↦ (univ : Set (TopCat.disk.{u} (m i)))))
     (TopCat.ofHom (sigmaDiskAttachingMap b))
 
-/-- A CW model of a space `Y`: a Hausdorff CW complex with a homotopy equivalence to `Y`. -/
+/-- A CW model of a space {lean}`Y`: a Hausdorff CW complex with a homotopy equivalence to
+{lean}`Y`. -/
 structure Stage (Y : Type u) [TopologicalSpace Y] where
   /-- The CW complex. -/
   W : TopCat.{u}
   t2 : T2Space W
   cw : CWComplex (univ : Set W)
-  /-- The homotopy equivalence with `Y`. -/
+  /-- The homotopy equivalence with {lean}`Y`. -/
   h : W ≃ₕ Y
 
 attribute [instance] Stage.t2 Stage.cw
@@ -114,22 +121,25 @@ theorem Stage.exists_next :
   obtain ⟨b, hb, -, Ψ, hΨ⟩ := s.h.exists_homotopyEquiv_sigmaDiskAdjunction a
   exact ⟨b, hb, Ψ, hΨ⟩
 
-/-- The attaching maps of the next stage, moved into the skeleta of `s.W`. -/
+/-- The attaching maps of the next stage, moved into the skeleta of
+{name}`TauCeti.TowerModel.Stage.W` of $`s`. -/
 def Stage.nextAttach : ∀ i, C(TopCat.diskBoundary.{u} (m i), s.W) := (s.exists_next a).choose
 
 theorem Stage.nextAttach_mem (i : κ) (x : TopCat.diskBoundary.{u} (m i)) :
     s.nextAttach a i x ∈ (skeletonLT (univ : Set s.W) (m i) : Set s.W) :=
   (s.exists_next a).choose_spec.1 i x
 
-/-- The comparison of the attachment to `s.W` with the attachment to `Y`. -/
+/-- The comparison of the attachment to {name}`TauCeti.TowerModel.Stage.W` of $`s` with the
+attachment to {lean}`Y`. -/
 def Stage.nextEquiv : Adj (s.nextAttach a) ≃ₕ Adj a := (s.exists_next a).choose_spec.2.choose
 
 theorem Stage.nextEquiv_adjInr (w : s.W) :
     s.nextEquiv a (adjInr (s.nextAttach a) w) = adjInr a (s.h w) :=
   (s.exists_next a).choose_spec.2.choose_spec w
 
-/-- The next stage: the CW complex obtained by attaching cells to `s.W`, modelling a space `Y'`
-homotopy equivalent to the attachment `Y ∪_a ⨆ᵢ Dⁿⁱ`. -/
+/-- The next stage: the CW complex obtained by attaching cells to {name}`TauCeti.TowerModel.Stage.W`
+of $`s`, modelling a space {lean}`Y'` homotopy equivalent to the attachment
+$`Y \cup_a \coprod_i D^{ni}`. -/
 def Stage.next (Φ : Adj a ≃ₕ Y') : Stage Y' where
   W := Adj (s.nextAttach a)
   t2 := by
@@ -161,7 +171,7 @@ theorem extendsDisjointOpens_incl (k : ℕ) : TopCat.extendsDisjointOpens (incl 
   let := sigmaDiskRelCWComplex (n k)
   exact (relCWAdjunctionSpaceRelativeCWComplex _ _).extendsDisjointOpens
 
-/-- The tower of stages, as a functor `ℕ ⥤ TopCat`. -/
+/-- The tower of stages, as a functor {lean}`ℕ ⥤ TopCat`. -/
 def tower : ℕ ⥤ TopCat.{u} := Functor.ofSequence (incl s₀ a Φ)
 
 theorem tower_map_succ (k : ℕ) : (tower s₀ a Φ).map (homOfLE k.le_succ) = incl s₀ a Φ k :=
@@ -244,7 +254,7 @@ theorem h_incl (k : ℕ) (w : (stage s₀ a Φ k).W) :
   rw [Stage.nextEquiv_adjInr]
   exact hΦ k _
 
-/-- The map from the colimit to `X` induced by the homotopy equivalences of the stages. -/
+/-- The map from the colimit to {lean}`X` induced by the homotopy equivalences of the stages. -/
 def toX : L s₀ a Φ ⟶ TopCat.of X :=
   colimit.desc (tower s₀ a Φ)
     { pt := TopCat.of X
@@ -291,13 +301,14 @@ theorem exists_homotopyEquiv (hZX : ⋃ k, Z k = univ) (hZc : IsCoherentWith (ra
 
 end TowerModel
 
-/-- **CW models of towers of cell attachments.** Let `X` be the union of an increasing sequence
-`Z 0 ⊆ Z 1 ⊆ ⋯`, carrying the topology coherent with it, each `Z k` having the homotopy extension
-property in `Z (k + 1)`. Suppose that `Z (k + 1)` is homotopy equivalent to the space
-`Z k ∪_{a k} ⨆ᵢ Dⁿ⁽ᵏ ⁱ⁾` obtained by attaching disks to `Z k` along maps `a k i`, by a homotopy
-equivalence `Φ k` which is the inclusion on `Z k`, and that `Z 0` is homotopy equivalent to a
-Hausdorff CW complex `W₀`. Then `X` is homotopy equivalent to a Hausdorff CW complex whose
-`m`-cells are the `m`-cells of `W₀` together with the indices `(k, i)` with `n k i = m`. -/
+/-- *CW models of towers of cell attachments.* Let {lean}`X` be the union of an increasing sequence
+$`Z 0 \subseteq Z 1 \subseteq \cdots`, carrying the topology coherent with it, each $`Z(k)` having
+the homotopy extension property in $`Z(k + 1)`. Suppose that $`Z(k + 1)` is homotopy equivalent to
+the space $`Z(k) \cup_{a(k)} \coprod_i D^{n(k, i)}` obtained by attaching disks to $`Z(k)` along
+maps $`a(k, i)`, by a homotopy equivalence $`\Phi k` which is the inclusion on $`Z(k)`, and that
+{lean}`Z 0` is homotopy equivalent to a Hausdorff CW complex {lean}`W₀`. Then {lean}`X` is homotopy
+equivalent to a Hausdorff CW complex whose $`m`-cells are the $`m`-cells of {lean}`W₀` together with
+the indices $`(k, i)` with $`n(k, i) = m`. -/
 public theorem exists_cwComplex_homotopyEquiv_of_isCoherentWith
     (hZX : ⋃ k, Z k = univ) (hZc : IsCoherentWith (range Z))
     (hZH : ∀ k, HasHomotopyExtensionProperty ((↑) ⁻¹' Z k : Set (Z (k + 1))))

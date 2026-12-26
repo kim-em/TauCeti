@@ -10,6 +10,8 @@ import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RingTheory.Polynomial.DegreeLT
 
+set_option doc.verso true
+
 /-!
 # Pointwise convergence of polynomials of bounded degree
 

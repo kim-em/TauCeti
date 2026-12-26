@@ -9,32 +9,40 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Retract
 public import Mathlib.Topology.Category.TopCat.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak homotopy equivalences in `TopCat`
+# Weak homotopy equivalences in {name}`TopCat`
 
 The weak homotopy equivalences, the continuous maps inducing a bijection on path components and on
-every homotopy group at every base point (`ContinuousMap.IsWeakHomotopyEquivalence`), form a class
-of morphisms `TauCeti.TopCat.weakEquivalences` of `TopCat`. They are the weak equivalences of the
-Quillen model structure on topological spaces, whose fibrations are the Serre fibrations
-`TauCeti.TopCat.serreFibrations`, and, through geometric realization, of the Kan–Quillen model
-structure on simplicial sets.
+every homotopy group at every base point ({name}`ContinuousMap.IsWeakHomotopyEquivalence`), form a
+class of morphisms {forward}`TauCeti.TopCat.weakEquivalences` of {name}`TopCat`. They are the weak
+equivalences of the Quillen model structure on topological spaces, whose fibrations are the Serre
+fibrations
+{name (scope := "TauCeti.Topology.Homotopy.SerreFibration.Basic")}`TauCeti.TopCat.serreFibrations`,
+and, through geometric realization, of the Kan–Quillen model structure on simplicial sets.
 
 This file records the closure properties of this class required of the weak equivalences of a model
 category: it contains the isomorphisms, satisfies two out of three, and is stable under retracts.
 
 ## Main declarations
 
-* `TauCeti.TopCat.weakEquivalences`: the weak homotopy equivalences, as a class of morphisms.
-* The instances `HasTwoOutOfThreeProperty`, `IsMultiplicative` and `IsStableUnderRetracts` for
-  `TauCeti.TopCat.weakEquivalences`; the isomorphisms belong to the class through
-  `MorphismProperty.isomorphisms_le_of_containsIdentities`.
+* {forward}`TauCeti.TopCat.weakEquivalences`: the weak homotopy equivalences, as a class of
+  morphisms.
+* The instances
+  {name (full := CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty)}`HasTwoOutOfThreeProperty`,
+  {name (full := CategoryTheory.MorphismProperty.IsMultiplicative)}`IsMultiplicative` and
+  {name (full := CategoryTheory.MorphismProperty.IsStableUnderRetracts)}`IsStableUnderRetracts` for
+  {forward}`TauCeti.TopCat.weakEquivalences`; the isomorphisms belong to the class through
+  {name (full := CategoryTheory.MorphismProperty.isomorphisms_le_of_containsIdentities)}`MorphismProperty.isomorphisms_le_of_containsIdentities`.
 
 ## References
 
-* D. Quillen, *Homotopical algebra*, Lecture Notes in Mathematics 43, Springer, 1967, Chapter II,
+* D. Quillen, _Homotopical algebra_, Lecture Notes in Mathematics 43, Springer, 1967, Chapter II,
   Section 3.
-* M. Hovey, *Model categories*, Mathematical Surveys and Monographs 63, AMS, 1999, Section 2.4.
+* M. Hovey, _Model categories_, Mathematical Surveys and Monographs 63, AMS, 1999, Section 2.4.
 -/
 
 public section
@@ -45,8 +53,8 @@ universe u
 
 namespace TauCeti.TopCat
 
-/-- The **weak homotopy equivalences**: the morphisms of `TopCat` whose underlying continuous map
-induces a bijection on path components and on every homotopy group at every base point. -/
+/-- The *weak homotopy equivalences*: the morphisms of {name}`TopCat` whose underlying continuous
+map induces a bijection on path components and on every homotopy group at every base point. -/
 def weakEquivalences : MorphismProperty TopCat.{u} :=
   fun _ _ f ↦ f.hom.IsWeakHomotopyEquivalence
 

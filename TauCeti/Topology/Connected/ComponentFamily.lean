@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexed families of connected components
 
-A family of sets `U a`, indexed by `a : ι`, **is the family of connected components of a set
-`s`** (`TauCeti.IsComponentFamily`) when each `U a` is nonempty and is the connected component of
-`s` through any of its points, distinct indices give distinct sets, and the sets cover `s`. This is
-how a critical set or a set of periodic points is presented as a disjoint union of pieces, for
-instance by the images of a family of embeddings. Such a family is a reindexing of the ambient
-carriers `ConnectedComponents.carrierIn` of the connected components of `s`
-(`TauCeti.IsComponentFamily.exists_equiv`), and its properties below are those of the carriers.
+A family of sets $`U(a)`, indexed by $`a : \iota`, *is the family of connected components of a set
+$`s`* ({forward}`TauCeti.IsComponentFamily`) when each $`U(a)` is nonempty and is the connected
+component of $`s` through any of its points, distinct indices give distinct sets, and the sets cover
+$`s`. This is how a critical set or a set of periodic points is presented as a disjoint union of
+pieces, for instance by the images of a family of embeddings. Such a family is a reindexing of the
+ambient carriers {name}`ConnectedComponents.carrierIn` of the connected components of $`s`
+({forward}`TauCeti.IsComponentFamily.exists_equiv`), and its properties below are those of the
+carriers.
 
-Then each set lies in `s` (`TauCeti.IsComponentFamily.subset`) and the sets cover exactly `s`
-(`TauCeti.IsComponentFamily.iUnion_eq`). Distinct sets are disjoint
-(`TauCeti.IsComponentFamily.pairwise_disjoint`), so each point of `s` lies in exactly one of them
-(`TauCeti.IsComponentFamily.existsUnique_mem`). Each set is preconnected
-(`TauCeti.IsComponentFamily.isPreconnected`), contains every preconnected subset of `s` which it
-meets (`TauCeti.IsComponentFamily.subset_of_isPreconnected`), and is closed when `s` is
-(`TauCeti.IsComponentFamily.isClosed`).
+Then each set lies in $`s` ({forward}`TauCeti.IsComponentFamily.subset`) and the sets cover exactly
+$`s` ({forward}`TauCeti.IsComponentFamily.iUnion_eq`). Distinct sets are disjoint
+({forward}`TauCeti.IsComponentFamily.pairwise_disjoint`), so each point of $`s` lies in exactly one
+of them ({forward}`TauCeti.IsComponentFamily.existsUnique_mem`). Each set is preconnected
+({forward}`TauCeti.IsComponentFamily.isPreconnected`), contains every preconnected subset of $`s`
+which it meets ({forward}`TauCeti.IsComponentFamily.subset_of_isPreconnected`), and is closed when
+$`s` is ({forward}`TauCeti.IsComponentFamily.isClosed`).
 -/
 
 public section
@@ -36,17 +40,17 @@ namespace TauCeti
 
 variable {X ι : Type*} [TopologicalSpace X]
 
-/-- A family of sets `U a` **is the family of connected components of `s`** when each `U a` is
-nonempty and is the connected component of `s` through any of its points, distinct indices give
-distinct sets, and the sets cover `s`. -/
+/-- A family of sets $`U(a)` *is the family of connected components of {lean}`s`* when each $`U(a)`
+is nonempty and is the connected component of {lean}`s` through any of its points, distinct indices
+give distinct sets, and the sets cover {lean}`s`. -/
 structure IsComponentFamily (s : Set X) (U : ι → Set X) : Prop where
   /-- Each set is nonempty. -/
   nonempty (a : ι) : (U a).Nonempty
-  /-- Each set is the connected component of `s` through any of its points. -/
+  /-- Each set is the connected component of {lean}`s` through any of its points. -/
   eq_connectedComponentIn (a : ι) {x : X} (hx : x ∈ U a) : U a = connectedComponentIn s x
   /-- Distinct indices give distinct sets. -/
   injective : Injective U
-  /-- Every point of `s` lies in some set. -/
+  /-- Every point of {lean}`s` lies in some set. -/
   subset_iUnion : s ⊆ ⋃ a, U a
 
 namespace IsComponentFamily
@@ -56,7 +60,7 @@ open ConnectedComponents
 variable {s : Set X} {U : ι → Set X} {x : X} (h : IsComponentFamily s U)
 include h
 
-/-- The family is a reindexing of the ambient carriers of the connected components of `s`. -/
+/-- The family is a reindexing of the ambient carriers of the connected components of {lean}`s`. -/
 theorem exists_equiv : ∃ e : ι ≃ ConnectedComponents s, ∀ a, U a = (e a).carrierIn := by
   have hx a : (h.nonempty a).some ∈ s := connectedComponentIn_nonempty_iff.1 <| by
     rw [← h.eq_connectedComponentIn a (h.nonempty a).some_mem]
@@ -71,13 +75,13 @@ theorem exists_equiv : ∃ e : ι ≃ ConnectedComponents s, ∀ a, U a = (e a).
   obtain ⟨a, ha⟩ := mem_iUnion.1 (h.subset_iUnion (carrierIn_subset c hy))
   exact ⟨a, eq_of_mem_carrierIn (hf a ▸ ha) hy⟩
 
-/-- Each set of the family lies in `s`. -/
+/-- Each set of the family lies in {lean}`s`. -/
 theorem subset (a : ι) : U a ⊆ s := by
   obtain ⟨e, he⟩ := h.exists_equiv
   rw [he]
   exact carrierIn_subset _
 
-/-- The sets of the family cover exactly `s`. -/
+/-- The sets of the family cover exactly {lean}`s`. -/
 theorem iUnion_eq : ⋃ a, U a = s := by
   obtain ⟨e, he⟩ := h.exists_equiv
   simp_rw [he]
@@ -95,7 +99,7 @@ theorem pairwise_disjoint : Pairwise (Disjoint on U) := by
   rw [show U = carrierIn ∘ e from funext he]
   exact pairwise_disjoint_carrierIn.comp_of_injective e.injective
 
-/-- Each point of `s` lies in exactly one set of the family. -/
+/-- Each point of {lean}`s` lies in exactly one set of the family. -/
 theorem existsUnique_mem (hx : x ∈ s) : ∃! a, x ∈ U a := by
   obtain ⟨a, ha⟩ := mem_iUnion.1 (h.subset_iUnion hx)
   exact ⟨a, ha, fun b hb ↦ h.eq_of_mem hb ha⟩
@@ -106,7 +110,7 @@ theorem isPreconnected (a : ι) : IsPreconnected (U a) := by
   rw [he]
   exact isPreconnected_carrierIn _
 
-/-- A preconnected subset of `s` lies in every set of the family which it meets. -/
+/-- A preconnected subset of {lean}`s` lies in every set of the family which it meets. -/
 theorem subset_of_isPreconnected {t : Set X} (ht : IsPreconnected t) (hts : t ⊆ s) {a : ι}
     (hxt : x ∈ t) (hxa : x ∈ U a) : t ⊆ U a := by
   obtain ⟨e, he⟩ := h.exists_equiv

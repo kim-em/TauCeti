@@ -8,23 +8,25 @@ module
 public import TauCeti.RingTheory.Teichmuller
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 
+set_option doc.verso true
+
 /-!
 # The inverse-limit topology on perfection
 
 The multiplicative perfection has the subspace topology from its coordinates. For an
-`I`-adically complete ring whose topology is `I`-adic, reduction modulo `I` identifies its
+$`I`-adically complete ring whose topology is $`I`-adic, reduction modulo $`I` identifies its
 multiplicative perfection homeomorphically with the perfection of the discrete quotient, provided
-that quotient has characteristic `p`. The inverse is continuous because its zeroth coordinate,
-the Teichmüller map, is determined modulo `I ^ (n + 1)` by the `n`-th coordinate.
+that quotient has characteristic $`p`. The inverse is continuous because its zeroth coordinate,
+the Teichmüller map, is determined modulo $`I^{n + 1}` by the $`n`-th coordinate.
 
 This is the topological comparison used to identify integral tilts with inverse limits of
 residue rings. The algebraic equivalence and its approximation estimate are Mathlib's
-`Perfection.quotientMulEquiv` and `Perfection.teichmuller₀_sModEq`.
+{name}`Perfection.quotientMulEquiv` and {name}`Perfection.teichmuller₀_sModEq`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.2(i).
-* P. Scholze, *Perfectoid spaces*, Lemma 3.4(i).
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.2(i).
+* P. Scholze, _Perfectoid spaces_, Lemma 3.4(i).
 -/
 
 public section
@@ -87,7 +89,7 @@ theorem continuous_pthRoot : Continuous (pthRoot R p) :=
 
 end CommSemiring
 
-/-- The coordinatewise ring operations on a characteristic-`p` perfection are continuous. -/
+/-- The coordinatewise ring operations on a characteristic-{lean}`p` perfection are continuous. -/
 instance instIsTopologicalRing {R : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [Fact p.Prime] [CharP R p] :
     IsTopologicalRing (Perfection R p) :=
@@ -116,8 +118,8 @@ theorem continuous_teichmuller₀ (hI : IsAdic I) : Continuous (teichmuller₀ p
   exact SModEq.sub_mem.mp <|
     (hy'.trans hx.symm).mono (Ideal.pow_le_pow_right (Nat.le_succ n))
 
-/-- If the topology of `R` is `I`-adic, `R` is `I`-adically complete, and `R ⧸ I` has
-characteristic `p`, reduction is a homeomorphism on multiplicative perfections.
+/-- If the topology of {lean}`R` is {lean}`I`-adic, {lean}`R` is {lean}`I`-adically complete, and
+$`R / I` has characteristic {lean}`p`, reduction is a homeomorphism on multiplicative perfections.
 The quotient topology on the factors is discrete; perfections carry the inverse-limit topology. -/
 theorem isHomeomorph_quotientMulEquiv (hI : IsAdic I) :
     IsHomeomorph (quotientMulEquiv p I : Perfection R p → Perfection (R ⧸ I) p) := by

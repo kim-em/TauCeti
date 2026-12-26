@@ -11,89 +11,99 @@ public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.Topology.Algebra.Group.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a topological ring by an ideal
 
-Four things about `R ⧸ I` that its algebraic theory does not record. It is `T1` exactly when
-`I` is closed, and hence `T0`; the closure of zero in it is the image of the closure of `I`; and
-when `f : R →+* S` presents `S` as a topological quotient of `R`, the
-first isomorphism theorem `R ⧸ ker f ≃+* S` is a homeomorphism, so `S` carries the quotient
-topology and not merely a coarser one. Finally, the quotient map by a two-sided ideal and the maps
-induced out of the quotient are continuous algebra homomorphisms.
+Four things about $`R / I` that its algebraic theory does not record. It is $`T_1` exactly when $`I`
+is closed, and hence $`T_0`; the closure of zero in it is the image of the closure of $`I`; and when
+a ring homomorphism $`f` from $`R` to $`S` presents $`S` as a topological quotient of $`R`, the
+first isomorphism theorem $`R / \ker f \simeq_{+*} S` is a homeomorphism, so $`S` carries the
+quotient topology and not merely a coarser one. Finally, the quotient map by a two-sided ideal and
+the maps induced out of the quotient are continuous algebra homomorphisms.
 
-Mathlib proves the corresponding statement for the quotient of a topological group by a
-subgroup, as `QuotientGroup.t1Space_iff` and `QuotientGroup.instT1Space`. Those are stated for
-`G ⧸ N` with `N : AddSubgroup G` in the additive case, whereas `R ⧸ I` is the quotient by an
-`Ideal`. The two quotients are definitionally equal — Mathlib's own
-`Ideal.topologicalRing_quotient` builds the additive structure of `R ⧸ I` out of
-`QuotientAddGroup.instIsTopologicalAddGroup` — but reaching the group statement from an ideal
-still means presenting `I` as `I.toAddSubgroup` and transporting the closedness hypothesis along
-that presentation, which unification does not do on its own: with only `IsClosed (I : Set R)` in
-context, `T1Space (R ⧸ I)` is not synthesized. So the results below are that transport, and
-their proofs delegate to Mathlib rather than reproving anything.
+Mathlib proves the corresponding statement for the quotient of a topological group by a subgroup, as
+{name}`QuotientGroup.t1Space_iff` and {name}`QuotientGroup.instT1Space`. Those are stated for
+$`G / N` with $`N` an additive subgroup of $`G` in the additive case, whereas $`R / I` is the
+quotient by an {name}`Ideal`. The two quotients are definitionally equal — Mathlib's own
+{name (scope := "Mathlib.Topology.Algebra.Ring.Ideal")}`Ideal.topologicalRing_quotient` builds the
+additive structure of $`R / I` out of {name}`QuotientAddGroup.instIsTopologicalAddGroup` — but
+reaching the group statement from an ideal still means presenting $`I` as
+{name}`Submodule.toAddSubgroup` of $`I` and transporting the closedness hypothesis along that
+presentation, which unification does not do on its own: with only {name}`IsClosed` of $`I` (as a
+subset of $`R`) in context, the instance {name}`T1Space` on $`R / I` is not synthesized. So the
+results below are that transport, and their proofs delegate to Mathlib rather than reproving
+anything.
 
 Only separate continuity of addition is needed for the separation results, matching the hypotheses
 of the group statements they delegate to; no ring topology and no multiplicative continuity is
-used. The first isomorphism theorem below asks for even less: only that `R ⧸ ker f` carries the
+used. The first isomorphism theorem below asks for even less: only that $`R / \ker f` carries the
 coinduced topology, which it does by construction.
 
 ## The topological first isomorphism theorem
 
-Algebraically, `RingHom.quotientKerEquivOfSurjective` identifies `R ⧸ ker f` with `S` for any
-surjective `f`. Topologically that says nothing: `R ⧸ ker f` carries the quotient topology, and a
-continuous surjection can land on a strictly coarser topology than the quotient one, so the
+Algebraically, {name}`RingHom.quotientKerEquivOfSurjective` identifies $`R / \ker f` with $`S` for
+any surjective $`f`. Topologically that says nothing: $`R / \ker f` carries the quotient topology,
+and a continuous surjection can land on a strictly coarser topology than the quotient one, so the
 bijection is continuous but need not be open. What closes the gap is exactly the hypothesis that
-`f` is a *quotient map*, and with it the algebraic isomorphism becomes a homeomorphism.
+$`f` is a _quotient map_, and with it the algebraic isomorphism becomes a homeomorphism.
 
-Over a Tate ring the quotient-map hypothesis is `LinearMap.isQuotientMap_of_isTateRing`, an open
-mapping theorem.
+Over a Tate ring the quotient-map hypothesis is
+{name (scope := "TauCeti.RingTheory.Huber.OpenMapping")}`LinearMap.isQuotientMap_of_isTateRing`, an
+open mapping theorem.
 
-Note that closedness of `ker f` comes for free once `S` is `T1`, since a kernel is the preimage of
-a point; it is not a further hypothesis of the theorem but a consequence for its consumers, and
-`Ideal.Quotient.instT1Space` above then hands back the separation of `R ⧸ ker f`.
+Note that closedness of $`\ker f` comes for free once $`S` is $`T_1`, since a kernel is the preimage
+of a point; it is not a further hypothesis of the theorem but a consequence for its consumers, and
+{forward}`Ideal.Quotient.instT1Space` above then hands back the separation of $`R / \ker f`.
 
 ## Main results
 
-* `Ideal.Quotient.t1Space_iff`: `T1Space (R ⧸ I) ↔ IsClosed (I : Set R)`.
-* `Ideal.Quotient.instT1Space`: the instance form, so that `T0Space (R ⧸ I)` is found
-  automatically once `I` is known to be closed.
-* `Ideal.Quotient.mk_mem_closure_zero_iff`: the image of `x` in `R ⧸ I` lies in the closure of
-  zero exactly when `x` lies in the closure of `I`.
-* `Ideal.Quotient.continuous_lift`: a continuous ring homomorphism annihilating a two-sided ideal
-  `I` induces a *continuous* homomorphism on `R ⧸ I`, with no hypothesis on `I` beyond
-  two-sidedness (in particular, `I` need not be closed).
-* `Ideal.Quotient.mkA` and `Ideal.Quotient.liftA`: the quotient map by a two-sided ideal as a
-  continuous algebra homomorphism, and the universal property of the quotient for continuous
-  algebra homomorphisms; `Ideal.Quotient.continuousAlgHom_ext` says that continuous algebra
-  homomorphisms out of `R ⧸ I` are determined by their composites with the quotient map.
-* `ContinuousAlgHom.continuous_quotientKerAlgEquivOfSurjective`: the algebraic first isomorphism
-  `A ⧸ ker f ≃ B` induced by a continuous surjective algebra homomorphism is continuous.
-* `RingHom.isClosed_ker`: the kernel of a continuous ring homomorphism into a `T₁` semiring is
-  closed.
-* `RingHom.denseRange_quotientMap`: a ring homomorphism with dense range induces a map with
+* {forward}`Ideal.Quotient.t1Space_iff`: $`R / I` is $`T_1` if and only if $`I` is closed in $`R`.
+* {forward}`Ideal.Quotient.instT1Space`: the instance form, so that {name}`T0Space` for $`R / I` is
+  found automatically once $`I` is known to be closed.
+* {forward}`Ideal.Quotient.mk_mem_closure_zero_iff`: the image of $`x` in $`R / I` lies in the
+  closure of zero exactly when $`x` lies in the closure of $`I`.
+* {forward}`Ideal.Quotient.continuous_lift`: a continuous ring homomorphism annihilating a two-sided
+  ideal $`I` induces a _continuous_ homomorphism on $`R / I`, with no hypothesis on $`I` beyond
+  two-sidedness (in particular, $`I` need not be closed).
+* {forward}`Ideal.Quotient.mkA` and {forward}`Ideal.Quotient.liftA`: the quotient map by a two-sided
+  ideal as a continuous algebra homomorphism, and the universal property of the quotient for
+  continuous algebra homomorphisms; {forward}`Ideal.Quotient.continuousAlgHom_ext` says that
+  continuous algebra homomorphisms out of $`R / I` are determined by their composites with the
+  quotient map.
+* {forward}`ContinuousAlgHom.continuous_quotientKerAlgEquivOfSurjective`: the algebraic first
+  isomorphism $`A / \ker f \simeq B` induced by a continuous surjective algebra homomorphism is
+  continuous.
+* {forward}`RingHom.isClosed_ker`: the kernel of a continuous ring homomorphism into a $`T_1`
+  semiring is closed.
+* {forward}`RingHom.denseRange_quotientMap`: a ring homomorphism with dense range induces a map with
   dense range on quotients by an ideal and its extension.
-* `RingHom.isHomeomorph_kerLift`: the map `R ⧸ ker f →+* S` induced by `f` is a homeomorphism when
-  `f` is a quotient map. `IsHomeomorph.homeomorph` bundles that as
-  `R ⧸ ker f ≃ₜ S`, and the map bundled is the ring homomorphism `RingHom.kerLift`, so the ring
-  structure comes along with it and needs no transport of its own.
-* `IsOpenQuotientMap.isTopologicalRing`: the target of an open quotient ring homomorphism out of a
-  topological ring is a topological ring.
-* `Ideal.closure_le_ker_of_continuous`: the closure of an ideal contained in the kernel of a
-  continuous homomorphism into a `T₁` space stays in the kernel.
-* `Ideal.closure_mul_le`, `Ideal.closure_pow_le`, `Ideal.closure_bot`, `Ideal.closure_pow_eq_bot`:
-  products and powers of topological closures of ideals lie inside the closures of products and
-  powers, so in a `T₁` topological ring the closure of a nilpotent ideal has the same nilpotency
-  exponent.
-* `Ideal.isClosed_span_singleton_of_compactSpace`: in a compact Hausdorff topological semiring with
-  continuous multiplication, every principal left ideal `Ideal.span {d}` is closed.
-* `RingEquiv.isOpen_map_ideal`: a ring equivalence whose inverse is continuous maps open ideals
-  to open ideals.
+* {forward}`RingHom.isHomeomorph_kerLift`: the map (a ring homomorphism from $`R / \ker f` to $`S`)
+  induced by $`f` is a homeomorphism when $`f` is a quotient map. {name}`IsHomeomorph.homeomorph`
+  bundles that as a homeomorphism from $`R / \ker f` to $`S`, and the map bundled is the ring
+  homomorphism {name}`RingHom.kerLift`, so the ring structure comes along with it and needs no
+  transport of its own.
+* {forward}`IsOpenQuotientMap.isTopologicalRing`: the target of an open quotient ring homomorphism
+  out of a topological ring is a topological ring.
+* {forward}`Ideal.closure_le_ker_of_continuous`: the closure of an ideal contained in the kernel of
+  a continuous homomorphism into a $`T_1` space stays in the kernel.
+* {forward}`Ideal.closure_mul_le`, {forward}`Ideal.closure_pow_le`, {forward}`Ideal.closure_bot`,
+  {forward}`Ideal.closure_pow_eq_bot`: products and powers of topological closures of ideals lie
+  inside the closures of products and powers, so in a $`T_1` topological ring the closure of a
+  nilpotent ideal has the same nilpotency exponent.
+* {forward}`Ideal.isClosed_span_singleton_of_compactSpace`: in a compact Hausdorff topological
+  semiring with continuous multiplication, every principal left ideal {name}`Ideal.span` $`\{d\}` is
+  closed.
+* {forward}`RingEquiv.isOpen_map_ideal`: a ring equivalence whose inverse is continuous maps open
+  ideals to open ideals.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Example 6.38, where a rational localisation is
-  presented as a quotient `C ⧸ 𝔞` and its Hausdorff completion is taken.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Example 6.38, where a rational localisation is
+  presented as a quotient $`C / \mathfrak{a}` and its Hausdorff completion is taken.
 -/
 
 public section
@@ -104,20 +114,21 @@ section Separation
 
 variable {R : Type*} [TopologicalSpace R] [CommRing R] [SeparatelyContinuousAdd R] (I : Ideal R)
 
-/-- The quotient of a topological ring by an ideal is `T1` exactly when the ideal is closed.
-This is `QuotientAddGroup.t1Space_iff` read through the identification of `R ⧸ I` with the
-quotient of `R` by `I.toAddSubgroup`. -/
+/-- The quotient of a topological ring by an ideal is $`T_1` exactly when the ideal is closed.
+This is {name}`QuotientAddGroup.t1Space_iff` read through the identification of $`R / I` with the
+quotient of {lean}`R` by {lean}`I.toAddSubgroup`. -/
 theorem t1Space_iff : T1Space (R ⧸ I) ↔ IsClosed (I : Set R) :=
   QuotientAddGroup.t1Space_iff (N := I.toAddSubgroup)
 
-/-- The quotient of a topological ring by a closed ideal is `T1`, hence `T0`. Stated as an
-instance, with the closedness of `I` as an instance argument, so that the separation of `R ⧸ I`
-is available to instance search wherever `I` is known to be closed; this follows
-`Ideal.Quotient.normedCommRing`, which takes `IsClosed (I : Set R)` the same way. -/
+/-- The quotient of a topological ring by a closed ideal is $`T_1`, hence $`T_0`. Stated as an
+instance, with the closedness of {lean}`I` as an instance argument, so that the separation of
+$`R / I` is available to instance search wherever {lean}`I` is known to be closed; this follows
+{name (scope := "Mathlib.Analysis.Normed.Group.Quotient")}`Ideal.Quotient.normedCommRing`, which
+takes {lean}`IsClosed (I : Set R)` the same way. -/
 instance instT1Space [IsClosed (I : Set R)] : T1Space (R ⧸ I) := (t1Space_iff I).mpr ‹_›
 
-/-- The image of `x` in `R ⧸ I` lies in the closure of zero exactly when `x` lies in the closure
-of `I`. -/
+/-- The image of {lean}`x` in $`R / I` lies in the closure of zero exactly when {lean}`x` lies in
+the closure of {lean}`I`. -/
 @[simp]
 theorem mk_mem_closure_zero_iff {x : R} :
     Ideal.Quotient.mk I x ∈ closure ({0} : Set (R ⧸ I)) ↔ x ∈ closure (I : Set R) := by
@@ -132,12 +143,12 @@ theorem mk_mem_closure_zero_iff {x : R} :
 
 end Separation
 
-/-- **A continuous ring homomorphism that kills a two-sided ideal `I` lifts to a continuous map on
-`R ⧸ I`.**
+/-- *A continuous ring homomorphism that kills a two-sided ideal {lean}`I` lifts to a continuous map
+on $`R / I`.*
 
-No hypothesis on `I` beyond two-sidedness is needed: closedness of `I` is what makes `R ⧸ I`
-separated (`Ideal.Quotient.instT1Space` above), which matters for maps *into* `R ⧸ I`, not for
-maps out of it. -/
+No hypothesis on {lean}`I` beyond two-sidedness is needed: closedness of {lean}`I` is what makes
+$`R / I` separated ({name}`Ideal.Quotient.instT1Space` above), which matters for maps _into_
+$`R / I`, not for maps out of it. -/
 theorem continuous_lift {R : Type*} [TopologicalSpace R] [Ring R] (I : Ideal R) [I.IsTwoSided]
     {S : Type*} [Semiring S] [TopologicalSpace S] {f : R →+* S}
     (hf : Continuous f) (hI : ∀ a ∈ I, f a = 0) :
@@ -177,15 +188,15 @@ theorem ker_mkA : RingHom.ker (mkA R I : A →+* A ⧸ I) = I :=
 
 variable {R} [Semiring B] [TopologicalSpace B] [Algebra R B]
 
-/-- Two continuous algebra homomorphisms out of `A ⧸ I` agree when they agree after composition
+/-- Two continuous algebra homomorphisms out of $`A / I` agree when they agree after composition
 with the quotient map. -/
 @[ext 1100]
 theorem continuousAlgHom_ext {f g : A ⧸ I →A[R] B} (h : f.comp (mkA R I) = g.comp (mkA R I)) :
     f = g :=
   ContinuousAlgHom.coe_inj.mp (Ideal.Quotient.algHom_ext R (congr_arg ContinuousAlgHom.toAlgHom h))
 
-/-- A continuous algebra homomorphism vanishing on a two-sided ideal `I` descends to a continuous
-algebra homomorphism on `A ⧸ I`. -/
+/-- A continuous algebra homomorphism vanishing on a two-sided ideal {lean}`I` descends to a
+continuous algebra homomorphism on $`A / I`. -/
 noncomputable def liftA (f : A →A[R] B) (hI : ∀ a ∈ I, f a = 0) : A ⧸ I →A[R] B where
   toAlgHom := Ideal.Quotient.liftₐ I f hI
   cont := Ideal.Quotient.continuous_lift I f.continuous hI
@@ -214,8 +225,9 @@ namespace ContinuousAlgHom
 variable {R A B : Type*} [CommSemiring R] [Ring A] [TopologicalSpace A] [Algebra R A]
   [Semiring B] [TopologicalSpace B] [Algebra R B]
 
-/-- The algebraic first isomorphism `A ⧸ ker f ≃ B` induced by a continuous surjective algebra
-homomorphism `f` is continuous, being the map `Ideal.Quotient.liftA` induced by `f`. -/
+/-- The algebraic first isomorphism $`A / \ker f \simeq B` induced by a continuous surjective
+algebra homomorphism {lean}`f` is continuous, being the map {name}`Ideal.Quotient.liftA` induced by
+{lean}`f`. -/
 theorem continuous_quotientKerAlgEquivOfSurjective (f : A →A[R] B)
     (hf : Function.Surjective f) :
     Continuous (Ideal.quotientKerAlgEquivOfSurjective (f := (f : A →ₐ[R] B)) hf) := by
@@ -232,7 +244,7 @@ end ContinuousAlgHom
 
 namespace RingHom
 
-/-- The kernel of a continuous ring homomorphism into a `T₁` semiring is closed. -/
+/-- The kernel of a continuous ring homomorphism into a $`T_1` semiring is closed. -/
 theorem isClosed_ker {R S F : Type*} [Semiring R] [TopologicalSpace R] [Semiring S]
     [TopologicalSpace S] [T1Space S] [FunLike F R S] [RingHomClass F R S] {f : F}
     (hf : Continuous f) : IsClosed (ker (f : R →+* S) : Set R) :=
@@ -261,18 +273,18 @@ variable {R S : Type*} [TopologicalSpace R] [CommRing R] [TopologicalSpace S] [S
 
 namespace RingHom
 
-/-- **The topological first isomorphism theorem for rings.** A ring homomorphism that is a
+/-- *The topological first isomorphism theorem for rings.* A ring homomorphism that is a
 quotient map presents its target as the quotient of its source by its kernel, topologically as
 well as algebraically.
 
-A continuous surjection is not enough on its own. Surjectivity of `f` makes the lift bijective and
-continuity of `f` makes it continuous, but a continuous bijection is open only when the topology it
-lands in is no coarser than the one it carries; that `f` is a quotient map is exactly the statement
-that it is not coarser.
+A continuous surjection is not enough on its own. Surjectivity of {lean}`f` makes the lift bijective
+and continuity of {lean}`f` makes it continuous, but a continuous bijection is open only when the
+topology it lands in is no coarser than the one it carries; that {lean}`f` is a quotient map is
+exactly the statement that it is not coarser.
 
-`IsHomeomorph.homeomorph` turns this into `R ⧸ ker f ≃ₜ S`. What it bundles is `RingHom.kerLift`,
-which is a ring homomorphism, so a consumer needing the isomorphism of rings has it already —
-`RingHom.quotientKerEquivOfSurjective` is that same map. -/
+{name}`IsHomeomorph.homeomorph` turns this into {lean}`R ⧸ ker f ≃ₜ S`. What it bundles is
+{name}`RingHom.kerLift`, which is a ring homomorphism, so a consumer needing the isomorphism of
+rings has it already — {name}`RingHom.quotientKerEquivOfSurjective` is that same map. -/
 theorem isHomeomorph_kerLift (hq : IsQuotientMap (f : R → S)) : IsHomeomorph (kerLift f) := by
   -- `f` factors as `kerLift f ∘ mk`, and `mk` coinduces, so the quotient-map hypothesis on `f`
   -- transfers to `kerLift f`; an injective quotient map is a homeomorphism
@@ -289,10 +301,10 @@ section OpenQuotient
 
 open Topology
 
-/-- **An open quotient of a topological ring is a topological ring.** If `π : R → B` is a (not
-necessarily unital) ring homomorphism that is an open quotient map and `R` is a topological ring,
-then addition, multiplication and negation on `B` are continuous, because their composites with the
-quotient map `π × π` (resp. `π`) are continuous. -/
+/-- *An open quotient of a topological ring is a topological ring.* If $`\pi : R \to B` is a (not
+necessarily unital) ring homomorphism that is an open quotient map and {lean}`R` is a topological
+ring, then addition, multiplication and negation on {lean}`B` are continuous, because their
+composites with the quotient map $`\pi \times \pi` (resp. {lean}`π`) are continuous. -/
 theorem IsOpenQuotientMap.isTopologicalRing {F R B : Type*} [NonUnitalNonAssocRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [NonUnitalNonAssocRing B] [TopologicalSpace B]
     [FunLike F R B] [NonUnitalRingHomClass F R B] {π : F}
@@ -308,8 +320,8 @@ end OpenQuotient
 
 section Closure
 
-/-- If a continuous ring homomorphism into a `T₁` space vanishes on an ideal `I`, then its kernel
-contains `I.closure`. -/
+/-- If a continuous ring homomorphism into a $`T_1` space vanishes on an ideal {lean}`I`, then its
+kernel contains {lean}`I.closure`. -/
 theorem Ideal.closure_le_ker_of_continuous {R S : Type*} [Ring R] [TopologicalSpace R]
     [IsTopologicalRing R] [Semiring S] [TopologicalSpace S] [T1Space S]
     {I : Ideal R} {φ : R →+* S} (hφ : Continuous φ) (hI : I ≤ RingHom.ker φ) :
@@ -325,7 +337,7 @@ open Topology
 
 variable {R : Type*} [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
 
-/-- **The product of the closures of two ideals lies in the closure of their product.** -/
+/-- *The product of the closures of two ideals lies in the closure of their product.* -/
 theorem Ideal.closure_mul_le (I J : Ideal R) : I.closure * J.closure ≤ (I * J).closure := by
   refine Ideal.mul_le.mpr fun x hx y hy ↦ ?_
   rw [← SetLike.mem_coe, Ideal.coe_closure] at hx hy ⊢
@@ -333,12 +345,12 @@ theorem Ideal.closure_mul_le (I J : Ideal R) : I.closure * J.closure ≤ (I * J)
     (fun a ha ↦ map_mem_closure (continuous_const_mul a) hy fun b hb ↦ Ideal.mul_mem_mul ha hb)
     (isClosed_closure.preimage (continuous_mul_const y)) hx
 
-/-- In a `T₁` topological ring, the zero ideal is closed. -/
+/-- In a $`T_1` topological ring, the zero ideal is closed. -/
 @[simp]
 theorem Ideal.closure_bot [T1Space R] : (⊥ : Ideal R).closure = ⊥ :=
   Ideal.closure_eq_of_isClosed ⊥ (by rw [Submodule.bot_coe]; exact isClosed_singleton)
 
-/-- **Every power of the closure of an ideal lies in the closure of that power.** -/
+/-- *Every power of the closure of an ideal lies in the closure of that power.* -/
 theorem Ideal.closure_pow_le (I : Ideal R) (n : ℕ) : I.closure ^ n ≤ (I ^ n).closure := by
   induction n with
   | zero =>
@@ -348,16 +360,16 @@ theorem Ideal.closure_pow_le (I : Ideal R) (n : ℕ) : I.closure ^ n ≤ (I ^ n)
     rw [Submodule.pow_succ, Submodule.pow_succ]
     exact (Ideal.mul_mono_left ih).trans (Ideal.closure_mul_le _ _)
 
-/-- **In a `T₁` topological ring, the closure of a nilpotent ideal has the same nilpotency
-exponent.** -/
+/-- *In a $`T_1` topological ring, the closure of a nilpotent ideal has the same nilpotency
+exponent.* -/
 theorem Ideal.closure_pow_eq_bot [T1Space R] {I : Ideal R} {n : ℕ} (hI : I ^ n = ⊥) :
     I.closure ^ n = ⊥ :=
   le_bot_iff.mp ((I.closure_pow_le n).trans (by rw [hI, Ideal.closure_bot]))
 
 end ClosureMul
 
-/-- **Every principal left ideal of a compact Hausdorff semiring with continuous multiplication
-is closed.** -/
+/-- *Every principal left ideal of a compact Hausdorff semiring with continuous multiplication
+is closed.* -/
 theorem Ideal.isClosed_span_singleton_of_compactSpace {R : Type*} [Semiring R]
     [TopologicalSpace R] [CompactSpace R] [T2Space R] [ContinuousMul R] (d : R) :
     IsClosed (Ideal.span {d} : Set R) := by

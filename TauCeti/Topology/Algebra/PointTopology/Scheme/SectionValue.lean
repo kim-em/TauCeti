@@ -6,39 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point topology and the values of regular functions
 
-Let `X` be a scheme over `k` and `R` a local topological `k`-algebra with continuous
-multiplication and `IsOpenUnits R` (the units are open and inversion is continuous on them), for
-instance `ℂ` or a local field, so that the `R`-points `X(R)` carry the point topology
-(`TauCeti.SchemePointTopology.topology`) and the affine charts are open embeddings. A regular
-function `s` on an open `U` of `X` has a value `s(x)` in `R` at each point `x` of `X(R)` that lies
-in `U`;
-`AlgebraicGeometry.Scheme.Hom.sectionValue` extends it by `0` to the points outside `U`, and the
-results below use this convention.
+Let $`X` be a scheme over $`k` and $`R` a local topological $`k`-algebra with continuous
+multiplication and {name}`IsOpenUnits` for $`R` (the units are open and inversion is continuous
+on them), for instance $`\mathbb{C}` or a local field, so that the $`R`-points $`X(R)` carry the
+point topology ({name}`TauCeti.SchemePointTopology.topology`) and the affine charts are open
+embeddings. A regular function $`s` on an open $`U` of $`X` has a value $`s(x)` in $`R` at each
+point $`x` of $`X(R)` that lies in $`U`; {name}`AlgebraicGeometry.Scheme.Hom.sectionValue`
+extends it by $`0` to the points outside $`U`, and the results below use this convention.
 
-This file shows that near a point `x` of an affine open `U`, the point topology is the topology of
-convergence of the values of the regular functions on `U`: a filter converges to `x` exactly when
-the values of every regular function on `U` converge to its value at `x`. Consequently, for every
-regular function `s` on an open `U`, the map `x ↦ s(x)` is continuous on the points of `U`, which
-form an open set (`TauCeti.SchemePointTopology.isOpen_setOf_apply_closedPoint_mem`).
+This file shows that near a point $`x` of an affine open $`U`, the point topology is the topology of
+convergence of the values of the regular functions on $`U`: a filter converges to $`x` exactly when
+the values of every regular function on $`U` converge to its value at $`x`. Consequently, for every
+regular function $`s` on an open $`U`, the map $`x \mapsto s(x)` is continuous on the points of
+$`U`, which form an open set
+({name}`TauCeti.SchemePointTopology.isOpen_setOf_apply_closedPoint_mem`).
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.nhds_eq_comap_sectionValue`: the neighbourhood filter of a point of
-  an affine open `U` is induced by the values of the regular functions on `U`.
-* `TauCeti.SchemePointTopology.tendsto_nhds_iff_of_isAffineOpen`,
-  `TauCeti.SchemePointTopology.continuousAt_iff_of_isAffineOpen`: convergence to a point of an
-  affine open `U`, and continuity at a parameter with value in `U`, are tested on the values of the
-  regular functions on `U`.
-* `TauCeti.SchemePointTopology.continuousOn_sectionValue`: the value of a regular function on `U`
-  is continuous on the points of `U`.
+* {forward}`TauCeti.SchemePointTopology.nhds_eq_comap_sectionValue`: the neighbourhood filter of a
+  point of an affine open $`U` is induced by the values of the regular functions on $`U`.
+* {forward}`TauCeti.SchemePointTopology.tendsto_nhds_iff_of_isAffineOpen`,
+  {forward}`TauCeti.SchemePointTopology.continuousAt_iff_of_isAffineOpen`: convergence to a point of
+  an affine open $`U`, and continuity at a parameter with value in $`U`, are tested on the values of
+  the regular functions on $`U`.
+* {forward}`TauCeti.SchemePointTopology.continuousOn_sectionValue`: the value of a regular function
+  on $`U` is continuous on the points of $`U`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1 and its
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1 and its
   proof, pp. 3–4, for the topology on the points of a scheme.
 -/
 
@@ -56,12 +59,13 @@ variable {k R : Type u} [CommRing k] [CommRing R] [Algebra k R] [TopologicalSpac
   [ContinuousMul R] [IsLocalRing R] [IsOpenUnits R] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
   {U : X.Opens}
 
-/-- **The point topology near a point of an affine open.** For a point `x` of an affine open `U`,
-the neighbourhood filter of `x` in the point topology is induced by the values of the regular
-functions on `U`: by the map `y ↦ (s(y))_s` to the product of copies of `R` indexed by the regular
-functions `s` on `U`. The values at points outside `U` are `0` by the convention of
-`AlgebraicGeometry.Scheme.Hom.sectionValue`; through the function `1`, this is what forces a
-filter converging in the induced topology to end up in `U`. -/
+/-- *The point topology near a point of an affine open.* For a point {lean}`x` of an affine open
+{lean}`U`, the neighbourhood filter of {lean}`x` in the point topology is induced by the values of
+the regular functions on {lean}`U`: by the map $`y \mapsto (s(y))_s` to the product of copies of
+{lean}`R` indexed by the regular functions $`s` on {lean}`U`. The values at points outside {lean}`U`
+are $`0` by the convention of {name}`AlgebraicGeometry.Scheme.Hom.sectionValue`; through the
+function $`1`, this is what forces a filter converging in the induced topology to end up in
+{lean}`U`. -/
 theorem nhds_eq_comap_sectionValue (hU : IsAffineOpen U) {x : Points (R := R) f}
     (hx : x.val (closedPoint R) ∈ U) :
     𝓝 x = comap (fun (y : Points (R := R) f) (s : Γ(X, U)) ↦ y.val.sectionValue s)
@@ -98,28 +102,28 @@ theorem nhds_eq_comap_sectionValue (hU : IsAffineOpen U) {x : Points (R := R) f}
   rw [ha, hnhds]
   exact map_comap_of_mem hmem
 
-/-- Convergence to a point of an affine open `U`, for the point topology, is convergence of the
-values of every regular function on `U`. The values at points outside `U` are `0` by the
-convention of `AlgebraicGeometry.Scheme.Hom.sectionValue`; through the function `1`, this is what
-forces a convergent family to end up in `U`. -/
+/-- Convergence to a point of an affine open {lean}`U`, for the point topology, is convergence of
+the values of every regular function on {lean}`U`. The values at points outside {lean}`U` are $`0`
+by the convention of {name}`AlgebraicGeometry.Scheme.Hom.sectionValue`; through the function $`1`,
+this is what forces a convergent family to end up in {lean}`U`. -/
 theorem tendsto_nhds_iff_of_isAffineOpen (hU : IsAffineOpen U) {x : Points (R := R) f}
     (hx : x.val (closedPoint R) ∈ U) {α : Type*} {l : Filter α} {φ : α → Points (R := R) f} :
     Tendsto φ l (𝓝 x) ↔ ∀ s : Γ(X, U),
       Tendsto (fun a ↦ (φ a).val.sectionValue s) l (𝓝 (x.val.sectionValue s)) := by
   rw [nhds_eq_comap_sectionValue hU hx, tendsto_comap_iff, tendsto_pi_nhds, Function.comp_def]
 
-/-- A map to the points of a scheme, with a value in an affine open `U` at `a`, is continuous at
-`a` exactly when the values of every regular function on `U` along the map are continuous at
-`a`. The values are those of `AlgebraicGeometry.Scheme.Hom.sectionValue`, which is `0` at the
-parameters where the map leaves `U`, so no hypothesis that the map stays in `U` near `a` is
-needed. -/
+/-- A map to the points of a scheme, with a value in an affine open {lean}`U` at {lean}`a`, is
+continuous at {lean}`a` exactly when the values of every regular function on {lean}`U` along the map
+are continuous at {lean}`a`. The values are those of
+{name}`AlgebraicGeometry.Scheme.Hom.sectionValue`, which is $`0` at the parameters where the map
+leaves {lean}`U`, so no hypothesis that the map stays in {lean}`U` near {lean}`a` is needed. -/
 theorem continuousAt_iff_of_isAffineOpen (hU : IsAffineOpen U) {T : Type*} [TopologicalSpace T]
     {φ : T → Points (R := R) f} {a : T} (ha : (φ a).val (closedPoint R) ∈ U) :
     ContinuousAt φ a ↔ ∀ s : Γ(X, U), ContinuousAt (fun t ↦ (φ t).val.sectionValue s) a :=
   tendsto_nhds_iff_of_isAffineOpen hU ha
 
-/-- The value of a regular function on an open `U` is continuous at every point of `U`, for the
-point topology. -/
+/-- The value of a regular function on an open {lean}`U` is continuous at every point of {lean}`U`,
+for the point topology. -/
 theorem continuousAt_sectionValue (s : Γ(X, U)) {x : Points (R := R) f}
     (hx : x.val (closedPoint R) ∈ U) :
     ContinuousAt (fun y : Points (R := R) f ↦ y.val.sectionValue s) x := by
@@ -137,8 +141,8 @@ theorem continuousAt_sectionValue (s : Γ(X, U)) {x : Points (R := R) f}
     IsOpenUnits.isOpenEmbedding_unitsVal.isOpen_range W).mem_nhds hxW] with y hy
     using (hres y hy).symm
 
-/-- The value of a regular function on an open `U` is continuous on the points of `U`, for the
-point topology. -/
+/-- The value of a regular function on an open {lean}`U` is continuous on the points of {lean}`U`,
+for the point topology. -/
 theorem continuousOn_sectionValue (s : Γ(X, U)) :
     ContinuousOn (fun y : Points (R := R) f ↦ y.val.sectionValue s)
       {y | y.val (closedPoint R) ∈ U} :=

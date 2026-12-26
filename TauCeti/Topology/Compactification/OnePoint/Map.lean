@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps on one-point compactifications
 
-The extension `OnePoint.map f` sends infinity, and only infinity, to infinity. Its range is the
-range of `f`, embedded in the target compactification, together with infinity, and it is injective
-exactly when `f` is injective; it is an involution when `f` is. For a proper map between
-arbitrary topological spaces, this extension is continuous, and it is a closed embedding exactly
-when `f` is. These lemmas allow proper parametrizations to be compactified, with an explicit
-description of their range after adjoining infinity and a criterion for injectivity.
+The extension {forward_lean}`OnePoint.map f` sends infinity, and only infinity, to infinity. Its
+range is the range of $`f`, embedded in the target compactification, together with infinity, and it
+is injective exactly when $`f` is injective; it is an involution when $`f` is. For a proper map
+between arbitrary topological spaces, this extension is continuous, and it is a closed embedding
+exactly when $`f` is. These lemmas allow proper parametrizations to be compactified, with an
+explicit description of their range after adjoining infinity and a criterion for injectivity.
 -/
 
 public section

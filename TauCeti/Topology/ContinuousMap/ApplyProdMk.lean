@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating a homotopy fixing a set at a variable time
 
-Let `h : T × Y → Y`, with `T` compact, fix every point of a set `A ⊆ Y` at all times. Evaluating
-`h` at a time `φ z` and a point `q z` gives a continuous function of `z` as soon as `q` is
-continuous and `φ` is continuous at the points with `q z ∉ A`; nothing is required of `φ` over
-`A`. This is a tube-lemma argument over the compact parameter space `T`.
+Let $`h : T \times Y \to Y`, with $`T` compact, fix every point of a set $`A \subseteq Y` at all
+times. Evaluating $`h` at a time $`\varphi z` and a point $`q z` gives a continuous function of $`z`
+as soon as $`q` is continuous and $`\varphi` is continuous at the points with $`q z \notin A`;
+nothing is required of $`\varphi` over $`A`. This is a tube-lemma argument over the compact
+parameter space $`T`.
 
-Such times typically have the form `min 1 (t / u y)` for a control function `u : Y → I` vanishing
-exactly on `A`, which is discontinuous at `A` but continuous off it. The file records that
-continuity, together with the fact that the real value of such a control function is nonzero off
-`A`.
+Such times typically have the form $`\min(1, t / u(y))` for a control function $`u : Y \to I`
+vanishing exactly on $`A`, which is discontinuous at $`A` but continuous off it. The file records
+that continuity, together with the fact that the real value of such a control function is nonzero
+off $`A`.
 
 ## Main declarations
 
-* `ContinuousMap.continuous_apply_prodMk_of_fixed`: a homotopy fixing `A`, evaluated at a time
-  that is continuous away from `A`, is continuous.
-* `TauCeti.coe_ne_zero_iff_notMem`: a function to `I` vanishing exactly on `A` has nonzero real
-  value exactly off `A`.
-* `ContinuousMap.continuousAt_projIcc_div_of_notMem`: the time `min 1 (t / u y)`, as a point of
-  `I`, is continuous off the zero set of `u`.
+* {forward}`ContinuousMap.continuous_apply_prodMk_of_fixed`: a homotopy fixing $`A`, evaluated at a
+  time that is continuous away from $`A`, is continuous.
+* {forward}`TauCeti.coe_ne_zero_iff_notMem`: a function to $`I` vanishing exactly on $`A` has
+  nonzero real value exactly off $`A`.
+* {forward}`ContinuousMap.continuousAt_projIcc_div_of_notMem`: the time $`\min(1, t / u(y))`, as a
+  point of $`I`, is continuous off the zero set of $`u`.
 -/
 
 public section
@@ -39,10 +43,11 @@ namespace ContinuousMap
 
 variable {T Y Z : Type*} [TopologicalSpace T] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- Let `h : T × Y → Y`, with `T` compact, fix every point of `A` at all times. Then evaluating
-`h` at a point `q z` and at a time `φ z` gives a continuous function of `z`, as soon as `q` is
-continuous and `φ` is continuous at the points `z` with `q z ∉ A`. No condition on `φ` is needed
-over `A`: by compactness of `T`, near a point of `A` all the values `h (t, y)` are close to it. -/
+/-- Let $`h : T \times Y \to Y`, with {lean}`T` compact, fix every point of {lean}`A` at all times.
+Then evaluating {lean}`h` at a point $`q z` and at a time $`\varphi z` gives a continuous function
+of $`z`, as soon as {lean}`q` is continuous and {lean}`φ` is continuous at the points $`z` with
+$`q z \notin A`. No condition on {lean}`φ` is needed over {lean}`A`: by compactness of {lean}`T`,
+near a point of {lean}`A` all the values $`h(t, y)` are close to it. -/
 theorem continuous_apply_prodMk_of_fixed [CompactSpace T] (h : C(T × Y, Y)) {A : Set Y}
     (hA : ∀ t, ∀ y ∈ A, h (t, y) = y) {q : Z → Y} (hq : Continuous q) {φ : Z → T}
     (hφ : ∀ z, q z ∉ A → ContinuousAt φ z) :
@@ -63,7 +68,8 @@ end ContinuousMap
 
 namespace TauCeti
 
-/-- A function `u : X → I` vanishing exactly on `A` has nonzero real value exactly off `A`. -/
+/-- A function $`u : X \to I` vanishing exactly on {lean}`A` has nonzero real value exactly off
+{lean}`A`. -/
 theorem coe_ne_zero_iff_notMem {X : Type*} {A : Set X} {u : X → I}
     (hu : ∀ x, u x = 0 ↔ x ∈ A) (x : X) :
     (u x : ℝ) ≠ 0 ↔ x ∉ A :=
@@ -75,9 +81,9 @@ namespace ContinuousMap
 
 variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {A : Set X}
 
-/-- Let `u : X → I` be continuous and vanish exactly on `A`. Then the time
-`min 1 (t z / u (q z))`, as a point of `I`, is continuous at every `z` with `q z ∉ A`, for
-continuous `t : Z → I` and `q : Z → X`. -/
+/-- Let $`u : X \to I` be continuous and vanish exactly on {lean}`A`. Then the time
+$`\min(1, t(z) / u(q(z)))`, as a point of $`I`, is continuous at every {lean}`z` with
+{lean}`q z ∉ A`, for continuous $`t : Z \to I` and $`q : Z \to X`. -/
 theorem continuousAt_projIcc_div_of_notMem (u : C(X, I)) (hu : ∀ x, u x = 0 ↔ x ∈ A)
     {t : Z → I} {q : Z → X} (ht : Continuous t) (hq : Continuous q) {z : Z} (hz : q z ∉ A) :
     ContinuousAt (fun z ↦ projIcc 0 1 zero_le_one ((t z : ℝ) / u (q z))) z :=

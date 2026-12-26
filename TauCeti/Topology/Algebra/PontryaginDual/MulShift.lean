@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.PontryaginDual.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin self-duality of a topological ring through a character
 
-Let `A` be a commutative topological ring and `ψ` a continuous additive character of `A` with
-values in the unit circle. Every `y : A` gives the continuous character `x ↦ ψ (x y)` of `A`, and
-`AddChar.mulShiftDual ψ hψ : Multiplicative A →* PontryaginDual (Multiplicative A)` is the
-resulting homomorphism: `AddChar.addPairingDual` for the multiplication pairing
-`AddMonoidHom.mul`. This file shows that it is injective when `ψ` is primitive
-(`AddChar.mulShiftDual_injective`) and surjective when every continuous character is `ψ (a ·)` for
-some `a` (`AddChar.mulShiftDual_surjective`); for `A` locally compact and σ-compact it is then an
-isomorphism of topological groups (`AddChar.mulShiftContinuousMulEquiv`).
+Let $`A` be a commutative topological ring and $`\psi` a continuous additive character of $`A` with
+values in the unit circle. Every $`y : A` gives the continuous character $`x \mapsto \psi(x y)` of
+$`A`, and {forward}`AddChar.mulShiftDual` of $`\psi`, a monoid homomorphism from
+{name}`Multiplicative` $`A` to {name}`PontryaginDual` of {name}`Multiplicative` $`A`, is the
+resulting homomorphism: {name}`AddChar.addPairingDual` for the multiplication pairing
+{name}`AddMonoidHom.mul`. This file shows that it is injective when $`\psi` is primitive
+({forward}`AddChar.mulShiftDual_injective`) and surjective when every continuous character is
+$`\psi (a \cdot)` for some $`a` ({forward}`AddChar.mulShiftDual_surjective`); for $`A` locally
+compact and σ-compact it is then an isomorphism of topological groups
+({forward}`AddChar.mulShiftContinuousMulEquiv`).
 
 ## Main definitions
 
-* `AddChar.mulShiftDual`: `y ↦ (x ↦ ψ (x y))`.
-* `AddChar.mulShiftContinuousMulEquiv`: the topological isomorphism of `A` onto its Pontryagin
-  dual.
+* {forward}`AddChar.mulShiftDual`: $`y \mapsto (x \mapsto \psi(x y))`.
+* {forward}`AddChar.mulShiftContinuousMulEquiv`: the topological isomorphism of $`A` onto its
+  Pontryagin dual.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §§2.2, 4.1.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §§2.2, 4.1.
 -/
 
 public section
@@ -42,19 +47,19 @@ namespace AddChar
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (ψ : AddChar A Circle)
 
-/-- **The multiplication pairing into the Pontryagin dual**: `y ↦ (x ↦ ψ (x y))`, as a
-homomorphism from `A` to its Pontryagin dual. -/
+/-- *The multiplication pairing into the Pontryagin dual*: $`y \mapsto (x \mapsto \psi(x y))`, as a
+homomorphism from {lean}`A` to its Pontryagin dual. -/
 abbrev mulShiftDual (hψ : Continuous ψ) : Multiplicative A →* PontryaginDual (Multiplicative A) :=
   addPairingDual ψ (AddMonoidHom.mul (R := A)) (hψ.comp continuous_mul)
 
-/-- `mulShiftDual` sends `y` to the character `x ↦ ψ (x y)`. -/
+/-- {name}`mulShiftDual` sends {lean}`y` to the character $`x \mapsto \psi(x y)`. -/
 theorem mulShiftDual_apply_apply (hψ : Continuous ψ) (y x : A) :
     mulShiftDual ψ hψ (.ofAdd y) (.ofAdd x) = ψ (x * y) :=
   addPairingDual_apply_apply ..
 
 variable {ψ}
 
-/-- **Injectivity of the multiplication pairing** for a primitive character `ψ`. -/
+/-- *Injectivity of the multiplication pairing* for a primitive character {lean}`ψ`. -/
 theorem mulShiftDual_injective (hψ : Continuous ψ) (hprim : ψ.IsPrimitive) :
     Injective (mulShiftDual ψ hψ) := by
   intro y y' h
@@ -65,8 +70,8 @@ theorem mulShiftDual_injective (hψ : Continuous ψ) (hprim : ψ.IsPrimitive) :
     at this
   rw [mulShift_apply, mulShift_apply, mul_comm, this, mul_comm]
 
-/-- **Surjectivity of the multiplication pairing** when every continuous character of `A` is
-`ψ (a ·)` for some `a`. -/
+/-- *Surjectivity of the multiplication pairing* when every continuous character of {lean}`A` is
+$`\psi (a \cdot)` for some $`a`. -/
 theorem mulShiftDual_surjective (hψ : Continuous ψ)
     (hsurj : ∀ χ : AddChar A Circle, Continuous χ → ∃ a, χ = ψ.mulShift a) :
     Surjective (mulShiftDual ψ hψ) := by
@@ -81,17 +86,18 @@ section OpenMapping
 variable [LocallyCompactSpace A] [SigmaCompactSpace A]
 
 variable (ψ) in
-/-- **Pontryagin self-duality of a ring through a character.** For a locally compact,
-σ-compact commutative topological ring `A` and a continuous primitive character `ψ` of `A`
-such that every continuous character is `ψ (a ·)` for some `a`, `y ↦ (x ↦ ψ (x y))` is an
-isomorphism of topological groups from `A` onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of a ring through a character.* For a locally compact, σ-compact
+commutative topological ring {lean}`A` and a continuous primitive character {lean}`ψ` of {lean}`A`
+such that every continuous character is $`\psi (a \cdot)` for some $`a`,
+$`y \mapsto (x \mapsto \psi(x y))` is an isomorphism of topological groups from {lean}`A` onto its
+Pontryagin dual. -/
 def mulShiftContinuousMulEquiv (hψ : Continuous ψ) (hprim : ψ.IsPrimitive)
     (hsurj : ∀ χ : AddChar A Circle, Continuous χ → ∃ a, χ = ψ.mulShift a) :
     Multiplicative A ≃ₜ* PontryaginDual (Multiplicative A) :=
   addPairingContinuousMulEquiv ψ _ (hψ.comp continuous_mul)
     ⟨mulShiftDual_injective hψ hprim, mulShiftDual_surjective hψ hsurj⟩
 
-/-- `mulShiftContinuousMulEquiv` sends `y` to the character `x ↦ ψ (x y)`. -/
+/-- {name}`mulShiftContinuousMulEquiv` sends {lean}`y` to the character $`x \mapsto \psi(x y)`. -/
 @[simp]
 theorem mulShiftContinuousMulEquiv_apply_apply (hψ : Continuous ψ) (hprim : ψ.IsPrimitive)
     (hsurj : ∀ χ : AddChar A Circle, Continuous χ → ∃ a, χ = ψ.mulShift a) (y x : A) :

@@ -6,14 +6,17 @@ Authors: Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Category.LightProfinite.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation in the cartesian monoidal structure on light profinite sets
 
-A point of `X ⊗ Y` is a pair of coordinates. `LightProfinite.prodMk` builds such a point with the
-type `X ⊗ Y` rather than `X × Y`, so that equations between points of products can be rewritten
-without unfolding the cartesian monoidal structure. Whiskering acts on the corresponding
-coordinate of such a point.
+A point of $`X \otimes Y` is a pair of coordinates. {forward}`LightProfinite.prodMk` builds such a
+point with the type $`X \otimes Y` rather than $`X \times Y`, so that equations between points of
+products can be rewritten without unfolding the cartesian monoidal structure. Whiskering acts on the
+corresponding coordinate of such a point.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace LightProfinite
 
 variable {X Y Z : LightProfinite.{u}}
 
-/-- The point of the product `X ⊗ Y` with coordinates `x` and `y`. -/
+/-- The point of the product $`X \otimes Y` with coordinates {lean}`x` and {lean}`y`. -/
 @[expose] def prodMk (x : X) (y : Y) : (X ⊗ Y : LightProfinite.{u}) := (x, y)
 
 /-- Every point of a product of light profinite sets is a pair of coordinates. -/

@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise continuity through the additive type tag
 
-The topology of `Additive X` is that of `X`, and `Additive.ofMul`, `Additive.toMul` are the
-identity on points. So a function is continuous at a point exactly when it is after its values
-are read additively (`TauCeti.continuousAt_ofMul_iff`) or read back multiplicatively
-(`TauCeti.continuousAt_toMul_iff`). These are the pointwise counterparts of Mathlib's
-`continuous_ofMul` and `continuous_toMul`, needed when a cochain with multiplicative values is
-only continuous at some points.
+The topology of {forward_lean}`Additive X` is that of $`X`, and {name}`Additive.ofMul`,
+{name}`Additive.toMul` are the identity on points. So a function is continuous at a point exactly
+when it is after its values are read additively ({forward}`TauCeti.continuousAt_ofMul_iff`) or read
+back multiplicatively ({forward}`TauCeti.continuousAt_toMul_iff`). These are the pointwise
+counterparts of Mathlib's {name}`continuous_ofMul` and {name}`continuous_toMul`, needed when a
+cochain with multiplicative values is only continuous at some points.
 -/
 
 public section

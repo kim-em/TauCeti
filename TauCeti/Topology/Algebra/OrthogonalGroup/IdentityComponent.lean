@@ -9,33 +9,38 @@ public import TauCeti.Topology.Algebra.OrthogonalGroup
 public import TauCeti.Topology.Algebra.Star.Unitary
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.FinTwo
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component of the real orthogonal group
 
-The path components of the real orthogonal group `O(n)` are the level sets of the determinant
-(`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). This file identifies the connected component
-of the identity: an orthogonal matrix lies in it exactly when its determinant is `1`, so the
-identity component of `O(n)` is the special orthogonal group `SO(n)`. The determinant is
-continuous with values in the discrete set `{1, -1}`, hence constant on connected sets, and two
-orthogonal matrices with the same determinant are joined by a path.
+The path components of the real orthogonal group $`O(n)` are the level sets of the determinant
+({name}`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). This file identifies the connected
+component of the identity: an orthogonal matrix lies in it exactly when its determinant is $`1`, so
+the identity component of $`O(n)` is the special orthogonal group $`\operatorname{SO}(n)`. The
+determinant is continuous with values in the discrete set $`\{1, -1\}`, hence constant on connected
+sets, and two orthogonal matrices with the same determinant are joined by a path.
 
-The same holds for `O(n)` read in the invertible matrices, as the unitary subgroup of `GL n ℝ`,
-which is the carrier of its Lie group structure
-(`TauCeti.Lie.matrixUnitaryLieGroup`): taking underlying matrices is a homeomorphism onto
-Mathlib's `Matrix.orthogonalGroup n ℝ` (`TauCeti.unitarySubgroupUnitsContinuousMulEquiv`).
+The same holds for $`O(n)` read in the invertible matrices, as the unitary subgroup of
+$`\operatorname{GL} n \mathbb{R}`, which is the carrier of its Lie group structure
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Basic")}`TauCeti.Lie.matrixUnitaryLieGroup`):
+taking underlying matrices is a homeomorphism onto Mathlib's {name}`Matrix.orthogonalGroup` for $`n`
+and ℝ ({name}`TauCeti.unitarySubgroupUnitsContinuousMulEquiv`).
 
 ## Main results
 
-* `TauCeti.Matrix.mem_connectedComponent_one_orthogonalGroup_iff`: an orthogonal matrix lies in
-  the identity component of `O(n)` exactly when its determinant is `1`.
-* `Matrix.GeneralLinearGroup.mem_connectedComponent_one_unitarySubgroup_iff`: the same for the
-  unitary subgroup of `GL n ℝ`.
-* `Matrix.GeneralLinearGroup.eq_top_or_forall_mem_iff_det_eq_one`: a subgroup of `O(n)` containing
-  the identity component is `SO(n)` or `O(n)`.
-* `Matrix.GeneralLinearGroup.mem_centralizer_connectedComponent_one_unitarySubgroup_fin_two_iff`,
-  `Matrix.GeneralLinearGroup.index_centralizer_connectedComponent_one_unitarySubgroup_fin_two`:
-  the centralizer of `SO(2)` in `O(2)` is `SO(2)`, a subgroup of index two.
+* {forward}`TauCeti.Matrix.mem_connectedComponent_one_orthogonalGroup_iff`: an orthogonal matrix
+  lies in the identity component of $`O(n)` exactly when its determinant is $`1`.
+* {forward}`Matrix.GeneralLinearGroup.mem_connectedComponent_one_unitarySubgroup_iff`: the same for
+  the unitary subgroup of $`\operatorname{GL} n \mathbb{R}`.
+* {forward}`Matrix.GeneralLinearGroup.eq_top_or_forall_mem_iff_det_eq_one`: a subgroup of $`O(n)`
+  containing the identity component is $`\operatorname{SO}(n)` or $`O(n)`.
+* {forward}`Matrix.GeneralLinearGroup.mem_centralizer_connectedComponent_one_unitarySubgroup_fin_two_iff`,
+  {forward}`Matrix.GeneralLinearGroup.index_centralizer_connectedComponent_one_unitarySubgroup_fin_two`:
+  the centralizer of $`\operatorname{SO}(2)` in $`O(2)` is $`\operatorname{SO}(2)`, a subgroup of
+  index two.
 -/
 
 public section
@@ -46,11 +51,11 @@ open _root_.Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The identity component of the real orthogonal group is the special orthogonal group**: an
+/-- *The identity component of the real orthogonal group is the special orthogonal group*: an
 orthogonal matrix lies in the connected component of the identity exactly when its determinant is
-`1`. The determinant is continuous with values in the discrete set `{1, -1}`, so it is constant on
-the component, and conversely orthogonal matrices with the same determinant are joined by a path
-(`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). -/
+$`1`. The determinant is continuous with values in the discrete set $`\{1, -1\}`, so it is constant
+on the component, and conversely orthogonal matrices with the same determinant are joined by a path
+({name}`TauCeti.Matrix.joined_orthogonalGroup_iff_det_eq`). -/
 theorem mem_connectedComponent_one_orthogonalGroup_iff {A : orthogonalGroup ι ℝ} :
     A ∈ connectedComponent (1 : orthogonalGroup ι ℝ) ↔ (A : _root_.Matrix ι ι ℝ).det = 1 := by
   refine ⟨fun hA ↦ ?_, fun hA ↦ pathComponent_subset_component _
@@ -70,10 +75,10 @@ namespace Matrix.GeneralLinearGroup
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The identity component of the unitary subgroup of `GL n ℝ`**, the orthogonal group `O(n)`
-read in the invertible matrices, consists of the matrices of determinant `1`. Taking underlying
-matrices is a homeomorphism onto `Matrix.orthogonalGroup n ℝ`, where this is
-`TauCeti.Matrix.mem_connectedComponent_one_orthogonalGroup_iff`. -/
+/-- *The identity component of the unitary subgroup of $`\operatorname{GL} n \mathbb{R}`*, the
+orthogonal group $`O(n)` read in the invertible matrices, consists of the matrices of determinant
+$`1`. Taking underlying matrices is a homeomorphism onto {name}`Matrix.orthogonalGroup` for $`n` and
+ℝ, where this is {name}`TauCeti.Matrix.mem_connectedComponent_one_orthogonalGroup_iff`. -/
 theorem mem_connectedComponent_one_unitarySubgroup_iff {g : unitarySubgroup (GL ι ℝ)} :
     g ∈ connectedComponent (1 : unitarySubgroup (GL ι ℝ)) ↔
       ((g : GL ι ℝ) : Matrix ι ι ℝ).det = 1 := by
@@ -91,9 +96,9 @@ theorem mem_connectedComponent_one_unitarySubgroup_iff {g : unitarySubgroup (GL 
     simpa using e.symm.continuous.image_connectedComponent_subset 1
       (Set.mem_image_of_mem e.symm h)
 
-/-- **A subgroup of `O(n)` containing the identity component is `SO(n)` or `O(n)`**: if it contains
-an element `g` of determinant `-1`, it contains every element `h`, as `h = g (g⁻¹ h)` and one of
-`h`, `g⁻¹ h` has determinant `1`. -/
+/-- *A subgroup of $`O(n)` containing the identity component is $`\operatorname{SO}(n)` or $`O(n)`*:
+if it contains an element $`g` of determinant $`-1`, it contains every element $`h`, as
+$`h = g(g^{-1} h)` and one of $`h`, $`g^{-1} h` has determinant $`1`. -/
 theorem eq_top_or_forall_mem_iff_det_eq_one {S : Subgroup (unitarySubgroup (GL ι ℝ))}
     (hS : connectedComponent (1 : unitarySubgroup (GL ι ℝ)) ⊆ S) :
     S = ⊤ ∨ ∀ g, g ∈ S ↔ ((g : GL ι ℝ) : Matrix ι ι ℝ).det = 1 := by
@@ -114,12 +119,13 @@ theorem eq_top_or_forall_mem_iff_det_eq_one {S : Subgroup (unitarySubgroup (GL �
     · exact hdet k (by rw [hmul, hg', hk]; norm_num)
   · exact Or.inr fun g ↦ ⟨fun hg ↦ by_contra fun hne ↦ h ⟨g, hg, hne⟩, hdet g⟩
 
-/-- **The centralizer of `SO(2)` in `O(2)` is `SO(2)`.** An element of `O(2)` commutes with every
-element of the identity component exactly when its determinant is `1`: rotations commute
-(`Matrix.SpecialOrthogonalGroup.mul_comm_of_le_two`), and an element commuting with the quarter
-turn is a rotation (`Matrix.det_eq_one_of_mem_orthogonalGroup_of_commute_JFin_one`). So the
-kernel `C(SO(2))` of the adjoint action of `O(2)` does not contain the reflections, although
-`𝔬(2)` is abelian. -/
+/-- *The centralizer of $`\operatorname{SO}(2)` in $`O(2)` is $`\operatorname{SO}(2)`.* An element
+of $`O(2)` commutes with every element of the identity component exactly when its determinant is
+$`1`: rotations commute ({name}`Matrix.SpecialOrthogonalGroup.mul_comm_of_le_two`), and an element
+commuting with the quarter turn is a rotation
+({name}`Matrix.det_eq_one_of_mem_orthogonalGroup_of_commute_JFin_one`). So the kernel
+$`C(\operatorname{SO}(2))` of the adjoint action of $`O(2)` does not contain the reflections,
+although $`\mathfrak{o}(2)` is abelian. -/
 theorem mem_centralizer_connectedComponent_one_unitarySubgroup_fin_two_iff
     {g : unitarySubgroup (GL (Fin 2) ℝ)} :
     g ∈ Subgroup.centralizer (connectedComponent (1 : unitarySubgroup (GL (Fin 2) ℝ))) ↔
@@ -140,7 +146,7 @@ theorem mem_centralizer_connectedComponent_one_unitarySubgroup_fin_two_iff
     exact (Submonoid.commute_coe_coe.1 (Commute.units_val_iff.1
       (congrArg Subtype.val (SpecialOrthogonalGroup.mul_comm_of_le_two le_rfl x y)))).eq
 
-/-- **The centralizer of `SO(2)` in `O(2)` has index two.** -/
+/-- *The centralizer of $`\operatorname{SO}(2)` in $`O(2)` has index two.* -/
 theorem index_centralizer_connectedComponent_one_unitarySubgroup_fin_two :
     (Subgroup.centralizer (connectedComponent (1 : unitarySubgroup (GL (Fin 2) ℝ)))).index = 2 := by
   -- The centralizer is `SO(2)`, and multiplying by a reflection, of determinant `-1`, exchanges it

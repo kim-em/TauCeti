@@ -7,27 +7,31 @@ module
 
 public import Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak topology of relative cell complexes
 
-A relative cell complex in `TopCat` carries the final topology for its base map and its
-characteristic maps. Consequently, a subset is closed exactly when its preimage in the base
-and in every cell is closed (`HomotopicalAlgebra.RelativeCellComplex.isClosed_iff`), and a map
-out of the complex is continuous exactly when its composites with those maps are continuous
-(`HomotopicalAlgebra.RelativeCellComplex.continuous_iff`). No separation or embedding
+A relative cell complex in {name}`TopCat` carries the final topology for its base map and its
+characteristic maps. Consequently, a subset is closed exactly when its preimage in the base and in
+every cell is closed ({forward}`HomotopicalAlgebra.RelativeCellComplex.isClosed_iff`), and a map out
+of the complex is continuous exactly when its composites with those maps are continuous
+({forward}`HomotopicalAlgebra.RelativeCellComplex.continuous_iff`). No separation or embedding
 assumptions are required.
 
-In particular, these criteria apply directly to `TopCat.RelativeCWComplex`: the characteristic
-maps have closed disks as their domains. This establishes the weak-topology part of the
-comparison with classical relative CW complexes; closure finiteness is a separate property.
-The same criteria for a single attachment are also provided here.
+In particular, these criteria apply directly to
+{name (scope := "Mathlib.Topology.CWComplex.Abstract.Basic")}`TopCat.RelativeCWComplex`: the
+characteristic maps have closed disks as their domains. This establishes the weak-topology part of
+the comparison with classical relative CW complexes; closure finiteness is a separate property. The
+same criteria for a single attachment are also provided here.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Proposition A.2, for the weak topology of CW
+* A. Hatcher, _Algebraic Topology_, Appendix, Proposition A.2, for the weak topology of CW
   complexes.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990, for the categorical construction of cell complexes.
 -/
 

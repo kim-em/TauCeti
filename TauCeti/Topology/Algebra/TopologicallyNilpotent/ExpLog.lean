@@ -16,67 +16,73 @@ public import TauCeti.RingTheory.PowerSeries.Evaluation
 public import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
 public import TauCeti.Topology.Algebra.Nonarchimedean.LinearTopology
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential and logarithm of topologically nilpotent elements
 
-Let `S` be a complete, separated, linearly topologized commutative `ℚ`-algebra. For a
-topologically nilpotent `a : S`, the series of Mathlib's exponential `NormedSpace.exp` and
-logarithm `NormedSpace.log`
+Let $`S` be a complete, separated, linearly topologized commutative $`\mathbb{Q}`-algebra. For a
+topologically nilpotent $`a : S`, the series of Mathlib's exponential {name}`NormedSpace.exp` and
+logarithm {name}`NormedSpace.log`
 
-`exp a = ∑ aⁿ / n!`,    `log (1 + a) = ∑ (-1)ⁿ⁺¹ aⁿ / n`
+$`\exp a = \sum a^n / n!`,    $`\log (1 + a) = \sum (-1)^{n+1} a^n / n`
 
-converge (`IsTopologicallyNilpotent.hasSum_exp`, `IsTopologicallyNilpotent.hasSum_log`), the two
-maps are mutually inverse, and they satisfy the functional equations. So for an ideal `I` of
-topologically nilpotent elements, the exponential is an isomorphism from the additive group of `I`
-onto its principal unit group of units `u` with `u - 1 ∈ I`, with inverse the logarithm
-(`Ideal.expMulEquiv`).
+converge ({forward}`IsTopologicallyNilpotent.hasSum_exp`,
+{forward}`IsTopologicallyNilpotent.hasSum_log`), the two maps are mutually inverse, and they satisfy
+the functional equations. So for an ideal $`I` of topologically nilpotent elements, the exponential
+is an isomorphism from the additive group of $`I` onto its principal unit group of units $`u` with
+$`u - 1 \in I`, with inverse the logarithm ({forward}`Ideal.expMulEquiv`).
 
-The formal identities `exp (log (1 + X)) = 1 + X` and `log (exp X) = X` are Mathlib's
-`PowerSeries.subst_exp_log` and `PowerSeries.subst_log_exp_sub_one`. They are transported to `S`
-by evaluating power series at `a` through Mathlib's continuous evaluation `PowerSeries.aeval`,
-which is compatible with substitution (`PowerSeries.aeval_subst`). A power series without constant
-term evaluates to a multiple of `a`, which keeps `exp a - 1` and `log (1 + a)` topologically
-nilpotent and in every ideal containing `a`. The functional equation
-`exp (a + b) = exp a * exp b` is the Cauchy product of the exponential series in the complete
-nonarchimedean ring `S`, matched coefficientwise with Mathlib's
-`PowerSeries.exp_mul_exp_eq_exp_add`; its proof follows that of Mathlib's
-`NormedSpace.exp_add_of_commute_of_mem_ball`. Since `exp a - 1` lies in every open ideal
-containing `a`, the exponential is continuous on an ideal of topologically nilpotent elements, so
-it carries convergent sums to convergent products, as Mathlib's `HasSum.exp` does for complete
-normed algebras. A continuous derivation differentiates the
-logarithm series termwise, and the geometric series for `u⁻¹` gives `u * D (log u) = D u`.
+The formal identities $`\exp (\log (1 + X)) = 1 + X` and $`\log (\exp X) = X` are Mathlib's
+{name}`PowerSeries.subst_exp_log` and {name}`PowerSeries.subst_log_exp_sub_one`. They are
+transported to $`S` by evaluating power series at $`a` through Mathlib's continuous evaluation
+{name}`PowerSeries.aeval`, which is compatible with substitution ({name}`PowerSeries.aeval_subst`).
+A power series without constant term evaluates to a multiple of $`a`, which keeps $`\exp a - 1` and
+$`\log (1 + a)` topologically nilpotent and in every ideal containing $`a`. The functional equation
+$`\exp (a + b) = \exp a \cdot \exp b` is the Cauchy product of the exponential series in the
+complete nonarchimedean ring $`S`, matched coefficientwise with Mathlib's
+{name}`PowerSeries.exp_mul_exp_eq_exp_add`; its proof follows that of Mathlib's
+{name}`NormedSpace.exp_add_of_commute_of_mem_ball`. Since $`\exp a - 1` lies in every open ideal
+containing $`a`, the exponential is continuous on an ideal of topologically nilpotent elements, so
+it carries convergent sums to convergent products, as Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Exponential")}`HasSum.exp` does for complete
+normed algebras. A continuous derivation differentiates the logarithm series termwise, and the
+geometric series for $`u^{-1}` gives $`u \cdot D(\log u) = D(u)`.
 
 ## Main definitions
 
-* `Ideal.expMulEquiv`: for an ideal `I` of topologically nilpotent elements, the exponential as an
-  isomorphism from the additive group of `I` onto `Ideal.principalUnitGroup I`, with inverse the
-  logarithm.
+* {forward}`Ideal.expMulEquiv`: for an ideal $`I` of topologically nilpotent elements, the
+  exponential as an isomorphism from the additive group of $`I` onto
+  {name}`Ideal.principalUnitGroup` of $`I`, with inverse the logarithm.
 
 ## Main results
 
-* `IsTopologicallyNilpotent.hasSum_exp`, `IsTopologicallyNilpotent.hasSum_log`: convergence of
-  the two series.
-* `IsTopologicallyNilpotent.exp_sub_one`, `IsTopologicallyNilpotent.log`: `exp a - 1` and
-  `log (1 + a)` are topologically nilpotent.
-* `IsTopologicallyNilpotent.exp_sub_one_mem`, `IsTopologicallyNilpotent.log_mem`: `exp a - 1`
-  and `log (1 + a)` lie in every ideal containing `a`.
-* `IsTopologicallyNilpotent.exp_log`, `IsTopologicallyNilpotent.log_exp`: the two inverse
-  identities.
-* `IsTopologicallyNilpotent.exp_add`, `IsTopologicallyNilpotent.log_mul`: the functional
-  equations.
-* `IsTopologicallyNilpotent.inseparable_log_mul`: without separation, `log (u * v)` is
-  inseparable from `log u + log v`.
-* `IsTopologicallyNilpotent.hasSum_log_one_sub`: `log (1 - a) = -∑ aⁿ⁺¹ / (n + 1)`.
-* `IsTopologicallyNilpotent.hasSum_log_prod_one_sub`: for a finite product `∏_μ (1 - μ a)`, its
-  logarithm is `-∑ₖ (∑_μ μᵏ⁺¹) aᵏ⁺¹ / (k + 1)`.
-* `HasSum.exp_of_mem_ideal`: inside an ideal of topologically nilpotent elements, the exponential
-  turns convergent sums into convergent products.
-* `IsTopologicallyNilpotent.mul_derivation_log`: a continuous derivation `D` satisfies
-  `u * D (log u) = D u`.
-* `IsTopologicallyNilpotent.map_exp`, `IsTopologicallyNilpotent.map_log`: continuous ring
-  homomorphisms commute with the exponential and the logarithm.
-* `Ideal.exp_zsmul_log`: `exp (n • log u) = u ^ n` for a principal unit `u` and an integer `n`.
+* {forward}`IsTopologicallyNilpotent.hasSum_exp`, {forward}`IsTopologicallyNilpotent.hasSum_log`:
+  convergence of the two series.
+* {forward}`IsTopologicallyNilpotent.exp_sub_one`, {forward}`IsTopologicallyNilpotent.log`:
+  $`\exp a - 1` and $`\log (1 + a)` are topologically nilpotent.
+* {forward}`IsTopologicallyNilpotent.exp_sub_one_mem`, {forward}`IsTopologicallyNilpotent.log_mem`:
+  $`\exp a - 1` and $`\log (1 + a)` lie in every ideal containing $`a`.
+* {forward}`IsTopologicallyNilpotent.exp_log`, {forward}`IsTopologicallyNilpotent.log_exp`: the two
+  inverse identities.
+* {forward}`IsTopologicallyNilpotent.exp_add`, {forward}`IsTopologicallyNilpotent.log_mul`: the
+  functional equations.
+* {forward}`IsTopologicallyNilpotent.inseparable_log_mul`: without separation, $`\log (u \cdot v)`
+  is inseparable from $`\log u + \log v`.
+* {forward}`IsTopologicallyNilpotent.hasSum_log_one_sub`: $`\log (1 - a) = -\sum a^{n+1} / (n + 1)`.
+* {forward}`IsTopologicallyNilpotent.hasSum_log_prod_one_sub`: for a finite product
+  $`\prod_\mu (1 - \mu a)`, its logarithm is
+  $`-\sum_k \left(\sum_\mu \mu^{k+1}\right) a^{k+1} / (k + 1)`.
+* {forward}`HasSum.exp_of_mem_ideal`: inside an ideal of topologically nilpotent elements, the
+  exponential turns convergent sums into convergent products.
+* {forward}`IsTopologicallyNilpotent.mul_derivation_log`: a continuous derivation $`D` satisfies
+  $`u \cdot D(\log u) = D(u)`.
+* {forward}`IsTopologicallyNilpotent.map_exp`, {forward}`IsTopologicallyNilpotent.map_log`:
+  continuous ring homomorphisms commute with the exponential and the logarithm.
+* {forward}`Ideal.exp_zsmul_log`: $`\exp(n \cdot \log u) = u^n` for a principal unit $`u` and an
+  integer $`n`.
 -/
 
 public section
@@ -133,16 +139,16 @@ section Series
 
 variable [CompleteSpace S] {a u : S} [Algebra ℚ S]
 
-/-- For a topologically nilpotent `a`, the exponential series `∑ aⁿ / n!` converges to
-`exp a`. -/
+/-- For a topologically nilpotent {lean}`a`, the exponential series $`\sum a^n / n!` converges to
+$`\exp a`. -/
 theorem hasSum_exp (ha : IsTopologicallyNilpotent a) :
     HasSum (fun n : ℕ => (n ! : ℚ)⁻¹ • a ^ n) (NormedSpace.exp a) := by
   rw [NormedSpace.exp_eq_tsum_rat]
   simpa only [Algebra.smul_def] using
     (ha.summable_mul_pow fun n => algebraMap ℚ S (n ! : ℚ)⁻¹).hasSum
 
-/-- For a topologically nilpotent `u - 1`, the logarithm series `∑ (-1)ⁿ⁺¹ (u - 1)ⁿ / n`
-converges to `log u`. -/
+/-- For a topologically nilpotent $`u - 1`, the logarithm series $`\sum (-1)^{n+1} (u - 1)^n / n`
+converges to $`\log u`. -/
 theorem hasSum_log (hu : IsTopologicallyNilpotent (u - 1)) :
     HasSum (fun n : ℕ => ((-1) ^ (n + 1) / n : ℚ) • (u - 1) ^ n) (NormedSpace.log u) := by
   rw [NormedSpace.log_eq_tsum ℚ]
@@ -155,7 +161,7 @@ section Functional
 
 variable [T2Space S] [CompleteSpace S] {a b u v : S}
 
-/-- If `a` is topologically nilpotent, so is `exp a - 1`. -/
+/-- If {lean}`a` is topologically nilpotent, so is $`\exp a - 1`. -/
 theorem exp_sub_one (ha : IsTopologicallyNilpotent a) :
     IsTopologicallyNilpotent (NormedSpace.exp a - 1) := by
   rcases isEmpty_or_nonempty (Algebra ℚ S) with _ | ⟨⟨_⟩⟩
@@ -163,7 +169,7 @@ theorem exp_sub_one (ha : IsTopologicallyNilpotent a) :
   obtain ⟨c, hc⟩ := exists_exp_sub_one_eq_mul ha
   exact hc ▸ ha.mul_right c
 
-/-- If `u - 1` is topologically nilpotent, so is `log u`. -/
+/-- If $`u - 1` is topologically nilpotent, so is $`\log u`. -/
 theorem log (hu : IsTopologicallyNilpotent (u - 1)) :
     IsTopologicallyNilpotent (NormedSpace.log u) := by
   rcases isEmpty_or_nonempty (Algebra ℚ S) with _ | ⟨⟨_⟩⟩
@@ -171,7 +177,7 @@ theorem log (hu : IsTopologicallyNilpotent (u - 1)) :
   obtain ⟨c, hc⟩ := exists_log_eq_mul hu
   exact hc ▸ hu.mul_right c
 
-/-- `exp a - 1` lies in every ideal containing the topologically nilpotent `a`. -/
+/-- $`\exp a - 1` lies in every ideal containing the topologically nilpotent {lean}`a`. -/
 theorem exp_sub_one_mem (ha : IsTopologicallyNilpotent a) {I : Ideal S} (haI : a ∈ I) :
     NormedSpace.exp a - 1 ∈ I := by
   rcases isEmpty_or_nonempty (Algebra ℚ S) with _ | ⟨⟨_⟩⟩
@@ -183,13 +189,13 @@ section Inverse
 
 variable [Algebra ℚ S]
 
-/-- `log u` lies in every ideal containing the topologically nilpotent `u - 1`. -/
+/-- $`\log u` lies in every ideal containing the topologically nilpotent $`u - 1`. -/
 theorem log_mem (hu : IsTopologicallyNilpotent (u - 1)) {I : Ideal S} (huI : u - 1 ∈ I) :
     NormedSpace.log u ∈ I := by
   obtain ⟨c, hc⟩ := exists_log_eq_mul hu
   exact hc ▸ I.mul_mem_right c huI
 
-/-- The exponential of the logarithm: `exp (log u) = u` when `u - 1` is topologically
+/-- The exponential of the logarithm: $`\exp(\log u) = u` when $`u - 1` is topologically
 nilpotent. -/
 theorem exp_log (hu : IsTopologicallyNilpotent (u - 1)) :
     NormedSpace.exp (NormedSpace.log u) = u := by
@@ -199,7 +205,9 @@ theorem exp_log (hu : IsTopologicallyNilpotent (u - 1)) :
       (continuous_aeval hu),
     subst_exp_log, map_add, map_one, PowerSeries.aeval_X hu, add_sub_cancel]
 
-/-- The logarithm of the exponential: `log (exp a) = a` when `a` is topologically nilpotent. -/
+/-- The logarithm of the exponential: $`\log (\exp a) = a` when {lean}`a` is topologically
+nilpotent.
+-/
 theorem log_exp (ha : IsTopologicallyNilpotent a) : NormedSpace.log (NormedSpace.exp a) = a := by
   have hg : PowerSeries.aeval (R := S) ha (PowerSeries.exp S - 1) = NormedSpace.exp a - 1 := by
     rw [map_sub, map_one, exp_eq_aeval ha]
@@ -233,8 +241,8 @@ theorem exp_add (ha : IsTopologicallyNilpotent a) (hb : IsTopologicallyNilpotent
   simp only [Algebra.smul_def]
   ring
 
-/-- The logarithm turns products into sums: `log (u * v) = log u + log v` when `u - 1` and
-`v - 1` are topologically nilpotent. -/
+/-- The logarithm turns products into sums: $`\log (u \cdot v) = \log u + \log v` when $`u - 1` and
+$`v - 1` are topologically nilpotent. -/
 theorem log_mul (hu : IsTopologicallyNilpotent (u - 1)) (hv : IsTopologicallyNilpotent (v - 1)) :
     NormedSpace.log (u * v) = NormedSpace.log u + NormedSpace.log v := by
   rcases isEmpty_or_nonempty (Algebra ℚ S) with _ | ⟨⟨_⟩⟩
@@ -244,7 +252,8 @@ theorem log_mul (hu : IsTopologicallyNilpotent (u - 1)) (hv : IsTopologicallyNil
 end Functional
 
 variable [CompleteSpace S] {a : S} [Algebra ℚ S] in
-/-- For a topologically nilpotent `a`, the logarithm of `1 - a` is `-∑ₙ aⁿ⁺¹ / (n + 1)`. -/
+/-- For a topologically nilpotent {lean}`a`, the logarithm of $`1 - a` is
+$`-\sum_n a^{n+1} / (n + 1)`. -/
 theorem hasSum_log_one_sub (ha : IsTopologicallyNilpotent a) :
     HasSum (fun n : ℕ => -(((n + 1 : ℕ) : ℚ)⁻¹ • a ^ (n + 1))) (NormedSpace.log (1 - a)) := by
   have h := hasSum_log (u := 1 - a) (by rw [sub_sub_cancel_left]; exact ha.neg)
@@ -264,8 +273,9 @@ section Applications
 
 variable [T2Space S] [CompleteSpace S] {a u : S} [Algebra ℚ S]
 
-/-- A continuous derivation `D` differentiates the logarithm as `D (log u) = u⁻¹ * D u`, in the
-form `u * D (log u) = D u`, when `u - 1` is topologically nilpotent. -/
+/-- A continuous derivation {lean}`D` differentiates the logarithm as
+$`D(\log u) = u^{-1} \cdot D(u)`, in the form $`u \cdot D(\log u) = D(u)`, when $`u - 1` is
+topologically nilpotent. -/
 theorem mul_derivation_log {R : Type*} [CommSemiring R] [Algebra R S] (D : Derivation R S S)
     (hD : Continuous D) (hu : IsTopologicallyNilpotent (u - 1)) :
     u * D (NormedSpace.log u) = D u := by
@@ -292,9 +302,10 @@ theorem mul_derivation_log {R : Type*} [CommSemiring R] [Algebra R S] (D : Deriv
   nth_rw 1 [show u = 1 - -(u - 1) by ring]
   rw [hgeom.one_sub_mul_tsum_pow, one_mul, map_sub, Derivation.map_one_eq_zero, sub_zero]
 
-/-- **The exponential of an idempotent multiple.** For an idempotent `e` and a topologically
-nilpotent `a`, `exp (e a) = 1 + e (exp a - 1)`, since `(e a)ⁿ = e aⁿ` for `n ≥ 1`. So `e` cuts
-out the exponential of `a` on the summand `e S` and leaves `1` on the complementary summand. -/
+/-- *The exponential of an idempotent multiple.* For an idempotent {lean}`e` and a topologically
+nilpotent {lean}`a`, $`\exp(e(a)) = 1 + e(\exp a - 1)`, since $`(e a)^n = e a^n` for $`n \ge 1`. So
+{lean}`e` cuts out the exponential of {lean}`a` on the summand $`e S` and leaves $`1` on the
+complementary summand. -/
 theorem exp_mul_of_isIdempotentElem (ha : IsTopologicallyNilpotent a) {e : S}
     (he : IsIdempotentElem e) :
     NormedSpace.exp (e * a) = 1 + e * (NormedSpace.exp a - 1) := by
@@ -310,8 +321,8 @@ theorem exp_mul_of_isIdempotentElem (ha : IsTopologicallyNilpotent a) {e : S}
 end Applications
 
 variable [CompleteSpace S] {u : S} [Algebra ℚ S] in
-/-- A continuous ring homomorphism `ψ` commutes with the logarithm: `ψ (log u) = log (ψ u)` when
-`u - 1` is topologically nilpotent. -/
+/-- A continuous ring homomorphism {lean}`ψ` commutes with the logarithm:
+$`\psi(\log u) = \log(\psi(u))` when $`u - 1` is topologically nilpotent. -/
 theorem map_log {S' : Type*} [CommRing S'] [TopologicalSpace S'] [IsTopologicalRing S']
     [T2Space S'] [Algebra ℚ S']
     (hu : IsTopologicallyNilpotent (u - 1)) (ψ : S →+* S') (hψ : Continuous ψ) :
@@ -321,8 +332,8 @@ theorem map_log {S' : Type*} [CommRing S'] [TopologicalSpace S'] [IsTopologicalR
   exact tsum_congr fun k => by simp [map_rat_smul]
 
 variable [CompleteSpace S] {a : S} [Algebra ℚ S] in
-/-- A continuous ring homomorphism `ψ` commutes with the exponential: `ψ (exp a) = exp (ψ a)` when
-`a` is topologically nilpotent. -/
+/-- A continuous ring homomorphism {lean}`ψ` commutes with the exponential:
+$`\psi(\exp a) = \exp(\psi(a))` when {lean}`a` is topologically nilpotent. -/
 theorem map_exp {S' : Type*} [CommRing S'] [TopologicalSpace S'] [IsTopologicalRing S']
     [T2Space S'] [Algebra ℚ S'] (ha : IsTopologicallyNilpotent a) (ψ : S →+* S')
     (hψ : Continuous ψ) : ψ (NormedSpace.exp a) = NormedSpace.exp (ψ a) := by
@@ -332,8 +343,8 @@ theorem map_exp {S' : Type*} [CommRing S'] [TopologicalSpace S'] [IsTopologicalR
 
 variable [CompleteSpace S] {u v : S} in
 /-- Without separation, the logarithm turns products into sums up to topological
-indistinguishability: `log (u * v)` is inseparable from `log u + log v` when `u - 1` and `v - 1`
-are topologically nilpotent. -/
+indistinguishability: $`\log (u \cdot v)` is inseparable from $`\log u + \log v` when $`u - 1` and
+$`v - 1` are topologically nilpotent. -/
 theorem inseparable_log_mul (hu : IsTopologicallyNilpotent (u - 1))
     (hv : IsTopologicallyNilpotent (v - 1)) :
     Inseparable (NormedSpace.log (u * v)) (NormedSpace.log u + NormedSpace.log v) := by
@@ -361,8 +372,8 @@ theorem inseparable_log_mul (hu : IsTopologicallyNilpotent (u - 1))
   exact Ideal.Quotient.eq.mp heq
 
 variable [CompleteSpace S] {a : S} [Algebra ℚ S] in
-/-- For a multiset `s` of scalars, the logarithm of `∏_{μ ∈ s} (1 - μ a)` is
-`-∑ₖ (∑_{μ ∈ s} μᵏ⁺¹) aᵏ⁺¹ / (k + 1)`. -/
+/-- For a multiset {lean}`s` of scalars, the logarithm of $`\prod_{\mu \in s} (1 - \mu a)` is
+$`-\sum_k \left(\sum_{\mu \in s} \mu^{k+1}\right) a^{k+1} / (k + 1)`. -/
 theorem hasSum_log_prod_one_sub {K : Type*} [CommSemiring K] [Algebra K S]
     (ha : IsTopologicallyNilpotent a) (s : Multiset K) :
     HasSum (fun k : ℕ ↦ -(((k + 1 : ℕ) : ℚ)⁻¹ • ((s.map (· ^ (k + 1))).sum • a ^ (k + 1))))
@@ -382,9 +393,9 @@ end IsTopologicallyNilpotent
 
 variable [T2Space S] [CompleteSpace S]
 
-/-- **The exponential of a sum is the product of the exponentials.** If `f` has sum `a`, with all
-`f i` and `a` in an ideal `I` of topologically nilpotent elements, then `exp ∘ f` has product
-`exp a`. -/
+/-- *The exponential of a sum is the product of the exponentials.* If {lean}`f` has sum {lean}`a`,
+with all $`f(i)` and {lean}`a` in an ideal {lean}`I` of topologically nilpotent elements, then
+$`\exp \circ f` has product $`\exp a`. -/
 theorem HasSum.exp_of_mem_ideal {ι : Type*} {I : Ideal S}
     (hI : ∀ a ∈ I, IsTopologicallyNilpotent a) {f : ι → S} {a : S} (h : HasSum f a)
     (hf : ∀ i, f i ∈ I) (ha : a ∈ I) :
@@ -419,9 +430,9 @@ namespace Ideal
 
 variable [Algebra ℚ S] (I : Ideal S) (hI : ∀ a ∈ I, IsTopologicallyNilpotent a)
 
-/-- **Exponential and logarithm**: for an ideal `I` of topologically nilpotent elements, the
-exponential is an isomorphism from the additive group of `I` onto its principal unit group, with
-inverse the logarithm. -/
+/-- *Exponential and logarithm*: for an ideal {lean}`I` of topologically nilpotent elements, the
+exponential is an isomorphism from the additive group of {lean}`I` onto its principal unit group,
+with inverse the logarithm. -/
 def expMulEquiv : Multiplicative I ≃* I.principalUnitGroup where
   toFun a := ⟨⟨NormedSpace.exp (a.toAdd : S), NormedSpace.exp (-a.toAdd : S),
       by rw [← (hI _ a.toAdd.property).exp_add (hI _ (neg_mem a.toAdd.property)), add_neg_cancel,
@@ -435,21 +446,22 @@ def expMulEquiv : Multiplicative I ≃* I.principalUnitGroup where
   right_inv u := Subtype.ext (Units.ext (hI _ (mem_principalUnitGroup.1 u.property)).exp_log)
   map_mul' a b := Subtype.ext (Units.ext ((hI _ a.toAdd.property).exp_add (hI _ b.toAdd.property)))
 
-/-- `Ideal.expMulEquiv` sends `a` to the unit `exp a`. -/
+/-- {name}`Ideal.expMulEquiv` sends {lean}`a` to the unit $`\exp a`. -/
 @[simp]
 theorem coe_expMulEquiv_apply (a : I) :
     ((I.expMulEquiv hI (.ofAdd a) : Sˣ) : S) = NormedSpace.exp (a : S) :=
   (rfl)
 
-/-- The inverse of `Ideal.expMulEquiv` sends a unit `u` to `log u`. -/
+/-- The inverse of {name}`Ideal.expMulEquiv` sends a unit {lean}`u` to $`\log u`. -/
 @[simp]
 theorem coe_expMulEquiv_symm_apply (u : I.principalUnitGroup) :
     (((I.expMulEquiv hI).symm u).toAdd : S) = NormedSpace.log ((u : Sˣ) : S) :=
   (rfl)
 
 include hI in
-/-- The exponential turns integer multiples of logarithms into powers: for a principal unit `u`
-of an ideal of topologically nilpotent elements and an integer `n`, `exp (n • log u) = u ^ n`. -/
+/-- The exponential turns integer multiples of logarithms into powers: for a principal unit
+{lean}`u` of an ideal of topologically nilpotent elements and an integer {lean}`n`,
+$`\exp(n \cdot \log u) = u^n`. -/
 theorem exp_zsmul_log (u : I.principalUnitGroup) (n : ℤ) :
     NormedSpace.exp (n • NormedSpace.log ((u : Sˣ) : S)) =
       (((u ^ n : I.principalUnitGroup) : Sˣ) : S) := by

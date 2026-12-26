@@ -9,54 +9,58 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Order.Closure
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact exhaustions of open sets
 
 A sigma-compact open subset of a locally compact space has a monotone sequence of compact
 subsets that exhausts it in the sense that every compact subset lies in one of them
-(`IsOpen.exists_monotone_isCompact_subset_forall_isCompact_subset_exists_subset`).
+({forward}`IsOpen.exists_monotone_isCompact_subset_forall_isCompact_subset_exists_subset`).
 
-Conversely, compact subsets `Kₙ ⊆ U` of the ambient space with `Kₙ ⊆ interior Kₙ₊₁` that cover
-a subset `U` trace a compact exhaustion of the subspace `U` (`CompactExhaustion.subtype`); such
-a `U` is open (`TauCeti.isOpen_of_subset_interior_succ`). Each stage of a compact exhaustion is a
-compact space (`CompactExhaustion.compactSpace_apply`), and a point outside the stage `K (N + 1)`
-lies in a shell `K (n + 2) \ interior (K (n + 1))` with `N ≤ n`
-(`CompactExhaustion.exists_le_mem_diff_interior_of_notMem`).
+Conversely, compact subsets $`K_n \subseteq U` of the ambient space with
+$`K_n \subseteq \operatorname{interior}(K_{n+1})` that cover a subset $`U` trace a compact
+exhaustion of the subspace $`U` ({forward}`CompactExhaustion.subtype`); such a $`U` is open
+({forward}`TauCeti.isOpen_of_subset_interior_succ`). Each stage of a compact exhaustion is a compact
+space ({forward}`CompactExhaustion.compactSpace_apply`), and a point outside the stage $`K(N + 1)`
+lies in a shell $`K(n + 2) \setminus \operatorname{interior}(K(n + 1))` with $`N \le n`
+({forward}`CompactExhaustion.exists_le_mem_diff_interior_of_notMem`).
 
 In a weakly locally compact space every compact set has a σ-compact open neighborhood
-(`IsCompact.exists_isOpen_isSigmaCompact_superset`).
+({forward}`IsCompact.exists_isOpen_isSigmaCompact_superset`).
 
-In an R₁ space, a locally compact σ-compact open set is the union of an increasing sequence of
-open sets with compact closures inside it (`IsOpen.exists_iUnion_isOpen_isCompact_closure`).
-Both hypotheses on the open set are also necessary for such an exhaustion.
-For an open set `Ω` bundled as `Opens`, the same exhaustion covers the subspace `Ω`
-(`TopologicalSpace.Opens.exists_monotone_isCompact_closure_iUnion_eq`), can be chosen with the
-closure of each set inside the next
-(`TopologicalSpace.Opens.exists_isCompact_closure_subset_succ_iUnion_eq`), and then eventually
-contains every open set whose closure is compact and contained in `Ω`
-(`TopologicalSpace.Opens.exists_isCompact_closure_subset_succ_forall_exists_le`). An open set of a
-second-countable locally compact space, such as a proper pseudometric space, is locally compact
-and σ-compact: for `Ω : Opens X` the instance `TopologicalSpace.Opens.instLocallyCompactSpace`
-lets Lean find both there.
+In an R₁ space, a locally compact σ-compact open set is the union of an increasing sequence of open
+sets with compact closures inside it ({forward}`IsOpen.exists_iUnion_isOpen_isCompact_closure`).
+Both hypotheses on the open set are also necessary for such an exhaustion. For an open set $`\Omega`
+bundled as {forward_lean (ns := TopologicalSpace.Opens)}`Opens`, the same exhaustion covers the
+subspace $`\Omega` ({forward}`TopologicalSpace.Opens.exists_monotone_isCompact_closure_iUnion_eq`),
+can be chosen with the closure of each set inside the next
+({forward}`TopologicalSpace.Opens.exists_isCompact_closure_subset_succ_iUnion_eq`), and then
+eventually contains every open set whose closure is compact and contained in $`\Omega`
+({forward}`TopologicalSpace.Opens.exists_isCompact_closure_subset_succ_forall_exists_le`). An open
+set of a second-countable locally compact space, such as a proper pseudometric space, is locally
+compact and σ-compact: for $`\Omega` of type {name}`TopologicalSpace.Opens` $`X` the instance
+{name}`TopologicalSpace.Opens.instLocallyCompactSpace` lets Lean find both there.
 
 In a weakly locally compact σ-compact space, a closure operator on sets that preserves compactness
 admits a compact exhaustion by its closed sets
-(`ClosureOperator.exists_compactExhaustion_forall_isClosed`); for instance holomorphic hulls give
-exhaustions by holomorphically convex compact sets.
+({forward}`ClosureOperator.exists_compactExhaustion_forall_isClosed`); for instance holomorphic
+hulls give exhaustions by holomorphically convex compact sets.
 
-In a weakly locally compact σ-compact space the complements of a compact exhaustion form a
-countable basis of the cocompact filter (`Filter.isCountablyGenerated_cocompact`); in such a space
-that is also `R₁` the same holds for the coclosed-compact filter
-(`Filter.isCountablyGenerated_coclosedCompact`).
+In a weakly locally compact σ-compact space the complements of a compact exhaustion form a countable
+basis of the cocompact filter ({forward}`Filter.isCountablyGenerated_cocompact`); in such a space
+that is also $`R_1` the same holds for the coclosed-compact filter
+({forward}`Filter.isCountablyGenerated_coclosedCompact`).
 -/
 
 public section
 
 open Set
 
-/-- A sigma-compact open subset `Ω` of a locally compact space has a monotone sequence of
-compact subsets of `Ω` such that every compact subset of `Ω` lies in one of them. -/
+/-- A sigma-compact open subset {lean}`Ω` of a locally compact space has a monotone sequence of
+compact subsets of {lean}`Ω` such that every compact subset of {lean}`Ω` lies in one of them. -/
 theorem IsOpen.exists_monotone_isCompact_subset_forall_isCompact_subset_exists_subset
     {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     {Ω : Set X} [SigmaCompactSpace Ω] (hΩ : IsOpen Ω) :
@@ -73,8 +77,9 @@ theorem IsOpen.exists_monotone_isCompact_subset_forall_isCompact_subset_exists_s
     obtain ⟨m, hm⟩ := Kx.exists_superset_of_isCompact hK'
     exact ⟨m, fun x hx => ⟨⟨x, hKΩ hx⟩, hm hx, rfl⟩⟩
 
-/-- **Exhaustion of an open set.** In an R₁ space, a locally compact σ-compact open set `U` is the
-union of an increasing sequence of open sets `V n` whose closures are compact subsets of `U`. -/
+/-- *Exhaustion of an open set.* In an R₁ space, a locally compact σ-compact open set {lean}`U` is
+the union of an increasing sequence of open sets $`V(n)` whose closures are compact subsets of
+{lean}`U`. -/
 theorem IsOpen.exists_iUnion_isOpen_isCompact_closure {X : Type*} [TopologicalSpace X] [R1Space X]
     {U : Set X} [WeaklyLocallyCompactSpace U] [SigmaCompactSpace U] (hU : IsOpen U) :
     ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ (∀ n, IsCompact (closure (V n))) ∧
@@ -95,8 +100,9 @@ theorem IsOpen.exists_iUnion_isOpen_isCompact_closure {X : Type*} [TopologicalSp
 
 namespace TauCeti
 
-/-- A subset `U` covered by subsets `Kₙ ⊆ U` with `Kₙ ⊆ interior Kₙ₊₁` is open: it is the union of
-the interiors of the `Kₙ`. -/
+/-- A subset {lean}`U` covered by subsets $`K_n \subseteq U` with
+$`K_n \subseteq \operatorname{interior}(K_{n+1})` is open: it is the union of the interiors of the
+$`K_n`. -/
 theorem isOpen_of_subset_interior_succ {X : Type*} [TopologicalSpace X] {U : Set X}
     {K : ℕ → Set X} (hKU : ∀ n, K n ⊆ U) (hsub : ∀ n, K n ⊆ interior (K (n + 1)))
     (hcover : U ⊆ ⋃ n, K n) : IsOpen U := by
@@ -106,8 +112,10 @@ theorem isOpen_of_subset_interior_succ {X : Type*} [TopologicalSpace X] {U : Set
 
 end TauCeti
 
-/-- **A compact set has a σ-compact open neighborhood** in a weakly locally compact space: the
-union of compact sets `K = K₀ ⊆ interior K₁ ⊆ K₁ ⊆ interior K₂ ⊆ ⋯`. -/
+/-- *A compact set has a σ-compact open neighborhood* in a weakly locally compact space: the union
+of compact sets
+$`K = K_0 \subseteq \operatorname{interior}(K_1) \subseteq K_1 \subseteq \operatorname{interior}(K_2) \subseteq \cdots`.
+-/
 theorem IsCompact.exists_isOpen_isSigmaCompact_superset {X : Type*} [TopologicalSpace X]
     [WeaklyLocallyCompactSpace X] {K : Set X} (hK : IsCompact K) :
     ∃ U, IsOpen U ∧ IsSigmaCompact U ∧ K ⊆ U := by
@@ -125,8 +133,9 @@ variable {X : Type*} [TopologicalSpace X] (U : Set X) (K : ℕ → Set X)
   (hK : ∀ n, IsCompact (K n)) (hKU : ∀ n, K n ⊆ U) (hsub : ∀ n, K n ⊆ interior (K (n + 1)))
   (hcover : U ⊆ ⋃ n, K n)
 
-/-- Compact subsets `Kₙ ⊆ U` of the ambient space with `Kₙ ⊆ interior Kₙ₊₁` that cover `U` trace
-the compact exhaustion `n ↦ U ∩ Kₙ` of the subspace `U`. -/
+/-- Compact subsets $`K_n \subseteq U` of the ambient space with
+$`K_n \subseteq \operatorname{interior}(K_{n+1})` that cover {lean}`U` trace the compact exhaustion
+$`n \mapsto U \cap K_n` of the subspace {lean}`U`. -/
 -- The body is exposed so that its sets unfold to the preimages `Subtype.val ⁻¹' Kₙ`: pairs and
 -- chain complexes built from the exhaustion must agree with those built from these preimages up to
 -- definitional equality, as in the twisted relative chains of `U` and of `X`.
@@ -149,8 +158,8 @@ theorem subtype_apply (n : ℕ) :
 instance compactSpace_apply (K : CompactExhaustion X) (n : ℕ) : CompactSpace (K n) :=
   isCompact_iff_compactSpace.mp (K.isCompact n)
 
-/-- A point outside the stage `K (N + 1)` of a compact exhaustion lies in a shell
-`K (n + 2) \ interior (K (n + 1))` of some level `n ≥ N`. -/
+/-- A point outside the stage {lean}`K (N + 1)` of a compact exhaustion lies in a shell
+$`K(n + 2) \setminus \operatorname{interior}(K(n + 1))` of some level $`n \ge N`. -/
 theorem exists_le_mem_diff_interior_of_notMem (K : CompactExhaustion X) {x : X} {N : ℕ}
     (hx : x ∉ K (N + 1)) : ∃ n, N ≤ n ∧ x ∈ K (n + 2) \ interior (K (n + 1)) := by
   have hN : N + 1 < K.find x := not_le.1 (K.mem_iff_find_le.not.1 hx)
@@ -165,9 +174,10 @@ namespace ClosureOperator
 
 variable {X : Type*} [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [SigmaCompactSpace X]
 
-/-- In a weakly locally compact σ-compact space, a closure operator `c` on sets which sends compact
-sets to compact sets admits a compact exhaustion `K₀ ⊆ interior K₁ ⊆ K₁ ⊆ ⋯` of the space by
-closed sets of `c`, that is with `c (K n) = K n` for every `n`. -/
+/-- In a weakly locally compact σ-compact space, a closure operator {lean}`c` on sets which sends
+compact sets to compact sets admits a compact exhaustion
+$`K_0 \subseteq \operatorname{interior}(K_1) \subseteq K_1 \subseteq \cdots` of the space by closed
+sets of {lean}`c`, that is with $`c(K_n) = K_n` for every $`n`. -/
 theorem exists_compactExhaustion_forall_isClosed (c : ClosureOperator (Set X))
     (hc : ∀ K, IsCompact K → IsCompact (c K)) :
     ∃ K : CompactExhaustion X, ∀ n, c.IsClosed (K n) := by
@@ -199,9 +209,9 @@ namespace TopologicalSpace.Opens
 
 variable {X : Type*} [TopologicalSpace X] [R1Space X]
 
-/-- **Exhaustion of an open set by opens.** In an R₁ space, a locally compact σ-compact open set `Ω`
-is the union of an increasing sequence of open sets `V n` whose closures are compact
-subsets of `Ω`; the traces of the `V n` on the subspace `Ω` cover it. -/
+/-- *Exhaustion of an open set by opens.* In an R₁ space, a locally compact σ-compact open set
+{lean}`Ω` is the union of an increasing sequence of open sets $`V(n)` whose closures are compact
+subsets of {lean}`Ω`; the traces of the $`V(n)` on the subspace {lean}`Ω` cover it. -/
 theorem exists_monotone_isCompact_closure_iUnion_eq (Ω : Opens X) [WeaklyLocallyCompactSpace Ω]
     [SigmaCompactSpace Ω] :
     ∃ V : ℕ → Opens X, (∀ n, IsCompact (closure (V n : Set X))) ∧
@@ -212,10 +222,10 @@ theorem exists_monotone_isCompact_closure_iUnion_eq (Ω : Opens X) [WeaklyLocall
   simp only [← preimage_iUnion, Opens.coe_mk, hVU]
   exact Subtype.coe_preimage_self _
 
-/-- **Nested exhaustion of an open set.** In an R₁ space, a locally compact σ-compact open set `Ω`
-is the union of a sequence of open sets `V n` with compact closures, the closure of each
+/-- *Nested exhaustion of an open set.* In an R₁ space, a locally compact σ-compact open set
+{lean}`Ω` is the union of a sequence of open sets $`V(n)` with compact closures, the closure of each
 lying in the next. It is a subsequence of the exhaustion
-`TopologicalSpace.Opens.exists_monotone_isCompact_closure_iUnion_eq`. -/
+{name}`TopologicalSpace.Opens.exists_monotone_isCompact_closure_iUnion_eq`. -/
 theorem exists_isCompact_closure_subset_succ_iUnion_eq (Ω : Opens X) [WeaklyLocallyCompactSpace Ω]
     [SigmaCompactSpace Ω] :
     ∃ V : ℕ → Opens X, (∀ n, IsCompact (closure (V n : Set X))) ∧
@@ -239,10 +249,10 @@ theorem exists_isCompact_closure_subset_succ_iUnion_eq (Ω : Opens X) [WeaklyLoc
     (hVU.symm.subset.trans (iUnion_mono fun n => SetLike.coe_subset_coe.2 (hVmono (hle n))))⟩
   simpa only [Function.iterate_succ_apply'] using hgV (g^[n] 0)
 
-/-- **Nested exhaustion of an open set absorbing relatively compact opens.** In an R₁ space, a
-locally compact σ-compact open set `Ω` has an exhaustion by open sets `V n` with compact
-closures inside `Ω`, the closure of each lying in the next, such that every open set `W` whose
-closure is compact and contained in `Ω` lies in some `V n`. -/
+/-- *Nested exhaustion of an open set absorbing relatively compact opens.* In an R₁ space, a locally
+compact σ-compact open set {lean}`Ω` has an exhaustion by open sets $`V(n)` with compact closures
+inside {lean}`Ω`, the closure of each lying in the next, such that every open set $`W` whose closure
+is compact and contained in {lean}`Ω` lies in some $`V(n)`. -/
 theorem exists_isCompact_closure_subset_succ_forall_exists_le (Ω : Opens X)
     [WeaklyLocallyCompactSpace Ω] [SigmaCompactSpace Ω] :
     ∃ V : ℕ → Opens X, (∀ n, IsCompact (closure (V n : Set X))) ∧
@@ -278,7 +288,7 @@ instance isCountablyGenerated_cocompact : (cocompact X).IsCountablyGenerated := 
   rw [hK]
   infer_instance
 
-/-- In a weakly locally compact σ-compact `R₁` space the coclosed-compact filter is countably
+/-- In a weakly locally compact σ-compact $`R_1` space the coclosed-compact filter is countably
 generated, since it coincides with the cocompact filter. -/
 instance isCountablyGenerated_coclosedCompact [R1Space X] :
     (coclosedCompact X).IsCountablyGenerated := by

@@ -8,115 +8,126 @@ module
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Topology.Algebra.UniformRing
 public import TauCeti.Topology.Algebra.Star.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of uniform topological rings
 
-Results about `UniformSpace.Completion` as a ring: extensionality for continuous ring
+Results about {name}`UniformSpace.Completion` as a ring: extensionality for continuous ring
 homomorphisms, comparison across equal uniformities, the identification of a complete
 Hausdorff ring with its completion, and the ring and star structures on completions of nonunital
 rings.
 
-`UniformSpace.Completion.ringHom_ext_of_continuous` is `UniformSpace.Completion.ext` for ring
-homomorphisms: two continuous ring homomorphisms out of `Completion R` that agree after composing
-with the coercion from `R` are equal. `R` is a topological ring carrying a compatible uniform
-additive-group structure, and nothing more: neither `CompleteSpace` nor `T0Space` is required, and
-`R` need not be commutative. This extensionality principle lets consumers state uniqueness on
-the base ring instead of on the completion.
+{forward}`UniformSpace.Completion.ringHom_ext_of_continuous` is {name}`UniformSpace.Completion.ext`
+for ring homomorphisms: two continuous ring homomorphisms out of $`\operatorname{Completion}(R)`
+that agree after composing with the coercion from $`R` are equal. $`R` is a topological ring
+carrying a compatible uniform additive-group structure, and nothing more: neither
+{name}`CompleteSpace` nor {name}`T0Space` is required, and $`R` need not be commutative. This
+extensionality principle lets consumers state uniqueness on the base ring instead of on the
+completion.
 
 ## The completion of a complete separated ring is itself
 
-`UniformSpace.Completion.completeRingEquivSelf`: for a complete Hausdorff topological ring
-`S`, the extension of the identity is a ring isomorphism `UniformSpace.Completion S ≃+* S`.
-Its underlying function is that of the uniform bijection `UniformCompletion.completeEquivSelf`,
-and its inverse is the canonical map from `S` into its completion.
+{forward}`UniformSpace.Completion.completeRingEquivSelf`: for a complete Hausdorff topological ring
+$`S`, the extension of the identity is a ring isomorphism from {name}`UniformSpace.Completion` of
+$`S` to $`S`. Its underlying function is that of the uniform bijection
+{name (full := UniformSpace.Completion.UniformCompletion.completeEquivSelf)}`UniformCompletion.completeEquivSelf`,
+and its inverse is the canonical map from $`S` into its completion.
 
-The rest of the self-equivalence material is read off that identification. The isomorphism
-is uniformly continuous
-because `UniformCompletion.completeEquivSelf` is a uniform equivalence, and its inverse is
-uniformly continuous because it *is* the canonical map into the completion. Over a base ring
-`R` acting by *uniformly continuous* scalar multiplication the same map is `R`-linear, giving
-`UniformSpace.Completion.completeAlgEquivSelf`. Uniform continuity of the action is not a
-convenience: it is what makes the completion an `R`-algebra in the first place, since that is
-what `UniformSpace.Completion.algebra` requires.
+The rest of the self-equivalence material is read off that identification. The isomorphism is
+uniformly continuous because
+{name (full := UniformSpace.Completion.UniformCompletion.completeEquivSelf)}`UniformCompletion.completeEquivSelf`
+is a uniform equivalence, and its inverse is uniformly continuous because it _is_ the canonical map
+into the completion. Over a base ring $`R` acting by _uniformly continuous_ scalar multiplication
+the same map is $`R`-linear, giving {forward}`UniformSpace.Completion.completeAlgEquivSelf`. Uniform
+continuity of the action is not a convenience: it is what makes the completion an $`R`-algebra in
+the first place, since that is what {name}`UniformSpace.Completion.algebra` requires.
 
 ## Completions of nonunital rings and star structures
 
-Mathlib's `UniformSpace.Completion.ring` completes unital topological rings. Completions of
+Mathlib's {name}`UniformSpace.Completion.ring` completes unital topological rings. Completions of
 nonunital rings arise as soon as an algebra without unit is completed, for example the convolution
 algebra of compactly supported functions on a noncompact group. Following Mathlib's construction
 for rings, multiplication extends by continuity to the completion of any uniform space with a
-multiplication, `UniformSpace.Completion.instMul`, and the inclusion is multiplicative when
-multiplication is continuous, `UniformSpace.Completion.coe_mul'`. The axioms of a nonunital
+multiplication, {forward}`UniformSpace.Completion.instMul`, and the inclusion is multiplicative when
+multiplication is continuous, {forward}`UniformSpace.Completion.coe_mul'`. The axioms of a nonunital
 topological ring, and compatibility with scalars, pass to the completion. For a ring with unit
 the multiplication is Mathlib's.
 
 The star operation on the completion of a uniform additive group, and its star monoid and star
-module laws, are in `TauCeti.Topology.Algebra.Star.Completion`. For a nonunital topological ring
-with continuous star, the star ring law passes to the completion as well.
+module laws, are in {module}`TauCeti.Topology.Algebra.Star.Completion`. For a nonunital topological
+ring with continuous star, the star ring law passes to the completion as well.
 
 ## Comparison across equal uniformities
 
-`RingHom.completionCoe_comp_heq` compares the coercion for two *equal* uniformities on the same
-ring: following a fixed map by the coercion gives heterogeneously equal composites. It uses `HEq`
-because the completion types depend on their uniformities.
+{forward}`RingHom.completionCoe_comp_heq` compares the coercion for two _equal_ uniformities on the
+same ring: following a fixed map by the coercion gives heterogeneously equal composites. It uses
+{name}`HEq` because the completion types depend on their uniformities.
 
-`TauCeti.completionRingHom_heq_of_uniformSpace_eq` transports the characterization of a continuous
-ring homomorphism between completions across equal source and target uniformities. The completed
-rings may be noncommutative, and the fixed source of their structure maps may be a nonassociative
-semiring. `TauCeti.ringHom_flat_of_completion_heq` transports flatness across such a heterogeneous
-equality of maps, and `TauCeti.ringHom_flat_of_heq_of_uniformSpace_eq` gives the same transport for
-maps from a fixed commutative ring into completions.
+{forward}`TauCeti.completionRingHom_heq_of_uniformSpace_eq` transports the characterization of a
+continuous ring homomorphism between completions across equal source and target uniformities. The
+completed rings may be noncommutative, and the fixed source of their structure maps may be a
+nonassociative semiring. {forward}`TauCeti.ringHom_flat_of_completion_heq` transports flatness
+across such a heterogeneous equality of maps, and
+{forward}`TauCeti.ringHom_flat_of_heq_of_uniformSpace_eq` gives the same transport for maps from a
+fixed commutative ring into completions.
 
 ## Main definitions
 
-* `UniformSpace.Completion.completeRingEquivSelf`: the ring isomorphism
-  `UniformSpace.Completion S ≃+* S`.
-* `UniformSpace.Completion.completeAlgEquivSelf`: the same map as an `R`-algebra equivalence,
-  for a complete Hausdorff topological `R`-algebra `S` whose scalar multiplication by `R` is
-  uniformly continuous (`UniformContinuousConstSMul R S`).
-* `UniformSpace.Completion.mapAlgHom`: the `R`-algebra map of completions induced by a
-  continuous `R`-algebra map.
-* `UniformSpace.Completion.mapAlgEquiv`: the `R`-algebra isomorphism of completions induced by
-  an `R`-algebra isomorphism that is continuous in both directions.
+* {forward}`UniformSpace.Completion.completeRingEquivSelf`: the ring isomorphism
+  from {name}`UniformSpace.Completion` of $`S` to $`S`.
+* {forward}`UniformSpace.Completion.completeAlgEquivSelf`: the same map as an $`R`-algebra
+  equivalence, for a complete Hausdorff topological $`R`-algebra $`S` whose scalar multiplication by
+  $`R` is uniformly continuous ({name}`UniformContinuousConstSMul` for $`R` acting on $`S`).
+* {forward}`UniformSpace.Completion.mapAlgHom`: the $`R`-algebra map of completions induced by a
+  continuous $`R`-algebra map.
+* {forward}`UniformSpace.Completion.mapAlgEquiv`: the $`R`-algebra isomorphism of completions
+  induced by an $`R`-algebra isomorphism that is continuous in both directions.
 
 ## Main results
 
-* `RingHom.completionCoe_comp_heq`: equal uniformities on the codomain give heterogeneously equal
-  composites with the coercion into the completion.
-* `TauCeti.completionRingHom_heq_of_uniformSpace_eq`: compares continuous ring homomorphisms
-  between completions for equal source and target uniformities.
-* `TauCeti.ringHom_flat_of_completion_heq` and
-  `TauCeti.ringHom_flat_of_heq_of_uniformSpace_eq`: transport flatness across heterogeneous map
-  equalities between completions, or from a fixed ring into completions.
-* `UniformSpace.Completion.ringHom_ext_of_continuous`: two continuous ring homomorphisms out of
-  a completion that agree on the image of the coercion are equal.
-* `UniformSpace.Completion.continuous_mapRingEquiv` and
-  `UniformSpace.Completion.continuous_mapRingEquiv_symm`: the isomorphism of completions induced
-  by a topological ring isomorphism is continuous in both directions.
-* `UniformSpace.Completion.mapAlgHom_coe` and `UniformSpace.Completion.continuous_mapAlgHom`:
-  the algebra map of completions extends the given map and is continuous.
-* `UniformSpace.Completion.mapAlgHom_id` and `UniformSpace.Completion.mapAlgHom_comp`:
-  the lift of algebra maps to completions is functorial. The projection lemmas
-  `UniformSpace.Completion.toRingHom_mapAlgHom` and `UniformSpace.Completion.toAlgHom_mapAlgEquiv`
-  relate the lifts of ring maps, algebra maps and algebra isomorphisms.
-* `UniformSpace.Completion.mapAlgEquiv_coe` and `UniformSpace.Completion.continuous_mapAlgEquiv`:
-  the algebra isomorphism of completions extends the given isomorphism and is continuous.
-* `UniformSpace.Completion.mapAlgEquiv_symm` and
-  `UniformSpace.Completion.continuous_mapAlgEquiv_symm`: its inverse is the algebra isomorphism
-  induced by the inverse, and is continuous.
-* `UniformSpace.Completion.mapAlgEquiv_refl` and `UniformSpace.Completion.mapAlgEquiv_trans`:
-  the lift to completions is functorial; `UniformSpace.Completion.toRingEquiv_mapAlgEquiv`
-  identifies its underlying ring isomorphism with `UniformSpace.Completion.mapRingEquiv`.
-* `UniformSpace.Completion.coe_completeRingEquivSelf` and
-  `UniformSpace.Completion.coe_completeRingEquivSelf_symm`: the isomorphism is
-  `UniformCompletion.completeEquivSelf` and its inverse is the coercion into the completion.
-* `UniformSpace.Completion.instNonUnitalRing` and `UniformSpace.Completion.instStarRing`: the
-  completion of a nonunital topological ring is a nonunital ring, and a star ring when the star
-  operation is continuous.
-* `UniformSpace.Completion.uniformContinuous_completeRingEquivSelf` and
-  `UniformSpace.Completion.uniformContinuous_completeRingEquivSelf_symm`: both directions are
-  uniformly continuous, hence continuous by `UniformContinuous.continuous`.
+* {forward}`RingHom.completionCoe_comp_heq`: equal uniformities on the codomain give heterogeneously
+  equal composites with the coercion into the completion.
+* {forward}`TauCeti.completionRingHom_heq_of_uniformSpace_eq`: compares continuous ring
+  homomorphisms between completions for equal source and target uniformities.
+* {forward}`TauCeti.ringHom_flat_of_completion_heq` and
+  {forward}`TauCeti.ringHom_flat_of_heq_of_uniformSpace_eq`: transport flatness across heterogeneous
+  map equalities between completions, or from a fixed ring into completions.
+* {forward}`UniformSpace.Completion.ringHom_ext_of_continuous`: two continuous ring homomorphisms
+  out of a completion that agree on the image of the coercion are equal.
+* {forward}`UniformSpace.Completion.continuous_mapRingEquiv` and
+  {forward}`UniformSpace.Completion.continuous_mapRingEquiv_symm`: the isomorphism of completions
+  induced by a topological ring isomorphism is continuous in both directions.
+* {forward}`UniformSpace.Completion.mapAlgHom_coe` and
+  {forward}`UniformSpace.Completion.continuous_mapAlgHom`: the algebra map of completions extends
+  the given map and is continuous.
+* {forward}`UniformSpace.Completion.mapAlgHom_id` and
+  {forward}`UniformSpace.Completion.mapAlgHom_comp`: the lift of algebra maps to completions is
+  functorial. The projection lemmas {forward}`UniformSpace.Completion.toRingHom_mapAlgHom` and
+  {forward}`UniformSpace.Completion.toAlgHom_mapAlgEquiv` relate the lifts of ring maps, algebra
+  maps and algebra isomorphisms.
+* {forward}`UniformSpace.Completion.mapAlgEquiv_coe` and
+  {forward}`UniformSpace.Completion.continuous_mapAlgEquiv`: the algebra isomorphism of completions
+  extends the given isomorphism and is continuous.
+* {forward}`UniformSpace.Completion.mapAlgEquiv_symm` and
+  {forward}`UniformSpace.Completion.continuous_mapAlgEquiv_symm`: its inverse is the algebra
+  isomorphism induced by the inverse, and is continuous.
+* {forward}`UniformSpace.Completion.mapAlgEquiv_refl` and
+  {forward}`UniformSpace.Completion.mapAlgEquiv_trans`: the lift to completions is functorial;
+  {forward}`UniformSpace.Completion.toRingEquiv_mapAlgEquiv` identifies its underlying ring
+  isomorphism with {name}`UniformSpace.Completion.mapRingEquiv`.
+* {forward}`UniformSpace.Completion.coe_completeRingEquivSelf` and
+  {forward}`UniformSpace.Completion.coe_completeRingEquivSelf_symm`: the isomorphism is
+  {name (full := UniformSpace.Completion.UniformCompletion.completeEquivSelf)}`UniformCompletion.completeEquivSelf`
+  and its inverse is the coercion into the completion.
+* {forward}`UniformSpace.Completion.instNonUnitalRing` and
+  {forward}`UniformSpace.Completion.instStarRing`: the completion of a nonunital topological ring is
+  a nonunital ring, and a star ring when the star operation is continuous.
+* {forward}`UniformSpace.Completion.uniformContinuous_completeRingEquivSelf` and
+  {forward}`UniformSpace.Completion.uniformContinuous_completeRingEquivSelf_symm`: both directions
+  are uniformly continuous, hence continuous by {name}`UniformContinuous.continuous`.
 -/
 
 public section
@@ -125,13 +136,14 @@ namespace UniformSpace.Completion
 
 section Congr
 
-/-- **Following a fixed map by the coercion into a completion depends on the uniformity only
-through the instance.** For two equal uniformities on `S`, the composites
-`R →+* S → UniformSpace.Completion S` agree.
+/-- *Following a fixed map by the coercion into a completion depends on the uniformity only
+through the instance.* For two equal uniformities on {lean}`S`, the composites
+{lean}`R →+* S → UniformSpace.Completion S` agree.
 
-The conclusion is `HEq` rather than `=` because the type `UniformSpace.Completion S` mentions the
-uniformity on `S`, so the two composites do not share a codomain. A caller holding an equation
-between uniformities — rather than a defeq — is the intended consumer. -/
+The conclusion is {name}`HEq` rather than {name}`Eq` because the type
+{lean}`UniformSpace.Completion S` mentions the uniformity on {lean}`S`, so the two composites do not
+share a codomain. A caller holding an equation between uniformities — rather than a defeq — is the
+intended consumer. -/
 theorem _root_.RingHom.completionCoe_comp_heq {R S : Type*} [NonAssocSemiring R] [Ring S]
     (f : R →+* S)
     {u₁ u₂ : UniformSpace S} (hu : u₁ = u₂)
@@ -149,19 +161,19 @@ section Ext
 variable {R : Type*} [Ring R] [UniformSpace R] [IsTopologicalRing R] [IsUniformAddGroup R]
   {B : Type*} [NonAssocSemiring B] [TopologicalSpace B] [T2Space B]
 
-/-- The ring homomorphism `coeRingHom` is the coercion of `R` into its completion. -/
+/-- The ring homomorphism {name}`coeRingHom` is the coercion of {lean}`R` into its completion. -/
 @[simp]
 theorem coeRingHom_apply (a : R) : coeRingHom a = (a : Completion R) :=
   (rfl)
 
-/-- **Maps out of a completion are determined on the image of the coercion.** Two continuous
-ring homomorphisms `R̂ → B` into a non-associative semiring carrying a Hausdorff topology that
-agree after composing with `coeRingHom` are equal.
+/-- *Maps out of a completion are determined on the image of the coercion.* Two continuous ring
+homomorphisms $`\hat{R} \to B` into a non-associative semiring carrying a Hausdorff topology that
+agree after composing with {name}`coeRingHom` are equal.
 
-This is `UniformSpace.Completion.ext` packaged for ring homomorphisms: composing with `coeRingHom`
-is restriction along the coercion, and density of the image does the rest. Nothing is asked of `B`
-beyond a non-associative semiring structure and a Hausdorff topology — no compatibility between the
-two is used — and `R` need not be commutative. -/
+This is {name}`UniformSpace.Completion.ext` packaged for ring homomorphisms: composing with
+{name}`coeRingHom` is restriction along the coercion, and density of the image does the rest.
+Nothing is asked of {lean}`B` beyond a non-associative semiring structure and a Hausdorff topology —
+no compatibility between the two is used — and {lean}`R` need not be commutative. -/
 theorem ringHom_ext_of_continuous {g h : Completion R →+* B} (hg : Continuous g)
     (hh : Continuous h) (hcomp : g.comp coeRingHom = h.comp coeRingHom) : g = h :=
   DFunLike.ext' (ext hg hh fun x ↦ congrArg (fun k : R →+* B ↦ k x) hcomp)
@@ -174,7 +186,7 @@ variable {α β : Type*} [Ring α] [UniformSpace α] [IsTopologicalRing α] [IsU
   [Ring β] [UniformSpace β] [IsTopologicalRing β] [IsUniformAddGroup β]
 
 /-- The ring isomorphism of completions induced by a topological ring isomorphism is continuous:
-its underlying map is `UniformSpace.Completion.map`. -/
+its underlying map is {name}`UniformSpace.Completion.map`. -/
 @[fun_prop, continuity]
 theorem continuous_mapRingEquiv (f : α ≃+* β) (hf : Continuous f) (hf' : Continuous f.symm) :
     Continuous (mapRingEquiv f hf hf') :=
@@ -197,7 +209,7 @@ variable {R : Type*} [CommSemiring R]
   [Ring β] [UniformSpace β] [IsTopologicalRing β] [IsUniformAddGroup β]
   [Algebra R β] [UniformContinuousConstSMul R β]
 
-/-- A continuous `R`-algebra map induces an `R`-algebra map between the completions. -/
+/-- A continuous {lean}`R`-algebra map induces an {lean}`R`-algebra map between the completions. -/
 noncomputable def mapAlgHom (f : α →ₐ[R] β) (hf : Continuous f) :
     Completion α →ₐ[R] Completion β where
   toRingHom := mapRingHom (f : α →+* β) hf
@@ -205,7 +217,8 @@ noncomputable def mapAlgHom (f : α →ₐ[R] β) (hf : Continuous f) :
     rw [RingHom.toFun_eq_coe, algebraMap_def, algebraMap_def,
       mapRingHom_coe (f := (f : α →+* β)) hf, AlgHom.coe_toRingHom, f.commutes]
 
-/-- The ring homomorphism underlying `mapAlgHom f` is the completion of the underlying ring map. -/
+/-- The ring homomorphism underlying {lean}`mapAlgHom f` is the completion of the underlying ring
+map. -/
 @[simp]
 theorem toRingHom_mapAlgHom (f : α →ₐ[R] β) (hf : Continuous f) :
     (mapAlgHom f hf : Completion α →+* Completion β) = mapRingHom (f : α →+* β) hf :=
@@ -216,7 +229,7 @@ theorem coe_mapAlgHom (f : α →ₐ[R] β) (hf : Continuous f) :
     (mapAlgHom f hf : Completion α → Completion β) = Completion.map f :=
   (rfl)
 
-/-- The map of completions induced by `f` agrees with `f` on the original algebra. -/
+/-- The map of completions induced by {lean}`f` agrees with {lean}`f` on the original algebra. -/
 @[simp]
 theorem mapAlgHom_coe (f : α →ₐ[R] β) (hf : Continuous f) (a : α) :
     mapAlgHom f hf a = (f a : Completion β) := by
@@ -237,9 +250,9 @@ theorem mapAlgHom_id :
   apply AlgHom.toRingHom_injective
   simpa only [toRingHom_mapAlgHom, AlgHom.id_toRingHom] using (mapRingHom_id (α := α))
 
-/-- An `R`-algebra isomorphism `α ≃ₐ[R] β` between topological rings, continuous in both
-directions, lifts to an `R`-algebra isomorphism between their completions. Its underlying ring
-isomorphism is `UniformSpace.Completion.mapRingEquiv` (`toRingEquiv_mapAlgEquiv`). -/
+/-- An {lean}`R`-algebra isomorphism {lean}`α ≃ₐ[R] β` between topological rings, continuous in both
+directions, lifts to an {lean}`R`-algebra isomorphism between their completions. Its underlying ring
+isomorphism is {name}`UniformSpace.Completion.mapRingEquiv` ({forward}`toRingEquiv_mapAlgEquiv`). -/
 noncomputable def mapAlgEquiv (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm) :
     Completion α ≃ₐ[R] Completion β :=
   .ofCommutes (e := mapRingEquiv f.toRingEquiv (by rwa [AlgEquiv.coe_toRingEquiv])
@@ -247,7 +260,8 @@ noncomputable def mapAlgEquiv (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : C
     simp [mapRingEquiv_apply, algebraMap_def,
       map_coe (uniformContinuous_addMonoidHom_of_continuous (f := f) hf)]
 
-/-- The ring isomorphism underlying `mapAlgEquiv f` is `UniformSpace.Completion.mapRingEquiv`. -/
+/-- The ring isomorphism underlying {lean}`mapAlgEquiv f` is
+{name}`UniformSpace.Completion.mapRingEquiv`. -/
 @[simp]
 theorem toRingEquiv_mapAlgEquiv (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm) :
     (mapAlgEquiv f hf hf').toRingEquiv = mapRingEquiv f.toRingEquiv
@@ -255,7 +269,8 @@ theorem toRingEquiv_mapAlgEquiv (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' :
       (by rwa [AlgEquiv.toRingEquiv_symm, AlgEquiv.coe_toRingEquiv]) :=
   (rfl)
 
-/-- The algebra isomorphism of completions induced by `f` is `UniformSpace.Completion.map f`. -/
+/-- The algebra isomorphism of completions induced by {lean}`f` is
+{lean}`UniformSpace.Completion.map f`. -/
 theorem mapAlgEquiv_apply (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm)
     (x : Completion α) : mapAlgEquiv f hf hf' x = Completion.map f x := by
   rw [← AlgEquiv.coe_toRingEquiv (mapAlgEquiv f hf hf'), toRingEquiv_mapAlgEquiv,
@@ -268,22 +283,22 @@ theorem toAlgHom_mapAlgEquiv (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Co
   AlgHom.ext fun x ↦ by
     rw [AlgEquiv.coe_toAlgHom, mapAlgEquiv_apply, coe_mapAlgHom, AlgEquiv.coe_toAlgHom]
 
-/-- The inverse of the algebra isomorphism of completions induced by `f` is
-`UniformSpace.Completion.map f.symm`. -/
+/-- The inverse of the algebra isomorphism of completions induced by {lean}`f` is
+{lean}`UniformSpace.Completion.map f.symm`. -/
 theorem mapAlgEquiv_symm_apply (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm)
     (y : Completion β) : (mapAlgEquiv f hf hf').symm y = Completion.map f.symm y := by
   rw [← AlgEquiv.coe_toRingEquiv (mapAlgEquiv f hf hf').symm, AlgEquiv.symm_toRingEquiv,
     toRingEquiv_mapAlgEquiv, mapRingEquiv_symm_apply, AlgEquiv.toRingEquiv_symm,
     AlgEquiv.coe_toRingEquiv]
 
-/-- The inverse of the algebra isomorphism of completions induced by `f` is the one induced by
-`f.symm`. -/
+/-- The inverse of the algebra isomorphism of completions induced by {lean}`f` is the one induced by
+{lean}`f.symm`. -/
 @[simp]
 theorem mapAlgEquiv_symm (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm) :
     (mapAlgEquiv f hf hf').symm = mapAlgEquiv f.symm hf' (by rwa [AlgEquiv.symm_symm]) :=
   AlgEquiv.ext fun y ↦ by rw [mapAlgEquiv_symm_apply, mapAlgEquiv_apply]
 
-/-- The algebra isomorphism of completions induced by `f` extends `f`. -/
+/-- The algebra isomorphism of completions induced by {lean}`f` extends {lean}`f`. -/
 @[simp]
 theorem mapAlgEquiv_coe (f : α ≃ₐ[R] β) (hf : Continuous f) (hf' : Continuous f.symm) (a : α) :
     mapAlgEquiv f hf hf' a = (f a : Completion β) := by
@@ -346,7 +361,7 @@ section Mul
 variable {α : Type*} [UniformSpace α]
 
 /-- Multiplication on the completion: the extension by continuity of multiplication on the dense
-image of `α`. For a ring with unit it is Mathlib's `UniformSpace.Completion.mul`. -/
+image of {lean}`α`. For a ring with unit it is Mathlib's {name}`UniformSpace.Completion.mul`. -/
 instance instMul [Mul α] : Mul (Completion α) :=
   ⟨curry <| (isDenseInducing_coe.prodMap isDenseInducing_coe).extend ((↑) ∘ uncurry (· * ·))⟩
 
@@ -386,7 +401,7 @@ instance instNonUnitalNonAssocRing : NonUnitalNonAssocRing (Completion α) where
 /-- The completion of a nonunital topological ring is a topological ring. -/
 instance instIsTopologicalRing : IsTopologicalRing (Completion α) where
 
-/-- Scalars that associate with multiplication on `α` associate with it on the completion. -/
+/-- Scalars that associate with multiplication on {lean}`α` associate with it on the completion. -/
 instance instIsScalarTowerMul {R : Type*} [Monoid R] [DistribMulAction R α]
     [UniformContinuousConstSMul R α] [IsScalarTower R α α] :
     IsScalarTower R (Completion α) (Completion α) where
@@ -394,7 +409,7 @@ instance instIsScalarTowerMul {R : Type*} [Monoid R] [DistribMulAction R α]
     Completion.induction_on₂ a b (isClosed_eq (by fun_prop) (by fun_prop))
       fun a b => by simp only [smul_eq_mul, ← coe_smul, ← coe_mul', smul_mul_assoc]
 
-/-- Scalars that commute with multiplication on `α` commute with it on the completion. -/
+/-- Scalars that commute with multiplication on {lean}`α` commute with it on the completion. -/
 instance instSMulCommClassMul {R : Type*} [Monoid R] [DistribMulAction R α]
     [UniformContinuousConstSMul R α] [SMulCommClass R α α] :
     SMulCommClass R (Completion α) (Completion α) where
@@ -440,8 +455,8 @@ variable (S : Type*) [Ring S] [UniformSpace S] [IsTopologicalRing S] [IsUniformA
   [CompleteSpace S] [T0Space S]
 
 /-- The extension of the identity ring homomorphism and the uniform bijection
-`UniformCompletion.completeEquivSelf` are the same function: both are
-`UniformSpace.Completion.extension id`. -/
+{name}`UniformCompletion.completeEquivSelf` are the same function: both are
+{lean}`UniformSpace.Completion.extension (id : S → S)`. -/
 private theorem coe_extensionHom_id :
     ⇑(extensionHom (RingHom.id S) continuous_id) =
       ⇑(UniformCompletion.completeEquivSelf (α := S)) := (rfl)
@@ -452,33 +467,33 @@ noncomputable def completeRingEquivSelf : UniformSpace.Completion S ≃+* S :=
   RingEquiv.ofBijective (extensionHom (RingHom.id S) continuous_id)
     (coe_extensionHom_id S ▸ (UniformCompletion.completeEquivSelf (α := S)).bijective)
 
-/-- The isomorphism undoes the canonical inclusion: on an element of `S` regarded as an
+/-- The isomorphism undoes the canonical inclusion: on an element of {lean}`S` regarded as an
 element of the completion, it returns that element. -/
 @[simp]
 theorem completeRingEquivSelf_coe (a : S) :
     completeRingEquivSelf S (a : UniformSpace.Completion S) = a :=
   extensionHom_coe (RingHom.id S) continuous_id a
 
-/-- The inverse isomorphism **is** the canonical inclusion: it sends an element of `S` to
+/-- The inverse isomorphism *is* the canonical inclusion: it sends an element of {lean}`S` to
 itself, regarded as an element of the completion. -/
 @[simp]
 theorem completeRingEquivSelf_symm_apply (a : S) :
     (completeRingEquivSelf S).symm a = (a : UniformSpace.Completion S) :=
   (RingEquiv.symm_apply_eq _).mpr (completeRingEquivSelf_coe S a).symm
 
-/-- The isomorphism **is** the uniform bijection `UniformCompletion.completeEquivSelf`, as a
-function: both are `UniformSpace.Completion.extension id`. -/
+/-- The isomorphism *is* the uniform bijection {name}`UniformCompletion.completeEquivSelf`, as a
+function: both are {lean}`UniformSpace.Completion.extension (id : S → S)`. -/
 theorem coe_completeRingEquivSelf :
     ⇑(completeRingEquivSelf S) = ⇑(UniformCompletion.completeEquivSelf (α := S)) :=
   coe_extensionHom_id S
 
-/-- The inverse isomorphism **is** the canonical map into the completion, as a function. -/
+/-- The inverse isomorphism *is* the canonical map into the completion, as a function. -/
 theorem coe_completeRingEquivSelf_symm :
     ⇑(completeRingEquivSelf S).symm = ((↑) : S → UniformSpace.Completion S) :=
   funext (completeRingEquivSelf_symm_apply S)
 
 /-- The isomorphism is uniformly continuous: it is the uniform bijection
-`UniformCompletion.completeEquivSelf`. -/
+{name}`UniformCompletion.completeEquivSelf`. -/
 theorem uniformContinuous_completeRingEquivSelf :
     UniformContinuous ⇑(completeRingEquivSelf S) :=
   coe_completeRingEquivSelf S ▸ (UniformCompletion.completeEquivSelf (α := S)).uniformContinuous
@@ -493,17 +508,18 @@ section Algebra
 
 variable (R : Type*) [CommSemiring R] [Algebra R S] [UniformContinuousConstSMul R S]
 
-/-- For a complete Hausdorff topological `R`-algebra `S` whose scalar multiplication by `R` is
-uniformly continuous (`UniformContinuousConstSMul R S`, which is what gives the completion its
-`R`-algebra structure), the extension of the identity is an `R`-algebra equivalence from the
-completion: `completeRingEquivSelf` is `R`-linear, since it fixes the image of `R`. -/
+/-- For a complete Hausdorff topological {lean}`R`-algebra {lean}`S` whose scalar multiplication by
+{lean}`R` is uniformly continuous ({lean}`UniformContinuousConstSMul R S`, which is what gives the
+completion its {lean}`R`-algebra structure), the extension of the identity is an {lean}`R`-algebra
+equivalence from the completion: {name}`completeRingEquivSelf` is {lean}`R`-linear, since it fixes
+the image of {lean}`R`. -/
 noncomputable def completeAlgEquivSelf : UniformSpace.Completion S ≃ₐ[R] S :=
   AlgEquiv.ofCommutes (e := completeRingEquivSelf S) fun r ↦ by
     rw [algebraMap_def]
     exact completeRingEquivSelf_coe S _
 
-/-- The algebra equivalence has the same underlying map as the ring isomorphism, so `simp`
-normalises the `R`-algebra bundling onto the ring one. -/
+/-- The algebra equivalence has the same underlying map as the ring isomorphism, so {tactic}`simp`
+normalises the {lean}`R`-algebra bundling onto the ring one. -/
 @[simp]
 theorem coe_completeAlgEquivSelf :
     ⇑(completeAlgEquivSelf S R) = ⇑(completeRingEquivSelf S) := (rfl)
@@ -591,11 +607,12 @@ theorem ringHom_flat_of_completion_heq
   -- With both uniformities identified, the completion ring structures also agree.
   exact fun _ _ hf hflat ↦ hf.eq ▸ hflat
 
-/-- Flatness of a ring homomorphism from `A` into a completion passes across a heterogeneous
+/-- Flatness of a ring homomorphism from {lean}`A` into a completion passes across a heterogeneous
 equality with a ring homomorphism into the completion for an equal uniformity. This is the
-fixed-source form of `TauCeti.ringHom_flat_of_completion_heq`: `A` keeps its ring structure, and
-only the uniformity of `S`, hence its completion, varies. For instance, it compares the canonical
-maps from `A` into two completions of a localisation `S` whose uniformities agree. -/
+fixed-source form of {name}`TauCeti.ringHom_flat_of_completion_heq`: {lean}`A` keeps its ring
+structure, and only the uniformity of {lean}`S`, hence its completion, varies. For instance, it
+compares the canonical maps from {lean}`A` into two completions of a localisation {lean}`S` whose
+uniformities agree. -/
 theorem ringHom_flat_of_heq_of_uniformSpace_eq {A S : Type*} [CommRing A] [CommRing S]
     {u₁ u₂ : UniformSpace S} (hu : u₂ = u₁) (g₁ : @IsUniformAddGroup S u₁ _)
     (g₂ : @IsUniformAddGroup S u₂ _) (t₁ : @IsTopologicalRing S u₁.toTopologicalSpace _)

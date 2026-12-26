@@ -7,19 +7,27 @@ module
 
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Basic
 public import TauCeti.Topology.FiberBundle.MapFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological principal Hopf bundle
 
-The Hopf projection `mk n` from the unit sphere of `ℂⁿ⁺¹` to `CPⁿ` is a principal
-`Circle`-bundle for the right action `v · u = u • v`. The atlas `hopfAtlas` uses the
-standard affine Hopf charts `hopfTrivialization` (Hatcher, *Algebraic Topology*, §4.2,
-Example 4.45). The construction `MapFiber.Atlas.principalBundle` equips the native fibres
-of `mk n` with the principal-bundle structure `hopfPrincipalBundle`. Open the scope
-`TauCeti.ComplexProjectiveSpace` to use the bundle and action instances.
+The Hopf projection {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk n` from the unit sphere
+of $`\mathbb{C}^{n+1}` to $`\mathrm{CP}^n` is a principal {name}`Circle`-bundle for the right action
+$`v \cdot u = u \cdot v`. The atlas
+{forward (full := TauCeti.ComplexProjectiveSpace.hopfAtlas)}`hopfAtlas` uses the standard affine
+Hopf charts {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`hopfTrivialization` (Hatcher,
+_Algebraic Topology_, §4.2, Example 4.45). The construction
+{name (full := TauCeti.MapFiber.Atlas.principalBundle)}`MapFiber.Atlas.principalBundle` equips the
+native fibres of {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk n` with the
+principal-bundle structure
+{forward (full := TauCeti.ComplexProjectiveSpace.hopfPrincipalBundle)}`hopfPrincipalBundle`. Open
+the scope {name}`TauCeti.ComplexProjectiveSpace` to use the bundle and action instances.
 
-`Circle` unfolds to the carrier of `Submonoid.unitSphere ℂ`, namely `sphere (0 : ℂ) 1`.
-The atlas and the right action use this same subtype.
+{name}`Circle` unfolds to the carrier of {lean}`Submonoid.unitSphere ℂ`, namely
+$`\operatorname{sphere}(0 : \mathbb{C}, 1)`. The atlas and the right action use this same subtype.
 -/
 
 public noncomputable section
@@ -46,11 +54,11 @@ theorem hopfAtlas_charts (n : ℕ) :
   MapFiber.Atlas.charts_ofSet _ _
 
 /-- The right circle action on the Hopf sphere is the unit sphere action, using the
-definitional equality of `Circle` with `sphere (0 : ℂ) 1`. -/
+definitional equality of {name}`Circle` with {lean}`sphere (0 : ℂ) 1`. -/
 scoped instance hopfRightAction : MulAction Circleᵐᵒᵖ Sph :=
   inferInstanceAs (MulAction (sphere (0 : ℂ) 1)ᵐᵒᵖ Sph)
 
-/-- Right multiplication by `u` on the Hopf sphere is scalar multiplication by `u`. -/
+/-- Right multiplication by {lean}`u` on the Hopf sphere is scalar multiplication by {lean}`u`. -/
 @[simp]
 theorem hopfRightAction_op_smul (u : Circle) (v : Sph) : op u • v = u • v := by
   let c : sphere (0 : ℂ) 1 := u

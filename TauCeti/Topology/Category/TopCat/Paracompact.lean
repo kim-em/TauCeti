@@ -9,11 +9,13 @@ public import TauCeti.Topology.Category.TopCat.Lindelof
 public import TauCeti.Topology.Category.TopCat.Normal
 public import TauCeti.Topology.Compactness.Paracompact
 
+set_option doc.verso true
+
 /-!
 # Paracompact sequential colimits
 
 A sequence of normal T1 Lindelöf spaces joined by closed embeddings has a paracompact
-colimit in `TopCat`. The colimit carries the actual final topology, with no change of topology
+colimit in {name}`TopCat`. The colimit carries the actual final topology, with no change of topology
 or local compactness assumption. This supplies paracompactness for spaces constructed by
 successive closed attachments once their stages are known to be normal T1 and Lindelöf.
 

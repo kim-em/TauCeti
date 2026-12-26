@@ -8,37 +8,40 @@ module
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Compact.Basic
 public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.SpecialOrthogonal
 import TauCeti.LinearAlgebra.QuadraticForm.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of special orthogonal groups over local fields
 
-The special orthogonal group of an anisotropic quadratic form on a finite-dimensional space
-over a locally compact nontrivially normed field is compact, with the canonical topology on
-linear automorphisms. If the radical is trivial, the converse holds as well. Thus, for a form
-with trivial radical, compactness of `SO(Q)` over `ℚ_p` is equivalent to anisotropy, and for a
-nondegenerate real form it is equivalent to definiteness.
-The real formulation is in `OrthogonalGroup.Real`.
+The special orthogonal group of an anisotropic quadratic form on a finite-dimensional space over a
+locally compact nontrivially normed field is compact, with the canonical topology on linear
+automorphisms. If the radical is trivial, the converse holds as well. Thus, for a form with trivial
+radical, compactness of $`\operatorname{SO}(Q)` over $`\mathbb{Q}_p` is equivalent to anisotropy,
+and for a nondegenerate real form it is equivalent to definiteness. The real formulation is in
+the companion file on the real orthogonal group.
 
 The trivial-radical hypothesis in the converse is necessary: the zero form on a one-dimensional
 space has trivial special orthogonal group, but is isotropic. Neither the sufficient condition
 nor the criterion requires an assumption on the characteristic of the field. Both include
 dimension zero.
 
-The compactness implication uses the closed inclusion of `SO(Q)` into `O(Q)`. The converse
-uses the unbounded split torus in the special orthogonal group of an isotropic space with
-trivial radical. This noncompactness result needs neither local compactness nor a condition on `2`.
+The compactness implication uses the closed inclusion of $`\operatorname{SO}(Q)` into $`O(Q)`. The
+converse uses the unbounded split torus in the special orthogonal group of an isotropic space with
+trivial radical. This noncompactness result needs neither local compactness nor a condition on $`2`.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.not_isCompact_specialOrthogonalGroup`: the special orthogonal group of
-  an isotropic form with trivial radical is not compact.
-* `TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup`: anisotropy implies compactness.
-* `TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup_iff`: for a form with trivial radical,
-  compactness is equivalent to anisotropy.
+* {forward}`TauCeti.QuadraticMap.not_isCompact_specialOrthogonalGroup`: the special orthogonal group
+  of an isotropic form with trivial radical is not compact.
+* {forward}`TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup`: anisotropy implies compactness.
+* {forward}`TauCeti.QuadraticMap.isCompact_specialOrthogonalGroup_iff`: for a form with trivial
+  radical, compactness is equivalent to anisotropy.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43.
 -/
 
 public section

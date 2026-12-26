@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of valuation-preserving ring endomorphisms
 
 A ring endomorphism of a valued ring that preserves the valuation is continuous for the valuation
-topology (`Valued.continuous_of_valuation_eq`).
+topology ({forward}`Valued.continuous_of_valuation_eq`).
 -/
 
 public section

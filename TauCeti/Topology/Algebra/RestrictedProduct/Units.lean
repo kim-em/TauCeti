@@ -10,38 +10,42 @@ public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 public import Mathlib.Topology.Algebra.RestrictedProduct.Units
 
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology on the units of a restricted product
 
-Let `R i` be topological monoids with submonoids `B i`. Mathlib's `RestrictedProduct.unitsEquiv`
-identifies, as groups, the units of the restricted product `Πʳ i, [R i, B i]` with the restricted
-product `Πʳ i, [(R i)ˣ, (B i)ˣ]` of the unit groups. The two sides carry natural topologies: the
-units of a topological monoid have the topology induced by `x ↦ (x, x⁻¹)`, while the restricted
-product of the unit groups has its restricted-product topology, built from the units topologies of
-the factors. This file shows that these topologies agree for the cofinite filter of indices when
-every `B i` is open, so that `RestrictedProduct.unitsEquiv` is then an isomorphism of topological
-groups. The inverse comparison map is continuous for every filter of indices, with no openness
-assumption.
+Let $`R(i)` be topological monoids with submonoids $`B(i)`. Mathlib's
+{name}`RestrictedProduct.unitsEquiv` identifies, as groups, the units of the restricted product
+$`\Pi^r i, [R i, B i]` with the restricted product $`\Pi^r i, [(R i)^x, (B i)^x]` of the unit
+groups. The two sides carry natural topologies: the units of a topological monoid have the topology
+induced by $`x \mapsto (x, x^{-1})`, while the restricted product of the unit groups has its
+restricted-product topology, built from the units topologies of the factors. This file shows that
+these topologies agree for the cofinite filter of indices when every $`B(i)` is open, so that
+{name}`RestrictedProduct.unitsEquiv` is then an isomorphism of topological groups. The inverse
+comparison map is continuous for every filter of indices, with no openness assumption.
 
 For the finite adele ring of a Dedekind domain this is the statement that the topology of the
 finite ideles, as units of the finite adeles, is the restricted-product topology of the local unit
-groups `K_vˣ` with respect to the local integral units `𝒪_vˣ`.
+groups $`K_v^x` with respect to the local integral units $`\mathcal{O}_v^x`.
 
 ## Main results
 
-* `RestrictedProduct.continuous_unitsEquiv`: for the cofinite filter of indices, the comparison
-  map from the units of the restricted product to the restricted product of the units is
-  continuous when every `B i` is open.
-* `RestrictedProduct.continuous_unitsEquiv_symm`: its inverse is continuous, for every filter of
-  indices and arbitrary submonoids `B i`.
-* `ContinuousMulEquiv.restrictedProductUnits`: the resulting isomorphism of topological groups
-  `(Πʳ i, [R i, B i])ˣ ≃ₜ* Πʳ i, [(R i)ˣ, (B i)ˣ]` (cofinite filter, every `B i` open).
+* {forward}`RestrictedProduct.continuous_unitsEquiv`: for the cofinite filter of indices, the
+  comparison map from the units of the restricted product to the restricted product of the units is
+  continuous when every $`B(i)` is open.
+* {forward}`RestrictedProduct.continuous_unitsEquiv_symm`: its inverse is continuous, for every
+  filter of indices and arbitrary submonoids $`B(i)`.
+* {forward}`ContinuousMulEquiv.restrictedProductUnits`: the resulting isomorphism of topological
+  groups $`(\Pi^r i, [R(i), B(i)])^x \simeq_{t*} \Pi^r i, [(R(i))^x, (B(i))^x]` (cofinite filter,
+  every $`B(i)` open).
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* A. Weil, *Basic Number Theory*, Chapter IV, §3.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* A. Weil, _Basic Number Theory_, Chapter IV, §3.
 -/
 
 public section
@@ -70,9 +74,9 @@ theorem continuous_unitsEquiv_symm {𝓕 : Filter ι} :
       mapAlong_continuous (fun i ↦ (R i)ˣ) R id tendsto_id _ hinv fun _ ↦
         Units.continuous_coe_inv⟩
 
-/-- **The units topology of a restricted product is the restricted-product topology of the unit
-groups**, when every `B i` is open: the comparison map `RestrictedProduct.unitsEquiv` from the
-units of `Πʳ i, [R i, B i]` to `Πʳ i, [(R i)ˣ, (B i)ˣ]` is continuous. -/
+/-- *The units topology of a restricted product is the restricted-product topology of the unit
+groups*, when every $`B(i)` is open: the comparison map {name}`RestrictedProduct.unitsEquiv` from
+the units of {lean}`Πʳ i, [R i, B i]` to $`\Pi^r i, [(R i)^x, (B i)^x]` is continuous. -/
 theorem continuous_unitsEquiv (hB : ∀ i, IsOpen (B i : Set (R i))) :
     Continuous (unitsEquiv R (B := B) (𝓕 := cofinite)) := by
   -- We check continuity at each `x`, by restricting to an open neighbourhood of `x` on which the
@@ -108,9 +112,9 @@ variable {ι : Type*} {R : ι → Type*} [∀ i, Monoid (R i)] [∀ i, Topologic
 variable {S : ι → Type*} [∀ i, SetLike (S i) (R i)] [∀ i, SubmonoidClass (S i) (R i)]
 variable {B : ∀ i, S i}
 
-/-- **The units of a restricted product are the restricted product of the units**, as
-topological groups: when every `B i` is open, `RestrictedProduct.unitsEquiv` is a homeomorphism
-from the units of `Πʳ i, [R i, B i]`, with the units topology, to `Πʳ i, [(R i)ˣ, (B i)ˣ]`, with
+/-- *The units of a restricted product are the restricted product of the units*, as topological
+groups: when every $`B(i)` is open, {name}`RestrictedProduct.unitsEquiv` is a homeomorphism from the
+units of {lean}`Πʳ i, [R i, B i]`, with the units topology, to $`\Pi^r i, [(R i)^x, (B i)^x]`, with
 the restricted-product topology of the units topologies. -/
 noncomputable def restrictedProductUnits (hB : ∀ i, IsOpen (B i : Set (R i))) :
     (Πʳ i, [R i, B i])ˣ ≃ₜ* Πʳ i, [(R i)ˣ, (Submonoid.ofClass (B i)).units] where
@@ -118,28 +122,29 @@ noncomputable def restrictedProductUnits (hB : ∀ i, IsOpen (B i : Set (R i))) 
   continuous_toFun := RestrictedProduct.continuous_unitsEquiv hB
   continuous_invFun := RestrictedProduct.continuous_unitsEquiv_symm
 
-/-- The underlying group isomorphism of `ContinuousMulEquiv.restrictedProductUnits` is
-`RestrictedProduct.unitsEquiv`. -/
+/-- The underlying group isomorphism of {name}`ContinuousMulEquiv.restrictedProductUnits` is
+{name}`RestrictedProduct.unitsEquiv`. -/
 @[simp]
 theorem toMulEquiv_restrictedProductUnits (hB : ∀ i, IsOpen (B i : Set (R i))) :
     (restrictedProductUnits hB : (Πʳ i, [R i, B i])ˣ ≃* _) = RestrictedProduct.unitsEquiv R :=
   (rfl)
 
-/-- `ContinuousMulEquiv.restrictedProductUnits` is computed by `RestrictedProduct.unitsEquiv`. -/
+/-- {name}`ContinuousMulEquiv.restrictedProductUnits` is computed by
+{name}`RestrictedProduct.unitsEquiv`. -/
 theorem restrictedProductUnits_apply (hB : ∀ i, IsOpen (B i : Set (R i)))
     (x : (Πʳ i, [R i, B i])ˣ) :
     restrictedProductUnits hB x = RestrictedProduct.unitsEquiv R x :=
   (rfl)
 
-/-- The coordinates of the image of a unit under `ContinuousMulEquiv.restrictedProductUnits` are
-the coordinates of that unit. -/
+/-- The coordinates of the image of a unit under {name}`ContinuousMulEquiv.restrictedProductUnits`
+are the coordinates of that unit. -/
 @[simp]
 theorem coe_restrictedProductUnits_apply (hB : ∀ i, IsOpen (B i : Set (R i)))
     (x : (Πʳ i, [R i, B i])ˣ) (i : ι) :
     (restrictedProductUnits hB x i : R i) = (x : Πʳ i, [R i, B i]) i :=
   (rfl)
 
-/-- The coordinates of the unit attached by `ContinuousMulEquiv.restrictedProductUnits` to a
+/-- The coordinates of the unit attached by {name}`ContinuousMulEquiv.restrictedProductUnits` to a
 restricted family of units are the given units. -/
 @[simp]
 theorem restrictedProductUnits_symm_apply_apply (hB : ∀ i, IsOpen (B i : Set (R i)))

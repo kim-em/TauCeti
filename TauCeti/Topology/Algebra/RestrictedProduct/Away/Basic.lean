@@ -8,38 +8,44 @@ module
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.Topology.Algebra.RestrictedProduct.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Left
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted products of groups away from a set of indices
 
 This file names the restricted product of a family of groups relative to a family of reference
-subgroups over the indices outside a set `S`. This is the shape in which restricted products
+subgroups over the indices outside a set $`S`. This is the shape in which restricted products
 appear when the local groups at a finite set of places are set apart from the rest of an adelic
 group: the finite adelic points away from a finite set of places.
 
 It then constructs the restriction homomorphism from the restricted product to the restricted
-product away from `S`, which forgets the coordinates indexed by `S`. This is Mathlib's
-`RestrictedProduct.mapAlongMonoidHom` along the inclusion `{i // i ∉ S} → ι`, which carries the
-cofinite filter to the cofinite filter because it is injective. Its coordinate formula, its
-continuity for every reference family, and its compatibility with nested index sets are the
-facts the decomposition `awayDecomposition` of a restricted product along a finite set of indices
-needs.
+product away from $`S`, which forgets the coordinates indexed by $`S`. This is Mathlib's
+{name}`RestrictedProduct.mapAlongMonoidHom` along the inclusion $`\{i \mid i \notin S\} \to \iota`,
+which carries the cofinite filter to the cofinite filter because it is injective. Its coordinate
+formula, its continuity for every reference family, and its compatibility with nested index sets are
+the facts the decomposition {forward}`TauCeti.awayDecomposition` of a restricted product along a
+finite set of indices needs.
 
-No finiteness of `S` is assumed anywhere: the away-`S` restricted product and the restriction to
+No finiteness of $`S` is assumed anywhere: the away-$`S` restricted product and the restriction to
 it make sense for every set of indices.
 
-When `S` is empty, `awayEmptyEquiv` is the canonical reindexing to the original restricted
-product, with inverse `restrictAway ∅`. Both directions are continuous for every reference family;
-`awayEmptyContinuousMulEquiv` packages them as an isomorphism of topological groups. Its additive
-counterpart is `addAwayEmptyContinuousAddEquiv`.
+When $`S` is empty, {forward (full := TauCeti.awayEmptyEquiv)}`awayEmptyEquiv` is the canonical
+reindexing to the original restricted product, with inverse {forward}`TauCeti.restrictAway` at
+$`S = \emptyset`. Both directions are continuous for every reference family;
+{forward (full := TauCeti.awayEmptyContinuousMulEquiv)}`awayEmptyContinuousMulEquiv` packages them
+as an isomorphism of topological groups. Its additive counterpart is
+{forward (full := TauCeti.addAwayEmptyContinuousAddEquiv)}`addAwayEmptyContinuousAddEquiv`.
 
-Everything here is also stated for additive groups (`RestrictedProductAddGroupAway`,
-`addRestrictAway`, …).
+Everything here is also stated for additive groups
+({forward (full := TauCeti.RestrictedProductAddGroupAway)}`RestrictedProductAddGroupAway`,
+{forward (full := TauCeti.addRestrictAway)}`addRestrictAway`, …).
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -54,28 +60,28 @@ universe u v
 variable {ι : Type u} {G : ι → Type v}
 variable [∀ i, Group (G i)]
 
-/-- The restricted product of `G` relative to `U` over the indices **outside** `S`. This is
-`RestrictedProductGroup` at the index type `{i // i ∉ S}`; no finiteness of `S` is needed to form
-it. -/
-@[to_additive /-- The restricted product of the family of additive groups `G` relative to `U` over
-the indices **outside** `S`. This is `RestrictedProductAddGroup` at the index type
-`{i // i ∉ S}`; no finiteness of `S` is needed to form it. -/]
+/-- The restricted product of {lean}`G` relative to {lean}`U` over the indices *outside* {lean}`S`.
+This is {name}`RestrictedProductGroup` at the index type {lean}`{i // i ∉ S}`; no finiteness of
+{lean}`S` is needed to form it. -/
+@[to_additive /-- The restricted product of the family of additive groups {lean}`G` relative to
+{lean}`U` over the indices *outside* {lean}`S`. This is {name}`RestrictedProductAddGroup` at the
+index type {lean}`{i // i ∉ S}`; no finiteness of {lean}`S` is needed to form it. -/]
 abbrev RestrictedProductGroupAway (S : Set ι) (U : ∀ i, Subgroup (G i)) :=
   RestrictedProductGroup fun i : {i // i ∉ S} ↦ U i.val
 
-/-- Restriction of a restricted product to the indices outside `S`, forgetting the coordinates
-indexed by `S`. -/
+/-- Restriction of a restricted product to the indices outside {lean}`S`, forgetting the coordinates
+indexed by {lean}`S`. -/
 @[to_additive addRestrictAway /-- Restriction of a restricted product of additive groups to the
-indices outside `S`, forgetting the coordinates indexed by `S`. -/]
+indices outside {lean}`S`, forgetting the coordinates indexed by {lean}`S`. -/]
 def restrictAway (S : Set ι) (U : ∀ i, Subgroup (G i)) :
     RestrictedProductGroup U →* RestrictedProductGroupAway S U :=
   RestrictedProduct.mapAlongMonoidHom G (fun i : {i // i ∉ S} ↦ G i.val) Subtype.val
     Subtype.val_injective.tendsto_cofinite (fun i ↦ MonoidHom.id (G i.val))
     (.of_forall fun _ _ hx ↦ hx)
 
-/-- The restriction away from `S` keeps the coordinates outside `S` unchanged. -/
-@[to_additive (attr := simp) addRestrictAway_apply /-- The restriction away from `S` of a restricted
-product of additive groups keeps the coordinates outside `S` unchanged. -/]
+/-- The restriction away from {lean}`S` keeps the coordinates outside {lean}`S` unchanged. -/
+@[to_additive (attr := simp) addRestrictAway_apply /-- The restriction away from {lean}`S` of a
+restricted product of additive groups keeps the coordinates outside {lean}`S` unchanged. -/]
 theorem restrictAway_apply (S : Set ι) (U : ∀ i, Subgroup (G i))
     (x : RestrictedProductGroup U) (i : {i // i ∉ S}) :
     restrictAway S U x i = x i.val :=
@@ -152,23 +158,23 @@ theorem awayEmptyContinuousMulEquiv_symm_apply [∀ i, TopologicalSpace (G i)]
   rw [ContinuousMulEquiv.apply_symm_apply, awayEmptyContinuousMulEquiv_apply,
     awayEmptyEquiv_restrictAway]
 
-/-- Restricting away from a larger set factors through restricting away from a smaller one:
-the coordinate of `restrictAway T U x` at `i ∉ T` is the coordinate of `restrictAway S U x` at
-the same index, viewed outside `S ⊆ T`. -/
+/-- Restricting away from a larger set factors through restricting away from a smaller one: the
+coordinate of {lean}`restrictAway T U x` at $`i \notin T` is the coordinate of
+{lean}`restrictAway S U x` at the same index, viewed outside $`S \subseteq T`. -/
 @[to_additive addRestrictAway_addRestrictAway /-- Restricting a restricted product of additive
 groups away from a larger set factors through restricting away from a smaller one: the coordinate of
-`addRestrictAway T U x` at `i ∉ T` is the coordinate of `addRestrictAway S U x` at the same index,
-viewed outside `S ⊆ T`. -/]
+{lean}`addRestrictAway T U x` at $`i \notin T` is the coordinate of {lean}`addRestrictAway S U x` at
+the same index, viewed outside $`S \subseteq T`. -/]
 theorem restrictAway_restrictAway {S T : Set ι} (hST : S ⊆ T) (U : ∀ i, Subgroup (G i))
     (x : RestrictedProductGroup U) (i : {i // i ∉ T}) :
     restrictAway T U x i = restrictAway S U x ⟨i.val, fun hi ↦ i.property (hST hi)⟩ := by
   simp
 
-/-- The restriction away from `S` is continuous for every reference family: it is a map out of a
-single restricted product whose coordinate maps are identities. -/
-@[to_additive continuous_addRestrictAway /-- The restriction away from `S` of a restricted product
-of additive groups is continuous for every reference family: it is a map out of a single restricted
-product whose coordinate maps are identities. -/]
+/-- The restriction away from {lean}`S` is continuous for every reference family: it is a map out of
+a single restricted product whose coordinate maps are identities. -/
+@[to_additive continuous_addRestrictAway /-- The restriction away from {lean}`S` of a restricted
+product of additive groups is continuous for every reference family: it is a map out of a single
+restricted product whose coordinate maps are identities. -/]
 theorem continuous_restrictAway [∀ i, TopologicalSpace (G i)] (S : Set ι)
     (U : ∀ i, Subgroup (G i)) :
     Continuous (restrictAway S U) :=

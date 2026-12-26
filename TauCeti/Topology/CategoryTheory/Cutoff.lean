@@ -14,44 +14,51 @@ public import TauCeti.Topology.IsLocalHomeomorph.Basic
 
 import TauCeti.CategoryTheory.Aut.Basic
 import TauCeti.CategoryTheory.Groupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff functions for étale groupoids
 
-Let `C` be a quiver, such as a groupoid, whose objects and total arrows `Quiver.Total C` carry
-topologies. A cutoff function (`TauCeti.Quiver.IsCutoff`) is a nonnegative function `c` on the
-objects such that
+Let $`C` be a quiver, such as a groupoid, whose objects and total arrows {name}`Quiver.Total` of
+$`C` carry topologies. A cutoff function ({forward}`TauCeti.Quiver.IsCutoff`) is a nonnegative
+function $`c` on the objects such that
 
-* for every object `x`, the values of `c` at the targets of the arrows with source `x` sum to one,
-  `∑ᶠ a ∈ Quiver.Total.left ⁻¹' {x}, c a.right = 1`;
-* for every compact set `K` of objects, the arrows with source in `K` and target in the support of
-  `c` form a compact set.
+* for every object $`x`, the values of $`c` at the targets of the arrows with source $`x` sum to
+  one, $`\sum^{f}_{a \in \operatorname{left}^{-1}(\{x\})} c(\operatorname{right}(a)) = 1`;
+* for every compact set $`K` of objects, the arrows with source in $`K` and target in the support of
+  $`c` form a compact set.
 
-The second condition makes the source map proper on the support of `c` composed with the target
-(`TauCeti.Quiver.IsCutoff.isProperMap_left`), and makes `c • ω` compactly supported for every `ω`
-supported in the orbit of a compact set (`TauCeti.Quiver.IsCutoff.isCompact_tsupport_smul`). When
-the source is a local homeomorphism it also makes each of the sums above finite
-(`TauCeti.Quiver.IsCutoff.finite_preimage_left_singleton_inter`).
-Every arrow is counted, so isotropy arrows acting trivially near their object, and with them the
-ineffective isotropy of an orbifold presentation, are retained.
+The second condition makes the source map proper on the support of $`c` composed with the target
+({forward}`TauCeti.Quiver.IsCutoff.isProperMap_left`), and makes $`c \cdot \omega` compactly
+supported for every $`\omega` supported in the orbit of a compact set
+({forward}`TauCeti.Quiver.IsCutoff.isCompact_tsupport_smul`). When the source is a local
+homeomorphism it also makes each of the sums above finite
+({forward}`TauCeti.Quiver.IsCutoff.finite_preimage_left_singleton_inter`). Every arrow is counted,
+so isotropy arrows acting trivially near their object, and with them the ineffective isotropy of an
+orbifold presentation, are retained.
 
-For a groupoid, dividing a nonnegative function `β` by its sums `x ↦ ∑ᶠ a, β a.right` over the
-arrows with source `x` gives a cutoff function, as soon as every orbit meets the locus where `β` is
-nonzero and `β` satisfies the compactness condition (`TauCeti.Quiver.isCutoff_div_finsum`). The
-sums are constant along orbits, by `Quiver.Total.finsum_mem_preimage_left_singleton_eq_of_iso`.
-In a groupoid, the values of a cutoff function on the isomorphism class of `x` sum to the inverse
-of the number of automorphisms of `x`
-(`TauCeti.Quiver.IsCutoff.finsum_mem_setOf_nonempty_hom_eq_inv`).
+For a groupoid, dividing a nonnegative function $`\beta` by its sums
+$`x \mapsto \sum^{f}_{a} \beta(\operatorname{right}(a))` over the arrows with source $`x` gives a
+cutoff function, as soon as every orbit meets the locus where $`\beta` is nonzero and $`\beta`
+satisfies the compactness condition ({forward}`TauCeti.Quiver.isCutoff_div_finsum`). The sums are
+constant along orbits, by {name}`Quiver.Total.finsum_mem_preimage_left_singleton_eq_of_iso`. In a
+groupoid, the values of a cutoff function on the isomorphism class of $`x` sum to the inverse of the
+number of automorphisms of $`x`
+({forward}`TauCeti.Quiver.IsCutoff.finsum_mem_setOf_nonempty_hom_eq_inv`).
 
 Cutoff functions turn sums over the arrows of a proper groupoid into locally finite sums, as needed
 to average data along its orbits. Smooth cutoff functions of proper étale manifold groupoids are
-constructed in `TauCeti.Geometry.Manifold.Groupoid.Cutoff`. For the action groupoid of a
-discrete group, `TauCeti.MulAction.IsCutoff` is the corresponding notion.
+constructed in {module -checked}`TauCeti.Geometry.Manifold.Groupoid.Cutoff`. For the action groupoid
+of a discrete group,
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.Cutoff")}`TauCeti.MulAction.IsCutoff` is the
+corresponding notion.
 
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for cutoff functions on proper
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for cutoff functions on proper
   groupoids.
 -/
 
@@ -70,7 +77,8 @@ set. -/
 structure IsCutoff (c : C → ℝ) : Prop where
   /-- A cutoff function is nonnegative. -/
   nonneg (x : C) : 0 ≤ c x
-  /-- The values of a cutoff function at the targets of the arrows with source `x` sum to one. -/
+  /-- The values of a cutoff function at the targets of the arrows with source {lean}`x` sum to one.
+-/
   finsum_eq_one (x : C) : ∑ᶠ a ∈ Quiver.Total.left ⁻¹' {x}, c a.right = 1
   /-- The arrows with source in a compact set and target in the support of a cutoff function
   form a compact set. -/
@@ -82,8 +90,8 @@ section Finite
 variable {R : Type*} [Zero R] {f : C → R}
 
 /-- If the source map is a local homeomorphism and the arrows with source in a compact set and
-target in the support of `f` form a compact set, then only finitely many arrows with a given source
-have their target in the support of `f`. -/
+target in the support of {lean}`f` form a compact set, then only finitely many arrows with a given
+source have their target in the support of {lean}`f`. -/
 theorem finite_preimage_left_singleton_inter
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     (hf : ∀ ⦃K : Set C⦄, IsCompact K →
@@ -92,9 +100,9 @@ theorem finite_preimage_left_singleton_inter
   simpa only [inter_assoc] using hs.isLocallyInjective.finite_preimage_singleton_inter
     (by simpa only [inter_assoc] using hf isCompact_singleton)
 
-/-- If the arrows with source in a compact set `K` and target in the support of `f` form a compact
-set, then so do the arrows with source in `K` lying in the support of `f` composed with the
-target. -/
+/-- If the arrows with source in a compact set {lean}`K` and target in the support of {lean}`f` form
+a compact set, then so do the arrows with source in {lean}`K` lying in the support of {lean}`f`
+composed with the target. -/
 theorem isCompact_preimage_left_inter_tsupport_comp
     (ht : Continuous (Quiver.Total.right : Quiver.Total C → C)) {K : Set C}
     (hf : IsCompact (Quiver.Total.left ⁻¹' K ∩ Quiver.Total.right ⁻¹' tsupport f)) :
@@ -105,10 +113,10 @@ theorem isCompact_preimage_left_inter_tsupport_comp
 
 end Finite
 
-/-- If the source map is a local homeomorphism, `f` is nonnegative and nonzero at the target of
-some arrow with source `x`, and the arrows with source in a compact set and target in the support
-of `f` form a compact set, then the sum of `f` over the targets of the arrows with source `x` is
-positive. -/
+/-- If the source map is a local homeomorphism, {lean}`f` is nonnegative and nonzero at the target
+of some arrow with source {lean}`x`, and the arrows with source in a compact set and target in the
+support of {lean}`f` form a compact set, then the sum of {lean}`f` over the targets of the arrows
+with source {lean}`x` is positive. -/
 theorem finsum_mem_preimage_left_singleton_pos
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     {f : C → ℝ} (hf0 : ∀ x, 0 ≤ f x)
@@ -154,8 +162,8 @@ theorem isProperMap_left [T2Space C] [CompactlyCoherentSpace C] (hc : IsCutoff c
   exact (isClosed_tsupport _).isClosedEmbedding_subtypeVal.isCompact_preimage
     (hc.isCompact_preimage_inter hK)
 
-/-- A cutoff function times a function whose support lies in the orbit of a compact set `K`, the
-set of targets of the arrows with source in `K`, has compact support. -/
+/-- A cutoff function times a function whose support lies in the orbit of a compact set {lean}`K`,
+the set of targets of the arrows with source in {lean}`K`, has compact support. -/
 theorem isCompact_tsupport_smul {β : Type*} [Zero β] [SMulWithZero ℝ β] (hc : IsCutoff c)
     (ht : Continuous (Quiver.Total.right : Quiver.Total C → C)) {ω : C → β} {K : Set C}
     (hK : IsCompact K) (hωK : tsupport ω ⊆ Quiver.Total.right '' (Quiver.Total.left ⁻¹' K)) :
@@ -176,10 +184,10 @@ open CategoryTheory
 variable {C : Type*} [CategoryTheory.Groupoid C] [TopologicalSpace C]
   [TopologicalSpace (Quiver.Total C)]
 
-/-- In a groupoid whose source map is a local homeomorphism, dividing a nonnegative function `β`
-by its sums over the targets of the arrows with each given source gives a cutoff function. This
-needs every orbit to meet the locus where `β` is nonzero, and the arrows with source in a compact
-set and target in the support of `β` to form a compact set. -/
+/-- In a groupoid whose source map is a local homeomorphism, dividing a nonnegative function
+{lean}`β` by its sums over the targets of the arrows with each given source gives a cutoff function.
+This needs every orbit to meet the locus where {lean}`β` is nonzero, and the arrows with source in a
+compact set and target in the support of {lean}`β` to form a compact set. -/
 theorem isCutoff_div_finsum (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     {β : C → ℝ} (hβ : ∀ x, 0 ≤ β x)
     (hfin : ∀ ⦃K : Set C⦄, IsCompact K →
@@ -204,10 +212,10 @@ theorem isCutoff_div_finsum (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.
   · rw [tsupport, hsupp]
     exact hfin hK
 
-/-- **A cutoff function sums to the inverse isotropy order on each orbit.** In a groupoid whose
-source map is a local homeomorphism, the values of a cutoff function at the objects isomorphic to
-`x` sum to the inverse of the number of automorphisms of `x`: each such object is the target of as
-many arrows out of `x` as `x` has automorphisms. -/
+/-- *A cutoff function sums to the inverse isotropy order on each orbit.* In a groupoid whose source
+map is a local homeomorphism, the values of a cutoff function at the objects isomorphic to {lean}`x`
+sum to the inverse of the number of automorphisms of {lean}`x`: each such object is the target of as
+many arrows out of {lean}`x` as {lean}`x` has automorphisms. -/
 theorem IsCutoff.finsum_mem_setOf_nonempty_hom_eq_inv {c : C → ℝ} (hc : IsCutoff c)
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) (x : C) :
     ∑ᶠ y ∈ {y | Nonempty (x ⟶ y)}, c y = (Nat.card (Aut x) : ℝ)⁻¹ := by

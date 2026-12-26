@@ -15,6 +15,9 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 import TauCeti.GroupTheory.QuotientGroup.PowMonoidHom
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin biduality for profinite abelian groups and discrete abelian torsion groups
@@ -35,18 +38,19 @@ exactly when its dual is torsion-free.
 
 ## Main definitions and results
 
-* `PontryaginDual.evalEquivOfProfinite` and `IsMulTorsion.pontryaginDualEvalEquivOfDiscrete` —
-  evaluation as an isomorphism of topological groups.
-* `PontryaginDual.isMulTorsion_of_compactSpace_of_nonarchimedean` — the dual of a compact
+* {forward}`PontryaginDual.evalEquivOfProfinite` and
+  {forward}`IsMulTorsion.pontryaginDualEvalEquivOfDiscrete` — evaluation as an isomorphism of
+  topological groups.
+* {forward}`PontryaginDual.isMulTorsion_of_compactSpace_of_nonarchimedean` — the dual of a compact
   nonarchimedean group is torsion.
-* `IsMulTorsion.totallyDisconnectedSpace_pontryaginDual` — a torsion monoid has a totally
+* {forward}`IsMulTorsion.totallyDisconnectedSpace_pontryaginDual` — a torsion monoid has a totally
   disconnected dual.
-* `PontryaginDual.isRootableBy_of_profinite_of_isMulTorsionFree` — the dual of a torsion-free
-  profinite abelian group is divisible.
+* {forward}`PontryaginDual.isRootableBy_of_profinite_of_isMulTorsionFree` — the dual of a
+  torsion-free profinite abelian group is divisible.
 
 ## References
 
-* S. A. Morris, *Pontryagin Duality and the Structure of Locally Compact Abelian Groups*,
+* S. A. Morris, _Pontryagin Duality and the Structure of Locally Compact Abelian Groups_,
   Cambridge University Press, 1977, Chapter 5.
 -/
 

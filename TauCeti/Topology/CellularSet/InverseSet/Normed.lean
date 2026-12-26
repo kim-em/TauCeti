@@ -9,47 +9,50 @@ public import TauCeti.Topology.CellularSet.Basic
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Analysis.Normed.Module.Ball.Radial.OrderIso
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The only inverse set of a map of a cell between spaces of the same dimension is cellular
 
-Let `E` and `F` be finite-dimensional real normed spaces of the same dimension, and let
-`f : E → F` be continuous on the closed unit ball `B` of `E` and injective on `B` away from the
-fibre `M = B ∩ f⁻¹{p}` of a single point `p`. In M. Brown's language, `M` is the only inverse set
-of `f` on `B`.
+Let $`E` and $`F` be finite-dimensional real normed spaces of the same dimension, and let
+$`f : E \to F` be continuous on the closed unit ball $`B` of $`E` and injective on $`B` away from
+the fibre $`M = B \cap f^{-1}\{p\}` of a single point $`p`. In M. Brown's language, $`M` is the only
+inverse set of $`f` on $`B`.
 
-This file proves Brown's Theorem 3: if `M` is nonempty, that is `p ∈ f '' B`, and lies in the
-open unit ball, then `M` is cellular
-(`TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`). Given an open `U ⊇ M`, the set
-`f '' (U ∩ ball 0 1)` is open by the one-inverse-set case of Brown's Theorem 0
-(`IsOpen.image_of_continuousOn_of_injOn_sdiff`, in
-`TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain`). Choose a homeomorphism `h` of `F` which
-fixes a neighbourhood of `p` and pulls the compact set `f '' B` into this open set. Then
-`g = f⁻¹ ∘ h ∘ f` on `B \ M`, extended by the identity on `M`, is a continuous injection of `B`
-into `U` which is the identity near `M`, so its image is a closed cell in `U` with `M` in its
-interior
-(`TauCeti.exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sdiff`).
+This file proves Brown's Theorem 3: if $`M` is nonempty, that is $`p \in f '' B`, and lies in the
+open unit ball, then $`M` is cellular
+({forward}`TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`). Given an open
+$`U \supseteq M`, the set $`f '' (U \cap \operatorname{ball}(0, 1))` is open by the one-inverse-set
+case of Brown's Theorem 0 ({name}`IsOpen.image_of_continuousOn_of_injOn_sdiff`, in
+{module}`TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain`). Choose a homeomorphism $`h` of
+$`F` which fixes a neighbourhood of $`p` and pulls the compact set $`f '' B` into this open set.
+Then $`g = f^{-1} \circ h \circ f` on $`B \setminus M`, extended by the identity on $`M`, is a
+continuous injection of $`B` into $`U` which is the identity near $`M`, so its image is a closed
+cell in $`U` with $`M` in its interior
+({forward}`TauCeti.exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sdiff`).
 
-Maps of an `n`-cell into the unit sphere `Sⁿ` of a space of dimension `n + 1` reduce to this case
-through a stereographic projection
-(`TauCeti.isCellularSet_closedBall_inter_preimage` in
-`TauCeti.Topology.CellularSet.InverseSet.Sphere`).
+Maps of an $`n`-cell into the unit sphere $`S^n` of a space of dimension $`n + 1` reduce to this
+case through a stereographic projection
+({name (scope := "TauCeti.Topology.CellularSet.InverseSet.Sphere")}`TauCeti.isCellularSet_closedBall_inter_preimage`
+in {module -checked}`TauCeti.Topology.CellularSet.InverseSet.Sphere`).
 
 These are steps in Brown's proof of the generalized Schoenflies theorem. There, the map of the
-sphere `Sⁿ` collapsing the two outer pieces of a bicollar has exactly two inverse sets, and
+sphere $`S^n` collapsing the two outer pieces of a bicollar has exactly two inverse sets, and
 Theorem 4 applies Theorem 3 to recognize both of them as cellular.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sdiff`: every
-  neighbourhood of a nonempty only inverse set contains a closed cell with the inverse set in its
-  interior.
-* `TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`: a nonempty only inverse set is
-  cellular (Brown's Theorem 3).
+* {forward}`TauCeti.exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sdiff`:
+  every neighbourhood of a nonempty only inverse set contains a closed cell with the inverse set in
+  its interior.
+* {forward}`TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`: a nonempty only inverse
+  set is cellular (Brown's Theorem 3).
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorems 0 and 3.
 -/
 
@@ -62,11 +65,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace TauCeti
 
-/-- **Cell neighbourhoods of the only inverse set.** Let `E` and `F` be finite-dimensional real
-normed spaces of the same dimension and `f : E → F` a map continuous on the closed unit ball,
-injective on it away from the nonempty fibre `M = closedBall 0 1 ∩ f ⁻¹' {p}`, which lies in the
-open unit ball. Then every open `U ⊇ M` contains a closed cell, the image of the closed unit ball
-under a map `g` continuous and injective on it, whose open cell contains `M` in its interior. -/
+/-- *Cell neighbourhoods of the only inverse set.* Let {lean}`E` and {lean}`F` be finite-dimensional
+real normed spaces of the same dimension and $`f : E \to F` a map continuous on the closed unit
+ball, injective on it away from the nonempty fibre {forward_lean}`M = closedBall 0 1 ∩ f ⁻¹' {p}`,
+which lies in the open unit ball. Then every open $`U \supseteq M` contains a closed cell, the image
+of the closed unit ball under a map $`g` continuous and injective on it, whose open cell contains
+$`M` in its interior. -/
 theorem exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sdiff
     (hEF : finrank ℝ E = finrank ℝ F) (hf : ContinuousOn f (closedBall 0 1))
     (hinj : InjOn f (closedBall 0 1 \ f ⁻¹' {p})) (hM : closedBall 0 1 ∩ f ⁻¹' {p} ⊆ ball 0 1)
@@ -132,10 +136,11 @@ theorem exists_continuousOn_injOn_image_closedBall_subset_of_injOn_closedBall_sd
     ⟨y, hy.1, hg_id y (ball_subset_closedBall hy.1) (hh_fix (ball_subset_closedBall hy.2))⟩
   exact hMN.trans (interior_maximal hNg hNo)
 
-/-- **Brown's Theorem 3: the only inverse set of a map of a cell is cellular.** Let `E` and `F`
-be finite-dimensional real normed spaces of the same dimension and `f : E → F` a map continuous on
-the closed unit ball, injective on it away from the nonempty fibre
-`M = closedBall 0 1 ∩ f ⁻¹' {p}`, which lies in the open unit ball. Then `M` is cellular. -/
+/-- *Brown's Theorem 3: the only inverse set of a map of a cell is cellular.* Let {lean}`E` and
+{lean}`F` be finite-dimensional real normed spaces of the same dimension and $`f : E \to F` a map
+continuous on the closed unit ball, injective on it away from the nonempty fibre
+{forward_lean}`M = closedBall 0 1 ∩ f ⁻¹' {p}`, which lies in the open unit ball. Then $`M` is
+cellular. -/
 theorem isCellularSet_closedBall_inter_preimage_of_finrank_eq (hEF : finrank ℝ E = finrank ℝ F)
     (hf : ContinuousOn f (closedBall 0 1)) (hinj : InjOn f (closedBall 0 1 \ f ⁻¹' {p}))
     (hM : closedBall 0 1 ∩ f ⁻¹' {p} ⊆ ball 0 1) (hp : p ∈ f '' closedBall 0 1) :

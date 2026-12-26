@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted products over a finite index type
 
-Over a finite index type the cofinite filter is `⊥`, so every element of the plain product is
-restricted and the restricted product `Πʳ i, [G i, U i]` is the plain product `Π i, G i`.  This
-file records that identification as a multiplicative equivalence with its coordinate formulas,
-proves that it is a homeomorphism for every reference family, and identifies the
-everywhere-integral subgroup with the product of the reference subgroups.
+Over a finite index type the cofinite filter is $`\bot`, so every element of the plain product is
+restricted and the restricted product $`\Pi^r i, [G i, U i]` is the plain product $`\Pi i, G i`.
+This file records that identification as a multiplicative equivalence with its coordinate formulas,
+proves that it is a homeomorphism for every reference family, and identifies the everywhere-integral
+subgroup with the product of the reference subgroups.
 
-Everything here is also stated for additive groups (`addRestrictedProductOfFinite`, …).
+Everything here is also stated for additive groups
+({forward (full := TauCeti.addRestrictedProductOfFinite)}`addRestrictedProductOfFinite`, …).
 
-This is not Mathlib's `RestrictedProduct.homeoTop`, which is the `⊤`-filter statement and
-identifies the restricted product with the everywhere-integral product `Π i, U i`.
+This is not Mathlib's {name}`RestrictedProduct.homeoTop`, which is the $`\top`-filter statement and
+identifies the restricted product with the everywhere-integral product $`\Pi i, U i`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -86,12 +90,13 @@ for every reference family. -/]
 theorem continuous_restrictedProductOfFinite : Continuous (restrictedProductOfFinite U) :=
   RestrictedProduct.continuous_coe
 
-/-- The inverse of the finite collapse is continuous for every reference family: on a finite
-index type the cofinite filter is `⊥`, and the `⊥`-filter restricted product carries the product
-topology. -/
+/-- The inverse of the finite collapse is continuous for every reference family: on a finite index
+type the cofinite filter is {lean}`(⊥ : Filter ι)`, and the {lean}`(⊥ : Filter ι)`-filter restricted
+product carries the product topology. -/
 @[to_additive continuous_addRestrictedProductOfFinite_symm /-- The inverse of the additive finite
 collapse is continuous for every reference family: on a finite index type the cofinite filter is
-`⊥`, and the `⊥`-filter restricted product carries the product topology. -/]
+{lean}`(⊥ : Filter ι)`, and the {lean}`(⊥ : Filter ι)`-filter restricted product carries the product
+topology. -/]
 theorem continuous_restrictedProductOfFinite_symm :
     Continuous (restrictedProductOfFinite U).symm := by
   have h : (cofinite : Filter ι) ≤ ⊥ := cofinite_eq_bot.le

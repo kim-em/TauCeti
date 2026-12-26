@@ -20,10 +20,10 @@ set contains a box restricting only finitely many coordinates, with infinite sid
 No continuity of the ring operations is needed for density.
 
 Applied to the first nonzero homogeneous Taylor component, this lets one choose directions detecting
-ambient polynomial order inside any nonempty open set. Applied to `p - C c`, it shows that a
+ambient polynomial order inside any nonempty open set. Applied to $`p - C(c)`, it shows that a
 polynomial whose evaluation is constant near a point is a constant polynomial. The algebraic input
 is Mathlib's {name}`MvPolynomial.funext_set`. In particular, vanishing on a nonempty relatively open
-piece of the diagonal `x i = x j` implies divisibility by `X i - X j`.
+piece of the diagonal $`x_i = x_j` implies divisibility by $`X_i - X_j`.
 -/
 
 public section
@@ -69,8 +69,8 @@ theorem eq_C_of_eventually_eval_eq {p : MvPolynomial σ R} {a : σ → R} {c : R
   simp only [mem_ofPred_eq, map_sub, eval_C, sub_ne_zero] at hx hxc
   exact hx hxc
 
-/-- A polynomial that vanishes on a nonempty relatively open subset of the wall `x i = x j` is
-divisible by `X i - X j`. -/
+/-- A polynomial that vanishes on a nonempty relatively open subset of the wall $`x_i = x_j` is
+divisible by $`X_i - X_j`. -/
 theorem X_sub_X_dvd_of_vanishesOn (P : MvPolynomial σ R) {i j : σ}
     {U : Set {x : σ → R // x i = x j}} (hU : IsOpen U) (hne : U.Nonempty)
     (hzero : ∀ x ∈ U, eval x.val P = 0) : X i - X j ∣ P := by

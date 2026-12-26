@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.ContinuousMap.CocompactMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocompact maps from closed subgroups
 
-For a closed subgroup `H` of a topological group `G` and `g : G`, right multiplication
-`u ↦ u g` from `H` to `G` is a closed embedding, hence a cocompact map
-(`Subgroup.mulRightCocompactMap`). Pulling back along it turns compactly supported functions on `G`
-into compactly supported functions on `H`.
+For a closed subgroup $`H` of a topological group $`G` and $`g : G`, right multiplication
+$`u \mapsto u g` from $`H` to $`G` is a closed embedding, hence a cocompact map
+({forward}`Subgroup.mulRightCocompactMap`). Pulling back along it turns compactly supported
+functions on $`G` into compactly supported functions on $`H`.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] {H : Subgroup G}
 
-/-- Right multiplication `u ↦ u g` from a closed subgroup `H` to `G`, a closed embedding and so a
-cocompact map. -/
+/-- Right multiplication $`u \mapsto u g` from a closed subgroup {lean}`H` to {lean}`G`, a closed
+embedding and so a cocompact map. -/
 def mulRightCocompactMap (hH : IsClosed (H : Set G)) (g : G) : CocompactMap H G :=
   ⟨⟨fun u ↦ (u : G) * g, (continuous_mul_const g).comp continuous_subtypeVal⟩,
     ((Homeomorph.mulRight g).isClosedEmbedding.comp

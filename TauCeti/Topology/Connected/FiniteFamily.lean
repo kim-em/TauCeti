@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous choices from a finite family
@@ -21,7 +24,7 @@ agreeing with the chosen member at the central parameter continues to agree near
 continuous selection agrees with that member on a neighborhood. In particular, a continuous
 selection among continuous branches through the points of a multiset is, near the central
 parameter, the branch through its central value
-(`TauCeti.eventually_apply_eq_of_eventually_mem_map`).
+({forward}`TauCeti.eventually_apply_eq_of_eventually_mem_map`).
 -/
 
 public section
@@ -48,11 +51,12 @@ theorem eventuallyEq_of_continuousAt_mem_range {B Y ι : Type*} [TopologicalSpac
   filter_upwards [hmem, hsep] with b ⟨j, hj⟩ hsb
   exact (hsb j hj).symm.trans hj
 
-/-- **A continuous selection among finitely many branches follows one branch.** Let `f w`, for `w`
-in a multiset `s`, be maps into a Hausdorff space, continuous at `x` with `f w x = w`, and let `u`
-be continuous at `x` with `u z` one of the values `f w z`, `w ∈ s`, for every `z` near `x`. Then
-near `x` the map `u` is the branch through `u x`: `f (u x) z = u z`. For instance, a continuous
-root of a family of polynomials follows the branch of roots through its value. -/
+/-- *A continuous selection among finitely many branches follows one branch.* Let $`f(w)`, for $`w`
+in a multiset {lean}`s`, be maps into a Hausdorff space, continuous at {lean}`x` with
+$`f(w, x) = w`, and let {lean}`u` be continuous at {lean}`x` with $`u(z)` one of the values
+$`f(w, z)`, $`w \in s`, for every $`z` near {lean}`x`. Then near {lean}`x` the map {lean}`u` is the
+branch through {lean}`u x`: $`f(u(x), z) = u(z)`. For instance, a continuous root of a family of
+polynomials follows the branch of roots through its value. -/
 theorem eventually_apply_eq_of_eventually_mem_map {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {s : Multiset Y} {f : Y → X → Y} {u : X → Y} {x : X}
     (hf : ∀ w ∈ s, f w x = w ∧ ContinuousAt (f w) x) (hu : ContinuousAt u x)

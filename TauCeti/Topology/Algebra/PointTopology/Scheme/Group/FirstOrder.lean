@@ -10,39 +10,45 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.AlgebraicGeometry.TangentSpace.SplitSquareZero
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Group
 import TauCeti.AlgebraicGeometry.GroupScheme.Tangent.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order power cancellation for points of group schemes
 
-Let `A` be a group scheme over `Spec k`, `R` a commutative `k`-algebra, and `M` an `R`-module.
-A `(TrivSqZeroExt R M)`-point of `A` that reduces to the identity modulo `M` and has trivial `n`-th
-power is itself the identity whenever `(n : R)` is a unit
-(`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`, and its natural
-power form `TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_pow_eq_one`).
+Let $`A` be a group scheme over $`\operatorname{Spec} k`, $`R` a commutative $`k`-algebra, and $`M`
+an $`R`-module. A {forward_lean}`(TrivSqZeroExt R M)`-point of $`A` that reduces to the identity
+modulo $`M` and has trivial $`n`-th power is itself the identity whenever $`(n : R)` is a unit
+({forward}`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`, and its
+natural power form
+{forward}`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_pow_eq_one`).
 
-This is proved by base-changing `A` to `Spec R` and applying the scaling law for powers on split
-square-zero thickenings
-(`TauCeti.GroupScheme.eq_one_of_zpow_eq_one_of_tangentTestReduction_comp_eq_one`), with no
-smoothness or commutativity assumption on `A`.
+This is proved by base-changing $`A` to $`\operatorname{Spec} R` and applying the scaling law for
+powers on split square-zero thickenings
+({name}`TauCeti.GroupScheme.eq_one_of_zpow_eq_one_of_tangentTestReduction_comp_eq_one`), with no
+smoothness or commutativity assumption on $`A`.
 
 ## Main definitions
 
-* `TauCeti.SchemePointTopology.tangentTestBaseChangePointsMulEquiv`: multiplicative equivalence
-  between `tangentTest R M`-points of the base change of a group scheme `A` to `Spec R` and
-  `(TrivSqZeroExt R M)`-points of `A`.
+* {forward}`TauCeti.SchemePointTopology.tangentTestBaseChangePointsMulEquiv`: multiplicative
+  equivalence between $`\operatorname{tangentTest}(R, M)`-points of the base change of a group
+  scheme $`A` to $`\operatorname{Spec} R` and {forward_lean}`(TrivSqZeroExt R M)`-points of $`A`.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.tangentTestBaseChangePointsMulEquiv_apply_val`: evaluating
-  `tangentTestBaseChangePointsMulEquiv` projects along the first pullback projection.
-* `TauCeti.SchemePointTopology.mapAlgHom_fstHom_tangentTestBaseChangePointsMulEquiv`: reducing a
-  `tangentTest R M`-point of the base change along `tangentTestReduction R M` matches reducing its
-  image along `fstHom k R M`.
-* `TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`: a first-order
-  point at the identity of a group scheme over `Spec k` with trivial `n`-th integer power is `1`
-  when `IsUnit (n : R)`.
-* `TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_pow_eq_one`: natural-power
-  form of the same cancellation theorem.
+* {forward}`TauCeti.SchemePointTopology.tangentTestBaseChangePointsMulEquiv_apply_val`: evaluating
+  {forward (full := TauCeti.SchemePointTopology.tangentTestBaseChangePointsMulEquiv)}`tangentTestBaseChangePointsMulEquiv`
+  projects along the first pullback projection.
+* {forward}`TauCeti.SchemePointTopology.mapAlgHom_fstHom_tangentTestBaseChangePointsMulEquiv`:
+  reducing a $`\operatorname{tangentTest}(R, M)`-point of the base change along
+  $`\operatorname{tangentTestReduction}(R, M)` matches reducing its image along
+  $`\operatorname{fstHom}(k, R, M)`.
+* {forward}`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`: a
+  first-order point at the identity of a group scheme over $`\operatorname{Spec} k` with trivial
+  $`n`-th integer power is $`1` when {name}`IsUnit` holds for $`n` cast to $`R`.
+* {forward}`TauCeti.SchemePointTopology.eq_one_of_mapAlgHom_fstHom_eq_one_of_pow_eq_one`:
+  natural-power form of the same cancellation theorem.
 
 ## References
 
@@ -74,8 +80,9 @@ private noncomputable def tangentTestOverIso :
       (IsScalarTower.algebraMap_eq k R (TrivSqZeroExt R M)).symm))
 
 variable (R M) in
-/-- Identification of `tangentTest R M`-points of the base change of a group scheme `A` over
-`Spec k` to `Spec R` with `(TrivSqZeroExt R M)`-points of `A`, as a group isomorphism. -/
+/-- Identification of {lean}`tangentTest R M`-points of the base change of a group scheme {lean}`A`
+over $`\operatorname{Spec} k` to $`\operatorname{Spec} R` with {lean}`(TrivSqZeroExt R M)`-points of
+{lean}`A`, as a group isomorphism. -/
 noncomputable def tangentTestBaseChangePointsMulEquiv (A : Over (Spec (.of k))) [GrpObj A] :
     (tangentTest R M ⟶ ((Over.pullback (Spec.algebraMap k R)).mapGrp.obj (Grp.mk A)).X) ≃*
       Points (R := TrivSqZeroExt R M) A.hom :=
@@ -83,7 +90,7 @@ noncomputable def tangentTestBaseChangePointsMulEquiv (A : Over (Spec (.of k))) 
     (tangentTestOverIso k R M)).trans
     (overHomMulEquiv (TrivSqZeroExt R M) A)
 
-/-- Evaluating `tangentTestBaseChangePointsMulEquiv` gives the underlying scheme morphism
+/-- Evaluating {name}`tangentTestBaseChangePointsMulEquiv` gives the underlying scheme morphism
 projected along the first pullback projection. -/
 @[simp]
 theorem tangentTestBaseChangePointsMulEquiv_apply_val (A : Over (Spec (.of k))) [GrpObj A]
@@ -94,9 +101,10 @@ theorem tangentTestBaseChangePointsMulEquiv_apply_val (A : Over (Spec (.of k))) 
     overHomEquiv_apply_val, baseChangePointMulEquivOfIso_apply_left]
   simp [tangentTestOverIso]
 
-/-- Reducing a `tangentTest R M`-point of the base change of `A` along `tangentTestReduction R M`
-corresponds, under `baseChangeSectionMulEquiv` and `overHomMulEquiv`, to reducing the corresponding
-`(TrivSqZeroExt R M)`-point of `A` along `fstHom k R M`. -/
+/-- Reducing a {lean}`tangentTest R M`-point of the base change of {lean}`A` along
+{lean}`tangentTestReduction R M` corresponds, under {name}`baseChangeSectionMulEquiv` and
+{name}`overHomMulEquiv`, to reducing the corresponding {lean}`(TrivSqZeroExt R M)`-point of
+{lean}`A` along {lean}`fstHom k R M`. -/
 theorem mapAlgHom_fstHom_tangentTestBaseChangePointsMulEquiv (A : Over (Spec (.of k))) [GrpObj A]
     (y : tangentTest R M ⟶ ((Over.pullback (Spec.algebraMap k R)).mapGrp.obj (Grp.mk A)).X) :
     mapAlgHom (fstHom k R M) (tangentTestBaseChangePointsMulEquiv R M A y) =
@@ -120,10 +128,11 @@ theorem mapAlgHom_fstHom_tangentTestBaseChangePointsMulEquiv (A : Over (Spec (.o
   apply Subtype.ext
   rw [hL, hR, baseChangePointMulEquiv_naturality_left, Over.comp_left, Over.map_map_left]
 
-/-- **First-order power cancellation for points of a group scheme.** Let `A` be a group scheme over
-`Spec k`, `R` a commutative `k`-algebra and `M` an `R`-module. Any `(TrivSqZeroExt R M)`-point `x`
-of `A` that reduces to `1` along `fstHom k R M` and satisfies `x ^ n = 1` is itself `1`, whenever
-`(n : R)` is a unit. No smoothness or commutativity assumption on `A` is required. -/
+/-- *First-order power cancellation for points of a group scheme.* Let {lean}`A` be a group scheme
+over $`\operatorname{Spec} k`, {lean}`R` a commutative {lean}`k`-algebra and {lean}`M` an
+{lean}`R`-module. Any {lean}`(TrivSqZeroExt R M)`-point {lean}`x` of {lean}`A` that reduces to $`1`
+along {lean}`fstHom k R M` and satisfies $`x^n = 1` is itself $`1`, whenever $`(n : R)` is a unit.
+No smoothness or commutativity assumption on {lean}`A` is required. -/
 theorem eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one
     {A : Over (Spec (.of k))} [GrpObj A] {x : Points (R := TrivSqZeroExt R M) A.hom}
     (hx : mapAlgHom (fstHom k R M) x = 1) {n : ℤ} (hn : IsUnit (n : R)) (hxn : x ^ n = 1) :
@@ -142,7 +151,7 @@ theorem eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one
     x = Φ y := (Φ.apply_symm_apply x).symm
     _ = 1 := by rw [hy1, map_one]
 
-/-- Natural-power form of `eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`. -/
+/-- Natural-power form of {name}`eq_one_of_mapAlgHom_fstHom_eq_one_of_zpow_eq_one`. -/
 theorem eq_one_of_mapAlgHom_fstHom_eq_one_of_pow_eq_one
     {A : Over (Spec (.of k))} [GrpObj A] {x : Points (R := TrivSqZeroExt R M) A.hom}
     (hx : mapAlgHom (fstHom k R M) x = 1) {n : ℕ} (hn : IsUnit (n : R)) (hxn : x ^ n = 1) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Topology.Algebra.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of self-adjoint elements
@@ -15,10 +18,11 @@ The self-adjoint part of a star additive group inherits second countability from
 space. With a continuous star on a Hausdorff locally compact space, it is also locally compact.
 These instances allow Haar measure constructions on self-adjoint subgroups.
 
-When star is continuous, taking adjoints along an eventually self-adjoint family `e` exchanges
-the limits of `z * e i` and `e i * star z`: `TauCeti.tendsto_mul_star_iff_tendsto_mul`. For an
-approximate unit this turns a right approximate unit for `z` into a left approximate unit for
-`star z`, and conversely.
+When star is continuous, taking adjoints along an eventually self-adjoint family $`e` exchanges the
+limits of $`z \cdot e(i)` and $`e(i) \cdot \operatorname{star}(z)`:
+{forward}`TauCeti.tendsto_mul_star_iff_tendsto_mul`. For an approximate unit this turns a right
+approximate unit for $`z` into a left approximate unit for $`\operatorname{star}(z)`, and
+conversely.
 -/
 
 public section
@@ -45,8 +49,9 @@ end selfAdjoint
 
 namespace TauCeti
 
-/-- For a family `e` that is eventually self-adjoint along a filter, in a space with continuous
-star, `e i * star z` tends to `star w` if and only if `z * e i` tends to `w`. -/
+/-- For a family {lean}`e` that is eventually self-adjoint along a filter, in a space with
+continuous star, $`e(i) \cdot \operatorname{star}(z)` tends to {lean}`star w` if and only if
+$`z \cdot e(i)` tends to {lean}`w`. -/
 theorem tendsto_mul_star_iff_tendsto_mul {ι R : Type*} [Mul R] [StarMul R] [TopologicalSpace R]
     [ContinuousStar R] {l : Filter ι} {e : ι → R} {z w : R}
     (he : ∀ᶠ i in l, IsSelfAdjoint (e i)) :

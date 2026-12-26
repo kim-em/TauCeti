@@ -10,50 +10,65 @@ public import Mathlib.Topology.Path
 public import TauCeti.Topology.Circle.AddCircle
 import TauCeti.Algebra.Group.Pow
 import TauCeti.Topology.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops as maps out of the circle
 
-The standard quotient `TauCeti.unitToCircle : C(I, Circle)`, `t ↦ exp (2πit)`, collapses the
-endpoints `0` and `1` of the unit interval to `1 ∈ Circle` and maps `(0, 1)` bijectively onto
-`Circle \ {1}`. A loop `γ : Path x x` closes up, so it factors through `unitToCircle`. The
-factorization is `Path.toCircle γ : C(Circle, X)`: it sends `unitToCircle t = exp (2πit)` to `γ t`,
-and the point `1` to `x`.
+The standard quotient {forward}`TauCeti.unitToCircle` $`: C(I, \operatorname{Circle})`,
+$`t \mapsto \exp(2\pi i t)`, collapses the endpoints $`0` and $`1` of the unit interval to
+$`1 \in \operatorname{Circle}` and maps $`(0, 1)` bijectively onto
+$`\operatorname{Circle} \setminus \{1\}`. A loop $`\gamma : \operatorname{Path}(x, x)` closes up, so
+it factors through {forward (full := TauCeti.unitToCircle)}`unitToCircle`. The factorization is
+{forward}`Path.toCircle` of $`\gamma`, a map $`C(\operatorname{Circle}, X)`: it sends
+$`\operatorname{unitToCircle}(t) = \exp(2\pi i t)` to $`\gamma t`, and the point $`1` to $`x`.
 
 Maps out of a wedge of circles are assembled from maps out of the circles, so this is how loops
 in a space give maps out of a wedge of circles.
 
-In the other direction, the `(p, q)` curve `t ↦ (exp (2πipt), exp (2πiqt))` is the standard loop
-on the torus `S¹ × S¹` winding `p` times around the first circle and `q` times around the second.
+In the other direction, the $`(p, q)` curve $`t \mapsto (\exp(2\pi i p t), \exp(2\pi i q t))` is the
+standard loop on the torus $`S^1 \times S^1` winding $`p` times around the first circle and $`q`
+times around the second.
 
 ## Main definitions
 
-* `TauCeti.unitToCircle`: the standard quotient `C(I, Circle)`, `t ↦ Circle.exp (2 * π * t)`.
-* `Path.toCircle`: a loop, read as a map from the unit circle.
-* `TauCeti.loopOfClosedCurve`: the free loop of a closed curve on `[0, 1]`.
-* `ContinuousMap.toBasedLoop`: the loop `t ↦ f(e^{2πit})` at `f 1` of a circle map `f`, a right
-  inverse of `Path.toCircle` (`ContinuousMap.toBasedLoop_toCircle`).
-* `TauCeti.circleRotationGenLoop`: the loop of rotations `t ↦ (z ↦ z * exp (2πit))` of the circle,
-  based at the identity.
-* `TauCeti.torusCurve p q`: the `(p, q)` curve on `S¹ × S¹`, a loop at `(1, 1)`.
-* `TauCeti.torusGluing`: a torus homeomorphism given by a determinant-one integer matrix.
+* {forward}`TauCeti.unitToCircle`: the standard quotient $`C(I, \operatorname{Circle})`,
+  $`t \mapsto \exp(2\pi i t)`.
+* {forward}`Path.toCircle`: a loop, read as a map from the unit circle.
+* {forward}`TauCeti.loopOfClosedCurve`: the free loop of a closed curve on $`[0, 1]`.
+* {forward}`ContinuousMap.toBasedLoop`: the loop $`t \mapsto f(e^{2\pi i t})` at $`f(1)` of a circle
+  map $`f`, a right inverse of {forward}`Path.toCircle`
+  ({forward}`ContinuousMap.toBasedLoop_toCircle`).
+* {forward}`TauCeti.circleRotationGenLoop`: the loop of rotations
+  $`t \mapsto (z \mapsto z \cdot \exp(2\pi i t))` of the circle, based at the identity.
+* {forward_lean}`TauCeti.torusCurve p q`: the $`(p, q)` curve on $`S^1 \times S^1`, a loop at
+  $`(1, 1)`.
+* {forward}`TauCeti.torusGluing`: a torus homeomorphism given by a determinant-one integer matrix.
 
 ## Main results
 
-* `TauCeti.unitToCircle_surjective`, `TauCeti.unitToCircle_eq_one_iff`,
-  `TauCeti.eq_or_of_unitToCircle_eq`: quotient properties of `unitToCircle`.
-* `TauCeti.unitToCircle_mul_unitToCircle`: `unitToCircle` turns addition modulo one into
+* {forward}`TauCeti.unitToCircle_surjective`, {forward}`TauCeti.unitToCircle_eq_one_iff`,
+  {forward}`TauCeti.eq_or_of_unitToCircle_eq`: quotient properties of
+  {forward (full := TauCeti.unitToCircle)}`unitToCircle`.
+* {forward}`TauCeti.unitToCircle_mul_unitToCircle`:
+  {forward (full := TauCeti.unitToCircle)}`unitToCircle` turns addition modulo one into
   multiplication.
-* `TauCeti.homeomorphCircle_symm_unitToCircle`: `unitToCircle t` corresponds to the class of `t`
-  in `UnitAddCircle`.
-* `ContinuousMap.ext_unitToCircle`: maps out of the circle agreeing on the image of
-  `unitToCircle` are equal.
-* `Path.toCircle_unitToCircle`, `Path.toCircle_exp`: `unitToCircle t = exp (2πit)` goes to `γ t`.
-* `Path.toCircle_one`: the point `1` goes to the base point.
-* `TauCeti.loopOfClosedCurve_unitToCircle`: `loopOfClosedCurve` evaluates to the curve on
-  `unitToCircle t`.
-* `TauCeti.eq_loopOfClosedCurve_of_eqOn_unitToCircle`: a free loop agreeing with a closed curve
-  on `unitToCircle` is its `loopOfClosedCurve`.
+* {forward}`TauCeti.homeomorphCircle_symm_unitToCircle`:
+  {forward_lean (ns := TauCeti)}`unitToCircle t` corresponds to the class of $`t` in
+  {name}`UnitAddCircle`.
+* {forward}`ContinuousMap.ext_unitToCircle`: maps out of the circle agreeing on the image of
+  {forward (full := TauCeti.unitToCircle)}`unitToCircle` are equal.
+* {forward}`Path.toCircle_unitToCircle`, {forward}`Path.toCircle_exp`:
+  $`\operatorname{unitToCircle}(t) = \exp(2\pi i t)` goes to $`\gamma t`.
+* {forward}`Path.toCircle_one`: the point $`1` goes to the base point.
+* {forward}`TauCeti.loopOfClosedCurve_unitToCircle`:
+  {forward (full := TauCeti.loopOfClosedCurve)}`loopOfClosedCurve` evaluates to the curve on
+  {forward_lean (ns := TauCeti)}`unitToCircle t`.
+* {forward}`TauCeti.eq_loopOfClosedCurve_of_eqOn_unitToCircle`: a free loop agreeing with a closed
+  curve on {forward (full := TauCeti.unitToCircle)}`unitToCircle` is its
+  {forward (full := TauCeti.loopOfClosedCurve)}`loopOfClosedCurve`.
 -/
 
 public section
@@ -66,8 +81,9 @@ open scoped Topology.Homotopy
 
 namespace TauCeti
 
-/-- The standard quotient `I → Circle`, `t ↦ exp(2πit)`, collapsing the endpoints `0` and `1` to
-`1 ∈ Circle` and mapping `(0, 1)` bijectively onto `Circle \ {1}`. -/
+/-- The standard quotient {lean}`I → Circle`, $`t \mapsto \exp(2\pi i t)`, collapsing the endpoints
+$`0` and $`1` to $`1 \in \operatorname{Circle}` and mapping $`(0, 1)` bijectively onto
+$`\operatorname{Circle} \setminus \{1\}`. -/
 def unitToCircle : C(I, Circle) where
   toFun t := Circle.exp (2 * Real.pi * t)
   continuous_toFun := Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)
@@ -75,8 +91,8 @@ def unitToCircle : C(I, Circle) where
 theorem unitToCircle_apply (t : I) : unitToCircle t = Circle.exp (2 * Real.pi * t) :=
   (rfl)
 
-/-- The point `unitToCircle t` of `Circle` is the class of `t` in `UnitAddCircle`, under
-`AddCircle.homeomorphCircle`. -/
+/-- The point {lean}`unitToCircle t` of {name}`Circle` is the class of {lean}`t` in
+{name}`UnitAddCircle`, under {name}`AddCircle.homeomorphCircle`. -/
 @[simp]
 theorem homeomorphCircle_symm_unitToCircle (t : I) :
     (AddCircle.homeomorphCircle one_ne_zero).symm (unitToCircle t) = ((t : ℝ) : UnitAddCircle) := by
@@ -90,8 +106,8 @@ theorem unitToCircle_zero : unitToCircle 0 = 1 := by
 theorem unitToCircle_one : unitToCircle 1 = 1 := by
   simp [unitToCircle_apply]
 
-/-- `unitToCircle` is surjective: every `z : Circle` is `exp (angleDiff 1 z)` for
-`angleDiff 1 z ∈ [0, 2π)`. -/
+/-- {name}`unitToCircle` is surjective: every $`z : \operatorname{Circle}` is
+$`\exp(\operatorname{angleDiff}(1, z))` for $`\operatorname{angleDiff}(1, z) \in [0, 2\pi)`. -/
 theorem unitToCircle_surjective : Function.Surjective unitToCircle := fun z ↦ by
   have hp : (0 : ℝ) < 2 * Real.pi := by positivity
   refine ⟨⟨Circle.angleDiff 1 z / (2 * Real.pi),
@@ -100,7 +116,8 @@ theorem unitToCircle_surjective : Function.Surjective unitToCircle := fun z ↦ 
   rw [unitToCircle_apply, mul_div_cancel₀ _ hp.ne']
   simpa using Circle.exp_angleDiff_mul (x := 1) (y := z)
 
-/-- `unitToCircle` sends exactly the endpoints `0` and `1` to `1 ∈ Circle`. -/
+/-- {name}`unitToCircle` sends exactly the endpoints $`0` and $`1` to
+$`1 \in \operatorname{Circle}`. -/
 @[simp]
 theorem unitToCircle_eq_one_iff (t : I) : unitToCircle t = 1 ↔ t = 0 ∨ t = 1 := by
   constructor
@@ -117,7 +134,8 @@ theorem unitToCircle_eq_one_iff (t : I) : unitToCircle t = 1 ↔ t = 0 ∨ t = 1
     · exact Or.inr (Subtype.ext (by simpa using htn))
   · rintro (rfl | rfl) <;> simp
 
-/-- Two points of `I` with the same image under `unitToCircle` are equal or opposite endpoints. -/
+/-- Two points of $`I` with the same image under {name}`unitToCircle` are equal or opposite
+endpoints. -/
 theorem eq_or_of_unitToCircle_eq {s t : I} (h : unitToCircle s = unitToCircle t) :
     s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0) := by
   rw [unitToCircle_apply, unitToCircle_apply, Circle.exp_eq_exp] at h
@@ -142,14 +160,15 @@ theorem eq_or_of_unitToCircle_eq {s t : I} (h : unitToCircle s = unitToCircle t)
     exact ⟨Subtype.ext (by simpa using (by linarith [s.property.2, t.property.1] : (s : ℝ) = 1)),
       Subtype.ext (by simpa using (by linarith [s.property.2, t.property.1] : (t : ℝ) = 0))⟩
 
-/-- `unitToCircle` turns addition modulo one into multiplication: if `s + t = v + n` for an integer
-`n`, then `exp (2πis) * exp (2πit) = exp (2πiv)`. -/
+/-- {name}`unitToCircle` turns addition modulo one into multiplication: if $`s + t = v + n` for an
+integer {lean}`n`, then $`\exp(2\pi i s) \cdot \exp(2\pi i t) = \exp(2\pi i v)`. -/
 theorem unitToCircle_mul_unitToCircle {s t v : I} (n : ℤ) (h : (s : ℝ) + t = v + n) :
     unitToCircle s * unitToCircle t = unitToCircle v := by
   rw [unitToCircle_apply, unitToCircle_apply, unitToCircle_apply, ← Circle.exp_add, ← mul_add, h,
     mul_add, Circle.exp_add, Circle.exp_two_pi_mul_int, mul_one]
 
-/-- The loop of rotations of the circle, `t ↦ (z ↦ z * exp (2πit))`, based at the identity. -/
+/-- The loop of rotations of the circle, $`t \mapsto (z \mapsto z \cdot \exp(2\pi i t))`, based at
+the identity. -/
 def circleRotationGenLoop : Ω^ (Fin 1) C(Circle, Circle) (ContinuousMap.id Circle) :=
   ⟨ContinuousMap.curry ⟨fun p : (Fin 1 → I) × Circle ↦ p.2 * unitToCircle (p.1 0), by fun_prop⟩,
     fun t ⟨i, hi⟩ ↦ by
@@ -164,7 +183,8 @@ theorem circleRotationGenLoop_apply (t : Fin 1 → I) (z : Circle) :
 
 end TauCeti
 
-/-- Two maps out of the circle agreeing on every `unitToCircle t = exp (2πit)` are equal. -/
+/-- Two maps out of the circle agreeing on every $`\operatorname{unitToCircle}(t) = \exp(2\pi i t)`
+are equal. -/
 theorem ContinuousMap.ext_unitToCircle {X : Type*} [TopologicalSpace X] {f g : C(Circle, X)}
     (h : ∀ t, f (TauCeti.unitToCircle t) = g (TauCeti.unitToCircle t)) : f = g := by
   ext1 w
@@ -175,15 +195,16 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-/-- A loop `γ` at `x`, read as a map from the unit circle: `unitToCircle t = exp (2πit)` goes to
-`γ t`. It is `γ` extended to `ℝ` and descended to `AddCircle 1`, which is identified with the
-circle by `AddCircle.homeomorphCircle`. -/
+/-- A loop {lean}`γ` at {lean}`x`, read as a map from the unit circle:
+$`\operatorname{unitToCircle}(t) = \exp(2\pi i t)` goes to $`\gamma t`. It is {lean}`γ` extended to
+$`\mathbb{R}` and descended to {lean}`AddCircle (1 : ℝ)`, which is identified with the circle by
+{name}`AddCircle.homeomorphCircle`. -/
 def toCircle (γ : Path x x) : C(Circle, X) :=
   ⟨AddCircle.liftIco 1 0 γ.extend ∘ (AddCircle.homeomorphCircle one_ne_zero).symm,
     (AddCircle.liftIco_zero_continuous (by simp) γ.continuous_extend.continuousOn).comp
       (AddCircle.homeomorphCircle one_ne_zero).symm.continuous⟩
 
-/-- The point `unitToCircle t` of the circle goes to `γ t`. -/
+/-- The point {forward_lean (ns := TauCeti)}`unitToCircle t` of the circle goes to {lean}`γ t`. -/
 @[simp]
 theorem toCircle_unitToCircle (γ : Path x x) (t : I) :
     γ.toCircle (TauCeti.unitToCircle t) = γ t := by
@@ -195,17 +216,17 @@ theorem toCircle_unitToCircle (γ : Path x x) (t : I) :
       AddCircle.liftIco_zero_coe_apply ⟨le_rfl, zero_lt_one⟩, γ.extend_zero, ht', γ.target]
   · rw [AddCircle.liftIco_zero_coe_apply ⟨t.property.1, ht⟩, γ.extend_extends']
 
-/-- The point `exp (2πit)` of the circle goes to `γ t`. -/
+/-- The point $`\exp(2\pi i t)` of the circle goes to {lean}`γ t`. -/
 theorem toCircle_exp (γ : Path x x) (t : I) :
     γ.toCircle (Circle.exp (2 * Real.pi * t)) = γ t := by
   rw [← TauCeti.unitToCircle_apply, γ.toCircle_unitToCircle]
 
-/-- The point `1` of the circle goes to the base point of the loop. -/
+/-- The point $`1` of the circle goes to the base point of the loop. -/
 @[simp]
 theorem toCircle_one (γ : Path x x) : γ.toCircle 1 = x := by
   simpa using γ.toCircle_unitToCircle 0
 
-/-- The constant loop at `x` is the constant map from the circle. -/
+/-- The constant loop at {lean}`x` is the constant map from the circle. -/
 @[simp]
 theorem toCircle_refl (x : X) : (Path.refl x).toCircle = ContinuousMap.const Circle x := by
   ext z
@@ -218,8 +239,8 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The loop `t ↦ f(e^{2πit})` at `f 1` of a free loop `f : S¹ → X`. It is a right inverse of
-`Path.toCircle` (`ContinuousMap.toBasedLoop_toCircle`). -/
+/-- The loop $`t \mapsto f(e^{2\pi i t})` at {lean}`f 1` of a free loop $`f : S^1 \to X`. It is a
+right inverse of {name}`Path.toCircle` ({forward}`ContinuousMap.toBasedLoop_toCircle`). -/
 def toBasedLoop (f : C(Circle, X)) : Path (f 1) (f 1) where
   toContinuousMap := f.comp TauCeti.unitToCircle
   source' := by simp
@@ -230,7 +251,7 @@ theorem toBasedLoop_apply (f : C(Circle, X)) (t : I) :
     f.toBasedLoop t = f (TauCeti.unitToCircle t) :=
   (rfl)
 
-/-- A free loop is recovered from its loop at `f 1` by `Path.toCircle`. -/
+/-- A free loop is recovered from its loop at {lean}`f 1` by {name}`Path.toCircle`. -/
 @[simp]
 theorem toBasedLoop_toCircle (f : C(Circle, X)) : f.toBasedLoop.toCircle = f := by
   ext z
@@ -243,19 +264,21 @@ namespace TauCeti
 
 variable {M : Type*} [TopologicalSpace M]
 
-/-- The free loop `C(Circle, M)` represented by a closed curve `γ` on `[0, 1]`.  The circle point
-`unitToCircle t` is sent to `γ t`. -/
+/-- The free loop {lean}`C(Circle, M)` represented by a closed curve {lean}`γ` on $`[0, 1]`. The
+circle point {forward_lean}`unitToCircle t` is sent to $`\gamma t`. -/
 def loopOfClosedCurve (γ : ℝ → M) (hcont : ContinuousOn γ (Icc (0 : ℝ) 1))
     (hclosed : γ 1 = γ 0) : C(Circle, M) :=
   (Path.ofLine hcont rfl hclosed).toCircle
 
-/-- The loop `loopOfClosedCurve γ hcont hclosed` sends `unitToCircle t` to `γ t`. -/
+/-- The loop {lean}`loopOfClosedCurve γ hcont hclosed` sends {lean}`unitToCircle t` to {lean}`γ t`.
+-/
 @[simp] theorem loopOfClosedCurve_unitToCircle (γ : ℝ → M)
     (hcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hclosed : γ 1 = γ 0) (t : unitInterval) :
     loopOfClosedCurve γ hcont hclosed (unitToCircle t) = γ (t : ℝ) := by
   rw [loopOfClosedCurve, Path.toCircle_unitToCircle, Path.ofLine_apply]
 
-/-- A free loop whose values on `unitToCircle` agree with `γ` is the loop of `γ`. -/
+/-- A free loop whose values on {name}`unitToCircle` agree with {lean}`γ` is the loop of {lean}`γ`.
+-/
 theorem eq_loopOfClosedCurve_of_eqOn_unitToCircle {γ : ℝ → M}
     (hcont : ContinuousOn γ (Icc (0 : ℝ) 1)) (hclosed : γ 1 = γ 0)
     {ℓ : C(Circle, M)} (h : ∀ t : unitInterval, ℓ (unitToCircle t) = γ (t : ℝ)) :
@@ -264,8 +287,9 @@ theorem eq_loopOfClosedCurve_of_eqOn_unitToCircle {γ : ℝ → M}
   intro t
   rw [h t, loopOfClosedCurve_unitToCircle]
 
-/-- The `(p, q)` curve `t ↦ (exp (2πipt), exp (2πiqt))` on the torus `S¹ × S¹`, a loop at
-`(1, 1)` winding `p` times around the first circle and `q` times around the second. -/
+/-- The $`(p, q)` curve $`t \mapsto (\exp(2\pi i p t), \exp(2\pi i q t))` on the torus
+$`S^1 \times S^1`, a loop at $`(1, 1)` winding {lean}`p` times around the first circle and {lean}`q`
+times around the second. -/
 def torusCurve (p q : ℤ) : Path ((1 : Circle), (1 : Circle)) (1, 1) where
   toFun t := (Circle.exp (2 * Real.pi * (p * t)), Circle.exp (2 * Real.pi * (q * t)))
   continuous_toFun := by fun_prop
@@ -281,8 +305,8 @@ theorem torusCurve_apply (p q : ℤ) (t : unitInterval) :
 
 /-! ### The gluing of the boundary tori -/
 
-/-- The homeomorphism `(a, b) ↦ (a ^ p b ^ (-t), a ^ q b ^ s)` of the torus `S¹ × S¹` given by the
-matrix `[[p, -t], [q, s]]` of determinant `s p + t q = 1`. -/
+/-- The homeomorphism $`(a, b) \mapsto (a^p b^{-t}, a^q b^s)` of the torus $`S^1 \times S^1` given
+by the matrix $`[[p, -t], [q, s]]` of determinant {lean}`s * p + t * q = 1`. -/
 def torusGluing (p q s t : ℤ) (h : s * p + t * q = 1) :
     Circle × Circle ≃ₜ Circle × Circle where
   toFun x := (x.1 ^ p * x.2 ^ (-t), x.1 ^ q * x.2 ^ s)
@@ -315,7 +339,7 @@ theorem torusGluing_symm_apply (p q s t : ℤ) (h : s * p + t * q = 1) (x : Circ
     (torusGluing p q s t h).symm x = (x.1 ^ s * x.2 ^ t, x.1 ^ (-q) * x.2 ^ p) :=
   (rfl)
 
-/-- The gluing carries the meridian `(a, 1)` to the `(p, q)` curve. -/
+/-- The gluing carries the meridian $`(a, 1)` to the $`(p, q)` curve. -/
 theorem torusGluing_torusCurve (p q s t : ℤ) (h : s * p + t * q = 1)
     (τ : unitInterval) : torusGluing p q s t h (torusCurve 1 0 τ) = torusCurve p q τ := by
   simp only [torusGluing_apply, torusCurve_apply, Int.cast_one, one_mul, Int.cast_zero, zero_mul,

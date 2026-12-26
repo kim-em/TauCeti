@@ -10,41 +10,45 @@ public import TauCeti.Topology.Algebra.RestrictedProduct.Box
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 import TauCeti.Topology.Algebra.RestrictedProduct.ProductLevel
 import TauCeti.Topology.Circle.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of restricted products
 
-Let `G i` be topological groups with open subgroups `B i`, compact for all but finitely many `i`.
-Restriction of characters to the factors is a topological isomorphism
-`PontryaginDual.restrictedProductContinuousMulEquiv` from the Pontryagin dual of
-`Πʳ i, [G i, B i]` onto `Πʳ i, [PontryaginDual (G i), (B i).pontryaginAnnihilator]`, where the
-dual carries the compact-open topology and the target the restricted-product topology. The
-underlying group isomorphism is `PontryaginDual.restrictedProductMulEquiv`.
+Let $`G(i)` be topological groups with open subgroups $`B(i)`, compact for all but finitely many
+$`i`. Restriction of characters to the factors is a topological isomorphism
+{forward}`PontryaginDual.restrictedProductContinuousMulEquiv` from the Pontryagin dual of
+$`\Pi^r i, [G i, B i]` onto
+$`\Pi^r i, [\operatorname{PontryaginDual}(G(i)), \operatorname{pontryaginAnnihilator}(B(i))]`, where
+the dual carries the compact-open topology and the target the restricted-product topology. The
+underlying group isomorphism is {name}`PontryaginDual.restrictedProductMulEquiv`.
 
 ## Main results
 
-* `PontryaginDual.continuous_restrictedProductMulEquiv`: restriction to the factors is
-  continuous when cofinitely many `B i` are compact; openness of the `B i` is not needed.
-* `PontryaginDual.continuous_restrictedProductMulEquiv_symm`: the inverse, assembling local
-  characters by a finite product, is continuous when every `B i` is open and cofinitely many are
+* {forward}`PontryaginDual.continuous_restrictedProductMulEquiv`: restriction to the factors is
+  continuous when cofinitely many $`B(i)` are compact; openness of the $`B(i)` is not needed.
+* {forward}`PontryaginDual.continuous_restrictedProductMulEquiv_symm`: the inverse, assembling local
+  characters by a finite product, is continuous when every $`B(i)` is open and cofinitely many are
   compact.
-* `PontryaginDual.restrictedProductContinuousMulEquiv`: the resulting isomorphism of topological
-  groups.
+* {forward}`PontryaginDual.restrictedProductContinuousMulEquiv`: the resulting isomorphism of
+  topological groups.
 
 ## Implementation notes
 
 No local compactness, commutativity or Hausdorff assumption is made on the factors. Forward
-continuity uses that, for a set `T` of indices on which `B i` is compact, the characters trivial
-on `B i` for every `i ∈ T` are those mapping the compact box `∏_(i∈T) B i × ∏_(i∉T) {1}` into the
-half circle `Circle.centeredArc (π / 2)`, which contains no nontrivial subgroup. Convergence in
-the restricted product is then coordinatewise. For the inverse, a compact subset of the
-restricted product has all coordinates in `B i` outside a finite set `S`, so on it the
-assembled character is a product over `S`, and the compact-open neighbourhoods are controlled
-factor by factor.
+continuity uses that, for a set $`T` of indices on which $`B(i)` is compact, the characters trivial
+on $`B(i)` for every $`i \in T` are those mapping the compact box
+$`\prod_{i \in T} B(i) \times \prod_{i \notin T} \{1\}` into the half circle
+{forward_lean}`Circle.centeredArc (π / 2)`, which contains no nontrivial subgroup. Convergence in
+the restricted product is then coordinatewise. For the inverse, a compact subset of the restricted
+product has all coordinates in $`B(i)` outside a finite set $`S`, so on it the assembled character
+is a product over $`S`, and the compact-open neighbourhoods are controlled factor by factor.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis (1950), §3.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, thesis (1950), §3.2.
 -/
 
 public section
@@ -57,9 +61,9 @@ namespace PontryaginDual
 variable {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
   (B : ∀ i, Subgroup (G i))
 
-/-- For any set `T` of indices, the characters of the restricted product whose restriction to
-`G i` is trivial on `B i` for every `i ∈ T` are exactly those mapping the box
-`∏_(i∈T) B i × ∏_(i∉T) {1}` into the half circle. -/
+/-- For any set {lean}`T` of indices, the characters of the restricted product whose restriction to
+$`G(i)` is trivial on $`B(i)` for every $`i \in T` are exactly those mapping the box
+$`\prod_{i \in T} B(i) \times \prod_{i \notin T} \{1\}` into the half circle. -/
 private theorem setOf_forall_restrictMulSingle_mem_eq_setOf_mapsTo (T : Set ι)
     [DecidablePred (· ∈ T)] :
     {χ : PontryaginDual (Πʳ i, [G i, B i]) |
@@ -92,8 +96,9 @@ private theorem setOf_forall_restrictMulSingle_mem_eq_setOf_mapsTo (T : Set ι)
     · simpa [ite_eq_left hi] using hb
     · split_ifs <;> simp [RestrictedProduct.mulSingle_eq_of_ne _ _ hj]
 
-/-- For a set `T` of indices on which every `B i` is compact, the characters of the restricted
-product whose restriction to `G i` is trivial on `B i` for every `i ∈ T` form an open set. -/
+/-- For a set {lean}`T` of indices on which every $`B(i)` is compact, the characters of the
+restricted product whose restriction to $`G(i)` is trivial on $`B(i)` for every $`i \in T` form an
+open set. -/
 private theorem isOpen_setOf_forall_restrictMulSingle_mem {T : Set ι}
     (hT : ∀ i ∈ T, IsCompact (B i : Set (G i))) :
     IsOpen {χ : PontryaginDual (Πʳ i, [G i, B i]) |
@@ -128,8 +133,9 @@ theorem continuous_restrictedProductMulEquiv
   simp only [restrictedProductMulEquiv_apply]
   exact (map_continuous (restrictMulSingle B i)).tendsto χ
 
-/-- Uniformly on a compact set `K`, the quotient of a local character `φ i` by `ψ i`, evaluated
-at the `i`-th coordinate, tends to `1` as `φ` tends to `ψ` in the restricted product. -/
+/-- Uniformly on a compact set {lean}`K`, the quotient of a local character $`\varphi i` by
+{lean}`ψ i`, evaluated at the {lean}`i`-th coordinate, tends to $`1` as $`\varphi` tends to
+{lean}`ψ` in the restricted product. -/
 private theorem tendsto_restrictedProduct_div_apply_nhds_one
     (ψ : Πʳ i, [PontryaginDual (G i), (B i).pontryaginAnnihilator]) {K : Set (Πʳ i, [G i, B i])}
     (hK : IsCompact K) (i : ι) :
@@ -188,10 +194,10 @@ theorem continuous_restrictedProductMulEquiv_symm
   rw [heq]
   exact hVU (mul_mem_mul (mem_image_of_mem _ hx) (hφV x hx))
 
-/-- **Duality of restricted products.** For topological groups `G i` with open subgroups `B i`,
-compact for all but finitely many `i`, restriction to the factors is an isomorphism of
-topological groups from the Pontryagin dual of `Πʳ i, [G i, B i]` onto the restricted product of
-the duals `PontryaginDual (G i)` with respect to the annihilators of the `B i`. -/
+/-- *Duality of restricted products.* For topological groups $`G(i)` with open subgroups $`B(i)`,
+compact for all but finitely many $`i`, restriction to the factors is an isomorphism of topological
+groups from the Pontryagin dual of {lean}`Πʳ i, [G i, B i]` onto the restricted product of the duals
+{name}`PontryaginDual` of $`G(i)` with respect to the annihilators of the $`B(i)`. -/
 noncomputable def restrictedProductContinuousMulEquiv
     (hBo : ∀ i, IsOpen (B i : Set (G i))) (hBc : ∀ᶠ i in cofinite, IsCompact (B i : Set (G i))) :
     PontryaginDual (Πʳ i, [G i, B i]) ≃ₜ*
@@ -200,7 +206,7 @@ noncomputable def restrictedProductContinuousMulEquiv
   continuous_toFun := continuous_restrictedProductMulEquiv B hBc
   continuous_invFun := continuous_restrictedProductMulEquiv_symm B hBo hBc
 
-/-- The underlying group isomorphism is `PontryaginDual.restrictedProductMulEquiv`. -/
+/-- The underlying group isomorphism is {name}`PontryaginDual.restrictedProductMulEquiv`. -/
 @[simp]
 theorem coe_restrictedProductContinuousMulEquiv
     (hBo : ∀ i, IsOpen (B i : Set (G i))) (hBc : ∀ᶠ i in cofinite, IsCompact (B i : Set (G i))) :

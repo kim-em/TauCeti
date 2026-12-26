@@ -12,54 +12,62 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.TopologicalMonoid
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 public import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
 import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The loop space of `CPⁿ` splits as `S¹ × ΩS²ⁿ⁺¹`
+# The loop space of $`CP^n` splits as $`S^1 \times \Omega S^{2n+1}`
 
-Let `q : S²ⁿ⁺¹ → CPⁿ` be the Hopf fibration, `n ≥ 1`, and let `v` be a unit vector of `ℂⁿ⁺¹`.
-Given a based map `j : S¹ → ΩCPⁿ` from the circle to the Moore loop space at `[v]`, the
-**based Hopf product** (`TauCeti.ComplexProjectiveSpace.hopfProduct`) is
+Let $`q : S^{2n+1} \to CP^n` be the Hopf fibration, $`n \ge 1`, and let $`v` be a unit vector of
+$`\mathbb{C}^{n+1}`. Given a based map $`j : S^1 \to \Omega CP^n` from the circle to the Moore loop
+space at $`[v]`, the *based Hopf product* ({forward}`TauCeti.ComplexProjectiveSpace.hopfProduct`) is
 
-`j ⋆ Ωq : S¹ × ΩS²ⁿ⁺¹ → ΩCPⁿ`, `(z, γ) ↦ j z * Ωq γ`,
+$`j \star \Omega q : S^1 \times \Omega S^{2n+1} \to \Omega CP^n`,
+$`(z, \gamma) \mapsto j(z) \cdot \Omega q(\gamma)`,
 
-the Moore concatenation of the loop `j z` with the image of the loop `γ` at `v`. When `j` induces
-an isomorphism `π₁(S¹) ≅ π₁(ΩCPⁿ)`, it is a weak homotopy equivalence
-(`TauCeti.ComplexProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`), and such maps `j` exist
-(`TauCeti.ComplexProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`).
+the Moore concatenation of the loop $`j(z)` with the image of the loop $`\gamma` at $`v`. When $`j`
+induces an isomorphism $`\pi_1(S^1) \cong \pi_1(\Omega CP^n)`, it is a weak homotopy equivalence
+({forward}`TauCeti.ComplexProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`), and such maps
+$`j` exist ({forward}`TauCeti.ComplexProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`).
 
 The proof compares homotopy groups through the exact homotopy sequence of the Hopf fibration
-(`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact`). Both spaces are path connected, since
-`S²ⁿ⁺¹` and `CPⁿ` are simply connected. In positive degrees the Moore loop space is a topological
-monoid with a strict unit, so the product acts on homotopy groups by
-`(j ⋆ Ωq)_* (a × b) = j_* a * (Ωq)_* b` (`HomotopyGroup.map_mul_prod`). In degree one the second
-factor vanishes, because `π₁(ΩS²ⁿ⁺¹) = π₂(S²ⁿ⁺¹) = 0`, and `j_*` is bijective by assumption. In
-degrees `k ≥ 2` the first factor vanishes, because the higher homotopy groups of the circle are
-trivial, and `(Ωq)_*` is bijective because the loop-space shift identifies it with
-`q_* : πₖ₊₁(S²ⁿ⁺¹) → πₖ₊₁(CPⁿ)`, an isomorphism for `k + 1 ≥ 3`.
+({module}`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact`). Both spaces are path connected,
+since $`S^{2n+1}` and $`CP^n` are simply connected. In positive degrees the Moore loop space is a
+topological monoid with a strict unit, so the product acts on homotopy groups by
+$`(j \star \Omega q)_*(a \times b) = j_*(a) \cdot (\Omega q)_*(b)`
+({name}`HomotopyGroup.map_mul_prod`). In degree one the second factor vanishes, because
+$`\pi_1(\Omega S^{2n+1}) = \pi_2(S^{2n+1}) = 0`, and $`j_*` is bijective by assumption. In degrees
+$`k \ge 2` the first factor vanishes, because the higher homotopy groups of the circle are trivial,
+and $`(\Omega q)_*` is bijective because the loop-space shift identifies it with
+$`q_* : \pi_{k+1}(S^{2n+1}) \to \pi_{k+1}(CP^n)`, an isomorphism for $`k + 1 \ge 3`.
 
-A suitable `j` comes from a generator of `π₁(ΩCPⁿ) ≅ π₂(CPⁿ)`, which the boundary map of the Hopf
-fibration identifies with `π₁(S¹) ≅ ℤ`: the generating loop, read as a map from the circle, sends
-the counterclockwise generator of `π₁(S¹)` to it.
+A suitable $`j` comes from a generator of $`\pi_1(\Omega CP^n) \cong \pi_2(CP^n)`, which the
+boundary map of the Hopf fibration identifies with $`\pi_1(S^1) \cong \mathbb{Z}`: the generating
+loop, read as a map from the circle, sends the counterclockwise generator of $`\pi_1(S^1)` to it.
 
 Since weak homotopy equivalences induce isomorphisms on singular homology, the splitting reduces
-the integral homology of `ΩCPⁿ` to that of `S¹ × ΩS²ⁿ⁺¹`.
+the integral homology of $`\Omega CP^n` to that of $`S^1 \times \Omega S^{2n+1}`.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.hopfProduct`: the based Hopf product `j ⋆ Ωq`.
-* `TauCeti.ComplexProjectiveSpace.mooreLoopSpaceFundamentalGroupMulEquiv`: for `n ≥ 1`, the
-  isomorphism `π₁(ΩCPⁿ) ≃* ℤ` through `π₂(CPⁿ)` and the boundary map of the Hopf fibration.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfProduct`: the based Hopf product $`j \star \Omega q`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mooreLoopSpaceFundamentalGroupMulEquiv`: for $`n \ge 1`,
+  the isomorphism $`\pi_1(\Omega CP^n) \simeq_{*} \mathbb{Z}` through $`\pi_2(CP^n)` and the
+  boundary map of the Hopf fibration.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`: for `n ≥ 1`, `j ⋆ Ωq`
-  is a weak homotopy equivalence whenever `j` is bijective on fundamental groups.
-* `TauCeti.ComplexProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`: for `n ≥ 1`,
-  there is a based map `j` for which `j ⋆ Ωq` is a weak homotopy equivalence.
+* {forward}`TauCeti.ComplexProjectiveSpace.isWeakHomotopyEquivalence_hopfProduct`: for $`n \ge 1`,
+  $`j \star \Omega q` is a weak homotopy equivalence whenever $`j` is bijective on fundamental
+  groups.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_isWeakHomotopyEquivalence_hopfProduct`: for
+  $`n \ge 1`, there is a based map $`j` for which $`j \star \Omega q` is a weak homotopy
+  equivalence.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 4.41 and Example 4.45.
+* A. Hatcher, _Algebraic Topology_, Theorem 4.41 and Example 4.45.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.
 -/
@@ -75,9 +83,9 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ} (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
 
-/-- The **based Hopf product** `j ⋆ Ωq : S¹ × ΩS²ⁿ⁺¹ → ΩCPⁿ`, `(z, γ) ↦ j z * Ωq γ`: the Moore
-concatenation of the loop `j z` of `CPⁿ` with the image of the loop `γ` of `S²ⁿ⁺¹` under the Hopf
-fibration `q`. -/
+/-- The *based Hopf product* $`j \star \Omega q : S^1 \times \Omega S^{2n+1} \to \Omega CP^n`,
+$`(z, \gamma) \mapsto j(z) \cdot \Omega q(\gamma)`: the Moore concatenation of the loop $`j(z)` of
+$`CP^n` with the image of the loop $`\gamma` of $`S^{2n+1}` under the Hopf fibration $`q`. -/
 def hopfProduct (j : C(Circle, MooreLoopSpace (ComplexProjectiveSpace n) (mk n v))) :
     C(Circle × MooreLoopSpace (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) v,
       MooreLoopSpace (ComplexProjectiveSpace n) (mk n v)) :=
@@ -91,8 +99,8 @@ theorem hopfProduct_apply (j : C(Circle, MooreLoopSpace (ComplexProjectiveSpace 
     hopfProduct v j p = j p.1 * MooreLoopSpace.map ⟨mk n, continuous_mk n⟩ rfl p.2 :=
   (rfl)
 
-/-- The based Hopf product `j ⋆ Ωq`, restricted to `{1} × ΩS²ⁿ⁺¹`, is the looped Hopf map `Ωq`
-when `j 1` is the unit. -/
+/-- The based Hopf product $`j \star \Omega q`, restricted to $`\{1\} \times \Omega S^{2n+1}`, is
+the looped Hopf map $`\Omega q` when {lean}`j 1` is the unit. -/
 theorem hopfProduct_comp_prodMk_const_one
     {j : C(Circle, MooreLoopSpace (ComplexProjectiveSpace n) (mk n v))} (hj : j 1 = 1) :
     (hopfProduct v j).comp ((ContinuousMap.const _ (1 : Circle)).prodMk (ContinuousMap.id _)) =
@@ -102,9 +110,10 @@ theorem hopfProduct_comp_prodMk_const_one
 
 variable {v}
 
-/-- **The loop space of `CPⁿ` splits as `S¹ × ΩS²ⁿ⁺¹`.** For `n ≥ 1` and a based map
-`j : S¹ → ΩCPⁿ` inducing an isomorphism of fundamental groups, the based Hopf product
-`j ⋆ Ωq : S¹ × ΩS²ⁿ⁺¹ → ΩCPⁿ`, `(z, γ) ↦ j z * Ωq γ`, is a weak homotopy equivalence. -/
+/-- *The loop space of $`CP^n` splits as $`S^1 \times \Omega S^{2n+1}`.* For $`n \ge 1` and a based
+map $`j : S^1 \to \Omega CP^n` inducing an isomorphism of fundamental groups, the based Hopf product
+$`j \star \Omega q : S^1 \times \Omega S^{2n+1} \to \Omega CP^n`,
+$`(z, \gamma) \mapsto j(z) \cdot \Omega q(\gamma)`, is a weak homotopy equivalence. -/
 theorem isWeakHomotopyEquivalence_hopfProduct (hn : n ≠ 0)
     {j : C(Circle, MooreLoopSpace (ComplexProjectiveSpace n) (mk n v))} (hj : j 1 = 1)
     (hjb : Function.Bijective (FundamentalGroup.mapOfEq j hj)) :
@@ -133,17 +142,18 @@ theorem isWeakHomotopyEquivalence_hopfProduct (hn : n ≠ 0)
           (bijective_homotopyGroupMap_mk (N := Fin (k + 2)) v)))
 
 variable (v) in
-/-- For `n ≥ 1`, `π₁(ΩCPⁿ) ≅ ℤ`: the loop-space shift gives `π₁(ΩCPⁿ) ≅ π₂(CPⁿ)`, the boundary map
-of the Hopf fibration gives `π₂(CPⁿ) ≅ π₁(S¹)`, and `π₁(S¹) ≅ ℤ` by the degree. -/
+/-- For $`n \ge 1`, $`\pi_1(\Omega CP^n) \cong \mathbb{Z}`: the loop-space shift gives
+$`\pi_1(\Omega CP^n) \cong \pi_2(CP^n)`, the boundary map of the Hopf fibration gives
+$`\pi_2(CP^n) \cong \pi_1(S^1)`, and $`\pi_1(S^1) \cong \mathbb{Z}` by the degree. -/
 def mooreLoopSpaceFundamentalGroupMulEquiv (hn : n ≠ 0) :
     FundamentalGroup (MooreLoopSpace (ComplexProjectiveSpace n) (mk n v)) 1 ≃*
       Multiplicative ℤ :=
   HomotopyGroup.pi1MulEquivFundamentalGroup.symm.trans <|
     (MooreLoopSpace.homotopyGroupMulEquiv (mk n v) 0).trans (pi2MulEquivInt v hn)
 
-/-- The isomorphism `π₁(ΩCPⁿ) ≃* ℤ` evaluated on a class `a`: shift `a` to `π₂(CPⁿ)` by the Moore
-loop-space shift, apply the boundary map of the Hopf fibration to land in `π₁(S¹)`, and take the
-degree of the resulting loop of the circle. -/
+/-- The isomorphism $`\pi_1(\Omega CP^n) \simeq_{*} \mathbb{Z}` evaluated on a class {lean}`a`:
+shift {lean}`a` to $`\pi_2(CP^n)` by the Moore loop-space shift, apply the boundary map of the Hopf
+fibration to land in $`\pi_1(S^1)`, and take the degree of the resulting loop of the circle. -/
 theorem mooreLoopSpaceFundamentalGroupMulEquiv_apply (hn : n ≠ 0)
     (a : FundamentalGroup (MooreLoopSpace (ComplexProjectiveSpace n) (mk n v)) 1) :
     mooreLoopSpaceFundamentalGroupMulEquiv v hn a =
@@ -156,9 +166,10 @@ theorem mooreLoopSpaceFundamentalGroupMulEquiv_apply (hn : n ≠ 0)
   simp [mooreLoopSpaceFundamentalGroupMulEquiv, pi2MulEquivInt_apply]
 
 variable (v) in
-/-- **The based Hopf product realizes the splitting.** For `n ≥ 1` there is a based map
-`j : S¹ → ΩCPⁿ` for which `j ⋆ Ωq : S¹ × ΩS²ⁿ⁺¹ → ΩCPⁿ` is a weak homotopy equivalence: a
-generating loop of `π₁(ΩCPⁿ) ≅ ℤ`, read as a map from the circle. -/
+/-- *The based Hopf product realizes the splitting.* For $`n \ge 1` there is a based map
+$`j : S^1 \to \Omega CP^n` for which
+$`j \star \Omega q : S^1 \times \Omega S^{2n+1} \to \Omega CP^n` is a weak homotopy equivalence: a
+generating loop of $`\pi_1(\Omega CP^n) \cong \mathbb{Z}`, read as a map from the circle. -/
 theorem exists_isWeakHomotopyEquivalence_hopfProduct (hn : n ≠ 0) :
     ∃ j : C(Circle, MooreLoopSpace (ComplexProjectiveSpace n) (mk n v)),
       j 1 = 1 ∧ (hopfProduct v j).IsWeakHomotopyEquivalence :=

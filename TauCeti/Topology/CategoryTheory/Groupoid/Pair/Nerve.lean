@@ -9,14 +9,17 @@ public import TauCeti.Topology.CategoryTheory.Groupoid.Examples
 public import TauCeti.Topology.CategoryTheory.Nerve
 import Mathlib.AlgebraicTopology.SimplicialSet.NerveCodiscrete
 import TauCeti.Topology.CategoryTheory.ComposableArrows
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological nerve of a pair groupoid
 
-For a topological space `X`, `TauCeti.PairGroupoid.nerveHomeomorph` identifies strings of `n`
-arrows in `Codiscrete X` with their `n + 1` vertices in the product topology. Under this
-homeomorphism, simplicial restriction reindexes the vertices along the simplex map
-(`TauCeti.PairGroupoid.nerveHomeomorph_map_apply`).
+For a topological space $`X`, {forward}`TauCeti.PairGroupoid.nerveHomeomorph` identifies strings of
+$`n` arrows in {forward_lean}`CategoryTheory.Codiscrete X` with their $`n + 1` vertices in the
+product topology. Under this homeomorphism, simplicial restriction reindexes the vertices along the
+simplex map ({forward}`TauCeti.PairGroupoid.nerveHomeomorph_map_apply`).
 -/
 
 public noncomputable section
@@ -28,7 +31,7 @@ namespace TauCeti.PairGroupoid
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A string of `n` arrows in a pair groupoid is determined by its `n + 1` vertices. -/
+/-- A string of {lean}`n` arrows in a pair groupoid is determined by its $`n + 1` vertices. -/
 def nerveHomeomorph (X : Type*) [TopologicalSpace X] (n : ℕ) :
     ComposableArrows (Codiscrete X) n ≃ₜ (Fin (n + 1) → X) where
   toEquiv := Codiscrete.equivFun

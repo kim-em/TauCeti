@@ -9,53 +9,59 @@ public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.Push
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellDeformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeleton with the cores of its top cells removed
 
-Let `C` be a relative CW complex and `n : ℕ`, and write `Xⁿ = skeletonLT C (n + 1)` and
-`Xⁿ⁻¹ = skeletonLT C n` for the skeleta made of the cells of dimension at most `n` and below `n`.
-Removing from `Xⁿ` the image `map n j '' ball 0 2⁻¹` of the inner half of every open `n`-cell
-leaves `TauCeti.skeletonNeighborhood C n`: `Xⁿ⁻¹` together with the outer halves of the open
-`n`-cells.  It is a neighbourhood of `Xⁿ⁻¹` in `Xⁿ`, and it deformation retracts onto `Xⁿ⁻¹`, so
-`(Xⁿ, Xⁿ⁻¹)` is a good pair in the sense of Hatcher.
+Let $`C` be a relative CW complex and $`n : \mathbb{N}`, and write
+$`X^n = \operatorname{skeletonLT}(C, n + 1)` and $`X^{n-1} = \operatorname{skeletonLT}(C, n)` for
+the skeleta made of the cells of dimension at most $`n` and below $`n`. Removing from $`X^n` the
+image $`\operatorname{map}(n, j)[\operatorname{ball}(0, 2^{-1})]` of the inner half of every open
+$`n`-cell leaves {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n`: $`X^{n-1}` together with
+the outer halves of the open $`n`-cells. It is a neighbourhood of $`X^{n-1}` in $`X^n`, and it
+deformation retracts onto $`X^{n-1}`, so $`(X^n, X^{n-1})` is a good pair in the sense of Hatcher.
 
-The deformation is one homotopy `TauCeti.skeletonNeighborhoodHomotopy C n` of the whole of
-`Xⁿ`, starting at the identity.  Inside each closed `n`-cell, read through the characteristic map,
-it pushes
-points radially outwards: the point `y` of the closed unit ball moves along the segment from `y`
-to `2 • y` if `‖y‖ ≤ 2⁻¹`, and to `‖y‖⁻¹ • y` otherwise.  It fixes `Xⁿ⁻¹` pointwise at all times,
-keeps `skeletonNeighborhood C n` inside itself at all times, and at the end sends
-`skeletonNeighborhood C n` into `Xⁿ⁻¹`.  Consequently the inclusion of pairs
-`(Xⁿ, Xⁿ⁻¹) ⟶ (Xⁿ, skeletonNeighborhood C n)` is a homotopy equivalence of pairs, while in the
-second pair `Xⁿ⁻¹` lies in the interior of the subspace and can
-be excised.
+The deformation is one homotopy {forward}`TauCeti.skeletonNeighborhoodHomotopy` of $`C` and $`n` of
+the whole of $`X^n`, starting at the identity. Inside each closed $`n`-cell, read through the
+characteristic map, it pushes points radially outwards: the point $`y` of the closed unit ball moves
+along the segment from $`y` to $`2 \cdot y` if $`\|y\| \le 2^{-1}`, and to $`\|y\|^{-1} \cdot y`
+otherwise. It fixes $`X^{n-1}` pointwise at all times, keeps {forward}`TauCeti.skeletonNeighborhood`
+of $`C` and $`n` inside itself at all times, and at the end sends
+{forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n` into $`X^{n-1}`. Consequently the inclusion
+of pairs $`(X^n, X^{n-1}) \longrightarrow (X^n, \operatorname{skeletonNeighborhood}(C, n))` is a
+homotopy equivalence of pairs, while in the second pair $`X^{n-1}` lies in the interior of the
+subspace and can be excised.
 
 ## Main definitions
 
-* `TauCeti.skeletonNeighborhood C n`: `Xⁿ` minus the inner halves of the open `n`-cells.
-* `TauCeti.skeletonNeighborhoodHomotopy C n`: the homotopy of `Xⁿ` from the identity to
-  `TauCeti.skeletonNeighborhoodEndpoint C n`.
-* `TauCeti.skeletonNeighborhoodHomotopyRel C n`: the same deformation read on
-  `TauCeti.skeletonNeighborhood C n`, a homotopy relative to `Xⁿ⁻¹` from the identity to a map
-  into `Xⁿ⁻¹`.
+* {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n`: $`X^n` minus the inner halves of the
+  open $`n`-cells.
+* {forward}`TauCeti.skeletonNeighborhoodHomotopy` of $`C` and $`n`: the homotopy of $`X^n` from the
+  identity to {forward}`TauCeti.skeletonNeighborhoodEndpoint` of $`C` and $`n`.
+* {forward}`TauCeti.skeletonNeighborhoodHomotopyRel` of $`C` and $`n`: the same deformation read on
+  {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n`, a homotopy relative to $`X^{n-1}` from
+  the identity to a map into $`X^{n-1}`.
 
 ## Main results
 
-* `TauCeti.isClosed_iUnion_map_closedBall`: the closed cores of radius `r < 1` of the open
-  `n`-cells form a closed set.
-* `TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`: `skeletonNeighborhood C n` is a
-  neighbourhood of `Xⁿ⁻¹` in `Xⁿ`.
-* `TauCeti.skeletonNeighborhoodHomotopy_apply_of_mem`: the homotopy fixes `Xⁿ⁻¹`.
-* `TauCeti.skeletonNeighborhoodHomotopy_mem`: the homotopy keeps
-  `skeletonNeighborhood C n` inside itself.
-* `TauCeti.skeletonNeighborhoodEndpoint_mem`: its endpoint sends
-  `skeletonNeighborhood C n` into `Xⁿ⁻¹`.
+* {forward}`TauCeti.isClosed_iUnion_map_closedBall`: the closed cores of radius $`r < 1` of the open
+  $`n`-cells form a closed set.
+* {forward}`TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`:
+  {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n` is a neighbourhood of $`X^{n-1}` in
+  $`X^n`.
+* {forward}`TauCeti.skeletonNeighborhoodHomotopy_apply_of_mem`: the homotopy fixes $`X^{n-1}`.
+* {forward}`TauCeti.skeletonNeighborhoodHomotopy_mem`: the homotopy keeps
+  {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n` inside itself.
+* {forward}`TauCeti.skeletonNeighborhoodEndpoint_mem`: its endpoint sends
+  {forward}`TauCeti.skeletonNeighborhood` of $`C` and $`n` into $`X^{n-1}`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 2.1 (good pairs) and Section 2.2, Lemma 2.34, whose proof uses that `(Xⁿ, Xⁿ⁻¹)` is a
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 2.1 (good pairs) and Section 2.2, Lemma 2.34, whose proof uses that $`(X^n, X^{n-1})` is a
   good pair.
 -/
 
@@ -71,11 +77,12 @@ namespace TauCeti
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
 
-/-- The `n`-skeleton `Xⁿ = skeletonLT C (n + 1)` of a relative CW complex with the inner half
-`map n j '' ball 0 2⁻¹` of every open `n`-cell removed: `Xⁿ⁻¹ = skeletonLT C n` together with the
-outer halves of the open `n`-cells.  It is a neighbourhood of `Xⁿ⁻¹` in `Xⁿ`
-(`TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`) which deformation retracts onto
-`Xⁿ⁻¹` through `TauCeti.skeletonNeighborhoodHomotopy`. -/
+/-- The {lean}`n`-skeleton $`X^n = \operatorname{skeletonLT}(C, n + 1)` of a relative CW complex
+with the inner half $`\operatorname{map}(n, j)[\operatorname{ball}(0, 2^{-1})]` of every open
+{lean}`n`-cell removed: $`X^{n-1} = \operatorname{skeletonLT}(C, n)` together with the outer halves
+of the open {lean}`n`-cells. It is a neighbourhood of $`X^{n-1}` in $`X^n`
+({forward}`TauCeti.skeletonLT_subset_interior_skeletonNeighborhood`) which deformation retracts onto
+$`X^{n-1}` through {forward}`TauCeti.skeletonNeighborhoodHomotopy`. -/
 def skeletonNeighborhood (n : ℕ) : Set X :=
   (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) \ ⋃ j : cell C n, map n j '' ball 0 2⁻¹
 
@@ -100,10 +107,10 @@ lemma skeletonLT_subset_skeletonNeighborhood (n : ℕ) :
   rintro j y hy rfl
   exact map_notMem_skeletonLT j (hy.trans (by norm_num)) hx
 
-/-- **The closed cores of the open `n`-cells form a closed set**: for `r < 1`, the union over all
-`n`-cells of the images of the closed ball of radius `r` under the characteristic maps is closed.
-Each core lies in its open cell. A closed cell of dimension `n` meets the union only in its
-own compact core; open cells of other dimensions are disjoint from it. -/
+/-- *The closed cores of the open {lean}`n`-cells form a closed set*: for $`r < 1`, the union over
+all {lean}`n`-cells of the images of the closed ball of radius {lean}`r` under the characteristic
+maps is closed. Each core lies in its open cell. A closed cell of dimension {lean}`n` meets the
+union only in its own compact core; open cells of other dimensions are disjoint from it. -/
 theorem isClosed_iUnion_map_closedBall (n : ℕ) {r : ℝ} (hr : r < 1) :
     IsClosed (⋃ j : cell C n, map n j '' closedBall 0 r) := by
   have hcore (j : cell C n) : map n j '' closedBall 0 r ⊆ openCell n j :=
@@ -138,8 +145,8 @@ theorem isClosed_iUnion_map_closedBall (n : ℕ) {r : ℝ} (hr : r < 1) :
     simp [Ne.symm hm]
 
 variable (C) in
-/-- **`TauCeti.skeletonNeighborhood C n` is a neighbourhood of `Xⁿ⁻¹ = skeletonLT C n` in
-`Xⁿ = skeletonLT C (n + 1)`.** -/
+/-- *{lean}`TauCeti.skeletonNeighborhood C n` is a neighbourhood of
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)` in $`X^n = \operatorname{skeletonLT}(C, n + 1)`.* -/
 theorem skeletonLT_subset_interior_skeletonNeighborhood (n : ℕ) :
     (Subtype.val ⁻¹' (skeletonLT C n : Set X) : Set (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) ⊆
       interior (Subtype.val ⁻¹' skeletonNeighborhood C n) := by
@@ -156,7 +163,8 @@ theorem skeletonLT_subset_interior_skeletonNeighborhood (n : ℕ) :
     exact map_notMem_skeletonLT j ((mem_closedBall_zero_iff.1 hy).trans_lt (by norm_num))
       (hxy ▸ hx)
 
-/-- The radial push `TauCeti.radialPush 2⁻¹` of the closed unit ball, as a continuous map. -/
+/-- The radial push {lean}`TauCeti.radialPush (E := Fin n → ℝ) 2⁻¹` of the closed unit ball, as a
+continuous map. -/
 private def radialPushMap (n : ℕ) : C(I × (Fin n → ℝ), Fin n → ℝ) :=
   ⟨fun q ↦ radialPush 2⁻¹ q.1 q.2, continuous_radialPush (by norm_num)⟩
 
@@ -169,7 +177,7 @@ private lemma norm_radialPushMap_le_one (n : ℕ) (t : I) (y : Fin n → ℝ) (h
   norm_radialPush_le_one t hy
 
 omit [T2Space X] in
-/-- Through the characteristic map of an `n`-cell, the radial push of the cells is the radial
+/-- Through the characteristic map of an {lean}`n`-cell, the radial push of the cells is the radial
 push of the closed unit ball. -/
 private lemma cellDeformation_radialPushMap_map {n : ℕ} (t : I) (j : cell C n) {y : Fin n → ℝ}
     (hy : ‖y‖ ≤ 1) :
@@ -177,8 +185,8 @@ private lemma cellDeformation_radialPushMap_map {n : ℕ} (t : I) (j : cell C n)
       map n j (radialPush 2⁻¹ t y) :=
   cellDeformation_map (radialPushMap_of_norm_eq_one n) (mem_univ j) t hy
 
-/-- A point of a closed `n`-cell belongs to the skeletal neighborhood exactly when it lies outside
-the inner half of its cell. -/
+/-- A point of a closed {lean}`n`-cell belongs to the skeletal neighborhood exactly when it lies
+outside the inner half of its cell. -/
 @[simp]
 lemma map_mem_skeletonNeighborhood_iff {n : ℕ} (j : cell C n) {y : Fin n → ℝ}
     (hy : ‖y‖ ≤ 1) : map n j y ∈ skeletonNeighborhood C n ↔ (2 : ℝ)⁻¹ ≤ ‖y‖ := by
@@ -196,7 +204,7 @@ lemma map_mem_skeletonNeighborhood_iff {n : ℕ} (j : cell C n) {y : Fin n → �
     exact map_mem_skeletonLT_of_norm_eq_one j hy
 
 variable (C) in
-/-- The radial push of the `n`-cells as a homotopy of `skeletonLT C (n + 1)`. -/
+/-- The radial push of the {lean}`n`-cells as a homotopy of {lean}`skeletonLT C (n + 1)`. -/
 private def pushMap (n : ℕ) :
     C(I × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X), (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) :=
   ⟨fun p ↦ ⟨cellDeformation (univ : Set (cell C n)) (radialPushMap n) (p.1, p.2),
@@ -210,20 +218,21 @@ private lemma pushMap_apply_coe {n : ℕ} (p : I × (skeletonLT C ((n + 1 : ℕ)
   (rfl)
 
 variable (C) in
-/-- The endpoint of `TauCeti.skeletonNeighborhoodHomotopy`: the self-map of
-`Xⁿ = skeletonLT C (n + 1)`
-which pushes the outer half of every open `n`-cell onto its boundary and expands the inner half
-over the whole cell.  It sends `TauCeti.skeletonNeighborhood C n` into `Xⁿ⁻¹ = skeletonLT C n`. -/
+/-- The endpoint of {forward}`TauCeti.skeletonNeighborhoodHomotopy`: the self-map of
+$`X^n = \operatorname{skeletonLT}(C, n + 1)` which pushes the outer half of every open
+{lean}`n`-cell onto its boundary and expands the inner half over the whole cell. It sends
+{lean}`TauCeti.skeletonNeighborhood C n` into $`X^{n-1} = \operatorname{skeletonLT}(C, n)`. -/
 def skeletonNeighborhoodEndpoint (n : ℕ) :
     C(skeletonLT C ((n + 1 : ℕ) : ℕ∞), skeletonLT C ((n + 1 : ℕ) : ℕ∞)) :=
   (pushMap C n).curry 1
 
 variable (C) in
-/-- The radial deformation of the `n`-skeleton `Xⁿ = skeletonLT C (n + 1)` of a relative CW
-complex: inside each closed `n`-cell, read through the characteristic map, it moves `y` along the
-segment from `y` to `2 • y` if `‖y‖ ≤ 2⁻¹` and to `‖y‖⁻¹ • y` otherwise.  It fixes
-`Xⁿ⁻¹ = skeletonLT C n`, keeps `TauCeti.skeletonNeighborhood C n` inside itself, and ends at
-`TauCeti.skeletonNeighborhoodEndpoint C n`. -/
+/-- The radial deformation of the {lean}`n`-skeleton $`X^n = \operatorname{skeletonLT}(C, n + 1)` of
+a relative CW complex: inside each closed {lean}`n`-cell, read through the characteristic map, it
+moves $`y` along the segment from $`y` to $`2 \cdot y` if $`\|y\| \le 2^{-1}` and to
+$`\|y\|^{-1} \cdot y` otherwise. It fixes $`X^{n-1} = \operatorname{skeletonLT}(C, n)`, keeps
+{lean}`TauCeti.skeletonNeighborhood C n` inside itself, and ends at
+{lean}`TauCeti.skeletonNeighborhoodEndpoint C n`. -/
 def skeletonNeighborhoodHomotopy (n : ℕ) :
     (ContinuousMap.id _).Homotopy (skeletonNeighborhoodEndpoint C n) where
   toContinuousMap := pushMap C n
@@ -241,22 +250,23 @@ private lemma coe_skeletonNeighborhoodHomotopy_apply {n : ℕ} (t : I)
       cellDeformation (univ : Set (cell C n)) (radialPushMap n) (t, (x : X)) :=
   (rfl)
 
-/-- On a closed `n`-cell, the skeletal deformation is the straight-line homotopy
-`TauCeti.radialPush 2⁻¹` to the scaled radial retraction, read through the characteristic map. -/
+/-- On a closed {lean}`n`-cell, the skeletal deformation is the straight-line homotopy
+{lean}`TauCeti.radialPush (E := Fin n → ℝ) 2⁻¹` to the scaled radial retraction, read through the
+characteristic map. -/
 lemma skeletonNeighborhoodHomotopy_map {n : ℕ} (t : I) (j : cell C n)
     {y : Fin n → ℝ} (hy : ‖y‖ ≤ 1)
     (x : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) (hx : (x : X) = map n j y) :
     ((skeletonNeighborhoodHomotopy C n (t, x) : X)) = map n j (radialPush 2⁻¹ t y) := by
   rw [coe_skeletonNeighborhoodHomotopy_apply, hx, cellDeformation_radialPushMap_map t j hy]
 
-/-- The deformation fixes `Xⁿ⁻¹ = skeletonLT C n` pointwise. -/
+/-- The deformation fixes $`X^{n-1} = \operatorname{skeletonLT}(C, n)` pointwise. -/
 @[simp]
 lemma skeletonNeighborhoodHomotopy_apply_of_mem {n : ℕ} (t : I)
     (x : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) (hx : (x : X) ∈ (skeletonLT C n : Set X)) :
     skeletonNeighborhoodHomotopy C n (t, x) = x :=
   Subtype.ext (cellDeformation_of_mem_skeletonLT hx)
 
-/-- The endpoint of the deformation fixes `Xⁿ⁻¹ = skeletonLT C n` pointwise. -/
+/-- The endpoint of the deformation fixes $`X^{n-1} = \operatorname{skeletonLT}(C, n)` pointwise. -/
 @[simp]
 lemma skeletonNeighborhoodEndpoint_apply_of_mem {n : ℕ}
     (x : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X))
@@ -265,7 +275,7 @@ lemma skeletonNeighborhoodEndpoint_apply_of_mem {n : ℕ}
   rw [← (skeletonNeighborhoodHomotopy C n).apply_one,
     skeletonNeighborhoodHomotopy_apply_of_mem 1 x hx]
 
-/-- The deformation keeps `TauCeti.skeletonNeighborhood C n` inside itself at every time. -/
+/-- The deformation keeps {lean}`TauCeti.skeletonNeighborhood C n` inside itself at every time. -/
 lemma skeletonNeighborhoodHomotopy_mem {n : ℕ} (t : I)
     (x : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X))
     (hx : (x : X) ∈ skeletonNeighborhood C n) :
@@ -286,8 +296,8 @@ lemma skeletonNeighborhoodHomotopy_mem {n : ℕ} (t : I)
   · exact skeletonLT_subset_skeletonNeighborhood n
       (map_mem_skeletonLT_of_norm_eq_one j hz1)
 
-/-- The endpoint of the deformation sends `TauCeti.skeletonNeighborhood C n` into
-`Xⁿ⁻¹ = skeletonLT C n`. -/
+/-- The endpoint of the deformation sends {lean}`TauCeti.skeletonNeighborhood C n` into
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)`. -/
 lemma skeletonNeighborhoodEndpoint_mem {n : ℕ} (x : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X))
     (hx : (x : X) ∈ skeletonNeighborhood C n) :
     (skeletonNeighborhoodEndpoint C n x : X) ∈ (skeletonLT C n : Set X) := by
@@ -301,10 +311,11 @@ lemma skeletonNeighborhoodEndpoint_mem {n : ℕ} (x : (skeletonLT C ((n + 1 : �
   exact map_mem_skeletonLT_of_norm_eq_one j (norm_radialPush_one (by norm_num) hy2)
 
 variable (C) in
-/-- **The skeletal neighbourhood deforms onto the `(n-1)`-skeleton relative to it.** The
-deformation `TauCeti.skeletonNeighborhoodHomotopy` of `Xⁿ`, read on the points of
-`N = TauCeti.skeletonNeighborhood C n`, is a homotopy relative to `Xⁿ⁻¹ = skeletonLT C n` from the
-identity of `N` to a map with values in `Xⁿ⁻¹`. -/
+/-- *The skeletal neighbourhood deforms onto the $`(n-1)`-skeleton relative to it.* The deformation
+{name}`TauCeti.skeletonNeighborhoodHomotopy` of $`X^n`, read on the points of
+$`N` = {lean}`TauCeti.skeletonNeighborhood C n`, is a homotopy relative to
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)` from the identity of $`N` to a map with values in
+$`X^{n-1}`. -/
 def skeletonNeighborhoodHomotopyRel (n : ℕ) :
     (ContinuousMap.id (skeletonNeighborhood C n)).HomotopyRel
       ⟨fun x ↦ ⟨skeletonNeighborhoodEndpoint C n ⟨x, skeletonNeighborhood_subset_skeletonLT_succ C n
@@ -331,9 +342,9 @@ def skeletonNeighborhoodHomotopyRel (n : ℕ) :
     rw [skeletonNeighborhoodHomotopy_apply_of_mem t
       ⟨x.val, skeletonNeighborhood_subset_skeletonLT_succ C n x.property⟩ (by exact hx)]
 
-/-- `TauCeti.skeletonNeighborhoodHomotopyRel C n` is the deformation
-`TauCeti.skeletonNeighborhoodHomotopy C n` of `Xⁿ`, read on the points of
-`TauCeti.skeletonNeighborhood C n`. -/
+/-- {lean}`TauCeti.skeletonNeighborhoodHomotopyRel C n` is the deformation
+{lean}`TauCeti.skeletonNeighborhoodHomotopy C n` of $`X^n`, read on the points of
+{lean}`TauCeti.skeletonNeighborhood C n`. -/
 @[simp]
 lemma coe_skeletonNeighborhoodHomotopyRel_apply {n : ℕ} (t : I)
     (x : skeletonNeighborhood C n) :

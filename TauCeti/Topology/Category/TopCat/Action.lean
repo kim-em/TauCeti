@@ -9,12 +9,15 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Category.TopCat.Basic
 
-/-!
-# Continuous actions as functors to `TopCat`
+set_option doc.verso true
 
-A monoid `G` acting on a space `X` by continuous maps `g • ·` is the same as a functor
-`SingleObj G ⥤ TopCat` sending the unique object to `X`. This file defines that functor,
-`TopCat.actionFunctor X G`, and records how it acts on objects and morphisms.
+/-!
+# Continuous actions as functors to {name}`TopCat`
+
+A monoid $`G` acting on a space $`X` by continuous maps $`g \cdot \cdot` is the same as a functor
+{name}`CategoryTheory.SingleObj` $`G` ⥤ {name}`TopCat` sending the unique object to $`X`. This file
+defines that functor, {name}`TopCat.actionFunctor` of $`X` and $`G`,
+and records how it acts on objects and morphisms.
 -/
 
 public section
@@ -27,8 +30,9 @@ namespace TopCat
 
 variable (X : TopCat.{w}) (G : Type*) [Monoid G] [MulAction G X] [ContinuousConstSMul G X]
 
-/-- A continuous action of a monoid `G` on a space `X`, as the functor `SingleObj G ⥤ TopCat`
-sending the unique object to `X` and `g` to the continuous map `g • ·`. -/
+/-- A continuous action of a monoid {lean}`G` on a space {lean}`X`, as the functor
+{lean}`SingleObj G ⥤ TopCat` sending the unique object to {lean}`X` and $`g` to the continuous map
+$`g \cdot \cdot`. -/
 @[expose]
 def actionFunctor : SingleObj G ⥤ TopCat.{w} :=
   SingleObj.functor

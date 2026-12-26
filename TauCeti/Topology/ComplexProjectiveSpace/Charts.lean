@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Topology.ComplexProjectiveSpace.Basic
 public import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous-coordinate charts on complex projective space
 
-On the open set where the homogeneous coordinate `k` is nonzero, the ratios `X_j / X_k`
+On the open set where the homogeneous coordinate $`k` is nonzero, the ratios $`X_j / X_k`
 give a homeomorphism with complex affine space. These charts are constructed directly on the
 circle quotient of the unit sphere. The inverse inserts a coordinate equal to one and normalizes
 the resulting vector to unit length. The other coordinates may vanish.
@@ -22,7 +25,7 @@ with homogeneous-coordinate charts of toric projective space.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section
@@ -35,8 +38,8 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- The homogeneous ratio `X_j / X_k`. Outside the chart `X_k ≠ 0` it is zero, following
-the convention for division in `ℂ`. -/
+/-- The homogeneous ratio $`X_j / X_k`. Outside the chart $`X_k \ne 0` it is zero, following
+the convention for division in $`\mathbb{C}`. -/
 def ratio (k j : Fin (n + 1)) : ComplexProjectiveSpace n → ℂ :=
   ComplexProjectiveSpace.lift n (fun v ↦ v.val j / v.val k) fun c _ ↦
     mul_div_mul_left _ _ (ne_zero_of_mem_unit_sphere c)
@@ -48,7 +51,7 @@ theorem ratio_mk (k j : Fin (n + 1))
     ratio k j (mk n v) = v.val j / v.val k :=
   ComplexProjectiveSpace.lift_mk n _ _ v
 
-/-- The standard affine open where the `k`th homogeneous coordinate is nonzero. -/
+/-- The standard affine open where the {lean}`k`th homogeneous coordinate is nonzero. -/
 def affineOpen (k : Fin (n + 1)) : Set (ComplexProjectiveSpace n) :=
   {p | ratio k k p ≠ 0}
 
@@ -57,8 +60,8 @@ def affineOpen (k : Fin (n + 1)) : Set (ComplexProjectiveSpace n) :=
 theorem mem_affineOpen_iff (k : Fin (n + 1)) (p : ComplexProjectiveSpace n) :
     p ∈ affineOpen k ↔ ratio k k p ≠ 0 := Iff.rfl
 
-/-- The class of a unit vector lies in the `k`th affine open exactly when its `k`th coordinate is
-nonzero. -/
+/-- The class of a unit vector lies in the {lean}`k`th affine open exactly when its {lean}`k`th
+coordinate is nonzero. -/
 theorem mk_mem_affineOpen_iff (k : Fin (n + 1))
     (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     mk n v ∈ affineOpen k ↔ v.val k ≠ 0 := by
@@ -104,26 +107,27 @@ theorem continuousOn_ratio (k j : Fin (n + 1)) : ContinuousOn (ratio k j) (affin
     (((PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℂ) k).comp
       continuous_subtypeVal).continuousAt) hk
 
-/-- The homogeneous coordinate vector `(z₀, …, 1, …, z_{n-1})` of the point with affine
-coordinates `z` in the chart `X_k ≠ 0`, with the entry `1` in position `k`. -/
+/-- The homogeneous coordinate vector $`(z_0, \ldots, 1, \ldots, z_{n-1})` of the point with affine
+coordinates {lean}`z` in the chart $`X_k \ne 0`, with the entry $`1` in position {lean}`k`. -/
 def affineVector (k : Fin (n + 1)) (z : Fin n → ℂ) :
     EuclideanSpace ℂ (Fin (n + 1)) :=
   WithLp.toLp 2 (Fin.insertNth (α := fun _ ↦ ℂ) k 1 z)
 
-/-- The homogeneous coordinate vector of an affine point has the entry `1` in position `k`. -/
+/-- The homogeneous coordinate vector of an affine point has the entry $`1` in position {lean}`k`.
+-/
 @[simp]
 theorem affineVector_apply_self (k : Fin (n + 1)) (z : Fin n → ℂ) : affineVector k z k = 1 := by
   simp [affineVector]
 
 /-- The homogeneous coordinate vector of an affine point has its affine coordinates away from
-position `k`. -/
+position {lean}`k`. -/
 @[simp]
 theorem affineVector_apply_succAbove (k : Fin (n + 1)) (z : Fin n → ℂ) (j : Fin n) :
     affineVector k z (k.succAbove j) = z j := by
   simp [affineVector]
 
-/-- The homogeneous coordinate vector of the centre of the chart `X_k ≠ 0` is the basis vector
-`e_k`. -/
+/-- The homogeneous coordinate vector of the centre of the chart $`X_k \ne 0` is the basis vector
+$`e_k`. -/
 @[simp]
 theorem affineVector_zero (k : Fin (n + 1)) :
     affineVector k (0 : Fin n → ℂ) = EuclideanSpace.single k 1 := by
@@ -142,15 +146,15 @@ theorem continuous_affineVector (k : Fin (n + 1)) : Continuous (affineVector (n 
   (PiLp.continuous_toLp 2 (fun _ : Fin (n + 1) ↦ ℂ)).comp
     (continuous_const.finInsertNth k continuous_id)
 
-/-- The squared norm of the homogeneous coordinate vector of the point with affine coordinates `z`
-is `1 + ∑ |z_j|²`. -/
+/-- The squared norm of the homogeneous coordinate vector of the point with affine coordinates
+{lean}`z` is $`1 + \sum_j |z_j|^2`. -/
 theorem norm_affineVector_sq (k : Fin (n + 1)) (z : Fin n → ℂ) :
     ‖affineVector k z‖ ^ 2 = 1 + ∑ j, ‖z j‖ ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_succAbove _ k]
   simp
 
-/-- Inserting a zero coordinate in position `k`, as a continuous linear map into
-`EuclideanSpace ℂ (Fin (n + 1))`. It is the derivative of `affineVector k`. -/
+/-- Inserting a zero coordinate in position {lean}`k`, as a continuous linear map into
+{lean}`EuclideanSpace ℂ (Fin (n + 1))`. It is the derivative of {lean}`affineVector k`. -/
 def insertZeroL (k : Fin (n + 1)) : (Fin n → ℂ) →L[ℂ] EuclideanSpace ℂ (Fin (n + 1)) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun v ↦ WithLp.toLp 2 (Fin.insertNth (α := fun _ ↦ ℂ) k 0 v)
@@ -161,25 +165,26 @@ def insertZeroL (k : Fin (n + 1)) : (Fin n → ℂ) →L[ℂ] EuclideanSpace ℂ
         ext i
         induction i using Fin.succAboveCases k <;> simp }
 
-/-- The value of `insertZeroL k` at `v` is `v` with a zero inserted in position `k`. -/
+/-- The value of {lean}`insertZeroL k` at {lean}`v` is {lean}`v` with a zero inserted in position
+{lean}`k`. -/
 theorem insertZeroL_apply (k : Fin (n + 1)) (v : Fin n → ℂ) :
     insertZeroL k v = WithLp.toLp 2 (Fin.insertNth (α := fun _ ↦ ℂ) k 0 v) :=
   (rfl)
 
-/-- Inserting a zero coordinate in position `k` gives the entry `0` in position `k`. -/
+/-- Inserting a zero coordinate in position {lean}`k` gives the entry $`0` in position {lean}`k`. -/
 @[simp]
 theorem insertZeroL_apply_self (k : Fin (n + 1)) (v : Fin n → ℂ) : insertZeroL k v k = 0 := by
   simp [insertZeroL_apply]
 
-/-- Inserting a zero coordinate in position `k` keeps the coordinates of `v` away from
-position `k`. -/
+/-- Inserting a zero coordinate in position {lean}`k` keeps the coordinates of {lean}`v` away from
+position {lean}`k`. -/
 @[simp]
 theorem insertZeroL_apply_succAbove (k : Fin (n + 1)) (v : Fin n → ℂ) (j : Fin n) :
     insertZeroL k v (k.succAbove j) = v j := by
   simp [insertZeroL_apply]
 
-/-- The unit representative `w / ‖w‖` of the point with affine coordinates `z` in the chart
-`X_k ≠ 0`, for its homogeneous coordinate vector `w = affineVector k z`. -/
+/-- The unit representative $`w / \|w\|` of the point with affine coordinates $`z` in the chart
+$`X_k \ne 0`, for its homogeneous coordinate vector {forward_lean}`w = affineVector k z`. -/
 def affineUnitVector (k : Fin (n + 1)) :
     C((Fin n → ℂ), sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :=
   normalizeToSphere (affineVector k) (continuous_affineVector k) (affineVector_ne_zero k)
@@ -191,29 +196,29 @@ theorem coe_affineUnitVector_apply (k : Fin (n + 1)) (z : Fin n → ℂ) :
       ‖affineVector k z‖⁻¹ • affineVector k z := by
   rw [affineUnitVector, coe_normalizeToSphere_apply, NormedSpace.normalize]
 
-/-- The unit representative of the centre of the chart `X_k ≠ 0` is the basis vector `e_k`. -/
+/-- The unit representative of the centre of the chart $`X_k \ne 0` is the basis vector $`e_k`. -/
 @[simp]
 theorem coe_affineUnitVector_zero (k : Fin (n + 1)) :
     (affineUnitVector k (0 : Fin n → ℂ) : EuclideanSpace ℂ (Fin (n + 1))) =
       EuclideanSpace.single k 1 := by
   simp [coe_affineUnitVector_apply]
 
-/-- The coordinates of the unit representative `w / ‖w‖` of an affine point. -/
+/-- The coordinates of the unit representative $`w / \|w\|` of an affine point. -/
 theorem affineUnitVector_apply (k : Fin (n + 1)) (z : Fin n → ℂ) (i : Fin (n + 1)) :
     (affineUnitVector k z : EuclideanSpace ℂ (Fin (n + 1))) i =
       (‖affineVector k z‖⁻¹ : ℝ) * affineVector k z i := by
   rw [coe_affineUnitVector_apply]
   simp [Complex.real_smul]
 
-/-- The coordinate `k` of the unit representative of an affine point of the chart `X_k ≠ 0` is
-the positive real number `1 / ‖w‖`. -/
+/-- The coordinate {lean}`k` of the unit representative of an affine point of the chart $`X_k \ne 0`
+is the positive real number $`1 / \|w\|`. -/
 @[simp]
 theorem affineUnitVector_apply_self (k : Fin (n + 1)) (z : Fin n → ℂ) :
     (affineUnitVector k z : EuclideanSpace ℂ (Fin (n + 1))) k = (‖affineVector k z‖⁻¹ : ℝ) := by
   rw [affineUnitVector_apply, affineVector_apply_self, mul_one]
 
-/-- The projective point whose `k`th coordinate is one and whose remaining coordinates are `z`.
-The representative is normalized only to meet the unit-sphere carrier. -/
+/-- The projective point whose {lean}`k`th coordinate is one and whose remaining coordinates are
+{lean}`z`. The representative is normalized only to meet the unit-sphere carrier. -/
 def affineParam (k : Fin (n + 1)) (z : Fin n → ℂ) : ComplexProjectiveSpace n :=
   mk n (affineUnitVector k z)
 
@@ -313,8 +318,8 @@ theorem affineParam_mem_affineOpen_iff (k l : Fin (n + 1)) (z : Fin n → ℂ) :
     affineParam k z ∈ affineOpen l ↔ Fin.insertNth (α := fun _ ↦ ℂ) k 1 z l ≠ 0 := by
   simp [mem_affineOpen_iff]
 
-/-- The point `affineParam k 0`, whose only nonzero homogeneous coordinate is the coordinate `k`,
-lies in the affine open `X_l ≠ 0` exactly when `l = k`. -/
+/-- The point {lean}`affineParam k 0`, whose only nonzero homogeneous coordinate is the coordinate
+{lean}`k`, lies in the affine open $`X_l \ne 0` exactly when $`l = k`. -/
 @[simp↓ high]
 theorem affineParam_zero_mem_affineOpen_iff (k l : Fin (n + 1)) :
     affineParam k 0 ∈ affineOpen l ↔ l = k := by

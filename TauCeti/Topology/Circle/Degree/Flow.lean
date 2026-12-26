@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Circle.Degree.Secant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short secants of a loop and maps moving the loop along itself
 
-Let `q` be an injective loop in a Hausdorff space `X`, parametrized by `AddCircle 1`, and let
-`S : X × X → ℂ` be continuous, with no zeros off the diagonal near the diagonal. For small
-`r > 0` the short forward secants `τ ↦ S (q τ, q (τ + r))` vanish nowhere.
+Let $`q` be an injective loop in a Hausdorff space $`X`, parametrized by {lean}`AddCircle (1 : ℝ)`,
+and let $`S : X \times X \to \mathbb{C}` be continuous, with no zeros off the diagonal near the
+diagonal. For small $`r > 0` the short forward secants $`\tau \mapsto S (q \tau, q (\tau + r))`
+vanish nowhere.
 
-Let `ρ (θ, ·)` be a continuous family of maps of `X`, for instance a flow, preserving the trace
-of `q`, equal to the identity at `θ = 0`, with `ρ (-θ, ·)` inverse to `ρ (θ, ·)` on the trace,
-and without fixed points on the trace for small `θ > 0`. For small `θ`, the map `ρ (θ, ·)` moves
-every point of `q` a little along `q`, always in the same direction, because the displacement
-of the parameter is continuous, never zero, and the circle is connected; replacing `θ` by `-θ`
-makes this direction the positive one. Homotoping the forward displacement of the parameter
-linearly to the constant `r` shows that the directions of the short forward secants have the
-degree of the directions of the field `x ↦ S (x, ρ (θ, x))` along `q`
-(`ContinuousMap.exists_flow_degree_secant_eq`). No differentiability of `q` or of `ρ` is used.
+Let $`\rho (\theta, \cdot)` be a continuous family of maps of $`X`, for instance a flow, preserving
+the trace of $`q`, equal to the identity at $`\theta = 0`, with $`\rho (-\theta, \cdot)` inverse to
+$`\rho (\theta, \cdot)` on the trace, and without fixed points on the trace for small $`\theta > 0`.
+For small $`\theta`, the map $`\rho (\theta, \cdot)` moves every point of $`q` a little along $`q`,
+always in the same direction, because the displacement of the parameter is continuous, never zero,
+and the circle is connected; replacing $`\theta` by $`-\theta` makes this direction the positive
+one. Homotoping the forward displacement of the parameter linearly to the constant $`r` shows that
+the directions of the short forward secants have the degree of the directions of the field
+$`x \mapsto S (x, \rho (\theta, x))` along $`q`
+({forward}`ContinuousMap.exists_flow_degree_secant_eq`). No differentiability of $`q` or of $`\rho`
+is used.
 
 ## Main results
 
-* `ContinuousMap.exists_flow_degree_secant_eq`: there are arbitrarily small times `θ ≠ 0` such that
-  for all short steps `r > 0` the short forward secants of `S` along `q` vanish nowhere and
-  their directions have the degree of the directions of `x ↦ S (x, ρ (θ, x))` along `q`.
+* {forward}`ContinuousMap.exists_flow_degree_secant_eq`: there are arbitrarily small times
+  $`\theta \ne 0` such that for all short steps $`r > 0` the short forward secants of $`S` along
+  $`q` vanish nowhere and their directions have the degree of the directions of
+  $`x \mapsto S (x, \rho (\theta, x))` along $`q`.
 -/
 
 public section
@@ -40,14 +47,15 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
-/-- **Short secants and maps moving a loop along itself.** Let `q` be an injective loop in `X`
-and `ρ (θ, ·)` a continuous family of maps of `X` preserving the trace of `q`, equal to the
-identity at `θ = 0`, with `ρ (-θ, ·)` inverse to `ρ (θ, ·)` on the trace, and without fixed points
-on the trace for small `θ > 0`. Let `S` be a continuous function on `X × X` whose zeros in a
-neighborhood `U` of the diagonal all lie on the diagonal. Then there are arbitrarily small
-times `θ ≠ 0` such that, for all short steps `r > 0`, the short forward secants
-`τ ↦ S (q τ, q (τ + r))` vanish nowhere and their directions have the degree of the directions of
-`x ↦ S (x, ρ (θ, x))` along `q`. -/
+/-- *Short secants and maps moving a loop along itself.* Let {lean}`q` be an injective loop in
+{lean}`X` and $`\rho (\theta, \cdot)` a continuous family of maps of {lean}`X` preserving the trace
+of {lean}`q`, equal to the identity at $`\theta = 0`, with $`\rho (-\theta, \cdot)` inverse to
+$`\rho (\theta, \cdot)` on the trace, and without fixed points on the trace for small $`\theta > 0`.
+Let {lean}`S` be a continuous function on $`X \times X` whose zeros in a neighborhood {lean}`U` of
+the diagonal all lie on the diagonal. Then there are arbitrarily small times $`\theta \ne 0` such
+that, for all short steps $`r > 0`, the short forward secants
+$`\tau \mapsto S (q \tau, q (\tau + r))` vanish nowhere and their directions have the degree of the
+directions of $`x \mapsto S (x, \rho (\theta, x))` along {lean}`q`. -/
 theorem exists_flow_degree_secant_eq (q : C(AddCircle (1 : ℝ), X)) (hq : Injective q)
     (ρ : ℝ × X → X) (hρ : Continuous ρ) (hρ0 : ∀ τ, ρ (0, q τ) = q τ)
     (hρinv : ∀ θ τ, ρ (-θ, ρ (θ, q τ)) = q τ) (hρne : ∀ᶠ θ in 𝓝[>] (0 : ℝ), ∀ τ, ρ (θ, q τ) ≠ q τ)

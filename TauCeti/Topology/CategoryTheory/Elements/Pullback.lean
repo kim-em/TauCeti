@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.CategoryTheory.Elements.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of topological equivariant families
 
-For a functor `F : C ⥤ Type*`, its category of elements is the action category of the family
-with total space `F.Elements`. Precomposition along `K : D ⥤ C` pulls this family back.
-The total space `(K ⋙ F).Elements` is topologized as the actual fiber product of `K.obj`
-and the anchor of `F.Elements`, not as a disjoint union of fibers.
+For a functor $`F \colon C \to \operatorname{Type}`, its category of elements is the action category
+of the family with total space {name}`CategoryTheory.Functor.Elements` of $`F`. Precomposition along
+$`K \colon D \to C` pulls this family back. The total space {name}`CategoryTheory.Functor.Elements`
+of $`K \ggg F` is topologized as the actual fiber product of the object map
+{name}`CategoryTheory.Functor.obj` of $`K` and the anchor of {name}`CategoryTheory.Functor.Elements`
+of $`F`, not as a disjoint union of fibers.
 
-The homeomorphism `CategoryTheory.Functor.Elements.precompHomeomorph` identifies this fiber
-product. Both projections are continuous, and the new anchor is continuous. If `D` has
-continuous target, `K` is continuous on total arrows, and the original action is continuous,
+The homeomorphism {forward}`CategoryTheory.Functor.Elements.precompHomeomorph` identifies this fiber
+product. Both projections are continuous, and the new anchor is continuous. If $`D` has
+continuous target, $`K` is continuous on total arrows, and the original action is continuous,
 the pulled-back action is continuous. This gives base change along chart-refinement functors
 for arbitrary topological equivariant families, without smoothness or transversality hypotheses
 and without discarding any arrow labels.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.3.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.3.
 -/
 
 public section
@@ -107,7 +112,7 @@ theorem continuous_total_precomp
       ((continuous_precomp_obj F K).comp continuous_source))
 
 /-- The action of the pulled-back family is continuous when the original action, the
-functor on total arrows, and the target in `D` are continuous. No separation or smoothness
+functor on total arrows, and the target in {lean}`D` are continuous. No separation or smoothness
 assumption is needed. -/
 theorem continuous_act_precomp
     (hK : Continuous fun a : Quiver.Total D ↦

@@ -16,68 +16,76 @@ import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
 import TauCeti.Topology.Homotopy.HomotopyGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exact homotopy sequence of the Hopf fibration `S¹ → S²ⁿ⁺¹ → CPⁿ`
+# The exact homotopy sequence of the Hopf fibration $`S^1 \to S^{2n+1} \to CP^n`
 
-The Hopf fibration `S²ⁿ⁺¹ → CPⁿ`, `v ↦ [v]`, is a Serre fibration whose fibre over `[v]` is the
-unit circle, through `u ↦ u • v` (`TauCeti.ComplexProjectiveSpace.mk_mem_serreFibrations`,
-`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`). This file reads off its exact homotopy
+The Hopf fibration $`S^{2n+1} \to CP^n`, $`v \mapsto [v]`, is a Serre fibration whose fibre over
+$`[v]` is the unit circle, through $`u \mapsto u \cdot v`
+({name}`TauCeti.ComplexProjectiveSpace.mk_mem_serreFibrations`,
+{name}`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`). This file reads off its exact homotopy
 sequence, with the fibre replaced by the circle and the fibre inclusion by the orbit map
-`u ↦ u • v`:
+$`u \mapsto u \cdot v`:
 
-`⋯ → π_{k+1}(S²ⁿ⁺¹) → π_{k+1}(CPⁿ) → π_k(S¹) → π_k(S²ⁿ⁺¹) → π_k(CPⁿ) → ⋯`,
+$`\cdots \to \pi_{k+1}(S^{2n+1}) \to \pi_{k+1}(CP^n) \to \pi_k(S^1) \to \pi_k(S^{2n+1}) \to \pi_k(CP^n) \to \cdots`,
 
-with boundary map `TauCeti.ComplexProjectiveSpace.hopfBoundary`. Since the circle is path
+with boundary map {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary`. Since the circle is path
 connected and has no homotopy groups above degree one, the sequence gives:
 
-* for `k ≥ 3`, the projection induces isomorphisms `π_k(S²ⁿ⁺¹) ≅ π_k(CPⁿ)`
-  (`TauCeti.ComplexProjectiveSpace.hopfHomotopyGroupMulEquiv`);
-* `CPⁿ` is simply connected (`TauCeti.ComplexProjectiveSpace.instSimplyConnectedSpace`);
-* for `n ≥ 1`, the boundary map `π₂(CPⁿ) → π₁(S¹)` is an isomorphism
-  (`TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`). More generally, for `1 ≤ k < 2n` the
-  boundary `π_{k+1}(CPⁿ) → π_k(S¹)` is bijective, so `π_k(CPⁿ)` vanishes for `3 ≤ k ≤ 2n`.
+* for $`k \ge 3`, the projection induces isomorphisms $`\pi_k(S^{2n+1}) \cong \pi_k(CP^n)`
+  ({forward}`TauCeti.ComplexProjectiveSpace.hopfHomotopyGroupMulEquiv`);
+* $`CP^n` is simply connected ({forward}`TauCeti.ComplexProjectiveSpace.instSimplyConnectedSpace`);
+* for $`n \ge 1`, the boundary map $`\pi_2(CP^n) \to \pi_1(S^1)` is an isomorphism
+  ({forward}`TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`). More generally, for
+  $`1 \le k < 2n` the boundary $`\pi_{k+1}(CP^n) \to \pi_k(S^1)` is bijective, so $`\pi_k(CP^n)`
+  vanishes for $`3 \le k \le 2n`.
 
-For `n ≥ 1` the last two use that `S²ⁿ⁺¹` is `2n`-connected
-(`TauCeti.subsingleton_homotopyGroup_sphere_of_lt`).
+For $`n \ge 1` the last two use that $`S^{2n+1}` is $`2n`-connected
+({name}`TauCeti.subsingleton_homotopyGroup_sphere_of_lt`).
 
-Homotopy groups are indexed as in `TauCeti.TopCat.fibrationBoundary`: `π_k` is modelled on the
-cube `I^N` for a finite type `N` of cardinality `k`, and `π_{k+1}` on `I^(Option N)`. All groups
-are based at a unit vector `v` and at its class `[v]`; in the circle the base point is `1`.
+Homotopy groups are indexed as in {name}`TauCeti.TopCat.fibrationBoundary`: $`\pi_k` is modelled on
+the cube $`I^N` for a finite type $`N` of cardinality $`k`, and $`\pi_{k+1}` on
+$`I^{\operatorname{Option}(N)}`. All groups are based at a unit vector $`v` and at its class $`[v]`;
+in the circle the base point is $`1`.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.hopfBoundary`: the boundary map `π_{k+1}(CPⁿ, [v]) → π_k(S¹, 1)`.
-* `TauCeti.ComplexProjectiveSpace.hopfBoundaryHom`: for `k ≥ 1`, the boundary map as a group
-  homomorphism.
-* `TauCeti.ComplexProjectiveSpace.hopfHomotopyGroupMulEquiv`: for `k ≥ 3`, the isomorphism
-  `π_k(S²ⁿ⁺¹, v) ≃* π_k(CPⁿ, [v])` induced by the projection.
-* `TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`: for `1 ≤ k < 2n`, the boundary map as an
-  isomorphism `π_{k+1}(CPⁿ, [v]) ≃* π_k(S¹, 1)`.
-* `TauCeti.ComplexProjectiveSpace.pi2MulEquivInt`: for `n ≥ 1`, the isomorphism
-  `π₂(CPⁿ, [v]) ≃* ℤ` through the boundary map and the degree of loops in the circle.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary`: the boundary map
+  $`\pi_{k+1}(CP^n, [v]) \to \pi_k(S^1, 1)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundaryHom`: for $`k \ge 1`, the boundary map as a
+  group homomorphism.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfHomotopyGroupMulEquiv`: for $`k \ge 3`, the
+  isomorphism $`\pi_k(S^{2n+1}, v) \simeq_{*} \pi_k(CP^n, [v])` induced by the projection.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundaryMulEquiv`: for $`1 \le k < 2n`, the boundary
+  map as an isomorphism $`\pi_{k+1}(CP^n, [v]) \simeq_{*} \pi_k(S^1, 1)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt`: for $`n \ge 1`, the isomorphism
+  $`\pi_2(CP^n, [v]) \simeq_{*} \mathbb{Z}` through the boundary map and the degree of loops in the
+  circle.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.hopfBoundary_apply`: the boundary map is the boundary map of the
-  Serre fibration `S²ⁿ⁺¹ → CPⁿ`, read in the circle.
-* `TauCeti.ComplexProjectiveSpace.mem_range_homotopyGroupMap_mk_iff`: exactness at
-  `π_{k+1}(CPⁿ)`.
-* `TauCeti.ComplexProjectiveSpace.mem_range_hopfBoundary_iff`: exactness at `π_k(S¹)`.
-* `TauCeti.ComplexProjectiveSpace.mem_range_homotopyGroupMap_smul_iff`: exactness at
-  `π_k(S²ⁿ⁺¹)`.
-* `TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_mk`: for `k ≥ 3`, the projection
-  induces a bijection `π_k(S²ⁿ⁺¹, v) → π_k(CPⁿ, [v])`.
-* `TauCeti.ComplexProjectiveSpace.instSimplyConnectedSpace`: `CPⁿ` is simply connected.
-* `TauCeti.ComplexProjectiveSpace.bijective_hopfBoundary`: for `1 ≤ k < 2n`, the boundary map is
-  bijective.
-* `TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_of_smul_comm`: naturality of the
-  boundary map for a map of `CPᵐ` to `CPⁿ` covered by a map of spheres commuting with unit complex
-  scalars.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary_apply`: the boundary map is the boundary map
+  of the Serre fibration $`S^{2n+1} \to CP^n`, read in the circle.
+* {forward}`TauCeti.ComplexProjectiveSpace.mem_range_homotopyGroupMap_mk_iff`: exactness at
+  $`\pi_{k+1}(CP^n)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mem_range_hopfBoundary_iff`: exactness at $`\pi_k(S^1)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mem_range_homotopyGroupMap_smul_iff`: exactness at
+  $`\pi_k(S^{2n+1})`.
+* {forward}`TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_mk`: for $`k \ge 3`, the
+  projection induces a bijection $`\pi_k(S^{2n+1}, v) \to \pi_k(CP^n, [v])`.
+* {forward}`TauCeti.ComplexProjectiveSpace.instSimplyConnectedSpace`: $`CP^n` is simply connected.
+* {forward}`TauCeti.ComplexProjectiveSpace.bijective_hopfBoundary`: for $`1 \le k < 2n`, the
+  boundary map is bijective.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_of_smul_comm`: naturality
+  of the boundary map for a map of $`CP^m` to $`CP^n` covered by a map of spheres commuting with
+  unit complex scalars.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4.41 and Example 4.45.
 -/
 
@@ -96,11 +104,11 @@ section Higher
 
 variable (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
 
-/-- The unit vector `v`, as the base point of the fibre of the Hopf fibration over `[v]`. -/
+/-- The unit vector {lean}`v`, as the base point of the fibre of the Hopf fibration over $`[v]`. -/
 private abbrev fiberPoint : (hopfHom n).fiber (mk n v) :=
   ⟨v, rfl⟩
 
-/-- The fibre of the Hopf fibration over `[v]`, homeomorphic to the unit circle. -/
+/-- The fibre of the Hopf fibration over $`[v]`, homeomorphic to the unit circle. -/
 private def fiberHomeomorph : (hopfHom n).fiber (mk n v) ≃ₜ sphere (0 : ℂ) 1 :=
   (hopfFiberHomeomorph v).symm
 
@@ -119,7 +127,7 @@ private instance pathConnectedSpace_fiber : PathConnectedSpace ((hopfHom n).fibe
   ((fiberHomeomorph v).trans Circle.homeomorphSphere.symm).symm.surjective.pathConnectedSpace
     ((fiberHomeomorph v).trans Circle.homeomorphSphere.symm).symm.continuous
 
-/-- The unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` is `2n`-connected. -/
+/-- The unit sphere $`S^{2n+1}` of $`\mathbb{C}^{n+1}` is $`2n`-connected. -/
 theorem subsingleton_homotopyGroup_sphere (hN : Nat.card N < 2 * n + 1)
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     Subsingleton (HomotopyGroup N (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) x) :=
@@ -127,8 +135,9 @@ theorem subsingleton_homotopyGroup_sphere (hN : Nat.card N < 2 * n + 1)
 
 /-! ### Higher homotopy groups -/
 
-/-- **`π_k(S²ⁿ⁺¹) ≅ π_k(CPⁿ)` for `k ≥ 3`.** The Hopf fibration induces a bijection on homotopy
-groups modelled on `I^(Option N)` whenever `N` has at least two elements. -/
+/-- *$`\pi_k(S^{2n+1}) \cong \pi_k(CP^n)` for $`k \ge 3`.* The Hopf fibration induces a bijection on
+homotopy groups modelled on $`I^{\operatorname{Option}(N)}` whenever {lean}`N` has at least two
+elements. -/
 theorem bijective_homotopyGroupMap_mk [Finite N] [Nontrivial N] :
     Function.Bijective (HomotopyGroup.map (N := Option N) (x := v) ⟨mk n, continuous_mk n⟩ rfl) :=
   ⟨TopCat.injective_homotopyGroupMap_of_subsingleton (mk_mem_serreFibrations n)
@@ -136,8 +145,9 @@ theorem bijective_homotopyGroupMap_mk [Finite N] [Nontrivial N] :
     TopCat.surjective_homotopyGroupMap_of_subsingleton (mk_mem_serreFibrations n)
       (e := fiberPoint v)⟩
 
-/-- For `k ≥ 3`, the isomorphism `π_k(S²ⁿ⁺¹, v) ≃* π_k(CPⁿ, [v])` induced by the Hopf fibration,
-with `π_k` modelled on `I^(Option N)` for a type `N` with at least two elements. -/
+/-- For $`k \ge 3`, the isomorphism $`\pi_k(S^{2n+1}, v) \simeq_{*} \pi_k(CP^n, [v])` induced by the
+Hopf fibration, with $`\pi_k` modelled on $`I^{\operatorname{Option}(N)}` for a type {lean}`N` with
+at least two elements. -/
 def hopfHomotopyGroupMulEquiv [Finite N] [Nontrivial N] [DecidableEq N] :
     HomotopyGroup (Option N) (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) v ≃*
       HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v) :=
@@ -154,9 +164,9 @@ end Higher
 
 /-! ### Simple connectivity -/
 
-/-- **`CPⁿ` is simply connected.** For `n ≥ 1`, every loop lifts, up to homotopy, to the simply
-connected sphere `S²ⁿ⁺¹`, because the fibre of the Hopf fibration is path connected; `CP⁰` is a
-point. -/
+/-- *$`CP^n` is simply connected.* For $`n \ge 1`, every loop lifts, up to homotopy, to the simply
+connected sphere $`S^{2n+1}`, because the fibre of the Hopf fibration is path connected; $`CP^0` is
+a point. -/
 instance instSimplyConnectedSpace : SimplyConnectedSpace (ComplexProjectiveSpace n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · infer_instance
@@ -175,11 +185,11 @@ instance instSimplyConnectedSpace : SimplyConnectedSpace (ComplexProjectiveSpace
 
 variable (v : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
 
-/-- The **boundary map** `π_{k+1}(CPⁿ, [v]) → π_k(S¹, 1)` of the Hopf fibration, where `k` is the
-cardinality of `N`. It is the boundary map of the Serre fibration `S²ⁿ⁺¹ → CPⁿ`
-(`TauCeti.TopCat.fibrationBoundary`), read in the circle through the identification
-`u ↦ u • v` of the circle with the fibre over `[v]`
-(`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`). -/
+/-- The *boundary map* $`\pi_{k+1}(CP^n, [v]) \to \pi_k(S^1, 1)` of the Hopf fibration, where $`k`
+is the cardinality of {lean}`N`. It is the boundary map of the Serre fibration $`S^{2n+1} \to CP^n`
+({name}`TauCeti.TopCat.fibrationBoundary`), read in the circle through the identification
+$`u \mapsto u \cdot v` of the circle with the fibre over $`[v]`
+({name}`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`). -/
 def hopfBoundary (N : Type*) [Finite N] :
     HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v) →
       HomotopyGroup N (sphere (0 : ℂ) 1) 1 :=
@@ -189,8 +199,8 @@ def hopfBoundary (N : Type*) [Finite N] :
 variable [Finite N]
 
 /-- The boundary map of the Hopf fibration is the boundary map of the Serre fibration
-`S²ⁿ⁺¹ → CPⁿ`, read in the circle through the identification
-`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph` of the circle with the fibre. -/
+$`S^{2n+1} \to CP^n`, read in the circle through the identification
+{name}`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph` of the circle with the fibre. -/
 theorem hopfBoundary_apply (a : HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)) :
     hopfBoundary v N a =
       HomotopyGroup.homeomorphEquivOfEq (hopfFiberHomeomorph v).symm
@@ -209,7 +219,7 @@ theorem hopfBoundary_const :
   TopCat.fibrationBoundaryOfHomeomorph_const (mk_mem_serreFibrations n) (fiberHomeomorph v)
     (fiberHomeomorph_fiberPoint v)
 
-/-- For `k ≥ 1`, the boundary map of the Hopf fibration is multiplicative. -/
+/-- For $`k \ge 1`, the boundary map of the Hopf fibration is multiplicative. -/
 theorem hopfBoundary_mul [DecidableEq N] [Nonempty N]
     (a a' : HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)) :
     hopfBoundary v N (a * a') = hopfBoundary v N a * hopfBoundary v N a' := by
@@ -219,8 +229,8 @@ theorem hopfBoundary_mul [DecidableEq N] [Nonempty N]
   rw [hopfBoundary]
   erw [TopCat.fibrationBoundaryOfHomeomorph_mul]
 
-/-- For `k ≥ 1`, the boundary map `π_{k+1}(CPⁿ, [v]) → π_k(S¹, 1)` of the Hopf fibration as a group
-homomorphism. -/
+/-- For $`k \ge 1`, the boundary map $`\pi_{k+1}(CP^n, [v]) \to \pi_k(S^1, 1)` of the Hopf fibration
+as a group homomorphism. -/
 def hopfBoundaryHom (N : Type*) [Finite N] [DecidableEq N] [Nonempty N] :
     HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v) →*
       HomotopyGroup N (sphere (0 : ℂ) 1) 1 :=
@@ -231,19 +241,19 @@ theorem coe_hopfBoundaryHom [DecidableEq N] [Nonempty N] :
     ⇑(hopfBoundaryHom v N) = hopfBoundary v N :=
   (rfl)
 
-/-- For `k ≥ 1`, the boundary map of the Hopf fibration sends the identity to the identity. -/
+/-- For $`k \ge 1`, the boundary map of the Hopf fibration sends the identity to the identity. -/
 @[simp]
 theorem hopfBoundary_one [DecidableEq N] [Nonempty N] : hopfBoundary v N 1 = 1 :=
   map_one (hopfBoundaryHom v N)
 
-/-- For `k ≥ 1`, the boundary map of the Hopf fibration commutes with powers. -/
+/-- For $`k \ge 1`, the boundary map of the Hopf fibration commutes with powers. -/
 @[simp]
 theorem hopfBoundary_pow [DecidableEq N] [Nonempty N]
     (a : HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)) (k : ℕ) :
     hopfBoundary v N (a ^ k) = hopfBoundary v N a ^ k :=
   map_pow (hopfBoundaryHom v N) a k
 
-/-- For `k ≥ 1`, the boundary map of the Hopf fibration commutes with inverses. -/
+/-- For $`k \ge 1`, the boundary map of the Hopf fibration commutes with inverses. -/
 @[simp]
 theorem hopfBoundary_inv [DecidableEq N] [Nonempty N]
     (a : HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)) :
@@ -252,8 +262,8 @@ theorem hopfBoundary_inv [DecidableEq N] [Nonempty N]
 
 /-! ### Exactness -/
 
-/-- **Exactness at `π_{k+1}(CPⁿ)`.** A class of `π_{k+1}(CPⁿ, [v])` comes from `S²ⁿ⁺¹` exactly
-when its boundary in `π_k(S¹)` is trivial. -/
+/-- *Exactness at $`\pi_{k+1}(CP^n)`.* A class of $`\pi_{k+1}(CP^n, [v])` comes from $`S^{2n+1}`
+exactly when its boundary in $`\pi_k(S^1)` is trivial. -/
 theorem mem_range_homotopyGroupMap_mk_iff
     {a : HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)} :
     a ∈ range (HomotopyGroup.map (x := v) ⟨mk n, continuous_mk n⟩ rfl) ↔
@@ -261,8 +271,8 @@ theorem mem_range_homotopyGroupMap_mk_iff
   TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq (mk_mem_serreFibrations n)
     (fiberHomeomorph_fiberPoint v)
 
-/-- **Exactness at `π_k(S¹)`.** A class of `π_k(S¹, 1)` is a boundary exactly when it becomes
-trivial in `π_k(S²ⁿ⁺¹, v)` under the orbit map `u ↦ u • v`. -/
+/-- *Exactness at $`\pi_k(S^1)`.* A class of $`\pi_k(S^1, 1)` is a boundary exactly when it becomes
+trivial in $`\pi_k(S^{2n+1}, v)` under the orbit map $`u \mapsto u \cdot v`. -/
 theorem mem_range_hopfBoundary_iff {c : HomotopyGroup N (sphere (0 : ℂ) 1) 1} :
     c ∈ range (hopfBoundary v N) ↔
       HomotopyGroup.map ⟨fun u : sphere (0 : ℂ) 1 ↦ u • v, continuous_id.smul continuous_const⟩
@@ -271,8 +281,8 @@ theorem mem_range_hopfBoundary_iff {c : HomotopyGroup N (sphere (0 : ℂ) 1) 1} 
   TopCat.mem_range_fibrationBoundaryOfHomeomorph_iff (mk_mem_serreFibrations n)
     (fiberHomeomorph_fiberPoint v) (fun u ↦ (coe_hopfFiberHomeomorph_apply v u).symm) _
 
-/-- **Exactness at `π_k(S²ⁿ⁺¹)`.** A class of `π_k(S²ⁿ⁺¹, v)` comes from the circle under the orbit
-map `u ↦ u • v` exactly when it becomes trivial in `π_k(CPⁿ, [v])`. -/
+/-- *Exactness at $`\pi_k(S^{2n+1})`.* A class of $`\pi_k(S^{2n+1}, v)` comes from the circle under
+the orbit map $`u \mapsto u \cdot v` exactly when it becomes trivial in $`\pi_k(CP^n, [v])`. -/
 theorem mem_range_homotopyGroupMap_smul_iff
     {d : HomotopyGroup N (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) v} :
     d ∈ range (HomotopyGroup.map (N := N) (x := 1)
@@ -282,8 +292,8 @@ theorem mem_range_homotopyGroupMap_smul_iff
   TopCat.mem_range_homotopyGroupMap_of_homeomorph_iff (mk_mem_serreFibrations n)
     (fiberHomeomorph_fiberPoint v) (fun u ↦ (coe_hopfFiberHomeomorph_apply v u).symm) _
 
-/-- **The boundary map `π_{k+1}(CPⁿ) → π_k(S¹)` is bijective for `1 ≤ k < 2n`.** In particular
-`π₂(CPⁿ) ≅ π₁(S¹)` for `n ≥ 1`. -/
+/-- *The boundary map $`\pi_{k+1}(CP^n) \to \pi_k(S^1)` is bijective for $`1 \le k < 2n`.* In
+particular $`\pi_2(CP^n) \cong \pi_1(S^1)` for $`n \ge 1`. -/
 theorem bijective_hopfBoundary [Nonempty N] (hN : Nat.card N < 2 * n) :
     Function.Bijective (hopfBoundary v N) := by
   classical
@@ -298,8 +308,9 @@ theorem bijective_hopfBoundary [Nonempty N] (hN : Nat.card N < 2 * n) :
     have := subsingleton_homotopyGroup_sphere (N := N) (by omega) v
     exact (mem_range_hopfBoundary_iff v).2 (Subsingleton.elim _ _)
 
-/-- For `1 ≤ k < 2n`, the boundary map of the Hopf fibration as an isomorphism
-`π_{k+1}(CPⁿ, [v]) ≃* π_k(S¹, 1)`. For `k = 1` this is `π₂(CPⁿ) ≅ π₁(S¹)`. -/
+/-- For $`1 \le k < 2n`, the boundary map of the Hopf fibration as an isomorphism
+$`\pi_{k+1}(CP^n, [v]) \simeq_{*} \pi_k(S^1, 1)`. For $`k = 1` this is
+$`\pi_2(CP^n) \cong \pi_1(S^1)`. -/
 def hopfBoundaryMulEquiv [DecidableEq N] [Nonempty N] (hN : Nat.card N < 2 * n) :
     HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v) ≃*
       HomotopyGroup N (sphere (0 : ℂ) 1) 1 :=
@@ -311,8 +322,9 @@ theorem hopfBoundaryMulEquiv_apply [DecidableEq N] [Nonempty N] (hN : Nat.card N
     hopfBoundaryMulEquiv v hN a = hopfBoundary v N a :=
   (rfl)
 
-/-- For `n ≥ 1`, `π₂(CPⁿ) ≅ ℤ`: the boundary map of the Hopf fibration gives `π₂(CPⁿ) ≅ π₁(S¹)`, and
-`π₁(S¹) ≅ ℤ` by the degree (`Circle.fundamentalGroupMulEquiv`). -/
+/-- For $`n \ge 1`, $`\pi_2(CP^n) \cong \mathbb{Z}`: the boundary map of the Hopf fibration gives
+$`\pi_2(CP^n) \cong \pi_1(S^1)`, and $`\pi_1(S^1) \cong \mathbb{Z}` by the degree
+({name}`Circle.fundamentalGroupMulEquiv`). -/
 def pi2MulEquivInt (hn : n ≠ 0) :
     HomotopyGroup (Fin 2) (ComplexProjectiveSpace n) (mk n v) ≃* Multiplicative ℤ :=
   (HomotopyGroup.congrMulEquiv (finSuccEquiv 1)).trans <|
@@ -320,8 +332,9 @@ def pi2MulEquivInt (hn : n ≠ 0) :
     (HomotopyGroup.homeomorphMulEquivOfEq Circle.homeomorphSphere.symm (by ext; simp)).trans <|
     HomotopyGroup.pi1MulEquivFundamentalGroup.trans (Circle.fundamentalGroupMulEquiv 1)
 
-/-- The isomorphism `π₂(CPⁿ) ≃* ℤ` evaluated on a class `a`: apply the boundary map of the Hopf
-fibration to land in `π₁(S¹)`, and take the degree of the resulting loop of the circle. -/
+/-- The isomorphism $`\pi_2(CP^n) \simeq_{*} \mathbb{Z}` evaluated on a class {lean}`a`: apply the
+boundary map of the Hopf fibration to land in $`\pi_1(S^1)`, and take the degree of the resulting
+loop of the circle. -/
 theorem pi2MulEquivInt_apply (hn : n ≠ 0)
     (a : HomotopyGroup (Fin 2) (ComplexProjectiveSpace n) (mk n v)) :
     pi2MulEquivInt v hn a =
@@ -331,19 +344,19 @@ theorem pi2MulEquivInt_apply (hn : n ≠ 0)
           (hopfBoundary v (Fin 1) (HomotopyGroup.congrEquiv (finSuccEquiv 1) a)))) := by
   simp [pi2MulEquivInt]
 
-/-- **`π_k(CPⁿ)` vanishes for `3 ≤ k ≤ 2n`**: the boundary identifies it with `π_{k-1}(S¹)`, which
-is trivial. -/
+/-- *$`\pi_k(CP^n)` vanishes for $`3 \le k \le 2n`*: the boundary identifies it with
+$`\pi_{k-1}(S^1)`, which is trivial. -/
 theorem subsingleton_homotopyGroup [Nontrivial N] (hN : Nat.card N < 2 * n) :
     Subsingleton (HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n v)) :=
   (bijective_hopfBoundary v hN).1.subsingleton
 
 /-! ### Naturality of the boundary map -/
 
-/-- **Naturality of the boundary map of the Hopf fibration.** Let `F : S²ᵐ⁺¹ → S²ⁿ⁺¹` commute
-with unit complex scalars and cover `g : CPᵐ → CPⁿ`, that is `g [x] = [F x]`. Then `g` carries the
-boundary map `π_{k+1}(CPᵐ, [v]) → π_k(S¹, 1)` to the boundary map at `[F v]`: on the fibres, `F`
-sends `u • v` to `u • F v`, so it is the identity of the circle in the coordinates
-`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`. -/
+/-- *Naturality of the boundary map of the Hopf fibration.* Let $`F : S^{2m+1} \to S^{2n+1}` commute
+with unit complex scalars and cover $`g : CP^m \to CP^n`, that is $`g([x]) = [F(x)]`. Then {lean}`g`
+carries the boundary map $`\pi_{k+1}(CP^m, [v]) \to \pi_k(S^1, 1)` to the boundary map at
+{lean}`[F v]`: on the fibres, {lean}`F` sends $`u \cdot v` to $`u \cdot F v`, so it is the identity
+of the circle in the coordinates {name}`TauCeti.ComplexProjectiveSpace.hopfFiberHomeomorph`. -/
 theorem hopfBoundary_homotopyGroupMap_of_smul_comm {m : ℕ}
     {F : C(sphere (0 : EuclideanSpace ℂ (Fin (m + 1))) 1,
       sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)}

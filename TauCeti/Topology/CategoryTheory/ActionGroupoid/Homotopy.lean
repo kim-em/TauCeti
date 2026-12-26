@@ -11,39 +11,45 @@ public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 public import TauCeti.GroupTheory.GroupAction.Hom
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Nerve
 public import TauCeti.Topology.Homotopy.Equivariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant homotopies and the classifying space of an action groupoid
 
-Let a topological monoid `G` act on spaces `X` and `Y`. A continuous map `f : X → Y` that is
-equivariant induces the functor `CategoryTheory.ActionCategory.map (MonoidHom.id G) f` of action
-categories, which is continuous on total arrows (`TauCeti.ActionGroupoid.continuous_mapTotal_map`,
-and jointly in a parameter `TauCeti.ActionGroupoid.continuous_uncurry_mapTotal_map`, both in
-`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic`), and hence a map `B(G ⋉ X) → B(G ⋉ Y)` of
-fat classifying spaces. This file proves that these maps are invariant under equivariant homotopy:
-a homotopy `H` from `f₀` to `f₁` through equivariant maps induces a homotopy between the maps of
-classifying spaces (`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopy`).
+Let a topological monoid $`G` act on spaces $`X` and $`Y`. A continuous map $`f : X \to Y` that is
+equivariant induces the functor {name}`CategoryTheory.ActionCategory.map` applied to
+{name}`MonoidHom.id` $`G` and $`f` of action categories, which is continuous on total arrows
+({name}`TauCeti.ActionGroupoid.continuous_mapTotal_map`, and jointly in a parameter
+{name}`TauCeti.ActionGroupoid.continuous_uncurry_mapTotal_map`, both in
+{module}`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic`), and hence a map
+$`B(G \ltimes X) \to B(G \ltimes Y)` of fat classifying spaces. This file proves that these maps are
+invariant under equivariant homotopy: a homotopy $`H` from $`f_0` to $`f_1` through equivariant maps
+induces a homotopy between the maps of classifying spaces
+({forward}`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopy`).
 
-The main application is the local model of an orbifold chart. Suppose that `X` contracts onto a
-point `x` through equivariant maps, so that `x` is a fixed point of `G`
-(`ContinuousMap.Homotopy.mem_fixedPoints_of_map_smul`). Then the projection
-`X → *` and the inclusion of `x` induce mutually inverse homotopy equivalences
-`B(G ⋉ X) ≃ₕ B(G ⋉ *)` (`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopyEquivOfContraction`),
-where `G ⋉ *` is the point presentation `[*/G]`. These results hold for any monoid `G`. When `G`
-is moreover a group, so that `G ⋉ X` is a groupoid, the isotropy group of the fixed point `x` in
-`G ⋉ X` is all of `G` (`CategoryTheory.ActionCategory.autMulEquivOfMemFixedPoints`), so this
-identifies the classifying space of the chart with that of the isotropy group at its centre. Every
-label is retained, including labels acting trivially, so the equivalence keeps ineffective
-isotropy. A `G`-invariant subset of a real vector space with an action commuting with real
-scaling, star-convex about `0`, such as an invariant ball of an equivariant linear chart, is such a
-chart
-(`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopyEquivOfStarConvex`).
+The main application is the local model of an orbifold chart. Suppose that $`X` contracts onto a
+point $`x` through equivariant maps, so that $`x` is a fixed point of $`G`
+({name}`ContinuousMap.Homotopy.mem_fixedPoints_of_map_smul`). Then the projection $`X \to \cdot` and
+the inclusion of $`x` induce mutually inverse homotopy equivalences
+$`B(G \ltimes X) \simeq_{h} B(G \ltimes \cdot)`
+({forward}`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopyEquivOfContraction`), where
+$`G \ltimes \cdot` is the point presentation $`[\cdot/G]`. These results hold for any monoid $`G`.
+When $`G` is moreover a group, so that $`G \ltimes X` is a groupoid, the isotropy group of the fixed
+point $`x` in $`G \ltimes X` is all of $`G`
+({name}`CategoryTheory.ActionCategory.autMulEquivOfMemFixedPoints`), so this identifies the
+classifying space of the chart with that of the isotropy group at its centre. Every label is
+retained, including labels acting trivially, so the equivalence keeps ineffective isotropy. A
+$`G`-invariant subset of a real vector space with an action commuting with real scaling, star-convex
+about $`0`, such as an invariant ball of an equivariant linear chart, is such a chart
+({forward}`TauCeti.ActionGroupoid.fatClassifyingSpaceHomotopyEquivOfStarConvex`).
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS **34** (1968), 105–112,
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS *34* (1968), 105–112,
   Section 2.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Sections 3 and 4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Sections 3 and 4.
 -/
 
 public noncomputable section
@@ -60,9 +66,9 @@ namespace TauCeti.ActionGroupoid
 variable {G X Y : Type u} [Monoid G] [MulAction G X] [MulAction G Y] [TopologicalSpace G]
   [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Equivariant homotopy invariance.** A homotopy `H` from `f₀` to `f₁` through `G`-equivariant
-maps induces a homotopy between the maps of fat classifying spaces `B(G ⋉ X) → B(G ⋉ Y)` induced
-by `f₀` and `f₁`. -/
+/-- *Equivariant homotopy invariance.* A homotopy {lean}`H` from {lean}`f₀` to {lean}`f₁` through
+{lean}`G`-equivariant maps induces a homotopy between the maps of fat classifying spaces
+$`B(G \ltimes X) \to B(G \ltimes Y)` induced by {lean}`f₀` and {lean}`f₁`. -/
 def fatClassifyingSpaceHomotopy {f₀ f₁ : X →ₑ[MonoidHom.id G] Y} {hf₀ : Continuous f₀}
     {hf₁ : Continuous f₁} (H : Homotopy ⟨f₀, hf₀⟩ ⟨f₁, hf₁⟩)
     (hH : ∀ (s : unitInterval) (g : G) (x : X), H (s, g • x) = g • H (s, x)) :
@@ -78,9 +84,9 @@ def fatClassifyingSpaceHomotopy {f₀ f₁ : X →ₑ[MonoidHom.id G] Y} {hf₀ 
     (continuous_uncurry_mapTotal_map continuous_id (f := Hs) H.continuous)).cast
     (by simp only [h₀]) (by simp only [h₁])
 
-/-- The homotopy of fat classifying spaces induced by an equivariant homotopy `H` applies, at time
-`s`, the functor induced by the equivariant map `H (s, ·)` to the string of composable arrows of
-each simplex. -/
+/-- The homotopy of fat classifying spaces induced by an equivariant homotopy {lean}`H` applies, at
+time {lean}`s`, the functor induced by the equivariant map $`H (s, \cdot)` to the string of
+composable arrows of each simplex. -/
 theorem fatClassifyingSpaceHomotopy_apply_ι {f₀ f₁ : X →ₑ[MonoidHom.id G] Y}
     {hf₀ : Continuous f₀} {hf₁ : Continuous f₁} (H : Homotopy ⟨f₀, hf₀⟩ ⟨f₁, hf₁⟩)
     (hH : ∀ (s : unitInterval) (g : G) (x : X), H (s, g • x) = g • H (s, x))
@@ -93,10 +99,12 @@ theorem fatClassifyingSpaceHomotopy_apply_ι {f₀ f₁ : X →ₑ[MonoidHom.id 
   TauCeti.fatClassifyingSpaceHomotopy_apply_ι _ _ s n F t
 
 variable (G) in
-/-- **The local model of an orbifold chart.** If `H` is a contraction of `X` onto a point `x`
-through `G`-equivariant maps, then `x` is fixed by `G` and the projection `X → *` induces a
-homotopy equivalence `B(G ⋉ X) ≃ₕ B(G ⋉ *)` with the classifying space of the point presentation
-`[*/G]`. Its inverse is induced by the inclusion of `x`. -/
+/-- *The local model of an orbifold chart.* If {lean}`H` is a contraction of {lean}`X` onto a point
+{lean}`x` through {lean}`G`-equivariant maps, then {lean}`x` is fixed by {lean}`G` and the
+projection $`X \to \cdot` induces a homotopy equivalence
+$`B(G \ltimes X) \simeq_{h} B(G \ltimes \cdot)` with the classifying space of the point presentation
+$`[\cdot/G]`. Its inverse is induced by the inclusion of {lean}`x`.
+-/
 def fatClassifyingSpaceHomotopyEquivOfContraction (x : X)
     (H : Homotopy (ContinuousMap.id X) (ContinuousMap.const X x))
     (hH : ∀ (s : unitInterval) (g : G) (y : X), H (s, g • y) = g • H (s, y)) :
@@ -135,8 +143,8 @@ def fatClassifyingSpaceHomotopyEquivOfContraction (x : X)
     simp only [map_comp, hp, map_id, fatClassifyingSpaceMap_id, TopCat.hom_id]
     exact .refl _
 
-/-- The homotopy equivalence `B(G ⋉ X) ≃ₕ B(G ⋉ *)` of a contraction onto a fixed point keeps the
-labels of each string of composable arrows and forgets its points. -/
+/-- The homotopy equivalence $`B(G \ltimes X) \simeq_{h} B(G \ltimes \cdot)` of a contraction onto a
+fixed point keeps the labels of each string of composable arrows and forgets its points. -/
 theorem fatClassifyingSpaceHomotopyEquivOfContraction_apply_ι
     (F : ComposableArrows (ActionCategory G X) (SemiSimplexCategory.toSimplexCategory.obj n).len) :
     fatClassifyingSpaceHomotopyEquivOfContraction G x H hH (fatRealization.ι _ n (F, t)) =
@@ -145,9 +153,9 @@ theorem fatClassifyingSpaceHomotopyEquivOfContraction_apply_ι
   (fatClassifyingSpaceMap_ι _ _ n F t).trans <| congrArg (fun F ↦ fatRealization.ι _ n (F, t)) <|
     (nerveEquiv G PUnit.{u + 1} _).eq_symm_apply.2 <| Prod.ext rfl <| funext fun _ ↦ by simp
 
-/-- The inverse of the homotopy equivalence `B(G ⋉ X) ≃ₕ B(G ⋉ *)` of a contraction onto a fixed
-point `x` sends a string of composable arrows of `G ⋉ *` to the string at `x` with the same
-labels. -/
+/-- The inverse of the homotopy equivalence $`B(G \ltimes X) \simeq_{h} B(G \ltimes \cdot)` of a
+contraction onto a fixed point {lean}`x` sends a string of composable arrows of $`G \ltimes \cdot`
+to the string at {lean}`x` with the same labels. -/
 theorem fatClassifyingSpaceHomotopyEquivOfContraction_symm_apply_ι
     (F : ComposableArrows (ActionCategory G PUnit.{u + 1})
       (SemiSimplexCategory.toSimplexCategory.obj n).len) :
@@ -167,9 +175,10 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Cont
   [MulAction G E] [SMulCommClass ℝ G E]
 
 variable (G) in
-/-- Let `G` act on a real vector space `E`, commuting with real scaling. If a `G`-invariant subset
-`U` of `E` contains `0` and is star-convex about `0`, as an invariant ball of an invariant norm is,
-then the radial contraction `y ↦ (1 - s) • y` is equivariant, so `B(G ⋉ U) ≃ₕ B(G ⋉ *)`. -/
+/-- Let {lean}`G` act on a real vector space {lean}`E`, commuting with real scaling. If a
+{lean}`G`-invariant subset {lean}`U` of {lean}`E` contains $`0` and is star-convex about $`0`, as an
+invariant ball of an invariant norm is, then the radial contraction $`y \mapsto (1 - s) \cdot y` is
+equivariant, so $`B(G \ltimes U) \simeq_{h} B(G \ltimes \cdot)`. -/
 def fatClassifyingSpaceHomotopyEquivOfStarConvex (U : SubMulAction G E)
     (hU : StarConvex ℝ 0 (U : Set E)) (h0 : (0 : E) ∈ U) :
     fatClassifyingSpace (ActionCategory G U) ≃ₕ
@@ -185,8 +194,8 @@ def fatClassifyingSpaceHomotopyEquivOfStarConvex (U : SubMulAction G E)
       map_one_left _ := Subtype.ext (by simp) }
     fun s g y ↦ Subtype.ext (smul_comm (unitInterval.symm s : ℝ) g (y : E))
 
-/-- The homotopy equivalence `B(G ⋉ U) ≃ₕ B(G ⋉ *)` of a star-convex invariant subset keeps the
-labels of each string of composable arrows and forgets its points. -/
+/-- The homotopy equivalence $`B(G \ltimes U) \simeq_{h} B(G \ltimes \cdot)` of a star-convex
+invariant subset keeps the labels of each string of composable arrows and forgets its points. -/
 theorem fatClassifyingSpaceHomotopyEquivOfStarConvex_apply_ι (U : SubMulAction G E)
     (hU : StarConvex ℝ 0 (U : Set E)) (h0 : (0 : E) ∈ U) (n : SemiSimplexCategory)
     (F : ComposableArrows (ActionCategory G U) (SemiSimplexCategory.toSimplexCategory.obj n).len)
@@ -196,8 +205,9 @@ theorem fatClassifyingSpaceHomotopyEquivOfStarConvex_apply_ι (U : SubMulAction 
         ((nerveEquiv G PUnit.{u + 1} _).symm (PUnit.unit, (nerveEquiv G U _ F).2), t) :=
   fatClassifyingSpaceHomotopyEquivOfContraction_apply_ι F
 
-/-- The inverse of the homotopy equivalence `B(G ⋉ U) ≃ₕ B(G ⋉ *)` of a star-convex invariant
-subset sends a string of composable arrows of `G ⋉ *` to the string at `0` with the same labels. -/
+/-- The inverse of the homotopy equivalence $`B(G \ltimes U) \simeq_{h} B(G \ltimes \cdot)` of a
+star-convex invariant subset sends a string of composable arrows of $`G \ltimes \cdot` to the string
+at $`0` with the same labels. -/
 theorem fatClassifyingSpaceHomotopyEquivOfStarConvex_symm_apply_ι (U : SubMulAction G E)
     (hU : StarConvex ℝ 0 (U : Set E)) (h0 : (0 : E) ∈ U) (n : SemiSimplexCategory)
     (F : ComposableArrows (ActionCategory G PUnit.{u + 1})

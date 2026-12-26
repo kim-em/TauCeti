@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.RestrictedProduct.ProductLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local values of continuous homomorphisms on restricted products
@@ -17,15 +20,16 @@ import TauCeti.Topology.Algebra.RestrictedProduct.ProductLevel
 A continuous homomorphism on a restricted product of groups, with values in a
 T₁ commutative monoid, evaluates at an element as the product of its local values whenever
 only finitely many of them differ from one. The closed-kernel criterion for the restricted
-product proves the formula for a given finite support via `RestrictedProduct.mulIndicator`.
+product proves the formula for a given finite support via {name}`RestrictedProduct.mulIndicator`.
 
 This applies to characters with p-adic values as well as complex-valued characters.
 
 ## Main results
 
-* `ContinuousMonoidHom.restrictedProduct_apply_eq_prod` computes the value on a given finite
-  support.
-* `ContinuousMonoidHom.restrictedProduct_apply_eq_finprod` gives the finite-product formulation.
+* {forward}`ContinuousMonoidHom.restrictedProduct_apply_eq_prod` computes the value on a given
+  finite support.
+* {forward}`ContinuousMonoidHom.restrictedProduct_apply_eq_finprod` gives the finite-product
+  formulation.
 -/
 
 public section

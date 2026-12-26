@@ -8,31 +8,36 @@ module
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Nerve
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic
 public import TauCeti.Topology.CategoryTheory.CoarseSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological nerve and classifying space of an action groupoid
 
-Let a topological monoid `G` act continuously on `X`, and give Mathlib's native action category
-`CategoryTheory.ActionCategory G X` the object and total-arrow topologies of
-`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic`. A string of `n` composable arrows
-`x₀ ⟶ x₁ ⟶ ⋯ ⟶ xₙ` is then determined by its first point `x₀` and the labels `gₖ` of its
-consecutive arrows, with `xₖ₊₁ = gₖ • xₖ` (`TauCeti.ActionGroupoid.nerveEquiv`). This file proves
-that these coordinates identify the `n`-simplices of the topological nerve with `X × Gⁿ` as
-topological spaces (`TauCeti.ActionGroupoid.nerveHomeomorph`). So the topology of
-`TauCeti.topologicalNerve`, built from all arrows of a string, is the iterated fiber-product
+Let a topological monoid $`G` act continuously on $`X`, and give Mathlib's native action category
+{name}`CategoryTheory.ActionCategory` of $`G` on $`X` the object and total-arrow topologies of
+{module}`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic`. A string of $`n` composable arrows
+$`x_0 \longrightarrow x_1 \longrightarrow \cdots \longrightarrow x_n` is then determined by its
+first point $`x_0` and the labels $`g_k` of its consecutive arrows, with $`x_{k+1} = g_k \cdot x_k`
+({name}`TauCeti.ActionGroupoid.nerveEquiv`). This file proves that these coordinates identify the
+$`n`-simplices of the topological nerve with $`X \times G^n` as topological spaces
+({forward}`TauCeti.ActionGroupoid.nerveHomeomorph`). So the topology of
+{name}`TauCeti.topologicalNerve`, built from all arrows of a string, is the iterated fiber-product
 topology of composable strings. Every label is retained, including labels acting trivially.
 
-For a group action, the orbit of any vertex of a simplex is the same. This gives an augmentation
-of the topological nerve over the orbit space `MulAction.orbitRel.Quotient G X`
-(`TauCeti.ActionGroupoid.coarseAugmentation`), and hence the continuous surjective coarse map
-`TauCeti.ActionGroupoid.coarseMap` from the fat classifying space `B(G ⋉ X)` to the coarse space
-`X / G`, sending each point to the orbit of any vertex of its simplex (`coarseMap_ι`).
+For a group action, the orbit of any vertex of a simplex is the same. This gives an augmentation of
+the topological nerve over the orbit space {name}`MulAction.orbitRel.Quotient` of the action of $`G`
+on $`X` ({forward}`TauCeti.ActionGroupoid.coarseAugmentation`), and hence the continuous surjective
+coarse map {forward}`TauCeti.ActionGroupoid.coarseMap` from the fat classifying space
+$`B(G \ltimes X)` to the coarse space $`X / G`, sending each point to the orbit of any vertex of its
+simplex ({forward (full := TauCeti.ActionGroupoid.coarseMap_ι)}`coarseMap_ι`).
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS **34** (1968), 105–112,
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS *34* (1968), 105–112,
   Section 3.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public noncomputable section
@@ -64,8 +69,9 @@ theorem continuous_label_succ (k : Fin n) :
 
 variable [ContinuousMul G] [ContinuousSMul G X]
 
-/-- A map into strings of `n` composable arrows of an action category is continuous exactly when
-the first point and the consecutive labels of the string depend continuously on the argument. -/
+/-- A map into strings of {lean}`n` composable arrows of an action category is continuous exactly
+when the first point and the consecutive labels of the string depend continuously on the argument.
+-/
 theorem continuous_nerve_iff {Y : Type*} [TopologicalSpace Y]
     {f : Y → ComposableArrows (ActionCategory G X) n} :
     Continuous f ↔ Continuous (fun y ↦ ((f y).obj 0).back) ∧
@@ -83,8 +89,8 @@ theorem continuous_nerve_iff {Y : Type*} [TopologicalSpace Y]
   simp only [Function.comp_apply, ComposableArrows.totalArrow_def, arrowHomeomorph_apply]
   rw [(f y).back_obj_eq_smul i, Pi.smul_apply']
 
-/-- The inverse of `nerveEquiv`, which builds the string with given first point and consecutive
-labels, is continuous. -/
+/-- The inverse of {name}`nerveEquiv`, which builds the string with given first point and
+consecutive labels, is continuous. -/
 theorem continuous_nerveEquiv_symm : Continuous (nerveEquiv G X n).symm :=
   continuous_nerve_iff.2
     ⟨by simpa only [back_obj_nerveEquiv_symm, Fin.partialProd_zero, MulOpposite.unop_one, one_smul]
@@ -93,9 +99,9 @@ theorem continuous_nerveEquiv_symm : Continuous (nerveEquiv G X n).symm :=
         rw [label_nerveEquiv_symm, Function.comp_apply]⟩
 
 variable (G X n) in
-/-- The `n`-simplices of the topological nerve of an action groupoid are homeomorphic to `X × Gⁿ`,
-by recording the first point and the labels of the consecutive arrows of a string. The string with
-first point `x` and labels `g` has `k`-th point `gₖ₋₁ ⋯ g₀ • x`. -/
+/-- The {lean}`n`-simplices of the topological nerve of an action groupoid are homeomorphic to
+$`X \times G^n`, by recording the first point and the labels of the consecutive arrows of a string.
+The string with first point $`x` and labels $`g` has $`k`-th point $`g_{k-1} \cdots g_0 \cdot x`. -/
 def nerveHomeomorph : ComposableArrows (ActionCategory G X) n ≃ₜ X × (Fin n → G) where
   toEquiv := nerveEquiv G X n
   continuous_toFun := (continuous_back_obj_zero.prodMk (continuous_pi continuous_label_succ)).congr
@@ -111,16 +117,16 @@ theorem nerveHomeomorph_apply (F : ComposableArrows (ActionCategory G X) n) :
       ((F.obj 0).back, fun k ↦ (F.map (homOfLE k.castSucc_le_succ)).hom) :=
   nerveEquiv_apply F
 
-/-- The `i`-th point of the string with first point `x` and consecutive labels `g` is
-`gᵢ₋₁ ⋯ g₀ • x`. -/
+/-- The {lean}`i`-th point of the string with first point $`x` and consecutive labels $`g` is
+$`g_{i-1} \cdots g_0 \cdot x`. -/
 @[simp]
 theorem back_obj_nerveHomeomorph_symm (p : X × (Fin n → G)) (i : Fin (n + 1)) :
     (((nerveHomeomorph G X n).symm p).obj i).back =
       (Fin.partialProd (fun k ↦ MulOpposite.op (p.2 k)) i).unop • p.1 :=
   back_obj_nerveEquiv_symm p i
 
-/-- The `k`-th consecutive label of the string with first point `x` and consecutive labels `g` is
-`gₖ`. -/
+/-- The {lean}`k`-th consecutive label of the string with first point $`x` and consecutive labels
+$`g` is $`g_k`. -/
 @[simp]
 theorem label_nerveHomeomorph_symm (p : X × (Fin n → G)) (k : Fin n) :
     ((((nerveHomeomorph G X n).symm p).map (homOfLE k.castSucc_le_succ)).hom : G) = p.2 k :=
@@ -137,7 +143,7 @@ variable {G X : Type u} [Group G] [MulAction G X] [TopologicalSpace G] [Topologi
 variable (G X) in
 /-- The augmentation of the topological nerve of an action groupoid, with degeneracies forgotten,
 over the orbit space: a string of composable arrows goes to the orbit of its first point, which is
-the orbit of each of its points (`ComposableArrows.quotient_mk_back_obj`). -/
+the orbit of each of its points ({name}`ComposableArrows.quotient_mk_back_obj`). -/
 def coarseAugmentation :
     SemiSimplexCategory.toSimplexCategory.op ⋙ topologicalNerve (ActionCategory G X) ⟶
       (Functor.const _).obj (TopCat.of (MulAction.orbitRel.Quotient G X)) where
@@ -158,9 +164,9 @@ theorem coarseAugmentation_app_apply (m : SemiSimplexCategoryᵒᵖ)
     (coarseAugmentation G X).app m F = ⟦(F.obj 0).back⟧ := (rfl)
 
 variable (G X) in
-/-- The coarse map `B(G ⋉ X) → X / G` from the fat classifying space of an action groupoid to its
-orbit space, sending a point of a simplex to the orbit of any vertex of that simplex
-(`coarseMap_ι`). -/
+/-- The coarse map $`B(G \ltimes X) \to X / G` from the fat classifying space of an action groupoid
+to its orbit space, sending a point of a simplex to the orbit of any vertex of that simplex
+({forward}`coarseMap_ι`). -/
 def coarseMap :
     fatClassifyingSpace (ActionCategory G X) ⟶ TopCat.of (MulAction.orbitRel.Quotient G X) :=
   fatRealization.augment (coarseAugmentation G X)
@@ -190,7 +196,7 @@ theorem orbitQuotientEquivIsomorphismClasses_coarseMap
   rw [coarseMap_ι m F t 0, hgeneral, orbitQuotientEquivIsomorphismClasses_mk]
   exact congrArg (Quotient.mk _) ((objEquiv G X).apply_symm_apply (F.obj 0))
 
-/-- The coarse map is surjective: each orbit is the image of the vertex of a `0`-simplex. -/
+/-- The coarse map is surjective: each orbit is the image of the vertex of a $`0`-simplex. -/
 theorem coarseMap_surjective : Function.Surjective (coarseMap G X) := by
   refine Quotient.ind fun x ↦ ?_
   -- The topological simplex of `⦋0⦌ₛ` is that of `⦋0⦌`, which is nonempty.

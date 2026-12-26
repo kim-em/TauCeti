@@ -12,33 +12,37 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy groups of a topological action groupoid
 
-For an action of a group `G` on `X`, the isotropy group of the action groupoid `G ⋉ X` at the
-object of `x` is the stabilizer of `x`, an arrow being sent to its label
-(`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`). When `G` and `X` are topological
-spaces, the isotropy group carries the subspace topology of the total arrows
-(`TauCeti.Isotropy.isEmbedding_arrow`), and the total arrows carry the topology of their labels
-and sources (`TauCeti.ActionGroupoid.arrowHomeomorph`). As the source of an isotropy arrow at `x`
-is `x` itself, its label alone determines it, so the identification of the isotropy group with
-the stabilizer, with the subspace topology of `G`, is a homeomorphism
-(`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`). Properness of the actions of
-the isotropy groups on the fibres of an equivariant map may thus be read off from properness of
-the action of `G` (`TauCeti.ActionGroupoid.properSMul_isotropy`).
+For an action of a group $`G` on $`X`, the isotropy group of the action groupoid $`G \ltimes X` at
+the object of $`x` is the stabilizer of $`x`, an arrow being sent to its label
+({name}`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`). When $`G` and $`X` are
+topological spaces, the isotropy group carries the subspace topology of the total arrows
+({name}`TauCeti.Isotropy.isEmbedding_arrow`), and the total arrows carry the topology of their
+labels and sources ({name}`TauCeti.ActionGroupoid.arrowHomeomorph`). As the source of an isotropy
+arrow at $`x` is $`x` itself, its label alone determines it, so the identification of the isotropy
+group with the stabilizer, with the subspace topology of $`G`, is a homeomorphism
+({forward}`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`). Properness of the actions
+of the isotropy groups on the fibres of an equivariant map may thus be read off from properness of
+the action of $`G` ({forward}`TauCeti.ActionGroupoid.properSMul_isotropy`).
 
 ## Main definitions
 
-* `TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`: the isotropy group of `G ⋉ X`
-  at `x` is isomorphic to the stabilizer of `x` as a topological group.
+* {forward}`TauCeti.ActionGroupoid.isotropyContinuousMulEquivStabilizer`: the isotropy group of
+  $`G \ltimes X` at $`x` is isomorphic to the stabilizer of $`x` as a topological group.
 
 ## Main results
 
-* `TauCeti.ActionGroupoid.isEmbedding_isotropy_label`: the label of an isotropy arrow at `x` is a
-  topological embedding of the isotropy group into `G`.
-* `TauCeti.ActionGroupoid.properSMul_isotropy`: if `G` acts properly on `X`, the isotropy group
-  of `G ⋉ Y` at `y` acts properly on the fibre over `y` of an equivariant map `f : X →[G] Y`.
+* {forward}`TauCeti.ActionGroupoid.isEmbedding_isotropy_label`: the label of an isotropy arrow at
+  $`x` is a topological embedding of the isotropy group into $`G`.
+* {forward}`TauCeti.ActionGroupoid.properSMul_isotropy`: if $`G` acts properly on $`X`, the isotropy
+  group of $`G \ltimes Y` at $`y` acts properly on the fibre over $`y` of an equivariant map
+  $`f` from $`X` to $`Y`.
 -/
 
 public section
@@ -51,10 +55,10 @@ namespace TauCeti.ActionGroupoid
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace G] [TopologicalSpace X]
 
 variable (G) in
-/-- **The isotropy group of a topological action groupoid is the stabilizer.** The isotropy group
-of `G ⋉ X` at the object of `x`, with the subspace topology of the total arrows, is isomorphic as a
-topological group to the stabilizer of `x`, with the subspace topology of `G`: an arrow is sent to
-its label. -/
+/-- *The isotropy group of a topological action groupoid is the stabilizer.* The isotropy group of
+$`G \ltimes X` at the object of {lean}`x`, with the subspace topology of the total arrows, is
+isomorphic as a topological group to the stabilizer of {lean}`x`, with the subspace topology of
+{lean}`G`: an arrow is sent to its label. -/
 noncomputable def isotropyContinuousMulEquivStabilizer (x : X) :
     Isotropy (ActionCategory G X) (objEquiv G X x) ≃ₜ* stabilizer G x where
   toMulEquiv := isotropyMulEquivStabilizer G x
@@ -82,17 +86,17 @@ theorem coe_isotropyContinuousMulEquivStabilizer_apply (x : X)
     (isotropyContinuousMulEquivStabilizer G x g : G) = g.arrow.hom.hom :=
   coe_isotropyMulEquivStabilizer_apply x g
 
-/-- The inverse of `isotropyContinuousMulEquivStabilizer` is that of
-`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`. -/
+/-- The inverse of {name}`isotropyContinuousMulEquivStabilizer` is that of
+{name}`CategoryTheory.ActionCategory.isotropyMulEquivStabilizer`. -/
 @[simp]
 theorem isotropyContinuousMulEquivStabilizer_symm_apply (x : X) (g : stabilizer G x) :
     (isotropyContinuousMulEquivStabilizer G x).symm g = (isotropyMulEquivStabilizer G x).symm g :=
   (rfl)
 
 variable (G) in
-/-- **The label embeds the isotropy group.** Sending an isotropy arrow of `G ⋉ X` at `x` to its
-label is a topological embedding of the isotropy group into `G`, with image the stabilizer of
-`x`. -/
+/-- *The label embeds the isotropy group.* Sending an isotropy arrow of $`G \ltimes X` at {lean}`x`
+to its label is a topological embedding of the isotropy group into {lean}`G`, with image the
+stabilizer of {lean}`x`. -/
 theorem isEmbedding_isotropy_label (x : X) :
     IsEmbedding fun g : Isotropy (ActionCategory G X) (objEquiv G X x) ↦ g.arrow.hom.hom := by
   have h : (fun g : Isotropy (ActionCategory G X) (objEquiv G X x) ↦ g.arrow.hom.hom) =
@@ -102,9 +106,9 @@ theorem isEmbedding_isotropy_label (x : X) :
   exact IsEmbedding.subtypeVal.comp
     (isotropyContinuousMulEquivStabilizer G x).toHomeomorph.isEmbedding
 
-/-- **The isotropy group acts properly on a fibre.** If `G` acts properly on `X`, then for an
-equivariant map `f : X →[G] Y` the isotropy group of `G ⋉ Y` at `y` acts properly on the fibre
-`f⁻¹(y)`. -/
+/-- *The isotropy group acts properly on a fibre.* If {lean}`G` acts properly on {lean}`X`, then for
+an equivariant map {lean}`f : X →[G] Y` the isotropy group of $`G \ltimes Y` at {lean}`y` acts
+properly on the fibre $`f^{-1}(y)`. -/
 theorem properSMul_isotropy {Y : Type*} [MulAction G Y] [TopologicalSpace Y] [ProperSMul G X]
     (f : X →[G] Y) (y : Y) :
     ProperSMul (Isotropy (ActionCategory G Y) (objEquiv G Y y))

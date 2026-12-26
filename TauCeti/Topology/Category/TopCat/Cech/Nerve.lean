@@ -14,6 +14,8 @@ public import Mathlib.Topology.Sets.OpenCover
 import Mathlib.Topology.ContinuousMap.Sigma
 import TauCeti.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # The Čech nerve of a family of open subsets
 
@@ -103,8 +105,8 @@ def openCoverArrowMap {Y : TopCat.{u}} {κ : Type u} (V : κ → Opens Y)
   right := f
   w := by ext p; rfl
 
-/-- The arrow map sends a point of a member `U i` to the same point, mapped by `f`, of the
-member `V (r i)`. -/
+/-- The arrow map sends a point of a member $`U(i)` to the same point, mapped by {lean}`f`, of the
+member $`V(r(i))`. -/
 @[simp]
 -- Avoid indexing on the two definitionally equal presentations of the continuous-map type.
 theorem openCoverArrowMap_left_apply {Y : TopCat.{u}} {κ : Type u} (V : κ → Opens Y)
@@ -113,7 +115,7 @@ theorem openCoverArrowMap_left_apply {Y : TopCat.{u}} {κ : Type u} (V : κ → 
       (⟨r p.1, f p.2, hf p.1 p.2.property⟩ : Σ k, V k) :=
   (rfl)
 
-/-- The arrow map is `f` on the ambient spaces. -/
+/-- The arrow map is {lean}`f` on the ambient spaces. -/
 @[simp]
 theorem openCoverArrowMap_right {Y : TopCat.{u}} {κ : Type u} (V : κ → Opens Y)
     (f : X ⟶ Y) (r : ι → κ) (hf : ∀ i, Set.MapsTo f (U i) (V (r i))) :
@@ -161,8 +163,9 @@ theorem openCoverTupleIntersection_subset_comp {K : Type} (a : J → ι) (g : K 
     openCoverTupleIntersection U a ⊆ openCoverTupleIntersection U (a ∘ g) :=
   Set.iInter_mono' fun k ↦ ⟨g k, subset_rfl⟩
 
-/-- A map carrying each member `U i` into `V (r i)` carries the intersection of the members of
-`U` selected by a tuple `a` into the intersection of the members of `V` selected by `r ∘ a`. -/
+/-- A map carrying each member $`U(i)` into $`V(r(i))` carries the intersection of the members of
+{lean}`U` selected by a tuple {lean}`a` into the intersection of the members of {lean}`V` selected
+by $`r \circ a`. -/
 theorem mapsTo_openCoverTupleIntersection {Y : TopCat.{u}} {κ : Type u} (V : κ → Opens Y)
     (f : X ⟶ Y) (r : ι → κ) (hf : ∀ i, Set.MapsTo f (U i) (V (r i))) (a : J → ι) :
     Set.MapsTo f (openCoverTupleIntersection U a) (openCoverTupleIntersection V (r ∘ a)) :=

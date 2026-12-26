@@ -11,50 +11,55 @@ public import TauCeti.Topology.CWComplex.Classical.CompactSupport
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellDeformation
 public import TauCeti.Topology.Homotopy.AvoidPoint
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressing maps of low-dimensional compacta into skeleta
 
-Let `C` be a relative CW complex in a Hausdorff space `X`, and write `Xᵏ = skeletonLT C (k + 1)`
-for its `k`-skeleton. Let `K` be a compact subset of a finite-dimensional real normed space `E`.
-This file proves that maps `K → C` into the complex can be pushed off the cells of dimension
-greater than `dim E`, by homotopies of maps into the complex:
+Let $`C` be a relative CW complex in a Hausdorff space $`X`, and write
+$`X^k = \operatorname{skeletonLT}(C, k + 1)` for its $`k`-skeleton. Let $`K` be a compact subset of
+a finite-dimensional real normed space $`E`. This file proves that maps $`K \to C` into the complex
+can be pushed off the cells of dimension greater than $`\dim E`, by homotopies of maps into the
+complex:
 
-* If `dim E < k` and `f : K → C` lands in `Xᵏ`, then for every `k`-cell `j`, `f` is homotopic,
-  relative to the points not sent into the open cell `j`, to a map sending the points that `f`
-  sends into the open cell `j` into its frontier (`TauCeti.exists_homotopicRel_cellFrontier`).
-  This is Hatcher's Lemma 4.10 together with the radial push from the proof of Theorem 4.8.
-* Doing this for the finitely many `k`-cells that the compact image of `f` meets compresses `f`
-  into `Xᵏ⁻¹`, relative to the points already sent there
-  (`TauCeti.exists_homotopicRel_skeletonLT`).
-* Since the image of `f` lies in some finite skeleton, every map `f : K → C` into the complex is
-  homotopic, relative to the points sent into `Xⁿ` with `dim E ≤ n`, to a map into `Xⁿ`
-  (`TauCeti.exists_homotopicRel_skeletonLT_finrank`). Applied to a closed `i`-ball with `i ≤ n`,
-  it homotopes every map of pairs `(Dⁱ, Sⁱ⁻¹) → (C, Xⁿ)` relative to `Sⁱ⁻¹` into `Xⁿ`; this is
-  the compression property behind Hatcher's Corollary 4.12, that the pair `(C, Xⁿ)` is
-  `n`-connected.
-* In dimensions zero and one, this says that every point of `C` is joined to `Xⁿ` — so `X⁰` is
-  nonempty whenever `C` is (`TauCeti.nonempty_skeletonLT_one`, `TauCeti.zeroSkeletonNonempty`) —
-  and that paths in `C` between points of `Xⁿ` compress into `Xⁿ`, relative to their endpoints
-  (`TauCeti.exists_joined_skeletonLT`, `TauCeti.exists_path_homotopic_skeletonLT`,
-  `TauCeti.joined_skeletonLT_iff`).
+* If $`\dim E < k` and $`f : K \to C` lands in $`X^k`, then for every $`k`-cell $`j`, $`f` is
+  homotopic, relative to the points not sent into the open cell $`j`, to a map sending the points
+  that $`f` sends into the open cell $`j` into its frontier
+  ({forward}`TauCeti.exists_homotopicRel_cellFrontier`). This is Hatcher's Lemma 4.10 together with
+  the radial push from the proof of Theorem 4.8.
+* Doing this for the finitely many $`k`-cells that the compact image of $`f` meets compresses $`f`
+  into $`X^{k-1}`, relative to the points already sent there
+  ({forward}`TauCeti.exists_homotopicRel_skeletonLT`).
+* Since the image of $`f` lies in some finite skeleton, every map $`f : K \to C` into the complex is
+  homotopic, relative to the points sent into $`X^n` with $`\dim E \le n`, to a map into $`X^n`
+  ({forward}`TauCeti.exists_homotopicRel_skeletonLT_finrank`). Applied to a closed $`i`-ball with
+  $`i \le n`, it homotopes every map of pairs $`(D^i, S^{i-1}) \to (C, X^n)` relative to $`S^{i-1}`
+  into $`X^n`; this is the compression property behind Hatcher's Corollary 4.12, that the pair
+  $`(C, X^n)` is $`n`-connected.
+* In dimensions zero and one, this says that every point of $`C` is joined to $`X^n` — so $`X^0` is
+  nonempty whenever $`C` is ({forward}`TauCeti.nonempty_skeletonLT_one`,
+  {forward}`TauCeti.zeroSkeletonNonempty`) — and that paths in $`C` between points of $`X^n`
+  compress into $`X^n`, relative to their endpoints ({forward}`TauCeti.exists_joined_skeletonLT`,
+  {forward}`TauCeti.exists_path_homotopic_skeletonLT`, {forward}`TauCeti.joined_skeletonLT_iff`).
 
-These are the steps of the cellular approximation theorem that concern a single cell of the
-domain; the theorem itself (`TauCeti.exists_isCellular_homotopicRel`) follows from them by
-induction over the skeleta of the domain using the homotopy extension property.
+These are the steps of the cellular approximation theorem that concern a single cell of the domain;
+the theorem itself
+({name (scope := "TauCeti.Topology.CWComplex.Classical.CellularApproximation")}`TauCeti.exists_isCellular_homotopicRel`)
+follows from them by induction over the skeleta of the domain using the homotopy extension property.
 
-To push a map off a `k`-cell, read the open cell, which is open in `Xᵏ`, as a chart through the
-inverse of its characteristic map (`TauCeti.openCellChart`).
-`ContinuousMap.exists_homotopyRel_notMem_range` homotopes the map off one point `p` of the open
-cell, and, the image being compact, off a neighbourhood of `p`. The radial deformation of the
-closed unit ball away from `p` onto the unit sphere (`Convex.exists_homotopyRel_frontier`), read
-through the characteristic map (`TauCeti.cellDeformation`), is a homotopy of `Xᵏ` that is
-supported in the open cell and ends by pushing the rest of the cell onto its
-frontier.
+To push a map off a $`k`-cell, read the open cell, which is open in $`X^k`, as a chart through the
+inverse of its characteristic map ({name}`TauCeti.openCellChart`).
+{name}`ContinuousMap.exists_homotopyRel_notMem_range` homotopes the map off one point $`p` of the
+open cell, and, the image being compact, off a neighbourhood of $`p`. The radial deformation of the
+closed unit ball away from $`p` onto the unit sphere ({name}`Convex.exists_homotopyRel_frontier`),
+read through the characteristic map ({name}`TauCeti.cellDeformation`), is a homotopy of $`X^k` that
+is supported in the open cell and ends by pushing the rest of the cell onto its frontier.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Lemma 4.10, Theorem 4.8 and Corollary 4.12.
 -/
 
@@ -72,12 +77,12 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWCompl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Pushing a map off a cell of higher dimension** (Hatcher, Lemma 4.10 together with the
-radial push from the proof of Theorem 4.8). Let `K` be a compact subset of a real normed space
-of dimension less than `k`, and let `f : K → C` land in the `k`-skeleton `skeletonLT C (k + 1)`.
-For every `k`-cell `j`, `f` is homotopic as a map into `C`, relative to the points that `f` does
-not send into the open cell `j`, to a map sending the points that `f` sends into the open cell `j`
-into its frontier. -/
+/-- *Pushing a map off a cell of higher dimension* (Hatcher, Lemma 4.10 together with the radial
+push from the proof of Theorem 4.8). Let {lean}`K` be a compact subset of a real normed space of
+dimension less than {lean}`k`, and let $`f : K \to C` land in the {lean}`k`-skeleton
+{lean}`skeletonLT C (k + 1)`. For every {lean}`k`-cell {lean}`j`, {lean}`f` is homotopic as a map
+into {lean}`C`, relative to the points that {lean}`f` does not send into the open cell {lean}`j`, to
+a map sending the points that {lean}`f` sends into the open cell {lean}`j` into its frontier. -/
 theorem exists_homotopicRel_cellFrontier {K : Set E} (hK : IsCompact K) (hk : finrank ℝ E < k)
     (j : cell C k) (f : C(K, C))
     (hf : ∀ x, (f x : X) ∈ (skeletonLT C ((k + 1 : ℕ) : ℕ∞) : Set X)) :
@@ -124,10 +129,11 @@ theorem exists_homotopicRel_cellFrontier {K : Set E} (hK : IsCompact K) (hk : fi
   rw [ContinuousMap.comp_apply, ContinuousMap.coe_mk, hg₂j x hx₁]
   exact ⟨_, hΨU _ hyU, rfl⟩
 
-/-- **Compressing a map of a low-dimensional compactum into the next lower skeleton.** Let `K` be
-a compact subset of a real normed space of dimension less than `k`. Every map `f : K → C` landing
-in the `k`-skeleton `skeletonLT C (k + 1)` is homotopic as a map into `C`, relative to the points
-that `f` sends into the `(k-1)`-skeleton `skeletonLT C k`, to a map into `skeletonLT C k`. -/
+/-- *Compressing a map of a low-dimensional compactum into the next lower skeleton.* Let {lean}`K`
+be a compact subset of a real normed space of dimension less than {lean}`k`. Every map
+$`f : K \to C` landing in the {lean}`k`-skeleton {lean}`skeletonLT C (k + 1)` is homotopic as a map
+into {lean}`C`, relative to the points that {lean}`f` sends into the $`(k-1)`-skeleton
+{lean}`skeletonLT C k`, to a map into {lean}`skeletonLT C k`. -/
 theorem exists_homotopicRel_skeletonLT {K : Set E} (hK : IsCompact K) (hk : finrank ℝ E < k)
     (f : C(K, C)) (hf : ∀ x, (f x : X) ∈ (skeletonLT C ((k + 1 : ℕ) : ℕ∞) : Set X)) :
     ∃ g : C(K, C), f.HomotopicRel g {x | (f x : X) ∈ (skeletonLT C (k : ℕ∞) : Set X)} ∧
@@ -178,11 +184,11 @@ theorem exists_homotopicRel_skeletonLT {K : Set E} (hK : IsCompact K) (hk : finr
   refine ⟨g, hfg, fun x ↦ mem_skeletonLT_of_forall_notMem_openCell k (hg x) fun j hj ↦ ?_⟩
   exact hgA x j (hA.mem_toFinset.2 ⟨f x, ⟨x, rfl⟩, hgf x j hj⟩) hj
 
-/-- **Compressing a map of a compactum into a skeleton of at least its dimension**, the
-compression step of Hatcher's Corollary 4.12. Let `K` be a compact subset of a real normed space
-of dimension at most `n`. Every map `f : K → C` into the complex is homotopic as a map into `C`,
-relative to the points that `f` sends into the `n`-skeleton `skeletonLT C (n + 1)`, to a map into
-`skeletonLT C (n + 1)`. -/
+/-- *Compressing a map of a compactum into a skeleton of at least its dimension*, the compression
+step of Hatcher's Corollary 4.12. Let {lean}`K` be a compact subset of a real normed space of
+dimension at most {lean}`n`. Every map $`f : K \to C` into the complex is homotopic as a map into
+{lean}`C`, relative to the points that {lean}`f` sends into the {lean}`n`-skeleton
+{lean}`skeletonLT C (n + 1)`, to a map into {lean}`skeletonLT C (n + 1)`. -/
 theorem exists_homotopicRel_skeletonLT_finrank {K : Set E} (hK : IsCompact K) {n : ℕ}
     (hn : finrank ℝ E ≤ n) (f : C(K, C)) :
     ∃ g : C(K, C),
@@ -209,9 +215,9 @@ theorem exists_homotopicRel_skeletonLT_finrank {K : Set E} (hK : IsCompact K) {n
     rw [mem_ofPred_eq, ← hfg₁.fst_eq_snd (hsub hx)]
     exact hx
 
-/-- **Points of `C` are joined to the `n`-skeleton.** If `A` is the `n`-skeleton
-`skeletonLT C (n + 1)` of a relative CW complex `C`, then every point of `C` is joined by a path in
-`C` to a point of `A`. -/
+/-- *Points of {lean}`C` are joined to the {lean}`n`-skeleton.* If {lean}`A` is the
+{lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW complex {lean}`C`, then every point
+of {lean}`C` is joined by a path in {lean}`C` to a point of {lean}`A`. -/
 theorem exists_joined_skeletonLT {n : ℕ} {A : Set X}
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C)
     (x : C) : ∃ a : A, Joined (inclusion hAC a) x := by
@@ -221,8 +227,8 @@ theorem exists_joined_skeletonLT {n : ℕ} {A : Set X}
   let z : (univ : Set (Fin 0 → ℝ)) := ⟨0, mem_univ _⟩
   exact ⟨⟨_, hA ▸ hg z⟩, ⟨(H.evalAt z).symm.cast (by simp) (by simp)⟩⟩
 
-/-- **The zero-skeleton of a nonempty relative CW complex is nonempty**: every point of the complex
-is joined to it by a path (`TauCeti.exists_joined_skeletonLT`). -/
+/-- *The zero-skeleton of a nonempty relative CW complex is nonempty*: every point of the complex
+is joined to it by a path ({name}`TauCeti.exists_joined_skeletonLT`). -/
 theorem nonempty_skeletonLT_one (hC : C.Nonempty) : (skeletonLT C 1 : Set X).Nonempty := by
   obtain ⟨x, hx⟩ := hC
   obtain ⟨a, -⟩ := exists_joined_skeletonLT (C := C) (n := 0) (by simp)
@@ -234,11 +240,11 @@ instance zeroSkeletonNonempty [Nonempty C] : Nonempty (↑(skeletonLT C ((1 : �
   let ⟨x⟩ := ‹Nonempty C›
   (nonempty_skeletonLT_one (C := C) ⟨x.val, x.property⟩).to_subtype
 
-/-- **Paths in `C` between points of the `n`-skeleton compress into it up to homotopy**, for
-`n ≥ 1`. If `A` is the `n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`, then every
-path in `C` between two points of `A` is homotopic in `C`, relative to its endpoints, to a path in
-`A`. For `n = 1` this says that the inclusion of the `1`-skeleton is surjective on fundamental
-groups. -/
+/-- *Paths in {lean}`C` between points of the {lean}`n`-skeleton compress into it up to homotopy*,
+for $`n \ge 1`. If {lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW
+complex {lean}`C`, then every path in {lean}`C` between two points of {lean}`A` is homotopic in
+{lean}`C`, relative to its endpoints, to a path in {lean}`A`. For $`n = 1` this says that the
+inclusion of the $`1`-skeleton is surjective on fundamental groups. -/
 theorem exists_path_homotopic_skeletonLT {n : ℕ} {A : Set X} (hn : 0 < n)
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C) {a b : A}
     (γ : Path (inclusion hAC a) (inclusion hAC b)) :
@@ -262,9 +268,10 @@ theorem exists_path_homotopic_skeletonLT {n : ℕ} {A : Set X} (hn : 0 < n)
   have hγ' : (γ'.map (continuous_inclusion hAC)).toContinuousMap = g := by ext; rfl
   exact ⟨γ', ⟨((hγg.mono hend).some.symm).cast hγ'.symm rfl⟩⟩
 
-/-- **Paths in `C` between points of the `n`-skeleton compress into it**, for `n ≥ 1`. If `A` is
-the `n`-skeleton `skeletonLT C (n + 1)` of a relative CW complex `C`, then two points of `A` are
-joined by a path in `A` exactly when they are joined by a path in `C`. -/
+/-- *Paths in {lean}`C` between points of the {lean}`n`-skeleton compress into it*, for $`n \ge 1`.
+If {lean}`A` is the {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` of a relative CW complex
+{lean}`C`, then two points of {lean}`A` are joined by a path in {lean}`A` exactly when they are
+joined by a path in {lean}`C`. -/
 theorem joined_skeletonLT_iff {n : ℕ} {A : Set X} (hn : 0 < n)
     (hA : (skeletonLT C (n + 1) : Set X) = A) (hAC : A ⊆ C) {a b : A} :
     Joined (inclusion hAC a) (inclusion hAC b) ↔ Joined a b :=

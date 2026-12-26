@@ -15,60 +15,65 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness from local data, and lifting compact sets along open maps
 
 A space in which every point has a locally compact neighbourhood is locally compact
-(`TauCeti.locallyCompactSpace_of_forall_exists_mem_nhds`). A space admitting a continuous
+({forward}`TauCeti.locallyCompactSpace_of_forall_exists_mem_nhds`). A space admitting a continuous
 retraction (left inverse) from a locally compact space is locally compact
-(`TauCeti.locallyCompactSpace_of_leftInverse`).
+({forward}`TauCeti.locallyCompactSpace_of_leftInverse`).
 
-In a locally compact subspace `S`, every neighbourhood within `S` of a compact set contains a
-compact one (`TauCeti.exists_mem_nhdsSetWithin_isCompact_subset`), and the tube lemma
-`generalized_tube_lemma'` holds with compact neighbourhoods
-(`TauCeti.exists_mem_nhdsSetWithin_isCompact_prod_subset`).
+In a locally compact subspace $`S`, every neighbourhood within $`S` of a compact set contains a
+compact one ({forward}`TauCeti.exists_mem_nhdsSetWithin_isCompact_subset`), and the tube lemma
+{name}`generalized_tube_lemma'` holds with compact neighbourhoods
+({forward}`TauCeti.exists_mem_nhdsSetWithin_isCompact_prod_subset`).
 
 In a locally compact, second-countable space there is a countable family of compact sets such that
-every compact set `C` and every open set `W ⊇ C` have a member `K` of the family with
-`C ⊆ K ⊆ W` (`TauCeti.exists_countable_compact_between`; compare Mathlib's single-set
-`exists_compact_between`, which also gives `C ⊆ interior K`). This is what makes hyperspace
-topologies defined through compact sets, such as the Fell topology on the closed sets, second
-countable. No separation axiom is needed.
+every compact set $`C` and every open set $`W \supseteq C` have a member $`K` of the family with
+$`C \subseteq K \subseteq W` ({forward}`TauCeti.exists_countable_compact_between`; compare Mathlib's
+single-set {name}`exists_compact_between`, which also gives
+$`C \subseteq \operatorname{interior}(K)`). This is what makes hyperspace topologies defined through
+compact sets, such as the Fell topology on the closed sets, second countable. No separation axiom is
+needed.
 
 On an open subset of a locally compact space, functions eventually bounded above on every compact
 subset are eventually bounded above near each point
-(`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`). Along an open map `g`, bounds
-on compact sets of the products `J x * Gᵢ (g x)` with a continuous positive weight `J` give such
-local bounds on the `Gᵢ` near the image
-(`TauCeti.forall_mem_image_exists_mem_nhds_eventually_forall_le_of_isCompact_mul`).
+({forward}`TauCeti.forall_exists_mem_nhds_eventually_forall_le_of_isCompact`). Along an open map
+$`g`, bounds on compact sets of the products $`J(x) \cdot G_i(g(x))` with a continuous positive
+weight $`J` give such local bounds on the $`G_i` near the image
+({forward}`TauCeti.forall_mem_image_exists_mem_nhds_eventually_forall_le_of_isCompact_mul`).
 
 Along an open map out of a weakly locally compact space, every compact subset of the range lies in
-the image of a compact set (`IsOpenMap.exists_isCompact_subset_image`); if the map is continuous,
-every closed compact subset of the range is exactly such an image
-(`IsOpenMap.exists_isCompact_image_eq`). This is how a compactness statement about a quotient, such
-as a group modulo a kernel, is pulled back to the group.
+the image of a compact set ({forward}`IsOpenMap.exists_isCompact_subset_image`); if the map is
+continuous, every closed compact subset of the range is exactly such an image
+({forward}`IsOpenMap.exists_isCompact_image_eq`). This is how a compactness statement about a
+quotient, such as a group modulo a kernel, is pulled back to the group.
 
-If a family `g i` converges jointly to `a₀` near `z` along a filter `l` and the target is locally
-compact, then each neighbourhood of `a₀` contains a compact neighbourhood `B` of `a₀` and there is
-an open neighbourhood of `z` that `g i` maps into `B` for all `i` eventually along `l`
-(`Filter.Tendsto.exists_isCompact_eventually_mapsTo`). For a second family `f i` converging
-jointly to `q` near `a₀`, there is one open neighbourhood `O` of `z` and compact neighbourhoods
-`B` of `a₀` and `C` of `q` such that, for all `i` eventually along `l`, `g i` maps `O` into `B`
-and `f i ∘ g i` maps `O` into `C` (`Filter.Tendsto.exists_isCompact_eventually_mapsTo_comp`).
+If a family $`g(i)` converges jointly to $`a_0` near $`z` along a filter $`l` and the target is
+locally compact, then each neighbourhood of $`a_0` contains a compact neighbourhood $`B` of $`a_0`
+and there is an open neighbourhood of $`z` that $`g(i)` maps into $`B` for all $`i` eventually along
+$`l` ({forward}`Filter.Tendsto.exists_isCompact_eventually_mapsTo`). For a second family $`f(i)`
+converging jointly to $`q` near $`a_0`, there is one open neighbourhood $`O` of $`z` and compact
+neighbourhoods $`B` of $`a_0` and $`C` of $`q` such that, for all $`i` eventually along $`l`,
+$`g(i)` maps $`O` into $`B` and $`f i \circ g i` maps $`O` into $`C`
+({forward}`Filter.Tendsto.exists_isCompact_eventually_mapsTo_comp`).
 
-A continuous injection out of a weakly locally compact space into a Hausdorff space is a
-topological embedding on an open neighbourhood of any compact set
-(`Continuous.exists_opens_isEmbedding_restrict`). Removing a point from a locally compact `T₁`
-space yields a locally compact subspace (`Subtype.instLocallyCompactSpaceNe`).
+A continuous injection out of a weakly locally compact space into a Hausdorff space is a topological
+embedding on an open neighbourhood of any compact set
+({forward}`Continuous.exists_opens_isEmbedding_restrict`). Removing a point from a locally compact
+$`T_1` space yields a locally compact subspace ({forward}`Subtype.instLocallyCompactSpaceNe`).
 
-In a locally compact Hausdorff space, let `q` be continuous, above `a` off a compact set `Z`, and
-such that every point is joined to `Z` by a preconnected set on which `q` does not increase. Then
-for each open neighbourhood `U` of `Z`, the sublevels of `q` just above `a` lie in `U`, and their
-closed versions are compact (`TauCeti.exists_gt_setOf_lt_subset_and_isCompact`). In particular
-this holds for the sublevels of `q` just above `0` when `q ≤ 0` only on `Z` and rays
-`a ↦ σ a x`, `a ∈ [0, 1]`, along which `q` does not increase, join every point to `Z`
-(`TauCeti.exists_pos_setOf_lt_subset_and_isCompact`).
+In a locally compact Hausdorff space, let $`q` be continuous, above $`a` off a compact set $`Z`, and
+such that every point is joined to $`Z` by a preconnected set on which $`q` does not increase. Then
+for each open neighbourhood $`U` of $`Z`, the sublevels of $`q` just above $`a` lie in $`U`, and
+their closed versions are compact ({forward}`TauCeti.exists_gt_setOf_lt_subset_and_isCompact`). In
+particular this holds for the sublevels of $`q` just above $`0` when $`q \le 0` only on $`Z` and
+rays $`a \mapsto \sigma a x`, $`a \in [0, 1]`, along which $`q` does not increase, join every point
+to $`Z` ({forward}`TauCeti.exists_pos_setOf_lt_subset_and_isCompact`).
 -/
 
 public section
@@ -100,9 +105,10 @@ theorem locallyCompactSpace_of_leftInverse {X Y : Type*} [TopologicalSpace X] [T
   exact ⟨r '' K, Filter.mem_of_superset (hf.continuousAt.preimage_mem_nhds hK_nhds)
     fun y hy ↦ ⟨f y, hy, h y⟩, image_subset_iff.mpr hKn, hK_comp.image hr⟩
 
-/-- **Compact neighbourhoods in a locally compact subspace.** If `S` is locally compact, every
-neighbourhood `u` within `S` of a compact set `K ⊆ S` contains a compact neighbourhood `L ⊆ S` of
-`K` within `S`. This is `exists_compact_between` in the subspace `S`, read in `X`. -/
+/-- *Compact neighbourhoods in a locally compact subspace.* If {lean}`S` is locally compact, every
+neighbourhood {lean}`u` within {lean}`S` of a compact set $`K \subseteq S` contains a compact
+neighbourhood $`L \subseteq S` of {lean}`K` within {lean}`S`. This is {name}`exists_compact_between`
+in the subspace {lean}`S`, read in {lean}`X`. -/
 theorem exists_mem_nhdsSetWithin_isCompact_subset {X : Type*} [TopologicalSpace X]
     {S K u : Set X} [LocallyCompactSpace S] (hK : IsCompact K) (hKS : K ⊆ S) (hu : u ∈ 𝓝ˢ[S] K) :
     ∃ L ∈ 𝓝ˢ[S] K, IsCompact L ∧ L ⊆ S ∩ u := by
@@ -117,9 +123,10 @@ theorem exists_mem_nhdsSetWithin_isCompact_subset {X : Type*} [TopologicalSpace 
   rintro _ ⟨z, hz, rfl⟩
   exact ⟨z.property, hvu ⟨hLv hz, z.property⟩⟩
 
-/-- **A countable family of compact sets between compact and open sets.** In a locally compact,
-second-countable space there is a countable family of compact sets such that every compact set
-`C` and every open set `W` containing it have a member `K` of the family with `C ⊆ K ⊆ W`. -/
+/-- *A countable family of compact sets between compact and open sets.* In a locally compact,
+second-countable space there is a countable family of compact sets such that every compact set $`C`
+and every open set $`W` containing it have a member $`K` of the family with
+$`C \subseteq K \subseteq W`. -/
 theorem exists_countable_compact_between (X : Type*) [TopologicalSpace X] [LocallyCompactSpace X]
     [SecondCountableTopology X] :
     ∃ 𝒦 : Set (Set X), 𝒦.Countable ∧ (∀ K ∈ 𝒦, IsCompact K) ∧
@@ -153,10 +160,11 @@ theorem exists_countable_compact_between (X : Type*) [TopologicalSpace X] [Local
   · obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hq
     exact (hKP _ (hpK x x.property)).2.2.trans (hpW x x.property)
 
-/-- **The tube lemma with compact neighbourhoods.** If `S` and `T` are locally compact and `U` is
-a neighbourhood within `S ×ˢ T` of the product of compact sets `P ⊆ S` and `Q ⊆ T`, then `P` and
-`Q` have compact neighbourhoods `P' ⊆ S` and `Q' ⊆ T` within `S` and `T` with `P' ×ˢ Q' ⊆ U`.
-This refines `generalized_tube_lemma'`. -/
+/-- *The tube lemma with compact neighbourhoods.* If {lean}`S` and {lean}`T` are locally compact and
+{lean}`U` is a neighbourhood within {lean}`S ×ˢ T` of the product of compact sets $`P \subseteq S`
+and $`Q \subseteq T`, then {lean}`P` and {lean}`Q` have compact neighbourhoods $`P' \subseteq S` and
+$`Q' \subseteq T` within {lean}`S` and {lean}`T` with {forward_lean}`P' ×ˢ Q' ⊆ U`. This refines
+{name}`generalized_tube_lemma'`. -/
 theorem exists_mem_nhdsSetWithin_isCompact_prod_subset {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {S : Set X} {T : Set Y} [LocallyCompactSpace S] [LocallyCompactSpace T]
     {P : Set X} {Q : Set Y} (hP : IsCompact P) (hQ : IsCompact Q) (hPS : P ⊆ S) (hQT : Q ⊆ T)
@@ -169,9 +177,9 @@ theorem exists_mem_nhdsSetWithin_isCompact_prod_subset {X Y : Type*} [Topologica
   exact ⟨P', hP'P, Q', hQ'Q, hP', hQ', fun a ha ↦ (hP'S ha).1, fun b hb ↦ (hQ'T hb).1,
     (prod_mono (fun a ha ↦ (hP'S ha).2) fun b hb ↦ (hQ'T hb).2).trans huv⟩
 
-/-- **Local bounds from bounds on compact sets.** On an open subset `O` of a locally compact
-space, if functions `gᵢ` are eventually bounded above on every compact subset of `O` along `l`,
-then they are eventually bounded above on a neighbourhood of every point of `O`. -/
+/-- *Local bounds from bounds on compact sets.* On an open subset {lean}`O` of a locally compact
+space, if functions $`g_i` are eventually bounded above on every compact subset of {lean}`O` along
+{lean}`l`, then they are eventually bounded above on a neighbourhood of every point of {lean}`O`. -/
 theorem forall_exists_mem_nhds_eventually_forall_le_of_isCompact {X ι β : Type*}
     [TopologicalSpace X] [LocallyCompactSpace X] [Preorder β] {O : Set X} (hO : IsOpen O)
     {l : Filter ι} {g : ι → X → β}
@@ -180,11 +188,12 @@ theorem forall_exists_mem_nhds_eventually_forall_le_of_isCompact {X ι β : Type
   obtain ⟨N, hN, hNO, hNc⟩ := local_compact_nhds (hO.mem_nhds hy)
   exact ⟨N, hN, hbd N hNc hNO⟩
 
-/-- **Local bounds on the image of an open map, through a positive weight.** Let `g` be an open
-map out of a locally compact space, `O` an open set and `J` a weight, continuous and positive on
-`O`. If the products `J x * Gᵢ (g x)` are eventually bounded above on every compact subset of `O`
-along `l`, then the functions `Gᵢ` are eventually bounded above on a neighbourhood of every point
-of `g(O)`: on a compact set `J` is bounded below by a positive constant. -/
+/-- *Local bounds on the image of an open map, through a positive weight.* Let {lean}`g` be an open
+map out of a locally compact space, {lean}`O` an open set and {lean}`J` a weight, continuous and
+positive on {lean}`O`. If the products $`J(x) \cdot G_i(g(x))` are eventually bounded above on every
+compact subset of {lean}`O` along {lean}`l`, then the functions $`G_i` are eventually bounded above
+on a neighbourhood of every point of $`g(O)`: on a compact set {lean}`J` is bounded below by a
+positive constant. -/
 theorem forall_mem_image_exists_mem_nhds_eventually_forall_le_of_isCompact_mul {X Y ι 𝕜 : Type*}
     [TopologicalSpace X] [LocallyCompactSpace X] [TopologicalSpace Y] [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [ClosedIicTopology 𝕜] {O : Set X} (hO : IsOpen O)
@@ -209,11 +218,12 @@ theorem forall_mem_image_exists_mem_nhds_eventually_forall_le_of_isCompact_mul {
   obtain ⟨N, hN, A, hA⟩ := forall_exists_mem_nhds_eventually_forall_le_of_isCompact hO hbd' x hx
   exact ⟨g '' N, hg.image_mem_nhds hN, A, hA.mono fun i hi ↦ forall_mem_image.2 hi⟩
 
-/-- Let `q` be a continuous function which is above `a` off a compact set `Z`, and suppose every
-point `x` lies in a preconnected set meeting `Z` on which `q ≤ q x`. Then for every open
-neighbourhood `U` of `Z` there is `m > a` such that the sublevel `{q < m}` lies in `U` and the
-closed sublevels `{q ≤ δ}`, `δ < m`, are compact: they lie in a compact neighbourhood of `Z`
-inside `U`, on whose boundary `q ≥ m`. -/
+/-- Let {lean}`q` be a continuous function which is above {lean}`a` off a compact set {lean}`Z`, and
+suppose every point $`x` lies in a preconnected set meeting {lean}`Z` on which $`q \le q x`. Then
+for every open neighbourhood {lean}`U` of {lean}`Z` there is $`m > a` such that the sublevel
+$`\{q < m\}` lies in {lean}`U` and the closed sublevels $`\{q \le \delta\}`, $`\delta < m`, are
+compact: they lie in a compact neighbourhood of {lean}`Z` inside {lean}`U`, on whose boundary
+$`q \ge m`. -/
 theorem exists_gt_setOf_lt_subset_and_isCompact {X α : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [T2Space X] [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] [NoMaxOrder α] {Z U : Set X} (hZ : IsCompact Z) (hU : IsOpen U)
@@ -237,11 +247,11 @@ theorem exists_gt_setOf_lt_subset_and_isCompact {X α : Type*} [TopologicalSpace
   exact hNc.of_isClosed_subset (isClosed_le hq continuous_const) fun x hx ↦
     interior_subset (hqN x (lt_of_le_of_lt hx hδ))
 
-/-- Let `q` be a continuous real function on a locally compact Hausdorff space with `q ≤ 0` only
-on a compact set `Z`, and let the rays `a ↦ σ a x`, continuous on `[0, 1]`, start in `Z` at
-`a = 0`, end at `x` for `a = 1`, and not increase `q` beyond `q x`. Then for every open
-neighbourhood `U` of `Z` there is `m > 0` such that `{q < m}` lies in `U` and the closed sublevels
-`{q ≤ δ}`, `δ < m`, are compact. -/
+/-- Let {lean}`q` be a continuous real function on a locally compact Hausdorff space with $`q \le 0`
+only on a compact set {lean}`Z`, and let the rays $`a \mapsto \sigma a x`, continuous on $`[0, 1]`,
+start in {lean}`Z` at $`a = 0`, end at $`x` for $`a = 1`, and not increase {lean}`q` beyond $`q(x)`.
+Then for every open neighbourhood {lean}`U` of {lean}`Z` there is $`m > 0` such that $`\{q < m\}`
+lies in {lean}`U` and the closed sublevels $`\{q \le \delta\}`, $`\delta < m`, are compact. -/
 theorem exists_pos_setOf_lt_subset_and_isCompact {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [T2Space X] {Z U : Set X} (hZ : IsCompact Z) (hU : IsOpen U)
     (hZU : Z ⊆ U) {q : X → ℝ} (hq : Continuous q) (hqZ : ∀ x, q x ≤ 0 → x ∈ Z)
@@ -296,7 +306,7 @@ theorem Continuous.exists_opens_isEmbedding_restrict {X Y : Type*} [TopologicalS
       (hinj.comp Subtype.val_injective)).isEmbedding
   exact ⟨⟨interior L, isOpen_interior⟩, hKL, h.comp (IsEmbedding.inclusion interior_subset)⟩
 
-/-- Removing a point from a locally compact `T₁` space yields a locally compact subspace. -/
+/-- Removing a point from a locally compact $`T_1` space yields a locally compact subspace. -/
 instance Subtype.instLocallyCompactSpaceNe {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     [T1Space X] {x₀ : X} : LocallyCompactSpace {x : X // x ≠ x₀} :=
   isClosed_singleton.isOpen_compl.locallyCompactSpace
@@ -306,9 +316,10 @@ section Tendsto
 variable {κ Z A F : Type*} [TopologicalSpace Z] [TopologicalSpace A] [TopologicalSpace F]
   {l : Filter κ} {z : Z} {a₀ : A} {q : F}
 
-/-- If `g i : Z → A` converges jointly to `a₀` at `z` along `l` and `A` is locally compact, then
-inside any neighbourhood `S` of `a₀` there is a compact neighbourhood `B` of `a₀` and an open
-neighbourhood `O` of `z` that `g i` maps into `B`, for all `i` eventually along `l`. -/
+/-- If $`g i : Z \to A` converges jointly to {lean}`a₀` at {lean}`z` along {lean}`l` and {lean}`A`
+is locally compact, then inside any neighbourhood {lean}`S` of {lean}`a₀` there is a compact
+neighbourhood $`B` of {lean}`a₀` and an open neighbourhood $`O` of {lean}`z` that $`g(i)` maps into
+$`B`, for all $`i` eventually along {lean}`l`. -/
 theorem Filter.Tendsto.exists_isCompact_eventually_mapsTo [LocallyCompactSpace A]
     {g : κ → Z → A} (hg : Tendsto (fun x : κ × Z ↦ g x.1 x.2) (l ×ˢ 𝓝 z) (𝓝 a₀)) {S : Set A}
     (hS : S ∈ 𝓝 a₀) :
@@ -318,10 +329,11 @@ theorem Filter.Tendsto.exists_isCompact_eventually_mapsTo [LocallyCompactSpace A
   obtain ⟨O, hOo, hzO, hO⟩ := hg.exists_isOpen_eventually_mapsTo hBn
   exact ⟨O, B, hOo, hzO, hB, hBn, hBS, hO⟩
 
-/-- Let `g i : Z → A` converge jointly to `a₀` at `z` and `f i : A → F` converge jointly to `q`
-at `a₀`, along the filter `l` on the indices. Then there are an open `O ∋ z` and compact
-neighbourhoods `B ⊆ S` of `a₀` and `C ⊆ T` of `q` such that, for all `i` eventually along `l`,
-`g i` maps `O` into `B` and `f i ∘ g i` maps `O` into `C`. -/
+/-- Let $`g i : Z \to A` converge jointly to {lean}`a₀` at {lean}`z` and $`f i : A \to F` converge
+jointly to {lean}`q` at {lean}`a₀`, along the filter {lean}`l` on the indices. Then there are an
+open $`O \ni z` and compact neighbourhoods $`B \subseteq S` of {lean}`a₀` and $`C \subseteq T` of
+{lean}`q` such that, for all $`i` eventually along {lean}`l`, $`g(i)` maps $`O` into $`B` and
+$`f i \circ g i` maps $`O` into $`C`. -/
 theorem Filter.Tendsto.exists_isCompact_eventually_mapsTo_comp [LocallyCompactSpace A]
     [LocallyCompactSpace F]
     {g : κ → Z → A} {f : κ → A → F}

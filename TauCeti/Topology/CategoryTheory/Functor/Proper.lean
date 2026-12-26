@@ -8,42 +8,46 @@ module
 public import TauCeti.Topology.CategoryTheory.FullSubcategory
 public import TauCeti.Topology.CategoryTheory.Functor.EssentialEquivalence
 public import TauCeti.Topology.CategoryTheory.InducedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properness along topological essential equivalences
 
-This file proves that properness of the source–target map `a ↦ (a.left, a.right)` passes in both
-directions along the topological essential equivalences of
-`TauCeti.Topology.CategoryTheory.Functor.EssentialEquivalence`.
+This file proves that properness of the source–target map
+$`a \mapsto (\operatorname{left}(a), \operatorname{right}(a))` passes in both directions along the
+topological essential equivalences of
+{module}`TauCeti.Topology.CategoryTheory.Functor.EssentialEquivalence`.
 
-* `CategoryTheory.Functor.isProperMap_source_target_of_isTopologicallyFull`: if `F` is
-  topologically full, properness for `D` gives properness for `C`. For the pullback groupoid along
-  a continuous map this is `CategoryTheory.InducedCategory.isProperMap_source_target`.
-* `CategoryTheory.Functor.isProperMap_source_target_of_isTopologicallyEssSurj`: if `D` is a
-  topological groupoid and `F` is full, continuous on total arrows and topologically essentially
-  surjective, properness for `C` gives properness for `D`. Near a pair `(y, z)`, an arrow
-  `g : y' ⟶ z'` of `D` is conjugated by the chosen arrows into an arrow between images of
-  objects of `C`, which is the image of an arrow of `C`.
-* `CategoryTheory.Functor.isProperMap_source_target_iff_of_isTopologicalEssentialEquivalence`: for
-  a topological essential equivalence onto a topological groupoid the two properness conditions
+* {forward}`CategoryTheory.Functor.isProperMap_source_target_of_isTopologicallyFull`: if $`F` is
+  topologically full, properness for $`D` gives properness for $`C`. For the pullback groupoid along
+  a continuous map this is {name}`CategoryTheory.InducedCategory.isProperMap_source_target`.
+* {forward}`CategoryTheory.Functor.isProperMap_source_target_of_isTopologicallyEssSurj`: if $`D` is
+  a topological groupoid and $`F` is full, continuous on total arrows and topologically essentially
+  surjective, properness for $`C` gives properness for $`D`. Near a pair $`(y, z)`, an arrow
+  $`g : y' \longrightarrow z'` of $`D` is conjugated by the chosen arrows into an arrow between
+  images of objects of $`C`, which is the image of an arrow of $`C`.
+* {forward}`CategoryTheory.Functor.isProperMap_source_target_iff_of_isTopologicalEssentialEquivalence`:
+  for a topological essential equivalence onto a topological groupoid the two properness conditions
   are equivalent.
 
 Neither direction uses faithfulness, a separation axiom, or any topology on individual hom types.
 
-When the target map of `D` is a local homeomorphism, as for an étale groupoid, the continuous local
-choices exist as soon as `F` is essentially surjective and its object map is a local
-homeomorphism (`CategoryTheory.Functor.isTopologicallyEssSurj_of_isLocalHomeomorph`). Hence
-properness of an étale groupoid is detected on its full restriction to any open set of objects
-meeting every isomorphism class (`TauCeti.isProperMap_source_target_fullSubcategory_iff`), and on
-its pullback along any local homeomorphism whose image meets every isomorphism class, such as the
+When the target map of $`D` is a local homeomorphism, as for an étale groupoid, the continuous local
+choices exist as soon as $`F` is essentially surjective and its object map is a local homeomorphism
+({name}`CategoryTheory.Functor.isTopologicallyEssSurj_of_isLocalHomeomorph`). Hence properness of an
+étale groupoid is detected on its full restriction to any open set of objects meeting every
+isomorphism class ({forward}`TauCeti.isProperMap_source_target_fullSubcategory_iff`), and on its
+pullback along any local homeomorphism whose image meets every isomorphism class, such as the
 disjoint union of a family of charts
-(`CategoryTheory.InducedCategory.isProperMap_source_target_iff`).
+({forward}`CategoryTheory.InducedCategory.isProperMap_source_target_iff`).
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Chapter 5.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -55,9 +59,10 @@ namespace CategoryTheory.Functor
 variable {C D : Type*} [Category C] [Category D] [TopologicalSpace C] [TopologicalSpace D]
   [TopologicalSpace (Quiver.Total C)] [TopologicalSpace (Quiver.Total D)]
 
-/-- **Properness pulls back along a topologically full functor.** Let `F : C ⥤ D` be full and
-continuous on objects, and let the total arrows of `C` carry the topology induced by
-`a ↦ (F a, a.left, a.right)`. If the source–target map of `D` is proper, so is that of `C`. -/
+/-- *Properness pulls back along a topologically full functor.* Let {lean}`F : C ⥤ D` be full and
+continuous on objects, and let the total arrows of {lean}`C` carry the topology induced by
+{lean}`fun a : Quiver.Total C ↦ (F.toPrefunctor.mapTotal a, a.left, a.right)`. If the source–target
+map of {lean}`D` is proper, so is that of {lean}`C`. -/
 theorem isProperMap_source_target_of_isTopologicallyFull {F : C ⥤ D}
     (hFt : F.IsTopologicallyFull) (hp : IsProperMap fun a : Quiver.Total D ↦ (a.left, a.right)) :
     IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right) := by
@@ -76,11 +81,11 @@ theorem isProperMap_source_target_of_isTopologicallyFull {F : C ⥤ D}
   rw [hk]
   exact hle
 
-/-- **Properness descends along a topologically essentially surjective full functor.** Let `D`
-be a topological groupoid and `F : C ⥤ D` a full functor, continuous on total arrows. Suppose that
-near every object `y` of `D` one can choose an object `c y'` of `C` and an arrow
-`α y' : F (c y') ⟶ y'`, both continuous at `y`. If the source–target map of `C` is proper, so is
-that of `D`. -/
+/-- *Properness descends along a topologically essentially surjective full functor.* Let {lean}`D`
+be a topological groupoid and {lean}`F : C ⥤ D` a full functor, continuous on total arrows. Suppose
+that near every object $`y` of {lean}`D` one can choose an object $`c(y')` of {lean}`C` and an arrow
+$`\alpha(y') : F(c(y')) \longrightarrow y'`, both continuous at $`y`. If the source–target map of
+{lean}`C` is proper, so is that of {lean}`D`. -/
 theorem isProperMap_source_target_of_isTopologicallyEssSurj [IsGroupoid D]
     [TauCeti.IsTopologicalGroupoid D] {F : C ⥤ D} [F.Full]
     (hF : Continuous F.toPrefunctor.mapTotal) (hsec : F.IsTopologicallyEssSurj)
@@ -140,9 +145,9 @@ theorem isProperMap_source_target_of_isTopologicallyEssSurj [IsGroupoid D]
   refine ⟨_, ?_, hmap.ge.trans hval⟩
   simp [hαr, hβr]
 
-/-- **Properness is invariant under topological essential equivalences.** Let `D` be a
-topological groupoid and `F : C ⥤ D` a topological essential equivalence. Then the source–target
-map of `C` is proper exactly when that of `D` is. -/
+/-- *Properness is invariant under topological essential equivalences.* Let {lean}`D` be a
+topological groupoid and {lean}`F : C ⥤ D` a topological essential equivalence. Then the
+source–target map of {lean}`C` is proper exactly when that of {lean}`D` is. -/
 theorem isProperMap_source_target_iff_of_isTopologicalEssentialEquivalence [IsGroupoid D]
     [TauCeti.IsTopologicalGroupoid D] {F : C ⥤ D} (hF : F.IsTopologicalEssentialEquivalence) :
     IsProperMap (fun a : Quiver.Total C ↦ (a.left, a.right)) ↔
@@ -159,10 +164,10 @@ namespace TauCeti
 variable {C : Type*} [Category C] [IsGroupoid C] [TopologicalSpace C]
   [TopologicalSpace (Quiver.Total C)] [IsTopologicalGroupoid C]
 
-/-- **Properness is detected on an open transversal.** Let `C` be a topological groupoid whose
-target map is a local homeomorphism, and `P` an open property of objects meeting every
-isomorphism class. The source–target map of the full restriction to `P` is proper exactly when
-that of `C` is. -/
+/-- *Properness is detected on an open transversal.* Let {lean}`C` be a topological groupoid whose
+target map is a local homeomorphism, and {lean}`P` an open property of objects meeting every
+isomorphism class. The source–target map of the full restriction to {lean}`P` is proper exactly when
+that of {lean}`C` is. -/
 theorem isProperMap_source_target_fullSubcategory_iff
     (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total C → C)) {P : ObjectProperty C}
     (hP : IsOpen {x | P x}) (hPC : ∀ y : C, ∃ x, P x ∧ Nonempty (x ≅ y)) :
@@ -183,11 +188,11 @@ namespace CategoryTheory.InducedCategory
 variable {M D : Type*} [Category D] [IsGroupoid D] [TopologicalSpace M] [TopologicalSpace D]
   [TopologicalSpace (Quiver.Total D)] [TauCeti.IsTopologicalGroupoid D] {f : M → D}
 
-/-- **Properness is detected on a refinement by local homeomorphisms.** Let `D` be a topological
-groupoid whose target map is a local homeomorphism, and `f : M → D` a local homeomorphism whose
+/-- *Properness is detected on a refinement by local homeomorphisms.* Let {lean}`D` be a topological
+groupoid whose target map is a local homeomorphism, and $`f : M \to D` a local homeomorphism whose
 image meets every isomorphism class, such as the disjoint union of a family of charts covering the
-orbits. The source–target map of the pullback groupoid along `f` is proper exactly when that of
-`D` is. -/
+orbits. The source–target map of the pullback groupoid along {lean}`f` is proper exactly when that
+of {lean}`D` is. -/
 theorem isProperMap_source_target_iff
     (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total D → D)) (hf : IsLocalHomeomorph f)
     (hfD : ∀ y : D, ∃ x, Nonempty (f x ≅ y)) :

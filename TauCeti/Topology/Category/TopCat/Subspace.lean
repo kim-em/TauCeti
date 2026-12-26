@@ -8,18 +8,22 @@ module
 public import Mathlib.Topology.Category.TopCat.EpiMono
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subspace inclusions in `TopCat`
+# Subspace inclusions in {name}`TopCat`
 
-The canonical inclusions of subspaces are monomorphisms, the inclusions of nested subspaces
-compose to an inclusion, the restrictions of a map to subspaces commute with the inclusions, and
-`TopCat.ofHom_restrictPreimage_univ_eq` rewrites `ofHom (f.restrictPreimage Set.univ)` on
-`Set.univ` as the subtype morphism `x ↦ ⟨f x.1, Set.mem_univ _⟩`, which
-`TopCat.ofHom_restrictPreimage_univ_comp_isoOfHomeo_hom` identifies with `f` along
-`Set.univ ≃ₜ X`. These supply the monomorphism hypotheses for the subspace inclusions in the
-Mayer–Vietoris pushout square, the functoriality of homology along nested subspaces, and the
-naturality of the Mayer–Vietoris sequences.
+The canonical inclusions of subspaces are monomorphisms, the inclusions of nested subspaces compose
+to an inclusion, the restrictions of a map to subspaces commute with the inclusions, and
+{forward}`TopCat.ofHom_restrictPreimage_univ_eq` rewrites {name}`TopCat.ofHom` of
+{name}`ContinuousMap.restrictPreimage` applied to $`f` and {name}`Set.univ` on {name}`Set.univ` as
+the subtype morphism $`x \mapsto f(x)`, paired with the membership proof {name}`Set.mem_univ`, which
+{forward}`TopCat.ofHom_restrictPreimage_univ_comp_isoOfHomeo_hom` identifies with $`f` along
+the homeomorphism from {name}`Set.univ` to $`X`. These supply the monomorphism hypotheses for
+the subspace inclusions in the Mayer–Vietoris pushout square, the functoriality of homology along
+nested subspaces, and the naturality of the Mayer–Vietoris sequences.
 -/
 
 public section
@@ -41,14 +45,16 @@ instance mono_ofHom_inclusion {S T : Set α} (h : S ⊆ T) :
     Mono (ofHom (ContinuousMap.inclusion h)) :=
   (TopCat.mono_iff_injective _).mpr (Set.inclusion_injective h)
 
-/-- Composing the inclusions `r ⊆ s` and `s ⊆ t` gives the inclusion `r ⊆ t`. -/
+/-- Composing the inclusions $`r \subseteq s` and $`s \subseteq t` gives the inclusion
+$`r \subseteq t`. -/
 @[reassoc (attr := simp)]
 lemma ofHom_inclusion_comp_ofHom_inclusion {r s t : Set α} (hrs : r ⊆ s) (hst : s ⊆ t) :
     ofHom (ContinuousMap.inclusion hrs) ≫ ofHom (ContinuousMap.inclusion hst) =
       ofHom (ContinuousMap.inclusion (hrs.trans hst)) := by
   rw [← ofHom_comp, ContinuousMap.inclusion_comp_inclusion]
 
-/-- Composing the inclusion `r ⊆ s` with the coercion `s → α` gives the coercion `r → α`. -/
+/-- Composing the inclusion $`r \subseteq s` with the coercion $`s \to \alpha` gives the coercion
+$`r \to \alpha`. -/
 @[reassoc (attr := simp)]
 lemma ofHom_inclusion_comp_ofHom_subtypeVal {r s : Set α} (hrs : r ⊆ s) :
     ofHom (ContinuousMap.inclusion hrs) ≫ ofHom (ContinuousMap.subtypeVal s) =
@@ -59,14 +65,15 @@ section Restrict
 
 variable {X Y : TopCat.{u}} (f : X ⟶ Y)
 
-/-- Restricting `f` to a map `A ⟶ B` of subspaces commutes with the inclusions of `A` and `B`. -/
+/-- Restricting {lean}`f` to a map $`A \longrightarrow B` of subspaces commutes with the inclusions
+of {lean}`A` and {lean}`B`. -/
 @[reassoc]
 lemma ofHom_subtypeVal_comp {A : Set X} {B : Set Y} (hf : Set.MapsTo f A B) :
     ofHom (ContinuousMap.subtypeVal A) ≫ f =
       ofHom ⟨hf.restrict, f.hom.continuous.restrict hf⟩ ≫ ofHom (ContinuousMap.subtypeVal B) :=
   rfl
 
-/-- Restricting `f` to nested subspaces commutes with the inclusions between them. -/
+/-- Restricting {lean}`f` to nested subspaces commutes with the inclusions between them. -/
 @[reassoc]
 lemma ofHom_inclusion_comp {A A' : Set X} {B B' : Set Y} (hA : A ⊆ A') (hB : B ⊆ B')
     (hf : Set.MapsTo f A B) (hf' : Set.MapsTo f A' B') :
@@ -76,8 +83,9 @@ lemma ofHom_inclusion_comp {A A' : Set X} {B B' : Set Y} (hA : A ⊆ A') (hB : B
 
 end Restrict
 
-/-- `TopCat.ofHom (f.restrictPreimage Set.univ)` typed on `Set.univ` is the subtype-restricted
-morphism `x ↦ ⟨f x.1, Set.mem_univ _⟩`. -/
+/-- {lean}`TopCat.ofHom (f.restrictPreimage Set.univ)` typed on {name}`Set.univ` is the
+subtype-restricted morphism $`x \mapsto f(x)`, paired with the membership proof
+{name}`Set.mem_univ`. -/
 lemma ofHom_restrictPreimage_univ_eq {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) :
     (ofHom (f.restrictPreimage Set.univ) : of (Set.univ : Set X) ⟶ of (Set.univ : Set Y)) =
@@ -85,8 +93,8 @@ lemma ofHom_restrictPreimage_univ_eq {X Y : Type u} [TopologicalSpace X] [Topolo
         (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩ := by
   ext x; exact Set.restrictPreimage_coe Set.univ f x
 
-/-- Restricting `f` to `Set.univ` commutes with the homeomorphisms `Set.univ ≃ₜ X` and
-`Set.univ ≃ₜ Y`. -/
+/-- Restricting {lean}`f` to {name}`Set.univ` commutes with the homeomorphisms
+{lean}`(Set.univ : Set X) ≃ₜ X` and {lean}`(Set.univ : Set Y) ≃ₜ Y`. -/
 @[reassoc]
 lemma ofHom_restrictPreimage_univ_comp_isoOfHomeo_hom {X Y : Type u} [TopologicalSpace X]
     [TopologicalSpace Y] (f : C(X, Y)) :
@@ -97,7 +105,7 @@ lemma ofHom_restrictPreimage_univ_comp_isoOfHomeo_hom {X Y : Type u} [Topologica
 
 variable (U V : Set α)
 
-/-- The square of inclusions of `U ∩ V`, `U` and `V` into `α` commutes. -/
+/-- The square of inclusions of $`U \cap V`, {lean}`U` and {lean}`V` into {lean}`α` commutes. -/
 lemma commSq_ofHom_inter :
     CommSq (ofHom (ContinuousMap.inclusion (Set.inter_subset_left (t := V))))
       (ofHom (ContinuousMap.inclusion (Set.inter_subset_right (s := U))))

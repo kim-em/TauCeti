@@ -9,42 +9,45 @@ public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.TietzeExtension
 public import TauCeti.Topology.CWComplex.Classical.CellAction
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit spaces of free cellular actions are Hausdorff
 
-Let a group `G` act on a Hausdorff CW complex `E` by homeomorphisms, such that each element of
-`G` carries every open `n`-cell onto an open `n`-cell, and `g` carries an open cell onto itself
-only when `g = 1`. This file proves that the orbit space `E / G` is Hausdorff.
+Let a group $`G` act on a Hausdorff CW complex $`E` by homeomorphisms, such that each element of
+$`G` carries every open $`n`-cell onto an open $`n`-cell, and $`g` carries an open cell onto itself
+only when $`g = 1`. This file proves that the orbit space $`E / G` is Hausdorff.
 
 The orbit space is not Hausdorff for a general free action by homeomorphisms, even when the orbit
 map is a covering map, so the cellular hypotheses are essential. Nor does a classical CW structure
 on the orbit space suffice by itself: Mathlib's classical CW complexes need not be Hausdorff.
 
-The proof constructs, for two points `x` and `y` in different orbits, a continuous `G`-invariant
-function `f : E → ℝ` with `f x = 1` and `f y = 0`
-(`TauCeti.exists_invariant_continuousMap_one_zero`). It is built skeleton by skeleton. Choose a
-representative cell in each `G`-orbit of `n`-cells. On a representative, extend the function
-already built on its boundary sphere over the closed ball by the Tietze extension theorem,
-prescribing the value `1` at the (at most one) interior point of the orbit of `x` and `0` at that
-of `y`. Then transport this extension to the other cells of the orbit by the unique group element
+The proof constructs, for two points $`x` and $`y` in different orbits, a continuous $`G`-invariant
+function $`f : E \to \mathbb{R}` with $`f(x) = 1` and $`f(y) = 0`
+({forward}`TauCeti.exists_invariant_continuousMap_one_zero`). It is built skeleton by skeleton.
+Choose a representative cell in each $`G`-orbit of $`n`-cells. On a representative, extend the
+function already built on its boundary sphere over the closed ball by the Tietze extension theorem,
+prescribing the value $`1` at the (at most one) interior point of the orbit of $`x` and $`0` at that
+of $`y`. Then transport this extension to the other cells of the orbit by the unique group element
 carrying the representative to them. The function descends to a continuous function on the orbit
-space separating the images of `x` and `y`.
+space separating the images of $`x` and $`y`.
 
 ## Main results
 
-* `TauCeti.exists_invariant_continuousMap_one_zero`: points in different orbits are separated by
-  a continuous `G`-invariant real function.
-* `TauCeti.t2Space_orbitRel_quotient`: the orbit space `MulAction.orbitRel.Quotient G E` is
-  Hausdorff.
-* `IsQuotientCoveringMap.t2Space_of_cwComplex`: the base of the quotient covering map of such an
-  action is Hausdorff.
+* {forward}`TauCeti.exists_invariant_continuousMap_one_zero`: points in different orbits are
+  separated by a continuous $`G`-invariant real function.
+* {forward}`TauCeti.t2Space_orbitRel_quotient`: the orbit space {name}`MulAction.orbitRel.Quotient`
+  of the action of $`G` on $`E` is Hausdorff.
+* {forward}`IsQuotientCoveringMap.t2Space_of_cwComplex`: the base of the quotient covering map of
+  such an action is Hausdorff.
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1 (free `G`-CW complexes
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1 (free $`G`-CW complexes
   and their orbit spaces).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Proposition A.3 (CW complexes are normal, by extending functions cell by cell).
 -/
 
@@ -70,7 +73,7 @@ variable (hcell : ∀ (g : G) (n : ℕ) (i : cell (univ : Set E) n),
     g • openCell n i = openCell n i → g = 1)
 
 variable (G) in
-/-- Two `n`-cells are related when a group element carries the open cell of one onto the open
+/-- Two {lean}`n`-cells are related when a group element carries the open cell of one onto the open
 cell of the other. -/
 def cellOrbitSetoid (n : ℕ) : Setoid (cell (univ : Set E) n) where
   r i j := ∃ g : G, g • openCell n i = openCell n j
@@ -80,7 +83,7 @@ def cellOrbitSetoid (n : ℕ) : Setoid (cell (univ : Set E) n) where
       trans := fun ⟨g, h⟩ ⟨g', h'⟩ ↦ ⟨g' * g, by rw [mul_smul, h, h']⟩ }
 
 variable (G) in
-/-- The chosen representative of the orbit of an `n`-cell. -/
+/-- The chosen representative of the orbit of an {lean}`n`-cell. -/
 def cellRep {n : ℕ} (j : cell (univ : Set E) n) : cell (univ : Set E) n :=
   (Quotient.mk (cellOrbitSetoid G n) j).out
 
@@ -89,7 +92,7 @@ lemma exists_smul_openCell_cellRep {n : ℕ} (j : cell (univ : Set E) n) :
   Quotient.mk_out (s := cellOrbitSetoid G n) j
 
 variable (G) in
-/-- A group element carrying the representative of the orbit of `j` onto `j`. -/
+/-- A group element carrying the representative of the orbit of {lean}`j` onto {lean}`j`. -/
 def cellElt {n : ℕ} (j : cell (univ : Set E) n) : G :=
   (exists_smul_openCell_cellRep j).choose
 
@@ -109,8 +112,8 @@ lemma eq_cellElt_of_smul_openCell {n : ℕ} {g : G} {j : cell (univ : Set E) n}
     rw [mul_smul, h, inv_smul_eq_iff, cellElt_smul_openCell]
   exact (inv_mul_eq_one.1 (hfree _ n _ this)).symm
 
-/-- A point of an open `n`-cell is the translate, by the chosen element, of a point of the open
-cell of the representative. -/
+/-- A point of an open {lean}`n`-cell is the translate, by the chosen element, of a point of the
+open cell of the representative. -/
 lemma exists_cellElt_smul_map {n : ℕ} {z : E} {j : cell (univ : Set E) n}
     (hz : z ∈ openCell n j) :
     ∃ u : Fin n → ℝ, ‖u‖ < 1 ∧ cellElt G j • map n (cellRep G j) u = z := by
@@ -138,10 +141,10 @@ variable [T2Space E]
 
 variable (G) in
 /-- A stage of the construction of a separating invariant function: a continuous function on the
-`n`-skeleton, invariant under the translations that preserve the skeleton, equal to `1` at `x`
-and to `0` at `y` when these lie in the skeleton. -/
+{lean}`n`-skeleton, invariant under the translations that preserve the skeleton, equal to $`1` at
+{lean}`x` and to $`0` at {lean}`y` when these lie in the skeleton. -/
 private structure SepStage (x y : E) (n : ℕ) where
-  /-- The function on the `n`-skeleton. -/
+  /-- The function on the {lean}`n`-skeleton. -/
   toFun : C(Unit × (skeletonLT (univ : Set E) n : Set E), ℝ)
   apply_smul (g : G) (z : E) (hz : z ∈ (skeletonLT (univ : Set E) n : Set E))
     (hgz : g • z ∈ (skeletonLT (univ : Set E) n : Set E)) :
@@ -149,7 +152,7 @@ private structure SepStage (x y : E) (n : ℕ) where
   apply_left (hx : x ∈ (skeletonLT (univ : Set E) n : Set E)) : toFun ((), ⟨x, hx⟩) = 1
   apply_right (hy : y ∈ (skeletonLT (univ : Set E) n : Set E)) : toFun ((), ⟨y, hy⟩) = 0
 
-/-- The empty `0`-skeleton carries the zero function. -/
+/-- The empty $`0`-skeleton carries the zero function. -/
 private def SepStage.zero (x y : E) : SepStage G x y 0 where
   toFun := 0
   apply_smul _ _ hz := by simp [CWComplex.skeletonLT_zero_eq_empty] at hz
@@ -159,9 +162,9 @@ private def SepStage.zero (x y : E) : SepStage G x y 0 where
 variable {x y : E}
 
 include hcell hfree in
-/-- The extension over the closed ball of an `n`-cell `r`: it restricts to the stage on the
-boundary sphere and takes the value `1`, respectively `0`, at an interior point mapped into the
-orbit of `x`, respectively of `y`. -/
+/-- The extension over the closed ball of an {lean}`n`-cell {lean}`r`: it restricts to the stage on
+the boundary sphere and takes the value $`1`, respectively $`0`, at an interior point mapped into
+the orbit of {lean}`x`, respectively of {lean}`y`. -/
 private lemma SepStage.exists_extension (hxy : y ∉ MulAction.orbit G x) {n : ℕ}
     (S : SepStage G x y n) (r : cell (univ : Set E) n) :
     ∃ ψ : C(Fin n → ℝ, ℝ),
@@ -246,8 +249,9 @@ private lemma apply_gluedMap_openCell {n : ℕ}
   exact congrArg (L _) (Subtype.ext (by simp [map_map_symm n hw]))
 
 include hcell in
-/-- On the boundary sphere of an `n`-cell `j`, the extension of the representative of `j`, descended
-to its closed cell and read through the group element, agrees with the stage. -/
+/-- On the boundary sphere of an {lean}`n`-cell {lean}`j`, the extension of the representative of
+{lean}`j`, descended to its closed cell and read through the group element, agrees with the stage.
+-/
 private lemma SepStage.apply_descended_eq {n : ℕ} (S : SepStage G x y n)
     (ψ : cell (univ : Set E) n → C(Fin n → ℝ, ℝ))
     (hψs : ∀ (r : cell (univ : Set E) n) v (hv : v ∈ sphere (0 : Fin n → ℝ) 1),
@@ -281,8 +285,9 @@ private lemma SepStage.apply_descended_eq {n : ℕ} (S : SepStage G x y n)
     simp only [hu']
 
 include hcell hfree in
-/-- The glued map on the `(n + 1)`-skeleton is invariant under the translations preserving the
-skeleton and takes the value `1` at `x` and `0` at `y`, when `x` and `y` lie in the skeleton. -/
+/-- The glued map on the $`(n + 1)`-skeleton is invariant under the translations preserving the
+skeleton and takes the value $`1` at {lean}`x` and $`0` at {lean}`y`, when {lean}`x` and {lean}`y`
+lie in the skeleton. -/
 private lemma SepStage.glued_properties {n : ℕ} (S : SepStage G x y n)
     (ψ : cell (univ : Set E) n → C(Fin n → ℝ, ℝ))
     (L : (r : cell (univ : Set E) n) → C(closedCell n r, ℝ))
@@ -341,8 +346,8 @@ private lemma SepStage.glued_properties {n : ℕ} (S : SepStage G x y n)
       exact hψy _ u hu (MulAction.mem_orbit_iff.2 ⟨(cellElt G j)⁻¹, inv_smul_smul _ _⟩)
 
 include hcell hfree in
-/-- **The inductive step.** A stage on the `n`-skeleton extends to a stage on the
-`(n + 1)`-skeleton. -/
+/-- *The inductive step.* A stage on the {lean}`n`-skeleton extends to a stage on the
+$`(n + 1)`-skeleton. -/
 private theorem SepStage.exists_succ [ContinuousConstSMul G E] (hxy : y ∉ MulAction.orbit G x)
     {n : ℕ} (S : SepStage G x y n) :
     ∃ S' : SepStage G x y (n + 1), ∀ (z : E) (hz : z ∈ (skeletonLT (univ : Set E) n : Set E)),
@@ -390,10 +395,11 @@ private def sepSeq (hxy : y ∉ MulAction.orbit G x) : (n : ℕ) → SepStage G 
   | n + 1 => ((sepSeq hxy n).exists_succ hcell hfree hxy).choose
 
 include hcell hfree in
-/-- **Invariant separating functions.** Let `G` act on a Hausdorff CW complex `E` by homeomorphisms
-so that every element carries each open `n`-cell onto an open `n`-cell, and only `1` carries an open
-cell onto itself. Then two points `x` and `y` in different orbits are separated by a continuous
-`G`-invariant function `f : E → ℝ` with `f x = 1` and `f y = 0`. -/
+/-- *Invariant separating functions.* Let {lean}`G` act on a Hausdorff CW complex {lean}`E` by
+homeomorphisms so that every element carries each open $`n`-cell onto an open $`n`-cell, and only
+$`1` carries an open cell onto itself. Then two points {lean}`x` and {lean}`y` in different orbits
+are separated by a continuous {lean}`G`-invariant function $`f : E \to \mathbb{R}` with $`f(x) = 1`
+and $`f(y) = 0`. -/
 theorem exists_invariant_continuousMap_one_zero (hxy : y ∉ MulAction.orbit G x) :
     ∃ f : C(E, ℝ), (∀ (g : G) (z : E), f (g • z) = f z) ∧ f x = 1 ∧ f y = 0 := by
   obtain ⟨F, hF⟩ := exists_continuousMap_prod_complex_of_skeletonLT (k := 0)
@@ -413,7 +419,7 @@ theorem exists_invariant_continuousMap_one_zero (hxy : y ∉ MulAction.orbit G x
     rw [hf y j hj, SepStage.apply_right]
 
 include hcell hfree in
-/-- A quotient map of `E` whose fibres are the orbits has Hausdorff target. -/
+/-- A quotient map of {lean}`E` whose fibres are the orbits has Hausdorff target. -/
 private theorem t2Space_of_isQuotientMap {B : Type*} [TopologicalSpace B] {p : E → B}
     (hp : IsQuotientMap p) (hpG : ∀ a b, p a = p b ↔ a ∈ MulAction.orbit G b) : T2Space B := by
   refine ⟨fun b b' hbb' ↦ ?_⟩
@@ -430,9 +436,9 @@ private theorem t2Space_of_isQuotientMap {B : Type*} [TopologicalSpace B] {p : E
   exact separated_by_continuous (hp.lift (f := p') f hfp).continuous (by simp [hlift, hfx, hfy])
 
 include hcell hfree in
-/-- **The orbit space of a free cellular action is Hausdorff.** Let `G` act on a Hausdorff CW
-complex `E` by homeomorphisms so that every element carries each open `n`-cell onto an open
-`n`-cell, and only `1` carries an open cell onto itself. Then the orbit space is Hausdorff. -/
+/-- *The orbit space of a free cellular action is Hausdorff.* Let {lean}`G` act on a Hausdorff CW
+complex {lean}`E` by homeomorphisms so that every element carries each open $`n`-cell onto an open
+$`n`-cell, and only $`1` carries an open cell onto itself. Then the orbit space is Hausdorff. -/
 theorem t2Space_orbitRel_quotient : T2Space (MulAction.orbitRel.Quotient G E) :=
   t2Space_of_isQuotientMap hcell hfree isQuotientMap_quotient_mk'
     fun _ _ ↦ Quotient.eq''.trans MulAction.orbitRel_apply
@@ -441,10 +447,10 @@ end Cells
 
 end TauCeti
 
-/-- **The base of the quotient covering map of a free cellular action is Hausdorff.** Let `G` act
-on a Hausdorff CW complex `E` so that every element carries each open `n`-cell onto an open
-`n`-cell, and only `1` carries an open cell onto itself. If `p : E → B` is the quotient covering
-map of the action, then `B` is Hausdorff. -/
+/-- *The base of the quotient covering map of a free cellular action is Hausdorff.* Let {lean}`G`
+act on a Hausdorff CW complex {lean}`E` so that every element carries each open $`n`-cell onto an
+open $`n`-cell, and only $`1` carries an open cell onto itself. If $`p : E \to B` is the quotient
+covering map of the action, then {lean}`B` is Hausdorff. -/
 theorem IsQuotientCoveringMap.t2Space_of_cwComplex {E B : Type*} [TopologicalSpace E]
     [T2Space E] [CWComplex (univ : Set E)] [TopologicalSpace B] {G : Type*} [Group G]
     [MulAction G E] {p : E → B} (hp : IsQuotientCoveringMap p G)

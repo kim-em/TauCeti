@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness of scheme-valued points
 
-Let `R` be a local topological `k`-algebra with open units and continuous inversion on the
-units, T1 (for instance Hausdorff) and locally compact. If `X` is locally of finite type over
-`k`, then the chart topology on `X(R)` is locally compact. Every point lies in the image of an
+Let $`R` be a local topological $`k`-algebra with open units and continuous inversion on the
+units, T1 (for instance Hausdorff) and locally compact. If $`X` is locally of finite type over
+$`k`, then the chart topology on $`X(R)` is locally compact. Every point lies in the image of an
 affine open chart, which is an open embedding; the algebra of that chart is of finite type over
-`k` (`AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap_iff`), so its
+$`k` ({name}`AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap_iff`), so its
 coordinate-evaluation point space is locally compact.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`: `X(R)` is locally
-  compact for `X` locally of finite type over `k`; a scoped instance in the namespace
-  `TauCeti.SchemePointTopology`.
+* {forward}`TauCeti.SchemePointTopology.locallyCompactSpace_of_locallyOfFiniteType`: $`X(R)` is
+  locally compact for $`X` locally of finite type over $`k`; a scoped instance in the namespace
+  {forward}`TauCeti.SchemePointTopology`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1, p. 4.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1, p. 4.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable [TopologicalSpace R] [IsTopologicalSemiring R] [IsLocalRing R] [IsOpenU
   [T1Space R] [LocallyCompactSpace R]
 
 /-- Over a T1, locally compact local topological ring with open units and continuous
-inversion on the units, the points of a scheme locally of finite type over `k` form a locally
+inversion on the units, the points of a scheme locally of finite type over {lean}`k` form a locally
 compact space. -/
 theorem locallyCompactSpace_of_locallyOfFiniteType [LocallyOfFiniteType f] :
     LocallyCompactSpace (Points (R := R) f) where

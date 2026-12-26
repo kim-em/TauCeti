@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-skeleton of a CW complex
 
-The points of the zero-skeleton correspond to zero-cells (`TauCeti.zeroCellEquiv`), and its topology
-is discrete (`TauCeti.zeroSkeletonDiscreteTopology`). A point of the
-zero-skeleton is a subcomplex by itself (`TauCeti.singletonSubcomplex`), whose only cell is the
-zero-cell at that point; this is how a CW complex based at a zero-cell is regarded as a CW complex
-relative to its basepoint.
+The points of the zero-skeleton correspond to zero-cells ({forward}`TauCeti.zeroCellEquiv`), and its
+topology is discrete ({forward}`TauCeti.zeroSkeletonDiscreteTopology`). A point of the zero-skeleton
+is a subcomplex by itself ({forward}`TauCeti.singletonSubcomplex`), whose only cell is the zero-cell
+at that point; this is how a CW complex based at a zero-cell is regarded as a CW complex relative to
+its basepoint.
 
-For a CW complex relative to a base `D`, the zero-skeleton is `D` together with the points of the
-zero-cells, which lie outside `D` (`TauCeti.coe_zeroCellCenter_notMem_base`). The base and each of
-these points are open and closed in the zero-skeleton, so a map from a preconnected space into the
-zero-skeleton stays in `D` or is constant at the point of a single zero-cell
-(`TauCeti.forall_mem_base_or_exists_forall_eq_zeroCellCenter`); for an absolute CW complex, whose
-base is empty, such a map from a nonempty space is constant.
+For a CW complex relative to a base $`D`, the zero-skeleton is $`D` together with the points of the
+zero-cells, which lie outside $`D` ({forward}`TauCeti.coe_zeroCellCenter_notMem_base`). The base and
+each of these points are open and closed in the zero-skeleton, so a map from a preconnected space
+into the zero-skeleton stays in $`D` or is constant at the point of a single zero-cell
+({forward}`TauCeti.forall_mem_base_or_exists_forall_eq_zeroCellCenter`); for an absolute CW complex,
+whose base is empty, such a map from a nonempty space is constant.
 -/
 
 public section
@@ -39,7 +42,7 @@ section Relative
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] (C : Set X) {D : Set X} [RelCWComplex C D]
 
-/-- The centre of a zero-cell, the image of the unique point of `Fin 0 → ℝ`. -/
+/-- The centre of a zero-cell, the image of the unique point of {lean}`Fin 0 → ℝ`. -/
 theorem coe_zeroCellCenter_eq_map_vecEmpty (i : cell C 0) :
     (zeroCellCenter C i : X) = map 0 i ![] := by
   rw [coe_zeroCellCenter, Subsingleton.elim (0 : Fin 0 → ℝ) ![]]
@@ -54,7 +57,7 @@ theorem coe_zeroCellCenter_notMem_base (i : cell C 0) : (zeroCellCenter C i : X)
   simpa [skeletonLT_zero_eq_base] using map_zero_notMem_skeletonLT i
 
 variable {C} in
-/-- **A map from a preconnected space into the zero-skeleton of a relative CW complex** stays in
+/-- *A map from a preconnected space into the zero-skeleton of a relative CW complex* stays in
 the base, or is constant at the centre of a single zero-cell: the zero-skeleton is the base together
 with the centres of the zero-cells, and the base and each of these points are open and closed in
 it. -/
@@ -121,7 +124,8 @@ lemma eq_zero_of_mem_skeletonLT_one_of_mem_openCell {y : X} (hy : y ∈ skeleton
     (by exact_mod_cast Nat.one_le_iff_ne_zero.2 hn)) hy h
 
 variable {C} in
-/-- The closed cell whose open cell contains a point `x` of the zero-skeleton is `{x}`. -/
+/-- The closed cell whose open cell contains a point {lean}`x` of the zero-skeleton is
+{lean}`({x} : Set X)`. -/
 lemma closedCell_eq_singleton_of_mem_openCell {x : X} (hx : x ∈ skeletonLT C 1) {n : ℕ}
     {j : cell C n} (hj : x ∈ openCell n j) : closedCell n j = {x} := by
   obtain rfl := eq_zero_of_mem_skeletonLT_one_of_mem_openCell hx hj
@@ -129,8 +133,9 @@ lemma closedCell_eq_singleton_of_mem_openCell {x : X} (hx : x ∈ skeletonLT C 1
   rw [closedCell_zero_eq_singleton, hj]
 
 variable {C} in
-/-- **A zero-cell is a subcomplex.** A point `x` of the zero-skeleton of `C` forms a subcomplex of
-`C`, whose cells are the cells whose open cell contains `x`: the zero-cell at `x`, and no others. -/
+/-- *A zero-cell is a subcomplex.* A point {lean}`x` of the zero-skeleton of {lean}`C` forms a
+subcomplex of {lean}`C`, whose cells are the cells whose open cell contains {lean}`x`: the zero-cell
+at {lean}`x`, and no others. -/
 def singletonSubcomplex {x : X} (hx : x ∈ skeletonLT C 1) : CWComplex.Subcomplex C :=
   CWComplex.Subcomplex.mk' C {x} (fun n ↦ {j | x ∈ openCell n j})
     (fun _ j ↦ (closedCell_eq_singleton_of_mem_openCell hx j.property).subset)
@@ -142,14 +147,15 @@ def singletonSubcomplex {x : X} (hx : x ∈ skeletonLT C 1) : CWComplex.Subcompl
         exact Set.mem_iUnion₂.2 ⟨n, ⟨j, hj⟩, hj⟩)
 
 variable {C} in
-/-- The subcomplex of a zero-cell `x` is the singleton `{x}`. -/
+/-- The subcomplex of a zero-cell {lean}`x` is the singleton {lean}`({x} : Set X)`. -/
 @[simp]
 theorem coe_singletonSubcomplex {x : X} (hx : x ∈ skeletonLT C 1) :
     (singletonSubcomplex hx : Set X) = {x} :=
   (rfl)
 
 variable {C} in
-/-- The cells of the subcomplex of a zero-cell `x` are the cells whose open cell contains `x`. -/
+/-- The cells of the subcomplex of a zero-cell {lean}`x` are the cells whose open cell contains
+{lean}`x`. -/
 @[simp]
 theorem mem_singletonSubcomplex_I {x : X} (hx : x ∈ skeletonLT C 1) {n : ℕ} (j : cell C n) :
     j ∈ (singletonSubcomplex hx).I n ↔ x ∈ openCell n j :=

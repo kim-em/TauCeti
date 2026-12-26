@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Right
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the reference family of a restricted product
 
 Two families of reference subgroups that agree at all but finitely many indices define the same
-restricted product up to a coordinatewise-identity isomorphism, which is a homeomorphism for
-every pair of families.  This file records that isomorphism, its coordinate formulas in both
-directions, its continuity, its coherence laws, its naturality with respect to componentwise
-maps, and its identification with the componentwise map induced by the identity homomorphisms.
-It is the case of `restrictedProductCongrRight` in which every coordinate equivalence is the
-identity.
+restricted product up to a coordinatewise-identity isomorphism, which is a homeomorphism for every
+pair of families. This file records that isomorphism, its coordinate formulas in both directions,
+its continuity, its coherence laws, its naturality with respect to componentwise maps, and its
+identification with the componentwise map induced by the identity homomorphisms. It is the case of
+{name}`TauCeti.restrictedProductCongrRight` in which every coordinate equivalence is the identity.
 
 The isomorphism identifies the ambient restricted products only; it need not carry the
-everywhere-integral subgroup of one family onto that of the other, because the coordinate
-condition can change at the finitely many indices where the families differ.  Precisely, it
-carries the subgroup cut out by any family `V` to the subgroup cut out by `V`, so it preserves the
+everywhere-integral subgroup of one family onto that of the other, because the coordinate condition
+can change at the finitely many indices where the families differ. Precisely, it carries the
+subgroup cut out by any family $`V` to the subgroup cut out by $`V`, so it preserves the
 everywhere-integral subgroups exactly when the two families agree at every index
-(`map_integralSubgroup_restrictedProductCongr_eq_iff`).  The witness
-`exists_map_integralSubgroup_ne` records an explicit counterexample to the general preservation
-claim.
-The resulting transport of double-coset spaces is in
-`TauCeti.Topology.Algebra.RestrictedProduct.Congr.DoubleCoset`.
+({forward (full := TauCeti.map_integralSubgroup_restrictedProductCongr_eq_iff)}`map_integralSubgroup_restrictedProductCongr_eq_iff`).
+The witness
+{forward (full := TauCeti.exists_map_integralSubgroup_ne)}`exists_map_integralSubgroup_ne` records
+an explicit counterexample to the general preservation claim. The resulting transport of
+double-coset spaces is in
+{module -checked}`TauCeti.Topology.Algebra.RestrictedProduct.Congr.DoubleCoset`.
 
-The general statements have additive counterparts, such as `addRestrictedProductCongr`.
+The general statements have additive counterparts, such as
+{forward (full := TauCeti.addRestrictedProductCongr)}`addRestrictedProductCongr`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -72,8 +76,8 @@ theorem restrictedProductCongr_apply (U U' : ∀ i, Subgroup (G i))
 
 /-- The inverse of the change-of-family equivalence is the identity in every coordinate.
 
-Not a `simp` lemma: `simp` proves it from `restrictedProductCongr_symm` and
-`restrictedProductCongr_apply`. -/
+Not a {tactic}`simp` lemma: {tactic}`simp` proves it from {forward}`restrictedProductCongr_symm` and
+{name}`restrictedProductCongr_apply`. -/
 @[to_additive addRestrictedProductCongr_symm_apply]
 theorem restrictedProductCongr_symm_apply (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i)
@@ -126,8 +130,8 @@ theorem restrictedProductCongr_trans (U U' U'' : ∀ i, Subgroup (G i))
   ext x i
   simp
 
-/-- Pulling a coordinate box back along `restrictedProductCongr` yields the coordinate box with the
-same factors. -/
+/-- Pulling a coordinate box back along {name}`restrictedProductCongr` yields the coordinate box
+with the same factors. -/
 @[to_additive (attr := simp) preimage_addRestrictedProductCongr_box
 /-- Pulling a coordinate box back along `addRestrictedProductCongr` yields the coordinate box with
 the same factors. -/]
@@ -165,7 +169,7 @@ theorem coe_monoidHom_restrictedProductCongr (U U' : ∀ i, Subgroup (G i))
   ext x i
   simp
 
-/-- The change-of-family equivalence carries the subgroup cut out by a family `V` in the first
+/-- The change-of-family equivalence carries the subgroup cut out by a family {lean}`V` in the first
 restricted product to the subgroup cut out by the same family in the second. -/
 @[to_additive (attr := simp) map_integralAddSubgroupOf_addRestrictedProductCongr]
 theorem map_integralSubgroupOf_restrictedProductCongr (U U' V : ∀ i, Subgroup (G i))
@@ -178,8 +182,8 @@ theorem map_integralSubgroupOf_restrictedProductCongr (U U' V : ∀ i, Subgroup 
     mem_integralSubgroupOf]
   simp
 
-/-- The change-of-family equivalence carries the everywhere-integral subgroup of `U` to the
-subgroup of the `U'`-restricted product cut out by `U`. -/
+/-- The change-of-family equivalence carries the everywhere-integral subgroup of {lean}`U` to the
+subgroup of the {lean}`U'`-restricted product cut out by {lean}`U`. -/
 @[to_additive (attr := simp) map_integralAddSubgroup_addRestrictedProductCongr]
 theorem map_integralSubgroup_restrictedProductCongr (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i) :
@@ -188,9 +192,10 @@ theorem map_integralSubgroup_restrictedProductCongr (U U' : ∀ i, Subgroup (G i
       integralSubgroupOf U' U := by
   rw [← integralSubgroupOf_self, map_integralSubgroupOf_restrictedProductCongr]
 
-/-- The change-of-family equivalence carries the everywhere-integral subgroup of `U` onto that of
-`U'` exactly when the two reference families agree at every index. Agreement at all but finitely
-many indices identifies the ambient restricted products, but not their integral subgroups. -/
+/-- The change-of-family equivalence carries the everywhere-integral subgroup of {lean}`U` onto that
+of {lean}`U'` exactly when the two reference families agree at every index. Agreement at all but
+finitely many indices identifies the ambient restricted products, but not their integral subgroups.
+-/
 @[to_additive map_integralAddSubgroup_addRestrictedProductCongr_eq_iff]
 theorem map_integralSubgroup_restrictedProductCongr_eq_iff (U U' : ∀ i, Subgroup (G i))
     (h : ∀ᶠ i in cofinite, U i = U' i) :
@@ -204,8 +209,10 @@ theorem map_integralSubgroup_restrictedProductCongr_eq_iff (U U' : ∀ i, Subgro
 
 /-- The change-of-family equivalence need not carry the everywhere-integral subgroup onto the
 everywhere-integral subgroup of the new family. The witness is that of
-`exists_not_map_integralSubgroup_le`: copies of `Multiplicative ℤ` indexed by `ℕ`, with the first
-family everywhere `⊤` and the second family equal to `⊥` at zero and `⊤` elsewhere. -/
+{name}`exists_not_map_integralSubgroup_le`: copies of {lean}`Multiplicative ℤ` indexed by
+$`\mathbb{N}`, with the first family everywhere {lean}`(⊤ : Subgroup (Multiplicative ℤ))` and the
+second family equal to {lean}`(⊥ : Subgroup (Multiplicative ℤ))` at zero and
+{lean}`(⊤ : Subgroup (Multiplicative ℤ))` elsewhere. -/
 theorem exists_map_integralSubgroup_ne :
     ∃ (U U' : ℕ → Subgroup (Multiplicative ℤ)) (h : ∀ᶠ i in cofinite, U i = U' i),
       (integralSubgroup U).map (restrictedProductCongr U U' h) ≠ integralSubgroup U' := by

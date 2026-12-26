@@ -8,13 +8,17 @@ module
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meagre sets and closed covers of open sets
 
-A set `s` in a topological space `X` is meagre (`IsMeagre s`) when its complement belongs to the
-`residual` filter. Consequently, meagreness is invariant under eventual equality
-`s =ᶠ[residual X] t` (written `s =ᵇ t` when `Mathlib.Topology.Baire.BaireMeasurable` is open).
+A set $`s` in a topological space $`X` is meagre ($`\operatorname{IsMeagre}(s)`) when its complement
+belongs to the {name}`residual` filter. Consequently, meagreness is invariant under eventual
+equality $`s =^{\mathsf{f}}_{\operatorname{residual}(X)} t` (written $`s =^{\mathsf{b}} t` when
+{module -checked}`Mathlib.Topology.Baire.BaireMeasurable` is open).
 
 In a Baire space, a nonempty open set covered by countably many closed sets meets the interior of
 one of them. This is the form of the Baire category theorem used in arguments that localize a
@@ -22,20 +26,22 @@ property holding at every point of an open set to an open subset where it holds 
 
 ## Main results
 
-* `IsMeagre.congr`: if `s` is meagre and `s =ᶠ[residual X] t`, then `t` is meagre.
-* `TauCeti.isMeagre_congr`: if `s =ᶠ[residual X] t`, then `IsMeagre s ↔ IsMeagre t`.
-* `TauCeti.isMeagre_iUnion_iff`: a countable union is meagre exactly when each member is.
-* `Homeomorph.isMeagre_preimage`, `Homeomorph.isMeagre_image`: meagreness is invariant under
-  homeomorphisms.
-* `IsOpen.exists_inter_interior_nonempty_of_subset_iUnion`: a countable closed cover of a nonempty
-  open set `W` in a Baire space has a member whose interior meets `W`.
+* {forward}`IsMeagre.congr`: if $`s` is meagre and
+  $`s =^{\mathsf{f}}_{\operatorname{residual}(X)} t`, then $`t` is meagre.
+* {forward}`TauCeti.isMeagre_congr`: if $`s =^{\mathsf{f}}_{\operatorname{residual}(X)} t`, then
+  $`\operatorname{IsMeagre}(s) \iff \operatorname{IsMeagre}(t)`.
+* {forward}`TauCeti.isMeagre_iUnion_iff`: a countable union is meagre exactly when each member is.
+* {forward}`Homeomorph.isMeagre_preimage`, {forward}`Homeomorph.isMeagre_image`: meagreness is
+  invariant under homeomorphisms.
+* {forward}`IsOpen.exists_inter_interior_nonempty_of_subset_iUnion`: a countable closed cover of a
+  nonempty open set $`W` in a Baire space has a member whose interior meets $`W`.
 -/
 
 public section
 
 open Filter Set
 
-/-- Meagreness transfers across eventual equality with respect to `residual X`. -/
+/-- Meagreness transfers across eventual equality with respect to {lean}`residual X`. -/
 theorem IsMeagre.congr {X : Type*} [TopologicalSpace X] {s t : Set X} (hs : IsMeagre s)
     (h : s =ᶠ[residual X] t) : IsMeagre t := by
   rw [IsMeagre, ← eventually_mem_set] at hs ⊢
@@ -54,9 +60,9 @@ theorem Homeomorph.isMeagre_image {X Y : Type*} [TopologicalSpace X] [Topologica
     (e : X ≃ₜ Y) {s : Set X} : IsMeagre (e '' s) ↔ IsMeagre s := by
   rw [← e.preimage_symm, e.symm.isMeagre_preimage]
 
-/-- **The Baire category theorem for a cover of an open set.** In a Baire space, if a nonempty
-open set `W` is covered by countably many closed sets, then the interior of one of them meets `W`.
-For `W = univ` this is `nonempty_interior_of_iUnion_of_closed`. -/
+/-- *The Baire category theorem for a cover of an open set.* In a Baire space, if a nonempty open
+set {lean}`W` is covered by countably many closed sets, then the interior of one of them meets
+{lean}`W`. For {lean}`W = univ` this is {name}`nonempty_interior_of_iUnion_of_closed`. -/
 theorem IsOpen.exists_inter_interior_nonempty_of_subset_iUnion {X ι : Type*} [TopologicalSpace X]
     [BaireSpace X] [Countable ι] {W : Set X} (hW : IsOpen W) (hne : W.Nonempty) {f : ι → Set X}
     (hf : ∀ i, IsClosed (f i)) (hcov : W ⊆ ⋃ i, f i) : ∃ i, (W ∩ interior (f i)).Nonempty := by
@@ -78,7 +84,7 @@ theorem IsOpen.exists_inter_interior_nonempty_of_subset_iUnion {X ι : Type*} [T
 
 namespace TauCeti
 
-/-- Meagreness is invariant under eventual equality with respect to `residual X`. -/
+/-- Meagreness is invariant under eventual equality with respect to {lean}`residual X`. -/
 theorem isMeagre_congr {X : Type*} [TopologicalSpace X] {s t : Set X}
     (h : s =ᶠ[residual X] t) : IsMeagre s ↔ IsMeagre t :=
   ⟨fun hs => hs.congr h, fun ht => ht.congr h.symm⟩

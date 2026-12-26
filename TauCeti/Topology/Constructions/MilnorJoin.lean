@@ -8,59 +8,66 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Join.Indexed
 public import Mathlib.Topology.Algebra.MulAction
 public import TauCeti.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's join with the strong coordinate topology
 
-A point of the join of `ι` copies of a space `G` is a finitely supported family of weights
-`tᵢ ≥ 0` with `∑ tᵢ = 1`, together with a label `gᵢ ∈ G` at every index of positive weight. The
-underlying set is the realization of the indexed join `TauCeti.indexedJoin fun _ : ι => G`, whose
-vertices over the index `i` are the labelled pairs `⟨i, g⟩`; its barycentric coordinates have at
-most one nonzero entry over each index.
+A point of the join of $`\iota` copies of a space $`G` is a finitely supported family of weights
+$`t_i \ge 0` with $`\sum t_i = 1`, together with a label $`g_i \in G` at every index of positive
+weight. The underlying set is the realization of the indexed join
+{forward_lean}`TauCeti.indexedJoin fun _ : ι => G`, whose vertices over the index $`i` are the
+labelled pairs $`\langle i, g\rangle`; its barycentric coordinates have at most one nonzero entry
+over each index.
 
-`TauCeti.MilnorJoin ι G` is a type copy of that realization carrying Milnor's *strong* topology:
-the coarsest topology for which every weight `x ↦ tᵢ(x)` is continuous and every label
-`x ↦ gᵢ(x)` is continuous on the open set `{tᵢ > 0}`. A monoid acting on `G` acts on the join
-by acting on every label, and this action is jointly continuous as soon as the action on `G` is.
-In particular, when `G` is a monoid it acts on the right by multiplying every label, and this
-action is jointly continuous as soon as multiplication on `G` is; no metric on `G` is involved.
-With `ι = ℕ` and `G` a topological group this is the total space `EG` of Milnor's universal
-principal `G`-bundle. The weak topology of the realization (`TauCeti.universalGSpace`) ignores
-any topology on the labels, and is a different topology.
+{forward_lean}`TauCeti.MilnorJoin ι G` is a type copy of that realization carrying Milnor's _strong_
+topology: the coarsest topology for which every weight $`x \mapsto t_i(x)` is continuous and every
+label $`x \mapsto g_i(x)` is continuous on the open set $`\{t_i > 0\}`. A monoid acting on $`G` acts
+on the join by acting on every label, and this action is jointly continuous as soon as the action on
+$`G` is. In particular, when $`G` is a monoid it acts on the right by multiplying every label, and
+this action is jointly continuous as soon as multiplication on $`G` is; no metric on $`G` is
+involved. With $`\iota = \mathbb{N}` and $`G` a topological group this is the total space $`EG` of
+Milnor's universal principal $`G`-bundle. The weak topology of the realization
+({name (scope := "TauCeti.AlgebraicTopology.ClassifyingSpace.CountableJoin")}`TauCeti.universalGSpace`)
+ignores any topology on the labels, and is a different topology.
 
-The continuity criterion `TauCeti.MilnorJoin.continuous_iff` describes the maps into the join
-from an arbitrary space, for instance from a product with an interval or with `G`, through these
-coordinates. Points are built from weights and labels with `TauCeti.MilnorJoin.mk`, and a map of
-label spaces induces `TauCeti.MilnorJoin.map`. Although infinitely many weights may be positive
-near a point, all weights outside the finite support at that point are small nearby; hence the
-largest weight `m = maxᵢ tᵢ`, which is positive and invariant under the action, is continuous.
+The continuity criterion {forward}`TauCeti.MilnorJoin.continuous_iff` describes the maps into the
+join from an arbitrary space, for instance from a product with an interval or with $`G`, through
+these coordinates. Points are built from weights and labels with {forward}`TauCeti.MilnorJoin.mk`,
+and a map of label spaces induces {forward}`TauCeti.MilnorJoin.map`. Although infinitely many
+weights may be positive near a point, all weights outside the finite support at that point are small
+nearby; hence the largest weight $`m = \max_i t_i`, which is positive and invariant under the
+action, is continuous.
 
 ## Main declarations
 
-* `TauCeti.MilnorJoin`: the join of `ι` copies of `G`.
-* `TauCeti.MilnorJoin.weights`, `TauCeti.MilnorJoin.label`: its coordinates.
-* `TauCeti.MilnorJoin.mk`: the point with prescribed weights and labels, and
-  `TauCeti.MilnorJoin.ext`: points are determined by their weights and their labels at the
+* {forward}`TauCeti.MilnorJoin`: the join of $`\iota` copies of $`G`.
+* {forward}`TauCeti.MilnorJoin.weights`, {forward}`TauCeti.MilnorJoin.label`: its coordinates.
+* {forward}`TauCeti.MilnorJoin.mk`: the point with prescribed weights and labels, and
+  {forward}`TauCeti.MilnorJoin.ext`: points are determined by their weights and their labels at the
   indices of positive weight.
-* `TauCeti.MilnorJoin.continuous_iff`: the continuity criterion in coordinates, and
-  `TauCeti.MilnorJoin.continuous_mk` for maps built from continuous weights and labels.
-* `TauCeti.MilnorJoin.instMulAction`: a monoid acting on `G` acts on the join by acting on every
-  label, with `TauCeti.MilnorJoin.weights_smul` and `TauCeti.MilnorJoin.label_smul`. For a monoid
-  `G` this gives the right action relabelling `gᵢ ↦ gᵢ g`, with
-  `TauCeti.MilnorJoin.label_op_smul`, and the left action `gᵢ ↦ g gᵢ`, which commute
-  (`TauCeti.MilnorJoin.instSMulCommClass`); and `TauCeti.MilnorJoin.map_inv_smul`: label
-  inversion carries the left action of `g⁻¹` to the right action of `g`.
-* `TauCeti.MilnorJoin.continuous_map₂`: relabelling along jointly continuous families of maps is
-  jointly continuous; hence `TauCeti.MilnorJoin.instContinuousSMul`: the action is jointly
-  continuous when the action on `G` is, so the right action is jointly continuous when
-  multiplication on `G` is continuous.
-* `TauCeti.MilnorJoin.eventually_forall_weights_apply_lt`: finite-support tail control, and
-  `TauCeti.MilnorJoin.continuous_maxWeight`: the largest weight is continuous.
+* {forward}`TauCeti.MilnorJoin.continuous_iff`: the continuity criterion in coordinates, and
+  {forward}`TauCeti.MilnorJoin.continuous_mk` for maps built from continuous weights and labels.
+* {forward}`TauCeti.MilnorJoin.instMulAction`: a monoid acting on $`G` acts on the join by acting on
+  every label, with {forward}`TauCeti.MilnorJoin.weights_smul` and
+  {forward}`TauCeti.MilnorJoin.label_smul`. For a monoid $`G` this gives the right action
+  relabelling $`g_i \mapsto g_i g`, with {forward}`TauCeti.MilnorJoin.label_op_smul`, and the left
+  action $`g_i \mapsto g g_i`, which commute ({forward}`TauCeti.MilnorJoin.instSMulCommClass`); and
+  {forward}`TauCeti.MilnorJoin.map_inv_smul`: label inversion carries the left action of $`g^{-1}`
+  to the right action of $`g`.
+* {forward}`TauCeti.MilnorJoin.continuous_map₂`: relabelling along jointly continuous families of
+  maps is jointly continuous; hence {forward}`TauCeti.MilnorJoin.instContinuousSMul`: the action is
+  jointly continuous when the action on $`G` is, so the right action is jointly continuous when
+  multiplication on $`G` is continuous.
+* {forward}`TauCeti.MilnorJoin.eventually_forall_weights_apply_lt`: finite-support tail control, and
+  {forward}`TauCeti.MilnorJoin.continuous_maxWeight`: the largest weight is continuous.
 
 ## References
 
-* J. Milnor, *Construction of universal bundles, II*, Ann. of Math. 63 (1956), 430–436, §§2–3.
-* T. tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, 2008, Section 14.4.
+* J. Milnor, _Construction of universal bundles, II_, Ann. of Math. 63 (1956), 430–436, §§2–3.
+* T. tom Dieck, _Algebraic Topology_, EMS Textbooks in Mathematics, 2008, Section 14.4.
 -/
 
 public section
@@ -73,10 +80,10 @@ namespace TauCeti
 
 universe u v w
 
-/-- Milnor's join of `ι` copies of `G`: a type copy of the realization of the indexed join
-`TauCeti.indexedJoin fun _ : ι => G`. A point is a finitely supported family of weights summing to
-one, labelled by an element of `G` at each index of positive weight. It carries the strong
-coordinate topology rather than the weak topology of the realization. -/
+/-- Milnor's join of {lean}`ι` copies of {lean}`G`: a type copy of the realization of the indexed
+join {lean}`TauCeti.indexedJoin fun _ : ι => G`. A point is a finitely supported family of weights
+summing to one, labelled by an element of {lean}`G` at each index of positive weight. It carries the
+strong coordinate topology rather than the weak topology of the realization. -/
 structure MilnorJoin (ι : Type u) (G : Type v) : Type (max u v) where
   /-- The point of the join with the given point of the realization as barycentric coordinates. -/
   ofRealization ::
@@ -89,8 +96,8 @@ variable {ι : Type u} {G : Type v} {H : Type w}
 
 /-! ### Weights and points from weights and labels -/
 
-/-- The weights `tᵢ` of a point of the join. The weight at `i` is the total barycentric
-coordinate of the vertices over `i`, of which at most one is nonzero. -/
+/-- The weights $`t_i` of a point of the join. The weight at $`i` is the total barycentric
+coordinate of the vertices over $`i`, of which at most one is nonzero. -/
 def weights (x : MilnorJoin ι G) : ι →₀ ℝ :=
   Finsupp.mapDomain Sigma.fst x.toRealization.val
 
@@ -105,15 +112,15 @@ theorem sum_weights (x : MilnorJoin ι G) : (weights x).sum (fun _ r => r) = 1 :
   rw [weights, Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)]
   exact Realization.sum_eq_one _ x.toRealization
 
-/-- Weights placed on the vertices labelled by a family `l` keep the weight `w i` at the vertex
-`⟨i, l i⟩`. -/
+/-- Weights placed on the vertices labelled by a family {lean}`l` keep the weight {lean}`w i` at the
+vertex $`\langle i, l i\rangle`. -/
 private theorem mapDomain_apply_label (w : ι →₀ ℝ) (l : ι → G) (i : ι) :
     Finsupp.mapDomain (fun i => (⟨i, l i⟩ : Σ _ : ι, G)) w ⟨i, l i⟩ = w i :=
   Finsupp.mapDomain_apply_of_injective
     (Function.LeftInverse.injective (g := Sigma.fst) fun _ => rfl) w i
 
-/-- Weights summing to one, placed on the vertices labelled by a family `l`, form a point of the
-realization of the indexed join. -/
+/-- Weights summing to one, placed on the vertices labelled by a family {lean}`l`, form a point of
+the realization of the indexed join. -/
 private theorem mapDomain_mem_realization {w : ι →₀ ℝ} (hw₀ : ∀ i, 0 ≤ w i)
     (hw₁ : w.sum (fun _ r => r) = 1) (l : ι → G) :
     Finsupp.mapDomain (fun i => (⟨i, l i⟩ : Σ _ : ι, G)) w ∈
@@ -130,8 +137,8 @@ private theorem mapDomain_mem_realization {w : ι →₀ ℝ} (hw₀ : ∀ i, 0 
     obtain rfl : i = j := hvv'
     rfl
 
-/-- The point of the join with weights `w` and labels `l`; the labels at indices of weight zero
-are forgotten. -/
+/-- The point of the join with weights {lean}`w` and labels {lean}`l`; the labels at indices of
+weight zero are forgotten. -/
 def mk (w : ι →₀ ℝ) (hw₀ : ∀ i, 0 ≤ w i) (hw₁ : w.sum (fun _ r => r) = 1) (l : ι → G) :
     MilnorJoin ι G :=
   ofRealization ⟨_, mapDomain_mem_realization hw₀ hw₁ l⟩
@@ -140,12 +147,12 @@ section mk
 
 variable {w : ι →₀ ℝ} {hw₀ : ∀ i, 0 ≤ w i} {hw₁ : w.sum (fun _ r => r) = 1} {l : ι → G}
 
-/-- The barycentric coordinates of `TauCeti.MilnorJoin.mk`. -/
+/-- The barycentric coordinates of {name}`TauCeti.MilnorJoin.mk`. -/
 theorem toRealization_val_mk :
     (mk w hw₀ hw₁ l).toRealization.val = Finsupp.mapDomain (fun i => ⟨i, l i⟩) w :=
   (rfl)
 
-/-- The weights of `TauCeti.MilnorJoin.mk w _ _ l` are `w`. -/
+/-- The weights of {lean}`TauCeti.MilnorJoin.mk w _ _ l` are {lean}`w`. -/
 @[simp]
 theorem weights_mk : weights (mk w hw₀ hw₁ l) = w := by
   rw [weights, toRealization_val_mk, ← Finsupp.mapDomain_comp]
@@ -163,7 +170,7 @@ theorem sum_weights_le_one (x : MilnorJoin ι G) (s : Finset ι) : ∑ i ∈ s, 
         rw [← sum_weights x, Finsupp.sum_of_support_subset _ Finset.subset_union_right _
           fun _ _ => rfl]
 
-/-- The largest weight `m(x) = maxᵢ tᵢ(x)` of a point of the join. -/
+/-- The largest weight $`m(x) = \max_i t_i(x)` of a point of the join. -/
 def maxWeight (x : MilnorJoin ι G) : ℝ :=
   ⨆ i, weights x i
 
@@ -191,8 +198,8 @@ theorem maxWeight_pos (x : MilnorJoin ι G) : 0 < maxWeight x := by
   obtain ⟨i, hi, hix⟩ := exists_weights_apply_eq_maxWeight x
   exact hix ▸ hi
 
-/-- Over a finite set of indices with total weight above `1 - ε`, every other weight is below
-`ε`. -/
+/-- Over a finite set of indices with total weight above $`1 - \varepsilon`, every other weight is
+below {lean}`ε`. -/
 private theorem weights_apply_lt_of_one_sub_lt_sum (x : MilnorJoin ι G) {s : Finset ι} {i : ι}
     (hi : i ∉ s) {ε : ℝ} (h : 1 - ε < ∑ j ∈ s, weights x j) : weights x i < ε := by
   classical
@@ -206,13 +213,13 @@ section Label
 
 variable [Nonempty G]
 
-/-- The label `gᵢ` of a point of the join at the index `i`: the label of the vertex over `i` with
-nonzero barycentric coordinate. It is meaningful only where `0 < weights x i`
-(`TauCeti.MilnorJoin.label_mk`); elsewhere it is an unspecified element of `G`. -/
+/-- The label $`g_i` of a point of the join at the index {lean}`i`: the label of the vertex over
+{lean}`i` with nonzero barycentric coordinate. It is meaningful only where {lean}`0 < weights x i`
+({forward}`TauCeti.MilnorJoin.label_mk`); elsewhere it is an unspecified element of {lean}`G`. -/
 def label (i : ι) (x : MilnorJoin ι G) : G :=
   Classical.epsilon fun g => x.toRealization.val ⟨i, g⟩ ≠ 0
 
-/-- A vertex over `i` with nonzero coordinate carries the label at `i`. -/
+/-- A vertex over {lean}`i` with nonzero coordinate carries the label at {lean}`i`. -/
 private theorem label_eq_of_ne_zero {x : MilnorJoin ι G} {i : ι} {g : G}
     (h : x.toRealization.val ⟨i, g⟩ ≠ 0) : label i x = g := by
   have hl : x.toRealization.val ⟨i, label i x⟩ ≠ 0 := Classical.epsilon_spec (p := fun g =>
@@ -222,7 +229,8 @@ private theorem label_eq_of_ne_zero {x : MilnorJoin ι G} {i : ι} {g : G}
     (w := ⟨i, g⟩) rfl (by simpa using hne) with h' | h'
   exacts [hl h', h h']
 
-/-- The weight at `i` is the coordinate of the vertex over `i` carrying the label at `i`. -/
+/-- The weight at {lean}`i` is the coordinate of the vertex over {lean}`i` carrying the label at
+{lean}`i`. -/
 private theorem weights_apply (x : MilnorJoin ι G) (i : ι) :
     weights x i = x.toRealization.val ⟨i, label i x⟩ := by
   by_cases h : x.toRealization.val ⟨i, label i x⟩ = 0
@@ -249,8 +257,8 @@ theorem toRealization_val (x : MilnorJoin ι G) :
       obtain ⟨rfl, hj⟩ := hj
       exact hg hj.symm
 
-/-- At an index of positive weight, the label of `TauCeti.MilnorJoin.mk w _ _ l` is given
-by `l`. -/
+/-- At an index of positive weight, the label of {lean}`TauCeti.MilnorJoin.mk w _ _ l` is given
+by {lean}`l`. -/
 theorem label_mk {w : ι →₀ ℝ} {hw₀ : ∀ i, 0 ≤ w i} {hw₁ : w.sum (fun _ r => r) = 1}
     {l : ι → G} {i : ι} (hi : 0 < w i) : label i (mk w hw₀ hw₁ l) = l i := by
   refine label_eq_of_ne_zero ?_
@@ -284,7 +292,7 @@ section Map
 
 variable [Nonempty G]
 
-/-- The map of joins induced by a map of label spaces: it keeps the weights and applies `f` to
+/-- The map of joins induced by a map of label spaces: it keeps the weights and applies {lean}`f` to
 every label. -/
 def map (f : G → H) (x : MilnorJoin ι G) : MilnorJoin ι H :=
   mk (weights x) (weights_nonneg x) (sum_weights x) fun i => f (label i x)
@@ -334,9 +342,10 @@ section MulAction
 
 variable [Nonempty G] {M : Type*} [Monoid M] [MulAction M G]
 
-/-- A monoid acting on `G` acts on the join of copies of `G` by acting on every label. For a
-monoid `G` this gives the right action `x • g`, written `MulOpposite.op g • x`, multiplying every
-label on the right by `g`, and the left action multiplying every label on the left. -/
+/-- A monoid acting on {lean}`G` acts on the join of copies of {lean}`G` by acting on every label.
+For a monoid {lean}`G` this gives the right action $`x \cdot g`, written
+{lean}`fun [Monoid G] (g : G) (x : MilnorJoin ι G) => MulOpposite.op g • x`, multiplying every label
+on the right by $`g`, and the left action multiplying every label on the left. -/
 instance instMulAction : MulAction M (MilnorJoin ι G) where
   smul m x := map (m • ·) x
   one_smul x := by
@@ -369,8 +378,8 @@ theorem label_smul (m : M) {x : MilnorJoin ι G} {i : ι} (hi : 0 < weights x i)
     label i (m • x) = m • label i x :=
   label_map _ hi
 
-/-- Commuting actions on `G` give commuting actions on the join; for a monoid `G`, the left and
-right actions commute. -/
+/-- Commuting actions on {lean}`G` give commuting actions on the join; for a monoid {lean}`G`, the
+left and right actions commute. -/
 instance instSMulCommClass {N : Type*} [Monoid N] [MulAction N G] [SMulCommClass M N G] :
     SMulCommClass M N (MilnorJoin ι G) where
   smul_comm m n x := by
@@ -396,7 +405,7 @@ theorem label_op_smul (g : G) {x : MilnorJoin ι G} {i : ι} (hi : 0 < weights x
 
 end Monoid
 
-/-- Label inversion carries the left action of `g⁻¹` to the right action of `g`. -/
+/-- Label inversion carries the left action of $`g^{-1}` to the right action of {lean}`g`. -/
 theorem map_inv_smul [DivisionMonoid G] (g : G) (x : MilnorJoin ι G) :
     map (·⁻¹) (g⁻¹ • x) = op g • map (·⁻¹) x :=
   ext (by simp) fun i hi => by
@@ -420,23 +429,25 @@ instance : TopologicalSpace (MilnorJoin ι G) :=
 theorem continuous_weights_apply (i : ι) : Continuous fun x : MilnorJoin ι G => weights x i :=
   continuous_iff_le_induced.2 (inf_le_left.trans (iInf_le _ i))
 
-/-- The points with positive weight at `i` form an open set. -/
+/-- The points with positive weight at {lean}`i` form an open set. -/
 theorem isOpen_setOf_pos_weights (i : ι) : IsOpen {x : MilnorJoin ι G | 0 < weights x i} :=
   isOpen_lt continuous_const (continuous_weights_apply i)
 
-/-- The points with positive weight at `i` and label at `i` in an open set form an open set. -/
+/-- The points with positive weight at {lean}`i` and label at {lean}`i` in an open set form an open
+set. -/
 theorem isOpen_setOf_pos_weights_and_label_mem (i : ι) {V : Set G} (hV : IsOpen V) :
     IsOpen {x : MilnorJoin ι G | 0 < weights x i ∧ label i x ∈ V} :=
   TopologicalSpace.le_def.1 inf_le_right _
     (TopologicalSpace.isOpen_generateFrom_of_mem ⟨i, V, hV, rfl⟩)
 
-/-- The label at `i` is continuous on the open set where the weight at `i` is positive. -/
+/-- The label at {lean}`i` is continuous on the open set where the weight at {lean}`i` is positive.
+-/
 theorem continuousOn_label (i : ι) :
     ContinuousOn (label i) {x : MilnorJoin ι G | 0 < weights x i} :=
   (continuousOn_open_iff (isOpen_setOf_pos_weights i)).2 fun _ hV =>
     isOpen_setOf_pos_weights_and_label_mem i hV
 
-/-- **The continuity criterion for the strong topology.** A map from an arbitrary space into the
+/-- *The continuity criterion for the strong topology.* A map from an arbitrary space into the
 join is continuous exactly when every weight of it is continuous and every label of it is
 continuous where the corresponding weight is positive. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → MilnorJoin ι G} :
@@ -460,8 +471,8 @@ theorem continuous_mk {X : Type*} [TopologicalSpace X] {w : X → ι →₀ ℝ}
   simp only [weights_mk]
   exact (hl i).congr fun x hx => label_mk hx
 
-/-- **Finite-support tail control.** Near a point `x` of the join, every weight at an index
-outside the support of the weights of `x` is small. -/
+/-- *Finite-support tail control.* Near a point {lean}`x` of the join, every weight at an index
+outside the support of the weights of {lean}`x` is small. -/
 theorem eventually_forall_weights_apply_lt (x : MilnorJoin ι G) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y in 𝓝 x, ∀ i ∉ (weights x).support, weights y i < ε := by
   have hx : ∑ j ∈ (weights x).support, weights x j = 1 := sum_weights x
@@ -470,8 +481,8 @@ theorem eventually_forall_weights_apply_lt (x : MilnorJoin ι G) {ε : ℝ} (hε
   filter_upwards [hopen.mem_nhds (by rw [mem_ofPred_eq, hx]; linarith)] with y hy i hi
   exact weights_apply_lt_of_one_sub_lt_sum y hi hy
 
-/-- Near a point `x` of the join, the largest weight is attained over the support of the weights
-of `x`. -/
+/-- Near a point {lean}`x` of the join, the largest weight is attained over the support of the
+weights of {lean}`x`. -/
 private theorem eventually_maxWeight_eq (x : MilnorJoin ι G) :
     ∀ᶠ y in 𝓝 x, maxWeight y = ⨆ i : (weights x).support, weights y i.val := by
   obtain ⟨i₀, hi₀, hi₀x⟩ := exists_weights_apply_eq_maxWeight x
@@ -532,8 +543,8 @@ theorem continuous_map [Nonempty H] [TopologicalSpace H] {f : G → H} (hf : Con
     (by fun_prop : Continuous fun x : MilnorJoin ι G => ((), x))
   exact h
 
-/-- A jointly continuous action on `G` gives a jointly continuous action on the join. For a
-monoid `G` with continuous multiplication, both the right and the left action are jointly
+/-- A jointly continuous action on {lean}`G` gives a jointly continuous action on the join. For a
+monoid {lean}`G` with continuous multiplication, both the right and the left action are jointly
 continuous. -/
 instance instContinuousSMul {M : Type*} [Monoid M] [MulAction M G] [TopologicalSpace M]
     [ContinuousSMul M G] : ContinuousSMul M (MilnorJoin ι G) :=

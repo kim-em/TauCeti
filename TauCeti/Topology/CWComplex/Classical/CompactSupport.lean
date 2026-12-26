@@ -8,17 +8,20 @@ module
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact supports in relative CW complexes
 
 A compact subset of a relative CW complex meets only finitely many open cells outside the
 base; in particular, in a Hausdorff ambient space the closure of every open cell meets only
-finitely many open cells (`TauCeti.finite_setOf_nonempty_closure_openCell_inter_openCell`).
+finitely many open cells ({forward}`TauCeti.finite_setOf_nonempty_closure_openCell_inter_openCell`).
 Consequently every compact subset lies in a skeleton of finite dimension, even when the complex is
 infinite-dimensional. The base itself need not be compact or finite-dimensional. So the preimages
 of the skeleta under a continuous map into the complex absorb every compact set
-(`TauCeti.exists_subset_preimageSkeleton_of_isCompact`).
+({forward}`TauCeti.exists_subset_preimageSkeleton_of_isCompact`).
 
 These are the compact-support statements used to pass from skeletal homology to homology
 of the whole pair. They do not require local finiteness of the CW structure. The key weak-topology
@@ -27,7 +30,7 @@ discrete) as soon as its intersection with the base is.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Proposition A.1.
+* A. Hatcher, _Algebraic Topology_, Appendix, Proposition A.1.
 -/
 
 public section
@@ -115,9 +118,9 @@ theorem exists_subset_skeletonLT_of_isCompact {K : Set X} (hK : IsCompact K) (hK
     refine mem_skeletonLT_iff.2 (Or.inr ⟨m, ?_, i, hxi⟩)
     exact_mod_cast Nat.lt_succ_of_le (hN ⟨⟨m, i⟩, ⟨x, hx, hxi⟩, rfl⟩)
 
-/-- **The skeletal filtration absorbs compact sets.** If `f` is continuous with values in the
-complex `C`, every compact subset of `E` lies in the preimage of some skeleton, since its image is
-compact and so lies in a finite skeleton. -/
+/-- *The skeletal filtration absorbs compact sets.* If {lean}`f` is continuous with values in the
+complex {lean}`C`, every compact subset of {lean}`E` lies in the preimage of some skeleton, since
+its image is compact and so lies in a finite skeleton. -/
 lemma exists_subset_preimageSkeleton_of_isCompact {E : Type*} [TopologicalSpace E] {f : E → X}
     (hf : Continuous f) (hfC : Set.range f ⊆ C) {K : Set E} (hK : IsCompact K) :
     ∃ q, K ⊆ preimageSkeleton C f q := by

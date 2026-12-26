@@ -9,60 +9,70 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.LieChart
 public import TauCeti.LinearAlgebra.Matrix.SignatureCondition
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Uniformization
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic families in étale coordinates
 
-Let `X` be a scheme over `Spec k`, `𝕜` a nontrivially normed field that is a `k`-algebra, and
-`φ : P → X(𝕜)` a family of points. For regular functions `z i` on an open `U` of `X` containing
-`φ w`, the derivative of the coordinates of `φ` at `w` is the linear map
-`v ↦ (D (z i ∘ φ) (w) v)_i : P → 𝕜ⁿ`. If the `z i` are étale coordinates and `φ` is an analytic
-immersion at `w`, it is injective: a point with values in the dual numbers `𝕜[ε]` over `φ w` is
-determined by the values of the coordinates.
+Let $`X` be a scheme over $`\operatorname{Spec} k`, $`\mathbb{k}` a nontrivially normed field that
+is a $`k`-algebra, and $`\varphi : P \to X(\mathbb{k})` a family of points. For regular functions
+$`z(i)` on an open $`U` of $`X` containing $`\varphi w`, the derivative of the coordinates of
+$`\varphi` at $`w` is the linear map
+$`v \mapsto (D(z(i) \circ \varphi)(w)(v))_i : P \to \mathbb{k}^n`. If the $`z(i)` are étale
+coordinates and $`\varphi` is an analytic immersion at $`w`, it is injective: a point with values in
+the dual numbers $`\mathbb{k}[\varepsilon]` over $`\varphi w` is determined by the values of the
+coordinates.
 
-Let now `A` be a group scheme over `Spec k` and `φ w = 1`. A jet of `φ` at `w` is a point of `A`
-with values in `𝕜[ε]` that reduces to the unit modulo `ε`: an infinitesimal point for `𝕜[ε] → 𝕜`
-(`TauCeti.GroupScheme.infinitesimalPoints`), whose coordinates relative to the unit are `ε` times
-the derivatives at `w` of the functions `z i ∘ φ`. So if a morphism `g : A ⟶ A` acts on the
-coordinates of infinitesimal points by a matrix `M`, as in a Lie chart, and `φ ∘ F = g ∘ φ` for a
-continuous linear map `F`, then the derivative of the coordinates intertwines `F` with `M`.
+Let now $`A` be a group scheme over $`\operatorname{Spec} k` and $`\varphi w = 1`. A jet of
+$`\varphi` at $`w` is a point of $`A` with values in $`\mathbb{k}[\varepsilon]` that reduces to the
+unit modulo $`\varepsilon`: an infinitesimal point for $`\mathbb{k}[\varepsilon] \to \mathbb{k}`
+({name}`TauCeti.GroupScheme.infinitesimalPoints`), whose coordinates relative to the unit are
+$`\varepsilon` times the derivatives at $`w` of the functions $`z i \circ \varphi`. So if a morphism
+$`g : A \longrightarrow A` acts on the coordinates of infinitesimal points by a matrix $`M`, as in a
+Lie chart, and $`\varphi \circ F = g \circ \varphi` for a continuous linear map $`F`, then the
+derivative of the coordinates intertwines $`F` with $`M`.
 
-Let moreover `A` be commutative with an action of a ring `O`, `φ` an analytic immersion at `0`,
-and `(U, z, m)` a Lie chart of `A` over the point `Spec 𝕜` with at most as many coordinates as the
-dimension of `P`. Then the derivative of the coordinates is a linear isomorphism `P ≃ 𝕜ⁿ` that
-turns an action of `O` on `P` compatible with `φ` into the matrices `m a` of the Lie chart. Hence
-the matrices satisfy the signature condition (`TauCeti.HasSignature`) if and only if the action
-on `P` has a nonzero common eigenvector `Y` such that `F b - χ c` maps `P` into the line `𝕜 Y`.
-This applies to a uniformisation `e : V → A(R)` and a Lie chart of `A` over the complex point.
+Let moreover $`A` be commutative with an action of a ring $`O`, $`\varphi` an analytic immersion at
+$`0`, and $`(U, z, m)` a Lie chart of $`A` over the point $`\operatorname{Spec} \mathbb{k}` with at
+most as many coordinates as the dimension of $`P`. Then the derivative of the coordinates is a
+linear isomorphism $`P \simeq \mathbb{k}^n` that turns an action of $`O` on $`P` compatible with
+$`\varphi` into the matrices $`m(a)` of the Lie chart. Hence the matrices satisfy the signature
+condition ({name}`TauCeti.HasSignature`) if and only if the action on $`P` has a nonzero common
+eigenvector $`Y` such that $`F b - \chi c` maps $`P` into the line $`\mathbb{k} Y`. This applies to
+a uniformisation $`e : V \to A(R)` and a Lie chart of $`A` over the complex point.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.IsAnalyticImmersionAt.eq_zero_of_fderiv_sectionValue_eq_zero`:
-  the derivative at `w` of étale coordinates on an open containing `φ w`, along an analytic
-  immersion `φ` at `w`, is injective.
-* `TauCeti.SchemePointTopology.IsJet.overHomOfAlgHom_mem_infinitesimalPoints`,
-  `TauCeti.SchemePointTopology.IsJet.unitCoordinates_overHomOfAlgHom`: a jet at `w` of a family
-  with `φ w = 1` is an infinitesimal point, and its coordinates relative to the unit, for
-  functions on an open containing the unit point, are `ε` times the derivatives of the
-  coordinates of the family.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.fderiv_sectionValue_comp_eq_mulVec`: for a
-  family `φ` analytic at `0` with `φ 0 = 1` and functions `z i` on an open containing the unit
-  point, the derivative of the coordinates at `0` intertwines a continuous linear map `F` of the
-  parameters with the matrix of a morphism `g : A ⟶ A` on infinitesimal points, when
-  `φ ∘ F = g ∘ φ`.
-* `TauCeti.SchemePointTopology.IsAnalyticImmersionAt.exists_linearEquiv_mulVec`: for an analytic
-  immersion at `0` and a Lie chart, the derivative at `0` of the coordinates is a linear
-  isomorphism `T : P ≃ 𝕜ⁿ` with `T (F a v) = m a *ᵥ T v`.
-* `TauCeti.SchemePointTopology.IsAnalyticImmersionAt.hasSignature_iff`,
-  `TauCeti.SchemePointTopology.IsUniformization.hasSignature_iff`: the signature condition for
-  the matrices of the Lie chart, read on the parameters; for a uniformisation, on `V`.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.eq_zero_of_fderiv_sectionValue_eq_zero`:
+  the derivative at $`w` of étale coordinates on an open containing $`\varphi w`, along an analytic
+  immersion $`\varphi` at $`w`, is injective.
+* {forward}`TauCeti.SchemePointTopology.IsJet.overHomOfAlgHom_mem_infinitesimalPoints`,
+  {forward}`TauCeti.SchemePointTopology.IsJet.unitCoordinates_overHomOfAlgHom`: a jet at $`w` of a
+  family with $`\varphi w = 1` is an infinitesimal point, and its coordinates relative to the unit,
+  for functions on an open containing the unit point, are $`\varepsilon` times the derivatives of
+  the coordinates of the family.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.fderiv_sectionValue_comp_eq_mulVec`: for
+  a family $`\varphi` analytic at $`0` with $`\varphi 0 = 1` and functions $`z(i)` on an open
+  containing the unit point, the derivative of the coordinates at $`0` intertwines a continuous
+  linear map $`F` of the parameters with the matrix of a morphism $`g : A \longrightarrow A` on
+  infinitesimal points, when $`\varphi \circ F = g \circ \varphi`.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.exists_linearEquiv_mulVec`: for an
+  analytic immersion at $`0` and a Lie chart, the derivative at $`0` of the coordinates is a linear
+  isomorphism $`T : P \simeq \mathbb{k}^n` with $`T(F(a)(v)) = m(a) *_{v} T(v)`.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.hasSignature_iff`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.hasSignature_iff`: the signature condition
+  for the matrices of the Lie chart, read on the parameters; for a uniformisation, on $`V`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–2, for the uniformisation of a complex abelian variety by
-  the exponential map of its tangent space at `0`.
-* Compare `New.Uniformisation.hasSignature_iff`
-  (`Lib/Shimura/Uniformisation/HolomorphicFamilies`, in the folder `grh` of
+* D. Mumford, _Abelian Varieties_, §§1–2, for the uniformisation of a complex abelian variety by
+  the exponential map of its tangent space at $`0`.
+* Compare the source's theorem on the signature condition of uniformisations
+  ([Lib/Shimura/Uniformisation/HolomorphicFamilies](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/Uniformisation/HolomorphicFamilies.lean),
+  in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
   Copyright 2026 Anthropic, PBC), cited for the signature condition of a uniformised group scheme.
 -/
@@ -84,11 +94,11 @@ variable {k 𝕜 : Type u} [CommRing k] [NontriviallyNormedField 𝕜] [Algebra 
   {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
   {φ : P → Points (R := 𝕜) f} {w v : P} {U : X.Opens}
 
-/-- **The derivative of étale coordinates along an immersion is injective.** Let `φ` be an
-analytic immersion at `w` into the points of a scheme over `k`, and `z i` étale coordinates on an
-open `U` containing `φ w`. If the derivatives at `w` of all the functions `z i ∘ φ` vanish in the
-direction `v`, then `v = 0`: a point with values in `𝕜[ε]` over `φ w` is determined by the values
-of the coordinates. -/
+/-- *The derivative of étale coordinates along an immersion is injective.* Let {lean}`φ` be an
+analytic immersion at {lean}`w` into the points of a scheme over {lean}`k`, and $`z(i)` étale
+coordinates on an open {lean}`U` containing {lean}`φ w`. If the derivatives at {lean}`w` of all the
+functions $`z i \circ \varphi` vanish in the direction {lean}`v`, then $`v = 0`: a point with values
+in $`\mathbb{k}[\varepsilon]` over {lean}`φ w` is determined by the values of the coordinates. -/
 theorem IsAnalyticImmersionAt.eq_zero_of_fderiv_sectionValue_eq_zero {n : Type u}
     {z : n → Γ(X, U)} (hφ : IsAnalyticImmersionAt φ w) (hz : f.IsEtaleCoordinates U z)
     (hwU : (φ w).val (IsLocalRing.closedPoint 𝕜) ∈ U)
@@ -126,10 +136,11 @@ section Monoid
 
 variable [MonObj A]
 
-/-- **The coordinates of a jet at the unit.** For a jet `x` at `w`, in the direction `v`, of a
-family `φ` of points of a monoid scheme with `φ w = 1`, and regular functions `z i` on an open `U`
-containing the unit point, the coordinates of `x` relative to the unit are `ε` times the
-derivatives at `w`, in the direction `v`, of the functions `z i ∘ φ`. -/
+/-- *The coordinates of a jet at the unit.* For a jet {lean}`x` at {lean}`w`, in the direction
+{lean}`v`, of a family {lean}`φ` of points of a monoid scheme with {lean}`φ w = 1`, and regular
+functions {lean}`z i` on an open {lean}`U` containing the unit point, the coordinates of {lean}`x`
+relative to the unit are $`\varepsilon` times the derivatives at {lean}`w`, in the direction
+{lean}`v`, of the functions $`z i \circ \varphi`. -/
 theorem IsJet.unitCoordinates_overHomOfAlgHom {n : Type*} (hx : IsJet φ w v x) (hw : φ w = 1)
     (z : n → Γ(A.left, U))
     (hU : (1 : Points (R := 𝕜) A.hom).val (IsLocalRing.closedPoint 𝕜) ∈ U) (i : n) :
@@ -150,9 +161,10 @@ section Group
 
 variable [GrpObj A]
 
-/-- **Jets at the unit are infinitesimal points.** A jet at `w` of a family `φ` of points of a
-group scheme with `φ w = 1`, read over `Spec 𝕜` along the inclusion `𝕜 → 𝕜[ε]`, is an
-infinitesimal point for the projection `𝕜[ε] → 𝕜`. -/
+/-- *Jets at the unit are infinitesimal points.* A jet at {lean}`w` of a family {lean}`φ` of points
+of a group scheme with {lean}`φ w = 1`, read over $`\operatorname{Spec} \mathbb{k}` along the
+inclusion $`\mathbb{k} \to \mathbb{k}[\varepsilon]`, is an infinitesimal point for the projection
+$`\mathbb{k}[\varepsilon] \to \mathbb{k}`. -/
 theorem IsJet.overHomOfAlgHom_mem_infinitesimalPoints (hx : IsJet φ w v x) (hw : φ w = 1) :
     overHomOfAlgHom (inlAlgHom k 𝕜 𝕜) x ∈
       infinitesimalPoints A (Spec.map (CommRingCat.ofHom (fstHom k 𝕜 𝕜).toRingHom)) _ := by
@@ -162,13 +174,14 @@ theorem IsJet.overHomOfAlgHom_mem_infinitesimalPoints (hx : IsJet φ w v x) (hw 
   rw [mem_infinitesimalPoints_iff_left, ← overHomOfAlgHom_one (inlAlgHom k 𝕜 𝕜)]
   simpa only [mapAlgHom_val, overHomOfAlgHom_left] using congrArg Subtype.val h1
 
-/-- **The derivative of the coordinates intertwines a linear map with a matrix.** Let `φ` be a
-family of points of a group scheme `A`, analytic at `0` with `φ 0 = 1`, let `g : A ⟶ A` be a
-morphism over `Spec k` and `F` a continuous linear map of the parameters with `φ (F p) = g (φ p)`.
-Let `z i` be regular functions on an open `U` containing the unit point, and suppose that `g` acts
-on the coordinates relative to the unit of the points infinitesimal for `𝕜[ε] → 𝕜` by a matrix
-`M`, as in a Lie chart. Then the derivative at `0` of the coordinates `z i ∘ φ` sends `F v` to
-`M` applied to the image of `v`. -/
+/-- *The derivative of the coordinates intertwines a linear map with a matrix.* Let {lean}`φ` be a
+family of points of a group scheme {lean}`A`, analytic at $`0` with {lean}`φ 0 = 1`, let
+$`g : A \longrightarrow A` be a morphism over $`\operatorname{Spec} k` and {lean}`F` a continuous
+linear map of the parameters with $`\varphi(F(p)) = g(\varphi(p))`. Let $`z(i)` be regular functions
+on an open {lean}`U` containing the unit point, and suppose that {lean}`g` acts on the coordinates
+relative to the unit of the points infinitesimal for $`\mathbb{k}[\varepsilon] \to \mathbb{k}` by a
+matrix {lean}`M`, as in a Lie chart. Then the derivative at $`0` of the coordinates
+$`z i \circ \varphi` sends {lean}`F v` to {lean}`M` applied to the image of {lean}`v`. -/
 theorem IsAnalyticFamilyAt.fderiv_sectionValue_comp_eq_mulVec {n : Type*} [Fintype n]
     {z : n → Γ(A.left, U)} (hφ : IsAnalyticFamilyAt φ 0) (h0 : φ 0 = 1)
     (hU : (1 : Points (R := 𝕜) A.hom).val (IsLocalRing.closedPoint 𝕜) ∈ U) (g : A ⟶ A)
@@ -200,13 +213,15 @@ theorem IsAnalyticFamilyAt.fderiv_sectionValue_comp_eq_mulVec {n : Type*} [Finty
 variable [IsCommMonObj A] {O : Type*} [Semiring O] {ρ : O →+* End (CommGrp.mk A)}
   {n : Type u} [Fintype n] {z : n → Γ(A.left, U)} {m : O → Matrix n n 𝕜}
 
-/-- **The derivative of an immersion in a Lie chart.** Let `φ` be a family of points of a
-commutative group scheme `A` with an action `ρ` of a ring `O`, an analytic immersion at `0`, let
-`(U, z, m)` be a Lie chart of `A` over the point `Spec 𝕜` with at most as many coordinates as the
-dimension of `P`, and let `F a` be continuous linear maps of `P` with `φ (F a p) = ρ a (φ p)`;
-then `φ 0 = 1`, as `ρ 0` is trivial. The derivative at `0` of the coordinates `z i ∘ φ` is a
-linear isomorphism `T : P ≃ 𝕜ⁿ`, and `T (F a v) = m a *ᵥ T v`. In particular the dimension of
-`P` is the number of coordinates. -/
+/-- *The derivative of an immersion in a Lie chart.* Let {lean}`φ` be a family of points of a
+commutative group scheme {lean}`A` with an action {lean}`ρ` of a ring {lean}`O`, an analytic
+immersion at $`0`, let $`(U, z, m)` be a Lie chart of {lean}`A` over the point
+$`\operatorname{Spec} \mathbb{k}` with at most as many coordinates as the dimension of {lean}`P`,
+and let $`F(a)` be continuous linear maps of {lean}`P` with
+$`\varphi(F(a)(p)) = \rho(a)(\varphi(p))`; then {lean}`φ 0 = 1`, as {lean}`ρ 0` is trivial. The
+derivative at $`0` of the coordinates $`z i \circ \varphi` is a linear isomorphism
+$`T : P \simeq \mathbb{k}^n`, and $`T(F(a)(v)) = m(a) *_{v} T(v)`. In particular the dimension of
+{lean}`P` is the number of coordinates. -/
 theorem IsAnalyticImmersionAt.exists_linearEquiv_mulVec (hφ : IsAnalyticImmersionAt φ 0)
     (hc : IsLieChart A ρ (Spec.algebraMap k 𝕜) U z m)
     (hn : Fintype.card n ≤ Module.finrank 𝕜 P) (F : O → P →L[𝕜] P)
@@ -238,13 +253,15 @@ theorem IsAnalyticImmersionAt.exists_linearEquiv_mulVec (hφ : IsAnalyticImmersi
       (fun y hy ↦ hc.unitCoordinates_comp_asHom _ _ fst_surjective
         (by rw [CommRingCat.hom_ofHom]; exact kerIdeal_sq 𝕜 𝕜) y hy a) v
 
-/-- **The signature condition in a Lie chart, read on the parameters.** Let `φ` be a family of
-points of a commutative group scheme `A` with an action `ρ` of a ring `O`, an analytic immersion
-at `0`, let `(U, z, m)` be a Lie chart of `A` over the point `Spec 𝕜` with at most as many
-coordinates as the dimension of `P`, and let `F a` be continuous linear maps of `P` with
-`φ (F a p) = ρ a (φ p)`. For `χ : O → 𝕜` and `b c : O`, the matrices `m a` satisfy the signature
-condition for `χ`, `b`, `c` if and only if some `Y ≠ 0` in `P` has `F a Y = χ a • Y` for all `a`
-and `F b - χ c` maps `P` into the line `𝕜 Y`. -/
+/-- *The signature condition in a Lie chart, read on the parameters.* Let {lean}`φ` be a family of
+points of a commutative group scheme {lean}`A` with an action {lean}`ρ` of a ring {lean}`O`, an
+analytic immersion at $`0`, let $`(U, z, m)` be a Lie chart of {lean}`A` over the point
+$`\operatorname{Spec} \mathbb{k}` with at most as many coordinates as the dimension of {lean}`P`,
+and let $`F(a)` be continuous linear maps of {lean}`P` with
+$`\varphi(F(a)(p)) = \rho(a)(\varphi(p))`. For $`\chi : O \to \mathbb{k}` and {lean}`b`, {lean}`c`
+in {lean}`O`, the matrices $`m(a)` satisfy the signature condition for {lean}`χ`, {lean}`b`,
+{lean}`c` if and only if some $`Y \ne 0` in {lean}`P` has $`F a Y = \chi a \cdot Y` for all $`a` and
+$`F b - \chi c` maps {lean}`P` into the line $`\mathbb{k} Y`. -/
 theorem IsAnalyticImmersionAt.hasSignature_iff [DecidableEq n] (hφ : IsAnalyticImmersionAt φ 0)
     (hc : IsLieChart A ρ (Spec.algebraMap k 𝕜) U z m)
     (hn : Fintype.card n ≤ Module.finrank 𝕜 P) (F : O → P →L[𝕜] P)
@@ -269,13 +286,14 @@ variable {k R : Type} [CommRing k] [CommRing R] [Algebra k R] [Algebra k ℂ] [A
   {n : Type} [Fintype n] [DecidableEq n] {U : A.left.Opens} {z : n → Γ(A.left, U)}
   {m : O → Matrix n n ℂ} {e : V →+ Additive (Points (R := R) A.hom)}
 
-/-- **The signature condition of a uniformised group scheme.** Let `e : V → A(R)` be a
-uniformisation of a commutative group scheme `A` with an action `ρ` of a ring `O`, let `(U, z, m)`
-be a Lie chart of `A` over the complex point with at most as many coordinates as the dimension of
-`V`, and let `F a` be continuous linear maps of `V` with `e (F a v) = ρ a (e v)`. For `χ : O → ℂ`
-and `b c : O`, the matrices `m a` satisfy the signature condition for `χ`, `b`, `c` if and only
-if some `Y ≠ 0` in `V` has `F a Y = χ a • Y` for all `a` and `F b - χ c` maps `V` into the line
-`ℂ Y`. -/
+/-- *The signature condition of a uniformised group scheme.* Let $`e : V \to A(R)` be a
+uniformisation of a commutative group scheme {lean}`A` with an action {lean}`ρ` of a ring {lean}`O`,
+let $`(U, z, m)` be a Lie chart of {lean}`A` over the complex point with at most as many coordinates
+as the dimension of {lean}`V`, and let $`F(a)` be continuous linear maps of {lean}`V` with
+$`e(F(a)(v)) = \rho(a)(e(v))`. For $`\chi : O \to \mathbb{C}` and {lean}`b`, {lean}`c` in {lean}`O`,
+the matrices $`m(a)` satisfy the signature condition for {lean}`χ`, {lean}`b`, {lean}`c` if and only
+if some $`Y \ne 0` in {lean}`V` has $`F a Y = \chi a \cdot Y` for all $`a` and $`F b - \chi c` maps
+{lean}`V` into the line $`\mathbb{C} Y`. -/
 theorem IsUniformization.hasSignature_iff (he : IsUniformization e)
     (hc : IsLieChart A ρ (Spec.algebraMap k ℂ) U z m)
     (hn : Fintype.card n ≤ Module.finrank ℂ V) (F : O → V →L[ℂ] V)

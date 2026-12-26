@@ -9,20 +9,24 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
 import TauCeti.Topology.CWComplex.Classical.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A relative CW complex is the colimit of its skeleta
 
-The skeleta `skeletonLT C j` of a relative CW complex `C` in a Hausdorff space, with their
-inclusions into each other, form a sequential diagram in `TopCat` (`TauCeti.skeletonFunctor`),
-and their inclusions into `C` form a cocone over it (`TauCeti.skeletonCocone`).  This cocone is a
-colimit (`TauCeti.isColimitSkeletonCocone`): this is the weak topology of the complex, and maps
-out of `C` are built skeleton by skeleton with
-`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`. The inclusions of the skeleta are
-embeddings (`TauCeti.isEmbedding_skeletonCocone_ι_app`), and every compact subset of `C` lies in
-one of them (`TauCeti.exists_subset_range_skeletonCocone_ι_app`).
+The skeleta $`\operatorname{skeletonLT}(C, j)` of a relative CW complex $`C` in a Hausdorff space,
+with their inclusions into each other, form a sequential diagram in {name}`TopCat`
+({forward}`TauCeti.skeletonFunctor`), and their inclusions into $`C` form a cocone over it
+({forward}`TauCeti.skeletonCocone`). This cocone is a colimit
+({forward}`TauCeti.isColimitSkeletonCocone`): this is the weak topology of the complex, and maps out
+of $`C` are built skeleton by skeleton with
+{name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`. The inclusions of the skeleta are
+embeddings ({forward}`TauCeti.isEmbedding_skeletonCocone_ι_app`), and every compact subset of $`C`
+lies in one of them ({forward}`TauCeti.exists_subset_range_skeletonCocone_ι_app`).
 
-The mathematical source is Hatcher, *Algebraic Topology*, Appendix, Propositions A.1 and A.2.
+The mathematical source is Hatcher, _Algebraic Topology_, Appendix, Propositions A.1 and A.2.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti
 
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} (C : Set X) [RelCWComplex C D]
 
-/-- The skeleta `skeletonLT C j` of a relative CW complex and their inclusions, as a sequential
-diagram of spaces. -/
+/-- The skeleta $`\operatorname{skeletonLT}(C, j)` of a relative CW complex and their inclusions, as
+a sequential diagram of spaces. -/
 abbrev skeletonFunctor : ℕ ⥤ TopCat.{w} where
   obj j := skeletonObj C j
   map f := TopCat.ofHom (ContinuousMap.inclusion (skeletonLT_mono (mod_cast f.le)))
@@ -56,7 +60,7 @@ lemma coe_skeletonCocone_ι_app_apply (j : ℕ) (x : skeletonObj C j) :
 lemma isEmbedding_skeletonCocone_ι_app (n : ℕ) : IsEmbedding ((skeletonCocone C).ι.app n) :=
   IsEmbedding.inclusion (skeletonLT C (n : ℕ∞)).subset_complex
 
-/-- **The skeleta of a relative CW complex absorb compact sets**: every compact subset of the
+/-- *The skeleta of a relative CW complex absorb compact sets*: every compact subset of the
 complex lies in one of its skeleta. -/
 lemma exists_subset_range_skeletonCocone_ι_app {K : Set (skeletonCocone C).pt}
     (hK : IsCompact K) : ∃ n, K ⊆ Set.range ((skeletonCocone C).ι.app n) := by
@@ -65,7 +69,7 @@ lemma exists_subset_range_skeletonCocone_ι_app {K : Set (skeletonCocone C).pt}
   exact ⟨n, fun x hx ↦ ⟨⟨x.val, hn ⟨x, hx, rfl⟩⟩, rfl⟩⟩
 
 /-- A map out of a relative CW complex defined on each skeleton, compatibly with the inclusions
-of skeleta, is continuous: it is the value of the cocone `s` on any skeleton containing the
+of skeleta, is continuous: it is the value of the cocone {lean}`s` on any skeleton containing the
 point. -/
 private lemma exists_desc_skeletonCocone (s : Cocone (skeletonFunctor C)) :
     ∃ G : C(C, s.pt), ∀ (j : ℕ) (x : X) (hx : x ∈ (skeletonLT C (j : ℕ∞) : Set X)),
@@ -79,7 +83,7 @@ private lemma exists_desc_skeletonCocone (s : Cocone (skeletonFunctor C)) :
   refine ⟨G.comp ((ContinuousMap.const C ()).prodMk (ContinuousMap.id C)), fun j x hx ↦ ?_⟩
   exact hG j () x (skeletonLT_mono (by simp) hx)
 
-/-- **A relative CW complex is the colimit of its skeleta** in `TopCat`.  This is the weak
+/-- *A relative CW complex is the colimit of its skeleta* in {name}`TopCat`.  This is the weak
 topology of the complex. -/
 def isColimitSkeletonCocone : IsColimit (skeletonCocone C) where
   desc s := TopCat.ofHom (exists_desc_skeletonCocone C s).choose

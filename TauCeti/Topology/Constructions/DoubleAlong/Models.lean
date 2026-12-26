@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Constructions.DoubleAlong.Basic
 
+set_option doc.verso true
+
 /-!
 # Empty and universal gluing models for the topological double
 

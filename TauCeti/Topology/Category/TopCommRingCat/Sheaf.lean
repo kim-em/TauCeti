@@ -10,43 +10,48 @@ public import Mathlib.Topology.Category.TopCommRingCat
 
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves of topological rings from sheaves of sets
 
-A presheaf `F` of topological commutative rings on a site is a sheaf as soon as its underlying
-presheaf of sets is a sheaf and, for every covering sieve `S` on `X`, the map sending `x ∈ F(X)`
-to its family of restrictions along the arrows of `S` is inducing for the product topology. The
-topological half of the sheaf condition is thereby reduced to one statement about the topology of
-each `F(X)`. Conversely, the sections of a sheaf of topological rings carry the topology induced by
-their restrictions along any covering sieve.
+A presheaf $`F` of topological commutative rings on a site is a sheaf as soon as its underlying
+presheaf of sets is a sheaf and, for every covering sieve $`S` on $`X`, the map sending
+$`x \in F(X)` to its family of restrictions along the arrows of $`S` is inducing for the product
+topology. The topological half of the sheaf condition is thereby reduced to one statement about the
+topology of each $`F(X)`. Conversely, the sections of a sheaf of topological rings carry the
+topology induced by their restrictions along any covering sieve.
 
-For a presheaf with values in a full subcategory of `TopCommRingCat`, such as the complete
+For a presheaf with values in a full subcategory of {name}`TopCommRingCat`, such as the complete
 separated rings in which the adic structure presheaf takes its values, the sheaf property descends
-along the inclusion by `CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp`, since a fully faithful
-functor reflects limits.
+along the inclusion by {name}`CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp`, since a fully
+faithful functor reflects limits.
 
 ## Main results
 
-* `TauCeti.TopCommRingCat.isInducing_restrictionMap_ofArrows_iff`: for a generated sieve, it is
-  enough to test the topology against the generating restriction maps.
-* `TauCeti.TopCommRingCat.isSheafFor_of_isSheafFor_forget`: the sheaf condition for a single
-  presieve, tested against every topological commutative ring.
-* `TauCeti.TopCommRingCat.isSheaf_of_isSheaf_forget`: the sheaf property for a Grothendieck
+* {forward}`TauCeti.TopCommRingCat.isInducing_restrictionMap_ofArrows_iff`: for a generated sieve,
+  it is enough to test the topology against the generating restriction maps.
+* {forward}`TauCeti.TopCommRingCat.isSheafFor_of_isSheafFor_forget`: the sheaf condition for a
+  single presieve, tested against every topological commutative ring.
+* {forward}`TauCeti.TopCommRingCat.isSheaf_of_isSheaf_forget`: the sheaf property for a Grothendieck
   topology.
-* `TauCeti.TopCommRingCat.isSeparatedFor_forget_iff`: the underlying presheaf of sets is separated
-  for a presieve if and only if every presheaf of morphisms out of a topological commutative ring
-  is.
-* `TauCeti.TopCommRingCat.isInducing_restrictionMap_of_isSheafFor`: conversely, the topology of the
-  sections of a sheaf is induced by the restriction maps along a covering presieve.
+* {forward}`TauCeti.TopCommRingCat.isSeparatedFor_forget_iff`: the underlying presheaf of sets is
+  separated for a presieve if and only if every presheaf of morphisms out of a topological
+  commutative ring is.
+* {forward}`TauCeti.TopCommRingCat.isInducing_restrictionMap_of_isSheafFor`: conversely, the
+  topology of the sections of a sheaf is induced by the restriction maps along a covering presieve.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark 8.20, which
-  characterises sheaves of topological rings on a topological space by the sheaf condition on
-  rings together with topological embeddings into products. `isSheaf_of_isSheaf_forget` is the
-  sufficient direction and `isInducing_restrictionMap_of_isSheafFor` the topological half of the
-  necessary one, for presheaves on an arbitrary site.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark 8.20, which
+  characterises sheaves of topological rings on a topological space by the sheaf condition on rings
+  together with topological embeddings into products.
+  {forward (full := TauCeti.TopCommRingCat.isSheaf_of_isSheaf_forget)}`isSheaf_of_isSheaf_forget` is
+  the sufficient direction and
+  {forward (full := TauCeti.TopCommRingCat.isInducing_restrictionMap_of_isSheafFor)}`isInducing_restrictionMap_of_isSheafFor`
+  the topological half of the necessary one, for presheaves on an arbitrary site.
 -/
 
 public section
@@ -118,9 +123,10 @@ private theorem exists_isAmalgamation_of_isSheafFor_forget {X : C} {R : Presieve
   exact hind.continuous_iff.mpr <| continuous_pi fun g ↦
     (φ g.2.val g.2.property).property.congr fun e ↦ (ha e g.2.val g.2.property).symm
 
-/-- The presheaf of sets underlying a presheaf `F` of topological commutative rings is separated
-for a presieve `R` if and only if, for every topological commutative ring `E`, the presheaf
-`F ⋙ coyoneda.obj (op E)` of morphisms out of `E` is separated for `R`. -/
+/-- The presheaf of sets underlying a presheaf {lean}`F` of topological commutative rings is
+separated for a presieve {lean}`R` if and only if, for every topological commutative ring $`E`, the
+presheaf $`F \ggg \operatorname{coyoneda}(\operatorname{op}(E))` of morphisms out of $`E` is
+separated for {lean}`R`. -/
 theorem isSeparatedFor_forget_iff {X : C} {R : Presieve X} :
     Presieve.IsSeparatedFor (F ⋙ forget _root_.TopCommRingCat) R ↔
       ∀ E : _root_.TopCommRingCat.{v}, Presieve.IsSeparatedFor (F ⋙ coyoneda.obj (op E)) R := by
@@ -150,12 +156,13 @@ theorem isSeparatedFor_forget_iff {X : C} {R : Presieve X} :
     rw [hev₁, MvPolynomial.eval₂Hom_X']
   rw [← hX x, ← hX y, hxy]
 
-/-- **The sheaf condition for one presieve.** Let `R` be a presieve on `X` for which the presheaf
-of sets underlying `F` satisfies the sheaf condition, and such that the map sending `x ∈ F(X)` to
-its restrictions along the arrows `Y ⟶ X` of `R` is inducing for the product topology. Then, for
-every topological commutative ring `E`, the presheaf `F ⋙ coyoneda.obj (op E)` of morphisms out
-of `E` satisfies the sheaf condition for `R`. See `isSheaf_of_isSheaf_forget` for the sheaf
-property over a Grothendieck topology. -/
+/-- *The sheaf condition for one presieve.* Let {lean}`R` be a presieve on {lean}`X` for which the
+presheaf of sets underlying {lean}`F` satisfies the sheaf condition, and such that the map sending
+$`x \in F(X)` to its restrictions along the arrows $`Y \longrightarrow X` of {lean}`R` is inducing
+for the product topology. Then, for every topological commutative ring {lean}`E`, the presheaf
+{lean}`F ⋙ coyoneda.obj (op E)` of morphisms out of {lean}`E` satisfies the sheaf condition for
+{lean}`R`. See {forward}`isSheaf_of_isSheaf_forget` for the sheaf property over a Grothendieck
+topology. -/
 theorem isSheafFor_of_isSheafFor_forget {X : C} (R : Presieve X)
     (hR : Presieve.IsSheafFor (F ⋙ forget _root_.TopCommRingCat) R)
     (hind : Topology.IsInducing
@@ -165,11 +172,12 @@ theorem isSheafFor_of_isSheafFor_forget {X : C} (R : Presieve X)
   ((isSeparatedFor_forget_iff F).mp hR.isSeparatedFor E).isSheafFor
     (exists_isAmalgamation_of_isSheafFor_forget F hR hind)
 
-/-- **Sheaves of topological rings carry the product topology.** Let `R` be a presieve on `X`
-such that every `F ⋙ coyoneda.obj (op E)` satisfies the sheaf condition for `R`. Then the map
-sending `x ∈ F(X)` to its restrictions along the arrows `Y ⟶ X` of `R` is inducing for the product
-topology. This is the converse of `isSheafFor_of_isSheafFor_forget`, for the topological half of
-the sheaf condition. -/
+/-- *Sheaves of topological rings carry the product topology.* Let {lean}`R` be a presieve on
+{lean}`X` such that every $`F \ggg \operatorname{coyoneda}(\operatorname{op}(E))` satisfies the
+sheaf condition for {lean}`R`. Then the map sending $`x \in F(X)` to its restrictions along the
+arrows $`Y \longrightarrow X` of {lean}`R` is inducing for the product topology. This is the
+converse of {name}`isSheafFor_of_isSheafFor_forget`, for the topological half of the sheaf
+condition. -/
 theorem isInducing_restrictionMap_of_isSheafFor {X : C} (R : Presieve X)
     (h : ∀ E : _root_.TopCommRingCat.{v}, Presieve.IsSheafFor (F ⋙ coyoneda.obj (op E)) R) :
     Topology.IsInducing
@@ -205,12 +213,13 @@ theorem isInducing_restrictionMap_of_isSheafFor {X : C} (R : Presieve X)
   have h₂ : @Continuous _ _ τ (F.obj (op X)).isTopologicalSpace t.val := t.property
   rwa [show (t.val : F.obj (op X) → F.obj (op X)) = id from funext htx] at h₂
 
-/-- **Sheaves from sheaves of sets.** A presheaf `F` of topological commutative rings on a site
-`(C, J)` is a sheaf once its underlying presheaf of sets is a sheaf and, for every covering sieve
-`S` on `X`, the map sending `x ∈ F(X)` to its restrictions along the arrows `Y ⟶ X` of `S` is
-inducing for the product topology. The single-presieve form is `isSheafFor_of_isSheafFor_forget`.
-Compare `CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`, which covers forgetful functors that
-preserve limits and reflect isomorphisms; here the inducing hypothesis `hind` supplies the
+/-- *Sheaves from sheaves of sets.* A presheaf {lean}`F` of topological commutative rings on a site
+$`(C, J)` is a sheaf once its underlying presheaf of sets is a sheaf and, for every covering sieve
+{lean}`S` on {lean}`X`, the map sending $`x \in F(X)` to its restrictions along the arrows
+$`Y \longrightarrow X` of {lean}`S` is inducing for the product topology. The single-presieve form
+is {name}`isSheafFor_of_isSheafFor_forget`. Compare
+{name}`CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`, which covers forgetful functors that
+preserve limits and reflect isomorphisms; here the inducing hypothesis {lean}`hind` supplies the
 topological half of the sheaf condition. -/
 theorem isSheaf_of_isSheaf_forget (J : GrothendieckTopology C)
     (hF : Presheaf.IsSheaf J (F ⋙ forget _root_.TopCommRingCat))

@@ -11,88 +11,99 @@ import TauCeti.Analysis.Complex.Circle.BigOperators
 import TauCeti.RepresentationTheory.Compact.Commutative
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.VectorBundle.Associated.EulerClass.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant Euler classes of torus representations on the finite models
 
-Let `T = (S¹)^ι` be the torus of a finite type `ι`, and let `ETₙ = (S²ⁿ⁺¹)^ι → BTₙ = (CPⁿ)^ι` be
-its `n`-th finite model (`TauCeti.ComplexProjectiveSpace.torusModelPrincipalBundle`), on which `T`
-acts on the right by `x · t = t • x`. For a finite-dimensional complex representation `V` of `T`,
-the associated bundle `ETₙ ×_T V → (CPⁿ)^ι` is the `n`-th Borel construction of `V` over a point,
-and its Euler class `e(ETₙ ×_T V) ∈ H^{2 dim V}((CPⁿ)^ι; ℤ)` (`TauCeti.complexEulerClass`) is the
-equivariant Euler class of `V` at the `n`-th stage. This file computes it for sums of weight lines.
+Let $`T = (S^1)^{\iota}` be the torus of a finite type $`\iota`, and let
+$`ET_n = (S^{2n+1})^{\iota} \to BT_n = (\mathrm{CP}^n)^{\iota}` be its $`n`-th finite model
+({name}`TauCeti.ComplexProjectiveSpace.torusModelPrincipalBundle`), on which $`T` acts on the right
+by $`x \cdot t = t \cdot x`. For a finite-dimensional complex representation $`V` of $`T`, the
+associated bundle $`ET_n \times_T V \to (\mathrm{CP}^n)^{\iota}` is the $`n`-th Borel construction
+of $`V` over a point, and its Euler class
+$`e(ET_n \times_T V) \in H^{2 \dim V}((\mathrm{CP}^n)^{\iota}; \mathbb{Z})`
+({name}`TauCeti.complexEulerClass`) is the equivariant Euler class of $`V` at the $`n`-th stage.
+This file computes it for sums of weight lines.
 
-Write `pᵢ : (CPⁿ)^ι → CPⁿ` for the projections, `c = c₁(S²ⁿ⁺¹ ×_{U(1)} ℂ) ∈ H²(CPⁿ; ℤ)` for the
-first Chern class of the Hopf line (`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), and
-`uᵢ = pᵢ^* c`. The line `ℂ_a` of the character `t ↦ ∏ᵢ tᵢ ^ aᵢ` of weight `a ∈ ℤ^ι` has Euler class
-`∑ᵢ aᵢ uᵢ` (`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow`),
-and adding it to a representation `V` multiplies the Euler class by that weight:
+Write $`p_i : (\mathrm{CP}^n)^{\iota} \to \mathrm{CP}^n` for the projections,
+$`c = c_1(S^{2n+1} \times_{U(1)} \mathbb{C}) \in H^2(\mathrm{CP}^n; \mathbb{Z})` for the first Chern
+class of the Hopf line ({name}`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), and
+$`u_i = p_i^* c`. The line $`\mathbb{C}_a` of the character $`t \mapsto \prod_i t_i^{a_i}` of weight
+$`a \in \mathbb{Z}^{\iota}` has Euler class $`\sum_i a_i u_i`
+({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow`),
+and adding it to a representation $`V` multiplies the Euler class by that weight:
 
-`e(ETₙ ×_T (ℂ_a × V)) = (∑ᵢ aᵢ uᵢ) ⌣ e(ETₙ ×_T V)`
+$`e(ET_n \times_T (\mathbb{C}_a \times V)) = (\sum_i a_i u_i) \smile e(ET_n \times_T V)`
 
-(`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow_prod`); for
-two lines this is
-`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_characterLine`.
-In general, the diagonal representation `ℂ_{a⁰} × ⋯ × ℂ_{aʳ}` with weights `a⁰, …, aʳ ∈ ℤ^ι`, on
-which `t` acts on the `j`-th coordinate by `∏ᵢ tᵢ ^ aʲᵢ`, has Euler class the product of its
-weights
+({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow_prod`);
+for two lines this is
+{forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_characterLine`.
+In general, the diagonal representation $`\mathbb{C}_{a^0} \times \cdots \times \mathbb{C}_{a^r}`
+with weights $`a^0, \ldots, a^r \in \mathbb{Z}^{\iota}`, on which $`t` acts on the $`j`-th
+coordinate by $`\prod_i t_i^{a^j_i}`, has Euler class the product of its weights
 
-`e(ETₙ ×_T (ℂ_{a⁰} × ⋯ × ℂ_{aʳ})) = ∏ⱼ (∑ᵢ aʲᵢ uᵢ)`,
+$`e(ET_n \times_T (\mathbb{C}_{a^0} \times \cdots \times \mathbb{C}_{a^r})) = \prod_j (\sum_i a^j_i u_i)`,
 
-the iterated cup product `TopCat.degreeTwoCupMultilinear` of the weights
-(`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine`). It vanishes as
-soon as one weight is zero
-(`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine_eq_zero`): a
+the iterated cup product {name}`TopCat.degreeTwoCupMultilinear` of the weights
+({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine`). It
+vanishes as soon as one weight is zero
+({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine_eq_zero`): a
 coordinate on which the torus acts trivially carries a nowhere vanishing section.
 
-Every finite-dimensional complex representation `V` of `T` on which `T` acts continuously splits
-into weight lines: it has a basis `b₀, …, b_r` on which `t` acts by `t • bⱼ = (∏ᵢ tᵢ ^ aʲᵢ) bⱼ` for
-integer weights `aʲ ∈ ℤ^ι` (`Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`).
-So the equivariant Euler class of every such `V` is the product of its weights,
-`e(ETₙ ×_T V) = ∏ⱼ (∑ᵢ aʲᵢ uᵢ)`, computed from any weight basis
-(`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis`;
+Every finite-dimensional complex representation $`V` of $`T` on which $`T` acts continuously splits
+into weight lines: it has a basis $`b_0, \ldots, b_r` on which $`t` acts by
+$`t \cdot b_j = (\prod_i t_i^{a^j_i}) b_j` for integer weights $`a^j \in \mathbb{Z}^{\iota}`
+({name}`Representation.exists_basis_apply_eq_prod_zpow_smul_of_continuous`). So the equivariant
+Euler class of every such $`V` is the product of its weights,
+$`e(ET_n \times_T V) = \prod_j (\sum_i a^j_i u_i)`, computed from any weight basis
+({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis`;
 for some integer weights,
-`TauCeti.ComplexProjectiveSpace.exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear`).
+{forward}`TauCeti.ComplexProjectiveSpace.exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear`).
 For the isotropy representation at an isolated fixed point of a torus action these products of
 weights are the normal Euler classes that localization inverts.
 
-Under the convention `x · t = t • x` the line of the coordinate character `t ↦ tᵢ` is the pulled
-back tautological line `pᵢ^* O(-1)`, so `uᵢ = -pᵢ^* h` for the positive hyperplane class
-`h = c₁(O(1))`: a weight line of character `t ↦ ∏ᵢ tᵢ ^ aᵢ` has Euler class
-`∑ᵢ aᵢ uᵢ = -∑ᵢ aᵢ pᵢ^* h`, so that the weight-two line of the circle has Euler class `2 u = -2 h`,
-not `2 h`.
+Under the convention $`x \cdot t = t \cdot x` the line of the coordinate character $`t \mapsto t_i`
+is the pulled back tautological line $`p_i^* O(-1)`, so $`u_i = -p_i^* h` for the positive
+hyperplane class $`h = c_1(O(1))`: a weight line of character $`t \mapsto \prod_i t_i^{a_i}` has
+Euler class $`\sum_i a_i u_i = -\sum_i a_i p_i^* h`, so that the weight-two line of the circle has
+Euler class $`2 u = -2 h`, not $`2 h`.
 
-The finite models are compatible: the inclusion `ETₙ → ETₙ₊₁` is equivariant over the coordinatewise
-inclusion `(CPⁿ)^ι → (CPⁿ⁺¹)^ι`, so for every representation the Euler class on the `n`-th model is
-the pullback of the Euler class on the next one
-(`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_map_inclusion`).
+The finite models are compatible: the inclusion $`ET_n \to ET_{n+1}` is equivariant over the
+coordinatewise inclusion $`(\mathrm{CP}^n)^{\iota} \to (\mathrm{CP}^{n+1})^{\iota}`, so for every
+representation the Euler class on the $`n`-th model is the pullback of the Euler class on the next
+one ({forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_map_inclusion`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow`: the weight
-  line of weight `a` has Euler class `∑ᵢ aᵢ uᵢ`.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow_prod`:
-  adding the weight line of weight `a` multiplies the Euler class by `∑ᵢ aᵢ uᵢ`.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_characterLine`:
-  the sum of the weight lines of weights `a` and `b` has Euler class
-  `(∑ᵢ aᵢ uᵢ) ⌣ (∑ᵢ bᵢ uᵢ)`.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine`: the diagonal
-  representation with weights `a⁰, …, aʳ` has Euler class `∏ⱼ (∑ᵢ aʲᵢ uᵢ)`.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine_eq_zero`: it
-  vanishes when one of the weights is zero.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis`:
-  a representation with a weight basis of weights `a⁰, …, aʳ` has Euler class `∏ⱼ (∑ᵢ aʲᵢ uᵢ)`.
-* `TauCeti.ComplexProjectiveSpace.exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear`:
-  every finite-dimensional complex representation of the torus has Euler class `∏ⱼ (∑ᵢ aʲᵢ uᵢ)`
-  for some integer weights `a⁰, …, aʳ`.
-* `TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_map_inclusion`: the Euler
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow`:
+  the weight line of weight $`a` has Euler class $`\sum_i a_i u_i`.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_zpow_prod`:
+  adding the weight line of weight $`a` multiplies the Euler class by $`\sum_i a_i u_i`.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_characterLine_prod_characterLine`:
+  the sum of the weight lines of weights $`a` and $`b` has Euler class
+  $`(\sum_i a_i u_i) \smile (\sum_i b_i u_i)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine`: the
+  diagonal representation with weights $`a^0, \ldots, a^r` has Euler class
+  $`\prod_j (\sum_i a^j_i u_i)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_pi_characterLine_eq_zero`:
+  it vanishes when one of the weights is zero.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis`:
+  a representation with a weight basis of weights $`a^0, \ldots, a^r` has Euler class
+  $`\prod_j (\sum_i a^j_i u_i)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear`:
+  every finite-dimensional complex representation of the torus has Euler class
+  $`\prod_j (\sum_i a^j_i u_i)` for some integer weights $`a^0, \ldots, a^r`.
+* {forward}`TauCeti.ComplexProjectiveSpace.complexEulerClass_torusModel_eq_map_inclusion`: the Euler
   classes of a representation on the finite models are compatible with their inclusions.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §2 (equivariant Euler classes as products of weights).
-* F. C. Kirwan, *Cohomology of Quotients in Symplectic and Algebraic Geometry*, Mathematical Notes
+* F. C. Kirwan, _Cohomology of Quotients in Symplectic and Algebraic Geometry_, Mathematical Notes
   31, Princeton University Press, 1984, Part I, §5 (equivariant Euler classes of normal bundles).
 -/
 
@@ -108,8 +119,11 @@ attribute [local instance] MonoidalPreadditive.monoidalLinearInt
 
 variable {ι : Type} {n : ℕ} [Finite ι]
 
-/-- **The Euler class of a weight line.** On the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the line
-of the character `t ↦ ∏ᵢ tᵢ ^ aᵢ` of weight `a ∈ ℤ^ι` has Euler class `∑ᵢ aᵢ pᵢ^* c`. -/
+/-- *The Euler class of a weight line.* On the finite torus model
+$`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, the line of the character
+$`t \mapsto \prod_i t_i^{a_i}` of weight $`a \in \mathbb{Z}^{\iota}` has Euler class
+$`\sum_i a_i p_i^* c`.
+-/
 theorem complexEulerClass_torusModel_characterLine_prod_zpow [Fintype ι] (a : ι → ℤ)
     (h : finrank ℂ (CharacterLine (∏ i, torusCoordinate i ^ a i)) = 0 + 1) :
     complexEulerClass (CharacterLine (∏ i, torusCoordinate i ^ a i))
@@ -128,10 +142,11 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensiona
   [SMulCommClass (ι → sphere (0 : ℂ) 1) ℂ V] [ContinuousSMul (ι → sphere (0 : ℂ) 1) V]
   {r' r : ℕ}
 
-/-- **Adding a weight line multiplies the equivariant Euler class by its weight.** On the finite
-torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, for a complex representation `V` of the torus of complex
-dimension `r' + 1` and the line `ℂ_a` of the character `t ↦ ∏ᵢ tᵢ ^ aᵢ` of weight `a ∈ ℤ^ι`,
-`e(ETₙ ×_T (ℂ_a × V)) = (∑ᵢ aᵢ pᵢ^* c) ⌣ e(ETₙ ×_T V)`. -/
+/-- *Adding a weight line multiplies the equivariant Euler class by its weight.* On the finite torus
+model $`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, for a complex representation {lean}`V` of
+the torus of complex dimension $`r' + 1` and the line $`\mathbb{C}_a` of the character
+$`t \mapsto \prod_i t_i^{a_i}` of weight $`a \in \mathbb{Z}^{\iota}`,
+$`e(ET_n \times_T (\mathbb{C}_a \times V)) = (\sum_i a_i p_i^* c) \smile e(ET_n \times_T V)`. -/
 theorem complexEulerClass_torusModel_characterLine_prod_zpow_prod [Fintype ι] (a : ι → ℤ)
     (hV' : finrank ℂ V = r' + 1)
     (hV : finrank ℂ (CharacterLine (∏ i, torusCoordinate i ^ a i) × V) = r + 1) :
@@ -149,9 +164,10 @@ theorem complexEulerClass_torusModel_characterLine_prod_zpow_prod [Fintype ι] (
   rw [PrincipalBundle.complexEulerClass_associatedBundle_characterLine_prod _ _ hV' hV,
     characterFirstChernClass_torusModel_prod_zpow]
 
-/-- **The finite models are compatible.** For a complex representation `V` of the torus, the Euler
-class of `ETₙ ×_T V → (CPⁿ)^ι` is the pullback, along the coordinatewise inclusion
-`(CPⁿ)^ι → (CPⁿ⁺¹)^ι`, of the Euler class of `ETₙ₊₁ ×_T V → (CPⁿ⁺¹)^ι`. -/
+/-- *The finite models are compatible.* For a complex representation {lean}`V` of the torus, the
+Euler class of $`ET_n \times_T V \to (\mathrm{CP}^n)^{\iota}` is the pullback, along the
+coordinatewise inclusion $`(\mathrm{CP}^n)^{\iota} \to (\mathrm{CP}^{n+1})^{\iota}`, of the Euler
+class of $`ET_{n+1} \times_T V \to (\mathrm{CP}^{n+1})^{\iota}`. -/
 theorem complexEulerClass_torusModel_eq_map_inclusion (hV : finrank ℂ V = r + 1) :
     complexEulerClass V
         (AssociatedBundle (ι → sphere (0 : ℂ) 1) (MapFiber (torusModelProj ι n)) V) hV =
@@ -162,10 +178,11 @@ theorem complexEulerClass_torusModel_eq_map_inclusion (hV : finrank ℂ V = r + 
   complexEulerClass_associatedBundle_eq_singularCohomologyMap _ _ _ torusModelInclusionFiber
     torusModelInclusionFiber_op_smul continuous_torusModelInclusionFiber hV
 
-/-- **The equivariant Euler class of a representation is the product of the weights of a weight
-basis.** On the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, let `V` be a complex representation of
-the torus with a basis `b₀, …, b_r` on which `t` acts by `t • bⱼ = (∏ᵢ tᵢ ^ aʲᵢ) bⱼ`. Then
-`e(ETₙ ×_T V) = ∏ⱼ (∑ᵢ aʲᵢ pᵢ^* c)`, the iterated cup product of its weights. -/
+/-- *The equivariant Euler class of a representation is the product of the weights of a weight
+basis.* On the finite torus model $`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, let {lean}`V`
+be a complex representation of the torus with a basis $`b_0, \ldots, b_r` on which $`t` acts by
+$`t \cdot b_j = (\prod_i t_i^{a^j_i}) b_j`. Then
+$`e(ET_n \times_T V) = \prod_j (\sum_i a^j_i p_i^* c)`, the iterated cup product of its weights. -/
 theorem complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis [Fintype ι]
     (b : Basis (Fin (r + 1)) ℂ V) (a : Fin (r + 1) → ι → ℤ)
     (hb : ∀ (t : ι → sphere (0 : ℂ) 1) j, t • b j = (∏ i, (t i : ℂ) ^ a j i) • b j)
@@ -189,11 +206,12 @@ theorem complexEulerClass_torusModel_eq_degreeTwoCupMultilinear_of_basis [Fintyp
     _ hb' hV]
   simp only [characterFirstChernClass_torusModel_prod_zpow]
 
-/-- **The equivariant Euler class of a torus representation is a product of weights.** On the
-finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, every complex representation `V` of the torus of complex
-dimension `r + 1` on which the torus acts continuously has Euler class `∏ⱼ (∑ᵢ aʲᵢ pᵢ^* c)` for
-some integer weights `a⁰, …, aʳ ∈ ℤ^ι`. The proof takes for `a` the weights of a weight basis of
-`V`. -/
+/-- *The equivariant Euler class of a torus representation is a product of weights.* On the finite
+torus model $`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, every complex representation
+{lean}`V` of the torus of complex dimension $`r + 1` on which the torus acts continuously has Euler
+class $`\prod_j (\sum_i a^j_i p_i^* c)` for some integer weights
+$`a^0, \ldots, a^r \in \mathbb{Z}^{\iota}`. The proof takes for $`a` the weights of a weight basis
+of {lean}`V`. -/
 theorem exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear [Fintype ι]
     (hV : finrank ℂ V = r + 1) :
     ∃ a : Fin (r + 1) → ι → ℤ,
@@ -216,9 +234,10 @@ theorem exists_complexEulerClass_torusModel_eq_degreeTwoCupMultilinear [Fintype 
 
 end Representation
 
-/-- **The equivariant Euler class of a sum of two weight lines.** On the finite torus model
-`(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the sum `ℂ_a × ℂ_b` of the lines of the characters of weights `a` and `b`
-has Euler class `(∑ᵢ aᵢ pᵢ^* c) ⌣ (∑ᵢ bᵢ pᵢ^* c)`, the product of the two weights. -/
+/-- *The equivariant Euler class of a sum of two weight lines.* On the finite torus model
+$`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, the sum $`\mathbb{C}_a \times \mathbb{C}_b` of
+the lines of the characters of weights {lean}`a` and {lean}`b` has Euler class
+$`(\sum_i a_i p_i^* c) \smile (\sum_i b_i p_i^* c)`, the product of the two weights. -/
 theorem complexEulerClass_torusModel_characterLine_prod_characterLine [Fintype ι] (a b : ι → ℤ)
     (h : finrank ℂ (CharacterLine (∏ i, torusCoordinate i ^ a i) ×
       CharacterLine (∏ i, torusCoordinate i ^ b i)) = 1 + 1) :
@@ -238,10 +257,11 @@ theorem complexEulerClass_torusModel_characterLine_prod_characterLine [Fintype �
   rw [complexEulerClass_torusModel_characterLine_prod_zpow_prod a (r' := 0)
     (CharacterLine.finrank_eq_one _) h, complexEulerClass_torusModel_characterLine_prod_zpow]
 
-/-- **The equivariant Euler class of a diagonal representation is the product of its weights.** On
-the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the representation `ℂ_{a⁰} × ⋯ × ℂ_{aʳ}` of the
-torus, on which `t` acts on the `j`-th coordinate by `∏ᵢ tᵢ ^ aʲᵢ`, has Euler class
-`∏ⱼ (∑ᵢ aʲᵢ pᵢ^* c)`, the iterated cup product of its weights. -/
+/-- *The equivariant Euler class of a diagonal representation is the product of its weights.* On the
+finite torus model $`(S^{2n+1})^{\iota} \to (\mathrm{CP}^n)^{\iota}`, the representation
+$`\mathbb{C}_{a^0} \times \cdots \times \mathbb{C}_{a^r}` of the torus, on which $`t` acts on the
+$`j`-th coordinate by $`\prod_i t_i^{a^j_i}`, has Euler class $`\prod_j (\sum_i a^j_i p_i^* c)`, the
+iterated cup product of its weights. -/
 theorem complexEulerClass_torusModel_pi_characterLine [Fintype ι] {r : ℕ}
     (a : Fin (r + 1) → ι → ℤ)
     (h : finrank ℂ ((j : Fin (r + 1)) → CharacterLine (∏ i, torusCoordinate i ^ a j i)) = r + 1) :
@@ -255,9 +275,10 @@ theorem complexEulerClass_torusModel_pi_characterLine [Fintype ι] {r : ℕ}
   rw [PrincipalBundle.complexEulerClass_associatedBundle_pi_characterLine]
   simp only [characterFirstChernClass_torusModel_prod_zpow]
 
-/-- **A zero weight kills the equivariant Euler class.** On the finite torus model, if one of the
-weights `aʲ` of the diagonal representation `ℂ_{a⁰} × ⋯ × ℂ_{aʳ}` is zero, so that the torus acts
-trivially on that coordinate, its Euler class vanishes. -/
+/-- *A zero weight kills the equivariant Euler class.* On the finite torus model, if one of the
+weights $`a^j` of the diagonal representation
+$`\mathbb{C}_{a^0} \times \cdots \times \mathbb{C}_{a^r}` is zero, so that the torus acts trivially
+on that coordinate, its Euler class vanishes. -/
 theorem complexEulerClass_torusModel_pi_characterLine_eq_zero [Fintype ι] {r : ℕ}
     (a : Fin (r + 1) → ι → ℤ) {j : Fin (r + 1)} (hj : a j = 0)
     (h : finrank ℂ ((j : Fin (r + 1)) → CharacterLine (∏ i, torusCoordinate i ^ a j i)) = r + 1) :

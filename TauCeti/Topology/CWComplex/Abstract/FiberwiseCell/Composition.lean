@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic
 import TauCeti.Topology.Homotopy.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing fiberwise reattachment maps
 
-Let `χ₀`, `χ₁`, `χ₂` be families over a parameter space `P` of characteristic maps of discs
-`D^{k i}` in a space `Y`, with attaching maps `α₀`, `α₁`, `α₂` in a subspace `A`. A family of
-self-maps `h₁₂ i` of `P × D^{k i}` over `P` and homotopies `K₁₂ i : χ₂ i ≃ χ₁ i ∘ (p, h₁₂ i)`
-keeping the boundary spheres in `A` give the fiberwise reattachment map
-`E₁₂ : (P × A) ∪_{α₂} ⨆ᵢ (P × D^{k i}) → (P × A) ∪_{α₁} ⨆ᵢ (P × D^{k i})`
-(`TauCeti.fiberwiseCellReattachment`), and data `(h₀₁, K₀₁)` from `χ₁` to `χ₀` give `E₀₁`.
-Composing the data gives data from `χ₂` to `χ₀`: the disc maps
-`h₀₂ i (p, x) = h₀₁ i (p, h₁₂ i (p, x))` and the concatenated homotopies
-`K₀₂ i = K₁₂ i * K₀₁ i ∘ (p, h₁₂ i)`, which first run along `K₁₂ i` and then along `K₀₁ i`
-precomposed with `h₁₂ i`.
+Let $`\chi_0`, $`\chi_1`, $`\chi_2` be families over a parameter space $`P` of characteristic maps
+of discs $`D^{k i}` in a space $`Y`, with attaching maps $`\alpha_0`, $`\alpha_1`, $`\alpha_2` in a
+subspace $`A`. A family of self-maps $`h_{12} i` of $`P \times D^{k i}` over $`P` and homotopies
+$`K_{12} i : \chi_2 i \simeq \chi_1 i \circ (p, h_{12} i)` keeping the boundary spheres in $`A` give
+the fiberwise reattachment map
+$`E_{12} : (P \times A) \cup_{\alpha_2} \bigsqcup_i (P \times D^{k i}) \to (P \times A) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i})`
+({name}`TauCeti.fiberwiseCellReattachment`), and data $`(h_{01}, K_{01})` from $`\chi_1` to
+$`\chi_0` give $`E_{01}`. Composing the data gives data from $`\chi_2` to $`\chi_0`: the disc maps
+$`h_{02} i (p, x) = h_{01} i (p, h_{12} i (p, x))` and the concatenated homotopies
+$`K_{02}(i) = K_{12}(i) \cdot K_{01}(i) \circ (p, h_{12}(i))`, which first run along $`K_{12} i` and
+then along $`K_{01} i` precomposed with $`h_{12} i`.
 
-When each `h₁₂ i (p, ·)` is a linear isometry of the disc, as for the polar factors in Milnor's
-comparison of two charts, the composite `E₀₁ ∘ E₁₂` is homotopic to the reattachment map `E₀₂` of
-the composed data, relative to `P × A` and through maps over `P`
-(`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachment_of_eq_trans`).
-The maps `h₀₁ i` are arbitrary, and the homotopies `K₀₂ i` only have to agree with the
-concatenations on the boundary spheres `P × ∂D^{k i}`. Unlike
-`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachment`, this needs
-no left homotopy inverse over `P` of a comparison map `(P × A) ∪_{α₀} ⨆ᵢ (P × D^{k i}) → P × Y`.
+When each $`h_{12} i (p, \cdot)` is a linear isometry of the disc, as for the polar factors in
+Milnor's comparison of two charts, the composite $`E_{01} \circ E_{12}` is homotopic to the
+reattachment map $`E_{02}` of the composed data, relative to $`P \times A` and through maps over
+$`P`
+({forward}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachment_of_eq_trans`).
+The maps $`h_{01} i` are arbitrary, and the homotopies $`K_{02} i` only have to agree with the
+concatenations on the boundary spheres $`P \times \partial D^{k i}`. Unlike
+{name}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachment`, this
+needs no left homotopy inverse over $`P` of a comparison map
+$`(P \times A) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i}) \to P \times Y`.
 
-On the `i`-th disc, `E₀₁ ∘ E₁₂` scales the disc of radius `1/4` onto the cells by `4`, runs along
-`K₀₁` on the annulus `1/4 ≤ ‖x‖ ≤ 1/2` and along `K₁₂` on the annulus `1/2 ≤ ‖x‖ ≤ 1`, while `E₀₂`
-does the same with the radii `1/2` and `3/4`. So the two agree after the radial reparametrization
-of the disc sending the radii `1/4` and `1/2` to `1/2` and `3/4`, and the straight-line homotopy
-from this reparametrization to the identity, which fixes the boundary sphere, gives the homotopy.
+On the $`i`-th disc, $`E_{01} \circ E_{12}` scales the disc of radius $`1/4` onto the cells by $`4`,
+runs along $`K_{01}` on the annulus $`1/4 \le \|x\| \le 1/2` and along $`K_{12}` on the annulus
+$`1/2 \le \|x\| \le 1`, while $`E_{02}` does the same with the radii $`1/2` and $`3/4`. So the two
+agree after the radial reparametrization of the disc sending the radii $`1/4` and $`1/2` to $`1/2`
+and $`3/4`, and the straight-line homotopy from this reparametrization to the identity, which fixes
+the boundary sphere, gives the homotopy.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -53,8 +60,8 @@ universe u
 
 namespace TauCeti
 
-/-- The radial homotopy `TauCeti.TopCat.composeRadialHomotopy` applied to the disc coordinate of
-`P × D^n`. -/
+/-- The radial homotopy {name}`TauCeti.TopCat.composeRadialHomotopy` applied to the disc coordinate
+of $`P \times D^n`. -/
 private def composeRadialHomotopyProd (P : Type*) [TopologicalSpace P] (n : ℕ) :
     C(I × (P × TopCat.disk.{u} n), P × TopCat.disk.{u} n) :=
   ⟨fun q ↦ (q.2.1, TopCat.composeRadialHomotopy n (q.1, q.2.2)),
@@ -99,8 +106,8 @@ variable (α₀ α₁ α₂ : ∀ i, C(P × TopCat.diskBoundary.{u} (k i), A))
       (t, (p, TopCat.diskBoundaryInclusion (k i) s)))
 
 include he₁₂ in
-/-- On the disc of radius `1/2`, `h₁₂ i (p, ·)` after the radial part of the reattachment map
-doubles the norm. -/
+/-- On the disc of radius $`1/2`, $`h_{12} i (p, \cdot)` after the radial part of the reattachment
+map doubles the norm. -/
 private theorem norm_h₁₂_reattachmentRadial (i : ι) (p : P) {w : TopCat.disk.{u} (k i)}
     (hw : ‖w.down.val‖ ≤ 1 / 2) :
     ‖(h₁₂ i (p, TopCat.reattachmentRadial w)).down.val‖ = 2 * ‖w.down.val‖ := by
@@ -108,9 +115,9 @@ private theorem norm_h₁₂_reattachmentRadial (i : ι) (p : P) {w : TopCat.dis
     Real.norm_two]
 
 include he₁₂ hh in
-/-- On the disc of radius `1/4`, both the composite of two reattachment maps and the reattachment
-map of the composed data after the radial reparametrization send `w` to `h₀₁ i (p, h₁₂ i (p, 4w))`
-in the `i`-th cell. -/
+/-- On the disc of radius $`1/4`, both the composite of two reattachment maps and the reattachment
+map of the composed data after the radial reparametrization send {lean}`w` to
+$`h_{01} i (p, h_{12} i (p, 4w))` in the {lean}`i`-th cell. -/
 private theorem comp_cell_of_norm_le_quarter (i : ι) (p : P) {w : TopCat.disk.{u} (k i)}
     (hw : ‖w.down.val‖ ≤ 1 / 4) :
     fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h₀₁ hh₀₁ K₀₁ hK₀₁
@@ -135,9 +142,9 @@ private theorem comp_cell_of_norm_le_quarter (i : ι) (p : P) {w : TopCat.disk.{
     TopCat.composeRadialFactor_of_le_quarter hw]
 
 include he₁₂ hK in
-/-- On the annulus `1/4 ≤ ‖w‖ ≤ 1/2`, both the composite of two reattachment maps and the
-reattachment map of the composed data after the radial reparametrization run along `K₀₁ i` at
-the direction of `h₁₂ i (p, w)`. -/
+/-- On the annulus $`1/4 \le \|w\| \le 1/2`, both the composite of two reattachment maps and the
+reattachment map of the composed data after the radial reparametrization run along {lean}`K₀₁ i` at
+the direction of {lean}`h₁₂ i (p, w)`. -/
 private theorem comp_cell_of_quarter_le_of_le_half (i : ι) (p : P) {w : TopCat.disk.{u} (k i)}
     (hw₄ : 1 / 4 ≤ ‖w.down.val‖) (hw₂ : ‖w.down.val‖ ≤ 1 / 2) :
     fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h₀₁ hh₀₁ K₀₁ hK₀₁
@@ -189,9 +196,9 @@ private theorem comp_cell_of_quarter_le_of_le_half (i : ι) (p : P) {w : TopCat.
     ContinuousMap.fst_apply, hdir]
 
 include hK in
-/-- On the annulus `1/2 ≤ ‖w‖`, both the composite of two reattachment maps and the reattachment
-map of the composed data after the radial reparametrization run along `K₁₂ i` at the direction of
-`w`. -/
+/-- On the annulus $`1/2 \le \|w\|`, both the composite of two reattachment maps and the
+reattachment map of the composed data after the radial reparametrization run along {lean}`K₁₂ i` at
+the direction of {lean}`w`. -/
 private theorem comp_cell_of_half_le (i : ι) (p : P) {w : TopCat.disk.{u} (k i)}
     (hw₂ : 1 / 2 ≤ ‖w.down.val‖) :
     fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h₀₁ hh₀₁ K₀₁ hK₀₁
@@ -222,9 +229,9 @@ private theorem comp_cell_of_half_le (i : ι) (p : P) {w : TopCat.disk.{u} (k i)
     ring)]
 
 include he₁₂ hh hK in
-/-- On the `i`-th cell, the composite of two reattachment maps is the reattachment map of the
-composed data after the radial reparametrization `TauCeti.TopCat.composeRadialHomotopy` at time
-`0`. -/
+/-- On the {lean}`i`-th cell, the composite of two reattachment maps is the reattachment map of the
+composed data after the radial reparametrization {name}`TauCeti.TopCat.composeRadialHomotopy` at
+time $`0`. -/
 private theorem fiberwiseCellReattachment_fiberwiseCellReattachment_fiberwiseCellAttachmentCell
     (i : ι) (p : P) (w : TopCat.disk.{u} (k i)) :
     fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h₀₁ hh₀₁ K₀₁ hK₀₁
@@ -242,15 +249,16 @@ private theorem fiberwiseCellReattachment_fiberwiseCellReattachment_fiberwiseCel
       K₁₂ hK₁₂ K₀₂ hK₀₂ hK i p hw₂
 
 include he₁₂ hh hK in
-/-- **Fiberwise reattachment maps compose to the reattachment map of the composed data.** Let
-`E₁₂` be the fiberwise reattachment map of disc maps `h₁₂ i` and homotopies
-`K₁₂ i : χ₂ i ≃ χ₁ i ∘ (p, h₁₂ i)`, and `E₀₁` that of `h₀₁ i` and
-`K₀₁ i : χ₁ i ≃ χ₀ i ∘ (p, h₀₁ i)`.
-If each `h₁₂ i (p, ·)` is a linear isometry `e₁₂ i p` of the disc, then `E₀₁ ∘ E₁₂` is homotopic,
-relative to `P × A` and through maps over `P`, to the fiberwise reattachment map `E₀₂` of the
-composed disc maps `h₀₂ i (p, x) = h₀₁ i (p, h₁₂ i (p, x))` and of any homotopies `K₀₂ i` that
-agree on the boundary spheres `P × ∂D^{k i}` with the concatenations
-`K₁₂ i * K₀₁ i ∘ (p, h₁₂ i)`. No left homotopy inverse of a comparison map is needed. -/
+/-- *Fiberwise reattachment maps compose to the reattachment map of the composed data.* Let
+$`E_{12}` be the fiberwise reattachment map of disc maps $`h_{12} i` and homotopies
+$`K_{12} i : \chi_2 i \simeq \chi_1 i \circ (p, h_{12} i)`, and $`E_{01}` that of $`h_{01} i` and
+$`K_{01} i : \chi_1 i \simeq \chi_0 i \circ (p, h_{01} i)`. If each $`h_{12} i (p, \cdot)` is a
+linear isometry $`e_{12} i p` of the disc, then $`E_{01} \circ E_{12}` is homotopic, relative to
+$`P \times A` and through maps over {lean}`P`, to the fiberwise reattachment map $`E_{02}` of the
+composed disc maps $`h_{02} i (p, x) = h_{01} i (p, h_{12} i (p, x))` and of any homotopies
+$`K_{02} i` that agree on the boundary spheres $`P \times \partial D^{k i}` with the concatenations
+$`K_{12}(i) \cdot K_{01}(i) \circ (p, h_{12}(i))`. No left homotopy inverse of a comparison map is
+needed. -/
 theorem exists_homotopyRel_fiberwiseCellReattachment_comp_fiberwiseCellReattachment_of_eq_trans :
     ∃ G : (fiberwiseCellReattachment α₁ α₂ χ₁ χ₂ hχ₁ hχ₂ h₁₂ hh₁₂ K₁₂ hK₁₂ ≫
         fiberwiseCellReattachment α₀ α₁ χ₀ χ₁ hχ₀ hχ₁ h₀₁ hh₀₁ K₀₁ hK₀₁).hom.HomotopyRel

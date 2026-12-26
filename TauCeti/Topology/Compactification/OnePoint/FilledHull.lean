@@ -11,6 +11,9 @@ public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Topology.FilledHull
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded complementary components in the one-point compactification
@@ -19,24 +22,28 @@ For a closed set in a proper locally connected metric space, the closure of a bo
 complementary component in the one-point compactification adds only points of the closed set.
 Consequently a path avoiding the closed set cannot leave such a component, even through infinity.
 
-Conversely, in any homeomorphic model `Φ : OnePoint E ≃ₜ S` of the one-point compactification, a
-complementary component of `(Φ ∘ (↑)) '' K` that is disjoint from the component of `Φ ∞` and whose
-closure adds only points of `(Φ ∘ (↑)) '' K` has closure contained in `range (Φ ∘ (↑))`. When that
-component and the component of `Φ ∞` cover `((Φ ∘ (↑)) '' K)ᶜ`, the component pulls back to the
-bounded inside `filledHull K \ K`, and when its closure equals the union with `(Φ ∘ (↑)) '' K`, its
-closure pulls back to `filledHull K`.
+Conversely, in any homeomorphic model $`\Phi` a homeomorphism from $`\operatorname{OnePoint}(E)` to
+$`S` of the one-point compactification, a complementary component of $`(\Phi \circ {\uparrow})(K)`
+that is disjoint from the component of $`\Phi \infty` and whose closure adds only points of
+$`(\Phi \circ {\uparrow})(K)` has closure contained in
+$`\operatorname{range}(\Phi \circ {\uparrow})`. When that component and the component of
+$`\Phi \infty` cover $`((\Phi \circ {\uparrow})(K))^{c}`, the component pulls back to the bounded
+inside $`\operatorname{filledHull}(K) \setminus K`, and when its closure equals the union with
+$`(\Phi \circ {\uparrow})(K)`, its closure pulls back to $`\operatorname{filledHull}(K)`.
 
 ## Main results
 
-* `TauCeti.closure_image_coe_connectedComponentIn_subset` describes the closure of a bounded
-  complementary component in `OnePoint E`.
-* `TauCeti.not_joinedIn_compl_image_coe` separates the component from every other point by paths.
-* `TauCeti.closure_connectedComponentIn_subset_range_onePoint`: a complementary component disjoint
-  from the component of `Φ ∞` whose closure adds only points of `(Φ ∘ (↑)) '' K` has closure inside
-  `range (Φ ∘ (↑))`.
-* `TauCeti.preimage_connectedComponentIn_onePoint` and
-  `TauCeti.preimage_closure_connectedComponentIn_onePoint`: the complementary component missing
-  `Φ ∞` pulls back to `filledHull K \ K`, and its closure pulls back to `filledHull K`.
+* {forward}`TauCeti.closure_image_coe_connectedComponentIn_subset` describes the closure of a
+  bounded complementary component in {forward_lean}`OnePoint E`.
+* {forward}`TauCeti.not_joinedIn_compl_image_coe` separates the component from every other point by
+  paths.
+* {forward}`TauCeti.closure_connectedComponentIn_subset_range_onePoint`: a complementary component
+  disjoint from the component of $`\Phi \infty` whose closure adds only points of
+  $`(\Phi \circ {\uparrow})(K)` has closure inside $`\operatorname{range}(\Phi \circ {\uparrow})`.
+* {forward}`TauCeti.preimage_connectedComponentIn_onePoint` and
+  {forward}`TauCeti.preimage_closure_connectedComponentIn_onePoint`: the complementary component
+  missing $`\Phi \infty` pulls back to $`\operatorname{filledHull}(K) \setminus K`, and its closure
+  pulls back to $`\operatorname{filledHull}(K)`.
 -/
 
 public section
@@ -46,10 +53,11 @@ namespace TauCeti
 open Bornology Set Topology
 open scoped OnePoint
 
-/-- In a homeomorphic model `Φ : OnePoint E ≃ₜ S` of the one-point compactification, if a
-complementary component `U₀` of `(Φ ∘ (↑)) '' K` is disjoint from the component of `Φ ∞` and its
-closure adds only points of `(Φ ∘ (↑)) '' K`, then `closure U₀` misses `Φ ∞` and lies in
-`range (Φ ∘ (↑))`. -/
+/-- In a homeomorphic model {lean}`Φ : OnePoint E ≃ₜ S` of the one-point compactification, if a
+complementary component $`U_0` of {lean}`(Φ ∘ (↑)) '' K` is disjoint from the component of
+$`\Phi \infty` and its closure adds only points of {lean}`(Φ ∘ (↑)) '' K`, then
+$`\operatorname{closure}(U_0)` misses $`\Phi \infty` and lies in
+$`\operatorname{range}(\Phi \circ {\uparrow})`. -/
 theorem closure_connectedComponentIn_subset_range_onePoint {E S : Type*}
     [TopologicalSpace E] [TopologicalSpace S] {K : Set E} (Φ : OnePoint E ≃ₜ S) {q₀ : S}
     (hdisj : Disjoint (connectedComponentIn ((Φ ∘ ((↑) : E → OnePoint E)) '' K)ᶜ (Φ ∞))
@@ -73,7 +81,7 @@ theorem closure_connectedComponentIn_subset_range_onePoint {E S : Type*}
 variable {E : Type*} [MetricSpace E] [ProperSpace E] [LocallyConnectedSpace E]
 
 /-- In the one-point compactification, the closure of a bounded component of the complement
-of a closed set `K` adds only points of `K`. -/
+of a closed set {lean}`K` adds only points of {lean}`K`. -/
 theorem closure_image_coe_connectedComponentIn_subset {K : Set E} (hK : IsClosed K)
     {x : E} (hx : x ∈ filledHull K) :
     closure (((↑) : E → OnePoint E) '' connectedComponentIn Kᶜ x) ⊆
@@ -87,8 +95,8 @@ theorem closure_image_coe_connectedComponentIn_subset {K : Set E} (hK : IsClosed
   exact frontier_connectedComponentIn_subset_compl hK.isOpen_compl x
     ⟨hy, by rw [hK.isOpen_compl.connectedComponentIn.interior_eq]; exact hyD.1⟩ hyD.2
 
-/-- A point of the one-point compactification outside the image of a bounded complementary
-component of a closed set `K` cannot be joined to it by a path avoiding the image of `K`. -/
+/-- A point of the one-point compactification outside the image of a bounded complementary component
+of a closed set {lean}`K` cannot be joined to it by a path avoiding the image of {lean}`K`. -/
 theorem not_joinedIn_compl_image_coe {K : Set E} (hK : IsClosed K) {x : E}
     (hx : x ∈ filledHull K \ K) {w : OnePoint E}
     (hw : w ∉ ((↑) : E → OnePoint E) '' connectedComponentIn Kᶜ x) :
@@ -105,10 +113,11 @@ theorem not_joinedIn_compl_image_coe {K : Set E} (hK : IsClosed K) {x : E}
     · exact ⟨y, hy, hyt⟩
     · exact absurd ⟨y, hy, hyt⟩ (h.somePath_mem t)
 
-/-- In a homeomorphic model `Φ : OnePoint E ≃ₜ S` of the one-point compactification of a proper
-locally connected metric space `E`, if the complement of `(Φ ∘ (↑)) '' K` for a closed set `K`
-splits into the component of `Φ ∞` and a disjoint component `U₀` whose closure adds only points of
-`(Φ ∘ (↑)) '' K`, then `U₀` pulls back to `filledHull K \ K`. -/
+/-- In a homeomorphic model {lean}`Φ : OnePoint E ≃ₜ S` of the one-point compactification of a
+proper locally connected metric space {lean}`E`, if the complement of {lean}`(Φ ∘ (↑)) '' K` for a
+closed set {lean}`K` splits into the component of $`\Phi \infty` and a disjoint component $`U_0`
+whose closure adds only points of {lean}`(Φ ∘ (↑)) '' K`, then $`U_0` pulls back to
+{lean}`filledHull K \ K`. -/
 theorem preimage_connectedComponentIn_onePoint {S : Type*} [TopologicalSpace S]
     {K : Set E} (hK : IsClosed K) (Φ : OnePoint E ≃ₜ S) {q₀ : S}
     (hdisj : Disjoint (connectedComponentIn ((Φ ∘ ((↑) : E → OnePoint E)) '' K)ᶜ (Φ ∞))
@@ -160,9 +169,9 @@ theorem preimage_connectedComponentIn_onePoint {S : Type*} [TopologicalSpace S]
     obtain ⟨_, ⟨y, _, hy⟩, hΦ⟩ := hsub (mem_connectedComponentIn hinf)
     exact OnePoint.coe_ne_infty y (hy.trans (Φ.injective hΦ))
 
-/-- Under the hypotheses of `TauCeti.preimage_connectedComponentIn_onePoint`, when the closure of
-the complementary component `U₀` equals `U₀ ∪ (Φ ∘ (↑)) '' K`, its closure pulls back to
-`filledHull K`. -/
+/-- Under the hypotheses of {name}`TauCeti.preimage_connectedComponentIn_onePoint`, when the closure
+of the complementary component $`U_0` equals $`U_0 \cup (\Phi \circ {\uparrow})(K)`, its closure
+pulls back to {lean}`filledHull K`. -/
 theorem preimage_closure_connectedComponentIn_onePoint {S : Type*} [TopologicalSpace S]
     {K : Set E} (hK : IsClosed K) (Φ : OnePoint E ≃ₜ S) {q₀ : S}
     (hdisj : Disjoint (connectedComponentIn ((Φ ∘ ((↑) : E → OnePoint E)) '' K)ᶜ (Φ ∞))

@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of slice maps of proper actions, and slice charts of orbit spaces
 
-Let a topological group `G` act on a space `X`, let `σ : S → X` be a map from a space of slice
-parameters, and consider the **slice map** `(g, s) ↦ g • σ s : G × S → X`. In the proof of the
-quotient manifold theorem for a free proper action, one first finds a slice through `σ s₀` for
-which this map is a local diffeomorphism near `(1, s₀)`. Properness then upgrades this to
-injectivity on the whole tube `G × U` over a smaller neighbourhood `U` of `s₀`. This file proves
-that properness step. It is purely topological.
+Let a topological group $`G` act on a space $`X`, let $`\sigma : S \to X` be a map from a space of
+slice parameters, and consider the *slice map*
+$`(g, s) \mapsto g \cdot \sigma s : G \times S \to X`. In the proof of the quotient manifold theorem
+for a free proper action, one first finds a slice through $`\sigma s_0` for which this map is a
+local diffeomorphism near $`(1, s_0)`. Properness then upgrades this to injectivity on the whole
+tube $`G \times U` over a smaller neighbourhood $`U` of $`s_0`. This file proves that properness
+step. It is purely topological.
 
-The main result is `ProperSMul.exists_mem_nhds_injOn_smul_slice`: if `σ` is continuous at `s₀`,
-the point `σ s₀` has trivial stabilizer, and the slice map is injective near `(1, s₀)`, then it is
-injective on `G × U` for some neighbourhood `U` of `s₀`. Combined with
-`MulAction.injOn_smul_univ_prod_iff`, this makes the quotient chart `s ↦ ⟦σ s⟧ : U → X ⧸ G`
-injective.
+The main result is {forward}`ProperSMul.exists_mem_nhds_injOn_smul_slice`: if $`\sigma` is
+continuous at $`s_0`, the point $`\sigma s_0` has trivial stabilizer, and the slice map is injective
+near $`(1, s_0)`, then it is injective on $`G \times U` for some neighbourhood $`U` of $`s_0`.
+Combined with
+{name (scope := "TauCeti.GroupTheory.GroupAction.Free")}`MulAction.injOn_smul_univ_prod_iff`, this
+makes the quotient chart $`s \mapsto [\sigma(s)] : U \to X / G` injective.
 
-The proof uses `ProperSMul.mem_nhdsSet_stabilizer_iff`: for a proper action, the elements moving
-a small neighbourhood of `σ s₀` to meet itself lie in any prescribed neighbourhood of the trivial
-stabilizer. So if `g • σ s = g' • σ s'` with `s, s'` near `s₀`, then `g'⁻¹ * g` moves a point near
-`σ s₀` to a point near `σ s₀`, so it lies near `1`. Then local injectivity gives `g = g'` and
-`s = s'`.
+The proof uses {name}`ProperSMul.mem_nhdsSet_stabilizer_iff`: for a proper action, the elements
+moving a small neighbourhood of $`\sigma s_0` to meet itself lie in any prescribed neighbourhood of
+the trivial stabilizer. So if $`g \cdot \sigma s = g' \cdot \sigma s'` with $`s, s'` near $`s_0`,
+then $`g'^{-1} \cdot g` moves a point near $`\sigma s_0` to a point near $`\sigma s_0`, so it lies
+near $`1`. Then local injectivity gives $`g = g'` and $`s = s'`.
 
-When the stabilizer `K` of `σ s₀` is finite but not trivial, as for a locally free proper action,
-the slice map is no longer injective on tubes, but it is injective modulo `K`. Suppose that `K` acts
-on the slice parameters near `s₀`, by maps `ρ k` fixing `s₀` with `σ (ρ k s) = k • σ s`. Then
-`ProperSMul.exists_mem_nhds_smul_slice_eq_iff` gives a neighbourhood `U` of `s₀` such that, for
-`s, s' ∈ U`, an element `g` carries `σ s` to `σ s'` exactly when `g ∈ K` and `ρ g s = s'`. The
-proof is the same, with the neighbourhood `V K` of `K` in place of a neighbourhood of `1`: if
-`g • σ s = σ s'`, then `g k⁻¹ ∈ V` for some `k ∈ K`, and `g k⁻¹` carries `σ (ρ k s) = k • σ s` to
-`σ s'`, so local injectivity gives `g = k` and `ρ k s = s'`. Every element of `K` is retained,
-including those acting trivially near `σ s₀`.
+When the stabilizer $`K` of $`\sigma s_0` is finite but not trivial, as for a locally free proper
+action, the slice map is no longer injective on tubes, but it is injective modulo $`K`. Suppose that
+$`K` acts on the slice parameters near $`s_0`, by maps $`\rho k` fixing $`s_0` with
+$`\sigma(\rho(k, s)) = k \cdot \sigma(s)`. Then
+{forward}`ProperSMul.exists_mem_nhds_smul_slice_eq_iff` gives a neighbourhood $`U` of $`s_0` such
+that, for $`s, s' \in U`, an element $`g` carries $`\sigma s` to $`\sigma s'` exactly when
+$`g \in K` and $`\rho g s = s'`. The proof is the same, with the neighbourhood $`V K` of $`K` in
+place of a neighbourhood of $`1`: if $`g \cdot \sigma s = \sigma s'`, then $`g k^{-1} \in V` for
+some $`k \in K`, and $`g k^{-1}` carries $`\sigma(\rho(k, s)) = k \cdot \sigma(s)` to $`\sigma s'`,
+so local injectivity gives $`g = k` and $`\rho k s = s'`. Every element of $`K` is retained,
+including those acting trivially near $`\sigma s_0`.
 
-In infinite dimensions, as in gauge theory, a slice through `x` is often cut out by a gauge
-condition, and the analysis supplies a continuous gauge `γ` near `x` moving each point into the
-slice `S`, unique near `1`, rather than a local diffeomorphism of the slice map. For a proper
-action with trivial stabilizer at `x` this already gives the quotient chart:
-`ProperSMul.exists_isOpen_isOpenEmbedding_quotientMk_inter` shows that `y ↦ [y]` is an open
-embedding of `V ∩ S` into `X ⧸ G` for an open neighbourhood `V` of `x`. Properness forces a group
-element carrying a point of `S` near `x` to another such point to lie near `1`, so it is `1`; and
-`y ↦ γ y • y` fixes `S` near `x`, so the orbits through an open part of the slice pull back to an
-open set of `X`.
+In infinite dimensions, as in gauge theory, a slice through $`x` is often cut out by a gauge
+condition, and the analysis supplies a continuous gauge $`\gamma` near $`x` moving each point into
+the slice $`S`, unique near $`1`, rather than a local diffeomorphism of the slice map. For a proper
+action with trivial stabilizer at $`x` this already gives the quotient chart:
+{forward}`ProperSMul.exists_isOpen_isOpenEmbedding_quotientMk_inter` shows that $`y \mapsto [y]` is
+an open embedding of $`V \cap S` into $`X / G` for an open neighbourhood $`V` of $`x`. Properness
+forces a group element carrying a point of $`S` near $`x` to another such point to lie near $`1`, so
+it is $`1`; and $`y \mapsto \gamma y \cdot y` fixes $`S` near $`x`, so the orbits through an open
+part of the slice pull back to an open set of $`X`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, proof of
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, proof of
   Theorem 21.10 (the quotient manifold theorem), the injectivity step.
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   proof of Theorem 1.21.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.1, for slices of gauge group actions.
 -/
 
@@ -69,14 +76,14 @@ namespace ProperSMul
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace G] [TopologicalSpace X]
   [ProperSMul G X]
 
-/-- **Slice maps of free proper actions are injective on small tubes.** Let `σ : S → X` be
-continuous at `s₀`, with `σ s₀` a point of trivial stabilizer. If `(g, s) ↦ g • σ s` is injective
-on a neighbourhood of `(1, s₀)`, then it is injective on `G × U` for some neighbourhood `U` of
-`s₀`. -/
-@[to_additive /-- **Slice maps of free proper additive actions are injective on small tubes.** Let
-`σ : S → X` be continuous at `s₀`, with `σ s₀` a point of trivial stabilizer. If
-`(g, s) ↦ g +ᵥ σ s` is injective on a neighbourhood of `(0, s₀)`, then it is injective on `G × U`
-for some neighbourhood `U` of `s₀`. -/]
+/-- *Slice maps of free proper actions are injective on small tubes.* Let $`\sigma : S \to X` be
+continuous at {lean}`s₀`, with {lean}`σ s₀` a point of trivial stabilizer. If
+$`(g, s) \mapsto g \cdot \sigma s` is injective on a neighbourhood of $`(1, s_0)`, then it is
+injective on $`G \times U` for some neighbourhood $`U` of {lean}`s₀`. -/
+@[to_additive /-- *Slice maps of free proper additive actions are injective on small tubes.* Let
+$`\sigma : S \to X` be continuous at {lean}`s₀`, with {lean}`σ s₀` a point of trivial stabilizer. If
+$`(g, s) \mapsto g +_v \sigma(s)` is injective on a neighbourhood of $`(0, s_0)`, then it is
+injective on $`G \times U` for some neighbourhood $`U` of {lean}`s₀`. -/]
 theorem exists_mem_nhds_injOn_smul_slice {S : Type*} [TopologicalSpace S] {σ : S → X} {s₀ : S}
     (hσ : ContinuousAt σ s₀) (hfree : MulAction.stabilizer G (σ s₀) = ⊥) {N : Set (G × S)}
     (hN : N ∈ 𝓝 ((1 : G), s₀)) (hinj : InjOn (fun p : G × S ↦ p.1 • σ p.2) N) :
@@ -96,18 +103,20 @@ theorem exists_mem_nhds_injOn_smul_slice {S : Type*} [TopologicalSpace S] {σ : 
   obtain ⟨hg, rfl⟩ := Prod.ext_iff.mp h
   rw [inv_mul_eq_one.mp hg]
 
-/-- **Slice maps of proper actions are injective modulo a finite stabilizer.** Let `σ : S → X` be
-continuous at `s₀`, let the stabilizer `K` of `σ s₀` be finite, and let each `k ∈ K` act on slice
-parameters near `s₀` by a map `ρ k` with `ρ k s → s₀` as `s → s₀` and `σ (ρ k s) = k • σ s` for
-`s` near `s₀`. If `(g, s) ↦ g • σ s` is injective on a neighbourhood of `(1, s₀)`, then on some
-neighbourhood `U` of `s₀` an element `g` carries `σ s` to `σ s'`, for `s, s' ∈ U`, exactly when
-`g ∈ K` and `ρ g s = s'`. -/
-@[to_additive /-- **Slice maps of proper additive actions are injective modulo a finite
-stabilizer.** Let `σ : S → X` be continuous at `s₀`, let the stabilizer `K` of `σ s₀` be finite,
-and let each `k ∈ K` act on slice parameters near `s₀` by a map `ρ k` with `ρ k s → s₀` as
-`s → s₀` and `σ (ρ k s) = k +ᵥ σ s` for `s` near `s₀`. If `(g, s) ↦ g +ᵥ σ s` is injective on a
-neighbourhood of `(0, s₀)`, then on some neighbourhood `U` of `s₀` an element `g` carries `σ s` to
-`σ s'`, for `s, s' ∈ U`, exactly when `g ∈ K` and `ρ g s = s'`. -/]
+/-- *Slice maps of proper actions are injective modulo a finite stabilizer.* Let $`\sigma : S \to X`
+be continuous at {lean}`s₀`, let the stabilizer $`K` of {lean}`σ s₀` be finite, and let each
+$`k \in K` act on slice parameters near {lean}`s₀` by a map $`\rho k` with $`\rho k s \to s_0` as
+$`s \to s_0` and $`\sigma(\rho(k, s)) = k \cdot \sigma(s)` for $`s` near {lean}`s₀`. If
+$`(g, s) \mapsto g \cdot \sigma s` is injective on a neighbourhood of $`(1, s_0)`, then on some
+neighbourhood $`U` of {lean}`s₀` an element $`g` carries $`\sigma s` to $`\sigma s'`, for
+$`s, s' \in U`, exactly when $`g \in K` and $`\rho g s = s'`. -/
+@[to_additive /-- *Slice maps of proper additive actions are injective modulo a finite stabilizer.*
+Let $`\sigma : S \to X` be continuous at {lean}`s₀`, let the stabilizer $`K` of {lean}`σ s₀` be
+finite, and let each $`k \in K` act on slice parameters near {lean}`s₀` by a map $`\rho k` with
+$`\rho k s \to s_0` as $`s \to s_0` and $`\sigma(\rho(k, s)) = k +_v \sigma(s)` for $`s` near
+{lean}`s₀`. If $`(g, s) \mapsto g +_v \sigma(s)` is injective on a neighbourhood of $`(0, s_0)`,
+then on some neighbourhood $`U` of {lean}`s₀` an element $`g` carries $`\sigma s` to $`\sigma s'`,
+for $`s, s' \in U`, exactly when $`g \in K` and $`\rho g s = s'`. -/]
 theorem exists_mem_nhds_smul_slice_eq_iff [ContinuousMul G] {S : Type*} [TopologicalSpace S]
     {σ : S → X} {s₀ : S} (hσ : ContinuousAt σ s₀)
     (hK : (MulAction.stabilizer G (σ s₀) : Set G).Finite)
@@ -144,20 +153,22 @@ theorem exists_mem_nhds_smul_slice_eq_iff [ContinuousMul G] {S : Type*} [Topolog
   obtain rfl : g = k := mul_inv_eq_one.mp hg
   exact ⟨hk, hρs⟩
 
-/-- **Slices cut out by a gauge condition chart the orbit space.** Let `G` act properly on `X`, let
-`x` be a point of trivial stabilizer, and let `S` be a set, the slice. Suppose that near `x` every
-point is moved into `S` by a continuous choice of group element: on a neighbourhood `U` of `x`
-there is `γ`, continuous on `U` with `γ x = 1`, such that `γ y • y ∈ S` for `y ∈ U`. Suppose also
-that near `1` no element other than `1` moves a point of `S ∩ U` into `S`. Then there is an open
-neighbourhood `V ⊆ U` of `x` such that `y ↦ [y]` is an open embedding of `V ∩ S` into the orbit
-space `X ⧸ G`. -/
-@[to_additive /-- **Slices cut out by a gauge condition chart the orbit space.** Let `G` act
-properly on `X`, let `x` be a point of trivial stabilizer, and let `S` be a set, the slice.
-Suppose that near `x` every point is moved into `S` by a continuous choice of group element: on a
-neighbourhood `U` of `x` there is `γ`, continuous on `U` with `γ x = 0`, such that `γ y +ᵥ y ∈ S`
-for `y ∈ U`. Suppose also that near `0` no element other than `0` moves a point of `S ∩ U` into
-`S`. Then there is an open neighbourhood `V ⊆ U` of `x` such that `y ↦ [y]` is an open embedding
-of `V ∩ S` into the orbit space `X ⧸ G`. -/]
+/-- *Slices cut out by a gauge condition chart the orbit space.* Let {lean}`G` act properly on
+{lean}`X`, let {lean}`x` be a point of trivial stabilizer, and let {lean}`S` be a set, the slice.
+Suppose that near {lean}`x` every point is moved into {lean}`S` by a continuous choice of group
+element: on a neighbourhood {lean}`U` of {lean}`x` there is {lean}`γ`, continuous on {lean}`U` with
+{lean}`γ x = 1`, such that $`\gamma y \cdot y \in S` for $`y \in U`. Suppose also that near $`1` no
+element other than $`1` moves a point of $`S \cap U` into {lean}`S`. Then there is an open
+neighbourhood $`V \subseteq U` of {lean}`x` such that $`y \mapsto [y]` is an open embedding of
+$`V \cap S` into the orbit space $`X / G`. -/
+@[to_additive /-- *Slices cut out by a gauge condition chart the orbit space.* Let {lean}`G` act
+properly on {lean}`X`, let {lean}`x` be a point of trivial stabilizer, and let {lean}`S` be a set,
+the slice. Suppose that near {lean}`x` every point is moved into {lean}`S` by a continuous choice of
+group element: on a neighbourhood {lean}`U` of {lean}`x` there is {lean}`γ`, continuous on {lean}`U`
+with {lean}`γ x = 0`, such that $`\gamma(y) +_v y \in S` for $`y \in U`. Suppose also that near $`0`
+no element other than $`0` moves a point of $`S \cap U` into {lean}`S`. Then there is an open
+neighbourhood $`V \subseteq U` of {lean}`x` such that $`y \mapsto [y]` is an open embedding of
+$`V \cap S` into the orbit space $`X / G`. -/]
 theorem exists_isOpen_isOpenEmbedding_quotientMk_inter {S U : Set X} {x : X}
     (hfree : MulAction.stabilizer G x = ⊥) (hU : U ∈ 𝓝 x) {γ : X → G} (hγ : ContinuousOn γ U)
     (hγx : γ x = 1) (hγS : ∀ y ∈ U, γ y • y ∈ S) {N : Set G} (hN : N ∈ 𝓝 1)

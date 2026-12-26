@@ -13,71 +13,89 @@ import TauCeti.Algebra.Quaternion.NormForm
 import TauCeti.Analysis.Quaternion.Basic
 import TauCeti.Topology.Algebra.GroupAction.Transitive
 import TauCeti.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first-column fibration `Sp(n) → Sp(n + 1) → S^(4n + 3)`
+# The first-column fibration $`\operatorname{Sp}(n) \to \operatorname{Sp}(n + 1) \to S^{4n + 3}`
 
-The compact symplectic group `Sp(n + 1) = unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)` acts
-continuously and transitively by isometries on the unit sphere `S^(4n + 3)` of the quaternionic
-coordinate space `ℍⁿ⁺¹ = PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)`
-(`TauCeti.Analysis.Quaternion.UnitaryMatrix`). Evaluating this action at the first
-standard basis vector `e₀` gives the **first-column projection**
-`TauCeti.quaternionUnitaryFirstColumn : Sp(n + 1) → S^(4n + 3)`, `A ↦ A e₀`.
+The compact symplectic group $`\operatorname{Sp}(n + 1)` =
+{forward_lean}`unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)` acts continuously and transitively by
+isometries on the unit sphere $`S^{4n + 3}` of the quaternionic coordinate space $`\mathbb{H}^{n+1}`
+= {forward_lean}`PiLp 2 (fun _ : Fin (n + 1) ↦ ℍ)`
+({module}`TauCeti.Analysis.Quaternion.UnitaryMatrix`). Evaluating this action at the first standard
+basis vector $`e_0` gives the *first-column projection*
+{forward}`TauCeti.quaternionUnitaryFirstColumn` : $`\operatorname{Sp}(n + 1) \to S^{4n + 3}`,
+$`A \mapsto A e_0`.
 
-The stabilizer of `e₀` consists of the quaternionic unitary matrices whose column `0` is `e₀`;
-by `Matrix.mem_range_unitaryOneBlockSucc_iff`, this subgroup is the image of the block-diagonal
-embedding `Matrix.unitaryOneBlockSucc ℍ n : Sp(n) →* Sp(n + 1)`, `B ↦ diag(1, B)`. Since
-`Sp(n + 1)` is compact and `S^(4n + 3)` is Hausdorff, the orbit map induces an `Sp(n + 1)`-
-equivariant homeomorphism
-`Sp(n + 1) ⧸ (Matrix.unitaryOneBlockSucc ℍ n).range ≃ₜ S^(4n + 3)`
-(`TauCeti.quaternionUnitarySphereQuotientHomeomorph`), while
-`TauCeti.quaternionUnitaryFirstColumnFiberHomeomorph` identifies the fibre over `e₀` with `Sp(n)`.
+The stabilizer of $`e_0` consists of the quaternionic unitary matrices whose column $`0` is $`e_0`;
+by {name}`Matrix.mem_range_unitaryOneBlockSucc_iff`, this subgroup is the image of the
+block-diagonal embedding {name}`Matrix.unitaryOneBlockSucc` (at $`\mathbb{H}` and $`n`), a monoid
+homomorphism $`\operatorname{Sp}(n) \to_{*} \operatorname{Sp}(n + 1)`,
+$`B \mapsto \operatorname{diag}(1, B)`. Since $`\operatorname{Sp}(n + 1)` is compact and
+$`S^{4n + 3}` is Hausdorff, the orbit map induces an $`\operatorname{Sp}(n + 1)`- equivariant
+homeomorphism
+$`\operatorname{Sp}(n + 1) / \operatorname{range}(\operatorname{unitaryOneBlockSucc}(\mathbb{H}, n)) \simeq_{t} S^{4n + 3}`
+({forward}`TauCeti.quaternionUnitarySphereQuotientHomeomorph`), while
+{forward}`TauCeti.quaternionUnitaryFirstColumnFiberHomeomorph` identifies the fibre over $`e_0` with
+$`\operatorname{Sp}(n)`.
 
-To prove that `quaternionUnitaryFirstColumn` is locally trivial with fibre `Sp(n)` — and hence a
-Serre fibration (`TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`) — we construct an
-explicit continuous local section over the open set `U = {x ∈ S^(4n + 3) | x₀ ≠ 0}` containing
-`e₀`:
-* for `x ∈ U`, the unit quaternion `u(x) = ‖x₀‖⁻¹ • star x₀` rotates `x` on the right to the unit
-  vector `y(x) = x <• u(x)` whose `0`-th coordinate is the positive real number `‖x₀‖`;
-* the quaternionic Householder reflection `H(x) = TauCeti.quaternionHouseholder 0 (-y(x))` has
-  `(-y(x))₀ = -‖x₀‖ < 1`, so it is continuous and unitary on all of `U` and satisfies
-  `H(x) e₀ = -y(x)`;
-* multiplying on the right by the block-diagonal unitary matrix `diag(-star (u(x)), 1)` sends `e₀`
-  to `(-y(x)) <• (-star (u(x))) = x`, depends continuously on `x ∈ U`, and evaluates to `1` at
-  `e₀`.
+To prove that {forward (full := TauCeti.quaternionUnitaryFirstColumn)}`quaternionUnitaryFirstColumn`
+is locally trivial with fibre $`\operatorname{Sp}(n)` — and hence a Serre fibration
+({forward}`TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`) — we construct an explicit
+continuous local section over the open set $`U = \{x \in S^{4n + 3} \mid x_0 \ne 0\}` containing
+$`e_0`:
+* for $`x \in U`, the unit quaternion $`u(x) = \|x_0\|^{-1} \cdot \operatorname{star}(x_0)` rotates
+  $`x` on the right to the unit vector $`y(x) = x <\cdot u(x)` whose $`0`-th coordinate is the
+  positive real number $`\|x_0\|`;
+* the quaternionic Householder reflection $`H(x)` = {name}`TauCeti.quaternionHouseholder` applied to
+  $`0` and $`-y(x)` has $`(-y(x))_0 = -\|x_0\| < 1`, so it is continuous and unitary on all of $`U`
+  and satisfies $`H(x) e_0 = -y(x)`;
+* multiplying on the right by the block-diagonal unitary matrix
+  $`\operatorname{diag}(-\operatorname{star}(u(x)), 1)` sends $`e_0` to
+  $`(-y(x)) <\cdot (-\operatorname{star}(u(x))) = x`, depends continuously on $`x \in U`, and
+  evaluates to $`1` at $`e_0`.
 
-Translating this section by the transitive action of `Sp(n + 1)` yields local product charts with
-fibre `Sp(n)` around every point of `S^(4n + 3)`
-(`TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`).
+Translating this section by the transitive action of $`\operatorname{Sp}(n + 1)` yields local
+product charts with fibre $`\operatorname{Sp}(n)` around every point of $`S^{4n + 3}`
+({forward}`TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`).
 
 ## Main definitions
 
-* `TauCeti.quaternionUnitaryFirstColumn`: the first-column projection
-  `Sp(n + 1) → S^(4n + 3)`, `A ↦ A e₀`.
-* `TauCeti.quaternionUnitarySphereQuotientHomeomorph`: the homogeneous-space homeomorphism
-  `Sp(n + 1) ⧸ Sp(n) ≃ₜ S^(4n + 3)`.
-* `TauCeti.quaternionUnitaryFirstColumnFiberHomeomorph`: the homeomorphism identifying `Sp(n)` with
-  the fibre of `quaternionUnitaryFirstColumn` over `e₀`.
+* {forward}`TauCeti.quaternionUnitaryFirstColumn`: the first-column projection
+  $`\operatorname{Sp}(n + 1) \to S^{4n + 3}`, $`A \mapsto A e_0`.
+* {forward}`TauCeti.quaternionUnitarySphereQuotientHomeomorph`: the homogeneous-space homeomorphism
+  $`\operatorname{Sp}(n + 1) / \operatorname{Sp}(n) \simeq_{t} S^{4n + 3}`.
+* {forward}`TauCeti.quaternionUnitaryFirstColumnFiberHomeomorph`: the homeomorphism identifying
+  $`\operatorname{Sp}(n)` with the fibre of
+  {forward (full := TauCeti.quaternionUnitaryFirstColumn)}`quaternionUnitaryFirstColumn` over
+  $`e_0`.
 
 ## Main results
 
-* `TauCeti.exists_quaternionUnitaryFirstColumn_localSection`: existence of a normalized continuous
-  local section of `quaternionUnitaryFirstColumn` on an open neighborhood of `e₀`.
-* `TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`: local trivializations of
-  `quaternionUnitaryFirstColumn` with fibre `Sp(n)` around every point of `S^(4n + 3)`.
-* `TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`: the first-column projection
-  `Sp(n + 1) → S^(4n + 3)` is a Serre fibration.
+* {forward}`TauCeti.exists_quaternionUnitaryFirstColumn_localSection`: existence of a normalized
+  continuous local section of
+  {forward (full := TauCeti.quaternionUnitaryFirstColumn)}`quaternionUnitaryFirstColumn` on an open
+  neighborhood of $`e_0`.
+* {forward}`TauCeti.exists_trivialization_quaternionUnitaryFirstColumn`: local trivializations of
+  {forward (full := TauCeti.quaternionUnitaryFirstColumn)}`quaternionUnitaryFirstColumn` with fibre
+  $`\operatorname{Sp}(n)` around every point of $`S^{4n + 3}`.
+* {forward}`TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations`: the first-column projection
+  $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is a Serre fibration.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.4 and §7.6
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.4 and §7.6
   (coset spaces and sphere fibrations of the classical symplectic groups).
-* C. Chevalley, *Theory of Lie Groups I*, Princeton University Press, 1946, Chapter I, §§VII–IX.
-* The coset-bundle trivialization layout follows the unitary Stiefel fibration over `RCLike 𝕜`
-  (using Gram–Schmidt local sections) in `TauCeti.Topology.Grassmannian.StiefelFibration.Unitary`,
-  the homogeneous-space quotient follows the homogeneous model of `ℍPⁿ` in
-  `TauCeti.Topology.QuaternionicProjectiveSpace.Homogeneous`, and the quaternionic Householder
-  reflection uses `TauCeti.quaternionHouseholder` from `TauCeti.Analysis.Quaternion.UnitaryMatrix`.
+* C. Chevalley, _Theory of Lie Groups I_, Princeton University Press, 1946, Chapter I, §§VII–IX.
+* The coset-bundle trivialization layout follows the unitary Stiefel fibration over
+  {forward_lean}`RCLike 𝕜` (using Gram–Schmidt local sections) in
+  {module -checked}`TauCeti.Topology.Grassmannian.StiefelFibration.Unitary`, the homogeneous-space
+  quotient follows the homogeneous model of $`\mathbb{H}P^n` in
+  {module -checked}`TauCeti.Topology.QuaternionicProjectiveSpace.Homogeneous`, and the quaternionic
+  Householder reflection uses {name}`TauCeti.quaternionHouseholder` from
+  {module}`TauCeti.Analysis.Quaternion.UnitaryMatrix`.
 -/
 
 public section
@@ -96,8 +114,9 @@ section Projection
 variable {n : ℕ}
 
 variable (n) in
-/-- **The first-column projection `Sp(n + 1) → S^(4n + 3)`**, sending a quaternionic unitary matrix
-`A` to `A e₀`, its column `0` viewed as a unit vector in `ℍⁿ⁺¹`. -/
+/-- *The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}`*, sending a quaternionic
+unitary matrix {lean}`A` to $`A e_0`, its column $`0` viewed as a unit vector in
+$`\mathbb{H}^{n+1}`. -/
 def quaternionUnitaryFirstColumn
     (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)) :
     sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1 :=
@@ -127,15 +146,15 @@ theorem coe_quaternionUnitaryFirstColumn
   simp [quaternionUnitaryFirstColumn]
 
 variable (n) in
-/-- The first-column projection `Sp(n + 1) → S^(4n + 3)` is continuous. -/
+/-- The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is continuous. -/
 @[fun_prop]
 theorem continuous_quaternionUnitaryFirstColumn :
     Continuous (quaternionUnitaryFirstColumn n) :=
   continuous_id.smul continuous_const
 
 variable (n) in
-/-- The first-column projection `Sp(n + 1) → S^(4n + 3)` is surjective: every unit vector of
-`ℍⁿ⁺¹` is column `0` of some quaternionic unitary matrix. -/
+/-- The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is surjective: every unit
+vector of $`\mathbb{H}^{n+1}` is column $`0` of some quaternionic unitary matrix. -/
 theorem surjective_quaternionUnitaryFirstColumn :
     Function.Surjective (quaternionUnitaryFirstColumn n) := fun b ↦ by
   obtain ⟨A, hA⟩ := MulAction.exists_smul_eq
@@ -149,8 +168,8 @@ theorem quaternionUnitaryFirstColumn_unitaryOneBlockSucc
       quaternionUnitaryFirstColumn n 1 :=
   Subtype.ext <| by simp
 
-/-- A quaternionic unitary matrix maps `e₀` to `e₀` if and only if it belongs to the block-diagonal
-subgroup `diag(1, Sp(n))`. -/
+/-- A quaternionic unitary matrix maps $`e_0` to $`e_0` if and only if it belongs to the
+block-diagonal subgroup $`\operatorname{diag}(1, \operatorname{Sp}(n))`. -/
 theorem quaternionUnitaryFirstColumn_eq_quaternionUnitaryFirstColumn_one_iff
     {A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)} :
     quaternionUnitaryFirstColumn n A = quaternionUnitaryFirstColumn n 1 ↔
@@ -159,8 +178,8 @@ theorem quaternionUnitaryFirstColumn_eq_quaternionUnitaryFirstColumn_one_iff
     Matrix.mem_range_unitaryOneBlockSucc_iff]
   exact ⟨congrArg WithLp.ofLp, congrArg (WithLp.toLp 2)⟩
 
-/-- The fibres of `quaternionUnitaryFirstColumn` are the left cosets of the block-diagonal subgroup
-`diag(1, Sp(n))`. -/
+/-- The fibres of {name}`quaternionUnitaryFirstColumn` are the left cosets of the block-diagonal
+subgroup $`\operatorname{diag}(1, \operatorname{Sp}(n))`. -/
 theorem quaternionUnitaryFirstColumn_eq_quaternionUnitaryFirstColumn_iff
     {A B : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ)} :
     quaternionUnitaryFirstColumn n A = quaternionUnitaryFirstColumn n B ↔
@@ -172,8 +191,8 @@ theorem quaternionUnitaryFirstColumn_eq_quaternionUnitaryFirstColumn_iff
   · rw [quaternionUnitaryFirstColumn_eq_smul_quaternionUnitaryFirstColumn_one, ← h, smul_inv_smul]
 
 variable (n) in
-/-- **The stabilizer of `e₀` in `Sp(n + 1)` is `Sp(n)`**: it equals the range of the block-diagonal
-embedding `B ↦ diag(1, B)`. -/
+/-- *The stabilizer of $`e_0` in $`\operatorname{Sp}(n + 1)` is $`\operatorname{Sp}(n)`*: it equals
+the range of the block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)`. -/
 theorem range_unitaryOneBlockSucc_eq_stabilizer_quaternionUnitaryFirstColumn_one :
     (Matrix.unitaryOneBlockSucc ℍ n).range =
       MulAction.stabilizer (unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ))
@@ -184,9 +203,10 @@ theorem range_unitaryOneBlockSucc_eq_stabilizer_quaternionUnitaryFirstColumn_one
     quaternionUnitaryFirstColumn_eq_quaternionUnitaryFirstColumn_one_iff]
 
 variable (n) in
-/-- **The quaternionic sphere is the homogeneous space `Sp(n + 1) / Sp(n)`**: the first-column map
-`A ↦ A e₀` induces a homeomorphism from the quotient of `Sp(n + 1)` by the block-diagonal subgroup
-`Sp(n)` onto `S^(4n + 3)`. -/
+/-- *The quaternionic sphere is the homogeneous space
+$`\operatorname{Sp}(n + 1) / \operatorname{Sp}(n)`*: the first-column map $`A \mapsto A e_0` induces
+a homeomorphism from the quotient of $`\operatorname{Sp}(n + 1)` by the block-diagonal subgroup
+$`\operatorname{Sp}(n)` onto $`S^{4n + 3}`. -/
 def quaternionUnitarySphereQuotientHomeomorph :
     unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ) ⧸ (Matrix.unitaryOneBlockSucc ℍ n).range ≃ₜ
       sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1 :=
@@ -204,8 +224,8 @@ theorem quaternionUnitarySphereQuotientHomeomorph_mk
     Homeomorph.Quotient.congrRight_mk, quotientStabilizerHomeomorph_mk,
     ← quaternionUnitaryFirstColumn_eq_smul_quaternionUnitaryFirstColumn_one]
 
-/-- The homeomorphism `Sp(n + 1) ⧸ Sp(n) ≃ₜ S^(4n + 3)` is equivariant for the left actions of
-`Sp(n + 1)`. -/
+/-- The homeomorphism $`\operatorname{Sp}(n + 1) / \operatorname{Sp}(n) \simeq_{t} S^{4n + 3}` is
+equivariant for the left actions of $`\operatorname{Sp}(n + 1)`. -/
 theorem quaternionUnitarySphereQuotientHomeomorph_smul
     (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ))
     (q : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ) ⧸
@@ -218,7 +238,8 @@ theorem quaternionUnitarySphereQuotientHomeomorph_smul
       quaternionUnitarySphereQuotientHomeomorph_mk, smul_eq_mul, quaternionUnitaryFirstColumn_mul]
 
 variable (n) in
-/-- The first-column projection `Sp(n + 1) → S^(4n + 3)` is a topological quotient map. -/
+/-- The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is a topological quotient
+map. -/
 theorem isQuotientMap_quaternionUnitaryFirstColumn :
     IsQuotientMap (quaternionUnitaryFirstColumn n) :=
   funext (quaternionUnitarySphereQuotientHomeomorph_mk (n := n)) ▸
@@ -226,8 +247,8 @@ theorem isQuotientMap_quaternionUnitaryFirstColumn :
       (QuotientGroup.isQuotientMap_mk _)
 
 variable (n) in
-/-- **The fibre of `quaternionUnitaryFirstColumn` over `e₀` is homeomorphic to `Sp(n)`** via the
-block-diagonal embedding `B ↦ diag(1, B)`. -/
+/-- *The fibre of {name}`quaternionUnitaryFirstColumn` over $`e_0` is homeomorphic to
+$`\operatorname{Sp}(n)`* via the block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)`. -/
 def quaternionUnitaryFirstColumnFiberHomeomorph :
     unitary (Matrix (Fin n) (Fin n) ℍ) ≃ₜ
       quaternionUnitaryFirstColumn n ⁻¹' {quaternionUnitaryFirstColumn n 1} :=
@@ -252,7 +273,8 @@ theorem unitaryOneBlockSucc_quaternionUnitaryFirstColumnFiberHomeomorph_symm_app
       ((quaternionUnitaryFirstColumnFiberHomeomorph n).symm A) = A := by
   rw [← coe_quaternionUnitaryFirstColumnFiberHomeomorph_apply, Homeomorph.apply_symm_apply]
 
-/-- The identity of `Sp(n)` corresponds to the identity of `Sp(n + 1)` in the fibre over `e₀`. -/
+/-- The identity of $`\operatorname{Sp}(n)` corresponds to the identity of
+$`\operatorname{Sp}(n + 1)` in the fibre over $`e_0`. -/
 @[simp]
 theorem quaternionUnitaryFirstColumnFiberHomeomorph_one :
     quaternionUnitaryFirstColumnFiberHomeomorph n 1 = ⟨1, rfl⟩ :=
@@ -266,7 +288,8 @@ section LocalSection
 
 variable {n : ℕ}
 
-/-- The open domain `{x ∈ S^(4n + 3) | x₀ ≠ 0}` of the Householder local section around `e₀`. -/
+/-- The open domain $`\{x \in S^{4n + 3} \mid x_0 \ne 0\}` of the Householder local section around
+$`e_0`. -/
 private def firstColumnSectionDomain (n : ℕ) :
     Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :=
   {x | WithLp.ofLp (x : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 0 ≠ 0}
@@ -290,8 +313,8 @@ private theorem firstColumnCoord0_one :
     firstColumnCoord0 (quaternionUnitaryFirstColumn n 1) = 1 := by
   simp [firstColumnCoord0]
 
-/-- The unit quaternion `‖x₀‖⁻¹ • star x₀` rotating `x₀` to the positive real axis on
-`firstColumnSectionDomain`. -/
+/-- The unit quaternion $`\|x_0\|^{-1} \cdot \operatorname{star}(x_0)` rotating $`x_0` to the
+positive real axis on {name}`firstColumnSectionDomain`. -/
 private def firstColumnPhase (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) : ℍ :=
   (‖firstColumnCoord0 x‖⁻¹ : ℝ) • star (firstColumnCoord0 x)
 
@@ -312,7 +335,7 @@ private theorem neg_star_firstColumnPhase_mem_unitary
   rw [mem_unitary_iff_normSq_eq_one, normSq_neg, normSq_star, firstColumnPhase]
   exact Quaternion.normSq_inv_norm_smul_star hx
 
-/-- The phase-aligned unit vector `y(x) = x <• u(x)` whose `0`-th coordinate is `‖x₀‖`. -/
+/-- The phase-aligned unit vector $`y(x) = x <\cdot u(x)` whose $`0`-th coordinate is $`\|x_0\|`. -/
 private def firstColumnAligned
     (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) : Fin (n + 1) → ℍ :=
   WithLp.ofLp (x : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) <• firstColumnPhase x
@@ -344,7 +367,8 @@ private theorem star_dotProduct_firstColumnAligned
   simpa [firstColumnAligned, hnorm] using
     star_dotProduct_self_ofLp ((x : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) <• firstColumnPhase x)
 
-/-- The Householder reflection `H(x) = quaternionHouseholder 0 (-y(x))` sending `e₀` to `-y(x)`. -/
+/-- The Householder reflection $`H(x) = \operatorname{quaternionHouseholder}(0, -y(x))` sending
+$`e_0` to $`-y(x)`. -/
 private def firstColumnHouseholder
     (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ :=
@@ -378,7 +402,8 @@ private theorem continuousOn_firstColumnHouseholder :
   rw [Pi.neg_apply, firstColumnAligned_zero, re_neg, re_coe]
   linarith [norm_nonneg (firstColumnCoord0 x)]
 
-/-- The raw matrix local section `H(x) * diag(-star (u(x)), 1)` sending `e₀` to `x`. -/
+/-- The raw matrix local section $`H(x) \cdot \operatorname{diag}(-\operatorname{star}(u(x)), 1)`
+sending $`e_0` to {lean}`x`. -/
 private def firstColumnRawSection
     (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ :=
@@ -429,8 +454,8 @@ private theorem firstColumnRawSection_one :
     Matrix.cornerBlockSucc_mul_cornerBlockSucc]
   simp [Matrix.cornerBlockSucc_one]
 
-/-- The local section of `quaternionUnitaryFirstColumn` on `firstColumnSectionDomain`, extended by
-`1` outside `firstColumnSectionDomain`. -/
+/-- The local section of {name}`quaternionUnitaryFirstColumn` on {name}`firstColumnSectionDomain`,
+extended by $`1` outside {name}`firstColumnSectionDomain`. -/
 private def firstColumnSection (n : ℕ)
     (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) ℍ) :=
@@ -446,9 +471,9 @@ private theorem coe_firstColumnSection
   simp only [firstColumnSection, hx, ↓reduceDIte]
 
 variable (n) in
-/-- **Normalized continuous local section of `Sp(n + 1) → S^(4n + 3)`.** On an open neighborhood
-`U` of `e₀`, there is a continuous map `s` into `Sp(n + 1)` with `s e₀ = 1` and `s(x) e₀ = x` for
-all `x ∈ U`. -/
+/-- *Normalized continuous local section of $`\operatorname{Sp}(n + 1) \to S^{4n + 3}`.* On an open
+neighborhood $`U` of $`e_0`, there is a continuous map $`s` into $`\operatorname{Sp}(n + 1)` with
+$`s e_0 = 1` and $`s(x) e_0 = x` for all $`x \in U`. -/
 theorem exists_quaternionUnitaryFirstColumn_localSection :
     ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1),
       IsOpen U ∧ quaternionUnitaryFirstColumn n 1 ∈ U ∧
@@ -466,9 +491,9 @@ theorem exists_quaternionUnitaryFirstColumn_localSection :
     rw [coe_quaternionUnitaryFirstColumn, coe_firstColumnSection hx,
       firstColumnRawSection_mulVec_single hx, WithLp.toLp_ofLp]
 
-/-- **Local triviality of the first-column projection**: around every point `b` of `S^(4n + 3)`,
-`quaternionUnitaryFirstColumn n : Sp(n + 1) → S^(4n + 3)` admits a local trivialization with fibre
-`Sp(n)`. -/
+/-- *Local triviality of the first-column projection*: around every point {lean}`b` of
+$`S^{4n + 3}`, {lean}`quaternionUnitaryFirstColumn n` : $`\operatorname{Sp}(n + 1) \to S^{4n + 3}`
+admits a local trivialization with fibre $`\operatorname{Sp}(n)`. -/
 theorem exists_trivialization_quaternionUnitaryFirstColumn
     (b : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ ℍ) 1) :
     ∃ e : Bundle.Trivialization (unitary (Matrix (Fin n) (Fin n) ℍ))
@@ -490,8 +515,8 @@ theorem exists_trivialization_quaternionUnitaryFirstColumn
   rwa [quaternionUnitaryFirstColumn_eq_smul_quaternionUnitaryFirstColumn_one, inv_smul_smul]
 
 variable (n) in
-/-- **The first-column projection `Sp(n + 1) → S^(4n + 3)` is a Serre fibration**: it is locally
-trivial with fibre `Sp(n)`. -/
+/-- *The first-column projection $`\operatorname{Sp}(n + 1) \to S^{4n + 3}` is a Serre fibration*:
+it is locally trivial with fibre $`\operatorname{Sp}(n)`. -/
 theorem quaternionUnitaryFirstColumn_mem_serreFibrations :
     TopCat.serreFibrations
       (_root_.TopCat.ofHom

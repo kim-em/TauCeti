@@ -11,25 +11,29 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.FilledHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ends of a topological space
 
-An *end* of a space `X` is a way of going to infinity in `X`. It is recorded by a decreasing
-sequence `U₀ ⊇ U₁ ⊇ ⋯` in which each `Uᵢ` is a connected component of the complement of a compact
-set and which is eventually disjoint from every compact set; two such sequences describe the same
-end when each set of either sequence contains some set of the other. For instance `ℝ` has two
-ends and a compact space has none.
+An _end_ of a space $`X` is a way of going to infinity in $`X`. It is recorded by a decreasing
+sequence $`U_0 \supseteq U_1 \supseteq \cdots` in which each $`U_i` is a connected component of the
+complement of a compact set and which is eventually disjoint from every compact set; two such
+sequences describe the same end when each set of either sequence contains some set of the other. For
+instance $`\mathbb{R}` has two ends and a compact space has none.
 
-Along a monotone sequence `K₀ ⊆ K₁ ⊆ ⋯` of compact sets that is cofinal among all compact sets, for
-instance a `CompactExhaustion`, the ends are the inverse limit of the sets `π₀(X \ Kₙ)` of
-complementary components, which is the classical description of ends.
+Along a monotone sequence $`K_0 \subseteq K_1 \subseteq \cdots` of compact sets that is cofinal
+among all compact sets, for instance a {name}`CompactExhaustion`, the ends are the inverse limit of
+the sets $`\pi_0(X \setminus K_n)` of complementary components, which is the classical description
+of ends.
 
 In a preconnected, locally connected, locally compact Hausdorff space, every compact set lies in
 the interior of a compact set whose complement has finitely many components, none of them with
-compact closure (`TauCeti.exists_isCompact_finite_connectedComponents_compl`, in
-`TauCeti/Topology/FilledHull.lean`). If the space is moreover σ-compact, each complementary
-component with noncompact closure contains an end. A space is *connected at infinity* when, far
+compact closure ({name}`TauCeti.exists_isCompact_finite_connectedComponents_compl`, in
+{module}`TauCeti.Topology.FilledHull`). If the space is moreover σ-compact, each complementary
+component with noncompact closure contains an end. A space is _connected at infinity_ when, far
 enough out, any two points are joined by a path avoiding a prescribed compact set. For
 preconnected, locally path-connected, σ-compact, locally compact Hausdorff spaces, this says
 exactly that there is at most one end, and exactly one when the space is noncompact. These
@@ -37,46 +41,50 @@ hypotheses hold for instance for connected second-countable manifolds and for co
 finite CW complexes.
 
 Ends are the basic invariant at infinity of a noncompact space. They appear together with simple
-connectivity at infinity (`TauCeti.SimplyConnectedAtInfinity`) in the proper homotopy theory of
-noncompact complexes and manifolds.
+connectivity at infinity
+({name (scope := "TauCeti.AlgebraicTopology.Homotopy.SimplyConnectedAtInfinity")}`TauCeti.SimplyConnectedAtInfinity`)
+in the proper homotopy theory of noncompact complexes and manifolds.
 
 ## Main definitions
 
-* `TauCeti.EndSequence X`: decreasing sequences of components of complements of compact sets
-  which are eventually disjoint from every compact set.
-* `TauCeti.EndSequence.component`: for a compact `L`, the component of `X \ L` that eventually
-  contains such a sequence.
-* `TauCeti.EndComponents X`: the ends of `X`, sequences up to mutual cofinal containment.
-* `TauCeti.componentComplFunctor`: the inverse system `n ↦ π₀(X \ Kₙ)` of complementary
-  components along a monotone sequence of sets.
-* `TauCeti.ConnectedAtInfinity`: outside a large compact set, any two points are joined by a path
-  avoiding a given compact set.
+* {forward}`TauCeti.EndSequence` of $`X`: decreasing sequences of components of complements of
+  compact sets which are eventually disjoint from every compact set.
+* {forward}`TauCeti.EndSequence.component`: for a compact $`L`, the component of $`X \setminus L`
+  that eventually contains such a sequence.
+* {forward}`TauCeti.EndComponents` of $`X`: the ends of $`X`, sequences up to mutual cofinal
+  containment.
+* {forward}`TauCeti.componentComplFunctor`: the inverse system $`n \mapsto \pi_0(X \setminus K_n)`
+  of complementary components along a monotone sequence of sets.
+* {forward}`TauCeti.ConnectedAtInfinity`: outside a large compact set, any two points are joined by
+  a path avoiding a given compact set.
 
 ## Main results
 
-* `TauCeti.EndSequence.equiv_iff_forall_exists_subset`: containment of each set of one sequence
-  in a set of the other already implies the converse.
-* `TauCeti.EndSequence.equiv_iff_forall_component_eq`: two sequences define the same end exactly
-  when they eventually lie in the same component of `X \ L` for every compact `L`.
-* `TauCeti.endComponentsEquivSections`: along a cofinal monotone sequence of compact sets, the
-  ends are the inverse limit of the complementary components;
-  `CompactExhaustion.endComponentsEquivSections` specializes this to a compact exhaustion.
-* `TauCeti.isEmpty_endComponents`: a compact space has no ends.
-* `TauCeti.exists_endSequence_subset_connectedComponentIn`: in a σ-compact, locally compact
+* {forward}`TauCeti.EndSequence.equiv_iff_forall_exists_subset`: containment of each set of one
+  sequence in a set of the other already implies the converse.
+* {forward}`TauCeti.EndSequence.equiv_iff_forall_component_eq`: two sequences define the same end
+  exactly when they eventually lie in the same component of $`X \setminus L` for every compact $`L`.
+* {forward}`TauCeti.endComponentsEquivSections`: along a cofinal monotone sequence of compact sets,
+  the ends are the inverse limit of the complementary components;
+  {forward}`CompactExhaustion.endComponentsEquivSections` specializes this to a compact exhaustion.
+* {forward}`TauCeti.isEmpty_endComponents`: a compact space has no ends.
+* {forward}`TauCeti.exists_endSequence_subset_connectedComponentIn`: in a σ-compact, locally compact
   Hausdorff, locally connected space with no compact component, every complementary component of a
   compact set with noncompact closure contains an end sequence; in particular such a nonempty space
-  has an end (`TauCeti.nonempty_endComponents`).
-* `TauCeti.ConnectedAtInfinity.subsingleton_endComponents`: a space connected at infinity has at
-  most one end. Conversely, `TauCeti.connectedAtInfinity_iff_subsingleton_endComponents` and
-  `TauCeti.connectedAtInfinity_iff_natCard_endComponents_eq_one`: a preconnected, locally
+  has an end ({forward}`TauCeti.nonempty_endComponents`).
+* {forward}`TauCeti.ConnectedAtInfinity.subsingleton_endComponents`: a space connected at infinity
+  has at most one end. Conversely,
+  {forward}`TauCeti.connectedAtInfinity_iff_subsingleton_endComponents` and
+  {forward}`TauCeti.connectedAtInfinity_iff_natCard_endComponents_eq_one`: a preconnected, locally
   path-connected, σ-compact, locally compact Hausdorff space is connected at infinity exactly when
   it has at most one end, and, if it is noncompact, exactly when it has one end.
-* `TauCeti.natCard_endComponents_real`: the real line has exactly two ends, at `+∞` and `-∞`.
+* {forward}`TauCeti.natCard_endComponents_real`: the real line has exactly two ends, at $`+\infty`
+  and $`-\infty`.
 
 ## References
 
-* H. Freudenthal, *Über die Enden topologischer Räume und Gruppen*, Math. Z. 33 (1931), 692–713.
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* H. Freudenthal, _Über die Enden topologischer Räume und Gruppen_, Math. Z. 33 (1931), 692–713.
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1.
 -/
 
@@ -91,11 +99,11 @@ namespace TauCeti
 variable {X : Type u} [TopologicalSpace X]
 
 variable (X) in
-/-- A sequence running out to an end of `X`: a decreasing sequence `U₀ ⊇ U₁ ⊇ ⋯` in which each
-`Uₙ` is a connected component of the complement of some compact set, and which is eventually
-disjoint from every compact set. -/
+/-- A sequence running out to an end of {lean}`X`: a decreasing sequence
+$`U_0 \supseteq U_1 \supseteq \cdots` in which each $`U_n` is a connected component of the
+complement of some compact set, and which is eventually disjoint from every compact set. -/
 structure EndSequence where
-  /-- The `n`-th set of the sequence. -/
+  /-- The $`n`-th set of the sequence. -/
   toFun : ℕ → Set X
   /-- Each set of the sequence is a connected component of the complement of a compact set. -/
   exists_eq_connectedComponentIn' :
@@ -144,7 +152,8 @@ theorem isPreconnected (n : ℕ) : IsPreconnected (U n) := by
   obtain ⟨K, -, x, -, hU⟩ := U.exists_eq_connectedComponentIn n
   exact hU ▸ isPreconnected_connectedComponentIn
 
-/-- For a compact set `L`, the sequence eventually lies in a single component of `X \ L`. -/
+/-- For a compact set {lean}`L`, the sequence eventually lies in a single component of
+$`X \setminus L`. -/
 theorem exists_eventually_subset_connectedComponentIn {L : Set X} (hL : IsCompact L) :
     ∃ x ∈ Lᶜ, ∀ᶠ n in atTop, U n ⊆ connectedComponentIn Lᶜ x := by
   obtain ⟨N, hN⟩ := (U.eventually_disjoint hL).exists_forall_of_atTop
@@ -154,13 +163,14 @@ theorem exists_eventually_subset_connectedComponentIn {L : Set X} (hL : IsCompac
   exact ⟨x, (hN N le_rfl).subset_compl_right hx,
     eventually_atTop.2 ⟨N, fun n hn => (U.antitone hn).trans hsub⟩⟩
 
-/-- For a compact set `L`, the component of `X \ L` that eventually contains the sequence. -/
+/-- For a compact set {lean}`L`, the component of $`X \setminus L` that eventually contains the
+sequence. -/
 noncomputable def component {L : Set X} (hL : IsCompact L) : ConnectedComponents ↥Lᶜ :=
   .mk ⟨(U.exists_eventually_subset_connectedComponentIn hL).choose,
     (U.exists_eventually_subset_connectedComponentIn hL).choose_spec.1⟩
 
-/-- The sequence eventually lies in the component `U.component hL` of `X \ L`, and that
-component is determined by this property. -/
+/-- The sequence eventually lies in the component {lean}`U.component hL` of $`X \setminus L`, and
+that component is determined by this property. -/
 theorem component_eq_mk_iff {L : Set X} (hL : IsCompact L) {x : X} (hx : x ∈ Lᶜ) :
     U.component hL = .mk ⟨x, hx⟩ ↔ ∀ᶠ n in atTop, U n ⊆ connectedComponentIn Lᶜ x := by
   have hspec := (U.exists_eventually_subset_connectedComponentIn hL).choose_spec
@@ -171,16 +181,16 @@ theorem component_eq_mk_iff {L : Set X} (hL : IsCompact L) {x : X} (hx : x ∈ L
   obtain ⟨z, hz⟩ := U.nonempty n
   rw [connectedComponentIn_eq (hn.1 hz), connectedComponentIn_eq (hn.2 hz)]
 
-/-- If `Uₙ` misses the compact set `L`, its component in `X \ L` is the component of the
-sequence. -/
+/-- If $`U_n` misses the compact set {lean}`L`, its component in $`X \setminus L` is the component
+of the sequence. -/
 theorem component_eq_mk_of_mem {L : Set X} (hL : IsCompact L) {n : ℕ} (hn : Disjoint (U n) L)
     {x : X} (hxU : x ∈ U n) : U.component hL = .mk ⟨x, hn.subset_compl_right hxU⟩ :=
   (U.component_eq_mk_iff hL _).2 <| eventually_atTop.2 ⟨n, fun _ hm =>
     (U.antitone hm).trans <|
       (U.isPreconnected n).subset_connectedComponentIn hxU hn.subset_compl_right⟩
 
-/-- For compact sets `L ⊆ L'`, the component of `X \ L'` containing the sequence maps to the
-component of `X \ L` containing it. -/
+/-- For compact sets $`L \subseteq L'`, the component of $`X \setminus L'` containing the sequence
+maps to the component of $`X \setminus L` containing it. -/
 theorem connectedComponentsMap_component {L L' : Set X} (hL : IsCompact L) (hL' : IsCompact L')
     (h : L ⊆ L') :
     (continuous_inclusion (compl_subset_compl.2 h)).connectedComponentsMap (U.component hL') =
@@ -207,8 +217,8 @@ other. -/
 theorem equiv_def : U ≈ V ↔ (∀ i, ∃ j, V j ⊆ U i) ∧ ∀ j, ∃ i, U i ⊆ V j :=
   Iff.rfl
 
-/-- If each set of `U` contains a set of `V`, then `U` and `V` eventually lie in the same component
-of `X \ L` for every compact `L`. -/
+/-- If each set of {lean}`U` contains a set of {lean}`V`, then {lean}`U` and {lean}`V` eventually
+lie in the same component of $`X \setminus L` for every compact {lean}`L`. -/
 theorem component_eq_of_forall_exists_subset {U V : EndSequence X} (h : ∀ i, ∃ j, V j ⊆ U i)
     {L : Set X} (hL : IsCompact L) : U.component hL = V.component hL := by
   obtain ⟨⟨x, hx⟩, hxU⟩ := ConnectedComponents.surjective_coe (U.component hL)
@@ -217,9 +227,9 @@ theorem component_eq_of_forall_exists_subset {U V : EndSequence X} (h : ∀ i, �
   rw [← hxU, eq_comm, V.component_eq_mk_iff]
   exact eventually_atTop.2 ⟨j, fun m hm => (V.antitone hm).trans (hj.trans (hn n le_rfl))⟩
 
-/-- If `U` and `V` eventually lie in the same component of `X \ L` for every compact `L`, then
-each set of `U` contains a set of `V`: the set `Uᵢ` is the component of the complement of its
-compact set `K` in which `U` eventually lies. -/
+/-- If {lean}`U` and {lean}`V` eventually lie in the same component of $`X \setminus L` for every
+compact $`L`, then each set of {lean}`U` contains a set of {lean}`V`: the set $`U_i` is the
+component of the complement of its compact set $`K` in which {lean}`U` eventually lies. -/
 private theorem exists_subset_of_forall_component_eq {U V : EndSequence X}
     (h : ∀ (L : Set X) (hL : IsCompact L), U.component hL = V.component hL) (i : ℕ) :
     ∃ j, V j ⊆ U i := by
@@ -230,8 +240,8 @@ private theorem exists_subset_of_forall_component_eq {U V : EndSequence X}
     ((V.component_eq_mk_iff hK hx).1 ((h K hK).symm.trans hUK)).exists_forall_of_atTop
   exact ⟨j, hU ▸ hj j le_rfl⟩
 
-/-- Two end sequences define the same end exactly when, for every compact `L`, they eventually
-lie in the same component of `X \ L`. -/
+/-- Two end sequences define the same end exactly when, for every compact $`L`, they eventually
+lie in the same component of $`X \setminus L`. -/
 theorem equiv_iff_forall_component_eq :
     U ≈ V ↔ ∀ (L : Set X) (hL : IsCompact L), U.component hL = V.component hL :=
   ⟨fun h _ hL => component_eq_of_forall_exists_subset h.1 hL, fun h =>
@@ -247,8 +257,8 @@ theorem equiv_iff_forall_exists_subset : U ≈ V ↔ ∀ i, ∃ j, V j ⊆ U i :
 end EndSequence
 
 variable (X) in
-/-- The **ends** of a topological space `X`: decreasing sequences of components of complements of
-compact sets, eventually disjoint from every compact set, up to mutual cofinal containment. -/
+/-- The *ends* of a topological space {lean}`X`: decreasing sequences of components of complements
+of compact sets, eventually disjoint from every compact set, up to mutual cofinal containment. -/
 def EndComponents : Type u :=
   Quotient (EndSequence.setoid (X := X))
 
@@ -266,7 +276,8 @@ theorem mk_surjective : Function.Surjective (mk : EndSequence X → EndComponent
 theorem mk_eq_mk_iff {U V : EndSequence X} : mk U = mk V ↔ U ≈ V :=
   Quotient.eq
 
-/-- For a compact `L`, the component of `X \ L` in which the sequences of an end eventually lie. -/
+/-- For a compact {lean}`L`, the component of $`X \setminus L` in which the sequences of an end
+eventually lie. -/
 noncomputable def component (e : EndComponents X) {L : Set X} (hL : IsCompact L) :
     ConnectedComponents ↥Lᶜ :=
   Quotient.lift (fun U : EndSequence X => U.component hL)
@@ -284,8 +295,8 @@ theorem ext_component {e e' : EndComponents X}
   obtain ⟨V, rfl⟩ := mk_surjective e'
   exact mk_eq_mk_iff.2 ((U.equiv_iff_forall_component_eq V).2 h)
 
-/-- For compact sets `L ⊆ L'`, the component of an end in `X \ L'` maps to its component in
-`X \ L`. -/
+/-- For compact sets $`L \subseteq L'`, the component of an end in $`X \setminus L'` maps to its
+component in $`X \setminus L`. -/
 theorem connectedComponentsMap_component (e : EndComponents X) {L L' : Set X} (hL : IsCompact L)
     (hL' : IsCompact L') (h : L ⊆ L') :
     (continuous_inclusion (compl_subset_compl.2 h)).connectedComponentsMap (e.component hL') =
@@ -302,8 +313,9 @@ instance isEmpty_endComponents [CompactSpace X] : IsEmpty (EndComponents X) := b
   obtain ⟨n, hn⟩ := (U.eventually_disjoint isCompact_univ).exists
   exact (U.nonempty n).ne_empty (disjoint_univ.1 hn)
 
-/-- The inverse system `n ↦ π₀(X \ Kₙ)` of components of the complements of a monotone sequence of
-sets, with transition maps induced by the inclusions `X \ Kₙ ⊆ X \ Kₘ` for `m ≤ n`. -/
+/-- The inverse system $`n \mapsto \pi_0(X \setminus K_n)` of components of the complements of a
+monotone sequence of sets, with transition maps induced by the inclusions
+$`X \setminus K_n \subseteq X \setminus K_m` for $`m \le n`. -/
 @[expose] noncomputable def componentComplFunctor (K : ℕ → Set X) (hK : Monotone K) :
     ℕᵒᵖ ⥤ Type u where
   obj n := ConnectedComponents ↥(K n.unop)ᶜ
@@ -327,7 +339,7 @@ theorem componentComplFunctor_map_mk (K : ℕ → Set X) (hK : Monotone K) {m n 
 
 variable {K : ℕ → Set X}
 
-/-- An end defines a compatible family of components of the complements `X \ Kₙ`. -/
+/-- An end defines a compatible family of components of the complements $`X \setminus K_n`. -/
 noncomputable def EndComponents.toSections (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (e : EndComponents X) : (componentComplFunctor K hK).sections :=
   ⟨fun n => e.component (hKc n.unop), fun {m n} f =>
@@ -339,7 +351,7 @@ theorem EndComponents.toSections_apply (hK : Monotone K) (hKc : ∀ n, IsCompact
     (e.toSections hK hKc).val n = e.component (hKc n.unop) := by
   rfl
 
-/-- A point of `X \ Kₙ` representing the `n`-th component of a compatible family. -/
+/-- A point of $`X \setminus K_n` representing the {lean}`n`-th component of a compatible family. -/
 private noncomputable def sectionsRep (hK : Monotone K)
     (s : (componentComplFunctor K hK).sections) (n : ℕ) : ↥(K n)ᶜ :=
   (ConnectedComponents.surjective_coe (s.val (.op n))).choose
@@ -348,8 +360,8 @@ private theorem mk_sectionsRep (hK : Monotone K) (s : (componentComplFunctor K h
     (n : ℕ) : ConnectedComponents.mk (sectionsRep hK s n) = s.val (.op n) :=
   (ConnectedComponents.surjective_coe (s.val (.op n))).choose_spec
 
-/-- For `m ≤ n`, the representative of the `n`-th component of a compatible family lies in the
-`m`-th component. -/
+/-- For $`m \le n`, the representative of the {lean}`n`-th component of a compatible family lies in
+the {lean}`m`-th component. -/
 private theorem connectedComponentIn_sectionsRep_eq (hK : Monotone K)
     (s : (componentComplFunctor K hK).sections) {m n : ℕ} (hmn : m ≤ n) :
     connectedComponentIn (K m)ᶜ (sectionsRep hK s n) =
@@ -358,8 +370,8 @@ private theorem connectedComponentIn_sectionsRep_eq (hK : Monotone K)
   rw [← mk_sectionsRep hK s n, ← mk_sectionsRep hK s m, componentComplFunctor_map_mk] at h
   exact (ConnectedComponents.coe_eq_coe_iff_connectedComponentIn_eq _ _).1 h
 
-/-- The end sequence of the components of the complements `X \ Kₙ` picked out by a compatible
-family. -/
+/-- The end sequence of the components of the complements $`X \setminus K_n` picked out by a
+compatible family. -/
 noncomputable def EndSequence.ofSections (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (hcof : ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n) (s : (componentComplFunctor K hK).sections) :
     EndSequence X where
@@ -374,8 +386,8 @@ noncomputable def EndSequence.ofSections (hK : Monotone K) (hKc : ∀ n, IsCompa
     exact eventually_atTop.2 ⟨m, fun n hn => disjoint_left.2 fun y hy hyL =>
       connectedComponentIn_subset _ _ hy (hK hn (hm hyL))⟩
 
-/-- The `n`-th set of the end sequence of a compatible family is the `n`-th component of the
-family, as a subset of `X \ Kₙ`. -/
+/-- The {lean}`n`-th set of the end sequence of a compatible family is the {lean}`n`-th component of
+the family, as a subset of $`X \setminus K_n`. -/
 theorem EndSequence.ofSections_apply (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (hcof : ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n) (s : (componentComplFunctor K hK).sections)
     {n : ℕ} {x : ↥(K n)ᶜ} (hx : ConnectedComponents.mk x = s.val (.op n)) :
@@ -384,7 +396,7 @@ theorem EndSequence.ofSections_apply (hK : Monotone K) (hKc : ∀ n, IsCompact (
   exact ((ConnectedComponents.coe_eq_coe_iff_connectedComponentIn_eq x.property
     (sectionsRep hK s n).property).1 hx).symm
 
-/-- The end sequence of a compatible family lies, in the complement of `Kₙ`, in the `n`-th
+/-- The end sequence of a compatible family lies, in the complement of $`K_n`, in the {lean}`n`-th
 component of the family. -/
 theorem EndSequence.component_ofSections (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (hcof : ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n) (s : (componentComplFunctor K hK).sections)
@@ -394,9 +406,9 @@ theorem EndSequence.component_ofSections (hK : Monotone K) (hKc : ∀ n, IsCompa
     (disjoint_compl_left.mono_left (connectedComponentIn_subset _ _))
     (mem_connectedComponentIn (sectionsRep hK s n).property)
 
-/-- Along a monotone sequence of compact sets `Kₙ` that is cofinal among all compact sets, the ends
-of `X` are the inverse limit of the sets `π₀(X \ Kₙ)` of complementary components. The end of a
-compatible family is the sequence of its components. -/
+/-- Along a monotone sequence of compact sets $`K_n` that is cofinal among all compact sets, the
+ends of {lean}`X` are the inverse limit of the sets $`\pi_0(X \setminus K_n)` of complementary
+components. The end of a compatible family is the sequence of its components. -/
 noncomputable def endComponentsEquivSections (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (hcof : ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n) :
     EndComponents X ≃ (componentComplFunctor K hK).sections where
@@ -424,8 +436,8 @@ theorem endComponentsEquivSections_symm_apply (hK : Monotone K) (hKc : ∀ n, Is
     (endComponentsEquivSections hK hKc hcof).symm s = .mk (.ofSections hK hKc hcof s) := by
   rfl
 
-/-- The end of a compatible family lies, in the complement of `Kₙ`, in the `n`-th component of the
-family. -/
+/-- The end of a compatible family lies, in the complement of $`K_n`, in the {lean}`n`-th component
+of the family. -/
 theorem component_endComponentsEquivSections_symm (hK : Monotone K) (hKc : ∀ n, IsCompact (K n))
     (hcof : ∀ L : Set X, IsCompact L → ∃ n, L ⊆ K n) (s : (componentComplFunctor K hK).sections)
     (n : ℕ) : ((endComponentsEquivSections hK hKc hcof).symm s).component (hKc n) = s.val (.op n) :=
@@ -437,8 +449,8 @@ namespace CompactExhaustion
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The ends of a space with a compact exhaustion `K` are the inverse limit of the sets
-`π₀(X \ Kₙ)` of complementary components. -/
+/-- The ends of a space with a compact exhaustion {lean}`K` are the inverse limit of the sets
+$`\pi_0(X \setminus K_n)` of complementary components. -/
 noncomputable def endComponentsEquivSections (K : CompactExhaustion X) :
     TauCeti.EndComponents X ≃ (TauCeti.componentComplFunctor K fun _ _ h => K.subset h).sections :=
   TauCeti.endComponentsEquivSections _ K.isCompact fun _ hL => K.exists_superset_of_isCompact hL
@@ -469,10 +481,10 @@ section Existence
 
 variable [T2Space X] [WeaklyLocallyCompactSpace X] [SigmaCompactSpace X] [LocallyConnectedSpace X]
 
-/-- **Every unbounded complementary component contains an end.** In a σ-compact, locally compact
-Hausdorff, locally connected space with no compact connected component, let `L` be compact and let
-the component of `x` in `X \ L` have noncompact closure. Then some end sequence starts inside that
-component. -/
+/-- *Every unbounded complementary component contains an end.* In a σ-compact, locally compact
+Hausdorff, locally connected space with no compact connected component, let {lean}`L` be compact and
+let the component of {lean}`x` in $`X \setminus L` have noncompact closure. Then some end sequence
+starts inside that component. -/
 theorem exists_endSequence_subset_connectedComponentIn
     (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) {L : Set X} (hL : IsCompact L) {x : X}
     (hx : ¬IsCompact (closure (connectedComponentIn Lᶜ x))) :
@@ -516,12 +528,12 @@ end Existence
 /-! ### Connectedness at infinity -/
 
 variable (X) in
-/-- A space is **connected at infinity** if for every compact set `K` there is a compact set
-`L ⊇ K` such that any two points outside `L` are joined by a path in `X \ K`. -/
+/-- A space is *connected at infinity* if for every compact set $`K` there is a compact set
+$`L \supseteq K` such that any two points outside $`L` are joined by a path in $`X \setminus K`. -/
 def ConnectedAtInfinity : Prop :=
   ∀ K : Set X, IsCompact K → ∃ L : Set X, IsCompact L ∧ K ⊆ L ∧ ∀ x ∉ L, ∀ y ∉ L, JoinedIn Kᶜ x y
 
-/-- Unfolding `TauCeti.ConnectedAtInfinity`. -/
+/-- Unfolding {name}`TauCeti.ConnectedAtInfinity`. -/
 theorem connectedAtInfinity_iff : ConnectedAtInfinity X ↔
     ∀ K : Set X, IsCompact K → ∃ L : Set X, IsCompact L ∧ K ⊆ L ∧
       ∀ x ∉ L, ∀ y ∉ L, JoinedIn Kᶜ x y :=
@@ -529,7 +541,7 @@ theorem connectedAtInfinity_iff : ConnectedAtInfinity X ↔
 
 namespace ConnectedAtInfinity
 
-/-- A compact space is connected at infinity: take `L` to be the whole space. -/
+/-- A compact space is connected at infinity: take $`L` to be the whole space. -/
 theorem of_compactSpace [CompactSpace X] : ConnectedAtInfinity X :=
   fun _ _ ↦ ⟨univ, isCompact_univ, subset_univ _, fun x hx ↦ absurd (mem_univ x) hx⟩
 
@@ -590,14 +602,14 @@ theorem connectedAtInfinity_of_subsingleton_endComponents [Subsingleton (EndComp
   exact (hL.isClosed.isOpen_compl.joinedIn_of_mem_connectedComponentIn hxy).mono
     ((connectedComponentIn_subset _ _).trans (compl_subset_compl.2 (hKL.trans interior_subset)))
 
-/-- **Connectedness at infinity is having at most one end**, for preconnected, locally
+/-- *Connectedness at infinity is having at most one end*, for preconnected, locally
 path-connected, σ-compact, locally compact Hausdorff spaces. -/
 theorem connectedAtInfinity_iff_subsingleton_endComponents :
     ConnectedAtInfinity X ↔ Subsingleton (EndComponents X) :=
   ⟨ConnectedAtInfinity.subsingleton_endComponents, fun _ ↦
     connectedAtInfinity_of_subsingleton_endComponents⟩
 
-/-- **A noncompact space is connected at infinity exactly when it has one end**, for preconnected,
+/-- *A noncompact space is connected at infinity exactly when it has one end*, for preconnected,
 locally path-connected, σ-compact, locally compact Hausdorff spaces. -/
 theorem connectedAtInfinity_iff_natCard_endComponents_eq_one [NoncompactSpace X] :
     ConnectedAtInfinity X ↔ Nat.card (EndComponents X) = 1 := by
@@ -614,7 +626,7 @@ end AtInfinity
 
 namespace EndSequence
 
-/-- The end of `ℝ` at `+∞`: the half-lines `(n, ∞)`. -/
+/-- The end of $`\mathbb{R}` at $`+\infty`: the half-lines $`(n, \infty)`. -/
 noncomputable def realAtTop : EndSequence ℝ where
   toFun n := Ioi n
   exists_eq_connectedComponentIn' n := ⟨Icc (-n) n, isCompact_Icc, n + 1,
@@ -627,7 +639,7 @@ noncomputable def realAtTop : EndSequence ℝ where
     refine disjoint_left.2 fun x (hx : (n : ℝ) < x) hxK => not_lt.2 (hb hxK) ?_
     linarith [(Nat.le_ceil b).trans (Nat.cast_le.2 hn)]
 
-/-- The end of `ℝ` at `-∞`: the half-lines `(-∞, -n)`. -/
+/-- The end of $`\mathbb{R}` at $`-\infty`: the half-lines $`(-\infty, -n)`. -/
 noncomputable def realAtBot : EndSequence ℝ where
   toFun n := Iio (-n)
   exists_eq_connectedComponentIn' n := ⟨Icc (-n) n, isCompact_Icc, -(n + 1),
@@ -648,8 +660,8 @@ theorem realAtTop_apply (n : ℕ) : realAtTop n = Ioi (n : ℝ) := by
 theorem realAtBot_apply (n : ℕ) : realAtBot n = Iio (-n : ℝ) := by
   rfl
 
-/-- An end sequence of `ℝ` defines the end at `+∞` or the end at `-∞`, according to the side of
-`0` on which it eventually lies. -/
+/-- An end sequence of $`\mathbb{R}` defines the end at $`+\infty` or the end at $`-\infty`,
+according to the side of $`0` on which it eventually lies. -/
 theorem equiv_realAtTop_or_equiv_realAtBot (U : EndSequence ℝ) :
     U ≈ realAtTop ∨ U ≈ realAtBot := by
   obtain ⟨N, hN⟩ := (U.eventually_disjoint (isCompact_singleton (x := (0 : ℝ)))).exists
@@ -676,7 +688,7 @@ theorem equiv_realAtTop_or_equiv_realAtBot (U : EndSequence ℝ) :
     by_contra h
     exact disjoint_left.1 hj hx ⟨not_lt.1 h, by linarith [(Nat.cast_nonneg i : (0 : ℝ) ≤ i)]⟩
 
-/-- The ends of `ℝ` at `+∞` and at `-∞` are different. -/
+/-- The ends of $`\mathbb{R}` at $`+\infty` and at $`-\infty` are different. -/
 theorem not_realAtTop_equiv_realAtBot : ¬ realAtTop ≈ realAtBot := fun h => by
   obtain ⟨j, hj⟩ := h.1 0
   have := hj (show (-(j : ℝ) - 1) ∈ realAtBot j by simp)
@@ -685,7 +697,7 @@ theorem not_realAtTop_equiv_realAtBot : ¬ realAtTop ≈ realAtBot := fun h => b
 
 end EndSequence
 
-/-- The real line has exactly two ends, at `+∞` and at `-∞`. -/
+/-- The real line has exactly two ends, at $`+\infty` and at $`-\infty`. -/
 theorem natCard_endComponents_real : Nat.card (EndComponents ℝ) = 2 := by
   refine Nat.card_eq_two_iff.2 ⟨.mk .realAtTop, .mk .realAtBot,
     fun h => EndSequence.not_realAtTop_equiv_realAtBot (EndComponents.mk_eq_mk_iff.1 h), ?_⟩

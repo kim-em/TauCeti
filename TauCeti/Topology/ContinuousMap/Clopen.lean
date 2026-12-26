@@ -9,6 +9,8 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.LocallyConstant
 public import TauCeti.Topology.Sets.Clopens
 
+set_option doc.verso true
+
 /-!
 # Extension by zero from a clopen subset
 
@@ -24,7 +26,7 @@ subset.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §3.5.3.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §3.5.3.
 -/
 
 public section

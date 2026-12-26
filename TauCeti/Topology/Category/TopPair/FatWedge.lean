@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Topology.Category.TopPair
 public import TauCeti.Topology.Category.TopPair.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fat wedge of a power of a pointed space
 
-For a pointed space `(X, x₀)`, the **fat wedge** of `Xⁿ` is the set of words of length `n` some
-letter of which is the basepoint (`TauCeti.fatWedge`). The quotient of `Xⁿ` by the fat wedge is the
-`n`-fold smash power of `(X, x₀)`, formed as the pointed quotient of the pair `(Xⁿ, fat wedge)`
-(`TauCeti.fatWedgePair`). Exactly the fat wedge is collapsed to the basepoint
-(`TauCeti.fatWedgePair_ordinaryPairQuotientπ_eq_basepoint_iff`), and a based continuous map
-`f : X → Y` induces a map of pairs (`TauCeti.fatWedgePairMap`), hence the `n`-fold smash power of
-`f` on the quotients. For `n = 2` the image of `(x, y)` in the smash square is the smash
-`x ∧ y` of two points (`TauCeti.smashMk`).
+For a pointed space $`(X, x_0)`, the *fat wedge* of $`X^n` is the set of words of length $`n` some
+letter of which is the basepoint ({forward}`TauCeti.fatWedge`). The quotient of $`X^n` by the fat
+wedge is the $`n`-fold smash power of $`(X, x_0)`, formed as the pointed quotient of the pair
+$`(X^n, \text{fat wedge})` ({forward}`TauCeti.fatWedgePair`). Exactly the fat wedge is collapsed to
+the basepoint ({forward}`TauCeti.fatWedgePair_ordinaryPairQuotientπ_eq_basepoint_iff`), and a based
+continuous map $`f : X \to Y` induces a map of pairs ({forward}`TauCeti.fatWedgePairMap`), hence the
+$`n`-fold smash power of $`f` on the quotients. For $`n = 2` the image of $`(x, y)` in the smash
+square is the smash $`x \land y` of two points ({forward}`TauCeti.smashMk`).
 
 ## Main definitions
 
-* `TauCeti.fatWedge`: the words of length `n` with a letter equal to the basepoint.
-* `TauCeti.fatWedgePair`: the pair `(Xⁿ, fat wedge)`.
-* `TauCeti.fatWedgePairMap`: the map of pairs `(Xⁿ, fat wedge) ⟶ (Yⁿ, fat wedge)` induced by a
-  based continuous map `X → Y`.
-* `TauCeti.smashMk`: the smash `x ∧ y` of two points, in the smash square `X ∧ X`.
+* {forward}`TauCeti.fatWedge`: the words of length $`n` with a letter equal to the basepoint.
+* {forward}`TauCeti.fatWedgePair`: the pair $`(X^n, \text{fat wedge})`.
+* {forward}`TauCeti.fatWedgePairMap`: the map of pairs
+  $`(X^n, \text{fat wedge}) \to (Y^n, \text{fat wedge})` induced by a based continuous map
+  $`X \to Y`.
+* {forward}`TauCeti.smashMk`: the smash $`x \land y` of two points, in the smash square
+  $`X \land X`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C.
 -/
 
 public section
@@ -46,8 +51,8 @@ namespace TauCeti
 variable {X : Type u} {x₀ : X}
 
 variable (X x₀) in
-/-- The **fat wedge** of `Xⁿ`: the words of length `n` some letter of which is the basepoint. The
-quotient of `Xⁿ` by the fat wedge is the `n`-fold smash power of `(X, x₀)`. -/
+/-- The *fat wedge* of $`X^n`: the words of length {lean}`n` some letter of which is the basepoint.
+The quotient of $`X^n` by the fat wedge is the {lean}`n`-fold smash power of $`(X, x_0)`. -/
 def fatWedge (n : ℕ) : Set (Fin n → X) :=
   {v | ∃ i, v i = x₀}
 
@@ -61,22 +66,23 @@ theorem notMem_fatWedge_iff {n : ℕ} {v : Fin n → X} : v ∉ fatWedge X x₀ 
 variable [TopologicalSpace X]
 
 variable (X x₀) in
-/-- The pair `(Xⁿ, fat wedge)`. Its pointed quotient is the `n`-fold smash power of `(X, x₀)`. -/
+/-- The pair $`(X^n, \text{fat wedge})`. Its pointed quotient is the {lean}`n`-fold smash power of
+$`(X, x_0)`. -/
 abbrev fatWedgePair (n : ℕ) : TopPair.{u} :=
   TopPair.ofSubset (X := TopCat.of (Fin n → X)) (fatWedge X x₀ n)
 
 instance (n : ℕ) : Nonempty (fatWedgePair X x₀ (n + 1)).snd :=
   ⟨⟨fun _ => x₀, 0, rfl⟩⟩
 
-/-- A word lies in the fat wedge of the pair `(Xⁿ, fat wedge)` exactly when one of its letters is
-the basepoint. -/
+/-- A word lies in the fat wedge of the pair $`(X^n, \text{fat wedge})` exactly when one of its
+letters is the basepoint. -/
 theorem mem_range_fatWedgePair_map_iff {n : ℕ} {v : Fin n → X} :
     v ∈ Set.range (fatWedgePair X x₀ n).map ↔ ∃ i, v i = x₀ := by
   -- The ambient space of the pair is `TopCat.of (Fin n → X)`, whose carrier is `Fin n → X`.
   rw [TopPair.range_ofSubset_map]
   exact mem_fatWedge_iff
 
-/-- A word is collapsed to the basepoint of the `n`-fold smash power exactly when one of its
+/-- A word is collapsed to the basepoint of the {lean}`n`-fold smash power exactly when one of its
 letters is the basepoint. -/
 theorem fatWedgePair_ordinaryPairQuotientπ_eq_basepoint_iff {n : ℕ} {v : Fin n → X} :
     (fatWedgePair X x₀ n).ordinaryPairQuotientπ v =
@@ -85,9 +91,9 @@ theorem fatWedgePair_ordinaryPairQuotientπ_eq_basepoint_iff {n : ℕ} {v : Fin 
     mem_range_fatWedgePair_map_iff
 
 variable (x₀) in
-/-- The **smash** `x ∧ y` of two points of `X`: the image of `(x, y)` in the smash square
-`X ∧ X = X² / fat wedge`. It is the basepoint exactly when `x` or `y` is
-(`TauCeti.smashMk_eq_basepoint_iff`). -/
+/-- The *smash* $`x \land y` of two points of {lean}`X`: the image of $`(x, y)` in the smash square
+$`X \land X = X^2 / \text{fat wedge}`. It is the basepoint exactly when {lean}`x` or {lean}`y` is
+({forward}`TauCeti.smashMk_eq_basepoint_iff`). -/
 def smashMk (x y : X) : (fatWedgePair X x₀ 2).ordinaryPairQuotient :=
   (fatWedgePair X x₀ 2).ordinaryPairQuotientπ ![x, y]
 
@@ -101,7 +107,7 @@ theorem smashMk_eq_basepoint_iff {x y : X} :
   rw [smashMk_def]
   simp [Fin.exists_fin_two]
 
-/-- Every point of the smash square is a smash `x ∧ y` of two points. -/
+/-- Every point of the smash square is a smash $`x \land y` of two points. -/
 theorem smashMk_surjective : Function.Surjective fun p : X × X => smashMk x₀ p.1 p.2 := by
   intro z
   obtain ⟨v : Fin 2 → X, rfl⟩ :=
@@ -140,8 +146,9 @@ theorem continuous_smashMk {Z : Type*} [TopologicalSpace Z] {f g : Z → X} (hf 
 
 variable {Y : Type u} [TopologicalSpace Y] {y₀ : Y} {Z : Type u} [TopologicalSpace Z] {z₀ : Z}
 
-/-- The map of pairs `(Xⁿ, fat wedge) ⟶ (Yⁿ, fat wedge)` applying a based continuous map
-`f : X → Y` to each letter. On the pointed quotients it induces the `n`-fold smash power of `f`. -/
+/-- The map of pairs $`(X^n, \text{fat wedge}) \to (Y^n, \text{fat wedge})` applying a based
+continuous map $`f : X \to Y` to each letter. On the pointed quotients it induces the {lean}`n`-fold
+smash power of {lean}`f`. -/
 def fatWedgePairMap (f : C(X, Y)) (hf : f x₀ = y₀) (n : ℕ) :
     fatWedgePair X x₀ n ⟶ fatWedgePair Y y₀ n :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨fun v => f ∘ v, by fun_prop⟩) fun v hv => by
@@ -159,7 +166,7 @@ theorem fatWedgePairMap_id (n : ℕ) :
     fatWedgePairMap (ContinuousMap.id X) (x₀ := x₀) rfl n = 𝟙 (fatWedgePair X x₀ n) :=
   TopPair.ofSubsetMap_id _
 
-/-- The smash square of a based map sends `x ∧ y` to `f x ∧ f y`. -/
+/-- The smash square of a based map sends $`x \land y` to $`f x \land f y`. -/
 @[simp]
 theorem ordinaryPairQuotientMap_fatWedgePairMap_smashMk (f : C(X, Y)) (hf : f x₀ = y₀) (x y : X) :
     TopPair.ordinaryPairQuotientMap (fatWedgePairMap f hf 2) (smashMk x₀ x y) =

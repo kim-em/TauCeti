@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.Extension.Presentation.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Polynomial presentations of point spaces
 
-For a presentation of an `R`-algebra `S` and a topological `k`-algebra `E`, an `E`-point of
-`S` over `k` amounts to an `E`-point of `R` and values for the generators satisfying the
+For a presentation of an $`R`-algebra $`S` and a topological $`k`-algebra $`E`, an $`E`-point of
+$`S` over $`k` amounts to an $`E`-point of $`R` and values for the generators satisfying the
 relations. This identification is a homeomorphism for the evaluation topologies. In particular,
-restriction of points from `S` to `R` becomes projection onto the coefficient point.
+restriction of points from $`S` to $`R` becomes projection onto the coefficient point.
 
 For a submersive presentation, the evaluated Jacobian minor is a unit at every solution
-(`TauCeti.RingTheory.Extension.Presentation.Submersive`). Thus these point spaces have
-precisely the polynomial description needed to apply the implicit function theorem, with the
+({module -checked}`TauCeti.RingTheory.Extension.Presentation.Submersive`). Thus these point spaces
+have precisely the polynomial description needed to apply the implicit function theorem, with the
 base point allowed to vary.
 
-We use Mathlib's `Algebra.Presentation`, developed by Jung Tao Cheng, Christian Merten and
+We use Mathlib's {name}`Algebra.Presentation`, developed by Jung Tao Cheng, Christian Merten and
 Andrew Yang. The topological identification is the presentation argument of B. Conrad,
-*Weil and Grothendieck approaches to adelic points*, Proposition 2.1.
+_Weil and Grothendieck approaches to adelic points_, Proposition 2.1.
 -/
 
 public section
@@ -85,9 +87,10 @@ section BaseRing
 variable {K S ι σ : Type*} [CommRing K] [CommRing S] [Algebra K S] [TopologicalSpace K]
   [IsTopologicalRing K] (P : Presentation K S ι σ)
 
-/-- Over the base ring `K`, a presentation identifies the points `S →ₐ[K] K`, in the evaluation
-topology, with the zero set of its relations in `ι → K`. This is
-`Algebra.Presentation.pointsHomeomorph` with the unique coefficient point `K →ₐ[K] K` dropped. -/
+/-- Over the base ring {lean}`K`, a presentation identifies the points {lean}`S →ₐ[K] K`, in the
+evaluation topology, with the zero set of its relations in $`\iota \to K`. This is
+{name}`Algebra.Presentation.pointsHomeomorph` with the unique coefficient point {lean}`K →ₐ[K] K`
+dropped. -/
 noncomputable def pointsHomeomorphZeroSet :
     (S →ₐ[K] K) ≃ₜ {y : ι → K | (fun j ↦ eval y (P.relation j)) = 0} :=
   letI : Unique (K →ₐ[K] K) :=

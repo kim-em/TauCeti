@@ -8,27 +8,33 @@ module
 public import Mathlib.Topology.Algebra.GroupCompletion
 public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.Algebra.UniformMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star operations on completions
 
-A star operation extends to the completion through `UniformSpace.Completion.map`, and the
+A star operation extends to the completion through {name}`UniformSpace.Completion.map`, and the
 extension is continuous. An additive, continuous star operation on a uniform additive group is
-uniformly continuous, `TauCeti.uniformContinuous_star`, so its extension agrees with it on the
-image of the group, `UniformSpace.Completion.coe_star`. The star monoid and star module laws then
-pass to the completion. No ring structure is involved; the star ring structure on completions of
-nonunital rings is `UniformSpace.Completion.instStarRing` in
-`TauCeti.Topology.Algebra.UniformRing`.
+uniformly continuous, {forward}`TauCeti.uniformContinuous_star`, so its extension agrees with it on
+the image of the group, {forward}`UniformSpace.Completion.coe_star`. The star monoid and star module
+laws then pass to the completion. No ring structure is involved; the star ring structure on
+completions of nonunital rings is
+{name (scope := "TauCeti.Topology.Algebra.UniformRing")}`UniformSpace.Completion.instStarRing` in
+{module -checked}`TauCeti.Topology.Algebra.UniformRing`.
 
 ## Main results
 
-* `TauCeti.uniformContinuous_star`: an additive, continuous star operation on a uniform additive
-  group is uniformly continuous.
-* `UniformSpace.Completion.instStar` and `UniformSpace.Completion.instContinuousStar`: the
-  continuous star operation on the completion.
-* `UniformSpace.Completion.coe_star`: the inclusion into the completion commutes with star.
-* `UniformSpace.Completion.instStarAddMonoid` and `UniformSpace.Completion.instStarModule`: the
-  star additive monoid and star module laws pass to the completion.
+* {forward}`TauCeti.uniformContinuous_star`: an additive, continuous star operation on a uniform
+  additive group is uniformly continuous.
+* {forward}`UniformSpace.Completion.instStar` and
+  {forward}`UniformSpace.Completion.instContinuousStar`: the continuous star operation on the
+  completion.
+* {forward}`UniformSpace.Completion.coe_star`: the inclusion into the completion commutes with star.
+* {forward}`UniformSpace.Completion.instStarAddMonoid` and
+  {forward}`UniformSpace.Completion.instStarModule`: the star additive monoid and star module laws
+  pass to the completion.
 -/
 
 public section
@@ -46,11 +52,11 @@ namespace UniformSpace.Completion
 
 variable {α : Type*} [UniformSpace α]
 
-/-- The star operation on the completion: the completion of the star operation of `α`. -/
+/-- The star operation on the completion: the completion of the star operation of {lean}`α`. -/
 instance instStar [Star α] : Star (Completion α) :=
   ⟨Completion.map star⟩
 
-/-- The extended star operation is continuous, whatever the star operation of `α`. -/
+/-- The extended star operation is continuous, whatever the star operation of {lean}`α`. -/
 instance instContinuousStar [Star α] : ContinuousStar (Completion α) :=
   ⟨Completion.continuous_map⟩
 
@@ -71,7 +77,7 @@ instance instStarAddMonoid : StarAddMonoid (Completion α) where
     Completion.induction_on₂ a b (isClosed_eq (by fun_prop) (by fun_prop))
       fun a b => by rw [← coe_add, ← coe_star, ← coe_star, ← coe_star, ← coe_add, star_add]
 
-/-- A star module structure on `α` passes to the completion. -/
+/-- A star module structure on {lean}`α` passes to the completion. -/
 instance instStarModule {R : Type*} [Monoid R] [Star R] [DistribMulAction R α]
     [UniformContinuousConstSMul R α] [StarModule R α] : StarModule R (Completion α) where
   star_smul r a :=

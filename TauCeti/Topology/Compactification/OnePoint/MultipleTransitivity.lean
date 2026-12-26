@@ -8,53 +8,60 @@ module
 public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SpecialLinear
 public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp triple transitivity of Möbius transformations
 
-The Möbius transformations of the projective line `OnePoint K` over a field `K` act sharply
-triply transitively: for any three pairwise distinct points `x`, `y`, `z` there is exactly one
-element of `PGL(2, K)` carrying `0`, `1`, `∞` to `x`, `y`, `z`. Existence follows from the
-2-transitivity of `GL(2, K)` (`OnePoint.instIsMultiplyPretransitiveGL`) followed by a dilation,
-and uniqueness from the fact that a matrix fixing `0`, `1` and `∞` is scalar
-(`TauCeti.mem_center_of_smul_zero_one_infty_eq_self`).
+The Möbius transformations of the projective line {forward_lean}`OnePoint K` over a field $`K` act
+sharply triply transitively: for any three pairwise distinct points $`x`, $`y`, $`z` there is
+exactly one element of $`\operatorname{PGL}(2, K)` carrying $`0`, $`1`, $`\infty` to $`x`, $`y`,
+$`z`. Existence follows from the 2-transitivity of $`\operatorname{GL}(2, K)`
+({name}`OnePoint.instIsMultiplyPretransitiveGL`) followed by a dilation, and uniqueness from the
+fact that a matrix fixing $`0`, $`1` and $`\infty` is scalar
+({name}`TauCeti.mem_center_of_smul_zero_one_infty_eq_self`).
 
-The same holds for `PSL(2, K)` when every unit of `K` is a square, in particular over an
-algebraically closed field such as `ℂ`: there the inclusion `PSL(2, K) → PGL(2, K)` is bijective
-and compatible with the actions (`Matrix.ProjectiveSpecialLinearGroup.toPGL_smul`). Without
-square roots this fails: over `ℝ`, `PSL(2, ℝ)` preserves the cyclic order of the real projective
-line.
+The same holds for $`\operatorname{PSL}(2, K)` when every unit of $`K` is a square, in particular
+over an algebraically closed field such as $`\mathbb{C}`: there the inclusion
+$`\operatorname{PSL}(2, K) \to \operatorname{PGL}(2, K)` is bijective and compatible with the
+actions ({name}`Matrix.ProjectiveSpecialLinearGroup.toPGL_smul`). Without square roots this fails:
+over $`\mathbb{R}`, $`\operatorname{PSL}(2, \mathbb{R})` preserves the cyclic order of the real
+projective line.
 
-For the Riemann sphere `OnePoint ℂ`, this identifies `PSL(2, ℂ)` with the ordered triples of
-distinct points, which is how the automorphisms of a genus-zero domain are normalized by fixing
-`(0, 1, ∞)`.
+For the Riemann sphere {lean}`OnePoint ℂ`, this identifies $`\operatorname{PSL}(2, \mathbb{C})` with
+the ordered triples of distinct points, which is how the automorphisms of a genus-zero domain are
+normalized by fixing $`(0, 1, \infty)`.
 
 ## Main definitions
 
-* `OnePoint.zeroOneInftyTriple`: the ordered triple `(0, 1, ∞)` of distinct points.
+* {forward}`OnePoint.zeroOneInftyTriple`: the ordered triple $`(0, 1, \infty)` of distinct points.
 
 ## Main results
 
-* `OnePoint.exists_smul_zero_one_infty_eq`: some element of `GL(2, K)` carries `0`, `1`, `∞` to
-  any three pairwise distinct points.
-* `OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`: exactly one element of `PGL(2, K)` does.
-* `OnePoint.exists_pgl_smul_eq_zero_one_infty`: conversely, some element of `PGL(2, K)` carries
-  three pairwise distinct points to `0`, `1`, `∞`.
-* `OnePoint.instIsMultiplyPretransitivePGL`: `PGL(2, K)` acts 3-transitively on `OnePoint K`.
-* `OnePoint.existsUnique_psl_smul_zero_one_infty_eq_of_roots` and
-  `OnePoint.existsUnique_psl_smul_zero_one_infty_eq`: exactly one element of `PSL(2, K)` carries
-  `0`, `1`, `∞` to three pairwise distinct points, when every unit of `K` is a square and when `K`
-  is algebraically closed.
-* `OnePoint.existsUnique_psl_smul_zeroOneInftyTriple_eq` and
-  `OnePoint.existsUnique_psl_smul_eq_of_injective`: over an algebraically closed field, exactly
-  one element of `PSL(2, K)` carries the ordered triple `(0, 1, ∞)`, or any ordered triple of
-  distinct points, to a given ordered triple of distinct points.
+* {forward}`OnePoint.exists_smul_zero_one_infty_eq`: some element of $`\operatorname{GL}(2, K)`
+  carries $`0`, $`1`, $`\infty` to any three pairwise distinct points.
+* {forward}`OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`: exactly one element of
+  $`\operatorname{PGL}(2, K)` does.
+* {forward}`OnePoint.exists_pgl_smul_eq_zero_one_infty`: conversely, some element of
+  $`\operatorname{PGL}(2, K)` carries three pairwise distinct points to $`0`, $`1`, $`\infty`.
+* {forward}`OnePoint.instIsMultiplyPretransitivePGL`: $`\operatorname{PGL}(2, K)` acts
+  3-transitively on {forward_lean}`OnePoint K`.
+* {forward}`OnePoint.existsUnique_psl_smul_zero_one_infty_eq_of_roots` and
+  {forward}`OnePoint.existsUnique_psl_smul_zero_one_infty_eq`: exactly one element of
+  $`\operatorname{PSL}(2, K)` carries $`0`, $`1`, $`\infty` to three pairwise distinct points, when
+  every unit of $`K` is a square and when $`K` is algebraically closed.
+* {forward}`OnePoint.existsUnique_psl_smul_zeroOneInftyTriple_eq` and
+  {forward}`OnePoint.existsUnique_psl_smul_eq_of_injective`: over an algebraically closed field,
+  exactly one element of $`\operatorname{PSL}(2, K)` carries the ordered triple $`(0, 1, \infty)`,
+  or any ordered triple of distinct points, to a given ordered triple of distinct points.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, Theorem 3.2.2.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §2.
 -/
 
@@ -70,13 +77,13 @@ open Matrix
 variable {K : Type*} [Field K]
 
 variable (K) in
-/-- The ordered triple `(0, 1, ∞)` of distinct points of the projective line. -/
+/-- The ordered triple $`(0, 1, \infty)` of distinct points of the projective line. -/
 def zeroOneInftyTriple : {p : Fin 3 → OnePoint K // Injective p} :=
   ⟨![((0 : K) : OnePoint K), ((1 : K) : OnePoint K), ∞], by
     intro i j hij
     fin_cases i <;> fin_cases j <;> simp_all⟩
 
-/-- The points of the ordered triple `(0, 1, ∞)`. -/
+/-- The points of the ordered triple $`(0, 1, \infty)`. -/
 @[simp]
 theorem coe_zeroOneInftyTriple :
     ((zeroOneInftyTriple K : {p : Fin 3 → OnePoint K // Injective p}) : Fin 3 → OnePoint K) =
@@ -85,8 +92,8 @@ theorem coe_zeroOneInftyTriple :
 
 variable [DecidableEq K]
 
-/-- **`GL(2, K)` carries `0`, `1`, `∞` to any three pairwise distinct points** of the projective
-line. -/
+/-- *$`\operatorname{GL}(2, K)` carries $`0`, $`1`, $`\infty` to any three pairwise distinct points*
+of the projective line. -/
 theorem exists_smul_zero_one_infty_eq {x y z : OnePoint K} (hxy : x ≠ y) (hxz : x ≠ z)
     (hyz : y ≠ z) :
     ∃ g : GL (Fin 2) K, g • ((0 : K) : OnePoint K) = x ∧ g • ((1 : K) : OnePoint K) = y ∧
@@ -110,8 +117,8 @@ theorem exists_smul_zero_one_infty_eq {x y z : OnePoint K} (hxy : x ≠ y) (hxz 
     simp [GeneralLinearGroup.mkOfDetNeZero, hc]
   · rw [mul_smul, smul_infty_eq_self_iff.mpr (by simp [GeneralLinearGroup.mkOfDetNeZero]), hginf]
 
-/-- **Sharp triple transitivity of `PGL(2, K)`.** Exactly one Möbius transformation carries `0`,
-`1`, `∞` to three given pairwise distinct points of the projective line. -/
+/-- *Sharp triple transitivity of $`\operatorname{PGL}(2, K)`.* Exactly one Möbius transformation
+carries $`0`, $`1`, $`\infty` to three given pairwise distinct points of the projective line. -/
 theorem existsUnique_pgl_smul_zero_one_infty_eq {x y z : OnePoint K} (hxy : x ≠ y)
     (hxz : x ≠ z) (hyz : y ≠ z) :
     ∃! g : PGL(2, K), g • ((0 : K) : OnePoint K) = x ∧ g • ((1 : K) : OnePoint K) = y ∧
@@ -129,8 +136,9 @@ theorem existsUnique_pgl_smul_zero_one_infty_eq {x y z : OnePoint K} (hxy : x �
   rw [← ProjGenLinGroup.mk_eq_one, map_mul, map_inv, inv_mul_eq_one] at hcentre
   exact hcentre.symm
 
-/-- Three pairwise distinct points of the projective line are carried to `0`, `1`, `∞` by some
-element of `PGL(2, K)`: the inverse of the transformation carrying `0`, `1`, `∞` to them. -/
+/-- Three pairwise distinct points of the projective line are carried to $`0`, $`1`, $`\infty` by
+some element of $`\operatorname{PGL}(2, K)`: the inverse of the transformation carrying $`0`, $`1`,
+$`\infty` to them. -/
 theorem exists_pgl_smul_eq_zero_one_infty {x y z : OnePoint K} (hxy : x ≠ y) (hxz : x ≠ z)
     (hyz : y ≠ z) :
     ∃ g : PGL(2, K), g • x = (0 : K) ∧ g • y = (1 : K) ∧ g • z = ∞ := by
@@ -138,7 +146,7 @@ theorem exists_pgl_smul_eq_zero_one_infty {x y z : OnePoint K} (hxy : x ≠ y) (
   exact ⟨g⁻¹, by rw [← h0, inv_smul_smul], by rw [← h1, inv_smul_smul],
     by rw [← hinf, inv_smul_smul]⟩
 
-/-- Points carried to `0`, `1`, `∞` by a Möbius transformation are pairwise distinct. -/
+/-- Points carried to $`0`, $`1`, $`\infty` by a Möbius transformation are pairwise distinct. -/
 theorem pairwise_ne_of_smul_eq_zero_one_infty {x y z : OnePoint K} {g : PGL(2, K)}
     (hx : g • x = (0 : K)) (hy : g • y = (1 : K)) (hz : g • z = ∞) : x ≠ y ∧ x ≠ z ∧ y ≠ z := by
   refine ⟨?_, ?_, ?_⟩ <;> rintro rfl
@@ -146,8 +154,8 @@ theorem pairwise_ne_of_smul_eq_zero_one_infty {x y z : OnePoint K} {g : PGL(2, K
   · simp [hx] at hz
   · simp [hy] at hz
 
-/-- **`PGL(2, K)` acts 3-transitively on the projective line**: any ordered triple of distinct
-points is carried to any other by some Möbius transformation. -/
+/-- *$`\operatorname{PGL}(2, K)` acts 3-transitively on the projective line*: any ordered triple of
+distinct points is carried to any other by some Möbius transformation. -/
 instance instIsMultiplyPretransitivePGL :
     MulAction.IsMultiplyPretransitive PGL(2, K) (OnePoint K) 3 where
   exists_smul_eq a b := by
@@ -165,8 +173,8 @@ instance instIsMultiplyPretransitivePGL :
     · simp [← ha.2.1, hb.2.1]
     · simp [← ha.2.2, hb.2.2]
 
-/-- If every invertible matrix is a determinant-one matrix times a scalar matrix, `PSL(2, K)`
-acts sharply triply transitively on the projective line. -/
+/-- If every invertible matrix is a determinant-one matrix times a scalar matrix,
+$`\operatorname{PSL}(2, K)` acts sharply triply transitively on the projective line. -/
 private theorem existsUnique_psl_smul_zero_one_infty_eq_of_factor
     (hK : ∀ g : GL (Fin 2) K, ∃ (s : SL(2, K)) (u : Kˣ),
       SpecialLinearGroup.toGL s * GeneralLinearGroup.scalar (Fin 2) u = g)
@@ -181,9 +189,9 @@ private theorem existsUnique_psl_smul_zero_one_infty_eq_of_factor
   · simpa only [ProjectiveSpecialLinearGroup.toPGL_smul] using hg'
   · simpa [mul_smul] using hg
 
-/-- **Sharp triple transitivity of `PSL(2, K)` when units are squares.** If every unit of `K` is
-a square, exactly one element of `PSL(2, K)` carries `0`, `1`, `∞` to three given pairwise
-distinct points of the projective line. -/
+/-- *Sharp triple transitivity of $`\operatorname{PSL}(2, K)` when units are squares.* If every unit
+of {lean}`K` is a square, exactly one element of $`\operatorname{PSL}(2, K)` carries $`0`, $`1`,
+$`\infty` to three given pairwise distinct points of the projective line. -/
 theorem existsUnique_psl_smul_zero_one_infty_eq_of_roots
     (hK : ∀ r : Kˣ, ∃ k : Kˣ, k ^ 2 = r) {x y z : OnePoint K} (hxy : x ≠ y) (hxz : x ≠ z)
     (hyz : y ≠ z) :
@@ -193,10 +201,10 @@ theorem existsUnique_psl_smul_zero_one_infty_eq_of_roots
     (fun g ↦ GeneralLinearGroup.exists_toGL_mul_scalar_eq_of_roots g (by simpa using hK))
     hxy hxz hyz
 
-/-- **Sharp triple transitivity of `PSL(2, K)` over an algebraically closed field.** Exactly one
-element of `PSL(2, K)` carries `0`, `1`, `∞` to three given pairwise distinct points of the
-projective line. For `K = ℂ` these are the automorphisms of the Riemann sphere normalized at
-`(0, 1, ∞)`. -/
+/-- *Sharp triple transitivity of $`\operatorname{PSL}(2, K)` over an algebraically closed field.*
+Exactly one element of $`\operatorname{PSL}(2, K)` carries $`0`, $`1`, $`\infty` to three given
+pairwise distinct points of the projective line. For $`K = \mathbb{C}` these are the automorphisms
+of the Riemann sphere normalized at $`(0, 1, \infty)`. -/
 theorem existsUnique_psl_smul_zero_one_infty_eq [IsAlgClosed K] {x y z : OnePoint K}
     (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
     ∃! g : PSL(2, K), g • ((0 : K) : OnePoint K) = x ∧ g • ((1 : K) : OnePoint K) = y ∧
@@ -204,9 +212,9 @@ theorem existsUnique_psl_smul_zero_one_infty_eq [IsAlgClosed K] {x y z : OnePoin
   existsUnique_psl_smul_zero_one_infty_eq_of_factor
     GeneralLinearGroup.exists_toGL_mul_scalar_eq hxy hxz hyz
 
-/-- **Sharp triple transitivity of `PSL(2, K)` on ordered triples.** Over an algebraically closed
-field, exactly one element of `PSL(2, K)` carries the ordered triple `(0, 1, ∞)` to a given ordered
-triple of distinct points of the projective line. -/
+/-- *Sharp triple transitivity of $`\operatorname{PSL}(2, K)` on ordered triples.* Over an
+algebraically closed field, exactly one element of $`\operatorname{PSL}(2, K)` carries the ordered
+triple $`(0, 1, \infty)` to a given ordered triple of distinct points of the projective line. -/
 theorem existsUnique_psl_smul_zeroOneInftyTriple_eq [IsAlgClosed K] {p : Fin 3 → OnePoint K}
     (hp : Injective p) :
     ∃! g : PSL(2, K), g • (zeroOneInftyTriple K : Fin 3 → OnePoint K) = p := by
@@ -223,9 +231,9 @@ theorem existsUnique_psl_smul_zeroOneInftyTriple_eq [IsAlgClosed K] {p : Fin 3 �
     fin_cases i <;> simpa
   exact ⟨g, (key g).2 hg, fun h hh ↦ hu h ((key h).1 hh)⟩
 
-/-- **`PSL(2, K)` acts simply transitively on ordered triples of distinct points.** Over an
-algebraically closed field, exactly one element of `PSL(2, K)` carries a given ordered triple of
-distinct points of the projective line to another. -/
+/-- *$`\operatorname{PSL}(2, K)` acts simply transitively on ordered triples of distinct points.*
+Over an algebraically closed field, exactly one element of $`\operatorname{PSL}(2, K)` carries a
+given ordered triple of distinct points of the projective line to another. -/
 theorem existsUnique_psl_smul_eq_of_injective [IsAlgClosed K] {b p : Fin 3 → OnePoint K}
     (hb : Injective b) (hp : Injective p) : ∃! g : PSL(2, K), g • b = p := by
   obtain ⟨k, hk, -⟩ := existsUnique_psl_smul_zeroOneInftyTriple_eq hb

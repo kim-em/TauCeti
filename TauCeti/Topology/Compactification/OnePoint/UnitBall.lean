@@ -7,29 +7,35 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed unit ball with its boundary collapsed
 
-In a real seminormed space `E`, the open unit ball is homeomorphic to `E` itself
-(`OpenPartialHomeomorph.univUnitBall`).  This file sends the open unit ball onto `E ⊆ OnePoint E`
-along that homeomorphism and every other point, in particular the boundary sphere of the closed
-unit ball, to `∞`, as a partial equivalence
-`TauCeti.unitBallToOnePoint : PartialEquiv E (OnePoint E)`:
+In a real seminormed space $`E`, the open unit ball is homeomorphic to $`E` itself
+({name}`OpenPartialHomeomorph.univUnitBall`). This file sends the open unit ball onto
+$`E \subseteq \operatorname{OnePoint}(E)` along that homeomorphism and every other point, in
+particular the boundary sphere of the closed unit ball, to $`\infty`, as a partial equivalence
+{forward}`TauCeti.unitBallToOnePoint`, a {name}`PartialEquiv` from $`E` to
+$`\operatorname{OnePoint}(E)`:
 
-* on the open ball it is `univUnitBall.symm` followed by the inclusion `E → OnePoint E`, a
-  bijection onto the complement of `∞`;
-* every point of norm at least one, in particular the whole boundary sphere, goes to `∞`;
-* it is continuous on all of `E` (`TauCeti.continuous_unitBallToOnePoint`), in particular on the
-  closed unit ball, and its inverse is continuous on the complement of `∞`
-  (`TauCeti.continuousOn_unitBallToOnePoint_symm`).
+* on the open ball it is
+  the inverse of {name (full := OpenPartialHomeomorph.univUnitBall)}`univUnitBall`
+  followed by the inclusion {forward_lean}`E → OnePoint E`, a bijection onto the complement of
+  $`\infty`;
+* every point of norm at least one, in particular the whole boundary sphere, goes to $`\infty`;
+* it is continuous on all of $`E` ({forward}`TauCeti.continuous_unitBallToOnePoint`), in particular
+  on the closed unit ball, and its inverse is continuous on the complement of $`\infty`
+  ({forward}`TauCeti.continuousOn_unitBallToOnePoint_symm`).
 
-Composed with a homeomorphism from `OnePoint E` to a sphere, this is a characteristic map of the
-top cell of a sphere, in the shape Mathlib's classical CW complexes require.
+Composed with a homeomorphism from {forward_lean}`OnePoint E` to a sphere, this is a characteristic
+map of the top cell of a sphere, in the shape Mathlib's classical CW complexes require.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Example 0.3.
 -/
 
@@ -43,10 +49,11 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The closed unit ball of a real seminormed space `E` with its boundary collapsed to `∞`, as a
-partial equivalence `E → OnePoint E` with source the open unit ball and target the complement of
-`∞`.  A point `x` of norm less than one goes to `univUnitBall.symm x`, and every other point goes
-to `∞`. -/
+/-- The closed unit ball of a real seminormed space {lean}`E` with its boundary collapsed to
+$`\infty`, as a partial equivalence {lean}`E → OnePoint E` with source the open unit ball and target
+the complement of $`\infty`. A point $`x` of norm less than one goes to the image of $`x` under the
+inverse {name}`OpenPartialHomeomorph.symm` of {name}`OpenPartialHomeomorph.univUnitBall`, and every
+other point goes to $`\infty`. -/
 def unitBallToOnePoint : PartialEquiv E (OnePoint E) where
   toFun x := if ‖x‖ < 1 then ↑(OpenPartialHomeomorph.univUnitBall.symm x) else ∞
   invFun y := y.elim 0 OpenPartialHomeomorph.univUnitBall
@@ -97,18 +104,19 @@ theorem unitBallToOnePoint_symm_apply_coe (y : E) :
 theorem unitBallToOnePoint_symm_apply_infty : unitBallToOnePoint.symm (∞ : OnePoint E) = 0 :=
   (rfl)
 
-/-- The boundary sphere of the unit ball is collapsed to `∞`. -/
+/-- The boundary sphere of the unit ball is collapsed to $`\infty`. -/
 theorem mapsTo_unitBallToOnePoint_sphere :
     MapsTo unitBallToOnePoint (sphere (0 : E) 1) {∞} := fun _ hx ↦
   unitBallToOnePoint_apply_of_one_le_norm (mem_sphere_zero_iff_norm.1 hx).ge
 
-/-- The image of the open unit ball is the complement of `∞`. -/
+/-- The image of the open unit ball is the complement of $`\infty`. -/
 theorem image_unitBallToOnePoint_ball :
     unitBallToOnePoint '' ball (0 : E) 1 = {∞}ᶜ := by
   rw [← unitBallToOnePoint_source, PartialEquiv.image_source_eq_target, unitBallToOnePoint_target]
 
-/-- The image of the closed unit ball is all of `OnePoint E` when `E` has a point of nonzero
-norm: the open ball covers the complement of `∞` and the boundary sphere goes to `∞`. -/
+/-- The image of the closed unit ball is all of {lean}`OnePoint E` when {lean}`E` has a point of
+nonzero norm: the open ball covers the complement of $`\infty` and the boundary sphere goes to
+$`\infty`. -/
 theorem image_unitBallToOnePoint_closedBall [NontrivialTopology E] :
     unitBallToOnePoint '' closedBall (0 : E) 1 = univ := by
   refine eq_univ_of_forall fun y ↦ ?_
@@ -121,8 +129,8 @@ theorem image_unitBallToOnePoint_closedBall [NontrivialTopology E] :
     exact ⟨x, ball_subset_closedBall hx, hxy⟩
 
 /-- The collapse is continuous: approaching the boundary sphere from inside,
-`univUnitBall.symm` leaves every compact set, and outside the open ball the collapse is
-constantly `∞`. -/
+the inverse of {name (full := OpenPartialHomeomorph.univUnitBall)}`univUnitBall`
+leaves every compact set, and outside the open ball the collapse is constantly $`\infty`. -/
 theorem continuous_unitBallToOnePoint : Continuous (unitBallToOnePoint (E := E)) := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
   rcases lt_or_ge ‖x‖ 1 with hx | hx
@@ -152,7 +160,7 @@ theorem continuous_unitBallToOnePoint : Continuous (unitBallToOnePoint (E := E))
       exact congrArg norm (OpenPartialHomeomorph.univUnitBall.right_inv (mem_ball_zero_iff.2 hy1))
     · exact Or.inr (unitBallToOnePoint_apply_of_one_le_norm (not_lt.1 hy1))
 
-/-- The inverse of the collapse is continuous away from `∞`. -/
+/-- The inverse of the collapse is continuous away from $`\infty`. -/
 theorem continuousOn_unitBallToOnePoint_symm :
     ContinuousOn unitBallToOnePoint.symm (unitBallToOnePoint (E := E)).target := by
   rintro y hy

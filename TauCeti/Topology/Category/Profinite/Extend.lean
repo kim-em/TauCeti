@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Category.Profinite.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common refinements of maps from a profinite set to finite sets
 
-Limits over `StructuredArrow S FintypeCat.toProfinite`, the category of maps from a profinite set
-`S` to finite sets, are computed by comparing maps through a common refinement. This file shows
-that any two such maps factor through a common surjection onto a finite set
-(`Profinite.exists_structuredArrow_surjective_refinement`); the surjection is the projection of
-`S` onto a discrete quotient, as an object `(Profinite.Extend.functor S.asLimitCone).obj Q`.
-Every locally constant function on `S` is pulled back along such a map
-(`Profinite.liftOfDiscreteQuotient`, `Profinite.comap_liftOfDiscreteQuotient`,
-`Profinite.exists_structuredArrow_comap_eq`), finitely many of them along a common surjection
-(`Profinite.exists_structuredArrow_surjective_forall_comap_eq`), and pulling back is compatible
-with morphisms of `StructuredArrow S FintypeCat.toProfinite`
-(`Profinite.comap_comap_of_structuredArrow_hom`).
+Limits over {forward_lean (ns := CategoryTheory)}`StructuredArrow S FintypeCat.toProfinite`, the
+category of maps from a profinite set $`S` to finite sets, are computed by comparing maps through a
+common refinement. This file shows that any two such maps factor through a common surjection onto a
+finite set ({forward}`Profinite.exists_structuredArrow_surjective_refinement`); the surjection is
+the projection of $`S` onto a discrete quotient, as an object
+{forward_lean (ns := CategoryTheory)}`(Profinite.Extend.functor (S : Profinite).asLimitCone).obj (Q : DiscreteQuotient S)`.
+Every locally constant function on $`S` is pulled back along such a map
+({forward}`Profinite.liftOfDiscreteQuotient`, {forward}`Profinite.comap_liftOfDiscreteQuotient`,
+{forward}`Profinite.exists_structuredArrow_comap_eq`), finitely many of them along a common
+surjection ({forward}`Profinite.exists_structuredArrow_surjective_forall_comap_eq`), and pulling
+back is compatible with morphisms of
+{forward_lean (ns := CategoryTheory)}`StructuredArrow S FintypeCat.toProfinite`
+({forward}`Profinite.comap_comap_of_structuredArrow_hom`).
 -/
 
 public section
@@ -31,8 +36,8 @@ open CategoryTheory
 
 namespace Profinite
 
-/-- Any two maps from a profinite set `S` to finite sets factor through a common surjection from
-`S` onto a finite set. -/
+/-- Any two maps from a profinite set {lean}`S` to finite sets factor through a common surjection
+from {lean}`S` onto a finite set. -/
 theorem exists_structuredArrow_surjective_refinement (S : Profinite.{u})
     (j₁ j₂ : StructuredArrow S FintypeCat.toProfinite) :
     ∃ (j : StructuredArrow S FintypeCat.toProfinite) (_ : j ⟶ j₁) (_ : j ⟶ j₂),
@@ -57,8 +62,9 @@ theorem exists_structuredArrow_surjective_refinement (S : Profinite.{u})
     exact congrArg Prod.snd (congrFun f.lift_comp_proj x)
 
 
-/-- A locally constant function on a profinite set `S`, as a function on its discrete quotient by
-fibres, the target of the object `(Extend.functor S.asLimitCone).obj f.discreteQuotient`. -/
+/-- A locally constant function on a profinite set {lean}`S`, as a function on its discrete quotient
+by fibres, the target of the object {lean}`(Extend.functor S.asLimitCone).obj f.discreteQuotient`.
+-/
 noncomputable def liftOfDiscreteQuotient (S : Profinite.{u}) {Z : Type*} (f : LocallyConstant S Z) :
     LocallyConstant (FintypeCat.toProfinite.obj
       ((Extend.functor S.asLimitCone).obj f.discreteQuotient).right) Z :=
@@ -71,7 +77,8 @@ theorem comap_liftOfDiscreteQuotient (S : Profinite.{u}) {Z : Type*} (f : Locall
   -- `f.lift ∘ f.discreteQuotient.proj = f`.
   LocallyConstant.coe_injective f.lift_comp_proj
 
-/-- Every locally constant function on a profinite set `S` is pulled back from a finite set. -/
+/-- Every locally constant function on a profinite set {lean}`S` is pulled back from a finite set.
+-/
 theorem exists_structuredArrow_comap_eq (S : Profinite.{u}) {Z : Type*}
     (f : LocallyConstant S Z) :
     ∃ (j : StructuredArrow S FintypeCat.toProfinite)
@@ -79,8 +86,8 @@ theorem exists_structuredArrow_comap_eq (S : Profinite.{u}) {Z : Type*}
       LocallyConstant.comap j.hom.hom.hom φ = f :=
   ⟨_, _, S.comap_liftOfDiscreteQuotient f⟩
 
-/-- Finitely many locally constant functions on a profinite set `S` are pulled back along a common
-surjection from `S` onto a finite set. -/
+/-- Finitely many locally constant functions on a profinite set {lean}`S` are pulled back along a
+common surjection from {lean}`S` onto a finite set. -/
 theorem exists_structuredArrow_surjective_forall_comap_eq (S : Profinite.{u}) {Z : Type*}
     (s : Finset (LocallyConstant S Z)) :
     ∃ j : StructuredArrow S FintypeCat.toProfinite, Function.Surjective j.hom ∧
@@ -92,8 +99,8 @@ theorem exists_structuredArrow_surjective_forall_comap_eq (S : Profinite.{u}) {Z
   ext x
   exact congrFun (LocallyConstant.congr_fun (S.comap_liftOfDiscreteQuotient F) x) ⟨f, hf⟩
 
-/-- Pulling back along a morphism `k : j ⟶ j'` of maps from `S` to finite sets and then along `j`
-is pulling back along `j'`. -/
+/-- Pulling back along a morphism $`k : j \longrightarrow j'` of maps from {lean}`S` to finite sets
+and then along {lean}`j` is pulling back along {lean}`j'`. -/
 theorem comap_comap_of_structuredArrow_hom {S : Profinite.{u}}
     {j j' : StructuredArrow S FintypeCat.toProfinite} (k : j ⟶ j') {Z : Type*}
     (φ : LocallyConstant (FintypeCat.toProfinite.obj j'.right) Z) :

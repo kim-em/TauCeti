@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Topology.CWComplex.Classical.ComplexProjective
 public import TauCeti.Topology.CWComplex.Classical.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite CW structures with cells in even dimensions
 
-A space **has a connected even finite CW structure** (`TauCeti.HasConnectedEvenFiniteCWStructure`)
-when the whole space carries a finite CW structure with a single zero-cell and no cells of odd
-dimension. Without cells of dimension one, the connected components of a CW complex correspond to
-its zero-cells, so the single zero-cell is what makes the space connected. Over such a base, a
-fibration whose fibres have no odd cohomology has no odd cohomology either, and every class of the
-fibre over the zero-cell extends to the total space
-(`TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`): the relative cohomology of
-consecutive stages of the skeletal filtration vanishes in odd degrees.
+A space *has a connected even finite CW structure*
+({forward}`TauCeti.HasConnectedEvenFiniteCWStructure`) when the whole space carries a finite CW
+structure with a single zero-cell and no cells of odd dimension. Without cells of dimension one, the
+connected components of a CW complex correspond to its zero-cells, so the single zero-cell is what
+makes the space connected. Over such a base, a fibration whose fibres have no odd cohomology has no
+odd cohomology either, and every class of the fibre over the zero-cell extends to the total space
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.EvenCells")}`TauCeti.TopCat.epi_singularCohomologyMap_fiberι_of_evenCells`):
+the relative cohomology of consecutive stages of the skeletal filtration vanishes in odd degrees.
 
 Connected even finite CW structures transport along homeomorphisms
-(`TauCeti.HasConnectedEvenFiniteCWStructure.of_homeomorph`) and pass to products
-(`TauCeti.HasConnectedEvenFiniteCWStructure.prod`), because an `n`-cell of a product is a pair of a
-`p`-cell and a `q`-cell with `p + q = n` (`TauCeti.cellProdEquiv`), and one of `p` and `q` is odd
-when `n` is. Hence they pass to finite powers
-(`TauCeti.HasConnectedEvenFiniteCWStructure.pi`). Complex projective space `CPⁿ` has one, with one
-cell in each even dimension up to `2n`
-(`TauCeti.ComplexProjectiveSpace.hasConnectedEvenFiniteCWStructure`), and so has every finite
-power `(CPⁿ)^ι`, the base of the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`.
+({forward}`TauCeti.HasConnectedEvenFiniteCWStructure.of_homeomorph`) and pass to products
+({forward}`TauCeti.HasConnectedEvenFiniteCWStructure.prod`), because an $`n`-cell of a product is a
+pair of a $`p`-cell and a $`q`-cell with $`p + q = n` ({name}`TauCeti.cellProdEquiv`), and one of
+$`p` and $`q` is odd when $`n` is. Hence they pass to finite powers
+({forward}`TauCeti.HasConnectedEvenFiniteCWStructure.pi`). Complex projective space $`\mathrm{CP}^n`
+has one, with one cell in each even dimension up to $`2n`
+({forward}`TauCeti.ComplexProjectiveSpace.hasConnectedEvenFiniteCWStructure`), and so has every
+finite power $`(\mathrm{CP}^n)^\iota`, the base of the finite torus model
+$`(S^{2n+1})^\iota \to (\mathrm{CP}^n)^\iota`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0 (products of CW complexes) and Example 0.6 (the CW structure of `CPⁿ`).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0 (products of CW complexes) and Example 0.6 (the CW structure of $`\mathrm{CP}^n`).
 -/
 
 public section
@@ -46,14 +50,14 @@ universe u v
 
 namespace TauCeti
 
-/-- A space `X` **has a connected even finite CW structure** when `univ` carries a finite CW
-structure with a single zero-cell and no cells of odd dimension, as `CPⁿ` does. Use
-`TauCeti.hasConnectedEvenFiniteCWStructure_iff` to build or unpack it. -/
+/-- A space {lean}`X` *has a connected even finite CW structure* when {name}`univ` carries a finite
+CW structure with a single zero-cell and no cells of odd dimension, as $`\mathrm{CP}^n` does. Use
+{forward}`TauCeti.hasConnectedEvenFiniteCWStructure_iff` to build or unpack it. -/
 def HasConnectedEvenFiniteCWStructure (X : Type*) [TopologicalSpace X] : Prop :=
   ∃ _ : CWComplex (univ : Set X), RelCWComplex.Finite (univ : Set X) ∧
     Nat.card (cell (univ : Set X) 0) = 1 ∧ ∀ n, Odd n → IsEmpty (cell (univ : Set X) n)
 
-/-- A space has a connected even finite CW structure exactly when `univ` carries a finite CW
+/-- A space has a connected even finite CW structure exactly when {name}`univ` carries a finite CW
 structure with a single zero-cell and no cells of odd dimension. -/
 theorem hasConnectedEvenFiniteCWStructure_iff {X : Type*} [TopologicalSpace X] :
     HasConnectedEvenFiniteCWStructure X ↔
@@ -80,8 +84,8 @@ theorem of_homeomorph {Y : Type u} [TopologicalSpace Y] (h : HasConnectedEvenFin
   exact (e.isClosedEmbedding.relCWComplexCellEquiv _ _ n).isEmpty
 
 /-- The product of two connected even finite CW structures is a connected even finite CW
-structure: its `n`-cells are the pairs of a `p`-cell and a `q`-cell with `p + q = n`, and one of
-`p` and `q` is odd when `n` is. -/
+structure: its $`n`-cells are the pairs of a $`p`-cell and a $`q`-cell with $`p + q = n`, and one of
+$`p` and $`q` is odd when $`n` is. -/
 theorem prod {Y : Type v} [TopologicalSpace Y] (hX : HasConnectedEvenFiniteCWStructure X)
     (hY : HasConnectedEvenFiniteCWStructure Y) :
     HasConnectedEvenFiniteCWStructure (X × Y) := by
@@ -120,8 +124,8 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **`CPⁿ` has a connected even finite CW structure**: one cell in each even dimension `m ≤ 2n`,
-and no cells of odd dimension. -/
+/-- *$`\mathrm{CP}^n` has a connected even finite CW structure*: one cell in each even dimension
+$`m \le 2n`, and no cells of odd dimension. -/
 theorem hasConnectedEvenFiniteCWStructure :
     HasConnectedEvenFiniteCWStructure (ComplexProjectiveSpace n) := by
   let := cwComplex n

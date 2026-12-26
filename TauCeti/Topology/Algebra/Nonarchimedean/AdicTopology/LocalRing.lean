@@ -11,25 +11,30 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Finite
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic topologies on finite local algebras
 
-For a module-finite algebra `R → S` of commutative local rings, some positive power of the maximal
-ideal `𝔪_S` lies in `𝔪_R S` (`TauCeti.IsLocalRing.exists_maximalIdeal_pow_le_map`) while
-`𝔪_R S ≤ 𝔪_S`, so the two filtrations by ideal powers are cofinal and induce the same adic
-topology on `S` (`IsLocalRing.maximalIdeal_adicTopology_eq_map`), without any Noetherian hypothesis.
+For a module-finite algebra $`R \to S` of commutative local rings, some positive power of the
+maximal ideal $`\mathfrak{m}_S` lies in $`\mathfrak{m}_R S`
+({name}`TauCeti.IsLocalRing.exists_maximalIdeal_pow_le_map`) while
+$`\mathfrak{m}_R S \le \mathfrak{m}_S`, so the two filtrations by ideal powers are cofinal and
+induce the same adic topology on $`S` ({forward}`IsLocalRing.maximalIdeal_adicTopology_eq_map`),
+without any Noetherian hypothesis.
 
 ## Main results
 
-* `IsLocalRing.maximalIdeal_adicTopology_eq_map`: for a finite local algebra `R → S`, the
-  intrinsic maximal-ideal-adic topology coincides with the coefficient-induced adic topology.
+* {forward}`IsLocalRing.maximalIdeal_adicTopology_eq_map`: for a finite local algebra $`R \to S`,
+  the intrinsic maximal-ideal-adic topology coincides with the coefficient-induced adic topology.
 -/
 
 public section
 
-/-- For a finite local algebra `R → S`, the intrinsic `𝔪_S`-adic topology coincides with the
-`(𝔪_R S)`-adic topology induced from the coefficients. -/
+/-- For a finite local algebra $`R \to S`, the intrinsic $`\mathfrak{m}_S`-adic topology coincides
+with the $`(\mathfrak{m}_R S)`-adic topology induced from the coefficients. -/
 theorem IsLocalRing.maximalIdeal_adicTopology_eq_map (R S : Type*)
     [CommRing R] [IsLocalRing R]
     [CommRing S] [IsLocalRing S] [Algebra R S] [Module.Finite R S] :

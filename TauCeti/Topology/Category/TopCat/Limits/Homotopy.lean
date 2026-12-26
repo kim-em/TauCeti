@@ -11,28 +11,36 @@ public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import Mathlib.Topology.Homotopy.Basic
 import TauCeti.Topology.Category.TopCat.Limits.Basic
 import TauCeti.Topology.Homotopy.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopies out of colimits in `TopCat`
+# Homotopies out of colimits in {name}`TopCat`
 
-Let `X : J ⥤ TopCat` be a diagram of spaces with a colimit cocone `cX`, and let
-`f g : cX.pt → W` be continuous maps. Homotopies `H j` between the restrictions of `f` and `g` to
-the spaces `X j` which are compatible with the maps of the diagram glue to a homotopy from `f` to
-`g` (`CategoryTheory.Limits.IsColimit.homotopyDesc`). Read as maps into the path space `C(I, W)`,
-compatible homotopies form a cocone, and since `I` is locally compact the induced map out of the
-colimit uncurries to a continuous homotopy.
+Let $`X : J \to \mathsf{TopCat}` be a diagram of spaces with a colimit cocone $`cX`, and let $`f`
+and $`g` from the cocone point of $`cX` to $`W` be continuous maps. Homotopies $`H(j)` between the
+restrictions of $`f` and $`g` to the spaces $`X(j)` which are compatible with the maps of the
+diagram glue to a homotopy from $`f` to $`g`
+({forward}`CategoryTheory.Limits.IsColimit.homotopyDesc`). Read as maps into the path space
+$`C(I, W)`, compatible homotopies form a cocone, and since $`I` is locally compact the induced map
+out of the colimit uncurries to a continuous homotopy.
 
-For natural transformations `φ ψ : X ⟶ Z`, homotopies from `φ.app j` to `ψ.app j` compatible with
-the maps of the diagrams give a homotopy between the induced maps of colimits
-(`CategoryTheory.Limits.IsColimit.homotopic_map`). In particular, compatible homotopies `ψ ∘ φ ≃ id`
-make the map of colimits induced by `ψ` a left homotopy inverse of the one induced by `φ`
-(`CategoryTheory.Limits.IsColimit.map_comp_map_homotopic_id`).
+For natural transformations $`\varphi \psi : X \longrightarrow Z`, homotopies from the component
+{name}`CategoryTheory.NatTrans.app` of $`\varphi` at $`j` to the component
+{name}`CategoryTheory.NatTrans.app` of $`\psi` at $`j` compatible with the maps of the diagrams give
+a homotopy between the induced maps of colimits
+({forward}`CategoryTheory.Limits.IsColimit.homotopic_map`). In particular, compatible homotopies
+$`\psi \circ \varphi \simeq id` make the map of colimits induced by $`\psi` a left homotopy inverse
+of the one induced by $`\varphi`
+({forward}`CategoryTheory.Limits.IsColimit.map_comp_map_homotopic_id`).
 
 The pushout case, with homotopies given on the two legs of a pushout square, is
-`CategoryTheory.IsPushout.homotopyDesc`.
+{name (scope := "TauCeti.Topology.Category.TopCat.Pushout")}`CategoryTheory.IsPushout.homotopyDesc`.
 
-For a coproduct `∐ X` in `TopCat`, two maps `∐ X ⟶ Y` are homotopic as soon as their composites
-with every coprojection are (`TauCeti.TopCat.homotopic_of_homotopic_ι_comp`).
+For a coproduct $`\coprod X` in {name}`TopCat`, two maps $`\coprod X \longrightarrow Y` are
+homotopic as soon as their composites with every coprojection are
+({forward}`TauCeti.TopCat.homotopic_of_homotopic_ι_comp`).
 -/
 
 public section
@@ -51,7 +59,7 @@ variable {cX : Cocone X} (hcX : IsColimit cX) {W : Type u} [TopologicalSpace W]
   {f g : C(cX.pt, W)} (H : ∀ j, (f.comp (cX.ι.app j).hom).Homotopy (g.comp (cX.ι.app j).hom))
   (hH : ∀ ⦃i j : J⦄ (u : i ⟶ j) (t : I) (x : X.obj i), H j (t, X.map u x) = H i (t, x))
 
-/-- The map `cX.pt → C(I, W)` glued from the curried homotopies `H j`. -/
+/-- The map {lean}`cX.pt → C(I, W)` glued from the curried homotopies $`H(j)`. -/
 private noncomputable def homotopyCurry : cX.pt ⟶ TopCat.of C(I, W) :=
   hcX.desc
     { pt := TopCat.of C(I, W)
@@ -67,10 +75,10 @@ private theorem homotopyCurry_ι (j : J) (x : X.obj j) (t : I) :
   rw [homotopyCurry, ← ConcreteCategory.comp_apply, hcX.fac]
   rfl
 
-/-- **Gluing homotopies on a colimit.** Let `cX` be a colimit cocone of a diagram `X` of spaces,
-and let `f g : cX.pt → W` be continuous maps. Homotopies `H j` between the restrictions of `f` and
-`g` to the spaces `X j` which are compatible with the maps of the diagram glue to a homotopy from
-`f` to `g`. -/
+/-- *Gluing homotopies on a colimit.* Let {lean}`cX` be a colimit cocone of a diagram {lean}`X` of
+spaces, and let $`f` and $`g` from the cocone point of $`cX` to $`W` be continuous maps. Homotopies
+$`H(j)` between the restrictions of {lean}`f` and {lean}`g` to the spaces $`X(j)` which are
+compatible with the maps of the diagram glue to a homotopy from {lean}`f` to {lean}`g`. -/
 noncomputable def homotopyDesc : f.Homotopy g where
   toContinuousMap := (hcX.homotopyCurry H hH).hom.uncurry.comp prodSwap
   map_zero_left x := by
@@ -80,7 +88,8 @@ noncomputable def homotopyDesc : f.Homotopy g where
     obtain ⟨j, y, rfl⟩ := Concrete.isColimit_exists_rep X hcX x
     exact (hcX.homotopyCurry_ι H hH j y 1).trans ((H j).apply_one y)
 
-/-- On `X j`, the glued homotopy `CategoryTheory.Limits.IsColimit.homotopyDesc` is `H j`. -/
+/-- On $`X(j)`, the glued homotopy {name}`CategoryTheory.Limits.IsColimit.homotopyDesc` is
+{lean}`H j`. -/
 @[simp]
 theorem homotopyDesc_apply_ι (j : J) (t : I) (x : X.obj j) :
     hcX.homotopyDesc H hH (t, dsimp% cX.ι.app j x) = H j (t, x) :=
@@ -88,10 +97,12 @@ theorem homotopyDesc_apply_ι (j : J) (t : I) (x : X.obj j) :
 
 end homotopyDesc
 
-/-- **Gluing homotopies of maps of diagrams on a colimit.** Let `φ ψ : X ⟶ Z` be maps of diagrams
-of spaces, and let `H j` be homotopies from `φ.app j` to `ψ.app j` which are compatible with the
-maps of the diagrams. Then for a colimit cocone `cX` of `X` and any cocone `cZ` of `Z`, the induced
-maps `cX.pt → cZ.pt` are homotopic. -/
+/-- *Gluing homotopies of maps of diagrams on a colimit.* Let $`\varphi \psi : X \longrightarrow Z`
+be maps of diagrams of spaces, and let $`H(j)` be homotopies from the component
+{name}`CategoryTheory.NatTrans.app` of $`\varphi` at $`j` to the component
+{name}`CategoryTheory.NatTrans.app` of $`\psi` at $`j` which are compatible with the maps of the
+diagrams. Then for a colimit cocone {lean}`cX` of {lean}`X` and any cocone {lean}`cZ` of {lean}`Z`,
+the induced maps {lean}`cX.pt → cZ.pt` are homotopic. -/
 theorem homotopic_map {cX : Cocone X} (hcX : IsColimit cX) (cZ : Cocone Z) {φ ψ : X ⟶ Z}
     (H : ∀ j, (φ.app j).hom.Homotopy (ψ.app j).hom)
     (hH : ∀ ⦃i j : J⦄ (u : i ⟶ j) (t : I) (x : X.obj i),
@@ -106,10 +117,11 @@ theorem homotopic_map {cX : Cocone X} (hcX : IsColimit cX) (cZ : Cocone Z) {φ �
   simp only [Homotopy.cast_apply, Homotopy.comp_apply, Homotopy.refl_apply, hH]
   exact ConcreteCategory.congr_hom (cZ.w u) (H i (t, x))
 
-/-- **Left homotopy inverses on a colimit.** Let `φ : X ⟶ Z` and `ψ : Z ⟶ X` be maps of diagrams
-of spaces, and let `H j : ψ.app j ∘ φ.app j ≃ id` be homotopies which are compatible with the maps
-of `X`. Then for colimit cocones `cX` of `X` and `cZ` of `Z`, the map induced by `ψ` is a left
-homotopy inverse of the map induced by `φ`. -/
+/-- *Left homotopy inverses on a colimit.* Let $`\varphi : X \longrightarrow Z` and
+$`\psi : Z \longrightarrow X` be maps of diagrams of spaces, and let
+$`H(j) : \psi_j \circ \varphi_j \simeq \operatorname{id}` be homotopies which are compatible with
+the maps of {lean}`X`. Then for colimit cocones {lean}`cX` of {lean}`X` and {lean}`cZ` of {lean}`Z`,
+the map induced by {lean}`ψ` is a left homotopy inverse of the map induced by {lean}`φ`. -/
 theorem map_comp_map_homotopic_id {cX : Cocone X} (hcX : IsColimit cX) {cZ : Cocone Z}
     (hcZ : IsColimit cZ) {φ : X ⟶ Z} {ψ : Z ⟶ X}
     (H : ∀ j, ((ψ.app j).hom.comp (φ.app j).hom).Homotopy (ContinuousMap.id (X.obj j)))
@@ -126,9 +138,10 @@ end CategoryTheory.Limits.IsColimit
 
 namespace TauCeti.TopCat
 
-/-- **Maps out of a coproduct in `TopCat` are homotopic if their restrictions to the summands
-are.** If `Sigma.ι X i ≫ φ` and `Sigma.ι X i ≫ ψ` are homotopic for every `i`, then so are
-`φ, ψ : ∐ X ⟶ Y`. -/
+/-- *Maps out of a coproduct in {name}`TopCat` are homotopic if their restrictions to the summands
+are.* If the composite of the coprojection {lean}`Sigma.ι X` at $`i` with {lean}`φ` and the
+composite of the coprojection {lean}`Sigma.ι X` at $`i` with {lean}`ψ` are homotopic for every $`i`,
+then so are {lean}`φ` and {lean}`ψ` from {lean}`∐ X` to {lean}`Y`. -/
 theorem homotopic_of_homotopic_ι_comp {ι : Type u} {X : ι → TopCat.{u}} {Y : TopCat.{u}}
     {φ ψ : ∐ X ⟶ Y}
     (h : ∀ i, (Sigma.ι X i ≫ φ).hom.Homotopic (Sigma.ι X i ≫ ψ).hom) :

@@ -7,52 +7,60 @@ module
 
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact
 public import TauCeti.Topology.ComplexProjectiveSpace.Line.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projective line induces an isomorphism on `π₂(CPⁿ)`
+# The projective line induces an isomorphism on $`\pi_2(\mathrm{CP}^n)`
 
-An ordered orthonormal two-frame `f = (f₀, f₁)` of `ℂⁿ⁺¹` spans a complex plane, whose projective
-line is the image of `ι_f : CP¹ → CPⁿ`, `[a : b] ↦ [a f₀ + b f₁]`
-(`(TauCeti.ComplexProjectiveSpace.lineMap n).curry f`). The map `ι_f` is covered by the isometric
-embedding `S³ → S²ⁿ⁺¹`, `(a, b) ↦ a f₀ + b f₁`, of unit spheres, which commutes with unit complex
-scalars. So `ι_f` is a map of Hopf fibrations, and on the fibres over `[e₀]` and `[f₀]` it is the
-identity of the circle, read through `u ↦ u • e₀` and `u ↦ u • f₀`. Naturality of the boundary map
-of the Hopf fibration (`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_of_smul_comm`)
-then shows that `ι_f` intertwines the boundary maps `π_{k+1}(CP¹) → π_k(S¹)` and
-`π_{k+1}(CPⁿ) → π_k(S¹)` of the two Hopf fibrations
-(`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_lineMap`).
+An ordered orthonormal two-frame $`f = (f_0, f_1)` of $`\mathbb{C}^{n+1}` spans a complex plane,
+whose projective line is the image of $`\iota_f : \mathrm{CP}^1 \to \mathrm{CP}^n`,
+$`[a : b] \mapsto [a f_0 + b f_1]`
+({forward_lean}`(TauCeti.ComplexProjectiveSpace.lineMap n).curry f`). The map $`\iota_f` is covered
+by the isometric embedding $`S^3 \to S^{2n+1}`, $`(a, b) \mapsto a f_0 + b f_1`, of unit spheres,
+which commutes with unit complex scalars. So $`\iota_f` is a map of Hopf fibrations, and on the
+fibres over $`[e_0]` and $`[f_0]` it is the identity of the circle, read through
+$`u \mapsto u \cdot e_0` and $`u \mapsto u \cdot f_0`. Naturality of the boundary map of the Hopf
+fibration ({name}`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_of_smul_comm`) then
+shows that $`\iota_f` intertwines the boundary maps $`\pi_{k+1}(\mathrm{CP}^1) \to \pi_k(S^1)` and
+$`\pi_{k+1}(\mathrm{CP}^n) \to \pi_k(S^1)` of the two Hopf fibrations
+({forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_lineMap`).
 
-In degree two both boundary maps are isomorphisms onto `π₁(S¹)`
-(`TauCeti.ComplexProjectiveSpace.bijective_hopfBoundary`), so `ι_f` induces an isomorphism
-`π₂(CP¹, [e₀]) ≅ π₂(CPⁿ, [f₀])`
-(`TauCeti.ComplexProjectiveSpace.lineHomotopyGroupMulEquiv`). Composing with the homeomorphism
-`CP¹ ≃ₜ S²` of the Hopf map, the projective line as a two-sphere, `σ_f : S² → CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.lineSphereFamily`), induces an isomorphism
-`π₂(S², north) ≅ π₂(CPⁿ, [f₀])`
-(`TauCeti.ComplexProjectiveSpace.lineSphereHomotopyGroupMulEquiv`), so it sends a generator of
-`π₂(S²)` to a generator of `π₂(CPⁿ)`. No sign normalization of this generator is fixed here. The
-two-sphere `σ_f` is meant as input for a based loop `S¹ → ΩCPⁿ` adjoint to a projective line; that
-loop is not constructed in this file.
+In degree two both boundary maps are isomorphisms onto $`\pi_1(S^1)`
+({name}`TauCeti.ComplexProjectiveSpace.bijective_hopfBoundary`), so $`\iota_f` induces an
+isomorphism $`\pi_2(\mathrm{CP}^1, [e_0]) \cong \pi_2(\mathrm{CP}^n, [f_0])`
+({forward}`TauCeti.ComplexProjectiveSpace.lineHomotopyGroupMulEquiv`). Composing with the
+homeomorphism $`\mathrm{CP}^1 \simeq_{t} S^2` of the Hopf map, the projective line as a two-sphere,
+$`\sigma_f : S^2 \to \mathrm{CP}^n` ({name}`TauCeti.ComplexProjectiveSpace.lineSphereFamily`),
+induces an isomorphism $`\pi_2(S^2, \mathrm{north}) \cong \pi_2(\mathrm{CP}^n, [f_0])`
+({forward}`TauCeti.ComplexProjectiveSpace.lineSphereHomotopyGroupMulEquiv`), so it sends a generator
+of $`\pi_2(S^2)` to a generator of $`\pi_2(\mathrm{CP}^n)`. No sign normalization of this generator
+is fixed here. The two-sphere $`\sigma_f` is meant as input for a based loop
+$`S^1 \to \Omega \mathrm{CP}^n` adjoint to a projective line; that loop is not constructed in this
+file.
 
-Homotopy groups are indexed as in `TauCeti.ComplexProjectiveSpace.hopfBoundary`: `π_{k+1}` is
-modelled on the cube `I^(Option N)` for a finite type `N` of cardinality `k`, so `π₂` is the case
-`Nat.card N = 1`.
+Homotopy groups are indexed as in {name}`TauCeti.ComplexProjectiveSpace.hopfBoundary`: $`\pi_{k+1}`
+is modelled on the cube $`I^{\operatorname{Option} N}` for a finite type $`N` of cardinality $`k`,
+so $`\pi_2` is the case {forward_lean}`Nat.card N = 1`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_lineMap`: the projective line of
-  `f` intertwines the boundary maps of the Hopf fibrations of `CP¹` and `CPⁿ`, in every degree.
-* `TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_lineMap`: the projective line induces
-  a bijection `π₂(CP¹, [e₀]) → π₂(CPⁿ, [f₀])`.
-* `TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_lineSphereFamily`: the projective
-  line as a two-sphere induces a bijection `π₂(S², north) → π₂(CPⁿ, [f₀])`.
-* `TauCeti.ComplexProjectiveSpace.lineHomotopyGroupMulEquiv`,
-  `TauCeti.ComplexProjectiveSpace.lineSphereHomotopyGroupMulEquiv`: these bijections as group
-  isomorphisms.
+* {forward}`TauCeti.ComplexProjectiveSpace.hopfBoundary_homotopyGroupMap_lineMap`: the projective
+  line of $`f` intertwines the boundary maps of the Hopf fibrations of $`\mathrm{CP}^1` and
+  $`\mathrm{CP}^n`, in every degree.
+* {forward}`TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_lineMap`: the projective line
+  induces a bijection $`\pi_2(\mathrm{CP}^1, [e_0]) \to \pi_2(\mathrm{CP}^n, [f_0])`.
+* {forward}`TauCeti.ComplexProjectiveSpace.bijective_homotopyGroupMap_lineSphereFamily`: the
+  projective line as a two-sphere induces a bijection
+  $`\pi_2(S^2, \mathrm{north}) \to \pi_2(\mathrm{CP}^n, [f_0])`.
+* {forward}`TauCeti.ComplexProjectiveSpace.lineHomotopyGroupMulEquiv`,
+  {forward}`TauCeti.ComplexProjectiveSpace.lineSphereHomotopyGroupMulEquiv`: these bijections as
+  group isomorphisms.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Theorem 4.41 and Example 4.45.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.5 (the projective lines in the proof
@@ -69,16 +77,16 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ} {N : Type*} (f : finiteOrthonormalFrame ℂ 2 (n + 1))
 
-/-- The first standard basis vector `e₀` of `ℂ²`, a unit vector. -/
+/-- The first standard basis vector {name}`e₀` of $`\mathbb{C}^2`, a unit vector. -/
 private abbrev e₀ : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
 
 variable [Finite N]
 
-/-- **The projective line intertwines the Hopf boundary maps.** The projective line
-`ι_f : CP¹ → CPⁿ` of an orthonormal two-frame `f` carries the boundary map
-`π_{k+1}(CP¹, [e₀]) → π_k(S¹, 1)` of the Hopf fibration of `CP¹` to that of `CPⁿ` at `[f₀]`:
-`∂ (ι_f)_* a = ∂ a`. -/
+/-- *The projective line intertwines the Hopf boundary maps.* The projective line
+$`\iota_f : \mathrm{CP}^1 \to \mathrm{CP}^n` of an orthonormal two-frame {lean}`f` carries the
+boundary map $`\pi_{k+1}(\mathrm{CP}^1, [e_0]) \to \pi_k(S^1, 1)` of the Hopf fibration of
+$`\mathrm{CP}^1` to that of $`\mathrm{CP}^n` at $`[f_0]`: $`\partial (\iota_f)_* a = \partial a`. -/
 @[simp]
 theorem hopfBoundary_homotopyGroupMap_lineMap
     (a : HomotopyGroup (Option N) (ComplexProjectiveSpace 1)
@@ -89,10 +97,10 @@ theorem hopfBoundary_homotopyGroupMap_lineMap
   hopfBoundary_homotopyGroupMap_of_smul_comm (lineVector_smul f) (lineMap_mk_lineVector f) e₀
     (Subtype.ext <| by simp) _ a
 
-/-- **The projective line induces an isomorphism on `π₂`.** For an orthonormal two-frame `f` of
-`ℂⁿ⁺¹`, the projective line `ι_f : CP¹ → CPⁿ` induces a bijection
-`π₂(CP¹, [e₀]) → π₂(CPⁿ, [f₀])`: it commutes with the boundary maps of the Hopf fibrations, which
-are both bijections onto `π₁(S¹)`. -/
+/-- *The projective line induces an isomorphism on $`\pi_2`.* For an orthonormal two-frame {lean}`f`
+of $`\mathbb{C}^{n+1}`, the projective line $`\iota_f : \mathrm{CP}^1 \to \mathrm{CP}^n` induces a
+bijection $`\pi_2(\mathrm{CP}^1, [e_0]) \to \pi_2(\mathrm{CP}^n, [f_0])`: it commutes with the
+boundary maps of the Hopf fibrations, which are both bijections onto $`\pi_1(S^1)`. -/
 theorem bijective_homotopyGroupMap_lineMap [Nonempty N] (hN : Nat.card N < 2) :
     Function.Bijective
       (HomotopyGroup.map (N := Option N) ((lineMap n).curry f)
@@ -105,9 +113,10 @@ theorem bijective_homotopyGroupMap_lineMap [Nonempty N] (hN : Nat.card N < 2) :
     hopfBoundary _ N from funext (hopfBoundary_homotopyGroupMap_lineMap f)]
   exact bijective_hopfBoundary _ (by omega)
 
-/-- **The projective line as a two-sphere induces an isomorphism on `π₂`.** For an orthonormal
-two-frame `f` of `ℂⁿ⁺¹`, the two-sphere `σ_f : S² → CPⁿ`, `h (a, b) ↦ [a f₀ + b f₁]`, induces a
-bijection `π₂(S², north) → π₂(CPⁿ, [f₀])`. -/
+/-- *The projective line as a two-sphere induces an isomorphism on $`\pi_2`.* For an orthonormal
+two-frame {lean}`f` of $`\mathbb{C}^{n+1}`, the two-sphere $`\sigma_f : S^2 \to \mathrm{CP}^n`,
+$`h (a, b) \mapsto [a f_0 + b f_1]`, induces a bijection
+$`\pi_2(S^2, \mathrm{north}) \to \pi_2(\mathrm{CP}^n, [f_0])`. -/
 theorem bijective_homotopyGroupMap_lineSphereFamily [Nonempty N] (hN : Nat.card N < 2) :
     Function.Bijective
       (HomotopyGroup.map (N := Option N) (lineSphereFamily n f)
@@ -122,8 +131,8 @@ theorem bijective_homotopyGroupMap_lineSphereFamily [Nonempty N] (hN : Nat.card 
 
 variable [DecidableEq N] [Nonempty N]
 
-/-- The isomorphism `π₂(CP¹, [e₀]) ≃* π₂(CPⁿ, [f₀])` induced by the projective line of an
-orthonormal two-frame `f`. -/
+/-- The isomorphism $`\pi_2(\mathrm{CP}^1, [e_0]) \simeq_{*} \pi_2(\mathrm{CP}^n, [f_0])` induced by
+the projective line of an orthonormal two-frame {lean}`f`. -/
 def lineHomotopyGroupMulEquiv (hN : Nat.card N < 2) :
     HomotopyGroup (Option N) (ComplexProjectiveSpace 1)
       (mk 1 ⟨EuclideanSpace.single 0 1, by simp⟩) ≃*
@@ -139,8 +148,9 @@ theorem lineHomotopyGroupMulEquiv_apply (hN : Nat.card N < 2)
       HomotopyGroup.map ((lineMap n).curry f) (lineMap_mk_single_zero f) a :=
   (rfl)
 
-/-- The isomorphism `π₂(S², north) ≃* π₂(CPⁿ, [f₀])` induced by the projective line of an
-orthonormal two-frame `f`, parametrized by the two-sphere through the Hopf map. -/
+/-- The isomorphism $`\pi_2(S^2, \mathrm{north}) \simeq_{*} \pi_2(\mathrm{CP}^n, [f_0])` induced by
+the projective line of an orthonormal two-frame {lean}`f`, parametrized by the two-sphere through
+the Hopf map. -/
 def lineSphereHomotopyGroupMulEquiv (hN : Nat.card N < 2) :
     HomotopyGroup (Option N) Sphere2 Sphere2.north ≃*
       HomotopyGroup (Option N) (ComplexProjectiveSpace n) (mk n (f.toSphere 0)) :=

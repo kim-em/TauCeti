@@ -13,6 +13,9 @@ import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform local properties and norm bounds over compact parameter sets
@@ -23,38 +26,44 @@ It also gives a norm-ball version of the tube lemma for properties near a compac
 
 ## Main declarations
 
-* `IsCompact.exists_pos_forall_norm_lt`: a property holding near each point of `{0} × K`
-  holds on a uniform norm-ball times `K`.
-* `IsCompact.exists_eventually_norm_le`: a function continuous at every point of a compact fiber
-  is uniformly bounded on nearby fibers, which remain in any open set containing the original
+* {forward}`IsCompact.exists_pos_forall_norm_lt`: a property holding near each point of
+  $`\{0\} \times K` holds on a uniform norm-ball times $`K`.
+* {forward}`IsCompact.exists_eventually_norm_le`: a function continuous at every point of a compact
+  fiber is uniformly bounded on nearby fibers, which remain in any open set containing the original
   fiber.
-* `IsCompact.exists_pos_forall_norm_sub_le`: a function continuous at the points of the graph of a
-  map over a compact set is uniformly continuous there, in the fibre direction.
-* `IsCompact.exists_forall_norm_le_of_eventually_eq_zero`: a function continuous on `K × X`, with
-  `K` compact, vanishing outside `K × L` for a compact `L ⊆ X`, is bounded on `K × X`.
-* `IsCompact.exists_forall_le_and_one_le_mul_of_continuousOn`: a real function continuous and
-  positive on a compact set `K` satisfies `w ≤ Λ` and `1 ≤ Λ w` on `K`, for some `Λ ≥ 0`.
-* `IsCompact.continuousAt_of_abs_sub_le_mul`: a real function whose increments at `σ₀` are
-  controlled by the supremum over a compact set `K` of a continuous nonnegative function vanishing
-  at `σ₀` is continuous at `σ₀`.
-* `IsCompact.exists_norm_sum_smul_le`: on a compact set, a finite combination with continuous
-  coefficients is bounded by a constant times a common bound of the vectors.
-* `TauCeti.exists_nonneg_forall_notMem_norm_lt`: in a compact space covered by open sets `U` and
-  `V`, the coordinates of the points of `U` outside `V` are bounded.
-* `TauCeti.exists_pos_forall_norm_le_and_exists_norm_eq`: a continuous injective map from a compact
-  space with two distinct points into a normed group attains a positive maximal norm.
-* `TauCeti.exists_isCompact_subset_mapsTo_affine`: small affine variations of a compact interval
-  path fit in one compact subset of its open spatial domain.
-* `TauCeti.eventually_principal_closedBall_prod_cocompact_iff`: a statement holds eventually
-  along `𝓟 (closedBall 0 s) ×ˢ cocompact E` exactly when it holds on a region `‖p‖ ≤ s`,
-  `‖z‖ ≥ R`.
-* `TauCeti.isBigO_principal_closedBall_prod_cocompact_of_forall_eq_of_forall_norm_le`: bounds on a
-  region `‖p‖ < r₂`, `‖z‖ > R₁` give `O(ρ)` along `𝓟 (closedBall 0 s) ×ˢ cocompact E` for `s < r₂`.
-* `TauCeti.not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop`: a family whose values at
-  one point of `S` have norms tending to infinity has images of `S` in no fixed compact set.
-* `TauCeti.tendsto_comap_fst_cocompact_of_eq_zero`: a map on `ℝ × X` vanishing for `|s| > R`
-  tends to zero as `|s| → ∞`, uniformly in the second coordinate.
-* `TauCeti.tendsto_abs_cocompact_atTop`: `|x|` tends to infinity along `cocompact ℝ`.
+* {forward}`IsCompact.exists_pos_forall_norm_sub_le`: a function continuous at the points of the
+  graph of a map over a compact set is uniformly continuous there, in the fibre direction.
+* {forward}`IsCompact.exists_forall_norm_le_of_eventually_eq_zero`: a function continuous on
+  $`K \times X`, with $`K` compact, vanishing outside $`K \times L` for a compact $`L \subseteq X`,
+  is bounded on $`K \times X`.
+* {forward}`IsCompact.exists_forall_le_and_one_le_mul_of_continuousOn`: a real function continuous
+  and positive on a compact set $`K` satisfies $`w \le \Lambda` and $`1 \le \Lambda w` on $`K`, for
+  some $`\Lambda \ge 0`.
+* {forward}`IsCompact.continuousAt_of_abs_sub_le_mul`: a real function whose increments at
+  $`\sigma_0` are controlled by the supremum over a compact set $`K` of a continuous nonnegative
+  function vanishing at $`\sigma_0` is continuous at $`\sigma_0`.
+* {forward}`IsCompact.exists_norm_sum_smul_le`: on a compact set, a finite combination with
+  continuous coefficients is bounded by a constant times a common bound of the vectors.
+* {forward}`TauCeti.exists_nonneg_forall_notMem_norm_lt`: in a compact space covered by open sets
+  $`U` and $`V`, the coordinates of the points of $`U` outside $`V` are bounded.
+* {forward}`TauCeti.exists_pos_forall_norm_le_and_exists_norm_eq`: a continuous injective map from a
+  compact space with two distinct points into a normed group attains a positive maximal norm.
+* {forward}`TauCeti.exists_isCompact_subset_mapsTo_affine`: small affine variations of a compact
+  interval path fit in one compact subset of its open spatial domain.
+* {forward}`TauCeti.eventually_principal_closedBall_prod_cocompact_iff`: a statement holds
+  eventually along
+  $`\mathcal{P}(\operatorname{closedBall}(0, s)) \times^{s} \operatorname{cocompact}(E)` exactly
+  when it holds on a region $`\|p\| \le s`, $`\|z\| \ge R`.
+* {forward}`TauCeti.isBigO_principal_closedBall_prod_cocompact_of_forall_eq_of_forall_norm_le`:
+  bounds on a region $`\|p\| < r_2`, $`\|z\| > R_1` give $`O(\rho)` along
+  $`\mathcal{P}(\operatorname{closedBall}(0, s)) \times^{s} \operatorname{cocompact}(E)` for
+  $`s < r_2`.
+* {forward}`TauCeti.not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop`: a family whose values
+  at one point of $`S` have norms tending to infinity has images of $`S` in no fixed compact set.
+* {forward}`TauCeti.tendsto_comap_fst_cocompact_of_eq_zero`: a map on $`\mathbb{R} \times X`
+  vanishing for $`|s| > R` tends to zero as $`|s| \to \infty`, uniformly in the second coordinate.
+* {forward}`TauCeti.tendsto_abs_cocompact_atTop`: $`|x|` tends to infinity along
+  $`\operatorname{cocompact}(\mathbb{R})`.
 -/
 
 public section
@@ -64,16 +73,16 @@ open scoped NNReal Topology
 
 variable {X P H : Type*} [TopologicalSpace X] [TopologicalSpace P] [SeminormedAddGroup H]
 
-/-- A property holding near every point of `{0} × K`, with `K` compact, holds uniformly on
-the product of a sufficiently small norm-ball about zero with `K`. -/
+/-- A property holding near every point of $`\{0\} \times K`, with {lean}`K` compact, holds
+uniformly on the product of a sufficiently small norm-ball about zero with {lean}`K`. -/
 theorem IsCompact.exists_pos_forall_norm_lt {K : Set P} (hK : IsCompact K)
     {Q : H → P → Prop} (hQ : ∀ y ∈ K, ∀ᶠ z in 𝓝 ((0 : H), y), Q z.1 z.2) :
     ∃ r > 0, ∀ ⦃x : H⦄, ‖x‖ < r → ∀ y ∈ K, Q x y := by
   simpa using Metric.eventually_nhds_iff.1 (hK.eventually_forall_of_forall_eventually hQ)
 
-/-- A function continuous at every point of `{x₀} × K`, with `K` compact, is uniformly bounded
-on `{x} × K` for `x` near `x₀`. These nearby fibers also lie in any open set `W` containing
-the original fiber. -/
+/-- A function continuous at every point of {lean}`({x₀} : Set X) ×ˢ K`, with {lean}`K` compact, is
+uniformly bounded on $`\{x\} \times K` for $`x` near {lean}`x₀`. These nearby fibers also lie in any
+open set {lean}`W` containing the original fiber. -/
 theorem IsCompact.exists_eventually_norm_le {K : Set P} (hK : IsCompact K)
     {W : Set (X × P)} {F : X × P → H} {x₀ : X} (hW : IsOpen W)
     (hF : ∀ y ∈ K, ContinuousAt F (x₀, y)) (hx₀ : ∀ y ∈ K, (x₀, y) ∈ W) :
@@ -85,10 +94,11 @@ theorem IsCompact.exists_eventually_norm_le {K : Set P} (hK : IsCompact K)
     (hF y hy).norm.eventually_lt_const ((hC y hy).trans_lt (lt_add_one C))] with z hzW hz
   exact ⟨hzW, hz.le⟩
 
-/-- **Uniform continuity at a compact graph.** Let `x : P → E` be continuous on a compact set `K`,
-and let `Φ : P × E → G` be continuous at the points `(p, x p)`, `p ∈ K`. For every `ε > 0` there is
-`δ > 0` such that `‖Φ (p, y) - Φ (p, x p)‖ ≤ ε` for every `p ∈ K` and every `y` with
-`‖y - x p‖ ≤ δ`. -/
+/-- *Uniform continuity at a compact graph.* Let $`x : P \to E` be continuous on a compact set
+{lean}`K`, and let $`\Phi : P \times E \to G` be continuous at the points $`(p, x(p))`, $`p \in K`.
+For every $`\varepsilon > 0` there is $`\delta > 0` such that
+$`\|\Phi (p, y) - \Phi (p, x p)\| \le \varepsilon` for every $`p \in K` and every $`y` with
+$`\|y - x p\| \le \delta`. -/
 theorem IsCompact.exists_pos_forall_norm_sub_le {M E G : Type*} [PseudoMetricSpace M]
     [SeminormedAddCommGroup E] [SeminormedAddCommGroup G] {K : Set M} (hK : IsCompact K)
     {x : M → E} (hx : ContinuousOn x K) {Φ : M × E → G}
@@ -100,8 +110,8 @@ theorem IsCompact.exists_pos_forall_norm_sub_le {M E G : Type*} [PseudoMetricSpa
   rw [← dist_eq_norm]
   exact (h p hp y (by rw [dist_eq_norm]; linarith)).le
 
-/-- A function `Y` continuous on `K × X`, with `K` compact, and vanishing at `(t, x)` for `x`
-outside a compact subset of `X`, is bounded on `K × X`. -/
+/-- A function {lean}`Y` continuous on $`K \times X`, with {lean}`K` compact, and vanishing at
+$`(t, x)` for $`x` outside a compact subset of {lean}`X`, is bounded on $`K \times X`. -/
 theorem IsCompact.exists_forall_norm_le_of_eventually_eq_zero {K : Set P} (hK : IsCompact K)
     {Y : P × X → H} (hY : ContinuousOn Y (K ×ˢ univ))
     (hYc : ∀ᶠ p in comap Prod.snd (cocompact X), Y p = 0) :
@@ -116,8 +126,9 @@ theorem IsCompact.exists_forall_norm_le_of_eventually_eq_zero {K : Set P} (hK : 
   · rw [show Y (t, x) = 0 from hsY (hLs hx), norm_zero]
     exact le_max_right _ _
 
-/-- A real function `w` that is continuous and positive on a compact set `K` is bounded above and
-away from zero there: there is `Λ ≥ 0` with `w ≤ Λ` and `1 ≤ Λ w` on `K`. -/
+/-- A real function {lean}`w` that is continuous and positive on a compact set {lean}`K` is bounded
+above and away from zero there: there is $`\Lambda \ge 0` with $`w \le \Lambda` and
+$`1 \le \Lambda w` on {lean}`K`. -/
 theorem IsCompact.exists_forall_le_and_one_le_mul_of_continuousOn {K : Set X} (hK : IsCompact K)
     {w : X → ℝ} (hwc : ContinuousOn w K) (hwK : ∀ z ∈ K, 0 < w z) :
     ∃ Λ, 0 ≤ Λ ∧ ∀ z ∈ K, w z ≤ Λ ∧ 1 ≤ Λ * w z := by
@@ -130,9 +141,10 @@ theorem IsCompact.exists_forall_le_and_one_le_mul_of_continuousOn {K : Set X} (h
   rw [← inv_mul_cancel₀ hw.ne']
   exact mul_le_mul_of_nonneg_right (by linarith) hw.le
 
-/-- A real function `f` on `X` is continuous at `σ₀` if `|f σ - f σ₀| ≤ C c` whenever `c` bounds
-`N (σ, ·)` on a compact set `K`, for a nonnegative continuous function `N` on `X × P` which
-vanishes at `σ₀`. -/
+/-- A real function {lean}`f` on {lean}`X` is continuous at {lean}`σ₀` if
+$`|f \sigma - f \sigma_0| \le C c` whenever $`c` bounds $`N (\sigma, \cdot)` on a compact set
+{lean}`K`, for a nonnegative continuous function {lean}`N` on $`X \times P` which vanishes at
+{lean}`σ₀`. -/
 theorem IsCompact.continuousAt_of_abs_sub_le_mul {K : Set P} (hK : IsCompact K) {N : X × P → ℝ}
     (hN : Continuous N) (hN_nonneg : ∀ p, 0 ≤ N p) {f : X → ℝ} {σ₀ : X} {C : ℝ}
     (hN₀ : ∀ y, N (σ₀, y) = 0)
@@ -152,9 +164,9 @@ theorem IsCompact.continuousAt_of_abs_sub_le_mul {K : Set P} (hK : IsCompact K) 
   exact hf σ ⟨q σ, hq_nonneg σ⟩ fun y hy ↦
     le_csSup (hK.image (hN.comp (continuous_const.prodMk continuous_id))).bddAbove ⟨y, hy, rfl⟩
 
-/-- On a compact set `K`, a combination `∑ i, r x i • s i` with finitely many coefficients
-`r · i` continuous on `K` is bounded by a constant, which depends only on `K` and `r`, times any
-common bound `S` of the `‖s i‖`. -/
+/-- On a compact set {lean}`K`, a combination $`\sum_i r(x, i) \cdot s(i)` with finitely many
+coefficients $`r \cdot i` continuous on {lean}`K` is bounded by a constant, which depends only on
+{lean}`K` and {lean}`r`, times any common bound $`S` of the $`\|s i\|`. -/
 theorem IsCompact.exists_norm_sum_smul_le {ι R F : Type*} [Fintype ι] [SeminormedRing R]
     [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F] {K : Set X} (hK : IsCompact K)
     {r : X → ι → R} (hr : ∀ i, ContinuousOn (fun x ↦ r x i) K) :
@@ -210,8 +222,9 @@ theorem exists_isCompact_subset_mapsTo_affine {E : Type*} [NormedAddCommGroup E]
     simpa only [dist_eq_norm, add_sub_cancel_left, f] using hnorm
   · exact fun ε hε s hs ↦ ⟨(s, ε), ⟨hs, abs_le.mp hε.le⟩, rfl⟩
 
-/-- In a compact space covered by open sets `U` and `V`, the points of `U` outside `V` have
-bounded coordinates in any homeomorphism `eU : U ≃ₜ H` with a seminormed group. -/
+/-- In a compact space covered by open sets {lean}`U` and {lean}`V`, the points of {lean}`U` outside
+{lean}`V` have bounded coordinates in any homeomorphism {lean}`eU : U ≃ₜ H` with a seminormed group.
+-/
 theorem exists_nonneg_forall_notMem_norm_lt [CompactSpace X] {U V : Set X} (hV : IsOpen V)
     (hUV : U ∪ V = univ) (eU : U ≃ₜ H) : ∃ R, 0 ≤ R ∧ ∀ x : U, (x : X) ∉ V → ‖eU x‖ < R := by
   have hK : IsCompact ((↑) ⁻¹' Vᶜ : Set U) := by
@@ -221,11 +234,12 @@ theorem exists_nonneg_forall_notMem_norm_lt [CompactSpace X] {U V : Set X} (hV :
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn eU.continuous.continuousOn
   exact ⟨max C 0 + 1, by positivity, fun x hx ↦ (hC x hx).trans_lt (by linarith [le_max_left C 0])⟩
 
-/-- **The radius of a compact submanifold is positive.** Let `L` be a compact space with at least
-two points, such as a compact, nonempty manifold modelled on a nontrivial real normed space
-(`ModelWithCorners.perfectSpace` and `PerfectSpace.nontrivial`), and `i : L → F` continuous and
-injective, such as a compact Lagrangian submanifold of `ℂⁿ`, `n ≥ 1`. Then `‖i‖` attains its
-maximum `R`, and `R > 0`. -/
+/-- *The radius of a compact submanifold is positive.* Let {lean}`L` be a compact space with at
+least two points, such as a compact, nonempty manifold modelled on a nontrivial real normed space
+({name (scope := "TauCeti.Geometry.Manifold.ModelWithCorners.Perfect")}`ModelWithCorners.perfectSpace`
+and {name (scope := "TauCeti.Topology.Perfect")}`PerfectSpace.nontrivial`), and $`i : L \to F`
+continuous and injective, such as a compact Lagrangian submanifold of $`\mathbb{C}^n`, $`n \ge 1`.
+Then $`\|i\|` attains its maximum $`R`, and $`R > 0`. -/
 theorem exists_pos_forall_norm_le_and_exists_norm_eq {L F : Type*} [TopologicalSpace L]
     [CompactSpace L] [Nontrivial L] [NormedAddCommGroup F] {i : L → F} (hi : Continuous i)
     (hinj : Function.Injective i) :
@@ -238,8 +252,9 @@ theorem exists_pos_forall_norm_le_and_exists_norm_eq {L F : Type*} [TopologicalS
   have hrange : (range i).Nontrivial := ⟨i x, mem_range_self x, i y, mem_range_self y, hinj.ne hxy⟩
   exact ⟨‖i x₀‖, hrange.pos_of_forall_norm_le (forall_mem_range.2 hle), hle, x₀, rfl⟩
 
-/-- A statement holds eventually along `𝓟 (closedBall 0 s) ×ˢ cocompact E` exactly when it holds
-on a region `‖p‖ ≤ s`, `‖z‖ ≥ R`. -/
+/-- A statement holds eventually along
+$`\mathcal{P}(\operatorname{closedBall}(0, s)) \times^{s} \operatorname{cocompact}(E)` exactly when
+it holds on a region $`\|p\| \le s`, $`\|z\| \ge R`. -/
 theorem eventually_principal_closedBall_prod_cocompact_iff {E : Type*} [SeminormedAddGroup E]
     [ProperSpace E] {s : ℝ} {q : H × E → Prop} :
     (∀ᶠ w in 𝓟 (Metric.closedBall (0 : H) s) ×ˢ cocompact E, q w) ↔
@@ -256,9 +271,10 @@ theorem eventually_principal_closedBall_prod_cocompact_iff {E : Type*} [Seminorm
       eventually_principal.2 fun p hp ↦ mem_closedBall_zero_iff.1 hp, fun z ↦ R ≤ ‖z‖,
       tendsto_norm_cocompact_atTop.eventually_ge_atTop R, fun hp _ hz ↦ hR (_, _) hp hz⟩
 
-/-- Bounds on a region for `φ` give the same bounds, as `O(ρ)` along
-`𝓟 (closedBall 0 s) ×ˢ cocompact E`, for a function `φ'` agreeing with `φ` on a smaller region
-`‖p‖ < r₂`, `‖z‖ > R₁`, for `s < r₂`. -/
+/-- Bounds on a region for {lean}`φ` give the same bounds, as $`O(\rho)` along
+$`\mathcal{P}(\operatorname{closedBall}(0, s)) \times^{s} \operatorname{cocompact}(E)`, for a
+function {lean}`φ'` agreeing with {lean}`φ` on a smaller region $`\|p\| < r_2`, $`\|z\| > R_1`, for
+$`s < r_2`. -/
 theorem isBigO_principal_closedBall_prod_cocompact_of_forall_eq_of_forall_norm_le {E F : Type*}
     [SeminormedAddGroup E] [ProperSpace E] [Norm F] {φ φ' : H × E → F} {ρ : H × E → ℝ}
     (hρ : ∀ w, 0 ≤ ρ w) {s r₂ R₁ K : ℝ} (hs : s < r₂)
@@ -272,8 +288,8 @@ theorem isBigO_principal_closedBall_prod_cocompact_of_forall_eq_of_forall_norm_l
   rw [heq w h₁ h₂, Real.norm_of_nonneg (hρ w)]
   exact hK w h₁ h₂
 
-/-- **Unbounded values violate every image bound.** If the norms of the values `u i z` at one point
-`z ∈ S` tend to infinity, then no compact set contains the images `u i '' S` for every `i`. -/
+/-- *Unbounded values violate every image bound.* If the norms of the values $`u(i, z)` at one point
+$`z \in S` tend to infinity, then no compact set contains the images $`u(i)(S)` for every $`i`. -/
 theorem not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop {ι α E : Type*}
     [SeminormedAddCommGroup E] {l : Filter ι} [l.NeBot] {u : ι → α → E} {S : Set α} {z : α}
     (hz : z ∈ S) (hu : Tendsto (fun i ↦ ‖u i z‖) l atTop) :
@@ -281,8 +297,8 @@ theorem not_exists_isCompact_forall_mapsTo_of_tendsto_norm_atTop {ι α E : Type
   not_exists_isCompact_forall_mapsTo_of_tendsto_cocompact hz
     ((tendsto_norm_atTop_iff_cobounded.1 hu).mono_right Metric.cobounded_le_cocompact)
 
-/-- A map on `ℝ × X` vanishing for `|s| > R` tends to zero along both ends `|s| → ∞`, uniformly
-in the second coordinate. -/
+/-- A map on $`\mathbb{R} \times X` vanishing for $`|s| > R` tends to zero along both ends
+$`|s| \to \infty`, uniformly in the second coordinate. -/
 theorem tendsto_comap_fst_cocompact_of_eq_zero {X W : Type*} [Zero W] [TopologicalSpace W]
     {u : ℝ × X → W} {R : ℝ} (hR : ∀ z, R < |z.1| → u z = 0) :
     Tendsto u (comap Prod.fst (cocompact ℝ)) (𝓝 0) := by
@@ -293,7 +309,7 @@ theorem tendsto_comap_fst_cocompact_of_eq_zero {X W : Type*} [Zero W] [Topologic
   filter_upwards [hev] with z hz
   exact (hR z hz).symm
 
-/-- The absolute value tends to infinity along the cocompact filter of `ℝ`. -/
+/-- The absolute value tends to infinity along the cocompact filter of $`\mathbb{R}`. -/
 theorem tendsto_abs_cocompact_atTop : Tendsto (fun x : ℝ ↦ |x|) (cocompact ℝ) atTop :=
   tendsto_norm_cocompact_atTop.congr Real.norm_eq_abs
 

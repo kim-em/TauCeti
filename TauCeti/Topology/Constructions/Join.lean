@@ -7,37 +7,43 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological join of two spaces
 
-The join `X * Y` of two topological spaces is the quotient of `X × Y × I` in which, at time `0`,
-the point `[x, y, 0]` depends only on `x`, and at time `1`, the point `[x, y, 1]` depends only on
-`y`. Geometrically it is the union of the segments `t ↦ [x, y, t]` joining each point of `X` to
-each point of `Y`, with `X` at time `0` and `Y` at time `1`.
+The join $`X \cdot Y` of two topological spaces is the quotient of $`X \times Y \times I` in which,
+at time $`0`, the point $`[x, y, 0]` depends only on $`x`, and at time $`1`, the point $`[x, y, 1]`
+depends only on $`y`. Geometrically it is the union of the segments $`t \mapsto [x, y, t]` joining
+each point of $`X` to each point of $`Y`, with $`X` at time $`0` and $`Y` at time $`1`.
 
-Maps out of the join are built with its universal property `TauCeti.Join.lift`. For instance the
-Hopf construction of a map `μ : X × Y → Z` is `[x, y, t] ↦ [μ (x, y), t]`, from the join to the
-unreduced suspension of `Z`; since the join of two spheres is a sphere
-(`TauCeti.sphereJoinHomeomorph`), it turns a map `Sⁿ × Sⁿ → Sⁿ` into a map `S²ⁿ⁺¹ → Sⁿ⁺¹`.
+Maps out of the join are built with its universal property {forward}`TauCeti.Join.lift`. For
+instance the Hopf construction of a map $`\mu : X \times Y \to Z` is
+$`[x, y, t] \mapsto [\mu (x, y), t]`, from the join to the unreduced suspension of $`Z`; since the
+join of two spheres is a sphere
+({name (scope := "TauCeti.Topology.Sphere.Join")}`TauCeti.sphereJoinHomeomorph`), it turns a map
+$`S^n \times S^n \to S^n` into a map $`S^{2n+1} \to S^{n+1}`.
 
-Being a quotient of `X × Y × I`, the join with an empty space is empty in this model, whereas the
-join of `∅` and `Y` is often taken to be `Y`. The two agree whenever both factors are nonempty.
+Being a quotient of $`X \times Y \times I`, the join with an empty space is empty in this model,
+whereas the join of $`\emptyset` and $`Y` is often taken to be $`Y`. The two agree whenever both
+factors are nonempty.
 
 ## Main declarations
 
-* `TauCeti.Join`: the join of two topological spaces, with the quotient map `TauCeti.Join.mk`,
-  its fibres `TauCeti.Join.mk_eq_mk_iff` and the presentation
-  `TauCeti.Join.isQuotientMap_mk`.
-* `TauCeti.Join.lift`: the universal property, for maps out of `X × Y × I` that ignore `y` at
-  time `0` and `x` at time `1`, with `TauCeti.Join.hom_ext`.
-* `TauCeti.Join.map`: functoriality in both factors.
+* {forward}`TauCeti.Join`: the join of two topological spaces, with the quotient map
+  {forward}`TauCeti.Join.mk`, its fibres {forward}`TauCeti.Join.mk_eq_mk_iff` and the presentation
+  {forward}`TauCeti.Join.isQuotientMap_mk`.
+* {forward}`TauCeti.Join.lift`: the universal property, for maps out of $`X \times Y \times I` that
+  ignore $`y` at time $`0` and $`x` at time $`1`, with {forward}`TauCeti.Join.hom_ext`.
+* {forward}`TauCeti.Join.map`: functoriality in both factors.
 * The join of compact spaces is compact.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, *Operations on Spaces*, the join `X * Y`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, _Operations on Spaces_, the join $`X \cdot Y`.
 -/
 
 public section
@@ -53,9 +59,9 @@ universe u v w
 variable {X : Type u} {Y : Type v}
 
 variable (X Y) in
-/-- The normal form of a point of `X × Y × I` for the join: the `X` coordinate is forgotten at
-time `1` and the `Y` coordinate at time `0`. Two points have the same normal form exactly when
-the join identifies them, which is how the join is defined below. -/
+/-- The normal form of a point of $`X \times Y \times I` for the join: the {lean}`X` coordinate is
+forgotten at time $`1` and the {lean}`Y` coordinate at time $`0`. Two points have the same normal
+form exactly when the join identifies them, which is how the join is defined below. -/
 private def joinNormalize (p : X × Y × I) : Option X × Option Y × I :=
   (if p.2.2 = 1 then none else some p.1, if p.2.2 = 0 then none else some p.2.1, p.2.2)
 
@@ -72,14 +78,15 @@ private lemma joinNormalize_eq_iff {x x' : X} {y y' : Y} {s t : I} :
     · by_cases hs : s = 0 <;> simp [hs, hy]
 
 variable (X Y) in
-/-- The **join** `X * Y` of two topological spaces: the quotient of `X × Y × I` identifying
-`(x, y, 0)` with `(x, y', 0)` and `(x, y, 1)` with `(x', y, 1)`, with the quotient topology.
+/-- The *join* $`X \cdot Y` of two topological spaces: the quotient of $`X \times Y \times I`
+identifying $`(x, y, 0)` with $`(x, y', 0)` and $`(x, y, 1)` with $`(x', y, 1)`, with the quotient
+topology.
 
 The presentation as a quotient is private to this file and is not part of the public interface:
-points of the join come from `TauCeti.Join.mk`, which points it identifies from
-`TauCeti.Join.mk_eq_mk_iff`, maps out of it from `TauCeti.Join.lift`, equalities of such maps
-from `TauCeti.Join.hom_ext`, and statements about all of its points from
-`TauCeti.Join.induction`. -/
+points of the join come from {forward}`TauCeti.Join.mk`, which points it identifies from
+{forward}`TauCeti.Join.mk_eq_mk_iff`, maps out of it from {forward}`TauCeti.Join.lift`, equalities
+of such maps from {forward}`TauCeti.Join.hom_ext`, and statements about all of its points from
+{forward}`TauCeti.Join.induction`. -/
 def Join : Type max u v :=
   Quotient (Setoid.ker (joinNormalize X Y))
 
@@ -87,46 +94,47 @@ namespace Join
 
 variable [TopologicalSpace X] [TopologicalSpace Y]
 
-/-! The topology is transported from the private quotient; the instance is `@[no_expose]`, which
-is what lets its body name the private constant. -/
+/-! The topology is transported from the private quotient; the instance is {attr}`@[no_expose]`,
+which is what lets its body name the private constant. -/
 
 @[no_expose] instance : TopologicalSpace (Join X Y) :=
   inferInstanceAs (TopologicalSpace (Quotient (Setoid.ker (joinNormalize X Y))))
 
 variable (X Y) in
-/-- The point `[x, y, t]` of the join represented by `(x, y, t) : X × Y × I`. -/
+/-- The point $`[x, y, t]` of the join represented by $`(x, y, t) : X \times Y \times I`. -/
 def mk : C(X × Y × I, Join X Y) :=
   ⟨Quotient.mk _, continuous_quot_mk⟩
 
-/-- Two points of `X × Y × I` have the same image in the join exactly when they have the same
-time `t`, the same `X` coordinate unless `t = 1`, and the same `Y` coordinate unless `t = 0`. -/
+/-- Two points of $`X \times Y \times I` have the same image in the join exactly when they have the
+same time {lean}`t`, the same {lean}`X` coordinate unless $`t = 1`, and the same {lean}`Y`
+coordinate unless $`t = 0`. -/
 @[simp]
 theorem mk_eq_mk_iff {x x' : X} {y y' : Y} {s t : I} :
     mk X Y (x, y, s) = mk X Y (x', y', t) ↔ s = t ∧ (s ≠ 1 → x = x') ∧ (s ≠ 0 → y = y') :=
   (Quotient.eq (r := Setoid.ker (joinNormalize X Y))).trans joinNormalize_eq_iff
 
-/-- At time `0` a point of the join depends only on its `X` coordinate. -/
+/-- At time $`0` a point of the join depends only on its {lean}`X` coordinate. -/
 theorem mk_zero_eq (x : X) (y y' : Y) : mk X Y (x, y, 0) = mk X Y (x, y', 0) := by
   simp
 
-/-- At time `1` a point of the join depends only on its `Y` coordinate. -/
+/-- At time $`1` a point of the join depends only on its {lean}`Y` coordinate. -/
 theorem mk_one_eq (x x' : X) (y : Y) : mk X Y (x, y, 1) = mk X Y (x', y, 1) := by
   simp
 
-/-- **The join is a quotient of `X × Y × I`.** -/
+/-- *The join is a quotient of $`X \times Y \times I`.* -/
 theorem isQuotientMap_mk : IsQuotientMap (mk X Y) :=
   isQuotientMap_quot_mk
 
 theorem mk_surjective : Function.Surjective (mk X Y) :=
   isQuotientMap_mk.surjective
 
-/-- Every point of the join is of the form `[x, y, t]`. -/
+/-- Every point of the join is of the form $`[x, y, t]`. -/
 @[elab_as_elim]
 protected theorem induction {motive : Join X Y → Prop} (h : ∀ q : X × Y × I, motive (mk X Y q))
     (z : Join X Y) : motive z :=
   Quotient.ind h z
 
-/-- Two maps out of the join agree as soon as they agree on every point `[x, y, t]`. -/
+/-- Two maps out of the join agree as soon as they agree on every point $`[x, y, t]`. -/
 @[ext]
 theorem hom_ext {W : Type w} [TopologicalSpace W] {f g : C(Join X Y, W)}
     (h : ∀ q, f (mk X Y q) = g (mk X Y q)) : f = g :=
@@ -139,8 +147,8 @@ section Lift
 
 variable {W : Type w} [TopologicalSpace W]
 
-/-- **The universal property of the join.** A map out of `X × Y × I` which ignores the `Y`
-coordinate at time `0` and the `X` coordinate at time `1` descends to the join. -/
+/-- *The universal property of the join.* A map out of $`X \times Y \times I` which ignores the
+{lean}`Y` coordinate at time $`0` and the {lean}`X` coordinate at time $`1` descends to the join. -/
 def lift (g : C(X × Y × I, W)) (h₀ : ∀ x y y', g (x, y, 0) = g (x, y', 0))
     (h₁ : ∀ x x' y, g (x, y, 1) = g (x', y, 1)) : C(Join X Y, W) :=
   ⟨Quotient.lift g fun ⟨x, y, s⟩ ⟨x', y', t⟩ hab => by
@@ -171,7 +179,7 @@ section Map
 variable {X' : Type*} [TopologicalSpace X'] {Y' : Type*} [TopologicalSpace Y']
   {X'' : Type*} [TopologicalSpace X''] {Y'' : Type*} [TopologicalSpace Y'']
 
-/-- The map of joins induced by maps of the two factors, `[x, y, t] ↦ [f x, g y, t]`. -/
+/-- The map of joins induced by maps of the two factors, $`[x, y, t] \mapsto [f x, g y, t]`. -/
 def map (f : C(X, X')) (g : C(Y, Y')) : C(Join X Y, Join X' Y') :=
   lift ((mk X' Y').comp (f.prodMap (g.prodMap (ContinuousMap.id I))))
     (fun x y y' => mk_zero_eq (f x) (g y) (g y')) (fun x x' y => mk_one_eq (f x) (f x') (g y))

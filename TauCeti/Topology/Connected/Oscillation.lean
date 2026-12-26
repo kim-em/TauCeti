@@ -10,23 +10,27 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation on a preconnected set covered by finitely many open sets
 
-Let a preconnected set `s` be covered by `n` open sets, and suppose that a map `f` into a
-pseudometric space varies by at most `ε` on the trace on `s` of each of them. Then `f` varies by at
-most `n ε` on all of `s` (`IsPreconnected.dist_le_card_mul`). The open sets form a chain from any
-point of `s` to any other: starting from the sets containing the first point, preconnectedness
-forces some unused set of the cover to meet the part of `s` already reached, and the bound grows by
-`ε` with each set added, at most `n` times.
+Let a preconnected set $`s` be covered by $`n` open sets, and suppose that a map $`f` into a
+pseudometric space varies by at most $`\varepsilon` on the trace on $`s` of each of them. Then $`f`
+varies by at most $`n \varepsilon` on all of $`s` ({forward}`IsPreconnected.dist_le_card_mul`). The
+open sets form a chain from any point of $`s` to any other: starting from the sets containing the
+first point, preconnectedness forces some unused set of the cover to meet the part of $`s` already
+reached, and the bound grows by $`\varepsilon` with each set added, at most $`n` times.
 
-In a pseudometric space, a map that varies by at most `ε` between points of `s` at distance less
-than `δ` therefore varies by at most `n ε` on `s` whenever `s` is covered by `n` balls of radius
-`δ / 2` (`IsPreconnected.dist_le_card_mul_of_dist_lt`). This turns a local modulus of continuity
+In a pseudometric space, a map that varies by at most $`\varepsilon` between points of $`s` at
+distance less than $`\delta` therefore varies by at most $`n \varepsilon` on $`s` whenever $`s` is
+covered by $`n` balls of radius $`\delta / 2`
+({forward}`IsPreconnected.dist_le_card_mul_of_dist_lt`). This turns a local modulus of continuity
 into a global bound with an explicit constant: the number of balls in the cover times the local
-bound. Applied to Sobolev functions, it gives the Poincaré–Wirtinger inequality at `p = ∞` with
-an explicit constant in terms of segment-chain data and a finite ball cover.
+bound. Applied to Sobolev functions, it gives the Poincaré–Wirtinger inequality at $`p = \infty`
+with an explicit constant in terms of segment-chain data and a finite ball cover.
 -/
 
 public section
@@ -38,9 +42,9 @@ namespace IsPreconnected
 
 variable {X Y : Type*} [PseudoMetricSpace Y] {f : X → Y} {ε : ℝ}
 
-/-- **Oscillation along a finite open cover.** If a preconnected set `s` is covered by the open
-sets `U i`, `i ∈ t`, and `f` varies by at most `ε` on each `s ∩ U i`, then `f` varies by at most
-`#t * ε` on `s`. -/
+/-- *Oscillation along a finite open cover.* If a preconnected set {lean}`s` is covered by the open
+sets $`U i`, $`i \in t`, and {lean}`f` varies by at most {lean}`ε` on each $`s \cap U i`, then
+{lean}`f` varies by at most {lean}`#t * ε` on {lean}`s`. -/
 theorem dist_le_card_mul [TopologicalSpace X] {ι : Type*} {s : Set X} (hs : IsPreconnected s)
     {t : Finset ι} {U : ι → Set X} (hU : ∀ i ∈ t, IsOpen (U i)) (hsU : s ⊆ ⋃ i ∈ t, U i)
     (hf : ∀ i ∈ t, ∀ y ∈ s ∩ U i, ∀ z ∈ s ∩ U i, dist (f y) (f z) ≤ ε) {x y : X} (hx : x ∈ s)
@@ -91,9 +95,10 @@ theorem dist_le_card_mul [TopologicalSpace X] {ι : Type*} {s : Set X} (hs : IsP
   calc dist (f x) (f y) ≤ #S * ε := hPS y ⟨hy, hcover hy⟩
     _ ≤ #t * ε := by gcongr
 
-/-- **Oscillation from a local bound.** If `f` varies by at most `ε` between points of a
-preconnected set `s` at distance less than `δ`, and `s` is covered by the balls of radius `δ / 2`
-about the points of `t`, then `f` varies by at most `#t * ε` on `s`. -/
+/-- *Oscillation from a local bound.* If {lean}`f` varies by at most {lean}`ε` between points of a
+preconnected set {lean}`s` at distance less than {lean}`δ`, and {lean}`s` is covered by the balls of
+radius $`\delta / 2` about the points of {lean}`t`, then {lean}`f` varies by at most {lean}`#t * ε`
+on {lean}`s`. -/
 theorem dist_le_card_mul_of_dist_lt [PseudoMetricSpace X] {s : Set X} (hs : IsPreconnected s)
     {δ : ℝ} (hf : ∀ y ∈ s, ∀ z ∈ s, dist y z < δ → dist (f y) (f z) ≤ ε) {t : Finset X}
     (ht : s ⊆ ⋃ c ∈ t, ball c (δ / 2)) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :

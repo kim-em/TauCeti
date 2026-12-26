@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff points of separated schemes
@@ -22,16 +25,17 @@ product over the base. The affine tensor-product homeomorphism and the closed
 immersion theorem on points give this closedness. Open chart embeddings then
 separate any two distinct points, even when they lie in different charts.
 
-The main result is `TauCeti.SchemePointTopology.t2Space_of_isSeparated`.
-It is a scoped instance in `TauCeti.SchemePointTopology`. Its T1 hypothesis on
-the coefficient ring is equivalent to Hausdorffness for topological rings.
-It applies, in particular, to separated schemes over a nonarchimedean local field.
-The proof uses Mathlib's `pullback.mapDesc` description of the base change of
-the diagonal, together with `PointTopology.tensorProductHomeomorph`.
+The main result is {forward}`TauCeti.SchemePointTopology.t2Space_of_isSeparated`. It is a scoped
+instance in the namespace TauCeti.SchemePointTopology. Its T1 hypothesis on the coefficient ring is
+equivalent to Hausdorffness for topological rings. It applies, in particular, to separated schemes
+over a nonarchimedean local field. The proof uses Mathlib's
+{name (full := CategoryTheory.Limits.pullback.mapDesc)}`pullback.mapDesc` description of the base
+change of the diagonal, together with
+{name (full := TauCeti.PointTopology.tensorProductHomeomorph)}`PointTopology.tensorProductHomeomorph`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1
   and its proof, pp. 3–4.
 -/
 

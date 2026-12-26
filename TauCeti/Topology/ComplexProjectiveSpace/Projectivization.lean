@@ -7,26 +7,33 @@ module
 
 public import TauCeti.Topology.Algebra.Projectivization
 public import TauCeti.Topology.ComplexProjectiveSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sphere-quotient model of `CPⁿ` and the projectivization `ℙ ℂ (Fin (n + 1) → ℂ)`
+# The sphere-quotient model of $`\mathrm{CP}^n` and the projectivization
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`
 
 Tau Ceti has two models of complex projective space: the circle quotient of the unit sphere
-`TauCeti.ComplexProjectiveSpace n`, and the space of lines `ℙ ℂ (Fin (n + 1) → ℂ)` with the
-quotient topology from the nonzero vectors. Sending the class of a unit vector to the line it
-spans is well defined, since unit multiples span the same line, and bijective: two unit vectors
-spanning the same line differ by a scalar of norm one, and every line is spanned by a unit vector.
-It is continuous, and `CPⁿ` is compact while `ℙ ℂ (Fin (n + 1) → ℂ)` is Hausdorff, so it is a
-homeomorphism, whose inverse sends a line `[v]` to the class of `v / ‖v‖`.
+{forward_lean}`TauCeti.ComplexProjectiveSpace n`, and the space of lines
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` with the quotient topology from
+the nonzero vectors. Sending the class of a unit vector to the line it spans is well defined, since
+unit multiples span the same line, and bijective: two unit vectors spanning the same line differ by
+a scalar of norm one, and every line is spanned by a unit vector. It is continuous, and
+$`\mathrm{CP}^n` is compact while
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` is Hausdorff, so it is a
+homeomorphism, whose inverse sends a line $`[v]` to the class of $`v / \|v\|`.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`: the homeomorphism
-  `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` sending the class of a unit vector to the line it spans.
-* `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_mk_eq_mk_iff`: it sends the class of
-  a unit vector `x` to the line `[w]` exactly when `x` is a complex multiple of `w`.
-* `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_symm_mk_eq_mk_inv_norm_smul`: its
-  inverse sends a line `[v]` to the class of `v / ‖v‖`.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`: the homeomorphism
+  $`\mathrm{CP}^n \simeq_{t} \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`
+  sending the class of a unit vector to the line it spans.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_mk_eq_mk_iff`: it sends the
+  class of a unit vector $`x` to the line $`[w]` exactly when $`x` is a complex multiple of $`w`.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_symm_mk_eq_mk_inv_norm_smul`:
+  its inverse sends a line $`[v]` to the class of $`v / \|v\|`.
 -/
 
 public section
@@ -40,8 +47,8 @@ namespace ComplexProjectiveSpace
 
 variable (n : ℕ)
 
-/-- The line spanned by a unit vector of `EuclideanSpace ℂ (Fin (n + 1))`, as a point of
-`ℙ ℂ (Fin (n + 1) → ℂ)`. -/
+/-- The line spanned by a unit vector of {lean}`EuclideanSpace ℂ (Fin (n + 1))`, as a point of
+{lean}`ℙ ℂ (Fin (n + 1) → ℂ)`. -/
 private noncomputable def lineOfSphere (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     ℙ ℂ (Fin (n + 1) → ℂ) :=
   Projectivization.mk ℂ (WithLp.ofLp (x : EuclideanSpace ℂ (Fin (n + 1))))
@@ -86,15 +93,16 @@ private theorem continuous_lift_lineOfSphere :
   rw [this]
   exact Projectivization.continuous_mk (by fun_prop) _
 
-/-- The homeomorphism from the sphere-quotient model `CPⁿ` to the projectivization
-`ℙ ℂ (Fin (n + 1) → ℂ)`, sending the class of a unit vector to the line it spans. -/
+/-- The homeomorphism from the sphere-quotient model $`\mathrm{CP}^n` to the projectivization
+{lean}`ℙ ℂ (Fin (n + 1) → ℂ)`, sending the class of a unit vector to the line it spans. -/
 noncomputable def homeomorphProjectivization :
     ComplexProjectiveSpace n ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ) :=
   (continuous_lift_lineOfSphere n).homeoOfEquivCompactToT2
     (f := Equiv.ofBijective _ (bijective_lift_lineOfSphere n))
 
-/-- The homeomorphism `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` sends the class of a unit vector to the line
-it spans. -/
+/-- The homeomorphism
+$`\mathrm{CP}^n \simeq_{t} \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` sends
+the class of a unit vector to the line it spans. -/
 @[simp]
 theorem homeomorphProjectivization_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     homeomorphProjectivization n (mk n x) =
@@ -102,16 +110,19 @@ theorem homeomorphProjectivization_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (
         ((WithLp.ofLp_eq_zero _).not.2 (ne_zero_of_mem_sphere one_ne_zero x)) :=
   lift_lineOfSphere_mk n x
 
-/-- The homeomorphism `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` sends the class of a unit vector `x` to the
-line `[w]` exactly when `x` is a complex multiple of `w`. -/
+/-- The homeomorphism
+$`\mathrm{CP}^n \simeq_{t} \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` sends
+the class of a unit vector {lean}`x` to the line $`[w]` exactly when {lean}`x` is a complex multiple
+of {lean}`w`. -/
 theorem homeomorphProjectivization_mk_eq_mk_iff
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) {w : Fin (n + 1) → ℂ} (hw : w ≠ 0) :
     homeomorphProjectivization n (mk n x) = Projectivization.mk ℂ w hw ↔
       ∃ a : ℂ, a • w = WithLp.ofLp (x : EuclideanSpace ℂ (Fin (n + 1))) := by
   rw [homeomorphProjectivization_mk, Projectivization.mk_eq_mk_iff']
 
-/-- The inverse of `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` sends the line spanned by a unit vector to its
-class. -/
+/-- The inverse of
+$`\mathrm{CP}^n \simeq_{t} \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` sends
+the line spanned by a unit vector to its class. -/
 @[simp]
 theorem homeomorphProjectivization_symm_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (hx : WithLp.ofLp (x : EuclideanSpace ℂ (Fin (n + 1))) ≠ 0) :
@@ -119,8 +130,9 @@ theorem homeomorphProjectivization_symm_mk (x : sphere (0 : EuclideanSpace ℂ (
       (x : EuclideanSpace ℂ (Fin (n + 1)))) hx) = mk n x :=
   (homeomorphProjectivization n).symm_apply_eq.2 (homeomorphProjectivization_mk n x).symm
 
-/-- The inverse of `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` sends the line `[v]` to the class of the unit
-vector `v / ‖v‖`. -/
+/-- The inverse of
+$`\mathrm{CP}^n \simeq_{t} \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` sends
+the line $`[v]` to the class of the unit vector $`v / \|v\|`. -/
 theorem homeomorphProjectivization_symm_mk_eq_mk_inv_norm_smul (v : Fin (n + 1) → ℂ)
     (hv : v ≠ 0) :
     (homeomorphProjectivization n).symm (Projectivization.mk ℂ v hv) =

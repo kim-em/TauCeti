@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and fibers of projective incidence families
@@ -16,14 +19,15 @@ space. For a continuous coefficient map its projection is proper. In particular,
 path gives a compact family over the closed interval, even when some fibers are singular or
 empty.
 
-`ComplexProjectiveFamily.pullbackHomeomorph` identifies reparametrization with the topological
-fiber product, retaining both projections. `ComplexProjectiveFamily.fiberHomeomorph` identifies
-each actual fiber of the projection with the existing projective zero locus. These comparisons
-do not require smoothness or a choice of projective representatives.
+{forward (full := TauCeti.ComplexProjectiveFamily.pullbackHomeomorph)}`ComplexProjectiveFamily.pullbackHomeomorph`
+identifies reparametrization with the topological fiber product, retaining both projections.
+{forward (full := TauCeti.ComplexProjectiveFamily.fiberHomeomorph)}`ComplexProjectiveFamily.fiberHomeomorph`
+identifies each actual fiber of the projection with the existing projective zero locus. These
+comparisons do not require smoothness or a choice of projective representatives.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Lecture 14 (incidence correspondences).
+* J. Harris, _Algebraic Geometry: A First Course_, Lecture 14 (incidence correspondences).
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace TauCeti
 
 variable {N : ℕ} {ι A B D : Type*} {d : ι → ℕ}
 
-/-- The family of projective zero loci associated to a coefficient map `c`, with the subspace
+/-- The family of projective zero loci associated to a coefficient map {lean}`c`, with the subspace
 topology from the product of its parameter space and the native projective space. -/
 def complexProjectiveFamily (c : B → ∀ i, homogeneousSubmodule (Fin N) ℂ (d i)) :
     Set (B × ℙ ℂ (Fin N → ℂ)) :=
@@ -151,8 +155,8 @@ theorem coe_pullbackHomeomorph_symm_apply (f : A → B) (hf : Continuous f)
     ((pullbackHomeomorph c f hf).symm z : A × ℙ ℂ (Fin N → ℂ)) = (z.val.1, z.val.2.val.2) :=
   (rfl)
 
-/-- The projective zero locus at `b` is homeomorphic to the actual fiber of the family
-projection over `b`, with its subspace topology. -/
+/-- The projective zero locus at {lean}`b` is homeomorphic to the actual fiber of the family
+projection over {lean}`b`, with its subspace topology. -/
 def fiberHomeomorph (b : B) :
     (complexProjectiveZeroLocus fun i ↦ (c b i : MvPolynomial (Fin N) ℂ)) ≃ₜ
       {x : complexProjectiveFamily c // x.val.1 = b} := by

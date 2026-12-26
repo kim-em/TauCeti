@@ -12,15 +12,18 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 import TauCeti.Topology.Algebra.Star.Unitary
 public import TauCeti.Topology.Algebra.QuadraticForm.SpecialOrthogonal
 public import TauCeti.LinearAlgebra.QuadraticForm.SpecialOrthogonal.WeightedSumSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of positive-definite real special orthogonal groups
 
 The standard real sum-of-squares form has a special orthogonal group which is the continuous image
 of the compact real special orthogonal matrix group. This gives the construction for any finite
-coordinate type. Specializing to the positive-definite form `realCliffordForm n 0` supplies the
-quadratic-form model used as the target of the compact real Spin projection with its canonical
-compact-space instance.
+coordinate type. Specializing to the positive-definite form
+{forward_lean (ns := TauCeti.QuadraticMap)}`realCliffordForm n 0` supplies the quadratic-form model
+used as the target of the compact real Spin projection with its canonical compact-space instance.
 
 The transfer follows the existing coordinate embedding into the general linear group. An
 orthogonal matrix defines a form-preserving linear equivalence, and its inverse matrix is its
@@ -28,24 +31,28 @@ transpose, so the resulting map is continuous for the induced topology.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne`: real
-  special-orthogonal matrices and the determinant-one isometries of the standard sum-of-squares
+* {forward}`TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne`:
+  real special-orthogonal matrices and the determinant-one isometries of the standard sum-of-squares
   form are isomorphic topological groups.
-* `TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm`: the same
-  isomorphism with target the special orthogonal group of `realCliffordForm n 0`, acting by
-  matrix-vector multiplication (`matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply`).
-* `TauCeti.QuadraticMap.instCompactSpaceRealSpecialOrthogonalGroupWeightedSumSquaresOne`: the
-  special orthogonal group of the standard sum-of-squares form on any finite coordinate type is
+* {forward}`TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm`: the
+  same isomorphism with target the special orthogonal group of
+  {forward_lean (ns := TauCeti.QuadraticMap)}`realCliffordForm n 0`, acting by matrix-vector
+  multiplication
+  ({forward (full := TauCeti.QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply)}`matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply`).
+* {forward}`TauCeti.QuadraticMap.instCompactSpaceRealSpecialOrthogonalGroupWeightedSumSquaresOne`:
+  the special orthogonal group of the standard sum-of-squares form on any finite coordinate type is
   compact.
-* `TauCeti.QuadraticMap.instCompactSpaceSpecialOrthogonalGroupRealCliffordForm`: the associated
-  special orthogonal group is compact.
-* `TauCeti.QuadraticMap.instPathConnectedSpaceRealSpecialOrthogonalGroupWeightedSumSquaresOne`:
+* {forward}`TauCeti.QuadraticMap.instCompactSpaceSpecialOrthogonalGroupRealCliffordForm`: the
+  associated special orthogonal group is compact.
+* {forward}`TauCeti.QuadraticMap.instPathConnectedSpaceRealSpecialOrthogonalGroupWeightedSumSquaresOne`:
   the special orthogonal group of the standard sum-of-squares form on any finite coordinate type is
   path-connected.
-* `TauCeti.QuadraticMap.instPathConnectedSpaceSpecialOrthogonalGroupRealCliffordForm`: the
-  special orthogonal group of `realCliffordForm n 0` is path-connected.
-* `TauCeti.QuadraticMap.isClosed_range_specialOrthogonalToGeneralLinear_realCliffordForm`: the
-  positive-definite real special-orthogonal carrier is closed in its general-linear ambient group.
+* {forward}`TauCeti.QuadraticMap.instPathConnectedSpaceSpecialOrthogonalGroupRealCliffordForm`: the
+  special orthogonal group of {forward_lean (ns := TauCeti.QuadraticMap)}`realCliffordForm n 0` is
+  path-connected.
+* {forward}`TauCeti.QuadraticMap.isClosed_range_specialOrthogonalToGeneralLinear_realCliffordForm`:
+  the positive-definite real special-orthogonal carrier is closed in its general-linear ambient
+  group.
 -/
 
 public section
@@ -152,15 +159,15 @@ theorem coe_matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne_symm
   (rfl)
 
 /-- Real special-orthogonal matrices and the determinant-one isometries of the positive-definite
-form `realCliffordForm n 0` are isomorphic as topological groups, a matrix acting by its linear
-map. This is `matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne` transported along
-`realCliffordForm_zero_eq_weightedSumSquares_one`. -/
+form {lean}`realCliffordForm n 0` are isomorphic as topological groups, a matrix acting by its
+linear map. This is {name}`matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne`
+transported along {name}`realCliffordForm_zero_eq_weightedSumSquares_one`. -/
 def matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n : ℕ) :
     Matrix.specialOrthogonalGroup (Fin n) ℝ ≃ₜ* specialOrthogonalGroup (realCliffordForm n 0) :=
   (realCliffordForm_zero_eq_weightedSumSquares_one n).symm ▸
     matrixSpecialOrthogonalContinuousMulEquivWeightedSumSquaresOne (Fin n)
 
-/-- The topological group isomorphism with the `realCliffordForm n 0` special orthogonal group
+/-- The topological group isomorphism with the {lean}`realCliffordForm n 0` special orthogonal group
 acts by matrix-vector multiplication. -/
 @[simp]
 theorem matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply (n : ℕ)
@@ -179,7 +186,7 @@ theorem matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply (n : ℕ
     exact matrixSpecialOrthogonalEquivWeightedSumSquaresOne_apply (Fin n) A x
   exact key _ _
 
-/-- The inverse of the topological group isomorphism with the `realCliffordForm n 0` special
+/-- The inverse of the topological group isomorphism with the {lean}`realCliffordForm n 0` special
 orthogonal group recovers the matrix of an isometry. -/
 @[simp]
 theorem matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_symm_coe (n : ℕ)
@@ -193,8 +200,8 @@ theorem matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_symm_coe (n : 
   rw [← Matrix.toLin'_apply', ← matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm_apply,
     ContinuousMulEquiv.apply_symm_apply, LinearEquiv.coe_toLinearMap]
 
-/-- Membership in the positive-definite `realCliffordForm n 0` special-orthogonal carrier is matrix
-special-orthogonal membership. -/
+/-- Membership in the positive-definite {lean}`realCliffordForm n 0` special-orthogonal carrier is
+matrix special-orthogonal membership. -/
 theorem mem_range_specialOrthogonalToGeneralLinear_realCliffordForm_iff
     (n : ℕ) (U : Matrix.GeneralLinearGroup (Fin n) ℝ) :
     U ∈ MonoidHom.range (specialOrthogonalToGeneralLinear (realCliffordForm n 0)) ↔

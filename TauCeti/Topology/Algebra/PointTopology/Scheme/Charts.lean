@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Localization
 public import Mathlib.Topology.Algebra.IsOpenUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine charts are open on scheme-valued points
@@ -17,21 +20,21 @@ every affine open chart induces an open embedding on points. Thus the chart topo
 really glues the coordinate-evaluation topologies, without finiteness or separation
 assumptions on the scheme or coefficient ring.
 
-The overlap argument refines a neighbourhood of the image of the closed point to a
-principal open. Its points form an open subspace by the localization theorem. This
-also shows why locality of the coefficient ring matters: containing the closed point
-ensures that the entire scheme-valued point factors through that principal open.
-The same overlap argument gives `continuous_chartPoint_of_isLocalRing`: continuity on
-points for any morphism from an affine scheme over the base, not just an open immersion.
-This is what makes arbitrary scheme morphisms act continuously on points.
-On each chart, the points that lie in an open `U` are cut out by a unit condition on a
-coordinate, so they form an open set as soon as the units of the coefficient ring are open
-(`isOpen_setOf_apply_closedPoint_mem`); this needs neither continuous multiplication nor
-continuous inversion.
+The overlap argument refines a neighbourhood of the image of the closed point to a principal open.
+Its points form an open subspace by the localization theorem. This also shows why locality of the
+coefficient ring matters: containing the closed point ensures that the entire scheme-valued point
+factors through that principal open. The same overlap argument gives
+{forward (full := TauCeti.SchemePointTopology.continuous_chartPoint_of_isLocalRing)}`continuous_chartPoint_of_isLocalRing`:
+continuity on points for any morphism from an affine scheme over the base, not just an open
+immersion. This is what makes arbitrary scheme morphisms act continuously on points. On each chart,
+the points that lie in an open $`U` are cut out by a unit condition on a coordinate, so they form an
+open set as soon as the units of the coefficient ring are open
+({forward (full := TauCeti.SchemePointTopology.isOpen_setOf_apply_closedPoint_mem)}`isOpen_setOf_apply_closedPoint_mem`);
+this needs neither continuous multiplication nor continuous inversion.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1 and its
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1 and its
   proof, pp. 3–4.
 -/
 
@@ -86,8 +89,8 @@ private theorem exists_overlap_factorization [IsLocalRing R]
   refine ⟨b, ψ, ?_, hψ⟩
   exact IsLocalRing.notMem_maximalIdeal.mp <| (PrimeSpectrum.mem_basicOpen b q).1 hb
 
-/-- The points of an open `U` of a scheme form an open set for the point topology, when the units
-of `R` form an open set. -/
+/-- The points of an open {lean}`U` of a scheme form an open set for the point topology, when the
+units of {lean}`R` form an open set. -/
 theorem isOpen_setOf_apply_closedPoint_mem [TopologicalSpace R] [IsLocalRing R]
     (hR : IsOpen {r : R | IsUnit r}) (U : X.Opens) :
     IsOpen {x : Points (R := R) f | x.val (IsLocalRing.closedPoint R) ∈ U} := by
@@ -165,7 +168,7 @@ theorem isOpenEmbedding_chartPoint (A : CommAlgCat.{u} k) (i : Spec (.of A) ⟶ 
     (chartPoint_injective f A i hi) (isOpenMap_chartPoint f A i hi)
 
 /-- A morphism from an affine scheme is continuous on points over a local topological
-ring with open units and continuous inversion on the units. Unlike `continuous_chartPoint`,
+ring with open units and continuous inversion on the units. Unlike {name}`continuous_chartPoint`,
 the morphism need not be an open immersion. -/
 theorem continuous_chartPoint_of_isLocalRing (A : CommAlgCat.{u} k)
     (i : Spec (.of A) ⟶ X) (hi : i ≫ f = Spec.algebraMap k A) :

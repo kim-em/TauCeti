@@ -10,34 +10,42 @@ public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.Geometry.Sphere.Circle
 public import TauCeti.Topology.CWComplex.Classical.Image
 public import TauCeti.Topology.CWComplex.Classical.Sphere.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle has finite CW type
 
-The unit circle `Circle` is the unit sphere of `ℂ` (`Circle.homeomorphSphere`), and an additive
-circle `AddCircle p` of nonzero period is homeomorphic to it (`AddCircle.homeomorphCircle`).  The
-minimal CW structure on spheres (`TauCeti.finiteCWType_sphere`) therefore gives both finite CW
-type, and with `TauCeti.FiniteCWType.pi` so does every torus `∀ i, AddCircle (p i)` over a finite
-index type.
+The unit circle {name}`Circle` is the unit sphere of $`\mathbb{C}`
+({name}`Circle.homeomorphSphere`), and an additive circle
+{forward_lean (ns := TauCeti)}`AddCircle (p : ℝ)` of nonzero period is homeomorphic to it
+({name}`AddCircle.homeomorphCircle`). The minimal CW structure on spheres
+({name}`TauCeti.finiteCWType_sphere`) therefore gives both finite CW type, and with
+{name (scope := "TauCeti.Topology.CWComplex.Classical.Product")}`TauCeti.FiniteCWType.pi` so does
+every torus {forward_lean (ns := TauCeti)}`∀ i : ι, AddCircle ((p : ι → ℝ) i)` over a finite index
+type.
 
-The additive circle also carries an explicit CW structure on the whole space, with one `0`-cell at
-`0` and one `1`-cell (`TauCeti.addCircleCWComplex`): the two-cell decomposition of the unit
-circle of the Euclidean plane (`TauCeti.sphereSpaceCWComplex`), carried to `AddCircle p` by a
-homeomorphism sending its pole to `0`. Its `0`-skeleton is `{0}`
-(`TauCeti.skeletonLT_addCircleCWComplex_one`) and its `1`-skeleton is everything
-(`TauCeti.skeletonLT_addCircleCWComplex_two`); it is finite
-(`TauCeti.finite_addCircleCWComplex`), has no cells of dimension at least `2`
-(`TauCeti.isEmpty_cell_addCircleCWComplex`), and its `0`-cell is the point `0`
-(`TauCeti.map_addCircleCWComplex_zero`). This is the form of a CW structure on a base space
-that Brown's twisted complexes and their Serre spectral sequences consume, with the base point
-`0` as the `0`-cell.
+The additive circle also carries an explicit CW structure on the whole space, with one $`0`-cell at
+$`0` and one $`1`-cell ({forward}`TauCeti.addCircleCWComplex`): the two-cell decomposition of the
+unit circle of the Euclidean plane ({name}`TauCeti.sphereSpaceCWComplex`), carried to
+{forward_lean (ns := TauCeti)}`AddCircle (p : ℝ)` by a homeomorphism sending its pole to $`0`. Its
+$`0`-skeleton is {forward_lean (ns := TauCeti)}`({0} : Set (AddCircle (p : ℝ)))`
+({forward}`TauCeti.skeletonLT_addCircleCWComplex_one`) and its $`1`-skeleton is everything
+({forward}`TauCeti.skeletonLT_addCircleCWComplex_two`); it is finite
+({forward}`TauCeti.finite_addCircleCWComplex`), has no cells of dimension at least $`2`
+({forward}`TauCeti.isEmpty_cell_addCircleCWComplex`), and its $`0`-cell is the point $`0`
+({forward}`TauCeti.map_addCircleCWComplex_zero`). This is the form of a CW structure on a base space
+that Brown's twisted complexes and their Serre spectral sequences consume, with the base point $`0`
+as the $`0`-cell.
 
 ## Main declarations
 
-* `TauCeti.finiteCWType_circle`: `Circle` has finite CW type.
-* `TauCeti.finiteCWType_addCircle`: `AddCircle p` has finite CW type for `p ≠ 0`.
-* `TauCeti.addCircleCWComplex`: the CW structure on `AddCircle p` with one `0`-cell at `0` and one
-  `1`-cell.
+* {forward}`TauCeti.finiteCWType_circle`: {name}`Circle` has finite CW type.
+* {forward}`TauCeti.finiteCWType_addCircle`: {forward_lean (ns := TauCeti)}`AddCircle (p : ℝ)` has
+  finite CW type for $`p \ne 0`.
+* {forward}`TauCeti.addCircleCWComplex`: the CW structure on
+  {forward_lean (ns := TauCeti)}`AddCircle (p : ℝ)` with one $`0`-cell at $`0` and one $`1`-cell.
 -/
 
 public section
@@ -46,12 +54,12 @@ open Metric Set Topology Topology.RelCWComplex
 
 namespace TauCeti
 
-/-- The unit circle `Circle` has finite CW type, being the unit sphere of `ℂ`. -/
+/-- The unit circle {name}`Circle` has finite CW type, being the unit sphere of $`\mathbb{C}`. -/
 instance finiteCWType_circle : FiniteCWType Circle :=
   Circle.homeomorphSphere.finiteCWType
 
-/-- An additive circle `AddCircle p` of nonzero period has finite CW type, being homeomorphic to
-the unit circle. -/
+/-- An additive circle {lean}`AddCircle p` of nonzero period has finite CW type, being homeomorphic
+to the unit circle. -/
 instance finiteCWType_addCircle (p : ℝ) [NeZero p] : FiniteCWType (AddCircle p) :=
   (AddCircle.homeomorphCircle (NeZero.ne p)).finiteCWType
 
@@ -63,9 +71,9 @@ noncomputable section
 
 variable (p : ℝ) [NeZero p]
 
-/-- A homeomorphism from the unit circle of the Euclidean plane onto `AddCircle p` sending the pole
-of its two-cell decomposition to `0`: the identification with `Circle` and then with `AddCircle p`,
-followed by the translation that moves the image of the pole to `0`. -/
+/-- A homeomorphism from the unit circle of the Euclidean plane onto {lean}`AddCircle p` sending the
+pole of its two-cell decomposition to $`0`: the identification with {name}`Circle` and then with
+{lean}`AddCircle p`, followed by the translation that moves the image of the pole to $`0`. -/
 private def sphereHomeomorphAddCircle :
     sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ AddCircle p :=
   let e := EuclideanSpace.sphereHomeomorphCircle.trans
@@ -76,9 +84,9 @@ private theorem sphereHomeomorphAddCircle_spherePolePoint :
     sphereHomeomorphAddCircle p (spherePolePoint (n := 1) (Fintype.card_fin 2)) = 0 := by
   simp [sphereHomeomorphAddCircle]
 
-/-- **The CW structure on the additive circle** with one `0`-cell at `0` and one `1`-cell: the
-two-cell decomposition of the unit circle of the Euclidean plane, carried to `AddCircle p` by a
-homeomorphism sending its pole to `0`. -/
+/-- *The CW structure on the additive circle* with one $`0`-cell at $`0` and one $`1`-cell: the
+two-cell decomposition of the unit circle of the Euclidean plane, carried to {lean}`AddCircle p` by
+a homeomorphism sending its pole to $`0`. -/
 @[instance_reducible]
 def addCircleCWComplex : CWComplex (univ : Set (AddCircle p)) :=
   letI := sphereSpaceCWComplex (n := 1) (Fintype.card_fin 2)
@@ -102,8 +110,8 @@ private theorem coe_skeletonLT_addCircleCWComplex (n : ℕ∞) :
     (C' := (univ : Set (AddCircle p))) (D' := ∅)
     (image_univ_of_surjective (sphereHomeomorphAddCircle p).surjective) (image_empty _) n
 
-/-- The `0`-skeleton of the CW structure on the additive circle, `skeletonLT 1`, is the point
-`0`. -/
+/-- The $`0`-skeleton of the CW structure on the additive circle, $`\operatorname{skeletonLT}(1)`,
+is the point $`0`. -/
 theorem skeletonLT_addCircleCWComplex_one :
     letI := addCircleCWComplex p
     (skeletonLT (univ : Set (AddCircle p)) 1 : Set (AddCircle p)) = {0} := by
@@ -111,8 +119,8 @@ theorem skeletonLT_addCircleCWComplex_one :
     skeletonLT_sphereSpaceCWComplex (n := 1) (Fintype.card_fin 2) le_rfl le_rfl, image_singleton,
     sphereHomeomorphAddCircle_spherePolePoint]
 
-/-- The point `0` lies in the `0`-skeleton, `skeletonLT 1`, of the CW structure on the additive
-circle. -/
+/-- The point $`0` lies in the $`0`-skeleton, $`\operatorname{skeletonLT}(1)`, of the CW structure
+on the additive circle. -/
 theorem zero_mem_skeletonLT_addCircleCWComplex_one :
     letI := addCircleCWComplex p
     (0 : AddCircle p) ∈
@@ -120,8 +128,8 @@ theorem zero_mem_skeletonLT_addCircleCWComplex_one :
   rw [Nat.cast_one, skeletonLT_addCircleCWComplex_one]
   exact mem_singleton _
 
-/-- The characteristic map of the `0`-cell of the CW structure on the additive circle is the
-constant map to `0`. -/
+/-- The characteristic map of the $`0`-cell of the CW structure on the additive circle is the
+constant map to $`0`. -/
 theorem map_addCircleCWComplex_zero
     (j : letI := addCircleCWComplex p; cell (univ : Set (AddCircle p)) 0) (x : Fin 0 → ℝ) :
     letI := addCircleCWComplex p
@@ -143,7 +151,7 @@ theorem finite_addCircleCWComplex :
     (C' := (univ : Set (AddCircle p))) (D' := ∅)
     (image_univ_of_surjective (sphereHomeomorphAddCircle p).surjective) (image_empty _)
 
-/-- The CW structure on the additive circle has no cells of dimension greater than `1`. -/
+/-- The CW structure on the additive circle has no cells of dimension greater than $`1`. -/
 theorem isEmpty_cell_addCircleCWComplex {m : ℕ} (hm : 2 ≤ m) :
     letI := addCircleCWComplex p
     IsEmpty (cell (univ : Set (AddCircle p)) m) :=
@@ -154,8 +162,8 @@ theorem isEmpty_cell_addCircleCWComplex {m : ℕ} (hm : 2 ≤ m) :
     (image_univ_of_surjective (sphereHomeomorphAddCircle p).surjective) (image_empty _)
     m).isEmpty_congr.2 (isEmpty_cell_sphereSpaceCWComplex (n := 1) (Fintype.card_fin 2) hm)
 
-/-- The `1`-skeleton of the CW structure on the additive circle, `skeletonLT 2`, is everything:
-there are no cells of dimension greater than `1`. -/
+/-- The $`1`-skeleton of the CW structure on the additive circle, $`\operatorname{skeletonLT}(2)`,
+is everything: there are no cells of dimension greater than $`1`. -/
 theorem skeletonLT_addCircleCWComplex_two :
     letI := addCircleCWComplex p
     (skeletonLT (univ : Set (AddCircle p)) 2 : Set (AddCircle p)) = univ := by

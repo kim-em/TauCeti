@@ -12,41 +12,47 @@ public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 import Mathlib.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special orthogonal group of the hyperbolic plane as a topological group
 
-Over a commutative ring `R` in which two is invertible, the diagonal torus
-`TauCeti.hyperbolicTorus R` identifies the units `Rˣ` with the special orthogonal group of the
-hyperbolic plane `x₀² - x₁²` (`TauCeti.hyperbolicTorusEquiv`). In the isotropic basis `![1, 1]`,
-`![1, -1]`, which are the coordinates of the isometric `xy`-model, the torus is `diag(t, t⁻¹)`.
+Over a commutative ring $`R` in which two is invertible, the diagonal torus
+{name}`TauCeti.hyperbolicTorus` of $`R` identifies the units $`R^x` with the special orthogonal
+group of the hyperbolic plane $`x_0^2 - x_1^2` ({name}`TauCeti.hyperbolicTorusEquiv`). In the
+isotropic basis {lean}`![1, 1]`, {lean}`![1, -1]`, which are the coordinates of the isometric
+$`xy`-model, the torus is $`\operatorname{diag}(t, t^{-1})`.
 
 This file shows that, over a topological ring, the identification is an isomorphism of topological
-groups, for the unit topology on `Rˣ` and the canonical forward-and-inverse topology on linear
-automorphisms restricted to `SO(H)`. The torus is continuous because its matrix entries are
-`⅟2 (t ± t⁻¹)`, and its inverse is continuous because the parameter of a proper isometry `g` is a
-coordinate of `g ![1, 1]`, and that of `g⁻¹` is the inverse parameter.
+groups, for the unit topology on $`R^x` and the canonical forward-and-inverse topology on linear
+automorphisms restricted to $`\operatorname{SO}(H)`. The torus is continuous because its matrix
+entries are $`\tfrac{1}{2}(t \pm t^{-1})`, and its inverse is continuous because the parameter of a
+proper isometry $`g` is a coordinate of $`g` applied to {lean}`![1, 1]`, and that of $`g^{-1}` is
+the inverse parameter.
 
-So every topological statement about `SO(H)` is a statement about `Rˣ`. For instance, over `ℝ`
-the special orthogonal group of `x² - y²` is not compact, because `ℝˣ` is not: the torus elements
-`diag(t, t⁻¹)` leave every compact set as `t` grows. In dimension two the Eichler transvections
-cannot witness this, since their parameter space `u^⊥ / ℝ u` is trivial; both facts are recorded
-below as worked examples. Over `ℝ`, the identity component of `SO(H)` is the positive-unit part of
-the hyperbolic torus.
+So every topological statement about $`\operatorname{SO}(H)` is a statement about $`R^x`. For
+instance, over $`\mathbb{R}` the special orthogonal group of $`x^2 - y^2` is not compact, because
+$`\mathbb{R}^x` is not: the torus elements $`\operatorname{diag}(t, t^{-1})` leave every compact set
+as $`t` grows. In dimension two the Eichler transvections cannot witness this, since their parameter
+space $`u^\perp / \mathbb{R} u` is trivial; both facts are recorded below as worked examples. Over
+$`\mathbb{R}`, the identity component of $`\operatorname{SO}(H)` is the positive-unit part of the
+hyperbolic torus.
 
 ## Main definitions
 
-* `TauCeti.hyperbolicTorusContinuousMulEquiv`: the topological group isomorphism
-  `Rˣ ≃ₜ* SO(H)`.
+* {forward}`TauCeti.hyperbolicTorusContinuousMulEquiv`: the topological group isomorphism
+  $`R^x \simeq_{t*} \operatorname{SO}(H)`.
 
 ## Main results
 
-* `TauCeti.continuous_hyperbolicTorus`: the diagonal torus is continuous.
-* `TauCeti.continuous_hyperbolicTorusEquiv_symm`: so is its inverse, which reads off the parameter
-  of a proper isometry.
-* `TauCeti.connectedComponentOfOne_specialOrthogonalGroup_hyperbolicPlane_real`: over `ℝ`, the
-  identity component of the special orthogonal hyperbolic-plane group is the positive-unit part of
-  the hyperbolic torus.
+* {forward}`TauCeti.continuous_hyperbolicTorus`: the diagonal torus is continuous.
+* {forward}`TauCeti.continuous_hyperbolicTorusEquiv_symm`: so is its inverse, which reads off the
+  parameter of a proper isometry.
+* {forward}`TauCeti.connectedComponentOfOne_specialOrthogonalGroup_hyperbolicPlane_real`: over
+  $`\mathbb{R}`, the identity component of the special orthogonal hyperbolic-plane group is the
+  positive-unit part of the hyperbolic torus.
 -/
 
 public section
@@ -57,8 +63,9 @@ open _root_.TauCeti.QuadraticMap
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [Invertible (2 : R)]
 
-/-- The diagonal torus `t ↦ diag(t, t⁻¹)` of the hyperbolic plane is continuous, for the unit
-topology on `Rˣ` and the forward-and-inverse topology on linear automorphisms. -/
+/-- The diagonal torus $`t \mapsto \operatorname{diag}(t, t^{-1})` of the hyperbolic plane is
+continuous, for the unit topology on $`R^x` and the forward-and-inverse topology on linear
+automorphisms. -/
 @[fun_prop]
 theorem continuous_hyperbolicTorus : Continuous (hyperbolicTorus R) := by
   -- The forward endomorphism depends continuously on `t`, by the explicit matrix entries, and
@@ -102,22 +109,23 @@ noncomputable def hyperbolicTorusContinuousMulEquiv :
   continuous_toFun := continuous_hyperbolicTorus.congr fun t ↦ (hyperbolicTorusEquiv_apply t).symm
   continuous_invFun := continuous_hyperbolicTorusEquiv_symm
 
-/-- The topological isomorphism `hyperbolicTorusContinuousMulEquiv R` is the diagonal torus. -/
+/-- The topological isomorphism {lean}`hyperbolicTorusContinuousMulEquiv R` is the diagonal torus.
+-/
 @[simp]
 theorem hyperbolicTorusContinuousMulEquiv_apply (t : Rˣ) :
     hyperbolicTorusContinuousMulEquiv R t = hyperbolicTorus R t :=
   hyperbolicTorusEquiv_apply t
 
-/-- The underlying group isomorphism of `hyperbolicTorusContinuousMulEquiv R` is
-`hyperbolicTorusEquiv R`. -/
+/-- The underlying group isomorphism of {lean}`hyperbolicTorusContinuousMulEquiv R` is
+{lean}`hyperbolicTorusEquiv R`. -/
 @[simp]
 theorem coe_hyperbolicTorusContinuousMulEquiv :
     (hyperbolicTorusContinuousMulEquiv R : Rˣ ≃* specialOrthogonalGroup (hyperbolicPlane R)) =
       hyperbolicTorusEquiv R :=
   (rfl)
 
-/-- The inverse of `hyperbolicTorusContinuousMulEquiv R` is the inverse of
-`hyperbolicTorusEquiv R`. -/
+/-- The inverse of {lean}`hyperbolicTorusContinuousMulEquiv R` is the inverse of
+{lean}`hyperbolicTorusEquiv R`. -/
 @[simp]
 theorem hyperbolicTorusContinuousMulEquiv_symm_apply
     (g : specialOrthogonalGroup (hyperbolicPlane R)) :
@@ -140,7 +148,7 @@ theorem connectedComponentOfOne_specialOrthogonalGroup_hyperbolicPlane_real :
     simp [e]
   rw [he]
 
-/-! ### Worked examples over `ℝ` -/
+/-! ### Worked examples over $`\mathbb{R}` -/
 
 -- The special orthogonal group of `x² - y²` is not compact, as witnessed by the diagonal torus:
 -- a compact `SO(H)` would make `ℝˣ` compact, and then the nonzero reals would be bounded.

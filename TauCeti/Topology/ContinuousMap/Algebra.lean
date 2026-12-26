@@ -10,22 +10,28 @@ public import Mathlib.RingTheory.LocalRing.Pullback
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Sets.Opens
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic operations on continuous maps
 
-When a bundled continuous map `f : C(X, M₀)` into a topological monoid with zero is a unit,
-evaluating `f⁻¹ʳ` at `x : X` agrees with `(f x)⁻¹ʳ` (`ContinuousMap.ringInverse_apply`). Without
-`IsUnit f`, `f⁻¹ʳ` vanishes globally even at points where `f x` is individually invertible.
+When a bundled continuous map $`f : C(X, M_0)` into a topological monoid with zero is a unit,
+evaluating $`f^{-1r}` at $`x : X` agrees with $`(f x)^{-1r}`
+({forward}`ContinuousMap.ringInverse_apply`). Without {name}`IsUnit` $`f`, $`f^{-1r}` vanishes
+globally even at points where $`f(x)` is individually invertible.
 
-For a continuous map `f : s → X` on a subset `s` of a topological additive group, the
-*displacement* `ContinuousMap.displacement f` is the continuous map `z ↦ z - f z`, whose zeros are
-the fixed points of `f` (`ContinuousMap.preimage_displacement_zero`).
+For a continuous map $`f : s \to X` on a subset $`s` of a topological additive group, the
+_displacement_ {forward}`ContinuousMap.displacement` $`f` is the continuous map
+$`z \mapsto z - f z`, whose zeros are the fixed points of $`f`
+({forward}`ContinuousMap.preimage_displacement_zero`).
 
-For continuous maps `i : C(S, X)` and `j : C(S, Y)`, a pair `(f, g)` of functions with values in a
-topological algebra lies in the fibre product `AlgHom.pullback` of the restrictions
-`ContinuousMap.compRightAlgHom R A i` and `ContinuousMap.compRightAlgHom R A j` exactly when
-`f ∘ i = g ∘ j` (`ContinuousMap.mem_pullback_compRightAlgHom_iff`).
+For continuous maps $`i : C(S, X)` and $`j : C(S, Y)`, a pair $`(f, g)` of functions with values in
+a topological algebra lies in the fibre product {name}`AlgHom.pullback` of the restrictions
+{name}`ContinuousMap.compRightAlgHom` $`R` $`A` $`i` and {name}`ContinuousMap.compRightAlgHom` $`R`
+$`A` $`j` exactly when $`f \circ i = g \circ j`
+({forward}`ContinuousMap.mem_pullback_compRightAlgHom_iff`).
 -/
 
 public section
@@ -35,7 +41,8 @@ open scoped Ring
 
 namespace ContinuousMap
 
-/-- Evaluating `f⁻¹ʳ` at a point `x` gives `(f x)⁻¹ʳ` whenever `f : C(X, M₀)` is a unit. -/
+/-- Evaluating $`f^{-1r}` at a point {lean}`x` gives {lean}`(f x)⁻¹ʳ` whenever $`f : C(X, M_0)` is a
+unit. -/
 theorem ringInverse_apply {X M₀ : Type*} [TopologicalSpace X] [MonoidWithZero M₀]
     [TopologicalSpace M₀] [ContinuousMul M₀] {f : C(X, M₀)} (hf : IsUnit f) (x : X) :
     f⁻¹ʳ x = (f x)⁻¹ʳ :=
@@ -47,25 +54,25 @@ section Displacement
 variable {X S : Type*} [TopologicalSpace X] [AddGroup X] [IsTopologicalAddGroup X] [SetLike S X]
   {s : S}
 
-/-- The **displacement** of a continuous map `f : s → X` on a subset `s` of a topological additive
-group: the map `z ↦ z - f z`, whose zeros are the fixed points of `f`
-(`ContinuousMap.preimage_displacement_zero`). -/
+/-- The *displacement* of a continuous map $`f : s \to X` on a subset {lean}`s` of a topological
+additive group: the map $`z \mapsto z - f z`, whose zeros are the fixed points of {lean}`f`
+({forward}`ContinuousMap.preimage_displacement_zero`). -/
 def displacement (f : C(s, X)) : C(s, X) :=
   subtypeVal (s : Set X) - f
 
-/-- The displacement of `f` sends `z` to `z - f z`. -/
+/-- The displacement of {lean}`f` sends {lean}`z` to {lean}`z - f z`. -/
 @[simp]
 theorem displacement_apply (f : C(s, X)) (z : s) : f.displacement z = z - f z :=
   (rfl)
 
-/-- The zeros of the displacement `z ↦ z - f z` are the fixed points of `f`. -/
+/-- The zeros of the displacement $`z \mapsto z - f z` are the fixed points of {lean}`f`. -/
 theorem preimage_displacement_zero (f : C(s, X)) : f.displacement ⁻¹' {0} = {z | f z = z} := by
   ext z
   rw [mem_preimage, mem_singleton_iff, displacement_apply, sub_eq_zero, mem_ofPred_eq]
   exact eq_comm
 
-/-- The displacement of the restriction of `f : U → X` to an open subset `V ⊆ U` is the
-restriction of the displacement of `f`. -/
+/-- The displacement of the restriction of $`f : U \to X` to an open subset $`V \subseteq U` is the
+restriction of the displacement of {lean}`f`. -/
 @[simp]
 theorem displacement_comp_inclusion {U V : Opens X} (hVU : V ≤ U) (f : C(U, X)) :
     (f.comp (inclusion hVU)).displacement = f.displacement.comp (inclusion hVU) := by
@@ -74,8 +81,8 @@ theorem displacement_comp_inclusion {U V : Opens X} (hVU : V ≤ U) (f : C(U, X)
 
 end Displacement
 
-/-- A pair of functions lies in the fibre product of the restrictions along `i : C(S, X)` and
-`j : C(S, Y)` exactly when the two functions agree on `S`. -/
+/-- A pair of functions lies in the fibre product of the restrictions along $`i : C(S, X)` and
+$`j : C(S, Y)` exactly when the two functions agree on {lean}`S`. -/
 theorem mem_pullback_compRightAlgHom_iff {R A X Y S : Type*} [CommSemiring R] [Semiring A]
     [Algebra R A] [TopologicalSpace A] [IsTopologicalSemiring A] [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace S] {i : C(S, X)} {j : C(S, Y)} {p : C(X, A) × C(Y, A)} :

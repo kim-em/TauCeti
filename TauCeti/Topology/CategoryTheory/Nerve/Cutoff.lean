@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Cutoff
 public import TauCeti.CategoryTheory.ComposableArrows.FiberSum
 public import TauCeti.Topology.CategoryTheory.ComposableArrows
 
+set_option doc.verso true
+
 /-!
 # Continuous cutoff contraction on the nerve
 
@@ -21,7 +23,7 @@ isotropy. The support condition on the tail follows by base change from the arro
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2.
+  classes*, Comment. Math. Helv. *78* (2003), Section 2.
 -/
 
 public noncomputable section

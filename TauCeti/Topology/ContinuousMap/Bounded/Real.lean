@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import TauCeti.Topology.ContinuousMap.Bounded.Exponential
 
+set_option doc.verso true
+
 /-!
 # Exponential multipliers and positive inverses of real bounded continuous functions
 
-For a real bounded continuous function `m`, `m.expNegMul t` is the exponential multiplier
-`x ↦ exp (-(t * m x))`. Its norm for nonnegative `t` is controlled by the negative part of `m`.
-The same lower bound gives a bounded continuous inverse `m.addInv c hc` of `x ↦ c + m x`
-when `hc : ‖m⁻‖ < c`, together with its explicit norm estimate.
+For a real bounded continuous function $`m`, {forward}`BoundedContinuousFunction.expNegMul` of $`m`
+and $`t` is the exponential multiplier $`x \mapsto \exp(-(t \cdot m(x)))`. Its norm for nonnegative
+$`t` is controlled by the negative part of $`m`. The same lower bound gives a bounded continuous
+inverse $`\operatorname{addInv}(m, c, hc)` of $`x \mapsto c + m x` when $`hc : \|m^-\| < c`,
+together with its explicit norm estimate.
 
 These constructions provide pointwise multipliers without importing operator semigroup theory.
 -/
@@ -30,16 +33,17 @@ namespace BoundedContinuousFunction
 
 variable {α : Type*} [TopologicalSpace α]
 
-/-- The exponential multiplier `x ↦ exp (-(t * m x))` as a bounded continuous function. -/
+/-- The exponential multiplier $`x \mapsto \exp(-(t \cdot m(x)))` as a bounded continuous function.
+-/
 def expNegMul (m : α →ᵇ ℝ) (t : ℝ) : α →ᵇ ℝ :=
   exp (t • (-m))
 
-/-- The exponential multiplier is the Banach-algebra exponential of `t • (-m)`. -/
+/-- The exponential multiplier is the Banach-algebra exponential of $`t \cdot (-m)`. -/
 theorem expNegMul_def (m : α →ᵇ ℝ) (t : ℝ) :
     m.expNegMul t = exp (t • (-m)) :=
   (rfl)
 
-/-- The coercion of `m.expNegMul t` is `x ↦ exp (-(t * m x))`. -/
+/-- The coercion of {lean}`m.expNegMul t` is $`x \mapsto \exp(-(t \cdot m(x)))`. -/
 @[simp]
 theorem coe_expNegMul (m : α →ᵇ ℝ) (t : ℝ) :
     ⇑(m.expNegMul t) = fun x => Real.exp (-(t * m x)) := by
@@ -53,21 +57,21 @@ theorem neg_norm_negPart_le_apply (m : α →ᵇ ℝ) (x : α) :
   have h : (m x)⁻ ≤ ‖m⁻‖ := by simpa using (m⁻).apply_le_norm x
   linarith [neg_le_negPart (m x)]
 
-/-- For `t ≥ 0`, the exponential multiplier has norm at most `exp (t * ‖m⁻‖)`. -/
+/-- For $`t \ge 0`, the exponential multiplier has norm at most {lean}`exp (t * ‖m⁻‖)`. -/
 theorem norm_expNegMul_le (m : α →ᵇ ℝ) {t : ℝ} (ht : 0 ≤ t) :
     ‖m.expNegMul t‖ ≤ Real.exp (t * ‖m⁻‖) := by
   refine (norm_le (by positivity)).mpr fun x => ?_
   rw [coe_expNegMul, Real.norm_eq_abs, Real.abs_exp, Real.exp_le_exp]
   nlinarith [m.neg_norm_negPart_le_apply x]
 
-/-- A positive scalar perturbation of `m` is pointwise positive whenever `‖m⁻‖ < c`. -/
+/-- A positive scalar perturbation of {lean}`m` is pointwise positive whenever $`\|m^-\| < c`. -/
 theorem add_pos_of_norm_negPart_lt (m : α →ᵇ ℝ) {c : ℝ} (hc : ‖m⁻‖ < c) (x : α) :
     0 < c + m x := by
   linarith [m.neg_norm_negPart_le_apply x]
 
-/-- The pointwise inverse `(c + m)⁻¹` of a positive perturbation of a bounded continuous
-multiplier, as a bounded continuous function.  The hypothesis `‖m⁻‖ < c` guarantees
-`c + m x ≥ c - ‖m⁻‖ > 0` for every `x`. -/
+/-- The pointwise inverse $`(c + m)^{-1}` of a positive perturbation of a bounded continuous
+multiplier, as a bounded continuous function.  The hypothesis $`\|m^-\| < c` guarantees
+$`c + m x \ge c - \|m^-\| > 0` for every $`x`. -/
 def addInv (m : α →ᵇ ℝ) (c : ℝ) (hc : ‖m⁻‖ < c) : α →ᵇ ℝ :=
   ofNormedAddCommGroup (fun x => (c + m x)⁻¹)
     ((continuous_const.add m.continuous).inv₀ fun x => (m.add_pos_of_norm_negPart_lt hc x).ne')
@@ -75,13 +79,13 @@ def addInv (m : α →ᵇ ℝ) (c : ℝ) (hc : ‖m⁻‖ < c) : α →ᵇ ℝ :
       rw [norm_inv, Real.norm_of_nonneg (m.add_pos_of_norm_negPart_lt hc x).le]
       exact inv_anti₀ (sub_pos.mpr hc) (by linarith [m.neg_norm_negPart_le_apply x])
 
-/-- The coercion of `m.addInv c hc` is the function `x ↦ (c + m x)⁻¹`. -/
+/-- The coercion of {lean}`m.addInv c hc` is the function $`x \mapsto (c + m x)^{-1}`. -/
 @[simp]
 theorem coe_addInv (m : α →ᵇ ℝ) (c : ℝ) (hc : ‖m⁻‖ < c) :
     ⇑(m.addInv c hc) = fun x => (c + m x)⁻¹ :=
   coe_ofNormedAddCommGroup _ _ _ _
 
-/-- The pointwise inverse `(c + m)⁻¹` has norm at most `(c - ‖m⁻‖)⁻¹`. -/
+/-- The pointwise inverse $`(c + m)^{-1}` has norm at most $`(c - \|m^-\|)^{-1}`. -/
 theorem norm_addInv_le (m : α →ᵇ ℝ) (c : ℝ) (hc : ‖m⁻‖ < c) :
     ‖m.addInv c hc‖ ≤ (c - ‖m⁻‖)⁻¹ :=
   norm_ofNormedAddCommGroup_le _ (inv_nonneg.mpr (sub_pos.mpr hc).le) _

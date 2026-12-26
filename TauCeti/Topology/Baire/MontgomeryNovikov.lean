@@ -9,43 +9,48 @@ public import TauCeti.Topology.Baire.Lemmas
 public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Topology.Baire.BaireMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Montgomery–Novikov theorem
 
-Let `X` be a measurable space and `Y` a second countable topological space with its Borel
-σ-algebra. For measurable sets `s ⊆ X × Y` and `U ⊆ Y`, the set of `x` whose section
-`(x, ·) ⁻¹' s` is not meagre in `U` is measurable: the category quantifier "for non-meagrely many
-`y ∈ U`" preserves Borel sets. Taking `U = univ`, the sets of `x` whose section is meagre, or
-comeagre, are measurable. No Baire hypothesis on `Y` and no topology on `X` is needed.
+Let $`X` be a measurable space and $`Y` a second countable topological space with its Borel
+σ-algebra. For measurable sets $`s \subseteq X \times Y` and $`U \subseteq Y`, the set of $`x` whose
+section {forward_lean}`(x, ·) ⁻¹' s` is not meagre in $`U` is measurable: the category quantifier
+"for non-meagrely many $`y \in U`" preserves Borel sets. Taking {forward_lean}`U = Set.univ`, the
+sets of $`x` whose section is meagre, or comeagre, are measurable. No Baire hypothesis on $`Y` and
+no topology on $`X` is needed.
 
-The proof is an induction over the product σ-algebra, for all open `U` at once; a measurable `U`
-is then absorbed into `s`, since `U ∩ (x, ·) ⁻¹' s` is the section of `s ∩ univ ×ˢ U`. For a
-rectangle the section is either empty or the second factor, and a countable union of sets is
-non-meagre exactly when one of them is. The complement step is the localization of the Baire
-property: if `t` has the Baire property and `b` is a countable basis of `Y`, then `U \ t` is not
-meagre exactly when some non-meagre basic open `V ⊆ U` meets `t` in a meagre set
-(`BaireMeasurableSet.not_isMeagre_inter_compl_iff`). Every section of a Borel set is Borel, hence
-has the Baire property, so the complement of `s` is handled by a countable union over the
-basis (`TauCeti.setOf_not_isMeagre_inter_compl_eq_biUnion`).
+The proof is an induction over the product σ-algebra, for all open $`U` at once; a measurable $`U`
+is then absorbed into $`s`, since {forward_lean}`U ∩ (x, ·) ⁻¹' s` is the section of
+{forward_lean}`s ∩ Set.univ ×ˢ U`. For a rectangle the section is either empty or the second factor,
+and a countable union of sets is non-meagre exactly when one of them is. The complement step is the
+localization of the Baire property: if $`t` has the Baire property and $`b` is a countable basis of
+$`Y`, then $`U \setminus t` is not meagre exactly when some non-meagre basic open $`V \subseteq U`
+meets $`t` in a meagre set ({forward}`BaireMeasurableSet.not_isMeagre_inter_compl_iff`). Every
+section of a Borel set is Borel, hence has the Baire property, so the complement of $`s` is handled
+by a countable union over the basis ({forward}`TauCeti.setOf_not_isMeagre_inter_compl_eq_biUnion`).
 
 These category quantifiers are the Vaught transforms of the theory of Borel actions of Polish
-groups (`Set.vaughtTransform`).
+groups ({name (scope := "TauCeti.SetTheory.Descriptive.VaughtTransform")}`Set.vaughtTransform`).
 
 ## Main results
 
-* `BaireMeasurableSet.not_isMeagre_inter_compl_iff`: localization of the Baire property over a
-  countable basis.
-* `TauCeti.setOf_not_isMeagre_inter_compl_eq_biUnion`: the same localization for a family of sets
-  with the Baire property, as an identity of sets of parameters.
-* `MeasurableSet.setOf_not_isMeagre_inter_prodMk_left`: **the Montgomery–Novikov theorem**.
-* `MeasurableSet.setOf_isMeagre_prodMk_left`, `MeasurableSet.setOf_mem_residual_prodMk_left`: the
-  sets of points whose section is meagre, or comeagre, are measurable.
+* {forward}`BaireMeasurableSet.not_isMeagre_inter_compl_iff`: localization of the Baire property
+  over a countable basis.
+* {forward}`TauCeti.setOf_not_isMeagre_inter_compl_eq_biUnion`: the same localization for a family
+  of sets with the Baire property, as an identity of sets of parameters.
+* {forward}`MeasurableSet.setOf_not_isMeagre_inter_prodMk_left`: *the Montgomery–Novikov theorem*.
+* {forward}`MeasurableSet.setOf_isMeagre_prodMk_left`,
+  {forward}`MeasurableSet.setOf_mem_residual_prodMk_left`: the sets of points whose section is
+  meagre, or comeagre, are measurable.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, Theorem 16.1.
-* H. Becker and A. S. Kechris, *The descriptive set theory of Polish group actions*, London
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, Theorem 16.1.
+* H. Becker and A. S. Kechris, _The descriptive set theory of Polish group actions_, London
   Mathematical Society Lecture Note Series 232, Cambridge University Press, 1996.
 -/
 
@@ -55,9 +60,9 @@ open Set Filter Topology TopologicalSpace MeasurableSpace
 
 variable {X Y : Type*} [TopologicalSpace Y]
 
-/-- **Localization of the Baire property.** Let `b` be a countable basis of `Y`, `t` a set with
-the Baire property and `U` an open set. Then `U \ t` is not meagre exactly when some non-meagre
-basic open set `V ⊆ U` meets `t` in a meagre set. -/
+/-- *Localization of the Baire property.* Let {lean}`b` be a countable basis of {lean}`Y`, {lean}`t`
+a set with the Baire property and {lean}`U` an open set. Then {lean}`U \ t` is not meagre exactly
+when some non-meagre basic open set $`V \subseteq U` meets {lean}`t` in a meagre set. -/
 theorem BaireMeasurableSet.not_isMeagre_inter_compl_iff {t U : Set Y} (ht : BaireMeasurableSet t)
     (hU : IsOpen U) {b : Set (Set Y)} (hb : IsTopologicalBasis b) (hbc : b.Countable) :
     ¬ IsMeagre (U ∩ tᶜ) ↔ ∃ V ∈ b, V ⊆ U ∧ ¬ IsMeagre V ∧ IsMeagre (V ∩ t) := by
@@ -82,9 +87,10 @@ theorem BaireMeasurableSet.not_isMeagre_inter_compl_iff {t U : Set Y} (ht : Bair
 
 namespace TauCeti
 
-/-- **Localization of the Baire property for a family of sets.** Let `b` be a countable basis of
-`Y`, `U` an open set and `f x` a set with the Baire property for each `x`. Then `U \ f x` is not
-meagre exactly when, for some non-meagre basic open set `V ⊆ U`, the set `V ∩ f x` is meagre. -/
+/-- *Localization of the Baire property for a family of sets.* Let {lean}`b` be a countable basis of
+{lean}`Y`, {lean}`U` an open set and $`f(x)` a set with the Baire property for each $`x`. Then
+$`U \setminus f(x)` is not meagre exactly when, for some non-meagre basic open set $`V \subseteq U`,
+the set $`V \cap f x` is meagre. -/
 theorem setOf_not_isMeagre_inter_compl_eq_biUnion {f : X → Set Y}
     (hf : ∀ x, BaireMeasurableSet (f x)) {U : Set Y} (hU : IsOpen U) {b : Set (Set Y)}
     (hb : IsTopologicalBasis b) (hbc : b.Countable) :
@@ -98,8 +104,9 @@ end TauCeti
 
 variable [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y]
 
-/-- The Montgomery–Novikov theorem for an open set `U`, proved by induction over the product
-σ-algebra; `MeasurableSet.setOf_not_isMeagre_inter_prodMk_left` extends it to measurable `U`. -/
+/-- The Montgomery–Novikov theorem for an open set {lean}`U`, proved by induction over the product
+σ-algebra; {forward}`MeasurableSet.setOf_not_isMeagre_inter_prodMk_left` extends it to measurable
+{lean}`U`. -/
 private theorem MeasurableSet.setOf_not_isMeagre_inter_prodMk_left_of_isOpen {s : Set (X × Y)}
     (hs : MeasurableSet s) {U : Set Y} (hU : IsOpen U) :
     MeasurableSet {x | ¬ IsMeagre (U ∩ (x, ·) ⁻¹' s)} := by
@@ -132,9 +139,9 @@ private theorem MeasurableSet.setOf_not_isMeagre_inter_prodMk_left_of_isOpen {s 
     simpa only [preimage_iUnion, inter_iUnion, TauCeti.isMeagre_iUnion_iff, not_forall,
       ofPred_exists] using MeasurableSet.iUnion fun i => ih i hU
 
-/-- **The Montgomery–Novikov theorem.** For measurable sets `s ⊆ X × Y` and `U ⊆ Y`, with `Y`
-second countable and Borel, the set of `x` whose section `(x, ·) ⁻¹' s` is not meagre in `U` is
-measurable. -/
+/-- *The Montgomery–Novikov theorem.* For measurable sets $`s \subseteq X \times Y` and
+$`U \subseteq Y`, with {lean}`Y` second countable and Borel, the set of $`x` whose section
+{forward_lean}`(x, ·) ⁻¹' s` is not meagre in {lean}`U` is measurable. -/
 theorem MeasurableSet.setOf_not_isMeagre_inter_prodMk_left {s : Set (X × Y)} (hs : MeasurableSet s)
     {U : Set Y} (hU : MeasurableSet U) : MeasurableSet {x | ¬ IsMeagre (U ∩ (x, ·) ⁻¹' s)} := by
   -- `U ∩ (x, ·) ⁻¹' s` is the section of `s ∩ univ ×ˢ U` at `x`.
@@ -145,15 +152,15 @@ theorem MeasurableSet.setOf_not_isMeagre_inter_prodMk_left {s : Set (X × Y)} (h
     (hs.inter (MeasurableSet.univ.prod hU)).setOf_not_isMeagre_inter_prodMk_left_of_isOpen
       isOpen_univ
 
-/-- For a measurable set `s ⊆ X × Y`, with `Y` second countable and Borel, the set of `x` whose
-section `(x, ·) ⁻¹' s` is meagre is measurable. -/
+/-- For a measurable set $`s \subseteq X \times Y`, with {lean}`Y` second countable and Borel, the
+set of $`x` whose section {forward_lean}`(x, ·) ⁻¹' s` is meagre is measurable. -/
 theorem MeasurableSet.setOf_isMeagre_prodMk_left {s : Set (X × Y)} (hs : MeasurableSet s) :
     MeasurableSet {x | IsMeagre ((x, ·) ⁻¹' s)} := by
   simpa only [univ_inter, not_not, compl_ofPred] using
     (hs.setOf_not_isMeagre_inter_prodMk_left .univ).compl
 
-/-- For a measurable set `s ⊆ X × Y`, with `Y` second countable and Borel, the set of `x` whose
-section `(x, ·) ⁻¹' s` is comeagre is measurable. -/
+/-- For a measurable set $`s \subseteq X \times Y`, with {lean}`Y` second countable and Borel, the
+set of $`x` whose section {forward_lean}`(x, ·) ⁻¹' s` is comeagre is measurable. -/
 theorem MeasurableSet.setOf_mem_residual_prodMk_left {s : Set (X × Y)} (hs : MeasurableSet s) :
     MeasurableSet {x | (x, ·) ⁻¹' s ∈ residual Y} := by
   simpa only [preimage_compl, IsMeagre, compl_compl] using hs.compl.setOf_isMeagre_prodMk_left

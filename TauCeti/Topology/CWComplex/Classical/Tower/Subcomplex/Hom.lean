@@ -7,18 +7,32 @@ module
 
 public import TauCeti.Topology.CWComplex.Classical.Map
 public import TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular morphisms of CW subcomplex towers
 
-For a sequential tower `T : TauCeti.CWSubcomplexTower W newCell`, every stage map `T.step k` and
-colimit inclusion `c.ι.app k` / `T.incl k` is cellular (`isCellular_step`, `isCellular_ι`,
-`isCellular_incl`), and a continuous map out of `c.pt` / `T.Union` into any relative CW complex on
-`Set.univ` is cellular iff all of its stage restrictions are (`isCellular_iff_forall_comp_ι`,
-`isCellular_union_iff_forall_comp_incl`). Stagewise cellular morphisms between towers
-(`TauCeti.CWSubcomplexTower.Hom`) induce cellular maps on colimits (`Hom.isCellular_mapOfIsColimit`,
-`Hom.isCellular_unionMap`) whose skeletal restrictions commute with stage inclusions
-(`Hom.skeletonMap_ι_comp`, `Hom.skeletonMap_incl_comp`).
+For a sequential tower $`T` of type {name}`TauCeti.CWSubcomplexTower` $`W`
+$`\operatorname{newCell}`, every stage map {name}`TauCeti.CWSubcomplexTower.step` of $`T` at $`k`
+and colimit inclusion {name}`CategoryTheory.NatTrans.app` of {name}`CategoryTheory.Limits.Cocone.ι`
+of $`c` at $`k` / {name}`TauCeti.CWSubcomplexTower.incl` of $`T` at $`k` is cellular
+({forward (full := TauCeti.CWSubcomplexTower.isCellular_step)}`isCellular_step`,
+{forward (full := TauCeti.CWSubcomplexTower.isCellular_ι)}`isCellular_ι`,
+{forward (full := TauCeti.CWSubcomplexTower.isCellular_incl)}`isCellular_incl`), and a continuous
+map out of {name}`CategoryTheory.Limits.Cocone.pt` of $`c` / {name}`TauCeti.CWSubcomplexTower.Union`
+of $`T` into any relative CW complex on {name}`Set.univ` is cellular iff all of its stage
+restrictions are
+({forward (full := TauCeti.CWSubcomplexTower.isCellular_iff_forall_comp_ι)}`isCellular_iff_forall_comp_ι`,
+{forward (full := TauCeti.CWSubcomplexTower.isCellular_union_iff_forall_comp_incl)}`isCellular_union_iff_forall_comp_incl`).
+Stagewise cellular morphisms between towers ({forward}`TauCeti.CWSubcomplexTower.Hom`) induce
+cellular maps on colimits
+({forward (full := TauCeti.CWSubcomplexTower.Hom.isCellular_mapOfIsColimit)}`Hom.isCellular_mapOfIsColimit`,
+{forward (full := TauCeti.CWSubcomplexTower.Hom.isCellular_unionMap)}`Hom.isCellular_unionMap`)
+whose skeletal restrictions commute with stage inclusions
+({forward (full := TauCeti.CWSubcomplexTower.Hom.skeletonMap_ι_comp)}`Hom.skeletonMap_ι_comp`,
+{forward (full := TauCeti.CWSubcomplexTower.Hom.skeletonMap_incl_comp)}`Hom.skeletonMap_incl_comp`).
 -/
 
 public section
@@ -37,15 +51,15 @@ variable {W : ℕ → Type u}
   [∀ k, TopologicalSpace (W k)] [∀ k, T2Space (W k)] [∀ k, CWComplex (univ : Set (W k))]
   {newCell : ℕ → ℕ → Type u} (T : CWSubcomplexTower W newCell)
 
-/-- Each stage inclusion `T.step k : W k → W (k + 1)` is cellular. -/
+/-- Each stage inclusion {lean}`T.step k : W k → W (k + 1)` is cellular. -/
 theorem isCellular_step (k : ℕ) :
     IsCellular (univ : Set (W k)) (univ : Set (W (k + 1)))
       (TopCat.ofHom ((T.step k).restrictPreimage univ)) :=
   isCellular_univ_of_cwComplex_of_map_eq fun n i ↦
     ⟨T.oldCellEquiv k n i, fun _ hx ↦ T.step_map_eq_map k n i hx⟩
 
-/-- For any colimit cocone `c` of `T.diagram`, each stage inclusion `c.ι.app k : W k → c.pt` is
-cellular. -/
+/-- For any colimit cocone {lean}`c` of {lean}`T.diagram`, each stage inclusion
+{lean}`c.ι.app k : W k → c.pt` is cellular. -/
 theorem isCellular_ι {c : Cocone T.diagram} (hc : IsColimit c) (k : ℕ) :
     letI := T.cwComplexOfIsColimit hc; letI := T.t2Space_of_isColimit hc
     IsCellular (univ : Set (W k)) (univ : Set c.pt)
@@ -55,14 +69,16 @@ theorem isCellular_ι {c : Cocone T.diagram} (hc : IsColimit c) (k : ℕ) :
     ⟨(T.cwComplexOfIsColimitCellEquiv hc n).symm ((T.stageCellEquiv k n).symm i).val,
       fun _ hx ↦ T.ι_map_eq_map hc k n i hx⟩
 
-/-- Each stage inclusion `T.incl k : W k → T.Union` is cellular. -/
+/-- Each stage inclusion {lean}`T.incl k : W k → T.Union` is cellular. -/
 theorem isCellular_incl (k : ℕ) :
     IsCellular (univ : Set (W k)) (univ : Set T.Union)
       (TopCat.ofHom ((T.incl k).hom.restrictPreimage univ)) := by
   rw [T.instCWComplexUnion_eq]; exact T.isCellular_ι (colimit.isColimit T.diagram) k
 
-/-- A continuous map from a colimit `c.pt` of `T.diagram` to a Hausdorff relative CW complex on
-`Set.univ` is cellular iff its restriction to every stage `W k` along `c.ι.app k` is cellular. -/
+/-- A continuous map from a colimit {lean}`c.pt` of {lean}`T.diagram` to a Hausdorff relative CW
+complex on {name}`Set.univ` is cellular iff its restriction to every stage $`W(k)` along
+{name}`CategoryTheory.NatTrans.app` of {name}`CategoryTheory.Limits.Cocone.ι` of $`c` at $`k` is
+cellular. -/
 theorem isCellular_iff_forall_comp_ι {c : Cocone T.diagram} (hc : IsColimit c)
     {Y : Type u} [TopologicalSpace Y] [T2Space Y] {E : Set Y} [RelCWComplex (univ : Set Y) E]
     {g : C(c.pt, Y)} :
@@ -82,8 +98,9 @@ theorem isCellular_iff_forall_comp_ι {c : Cocone T.diagram} (hc : IsColimit c)
     simpa only [ContinuousMap.comp_apply] using isCellular_univ_iff.1 (hg p.1) n
       (RelCWComplex.mem_skeletonLT_iff.2 (Or.inr ⟨m, hmn, T.birthCell p.1 m p.2, hy⟩))
 
-/-- A continuous map from `T.Union` to a Hausdorff relative CW complex on `Set.univ` is cellular iff
-its restriction to every stage `W k` along `T.incl k` is cellular. -/
+/-- A continuous map from {lean}`T.Union` to a Hausdorff relative CW complex on {name}`Set.univ` is
+cellular iff its restriction to every stage $`W(k)` along {name}`TauCeti.CWSubcomplexTower.incl` of
+$`T` at $`k` is cellular. -/
 theorem isCellular_union_iff_forall_comp_incl
     {Y : Type u} [TopologicalSpace Y] [T2Space Y] {E : Set Y} [RelCWComplex (univ : Set Y) E]
     {g : C(T.Union, Y)} :
@@ -95,14 +112,14 @@ theorem isCellular_union_iff_forall_comp_incl
 
 end SingleTower
 
-/-- A cellular morphism between two `CWSubcomplexTower`s: a family of continuous stage maps
+/-- A cellular morphism between two {name}`CWSubcomplexTower`s: a family of continuous stage maps
 commuting with the stage inclusions such that each stage map is cellular. -/
 structure Hom {W₁ W₂ : ℕ → Type u}
     [∀ k, TopologicalSpace (W₁ k)] [∀ k, T2Space (W₁ k)] [∀ k, CWComplex (univ : Set (W₁ k))]
     [∀ k, TopologicalSpace (W₂ k)] [∀ k, T2Space (W₂ k)] [∀ k, CWComplex (univ : Set (W₂ k))]
     {newCell₁ newCell₂ : ℕ → ℕ → Type u}
     (T₁ : CWSubcomplexTower W₁ newCell₁) (T₂ : CWSubcomplexTower W₂ newCell₂) where
-  /-- The stage map `W₁ k → W₂ k`. -/
+  /-- The stage map {lean}`W₁ k → W₂ k`. -/
   app (k : ℕ) : C(W₁ k, W₂ k)
   /-- Commutativity with stage inclusions. -/
   comm (k : ℕ) : (app (k + 1)).comp (T₁.step k) = (T₂.step k).comp (app k)
@@ -129,7 +146,7 @@ variable {W₁ W₂ W₃ W₄ : ℕ → Type u}
     φ.app (k + 1) (T₁.step k x) = T₂.step k (φ.app k x) :=
   ContinuousMap.congr_fun (φ.comm k) x
 
-/-- The identity cellular morphism on a `CWSubcomplexTower`. -/
+/-- The identity cellular morphism on a {name}`CWSubcomplexTower`. -/
 def id (T₁ : CWSubcomplexTower W₁ newCell₁) : T₁.Hom T₁ where
   app k := ContinuousMap.id (W₁ k)
   comm _ := rfl
@@ -137,7 +154,7 @@ def id (T₁ : CWSubcomplexTower W₁ newCell₁) : T₁.Hom T₁ where
 @[simp] lemma id_app (T₁ : CWSubcomplexTower W₁ newCell₁) (k : ℕ) :
     (Hom.id T₁).app k = ContinuousMap.id (W₁ k) := (rfl)
 
-/-- Composition of cellular morphisms of `CWSubcomplexTower`s. -/
+/-- Composition of cellular morphisms of {name}`CWSubcomplexTower`s. -/
 def comp (ψ : T₂.Hom T₃) (φ : T₁.Hom T₂) : T₁.Hom T₃ where
   app k := (ψ.app k).comp (φ.app k)
   comm k := by ext x; simp
@@ -151,7 +168,7 @@ def comp (ψ : T₂.Hom T₃) (φ : T₁.Hom T₂) : T₁.Hom T₃ where
 @[simp] lemma comp_assoc (χ : T₃.Hom T₄) (ψ : T₂.Hom T₃) (φ : T₁.Hom T₂) :
     (χ.comp ψ).comp φ = χ.comp (ψ.comp φ) := by ext; rfl
 
-/-- The natural transformation `T₁.diagram ⟶ T₂.diagram` induced by `φ : T₁.Hom T₂`. -/
+/-- The natural transformation {lean}`T₁.diagram ⟶ T₂.diagram` induced by {lean}`φ : T₁.Hom T₂`. -/
 def natTrans (φ : T₁.Hom T₂) : T₁.diagram ⟶ T₂.diagram :=
   NatTrans.ofSequence (fun k ↦ TopCat.ofHom (φ.app k)) fun k ↦ by
     rw [T₁.diagram_map_succ, T₂.diagram_map_succ]; ext x; exact φ.comm_apply k x
@@ -163,7 +180,8 @@ def natTrans (φ : T₁.Hom T₂) : T₁.diagram ⟶ T₂.diagram :=
     (ψ.comp φ).natTrans = φ.natTrans ≫ ψ.natTrans :=
   NatTrans.ext <| funext fun k ↦ TopCat.ofHom_comp (φ.app k) (ψ.app k)
 
-/-- The induced morphism `c₁.pt ⟶ c₂.pt` from a colimit cocone `c₁` of `T₁.diagram` to `c₂`. -/
+/-- The induced morphism {lean}`c₁.pt ⟶ c₂.pt` from a colimit cocone {lean}`c₁` of
+{lean}`T₁.diagram` to {lean}`c₂`. -/
 def mapOfIsColimit (φ : T₁.Hom T₂) {c₁ : Cocone T₁.diagram} {c₂ : Cocone T₂.diagram}
     (hc₁ : IsColimit c₁) : c₁.pt ⟶ c₂.pt := hc₁.map c₂ φ.natTrans
 @[reassoc (attr := simp)] lemma ι_comp_mapOfIsColimit (φ : T₁.Hom T₂) {c₁ : Cocone T₁.diagram}
@@ -183,7 +201,7 @@ def mapOfIsColimit (φ : T₁.Hom T₂) {c₁ : Cocone T₁.diagram} {c₂ : Coc
       (ψ.comp φ).mapOfIsColimit (c₂ := c₃) hc₁ :=
   hc₁.hom_ext fun k ↦ by simp [TopCat.ofHom_comp]
 
-/-- **Cellular naturality:** the map induced on colimits by a cellular tower morphism is
+/-- *Cellular naturality:* the map induced on colimits by a cellular tower morphism is
 cellular. -/
 theorem isCellular_mapOfIsColimit (φ : T₁.Hom T₂)
     {c₁ : Cocone T₁.diagram} {c₂ : Cocone T₂.diagram} (hc₁ : IsColimit c₁) (hc₂ : IsColimit c₂) :
@@ -200,7 +218,7 @@ theorem isCellular_mapOfIsColimit (φ : T₁.Hom T₂)
   exact isCellular_univ_iff.1 (T₂.isCellular_ι hc₂ k) n
     (isCellular_univ_iff.1 (φ.isCellular_app k) n hx)
 
-/-- On every skeleton, `φ.mapOfIsColimit hc₁` commutes with stage skeletal restrictions. -/
+/-- On every skeleton, {lean}`φ.mapOfIsColimit hc₁` commutes with stage skeletal restrictions. -/
 @[reassoc] theorem skeletonMap_ι_comp (φ : T₁.Hom T₂) {c₁ : Cocone T₁.diagram}
     {c₂ : Cocone T₂.diagram} (hc₁ : IsColimit c₁) (hc₂ : IsColimit c₂) (k n : ℕ) :
     letI := T₁.cwComplexOfIsColimit hc₁; letI := T₁.t2Space_of_isColimit hc₁
@@ -212,7 +230,7 @@ theorem isCellular_mapOfIsColimit (φ : T₁.Hom T₂)
   letI := T₂.cwComplexOfIsColimit hc₂; letI := T₂.t2Space_of_isColimit hc₂
   skeletonMap_univ_comm _ _ _ _ (φ.mapOfIsColimit_ι_apply hc₁ k) n
 
-/-- The induced continuous map `T₁.Union ⟶ T₂.Union` between canonical tower unions. -/
+/-- The induced continuous map {lean}`T₁.Union ⟶ T₂.Union` between canonical tower unions. -/
 def unionMap (φ : T₁.Hom T₂) : T₁.Union ⟶ T₂.Union := Limits.colimMap φ.natTrans
 @[reassoc (attr := simp)] lemma incl_comp_unionMap (φ : T₁.Hom T₂) (k : ℕ) :
     T₁.incl k ≫ φ.unionMap = TopCat.ofHom (φ.app k) ≫ T₂.incl k :=
@@ -231,14 +249,14 @@ lemma unionMap_eq_mapOfIsColimit (φ : T₁.Hom T₂) :
     (ψ.comp φ).unionMap = φ.unionMap ≫ ψ.unionMap :=
   colimit.hom_ext fun k ↦ by simp [TopCat.ofHom_comp]
 
-/-- The induced map `T₁.Union ⟶ T₂.Union` of a cellular tower morphism is cellular. -/
+/-- The induced map {lean}`T₁.Union ⟶ T₂.Union` of a cellular tower morphism is cellular. -/
 theorem isCellular_unionMap (φ : T₁.Hom T₂) :
     IsCellular (univ : Set T₁.Union) (univ : Set T₂.Union)
       (TopCat.ofHom (φ.unionMap.hom.restrictPreimage univ)) := by
   rw [T₁.instCWComplexUnion_eq, T₂.instCWComplexUnion_eq, φ.unionMap_eq_mapOfIsColimit]
   exact φ.isCellular_mapOfIsColimit (colimit.isColimit T₁.diagram) (colimit.isColimit T₂.diagram)
 
-/-- On every skeleton, `φ.unionMap` commutes with stage skeletal restrictions. -/
+/-- On every skeleton, {lean}`φ.unionMap` commutes with stage skeletal restrictions. -/
 @[reassoc] theorem skeletonMap_incl_comp (φ : T₁.Hom T₂) (k n : ℕ) :
     skeletonMap _ _ (T₁.isCellular_incl k) n ≫ skeletonMap _ _ φ.isCellular_unionMap n =
       skeletonMap _ _ (φ.isCellular_app k) n ≫ skeletonMap _ _ (T₂.isCellular_incl k) n :=

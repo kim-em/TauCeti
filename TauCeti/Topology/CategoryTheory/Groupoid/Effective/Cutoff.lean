@@ -7,44 +7,49 @@ module
 
 public import TauCeti.Topology.CategoryTheory.Cutoff
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff functions of the effective quotient
 
-Let `C` be a topological groupoid whose source is a local homeomorphism, with ineffective kernels
-`K_x` (`TauCeti.ineffectiveKernel`) and effective quotient `C_eff`
-(`TauCeti.EffectiveQuotient C`), whose objects are those of `C`. The projection `C ⥤ C_eff`
-identifies two arrows exactly when they induce the same germ, and the arrows `x ⟶ y` inducing a
-given germ form a coset of `K_x` (`TauCeti.natCard_hom_eq_natCard_ineffectiveKernel_mul`). So a
-sum over the arrows of `C` out of `x` becomes a sum over the arrows of `C_eff` out of `x`, each
-weighted by the order of the kernel:
+Let $`C` be a topological groupoid whose source is a local homeomorphism, with ineffective kernels
+$`K_x` ({name}`TauCeti.ineffectiveKernel`) and effective quotient $`C_{\mathrm{eff}}`
+({name}`TauCeti.EffectiveQuotient` of $`C`), whose objects are those of $`C`. The projection
+$`C \longrightarrow C_{\mathrm{eff}}` identifies two arrows exactly when they induce the same germ,
+and the arrows $`x \longrightarrow y` inducing a given germ form a coset of $`K_x`
+({name}`TauCeti.natCard_hom_eq_natCard_ineffectiveKernel_mul`). So a sum over the arrows of $`C` out
+of $`x` becomes a sum over the arrows of $`C_{\mathrm{eff}}` out of $`x`, each weighted by the order
+of the kernel:
 
-`∑ᶠ b ∈ s_eff⁻¹(x), |K_(t b)| g(t b) = ∑ᶠ a ∈ s⁻¹(x), g(t a)`
+$$`\sum_{b \in s_{\mathrm{eff}}^{-1}(x)} |K_{t(b)}| \, g(t(b)) = \sum_{a \in s^{-1}(x)} g(t(a))`
 
-(`TauCeti.finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj`), the order of the kernel
-being constant along arrows (`TauCeti.card_ineffectiveKernel_eq_of_iso`).
+({forward}`TauCeti.finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj`), the order of the
+kernel being constant along arrows ({name}`TauCeti.card_ineffectiveKernel_eq_of_iso`).
 
-This compares the cutoff functions (`TauCeti.Quiver.IsCutoff`) of the two groupoids. If `c` is a
-cutoff function of `C`, then `x ↦ |K_x| c(x)` is one of `C_eff`
-(`TauCeti.Quiver.IsCutoff.effectiveQuotient`); conversely, if `d` is a cutoff function of
-`C_eff` and the source-target map of `C` is proper, so that every kernel is finite, then
-`x ↦ d(x) / |K_x|` is one of `C`
-(`TauCeti.Quiver.IsCutoff.of_effectiveQuotient`). Cutoff functions weight a point by the inverse
-order of its isotropy group, so passing to the effective quotient multiplies these weights by the
-order of the ineffective kernel, which the effective quotient no longer sees.
+This compares the cutoff functions ({name}`TauCeti.Quiver.IsCutoff`) of the two groupoids. If $`c`
+is a cutoff function of $`C`, then $`x \mapsto |K_x| c(x)` is one of $`C_{\mathrm{eff}}`
+({forward}`TauCeti.Quiver.IsCutoff.effectiveQuotient`); conversely, if $`d` is a cutoff function of
+$`C_{\mathrm{eff}}` and the source-target map of $`C` is proper, so that every kernel is finite,
+then $`x \mapsto d(x) / |K_x|` is one of $`C`
+({forward}`TauCeti.Quiver.IsCutoff.of_effectiveQuotient`). Cutoff functions weight a point by the
+inverse order of its isotropy group, so passing to the effective quotient multiplies these weights
+by the order of the ineffective kernel, which the effective quotient no longer sees.
 
 ## Main results
 
-* `TauCeti.finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj`: sums over the arrows out
-  of `x` in `C` and in `C_eff`.
-* `TauCeti.Quiver.IsCutoff.effectiveQuotient`, `TauCeti.Quiver.IsCutoff.of_effectiveQuotient`:
-  cutoff functions of `C` and of `C_eff` determine each other.
+* {forward}`TauCeti.finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj`: sums over the
+  arrows out of $`x` in $`C` and in $`C_{\mathrm{eff}}`.
+* {forward}`TauCeti.Quiver.IsCutoff.effectiveQuotient`,
+  {forward}`TauCeti.Quiver.IsCutoff.of_effectiveQuotient`: cutoff functions of $`C` and of
+  $`C_{\mathrm{eff}}` determine each other.
 
 ## References
 
-* A. Weinstein, *The volume of a differentiable stack*, Lett. Math. Phys. 90 (2009), 353–371
+* A. Weinstein, _The volume of a differentiable stack_, Lett. Math. Phys. 90 (2009), 353–371
   (cutoff functions on proper étale groupoids).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 1 (ineffective orbifolds and their
   effective reductions).
 -/
@@ -57,9 +62,9 @@ namespace TauCeti
 
 variable {C : Type*} [Groupoid C] [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)]
 
-/-- If only finitely many arrows out of `x` have their target in the support of `g`, the same
-holds for the arrows of the effective quotient out of `x`: each of them lifts to an arrow of the
-groupoid with the same endpoints. -/
+/-- If only finitely many arrows out of {lean}`x` have their target in the support of {lean}`g`, the
+same holds for the arrows of the effective quotient out of {lean}`x`: each of them lifts to an arrow
+of the groupoid with the same endpoints. -/
 private theorem finite_preimage_left_singleton_toEffectiveQuotient_obj {M : Type*} [Zero M]
     {g : C → M} {x : C}
     (hg : (Quiver.Total.left ⁻¹' {x} ∩ Quiver.Total.right ⁻¹' support g).Finite) :
@@ -76,11 +81,11 @@ private theorem finite_preimage_left_singleton_toEffectiveQuotient_obj {M : Type
 variable [IsTopologicalGroupoid C] (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
 
 include hs in
-/-- **Sums over the arrows of the effective quotient.** In an étale groupoid, summing a function of
-the target over the arrows out of `x` is the same as summing it, weighted by the order of the
-ineffective kernel at the target, over the arrows of the effective quotient out of `x`: the arrows
-of the groupoid inducing a given germ form a coset of the kernel. Only finitely many arrows out of
-`x` may have their target in the support of the function. -/
+/-- *Sums over the arrows of the effective quotient.* In an étale groupoid, summing a function of
+the target over the arrows out of {lean}`x` is the same as summing it, weighted by the order of the
+ineffective kernel at the target, over the arrows of the effective quotient out of {lean}`x`: the
+arrows of the groupoid inducing a given germ form a coset of the kernel. Only finitely many arrows
+out of {lean}`x` may have their target in the support of the function. -/
 theorem finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj (g : C → ℝ) (x : C)
     (hg : (Quiver.Total.left ⁻¹' {x} ∩ Quiver.Total.right ⁻¹' support g).Finite) :
     ∑ᶠ b ∈ Quiver.Total.left ⁻¹' {(toEffectiveQuotient C).obj x},
@@ -120,10 +125,10 @@ theorem finsum_mem_preimage_left_singleton_toEffectiveQuotient_obj (g : C → �
 namespace Quiver.IsCutoff
 
 include hs in
-/-- **Cutoff functions of the effective quotient.** If `c` is a cutoff function of an étale
-groupoid, then `x ↦ |K_x| c(x)`, read on the objects of the effective quotient, is a cutoff function
-of the effective quotient: its weights are those of `c` multiplied by the orders `|K_x|` of the
-ineffective kernels. -/
+/-- *Cutoff functions of the effective quotient.* If {lean}`c` is a cutoff function of an étale
+groupoid, then $`x \mapsto |K_x| c(x)`, read on the objects of the effective quotient, is a cutoff
+function of the effective quotient: its weights are those of {lean}`c` multiplied by the orders
+$`|K_x|` of the ineffective kernels. -/
 theorem effectiveQuotient {c : C → ℝ} (hc : IsCutoff c) :
     IsCutoff fun y : EffectiveQuotient C ↦
       (Nat.card (ineffectiveKernel hs ((EffectiveQuotient.objEquiv C).symm y)) : ℝ) *
@@ -170,9 +175,10 @@ theorem effectiveQuotient {c : C → ℝ} (hc : IsCutoff c) :
       ).image EffectiveQuotient.isQuotientMap_mapTotal.continuous
 
 include hs in
-/-- **Cutoff functions from the effective quotient.** Let `C` be an étale groupoid with Hausdorff
-objects and proper source-target map, so that its ineffective kernels `K_x` are finite. If `d` is a
-cutoff function of the effective quotient, then `x ↦ d(x) / |K_x|` is a cutoff function of `C`. -/
+/-- *Cutoff functions from the effective quotient.* Let {lean}`C` be an étale groupoid with
+Hausdorff objects and proper source-target map, so that its ineffective kernels $`K_x` are finite.
+If {lean}`d` is a cutoff function of the effective quotient, then $`x \mapsto d(x) / |K_x|` is a
+cutoff function of {lean}`C`. -/
 theorem of_effectiveQuotient [T2Space C]
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     {d : EffectiveQuotient C → ℝ} (hd : IsCutoff d) :

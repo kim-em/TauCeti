@@ -10,46 +10,50 @@ public import TauCeti.AlgebraicTopology.SimplicialObject.TopCat
 public import TauCeti.Topology.CategoryTheory.Etale
 public import TauCeti.Topology.CategoryTheory.Nerve
 public import TauCeti.Topology.Homotopy.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clopen latching loci of étale nerves
 
-An `n + 1`-simplex of the nerve of a category, a string `x₀ ⟶ x₁ ⟶ ⋯ ⟶ xₙ₊₁` of composable
-arrows, lies in the image of the `i`-th degeneracy exactly when its `i`-th arrow `xᵢ ⟶ xᵢ₊₁` is
-an identity arrow (`CategoryTheory.nerve.mem_range_σ_iff`, in `Set.range` form
-`CategoryTheory.nerve.range_σ_eq_preimage`, both in
-`TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic`).
-The degenerate simplices, the union of these images, form the latching object of the nerve in
-each degree.
+An $`n + 1`-simplex of the nerve of a category, a string
+$`x_0 \longrightarrow x_1 \longrightarrow \cdots \longrightarrow x_{n+1}` of composable arrows, lies
+in the image of the $`i`-th degeneracy exactly when its $`i`-th arrow $`x_i \longrightarrow x_{i+1}`
+is an identity arrow ({name}`CategoryTheory.nerve.mem_range_σ_iff`, in {name}`Set.range` form
+{name}`CategoryTheory.nerve.range_σ_eq_preimage`, both in
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic`). The degenerate simplices, the union
+of these images, form the latching object of the nerve in each degree.
 
-Now let the total arrows of the category carry a topology and give the strings of composable
-arrows the topology of `TauCeti.topologicalNerve`. Each image of a degeneracy is then the
-preimage of the set of identity arrows along a continuous map, so it is open or closed when the
-identity arrows are, and each degeneracy is an embedding, as in any simplicial space
-(`CategoryTheory.SimplicialObject.isEmbedding_σ`, in
-`TauCeti.AlgebraicTopology.SimplicialObject.TopCat`). The degenerate locus is a finite union of
-such images, so it is open or closed too (`TauCeti.isOpen_nerve_degenerate`,
-`TauCeti.isClosed_nerve_degenerate`).
+Now let the total arrows of the category carry a topology and give the strings of composable arrows
+the topology of {name}`TauCeti.topologicalNerve`. Each image of a degeneracy is then the preimage of
+the set of identity arrows along a continuous map, so it is open or closed when the identity arrows
+are, and each degeneracy is an embedding, as in any simplicial space
+({name}`CategoryTheory.SimplicialObject.isEmbedding_σ`, in
+{module}`TauCeti.AlgebraicTopology.SimplicialObject.TopCat`). The degenerate locus is a finite union
+of such images, so it is open or closed too ({forward}`TauCeti.isOpen_nerve_degenerate`,
+{forward}`TauCeti.isClosed_nerve_degenerate`).
 
-For a topological category whose source is a local homeomorphism (an étale category, such as
-a proper étale groupoid presenting an orbifold), with continuous units and Hausdorff arrow
-space, the identity arrows form a clopen set: they are the image of a continuous section of the
-source, hence open (`TauCeti.isOpen_range_unit`), and the fixed points of the continuous map
-`a ↦ 𝟙 a.left`, hence closed (`TauCeti.isClosed_range_unit`); these facts about the arrow space
-are in `TauCeti.Topology.CategoryTheory.Etale`.
-So each degeneracy is an open and closed embedding
-(`TauCeti.isClosedEmbedding_topologicalNerve_σ`, `TauCeti.isOpenEmbedding_topologicalNerve_σ`),
-the degenerate locus in each degree is clopen
-(`TauCeti.isClopen_nerve_degenerate`), and its inclusion has the homotopy extension property
-(`TauCeti.hasHomotopyExtensionProperty_nerve_degenerate`). Its complement, the nondegenerate
-locus, is clopen too (`TauCeti.isClopen_nerve_nonDegenerate`). These facts about the latching
-inclusions are the input for treating the topological nerve of an étale groupoid as a proper
-simplicial space, whose thin realization is built from its skeleta by closed attachments.
+For a topological category whose source is a local homeomorphism (an étale category, such as a
+proper étale groupoid presenting an orbifold), with continuous units and Hausdorff arrow space, the
+identity arrows form a clopen set: they are the image of a continuous section of the source, hence
+open ({name}`TauCeti.isOpen_range_unit`), and the fixed points of the continuous map
+{lean}`fun {C : Type} [CategoryTheory.Category C] (a : Quiver.Total C) ↦ CategoryTheory.CategoryStruct.id a.left`,
+hence closed ({name}`TauCeti.isClosed_range_unit`); these facts about the arrow space are in
+{module}`TauCeti.Topology.CategoryTheory.Etale`. So each degeneracy is an open and closed embedding
+({forward}`TauCeti.isClosedEmbedding_topologicalNerve_σ`,
+{forward}`TauCeti.isOpenEmbedding_topologicalNerve_σ`), the degenerate locus in each degree is
+clopen ({forward}`TauCeti.isClopen_nerve_degenerate`), and its inclusion has the homotopy extension
+property ({forward}`TauCeti.hasHomotopyExtensionProperty_nerve_degenerate`). Its complement, the
+nondegenerate locus, is clopen too ({forward}`TauCeti.isClopen_nerve_nonDegenerate`). These facts
+about the latching inclusions are the input for treating the topological nerve of an étale groupoid
+as a proper simplicial space, whose thin realization is built from its skeleta by closed
+attachments.
 
 ## References
 
-* G. Segal, *Categories and cohomology theories*, Topology **13** (1974), 293–312, Appendix A.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* G. Segal, _Categories and cohomology theories_, Topology *13* (1974), 293–312, Appendix A.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public section
@@ -112,7 +116,7 @@ variable [T2Space (Quiver.Total C)]
   (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
 include hs
 
-/-- **The latching loci of an étale nerve are clopen.** In a topological category with
+/-- *The latching loci of an étale nerve are clopen.* In a topological category with
 continuous units, locally homeomorphic source and Hausdorff arrow space, the degenerate
 simplices of the topological nerve form a clopen set in each degree. -/
 theorem isClopen_nerve_degenerate (n : ℕ) :

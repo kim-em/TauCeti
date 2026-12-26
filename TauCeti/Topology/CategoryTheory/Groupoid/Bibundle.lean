@@ -8,46 +8,50 @@ module
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Homeomorph.Defs
 public import TauCeti.CategoryTheory.Groupoid.Bibundle.Morita
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse spaces of a biprincipal bibundle
 
-The coarse space of a groupoid `C` with a topology on its objects is the quotient
-`Quotient (isIsomorphicSetoid C)` of its objects by isomorphism, with the quotient topology. Let
-`C` and `D` act on maps `p : X → C` and `q : X → D` from a topological space `X` by commuting
-actions, a bibundle (`TauCeti.GroupoidAction.IsBibundle p q`).
+The coarse space of a groupoid $`C` with a topology on its objects is the quotient
+$`\operatorname{Quotient}(\operatorname{isIsomorphicSetoid}(C))` of its objects by isomorphism, with
+the quotient topology. Let $`C` and $`D` act on maps $`p : X \to C` and $`q : X \to D` from a
+topological space $`X` by commuting actions, a bibundle ({name}`TauCeti.GroupoidAction.IsBibundle`
+of $`p` and $`q`).
 
-If the action of the groupoid `D` is principal over `p`, the bibundle induces the map of coarse
-spaces `[p x] ↦ [q x]` (`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesMap`). This file shows
-that it is continuous when `p` is a quotient map and `q` is continuous
-(`TauCeti.GroupoidAction.IsBibundle.continuous_isomorphismClassesMap`): the projection of `X` to
-the coarse space of `C` through `p` is then a quotient map, and the map of coarse spaces composed
-with it is the continuous projection of `X` to the coarse space of `D` through `q`. For a
-biprincipal bibundle whose anchors are both quotient maps, the bijection of coarse spaces is
+If the action of the groupoid $`D` is principal over $`p`, the bibundle induces the map of coarse
+spaces $`[p x] \mapsto [q x]` ({name}`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesMap`).
+This file shows that it is continuous when $`p` is a quotient map and $`q` is continuous
+({forward}`TauCeti.GroupoidAction.IsBibundle.continuous_isomorphismClassesMap`): the projection of
+$`X` to the coarse space of $`C` through $`p` is then a quotient map, and the map of coarse spaces
+composed with it is the continuous projection of $`X` to the coarse space of $`D` through $`q`. For
+a biprincipal bibundle whose anchors are both quotient maps, the bijection of coarse spaces is
 therefore a homeomorphism
-(`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`): Morita equivalent groupoids
-have homeomorphic coarse spaces. No topology on the arrows is used.
+({forward}`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`): Morita equivalent
+groupoids have homeomorphic coarse spaces. No topology on the arrows is used.
 
-The anchors of a principal bundle are quotient maps in the cases of interest. For a smooth
-principal action of a Lie groupoid the base map is a surjective submersion, hence an open quotient
-map (`TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`).
+The anchors of a principal bundle are quotient maps in the cases of interest. For a smooth principal
+action of a Lie groupoid the base map is a surjective submersion, hence an open quotient map
+({name (scope := "TauCeti.Geometry.Manifold.Groupoid.Bibundle")}`TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`).
 
 ## Main definitions
 
-* `TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`: the homeomorphism of coarse
-  spaces of a biprincipal bibundle whose anchors are quotient maps.
+* {forward}`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`: the homeomorphism of
+  coarse spaces of a biprincipal bibundle whose anchors are quotient maps.
 
 ## Main results
 
-* `TauCeti.GroupoidAction.IsBibundle.continuous_isomorphismClassesMap`: the map of coarse spaces of
-  a right principal bibundle is continuous.
+* {forward}`TauCeti.GroupoidAction.IsBibundle.continuous_isomorphismClassesMap`: the map of coarse
+  spaces of a right principal bibundle is continuous.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Studies in
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Studies in
   Advanced Mathematics 91, Cambridge University Press, 2003, Section 5.4 (Morita equivalent
   groupoids have homeomorphic orbit spaces).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Contemp. Math. 310 (2002), Section 2
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Contemp. Math. 310 (2002), Section 2
   (the coarse space of an orbifold groupoid and its invariance under Morita equivalence).
 -/
 
@@ -68,8 +72,8 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {X : Type*} {p : X �
   [TopologicalSpace X] [TopologicalSpace C] [TopologicalSpace D]
 include hb
 
-/-- **The map of coarse spaces of a right principal bibundle is continuous** when the anchor `p`
-is a quotient map and `q` is continuous. -/
+/-- *The map of coarse spaces of a right principal bibundle is continuous* when the anchor {lean}`p`
+is a quotient map and {lean}`q` is continuous. -/
 theorem continuous_isomorphismClassesMap [IsGroupoid D] (hD : IsPrincipal q p)
     (hp : IsQuotientMap p) (hq : Continuous q) :
     Continuous (hb.isomorphismClassesMap hD hp.surjective) := by
@@ -80,9 +84,9 @@ theorem continuous_isomorphismClassesMap [IsGroupoid D] (hD : IsPrincipal q p)
 variable [IsGroupoid C] [IsGroupoid D] (hC : IsPrincipal p q) (hD : IsPrincipal q p)
   (hp : IsQuotientMap p) (hq : IsQuotientMap q)
 
-/-- **A biprincipal bibundle identifies the coarse spaces.** For a bibundle between groupoids
-whose actions are principal over the anchors `q` and `p`, both quotient maps, the bijection of
-coarse spaces sending the isomorphism class of `p x` to that of `q x` is a homeomorphism. -/
+/-- *A biprincipal bibundle identifies the coarse spaces.* For a bibundle between groupoids whose
+actions are principal over the anchors {lean}`q` and {lean}`p`, both quotient maps, the bijection of
+coarse spaces sending the isomorphism class of $`p(x)` to that of $`q(x)` is a homeomorphism. -/
 def isomorphismClassesHomeomorph :
     Quotient (isIsomorphicSetoid C) ≃ₜ Quotient (isIsomorphicSetoid D) where
   toEquiv := hb.isomorphismClassesEquiv hC hD hp.surjective hq.surjective

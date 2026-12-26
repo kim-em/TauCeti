@@ -8,70 +8,82 @@ module
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import TauCeti.Topology.CWComplex.Classical.Sphere.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching a cell to a sphere
 
-Let `f : Sᵏ → Sⁿ` be a continuous map from the unit sphere of `EuclideanSpace ℝ (Fin (k + 1))` to
-the unit sphere of `EuclideanSpace ℝ ι`, for `ι` of cardinality `n + 1`, with `n ≤ k`. Attaching a
-`(k + 1)`-cell to `Sⁿ` along `f` gives the mapping cone `Sⁿ ∪_f Dᵏ⁺¹` of `f`. This file realizes it
-as a subset of the product `EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))`, and shows that it
-is a finite CW complex with one more cell than `Sⁿ`.
+Let $`f : S^k \to S^n` be a continuous map from the unit sphere of
+{forward_lean}`EuclideanSpace ℝ (Fin (k + 1))` to the unit sphere of
+{forward_lean}`EuclideanSpace ℝ ι`, for $`\iota` of cardinality $`n + 1`, with $`n \le k`. Attaching
+a $`(k + 1)`-cell to $`S^n` along $`f` gives the mapping cone $`S^n \cup_f D^{k+1}` of $`f`. This
+file realizes it as a subset of the product
+{forward_lean}`EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))`, and shows that it is a finite
+CW complex with one more cell than $`S^n`.
 
-More generally, for real normed spaces `E` and `F` and `f : S(E) → S(F)` between their unit
-spheres, `TauCeti.sphereMappingCone f ⊆ F × E` is the union of `S(F) × {0}` with the image of the
-closed unit ball of `E` under the map (`TauCeti.sphereMappingConeDiskMap f`)
+More generally, for real normed spaces $`E` and $`F` and $`f : S(E) \to S(F)` between their unit
+spheres, {forward}`TauCeti.sphereMappingCone` of $`f`, a subset of $`F \times E`, is the union of
+$`S(F) \times \{0\}` with the image of the closed unit ball of $`E` under the map
+({forward}`TauCeti.sphereMappingConeDiskMap` of $`f`)
 
-  `x ↦ (‖x‖ • f (‖x‖⁻¹ • x), (1 - ‖x‖) • x)`.
+  $`x \mapsto (\|x\| \cdot f(\|x\|^{-1} \cdot x), (1 - \|x\|) \cdot x)`.
 
-On the unit sphere this map is `x ↦ (f x, 0)` (`TauCeti.sphereMappingConeDiskMap_coe_sphere`), so
-the ball is attached along `f`. On the open ball it is injective and misses `S(F) × {0}`: the norm
-of the first coordinate is `‖x‖` (`TauCeti.norm_sphereMappingConeDiskMap_fst`), and the second
-coordinate then determines `x`. So no quotient space is needed, and the ambient space is Hausdorff.
+On the unit sphere this map is $`x \mapsto (f x, 0)`
+({forward}`TauCeti.sphereMappingConeDiskMap_coe_sphere`), so the ball is attached along $`f`. On the
+open ball it is injective and misses $`S(F) \times \{0\}`: the norm of the first coordinate is
+$`\|x\|` ({forward}`TauCeti.norm_sphereMappingConeDiskMap_fst`), and the second coordinate then
+determines $`x`. So no quotient space is needed, and the ambient space is Hausdorff.
 
-The CW structure `TauCeti.sphereMappingConeCWComplex h hk f` on `Sⁿ ∪_f Dᵏ⁺¹`, for `hk : n ≤ k`, has
-the cells of the CW structure `TauCeti.sphereCWComplex h` on `Sⁿ`, a `0`-cell and an `n`-cell
-(`TauCeti.sphereMappingConeSphereCell`), and one `(k + 1)`-cell
-(`TauCeti.sphereMappingConeTopCell`).
-The characteristic map of the `(k + 1)`-cell (`TauCeti.sphereMappingConeTopCellMap f`) is
-`TauCeti.sphereMappingConeDiskMap f` after the radial homeomorphism
-`ContinuousLinearEquiv.unitBallHomeomorph` from the closed unit ball of the sup norm on
-`Fin (k + 1) → ℝ` to the Euclidean disk; on the boundary sphere it is `f`. The hypothesis `n ≤ k`
-makes the cells of `Sⁿ` lower-dimensional than the attached cell, so that its boundary lies in
-them.
+The CW structure {forward}`TauCeti.sphereMappingConeCWComplex` of $`h`, $`hk` and $`f` on
+$`S^n \cup_f D^{k+1}`, for $`hk : n \le k`, has the cells of the CW structure
+{name}`TauCeti.sphereCWComplex` of $`h` on $`S^n`, a $`0`-cell and an $`n`-cell
+({forward}`TauCeti.sphereMappingConeSphereCell`), and one $`(k + 1)`-cell
+({forward}`TauCeti.sphereMappingConeTopCell`). The characteristic map of the $`(k + 1)`-cell
+({forward}`TauCeti.sphereMappingConeTopCellMap` of $`f`) is
+{forward}`TauCeti.sphereMappingConeDiskMap` of $`f` after the radial homeomorphism
+{name}`ContinuousLinearEquiv.unitBallHomeomorph` from the closed unit ball of the sup norm on
+{forward_lean}`Fin (k + 1) → ℝ` to the Euclidean disk; on the boundary sphere it is $`f`. The
+hypothesis $`n \le k` makes the cells of $`S^n` lower-dimensional than the attached cell, so that
+its boundary lies in them.
 
-For `k = n` these are the complexes `Sⁿ ∪_f eⁿ⁺¹` on which cellular boundary formulas are tested.
-For `n ≥ 1` the only cellular differential that can be nonzero is the one from the `(n + 1)`-cell
-to the `n`-cell, which is multiplication by the degree of `f`; this file supplies the CW structure,
-not that computation. For `n ≥ 1` and `f` of degree `m ≠ 0` these spaces are the Moore spaces
-`M(ℤ/m, n)`, and for `n = 1` and `f z = z²` the real projective plane. For `k = 2n - 1` they are
-the two-cell complexes `Sⁿ ∪_f e²ⁿ` whose cohomology ring defines the Hopf invariant of `f`; for
-the Hopf fibration `S³ → S²` this is the complex projective plane.
+For $`k = n` these are the complexes $`S^n \cup_f e^{n+1}` on which cellular boundary formulas are
+tested. For $`n \ge 1` the only cellular differential that can be nonzero is the one from the
+$`(n + 1)`-cell to the $`n`-cell, which is multiplication by the degree of $`f`; this file supplies
+the CW structure, not that computation. For $`n \ge 1` and $`f` of degree $`m \ne 0` these spaces
+are the Moore spaces $`M(\mathbb{Z}/m, n)`, and for $`n = 1` and $`f z = z^2` the real projective
+plane. For $`k = 2n - 1` they are the two-cell complexes $`S^n \cup_f e^{2n}` whose cohomology ring
+defines the Hopf invariant of $`f`; for the Hopf fibration $`S^3 \to S^2` this is the complex
+projective plane.
 
 ## Main definitions and results
 
-* `TauCeti.sphereMappingConeDiskMap f`: the map attaching the unit ball along `f`, continuous by
-  `TauCeti.continuous_sphereMappingConeDiskMap`.
-* `TauCeti.sphereMappingCone f`: the space obtained by attaching the unit ball along `f`.
-* `TauCeti.sphereMappingConeCompMap f g`: the map from the space attached along `f ∘ g` to the one
-  attached along `f`, the identity on the sphere and the cone over `g` on the ball.
-* `TauCeti.sphereMappingConeTopCellMap f`: the characteristic map of the `(k + 1)`-cell.
-* `TauCeti.sphereMappingConeCWComplex h hk f`: the CW structure, which is finite
-  (`TauCeti.finite_sphereMappingConeCWComplex`) with cells in dimensions `0`, `n` and `k + 1`
-  (`TauCeti.nat_card_cell_sphereMappingConeCWComplex`,
-  `TauCeti.isEmpty_cell_sphereMappingConeCWComplex`), each unique for `n ≠ 0`
-  (`TauCeti.uniqueCellZeroSphereMappingConeCWComplex`,
-  `TauCeti.uniqueCellSphereMappingConeCWComplex`,
-  `TauCeti.uniqueTopCellSphereMappingConeCWComplex`).
-* `TauCeti.sphereMappingConeSkeletonHomeomorph h hk f`: the identification of the `k`-skeleton with
-  `Sⁿ`, by `a ↦ (a, 0)`.
+* {forward}`TauCeti.sphereMappingConeDiskMap` of $`f`: the map attaching the unit ball along $`f`,
+  continuous by {forward}`TauCeti.continuous_sphereMappingConeDiskMap`.
+* {forward}`TauCeti.sphereMappingCone` of $`f`: the space obtained by attaching the unit ball along
+  $`f`.
+* {forward}`TauCeti.sphereMappingConeCompMap` of $`f` and $`g`: the map from the space attached
+  along $`f \circ g` to the one attached along $`f`, the identity on the sphere and the cone over
+  $`g` on the ball.
+* {forward}`TauCeti.sphereMappingConeTopCellMap` of $`f`: the characteristic map of the
+  $`(k + 1)`-cell.
+* {forward}`TauCeti.sphereMappingConeCWComplex` of $`h`, $`hk` and $`f`: the CW structure, which is
+  finite ({forward}`TauCeti.finite_sphereMappingConeCWComplex`) with cells in dimensions $`0`, $`n`
+  and $`k + 1` ({forward}`TauCeti.nat_card_cell_sphereMappingConeCWComplex`,
+  {forward}`TauCeti.isEmpty_cell_sphereMappingConeCWComplex`), each unique for $`n \ne 0`
+  ({forward}`TauCeti.uniqueCellZeroSphereMappingConeCWComplex`,
+  {forward}`TauCeti.uniqueCellSphereMappingConeCWComplex`,
+  {forward}`TauCeti.uniqueTopCellSphereMappingConeCWComplex`).
+* {forward}`TauCeti.sphereMappingConeSkeletonHomeomorph` of $`h`, $`hk` and $`f`: the identification
+  of the $`k`-skeleton with $`S^n`, by $`a \mapsto (a, 0)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0 for attaching cells and mapping cones, and Section 2.2 for cellular homology and the
-  Moore spaces `Sⁿ ∪_f eⁿ⁺¹` with `f` of degree `m`, and Section 4.B for the Hopf invariant of a
-  map `S²ⁿ⁻¹ → Sⁿ`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Chapter 0 for
+  attaching cells and mapping cones, and Section 2.2 for cellular homology and the Moore spaces
+  $`S^n \cup_f e^{n+1}` with $`f` of degree $`m`, and Section 4.B for the Hopf invariant of a map
+  $`S^{2n-1} \to S^n`.
 -/
 
 public section
@@ -89,15 +101,17 @@ section DiskMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] (f : C(sphere (0 : E) 1, sphere (0 : F) 1))
 
-/-- The map from the unit ball of `E` attaching it to the unit sphere of `F` along
-`f : S(E) → S(F)`. It sends `x` to `(‖x‖ • f (‖x‖⁻¹ • x), (1 - ‖x‖) • x)` in `F × E`, and `0` to
-`0`; its first coordinate is the cone `TauCeti.sphereCone f` over `f`. It is `x ↦ (f x, 0)` on the
-unit sphere (`TauCeti.sphereMappingConeDiskMap_coe_sphere`), and on the open unit ball it is
-injective and misses `S(F) × {0}`. -/
+/-- The map from the unit ball of {lean}`E` attaching it to the unit sphere of {lean}`F` along
+$`f : S(E) \to S(F)`. It sends {lean}`x` to
+$`(\|x\| \cdot f(\|x\|^{-1} \cdot x), (1 - \|x\|) \cdot x)` in $`F \times E`, and $`0` to $`0`; its
+first coordinate is the cone {name}`TauCeti.sphereCone` of $`f` over {lean}`f`. It is
+$`x \mapsto (f x, 0)` on the unit sphere ({forward}`TauCeti.sphereMappingConeDiskMap_coe_sphere`),
+and on the open unit ball it is injective and misses $`S(F) \times \{0\}`. -/
 def sphereMappingConeDiskMap (x : E) : F × E :=
   (sphereCone (fun u ↦ (f u : F)) x, (1 - ‖x‖) • x)
 
-/-- The first coordinate of `TauCeti.sphereMappingConeDiskMap f` is the cone over `f`. -/
+/-- The first coordinate of {lean}`TauCeti.sphereMappingConeDiskMap f` is the cone over {lean}`f`.
+-/
 theorem sphereMappingConeDiskMap_fst (x : E) :
     (sphereMappingConeDiskMap f x).1 = sphereCone (fun u ↦ (f u : F)) x :=
   (rfl)
@@ -111,33 +125,34 @@ theorem sphereMappingConeDiskMap_snd (x : E) :
 theorem sphereMappingConeDiskMap_zero : sphereMappingConeDiskMap f 0 = 0 := by
   simp [sphereMappingConeDiskMap]
 
-/-- The first coordinate of `TauCeti.sphereMappingConeDiskMap f x` has norm `‖x‖`. -/
+/-- The first coordinate of {lean}`TauCeti.sphereMappingConeDiskMap f x` has norm $`\|x\|`. -/
 @[simp]
 theorem norm_sphereMappingConeDiskMap_fst (x : E) :
     ‖(sphereMappingConeDiskMap f x).1‖ = ‖x‖ :=
   norm_sphereCone (fun u ↦ norm_eq_of_mem_sphere (f u)) x
 
-/-- On the unit sphere, `TauCeti.sphereMappingConeDiskMap f` is `x ↦ (f x, 0)`: the ball is
-attached along `f`. -/
+/-- On the unit sphere, {lean}`TauCeti.sphereMappingConeDiskMap f` is $`x \mapsto (f x, 0)`: the
+ball is attached along {lean}`f`. -/
 @[simp]
 theorem sphereMappingConeDiskMap_coe_sphere (x : sphere (0 : E) 1) :
     sphereMappingConeDiskMap f x = ((f x : F), 0) := by
   simp [sphereMappingConeDiskMap, norm_eq_of_mem_sphere x]
 
-/-- The map attaching the unit ball along `f` is continuous, including at the origin, where the
-direction `‖x‖⁻¹ • x` is undefined. -/
+/-- The map attaching the unit ball along {lean}`f` is continuous, including at the origin, where
+the direction $`\|x\|^{-1} \cdot x` is undefined. -/
 theorem continuous_sphereMappingConeDiskMap : Continuous (sphereMappingConeDiskMap f) :=
   (continuous_sphereCone (by fun_prop) fun u ↦ (norm_eq_of_mem_sphere (f u)).le).prodMk
     ((continuous_const.sub continuous_norm).smul continuous_id)
 
-/-- On the open unit ball, the second coordinate of `TauCeti.sphereMappingConeDiskMap f`, rescaled
-by the norm of the first, recovers the point. -/
+/-- On the open unit ball, the second coordinate of {lean}`TauCeti.sphereMappingConeDiskMap f`,
+rescaled by the norm of the first, recovers the point. -/
 private theorem inv_smul_sphereMappingConeDiskMap {x : E} (hx : ‖x‖ < 1) :
     (1 - ‖(sphereMappingConeDiskMap f x).1‖)⁻¹ • (sphereMappingConeDiskMap f x).2 = x := by
   rw [norm_sphereMappingConeDiskMap_fst, sphereMappingConeDiskMap_snd, smul_smul,
     inv_mul_cancel₀ (sub_ne_zero.2 hx.ne'), one_smul]
 
-/-- On the open unit ball, `TauCeti.sphereMappingConeDiskMap f` misses `S(F) × {0}`. -/
+/-- On the open unit ball, {lean}`TauCeti.sphereMappingConeDiskMap f` misses $`S(F) \times \{0\}`.
+-/
 private theorem sphereMappingConeDiskMap_notMem_sphere {x : E} (hx : ‖x‖ < 1) :
     sphereMappingConeDiskMap f x ∉ (fun a ↦ (a, (0 : E))) '' sphere (0 : F) 1 := by
   rintro ⟨a, ha, hax⟩
@@ -146,10 +161,10 @@ private theorem sphereMappingConeDiskMap_notMem_sphere {x : E} (hx : ‖x‖ < 1
   have h1 : ‖a‖ = 0 := by simpa using congrArg (fun p ↦ ‖p.1‖) hax
   simp [mem_sphere_zero_iff_norm.1 ha] at h1
 
-/-- The space obtained from the unit sphere `S(F)` by attaching the closed unit ball of `E` along
-`f : S(E) → S(F)`: the union of `S(F) × {0}` with the image of the closed unit ball under
-`TauCeti.sphereMappingConeDiskMap f`, inside `F × E`. For `E` of finite dimension this is the
-mapping cone of `f`. -/
+/-- The space obtained from the unit sphere $`S(F)` by attaching the closed unit ball of {lean}`E`
+along $`f : S(E) \to S(F)`: the union of $`S(F) \times \{0\}` with the image of the closed unit ball
+under {lean}`TauCeti.sphereMappingConeDiskMap f`, inside $`F \times E`. For {lean}`E` of finite
+dimension this is the mapping cone of {lean}`f`. -/
 def sphereMappingCone : Set (F × E) :=
   (fun a ↦ (a, 0)) '' sphere (0 : F) 1 ∪ sphereMappingConeDiskMap f '' closedBall 0 1
 
@@ -161,7 +176,8 @@ theorem mem_sphereMappingCone {p : F × E} :
 
 variable (g : C(sphere (0 : E) 1, sphere (0 : E) 1))
 
-/-- The cone over `g` carries the disk attached along `f ∘ g` to the disk attached along `f`. -/
+/-- The cone over {lean}`g` carries the disk attached along $`f \circ g` to the disk attached along
+{lean}`f`. -/
 theorem sphereMappingConeDiskMap_comp {x : E} (hx : ‖x‖ ≤ 1) :
     ((sphereMappingConeDiskMap (f.comp g) x).1,
         g.sphereCone (sphereMappingConeDiskMap (f.comp g) x).2) =
@@ -174,9 +190,9 @@ theorem sphereMappingConeDiskMap_comp {x : E} (hx : ‖x‖ ≤ 1) :
       ContinuousMap.norm_sphereCone_apply, ContinuousMap.coe_sphereCone,
       sphereCone_smul (sub_nonneg.2 hx)]
 
-/-- The map `Sⁿ ∪_{f ∘ g} Dᵏ⁺¹ → Sⁿ ∪_f Dᵏ⁺¹`, `(p, e) ↦ (p, C g e)`, which is the identity on `Sⁿ`
-and the cone `C g` over `g` on the attached disk
-(`TauCeti.sphereMappingConeDiskMap_comp`). -/
+/-- The map $`S^n \cup_{f \circ g} D^{k+1} \to S^n \cup_f D^{k+1}`, $`(p, e) \mapsto (p, C g e)`,
+which is the identity on $`S^n` and the cone $`C g` over {lean}`g` on the attached disk
+({name}`TauCeti.sphereMappingConeDiskMap_comp`). -/
 def sphereMappingConeCompMap : C(sphereMappingCone (f.comp g), sphereMappingCone f) where
   toFun p := ⟨((p : F × E).1, g.sphereCone (p : F × E).2), by
     obtain ⟨a, ha, hp⟩ | ⟨x, hx, hp⟩ := (mem_sphereMappingCone _).1 p.property <;> rw [← hp]
@@ -186,8 +202,8 @@ def sphereMappingConeCompMap : C(sphereMappingCone (f.comp g), sphereMappingCone
       exact (mem_sphereMappingCone f).2 (Or.inr ⟨_, by simpa using hx, rfl⟩)⟩
   continuous_toFun := by fun_prop
 
-/-- `TauCeti.sphereMappingConeCompMap f g` keeps the first coordinate and applies the cone over `g`
-to the second. -/
+/-- {lean}`TauCeti.sphereMappingConeCompMap f g` keeps the first coordinate and applies the cone
+over {lean}`g` to the second. -/
 @[simp]
 theorem coe_sphereMappingConeCompMap_apply (p : sphereMappingCone (f.comp g)) :
     (sphereMappingConeCompMap f g p : F × E) = ((p : F × E).1, g.sphereCone (p : F × E).2) :=
@@ -198,10 +214,10 @@ end DiskMap
 variable {ι : Type u} [Fintype ι] {n k : ℕ} (h : Fintype.card ι = n + 1) (hk : n ≤ k)
   (f : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, sphere (0 : EuclideanSpace ℝ ι) 1))
 
-/-- The characteristic map of the `(k + 1)`-cell of `Sⁿ ∪_f Dᵏ⁺¹`: the map
-`TauCeti.sphereMappingConeDiskMap f` attaching the disk, after the radial
-homeomorphism from the closed unit ball of the sup norm on `Fin (k + 1) → ℝ` to the Euclidean disk.
-It maps the open unit ball bijectively onto the image of the open disk. -/
+/-- The characteristic map of the $`(k + 1)`-cell of $`S^n \cup_f D^{k+1}`: the map
+{lean}`TauCeti.sphereMappingConeDiskMap f` attaching the disk, after the radial homeomorphism from
+the closed unit ball of the sup norm on {lean}`Fin (k + 1) → ℝ` to the Euclidean disk. It maps the
+open unit ball bijectively onto the image of the open disk. -/
 def sphereMappingConeTopCellMap :
     PartialEquiv (Fin (k + 1) → ℝ) (EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))) where
   toFun y :=
@@ -245,16 +261,16 @@ theorem sphereMappingConeTopCellMap_symm_apply
       (EuclideanSpace.equiv (Fin (k + 1)) ℝ).unitBallHomeomorph ((1 - ‖p.1‖)⁻¹ • p.2) :=
   (rfl)
 
-/-- Read through the radial homeomorphism, the characteristic map of the `(k + 1)`-cell is
-`TauCeti.sphereMappingConeDiskMap f`. -/
+/-- Read through the radial homeomorphism, the characteristic map of the $`(k + 1)`-cell is
+{lean}`TauCeti.sphereMappingConeDiskMap f`. -/
 @[simp]
 theorem sphereMappingConeTopCellMap_unitBallHomeomorph (x : EuclideanSpace ℝ (Fin (k + 1))) :
     sphereMappingConeTopCellMap f ((EuclideanSpace.equiv (Fin (k + 1)) ℝ).unitBallHomeomorph x) =
       sphereMappingConeDiskMap f x := by
   rw [sphereMappingConeTopCellMap_apply, Homeomorph.symm_apply_apply]
 
-/-- The closed `(k + 1)`-cell is the image of the closed disk under
-`TauCeti.sphereMappingConeDiskMap f`. -/
+/-- The closed $`(k + 1)`-cell is the image of the closed disk under
+{lean}`TauCeti.sphereMappingConeDiskMap f`. -/
 theorem image_sphereMappingConeTopCellMap_closedBall :
     sphereMappingConeTopCellMap f '' closedBall 0 1 =
       sphereMappingConeDiskMap f '' closedBall 0 1 := by
@@ -265,8 +281,8 @@ theorem image_sphereMappingConeTopCellMap_closedBall :
   rw [← this, ← image_comp]
   rfl
 
-/-- The inclusion `a ↦ (a, 0)` of `EuclideanSpace ℝ ι` into the product, with inverse the first
-projection on its image. -/
+/-- The inclusion $`a \mapsto (a, 0)` of {lean}`EuclideanSpace ℝ ι` into the product, with inverse
+the first projection on its image. -/
 private def inlPartialEquiv :
     PartialEquiv (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))) where
   toFun a := (a, 0)
@@ -278,14 +294,15 @@ private def inlPartialEquiv :
   left_inv' _ _ := rfl
   right_inv' _ hp := Prod.ext rfl hp.symm
 
-/-- The cells of dimension `m` of `Sⁿ ∪_f Dᵏ⁺¹`: the cells of `Sⁿ`, and one cell if `m = k + 1`. -/
+/-- The cells of dimension {lean}`m` of $`S^n \cup_f D^{k+1}`: the cells of $`S^n`, and one cell if
+$`m = k + 1`. -/
 private abbrev MappingConeCell (k m : ℕ) : Type u :=
   (letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) ⊕
     ULift.{u} (PLift (m = k + 1))
 
 include h in
-/-- The characteristic maps of `Sⁿ ∪_f Dᵏ⁺¹`: those of `Sⁿ` followed by `a ↦ (a, 0)`, and
-`TauCeti.sphereMappingConeTopCellMap f`. -/
+/-- The characteristic maps of $`S^n \cup_f D^{k+1}`: those of $`S^n` followed by
+$`a \mapsto (a, 0)`, and {lean}`TauCeti.sphereMappingConeTopCellMap f`. -/
 private def mappingConeCellMap : (m : ℕ) → MappingConeCell h k m →
     PartialEquiv (Fin m → ℝ) (EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1)))
   | m, .inl i => (letI := sphereCWComplex h; map m i).trans inlPartialEquiv
@@ -297,7 +314,7 @@ private theorem isEmpty_mappingConeCell {m : ℕ} (hm : k + 2 ≤ m) :
   have := isEmpty_cell_sphereCWComplex h (m := m) (by lia)
   exact ⟨fun i ↦ by rcases i with i | ⟨⟨⟨hm'⟩⟩⟩; exacts [isEmptyElim i, by lia]⟩
 
-/-- The closed cells of `Sⁿ`, viewed in `Sⁿ ∪_f Dᵏ⁺¹`. -/
+/-- The closed cells of $`S^n`, viewed in $`S^n \cup_f D^{k+1}`. -/
 private theorem image_mappingConeCellMap_inl {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m)
     (s : Set (Fin m → ℝ)) :
@@ -307,7 +324,7 @@ private theorem image_mappingConeCellMap_inl {m : ℕ}
   rw [mappingConeCellMap, PartialEquiv.coe_trans, image_comp]
   rfl
 
-/-- An open cell of `Sⁿ`, viewed in `Sⁿ ∪_f Dᵏ⁺¹`, lies in `Sⁿ × {0}`. -/
+/-- An open cell of $`S^n`, viewed in $`S^n \cup_f D^{k+1}`, lies in $`S^n \times \{0\}`. -/
 private theorem image_mappingConeCellMap_inl_ball_subset {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) :
     mappingConeCellMap h f m (.inl i) '' ball 0 1 ⊆
@@ -316,7 +333,7 @@ private theorem image_mappingConeCellMap_inl_ball_subset {m : ℕ}
   rw [image_mappingConeCellMap_inl]
   exact image_mono (openCell_subset_complex m i)
 
-/-- The open cells of `Sⁿ ∪_f Dᵏ⁺¹` are disjoint. -/
+/-- The open cells of $`S^n \cup_f D^{k+1}` are disjoint. -/
 private theorem pairwiseDisjoint_mappingConeCellMap :
     (univ : Set (Σ m, MappingConeCell h k m)).PairwiseDisjoint
       (fun i ↦ mappingConeCellMap h f i.1 i.2 '' ball 0 1) := by
@@ -345,7 +362,8 @@ private theorem pairwiseDisjoint_mappingConeCellMap :
     exact absurd rfl hne
 
 include hk in
-/-- The boundary of every cell of `Sⁿ ∪_f Dᵏ⁺¹` lies in the closed cells of lower dimension. -/
+/-- The boundary of every cell of $`S^n \cup_f D^{k+1}` lies in the closed cells of lower dimension.
+-/
 private theorem mapsTo_mappingConeCellMap (m : ℕ) (i : MappingConeCell h k m) :
     MapsTo (mappingConeCellMap h f m i) (sphere 0 1)
       (⋃ (l < m) (j : MappingConeCell h k l), mappingConeCellMap h f l j '' closedBall 0 1) := by
@@ -378,7 +396,7 @@ private theorem mapsTo_mappingConeCellMap (m : ℕ) (i : MappingConeCell h k m) 
   rw [mappingConeCellMap, sphereMappingConeTopCellMap_apply,
     sphereMappingConeDiskMap_coe_sphere f ⟨x, hx⟩]
 
-/-- The closed cells of `Sⁿ ∪_f Dᵏ⁺¹` cover it. -/
+/-- The closed cells of $`S^n \cup_f D^{k+1}` cover it. -/
 private theorem iUnion_mappingConeCellMap :
     ⋃ (m : ℕ) (j : MappingConeCell h k m), mappingConeCellMap h f m j '' closedBall 0 1 =
       sphereMappingCone f := by
@@ -400,10 +418,11 @@ private theorem finite_mappingConeCell (m : ℕ) : Finite (MappingConeCell h k m
   have := RelCWComplex.FiniteType.finite_cell (C := sphere (0 : EuclideanSpace ℝ ι) 1) (D := ∅) m
   infer_instance
 
-/-- The CW structure on the mapping cone `Sⁿ ∪_f Dᵏ⁺¹` of `f : Sᵏ → Sⁿ`, for `ι` of cardinality
-`n + 1` and `n ≤ k`: the cells of `TauCeti.sphereCWComplex h`, included by `a ↦ (a, 0)`
-(`TauCeti.sphereMappingConeSphereCell`), and one `(k + 1)`-cell with characteristic map
-`TauCeti.sphereMappingConeTopCellMap f` (`TauCeti.sphereMappingConeTopCell`). -/
+/-- The CW structure on the mapping cone $`S^n \cup_f D^{k+1}` of $`f : S^k \to S^n`, for {lean}`ι`
+of cardinality $`n + 1` and $`n \le k`: the cells of {lean}`TauCeti.sphereCWComplex h`, included by
+$`a \mapsto (a, 0)` ({forward}`TauCeti.sphereMappingConeSphereCell`), and one $`(k + 1)`-cell with
+characteristic map {lean}`TauCeti.sphereMappingConeTopCellMap f`
+({forward}`TauCeti.sphereMappingConeTopCell`). -/
 @[instance_reducible]
 def sphereMappingConeCWComplex : CWComplex (sphereMappingCone f) :=
   CWComplex.mkFinite _ (MappingConeCell h k) (mappingConeCellMap h f)
@@ -438,14 +457,14 @@ def sphereMappingConeCWComplex : CWComplex (sphereMappingCone f) :=
     (pairwiseDisjoint_mappingConeCellMap h f) (mapsTo_mappingConeCellMap h hk f)
     (iUnion_mappingConeCellMap h f)
 
-/-- The CW structure on `Sⁿ ∪_f Dᵏ⁺¹` is finite. -/
+/-- The CW structure on $`S^n \cup_f D^{k+1}` is finite. -/
 theorem finite_sphereMappingConeCWComplex :
     letI := sphereMappingConeCWComplex h hk f
     RelCWComplex.Finite (sphereMappingCone f) :=
   CWComplex.finite_mkFinite _ _ _ _ _ _ _ _ _ _ _
 
-/-- The CW structure on `Sⁿ ∪_f Dᵏ⁺¹` has one cell in each of the dimensions `0`, `n` and `k + 1`
-(two `0`-cells when `n = 0`). -/
+/-- The CW structure on $`S^n \cup_f D^{k+1}` has one cell in each of the dimensions $`0`, {lean}`n`
+and $`k + 1` (two $`0`-cells when $`n = 0`). -/
 theorem nat_card_cell_sphereMappingConeCWComplex (m : ℕ) :
     letI := sphereMappingConeCWComplex h hk f
     Nat.card (cell (sphereMappingCone f) m) =
@@ -461,14 +480,14 @@ theorem nat_card_cell_sphereMappingConeCWComplex (m : ℕ) :
   · simp
   · simp [hm]
 
-/-- The `(k + 1)`-cell of `Sⁿ ∪_f Dᵏ⁺¹`. -/
+/-- The $`(k + 1)`-cell of $`S^n \cup_f D^{k+1}`. -/
 def sphereMappingConeTopCell :
     letI := sphereMappingConeCWComplex h hk f
     cell (sphereMappingCone f) (k + 1) :=
   Sum.inr ⟨⟨rfl⟩⟩
 
-/-- The characteristic map of the `(k + 1)`-cell of `Sⁿ ∪_f Dᵏ⁺¹` is
-`TauCeti.sphereMappingConeTopCellMap f`. -/
+/-- The characteristic map of the $`(k + 1)`-cell of $`S^n \cup_f D^{k+1}` is
+{lean}`TauCeti.sphereMappingConeTopCellMap f`. -/
 @[simp]
 theorem map_sphereMappingConeTopCell :
     letI := sphereMappingConeCWComplex h hk f
@@ -477,7 +496,8 @@ theorem map_sphereMappingConeTopCell :
   (rfl)
 
 /-- On the boundary sphere, read through the radial homeomorphism, the characteristic map of the
-`(k + 1)`-cell of `Sⁿ ∪_f Dᵏ⁺¹` is `x ↦ (f x, 0)`: the cell is attached along `f`. -/
+$`(k + 1)`-cell of $`S^n \cup_f D^{k+1}` is $`x \mapsto (f x, 0)`: the cell is attached along
+{lean}`f`. -/
 theorem map_sphereMappingConeTopCell_unitBallHomeomorph_coe_sphere
     (x : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :
     letI := sphereMappingConeCWComplex h hk f
@@ -487,7 +507,8 @@ theorem map_sphereMappingConeTopCell_unitBallHomeomorph_coe_sphere
   rw [map_sphereMappingConeTopCell, sphereMappingConeTopCellMap_unitBallHomeomorph,
     sphereMappingConeDiskMap_coe_sphere]
 
-/-- The cells of `Sⁿ ∪_f Dᵏ⁺¹` of dimension less than `k + 1` make up `Sⁿ × {0}`. -/
+/-- The cells of $`S^n \cup_f D^{k+1}` of dimension less than $`k + 1` make up $`S^n \times \{0\}`.
+-/
 theorem coe_skeletonLT_sphereMappingCone :
     letI := sphereMappingConeCWComplex h hk f
     (skeletonLT (sphereMappingCone f) ((k + 1 : ℕ) : ℕ∞) : Set _) =
@@ -515,7 +536,8 @@ theorem coe_skeletonLT_sphereMappingCone :
     rw [image_mappingConeCellMap_inl]
     exact ⟨_, hj, rfl⟩
 
-/-- A point lies in the `k`-skeleton of `Sⁿ ∪_f Dᵏ⁺¹` if and only if it lies in `Sⁿ × {0}`. -/
+/-- A point lies in the {lean}`k`-skeleton of $`S^n \cup_f D^{k+1}` if and only if it lies in
+$`S^n \times \{0\}`. -/
 private theorem mem_skeletonLT_sphereMappingCone_iff
     {p : EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))} :
     letI := sphereMappingConeCWComplex h hk f
@@ -528,8 +550,9 @@ private theorem mem_skeletonLT_sphereMappingCone_iff
     exact ⟨ha, rfl⟩
   · exact fun hp ↦ ⟨p.1, hp.1, Prod.ext rfl hp.2.symm⟩
 
-/-- The `k`-skeleton of `Sⁿ ∪_f Dᵏ⁺¹`, the union of its cells of dimension less than `k + 1`, is
-`Sⁿ`, included by `a ↦ (a, 0)` (`TauCeti.coe_skeletonLT_sphereMappingCone`). -/
+/-- The {lean}`k`-skeleton of $`S^n \cup_f D^{k+1}`, the union of its cells of dimension less than
+$`k + 1`, is $`S^n`, included by $`a \mapsto (a, 0)`
+({name}`TauCeti.coe_skeletonLT_sphereMappingCone`). -/
 def sphereMappingConeSkeletonHomeomorph :
     letI := sphereMappingConeCWComplex h hk f
     sphere (0 : EuclideanSpace ℝ ι) 1 ≃ₜ skeletonLT (sphereMappingCone f) ((k + 1 : ℕ) : ℕ∞) where
@@ -558,7 +581,7 @@ theorem coe_sphereMappingConeSkeletonHomeomorph_symm_apply
       (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ (Fin (k + 1))).1 :=
   (rfl)
 
-/-- `Sⁿ ∪_f Dᵏ⁺¹` has a single cell of dimension `k + 1`. -/
+/-- $`S^n \cup_f D^{k+1}` has a single cell of dimension $`k + 1`. -/
 theorem eq_sphereMappingConeTopCell
     (j : letI := sphereMappingConeCWComplex h hk f; cell (sphereMappingCone f) (k + 1)) :
     j = sphereMappingConeTopCell h hk f := by
@@ -568,20 +591,20 @@ theorem eq_sphereMappingConeTopCell
   · exact (isEmpty_cell_sphereCWComplex h (by lia)).elim i
   · rfl
 
-/-- A cell of `Sⁿ`, as a cell of `Sⁿ ∪_f Dᵏ⁺¹`. -/
+/-- A cell of $`S^n`, as a cell of $`S^n \cup_f D^{k+1}`. -/
 def sphereMappingConeSphereCell {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m) :
     letI := sphereMappingConeCWComplex h hk f
     cell (sphereMappingCone f) m :=
   Sum.inl i
 
-/-- Distinct cells of `Sⁿ` are distinct cells of `Sⁿ ∪_f Dᵏ⁺¹`. -/
+/-- Distinct cells of $`S^n` are distinct cells of $`S^n \cup_f D^{k+1}`. -/
 theorem sphereMappingConeSphereCell_injective {m : ℕ} :
     Function.Injective (sphereMappingConeSphereCell h hk f (m := m)) :=
   Sum.inl_injective
 
-/-- Every cell of `Sⁿ ∪_f Dᵏ⁺¹` of dimension other than `k + 1` is a cell of `Sⁿ`. In dimension
-`k + 1` the only cell is the top cell (`TauCeti.eq_sphereMappingConeTopCell`). -/
+/-- Every cell of $`S^n \cup_f D^{k+1}` of dimension other than $`k + 1` is a cell of $`S^n`. In
+dimension $`k + 1` the only cell is the top cell ({name}`TauCeti.eq_sphereMappingConeTopCell`). -/
 theorem exists_sphereMappingConeSphereCell_eq {m : ℕ} (hm : m ≠ k + 1)
     (j : letI := sphereMappingConeCWComplex h hk f; cell (sphereMappingCone f) m) :
     ∃ i, sphereMappingConeSphereCell h hk f i = j := by
@@ -591,7 +614,8 @@ theorem exists_sphereMappingConeSphereCell_eq {m : ℕ} (hm : m ≠ k + 1)
   · exact ⟨i, rfl⟩
   · exact absurd hm' hm
 
-/-- The CW structure on `Sⁿ ∪_f Dᵏ⁺¹` has no cells outside the dimensions `0`, `n` and `k + 1`. -/
+/-- The CW structure on $`S^n \cup_f D^{k+1}` has no cells outside the dimensions $`0`, {lean}`n`
+and $`k + 1`. -/
 theorem isEmpty_cell_sphereMappingConeCWComplex {m : ℕ} (h0 : m ≠ 0) (hn : m ≠ n)
     (hk1 : m ≠ k + 1) :
     letI := sphereMappingConeCWComplex h hk f
@@ -602,7 +626,7 @@ theorem isEmpty_cell_sphereMappingConeCWComplex {m : ℕ} (h0 : m ≠ 0) (hn : m
   rw [← Finite.card_eq_zero_iff, nat_card_cell_sphereMappingConeCWComplex h hk f m]
   simp [h0, hn, hk1]
 
-/-- For `n ≠ 0`, `Sⁿ ∪_f Dᵏ⁺¹` has a unique `0`-cell, the pole of `Sⁿ`. -/
+/-- For $`n \ne 0`, $`S^n \cup_f D^{k+1}` has a unique $`0`-cell, the pole of $`S^n`. -/
 @[instance_reducible]
 def uniqueCellZeroSphereMappingConeCWComplex (hn : n ≠ 0) :
     letI := sphereMappingConeCWComplex h hk f
@@ -614,7 +638,8 @@ def uniqueCellZeroSphereMappingConeCWComplex (hn : n ≠ 0) :
       obtain ⟨i, rfl⟩ := exists_sphereMappingConeSphereCell_eq h hk f (by omega) j
       rw [Subsingleton.elim i default] }
 
-/-- For `n ≠ 0`, `Sⁿ ∪_f Dᵏ⁺¹` has a unique `n`-cell, the `n`-cell of `Sⁿ`. -/
+/-- For $`n \ne 0`, $`S^n \cup_f D^{k+1}` has a unique {lean}`n`-cell, the {lean}`n`-cell of $`S^n`.
+-/
 @[instance_reducible]
 def uniqueCellSphereMappingConeCWComplex (hn : n ≠ 0) :
     letI := sphereMappingConeCWComplex h hk f
@@ -626,7 +651,7 @@ def uniqueCellSphereMappingConeCWComplex (hn : n ≠ 0) :
       obtain ⟨i, rfl⟩ := exists_sphereMappingConeSphereCell_eq h hk f (by omega) j
       rw [Subsingleton.elim i default] }
 
-/-- `Sⁿ ∪_f Dᵏ⁺¹` has a unique `(k + 1)`-cell, `TauCeti.sphereMappingConeTopCell`. -/
+/-- $`S^n \cup_f D^{k+1}` has a unique $`(k + 1)`-cell, {name}`TauCeti.sphereMappingConeTopCell`. -/
 @[instance_reducible]
 def uniqueTopCellSphereMappingConeCWComplex :
     letI := sphereMappingConeCWComplex h hk f
@@ -635,8 +660,8 @@ def uniqueTopCellSphereMappingConeCWComplex :
   { default := sphereMappingConeTopCell h hk f
     uniq := eq_sphereMappingConeTopCell h hk f }
 
-/-- The characteristic map of a cell of `Sⁿ`, viewed in `Sⁿ ∪_f Dᵏ⁺¹`, is that of `Sⁿ` followed by
-`a ↦ (a, 0)`. -/
+/-- The characteristic map of a cell of $`S^n`, viewed in $`S^n \cup_f D^{k+1}`, is that of $`S^n`
+followed by $`a \mapsto (a, 0)`. -/
 @[simp]
 theorem map_sphereMappingConeSphereCell_apply {m : ℕ}
     (i : letI := sphereCWComplex h; cell (sphere (0 : EuclideanSpace ℝ ι) 1) m)

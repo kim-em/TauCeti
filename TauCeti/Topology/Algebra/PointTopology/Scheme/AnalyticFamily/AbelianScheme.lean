@@ -18,67 +18,77 @@ import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Chart
 import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.GroupScheme
 import TauCeti.Topology.Algebra.PointTopology.Scheme.Proper
 import TauCeti.Topology.Algebra.PointTopology.Scheme.TopologicalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformisation of complex abelian schemes
 
-Let `A` be a commutative group scheme over `Spec ℂ` whose group of complex points `A(ℂ)` is compact
-and divisible, for instance an abelian scheme over `Spec ℂ`. Suppose that `A(ℂ)` has a holomorphic
-chart at the unit: maps `φ : A(ℂ) → V` and `ψ : V → A(ℂ)`, for a complex normed space `V`, with
-`φ 1 = 0`, `ψ ∘ φ = id` near `1`, `φ ∘ ψ = id` near `0`, `φ` continuous near `1` and `ψ` a
-holomorphic family at `0`, such that for every family `γ` of complex points that is holomorphic at a
-parameter `w` with `γ w = 1`, the map `φ ∘ γ` is analytic at `w` and its derivative there vanishes
-on the directions in which `γ` is constant to first order. Then the exponential `e` of the compact
-group `A(ℂ)` in this chart (`TauCeti.chartExp`) is a uniformisation of `A` by `V`
-(`TauCeti.SchemePointTopology.IsUniformization`).
+Let $`A` be a commutative group scheme over $`\operatorname{Spec} \mathbb{C}` whose group of complex
+points $`A(\mathbb{C})` is compact and divisible, for instance an abelian scheme over
+$`\operatorname{Spec} \mathbb{C}`. Suppose that $`A(\mathbb{C})` has a holomorphic chart at the
+unit: maps $`\varphi : A(\mathbb{C}) \to V` and $`\psi : V \to A(\mathbb{C})`, for a complex normed
+space $`V`, with $`\varphi 1 = 0`, $`\psi \circ \varphi = id` near $`1`, $`\varphi \circ \psi = id`
+near $`0`, $`\varphi` continuous near $`1` and $`\psi` a holomorphic family at $`0`, such that for
+every family $`\gamma` of complex points that is holomorphic at a parameter $`w` with
+$`\gamma w = 1`, the map $`\varphi \circ \gamma` is analytic at $`w` and its derivative there
+vanishes on the directions in which $`\gamma` is constant to first order. Then the exponential $`e`
+of the compact group $`A(\mathbb{C})` in this chart ({name}`TauCeti.chartExp`) is a uniformisation
+of $`A` by $`V` ({name}`TauCeti.SchemePointTopology.IsUniformization`).
 
-The product read in the chart, `(p, q) ↦ φ (ψ p * ψ q)`, is `φ` along the holomorphic family
-`(p, q) ↦ ψ p * ψ q`, hence analytic at `0`; this needs only a monoid scheme, `ψ 0 = 1`, and the
-analyticity of `φ` along families through the unit. If moreover `A(ℂ)` is locally compact, `V` is
-finite-dimensional, since a neighbourhood of `0` in `V` is the image under `φ` of a compact set, so
-this map is `C²` at `0` and satisfies the bound `‖φ (ψ p * ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`
-that `TauCeti.tendsto_nsmul_chartExp` asks for.
-The kernel of `e` is then a full lattice, and its image an open subgroup of finite index `m`; this
-subgroup contains every `m`-th power, so `e` is onto when `A(ℂ)` is divisible. Near `0`,
-`e = ψ ∘ (φ ∘ e)` with `φ ∘ e` analytic (`TauCeti.analyticAt_φ_chartExp`), so `e` is holomorphic at
-`0`. The derivative of `φ ∘ e` at `0` is the identity, so by the hypothesis on derivatives `e` is
-constant to first order only in the direction `0`; at every other point `e` is a translate of its
-germ at `0` (`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.const_mul`). A homomorphism `γ`
-that is holomorphic at `0` has `φ ∘ γ` complex differentiable at `0`, so it factors through `e` by
-that derivative (`TauCeti.eq_chartExp_of_hasFDerivAt`).
+The product read in the chart, $`(p, q) \mapsto \varphi(\psi(p) \cdot \psi(q))`, is $`\varphi` along
+the holomorphic family $`(p, q) \mapsto \psi(p) \cdot \psi(q)`, hence analytic at $`0`; this needs
+only a monoid scheme, $`\psi 0 = 1`, and the analyticity of $`\varphi` along families through the
+unit. If moreover $`A(\mathbb{C})` is locally compact, $`V` is finite-dimensional, since a
+neighbourhood of $`0` in $`V` is the image under $`\varphi` of a compact set, so this map is $`C^2`
+at $`0` and satisfies the bound $`\|\varphi(\psi(p) \cdot \psi(q)) - p - q\| \le C \|p\| \|q\|` near
+$`0` that {name}`TauCeti.tendsto_nsmul_chartExp` asks for. The kernel of $`e` is then a full
+lattice, and its image an open subgroup of finite index $`m`; this subgroup contains every $`m`-th
+power, so $`e` is onto when $`A(\mathbb{C})` is divisible. Near $`0`,
+$`e = \psi \circ (\varphi \circ e)` with $`\varphi \circ e` analytic
+({name}`TauCeti.analyticAt_φ_chartExp`), so $`e` is holomorphic at $`0`. The derivative of
+$`\varphi \circ e` at $`0` is the identity, so by the hypothesis on derivatives $`e` is constant to
+first order only in the direction $`0`; at every other point $`e` is a translate of its germ at $`0`
+({name}`TauCeti.SchemePointTopology.IsAnalyticImmersionAt.const_mul`). A homomorphism $`\gamma` that
+is holomorphic at $`0` has $`\varphi \circ \gamma` complex differentiable at $`0`, so it factors
+through $`e` by that derivative ({name}`TauCeti.eq_chartExp_of_hasFDerivAt`).
 
-For an abelian scheme `A` over `Spec ℂ`, the complex points are compact because `A` is proper
-(`TauCeti.SchemePointTopology.compactSpace_of_isProper`), the group law is commutative, and
-multiplication by a nonzero integer `n` is surjective, hence the `n`-th power map of `A(ℂ)` is
-onto (`TauCeti.AlgebraicGeometry.AbelianScheme.surjective_pow_points`). There the chart may be
-given as an open partial homeomorphism `c` of `A(ℂ)` with `V` whose source contains the unit and
-whose inverse is holomorphic at `c 1`, the shape of
-`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`, which provides such
-a chart in relative dimension one; the two conditions on families through the unit then follow
+For an abelian scheme $`A` over $`\operatorname{Spec} \mathbb{C}`, the complex points are compact
+because $`A` is proper ({name}`TauCeti.SchemePointTopology.compactSpace_of_isProper`), the group law
+is commutative, and multiplication by a nonzero integer $`n` is surjective, hence the $`n`-th power
+map of $`A(\mathbb{C})` is onto
+({name}`TauCeti.AlgebraicGeometry.AbelianScheme.surjective_pow_points`). There the chart may be
+given as an open partial homeomorphism $`c` of $`A(\mathbb{C})` with $`V` whose source contains the
+unit and whose inverse is holomorphic at $`c(1)`, the shape of
+{name}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`, which provides
+such a chart in relative dimension one; the two conditions on families through the unit then follow
 from its definition by a regular function. So a complex abelian scheme of relative dimension one is
-uniformised by `ℂ`.
+uniformised by $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.analyticAt_mul_of_chart`,
-  `TauCeti.SchemePointTopology.exists_norm_mul_sub_sub_le_of_chart`: the product of a monoid
-  scheme read in a chart at the unit is analytic at `0`, and satisfies the bound of
-  `TauCeti.tendsto_nsmul_chartExp` when the points are locally compact.
-* `TauCeti.SchemePointTopology.isAnalyticImmersionAt_chartExp`: for a holomorphic chart `(φ, ψ)`
-  at the unit of a commutative group scheme over `ℂ` with compact complex points, the exponential
-  `TauCeti.chartExp` in the chart is a holomorphic immersion at every point.
-* `TauCeti.SchemePointTopology.isUniformization_chartExp`: if moreover the complex points are
-  divisible, this exponential is a uniformisation.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.exists_isUniformization_of_chart`: an abelian scheme
-  over `Spec ℂ` with a holomorphic chart at the unit, given as an open partial homeomorphism of its
-  complex points with `V`, is uniformised by `V`.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.exists_isUniformization_of_relativeDimension_one`: an
-  abelian scheme over `Spec ℂ` smooth of relative dimension one is uniformised by `ℂ`.
+* {forward}`TauCeti.SchemePointTopology.analyticAt_mul_of_chart`,
+  {forward}`TauCeti.SchemePointTopology.exists_norm_mul_sub_sub_le_of_chart`: the product of a
+  monoid scheme read in a chart at the unit is analytic at $`0`, and satisfies the bound of
+  {name}`TauCeti.tendsto_nsmul_chartExp` when the points are locally compact.
+* {forward}`TauCeti.SchemePointTopology.isAnalyticImmersionAt_chartExp`: for a holomorphic chart
+  $`(\varphi, \psi)` at the unit of a commutative group scheme over $`\mathbb{C}` with compact
+  complex points, the exponential {name}`TauCeti.chartExp` in the chart is a holomorphic immersion
+  at every point.
+* {forward}`TauCeti.SchemePointTopology.isUniformization_chartExp`: if moreover the complex points
+  are divisible, this exponential is a uniformisation.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.exists_isUniformization_of_chart`: an abelian
+  scheme over $`\operatorname{Spec} \mathbb{C}` with a holomorphic chart at the unit, given as an
+  open partial homeomorphism of its complex points with $`V`, is uniformised by $`V`.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.exists_isUniformization_of_relativeDimension_one`:
+  an abelian scheme over $`\operatorname{Spec} \mathbb{C}` smooth of relative dimension one is
+  uniformised by $`\mathbb{C}`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–2, for the uniformisation of a complex abelian variety by
-  the exponential map of its tangent space at `0`.
+* D. Mumford, _Abelian Varieties_, §§1–2, for the uniformisation of a complex abelian variety by
+  the exponential map of its tangent space at $`0`.
 -/
 
 public section
@@ -108,18 +118,21 @@ variable [MonObj A] {V : Type v} [NormedAddCommGroup V] [NormedSpace ℂ V]
       AnalyticAt ℂ (fun z ↦ φ (γ z)) w)
 
 include hψ1 hψ hca in
-/-- For maps `φ : A(ℂ) → V` and `ψ : V → A(ℂ)` with `ψ 0 = 1`, `ψ` a holomorphic family at `0`
-and `φ` analytic along every holomorphic family through the unit, the product read in the chart,
-`(p, q) ↦ φ (ψ p * ψ q)`, is analytic at `0`. -/
+/-- For maps $`\varphi : A(\mathbb{C}) \to V` and $`\psi : V \to A(\mathbb{C})` with
+{lean}`ψ 0 = 1`, {lean}`ψ` a holomorphic family at $`0` and {lean}`φ` analytic along every
+holomorphic family through the unit, the product read in the chart,
+$`(p, q) \mapsto \varphi(\psi(p) \cdot \psi(q))`, is analytic at $`0`. -/
 theorem analyticAt_mul_of_chart : AnalyticAt ℂ (fun x : V × V ↦ φ (ψ x.1 * ψ x.2)) 0 := by
   refine hca (V × V) _ 0 ?_ (by simp [hψ1])
   exact (hψ.comp_analyticAt (g := Prod.fst) (q := 0) analyticAt_fst).mul
     (hψ.comp_analyticAt (g := Prod.snd) (q := 0) analyticAt_snd)
 
 include hψ1 hφψ hφ hψ hca in
-/-- For maps `(φ, ψ)` as in `analyticAt_mul_of_chart` with moreover `φ ∘ ψ = id` near `0` and `φ`
-continuous near `1`, on a locally compact `A(ℂ)`, the product read in the chart satisfies
-`‖φ (ψ p * ψ q) - p - q‖ ≤ C ‖p‖ ‖q‖` near `0`, for some constant `C`. -/
+/-- For maps $`(\varphi, \psi)` as in {name}`analyticAt_mul_of_chart` with moreover
+$`\varphi \circ \psi = id` near $`0` and {lean}`φ` continuous near $`1`, on a locally compact
+$`A(\mathbb{C})`, the product read in the chart satisfies
+$`\|\varphi(\psi(p) \cdot \psi(q)) - p - q\| \le C \|p\| \|q\|` near $`0`, for some constant $`C`.
+-/
 theorem exists_norm_mul_sub_sub_le_of_chart [LocallyCompactSpace (Points (R := ℂ) A.hom)] :
     ∃ C : ℝ, ∀ᶠ x : V × V in 𝓝 0, ‖φ (ψ x.1 * ψ x.2) - x.1 - x.2‖ ≤ C * ‖x.1‖ * ‖x.2‖ := by
   -- `V` is finite-dimensional, hence complete, so the analytic product is `C²`
@@ -151,8 +164,9 @@ variable [GrpObj A] {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
       ∀ v, IsFirstOrderConstAt γ w v → fderiv ℂ (fun z ↦ φ (γ z)) w v = 0)
 
 include hφ1 hψφ hφψ hφ hψ hca hcd in
-/-- For a holomorphic chart `(φ, ψ)` at the unit of a compact commutative `A(ℂ)`, the exponential
-`chartExp` in the chart is a holomorphic immersion at every point. -/
+/-- For a holomorphic chart $`(\varphi, \psi)` at the unit of a compact commutative
+$`A(\mathbb{C})`, the exponential {name}`chartExp` in the chart is a holomorphic immersion at every
+point. -/
 theorem isAnalyticImmersionAt_chartExp [IsCommMonObj A] [CompactSpace (Points (R := ℂ) A.hom)]
     (z : V) :
     IsAnalyticImmersionAt (fun u ↦ (chartExp (fun v ↦ Additive.ofMul (ψ v)) u).toMul) z := by
@@ -193,14 +207,16 @@ theorem isAnalyticImmersionAt_chartExp [IsCommMonObj A] [CompactSpace (Points (R
     exact fun _ _ h ↦ h)
 
 include hφ1 hψφ hφψ hφ hψ hca hcd in
-/-- **Uniformisation by a holomorphic chart.** Let `A` be a commutative group scheme over `Spec ℂ`
-whose complex points are compact and divisible, and `(φ, ψ)` a holomorphic chart at the unit of
-`A(ℂ)` with values in a complex normed space `V`: `φ 1 = 0`, `ψ ∘ φ = id` near `1`,
-`φ ∘ ψ = id` near `0`, `φ` continuous near `1`, `ψ` a holomorphic family at `0`, and for every
-family `γ` holomorphic at `w` with `γ w = 1`, `φ ∘ γ` analytic at `w` with derivative vanishing on
-the directions in which `γ` is constant to first order. Then the exponential of `A(ℂ)` in the
-chart, `chartExp ψ` with `ψ` read in the additive group `Additive A(ℂ)`, is a uniformisation of
-`A` by `V`. -/
+/-- *Uniformisation by a holomorphic chart.* Let {lean}`A` be a commutative group scheme over
+$`\operatorname{Spec} \mathbb{C}` whose complex points are compact and divisible, and
+$`(\varphi, \psi)` a holomorphic chart at the unit of $`A(\mathbb{C})` with values in a complex
+normed space {lean}`V`: {lean}`φ 1 = 0`, $`\psi \circ \varphi = id` near $`1`,
+$`\varphi \circ \psi = id` near $`0`, {lean}`φ` continuous near $`1`, {lean}`ψ` a holomorphic family
+at $`0`, and for every family $`\gamma` holomorphic at $`w` with $`\gamma w = 1`,
+$`\varphi \circ \gamma` analytic at $`w` with derivative vanishing on the directions in which
+$`\gamma` is constant to first order. Then the exponential of $`A(\mathbb{C})` in the chart,
+$`\operatorname{chartExp}(\psi)` with {lean}`ψ` read in the additive group
+{lean}`Additive (Points (R := ℂ) A.hom)`, is a uniformisation of {lean}`A` by {lean}`V`. -/
 theorem isUniformization_chartExp [IsCommMonObj A] [CompactSpace (Points (R := ℂ) A.hom)]
     (hdiv : ∀ n : ℕ, n ≠ 0 → Function.Surjective fun x : Points (R := ℂ) A.hom ↦ x ^ n) :
     IsUniformization (chartExp fun v ↦ Additive.ofMul (ψ v)) := by
@@ -235,12 +251,13 @@ namespace TauCeti.AlgebraicGeometry.AbelianScheme
 
 open TauCeti.SchemePointTopology
 
-/-- **Uniformisation of a complex abelian scheme by a chart.** Let `A` be an abelian scheme over
-`Spec ℂ` and `c` an open partial homeomorphism of its complex points with a complex normed space
-`V`, whose source contains the unit and whose inverse is a holomorphic family at `c 1`, such that
-for every family `γ` holomorphic at `w` with `γ w = 1`, `c ∘ γ` is analytic at `w` (`hca`) with
-derivative vanishing on the directions in which `γ` is constant to first order (`hcd`). Then `A`
-is uniformised by `V`. -/
+/-- *Uniformisation of a complex abelian scheme by a chart.* Let {lean}`A` be an abelian scheme over
+$`\operatorname{Spec} \mathbb{C}` and {lean}`c` an open partial homeomorphism of its complex points
+with a complex normed space {lean}`V`, whose source contains the unit and whose inverse is a
+holomorphic family at {lean}`c 1`, such that for every family $`\gamma` holomorphic at $`w` with
+$`\gamma w = 1`, $`c \circ \gamma` is analytic at $`w` ({lean}`hca`) with derivative vanishing on
+the directions in which $`\gamma` is constant to first order ({lean}`hcd`). Then {lean}`A` is
+uniformised by {lean}`V`. -/
 theorem exists_isUniformization_of_chart (A : AbelianScheme (Spec (.of ℂ))) {V : Type}
     [NormedAddCommGroup V] [NormedSpace ℂ V]
     (c : OpenPartialHomeomorph (Points (R := ℂ) A.toOver.hom) V) (h1 : 1 ∈ c.source)
@@ -268,11 +285,11 @@ theorem exists_isUniformization_of_chart (A : AbelianScheme (Spec (.of ℂ))) {V
   · have h0 : IsAnalyticFamilyAt c.symm ((fun v : V ↦ v + c 1) 0) := by simpa using hsymm
     exact h0.comp_analyticAt (g := fun v ↦ v + c 1) (q := 0) (by fun_prop)
 
-/-- **Uniformisation of a complex abelian scheme of relative dimension one.** An abelian scheme
-over `Spec ℂ` that is smooth of relative dimension one is uniformised by `ℂ`: the chart at the
-unit given by a regular function with nonzero differential
-(`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`) satisfies the
-hypotheses of `exists_isUniformization_of_chart`. -/
+/-- *Uniformisation of a complex abelian scheme of relative dimension one.* An abelian scheme over
+$`\operatorname{Spec} \mathbb{C}` that is smooth of relative dimension one is uniformised by
+$`\mathbb{C}`: the chart at the unit given by a regular function with nonzero differential
+({name}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`) satisfies the
+hypotheses of {name}`exists_isUniformization_of_chart`. -/
 theorem exists_isUniformization_of_relativeDimension_one (A : AbelianScheme (Spec (.of ℂ)))
     [SmoothOfRelativeDimension 1 A.toOver.hom] :
     ∃ e : ℂ →+ Additive (Points (R := ℂ) A.toOver.hom), IsUniformization e := by

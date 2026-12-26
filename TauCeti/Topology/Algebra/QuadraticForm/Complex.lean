@@ -11,33 +11,38 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.QuadraticForm.AlgClosed
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level sets of complex quadratic forms are path-connected
 
-Let `Q` be a nondegenerate quadratic form on a complex vector space `V` of dimension at least two.
-Every level set `{v | Q v = c}` is path-connected. Unlike the real case, there is no signature to
-separate components: the complex quadric `z₁² + ⋯ + zₙ² = 1` deformation retracts onto the real
-unit sphere, which is path-connected in dimension at least two.
+Let $`Q` be a nondegenerate quadratic form on a complex vector space $`V` of dimension at least two.
+Every level set $`\{v \mid Q(v) = c\}` is path-connected. Unlike the real case, there is no
+signature to separate components: the complex quadric $`z_1^2 + \cdots + z_n^2 = 1` deformation
+retracts onto the real unit sphere, which is path-connected in dimension at least two.
 
-The level `0` is the isotropic cone, which is star-shaped about the origin. For `c ≠ 0` the proof
-diagonalizes `Q` to the sum of squares and rescales the level `c` to `1`. For `z` on the
-quadric write `z = x + i y` with `x, y` real. Comparing real and imaginary parts of `∑ zⱼ² = 1`
-gives `‖x‖² = 1 + ‖y‖²` and `⟪x, y⟫ = 0`, so for `0 ≤ s ≤ 1`
+The level $`0` is the isotropic cone, which is star-shaped about the origin. For $`c \ne 0` the
+proof diagonalizes $`Q` to the sum of squares and rescales the level $`c` to $`1`. For $`z` on the
+quadric write $`z = x + i y` with $`x, y` real. Comparing real and imaginary parts of
+$`\sum_j z_j^2 = 1` gives $`\|x\|^2 = 1 + \|y\|^2` and $`\langle x, y \rangle = 0`, so for
+$`0 \le s \le 1`
 
-`(x + i s y) / √(1 + (1 - s²) ‖y‖²)`
+$`(x + i s y) / \sqrt{1 + (1 - s^2) \|y\|^2}`
 
-stays on the quadric. At `s = 1` it is `z`, and at `s = 0` it is the real unit vector `x / ‖x‖`.
+stays on the quadric. At $`s = 1` it is $`z`, and at $`s = 0` it is the real unit vector
+$`x / \|x\|`.
 
-The dimension bound is sharp: in dimension one the level set `{z | z² = c}` with `c ≠ 0` consists
-of the two square roots of `c`.
+The dimension bound is sharp: in dimension one the level set $`\{z \mid z^2 = c\}` with $`c \ne 0`
+consists of the two square roots of $`c`.
 
 This is the topological input for path-connectedness of the complex Spin groups in dimension at
 least two, where reflection-pair lifts of unit vectors generate the Spin group.
 
 ## Main result
 
-* `QuadraticForm.isPathConnected_setOf_apply_eq`: a level set of a nondegenerate complex
+* {forward}`QuadraticForm.isPathConnected_setOf_apply_eq`: a level set of a nondegenerate complex
   quadratic form in dimension at least two is path-connected.
 -/
 
@@ -47,7 +52,7 @@ open Complex Module Set
 
 namespace QuadraticForm
 
-/-- Expanding `∑ (xⱼ + i s yⱼ)²` into its real and imaginary parts. -/
+/-- Expanding $`\sum_j (x_j + i s y_j)^2` into its real and imaginary parts. -/
 private theorem sum_ofReal_add_mul_I_mul_self {n : ℕ} (x y : Fin n → ℝ) (s : ℝ) :
     ∑ j, ((x j : ℂ) + s * y j * I) * ((x j : ℂ) + s * y j * I) =
       ((∑ j, x j ^ 2 - s ^ 2 * ∑ j, y j ^ 2 : ℝ) : ℂ) + ((2 * s * ∑ j, x j * y j : ℝ) : ℂ) * I := by
@@ -58,8 +63,9 @@ private theorem sum_ofReal_add_mul_I_mul_self {n : ℕ} (x y : Fin n → ℝ) (s
   simp only [h, Finset.sum_add_distrib, ← Finset.sum_mul, ← ofReal_sum, Finset.sum_sub_distrib,
     ← Finset.mul_sum]
 
-/-- Every point `z = x + i y` of the complex unit quadric `∑ zⱼ² = 1` is joined, inside the quadric,
-to the real unit vector `x / ‖x‖`, along `s ↦ (x + i s y) / √(1 + (1 - s²) ‖y‖²)`. -/
+/-- Every point $`z = x + i y` of the complex unit quadric $`\sum_j z_j^2 = 1` is joined, inside the
+quadric, to the real unit vector $`x / \|x\|`, along
+$`s \mapsto (x + i s y) / \sqrt{1 + (1 - s^2) \|y\|^2}`. -/
 private theorem exists_joinedIn_ofReal_of_sum_mul_self_eq_one {n : ℕ} {z : Fin n → ℂ}
     (hz : ∑ j, z j * z j = 1) :
     ∃ w : EuclideanSpace ℝ (Fin n), ‖w‖ = 1 ∧
@@ -106,7 +112,7 @@ private theorem exists_joinedIn_ofReal_of_sum_mul_self_eq_one {n : ℕ} {z : Fin
       sum_ofReal_add_mul_I_mul_self, hxy, mul_zero, ofReal_zero, zero_mul, add_zero]
     exact_mod_cast h
 
-/-- The complex unit quadric `∑ zⱼ² = 1` is path-connected in dimension at least two. -/
+/-- The complex unit quadric $`\sum_j z_j^2 = 1` is path-connected in dimension at least two. -/
 private theorem isPathConnected_setOf_sum_mul_self_eq_one {n : ℕ} (hn : 2 ≤ n) :
     IsPathConnected {z : Fin n → ℂ | ∑ j, z j * z j = 1} := by
   set S := {z : Fin n → ℂ | ∑ j, z j * z j = 1}
@@ -129,9 +135,9 @@ private theorem isPathConnected_setOf_sum_mul_self_eq_one {n : ℕ} (hn : 2 ≤ 
   obtain ⟨w, hw, hwz⟩ := exists_joinedIn_ofReal_of_sum_mul_self_eq_one hz
   exact ((hR' ⟨w, mem_sphere_zero_iff_norm.2 hw, rfl⟩).mono hRS).trans hwz
 
-/-- **Level sets of a complex quadratic form are path-connected.** For a nondegenerate quadratic
-form `Q` on a complex vector space of dimension at least two, every level set `{v | Q v = c}` is
-path-connected. -/
+/-- *Level sets of a complex quadratic form are path-connected.* For a nondegenerate quadratic form
+{lean}`Q` on a complex vector space of dimension at least two, every level set {lean}`{v | Q v = c}`
+is path-connected. -/
 theorem isPathConnected_setOf_apply_eq {V : Type*} [AddCommGroup V] [Module ℂ V]
     [TopologicalSpace V] [IsModuleTopology ℂ V]
     {Q : QuadraticForm ℂ V} (hQ : Q.Nondegenerate) (hV : 2 ≤ finrank ℂ V) (c : ℂ) :

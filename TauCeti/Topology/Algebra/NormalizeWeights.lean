@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso true
+
 /-!
 # Continuity of weight normalization away from zero total
 

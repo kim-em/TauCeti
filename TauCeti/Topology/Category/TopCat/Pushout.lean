@@ -17,70 +17,76 @@ import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
 import TauCeti.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Maps.Proper.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps and homotopies out of pushouts in `TopCat`
+# Maps and homotopies out of pushouts in {name}`TopCat`
 
-Let `P = Z ∪_a Y` be a pushout square in `TopCat`, with maps `i : B → Y`, `a : B → Z`,
-`j : Y → P` and `k : Z → P`. Continuous maps out of `P` are determined by their restrictions to
-`Y` and to `Z`. Since the unit interval `I` is locally compact, the cylinder `I × P` is again a
-pushout: a map out of `I × P` is glued from maps out of `I × Y` and `I × Z` which agree along `a`,
-as the uncurried form of the map `P → C(I, W)` glued from the curried ones. In particular,
-homotopies between maps out of `P` are glued from homotopies on `Y` and on `Z`.
+Let $`P = Z \cup_a Y` be a pushout square in {name}`TopCat`, with maps $`i : B \to Y`,
+$`a : B \to Z`, $`j : Y \to P` and $`k : Z \to P`. Continuous maps out of $`P` are determined by
+their restrictions to $`Y` and to $`Z`. Since the unit interval $`I` is locally compact, the
+cylinder $`I \times P` is again a pushout: a map out of $`I \times P` is glued from maps out of
+$`I \times Y` and $`I \times Z` which agree along $`a`, as the uncurried form of the map
+$`P \to C(I, W)` glued from the curried ones. In particular, homotopies between maps out of $`P` are
+glued from homotopies on $`Y` and on $`Z`.
 
-Conversely, a space covered by a closed subspace `A` and finitely many closed pieces `B k`, any two
-of which meet only inside `A`, is the pushout of `A` and the coproduct of the `B k` along the parts
-`S k` where they meet `A`. This recognizes a space built by attaching finitely many closed pieces,
-such as cells or handles, without passing through a quotient. Without the covering hypothesis, a
-map out of such a pushout which restricts to closed embeddings on `A` and on finitely many pieces
-`B k`, any two of which meet only inside `A`, and meeting `A` only along the `S k`, is still a
-closed embedding.
+Conversely, a space covered by a closed subspace $`A` and finitely many closed pieces $`B(k)`, any
+two of which meet only inside $`A`, is the pushout of $`A` and the coproduct of the $`B(k)` along
+the parts $`S(k)` where they meet $`A`. This recognizes a space built by attaching finitely many
+closed pieces, such as cells or handles, without passing through a quotient. Without the covering
+hypothesis, a map out of such a pushout which restricts to closed embeddings on $`A` and on finitely
+many pieces $`B(k)`, any two of which meet only inside $`A`, and meeting $`A` only along the
+$`S(k)`, is still a closed embedding.
 
-Pushout squares in `TopCat` are local on the corner: over an open subspace of `P` the parts of
-the square lying over it form a pushout square, and a square which is a pushout over each member
+Pushout squares in {name}`TopCat` are local on the corner: over an open subspace of $`P` the parts
+of the square lying over it form a pushout square, and a square which is a pushout over each member
 of an open cover of its corner is a pushout. Geometric pushouts of schemes are local on the target
 for this reason.
 
 ## Main declarations
 
-* `CategoryTheory.IsPushout.continuousMapDesc`: a continuous map into an arbitrary universe
+* {forward}`CategoryTheory.IsPushout.continuousMapDesc`: a continuous map into an arbitrary universe
   obtained by gluing two continuous maps which agree on the attaching space.
-* `CategoryTheory.IsPushout.continuousMap_ext`: continuous maps out of a pushout agree when they
-  agree on both legs.
-* `CategoryTheory.IsPushout.cylinderDesc`: the map out of the cylinder `I × P` glued from
-  compatible maps out of `I × Y` and `I × Z`.
-* `CategoryTheory.IsPushout.homotopyDesc`: the homotopy between maps out of `P` glued from
-  compatible homotopies of their restrictions to `Y` and to `Z`.
-* `TopCat.sigmaCylinderDesc`: the map out of the cylinder `I × ∐ⱼ F j` glued from maps out of the
-  cylinders `I × F j`.
-* `TopCat.exists_glue_of_isClosedEmbedding`: maps out of the pieces of a finite closed cover which
-  agree on the overlaps glue to a map out of the whole space.
-* `CategoryTheory.IsPushout.of_isClosedEmbedding`: a cover by a closed subspace and finitely many
-  closed pieces meeting it along prescribed subspaces is a pushout square.
-* `CategoryTheory.IsPushout.of_isClosedEmbedding_of_range_union_range`: a cover by two closed
-  subspaces meeting along a prescribed subspace is a pushout square.
-* `CategoryTheory.IsPushout.of_isPushout_forget`: a square whose underlying square of sets is a
-  pushout, and whose corner carries the final topology of the two maps into it, is a pushout.
-* `CategoryTheory.IsPushout.of_exists_desc`: a commutative square whose corner is covered by the
-  images of its two sides is a pushout once compatible maps out of the sides glue.
-* `CategoryTheory.IsPushout.of_isOpenEmbedding`: a pushout square restricts to a pushout square
-  over an open subspace of its corner.
-* `CategoryTheory.IsPushout.of_isOpenEmbedding_cover`: a square which restricts to pushout squares
-  over the members of an open cover of its corner is a pushout.
-* `TauCeti.TopCat.range_union_range_of_isPushout`: the two maps into the corner of a pushout
-  jointly cover it, so the corner is compact when both sides are
-  (`TauCeti.TopCat.compactSpace_of_isPushout`) and connected when both sides are and the source
-  is nonempty (`TauCeti.TopCat.connectedSpace_of_isPushout`).
-* `TauCeti.TopCat.secondCountableTopology_of_isPushout`: when both legs are closed embeddings, the
-  corner is second countable when both sides are, as the proper image of their disjoint union.
-* `TauCeti.TopCat.range_union_iUnion_range_of_isPushout_sigma`,
-  `TauCeti.TopCat.exists_eq_inl_or_exists_eq_inr_of_isPushout_sigma`: every point of a pushout of
-  `L` and `⨆ᵢ D i` comes from `L` or from one of the `D i`.
-* `TauCeti.TopCat.injective_of_isPushout_sigma_of_comp`,
-  `TauCeti.TopCat.isClosedEmbedding_of_isPushout_sigma_of_comp`: a map out of the pushout of `L` and
-  `⨆ᵢ D i` along `⨆ᵢ A i` restricting to injective maps (resp. closed embeddings) on `L` and on
-  the `D i`, with the images of any two `D i` meeting only inside the image of `L` and each
-  meeting it only along `A i`, is injective (resp. a closed embedding).
+* {forward}`CategoryTheory.IsPushout.continuousMap_ext`: continuous maps out of a pushout agree when
+  they agree on both legs.
+* {forward}`CategoryTheory.IsPushout.cylinderDesc`: the map out of the cylinder $`I \times P` glued
+  from compatible maps out of $`I \times Y` and $`I \times Z`.
+* {forward}`CategoryTheory.IsPushout.homotopyDesc`: the homotopy between maps out of $`P` glued from
+  compatible homotopies of their restrictions to $`Y` and to $`Z`.
+* {forward}`TopCat.sigmaCylinderDesc`: the map out of the cylinder $`I \times \coprod_j F(j)` glued
+  from maps out of the cylinders $`I \times F j`.
+* {forward}`TopCat.exists_glue_of_isClosedEmbedding`: maps out of the pieces of a finite closed
+  cover which agree on the overlaps glue to a map out of the whole space.
+* {forward}`CategoryTheory.IsPushout.of_isClosedEmbedding`: a cover by a closed subspace and
+  finitely many closed pieces meeting it along prescribed subspaces is a pushout square.
+* {forward}`CategoryTheory.IsPushout.of_isClosedEmbedding_of_range_union_range`: a cover by two
+  closed subspaces meeting along a prescribed subspace is a pushout square.
+* {forward}`CategoryTheory.IsPushout.of_isPushout_forget`: a square whose underlying square of sets
+  is a pushout, and whose corner carries the final topology of the two maps into it, is a pushout.
+* {forward}`CategoryTheory.IsPushout.of_exists_desc`: a commutative square whose corner is covered
+  by the images of its two sides is a pushout once compatible maps out of the sides glue.
+* {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding`: a pushout square restricts to a pushout
+  square over an open subspace of its corner.
+* {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding_cover`: a square which restricts to pushout
+  squares over the members of an open cover of its corner is a pushout.
+* {forward}`TauCeti.TopCat.range_union_range_of_isPushout`: the two maps into the corner of a
+  pushout jointly cover it, so the corner is compact when both sides are
+  ({forward}`TauCeti.TopCat.compactSpace_of_isPushout`) and connected when both sides are and the
+  source is nonempty ({forward}`TauCeti.TopCat.connectedSpace_of_isPushout`).
+* {forward}`TauCeti.TopCat.secondCountableTopology_of_isPushout`: when both legs are closed
+  embeddings, the corner is second countable when both sides are, as the proper image of their
+  disjoint union.
+* {forward}`TauCeti.TopCat.range_union_iUnion_range_of_isPushout_sigma`,
+  {forward}`TauCeti.TopCat.exists_eq_inl_or_exists_eq_inr_of_isPushout_sigma`: every point of a
+  pushout of $`L` and $`\bigsqcup_i D(i)` comes from $`L` or from one of the $`D(i)`.
+* {forward}`TauCeti.TopCat.injective_of_isPushout_sigma_of_comp`,
+  {forward}`TauCeti.TopCat.isClosedEmbedding_of_isPushout_sigma_of_comp`: a map out of the pushout
+  of $`L` and $`\bigsqcup_i D(i)` along $`\bigsqcup_i A(i)` restricting to injective maps (resp.
+  closed embeddings) on $`L` and on the $`D(i)`, with the images of any two $`D(i)` meeting only
+  inside the image of $`L` and each meeting it only along $`A(i)`, is injective (resp. a closed
+  embedding).
 -/
 
 public section
@@ -96,7 +102,7 @@ universe u
 variable {B Y Z P : TopCat.{u}} {i : B ⟶ Y} {a : B ⟶ Z} {j : Y ⟶ P} {k : Z ⟶ P}
   {W : Type u} [TopologicalSpace W]
 
-/-- The pointwise form of the commutativity of a pushout square in `TopCat`. -/
+/-- The pointwise form of the commutativity of a pushout square in {name}`TopCat`. -/
 theorem w_apply (h : IsPushout i a j k) (b : B) : j (i b) = k (a b) := by
   simpa using ConcreteCategory.congr_hom h.w b
 
@@ -134,7 +140,8 @@ theorem continuousMapDesc_inr (z : Z) : h.continuousMapDesc f g hfg (k z) = g z 
   rw [TopCat.comp_app, TopCat.uliftFunctorObjHomeo_naturality_apply, uliftContinuousMap_apply] at he
   exact congrArg ULift.down he
 
-/-- Two continuous maps out of a pushout in `TopCat` agree as soon as they agree on both legs. -/
+/-- Two continuous maps out of a pushout in {name}`TopCat` agree as soon as they agree on both legs.
+-/
 theorem continuousMap_ext (h : IsPushout i a j k) {f g : C(P, T)}
     (hj : ∀ y, f (j y) = g (j y)) (hk : ∀ z, f (k z) = g (k z)) : f = g := by
   ext p
@@ -144,16 +151,16 @@ theorem continuousMap_ext (h : IsPushout i a j k) {f g : C(P, T)}
 
 end ContinuousMap
 
-/-- The map `P → C(I, W)` glued from the curried maps `F` and `G`. -/
+/-- The map $`P \to C(I, W)` glued from the curried maps {lean}`F` and {lean}`G`. -/
 private def cylinderCurry (h : IsPushout i a j k) (F : C(I × Y, W)) (G : C(I × Z, W))
     (hFG : ∀ t b, F (t, i b) = G (t, a b)) : P ⟶ TopCat.of C(I, W) :=
   h.desc (TopCat.ofHom (F.comp ContinuousMap.prodSwap).curry)
     (TopCat.ofHom (G.comp ContinuousMap.prodSwap).curry) (by ext b t; exact hFG t b)
 
-/-- The map out of the cylinder `I × P` on a pushout `P = Z ∪_a Y` glued from maps
-`F : I × Y → W` and `G : I × Z → W` which agree along the attaching map. Since `I` is locally
-compact, it is the uncurried map out of `P` glued from the curried maps into `C(I, W)`; this is the
-form in which homotopies are glued on `P`. -/
+/-- The map out of the cylinder $`I \times P` on a pushout $`P = Z \cup_a Y` glued from maps
+$`F : I \times Y \to W` and $`G : I \times Z \to W` which agree along the attaching map. Since $`I`
+is locally compact, it is the uncurried map out of {lean}`P` glued from the curried maps into
+$`C(I, W)`; this is the form in which homotopies are glued on {lean}`P`. -/
 def cylinderDesc (h : IsPushout i a j k) (F : C(I × Y, W)) (G : C(I × Z, W))
     (hFG : ∀ t b, F (t, i b) = G (t, a b)) : C(I × P, W) :=
   (h.cylinderCurry F G hFG).hom.uncurry.comp ContinuousMap.prodSwap
@@ -161,22 +168,24 @@ def cylinderDesc (h : IsPushout i a j k) (F : C(I × Y, W)) (G : C(I × Z, W))
 variable (h : IsPushout i a j k) (F : C(I × Y, W)) (G : C(I × Z, W))
   (hFG : ∀ t b, F (t, i b) = G (t, a b))
 
-/-- On the cylinder over `Y`, the glued map `CategoryTheory.IsPushout.cylinderDesc` is `F`. -/
+/-- On the cylinder over {lean}`Y`, the glued map {name}`CategoryTheory.IsPushout.cylinderDesc` is
+{lean}`F`. -/
 @[simp]
 theorem cylinderDesc_inl (t : I) (y : Y) : h.cylinderDesc F G hFG (t, j y) = F (t, y) := by
   have hy : h.cylinderCurry F G hFG (j y) = (F.comp ContinuousMap.prodSwap).curry y :=
     ConcreteCategory.congr_hom (h.inl_desc _ _ _) y
   exact congrArg (fun g : C(I, W) ↦ g t) hy
 
-/-- On the cylinder over `Z`, the glued map `CategoryTheory.IsPushout.cylinderDesc` is `G`. -/
+/-- On the cylinder over {lean}`Z`, the glued map {name}`CategoryTheory.IsPushout.cylinderDesc` is
+{lean}`G`. -/
 @[simp]
 theorem cylinderDesc_inr (t : I) (z : Z) : h.cylinderDesc F G hFG (t, k z) = G (t, z) := by
   have hz : h.cylinderCurry F G hFG (k z) = (G.comp ContinuousMap.prodSwap).curry z :=
     ConcreteCategory.congr_hom (h.inr_desc _ _ _) z
   exact congrArg (fun g : C(I, W) ↦ g t) hz
 
-/-- A slice of the glued map `CategoryTheory.IsPushout.cylinderDesc` is the map out of `P` which
-agrees with the corresponding slices of `F` and `G` on both legs. -/
+/-- A slice of the glued map {name}`CategoryTheory.IsPushout.cylinderDesc` is the map out of
+{lean}`P` which agrees with the corresponding slices of {lean}`F` and {lean}`G` on both legs. -/
 theorem cylinderDesc_apply_eq (t : I) {w : C(P, W)} (hY : ∀ y, F (t, y) = w (j y))
     (hZ : ∀ z, G (t, z) = w (k z)) (p : P) : h.cylinderDesc F G hFG (t, p) = w p :=
   congrArg (fun g : C(P, W) ↦ g p)
@@ -184,8 +193,8 @@ theorem cylinderDesc_apply_eq (t : I) {w : C(P, W)} (hY : ∀ y, F (t, y) = w (j
       (fun y ↦ by simpa using hY y) (fun z ↦ by simpa using hZ z))
 
 omit hFG in
-/-- The homotopy between two maps out of a pushout `P = Z ∪_a Y` glued from homotopies of their
-restrictions to `Y` and to `Z` which agree along the attaching map. -/
+/-- The homotopy between two maps out of a pushout $`P = Z \cup_a Y` glued from homotopies of their
+restrictions to {lean}`Y` and to {lean}`Z` which agree along the attaching map. -/
 def homotopyDesc {f g : C(P, W)} (HY : (f.comp j.hom).Homotopy (g.comp j.hom))
     (HZ : (f.comp k.hom).Homotopy (g.comp k.hom)) (hYZ : ∀ t b, HY (t, i b) = HZ (t, a b)) :
     f.Homotopy g where
@@ -194,7 +203,7 @@ def homotopyDesc {f g : C(P, W)} (HY : (f.comp j.hom).Homotopy (g.comp j.hom))
   map_one_left := h.cylinderDesc_apply_eq _ _ hYZ 1 (by simp) (by simp)
 
 omit hFG in
-/-- On `Y`, the glued homotopy `CategoryTheory.IsPushout.homotopyDesc` is `HY`. -/
+/-- On {lean}`Y`, the glued homotopy {name}`CategoryTheory.IsPushout.homotopyDesc` is {lean}`HY`. -/
 @[simp]
 theorem homotopyDesc_apply_inl {f g : C(P, W)} (HY : (f.comp j.hom).Homotopy (g.comp j.hom))
     (HZ : (f.comp k.hom).Homotopy (g.comp k.hom)) (hYZ : ∀ t b, HY (t, i b) = HZ (t, a b))
@@ -202,7 +211,7 @@ theorem homotopyDesc_apply_inl {f g : C(P, W)} (HY : (f.comp j.hom).Homotopy (g.
   h.cylinderDesc_inl _ _ hYZ t y
 
 omit hFG in
-/-- On `Z`, the glued homotopy `CategoryTheory.IsPushout.homotopyDesc` is `HZ`. -/
+/-- On {lean}`Z`, the glued homotopy {name}`CategoryTheory.IsPushout.homotopyDesc` is {lean}`HZ`. -/
 @[simp]
 theorem homotopyDesc_apply_inr {f g : C(P, W)} (HY : (f.comp j.hom).Homotopy (g.comp j.hom))
     (HZ : (f.comp k.hom).Homotopy (g.comp k.hom)) (hYZ : ∀ t b, HY (t, i b) = HZ (t, a b))
@@ -223,14 +232,14 @@ open Limits
 
 variable {J : Type u} (F : J → TopCat.{u})
 
-/-- Every point of a coproduct in `TopCat` lies in the image of one of the coprojections. -/
+/-- Every point of a coproduct in {name}`TopCat` lies in the image of one of the coprojections. -/
 theorem exists_sigma_ι_eq (z : (∐ F : TopCat.{u})) : ∃ j x, Sigma.ι F j x = z :=
   let ⟨⟨j⟩, x, hx⟩ := Concrete.colimit_exists_rep _ z; ⟨j, x, hx⟩
 
 variable {W : Type u} [TopologicalSpace W] {F}
 
-/-- The map `I × ∐ⱼ F j → W` which is `C j` on the cylinder `I × F j`: the uncurried form of the
-map `∐ⱼ F j → C(I, W)` glued from the curried maps. -/
+/-- The map $`I \times \coprod_j F(j) \to W` which is $`C(j)` on the cylinder $`I \times F j`: the
+uncurried form of the map $`\coprod_j F(j) \to C(I, W)` glued from the curried maps. -/
 def sigmaCylinderDesc (C : ∀ j, C(I × F j, W)) : C(I × (∐ F : TopCat.{u}), W) :=
   (Sigma.desc fun j ↦ TopCat.ofHom ((C j).comp ContinuousMap.prodSwap).curry :
     (∐ F) ⟶ TopCat.of C(I, W)).hom.uncurry.comp ContinuousMap.prodSwap
@@ -245,10 +254,12 @@ theorem sigmaCylinderDesc_ι (C : ∀ j, C(I × F j, W)) (t : I) (j : J) (x : F 
 
 end Sigma
 
-/-- **Gluing along a finite closed cover.** Let `X` be covered by the ranges of a closed embedding
-`i : A ⟶ X` and of finitely many closed embeddings `j k : B k ⟶ X`, any two of which meet only
-inside the range of `i`. Maps `a : A ⟶ Y` and `b k : B k ⟶ Y` which agree wherever `i` meets
-`j k` glue to a map `X ⟶ Y` restricting to `a` along `i` and to `b k` along `j k`. -/
+/-- *Gluing along a finite closed cover.* Let {lean}`X` be covered by the ranges of a closed
+embedding $`i : A \longrightarrow X` and of finitely many closed embeddings
+$`j k : B k \longrightarrow X`, any two of which meet only inside the range of {lean}`i`. Maps
+$`a : A \longrightarrow Y` and $`b k : B k \longrightarrow Y` which agree wherever {lean}`i` meets
+$`j(k)` glue to a map $`X \longrightarrow Y` restricting to {lean}`a` along {lean}`i` and to $`b(k)`
+along $`j(k)`. -/
 theorem exists_glue_of_isClosedEmbedding {ι : Type*} [Finite ι] {A X Y : TopCat.{u}}
     {B : ι → TopCat.{u}} {i : A ⟶ X} {j : ∀ k, B k ⟶ X} (hi : IsClosedEmbedding i)
     (hj : ∀ k, IsClosedEmbedding (j k)) (hcover : range i ∪ ⋃ k, range (j k) = univ)
@@ -306,11 +317,13 @@ universe u
 variable {ι : Type u} [Finite ι] {S B : ι → TopCat.{u}} {A X : TopCat.{u}} {g : ∀ k, S k ⟶ A}
   {m : ∀ k, S k ⟶ B k} {i : A ⟶ X} {j : ∀ k, B k ⟶ X}
 
-/-- **A finite closed cover is a pushout.** Let `X` be covered by the ranges of a closed embedding
-`i : A ⟶ X` and of finitely many closed embeddings `j k : B k ⟶ X`, any two of which meet only
-inside the range of `i`. Suppose that `i` meets each `j k` exactly along `S k`: the squares
-`g k ≫ i = m k ≫ j k` commute, and every point `i a = j k b` comes from a point `s` of `S k` with
-`g k s = a` and `m k s = b`. Then `X` is the pushout of `A` and `∐ₖ B k` along `∐ₖ S k`.
+/-- *A finite closed cover is a pushout.* Let {lean}`X` be covered by the ranges of a closed
+embedding $`i : A \longrightarrow X` and of finitely many closed embeddings
+$`j k : B k \longrightarrow X`, any two of which meet only inside the range of {lean}`i`. Suppose
+that {lean}`i` meets each $`j(k)` exactly along $`S(k)`: the squares $`g k \gg i = m k \gg j k`
+commute, and every point $`i(a) = j(k)(b)` comes from a point $`s` of $`S(k)` with $`g(k)(s) = a`
+and $`m(k)(s) = b`. Then {lean}`X` is the pushout of {lean}`A` and $`\coprod_k B(k)` along
+$`\coprod_k S(k)`.
 
 For instance, a space which is the union of a closed subspace and finitely many disjoint closed
 handles, each meeting the subspace in its attaching region, is obtained by attaching the
@@ -345,11 +358,12 @@ theorem of_isClosedEmbedding (w : ∀ k, g k ≫ i = m k ≫ j k) (hi : IsClosed
       rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, hk,
         (desc s).choose_spec.2 k]
 
-/-- **A cover by two closed subspaces is a pushout.** Let `X` be covered by the ranges of two
-closed embeddings `i : A ⟶ X` and `j : B ⟶ X` which meet exactly along `S`: the square
-`g ≫ i = m ≫ j` commutes, and every point `i a = j b` comes from a point `s` of `S` with `g s = a`
-and `m s = b`. Then `X` is the pushout of `A` and `B` along `S`. This is the one-piece case of
-`CategoryTheory.IsPushout.of_isClosedEmbedding`, without the coproducts. -/
+/-- *A cover by two closed subspaces is a pushout.* Let {lean}`X` be covered by the ranges of two
+closed embeddings $`i : A \longrightarrow X` and $`j : B \longrightarrow X` which meet exactly along
+{lean}`S`: the square $`g \gg i = m \gg j` commutes, and every point $`i(a) = j(b)` comes from a
+point $`s` of {lean}`S` with $`g(s) = a` and $`m(s) = b`. Then {lean}`X` is the pushout of {lean}`A`
+and {lean}`B` along {lean}`S`. This is the one-piece case of
+{name}`CategoryTheory.IsPushout.of_isClosedEmbedding`, without the coproducts. -/
 theorem of_isClosedEmbedding_of_range_union_range {S A B X : TopCat.{u}} {g : S ⟶ A}
     {m : S ⟶ B} {i : A ⟶ X} {j : B ⟶ X} (w : g ≫ i = m ≫ j) (hi : IsClosedEmbedding i)
     (hj : IsClosedEmbedding j) (hcover : range i ∪ range j = univ)
@@ -371,9 +385,10 @@ section Forget
 
 open Limits
 
-/-- **Pushouts in `TopCat` from pushouts of sets.** A commutative square in `TopCat` is a pushout
-when its underlying square of sets is a pushout and the corner `P` carries the final topology of
-the two maps into it: a set is open as soon as its preimages under `i` and `j` are open. -/
+/-- *Pushouts in {name}`TopCat` from pushouts of sets.* A commutative square in {name}`TopCat` is a
+pushout when its underlying square of sets is a pushout and the corner {lean}`P` carries the final
+topology of the two maps into it: a set is open as soon as its preimages under {lean}`i` and
+{lean}`j` are open. -/
 theorem of_isPushout_forget {S A B P : TopCat.{u}} {f : S ⟶ A} {g : S ⟶ B} {i : A ⟶ P}
     {j : B ⟶ P}
     (h : IsPushout ((forget TopCat).map f) ((forget TopCat).map g) ((forget TopCat).map i)
@@ -402,7 +417,7 @@ universe u
 
 variable {A B C P : TopCat.{u}} {f : A ⟶ B} {g : A ⟶ C} {i : B ⟶ P} {j : C ⟶ P}
 
-/-- The two maps into the corner of a pushout square in `TopCat` jointly cover it. -/
+/-- The two maps into the corner of a pushout square in {name}`TopCat` jointly cover it. -/
 theorem range_union_range_of_isPushout (sq : IsPushout f g i j) :
     Set.range i ∪ Set.range j = Set.univ := by
   refine Set.eq_univ_of_forall fun p ↦ ?_
@@ -410,14 +425,15 @@ theorem range_union_range_of_isPushout (sq : IsPushout f g i j) :
     Types.eq_or_eq_of_isPushout' ((forget TopCat).map_isPushout sq) p
   exacts [Or.inl ⟨b, rfl⟩, Or.inr ⟨c, rfl⟩]
 
-/-- The corner of a pushout square in `TopCat` of two compact spaces is compact. -/
+/-- The corner of a pushout square in {name}`TopCat` of two compact spaces is compact. -/
 theorem compactSpace_of_isPushout (sq : IsPushout f g i j) [CompactSpace B] [CompactSpace C] :
     CompactSpace P :=
   ⟨range_union_range_of_isPushout sq ▸
     (isCompact_range i.hom.continuous).union (isCompact_range j.hom.continuous)⟩
 
-/-- The corner of a pushout square in `TopCat` of two preconnected spaces along a nonempty space
-is connected. Without a point of `A` the corner would be the disjoint union of `B` and `C`. -/
+/-- The corner of a pushout square in {name}`TopCat` of two preconnected spaces along a nonempty
+space is connected. Without a point of {lean}`A` the corner would be the disjoint union of {lean}`B`
+and {name}`C`. -/
 theorem connectedSpace_of_isPushout (sq : IsPushout f g i j) [Nonempty A] [PreconnectedSpace B]
     [PreconnectedSpace C] : ConnectedSpace P := by
   obtain ⟨a⟩ := ‹Nonempty A›
@@ -426,7 +442,7 @@ theorem connectedSpace_of_isPushout (sq : IsPushout f g i j) [Nonempty A] [Preco
   exact (isPreconnected_range i.hom.continuous).union (i (f a)) ⟨f a, rfl⟩
     ⟨g a, (sq.w_apply a).symm⟩ (isPreconnected_range j.hom.continuous)
 
-/-- The corner of a pushout square in `TopCat` of two second-countable spaces along two closed
+/-- The corner of a pushout square in {name}`TopCat` of two second-countable spaces along two closed
 embeddings is second countable. -/
 theorem secondCountableTopology_of_isPushout (sq : IsPushout f g i j) (hf : IsClosedEmbedding f)
     (hg : IsClosedEmbedding g) [SecondCountableTopology B] [SecondCountableTopology C] :
@@ -450,7 +466,8 @@ variable {ι : Type u} {A D : ι → TopCat.{u}} {L X P : TopCat.{u}} {α : ∀ 
   {j : ∀ i, A i ⟶ D i} {g : L ⟶ X} {χ : ∀ i, D i ⟶ X} {inl : L ⟶ P} {inr : (∐ D) ⟶ P}
   {φ : P ⟶ X}
 
-/-- Every point of a pushout of `L` and `⨆ᵢ D i` comes from `L` or from one of the `D i`. -/
+/-- Every point of a pushout of {lean}`L` and $`\bigsqcup_i D(i)` comes from {lean}`L` or from one
+of the $`D(i)`. -/
 theorem range_union_iUnion_range_of_isPushout_sigma {W : TopCat.{u}} {f : W ⟶ L} {h : W ⟶ ∐ D}
     (sq : IsPushout f h inl inr) :
     Set.range inl ∪ ⋃ i, Set.range (Sigma.ι D i ≫ inr) = Set.univ := by
@@ -460,9 +477,9 @@ theorem range_union_iUnion_range_of_isPushout_sigma {W : TopCat.{u}} {f : W ⟶ 
   · obtain ⟨⟨i⟩, d, rfl⟩ := Concrete.colimit_exists_rep (Discrete.functor D) z
     exact Or.inr (Set.mem_iUnion.2 ⟨i, d, rfl⟩)
 
-/-- Every point of a pushout of `L` and `⨆ᵢ D i` is the image of a point of `L` or of one of the
-`D i`. This is the pointwise form of
-`TauCeti.TopCat.range_union_iUnion_range_of_isPushout_sigma`. -/
+/-- Every point of a pushout of {lean}`L` and $`\bigsqcup_i D(i)` is the image of a point of
+{lean}`L` or of one of the $`D(i)`. This is the pointwise form of
+{name}`TauCeti.TopCat.range_union_iUnion_range_of_isPushout_sigma`. -/
 theorem exists_eq_inl_or_exists_eq_inr_of_isPushout_sigma {W : TopCat.{u}} {f : W ⟶ L}
     {h : W ⟶ ∐ D} (sq : IsPushout f h inl inr) (y : P) :
     (∃ x, inl x = y) ∨ ∃ i d, inr (Sigma.ι D i d) = y := by
@@ -471,10 +488,11 @@ theorem exists_eq_inl_or_exists_eq_inr_of_isPushout_sigma {W : TopCat.{u}} {f : 
   · obtain ⟨i, d, rfl⟩ := Set.mem_iUnion.1 hy
     exact Or.inr ⟨i, d, rfl⟩
 
-/-- Let `P` be the pushout of `L` and `⨆ᵢ D i` along `⨆ᵢ A i`, and let `φ : P ⟶ X` restrict to
-injective maps `g` on `L` and `χ i` on the `D i`, with the ranges of any two `χ i` meeting only
-inside the range of `g`. If every point of `D i` carried by `χ i` into the range of `g` lies in the
-range of `j i`, then `φ` is injective. -/
+/-- Let {lean}`P` be the pushout of {lean}`L` and $`\bigsqcup_i D(i)` along $`\bigsqcup_i A(i)`, and
+let $`\varphi : P \longrightarrow X` restrict to injective maps {lean}`g` on {lean}`L` and $`\chi i`
+on the $`D(i)`, with the ranges of any two $`\chi i` meeting only inside the range of {lean}`g`. If
+every point of $`D(i)` carried by $`\chi i` into the range of {lean}`g` lies in the range of
+$`j(i)`, then {lean}`φ` is injective. -/
 theorem injective_of_isPushout_sigma_of_comp (hg : Function.Injective g)
     (hχ : ∀ i, Function.Injective (χ i))
     (hχχ : Pairwise fun i i' ↦ Set.range (χ i) ∩ Set.range (χ i') ⊆ Set.range g)
@@ -508,10 +526,11 @@ theorem injective_of_isPushout_sigma_of_comp (hg : Function.Injective g)
     obtain ⟨x, hx⟩ := hχχ hii' ⟨⟨d, rfl⟩, d', hab.symm⟩
     exact (hglue x i d hx).symm.trans (hglue x i' d' (hx.trans hab))
 
-/-- Let `P` be the pushout of `L` and `⨆ᵢ D i` along `⨆ᵢ A i`, for finitely many `i`, and let
-`φ : P ⟶ X` restrict to closed embeddings `g` on `L` and `χ i` on the `D i`, with the ranges of
-any two `χ i` meeting only inside the range of `g`. If every point of `D i` carried by `χ i` into
-the range of `g` lies in the range of `j i`, then `φ` is a closed embedding. -/
+/-- Let {lean}`P` be the pushout of {lean}`L` and $`\bigsqcup_i D(i)` along $`\bigsqcup_i A(i)`, for
+finitely many $`i`, and let $`\varphi : P \longrightarrow X` restrict to closed embeddings {lean}`g`
+on {lean}`L` and $`\chi i` on the $`D(i)`, with the ranges of any two $`\chi i` meeting only inside
+the range of {lean}`g`. If every point of $`D(i)` carried by $`\chi i` into the range of {lean}`g`
+lies in the range of $`j(i)`, then {lean}`φ` is a closed embedding. -/
 theorem isClosedEmbedding_of_isPushout_sigma_of_comp [Finite ι] (hg : IsClosedEmbedding g)
     (hχ : ∀ i, IsClosedEmbedding (χ i))
     (hχχ : Pairwise fun i i' ↦ Set.range (χ i) ∩ Set.range (χ i') ⊆ Set.range g)
@@ -558,16 +577,16 @@ section OpenRestriction
 
 variable {W X Y Z : TopCat.{u}} {i : W ⟶ X} {j : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
 
-/-- The topology on `Option T` whose open sets are the images of open sets of `T` and the whole
-space. A map into it which is `none` off an open set and continuous on that open set is
-continuous. -/
+/-- The topology on {lean}`Option T` whose open sets are the images of open sets of {lean}`T` and
+the whole space. A map into it which is {name}`none` off an open set and continuous on that open set
+is continuous. -/
 private abbrev optionTopology (T : Type u) [TopologicalSpace T] : TopologicalSpace (Option T) :=
   .generateFrom ((Set.image some) '' {O | IsOpen O})
 
 attribute [local instance] optionTopology
 
-/-- Extending a continuous map on an open embedding by `none` gives a continuous map to
-`Option T` with the topology `optionTopology`. -/
+/-- Extending a continuous map on an open embedding by {name}`none` gives a continuous map to
+{lean}`Option T` with the topology {name}`optionTopology`. -/
 private theorem continuous_extend_none {A A' T : Type u} [TopologicalSpace A]
     [TopologicalSpace A'] [TopologicalSpace T] {e : A' → A} (he : IsOpenEmbedding e)
     {a : A' → T} (ha : Continuous a) :
@@ -584,7 +603,8 @@ private theorem continuous_extend_none {A A' T : Type u} [TopologicalSpace A]
       not_and]
     exact fun x' _ hx' ↦ hx ⟨x', hx'⟩
 
-/-- The extension by `none` of a continuous map `a` out of an open subspace `e : A' ⟶ A`. -/
+/-- The extension by {name}`none` of a continuous map {lean}`a` out of an open subspace
+$`e : A' \longrightarrow A`. -/
 private def extendNone {A A' T : TopCat.{u}} {e : A' ⟶ A} (he : IsOpenEmbedding e)
     (a : A' ⟶ T) : A ⟶ TopCat.of (Option T) :=
   TopCat.ofHom
@@ -599,8 +619,8 @@ private theorem extendNone_apply_of_notMem {A A' T : TopCat.{u}} {e : A' ⟶ A}
     extendNone he a x = none := by
   simpa [extendNone] using Function.extend_apply' (some ∘ a) (fun _ ↦ none) x hx
 
-/-- A continuous map to `Option T` with the topology `optionTopology` taking no value `none`
-comes from a continuous map to `T`. -/
+/-- A continuous map to {lean}`Option T` with the topology {name}`optionTopology` taking no value
+{name}`none` comes from a continuous map to {lean}`T`. -/
 private theorem exists_comp_some {A T : TopCat.{u}}
     (φ : A ⟶ TopCat.of (Option T)) (hφ : ∀ x, ∃ t, φ x = some t) :
     ∃ ψ : A ⟶ T, ∀ x, some (ψ x) = φ x := by
@@ -612,9 +632,10 @@ private theorem exists_comp_some {A T : TopCat.{u}}
   ext x
   simp [hψ]
 
-/-- **A pushout criterion in `TopCat`.** A commutative square in `TopCat` whose corner `Z` is
-covered by the images of `X` and `Y` is a pushout as soon as compatible maps out of `X` and `Y`
-glue to a map out of `Z`: the covering makes the glued map unique. -/
+/-- *A pushout criterion in {name}`TopCat`.* A commutative square in {name}`TopCat` whose corner
+{lean}`Z` is covered by the images of {lean}`X` and {lean}`Y` is a pushout as soon as compatible
+maps out of {lean}`X` and {lean}`Y` glue to a map out of {lean}`Z`: the covering makes the glued map
+unique. -/
 theorem of_exists_desc (w : i ≫ f = j ≫ g)
     (hsurj : ∀ z, (∃ x, f x = z) ∨ ∃ y, g y = z)
     (hdesc : ∀ (T : TopCat.{u}) (a : X ⟶ T) (b : Y ⟶ T), i ≫ a = j ≫ b →
@@ -635,8 +656,8 @@ section Restriction
 variable {W' X' Y' Z' : TopCat.{u}} {i' : W' ⟶ X'} {j' : W' ⟶ Y'} {f' : X' ⟶ Z'} {g' : Y' ⟶ Z'}
   {ιW : W' ⟶ W} {ιX : X' ⟶ X} {ιY : Y' ⟶ Y} {ιZ : Z' ⟶ Z}
 
-/-- In the situation of `CategoryTheory.IsPushout.of_isOpenEmbedding`, the image in `Z` of every
-point of `Z'` is the image of a point of `X'` or of `Y'`. -/
+/-- In the situation of {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding`, the image in
+{lean}`Z` of every point of {lean}`Z'` is the image of a point of {lean}`X'` or of {lean}`Y'`. -/
 private theorem exists_eq_or_exists_eq_of_isPushout (h : IsPushout i j f g)
     (hf : f' ≫ ιZ = ιX ≫ f) (hg : g' ≫ ιZ = ιY ≫ g)
     (hX : ∀ x, f x ∈ Set.range ιZ → x ∈ Set.range ιX)
@@ -649,9 +670,10 @@ private theorem exists_eq_or_exists_eq_of_isPushout (h : IsPushout i j f g)
   · obtain ⟨y', rfl⟩ := hY y (hy ▸ ⟨z', rfl⟩)
     exact Or.inr ⟨y', by rw [← hy]; exact ConcreteCategory.congr_hom hg y'⟩
 
-/-- The existence half of `CategoryTheory.IsPushout.of_isOpenEmbedding`: compatible maps out of
-`X'` and `Y'` glue to a map out of `Z'`. They are extended by `none` to `X` and `Y`, glued on the
-pushout `Z`, and the glued map takes values in `T` over the image of `Z'`. -/
+/-- The existence half of {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding`: compatible maps
+out of {lean}`X'` and {lean}`Y'` glue to a map out of {lean}`Z'`. They are extended by {name}`none`
+to {lean}`X` and {lean}`Y`, glued on the pushout {lean}`Z`, and the glued map takes values in
+{lean}`T` over the image of {lean}`Z'`. -/
 private theorem exists_desc_of_isOpenEmbedding (h : IsPushout i j f g)
     (hi : i' ≫ ιX = ιW ≫ i) (hj : j' ≫ ιY = ιW ≫ j) (hf : f' ≫ ιZ = ιX ≫ f)
     (hg : g' ≫ ιZ = ιY ≫ g) (hιX : IsOpenEmbedding ιX) (hιY : IsOpenEmbedding ιY)
@@ -691,11 +713,12 @@ private theorem exists_desc_of_isOpenEmbedding (h : IsPushout i j f g)
   · apply Option.some_injective
     rw [ConcreteCategory.comp_apply, hψ, ConcreteCategory.comp_apply, hφg]
 
-/-- **Pushouts in `TopCat` restrict to open subspaces of the corner.** Let `W → X`, `W → Y`,
-`X → Z`, `Y → Z` be a pushout square, and let a second square `W' → X'`, `W' → Y'`, `X' → Z'`,
-`Y' → Z'` map to it by open embeddings `X' → X` and `Y' → Y`, an injective map `Z' → Z` and a map
-`W' → W`, such that `X'`, `Y'` and `W'` cover the parts of `X`, `Y` and `W` lying over the image of
-`Z'`. Then the second square is a pushout as well. -/
+/-- *Pushouts in {name}`TopCat` restrict to open subspaces of the corner.* Let $`W \to X`,
+$`W \to Y`, $`X \to Z`, $`Y \to Z` be a pushout square, and let a second square $`W' \to X'`,
+$`W' \to Y'`, $`X' \to Z'`, $`Y' \to Z'` map to it by open embeddings $`X' \to X` and $`Y' \to Y`,
+an injective map $`Z' \to Z` and a map $`W' \to W`, such that {lean}`X'`, {lean}`Y'` and {lean}`W'`
+cover the parts of {lean}`X`, {lean}`Y` and {lean}`W` lying over the image of {lean}`Z'`. Then the
+second square is a pushout as well. -/
 theorem of_isOpenEmbedding (h : IsPushout i j f g)
     (hi : i' ≫ ιX = ιW ≫ i) (hj : j' ≫ ιY = ιW ≫ j) (hf : f' ≫ ιZ = ιX ≫ f)
     (hg : g' ≫ ιZ = ιY ≫ g) (hιX : IsOpenEmbedding ιX) (hιY : IsOpenEmbedding ιY)
@@ -721,8 +744,8 @@ variable {κ : Type*} {W' X' Y' Z' : κ → TopCat.{u}} {i' : ∀ k, W' k ⟶ X'
   {j' : ∀ k, W' k ⟶ Y' k} {f' : ∀ k, X' k ⟶ Z' k} {g' : ∀ k, Y' k ⟶ Z' k}
   {ιW : ∀ k, W' k ⟶ W} {ιX : ∀ k, X' k ⟶ X} {ιY : ∀ k, Y' k ⟶ Y} {ιZ : ∀ k, Z' k ⟶ Z}
 
-/-- In the situation of `CategoryTheory.IsPushout.of_isOpenEmbedding_cover`, every point of `Z`
-comes from `X` or from `Y`, since it does so in one of the squares `k`. -/
+/-- In the situation of {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding_cover`, every point of
+{lean}`Z` comes from {lean}`X` or from {lean}`Y`, since it does so in one of the squares $`k`. -/
 private theorem exists_eq_or_exists_eq_of_cover (hk : ∀ k, IsPushout (i' k) (j' k) (f' k) (g' k))
     (hf : ∀ k, f' k ≫ ιZ k = ιX k ≫ f) (hg : ∀ k, g' k ≫ ιZ k = ιY k ≫ g)
     (hcover : ∀ z, ∃ k, z ∈ Set.range (ιZ k)) (z : Z) : (∃ x, f x = z) ∨ ∃ y, g y = z := by
@@ -732,8 +755,9 @@ private theorem exists_eq_or_exists_eq_of_cover (hk : ∀ k, IsPushout (i' k) (j
   · exact Or.inl ⟨ιX k x', by rw [← hx']; exact (ConcreteCategory.congr_hom (hf k) x').symm⟩
   · exact Or.inr ⟨ιY k y', by rw [← hy']; exact (ConcreteCategory.congr_hom (hg k) y').symm⟩
 
-/-- The existence half of `CategoryTheory.IsPushout.of_isOpenEmbedding_cover`: compatible maps out
-of `X` and `Y` glue on each square `k`, and these glued maps patch to a map out of `Z`. -/
+/-- The existence half of {forward}`CategoryTheory.IsPushout.of_isOpenEmbedding_cover`: compatible
+maps out of {lean}`X` and {lean}`Y` glue on each square $`k`, and these glued maps patch to a map
+out of {lean}`Z`. -/
 private theorem exists_desc_of_isOpenEmbedding_cover
     (hk : ∀ k, IsPushout (i' k) (j' k) (f' k) (g' k))
     (hi : ∀ k, i' k ≫ ιX k = ιW k ≫ i) (hj : ∀ k, j' k ≫ ιY k = ιW k ≫ j)
@@ -774,11 +798,11 @@ private theorem exists_desc_of_isOpenEmbedding_cover
   exact ⟨TopCat.ofHom ⟨φ, hφc⟩, ConcreteCategory.hom_ext _ _ hφf,
     ConcreteCategory.hom_ext _ _ hφg⟩
 
-/-- **Pushouts in `TopCat` are local on the corner.** Let `W → X`, `W → Y`, `X → Z`, `Y → Z` be a
-commutative square, and let squares `W' k → X' k`, `W' k → Y' k`, `X' k → Z' k`, `Y' k → Z' k` map
-to it, with `Z' k → Z` open embeddings whose images cover `Z` and `X' k`, `Y' k` covering the
-parts of `X` and `Y` over the image of `Z' k`. If every square `k` is a pushout, then so is the
-original square. -/
+/-- *Pushouts in {name}`TopCat` are local on the corner.* Let $`W \to X`, $`W \to Y`, $`X \to Z`,
+$`Y \to Z` be a commutative square, and let squares $`W' k \to X' k`, $`W' k \to Y' k`,
+$`X' k \to Z' k`, $`Y' k \to Z' k` map to it, with $`Z' k \to Z` open embeddings whose images cover
+{lean}`Z` and $`X'(k)`, $`Y'(k)` covering the parts of {lean}`X` and {lean}`Y` over the image of
+$`Z'(k)`. If every square $`k` is a pushout, then so is the original square. -/
 theorem of_isOpenEmbedding_cover (w : i ≫ f = j ≫ g)
     (hk : ∀ k, IsPushout (i' k) (j' k) (f' k) (g' k))
     (hi : ∀ k, i' k ≫ ιX k = ιW k ≫ i) (hj : ∀ k, j' k ≫ ιY k = ιW k ≫ j)

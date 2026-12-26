@@ -9,40 +9,46 @@ public import Mathlib.Topology.Order.OrderClosed
 public import TauCeti.Algebra.Order.Floor.Ring
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbourhoods and the intervals between multiples of a step
 
-For a step `δ > 0` in a linearly ordered field with an integer floor and an order-closed
-topology, the closed intervals `[δ m, δ (m + 1)]` with `m ∈ ℤ` through a point `x` cover a
-neighbourhood of `x`: every point near `x` shares one of these intervals with `x`.
+For a step $`\delta > 0` in a linearly ordered field with an integer floor and an order-closed
+topology, the closed intervals $`[\delta m, \delta (m + 1)]` with $`m \in \mathbb{Z}` through a
+point $`x` cover a neighbourhood of $`x`: every point near $`x` shares one of these intervals with
+$`x`.
 
-A map `G` on `X × K` which is periodic in the second coordinate near `0`, in the sense that
-`G (y, t + 1) = G (y, t)` for `t` slightly below `0`, has a periodization
-`(y, t) ↦ G (y, fract t)` which near every point `z` is a translate `(y, t) ↦ G (y, t - ⌊z.2⌋)`
-of `G`. So the periodization inherits every local property of `G`, such as smoothness. More
-generally, if `G (y, t + 1) = ψ (G (y, t))` near `0` for a permutation `ψ` of the target, then
-the twisted periodization `(y, t) ↦ ψ^⌊t⌋ (G (y, fract t))` is near `z` the translate of `G`
-followed by `ψ^⌊z.2⌋`. Near points
-whose second coordinate lies in `(0, 1)`, any periodization agrees with `G` itself.
+A map $`G` on $`X \times K` which is periodic in the second coordinate near $`0`, in the sense that
+$`G(y, t + 1) = G(y, t)` for $`t` slightly below $`0`, has a periodization
+$`(y, t) \mapsto G(y, \operatorname{fract}(t))` which near every point $`z` is a translate
+$`(y, t) \mapsto G(y, t - \lfloor z_2 \rfloor)` of $`G`. So the periodization inherits every local
+property of $`G`, such as smoothness. More generally, if $`G (y, t + 1) = \psi (G (y, t))` near $`0`
+for a permutation $`\psi` of the target, then the twisted periodization
+$`(y, t) \mapsto \psi^{\lfloor t \rfloor}(G(y, \operatorname{fract}(t)))` is near $`z` the translate
+of $`G` followed by $`\psi^{\lfloor z_2 \rfloor}`. Near points whose second coordinate lies in
+$`(0, 1)`, any periodization agrees with $`G` itself.
 
-Away from the natural numbers, the natural floor `⌊·⌋₊` is locally constant, and just to the left
-of any point `x` it equals `⌈x⌉₊ - 1`.
+Away from the natural numbers, the natural floor $`\lfloor \cdot \rfloor_+` is locally constant, and
+just to the left of any point $`x` it equals $`\lceil x\rceil_+ - 1`.
 
 ## Main results
 
-* `TauCeti.eventually_exists_int_mem_Icc_and_mem`: every point near `x` lies in an interval
-  `[δ m, δ (m + 1)]` that contains `x`.
-* `TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`: near every point, the twisted periodization
-  of a map with a twisted periodicity near `0` is a translate of the map followed by a power of
-  the twist.
-* `TauCeti.apply_fract_snd_eventuallyEq`: near every point, the periodization of a map which is
-  periodic near `0` is a translate of the map.
-* `TauCeti.apply_fract_snd_eventuallyEq_self`: near points whose second coordinate lies in
-  `(0, 1)`, a map read through `Int.fract` of the second coordinate agrees with the map.
-* `TauCeti.eventually_natFloor_eq`: `⌊y⌋₊ = ⌊x⌋₊` for all `y` near a point `x` which is not a
-  natural number.
-* `Nat.eventually_floor_eq_ceil_sub_one_nhdsLT`: `⌊y⌋₊ = ⌈x⌉₊ - 1` for all `y` just left of `x`.
+* {forward}`TauCeti.eventually_exists_int_mem_Icc_and_mem`: every point near $`x` lies in an
+  interval $`[\delta m, \delta (m + 1)]` that contains $`x`.
+* {forward}`TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`: near every point, the twisted
+  periodization of a map with a twisted periodicity near $`0` is a translate of the map followed by
+  a power of the twist.
+* {forward}`TauCeti.apply_fract_snd_eventuallyEq`: near every point, the periodization of a map
+  which is periodic near $`0` is a translate of the map.
+* {forward}`TauCeti.apply_fract_snd_eventuallyEq_self`: near points whose second coordinate lies in
+  $`(0, 1)`, a map read through {name}`Int.fract` of the second coordinate agrees with the map.
+* {forward}`TauCeti.eventually_natFloor_eq`: $`\lfloor y\rfloor_+ = \lfloor x\rfloor_+` for all $`y`
+  near a point $`x` which is not a natural number.
+* {forward}`Nat.eventually_floor_eq_ceil_sub_one_nhdsLT`:
+  $`\lfloor y\rfloor_+ = \lceil x\rceil_+ - 1` for all $`y` just left of $`x`.
 -/
 
 public section
@@ -54,8 +60,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRing K]
   [TopologicalSpace K] [OrderClosedTopology K] {δ : K}
 
-/-- For a step `δ > 0`, every point near `x` shares an interval `[δ m, δ (m + 1)]`, `m ∈ ℤ`,
-with `x`. -/
+/-- For a step $`\delta > 0`, every point near {lean}`x` shares an interval
+$`[\delta m, \delta (m + 1)]`, $`m \in \mathbb{Z}`, with {lean}`x`. -/
 theorem eventually_exists_int_mem_Icc_and_mem (hδ : 0 < δ) (x : K) :
     ∀ᶠ y in 𝓝 x, ∃ m : ℤ,
       x ∈ Icc (δ * m) (δ * (m + 1)) ∧ y ∈ Icc (δ * m) (δ * (m + 1)) := by
@@ -76,9 +82,11 @@ theorem eventually_exists_int_mem_Icc_and_mem (hδ : 0 < δ) (x : K) :
   · exact ⟨⌊x / δ⌋, ⟨hm₁, hm₂.le⟩, hm₁.trans hxy, hy.2.le⟩
   · exact ⟨⌈x / δ⌉ - 1, ⟨hn₁.le, hn₂⟩, hy.1.le, hyx.trans hn₂⟩
 
-/-- Near every point `z`, the twisted periodization `(y, t) ↦ ψ^⌊t⌋ (G (y, fract t))` of a map `G`
-with `G (y, t + 1) = ψ (G (y, t))` for `t` slightly below `0`, where `ψ` is a permutation of the
-target, is the map `(y, t) ↦ ψ^⌊z.2⌋ (G (y, t - ⌊z.2⌋))`. -/
+/-- Near every point {lean}`z`, the twisted periodization
+$`(y, t) \mapsto \psi^{\lfloor t \rfloor}(G(y, \operatorname{fract}(t)))` of a map {lean}`G` with
+$`G (y, t + 1) = \psi (G (y, t))` for $`t` slightly below $`0`, where {lean}`ψ` is a permutation of
+the target, is the map $`(y, t) \mapsto \psi^{\lfloor z_2 \rfloor}(G(y, t - \lfloor z_2 \rfloor))`.
+-/
 theorem apply_zpow_floor_fract_snd_eventuallyEq {X M : Type*} [TopologicalSpace X]
     {ψ : Equiv.Perm M} {G : X × K → M} {ε : K} (hε : 0 < ε)
     (hG : ∀ y {t : K}, -ε < t → t < 0 → G (y, t + 1) = ψ (G (y, t))) (z : X × K) :
@@ -117,9 +125,11 @@ theorem apply_zpow_floor_fract_snd_eventuallyEq {X M : Type*} [TopologicalSpace 
     have h'' : ⌊w.2⌋ = ⌊z.2⌋ := Int.floor_eq_iff.2 ⟨hw₀.le, hw₁⟩
     rw [h', h'']
 
-/-- Near every point `z`, the periodization `(y, t) ↦ G (y, fract t)` of a map `G` which is periodic
-in its second coordinate near `0` is the translate `(y, t) ↦ G (y, t - ⌊z.2⌋)` of `G`. This is the
-case `ψ = 1` of `TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`. -/
+/-- Near every point {lean}`z`, the periodization $`(y, t) \mapsto G(y, \operatorname{fract}(t))` of
+a map {lean}`G` which is periodic in its second coordinate near $`0` is the translate
+$`(y, t) \mapsto G(y, t - \lfloor z_2 \rfloor)` of {lean}`G`. This is the case $`\psi = 1` of
+{name}`TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`.
+-/
 theorem apply_fract_snd_eventuallyEq {X M : Type*} [TopologicalSpace X] {G : X × K → M} {ε : K}
     (hε : 0 < ε) (hG : ∀ y {t : K}, -ε < t → t < 0 → G (y, t + 1) = G (y, t)) (z : X × K) :
     (fun w : X × K ↦ G (w.1, Int.fract w.2)) =ᶠ[𝓝 z] fun w ↦ G (w.1, w.2 - ⌊z.2⌋) := by
@@ -127,15 +137,15 @@ theorem apply_fract_snd_eventuallyEq {X M : Type*} [TopologicalSpace X] {G : X �
     (fun y _ h₁ h₂ ↦ (hG y h₁ h₂).trans (Equiv.Perm.one_apply _).symm) z
 
 omit [IsStrictOrderedRing K] in
-/-- Near a point whose second coordinate lies in `(0, 1)`, a map `G` read through the fractional
-part `Int.fract` of the second coordinate agrees with `G`. -/
+/-- Near a point whose second coordinate lies in $`(0, 1)`, a map {lean}`G` read through the
+fractional part {name}`Int.fract` of the second coordinate agrees with {lean}`G`. -/
 theorem apply_fract_snd_eventuallyEq_self {X M : Type*} [TopologicalSpace X] {G : X × K → M}
     {z : X × K} (hz : z.2 ∈ Ioo (0 : K) 1) :
     (fun w : X × K ↦ G (w.1, Int.fract w.2)) =ᶠ[𝓝 z] G := by
   filter_upwards [(isOpen_Ioo.preimage continuous_snd).mem_nhds hz] with w hw
   rw [Int.fract_eq_self.2 ⟨hw.1.le, hw.2⟩]
 
-/-- Away from the natural numbers `⌊·⌋₊` is locally constant. -/
+/-- Away from the natural numbers $`\lfloor \cdot \rfloor_+` is locally constant. -/
 theorem eventually_natFloor_eq {R : Type*} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] [TopologicalSpace R] [OrderClosedTopology R] {x : R}
     (hx : ∀ n : ℕ, x ≠ n) : ∀ᶠ y in 𝓝 x, ⌊y⌋₊ = ⌊x⌋₊ := by
@@ -152,7 +162,7 @@ namespace Nat
 
 open Filter Topology
 
-/-- Just to the left of `x`, the integer part is `⌈x⌉₊ - 1`. -/
+/-- Just to the left of {lean}`x`, the integer part is $`\lceil x\rceil_+ - 1`. -/
 theorem eventually_floor_eq_ceil_sub_one_nhdsLT {R : Type*} [Ring R] [LinearOrder R]
     [IsStrictOrderedRing R] [FloorSemiring R] [TopologicalSpace R] [OrderClosedTopology R]
     (x : R) : ∀ᶠ y in 𝓝[<] x, ⌊y⌋₊ = ⌈x⌉₊ - 1 := by

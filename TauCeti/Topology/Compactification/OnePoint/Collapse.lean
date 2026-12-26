@@ -7,41 +7,48 @@ module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing the complement of an open subspace onto the point at infinity
 
-Let `e : X → M` be an open embedding and `g : X → V` a map. The **collapse** of `M` along `e`
-and `g` is the map `M → OnePoint V` that sends `e x` to `g x` and every point outside the range
-of `e` to `∞` (`TauCeti.onePointCollapse`). When `M` is Hausdorff and `g` is proper, it is
-continuous (`TauCeti.continuous_onePointCollapse`): the preimage of the complement of a compact
-set `K ⊆ V` is the complement of the compact, hence closed, set `e (g⁻¹ K)`.
+Let $`e : X \to M` be an open embedding and $`g : X \to V` a map. The *collapse* of $`M` along $`e`
+and $`g` is the map {forward_lean}`M → OnePoint V` that sends $`e(x)` to $`g(x)` and every point
+outside the range of $`e` to $`\infty` ({forward}`TauCeti.onePointCollapse`). When $`M` is Hausdorff
+and $`g` is proper, it is continuous ({forward}`TauCeti.continuous_onePointCollapse`): the preimage
+of the complement of a compact set $`K \subseteq V` is the complement of the compact, hence closed,
+set $`e(g^{-1}(K))`.
 
-This is the topological core of the Pontryagin–Thom construction, where `e` is a framed tubular
-neighbourhood `S × ℝᵏ → M` of a compact submanifold `S` and `g` is the projection to `ℝᵏ`, which
-is proper because `S` is compact. The collapse depends continuously on a parameter: if the open
-embeddings `e t` are the slices of an open embedding `(t, x) ↦ (t, e t x)` of `T × X` into
-`T × M`, the collapses along them form a continuous map on `T × M`
-(`TauCeti.continuous_onePointCollapse_slice`). Taking `T` to be the unit interval, this is the
-source of homotopies between collapse maps.
+This is the topological core of the Pontryagin–Thom construction, where $`e` is a framed tubular
+neighbourhood $`S \times \mathbb{R}^k \to M` of a compact submanifold $`S` and $`g` is the
+projection to $`\mathbb{R}^k`, which is proper because $`S` is compact. The collapse depends
+continuously on a parameter: if the open embeddings $`e(t)` are the slices of an open embedding
+$`(t, x) \mapsto (t, e t x)` of $`T \times X` into $`T \times M`, the collapses along them form a
+continuous map on $`T \times M` ({forward}`TauCeti.continuous_onePointCollapse_slice`). Taking $`T`
+to be the unit interval, this is the source of homotopies between collapse maps.
 
 ## Main declarations
 
-* `TauCeti.onePointCollapse e g`: the collapse of `M` onto `OnePoint V` along `e` and `g`.
-* `TauCeti.onePointCollapse_apply`, `TauCeti.onePointCollapse_eq_infty_iff`: its values.
-* `TauCeti.onePointCollapse_eq_onePointCollapse_iff`: its fibres, for injective `e` and `g`.
-* `TauCeti.preimage_onePointCollapse`: the preimage of a set not containing `∞`.
-* `TauCeti.onePointCollapse_comp_of_comp_eq`: naturality of the collapse under maps pulling the
-  range of `e` back into the range of another injection; reparametrization of the domain
-  (`TauCeti.onePointCollapse_comp`) and transport along a bijection of `M`
-  (`TauCeti.onePointCollapse_equiv_comp`) are special cases.
-* `TauCeti.continuous_onePointCollapse`: continuity for an open embedding `e` into a Hausdorff
-  space and a proper map `g`.
-* `TauCeti.continuous_onePointCollapse_slice`: continuity of a family of collapses.
+* {forward_lean}`TauCeti.onePointCollapse e g`: the collapse of $`M` onto {forward_lean}`OnePoint V`
+  along $`e` and $`g`.
+* {forward}`TauCeti.onePointCollapse_apply`, {forward}`TauCeti.onePointCollapse_eq_infty_iff`: its
+  values.
+* {forward}`TauCeti.onePointCollapse_eq_onePointCollapse_iff`: its fibres, for injective $`e` and
+  $`g`.
+* {forward}`TauCeti.preimage_onePointCollapse`: the preimage of a set not containing $`\infty`.
+* {forward}`TauCeti.onePointCollapse_comp_of_comp_eq`: naturality of the collapse under maps pulling
+  the range of $`e` back into the range of another injection; reparametrization of the domain
+  ({forward}`TauCeti.onePointCollapse_comp`) and transport along a bijection of $`M`
+  ({forward}`TauCeti.onePointCollapse_equiv_comp`) are special cases.
+* {forward}`TauCeti.continuous_onePointCollapse`: continuity for an open embedding $`e` into a
+  Hausdorff space and a proper map $`g`.
+* {forward}`TauCeti.continuous_onePointCollapse_slice`: continuity of a family of collapses.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia,
   1965, §7 (the Pontryagin construction).
 -/
 
@@ -53,10 +60,11 @@ namespace TauCeti
 
 variable {X M V W : Type*}
 
-/-- The collapse of `M` onto the one-point compactification of `V` along `e : X → M` and
-`g : X → V`: the point `e x` goes to `g x`, and every point outside the range of `e` goes to `∞`.
-It is meaningful for injective `e`, and continuous for an open embedding `e` into a Hausdorff
-space and a proper map `g` (`TauCeti.continuous_onePointCollapse`). -/
+/-- The collapse of {lean}`M` onto the one-point compactification of {lean}`V` along $`e : X \to M`
+and $`g : X \to V`: the point $`e(x)` goes to $`g(x)`, and every point outside the range of
+{lean}`e` goes to $`\infty`. It is meaningful for injective {lean}`e`, and continuous for an open
+embedding {lean}`e` into a Hausdorff space and a proper map {lean}`g`
+({forward}`TauCeti.continuous_onePointCollapse`). -/
 noncomputable def onePointCollapse (e : X → M) (g : X → V) : M → OnePoint V :=
   extend e (fun x ↦ (g x : OnePoint V)) fun _ ↦ ∞
 
@@ -72,14 +80,15 @@ theorem onePointCollapse_of_notMem_range {m : M} (hm : m ∉ range e) :
     onePointCollapse e g m = ∞ :=
   extend_apply' _ _ m hm
 
-/-- The collapse sends exactly the points outside the range of `e` to `∞`. -/
+/-- The collapse sends exactly the points outside the range of {lean}`e` to $`\infty`. -/
 theorem onePointCollapse_eq_infty_iff (he : Injective e) {m : M} :
     onePointCollapse e g m = ∞ ↔ m ∉ range e := by
   refine ⟨?_, onePointCollapse_of_notMem_range⟩
   rintro h ⟨x, rfl⟩
   simp [he] at h
 
-/-- The collapse sends `m` to the point `v` of `V` exactly when `m = e x` with `g x = v`. -/
+/-- The collapse sends {lean}`m` to the point {lean}`v` of {lean}`V` exactly when $`m = e(x)` with
+$`g(x) = v`. -/
 theorem onePointCollapse_eq_coe_iff (he : Injective e) {m : M} {v : V} :
     onePointCollapse e g m = v ↔ ∃ x, g x = v ∧ e x = m := by
   by_cases hm : m ∈ range e
@@ -88,8 +97,8 @@ theorem onePointCollapse_eq_coe_iff (he : Injective e) {m : M} {v : V} :
   · rw [onePointCollapse_of_notMem_range hm]
     exact ⟨fun h ↦ (coe_ne_infty v h.symm).elim, fun ⟨x, _, hx⟩ ↦ (hm ⟨x, hx⟩).elim⟩
 
-/-- For injective `e` and `g`, two points have the same image under the collapse exactly when they
-are equal or both lie outside the range of `e`. -/
+/-- For injective {lean}`e` and {lean}`g`, two points have the same image under the collapse exactly
+when they are equal or both lie outside the range of {lean}`e`. -/
 theorem onePointCollapse_eq_onePointCollapse_iff (he : Injective e) (hg : Injective g) {m n : M} :
     onePointCollapse e g m = onePointCollapse e g n ↔ m = n ∨ m ∉ range e ∧ n ∉ range e := by
   by_cases hm : m ∈ range e <;> by_cases hn : n ∈ range e
@@ -102,8 +111,8 @@ theorem onePointCollapse_eq_onePointCollapse_iff (he : Injective e) (hg : Inject
     simpa [he, hm] using fun h : m = e y ↦ hm ⟨y, h.symm⟩
   · simp [onePointCollapse_of_notMem_range, hm, hn]
 
-/-- The preimage under the collapse of a set `s` not containing `∞` is the image under `e` of the
-preimage of `s` under `g`. -/
+/-- The preimage under the collapse of a set {lean}`s` not containing $`\infty` is the image under
+{lean}`e` of the preimage of {lean}`s` under {lean}`g`. -/
 theorem preimage_onePointCollapse (he : Injective e) {s : Set (OnePoint V)} (hs : ∞ ∉ s) :
     onePointCollapse e g ⁻¹' s = e '' (g ⁻¹' ((↑) ⁻¹' s)) := by
   ext m
@@ -113,13 +122,14 @@ theorem preimage_onePointCollapse (he : Injective e) {s : Set (OnePoint V)} (hs 
   · simp only [mem_preimage, onePointCollapse_of_notMem_range hm, hs, false_iff]
     exact fun ⟨x, _, hx⟩ ↦ hm ⟨x, hx⟩
 
-/-- The range of `e` is the preimage under the collapse of the points of `V`. -/
+/-- The range of {lean}`e` is the preimage under the collapse of the points of {lean}`V`. -/
 theorem preimage_onePointCollapse_range_coe (he : Injective e) :
     onePointCollapse e g ⁻¹' range ((↑) : V → OnePoint V) = range e := by
   rw [preimage_onePointCollapse he (by simp), preimage_range, preimage_univ, image_univ]
 
-/-- Postcomposing the collapse along `e` and `g` with the extension `OnePoint.map φ` of a map
-`φ : V → W` is the collapse along `e` and `φ ∘ g`. -/
+/-- Postcomposing the collapse along {lean}`e` and {lean}`g` with the extension
+{lean}`OnePoint.map φ` of a map $`\varphi : V \to W` is the collapse along {lean}`e` and
+$`\varphi \circ g`. -/
 theorem map_onePointCollapse (he : Injective e) (φ : V → W) (m : M) :
     OnePoint.map φ (onePointCollapse e g m) = onePointCollapse e (φ ∘ g) m := by
   by_cases hm : m ∈ range e
@@ -127,9 +137,10 @@ theorem map_onePointCollapse (he : Injective e) (φ : V → W) (m : M) :
     simp [he]
   · simp [onePointCollapse_of_notMem_range hm]
 
-/-- **Naturality of the collapse.** If `k : M' → M` carries `e' : X' → M'` to `e` along `φ`,
-`k ∘ e' = e ∘ φ`, and pulls the range of `e` back into the range of `e'`, then the collapse along
-`e` and `g` after `k` is the collapse along `e'` and `g ∘ φ`. -/
+/-- *Naturality of the collapse.* If $`k : M' \to M` carries $`e' : X' \to M'` to {lean}`e` along
+{lean}`φ`, $`k \circ e' = e \circ \varphi`, and pulls the range of {lean}`e` back into the range of
+{lean}`e'`, then the collapse along {lean}`e` and {lean}`g` after {lean}`k` is the collapse along
+{lean}`e'` and $`g \circ \varphi`. -/
 theorem onePointCollapse_comp_of_comp_eq {X' M' : Type*} {e' : X' → M'} (he : Injective e)
     (he' : Injective e') {k : M' → M} {φ : X' → X} (hk : k ∘ e' = e ∘ φ)
     (hpre : k ⁻¹' range e ⊆ range e') :
@@ -142,22 +153,23 @@ theorem onePointCollapse_comp_of_comp_eq {X' M' : Type*} {e' : X' → M'} (he : 
   · rw [comp_apply, onePointCollapse_of_notMem_range hm,
       onePointCollapse_of_notMem_range fun hkm ↦ hm (hpre hkm)]
 
-/-- Reparametrizing the domain of `e` and `g` by a bijection does not change the collapse. -/
+/-- Reparametrizing the domain of {lean}`e` and {lean}`g` by a bijection does not change the
+collapse. -/
 theorem onePointCollapse_comp {Y : Type*} (he : Injective e) {φ : Y → X} (hφ : Bijective φ) :
     onePointCollapse (e ∘ φ) (g ∘ φ) = onePointCollapse e g :=
   (onePointCollapse_comp_of_comp_eq (k := id) he (he.comp hφ.1) rfl
     (hφ.2.range_comp e).superset).symm
 
-/-- **Transport of the collapse along a bijection of the target.** Following `e` by a bijection
-`ψ : M ≃ M'` precomposes the collapse along `e` and `g` with `ψ⁻¹`. -/
+/-- *Transport of the collapse along a bijection of the target.* Following {lean}`e` by a bijection
+$`\psi : M \simeq M'` precomposes the collapse along {lean}`e` and {lean}`g` with $`\psi^{-1}`. -/
 theorem onePointCollapse_equiv_comp {M' : Type*} (he : Injective e) (ψ : M ≃ M') :
     onePointCollapse (ψ ∘ e) g = onePointCollapse e g ∘ ψ.symm :=
   (onePointCollapse_comp_of_comp_eq (φ := id) he (ψ.injective.comp he)
     (funext fun x ↦ ψ.symm_apply_apply (e x))
     fun m ⟨x, hx⟩ ↦ ⟨x, by rw [comp_apply, hx, ψ.apply_symm_apply]⟩).symm
 
-/-- The collapse along the slices `x ↦ e (t, x)` of a map `e : T × X → M`, as a function of
-`(t, m)`, is the collapse of `T × M` along `(t, x) ↦ (t, e (t, x))`. -/
+/-- The collapse along the slices $`x \mapsto e (t, x)` of a map $`e : T \times X \to M`, as a
+function of $`(t, m)`, is the collapse of $`T \times M` along $`(t, x) \mapsto (t, e (t, x))`. -/
 theorem onePointCollapse_slice_eq {T : Type*} {e : T × X → M} {g : T × X → V}
     (he : Injective fun q : T × X ↦ (q.1, e q)) (p : T × M) :
     onePointCollapse (fun x ↦ e (p.1, x)) (fun x ↦ g (p.1, x)) p.2 =
@@ -176,8 +188,9 @@ theorem onePointCollapse_slice_eq {T : Type*} {e : T × X → M} {g : T × X →
 
 variable [TopologicalSpace X] [TopologicalSpace M] [TopologicalSpace V]
 
-/-- **Continuity of the collapse.** For an open embedding `e` into a Hausdorff space and a proper
-map `g`, the collapse of `M` onto `OnePoint V` along `e` and `g` is continuous. -/
+/-- *Continuity of the collapse.* For an open embedding {lean}`e` into a Hausdorff space and a
+proper map {lean}`g`, the collapse of {lean}`M` onto {lean}`OnePoint V` along {lean}`e` and
+{lean}`g` is continuous. -/
 theorem continuous_onePointCollapse [T2Space M] (he : IsOpenEmbedding e) (hg : IsProperMap g) :
     Continuous (onePointCollapse e g) := by
   refine continuous_def.2 fun s hs ↦ ?_
@@ -191,9 +204,10 @@ theorem continuous_onePointCollapse [T2Space M] (he : IsOpenEmbedding e) (hg : I
   · rw [preimage_onePointCollapse he.injective hinf]
     exact he.isOpenMap _ (((isOpen_iff_of_notMem hinf).1 hs).preimage hg.continuous)
 
-/-- **Continuity of a family of collapses.** If `(t, x) ↦ (t, e (t, x))` is an open embedding of
-`T × X` into the Hausdorff space `T × M` and `g` is proper, then the collapses along the slices
-`x ↦ e (t, x)` and `x ↦ g (t, x)` depend continuously on `(t, m)`. -/
+/-- *Continuity of a family of collapses.* If $`(t, x) \mapsto (t, e (t, x))` is an open embedding
+of $`T \times X` into the Hausdorff space $`T \times M` and {lean}`g` is proper, then the collapses
+along the slices $`x \mapsto e (t, x)` and $`x \mapsto g (t, x)` depend continuously on $`(t, m)`.
+-/
 theorem continuous_onePointCollapse_slice {T : Type*} [TopologicalSpace T] [T2Space T]
     [T2Space M] {e : T × X → M} {g : T × X → V}
     (he : IsOpenEmbedding fun q : T × X ↦ (q.1, e q)) (hg : IsProperMap g) :

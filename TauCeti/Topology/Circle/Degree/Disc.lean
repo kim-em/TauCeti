@@ -9,35 +9,40 @@ public import TauCeti.Topology.Circle.Degree
 public import TauCeti.Topology.Circle.Loop
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Topology.Circle.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of boundary direction maps of discs
 
-Let `f : ℂ → ℂ` have no zero on the circle of radius `r` about `c`. Its *boundary direction map*
-is the map `u : S¹ → S¹`, `u ζ = f (c + r ζ) / ‖f (c + r ζ)‖`, and the degree of its loop
-`u.toBasedLoop` is the number of times `f` winds around `0` along the circle. No differentiability
-is needed for this integer to make sense, and this file proves its basic properties for maps that
-are merely continuous. The direction maps are specified pointwise, so the statements apply to any
-construction of them.
+Let $`f : \mathbb{C} \to \mathbb{C}` have no zero on the circle of radius $`r` about $`c`. Its
+_boundary direction map_ is the map $`u : S^1 \to S^1`,
+$`u \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|`, and the degree of its loop
+{name (scope := "TauCeti.Topology.Circle.Loop")}`ContinuousMap.toBasedLoop` of $`u` is the number of
+times $`f` winds around $`0` along the circle. No differentiability is needed for this integer to
+make sense, and this file proves its basic properties for maps that are merely continuous. The
+direction maps are specified pointwise, so the statements apply to any construction of them.
 
-* The degree is invariant under homotopies avoiding `0`: the direction maps of the two ends of a
-  continuous family `F : [0, 1] × S¹ → ℂ` without zeros have the same degree
-  (`Circle.degree_toBasedLoop_eq_of_homotopy_div_norm`).
+* The degree is invariant under homotopies avoiding $`0`: the direction maps of the two ends of a
+  continuous family $`F : [0, 1] \times S^1 \to \mathbb{C}` without zeros have the same degree
+  ({forward}`Circle.degree_toBasedLoop_eq_of_homotopy_div_norm`).
 * It is unchanged by a perturbation smaller than the function, Rouché's principle: if
-  `‖f ζ - g ζ‖ < ‖g ζ‖` on the circle, the direction maps of `f` and `g` have the same degree
-  (`Circle.degree_toBasedLoop_eq_of_norm_sub_lt`).
-* It vanishes when `f` is continuous and has no zero on the whole closed disc, since contracting
+  $`\|f \zeta - g \zeta\| < \|g \zeta\|` on the circle, the direction maps of $`f` and $`g` have the
+  same degree ({forward}`Circle.degree_toBasedLoop_eq_of_norm_sub_lt`).
+* It vanishes when $`f` is continuous and has no zero on the whole closed disc, since contracting
   the disc to its centre is such a homotopy to a constant map
-  (`Circle.degree_toBasedLoop_eq_zero_of_forall_ne_zero`).
-* Consequently, if the degree is not zero then `f` has a zero in the open disc
-  (`Circle.exists_mem_ball_eq_zero_of_degree_toBasedLoop_ne_zero`).
+  ({forward}`Circle.degree_toBasedLoop_eq_zero_of_forall_ne_zero`).
+* Consequently, if the degree is not zero then $`f` has a zero in the open disc
+  ({forward}`Circle.exists_mem_ball_eq_zero_of_degree_toBasedLoop_ne_zero`).
 
-When `f ∘ circleMap c r` is `C¹`, the degree is the contour winding number of `f` along the circle
-(`TauCeti.Contour.windingNumber_comp_circleMap_eq_degree_toBasedLoop`).
+When $`f \circ \operatorname{circleMap}(c, r)` is $`C^1`, the degree is the contour winding number
+of $`f` along the circle
+({name (scope := "TauCeti.Analysis.Contour.Winding.Number.Degree")}`TauCeti.Contour.windingNumber_comp_circleMap_eq_degree_toBasedLoop`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.1.
 -/
 
 public section
@@ -48,9 +53,10 @@ open scoped unitInterval
 
 namespace Circle
 
-/-- **Homotopy invariance of the degree of direction maps.** Let `F : [0, 1] × S¹ → ℂ` be
-continuous and without zeros. Then the direction maps `ζ ↦ F (0, ζ) / ‖F (0, ζ)‖` and
-`ζ ↦ F (1, ζ) / ‖F (1, ζ)‖` of its two ends have the same degree. -/
+/-- *Homotopy invariance of the degree of direction maps.* Let
+$`F : [0, 1] \times S^1 \to \mathbb{C}` be continuous and without zeros. Then the direction maps
+$`\zeta \mapsto F (0, \zeta) / \|F (0, \zeta)\|` and
+$`\zeta \mapsto F (1, \zeta) / \|F (1, \zeta)\|` of its two ends have the same degree. -/
 theorem degree_toBasedLoop_eq_of_homotopy_div_norm (F : C(I × Circle, ℂ)) (hne : ∀ p, F p ≠ 0)
     {u₀ u₁ : C(Circle, Circle)} (h₀ : ∀ ζ, (u₀ ζ : ℂ) = F (0, ζ) / ‖F (0, ζ)‖)
     (h₁ : ∀ ζ, (u₁ ζ : ℂ) = F (1, ζ) / ‖F (1, ζ)‖) :
@@ -59,10 +65,11 @@ theorem degree_toBasedLoop_eq_of_homotopy_div_norm (F : C(I × Circle, ℂ)) (hn
     (fun _ ↦ hne _) (fun t ↦ by simp [h₀]) (fun t ↦ by simp [h₁])
     (fun s ↦ by simp [TauCeti.unitToCircle_zero, TauCeti.unitToCircle_one])
 
-/-- **Rouché's principle for direction maps (dog on a leash).** Let `u` and `v` be the direction
-maps `ζ ↦ f ζ / ‖f ζ‖` and `ζ ↦ g ζ / ‖g ζ‖` of two functions on the circle. If `f` stays closer to
-`g` than `g` is to the origin, `‖f ζ - g ζ‖ < ‖g ζ‖` for every `ζ`, then `u` and `v` have the same
-degree. -/
+/-- *Rouché's principle for direction maps (dog on a leash).* Let {lean}`u` and {lean}`v` be the
+direction maps $`\zeta \mapsto f \zeta / \|f \zeta\|` and $`\zeta \mapsto g \zeta / \|g \zeta\|` of
+two functions on the circle. If {lean}`f` stays closer to {lean}`g` than {lean}`g` is to the origin,
+$`\|f \zeta - g \zeta\| < \|g \zeta\|` for every $`\zeta`, then {lean}`u` and {lean}`v` have the
+same degree. -/
 theorem degree_toBasedLoop_eq_of_norm_sub_lt {f g : Circle → ℂ} {u v : C(Circle, Circle)}
     (hu : ∀ ζ, (u ζ : ℂ) = f ζ / ‖f ζ‖) (hv : ∀ ζ, (v ζ : ℂ) = g ζ / ‖g ζ‖)
     (h : ∀ ζ, ‖f ζ - g ζ‖ < ‖g ζ‖) : degree u.toBasedLoop = degree v.toBasedLoop :=
@@ -70,9 +77,9 @@ theorem degree_toBasedLoop_eq_of_norm_sub_lt {f g : Circle → ℂ} {u v : C(Cir
     (w := fun t ↦ g (TauCeti.unitToCircle t)) (fun _ ↦ by rw [ContinuousMap.toBasedLoop_apply, hu])
     (fun _ ↦ by rw [ContinuousMap.toBasedLoop_apply, hv]) fun _ ↦ h _
 
-/-- **A map without zeros on a closed disc has boundary degree zero.** If `f` is continuous and
-nonzero on the closed disc of radius `r ≥ 0` about `c`, its boundary direction map
-`u ζ = f (c + r ζ) / ‖f (c + r ζ)‖` has degree `0`. -/
+/-- *A map without zeros on a closed disc has boundary degree zero.* If {lean}`f` is continuous and
+nonzero on the closed disc of radius $`r \ge 0` about {lean}`c`, its boundary direction map
+$`u \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|` has degree $`0`. -/
 theorem degree_toBasedLoop_eq_zero_of_forall_ne_zero {f : ℂ → ℂ} {c : ℂ} {r : ℝ} (hr : 0 ≤ r)
     (hf : ContinuousOn f (Metric.closedBall c r))
     (hne : ∀ z ∈ Metric.closedBall c r, f z ≠ 0) {u : C(Circle, Circle)}
@@ -96,10 +103,10 @@ theorem degree_toBasedLoop_eq_zero_of_forall_ne_zero {f : ℂ → ℂ} {c : ℂ}
     fun t ↦ by rw [ContinuousMap.toBasedLoop_apply, ContinuousMap.const_apply, Path.refl_apply],
     degree_refl]
 
-/-- **A map of nonzero boundary degree has a zero in the disc.** If `f` is continuous on the
-closed disc of radius `r ≥ 0` about `c` and its boundary direction map
-`u ζ = f (c + r ζ) / ‖f (c + r ζ)‖` has nonzero degree, then `f` vanishes somewhere in the open
-disc. -/
+/-- *A map of nonzero boundary degree has a zero in the disc.* If {lean}`f` is continuous on the
+closed disc of radius $`r \ge 0` about {lean}`c` and its boundary direction map
+$`u \zeta = f (c + r \zeta) / \|f (c + r \zeta)\|` has nonzero degree, then {lean}`f` vanishes
+somewhere in the open disc. -/
 theorem exists_mem_ball_eq_zero_of_degree_toBasedLoop_ne_zero {f : ℂ → ℂ} {c : ℂ} {r : ℝ}
     (hr : 0 ≤ r) (hf : ContinuousOn f (Metric.closedBall c r)) {u : C(Circle, Circle)}
     (hu : ∀ ζ : Circle, (u ζ : ℂ) = f (c + r * ζ) / ‖f (c + r * ζ)‖)

@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Induction
 public import TauCeti.Topology.Homotopy.Extension.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending maps over a relative CW complex
 
-Let `C` be a relative CW complex with base `D`, and let `Y` be a space such that every map from
-the sphere `Sⁿ⁻¹` to `Y` is null-homotopic, for each `n` for which `C` has `n`-cells.  Then every
-map `D → Y` extends to a map `C → Y`, and more generally every map out of the skeleton
-`skeletonLT C k` extends over `C` when the condition holds for the cells of dimension at least
-`k`.
+Let $`C` be a relative CW complex with base $`D`, and let $`Y` be a space such that every map from
+the sphere $`S^{n-1}` to $`Y` is null-homotopic, for each $`n` for which $`C` has $`n`-cells. Then
+every map $`D \to Y` extends to a map $`C \to Y`, and more generally every map out of the skeleton
+$`\operatorname{skeletonLT}(C, k)` extends over $`C` when the condition holds for the cells of
+dimension at least $`k`.
 
-The extension is built skeleton by skeleton.  An `n`-cell is attached along the restriction of its
-characteristic map to the sphere, so a map on `skeletonLT C n` composed with that restriction is
-a map `Sⁿ⁻¹ → Y`.  It is null-homotopic by hypothesis, so it extends over the closed ball
-(`ContinuousMap.nullhomotopic_iff_exists_extension_closedBall`), and these extensions glue to a
-map on `skeletonLT C (n + 1)` (`TauCeti.exists_continuousMap_prod_skeletonLT_succ`).  The maps on
-the successive skeleta glue to a map on `C`
-(`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
+The extension is built skeleton by skeleton. An $`n`-cell is attached along the restriction of its
+characteristic map to the sphere, so a map on $`\operatorname{skeletonLT}(C, n)` composed with that
+restriction is a map $`S^{n-1} \to Y`. It is null-homotopic by hypothesis, so it extends over the
+closed ball ({name}`ContinuousMap.nullhomotopic_iff_exists_extension_closedBall`), and these
+extensions glue to a map on $`\operatorname{skeletonLT}(C, n + 1)`
+({name}`TauCeti.exists_continuousMap_prod_skeletonLT_succ`). The maps on the successive skeleta glue
+to a map on $`C` ({name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`).
 
-The spheres are those of the characteristic maps, the unit spheres of `Fin n → ℝ` with the sup
-norm.  For `n = 0` the sphere is empty and the closed ball is a point, so the hypothesis for
-`0`-cells says that `Y` is nonempty.  For path-connected `Y` the condition in dimension `n` is
-Hatcher's hypothesis `πₙ₋₁(Y) = 0`, stated through free null-homotopies of maps from the sphere.
+The spheres are those of the characteristic maps, the unit spheres of {forward_lean}`Fin n → ℝ` with
+the sup norm. For $`n = 0` the sphere is empty and the closed ball is a point, so the hypothesis for
+$`0`-cells says that $`Y` is nonempty. For path-connected $`Y` the condition in dimension $`n` is
+Hatcher's hypothesis $`\pi_{n-1}(Y) = 0`, stated through free null-homotopies of maps from the
+sphere.
 
 ## Main results
 
-* `TauCeti.exists_extension_skeletonLT_of_nullhomotopic`: maps out of `skeletonLT C k` extend over
-  `C` when maps to `Y` from the boundary spheres of the cells of dimension at least `k` are
-  null-homotopic.
-* `TauCeti.exists_extension_of_nullhomotopic`: the **extension lemma**, maps out of the base `D`
-  extend over `C`.
-* `TauCeti.exists_extension_of_contractibleSpace`: maps out of the base into a contractible space
-  extend over `C`.
+* {forward}`TauCeti.exists_extension_skeletonLT_of_nullhomotopic`: maps out of
+  $`\operatorname{skeletonLT}(C, k)` extend over $`C` when maps to $`Y` from the boundary spheres of
+  the cells of dimension at least $`k` are null-homotopic.
+* {forward}`TauCeti.exists_extension_of_nullhomotopic`: the *extension lemma*, maps out of the base
+  $`D` extend over $`C`.
+* {forward}`TauCeti.exists_extension_of_contractibleSpace`: maps out of the base into a contractible
+  space extend over $`C`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Lemma 4.7 (the extension lemma).
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter II, Section 3.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter II, Section 3.
 -/
 
 public section
@@ -64,8 +68,8 @@ section Seq
 
 variable {k : ℕ}
 
-/-- A map on `skeletonLT C n` extends over the closed `n`-cells when its compositions with the
-attaching maps of the `n`-cells are null-homotopic. -/
+/-- A map on {lean}`skeletonLT C n` extends over the closed {lean}`n`-cells when its compositions
+with the attaching maps of the {lean}`n`-cells are null-homotopic. -/
 private lemma exists_extension_skeletonLT_succ {n : ℕ}
     (h : Nonempty (cell C n) → ∀ g : C(sphere (0 : Fin n → ℝ) 1, Y), g.Nullhomotopic)
     (f : C(Unit × (skeletonLT C n : Set X), Y)) :
@@ -88,8 +92,9 @@ private lemma exists_extension_skeletonLT_succ {n : ℕ}
   exact ⟨F, hF⟩
 
 variable (k) in
-/-- The extensions of a map on `Unit × skeletonLT C k` over the successive skeleta
-`skeletonLT C (k + j)`, each obtained from the previous one by extending over the closed cells. -/
+/-- The extensions of a map on {lean}`Unit × skeletonLT C k` over the successive skeleta
+{lean}`skeletonLT C (k + j)`, each obtained from the previous one by extending over the closed
+cells. -/
 private def extensionSeq
     (h : ∀ n, k ≤ n → Nonempty (cell C n) → ∀ g : C(sphere (0 : Fin n → ℝ) 1, Y),
       g.Nullhomotopic)
@@ -113,8 +118,9 @@ private lemma extensionSeq_succ_apply
 
 end Seq
 
-/-- **Maps out of a skeleton extend over a relative CW complex** when, for every `n ≥ k` such that
-`C` has `n`-cells, every map from the unit sphere of `Fin n → ℝ` to `Y` is null-homotopic. -/
+/-- *Maps out of a skeleton extend over a relative CW complex* when, for every $`n \ge k` such that
+{lean}`C` has $`n`-cells, every map from the unit sphere of {forward_lean}`Fin n → ℝ` to {lean}`Y`
+is null-homotopic. -/
 theorem exists_extension_skeletonLT_of_nullhomotopic (k : ℕ)
     (h : ∀ n, k ≤ n → Nonempty (cell C n) → ∀ g : C(sphere (0 : Fin n → ℝ) 1, Y),
       g.Nullhomotopic)
@@ -125,9 +131,9 @@ theorem exists_extension_skeletonLT_of_nullhomotopic (k : ℕ)
     (extensionSeq k h (f.comp ⟨Prod.snd, continuous_snd⟩)) extensionSeq_succ_apply
   exact ⟨G.comp ⟨fun x ↦ ((), x), by fun_prop⟩, fun x ↦ hG 0 () x x.property⟩
 
-/-- **The extension lemma.**  Every map out of the base of a relative CW complex extends over the
-complex when, for every `n` such that `C` has `n`-cells, every map from the unit sphere of
-`Fin n → ℝ` to `Y` is null-homotopic. -/
+/-- *The extension lemma.*  Every map out of the base of a relative CW complex extends over the
+complex when, for every $`n` such that {lean}`C` has $`n`-cells, every map from the unit sphere of
+{forward_lean}`Fin n → ℝ` to {lean}`Y` is null-homotopic. -/
 theorem exists_extension_of_nullhomotopic
     (h : ∀ n, Nonempty (cell C n) → ∀ g : C(sphere (0 : Fin n → ℝ) 1, Y), g.Nullhomotopic)
     (f : C(D, Y)) :

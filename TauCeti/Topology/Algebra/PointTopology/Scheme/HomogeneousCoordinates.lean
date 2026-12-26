@@ -8,23 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.HomogeneousCoordinates
 public import TauCeti.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous coordinates along a continuous family of points
 
-Let `M` be a line bundle on a scheme `X` with global sections `s i`, and let `φ` be a family of
-points of `X` with values in a topological local ring `R` whose units form an open set,
-continuous at a parameter `w` for the point topology. Homogeneous coordinates of the points
-`φ z` are only defined up to a unit at each `z`, but whether a coordinate is a unit is not: `v z i`
-is a unit exactly when `φ z` lies in the locus where `s i` does not vanish, which is open. So a
-coordinate that is a unit at `w` stays a unit near `w`. For a topological field in which points
-are closed, such as `ℂ`, the units are open and "unit" means "nonzero".
+Let $`M` be a line bundle on a scheme $`X` with global sections $`s(i)`, and let $`\varphi` be a
+family of points of $`X` with values in a topological local ring $`R` whose units form an open set,
+continuous at a parameter $`w` for the point topology. Homogeneous coordinates of the points
+$`\varphi z` are only defined up to a unit at each $`z`, but whether a coordinate is a unit is not:
+$`v(z, i)` is a unit exactly when $`\varphi z` lies in the locus where $`s(i)` does not vanish,
+which is open. So a coordinate that is a unit at $`w` stays a unit near $`w`. For a topological
+field in which points are closed, such as $`\mathbb{C}`, the units are open and "unit" means
+"nonzero".
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.eventually_isUnit_of_isHomogeneousCoordinates`: a homogeneous
-  coordinate that is a unit at `w` is a unit near `w` along a family of points continuous at `w`,
-  for instance an analytic one, when the units of the ring of values form an open set.
+* {forward}`TauCeti.SchemePointTopology.eventually_isUnit_of_isHomogeneousCoordinates`: a
+  homogeneous coordinate that is a unit at $`w` is a unit near $`w` along a family of points
+  continuous at $`w`, for instance an analytic one, when the units of the ring of values form an
+  open set.
 -/
 
 public section
@@ -35,14 +40,15 @@ universe u
 
 namespace TauCeti.SchemePointTopology
 
-/-- **A unit homogeneous coordinate stays a unit along a continuous family.** Let `R` be a
-topological local ring whose units form an open set, let `φ` be a family of `R`-points of `X`
-continuous at `w` for the point topology (for instance a family analytic at `w`, by
-`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.continuousAt`), let `M` be a line bundle on `X`
-with global sections `s i`, and let `v z` be a vector of homogeneous coordinates of `φ z` for
-every `z`. If `v w i` is a unit, then `v z i` is a unit for all `z` near `w`. For a topological
-field in which points are closed the units are open and this says that a nonzero coordinate stays
-nonzero. -/
+/-- *A unit homogeneous coordinate stays a unit along a continuous family.* Let {lean}`R` be a
+topological local ring whose units form an open set, let {lean}`φ` be a family of {lean}`R`-points
+of {lean}`X` continuous at {lean}`w` for the point topology (for instance a family analytic at
+{lean}`w`, by
+{name (scope := "TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily")}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.continuousAt`),
+let {lean}`M` be a line bundle on {lean}`X` with global sections {lean}`s i`, and let $`v(z)` be a
+vector of homogeneous coordinates of $`\varphi z` for every $`z`. If {lean}`v w i` is a unit, then
+$`v(z, i)` is a unit for all $`z` near {lean}`w`. For a topological field in which points are closed
+the units are open and this says that a nonzero coordinate stays nonzero. -/
 theorem eventually_isUnit_of_isHomogeneousCoordinates {k R : Type u} [CommRing k] [CommRing R]
     [IsLocalRing R] [TopologicalSpace R] [Algebra k R] (hunits : IsOpen {r : R | IsUnit r})
     {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} {P : Type*} [TopologicalSpace P]

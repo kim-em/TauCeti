@@ -9,6 +9,8 @@ public import TauCeti.Topology.Constructible.Basic
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.NoetherianSpace
 
+set_option doc.verso true
+
 /-!
 # Constructible sets detected at closed points of Jacobson spaces
 
@@ -23,13 +25,13 @@ set can be checked just at its closed points. This permits arguments about ratio
 points of algebraic group orbits to control the whole topological image, including
 its nonclosed points.
 
-The Noetherian local-closedness argument uses `Topology.IsConstructible.dense_interior` in the
+The Noetherian local-closedness argument uses {name}`Topology.IsConstructible.dense_interior` in the
 closure of the set, and Mathlib's closed-point existence theorem for locally closed subsets of
 Jacobson spaces.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.c, locally closed orbits.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c, locally closed orbits.
 -/
 
 public section

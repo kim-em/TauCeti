@@ -8,22 +8,27 @@ module
 public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.Topology.Algebra.Quaternion.Unitary
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The third homotopy group of `SU(2)`
+# The third homotopy group of $`\operatorname{SU}(2)`
 
-`SU(2)` is the three-sphere, the unit sphere of the quaternions
-(`TauCeti.specialUnitaryGroupTwoHomeomorphSphere`). Transporting `π₃(S³) ≅ ℤ`
-(`TauCeti.homotopyGroupSphereQuaternionMulEquiv`) along this homeomorphism gives
-`π₃(SU(2)) ≅ ℤ` at every base point, and the homotopy groups of a product give
-`π₃(SU(2) × SU(2)) ≅ ℤ²`.
+$`\operatorname{SU}(2)` is the three-sphere, the unit sphere of the quaternions
+({name}`TauCeti.specialUnitaryGroupTwoHomeomorphSphere`). Transporting
+$`\pi_3(S^3) \cong \mathbb{Z}` ({name}`TauCeti.homotopyGroupSphereQuaternionMulEquiv`) along this
+homeomorphism gives $`\pi_3(\operatorname{SU}(2)) \cong \mathbb{Z}` at every base point, and the
+homotopy groups of a product give
+$`\pi_3(\operatorname{SU}(2) \times \operatorname{SU}(2)) \cong \mathbb{Z}^2`.
 
 ## Main definitions
 
-* `TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`:
-  `π₃(SU(2), g) ≅ ℤ` for every `g`.
-* `TauCeti.specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv`:
-  `π₃(SU(2) × SU(2), (g, h)) ≅ ℤ²` for all `g` and `h`.
+* {forward}`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`:
+  $`\pi_3(\operatorname{SU}(2), g) \cong \mathbb{Z}` for every $`g`.
+* {forward}`TauCeti.specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv`:
+  $`\pi_3(\operatorname{SU}(2) \times \operatorname{SU}(2), (g, h)) \cong \mathbb{Z}^2` for all $`g`
+  and $`h`.
 -/
 
 public section
@@ -32,17 +37,17 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **`π₃(SU(2)) ≅ ℤ`**, at every base point: `SU(2)` is the three-sphere, the unit sphere of the
-quaternions. -/
+/-- *$`\pi_3(\operatorname{SU}(2)) \cong \mathbb{Z}`*, at every base point: $`\operatorname{SU}(2)`
+is the three-sphere, the unit sphere of the quaternions. -/
 noncomputable def specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt
     (g : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     π_ 3 (Matrix.specialUnitaryGroup (Fin 2) ℂ) g ≃* Multiplicative ℤ :=
   (HomotopyGroup.homeomorphMulEquiv specialUnitaryGroupTwoHomeomorphSphere g).trans
     (homotopyGroupSphereQuaternionMulEquiv _)
 
-/-- The isomorphism `π₃(SU(2)) ≅ ℤ` transports a class to the unit quaternions along
-`TauCeti.specialUnitaryGroupTwoHomeomorphSphere` and applies
-`TauCeti.homotopyGroupSphereQuaternionMulEquiv`. -/
+/-- The isomorphism $`\pi_3(\operatorname{SU}(2)) \cong \mathbb{Z}` transports a class to the unit
+quaternions along {name}`TauCeti.specialUnitaryGroupTwoHomeomorphSphere` and applies
+{name}`TauCeti.homotopyGroupSphereQuaternionMulEquiv`. -/
 theorem specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt_apply
     (g : Matrix.specialUnitaryGroup (Fin 2) ℂ)
     (a : π_ 3 (Matrix.specialUnitaryGroup (Fin 2) ℂ) g) :
@@ -51,9 +56,10 @@ theorem specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt_apply
         (HomotopyGroup.homeomorphMulEquiv specialUnitaryGroupTwoHomeomorphSphere g a) :=
   (rfl)
 
-/-- **`π₃(SU(2) × SU(2)) ≅ ℤ²`**, at every base point: the homotopy groups of a product are the
-products of the homotopy groups of the factors (`HomotopyGroup.prodMulEquiv`), and each factor is
-identified with `ℤ` by `TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`. -/
+/-- *$`\pi_3(\operatorname{SU}(2) \times \operatorname{SU}(2)) \cong \mathbb{Z}^2`*, at every base
+point: the homotopy groups of a product are the products of the homotopy groups of the factors
+({name}`HomotopyGroup.prodMulEquiv`), and each factor is identified with $`\mathbb{Z}` by
+{name}`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt`. -/
 noncomputable def specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv
     (g h : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     π_ 3 (Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 2) ℂ) (g, h) ≃*
@@ -62,9 +68,9 @@ noncomputable def specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv
     ((specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt g).prodCongr
       (specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt h))
 
-/-- The isomorphism `π₃(SU(2) × SU(2)) ≅ ℤ²` is computed componentwise: split a class with
-`HomotopyGroup.prodMulEquiv` and apply
-`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt` to each component. -/
+/-- The isomorphism $`\pi_3(\operatorname{SU}(2) \times \operatorname{SU}(2)) \cong \mathbb{Z}^2` is
+computed componentwise: split a class with {name}`HomotopyGroup.prodMulEquiv` and apply
+{name}`TauCeti.specialUnitaryGroupTwoHomotopyGroupThreeMulEquivInt` to each component. -/
 theorem specialUnitaryGroupTwoProdHomotopyGroupThreeMulEquiv_apply
     (g h : Matrix.specialUnitaryGroup (Fin 2) ℂ)
     (a : π_ 3 (Matrix.specialUnitaryGroup (Fin 2) ℂ × Matrix.specialUnitaryGroup (Fin 2) ℂ)

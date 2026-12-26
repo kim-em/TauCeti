@@ -11,50 +11,57 @@ public import TauCeti.Topology.Compactness.SigmaCompact
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.SpecificLimits.HalfPowSucc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit metric for compact convergence
 
-Let `K` be a compact exhaustion of a topological space `X` and let `β` be a pseudometric space.
-For continuous maps `f g : C(X, β)` write `s_n(f, g) = sup_{x ∈ K n} dist (f x) (g x)`
-(`CompactExhaustion.stageDist`, zero when `K n` is empty) and
+Let $`K` be a compact exhaustion of a topological space $`X` and let $`\beta` be a pseudometric
+space. For continuous maps $`f g : C(X, \beta)` write `s_n(f, g) = sup_{x ∈ K n} dist (f x) (g x)`
+({forward}`CompactExhaustion.stageDist`, zero when `K n` is empty) and
 
-`d(f, g) = ∑_{n ≥ 0} 2^{-(n+1)} s_n(f, g) / (1 + s_n(f, g))`
+$`d(f, g) = \sum_{n \ge 0} 2^{-(n+1)} s_n(f, g) / (1 + s_n(f, g))`
 
-(`CompactExhaustion.compactConvergenceDist`). This file proves that `d` is a pseudometric, a
-metric when `β` is a metric space, and that it induces exactly Mathlib's uniformity of compact
-convergence on `C(X, β)` (`CompactExhaustion.hasBasis_uniformity_compactConvergenceDist`).
-Accordingly `CompactExhaustion.compactConvergencePseudoMetricSpace` and
-`CompactExhaustion.compactConvergenceMetricSpace` are pseudometric and metric space structures
-whose uniform structure is the native one. They are definitions, not instances: the uniformity
-of compact convergence is canonical, while `d` depends on the chosen exhaustion.
+({forward}`CompactExhaustion.compactConvergenceDist`). This file proves that $`d` is a pseudometric,
+a metric when $`\beta` is a metric space, and that it induces exactly Mathlib's uniformity of
+compact convergence on $`C(X, \beta)`
+({forward}`CompactExhaustion.hasBasis_uniformity_compactConvergenceDist`). Accordingly
+{forward}`CompactExhaustion.compactConvergencePseudoMetricSpace` and
+{forward}`CompactExhaustion.compactConvergenceMetricSpace` are pseudometric and metric space
+structures whose uniform structure is the native one. They are definitions, not instances: the
+uniformity of compact convergence is canonical, while $`d` depends on the chosen exhaustion.
 
-The comparison is quantitative. A bound `d(f, g) < 2^{-(n+1)} ε / (1 + ε)` forces
-`dist (f x) (g x) < ε` on `K n` (`CompactExhaustion.dist_lt_of_compactConvergenceDist_lt`), and
-conversely `dist (f x) (g x) ≤ δ` on `K N` forces `d(f, g) ≤ δ + 2^{-N}`
-(`CompactExhaustion.compactConvergenceDist_le_of_forall_dist_le`). Consequently convergence and
-the Cauchy property for `d` are those of compact convergence, restriction to a compact subset is
-uniformly continuous for `d`, and metrics built from two exhaustions are uniformly equivalent.
-Finally `d` is comparable with the variant using `min 1 s_n` in place of `s_n / (1 + s_n)`.
+The comparison is quantitative. A bound $`d(f, g) < 2^{-(n+1)} \varepsilon / (1 + \varepsilon)`
+forces $`\operatorname{dist}(f(x), g(x)) < \varepsilon` on `K n`
+({forward}`CompactExhaustion.dist_lt_of_compactConvergenceDist_lt`), and conversely
+$`\operatorname{dist}(f(x), g(x)) \le \delta` on `K N` forces $`d(f, g) \le \delta + 2^{-N}`
+({forward}`CompactExhaustion.compactConvergenceDist_le_of_forall_dist_le`). Consequently convergence
+and the Cauchy property for $`d` are those of compact convergence, restriction to a compact subset
+is uniformly continuous for $`d`, and metrics built from two exhaustions are uniformly equivalent.
+Finally $`d` is comparable with the variant using $`\min 1 s_n` in place of $`s_n / (1 + s_n)`.
 
 ## Main declarations
 
-* `CompactExhaustion.stageDist`: the sup-distance on the stage `K n`.
-* `CompactExhaustion.compactConvergenceDist`: the comparison distance `d`, with value given by
-  `CompactExhaustion.hasSum_compactConvergenceDist`.
-* `CompactExhaustion.hasBasis_uniformity_compactConvergenceDist`: the sets `{d < ε}`, `ε > 0`,
-  form a basis of the uniformity of compact convergence.
-* `CompactExhaustion.compactConvergencePseudoMetricSpace`,
-  `CompactExhaustion.compactConvergenceMetricSpace`: the corresponding (pseudo)metric structures.
-* `CompactExhaustion.tendsto_iff_compactConvergenceDist_tendsto_zero`,
-  `CompactExhaustion.cauchySeq_iff_compactConvergenceDist`: convergence and Cauchy sequences.
-* `CompactExhaustion.exists_pos_dist_restrict_lt`: uniform continuity of restriction to a compact
-  set, with values in Mathlib's sup metric on `C(C, β)`.
+* {forward}`CompactExhaustion.stageDist`: the sup-distance on the stage `K n`.
+* {forward}`CompactExhaustion.compactConvergenceDist`: the comparison distance $`d`, with value
+  given by {forward}`CompactExhaustion.hasSum_compactConvergenceDist`.
+* {forward}`CompactExhaustion.hasBasis_uniformity_compactConvergenceDist`: the sets `{d < ε}`,
+  $`\varepsilon > 0`, form a basis of the uniformity of compact convergence.
+* {forward}`CompactExhaustion.compactConvergencePseudoMetricSpace`,
+  {forward}`CompactExhaustion.compactConvergenceMetricSpace`: the corresponding (pseudo)metric
+  structures.
+* {forward}`CompactExhaustion.tendsto_iff_compactConvergenceDist_tendsto_zero`,
+  {forward}`CompactExhaustion.cauchySeq_iff_compactConvergenceDist`: convergence and Cauchy
+  sequences.
+* {forward}`CompactExhaustion.exists_pos_dist_restrict_lt`: uniform continuity of restriction to a
+  compact set, with values in Mathlib's sup metric on $`C(C, \beta)`.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, §11, equation (11.2).
-* J. B. Conway, *Functions of One Complex Variable I*, 2nd ed., §VII.1.
+* A. Rainer, _Advanced Complex Analysis_, §11, equation (11.2).
+* J. B. Conway, _Functions of One Complex Variable I_, 2nd ed., §VII.1.
 -/
 
 public section
@@ -67,8 +74,8 @@ variable {X β : Type*} [TopologicalSpace X] [PseudoMetricSpace β] (K : Compact
 
 /-! ### Sup-distances on the stages -/
 
-/-- The sup-distance `sup_{x ∈ K n} dist (f x) (g x)` of two continuous maps on the stage `K n`
-of a compact exhaustion; it is `0` when `K n` is empty. -/
+/-- The sup-distance `sup_{x ∈ K n} dist (f x) (g x)` of two continuous maps on the stage
+{lean}`K n` of a compact exhaustion; it is $`0` when {lean}`K n` is empty. -/
 noncomputable def stageDist (n : ℕ) (f g : C(X, β)) : ℝ :=
   ⨆ x : K n, dist (f x) (g x)
 
@@ -84,7 +91,7 @@ variable {K} {m n : ℕ} {f g h : C(X, β)}
 theorem stageDist_nonneg : 0 ≤ K.stageDist n f g :=
   Real.iSup_nonneg fun _ ↦ dist_nonneg
 
-/-- A map is at sup-distance `0` from itself. -/
+/-- A map is at sup-distance $`0` from itself. -/
 @[simp]
 theorem stageDist_self : K.stageDist n f f = 0 := by
   simp [stageDist]
@@ -98,13 +105,13 @@ theorem stageDist_triangle : K.stageDist n f h ≤ K.stageDist n f g + K.stageDi
   simp only [stageDist_eq_dist_restrict]
   exact dist_triangle _ _ _
 
-/-- The pointwise distance on `K n` is bounded by the sup-distance on `K n`. -/
+/-- The pointwise distance on {lean}`K n` is bounded by the sup-distance on {lean}`K n`. -/
 theorem dist_le_stageDist {x : X} (hx : x ∈ K n) : dist (f x) (g x) ≤ K.stageDist n f g := by
   rw [stageDist_eq_dist_restrict]
   exact ContinuousMap.dist_apply_le_dist (f := f.restrict (K n)) (g := g.restrict (K n)) ⟨x, hx⟩
 
-/-- For `0 ≤ δ`, the sup-distance on `K n` is at most `δ` exactly when every pointwise distance on
-`K n` is. -/
+/-- For $`0 \le \delta`, the sup-distance on {lean}`K n` is at most {lean}`δ` exactly when every
+pointwise distance on {lean}`K n` is. -/
 theorem stageDist_le_iff {δ : ℝ} (hδ : 0 ≤ δ) :
     K.stageDist n f g ≤ δ ↔ ∀ x ∈ K n, dist (f x) (g x) ≤ δ := by
   rw [stageDist_eq_dist_restrict, ContinuousMap.dist_le hδ]
@@ -125,8 +132,8 @@ theorem stageDist_const (hn : (K n).Nonempty) (a b : β) :
 open TauCeti (hasSum_half_pow_succ)
 
 variable (K) in
-/-- The comparison distance of compact convergence along the exhaustion `K`:
-`∑_{n ≥ 0} 2^{-(n+1)} s_n / (1 + s_n)` with `s_n = K.stageDist n f g`. -/
+/-- The comparison distance of compact convergence along the exhaustion {lean}`K`:
+$`\sum_{n \ge 0} 2^{-(n+1)} s_n / (1 + s_n)` with `s_n = K.stageDist n f g`. -/
 noncomputable def compactConvergenceDist (f g : C(X, β)) : ℝ :=
   ∑' n : ℕ, 2⁻¹ ^ (n + 1) * (K.stageDist n f g / (1 + K.stageDist n f g))
 
@@ -140,14 +147,14 @@ private theorem term_le (n : ℕ) :
   mul_le_of_le_one_right (by positivity) (TauCeti.div_one_add_le_one stageDist_nonneg)
 
 variable (K f g) in
-/-- The series defining `compactConvergenceDist` converges. -/
+/-- The series defining {name}`compactConvergenceDist` converges. -/
 theorem summable_compactConvergenceDist :
     Summable fun n : ℕ ↦ (2⁻¹ : ℝ) ^ (n + 1) * (K.stageDist n f g / (1 + K.stageDist n f g)) :=
   hasSum_half_pow_succ.summable.of_nonneg_of_le term_nonneg fun n ↦ by
     simpa only [one_div] using term_le n
 
 variable (K f g) in
-/-- The series defining `compactConvergenceDist` sums to the comparison distance. -/
+/-- The series defining {name}`compactConvergenceDist` sums to the comparison distance. -/
 theorem hasSum_compactConvergenceDist :
     HasSum (fun n : ℕ ↦ (2⁻¹ : ℝ) ^ (n + 1) * (K.stageDist n f g / (1 + K.stageDist n f g)))
       (K.compactConvergenceDist f g) :=
@@ -157,13 +164,13 @@ theorem hasSum_compactConvergenceDist :
 theorem compactConvergenceDist_nonneg : 0 ≤ K.compactConvergenceDist f g :=
   tsum_nonneg term_nonneg
 
-/-- The comparison distance is at most `1`. -/
+/-- The comparison distance is at most $`1`. -/
 theorem compactConvergenceDist_le_one : K.compactConvergenceDist f g ≤ 1 := by
   rw [← hasSum_half_pow_succ.tsum_eq]
   exact (summable_compactConvergenceDist K f g).tsum_le_tsum
     (fun n ↦ by simpa only [one_div] using term_le n) hasSum_half_pow_succ.summable
 
-/-- A map is at comparison distance `0` from itself. -/
+/-- A map is at comparison distance $`0` from itself. -/
 @[simp]
 theorem compactConvergenceDist_self : K.compactConvergenceDist f f = 0 := by
   simp [compactConvergenceDist]
@@ -173,7 +180,7 @@ theorem compactConvergenceDist_comm : K.compactConvergenceDist f g = K.compactCo
   by simp only [compactConvergenceDist, stageDist_comm]
 
 /-- The comparison distance satisfies the triangle inequality, termwise by the subadditivity of
-`t ↦ t / (1 + t)`. -/
+$`t \mapsto t / (1 + t)`. -/
 theorem compactConvergenceDist_triangle :
     K.compactConvergenceDist f h ≤ K.compactConvergenceDist f g + K.compactConvergenceDist g h := by
   rw [compactConvergenceDist, compactConvergenceDist, compactConvergenceDist,
@@ -193,8 +200,9 @@ theorem two_inv_pow_mul_le_compactConvergenceDist (n : ℕ) :
       K.compactConvergenceDist f g :=
   (summable_compactConvergenceDist K f g).le_tsum n fun j _ ↦ term_nonneg j
 
-/-- **Small distance forces uniform closeness on a stage.** If
-`d(f, g) < 2^{-(n+1)} ε / (1 + ε)` with `0 ≤ ε`, then `dist (f x) (g x) < ε` on `K n`. -/
+/-- *Small distance forces uniform closeness on a stage.* If
+$`d(f, g) < 2^{-(n+1)} \varepsilon / (1 + \varepsilon)` with $`0 \le \varepsilon`, then
+{lean}`dist (f x) (g x) < ε` on {lean}`K n`. -/
 theorem dist_lt_of_compactConvergenceDist_lt {ε : ℝ} (hε : 0 ≤ ε)
     (hd : K.compactConvergenceDist f g < 2⁻¹ ^ (n + 1) * (ε / (1 + ε))) {x : X} (hx : x ∈ K n) :
     dist (f x) (g x) < ε := by
@@ -203,8 +211,9 @@ theorem dist_lt_of_compactConvergenceDist_lt {ε : ℝ} (hε : 0 ≤ ε)
     TauCeti.div_one_add_lt_div_one_add_iff stageDist_nonneg hε] at h
   exact (dist_le_stageDist hx).trans_lt h
 
-/-- **Uniform closeness on a stage bounds the distance.** If `dist (f x) (g x) ≤ δ` on `K N`, then
-`d(f, g) ≤ δ + 2^{-N}`: the first `N` terms contribute at most `δ` and the tail at most `2^{-N}`. -/
+/-- *Uniform closeness on a stage bounds the distance.* If
+$`\operatorname{dist}(f(x), g(x)) \le \delta` on {lean}`K N`, then $`d(f, g) \le \delta + 2^{-N}`:
+the first {lean}`N` terms contribute at most {lean}`δ` and the tail at most $`2^{-N}`. -/
 theorem compactConvergenceDist_le_of_forall_dist_le {N : ℕ} {δ : ℝ} (hδ : 0 ≤ δ)
     (h : ∀ x ∈ K N, dist (f x) (g x) ≤ δ) :
     K.compactConvergenceDist f g ≤ δ + 2⁻¹ ^ N := by
@@ -232,7 +241,7 @@ theorem compactConvergenceDist_le_of_forall_dist_le {N : ℕ} {δ : ℝ} (hδ : 
         ring
 
 /-- The comparison distance vanishes exactly when the maps agree up to distance zero at every
-point; this uses that the stages cover `X`. -/
+point; this uses that the stages cover {lean}`X`. -/
 theorem compactConvergenceDist_eq_zero_iff :
     K.compactConvergenceDist f g = 0 ↔ ∀ x, dist (f x) (g x) = 0 := by
   refine ⟨fun hd x ↦ ?_, fun h ↦ ?_⟩
@@ -245,14 +254,14 @@ theorem compactConvergenceDist_eq_zero_iff :
     simp [compactConvergenceDist, hs]
 
 /-- If every stage is nonempty, the comparison distance of two constant maps is
-`dist a b / (1 + dist a b)`. -/
+{lean}`dist a b / (1 + dist a b)`. -/
 theorem compactConvergenceDist_const (hK : ∀ n, (K n).Nonempty) (a b : β) :
     K.compactConvergenceDist (ContinuousMap.const X a) (ContinuousMap.const X b) =
       dist a b / (1 + dist a b) := by
   simp only [compactConvergenceDist, stageDist_const (hK _)]
   rw [tsum_mul_right, ← one_div, hasSum_half_pow_succ.tsum_eq, one_mul]
 
-/-! ### Comparison with the `min 1 s_n` metric -/
+/-! ### Comparison with the $`\min 1 s_n` metric -/
 
 private theorem summable_min (f g : C(X, β)) :
     Summable fun n : ℕ ↦ (2⁻¹ : ℝ) ^ (n + 1) * min 1 (K.stageDist n f g) :=
@@ -260,13 +269,13 @@ private theorem summable_min (f g : C(X, β)) :
     (fun n ↦ mul_nonneg (by positivity) (le_min zero_le_one stageDist_nonneg))
     fun n ↦ by simpa only [one_div] using mul_le_of_le_one_right (by positivity) (min_le_left _ _)
 
-/-- The comparison distance is at most the series built from `min 1 s_n`. -/
+/-- The comparison distance is at most the series built from $`\min 1 s_n`. -/
 theorem compactConvergenceDist_le_tsum_min :
     K.compactConvergenceDist f g ≤ ∑' n : ℕ, (2⁻¹ : ℝ) ^ (n + 1) * min 1 (K.stageDist n f g) :=
   (summable_compactConvergenceDist K f g).tsum_le_tsum
     (fun _ ↦ by gcongr; exact TauCeti.div_one_add_le_min_one stageDist_nonneg) (summable_min f g)
 
-/-- The series built from `min 1 s_n` is at most twice the comparison distance. -/
+/-- The series built from $`\min 1 s_n` is at most twice the comparison distance. -/
 theorem tsum_min_le_two_mul_compactConvergenceDist :
     ∑' n : ℕ, (2⁻¹ : ℝ) ^ (n + 1) * min 1 (K.stageDist n f g) ≤
       2 * K.compactConvergenceDist f g := by
@@ -282,8 +291,8 @@ theorem tsum_min_le_two_mul_compactConvergenceDist :
 /-! ### The induced uniformity -/
 
 variable (K) in
-/-- **The comparison distance induces compact convergence.** The sets `{(f, g) | d(f, g) < ε}`,
-`ε > 0`, form a basis of the uniformity of compact convergence on `C(X, β)`. -/
+/-- *The comparison distance induces compact convergence.* The sets `{(f, g) | d(f, g) < ε}`,
+$`\varepsilon > 0`, form a basis of the uniformity of compact convergence on $`C(X, \beta)`. -/
 theorem hasBasis_uniformity_compactConvergenceDist :
     (𝓤 C(X, β)).HasBasis (fun ε : ℝ ↦ 0 < ε)
       fun ε ↦ {p | K.compactConvergenceDist p.1 p.2 < ε} := by
@@ -303,9 +312,9 @@ theorem uniformity_eq_iInf_compactConvergenceDist :
   (hasBasis_uniformity_compactConvergenceDist K).eq_biInf
 
 variable (K) in
-/-- The pseudometric space structure on `C(X, β)` given by the comparison distance of the compact
-exhaustion `K`. Its uniform structure is the uniformity of compact convergence. This is not an
-instance: the distance depends on `K`. -/
+/-- The pseudometric space structure on $`C(X, \beta)` given by the comparison distance of the
+compact exhaustion {lean}`K`. Its uniform structure is the uniformity of compact convergence. This
+is not an instance: the distance depends on {lean}`K`. -/
 @[instance_reducible]
 noncomputable def compactConvergencePseudoMetricSpace : PseudoMetricSpace C(X, β) where
   dist := K.compactConvergenceDist
@@ -353,7 +362,7 @@ theorem cauchySeq_iff_compactConvergenceDist {F : ℕ → C(X, β)} :
     CauchySeq F ↔ ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, K.compactConvergenceDist (F m) (F n) < ε :=
   (hasBasis_uniformity_compactConvergenceDist K).cauchySeq_iff
 
-/-- **Independence of the exhaustion.** The comparison distances of two compact exhaustions are
+/-- *Independence of the exhaustion.* The comparison distances of two compact exhaustions are
 uniformly equivalent. -/
 theorem exists_pos_compactConvergenceDist_lt_imp (L : CompactExhaustion X) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ f g : C(X, β), K.compactConvergenceDist f g < δ →
@@ -362,9 +371,9 @@ theorem exists_pos_compactConvergenceDist_lt_imp (L : CompactExhaustion X) {ε :
     ((hasBasis_uniformity_compactConvergenceDist L).mem_of_mem hε)
   exact ⟨δ, hδ, fun f g ↦ by simpa only [mem_ofPred_eq] using @h (f, g)⟩
 
-/-- **Restriction to a stage is uniformly continuous.** If `C ⊆ K n` is compact and
-`d(f, g) < 2^{-(n+1)} ε / (1 + ε)`, the restrictions of `f` and `g` to `C` are at distance less
-than `ε` in Mathlib's sup metric on `C(C, β)`. -/
+/-- *Restriction to a stage is uniformly continuous.* If {lean}`C ⊆ K n` is compact and
+$`d(f, g) < 2^{-(n+1)} \varepsilon / (1 + \varepsilon)`, the restrictions of {lean}`f` and {lean}`g`
+to {lean}`C` are at distance less than {lean}`ε` in Mathlib's sup metric on $`C(C, \beta)`. -/
 theorem dist_restrict_lt_of_compactConvergenceDist_lt {C : Set X} [CompactSpace C]
     (hC : C ⊆ K n) {ε : ℝ} (hε : 0 ≤ ε)
     (hd : K.compactConvergenceDist f g < 2⁻¹ ^ (n + 1) * (ε / (1 + ε))) :
@@ -378,8 +387,8 @@ theorem dist_restrict_lt_of_compactConvergenceDist_lt {C : Set X} [CompactSpace 
     dist_lt_of_compactConvergenceDist_lt hε hd (hC x.property)
 
 variable (K) in
-/-- **Restriction to a compact set is uniformly continuous** for the comparison distance, with
-values in Mathlib's sup metric on `C(C, β)`. -/
+/-- *Restriction to a compact set is uniformly continuous* for the comparison distance, with
+values in Mathlib's sup metric on $`C(C, \beta)`. -/
 theorem exists_pos_dist_restrict_lt (C : Set X) [CompactSpace C] {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ f g : C(X, β), K.compactConvergenceDist f g < δ →
       dist (f.restrict C) (g.restrict C) < ε := by
@@ -388,9 +397,9 @@ theorem exists_pos_dist_restrict_lt (C : Set X) [CompactSpace C] {ε : ℝ} (hε
     fun f g ↦ dist_restrict_lt_of_compactConvergenceDist_lt hn hε.le⟩
 
 variable (K) in
-/-- The metric space structure on `C(X, β)`, for a metric space `β`, given by the comparison
-distance of the compact exhaustion `K`. Its uniform structure is the uniformity of compact
-convergence. This is not an instance: the distance depends on `K`. -/
+/-- The metric space structure on $`C(X, \beta)`, for a metric space {lean}`β`, given by the
+comparison distance of the compact exhaustion {lean}`K`. Its uniform structure is the uniformity of
+compact convergence. This is not an instance: the distance depends on {lean}`K`. -/
 @[instance_reducible]
 noncomputable def compactConvergenceMetricSpace {β : Type*} [MetricSpace β] :
     MetricSpace C(X, β) where

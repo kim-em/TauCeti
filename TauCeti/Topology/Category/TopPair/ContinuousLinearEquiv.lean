@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pair of a topological module and its nonzero vectors
 
-A continuous linear equivalence `f : E ≃L[R] F` carries the nonzero vectors of `E` onto those of
-`F`, so it induces an isomorphism of pairs `(E, E ∖ {0}) ≅ (F, F ∖ {0})`
-(`ContinuousLinearEquiv.complZeroPairIso`). These pairs compute local homology and cohomology at
-the origin, and they are the fibres of the Thom pair of a vector bundle.
+A continuous linear equivalence $`f` from $`E` to $`F` carries the nonzero vectors of $`E` onto
+those of $`F`, so it induces an isomorphism of pairs
+$`(E, E \setminus \{0\}) \cong (F, F \setminus \{0\})`
+({forward}`ContinuousLinearEquiv.complZeroPairIso`). These pairs compute local homology and
+cohomology at the origin, and they are the fibres of the Thom pair of a vector bundle.
 
 ## Main definitions
 
-* `ContinuousLinearEquiv.complZeroPairIso`: the isomorphism of pairs
-  `(E, E ∖ {0}) ≅ (F, F ∖ {0})` induced by a continuous linear equivalence.
+* {forward}`ContinuousLinearEquiv.complZeroPairIso`: the isomorphism of pairs
+  $`(E, E \setminus \{0\}) \cong (F, F \setminus \{0\})` induced by a continuous linear equivalence.
 -/
 
 public section
@@ -40,8 +44,8 @@ theorem mapsTo_compl_zero (f : E ≃L[R] F) : Set.MapsTo f ({0}ᶜ : Set E) {0}�
   rw [Set.mem_compl_singleton_iff] at hx ⊢
   exact f.map_ne_zero_iff.2 hx
 
-/-- The isomorphism of pairs `(E, E ∖ {0}) ≅ (F, F ∖ {0})` induced by a continuous linear
-equivalence `f : E ≃L[R] F`. -/
+/-- The isomorphism of pairs $`(E, E \setminus \{0\}) \cong (F, F \setminus \{0\})` induced by a
+continuous linear equivalence {lean}`f : E ≃L[R] F`. -/
 def complZeroPairIso (f : E ≃L[R] F) :
     TopPair.ofSubset (X := TopCat.of E) ({0}ᶜ : Set E) ≅
       TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F) :=
@@ -61,8 +65,8 @@ theorem complZeroPairIso_inv_fst_apply (f : E ≃L[R] F) (y : F) :
   rw [complZeroPairIso, TopPair.ofSubsetIso_inv]
   exact TopPair.ofSubsetMap_fst_apply _ _ _
 
-/-- The map of pairs underlying `ContinuousLinearEquiv.complZeroPairIso f` is the map induced by
-`f` as a continuous linear map. -/
+/-- The map of pairs underlying {lean}`ContinuousLinearEquiv.complZeroPairIso f` is the map induced
+by {lean}`f` as a continuous linear map. -/
 theorem complZeroPairIso_hom (f : E ≃L[R] F) :
     f.complZeroPairIso.hom =
       TopPair.ofSubsetMap (TopCat.ofHom (ContinuousMap.ofClass (f : E →L[R] F)))
@@ -72,8 +76,8 @@ theorem complZeroPairIso_hom (f : E ≃L[R] F) :
     exact (f.complZeroPairIso_hom_fst_apply x).trans (TopPair.ofSubsetMap_fst_apply
       (TopCat.ofHom (ContinuousMap.ofClass (f : E →L[R] F))) f.mapsTo_compl_zero x).symm)
 
-/-- The inverse map of pairs underlying `ContinuousLinearEquiv.complZeroPairIso f` is the map
-induced by `f.symm` as a continuous linear map. -/
+/-- The inverse map of pairs underlying {lean}`ContinuousLinearEquiv.complZeroPairIso f` is the map
+induced by {lean}`f.symm` as a continuous linear map. -/
 theorem complZeroPairIso_inv (f : E ≃L[R] F) :
     f.complZeroPairIso.inv =
       TopPair.ofSubsetMap (TopCat.ofHom (ContinuousMap.ofClass (f.symm : F →L[R] E)))

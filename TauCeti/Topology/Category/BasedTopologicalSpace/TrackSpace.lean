@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.Category.BasedTopologicalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The track space of a based space
 
-The track space of a based space `Z` is the space `C(I, Z)` of tracks in `Z`, with the
-compact-open topology, based at the constant track at the basepoint. A based map `W → C(I, Z)`
-is the same as a homotopy of based maps `W → Z` relative to the basepoint, read off by evaluating
+The track space of a based space $`Z` is the space $`C(I, Z)` of tracks in $`Z`, with the
+compact-open topology, based at the constant track at the basepoint. A based map $`W \to C(I, Z)`
+is the same as a homotopy of based maps $`W \to Z` relative to the basepoint, read off by evaluating
 the tracks.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.trackSpace`: the track space.
-* `TauCeti.BasedTopologicalSpace.trackSpace.eval`: evaluation of tracks at a time, as a based map.
-* `TauCeti.BasedTopologicalSpace.trackSpace.homotopyRel`: a based map into the track space as a
-  homotopy relative to the basepoint between its evaluations at `0` and `1`.
+* {forward}`TauCeti.BasedTopologicalSpace.trackSpace`: the track space.
+* {forward}`TauCeti.BasedTopologicalSpace.trackSpace.eval`: evaluation of tracks at a time, as a
+  based map.
+* {forward}`TauCeti.BasedTopologicalSpace.trackSpace.homotopyRel`: a based map into the track space
+  as a homotopy relative to the basepoint between its evaluations at $`0` and $`1`.
 -/
 
 public section
@@ -34,9 +38,9 @@ open scoped unitInterval
 
 namespace TauCeti.BasedTopologicalSpace
 
-/-- The **track space** of a based space `Z`: the space `C(I, Z)` of tracks in `Z`, based at the
-constant track at the basepoint. A based map into it is a homotopy of based maps relative to the
-basepoint (`TauCeti.BasedTopologicalSpace.trackSpace.homotopyRel`). -/
+/-- The *track space* of a based space {lean}`Z`: the space $`C(I, Z)` of tracks in {lean}`Z`, based
+at the constant track at the basepoint. A based map into it is a homotopy of based maps relative to
+the basepoint ({forward}`TauCeti.BasedTopologicalSpace.trackSpace.homotopyRel`). -/
 abbrev trackSpace (Z : BasedTopologicalSpace.{u}) : BasedTopologicalSpace.{u} :=
   ⟨C(I, Z.carrier), .const _ Z.basepoint⟩
 
@@ -44,7 +48,7 @@ namespace trackSpace
 
 variable {W Z : BasedTopologicalSpace.{u}}
 
-/-- Evaluation of tracks at the time `t`, as a based map. -/
+/-- Evaluation of tracks at the time {lean}`t`, as a based map. -/
 def eval (t : I) : Hom (trackSpace Z) Z where
   toContinuousMap := ⟨fun γ ↦ γ t, continuous_eval_const t⟩
   map_basepoint := rfl
@@ -53,8 +57,9 @@ def eval (t : I) : Hom (trackSpace Z) Z where
 theorem eval_apply (t : I) (γ : C(I, Z.carrier)) : eval t γ = γ t :=
   (rfl)
 
-/-- A based map `e : W → trackSpace Z` is the homotopy `(t, w) ↦ e w t` relative to the basepoint,
-from the map `k₀` it gives at time `0` to the map `k₁` it gives at time `1`. -/
+/-- A based map $`e : W \to \operatorname{trackSpace}(Z)` is the homotopy $`(t, w) \mapsto e w t`
+relative to the basepoint, from the map {lean}`k₀` it gives at time $`0` to the map {lean}`k₁` it
+gives at time $`1`. -/
 def homotopyRel (e : Hom W (trackSpace Z)) {k₀ k₁ : Hom W Z} (h₀ : ∀ w, e w 0 = k₀ w)
     (h₁ : ∀ w, e w 1 = k₁ w) :
     k₀.toContinuousMap.HomotopyRel k₁.toContinuousMap {W.basepoint} where

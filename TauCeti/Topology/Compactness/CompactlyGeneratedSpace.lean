@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity out of the compactly generated topology
 
-Mathlib's `continuous_from_compactlyGenerated` shows that a map out of the compactly generated
-topology `TopologicalSpace.compactlyGenerated X` is continuous when its composites with the
-continuous maps from compact Hausdorff spaces are. Here we record the converse, giving the
-characterization `TauCeti.continuous_compactlyGenerated_iff`.
+Mathlib's {name}`continuous_from_compactlyGenerated` shows that a map out of the compactly generated
+topology {name}`TopologicalSpace.compactlyGenerated` on $`X` is continuous when its composites with
+the continuous maps from compact Hausdorff spaces are. Here we record the converse, giving the
+characterization {forward}`TauCeti.continuous_compactlyGenerated_iff`.
 -/
 
 public section

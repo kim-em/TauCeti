@@ -7,9 +7,12 @@ module
 
 public import TauCeti.CategoryTheory.Limits.Types.Pushouts
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open embeddings from pushouts and coproducts in `TopCat`
+# Open embeddings from pushouts and coproducts in {name}`TopCat`
 
 This file records the open embeddings produced by the two colimits used to attach cells.
 
@@ -22,27 +25,28 @@ This file records the open embeddings produced by the two colimits used to attac
     A' ──> B'
        g'
   ```
-  of `TopCat`, the map `g'` carries the complement of the range of `f` onto the complement of the
-  range of `f'` (`TauCeti.TopCat.image_compl_range_of_isPushout`), sends open subsets of that
-  complement to open subsets (`TauCeti.TopCat.isOpen_image_of_isPushout`), and so restricts to an
-  open embedding on it when the range of `f` is closed
-  (`TauCeti.TopCat.isOpenEmbedding_domRestrict_compl_range_of_isPushout`). The set-level facts
-  about pushouts of types transfer as well: the ranges of `g'` and `f'` meet exactly along the
-  image of `A` (`TauCeti.TopCat.range_inter_range_of_isPushout`), and away from that image the
-  pushout is the union of the images of the complements of the two attaching ranges
-  (`TauCeti.TopCat.compl_range_comp_eq_union_image_compl_ranges_of_isPushout`), which are
-  disjoint (`TauCeti.TopCat.disjoint_images_compl_ranges_of_isPushout`).
-* Coproducts: the injections of a colimit cofan in `TopCat` are open embeddings
-  (`TauCeti.TopCat.isOpenEmbedding_inj_of_isColimit`).
+  of {name}`TopCat`, the map $`g'` carries the complement of the range of $`f` onto the complement
+  of the range of $`f'` ({forward}`TauCeti.TopCat.image_compl_range_of_isPushout`), sends open
+  subsets of that complement to open subsets ({forward}`TauCeti.TopCat.isOpen_image_of_isPushout`),
+  and so restricts to an open embedding on it when the range of $`f` is closed
+  ({forward}`TauCeti.TopCat.isOpenEmbedding_domRestrict_compl_range_of_isPushout`). The set-level
+  facts about pushouts of types transfer as well: the ranges of $`g'` and $`f'` meet exactly along
+  the image of $`A` ({forward}`TauCeti.TopCat.range_inter_range_of_isPushout`), and away from that
+  image the pushout is the union of the images of the complements of the two attaching ranges
+  ({forward}`TauCeti.TopCat.compl_range_comp_eq_union_image_compl_ranges_of_isPushout`), which are
+  disjoint ({forward}`TauCeti.TopCat.disjoint_images_compl_ranges_of_isPushout`).
+* Coproducts: the injections of a colimit cofan in {name}`TopCat` are open embeddings
+  ({forward}`TauCeti.TopCat.isOpenEmbedding_inj_of_isColimit`).
 
-When `f` is a coproduct of boundary inclusions `∂𝔻 n ⟶ 𝔻 n`, the complement of its range is the
-union of the open disks, so these statements show that attaching cells embeds each open disk
-homeomorphically onto an open subset of the new space, away from the old one; see
-`TauCeti.Topology.CWComplex.Abstract.OpenCell`.
+When $`f` is a coproduct of boundary inclusions
+$`\partial\mathbb{D} n \longrightarrow \mathbb{D} n`, the complement of its range is the union of
+the open disks, so these statements show that attaching cells embeds each open disk homeomorphically
+onto an open subset of the new space, away from the old one; see
+{module -checked}`TauCeti.Topology.CWComplex.Abstract.OpenCell`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, on the topology of cell complexes.
 -/
 
@@ -58,8 +62,8 @@ section Pushout
 
 variable {A A' B B' : TopCat.{u}} {f : A ⟶ A'} {g : A ⟶ B} {f' : B ⟶ B'} {g' : A' ⟶ B'}
 
-/-- In a pushout square in `TopCat`, the map opposite to `f'` carries the complement of the range
-of `f` onto the complement of the range of `f'`. -/
+/-- In a pushout square in {name}`TopCat`, the map opposite to {lean}`f'` carries the complement of
+the range of {lean}`f` onto the complement of the range of {lean}`f'`. -/
 theorem image_compl_range_of_isPushout (sq : IsPushout g f f' g') :
     g' '' (Set.range f)ᶜ = (Set.range f')ᶜ :=
   Types.image_compl_range_of_isPushout ((forget TopCat).map_isPushout sq)
@@ -86,8 +90,8 @@ theorem compl_range_comp_eq_union_image_compl_ranges_of_isPushout
   Types.compl_range_comp_eq_union_image_compl_ranges_of_isPushout
     ((forget TopCat).map_isPushout sq)
 
-/-- In a pushout square in `TopCat`, the map opposite to `f'` sends open subsets of the complement
-of the range of `f` to open subsets. -/
+/-- In a pushout square in {name}`TopCat`, the map opposite to {lean}`f'` sends open subsets of the
+complement of the range of {lean}`f` to open subsets. -/
 theorem isOpen_image_of_isPushout (sq : IsPushout g f f' g') {W : Set A'} (hW : IsOpen W)
     (hWf : W ⊆ (Set.range f)ᶜ) : IsOpen (g' '' W) := by
   have hinj := Types.injOn_compl_range_of_isPushout ((forget TopCat).map_isPushout sq)
@@ -106,8 +110,8 @@ theorem isOpen_image_of_isPushout (sq : IsPushout g f f' g') {W : Set A'} (hW : 
     h₁, h₂, Set.compl_empty, isClosed_compl_iff]
   exact ⟨isClosed_univ, hW⟩
 
-/-- In a pushout square in `TopCat` where the range of `f` is closed, the map opposite to `f'`
-restricts to an open embedding on the complement of the range of `f`. -/
+/-- In a pushout square in {name}`TopCat` where the range of {lean}`f` is closed, the map opposite
+to {lean}`f'` restricts to an open embedding on the complement of the range of {lean}`f`. -/
 theorem isOpenEmbedding_domRestrict_compl_range_of_isPushout (sq : IsPushout g f f' g')
     (hf : IsClosed (Set.range f)) : IsOpenEmbedding ((Set.range f)ᶜ.domRestrict g') := by
   refine .of_continuous_injective_isOpenMap (g'.hom.continuous.comp continuous_subtypeVal)
@@ -124,7 +128,7 @@ section Coproduct
 
 variable {ι : Type w} {X : ι → TopCat.{u}} {c : Cofan X}
 
-/-- In `TopCat`, the injections of a colimit cofan are open embeddings. -/
+/-- In {name}`TopCat`, the injections of a colimit cofan are open embeddings. -/
 theorem isOpenEmbedding_inj_of_isColimit (hc : IsColimit c) (i : ι) :
     IsOpenEmbedding (c.inj i) := by
   have hc' := isColimitCofanMkObjOfIsColimit (forget TopCat) X c.inj hc

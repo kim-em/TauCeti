@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a bounded continuous function
 
-The exponential of a bounded continuous function with values in a complete normed `ℚ`-algebra
-is computed pointwise (`BoundedContinuousFunction.exp_apply`). This is the bounded continuous
-analogue of `Pi.coe_exp`.
+The exponential of a bounded continuous function with values in a complete normed
+$`\mathbb{Q}`-algebra is computed pointwise ({forward}`BoundedContinuousFunction.exp_apply`). This
+is the bounded continuous analogue of {name}`Pi.coe_exp`.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace BoundedContinuousFunction
 variable {α : Type*} [TopologicalSpace α]
 
 /-- The exponential of a bounded continuous function with values in a complete normed
-`ℚ`-algebra is computed pointwise. -/
+$`\mathbb{Q}`-algebra is computed pointwise. -/
 @[simp]
 theorem exp_apply {R : Type*} [NormedRing R] [NormedAlgebra ℚ R] [CompleteSpace R]
     (g : α →ᵇ R) (x : α) : exp g x = exp (g x) :=

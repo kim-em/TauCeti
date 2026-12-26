@@ -18,70 +18,79 @@ import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
 import TauCeti.Algebra.Order.BigOperators.Sum.TotalVariation
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.SoftMaximum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended separation matrices and the separation polytope
 
-The extended separation matrices (`TauCeti.IsSeparationMatrix`) compactify the families of times
-`τ : S → ℝ` modulo a common translation. This file maps them onto the polytope
+The extended separation matrices ({name}`TauCeti.IsSeparationMatrix`) compactify the families of
+times $`\tau : S \to \mathbb{R}` modulo a common translation. This file maps them onto the polytope
 
-`TauCeti.separationPolytope S = {x : S → ℝ | ∑ i, x i = 0, ∑ i, |x i| ≤ 2}`,
+$`\operatorname{separationPolytope}(S) = \{x : S \to \mathbb{R} \mid \sum_i x(i) = 0,\ \sum_i |x(i)| \le 2\}`,
 
-which for at least two indices is the root polytope of type `A`, the convex hull of the roots
-`e i - e j`, and shows that for at most three indices the map is a homeomorphism. For three
-indices the polytope is the hexagon `{x | ∑ i, x i = 0, |x i| ≤ 1}`
-(`TauCeti.mem_separationPolytope_iff_forall_abs_le_one`), with vertices the permutations of
-`(1, 0, -1)`; for two indices it is the segment from `(1, -1)` to `(-1, 1)`, and for one index it
-is a point. For the Euclidean quartic on `ℝ³`, the extended
-separation matrices of the three coordinates are the compactified space of trajectories from the
-critical point of index three at the origin to a vertex of the cube, of index zero
-(`TauCeti.Analysis.Calculus.Morse.Quartic.Compactification`). So that space is a hexagon, whose six
-edges are the strata of once-broken trajectories and whose six vertices are the twice-broken
-trajectories.
+which for at least two indices is the root polytope of type $`A`, the convex hull of the roots
+$`e_i - e_j`, and shows that for at most three indices the map is a homeomorphism. For three indices
+the polytope is the hexagon $`\{x \mid \sum_i x(i) = 0,\ |x(i)| \le 1\}`
+({forward}`TauCeti.mem_separationPolytope_iff_forall_abs_le_one`), with vertices the permutations of
+$`(1, 0, -1)`; for two indices it is the segment from $`(1, -1)` to $`(-1, 1)`, and for one index it
+is a point. For the Euclidean quartic on $`\mathbb{R}^3`, the extended separation matrices of the
+three coordinates are the compactified space of trajectories from the critical point of index three
+at the origin to a vertex of the cube, of index zero
+({module -checked}`TauCeti.Analysis.Calculus.Morse.Quartic.Compactification`). So that space is a
+hexagon, whose six edges are the strata of once-broken trajectories and whose six vertices are the
+twice-broken trajectories.
 
-**The map.** On a family of times `τ`, the map `TauCeti.separationPolytopeMap` is the difference
-`softmax τ - softmax (-τ)` of the weights `exp (τ i) / ∑ j, exp (τ j)`, which concentrate on the
-indices ahead of the others, and the weights `exp (-τ i) / ∑ j, exp (-τ j)`, which concentrate on
-the indices behind the others (`TauCeti.separationPolytopeMap_separationMatrix`). Both weights are
-expressions in the separations `τ j - τ i` alone,
+*The map.* On a family of times $`\tau`, the map {forward}`TauCeti.separationPolytopeMap` is the
+difference $`\operatorname{softmax}(\tau) - \operatorname{softmax}(-\tau)` of the weights
+$`\exp(\tau(i)) / \sum_j \exp(\tau(j))`, which concentrate on the indices ahead of the others, and
+the weights $`\exp(-\tau(i)) / \sum_j \exp(-\tau(j))`, which concentrate on the indices behind the
+others ({forward}`TauCeti.separationPolytopeMap_separationMatrix`). Both weights are expressions in
+the separations $`\tau j - \tau i` alone,
 
-`exp (τ i) / ∑ j, exp (τ j) = (∑ j, exp (τ j - τ i))⁻¹`,
+$`\exp(\tau(i)) / \sum_j \exp(\tau(j)) = \left(\sum_j \exp(\tau(j) - \tau(i))\right)^{-1}`,
 
-and in this form they extend continuously to all matrices `D : S → S → EReal`, with
-`exp (⊤) = ∞`, `exp (⊥) = 0` and `∞⁻¹ = 0`. The first weight of `i` is then positive exactly when
-no index is infinitely far ahead of `i`, that is, when `i` lies in the leading block of indices at
-finite separations; the second weight of `i` is positive exactly when `i` lies in the last block.
+and in this form they extend continuously to all matrices
+{forward_lean (ns := TauCeti)}`(D : S → S → EReal)`, with $`\exp (\top) = \infty`,
+$`\exp (\bot) = 0` and $`\infty^{-1} = 0`. The first weight of $`i` is then positive exactly when no
+index is infinitely far ahead of $`i`, that is, when $`i` lies in the leading block of indices at
+finite separations; the second weight of $`i` is positive exactly when $`i` lies in the last block.
 
-**The image.** The two families of weights each sum to one, so the map takes values in the polytope
-(`TauCeti.IsSeparationMatrix.separationPolytopeMap_mem`). A matrix lies in the interior part
-`∑ i, |x i| < 2` exactly when all its entries are finite, that is, when it is a separation matrix
-(`TauCeti.IsSeparationMatrix.sum_abs_separationPolytopeMap_lt_two_iff`). Otherwise the leading and
-the last block are disjoint, and the two weights have disjoint supports. On the separation matrices
-the map is the gradient of the convex function `τ ↦ log ∑ exp (τ j) + log ∑ exp (-τ j)`. It is
-injective (`TauCeti.separationMatrix_eq_of_separationPolytopeMap_eq`), because for positive `a` and
-`b` the product `(a - b) (log a - log b)` is nonnegative and vanishes only for `a = b`. It reaches
-every point of the interior part (`TauCeti.exists_separationPolytopeMap_separationMatrix_eq`), at a
-minimum of this function minus a linear form. By compactness and density the extended separation
-matrices then map onto the whole polytope
-(`TauCeti.image_separationPolytopeMap_setOf_isSeparationMatrix`), for any finite `S`.
+*The image.* The two families of weights each sum to one, so the map takes values in the polytope
+({forward}`TauCeti.IsSeparationMatrix.separationPolytopeMap_mem`). A matrix lies in the interior
+part $`\sum_i |x(i)| < 2` exactly when all its entries are finite, that is, when it is a separation
+matrix ({forward}`TauCeti.IsSeparationMatrix.sum_abs_separationPolytopeMap_lt_two_iff`). Otherwise
+the leading and the last block are disjoint, and the two weights have disjoint supports. On the
+separation matrices the map is the gradient of the convex function
+$`\tau \mapsto \log \sum_j \exp(\tau(j)) + \log \sum_j \exp(-\tau(j))`. It is injective
+({forward}`TauCeti.separationMatrix_eq_of_separationPolytopeMap_eq`), because for positive $`a` and
+$`b` the product $`(a - b)(\log a - \log b)` is nonnegative and vanishes only for $`a = b`. It
+reaches every point of the interior part
+({forward}`TauCeti.exists_separationPolytopeMap_separationMatrix_eq`), at a minimum of this function
+minus a linear form. By compactness and density the extended separation matrices then map onto the
+whole polytope ({forward}`TauCeti.image_separationPolytopeMap_setOf_isSeparationMatrix`), for any
+finite $`S`.
 
-Since `log ∑ exp (τ i) + log ∑ exp (-τ j) = log ∑ exp (τ i - τ j)`, the sum over all pairs `i, j`,
-the map on the separation matrices is the algebraic moment map of the configuration of the roots
-`e i - e j` of type `A`, whose convex hull is the separation polytope. That such a moment map is a
-bijection onto the relative interior of the convex hull, by strict convexity and by minimising
-the potential minus a linear form, is the classical moment map theorem (Birch's theorem); the
-proofs here follow that argument. See Fulton, §4.2, and Sottile.
+Since
+$`\log \sum_i \exp(\tau(i)) + \log \sum_j \exp(-\tau(j)) = \log \sum_{i, j} \exp(\tau(i) - \tau(j))`,
+the sum over all pairs $`i, j`, the map on the separation matrices is the algebraic moment map of
+the configuration of the roots $`e_i - e_j` of type $`A`, whose convex hull is the separation
+polytope. That such a moment map is a bijection onto the relative interior of the convex hull, by
+strict convexity and by minimising the potential minus a linear form, is the classical moment map
+theorem (Birch's theorem); the proofs here follow that argument. See Fulton, §4.2, and Sottile.
 
-**At most three indices.** On the boundary the map determines the two weights, as the positive and
-the negative part of its value. The weights determine the separations within the leading block and
-within the last block, and every other entry is `⊤` or `⊥`, unless two distinct indices lie in
-neither block. That needs at least four indices. So for at most three indices the map is injective
-on the extended separation matrices (`TauCeti.injOn_separationPolytopeMap`), and it is a
-homeomorphism onto the polytope (`TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`). Its
-faces are labelled by the strata: `x i = 1` exactly when `i` is alone and infinitely far ahead of
-the other indices (`TauCeti.IsSeparationMatrix.separationPolytopeMap_apply_eq_one_iff`), and
-`x i = -1` exactly when it is alone and infinitely far behind them
-(`TauCeti.IsSeparationMatrix.separationPolytopeMap_apply_eq_neg_one_iff`).
+*At most three indices.* On the boundary the map determines the two weights, as the positive and the
+negative part of its value. The weights determine the separations within the leading block and
+within the last block, and every other entry is {lean}`(⊤ : EReal)` or {lean}`(⊥ : EReal)`, unless
+two distinct indices lie in neither block. That needs at least four indices. So for at most three
+indices the map is injective on the extended separation matrices
+({forward}`TauCeti.injOn_separationPolytopeMap`), and it is a homeomorphism onto the polytope
+({forward}`TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`). Its faces are labelled by the
+strata: $`x(i) = 1` exactly when $`i` is alone and infinitely far ahead of the other indices
+({forward}`TauCeti.IsSeparationMatrix.separationPolytopeMap_apply_eq_one_iff`), and $`x(i) = -1`
+exactly when it is alone and infinitely far behind them
+({forward}`TauCeti.IsSeparationMatrix.separationPolytopeMap_apply_eq_neg_one_iff`).
 
 For four indices the map is not injective: when one index is infinitely far ahead of two
 indices at a finite separation, which are infinitely far ahead of the fourth, the separation of
@@ -89,21 +98,22 @@ the middle pair does not enter.
 
 ## Main definitions
 
-* `TauCeti.separationPolytope S`: the polytope `∑ i, x i = 0`, `∑ i, |x i| ≤ 2`, which for at
-  least two indices is the root polytope of type `A`.
-* `TauCeti.separationPolytopeMap`: the map from the matrices `S → S → EReal` to `S → ℝ`.
-* `TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`: for at most three indices, the
+* {forward}`TauCeti.separationPolytope` of $`S`: the polytope $`\sum_i x(i) = 0`,
+  $`\sum_i |x(i)| \le 2`, which for at least two indices is the root polytope of type $`A`.
+* {forward}`TauCeti.separationPolytopeMap`: the map from the matrices {forward_lean}`S → S → EReal`
+  to $`S \to \mathbb{R}`.
+* {forward}`TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`: for at most three indices, the
   extended separation matrices are homeomorphic to the polytope.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (the compactified moduli spaces of broken trajectories,
-  whose codimension-`k` strata have `k` breaks).
-* W. Fulton, *Introduction to toric varieties*, Ann. of Math. Stud. 131, Princeton Univ. Press,
+  whose codimension-$`k` strata have $`k` breaks).
+* W. Fulton, _Introduction to toric varieties_, Ann. of Math. Stud. 131, Princeton Univ. Press,
   1993, §4.2 (the moment map, a homeomorphism from the nonnegative part of a toric variety onto
   its polytope).
-* F. Sottile, *Toric ideals, real toric varieties, and the moment map*, in Topics in algebraic
+* F. Sottile, _Toric ideals, real toric varieties, and the moment map_, in Topics in algebraic
   geometry and geometric modeling, Contemp. Math. 334, Amer. Math. Soc., 2003, 225–240 (the
   algebraic moment map and Birch's theorem).
 -/
@@ -122,12 +132,12 @@ variable {S : Type*} [Fintype S]
 /-! ### The polytope -/
 
 variable (S) in
-/-- The **separation polytope**: the vectors `x : S → ℝ` with `∑ i, x i = 0` and
-`∑ i, |x i| ≤ 2`. For at least two indices it is the root polytope of type `A`, the convex hull
-of the roots `e i - e j` for `i ≠ j`; for at most one index it is the single point `0`, while
-there are no roots. For three indices it is the hexagon `|x i| ≤ 1`
-(`TauCeti.mem_separationPolytope_iff_forall_abs_le_one`), and it is the image of the extended
-separation matrices on `S` under `TauCeti.separationPolytopeMap`. -/
+/-- The *separation polytope*: the vectors $`x : S \to \mathbb{R}` with $`\sum_i x(i) = 0` and
+$`\sum_i |x(i)| \le 2`. For at least two indices it is the root polytope of type $`A`, the convex
+hull of the roots $`e_i - e_j` for $`i \ne j`; for at most one index it is the single point $`0`,
+while there are no roots. For three indices it is the hexagon $`|x i| \le 1`
+({forward}`TauCeti.mem_separationPolytope_iff_forall_abs_le_one`), and it is the image of the
+extended separation matrices on {lean}`S` under {forward}`TauCeti.separationPolytopeMap`. -/
 def separationPolytope : Set (S → ℝ) := {x | ∑ i, x i = 0 ∧ ∑ i, |x i| ≤ 2}
 
 @[simp]
@@ -135,8 +145,8 @@ theorem mem_separationPolytope_iff {x : S → ℝ} :
     x ∈ separationPolytope S ↔ ∑ i, x i = 0 ∧ ∑ i, |x i| ≤ 2 :=
   Iff.rfl
 
-/-- **For at most three indices the separation polytope is the hexagon** `|x i| ≤ 1` in the plane
-`∑ i, x i = 0`. -/
+/-- *For at most three indices the separation polytope is the hexagon* $`|x i| \le 1` in the plane
+{lean}`∑ i, x i = 0`. -/
 theorem mem_separationPolytope_iff_forall_abs_le_one (hS : Fintype.card S ≤ 3) {x : S → ℝ} :
     x ∈ separationPolytope S ↔ ∑ i, x i = 0 ∧ ∀ i, |x i| ≤ 1 := by
   classical
@@ -181,10 +191,10 @@ theorem mem_separationPolytope_iff_forall_abs_le_one (hS : Fintype.card S ≤ 3)
 
 /-! ### The weights of the leading and the last block -/
 
-/-- The weight `(∑ j, exp (D j i))⁻¹` of `i` in the leading block. -/
+/-- The weight $`\left(\sum_j \exp(D(j, i))\right)^{-1}` of {lean}`i` in the leading block. -/
 private def headWeight (D : S → S → EReal) (i : S) : ℝ≥0∞ := (∑ j, EReal.exp (D j i))⁻¹
 
-/-- The weight `(∑ j, exp (D i j))⁻¹` of `i` in the last block. -/
+/-- The weight $`\left(\sum_j \exp(D(i, j))\right)^{-1}` of {lean}`i` in the last block. -/
 private def tailWeight (D : S → S → EReal) (i : S) : ℝ≥0∞ := (∑ j, EReal.exp (D i j))⁻¹
 
 private theorem tailWeight_eq_headWeight (D : S → S → EReal) (i : S) :
@@ -315,16 +325,17 @@ end IsSeparationMatrix
 
 /-! ### The map -/
 
-/-- The **separation polytope map**: the matrix `D : S → S → EReal` goes to the difference of the
-weights `(∑ j, exp (D j i))⁻¹` and `(∑ j, exp (D i j))⁻¹`, computed in `ℝ≥0∞`. On the separation
-matrix of a family `τ` it is `softmax τ - softmax (-τ)`
-(`TauCeti.separationPolytopeMap_separationMatrix`), and for at most three indices it is a
-homeomorphism from the extended separation matrices onto `TauCeti.separationPolytope S`
-(`TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`). -/
+/-- The *separation polytope map*: the matrix {lean}`D : S → S → EReal` goes to the difference of
+the weights $`\left(\sum_j \exp(D(j, i))\right)^{-1}` and $`\left(\sum_j \exp(D(i, j))\right)^{-1}`,
+computed in $`\mathbb{R}\ge0\infty`. On the separation matrix of a family $`\tau` it is
+$`\operatorname{softmax}(\tau) - \operatorname{softmax}(-\tau)`
+({forward}`TauCeti.separationPolytopeMap_separationMatrix`), and for at most three indices it is a
+homeomorphism from the extended separation matrices onto {lean}`TauCeti.separationPolytope S`
+({forward}`TauCeti.isSeparationMatrixHomeomorphSeparationPolytope`). -/
 def separationPolytopeMap (D : S → S → EReal) : S → ℝ := fun i ↦
   ((∑ j, EReal.exp (D j i))⁻¹).toReal - ((∑ j, EReal.exp (D i j))⁻¹).toReal
 
-/-- The defining formula of the map, with the weights computed in `ℝ≥0∞`. -/
+/-- The defining formula of the map, with the weights computed in $`\mathbb{R}\ge0\infty`. -/
 theorem separationPolytopeMap_apply (D : S → S → EReal) (i : S) :
     separationPolytopeMap D i =
       ((∑ j, EReal.exp (D j i))⁻¹).toReal - ((∑ j, EReal.exp (D i j))⁻¹).toReal :=
@@ -334,8 +345,8 @@ private theorem separationPolytopeMap_eq (D : S → S → EReal) (i : S) :
     separationPolytopeMap D i = (headWeight D i).toReal - (tailWeight D i).toReal :=
   rfl
 
-/-- On a separation matrix the map is `softmax τ - softmax (-τ)`, the gradient of
-`τ ↦ log ∑ exp (τ j) + log ∑ exp (-τ j)`. -/
+/-- On a separation matrix the map is {lean}`softmax τ - softmax (-τ)`, the gradient of
+$`\tau \mapsto \log \sum_j \exp(\tau(j)) + \log \sum_j \exp(-\tau(j))`. -/
 @[simp]
 theorem separationPolytopeMap_separationMatrix (τ : S → ℝ) :
     separationPolytopeMap (separationMatrix τ) = softmax τ - softmax (-τ) := by
@@ -382,8 +393,8 @@ theorem separationPolytopeMap_mem : separationPolytopeMap D ∈ separationPolyto
             exact abs_sub_le_iff.2 ⟨by linarith, by linarith⟩
       _ = 2 := hD.sum_toReal_headWeight_add_tailWeight
 
-/-- **The interior part of the polytope** is the image of the separation matrices: the value of
-the map satisfies `∑ i, |x i| < 2` exactly when every entry of `D` is finite. -/
+/-- *The interior part of the polytope* is the image of the separation matrices: the value of
+the map satisfies $`\sum_i |x(i)| < 2` exactly when every entry of {lean}`D` is finite. -/
 theorem sum_abs_separationPolytopeMap_lt_two_iff :
     ∑ i, |separationPolytopeMap D i| < 2 ↔ ∀ i j, D i j ≠ ⊤ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -410,8 +421,9 @@ theorem sum_abs_separationPolytopeMap_lt_two_iff :
             exact abs_sub_lt_iff.2 ⟨by linarith [ht i], by linarith [hh i]⟩
       _ = 2 := hD.sum_toReal_headWeight_add_tailWeight
 
-/-- **The faces `x i = 1` of the polytope**: when `S` has an index other than `i`, the value of
-the map at `i` is `1` exactly when `i` is infinitely far ahead of every other index. -/
+/-- *The faces $`x(i) = 1` of the polytope*: when {lean}`S` has an index other than {lean}`i`, the
+value of the map at {lean}`i` is $`1` exactly when {lean}`i` is infinitely far ahead of every other
+index. -/
 theorem separationPolytopeMap_apply_eq_one_iff {i : S} (hi : ∃ j, j ≠ i) :
     separationPolytopeMap D i = 1 ↔ ∀ j, j ≠ i → D i j = ⊤ := by
   classical
@@ -439,8 +451,8 @@ theorem separationPolytopeMap_apply_eq_one_iff {i : S} (hi : ∃ j, j ≠ i) :
     rw [separationPolytopeMap_eq, hhead, htail]
     simp
 
-/-- The value of the map at `i` is `-1` exactly when `i` is infinitely far behind every other
-index, when `S` has an index other than `i`. -/
+/-- The value of the map at {lean}`i` is $`-1` exactly when {lean}`i` is infinitely far behind every
+other index, when {lean}`S` has an index other than {lean}`i`. -/
 theorem separationPolytopeMap_apply_eq_neg_one_iff {i : S} (hi : ∃ j, j ≠ i) :
     separationPolytopeMap D i = -1 ↔ ∀ j, j ≠ i → D j i = ⊤ := by
   rw [← hD.transpose.separationPolytopeMap_apply_eq_one_iff hi,
@@ -464,8 +476,8 @@ end IsSeparationMatrix
 
 /-! ### The separation matrices -/
 
-/-- **The map is injective on the separation matrices**: two separation matrices with the same
-value of `TauCeti.separationPolytopeMap` are equal. -/
+/-- *The map is injective on the separation matrices*: two separation matrices with the same
+value of {name}`TauCeti.separationPolytopeMap` are equal. -/
 theorem separationMatrix_eq_of_separationPolytopeMap_eq {τ τ' : S → ℝ}
     (h : separationPolytopeMap (separationMatrix τ) = separationPolytopeMap (separationMatrix τ')) :
     separationMatrix τ = separationMatrix τ' := by
@@ -518,11 +530,13 @@ theorem separationMatrix_eq_of_separationPolytopeMap_eq {τ τ' : S → ℝ}
   simp only [separationMatrix_apply, EReal.coe_eq_coe_iff]
   linarith [hτ i, hτ j]
 
-/-- The function `τ ↦ log ∑ exp (τ j) + log ∑ exp (-τ j) - ∑ j, x j * τ j + (τ i₀)²`. Without the
-last term, its critical points are the `τ` with `softmax τ - softmax (-τ) = x`, and for `∑ x = 0`
-it is invariant under adding a constant to `τ`. For `∑ x = 0`, the term `(τ i₀)²` makes the
-critical points exactly those `τ` with `softmax τ - softmax (-τ) = x` and `τ i₀ = 0`; if moreover
-`∑ |x| < 2`, the potential is coercive. -/
+/-- The function
+$`\tau \mapsto \log \sum_j \exp(\tau(j)) + \log \sum_j \exp(-\tau(j)) - \sum_j x(j) \tau(j) + (\tau(i_0))^2`.
+Without the last term, its critical points are the {lean}`τ` with
+{lean}`softmax τ - softmax (-τ) = x`, and for $`\sum x = 0` it is invariant under adding a constant
+to {lean}`τ`. For $`\sum x = 0`, the term $`(\tau i_0)^2` makes the critical points exactly those
+{lean}`τ` with {lean}`softmax τ - softmax (-τ) = x` and {lean}`τ i₀ = 0`; if moreover
+$`\sum |x| < 2`, the potential is coercive. -/
 private def polytopePotential (x : S → ℝ) (i₀ : S) (τ : S → ℝ) : ℝ :=
   Real.log (∑ j, Real.exp (τ j)) + Real.log (∑ j, Real.exp (-τ j)) - ∑ j, x j * τ j + τ i₀ ^ 2
 
@@ -535,8 +549,8 @@ private theorem continuous_polytopePotential [Nonempty S] (x : S → ℝ) (i₀ 
   · exact continuous_finsetSum _ fun j _ ↦ Real.continuous_exp.comp (continuous_apply j).neg
   · exact continuous_finsetSum _ fun j _ ↦ continuous_const.mul (continuous_apply j)
 
-/-- The potential is at least `(1 - ∑ i, |x i| / 2)` times the spread `τ a - τ b` of `τ`, plus
-`(τ i₀)²`. -/
+/-- The potential is at least {lean}`(1 - ∑ i, |x i| / 2)` times the spread $`\tau a - \tau b` of
+{lean}`τ`, plus $`(\tau i_0)^2`. -/
 private theorem le_polytopePotential [Nonempty S] {x : S → ℝ} (hx : ∑ i, x i = 0) (i₀ : S)
     (τ : S → ℝ) : ∃ a b, (1 - (∑ i, |x i|) / 2) * (τ a - τ b) + τ i₀ ^ 2 ≤
       polytopePotential x i₀ τ ∧ ∀ j, τ b ≤ τ j ∧ τ j ≤ τ a := by
@@ -565,8 +579,8 @@ private theorem le_polytopePotential [Nonempty S] {x : S → ℝ} (hx : ∑ i, x
   simp only [polytopePotential]
   nlinarith
 
-/-- For `∑ i, |x i| < 2` the potential has a global minimum: its sublevel set at `τ = 0` is
-bounded, since there both the spread of `τ` and `τ i₀` are bounded. -/
+/-- For {lean}`∑ i, |x i| < 2` the potential has a global minimum: its sublevel set at $`\tau = 0`
+is bounded, since there both the spread of $`\tau` and $`\tau i_0` are bounded. -/
 private theorem exists_isMinOn_polytopePotential [Nonempty S] {x : S → ℝ} (hx : ∑ i, x i = 0)
     (hx₂ : ∑ i, |x i| < 2) (i₀ : S) : ∃ τ, IsMinOn (polytopePotential x i₀) univ τ := by
   set G := polytopePotential x i₀
@@ -596,9 +610,10 @@ private theorem exists_isMinOn_polytopePotential [Nonempty S] {x : S → ℝ} (h
   obtain ⟨τ, hτ⟩ := (continuous_polytopePotential x i₀).exists_forall_le_of_isBounded 0 hK
   exact ⟨τ, fun τ' _ ↦ hτ τ'⟩
 
-/-- At a minimum of the potential, `softmax τ - softmax (-τ) = x`. The partial derivatives of the
-potential are `softmax τ j - softmax (-τ) j - x j`, plus `2 τ i₀` at `i₀`; the first three sum to
-zero over `j`, so all of them vanish together with `τ i₀`. -/
+/-- At a minimum of the potential, {lean}`softmax τ - softmax (-τ) = x`. The partial derivatives of
+the potential are $`\operatorname{softmax}(\tau, j) - \operatorname{softmax}(-\tau, j) - x(j)`, plus
+$`2 \tau i_0` at {lean}`i₀`; the first three sum to zero over $`j`, so all of them vanish together
+with {lean}`τ i₀`. -/
 private theorem separationPolytopeMap_eq_of_isMinOn [Nonempty S] {x : S → ℝ}
     (hx : ∑ i, x i = 0) {i₀ : S} {τ : S → ℝ} (hmin : IsMinOn (polytopePotential x i₀) univ τ) :
     separationPolytopeMap (separationMatrix τ) = x := by
@@ -637,8 +652,9 @@ private theorem separationPolytopeMap_eq_of_isMinOn [Nonempty S] {x : S → ℝ}
   simp only [separationPolytopeMap_separationMatrix, Pi.sub_apply]
   linarith
 
-/-- **The separation matrices reach the interior part of the polytope**: every `x` with
-`∑ i, x i = 0` and `∑ i, |x i| < 2` is `softmax τ - softmax (-τ)` for some `τ`. -/
+/-- *The separation matrices reach the interior part of the polytope*: every {lean}`x` with
+{lean}`∑ i, x i = 0` and {lean}`∑ i, |x i| < 2` is
+$`\operatorname{softmax}(\tau) - \operatorname{softmax}(-\tau)` for some $`\tau`. -/
 theorem exists_separationPolytopeMap_separationMatrix_eq {x : S → ℝ} (hx : ∑ i, x i = 0)
     (hx₂ : ∑ i, |x i| < 2) : ∃ τ : S → ℝ, separationPolytopeMap (separationMatrix τ) = x := by
   -- Such a `τ` is a critical point of `τ ↦ log ∑ exp (τ j) + log ∑ exp (-τ j) - ∑ j, x j * τ j`,
@@ -651,7 +667,7 @@ theorem exists_separationPolytopeMap_separationMatrix_eq {x : S → ℝ} (hx : �
   obtain ⟨τ, hτ⟩ := exists_isMinOn_polytopePotential hx hx₂ i₀
   exact ⟨τ, separationPolytopeMap_eq_of_isMinOn hx hτ⟩
 
-/-- **The extended separation matrices map onto the separation polytope**, for any finite set of
+/-- *The extended separation matrices map onto the separation polytope*, for any finite set of
 indices. -/
 theorem image_separationPolytopeMap_setOf_isSeparationMatrix :
     separationPolytopeMap '' {D : S → S → EReal | IsSeparationMatrix D} = separationPolytope S := by
@@ -712,9 +728,10 @@ private theorem IsSeparationMatrix.not_forall_weight_eq_zero (hS : Fintype.card 
   have := (Finset.card_le_univ ({a, b, i, j} : Finset S)).trans hS
   omega
 
-/-- For at most three indices, an extended separation matrix with an infinite entry is determined
-by its weights: they give the separations within the leading and within the last block, and every
-other entry is `⊤` or `⊥` (`TauCeti.IsSeparationMatrix.not_forall_weight_eq_zero`). -/
+/-- For at most three indices, an extended separation matrix with an infinite entry is determined by
+its weights: they give the separations within the leading and within the last block, and every other
+entry is {lean}`(⊤ : EReal)` or {lean}`(⊥ : EReal)`
+({name}`TauCeti.IsSeparationMatrix.not_forall_weight_eq_zero`). -/
 private theorem eq_of_headWeight_eq_of_tailWeight_eq (hS : Fintype.card S ≤ 3)
     {D D' : S → S → EReal} (hD : IsSeparationMatrix D) (hD' : IsSeparationMatrix D')
     (hinf : ∃ k l, D k l = ⊤) (hh : headWeight D = headWeight D')
@@ -743,7 +760,7 @@ private theorem eq_of_headWeight_eq_of_tailWeight_eq (hS : Fintype.card S ≤ 3)
     have e' := hD'.exp_apply_eq_headWeight_mul_inv (hh ▸ hi) (hh ▸ hj)
     exact EReal.expHomeomorph.injective (by simp [e, e', hh])
 
-/-- **For at most three indices the map is injective on the extended separation matrices.** -/
+/-- *For at most three indices the map is injective on the extended separation matrices.* -/
 theorem injOn_separationPolytopeMap (hS : Fintype.card S ≤ 3) :
     InjOn separationPolytopeMap {D : S → S → EReal | IsSeparationMatrix D} := by
   intro D hD D' hD' hx
@@ -765,8 +782,8 @@ theorem injOn_separationPolytopeMap (hS : Fintype.card S ≤ 3) :
     · rw [← ENNReal.toReal_eq_toReal_iff' (hD.tailWeight_ne_top i) (hD'.tailWeight_ne_top i),
         hD.toReal_tailWeight_eq_max h, hD'.toReal_tailWeight_eq_max h', hx]
 
-/-- **For at most three indices the extended separation matrices are homeomorphic to the
-separation polytope**, by `TauCeti.separationPolytopeMap`: a point for one index, a segment for
+/-- *For at most three indices the extended separation matrices are homeomorphic to the
+separation polytope*, by {name}`TauCeti.separationPolytopeMap`: a point for one index, a segment for
 two and a hexagon for three. -/
 def isSeparationMatrixHomeomorphSeparationPolytope (hS : Fintype.card S ≤ 3) :
     {D : S → S → EReal // IsSeparationMatrix D} ≃ₜ separationPolytope S :=

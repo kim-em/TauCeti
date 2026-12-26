@@ -9,35 +9,41 @@ public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Basic
 public import TauCeti.Topology.Category.TopCommRingCat.Limits
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of complete separated topological rings
 
-The full subcategory `TauCeti.CompleteSeparatedTopCommRingCat` has products and equalizers,
-and the inclusion into
-`TopCommRingCat` creates them. Both come from the closure instances proved here:
-`CategoryTheory.Limits.hasLimitsOfShape_of_closedUnderLimits` supplies the limits, and
-`CategoryTheory.Limits.createsLimitsOfShapeFullSubcategoryInclusion` their creation by the
-inclusion. The equalizer closure is where separatedness of the codomain is used: the
-equalizing locus is closed in a Hausdorff codomain, and a closed subring of a complete
-separated ring is complete separated (`IsCompleteSeparated.of_isClosedEmbedding`, in
-`CompleteSeparated/Basic.lean`).
+The full subcategory {name}`TauCeti.CompleteSeparatedTopCommRingCat` has products and equalizers,
+and the inclusion into {name}`TopCommRingCat` creates them. Both come from the closure instances
+proved here: {name}`CategoryTheory.Limits.hasLimitsOfShape_of_closedUnderLimits` supplies the
+limits, and {name}`CategoryTheory.Limits.createsLimitsOfShapeFullSubcategoryInclusion` their
+creation by the inclusion. The equalizer closure is where separatedness of the codomain is used: the
+equalizing locus is closed in a Hausdorff codomain, and a closed subring of a complete separated
+ring is complete separated
+({name (full := TauCeti.TopCommRingCat.IsCompleteSeparated.of_isClosedEmbedding)}`IsCompleteSeparated.of_isClosedEmbedding`,
+in {module}`TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Basic`).
 
 ## Main results
 
-* `HasLimits CompleteSeparatedTopCommRingCat`: all small limits, obtained from the products and
-  equalizers below through `has_limits_of_hasEqualizers_and_products`.
-* The inclusion into `TopCommRingCat` preserves all small limits, so taking underlying sets
+* {lean}`CategoryTheory.Limits.HasLimits TauCeti.CompleteSeparatedTopCommRingCat`: all small limits,
+  obtained from the products and equalizers below through
+  {name (full := CategoryTheory.Limits.has_limits_of_hasEqualizers_and_products)}`has_limits_of_hasEqualizers_and_products`.
+* The inclusion into {name}`TopCommRingCat` preserves all small limits, so taking underlying sets
   commutes with the limits defining a structure presheaf.
-* The `IsClosedUnderLimitsOfShape` instances for discrete shapes and parallel pairs. These are
-  what the inclusion needs in order to create the limits, so
-  `TauCeti.CompleteSeparatedTopCommRingCat` acquires products and equalizers, and its inclusion
-  acquires `CreatesLimitsOfShape` for both shapes, by synthesis alone — as the `example`s below
-  record.
+* The
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape)}`IsClosedUnderLimitsOfShape`
+  instances for discrete shapes and parallel pairs. These are what the inclusion needs in order to
+  create the limits, so {name}`TauCeti.CompleteSeparatedTopCommRingCat` acquires products and
+  equalizers, and its inclusion acquires
+  {name (full := CategoryTheory.CreatesLimitsOfShape)}`CreatesLimitsOfShape` for both shapes, by
+  synthesis alone — as the examples below record.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1 — the structure presheaf of §8.1 takes values
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1 — the structure presheaf of §8.1 takes values
   in complete separated topological rings, and the sheaf condition of §8.2 is an equalizer of a
   pair of maps between products in that category, so both shapes are needed there.
 -/
@@ -50,7 +56,7 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace TauCeti.TopCommRingCat
 
-/-- Complete separated objects are closed under products in `TopCommRingCat`. -/
+/-- Complete separated objects are closed under products in {name}`TopCommRingCat`. -/
 instance {β : Type v} :
     (isCompleteSeparated.{max u v}).IsClosedUnderLimitsOfShape (Discrete β) :=
   .mk' (by
@@ -85,8 +91,8 @@ end TauCeti.TopCommRingCat
 
 namespace TauCeti.CompleteSeparatedTopCommRingCat
 
-/-- **Small products**, each shape `Discrete β` following from the closure instances above
-through `hasLimitsOfShape_of_closedUnderLimits`. -/
+/-- *Small products*, each shape {forward_lean}`Discrete β` following from the closure instances
+above through {name}`hasLimitsOfShape_of_closedUnderLimits`. -/
 instance : HasProducts.{v} CompleteSeparatedTopCommRingCat.{max u v} :=
   .mk fun _ ↦ inferInstance
 
@@ -106,7 +112,7 @@ noncomputable example :
     CreatesLimitsOfShape WalkingParallelPair (TopCommRingCat.isCompleteSeparated.{u}).ι :=
   inferInstance
 
-/-- **All small limits**, from the products and equalizers above. This is what lets a limit be
+/-- *All small limits*, from the products and equalizers above. This is what lets a limit be
 formed over a general shape rather than only over discrete shapes and parallel pairs; the
 structure presheaf of an adic space is a limit over a category of rational presentations, which
 is neither. -/

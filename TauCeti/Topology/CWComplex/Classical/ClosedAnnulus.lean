@@ -9,17 +9,22 @@ public import TauCeti.Analysis.Complex.ClosedAnnulus
 public import TauCeti.Topology.CWComplex.Classical.Circle
 public import TauCeti.Topology.CWComplex.Classical.ClosedBall
 public import TauCeti.Topology.CWComplex.Classical.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed annuli have finite CW type
 
-The closed annulus `r₁ ≤ ‖z‖ ≤ r₂` in `ℂ` with `0 < r₁` is homeomorphic to `Circle × [r₁, r₂]`
-by polar coordinates (`Complex.closedAnnulusHomeomorph`), and for `r₁ ≤ 0` it is the closed ball
-of radius `r₂`, so closed annuli have finite CW type for all radii.
+The closed annulus $`r_1 \le \|z\| \le r_2` in $`\mathbb{C}` with $`0 < r_1` is homeomorphic to
+$`\operatorname{Circle} \times [r_1, r_2]` by polar coordinates
+({name}`Complex.closedAnnulusHomeomorph`), and for $`r_1 \le 0` it is the closed ball of radius
+$`r_2`, so closed annuli have finite CW type for all radii.
 
 ## Main declarations
 
-* `TauCeti.finiteCWType_closedAnnulus`: every closed annulus in `ℂ` has finite CW type.
+* {forward}`TauCeti.finiteCWType_closedAnnulus`: every closed annulus in $`\mathbb{C}` has finite CW
+  type.
 -/
 
 public section
@@ -28,8 +33,9 @@ open Complex Metric
 
 namespace TauCeti
 
-/-- A closed annulus in `ℂ` has finite CW type: for `0 < r₁` it is homeomorphic to
-`Circle × [r₁, r₂]`, and for `r₁ ≤ 0` it is the closed ball of radius `r₂`. -/
+/-- A closed annulus in $`\mathbb{C}` has finite CW type: for $`0 < r_1` it is homeomorphic to
+$`\operatorname{Circle} \times [r_1, r_2]`, and for $`r_1 \le 0` it is the closed ball of radius
+{lean}`r₂`. -/
 instance finiteCWType_closedAnnulus (r₁ r₂ : ℝ) : FiniteCWType (closedAnnulus r₁ r₂) := by
   rcases le_or_gt r₁ 0 with h₀ | h₀
   · have : closedAnnulus r₁ r₂ = closedBall 0 r₂ := by

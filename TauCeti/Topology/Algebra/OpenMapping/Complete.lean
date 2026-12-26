@@ -9,44 +9,48 @@ public import TauCeti.Topology.Algebra.OpenMapping.Sequence
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Cauchy
 import TauCeti.Topology.Algebra.Group.FirstCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the closure from Henkel's approximation
 
-The Baire step of Henkel's open mapping theorem produces a point of `closure (f '' U)`, not of
-`f '' U`, and every step after it inherits that closure. This file removes it: over a complete
-first-countable uniform additive group, a point of `closure (f '' V 2)` really is the image of
-a point of `V 0` (along an antitone basis `V` of neighbourhoods of zero satisfying
-`V (n + 1) + V (n + 1) ⊆ V n`).
+The Baire step of Henkel's open mapping theorem produces a point of
+$`\operatorname{closure}(f '' U)`, not of $`f '' U`, and every step after it inherits that closure.
+This file removes it: over a complete first-countable uniform additive group, a point of
+$`\operatorname{closure}(f '' V(2))` really is the image of a point of $`V(0)` (along an antitone
+basis $`V` of neighbourhoods of zero satisfying $`V (n + 1) + V (n + 1) \subseteq V n`).
 
-* The approximating sequence of `TauCeti/Topology/Algebra/OpenMapping/Sequence.lean` gives
-  errors `x n ∈ V (n + 2)` whose partial sums leave a residual in
-  `closure (f '' V (n + 3))`.
-* The containment `V (n + 1) + V (n + 1) ⊆ V n` makes the partial sums Cauchy, and
+* The approximating sequence of {module}`TauCeti.Topology.Algebra.OpenMapping.Sequence` gives
+  errors $`x n \in V (n + 2)` whose partial sums leave a residual in
+  $`\operatorname{closure}(f '' V(n + 3))`.
+* The containment $`V (n + 1) + V (n + 1) \subseteq V n` makes the partial sums Cauchy, and
   completeness gives their limit.
-* Regularity of the target sends the residuals to zero: a neighbourhood of zero in `N` contains
-  the closure of a neighbourhood (`hasBasis_nhds_closure`).
+* Regularity of the target sends the residuals to zero: a neighbourhood of zero in $`N` contains
+  the closure of a neighbourhood ({name}`hasBasis_nhds_closure`).
 
-When `M` is first countable, such an antitone basis exists
-(`IsTopologicalAddGroup.exists_antitone_basis_nhds_zero`), and the closure step alone makes the
-map open: if the closure of the image of every neighbourhood of zero is a neighbourhood of zero,
-then so is the image itself (`TauCeti.isOpenMap_of_closure_image_mem_nhds`).
+When $`M` is first countable, such an antitone basis exists
+({name}`IsTopologicalAddGroup.exists_antitone_basis_nhds_zero`), and the closure step alone makes
+the map open: if the closure of the image of every neighbourhood of zero is a neighbourhood of zero,
+then so is the image itself ({forward}`TauCeti.isOpenMap_of_closure_image_mem_nhds`).
 
 ## Main results
 
-* `TauCeti.mem_image_of_mem_closure_image_of_add_subset`: `closure (f '' V 2) ⊆ f '' V 0` along
-  an antitone basis of zero-neighbourhoods with `V (n + 1) + V (n + 1) ⊆ V n`.
-* `TauCeti.isOpenMap_of_closure_image_mem_nhds`: an additive map continuous at zero out of a
-  complete first-countable uniform additive group is open once the closures of the images of
+* {forward}`TauCeti.mem_image_of_mem_closure_image_of_add_subset`:
+  $`\operatorname{closure}(f '' V(2)) \subseteq f '' V(0)` along an antitone basis of
+  zero-neighbourhoods with $`V (n + 1) + V (n + 1) \subseteq V n`.
+* {forward}`TauCeti.isOpenMap_of_closure_image_mem_nhds`: an additive map continuous at zero out of
+  a complete first-countable uniform additive group is open once the closures of the images of
   neighbourhoods of zero are neighbourhoods of zero.
 
 ## References
 
-* L. Henkel, *An Open Mapping Theorem for rings which have a zero sequence of units*,
+* L. Henkel, _An Open Mapping Theorem for rings which have a zero sequence of units_,
   [arXiv:1407.5647](https://arxiv.org/abs/1407.5647).
-* N. Bourbaki, *Topological Vector Spaces*, Chapter I, §3, Theorem 1 (Banach–Schauder open mapping
+* N. Bourbaki, _Topological Vector Spaces_, Chapter I, §3, Theorem 1 (Banach–Schauder open mapping
   theorem for Fréchet spaces).
-* W. Rudin, *Functional Analysis*, 2nd ed., McGraw–Hill, 1991, Theorem 2.11.
+* W. Rudin, _Functional Analysis_, 2nd ed., McGraw–Hill, 1991, Theorem 2.11.
 -/
 
 public section
@@ -59,15 +63,15 @@ namespace TauCeti
 variable {M N : Type*} [AddCommGroup M] [UniformSpace M] [IsUniformAddGroup M] [CompleteSpace M]
   [AddGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N] [T0Space N]
 
-/-- **Removing the closure.** Let `V` be an antitone basis of neighbourhoods of zero in a complete
-uniform additive group `M` with `V (n + 1) + V (n + 1) ⊆ V n`, as provided by
-`IsTopologicalAddGroup.exists_antitone_basis_nhds_zero`.
-If `f : M → N` is an additive homomorphism continuous at zero such that each
-`closure (f '' V (n + 1))` is a neighbourhood of zero in `N`, then
-`closure (f '' V 2) ⊆ f '' V 0`.
+/-- *Removing the closure.* Let {lean}`V` be an antitone basis of neighbourhoods of zero in a
+complete uniform additive group {lean}`M` with $`V (n + 1) + V (n + 1) \subseteq V n`, as provided
+by {name}`IsTopologicalAddGroup.exists_antitone_basis_nhds_zero`. If $`f : M \to N` is an additive
+homomorphism continuous at zero such that each $`\operatorname{closure}(f '' V(n + 1))` is a
+neighbourhood of zero in {lean}`N`, then {lean}`closure (f '' V 2) ⊆ f '' V 0`.
 
-The sets `V n` need be neither closed nor symmetric: the partial sums of the approximating
-sequence stay in `V 1`, so their limit lies in `closure (V 1) ⊆ V 1 + V 1 ⊆ V 0`. -/
+The sets $`V(n)` need be neither closed nor symmetric: the partial sums of the approximating
+sequence stay in {lean}`V 1`, so their limit lies in
+$`\operatorname{closure}(V(1)) \subseteq V(1) + V(1) \subseteq V(0)`. -/
 theorem mem_image_of_mem_closure_image_of_add_subset {F : Type*} [FunLike F M N]
     [AddMonoidHomClass F M N] (f : F) (hf : ContinuousAt (f : M → N) 0) {V : ℕ → Set M}
     (hV : (𝓝 (0 : M)).HasAntitoneBasis V) (hadd : ∀ n, V (n + 1) + V (n + 1) ⊆ V n)
@@ -107,12 +111,12 @@ theorem mem_image_of_mem_closure_image_of_add_subset {F : Type*} [FunLike F M N]
       (Set.image_preimage_subset _ _)) (hxres n)
   exact tendsto_nhds_unique hpart (by simpa using hres.neg.add_const y)
 
-/-- **Openness from the closure step.** Let `f : M → N` be an additive map, continuous at zero,
+/-- *Openness from the closure step.* Let $`f : M \to N` be an additive map, continuous at zero,
 out of a complete first-countable uniform additive group. If the closure of the image of every
-neighbourhood of zero is a neighbourhood of zero, then `f` is open.
+neighbourhood of zero is a neighbourhood of zero, then {lean}`f` is open.
 
 The hypothesis is what the Baire step of Henkel's theorem provides, and it can also be checked
-directly by approximating a dense subset of a neighbourhood of zero in `N` with control. -/
+directly by approximating a dense subset of a neighbourhood of zero in {lean}`N` with control. -/
 theorem isOpenMap_of_closure_image_mem_nhds [(𝓝 (0 : M)).IsCountablyGenerated]
     {F : Type*} [FunLike F M N] [AddMonoidHomClass F M N] (f : F)
     (hfc : ContinuousAt (f : M → N) 0)

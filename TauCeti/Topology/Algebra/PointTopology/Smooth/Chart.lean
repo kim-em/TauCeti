@@ -17,57 +17,63 @@ import TauCeti.LinearAlgebra.Matrix.MaximalMinor
 import TauCeti.RingTheory.MvPolynomial.DualNumber
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local charts on the points of smooth algebras
 
-Let `K` be a complete nontrivially normed field and `P` a submersive presentation of a
-`K`-algebra `S`, with finitely many variables `ι`, relations `σ`, and the injective map
-`P.map : σ → ι` singling out the variables in which the Jacobian minor is taken. The values of a
-point `x : S →ₐ[K] K` at the remaining variables, those outside `Set.range P.map`, are local
-coordinates on the space of points with its evaluation topology: the map
-`x ↦ (x (P.val i))_{i ∉ range P.map}` is a local homeomorphism into `K` to the power
-`ι ∖ range P.map`. These are the smooth local parameters of `S`: by Mathlib's
-`Algebra.SubmersivePresentation.basisKaehler`, the differentials of the same generators form a
-basis of the Kähler differentials of `S` over `K`.
+Let $`K` be a complete nontrivially normed field and $`P` a submersive presentation of a
+$`K`-algebra $`S`, with finitely many variables $`\iota`, relations $`\sigma`, and the injective map
+$`\operatorname{map}_P : \sigma \to \iota` singling out the variables in which the Jacobian minor is
+taken. The values of a point $`x`, a $`K`-algebra homomorphism from $`S` to $`K` at the remaining
+variables, those outside $`\operatorname{range}(\operatorname{map}_P)`, are local coordinates on the
+space of points with its evaluation topology: the map
+$`x \mapsto (x(\operatorname{val}_P(i)))_{i \notin \operatorname{range}(\operatorname{map}_P)}` is a
+local homeomorphism into $`K` to the power
+$`\iota \setminus \operatorname{range}(\operatorname{map}_P)`. These are the smooth local parameters
+of $`S`: by Mathlib's {name}`Algebra.SubmersivePresentation.basisKaehler`, the differentials of the
+same generators form a basis of the Kähler differentials of $`S` over $`K`.
 
-The polynomial zero-set chart `TauCeti.exists_openPartialHomeomorph_zeroSet` applies
-because the Jacobian minor is invertible at every point of a submersive presentation
-(`Algebra.SubmersivePresentation.isUnit_det_jacobiMatrix_solution`). No hypothesis on the
-characteristic of `K` is needed, and the theorem applies over `ℝ`, `ℂ` and every nonarchimedean
-local field.
+The polynomial zero-set chart {name}`TauCeti.exists_openPartialHomeomorph_zeroSet` applies because
+the Jacobian minor is invertible at every point of a submersive presentation
+({name}`Algebra.SubmersivePresentation.isUnit_det_jacobiMatrix_solution`). No hypothesis on the
+characteristic of $`K` is needed, and the theorem applies over $`\mathbb{R}`, $`\mathbb{C}` and
+every nonarchimedean local field.
 
-In relative dimension one a single element gives a chart. An element `t` has *nonzero
-differential* at a point `x` if some point `y` with values in the dual numbers `K[ε]` over `x`, a
-tangent vector at `x`, has nonzero `ε`-part at `t`. A variable outside `Set.range P.map` has
-nonzero differential at every point, so smoothness gives a nonvanishing partial derivative. An
-element with nonzero differential completes the Jacobian matrix of the relations to an invertible
-one, so evaluation at it is a chart, and its inverse is analytic
-(`TauCeti.exists_openPartialHomeomorph_zeroSet_eval`).
+In relative dimension one a single element gives a chart. An element $`t` has *nonzero differential*
+at a point $`x` if some point $`y` with values in the dual numbers $`K[\varepsilon]` over $`x`, a
+tangent vector at $`x`, has nonzero $`\varepsilon`-part at $`t`. A variable outside
+$`\operatorname{range}(\operatorname{map}_P)` has nonzero differential at every point, so smoothness
+gives a nonvanishing partial derivative. An element with nonzero differential completes the Jacobian
+matrix of the relations to an invertible one, so evaluation at it is a chart, and its inverse is
+analytic ({name}`TauCeti.exists_openPartialHomeomorph_zeroSet_eval`).
 
 ## Main results
 
-* `Algebra.SubmersivePresentation.isLocalHomeomorph_pointCoords`: the coordinates outside
-  `Set.range P.map` are a local homeomorphism on the points of a submersive presentation.
-* `Algebra.IsStandardSmooth.exists_openPartialHomeomorph_points` and
-  `Algebra.Smooth.exists_openPartialHomeomorph_points`: every point of a standard smooth, or
-  more generally smooth, `K`-algebra lies in the source of a chart, a homeomorphism from an open
-  set of points onto an open subset of some `Kⁿ`. The chart of a standard smooth algebra is
-  evaluation at finitely many elements; for a smooth algebra the chart is defined on points `y`
-  with `y g` a unit for some `g` with `x g ≠ 0`, and is evaluation at finitely many elements of
-  the localization `A[1/g]`.
-* `Algebra.IsStandardSmoothOfRelativeDimension.exists_snd_ne_zero`: at every point of a standard
-  smooth algebra of positive relative dimension, over any nontrivial commutative ring, some
+* {forward}`Algebra.SubmersivePresentation.isLocalHomeomorph_pointCoords`: the coordinates outside
+  $`\operatorname{range}(\operatorname{map}_P)` are a local homeomorphism on the points of a
+  submersive presentation.
+* {forward}`Algebra.IsStandardSmooth.exists_openPartialHomeomorph_points` and
+  {forward}`Algebra.Smooth.exists_openPartialHomeomorph_points`: every point of a standard smooth,
+  or more generally smooth, $`K`-algebra lies in the source of a chart, a homeomorphism from an open
+  set of points onto an open subset of some $`K^n`. The chart of a standard smooth algebra is
+  evaluation at finitely many elements; for a smooth algebra the chart is defined on points $`y`
+  with $`y(g)` a unit for some $`g` with $`x g \ne 0`, and is evaluation at finitely many elements
+  of the localization $`A[1/g]`.
+* {forward}`Algebra.IsStandardSmoothOfRelativeDimension.exists_snd_ne_zero`: at every point of a
+  standard smooth algebra of positive relative dimension, over any nontrivial commutative ring, some
   element has nonzero differential.
-* `Algebra.IsStandardSmoothOfRelativeDimension.exists_openPartialHomeomorph_apply`: in relative
-  dimension one, an element with nonzero differential at a point is a chart there, with analytic
-  inverse.
+* {forward}`Algebra.IsStandardSmoothOfRelativeDimension.exists_openPartialHomeomorph_apply`: in
+  relative dimension one, an element with nonzero differential at a point is a chart there, with
+  analytic inverse.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   §4, p. 11.
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, vol. 1,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, vol. 1,
   second edition, §3.1.
 -/
 
@@ -84,9 +90,9 @@ section Algebra
 variable {K S ι σ : Type*} [CommRing K] [CommRing S] [Algebra K S] [Finite σ]
   (P : SubmersivePresentation K S ι σ)
 
-/-- The coordinates of a point of a submersive presentation at the variables outside the range
-of `P.map`. These are the smooth local parameters, and they are local coordinates on the points
-(`Algebra.SubmersivePresentation.isLocalHomeomorph_pointCoords`). -/
+/-- The coordinates of a point of a submersive presentation at the variables outside the range of
+{lean}`P.map`. These are the smooth local parameters, and they are local coordinates on the points
+({forward}`Algebra.SubmersivePresentation.isLocalHomeomorph_pointCoords`). -/
 def pointCoords (x : S →ₐ[K] K) : ↥(Set.range P.map)ᶜ → K :=
   fun i ↦ x (P.val i)
 
@@ -106,7 +112,7 @@ end Algebra
 variable {K S ι σ : Type*} [NontriviallyNormedField K] [CompleteSpace K] [CommRing S]
   [Algebra K S] [Finite ι] [Finite σ] (P : SubmersivePresentation K S ι σ)
 
-/-- The implicit function theorem gives a chart at each point, computed by `pointCoords`. -/
+/-- The implicit function theorem gives a chart at each point, computed by {name}`pointCoords`. -/
 private theorem exists_openPartialHomeomorph_pointCoords (x : S →ₐ[K] K) :
     ∃ e : OpenPartialHomeomorph (S →ₐ[K] K) (↥(Set.range P.map)ᶜ → K),
       x ∈ e.source ∧ ∀ y, e y = P.pointCoords y := by
@@ -123,9 +129,10 @@ private theorem exists_openPartialHomeomorph_pointCoords (x : S →ₐ[K] K) :
       Homeomorph.toOpenPartialHomeomorph_apply, he, h,
       Presentation.coe_pointsHomeomorphZeroSet_apply, pointCoords_apply]
 
-/-- **Local charts on the points of a submersive presentation.** The values of a point at the
-variables outside the range of `P.map` form a local homeomorphism from the points, with their
-evaluation topology, to `K` to the power `ι ∖ range P.map`. -/
+/-- *Local charts on the points of a submersive presentation.* The values of a point at the
+variables outside the range of {lean}`P.map` form a local homeomorphism from the points, with their
+evaluation topology, to {lean}`K` to the power
+$`\iota \setminus \operatorname{range}(\operatorname{map}_P)`. -/
 theorem isLocalHomeomorph_pointCoords : IsLocalHomeomorph P.pointCoords := by
   refine IsLocalHomeomorph.mk _ fun x ↦ ?_
   obtain ⟨e, hx, he⟩ := P.exists_openPartialHomeomorph_pointCoords x
@@ -143,15 +150,16 @@ section CommRing
 variable {K S ι σ : Type*} [CommRing K] [CommRing S] [Algebra K S] [Finite σ]
   (P : SubmersivePresentation K S ι σ)
 
-/-- A point `x` takes the value `Q(x)` at the element of `S` given by a polynomial `Q` in the
-generators. -/
+/-- A point {lean}`x` takes the value $`Q(x)` at the element of {lean}`S` given by a polynomial
+{lean}`Q` in the generators. -/
 private theorem apply_aeval_val (x : S →ₐ[K] K) (Q : MvPolynomial ι K) :
     x (aeval P.val Q) = eval (fun i ↦ x (P.val i)) Q := by
   rw [MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_eq_eval]
 
-/-- A point `y` with values in the dual numbers `K[ε]` over `x` has the first-order expansion
-`y (Q) = Q(x) + (∑ i, uᵢ ∂ᵢQ(x)) ε` at the element given by a polynomial `Q` in the generators,
-where `uᵢ` is the `ε`-part of `y` at the `i`-th generator. -/
+/-- A point {lean}`y` with values in the dual numbers $`K[\varepsilon]` over {lean}`x` has the
+first-order expansion $`y(Q) = Q(x) + \left(\sum_i u_i \, \partial_i Q(x)\right) \varepsilon` at the
+element given by a polynomial {lean}`Q` in the generators, where $`u_i` is the $`\varepsilon`-part
+of {lean}`y` at the $`i`-th generator. -/
 private theorem snd_apply_aeval_val [Fintype ι] {x : S →ₐ[K] K} {y : S →ₐ[K] K[ε]}
     (hy : (fstHom K K K).comp y = x) (Q : MvPolynomial ι K) :
     (y (aeval P.val Q)).snd =
@@ -161,8 +169,8 @@ private theorem snd_apply_aeval_val [Fintype ι] {x : S →ₐ[K] K} {y : S →�
   rw [MvPolynomial.comp_aeval_apply, funext hval, MvPolynomial.aeval_inl_add_inr, snd_add,
     snd_inl, snd_inr, zero_add]
 
-/-- At a point `x` of a submersive presentation, the kernel of the Jacobian matrix of the
-relations is complementary to the vectors vanishing outside `Set.range P.map`. -/
+/-- At a point {lean}`x` of a submersive presentation, the kernel of the Jacobian matrix of the
+relations is complementary to the vectors vanishing outside {lean}`Set.range P.map`. -/
 private theorem isCompl_ker [Fintype ι] (x : S →ₐ[K] K) :
     IsCompl (LinearMap.ker (TauCeti.jacobiMatrixAt P.relation fun i ↦ x (P.val i)).mulVecLin)
       (LinearMap.ker (LinearMap.funLeft K K (Subtype.val : ↥(Set.range P.map)ᶜ → ι))) := by
@@ -171,9 +179,10 @@ private theorem isCompl_ker [Fintype ι] (x : S →ₐ[K] K) :
   exact Matrix.isCompl_ker_mulVecLin_ker_funLeft _ P.map_inj
     (P.isUnit_det_jacobiMatrixAt_submatrix x)
 
-/-- **Smoothness gives a nonvanishing partial derivative.** At every point `x` of a submersive
-presentation of positive dimension, a variable `i` outside `Set.range P.map` has nonzero
-differential: some point with values in the dual numbers over `x` has `ε`-part `1` at `P.val i`. -/
+/-- *Smoothness gives a nonvanishing partial derivative.* At every point {lean}`x` of a submersive
+presentation of positive dimension, a variable $`i` outside {lean}`Set.range P.map` has nonzero
+differential: some point with values in the dual numbers over {lean}`x` has $`\varepsilon`-part $`1`
+at $`\operatorname{val}_P(i)`. -/
 private theorem exists_snd_ne_zero [Nontrivial K] [Finite ι] (hP : P.dimension ≠ 0)
     (x : S →ₐ[K] K) :
     ∃ (i : ι) (y : S →ₐ[K] K[ε]), (fstHom K K K).comp y = x ∧ (y (P.val i)).snd ≠ 0 := by
@@ -212,9 +221,9 @@ section Field
 variable {K S ι σ : Type*} [Field K] [CommRing S] [Algebra K S] [Finite σ]
   (P : SubmersivePresentation K S ι σ)
 
-/-- The kernel of the Jacobian matrix of a submersive presentation of dimension one at a point is
-at most a line: it meets the vectors vanishing at the single variable outside `Set.range P.map`
-only in `0`. -/
+/-- The kernel of the Jacobian matrix of a submersive presentation of dimension one at a point is at
+most a line: it meets the vectors vanishing at the single variable outside {lean}`Set.range P.map`
+only in $`0`. -/
 private theorem finrank_ker_le_one [Fintype ι] (hP : P.dimension = 1) (x : S →ₐ[K] K) :
     Module.finrank K
       (LinearMap.ker (TauCeti.jacobiMatrixAt P.relation fun i ↦ x (P.val i)).mulVecLin) ≤ 1 := by
@@ -230,10 +239,10 @@ private theorem finrank_ker_le_one [Fintype ι] (hP : P.dimension = 1) (x : S �
     Set.ncard_compl _ (Set.toFinite _), Set.ncard_range_of_injective P.map_inj]
   exact hP
 
-/-- **An element with nonzero differential completes the Jacobian.** For a submersive presentation
-of dimension one, if a point `y` with values in the dual numbers over `x` has nonzero `ε`-part at
-`t`, then the Jacobian matrix of the relations at `x`, together with the gradient of the
-polynomial `P.σ t` lifting `t`, is invertible. -/
+/-- *An element with nonzero differential completes the Jacobian.* For a submersive presentation of
+dimension one, if a point {lean}`y` with values in the dual numbers over {lean}`x` has nonzero
+$`\varepsilon`-part at {lean}`t`, then the Jacobian matrix of the relations at {lean}`x`, together
+with the gradient of the polynomial {lean}`P.σ t` lifting {lean}`t`, is invertible. -/
 private theorem bijective_mulVec [Fintype ι] (hP : P.dimension = 1) {x : S →ₐ[K] K} {t : S}
     {y : S →ₐ[K] K[ε]} (hy : (fstHom K K K).comp y = x) (hyt : (y t).snd ≠ 0) :
     Function.Bijective fun v ↦
@@ -288,10 +297,10 @@ open scoped DualNumber
 
 variable {K A : Type*} [CommRing K] [Nontrivial K] [CommRing A] [Algebra K A]
 
-/-- **Smoothness gives a nonvanishing differential.** At every point `x` of a standard smooth
-`K`-algebra of positive relative dimension, over a nontrivial commutative ring `K`, some element
-`t` has nonzero differential: some point with values in the dual numbers `K[ε]` over `x` has
-nonzero `ε`-part at `t`. -/
+/-- *Smoothness gives a nonvanishing differential.* At every point {lean}`x` of a standard smooth
+{lean}`K`-algebra of positive relative dimension, over a nontrivial commutative ring {lean}`K`, some
+element $`t` has nonzero differential: some point with values in the dual numbers $`K[\varepsilon]`
+over {lean}`x` has nonzero $`\varepsilon`-part at $`t`. -/
 theorem exists_snd_ne_zero {n : ℕ} [IsStandardSmoothOfRelativeDimension n K A] (hn : n ≠ 0)
     (x : A →ₐ[K] K) :
     ∃ (t : A) (y : A →ₐ[K] K[ε]), (fstHom K K K).comp y = x ∧ (y t).snd ≠ 0 := by
@@ -307,9 +316,9 @@ open TauCeti.PointTopology
 
 variable {K A : Type*} [NontriviallyNormedField K] [CompleteSpace K] [CommRing A] [Algebra K A]
 
-/-- Every point of a standard smooth `K`-algebra has a chart: an open partial homeomorphism from
-the points, with their evaluation topology, to some `Kⁿ`, whose source contains the point, and
-which is evaluation at finitely many elements `a i` of `A`. -/
+/-- Every point of a standard smooth {lean}`K`-algebra has a chart: an open partial homeomorphism
+from the points, with their evaluation topology, to some $`K^n`, whose source contains the point,
+and which is evaluation at finitely many elements $`a(i)` of {lean}`A`. -/
 theorem IsStandardSmooth.exists_openPartialHomeomorph_points [IsStandardSmooth K A]
     (x : A →ₐ[K] K) :
     ∃ (n : ℕ) (e : OpenPartialHomeomorph (A →ₐ[K] K) (Fin n → K)) (a : Fin n → A),
@@ -326,11 +335,13 @@ theorem IsStandardSmooth.exists_openPartialHomeomorph_points [IsStandardSmooth K
     SubmersivePresentation.pointCoords_apply]
   simp only [c.symm_apply_apply]
 
-/-- **Local charts on the points of a smooth algebra.** Every point `x` of a smooth `K`-algebra
-has a chart: an open partial homeomorphism from the points, with their evaluation topology, to
-some `Kⁿ`, whose source contains `x`. There is `g : A` with `x g ≠ 0` such that every point of
-the source sends `g` to a unit, and the chart is evaluation at finitely many elements `b i` of the
-localization `A[1/g]`, through the unique extension of a point to `A[1/g]`. -/
+/-- *Local charts on the points of a smooth algebra.* Every point {lean}`x` of a smooth
+{lean}`K`-algebra has a chart: an open partial homeomorphism from the points, with their evaluation
+topology, to some $`K^n`, whose source contains {lean}`x`. There is $`g : A` with $`x g \ne 0` such
+that every point of the source sends $`g` to a unit, and the chart is evaluation at finitely many
+elements $`b(i)` of the localization $`A[1/g]`, through the unique extension of a point to
+$`A[1/g]`.
+-/
 theorem Smooth.exists_openPartialHomeomorph_points [Smooth K A] (x : A →ₐ[K] K) :
     ∃ (n : ℕ) (e : OpenPartialHomeomorph (A →ₐ[K] K) (Fin n → K)) (g : A)
       (b : Fin n → Localization.Away g), x ∈ e.source ∧ x g ≠ 0 ∧
@@ -362,11 +373,12 @@ section Uniformizer
 open TrivSqZeroExt
 open scoped DualNumber
 
-/-- **An element with nonzero differential is a chart with analytic inverse.** Let `A` be a
-standard smooth `K`-algebra of relative dimension one and `x` a point of `A`. If `t ∈ A` has
-nonzero differential at `x`, that is `(y t).snd ≠ 0` for some point `y` with values in the dual
-numbers `K[ε]` over `x`, then `z ↦ z t` is a chart of the points at `x`, and the inverse chart is
-analytic: `w ↦ e.symm w a` is analytic on the target for every `a ∈ A`. -/
+/-- *An element with nonzero differential is a chart with analytic inverse.* Let {lean}`A` be a
+standard smooth {lean}`K`-algebra of relative dimension one and {lean}`x` a point of {lean}`A`. If
+$`t \in A` has nonzero differential at {lean}`x`, that is $`\operatorname{snd}(y(t)) \ne 0` for some
+point $`y` with values in the dual numbers $`K[\varepsilon]` over {lean}`x`, then $`z \mapsto z t`
+is a chart of the points at {lean}`x`, and the inverse chart is analytic: $`w \mapsto e^{-1}(w)(a)`
+is analytic on the target for every $`a \in A`. -/
 theorem IsStandardSmoothOfRelativeDimension.exists_openPartialHomeomorph_apply
     [IsStandardSmoothOfRelativeDimension 1 K A] {x : A →ₐ[K] K} {t : A}
     (ht : ∃ y : A →ₐ[K] K[ε], (fstHom K K K).comp y = x ∧ (y t).snd ≠ 0) :

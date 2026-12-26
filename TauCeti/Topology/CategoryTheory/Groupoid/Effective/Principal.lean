@@ -8,44 +8,52 @@ module
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Effective
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Topology
 public import TauCeti.Topology.CategoryTheory.IsomorphismClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal stratum of a proper étale groupoid
 
-An object `x` of an étale topological groupoid `C` lies in the *principal stratum* when every
-automorphism of `x` induces the identity germ (`ineffectiveKernel hs x = ⊤`), equivalently when its
-image in `TauCeti.EffectiveQuotient C` has trivial automorphism group
-(`TauCeti.ineffectiveKernel_eq_top_iff_subsingleton_aut`). When `C` is already effective
-(`ineffectiveKernel hs x = ⊥`), this means `Subsingleton (Aut x)`.
+An object $`x` of an étale topological groupoid $`C` lies in the _principal stratum_ when every
+automorphism of $`x` induces the identity germ ($`\operatorname{ineffectiveKernel}(hs, x) = \top`),
+equivalently when its image in {name}`TauCeti.EffectiveQuotient` of $`C` has trivial automorphism
+group ({forward}`TauCeti.ineffectiveKernel_eq_top_iff_subsingleton_aut`). When $`C` is already
+effective ($`\operatorname{ineffectiveKernel}(hs, x) = \bot`), this means $`\operatorname{Aut}(x)`
+is a subsingleton.
 
 For a Hausdorff proper étale topological groupoid, the principal stratum is open and dense on
-objects (`TauCeti.isOpen_setOf_ineffectiveKernel_eq_top`,
-`TauCeti.dense_setOf_ineffectiveKernel_eq_top`) and in the coarse space
-(`TauCeti.isOpen_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`,
-`TauCeti.dense_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`), and maps onto the open
-dense locus `{y : EffectiveQuotient C | Subsingleton (Aut y)}`. Local isotropy charts
-(`TauCeti.exists_isotropy_action_of_proper_source_target`) transport openness and density directly
-from finite continuous group actions on Hausdorff spaces
-(`TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`,
-`TauCeti.MulAction.dense_setOf_stabilizer_eq_germKernel`), with no manifold hypotheses.
+objects ({forward}`TauCeti.isOpen_setOf_ineffectiveKernel_eq_top`,
+{forward}`TauCeti.dense_setOf_ineffectiveKernel_eq_top`) and in the coarse space
+({forward}`TauCeti.isOpen_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`,
+{forward}`TauCeti.dense_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`), and maps onto
+the open dense locus
+$`\{y \in \operatorname{EffectiveQuotient}(C) \mid \operatorname{Subsingleton}(\operatorname{Aut}(y))\}`.
+Local isotropy charts ({name}`TauCeti.exists_isotropy_action_of_proper_source_target`) transport
+openness and density directly from finite continuous group actions on Hausdorff spaces
+({name}`TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`,
+{name}`TauCeti.MulAction.dense_setOf_stabilizer_eq_germKernel`), with no manifold hypotheses.
 
 ## Main results
 
-* `TauCeti.ineffectiveKernel_eq_top_iff_subsingleton_aut`: `ineffectiveKernel hs x = ⊤` iff
-  `Subsingleton (Aut ((toEffectiveQuotient C).obj x))`.
-* `TauCeti.isOpen_setOf_ineffectiveKernel_eq_top`, `TauCeti.dense_setOf_ineffectiveKernel_eq_top`,
-  `TauCeti.isOpen_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`,
-  `TauCeti.dense_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`: openness and density
-  of the principal stratum on objects and on the coarse space.
-* `TauCeti.isOpen_setOf_subsingleton_aut`, `TauCeti.dense_setOf_subsingleton_aut`,
-  `TauCeti.EffectiveQuotient.isOpen_setOf_subsingleton_aut`,
-  `TauCeti.EffectiveQuotient.dense_setOf_subsingleton_aut`: openness and density of trivial-isotropy
-  objects on effective groupoids and on `EffectiveQuotient C` (and its coarse space).
+* {forward}`TauCeti.ineffectiveKernel_eq_top_iff_subsingleton_aut`:
+  $`\operatorname{ineffectiveKernel}(hs, x) = \top` iff
+  $`\operatorname{Subsingleton}(\operatorname{Aut}(\operatorname{toEffectiveQuotient}(C)(x)))`.
+* {forward}`TauCeti.isOpen_setOf_ineffectiveKernel_eq_top`,
+  {forward}`TauCeti.dense_setOf_ineffectiveKernel_eq_top`,
+  {forward}`TauCeti.isOpen_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`,
+  {forward}`TauCeti.dense_image_isomorphismClassesMk_setOf_ineffectiveKernel_eq_top`: openness and
+  density of the principal stratum on objects and on the coarse space.
+* {forward}`TauCeti.isOpen_setOf_subsingleton_aut`, {forward}`TauCeti.dense_setOf_subsingleton_aut`,
+  {forward}`TauCeti.EffectiveQuotient.isOpen_setOf_subsingleton_aut`,
+  {forward}`TauCeti.EffectiveQuotient.dense_setOf_subsingleton_aut`: openness and density of
+  trivial-isotropy objects on effective groupoids and on
+  {name (full := TauCeti.EffectiveQuotient)}`EffectiveQuotient` of $`C` (and its coarse space).
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge University Press,
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge University Press,
   2007, Chapter 1.
 -/
 
@@ -71,14 +79,14 @@ theorem ineffectiveKernel_eq_top_iff_subsingleton_aut {x : C} :
   QuotientGroup.subsingleton_iff.symm.trans
     (quotientIneffectiveKernelMulEquivAut hs x).toEquiv.subsingleton_congr
 
-/-- Under `(toEffectiveQuotient C).obj`, objects with trivial automorphism group pull back to
-objects whose ineffective kernel is `⊤`. -/
+/-- Under {lean}`(toEffectiveQuotient C).obj`, objects with trivial automorphism group pull back to
+objects whose ineffective kernel is $`\top`. -/
 theorem preimage_toEffectiveQuotient_obj_setOf_subsingleton_aut :
     (toEffectiveQuotient C).obj ⁻¹' {y : EffectiveQuotient C | Subsingleton (Aut y)} =
       {x : C | ineffectiveKernel hs x = ⊤} :=
   Set.ext fun _ ↦ (ineffectiveKernel_eq_top_iff_subsingleton_aut hs).symm
 
-/-- Under `EffectiveQuotient.objHomeomorph`, the principal objects map onto the objects of the
+/-- Under {name}`EffectiveQuotient.objHomeomorph`, the principal objects map onto the objects of the
 effective quotient with trivial automorphism group. -/
 theorem image_objHomeomorph_setOf_ineffectiveKernel_eq_top :
     EffectiveQuotient.objHomeomorph C '' {x : C | ineffectiveKernel hs x = ⊤} =
@@ -99,7 +107,7 @@ theorem isomorphismClasses_preimage_image_setOf_ineffectiveKernel_eq_top :
   exact (ineffectiveKernel_eq_top_iff_of_iso hs e).mp hx
 
 /-- When every ineffective kernel is trivial, the objects with trivial automorphism group are
-precisely those whose ineffective kernel is `⊤`. -/
+precisely those whose ineffective kernel is $`\top`. -/
 theorem setOf_subsingleton_aut_eq_of_ineffectiveKernel_eq_bot
     (hbot : ∀ x : C, ineffectiveKernel hs x = ⊥) :
     {x : C | Subsingleton (Aut x)} = {x : C | ineffectiveKernel hs x = ⊤} := by
@@ -133,7 +141,7 @@ private theorem exists_isotropy_chart_principal (x : C) :
   exact ⟨U, hxU, hUo, hpre ▸ ⟨MulAction.isOpen_setOf_stabilizer_eq_germKernel,
     MulAction.dense_setOf_stabilizer_eq_germKernel⟩⟩
 
-/-- **Openness of the principal stratum.** In a Hausdorff proper étale topological groupoid, the
+/-- *Openness of the principal stratum.* In a Hausdorff proper étale topological groupoid, the
 objects whose ineffective kernel is the whole isotropy group form an open set. -/
 theorem isOpen_setOf_ineffectiveKernel_eq_top : IsOpen {x : C | ineffectiveKernel hs x = ⊤} :=
   isOpen_iff_forall_mem_open.mpr fun x hx ↦
@@ -141,7 +149,7 @@ theorem isOpen_setOf_ineffectiveKernel_eq_top : IsOpen {x : C | ineffectiveKerne
     ⟨Subtype.val '' ((Subtype.val : U → C) ⁻¹' {z : C | ineffectiveKernel hs z = ⊤}),
       image_preimage_subset _ _, hUo.isOpenMap_subtypeVal _ hopen, ⟨x, hxU⟩, hx, rfl⟩
 
-/-- **Density of the principal stratum.** In a Hausdorff proper étale topological groupoid, the
+/-- *Density of the principal stratum.* In a Hausdorff proper étale topological groupoid, the
 objects whose ineffective kernel is the whole isotropy group form a dense set. -/
 theorem dense_setOf_ineffectiveKernel_eq_top : Dense {x : C | ineffectiveKernel hs x = ⊤} :=
   dense_iff_inter_open.mpr fun V hV ⟨x, hxV⟩ ↦

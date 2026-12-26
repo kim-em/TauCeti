@@ -8,51 +8,59 @@ module
 public import TauCeti.Topology.Algebra.RestrictedProduct.Box
 import Mathlib.Logic.Equiv.List
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second countability of restricted products
 
-A restricted product `Πʳ i, [R i, A i]` over a countable index type `ι` of second-countable spaces
-`R i` is second countable whenever `A i` is open for cofinitely many `i`
-(`RestrictedProduct.secondCountableTopology_of_cofinite`). When `[Fact (∀ i, IsOpen (A i))]` holds
-(or when `ι` is finite, for any filter `𝓕` with no openness assumption on `A i`), this is
-registered as a typeclass instance. Every principal stage `Πʳ i, [R i, A i]_[𝓟 S]` and the
-`⊥`-filter restricted product are second countable with no assumption on `A i` (via the topological
-embedding into `Π i, R i`), while `Πʳ i, [R i, A i]_[⊤]` requires second countability only on the
-reference subspaces `A i` (via `RestrictedProduct.homeoTop`).
+A restricted product $`\Pi^r i, [R i, A i]` over a countable index type $`\iota` of second-countable
+spaces $`R(i)` is second countable whenever $`A(i)` is open for cofinitely many $`i`
+({forward}`RestrictedProduct.secondCountableTopology_of_cofinite`). When an instance of {name}`Fact`
+for $`\forall i, \operatorname{IsOpen}(A(i))` holds (or when $`\iota` is finite, for any filter
+$`\mathcal{F}` with no openness assumption on $`A(i)`), this is registered as a typeclass instance.
+Every principal stage $`\Pi^r i, [R i, A i]_{[\mathcal{P}(S)]}` and the $`\bot`-filter restricted
+product are second countable with no assumption on $`A(i)` (via the topological embedding into
+$`\Pi i, R i`), while $`\Pi^r i, [R i, A i]_{[\top]}` requires second countability only on the
+reference subspaces $`A(i)` (via {name}`RestrictedProduct.homeoTop`).
 
 Second countability ensures that the open-box topological basis generates the Borel σ-algebra of
-`Πʳ i, [R i, A i]` and unlocks standard Borel, product-measure, restricted Haar-measure, and
+$`\Pi^r i, [R i, A i]` and unlocks standard Borel, product-measure, restricted Haar-measure, and
 quotient-measure arguments on countable restricted products such as adele and idele groups. We
-establish it by covering `Πʳ i, [R i, A i]` with countably many open second-countable principal
-stages obtained by deleting arbitrary finite sets alongside the finite locus where `A i` fails to
+establish it by covering $`\Pi^r i, [R i, A i]` with countably many open second-countable principal
+stages obtained by deleting arbitrary finite sets alongside the finite locus where $`A(i)` fails to
 be open.
 
-The cofinite openness hypothesis cannot be dropped, even when every factor is compact metrizable
-and every reference set is a closed singleton: `TauCeti.not_firstCountableTopology_cantorSingleton`
-shows by diagonalization that `Πʳ _ : ℕ, [ℕ → Bool, {fun _ ↦ false}]` is not first countable (and
-hence not second countable).
+The cofinite openness hypothesis cannot be dropped, even when every factor is compact metrizable and
+every reference set is a closed singleton:
+{forward}`TauCeti.not_firstCountableTopology_cantorSingleton` shows by diagonalization that
+$`\Pi^r \_ : \mathbb{N}, [\mathbb{N} \to \mathrm{Bool}, \{\_ \mapsto \mathrm{false}\}]` is not first
+countable (and hence not second countable).
 
 ## Main results
 
-* `RestrictedProduct.secondCountableTopology_of_top`: `Πʳ i, [R i, A i]_[⊤]` is second countable
-  when `ι` is countable and every subspace `A i` is second countable.
-* `RestrictedProduct.secondCountableTopology_of_principal`,
-  `RestrictedProduct.secondCountableTopology_of_bot`: principal and `⊥` stages of a countable
-  family of second-countable spaces are second countable.
-* `RestrictedProduct.secondCountableTopology_of_cofinite`: `Πʳ i, [R i, A i]` is second countable
-  when `ι` is countable, every `R i` is second countable, and `∀ᶠ i in cofinite, IsOpen (A i)`.
-* `RestrictedProduct.instSecondCountableTopology`: instance under `[Fact (∀ i, IsOpen (A i))]`.
-* `RestrictedProduct.secondCountableTopology_of_finite`: instance over `[Finite ι]` for any
-  filter `𝓕`, with no openness hypothesis on `A i`.
-* `TauCeti.not_firstCountableTopology_cantorSingleton`,
-  `TauCeti.not_secondCountableTopology_cantorSingleton`: sharpness of cofinite openness of `A i`.
+* {forward}`RestrictedProduct.secondCountableTopology_of_top`: $`\Pi^r i, [R i, A i]_{[\top]}` is
+  second countable when $`\iota` is countable and every subspace $`A(i)` is second countable.
+* {forward}`RestrictedProduct.secondCountableTopology_of_principal`,
+  {forward}`RestrictedProduct.secondCountableTopology_of_bot`: principal and $`\bot` stages of a
+  countable family of second-countable spaces are second countable.
+* {forward}`RestrictedProduct.secondCountableTopology_of_cofinite`: $`\Pi^r i, [R i, A i]` is second
+  countable when $`\iota` is countable, every $`R(i)` is second countable, and
+  $`\forall^{\mathrm{f}} i \in \operatorname{cofinite}, \operatorname{IsOpen}(A(i))`.
+* {forward}`RestrictedProduct.instSecondCountableTopology`: instance under a {name}`Fact`
+  instance stating that every $`A(i)` is open.
+* {forward}`RestrictedProduct.secondCountableTopology_of_finite`: instance over
+  {forward_lean}`[Finite ι]` for any filter $`\mathcal{F}`, with no openness hypothesis on $`A(i)`.
+* {forward}`TauCeti.not_firstCountableTopology_cantorSingleton`,
+  {forward}`TauCeti.not_secondCountableTopology_cantorSingleton`: sharpness of cofinite openness of
+  $`A(i)`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* D. Ramakrishnan and R. J. Valenza, *Fourier Analysis on Number Fields*, Chapter 5.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* D. Ramakrishnan and R. J. Valenza, _Fourier Analysis on Number Fields_, Chapter 5.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -62,8 +70,8 @@ open scoped RestrictedProduct
 
 namespace RestrictedProduct
 
-/-- The `⊤`-filter restricted product `Πʳ i, [R i, A i]_[⊤]` over a countable index type with
-second-countable reference subspaces `A i` is second countable. -/
+/-- The $`\top`-filter restricted product {lean}`Πʳ i, [R i, A i]_[⊤]` over a countable index type
+with second-countable reference subspaces $`A(i)` is second countable. -/
 instance secondCountableTopology_of_top {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)}
     [Countable ι] [∀ i, TopologicalSpace (R i)] [∀ i, SecondCountableTopology (A i)] :
     SecondCountableTopology (Πʳ i, [R i, A i]_[⊤]) :=
@@ -74,20 +82,20 @@ section Principal
 variable {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)}
 variable [Countable ι] [∀ i, TopologicalSpace (R i)] [∀ i, SecondCountableTopology (R i)]
 
-/-- Every principal stage `Πʳ i, [R i, A i]_[𝓟 S]` over a countable index type with
-second-countable factors is second countable, with no assumption on `A i` or `S`. -/
+/-- Every principal stage {lean}`Πʳ i, [R i, A i]_[𝓟 S]` over a countable index type with
+second-countable factors is second countable, with no assumption on $`A(i)` or {lean}`S`. -/
 instance secondCountableTopology_of_principal {S : Set ι} :
     SecondCountableTopology (Πʳ i, [R i, A i]_[𝓟 S]) :=
   isEmbedding_coe_of_principal.secondCountableTopology
 
-/-- The `⊥`-filter restricted product `Πʳ i, [R i, A i]_[⊥]` over a countable index type with
-second-countable factors is second countable. -/
+/-- The $`\bot`-filter restricted product {lean}`Πʳ i, [R i, A i]_[⊥]` over a countable index type
+with second-countable factors is second countable. -/
 instance secondCountableTopology_of_bot :
     SecondCountableTopology (Πʳ i, [R i, A i]_[⊥]) :=
   isEmbedding_coe_of_bot.secondCountableTopology
 
-/-- A restricted product `Πʳ i, [R i, A i]` over a countable index type with second-countable
-factors is second countable whenever `A i` is open for cofinitely many `i`. -/
+/-- A restricted product {lean}`Πʳ i, [R i, A i]` over a countable index type with second-countable
+factors is second countable whenever $`A(i)` is open for cofinitely many $`i`. -/
 theorem secondCountableTopology_of_cofinite (hA : ∀ᶠ i in cofinite, IsOpen (A i)) :
     SecondCountableTopology (Πʳ i, [R i, A i]) := by
   classical
@@ -113,8 +121,8 @@ theorem secondCountableTopology_of_cofinite (hA : ∀ᶠ i in cofinite, IsOpen (
   by_contra hnot
   exact hi (Or.inr (hx.mem_toFinset.mpr hnot))
 
-/-- A restricted product `Πʳ i, [R i, A i]` over a countable index type with second-countable
-factors and open reference sets (`[Fact (∀ i, IsOpen (A i))]`) is second countable. -/
+/-- A restricted product {lean}`Πʳ i, [R i, A i]` over a countable index type with second-countable
+factors and open reference sets ({lean}`[Fact (∀ i, IsOpen (A i))]`) is second countable. -/
 instance instSecondCountableTopology [hA : Fact (∀ i, IsOpen (A i))] :
     SecondCountableTopology (Πʳ i, [R i, A i]) :=
   secondCountableTopology_of_cofinite (.of_forall hA.out)
@@ -126,8 +134,9 @@ section Finite
 variable {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)}
 variable [Finite ι] [∀ i, TopologicalSpace (R i)] [∀ i, SecondCountableTopology (R i)]
 
-/-- Over a finite index type, `Πʳ i, [R i, A i]_[𝓕]` is second countable for every filter `𝓕`
-whenever every factor `R i` is second countable, with no openness assumption on `A i`. -/
+/-- Over a finite index type, {lean}`Πʳ i, [R i, A i]_[𝓕]` is second countable for every filter
+{lean}`𝓕` whenever every factor $`R(i)` is second countable, with no openness assumption on $`A(i)`.
+-/
 instance secondCountableTopology_of_finite {𝓕 : Filter ι} :
     SecondCountableTopology (Πʳ i, [R i, A i]_[𝓕]) := by
   obtain ⟨S, rfl⟩ := Filter.eq_principal_of_finite 𝓕
@@ -139,10 +148,10 @@ end RestrictedProduct
 
 namespace TauCeti
 
-/-- Without cofinite openness of `A i`, a countable restricted product of compact metrizable
-spaces need not even be first countable: for Cantor space `ℕ → Bool` with closed singleton
-reference set `{fun _ ↦ false}` at every coordinate, `Πʳ _ : ℕ, [ℕ → Bool, {fun _ ↦ false}]` is
-not first countable. -/
+/-- Without cofinite openness of $`A(i)`, a countable restricted product of compact metrizable
+spaces need not even be first countable: for Cantor space {lean}`ℕ → Bool` with closed singleton
+reference set {lean}`({fun _ ↦ false} : Set (ℕ → Bool))` at every coordinate,
+{lean}`Πʳ _ : ℕ, [ℕ → Bool, {fun _ ↦ false}]` is not first countable. -/
 theorem not_firstCountableTopology_cantorSingleton :
     ¬ FirstCountableTopology
       (Πʳ _ : ℕ, [ℕ → Bool, ({fun _ ↦ false} : Set (ℕ → Bool))]) := by
@@ -186,9 +195,10 @@ theorem not_firstCountableTopology_cantorSingleton :
     RestrictedProduct.mem_box.mp (hnU (hm n)) n
   simp [ins, f, e] at hfalse
 
-/-- Without cofinite openness of `A i`, `Πʳ _ : ℕ, [ℕ → Bool, {fun _ ↦ false}]` is not second
-countable, showing that `hA : ∀ᶠ i in cofinite, IsOpen (A i)` in
-`RestrictedProduct.secondCountableTopology_of_cofinite` cannot be dropped. -/
+/-- Without cofinite openness of $`A(i)`, {lean}`Πʳ _ : ℕ, [ℕ → Bool, {fun _ ↦ false}]` is not
+second countable, showing that the hypothesis hA,
+$`\forall^{\mathrm{f}} i \in \operatorname{cofinite}, \operatorname{IsOpen}(A(i))`, in
+{name}`RestrictedProduct.secondCountableTopology_of_cofinite` cannot be dropped. -/
 theorem not_secondCountableTopology_cantorSingleton :
     ¬ SecondCountableTopology
       (Πʳ _ : ℕ, [ℕ → Bool, ({fun _ ↦ false} : Set (ℕ → Bool))]) := fun _ ↦

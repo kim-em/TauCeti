@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.BlockSucc
 public import TauCeti.Topology.Instances.Matrix.BlockSucc
 
+set_option doc.verso true
+
 /-!
 # Closed embeddings in the orthogonal towers
 

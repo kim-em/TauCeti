@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Topology.Category.TopCat.Action
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous actions on pairs as functors to `TopPair`
+# Continuous actions on pairs as functors to {name}`TopPair`
 
-Let a monoid `G` act on a space `X` by continuous maps `g • ·`, and let `S ⊆ X` be a subset which
-every `g • ·` carries into itself. Then each `g • ·` is a map of pairs `(X, S) ⟶ (X, S)`, and these
-form a functor `SingleObj G ⥤ TopPair` sending the unique object to `(X, S)`
-(`TopPair.ofSubsetActionFunctor`), the analogue for pairs of the action functor
-`TopCat.actionFunctor X G`.
+Let a monoid $`G` act on a space $`X` by continuous maps $`g \cdot \cdot`, and let $`S \subseteq X`
+be a subset which every $`g \cdot \cdot` carries into itself. Then each $`g \cdot \cdot` is a map of
+pairs $`(X, S) \longrightarrow (X, S)`, and these form a functor from
+{name}`CategoryTheory.SingleObj` $`G` to {name}`TopPair` sending the unique object to $`(X, S)`
+({forward}`TopPair.ofSubsetActionFunctor`), the analogue for pairs of the action functor
+{name}`TopCat.actionFunctor` of $`X` and $`G`.
 
-Composed with a relative homology theory, it is the action of `G` on the relative homology of
-`(X, S)`; for instance, for the quotient covering of a finite group action `G` and coefficients on
-which `|G|` is invertible, the relative homology of the base is the object of invariants of this
-action, by the transfer (`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`).
+Composed with a relative homology theory, it is the action of $`G` on the relative homology of
+$`(X, S)`; for instance, for the quotient covering of a finite group action $`G` and coefficients on
+which $`|G|` is invertible, the relative homology of the base is the object of invariants of this
+action, by the transfer
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Invariants")}`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`).
 -/
 
 public section
@@ -34,9 +39,9 @@ namespace TopPair
 variable (X : TopCat.{w}) (G : Type*) [Monoid G] [MulAction G X] [ContinuousConstSMul G X]
   (S : Set X) (hS : ∀ g : G, Set.MapsTo (g • ·) S S)
 
-/-- A continuous action of a monoid `G` on a space `X` preserving a subset `S`, as the functor
-`SingleObj G ⥤ TopPair` sending the unique object to the pair `(X, S)` and `g` to the map of pairs
-induced by `g • ·`. -/
+/-- A continuous action of a monoid {lean}`G` on a space {lean}`X` preserving a subset {lean}`S`, as
+the functor {lean}`SingleObj G ⥤ TopPair` sending the unique object to the pair $`(X, S)` and $`g`
+to the map of pairs induced by $`g \cdot \cdot`. -/
 @[expose]
 def ofSubsetActionFunctor : SingleObj G ⥤ TopPair.{w} :=
   SingleObj.functor

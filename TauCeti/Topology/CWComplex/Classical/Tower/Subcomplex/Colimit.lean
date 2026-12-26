@@ -12,35 +12,54 @@ public import TauCeti.Topology.CWComplex.Classical.RelativeCWComplex
 public import TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Basic
 import TauCeti.Topology.CWComplex.Classical.Image
 import TauCeti.Topology.Category.TopCat.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CW structure and normality on colimits of CW subcomplex towers
 
-Given `T : TauCeti.CWSubcomplexTower W newCell`, this file constructs a classical `CWComplex`
-structure on any colimit cocone `hc : IsColimit c` of `T.diagram : ℕ ⥤ TopCat`
-(`TauCeti.CWSubcomplexTower.cwComplexOfIsColimit`) and on `T.Union := colimit T.diagram`
-(`TauCeti.CWSubcomplexTower.instCWComplexUnion`):
+Given a tower $`T` of type {name}`TauCeti.CWSubcomplexTower` with stages $`W` and new cells
+$`\operatorname{newCell}`, this file constructs a classical {name}`Topology.CWComplex` structure on
+any colimit cocone $`c` (with {name}`CategoryTheory.Limits.IsColimit` witness $`hc`) of the
+{name}`TauCeti.CWSubcomplexTower.diagram` of $`T`, a functor from $`\mathbb{N}` to {name}`TopCat`
+({forward}`TauCeti.CWSubcomplexTower.cwComplexOfIsColimit`) and on
+{forward}`TauCeti.CWSubcomplexTower.Union` of $`T`, the {name}`CategoryTheory.Limits.colimit` of the
+{name}`TauCeti.CWSubcomplexTower.diagram` of $`T`
+({forward}`TauCeti.CWSubcomplexTower.instCWComplexUnion`):
 
-* **Cells and characteristic maps.** Its `n`-cells correspond to `Σ k : ℕ, newCell k n`
-  (`cwComplexOfIsColimitCellEquiv`, `unionCellEquiv`), with characteristic maps pushed forward from
-  birth stages along `c.ι.app k` (`Topology.IsClosedEmbedding.relCWComplex`).
-* **Normality and Hausdorff separation.** Stagewise normality (`instNormalSpaceOfCWComplexUniv`) and
-  closed singletons (`t1Space_of_isColimit`) yield `NormalSpace` and `T2Space` on the colimit via
-  `TauCeti.TopCat.normalSpace_of_isColimit`, independently of paracompactness.
-* **Closure-finiteness, stage subcomplexes, weak topology, and categorical comparison.** Every
-  cell's closure equals its closed cell, lies in `range (c.ι.app k)`, and meets finitely many open
-  cells (all at stages `≤ k`); each stage embeds onto a `CWComplex.Subcomplex` (`stageSubcomplex`,
-  `unionStageSubcomplex`); the stage final and closed-ball weak topologies coincide
-  (`iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall`); reindexing by dimension yields
-  `TopCat.CWComplex` (`toTopCatCWComplexOfIsColimit`, `TopCat.toTopCatCWComplex`); and towers whose
-  new cells vanish past stage `k₀` satisfy `c.pt ≃ₜ W k₀` (`homeomorphOfIsEmptyNewCell`,
-  `unionHomeomorphOfIsEmptyNewCell`, `constUnionHomeomorph`).
+* *Cells and characteristic maps.* Its $`n`-cells correspond to
+  $`\Sigma(k) : \mathbb{N}, \operatorname{newCell}(k, n)`
+  ({forward (full := TauCeti.CWSubcomplexTower.cwComplexOfIsColimitCellEquiv)}`cwComplexOfIsColimitCellEquiv`,
+  {forward (full := TauCeti.CWSubcomplexTower.unionCellEquiv)}`unionCellEquiv`), with characteristic
+  maps pushed forward from birth stages along the cocone component $`\iota_k` of $`c` at stage $`k`
+  ({name}`Topology.IsClosedEmbedding.relCWComplex`).
+* *Normality and Hausdorff separation.* Stagewise normality
+  ({name}`TauCeti.instNormalSpaceOfCWComplexUniv`) and closed singletons
+  ({name (full := TauCeti.CWSubcomplexTower.t1Space_of_isColimit)}`t1Space_of_isColimit`) yield
+  {name}`NormalSpace` and {name}`T2Space` on the colimit via
+  {name}`TauCeti.TopCat.normalSpace_of_isColimit`, independently of paracompactness.
+* *Closure-finiteness, stage subcomplexes, weak topology, and categorical comparison.* Every cell's
+  closure equals its closed cell, lies in the {name}`Set.range` of the cocone component $`\iota_k`
+  of $`c`, and meets finitely many open cells (all at stages $`\le k`); each stage embeds onto a
+  {name}`Topology.CWComplex.Subcomplex`
+  ({forward (full := TauCeti.CWSubcomplexTower.stageSubcomplex)}`stageSubcomplex`,
+  {forward (full := TauCeti.CWSubcomplexTower.unionStageSubcomplex)}`unionStageSubcomplex`); the
+  stage final and closed-ball weak topologies coincide
+  ({forward (full := TauCeti.CWSubcomplexTower.iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall)}`iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall`);
+  reindexing by dimension yields {name}`TopCat.CWComplex`
+  ({forward (full := TauCeti.CWSubcomplexTower.toTopCatCWComplexOfIsColimit)}`toTopCatCWComplexOfIsColimit`,
+  {name}`TopCat.toTopCatCWComplex`); and towers whose new cells vanish past stage $`k_0` satisfy a
+  homeomorphism between the cocone point of $`c` and $`W(k_0)`
+  ({forward (full := TauCeti.CWSubcomplexTower.homeomorphOfIsEmptyNewCell)}`homeomorphOfIsEmptyNewCell`,
+  {forward (full := TauCeti.CWSubcomplexTower.unionHomeomorphOfIsEmptyNewCell)}`unionHomeomorphOfIsEmptyNewCell`,
+  {forward (full := TauCeti.CWSubcomplexTower.constUnionHomeomorph)}`constUnionHomeomorph`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Propositions A.1, A.2, and A.3.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section
@@ -53,7 +72,7 @@ universe u
 
 namespace TauCeti.CWSubcomplexTower
 
-/-! ### Classical `CWComplex` structure and properties on any colimit cocone -/
+/-! ### Classical {name}`CWComplex` structure and properties on any colimit cocone -/
 
 section IsColimit
 
@@ -61,8 +80,9 @@ variable {W : ℕ → Type u}
   [∀ k, TopologicalSpace (W k)] [∀ k, T2Space (W k)] [∀ k, CWComplex (univ : Set (W k))]
   {newCell : ℕ → ℕ → Type u} (T : CWSubcomplexTower W newCell) {c : Cocone T.diagram}
 
-/-- On the closed unit ball, `c.ι.app k` sends the characteristic map of
-`T.stageCellEquiv k n ⟨⟨m, j⟩, hmk⟩` to the characteristic map of `⟨m, j⟩` from its birth stage. -/
+/-- On the closed unit ball, {lean}`c.ι.app k` sends the characteristic map of
+{lean}`T.stageCellEquiv k n ⟨⟨m, j⟩, hmk⟩` to the characteristic map of $`\langle m, j\rangle` from
+its birth stage. -/
 theorem ι_map_stageCellEquiv {m k : ℕ} (hmk : m ≤ k) (n : ℕ) (j : newCell m n)
     {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     c.ι.app k (map (C := (univ : Set (W k))) n (T.stageCellEquiv k n ⟨⟨m, j⟩, hmk⟩) x) =
@@ -113,10 +133,11 @@ private lemma image_ι_image_map_eq_cellPartialEquiv {k n : ℕ} (i : cell (univ
   let q := (T.stageCellEquiv k n).symm i
   rw [T.cellPartialEquiv_image_eq_of_le hc q.property hs, (T.stageCellEquiv k n).apply_symm_apply i]
 
-/-- **Classical `CWComplex` structure on any colimit `c.pt` of a `CWSubcomplexTower`.**
-Its `n`-cells correspond to `Σ k : ℕ, newCell k n` (`cwComplexOfIsColimitCellEquiv`), with
-characteristic maps factoring through their birth stages
-(`map_cwComplexOfIsColimitCellEquiv_symm_apply`). -/
+/-- *Classical {name}`CWComplex` structure on any colimit {lean}`c.pt` of a
+{name}`CWSubcomplexTower`.* Its $`n`-cells correspond to
+$`\Sigma(k) : \mathbb{N}, \operatorname{newCell}(k, n)` ({forward}`cwComplexOfIsColimitCellEquiv`),
+with characteristic maps factoring through their birth stages
+({forward}`map_cwComplexOfIsColimitCellEquiv_symm_apply`). -/
 @[instance_reducible]
 def cwComplexOfIsColimit : CWComplex (univ : Set c.pt) where
   cell n := Σ k : ℕ, newCell k n
@@ -160,8 +181,8 @@ def cwComplexOfIsColimit : CWComplex (univ : Set c.pt) where
     exact mem_iUnion₂.2
       ⟨n, ((T.stageCellEquiv k n).symm i).val, x, hx, (T.ι_map_eq_cellPartialEquiv hc i hx).symm⟩
 
-/-- Equivalence identifying the `n`-cells of `T.cwComplexOfIsColimit hc` with
-`Σ k : ℕ, newCell k n` without unfolding the CW structure. -/
+/-- Equivalence identifying the {lean}`n`-cells of {lean}`T.cwComplexOfIsColimit hc` with
+{lean}`Σ k : ℕ, newCell k n` without unfolding the CW structure. -/
 def cwComplexOfIsColimitCellEquiv (n : ℕ) :
     letI := T.cwComplexOfIsColimit hc; cell (univ : Set c.pt) n ≃ Σ k : ℕ, newCell k n :=
   Equiv.refl _
@@ -177,8 +198,9 @@ private lemma map_cwComplexOfIsColimitCellEquiv_symm (n : ℕ) (p : Σ k : ℕ, 
       c.ι.app p.1 (map (C := (univ : Set (W p.1))) n (T.birthCell p.1 n p.2) x) :=
   congrFun (T.coe_cellPartialEquiv hc n p) x
 
-/-- On the closed unit ball, the characteristic map of `p = ⟨m, j⟩` in `c.pt` agrees with the
-characteristic map of `T.stageCellEquiv k n ⟨p, hpk⟩` in any later stage `W k` (`m ≤ k`). -/
+/-- On the closed unit ball, the characteristic map of $`p = \langle m, j\rangle` in {lean}`c.pt`
+agrees with the characteristic map of {lean}`T.stageCellEquiv k n ⟨p, hpk⟩` in any later stage
+{lean}`W k` ($`m \le k`). -/
 lemma map_cwComplexOfIsColimitCellEquiv_symm_apply_of_le (n : ℕ) (p : Σ m : ℕ, newCell m n)
     {k : ℕ} (hpk : p.1 ≤ k) {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     letI := T.cwComplexOfIsColimit hc
@@ -225,8 +247,8 @@ lemma closedCell_cwComplexOfIsColimitCellEquiv_symm_of_le (n : ℕ) (p : Σ m : 
   rw [cellFrontier, T.map_cwComplexOfIsColimitCellEquiv_symm hc, T.coe_cellPartialEquiv,
     ← image_image]; rfl
 
-/-- On the closed unit ball, `c.ι.app k` sends each stage characteristic map to the characteristic
-map of its corresponding colimit cell. -/
+/-- On the closed unit ball, {lean}`c.ι.app k` sends each stage characteristic map to the
+characteristic map of its corresponding colimit cell. -/
 theorem ι_map_eq_map (k n : ℕ) (i : cell (univ : Set (W k)) n) {x : Fin n → ℝ}
     (hx : x ∈ closedBall 0 1) : letI := T.cwComplexOfIsColimit hc
     c.ι.app k (map (C := (univ : Set (W k))) n i x) =
@@ -235,7 +257,8 @@ theorem ι_map_eq_map (k n : ℕ) (i : cell (univ : Set (W k)) n) {x : Fin n →
   let _ := T.cwComplexOfIsColimit hc; rw [T.map_cwComplexOfIsColimitCellEquiv_symm hc]
   exact T.ι_map_eq_cellPartialEquiv hc i hx
 
-/-- `c.ι.app k` maps each open cell of `W k` onto the open cell of its colimit cell in `c.pt`. -/
+/-- {lean}`c.ι.app k` maps each open cell of {lean}`W k` onto the open cell of its colimit cell in
+{lean}`c.pt`. -/
 theorem image_ι_openCell (k n : ℕ) (i : cell (univ : Set (W k)) n) :
     letI := T.cwComplexOfIsColimit hc
     c.ι.app k '' openCell (C := (univ : Set (W k))) n i =
@@ -245,8 +268,8 @@ theorem image_ι_openCell (k n : ℕ) (i : cell (univ : Set (W k)) n) :
   rw [openCell, openCell, T.map_cwComplexOfIsColimitCellEquiv_symm hc]
   exact T.image_ι_image_map_eq_cellPartialEquiv hc i ball_subset_closedBall
 
-/-- `c.ι.app k` maps each closed cell of `W k` onto the closed cell of its colimit cell in
-`c.pt`. -/
+/-- {lean}`c.ι.app k` maps each closed cell of {lean}`W k` onto the closed cell of its colimit cell
+in {lean}`c.pt`. -/
 theorem image_ι_closedCell (k n : ℕ) (i : cell (univ : Set (W k)) n) :
     letI := T.cwComplexOfIsColimit hc
     c.ι.app k '' closedCell (C := (univ : Set (W k))) n i =
@@ -256,15 +279,15 @@ theorem image_ι_closedCell (k n : ℕ) (i : cell (univ : Set (W k)) n) :
   rw [closedCell, closedCell, T.map_cwComplexOfIsColimitCellEquiv_symm hc]
   exact T.image_ι_image_map_eq_cellPartialEquiv hc i Subset.rfl
 
-/-- Any colimit of a `CWSubcomplexTower` is a normal space. -/
+/-- Any colimit of a {name}`CWSubcomplexTower` is a normal space. -/
 theorem normalSpace_of_isColimit (hc : IsColimit c) : NormalSpace c.pt :=
   TauCeti.TopCat.normalSpace_of_isColimit (fun n ↦ T.isClosedEmbedding_diagram_map n.le_succ) hc
 
-/-- Any colimit of a `CWSubcomplexTower` is Hausdorff. -/
+/-- Any colimit of a {name}`CWSubcomplexTower` is Hausdorff. -/
 theorem t2Space_of_isColimit (hc : IsColimit c) : T2Space c.pt :=
   have := T.normalSpace_of_isColimit hc; have := T.t1Space_of_isColimit hc; inferInstance
 
-/-- In `c.pt`, the closure of every open cell equals its closed cell. -/
+/-- In {lean}`c.pt`, the closure of every open cell equals its closed cell. -/
 theorem closure_openCell_eq_closedCell (n : ℕ) :
     letI := T.cwComplexOfIsColimit hc
     ∀ i : cell (univ : Set c.pt) n,
@@ -272,8 +295,8 @@ theorem closure_openCell_eq_closedCell (n : ℕ) :
   letI := T.cwComplexOfIsColimit hc; letI := T.t2Space_of_isColimit hc
   fun _ ↦ RelCWComplex.closure_openCell_eq_closedCell
 
-/-- The closure of each open cell `i` in `c.pt` lies in
-`range (c.ι.app (T.cwComplexOfIsColimitCellEquiv hc n i).1)`. -/
+/-- The closure of each open cell {lean}`i` in {lean}`c.pt` lies in
+{lean}`range (c.ι.app (T.cwComplexOfIsColimitCellEquiv hc n i).1)`. -/
 theorem closure_openCell_subset_range_ι (n : ℕ) :
     letI := T.cwComplexOfIsColimit hc
     ∀ i : cell (univ : Set c.pt) n,
@@ -285,9 +308,9 @@ theorem closure_openCell_subset_range_ι (n : ℕ) :
     T.closedCell_cwComplexOfIsColimitCellEquiv_symm hc]
   exact image_subset_range _ _
 
-/-- **Stage-refined closure-finiteness:** the cell frontier of an `n`-cell `i` in `c.pt` is covered
-by finitely many closed cells of strictly smaller dimension, all born at stages at most the birth
-stage of `i`. -/
+/-- *Stage-refined closure-finiteness:* the cell frontier of an {lean}`n`-cell {lean}`i` in
+{lean}`c.pt` is covered by finitely many closed cells of strictly smaller dimension, all born at
+stages at most the birth stage of {lean}`i`. -/
 theorem cellFrontier_subset_finite_closedCell_cwComplexOfIsColimitCellEquiv_fst_le (n : ℕ) :
     letI := T.cwComplexOfIsColimit hc
     ∀ i : cell (univ : Set c.pt) n,
@@ -315,7 +338,7 @@ theorem cellFrontier_subset_finite_closedCell_cwComplexOfIsColimitCellEquiv_fst_
       (T.cwComplexOfIsColimitCellEquiv hc m).symm ((T.stageCellEquiv p.1 m).symm a).val := rfl
   rw [hemb, ← T.image_ι_closedCell hc]; exact mem_image_of_mem _ hya
 
-/-- A cell's closure in `c.pt` meets only finitely many open cells of `c.pt`. -/
+/-- A cell's closure in {lean}`c.pt` meets only finitely many open cells of {lean}`c.pt`. -/
 theorem finite_setOf_nonempty_closure_openCell_inter_openCell (n : ℕ) :
     letI := T.cwComplexOfIsColimit hc
     ∀ i : cell (univ : Set c.pt) n,
@@ -325,8 +348,9 @@ theorem finite_setOf_nonempty_closure_openCell_inter_openCell (n : ℕ) :
   letI := T.cwComplexOfIsColimit hc; letI := T.t2Space_of_isColimit hc
   TauCeti.finite_setOf_nonempty_closure_openCell_inter_openCell n
 
-/-- **The CW subcomplex of `c.pt` corresponding to stage `W k`**, with carrier `range (c.ι.app k)`
-and `n`-cells `{i | (T.cwComplexOfIsColimitCellEquiv hc n i).1 ≤ k}`. -/
+/-- *The CW subcomplex of {lean}`c.pt` corresponding to stage {lean}`W k`*, with carrier
+{lean}`range (c.ι.app k)` and $`n`-cells
+$`\{ i \mid \pi_1(\operatorname{cwComplexOfIsColimitCellEquiv}(T, hc, n, i)) \le k \}`. -/
 def stageSubcomplex (k : ℕ) :
     letI := T.cwComplexOfIsColimit hc; CWComplex.Subcomplex (univ : Set c.pt) :=
   letI := T.cwComplexOfIsColimit hc
@@ -361,8 +385,8 @@ lemma stageSubcomplex_monotone : letI := T.cwComplexOfIsColimit hc
   let _ := T.cwComplexOfIsColimit hc; rintro i j hij _ ⟨x, rfl⟩
   exact ⟨T.diagram.map (homOfLE hij) x, by rw [← ConcreteCategory.comp_apply, c.w]⟩
 
-/-- Every open cell of `c.pt` meeting `closure (openCell n i)` was born at a stage at most the birth
-stage of `i`. -/
+/-- Every open cell of {lean}`c.pt` meeting $`\operatorname{closure}(\operatorname{openCell}(n, i))`
+was born at a stage at most the birth stage of {lean}`i`. -/
 theorem cwComplexOfIsColimitCellEquiv_fst_le_of_nonempty_closure_openCell_inter {n m : ℕ} :
     letI := T.cwComplexOfIsColimit hc
     ∀ {i : cell (univ : Set c.pt) n} {j : cell (univ : Set c.pt) m},
@@ -375,7 +399,8 @@ theorem cwComplexOfIsColimitCellEquiv_fst_le_of_nonempty_closure_openCell_inter 
     ).disjoint_openCell_subcomplex_of_notMem hnot).le_bot
     ⟨hzO, T.closure_openCell_subset_range_ι hc n i hzCl⟩
 
-/-- Pulling `T.stageSubcomplex hc k` back along `c.ι.app (k + 1)` recovers `T.subcomplex k`. -/
+/-- Pulling {lean}`T.stageSubcomplex hc k` back along {lean}`c.ι.app (k + 1)` recovers
+{lean}`T.subcomplex k`. -/
 theorem preimage_ι_succ_stageSubcomplex (k : ℕ) : letI := T.cwComplexOfIsColimit hc
     c.ι.app (k + 1) ⁻¹' (T.stageSubcomplex hc k : Set c.pt) =
       (T.subcomplex k : Set (W (k + 1))) := by
@@ -383,7 +408,8 @@ theorem preimage_ι_succ_stageSubcomplex (k : ℕ) : letI := T.cwComplexOfIsColi
   simp only [T.coe_stageSubcomplex hc, T.coe_subcomplex, diagram_obj, TopCat.coe_of, mem_preimage,
     mem_range, ← T.ι_app_step_apply c k, (T.isClosedEmbedding_ι hc (k + 1)).injective.eq_iff]
 
-/-- Each stage `W k` is homeomorphic via `c.ι.app k` to `T.stageSubcomplex hc k`. -/
+/-- Each stage {lean}`W k` is homeomorphic via {lean}`c.ι.app k` to {lean}`T.stageSubcomplex hc k`.
+-/
 def homeomorphStageSubcomplex (k : ℕ) :
     letI := T.cwComplexOfIsColimit hc; W k ≃ₜ T.stageSubcomplex hc k :=
   letI := T.cwComplexOfIsColimit hc
@@ -394,7 +420,8 @@ def homeomorphStageSubcomplex (k : ℕ) :
     letI := T.cwComplexOfIsColimit hc
     (T.homeomorphStageSubcomplex hc k x : c.pt) = c.ι.app k x := (rfl)
 
-/-- Closedness in `c.pt` is equivalent to closedness of intersections with all closed cells. -/
+/-- Closedness in {lean}`c.pt` is equivalent to closedness of intersections with all closed cells.
+-/
 theorem isClosed_iff_forall_isClosed_inter_closedCell (A : Set c.pt) :
     letI := T.cwComplexOfIsColimit hc
     IsClosed A ↔ ∀ (n : ℕ) (i : cell (univ : Set c.pt) n),
@@ -410,14 +437,15 @@ theorem forall_isClosed_preimage_iff_forall_isClosed_inter_closedCell (A : Set c
   (TopCat.isClosed_iff_of_isColimit _ hc A).symm.trans
     (T.isClosed_iff_forall_isClosed_inter_closedCell hc A)
 
-/-- The topology on `c.pt` equals the topology coinduced by all closed-ball characteristic maps. -/
+/-- The topology on {lean}`c.pt` equals the topology coinduced by all closed-ball characteristic
+maps. -/
 theorem topologicalSpace_eq_iSup_coinduced_map_closedBall : letI := T.cwComplexOfIsColimit hc
     c.pt.str = ⨆ (n : ℕ) (i : cell (univ : Set c.pt) n), TopologicalSpace.coinduced
       (fun x : closedBall (0 : Fin n → ℝ) 1 ↦ map (C := (univ : Set c.pt)) n i x) inferInstance :=
   @TauCeti.topologicalSpace_eq_iSup_coinduced_map_closedBall c.pt c.pt.str
     (T.t2Space_of_isColimit hc) (T.cwComplexOfIsColimit hc)
 
-/-- **Equality of the stage final topology and the cellwise weak topology on `c.pt`.** -/
+/-- *Equality of the stage final topology and the cellwise weak topology on {lean}`c.pt`.* -/
 theorem iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall : letI := T.cwComplexOfIsColimit hc
     (⨆ k : ℕ, (T.diagram.obj k).str.coinduced (c.ι.app k)) =
       ⨆ (n : ℕ) (i : cell (univ : Set c.pt) n), TopologicalSpace.coinduced
@@ -425,12 +453,12 @@ theorem iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall : letI := T.cwComplex
   (TopCat.coinduced_of_isColimit c hc).symm.trans
     (T.topologicalSpace_eq_iSup_coinduced_map_closedBall hc)
 
-/-- **Categorical `TopCat.CWComplex` structure on `c.pt`**, obtained by reindexing cells `(k, n, j)`
-by dimension `n` first (`toTopCatCWComplexOfIsColimitStageReindexEquiv`). -/
+/-- *Categorical {name}`TopCat.CWComplex` structure on {lean}`c.pt`*, obtained by reindexing cells
+$`(k, n, j)` by dimension $`n` first ({forward}`toTopCatCWComplexOfIsColimitStageReindexEquiv`). -/
 abbrev toTopCatCWComplexOfIsColimit : TopCat.CWComplex c.pt :=
   @TopCat.toTopCatCWComplex c.pt (T.t2Space_of_isColimit hc) (T.cwComplexOfIsColimit hc)
 
-/-- The `n`-cells attached at step `n` of `T.toTopCatCWComplexOfIsColimit hc`. -/
+/-- The {lean}`n`-cells attached at step {lean}`n` of {lean}`T.toTopCatCWComplexOfIsColimit hc`. -/
 def toTopCatCWComplexOfIsColimitAttachCellsEquiv (n : ℕ) (hn : ¬ IsMax n) :
     ((T.toTopCatCWComplexOfIsColimit hc).attachCells n hn).ι ≃ Σ k : ℕ, newCell k n :=
   (@TopCat.toTopCatCWComplexAttachCellsEquiv c.pt (T.t2Space_of_isColimit hc)
@@ -441,7 +469,7 @@ lemma toTopCatCWComplexOfIsColimitAttachCellsEquiv_eq (n : ℕ) (hn : ¬ IsMax n
       (@TopCat.toTopCatCWComplexAttachCellsEquiv c.pt (T.t2Space_of_isColimit hc)
         (T.cwComplexOfIsColimit hc) n hn).trans (T.cwComplexOfIsColimitCellEquiv hc n) := (rfl)
 
-/-- Dimension-indexed identification of `(T.toTopCatCWComplexOfIsColimit hc).Cells`. -/
+/-- Dimension-indexed identification of {lean}`(T.toTopCatCWComplexOfIsColimit hc).Cells`. -/
 def toTopCatCWComplexOfIsColimitCellsEquiv :
     (T.toTopCatCWComplexOfIsColimit hc).Cells ≃ Σ (n : ℕ) (k : ℕ), newCell k n :=
   (@TopCat.toTopCatCWComplexCellsEquiv c.pt (T.t2Space_of_isColimit hc)
@@ -462,8 +490,8 @@ def toTopCatCWComplexOfIsColimitCellsEquiv :
   @TopCat.toTopCatCWComplexCellsEquiv_symm_apply c.pt (T.t2Space_of_isColimit hc)
     (T.cwComplexOfIsColimit hc) n ((T.cwComplexOfIsColimitCellEquiv hc n).symm ⟨k, j⟩)
 
-/-- Reindexing equivalence between `(T.toTopCatCWComplexOfIsColimit hc).Cells` and stage-ordered
-cells `Σ (k : ℕ) (n : ℕ), newCell k n`. -/
+/-- Reindexing equivalence between {lean}`(T.toTopCatCWComplexOfIsColimit hc).Cells` and
+stage-ordered cells {lean}`Σ (k : ℕ) (n : ℕ), newCell k n`. -/
 def toTopCatCWComplexOfIsColimitStageReindexEquiv :
     (T.toTopCatCWComplexOfIsColimit hc).Cells ≃ Σ (k : ℕ) (n : ℕ), newCell k n :=
   (T.toTopCatCWComplexOfIsColimitCellsEquiv hc).trans
@@ -497,8 +525,8 @@ lemma toTopCatCWComplexOfIsColimit_cells_ι_apply (γ : (T.toTopCatCWComplexOfIs
       (T.cwComplexOfIsColimit hc) γ.j γ.hj γ.k)]
   exact T.map_cwComplexOfIsColimitCellEquiv_symm_apply hc γ.j _ _
 
-/-- If `T` attaches no new cells after stage `k₀`, the stage inclusion `c.ι.app k₀ : W k₀ → c.pt`
-is surjective. -/
+/-- If {lean}`T` attaches no new cells after stage {lean}`k₀`, the stage inclusion
+{lean}`c.ι.app k₀ : W k₀ → c.pt` is surjective. -/
 theorem surjective_ι_of_isEmpty_newCell (hc : IsColimit c) (k₀ : ℕ)
     (h : ∀ k ≥ k₀, ∀ n, IsEmpty (newCell (k + 1) n)) : Function.Surjective (c.ι.app k₀) := by
   let _ := T.cwComplexOfIsColimit hc; intro z
@@ -512,8 +540,8 @@ theorem surjective_ι_of_isEmpty_newCell (hc : IsColimit c) (k₀ : ℕ)
     | zero => cases hkm
     | succ k => exact ((h k (Nat.le_of_lt_succ hkm) n).false j).elim
 
-/-- If `T` attaches no new cells after stage `k₀`, any colimit `c.pt` of `T.diagram` is
-homeomorphic to `W k₀` via the inverse of `c.ι.app k₀`. -/
+/-- If {lean}`T` attaches no new cells after stage {lean}`k₀`, any colimit {lean}`c.pt` of
+{lean}`T.diagram` is homeomorphic to {lean}`W k₀` via the inverse of {lean}`c.ι.app k₀`. -/
 def homeomorphOfIsEmptyNewCell (k₀ : ℕ) (h : ∀ k ≥ k₀, ∀ n, IsEmpty (newCell (k + 1) n)) :
     c.pt ≃ₜ W k₀ :=
   ((T.isClosedEmbedding_ι hc k₀).isEmbedding.toHomeomorphOfSurjective
@@ -528,7 +556,8 @@ def homeomorphOfIsEmptyNewCell (k₀ : ℕ) (h : ∀ k ≥ k₀, ∀ n, IsEmpty 
 
 end IsColimit
 
-/-! ### Canonical colimit carrier `T.Union` and `instCWComplexUnion` -/
+/-! ### Canonical colimit carrier {forward}`TauCeti.CWSubcomplexTower.Union` of $`T` and
+{forward}`instCWComplexUnion` -/
 
 section Union
 
@@ -536,10 +565,10 @@ variable {W : ℕ → Type u}
   [∀ k, TopologicalSpace (W k)] [∀ k, T2Space (W k)] [∀ k, CWComplex (univ : Set (W k))]
   {newCell : ℕ → ℕ → Type u} (T : CWSubcomplexTower W newCell)
 
-/-- The canonical raw final-topology union `colimit T.diagram` in `TopCat.{u}`. -/
+/-- The canonical raw final-topology union {lean}`colimit T.diagram` in {lean}`TopCat.{u}`. -/
 abbrev Union : TopCat.{u} := colimit T.diagram
 
-/-- The canonical closed embedding `W k ⟶ T.Union` of stage `k` into the union. -/
+/-- The canonical closed embedding {lean}`W k ⟶ T.Union` of stage {lean}`k` into the union. -/
 abbrev incl (k : ℕ) : TopCat.of (W k) ⟶ T.Union := colimit.ι T.diagram k
 @[reassoc (attr := simp)] lemma step_comp_incl (k : ℕ) :
     TopCat.ofHom (T.step k) ≫ T.incl (k + 1) = T.incl k := by rw [← T.diagram_map_succ, colimit.w]
@@ -548,9 +577,9 @@ abbrev incl (k : ℕ) : TopCat.of (W k) ⟶ T.Union := colimit.ι T.diagram k
 theorem isClosedEmbedding_incl (k : ℕ) : IsClosedEmbedding (T.incl k) :=
   T.isClosedEmbedding_ι (colimit.isColimit T.diagram) k
 
-/-- **Classical `CWComplex` structure on `T.Union`.** Its `n`-cells correspond to
-`Σ k : ℕ, newCell k n` (`unionCellEquiv`), with characteristic maps given by
-`map_unionCellEquiv_symm_apply`. -/
+/-- *Classical {name}`CWComplex` structure on {lean}`T.Union`.* Its $`n`-cells correspond to
+$`\Sigma(k) : \mathbb{N}, \operatorname{newCell}(k, n)` ({forward}`unionCellEquiv`), with
+characteristic maps given by {forward}`map_unionCellEquiv_symm_apply`. -/
 instance instCWComplexUnion : CWComplex (univ : Set T.Union) :=
   T.cwComplexOfIsColimit (colimit.isColimit T.diagram)
 lemma instCWComplexUnion_eq :
@@ -560,7 +589,8 @@ instance instNormalSpaceUnion : NormalSpace T.Union :=
   T.normalSpace_of_isColimit (colimit.isColimit T.diagram)
 instance instT2SpaceUnion : T2Space T.Union := T.t2Space_of_isColimit (colimit.isColimit T.diagram)
 
-/-- Equivalence identifying the `n`-cells of `T.Union` with `Σ k : ℕ, newCell k n`. -/
+/-- Equivalence identifying the {lean}`n`-cells of {lean}`T.Union` with
+{lean}`Σ k : ℕ, newCell k n`. -/
 def unionCellEquiv (n : ℕ) : cell (univ : Set T.Union) n ≃ Σ k : ℕ, newCell k n :=
   T.cwComplexOfIsColimitCellEquiv (colimit.isColimit T.diagram) n
 @[simp] lemma map_unionCellEquiv_symm_apply (n : ℕ) (p : Σ k : ℕ, newCell k n) (x : Fin n → ℝ) :
@@ -568,8 +598,9 @@ def unionCellEquiv (n : ℕ) : cell (univ : Set T.Union) n ≃ Σ k : ℕ, newCe
       T.incl p.1 (map (C := (univ : Set (W p.1))) n (T.birthCell p.1 n p.2) x) :=
   T.map_cwComplexOfIsColimitCellEquiv_symm_apply (colimit.isColimit T.diagram) n p x
 
-/-- On the closed unit ball, the characteristic map of `p = ⟨m, j⟩` in `T.Union` agrees with that of
-`T.stageCellEquiv k n ⟨p, hpk⟩` in any later stage `W k` (`m ≤ k`). -/
+/-- On the closed unit ball, the characteristic map of $`p = \langle m, j\rangle` in {lean}`T.Union`
+agrees with that of {lean}`T.stageCellEquiv k n ⟨p, hpk⟩` in any later stage {lean}`W k`
+($`m \le k`). -/
 lemma map_unionCellEquiv_symm_apply_of_le (n : ℕ) (p : Σ m : ℕ, newCell m n) {k : ℕ} (hpk : p.1 ≤ k)
     {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     map (C := (univ : Set T.Union)) n ((T.unionCellEquiv n).symm p) x =
@@ -616,7 +647,7 @@ lemma closure_openCell_subset_range_incl (n : ℕ) (i : cell (univ : Set T.Union
     closure (openCell (C := (univ : Set T.Union)) n i) ⊆ range (T.incl (T.unionCellEquiv n i).1) :=
   T.closure_openCell_subset_range_ι (colimit.isColimit T.diagram) n i
 
-/-- Stage-refined closure-finiteness on `T.Union`. -/
+/-- Stage-refined closure-finiteness on {lean}`T.Union`. -/
 theorem cellFrontier_subset_finite_closedCell_unionCellEquiv_fst_le (n : ℕ)
     (i : cell (univ : Set T.Union) n) :
     ∃ I : ∀ m, Finset {j : cell (univ : Set T.Union) m //
@@ -626,8 +657,8 @@ theorem cellFrontier_subset_finite_closedCell_unionCellEquiv_fst_le (n : ℕ)
   T.cellFrontier_subset_finite_closedCell_cwComplexOfIsColimitCellEquiv_fst_le
     (colimit.isColimit T.diagram) n i
 
-/-- Every open cell of `T.Union` meeting `closure (openCell n i)` was born at a stage at most the
-birth stage of `i`. -/
+/-- Every open cell of {lean}`T.Union` meeting {lean}`closure (openCell n i)` was born at a stage at
+most the birth stage of {lean}`i`. -/
 theorem unionCellEquiv_fst_le_of_nonempty_closure_openCell_inter {n m : ℕ}
     {i : cell (univ : Set T.Union) n} {j : cell (univ : Set T.Union) m}
     (h : (closure (openCell (C := (univ : Set T.Union)) n i) ∩
@@ -636,7 +667,8 @@ theorem unionCellEquiv_fst_le_of_nonempty_closure_openCell_inter {n m : ℕ}
   T.cwComplexOfIsColimitCellEquiv_fst_le_of_nonempty_closure_openCell_inter
     (colimit.isColimit T.diagram) h
 
-/-- The specified `CWComplex.Subcomplex` of `T.Union` onto which stage `W k` embeds. -/
+/-- The specified {name}`CWComplex.Subcomplex` of {lean}`T.Union` onto which stage {lean}`W k`
+embeds. -/
 def unionStageSubcomplex (k : ℕ) : CWComplex.Subcomplex (univ : Set T.Union) :=
   T.stageSubcomplex (colimit.isColimit T.diagram) k
 @[simp] lemma coe_unionStageSubcomplex (k : ℕ) :
@@ -651,20 +683,22 @@ def unionStageSubcomplex (k : ℕ) : CWComplex.Subcomplex (univ : Set T.Union) :
 lemma unionStageSubcomplex_monotone : Monotone T.unionStageSubcomplex :=
   T.stageSubcomplex_monotone (colimit.isColimit T.diagram)
 
-/-- Pulling `T.unionStageSubcomplex k` back along `T.incl (k + 1)` recovers `T.subcomplex k`. -/
+/-- Pulling {lean}`T.unionStageSubcomplex k` back along {lean}`T.incl (k + 1)` recovers
+{lean}`T.subcomplex k`. -/
 theorem preimage_incl_succ_unionStageSubcomplex (k : ℕ) :
     T.incl (k + 1) ⁻¹' (T.unionStageSubcomplex k : Set T.Union) =
       (T.subcomplex k : Set (W (k + 1))) :=
   T.preimage_ι_succ_stageSubcomplex (colimit.isColimit T.diagram) k
 
-/-- Homeomorphism of `W k` onto its CW subcomplex `T.unionStageSubcomplex k` in `T.Union`. -/
+/-- Homeomorphism of {lean}`W k` onto its CW subcomplex {lean}`T.unionStageSubcomplex k` in
+{lean}`T.Union`. -/
 def homeomorphUnionStageSubcomplex (k : ℕ) : W k ≃ₜ T.unionStageSubcomplex k :=
   T.homeomorphStageSubcomplex (colimit.isColimit T.diagram) k
 @[simp] lemma coe_homeomorphUnionStageSubcomplex_apply (k : ℕ) (x : W k) :
     (T.homeomorphUnionStageSubcomplex k x : T.Union) = T.incl k x :=
   T.coe_homeomorphStageSubcomplex_apply (colimit.isColimit T.diagram) k x
 
-/-- Equality of the stage final topology and the cellwise weak topology on `T.Union`. -/
+/-- Equality of the stage final topology and the cellwise weak topology on {lean}`T.Union`. -/
 theorem iSup_coinduced_incl_eq_iSup_coinduced_map_closedBall :
     (⨆ k : ℕ, (T.diagram.obj k).str.coinduced (T.incl k)) =
       ⨆ (n : ℕ) (i : cell (univ : Set T.Union) n), TopologicalSpace.coinduced
@@ -672,7 +706,7 @@ theorem iSup_coinduced_incl_eq_iSup_coinduced_map_closedBall :
         inferInstance :=
   T.iSup_coinduced_ι_eq_iSup_coinduced_map_closedBall (colimit.isColimit T.diagram)
 
-/-- The `n`-cells attached at step `n` of `T.Union.toTopCatCWComplex`. -/
+/-- The {lean}`n`-cells attached at step {lean}`n` of {lean}`T.Union.toTopCatCWComplex`. -/
 def unionToTopCatCWComplexAttachCellsEquiv (n : ℕ) (hn : ¬ IsMax n) :
     (T.Union.toTopCatCWComplex.attachCells n hn).ι ≃ Σ k : ℕ, newCell k n :=
   T.toTopCatCWComplexOfIsColimitAttachCellsEquiv (colimit.isColimit T.diagram) n hn
@@ -680,7 +714,7 @@ lemma unionToTopCatCWComplexAttachCellsEquiv_eq (n : ℕ) (hn : ¬ IsMax n) :
     T.unionToTopCatCWComplexAttachCellsEquiv n hn =
       (T.Union.toTopCatCWComplexAttachCellsEquiv n hn).trans (T.unionCellEquiv n) := (rfl)
 
-/-- Dimension-indexed identification of `T.Union.toTopCatCWComplex.Cells`. -/
+/-- Dimension-indexed identification of {lean}`T.Union.toTopCatCWComplex.Cells`. -/
 def unionToTopCatCWComplexCellsEquiv :
     T.Union.toTopCatCWComplex.Cells ≃ Σ (n : ℕ) (k : ℕ), newCell k n :=
   T.toTopCatCWComplexOfIsColimitCellsEquiv (colimit.isColimit T.diagram)
@@ -693,7 +727,8 @@ def unionToTopCatCWComplexCellsEquiv :
       ⟨n, not_isMax n, (T.unionToTopCatCWComplexAttachCellsEquiv n (not_isMax n)).symm ⟨k, j⟩⟩ :=
   T.toTopCatCWComplexOfIsColimitCellsEquiv_symm_apply (colimit.isColimit T.diagram) n k j
 
-/-- Reindexing equivalence between `T.Union.toTopCatCWComplex.Cells` and stage-ordered cells. -/
+/-- Reindexing equivalence between {lean}`T.Union.toTopCatCWComplex.Cells` and stage-ordered cells.
+-/
 def unionToTopCatCWComplexStageReindexEquiv :
     T.Union.toTopCatCWComplex.Cells ≃ Σ (k : ℕ) (n : ℕ), newCell k n :=
   T.toTopCatCWComplexOfIsColimitStageReindexEquiv (colimit.isColimit T.diagram)
@@ -715,7 +750,8 @@ lemma union_toTopCatCWComplex_cells_ι_apply (γ : T.Union.toTopCatCWComplex.Cel
           (diskHomeomorphClosedBall γ.j z)) :=
   T.toTopCatCWComplexOfIsColimit_cells_ι_apply (colimit.isColimit T.diagram) γ z
 
-/-- If `T` attaches no new cells after stage `k₀`, `T.Union` is homeomorphic to `W k₀`. -/
+/-- If {lean}`T` attaches no new cells after stage {lean}`k₀`, {lean}`T.Union` is homeomorphic to
+{lean}`W k₀`. -/
 def unionHomeomorphOfIsEmptyNewCell (k₀ : ℕ)
     (h : ∀ k ≥ k₀, ∀ n, IsEmpty (newCell (k + 1) n)) : T.Union ≃ₜ W k₀ :=
   T.homeomorphOfIsEmptyNewCell (colimit.isColimit T.diagram) k₀ h
@@ -727,7 +763,8 @@ def unionHomeomorphOfIsEmptyNewCell (k₀ : ℕ)
     T.unionHomeomorphOfIsEmptyNewCell k₀ h (T.incl k₀ x) = x :=
   T.homeomorphOfIsEmptyNewCell_ι_apply (colimit.isColimit T.diagram) k₀ h x
 
-/-- The union of the constant tower `CWSubcomplexTower.const X` is homeomorphic to `X`. -/
+/-- The union of the constant tower {lean}`CWSubcomplexTower.const X` is homeomorphic to {lean}`X`.
+-/
 def constUnionHomeomorph (X : Type u) [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)] :
     (const X).Union ≃ₜ X :=
   (const X).unionHomeomorphOfIsEmptyNewCell 0 fun _ _ _ ↦ inferInstance

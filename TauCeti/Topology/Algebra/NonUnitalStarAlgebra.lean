@@ -8,22 +8,28 @@ module
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 public import TauCeti.Algebra.Star.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dense inclusions and self-adjoint cores of nonunital `⋆`-subalgebras
+# Dense inclusions and self-adjoint cores of nonunital $`\star`-subalgebras
 
-* `NonUnitalStarAlgHom.denseRange_op`, `NonUnitalStarAlgHom.denseRange_unop`,
-  `StarAlgHom.denseRange_op`, `StarAlgHom.denseRange_unop`: `@[simp]` density lemmas for opposite
-  `⋆`-algebra homomorphisms.
-* `NonUnitalStarSubalgebraClass.denseRange_subtype` and `denseRange_subtype_op`: the subtype
-  inclusion of `s` (and its multiplicative opposite) has dense range iff `(s : Set A)` is dense.
-* `ClosedSubmodule.starSubalgebra`, bundling the self-adjoint core `L ∩ star ⁻¹' L` of a closed
-  submodule `L` absorbing left multiplication in `A` as a closed `NonUnitalStarSubalgebra R A`.
+* {forward}`NonUnitalStarAlgHom.denseRange_op`, {forward}`NonUnitalStarAlgHom.denseRange_unop`,
+  {forward}`StarAlgHom.denseRange_op`, {forward}`StarAlgHom.denseRange_unop`: {attr}`@[simp]`
+  density lemmas for opposite $`\star`-algebra homomorphisms.
+* {forward}`NonUnitalStarSubalgebraClass.denseRange_subtype` and
+  {forward (full := NonUnitalStarSubalgebraClass.denseRange_subtype_op)}`denseRange_subtype_op`: the
+  subtype inclusion of $`s` (and its multiplicative opposite) has dense range iff
+  {forward_lean}`(s : Set A)` is dense.
+* {forward}`ClosedSubmodule.starSubalgebra`, bundling the self-adjoint core
+  $`L \cap \operatorname{star}^{-1}(L)` of a closed submodule $`L` absorbing left multiplication in
+  $`A` as a closed {name}`NonUnitalStarSubalgebra` of $`A` over $`R`.
 -/
 
 public section
 
-/-- `f.op : Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ` has dense range if and only if `f : A →⋆ₙₐ[R] B` does. -/
+/-- {lean}`f.op : Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ` has dense range if and only if {lean}`f : A →⋆ₙₐ[R] B` does. -/
 @[simp]
 theorem NonUnitalStarAlgHom.denseRange_op {R A B : Type*} [Monoid R]
     [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A]
@@ -34,7 +40,7 @@ theorem NonUnitalStarAlgHom.denseRange_op {R A B : Type*} [Monoid R]
     MulOpposite.opHomeomorph.isDenseEmbedding.dense_image]
   rfl
 
-/-- `NonUnitalStarAlgHom.unop f` has dense range if and only if `f` does. -/
+/-- {lean}`NonUnitalStarAlgHom.unop f` has dense range if and only if {lean}`f` does. -/
 @[simp]
 theorem NonUnitalStarAlgHom.denseRange_unop {R A B : Type*} [Monoid R]
     [NonUnitalNonAssocSemiring A] [DistribMulAction R A] [Star A]
@@ -42,7 +48,7 @@ theorem NonUnitalStarAlgHom.denseRange_unop {R A B : Type*} [Monoid R]
     (f : Aᵐᵒᵖ →⋆ₙₐ[R] Bᵐᵒᵖ) : DenseRange (NonUnitalStarAlgHom.unop f) ↔ DenseRange f := by
   rw [← NonUnitalStarAlgHom.denseRange_op, Equiv.apply_symm_apply]
 
-/-- `f.op : Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ` has dense range if and only if `f : A →⋆ₐ[R] B` does. -/
+/-- {lean}`f.op : Aᵐᵒᵖ →⋆ₐ[R] Bᵐᵒᵖ` has dense range if and only if {lean}`f : A →⋆ₐ[R] B` does. -/
 @[simp]
 theorem StarAlgHom.denseRange_op {R A B : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] [Star A] [Semiring B] [Algebra R B] [Star B] [TopologicalSpace B]
@@ -50,7 +56,7 @@ theorem StarAlgHom.denseRange_op {R A B : Type*} [CommSemiring R]
   rw [← f.op.coe_toNonUnitalStarAlgHom, f.toNonUnitalStarAlgHom_op,
     NonUnitalStarAlgHom.denseRange_op, f.coe_toNonUnitalStarAlgHom]
 
-/-- `StarAlgHom.unop f` has dense range if and only if `f` does. -/
+/-- {lean}`StarAlgHom.unop f` has dense range if and only if {lean}`f` does. -/
 @[simp]
 theorem StarAlgHom.denseRange_unop {R A B : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] [Star A] [Semiring B] [Algebra R B] [Star B] [TopologicalSpace B]
@@ -63,14 +69,14 @@ variable {R A S : Type*} [CommSemiring R] [TopologicalSpace A]
   [NonUnitalNonAssocSemiring A] [Module R A] [Star A]
   [SetLike S A] [NonUnitalSubsemiringClass S A] [SMulMemClass S R A] [StarMemClass S A]
 
-/-- The subtype inclusion `NonUnitalStarSubalgebraClass.subtype s` has dense range if and only if
-`(s : Set A)` is dense in `A`. -/
+/-- The subtype inclusion {lean}`NonUnitalStarSubalgebraClass.subtype s` has dense range if and only
+if {lean}`(s : Set A)` is dense in {lean}`A`. -/
 theorem denseRange_subtype (s : S) :
     DenseRange (NonUnitalStarSubalgebraClass.subtype s) ↔ Dense (s : Set A) := by
   rw [NonUnitalStarSubalgebraClass.coe_subtype, denseRange_subtypeVal, SetLike.setOfPred_mem_eq]
 
-/-- The opposite subtype inclusion `(NonUnitalStarSubalgebraClass.subtype s).op` has dense range if
-and only if `(s : Set A)` is dense in `A`. -/
+/-- The opposite subtype inclusion {lean}`(NonUnitalStarSubalgebraClass.subtype s).op` has dense
+range if and only if {lean}`(s : Set A)` is dense in {lean}`A`. -/
 theorem denseRange_subtype_op (s : S) :
     DenseRange (NonUnitalStarSubalgebraClass.subtype s).op ↔ Dense (s : Set A) :=
   (NonUnitalStarAlgHom.denseRange_op _).trans (denseRange_subtype s)
@@ -82,8 +88,8 @@ namespace ClosedSubmodule
 variable {R A : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [StarRing A]
   [Module R A] [StarModule R A] [TopologicalSpace A]
 
-/-- The self-adjoint core `L ∩ star ⁻¹' L` of a closed left ideal `L` of `A`, bundled as a
-`NonUnitalStarSubalgebra R A`. -/
+/-- The self-adjoint core $`L \cap \operatorname{star}^{-1}(L)` of a closed left ideal {lean}`L` of
+{lean}`A`, bundled as a {lean}`NonUnitalStarSubalgebra R A`. -/
 def starSubalgebra (L : ClosedSubmodule R A) (hL : ∀ a : A, ∀ x ∈ L, a * x ∈ L) :
     NonUnitalStarSubalgebra R A where
   carrier := {x : A | x ∈ L ∧ star x ∈ L}

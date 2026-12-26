@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Separation.Hausdorff
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact exhaustions with preconnected interiors
@@ -20,17 +23,17 @@ closure strictly inside the next stage.
 
 ## Main results
 
-* `CompactExhaustion.iUnion_connectedComponentIn_interior_eq_univ`: for any compact exhaustion of
-  a locally connected preconnected space, the interior components containing a fixed point cover
-  the space.
-* `CompactExhaustion.exists_eq_connectedComponentIn`: the components containing the fixed point
-  at indices `k n` form a compact exhaustion if `n ≤ k n` and each component is contained in the
-  interior of the next component.
-* `TauCeti.exists_compactExhaustion_isPreconnected_interior`: a compact exhaustion whose
+* {forward}`CompactExhaustion.iUnion_connectedComponentIn_interior_eq_univ`: for any compact
+  exhaustion of a locally connected preconnected space, the interior components containing a fixed
+  point cover the space.
+* {forward}`CompactExhaustion.exists_eq_connectedComponentIn`: the components containing the fixed
+  point at indices $`k(n)` form a compact exhaustion if $`n \le k n` and each component is contained
+  in the interior of the next component.
+* {forward}`TauCeti.exists_compactExhaustion_isPreconnected_interior`: a compact exhaustion whose
   preconnected interiors contain a prescribed point.
 
-Adapted from Otis Chodosh's original formalization in
-`ForTauCeti.Topology.Connected.CompactExhaustion`:
+Adapted from Otis Chodosh's original formalization in the module
+ForTauCeti.Topology.Connected.CompactExhaustion of the source repository:
 https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/8aec9bbc07081bb020b19f55d4aaa32c13db6667/ForTauCeti/Topology/Connected/CompactExhaustion.lean
 -/
 

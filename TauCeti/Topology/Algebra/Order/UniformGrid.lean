@@ -10,12 +10,15 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Testing periodic conditions on uniform grids
 
-In an Archimedean ordered field with positive period `T`, the points `T * k.val / N`
-with `k : ZMod N` sample one period. A closed periodic condition holds everywhere if it
-holds on grids of arbitrarily large size.
+In an Archimedean ordered field with positive period $`T`, the points
+{forward_lean}`fun (T : ℚ) (N : ℕ) (k : ZMod N) => T * k.val / N` with {forward_lean}`(k : ZMod N)`
+sample one period. A closed periodic condition holds everywhere if it holds on grids of arbitrarily
+large size.
 -/
 
 public section

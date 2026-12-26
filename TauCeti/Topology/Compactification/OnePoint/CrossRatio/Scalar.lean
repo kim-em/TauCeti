@@ -7,62 +7,82 @@ module
 
 public import TauCeti.Algebra.Field.CrossRatio
 public import TauCeti.Topology.Compactification.OnePoint.CrossRatio.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-valued cross-ratio on the projective line
 
-Extending the finite cross-ratio `TauCeti.crossRatio a b c d = (a - c) * (b - d) / ((a - d) *
-(b - c))` to the projective line `OnePoint K` by the four one-infinity cancellation formulas and
-assigning `0` when at least two entries are `∞` defines
-`OnePoint.crossRatioSphere : OnePoint K → OnePoint K → OnePoint K → OnePoint K → K`.
+Extending the finite cross-ratio {name}`TauCeti.crossRatio`
+$`(a, b, c, d) = (a - c) \cdot (b - d) / ((a - d) \cdot (b - c))` to the projective line
+{forward_lean}`OnePoint K` by the four one-infinity cancellation formulas and assigning $`0` when at
+least two entries are $`\infty` defines {forward}`OnePoint.crossRatioSphere`, a function of four
+points of {forward_lean}`OnePoint K` with values in $`K`.
 
-Unlike `OnePoint.crossRatio`, which takes values in `OnePoint K` and is normalized by
-`OnePoint.crossRatio 0 1 ∞ z = z`, `OnePoint.crossRatioSphere` takes values directly in `K`, is
-normalized by `crossRatioSphere ∞ 0 1 z = z`, and totalises poles and multi-infinity degeneracies
-to `0 : K`. On non-degenerate quadruples the two conventions are related by permuting the first
-three entries: `(crossRatioSphere a b c d : OnePoint K) = OnePoint.crossRatio b c a d`. The
-bracket `[a, b, c, d]` normalized by `[∞, 1, 0, x] = x` equals `1 - crossRatioSphere a b c d`.
+Unlike {name}`OnePoint.crossRatio`, which takes values in {forward_lean}`OnePoint K` and is
+normalized by $`\operatorname{crossRatio}(0, 1, \infty, z) = z`,
+{forward}`OnePoint.crossRatioSphere` takes values directly in $`K`, is normalized by
+$`\operatorname{crossRatioSphere}(\infty, 0, 1, z) = z`, and totalises poles and multi-infinity
+degeneracies to $`0 : K`. On non-degenerate quadruples the two conventions are related by permuting
+the first three entries:
+$`\operatorname{crossRatioSphere}(a, b, c, d) = \operatorname{crossRatio}(b, c, a, d)` in
+{forward_lean}`OnePoint K`. The bracket $`[a, b, c, d]` normalized by $`[\infty, 1, 0, x] = x`
+equals $`1 - \operatorname{crossRatioSphere}(a, b, c, d)`.
 
 ## Main definitions
 
-* `OnePoint.crossRatioSphere`: the scalar-valued extension of `TauCeti.crossRatio` to `OnePoint K`,
-  given by the four one-infinity cancellation formulas and `0` when two or more arguments equal
-  `∞`.
+* {forward}`OnePoint.crossRatioSphere`: the scalar-valued extension of {name}`TauCeti.crossRatio` to
+  {forward_lean}`OnePoint K`, given by the four one-infinity cancellation formulas and $`0` when two
+  or more arguments equal $`\infty`.
 
 ## Main results
 
-* `OnePoint.crossRatioSphere_eq_zero_iff` and `OnePoint.crossRatioSphere_eq_one_iff`: exact
-  characterizations of when `crossRatioSphere` takes the values `0` and `1`, together with
-  `OnePoint.crossRatioSphere_ne_zero`, `OnePoint.crossRatioSphere_ne_one`, and their
-  `*_of_injective` specializations.
-* `OnePoint.crossRatioSphere_swap_first_second` and its five transposition companions: the
-  anharmonic transformations `r ↦ r⁻¹`, `r ↦ 1 - r`, and `r ↦ r / (r - 1)` under sharp
-  non-degeneracy hypotheses, together with `*_of_injective` specializations.
-* `OnePoint.crossRatioSphere_eq_det_div` and `OnePoint.one_sub_crossRatioSphere_eq_det_div`:
-  expression of `crossRatioSphere` and the bracket `1 - crossRatioSphere` as quotients of `2 × 2`
-  homogeneous determinants via `OnePoint.equivProjectivization`.
-* `OnePoint.crossRatioSphere_gl_smul`, `OnePoint.crossRatioSphere_pgl_smul`, and
-  `OnePoint.crossRatioSphere_psl_smul`: Möbius invariance under `GL (Fin 2) K`, `PGL(2, K)`, and
-  `PSL(2, K)` whenever `a ≠ b` and `c ≠ d`.
-* `OnePoint.coe_crossRatioSphere_eq_crossRatio`: comparison with `OnePoint.crossRatio` whenever
-  `a, b, c` are pairwise distinct, `a ≠ d`, and `c, d` are not both `∞`.
-* `OnePoint.exists_gl_smul_eq_infty_zero_one_crossRatioSphere`,
-  `OnePoint.exists_pgl_smul_eq_infty_zero_one_crossRatioSphere`, and
-  `OnePoint.exists_gl_smul_eq_infty_zero_one_coe_coe`: normalization of five pairwise distinct
-  points of `OnePoint K` to `![∞, 0, 1, x, y]` under `GL (Fin 2) K` and `PGL(2, K)` (built from
-  `OnePoint.exists_smul_zero_one_infty_eq`), together with the omitted-point cross-ratio formulas
-  on `![∞, 0, 1, x, y]`.
-* `OnePoint.crossRatioSphere_cyclic_five_bracket`: the cyclic algebraic relation
-  `1 - bᵢ = -bᵢ / (bᵢ₊₂ * bᵢ₊₃)` for `bᵢ = 1 - crossRatioSphere (s i) (s (i + 1)) (s (i + 2))
-  (s (i + 3))` on five pairwise distinct points of `OnePoint K`.
+* {forward}`OnePoint.crossRatioSphere_eq_zero_iff` and
+  {forward}`OnePoint.crossRatioSphere_eq_one_iff`: exact characterizations of when
+  {forward (full := OnePoint.crossRatioSphere)}`crossRatioSphere` takes the values $`0` and $`1`,
+  together with {forward}`OnePoint.crossRatioSphere_ne_zero`,
+  {forward}`OnePoint.crossRatioSphere_ne_one`, and their specializations
+  {forward}`OnePoint.crossRatioSphere_ne_zero_of_injective` and
+  {forward}`OnePoint.crossRatioSphere_ne_one_of_injective`.
+* {forward}`OnePoint.crossRatioSphere_swap_first_second` and its five transposition companions: the
+  anharmonic transformations $`r \mapsto r^{-1}`, $`r \mapsto 1 - r`, and $`r \mapsto r / (r - 1)`
+  under sharp non-degeneracy hypotheses, together with the specializations
+  {forward}`OnePoint.crossRatioSphere_swap_second_third_of_injective`,
+  {forward}`OnePoint.crossRatioSphere_swap_first_fourth_of_injective`,
+  {forward}`OnePoint.crossRatioSphere_swap_first_third_of_injective`, and
+  {forward}`OnePoint.crossRatioSphere_swap_second_fourth_of_injective`.
+* {forward}`OnePoint.crossRatioSphere_eq_det_div` and
+  {forward}`OnePoint.one_sub_crossRatioSphere_eq_det_div`: expression of
+  {forward (full := OnePoint.crossRatioSphere)}`crossRatioSphere` and the bracket
+  $`1 - \operatorname{crossRatioSphere}` as quotients of $`2 \times 2` homogeneous determinants via
+  {name}`OnePoint.equivProjectivization`.
+* {forward}`OnePoint.crossRatioSphere_gl_smul`, {forward}`OnePoint.crossRatioSphere_pgl_smul`, and
+  {forward}`OnePoint.crossRatioSphere_psl_smul`: Möbius invariance under
+  $`\operatorname{GL}(\operatorname{Fin} 2, K)`, $`\operatorname{PGL}(2, K)`, and
+  $`\operatorname{PSL}(2, K)` whenever $`a \ne b` and $`c \ne d`.
+* {forward}`OnePoint.coe_crossRatioSphere_eq_crossRatio`: comparison with
+  {name}`OnePoint.crossRatio` whenever $`a, b, c` are pairwise distinct, $`a \ne d`, and $`c, d` are
+  not both $`\infty`.
+* {forward}`OnePoint.exists_gl_smul_eq_infty_zero_one_crossRatioSphere`,
+  {forward}`OnePoint.exists_pgl_smul_eq_infty_zero_one_crossRatioSphere`, and
+  {forward}`OnePoint.exists_gl_smul_eq_infty_zero_one_coe_coe`: normalization of five pairwise
+  distinct points of {forward_lean}`OnePoint K` to $`(\infty, 0, 1, x, y)` under
+  $`\operatorname{GL}(\operatorname{Fin} 2, K)` and $`\operatorname{PGL}(2, K)` (built from
+  {name}`OnePoint.exists_smul_zero_one_infty_eq`), together with the omitted-point cross-ratio
+  formulas on $`(\infty, 0, 1, x, y)`.
+* {forward}`OnePoint.crossRatioSphere_cyclic_five_bracket`: the cyclic algebraic relation
+  $`1 - b_i = -b_i / (b_{i+2} \cdot b_{i+3})` for
+  $`b_i = 1 - \operatorname{crossRatioSphere}(s(i), s(i + 1), s(i + 2), s(i + 3))` on five pairwise
+  distinct points of {forward_lean}`OnePoint K`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993), §4.1.
-* Don Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and Geometry II*,
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993), §4.1.
+* Don Zagier, _The dilogarithm function_, in _Frontiers in Number Theory, Physics, and Geometry II_,
   Springer (2007), Part I, §3 (the projective cross-ratio normalization and five-point coordinates).
 * Alexander Goncharov and Daniil Rudenko, *Motivic correlators, cluster varieties and Zagier's
-  conjecture on `ζ_F(4)`*, arXiv:1803.08585, §1.1 (the bracket `1 - r` and cyclic five-bracket
+  conjecture on $`\zeta_F(4)`*, arXiv:1803.08585, §1.1 (the bracket $`1 - r` and cyclic five-bracket
   relation).
 -/
 
@@ -79,10 +99,10 @@ section Basic
 
 variable {K : Type*} [Field K]
 
-/-- The field-valued cross-ratio on the projective line `OnePoint K`, defined on finite points by
-`(a - c) * (b - d) / ((a - d) * (b - c))`, on quadruples with a single `∞` by the four cancellation
-formulas, and equal to `0` when at least two entries equal `∞`. Normalized by
-`crossRatioSphere ∞ 0 1 z = z`. -/
+/-- The field-valued cross-ratio on the projective line {lean}`OnePoint K`, defined on finite points
+by $`(a - c) \cdot (b - d) / ((a - d) \cdot (b - c))`, on quadruples with a single $`\infty` by the
+four cancellation formulas, and equal to $`0` when at least two entries equal $`\infty`. Normalized
+by $`\operatorname{crossRatioSphere}(\infty, 0, 1, z) = z`. -/
 def crossRatioSphere : OnePoint K → OnePoint K → OnePoint K → OnePoint K → K
   | .some a, .some b, .some c, .some d => TauCeti.crossRatio a b c d
   | .infty, .some b, .some c, .some d => (b - d) / (b - c)
@@ -91,85 +111,92 @@ def crossRatioSphere : OnePoint K → OnePoint K → OnePoint K → OnePoint K �
   | .some a, .some b, .some c, .infty => (a - c) / (b - c)
   | _, _, _, _ => 0
 
-/-- On four finite points, `crossRatioSphere` restricts to `TauCeti.crossRatio`. -/
+/-- On four finite points, {name}`crossRatioSphere` restricts to {name}`TauCeti.crossRatio`. -/
 @[simp]
 theorem crossRatioSphere_coe (a b c d : K) :
     crossRatioSphere (a : OnePoint K) b c d = TauCeti.crossRatio a b c d :=
   (rfl)
 
-/-- Cancellation formula for `crossRatioSphere` when only the first entry is `∞`. -/
+/-- Cancellation formula for {name}`crossRatioSphere` when only the first entry is $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_infty_coe_coe_coe (b c d : K) :
     crossRatioSphere ∞ (b : OnePoint K) c d = (b - d) / (b - c) :=
   (rfl)
 
-/-- Cancellation formula for `crossRatioSphere` when only the second entry is `∞`. -/
+/-- Cancellation formula for {name}`crossRatioSphere` when only the second entry is $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_coe_infty_coe_coe (a c d : K) :
     crossRatioSphere (a : OnePoint K) ∞ c d = (a - c) / (a - d) :=
   (rfl)
 
-/-- Cancellation formula for `crossRatioSphere` when only the third entry is `∞`. -/
+/-- Cancellation formula for {name}`crossRatioSphere` when only the third entry is $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_coe_coe_infty_coe (a b d : K) :
     crossRatioSphere (a : OnePoint K) b ∞ d = (b - d) / (a - d) :=
   (rfl)
 
-/-- Cancellation formula for `crossRatioSphere` when only the fourth entry is `∞`. -/
+/-- Cancellation formula for {name}`crossRatioSphere` when only the fourth entry is $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_coe_coe_coe_infty (a b c : K) :
     crossRatioSphere (a : OnePoint K) b c ∞ = (a - c) / (b - c) :=
   (rfl)
 
-/-- `crossRatioSphere` vanishes when the first and third entries coincide (including at `∞`). -/
+/-- {name}`crossRatioSphere` vanishes when the first and third entries coincide (including at
+$`\infty`). -/
 @[simp]
 theorem crossRatioSphere_self_first_third (a b d : OnePoint K) :
     crossRatioSphere a b a d = 0 := by
   cases a <;> cases b <;> cases d <;> simp [crossRatioSphere]
 
-/-- `crossRatioSphere` vanishes when the second and fourth entries coincide (including at `∞`). -/
+/-- {name}`crossRatioSphere` vanishes when the second and fourth entries coincide (including at
+$`\infty`). -/
 @[simp]
 theorem crossRatioSphere_self_second_fourth (a b c : OnePoint K) :
     crossRatioSphere a b c b = 0 := by
   cases a <;> cases b <;> cases c <;> simp [crossRatioSphere]
 
-/-- `crossRatioSphere` vanishes when the first and fourth entries coincide (including at `∞`). -/
+/-- {name}`crossRatioSphere` vanishes when the first and fourth entries coincide (including at
+$`\infty`). -/
 @[simp]
 theorem crossRatioSphere_self_first_fourth (a b c : OnePoint K) :
     crossRatioSphere a b c a = 0 := by
   cases a <;> cases b <;> cases c <;> simp [crossRatioSphere]
 
-/-- `crossRatioSphere` vanishes when the second and third entries coincide (including at `∞`). -/
+/-- {name}`crossRatioSphere` vanishes when the second and third entries coincide (including at
+$`\infty`). -/
 @[simp]
 theorem crossRatioSphere_self_second_third (a b d : OnePoint K) :
     crossRatioSphere a b b d = 0 := by
   cases a <;> cases b <;> cases d <;> simp [crossRatioSphere]
 
-/-- `crossRatioSphere` vanishes when the first two entries are `∞`. -/
+/-- {name}`crossRatioSphere` vanishes when the first two entries are $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_infty_infty (c d : OnePoint K) :
     crossRatioSphere ∞ ∞ c d = 0 := by
   cases c <;> cases d <;> rfl
 
-/-- `crossRatioSphere` vanishes when the last two entries are `∞`. -/
+/-- {name}`crossRatioSphere` vanishes when the last two entries are $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_infty_infty_right (a b : OnePoint K) :
     crossRatioSphere a b ∞ ∞ = 0 := by
   cases a <;> cases b <;> rfl
 
-/-- `crossRatioSphere` vanishes whenever two distinct entries of the quadruple equal `∞`. -/
+/-- {name}`crossRatioSphere` vanishes whenever two distinct entries of the quadruple equal
+$`\infty`. -/
 theorem crossRatioSphere_eq_zero_of_ne_of_eq_infty_of_eq_infty {s : Fin 4 → OnePoint K}
     {i j : Fin 4} (hij : i ≠ j) (hi : s i = ∞) (hj : s j = ∞) :
     crossRatioSphere (s 0) (s 1) (s 2) (s 3) = 0 := by
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- Swapping both `(a, b)` and `(c, d)` leaves `crossRatioSphere` unchanged on all quadruples. -/
+/-- Swapping both $`(a, b)` and $`(c, d)` leaves {name}`crossRatioSphere` unchanged on all
+quadruples. -/
 theorem crossRatioSphere_swap_within_pairs (a b c d : OnePoint K) :
     crossRatioSphere b a d c = crossRatioSphere a b c d := by
   cases a <;> cases b <;> cases c <;> cases d <;>
     first | rfl | exact TauCeti.crossRatio_swap_within_pairs _ _ _ _
 
-/-- Exchanging `(a, b)` with `(c, d)` leaves `crossRatioSphere` unchanged on all quadruples. -/
+/-- Exchanging $`(a, b)` with $`(c, d)` leaves {name}`crossRatioSphere` unchanged on all quadruples.
+-/
 theorem crossRatioSphere_swap_pairs (a b c d : OnePoint K) :
     crossRatioSphere c d a b = crossRatioSphere a b c d := by
   have hneg (x y z : K) : (x - z) / (y - z) = (z - x) / (z - y) := by
@@ -181,24 +208,26 @@ theorem crossRatioSphere_swap_pairs (a b c d : OnePoint K) :
     | exact hneg _ _ _
     | exact (hneg _ _ _).symm
 
-/-- Reversing the order of all four points leaves `crossRatioSphere` unchanged. -/
+/-- Reversing the order of all four points leaves {name}`crossRatioSphere` unchanged. -/
 theorem crossRatioSphere_reverse (a b c d : OnePoint K) :
     crossRatioSphere d c b a = crossRatioSphere a b c d := by
   rw [crossRatioSphere_swap_pairs, crossRatioSphere_swap_within_pairs]
 
-/-- Exchanging the first two entries inverts `crossRatioSphere` unconditionally (with `0⁻¹ = 0`). -/
+/-- Exchanging the first two entries inverts {name}`crossRatioSphere` unconditionally (with
+$`0^{-1} = 0`). -/
 theorem crossRatioSphere_swap_first_second (a b c d : OnePoint K) :
     crossRatioSphere b a c d = (crossRatioSphere a b c d)⁻¹ := by
   cases a <;> cases b <;> cases c <;> cases d <;>
     first | exact TauCeti.crossRatio_swap_first_second _ _ _ _ | simp [inv_div]
 
-/-- Exchanging the last two entries inverts `crossRatioSphere` unconditionally (with `0⁻¹ = 0`). -/
+/-- Exchanging the last two entries inverts {name}`crossRatioSphere` unconditionally (with
+$`0^{-1} = 0`). -/
 theorem crossRatioSphere_swap_third_fourth (a b c d : OnePoint K) :
     crossRatioSphere a b d c = (crossRatioSphere a b c d)⁻¹ := by
   rw [← crossRatioSphere_swap_within_pairs, crossRatioSphere_swap_first_second]
 
-/-- When a finite first entry is repeated, distinct from `c` and `d`, and `c, d` are not both `∞`,
-`crossRatioSphere a a c d = 1`. -/
+/-- When a finite first entry is repeated, distinct from {lean}`c` and {lean}`d`, and $`c, d` are
+not both $`\infty`, {lean}`crossRatioSphere a a c d = 1`. -/
 @[simp]
 theorem crossRatioSphere_self_first_second {a c d : OnePoint K} (ha : a ≠ ∞) (hac : a ≠ c)
     (had : a ≠ d) (hcd : ¬(c = ∞ ∧ d = ∞)) :
@@ -222,8 +251,8 @@ theorem crossRatioSphere_self_first_second {a c d : OnePoint K} (ha : a ≠ ∞)
         rw [crossRatioSphere_coe]
         exact TauCeti.crossRatio_self_first_second (by simpa using had) (by simpa using hac)
 
-/-- When a finite last entry is repeated, distinct from `a` and `b`, and `a, b` are not both `∞`,
-`crossRatioSphere a b c c = 1`. -/
+/-- When a finite last entry is repeated, distinct from {lean}`a` and {lean}`b`, and $`a, b` are not
+both $`\infty`, {lean}`crossRatioSphere a b c c = 1`. -/
 @[simp]
 theorem crossRatioSphere_self_third_fourth {a b c : OnePoint K} (hc : c ≠ ∞) (hac : a ≠ c)
     (hbc : b ≠ c) (hab : ¬(a = ∞ ∧ b = ∞)) :
@@ -231,17 +260,17 @@ theorem crossRatioSphere_self_third_fourth {a b c : OnePoint K} (hc : c ≠ ∞)
   rw [← crossRatioSphere_swap_pairs]
   exact crossRatioSphere_self_first_second hc hac.symm hbc.symm hab
 
-/-- `crossRatioSphere a b c d` vanishes precisely when a pair of opposite or adjacent entries in
-the numerator/denominator coincide (`a = c`, `b = d`, `a = d`, `b = c`) or both entries of the
-first or second pair equal `∞`. -/
+/-- {lean}`crossRatioSphere a b c d` vanishes precisely when a pair of opposite or adjacent entries
+in the numerator/denominator coincide ($`a = c`, $`b = d`, $`a = d`, $`b = c`) or both entries of
+the first or second pair equal $`\infty`. -/
 @[simp]
 theorem crossRatioSphere_eq_zero_iff (a b c d : OnePoint K) :
     crossRatioSphere a b c d = 0 ↔
       a = c ∨ b = d ∨ a = d ∨ b = c ∨ (a = ∞ ∧ b = ∞) ∨ (c = ∞ ∧ d = ∞) := by
   cases a <;> cases b <;> cases c <;> cases d <;> simp [sub_eq_zero]
 
-/-- `crossRatioSphere a b c d` equals `1` precisely when `a ≠ d`, `b ≠ c`, neither `(a, b)` nor
-`(c, d)` is `(∞, ∞)`, and either `a = b` or `c = d`. -/
+/-- {lean}`crossRatioSphere a b c d` equals $`1` precisely when $`a \ne d`, $`b \ne c`, neither
+$`(a, b)` nor $`(c, d)` is $`(\infty, \infty)`, and either $`a = b` or $`c = d`. -/
 @[simp]
 theorem crossRatioSphere_eq_one_iff (a b c d : OnePoint K) :
     crossRatioSphere a b c d = 1 ↔
@@ -261,14 +290,14 @@ theorem crossRatioSphere_eq_one_iff (a b c d : OnePoint K) :
     | (simp [hdiv₁, hdiv₂]; done)
     | simp [hdiv₁, hdiv₂, eq_comm]
 
-/-- `crossRatioSphere a b c d` is nonzero whenever `a ≠ c`, `b ≠ d`, `a ≠ d`, `b ≠ c`, and neither
-`(a, b)` nor `(c, d)` is `(∞, ∞)`. -/
+/-- {lean}`crossRatioSphere a b c d` is nonzero whenever $`a \ne c`, $`b \ne d`, $`a \ne d`,
+$`b \ne c`, and neither $`(a, b)` nor $`(c, d)` is $`(\infty, \infty)`. -/
 theorem crossRatioSphere_ne_zero {a b c d : OnePoint K} (hac : a ≠ c) (hbd : b ≠ d)
     (had : a ≠ d) (hbc : b ≠ c) (hab : ¬(a = ∞ ∧ b = ∞)) (hcd : ¬(c = ∞ ∧ d = ∞)) :
     crossRatioSphere a b c d ≠ 0 := by
   simp [hac, hbd, had, hbc, hab, hcd]
 
-/-- On four pairwise distinct points of `OnePoint K`, `crossRatioSphere` is nonzero. -/
+/-- On four pairwise distinct points of {lean}`OnePoint K`, {name}`crossRatioSphere` is nonzero. -/
 theorem crossRatioSphere_ne_zero_of_injective {s : Fin 4 → OnePoint K} (hs : Injective s) :
     crossRatioSphere (s 0) (s 1) (s 2) (s 3) ≠ 0 :=
   crossRatioSphere_ne_zero (hs.ne (by decide)) (hs.ne (by decide)) (hs.ne (by decide))
@@ -276,19 +305,20 @@ theorem crossRatioSphere_ne_zero_of_injective {s : Fin 4 → OnePoint K} (hs : I
     (fun ⟨h0, h1⟩ ↦ hs.ne (by decide : (0 : Fin 4) ≠ 1) (h0.trans h1.symm))
     (fun ⟨h2, h3⟩ ↦ hs.ne (by decide : (2 : Fin 4) ≠ 3) (h2.trans h3.symm))
 
-/-- `crossRatioSphere a b c d` is not equal to `1` whenever `a ≠ b` and `c ≠ d`. -/
+/-- {lean}`crossRatioSphere a b c d` is not equal to $`1` whenever $`a \ne b` and $`c \ne d`. -/
 theorem crossRatioSphere_ne_one {a b c d : OnePoint K} (hab : a ≠ b) (hcd : c ≠ d) :
     crossRatioSphere a b c d ≠ 1 := by
   simp [hab, hcd]
 
-/-- On four pairwise distinct points of `OnePoint K`, `crossRatioSphere` is not equal to `1`. -/
+/-- On four pairwise distinct points of {lean}`OnePoint K`, {name}`crossRatioSphere` is not equal to
+$`1`. -/
 theorem crossRatioSphere_ne_one_of_injective {s : Fin 4 → OnePoint K} (hs : Injective s) :
     crossRatioSphere (s 0) (s 1) (s 2) (s 3) ≠ 1 :=
   crossRatioSphere_ne_one (hs.ne (by decide)) (hs.ne (by decide))
 
-/-- Exchanging the middle two entries replaces `crossRatioSphere` by `1 - r` whenever `a ≠ d`,
-`b ≠ c`, and at most one of `a, b, c, d` equals `∞` (so the Goncharov–Rudenko bracket
-`1 - r(a, b, c, d)` equals `r(a, c, b, d)`). -/
+/-- Exchanging the middle two entries replaces {name}`crossRatioSphere` by $`1 - r` whenever
+$`a \ne d`, $`b \ne c`, and at most one of $`a, b, c, d` equals $`\infty` (so the Goncharov–Rudenko
+bracket $`1 - r(a, b, c, d)` equals $`r(a, c, b, d)`). -/
 theorem crossRatioSphere_swap_second_third {a b c d : OnePoint K} (had : a ≠ d) (hbc : b ≠ c)
     (hab : ¬(a = ∞ ∧ b = ∞)) (hac : ¬(a = ∞ ∧ c = ∞)) (hbd : ¬(b = ∞ ∧ d = ∞))
     (hcd : ¬(c = ∞ ∧ d = ∞)) :
@@ -304,8 +334,8 @@ theorem crossRatioSphere_swap_second_third {a b c d : OnePoint K} (had : a ≠ d
        exact congr_arg₂ (· / ·) (by ring) (by ring))
     | simp_all
 
-/-- Exchanging the middle two entries of an injective quadruple replaces `crossRatioSphere` by
-`1 - r`. -/
+/-- Exchanging the middle two entries of an injective quadruple replaces {name}`crossRatioSphere` by
+$`1 - r`. -/
 theorem crossRatioSphere_swap_second_third_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     crossRatioSphere (s 0) (s 2) (s 1) (s 3) = 1 - crossRatioSphere (s 0) (s 1) (s 2) (s 3) :=
@@ -315,23 +345,24 @@ theorem crossRatioSphere_swap_second_third_of_injective {s : Fin 4 → OnePoint 
     (fun ⟨h1, h3⟩ ↦ hs.ne (by decide : (1 : Fin 4) ≠ 3) (h1.trans h3.symm))
     (fun ⟨h2, h3⟩ ↦ hs.ne (by decide : (2 : Fin 4) ≠ 3) (h2.trans h3.symm))
 
-/-- Exchanging the first and fourth entries replaces `crossRatioSphere` by `1 - r` whenever
-`a ≠ d`, `b ≠ c`, and at most one of `a, b, c, d` equals `∞`. -/
+/-- Exchanging the first and fourth entries replaces {name}`crossRatioSphere` by $`1 - r` whenever
+$`a \ne d`, $`b \ne c`, and at most one of $`a, b, c, d` equals $`\infty`. -/
 theorem crossRatioSphere_swap_first_fourth {a b c d : OnePoint K} (had : a ≠ d) (hbc : b ≠ c)
     (hab : ¬(a = ∞ ∧ b = ∞)) (hac : ¬(a = ∞ ∧ c = ∞)) (hbd : ¬(b = ∞ ∧ d = ∞))
     (hcd : ¬(c = ∞ ∧ d = ∞)) :
     crossRatioSphere d b c a = 1 - crossRatioSphere a b c d := by
   rw [← crossRatioSphere_reverse, crossRatioSphere_swap_second_third had hbc hab hac hbd hcd]
 
-/-- Exchanging the first and fourth entries of an injective quadruple replaces `crossRatioSphere`
-by `1 - r`. -/
+/-- Exchanging the first and fourth entries of an injective quadruple replaces
+{name}`crossRatioSphere` by $`1 - r`. -/
 theorem crossRatioSphere_swap_first_fourth_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     crossRatioSphere (s 3) (s 1) (s 2) (s 0) = 1 - crossRatioSphere (s 0) (s 1) (s 2) (s 3) := by
   rw [← crossRatioSphere_reverse, crossRatioSphere_swap_second_third_of_injective hs]
 
-/-- Exchanging the first and third entries sends `r = crossRatioSphere a b c d` to `r / (r - 1)`
-whenever `a ≠ d` and `b ≠ c` (including at numerator-zero and multi-infinity tuples). -/
+/-- Exchanging the first and third entries sends $`r = \operatorname{crossRatioSphere}(a, b, c, d)`
+to $`r / (r - 1)` whenever $`a \ne d` and $`b \ne c` (including at numerator-zero and multi-infinity
+tuples). -/
 theorem crossRatioSphere_swap_first_third {a b c d : OnePoint K} (had : a ≠ d) (hbc : b ≠ c) :
     crossRatioSphere c b a d =
       crossRatioSphere a b c d / (crossRatioSphere a b c d - 1) := by
@@ -357,7 +388,7 @@ theorem crossRatioSphere_swap_first_third {a b c d : OnePoint K} (had : a ≠ d)
     | simp
 
 /-- Exchanging the first and third entries of an injective quadruple sends
-`r = crossRatioSphere (s 0) (s 1) (s 2) (s 3)` to `r / (r - 1)`. -/
+$`r = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(3))` to $`r / (r - 1)`. -/
 theorem crossRatioSphere_swap_first_third_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     crossRatioSphere (s 2) (s 1) (s 0) (s 3) =
@@ -365,8 +396,9 @@ theorem crossRatioSphere_swap_first_third_of_injective {s : Fin 4 → OnePoint K
         (crossRatioSphere (s 0) (s 1) (s 2) (s 3) - 1) :=
   crossRatioSphere_swap_first_third (hs.ne (by decide)) (hs.ne (by decide))
 
-/-- Exchanging the second and fourth entries sends `r = crossRatioSphere a b c d` to
-`r / (r - 1)` whenever `a ≠ d` and `b ≠ c`. -/
+/-- Exchanging the second and fourth entries sends
+$`r = \operatorname{crossRatioSphere}(a, b, c, d)` to $`r / (r - 1)` whenever $`a \ne d` and
+$`b \ne c`. -/
 theorem crossRatioSphere_swap_second_fourth {a b c d : OnePoint K} (had : a ≠ d) (hbc : b ≠ c) :
     crossRatioSphere a d c b =
       crossRatioSphere a b c d / (crossRatioSphere a b c d - 1) := by
@@ -374,7 +406,7 @@ theorem crossRatioSphere_swap_second_fourth {a b c d : OnePoint K} (had : a ≠ 
     crossRatioSphere_swap_within_pairs]
 
 /-- Exchanging the second and fourth entries of an injective quadruple sends
-`r = crossRatioSphere (s 0) (s 1) (s 2) (s 3)` to `r / (r - 1)`. -/
+$`r = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(3))` to $`r / (r - 1)`. -/
 theorem crossRatioSphere_swap_second_fourth_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     crossRatioSphere (s 0) (s 3) (s 2) (s 1) =
@@ -382,18 +414,19 @@ theorem crossRatioSphere_swap_second_fourth_of_injective {s : Fin 4 → OnePoint
         (crossRatioSphere (s 0) (s 1) (s 2) (s 3) - 1) :=
   crossRatioSphere_swap_second_fourth (hs.ne (by decide)) (hs.ne (by decide))
 
-/-- **Defining normalization of `crossRatioSphere`**: `crossRatioSphere ∞ 0 1 z = z`. -/
+/-- *Defining normalization of {name}`crossRatioSphere`*:
+$`\operatorname{crossRatioSphere}(\infty, 0, 1, z) = z`. -/
 theorem crossRatioSphere_infty_zero_one_coe (z : K) :
     crossRatioSphere ∞ ((0 : K) : OnePoint K) ((1 : K) : OnePoint K) z = z := by
   simp
 
-/-- On `(0, ∞, 1, z)`, `crossRatioSphere` evaluates to `z⁻¹`. -/
+/-- On $`(0, \infty, 1, z)`, {name}`crossRatioSphere` evaluates to $`z^{-1}`. -/
 theorem crossRatioSphere_zero_infty_one_coe (z : K) :
     crossRatioSphere ((0 : K) : OnePoint K) ∞ ((1 : K) : OnePoint K) z = z⁻¹ := by
   simp
 
-/-- On `(∞, 1, 0, z)`, `crossRatioSphere` evaluates to `1 - z`, so the bracket
-`1 - crossRatioSphere` satisfies `[∞, 1, 0, z] = z`. -/
+/-- On $`(\infty, 1, 0, z)`, {name}`crossRatioSphere` evaluates to $`1 - z`, so the bracket
+$`1 - \operatorname{crossRatioSphere}` satisfies $`[\infty, 1, 0, z] = z`. -/
 theorem crossRatioSphere_infty_one_zero_coe (z : K) :
     crossRatioSphere ∞ ((1 : K) : OnePoint K) ((0 : K) : OnePoint K) z = 1 - z := by
   simp
@@ -404,16 +437,17 @@ end Basic
 
 section Projective
 
-/-! `[DecidableEq K]` is part of the statements in this section because Mathlib's
-`OnePoint.equivProjectivization` and `OnePoint.instGLAction` carry `[DecidableEq K]` in their type
-signatures. -/
+/-! {forward_lean}`[DecidableEq K]` is part of the statements in this section because Mathlib's
+{name}`OnePoint.equivProjectivization` and {name}`OnePoint.instGLAction` carry
+{forward_lean}`[DecidableEq K]` in their type signatures. -/
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- **Homogeneous determinant formula for `crossRatioSphere`.** Whenever `(p₀, p₁)` are not both
-`∞` and `(p₂, p₃)` are not both `∞`, for any nonzero homogeneous representatives `v₀, v₁, v₂, v₃`
-of `p₀, p₁, p₂, p₃` under `OnePoint.equivProjectivization K`, `crossRatioSphere p₀ p₁ p₂ p₃` equals
-`det ![v₀, v₂] * det ![v₁, v₃] / (det ![v₀, v₃] * det ![v₁, v₂])`, independent of independent
+/-- *Homogeneous determinant formula for {name}`crossRatioSphere`.* Whenever $`(p_0, p_1)` are not
+both $`\infty` and $`(p_2, p_3)` are not both $`\infty`, for any nonzero homogeneous representatives
+$`v_0, v_1, v_2, v_3` of $`p_0, p_1, p_2, p_3` under {lean}`OnePoint.equivProjectivization K`,
+{lean}`crossRatioSphere p₀ p₁ p₂ p₃` equals
+{lean}`det ![v₀, v₂] * det ![v₁, v₃] / (det ![v₀, v₃] * det ![v₁, v₂])`, independent of independent
 rescalings of the four representatives. -/
 theorem crossRatioSphere_eq_det_div {p₀ p₁ p₂ p₃ : OnePoint K} (h01 : ¬(p₀ = ∞ ∧ p₁ = ∞))
     (h23 : ¬(p₂ = ∞ ∧ p₃ = ∞)) {v₀ v₁ v₂ v₃ : Fin 2 → K} (hv₀ : v₀ ≠ 0) (hv₁ : v₁ ≠ 0)
@@ -455,7 +489,7 @@ theorem crossRatioSphere_eq_det_div {p₀ p₁ p₂ p₃ : OnePoint K} (h01 : ¬
   cases p₀ <;> cases p₁ <;> cases p₂ <;> cases p₃ <;>
     simp_all [u, TauCeti.crossRatio_def, Matrix.det_fin_two, -neg_sub]
 
-/-- Homogeneous determinant formula for `crossRatioSphere` on an injective quadruple. -/
+/-- Homogeneous determinant formula for {name}`crossRatioSphere` on an injective quadruple. -/
 theorem crossRatioSphere_eq_det_div_of_injective {s : Fin 4 → OnePoint K} (hs : Injective s)
     {v : Fin 4 → Fin 2 → K} (hv : ∀ i, v i ≠ 0)
     (hrep : ∀ i, Projectivization.mk K (v i) (hv i) = equivProjectivization K (s i)) :
@@ -467,10 +501,10 @@ theorem crossRatioSphere_eq_det_div_of_injective {s : Fin 4 → OnePoint K} (hs 
     (fun ⟨h2, h3⟩ ↦ hs.ne (by decide : (2 : Fin 4) ≠ 3) (h2.trans h3.symm))
     (hv 0) (hv 1) (hv 2) (hv 3) (hrep 0) (hrep 1) (hrep 2) (hrep 3)
 
-/-- **Homogeneous bracket comparison.** Whenever `p₀ ≠ p₃`, `p₁ ≠ p₂`, and at most one of
-`p₀, p₁, p₂, p₃` is `∞`, for any nonzero homogeneous representatives `vᵢ`, the determinant
-quotient `det ![v₀, v₁] * det ![v₂, v₃] / (det ![v₀, v₃] * det ![v₂, v₁])` equals
-`1 - crossRatioSphere p₀ p₁ p₂ p₃`. -/
+/-- *Homogeneous bracket comparison.* Whenever $`p_0 \ne p_3`, $`p_1 \ne p_2`, and at most one of
+$`p_0, p_1, p_2, p_3` is $`\infty`, for any nonzero homogeneous representatives $`v_i`, the
+determinant quotient {lean}`det ![v₀, v₁] * det ![v₂, v₃] / (det ![v₀, v₃] * det ![v₂, v₁])` equals
+{lean}`1 - crossRatioSphere p₀ p₁ p₂ p₃`. -/
 theorem one_sub_crossRatioSphere_eq_det_div {p₀ p₁ p₂ p₃ : OnePoint K} (h03 : p₀ ≠ p₃)
     (h12 : p₁ ≠ p₂) (h01 : ¬(p₀ = ∞ ∧ p₁ = ∞)) (h02 : ¬(p₀ = ∞ ∧ p₂ = ∞))
     (h13 : ¬(p₁ = ∞ ∧ p₃ = ∞)) (h23 : ¬(p₂ = ∞ ∧ p₃ = ∞)) {v₀ v₁ v₂ v₃ : Fin 2 → K}
@@ -485,7 +519,8 @@ theorem one_sub_crossRatioSphere_eq_det_div {p₀ p₁ p₂ p₃ : OnePoint K} (
   rw [← crossRatioSphere_swap_second_third h03 h12 h01 h02 h13 h23]
   exact crossRatioSphere_eq_det_div h02 h13 hv₀ hv₂ hv₁ hv₃ hp₀ hp₂ hp₁ hp₃
 
-/-- Homogeneous bracket comparison for `1 - crossRatioSphere` on an injective quadruple. -/
+/-- Homogeneous bracket comparison for $`1 - \operatorname{crossRatioSphere}` on an injective
+quadruple. -/
 theorem one_sub_crossRatioSphere_eq_det_div_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) {v : Fin 4 → Fin 2 → K} (hv : ∀ i, v i ≠ 0)
     (hrep : ∀ i, Projectivization.mk K (v i) (hv i) = equivProjectivization K (s i)) :
@@ -499,8 +534,9 @@ theorem one_sub_crossRatioSphere_eq_det_div_of_injective {s : Fin 4 → OnePoint
     (fun ⟨h2, h3⟩ ↦ hs.ne (by decide : (2 : Fin 4) ≠ 3) (h2.trans h3.symm))
     (hv 0) (hv 1) (hv 2) (hv 3) (hrep 0) (hrep 1) (hrep 2) (hrep 3)
 
-/-- **Möbius invariance of `crossRatioSphere` under `GL (Fin 2) K`.** Every invertible `2 × 2`
-matrix preserves `crossRatioSphere a b c d` whenever `a ≠ b` and `c ≠ d`. -/
+/-- *Möbius invariance of {name}`crossRatioSphere` under {lean}`GL (Fin 2) K`.* Every invertible
+$`2 \times 2` matrix preserves {lean}`crossRatioSphere a b c d` whenever $`a \ne b` and $`c \ne d`.
+-/
 @[simp]
 theorem crossRatioSphere_gl_smul (g : GL (Fin 2) K) {a b c d : OnePoint K} (hab : a ≠ b)
     (hcd : c ≠ d) :
@@ -541,14 +577,16 @@ theorem crossRatioSphere_gl_smul (g : GL (Fin 2) K) {a b c d : OnePoint K} (hab 
         ((Matrix.of ![u a, u d]).det * (Matrix.of ![u b, u c]).det) := by ring
   rw [hnum, hden, mul_div_mul_left _ _ hdet2]
 
-/-- Möbius invariance of `crossRatioSphere` on an injective quadruple under `GL (Fin 2) K`. -/
+/-- Möbius invariance of {name}`crossRatioSphere` on an injective quadruple under
+{lean}`GL (Fin 2) K`. -/
 theorem crossRatioSphere_gl_smul_of_injective (g : GL (Fin 2) K) {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     crossRatioSphere (g • s 0) (g • s 1) (g • s 2) (g • s 3) =
       crossRatioSphere (s 0) (s 1) (s 2) (s 3) :=
   crossRatioSphere_gl_smul g (hs.ne (by decide)) (hs.ne (by decide))
 
-/-- Möbius invariance of `crossRatioSphere` under `PGL(2, K)` whenever `a ≠ b` and `c ≠ d`. -/
+/-- Möbius invariance of {name}`crossRatioSphere` under $`\operatorname{PGL}(2, K)` whenever
+$`a \ne b` and $`c \ne d`. -/
 @[simp]
 theorem crossRatioSphere_pgl_smul (g : PGL(2, K)) {a b c d : OnePoint K} (hab : a ≠ b)
     (hcd : c ≠ d) :
@@ -556,7 +594,8 @@ theorem crossRatioSphere_pgl_smul (g : PGL(2, K)) {a b c d : OnePoint K} (hab : 
   obtain ⟨h, rfl⟩ := ProjGenLinGroup.mk_surjective g
   simpa using crossRatioSphere_gl_smul h hab hcd
 
-/-- Möbius invariance of `crossRatioSphere` under `PSL(2, K)` whenever `a ≠ b` and `c ≠ d`. -/
+/-- Möbius invariance of {name}`crossRatioSphere` under $`\operatorname{PSL}(2, K)` whenever
+$`a \ne b` and $`c \ne d`. -/
 @[simp]
 theorem crossRatioSphere_psl_smul (g : PSL(2, K)) {a b c d : OnePoint K} (hab : a ≠ b)
     (hcd : c ≠ d) :
@@ -564,9 +603,9 @@ theorem crossRatioSphere_psl_smul (g : PSL(2, K)) {a b c d : OnePoint K} (hab : 
   simpa [ProjectiveSpecialLinearGroup.toPGL_smul] using
     crossRatioSphere_pgl_smul (ProjectiveSpecialLinearGroup.toPGL g) hab hcd
 
-/-- **Comparison with `OnePoint.crossRatio`.** When `a, b, c` are pairwise distinct, `a ≠ d`, and
-`c, d` are not both `∞`, coercing `crossRatioSphere a b c d` to `OnePoint K` agrees with
-`OnePoint.crossRatio b c a d`. -/
+/-- *Comparison with {name}`OnePoint.crossRatio`.* When $`a, b, c` are pairwise distinct,
+$`a \ne d`, and $`c, d` are not both $`\infty`, coercing {lean}`crossRatioSphere a b c d` to
+{lean}`OnePoint K` agrees with {lean}`OnePoint.crossRatio b c a d`. -/
 theorem coe_crossRatioSphere_eq_crossRatio {a b c d : OnePoint K} (hab : a ≠ b)
     (hac : a ≠ c) (hbc : b ≠ c) (had : a ≠ d) (hcd : ¬(c = ∞ ∧ d = ∞)) :
     ↑(crossRatioSphere a b c d) = OnePoint.crossRatio b c a d := by
@@ -587,8 +626,8 @@ theorem coe_crossRatioSphere_eq_crossRatio {a b c d : OnePoint K} (hab : a ≠ b
     rw [OnePoint.crossRatio_eq_smul d hb hc ha, ← crossRatioSphere_pgl_smul g hab hcd',
       ha, hb, hc, hz, crossRatioSphere_infty_zero_one_coe]
 
-/-- On an injective quadruple, `↑(crossRatioSphere (s 0) (s 1) (s 2) (s 3))` equals
-`OnePoint.crossRatio (s 1) (s 2) (s 0) (s 3)`. -/
+/-- On an injective quadruple, {lean}`↑(crossRatioSphere (s 0) (s 1) (s 2) (s 3))` equals
+{lean}`OnePoint.crossRatio (s 1) (s 2) (s 0) (s 3)`. -/
 theorem coe_crossRatioSphere_eq_crossRatio_of_injective {s : Fin 4 → OnePoint K}
     (hs : Injective s) :
     ↑(crossRatioSphere (s 0) (s 1) (s 2) (s 3)) =
@@ -597,10 +636,11 @@ theorem coe_crossRatioSphere_eq_crossRatio_of_injective {s : Fin 4 → OnePoint 
     (hs.ne (by decide)) (hs.ne (by decide))
     (fun ⟨h2, h3⟩ ↦ hs.ne (by decide : (2 : Fin 4) ≠ 3) (h2.trans h3.symm))
 
-/-- **Normalization of five distinct points on `OnePoint K` with explicit cross-ratio coordinates.**
-Every injective five-tuple `s : Fin 5 → OnePoint K` is carried by an element of `GL (Fin 2) K` to
-`![∞, 0, 1, x, y]`, where `x = crossRatioSphere (s 0) (s 1) (s 2) (s 3)` and
-`y = crossRatioSphere (s 0) (s 1) (s 2) (s 4)`. -/
+/-- *Normalization of five distinct points on {lean}`OnePoint K` with explicit cross-ratio
+coordinates.* Every injective five-tuple {lean}`s : Fin 5 → OnePoint K` is carried by an element of
+{lean}`GL (Fin 2) K` to $`(\infty, 0, 1, x, y)`, where
+$`x = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(3))` and
+$`y = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(4))`. -/
 theorem exists_gl_smul_eq_infty_zero_one_crossRatioSphere {s : Fin 5 → OnePoint K}
     (hs : Injective s) :
     ∃ g : GL (Fin 2) K,
@@ -626,10 +666,11 @@ theorem exists_gl_smul_eq_infty_zero_one_crossRatioSphere {s : Fin 5 → OnePoin
     simp [Pi.smul_apply, h0, h1, h2, hfin 3 (by decide) (by decide),
       hfin 4 (by decide) (by decide)]
 
-/-- Projective `PGL(2, K)` form of `exists_gl_smul_eq_infty_zero_one_crossRatioSphere`: every
-injective five-tuple `s : Fin 5 → OnePoint K` is carried by `PGL(2, K)` to `![∞, 0, 1, x, y]` with
-`x = crossRatioSphere (s 0) (s 1) (s 2) (s 3)` and
-`y = crossRatioSphere (s 0) (s 1) (s 2) (s 4)`. -/
+/-- Projective $`\operatorname{PGL}(2, K)` form of
+{name}`exists_gl_smul_eq_infty_zero_one_crossRatioSphere`: every injective five-tuple
+{lean}`s : Fin 5 → OnePoint K` is carried by $`\operatorname{PGL}(2, K)` to $`(\infty, 0, 1, x, y)`
+with $`x = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(3))` and
+$`y = \operatorname{crossRatioSphere}(s(0), s(1), s(2), s(4))`. -/
 theorem exists_pgl_smul_eq_infty_zero_one_crossRatioSphere {s : Fin 5 → OnePoint K}
     (hs : Injective s) :
     ∃ g : PGL(2, K),
@@ -639,9 +680,10 @@ theorem exists_pgl_smul_eq_infty_zero_one_crossRatioSphere {s : Fin 5 → OnePoi
   obtain ⟨g, hg⟩ := exists_gl_smul_eq_infty_zero_one_crossRatioSphere hs
   exact ⟨ProjGenLinGroup.mk g, funext fun i ↦ by simpa [Pi.smul_apply] using congrFun hg i⟩
 
-/-- **Normalization of five distinct points on `OnePoint K`.** For every injective
-`s : Fin 5 → OnePoint K` there exist `g : GL (Fin 2) K` and `x, y : K` with `x ≠ 0`, `x ≠ 1`,
-`y ≠ 0`, `y ≠ 1`, `x ≠ y`, and `g • s = ![∞, 0, 1, x, y]`. -/
+/-- *Normalization of five distinct points on {lean}`OnePoint K`.* For every injective
+{lean}`s : Fin 5 → OnePoint K` there exist $`g` in {lean}`GL (Fin 2) K` and $`x, y : K` with
+$`x \ne 0`, $`x \ne 1`, $`y \ne 0`, $`y \ne 1`, $`x \ne y`, and $`g \cdot s = (\infty, 0, 1, x, y)`.
+-/
 theorem exists_gl_smul_eq_infty_zero_one_coe_coe {s : Fin 5 → OnePoint K} (hs : Injective s) :
     ∃ (g : GL (Fin 2) K) (x y : K),
       x ≠ 0 ∧ x ≠ 1 ∧ y ≠ 0 ∧ y ≠ 1 ∧ x ≠ y ∧
@@ -665,8 +707,9 @@ section FivePoint
 
 variable {K : Type*} [Field K]
 
-/-- On the normalized five-tuple `![∞, 0, 1, x, y]`, omitting `∞` gives
-`crossRatioSphere 0 1 x y = ((1 - x⁻¹) / (1 - y⁻¹))⁻¹` for all nonzero `x` and `y`. -/
+/-- On the normalized five-tuple $`(\infty, 0, 1, x, y)`, omitting $`\infty` gives
+{lean}`crossRatioSphere ((0 : K) : OnePoint K) ((1 : K) : OnePoint K) x y = ((1 - x⁻¹) / (1 - y⁻¹))⁻¹`
+for all nonzero {lean}`x` and {lean}`y`. -/
 theorem crossRatioSphere_zero_one_coe_coe {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
     crossRatioSphere ((0 : K) : OnePoint K) ((1 : K) : OnePoint K) x y =
       ((1 - x⁻¹) / (1 - y⁻¹))⁻¹ := by
@@ -679,22 +722,23 @@ theorem crossRatioSphere_zero_one_coe_coe {x y : K} (hx : x ≠ 0) (hy : y ≠ 0
     sub_ne_zero.mpr hy1, sub_ne_zero.mpr hy1.symm]
   ring
 
-/-- On the normalized five-tuple `![∞, 0, 1, x, y]`, omitting `0` gives
-`crossRatioSphere ∞ 1 x y = ((1 - x) / (1 - y))⁻¹` for all `x, y : K`. -/
+/-- On the normalized five-tuple $`(\infty, 0, 1, x, y)`, omitting $`0` gives
+{lean}`crossRatioSphere ∞ ((1 : K) : OnePoint K) x y = ((1 - x) / (1 - y))⁻¹` for all $`x, y : K`.
+-/
 theorem crossRatioSphere_infty_one_coe_coe (x y : K) :
     crossRatioSphere ∞ ((1 : K) : OnePoint K) x y = ((1 - x) / (1 - y))⁻¹ := by
   rw [crossRatioSphere_infty_coe_coe_coe, inv_div]
 
-/-- On the normalized five-tuple `![∞, 0, 1, x, y]`, omitting `1` gives
-`crossRatioSphere ∞ 0 x y = y / x` for all `x, y : K`. -/
+/-- On the normalized five-tuple $`(\infty, 0, 1, x, y)`, omitting $`1` gives
+{lean}`crossRatioSphere ∞ ((0 : K) : OnePoint K) x y = y / x` for all $`x, y : K`. -/
 theorem crossRatioSphere_infty_zero_coe_coe (x y : K) :
     crossRatioSphere ∞ ((0 : K) : OnePoint K) x y = y / x := by
   simp [neg_div_neg_eq]
 
-/-- **Cyclic five-bracket algebraic relation** (Goncharov–Rudenko). For five pairwise distinct
-points `s : Fin 5 → OnePoint K` and the cyclic brackets
-`b j = 1 - crossRatioSphere (s j) (s (j + 1)) (s (j + 2)) (s (j + 3))`, every index `i : Fin 5`
-satisfies `1 - b i = -b i / (b (i + 2) * b (i + 3))`. -/
+/-- *Cyclic five-bracket algebraic relation* (Goncharov–Rudenko). For five pairwise distinct points
+{lean}`s : Fin 5 → OnePoint K` and the cyclic brackets
+$`b(j) = 1 - \operatorname{crossRatioSphere}(s(j), s(j + 1), s(j + 2), s(j + 3))`, every index
+{lean}`i : Fin 5` satisfies $`1 - b(i) = -b(i) / (b(i + 2) \cdot b(i + 3))`. -/
 theorem crossRatioSphere_cyclic_five_bracket {s : Fin 5 → OnePoint K} (hs : Injective s)
     (i : Fin 5) :
     let b (j : Fin 5) : K := 1 - crossRatioSphere (s j) (s (j + 1)) (s (j + 2)) (s (j + 3))

@@ -9,61 +9,71 @@ public import Mathlib.Analysis.Convex.Contractible
 public import TauCeti.Topology.Circle.Degree
 public import TauCeti.Topology.Circle.MatrixAction
 public import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy classes of self-maps of the torus
 
-Every continuous self-map of the torus `S¹ × S¹` is homotopic to exactly one monomial map
-`Matrix.torusMap M`, `(a, b) ↦ (a ^ M₀₀ * b ^ M₀₁, a ^ M₁₀ * b ^ M₁₁)`, for an integral
-`2 × 2` matrix `M`. So the homotopy classes of self-maps of the torus are the integral matrices,
+Every continuous self-map of the torus $`S^1 \times S^1` is homotopic to exactly one monomial map
+{forward_lean}`Matrix.torusMap M`,
+$`(a, b) \mapsto (a^M_{00} \cdot b^M_{01}, a^M_{10} \cdot b^M_{11})`, for an integral $`2 \times 2`
+matrix $`M`. So the homotopy classes of self-maps of the torus are the integral matrices,
 composition corresponding to the product of matrices, and the self-homeomorphisms of the torus are
-homotopic to the linear homeomorphisms `Matrix.GeneralLinearGroup.torusHomeomorph A`,
-`A ∈ GL₂(ℤ)`. This is the case of the torus, a `K(ℤ², 1)`, of the classification of maps into an
-Eilenberg–MacLane space by their action on the fundamental group.
+homotopic to the linear homeomorphisms {forward_lean}`Matrix.GeneralLinearGroup.torusHomeomorph A`,
+$`A \in \operatorname{GL}_2(\mathbb{Z})`. This is the case of the torus, a $`K(\mathbb{Z}^2, 1)`, of
+the classification of maps into an Eilenberg–MacLane space by their action on the fundamental group.
 
-The proof lifts along the universal covering `ℝ × ℝ → S¹ × S¹`, `(x, y) ↦ (exp (i x), exp (i y))`.
-A coordinate `g` of a self-map of the torus, read on `ℝ × ℝ`, lifts through `exp : ℝ → S¹` to a
-continuous `G : ℝ × ℝ → ℝ`, since `ℝ × ℝ` is simply connected. Translating by a period `2π` in
-either variable changes `G` by an integer multiple of `2π`, which is constant because `ℝ × ℝ` is
-connected; call these integers `m` and `n`. Then `G` differs from the linear map
-`(x, y) ↦ m x + n y` by a function periodic in both variables, and the straight-line homotopy
-between them descends to the torus, from `g` to the monomial `(a, b) ↦ a ^ m * b ^ n`. The
-integers are determined by the homotopy class: restricted to the `(p, q)` curve on the torus, the
-monomial is a loop in the circle of degree `m p + n q`, and the degree is invariant under homotopy
-(`Circle.degree_eq_of_homotopy`).
+The proof lifts along the universal covering $`\mathbb{R} \times \mathbb{R} \to S^1 \times S^1`,
+$`(x, y) \mapsto (\exp(i x), \exp(i y))`. A coordinate $`g` of a self-map of the torus, read on
+$`\mathbb{R} \times \mathbb{R}`, lifts through $`\exp : \mathbb{R} \to S^1` to a continuous
+$`G : \mathbb{R} \times \mathbb{R} \to \mathbb{R}`, since $`\mathbb{R} \times \mathbb{R}` is simply
+connected. Translating by a period $`2\pi` in either variable changes $`G` by an integer multiple of
+$`2\pi`, which is constant because $`\mathbb{R} \times \mathbb{R}` is connected; call these integers
+$`m` and $`n`. Then $`G` differs from the linear map $`(x, y) \mapsto m x + n y` by a function
+periodic in both variables, and the straight-line homotopy between them descends to the torus, from
+$`g` to the monomial $`(a, b) \mapsto a^m \cdot b^n`. The integers are determined by the homotopy
+class: restricted to the $`(p, q)` curve on the torus, the monomial is a loop in the circle of
+degree $`m p + n q`, and the degree is invariant under homotopy
+({name}`Circle.degree_eq_of_homotopy`).
 
-The matrix of a self-map `f` is `ContinuousMap.torusMatrix f`. Two self-maps are homotopic
-exactly when their matrices agree (`ContinuousMap.homotopic_iff_torusMatrix_eq`), the matrix of a
-composite is the product of the matrices (`ContinuousMap.torusMatrix_comp`), and the matrix of a
-homeomorphism is invertible (`Homeomorph.isUnit_torusMatrix`). The homotopy class of a gluing of
-two solid tori along their boundary tori is therefore an element of `GL₂(ℤ)`; that homotopic
-homeomorphisms of the torus are isotopic, which upgrades this to the isotopy classification used
-for Dehn filling, is not proved here.
+The matrix of a self-map $`f` is {forward_lean}`ContinuousMap.torusMatrix f`. Two self-maps are
+homotopic exactly when their matrices agree ({forward}`ContinuousMap.homotopic_iff_torusMatrix_eq`),
+the matrix of a composite is the product of the matrices
+({forward}`ContinuousMap.torusMatrix_comp`), and the matrix of a homeomorphism is invertible
+({forward}`Homeomorph.isUnit_torusMatrix`). The homotopy class of a gluing of two solid tori along
+their boundary tori is therefore an element of $`\operatorname{GL}_2(\mathbb{Z})`; that homotopic
+homeomorphisms of the torus are isotopic, which upgrades this to the isotopy classification used for
+Dehn filling, is not proved here.
 
 ## Main definitions
 
-* `ContinuousMap.torusMatrix f`: the integral matrix of the monomial map homotopic to a self-map
-  `f` of the torus.
+* {forward_lean}`ContinuousMap.torusMatrix f`: the integral matrix of the monomial map homotopic to
+  a self-map $`f` of the torus.
 
 ## Main results
 
-* `ContinuousMap.homotopic_torusContinuousMap_torusMatrix`: every self-map of the torus is
+* {forward}`ContinuousMap.homotopic_torusContinuousMap_torusMatrix`: every self-map of the torus is
   homotopic to the monomial map of its matrix.
-* `Matrix.torusContinuousMap_homotopic_iff`: two monomial maps are homotopic exactly when their
-  matrices are equal.
-* `ContinuousMap.homotopic_iff_torusMatrix_eq`: two self-maps of the torus are homotopic exactly
-  when their matrices are equal.
-* `ContinuousMap.torusMatrix_comp`, `ContinuousMap.torusMatrix_id`: the matrix is multiplicative.
-* `Homeomorph.isUnit_torusMatrix`: the matrix of a self-homeomorphism of the torus is invertible.
-* `Homeomorph.existsUnique_homotopic_torusHomeomorph`: every self-homeomorphism of the torus is
-  homotopic to the linear homeomorphism of exactly one matrix in `GL₂(ℤ)`.
+* {forward}`Matrix.torusContinuousMap_homotopic_iff`: two monomial maps are homotopic exactly when
+  their matrices are equal.
+* {forward}`ContinuousMap.homotopic_iff_torusMatrix_eq`: two self-maps of the torus are homotopic
+  exactly when their matrices are equal.
+* {forward}`ContinuousMap.torusMatrix_comp`, {forward}`ContinuousMap.torusMatrix_id`: the matrix is
+  multiplicative.
+* {forward}`Homeomorph.isUnit_torusMatrix`: the matrix of a self-homeomorphism of the torus is
+  invertible.
+* {forward}`Homeomorph.existsUnique_homotopic_torusHomeomorph`: every self-homeomorphism of the
+  torus is homotopic to the linear homeomorphism of exactly one matrix in
+  $`\operatorname{GL}_2(\mathbb{Z})`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Proposition 1.30 (homotopy
-  lifting for covering spaces) and Proposition 1B.9 (maps into a `K(G, 1)` are classified up to
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Proposition 1.30 (homotopy
+  lifting for covering spaces) and Proposition 1B.9 (maps into a $`K(G, 1)` are classified up to
   homotopy by the homomorphisms they induce on fundamental groups).
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Section 2.2 (the mapping class group of the torus, through the action of homeomorphisms on the
   fundamental group).
 -/
@@ -76,9 +86,10 @@ open Real Function
 
 namespace TauCeti.TorusHomotopy
 
-/-! ### Lifting maps along the covering `ℝ × ℝ → S¹ × S¹` -/
+/-! ### Lifting maps along the covering $`\mathbb{R} \times \mathbb{R} \to S^1 \times S^1` -/
 
-/-- The universal covering `ℝ × ℝ → S¹ × S¹`, `(x, y) ↦ (exp (i x), exp (i y))`. -/
+/-- The universal covering $`\mathbb{R} \times \mathbb{R} \to S^1 \times S^1`,
+$`(x, y) \mapsto (\exp(i x), \exp(i y))`. -/
 private def cover (v : ℝ × ℝ) : Circle × Circle :=
   (Circle.exp v.1, Circle.exp v.2)
 
@@ -93,8 +104,8 @@ private theorem isOpenQuotientMap_cover : IsOpenQuotientMap cover := by
   have h := Circle.isCoveringMap_exp.isOpenQuotientMap Circle.exp_surjective
   exact h.prodMap h
 
-/-- Two points of `ℝ × ℝ` lie over the same point of the torus exactly when they differ by integer
-multiples of `2π` in both coordinates. -/
+/-- Two points of $`\mathbb{R} \times \mathbb{R}` lie over the same point of the torus exactly when
+they differ by integer multiples of $`2\pi` in both coordinates. -/
 private theorem cover_eq_cover_iff {v w : ℝ × ℝ} :
     cover v = cover w ↔ ∃ a b : ℤ, v = w + (a * (2 * π), b * (2 * π)) := by
   simp only [cover_apply, Circle.exp_eq_exp, Prod.ext_iff, Prod.fst_add,
@@ -105,7 +116,7 @@ private theorem cover_eq_cover_iff {v w : ℝ × ℝ} :
   · rintro ⟨a, b, ha, hb⟩
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
 
-/-- The monomial `(a, b) ↦ a ^ m * b ^ n` from the torus to the circle. -/
+/-- The monomial $`(a, b) \mapsto a^m \cdot b^n` from the torus to the circle. -/
 private def monomial (m n : ℤ) : C(Circle × Circle, Circle) :=
   ⟨fun q ↦ q.1 ^ m * q.2 ^ n, by fun_prop⟩
 
@@ -114,16 +125,16 @@ private theorem monomial_apply (m n : ℤ) (q : Circle × Circle) :
     monomial m n q = q.1 ^ m * q.2 ^ n :=
   (rfl)
 
-/-- Read on `ℝ × ℝ`, the monomial `(a, b) ↦ a ^ m * b ^ n` is the exponential of the linear map
-`(x, y) ↦ m x + n y`. -/
+/-- Read on $`\mathbb{R} \times \mathbb{R}`, the monomial $`(a, b) \mapsto a^m \cdot b^n` is the
+exponential of the linear map $`(x, y) \mapsto m x + n y`. -/
 private theorem monomial_cover (m n : ℤ) (v : ℝ × ℝ) :
     monomial m n (cover v) = Circle.exp (m * v.1 + n * v.2) := by
   simp [Circle.exp_add]
 
 /-! ### Every coordinate is homotopic to a monomial -/
 
-/-- The covering `ℝ × ℝ → S¹ × S¹` with a parameter in `[0, 1]`, through which homotopies
-descend. -/
+/-- The covering $`\mathbb{R} \times \mathbb{R} \to S^1 \times S^1` with a parameter in $`[0, 1]`,
+through which homotopies descend. -/
 private def intervalCover : C(unitInterval × (ℝ × ℝ), unitInterval × (Circle × Circle)) :=
   ⟨Prod.map id cover, by unfold cover; fun_prop⟩
 
@@ -132,11 +143,12 @@ private theorem intervalCover_apply (p : unitInterval × (ℝ × ℝ)) :
     intervalCover p = (p.1, cover p.2) :=
   (rfl)
 
-/-- **The straight-line homotopy descends to the torus.** Let `G : ℝ × ℝ → ℝ` lift a map
-`g : S¹ × S¹ → S¹` through `exp`, and change by `2π m` and `2π n` under the two periods. Then
-`G` minus the linear map `(x, y) ↦ m x + n y` is periodic, so the straight-line homotopy from `G`
-to that linear map, exponentiated, descends to a homotopy from `g` to the monomial
-`(a, b) ↦ a ^ m * b ^ n`. -/
+/-- *The straight-line homotopy descends to the torus.* Let
+$`G : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` lift a map $`g : S^1 \times S^1 \to S^1` through
+{name}`exp`, and change by $`2\pi m` and $`2\pi n` under the two periods. Then {lean}`G` minus the
+linear map $`(x, y) \mapsto m x + n y` is periodic, so the straight-line homotopy from {lean}`G` to
+that linear map, exponentiated, descends to a homotopy from {lean}`g` to the monomial
+$`(a, b) \mapsto a^m \cdot b^n`. -/
 private theorem homotopic_monomial_of_lift {g : C(Circle × Circle, Circle)} {G : ℝ × ℝ → ℝ}
     (hG : Continuous G) (hGg : ∀ v, Circle.exp (G v) = g (cover v)) {m n : ℤ}
     (hm : ∀ v, G (v + (2 * π, 0)) = G v + m * (2 * π))
@@ -182,7 +194,7 @@ private theorem homotopic_monomial_of_lift {g : C(Circle × Circle, Circle)} {G 
     simp only [ContinuousMap.toFun_eq_coe, hF, Φ, ContinuousMap.coe_mk, Set.Icc.coe_one,
       sub_self, zero_mul, add_zero, ℓ, monomial_cover]
 
-/-- **A map from the torus to the circle is homotopic to a monomial.** -/
+/-- *A map from the torus to the circle is homotopic to a monomial.* -/
 private theorem exists_homotopic_monomial (g : C(Circle × Circle, Circle)) :
     ∃ m n : ℤ, g.Homotopic (monomial m n) := by
   -- Lift `g`, read on the simply connected space `ℝ × ℝ`, through `exp`.
@@ -201,8 +213,8 @@ private theorem exists_homotopic_monomial (g : C(Circle × Circle, Circle)) :
     (G := fun v ↦ G (v + (0, 2 * π))) (by fun_prop) G.continuous (hper _ (by simp))
   exact ⟨m, n, homotopic_monomial_of_lift G.continuous hG' hm hn⟩
 
-/-- The monomial `(a, b) ↦ a ^ m * b ^ n`, restricted to the `(p, q)` curve on the torus, is a loop
-in the circle of degree `m p + n q`. -/
+/-- The monomial $`(a, b) \mapsto a^m \cdot b^n`, restricted to the $`(p, q)` curve on the torus, is
+a loop in the circle of degree $`m p + n q`. -/
 private theorem degree_map_torusCurve (m n p q : ℤ) :
     Circle.degree ((torusCurve p q).map (monomial m n).continuous) = m * p + n * q := by
   refine Circle.degree_eq_of_sub_eq _
@@ -214,8 +226,8 @@ private theorem degree_map_torusCurve (m n p q : ℤ) :
     push_cast
     ring
 
-/-- **Homotopic monomials have the same exponents.** A homotopy between the monomials restricts
-along the `(p, q)` curve to a homotopy of loops, so their degrees `m p + n q` agree. -/
+/-- *Homotopic monomials have the same exponents.* A homotopy between the monomials restricts
+along the $`(p, q)` curve to a homotopy of loops, so their degrees $`m p + n q` agree. -/
 private theorem eq_of_homotopic_monomial {m n m' n' : ℤ}
     (h : (monomial m n).Homotopic (monomial m' n')) :
     m = m' ∧ n = n' := by
@@ -252,8 +264,8 @@ open TauCeti.TorusHomotopy
 
 namespace Matrix
 
-/-- **Two monomial self-maps of the torus are homotopic exactly when their matrices are
-equal.** -/
+/-- *Two monomial self-maps of the torus are homotopic exactly when their matrices are
+equal.* -/
 theorem torusContinuousMap_homotopic_iff {M N : Matrix (Fin 2) (Fin 2) ℤ} :
     M.torusContinuousMap.Homotopic N.torusContinuousMap ↔ M = N := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ .refl _⟩
@@ -272,7 +284,7 @@ end Matrix
 
 namespace ContinuousMap
 
-/-- **Every self-map of the torus is homotopic to a monomial map.** -/
+/-- *Every self-map of the torus is homotopic to a monomial map.* -/
 private theorem exists_homotopic_torusContinuousMap (f : C(Circle × Circle, Circle × Circle)) :
     ∃ M : Matrix (Fin 2) (Fin 2) ℤ, f.Homotopic M.torusContinuousMap := by
   obtain ⟨m₁, n₁, ⟨H₁⟩⟩ := exists_homotopic_monomial (ContinuousMap.fst.comp f)
@@ -282,10 +294,10 @@ private theorem exists_homotopic_torusContinuousMap (f : C(Circle × Circle, Cir
   · rw [← prodMk_monomial]
     simp
 
-/-- The **matrix** of a self-map `f` of the torus: the integral matrix `M` whose monomial map
-`(a, b) ↦ (a ^ M₀₀ * b ^ M₀₁, a ^ M₁₀ * b ^ M₁₁)` is homotopic to `f`
-(`ContinuousMap.homotopic_torusContinuousMap_torusMatrix`). It is unique
-(`ContinuousMap.torusMatrix_eq_iff`). -/
+/-- The *matrix* of a self-map {lean}`f` of the torus: the integral matrix $`M` whose monomial map
+$`(a, b) \mapsto (a^M_{00} \cdot b^M_{01}, a^M_{10} \cdot b^M_{11})` is homotopic to {lean}`f`
+({forward}`ContinuousMap.homotopic_torusContinuousMap_torusMatrix`). It is unique
+({forward}`ContinuousMap.torusMatrix_eq_iff`). -/
 def torusMatrix (f : C(Circle × Circle, Circle × Circle)) : Matrix (Fin 2) (Fin 2) ℤ :=
   (exists_homotopic_torusContinuousMap f).choose
 
@@ -303,7 +315,7 @@ theorem torusMatrix_eq_iff {M : Matrix (Fin 2) (Fin 2) ℤ} :
     Matrix.torusContinuousMap_homotopic_iff.1
       ((homotopic_torusContinuousMap_torusMatrix f).symm.trans h)⟩
 
-/-- **The homotopy classification of self-maps of the torus.** Two self-maps of the torus are
+/-- *The homotopy classification of self-maps of the torus.* Two self-maps of the torus are
 homotopic exactly when their matrices are equal. -/
 theorem homotopic_iff_torusMatrix_eq : f.Homotopic g ↔ f.torusMatrix = g.torusMatrix :=
   ⟨fun h ↦ torusMatrix_eq_iff.2 (h.trans g.homotopic_torusContinuousMap_torusMatrix),
@@ -343,8 +355,9 @@ theorem isUnit_torusMatrix (h : Circle × Circle ≃ₜ Circle × Circle) :
   · rw [← ContinuousMap.torusMatrix_comp, Homeomorph.symm_comp_toContinuousMap,
       ContinuousMap.torusMatrix_id]
 
-/-- **Every self-homeomorphism of the torus is homotopic to a linear one**: it is homotopic to the
-homeomorphism `Matrix.GeneralLinearGroup.torusHomeomorph A` of exactly one matrix `A ∈ GL₂(ℤ)`. -/
+/-- *Every self-homeomorphism of the torus is homotopic to a linear one*: it is homotopic to the
+homeomorphism {forward_lean}`Matrix.GeneralLinearGroup.torusHomeomorph A` of exactly one matrix
+$`A \in \operatorname{GL}_2(\mathbb{Z})`. -/
 theorem existsUnique_homotopic_torusHomeomorph (h : Circle × Circle ≃ₜ Circle × Circle) :
     ∃! A : GL (Fin 2) ℤ, h.toContinuousMap.Homotopic
       A.torusHomeomorph.toContinuousMap := by

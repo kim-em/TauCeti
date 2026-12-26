@@ -12,6 +12,8 @@ import TauCeti.Algebra.Polynomial.Taylor
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Multiplicities along continuous polynomial sections
 
@@ -27,7 +29,7 @@ including factors sharing roots and roots of multiplicity greater than one.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Section 2 (delineability of a polynomial basis).
 -/
 
@@ -40,9 +42,10 @@ namespace Polynomial
 variable {B R : Type*} [TopologicalSpace B] [TopologicalSpace R]
   {r : B → R} {x₀ : B} {d : ℕ}
 
-/-- Evaluation of a Hasse derivative along a point continuous at `x₀` is continuous at `x₀`
-for a family whose coefficients of indices from `m` through `d` are continuous at `x₀` and
-whose degrees are bounded by `d` near `x₀`. Coefficients below `m` do not affect the derivative. -/
+/-- Evaluation of a Hasse derivative along a point continuous at {lean}`x₀` is continuous at
+{lean}`x₀` for a family whose coefficients of indices from {lean}`m` through {lean}`d` are
+continuous at {lean}`x₀` and whose degrees are bounded by {lean}`d` near {lean}`x₀`. Coefficients
+below {lean}`m` do not affect the derivative. -/
 theorem continuousAt_hasseDeriv_eval [Semiring R] [IsTopologicalSemiring R] {F : B → R[X]}
     (m : ℕ) (hF : ∀ i, m ≤ i → i ≤ d → ContinuousAt (fun x ↦ (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) (hr : ContinuousAt r x₀) :

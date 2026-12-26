@@ -10,13 +10,15 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 
+set_option doc.verso true
+
 /-!
 # Factorial series in an adic ring
 
-If an ideal `I` contains a nonzero natural number `q`, then `n!` belongs to `I^k` once
-`q^k ≤ n`. Consequently, factorial-weighted series with arbitrary coefficients converge in
-complete rings with the `I`-adic topology. In particular this applies to the logarithmic
-series written using divided powers in a completed period envelope, including at `q = 2`.
+If an ideal $`I` contains a nonzero natural number $`q`, then $`n!` belongs to $`I^k` once
+$`q^k \le n`. Consequently, factorial-weighted series with arbitrary coefficients converge in
+complete rings with the $`I`-adic topology. In particular this applies to the logarithmic
+series written using divided powers in a completed period envelope, including at $`q = 2`.
 -/
 
 public section
@@ -45,8 +47,8 @@ theorem summable_natCast_factorial_mul [UniformSpace R] [IsUniformAddGroup R]
   exact NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
     (Nat.cofinite_eq_atTop ▸ hI.tendsto_natCast_factorial_mul hq hqI a)
 
-/-- A summable factorial-weighted series is represented modulo `I^k` by any partial sum
-containing at least `q^k` terms, when the nonzero natural number `q` belongs to `I`. -/
+/-- A summable factorial-weighted series is represented modulo $`I^k` by any partial sum
+containing at least $`q^k` terms, when the nonzero natural number {lean}`q` belongs to {lean}`I`. -/
 theorem tsum_natCast_factorial_mul_sub_sum_mem [TopologicalSpace R] [T2Space R]
     (hI : IsAdic I) {q : ℕ} (hq : q ≠ 0) (hqI : (q : R) ∈ I) (a : ℕ → R)
     (hs : Summable (fun n ↦ (n.factorial : R) * a n)) {k N : ℕ} (hN : q ^ k ≤ N) :

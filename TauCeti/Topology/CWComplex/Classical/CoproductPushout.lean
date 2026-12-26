@@ -8,42 +8,47 @@ module
 public import TauCeti.Topology.CWComplex.Classical.Pushout
 public import TauCeti.Topology.CWComplex.Classical.Sigma
 public import TauCeti.Topology.Category.TopCat.Limits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a family of relative CW complexes to a space
 
-Let `C a`, for `a` in an index type, be classical relative CW complexes with bases `D a` in
-Hausdorff spaces `X a`, and let `P` be a pushout in `TopCat` of the coproduct of the inclusions
-`D a → C a` along a map `g : ∐ a, D a → Z`. This is the shape in which several relative cells, or
-several disc bundles relative to their sphere bundles, are attached to `Z` at once, each along its
-own attaching map. Then `P` is a CW complex relative to the image of `Z`
-(`CategoryTheory.IsPushout.sigmaRelCWComplex`) whose `n`-cells are the pairs of an index `a` and an
-`n`-cell of `C a` (`CategoryTheory.IsPushout.sigmaRelCWComplexCellEquiv`), and the characteristic
-map of such a cell is that of the cell of `C a` followed by the map `C a → P`
-(`CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`).
+Let $`C a`, for $`a` in an index type, be classical relative CW complexes with bases $`D a` in
+Hausdorff spaces $`X a`, and let $`P` be a pushout in {name}`TopCat` of the coproduct of the
+inclusions $`D a \to C a` along a map $`g : \coprod_a D a \to Z`. This is the shape in which several
+relative cells, or several disc bundles relative to their sphere bundles, are attached to $`Z` at
+once, each along its own attaching map. Then $`P` is a CW complex relative to the image of $`Z`
+({forward}`CategoryTheory.IsPushout.sigmaRelCWComplex`) whose $`n`-cells are the pairs of an index
+$`a` and an $`n`-cell of $`C a` ({forward}`CategoryTheory.IsPushout.sigmaRelCWComplexCellEquiv`),
+and the characteristic map of such a cell is that of the cell of $`C a` followed by the map
+$`C a \to P` ({forward}`CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`).
 
 The coproduct of the inclusions is identified with the inclusion of the base of the disjoint union
-of the relative CW complexes (`Topology.RelCWComplex.sigma`), as subsets of `Σ a, X a`, through
-the identification `TauCeti.TopCat.sigmaIsoUnivSigma` of coproducts of subspaces, and the
-relative CW structure is then that of a pushout of a single relative CW complex
-(`CategoryTheory.IsPushout.relCWComplex`). The summands may have cells in different dimensions, and
-no CW structure on `Z` is needed.
+of the relative CW complexes ({name}`Topology.RelCWComplex.sigma`), as subsets of $`\Sigma a, X a`,
+through the identification {name}`TauCeti.TopCat.sigmaIsoUnivSigma` of coproducts of subspaces, and
+the relative CW structure is then that of a pushout of a single relative CW complex
+({name}`CategoryTheory.IsPushout.relCWComplex`). The summands may have cells in different
+dimensions, and no CW structure on $`Z` is needed.
 
 ## Main definitions
 
-In the namespace `CategoryTheory.IsPushout`:
+In the namespace {name}`CategoryTheory.IsPushout`:
 
-* `sigmaRelCWComplex`: the relative CW structure on a pushout of a coproduct of base inclusions.
-* `sigmaRelCWComplexCellEquiv`: its `n`-cells are the `n`-cells of the summands.
+* {forward (full := CategoryTheory.IsPushout.sigmaRelCWComplex)}`sigmaRelCWComplex`: the relative CW
+  structure on a pushout of a coproduct of base inclusions.
+* {forward (full := CategoryTheory.IsPushout.sigmaRelCWComplexCellEquiv)}`sigmaRelCWComplexCellEquiv`:
+  its $`n`-cells are the $`n`-cells of the summands.
 
 ## Main results
 
-* `CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`: its characteristic maps are those of the
-  summands followed by the maps `C a → P`.
+* {forward}`CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`: its characteristic maps are those
+  of the summands followed by the maps $`C a \to P`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0 and the Appendix.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0 and the Appendix.
 -/
 
 public section
@@ -82,20 +87,22 @@ private theorem isPushout_relCWBaseInclusion_sigma :
       exact (TopCat.coe_sigmaIsoUnivSigma_hom_ι_apply D a x).symm)
     (by simp) (by simp) (by simp)
 
-/-- **Gluing a family of relative CW complexes, for any pushout square.** Let `C a` be relative
-CW complexes with bases `D a` in Hausdorff spaces `X a`, and let `P` be a pushout of the
-coproduct `∐ a, D a → ∐ a, C a` of the base inclusions along a map `g : ∐ a, D a → Z`, with maps
-`i : ∐ a, C a → P` and `j : Z → P`. Then `P` is a CW complex relative to the image of `j`. Its
-`n`-cells are the pairs of an index `a` and an `n`-cell of `C a`
-(`CategoryTheory.IsPushout.sigmaRelCWComplexCellEquiv`), with the characteristic maps of `C a`
-followed by `i` (`CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`). -/
+/-- *Gluing a family of relative CW complexes, for any pushout square.* Let $`C a` be relative CW
+complexes with bases $`D a` in Hausdorff spaces $`X a`, and let {lean}`P` be a pushout of the
+coproduct $`\coprod_a D a \to \coprod_a C a` of the base inclusions along a map
+$`g : \coprod_a D a \to Z`, with maps $`i : \coprod_a C a \to P` and $`j : Z \to P`. Then {lean}`P`
+is a CW complex relative to the image of {lean}`j`. Its $`n`-cells are the pairs of an index $`a`
+and an $`n`-cell of $`C a` ({forward}`CategoryTheory.IsPushout.sigmaRelCWComplexCellEquiv`), with
+the characteristic maps of $`C a` followed by {lean}`i`
+({forward}`CategoryTheory.IsPushout.sigmaRelCWComplex_map_apply`). -/
 @[instance_reducible]
 def sigmaRelCWComplex : RelCWComplex (univ : Set P) (range j) :=
   letI := RelCWComplex.sigma C D
   (isPushout_relCWBaseInclusion_sigma h).relCWComplex
 
-/-- The `n`-cells of the relative CW structure on a pushout of `∐ a, D a → ∐ a, C a` are the
-pairs of an index `a` and an `n`-cell of `C a`. -/
+/-- The {lean}`n`-cells of the relative CW structure on a pushout of
+$`\coprod_a D a \to \coprod_a C a` are the pairs of an index $`a` and an {lean}`n`-cell of $`C a`.
+-/
 def sigmaRelCWComplexCellEquiv (n : ℕ) :
     letI := h.sigmaRelCWComplex
     cell (univ : Set P) n ≃ Σ a, cell (C a) n :=
@@ -103,8 +110,9 @@ def sigmaRelCWComplexCellEquiv (n : ℕ) :
   ((isPushout_relCWBaseInclusion_sigma h).relCWComplexCellEquiv n).trans
     (RelCWComplex.sigmaCellEquiv C D n)
 
-/-- The characteristic map of the cell of a pushout of `∐ a, D a → ∐ a, C a` given by an `n`-cell
-`c` of `C a` is the characteristic map of `c` followed by `i` on the summand `C a`. -/
+/-- The characteristic map of the cell of a pushout of $`\coprod_a D a \to \coprod_a C a` given by
+an {lean}`n`-cell {lean}`c` of {lean}`C a` is the characteristic map of {lean}`c` followed by
+{lean}`i` on the summand {lean}`C a`. -/
 theorem sigmaRelCWComplex_map_apply (n : ℕ) (a : ι) (c : cell (C a) n)
     (x : closedBall (0 : Fin n → ℝ) 1) :
     letI := h.sigmaRelCWComplex

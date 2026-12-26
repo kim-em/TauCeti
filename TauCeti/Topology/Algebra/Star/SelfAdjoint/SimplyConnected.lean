@@ -11,22 +11,27 @@ public import Mathlib.Basic.Real.Star
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-adjoint part of a real topological vector space is simply connected
 
-Let `A` be a real topological vector space with a star operation that is `ℝ`-linear. Its
-self-adjoint part `selfAdjoint A` is a real vector subspace, so it is contractible and hence simply
-connected; when `A` is locally convex, so is the subspace, which is therefore locally path
-connected. For instance, this applies to the Hermitian matrices `selfAdjoint (Matrix m m 𝕜)`. These
-instances let covering-space lifting criteria, such as
-`IsCoveringMap.existsUnique_continuousMap_lifts`, apply to maps out of a self-adjoint part.
+Let $`A` be a real topological vector space with a star operation that is $`\mathbb{R}`-linear. Its
+self-adjoint part $`\operatorname{selfAdjoint}(A)` is a real vector subspace, so it is contractible
+and hence simply connected; when $`A` is locally convex, so is the subspace, which is therefore
+locally path connected. For instance, this applies to the Hermitian matrices
+$`\operatorname{selfAdjoint}(\operatorname{Matrix}(m, m, \Bbbk))`. These instances let
+covering-space lifting criteria, such as
+{name (scope := "Mathlib.Topology.Homotopy.Lifting")}`IsCoveringMap.existsUnique_continuousMap_lifts`,
+apply to maps out of a self-adjoint part.
 
 ## Main results
 
-* `TauCeti.instSimplyConnectedSpaceSelfAdjoint`: the self-adjoint part is simply connected.
-* `TauCeti.instLocallyPathConnectedSpaceSelfAdjoint`: in a locally convex space, it is locally
-  path connected.
+* {forward}`TauCeti.instSimplyConnectedSpaceSelfAdjoint`: the self-adjoint part is simply connected.
+* {forward}`TauCeti.instLocallyPathConnectedSpaceSelfAdjoint`: in a locally convex space, it is
+  locally path connected.
 -/
 
 public section

@@ -9,29 +9,33 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import TauCeti.Topology.Algebra.Module.AutomaticContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-basis coordinate expansions of continuous maps over compact scalar semirings
 
-Let `R` be a compact topological semiring and `M` a finitely generated Hausdorff topological
-`R`-module with continuous addition and scalar action. By
-`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace`, every coordinate functional
-`b.coord i : M →ₗ[R] R` of a finite `R`-basis `b` of `M` is automatically a continuous linear map
-`M →L[R] R`. Postcomposing a continuous map `f : C(X, M)` with these continuous coordinate forms
-decomposes `f` in `C(X, M)` into a finite linear combination of continuous scalar-valued coordinate
-functions (`ContinuousMap.eq_sum_smul_const`), and for a topological `R`-algebra `A` over a compact
-commutative semiring `R` into `A`-multiples of `algebraMapCLM R A` postcomposed with those
-coordinates (`ContinuousMap.eq_sum_smul_algebraMapCLM_comp`).
+Let $`R` be a compact topological semiring and $`M` a finitely generated Hausdorff topological
+$`R`-module with continuous addition and scalar action. By
+{name}`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace`, every coordinate functional
+$`b.coord(i)`, an $`R`-linear map from $`M` to $`R` of a finite $`R`-basis $`b` of $`M` is
+automatically a continuous linear map from $`M` to $`R`. Postcomposing a continuous map
+$`f : C(X, M)` with these continuous coordinate forms decomposes $`f` in $`C(X, M)` into a finite
+linear combination of continuous scalar-valued coordinate functions
+({forward}`ContinuousMap.eq_sum_smul_const`), and for a topological $`R`-algebra $`A` over a compact
+commutative semiring $`R` into $`A`-multiples of $`\operatorname{algebraMapCLM}(R, A)` postcomposed
+with those coordinates ({forward}`ContinuousMap.eq_sum_smul_algebraMapCLM_comp`).
 -/
 
 public section
 
 namespace ContinuousMap
 
-/-- Every continuous map `f : C(X, M)` into a finitely generated Hausdorff topological module `M`
-with continuous addition and scalar action over a compact topological semiring `R` decomposes along
-any finite `R`-basis `b` of `M` into continuous `R`-valued coordinate functions multiplying the
-constant basis maps. -/
+/-- Every continuous map $`f : C(X, M)` into a finitely generated Hausdorff topological module
+{lean}`M` with continuous addition and scalar action over a compact topological semiring {lean}`R`
+decomposes along any finite {lean}`R`-basis {lean}`b` of {lean}`M` into continuous {lean}`R`-valued
+coordinate functions multiplying the constant basis maps. -/
 theorem eq_sum_smul_const {X R M ι : Type*} [TopologicalSpace X]
     [Semiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [CompactSpace R]
     [AddCommMonoid M] [TopologicalSpace M] [T2Space M] [ContinuousAdd M]
@@ -47,10 +51,11 @@ theorem eq_sum_smul_const {X R M ι : Type*} [TopologicalSpace X]
     const_apply]
   exact (b.sum_repr (f x)).symm
 
-/-- Every continuous map `f : C(X, A)` into a finitely generated Hausdorff topological `R`-algebra
-`A` with continuous `R`-action over a compact topological commutative semiring `R` decomposes along
-any finite `R`-basis `b` of `A` into `A`-multiples of `algebraMapCLM R A` postcomposed with the
-continuous `R`-valued coordinate functions. -/
+/-- Every continuous map $`f : C(X, A)` into a finitely generated Hausdorff topological
+{lean}`R`-algebra {lean}`A` with continuous {lean}`R`-action over a compact topological commutative
+semiring {lean}`R` decomposes along any finite {lean}`R`-basis {lean}`b` of {lean}`A` into
+{lean}`A`-multiples of {lean}`algebraMapCLM R A` postcomposed with the continuous {lean}`R`-valued
+coordinate functions. -/
 theorem eq_sum_smul_algebraMapCLM_comp {X R A ι : Type*} [TopologicalSpace X]
     [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [CompactSpace R]
     [Semiring A] [TopologicalSpace A] [IsTopologicalSemiring A] [T2Space A]

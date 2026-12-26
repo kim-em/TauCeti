@@ -12,47 +12,53 @@ import TauCeti.Analysis.Convex.L1Ball
 import TauCeti.Combinatorics.Tucker.Lattice
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borsuk–Ulam theorem
 
-This file proves the Borsuk–Ulam theorem `TauCeti.borsuk_ulam`: if `E` and `F` are real normed
-spaces, `F` is finite-dimensional, and `finrank ℝ F < finrank ℝ E` whenever `E` is
-finite-dimensional, then every continuous map from a sphere `‖x‖ = r ≥ 0` of `E` to `F` takes
-equal values at some pair of antipodal points `x`, `-x`. The norms are arbitrary, so the sphere
-may be the round sphere of a Euclidean space or the boundary of a cube for the sup norm, and `E`
+This file proves the Borsuk–Ulam theorem {forward}`TauCeti.borsuk_ulam`: if $`E` and $`F` are real
+normed spaces, $`F` is finite-dimensional, and
+$`\operatorname{finrank}(\mathbb{R}, F) < \operatorname{finrank}(\mathbb{R}, E)` whenever $`E` is
+finite-dimensional, then every continuous map from a sphere $`\|x\| = r \ge 0` of $`E` to $`F` takes
+equal values at some pair of antipodal points $`x`, $`-x`. The norms are arbitrary, so the sphere
+may be the round sphere of a Euclidean space or the boundary of a cube for the sup norm, and $`E`
 may be infinite-dimensional.
 
 The proof is combinatorial: it uses no homology, only Tucker's lemma on the lattice
-cross-polytope, `TauCeti.lattice_tucker`, together with compactness.
+cross-polytope, {name}`TauCeti.lattice_tucker`, together with compactness.
 
-* `TauCeti.borsuk_ulam_crosspolytope` is the form on the `ℓ¹` unit ball (the cross-polytope)
-  `∑ i, |x i| ≤ 1` of `ℝⁿ`: a map `ℝⁿ → ℝⁿ` continuous on it and odd on its boundary sphere has a
-  zero there. If it had none, its sup norm would be at least some `ε > 0` on the ball, by
-  compactness, and would vary by less than `ε` between points within `1 / m` of each other in
-  every coordinate, by uniform continuity. Label each integer point `z` of the ball of radius `m`
-  by `±(i + 1)`, where `i` is a coordinate of largest absolute value of the map at `z / m` and the
-  sign is that of this coordinate. The labelling is antipodal on the boundary, so Tucker's lemma
-  gives two close points with opposite labels; the map takes values of norm at least `ε` and of
-  opposite signs in one coordinate at them, which uniform continuity forbids.
-* `TauCeti.borsuk_ulam` follows. For `k = finrank ℝ F`, the space `E` contains `k + 1` linearly
-  independent vectors `v 0, …, v k`, also when it is infinite-dimensional. The point `x` of the
-  cross-polytope of `ℝᵏ` goes to the vector `∑ i, x i • v i + (1 - ∑ i, |x i|) • v k`, which is
-  never zero, and then radially to the sphere of radius `r`; the resulting map `p` is odd on the
-  boundary. Composing `x ↦ f (p x) - f (-p x)` with coordinates of `F` gives a map to `ℝᵏ` which
-  is odd on the boundary, and a zero of it is an antipodal pair with equal values.
+* {forward}`TauCeti.borsuk_ulam_crosspolytope` is the form on the $`\mathcal{l}^1` unit ball (the
+  cross-polytope) $`\sum_i |x(i)| \le 1` of $`\mathbb{R}^n`: a map $`\mathbb{R}^n \to \mathbb{R}^n`
+  continuous on it and odd on its boundary sphere has a zero there. If it had none, its sup norm
+  would be at least some $`\varepsilon > 0` on the ball, by compactness, and would vary by less than
+  $`\varepsilon` between points within $`1 / m` of each other in every coordinate, by uniform
+  continuity. Label each integer point $`z` of the ball of radius $`m` by $`\pm(i + 1)`, where $`i`
+  is a coordinate of largest absolute value of the map at $`z / m` and the sign is that of this
+  coordinate. The labelling is antipodal on the boundary, so Tucker's lemma gives two close points
+  with opposite labels; the map takes values of norm at least $`\varepsilon` and of opposite signs
+  in one coordinate at them, which uniform continuity forbids.
+* {forward}`TauCeti.borsuk_ulam` follows. For $`k = \operatorname{finrank}(\mathbb{R}, F)`, the
+  space $`E` contains $`k + 1` linearly independent vectors $`v 0, \ldots, v k`, also when it is
+  infinite-dimensional. The point $`x` of the cross-polytope of $`\mathbb{R}^k` goes to the vector
+  $`\sum_i x(i) \cdot v(i) + (1 - \sum_i |x(i)|) \cdot v(k)`, which is never zero, and then radially
+  to the sphere of radius $`r`; the resulting map $`p` is odd on the boundary. Composing
+  $`x \mapsto f(p(x)) - f(-p(x))` with coordinates of $`F` gives a map to $`\mathbb{R}^k` which is
+  odd on the boundary, and a zero of it is an antipodal pair with equal values.
 
 ## Main results
 
-* `TauCeti.borsuk_ulam_crosspolytope`: a map continuous on the cross-polytope of `ℝⁿ` and odd on
-  its boundary has a zero in it.
-* `TauCeti.borsuk_ulam`: the Borsuk–Ulam theorem for spheres of real normed spaces.
+* {forward}`TauCeti.borsuk_ulam_crosspolytope`: a map continuous on the cross-polytope of
+  $`\mathbb{R}^n` and odd on its boundary has a zero in it.
+* {forward}`TauCeti.borsuk_ulam`: the Borsuk–Ulam theorem for spheres of real normed spaces.
 
 ## References
 
-* J. Matoušek, *Using the Borsuk–Ulam theorem*, Universitext, Springer, 2003, Chapter 2 (the
+* J. Matoušek, _Using the Borsuk–Ulam theorem_, Universitext, Springer, 2003, Chapter 2 (the
   Borsuk–Ulam theorem, its equivalent forms, and its derivation from Tucker's lemma).
-* T. Prescott and F. E. Su, *A constructive proof of Ky Fan's generalization of Tucker's lemma*,
+* T. Prescott and F. E. Su, _A constructive proof of Ky Fan's generalization of Tucker's lemma_,
   J. Combin. Theory Ser. A 111 (2005), 257–265, arXiv:math/0310444, p. 1 (the Borsuk–Ulam theorem
   as a consequence of Tucker's lemma).
 -/
@@ -69,8 +75,8 @@ namespace BorsukUlam
 
 variable {n : ℕ} [Nonempty (Fin n)]
 
-/-- A coordinate at which `v` has its largest absolute value. It depends only on the absolute
-values of the coordinates of `v`. -/
+/-- A coordinate at which {lean}`v` has its largest absolute value. It depends only on the absolute
+values of the coordinates of {lean}`v`. -/
 private noncomputable def maxIndex (v : Fin n → ℝ) : Fin n :=
   (Finite.exists_max fun i => |v i|).choose
 
@@ -82,8 +88,8 @@ private lemma norm_eq_abs_maxIndex (v : Fin n → ℝ) : ‖v‖ = |v (maxIndex 
 private lemma maxIndex_neg (v : Fin n → ℝ) : maxIndex (-v) = maxIndex v := by
   simp only [maxIndex, Pi.neg_apply, abs_neg]
 
-/-- The label `±(i + 1)` of `v`, where `i = maxIndex v` and the sign is that of `v i`, taken
-negative when `v i = 0`. -/
+/-- The label $`\pm(i + 1)` of {lean}`v`, where $`i = \operatorname{maxIndex}(v)` and the sign is
+that of $`v(i)`, taken negative when $`v(i) = 0`. -/
 private noncomputable def maxLabel (v : Fin n → ℝ) : ℤ :=
   if 0 < v (maxIndex v) then ((maxIndex v : ℕ) : ℤ) + 1 else -(((maxIndex v : ℕ) : ℤ) + 1)
 
@@ -120,9 +126,9 @@ end BorsukUlam
 
 open BorsukUlam
 
-/-- **The Borsuk–Ulam theorem on the cross-polytope.** A map `f : ℝⁿ → ℝⁿ`, continuous on the
-`ℓ¹` unit ball `∑ i, |x i| ≤ 1` and odd on its boundary sphere `∑ i, |x i| = 1`, vanishes at some
-point of the ball. -/
+/-- *The Borsuk–Ulam theorem on the cross-polytope.* A map $`f : \mathbb{R}^n \to \mathbb{R}^n`,
+continuous on the $`\mathcal{l}^1` unit ball $`\sum_i |x(i)| \le 1` and odd on its boundary sphere
+$`\sum_i |x(i)| = 1`, vanishes at some point of the ball. -/
 theorem borsuk_ulam_crosspolytope {n : ℕ} {f : (Fin n → ℝ) → Fin n → ℝ}
     (hf : ContinuousOn f {x | ∑ i, |x i| ≤ 1})
     (hodd : ∀ x, ∑ i, |x i| = 1 → f (-x) = -f x) :
@@ -167,8 +173,9 @@ theorem borsuk_ulam_crosspolytope {n : ℕ} {f : (Fin n → ℝ) → Fin n → �
   have := isMinOn_iff.1 hmin _ (hφB hy)
   linarith
 
-/-- From `k + 1` linearly independent vectors of `E`, a continuous map from `ℝᵏ` to the sphere of
-radius `r ≥ 0` of `E` which is odd on the boundary `∑ i, |x i| = 1` of the cross-polytope. -/
+/-- From $`k + 1` linearly independent vectors of {lean}`E`, a continuous map from $`\mathbb{R}^k`
+to the sphere of radius $`r \ge 0` of {lean}`E` which is odd on the boundary $`\sum_i |x(i)| = 1` of
+the cross-polytope. -/
 private lemma exists_continuous_sphere_odd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k : ℕ} {v : Fin (k + 1) → E} (hv : LinearIndependent ℝ v) {r : ℝ} (hr : 0 ≤ r) :
     ∃ p : (Fin k → ℝ) → Metric.sphere (0 : E) r,
@@ -191,14 +198,16 @@ private lemma exists_continuous_sphere_odd {E : Type*} [NormedAddCommGroup E] [N
   · have : w (-x) = -w x := by simp [w, hx, Finset.sum_neg_distrib]
     simp [this]
 
-/-- **The Borsuk–Ulam theorem.** Let `E` and `F` be real normed spaces, with `F`
-finite-dimensional and, if `E` is finite-dimensional, `finrank ℝ F < finrank ℝ E`. Every continuous
-map from the sphere of radius `r ≥ 0` of `E` to `F` takes equal values at two antipodal points.
+/-- *The Borsuk–Ulam theorem.* Let {lean}`E` and {lean}`F` be real normed spaces, with {lean}`F`
+finite-dimensional and, if {lean}`E` is finite-dimensional, {lean}`finrank ℝ F < finrank ℝ E`. Every
+continuous map from the sphere of radius $`r \ge 0` of {lean}`E` to {lean}`F` takes equal values at
+two antipodal points.
 
-The norms are arbitrary: for `EuclideanSpace ℝ (Fin (n + 1))` the sphere is the round sphere
-`Sⁿ`, and for `Fin (n + 1) → ℝ` with the sup norm it is the boundary of a cube. The dimension
-condition is asked only for finite-dimensional `E`, since Mathlib's `finrank` of an
-infinite-dimensional space is `0`; every infinite-dimensional `E` is allowed. -/
+The norms are arbitrary: for {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` the sphere is the round
+sphere $`S^n`, and for {forward_lean}`Fin (n + 1) → ℝ` with the sup norm it is the boundary of a
+cube. The dimension condition is asked only for finite-dimensional {lean}`E`, since Mathlib's
+{name}`finrank` of an infinite-dimensional space is $`0`; every infinite-dimensional {lean}`E` is
+allowed. -/
 theorem borsuk_ulam {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (hEF : FiniteDimensional ℝ E → finrank ℝ F < finrank ℝ E) {r : ℝ} (hr : 0 ≤ r)

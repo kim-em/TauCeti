@@ -8,39 +8,46 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.LinearAlgebra.Projectivization.Veronese
 public import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Veronese map is a closed embedding
 
-The Veronese map `Projectivization.veronese K d`, sending `[v]` to the point whose homogeneous
-coordinates are the monomials of degree `d` in `v`, is continuous for the quotient topologies on
-projective spaces over any topological field, since its homogeneous coordinates are polynomial.
-Over `ℝ` or `ℂ` projective space is compact and Hausdorff, so the Veronese map of positive degree,
-being injective, is a closed embedding: it identifies `ℙ 𝕜 (Fin N → 𝕜)` with its image, a closed
-subset of the target projective space.
+The Veronese map {name}`Projectivization.veronese` applied to $`K` and $`d`, sending $`[v]` to the
+point whose homogeneous coordinates are the monomials of degree $`d` in $`v`, is continuous for the
+quotient topologies on projective spaces over any topological field, since its homogeneous
+coordinates are polynomial. Over $`\mathbb{R}` or $`\mathbb{C}` projective space is compact and
+Hausdorff, so the Veronese map of positive degree, being injective, is a closed embedding: it
+identifies $`\mathbb{P}(\Bbbk, \operatorname{Fin}(N) \to \Bbbk)` with its image, a closed subset of
+the target projective space.
 
-Over `ℂ` its image is the common zero locus of the quadratic binomials `y_α y_β - y_γ y_δ` with
-`α + β = γ + δ` (`Projectivization.range_veronese`). The Veronese map is therefore a homeomorphism
-`Projectivization.veroneseHomeomorph` from `ℙ ℂ (Fin N → ℂ)` onto this zero locus with its
-subspace topology. Through it, statements about the linear sections of the zero locus transport
-to statements about the degree-`d` hypersurfaces of `ℙ ℂ (Fin N → ℂ)`
-(`Projectivization.preimage_veronese_complexProjectiveZeroLocus_veroneseLinearForm`).
+Over $`\mathbb{C}` its image is the common zero locus of the quadratic binomials
+$`y_{\alpha} y_{\beta} - y_{\gamma} y_{\delta}` with $`\alpha + \beta = \gamma + \delta`
+({name}`Projectivization.range_veronese`). The Veronese map is therefore a homeomorphism
+{forward}`Projectivization.veroneseHomeomorph` from
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(N) \to \mathbb{C})` onto this zero locus with its
+subspace topology. Through it, statements about the linear sections of the zero locus transport to
+statements about the degree-$`d` hypersurfaces of
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(N) \to \mathbb{C})`
+({name}`Projectivization.preimage_veronese_complexProjectiveZeroLocus_veroneseLinearForm`).
 
 ## Main results
 
-* `TauCeti.continuous_veroneseMonomials`: the vector of monomials of degree `d` depends
+* {forward}`TauCeti.continuous_veroneseMonomials`: the vector of monomials of degree $`d` depends
   continuously on the vector.
-* `Projectivization.continuous_veronese`: the Veronese map is continuous.
-* `Projectivization.isClosedEmbedding_veronese`: over `ℝ` or `ℂ`, the Veronese map of positive
-  degree is a closed embedding.
-* `Projectivization.isClosedEmbedding_map_comp_veronese`: the same holds for the Veronese map read
-  through an injective linear map into another space of homogeneous coordinates.
-* `Projectivization.veroneseHomeomorph`: over `ℂ`, the Veronese map of positive degree as a
-  homeomorphism onto the common zero locus of the quadratic binomials.
+* {forward}`Projectivization.continuous_veronese`: the Veronese map is continuous.
+* {forward}`Projectivization.isClosedEmbedding_veronese`: over $`\mathbb{R}` or $`\mathbb{C}`, the
+  Veronese map of positive degree is a closed embedding.
+* {forward}`Projectivization.isClosedEmbedding_map_comp_veronese`: the same holds for the Veronese
+  map read through an injective linear map into another space of homogeneous coordinates.
+* {forward}`Projectivization.veroneseHomeomorph`: over $`\mathbb{C}`, the Veronese map of positive
+  degree as a homeomorphism onto the common zero locus of the quadratic binomials.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Graduate Texts in Mathematics 133, Springer,
+* J. Harris, _Algebraic Geometry: A First Course_, Graduate Texts in Mathematics 133, Springer,
   1992, Lecture 2, Example 2.4.
 -/
 
@@ -52,7 +59,7 @@ variable {N : ℕ}
 
 namespace TauCeti
 
-/-- The vector of monomials of degree `d` of `v` depends continuously on `v`. -/
+/-- The vector of monomials of degree {lean}`d` of $`v` depends continuously on $`v`. -/
 @[fun_prop]
 theorem continuous_veroneseMonomials {K : Type*} [CommSemiring K] [TopologicalSpace K]
     [ContinuousMul K] (d : ℕ) : Continuous (veroneseMonomials (N := N) (K := K) d) :=
@@ -74,8 +81,8 @@ theorem continuous_veronese {K : Type*} [Field K] [TopologicalSpace K] [Continuo
     ((continuous_veroneseMonomials d).comp continuous_subtypeVal)
     fun v ↦ veroneseMonomials_ne_zero d v.property).congr fun v ↦ by simp [mk'_eq_mk]
 
-/-- **The Veronese map is a closed embedding.** Over `ℝ` or `ℂ`, the Veronese map of positive
-degree is a homeomorphism of projective space onto its image, which is closed. -/
+/-- *The Veronese map is a closed embedding.* Over $`\mathbb{R}` or $`\mathbb{C}`, the Veronese map
+of positive degree is a homeomorphism of projective space onto its image, which is closed. -/
 theorem isClosedEmbedding_veronese {𝕜 : Type*} [RCLike 𝕜] {d : ℕ} (hd : d ≠ 0) :
     Topology.IsClosedEmbedding (veronese (N := N) 𝕜 d) :=
   (continuous_veronese d).isClosedEmbedding (veronese_injective hd)
@@ -88,8 +95,9 @@ theorem isClosedEmbedding_map_comp_veronese {𝕜 : Type*} [RCLike 𝕜] {M d : 
   ((continuous_map hf (LinearMap.continuous_on_pi f)).comp
     (continuous_veronese d)).isClosedEmbedding ((map_injective f hf).comp (veronese_injective hd))
 
-/-- Over `ℂ`, the Veronese map of positive degree is a homeomorphism from `ℙ ℂ (Fin N → ℂ)` onto
-the common zero locus of the quadratic binomials `y_α y_β - y_γ y_δ` with `α + β = γ + δ`. -/
+/-- Over $`\mathbb{C}`, the Veronese map of positive degree is a homeomorphism from
+{lean}`ℙ ℂ (Fin N → ℂ)` onto the common zero locus of the quadratic binomials
+$`y_{\alpha} y_{\beta} - y_{\gamma} y_{\delta}` with $`\alpha + \beta = \gamma + \delta`. -/
 noncomputable def veroneseHomeomorph {d : ℕ} (hd : d ≠ 0) :
     ℙ ℂ (Fin N → ℂ) ≃ₜ complexProjectiveZeroLocus (veroneseRelation ℂ N d) :=
   (isClosedEmbedding_veronese hd).isEmbedding.toHomeomorph.trans
@@ -100,14 +108,15 @@ theorem coe_veroneseHomeomorph_apply {d : ℕ} (hd : d ≠ 0) (x : ℙ ℂ (Fin 
     (veroneseHomeomorph hd x : ℙ ℂ (Fin (veroneseDim N d) → ℂ)) = veronese ℂ d x :=
   (rfl)
 
-/-- The Veronese map undoes the inverse of `veroneseHomeomorph`. -/
+/-- The Veronese map undoes the inverse of {name}`veroneseHomeomorph`. -/
 @[simp]
 theorem veronese_veroneseHomeomorph_symm_apply {d : ℕ} (hd : d ≠ 0)
     (y : complexProjectiveZeroLocus (veroneseRelation ℂ N d)) :
     veronese ℂ d ((veroneseHomeomorph hd).symm y) = y := by
   rw [← coe_veroneseHomeomorph_apply hd, Homeomorph.apply_symm_apply]
 
-/-- The inverse of `veroneseHomeomorph` recovers a point from its image under the Veronese map. -/
+/-- The inverse of {name}`veroneseHomeomorph` recovers a point from its image under the Veronese
+map. -/
 @[simp]
 theorem veroneseHomeomorph_symm_apply_veronese {d : ℕ} (hd : d ≠ 0) (x : ℙ ℂ (Fin N → ℂ))
     (hx : veronese ℂ d x ∈ complexProjectiveZeroLocus (veroneseRelation ℂ N d)) :

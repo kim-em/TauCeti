@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Topology.Category.TopCommRingCat
 
+set_option doc.verso true
+
 /-!
 # Forgetting topology on topological commutative rings
 
-The forgetful functor to `CommRingCat` sends a continuous ring homomorphism to its underlying
+The forgetful functor to {name}`CommRingCat` sends a continuous ring homomorphism to its underlying
 ring homomorphism. The transport lemma records this also when the source and target have been
 identified by equalities.
 -/

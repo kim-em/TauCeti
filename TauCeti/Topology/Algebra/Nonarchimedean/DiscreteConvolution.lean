@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution
 public import TauCeti.Topology.Algebra.Nonarchimedean.ZeroAtFilter
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete convolution of cofinite-zero families
@@ -16,18 +19,18 @@ import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 In a nonarchimedean ring, additive convolution preserves families that tend to zero along the
 cofinite filter, without requiring a unit or associative multiplication. When the ring is also
 complete, every coefficient sum in the convolution is summable. If multiplication is associative
-and the ring is `T0`, convolution of such families is associative.
+and the ring is $`T_0`, convolution of such families is associative.
 
 ## Main results
 
-* `Filter.ZeroAtFilter.addConvolutionExists`: cofinite-zero families have summable
+* {forward}`Filter.ZeroAtFilter.addConvolutionExists`: cofinite-zero families have summable
   additive convolution coefficients in a complete nonarchimedean ring.
-* `Filter.ZeroAtFilter.addRingConvolution`: additive ring convolution preserves convergence to
-  zero along the cofinite filter.
-* `Filter.ZeroAtFilter.summable_sigma_addFiber_mul_mul`: the triple products of cofinite-zero
-  families are summable over each fibre of `a + b + c = n`.
-* `Filter.ZeroAtFilter.addRingConvolution_assoc`: additive ring convolution of cofinite-zero
-  families is associative in a complete `T0` nonarchimedean ring.
+* {forward}`Filter.ZeroAtFilter.addRingConvolution`: additive ring convolution preserves convergence
+  to zero along the cofinite filter.
+* {forward}`Filter.ZeroAtFilter.summable_sigma_addFiber_mul_mul`: the triple products of
+  cofinite-zero families are summable over each fibre of $`a + b + c = n`.
+* {forward}`Filter.ZeroAtFilter.addRingConvolution_assoc`: additive ring convolution of
+  cofinite-zero families is associative in a complete $`T_0` nonarchimedean ring.
 -/
 
 public section
@@ -76,8 +79,9 @@ theorem ZeroAtFilter.addRingConvolution
 
 open DiscreteConvolution in
 /-- In a complete nonarchimedean ring, not necessarily unital or associative, the family
-`f a * g b * h c` over the triples with `a + b + c = n`, indexed as pairs `((a, b), c)` with
-`a + b = m` and `m + c = n`, is summable when `f`, `g` and `h` tend to zero cofinitely. -/
+$`f(a) \cdot g(b) \cdot h(c)` over the triples with $`a + b + c = n`, indexed as pairs
+$`((a, b), c)` with $`a + b = m` and $`m + c = n`, is summable when {lean}`f`, {lean}`g` and
+{lean}`h` tend to zero cofinitely. -/
 theorem ZeroAtFilter.summable_sigma_addFiber_mul_mul [NonUnitalNonAssocRing A]
     [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanAddGroup A] [ContinuousMul A]
     [CompleteSpace A] {f g h : ι → A} (hf : ZeroAtFilter cofinite f)
@@ -92,10 +96,10 @@ theorem ZeroAtFilter.summable_sigma_addFiber_mul_mul [NonUnitalNonAssocRing A]
   exact NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ht
 
 open DiscreteConvolution in
-/-- In a complete `T0` nonarchimedean ring, not necessarily unital, additive ring convolution of
-families that tend to zero cofinitely is associative. The index monoid `ι` need not be commutative;
-to rebracket longer products, `ZeroAtFilter.addRingConvolution` supplies the hypotheses for the
-partial products. -/
+/-- In a complete $`T_0` nonarchimedean ring, not necessarily unital, additive ring convolution of
+families that tend to zero cofinitely is associative. The index monoid {lean}`ι` need not be
+commutative; to rebracket longer products, {name}`ZeroAtFilter.addRingConvolution` supplies the
+hypotheses for the partial products. -/
 theorem ZeroAtFilter.addRingConvolution_assoc [NonUnitalRing A] [UniformSpace A]
     [IsUniformAddGroup A] [NonarchimedeanAddGroup A] [ContinuousMul A] [CompleteSpace A] [T0Space A]
     {f g h : ι → A}

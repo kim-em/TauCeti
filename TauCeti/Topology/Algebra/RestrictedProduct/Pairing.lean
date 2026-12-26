@@ -10,52 +10,60 @@ public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.Topology.Algebra.RestrictedProduct.Basic
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Algebra.Module.ZMod.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of pairings over a restricted product
 
-Let `e i : M i →+ N i →+ P` be biadditive pairings of additive commutative monoids into a common
-additive commutative monoid `P`, and let `A i ≤ M i` and `B i ≤ N i` be additive submonoids (or
-any subobjects closed under addition and containing zero) that are orthogonal under `e i` for all
-but finitely many `i`. For `x` in the restricted product `Πʳ i, [M i, A i]` and `y` in
-`Πʳ i, [N i, B i]`, only finitely many of the terms `e i (x i) (y i)` are nonzero, and their sum
+Let $`e(i)`, additive maps from $`M(i)` to the additive homomorphisms from $`N(i)` to $`P`, be
+biadditive pairings of additive commutative monoids into a common additive commutative monoid $`P`,
+and let $`A i \le M i` and $`B i \le N i` be additive submonoids (or any subobjects closed under
+addition and containing zero) that are orthogonal under $`e(i)` for all but finitely many $`i`. For
+$`x` in the restricted product $`\Pi^r i, [M i, A i]` and $`y` in $`\Pi^r i, [N i, B i]`, only
+finitely many of the terms $`e(i)(x(i), y(i))` are nonzero, and their sum
 
-`AddMonoidHom.restrictedProductPairing e h x y = ∑ᶠ i, e i (x i) (y i)`
+$$`\operatorname{restrictedProductPairing}(e, h)(x, y) = \sum_i e(i)(x(i), y(i))`
 
-is a biadditive pairing of the two restricted products. This is the shape of the global pairing
-of Poitou–Tate duality: the restricted product of the local cohomology groups `H¹(K_v, M)`
+({forward}`AddMonoidHom.restrictedProductPairing`, a {name}`finsum`) is a biadditive pairing of the
+two restricted products. This is the shape of the global pairing
+of Poitou–Tate duality: the restricted product of the local cohomology groups $`H^1(K_v, M)`
 relative to the unramified classes is paired with the one for the dual module by summing the
 local Tate pairings over all places.
 
 The restricted pairing inherits nondegeneracy from its factors
-(`AddMonoidHom.restrictedProductPairing_injective` and
-`AddMonoidHom.restrictedProductPairing_flip_injective`), since pairing against an element
+({forward}`AddMonoidHom.restrictedProductPairing_injective` and
+{forward}`AddMonoidHom.restrictedProductPairing_flip_injective`), since pairing against an element
 supported at one index recovers the local pairing there
-(`AddMonoidHom.restrictedProductPairing_single_right`). If at every index `A' i` is the exact
-annihilator of `B' i`, then the subgroup of elements with every coordinate in `A' i` is the exact
-annihilator of the subgroup of elements with every coordinate in `B' i`
-(`AddMonoidHom.integralAddSubgroupOf_eq_ker_compl₂_restrictedProductPairing_subtype`).
+({forward}`AddMonoidHom.restrictedProductPairing_single_right`). If at every index $`A'(i)` is the
+exact annihilator of $`B'(i)`, then the subgroup of elements with every coordinate in $`A'(i)` is
+the exact annihilator of the subgroup of elements with every coordinate in $`B'(i)`
+({forward}`AddMonoidHom.integralAddSubgroupOf_eq_ker_compl₂_restrictedProductPairing_subtype`).
 
-This is the restricted-product analogue of `AddMonoidHom.piPairing`, the sum of pairings over a
-finite product.
+This is the restricted-product analogue of
+{name (scope := "TauCeti.Algebra.Group.Pi.Pairing")}`AddMonoidHom.piPairing`, the sum of pairings
+over a finite product.
 
-With the restricted-product topologies, the pairing represents continuous characters with values
-in a discrete group `P`, and identifies closed subgroups with their double annihilators. Pairing
-with a fixed element is continuous when the local pairings are
-(`AddMonoidHom.continuous_restrictedProductPairing_apply`). Conversely, if every local pairing
-`e i : M i →+ (N i →+ P)` is surjective and `A i` contains the annihilator of `B i` at almost
-every index, every continuous homomorphism `Πʳ i, [N i, B i] →+ P` is pairing with an element of
-`Πʳ i, [M i, A i]` (`AddMonoidHom.exists_restrictedProductPairing_eq_of_continuous`). A continuous
-homomorphism kills a neighbourhood of `0`, hence every element that is integral everywhere and
-vanishes on some finite set of indices; its local components therefore annihilate `B i` at almost
-every index. For `P = ℤ/n`, discrete `M i` killed by `n` and the dual hypotheses, homomorphisms to
-`ℤ/n` separate the points of the quotient by a closed subgroup `H` plus a small open subgroup, so
-`H` is the annihilator of its annihilator
-(`AddMonoidHom.mem_of_forall_restrictedProductPairing_eq_zero`).
+With the restricted-product topologies, the pairing represents continuous characters with values in
+a discrete group $`P`, and identifies closed subgroups with their double annihilators. Pairing with
+a fixed element is continuous when the local pairings are
+({forward}`AddMonoidHom.continuous_restrictedProductPairing_apply`). Conversely, if every local
+pairing $`e(i)`, an additive map from $`M(i)` to the additive homomorphisms from $`N(i)` to $`P`, is
+surjective and $`A(i)` contains the annihilator of $`B(i)` at almost every index, every continuous
+homomorphism from $`\Pi^r i, [N i, B i]` to $`P` is pairing with an element of
+$`\Pi^r i, [M i, A i]`
+({forward}`AddMonoidHom.exists_restrictedProductPairing_eq_of_continuous`). A continuous
+homomorphism kills a neighbourhood of $`0`, hence every element that is integral everywhere and
+vanishes on some finite set of indices; its local components therefore annihilate $`B(i)` at almost
+every index. For $`P = \mathbb{Z}/n`, discrete $`M(i)` killed by $`n` and the dual hypotheses,
+homomorphisms to $`\mathbb{Z}/n` separate the points of the quotient by a closed subgroup $`H` plus
+a small open subgroup, so $`H` is the annihilator of its annihilator
+({forward}`AddMonoidHom.mem_of_forall_restrictedProductPairing_eq_zero`).
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §4.
 -/
 
 public section
@@ -76,8 +84,8 @@ variable [∀ i, AddCommMonoid (M i)] [∀ i, AddCommMonoid (N i)] (e : ∀ i, M
 
 omit [∀ i, AddSubmonoidClass (S i) (M i)] [∀ i, AddSubmonoidClass (T i) (N i)] in
 include h in
-/-- For `x` and `y` in the two restricted products, only finitely many of the local pairings
-`e i (x i) (y i)` are nonzero. -/
+/-- For {lean}`x` and {lean}`y` in the two restricted products, only finitely many of the local
+pairings $`e(i)(x(i), y(i))` are nonzero. -/
 private theorem finite_support_apply_apply (x : Πʳ i, [M i, (A i : Set (M i))])
     (y : Πʳ i, [N i, (B i : Set (N i))]) :
     (Function.support fun i ↦ e i (x i) (y i)).Finite := by
@@ -85,9 +93,9 @@ private theorem finite_support_apply_apply (x : Πʳ i, [M i, (A i : Set (M i))]
   filter_upwards [x.eventually, y.eventually, h] with i hx hy hi
   exact hi _ hx _ hy
 
-/-- The sum of the local pairings `e i` over a restricted product:
-`restrictedProductPairing e h x y = ∑ᶠ i, e i (x i) (y i)`. The sum has finite support because
-`A i` and `B i` are orthogonal at all but finitely many indices. -/
+/-- The sum of the local pairings $`e(i)` over a restricted product:
+{lean}`∀ x y, restrictedProductPairing e h x y = ∑ᶠ i, e i (x i) (y i)`. The sum has finite support
+because $`A(i)` and $`B(i)` are orthogonal at all but finitely many indices. -/
 noncomputable def restrictedProductPairing :
     Πʳ i, [M i, (A i : Set (M i))] →+ Πʳ i, [N i, (B i : Set (N i))] →+ P :=
   { toFun x :=
@@ -113,7 +121,7 @@ theorem restrictedProductPairing_apply (x : Πʳ i, [M i, (A i : Set (M i))])
     restrictedProductPairing e h x y = ∑ᶠ i, e i (x i) (y i) :=
   (rfl)
 
-/-- Pairing with an element supported at the index `i` is the local pairing at `i`. -/
+/-- Pairing with an element supported at the index {lean}`i` is the local pairing at {lean}`i`. -/
 @[simp]
 theorem restrictedProductPairing_single_right [DecidableEq ι] (x : Πʳ i, [M i, (A i : Set (M i))])
     (i : ι) (y : N i) :
@@ -121,7 +129,7 @@ theorem restrictedProductPairing_single_right [DecidableEq ι] (x : Πʳ i, [M i
   rw [restrictedProductPairing_apply, finsum_eq_single _ i fun j hj ↦ by
     rw [RestrictedProduct.single_eq_of_ne B y hj, map_zero], RestrictedProduct.single_eq_same]
 
-/-- Pairing an element supported at the index `i` is the local pairing at `i`. -/
+/-- Pairing an element supported at the index {lean}`i` is the local pairing at {lean}`i`. -/
 @[simp]
 theorem restrictedProductPairing_single_left [DecidableEq ι] (i : ι) (x : M i)
     (y : Πʳ i, [N i, (B i : Set (N i))]) :
@@ -130,7 +138,7 @@ theorem restrictedProductPairing_single_left [DecidableEq ι] (i : ι) (x : M i)
     rw [RestrictedProduct.single_eq_of_ne A x hj, map_zero, AddMonoidHom.zero_apply],
     RestrictedProduct.single_eq_same]
 
-/-- **Left nondegeneracy.** If every local pairing is nondegenerate on the left, so is the
+/-- *Left nondegeneracy.* If every local pairing is nondegenerate on the left, so is the
 restricted pairing. -/
 theorem restrictedProductPairing_injective (he : ∀ i, Function.Injective (e i)) :
     Function.Injective (restrictedProductPairing e h) := by
@@ -141,7 +149,7 @@ theorem restrictedProductPairing_injective (he : ∀ i, Function.Injective (e i)
   simpa only [restrictedProductPairing_single_right] using
     DFunLike.congr_fun hx (RestrictedProduct.single B i y)
 
-/-- **Right nondegeneracy.** If every local pairing is nondegenerate on the right, so is the
+/-- *Right nondegeneracy.* If every local pairing is nondegenerate on the right, so is the
 restricted pairing. -/
 theorem restrictedProductPairing_flip_injective (he : ∀ i, Function.Injective (e i).flip) :
     Function.Injective (restrictedProductPairing e h).flip := by
@@ -159,7 +167,7 @@ theorem restrictedProductPairing_flip
     (restrictedProductPairing e h).flip = restrictedProductPairing (fun i ↦ (e i).flip) h' :=
   (rfl)
 
-/-- **Pairing with a fixed element is continuous** on the restricted product, provided it is
+/-- *Pairing with a fixed element is continuous* on the restricted product, provided it is
 continuous on every factor. -/
 theorem continuous_restrictedProductPairing_apply [∀ i, TopologicalSpace (N i)]
     [TopologicalSpace P] [ContinuousAdd P] (hcont : ∀ i x, Continuous (e i x))
@@ -186,9 +194,10 @@ variable [∀ i, AddCommGroup (M i)] [∀ i, AddCommGroup (N i)] (e : ∀ i, M i
   {A : ∀ i, AddSubgroup (M i)} {B : ∀ i, AddSubgroup (N i)}
   (h : ∀ᶠ i in cofinite, ∀ x ∈ A i, ∀ y ∈ B i, e i x y = 0)
 
-/-- **Exact annihilators assemble.** If at every index `A' i` is the exact annihilator of `B' i`
-under `e i`, then the elements of `Πʳ i, [M i, A i]` with every coordinate in `A' i` form the
-exact annihilator of the elements of `Πʳ i, [N i, B i]` with every coordinate in `B' i`. -/
+/-- *Exact annihilators assemble.* If at every index $`A'(i)` is the exact annihilator of $`B'(i)`
+under $`e(i)`, then the elements of {lean}`Πʳ i, [M i, A i]` with every coordinate in $`A'(i)` form
+the exact annihilator of the elements of {lean}`Πʳ i, [N i, B i]` with every coordinate in $`B'(i)`.
+-/
 theorem integralAddSubgroupOf_eq_ker_compl₂_restrictedProductPairing_subtype
     {A' : ∀ i, AddSubgroup (M i)} {B' : ∀ i, AddSubgroup (N i)}
     (hA' : ∀ i, A' i = ((e i).compl₂ (B' i).subtype).ker) :
@@ -219,11 +228,11 @@ variable [∀ i, AddCommGroup (M i)] [∀ i, AddCommGroup (N i)] (e : ∀ i, M i
   {A : ∀ i, AddSubgroup (M i)} {B : ∀ i, AddSubgroup (N i)}
   (h : ∀ᶠ i in cofinite, ∀ x ∈ A i, ∀ y ∈ B i, e i x y = 0)
 
-/-- **Continuous characters of a restricted product.** Suppose that every homomorphism
-`N i →+ P` is pairing with an element of `M i` (the local pairing `e i` is surjective), and that
-at all but finitely many indices every element of `M i` orthogonal to `B i` lies in `A i`. Then
-every continuous homomorphism from `Πʳ i, [N i, B i]` to a discrete group `P` is pairing with an
-element of `Πʳ i, [M i, A i]`. -/
+/-- *Continuous characters of a restricted product.* Suppose that every homomorphism from $`N(i)`
+to $`P` is pairing with an element of $`M(i)` (the local pairing $`e(i)` is surjective), and that
+at all but finitely many indices every element of $`M(i)` orthogonal to $`B(i)` lies in $`A(i)`.
+Then every continuous homomorphism from {lean}`Πʳ i, [N i, B i]` to a discrete group {lean}`P` is
+pairing with an element of {lean}`Πʳ i, [M i, A i]`. -/
 theorem exists_restrictedProductPairing_eq_of_continuous [∀ i, TopologicalSpace (N i)]
     [TopologicalSpace P] [DiscreteTopology P] (hsurj : ∀ i, Function.Surjective (e i))
     (hA : ∀ᶠ i in cofinite, ((e i).compl₂ (B i).subtype).ker ≤ A i)
@@ -277,12 +286,14 @@ theorem exists_restrictedProductPairing_eq_of_continuous [∀ i, TopologicalSpac
   · rw [hzi]
     exact ite_eq_left_iff.mpr fun h' ↦ (h' (Finset.mem_union_left _ hi)).elim
 
-/-- **Double annihilators of closed subgroups.** Let `n ≠ 0`, and let `e i : M i →+ N i →+ ℤ/n`
-be pairings of groups killed by `n`, with every `M i` discrete, such that every homomorphism
-`M i →+ ℤ/n` is pairing with an element of `N i` and, at all but finitely many indices, every
-element of `N i` orthogonal to `A i` lies in `B i`. Let `H` be a closed subgroup of
-`Πʳ i, [M i, A i]`. Then an element orthogonal to every element of `Πʳ i, [N i, B i]` that is
-orthogonal to `H` lies in `H`: the subgroup `H` is the annihilator of its annihilator. -/
+/-- *Double annihilators of closed subgroups.* Let $`n \ne 0`, and let $`e(i)`, additive maps from
+$`M(i)` to the additive homomorphisms from $`N(i)` to $`\mathbb{Z}/n`, be pairings of groups killed
+by {lean}`n`, with every $`M(i)` discrete, such that every homomorphism from $`M(i)` to
+$`\mathbb{Z}/n` is pairing with an element of $`N(i)` and, at all but finitely many indices, every
+element of $`N(i)` orthogonal to $`A(i)` lies in $`B(i)`. Let {lean}`H` be a closed subgroup of
+{lean}`Πʳ i, [M i, A i]`. Then an element orthogonal to every element of {lean}`Πʳ i, [N i, B i]`
+that is orthogonal to {lean}`H` lies in {lean}`H`: the subgroup {lean}`H` is the annihilator of its
+annihilator. -/
 theorem mem_of_forall_restrictedProductPairing_eq_zero {n : ℕ} [NeZero n]
     [∀ i, TopologicalSpace (M i)] [∀ i, DiscreteTopology (M i)]
     (e : ∀ i, M i →+ N i →+ ZMod n) (h : ∀ᶠ i in cofinite, ∀ x ∈ A i, ∀ y ∈ B i, e i x y = 0)

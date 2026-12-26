@@ -11,46 +11,55 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.Topology.Algebra.ProperAction.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex projective space as a quotient of an odd sphere
 
-Complex projective `n`-space `CPⁿ` is modelled as the quotient of the unit sphere `S²ⁿ⁺¹` of
-`EuclideanSpace ℂ (Fin (n + 1))` by the action of the unit complex numbers `S¹ ⊆ ℂ` by scalar
-multiplication: two unit vectors define the same point exactly when one is a unit complex multiple
-of the other (`TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff`). Every complex line through the origin
+Complex projective $`n`-space $`\mathrm{CP}^n` is modelled as the quotient of the unit sphere
+$`S^{2n+1}` of {forward_lean}`EuclideanSpace ℂ (Fin (n + 1))` by the action of the unit complex
+numbers $`S^1 \subseteq \mathbb{C}` by scalar multiplication: two unit vectors define the same point
+exactly when one is a unit complex multiple of the other
+({forward}`TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff`). Every complex line through the origin
 meets the unit sphere in exactly one such orbit, so this models the space of complex lines in
-`ℂⁿ⁺¹`.
+$`\mathbb{C}^{n+1}`.
 
 The circle is compact, so its action on the sphere is proper
-(`TauCeti.properSMul_of_compactSpace`) and the quotient is Hausdorff. It is compact and path
+({name}`TauCeti.properSMul_of_compactSpace`) and the quotient is Hausdorff. It is compact and path
 connected as a continuous image of the sphere, and the projection is an open quotient map.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace`: complex projective `n`-space as a circle quotient of `S²ⁿ⁺¹`.
-* `TauCeti.ComplexProjectiveSpace.mk`: the projection from the unit sphere.
-* `TauCeti.ComplexProjectiveSpace.lift`: functions on the sphere invariant under unit complex
-  scalars descend to `CPⁿ`.
-* `TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same point exactly
-  when they differ by a unit complex scalar; `mk_eq_mk_iff_exists_circle_smul` states this for the
-  action of the circle group `Circle`, and `mk_circle_smul` is the resulting invariance of
-  `mk`.
-* `TauCeti.ComplexProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open quotient map.
-* `TauCeti.ComplexProjectiveSpace.instPathConnectedSpaceSphere`: the sphere `S²ⁿ⁺¹` is path
-  connected.
-* `TauCeti.ComplexProjectiveSpace.instT2Space`, `instCompactSpace`, `instPathConnectedSpace`:
-  `CPⁿ` is a compact, path-connected Hausdorff space.
-* `TauCeti.ComplexProjectiveSpace.instSecondCountableTopology`: `CPⁿ` is second countable, hence
-  metrizable.
-* `TauCeti.ComplexProjectiveSpace.instSubsingletonZero`: `CP⁰` is a point.
+* {forward}`TauCeti.ComplexProjectiveSpace`: complex projective $`n`-space as a circle quotient of
+  $`S^{2n+1}`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mk`: the projection from the unit sphere.
+* {forward}`TauCeti.ComplexProjectiveSpace.lift`: functions on the sphere invariant under unit
+  complex scalars descend to $`\mathrm{CP}^n`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same point
+  exactly when they differ by a unit complex scalar;
+  {forward (full := TauCeti.ComplexProjectiveSpace.mk_eq_mk_iff_exists_circle_smul)}`mk_eq_mk_iff_exists_circle_smul`
+  states this for the action of the circle group {name}`Circle`, and
+  {forward (full := TauCeti.ComplexProjectiveSpace.mk_circle_smul)}`mk_circle_smul` is the resulting
+  invariance of {forward (full := TauCeti.ComplexProjectiveSpace.mk)}`mk`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open quotient
+  map.
+* {forward}`TauCeti.ComplexProjectiveSpace.instPathConnectedSpaceSphere`: the sphere $`S^{2n+1}` is
+  path connected.
+* {forward}`TauCeti.ComplexProjectiveSpace.instT2Space`, {name}`instCompactSpace`,
+  {forward (full := TauCeti.ComplexProjectiveSpace.instPathConnectedSpace)}`instPathConnectedSpace`:
+  $`\mathrm{CP}^n` is a compact, path-connected Hausdorff space.
+* {forward}`TauCeti.ComplexProjectiveSpace.instSecondCountableTopology`: $`\mathrm{CP}^n` is second
+  countable, hence metrizable.
+* {forward}`TauCeti.ComplexProjectiveSpace.instSubsingletonZero`: $`\mathrm{CP}^0` is a point.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Example 0.6.
 * The quotient model and its API adapt Tau Ceti's real projective space in
-  `TauCeti/AlgebraicTopology/UniversalCover/RealProjective/Basic.lean`.
+  {module -checked}`TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic`.
 -/
 
 public section
@@ -61,8 +70,8 @@ open Metric
 
 noncomputable section
 
-/-- Complex projective `n`-space, modelled as the orbit quotient of the unit sphere of
-`EuclideanSpace ℂ (Fin (n + 1))` under scalar multiplication by unit complex numbers. -/
+/-- Complex projective {lean}`n`-space, modelled as the orbit quotient of the unit sphere of
+{lean}`EuclideanSpace ℂ (Fin (n + 1))` under scalar multiplication by unit complex numbers. -/
 def ComplexProjectiveSpace (n : ℕ) : Type :=
   Quotient (MulAction.orbitRel (sphere (0 : ℂ) 1)
     (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1))
@@ -119,15 +128,15 @@ theorem mk_smul (c : sphere (0 : ℂ) 1) (x : sphere (0 : EuclideanSpace ℂ (Fi
   (mk_eq_mk_iff n _ _).2 ⟨c, rfl⟩
 
 /-- Two unit vectors define the same point of complex projective space exactly when one is carried
-to the other by the action of the circle group `Circle`. -/
+to the other by the action of the circle group {name}`Circle`. -/
 theorem mk_eq_mk_iff_exists_circle_smul (x y : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     mk n x = mk n y ↔ ∃ c : Circle, c • y = x :=
   -- `Circle` is Mathlib's type synonym for the unit sphere of `ℂ`, and its action on spheres is
   -- that of the unit sphere (`Circle.instMulActionSphere`), so this is `mk_eq_mk_iff`.
   mk_eq_mk_iff n x y
 
-/-- Multiples of a unit vector by elements of the circle group `Circle` define the same point of
-complex projective space. -/
+/-- Multiples of a unit vector by elements of the circle group {name}`Circle` define the same point
+of complex projective space. -/
 @[simp]
 theorem mk_circle_smul (c : Circle) (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     mk n (c • x) = mk n x :=
@@ -176,7 +185,8 @@ theorem continuousAt_lift {α : Type*} [TopologicalSpace α]
 instance instNonempty : Nonempty (ComplexProjectiveSpace n) :=
   ⟨mk n ⟨EuclideanSpace.single 0 1, by simp⟩⟩
 
-/-- Complex projective `0`-space is a point: two unit vectors of `ℂ¹` differ by a unit scalar. -/
+/-- Complex projective $`0`-space is a point: two unit vectors of $`\mathbb{C}^1` differ by a unit
+scalar. -/
 instance instSubsingletonZero : Subsingleton (ComplexProjectiveSpace 0) where
   allEq p q := by
     induction p using ComplexProjectiveSpace.inductionOn with | h x => ?_
@@ -188,8 +198,8 @@ instance instSubsingletonZero : Subsingleton (ComplexProjectiveSpace 0) where
     ext i
     simp [Fin.fin_one_eq_zero i, div_mul_cancel₀ _ hy]
 
-/-- The unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` is path connected: the real vector space underlying `ℂⁿ⁺¹`
-has dimension `2n + 2 > 1`. -/
+/-- The unit sphere $`S^{2n+1}` of $`\mathbb{C}^{n+1}` is path connected: the real vector space
+underlying $`\mathbb{C}^{n+1}` has dimension $`2n + 2 > 1`. -/
 instance instPathConnectedSpaceSphere :
     PathConnectedSpace (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℂ (Fin (n + 1))) := by
@@ -199,7 +209,7 @@ instance instPathConnectedSpaceSphere :
   exact isPathConnected_iff_pathConnectedSpace.1 (isPathConnected_sphere hrank 0 zero_le_one)
 
 /-- Complex projective space is path connected, as a continuous image of the unit sphere
-`S²ⁿ⁺¹` of `ℂⁿ⁺¹`. -/
+$`S^{2n+1}` of $`\mathbb{C}^{n+1}`. -/
 instance instPathConnectedSpace : PathConnectedSpace (ComplexProjectiveSpace n) :=
   Quotient.instPathConnectedSpace
 

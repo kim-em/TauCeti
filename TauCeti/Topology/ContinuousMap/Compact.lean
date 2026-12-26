@@ -8,30 +8,34 @@ module
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.ContinuousMap.Ordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform positivity of continuous functions
 
-Let `𝕜` be a linearly ordered semiring (`IsOrderedRing 𝕜`) with a topology in which addition and
-multiplication by a constant are continuous, so that `C(X, 𝕜)` is a `𝕜`-module. The continuous
-functions into `𝕜` that are bounded below by a positive constant (the uniformly positive functions)
-form a convex set. On a compact domain this set is open for the compact-open topology (the uniform
-topology when `𝕜 = ℝ`). Openness needs only a linear order with a zero on `𝕜` whose lower rays
-`Set.Iic a` are closed: the pointwise positive functions form an open set, and on a nonempty
-compact domain each of them attains a positive minimum.
-These facts apply, for example, to separating positive continuous functions in the proof of
-Pietsch domination.
+Let $`\mathbb{k}` be a linearly ordered semiring ({name}`IsOrderedRing` 𝕜) with a topology in which
+addition and multiplication by a constant are continuous, so that $`C(X, \mathbb{k})` is a
+$`\mathbb{k}`-module. The continuous functions into $`\mathbb{k}` that are bounded below by a
+positive constant (the uniformly positive functions) form a convex set. On a compact domain this set
+is open for the compact-open topology (the uniform topology when $`\mathbb{k} = \mathbb{R}`).
+Openness needs only a linear order with a zero on $`\mathbb{k}` whose lower rays {name}`Set.Iic`
+$`a` are closed: the pointwise positive functions form an open set, and on a nonempty compact domain
+each of them attains a positive minimum. These facts apply, for example, to separating positive
+continuous functions in the proof of Pietsch domination.
 
-Now let `𝕜` be a linearly ordered semifield (`IsOrderedRing 𝕜`, so addition need not be strictly
-monotone) in which `a ≤ b` gives `b = a + c` for some `c` (`ExistsAddOfLE 𝕜`), such as `ℝ≥0`, any
-linearly ordered field, or `ℝ≥0` with `max` as addition, again with continuous addition and
-continuous multiplication by a constant. A linear functional `L` on `C(X, 𝕜)` with `L g < u` for
-every uniformly positive `g` is nonpositive on them, since they form a cone. It is then nonpositive
-on every nonnegative function `h`: if `0 < L h`, then a suitable nonnegative multiple of `h` plus
-the constant function `1` is uniformly positive and has positive value under `L`. In the
-real-valued proof of Pietsch domination this gives the sign of the functional produced by
-separating the uniformly positive functions from a cone: it is nonpositive on the nonnegative
-functions, so its negation is a positive functional.
+Now let $`\mathbb{k}` be a linearly ordered semifield ({name}`IsOrderedRing` 𝕜, so addition need not
+be strictly monotone) in which $`a \le b` gives $`b = a + c` for some $`c` ({name}`ExistsAddOfLE`
+𝕜), such as $`\mathbb{R}\ge0`, any linearly ordered field, or $`\mathbb{R}\ge0` with {name}`max` as
+addition, again with continuous addition and continuous multiplication by a constant. A linear
+functional $`L` on $`C(X, \mathbb{k})` with $`L(g) < u` for every uniformly positive $`g` is
+nonpositive on them, since they form a cone. It is then nonpositive on every nonnegative function
+$`h`: if $`0 < L(h)`, then a suitable nonnegative multiple of $`h` plus the constant function $`1`
+is uniformly positive and has positive value under $`L`. In the real-valued proof of Pietsch
+domination this gives the sign of the functional produced by separating the uniformly positive
+functions from a cone: it is nonpositive on the nonnegative functions, so its negation is a positive
+functional.
 
 The union of the ranges of two continuous maps out of compact spaces is a compact space. A
 continuous map from a compact space into a metric space (or normed additive group) stays at
@@ -41,26 +45,30 @@ norm.
 
 ## Main results
 
-* `ContinuousMap.convex_uniformlyPositive`: the uniformly positive functions form a convex set.
-* `ContinuousMap.isOpen_uniformlyPositive`: for a linear order `𝕜` with a zero whose lower rays
-  `Set.Iic a` are closed, the uniformly positive functions on a compact space form an open set for
-  the compact-open topology.
-* `ContinuousMap.compactSpace_range_union`: the union of the ranges of two continuous maps out of
-  compact spaces is compact.
-* `ContinuousMap.exists_pos_le_dist_of_notMem_range`: a continuous map from a compact space into a
-  metric space has `dist (f x) y` bounded below by a positive constant when `y ∉ Set.range f`.
-* `ContinuousMap.exists_pos_le_norm_sub_of_notMem_range`: the normed-group form `δ ≤ ‖f x - y‖`.
-* `ContinuousMap.abs_apply_le_norm`: a real-valued continuous map on a compact space has
-  `|f x| ≤ ‖f‖`.
-* `ContinuousMap.exists_norm_coe_eq_norm`: a continuous map on a nonempty compact space attains
-  its supremum norm.
-* `TauCeti.instIsBoundedSMulContinuousMap`: on a compact domain, pointwise scalar multiplication
-  satisfies `‖g • f‖ ≤ ‖g‖ * ‖f‖` for the sup norms.
-* `ContinuousMap.norm_evalCLM_le_one`, `ContinuousMap.norm_evalCLM`: point evaluation on `C(K, E)`
-  for compact `K` has operator norm at most `1`, and exactly `1` when `E` has nontrivial topology.
-* `LinearMap.apply_nonpos_of_forall_uniformlyPositive_lt`: a linear functional on `C(X, 𝕜)` that
-  stays strictly below some `u` on the uniformly positive functions is nonpositive on the
-  nonnegative functions.
+* {forward}`ContinuousMap.convex_uniformlyPositive`: the uniformly positive functions form a convex
+  set.
+* {forward}`ContinuousMap.isOpen_uniformlyPositive`: for a linear order $`\mathbb{k}` with a zero
+  whose lower rays {name}`Set.Iic` $`a` are closed, the uniformly positive functions on a compact
+  space form an open set for the compact-open topology.
+* {forward}`ContinuousMap.compactSpace_range_union`: the union of the ranges of two continuous maps
+  out of compact spaces is compact.
+* {forward}`ContinuousMap.exists_pos_le_dist_of_notMem_range`: a continuous map from a compact space
+  into a metric space has $`\operatorname{dist}(f(x), y)` bounded below by a positive constant when
+  {forward_lean}`y ∉ Set.range f`.
+* {forward}`ContinuousMap.exists_pos_le_norm_sub_of_notMem_range`: the normed-group form
+  $`\delta \le \|f x - y\|`.
+* {forward}`ContinuousMap.abs_apply_le_norm`: a real-valued continuous map on a compact space has
+  $`|f x| \le \|f\|`.
+* {forward}`ContinuousMap.exists_norm_coe_eq_norm`: a continuous map on a nonempty compact space
+  attains its supremum norm.
+* {forward}`TauCeti.instIsBoundedSMulContinuousMap`: on a compact domain, pointwise scalar
+  multiplication satisfies $`\|g \cdot f\| \le \|g\| \cdot \|f\|` for the sup norms.
+* {forward}`ContinuousMap.norm_evalCLM_le_one`, {forward}`ContinuousMap.norm_evalCLM`: point
+  evaluation on $`C(K, E)` for compact $`K` has operator norm at most $`1`, and exactly $`1` when
+  $`E` has nontrivial topology.
+* {forward}`LinearMap.apply_nonpos_of_forall_uniformlyPositive_lt`: a linear functional on
+  $`C(X, \mathbb{k})` that stays strictly below some $`u` on the uniformly positive functions is
+  nonpositive on the nonnegative functions.
 -/
 
 public section
@@ -71,9 +79,9 @@ variable {X : Type*} [TopologicalSpace X]
 
 namespace ContinuousMap
 
-/-- Let `𝕜` be a linearly ordered semiring (`IsOrderedRing 𝕜`) with a topology in which addition
-and multiplication by a constant are continuous. The continuous functions into `𝕜` that are
-uniformly bounded below by a positive constant form a convex set. -/
+/-- Let {lean}`𝕜` be a linearly ordered semiring ({lean}`IsOrderedRing 𝕜`) with a topology in which
+addition and multiplication by a constant are continuous. The continuous functions into {lean}`𝕜`
+that are uniformly bounded below by a positive constant form a convex set. -/
 theorem convex_uniformlyPositive {𝕜 : Type*} [Semiring 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
     [TopologicalSpace 𝕜] [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] :
     Convex 𝕜 {h : C(X, 𝕜) | ∃ δ > 0, ∀ x, δ ≤ h x} := by
@@ -86,10 +94,10 @@ theorem convex_uniformlyPositive {𝕜 : Type*} [Semiring 𝕜] [LinearOrder �
     min δ₁ δ₂ = a * min δ₁ δ₂ + b * min δ₁ δ₂ := by rw [← add_mul, hab, one_mul]
     _ ≤ a * h₁ f + b * h₂ f := by gcongr
 
-/-- Let `𝕜` be a linear order with zero whose topology makes every lower ray `Set.Iic a` closed
-(`ClosedIicTopology 𝕜`). On a compact space, the continuous functions into `𝕜` that are uniformly
-bounded below by a positive constant form an open set for the compact-open topology. For
-real-valued functions this is the uniform topology. -/
+/-- Let {lean}`𝕜` be a linear order with zero whose topology makes every lower ray {name}`Set.Iic`
+$`a` closed ({lean}`ClosedIicTopology 𝕜`). On a compact space, the continuous functions into
+{lean}`𝕜` that are uniformly bounded below by a positive constant form an open set for the
+compact-open topology. For real-valued functions this is the uniform topology. -/
 theorem isOpen_uniformlyPositive {𝕜 : Type*} [Zero 𝕜] [LinearOrder 𝕜] [TopologicalSpace 𝕜]
     [ClosedIicTopology 𝕜] [CompactSpace X] :
     IsOpen {h : C(X, 𝕜) | ∃ δ > 0, ∀ x, δ ≤ h x} := by
@@ -120,8 +128,8 @@ theorem exists_pos_le_dist_of_notMem_range {Y : Type*} [CompactSpace X] [MetricS
       (f.continuous.dist continuous_const).continuousOn
     exact ⟨dist (f x₀) y, dist_pos.2 fun h ↦ hy ⟨x₀, h⟩, fun x ↦ hx₀ trivial⟩
 
-/-- A continuous map from a compact space into a normed additive group has `‖f x - y‖` uniformly
-bounded below by a positive constant whenever `y ∉ Set.range f`. -/
+/-- A continuous map from a compact space into a normed additive group has $`\|f x - y\|` uniformly
+bounded below by a positive constant whenever {lean}`y ∉ Set.range f`. -/
 theorem exists_pos_le_norm_sub_of_notMem_range {E : Type*} [CompactSpace X] [NormedAddCommGroup E]
     (f : C(X, E)) {y : E} (hy : y ∉ Set.range f) :
     ∃ δ > 0, ∀ x, δ ≤ ‖f x - y‖ := by
@@ -140,14 +148,14 @@ theorem exists_norm_coe_eq_norm {E : Type*} [CompactSpace X] [Nonempty X]
   exact ⟨x, le_antisymm (f.norm_coe_le_norm x)
     (f.norm_le_of_nonempty.mpr fun y ↦ hx (Set.mem_univ y))⟩
 
-/-- Point evaluation on `C(K, E)` has operator norm at most `1`. -/
+/-- Point evaluation on $`C(K, E)` has operator norm at most $`1`. -/
 theorem norm_evalCLM_le_one {K 𝕜 E : Type*} [TopologicalSpace K] [CompactSpace K]
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] (x : K) :
     ‖evalCLM 𝕜 (M := E) x‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
     simpa only [evalCLM_apply, one_mul] using f.norm_coe_le_norm x
 
-/-- Point evaluation on `C(K, E)` has operator norm `1` when `E` has nontrivial topology. -/
+/-- Point evaluation on $`C(K, E)` has operator norm $`1` when {lean}`E` has nontrivial topology. -/
 @[simp]
 theorem norm_evalCLM {K 𝕜 E : Type*} [TopologicalSpace K] [CompactSpace K]
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -166,7 +174,7 @@ end ContinuousMap
 namespace TauCeti
 
 /-- On a compact domain, pointwise scalar multiplication of continuous functions is bounded by
-the product of their sup norms: `‖g • f‖ ≤ ‖g‖ * ‖f‖`. -/
+the product of their sup norms: $`\|g \cdot f\| \le \|g\| \cdot \|f\|`. -/
 instance instIsBoundedSMulContinuousMap {R E : Type*} [CompactSpace X] [SeminormedRing R]
     [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E] :
     IsBoundedSMul C(X, R) C(X, E) :=
@@ -179,12 +187,12 @@ end TauCeti
 
 namespace LinearMap
 
-/-- A linear functional `L` on `C(X, 𝕜)` with `L g < u` for every function `g` bounded below by a
-positive constant is nonpositive on the nonnegative functions. Here `𝕜` is a linearly ordered
-semifield (`IsOrderedRing 𝕜`, so addition need not be strictly monotone) in which `a ≤ b` gives
-`b = a + c` for some `c` (`ExistsAddOfLE 𝕜`), such as `ℝ≥0`, any linearly ordered field, or `ℝ≥0`
-with `max` as addition, with a topology in which addition and multiplication by a constant are
-continuous. -/
+/-- A linear functional {lean}`L` on $`C(X, \mathbb{k})` with $`L(g) < u` for every function $`g`
+bounded below by a positive constant is nonpositive on the nonnegative functions. Here {lean}`𝕜` is
+a linearly ordered semifield ({lean}`IsOrderedRing 𝕜`, so addition need not be strictly monotone) in
+which $`a \le b` gives $`b = a + c` for some $`c` ({lean}`ExistsAddOfLE 𝕜`), such as
+$`\mathbb{R}\ge0`, any linearly ordered field, or $`\mathbb{R}\ge0` with {name}`max` as addition,
+with a topology in which addition and multiplication by a constant are continuous. -/
 theorem apply_nonpos_of_forall_uniformlyPositive_lt {𝕜 : Type*} [Semifield 𝕜] [LinearOrder 𝕜]
     [IsOrderedRing 𝕜] [ExistsAddOfLE 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
     [ContinuousConstSMul 𝕜 𝕜] (L : C(X, 𝕜) →ₗ[𝕜] 𝕜) {u : 𝕜}

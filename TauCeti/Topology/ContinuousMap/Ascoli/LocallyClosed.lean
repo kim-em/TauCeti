@@ -8,10 +8,12 @@ module
 public import TauCeti.Topology.ContinuousMap.Ascoli
 public import Mathlib.Topology.LocallyClosed
 
+set_option doc.verso true
+
 /-!
 # Arzelà–Ascoli on a locally closed set
 
-`EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn` extracts a locally uniformly
+{name}`EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn` extracts a locally uniformly
 convergent subsequence from an equicontinuous sequence on an open subset of a second-countable
 locally compact space. Openness only serves to make the subset locally compact, so the same holds
 on every locally closed subset, such as the intersection of a closed half-space with an open set,
@@ -26,11 +28,11 @@ open Filter Set Uniformity
 
 variable {X Y : Type*} [TopologicalSpace X]
 
-/-- **Arzelà–Ascoli on a locally closed set.** On a locally closed subset `U` of a second-countable
-locally compact space, for instance the intersection of a closed set with an open set, a sequence
-of maps into a uniform space with countably generated uniformity, for instance a pseudometric
-space, that is equicontinuous on `U`, with values at each point of `U` in a common compact set,
-has a subsequence converging locally uniformly on `U`. -/
+/-- *Arzelà–Ascoli on a locally closed set.* On a locally closed subset {lean}`U` of a
+second-countable locally compact space, for instance the intersection of a closed set with an open
+set, a sequence of maps into a uniform space with countably generated uniformity, for instance a
+pseudometric space, that is equicontinuous on {lean}`U`, with values at each point of {lean}`U` in a
+common compact set, has a subsequence converging locally uniformly on {lean}`U`. -/
 theorem EquicontinuousOn.exists_strictMono_tendstoLocallyUniformlyOn_of_isLocallyClosed
     [LocallyCompactSpace X] [SecondCountableTopology X] [UniformSpace Y]
     [(𝓤 Y).IsCountablyGenerated] {u : ℕ → X → Y} {U : Set X}

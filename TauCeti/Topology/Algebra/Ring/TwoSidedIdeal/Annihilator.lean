@@ -8,17 +8,20 @@ module
 public import TauCeti.RingTheory.TwoSidedIdeal.Annihilator
 public import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # Closedness of annihilators of two-sided ideals
 
-Closedness of left and right annihilators (and `Module.annihilator`) in `T₁` rings, and
-preservation of annihilators under `topologicalClosure`.
+Closedness of left and right annihilators (and {name}`Module.annihilator`) in $`T_1` rings, and
+preservation of annihilators under {name}`TwoSidedIdeal.topologicalClosure`.
 
 Each closedness statement needs continuity of multiplication in one variable only: the left
-annihilator `{a | ∀ x ∈ I, a * x = 0}` is closed when the right multiplications `· * x` are
-continuous (`ContinuousConstSMul Aᵐᵒᵖ A`), and the right annihilator when the left multiplications
-`x * ·` are (`ContinuousConstSMul A A`). Both hold in a ring with separately continuous
-multiplication.
+annihilator $`\{a \mid \forall x \in I,\ a \cdot x = 0\}` is closed when the right multiplications
+$`\cdot \cdot x` are continuous ({name}`ContinuousConstSMul` for $`A^{\mathrm{mop}}` acting on
+$`A`), and the right annihilator when the left multiplications $`x \cdot \cdot` are
+({name}`ContinuousConstSMul` for $`A` acting on $`A`).
+Both hold in a ring with separately continuous multiplication.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TwoSidedIdeal
 
 variable {A : Type*} [NonUnitalRing A] [TopologicalSpace A]
 
-/-- The annihilator of a two-sided ideal of a `T₁` ring whose right multiplications `· * x` are
-continuous is closed. -/
+/-- The annihilator of a two-sided ideal of a $`T_1` ring whose right multiplications
+$`\cdot \cdot x` are continuous is closed. -/
 instance isClosed_annihilator [ContinuousConstSMul Aᵐᵒᵖ A] [T1Space A] (I : TwoSidedIdeal A) :
     IsClosed (I.annihilator : Set A) := by
   have hset : (I.annihilator : Set A) = ⋂ x ∈ I, (MulOpposite.op x • ·) ⁻¹' {0} := by
@@ -38,8 +41,8 @@ instance isClosed_annihilator [ContinuousConstSMul Aᵐᵒᵖ A] [T1Space A] (I 
   exact isClosed_biInter fun x _ ↦
     isClosed_singleton.preimage (continuous_const_smul (MulOpposite.op x))
 
-/-- The right annihilator of a two-sided ideal of a `T₁` ring whose left multiplications `x * ·`
-are continuous is closed. -/
+/-- The right annihilator of a two-sided ideal of a $`T_1` ring whose left multiplications
+$`x \cdot \cdot` are continuous is closed. -/
 instance isClosed_rightAnnihilator [ContinuousConstSMul A A] [T1Space A] (I : TwoSidedIdeal A) :
     IsClosed (I.rightAnnihilator : Set A) := by
   have hset : (I.rightAnnihilator : Set A) = ⋂ x ∈ (I : Set A), (x • ·) ⁻¹' {0} := by
@@ -70,15 +73,15 @@ theorem rightAnnihilator_topologicalClosure [IsTopologicalAddGroup A] [Separatel
         (isClosed_singleton.preimage (continuous_mul_const a))
         (I.mem_topologicalClosure.mp hx)
 
-/-- In a `T₁` unital ring whose right multiplications `· * x` are continuous,
-`Module.annihilator R I` is closed for any two-sided ideal `I`. -/
+/-- In a $`T_1` unital ring whose right multiplications $`\cdot \cdot x` are continuous,
+{lean}`Module.annihilator R I` is closed for any two-sided ideal {lean}`I`. -/
 instance isClosed_moduleAnnihilator {R : Type*} [Ring R] [TopologicalSpace R]
     [ContinuousConstSMul Rᵐᵒᵖ R] [T1Space R] (I : TwoSidedIdeal R) :
     IsClosed (Module.annihilator R I : Set R) := by
   simpa only [← coe_asIdeal, asIdeal_annihilator] using I.isClosed_annihilator
 
-/-- In a `T₁` proper star ring with topological addition and separately continuous multiplication,
-the topological closure of any two-sided ideal `I` is contained in its double annihilator. -/
+/-- In a $`T_1` proper star ring with topological addition and separately continuous multiplication,
+the topological closure of any two-sided ideal {lean}`I` is contained in its double annihilator. -/
 theorem topologicalClosure_le_annihilator_annihilator [IsTopologicalAddGroup A]
     [SeparatelyContinuousMul A] [T1Space A] [StarRing A] [IsProperStar A]
     (I : TwoSidedIdeal A) :

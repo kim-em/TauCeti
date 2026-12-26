@@ -8,18 +8,21 @@ module
 public import TauCeti.CategoryTheory.ComposableArrows.Basic
 public import TauCeti.Topology.CategoryTheory.ComposableArrows
 public import TauCeti.Topology.CategoryTheory.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarse projection of a topological groupoid's classifying space
 
-For a native groupoid `C`, its coarse space is the quotient of its objects by isomorphism,
-with the quotient topology. All vertices of a composable string have the same class. When
-source is continuous on total arrows, these classes give a continuous augmentation of the
-actual topological nerve (`TauCeti.topologicalNerve.coarseAugmentation`) and hence a map from
-its fat classifying space to the coarse space. No arrows are removed, even when distinct
-isotropy arrows induce the same object map.
+For a native groupoid $`C`, its coarse space is the quotient of its objects by isomorphism, with the
+quotient topology. All vertices of a composable string have the same class. When source is
+continuous on total arrows, these classes give a continuous augmentation of the actual topological
+nerve ({forward}`TauCeti.topologicalNerve.coarseAugmentation`) and hence a map from its fat
+classifying space to the coarse space. No arrows are removed, even when distinct isotropy arrows
+induce the same object map.
 
-If units are also continuous, `TauCeti.fatClassifyingSpace.isQuotientMap_coarseMap` proves
+If units are also continuous, {forward}`TauCeti.fatClassifyingSpace.isQuotientMap_coarseMap` proves
 that the coarse projection is a quotient map. In particular the coarse topology is detected
 by this projection, not merely by the object quotient. Properness, étaleness and separation
 are not needed for this construction. This does not assert that the projection is proper
@@ -27,11 +30,11 @@ or that its fibers are contractible.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Sections 2 and 4.
-* G. Segal, *Classifying spaces and spectral sequences*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Sections 2 and 4.
+* G. Segal, _Classifying spaces and spectral sequences_, Section 2.
 
-The carriers are Mathlib's `CategoryTheory.isIsomorphicSetoid` and the topological nerve
-and fat realization constructed in `TauCeti.Topology.CategoryTheory.Nerve`.
+The carriers are Mathlib's {name}`CategoryTheory.isIsomorphicSetoid` and the topological nerve
+and fat realization constructed in {module}`TauCeti.Topology.CategoryTheory.Nerve`.
 -/
 
 public noncomputable section
@@ -81,7 +84,7 @@ theorem coarseMap_eq_augment :
         (topologicalNerve.coarseAugmentation hs)) := (rfl)
 
 /-- A point of a simplex projects to the class of its first vertex. By
-`ComposableArrows.quotient_mk_obj`, this is also the class of every other vertex. -/
+{name}`ComposableArrows.quotient_mk_obj`, this is also the class of every other vertex. -/
 -- Simplify before the functor-object types in the characteristic map are normalized.
 @[simp↓]
 theorem coarseMap_ι (m : SemiSimplexCategory)

@@ -7,30 +7,37 @@ module
 
 public import TauCeti.Topology.Triangulable.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combinatorially triangulable spaces
 
-This predicate records the stronger witness needed when a triangulation is required to carry
-the link condition of a combinatorial manifold.  It is kept separate from `IsTriangulable`:
-an arbitrary simplicial complex can realize a triangulable space without presenting a PL
-manifold.
+This predicate records the stronger witness needed when a triangulation is required to carry the
+link condition of a combinatorial manifold. It is kept separate from
+{forward_lean (ns := TauCeti.IsCombinatoriallyTriangulable)}`IsTriangulable`: an arbitrary
+simplicial complex can realize a triangulable space without presenting a PL manifold.
 
-The predicate `IsCombinatoriallyTriangulable` is indexed by the manifold dimension `n`, using the
-same convention as `PreAbstractSimplicialComplex.IsCombinatorialManifold`.
+The predicate
+{forward (full := TauCeti.IsCombinatoriallyTriangulable)}`IsCombinatoriallyTriangulable` is indexed
+by the manifold dimension $`n`, using the same convention as
+{name}`PreAbstractSimplicialComplex.IsCombinatorialManifold`.
 
 ## Main definitions
 
-* `IsCombinatoriallyTriangulable`: a space has a triangulation by a combinatorial manifold.
+* {forward (full := TauCeti.IsCombinatoriallyTriangulable)}`IsCombinatoriallyTriangulable`: a space
+  has a triangulation by a combinatorial manifold.
 
 ## Main results
 
-* `IsCombinatoriallyTriangulable.isTriangulable`: combinatorial triangulability implies
-  triangulability.
-* `isCombinatoriallyTriangulable_iff`: the defining witness characterization.
-* `AbstractSimplicialComplex.isCombinatoriallyTriangulable_realization`: realizations of
+* {forward (full := TauCeti.IsCombinatoriallyTriangulable.isTriangulable)}`IsCombinatoriallyTriangulable.isTriangulable`:
+  combinatorial triangulability implies triangulability.
+* {forward (full := TauCeti.isCombinatoriallyTriangulable_iff)}`isCombinatoriallyTriangulable_iff`:
+  the defining witness characterization.
+* {forward}`AbstractSimplicialComplex.isCombinatoriallyTriangulable_realization`: realizations of
   combinatorial manifolds are combinatorially triangulable.
-* `Homeomorph.isCombinatoriallyTriangulable_iff`: invariance under homeomorphism.
+* {forward}`Homeomorph.isCombinatoriallyTriangulable_iff`: invariance under homeomorphism.
 -/
 
 public section
@@ -40,7 +47,7 @@ namespace TauCeti
 noncomputable section
 attribute [local instance] Classical.decEq
 
-/-- `X` has a triangulation by a combinatorial `n`-manifold. -/
+/-- {lean}`X` has a triangulation by a combinatorial {lean}`n`-manifold. -/
 def IsCombinatoriallyTriangulable.{v, u} (X : Type u) [TopologicalSpace X] (n : ℕ) : Prop :=
   ∃ (ι : Type v) (K : AbstractSimplicialComplex ι),
     K.toPreAbstractSimplicialComplex.IsCombinatorialManifold n ∧

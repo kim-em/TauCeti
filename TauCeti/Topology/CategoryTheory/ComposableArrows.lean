@@ -8,28 +8,32 @@ module
 public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 public import TauCeti.Topology.CategoryTheory.Nerve
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nerve as iterated fiber products of arrows
 
 For a category with topologies on objects and total arrows, continuous source, units and
 composition, the topology of its nerve agrees with the usual iterated fiber-product topology.
-`CategoryTheory.ComposableArrows.precompHomeomorph` splits a string into its first arrow and
-its remaining string, with the matching endpoint equation. In degree zero,
-`CategoryTheory.ComposableArrows.zeroHomeomorph` identifies the nerve with the object space.
-Thus the topology defined by recording all composite arrows introduces no extra topology
-beyond that of composable strings. These identifications apply to topological groupoids
-without discarding any isotropy arrows. When source, target, units and composition are continuous
-and `C` is Hausdorff, compactness or local compactness of `Quiver.Total C` passes to every nerve
-level. If target is a local homeomorphism, deleting the first vertex is also a local homeomorphism.
+{forward}`CategoryTheory.ComposableArrows.precompHomeomorph` splits a string into its first arrow
+and its remaining string, with the matching endpoint equation. In degree zero,
+{forward}`CategoryTheory.ComposableArrows.zeroHomeomorph` identifies the nerve with the object
+space. Thus the topology defined by recording all composite arrows introduces no extra topology
+beyond that of composable strings. These identifications apply to topological groupoids without
+discarding any isotropy arrows. When source, target, units and composition are continuous and $`C`
+is Hausdorff, compactness or local compactness of {name}`Quiver.Total` of $`C` passes to every
+nerve level. If target is a local homeomorphism, deleting the first vertex is also a local
+homeomorphism.
 
 Composition is required to be continuous on the subspace of pairs with matching endpoints.
 No topology on individual hom types and no new category or groupoid carrier is used.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Section 2.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* G. Segal, _Classifying spaces and spectral sequences_, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public section
@@ -134,8 +138,8 @@ theorem continuous_precomp {Y : Type*} [TopologicalSpace Y] {n : ℕ}
         ⟨i, by omega⟩ ⟨j, by omega⟩ (by simp only [Fin.mk_le_mk] at hij ⊢; omega)
 
 include hs hu hc in
-/-- A string of `n + 1` arrows is the fiber product of the arrow space and the space of
-`n`-strings, over target and the first vertex. The fiber product has its subspace topology. -/
+/-- A string of $`n + 1` arrows is the fiber product of the arrow space and the space of
+{lean}`n`-strings, over target and the first vertex. The fiber product has its subspace topology. -/
 def precompHomeomorph (n : ℕ) :
     ComposableArrows C (n + 1) ≃ₜ
       {p : Quiver.Total C × ComposableArrows C n // p.1.right = p.2.left} where
@@ -182,7 +186,7 @@ theorem precompHomeomorph_symm_apply (n : ℕ)
 
 include hs hu hc in
 /-- A family of nonempty strings is continuous exactly when its first arrow and its tail are
-continuous. Together with `zeroHomeomorph`, this characterizes the iterated fiber-product
+continuous. Together with {name}`zeroHomeomorph`, this characterizes the iterated fiber-product
 topology without testing the nonconsecutive composite arrows. -/
 theorem continuous_iff_first_tail {Y : Type*} [TopologicalSpace Y] {n : ℕ}
     {F : Y → ComposableArrows C (n + 1)} :
@@ -254,8 +258,8 @@ theorem locallyCompactSpace [T2Space C] [LocallyCompactSpace (Quiver.Total C)]
     exact (isClosedEmbedding_first_tail hs hu hc ht n).locallyCompactSpace
 
 include hs hu hc in
-/-- When source, target, units and composition are continuous, `C` is Hausdorff and
-`Quiver.Total C` is compact, every `ComposableArrows C n` is compact. -/
+/-- When source, target, units and composition are continuous, {lean}`C` is Hausdorff and
+{lean}`Quiver.Total C` is compact, every {lean}`ComposableArrows C n` is compact. -/
 theorem compactSpace_of_compactSpace
     (ht : Continuous (Quiver.Total.right : Quiver.Total C → C))
     [T2Space C] [CompactSpace (Quiver.Total C)] (n : ℕ) :

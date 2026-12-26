@@ -9,47 +9,51 @@ public import TauCeti.Topology.Category.TopCat.DisjointOpens
 public import TauCeti.Topology.Category.TopCat.Limits.Basic
 public import TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding
 public import TauCeti.Topology.Separation.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW complexes on Hausdorff spaces are Hausdorff
 
-Mathlib's categorical relative CW complex `c : TopCat.RelativeCWComplex f`, for a morphism
-`f : X ⟶ Y` of `TopCat`, presents `Y` as the colimit of a sequence of spaces starting at `X`, each
-obtained from the previous one by attaching disks along their boundary spheres. This file proves
-that `Y` is Hausdorff when `X` is (`TopCat.RelativeCWComplex.t2Space`); in particular a CW complex
-in this sense is Hausdorff (`TopCat.CWComplex.t2Space`). Mathlib's theory of classical CW
-complexes assumes a Hausdorff ambient space, so this is needed to read a classical CW structure off
-a categorical one.
+Mathlib's categorical relative CW complex {forward_lean}`(c : TopCat.RelativeCWComplex f)`, for a
+morphism $`f : X \longrightarrow Y` of {name}`TopCat`, presents $`Y` as the colimit of a sequence of
+spaces starting at $`X`, each obtained from the previous one by attaching disks along their boundary
+spheres. This file proves that $`Y` is Hausdorff when $`X` is
+({forward}`TopCat.RelativeCWComplex.t2Space`); in particular a CW complex in this sense is Hausdorff
+({forward}`TopCat.CWComplex.t2Space`). Mathlib's theory of classical CW complexes assumes a
+Hausdorff ambient space, so this is needed to read a classical CW structure off a categorical one.
 
 The proof extends open sets cell by cell. The inclusion of the boundary sphere of a disk extends
-disjoint open sets in the sense of `TauCeti.TopCat.extendsDisjointOpens`: an open subset `U` of the
-sphere extends to the open cone `{x | 1 / 2 < ‖x‖ ∧ x / ‖x‖ ∈ U}`
-(`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion`, the case of a point of the same
-statement for `∂𝔻 n × Z ⟶ 𝔻 n × Z`,
-`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap`). Hence so does every map
-between the stages of the complex, and every map from a stage to `Y`. Two points of `Y` lie in a
-common stage, so they are separated by open sets once that stage is Hausdorff. A stage obtained by
-attaching cells to a Hausdorff space is Hausdorff (`HomotopicalAlgebra.AttachCells.t2Space`): two
-points of the old space are separated by extending open sets, and a point of an open cell is
-separated from the other points inside the disks, which are regular.
+disjoint open sets in the sense of {name}`TauCeti.TopCat.extendsDisjointOpens`: an open subset $`U`
+of the sphere extends to the open cone $`\{x \mid 1/2 < \|x\| \wedge x / \|x\| \in U\}`
+({forward}`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion`, the case of a point of the
+same statement for $`\partial\mathbb{D} n \times Z \longrightarrow \mathbb{D} n \times Z`,
+{forward}`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap`). Hence so does every
+map between the stages of the complex, and every map from a stage to $`Y`. Two points of $`Y` lie in
+a common stage, so they are separated by open sets once that stage is Hausdorff. A stage obtained by
+attaching cells to a Hausdorff space is Hausdorff
+({forward}`HomotopicalAlgebra.AttachCells.t2Space`): two points of the old space are separated by
+extending open sets, and a point of an open cell is separated from the other points inside the
+disks, which are regular.
 
-The statements hold for any relative cell complex in `TopCat` whose basic cells are closed
+The statements hold for any relative cell complex in {name}`TopCat` whose basic cells are closed
 embeddings extending disjoint open sets into regular Hausdorff spaces
-(`HomotopicalAlgebra.RelativeCellComplex.t2Space`).
+({forward}`HomotopicalAlgebra.RelativeCellComplex.t2Space`).
 
 ## Implementation notes
 
 The cells attached at each step are indexed by a type in the universe of the spaces, as they are
-for `TopCat.RelativeCWComplex`, so that the coproduct of the attached disks is identified with
-their disjoint union `Σ i, B i` (`TopCat.sigmaCofanIsColimit`), which is regular by
-`Sigma.regularSpace`.
+for {name}`TopCat.RelativeCWComplex`, so that the coproduct of the attached disks is identified with
+their disjoint union $`\Sigma i, B i` ({name}`TopCat.sigmaCofanIsColimit`), which is regular by
+{name}`Sigma.regularSpace`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Appendix: the neighbourhoods `N_ε(A)` of subsets of a cell complex, built cell by cell by
-  radial extension, and Proposition A.3 that cell complexes are normal.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix: the
+  neighbourhoods $`N_{\varepsilon}(A)` of subsets of a cell complex, built cell by cell by radial
+  extension, and Proposition A.3 that cell complexes are normal.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990, for the categorical definition.
 -/
 
@@ -61,13 +65,14 @@ universe w' t u
 
 namespace TauCeti.TopCat
 
-/-- The inclusion `∂𝔻 n × Z ⟶ 𝔻 n × Z` of the boundary sphere of the disk, times a space `Z`,
-extends disjoint open sets: an open subset `U` of `∂𝔻 n × Z` is the trace of the open set of the
-points `(x, z)` with `1 / 2 < ‖x‖` and `(x / ‖x‖, z) ∈ U`, and these sets are disjoint over
-disjoint sets (`TauCeti.TopCat.extendsDisjointOpens_of_continuousOn` with the radial projection
-in the first factor). For `Z` a point this is
-`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion`; in general it is the inclusion of the
-attaching region of a handle `𝔻 n × Z`. -/
+/-- The inclusion $`\partial\mathbb{D} n \times Z \longrightarrow \mathbb{D} n \times Z` of the
+boundary sphere of the disk, times a space {lean}`Z`, extends disjoint open sets: an open subset
+$`U` of $`\partial\mathbb{D} n \times Z` is the trace of the open set of the points $`(x, z)` with
+$`1 / 2 < \|x\|` and $`(x / \|x\|, z) \in U`, and these sets are disjoint over disjoint sets
+({name}`TauCeti.TopCat.extendsDisjointOpens_of_continuousOn` with the radial projection in the first
+factor). For {lean}`Z` a point this is
+{forward}`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion`; in general it is the inclusion
+of the attaching region of a handle $`\mathbb{D} n \times Z`. -/
 theorem extendsDisjointOpens_diskBoundaryInclusion_prodMap (n : ℕ) (Z : Type u)
     [TopologicalSpace Z] :
     extendsDisjointOpens (TopCat.ofHom
@@ -102,9 +107,10 @@ theorem extendsDisjointOpens_diskBoundaryInclusion_prodMap (n : ℕ) (Z : Type u
     exact ⟨(ULift.up ⟨_, mem_sphere_zero_iff_norm.2 h₁⟩, x.2), rfl⟩
   · simp [hνμ, hμ₁, Prod.map]
 
-/-- The inclusion `∂𝔻 n ⟶ 𝔻 n` of the boundary sphere of the disk extends disjoint open sets: an
-open subset `U` of the sphere is the trace of the open cone `{x | 1 / 2 < ‖x‖ ∧ x / ‖x‖ ∈ U}`.
-This is `TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap` for a point. -/
+/-- The inclusion $`\partial\mathbb{D} n \longrightarrow \mathbb{D} n` of the boundary sphere of the
+disk extends disjoint open sets: an open subset $`U` of the sphere is the trace of the open cone
+$`\{x \mid 1/2 < \|x\| \wedge x / \|x\| \in U\}`. This is
+{name}`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap` for a point. -/
 theorem extendsDisjointOpens_diskBoundaryInclusion (n : ℕ) :
     extendsDisjointOpens (TopCat.diskBoundaryInclusion.{u} n) :=
   (extendsDisjointOpens.arrow_mk_iso_iff (Arrow.isoMk
@@ -149,9 +155,9 @@ variable {J : Type w'} [LinearOrder J] [OrderBot J] [SuccOrder J] [WellFoundedLT
   {basicCell : (j : J) → (i : α j) → A j i ⟶ B j i} {X Y : TopCat.{u}} {f : X ⟶ Y}
   (c : RelativeCellComplex.{u} basicCell f)
 
-/-- A relative cell complex `f : X ⟶ Y` in `TopCat` on a Hausdorff space `X` has a Hausdorff
-target `Y`, provided its basic cells are closed embeddings into regular Hausdorff spaces which
-extend disjoint open sets. -/
+/-- A relative cell complex $`f : X \longrightarrow Y` in {name}`TopCat` on a Hausdorff space
+{lean}`X` has a Hausdorff target {lean}`Y`, provided its basic cells are closed embeddings into
+regular Hausdorff spaces which extend disjoint open sets. -/
 theorem t2Space [T2Space X] [∀ j i, T2Space (B j i)] [∀ j i, RegularSpace (B j i)]
     (hc : ∀ s : c.Cells, extendsDisjointOpens (basicCell s.j s.i))
     (hc' : ∀ s : c.Cells, IsClosedEmbedding (basicCell s.j s.i)) : T2Space Y := by
@@ -178,23 +184,25 @@ end HomotopicalAlgebra
 
 namespace TopCat
 
-/-- A relative CW complex `f : X ⟶ Y` extends disjoint open sets: every pair of disjoint open
-subsets of `X` is the preimage of a pair of disjoint open subsets of `Y`. -/
+/-- A relative CW complex $`f : X \longrightarrow Y` extends disjoint open sets: every pair of
+disjoint open subsets of {lean}`X` is the preimage of a pair of disjoint open subsets of {lean}`Y`.
+-/
 theorem RelativeCWComplex.extendsDisjointOpens {X Y : TopCat.{u}} {f : X ⟶ Y}
     (c : RelativeCWComplex f) : extendsDisjointOpens f :=
   TauCeti.TopCat.extendsDisjointOpens.transfiniteCompositionsOfShape_le _ _
     ((c.transfiniteCompositionOfShape' fun s ↦ extendsDisjointOpens_diskBoundaryInclusion s.j).ofLE
       (pushouts_le_iff.2 (coproducts_le _))).mem
 
-/-- **A relative CW complex on a Hausdorff space is Hausdorff.** If `f : X ⟶ Y` is a relative CW
-complex in Mathlib's categorical sense and `X` is Hausdorff, then so is `Y`. -/
+/-- *A relative CW complex on a Hausdorff space is Hausdorff.* If $`f : X \longrightarrow Y` is a
+relative CW complex in Mathlib's categorical sense and {lean}`X` is Hausdorff, then so is {lean}`Y`.
+-/
 theorem RelativeCWComplex.t2Space {X Y : TopCat.{u}} {f : X ⟶ Y} (c : RelativeCWComplex f)
     [T2Space X] : T2Space Y :=
   HomotopicalAlgebra.RelativeCellComplex.t2Space c
     (fun s ↦ extendsDisjointOpens_diskBoundaryInclusion s.j)
     (fun s ↦ isClosedEmbedding_diskBoundaryInclusion s.j)
 
-/-- **A CW complex is Hausdorff.** -/
+/-- *A CW complex is Hausdorff.* -/
 theorem CWComplex.t2Space {X : TopCat.{u}} (c : CWComplex X) : T2Space X :=
   RelativeCWComplex.t2Space c
 

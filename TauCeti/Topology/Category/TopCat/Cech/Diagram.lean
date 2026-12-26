@@ -8,19 +8,22 @@ module
 public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.Topology.Sets.OpenCover
 
+set_option doc.verso true
+
 /-!
 # The Čech diagram of a family of open sets
 
-For a family `U : ι → Opens X`, the Čech index category consists of the nonempty finite subsets
-of `ι`, ordered by reverse inclusion. An index `s` represents the intersection `⋂ i ∈ s, U i`;
-reverse inclusion makes the evident inclusions of intersections into morphisms in `Opens X`.
+For a family $`U : \iota \to` {name}`TopologicalSpace.Opens` $`X`, the Čech index category consists
+of the nonempty finite subsets of $`\iota`, ordered by reverse inclusion. An index $`s` represents
+the intersection $`\bigcap i \in s, U i`; reverse inclusion makes the evident inclusions of
+intersections into morphisms in {name}`TopologicalSpace.Opens` $`X`.
 
 This file constructs the resulting diagrams in open sets and topological spaces, together with
-the natural transformation formed by the inclusions of the finite intersections into `X`.
+the natural transformation formed by the inclusions of the finite intersections into $`X`.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 * T. Zhu, [mathlib4#41603](https://github.com/leanprover-community/mathlib4/pull/41603), whose
   open-set and fundamental-groupoid object and map shapes guide this interface.
 -/

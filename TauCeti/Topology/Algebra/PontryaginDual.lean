@@ -9,56 +9,62 @@ public import Mathlib.Topology.Algebra.PontryaginDual
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Polish
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Circle.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of Pontryagin duals
 
-Multiplication, inversion and natural powers of characters are pointwise: the dual carries
-Mathlib's `IsMulApply`, `IsInvApply` and `IsPowApply` instances, so the generic `mul_apply`,
-`inv_apply` and `pow_apply` lemmas apply to it. The characters mapping a compact set
-into an open subset of the circle form a subbasic open set of the dual
-(`PontryaginDual.isOpen_setOfPred_mapsTo`).
+Multiplication, inversion and natural powers of characters are pointwise: the dual carries Mathlib's
+{name}`IsMulApply`, {name}`IsInvApply` and {name}`IsPowApply` instances, so the generic
+{name}`mul_apply`, {name}`inv_apply` and {name}`pow_apply` lemmas apply to it. The characters
+mapping a compact set into an open subset of the circle form a subbasic open set of the dual
+({forward}`PontryaginDual.isOpen_setOfPred_mapsTo`).
 
 The Pontryagin dual of a second-countable locally compact monoid is Polish. For locally compact
 abelian groups this ensures that finite Borel measures on the dual are tight and determined by
 their Fourier–Stieltjes transforms.
 
-A continuous character of the discrete group `ℤ` is determined by its value at `1`, which may be
-any point of the unit circle. This file packages that correspondence as an isomorphism of
-topological groups between the unit circle and the Pontryagin dual of `ℤ`. It lets statements
-about the dual of `ℤ`, such as Fourier–Stieltjes transforms of measures on it, be read on the
-concrete unit circle, where a character becomes the monomial `z ↦ zⁿ`.
+A continuous character of the discrete group $`\mathbb{Z}` is determined by its value at $`1`, which
+may be any point of the unit circle. This file packages that correspondence as an isomorphism of
+topological groups between the unit circle and the Pontryagin dual of $`\mathbb{Z}`. It lets
+statements about the dual of $`\mathbb{Z}`, such as Fourier–Stieltjes transforms of measures on it,
+be read on the concrete unit circle, where a character becomes the monomial $`z \mapsto z^n`.
 
-For a subgroup of a topological group, `Subgroup.pontryaginAnnihilator` is the kernel
-of restriction to that subgroup via Mathlib's `PontryaginDual.map`. The lemma
-`Subgroup.mem_pontryaginAnnihilator` characterizes membership by evaluation. Since the half
-circle `Circle.centeredArc (π / 2)` contains no nontrivial subgroup of the circle, the
+For a subgroup of a topological group, {forward}`Subgroup.pontryaginAnnihilator` is the kernel
+of restriction to that subgroup via Mathlib's {name}`PontryaginDual.map`. The lemma
+{forward}`Subgroup.mem_pontryaginAnnihilator` characterizes membership by evaluation. Since the half
+circle {forward_lean}`Circle.centeredArc (π / 2)` contains no nontrivial subgroup of the circle, the
 annihilator consists of the characters mapping the subgroup into that arc, so the annihilator of a
-compact subgroup is open (`Subgroup.isOpen_pontryaginAnnihilator`).
+compact subgroup is open ({forward}`Subgroup.isOpen_pontryaginAnnihilator`).
 
 Precomposition with a normal-subgroup quotient identifies its dual homeomorphically with the
 annihilator in the subspace compact-open topology via
-`Subgroup.pontryaginDualQuotientEquivAnnihilator`, provided each compact subset of the quotient
-is contained in the image of a compact subset of the group. Its forward map is Mathlib's
-`PontryaginDual.map`, and its inverse uses Tau Ceti's `ContinuousMonoidHom.quotientLift`.
+{forward}`Subgroup.pontryaginDualQuotientEquivAnnihilator`, provided each compact subset of the
+quotient is contained in the image of a compact subset of the group. Its forward map is Mathlib's
+{name}`PontryaginDual.map`, and its inverse uses Tau Ceti's
+{name}`ContinuousMonoidHom.quotientLift`.
 
 ## Main definitions
 
-* `TauCeti.circleEquivPontryaginDualInt`: the point `z` of the unit circle corresponds to the
-  character `n ↦ zⁿ` of `ℤ`.
-* `Subgroup.pontryaginDualQuotientEquivAnnihilator`: the dual of a normal quotient identifies
-  with its annihilator when compact subsets of the quotient are covered by compact images.
+* {forward}`TauCeti.circleEquivPontryaginDualInt`: the point $`z` of the unit circle corresponds to
+  the character $`n \mapsto z^n` of $`\mathbb{Z}`.
+* {forward}`Subgroup.pontryaginDualQuotientEquivAnnihilator`: the dual of a normal quotient
+  identifies with its annihilator when compact subsets of the quotient are covered by compact
+  images.
 
 ## Main results
 
-* `Subgroup.range_pontryaginDualMap_quotientMk`: quotient precomposition has range the annihilator.
-* `Subgroup.isClosedEmbedding_pontryaginDualMap_quotientMk`: the compact-cover condition makes
-  quotient precomposition a closed embedding.
+* {forward}`Subgroup.range_pontryaginDualMap_quotientMk`: quotient precomposition has range the
+  annihilator.
+* {forward}`Subgroup.isClosedEmbedding_pontryaginDualMap_quotientMk`: the compact-cover condition
+  makes quotient precomposition a closed embedding.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Interscience (1962), §1.2 (the dual group).
-* W. Rudin, *Fourier Analysis on Groups*, Theorem 2.1.2 (quotient duals).
+* W. Rudin, _Fourier Analysis on Groups_, Interscience (1962), §1.2 (the dual group).
+* W. Rudin, _Fourier Analysis on Groups_, Theorem 2.1.2 (quotient duals).
 -/
 
 public section
@@ -88,7 +94,7 @@ theorem isOpen_setOfPred_mapsTo {K : Set A} (hK : IsCompact K) {U : Set Circle}
 
 open Filter Set Topology in
 /-- Characters close enough to the trivial character map a given compact set into a given
-neighbourhood of `1` in the circle. -/
+neighbourhood of $`1` in the circle. -/
 theorem eventually_mapsTo_of_mem_nhds_one {K : Set A} (hK : IsCompact K) {V : Set Circle}
     (hV : V ∈ 𝓝 1) : ∀ᶠ χ : PontryaginDual A in 𝓝 1, MapsTo χ K V := by
   obtain ⟨W, hWV, hWo, hW1⟩ := mem_nhds_iff.mp hV
@@ -104,8 +110,8 @@ instance instPolishSpacePontryaginDual {A : Type*} [Monoid A] [TopologicalSpace 
     [LocallyCompactSpace A] [SecondCountableTopology A] : PolishSpace (PontryaginDual A) :=
   inferInstanceAs (PolishSpace (A →ₜ* Circle))
 
-/-- The unit circle is the Pontryagin dual of `ℤ`: the point `z` corresponds to the character
-`n ↦ zⁿ`, and a character corresponds to its value at `1`. -/
+/-- The unit circle is the Pontryagin dual of $`\mathbb{Z}`: the point $`z` corresponds to the
+character $`n \mapsto z^n`, and a character corresponds to its value at $`1`. -/
 def circleEquivPontryaginDualInt : Circle ≃ₜ* PontryaginDual (Multiplicative ℤ) where
   toFun z := (⟨zpowersHom Circle z, continuous_of_discreteTopology⟩ : Multiplicative ℤ →ₜ* Circle)
   invFun χ := χ (Multiplicative.ofAdd 1)
@@ -118,13 +124,13 @@ def circleEquivPontryaginDualInt : Circle ≃ₜ* PontryaginDual (Multiplicative
   continuous_invFun :=
     continuous_eval_const (F := Multiplicative ℤ →ₜ* Circle) (Multiplicative.ofAdd 1)
 
-/-- The character attached to `z` sends `n` to `zⁿ`. -/
+/-- The character attached to {lean}`z` sends {lean}`n` to $`z^n`. -/
 @[simp]
 theorem circleEquivPontryaginDualInt_apply_apply (z : Circle) (n : Multiplicative ℤ) :
     circleEquivPontryaginDualInt z n = z ^ n.toAdd :=
   (rfl)
 
-/-- The point of the circle attached to a character of `ℤ` is its value at `1`. -/
+/-- The point of the circle attached to a character of $`\mathbb{Z}` is its value at $`1`. -/
 @[simp]
 theorem circleEquivPontryaginDualInt_symm_apply (χ : PontryaginDual (Multiplicative ℤ)) :
     circleEquivPontryaginDualInt.symm χ = χ (Multiplicative.ofAdd 1) :=

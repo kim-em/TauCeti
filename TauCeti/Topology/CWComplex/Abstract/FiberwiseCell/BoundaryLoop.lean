@@ -13,50 +13,56 @@ import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Topology.Circle.Degree
 import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reattachment maps of boundary homotopies
 
-Milnor's comparison of two cell attachments `A ∪_{α₁} D^k` and `A ∪_{α₀} D^k`
-(`TauCeti.fiberwiseCellReattachment`) is built from a self-map `h` of the disc pair and a homotopy
-`K : χ₁ ≃ χ₀ ∘ h` of characteristic maps keeping the boundary sphere in `A`. The map itself only
-reads `K` on the boundary sphere, that is, it only depends on the *boundary homotopy*
-`H = K|∂D^k : α₁ ≃ α₀ ∘ h` in `A` (`TauCeti.fiberwiseCellReattachment_congr`, in
-`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.BoundaryHomotopy`). When the
+Milnor's comparison of two cell attachments $`A \cup_{\alpha_1} D^k` and $`A \cup_{\alpha_0} D^k`
+({name}`TauCeti.fiberwiseCellReattachment`) is built from a self-map $`h` of the disc pair and a
+homotopy $`K : \chi_1 \simeq \chi_0 \circ h` of characteristic maps keeping the boundary sphere in
+$`A`. The map itself only reads $`K` on the boundary sphere, that is, it only depends on the
+_boundary homotopy_ $`H = K|\partial D^k : \alpha_1 \simeq \alpha_0 \circ h` in $`A`
+({name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.BoundaryHomotopy")}`TauCeti.fiberwiseCellReattachment_congr`,
+in {module -checked}`TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.BoundaryHomotopy`). When the
 comparison map of the target attachment has a left homotopy inverse, as for the cells of a Morse
-function, the relative homotopy class of the reattachment map does not depend on `K`
-(`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_fiberwiseCellReattachment`).
+function, the relative homotopy class of the reattachment map does not depend on $`K`
+({name}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_fiberwiseCellReattachment`).
 
-In general the class depends on the boundary homotopy `H` itself, and not only on its endpoints
-`α₁` and `α₀ ∘ h`. Attach one arc `D¹` at both of its ends to a point `a` of `A`, and read a
-homotopy `K` on the two ends `-1` and `1` of the arc: the tracks `H₋ = K(·, -1)` and
-`H₊ = K(·, 1)` are loops at `a` in `A` (`TauCeti.arcBoundaryTrack`). Collapsing the arc to `a`
-retracts the attachment onto `A`, and the retraction of the reattachment map, read along the arc,
-is the loop `H₋ · H₊⁻¹` up to reparametrization. A homotopy relative to `A` between two
-reattachment maps therefore gives a homotopy of loops between their loops `H₋ · H₊⁻¹`
-(`TauCeti.homotopic_arcBoundaryTrack_trans_symm_of_homotopicRel_fiberwiseCellReattachment`).
-So the independence of `K` rests on the left homotopy inverse of the comparison map, which for the
-cells of a Morse function is Milnor's cell attachment theorem; without it the class can change
-with the boundary homotopy, as the following example shows.
+In general the class depends on the boundary homotopy $`H` itself, and not only on its endpoints
+$`\alpha_1` and $`\alpha_0 \circ h`. Attach one arc $`D^1` at both of its ends to a point $`a` of
+$`A`, and read a homotopy $`K` on the two ends $`-1` and $`1` of the arc: the tracks
+$`H_- = K(\cdot, -1)` and $`H_+ = K(\cdot, 1)` are loops at $`a` in $`A`
+({forward}`TauCeti.arcBoundaryTrack`). Collapsing the arc to $`a` retracts the attachment onto $`A`,
+and the retraction of the reattachment map, read along the arc, is the loop $`H_- \cdot H_+^{-1}` up
+to reparametrization. A homotopy relative to $`A` between two reattachment maps therefore gives a
+homotopy of loops between their loops $`H_- \cdot H_+^{-1}`
+({forward}`TauCeti.homotopic_arcBoundaryTrack_trans_symm_of_homotopicRel_fiberwiseCellReattachment`).
+So the independence of $`K` rests on the left homotopy inverse of the comparison map, which for the
+cells of a Morse function is Milnor's cell attachment theorem; without it the class can change with
+the boundary homotopy, as the following example shows.
 
-For `A` the unit circle in `ℂ`, characteristic maps constant at `1` and `h = id`, every boundary
-homotopy extends to `ℂ` by the straight-line homotopy. The constant boundary homotopy and the one
-whose end `1` runs once around the circle have the same endpoints, but their loops have degrees
-`0` and `-1`, so their reattachment maps are not homotopic relative to the circle
-(`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_sphere`).
+For $`A` the unit circle in $`\mathbb{C}`, characteristic maps constant at $`1` and
+$`h = \operatorname{id}`, every boundary homotopy extends to $`\mathbb{C}` by the straight-line
+homotopy. The constant boundary homotopy and the one whose end $`1` runs once around the circle have
+the same endpoints, but their loops have degrees $`0` and $`-1`, so their reattachment maps are not
+homotopic relative to the circle
+({forward}`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_sphere`).
 
 ## Main results
 
-* `TauCeti.homotopic_arcBoundaryTrack_trans_symm_of_homotopicRel_fiberwiseCellReattachment`: for
-  an arc attached at both ends to `a`, the reattachment class relative to `A` determines the
-  homotopy class of the loop `H₋ · H₊⁻¹` of the boundary homotopy.
-* `TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_sphere`: two homotopies of
+* {forward}`TauCeti.homotopic_arcBoundaryTrack_trans_symm_of_homotopicRel_fiberwiseCellReattachment`:
+  for an arc attached at both ends to $`a`, the reattachment class relative to $`A` determines the
+  homotopy class of the loop $`H_- \cdot H_+^{-1}` of the boundary homotopy.
+* {forward}`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_sphere`: two homotopies of
   characteristic maps with the same endpoints whose reattachment maps are not homotopic relative to
   the lower space.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6.
 -/
 
@@ -82,10 +88,10 @@ variable {Y : Type u} [TopologicalSpace Y] {A : Set Y} (a : A)
   {K : χ₁.Homotopy (χ₀.comp (ContinuousMap.fst.prodMk h))}
   (hK : ∀ t p s, K (t, (p, TopCat.diskBoundaryInclusion 1 s)) ∈ A)
 
-/-- The **track** `t ↦ K (t, s)` in `A` of the point `s` of the boundary `S⁰` of an arc attached
-at both ends to `a`, under a homotopy `K : χ₁ ≃ χ₀ ∘ h` of characteristic maps keeping `S⁰` in
-`A`. It is a loop at `a`: it starts at `χ₁ s = a` and ends at `χ₀ (h s) = a`, because `h`
-preserves `S⁰`. -/
+/-- The *track* $`t \mapsto K (t, s)` in {lean}`A` of the point {lean}`s` of the boundary $`S^0` of
+an arc attached at both ends to {lean}`a`, under a homotopy $`K : \chi_1 \simeq \chi_0 \circ h` of
+characteristic maps keeping $`S^0` in {lean}`A`. It is a loop at {lean}`a`: it starts at
+$`\chi_1 s = a` and ends at $`\chi_0(h(s)) = a`, because {lean}`h` preserves $`S^0`. -/
 def arcBoundaryTrack (s : TopCat.diskBoundary.{u} 1) : Path a a where
   toFun t := ⟨K (t, (PUnit.unit, TopCat.diskBoundaryInclusion 1 s)), hK t _ s⟩
   continuous_toFun := (K.continuous.comp (continuous_id.prodMk continuous_const)).subtype_mk _
@@ -102,23 +108,24 @@ theorem coe_arcBoundaryTrack_apply (s : TopCat.diskBoundary.{u} 1) (t : I) :
       K (t, (PUnit.unit, TopCat.diskBoundaryInclusion 1 s)) :=
   (rfl)
 
-/-- The retraction of the attachment of an arc at both ends to `a` onto `A`, collapsing the arc to
-`a`. -/
+/-- The retraction of the attachment of an arc at both ends to {lean}`a` onto {lean}`A`, collapsing
+the arc to {lean}`a`. -/
 private def arcRetraction :
     fiberwiseCellAttachment (k := fun _ : PUnit.{u + 1} ↦ 1)
       (fun _ ↦ ContinuousMap.const (PUnit.{u + 1} × TopCat.diskBoundary.{u} 1) a) ⟶ TopCat.of A :=
   fiberwiseCellAttachmentDesc _ (TopCat.ofHom ContinuousMap.snd)
     (fun _ ↦ TopCat.ofHom (ContinuousMap.const _ a)) fun _ _ _ ↦ rfl
 
-/-- The arc `t ↦ 2t - 1`, as a path in the attachment from its end `-1` to its end `1`. -/
+/-- The arc $`t \mapsto 2t - 1`, as a path in the attachment from its end $`-1` to its end $`1`. -/
 private def arcPath :
     C(I, fiberwiseCellAttachment (k := fun _ : PUnit.{u + 1} ↦ 1)
       (fun _ ↦ ContinuousMap.const (PUnit.{u + 1} × TopCat.diskBoundary.{u} 1) a)) :=
   (fiberwiseCellAttachmentCell _ PUnit.unit).hom.comp
     ⟨fun t ↦ (PUnit.unit, diskSegment t), continuous_const.prodMk diskSegment.continuous⟩
 
-/-- The reparametrization `t ↦ min (2t) (max (1/2) (2t - 1))` of the unit interval: it runs the
-first half on `[0, 1/4]`, rests at `1/2` on `[1/4, 3/4]` and runs the second half on `[3/4, 1]`. -/
+/-- The reparametrization $`t \mapsto \min (2t) (\max (1/2) (2t - 1))` of the unit interval: it runs
+the first half on $`[0, 1/4]`, rests at $`1/2` on $`[1/4, 3/4]` and runs the second half on
+$`[3/4, 1]`. -/
 private def arcReparam (t : I) : I :=
   ⟨min (2 * t) (max (1 / 2) (2 * t - 1)),
     le_min (mul_nonneg zero_le_two t.property.1) (le_max_of_le_left (by norm_num)),
@@ -145,7 +152,7 @@ private theorem arcRetraction_fiberwiseCellAttachmentIncl (x : PUnit.{u + 1} × 
     arcRetraction a (fiberwiseCellAttachmentIncl _ x) = x.2 :=
   ConcreteCategory.congr_hom (fiberwiseCellAttachmentIncl_desc _ _ _ _) x
 
-/-- On the disc of radius `1/2`, collapsing the arc after the reattachment map gives `a`. -/
+/-- On the disc of radius $`1/2`, collapsing the arc after the reattachment map gives {lean}`a`. -/
 private theorem arcRetraction_fiberwiseCellReattachment_of_norm_le {w : TopCat.disk.{u} 1}
     (hw : ‖w.down.val‖ ≤ 1 / 2) :
     arcRetraction a (fiberwiseCellReattachment (fun _ ↦ ContinuousMap.const _ a)
@@ -157,8 +164,8 @@ private theorem arcRetraction_fiberwiseCellReattachment_of_norm_le {w : TopCat.d
     (fun _ ↦ hh) (fun _ ↦ K) (fun _ ↦ hK) PUnit.unit PUnit.unit hw
     (TopCat.coe_reattachmentRadial_of_norm_le hw), arcRetraction_fiberwiseCellAttachmentCell]
 
-/-- On the annulus `1/2 ≤ ‖w‖`, collapsing the arc after the reattachment map reads the boundary
-homotopy at the time `2 - 2‖w‖` and the end `s = w / ‖w‖`. -/
+/-- On the annulus $`1/2 \le \|w\|`, collapsing the arc after the reattachment map reads the
+boundary homotopy at the time $`2 - 2\|w\|` and the end $`s = w / \|w\|`. -/
 private theorem coe_arcRetraction_fiberwiseCellReattachment_of_le_norm {w : TopCat.disk.{u} 1}
     (hw : 1 / 2 ≤ ‖w.down.val‖) {s : TopCat.diskBoundary.{u} 1}
     (hs : s.down.val = ‖w.down.val‖⁻¹ • w.down.val) :
@@ -173,8 +180,8 @@ private theorem coe_arcRetraction_fiberwiseCellReattachment_of_le_norm {w : TopC
     (TopCat.coe_reattachmentTime_of_le_norm hw) hs, arcRetraction_fiberwiseCellAttachmentIncl]
 
 variable {a hχ₀ hχ₁ hh hK} in
-/-- Collapsing the arc after the reattachment map, along the arc, is the loop `H₋ · H₊⁻¹` read
-along `arcReparam`. -/
+/-- Collapsing the arc after the reattachment map, along the arc, is the loop $`H_- \cdot H_+^{-1}`
+read along {name}`arcReparam`. -/
 private theorem arcRetraction_comp_fiberwiseCellReattachment_comp_arcPath :
     ((arcRetraction a).hom.comp
         (fiberwiseCellReattachment (fun _ ↦ ContinuousMap.const _ a)
@@ -246,12 +253,13 @@ private theorem arcPath_mem_range_fiberwiseCellAttachmentIncl {t : I}
       spherePlus).symm.trans (congrArg (fun w ↦ fiberwiseCellAttachmentCell _ PUnit.unit
         (PUnit.unit, w)) diskSegment.target.symm)⟩
 
-/-- **The reattachment class of an arc determines the loop of its boundary homotopy.** Attach an
-arc `D¹` at both of its ends to the point `a` of `A`, and let `K : χ₁ ≃ χ₀ ∘ h` and
-`K' : χ₁' ≃ χ₀' ∘ h'` be homotopies of characteristic maps keeping the ends of the arc in `A`. If
-their reattachment maps are homotopic relative to `A`, then the loops `H₋ · H₊⁻¹` read off their
-boundary homotopies, the track of the end `-1` followed by the reversed track of the end `1`, are
-homotopic loops at `a` in `A`. -/
+/-- *The reattachment class of an arc determines the loop of its boundary homotopy.* Attach an arc
+$`D^1` at both of its ends to the point {lean}`a` of {lean}`A`, and let
+$`K : \chi_1 \simeq \chi_0 \circ h` and $`K' : \chi_1' \simeq \chi_0' \circ h'` be homotopies of
+characteristic maps keeping the ends of the arc in {lean}`A`. If their reattachment maps are
+homotopic relative to {lean}`A`, then the loops $`H_- \cdot H_+^{-1}` read off their boundary
+homotopies, the track of the end $`-1` followed by the reversed track of the end $`1`, are homotopic
+loops at {lean}`a` in {lean}`A`. -/
 theorem homotopic_arcBoundaryTrack_trans_symm_of_homotopicRel_fiberwiseCellReattachment
     {χ₀' χ₁' : C(PUnit.{u + 1} × TopCat.disk.{u} 1, Y)}
     (hχ₀' : ∀ p s, χ₀' (p, TopCat.diskBoundaryInclusion 1 s) = a)
@@ -288,11 +296,12 @@ end Arc
 
 section Circle
 
-/-- The characteristic map of the arc that is constant at `1`. -/
+/-- The characteristic map of the arc that is constant at $`1`. -/
 private abbrev circleArcChar : C(PUnit.{1} × TopCat.disk.{0} 1, ℂ) := ContinuousMap.const _ 1
 
-/-- The straight-line homotopy from the constant characteristic map to itself whose end `1` runs
-along the loop `γ` and whose end `-1` stays at `1`: `(t, x) ↦ 1 + ((1 + x) / 2) (γ t - 1)`. -/
+/-- The straight-line homotopy from the constant characteristic map to itself whose end $`1` runs
+along the loop {lean}`γ` and whose end $`-1` stays at $`1`:
+$`(t, x) \mapsto 1 + ((1 + x) / 2) (\gamma t - 1)`. -/
 private def circleArcHomotopy (γ : Path (1 : sphere (0 : ℂ) 1) 1) :
     circleArcChar.Homotopy (circleArcChar.comp (ContinuousMap.fst.prodMk ContinuousMap.snd)) where
   toFun q := 1 + ((1 + q.2.2.down.val 0) / 2 : ℝ) • ((γ q.1 : ℂ) - 1)
@@ -326,8 +335,8 @@ private theorem circleArcHomotopy_mem (γ : Path (1 : sphere (0 : ℂ) 1) 1) (t 
   · rw [circleArcHomotopy_apply_spherePlus]
     exact (γ t).property
 
-/-- The degree of the loop `H₋ · H₊⁻¹` of the boundary homotopy `circleArcHomotopy γ`: the end `-1`
-stays at `1`, so it is minus the degree of `γ`. -/
+/-- The degree of the loop $`H_- \cdot H_+^{-1}` of the boundary homotopy
+{lean}`circleArcHomotopy γ`: the end $`-1` stays at $`1`, so it is minus the degree of {lean}`γ`. -/
 private theorem degree_circleArcHomotopy (γ : Path (1 : sphere (0 : ℂ) 1) 1) :
     Circle.degree (((arcBoundaryTrack (1 : sphere (0 : ℂ) 1) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
       (fun _ _ hw ↦ hw) (circleArcHomotopy_mem γ) sphereMinus).trans
@@ -348,13 +357,13 @@ private theorem degree_circleArcHomotopy (γ : Path (1 : sphere (0 : ℂ) 1) 1) 
     simp only [Path.map_coe, Function.comp_apply, Circle.coe_homeomorphSphere_symm_apply]
     exact (coe_arcBoundaryTrack_apply ..).trans (circleArcHomotopy_apply_spherePlus γ t PUnit.unit))
 
-/-- **The endpoints of a boundary homotopy do not determine the reattachment class.** Attach an
-arc at both of its ends to the point `1` of the unit circle `S¹ ⊆ ℂ`, with characteristic maps
-constant at `1` and `h = id`. There are two homotopies `K, K' : χ ≃ χ` of the characteristic map,
-both keeping the ends of the arc on `S¹`, whose reattachment maps are not homotopic relative to
-`S¹`: for `K` both ends stay at `1`, while for `K'` the end `1` runs once around the circle. Their
-boundary homotopies have the same endpoints, but their loops `H₋ · H₊⁻¹` have degrees `0` and
-`-1`. -/
+/-- *The endpoints of a boundary homotopy do not determine the reattachment class.* Attach an arc at
+both of its ends to the point $`1` of the unit circle $`S^1 \subseteq \mathbb{C}`, with
+characteristic maps constant at $`1` and $`h = \operatorname{id}`. There are two homotopies
+$`K, K' : \chi \simeq \chi` of the characteristic map, both keeping the ends of the arc on $`S^1`,
+whose reattachment maps are not homotopic relative to $`S^1`: for $`K` both ends stay at $`1`, while
+for $`K'` the end $`1` runs once around the circle. Their boundary homotopies have the same
+endpoints, but their loops $`H_- \cdot H_+^{-1}` have degrees $`0` and $`-1`. -/
 theorem exists_not_homotopicRel_fiberwiseCellReattachment_sphere :
     ∃ (K K' : (ContinuousMap.const (PUnit.{1} × TopCat.disk.{0} 1) (1 : ℂ)).Homotopy
         ((ContinuousMap.const (PUnit.{1} × TopCat.disk.{0} 1) (1 : ℂ)).comp

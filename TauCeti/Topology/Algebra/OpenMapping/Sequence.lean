@@ -6,32 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.OpenMapping.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The approximating sequence of Henkel's open mapping theorem
 
-`TauCeti/Topology/Algebra/OpenMapping/Basic.lean` proves one step of Henkel's approximation: a
-point in
-`closure (f '' U)` is brought inside `closure (f '' V)` by subtracting the image of some `x ∈ U`.
-Iterating that step down a sequence of sets produces a sequence of approximants whose residuals
-shrink, and this file builds it.
+{module}`TauCeti.Topology.Algebra.OpenMapping.Basic` proves one step of Henkel's approximation: a
+point in $`\operatorname{closure}(f '' U)` is brought inside $`\operatorname{closure}(f '' V)` by
+subtracting the image of some $`x \in U`. Iterating that step down a sequence of sets produces a
+sequence of approximants whose residuals shrink, and this file builds it.
 
 Nothing here converges anything: the sequence exists in any topological additive group, with no
-completeness and no first countability. Summing it — which is what finally removes the closure
-from `f '' U` — is a separate step, and the two hypotheses enter there separately:
-completeness gives a limit of the Cauchy sequence of partial sums, and countable generation of
-`𝓝 0` supplies the antitone basis of zero-neighbourhoods.
-`TauCeti.mem_image_of_mem_closure_image_of_add_subset` takes the basis explicitly, together with
-the containment `V (n + 1) + V (n + 1) ⊆ V n`.
+completeness and no first countability. Summing it — which is what finally removes the closure from
+$`f '' U` — is a separate step, and the two hypotheses enter there separately: completeness gives a
+limit of the Cauchy sequence of partial sums, and countable generation of $`\mathcal{N} 0` supplies
+the antitone basis of zero-neighbourhoods.
+{name (scope := "TauCeti.Topology.Algebra.OpenMapping.Complete")}`TauCeti.mem_image_of_mem_closure_image_of_add_subset`
+takes the basis explicitly, together with the containment $`V (n + 1) + V (n + 1) \subseteq V n`.
 
 ## Main results
 
-* `TauCeti.exists_seq_mem_and_sub_sum_mem`: the approximating sequence, with its partial sums
-  driving the residual into `closure (f '' V (n + 1))` at every stage.
+* {forward}`TauCeti.exists_seq_mem_and_sub_sum_mem`: the approximating sequence, with its partial
+  sums driving the residual into $`\operatorname{closure}(f '' V(n + 1))` at every stage.
 
 ## References
 
-* L. Henkel, *An Open Mapping Theorem for rings which have a zero sequence of units*,
+* L. Henkel, _An Open Mapping Theorem for rings which have a zero sequence of units_,
   [arXiv:1407.5647](https://arxiv.org/abs/1407.5647).
 -/
 
@@ -43,12 +45,13 @@ namespace TauCeti
 
 variable {M N : Type*} [AddCommMonoid M] [AddGroup N] [TopologicalSpace N] [ContinuousSub N]
 
-/-- **Henkel's approximating sequence.** If each `closure (f '' V (n + 1))` is a neighbourhood of
-zero and `y` lies in `closure (f '' V 0)`, there are approximants `x n ∈ V n` whose partial sums
-drive the residual down the sequence: `y - f (x 0 + ⋯ + x n)` lies in `closure (f '' V (n + 1))`.
+/-- *Henkel's approximating sequence.* If each $`\operatorname{closure}(f '' V(n + 1))` is a
+neighbourhood of zero and {lean}`y` lies in {lean}`closure (f '' V 0)`, there are approximants
+$`x n \in V n` whose partial sums drive the residual down the sequence:
+$`y - f(x(0) + \cdots + x(n))` lies in $`\operatorname{closure}(f '' V(n + 1))`.
 
-No completeness or first countability is used: those are what let the sequence be *summed*, which
-is what finally removes the closure from `f '' U`, and neither is needed to obtain the
+No completeness or first countability is used: those are what let the sequence be _summed_, which
+is what finally removes the closure from $`f '' U`, and neither is needed to obtain the
 approximants. -/
 theorem exists_seq_mem_and_sub_sum_mem {F : Type*} [FunLike F M N] [AddHomClass F M N]
     (f : F) (V : ℕ → Set M) (hV : ∀ n, closure (f '' V (n + 1)) ∈ 𝓝 (0 : N)) {y : N}

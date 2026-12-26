@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Disk
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic and attaching maps of a cell on the Euclidean disk
 
-The characteristic map of an `n`-cell of a relative CW complex `C` is defined on the closed unit
-ball of the sup norm on `Fin n → ℝ`.  Read on the Euclidean disk `𝔻 n` of `TopCat` through the
-radial homeomorphism `TauCeti.diskHomeomorphClosedBall`, it is a morphism
-`TauCeti.cellDiskHom` to the skeleton `skeletonLT C (n + 1)`, and its restriction to the boundary
-sphere `∂𝔻 n` is the attaching map `TauCeti.cellAttachingMap` to `skeletonLT C n`.  For a `1`-cell,
-the attaching map sends a point of `S⁰` to the image of its coordinate
-(`TauCeti.coe_cellAttachingMap_one_apply`).
+The characteristic map of an $`n`-cell of a relative CW complex $`C` is defined on the closed unit
+ball of the sup norm on {forward_lean}`Fin n → ℝ`. Read on the Euclidean disk $`\mathbb{D} n` of
+{name}`TopCat` through the radial homeomorphism {name}`TauCeti.diskHomeomorphClosedBall`, it is a
+morphism {forward}`TauCeti.cellDiskHom` to the skeleton $`\operatorname{skeletonLT}(C, n + 1)`, and
+its restriction to the boundary sphere $`\partial\mathbb{D} n` is the attaching map
+{forward}`TauCeti.cellAttachingMap` to $`\operatorname{skeletonLT}(C, n)`. For a $`1`-cell, the
+attaching map sends a point of $`S^0` to the image of its coordinate
+({forward}`TauCeti.coe_cellAttachingMap_one_apply`).
 
-The mathematical source is Hatcher, *Algebraic Topology*, Section 2.2 and Appendix.
+The mathematical source is Hatcher, _Algebraic Topology_, Section 2.2 and Appendix.
 -/
 
 public section
@@ -35,8 +39,9 @@ namespace TauCeti
 variable {X : Type w} [TopologicalSpace X] [T2Space X] {D : Set X} {C : Set X} [RelCWComplex C D]
   {n : ℕ}
 
-/-- The characteristic map of an `n`-cell, read on the Euclidean disk `𝔻 n` through
-`TauCeti.diskHomeomorphClosedBall`, as a morphism to the `n`-skeleton `skeletonLT C (n + 1)`. -/
+/-- The characteristic map of an {lean}`n`-cell, read on the Euclidean disk $`\mathbb{D} n` through
+{name}`TauCeti.diskHomeomorphClosedBall`, as a morphism to the {lean}`n`-skeleton
+{lean}`skeletonLT C (n + 1)`. -/
 def cellDiskHom (j : cell C n) : TopCat.disk.{w} n ⟶ skeletonObj C (n + 1) :=
   TopCat.ofHom
     { toFun z := ⟨map n j (diskHomeomorphClosedBall n z),
@@ -56,8 +61,8 @@ private lemma diskHomeomorphClosedBall_diskBoundaryInclusion_mem_sphere
       sphere (0 : Fin n → ℝ) 1 :=
   mem_sphere_zero_iff_norm.2 <| (norm_diskHomeomorphClosedBall_eq_one_iff _).2 ⟨z, rfl⟩
 
-/-- The attaching map of an `n`-cell: its characteristic map restricted to the boundary sphere
-`∂𝔻 n`, as a morphism to `skeletonLT C n`. -/
+/-- The attaching map of an {lean}`n`-cell: its characteristic map restricted to the boundary sphere
+$`\partial\mathbb{D} n`, as a morphism to {lean}`skeletonLT C n`. -/
 def cellAttachingMap (j : cell C n) : TopCat.diskBoundary.{w} n ⟶ skeletonObj C n :=
   TopCat.ofHom
     { toFun z := ⟨map n j (diskHomeomorphClosedBall n (TopCat.diskBoundaryInclusion n z)),
@@ -72,7 +77,7 @@ lemma coe_cellAttachingMap_apply (j : cell C n) (z : TopCat.diskBoundary.{w} n) 
       map n j (diskHomeomorphClosedBall n (TopCat.diskBoundaryInclusion n z)) :=
   (rfl)
 
-/-- The attaching map of a `1`-cell sends a point of `S⁰` to the image under the characteristic
+/-- The attaching map of a $`1`-cell sends a point of $`S^0` to the image under the characteristic
 map of its coordinate. -/
 lemma coe_cellAttachingMap_one_apply (j : cell C 1) (z : TopCat.diskBoundary.{w} 1) :
     (cellAttachingMap j z : X) =

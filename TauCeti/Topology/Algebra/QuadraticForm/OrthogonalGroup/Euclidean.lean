@@ -9,13 +9,15 @@ public import TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Matrix
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.LinearAlgebra.QuadraticForm.Real
 
+set_option doc.verso true
+
 /-!
 # Definite real orthogonal groups in Euclidean coordinates
 
 Every positive definite real quadratic form admits Euclidean coordinates, by Mathlib's Sylvester
-normal form `QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared`. The coordinate
+normal form {name}`QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared`. The coordinate
 comparison identifies its orthogonal group with the matrix orthogonal group as a topological
-group, and intertwines its action with `Matrix.UnitaryGroup.toLinearIsometryEquiv`.
+group, and intertwines its action with {name}`Matrix.UnitaryGroup.toLinearIsometryEquiv`.
 
 Negating a form does not change its orthogonal group, so negative definite forms have the same
 matrix model. The statements include dimension zero and use the canonical forward-and-inverse
@@ -23,7 +25,7 @@ topology on linear automorphisms, not an independently chosen orthogonal-group t
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1963), §43.
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1963), §43.
 -/
 
 public section

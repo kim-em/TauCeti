@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.Algebra.PointTopology.Presentation
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of real affine point spaces
@@ -15,16 +18,18 @@ The real points of a finite type affine scheme have finitely many connected comp
 evaluation topology. This gives the finiteness of the component group of the real points of an
 affine algebraic group, independently of a matrix embedding.
 
-It suffices that the coordinate algebra becomes finite type after base change to `ℝ`.
-The homeomorphism `baseChangeHomeomorph` identifies the original real points with those after
-base change. Over `ℝ`, `Algebra.Presentation.pointsHomeomorphZeroSet` realizes the points as the
-zero set of a finite presentation. The theorem `IsSemialgebraic.finite_image_connectedComponentIn`
+It suffices that the coordinate algebra becomes finite type after base change to $`\mathbb{R}`. The
+homeomorphism {forward_lean (ns := TauCeti.PointTopology)}`baseChangeHomeomorph` identifies the
+original real points with those after base change. Over $`\mathbb{R}`,
+{name}`Algebra.Presentation.pointsHomeomorphZeroSet` realizes the points as the zero set of a finite
+presentation. The theorem
+{name (full := TauCeti.IsSemialgebraic.finite_image_connectedComponentIn)}`IsSemialgebraic.finite_image_connectedComponentIn`
 applies to this zero set, including when it is singular or empty.
 
 ## References
 
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, §2.4.
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, vol. 1,
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, §2.4.
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, vol. 1,
   second edition, §3.1, Theorem 3.12.
 -/
 
@@ -36,7 +41,7 @@ open scoped TensorProduct
 namespace TauCeti.PointTopology
 
 /-- The space of real points has finitely many connected components whenever the coordinate
-algebra is finite type after extension of scalars to `ℝ`. -/
+algebra is finite type after extension of scalars to $`\mathbb{R}`. -/
 instance instFiniteConnectedComponentsRealPoints
     (k A : Type*) [CommSemiring k] [Algebra k ℝ] [CommSemiring A] [Algebra k A]
     [Algebra.FiniteType ℝ (ℝ ⊗[k] A)] : Finite (ConnectedComponents (A →ₐ[k] ℝ)) := by

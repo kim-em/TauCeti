@@ -12,62 +12,70 @@ public import TauCeti.Topology.CWComplex.Classical.Normal
 public import TauCeti.Topology.CWComplex.Classical.Pushout
 public import TauCeti.Topology.CWComplex.Classical.Subcomplex
 public import TauCeti.Topology.CWComplex.Classical.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on the reduced suspension
 
-Let `X` be a CW complex whose basepoint `x₀` is a `0`-cell. The reduced suspension
-`ΣX = (X × I) / (X × ∂I ∪ {x₀} × I)` is again a CW complex
-(`TauCeti.ReducedSuspension.cwComplex`, an instance), and it is Hausdorff, since `X` is normal
-(`TauCeti.instNormalSpaceOfCWComplexUniv`) and the reduced suspension of a completely regular `T₁`
-space is Hausdorff (`TauCeti.ReducedSuspension.instT2Space`). It has exactly one
-`0`-cell, at the basepoint, and one `(n + 1)`-cell for each `n`-cell of `X` other than the
-basepoint (`TauCeti.ReducedSuspension.cellEquiv`). The cell over an `n`-cell with characteristic
-map `φ` is its suspension: its characteristic map sends `x` to
-`[φ (Fin.init x), (x (Fin.last n) + 1) / 2]`, and its open and closed cells are the images of the
-products of those of the `n`-cell with `(0, 1)` and with `I`. Since the basepoint of `ΣX` is again
-a `0`-cell (`TauCeti.ReducedSuspension.basepoint_mem_skeletonLT_one`), the instance applies to
-iterated suspensions as well. When `X` is finite, so is `ΣX` (an instance).
+Let $`X` be a CW complex whose basepoint $`x_0` is a $`0`-cell. The reduced suspension
+$`\Sigma X = (X \times I) / (X \times \partial I \cup \{x_0\} \times I)` is again a CW complex
+({forward}`TauCeti.ReducedSuspension.cwComplex`, an instance), and it is Hausdorff, since $`X` is
+normal ({name}`TauCeti.instNormalSpaceOfCWComplexUniv`) and the reduced suspension of a completely
+regular $`T_1` space is Hausdorff ({name}`TauCeti.ReducedSuspension.instT2Space`). It has exactly
+one $`0`-cell, at the basepoint, and one $`(n + 1)`-cell for each $`n`-cell of $`X` other than the
+basepoint ({forward}`TauCeti.ReducedSuspension.cellEquiv`). The cell over an $`n`-cell with
+characteristic map $`\varphi` is its suspension: its characteristic map sends $`x` to
+$`[\varphi(\operatorname{init}(x)), (x_n + 1) / 2]`, where $`\operatorname{init}(x)` drops the last
+coordinate ({name}`Fin.init`), and its open and closed cells are the images of the
+products of those of the $`n`-cell with $`(0, 1)` and with $`I`. Since the basepoint of $`\Sigma X`
+is again a $`0`-cell ({forward}`TauCeti.ReducedSuspension.basepoint_mem_skeletonLT_one`), the
+instance applies to iterated suspensions as well. When $`X` is finite, so is $`\Sigma X` (an
+instance).
 
-This makes the reduced suspension an operation on pointed CW complexes based at `0`-cells. Reduced
-cohomology theories on such complexes compare their values on `X` and on `ΣX` through their
-suspension isomorphisms, which needs `ΣX` to be a complex of the same kind.
+This makes the reduced suspension an operation on pointed CW complexes based at $`0`-cells. Reduced
+cohomology theories on such complexes compare their values on $`X` and on $`\Sigma X` through their
+suspension isomorphisms, which needs $`\Sigma X` to be a complex of the same kind.
 
 The structure is built in two steps.
 
-* The basepoint is a subcomplex (`TauCeti.singletonSubcomplex`), so `X` is a CW complex relative
-  to `{x₀}`. The cylinder on this relative CW complex (`TauCeti.relCWComplexCylinder`) is a CW
-  structure on `X × I` relative to `X × {0, 1} ∪ {x₀} × I`, which is exactly the locus that the
-  reduced suspension collapses. Its `(n + 1)`-cells are the products of the `n`-cells of `X` other
-  than `x₀` with the open interval.
-* The reduced suspension is the pushout of the inclusion of that locus into `X × I` along the map
-  to a point (`TopPair.isPushout_ordinaryPairQuotient`). Collapsing to a point is cellular, so
-  the pushout is a CW complex whose cells are those of the point and those of the relative
-  cylinder (`CategoryTheory.IsPushout.cwComplexOfMapsToSkeletonLT`).
+* The basepoint is a subcomplex ({name}`TauCeti.singletonSubcomplex`), so $`X` is a CW complex
+  relative to $`\{x_0\}`. The cylinder on this relative CW complex
+  ({name}`TauCeti.relCWComplexCylinder`) is a CW structure on $`X \times I` relative to
+  $`X \times \{0, 1\} \cup \{x_0\} \times I`, which is exactly the locus that the reduced suspension
+  collapses. Its $`(n + 1)`-cells are the products of the $`n`-cells of $`X` other than $`x_0` with
+  the open interval.
+* The reduced suspension is the pushout of the inclusion of that locus into $`X \times I` along the
+  map to a point ({name}`TopPair.isPushout_ordinaryPairQuotient`). Collapsing to a point is
+  cellular, so the pushout is a CW complex whose cells are those of the point and those of the
+  relative cylinder ({name}`CategoryTheory.IsPushout.cwComplexOfMapsToSkeletonLT`).
 
 ## Main definitions
 
-* `TauCeti.ReducedSuspension.cwComplex`: the CW structure on the reduced suspension.
-* `TauCeti.ReducedSuspension.cellEquiv`: its `(n + 1)`-cells are the `n`-cells of `X` whose open
-  cell does not contain the basepoint.
+* {forward}`TauCeti.ReducedSuspension.cwComplex`: the CW structure on the reduced suspension.
+* {forward}`TauCeti.ReducedSuspension.cellEquiv`: its $`(n + 1)`-cells are the $`n`-cells of $`X`
+  whose open cell does not contain the basepoint.
 
 ## Main results
 
-* `TauCeti.ReducedSuspension.cwComplex_map_cellEquiv_symm`: the characteristic map of the cell
-  over an `n`-cell of `X` is the suspension of its characteristic map.
-* `TauCeti.ReducedSuspension.cwComplex_openCell_cellEquiv_symm`,
-  `TauCeti.ReducedSuspension.cwComplex_closedCell_cellEquiv_symm`: its open and closed cells.
-* `TauCeti.ReducedSuspension.uniqueCellZero`, `TauCeti.ReducedSuspension.cwComplex_map_zero`: there
-  is exactly one `0`-cell, at the basepoint.
-* `TauCeti.ReducedSuspension.basepoint_mem_skeletonLT_one`: the basepoint is a `0`-cell.
-* `TauCeti.ReducedSuspension.finite_cwComplex`: the reduced suspension of a finite CW complex is
-  finite.
+* {forward}`TauCeti.ReducedSuspension.cwComplex_map_cellEquiv_symm`: the characteristic map of the
+  cell over an $`n`-cell of $`X` is the suspension of its characteristic map.
+* {forward}`TauCeti.ReducedSuspension.cwComplex_openCell_cellEquiv_symm`,
+  {forward}`TauCeti.ReducedSuspension.cwComplex_closedCell_cellEquiv_symm`: its open and closed
+  cells.
+* {forward}`TauCeti.ReducedSuspension.uniqueCellZero`,
+  {forward}`TauCeti.ReducedSuspension.cwComplex_map_zero`: there is exactly one $`0`-cell, at the
+  basepoint.
+* {forward}`TauCeti.ReducedSuspension.basepoint_mem_skeletonLT_one`: the basepoint is a $`0`-cell.
+* {forward}`TauCeti.ReducedSuspension.finite_cwComplex`: the reduced suspension of a finite CW
+  complex is finite.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Chapter 0, Operations on
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Chapter 0, Operations on
   Spaces: the cell structures of products with the interval, of quotients by subcomplexes, and of
-  the reduced suspension of a CW complex based at a `0`-cell.
+  the reduced suspension of a CW complex based at a $`0`-cell.
 -/
 
 public section
@@ -88,19 +96,19 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)
   [hx₀ : Fact (x₀ ∈ skeletonLT (univ : Set X) 1)]
 
 variable (X x₀) in
-/-- The basepoint `x₀`, as a subcomplex of `X`. -/
+/-- The basepoint {lean}`x₀`, as a subcomplex of {lean}`X`. -/
 private abbrev baseSubcomplex : CWComplex.Subcomplex (univ : Set X) :=
   singletonSubcomplex hx₀.out
 
 variable (X x₀) in
-/-- The part `X × {0, 1} ∪ {x₀} × I` of the cylinder, written as the base of the cylinder on `X`
-relative to `{x₀}`. -/
+/-- The part $`X \times \{0, 1\} \cup \{x_0\} \times I` of the cylinder, written as the base of the
+cylinder on {lean}`X` relative to $`\{x_0\}`. -/
 private abbrev cylinderBase : Set (X × I) :=
   univ ×ˢ {0, 1} ∪ (baseSubcomplex X x₀ : Set X) ×ˢ univ
 
 variable (X x₀) in
-/-- The cylinder `X × I` is a CW complex relative to `X × {0, 1} ∪ {x₀} × I`: the cylinder on `X`
-relative to its basepoint. -/
+/-- The cylinder $`X \times I` is a CW complex relative to
+$`X \times \{0, 1\} \cup \{x_0\} \times I`: the cylinder on {lean}`X` relative to its basepoint. -/
 @[instance_reducible]
 private def relCWComplexCylinder :
     RelCWComplex (univ ×ˢ univ : Set (X × I)) (cylinderBase X x₀) :=
@@ -112,8 +120,9 @@ private theorem cylinderBase_eq : cylinderBase X x₀ = reducedSuspensionLocus X
     mem_insert_iff, mem_singleton_iff, true_and, and_true, mem_reducedSuspensionLocus]
   tauto
 
-/-- The reduced suspension is the pushout of the inclusion of `X × {0, 1} ∪ {x₀} × I` into the
-cylinder, read as the base of the relative cylinder, along the map to a point. -/
+/-- The reduced suspension is the pushout of the inclusion of
+$`X \times \{0, 1\} \cup \{x_0\} \times I` into the cylinder, read as the base of the relative
+cylinder, along the map to a point. -/
 private theorem isPushout_cylinder :
     letI := relCWComplexCylinder X x₀
     IsPushout (relCWBaseInclusion (univ ×ˢ univ : Set (X × I)))
@@ -131,10 +140,11 @@ private theorem isPushout_cylinder :
     (by ext; rfl) (by ext) (by ext p; exact (homeomorphOrdinaryPairQuotient_mk p.val).symm)
     (by ext; exact homeomorphOrdinaryPairQuotient_basepoint.symm)
 
-/-- **The reduced suspension of a CW complex based at a `0`-cell is a CW complex.** It has one
-`0`-cell, the basepoint, and one `(n + 1)`-cell for each `n`-cell of `X` other than the basepoint
-(`TauCeti.ReducedSuspension.cellEquiv`), whose characteristic map is the suspension of that of the
-cell of `X` (`TauCeti.ReducedSuspension.cwComplex_map_cellEquiv_symm`). -/
+/-- *The reduced suspension of a CW complex based at a $`0`-cell is a CW complex.* It has one
+$`0`-cell, the basepoint, and one $`(n + 1)`-cell for each $`n`-cell of {lean}`X` other than the
+basepoint ({forward}`TauCeti.ReducedSuspension.cellEquiv`), whose characteristic map is the
+suspension of that of the cell of {lean}`X`
+({forward}`TauCeti.ReducedSuspension.cwComplex_map_cellEquiv_symm`). -/
 @[instance_reducible]
 def cwComplex : CWComplex (univ : Set (ReducedSuspension X x₀)) :=
   letI := relCWComplexCylinder X x₀
@@ -143,7 +153,7 @@ def cwComplex : CWComplex (univ : Set (ReducedSuspension X x₀)) :=
 attribute [instance] cwComplex
 
 /-- The cells of the reduced suspension are those of the point together with those of the
-cylinder on `X` relative to its basepoint. -/
+cylinder on {lean}`X` relative to its basepoint. -/
 private def pushoutCellEquiv (n : ℕ) :
     letI := relCWComplexCylinder X x₀
     cell (univ : Set (ReducedSuspension X x₀)) n ≃
@@ -152,8 +162,8 @@ private def pushoutCellEquiv (n : ℕ) :
   isPushout_cylinder.cwComplexOfMapsToSkeletonLTCellEquiv
     (mem_skeletonLT_univ_of_mem_cellFrontier _) n
 
-/-- The `(n + 1)`-cells of the cylinder on `X` relative to its basepoint are the `n`-cells of `X`
-other than the basepoint. -/
+/-- The $`(n + 1)`-cells of the cylinder on {lean}`X` relative to its basepoint are the
+{lean}`n`-cells of {lean}`X` other than the basepoint. -/
 private def cylinderCellEquiv (n : ℕ) :
     letI := relCWComplexCylinder X x₀
     cell (univ ×ˢ univ : Set (X × I)) (n + 1) ≃ {c : cell (univ : Set X) n // x₀ ∉ openCell n c} :=
@@ -162,17 +172,17 @@ private def cylinderCellEquiv (n : ℕ) :
       (Equiv.subtypeEquivRight fun c ↦ not_congr (mem_singletonSubcomplex_I hx₀.out c)))
 
 variable (X x₀) in
-/-- **The cells of the reduced suspension.** The `(n + 1)`-cells of `ΣX` are the `n`-cells of
-`X` whose open cell does not contain the basepoint, that is, all `n`-cells of `X` except the
-`0`-cell at the basepoint. -/
+/-- *The cells of the reduced suspension.* The $`(n + 1)`-cells of $`\Sigma X` are the
+{lean}`n`-cells of {lean}`X` whose open cell does not contain the basepoint, that is, all
+{lean}`n`-cells of {lean}`X` except the $`0`-cell at the basepoint. -/
 def cellEquiv (n : ℕ) :
     cell (univ : Set (ReducedSuspension X x₀)) (n + 1) ≃
       {c : cell (univ : Set X) n // x₀ ∉ openCell n c} :=
   letI := relCWComplexCylinder X x₀
   ((pushoutCellEquiv (n + 1)).trans (Equiv.emptySum _ _)).trans (cylinderCellEquiv n)
 
-/-- The cell of `X` underlying the cell of the relative cylinder over an `n`-cell `c` of `X` is
-`c`. -/
+/-- The cell of {lean}`X` underlying the cell of the relative cylinder over an {lean}`n`-cell
+{lean}`c` of {lean}`X` is {lean}`c`. -/
 private theorem coe_relCWComplexCellEquiv_cylinderCellEquiv_symm {n : ℕ}
     (c : {c : cell (univ : Set X) n // x₀ ∉ openCell n c}) :
     ((baseSubcomplex X x₀).relCWComplexCellEquiv n
@@ -181,8 +191,8 @@ private theorem coe_relCWComplexCellEquiv_cylinderCellEquiv_symm {n : ℕ}
   simp [cylinderCellEquiv]
 
 /-- On the closed unit ball, the characteristic map of the cell of the reduced suspension over an
-`n`-cell `c` of `X` is that of the cell of the relative cylinder over `c`, followed by the
-projection onto the reduced suspension. -/
+{lean}`n`-cell {lean}`c` of {lean}`X` is that of the cell of the relative cylinder over {lean}`c`,
+followed by the projection onto the reduced suspension. -/
 private theorem cwComplex_map_cellEquiv_symm_eq {n : ℕ}
     (c : {c : cell (univ : Set X) n // x₀ ∉ openCell n c}) {y : Fin (n + 1) → ℝ}
     (hy : y ∈ closedBall (0 : Fin (n + 1) → ℝ) 1) :
@@ -193,9 +203,10 @@ private theorem cwComplex_map_cellEquiv_symm_eq {n : ℕ}
   isPushout_cylinder.cwComplexOfMapsToSkeletonLT_map_inr
     (mem_skeletonLT_univ_of_mem_cellFrontier _) (n + 1) ((cylinderCellEquiv n).symm c) ⟨y, hy⟩
 
-/-- **The cells of the reduced suspension are suspensions.** The characteristic map of the
-`(n + 1)`-cell of `ΣX` over an `n`-cell `c` of `X` with characteristic map `φ` sends `x` to
-`[φ (Fin.init x), (x (Fin.last n) + 1) / 2]`. -/
+/-- *The cells of the reduced suspension are suspensions.* The characteristic map of the
+$`(n + 1)`-cell of $`\Sigma X` over an {lean}`n`-cell {lean}`c` of {lean}`X` with characteristic map
+$`\varphi` sends {lean}`x` to $`[\varphi(\operatorname{init}(x)), (x_n + 1) / 2]`, where
+$`\operatorname{init}(x)` is {lean}`Fin.init x.val`. -/
 @[simp]
 theorem cwComplex_map_cellEquiv_symm {n : ℕ}
     (c : {c : cell (univ : Set X) n // x₀ ∉ openCell n c})
@@ -207,8 +218,8 @@ theorem cwComplex_map_cellEquiv_symm {n : ℕ}
     (baseSubcomplex X x₀) (baseSubcomplex X x₀).relCWComplex,
     RelCWComplex.Subcomplex.map_relCWComplex, coe_relCWComplexCellEquiv_cylinderCellEquiv_symm]
 
-/-- The open cell of the reduced suspension over an `n`-cell of `X` is the image of the product of
-its open cell with the open interval `(0, 1)`. -/
+/-- The open cell of the reduced suspension over an {lean}`n`-cell of {lean}`X` is the image of the
+product of its open cell with the open interval $`(0, 1)`. -/
 @[simp]
 theorem cwComplex_openCell_cellEquiv_symm {n : ℕ}
     (c : {c : cell (univ : Set X) n // x₀ ∉ openCell n c}) :
@@ -219,8 +230,8 @@ theorem cwComplex_openCell_cellEquiv_symm {n : ℕ}
       (baseSubcomplex X x₀) (baseSubcomplex X x₀).relCWComplex, openCell, openCell, image_image]
   exact image_congr fun y hy ↦ cwComplex_map_cellEquiv_symm_eq c (ball_subset_closedBall hy)
 
-/-- The closed cell of the reduced suspension over an `n`-cell of `X` is the image of the product
-of its closed cell with the interval. -/
+/-- The closed cell of the reduced suspension over an {lean}`n`-cell of {lean}`X` is the image of
+the product of its closed cell with the interval. -/
 @[simp]
 theorem cwComplex_closedCell_cellEquiv_symm {n : ℕ}
     (c : {c : cell (univ : Set X) n // x₀ ∉ openCell n c}) :
@@ -232,7 +243,7 @@ theorem cwComplex_closedCell_cellEquiv_symm {n : ℕ}
     image_image]
   exact image_congr fun y hy ↦ cwComplex_map_cellEquiv_symm_eq c hy
 
-/-- **The only `0`-cell of the reduced suspension is the basepoint.** -/
+/-- *The only $`0`-cell of the reduced suspension is the basepoint.* -/
 @[simp]
 theorem cwComplex_map_zero (c : cell (univ : Set (ReducedSuspension X x₀)) 0) (x : Fin 0 → ℝ) :
     RelCWComplex.map 0 c x = basepoint := by
@@ -243,8 +254,8 @@ theorem cwComplex_map_zero (c : cell (univ : Set (ReducedSuspension X x₀)) 0) 
       (mem_skeletonLT_univ_of_mem_cellFrontier _) 0 c x
   · exact (IsEmpty.false c).elim
 
-/-- **The reduced suspension has exactly one `0`-cell**, whose characteristic map is the basepoint
-(`TauCeti.ReducedSuspension.cwComplex_map_zero`). -/
+/-- *The reduced suspension has exactly one $`0`-cell*, whose characteristic map is the basepoint
+({name}`TauCeti.ReducedSuspension.cwComplex_map_zero`). -/
 @[instance_reducible]
 def uniqueCellZero : Unique (cell (univ : Set (ReducedSuspension X x₀)) 0) where
   default :=
@@ -254,7 +265,7 @@ def uniqueCellZero : Unique (cell (univ : Set (ReducedSuspension X x₀)) 0) whe
 
 attribute [instance] uniqueCellZero
 
-/-- **The basepoint of the reduced suspension is a `0`-cell.** -/
+/-- *The basepoint of the reduced suspension is a $`0`-cell.* -/
 theorem basepoint_mem_skeletonLT_one :
     (basepoint : ReducedSuspension X x₀) ∈ skeletonLT (univ : Set (ReducedSuspension X x₀)) 1 := by
   let c : cell (univ : Set (ReducedSuspension X x₀)) 0 := default
@@ -265,7 +276,7 @@ instance : Fact ((basepoint : ReducedSuspension X x₀) ∈
     skeletonLT (univ : Set (ReducedSuspension X x₀)) 1) :=
   ⟨basepoint_mem_skeletonLT_one⟩
 
-/-- The reduced suspension of a finite CW complex based at a `0`-cell is a finite CW complex. -/
+/-- The reduced suspension of a finite CW complex based at a $`0`-cell is a finite CW complex. -/
 instance finite_cwComplex [RelCWComplex.Finite (univ : Set X)] :
     RelCWComplex.Finite (univ : Set (ReducedSuspension X x₀)) := by
   let := relCWComplexCylinder X x₀

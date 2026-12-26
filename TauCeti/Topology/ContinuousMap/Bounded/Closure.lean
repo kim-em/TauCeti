@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded continuous functions on the closure of a set
 
-A bounded continuous function on `closure s` is controlled by its values on `s`, which is dense in
-`closure s`. So the uniform distance of two such functions is at most any bound on their pointwise
-distances on `s` (`BoundedContinuousFunction.dist_le_of_forall_mem`).
+A bounded continuous function on $`\operatorname{closure}(s)` is controlled by its values on $`s`,
+which is dense in $`\operatorname{closure}(s)`. So the uniform distance of two such functions is at
+most any bound on their pointwise distances on $`s`
+({forward}`BoundedContinuousFunction.dist_le_of_forall_mem`).
 
-Conversely, a function Hölder with a positive exponent on a bounded set `s` of a pseudometric
+Conversely, a function Hölder with a positive exponent on a bounded set $`s` of a pseudometric
 space, with values in a complete metric space, extends to a bounded continuous function on
-`closure s` with the same Hölder constant and exponent
-(`HolderOnWith.exists_holderWith_boundedContinuousFunction`). The extension is Mathlib's
-`extendFrom s f` (`HolderOnWith.extendFrom_closure`), and the Hölder bound on the bounded set
-`closure s` bounds it.
+$`\operatorname{closure}(s)` with the same Hölder constant and exponent
+({forward}`HolderOnWith.exists_holderWith_boundedContinuousFunction`). The extension is Mathlib's
+$`\operatorname{extendFrom}(s, f)` ({name}`HolderOnWith.extendFrom_closure`), and the Hölder bound
+on the bounded set $`\operatorname{closure}(s)` bounds it.
 -/
 
 public section
@@ -28,8 +32,8 @@ public section
 open Set Filter
 open scoped BoundedContinuousFunction NNReal Topology
 
-/-- Two bounded continuous functions on `closure s` whose values at each point of `s` are within
-`c` of each other are within `c` of each other in the uniform distance. -/
+/-- Two bounded continuous functions on {lean}`closure s` whose values at each point of {lean}`s`
+are within {lean}`c` of each other are within {lean}`c` of each other in the uniform distance. -/
 theorem BoundedContinuousFunction.dist_le_of_forall_mem {X β : Type*} [TopologicalSpace X]
     [PseudoMetricSpace β] {s : Set X} (f g : closure s →ᵇ β) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x (hx : x ∈ s), dist (f ⟨x, subset_closure hx⟩) (g ⟨x, subset_closure hx⟩) ≤ c) :
@@ -43,10 +47,10 @@ theorem BoundedContinuousFunction.dist_le_of_forall_mem {X β : Type*} [Topologi
     fun y hy => h y hy
   exact closure_minimal hsC hC (hd x)
 
-/-- **Hölder functions on a bounded set extend to bounded continuous functions on its closure.**
-A function `α`-Hölder with constant `C` on a bounded set `s`, `α > 0`, with values in a complete
-metric space, agrees on `s` with a bounded continuous function on `closure s` that is `α`-Hölder
-with constant `C`. -/
+/-- *Hölder functions on a bounded set extend to bounded continuous functions on its closure.* A
+function $`\alpha`-Hölder with constant {lean}`C` on a bounded set {lean}`s`, $`\alpha > 0`, with
+values in a complete metric space, agrees on {lean}`s` with a bounded continuous function on
+{lean}`closure s` that is $`\alpha`-Hölder with constant {lean}`C`. -/
 theorem HolderOnWith.exists_holderWith_boundedContinuousFunction {X Y : Type*}
     [PseudoMetricSpace X] [MetricSpace Y] [CompleteSpace Y] {C r : ℝ≥0} {f : X → Y} {s : Set X}
     (hf : HolderOnWith C r f s) (hr : 0 < r) (hs : Bornology.IsBounded s) :

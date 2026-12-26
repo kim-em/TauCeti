@@ -9,48 +9,55 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Transvection.Basic
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
 public import TauCeti.Topology.Algebra.QuadraticForm.Continuity
 import Mathlib.Topology.Bornology.BoundedOperation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and unboundedness of Eichler transvections
 
-For continuous families of an isotropic vector `u` and an orthogonal parameter `w`, the Eichler
-transvection `E_{u,w}` varies continuously in the canonical topology on linear automorphisms. The
+For continuous families of an isotropic vector $`u` and an orthogonal parameter $`w`, the Eichler
+transvection $`E_{u,w}` varies continuously in the canonical topology on linear automorphisms. The
 forward endomorphisms are continuous directly from the explicit transvection formula. Their
-inverses vary continuously because `E_{u,w}⁻¹ = E_{u,-w}`.
+inverses vary continuously because $`E_{u,w}^{-1} = E_{u,-w}`.
 
-For fixed `u`, this continuity descends through the quotient topology on `u⊥ / K ∙ u`. Thus the
-additive homomorphism `QuadraticMap.transvectionHom Q hu` is a continuous homomorphism into the
-special orthogonal group.
+For fixed $`u`, this continuity descends through the quotient topology on $`u\bot / K \cdot u`. Thus
+the additive homomorphism {name}`QuadraticMap.transvectionHom` of $`Q` (for an isotropic $`u`) is a
+continuous homomorphism into the special orthogonal group.
 
-Over a nontrivially normed field, such as `ℝ` or `ℚ_p`, a nonzero parameter class `w` gives a
-one-parameter family `t ↦ E_{u,t w}` that leaves every compact set of linear automorphisms, since a
-suitable matrix coefficient of `E_{u,t w}` is an affine function of `t` with nonzero slope.
-Consequently, the Eichler root subgroup of `u` is compact exactly when its parameter space
-`u^⊥ / K ∙ u` is trivial. For a nonzero isotropic vector of a nondegenerate form
-that parameter space has dimension `dim V - 2`, so the root subgroups are noncompact exactly in
-dimension at least three. In dimension two they are trivial, and noncompactness of an isotropic
+Over a nontrivially normed field, such as $`\mathbb{R}` or $`\mathbb{Q}_p`, a nonzero parameter
+class $`w` gives a one-parameter family $`t \mapsto E_{u,t w}` that leaves every compact set of
+linear automorphisms, since a suitable matrix coefficient of $`E_{u,t w}` is an affine function of
+$`t` with nonzero slope. Consequently, the Eichler root subgroup of $`u` is compact exactly when its
+parameter space $`u^\perp / K \cdot u` is trivial. For a nonzero isotropic vector of a nondegenerate
+form that parameter space has dimension $`\dim V - 2`, so the root subgroups are noncompact exactly
+in dimension at least three. In dimension two they are trivial, and noncompactness of an isotropic
 orthogonal group is witnessed by the split torus instead
-(`TauCeti.QuadraticMap.not_isCompact_orthogonalGroup`).
+({name (scope := "TauCeti.Topology.Algebra.QuadraticForm.OrthogonalGroup.Compact.Basic")}`TauCeti.QuadraticMap.not_isCompact_orthogonalGroup`).
 
 ## Main results
 
-* `QuadraticMap.continuous_transvection` proves continuity for families in both parameters.
-* `QuadraticMap.continuous_transvectionHom` proves continuity of the quotient homomorphism.
-* `QuadraticMap.tendsto_transvection_smul_cobounded_cocompact`: the family `t ↦ E_{u,t w}`
-  leaves every compact set of linear automorphisms when `w ∉ K ∙ u`.
-* `QuadraticMap.tendsto_transvectionHom_smul_cobounded_cocompact`: the same for the root-subgroup
-  homomorphism along a nonzero parameter class.
-* `QuadraticMap.isCompact_range_transvectionHom_iff`: the root subgroup is compact exactly when its
-  parameter space is trivial.
-* `QuadraticMap.isCompact_range_transvectionHom_iff_finrank_le_two`: for a nonzero isotropic
-  vector of a nondegenerate form, the root subgroup is compact exactly when `dim V ≤ 2`.
+* {forward}`QuadraticMap.continuous_transvection` proves continuity for families in both parameters.
+* {forward}`QuadraticMap.continuous_transvectionHom` proves continuity of the quotient homomorphism.
+* {forward}`QuadraticMap.tendsto_transvection_smul_cobounded_cocompact`: the family
+  $`t \mapsto E_{u,t w}` leaves every compact set of linear automorphisms when
+  $`w \notin K \cdot u`.
+* {forward}`QuadraticMap.tendsto_transvectionHom_smul_cobounded_cocompact`: the same for the
+  root-subgroup homomorphism along a nonzero parameter class.
+* {forward}`QuadraticMap.isCompact_range_transvectionHom_iff`: the root subgroup is compact exactly
+  when its parameter space is trivial.
+* {forward}`QuadraticMap.isCompact_range_transvectionHom_iff_finrank_le_two`: for a nonzero
+  isotropic vector of a nondegenerate form, the root subgroup is compact exactly when
+  $`\dim V \le 2`.
 
 ## References
 
-* M. Eichler, *Quadratische Formen und orthogonale Gruppen*, Springer (1952).
-* `CliffordAlgebra.continuous_lipschitzVectorAction_toLinearMap`, for the finite-basis
-  endomorphism-continuity argument factored through `Module.Basis.continuous_iff_apply`.
-* `CliffordAlgebra.continuous_transvectionLiftHom`, for the quotient-descent argument.
+* M. Eichler, _Quadratische Formen und orthogonale Gruppen_, Springer (1952).
+* {name (scope := "TauCeti.Topology.Algebra.CliffordAlgebra.Lipschitz.Action")}`CliffordAlgebra.continuous_lipschitzVectorAction_toLinearMap`,
+  for the finite-basis endomorphism-continuity argument factored through
+  {name}`Module.Basis.continuous_iff_apply`.
+* {name (scope := "TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Transvection")}`CliffordAlgebra.continuous_transvectionLiftHom`,
+  for the quotient-descent argument.
 -/
 
 public section
@@ -109,7 +116,8 @@ theorem continuous_transvection {X : Type w} [TopologicalSpace X] (u w : X → V
     funext x
     exact congrArg LinearEquiv.toLinearMap (transvection_neg (hu x) (huw x)).symm
 
-/-- The canonical homomorphism from `u⊥ / K ∙ u` to the special orthogonal group is continuous. -/
+/-- The canonical homomorphism from $`u\bot / K \cdot u` to the special orthogonal group is
+continuous. -/
 @[fun_prop]
 theorem continuous_transvectionHom {u : V} (hu : Q u = 0) :
     Continuous (transvectionHom Q hu) := by
@@ -133,11 +141,13 @@ section NontriviallyNormedField
 variable {K : Type u} [NontriviallyNormedField K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {u w : V}
 
-/-- **Eichler transvections are unbounded.** For an isotropic vector `u` outside the polar radical
-and a vector `w` orthogonal to `u` but not a multiple of it, the Eichler transvections `E_{u,t w}`
-eventually leave every compact set of linear automorphisms as `t` tends to infinity in `K`.
-The field is nontrivially normed so that `cobounded K` is a nontrivial filter: over a trivially
-normed field it is `⊥` and the statement would hold vacuously. -/
+/-- *Eichler transvections are unbounded.* For an isotropic vector {lean}`u` outside the polar
+radical and a vector {lean}`w` orthogonal to {lean}`u` but not a multiple of it, the Eichler
+transvections $`E_{u,t w}` eventually leave every compact set of linear automorphisms as $`t` tends
+to infinity in {lean}`K`. The field is nontrivially normed so that {lean}`cobounded K` is a
+nontrivial filter: over a trivially normed field it is {lean}`(⊥ : Filter K)` and the statement
+would hold vacuously.
+-/
 theorem tendsto_transvection_smul_cobounded_cocompact (hu : Q u = 0) (huw : polar Q u w = 0)
     (hpolar : Q.polarBilin u ≠ 0) (hw : w ∉ K ∙ u) :
     Tendsto (fun t : K ↦ transvection Q hu (w := t • w)
@@ -163,9 +173,9 @@ theorem tendsto_transvection_smul_cobounded_cocompact (hu : Q u = 0) (huw : pola
     Metric.cobounded_le_cocompact).congr fun t ↦ ?_
   simp [hφE]
 
-/-- **Eichler root subgroups are unbounded.** Along a nonzero class `q` in the parameter space
-`u^⊥ / K ∙ u` of an isotropic vector outside the polar radical, the Eichler transvections
-`t ↦ E_{u, t q}` eventually leave every compact subset of the special orthogonal group. -/
+/-- *Eichler root subgroups are unbounded.* Along a nonzero class {lean}`q` in the parameter space
+$`u^\perp / K \cdot u` of an isotropic vector outside the polar radical, the Eichler transvections
+$`t \mapsto E_{u, t q}` eventually leave every compact subset of the special orthogonal group. -/
 theorem tendsto_transvectionHom_smul_cobounded_cocompact (hu : Q u = 0)
     (hpolar : Q.polarBilin u ≠ 0)
     {q : LinearMap.ker (Q.polarBilin u) ⧸
@@ -185,9 +195,9 @@ theorem tendsto_transvectionHom_smul_cobounded_cocompact (hu : Q u = 0)
   rw [Function.comp_apply, ← Submodule.Quotient.mk_smul]
   exact (coe_transvectionHom_mk hu _).symm
 
-/-- **Compactness of an Eichler root subgroup.** For an isotropic vector `u` outside the polar
-radical, the image of the root-subgroup homomorphism `u^⊥ / K ∙ u → SO(Q)` is compact exactly when
-the parameter space `u^⊥ / K ∙ u` is trivial. -/
+/-- *Compactness of an Eichler root subgroup.* For an isotropic vector {lean}`u` outside the polar
+radical, the image of the root-subgroup homomorphism $`u^\perp / K \cdot u \to \operatorname{SO}(Q)`
+is compact exactly when the parameter space $`u^\perp / K \cdot u` is trivial. -/
 theorem isCompact_range_transvectionHom_iff (hu : Q u = 0) (hpolar : Q.polarBilin u ≠ 0) :
     IsCompact (Set.range (transvectionHom Q hu)) ↔
       Subsingleton (LinearMap.ker (Q.polarBilin u) ⧸
@@ -202,9 +212,10 @@ theorem isCompact_range_transvectionHom_iff (hu : Q u = 0) (hpolar : Q.polarBili
       hcpt.compl_mem_cocompact).exists
   exact ht ⟨t • q, rfl⟩
 
-/-- **Eichler root subgroups are noncompact from dimension three on.** For a nonzero isotropic
-vector `u` of a nondegenerate quadratic form on a finite-dimensional space, the Eichler root
-subgroup of `u` in `SO(Q)` is compact exactly when `dim V ≤ 2`, where it is trivial. -/
+/-- *Eichler root subgroups are noncompact from dimension three on.* For a nonzero isotropic vector
+{lean}`u` of a nondegenerate quadratic form on a finite-dimensional space, the Eichler root subgroup
+of {lean}`u` in $`\operatorname{SO}(Q)` is compact exactly when $`\dim V \le 2`, where it is
+trivial. -/
 theorem isCompact_range_transvectionHom_iff_finrank_le_two [FiniteDimensional K V]
     (hQ : Q.Nondegenerate) (hu : Q u = 0) (hu₀ : u ≠ 0) :
     IsCompact (Set.range (transvectionHom Q hu)) ↔ Module.finrank K V ≤ 2 := by

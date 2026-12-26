@@ -10,46 +10,56 @@ public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 import TauCeti.LinearAlgebra.UnitaryGroup
 import TauCeti.Topology.Compactification.OnePoint.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The antipodal map of the projective line and the rotation group `PSU(2)`
+# The antipodal map of the projective line and the rotation group $`\operatorname{PSU}(2)`
 
-On the projective line `OnePoint 𝕜` over `𝕜 = ℝ` or `ℂ`, the *antipodal map*
-`OnePoint.antipode` is `z ↦ -1 / conj z`, exchanging `0` and `∞`. It is an involution without fixed
-points (`OnePoint.antipode_antipode`, `OnePoint.antipode_ne_self`). Classically, in homogeneous
-coordinates it sends the line through `(v₀, v₁)` to the line through `(-conj v₁, conj v₀)`, its
-orthogonal complement in `𝕜²`; and for `𝕜 = ℂ`, under stereographic projection of the unit sphere
-of `ℝ³`, it is the antipodal map `x ↦ -x` of the round sphere. These descriptions motivate the
-name and are not used below.
+On the projective line {forward_lean}`OnePoint 𝕜` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`,
+the _antipodal map_ {forward}`OnePoint.antipode` is $`z \mapsto -1 / \operatorname{conj}(z)`,
+exchanging $`0` and $`\infty`. It is an involution without fixed points
+({forward}`OnePoint.antipode_antipode`, {forward}`OnePoint.antipode_ne_self`). Classically, in
+homogeneous coordinates it sends the line through $`(v_0, v_1)` to the line through
+$`(-\operatorname{conj}(v_1), \operatorname{conj}(v_0))`, its orthogonal complement in
+$`\mathbb{k}^2`; and for $`\mathbb{k} = \mathbb{C}`, under stereographic projection of the unit
+sphere of $`\mathbb{R}^3`, it is the antipodal map $`x \mapsto -x` of the round sphere. These
+descriptions motivate the name and are not used below.
 
-The main result characterizes the projective special unitary group `PSU(2)`, the range of
-`Matrix.specialUnitaryGroup.toPSL`, inside `PSL(2, 𝕜)`: a Möbius transformation lies in `PSU(2)`
-exactly when it commutes with the antipodal map
-(`Matrix.ProjectiveSpecialLinearGroup.mem_range_toPSL_iff_forall_smul_antipode`). For instance
-the rotation `z ↦ e^{iθ} z`, the class of `diag (e^{iθ/2}, e^{-iθ/2})`, lies in `PSU(2)`. The
-dilation `z ↦ 2 z` fixes `0` and `∞` but does not: it sends `-1 = antipode 1` to `-2`, while
-`antipode 2 = -1 / 2`.
+The main result characterizes the projective special unitary group $`\operatorname{PSU}(2)`, the
+range of {name}`Matrix.specialUnitaryGroup.toPSL`, inside $`\operatorname{PSL}(2, \mathbb{k})`: a
+Möbius transformation lies in $`\operatorname{PSU}(2)` exactly when it commutes with the antipodal
+map ({forward}`Matrix.ProjectiveSpecialLinearGroup.mem_range_toPSL_iff_forall_smul_antipode`). For
+instance the rotation $`z \mapsto e^{i\theta} z`, the class of
+$`\operatorname{diag}(e^{i\theta/2}, e^{-i\theta/2})`, lies in $`\operatorname{PSU}(2)`. The
+dilation $`z \mapsto 2 z` fixes $`0` and $`\infty` but does not: it sends
+$`-1 = \operatorname{antipode}(1)` to $`-2`, while $`\operatorname{antipode}(2) = -1 / 2`.
 
-The proof writes the antipodal map as the Möbius transformation `z ↦ -1 / z` of the matrix
-`S = !![0, -1; 1, 0]` composed with complex conjugation, which conjugates the Möbius action by
-conjugating matrix entries (`OnePoint.map_smul`). If the class of `A ∈ SL(2, 𝕜)` commutes with
-the antipodal map, then `(A S)⁻¹ S conj(A)` fixes every point of the projective line, so it is a
-scalar matrix (`TauCeti.mem_center_of_smul_zero_one_infty_eq_self`). Comparing entries, `Aᴴ A`
-is then a scalar matrix, and `A` is unitary because its determinant is one
-(`Matrix.mem_unitaryGroup_of_star_mul_self_eq_scalar`).
+The proof writes the antipodal map as the Möbius transformation $`z \mapsto -1 / z` of the matrix
+{forward_lean}`S = !![0, -1; 1, 0]` composed with complex conjugation, which conjugates the Möbius
+action by conjugating matrix entries ({name}`OnePoint.map_smul`). If the class of
+$`A \in \operatorname{SL}(2, \mathbb{k})` commutes with the antipodal map, then
+$`(A S)^{-1} S \operatorname{conj}(A)` fixes every point of the projective line, so it is a scalar
+matrix ({name}`TauCeti.mem_center_of_smul_zero_one_infty_eq_self`). Comparing entries,
+$`A^{\mathsf{H}} A` is then a scalar matrix, and $`A` is unitary because its determinant is one
+({name}`Matrix.mem_unitaryGroup_of_star_mul_self_eq_scalar`).
 
 ## Main declarations
 
-* `OnePoint.antipode`: the antipodal map `z ↦ -1 / conj z` of the projective line.
-* `OnePoint.antipode_antipode`, `OnePoint.antipode_ne_self`: it is a fixed-point-free involution.
-* `Matrix.specialUnitaryGroup.toPSL_smul_antipode`: special unitary Möbius transformations
+* {forward}`OnePoint.antipode`: the antipodal map $`z \mapsto -1 / \operatorname{conj}(z)` of the
+  projective line.
+* {forward}`OnePoint.antipode_antipode`, {forward}`OnePoint.antipode_ne_self`: it is a
+  fixed-point-free involution.
+* {forward}`Matrix.specialUnitaryGroup.toPSL_smul_antipode`: special unitary Möbius transformations
   commute with it.
-* `Matrix.ProjectiveSpecialLinearGroup.mem_range_toPSL_iff_forall_smul_antipode`: the elements of
-  `PSL(2, 𝕜)` commuting with it are exactly those of `PSU(2)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.mem_range_toPSL_iff_forall_smul_antipode`: the
+  elements of $`\operatorname{PSL}(2, \mathbb{k})` commuting with it are exactly those of
+  $`\operatorname{PSU}(2)`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, Chapter 4 (complex Möbius transformations and the unitary subgroup).
 -/
 
@@ -63,9 +73,10 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [RCLike 𝕜] [DecidableEq 𝕜]
 
-/-- The antipodal map `z ↦ -1 / conj z` of the projective line over `ℝ` or `ℂ`, exchanging `0`
-and `∞`. Classically it sends a line of `𝕜²` to its orthogonal complement, and for the Riemann
-sphere it is the antipodal map of the round sphere. -/
+/-- The antipodal map $`z \mapsto -1 / \operatorname{conj}(z)` of the projective line over
+$`\mathbb{R}` or $`\mathbb{C}`, exchanging $`0` and $`\infty`. Classically it sends a line of
+$`\mathbb{k}^2` to its orthogonal complement, and for the Riemann sphere it is the antipodal map of
+the round sphere. -/
 noncomputable def antipode (x : OnePoint 𝕜) : OnePoint 𝕜 :=
   x.elim ((0 : 𝕜) : OnePoint 𝕜) fun z => if z = 0 then ∞ else ((-(starRingEnd 𝕜 z)⁻¹ : 𝕜))
 
@@ -95,7 +106,8 @@ theorem antipode_antipode (x : OnePoint 𝕜) : antipode (antipode x) = x := by
 theorem antipode_involutive : Function.Involutive (antipode (𝕜 := 𝕜)) :=
   antipode_antipode
 
-/-- The antipodal map has no fixed points: `-1 / conj z = z` would give `‖z‖ ^ 2 = -1`. -/
+/-- The antipodal map has no fixed points: $`-1 / \operatorname{conj}(z) = z` would give
+$`\|z\|^2 = -1`. -/
 theorem antipode_ne_self (x : OnePoint 𝕜) : antipode x ≠ x := by
   induction x using OnePoint.rec with
   | infty => simp
@@ -113,7 +125,7 @@ theorem antipode_ne_self (x : OnePoint 𝕜) : antipode x ≠ x := by
       norm_num at hre
       nlinarith [norm_nonneg z]
 
-/-- The matrix `!![0, -1; 1, 0]` of the Möbius transformation `z ↦ -1 / z`. -/
+/-- The matrix {lean}`!![0, -1; 1, 0]` of the Möbius transformation $`z \mapsto -1 / z`. -/
 private noncomputable def antipodeGL : GL (Fin 2) 𝕜 :=
   -- `Matrix.SpecialLinearGroup.mk` comes from mathlib4 #45242.
   SpecialLinearGroup.toGL (.mk !![0, -1; 1, 0] (by simp [det_fin_two]))
@@ -124,7 +136,7 @@ private theorem antipodeGL_apply (i j : Fin 2) :
   rw [antipodeGL, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.coe_mk]
 
 /-- The antipodal map is complex conjugation followed by the Möbius transformation
-`z ↦ -1 / z`. -/
+$`z \mapsto -1 / z`. -/
 private theorem antipode_eq_smul (x : OnePoint 𝕜) :
     antipode x = (antipodeGL : GL (Fin 2) 𝕜) • OnePoint.map (starRingEnd 𝕜) x := by
   induction x using OnePoint.rec with
@@ -142,8 +154,8 @@ namespace Matrix.specialUnitaryGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜] [DecidableEq 𝕜]
 
-/-- **Rotations commute with the antipodal map.** A special unitary matrix acts on the projective
-line by a Möbius transformation commuting with `z ↦ -1 / conj z`. -/
+/-- *Rotations commute with the antipodal map.* A special unitary matrix acts on the projective
+line by a Möbius transformation commuting with $`z \mapsto -1 / \operatorname{conj}(z)`. -/
 theorem toPSL_smul_antipode (A : specialUnitaryGroup (Fin 2) 𝕜) (x : OnePoint 𝕜) :
     toPSL A • antipode x = antipode (toPSL A • x) := by
   rw [toPSL_apply, pslMk_smul, pslMk_smul, antipode_eq_smul,
@@ -162,10 +174,12 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜] [DecidableEq 𝕜]
 
-/-- **`PSU(2)` is the group of Möbius transformations commuting with the antipodal map.** Over
-`ℝ` or `ℂ`, an element of `PSL(2, 𝕜)` lies in the range of `SU(2)` exactly when it commutes with
-`z ↦ -1 / conj z`. Classically, for the Riemann sphere these are the rotations of the round
-sphere; that identification is not proved here. -/
+/-- *$`\operatorname{PSU}(2)` is the group of Möbius transformations commuting with the antipodal
+map.* Over $`\mathbb{R}` or $`\mathbb{C}`, an element of $`\operatorname{PSL}(2, \mathbb{k})` lies
+in the range of $`\operatorname{SU}(2)` exactly when it commutes with
+$`z \mapsto -1 / \operatorname{conj}(z)`. Classically, for the Riemann sphere these are the
+rotations of the round sphere; that identification is not proved here.
+-/
 theorem mem_range_toPSL_iff_forall_smul_antipode (g : PSL(2, 𝕜)) :
     g ∈ (specialUnitaryGroup.toPSL : specialUnitaryGroup (Fin 2) 𝕜 →* _).range ↔
       ∀ x : OnePoint 𝕜, g • antipode x = antipode (g • x) := by

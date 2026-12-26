@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.Frontier
 public import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+
 /-!
 # Nesting and innermost selection for regions with disjoint frontiers
 
-If `B`, its complement, and the frontier of `C` are preconnected, disjoint frontiers
-force `B` and `C` to be disjoint, nested, or to cover the space. Noncovering rules out the
+If $`B`, its complement, and the frontier of $`C` are preconnected, disjoint frontiers
+force $`B` and $`C` to be disjoint, nested, or to cover the space. Noncovering rules out the
 last case. A finite nonempty family of sets whose complements and frontiers are preconnected,
 with pairwise disjoint frontiers and pairwise unions different from the whole space, has a
 member disjoint from all other frontiers.
@@ -23,7 +25,7 @@ frontier avoidance steps of finite sphere-cutting decompositions.
 
 ## References
 
-* Morgan–Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 15.3.
+* Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 15.3.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -36,9 +38,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {B C : Set X}
 
-/-- If the complement of `B` and the frontier of `C` are preconnected and the frontiers
-are disjoint, then `B` avoids the frontier of `C`, `C` is contained in `B`, or `B ∪ C`
-is the whole space. -/
+/-- If the complement of {lean}`B` and the frontier of {lean}`C` are preconnected and the frontiers
+are disjoint, then {lean}`B` avoids the frontier of {lean}`C`, {lean}`C` is contained in {lean}`B`,
+or $`B \cup C` is the whole space. -/
 theorem _root_.IsPreconnected.disjoint_frontier_or_subset_or_union_eq_univ_of_disjoint_frontier
     (hBout : IsPreconnected Bᶜ)
     (hboundary : IsPreconnected (frontier C))
@@ -54,8 +56,8 @@ theorem _root_.IsPreconnected.disjoint_frontier_or_subset_or_union_eq_univ_of_di
   · exact Or.inl (subset_compl_iff_disjoint_left.mp
       (houtside.trans (compl_subset_compl.mpr subset_closure)))
 
-/-- If `B`, its complement and the frontier of `C` are preconnected and the frontiers
-are disjoint, the sets are disjoint, one contains the other, or `B ∪ C` is the whole space. -/
+/-- If {lean}`B`, its complement and the frontier of {lean}`C` are preconnected and the frontiers
+are disjoint, the sets are disjoint, one contains the other, or $`B \cup C` is the whole space. -/
 theorem _root_.IsPreconnected.disjoint_or_subset_or_subset_or_union_eq_univ_of_disjoint_frontier
     (hBin : IsPreconnected B) (hBout : IsPreconnected Bᶜ)
     (hboundary : IsPreconnected (frontier C))
@@ -70,9 +72,9 @@ theorem _root_.IsPreconnected.disjoint_or_subset_or_subset_or_union_eq_univ_of_d
   · exact Or.inr (Or.inr (Or.inl hsub))
   · exact Or.inr (Or.inr (Or.inr hcover))
 
-/-- If `B`, its complement and the frontier of `C` are preconnected, the frontiers of
-`B` and `C` are disjoint and `B ∪ C` is not the whole space, then the sets are disjoint
-or one contains the other. -/
+/-- If {lean}`B`, its complement and the frontier of {lean}`C` are preconnected, the frontiers of
+{lean}`B` and {lean}`C` are disjoint and $`B \cup C` is not the whole space, then the sets are
+disjoint or one contains the other. -/
 theorem _root_.IsPreconnected.disjoint_or_subset_or_subset_of_disjoint_frontier
     (hBin : IsPreconnected B) (hBout : IsPreconnected Bᶜ)
     (hboundary : IsPreconnected (frontier C))

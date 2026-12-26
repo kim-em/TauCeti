@@ -9,37 +9,42 @@ public import TauCeti.Topology.Constructions.DoubleAlong.Basic
 public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.Analysis.Complex.ClosedAnnulus
 public import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double of the closed annulus is the torus
 
-For `0 < r₁ < r₂`, the closed annulus `r₁ ≤ ‖z‖ ≤ r₂` doubled along its two boundary circles is
-homeomorphic to the torus `Circle × Circle`. The first coordinate is the direction `z / ‖z‖`. The
-radial parameter `x = 1 - 2 (‖z‖ - r₁) / (r₂ - r₁)`, which runs from `1` on the inner circle to
-`-1` on the outer one, is sent to the point `x + √(1 - x²) I` of the upper unit semicircle on the
-first sheet and to its conjugate on the second sheet, so the two radial intervals close up to a
-circle.
+For $`0 < r_1 < r_2`, the closed annulus $`r_1 \le \|z\| \le r_2` doubled along its two boundary
+circles is homeomorphic to the torus {lean}`Circle × Circle`. The first coordinate is the direction
+$`z / \|z\|`. The radial parameter $`x = 1 - 2 (\|z\| - r_1) / (r_2 - r_1)`, which runs from $`1` on
+the inner circle to $`-1` on the outer one, is sent to the point $`x + \sqrt{1 - x^2} I` of the
+upper unit semicircle on the first sheet and to its conjugate on the second sheet, so the two radial
+intervals close up to a circle.
 
-Under this homeomorphism the sheet exchange becomes `(u, v) ↦ (u, v⁻¹)`, whose fixed set is the
-two circles `v = 1` and `v = -1`, the images of the inner and outer boundary circles.
+Under this homeomorphism the sheet exchange becomes $`(u, v) \mapsto (u, v^{-1})`, whose fixed set
+is the two circles $`v = 1` and $`v = -1`, the images of the inner and outer boundary circles.
 
 This identifies the topological Schottky double of the closed annulus; the analytic atlas on the
 double is not constructed here.
 
 ## Main declarations
 
-* `TauCeti.DoubleAlong.annulusBoundary`: the two boundary circles of the closed annulus
-  `Complex.closedAnnulus`.
-* `TauCeti.DoubleAlong.annulusDoubleHomeomorph`: the doubled annulus is `Circle × Circle`.
-* `TauCeti.DoubleAlong.annulusDoubleHomeomorph_swap`: the sheet exchange is `(u, v) ↦ (u, v⁻¹)`.
-* `TauCeti.DoubleAlong.annulusDoubleHomeomorph_image_fixed`: the fixed set is two circles.
-* `TauCeti.DoubleAlong.annulusDoubleHomeomorph_inl_snd_eq_one` and
-  `TauCeti.DoubleAlong.annulusDoubleHomeomorph_inl_snd_eq_neg_one`: the inner and outer boundary
-  circles go to the circles `v = 1` and `v = -1`.
+* {forward}`TauCeti.DoubleAlong.annulusBoundary`: the two boundary circles of the closed annulus
+  {name}`Complex.closedAnnulus`.
+* {forward}`TauCeti.DoubleAlong.annulusDoubleHomeomorph`: the doubled annulus is
+  {lean}`Circle × Circle`.
+* {forward}`TauCeti.DoubleAlong.annulusDoubleHomeomorph_swap`: the sheet exchange is
+  $`(u, v) \mapsto (u, v^{-1})`.
+* {forward}`TauCeti.DoubleAlong.annulusDoubleHomeomorph_image_fixed`: the fixed set is two circles.
+* {forward}`TauCeti.DoubleAlong.annulusDoubleHomeomorph_inl_snd_eq_one` and
+  {forward}`TauCeti.DoubleAlong.annulusDoubleHomeomorph_inl_snd_eq_neg_one`: the inner and outer
+  boundary circles go to the circles $`v = 1` and $`v = -1`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, the double of a
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, the double of a
   bordered Riemann surface.
 -/
 
@@ -62,7 +67,7 @@ variable {r₁ r₂ : ℝ}
 
 /-! ### The coordinates of the torus model -/
 
-/-- The direction `z / ‖z‖` of a point of the annulus, its first polar coordinate. -/
+/-- The direction $`z / \|z\|` of a point of the annulus, its first polar coordinate. -/
 private noncomputable def direction (h₀ : 0 < r₁) (z : closedAnnulus r₁ r₂) : Circle :=
   (closedAnnulusHomeomorph h₀ z).1
 
@@ -74,7 +79,7 @@ private theorem continuous_direction (h₀ : 0 < r₁) :
     Continuous (direction (r₂ := r₂) h₀) :=
   continuous_fst.comp (closedAnnulusHomeomorph h₀).continuous
 
-/-- The radial parameter `1 - 2 (‖z‖ - r₁) / (r₂ - r₁)`, running from `1` to `-1`. -/
+/-- The radial parameter $`1 - 2 (\|z\| - r_1) / (r_2 - r_1)`, running from $`1` to $`-1`. -/
 private noncomputable def height (z : closedAnnulus r₁ r₂) : Icc (-1 : ℝ) 1 :=
   projIcc (-1) 1 (by norm_num) (1 - 2 * (‖(z : ℂ)‖ - r₁) / (r₂ - r₁))
 
@@ -209,10 +214,10 @@ private theorem annulusDoubleMap_bijective (h₀ : 0 < r₁) (h : r₁ < r₂) :
     Bijective (annulusDoubleMap h₀ h) :=
   ⟨annulusDoubleMap_injective h₀ h, annulusDoubleMap_surjective h₀ h⟩
 
-/-- For `0 < r₁ < r₂`, the closed annulus `r₁ ≤ ‖z‖ ≤ r₂` doubled along its two boundary circles
-is the torus `Circle × Circle`. The first coordinate is the direction `z / ‖z‖`; the radial
-parameter is sent to the upper unit semicircle on the first sheet and to the lower one on the
-second. -/
+/-- For $`0 < r_1 < r_2`, the closed annulus $`r_1 \le \|z\| \le r_2` doubled along its two boundary
+circles is the torus {lean}`Circle × Circle`. The first coordinate is the direction $`z / \|z\|`;
+the radial parameter is sent to the upper unit semicircle on the first sheet and to the lower one on
+the second. -/
 noncomputable def annulusDoubleHomeomorph (h₀ : 0 < r₁) (h : r₁ < r₂) :
     DoubleAlong (annulusBoundary r₁ r₂) ≃ₜ Circle × Circle :=
   IsHomeomorph.homeomorph (annulusDoubleMap h₀ h) (isHomeomorph_iff_continuous_bijective.2
@@ -223,7 +228,7 @@ private theorem annulusDoubleHomeomorph_apply (h₀ : 0 < r₁) (h : r₁ < r₂
     annulusDoubleHomeomorph h₀ h p = annulusDoubleMap h₀ h p := by
   rw [annulusDoubleHomeomorph, IsHomeomorph.homeomorph_apply]
 
-/-- The first coordinate of the doubled annulus is the direction `z / ‖z‖`. -/
+/-- The first coordinate of the doubled annulus is the direction $`z / \|z\|`. -/
 @[simp]
 theorem coe_annulusDoubleHomeomorph_inl_fst (h₀ : 0 < r₁) (h : r₁ < r₂) (z : closedAnnulus r₁ r₂) :
     ((annulusDoubleHomeomorph h₀ h (inl _ z)).1 : ℂ) = (z : ℂ) / (‖(z : ℂ)‖ : ℂ) := by
@@ -236,8 +241,8 @@ theorem annulusDoubleHomeomorph_inr_fst (h₀ : 0 < r₁) (h : r₁ < r₂) (z :
   rw [annulusDoubleHomeomorph_apply, annulusDoubleHomeomorph_apply, annulusDoubleMap_inl,
     annulusDoubleMap_inr]
 
-/-- The radial coordinate of the first sheet is `x + √(1 - x²) I`, where
-`x = 1 - 2 (‖z‖ - r₁) / (r₂ - r₁)`. -/
+/-- The radial coordinate of the first sheet is $`x + \sqrt{1 - x^2} I`, where
+$`x = 1 - 2 (\|z\| - r_1) / (r_2 - r_1)`. -/
 theorem coe_annulusDoubleHomeomorph_inl_snd (h₀ : 0 < r₁) (h : r₁ < r₂) (z : closedAnnulus r₁ r₂) :
     ((annulusDoubleHomeomorph h₀ h (inl _ z)).2 : ℂ) =
       ((1 - 2 * (‖(z : ℂ)‖ - r₁) / (r₂ - r₁) : ℝ) : ℂ) +
@@ -251,7 +256,7 @@ theorem annulusDoubleHomeomorph_inr_snd (h₀ : 0 < r₁) (h : r₁ < r₂) (z :
   rw [annulusDoubleHomeomorph_apply, annulusDoubleHomeomorph_apply, annulusDoubleMap_inl,
     annulusDoubleMap_inr]
 
-/-- The sheet exchange of the doubled annulus is the reflection `(u, v) ↦ (u, v⁻¹)` of the
+/-- The sheet exchange of the doubled annulus is the reflection $`(u, v) \mapsto (u, v^{-1})` of the
 torus. -/
 @[simp]
 theorem annulusDoubleHomeomorph_swap (h₀ : 0 < r₁) (h : r₁ < r₂)
@@ -268,7 +273,7 @@ theorem annulusDoubleHomeomorph_swap (h₀ : 0 < r₁) (h : r₁ < r₂)
     exact Prod.ext (annulusDoubleHomeomorph_inr_fst h₀ h z).symm
       (by rw [annulusDoubleHomeomorph_inr_snd, inv_inv])
 
-/-- The fixed set of the sheet exchange is carried onto the two circles `v = 1` and `v = -1` of
+/-- The fixed set of the sheet exchange is carried onto the two circles $`v = 1` and $`v = -1` of
 the torus, the images of the inner and outer boundary circles. -/
 theorem annulusDoubleHomeomorph_image_fixed (h₀ : 0 < r₁) (h : r₁ < r₂) :
     annulusDoubleHomeomorph h₀ h '' {p | swap (annulusBoundary r₁ r₂) p = p} =
@@ -281,7 +286,7 @@ theorem annulusDoubleHomeomorph_image_fixed (h₀ : 0 < r₁) (h : r₁ < r₂) 
   simp only [true_and]
   exact Circle.inv_eq_self_iff _
 
-/-- A point of the inner boundary circle on the first sheet is sent to the circle `v = 1`. -/
+/-- A point of the inner boundary circle on the first sheet is sent to the circle $`v = 1`. -/
 theorem annulusDoubleHomeomorph_inl_snd_eq_one (h₀ : 0 < r₁) (h : r₁ < r₂)
     {z : closedAnnulus r₁ r₂} (hz : ‖(z : ℂ)‖ = r₁) :
     (annulusDoubleHomeomorph h₀ h (inl _ z)).2 = 1 := by
@@ -289,7 +294,7 @@ theorem annulusDoubleHomeomorph_inl_snd_eq_one (h₀ : 0 < r₁) (h : r₁ < r�
   rw [coe_annulusDoubleHomeomorph_inl_snd, hz]
   simp
 
-/-- A point of the outer boundary circle on the first sheet is sent to the circle `v = -1`. -/
+/-- A point of the outer boundary circle on the first sheet is sent to the circle $`v = -1`. -/
 theorem annulusDoubleHomeomorph_inl_snd_eq_neg_one (h₀ : 0 < r₁) (h : r₁ < r₂)
     {z : closedAnnulus r₁ r₂} (hz : ‖(z : ℂ)‖ = r₂) :
     (annulusDoubleHomeomorph h₀ h (inl _ z)).2 = -1 := by

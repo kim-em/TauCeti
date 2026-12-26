@@ -9,45 +9,51 @@ public import Mathlib.Algebra.Algebra.Prod
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.Topology.Algebra.PointTopology.Group
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with values in a product of coefficient rings
 
-Let `H` be a bialgebra over `k` and `R₁`, `R₂` commutative topological `k`-algebras. An algebra
-map `H → R₁ × R₂` is the same as a pair of algebra maps `H → R₁` and `H → R₂` (Mathlib's
-`AlgHom.prodEquiv`). This file shows that this identification is an isomorphism of topological
-monoids for the convolution product and the point topology:
-`WithConv (H →ₐ[k] R₁ × R₂) ≃ₜ* WithConv (H →ₐ[k] R₁) × WithConv (H →ₐ[k] R₂)`. For a Hopf
-algebra `H` it is an isomorphism of topological groups, the statement `G(R₁ × R₂) = G(R₁) × G(R₂)`
-for the affine group scheme `G = Spec H`.
+Let $`H` be a bialgebra over $`k` and $`R_1`, $`R_2` commutative topological $`k`-algebras. An
+algebra map $`H \to R_1 \times R_2` is the same as a pair of algebra maps $`H \to R_1` and
+$`H \to R_2` (Mathlib's {name}`AlgHom.prodEquiv`). This file shows that this identification is an
+isomorphism of topological monoids for the convolution product and the point topology: an
+isomorphism of topological monoids from $`\operatorname{WithConv}(H \to R_1 \times R_2)` to
+$`\operatorname{WithConv}(H \to R_1) \times \operatorname{WithConv}(H \to R_2)` (all maps being
+$`k`-algebra maps). For a Hopf algebra $`H` it is an isomorphism of topological groups, the
+statement $`G(R_1 \times R_2) = G(R_1) \times G(R_2)` for the affine group scheme
+$`G = \operatorname{Spec} H`.
 
 The forward map is the pair of coefficient changes along the two projections, so it is
-multiplicative because `AlgHom.mapValue` is. Its continuity is that of the projections, and the
-inverse is continuous because each value of the paired point is the pair of values.
+multiplicative because {name}`AlgHom.mapValue` is. Its continuity is that of the projections, and
+the inverse is continuous because each value of the paired point is the pair of values.
 
-The same holds for an arbitrary product `∀ i, R i` of coefficient algebras: the identification
-`AlgHom.piValueMulEquiv` is an isomorphism of topological monoids, and so is the combined
-identification for a product `(∀ i, A i) × B`. Together with the isomorphism of topological monoids
-of points induced by an isomorphism of topological coefficient algebras
-(`ContinuousAlgEquiv.mapValueContinuousMulEquiv`), these transport a decomposition of a coefficient
-ring into a product to the points.
+The same holds for an arbitrary product $`\prod_i R_i` of coefficient algebras: the identification
+{name}`AlgHom.piValueMulEquiv` is an isomorphism of topological monoids, and so is the combined
+identification for a product $`(\prod_i A_i) \times B`. Together with the isomorphism of topological
+monoids of points induced by an isomorphism of topological coefficient algebras
+({name}`ContinuousAlgEquiv.mapValueContinuousMulEquiv`), these transport a decomposition of a
+coefficient ring into a product to the points.
 
-This is how the points of an algebraic group over the adele ring `𝔸_K = K_∞ × 𝔸_{K,f}` split into
-archimedean and finite components, and those over the finite adeles into the components at a finite
-set of places and the components away from it.
+This is how the points of an algebraic group over the adele ring
+$`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_{K,f}` split into archimedean and finite components,
+and those over the finite adeles into the components at a finite set of places and the components
+away from it.
 
 ## Main declarations
 
-* `TauCeti.PointTopology.prodContinuousMulEquiv`: points with values in `R₁ × R₂` are pairs of
-  points, as topological monoids.
-* `TauCeti.PointTopology.piContinuousMulEquiv`: points with values in `∀ i, R i` are families of
-  points, as topological monoids.
-* `TauCeti.PointTopology.piProdContinuousMulEquiv`: points with values in `(∀ i, A i) × B` are
-  pairs of a family of points and a point, as topological monoids.
+* {forward}`TauCeti.PointTopology.prodContinuousMulEquiv`: points with values in $`R_1 \times R_2`
+  are pairs of points, as topological monoids.
+* {forward}`TauCeti.PointTopology.piContinuousMulEquiv`: points with values in $`\prod_i R_i` are
+  families of points, as topological monoids.
+* {forward}`TauCeti.PointTopology.piProdContinuousMulEquiv`: points with values in
+  $`(\prod_i A_i) \times B` are pairs of a family of points and a point, as topological monoids.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Prop. 2.1, p. 2, and the map (3.6.2) in the proof of Thm. 3.6, p. 7.
 -/
 
@@ -62,10 +68,11 @@ variable {k H R₁ R₂ : Type*} [CommSemiring k] [Semiring H] [Bialgebra k H]
   [CommSemiring R₂] [Algebra k R₂] [TopologicalSpace R₂]
 
 variable (k H R₁ R₂) in
-/-- Points with values in a product `R₁ × R₂` of coefficient algebras are pairs of points, as
-topological monoids for the convolution product and the point topology: a point is sent to its
-images under the two projections, and a pair of points `(x, y)` to the point `h ↦ (x h, y h)`.
-For a Hopf algebra `H` this is the isomorphism of topological groups `G(R₁ × R₂) ≃ G(R₁) × G(R₂)`.
+/-- Points with values in a product $`R_1 \times R_2` of coefficient algebras are pairs of points,
+as topological monoids for the convolution product and the point topology: a point is sent to its
+images under the two projections, and a pair of points $`(x, y)` to the point
+$`h \mapsto (x h, y h)`. For a Hopf algebra {lean}`H` this is the isomorphism of topological groups
+$`G(R_1 \times R_2) \simeq G(R_1) \times G(R_2)`.
 -/
 noncomputable def prodContinuousMulEquiv :
     WithConv (H →ₐ[k] R₁ × R₂) ≃ₜ* WithConv (H →ₐ[k] R₁) × WithConv (H →ₐ[k] R₂) where
@@ -90,7 +97,7 @@ theorem prodContinuousMulEquiv_apply (x : WithConv (H →ₐ[k] R₁ × R₂)) :
       (AlgHom.mapValue (AlgHom.fst k R₁ R₂) x, AlgHom.mapValue (AlgHom.snd k R₁ R₂) x) :=
   (rfl)
 
-/-- The point paired from `(x, y)` takes the value `(x h, y h)` at `h`. -/
+/-- The point paired from $`(x, y)` takes the value $`(x(h), y(h))` at {lean}`h`. -/
 @[simp]
 theorem prodContinuousMulEquiv_symm_apply_apply
     (p : WithConv (H →ₐ[k] R₁) × WithConv (H →ₐ[k] R₂)) (h : H) :
@@ -103,10 +110,10 @@ variable {ι : Type*} (R : ι → Type*) [∀ i, CommSemiring (R i)] [∀ i, Alg
   [∀ i, TopologicalSpace (R i)]
 
 variable (k H) in
-/-- Points with values in a product `∀ i, R i` of coefficient algebras are families of points, as
-topological monoids for the convolution product and the point topology: a point is sent to its
-images under the projections, and a family of points `x` to the point `h ↦ (x i h)_i`. This is
-`AlgHom.piValueMulEquiv` with its continuity in both directions. -/
+/-- Points with values in a product {lean}`∀ i, R i` of coefficient algebras are families of points,
+as topological monoids for the convolution product and the point topology: a point is sent to its
+images under the projections, and a family of points $`x` to the point $`h \mapsto (x i h)_i`. This
+is {name}`AlgHom.piValueMulEquiv` with its continuity in both directions. -/
 noncomputable def piContinuousMulEquiv :
     WithConv (H →ₐ[k] ∀ i, R i) ≃ₜ* ∀ i, WithConv (H →ₐ[k] R i) where
   toMulEquiv := AlgHom.piValueMulEquiv
@@ -129,8 +136,8 @@ theorem piContinuousMulEquiv_symm_apply_apply (x : ∀ i, WithConv (H →ₐ[k] 
     ((piContinuousMulEquiv k H R).symm x).ofConv h i = (x i).ofConv h :=
   AlgHom.piValueMulEquiv_symm_apply x h i
 
-/-- Taking the `i`-th coordinate of `piContinuousMulEquiv` applies `AlgHom.mapValue` along the
-evaluation homomorphism `Pi.evalAlgHom k R i`. -/
+/-- Taking the {lean}`i`-th coordinate of {name}`piContinuousMulEquiv` applies
+{name}`AlgHom.mapValue` along the evaluation homomorphism {lean}`Pi.evalAlgHom k R i`. -/
 theorem piContinuousMulEquiv_apply_eq_mapValue_evalAlgHom
     (x : WithConv (H →ₐ[k] ∀ i, R i)) (i : ι) :
     piContinuousMulEquiv k H R x i = AlgHom.mapValue (Pi.evalAlgHom k R i) x :=
@@ -139,9 +146,9 @@ theorem piContinuousMulEquiv_apply_eq_mapValue_evalAlgHom
 variable (B : Type*) [CommSemiring B] [Algebra k B] [TopologicalSpace B]
 
 variable (k H) in
-/-- Points with values in a product `(∀ i, R i) × B` of coefficient algebras are pairs of a family
-of points and a point, as topological monoids: `prodContinuousMulEquiv` followed by
-`piContinuousMulEquiv` on the first factor. -/
+/-- Points with values in a product {lean}`(∀ i, R i) × B` of coefficient algebras are pairs of a
+family of points and a point, as topological monoids: {name}`prodContinuousMulEquiv` followed by
+{name}`piContinuousMulEquiv` on the first factor. -/
 noncomputable def piProdContinuousMulEquiv :
     WithConv (H →ₐ[k] (∀ i, R i) × B) ≃ₜ* (∀ i, WithConv (H →ₐ[k] R i)) × WithConv (H →ₐ[k] B) :=
   (prodContinuousMulEquiv k H _ B).trans
@@ -163,8 +170,8 @@ theorem piProdContinuousMulEquiv_apply_snd (x : WithConv (H →ₐ[k] (∀ i, R 
     (piProdContinuousMulEquiv k H R B x).2.ofConv h = (x.ofConv h).2 := by
   simp [piProdContinuousMulEquiv_apply]
 
-/-- The point assembled from a family of points `p.1` and a point `p.2` takes the value
-`((p.1 i h)_i, p.2 h)` at `h`. -/
+/-- The point assembled from a family of points {lean}`p.1` and a point {lean}`p.2` takes the value
+$`((p_1(i)(h))_i, p_2(h))` at {lean}`h`. -/
 @[simp]
 theorem piProdContinuousMulEquiv_symm_apply_apply
     (p : (∀ i, WithConv (H →ₐ[k] R i)) × WithConv (H →ₐ[k] B)) (h : H) :

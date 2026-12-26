@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization
 public import TauCeti.Topology.Grassmannian.Infinite.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex projective spaces as the finite stages of `CP∞`
+# Complex projective spaces as the finite stages of $`CP^\infty`
 
-The sphere-quotient model `CPⁿ` of complex projective space
-(`TauCeti.ComplexProjectiveSpace n`), which carries the CW structure, is homeomorphic to the
-rank-one finite Grassmannian `Gr₁(ℂⁿ⁺¹)`
-(`TauCeti.ComplexProjectiveSpace.homeomorphFiniteGrassmannian`): compose
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` with
-`TauCeti.finiteGrassmannian.projectivizationHomeomorph`. The class of a unit vector `x` goes to
-the line `ℂ ∙ x`.
+The sphere-quotient model $`CP^n` of complex projective space
+({forward_lean}`TauCeti.ComplexProjectiveSpace n`), which carries the CW structure, is homeomorphic
+to the rank-one finite Grassmannian $`\operatorname{Gr}_1(\mathbb{C}^{n+1})`
+({forward}`TauCeti.ComplexProjectiveSpace.homeomorphFiniteGrassmannian`): compose
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` with
+{name}`TauCeti.finiteGrassmannian.projectivizationHomeomorph`. The class of a unit vector $`x` goes
+to the line $`\mathbb{C} \cdot x`.
 
-The infinite complex projective space `CP∞` is the rank-one infinite Grassmannian
-`TauCeti.infiniteGrassmannian ℂ 1`, the union of the finite stages `Gr₁(ℂᵐ)` with the final
-topology. Composing `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` with the generic
-stages `TauCeti.infiniteGrassmannian.projectivizationStage ℂ n : ℙ(ℂⁿ⁺¹) → CP∞` gives the stages
-`TauCeti.ComplexProjectiveSpace.toInfiniteGrassmannian n : CPⁿ → CP∞`, sending the class of `x` to
-the line spanned by `x` in `ℕ →₀ ℂ`
-(`TauCeti.ComplexProjectiveSpace.coe_toInfiniteGrassmannian_mk`). That they are closed embeddings
-exhausting `CP∞`, with `CP⁰` at the basepoint, is stated once for the generic stages, in
-`TauCeti.Topology.Grassmannian.Infinite.Projectivization`.
+The infinite complex projective space $`CP^\infty` is the rank-one infinite Grassmannian
+{lean}`TauCeti.infiniteGrassmannian ℂ 1`, the union of the finite stages
+$`\operatorname{Gr}_1(\mathbb{C}^m)` with the final topology. Composing
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` with the generic stages
+$`\operatorname{projectivizationStage}(\mathbb{C}, n) : \mathbb{P}(\mathbb{C}^{n+1}) \to CP^\infty`
+gives the stages $`CP^n \to CP^\infty`
+({forward}`TauCeti.ComplexProjectiveSpace.toInfiniteGrassmannian` at $`n`), sending the class of
+$`x` to the line spanned by $`x` in {lean}`ℕ →₀ ℂ`
+({forward}`TauCeti.ComplexProjectiveSpace.coe_toInfiniteGrassmannian_mk`). That they are closed
+embeddings exhausting $`CP^\infty`, with $`CP^0` at the basepoint, is stated once for the generic
+stages, in {module}`TauCeti.Topology.Grassmannian.Infinite.Projectivization`.
 
-These are the finite-stage carriers through which the cellular homology of `CPⁿ` computes the
-homology of `CP∞`.
+These are the finite-stage carriers through which the cellular homology of $`CP^n` computes the
+homology of $`CP^\infty`.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.homeomorphFiniteGrassmannian`: `CPⁿ ≃ₜ Gr₁(ℂⁿ⁺¹)`.
-* `TauCeti.ComplexProjectiveSpace.toInfiniteGrassmannian`: the stage `CPⁿ → CP∞`.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphFiniteGrassmannian`:
+  $`CP^n \simeq_{t} \operatorname{Gr}_1(\mathbb{C}^{n+1})`.
+* {forward}`TauCeti.ComplexProjectiveSpace.toInfiniteGrassmannian`: the stage $`CP^n \to CP^\infty`.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5 and §14 (`CP∞` as the union of the
-  `CPⁿ`).
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5 and §14 ($`CP^\infty` as the union of the
+  $`CP^n`).
 -/
 
 public section
@@ -54,13 +60,14 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable (n : ℕ)
 
-/-- **`CPⁿ` is the rank-one finite Grassmannian of `ℂⁿ⁺¹`**: the class of a unit vector goes to
-the line it spans (`TauCeti.ComplexProjectiveSpace.coe_homeomorphFiniteGrassmannian_mk`). -/
+/-- *$`CP^n` is the rank-one finite Grassmannian of $`\mathbb{C}^{n+1}`*: the class of a unit vector
+goes to the line it spans
+({forward}`TauCeti.ComplexProjectiveSpace.coe_homeomorphFiniteGrassmannian_mk`). -/
 def homeomorphFiniteGrassmannian : ComplexProjectiveSpace n ≃ₜ finiteGrassmannian ℂ 1 (n + 1) :=
   (homeomorphProjectivization n).trans (finiteGrassmannian.projectivizationHomeomorph ℂ (n + 1))
 
-/-- The homeomorphism `CPⁿ ≃ₜ Gr₁(ℂⁿ⁺¹)` sends the class of a unit vector `x` to the line
-`ℂ ∙ x`. -/
+/-- The homeomorphism $`CP^n \simeq_{t} \operatorname{Gr}_1(\mathbb{C}^{n+1})` sends the class of a
+unit vector {lean}`x` to the line $`\mathbb{C} \cdot x`. -/
 @[simp]
 theorem coe_homeomorphFiniteGrassmannian_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     (homeomorphFiniteGrassmannian n (mk n x)).val =
@@ -68,9 +75,9 @@ theorem coe_homeomorphFiniteGrassmannian_mk (x : sphere (0 : EuclideanSpace ℂ 
   rw [homeomorphFiniteGrassmannian, Homeomorph.trans_apply, homeomorphProjectivization_mk,
     finiteGrassmannian.coe_projectivizationHomeomorph, Projectivization.submodule_mk]
 
-/-- The homeomorphism `CPⁿ ≃ₜ Gr₁(ℂⁿ⁺¹)` sends the point of `CPⁿ` of a line `p` of
-`ℙ ℂ (Fin (n + 1) → ℂ)`, under `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, to the
-line `p` itself. -/
+/-- The homeomorphism $`CP^n \simeq_{t} \operatorname{Gr}_1(\mathbb{C}^{n+1})` sends the point of
+$`CP^n` of a line {lean}`p` of {lean}`ℙ ℂ (Fin (n + 1) → ℂ)`, under
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, to the line {lean}`p` itself. -/
 @[simp]
 theorem coe_homeomorphFiniteGrassmannian_homeomorphProjectivization_symm
     (p : ℙ ℂ (Fin (n + 1) → ℂ)) :
@@ -79,7 +86,8 @@ theorem coe_homeomorphFiniteGrassmannian_homeomorphProjectivization_symm
   rw [homeomorphFiniteGrassmannian, Homeomorph.trans_apply, Homeomorph.apply_symm_apply,
     finiteGrassmannian.coe_projectivizationHomeomorph]
 
-/-- The inverse of `CPⁿ ≃ₜ Gr₁(ℂⁿ⁺¹)` sends the line `ℂ ∙ x` of a unit vector `x` to its class. -/
+/-- The inverse of $`CP^n \simeq_{t} \operatorname{Gr}_1(\mathbb{C}^{n+1})` sends the line
+$`\mathbb{C} \cdot x` of a unit vector {lean}`x` to its class. -/
 @[simp]
 theorem homeomorphFiniteGrassmannian_symm_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (h : Module.finrank ℂ
@@ -89,28 +97,31 @@ theorem homeomorphFiniteGrassmannian_symm_mk (x : sphere (0 : EuclideanSpace ℂ
   (homeomorphFiniteGrassmannian n).symm_apply_eq.2
     (Subtype.ext (coe_homeomorphFiniteGrassmannian_mk n x).symm)
 
-/-- **The stage `CPⁿ → CP∞`**: the line of `ℂⁿ⁺¹` represented by a point of `CPⁿ`, viewed in
-`ℕ →₀ ℂ` through the coordinate inclusion. It is the generic stage
-`TauCeti.infiniteGrassmannian.projectivizationStage` after `CPⁿ ≃ₜ ℙ(ℂⁿ⁺¹)`. -/
+/-- *The stage $`CP^n \to CP^\infty`*: the line of $`\mathbb{C}^{n+1}` represented by a point of
+$`CP^n`, viewed in {lean}`ℕ →₀ ℂ` through the coordinate inclusion. It is the generic stage
+{name}`TauCeti.infiniteGrassmannian.projectivizationStage` after
+$`CP^n \simeq_{t} \mathbb{P}(\mathbb{C}^{n+1})`. -/
 def toInfiniteGrassmannian : C(ComplexProjectiveSpace n, infiniteGrassmannian ℂ 1) :=
   (infiniteGrassmannian.projectivizationStage ℂ n).comp
     (homeomorphProjectivization n).toContinuousMap
 
-/-- The stage `CPⁿ → CP∞` as a function: the generic stage
-`TauCeti.infiniteGrassmannian.projectivizationStage` after `CPⁿ ≃ₜ ℙ(ℂⁿ⁺¹)`. Through it the
-generic closed-embedding, range, exhaustion and basepoint lemmas apply to these stages. -/
+/-- The stage $`CP^n \to CP^\infty` as a function: the generic stage
+{name}`TauCeti.infiniteGrassmannian.projectivizationStage` after
+$`CP^n \simeq_{t} \mathbb{P}(\mathbb{C}^{n+1})`. Through it the generic closed-embedding, range,
+exhaustion and basepoint lemmas apply to these stages. -/
 theorem coe_toInfiniteGrassmannian :
     ⇑(toInfiniteGrassmannian n) =
       infiniteGrassmannian.projectivizationStage ℂ n ∘ homeomorphProjectivization n :=
   (rfl)
 
-/-- The stage `CPⁿ → CP∞` is the comparison with `Gr₁(ℂⁿ⁺¹)` followed by the stage inclusion. -/
+/-- The stage $`CP^n \to CP^\infty` is the comparison with $`\operatorname{Gr}_1(\mathbb{C}^{n+1})`
+followed by the stage inclusion. -/
 theorem toInfiniteGrassmannian_apply (p : ComplexProjectiveSpace n) :
     toInfiniteGrassmannian n p = (homeomorphFiniteGrassmannian n p).toInfinite :=
   infiniteGrassmannian.projectivizationStage_apply _
 
-/-- The stage `CPⁿ → CP∞` sends the class of a unit vector `x` to the line spanned by `x` in
-`ℕ →₀ ℂ`. -/
+/-- The stage $`CP^n \to CP^\infty` sends the class of a unit vector {lean}`x` to the line spanned
+by {lean}`x` in {lean}`ℕ →₀ ℂ`. -/
 @[simp]
 theorem coe_toInfiniteGrassmannian_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     (toInfiniteGrassmannian n (mk n x)).val = Submodule.span ℂ

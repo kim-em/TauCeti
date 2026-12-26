@@ -6,45 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing a restricted product along an equivalence of index types
 
-An equivalence `e : ι' ≃ ι` of index types identifies the restricted product of a family `G` of
-types indexed by `ι` with the restricted product of the pulled-back family `j ↦ G (e j)` indexed
-by `ι'`, coordinatewise: `x` corresponds to `j ↦ x (e j)`.  This is the restricted-product
-analogue of `Equiv.piCongrLeft`.  The restrictedness conditions match because `e` carries the
-cofinite filter to the cofinite filter (`Function.Injective.comap_cofinite_eq`), so no filter
-compatibility hypothesis is needed.  Both directions are maps out of a single restricted product
-and are coordinatewise a homeomorphism of the ambient products on every principal stage, so both
-are continuous for every reference family.
+An equivalence $`e : \iota' \simeq \iota` of index types identifies the restricted product of a
+family $`G` of types indexed by $`\iota` with the restricted product of the pulled-back family
+$`j \mapsto G(e(j))` indexed by $`\iota'`, coordinatewise: $`x` corresponds to $`j \mapsto x(e(j))`.
+This is the restricted-product analogue of {name}`Equiv.piCongrLeft`. The restrictedness conditions
+match because $`e` carries the cofinite filter to the cofinite filter
+({name}`Function.Injective.comap_cofinite_eq`), so no filter compatibility hypothesis is needed.
+Both directions are maps out of a single restricted product and are coordinatewise a homeomorphism
+of the ambient products on every principal stage, so both are continuous for every reference family.
 
 The identification is stated at two levels.
 
-* `restrictedProductCongrLeftEquiv A e`, for an arbitrary family `A` of reference sets, is the
-  plain equivalence in the orientation of `Equiv.piCongrLeft`, from the pulled-back family over
-  `ι'` to the family over `ι`.  It is pinned by `restrictedProductCongrLeftEquiv_apply_apply`,
-  the value at `e j` being the value at `j`, and its inverse by
-  `restrictedProductCongrLeftEquiv_symm_apply`.
-* `restrictedProductCongrLeft U e` is the same equivalence as a multiplicative equivalence, for a
-  family `U` of reference sets closed under multiplication, and `restrictedProductReindex U e` is
-  its inverse, `x ↦ (j ↦ x (e j))`.  The latter is the orientation in which a restricted product
-  is decomposed along a finite set of indices, by reindexing along `Equiv.sumCompl`.  Both are
-  also stated for additive reference families (`addRestrictedProductCongrLeft`,
-  `addRestrictedProductReindex`).
+* {forward_lean (ns := TauCeti.addRestrictedProductCongrLeft)}`restrictedProductCongrLeftEquiv A e`,
+  for an arbitrary family $`A` of reference sets, is the plain equivalence in the orientation of
+  {name}`Equiv.piCongrLeft`, from the pulled-back family over $`\iota'` to the family over $`\iota`.
+  It is pinned by
+  {forward (full := TauCeti.restrictedProductCongrLeftEquiv_apply_apply)}`restrictedProductCongrLeftEquiv_apply_apply`,
+  the value at $`e(j)` being the value at $`j`, and its inverse by
+  {forward (full := TauCeti.restrictedProductCongrLeftEquiv_symm_apply)}`restrictedProductCongrLeftEquiv_symm_apply`.
+* {forward (full := TauCeti.restrictedProductCongrLeft)}`restrictedProductCongrLeft` applied to $`U`
+  and $`e` is the same equivalence as a multiplicative equivalence, for a family $`U` of reference
+  sets closed under multiplication, and
+  {forward (full := TauCeti.restrictedProductReindex)}`restrictedProductReindex`
+  applied to $`U` and $`e` is its inverse, $`x \mapsto (j \mapsto x(e(j)))`. The latter is the
+  orientation in which a restricted product is decomposed along a finite set of
+  indices, by reindexing along {name}`Equiv.sumCompl`. Both are also stated for additive reference
+  families
+  ({forward (full := TauCeti.addRestrictedProductCongrLeft)}`addRestrictedProductCongrLeft`,
+  {forward (full := TauCeti.addRestrictedProductReindex)}`addRestrictedProductReindex`).
 
-The statement shape and the pinning equation `… y (e j) = y j` follow the declarations
-`Equiv.restrictedProductCongrLeft` and `MulEquiv.restrictedProductCongrLeft` of the FLT project
-(`ImperialCollegeLondon/FLT`, file `FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean`,
-source commit `a9efe585de92be60be84ac1d14ced5a1b0944333`, Apache 2.0), by Kevin Buzzard and
-Salvatore Mercuri, specialised to the cofinite filter on both sides.  `restrictedProductReindex`
-and its coordinate lemmas follow FLT's `Equiv.restrictedProductCongrLeft'`, the same equivalence
-in the orientation `x ↦ (j ↦ x (e j))`.
+The statement shape and the pinning equation $`\ldots\, y(e(j)) = y(j)` follow the declarations
+Equiv.restrictedProductCongrLeft and MulEquiv.restrictedProductCongrLeft of the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), file
+[FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean](https://github.com/ImperialCollegeLondon/FLT/blob/a9efe585de92be60be84ac1d14ced5a1b0944333/FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean),
+source commit a9efe585de92be60be84ac1d14ced5a1b0944333, Apache 2.0), by Kevin Buzzard and Salvatore
+Mercuri, specialised to the cofinite filter on both sides.
+{forward (full := TauCeti.restrictedProductReindex)}`restrictedProductReindex` and its coordinate
+lemmas follow FLT's Equiv.restrictedProductCongrLeft', the same equivalence in the orientation
+$`x \mapsto (j \mapsto x(e(j)))`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -62,11 +73,11 @@ section Sets
 
 variable (A : ∀ i, Set (G i)) (e : ι' ≃ ι)
 
-/-- Reindexing a restricted product along an equivalence `e : ι' ≃ ι` of index types, in the
-orientation of `Equiv.piCongrLeft`: from the restricted product of the pulled-back family over
-`ι'` to the restricted product over `ι`.  The image of `y` has coordinate `y j` at `e j`, and the
-inverse sends `x` to `j ↦ x (e j)`; it is Mathlib's `RestrictedProduct.mapAlong` along `e` with
-identity coordinate maps. -/
+/-- Reindexing a restricted product along an equivalence $`e : \iota' \simeq \iota` of index types,
+in the orientation of {name}`Equiv.piCongrLeft`: from the restricted product of the pulled-back
+family over {lean}`ι'` to the restricted product over {lean}`ι`. The image of $`y` has coordinate
+$`y(j)` at $`e(j)`, and the inverse sends $`x` to $`j \mapsto x(e(j))`; it is Mathlib's
+{name}`RestrictedProduct.mapAlong` along {lean}`e` with identity coordinate maps. -/
 def restrictedProductCongrLeftEquiv :
     (Πʳ j, [G (e j), A (e j)]) ≃ (Πʳ i, [G i, A i]) where
   toFun y := RestrictedProduct.mk (Equiv.piCongrLeft G e y) <| by
@@ -84,14 +95,14 @@ def restrictedProductCongrLeftEquiv :
     obtain ⟨j, rfl⟩ := e.surjective i
     simp
 
-/-- The reindexed element has coordinate `y j` at `e j`; as `e` is surjective, this pins
-`restrictedProductCongrLeftEquiv`. -/
+/-- The reindexed element has coordinate {lean}`y j` at {lean}`e j`; as {lean}`e` is surjective,
+this pins {name}`restrictedProductCongrLeftEquiv`. -/
 @[simp]
 theorem restrictedProductCongrLeftEquiv_apply_apply (y : Πʳ j, [G (e j), A (e j)]) (j : ι') :
     restrictedProductCongrLeftEquiv A e y (e j) = y j :=
   Equiv.piCongrLeft_apply_apply G e y j
 
-/-- The inverse of the reindexing equivalence sends `x` to `j ↦ x (e j)`. -/
+/-- The inverse of the reindexing equivalence sends {lean}`x` to $`j \mapsto x(e(j))`. -/
 @[simp]
 theorem restrictedProductCongrLeftEquiv_symm_apply (x : Πʳ i, [G i, A i]) (j : ι') :
     (restrictedProductCongrLeftEquiv A e).symm x j = x (e j) :=
@@ -132,13 +143,14 @@ variable {S : ι → Type z} [∀ i, SetLike (S i) (G i)] [∀ i, Mul (G i)]
   [∀ i, MulMemClass (S i) (G i)]
 variable (U : ∀ i, S i) (e : ι' ≃ ι)
 
-/-- Reindexing a restricted product along an equivalence `e : ι' ≃ ι` of index types, as a
-multiplicative equivalence, from the restricted product of the pulled-back family over `ι'` to
-the restricted product over `ι`.  The image of `y` has coordinate `y j` at `e j`. -/
-@[to_additive addRestrictedProductCongrLeft /-- Reindexing a restricted product along an
-equivalence `e : ι' ≃ ι` of index types, as an additive equivalence, from the restricted product
-of the pulled-back family over `ι'` to the restricted product over `ι`.  The image of `y` has
-coordinate `y j` at `e j`. -/]
+/-- Reindexing a restricted product along an equivalence $`e : \iota' \simeq \iota` of index types,
+as a multiplicative equivalence, from the restricted product of the pulled-back family over
+{lean}`ι'` to the restricted product over {lean}`ι`. The image of $`y` has coordinate $`y(j)` at
+$`e(j)`. -/
+@[to_additive addRestrictedProductCongrLeft /-- Reindexing a restricted product along an equivalence
+$`e : \iota' \simeq \iota` of index types, as an additive equivalence, from the restricted product
+of the pulled-back family over {lean}`ι'` to the restricted product over {lean}`ι`. The image of
+$`y` has coordinate $`y(j)` at $`e(j)`. -/]
 def restrictedProductCongrLeft : (Πʳ j, [G (e j), U (e j)]) ≃* (Πʳ i, [G i, U i]) where
   toEquiv := restrictedProductCongrLeftEquiv (fun i ↦ (U i : Set (G i))) e
   map_mul' y z := by
@@ -146,20 +158,21 @@ def restrictedProductCongrLeft : (Πʳ j, [G (e j), U (e j)]) ≃* (Πʳ i, [G i
     obtain ⟨j, rfl⟩ := e.surjective i
     simp
 
-/-- The underlying equivalence of `restrictedProductCongrLeft` is the reindexing equivalence of
-the underlying reference sets. -/
+/-- The underlying equivalence of {name}`restrictedProductCongrLeft` is the reindexing equivalence
+of the underlying reference sets. -/
 @[to_additive addRestrictedProductCongrLeft_toEquiv /-- The underlying equivalence of
-`addRestrictedProductCongrLeft` is the reindexing equivalence of the underlying reference sets. -/]
+{name}`addRestrictedProductCongrLeft` is the reindexing equivalence of the underlying reference
+sets. -/]
 theorem restrictedProductCongrLeft_toEquiv :
     (restrictedProductCongrLeft U e : (Πʳ j, [G (e j), U (e j)]) ≃ (Πʳ i, [G i, U i])) =
       restrictedProductCongrLeftEquiv (fun i ↦ (U i : Set (G i))) e := by
   rfl
 
-/-- The reindexed element has coordinate `y j` at `e j`; as `e` is surjective, this pins
-`restrictedProductCongrLeft`. -/
+/-- The reindexed element has coordinate {lean}`y j` at {lean}`e j`; as {lean}`e` is surjective,
+this pins {name}`restrictedProductCongrLeft`. -/
 @[to_additive (attr := simp) addRestrictedProductCongrLeft_apply_apply /-- The additively reindexed
-element has coordinate `y j` at `e j`; as `e` is surjective, this pins
-`addRestrictedProductCongrLeft`. -/]
+element has coordinate {lean}`y j` at {lean}`e j`; as {lean}`e` is surjective, this pins
+{name}`addRestrictedProductCongrLeft`. -/]
 theorem restrictedProductCongrLeft_apply_apply (y : Πʳ j, [G (e j), U (e j)]) (j : ι') :
     restrictedProductCongrLeft U e y (e j) = y j := by
   rw [← MulEquiv.coe_toEquiv, restrictedProductCongrLeft_toEquiv,
@@ -167,79 +180,81 @@ theorem restrictedProductCongrLeft_apply_apply (y : Πʳ j, [G (e j), U (e j)]) 
 
 -- Not `@[simp]`: `simp` rewrites the left side by `restrictedProductCongrLeft_symm` and
 -- `restrictedProductReindex_apply`.
-/-- The inverse of `restrictedProductCongrLeft` sends `x` to `j ↦ x (e j)`. -/
+/-- The inverse of {name}`restrictedProductCongrLeft` sends {lean}`x` to $`j \mapsto x(e(j))`. -/
 @[to_additive addRestrictedProductCongrLeft_symm_apply /-- The inverse of
-`addRestrictedProductCongrLeft` sends `x` to `j ↦ x (e j)`. -/]
+{name}`addRestrictedProductCongrLeft` sends {lean}`x` to $`j \mapsto x(e(j))`. -/]
 theorem restrictedProductCongrLeft_symm_apply (x : Πʳ i, [G i, U i]) (j : ι') :
     (restrictedProductCongrLeft U e).symm x j = x (e j) := by
   rw [← MulEquiv.coe_toEquiv, MulEquiv.toEquiv_symm, restrictedProductCongrLeft_toEquiv,
     restrictedProductCongrLeftEquiv_symm_apply]
 
-/-- Reindexing a restricted product along an equivalence `e : ι' ≃ ι` of index types, in the
-orientation `x ↦ (j ↦ x (e j))`: the inverse of `restrictedProductCongrLeft`. -/
+/-- Reindexing a restricted product along an equivalence $`e : \iota' \simeq \iota` of index types,
+in the orientation $`x \mapsto (j \mapsto x(e(j)))`: the inverse of
+{name}`restrictedProductCongrLeft`. -/
 @[to_additive addRestrictedProductReindex /-- Reindexing a restricted product along an equivalence
-`e : ι' ≃ ι` of index types, as an additive equivalence, in the orientation
-`x ↦ (j ↦ x (e j))`: the inverse of `addRestrictedProductCongrLeft`. -/]
+$`e : \iota' \simeq \iota` of index types, as an additive equivalence, in the orientation
+$`x \mapsto (j \mapsto x(e(j)))`: the inverse of {name}`addRestrictedProductCongrLeft`. -/]
 def restrictedProductReindex : (Πʳ i, [G i, U i]) ≃* (Πʳ j, [G (e j), U (e j)]) :=
   (restrictedProductCongrLeft U e).symm
 
-/-- The inverse of `restrictedProductCongrLeft` is `restrictedProductReindex`. -/
+/-- The inverse of {name}`restrictedProductCongrLeft` is {name}`restrictedProductReindex`. -/
 @[to_additive (attr := simp) addRestrictedProductCongrLeft_symm /-- The inverse of
-`addRestrictedProductCongrLeft` is `addRestrictedProductReindex`. -/]
+{name}`addRestrictedProductCongrLeft` is {name}`addRestrictedProductReindex`. -/]
 theorem restrictedProductCongrLeft_symm :
     (restrictedProductCongrLeft U e).symm = restrictedProductReindex U e :=
   (rfl)
 
-/-- The inverse of `restrictedProductReindex` is `restrictedProductCongrLeft`. -/
+/-- The inverse of {name}`restrictedProductReindex` is {name}`restrictedProductCongrLeft`. -/
 @[to_additive (attr := simp) addRestrictedProductReindex_symm /-- The inverse of
-`addRestrictedProductReindex` is `addRestrictedProductCongrLeft`. -/]
+{name}`addRestrictedProductReindex` is {name}`addRestrictedProductCongrLeft`. -/]
 theorem restrictedProductReindex_symm :
     (restrictedProductReindex U e).symm = restrictedProductCongrLeft U e :=
   (rfl)
 
-/-- `restrictedProductReindex` sends `x` to `j ↦ x (e j)`. -/
-@[to_additive (attr := simp) addRestrictedProductReindex_apply /-- `addRestrictedProductReindex`
-sends `x` to `j ↦ x (e j)`. -/]
+/-- {name}`restrictedProductReindex` sends {lean}`x` to $`j \mapsto x(e(j))`. -/
+@[to_additive (attr := simp) addRestrictedProductReindex_apply
+/-- {name}`addRestrictedProductReindex` sends {lean}`x` to $`j \mapsto x(e(j))`. -/]
 theorem restrictedProductReindex_apply (x : Πʳ i, [G i, U i]) (j : ι') :
     restrictedProductReindex U e x j = x (e j) :=
   restrictedProductCongrLeft_symm_apply U e x j
 
 -- Not `@[simp]`: `simp` rewrites the left side by `restrictedProductReindex_symm` and
 -- `restrictedProductCongrLeft_apply_apply`.
-/-- The inverse of `restrictedProductReindex` has coordinate `y j` at `e j`; as `e` is
-surjective, this pins it. -/
+/-- The inverse of {name}`restrictedProductReindex` has coordinate {lean}`y j` at {lean}`e j`; as
+{lean}`e` is surjective, this pins it. -/
 @[to_additive addRestrictedProductReindex_symm_apply /-- The inverse of
-`addRestrictedProductReindex` has coordinate `y j` at `e j`; as `e` is surjective, this pins it. -/]
+{name}`addRestrictedProductReindex` has coordinate {lean}`y j` at {lean}`e j`; as {lean}`e` is
+surjective, this pins it. -/]
 theorem restrictedProductReindex_symm_apply (y : Πʳ j, [G (e j), U (e j)]) (j : ι') :
     (restrictedProductReindex U e).symm y (e j) = y j :=
   restrictedProductCongrLeft_apply_apply U e y j
 
 variable [∀ i, TopologicalSpace (G i)]
 
-/-- `restrictedProductCongrLeft` is continuous for every reference family. -/
-@[to_additive continuous_addRestrictedProductCongrLeft /-- `addRestrictedProductCongrLeft` is
+/-- {name}`restrictedProductCongrLeft` is continuous for every reference family. -/
+@[to_additive continuous_addRestrictedProductCongrLeft /-- {name}`addRestrictedProductCongrLeft` is
 continuous for every reference family. -/]
 theorem continuous_restrictedProductCongrLeft : Continuous (restrictedProductCongrLeft U e) := by
   rw [← MulEquiv.coe_toEquiv, restrictedProductCongrLeft_toEquiv]
   exact continuous_restrictedProductCongrLeftEquiv _ e
 
-/-- The inverse of `restrictedProductCongrLeft` is continuous for every reference family. -/
+/-- The inverse of {name}`restrictedProductCongrLeft` is continuous for every reference family. -/
 @[to_additive continuous_addRestrictedProductCongrLeft_symm /-- The inverse of
-`addRestrictedProductCongrLeft` is continuous for every reference family. -/]
+{name}`addRestrictedProductCongrLeft` is continuous for every reference family. -/]
 theorem continuous_restrictedProductCongrLeft_symm :
     Continuous (restrictedProductCongrLeft U e).symm := by
   rw [← MulEquiv.coe_toEquiv, MulEquiv.toEquiv_symm, restrictedProductCongrLeft_toEquiv]
   exact continuous_restrictedProductCongrLeftEquiv_symm _ e
 
-/-- `restrictedProductReindex` is continuous for every reference family. -/
-@[to_additive continuous_addRestrictedProductReindex /-- `addRestrictedProductReindex` is continuous
-for every reference family. -/]
+/-- {name}`restrictedProductReindex` is continuous for every reference family. -/
+@[to_additive continuous_addRestrictedProductReindex /-- {name}`addRestrictedProductReindex` is
+continuous for every reference family. -/]
 theorem continuous_restrictedProductReindex : Continuous (restrictedProductReindex U e) :=
   continuous_restrictedProductCongrLeft_symm U e
 
-/-- The inverse of `restrictedProductReindex` is continuous for every reference family. -/
+/-- The inverse of {name}`restrictedProductReindex` is continuous for every reference family. -/
 @[to_additive continuous_addRestrictedProductReindex_symm /-- The inverse of
-`addRestrictedProductReindex` is continuous for every reference family. -/]
+{name}`addRestrictedProductReindex` is continuous for every reference family. -/]
 theorem continuous_restrictedProductReindex_symm :
     Continuous (restrictedProductReindex U e).symm :=
   continuous_restrictedProductCongrLeft U e

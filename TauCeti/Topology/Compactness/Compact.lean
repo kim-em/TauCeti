@@ -15,77 +15,84 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import TauCeti.Topology.Sets.Opens.SubtypeVal
 import TauCeti.Topology.Maps.IsInducing
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness utilities
 
-General lemmas about compact and σ-compact subsets of topological spaces, limits along
-ultrafilters of families eventually in a compact set, compact unions of a compact set `L`
-with a family of compact sets eventually contained in every open neighbourhood of `L`
-(`IsCompact.union_iUnion_of_eventually_subset`), and compact sets containing a whole sequence
-that eventually lies in a compact set (`IsCompact.exists_isCompact_forall_mem_of_eventually_mem`),
-cluster points over `b` of maps whose graph frequently meets a compact set along a filter
-`l ≤ 𝓝 b` (`IsCompact.exists_mem_mapClusterPt_of_frequently_prodMk_mem`), families whose values
-tend to the cocompact filter, whose images therefore lie in no fixed compact set, and passing from
+General lemmas about compact and σ-compact subsets of topological spaces, limits along ultrafilters
+of families eventually in a compact set, compact unions of a compact set $`L` with a family of
+compact sets eventually contained in every open neighbourhood of $`L`
+({forward}`IsCompact.union_iUnion_of_eventually_subset`), and compact sets containing a whole
+sequence that eventually lies in a compact set
+({forward}`IsCompact.exists_isCompact_forall_mem_of_eventually_mem`), cluster points over $`b` of
+maps whose graph frequently meets a compact set along a filter $`l \le \mathcal{N} b`
+({forward}`IsCompact.exists_mem_mapClusterPt_of_frequently_prodMk_mem`), families whose values tend
+to the cocompact filter, whose images therefore lie in no fixed compact set, and passing from
 constants valid near each point of a compact set to one constant valid on all of it, also for
-eventual bounds along a filter (`IsCompact.exists_eventually_forall_le_of_forall`), and for
-positive multipliers `c` with `c * g ≤ h` near each point, one of which then works on a
-neighbourhood of the set (`IsCompact.exists_pos_eventually_nhdsSet_mul_le`). A property of
+eventual bounds along a filter ({forward}`IsCompact.exists_eventually_forall_le_of_forall`), and for
+positive multipliers $`c` with $`c \cdot g \le h` near each point, one of which then works on a
+neighbourhood of the set ({forward}`IsCompact.exists_pos_eventually_nhdsSet_mul_le`). A property of
 sets that holds for the empty set and passes to unions of two compact sets holds for a compact set
-`A` once each point of `A` has a compact neighbourhood within `A` with the property
-(`IsCompact.induction_on_isCompact`); this glues local data along a compact set. Maps converging
-continuously on a compact set eventually map it into any open set containing the image under the
-limit (`IsCompact.eventually_forall_mem_of_tendsto_prod_nhds`), also when the convergence is only
-within the compact set (`IsCompact.eventually_forall_mem_of_tendsto_prod_nhdsWithin`), and the
-same holds for a family jointly continuous within `P × s` along `{p₀} × K` with `K ⊆ s`
-(`IsCompact.eventually_forall_mem_of_continuousWithinAt`). A property that eventually holds
+$`A` once each point of $`A` has a compact neighbourhood within $`A` with the property
+({forward}`IsCompact.induction_on_isCompact`); this glues local data along a compact set. Maps
+converging continuously on a compact set eventually map it into any open set containing the image
+under the limit ({forward}`IsCompact.eventually_forall_mem_of_tendsto_prod_nhds`), also when the
+convergence is only within the compact set
+({forward}`IsCompact.eventually_forall_mem_of_tendsto_prod_nhdsWithin`), and the same holds for a
+family jointly continuous within $`P \times s` along $`\{p_0\} \times K` with $`K \subseteq s`
+({forward}`IsCompact.eventually_forall_mem_of_continuousWithinAt`). A property that eventually holds
 along a filter on a neighbourhood of each point of a compact set eventually holds on one open set
-containing it (`IsCompact.exists_isOpen_eventually_forall`). If `F (x, p) → x` along `𝓝 x ×ˢ l`
-for each point `x` of a compact set `K`, a single set `V ∈ l` moves every point of `K` within a
-member of a given cover by neighbourhoods (`IsCompact.lebesgue_number_lemma_of_tendsto`).
-The fibres over `w` of a closed set `C ⊆ P × X` that near `w₀` all lie in a fixed compact set are
-eventually contained in every open neighbourhood of the fibre over `w₀`
-(`IsClosed.eventually_preimage_prodMk_subset`). A compact set `K` inside an open set `O ⊆ P × X`,
-with `P` Hausdorff, has one open `V ⊆ X` lying between the fibres of `K` and of `O` over all
-parameters near a given one (`IsCompact.exists_isOpen_eventually_preimage_prodMk_subset`).
-Swapping the factors of a product exchanges the compactness of `Prod.swap ⁻¹' s ∩ t ×ˢ u` and of
-`s ∩ u ×ˢ t` (`TauCeti.isCompact_preimage_swap_inter_prod_iff`).
+containing it ({forward}`IsCompact.exists_isOpen_eventually_forall`). If $`F (x, p) \to x` along
+$`\mathcal{N}(x) \times l` for each point $`x` of a compact set $`K`, a single set $`V \in l` moves
+every point of $`K` within a member of a given cover by neighbourhoods
+({forward}`IsCompact.lebesgue_number_lemma_of_tendsto`). The fibres over $`w` of a closed set
+$`C \subseteq P \times X` that near $`w_0` all lie in a fixed compact set are eventually contained
+in every open neighbourhood of the fibre over $`w_0`
+({forward}`IsClosed.eventually_preimage_prodMk_subset`). A compact set $`K` inside an open set
+$`O \subseteq P \times X`, with $`P` Hausdorff, has one open $`V \subseteq X` lying between the
+fibres of $`K` and of $`O` over all parameters near a given one
+({forward}`IsCompact.exists_isOpen_eventually_preimage_prodMk_subset`). Swapping the factors of a
+product exchanges the compactness of {forward_lean}`Prod.swap ⁻¹' s ∩ t ×ˢ u` and of
+{forward_lean}`s ∩ u ×ˢ t` ({forward}`TauCeti.isCompact_preimage_swap_inter_prod_iff`).
 
-A fixed point in the closure of a set `U` lies in `U` when no fixed point lies on the frontier
-of `U` (`Function.IsFixedPt.mem_of_mem_closure`). So the fixed points of a self-map of a
+A fixed point in the closure of a set $`U` lies in $`U` when no fixed point lies on the frontier of
+$`U` ({forward}`Function.IsFixedPt.mem_of_mem_closure`). So the fixed points of a self-map of a
 Hausdorff space in an open set with compact closure and no fixed point on its frontier form a
-compact set (`ContinuousMap.isCompact_setOf_comp_subtypeVal_apply_eq`), as do the solutions of an
-equation on such a set for a compact family of maps
-(`TauCeti.isCompact_setOf_apply_eq_of_frontier`).
+compact set ({forward}`ContinuousMap.isCompact_setOf_comp_subtypeVal_apply_eq`), as do the solutions
+of an equation on such a set for a compact family of maps
+({forward}`TauCeti.isCompact_setOf_apply_eq_of_frontier`).
 
-A continuous injection on a compact set `K` with values in a Hausdorff space restricts to a closed
-embedding of `K` (`IsCompact.isClosedEmbedding_domRestrict`). So neighbourhoods of a point of `K`
-(`IsCompact.exists_mem_nhds_inter_preimage_subset`), convergence to a point of `K` of a family
-eventually in `K` (`IsCompact.tendsto_nhds_of_tendsto_comp`) and limits of maps whose values
-eventually lie in `K` (`IsCompact.exists_tendsto_of_tendsto_comp`) can be read through it. These
-are the versions, for compact sets, of the results for an inducing restriction in
-`TauCeti.Topology.Maps.IsInducing`. Without injectivity, the points of `K` mapped near `y` still
-lie in any open set containing the points of `K` mapped to `y`
-(`IsCompact.exists_mem_nhds_inter_preimage_subset_of_forall_eq`).
+A continuous injection on a compact set $`K` with values in a Hausdorff space restricts to a closed
+embedding of $`K` ({forward}`IsCompact.isClosedEmbedding_domRestrict`). So neighbourhoods of a point
+of $`K` ({forward}`IsCompact.exists_mem_nhds_inter_preimage_subset`), convergence to a point of $`K`
+of a family eventually in $`K` ({forward}`IsCompact.tendsto_nhds_of_tendsto_comp`) and limits of
+maps whose values eventually lie in $`K` ({forward}`IsCompact.exists_tendsto_of_tendsto_comp`) can
+be read through it. These are the versions, for compact sets, of the results for an inducing
+restriction in {module}`TauCeti.Topology.Maps.IsInducing`. Without injectivity, the points of $`K`
+mapped near $`y` still lie in any open set containing the points of $`K` mapped to $`y`
+({forward}`IsCompact.exists_mem_nhds_inter_preimage_subset_of_forall_eq`).
 
 A nonempty compact set totally ordered by specialization contains a point specializing all of its
-points (`IsCompact.exists_forall_specializes`).
+points ({forward}`IsCompact.exists_forall_specializes`).
 
 If two functions agree off a compact set, compactness of a closed sublevel passes from one to the
-other (`IsCompact.setOf_le_of_eqOn_compl`).
+other ({forward}`IsCompact.setOf_le_of_eqOn_compl`).
 
 The part of a compact set lying in one member of a cover by open sets meeting it in pairwise
-disjoint sets is compact (`IsCompact.inter_of_subset_iUnion`); so is the preimage of the compact
-set under each member of a family of open embeddings whose ranges form such a cover
-(`IsCompact.preimage_of_subset_iUnion_range`).
+disjoint sets is compact ({forward}`IsCompact.inter_of_subset_iUnion`); so is the preimage of the
+compact set under each member of a family of open embeddings whose ranges form such a cover
+({forward}`IsCompact.preimage_of_subset_iUnion_range`).
 
-If a map `G` has an inverse `Φ` continuous on a compact set `A`, with values in `W`, the part of `W`
-that `G` sends into `A` is the compact image `Φ '' A`, even when `G` is not continuous
-(`IsCompact.inter_preimage_of_continuousOn_inverse`). This reads compact subsets of a coordinate
-ball back on a manifold through the inverse chart.
+If a map $`G` has an inverse $`\Phi` continuous on a compact set $`A`, with values in $`W`, the part
+of $`W` that $`G` sends into $`A` is the compact image $`\Phi '' A`, even when $`G` is not
+continuous ({forward}`IsCompact.inter_preimage_of_continuousOn_inverse`). This reads compact subsets
+of a coordinate ball back on a manifold through the inverse chart.
 
 A continuous map from a compact space to a T1 space preserves nonempty downward directed
-intersections of closed sets (`Continuous.image_iInter_of_isClosed`).
+intersections of closed sets ({forward}`Continuous.image_iInter_of_isClosed`).
 -/
 
 public section
@@ -127,8 +134,8 @@ theorem _root_.Continuous.image_iInter_of_isClosed {Y ι : Type*} [CompactSpace 
   exact ⟨x, mem_iInter.mpr fun i ↦ (mem_iInter.mp hx i).1,
     (mem_iInter.mp hx ‹Nonempty ι›.some).2⟩
 
-/-- Compactness of `U ∩ S` for a compact set `U` may be checked on open pieces of `U` around
-each of its points. -/
+/-- Compactness of $`U \cap S` for a compact set {lean}`U` may be checked on open pieces of
+{lean}`U` around each of its points. -/
 theorem _root_.IsCompact.inter_of_forall_exists {U S : Set X} (hU : IsCompact U)
     (h : ∀ x ∈ U, ∃ U' ⊆ U, IsOpen U' ∧ x ∈ U' ∧ IsCompact (U' ∩ S)) : IsCompact (U ∩ S) := by
   choose! W hWU hWo hxW hWc using h
@@ -141,8 +148,8 @@ theorem _root_.IsCompact.inter_of_forall_exists {U S : Set X} (hU : IsCompact U)
   rw [heq]
   exact htf.isCompact_biUnion fun x hx ↦ hWc x (htU hx)
 
-/-- If compact sets `K i` eventually lie in every open set containing a compact set `L`, along the
-cofinite filter, then `L ∪ ⋃ i, K i` is compact. -/
+/-- If compact sets $`K(i)` eventually lie in every open set containing a compact set {lean}`L`,
+along the cofinite filter, then {lean}`L ∪ ⋃ i, K i` is compact. -/
 theorem _root_.IsCompact.union_iUnion_of_eventually_subset {ι : Type*}
     {L : Set X} {K : ι → Set X} (hL : IsCompact L) (hK : ∀ i, IsCompact (K i))
     (h : ∀ U, IsOpen U → L ⊆ U → ∀ᶠ i in cofinite, K i ⊆ U) :
@@ -170,9 +177,10 @@ theorem _root_.IsCompact.union_iUnion_of_eventually_subset {ι : Type*}
       refine mem_iUnion₂.mpr ⟨j, Finset.mem_union_right _ ?_, hxj⟩
       exact Finset.mem_biUnion.mpr ⟨⟨i, his⟩, Finset.mem_attach _ _, hj⟩
 
-/-- **A locally valid constant is uniform over a compact set.** Let `p a y` be a property of a
-constant `a` at a point `y`, preserved when `a` moves up for a directed relation `r`. If near each
-point of a compact set `K`, within `K`, some constant works, then one constant works on all of `K`.
+/-- *A locally valid constant is uniform over a compact set.* Let $`p(a, y)` be a property of a
+constant $`a` at a point $`y`, preserved when $`a` moves up for a directed relation {lean}`r`. If
+near each point of a compact set {lean}`K`, within {lean}`K`, some constant works, then one constant
+works on all of {lean}`K`.
 -/
 theorem _root_.IsCompact.exists_forall_of_forall_exists_eventually {α : Type*}
     {r : α → α → Prop} [IsDirected α r] [Nonempty α] {K : Set X} (hK : IsCompact K)
@@ -186,9 +194,9 @@ theorem _root_.IsCompact.exists_forall_of_forall_exists_eventually {α : Type*}
   · obtain ⟨a, ha⟩ := h y hy
     exact ⟨_, ha, a, fun _ h ↦ h⟩
 
-/-- **A locally eventual bound is uniform over a compact set.** If near each point of a compact
-set `C`, within `C`, the functions `g n` are eventually bounded above by a constant, then they are
-eventually bounded above on all of `C` by one constant. -/
+/-- *A locally eventual bound is uniform over a compact set.* If near each point of a compact set
+{lean}`C`, within {lean}`C`, the functions $`g(n)` are eventually bounded above by a constant, then
+they are eventually bounded above on all of {lean}`C` by one constant. -/
 theorem _root_.IsCompact.exists_eventually_forall_le_of_forall {ι α : Type*} [Preorder α]
     [IsDirected α (· ≤ ·)] [Nonempty α] {l : Filter ι} {g : ι → X → α} {C : Set X}
     (hC : IsCompact C) (h : ∀ x ∈ C, ∃ s ∈ 𝓝[C] x, ∃ M, ∀ᶠ n in l, ∀ y ∈ s, g n y ≤ M) :
@@ -202,11 +210,12 @@ theorem _root_.IsCompact.exists_eventually_forall_le_of_forall {ι α : Type*} [
   filter_upwards [hM, hM'] with n hn hn' y hy
   exacts [hy.elim (fun hy ↦ (hn y hy).trans hMN) fun hy ↦ (hn' y hy).trans hM'N]
 
-/-- **Induction over a compact set along compact pieces.** Let `P` be a property of sets that
-holds for the empty set and passes from compact sets `S` and `T` to `S ∪ T`. If every point of a
-compact set `A` has a neighbourhood within `A` which is a compact subset of `A` with property `P`,
-then `A` has property `P`. Unlike `IsCompact.induction_on`, `P` need not pass to subsets, and it is
-only used along compact sets. -/
+/-- *Induction over a compact set along compact pieces.* Let {lean}`P` be a property of sets that
+holds for the empty set and passes from compact sets $`S` and $`T` to $`S \cup T`. If every point of
+a compact set {lean}`A` has a neighbourhood within {lean}`A` which is a compact subset of {lean}`A`
+with property {lean}`P`, then {lean}`A` has property {lean}`P`. Unlike
+{name}`IsCompact.induction_on`, {lean}`P` need not pass to subsets, and it is only used along
+compact sets. -/
 theorem _root_.IsCompact.induction_on_isCompact {A : Set X} (hA : IsCompact A) {P : Set X → Prop}
     (hempty : P ∅) (hunion : ∀ S T : Set X, IsCompact S → IsCompact T → P S → P T → P (S ∪ T))
     (hloc : ∀ x ∈ A, ∃ K ∈ 𝓝[A] x, K ⊆ A ∧ IsCompact K ∧ P K) : P A := by
@@ -223,9 +232,10 @@ theorem _root_.IsCompact.induction_on_isCompact {A : Set X} (hA : IsCompact A) {
     exact ⟨K, hK, K, hKc, inter_subset_left, hKA, hPK⟩
   rwa [subset_antisymm hKA (inter_self A ▸ hAK)] at hK
 
-/-- **A positive multiplier valid near each point of a compact set is uniform near the set.** If
-`g ≥ 0` near a compact set `K` and near each point of `K` some `c > 0` gives `c * g ≤ h`, then a
-single `c > 0` gives `c * g ≤ h` on a neighbourhood of `K`. -/
+/-- *A positive multiplier valid near each point of a compact set is uniform near the set.* If
+$`g \ge 0` near a compact set {lean}`K` and near each point of {lean}`K` some $`c > 0` gives
+$`c \cdot g \le h`, then a single $`c > 0` gives $`c \cdot g \le h` on a neighbourhood of {lean}`K`.
+-/
 theorem _root_.IsCompact.exists_pos_eventually_nhdsSet_mul_le {α : Type*} [Mul α] [Zero α] [One α]
     [LinearOrder α] [ZeroLEOneClass α] [NeZero (1 : α)] [MulPosMono α] {K : Set X}
     (hK : IsCompact K) {g h : X → α} (hg : ∀ᶠ y in 𝓝ˢ K, 0 ≤ g y)
@@ -245,8 +255,9 @@ theorem _root_.IsCompact.exists_pos_eventually_nhdsSet_mul_le {α : Type*} [Mul 
   exact ⟨c, c.property,
     eventually_nhdsSet_iff_forall.2 fun y hy ↦ (hc y hy).mono fun _ ↦ And.right⟩
 
-/-- **Connected components of a compact set are compact.** The connected component of a compact
-set `K` at a point is closed in `K`, hence compact; it is empty at a point outside `K`. -/
+/-- *Connected components of a compact set are compact.* The connected component of a compact set
+{lean}`K` at a point is closed in {lean}`K`, hence compact; it is empty at a point outside
+{lean}`K`. -/
 protected theorem _root_.IsCompact.connectedComponentIn {K : Set X} (hK : IsCompact K)
     (x : X) : IsCompact (connectedComponentIn K x) := by
   by_cases hx : x ∈ K
@@ -256,10 +267,11 @@ protected theorem _root_.IsCompact.connectedComponentIn {K : Set X} (hK : IsComp
   · rw [connectedComponentIn_eq_empty hx]
     exact isCompact_empty
 
-/-- **A continuous injection on a compact set maps components onto components.** If `f` is
-continuous and injective on a compact set `K` with values in a Hausdorff space, and `A ⊆ K`, then
-`f` maps the connected component of `A` at a point `x ∈ K` onto the connected component of
-`f '' A` at `f x`. Both sides are empty when `x ∉ A`. -/
+/-- *A continuous injection on a compact set maps components onto components.* If {lean}`f` is
+continuous and injective on a compact set {lean}`K` with values in a Hausdorff space, and
+$`A \subseteq K`, then {lean}`f` maps the connected component of {lean}`A` at a point $`x \in K`
+onto the connected component of $`f '' A` at {lean}`f x`. Both sides are empty when $`x \notin A`.
+-/
 theorem _root_.IsCompact.image_connectedComponentIn {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {K A : Set X} {f : X → Y} (hK : IsCompact K) (hf : ContinuousOn f K) (hinj : InjOn f K)
     (hA : A ⊆ K) {x : X} (hx : x ∈ K) :
@@ -279,29 +291,30 @@ theorem _root_.IsCompact.image_connectedComponentIn {Y : Type*} [TopologicalSpac
   · have hfx : f x ∉ f '' A := fun ⟨w, hwA, hw⟩ => hxA (hinj (hA hwA) hx hw ▸ hwA)
     rw [connectedComponentIn_eq_empty hxA, connectedComponentIn_eq_empty hfx, image_empty]
 
-/-- **A continuous injection on a compact set embeds it.** If `f` is continuous and injective on
-a compact set `K` with values in a Hausdorff space, then its restriction to `K` is a closed
-embedding. -/
+/-- *A continuous injection on a compact set embeds it.* If {lean}`f` is continuous and injective on
+a compact set {lean}`K` with values in a Hausdorff space, then its restriction to {lean}`K` is a
+closed embedding. -/
 theorem _root_.IsCompact.isClosedEmbedding_domRestrict {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     {K : Set X} {f : X → Y} (hK : IsCompact K) (hf : ContinuousOn f K) (hinj : InjOn f K) :
     IsClosedEmbedding (K.domRestrict f) :=
   have := isCompact_iff_compactSpace.1 hK
   hf.domRestrict.isClosedEmbedding hinj.injective
 
-/-- **Neighbourhoods in a compact set are read through a continuous injection.** Let `f` be
-continuous and injective on a compact set `K` with values in a Hausdorff space. For `x ∈ K` and a
-neighbourhood `s` of `x` within `K`, there is a neighbourhood `t` of `f x` such that every point of
-`K` that `f` maps into `t` lies in `s`. -/
+/-- *Neighbourhoods in a compact set are read through a continuous injection.* Let {lean}`f` be
+continuous and injective on a compact set {lean}`K` with values in a Hausdorff space. For $`x \in K`
+and a neighbourhood {lean}`s` of {lean}`x` within {lean}`K`, there is a neighbourhood $`t` of
+{lean}`f x` such that every point of {lean}`K` that {lean}`f` maps into $`t` lies in {lean}`s`. -/
 theorem _root_.IsCompact.exists_mem_nhds_inter_preimage_subset {Y : Type*} [TopologicalSpace Y]
     [T2Space Y] {K : Set X} {f : X → Y} (hK : IsCompact K) (hf : ContinuousOn f K)
     (hinj : InjOn f K) {x : X} (hx : x ∈ K) {s : Set X} (hs : s ∈ 𝓝[K] x) :
     ∃ t ∈ 𝓝 (f x), K ∩ f ⁻¹' t ⊆ s :=
   (hK.isClosedEmbedding_domRestrict hf hinj).isInducing.exists_mem_nhds_inter_preimage_subset hx hs
 
-/-- **Points of a compact set mapped near `y` stay near the fibre over `y`.** Let `f` be continuous
-on a compact set `K` with values in a Hausdorff space. If every point of `K` that `f` maps to `y`
-lies in an open set `N`, then there is a neighbourhood `t` of `y` such that every point of `K` that
-`f` maps into `t` lies in `N`. -/
+/-- *Points of a compact set mapped near {lean}`y` stay near the fibre over {lean}`y`.* Let
+{lean}`f` be continuous on a compact set {lean}`K` with values in a Hausdorff space. If every point
+of {lean}`K` that {lean}`f` maps to {lean}`y` lies in an open set {lean}`N`, then there is a
+neighbourhood $`t` of {lean}`y` such that every point of {lean}`K` that {lean}`f` maps into $`t`
+lies in {lean}`N`. -/
 theorem _root_.IsCompact.exists_mem_nhds_inter_preimage_subset_of_forall_eq {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] {K : Set X} {f : X → Y} (hK : IsCompact K)
     (hf : ContinuousOn f K) {N : Set X} (hN : IsOpen N) {y : Y} (hy : ∀ x ∈ K, f x = y → x ∈ N) :
@@ -313,21 +326,23 @@ theorem _root_.IsCompact.exists_mem_nhds_inter_preimage_subset_of_forall_eq {Y :
   by_contra hxN
   exact hxt ⟨x, ⟨hxK, hxN⟩, rfl⟩
 
-/-- **Convergence in a compact set is read through a continuous injection.** Let `f` be continuous
-and injective on a compact set `K` with values in a Hausdorff space, and let `g` eventually take
-values in `K`. If `f ∘ g` tends to `f x` for some `x ∈ K`, then `g` tends to `x`. -/
+/-- *Convergence in a compact set is read through a continuous injection.* Let {lean}`f` be
+continuous and injective on a compact set {lean}`K` with values in a Hausdorff space, and let
+{lean}`g` eventually take values in {lean}`K`. If $`f \circ g` tends to {lean}`f x` for some
+$`x \in K`, then {lean}`g` tends to {lean}`x`. -/
 theorem _root_.IsCompact.tendsto_nhds_of_tendsto_comp {Y ι : Type*} [TopologicalSpace Y]
     [T2Space Y] {K : Set X} {f : X → Y} (hK : IsCompact K) (hf : ContinuousOn f K)
     (hinj : InjOn f K) {l : Filter ι} {g : ι → X} (hg : ∀ᶠ i in l, g i ∈ K) {x : X} (hx : x ∈ K)
     (h : Tendsto (f ∘ g) l (𝓝 (f x))) : Tendsto g l (𝓝 x) :=
   (hK.isClosedEmbedding_domRestrict hf hinj).isInducing.tendsto_nhds_of_tendsto_comp hg hx h
 
-/-- **Limits read back through a continuous injection.** Let `f` be continuous and injective on a
-compact set `K`, with values in a Hausdorff space, and let `x i` be maps from a space `T` whose
-values at each point of a set `Ω ⊆ T` eventually lie in `K` along a nontrivial filter `l`. If the
-maps `f ∘ x i` converge along `l` pointwise on `Ω` to a map `g` continuous on `Ω`, then `g = f ∘ y`
-on `Ω` for a map `y` that is continuous on `Ω` and maps `Ω` into `K`, and the `x i` converge along
-`l` pointwise on `Ω` to `y`. -/
+/-- *Limits read back through a continuous injection.* Let {lean}`f` be continuous and injective on
+a compact set {lean}`K`, with values in a Hausdorff space, and let $`x(i)` be maps from a space
+{lean}`T` whose values at each point of a set $`\Omega \subseteq T` eventually lie in {lean}`K`
+along a nontrivial filter {lean}`l`. If the maps $`f \circ x i` converge along {lean}`l` pointwise
+on {lean}`Ω` to a map {lean}`g` continuous on {lean}`Ω`, then $`g = f \circ y` on {lean}`Ω` for a
+map $`y` that is continuous on {lean}`Ω` and maps {lean}`Ω` into {lean}`K`, and the $`x(i)` converge
+along {lean}`l` pointwise on {lean}`Ω` to $`y`. -/
 theorem _root_.IsCompact.exists_tendsto_of_tendsto_comp {Y : Type*} [TopologicalSpace Y]
     [T2Space Y] {K : Set X} (hK : IsCompact K) {f : X → Y} (hf : ContinuousOn f K)
     (hinj : InjOn f K) {T : Type*} [TopologicalSpace T] {Ω : Set T} {ι : Type*} {l : Filter ι}
@@ -340,16 +355,16 @@ theorem _root_.IsCompact.exists_tendsto_of_tendsto_comp {Y : Type*} [Topological
     (fun t ht ↦ (hK.image_of_continuousOn hf).isClosed.mem_of_tendsto (hlim t ht)
       ((hxK t ht).mono fun _ ↦ mem_image_of_mem f)) hlim
 
-/-- A family that eventually lies in a compact set `s` along an ultrafilter converges along it to
-a point of `s`. -/
+/-- A family that eventually lies in a compact set {lean}`s` along an ultrafilter converges along it
+to a point of {lean}`s`. -/
 theorem _root_.IsCompact.exists_tendsto_of_eventually_mem {ι : Type*} {s : Set X}
     (hs : IsCompact s) {U : Ultrafilter ι} {u : ι → X} (hu : ∀ᶠ i in U, u i ∈ s) :
     ∃ x ∈ s, Tendsto u U (𝓝 x) := by
   obtain ⟨x, hx, h⟩ := hs.ultrafilter_le_nhds' (U.map u) (Ultrafilter.mem_map.2 hu)
   exact ⟨x, hx, by rwa [Ultrafilter.coe_map] at h⟩
 
-/-- A sequence that eventually lies in a compact set `K` lies, as a whole, in some compact set:
-adjoin its finitely many earlier values to `K`. -/
+/-- A sequence that eventually lies in a compact set {lean}`K` lies, as a whole, in some compact
+set: adjoin its finitely many earlier values to {lean}`K`. -/
 theorem _root_.IsCompact.exists_isCompact_forall_mem_of_eventually_mem {u : ℕ → X} {K : Set X}
     (hK : IsCompact K) (hu : ∀ᶠ n in atTop, u n ∈ K) :
     ∃ B : Set X, IsCompact B ∧ ∀ n, u n ∈ B := by
@@ -359,8 +374,9 @@ theorem _root_.IsCompact.exists_isCompact_forall_mem_of_eventually_mem {u : ℕ 
   · exact Or.inl (mem_image_of_mem u h)
   · exact Or.inr (hN n h)
 
-/-- If the graph `t ↦ (t, γ t)` frequently meets a compact set `C` along a filter `l ≤ 𝓝 b` on a
-Hausdorff space, then `C` contains a point `(b, y)` at which `γ` accumulates along `l`. -/
+/-- If the graph $`t \mapsto (t, \gamma t)` frequently meets a compact set {lean}`C` along a filter
+{lean}`l ≤ 𝓝 b` on a Hausdorff space, then {lean}`C` contains a point $`(b, y)` at which {lean}`γ`
+accumulates along {lean}`l`. -/
 theorem _root_.IsCompact.exists_mem_mapClusterPt_of_frequently_prodMk_mem [T2Space X]
     {Y : Type*} [TopologicalSpace Y] {C : Set (X × Y)} (hC : IsCompact C) {γ : X → Y}
     {l : Filter X} {b : X} (hl : l ≤ 𝓝 b) (h : ∃ᶠ t in l, (t, γ t) ∈ C) :
@@ -372,8 +388,8 @@ theorem _root_.IsCompact.exists_mem_mapClusterPt_of_frequently_prodMk_mem [T2Spa
   have hp1 : p.1 = b := by_contra fun hne ↦ hb.ne (disjoint_nhds_nhds.2 hne).eq_bot
   exact ⟨p.2, hp1 ▸ hpC, hp.continuousAt_comp (f := Prod.snd) continuous_snd.continuousAt⟩
 
-/-- If the values `u i z` at one point `z ∈ S` tend to the cocompact filter, then no compact set
-contains the images `u i '' S` for every `i`. -/
+/-- If the values $`u(i, z)` at one point $`z \in S` tend to the cocompact filter, then no compact
+set contains the images $`u(i)(S)` for every $`i`. -/
 theorem not_exists_isCompact_forall_mapsTo_of_tendsto_cocompact {ι α : Type*} {l : Filter ι}
     [l.NeBot] {u : ι → α → X} {S : Set α} {z : α} (hz : z ∈ S)
     (hu : Tendsto (fun i ↦ u i z) l (cocompact X)) :
@@ -389,12 +405,12 @@ theorem not_isCompact_connectedComponent [PreconnectedSpace X] [NoncompactSpace 
   rw [PreconnectedSpace.connectedComponent_eq_univ]
   exact noncompact_univ X
 
-/-- The component in `Sᶜ` of a point of `S` is empty, so its closure is compact. -/
+/-- The component in $`S^c` of a point of {lean}`S` is empty, so its closure is compact. -/
 theorem isCompact_closure_connectedComponentIn_compl_of_mem {S : Set X} {x : X} (hx : x ∈ S) :
     IsCompact (closure (connectedComponentIn Sᶜ x)) := by
   simp [connectedComponentIn_eq_empty (notMem_compl_iff.2 hx)]
 
-/-- A point whose component in `Sᶜ` has noncompact closure lies outside `S`. -/
+/-- A point whose component in $`S^c` has noncompact closure lies outside {lean}`S`. -/
 theorem notMem_of_not_isCompact_closure_connectedComponentIn_compl {S : Set X} {x : X}
     (hx : ¬IsCompact (closure (connectedComponentIn Sᶜ x))) : x ∉ S :=
   fun hxS ↦ hx (isCompact_closure_connectedComponentIn_compl_of_mem hxS)
@@ -405,8 +421,9 @@ theorem _root_.IsSigmaCompact.union {s t : Set X} (hs : IsSigmaCompact s)
   rw [union_eq_iUnion]
   exact isSigmaCompact_iUnion _ (Bool.forall_bool.2 ⟨ht, hs⟩)
 
-/-- **Slices of a map proper on `s ×ˢ I` are proper**: if `(s ×ˢ I) ∩ H ⁻¹' K` is compact for
-every compact `K ⊆ U`, then so is `s ∩ H (·, t) ⁻¹' K` for every `t ∈ I`. -/
+/-- *Slices of a map proper on {lean}`s ×ˢ I` are proper*: if {lean}`(s ×ˢ I) ∩ H ⁻¹' K` is compact
+for every compact $`K \subseteq U`, then so is {lean}`s ∩ (fun x ↦ H (x, t)) ⁻¹' K` for every
+$`t \in I`. -/
 theorem isCompact_inter_preimage_comp_prodMk_left {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] [T1Space Z] {s : Set X} {I : Set Z} {H : X × Z → Y}
     {U : Set Y} (hHp : ∀ K : Set Y, IsCompact K → K ⊆ U → IsCompact ((s ×ˢ I) ∩ H ⁻¹' K))
@@ -424,8 +441,8 @@ theorem isCompact_inter_preimage_comp_prodMk_left {Y Z : Type*} [TopologicalSpac
   exact ((hHp K hK hKU).inter_right (isClosed_singleton.preimage continuous_snd)).image
     continuous_fst
 
-/-- Swapping the factors exchanges the ways a set meets the products `t ×ˢ u` and `u ×ˢ t`
-compactly. -/
+/-- Swapping the factors exchanges the ways a set meets the products {lean}`t ×ˢ u` and
+{lean}`u ×ˢ t` compactly. -/
 theorem isCompact_preimage_swap_inter_prod_iff {Y : Type*} [TopologicalSpace Y]
     {s : Set (X × Y)} {t : Set Y} {u : Set X} :
     IsCompact (Prod.swap ⁻¹' s ∩ t ×ˢ u) ↔ IsCompact (s ∩ u ×ˢ t) := by
@@ -433,9 +450,9 @@ theorem isCompact_preimage_swap_inter_prod_iff {Y : Type*} [TopologicalSpace Y]
   refine ⟨fun h ↦ ?_, fun h ↦ h.image continuous_swap⟩
   simpa only [image_image, Prod.swap_swap, image_id'] using h.image continuous_swap
 
-/-- **Coincidences of two maps form a compact set.** For maps `f`, `g` into a Hausdorff space,
-continuous on compact sets `s` and `t`, the pairs `(x, y) ∈ s ×ˢ t` with `f x = g y` form a
-compact set. -/
+/-- *Coincidences of two maps form a compact set.* For maps {lean}`f`, {lean}`g` into a Hausdorff
+space, continuous on compact sets {lean}`s` and {lean}`t`, the pairs {forward_lean}`(x, y) ∈ s ×ˢ t`
+with $`f(x) = g(y)` form a compact set. -/
 theorem _root_.IsCompact.prod_inter_setOf_eq {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] [T2Space Z] {s : Set X} {t : Set Y} (hs : IsCompact s)
     (ht : IsCompact t) {f : X → Z} {g : Y → Z} (hf : ContinuousOn f s) (hg : ContinuousOn g t) :
@@ -449,8 +466,8 @@ theorem _root_.IsCompact.prod_inter_setOf_eq {Y Z : Type*} [TopologicalSpace Y]
   ext z
   exact ⟨fun hz ↦ ⟨⟨z, hz.1⟩, hz.2, rfl⟩, by rintro ⟨z, hz, rfl⟩; exact ⟨z.property, hz⟩⟩
 
-/-- The points of a compact set `C` that a map continuous on `C` sends into a closed set `K` form
-a compact set. -/
+/-- The points of a compact set {lean}`C` that a map continuous on {lean}`C` sends into a closed set
+{lean}`K` form a compact set. -/
 theorem _root_.IsCompact.inter_preimage {Y : Type*} [TopologicalSpace Y] {C : Set X}
     {K : Set Y} {Φ : X → Y} (hC : IsCompact C) (hΦ : ContinuousOn Φ C) (hK : IsClosed K) :
     IsCompact (C ∩ Φ ⁻¹' K) := by
@@ -458,9 +475,11 @@ theorem _root_.IsCompact.inter_preimage {Y : Type*} [TopologicalSpace Y] {C : Se
   rw [← Subtype.image_preimage_coe]
   exact (hK.preimage hΦ.domRestrict).isCompact.image continuous_subtypeVal
 
-/-- Let `A` be compact and `Φ` continuous on `A` with values in `W`, and let `G` and `Φ` be inverse
-to each other, `G ∘ Φ = id` on `A` and `Φ ∘ G = id` on `W ∩ G ⁻¹' A`. Then the part of `W` that
-`G` maps into `A` is compact, since it is the image `Φ '' A`. `G` itself need not be continuous. -/
+/-- Let {lean}`A` be compact and {lean}`Φ` continuous on {lean}`A` with values in {lean}`W`, and let
+{lean}`G` and {lean}`Φ` be inverse to each other, $`G \circ \Phi = id` on {lean}`A` and
+$`\Phi \circ G = id` on {lean}`W ∩ G ⁻¹' A`. Then the part of {lean}`W` that {lean}`G` maps into
+{lean}`A` is compact, since it is the image $`\Phi '' A`. {lean}`G` itself need not be continuous.
+-/
 theorem _root_.IsCompact.inter_preimage_of_continuousOn_inverse {Y : Type*} [TopologicalSpace Y]
     {G : X → Y} {W : Set X} {Φ : Y → X} {A : Set Y} (hA : IsCompact A)
     (hΦ : ContinuousOn Φ A) (hΦW : MapsTo Φ A W) (hGΦ : ∀ v ∈ A, G (Φ v) = v)
@@ -473,17 +492,17 @@ theorem _root_.IsCompact.inter_preimage_of_continuousOn_inverse {Y : Type*} [Top
   rw [heq]
   exact hA.image_of_continuousOn hΦ
 
-/-- If the preimage of `K` under a continuous map is compact, so is the preimage of every closed
-`K' ⊆ K`. -/
+/-- If the preimage of {lean}`K` under a continuous map is compact, so is the preimage of every
+closed $`K' \subseteq K`. -/
 theorem _root_.IsCompact.preimage_of_isClosed_subset {Y : Type*} [TopologicalSpace Y] {f : X → Y}
     {K K' : Set Y} (h : IsCompact (f ⁻¹' K)) (hf : Continuous f) (hK' : IsClosed K')
     (hsub : K' ⊆ K) : IsCompact (f ⁻¹' K') :=
   h.of_isClosed_subset (hK'.preimage hf) (preimage_mono hsub)
 
-/-- **Solutions on an isolating set are compact.** Let `Φ` be a continuous family of maps
-`X → Y` parametrized by a compact space `P`, and let `U` be a set with compact closure on whose
-frontier no map of the family takes the value `y`. Then the solutions in `P × U` of
-`Φ (p, x) = y` form a compact set. -/
+/-- *Solutions on an isolating set are compact.* Let {lean}`Φ` be a continuous family of maps
+$`X \to Y` parametrized by a compact space {lean}`P`, and let {lean}`U` be a set with compact
+closure on whose frontier no map of the family takes the value {lean}`y`. Then the solutions in
+$`P \times U` of $`\Phi (p, x) = y` form a compact set. -/
 theorem isCompact_setOf_apply_eq_of_frontier {P Y : Type*} [TopologicalSpace P] [CompactSpace P]
     [TopologicalSpace Y] [T1Space Y] {U : Set X} (hU : IsCompact (closure U))
     {Φ : P × X → Y} (hΦc : Continuous Φ) {y : Y} (hΦ : ∀ p, ∀ x ∈ frontier U, Φ (p, x) ≠ y) :
@@ -503,16 +522,18 @@ theorem isCompact_setOf_apply_eq_of_frontier {P Y : Type*} [TopologicalSpace P] 
   ext ⟨p, x⟩
   simp [j, subset_closure x.property]
 
-/-- **A fixed point in the closure of an isolating set lies in it.** If `f` has no fixed point on
-the frontier of a set `U`, then every fixed point of `f` in the closure of `U` lies in `U`. -/
+/-- *A fixed point in the closure of an isolating set lies in it.* If {lean}`f` has no fixed point
+on the frontier of a set {lean}`U`, then every fixed point of {lean}`f` in the closure of {lean}`U`
+lies in {lean}`U`. -/
 theorem _root_.Function.IsFixedPt.mem_of_mem_closure {f : X → X} {U : Set X} {x : X}
     (hfx : Function.IsFixedPt f x) (hx : x ∈ closure U)
     (hf : ∀ y ∈ frontier U, ¬Function.IsFixedPt f y) : x ∈ U :=
   by_contra fun hxU ↦ hf x ⟨hx, fun h ↦ hxU (interior_subset h)⟩ hfx
 
-/-- **Fixed points on an isolating open set form a compact set.** If a continuous self-map `F` of a
-Hausdorff space has no fixed point on the frontier of an open set `U` with compact closure, then its
-fixed points in `U` are those in the closure of `U`, and they form a compact set. -/
+/-- *Fixed points on an isolating open set form a compact set.* If a continuous self-map {lean}`F`
+of a Hausdorff space has no fixed point on the frontier of an open set {lean}`U` with compact
+closure, then its fixed points in {lean}`U` are those in the closure of {lean}`U`, and they form a
+compact set. -/
 theorem _root_.ContinuousMap.isCompact_setOf_comp_subtypeVal_apply_eq [T2Space X] {F : C(X, X)}
     {U : TopologicalSpace.Opens X} (hU : IsCompact (closure (U : Set X)))
     (hF : ∀ x ∈ frontier (U : Set X), F x ≠ x) :
@@ -532,8 +553,8 @@ theorem _root_.IsCompact.finite_of_forall_isClosed {K S : Set X}
       ⟨T, hS T hT, Set.inter_eq_left.2 hT⟩
   exact (hK.of_isClosed_subset (hS S subset_rfl) hSK).finite hd
 
-/-- If open sets `U i` cover a compact set `K` and meet it in pairwise disjoint sets, then each
-`K ∩ U i` is compact: it is `K` minus the open union of the other `U j`. -/
+/-- If open sets {lean}`U i` cover a compact set {lean}`K` and meet it in pairwise disjoint sets,
+then each {lean}`K ∩ U i` is compact: it is {lean}`K` minus the open union of the other $`U(j)`. -/
 theorem _root_.IsCompact.inter_of_subset_iUnion {ι : Type*} {K : Set X} {U : ι → Set X}
     (hK : IsCompact K) (hU : ∀ i, IsOpen (U i))
     (hdisj : Pairwise fun i j ↦ Disjoint (K ∩ U i) (K ∩ U j)) (hKU : K ⊆ ⋃ i, U i) (i : ι) :
@@ -548,9 +569,9 @@ theorem _root_.IsCompact.inter_of_subset_iUnion {ι : Type*} {K : Set X} {U : ι
     · exact hj
     · exact absurd (mem_iUnion₂.2 ⟨j, hji, hj⟩) hzV
 
-/-- If open embeddings `e i` have ranges that cover a compact set `K` and meet it in pairwise
-disjoint sets, then each preimage `e i ⁻¹' K` is compact: it is the preimage of the compact set
-`K ∩ range (e i)` (`IsCompact.inter_of_subset_iUnion`). -/
+/-- If open embeddings {lean}`e i` have ranges that cover a compact set {lean}`K` and meet it in
+pairwise disjoint sets, then each preimage {lean}`e i ⁻¹' K` is compact: it is the preimage of the
+compact set {lean}`K ∩ range (e i)` ({name}`IsCompact.inter_of_subset_iUnion`). -/
 theorem _root_.IsCompact.preimage_of_subset_iUnion_range {ι : Type*} {Y : ι → Type*}
     [∀ i, TopologicalSpace (Y i)] {K : Set X} {e : ∀ i, Y i → X} (hK : IsCompact K)
     (he : ∀ i, IsOpenEmbedding (e i))
@@ -561,8 +582,8 @@ theorem _root_.IsCompact.preimage_of_subset_iUnion_range {ι : Type*} {Y : ι �
   exact (he i).isInducing.isCompact_preimage'
     (hK.inter_of_subset_iUnion (fun j ↦ (he j).isOpen_range) hdisj hKe i) inter_subset_right
 
-/-- In a compact Hausdorff space `X`, the punctured space `{x : X // x ≠ x₀}` is compact if and
-only if `x₀` is an isolated point (`{x₀}` is open). -/
+/-- In a compact Hausdorff space {lean}`X`, the punctured space {lean}`{x : X // x ≠ x₀}` is compact
+if and only if {lean}`x₀` is an isolated point ({lean}`({x₀} : Set X)` is open). -/
 theorem compactSpace_complSingleton_iff_isOpen_singleton [CompactSpace X] [T2Space X] {x₀ : X} :
     CompactSpace {x : X // x ≠ x₀} ↔ IsOpen ({x₀} : Set X) := by
   refine ⟨fun _ ↦ ?_, fun hx ↦ isCompact_iff_compactSpace.mp hx.isClosed_compl.isCompact⟩
@@ -571,8 +592,8 @@ theorem compactSpace_complSingleton_iff_isOpen_singleton [CompactSpace X] [T2Spa
   rw [← hrange]
   exact (isCompact_range continuous_subtypeVal).isClosed
 
-/-- In a compact space `X`, the inclusion of `{x : X // x ≠ x₀}` into `X` tends to `x₀` along the
-cocompact filter. -/
+/-- In a compact space {lean}`X`, the inclusion of {lean}`{x : X // x ≠ x₀}` into {lean}`X` tends to
+{lean}`x₀` along the cocompact filter. -/
 theorem tendsto_subtypeVal_cocompact_nhds [CompactSpace X] (x₀ : X) :
     Tendsto (Subtype.val : {x : X // x ≠ x₀} → X) (cocompact {x : X // x ≠ x₀}) (𝓝 x₀) := by
   rw [hasBasis_cocompact.tendsto_left_iff]
@@ -584,8 +605,8 @@ theorem tendsto_subtypeVal_cocompact_nhds [CompactSpace X] (x₀ : X) :
   rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, image_preimage_eq_iff.mpr hsub]
   exact hU₂.isClosed_compl.isCompact
 
-/-- In a T₀ space, a compact closed subset `S` is contained in an open subset `U` as soon as every
-closed point in `S` belongs to `U`. -/
+/-- In a T₀ space, a compact closed subset {lean}`S` is contained in an open subset {lean}`U` as
+soon as every closed point in {lean}`S` belongs to {lean}`U`. -/
 theorem _root_.IsCompact.subset_of_isClosed_of_forall_isClosed_singleton [T0Space X]
     {S U : Set X} (hSc : IsCompact S) (hS : IsClosed S) (hU : IsOpen U)
     (h : ∀ z ∈ S, IsClosed ({z} : Set X) → z ∈ U) : S ⊆ U := by
@@ -597,12 +618,14 @@ theorem _root_.IsCompact.subset_of_isClosed_of_forall_isClosed_singleton [T0Spac
   exact hwU (h w hwS (by simpa [image_singleton] using
     hS.isClosedEmbedding_subtypeVal.isClosedMap _ hwcl))
 
-/-- A nonempty compact set whose points are pairwise comparable for specialization contains a
-point that is a specialization of each of its points. This is the analogue of
-`IsCompact.exists_isGreatest` for the specialization preorder, which need not be linear and in
-which `closure {x}` plays the role of the closed interval `Set.Ici x`. The proof is adapted from
-Mathlib's proof of `IsCompact.exists_isLeast` (in `Mathlib/Topology/Order/Compact.lean`), with the
-closed sets `closure {y}` in place of the intervals `Set.Iic y`. -/
+/-- A nonempty compact set whose points are pairwise comparable for specialization contains a point
+that is a specialization of each of its points. This is the analogue of
+{name (scope := "Mathlib.Topology.Order.Compact")}`IsCompact.exists_isGreatest` for the
+specialization preorder, which need not be linear and in which $`\operatorname{closure}(\{x\})`
+plays the role of the closed interval {name}`Set.Ici` $`x`. The proof is adapted from Mathlib's
+proof of {name (scope := "Mathlib.Topology.Order.Compact")}`IsCompact.exists_isLeast` (in
+{module -checked}`Mathlib.Topology.Order.Compact`), with the closed sets
+$`\operatorname{closure}(\{y\})` in place of the intervals {name}`Set.Iic` $`y`. -/
 theorem _root_.IsCompact.exists_forall_specializes {K : Set X} (hK : IsCompact K)
     (hne : K.Nonempty) (hc : IsChain (· ⤳ ·) K) : ∃ x ∈ K, ∀ y ∈ K, y ⤳ x := by
   have : Nonempty K := hne.to_subtype
@@ -618,9 +641,10 @@ theorem _root_.IsCompact.exists_forall_specializes {K : Set X} (hK : IsCompact K
   obtain ⟨y, hy⟩ := hK.elim_directed_family_closed _ (fun _ ↦ isClosed_closure) H hdir
   exact disjoint_left.1 hy y.property (subset_closure rfl)
 
-/-- If maps `f i` converge to `g` continuously within a compact set `A` at every point of `A`,
-that is `f p.1 p.2 → g a` as `p → (l, a)` with the second coordinate in `A`, and `g` maps `A` into
-an open set `t`, then eventually along `l` the map `f i` maps `A` into `t`. -/
+/-- If maps $`f(i)` converge to {lean}`g` continuously within a compact set {lean}`A` at every point
+of {lean}`A`, that is $`f(p_1, p_2) \to g(a)` as $`p \to (l, a)` with the second coordinate in
+{lean}`A`, and {lean}`g` maps {lean}`A` into an open set {lean}`t`, then eventually along {lean}`l`
+the map $`f(i)` maps {lean}`A` into {lean}`t`. -/
 theorem _root_.IsCompact.eventually_forall_mem_of_tendsto_prod_nhdsWithin {Y ι : Type*}
     [TopologicalSpace Y] {l : Filter ι} {f : ι → X → Y} {g : X → Y} {A : Set X} {t : Set Y}
     (hA : IsCompact A) (ht : IsOpen t)
@@ -634,9 +658,9 @@ theorem _root_.IsCompact.eventually_forall_mem_of_tendsto_prod_nhdsWithin {Y ι 
         fun p hp hpA ↦ hPQ hp.1 (hp.2 hpA)
   exact (Filter.Eventually.curry h).mono fun _ hi a ha ↦ hi.self_of_nhdsSet a ha ha
 
-/-- If maps `f i` converge to `g` continuously at every point of a compact set `A`, that is
-`f p.1 p.2 → g a` as `p → (l, a)`, and `g` maps `A` into an open set `t`, then eventually along
-`l` the map `f i` maps `A` into `t`. -/
+/-- If maps $`f(i)` converge to {lean}`g` continuously at every point of a compact set {lean}`A`,
+that is $`f(p_1, p_2) \to g(a)` as $`p \to (l, a)`, and {lean}`g` maps {lean}`A` into an open set
+{lean}`t`, then eventually along {lean}`l` the map $`f(i)` maps {lean}`A` into {lean}`t`. -/
 theorem _root_.IsCompact.eventually_forall_mem_of_tendsto_prod_nhds {Y ι : Type*}
     [TopologicalSpace Y] {l : Filter ι} {f : ι → X → Y} {g : X → Y} {A : Set X} {t : Set Y}
     (hA : IsCompact A) (ht : IsOpen t)
@@ -645,9 +669,10 @@ theorem _root_.IsCompact.eventually_forall_mem_of_tendsto_prod_nhds {Y ι : Type
   hA.eventually_forall_mem_of_tendsto_prod_nhdsWithin ht
     (fun a ha ↦ (hconv a ha).mono_left (prod_mono le_rfl nhdsWithin_le_nhds)) hmem
 
-/-- **Tube lemma within a set.** If a family `F` is jointly continuous within `P × s` at every
-point of `{p₀} × K`, for a compact `K ⊆ s`, and `F p₀` maps `K` into an open set `O`, then `F p`
-maps `K` into `O` for every `p` near `p₀`. -/
+/-- *Tube lemma within a set.* If a family {lean}`F` is jointly continuous within $`P \times s` at
+every point of $`\{p_0\} \times K`, for a compact $`K \subseteq s`, and {lean}`F p₀` maps {lean}`K`
+into an open set {lean}`O`, then $`F(p)` maps {lean}`K` into {lean}`O` for every $`p` near
+{lean}`p₀`. -/
 theorem _root_.IsCompact.eventually_forall_mem_of_continuousWithinAt {P Y : Type*}
     [TopologicalSpace P] [TopologicalSpace Y] {F : P → X → Y} {p₀ : P} {s K : Set X} {O : Set Y}
     (hK : IsCompact K) (hKs : K ⊆ s) (hO : IsOpen O)
@@ -659,8 +684,8 @@ theorem _root_.IsCompact.eventually_forall_mem_of_continuousWithinAt {P Y : Type
         (hO.mem_nhds (hFK t ht)))).mono fun y hy hy₂ ↦ hy ⟨mem_univ _, hy₂⟩
   exact h.mono fun p hp t ht ↦ hp t ht (hKs ht)
 
-/-- If every point of a compact set `K` has a neighbourhood on which `P i` eventually holds along
-`l`, then some open set containing `K` has the same property. -/
+/-- If every point of a compact set {lean}`K` has a neighbourhood on which $`P(i)` eventually holds
+along {lean}`l`, then some open set containing {lean}`K` has the same property. -/
 theorem _root_.IsCompact.exists_isOpen_eventually_forall {ι : Type*} {l : Filter ι}
     {P : ι → X → Prop} {K : Set X} (hK : IsCompact K)
     (h : ∀ y ∈ K, ∃ U ∈ 𝓝 y, ∀ᶠ i in l, ∀ x ∈ U, P i x) :
@@ -673,10 +698,11 @@ theorem _root_.IsCompact.exists_isOpen_eventually_forall {ι : Type*} {l : Filte
   obtain ⟨U, hUo, hKU, hUV⟩ := mem_nhdsSet_iff_exists.1 hV
   exact ⟨U, hUo, hKU, mem_of_superset ht fun i hi x hx ↦ @htV (i, x) ⟨hi, hUV hx⟩⟩
 
-/-- **The Lebesgue number lemma along a parameter filter.** Let `F : X × P → X` satisfy
-`F (x, p) → x` along `𝓝 x ×ˢ l` for every point `x` of a compact set `K`. If every `x ∈ K`
-has a neighbourhood `U x`, then a single set `V ∈ l` works for all of `K`: for each `x ∈ K` the
-points `F (x, v)`, `v ∈ V`, lie in `U y` for some `y ∈ K`. -/
+/-- *The Lebesgue number lemma along a parameter filter.* Let $`F : X \times P \to X` satisfy
+$`F (x, p) \to x` along $`\mathcal{N}(x) \times l` for every point $`x` of a compact set {lean}`K`.
+If every $`x \in K` has a neighbourhood $`U(x)`, then a single set $`V \in l` works for all of
+{lean}`K`: for each $`x \in K` the points $`F(x, v)`, $`v \in V`, lie in $`U(y)` for some
+$`y \in K`. -/
 theorem _root_.IsCompact.lebesgue_number_lemma_of_tendsto {P : Type*} {l : Filter P}
     {F : X × P → X} {K : Set X} (hK : IsCompact K) (hF : ∀ x ∈ K, Tendsto F (𝓝 x ×ˢ l) (𝓝 x))
     {U : X → Set X} (hU : ∀ x ∈ K, U x ∈ 𝓝 x) :
@@ -691,9 +717,10 @@ theorem _root_.IsCompact.lebesgue_number_lemma_of_tendsto {P : Type*} {l : Filte
   obtain ⟨V, hV, hVP⟩ := eventually_smallSets.1 h
   exact ⟨V, hV, fun x hx ↦ hVP V subset_rfl x (hKO hx)⟩
 
-/-- **Fibres of a closed set vary upper semicontinuously.** Let `C ⊆ P × X` be closed, and suppose
-that for `w` near `w₀` the fibre `{x | (w, x) ∈ C}` lies in a fixed compact set `K`. Then every
-open set `U` containing the fibre over `w₀` contains the fibres over all `w` near `w₀`. -/
+/-- *Fibres of a closed set vary upper semicontinuously.* Let $`C \subseteq P \times X` be closed,
+and suppose that for $`w` near {lean}`w₀` the fibre $`\{x \mid (w, x) \in C\}` lies in a fixed
+compact set {lean}`K`. Then every open set {lean}`U` containing the fibre over {lean}`w₀` contains
+the fibres over all $`w` near {lean}`w₀`. -/
 theorem _root_.IsClosed.eventually_preimage_prodMk_subset {P : Type*} [TopologicalSpace P]
     {C : Set (P × X)} (hC : IsClosed C) {K : Set X} (hK : IsCompact K) {w₀ : P}
     (hKC : ∀ᶠ w in 𝓝 w₀, Prod.mk w ⁻¹' C ⊆ K) {U : Set X} (hU : IsOpen U)
@@ -706,9 +733,10 @@ theorem _root_.IsClosed.eventually_preimage_prodMk_subset {P : Type*} [Topologic
   by_contra hxU
   exact hwU x ⟨hwK hx, hxU⟩ hx
 
-/-- **A tube between the fibres of a compact set and of an open set.** Let `K` be a compact subset
-of an open set `O ⊆ P × X`, with `P` Hausdorff. Then some open set `V ⊆ X` contains the fibre
-`{x | (w, x) ∈ K}` and lies in the fibre `{x | (w, x) ∈ O}` for every `w` near `w₀`. -/
+/-- *A tube between the fibres of a compact set and of an open set.* Let {lean}`K` be a compact
+subset of an open set $`O \subseteq P \times X`, with {lean}`P` Hausdorff. Then some open set
+$`V \subseteq X` contains the fibre $`\{x \mid (w, x) \in K\}` and lies in the fibre
+$`\{x \mid (w, x) \in O\}` for every $`w` near {lean}`w₀`. -/
 theorem _root_.IsCompact.exists_isOpen_eventually_preimage_prodMk_subset {P : Type*}
     [TopologicalSpace P] [T2Space P] {O K : Set (P × X)} (hK : IsCompact K) (hO : IsOpen O)
     (hKO : K ⊆ O) (w₀ : P) :
@@ -741,8 +769,8 @@ section TubeLemma
 variable {α E P : Type*} [TopologicalSpace α] [CompactSpace α] [TopologicalSpace E]
   [TopologicalSpace P] {ι : α → P} {W : Set (E × P)}
 
-/-- If `W` is open and `ι` is continuous on a compact space, the set of parameters `x` with
-`{x} × ι(α) ⊆ W` is open. -/
+/-- If {lean}`W` is open and {lean}`ι` is continuous on a compact space, the set of parameters $`x`
+with $`\{x\} \times \iota(\alpha) \subseteq W` is open. -/
 theorem isOpen_forall_prodMk_mem (hι : Continuous ι) (hW : IsOpen W) :
     IsOpen {x : E | ∀ y, (x, ι y) ∈ W} :=
   isOpen_iff_eventually.2 fun _ hx₀ ↦
@@ -752,9 +780,10 @@ theorem isOpen_forall_prodMk_mem (hι : Continuous ι) (hW : IsOpen W) :
 
 end TubeLemma
 
-/-- **Compact sublevels survive modification on a compact set.** If `g` agrees with `f` off a
-compact set `K`, the sublevel of `f` at `c` is compact and the sublevel of `g` at `c` is closed,
-then the sublevel of `g` at `c` is compact: it lies in the union of the sublevel of `f` and `K`. -/
+/-- *Compact sublevels survive modification on a compact set.* If {lean}`g` agrees with {lean}`f`
+off a compact set {lean}`K`, the sublevel of {lean}`f` at {lean}`c` is compact and the sublevel of
+{lean}`g` at {lean}`c` is closed, then the sublevel of {lean}`g` at {lean}`c` is compact: it lies in
+the union of the sublevel of {lean}`f` and {lean}`K`. -/
 theorem _root_.IsCompact.setOf_le_of_eqOn_compl {α : Type*} [LE α] {f g : X → α} {K : Set X}
     {c : α} (hf : IsCompact {x | f x ≤ c}) (hK : IsCompact K) (hfg : EqOn f g Kᶜ)
     (hg : IsClosed {x | g x ≤ c}) : IsCompact {x | g x ≤ c} := by

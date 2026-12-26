@@ -15,68 +15,74 @@ public import TauCeti.Topology.Algebra.MvPolynomial.HomogeneousSubmodule
 public import TauCeti.Topology.Algebra.Projectivization
 
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective zero loci and their incidence variety are closed
 
-Complex projective space `ℙ ℂ (Fin N → ℂ)` with its quotient topology is compact and Hausdorff.
-The zero locus `complexProjectiveZeroLocus p` of any family of polynomials is closed in it, hence
-compact.
+Complex projective space $`\mathbb{P}\,\mathbb{C}\,(\operatorname{Fin} N \to \mathbb{C})` with its
+quotient topology is compact and Hausdorff. The zero locus
+{forward_lean (ns := TauCeti)}`complexProjectiveZeroLocus p` of any family of polynomials is closed
+in it, hence compact.
 
-For a family of degrees `d : ι → ℕ`, the coefficient space `∀ i, homogeneousSubmodule (Fin N) ℂ
-(d i)` parametrizes all families of homogeneous equations of these degrees, the zero equations
-included. The incidence variety `complexProjectiveIncidence N d` is the set of pairs `(c, L)` of
-such a family and a point of its zero locus, so that its fibre over `c` is the zero locus of the
-equations `c i`. It is closed in the product of the coefficient space with projective space.
-Since projective space is compact, the projection of the incidence variety to the coefficient
-space is a proper map; in particular it maps closed subsets to closed subsets.
+For a family of degrees $`d : \iota \to \mathbb{N}`, the coefficient space
+$`\forall i, \operatorname{homogeneousSubmodule}(\operatorname{Fin} N, \mathbb{C}, d(i))`
+parametrizes all families of homogeneous equations of these degrees, the zero equations included.
+The incidence variety {forward_lean (ns := TauCeti)}`complexProjectiveIncidence N d` is the set of
+pairs $`(c, L)` of such a family and a point of its zero locus, so that its fibre over $`c` is the
+zero locus of the equations $`c(i)`. It is closed in the product of the coefficient space with
+projective space. Since projective space is compact, the projection of the incidence variety to the
+coefficient space is a proper map; in particular it maps closed subsets to closed subsets.
 
 For a fixed family of homogeneous equations, the points of projective space at which the
 cone Jacobian is surjective form an open set, by lower semicontinuity of the rank, so the points of
 the zero locus where the Jacobian test fails form a closed set.
 
-The locus `complexProjectiveBadRankLocus N d` of incidence points where the cone Jacobian of
-the equations does not have full rank is closed as well, by lower semicontinuity of the rank.
-Its projection is therefore closed, and its complement, the set of coefficients all of whose
-zero-locus points have full Jacobian rank, is open. This open set is the parameter space for
-families of zero loci cut out by equations of full Jacobian rank everywhere.
+The locus {forward_lean (ns := TauCeti)}`complexProjectiveBadRankLocus N d` of incidence points
+where the cone Jacobian of the equations does not have full rank is closed as well, by lower
+semicontinuity of the rank. Its projection is therefore closed, and its complement, the set of
+coefficients all of whose zero-locus points have full Jacobian rank, is open. This open set is the
+parameter space for families of zero loci cut out by equations of full Jacobian rank everywhere.
 
-For homogeneous equations, the standard affine chart where coordinate `i` is nonzero restricts to
-a homeomorphism from the part of the zero locus outside the hyperplane `{x_i = 0}` onto the
+For homogeneous equations, the standard affine chart where coordinate $`i` is nonzero restricts to
+a homeomorphism from the part of the zero locus outside the hyperplane $`\{x_i = 0\}` onto the
 affine zero locus of the dehomogenized equations.
-Any hyperplane `{ℓ = 0}` is carried onto a coordinate hyperplane by a linear automorphism of
-`ℂⁿ⁺¹`.
+Any hyperplane $`\{\ell = 0\}` is carried onto a coordinate hyperplane by a linear automorphism of
+$`\mathbb{C}^{n+1}`.
 
 ## Main definitions
 
-* `TauCeti.complexProjectiveIncidence N d`: the incidence variety of pairs `(c, L)` of a family
-  `c` of homogeneous equations of degrees `d` in `N` variables and a point `L` of its zero locus.
-* `TauCeti.complexProjectiveBadRankLocus N d`: the points of the incidence variety where the
-  cone Jacobian of the equations is not surjective.
+* {forward_lean}`TauCeti.complexProjectiveIncidence N d`: the incidence variety of pairs $`(c, L)`
+  of a family $`c` of homogeneous equations of degrees $`d` in $`N` variables and a point $`L` of
+  its zero locus.
+* {forward_lean}`TauCeti.complexProjectiveBadRankLocus N d`: the points of the incidence variety
+  where the cone Jacobian of the equations is not surjective.
 
 ## Main results
 
-* `TauCeti.isClosed_complexProjectiveZeroLocus`, `TauCeti.isCompact_complexProjectiveZeroLocus`:
-  zero loci are closed and compact.
-* `TauCeti.mk_preimage_complexProjectiveIncidence`: the fibre of the incidence variety over `c`
-  is the zero locus of `c`.
-* `TauCeti.isClosed_complexProjectiveIncidence`: the incidence variety is closed.
-* `TauCeti.isProperMap_complexProjectiveIncidence_fst`: its projection to the coefficient space
-  is proper.
-* `TauCeti.isOpen_setOfPred_mulVec_surjective_jacobiMatrixAt_rep`: the points at which the cone
-  Jacobian of a fixed family is surjective form an open set.
-* `TauCeti.isClosed_complexProjectiveBadRankLocus`: the bad-rank locus is closed.
-* `TauCeti.isOpen_setOfPred_forall_mulVec_surjective_jacobiMatrixAt`: the coefficients whose cone
-  Jacobian has full rank at every nonzero common zero form an open set.
-* `TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph`: the affine chart identifies the part
-  of a homogeneous zero locus outside a coordinate hyperplane with the affine zero locus of the
+* {forward}`TauCeti.isClosed_complexProjectiveZeroLocus`,
+  {forward}`TauCeti.isCompact_complexProjectiveZeroLocus`: zero loci are closed and compact.
+* {forward}`TauCeti.mk_preimage_complexProjectiveIncidence`: the fibre of the incidence variety over
+  $`c` is the zero locus of $`c`.
+* {forward}`TauCeti.isClosed_complexProjectiveIncidence`: the incidence variety is closed.
+* {forward}`TauCeti.isProperMap_complexProjectiveIncidence_fst`: its projection to the coefficient
+  space is proper.
+* {forward}`TauCeti.isOpen_setOfPred_mulVec_surjective_jacobiMatrixAt_rep`: the points at which the
+  cone Jacobian of a fixed family is surjective form an open set.
+* {forward}`TauCeti.isClosed_complexProjectiveBadRankLocus`: the bad-rank locus is closed.
+* {forward}`TauCeti.isOpen_setOfPred_forall_mulVec_surjective_jacobiMatrixAt`: the coefficients
+  whose cone Jacobian has full rank at every nonzero common zero form an open set.
+* {forward}`TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph`: the affine chart identifies the
+  part of a homogeneous zero locus outside a coordinate hyperplane with the affine zero locus of the
   dehomogenized equations.
-* `TauCeti.exists_mapProjectivization_notMem_affineOpen_iff`: a linear automorphism carries any
-  hyperplane `{ℓ = 0}` onto a coordinate hyperplane.
+* {forward}`TauCeti.exists_mapProjectivization_notMem_affineOpen_iff`: a linear automorphism carries
+  any hyperplane $`\{\ell = 0\}` onto a coordinate hyperplane.
 
 ## References
 
-* J. Harris, *Algebraic Geometry: A First Course*, Lecture 14, for the projective Jacobian
+* J. Harris, _Algebraic Geometry: A First Course_, Lecture 14, for the projective Jacobian
   criterion and the incidence correspondence of hypersurfaces.
 -/
 
@@ -117,9 +123,10 @@ instance (p : ι → MvPolynomial (Fin N) ℂ) : CompactSpace (complexProjective
 /-! ### The incidence variety -/
 
 variable (N) in
-/-- The **incidence variety** of homogeneous equations of degrees `d` in `N` variables: the pairs
-`(c, L)` of a family `c` in the coefficient space `∀ i, homogeneousSubmodule (Fin N) ℂ (d i)` and a
-point `L` of complex projective space at which every equation `c i` vanishes. -/
+/-- The *incidence variety* of homogeneous equations of degrees {lean}`d` in {lean}`N` variables:
+the pairs $`(c, L)` of a family $`c` in the coefficient space
+{lean}`∀ i, homogeneousSubmodule (Fin N) ℂ (d i)` and a point $`L` of complex projective space at
+which every equation $`c(i)` vanishes. -/
 def complexProjectiveIncidence (d : ι → ℕ) :
     Set ((∀ i, homogeneousSubmodule (Fin N) ℂ (d i)) × ℙ ℂ (Fin N → ℂ)) :=
   {x | x.2 ∈ complexProjectiveZeroLocus fun i ↦ (x.1 i : MvPolynomial (Fin N) ℂ)}
@@ -135,15 +142,15 @@ theorem mem_complexProjectiveIncidence
       x.2 ∈ complexProjectiveZeroLocus fun i ↦ (x.1 i : MvPolynomial (Fin N) ℂ) :=
   Iff.rfl
 
-/-- The fibre of the incidence variety over a family of equations `c` is its zero locus. -/
+/-- The fibre of the incidence variety over a family of equations {lean}`c` is its zero locus. -/
 @[simp]
 theorem mk_preimage_complexProjectiveIncidence (c : ∀ i, homogeneousSubmodule (Fin N) ℂ (d i)) :
     Prod.mk c ⁻¹' complexProjectiveIncidence N d =
       complexProjectiveZeroLocus fun i ↦ (c i : MvPolynomial (Fin N) ℂ) :=
   (rfl)
 
-/-- A pair `(c, [v])` lies in the incidence variety exactly when every equation `c i` vanishes at
-the representative `v`. -/
+/-- A pair $`(c, [v])` lies in the incidence variety exactly when every equation $`c(i)` vanishes at
+the representative {lean}`v`. -/
 theorem mk_mem_complexProjectiveIncidence_iff (c : ∀ i, homogeneousSubmodule (Fin N) ℂ (d i))
     (v : Fin N → ℂ) (hv : v ≠ 0) :
     (c, Projectivization.mk ℂ v hv) ∈ complexProjectiveIncidence N d ↔
@@ -163,7 +170,7 @@ theorem isClosed_complexProjectiveIncidence (d : ι → ℕ) :
   simp only [Set.mem_preimage, Prod.map_apply, id_eq, Projectivization.mk'_eq_mk,
     mk_mem_complexProjectiveIncidence_iff, Set.mem_ofPred_eq]
 
-/-- **The incidence projection is proper.** Projecting the incidence variety to the coefficient
+/-- *The incidence projection is proper.* Projecting the incidence variety to the coefficient
 space is a proper map, since projective space is compact. In particular the image of every
 closed subset of the incidence variety is closed. -/
 theorem isProperMap_complexProjectiveIncidence_fst (d : ι → ℕ) :
@@ -172,7 +179,7 @@ theorem isProperMap_complexProjectiveIncidence_fst (d : ι → ℕ) :
 
 /-! ### Full rank at a point -/
 
-/-- **Full rank is an open condition on the point.** For a family of homogeneous
+/-- *Full rank is an open condition on the point.* For a family of homogeneous
 equations, the points of projective space at which the cone Jacobian is surjective form an open
 set. In particular, the points of the zero locus where the cone Jacobian is not surjective form a
 closed set. -/
@@ -194,10 +201,10 @@ theorem isOpen_setOfPred_mulVec_surjective_jacobiMatrixAt_rep
 /-! ### The bad-rank locus -/
 
 variable (N) in
-/-- The **bad-rank locus** of the incidence variety: the pairs `(c, L)` in the incidence variety
-at which the cone Jacobian of the equations `c i`, evaluated at a representative of `L`, is not
-surjective. By `mk_mem_complexProjectiveBadRankLocus_iff` this does not depend on the chosen
-representative. -/
+/-- The *bad-rank locus* of the incidence variety: the pairs $`(c, L)` in the incidence variety at
+which the cone Jacobian of the equations $`c(i)`, evaluated at a representative of $`L`, is not
+surjective. By {forward}`mk_mem_complexProjectiveBadRankLocus_iff` this does not depend on the
+chosen representative. -/
 def complexProjectiveBadRankLocus (d : ι → ℕ) :
     Set ((∀ i, homogeneousSubmodule (Fin N) ℂ (d i)) × ℙ ℂ (Fin N → ℂ)) :=
   {x | x ∈ complexProjectiveIncidence N d ∧
@@ -216,9 +223,9 @@ theorem complexProjectiveBadRankLocus_subset (d : ι → ℕ) :
     complexProjectiveBadRankLocus N d ⊆ complexProjectiveIncidence N d :=
   fun _ hx ↦ hx.1
 
-/-- A pair `(c, [v])` lies in the bad-rank locus exactly when every equation `c i` vanishes at
-`v` and the cone Jacobian of the equations at `v` is not surjective, for any representative
-`v`. -/
+/-- A pair $`(c, [v])` lies in the bad-rank locus exactly when every equation $`c(i)` vanishes at
+{lean}`v` and the cone Jacobian of the equations at {lean}`v` is not surjective, for any
+representative {lean}`v`. -/
 theorem mk_mem_complexProjectiveBadRankLocus_iff
     (c : ∀ i, homogeneousSubmodule (Fin N) ℂ (d i)) (v : Fin N → ℂ) (hv : v ≠ 0) :
     (c, Projectivization.mk ℂ v hv) ∈ complexProjectiveBadRankLocus N d ↔
@@ -253,9 +260,9 @@ theorem isClosed_image_fst_complexProjectiveBadRankLocus (d : ι → ℕ) :
     IsClosed (Prod.fst '' complexProjectiveBadRankLocus N d) :=
   isClosedMap_fst_of_compactSpace _ (isClosed_complexProjectiveBadRankLocus d)
 
-/-- **Full rank is an open condition on the equations.** The families `c` of homogeneous
-equations of degrees `d` whose cone Jacobian is surjective at every nonzero common zero form an
-open subset of the coefficient space. -/
+/-- *Full rank is an open condition on the equations.* The families $`c` of homogeneous equations of
+degrees {lean}`d` whose cone Jacobian is surjective at every nonzero common zero form an open subset
+of the coefficient space. -/
 theorem isOpen_setOfPred_forall_mulVec_surjective_jacobiMatrixAt (d : ι → ℕ) :
     IsOpen {c : ∀ i, homogeneousSubmodule (Fin N) ℂ (d i) | ∀ v : Fin N → ℂ, v ≠ 0 →
       (∀ i, eval v (c i : MvPolynomial (Fin N) ℂ) = 0) →
@@ -276,8 +283,8 @@ section AffineChart
 
 variable {n : ℕ} {p : ι → MvPolynomial (Fin (n + 1)) ℂ}
 
-/-- The standard affine chart where coordinate `i` is nonzero maps the part of a homogeneous zero
-locus in that chart onto the affine zero locus of the dehomogenized equations. -/
+/-- The standard affine chart where coordinate {lean}`i` is nonzero maps the part of a homogeneous
+zero locus in that chart onto the affine zero locus of the dehomogenized equations. -/
 theorem image_affineChart_complexProjectiveZeroLocus_inter_affineOpen
     (hp : ∀ k, (p k).IsHomogeneous (d k)) (i : Fin (n + 1)) :
     Projectivization.affineChart i '' (complexProjectiveZeroLocus p ∩
@@ -294,9 +301,9 @@ theorem image_affineChart_complexProjectiveZeroLocus_inter_affineOpen
     · rw [← Projectivization.affineChart_source]
       exact (Projectivization.affineChart i).map_target (by simp)
 
-/-- **The affine part of a projective zero locus.** The standard affine chart where coordinate `i`
-is nonzero restricts to a homeomorphism from the part of a homogeneous zero locus outside the
-hyperplane `{x_i = 0}` onto the affine zero locus of the dehomogenized equations. -/
+/-- *The affine part of a projective zero locus.* The standard affine chart where coordinate
+{lean}`i` is nonzero restricts to a homeomorphism from the part of a homogeneous zero locus outside
+the hyperplane $`\{x_i = 0\}` onto the affine zero locus of the dehomogenized equations. -/
 noncomputable def complexProjectiveZeroLocusAffineOpenHomeomorph
     (hp : ∀ k, (p k).IsHomogeneous (d k)) (i : Fin (n + 1)) :
     ↥(complexProjectiveZeroLocus p ∩ Projectivization.affineOpen i) ≃ₜ
@@ -304,7 +311,7 @@ noncomputable def complexProjectiveZeroLocusAffineOpenHomeomorph
   Projectivization.interAffineOpenHomeomorph
     (image_affineChart_complexProjectiveZeroLocus_inter_affineOpen hp i)
 
-/-- The homeomorphism `TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph` is the affine
+/-- The homeomorphism {name}`TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph` is the affine
 chart. -/
 @[simp]
 theorem coe_complexProjectiveZeroLocusAffineOpenHomeomorph_apply
@@ -314,8 +321,8 @@ theorem coe_complexProjectiveZeroLocusAffineOpenHomeomorph_apply
       Projectivization.affineChart i L := by
   simp [complexProjectiveZeroLocusAffineOpenHomeomorph]
 
-/-- The inverse of `TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph` is the inverse affine
-chart, sending `z` to `[z₀ : ⋯ : 1 : ⋯ : zₙ₋₁]`. -/
+/-- The inverse of {name}`TauCeti.complexProjectiveZeroLocusAffineOpenHomeomorph` is the inverse
+affine chart, sending {lean}`z` to $`[z_0 : \cdots : 1 : \cdots : z_{n-1}]`. -/
 @[simp]
 theorem coe_complexProjectiveZeroLocusAffineOpenHomeomorph_symm_apply
     (hp : ∀ k, (p k).IsHomogeneous (d k)) (i : Fin (n + 1))
@@ -324,10 +331,11 @@ theorem coe_complexProjectiveZeroLocusAffineOpenHomeomorph_symm_apply
       (Projectivization.affineChart i).symm z := by
   simp [complexProjectiveZeroLocusAffineOpenHomeomorph]
 
-/-- **A hyperplane is a coordinate hyperplane after a linear change of coordinates.** For a
-nonzero linear form `ℓ`, some linear automorphism `φ` of `ℂⁿ⁺¹` maps the hyperplane `{ℓ = 0}` onto
-a coordinate hyperplane `{x_i = 0}`, the complement of the standard affine open `U_i`: replace the
-coordinate `i`, where `ℓ i ≠ 0`, by `ℓ`. -/
+/-- *A hyperplane is a coordinate hyperplane after a linear change of coordinates.* For a nonzero
+linear form {lean}`ℓ`, some linear automorphism $`\varphi` of $`\mathbb{C}^{n+1}` maps the
+hyperplane $`\{\ell = 0\}` onto a coordinate hyperplane $`\{x_i = 0\}`, the complement of the
+standard affine open $`U_i`: replace the coordinate $`i`, where $`\mathcal{l} i \ne 0`, by
+{lean}`ℓ`. -/
 theorem exists_mapProjectivization_notMem_affineOpen_iff {ℓ : Fin (n + 1) → ℂ} (hℓ : ℓ ≠ 0) :
     ∃ (i : Fin (n + 1)) (φ : (Fin (n + 1) → ℂ) ≃L[ℂ] Fin (n + 1) → ℂ),
       ∀ L : ℙ ℂ (Fin (n + 1) → ℂ), φ.mapProjectivization L ∉ Projectivization.affineOpen i ↔

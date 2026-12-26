@@ -9,6 +9,8 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Propagation of positivity
 
@@ -17,7 +19,7 @@ initial seed to every point at the terminal time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollaries 4.14–4.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollaries 4.14–4.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

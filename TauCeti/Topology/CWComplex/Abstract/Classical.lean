@@ -14,32 +14,38 @@ import TauCeti.Topology.CWComplex.Abstract.ClosureFinite
 import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 import TauCeti.Topology.Category.TopCat.RelativeCellComplex
 import TauCeti.Topology.Maps.IsInducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical relative CW complexes are classical relative CW complexes
 
-A categorical relative CW complex `c : TopCat.RelativeCWComplex f` induces a classical structure
-`c.toRelCWComplex : Topology.RelCWComplex Set.univ (Set.range f)` on its target. No separation
-assumptions are needed. The cells in dimension `n` are exactly the cells attached at step `n`.
+A categorical relative CW complex $`c` of type {name}`TopCat.RelativeCWComplex` $`f` induces a
+classical structure {forward}`TopCat.RelativeCWComplex.toRelCWComplex` of $`c`, of type
+{name}`Topology.RelCWComplex` {name}`Set.univ` ({name}`Set.range` $`f`) on its target. No separation
+assumptions are needed. The cells in dimension $`n` are exactly the cells attached at step $`n`.
 Their characteristic maps are the original cell inclusions, composed with the inverse of
-`TauCeti.diskHomeomorphClosedBall`, the fixed radial comparison between the Euclidean disk and
+{name}`TauCeti.diskHomeomorphClosedBall`, the fixed radial comparison between the Euclidean disk and
 the max-norm closed unit ball.
 
 The construction uses the embeddings and disjointness of open cells, closure finiteness, and the
 weak topology of categorical relative cell complexes. The equations below identify the classical
 open and closed cells with the original inclusions, so the classical CW theory applies to spaces
 constructed by categorical cell attachment. The stage formula in terms of closed cells needs no
-separation assumption; identification with Mathlib's named `skeletonLT` requires a Hausdorff target,
-as that classical subcomplex construction itself has this hypothesis.
+separation assumption; identification with Mathlib's named
+{name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT` requires a Hausdorff target, as that
+classical subcomplex construction itself has this hypothesis.
 
-For an absolute categorical CW complex `c : TopCat.CWComplex X` the base is empty, so `c` gives a
-classical CW structure on `Set.univ` (`TopCat.CWComplex.toCWComplex`), and `X` has CW type
-(`TopCat.CWComplex.cwType`).
+For an absolute categorical CW complex $`c` of type {name}`TopCat.CWComplex` $`X` the base is empty,
+so $`c` gives a classical CW structure on {name}`Set.univ`
+({forward}`TopCat.CWComplex.toCWComplex`), and $`X` has CW type
+({forward}`TopCat.CWComplex.cwType`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Propositions A.1 and A.2.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* A. Hatcher, _Algebraic Topology_, Appendix, Propositions A.1 and A.2.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section
@@ -161,7 +167,7 @@ private lemma cellMap_boundary_finite (γ : c.Cells) :
         ((c.cellMap_image_closedBall _).symm.subset ⟨z, hz⟩)))
 
 /-- The classical relative CW structure on the target of a categorical relative CW complex.
-The `n`-cells are those attached at step `n`, with their characteristic maps read through the
+The $`n`-cells are those attached at step $`n`, with their characteristic maps read through the
 fixed radial identification of the max-norm ball with the Euclidean disk. -/
 @[instance_reducible] def toRelCWComplex : Topology.RelCWComplex (univ : Set Y) (range f) where
   cell n := (c.attachCells n (not_isMax n)).ι
@@ -256,8 +262,8 @@ lemma toRelCWComplex_cellFrontier (n : ℕ) (i : c.toRelCWComplex.cell n) :
         (⟨n, not_isMax n, c.toRelCWComplexCellEquiv n i⟩ : c.Cells).ι) :=
   c.cellMap_image_sphere (⟨n, not_isMax n, c.toRelCWComplexCellEquiv n i⟩ : c.Cells)
 
-/-- The image of the `n`-th categorical stage is the base together with the induced classical
-closed cells of dimension less than `n`. No separation hypothesis is needed. -/
+/-- The image of the {lean}`n`-th categorical stage is the base together with the induced classical
+closed cells of dimension less than {lean}`n`. No separation hypothesis is needed. -/
 lemma range_incl_app_eq_union_toRelCWComplex_closedCell (n : ℕ) :
     letI := c.toRelCWComplex
     range (c.incl.app n) = range f ∪ ⋃ (m < n) (i : c.toRelCWComplex.cell m),
@@ -274,8 +280,9 @@ lemma range_incl_app_eq_union_toRelCWComplex_closedCell (n : ℕ) :
   · rintro ⟨m, hmn, i, hy⟩
     exact ⟨⟨m, not_isMax m, c.toRelCWComplexCellEquiv m i⟩, hmn, hy⟩
 
-/-- The image of the `n`-th categorical stage is the classical skeleton below dimension `n`.
-The Hausdorff hypothesis is needed only to name Mathlib's classical `skeletonLT`. -/
+/-- The image of the {lean}`n`-th categorical stage is the classical skeleton below dimension
+{lean}`n`. The Hausdorff hypothesis is needed only to name Mathlib's classical
+{name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT`. -/
 lemma range_incl_app_eq_toRelCWComplex_skeletonLT [T2Space Y] (n : ℕ) :
     letI := c.toRelCWComplex
     range (c.incl.app n) =
@@ -286,7 +293,9 @@ lemma range_incl_app_eq_toRelCWComplex_skeletonLT [T2Space Y] (n : ℕ) :
   simp only [ENat.natCast_lt_natCast]
 
 /-- Below the dimension of its lowest cells, the classical skeleton is the base: if no cells of
-dimension less than `n` are attached, then `skeletonLT univ n` is the range of `f`. -/
+dimension less than {lean}`n` are attached, then
+{lean}`letI := c.toRelCWComplex; Topology.RelCWComplex.skeletonLT (univ : Set Y) n` is the range of
+{lean}`f`. -/
 lemma skeletonLT_toRelCWComplex_eq_range [T2Space Y] {n : ℕ}
     (hc : ∀ m < n, IsEmpty (c.attachCells m (not_isMax m)).ι) :
     letI := c.toRelCWComplex
@@ -302,8 +311,8 @@ namespace TopCat.CWComplex
 variable {X : TopCat.{u}}
 
 /-- The classical CW structure on a space with a categorical CW structure: the cells and
-characteristic maps of the classical relative structure `c.toRelCWComplex`, whose base, the range
-of the map out of the empty space, is empty. -/
+characteristic maps of the classical relative structure {lean}`c.toRelCWComplex`, whose base, the
+range of the map out of the empty space, is empty. -/
 @[instance_reducible] def toCWComplex (c : CWComplex X) : Topology.CWComplex (univ : Set X) :=
   letI := RelativeCWComplex.toRelCWComplex c
   have hD : range (initial.to X) = ∅ := range_eq_empty _
@@ -333,7 +342,8 @@ radial identification with the Euclidean disk. -/
         ((TauCeti.diskHomeomorphClosedBall n).symm x) :=
   c.toRelCWComplex_map_apply n i x
 
-/-- The image of the `n`-th categorical stage is the classical skeleton below dimension `n`. -/
+/-- The image of the {lean}`n`-th categorical stage is the classical skeleton below dimension
+{lean}`n`. -/
 lemma range_incl_app_eq_toCWComplex_skeletonLT (c : CWComplex X) (n : ℕ) :
     letI := c.t2Space
     letI := c.toCWComplex
@@ -347,7 +357,7 @@ lemma range_incl_app_eq_toCWComplex_skeletonLT (c : CWComplex X) (n : ℕ) :
   simp [Topology.RelCWComplex.coe_skeletonLT, range_eq_empty (initial.to X)]
   rfl
 
-/-- **A space with a categorical CW structure has CW type.** -/
+/-- *A space with a categorical CW structure has CW type.* -/
 theorem cwType (c : CWComplex X) : TauCeti.CWType X :=
   have := c.t2Space
   letI := c.toCWComplex

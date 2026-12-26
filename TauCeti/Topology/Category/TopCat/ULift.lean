@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Category.TopCat.ULift
 public import TauCeti.Topology.Homeomorph.ULift
 
+set_option doc.verso true
+
 /-!
 # Lifting continuous maps between universes
 

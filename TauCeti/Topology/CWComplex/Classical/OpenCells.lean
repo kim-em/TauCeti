@@ -10,50 +10,54 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.PartialHomeomorph.Basic
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open cells lying between two consecutive skeleta
 
-The points of a relative CW complex that lie in the `n`-skeleton but not in the `(n-1)`-skeleton
-are exactly the points of the open `n`-cells.  This file shows that they form a topological
-disjoint union of open unit balls, one for each `n`-cell.
+The points of a relative CW complex that lie in the $`n`-skeleton but not in the $`(n-1)`-skeleton
+are exactly the points of the open $`n`-cells.  This file shows that they form a topological
+disjoint union of open unit balls, one for each $`n`-cell.
 
 The characteristic map of a cell is, by the definition of a relative CW complex, a bijection of
 the open unit ball onto the open cell whose inverse is continuous, hence a homeomorphism onto the
-open cell.  The individual open cells are moreover *open* in the difference of the two skeleta:
+open cell.  The individual open cells are moreover _open_ in the difference of the two skeleta:
 the complement of one of them there is cut out by the closed set obtained by adjoining all the
-remaining closed `n`-cells to the `(n-1)`-skeleton.  Being open, pairwise disjoint and covering,
-the open `n`-cells split that difference as a topological sum.
+remaining closed $`n`-cells to the $`(n-1)`-skeleton.  Being open, pairwise disjoint and covering,
+the open $`n`-cells split that difference as a topological sum.
 
 An open cell is in general not open in the complex itself; openness here is relative to the
 difference of the two skeleta.
 
 ## Main results
 
-* `TauCeti.openCellHomeomorph`: the characteristic map of a cell is a homeomorphism from the open
-  unit ball onto the open cell.
-* `TauCeti.isClosed_skeletonLT_union_iUnion_closedCell`: adjoining any family of closed `n`-cells
-  to the `(n-1)`-skeleton gives a closed set.
-* `TauCeti.notMem_skeletonLT_union_of_mem_openCell`: a point of an open `n`-cell lies outside the
-  closed set obtained by adjoining all the other closed `n`-cells to the `(n-1)`-skeleton.
-* `TauCeti.skeletonLT_succ_diff_skeletonLT`: the difference of two consecutive skeleta is the
-  union of the open cells of the top dimension.
-* `TauCeti.notMem_skeletonLT_of_mem_openCell`: a point of an open `n`-cell lies outside the
-  `(n-1)`-skeleton.
-* `TauCeti.disjoint_closedCell_openCell_of_ne`: a closed cell of dimension at most `n` other than
-  a given `n`-cell misses its open cell.
-* `TauCeti.isOpen_preimage_val_openCell`: each open `n`-cell is open in that union, and more
-  generally in every subset of the `n`-skeleton.
-* `TauCeti.cellRetractMap`: the characteristic map of a cell precomposed with the radial
-  retraction onto the closed unit ball, a continuous map on all of `Fin n → ℝ`.
-* `TauCeti.openCellChart`: the inverse of the characteristic map of an `n`-cell, as a chart of the
-  `n`-skeleton with source the open cell and target the open unit ball.
-* `TauCeti.iUnionOpenCellHomeomorph`: that union is homeomorphic to the disjoint union of one
-  open unit ball for each cell of the top dimension.
+* {forward}`TauCeti.openCellHomeomorph`: the characteristic map of a cell is a homeomorphism from
+  the open unit ball onto the open cell.
+* {forward}`TauCeti.isClosed_skeletonLT_union_iUnion_closedCell`: adjoining any family of closed
+  $`n`-cells to the $`(n-1)`-skeleton gives a closed set.
+* {forward}`TauCeti.notMem_skeletonLT_union_of_mem_openCell`: a point of an open $`n`-cell lies
+  outside the closed set obtained by adjoining all the other closed $`n`-cells to the
+  $`(n-1)`-skeleton.
+* {forward}`TauCeti.skeletonLT_succ_diff_skeletonLT`: the difference of two consecutive skeleta is
+  the union of the open cells of the top dimension.
+* {forward}`TauCeti.notMem_skeletonLT_of_mem_openCell`: a point of an open $`n`-cell lies outside
+  the $`(n-1)`-skeleton.
+* {forward}`TauCeti.disjoint_closedCell_openCell_of_ne`: a closed cell of dimension at most $`n`
+  other than a given $`n`-cell misses its open cell.
+* {forward}`TauCeti.isOpen_preimage_val_openCell`: each open $`n`-cell is open in that union, and
+  more generally in every subset of the $`n`-skeleton.
+* {forward}`TauCeti.cellRetractMap`: the characteristic map of a cell precomposed with the radial
+  retraction onto the closed unit ball, a continuous map on all of {forward_lean}`Fin n → ℝ`.
+* {forward}`TauCeti.openCellChart`: the inverse of the characteristic map of an $`n`-cell, as a
+  chart of the $`n`-skeleton with source the open cell and target the open unit ball.
+* {forward}`TauCeti.iUnionOpenCellHomeomorph`: that union is homeomorphic to the disjoint union of
+  one open unit ball for each cell of the top dimension.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 and the Appendix "Topology of Cell Complexes".
 -/
 
@@ -91,9 +95,9 @@ lemma map_symm_ne_zero {i : cell C n} {x : X} (hx : x ∈ openCell (C := C) n i)
     (hb : x ≠ map n i 0) : (map n i).symm x ≠ 0 :=
   fun h ↦ hb (by rw [← map_map_symm n hx, h])
 
-/-- **The characteristic map of a cell is a homeomorphism from the open unit ball onto the open
-cell.**  Its forward and inverse maps are described by `TauCeti.openCellHomeomorph_apply` and
-`TauCeti.openCellHomeomorph_symm_apply`. -/
+/-- *The characteristic map of a cell is a homeomorphism from the open unit ball onto the open
+cell.* Its forward and inverse maps are described by {forward}`TauCeti.openCellHomeomorph_apply` and
+{forward}`TauCeti.openCellHomeomorph_symm_apply`. -/
 def openCellHomeomorph (i : cell C n) : ball (0 : Fin n → ℝ) 1 ≃ₜ (openCell (C := C) n i) :=
   -- Restrict the characteristic partial homeomorphism to its source and target.
   (Homeomorph.setCongr (source_eq n i).symm).trans <|
@@ -113,9 +117,10 @@ map. -/
 lemma openCellHomeomorph_symm_apply (i : cell C n) (x : (openCell (C := C) n i)) :
     ((openCellHomeomorph n i).symm x : Fin n → ℝ) = (map n i).symm x := (rfl)
 
-/-- The characteristic map of an `n`-cell `i`, precomposed with the radial retraction of
-`Fin n → ℝ` onto the closed unit ball: a continuous map on all of `Fin n → ℝ` that agrees with the
-characteristic map on the closed unit ball (`TauCeti.cellRetractMap_of_mem`). -/
+/-- The characteristic map of an {lean}`n`-cell {lean}`i`, precomposed with the radial retraction of
+{lean}`Fin n → ℝ` onto the closed unit ball: a continuous map on all of {lean}`Fin n → ℝ` that
+agrees with the characteristic map on the closed unit ball
+({forward}`TauCeti.cellRetractMap_of_mem`). -/
 noncomputable def cellRetractMap (i : cell C n) : C(Fin n → ℝ, X) :=
   ⟨fun y ↦ map n i (radialRetraction 1 y), (continuousOn n i).comp_continuous
     (lipschitzWith_radialRetraction zero_le_one).continuous
@@ -134,23 +139,23 @@ lemma cellRetractMap_of_mem (i : cell C n) {y : Fin n → ℝ} (hy : y ∈ close
 
 variable [T2Space X]
 
-/-- A point of an open `n`-cell does not lie in the `(n-1)`-skeleton. -/
+/-- A point of an open {lean}`n`-cell does not lie in the $`(n-1)`-skeleton. -/
 lemma notMem_skeletonLT_of_mem_openCell {i : cell C n} {x : X} (hx : x ∈ openCell n i) :
     x ∉ (skeletonLT C (n : ℕ∞) : Set X) :=
   (disjoint_skeletonLT_openCell (le_refl (n : ℕ∞))).notMem_of_mem_right hx
 
 omit [T2Space X] in
-/-- A closed `m`-cell other than the `n`-cell `j` misses the open cell of `j` when `m ≤ n`: its
-frontier lies in the base and in open cells of lower dimension, and its open cell is a different
-open cell. -/
+/-- A closed {lean}`m`-cell other than the {lean}`n`-cell {lean}`j` misses the open cell of
+{lean}`j` when $`m \le n`: its frontier lies in the base and in open cells of lower dimension, and
+its open cell is a different open cell. -/
 lemma disjoint_closedCell_openCell_of_ne {m : ℕ} (hm : m ≤ n) {i : cell C m} {j : cell C n}
     (hij : (⟨m, i⟩ : Σ n, cell C n) ≠ ⟨n, j⟩) : Disjoint (closedCell m i) (openCell n j) := by
   rw [← cellFrontier_union_openCell_eq_closedCell, disjoint_union_left]
   exact ⟨disjoint_cellFrontier_openCell hm, disjoint_openCell_of_ne hij⟩
 
-/-- Adjoining any family of closed `n`-cells to the `(n-1)`-skeleton gives a closed set.  Taking
-the family of all `n`-cells gives the `n`-skeleton; the point of the general statement is that
-omitting some of the cells costs nothing. -/
+/-- Adjoining any family of closed {lean}`n`-cells to the $`(n-1)`-skeleton gives a closed set.
+Taking the family of all {lean}`n`-cells gives the {lean}`n`-skeleton; the point of the general
+statement is that omitting some of the cells costs nothing. -/
 lemma isClosed_skeletonLT_union_iUnion_closedCell (J : Set (cell C n)) :
     IsClosed ((skeletonLT C (n : ℕ∞) : Set X) ∪ ⋃ j ∈ J, closedCell n j) := by
   set A := (skeletonLT C (n : ℕ∞) : Set X) ∪ ⋃ j ∈ J, closedCell n j with hA
@@ -184,8 +189,8 @@ lemma isClosed_skeletonLT_union_iUnion_closedCell (J : Set (cell C n)) :
   -- An open cell of higher dimension misses the whole `n`-skeleton.
   · exact Or.inl ((disjoint_skeletonLT_openCell (mod_cast hm)).mono_left hsucc)
 
-/-- A point of an open `n`-cell lies outside the `(n-1)`-skeleton and every other closed
-`n`-cell. -/
+/-- A point of an open {lean}`n`-cell lies outside the $`(n-1)`-skeleton and every other closed
+{lean}`n`-cell. -/
 lemma notMem_skeletonLT_union_of_mem_openCell {i : cell C n} {x : X} (hx : x ∈ openCell n i) :
     x ∉ (skeletonLT C (n : ℕ∞) : Set X) ∪ ⋃ j ∈ ({i}ᶜ : Set (cell C n)), closedCell n j := by
   rintro (hx' | hx')
@@ -194,8 +199,8 @@ lemma notMem_skeletonLT_union_of_mem_openCell {i : cell C n} {x : X} (hx : x ∈
     exact (disjoint_closedCell_openCell_of_ne n le_rfl fun h ↦
       hj (eq_of_heq (Sigma.mk.inj_iff.1 h).2)).notMem_of_mem_left hxj hx
 
-/-- **The difference of two consecutive skeleta is the union of the open cells of the top
-dimension.** -/
+/-- *The difference of two consecutive skeleta is the union of the open cells of the top
+dimension.* -/
 lemma skeletonLT_succ_diff_skeletonLT :
     (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) \ skeletonLT C (n : ℕ∞) =
       ⋃ i : cell C n, openCell (C := C) n i := by
@@ -209,7 +214,8 @@ lemma skeletonLT_succ_diff_skeletonLT :
   rw [hunion, union_sdiff_cancel_left]
   exact (disjoint_iUnion_right.2 fun _ ↦ disjoint_skeletonLT_openCell le_rfl).le_bot
 
-/-- A point of `skeletonLT C (n + 1)` that lies in no open `n`-cell lies in `skeletonLT C n`. -/
+/-- A point of {lean}`skeletonLT C (n + 1)` that lies in no open {lean}`n`-cell lies in
+{lean}`skeletonLT C n`. -/
 lemma mem_skeletonLT_of_forall_notMem_openCell {x : X}
     (hx : x ∈ (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X))
     (h : ∀ j : cell C n, x ∉ openCell (C := C) n j) : x ∈ (skeletonLT C (n : ℕ∞) : Set X) := by
@@ -221,10 +227,10 @@ lemma mem_skeletonLT_of_forall_notMem_openCell {x : X}
   obtain ⟨j, hj⟩ := mem_iUnion.1 hmem
   exact h j hj
 
-/-- Each open `n`-cell is open in every subset of the `n`-skeleton `skeletonLT C (n + 1)`, for
-instance in the `n`-skeleton itself or in the union of all open `n`-cells: its trace there is the
-complement of the closed set obtained by adjoining the remaining closed `n`-cells to the
-`(n-1)`-skeleton. -/
+/-- Each open {lean}`n`-cell is open in every subset of the {lean}`n`-skeleton
+{lean}`skeletonLT C (n + 1)`, for instance in the {lean}`n`-skeleton itself or in the union of all
+open {lean}`n`-cells: its trace there is the complement of the closed set obtained by adjoining the
+remaining closed {lean}`n`-cells to the $`(n-1)`-skeleton. -/
 lemma isOpen_preimage_val_openCell {S : Set X}
     (hS : S ⊆ (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) (i : cell C n) :
     IsOpen (Subtype.val ⁻¹' openCell (C := C) n i : Set S) := by
@@ -246,9 +252,10 @@ lemma isOpen_preimage_val_openCell {S : Set X}
   exact ((isClosed_skeletonLT_union_iUnion_closedCell n _).preimage
     continuous_subtypeVal).isOpen_compl
 
-/-- The inverse of the characteristic map of an `n`-cell `i`, as a chart of the `n`-skeleton
-`skeletonLT C (n + 1)` whose source is the open cell and whose target is the open unit ball.
-Outside the closed unit ball the inverse chart is extended by the radial retraction. -/
+/-- The inverse of the characteristic map of an {lean}`n`-cell {lean}`i`, as a chart of the
+{lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` whose source is the open cell and whose target is
+the open unit ball. Outside the closed unit ball the inverse chart is extended by the radial
+retraction. -/
 noncomputable def openCellChart (i : cell C n) :
     OpenPartialHomeomorph (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) (Fin n → ℝ) where
   toFun x := (map n i).symm x
@@ -312,11 +319,12 @@ lemma openCellChart_symm_image_ball (i : cell C n) :
       (Subtype.val ⁻¹' openCell n i : Set (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) :=
   (openCellChart n i).symm_image_target_eq_source
 
-/-- **The open `n`-cells form a topological disjoint union of open balls.**  This is a
-homeomorphism from the disjoint union of one open unit ball for each `n`-cell onto the union of
-the open `n`-cells, which by `TauCeti.skeletonLT_succ_diff_skeletonLT` is the difference of the
-`n`-skeleton and the `(n-1)`-skeleton.  Its forward and inverse maps are described by
-`TauCeti.iUnionOpenCellHomeomorph_apply` and `TauCeti.iUnionOpenCellHomeomorph_symm_apply`. -/
+/-- *The open {lean}`n`-cells form a topological disjoint union of open balls.* This is a
+homeomorphism from the disjoint union of one open unit ball for each {lean}`n`-cell onto the union
+of the open {lean}`n`-cells, which by {name}`TauCeti.skeletonLT_succ_diff_skeletonLT` is the
+difference of the {lean}`n`-skeleton and the $`(n-1)`-skeleton. Its forward and inverse maps are
+described by {forward}`TauCeti.iUnionOpenCellHomeomorph_apply` and
+{forward}`TauCeti.iUnionOpenCellHomeomorph_symm_apply`. -/
 noncomputable def iUnionOpenCellHomeomorph :
     (Σ _ : cell C n, (ball (0 : Fin n → ℝ) 1)) ≃ₜ
       (⋃ k : cell C n, openCell (C := C) n k : Set X) :=
@@ -364,15 +372,17 @@ noncomputable def iUnionOpenCellHomeomorph :
       exact (IsOpenEmbedding.mk hemb (hrange ▸ isOpen_preimage_val_openCell n
         (iUnion_subset fun k ↦ openCell_subset_skeletonLT n k) i)).isOpenMap)
 
-/-- The homeomorphism onto the union of the open `n`-cells is the assembled characteristic map. -/
+/-- The homeomorphism onto the union of the open {lean}`n`-cells is the assembled characteristic
+map. -/
 @[simp]
 lemma iUnionOpenCellHomeomorph_apply (p : Σ _ : cell C n, (ball (0 : Fin n → ℝ) 1)) :
     (iUnionOpenCellHomeomorph n p : X) = map n p.1 p.2 := (rfl)
 
-/-- **The inverse of the homeomorphism onto the union of the open `n`-cells.**  A point lying in
-the open cell `i` comes from the summand indexed by `i`, with coordinate its image under the
-inverse characteristic map of that cell.  This is not a `simp` lemma: the cell `i` is determined
-by `x` only through the hypothesis, so `simp` could never instantiate it. -/
+/-- *The inverse of the homeomorphism onto the union of the open {lean}`n`-cells.* A point lying in
+the open cell {lean}`i` comes from the summand indexed by {lean}`i`, with coordinate its image under
+the inverse characteristic map of that cell. This is not a {tactic}`simp` lemma: the cell {lean}`i`
+is determined by {lean}`x` only through the hypothesis, so {tactic}`simp` could never instantiate
+it. -/
 lemma iUnionOpenCellHomeomorph_symm_apply {i : cell C n}
     {x : (⋃ k : cell C n, openCell (C := C) n k : Set X)} (hx : (x : X) ∈ openCell (C := C) n i) :
     (iUnionOpenCellHomeomorph n).symm x = ⟨i, ⟨(map n i).symm x, map_symm_mem_ball n hx⟩⟩ := by

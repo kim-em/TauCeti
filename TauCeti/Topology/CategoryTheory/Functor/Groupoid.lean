@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of topological groupoids
 

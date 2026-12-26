@@ -16,74 +16,80 @@ public import TauCeti.Topology.SeparatedMap
 import TauCeti.SetTheory.Cardinal.Finite
 import TauCeti.Topology.CWComplex.Comparison
 import TauCeti.Topology.Covering.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a CW structure along a covering map
 
-Let `p : E → B` be a covering map and let `C` be a CW complex in the Hausdorff space `B`.
-The closed unit ball is convex, so the characteristic map of each cell of `C` lifts through `p`,
+Let $`p : E \to B` be a covering map and let $`C` be a CW complex in the Hausdorff space $`B`.
+The closed unit ball is convex, so the characteristic map of each cell of $`C` lifts through $`p`,
 uniquely once the lift of one point is prescribed
-(`IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`). Lifting every characteristic map
-through every point over the centre of its cell makes `p ⁻¹' C` a CW complex
-(`TauCeti.cwComplexPreimage`):
+({name}`IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`). Lifting every characteristic map
+through every point over the centre of its cell makes {forward_lean}`p ⁻¹' C` a CW complex
+({forward}`TauCeti.cwComplexPreimage`):
 
-* its `n`-cells are the pairs of an `n`-cell `i` of `C` and a point of `E` over the centre
-  `map n i 0` (`TauCeti.cellPreimageEquiv`);
-* the characteristic map of such a pair lifts the characteristic map of `i`
-  (`TauCeti.apply_map_cellPreimageEquiv_symm`) and sends the centre to the chosen point
-  (`TauCeti.map_cellPreimageEquiv_symm_zero`).
+* its $`n`-cells are the pairs of an $`n`-cell $`i` of $`C` and a point of $`E` over the centre
+  $`\operatorname{map}(n, i, 0)` ({forward}`TauCeti.cellPreimageEquiv`);
+* the characteristic map of such a pair lifts the characteristic map of $`i`
+  ({forward}`TauCeti.apply_map_cellPreimageEquiv_symm`) and sends the centre to the chosen point
+  ({forward}`TauCeti.map_cellPreimageEquiv_symm_zero`).
 
-The open cells of distinct pairs are disjoint because two lifts of one characteristic map that
-meet are equal, and every point of `E` over a closed cell of `C` lies on a lift of that cell, which
-gives the covering of `p ⁻¹' C` by the closed lifted cells. Near a point of a lift, every point
-over the characteristic map lies on that same lift, because `p` is a local homeomorphism. Two
-consequences of this local rigidity finish the construction. Only finitely many lifts of a cell
-meet a compact set, which bounds the boundary of a lifted cell by finitely many lifted cells. And
-the lift has the weak topology: a set meeting every closed lifted cell in a closed set is, near
-each point, the preimage under a local inverse of `p` of a set meeting every closed cell of `C` in
-a closed set. The covering map is cellular for the lifted structure
-(`TauCeti.isCellular_restrictPreimage`).
+The open cells of distinct pairs are disjoint because two lifts of one characteristic map that meet
+are equal, and every point of $`E` over a closed cell of $`C` lies on a lift of that cell, which
+gives the covering of {forward_lean}`p ⁻¹' C` by the closed lifted cells. Near a point of a lift,
+every point over the characteristic map lies on that same lift, because $`p` is a local
+homeomorphism. Two consequences of this local rigidity finish the construction. Only finitely many
+lifts of a cell meet a compact set, which bounds the boundary of a lifted cell by finitely many
+lifted cells. And the lift has the weak topology: a set meeting every closed lifted cell in a closed
+set is, near each point, the preimage under a local inverse of $`p` of a set meeting every closed
+cell of $`C` in a closed set. The covering map is cellular for the lifted structure
+({forward}`TauCeti.isCellular_restrictPreimage`).
 
-The preimage of an open or closed cell of `C` is the union of the corresponding cells of its lifts
-(`TauCeti.preimage_openCell`, `TauCeti.preimage_closedCell`), so the skeleta of the lift are the
-preimages of the skeleta of `C` (`TauCeti.preimage_skeletonLT`, `TauCeti.preimage_skeleton`).
-The lift has no cells in a dimension where `C` has none (`TauCeti.isEmpty_cell_preimage`), so it
-is finite-dimensional when `C` is (`TauCeti.finiteDimensional_cwComplexPreimage`). When every point
-of `C` lies in the image of `p`, the lift has cells in exactly the dimensions of `C`
-(`TauCeti.isEmpty_cell_preimage_iff`, `TauCeti.finiteDimensional_cwComplexPreimage_iff`). Without
-that hypothesis the dimension can drop: the inclusion of a circle into the disjoint union of a
-circle and a sphere is a covering map, and the lift of a two-dimensional CW structure on the union
-is the one-dimensional structure on the circle.
+The preimage of an open or closed cell of $`C` is the union of the corresponding cells of its lifts
+({forward}`TauCeti.preimage_openCell`, {forward}`TauCeti.preimage_closedCell`), so the skeleta of
+the lift are the preimages of the skeleta of $`C` ({forward}`TauCeti.preimage_skeletonLT`,
+{forward}`TauCeti.preimage_skeleton`). The lift has no cells in a dimension where $`C` has none
+({forward}`TauCeti.isEmpty_cell_preimage`), so it is finite-dimensional when $`C` is
+({forward}`TauCeti.finiteDimensional_cwComplexPreimage`). When every point of $`C` lies in the image
+of $`p`, the lift has cells in exactly the dimensions of $`C`
+({forward}`TauCeti.isEmpty_cell_preimage_iff`,
+{forward}`TauCeti.finiteDimensional_cwComplexPreimage_iff`). Without that hypothesis the dimension
+can drop: the inclusion of a circle into the disjoint union of a circle and a sphere is a covering
+map, and the lift of a two-dimensional CW structure on the union is the one-dimensional structure on
+the circle.
 
-When `p` is the quotient covering map of a free action of a group `G` on `E`
-(`IsQuotientCoveringMap p G`), the group permutes the lifted cells
-(`TauCeti.cellPreimageMulAction`), translating characteristic maps
-(`TauCeti.map_smul_cellPreimage`). The action is free (`TauCeti.isCancelSMul_cellPreimage`), and
-there is exactly one orbit over each cell of `C` (`TauCeti.exists_cellPreimageEquiv_fst_eq` and
-`TauCeti.exists_smul_eq_iff_cellPreimageEquiv_fst_eq`): for a choice `s` of lifts of the cells
-of `C`, the lifted cells are the translates `g • s i`, each exactly once
-(`TauCeti.sigmaSMulLiftEquiv`). Translation by `g`, restricted to `p ⁻¹' C`
-(`TauCeti.preimageSMul`), is cellular (`TauCeti.isCellular_preimageSMul`).
+When $`p` is the quotient covering map of a free action of a group $`G` on $`E`
+({name}`IsQuotientCoveringMap` for $`p` and $`G`), the group permutes the lifted cells
+({forward}`TauCeti.cellPreimageMulAction`), translating characteristic maps
+({forward}`TauCeti.map_smul_cellPreimage`). The action is free
+({forward}`TauCeti.isCancelSMul_cellPreimage`), and there is exactly one orbit over each cell of
+$`C` ({forward}`TauCeti.exists_cellPreimageEquiv_fst_eq` and
+{forward}`TauCeti.exists_smul_eq_iff_cellPreimageEquiv_fst_eq`): for a choice $`s` of lifts of the
+cells of $`C`, the lifted cells are the translates $`g \cdot s i`, each exactly once
+({forward}`TauCeti.sigmaSMulLiftEquiv`). Translation by $`g`, restricted to {forward_lean}`p ⁻¹' C`
+({forward}`TauCeti.preimageSMul`), is cellular ({forward}`TauCeti.isCellular_preimageSMul`).
 
 For a finite CW complex and a cover with finite fibres the lift is finite
-(`TauCeti.finite_cwComplexPreimage`). Counting cells, if `C` has finitely many cells in each
-dimension, `p ⁻¹' C` has, in each dimension, the sum over the cells of `C` of the number of points
-over their centres
-(`TauCeti.nat_card_cell_preimage`), so `d` times as many cells as `C` when every fibre over `C`
-has `d` points (`TauCeti.nat_card_cell_preimage_of_card_fiber`). This is the input for the
-multiplicativity of the Euler characteristic in finite covers. In particular the total space of
-such a cover of a finite CW complex is a finite CW complex. More generally, the total space of a
-cover with finite fibres of a space of finite CW type has finite CW type
-(`IsCoveringMap.finiteCWType`): pulled back along a homotopy equivalence with a finite CW complex,
-the cover becomes a finite CW complex homotopy equivalent to its total space
-(`IsCoveringMap.pullbackHomotopyEquiv`).
+({forward}`TauCeti.finite_cwComplexPreimage`). Counting cells, if $`C` has finitely many cells in
+each dimension, {forward_lean}`p ⁻¹' C` has, in each dimension, the sum over the cells of $`C` of
+the number of points over their centres ({forward}`TauCeti.nat_card_cell_preimage`), so $`d` times
+as many cells as $`C` when every fibre over $`C` has $`d` points
+({forward}`TauCeti.nat_card_cell_preimage_of_card_fiber`). This is the input for the
+multiplicativity of the Euler characteristic in finite covers. In particular the total space of such
+a cover of a finite CW complex is a finite CW complex. More generally, the total space of a cover
+with finite fibres of a space of finite CW type has finite CW type
+({forward}`IsCoveringMap.finiteCWType`): pulled back along a homotopy equivalence with a finite CW
+complex, the cover becomes a finite CW complex homotopy equivalent to its total space
+({name}`IsCoveringMap.pullbackHomotopyEquiv`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.3, Proposition 1.33 (the lifting criterion), and the exercises of Section 2.2 on
-  the Euler characteristic of an `n`-sheeted covering space.
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1 (free `G`-CW complexes).
+  the Euler characteristic of an $`n`-sheeted covering space.
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1 (free $`G`-CW complexes).
 -/
 
 public section
@@ -103,8 +109,8 @@ section Lift
 variable [CWComplex C]
 
 variable (p C) in
-/-- The `n`-cells of the lifted CW structure: an `n`-cell of `C` together with a point of the fibre
-of `p` over the image of the centre of its characteristic map. -/
+/-- The {lean}`n`-cells of the lifted CW structure: an {lean}`n`-cell of {lean}`C` together with a
+point of the fibre of {lean}`p` over the image of the centre of its characteristic map. -/
 private abbrev CoverCell (n : ℕ) : Type u := Σ i : cell C n, p ⁻¹' {map n i 0}
 
 variable (C) in
@@ -130,7 +136,8 @@ private def ballCentre (n : ℕ) : closedBall (0 : Fin n → ℝ) 1 :=
 
 variable [TopologicalSpace E] (hp : IsCoveringMap p)
 
-/-- The lift of the characteristic map of `c.1` through `p` sending the centre to `c.2`. -/
+/-- The lift of the characteristic map of {lean}`c.1` through {lean}`p` sending the centre to
+{lean}`c.2`. -/
 private def coverLift {n : ℕ} (c : CoverCell p C n) : C(closedBall (0 : Fin n → ℝ) 1, E) :=
   (hp.existsUnique_continuousMap_lifts_of_convex (convex_closedBall 0 1)
       (cellBallMap c.1) (ballCentre n) c.2 c.2.property).exists.choose
@@ -149,8 +156,8 @@ private theorem coverLift_apply {n : ℕ} (c : CoverCell p C n) (x : closedBall 
     p (coverLift hp c x) = map n c.1 x :=
   congr_fun (comp_coverLift hp c) x
 
-/-- Every point over the image of a point `x` of the closed ball under the characteristic map of
-`i` is the value at `x` of the lift attached to some point over the centre. -/
+/-- Every point over the image of a point {lean}`x` of the closed ball under the characteristic map
+of {lean}`i` is the value at {lean}`x` of the lift attached to some point over the centre. -/
 private theorem exists_coverLift_eq {n : ℕ} (i : cell C n) (x : closedBall (0 : Fin n → ℝ) 1)
     {e : E} (he : p e = map n i x) :
     ∃ e₀ : p ⁻¹' {map n i 0}, coverLift hp ⟨i, e₀⟩ x = e := by
@@ -174,8 +181,8 @@ private theorem eq_of_coverLift_eq {n : ℕ} {i : cell C n} {e₀ e₁ : p ⁻¹
     rw [← coverLift_ballCentre hp ⟨i, e₀⟩, ← coverLift_ballCentre hp ⟨i, e₁⟩, this])
 
 open scoped Classical in
-/-- The lift `coverLift hp c`, extended to all of `Fin n → ℝ` by the point `c.2` off the closed
-ball. -/
+/-- The lift {lean}`coverLift hp c`, extended to all of {lean}`Fin n → ℝ` by the point {lean}`c.2`
+off the closed ball. -/
 private def coverLiftFun {n : ℕ} (c : CoverCell p C n) (x : Fin n → ℝ) : E :=
   if hx : x ∈ closedBall 0 1 then coverLift hp c ⟨x, hx⟩ else c.2
 
@@ -193,9 +200,9 @@ private theorem coverLiftFun_of_notMem {n : ℕ} (c : CoverCell p C n) {x : Fin 
   classical
   exact dite_eq_right hx
 
-/-- The characteristic map of a lifted cell: the lift of the characteristic map of `c.1` through
-`p` sending the centre to `c.2`, with inverse the inverse of the characteristic map of `c.1`
-after `p`. -/
+/-- The characteristic map of a lifted cell: the lift of the characteristic map of {lean}`c.1`
+through {lean}`p` sending the centre to {lean}`c.2`, with inverse the inverse of the characteristic
+map of {lean}`c.1` after {lean}`p`. -/
 private def coverCellMap {n : ℕ} (c : CoverCell p C n) : PartialEquiv (Fin n → ℝ) E where
   toFun := coverLiftFun hp c
   invFun y := (map n c.1).symm (p y)
@@ -233,9 +240,9 @@ private theorem continuousOn_symm_coverCellMap {n : ℕ} (c : CoverCell p C n) :
   rw [← (map n c.1).image_source_eq_target, source_eq]
   exact ⟨x, hx, (coverLiftFun_apply hp c (ball_subset_closedBall hx)).symm⟩
 
-/-- Distinct lifted cells have disjoint open cells: their images under `p` lie in the open cells
-of the underlying cells, on whose interiors the characteristic maps are injective, and two lifts of
-the same characteristic map that meet are equal. -/
+/-- Distinct lifted cells have disjoint open cells: their images under {lean}`p` lie in the open
+cells of the underlying cells, on whose interiors the characteristic maps are injective, and two
+lifts of the same characteristic map that meet are equal. -/
 private theorem pairwiseDisjoint_coverCellMap :
     (univ : Set (Σ n, CoverCell p C n)).PairwiseDisjoint
       (fun c ↦ coverCellMap hp c.2 '' ball 0 1) := by
@@ -270,9 +277,9 @@ private theorem range_coverLift {n : ℕ} (c : CoverCell p C n) :
   · rintro ⟨x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, by rw [coverCellMap_apply, coverLiftFun_of_mem hp c hx]⟩
 
-/-- Near a point `(coverLift hp c y, y)` of the fibre product of `p` and the characteristic map,
-every point of the fibre product lies on the graph of the same lift: `p` is injective on a
-neighbourhood of `coverLift hp c y`, and the lift is continuous. -/
+/-- Near a point {lean}`(coverLift hp c y, y)` of the fibre product of {lean}`p` and the
+characteristic map, every point of the fibre product lies on the graph of the same lift: {lean}`p`
+is injective on a neighbourhood of {lean}`coverLift hp c y`, and the lift is continuous. -/
 private theorem eventually_coverLift_eq {n : ℕ} (c : CoverCell p C n)
     (y : closedBall (0 : Fin n → ℝ) 1) :
     ∀ᶠ q : E × closedBall (0 : Fin n → ℝ) 1 in 𝓝 (coverLift hp c y, y),
@@ -286,8 +293,8 @@ private theorem eventually_coverLift_eq {n : ℕ} (c : CoverCell p C n)
   exact hinj hq₂ hq₁ ((coverLift_apply hp c q.2).trans hpq.symm)
 
 /-- Only finitely many lifts of the characteristic map of a cell meet a compact set: the fibre
-product of the compact set and the closed ball over `B` is compact, and by
-`eventually_coverLift_eq` each of its points has a neighbourhood meeting a single lift. -/
+product of the compact set and the closed ball over {lean}`B` is compact, and by
+{name}`eventually_coverLift_eq` each of its points has a neighbourhood meeting a single lift. -/
 private theorem finite_setOf_coverLift_mem [T2Space B] {m : ℕ} (k : cell C m) {K : Set E}
     (hK : IsCompact K) :
     {e₀ : p ⁻¹' {map m k 0} | ∃ y, coverLift hp ⟨k, e₀⟩ y ∈ K}.Finite := by
@@ -309,8 +316,8 @@ private theorem finite_setOf_coverLift_mem [T2Space B] {m : ℕ} (k : cell C m) 
   obtain ⟨q', hq't, hq'⟩ := mem_iUnion₂.1 (ht hq)
   exact ⟨q', hq't, eq_of_coverLift_eq hp y (hq' (coverLift_apply hp _ y))⟩
 
-/-- The boundary of a lifted cell lies in finitely many lifted cells of smaller dimension: its
-image under `p` lies in finitely many closed cells of smaller dimension, every point over such a
+/-- The boundary of a lifted cell lies in finitely many lifted cells of smaller dimension: its image
+under {lean}`p` lies in finitely many closed cells of smaller dimension, every point over such a
 closed cell lies in a lift of it, and only finitely many of these lifts meet the compact image of
 the boundary. -/
 private theorem mapsTo_coverCellMap [T2Space B] (n : ℕ) (c : CoverCell p C n) :
@@ -330,12 +337,12 @@ private theorem mapsTo_coverCellMap [T2Space B] (n : ℕ) (c : CoverCell p C n) 
   · exact Finset.mem_sigma.2 ⟨hk, (Set.Finite.mem_toFinset _).2 ⟨⟨y, hy⟩, he₀ ▸ ⟨x, hx, rfl⟩⟩⟩
   · rw [coverCellMap_apply, coverLiftFun_of_mem hp _ hy, he₀, coverCellMap_apply]
 
-/-- The lifted cells give the preimage of `C` the weak topology. Let `x` be a point outside `A`
-and `h` a local inverse of `p` around `x`. The points of `C` that are either outside the target
-of `h` or images of points of `A` in its source form a closed set: on each closed cell of `C`, near
-a point of the target, they are read off a single lift of the characteristic map, which meets `A`
-in a closed set. The preimage of its complement inside the source of `h` is a neighbourhood of `x`
-disjoint from `A`. -/
+/-- The lifted cells give the preimage of {lean}`C` the weak topology. Let $`x` be a point outside
+{lean}`A` and $`h` a local inverse of {lean}`p` around $`x`. The points of {lean}`C` that are either
+outside the target of $`h` or images of points of {lean}`A` in its source form a closed set: on each
+closed cell of {lean}`C`, near a point of the target, they are read off a single lift of the
+characteristic map, which meets {lean}`A` in a closed set. The preimage of its complement inside the
+source of $`h` is a neighbourhood of $`x` disjoint from {lean}`A`. -/
 private theorem isClosed_of_isClosed_inter_coverCellMap [T2Space B] {A : Set E}
     (hAC : A ⊆ p ⁻¹' C)
     (hA : ∀ n (c : CoverCell p C n), IsClosed (A ∩ coverCellMap hp c '' closedBall 0 1)) :
@@ -380,7 +387,7 @@ private theorem isClosed_of_isClosed_inter_coverCellMap [T2Space B] {A : Set E}
     · exact hx (hpinj has hxh hax ▸ haA)
     · exact hxt (hpmap hxh)
 
-/-- The closed lifted cells cover the preimage of `C`. -/
+/-- The closed lifted cells cover the preimage of {lean}`C`. -/
 private theorem iUnion_coverCellMap :
     ⋃ (n : ℕ) (c : CoverCell p C n), coverCellMap hp c '' closedBall 0 1 = p ⁻¹' C := by
   ext e
@@ -395,8 +402,8 @@ private theorem iUnion_coverCellMap :
     obtain ⟨e₀, h⟩ := exists_coverLift_eq hp i ⟨x, hx⟩ hxe.symm
     exact ⟨n, ⟨i, e₀⟩, x, hx, by rw [coverCellMap_apply, coverLiftFun_of_mem hp _ hx, h]⟩
 
-/-- The points over the image of a subset `S` of the closed ball under the characteristic map of
-`i` are the images of `S` under the lifted characteristic maps of `i`. -/
+/-- The points over the image of a subset {lean}`S` of the closed ball under the characteristic map
+of {lean}`i` are the images of {lean}`S` under the lifted characteristic maps of {lean}`i`. -/
 private theorem preimage_image_map {n : ℕ} (i : cell C n) {S : Set (Fin n → ℝ)}
     (hS : S ⊆ closedBall 0 1) :
     p ⁻¹' (map n i '' S) = ⋃ e₀ : p ⁻¹' {map n i 0}, coverCellMap hp ⟨i, e₀⟩ '' S := by
@@ -415,11 +422,12 @@ section Structure
 
 variable [TopologicalSpace E] (C) [CWComplex C] [T2Space B] (hp : IsCoveringMap p) {n : ℕ}
 
-/-- **A CW structure lifts along a covering map.** If `C` is a CW complex in the Hausdorff space
-`B` and `p : E → B` is a covering map, then `p ⁻¹' C` is a CW complex in `E`. Its `n`-cells are the
-pairs of an `n`-cell of `C` and a point of `E` over the centre of that cell
-(`TauCeti.cellPreimageEquiv`); the characteristic map of such a pair is the lift of the
-characteristic map of the cell through `p` sending the centre to the chosen point. -/
+/-- *A CW structure lifts along a covering map.* If {lean}`C` is a CW complex in the Hausdorff space
+{lean}`B` and $`p : E \to B` is a covering map, then {lean}`p ⁻¹' C` is a CW complex in {lean}`E`.
+Its $`n`-cells are the pairs of an $`n`-cell of {lean}`C` and a point of {lean}`E` over the centre
+of that cell ({forward}`TauCeti.cellPreimageEquiv`); the characteristic map of such a pair is the
+lift of the characteristic map of the cell through {lean}`p` sending the centre to the chosen point.
+-/
 @[instance_reducible]
 def cwComplexPreimage : CWComplex (p ⁻¹' C) where
   cell := CoverCell p C
@@ -432,23 +440,24 @@ def cwComplexPreimage : CWComplex (p ⁻¹' C) where
   closed' _ hAC hA := isClosed_of_isClosed_inter_coverCellMap hp hAC hA
   union' := iUnion_coverCellMap hp
 
-/-- The `n`-cells of the lift of `C` along `p` are the pairs of an `n`-cell `i` of `C` and a point
-of `E` over the centre `map n i 0` of that cell. -/
+/-- The {lean}`n`-cells of the lift of {lean}`C` along {lean}`p` are the pairs of an {lean}`n`-cell
+$`i` of {lean}`C` and a point of {lean}`E` over the centre $`\operatorname{map}(n, i, 0)` of that
+cell. -/
 def cellPreimageEquiv (n : ℕ) :
     letI := cwComplexPreimage C hp
     cell (p ⁻¹' C) n ≃ Σ i : cell C n, p ⁻¹' {map n i 0} :=
   Equiv.refl _
 
-/-- The characteristic maps of `TauCeti.cwComplexPreimage` are the extended lifts
-`coverLiftFun`, by construction. -/
+/-- The characteristic maps of {name}`TauCeti.cwComplexPreimage` are the extended lifts
+{name}`coverLiftFun`, by construction. -/
 private theorem map_eq_coverLiftFun
     (c : letI := cwComplexPreimage C hp; cell (p ⁻¹' C) n) (x : Fin n → ℝ) :
     letI := cwComplexPreimage C hp
     map n c x = coverLiftFun hp c x :=
   (rfl)
 
-/-- The characteristic maps of `TauCeti.cwComplexPreimage` are the maps `coverCellMap`, by
-construction. -/
+/-- The characteristic maps of {name}`TauCeti.cwComplexPreimage` are the maps {name}`coverCellMap`,
+by construction. -/
 private theorem map_cellPreimageEquiv_symm (c : Σ i : cell C n, p ⁻¹' {map n i 0}) :
     letI := cwComplexPreimage C hp
     map n ((cellPreimageEquiv C hp n).symm c) = coverCellMap hp c :=
@@ -471,7 +480,7 @@ theorem apply_map_cellPreimageEquiv_symm (c : Σ i : cell C n, p ⁻¹' {map n i
     p (map n ((cellPreimageEquiv C hp n).symm c) x) = map n c.1 x := by
   rw [map_cellPreimageEquiv_symm, coverCellMap_apply, coverLiftFun_apply hp c hx]
 
-/-- Over a surjective covering map, every cell of `C` has a lift. -/
+/-- Over a surjective covering map, every cell of {lean}`C` has a lift. -/
 theorem exists_cellPreimageEquiv_fst_eq (hsurj : Function.Surjective p) (i : cell C n) :
     letI := cwComplexPreimage C hp
     ∃ c : cell (p ⁻¹' C) n, (cellPreimageEquiv C hp n c).1 = i := by
@@ -487,8 +496,8 @@ theorem finite_cwComplexPreimage [RelCWComplex.Finite C] (hfin : ∀ b, Finite �
   { eventually_isEmpty_cell := eventually_isEmpty_coverCell C
     finite_cell := finite_coverCell C hfin }
 
-/-- The number of `n`-cells of the lift of `C` along `p` is the sum, over the `n`-cells of `C`, of
-the number of points over their centres. -/
+/-- The number of {lean}`n`-cells of the lift of {lean}`C` along {lean}`p` is the sum, over the
+{lean}`n`-cells of {lean}`C`, of the number of points over their centres. -/
 theorem nat_card_cell_preimage [RelCWComplex.FiniteType C] (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) :
     letI := cwComplexPreimage C hp
     Nat.card (cell (p ⁻¹' C) n) = ∑ᶠ i : cell C n, Nat.card ↥(p ⁻¹' {map n i 0}) := by
@@ -496,11 +505,12 @@ theorem nat_card_cell_preimage [RelCWComplex.FiniteType C] (hfin : ∀ b, Finite
   have := Fintype.ofFinite (cell C n)
   rw [Nat.card_congr (cellPreimageEquiv C hp n), Nat.card_sigma, finsum_eq_sum_of_fintype]
 
-/-- **Cells of a cover with fibres of cardinality `d`.** If every fibre of `p` over `C` has
-`Nat.card` equal to `d`, then `Nat.card` of the `n`-cells of the lift of `C` along `p` is `d` times
-`Nat.card` of the `n`-cells of `C`. For finite fibres and finitely many `n`-cells this says that
-the lift has `d` times as many `n`-cells as `C` (a `d`-sheeted cover); otherwise `Nat.card` is the
-junk value `0` on infinite types, and the equation holds with both sides `0`. -/
+/-- *Cells of a cover with fibres of cardinality {lean}`d`.* If every fibre of {lean}`p` over
+{lean}`C` has {name}`Nat.card` equal to {lean}`d`, then {name}`Nat.card` of the {lean}`n`-cells of
+the lift of {lean}`C` along {lean}`p` is {lean}`d` times {name}`Nat.card` of the {lean}`n`-cells of
+{lean}`C`. For finite fibres and finitely many {lean}`n`-cells this says that the lift has {lean}`d`
+times as many {lean}`n`-cells as {lean}`C` (a {lean}`d`-sheeted cover); otherwise {name}`Nat.card`
+is the junk value $`0` on infinite types, and the equation holds with both sides $`0`. -/
 theorem nat_card_cell_preimage_of_card_fiber {d : ℕ}
     (hd : ∀ b ∈ C, Nat.card ↥(p ⁻¹' {b}) = d) :
     letI := cwComplexPreimage C hp
@@ -531,8 +541,8 @@ section Cellular
 
 variable [TopologicalSpace E] (C) [CWComplex C] [T2Space B] (hp : IsCoveringMap p)
 
-/-- **The covering map is cellular** for the lifted CW structure, as a map from `p ⁻¹' C` to `C`:
-the lifted open `n`-cells lie over the open `n`-cells of `C`. -/
+/-- *The covering map is cellular* for the lifted CW structure, as a map from {lean}`p ⁻¹' C` to
+{lean}`C`: the lifted open {lean}`n`-cells lie over the open {lean}`n`-cells of {lean}`C`. -/
 theorem isCellular_restrictPreimage :
     letI := cwComplexPreimage C hp
     haveI := hp.t2Space
@@ -554,7 +564,8 @@ section Skeleton
 
 variable [TopologicalSpace E] (C) [CWComplex C] [T2Space B] (hp : IsCoveringMap p) {n : ℕ}
 
-/-- The preimage of an open `n`-cell of `C` is the union of the open cells of its lifts. -/
+/-- The preimage of an open {lean}`n`-cell of {lean}`C` is the union of the open cells of its lifts.
+-/
 theorem preimage_openCell (i : cell C n) :
     letI := cwComplexPreimage C hp
     p ⁻¹' openCell n i =
@@ -562,7 +573,8 @@ theorem preimage_openCell (i : cell C n) :
   simp only [openCell, map_cellPreimageEquiv_symm]
   exact preimage_image_map hp i ball_subset_closedBall
 
-/-- The preimage of a closed `n`-cell of `C` is the union of the closed cells of its lifts. -/
+/-- The preimage of a closed {lean}`n`-cell of {lean}`C` is the union of the closed cells of its
+lifts. -/
 theorem preimage_closedCell (i : cell C n) :
     letI := cwComplexPreimage C hp
     p ⁻¹' closedCell n i =
@@ -570,9 +582,9 @@ theorem preimage_closedCell (i : cell C n) :
   simp only [closedCell, map_cellPreimageEquiv_symm]
   exact preimage_image_map hp i subset_rfl
 
-/-- **The skeleta of the lift are the preimages of the skeleta.** For every `n : ℕ∞`, the union of
-the open cells of dimension `< n` of the lift of `C` along `p` is the preimage under `p` of the
-union of the open cells of dimension `< n` of `C`. -/
+/-- *The skeleta of the lift are the preimages of the skeleta.* For every {lean}`n : ℕ∞`, the union
+of the open cells of dimension $`< n` of the lift of {lean}`C` along {lean}`p` is the preimage under
+{lean}`p` of the union of the open cells of dimension $`< n` of {lean}`C`. -/
 theorem preimage_skeletonLT (n : ℕ∞) :
     letI := cwComplexPreimage C hp
     haveI := hp.t2Space
@@ -591,23 +603,24 @@ theorem preimage_skeletonLT (n : ℕ∞) :
     rw [← mem_preimage, preimage_openCell C hp]
     exact mem_iUnion.2 ⟨(cellPreimageEquiv C hp m c).2, by rwa [Equiv.symm_apply_apply]⟩
 
-/-- **The skeleta of the lift are the preimages of the skeleta.** For every `n : ℕ∞`, the
-`n`-skeleton of the lift of `C` along `p` is the preimage under `p` of the `n`-skeleton of `C`. -/
+/-- *The skeleta of the lift are the preimages of the skeleta.* For every {lean}`n : ℕ∞`, the
+{lean}`n`-skeleton of the lift of {lean}`C` along {lean}`p` is the preimage under {lean}`p` of the
+{lean}`n`-skeleton of {lean}`C`. -/
 theorem preimage_skeleton (n : ℕ∞) :
     letI := cwComplexPreimage C hp
     haveI := hp.t2Space
     p ⁻¹' (skeleton C n : Set B) = (skeleton (p ⁻¹' C) n : Set E) :=
   preimage_skeletonLT C hp (n + 1)
 
-/-- If `C` has no `n`-cells, neither has its lift along `p`. -/
+/-- If {lean}`C` has no {lean}`n`-cells, neither has its lift along {lean}`p`. -/
 theorem isEmpty_cell_preimage [IsEmpty (cell C n)] :
     letI := cwComplexPreimage C hp
     IsEmpty (cell (p ⁻¹' C) n) :=
   (cellPreimageEquiv C hp n).isEmpty_congr.2 inferInstance
 
-/-- **Over a covering map onto `C`, the lift has cells in exactly the dimensions of `C`.** If every
-point of `C` lies in the image of `p`, the lift of `C` along `p` has no `n`-cells if and only if
-`C` has none. -/
+/-- *Over a covering map onto {lean}`C`, the lift has cells in exactly the dimensions of {lean}`C`.*
+If every point of {lean}`C` lies in the image of {lean}`p`, the lift of {lean}`C` along {lean}`p`
+has no {lean}`n`-cells if and only if {lean}`C` has none. -/
 theorem isEmpty_cell_preimage_iff (hC : C ⊆ range p) :
     letI := cwComplexPreimage C hp
     IsEmpty (cell (p ⁻¹' C) n) ↔ IsEmpty (cell C n) := by
@@ -623,8 +636,8 @@ theorem finiteDimensional_cwComplexPreimage [RelCWComplex.FiniteDimensional C] :
   letI := cwComplexPreimage C hp
   ⟨eventually_isEmpty_coverCell C⟩
 
-/-- Over a covering map onto `C`, the lift of `C` along `p` is finite-dimensional if and only if
-`C` is. -/
+/-- Over a covering map onto {lean}`C`, the lift of {lean}`C` along {lean}`p` is finite-dimensional
+if and only if {lean}`C` is. -/
 theorem finiteDimensional_cwComplexPreimage_iff (hC : C ⊆ range p) :
     letI := cwComplexPreimage C hp
     RelCWComplex.FiniteDimensional (p ⁻¹' C) ↔ RelCWComplex.FiniteDimensional C := by
@@ -638,16 +651,16 @@ section Deck
 
 /-! ### The deck action on the lifted cells
 
-When `p` is the quotient covering map of a free action of a group `G` on `E`
-(`IsQuotientCoveringMap p G`), the group permutes the lifted cells: `g` carries the lift through
-a point `e` over the centre of a cell to the lift through `g • e`. The action is free, and its
-orbits are exactly the sets of lifts of one cell of `C`. -/
+When $`p` is the quotient covering map of a free action of a group $`G` on $`E`
+({name}`IsQuotientCoveringMap` for $`p` and $`G`), the group permutes the lifted cells: $`g` carries
+the lift through a point $`e` over the centre of a cell to the lift through $`g \cdot e`. The action
+is free, and its orbits are exactly the sets of lifts of one cell of $`C`. -/
 
 variable [TopologicalSpace E] (C) {G : Type*} [Group G] [MulAction G E]
   (hG : IsQuotientCoveringMap p G) {n : ℕ}
 
-/-- Translation by `g`, restricted to the preimage `p ⁻¹' C`, which it preserves because `p` is
-invariant under the action. -/
+/-- Translation by {lean}`g`, restricted to the preimage {lean}`p ⁻¹' C`, which it preserves because
+{lean}`p` is invariant under the action. -/
 def preimageSMul (g : G) : TopCat.of (p ⁻¹' C) ⟶ TopCat.of (p ⁻¹' C) :=
   haveI := hG.toContinuousConstSMul
   TopCat.ofHom ⟨fun x ↦ ⟨g • x.val, by simpa only [mem_preimage, hG.map_smul] using x.property⟩,
@@ -678,8 +691,8 @@ theorem preimageSMul_mul (g h : G) :
 
 variable [CWComplex C]
 
-/-- Translating a lift of a characteristic map by `g` gives the lift through the translated point
-over the centre. -/
+/-- Translating a lift of a characteristic map by {lean}`g` gives the lift through the translated
+point over the centre. -/
 private theorem coverLift_smul (g : G) (c : Σ i : cell C n, p ⁻¹' {map n i 0})
     (hgc : p (g • (c.2 : E)) = map n c.1 0) (x : closedBall (0 : Fin n → ℝ) 1) :
     coverLift hG.isCoveringMap ⟨c.1, ⟨g • (c.2 : E), hgc⟩⟩ x =
@@ -696,8 +709,8 @@ private theorem coverLift_smul (g : G) (c : Σ i : cell C n, p ⁻¹' {map n i 0
 
 variable [T2Space B]
 
-/-- The action of `G` on the `n`-cells of the lift of `C` along a quotient covering map, by its
-action on the points over the centres of the cells of `C`. -/
+/-- The action of {lean}`G` on the {lean}`n`-cells of the lift of {lean}`C` along a quotient
+covering map, by its action on the points over the centres of the cells of {lean}`C`. -/
 @[implicit_reducible]
 def cellPreimageMulAction (n : ℕ) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -705,8 +718,8 @@ def cellPreimageMulAction (n : ℕ) :
   letI (i : cell C n) := hG.mulActionFiber (map n i 0)
   inferInstanceAs (MulAction G (Σ i : cell C n, p ⁻¹' {map n i 0}))
 
-/-- The first component of `cellPreimageEquiv` of a translated cell: translation does not move
-the underlying cell of `C`. -/
+/-- The first component of {name}`cellPreimageEquiv` of a translated cell: translation does not move
+the underlying cell of {lean}`C`. -/
 @[simp]
 theorem cellPreimageEquiv_smul_fst (g : G) (c : letI := cwComplexPreimage C hG.isCoveringMap
       cell (p ⁻¹' C) n) :
@@ -716,8 +729,8 @@ theorem cellPreimageEquiv_smul_fst (g : G) (c : letI := cwComplexPreimage C hG.i
       (cellPreimageEquiv C hG.isCoveringMap n c).1 :=
   (rfl)
 
-/-- The second component of `cellPreimageEquiv` of a translated cell: the chosen point over the
-centre is translated. -/
+/-- The second component of {name}`cellPreimageEquiv` of a translated cell: the chosen point over
+the centre is translated. -/
 @[simp]
 theorem coe_cellPreimageEquiv_smul_snd (g : G) (c : letI := cwComplexPreimage C hG.isCoveringMap
       cell (p ⁻¹' C) n) :
@@ -742,7 +755,7 @@ theorem map_smul_cellPreimage (g : G) (c : letI := cwComplexPreimage C hG.isCove
   · rw [coverLiftFun_of_notMem _ _ hx, coverLiftFun_of_notMem _ _ hx]
     rfl
 
-/-- `G` acts freely on the lifted cells. -/
+/-- {lean}`G` acts freely on the lifted cells. -/
 theorem isCancelSMul_cellPreimage :
     letI := cwComplexPreimage C hG.isCoveringMap
     letI := cellPreimageMulAction C hG n
@@ -754,7 +767,7 @@ theorem isCancelSMul_cellPreimage :
   rw [← coe_cellPreimageEquiv_smul_snd C hG, ← coe_cellPreimageEquiv_smul_snd C hG, h]
 
 open scoped Pointwise in
-/-- Translation by `g` carries the open cell of a lifted cell onto the open cell of its
+/-- Translation by {lean}`g` carries the open cell of a lifted cell onto the open cell of its
 translate. -/
 theorem smul_openCell_cellPreimage (g : G)
     (c : letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n) :
@@ -767,7 +780,8 @@ theorem smul_openCell_cellPreimage (g : G)
   exact image_congr fun x _ ↦ (map_smul_cellPreimage C hG g c x).symm
 
 open scoped Pointwise in
-/-- Every element of `G` carries each lifted open `n`-cell onto a lifted open `n`-cell. -/
+/-- Every element of {lean}`G` carries each lifted open {lean}`n`-cell onto a lifted open
+{lean}`n`-cell. -/
 theorem exists_smul_openCell_cellPreimage (g : G) (n : ℕ)
     (c : letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -789,7 +803,8 @@ theorem eq_one_of_smul_openCell_cellPreimage (g : G) (n : ℕ)
   rw [smul_openCell_cellPreimage C hG g c] at h
   exact IsCancelSMul.eq_one_of_smul (openCell_congr n h)
 
-/-- Two lifted cells lie in the same `G`-orbit exactly when they lift the same cell of `C`. -/
+/-- Two lifted cells lie in the same {lean}`G`-orbit exactly when they lift the same cell of
+{lean}`C`. -/
 theorem exists_smul_eq_iff_cellPreimageEquiv_fst_eq
     (c c' : letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n) :
     letI := cwComplexPreimage C hG.isCoveringMap
@@ -809,7 +824,7 @@ theorem exists_smul_eq_iff_cellPreimageEquiv_fst_eq
   obtain ⟨g, hg⟩ := hG.apply_eq_iff_mem_orbit.1 (e'.property.trans e.property.symm)
   exact ⟨g, Sigma.ext rfl (heq_of_eq (Subtype.ext hg))⟩
 
-/-- **Translation by a group element is cellular** for the lifted CW structure. -/
+/-- *Translation by a group element is cellular* for the lifted CW structure. -/
 theorem isCellular_preimageSMul (g : G) :
     letI := cwComplexPreimage C hG.isCoveringMap
     haveI := hG.isCoveringMap.t2Space
@@ -825,8 +840,8 @@ section Lifts
 variable (s : cell C n → letI := cwComplexPreimage C hG.isCoveringMap; cell (p ⁻¹' C) n)
   (hs : ∀ i, (cellPreimageEquiv C hG.isCoveringMap n (s i)).1 = i)
 
-/-- Given a lift `s i` of each `n`-cell `i` of `C`, the lifted `n`-cells are the translates
-`g • s i`, each exactly once. -/
+/-- Given a lift $`s(i)` of each {lean}`n`-cell $`i` of {lean}`C`, the lifted {lean}`n`-cells are
+the translates $`g \cdot s i`, each exactly once. -/
 def sigmaSMulLiftEquiv :
     letI := cwComplexPreimage C hG.isCoveringMap
     (Σ _ : cell C n, G) ≃ cell (p ⁻¹' C) n :=
@@ -844,7 +859,7 @@ def sigmaSMulLiftEquiv :
         (s (cellPreimageEquiv C hG.isCoveringMap n c).1) c).2 (hs _)
       exact ⟨⟨_, g⟩, hg⟩
 
-/-- The lifted cell indexed by `⟨i, g⟩` is the translate `g • s i`. -/
+/-- The lifted cell indexed by $`\langle i, g\rangle` is the translate $`g \cdot s i`. -/
 @[simp]
 theorem sigmaSMulLiftEquiv_apply (x : Σ _ : cell C n, G) :
     letI := cwComplexPreimage C hG.isCoveringMap

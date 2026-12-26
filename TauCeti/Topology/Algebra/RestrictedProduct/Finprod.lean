@@ -9,24 +9,28 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Box
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of local test functions on a restricted product
 
-Let `Πʳ i, [R i, A i]` be the restricted product of topological spaces `R i` with respect to
-subsets `A i`, and let `f i : R i → M` be functions with `f i = 1_{A i}` for all but finitely many
-`i`. Then `x ↦ ∏ᶠ i, f i (x i)` is a finite product at every point
-(`RestrictedProduct.hasFiniteMulSupport_apply_of_eventually_eq_indicator`). If every `f i` is
-locally constant, so is this product (`RestrictedProduct.isLocallyConstant_finprod`), and if every
-`f i` has compact support and almost every `A i` is closed, the product has compact support
-(`RestrictedProduct.hasCompactSupport_finprod`).
+Let $`\Pi^r i, [R i, A i]` be the restricted product of topological spaces $`R i` with respect to
+subsets $`A i`, and let $`f i : R i \to M` be functions with $`f i = 1_{A i}` for all but finitely
+many $`i`. Then $`x \mapsto \prod^{f}_{i} f i (x i)` is a finite product at every point
+({forward}`RestrictedProduct.hasFiniteMulSupport_apply_of_eventually_eq_indicator`). If every $`f i`
+is locally constant, so is this product ({forward}`RestrictedProduct.isLocallyConstant_finprod`),
+and if every $`f i` has compact support and almost every $`A i` is closed, the product has compact
+support ({forward}`RestrictedProduct.hasCompactSupport_finprod`).
 
-For the finite adeles, these are the restricted tensor products `⊗_v f_v` of local test functions.
+For the finite adeles, these are the restricted tensor products $`\otimes_v f_v` of local test
+functions.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §3.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §3.2.
 -/
 
 public section
@@ -38,8 +42,9 @@ namespace RestrictedProduct
 
 variable {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)} {M : Type*}
 
-/-- If `f i = 1_{A i}` for all but finitely many `i`, then at every point `x` of the restricted
-product `Πʳ i, [R i, A i]` the factors `f i (x i)` are `1` for all but finitely many `i`. -/
+/-- If $`f i = 1_{A i}` for all but finitely many $`i`, then at every point {lean}`x` of the
+restricted product {lean}`Πʳ i, [R i, A i]` the factors $`f i (x i)` are $`1` for all but finitely
+many $`i`. -/
 theorem hasFiniteMulSupport_apply_of_eventually_eq_indicator [Zero M] [One M]
     {f : ∀ i, R i → M} (hf : ∀ᶠ i in cofinite, f i = (A i).indicator 1)
     (x : Πʳ i, [R i, A i]) :
@@ -52,9 +57,9 @@ theorem hasFiniteMulSupport_apply_of_eventually_eq_indicator [Zero M] [One M]
 
 variable [∀ i, TopologicalSpace (R i)]
 
-/-- **Restricted products of locally constant functions are locally constant.** If every `f i` is
-locally constant on `R i` and `f i = 1_{A i}` for all but finitely many `i`, then
-`x ↦ ∏ᶠ i, f i (x i)` is locally constant on `Πʳ i, [R i, A i]`. -/
+/-- *Restricted products of locally constant functions are locally constant.* If every $`f i` is
+locally constant on $`R i` and $`f i = 1_{A i}` for all but finitely many $`i`, then
+$`x \mapsto \prod^{f}_{i} f i (x i)` is locally constant on {lean}`Πʳ i, [R i, A i]`. -/
 theorem isLocallyConstant_finprod [CommMonoidWithZero M] {f : ∀ i, R i → M}
     (hf : ∀ i, IsLocallyConstant (f i)) (hfA : ∀ᶠ i in cofinite, f i = (A i).indicator 1) :
     IsLocallyConstant fun x : Πʳ i, [R i, A i] ↦ ∏ᶠ i, f i (x i) := by
@@ -81,9 +86,9 @@ theorem isLocallyConstant_finprod [CommMonoidWithZero M] {f : ∀ i, R i → M}
   · obtain ⟨h₁, h₂⟩ := not_not.mp hi
     rw [h₁, indicator_of_mem h₂, indicator_of_mem (hy₁ i hi), Pi.one_apply, Pi.one_apply]
 
-/-- **Restricted products of compactly supported functions have compact support.** If every
-`f i` has compact support on `R i`, `f i = 1_{A i}` and `A i` is closed for all but finitely many
-`i`, then `x ↦ ∏ᶠ i, f i (x i)` has compact support on `Πʳ i, [R i, A i]`. -/
+/-- *Restricted products of compactly supported functions have compact support.* If every $`f i` has
+compact support on $`R i`, $`f i = 1_{A i}` and $`A i` is closed for all but finitely many $`i`,
+then $`x \mapsto \prod^{f}_{i} f i (x i)` has compact support on {lean}`Πʳ i, [R i, A i]`. -/
 theorem hasCompactSupport_finprod [CommMonoidWithZero M] {f : ∀ i, R i → M}
     (hfc : ∀ i, HasCompactSupport (f i)) (hA : ∀ᶠ i in cofinite, IsClosed (A i))
     (hfA : ∀ᶠ i in cofinite, f i = (A i).indicator 1) :

@@ -10,37 +10,42 @@ public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Left
 public import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 public import TauCeti.Topology.Algebra.RestrictedProduct.Finite
 public import TauCeti.Topology.Algebra.RestrictedProduct.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition of a restricted product along a finite set of indices
 
-For a finite set `S` of indices, a restricted product `Πʳ i, [G i, U i]` is the product of the
-plain product `Π i : S, G i` of the factors at `S` with the restricted product away from `S`: an
-element is determined by its coordinates at `S`, which carry no integrality condition because
-finitely many indices never affect restrictedness, and its restriction away from `S`. This is the
+For a finite set $`S` of indices, a restricted product $`\Pi^r i, [G i, U i]` is the product of the
+plain product $`\Pi i : S, G i` of the factors at $`S` with the restricted product away from $`S`:
+an element is determined by its coordinates at $`S`, which carry no integrality condition because
+finitely many indices never affect restrictedness, and its restriction away from $`S`. This is the
 shape in which an adelic group is split into the local groups at a finite set of places times the
 restricted product over the remaining places.
 
-The decomposition `awayDecomposition S hS U` is the composite of three equivalences that are each
-coordinatewise the identity: reindexing along `Equiv.sumCompl (· ∈ S)`
-(`restrictedProductReindex`), the splitting of a restricted product over a sum of index types
-(`restrictedProductSum`), and the collapse of the restricted product over the finite index type
-`S` to the plain product (`restrictedProductOfFinite`). It is pinned by its coordinate formulas in
-both directions, and its second component is the restriction `restrictAway S U`.
+The decomposition {forward}`TauCeti.awayDecomposition` applied to $`S`, $`hS` and $`U` is the
+composite of three equivalences that are each coordinatewise the identity: reindexing along
+{name}`Equiv.sumCompl` for membership in $`S` ({name}`TauCeti.restrictedProductReindex`), the
+splitting of a restricted product over a sum of index types ({name}`TauCeti.restrictedProductSum`),
+and the collapse of the restricted product over the finite index type $`S` to the plain product
+({name}`TauCeti.restrictedProductOfFinite`). It is pinned by its coordinate formulas in both
+directions, and its second component is the restriction $`\operatorname{restrictAway}(S, U)`.
 
 The decomposition is continuous for every reference family. Its inverse is continuous when the
-reference subgroups **away from `S`** are open; the reference subgroups at `S` play no role, as
-the finite factor carries no integrality condition. The openness hypothesis cannot be dropped: see
-`not_continuous_awayDecomposition_symm`.
+reference subgroups *away from $`S`* are open; the reference subgroups at $`S` play no role, as the
+finite factor carries no integrality condition. The openness hypothesis cannot be dropped: see
+{name (scope := "TauCeti.Topology.Algebra.RestrictedProduct.NotContinuousMul")}`TauCeti.not_continuous_awayDecomposition_symm`.
 
-Everything here is also stated for additive groups (`addAwayDecomposition`, …), the form in which
-the adeles of a global field split as the completions at a finite set of places times the adeles
-away from it.
+Everything here is also stated for additive groups
+({forward (full := TauCeti.addAwayDecomposition)}`addAwayDecomposition`, …), the form in which the
+adeles of a global field split as the completions at a finite set of places times the adeles away
+from it.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -55,21 +60,24 @@ universe u v
 variable {ι : Type u} {G : ι → Type v}
 variable [∀ i, Group (G i)]
 
-/-- For a finite set `S` of indices, the decomposition of a restricted product as the plain
-product of the factors at `S` times the restricted product away from `S`, coordinatewise the
-identity in both directions: `x` goes to `((x i)_{i ∈ S}, (x i)_{i ∉ S})`, and `(y, z)` goes to
-the element with coordinate `y ⟨i, _⟩` at `i ∈ S` and `z ⟨i, _⟩` at `i ∉ S`.
+/-- For a finite set {lean}`S` of indices, the decomposition of a restricted product as the plain
+product of the factors at {lean}`S` times the restricted product away from {lean}`S`, coordinatewise
+the identity in both directions: $`x` goes to $`((x i)_{i \in S}, (x i)_{i \notin S})`, and
+$`(y, z)` goes to the element with coordinate $`y(\langle i, \_ \rangle)` at $`i \in S` and
+$`z(\langle i, \_ \rangle)` at $`i \notin S`.
 
-It is the composite of the reindexing along `Equiv.sumCompl (· ∈ S)`, the splitting over the sum
-`S ⊕ {i // i ∉ S}`, and the collapse of the restricted product over the finite index type `S`. -/
-@[to_additive addAwayDecomposition /-- For a finite set `S` of indices, the decomposition of a
-restricted product of additive groups as the plain product of the factors at `S` times the
-restricted product away from `S`, coordinatewise the identity in both directions: `x` goes to
-`((x i)_{i ∈ S}, (x i)_{i ∉ S})`, and `(y, z)` goes to the element with coordinate `y ⟨i, _⟩` at
-`i ∈ S` and `z ⟨i, _⟩` at `i ∉ S`.
+It is the composite of the reindexing along {name}`Equiv.sumCompl` for the predicate
+{lean}`(· ∈ S)`, the splitting over the sum {lean}`S ⊕ {i // i ∉ S}`, and the collapse of the
+restricted product over the finite index type {lean}`S`. -/
+@[to_additive addAwayDecomposition /-- For a finite set {lean}`S` of indices, the decomposition of a
+restricted product of additive groups as the plain product of the factors at {lean}`S` times the
+restricted product away from {lean}`S`, coordinatewise the identity in both directions: $`x` goes to
+$`((x i)_{i \in S}, (x i)_{i \notin S})`, and $`(y, z)` goes to the element with coordinate
+$`y(\langle i, \_ \rangle)` at $`i \in S` and $`z(\langle i, \_ \rangle)` at $`i \notin S`.
 
-It is the composite of the reindexing along `Equiv.sumCompl (· ∈ S)`, the splitting over the sum
-`S ⊕ {i // i ∉ S}`, and the collapse of the restricted product over the finite index type `S`. -/]
+It is the composite of the reindexing along {name}`Equiv.sumCompl` for the predicate
+{lean}`(· ∈ S)`, the splitting over the sum {lean}`S ⊕ {i // i ∉ S}`, and the collapse of the
+restricted product over the finite index type {lean}`S`. -/]
 noncomputable def awayDecomposition (S : Set ι) (hS : S.Finite) (U : ∀ i, Subgroup (G i)) :
     RestrictedProductGroup U ≃*
       RestrictedProductGroupWithFactor (∀ i : S, G i) fun j : {i // i ∉ S} ↦ U j.val :=
@@ -96,9 +104,9 @@ noncomputable def awayDecomposition (S : Set ι) (hS : S.Finite) (U : ∀ i, Sub
 
 variable (S : Set ι) (hS : S.Finite) (U : ∀ i, Subgroup (G i))
 
-/-- The first component of the decomposition records the coordinates at `S`. -/
+/-- The first component of the decomposition records the coordinates at {lean}`S`. -/
 @[to_additive (attr := simp) addAwayDecomposition_fst /-- The first component of the additive
-away-`S` decomposition records the coordinates at `S`. -/]
+away-{lean}`S` decomposition records the coordinates at {lean}`S`. -/]
 theorem awayDecomposition_fst (x : RestrictedProductGroup U) (i : S) :
     (awayDecomposition S hS U x).1 i = x i := by
   let _ : DecidablePred (· ∈ S) := Classical.decPred _
@@ -111,15 +119,15 @@ theorem awayDecomposition_fst (x : RestrictedProductGroup U) (i : S) :
   -- `h` is the goal up to the computation rule `Equiv.sumCompl_apply_inl`, which holds by `rfl`.
   exact h
 
-/-- The second component of the decomposition records the coordinates away from `S`.
+/-- The second component of the decomposition records the coordinates away from {lean}`S`.
 
-Not a `simp` lemma: `simp` proves it from `awayDecomposition_snd_eq_restrictAway` and
-`restrictAway_apply`. -/
-@[to_additive addAwayDecomposition_snd /-- The second component of the additive away-`S`
-decomposition records the coordinates away from `S`.
+Not a {tactic}`simp` lemma: {tactic}`simp` proves it from
+{forward}`awayDecomposition_snd_eq_restrictAway` and {name}`restrictAway_apply`. -/
+@[to_additive addAwayDecomposition_snd /-- The second component of the additive away-{lean}`S`
+decomposition records the coordinates away from {lean}`S`.
 
-Not a `simp` lemma: `simp` proves it from `addAwayDecomposition_snd_eq_addRestrictAway` and
-`addRestrictAway_apply`. -/]
+Not a {tactic}`simp` lemma: {tactic}`simp` proves it from
+{forward}`addAwayDecomposition_snd_eq_addRestrictAway` and {name}`addRestrictAway_apply`. -/]
 theorem awayDecomposition_snd (x : RestrictedProductGroup U) (j : {i // i ∉ S}) :
     (awayDecomposition S hS U x).2 j = x j := by
   let _ : DecidablePred (· ∈ S) := Classical.decPred _
@@ -131,19 +139,19 @@ theorem awayDecomposition_snd (x : RestrictedProductGroup U) (j : {i // i ∉ S}
   -- `h` is the goal up to the computation rule `Equiv.sumCompl_apply_inr`, which holds by `rfl`.
   exact h
 
-/-- The second component of the decomposition is the restriction away from `S`. -/
+/-- The second component of the decomposition is the restriction away from {lean}`S`. -/
 @[to_additive (attr := simp) addAwayDecomposition_snd_eq_addRestrictAway /-- The second component of
-the additive away-`S` decomposition is the restriction away from `S`. -/]
+the additive away-{lean}`S` decomposition is the restriction away from {lean}`S`. -/]
 theorem awayDecomposition_snd_eq_restrictAway (x : RestrictedProductGroup U) :
     (awayDecomposition S hS U x).2 = restrictAway S U x := by
   ext j
   simp [awayDecomposition_snd]
 
-/-- At an index `i ∈ S`, the inverse of the decomposition reads its coordinate off the plain
-product over `S`. -/
-@[to_additive (attr := simp) addAwayDecomposition_symm_apply_of_mem /-- At an index `i ∈ S`, the
-inverse of the additive away-`S` decomposition reads its coordinate off the plain product
-over `S`. -/]
+/-- At an index $`i \in S`, the inverse of the decomposition reads its coordinate off the plain
+product over {lean}`S`. -/
+@[to_additive (attr := simp) addAwayDecomposition_symm_apply_of_mem /-- At an index $`i \in S`, the
+inverse of the additive away-{lean}`S` decomposition reads its coordinate off the plain product
+over {lean}`S`. -/]
 theorem awayDecomposition_symm_apply_of_mem
     (y : RestrictedProductGroupWithFactor (∀ i : S, G i) fun j : {i // i ∉ S} ↦ U j.val)
     (i : ι) (hi : i ∈ S) :
@@ -152,11 +160,11 @@ theorem awayDecomposition_symm_apply_of_mem
   rw [MulEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- At an index `i ∉ S`, the inverse of the decomposition reads its coordinate off the restricted
-product away from `S`. -/
-@[to_additive (attr := simp) addAwayDecomposition_symm_apply_of_notMem /-- At an index `i ∉ S`, the
-inverse of the additive away-`S` decomposition reads its coordinate off the restricted product away
-from `S`. -/]
+/-- At an index $`i \notin S`, the inverse of the decomposition reads its coordinate off the
+restricted product away from {lean}`S`. -/
+@[to_additive (attr := simp) addAwayDecomposition_symm_apply_of_notMem /-- At an index
+$`i \notin S`, the inverse of the additive away-{lean}`S` decomposition reads its coordinate off the
+restricted product away from {lean}`S`. -/]
 theorem awayDecomposition_symm_apply_of_notMem
     (y : RestrictedProductGroupWithFactor (∀ i : S, G i) fun j : {i // i ∉ S} ↦ U j.val)
     (i : ι) (hi : i ∉ S) :
@@ -168,8 +176,8 @@ theorem awayDecomposition_symm_apply_of_notMem
 variable [∀ i, TopologicalSpace (G i)]
 
 /-- The decomposition is continuous for every reference family. -/
-@[to_additive continuous_addAwayDecomposition /-- The additive away-`S` decomposition is continuous
-for every reference family. -/]
+@[to_additive continuous_addAwayDecomposition /-- The additive away-{lean}`S` decomposition is
+continuous for every reference family. -/]
 theorem continuous_awayDecomposition : Continuous (awayDecomposition S hS U) := by
   let _ : DecidablePred (· ∈ S) := Classical.decPred _
   have : Finite S := hS.to_subtype
@@ -181,15 +189,15 @@ theorem continuous_awayDecomposition : Continuous (awayDecomposition S hS U) := 
   exact ((continuous_restrictedProductOfFinite _).comp (continuous_fst.comp hc)).prodMk
     (continuous_snd.comp hc)
 
-/-- The inverse of the decomposition is continuous when the reference subgroups away from `S` are
-open; the reference subgroups at `S` play no role, since the finite factor carries no integrality
-condition. Together with `continuous_awayDecomposition` this makes the decomposition a
-homeomorphism for such families. -/
-@[to_additive continuous_addAwayDecomposition_symm /-- The inverse of the additive away-`S`
-decomposition is continuous when the reference subgroups away from `S` are open; the reference
-subgroups at `S` play no role, since the finite factor carries no integrality condition. Together
-with `continuous_addAwayDecomposition` this makes the decomposition a homeomorphism for such
-families. -/]
+/-- The inverse of the decomposition is continuous when the reference subgroups away from {lean}`S`
+are open; the reference subgroups at {lean}`S` play no role, since the finite factor carries no
+integrality condition. Together with {name}`continuous_awayDecomposition` this makes the
+decomposition a homeomorphism for such families. -/
+@[to_additive continuous_addAwayDecomposition_symm /-- The inverse of the additive away-{lean}`S`
+decomposition is continuous when the reference subgroups away from {lean}`S` are open; the reference
+subgroups at {lean}`S` play no role, since the finite factor carries no integrality condition.
+Together with {name}`continuous_addAwayDecomposition` this makes the decomposition a homeomorphism
+for such families. -/]
 theorem continuous_awayDecomposition_symm (hU : ∀ i ∉ S, IsOpen (U i : Set (G i))) :
     Continuous (awayDecomposition S hS U).symm :=
   -- A map out of a product with a restricted-product factor, coordinatewise the identity.

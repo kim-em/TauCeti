@@ -10,52 +10,59 @@ public import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.SeparatedMap
 import TauCeti.Data.Set.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by setoids, fibre products, and subtypes of topological spaces
 
-This file adds to Mathlib's quotient-topology API for `Quotient.mk s`, where `s : Setoid X`, to
-the topology of the fibre product `Function.Pullback f g`, a subspace of the product, and to the
-subtype-topology API for continuous maps on and into subtypes.
+This file adds to Mathlib's quotient-topology API for {forward_lean}`Quotient.mk s`, where $`s` is a
+{name}`Setoid` on $`X`, to the topology of the fibre product {forward_lean}`Function.Pullback f g`,
+a subspace of the product, and to the subtype-topology API for continuous maps on and into subtypes.
 
 ## Main results
 
-* `Setoid.image_quotient_mk_compl`: if `s` identifies only points of `t`, the quotient map sends
-  the complement of `t` onto the complement of the image of `t`.
-* `Setoid.isOpen_image_quotient_mk`: the image of an open set closed under `s` is open.
-* `Setoid.isOpenEmbedding_domRestrict_quotient_mk_of_isOpen`: the quotient map restricted to an
-  open set whose points are related only to themselves is an open embedding.
-* `Setoid.isClosedMap_quotient_mk_of_isClosed`: on a compact space, the quotient map by a relation
-  that is closed in `X × X` is a closed map.
-* `Function.Pullback.continuous_fst`, `Function.Pullback.continuous_snd`: the projections of the
-  fibre product are continuous.
-* `Topology.IsInducing.isOpenMap_rangeFactorization_snd_comp`: open maps are stable under
+* {forward}`Setoid.image_quotient_mk_compl`: if $`s` identifies only points of $`t`, the quotient
+  map sends the complement of $`t` onto the complement of the image of $`t`.
+* {forward}`Setoid.isOpen_image_quotient_mk`: the image of an open set closed under $`s` is open.
+* {forward}`Setoid.isOpenEmbedding_domRestrict_quotient_mk_of_isOpen`: the quotient map restricted
+  to an open set whose points are related only to themselves is an open embedding.
+* {forward}`Setoid.isClosedMap_quotient_mk_of_isClosed`: on a compact space, the quotient map by a
+  relation that is closed in $`X \times X` is a closed map.
+* {forward}`Function.Pullback.continuous_fst`, {forward}`Function.Pullback.continuous_snd`: the
+  projections of the fibre product are continuous.
+* {forward}`Topology.IsInducing.isOpenMap_rangeFactorization_snd_comp`: open maps are stable under
   pullback; the projection of a fibre product to one factor is open onto its range when the map
   from the other factor is.
-* `Function.Pullback.isEmbedding_fst`, `Function.Pullback.isEmbedding_snd`: embeddings are stable
-  under pullback; the projection of a fibre product to one factor is an embedding when the map
-  from the other factor is.
-* `ContinuousMap.pullbackFst`, `ContinuousMap.pullbackSnd`, `ContinuousMap.mapPullback`,
-  `ContinuousMap.mapPullbackSnd`, `Homeomorph.pullbackComm`: bundled projections, functoriality,
-  and symmetry of the fibre product.
-* `Homeomorph.pullbackId`: the fibre product of a continuous map `φ : X → Y` with the identity of
-  `Y` is `X`.
-* `ContinuousMap.mapPullbackFst`: the map `X₁ ×_Y Z → X₂ ×_Y Z`, `(x, z) ↦ (g x, z)`, induced
-  by a map `g` of first factors over `Y`, the first-factor counterpart of
-  `ContinuousMap.mapPullbackSnd`.
-* `ContinuousMap.range_mapPullbackFst`, `ContinuousMap.isOpenEmbedding_mapPullbackFst`: its image
-  is the part over the image of `g`, and it is an open embedding when `g` is one, as for the
-  pullback over an open part of the parameters into the pullback over all of them.
-* `ContinuousAt.tendsto_comap_val`, `Continuous.tendsto_comap_val`: a continuous function on a
-  subtype tends to `f x` along `Filter.comap Subtype.val (𝓝 x.val)`.
-* `Topology.IsOpenEmbedding.codRestrict`: an open embedding stays one with its codomain restricted.
-* `Topology.IsQuotientMap.of_comp_eq_comp`: quotient maps are stable under pullback along a
+* {forward}`Function.Pullback.isEmbedding_fst`, {forward}`Function.Pullback.isEmbedding_snd`:
+  embeddings are stable under pullback; the projection of a fibre product to one factor is an
+  embedding when the map from the other factor is.
+* {forward}`ContinuousMap.pullbackFst`, {forward}`ContinuousMap.pullbackSnd`,
+  {forward}`ContinuousMap.mapPullback`, {forward}`ContinuousMap.mapPullbackSnd`,
+  {forward}`Homeomorph.pullbackComm`: bundled projections, functoriality, and symmetry of the fibre
+  product.
+* {forward}`Homeomorph.pullbackId`: the fibre product of a continuous map $`\varphi : X \to Y` with
+  the identity of $`Y` is $`X`.
+* {forward}`ContinuousMap.mapPullbackFst`: the map $`X_1 \times_Y Z \to X_2 \times_Y Z`,
+  $`(x, z) \mapsto (g x, z)`, induced by a map $`g` of first factors over $`Y`, the first-factor
+  counterpart of {forward}`ContinuousMap.mapPullbackSnd`.
+* {forward}`ContinuousMap.range_mapPullbackFst`,
+  {forward}`ContinuousMap.isOpenEmbedding_mapPullbackFst`: its image is the part over the image of
+  $`g`, and it is an open embedding when $`g` is one, as for the pullback over an open part of the
+  parameters into the pullback over all of them.
+* {forward}`ContinuousAt.tendsto_comap_val`, {forward}`Continuous.tendsto_comap_val`: a continuous
+  function on a subtype tends to $`f(x)` along the filter {name}`Filter.comap` {name}`Subtype.val`
+  of the neighbourhood filter of $`x`.
+* {forward}`Topology.IsOpenEmbedding.codRestrict`: an open embedding stays one with its codomain
+  restricted.
+* {forward}`Topology.IsQuotientMap.of_comp_eq_comp`: quotient maps are stable under pullback along a
   continuous injection when the pulled-back inclusion is a closed map, as for the restriction of a
   quotient map to the preimage of a closed set.
-* `IsOpenMap.of_comp_eq_comp`: open maps are stable under pullback along a continuous injection
-  when the pulled-back inclusion is inducing, as for the restriction of an open map to the
+* {forward}`IsOpenMap.of_comp_eq_comp`: open maps are stable under pullback along a continuous
+  injection when the pulled-back inclusion is inducing, as for the restriction of an open map to the
   preimage of any set.
-* `TauCeti.induced_eq_induced_of_tendsto_iff`: two induced topologies agree when
+* {forward}`TauCeti.induced_eq_induced_of_tendsto_iff`: two induced topologies agree when
   convergence of filters to points agrees.
 -/
 
@@ -67,8 +74,8 @@ namespace Setoid
 
 variable {X : Type*} (s : Setoid X)
 
-/-- If an equivalence relation identifies only points of a set `t`, then the quotient map sends the
-complement of `t` onto the complement of the image of `t`. -/
+/-- If an equivalence relation identifies only points of a set {lean}`t`, then the quotient map
+sends the complement of {lean}`t` onto the complement of the image of {lean}`t`. -/
 theorem image_quotient_mk_compl {t : Set X} (hst : ∀ ⦃x y⦄, s x y → x ≠ y → x ∈ t) :
     Quotient.mk s '' tᶜ = (Quotient.mk s '' t)ᶜ := by
   refine Subset.antisymm ?_ (subset_image_compl Quotient.mk_surjective)
@@ -78,7 +85,7 @@ theorem image_quotient_mk_compl {t : Set X} (hst : ∀ ⦃x y⦄, s x y → x �
 
 variable [TopologicalSpace X]
 
-/-- The image in `Quotient s` of an open set closed under the relation `s` is open. -/
+/-- The image in {lean}`Quotient s` of an open set closed under the relation {lean}`s` is open. -/
 theorem isOpen_image_quotient_mk {U : Set X} (hU : IsOpen U)
     (hsat : ∀ ⦃x y⦄, x ∈ U → s x y → y ∈ U) : IsOpen (Quotient.mk s '' U) := by
   have hsatU : Quotient.mk s ⁻¹' (Quotient.mk s '' U) = U := by
@@ -88,8 +95,8 @@ theorem isOpen_image_quotient_mk {U : Set X} (hU : IsOpen U)
   have hq : IsQuotientMap (Quotient.mk s) := isQuotientMap_quotient_mk'
   rwa [← hq.isOpen_preimage, hsatU]
 
-/-- If every point of an open set `U` is related by `s` only to itself, then the quotient map
-restricted to `U` is an open embedding. -/
+/-- If every point of an open set {lean}`U` is related by {lean}`s` only to itself, then the
+quotient map restricted to {lean}`U` is an open embedding. -/
 theorem isOpenEmbedding_domRestrict_quotient_mk_of_isOpen {U : Set X} (hU : IsOpen U)
     (hfix : ∀ ⦃x y⦄, x ∈ U → s x y → x = y) :
     IsOpenEmbedding (U.domRestrict (Quotient.mk s)) := by
@@ -101,8 +108,8 @@ theorem isOpenEmbedding_domRestrict_quotient_mk_of_isOpen {U : Set X} (hU : IsOp
     rintro _ y ⟨x, hx, rfl⟩ hxy
     exact hfix x.property hxy ▸ mem_image_of_mem _ hx
 
-/-- On a compact space, the quotient map by an equivalence relation that is closed in `X × X` is a
-closed map. -/
+/-- On a compact space, the quotient map by an equivalence relation that is closed in $`X \times X`
+is a closed map. -/
 theorem isClosedMap_quotient_mk_of_isClosed [CompactSpace X]
     (hs : IsClosed {p : X × X | s p.1 p.2}) : IsClosedMap (Quotient.mk s) := by
   intro C hC
@@ -124,24 +131,25 @@ section Pullback
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {f : X → Y} {g : Z → Y}
 
-/-- The projection `X ×_Y Z → X` is continuous. -/
+/-- The projection $`X \times_Y Z \to X` is continuous. -/
 @[fun_prop]
 theorem Function.Pullback.continuous_fst : Continuous (Pullback.fst : f.Pullback g → X) :=
   _root_.continuous_fst.comp continuous_subtypeVal
 
-/-- The projection `X ×_Y Z → Z` is continuous. -/
+/-- The projection $`X \times_Y Z \to Z` is continuous. -/
 @[fun_prop]
 theorem Function.Pullback.continuous_snd : Continuous (Pullback.snd : f.Pullback g → Z) :=
   _root_.continuous_snd.comp continuous_subtypeVal
 
-/-- **Open maps are stable under pullback.** Let `f : X → Y` be open onto its range and
-`g : Z → Y` continuous, and let `ι : P → X × Z` induce the topology of `P` and have image the
-fibre product `{p | f p.1 = g p.2}`, as the inclusion of `Function.Pullback f g` does. Then the
-projection `P → Z` is open onto its range.
+/-- *Open maps are stable under pullback.* Let $`f : X \to Y` be open onto its range and
+$`g : Z \to Y` continuous, and let $`\iota : P \to X \times Z` induce the topology of {lean}`P` and
+have image the fibre product {lean}`{p : X × Z | f p.1 = g p.2}`, as the inclusion of
+{lean}`Function.Pullback f g` does. Then the projection $`P \to Z` is open onto its range.
 
-Near each of its points, an open subset of `P` contains the part of `P` over a box `U ×ˢ V`. The
-projection of that part is the part of the range lying in `V ∩ g ⁻¹' O`, where `O` is an open set
-cutting `f '' U` out of the range of `f`. -/
+Near each of its points, an open subset of {lean}`P` contains the part of {lean}`P` over a box
+{forward_lean}`U ×ˢ V`. The projection of that part is the part of the range lying in
+{forward_lean}`V ∩ g ⁻¹' O`, where $`O` is an open set cutting $`f '' U` out of the range of
+{lean}`f`. -/
 theorem Topology.IsInducing.isOpenMap_rangeFactorization_snd_comp [TopologicalSpace Y]
     {P : Type*} [TopologicalSpace P] {ι : P → X × Z} (hι : IsInducing ι)
     (hrange : range ι = {p | f p.1 = g p.2}) (hf : IsOpenMap (rangeFactorization f))
@@ -164,9 +172,10 @@ theorem Topology.IsInducing.isOpenMap_rangeFactorization_snd_comp [TopologicalSp
     obtain ⟨q', hq'⟩ : (x, (ι q).2) ∈ range ι := hrange ▸ hx
     exact ⟨q', show ι q' ∈ T from hq' ▸ hUV ⟨hxU, hqV⟩, Subtype.ext (by simp [hq'])⟩
 
-/-- **Embeddings are stable under pullback.** If `g : Z → Y` is an embedding and `f : X → Y` is
-continuous, then the projection `X ×_Y Z → X` is an embedding: the second coordinate of a point of
-the fibre product is recovered continuously from the first through the embedding `g`. -/
+/-- *Embeddings are stable under pullback.* If $`g : Z \to Y` is an embedding and $`f : X \to Y` is
+continuous, then the projection $`X \times_Y Z \to X` is an embedding: the second coordinate of a
+point of the fibre product is recovered continuously from the first through the embedding {lean}`g`.
+-/
 theorem Function.Pullback.isEmbedding_fst [TopologicalSpace Y] (hf : Continuous f)
     (hg : IsEmbedding g) : IsEmbedding (Pullback.fst : f.Pullback g → X) := by
   refine ⟨⟨le_antisymm (continuous_iff_le_induced.1 continuous_fst) ?_⟩, fun p q hpq ↦ ?_⟩
@@ -182,11 +191,11 @@ theorem Function.Pullback.isEmbedding_fst [TopologicalSpace Y] (hf : Continuous 
 
 variable (f g)
 
-/-- The projection `X ×_Y Z → X`, bundled as a continuous map. -/
+/-- The projection $`X \times_Y Z \to X`, bundled as a continuous map. -/
 def ContinuousMap.pullbackFst : C(f.Pullback g, X) :=
   ⟨Function.Pullback.fst, Function.Pullback.continuous_fst⟩
 
-/-- The projection `X ×_Y Z → Z`, bundled as a continuous map. -/
+/-- The projection $`X \times_Y Z \to Z`, bundled as a continuous map. -/
 def ContinuousMap.pullbackSnd : C(f.Pullback g, Z) :=
   ⟨Function.Pullback.snd, Function.Pullback.continuous_snd⟩
 
@@ -194,7 +203,8 @@ def ContinuousMap.pullbackSnd : C(f.Pullback g, Z) :=
 
 @[simp] theorem ContinuousMap.coe_pullbackSnd : ⇑(pullbackSnd f g) = Function.Pullback.snd := (rfl)
 
-/-- Swapping the two factors of a fibre product is a homeomorphism `X ×_Y Z ≃ₜ Z ×_Y X`. -/
+/-- Swapping the two factors of a fibre product is a homeomorphism
+$`X \times_Y Z \simeq_{t} Z \times_Y X`. -/
 def Homeomorph.pullbackComm : f.Pullback g ≃ₜ g.Pullback f where
   toFun x := ⟨x.val.swap, x.property.symm⟩
   invFun y := ⟨y.val.swap, y.property.symm⟩
@@ -233,9 +243,9 @@ def Homeomorph.pullbackComm : f.Pullback g ≃ₜ g.Pullback f where
       (Homeomorph.pullbackComm f g).toContinuousMap = .id (f.Pullback g) := by
   ext : 1; rfl
 
-/-- The fibre product of `φ : X → Y` with the identity map of `Y` is `X`: `(x, y) ↦ x`, with
-inverse `x ↦ (x, φ x)`. The identity is the bundled `ContinuousMap.id Y`, as in fibre products of
-bundled maps. -/
+/-- The fibre product of $`\varphi : X \to Y` with the identity map of {lean}`Y` is {lean}`X`:
+$`(x, y) \mapsto x`, with inverse $`x \mapsto (x, \varphi x)`. The identity is the bundled
+{lean}`ContinuousMap.id Y`, as in fibre products of bundled maps. -/
 def Homeomorph.pullbackId [TopologicalSpace Y] (φ : C(X, Y)) :
     Function.Pullback ⇑φ ⇑(ContinuousMap.id Y) ≃ₜ X where
   toFun x := x.val.1
@@ -255,8 +265,8 @@ theorem Homeomorph.coe_pullbackId_symm_apply [TopologicalSpace Y] (φ : C(X, Y))
     ((Homeomorph.pullbackId φ).symm x).val = (x, φ x) := (rfl)
 
 variable {f g} in
-/-- **Embeddings are stable under pullback.** If `f : X → Y` is an embedding and `g : Z → Y` is
-continuous, then the projection `X ×_Y Z → Z` is an embedding. -/
+/-- *Embeddings are stable under pullback.* If $`f : X \to Y` is an embedding and $`g : Z \to Y` is
+continuous, then the projection $`X \times_Y Z \to Z` is an embedding. -/
 theorem Function.Pullback.isEmbedding_snd [TopologicalSpace Y] (hf : IsEmbedding f)
     (hg : Continuous g) : IsEmbedding (Pullback.snd : f.Pullback g → Z) :=
   (isEmbedding_fst hg hf).comp (Homeomorph.pullbackComm f g).isEmbedding
@@ -297,8 +307,8 @@ variable {X Y Z₁ Z₂ : Type*}
   [TopologicalSpace X] [TopologicalSpace Z₁] [TopologicalSpace Z₂]
   (f : X → Y) {p : Z₁ → Y} {q : Z₂ → Y} (g : C(Z₁, Z₂)) (hg : q ∘ ⇑g = p)
 
-/-- Bundled continuous map `f.Pullback p → f.Pullback q` over `X` induced by a map
-`g : C(Z₁, Z₂)` over `Y` (`q ∘ g = p`). -/
+/-- Bundled continuous map {lean}`f.Pullback p → f.Pullback q` over {lean}`X` induced by a map
+$`g : C(Z_1, Z_2)` over {lean}`Y` ($`q \circ g = p`). -/
 def ContinuousMap.mapPullbackSnd : C(f.Pullback p, f.Pullback q) :=
   ContinuousMap.mapPullback (f₁ := f) (f₂ := f) (.id X) id g rfl hg
 
@@ -322,8 +332,8 @@ section MapPullbackFst
 variable {X₁ X₂ Y Z : Type*} [TopologicalSpace X₁] [TopologicalSpace X₂] [TopologicalSpace Z]
   {p : X₁ → Y} {q : X₂ → Y} (g : C(X₁, X₂)) (hg : q ∘ ⇑g = p) (f : Z → Y)
 
-/-- Bundled continuous map `p.Pullback f → q.Pullback f` over `Z` induced by a map
-`g : C(X₁, X₂)` over `Y` (`q ∘ g = p`): `(x, z) ↦ (g x, z)`. -/
+/-- Bundled continuous map {lean}`p.Pullback f → q.Pullback f` over {lean}`Z` induced by a map
+$`g : C(X_1, X_2)` over {lean}`Y` ($`q \circ g = p`): $`(x, z) \mapsto (g x, z)`. -/
 def ContinuousMap.mapPullbackFst : C(p.Pullback f, q.Pullback f) :=
   ContinuousMap.mapPullback (g₁ := f) (g₂ := f) g id (.id Z) hg rfl
 
@@ -349,8 +359,8 @@ def ContinuousMap.mapPullbackFst : C(p.Pullback f, q.Pullback f) :=
       ContinuousMap.pullbackSnd p f := by
   ext : 1; simp
 
-/-- The points of `q.Pullback f` over the image of `g` are exactly the image of the map induced
-by `g`. -/
+/-- The points of {lean}`q.Pullback f` over the image of {lean}`g` are exactly the image of the map
+induced by {lean}`g`. -/
 theorem ContinuousMap.range_mapPullbackFst :
     range (ContinuousMap.mapPullbackFst g hg f) = Function.Pullback.fst ⁻¹' range g := by
   refine Subset.antisymm ?_ fun y ⟨x, hx⟩ ↦
@@ -378,16 +388,16 @@ section Subtype
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop} {f : Subtype p → Y}
 
-/-- A function on a subtype that is continuous at `x` tends to `f x` along
-`Filter.comap Subtype.val (𝓝 x.val)`. -/
+/-- A function on a subtype that is continuous at {lean}`x` tends to {lean}`f x` along
+{lean}`Filter.comap Subtype.val (𝓝 x.val)`. -/
 theorem ContinuousAt.tendsto_comap_val {x : Subtype p} (hf : ContinuousAt f x) :
     Filter.Tendsto f (Filter.comap Subtype.val (𝓝 x.val)) (𝓝 (f x)) := by
   cases x
   rw [← nhds_subtype_eq_comap]
   exact hf.tendsto
 
-/-- A continuous function on a subtype tends to `f x` along `Filter.comap Subtype.val (𝓝 x.val)` at
-every point `x`. -/
+/-- A continuous function on a subtype tends to {lean}`f x` along
+{lean}`Filter.comap Subtype.val (𝓝 x.val)` at every point {lean}`x`. -/
 theorem Continuous.tendsto_comap_val (hf : Continuous f) (x : Subtype p) :
     Filter.Tendsto f (Filter.comap Subtype.val (𝓝 x.val)) (𝓝 (f x)) :=
   hf.continuousAt.tendsto_comap_val
@@ -402,14 +412,15 @@ theorem Topology.IsOpenEmbedding.codRestrict {g : X → Y} (hg : IsOpenEmbedding
 
 end Subtype
 
-/-- **Quotient maps are stable under closed pullback.** Let `f : X → Y` be a quotient map and
-`j : Y' → Y` a continuous injection. Let `g : X' → Y'` be a continuous surjection lying over `f`
-through a closed map `i : X' → X`, so `f ∘ i = j ∘ g`, whose range contains `f ⁻¹' range j`.
-Then `g` is a quotient map.
+/-- *Quotient maps are stable under closed pullback.* Let $`f : X \to Y` be a quotient map and
+$`j : Y' \to Y` a continuous injection. Let $`g : X' \to Y'` be a continuous surjection lying over
+{lean}`f` through a closed map $`i : X' \to X`, so $`f \circ i = j \circ g`, whose range contains
+{lean}`f ⁻¹' range j`. Then {lean}`g` is a quotient map.
 
-The model case is the restriction of `f` over a closed subset `C ⊆ Y`, with `i` and `j` the
-inclusions of `f ⁻¹' C` and `C`: unlike the restriction over an open subset
-(`Topology.IsQuotientMap.restrictPreimage_isOpen`), it needs the closedness of `C`, through `i`. -/
+The model case is the restriction of {lean}`f` over a closed subset $`C \subseteq Y`, with {lean}`i`
+and {lean}`j` the inclusions of {forward_lean}`f ⁻¹' C` and $`C`: unlike the restriction over an
+open subset ({name}`Topology.IsQuotientMap.restrictPreimage_isOpen`), it needs the closedness of
+$`C`, through {lean}`i`. -/
 theorem Topology.IsQuotientMap.of_comp_eq_comp {X X' Y Y' : Type*} [TopologicalSpace X]
     [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y'] {f : X → Y} {g : X' → Y'}
     {i : X' → X} {j : Y' → Y} (hf : IsQuotientMap f) (hg : Continuous g)
@@ -430,14 +441,16 @@ theorem Topology.IsQuotientMap.of_comp_eq_comp {X X' Y Y' : Type*} [TopologicalS
   rw [← hji.preimage_image s]
   exact hjs.preimage hj
 
-/-- **Open maps are stable under inducing pullback.** Let `f : X → Y` be an open map and
-`j : Y' → Y` a continuous injection. Let `g : X' → Y'` lie over `f` through an inducing map
-`i : X' → X`, so `f ∘ i = j ∘ g`, whose range contains `f ⁻¹' range j`. Then `g` is an open map:
-the image under `g` of `i ⁻¹' U` is `j ⁻¹' (f '' U)`.
+/-- *Open maps are stable under inducing pullback.* Let $`f : X \to Y` be an open map and
+$`j : Y' \to Y` a continuous injection. Let $`g : X' \to Y'` lie over {lean}`f` through an inducing
+map $`i : X' \to X`, so $`f \circ i = j \circ g`, whose range contains {lean}`f ⁻¹' range j`. Then
+{lean}`g` is an open map: the image under {lean}`g` of {forward_lean}`i ⁻¹' U` is
+{forward_lean}`j ⁻¹' (f '' U)`.
 
-The model case is the restriction of `f` over an arbitrary subset `C ⊆ Y`
-(`IsOpenMap.restrictPreimage`), with `i` and `j` the inclusions of `f ⁻¹' C` and `C`; unlike for
-quotient maps (`Topology.IsQuotientMap.of_comp_eq_comp`), no closedness is needed. -/
+The model case is the restriction of {lean}`f` over an arbitrary subset $`C \subseteq Y`
+({name (scope := "Mathlib.Topology.LocalAtTarget")}`IsOpenMap.restrictPreimage`), with {lean}`i` and
+{lean}`j` the inclusions of {forward_lean}`f ⁻¹' C` and $`C`; unlike for quotient maps
+({name}`Topology.IsQuotientMap.of_comp_eq_comp`), no closedness is needed. -/
 theorem IsOpenMap.of_comp_eq_comp {X X' Y Y' : Type*} [TopologicalSpace X]
     [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y'] {f : X → Y} {g : X' → Y'}
     {i : X' → X} {j : Y' → Y} (hf : IsOpenMap f) (hi : IsInducing i) (hj : Continuous j)
@@ -458,8 +471,9 @@ theorem IsOpenMap.of_comp_eq_comp {X X' Y Y' : Type*} [TopologicalSpace X]
 
 namespace TauCeti
 
-/-- Two topologies induced by maps `σ : s → α` and `τ : s → β` coincide whenever convergence of
-filters on `s` to points under `σ` and `τ` are equivalent. -/
+/-- Two topologies induced by maps $`\sigma : s \to \alpha` and $`\tau : s \to \beta` coincide
+whenever convergence of filters on {lean}`s` to points under {lean}`σ` and {lean}`τ` are equivalent.
+-/
 theorem induced_eq_induced_of_tendsto_iff {s α β : Type*}
     [TopologicalSpace α] [TopologicalSpace β] (σ : s → α) (τ : s → β)
     (hiff : ∀ {l : Filter s} {x : s},

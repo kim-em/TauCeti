@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many connected components from a compact frontier
 
 A set whose frontier is compact, and which is connected near each of its frontier points, has only
 finitely many connected components, in a locally connected, preconnected space
-(`TauCeti.finite_connectedComponents_of_isCompact_frontier`). This is how finiteness of the
+({forward}`TauCeti.finite_connectedComponents_of_isCompact_frontier`). This is how finiteness of the
 components of a domain is read off from local descriptions of its boundary, for instance from the
 boundary charts of a Lipschitz domain.
 
-Both hypotheses on the set are needed. In the plane, the union of the disjoint open discs of
-radius `4⁻⁽ᵏ⁺¹⁾` centred at `(2⁻ᵏ, 0)`, `k ∈ ℕ`, has compact frontier but infinitely many
-components, and is not connected near the origin; the union of the open strips
-`k < x < k + 1/2`, `k ∈ ℤ`, has infinitely many components and is connected near each frontier
-point, but its frontier is not compact.
+Both hypotheses on the set are needed. In the plane, the union of the disjoint open discs of radius
+$`4^{-(k+1)}` centred at $`(2^{-k}, 0)`, $`k \in \mathbb{N}`, has compact frontier but infinitely
+many components, and is not connected near the origin; the union of the open strips
+$`k < x < k + 1/2`, $`k \in \mathbb{Z}`, has infinitely many components and is connected near each
+frontier point, but its frontier is not compact.
 
 ## Main declarations
 
-* `TauCeti.finite_connectedComponents_of_isCompact_frontier`: a set with compact frontier whose
-  part in some neighbourhood of each frontier point is preconnected has finitely many connected
-  components.
+* {forward}`TauCeti.finite_connectedComponents_of_isCompact_frontier`: a set with compact frontier
+  whose part in some neighbourhood of each frontier point is preconnected has finitely many
+  connected components.
 -/
 
 public section
@@ -37,9 +40,10 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Finitely many components from a compact frontier.** In a locally connected, preconnected
-space, let `s` have compact frontier, and let every frontier point `x` of `s` have a neighbourhood
-`N` for which `N ∩ s` is preconnected. Then `s` has only finitely many connected components. -/
+/-- *Finitely many components from a compact frontier.* In a locally connected, preconnected space,
+let {lean}`s` have compact frontier, and let every frontier point $`x` of {lean}`s` have a
+neighbourhood $`N` for which $`N \cap s` is preconnected. Then {lean}`s` has only finitely many
+connected components. -/
 theorem finite_connectedComponents_of_isCompact_frontier [LocallyConnectedSpace X]
     [PreconnectedSpace X] {s : Set X} (hs : IsCompact (frontier s))
     (hloc : ∀ x ∈ frontier s, ∃ N ∈ 𝓝 x, IsPreconnected (N ∩ s)) :

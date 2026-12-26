@@ -8,55 +8,64 @@ module
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.CategoryTheory.Elements
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological action groupoids of equivariant families
 
-Let `C` be a category whose objects and total arrows `Quiver.Total C` carry topologies, as for a
-topological groupoid `Γ`. An action of `C` on a family over its objects is a functor
-`F : C ⥤ Type*`: the fiber over `x` is `F.obj x`, and an arrow `g : x ⟶ y` acts by
-`F.map g : F.obj x → F.obj y`. The total space of the family is the type `F.Elements` of pairs of
-an object and a point of its fiber, with the anchor map `Functor.Elements.obj : F.Elements → C`,
-and Mathlib's category of elements `F.Elements` is the action category `Γ ⋉ Z`, an action
-groupoid when `Γ` is a groupoid. For a group `G`
-acting on `X`, Mathlib's `ActionCategory G X` is by definition the category of elements of
-`actionAsFunctor G X`, so this generalizes the action groupoids of
-`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic` to actions of groupoids.
+Let $`C` be a category whose objects and total arrows {name}`Quiver.Total` of $`C` carry topologies,
+as for a topological groupoid $`\Gamma`. An action of $`C` on a family over its objects is a functor
+$`F : C \to \mathbf{Type}`: the fiber over $`x` is $`F(x)`, and an arrow $`g : x \longrightarrow y`
+acts by $`F(g) : F(x) \to F(y)`. The total space of the family is the type
+{name}`CategoryTheory.Functor.Elements` of $`F` of pairs of an object and a point of its fiber,
+with the anchor map {name}`CategoryTheory.Functor.Elements.obj`,
+mapping {name}`CategoryTheory.Functor.Elements` of $`F` to $`C`, and Mathlib's category of elements
+{name}`CategoryTheory.Functor.Elements` of $`F` is the action category $`\Gamma \ltimes Z`, an
+action groupoid when $`\Gamma` is a groupoid. For a group $`G` acting on $`X`, Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Action")}`CategoryTheory.ActionCategory` of $`G` and $`X` is
+by definition the category of elements of $`\operatorname{actionAsFunctor}(G, X)`, so this
+generalizes the action groupoids of
+{module -checked}`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic` to actions of groupoids.
 
-Here the total space `Z = F.Elements` carries an arbitrary topology, and the total arrows of
-`F.Elements` get the topology of the fiber product `Γ₁ ×_{Γ₀} Z` of arrows and points, matched
-along the source and the anchor (`CategoryTheory.Functor.Elements.totalHomeomorph`). Thus an
-arrow of `Γ ⋉ Z` is a pair `(g, z)` of an arrow `g` of `Γ` and a point `z` over its source, with
-target the translate `g • z` (`CategoryTheory.Functor.Elements.act`). The action is continuous
-precisely when the target map of `Γ ⋉ Z` is
-(`CategoryTheory.Functor.Elements.continuous_target_iff`).
+Here the total space $`Z`, the type {name}`CategoryTheory.Functor.Elements` of $`F`, carries an
+arbitrary topology, and its total arrows get the topology of the fiber product
+$`\Gamma_1 \times_{\Gamma_0} Z` of arrows and points, matched along the source and the anchor
+({forward}`CategoryTheory.Functor.Elements.totalHomeomorph`). Thus an arrow of $`\Gamma \ltimes Z`
+is a pair $`(g, z)` of an arrow $`g` of $`\Gamma` and a point $`z` over its source, with target the
+translate $`g \cdot z` ({name}`CategoryTheory.Functor.Elements.act`). The action is continuous
+precisely when the target map of $`\Gamma \ltimes Z` is
+({forward}`CategoryTheory.Functor.Elements.continuous_target_iff`).
 
-The hypotheses of a Hausdorff proper étale presentation pass from `Γ` to `Γ ⋉ Z`, given the
-stated continuity of the anchor and the action:
+The hypotheses of a Hausdorff proper étale presentation pass from $`\Gamma` to $`\Gamma \ltimes Z`,
+given the stated continuity of the anchor and the action:
 
-* the total arrows remain Hausdorff and second countable when `Z` is;
-* the source is continuous; the units are continuous when they are in `Γ` and the anchor is
-  continuous; composition is continuous when it is in `Γ`; and, for a groupoid `Γ`, inversion is
-  continuous when it is in `Γ` and the action is continuous;
-* the source is a local homeomorphism when it is in `Γ` and the anchor is continuous
-  (`CategoryTheory.Functor.Elements.isLocalHomeomorph_source`), since the source of `Γ ⋉ Z` is
-  the base change of the source of `Γ` along the anchor (`IsLocalHomeomorph.pullback_snd`); for a
-  groupoid `Γ` with continuous inversion, so is the target when moreover the action is continuous
-  (`CategoryTheory.Functor.Elements.isLocalHomeomorph_target`);
-* the source-target map is proper when that of `Γ` is, the anchor and the action are continuous,
-  and `Z` is Hausdorff (`CategoryTheory.Functor.Elements.isProperMap_source_target`).
+* the total arrows remain Hausdorff and second countable when $`Z` is;
+* the source is continuous; the units are continuous when they are in $`\Gamma` and the anchor is
+  continuous; composition is continuous when it is in $`\Gamma`; and, for a groupoid $`\Gamma`,
+  inversion is continuous when it is in $`\Gamma` and the action is continuous;
+* the source is a local homeomorphism when it is in $`\Gamma` and the anchor is continuous
+  ({forward}`CategoryTheory.Functor.Elements.isLocalHomeomorph_source`), since the source of
+  $`\Gamma \ltimes Z` is the base change of the source of $`\Gamma` along the anchor
+  ({name}`IsLocalHomeomorph.pullback_snd`); for a groupoid $`\Gamma` with continuous inversion, so
+  is the target when moreover the action is continuous
+  ({forward}`CategoryTheory.Functor.Elements.isLocalHomeomorph_target`);
+* the source-target map is proper when that of $`\Gamma` is, the anchor and the action are
+  continuous, and $`Z` is Hausdorff
+  ({forward}`CategoryTheory.Functor.Elements.isProperMap_source_target`).
 
-Natural transformations between such functors are the equivariant maps of families; when they
-are continuous on total spaces they are continuous on arrows
-(`CategoryTheory.NatTrans.continuous_total_mapElements`). For each point `z`, every arrow of `Γ`
-whose source is the anchor of `z` gives an arrow of `Γ ⋉ Z` from `z`; distinct isotropy arrows
-give distinct arrows even when they act trivially on the fibers. Arrows of `Γ` whose source has
-an empty fiber have no lift.
+Natural transformations between such functors are the equivariant maps of families; when they are
+continuous on total spaces they are continuous on arrows
+({forward}`CategoryTheory.NatTrans.continuous_total_mapElements`). For each point $`z`, every arrow
+of $`\Gamma` whose source is the anchor of $`z` gives an arrow of $`\Gamma \ltimes Z` from $`z`;
+distinct isotropy arrows give distinct arrows even when they act trivially on the fibers. Arrows of
+$`\Gamma` whose source has an empty fiber have no lift.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.3.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.3.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -76,12 +85,12 @@ variable (F : C ⥤ Type*)
 variable [TopologicalSpace (Quiver.Total C)] [TopologicalSpace F.Elements]
 
 /-- The total arrows of the category of elements carry the topology of the fiber product of the
-total arrows of `C` and the total space, along the source and the anchor. -/
+total arrows of {lean}`C` and the total space, along the source and the anchor. -/
 instance instTopologicalSpaceTotal : TopologicalSpace (Quiver.Total F.Elements) :=
   .induced (totalEquiv F) inferInstance
 
 /-- The total arrows of the category of elements are homeomorphic to the fiber product of the
-total arrows of `C` and the total space, along the source and the anchor. -/
+total arrows of {lean}`C` and the total space, along the source and the anchor. -/
 def totalHomeomorph : Quiver.Total F.Elements ≃ₜ
     (Quiver.Total.left : Quiver.Total C → C).Pullback (Functor.Elements.obj (F := F)) :=
   (totalEquiv F).toHomeomorphOfIsInducing ⟨rfl⟩
@@ -96,7 +105,7 @@ theorem coe_totalHomeomorph_symm : ⇑(totalHomeomorph F).symm = (totalEquiv F).
 
 variable {F}
 
-/-- A total arrow of the category of elements is determined by its underlying arrow of `C` and
+/-- A total arrow of the category of elements is determined by its underlying arrow of {lean}`C` and
 its source, and the total arrows carry the induced topology. -/
 theorem isEmbedding_total :
     IsEmbedding fun a : Quiver.Total F.Elements ↦
@@ -105,19 +114,19 @@ theorem isEmbedding_total :
   funext a
   simp
 
-/-- The total arrows of the category of elements are Hausdorff when the total arrows of `C` and
-the total space are. -/
+/-- The total arrows of the category of elements are Hausdorff when the total arrows of {lean}`C`
+and the total space are. -/
 instance instT2SpaceTotal [T2Space (Quiver.Total C)] [T2Space F.Elements] :
     T2Space (Quiver.Total F.Elements) :=
   isEmbedding_total.t2Space
 
 /-- The total arrows of the category of elements are second countable when the total arrows of
-`C` and the total space are. -/
+{lean}`C` and the total space are. -/
 instance instSecondCountableTopologyTotal [SecondCountableTopology (Quiver.Total C)]
     [SecondCountableTopology F.Elements] : SecondCountableTopology (Quiver.Total F.Elements) :=
   isEmbedding_total.isInducing.secondCountableTopology
 
-/-- The underlying arrow of `C` of a total arrow of the category of elements depends
+/-- The underlying arrow of {lean}`C` of a total arrow of the category of elements depends
 continuously on it. -/
 @[fun_prop]
 theorem continuous_total_π :
@@ -132,7 +141,7 @@ theorem continuous_source :
   continuous_snd.comp isEmbedding_total.continuous
 
 /-- The target of the category of elements is continuous exactly when the action map
-`Γ₁ ×_{Γ₀} Z → Z` is. -/
+$`\Gamma_1 \times_{\Gamma_0} Z \to Z` is. -/
 theorem continuous_target_iff :
     Continuous (Quiver.Total.right : Quiver.Total F.Elements → F.Elements) ↔
       Continuous (act F) := by
@@ -142,7 +151,7 @@ theorem continuous_target_iff :
   simp
 
 /-- Composition in the category of elements is continuous on composable pairs when composition
-in `C` is. -/
+in {lean}`C` is. -/
 theorem continuous_comp
     (hc : Continuous fun p : {p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left} ↦
       (⟨p.val.1.left, p.val.2.right, p.val.1.hom ≫ eqToHom p.property ≫ p.val.2.hom⟩ : Quiver.Total
@@ -169,15 +178,16 @@ theorem continuous_comp
 
 variable [TopologicalSpace C]
 
-/-- The unit map of the category of elements is continuous when the unit map of `C` and the
+/-- The unit map of the category of elements is continuous when the unit map of {lean}`C` and the
 anchor are. -/
 theorem continuous_unit (hu : Continuous fun x : C ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total C))
     (hp : Continuous (Functor.Elements.obj : F.Elements → C)) :
     Continuous fun x : F.Elements ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total F.Elements) :=
   isEmbedding_total.continuous_iff.mpr ((hu.comp hp).prodMk continuous_id)
 
-/-- The source of the category of elements is a local homeomorphism when the source of `C` is
-one and the anchor is continuous: it is the base change of the source of `C` along the anchor. -/
+/-- The source of the category of elements is a local homeomorphism when the source of {lean}`C` is
+one and the anchor is continuous: it is the base change of the source of {lean}`C` along the anchor.
+-/
 theorem isLocalHomeomorph_source
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     (hp : Continuous (Functor.Elements.obj : F.Elements → C)) :
@@ -190,7 +200,7 @@ theorem isLocalHomeomorph_source
   h ▸ (hs.pullback_snd hp).comp (totalHomeomorph F).isLocalHomeomorph
 
 /-- The source-target map of the category of elements is proper when the source-target map of
-`C` is proper, the anchor and the action are continuous, and the total space is Hausdorff. -/
+{lean}`C` is proper, the anchor and the action are continuous, and the total space is Hausdorff. -/
 theorem isProperMap_source_target [T2Space F.Elements]
     (hst : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hp : Continuous (Functor.Elements.obj : F.Elements → C))
@@ -268,8 +278,8 @@ namespace NatTrans
 variable [TopologicalSpace (Quiver.Total C)] {F F' : C ⥤ Type w} [TopologicalSpace F.Elements]
   [TopologicalSpace F'.Elements]
 
-/-- An equivariant map of families over the objects of `C` that is continuous on total spaces is
-continuous on the total arrows of the action categories. -/
+/-- An equivariant map of families over the objects of {lean}`C` that is continuous on total spaces
+is continuous on the total arrows of the action categories. -/
 theorem continuous_total_mapElements (φ : F ⟶ F') (hφ : Continuous (φ.mapElements).obj) :
     Continuous fun a : Quiver.Total F.Elements ↦
       (⟨φ.mapElements.obj a.left, φ.mapElements.obj a.right, φ.mapElements.map a.hom⟩ :

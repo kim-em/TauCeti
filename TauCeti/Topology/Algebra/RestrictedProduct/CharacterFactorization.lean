@@ -10,17 +10,21 @@ public import TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace
 import Mathlib.Algebra.BigOperators.Finprod
 import TauCeti.Topology.Algebra.RestrictedProduct.ProductLevel
 import TauCeti.Topology.Circle.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin dual of a restricted product
 
-`PontryaginDual.restrictedProductMulEquiv` identifies continuous characters of a restricted
-product with families of local characters trivial on almost every reference subgroup.
-Mathlib's `PontryaginDual.map` gives restriction. Reconstruction is by `finprod`, with finite
-support given by `RestrictedProduct.finite_mulSupport_apply`. The criterion
-`Subgroup.mem_of_forall_mulSingle_mem` gives uniqueness from agreement on the individual factors.
+{forward}`PontryaginDual.restrictedProductMulEquiv` identifies continuous characters of a restricted
+product with families of local characters trivial on almost every reference subgroup. Mathlib's
+{name}`PontryaginDual.map` gives restriction. Reconstruction is by {name}`finprod`, with finite
+support given by {forward}`RestrictedProduct.finite_mulSupport_apply`. The criterion
+{name}`Subgroup.mem_of_forall_mulSingle_mem` gives uniqueness from agreement on the individual
+factors.
 
-See J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, Lemmas 3.2.1–3.2.2.
+See J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, Lemmas 3.2.1–3.2.2.
 -/
 
 public section
@@ -162,9 +166,9 @@ theorem restrictedProductMulEquiv_symm_apply_apply
     (ψ : Πʳ i, [PontryaginDual (G i), (B i).pontryaginAnnihilator]) (x : Πʳ i, [G i, B i]) :
     (restrictedProductMulEquiv B).symm ψ x = ∏ᶠ i, ψ i (x i) := (rfl)
 
-/-- If every coordinate of `x` lies in `B i` outside a finite set `S` and every local character
-`ψ i` is trivial on `B i` outside `S`, the assembled character takes at `x` the finite product of
-the local values over `S`. -/
+/-- If every coordinate of {lean}`x` lies in $`B(i)` outside a finite set {lean}`S` and every local
+character $`\psi i` is trivial on $`B(i)` outside {lean}`S`, the assembled character takes at
+{lean}`x` the finite product of the local values over {lean}`S`. -/
 theorem restrictedProductMulEquiv_symm_apply_eq_prod {S : Finset ι}
     {ψ : Πʳ i, [PontryaginDual (G i), (B i).pontryaginAnnihilator]}
     (hψ : ∀ i ∉ S, ψ i ∈ (B i).pontryaginAnnihilator) {x : Πʳ i, [G i, B i]}

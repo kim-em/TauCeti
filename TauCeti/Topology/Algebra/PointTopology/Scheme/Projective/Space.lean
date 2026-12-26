@@ -12,44 +12,51 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
 import TauCeti.RingTheory.Ideal.Span.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of projective space in homogeneous coordinates
 
-Let `K` be a field and `ι` a finite type. The projective space `ℙ(K^ι)` is the projective
-spectrum `Proj (Sym_K (ι → K))`, with the homogeneous coordinates `X_i` of
-`TauCeti.projCoord`. A nonzero vector `v : ι → K` gives the `K`-point
-`TauCeti.SchemePointTopology.projPoint v` with homogeneous coordinates `v`, the morphism
-`Spec K ⟶ Proj (Sym_K (ι → K))` of Mathlib's `AlgebraicGeometry.Proj.fromOfGlobalSections` for
-the evaluation `X_i ↦ v i`. Every `K`-point has this form, and two nonzero vectors give the same
-point exactly when they are proportional.
+Let $`K` be a field and $`\iota` a finite type. The projective space $`\mathbb{P}(K^{\iota})` is the
+projective spectrum $`\operatorname{Proj} (\operatorname{Sym}_K (\iota \to K))`, with the
+homogeneous coordinates $`X_i` of {name}`TauCeti.projCoord`. A nonzero vector $`v : \iota \to K`
+gives the $`K`-point {forward}`TauCeti.SchemePointTopology.projPoint` applied to $`v` with
+homogeneous coordinates $`v`, the morphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Proj} (\operatorname{Sym}_K (\iota \to K))` of
+Mathlib's {name}`AlgebraicGeometry.Proj.fromOfGlobalSections` for the evaluation $`X_i \mapsto v i`.
+Every $`K`-point has this form, and two nonzero vectors give the same point exactly when they are
+proportional.
 
-For a topological field `K`, with the chart topology `TauCeti.SchemePointTopology.topology` on
-the points, `v ↦ projPoint v` is continuous on the nonzero vectors: on the standard chart
-`D₊(X_k)` it is the chart map applied to the evaluation `X_i / X_k ↦ v i / v k`. So
-`ℙ(K^ι)(K)` is a continuous image of the nonzero vectors of `K^ι`.
+For a topological field $`K`, with the chart topology {name}`TauCeti.SchemePointTopology.topology`
+on the points, $`v \mapsto \operatorname{projPoint}(v)` is continuous on the nonzero vectors: on the
+standard chart $`D_+(X_k)` it is the chart map applied to the evaluation
+$`X_i / X_k \mapsto v i / v k`. So $`\mathbb{P}(K^{\iota})(K)` is a continuous image of the nonzero
+vectors of $`K^{\iota}`.
 
-Over a nonarchimedean local field `K` every point has homogeneous coordinates in the valuation
-ring with one coordinate equal to `1`: divide by a coordinate of largest valuation. These
-coordinate vectors form a compact set, so `ℙ(K^ι)(K)` is compact. This is the projective case
+Over a nonarchimedean local field $`K` every point has homogeneous coordinates in the valuation ring
+with one coordinate equal to $`1`: divide by a coordinate of largest valuation. These coordinate
+vectors form a compact set, so $`\mathbb{P}(K^{\iota})(K)` is compact. This is the projective case
 of the compactness of the points of a proper scheme over a local field.
 
 ## Main declarations
 
-* `TauCeti.SchemePointTopology.projPoint`: the `K`-point with given homogeneous coordinates.
-* `TauCeti.SchemePointTopology.projPoint_eq_projPoint_iff`: two coordinate vectors give the
+* {forward}`TauCeti.SchemePointTopology.projPoint`: the $`K`-point with given homogeneous
+  coordinates.
+* {forward}`TauCeti.SchemePointTopology.projPoint_eq_projPoint_iff`: two coordinate vectors give the
   same point exactly when they are proportional.
-* `TauCeti.SchemePointTopology.exists_projPoint_eq`: every `K`-point has homogeneous
-  coordinates, which may be chosen with a coordinate equal to `1`.
-* `TauCeti.SchemePointTopology.continuous_projPoint`: over a topological field, the point
+* {forward}`TauCeti.SchemePointTopology.exists_projPoint_eq`: every $`K`-point has homogeneous
+  coordinates, which may be chosen with a coordinate equal to $`1`.
+* {forward}`TauCeti.SchemePointTopology.continuous_projPoint`: over a topological field, the point
   depends continuously on its nonzero coordinate vector.
-* `TauCeti.SchemePointTopology.compactSpace_points_projToSpec_of_isNonarchimedeanLocalField`:
-  over a nonarchimedean local field `K`, the `K`-points of `Proj (Sym_K (ι → K))` form a compact
-  space.
+* {forward}`TauCeti.SchemePointTopology.compactSpace_points_projToSpec_of_isNonarchimedeanLocalField`:
+  over a nonarchimedean local field $`K`, the $`K`-points of
+  $`\operatorname{Proj} (\operatorname{Sym}_K (\iota \to K))` form a compact space.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   proof of Prop. 4.4, p. 11, and Cor. 5.6, p. 16.
 -/
 
@@ -71,8 +78,9 @@ variable [Fintype ι]
 section Points
 
 variable [DecidableEq ι] in
-/-- The morphism `Spec K ⟶ ℙ(K^ι)` with homogeneous coordinates `v` is the chart `D₊(X_k)`
-applied to the evaluation at `v`, for any `k` with `v k ≠ 0`. -/
+/-- The morphism $`\operatorname{Spec} K \longrightarrow \mathbb{P}(K^{\iota})` with homogeneous
+coordinates {lean}`v` is the chart $`D_+(X_k)` applied to the evaluation at {lean}`v`, for any
+{lean}`k` with {lean}`v k ≠ 0`. -/
 private theorem fromOfGlobalSections_projEval_eq {v : ι → K} {k : ι} (hk : v k ≠ 0) :
     Proj.fromOfGlobalSections (homogeneousSubmodule K (ι → K))
         ((Scheme.ΓSpecIso (.of K)).inv.hom.comp (projEval v : _ →+* K))
@@ -85,8 +93,10 @@ private theorem fromOfGlobalSections_projEval_eq {v : ι → K} {k : ι} (hk : v
     (map_irrelevant_projEval_eq_top (v := v) (span_range_eq_top_of_ne_zero hv))
     one_pos (projCoord_mem k) _
 
-/-- The `K`-point of `ℙ(K^ι) = Proj (Sym_K (ι → K))` with homogeneous coordinates `v ≠ 0`: the
-morphism `Spec K ⟶ ℙ(K^ι)` of `Proj.fromOfGlobalSections` for the evaluation `X_i ↦ v i`. -/
+/-- The {lean}`K`-point of
+$`\mathbb{P}(K^{\iota}) = \operatorname{Proj} (\operatorname{Sym}_K (\iota \to K))` with homogeneous
+coordinates $`v \ne 0`: the morphism $`\operatorname{Spec} K \longrightarrow \mathbb{P}(K^{\iota})`
+of {name}`Proj.fromOfGlobalSections` for the evaluation $`X_i \mapsto v i`. -/
 noncomputable def projPoint (v : ι → K) (hv : v ≠ 0) : Points (R := K) (projToSpec K (ι → K)) :=
   ⟨Proj.fromOfGlobalSections (homogeneousSubmodule K (ι → K))
       ((Scheme.ΓSpecIso (.of K)).inv.hom.comp (projEval v : _ →+* K))
@@ -100,15 +110,15 @@ noncomputable def projPoint (v : ι → K) (hv : v ≠ 0) : Points (R := K) (pro
     rw [fromOfGlobalSections_projEval_eq hk]
     exact h⟩
 
-/-- The underlying morphism of `projPoint v` is `Proj.fromOfGlobalSections` of the evaluation
-at `v`. -/
+/-- The underlying morphism of {lean}`projPoint v` is {name}`Proj.fromOfGlobalSections` of the
+evaluation at {lean}`v`. -/
 theorem projPoint_val (v : ι → K) (hv : v ≠ 0) :
     (projPoint v hv).val = Proj.fromOfGlobalSections (homogeneousSubmodule K (ι → K))
       ((Scheme.ΓSpecIso (.of K)).inv.hom.comp (projEval v : _ →+* K))
       (by exact map_irrelevant_comp_projEval_eq_top _ hv) :=
   (rfl)
 
-/-- **Homogeneous coordinates are defined up to a scalar.** Rescaling the coordinates by a
+/-- *Homogeneous coordinates are defined up to a scalar.* Rescaling the coordinates by a
 nonzero scalar does not change the point. -/
 theorem projPoint_smul {v : ι → K} (hv : v ≠ 0) {c : K} (hc : c ≠ 0) :
     projPoint (c • v) (smul_ne_zero hc hv) = projPoint v hv :=
@@ -120,8 +130,8 @@ section StandardChart
 
 variable [DecidableEq ι]
 
-/-- On the standard chart `D₊(X_k)`, the point with homogeneous coordinates `v` is the chart
-applied to the evaluation `X_i / X_k ↦ v i / v k`. -/
+/-- On the standard chart $`D_+(X_k)`, the point with homogeneous coordinates {lean}`v` is the chart
+applied to the evaluation $`X_i / X_k \mapsto v i / v k`. -/
 theorem projPoint_eq_chartPoint {v : ι → K} {k : ι} (hk : v k ≠ 0) :
     projPoint v (Function.ne_iff.mpr ⟨k, hk⟩) = chartPoint (projToSpec K (ι → K))
       (CommAlgCat.of K (Away (homogeneousSubmodule K (ι → K)) (projCoord K k)))
@@ -130,16 +140,16 @@ theorem projPoint_eq_chartPoint {v : ι → K} {k : ι} (hk : v k ≠ 0) :
     rw [chartPoint_val, projPoint_val]
     exact fromOfGlobalSections_projEval_eq hk
 
-/-- The point with homogeneous coordinates `v` pulls the standard chart `D₊(X_k)` back to the
-basic open of `v k` in `Spec K`. -/
+/-- The point with homogeneous coordinates {lean}`v` pulls the standard chart $`D_+(X_k)` back to
+the basic open of {lean}`v k` in $`\operatorname{Spec} K`. -/
 theorem projPoint_preimage_basicOpen (v : ι → K) (hv : v ≠ 0) (k : ι) :
     (projPoint v hv).val ⁻¹ᵁ Proj.basicOpen (homogeneousSubmodule K (ι → K)) (projCoord K k) =
       (Spec (.of K)).basicOpen ((Scheme.ΓSpecIso (.of K)).inv.hom (v k)) := by
   rw [projPoint_val, Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ one_pos (projCoord_mem k),
     RingHom.comp_apply, RingHom.coe_coe, projEval_projCoord]
 
-/-- The point with homogeneous coordinates `v` lies on the standard chart `D₊(X_k)` exactly when
-`v k ≠ 0`. -/
+/-- The point with homogeneous coordinates {lean}`v` lies on the standard chart $`D_+(X_k)` exactly
+when {lean}`v k ≠ 0`. -/
 theorem projPoint_mem_basicOpen_iff (v : ι → K) (hv : v ≠ 0) (k : ι) :
     (projPoint v hv).val (IsLocalRing.closedPoint K) ∈
         Proj.basicOpen (homogeneousSubmodule K (ι → K)) (projCoord K k) ↔ v k ≠ 0 := by
@@ -153,7 +163,7 @@ theorem projPoint_mem_basicOpen_iff (v : ι → K) (hv : v ≠ 0) (k : ι) :
 
 end StandardChart
 
-/-- **Homogeneous coordinates are unique up to a scalar.** Two nonzero coordinate vectors give
+/-- *Homogeneous coordinates are unique up to a scalar.* Two nonzero coordinate vectors give
 the same point exactly when they are proportional. -/
 theorem projPoint_eq_projPoint_iff {v w : ι → K} (hv : v ≠ 0) (hw : w ≠ 0) :
     projPoint v hv = projPoint w hw ↔ ∃ c : K, c ≠ 0 ∧ w = c • v := by
@@ -178,8 +188,9 @@ theorem projPoint_eq_projPoint_iff {v w : ι → K} (hv : v ≠ 0) (hw : w ≠ 0
   · rintro ⟨c, hc, rfl⟩
     exact (projPoint_smul hv hc).symm
 
-/-- **Every point has homogeneous coordinates.** Every `K`-point of `ℙ(K^ι)` is `projPoint v` for
-a coordinate vector `v` with some coordinate equal to `1`. -/
+/-- *Every point has homogeneous coordinates.* Every {lean}`K`-point of $`\mathbb{P}(K^{\iota})` is
+{name (full := TauCeti.SchemePointTopology.projPoint)}`projPoint` applied to $`v` for a coordinate
+vector $`v` with some coordinate equal to $`1`. -/
 theorem exists_projPoint_eq (x : Points (R := K) (projToSpec K (ι → K))) :
     ∃ (v : ι → K) (hv : v ≠ 0) (k : ι), v k = 1 ∧ projPoint v hv = x := by
   classical
@@ -223,8 +234,8 @@ theorem continuous_projEval {R : Type*} [CommSemiring R] [TopologicalSpace R]
 variable [TopologicalSpace K] [IsTopologicalDivisionRing K]
 
 variable [DecidableEq ι] in
-/-- On the coordinate vectors with `v k ≠ 0`, the chart evaluation `X_i / X_k ↦ v i / v k`
-depends continuously on `v`. -/
+/-- On the coordinate vectors with $`v k \ne 0`, the chart evaluation $`X_i / X_k \mapsto v i / v k`
+depends continuously on $`v`. -/
 theorem continuous_projChartEval (k : ι) :
     Continuous fun v : {v : ι → K // v k ≠ 0} ↦
       projChartEval v.val (IsUnit.mk0 _ v.property) := by
@@ -234,9 +245,9 @@ theorem continuous_projChartEval (k : ι) :
   exact ((continuous_projEval a).comp continuous_subtypeVal).div
     (((continuous_apply k).comp continuous_subtypeVal).pow n) fun v ↦ pow_ne_zero n v.property
 
-/-- **Homogeneous coordinates are continuous.** Over a topological field, the point with
-homogeneous coordinates `v` depends continuously on the nonzero vector `v`, for the chart
-topology on the points of `ℙ(K^ι)`. -/
+/-- *Homogeneous coordinates are continuous.* Over a topological field, the point with
+homogeneous coordinates $`v` depends continuously on the nonzero vector $`v`, for the chart
+topology on the points of $`\mathbb{P}(K^{\iota})`. -/
 theorem continuous_projPoint :
     Continuous fun v : {v : ι → K // v ≠ 0} ↦ projPoint v.val v.property := by
   classical
@@ -277,9 +288,10 @@ open ValuativeRel
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **Projective space over a nonarchimedean local field is compact.** For a nonarchimedean local
-field `K`, the `K`-points of `ℙ(K^ι) = Proj (Sym_K (ι → K))` form a compact space for the chart
-topology. -/
+/-- *Projective space over a nonarchimedean local field is compact.* For a nonarchimedean local
+field {lean}`K`, the {lean}`K`-points of
+$`\mathbb{P}(K^{\iota}) = \operatorname{Proj} (\operatorname{Sym}_K (\iota \to K))` form a compact
+space for the chart topology. -/
 instance compactSpace_points_projToSpec_of_isNonarchimedeanLocalField [Finite ι] :
     CompactSpace (Points (R := K) (projToSpec K (ι → K))) := by
   classical

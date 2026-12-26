@@ -12,60 +12,67 @@ public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 public import TauCeti.Topology.CategoryTheory.IsomorphismClasses
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 public import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback groupoids
 
-Let `D` be a category whose objects and total arrows carry topologies, as for a topological
-groupoid, and let `f : M → D` be a map from a topological space `M`. Mathlib's induced category
-`CategoryTheory.InducedCategory D f` has objects `M` and arrows `x ⟶ y` the arrows `f x ⟶ f y`
-of `D`. When `D` is a groupoid this is the pullback groupoid `f*D`, and the fully faithful
-`CategoryTheory.inducedFunctor f` is the identity on arrows. Pulling back along the disjoint
-union of a family of charts gives the groupoid presented by those charts, with every arrow of `D`
-between chart points retained, including isotropy acting trivially.
+Let $`D` be a category whose objects and total arrows carry topologies, as for a topological
+groupoid, and let $`f : M \to D` be a map from a topological space $`M`. Mathlib's induced category
+{forward_lean}`CategoryTheory.InducedCategory D f` has objects $`M` and arrows
+$`x \longrightarrow y` the arrows $`f x \longrightarrow f y` of $`D`. When $`D` is a groupoid this
+is the pullback groupoid $`f\cdot D`, and the fully faithful {name}`CategoryTheory.inducedFunctor`
+of $`f` is the identity on arrows. Pulling back along the disjoint union of a family of charts gives
+the groupoid presented by those charts, with every arrow of $`D` between chart points retained,
+including isotropy acting trivially.
 
-This file topologizes `InducedCategory D f`. Its objects carry the topology of `M`. Its total
-arrows are homeomorphic to the fiber product of the source-target map of `D` with `f × f`
-(`CategoryTheory.InducedCategory.totalHomeomorph`): an arrow is recorded by its underlying total
-arrow of `D` and its two endpoints. With these topologies:
+This file topologizes {forward_lean (ns := CategoryTheory.InducedCategory)}`InducedCategory D f`.
+Its objects carry the topology of $`M`. Its total arrows are homeomorphic to the fiber product of
+the source-target map of $`D` with $`f \times f`
+({forward}`CategoryTheory.InducedCategory.totalHomeomorph`): an arrow is recorded by its underlying
+total arrow of $`D` and its two endpoints. With these topologies:
 
 * source, target and the induced functor on total arrows are continuous, and the pullback of a
   topological groupoid along a continuous map is a topological groupoid
-  (`CategoryTheory.InducedCategory.isTopologicalGroupoid`);
-* the total arrows are Hausdorff, respectively second countable, when `M` and the total arrows of
-  `D` are;
-* the source-target map is proper when that of `D` is and `f` is continuous
-  (`CategoryTheory.InducedCategory.isProperMap_source_target`), being its base change along
-  `f × f`;
-* the source is a local homeomorphism when `f` and the source of `D` are and the target of `D` is
-  continuous (`CategoryTheory.InducedCategory.isLocalHomeomorph_source`), and so is the target for
-  a topological groupoid `D` (`CategoryTheory.InducedCategory.isLocalHomeomorph_target`), and
-  then the induced functor is a local homeomorphism on total arrows
-  (`CategoryTheory.InducedCategory.isLocalHomeomorph_mapTotal_inducedFunctor`).
+  ({forward}`CategoryTheory.InducedCategory.isTopologicalGroupoid`);
+* the total arrows are Hausdorff, respectively second countable, when $`M` and the total arrows of
+  $`D` are;
+* the source-target map is proper when that of $`D` is and $`f` is continuous
+  ({forward}`CategoryTheory.InducedCategory.isProperMap_source_target`), being its base change along
+  $`f \times f`;
+* the source is a local homeomorphism when $`f` and the source of $`D` are and the target of $`D` is
+  continuous ({forward}`CategoryTheory.InducedCategory.isLocalHomeomorph_source`), and so is the
+  target for a topological groupoid $`D`
+  ({forward}`CategoryTheory.InducedCategory.isLocalHomeomorph_target`), and then the induced functor
+  is a local homeomorphism on total arrows
+  ({forward}`CategoryTheory.InducedCategory.isLocalHomeomorph_mapTotal_inducedFunctor`).
 
 So the pullback of a Hausdorff proper étale groupoid along a local homeomorphism from a Hausdorff
 space is again a Hausdorff proper étale groupoid.
 
-The induced functor is topologically full for every continuous `f`
-(`CategoryTheory.InducedCategory.isTopologicallyFull_inducedFunctor`): its arrow topology is by
-definition the one induced by the image arrow and the two endpoints. If `D` is an étale topological
-groupoid, `f` is a local homeomorphism and its image meets every orbit, the induced functor is a
-topological essential equivalence
-(`CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor`); it is also
-faithful. So restricting an étale presentation to a family of open charts meeting every orbit, or
-refining such a family, does not change the groupoid up to essential equivalence.
+The induced functor is topologically full for every continuous $`f`
+({forward}`CategoryTheory.InducedCategory.isTopologicallyFull_inducedFunctor`): its arrow topology
+is by definition the one induced by the image arrow and the two endpoints. If $`D` is an étale
+topological groupoid, $`f` is a local homeomorphism and its image meets every orbit, the induced
+functor is a topological essential equivalence
+({forward}`CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor`); it is
+also faithful. So restricting an étale presentation to a family of open charts meeting every orbit,
+or refining such a family, does not change the groupoid up to essential equivalence.
 
-If moreover `f` is open and its image meets every orbit, the induced functor induces a
+If moreover $`f` is open and its image meets every orbit, the induced functor induces a
 homeomorphism of coarse spaces
-(`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`), although
-`f` need not be surjective. The isotropy group at `x` is that of `D` at `f x`, by Mathlib's
-`CategoryTheory.Functor.FullyFaithful.autMulEquivOfFullyFaithful` applied to
-`CategoryTheory.fullyFaithfulInducedFunctor f`.
+({forward}`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`),
+although $`f` need not be surjective. The isotropy group at $`x` is that of $`D` at $`f(x)`, by
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Endomorphism")}`CategoryTheory.Functor.FullyFaithful.autMulEquivOfFullyFaithful`
+applied to {name}`CategoryTheory.fullyFaithfulInducedFunctor` of $`f`.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Sections 5.3 and 5.4.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Sections 5.3 and 5.4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -78,30 +85,30 @@ section Topology
 
 variable {M D : Type*} [Category D] (f : M → D) [TopologicalSpace M]
 
-/-- The objects of the pullback along `f : M → D` carry the topology of `M`. -/
+/-- The objects of the pullback along $`f : M \to D` carry the topology of {lean}`M`. -/
 instance instTopologicalSpace : TopologicalSpace (InducedCategory D f) :=
   inferInstanceAs (TopologicalSpace M)
 
-/-- The objects of the pullback are Hausdorff when `M` is. -/
+/-- The objects of the pullback are Hausdorff when {lean}`M` is. -/
 instance instT2Space [T2Space M] : T2Space (InducedCategory D f) :=
   inferInstanceAs (T2Space M)
 
-/-- The objects of the pullback are second countable when `M` is. -/
+/-- The objects of the pullback are second countable when {lean}`M` is. -/
 instance instSecondCountableTopology [SecondCountableTopology M] :
     SecondCountableTopology (InducedCategory D f) :=
   inferInstanceAs (SecondCountableTopology M)
 
 variable [TopologicalSpace (Quiver.Total D)]
 
-/-- The total arrows of the pullback along `f` carry the topology of the fiber product of the
-source-target map of `D` with `f × f`: an arrow is recorded by its underlying total arrow of `D`
-and its two endpoints in `M`. -/
+/-- The total arrows of the pullback along {lean}`f` carry the topology of the fiber product of the
+source-target map of {lean}`D` with $`f \times f`: an arrow is recorded by its underlying total
+arrow of {lean}`D` and its two endpoints in {lean}`M`. -/
 instance instTopologicalSpaceTotal : TopologicalSpace (Quiver.Total (InducedCategory D f)) :=
   .induced (fun a ↦ (⟨((inducedFunctor f).toPrefunctor.mapTotal a, ((a.left : M), (a.right : M))),
     rfl⟩ : (fun a : Quiver.Total D ↦ (a.left, a.right)).Pullback (Prod.map f f))) inferInstance
 
-/-- The total arrows of the pullback along `f` are homeomorphic to the fiber product of the
-source-target map of `D` with `f × f`. -/
+/-- The total arrows of the pullback along {lean}`f` are homeomorphic to the fiber product of the
+source-target map of {lean}`D` with $`f \times f`. -/
 def totalHomeomorph : Quiver.Total (InducedCategory D f) ≃ₜ
     (fun a : Quiver.Total D ↦ (a.left, a.right)).Pullback (Prod.map f f) :=
   Equiv.toHomeomorphOfIsInducing
@@ -111,14 +118,15 @@ def totalHomeomorph : Quiver.Total (InducedCategory D f) ≃ₜ
       left_inv _ := rfl
       right_inv _ := Subtype.ext (Prod.ext (Quiver.Total.mk_homOfEq _ _ _) rfl) } ⟨rfl⟩
 
-/-- The homeomorphism records an arrow of the pullback by its underlying total arrow of `D` and
-its endpoints. -/
+/-- The homeomorphism records an arrow of the pullback by its underlying total arrow of {lean}`D`
+and its endpoints. -/
 @[simp]
 theorem totalHomeomorph_apply (a : Quiver.Total (InducedCategory D f)) :
     totalHomeomorph f a =
       ⟨((inducedFunctor f).toPrefunctor.mapTotal a, ((a.left : M), (a.right : M))), rfl⟩ := (rfl)
 
-/-- The inverse homeomorphism reads a total arrow of `D` as an arrow between the given points. -/
+/-- The inverse homeomorphism reads a total arrow of {lean}`D` as an arrow between the given points.
+-/
 @[simp]
 theorem totalHomeomorph_symm_apply
     (p : (fun a : Quiver.Total D ↦ (a.left, a.right)).Pullback (Prod.map f f)) :
@@ -127,7 +135,7 @@ theorem totalHomeomorph_symm_apply
 
 variable {f} in
 /-- A map into the total arrows of the pullback is continuous exactly when its source, its target
-and its underlying total arrow of `D` are. -/
+and its underlying total arrow of {lean}`D` are. -/
 theorem continuous_total_iff {Y : Type*} [TopologicalSpace Y]
     {g : Y → Quiver.Total (InducedCategory D f)} :
     Continuous g ↔ Continuous (fun y ↦ ((g y).left : M)) ∧ Continuous (fun y ↦ ((g y).right : M)) ∧
@@ -157,13 +165,14 @@ theorem continuous_mapTotal_inducedFunctor :
     Continuous (inducedFunctor f).toPrefunctor.mapTotal :=
   (continuous_total_iff.mp continuous_id).2.2
 
-/-- The total arrows of the pullback are Hausdorff when `M` and the total arrows of `D` are. -/
+/-- The total arrows of the pullback are Hausdorff when {lean}`M` and the total arrows of {lean}`D`
+are. -/
 instance instT2SpaceTotal [T2Space M] [T2Space (Quiver.Total D)] :
     T2Space (Quiver.Total (InducedCategory D f)) :=
   (totalHomeomorph f).symm.t2Space
 
-/-- The total arrows of the pullback are second countable when `M` and the total arrows of `D`
-are. -/
+/-- The total arrows of the pullback are second countable when {lean}`M` and the total arrows of
+{lean}`D` are. -/
 instance instSecondCountableTopologyTotal [SecondCountableTopology M]
     [SecondCountableTopology (Quiver.Total D)] :
     SecondCountableTopology (Quiver.Total (InducedCategory D f)) :=
@@ -175,9 +184,9 @@ instance instSecondCountableTopologyTotal [SecondCountableTopology M]
 
 variable {f}
 
-/-- **The pullback of a topological groupoid is a topological groupoid.** Units, inversion and
-composition are computed in `D`, so they are continuous when they are in `D` and `f` is
-continuous. -/
+/-- *The pullback of a topological groupoid is a topological groupoid.* Units, inversion and
+composition are computed in {lean}`D`, so they are continuous when they are in {lean}`D` and
+{lean}`f` is continuous. -/
 theorem isTopologicalGroupoid [IsGroupoid D] [TopologicalSpace D]
     [TauCeti.IsTopologicalGroupoid D] (hf : Continuous f) :
     TauCeti.IsTopologicalGroupoid (InducedCategory D f) where
@@ -219,18 +228,18 @@ theorem isTopologicalGroupoid [IsGroupoid D] [TopologicalSpace D]
     rw [Function.comp_apply, Quiver.Total.comp_def, Quiver.Total.comp_def]
     simp [g, φ, Prefunctor.mapTotal]
 
-/-- **Properness is stable under pullback.** The source-target map of the pullback along a
-continuous `f` is the base change of that of `D` along `f × f`, so it is proper when the
-source-target map of `D` is. No separation hypothesis is needed. -/
+/-- *Properness is stable under pullback.* The source-target map of the pullback along a continuous
+{lean}`f` is the base change of that of {lean}`D` along $`f \times f`, so it is proper when the
+source-target map of {lean}`D` is. No separation hypothesis is needed. -/
 theorem isProperMap_source_target [TopologicalSpace D] (hf : Continuous f)
     (h : IsProperMap fun a : Quiver.Total D ↦ (a.left, a.right)) :
     IsProperMap fun a : Quiver.Total (InducedCategory D f) ↦ ((a.left : M), (a.right : M)) :=
   (h.pullback_snd (hf.prodMap hf)).comp (totalHomeomorph f).isProperMap
 
 variable (f) in
-/-- The total arrows of the pullback along `f` are obtained from `M` by two base changes: of the
-source of `D` along `f`, giving the arrows of `D` out of points of `f`, and then of `f` along the
-target of these arrows. -/
+/-- The total arrows of the pullback along {lean}`f` are obtained from {lean}`M` by two base
+changes: of the source of {lean}`D` along {lean}`f`, giving the arrows of {lean}`D` out of points of
+{lean}`f`, and then of {lean}`f` along the target of these arrows. -/
 private def totalHomeomorphPullbackPullback :
     Quiver.Total (InducedCategory D f) ≃ₜ
       f.Pullback (fun q : (Quiver.Total.left : Quiver.Total D → D).Pullback f ↦ q.val.1.right) where
@@ -254,9 +263,9 @@ private def totalHomeomorphPullbackPullback :
     funext r
     exact Quiver.Total.mk_homOfEq _ _ _
 
-/-- **Étaleness is stable under pullback along local homeomorphisms.** If `f` and the source of
-`D` are local homeomorphisms and the target of `D` is continuous, the source of the pullback along
-`f` is a local homeomorphism. No separation hypothesis is needed. -/
+/-- *Étaleness is stable under pullback along local homeomorphisms.* If {lean}`f` and the source of
+{lean}`D` are local homeomorphisms and the target of {lean}`D` is continuous, the source of the
+pullback along {lean}`f` is a local homeomorphism. No separation hypothesis is needed. -/
 theorem isLocalHomeomorph_source [TopologicalSpace D] (hf : IsLocalHomeomorph f)
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total D → D))
     (ht : Continuous (Quiver.Total.right : Quiver.Total D → D)) :
@@ -279,9 +288,9 @@ theorem isLocalHomeomorph_target [IsGroupoid D] [TopologicalSpace D]
   (TauCeti.IsTopologicalGroupoid.isLocalHomeomorph_source_iff_target _).mp
     (isLocalHomeomorph_source hf hs TauCeti.IsTopologicalGroupoid.continuous_target)
 
-/-- If `f` and the source of `D` are local homeomorphisms and the target of `D` is continuous,
-the induced functor is a local homeomorphism on total arrows: followed by the source of `D`, it is
-the source of the pullback followed by `f`. -/
+/-- If {lean}`f` and the source of {lean}`D` are local homeomorphisms and the target of {lean}`D` is
+continuous, the induced functor is a local homeomorphism on total arrows: followed by the source of
+{lean}`D`, it is the source of the pullback followed by {lean}`f`. -/
 theorem isLocalHomeomorph_mapTotal_inducedFunctor [TopologicalSpace D] (hf : IsLocalHomeomorph f)
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total D → D))
     (ht : Continuous (Quiver.Total.right : Quiver.Total D → D)) :
@@ -299,9 +308,9 @@ section EssentialEquivalence
 variable {M D : Type*} [Category D] (f : M → D) [TopologicalSpace M] [TopologicalSpace D]
   [TopologicalSpace (Quiver.Total D)]
 
-/-- **The induced functor is topologically full.** For a continuous `f`, the arrows of the
-pullback along `f` carry by definition the topology induced by their image arrow in `D` and their
-two endpoints, and the induced functor is full. -/
+/-- *The induced functor is topologically full.* For a continuous {lean}`f`, the arrows of the
+pullback along {lean}`f` carry by definition the topology induced by their image arrow in {lean}`D`
+and their two endpoints, and the induced functor is full. -/
 theorem isTopologicallyFull_inducedFunctor (hf : Continuous f) :
     (inducedFunctor f).IsTopologicallyFull where
   full := inferInstance
@@ -316,10 +325,10 @@ theorem isTopologicallyFull_inducedFunctor (hf : Continuous f) :
 
 variable {f}
 
-/-- **Pullbacks of étale groupoids along local homeomorphisms are essentially equivalent.** Let `D`
-be a topological groupoid whose target map is a local homeomorphism, and let `f : M → D` be a local
-homeomorphism whose image meets every orbit. Then the induced functor from the pullback along `f`
-is a topological essential equivalence. -/
+/-- *Pullbacks of étale groupoids along local homeomorphisms are essentially equivalent.* Let
+{lean}`D` be a topological groupoid whose target map is a local homeomorphism, and let
+$`f : M \to D` be a local homeomorphism whose image meets every orbit. Then the induced functor from
+the pullback along {lean}`f` is a topological essential equivalence. -/
 theorem isTopologicalEssentialEquivalence_inducedFunctor [IsGroupoid D]
     [TauCeti.IsTopologicalGroupoid D] (hf : IsLocalHomeomorph f)
     (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total D → D))
@@ -338,10 +347,11 @@ universe v u
 variable {M D : Type u} [Groupoid.{v} D] {f : M → D} [TopologicalSpace M] [TopologicalSpace D]
   [TopologicalSpace (Quiver.Total D)]
 
-/-- **Coarse spaces of pullbacks.** Let `D` be a groupoid with continuous source and open target,
-and let `f : M → D` be continuous and open, meeting every orbit. Then the induced functor from the
-pullback along `f` induces a homeomorphism of coarse spaces. The map `f` need not be surjective:
-it can be the disjoint union of a family of open charts whose images meet every orbit. -/
+/-- *Coarse spaces of pullbacks.* Let {lean}`D` be a groupoid with continuous source and open
+target, and let $`f : M \to D` be continuous and open, meeting every orbit. Then the induced functor
+from the pullback along {lean}`f` induces a homeomorphism of coarse spaces. The map {lean}`f` need
+not be surjective: it can be the disjoint union of a family of open charts whose images meet every
+orbit. -/
 theorem isHomeomorph_isomorphismClasses_map_inducedFunctor
     (hs : Continuous (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsOpenMap (Quiver.Total.right : Quiver.Total D → D)) (hf : Continuous f)

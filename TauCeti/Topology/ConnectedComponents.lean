@@ -24,6 +24,9 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components
@@ -33,135 +36,146 @@ space by them.
 
 ## Main declarations
 
-* `TauCeti.preconnectedSpace_iff_subsingleton_connectedComponents`: a space is preconnected
+* {forward}`TauCeti.preconnectedSpace_iff_subsingleton_connectedComponents`: a space is preconnected
   exactly when it has at most one connected component.
-* `ConnectedComponents.carrierIn`: the ambient carrier of a connected component of a subtype,
-  together with its characterization, connectedness, and partition properties.
-* `IsOpen.isOpen_carrierIn`, `IsOpen.frontier_carrierIn_subset`,
-  `IsOpen.countable_connectedComponents`: in a locally connected space, the components of an open
-  set are open, have frontier in the frontier of the set, and are countably many if the space is
-  separable.
-* `IsOpen.tsum_tsum_frontier_carrierIn_le`: if the components of an open set have pairwise
+* {forward}`ConnectedComponents.carrierIn`: the ambient carrier of a connected component of a
+  subtype, together with its characterization, connectedness, and partition properties.
+* {forward}`IsOpen.isOpen_carrierIn`, {forward}`IsOpen.frontier_carrierIn_subset`,
+  {forward}`IsOpen.countable_connectedComponents`: in a locally connected space, the components of
+  an open set are open, have frontier in the frontier of the set, and are countably many if the
+  space is separable.
+* {forward}`IsOpen.tsum_tsum_frontier_carrierIn_le`: if the components of an open set have pairwise
   disjoint closures, a sum over the frontier of the set bounds the sums over their frontiers.
-* `TauCeti.finite_connectedComponents_iff_finite_image_connectedComponentIn`: a subspace has
-  finitely many components exactly when there are finitely many distinct ambient carriers.
+* {forward}`TauCeti.finite_connectedComponents_iff_finite_image_connectedComponentIn`: a subspace
+  has finitely many components exactly when there are finitely many distinct ambient carriers.
 
-* `ConnectedComponents.instMulActionOfContinuousConstSMul`: an action by continuous maps descends
-  to connected components.
-* `ConnectedComponents.coe_eq_coe_iff_connectedComponentIn_eq`: points of a set lie in the same
-  connected component of the subspace exactly when they have the same component in the set.
-* `IsClopen.preimage_image_connectedComponentsMk`, `IsClopen.image_connectedComponentsMk`: a clopen
-  set is saturated for the connected-components equivalence relation and has clopen image in
-  `ConnectedComponents X`.
-* `ConnectedComponents.clopensEquiv`: the clopen subsets of the space of connected components
-  correspond to the clopen subsets of the space, by taking preimages.
-* `ConnectedComponents.opens`: in a locally connected space, the connected component indexed by a
-  point of the quotient, as an open set; these open sets are connected and partition the space.
-* `IsPreconnected.eq_connectedComponent_of_isClopen`: a preconnected clopen set is the connected
-  component of each of its points.
-* `Homeomorph.image_connectedComponent`: a homeomorphism maps a connected component onto
+* {forward}`ConnectedComponents.instMulActionOfContinuousConstSMul`: an action by continuous maps
+  descends to connected components.
+* {forward}`ConnectedComponents.coe_eq_coe_iff_connectedComponentIn_eq`: points of a set lie in the
+  same connected component of the subspace exactly when they have the same component in the set.
+* {forward}`IsClopen.preimage_image_connectedComponentsMk`,
+  {forward}`IsClopen.image_connectedComponentsMk`: a clopen set is saturated for the
+  connected-components equivalence relation and has clopen image in {name}`ConnectedComponents`
+  $`X`.
+* {forward}`ConnectedComponents.clopensEquiv`: the clopen subsets of the space of connected
+  components correspond to the clopen subsets of the space, by taking preimages.
+* {forward}`ConnectedComponents.opens`: in a locally connected space, the connected component
+  indexed by a point of the quotient, as an open set; these open sets are connected and partition
+  the space.
+* {forward}`IsPreconnected.eq_connectedComponent_of_isClopen`: a preconnected clopen set is the
+  connected component of each of its points.
+* {forward}`Homeomorph.image_connectedComponent`: a homeomorphism maps a connected component onto
   the connected component of the image point.
-* `TauCeti.frontier_connectedComponentIn_subset_compl_interior` and
-  `TauCeti.frontier_connectedComponentIn_subset_compl`: in a locally connected space, a connected
-  component of a set has its frontier outside the interior of that set (hence in the complement of
-  an open set).
-* `TauCeti.encard_range_connectedComponentIn_le`: if every component of a set meets `A`, the
-  number of distinct nonempty components is at most the cardinality of `A`.
-* `TauCeti.frontier_connectedComponentIn_sdiff_subset_compl_interior_union_closure`,
-  `TauCeti.frontier_connectedComponentIn_sdiff_subset_closure`,
-  `IsOpen.frontier_connectedComponentIn_sdiff_subset_closure`, and
-  `IsClosed.frontier_connectedComponentIn_sdiff_subset`: a connected component of `Ω \ K` has its
-  frontier in `(interior Ω)ᶜ ∪ closure K` (hence in `closure K`, or in `K` for closed `K`, when
-  its frontier lies in `interior Ω`).
-* `IsOpen.exists_subset_forall_connectedComponentIn_inter_nonempty`: in a locally connected
-  space, an open set `U ⊇ K` contains an open neighbourhood `U'` of `K` all of whose
-  connected components meet `K`.
-* `IsOpen.joinedIn_of_mem_connectedComponentIn`: in a locally path-connected space, a point of an
-  open set is joined to each point of its component by a path inside that component.
-* `IsPreconnected.connectedComponentIn_eq_of_closure_inter_subset`: a preconnected set which is
-  closed in a set `F` and is the part of `F` in an open set is the connected component in `F` of
-  each of its points.
-* `Continuous.range_eq_connectedComponentIn_of_eq_inter`: a continuous image of a compact
+* {forward}`TauCeti.frontier_connectedComponentIn_subset_compl_interior` and
+  {forward}`TauCeti.frontier_connectedComponentIn_subset_compl`: in a locally connected space, a
+  connected component of a set has its frontier outside the interior of that set (hence in the
+  complement of an open set).
+* {forward}`TauCeti.encard_range_connectedComponentIn_le`: if every component of a set meets $`A`,
+  the number of distinct nonempty components is at most the cardinality of $`A`.
+* {forward}`TauCeti.frontier_connectedComponentIn_sdiff_subset_compl_interior_union_closure`,
+  {forward}`TauCeti.frontier_connectedComponentIn_sdiff_subset_closure`,
+  {forward}`IsOpen.frontier_connectedComponentIn_sdiff_subset_closure`, and
+  {forward}`IsClosed.frontier_connectedComponentIn_sdiff_subset`: a connected component of
+  $`\Omega \setminus K` has its frontier in
+  $`\operatorname{interior}(\Omega)^c \cup \operatorname{closure}(K)` (hence in
+  $`\operatorname{closure}(K)`, or in $`K` for closed $`K`, when its frontier lies in
+  $`\operatorname{interior}(\Omega)`).
+* {forward}`IsOpen.exists_subset_forall_connectedComponentIn_inter_nonempty`: in a locally connected
+  space, an open set $`U \supseteq K` contains an open neighbourhood $`U'` of $`K` all of whose
+  connected components meet $`K`.
+* {forward}`IsOpen.joinedIn_of_mem_connectedComponentIn`: in a locally path-connected space, a point
+  of an open set is joined to each point of its component by a path inside that component.
+* {forward}`IsPreconnected.connectedComponentIn_eq_of_closure_inter_subset`: a preconnected set
+  which is closed in a set $`F` and is the part of $`F` in an open set is the connected component in
+  $`F` of each of its points.
+* {forward}`Continuous.range_eq_connectedComponentIn_of_eq_inter`: a continuous image of a compact
   preconnected space that is relatively open in a set is a connected component of that set.
-* `IsPreconnected.subset_connectedComponentIn_of_inter_closure_subset`: a preconnected set through
-  a point of an open set `U` lies in the component of that point in `U`, as soon as it meets the
-  closure of that component only inside `U`.
-* `IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdiff`: a component of `U \ S`
-  that is not all of a preconnected `U` has closure meeting `S ∩ U`.
-* `Set.closure_connectedComponentIn_inter_self`: a component is closed relative to its set.
-* `TauCeti.connectedComponent_eq_or_eq_of_forall_isClopen`: two points meeting every nonempty
-  clopen set represent all connected components.
-* `IsClosed.connectedComponentIn`: a connected component of a closed set is closed.
-* `TauCeti.exists_isClopen_between_connectedComponent`: in a compact Hausdorff space, a clopen set
-  sits between the connected component of a point and any open set containing it.
-* `IsClosed.exists_isOpen_isCompact_closure_disjoint_frontier`: in a locally compact Hausdorff
-  space, a compact connected component of a closed set `F` has an open neighbourhood with compact
-  closure whose frontier misses `F`.
-* `Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleton`: in a locally compact
-  Hausdorff space, a compact connected component of a level of a continuous map has an open
+* {forward}`IsPreconnected.subset_connectedComponentIn_of_inter_closure_subset`: a preconnected set
+  through a point of an open set $`U` lies in the component of that point in $`U`, as soon as it
+  meets the closure of that component only inside $`U`.
+* {forward}`IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdiff`: a component of
+  $`U \setminus S` that is not all of a preconnected $`U` has closure meeting $`S \cap U`.
+* {forward}`Set.closure_connectedComponentIn_inter_self`: a component is closed relative to its set.
+* {forward}`TauCeti.connectedComponent_eq_or_eq_of_forall_isClopen`: two points meeting every
+  nonempty clopen set represent all connected components.
+* {forward}`IsClosed.connectedComponentIn`: a connected component of a closed set is closed.
+* {forward}`TauCeti.exists_isClopen_between_connectedComponent`: in a compact Hausdorff space, a
+  clopen set sits between the connected component of a point and any open set containing it.
+* {forward}`IsClosed.exists_isOpen_isCompact_closure_disjoint_frontier`: in a locally compact
+  Hausdorff space, a compact connected component of a closed set $`F` has an open neighbourhood with
+  compact closure whose frontier misses $`F`.
+* {forward}`Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleton`: in a locally
+  compact Hausdorff space, a compact connected component of a level of a continuous map has an open
   neighbourhood meeting every level in a compact set.
-* `Topology.IsInducing.image_connectedComponentIn_preimage`: a connected component of `F`
-  contained in the range of an inducing map `f` is the image of the connected component of the
-  preimage of `F`, for instance in a subspace containing it.
-* `Topology.IsInducing.preimage_connectedComponentIn`: for an inducing map into `F` whose range
-  contains the connected component of `F` through `f y`, that component pulls back to the connected
-  component of `y`.
-* `TauCeti.isClopen_connectedComponentIn_compl`: a component of `X \ K` that starts outside a
-  neighbourhood `L` of `K` and misses its frontier is clopen.
-* `TauCeti.connectedComponentIn_compl_inter_frontier_nonempty`: in a preconnected, locally
-  connected Hausdorff space, a component of `X \ L` with noncompact closure crosses the frontier of
-  every compact neighbourhood of a nonempty closed `L`.
-* `TauCeti.exists_finset_connectedComponentIn_compl_eq`: only finitely many components of `X \ K`
-  cross the frontier of a compact neighbourhood of a closed set `K`.
-* `TauCeti.connectedComponentIn_eq_of_lt`: a preconnected set on which a function stays on one
-  side of a value it never takes is a connected component.
-* `TauCeti.connectedComponentIn_compl_Icc_eq_Ioi`, `TauCeti.connectedComponentIn_compl_Icc_eq_Iio`:
-  the components of the complement of a closed interval are the two open half-lines.
-* `TauCeti.isPreconnected_compl_of_isPreconnected_frontier`: in a preconnected space, an open set
-  with preconnected frontier has preconnected complement.
-* `TauCeti.isPreconnected_compl_of_isDiscrete`: removing from a preconnected space a closed
+* {forward}`Topology.IsInducing.image_connectedComponentIn_preimage`: a connected component of $`F`
+  contained in the range of an inducing map $`f` is the image of the connected component of the
+  preimage of $`F`, for instance in a subspace containing it.
+* {forward}`Topology.IsInducing.preimage_connectedComponentIn`: for an inducing map into $`F` whose
+  range contains the connected component of $`F` through $`f(y)`, that component pulls back to the
+  connected component of $`y`.
+* {forward}`TauCeti.isClopen_connectedComponentIn_compl`: a component of $`X \setminus K` that
+  starts outside a neighbourhood $`L` of $`K` and misses its frontier is clopen.
+* {forward}`TauCeti.connectedComponentIn_compl_inter_frontier_nonempty`: in a preconnected, locally
+  connected Hausdorff space, a component of $`X \setminus L` with noncompact closure crosses the
+  frontier of every compact neighbourhood of a nonempty closed $`L`.
+* {forward}`TauCeti.exists_finset_connectedComponentIn_compl_eq`: only finitely many components of
+  $`X \setminus K` cross the frontier of a compact neighbourhood of a closed set $`K`.
+* {forward}`TauCeti.connectedComponentIn_eq_of_lt`: a preconnected set on which a function stays on
+  one side of a value it never takes is a connected component.
+* {forward}`TauCeti.connectedComponentIn_compl_Icc_eq_Ioi`,
+  {forward}`TauCeti.connectedComponentIn_compl_Icc_eq_Iio`: the components of the complement of a
+  closed interval are the two open half-lines.
+* {forward}`TauCeti.isPreconnected_compl_of_isPreconnected_frontier`: in a preconnected space, an
+  open set with preconnected frontier has preconnected complement.
+* {forward}`TauCeti.isPreconnected_compl_of_isDiscrete`: removing from a preconnected space a closed
   discrete set, each point of which has small connected punctured neighbourhoods, leaves it
   preconnected.
-* `IsPreconnected.sdiff_of_isDiscrete`: relative version for removing a relatively closed discrete
-  set from a preconnected subset `U`.
-* `TauCeti.instT1SpaceConnectedComponents`: the connected-components quotient of any topological
-  space is a T1 space.
-* `TauCeti.connectedComponentsSigmaHomeomorph`: a space whose connected components form a
+* {forward}`IsPreconnected.sdiff_of_isDiscrete`: relative version for removing a relatively closed
+  discrete set from a preconnected subset $`U`.
+* {forward}`TauCeti.instT1SpaceConnectedComponents`: the connected-components quotient of any
+  topological space is a T1 space.
+* {forward}`TauCeti.connectedComponentsSigmaHomeomorph`: a space whose connected components form a
   discrete space, for example a locally connected space, is homeomorphic to the disjoint union of
   its connected components.
-* `TauCeti.finite_connectedComponents_of_finite_irreducibleComponents`: finiteness of the
+* {forward}`TauCeti.finite_connectedComponents_of_finite_irreducibleComponents`: finiteness of the
   irreducible components implies finiteness of the connected components.
-* `Continuous.finite_connectedComponents_of_surjective`: a continuous surjection preserves
+* {forward}`Continuous.finite_connectedComponents_of_surjective`: a continuous surjection preserves
   finiteness of the connected-component quotient.
-* `TauCeti.isClopen_of_finite_pairwiseDisjoint_closed_cover`: each member of a finite pairwise
-  disjoint closed cover is clopen.
-* `TauCeti.natCard_connectedComponents_eq_of_iUnion_eq_univ`: a space covered by finitely many
-  pairwise disjoint closed connected sets has exactly as many connected components as sets.
-* `TauCeti.connectedComponentIn_eq_of_natCard_eq_two`: if a set with exactly two connected
+* {forward}`TauCeti.isClopen_of_finite_pairwiseDisjoint_closed_cover`: each member of a finite
+  pairwise disjoint closed cover is clopen.
+* {forward}`TauCeti.natCard_connectedComponents_eq_of_iUnion_eq_univ`: a space covered by finitely
+  many pairwise disjoint closed connected sets has exactly as many connected components as sets.
+* {forward}`TauCeti.connectedComponentIn_eq_of_natCard_eq_two`: if a set with exactly two connected
   components is split into two disjoint nonempty open sets, these are its components.
-* `IsPreconnected.connectedComponentIn_union_eq_left`: a preconnected open set `u`, separated by a
-  disjoint open set `v`, is a connected component of `u ∪ v`.
-* `IsPreconnected.connectedComponentIn_iUnion_eq`: a preconnected member of a pairwise disjoint
-  family of open sets is a connected component of their union.
-* `ConnectedComponents.equivOfIsOpenOfIsConnected`: the connected components of a union of
+* {forward}`IsPreconnected.connectedComponentIn_union_eq_left`: a preconnected open set $`u`,
+  separated by a disjoint open set $`v`, is a connected component of $`u \cup v`.
+* {forward}`IsPreconnected.connectedComponentIn_iUnion_eq`: a preconnected member of a pairwise
+  disjoint family of open sets is a connected component of their union.
+* {forward}`ConnectedComponents.equivOfIsOpenOfIsConnected`: the connected components of a union of
   pairwise disjoint open connected sets are indexed by these sets.
-* `TauCeti.locallyFinite_connectedComponentIn_iff`: the distinct nonempty connected components of
-  `s` are locally finite if and only if every point has a neighborhood meeting only finitely many
-  components.
-* `LocallyFinite.finite_image_connectedComponentIn_of_isCompact`: if the distinct nonempty
-  connected components of `s` are locally finite, only finitely many meet any compact set.
-* `Set.Finite.isOpen_preimage_connectedComponentIn_inter`,
-  `Set.Finite.connectedComponentIn_inter_mem_nhdsWithin`: when `s ∩ U` has finitely many connected
-  components, each component is relatively open in `s` (for open `U`) and belongs to `𝓝[s] x` (for
-  `U ∈ 𝓝 x`).
+* {forward}`TauCeti.locallyFinite_connectedComponentIn_iff`: the distinct nonempty connected
+  components of $`s` are locally finite if and only if every point has a neighborhood meeting only
+  finitely many components.
+* {forward}`LocallyFinite.finite_image_connectedComponentIn_of_isCompact`: if the distinct nonempty
+  connected components of $`s` are locally finite, only finitely many meet any compact set.
+* {forward}`Set.Finite.isOpen_preimage_connectedComponentIn_inter`,
+  {forward}`Set.Finite.connectedComponentIn_inter_mem_nhdsWithin`: when $`s \cap U` has finitely
+  many connected components, each component is relatively open in $`s` (for open $`U`) and belongs
+  to $`\mathcal{N}[s] x` (for $`U \in \mathcal{N} x`).
 
 ## Attribution
 
-The `mk_eq_mk_iff_mem_connectedComponentIn`, `carrierIn`, and `subset_carrierIn` material is
-adapted from `Mei/Topology/Connected/Adjacency.lean` in
+The
+{forward (full := ConnectedComponents.mk_eq_mk_iff_mem_connectedComponentIn)}`mk_eq_mk_iff_mem_connectedComponentIn`,
+{forward (full := ConnectedComponents.carrierIn)}`carrierIn`, and
+{forward (full := IsPreconnected.subset_carrierIn)}`subset_carrierIn` material is adapted from
+[Mei/Topology/Connected/Adjacency.lean][Adjacency] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors; original author: Codex.
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original copyright (c) 2026
+Mei contributors; original author: Codex.
+
+[Adjacency]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Topology/Connected/Adjacency.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -202,8 +216,8 @@ end ConnectedComponents
 
 namespace ConnectedComponents
 
-/-- Two points of a set `F` define the same connected component of the subspace `F` exactly when
-they have the same connected component in `F`. -/
+/-- Two points of a set {lean}`F` define the same connected component of the subspace {lean}`F`
+exactly when they have the same connected component in {lean}`F`. -/
 theorem coe_eq_coe_iff_connectedComponentIn_eq {F : Set X} {a b : X} (ha : a ∈ F) (hb : b ∈ F) :
     ((⟨a, ha⟩ : F) : ConnectedComponents F) = (⟨b, hb⟩ : F) ↔
       connectedComponentIn F a = connectedComponentIn F b := by
@@ -211,7 +225,7 @@ theorem coe_eq_coe_iff_connectedComponentIn_eq {F : Set X} {a b : X} (ha : a ∈
     Subtype.val_injective.image_injective.eq_iff, coe_eq_coe]
 
 /-- Two points of a set represent the same connected component exactly when the first point lies
-in the connected component of the second in `F`. -/
+in the connected component of the second in {lean}`F`. -/
 theorem mk_eq_mk_iff_mem_connectedComponentIn {F : Set X} {x y : F} :
     ConnectedComponents.mk x = ConnectedComponents.mk y ↔
       x.val ∈ connectedComponentIn F y.val := by
@@ -236,7 +250,7 @@ theorem mem_carrierIn_iff {c : ConnectedComponents s} {x : X} :
   rw [carrierIn, Subtype.coe_image]
   rfl
 
-/-- At a represented component the carrier is the actual `connectedComponentIn`. -/
+/-- At a represented component the carrier is the actual {name}`connectedComponentIn`. -/
 @[simp, grind =]
 theorem carrierIn_mk (x : s) :
     (ConnectedComponents.mk x).carrierIn = connectedComponentIn s x.val := by
@@ -264,7 +278,7 @@ theorem isPreconnected_carrierIn (c : ConnectedComponents s) : IsPreconnected c.
 theorem isConnected_carrierIn (c : ConnectedComponents s) : IsConnected c.carrierIn :=
   ⟨carrierIn_nonempty c, isPreconnected_carrierIn c⟩
 
-/-- A component's ambient carrier is the connected component in `s` of any of its points. -/
+/-- A component's ambient carrier is the connected component in {lean}`s` of any of its points. -/
 theorem carrierIn_eq_connectedComponentIn {c : ConnectedComponents s} {x : X}
     (hx : x ∈ c.carrierIn) : c.carrierIn = connectedComponentIn s x := by
   obtain ⟨hx, rfl⟩ := mem_carrierIn_iff.mp hx
@@ -330,21 +344,23 @@ theorem _root_.TauCeti.finite_connectedComponents_iff_finite_image_connectedComp
   simp [Function.comp_def]
 
 /-- A clopen subset is saturated for the connected-components equivalence relation: pulling its
-image in `ConnectedComponents X` back along `ConnectedComponents.mk` recovers `s`. -/
+image in {lean}`ConnectedComponents X` back along {name}`ConnectedComponents.mk` recovers {lean}`s`.
+-/
 theorem _root_.IsClopen.preimage_image_connectedComponentsMk {s : Set X} (hs : IsClopen s) :
     mk ⁻¹' (mk '' s) = s :=
   (connectedComponents_preimage_image s).trans hs.biUnion_connectedComponent_eq
 
-/-- The image of a clopen subset under `ConnectedComponents.mk` is clopen in
-`ConnectedComponents X`. -/
+/-- The image of a clopen subset under {name}`ConnectedComponents.mk` is clopen in
+{lean}`ConnectedComponents X`. -/
 theorem _root_.IsClopen.image_connectedComponentsMk {s : Set X} (hs : IsClopen s) :
     IsClopen (mk '' s) :=
   isQuotientMap_coe.isClopen_preimage.mp (hs.preimage_image_connectedComponentsMk.symm ▸ hs)
 
 open TopologicalSpace in
-/-- The clopen subsets of `ConnectedComponents X` are in order-preserving bijection with the clopen
-subsets of `X`, by taking preimages under the quotient map `ConnectedComponents.mk`. Its inverse
-sends a clopen set to its image, a clopen set being a union of connected components. -/
+/-- The clopen subsets of {lean}`ConnectedComponents X` are in order-preserving bijection with the
+clopen subsets of {lean}`X`, by taking preimages under the quotient map
+{name}`ConnectedComponents.mk`. Its inverse sends a clopen set to its image, a clopen set being a
+union of connected components. -/
 def clopensEquiv : Clopens (ConnectedComponents X) ≃o Clopens X where
   toFun U := ⟨mk ⁻¹' U, U.isClopen.preimage continuous_coe⟩
   invFun V := ⟨mk '' V, V.isClopen.image_connectedComponentsMk⟩
@@ -384,8 +400,8 @@ open TopologicalSpace
 
 variable [LocallyConnectedSpace X]
 
-/-- In a locally connected space, the connected component indexed by `C`, as an open set. It is
-the fibre of the quotient map `ConnectedComponents.mk` over `C`. -/
+/-- In a locally connected space, the connected component indexed by {lean}`C`, as an open set. It
+is the fibre of the quotient map {name}`ConnectedComponents.mk` over {lean}`C`. -/
 def opens (C : ConnectedComponents X) : Opens X :=
   ⟨ConnectedComponents.mk ⁻¹' {C}, (isOpen_discrete {C}).preimage continuous_coe⟩
 
@@ -398,7 +414,7 @@ theorem coe_opens (C : ConnectedComponents X) :
     (C.opens : Set X) = ConnectedComponents.mk ⁻¹' {C} :=
   (rfl)
 
-/-- The open set of the component of `x` is the connected component of `x`. -/
+/-- The open set of the component of {lean}`x` is the connected component of {lean}`x`. -/
 @[simp]
 theorem coe_opens_mk (x : X) :
     ((mk x : ConnectedComponents X).opens : Set X) = connectedComponent x :=
@@ -430,15 +446,16 @@ end Opens
 
 end ConnectedComponents
 
-/-- Two points of a preconnected subset of `s` represent the same connected component of `s`. -/
+/-- Two points of a preconnected subset of {lean}`s` represent the same connected component of
+{lean}`s`. -/
 theorem IsPreconnected.connectedComponents_mk_eq {s A : Set X} (hA : IsPreconnected A)
     (hAs : A ⊆ s) {x y : X} (hx : x ∈ A) (hy : y ∈ A) :
     ConnectedComponents.mk (⟨x, hAs hx⟩ : s) = ConnectedComponents.mk ⟨y, hAs hy⟩ :=
   ConnectedComponents.mk_eq_mk_iff_mem_connectedComponentIn.mpr
     (hA.subset_connectedComponentIn hy hAs hx)
 
-/-- A preconnected subset of `s` lies in the ambient carrier of any component of `s` containing
-one of its points. -/
+/-- A preconnected subset of {lean}`s` lies in the ambient carrier of any component of {lean}`s`
+containing one of its points. -/
 theorem IsPreconnected.subset_carrierIn {s A : Set X} (hA : IsPreconnected A)
     (hAs : A ⊆ s) {z : X} (hz : z ∈ A) {c : ConnectedComponents s}
     (hzc : z ∈ c.carrierIn) : A ⊆ c.carrierIn := by
@@ -464,7 +481,7 @@ end Homeomorph
 
 namespace TauCeti
 
-/-- **A space is preconnected exactly when it has at most one connected component.** -/
+/-- *A space is preconnected exactly when it has at most one connected component.* -/
 theorem preconnectedSpace_iff_subsingleton_connectedComponents :
     PreconnectedSpace X ↔ Subsingleton (ConnectedComponents X) := by
   refine ⟨fun _ ↦ inferInstance, fun _ ↦ preconnectedSpace_iff_connectedComponent.mpr
@@ -499,8 +516,8 @@ theorem _root_.Set.Finite.image_connectedComponentIn_sUnion {s : Set X} {𝒞 : 
   have hts : t ⊆ s := (subset_sUnion_of_mem ht).trans hsub
   exact connectedComponentIn_eq ((hc t ht).subset_connectedComponentIn hx hts hy)
 
-/-- **The frontier of a connected component of a set misses its interior.** In a locally connected
-space, no frontier point of `connectedComponentIn F x` lies in `interior F`. -/
+/-- *The frontier of a connected component of a set misses its interior.* In a locally connected
+space, no frontier point of {lean}`connectedComponentIn F x` lies in {lean}`interior F`. -/
 theorem frontier_connectedComponentIn_subset_compl_interior [LocallyConnectedSpace X] {F : Set X}
     (x : X) : frontier (connectedComponentIn F x) ⊆ (interior F)ᶜ := by
   intro y hy hyF
@@ -512,8 +529,8 @@ theorem frontier_connectedComponentIn_subset_compl_interior [LocallyConnectedSpa
     exact hVc.isPreconnected.subset_connectedComponentIn hzV (hVF.trans interior_subset)
   exact hy.2 (hVo.subset_interior_iff.mpr hVsub hyV)
 
-/-- **The frontier of a connected component of an open set misses the set.** Equivalently,
-`frontier (connectedComponentIn F x) ∩ F = ∅`: the component is clopen in `F`. -/
+/-- *The frontier of a connected component of an open set misses the set.* Equivalently,
+{lean}`frontier (connectedComponentIn F x) ∩ F = ∅`: the component is clopen in {lean}`F`. -/
 theorem frontier_connectedComponentIn_subset_compl [LocallyConnectedSpace X] {F : Set X}
     (hF : IsOpen F) (x : X) : frontier (connectedComponentIn F x) ⊆ Fᶜ := by
   simpa only [hF.interior_eq] using frontier_connectedComponentIn_subset_compl_interior (F := F) x
@@ -527,9 +544,9 @@ theorem _root_.IsOpen.frontier_carrierIn_subset [LocallyConnectedSpace X] {s : S
   exact fun t ht => ⟨closure_mono (connectedComponentIn_subset _ _) ht.1,
     frontier_connectedComponentIn_subset_compl hs x ht⟩
 
-/-- If distinct connected components of an open set `s` have disjoint closures, then the sum of `f`
-over the frontier of `s` is at least the sum, over the components, of the sums over their
-frontiers. -/
+/-- If distinct connected components of an open set {lean}`s` have disjoint closures, then the sum
+of {lean}`f` over the frontier of {lean}`s` is at least the sum, over the components, of the sums
+over their frontiers. -/
 theorem _root_.IsOpen.tsum_tsum_frontier_carrierIn_le [LocallyConnectedSpace X] {s : Set X}
     {α : Type*} [AddCommMonoid α] [CompleteLattice α] [CanonicallyOrderedAdd α]
     [TopologicalSpace α] [SupConvergenceClass α] [T3Space α] [ContinuousAdd α]
@@ -541,8 +558,8 @@ theorem _root_.IsOpen.tsum_tsum_frontier_carrierIn_le [LocallyConnectedSpace X] 
     (hd hcd).mono frontier_subset_closure frontier_subset_closure]
   exact tsum_mono_subtype f (iUnion_subset hs.frontier_carrierIn_subset)
 
-/-- If every connected component of `S` meets `A`, then the number of distinct nonempty
-connected components of `S` is at most the cardinality of `A`. -/
+/-- If every connected component of {lean}`S` meets {lean}`A`, then the number of distinct nonempty
+connected components of {lean}`S` is at most the cardinality of {lean}`A`. -/
 theorem encard_range_connectedComponentIn_le {S A : Set X}
     (hmeet : ∀ z ∈ S, (connectedComponentIn S z ∩ A).Nonempty) :
     (range fun z : S ↦ connectedComponentIn S z).encard ≤ A.encard := by
@@ -579,40 +596,40 @@ theorem connectedComponentIn_eq_of_mem_of_subset {S T : Set X} {x y : X}
   rw [connectedComponentIn_eq hx]
   exact connectedComponentIn_mono x hST
 
-/-- In a locally connected space, the frontier of a connected component of `Ω \ K` lies in
-`(interior Ω)ᶜ ∪ closure K`. -/
+/-- In a locally connected space, the frontier of a connected component of {lean}`Ω \ K` lies in
+{lean}`(interior Ω)ᶜ ∪ closure K`. -/
 theorem frontier_connectedComponentIn_sdiff_subset_compl_interior_union_closure
     [LocallyConnectedSpace X] {Ω K : Set X} (x : X) :
     frontier (connectedComponentIn (Ω \ K) x) ⊆ (interior Ω)ᶜ ∪ closure K := by
   have h := frontier_connectedComponentIn_subset_compl_interior (F := Ω \ K) x
   rwa [sdiff_eq, interior_inter, interior_compl, compl_inter, compl_compl] at h
 
-/-- In a locally connected space, if the frontier of a connected component of `Ω \ K` lies in
-`interior Ω`, then it lies in `closure K`. -/
+/-- In a locally connected space, if the frontier of a connected component of {lean}`Ω \ K` lies in
+{lean}`interior Ω`, then it lies in {lean}`closure K`. -/
 theorem frontier_connectedComponentIn_sdiff_subset_closure [LocallyConnectedSpace X] {Ω K : Set X}
     {x : X} (hfr : frontier (connectedComponentIn (Ω \ K) x) ⊆ interior Ω) :
     frontier (connectedComponentIn (Ω \ K) x) ⊆ closure K := fun _ hy ↦
   (frontier_connectedComponentIn_sdiff_subset_compl_interior_union_closure x hy).resolve_left
     (not_not.mpr (hfr hy))
 
-/-- If the connected component of `x` in `Ω \ K` has closure contained in an open set `Ω` of a
-locally connected space, then its frontier lies in `closure K`. -/
+/-- If the connected component of {lean}`x` in {lean}`Ω \ K` has closure contained in an open set
+{lean}`Ω` of a locally connected space, then its frontier lies in {lean}`closure K`. -/
 theorem _root_.IsOpen.frontier_connectedComponentIn_sdiff_subset_closure [LocallyConnectedSpace X]
     {Ω K : Set X} (hΩ : IsOpen Ω) {x : X} (hcl : closure (connectedComponentIn (Ω \ K) x) ⊆ Ω) :
     frontier (connectedComponentIn (Ω \ K) x) ⊆ closure K :=
   TauCeti.frontier_connectedComponentIn_sdiff_subset_closure
     (frontier_subset_closure.trans (hΩ.interior_eq.symm ▸ hcl))
 
-/-- For a closed set `K` in a locally connected space, if the frontier of a connected component of
-`Ω \ K` lies in `interior Ω`, then it lies in `K`. -/
+/-- For a closed set {lean}`K` in a locally connected space, if the frontier of a connected
+component of {lean}`Ω \ K` lies in {lean}`interior Ω`, then it lies in {lean}`K`. -/
 theorem _root_.IsClosed.frontier_connectedComponentIn_sdiff_subset [LocallyConnectedSpace X]
     {Ω K : Set X} (hK : IsClosed K) {x : X}
     (hfr : frontier (connectedComponentIn (Ω \ K) x) ⊆ interior Ω) :
     frontier (connectedComponentIn (Ω \ K) x) ⊆ K :=
   (frontier_connectedComponentIn_sdiff_subset_closure hfr).trans hK.closure_subset
 
-/-- In a locally connected space, every open set `U` containing `K` has an open subset
-`U' ⊆ U` containing `K`, each of whose connected components meets `K`. -/
+/-- In a locally connected space, every open set {lean}`U` containing {lean}`K` has an open subset
+$`U' \subseteq U` containing {lean}`K`, each of whose connected components meets {lean}`K`. -/
 theorem _root_.IsOpen.exists_subset_forall_connectedComponentIn_inter_nonempty
     [LocallyConnectedSpace X] {K U : Set X} (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ U' ⊆ U, IsOpen U' ∧ K ⊆ U' ∧ ∀ x ∈ U', (connectedComponentIn U' x ∩ K).Nonempty := by
@@ -626,9 +643,9 @@ theorem _root_.IsOpen.exists_subset_forall_connectedComponentIn_inter_nonempty
     (subset_biUnion_of_mem (u := fun y => connectedComponentIn U y) hyK)
     (mem_connectedComponentIn (hKU hyK)), hyK⟩
 
-/-- **Points of a component of an open set are joined inside it.** In a locally path-connected
-space, the connected component of `x` in an open set `U` is open and connected, hence path
-connected, so it joins `x` to each of its points. -/
+/-- *Points of a component of an open set are joined inside it.* In a locally path-connected space,
+the connected component of {lean}`x` in an open set {lean}`U` is open and connected, hence path
+connected, so it joins {lean}`x` to each of its points. -/
 theorem _root_.IsOpen.joinedIn_of_mem_connectedComponentIn [LocallyPathConnectedSpace X]
     {U : Set X} (hU : IsOpen U) {x y : X} (hy : y ∈ connectedComponentIn U x) :
     JoinedIn (connectedComponentIn U x) x y := by
@@ -637,10 +654,11 @@ theorem _root_.IsOpen.joinedIn_of_mem_connectedComponentIn [LocallyPathConnected
       (isConnected_connectedComponentIn_iff.2 hx)).joinedIn x (mem_connectedComponentIn hx) y hy
   · simp [connectedComponentIn_eq_empty hx] at hy
 
-/-- **Trapping a preconnected set in a component of an open set.** Let `U` be open in a locally
-connected space and let `C` be the connected component of `x ∈ U` in `U`. A preconnected set `A`
-through `x` lies in `C` as soon as it meets the closure of `C` only inside `U`. This weakens the
-hypothesis `A ⊆ U` of `IsPreconnected.subset_connectedComponentIn`. -/
+/-- *Trapping a preconnected set in a component of an open set.* Let {lean}`U` be open in a locally
+connected space and let $`C` be the connected component of $`x \in U` in {lean}`U`. A preconnected
+set {lean}`A` through {lean}`x` lies in $`C` as soon as it meets the closure of $`C` only inside
+{lean}`U`. This weakens the hypothesis $`A \subseteq U` of
+{name}`IsPreconnected.subset_connectedComponentIn`. -/
 theorem _root_.IsPreconnected.subset_connectedComponentIn_of_inter_closure_subset
     [LocallyConnectedSpace X] {A U : Set X} {x : X} (hA : IsPreconnected A)
     (hU : IsOpen U) (hxA : x ∈ A) (hxU : x ∈ U)
@@ -653,9 +671,9 @@ theorem _root_.IsPreconnected.subset_connectedComponentIn_of_inter_closure_subse
     ⟨hy.1, by rwa [hU.connectedComponentIn.interior_eq]⟩
   exact frontier_connectedComponentIn_subset_compl hU x hfr (h ⟨hy.2, hy.1⟩)
 
-/-- **A proper component of a cut set reaches the cut.** Let `U` be preconnected and let `U \ S`
-be open in a locally connected space. If the connected component of `z` in `U \ S` misses some
-point of `U`, then its closure meets `S ∩ U`. -/
+/-- *A proper component of a cut set reaches the cut.* Let {lean}`U` be preconnected and let
+{lean}`U \ S` be open in a locally connected space. If the connected component of {lean}`z` in
+{lean}`U \ S` misses some point of {lean}`U`, then its closure meets $`S \cap U`. -/
 theorem _root_.IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdiff
     [LocallyConnectedSpace X] {U S : Set X} {z u : X} (hU : IsPreconnected U)
     (hUS : IsOpen (U \ S)) (hz : z ∈ U \ S) (hu : u ∈ U)
@@ -665,9 +683,10 @@ theorem _root_.IsPreconnected.exists_mem_inter_closure_connectedComponentIn_sdif
   exact huz (hU.subset_connectedComponentIn_of_inter_closure_subset hUS hz.1 hz
     (fun p hp => ⟨hp.1, fun hpS => h p ⟨hpS, hp.1⟩ hp.2⟩) hu)
 
-/-- **A relatively clopen preconnected set is a connected component.** Let `S` be a preconnected
-set which is closed in a set `F` (that is, `closure S ∩ F ⊆ S`) and is the part `U ∩ F` of `F`
-lying in an open set `U`. Then `S` is the connected component in `F` of each of its points. -/
+/-- *A relatively clopen preconnected set is a connected component.* Let {lean}`S` be a preconnected
+set which is closed in a set {lean}`F` (that is, {lean}`closure S ∩ F ⊆ S`) and is the part
+$`U \cap F` of {lean}`F` lying in an open set {lean}`U`. Then {lean}`S` is the connected component
+in {lean}`F` of each of its points. -/
 theorem _root_.IsPreconnected.connectedComponentIn_eq_of_closure_inter_subset
     {F S U : Set X} {x : X} (hS : IsPreconnected S) (hx : x ∈ S) (hU : IsOpen U)
     (hUF : U ∩ F = S) (hSc : closure S ∩ F ⊆ S) :
@@ -778,9 +797,9 @@ theorem exists_isClopen_between_connectedComponent [T2Space X] [CompactSpace X] 
   exact ⟨_, hs, hs.connectedComponent_subset (mem_iInter₂.mpr fun i _ => i.property.2),
     disjoint_compl_left_iff_subset.mp hu⟩
 
-/-- **A compact component of a closed set is cut out by an open set.** In a locally compact
-Hausdorff space, if the connected component of `x` in a closed set `F` is compact, then it has an
-open neighbourhood `V` with compact closure whose frontier misses `F`. -/
+/-- *A compact component of a closed set is cut out by an open set.* In a locally compact Hausdorff
+space, if the connected component of {lean}`x` in a closed set {lean}`F` is compact, then it has an
+open neighbourhood $`V` with compact closure whose frontier misses {lean}`F`. -/
 theorem _root_.IsClosed.exists_isOpen_isCompact_closure_disjoint_frontier [T2Space X]
     [LocallyCompactSpace X] {F : Set X} (hF : IsClosed F) {x : X}
     (hx : IsCompact (connectedComponentIn F x)) :
@@ -822,10 +841,10 @@ theorem _root_.IsClosed.exists_isOpen_isCompact_closure_disjoint_frontier [T2Spa
       exact hzWO.2
     exact hz.2 (by rw [hVo.interior_eq]; exact hsV ⟨_, hzs, rfl⟩)
 
-/-- **A compact component of a level set has a neighbourhood with compact levels.** In a locally
-compact Hausdorff space, if the connected component of `x` in the level `f⁻¹(f x)` of a continuous
-map `f` to a Hausdorff space is compact, then it has an open neighbourhood `W` which meets every
-level `f⁻¹(c)` of `f` in a compact set. -/
+/-- *A compact component of a level set has a neighbourhood with compact levels.* In a locally
+compact Hausdorff space, if the connected component of {lean}`x` in the level $`f^{-1}(f x)` of a
+continuous map {lean}`f` to a Hausdorff space is compact, then it has an open neighbourhood $`W`
+which meets every level $`f^{-1}(c)` of {lean}`f` in a compact set. -/
 theorem _root_.Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleton [T2Space X]
     [LocallyCompactSpace X] {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : X → Y}
     (hf : Continuous f) {x : X} (hx : IsCompact (connectedComponentIn (f ⁻¹' {f x}) x)) :
@@ -856,10 +875,10 @@ theorem _root_.Continuous.exists_isOpen_forall_isCompact_inter_preimage_singleto
     rw [heq]
     exact hVc.inter_right (isClosed_singleton.preimage hf)
 
-/-- **Connected components seen from a subspace containing them.** If the connected component of
-`f y` in `F` lies in the range of an inducing map `f`, then it is the image of the connected
-component of `y` in the preimage of `F`. For the inclusion of a subspace `s`, this is the connected
-component of the preimage of `F` in `s`. -/
+/-- *Connected components seen from a subspace containing them.* If the connected component of
+{lean}`f y` in {lean}`F` lies in the range of an inducing map {lean}`f`, then it is the image of the
+connected component of {lean}`y` in the preimage of {lean}`F`. For the inclusion of a subspace $`s`,
+this is the connected component of the preimage of {lean}`F` in $`s`. -/
 theorem _root_.Topology.IsInducing.image_connectedComponentIn_preimage {Y : Type*}
     [TopologicalSpace Y] {f : Y → X} (hf : IsInducing f) {F : Set X} {y : Y}
     (hs : connectedComponentIn F (f y) ⊆ range f) :
@@ -881,11 +900,11 @@ theorem _root_.Topology.IsInducing.image_connectedComponentIn_preimage {Y : Type
       connectedComponentIn_eq_empty (mt mem_preimage.1 hyF),
       image_empty]
 
-/-- **Connected components of a subspace of a set.** If an inducing map `f` takes values in `F`
-and its range contains the connected component of `f y` in `F`, then the preimage of that
-component is the connected component of `y`. For the inclusion of a subspace `s ⊆ F` containing
-the connected component in `F` of a point of `s`, that component, read in `s`, is the point's
-connected component in `s`. -/
+/-- *Connected components of a subspace of a set.* If an inducing map {lean}`f` takes values in
+{lean}`F` and its range contains the connected component of {lean}`f y` in {lean}`F`, then the
+preimage of that component is the connected component of {lean}`y`. For the inclusion of a subspace
+$`s \subseteq F` containing the connected component in {lean}`F` of a point of $`s`, that component,
+read in $`s`, is the point's connected component in $`s`. -/
 theorem _root_.Topology.IsInducing.preimage_connectedComponentIn {Y : Type*}
     [TopologicalSpace Y] {f : Y → X} (hf : IsInducing f) {F : Set X} {y : Y}
     (hF : range f ⊆ F) (hs : connectedComponentIn F (f y) ⊆ range f) :
@@ -898,10 +917,10 @@ theorem _root_.Topology.IsInducing.preimage_connectedComponentIn {Y : Type*}
   exact ((hf.inseparable_iff.1 (hwz ▸ Inseparable.rfl)).mem_closed_iff
     isClosed_connectedComponent).2 hw
 
-/-- **A complementary component missing the frontier of a neighbourhood is clopen.** Let `K` be a
-closed set lying in the interior of a set `L`. If the component of a point `y ∉ L` in `X \ K`
-misses the frontier of `L`, then it stays outside `L`, so its frontier, which lies in `K`, is empty:
-the component is clopen in `X`. -/
+/-- *A complementary component missing the frontier of a neighbourhood is clopen.* Let {lean}`K` be
+a closed set lying in the interior of a set {lean}`L`. If the component of a point $`y \notin L` in
+$`X \setminus K` misses the frontier of {lean}`L`, then it stays outside {lean}`L`, so its frontier,
+which lies in {lean}`K`, is empty: the component is clopen in {lean}`X`. -/
 theorem isClopen_connectedComponentIn_compl [LocallyConnectedSpace X] {K L : Set X}
     (hK : IsClosed K) (hKL : K ⊆ interior L) {y : X} (hyL : y ∉ L)
     (hfr : ¬(connectedComponentIn Kᶜ y ∩ frontier L).Nonempty) :
@@ -926,10 +945,10 @@ theorem isClopen_connectedComponentIn_compl [LocallyConnectedSpace X] {K L : Set
   rw [closure_compl] at hw'
   exact hw' (hKL hwK)
 
-/-- **An unbounded complementary component crosses the frontier of every compact neighbourhood.**
-In a preconnected, locally connected Hausdorff space, let `L` be a nonempty closed set lying in the
-interior of a compact set `M`. If the component of `x` in `X \ L` has noncompact closure, then it
-meets the frontier of `M`. -/
+/-- *An unbounded complementary component crosses the frontier of every compact neighbourhood.* In a
+preconnected, locally connected Hausdorff space, let {lean}`L` be a nonempty closed set lying in the
+interior of a compact set {lean}`M`. If the component of {lean}`x` in $`X \setminus L` has
+noncompact closure, then it meets the frontier of {lean}`M`. -/
 theorem connectedComponentIn_compl_inter_frontier_nonempty [T2Space X]
     [LocallyConnectedSpace X] [PreconnectedSpace X] {L M : Set X} (hL : IsClosed L)
     (hM : IsCompact M) (hLM : L ⊆ interior M) (hLne : L.Nonempty) {x : X}
@@ -958,9 +977,10 @@ theorem connectedComponentIn_compl_inter_frontier_nonempty [T2Space X]
     have hyC : y ∈ C := hCu ▸ mem_univ y
     exact connectedComponentIn_subset Lᶜ x hyC hy
 
-/-- **Finitely many complementary components cross a compact frontier.** If `K` is a closed set
-lying in the interior of a compact set `L`, there is a finite set `F` such that every component of
-`X \ K` meeting the frontier of `L` is the component of a point of `F`. -/
+/-- *Finitely many complementary components cross a compact frontier.* If {lean}`K` is a closed set
+lying in the interior of a compact set {lean}`L`, there is a finite set $`F` such that every
+component of $`X \setminus K` meeting the frontier of {lean}`L` is the component of a point of $`F`.
+-/
 theorem exists_finset_connectedComponentIn_compl_eq [T2Space X] [LocallyConnectedSpace X]
     {K L : Set X} (hK : IsClosed K) (hL : IsCompact L) (hKL : K ⊆ interior L) :
     ∃ F : Finset X, ∀ y, (connectedComponentIn Kᶜ y ∩ frontier L).Nonempty →
@@ -974,10 +994,11 @@ theorem exists_finset_connectedComponentIn_compl_eq [T2Space X] [LocallyConnecte
   obtain ⟨z, hzF, hwz⟩ := mem_iUnion₂.1 (hcover hwL)
   exact ⟨z, hzF, (connectedComponentIn_eq hwz).trans (connectedComponentIn_eq hwC).symm⟩
 
-/-- **A strict superlevel set cuts out a connected component.** Let `φ` be continuous on `D` and
-never equal to `c` there. A preconnected subset `H ⊆ D` containing every point of `D` where `φ`
-exceeds `c` is the connected component in `D` of any of its points `z` with `c < φ z`: by the
-intermediate value theorem, that component cannot reach a point where `φ` is below `c`. -/
+/-- *A strict superlevel set cuts out a connected component.* Let {lean}`φ` be continuous on
+{lean}`D` and never equal to {lean}`c` there. A preconnected subset $`H \subseteq D` containing
+every point of {lean}`D` where {lean}`φ` exceeds {lean}`c` is the connected component in {lean}`D`
+of any of its points {lean}`z` with {lean}`c < φ z`: by the intermediate value theorem, that
+component cannot reach a point where {lean}`φ` is below {lean}`c`. -/
 theorem connectedComponentIn_eq_of_lt {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] {D H : Set X} {z : X} {φ : X → α} {c : α} (hH : IsPreconnected H)
     (hHD : H ⊆ D) (hz : z ∈ H) (hzc : c < φ z) (hφ : ContinuousOn φ D)
@@ -995,7 +1016,8 @@ theorem connectedComponentIn_eq_of_lt {α : Type*} [LinearOrder α] [Topological
     · exact hqgt
   · exact hH.subset_connectedComponentIn hz hHD
 
-/-- The component of `[a, b]ᶜ` containing a point above `b` is the half-line `(b, ∞)`. -/
+/-- The component of $`[a, b]^c` containing a point above {lean}`b` is the half-line $`(b, \infty)`.
+-/
 theorem connectedComponentIn_compl_Icc_eq_Ioi {α : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] {a b x : α} (hab : a ≤ b)
     (hx : b < x) : connectedComponentIn (Icc a b)ᶜ x = Ioi b := by
@@ -1007,7 +1029,8 @@ theorem connectedComponentIn_compl_Icc_eq_Ioi {α : Type*} [ConditionallyComplet
     (mem_connectedComponentIn fun h => not_lt.2 h.2 hx) ⟨(hya.trans_le hab).le, hx.le⟩)
     ⟨hab, le_rfl⟩
 
-/-- The component of `[a, b]ᶜ` containing a point below `a` is the half-line `(-∞, a)`. -/
+/-- The component of $`[a, b]^c` containing a point below {lean}`a` is the half-line
+$`(-\infty, a)`. -/
 theorem connectedComponentIn_compl_Icc_eq_Iio {α : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] {a b x : α} (hab : a ≤ b)
     (hx : x < a) : connectedComponentIn (Icc a b)ᶜ x = Iio a := by
@@ -1019,10 +1042,11 @@ theorem connectedComponentIn_compl_Icc_eq_Iio {α : Type*} [ConditionallyComplet
     (mem_connectedComponentIn fun h => not_lt.2 h.1 hx) hy ⟨hx.le, (hab.trans_lt hyb).le⟩)
     ⟨le_rfl, hab⟩
 
-/-- **Points outside the set occur arbitrarily close to a component minimum from the left.** In a
-densely ordered conditionally complete linear order, let `a` be the least point of a connected
-component of `S`. If `a` has nontrivial left neighborhoods, that is, if `a` is not the least
-element of the order, then there are points outside `S` arbitrarily close to `a` on the left. -/
+/-- *Points outside the set occur arbitrarily close to a component minimum from the left.* In a
+densely ordered conditionally complete linear order, let {lean}`a` be the least point of a connected
+component of {lean}`S`. If {lean}`a` has nontrivial left neighborhoods, that is, if {lean}`a` is not
+the least element of the order, then there are points outside {lean}`S` arbitrarily close to
+{lean}`a` on the left. -/
 theorem frequently_notMem_nhdsLT_of_isLeast_connectedComponentIn {α : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     {S : Set α} {t a : α} [(𝓝[<] a).NeBot] (ha : IsLeast (connectedComponentIn S t) a) :
@@ -1040,9 +1064,9 @@ theorem frequently_notMem_nhdsLT_of_isLeast_connectedComponentIn {α : Type*}
   obtain ⟨m, hbm, hma⟩ := exists_between hb
   exact (ha.2 (hIoc ⟨hbm, hma.le⟩)).not_gt hma
 
-/-- In a preconnected space, let `t` and `t'` be closed sets covering the complement of a set `U`
-whose frontier is nonempty, and disjoint on `Uᶜ`. If `t'` misses the frontier of `U`, then it
-misses `Uᶜ`. -/
+/-- In a preconnected space, let {lean}`t` and {lean}`t'` be closed sets covering the complement of
+a set {lean}`U` whose frontier is nonempty, and disjoint on $`U^c`. If {lean}`t'` misses the
+frontier of {lean}`U`, then it misses $`U^c`. -/
 private theorem compl_inter_eq_empty_of_frontier_inter_eq_empty [PreconnectedSpace X] {U : Set X}
     {p : X} (hp : p ∈ frontier U) {t t' : Set X} (ht : IsClosed t) (ht' : IsClosed t')
     (hcov : Uᶜ ⊆ t ∪ t') (hdisj : Uᶜ ∩ (t ∩ t') = ∅) (hft' : frontier U ∩ t' = ∅) :
@@ -1069,10 +1093,12 @@ private theorem compl_inter_eq_empty_of_frontier_inter_eq_empty [PreconnectedSpa
   have huniv := hclo.eq_univ (ne_empty_iff_nonempty.1 hne)
   exact (eq_empty_iff_forall_notMem.1 hft') p ⟨hp, (huniv ▸ mem_univ p : p ∈ Uᶜ ∩ t').2⟩
 
-/-- **An open set with preconnected frontier has preconnected complement**, in a preconnected
+/-- *An open set with preconnected frontier has preconnected complement*, in a preconnected
 space.
 
-Openness is needed: in `ℝ` the frontier of `{0}` is `{0}`, while `{0}ᶜ` is disconnected. -/
+Openness is needed: in $`\mathbb{R}` the frontier of $`\{0\}` is $`\{0\}`, while $`\{0\}^c` is
+disconnected.
+-/
 theorem isPreconnected_compl_of_isPreconnected_frontier [PreconnectedSpace X] {U : Set X}
     (hU : IsOpen U) (hf : IsPreconnected (frontier U)) : IsPreconnected Uᶜ := by
   rcases (frontier U).eq_empty_or_nonempty with h | ⟨p, hp⟩
@@ -1094,9 +1120,10 @@ theorem isPreconnected_compl_of_isPreconnected_frontier [PreconnectedSpace X] {U
   · exact (eq_empty_iff_forall_notMem.1 (compl_inter_eq_empty_of_frontier_inter_eq_empty hp
       ht ht' hcov hdisj (not_nonempty_iff_eq_empty.1 hft'))) b ⟨hbU, hbt'⟩
 
-/-- Let `s` be a closed set and, for each `x ∈ s`, let `V x` be a neighbourhood of `x` whose
-punctured version `V x \ {x}` avoids `s`. Removing `s` from an open set `w` and adjoining the
-points `x ∈ s` with `V x \ {x} ⊆ w` gives an open set. -/
+/-- Let {lean}`s` be a closed set and, for each $`x \in s`, let $`V(x)` be a neighbourhood of $`x`
+whose punctured version $`V(x) \setminus \{x\}` avoids {lean}`s`. Removing {lean}`s` from an open
+set {lean}`w` and adjoining the points $`x \in s` with $`V(x) \setminus \{x\} \subseteq w` gives an
+open set. -/
 private theorem isOpen_sdiff_union_setOf {s : Set X} (hs : IsClosed s) {V : X → Set X}
     (hVn : ∀ x ∈ s, V x ∈ 𝓝 x) (hVs : ∀ x ∈ s, V x \ {x} ⊆ sᶜ) {w : Set X} (hw : IsOpen w) :
     IsOpen (w \ s ∪ {x | x ∈ s ∧ V x \ {x} ⊆ w}) := by
@@ -1108,10 +1135,10 @@ private theorem isOpen_sdiff_union_setOf {s : Set X} (hs : IsClosed s) {V : X �
     · exact Or.inr ⟨hys, hyw⟩
     · exact Or.inl ⟨hyw ⟨hz, hzy⟩, hVs y hys ⟨hz, hzy⟩⟩
 
-/-- **Removing a closed discrete set keeps a space preconnected**, provided each removed point
+/-- *Removing a closed discrete set keeps a space preconnected*, provided each removed point
 has arbitrarily small neighbourhoods whose punctured versions are connected.
 
-The hypothesis on the punctured neighbourhoods is what fails in `ℝ`, where removing `0`
+The hypothesis on the punctured neighbourhoods is what fails in $`\mathbb{R}`, where removing $`0`
 disconnects the line. -/
 theorem isPreconnected_compl_of_isDiscrete [PreconnectedSpace X] {s : Set X} (hs : IsClosed s)
     (hd : IsDiscrete s) (h : ∀ x ∈ s, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x})) :
@@ -1153,8 +1180,9 @@ theorem isPreconnected_compl_of_isDiscrete [PreconnectedSpace X] {s : Set X} (hs
   · exact Or.inl fun y hy ↦ ((h (mem_univ y)).resolve_right fun h' ↦ hy h'.1).1
   · exact Or.inr fun y hy ↦ ((h (mem_univ y)).resolve_right fun h' ↦ hy h'.1).1
 
-/-- **Removing a relatively closed discrete set keeps a set preconnected**, provided each removed
-point of `U` has arbitrarily small neighbourhoods in `U` whose punctured versions are connected. -/
+/-- *Removing a relatively closed discrete set keeps a set preconnected*, provided each removed
+point of {lean}`U` has arbitrarily small neighbourhoods in {lean}`U` whose punctured versions are
+connected. -/
 theorem _root_.IsPreconnected.sdiff_of_isDiscrete {U s : Set X} (hUc : IsPreconnected U)
     (hs : IsClosed (Subtype.val ⁻¹' s : Set U)) (hd : IsDiscrete (Subtype.val ⁻¹' s : Set U))
     (h : ∀ x : U, x.val ∈ s → ∀ W ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ W ∧ IsConnected (V \ {x})) :
@@ -1208,12 +1236,12 @@ instance instLocallyPathConnectedSpaceConnectedComponentsFiber [LocallyPathConne
   rw [connectedComponents_preimage_singleton, ← pathComponent_eq_connectedComponent]
   infer_instance
 
-/-- **A space whose connected components form a discrete space is the disjoint union of its
-connected components.** This applies to locally connected spaces and to spaces with finitely many
+/-- *A space whose connected components form a discrete space is the disjoint union of its
+connected components.* This applies to locally connected spaces and to spaces with finitely many
 connected components.
 
-The summand indexed by `C : ConnectedComponents X` is the fibre of the canonical quotient map
-over `C`, so this decomposition does not require choosing representatives. -/
+The summand indexed by $`C` in {lean}`ConnectedComponents X` is the fibre of the canonical quotient
+map over $`C`, so this decomposition does not require choosing representatives. -/
 noncomputable def connectedComponentsSigmaHomeomorph [DiscreteTopology (ConnectedComponents X)] :
     (Σ C : ConnectedComponents X, (ConnectedComponents.mk ⁻¹' {C} : Set X)) ≃ₜ X := by
   let e : (Σ C : ConnectedComponents X, (ConnectedComponents.mk ⁻¹' {C} : Set X)) ≃ X :=
@@ -1288,9 +1316,9 @@ theorem natCard_connectedComponents_eq_of_iUnion_eq_univ {ι : Type*} [Finite ι
   exact Nat.card_congr ((ConnectedComponents.equivOfIsClopen hclopen hdisj hunion).trans
     (Equiv.sigmaUnique ι _))
 
-/-- If a set `s` has exactly two connected components and is the union of two disjoint nonempty
-open sets `u` and `v`, then `u` is one of these components: it is the connected component in `s`
-of each of its points. -/
+/-- If a set {lean}`s` has exactly two connected components and is the union of two disjoint
+nonempty open sets {lean}`u` and {lean}`v`, then {lean}`u` is one of these components: it is the
+connected component in {lean}`s` of each of its points. -/
 theorem connectedComponentIn_eq_of_natCard_eq_two {s u v : Set X}
     (hs : Nat.card (ConnectedComponents s) = 2) (hu : IsOpen u) (hv : IsOpen v)
     (huv : Disjoint u v) (hsuv : u ∪ v = s) (hv' : v.Nonempty) {x : X} (hx : x ∈ u) :
@@ -1315,8 +1343,8 @@ theorem connectedComponentIn_eq_of_natCard_eq_two {s u v : Set X}
   rw [ConnectedComponents.coe_eq_coe_iff_connectedComponentIn_eq] at hzx
   exact hzx ▸ mem_connectedComponentIn hzs
 
-/-- A preconnected open set `u`, disjoint from an open set `v`, is a connected component of
-`u ∪ v`: it is the component in `u ∪ v` of each of its points. -/
+/-- A preconnected open set {lean}`u`, disjoint from an open set {lean}`v`, is a connected component
+of $`u \cup v`: it is the component in $`u \cup v` of each of its points. -/
 theorem _root_.IsPreconnected.connectedComponentIn_union_eq_left {u v : Set X}
     (hu' : IsPreconnected u) (hu : IsOpen u) (hv : IsOpen v) (huv : Disjoint u v) {x : X}
     (hx : x ∈ u) : connectedComponentIn (u ∪ v) x = u :=
@@ -1324,8 +1352,8 @@ theorem _root_.IsPreconnected.connectedComponentIn_union_eq_left {u v : Set X}
       (connectedComponentIn_subset _ x) ⟨x, mem_connectedComponentIn (Or.inl hx), hx⟩).antisymm
     (hu'.subset_connectedComponentIn hx subset_union_left)
 
-/-- A preconnected member `U k` of a pairwise disjoint family of open sets is a connected component
-of their union: it is the component in `⋃ i, U i` of each of its points. -/
+/-- A preconnected member {lean}`U k` of a pairwise disjoint family of open sets is a connected
+component of their union: it is the component in {lean}`⋃ i, U i` of each of its points. -/
 theorem _root_.IsPreconnected.connectedComponentIn_iUnion_eq {ι : Type*} {U : ι → Set X} {k : ι}
     (hk : IsPreconnected (U k)) (hU : ∀ i, IsOpen (U i)) (hdisj : Pairwise (Disjoint on U))
     {x : X} (hx : x ∈ U k) : connectedComponentIn (⋃ i, U i) x = U k :=
@@ -1340,11 +1368,12 @@ variable {ι : Type*} {s : Set X} {U : ι → Set X} (hopen : ∀ i, IsOpen (U i
   (hdisj : Pairwise (Disjoint on U)) (hunion : ⋃ i, U i = s) (hconn : ∀ i, IsConnected (U i))
 
 include hopen hdisj hunion hconn in
-/-- **The components of a disjoint union of open connected sets.** If `s` is the union of a
-pairwise disjoint family `U` of open connected sets, then the connected components of `s` are
-indexed by `U`: the component of `i` has the carrier `U i`
-(`ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply`). This is
-`ConnectedComponents.equivOfIsClopenOfIsConnected` for the traces of the `U i` on `s`. -/
+/-- *The components of a disjoint union of open connected sets.* If {lean}`s` is the union of a
+pairwise disjoint family {lean}`U` of open connected sets, then the connected components of
+{lean}`s` are indexed by {lean}`U`: the component of $`i` has the carrier $`U(i)`
+({forward}`ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply`). This is
+{name}`ConnectedComponents.equivOfIsClopenOfIsConnected` for the traces of the $`U(i)` on {lean}`s`.
+-/
 noncomputable def _root_.ConnectedComponents.equivOfIsOpenOfIsConnected :
     ConnectedComponents s ≃ ι :=
   have hsub (i : ι) : U i ⊆ s := hunion ▸ subset_iUnion U i
@@ -1367,14 +1396,14 @@ noncomputable def _root_.ConnectedComponents.equivOfIsOpenOfIsConnected :
       rw [Subtype.image_preimage_coe, inter_eq_right.2 (hsub i)]
       exact (hconn i).isPreconnected
 
-/-- A point of `U i` lies in the connected component of `s` indexed by `i`. -/
+/-- A point of {lean}`U i` lies in the connected component of {lean}`s` indexed by {lean}`i`. -/
 theorem _root_.ConnectedComponents.equivOfIsOpenOfIsConnected_mk {i : ι} (x : s)
     (hx : (x : X) ∈ U i) :
     ConnectedComponents.equivOfIsOpenOfIsConnected hopen hdisj hunion hconn (.mk x) = i := by
   rw [ConnectedComponents.equivOfIsOpenOfIsConnected]
   exact ConnectedComponents.equivOfIsClopenOfIsConnected_mk _ _ _ _ x hx
 
-/-- The connected component of `s` indexed by `i` is `U i`. -/
+/-- The connected component of {lean}`s` indexed by {lean}`i` is {lean}`U i`. -/
 @[simp]
 theorem _root_.ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_apply (i : ι) :
     ((ConnectedComponents.equivOfIsOpenOfIsConnected hopen hdisj hunion hconn).symm i).carrierIn =
@@ -1387,8 +1416,8 @@ theorem _root_.ConnectedComponents.carrierIn_equivOfIsOpenOfIsConnected_symm_app
 
 end DisjointOpenCover
 
-/-- The distinct nonempty components meeting `U`, viewed as sets, are exactly the components
-of points in `s ∩ U`. -/
+/-- The distinct nonempty components meeting {lean}`U`, viewed as sets, are exactly the components
+of points in $`s \cap U`. -/
 @[simp]
 theorem image_val_setOf_connectedComponentIn_inter_nonempty (s U : Set X) :
     Subtype.val '' {C : connectedComponentIn s '' s | ((C : Set X) ∩ U).Nonempty} =
@@ -1403,8 +1432,8 @@ theorem image_val_setOf_connectedComponentIn_inter_nonempty (s U : Set X) :
     exact ⟨⟨connectedComponentIn s y, y, hys, rfl⟩,
       ⟨y, mem_connectedComponentIn hys, hyU⟩, rfl⟩
 
-/-- Finiteness of the distinct component indices meeting `U` is equivalent to finiteness of
-the components of points in `s ∩ U`. -/
+/-- Finiteness of the distinct component indices meeting {lean}`U` is equivalent to finiteness of
+the components of points in $`s \cap U`. -/
 @[simp]
 theorem finite_setOf_connectedComponentIn_inter_nonempty_iff {s U : Set X} :
     {C : connectedComponentIn s '' s | ((C : Set X) ∩ U).Nonempty}.Finite ↔
@@ -1412,16 +1441,16 @@ theorem finite_setOf_connectedComponentIn_inter_nonempty_iff {s U : Set X} :
   rw [← image_val_setOf_connectedComponentIn_inter_nonempty,
     finite_image_iff Subtype.val_injective.injOn]
 
-/-- The family of distinct nonempty connected components of a set `s` is locally finite in the
+/-- The family of distinct nonempty connected components of a set {lean}`s` is locally finite in the
 ambient space if and only if every point has a neighborhood meeting only finitely many components
-of `s`. -/
+of {lean}`s`. -/
 theorem locallyFinite_connectedComponentIn_iff {s : Set X} :
     LocallyFinite (fun C : (connectedComponentIn s '' s) ↦ (C : Set X)) ↔
       ∀ x, ∃ U ∈ 𝓝 x, (connectedComponentIn s '' (s ∩ U)).Finite := by
   simp only [LocallyFinite, finite_setOf_connectedComponentIn_inter_nonempty_iff]
 
-/-- If the distinct nonempty connected components of `s` form a locally finite family, then only
-finitely many of them meet any compact set `K`. -/
+/-- If the distinct nonempty connected components of {lean}`s` form a locally finite family, then
+only finitely many of them meet any compact set {lean}`K`. -/
 theorem _root_.LocallyFinite.finite_image_connectedComponentIn_of_isCompact {s K : Set X}
     (hlf : LocallyFinite (fun C : (connectedComponentIn s '' s) ↦ (C : Set X)))
     (hK : IsCompact K) :
@@ -1429,8 +1458,9 @@ theorem _root_.LocallyFinite.finite_image_connectedComponentIn_of_isCompact {s K
   simpa only [finite_setOf_connectedComponentIn_inter_nonempty_iff] using
     hlf.finite_nonempty_inter_compact hK
 
-/-- If `U` is a neighborhood of `x ∈ s` such that `s ∩ U` has only finitely many connected
-components, then the connected component of `x` in `s ∩ U` belongs to `𝓝[s] x`. -/
+/-- If {lean}`U` is a neighborhood of $`x \in s` such that $`s \cap U` has only finitely many
+connected components, then the connected component of {lean}`x` in $`s \cap U` belongs to
+$`\mathcal{N}[s] x`. -/
 theorem _root_.Set.Finite.connectedComponentIn_inter_mem_nhdsWithin {s U : Set X}
     (hfin : (connectedComponentIn (s ∩ U) '' (s ∩ U)).Finite) {x : X} (hx : x ∈ s)
     (hU : U ∈ 𝓝 x) :
@@ -1445,8 +1475,8 @@ theorem _root_.Set.Finite.connectedComponentIn_inter_mem_nhdsWithin {s U : Set X
   rw [hCeq]
   exact inter_mem_nhdsWithin s (Filter.inter_mem hU (hOo.mem_nhds (hCeq ▸ hxC).2.2))
 
-/-- If `s ∩ U` has finitely many connected components for an open set `U`, then every connected
-component of `s ∩ U` is relatively open in `s`. -/
+/-- If $`s \cap U` has finitely many connected components for an open set {lean}`U`, then every
+connected component of $`s \cap U` is relatively open in {lean}`s`. -/
 theorem _root_.Set.Finite.isOpen_preimage_connectedComponentIn_inter {s U : Set X}
     (hfin : (connectedComponentIn (s ∩ U) '' (s ∩ U)).Finite) (hUo : IsOpen U) (x : X) :
     IsOpen ((Subtype.val : s → X) ⁻¹' connectedComponentIn (s ∩ U) x) := by

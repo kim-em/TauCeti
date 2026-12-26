@@ -9,34 +9,45 @@ public import TauCeti.Algebra.HopfAlgebra.WeilRestriction
 public import TauCeti.Topology.Algebra.PointTopology.Group
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import TauCeti.Topology.Algebra.Module.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point topology and Weil restriction
 
-For a finite projective `A`-algebra `B` and an arbitrary `B`-algebra `C`, the Weil
-restriction adjunction is a homeomorphism on `T`-points when `T` is a topological commutative
-`A`-algebra and `B ⊗[A] T` carries its `T`-module topology (`homHomeomorph`).
+For a finite projective $`A`-algebra $`B` and an arbitrary $`B`-algebra $`C`, the Weil restriction
+adjunction is a homeomorphism on $`T`-points when $`T` is a topological commutative $`A`-algebra and
+$`B \otimes_{A} T` carries its $`T`-module topology
+({forward (full := TauCeti.Algebra.WeilRestriction.homHomeomorph)}`homHomeomorph`).
 
-For a topological ring `A` and `B` with its `A`-module topology, `basePointsHomeomorph` specializes
-this to a homeomorphism between `A`-points of the Weil restriction and `B`-points of `C`.
-This identifies rational point topologies under restriction of scalars, for example for finite
+For a topological ring $`A` and $`B` with its $`A`-module topology,
+{forward (full := TauCeti.Algebra.WeilRestriction.basePointsHomeomorph)}`basePointsHomeomorph`
+specializes this to a homeomorphism between $`A`-points of the Weil restriction and $`B`-points of
+$`C`. This identifies rational point topologies under restriction of scalars, for example for finite
 extensions of local fields and for the real points of the Deligne torus.
 
-When `H` is a commutative `B`-bialgebra (or Hopf algebra), these homeomorphisms
-upgrade to topological multiplicative equivalences of convolution monoids (or topological groups)
-`pointsContinuousMulEquiv` and `basePointsContinuousMulEquiv`. Given a continuous scalar-extension
-equivalence `T ⊗[A] B ≃A[T] S` sending `1 ⊗ b` to `algebraMap B S b`,
-`pointsContinuousMulEquivOfBaseChange` combines `pointsContinuousMulEquiv` with the continuous
-factor swap `ContinuousAlgEquiv.ofCommRight` to identify `(Res_{B/A} G)(T)` with `G(S)` as
-topological monoids (or topological groups).
+When $`H` is a commutative $`B`-bialgebra (or Hopf algebra), these homeomorphisms upgrade to
+topological multiplicative equivalences of convolution monoids (or topological groups)
+{forward (full := TauCeti.Algebra.WeilRestriction.pointsContinuousMulEquiv)}`pointsContinuousMulEquiv`
+and
+{forward (full := TauCeti.Algebra.WeilRestriction.basePointsContinuousMulEquiv)}`basePointsContinuousMulEquiv`.
+Given a continuous scalar-extension equivalence $`T \otimes_{A} B \simeq S` of topological
+$`T`-algebras ({name}`ContinuousAlgEquiv`) sending $`1 \otimes b` to
+$`\operatorname{algebraMap}_{B, S}(b)`,
+{forward (full := TauCeti.Algebra.WeilRestriction.pointsContinuousMulEquivOfBaseChange)}`pointsContinuousMulEquivOfBaseChange`
+combines
+{forward (full := TauCeti.Algebra.WeilRestriction.pointsContinuousMulEquiv)}`pointsContinuousMulEquiv`
+with the continuous factor swap {name}`ContinuousAlgEquiv.ofCommRight` to identify
+$`(\operatorname{Res}_{B/A} G)(T)` with $`G(S)` as topological monoids (or topological groups).
 
-The comparison uses `TauCeti.Algebra.WeilRestriction.homEquiv` and the right tensor unitor.
+The comparison uses {name}`TauCeti.Algebra.WeilRestriction.homEquiv` and the right tensor unitor.
 The inverse is continuous because the linear coefficients of the universal point generate the
 Weil restriction. No basis, Hausdorff assumption, or field hypothesis is needed.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Exercise 2.4, p. 3.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Exercise 2.4, p. 3.
 -/
 
 public noncomputable section
@@ -59,7 +70,8 @@ variable (T : Type*) [CommRing T] [Algebra A T] [TopologicalSpace T] [IsTopologi
   [TopologicalSpace (B ⊗[A] T)] [IsModuleTopology T (B ⊗[A] T)]
 
 /-- The Weil restriction adjunction is a homeomorphism on points over any topological
-`A`-algebra `T` when the tensor product has its `T`-module topology (acting on the right factor). -/
+{lean}`A`-algebra {lean}`T` when the tensor product has its {lean}`T`-module topology (acting on the
+right factor). -/
 def homHomeomorph : (WeilRestriction A B C →ₐ[A] T) ≃ₜ (C →ₐ[B] B ⊗[A] T) where
   toEquiv := homEquiv A B C T
   continuous_toFun := by
@@ -115,8 +127,9 @@ end General
 variable [TopologicalSpace A] [IsTopologicalRing A]
   [TopologicalSpace B] [IsModuleTopology A B]
 
-/-- Restriction of scalars identifies `A`-points of the Weil restriction with `B`-points,
-homeomorphically when `B` carries its finite projective `A`-module topology. -/
+/-- Restriction of scalars identifies {lean}`A`-points of the Weil restriction with
+{lean}`B`-points, homeomorphically when {lean}`B` carries its finite projective {lean}`A`-module
+topology. -/
 def basePointsHomeomorph : (WeilRestriction A B C →ₐ[A] A) ≃ₜ (C →ₐ[B] B) := by
   letI : TopologicalSpace (B ⊗[A] A) := moduleTopology A (B ⊗[A] A)
   letI : IsModuleTopology A (B ⊗[A] A) := ⟨rfl⟩
@@ -190,10 +203,10 @@ variable (A B H T : Type*) [CommRing A] [CommRing B] [CommRing H] [CommRing T]
   [Algebra A T] [TopologicalSpace T] [IsTopologicalRing T]
   [TopologicalSpace (B ⊗[A] T)] [IsModuleTopology T (B ⊗[A] T)]
 
-/-- **The Weil restriction adjunction as a topological multiplicative equivalence.** When `H` is a
-commutative `B`-bialgebra and `B ⊗[A] T` carries its right `T`-module topology,
-`WeilRestriction.pointsMulEquiv` is a topological multiplicative equivalence (hence a topological
-group isomorphism when `H` is a Hopf algebra). -/
+/-- *The Weil restriction adjunction as a topological multiplicative equivalence.* When {lean}`H` is
+a commutative {lean}`B`-bialgebra and $`B \otimes_{A} T` carries its right {lean}`T`-module
+topology, {name}`WeilRestriction.pointsMulEquiv` is a topological multiplicative equivalence (hence
+a topological group isomorphism when {lean}`H` is a Hopf algebra). -/
 def pointsContinuousMulEquiv :
     WithConv (WeilRestriction A B H →ₐ[A] T) ≃ₜ* WithConv (H →ₐ[B] B ⊗[A] T) where
   toMulEquiv := pointsMulEquiv A B H T
@@ -210,20 +223,21 @@ def pointsContinuousMulEquiv :
 
 variable {A B H T}
 
-/-- Forgetting continuity from `pointsContinuousMulEquiv` recovers `pointsMulEquiv`. -/
+/-- Forgetting continuity from {name}`pointsContinuousMulEquiv` recovers {name}`pointsMulEquiv`. -/
 @[simp]
 theorem toMulEquiv_pointsContinuousMulEquiv :
     (pointsContinuousMulEquiv A B H T :
         WithConv (WeilRestriction A B H →ₐ[A] T) ≃* WithConv (H →ₐ[B] B ⊗[A] T)) =
       pointsMulEquiv A B H T := (rfl)
 
-/-- Evaluating `pointsContinuousMulEquiv` applies `homEquiv`. -/
+/-- Evaluating {name}`pointsContinuousMulEquiv` applies {name}`homEquiv`. -/
 @[simp]
 theorem pointsContinuousMulEquiv_apply (f : WithConv (WeilRestriction A B H →ₐ[A] T)) :
     (pointsContinuousMulEquiv A B H T f).ofConv = homEquiv A B H T f.ofConv :=
   pointsMulEquiv_apply f
 
-/-- Evaluating the inverse of `pointsContinuousMulEquiv` applies `(homEquiv A B H T).symm`. -/
+/-- Evaluating the inverse of {name}`pointsContinuousMulEquiv` applies
+{lean}`(homEquiv A B H T).symm`. -/
 @[simp]
 theorem pointsContinuousMulEquiv_symm_apply (g : WithConv (H →ₐ[B] B ⊗[A] T)) :
     ((pointsContinuousMulEquiv A B H T).symm g).ofConv = (homEquiv A B H T).symm g.ofConv :=
@@ -237,9 +251,10 @@ variable (A B H : Type*) [CommRing A] [CommRing B] [CommRing H]
   [Algebra A B] [Module.Finite A B] [Module.Projective A B] [Bialgebra B H]
   [TopologicalSpace A] [IsTopologicalRing A] [TopologicalSpace B] [IsModuleTopology A B]
 
-/-- **Rational points of the Weil restriction as a topological monoid or group.** When `B` carries
-its `A`-module topology, `WeilRestriction.basePointsMulEquiv` is a topological multiplicative
-equivalence `WithConv (WeilRestriction A B H →ₐ[A] A) ≃ₜ* WithConv (H →ₐ[B] B)`. -/
+/-- *Rational points of the Weil restriction as a topological monoid or group.* When {lean}`B`
+carries its {lean}`A`-module topology, {name}`WeilRestriction.basePointsMulEquiv` is a topological
+multiplicative equivalence
+{lean}`WithConv (WeilRestriction A B H →ₐ[A] A) ≃ₜ* WithConv (H →ₐ[B] B)`. -/
 def basePointsContinuousMulEquiv :
     WithConv (WeilRestriction A B H →ₐ[A] A) ≃ₜ* WithConv (H →ₐ[B] B) where
   toMulEquiv := basePointsMulEquiv A B H
@@ -262,23 +277,24 @@ def basePointsContinuousMulEquiv :
 
 variable {A B H}
 
-/-- Forgetting continuity from `basePointsContinuousMulEquiv` recovers `basePointsMulEquiv`. -/
+/-- Forgetting continuity from {name}`basePointsContinuousMulEquiv` recovers
+{name}`basePointsMulEquiv`. -/
 @[simp]
 theorem toMulEquiv_basePointsContinuousMulEquiv :
     (basePointsContinuousMulEquiv A B H :
         WithConv (WeilRestriction A B H →ₐ[A] A) ≃* WithConv (H →ₐ[B] B)) =
       basePointsMulEquiv A B H := (rfl)
 
-/-- Evaluating `basePointsContinuousMulEquiv` applies `pointsMulEquiv` followed by the right tensor
-unitor. -/
+/-- Evaluating {name}`basePointsContinuousMulEquiv` applies {name}`pointsMulEquiv` followed by the
+right tensor unitor. -/
 @[simp]
 theorem basePointsContinuousMulEquiv_apply (f : WithConv (WeilRestriction A B H →ₐ[A] A)) (h : H) :
     (basePointsContinuousMulEquiv A B H f).ofConv h =
       Algebra.TensorProduct.rid A B B ((pointsMulEquiv A B H A f).ofConv h) :=
   basePointsMulEquiv_apply f h
 
-/-- Applying `WeilRestriction.pointsMulEquiv` to the inverse of `basePointsContinuousMulEquiv`
-post-composes with the inverse right tensor unitor. -/
+/-- Applying {name}`WeilRestriction.pointsMulEquiv` to the inverse of
+{name}`basePointsContinuousMulEquiv` post-composes with the inverse right tensor unitor. -/
 @[simp]
 theorem pointsMulEquiv_basePointsContinuousMulEquiv_symm (g : WithConv (H →ₐ[B] B)) :
     pointsMulEquiv A B H A ((basePointsContinuousMulEquiv A B H).symm g) =
@@ -299,10 +315,11 @@ variable {T S : Type*} [CommRing T] [CommRing S] [Algebra A T] [Algebra B S] [Al
   [TopologicalSpace T] [IsTopologicalRing T] [TopologicalSpace S]
   [TopologicalSpace (T ⊗[A] B)] [IsModuleTopology T (T ⊗[A] B)]
 
-/-- **Topological points of a Weil restriction along a scalar-extension equivalence.** Given a
-continuous `T`-algebra equivalence `e : T ⊗[A] B ≃A[T] S` sending `1 ⊗ b` to `algebraMap B S b`
-for the `T`-module topology on `T ⊗[A] B`, `WeilRestriction.pointsMulEquivOfBaseChange` is a
-topological multiplicative equivalence `(Res_{B/A} G)(T) ≃ₜ* G(S)`. -/
+/-- *Topological points of a Weil restriction along a scalar-extension equivalence.* Given a
+continuous {lean}`T`-algebra equivalence {lean}`e : T ⊗[A] B ≃A[T] S` sending $`1 \otimes b` to
+$`\operatorname{algebraMap}_{B, S}(b)` for the {lean}`T`-module topology on $`T \otimes_{A} B`,
+{name}`WeilRestriction.pointsMulEquivOfBaseChange` is a topological multiplicative equivalence
+$`(\operatorname{Res}_{B/A} G)(T) \simeq_{t*} G(S)`. -/
 def pointsContinuousMulEquivOfBaseChange (e : T ⊗[A] B ≃A[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) :
     WithConv (WeilRestriction A B H →ₐ[A] T) ≃ₜ* WithConv (H →ₐ[B] S) :=
@@ -322,8 +339,8 @@ def pointsContinuousMulEquivOfBaseChange (e : T ⊗[A] B ≃A[T] S)
 
 variable {A B H}
 
-/-- Forgetting continuity from `pointsContinuousMulEquivOfBaseChange` recovers
-`pointsMulEquivOfBaseChange`. -/
+/-- Forgetting continuity from {name}`pointsContinuousMulEquivOfBaseChange` recovers
+{name}`pointsMulEquivOfBaseChange`. -/
 @[simp]
 theorem toMulEquiv_pointsContinuousMulEquivOfBaseChange (e : T ⊗[A] B ≃A[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) :
@@ -331,8 +348,8 @@ theorem toMulEquiv_pointsContinuousMulEquivOfBaseChange (e : T ⊗[A] B ≃A[T] 
         WithConv (WeilRestriction A B H →ₐ[A] T) ≃* WithConv (H →ₐ[B] S)) =
       pointsMulEquivOfBaseChange A B H e.toAlgEquiv he := (rfl)
 
-/-- Evaluating `pointsContinuousMulEquivOfBaseChange` swaps the tensor factors of `pointsMulEquiv`
-and applies `e`. -/
+/-- Evaluating {name}`pointsContinuousMulEquivOfBaseChange` swaps the tensor factors of
+{name}`pointsMulEquiv` and applies {lean}`e`. -/
 @[simp]
 theorem pointsContinuousMulEquivOfBaseChange_apply (e : T ⊗[A] B ≃A[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b)
@@ -341,9 +358,9 @@ theorem pointsContinuousMulEquivOfBaseChange_apply (e : T ⊗[A] B ≃A[T] S)
       e (Algebra.TensorProduct.comm A B T ((pointsMulEquiv A B H T x).ofConv h)) :=
   pointsMulEquivOfBaseChange_apply e.toAlgEquiv he x h
 
-/-- Applying `WeilRestriction.pointsMulEquiv` to the inverse of
-`pointsContinuousMulEquivOfBaseChange` post-composes with the inverse of
-`AlgEquiv.ofCommRight`. -/
+/-- Applying {name}`WeilRestriction.pointsMulEquiv` to the inverse of
+{name}`pointsContinuousMulEquivOfBaseChange` post-composes with the inverse of
+{name}`AlgEquiv.ofCommRight`. -/
 @[simp]
 theorem pointsMulEquiv_pointsContinuousMulEquivOfBaseChange_symm (e : T ⊗[A] B ≃A[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b) (y : WithConv (H →ₐ[B] S)) :
@@ -351,9 +368,9 @@ theorem pointsMulEquiv_pointsContinuousMulEquivOfBaseChange_symm (e : T ⊗[A] B
       AlgHom.mapValue (e.toAlgEquiv.ofCommRight he).symm.toAlgHom y :=
   pointsMulEquiv_pointsMulEquivOfBaseChange_symm e.toAlgEquiv he y
 
-/-- **Rational diagonal compatibility.** Under `pointsContinuousMulEquivOfBaseChange`, the image
-of an `A`-point of `Res_{B/A} G` along `A → T` corresponds to the image along `B → S` of the
-associated `B`-point under `basePointsMulEquiv`. -/
+/-- *Rational diagonal compatibility.* Under {name}`pointsContinuousMulEquivOfBaseChange`, the image
+of an {lean}`A`-point of $`\operatorname{Res}_{B/A} G` along $`A \to T` corresponds to the image
+along $`B \to S` of the associated {lean}`B`-point under {name}`basePointsMulEquiv`. -/
 theorem pointsContinuousMulEquivOfBaseChange_mapValue_ofId (e : T ⊗[A] B ≃A[T] S)
     (he : ∀ b : B, e (1 ⊗ₜ[A] b) = algebraMap B S b)
     (x : WithConv (WeilRestriction A B H →ₐ[A] A)) :
@@ -361,9 +378,10 @@ theorem pointsContinuousMulEquivOfBaseChange_mapValue_ofId (e : T ⊗[A] B ≃A[
       AlgHom.mapValue (Algebra.ofId B S) (basePointsMulEquiv A B H x) :=
   pointsMulEquivOfBaseChange_mapValue_ofId e.toAlgEquiv he x
 
-/-- **Compatibility with coefficient homomorphisms.** If `pT : T →ₐ[A] T'` and `pS : S →ₐ[B] S'`
-intertwine two continuous base-change equivalences `e` and `e'` on pure tensors, then
-`pointsContinuousMulEquivOfBaseChange` intertwines `AlgHom.mapValue pT` and `AlgHom.mapValue pS`. -/
+/-- *Compatibility with coefficient homomorphisms.* If {lean}`pT : T →ₐ[A] T'` and
+{lean}`pS : S →ₐ[B] S'` intertwine two continuous base-change equivalences {lean}`e` and {lean}`e'`
+on pure tensors, then {name}`pointsContinuousMulEquivOfBaseChange` intertwines
+{name}`AlgHom.mapValue` applied to {lean}`pT` and {name}`AlgHom.mapValue` applied to {lean}`pS`. -/
 theorem pointsContinuousMulEquivOfBaseChange_mapValue {T' S' : Type*} [CommRing T'] [CommRing S']
     [Algebra A T'] [Algebra B S'] [Algebra T' S']
     [TopologicalSpace T'] [IsTopologicalRing T'] [TopologicalSpace S']
@@ -379,8 +397,8 @@ theorem pointsContinuousMulEquivOfBaseChange_mapValue {T' S' : Type*} [CommRing 
 
 end Single
 
-/-- **Naturality in bialgebra morphisms.** `pointsContinuousMulEquivOfBaseChange` commutes with
-morphisms `φ : H₁ →ₐc[B] H₂` of coordinate bialgebras. -/
+/-- *Naturality in bialgebra morphisms.* {name}`pointsContinuousMulEquivOfBaseChange` commutes with
+morphisms {lean}`φ : H₁ →ₐc[B] H₂` of coordinate bialgebras. -/
 theorem pointsContinuousMulEquivOfBaseChange_mapDomain_mapBialgHom {A B H₁ H₂ T S : Type*}
     [CommRing A] [CommRing B] [CommRing H₁] [CommRing H₂] [CommRing T] [CommRing S]
     [Algebra A B] [Module.Finite A B] [Module.Projective A B]
@@ -394,11 +412,12 @@ theorem pointsContinuousMulEquivOfBaseChange_mapDomain_mapBialgHom {A B H₁ H�
       BialgHom.mapDomain φ (pointsContinuousMulEquivOfBaseChange A B H₂ e he x) :=
   pointsMulEquivOfBaseChange_mapDomain_mapBialgHom e.toAlgEquiv he φ x
 
-/-- **Tower compatibility of `pointsContinuousMulEquivOfBaseChange`.** In a tower `A → B → C`
-of finite projective algebras, if `e₁₃ : T ⊗[A] C ≃A[T] S₂` factors through
-`e₁₂ : T ⊗[A] B ≃A[T] S₁` and `e₂₃ : S₁ ⊗[B] C ≃A[S₁] S₂` via
-`e₁₃ (t ⊗ c) = e₂₃ (e₁₂ (t ⊗ 1) ⊗ c)`, then restricting along `compBialgEquiv` and applying
-`pointsContinuousMulEquivOfBaseChange` in two steps agrees with the direct `C/A` comparison. -/
+/-- *Tower compatibility of {name}`pointsContinuousMulEquivOfBaseChange`.* In a tower
+$`A \to B \to C` of finite projective algebras, if {lean}`e₁₃ : T ⊗[A] C ≃A[T] S₂` factors through
+{lean}`e₁₂ : T ⊗[A] B ≃A[T] S₁` and {lean}`e₂₃ : S₁ ⊗[B] C ≃A[S₁] S₂` via
+$`e_{13} (t \otimes c) = e_{23} (e_{12} (t \otimes 1) \otimes c)`, then restricting along
+{name}`compBialgEquiv` and applying {name}`pointsContinuousMulEquivOfBaseChange` in two steps agrees
+with the direct $`C/A` comparison. -/
 theorem pointsContinuousMulEquivOfBaseChange_mapDomain_compBialgEquiv
     {A B C H T S₁ S₂ : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing H]
     [CommRing T] [CommRing S₁] [CommRing S₂] [Algebra A B] [Algebra B C] [Algebra A C]

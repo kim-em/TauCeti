@@ -10,35 +10,40 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Path
 
 import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Radial normalization of nowhere-zero continuous complex maps into `Circle`
+# Radial normalization of nowhere-zero continuous complex maps into {name}`Circle`
 
-For any topological space `X`, radial projection `TauCeti.normalizeToSphere` sends a nowhere-zero
-continuous complex function `f : C(X, ℂ)` to a continuous map
-`f.normalizeToCircle hf : C(X, Circle)` whose value at `x` has complex coordinate `f x / ‖f x‖`.
-Because `Circle` is a topological group under complex multiplication, radial normalization is
-multiplicative and sends `1` to `1`.
+For any topological space $`X`, radial projection {name}`TauCeti.normalizeToSphere` sends a
+nowhere-zero continuous complex function $`f : C(X, \mathbb{C})` to a continuous map
+$`\operatorname{normalizeToCircle}(f, hf) : C(X, \mathrm{Circle})` whose value at $`x` has complex
+coordinate $`f x / \|f x\|`. Because {name}`Circle` is a topological group under complex
+multiplication, radial normalization is multiplicative and sends $`1` to $`1`.
 
 ## Main definitions
 
-* `ContinuousMap.normalizeToCircle`: radial projection of `f : C(X, ℂ)` with `∀ x, f x ≠ 0` into
-  `C(X, Circle)`.
-* `ContinuousMap.normalizeToCirclePath`: for `X` the unit interval, the same normalization as a
-  `Path` between the normalized endpoints.
+* {forward}`ContinuousMap.normalizeToCircle`: radial projection of $`f : C(X, \mathbb{C})` with
+  $`\forall x,\ f(x) \ne 0` into $`C(X, \mathrm{Circle})`.
+* {forward}`ContinuousMap.normalizeToCirclePath`: for $`X` the unit interval, the same normalization
+  as a {name}`Path` between the normalized endpoints.
 
 ## Main results
 
-* `ContinuousMap.coe_normalizeToCircle_apply`: `(f.normalizeToCircle hf x : ℂ) = f x / ‖f x‖`.
-* `ContinuousMap.norm_mul_normalizeToCircle_apply`:
-  `(‖f x‖ : ℂ) * (f.normalizeToCircle hf x : ℂ) = f x`.
-* `ContinuousMap.normalizeToCircle_mul`, `ContinuousMap.normalizeToCircle_one`: radial
-  normalization preserves products and `1` in `C(X, Circle)`.
-* `ContinuousMap.coe_normalizeToCirclePath_apply`: normalization on the unit interval is a path
-  in `Circle` between the normalized endpoints.
-* `ContinuousMap.exists_path_eq_div_norm`: normalization on the unit interval with equal
-  endpoint directions gives a loop in `Circle`.
-* `Circle.ne_zero_of_coe_eq_div_norm`: a point of the circle equal to `w / ‖w‖` forces `w ≠ 0`.
+* {forward}`ContinuousMap.coe_normalizeToCircle_apply`:
+  $`\operatorname{normalizeToCircle}(f, hf)(x) = f(x) / \|f(x)\|` in $`\mathbb{C}`.
+* {forward}`ContinuousMap.norm_mul_normalizeToCircle_apply`:
+  $`\|f(x)\| \cdot \operatorname{normalizeToCircle}(f, hf)(x) = f(x)`.
+* {forward}`ContinuousMap.normalizeToCircle_mul`, {forward}`ContinuousMap.normalizeToCircle_one`:
+  radial normalization preserves products and $`1` in $`C(X, \mathrm{Circle})`.
+* {forward}`ContinuousMap.coe_normalizeToCirclePath_apply`: normalization on the unit interval is a
+  path in {name}`Circle` between the normalized endpoints.
+* {forward}`ContinuousMap.exists_path_eq_div_norm`: normalization on the unit interval with equal
+  endpoint directions gives a loop in {name}`Circle`.
+* {forward}`Circle.ne_zero_of_coe_eq_div_norm`: a point of the circle equal to $`w / \|w\|` forces
+  $`w \ne 0`.
 -/
 
 public section
@@ -49,12 +54,12 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Radial normalization of a nowhere-zero continuous complex function `f : C(X, ℂ)` as a
-continuous map into `Circle`, sending `x` to `f x / ‖f x‖`. -/
+/-- Radial normalization of a nowhere-zero continuous complex function $`f : C(X, \mathbb{C})` as a
+continuous map into {name}`Circle`, sending $`x` to $`f x / \|f x\|`. -/
 def normalizeToCircle (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) : C(X, Circle) :=
   TauCeti.normalizeToSphere f f.continuous hf
 
-/-- The complex value of `f.normalizeToCircle hf x` is `f x / ‖f x‖`. -/
+/-- The complex value of {lean}`f.normalizeToCircle hf x` is {lean}`f x / ‖f x‖`. -/
 @[simp]
 theorem coe_normalizeToCircle_apply (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (x : X) :
     (f.normalizeToCircle hf x : ℂ) = f x / ‖f x‖ := by
@@ -62,13 +67,14 @@ theorem coe_normalizeToCircle_apply (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (x :
     TauCeti.coe_normalizeToSphere_apply f f.continuous hf x
   rw [hcoe, NormedSpace.normalize, Complex.real_smul, Complex.ofReal_inv, inv_mul_eq_div]
 
-/-- Multiplying the normalized phase `f.normalizeToCircle hf x` by `‖f x‖` recovers `f x`. -/
+/-- Multiplying the normalized phase {lean}`f.normalizeToCircle hf x` by {lean}`‖f x‖` recovers
+{lean}`f x`. -/
 theorem norm_mul_normalizeToCircle_apply (f : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (x : X) :
     (‖f x‖ : ℂ) * (f.normalizeToCircle hf x : ℂ) = f x := by
   have hnorm : (‖f x‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (hf x))
   rw [coe_normalizeToCircle_apply, mul_div_cancel₀ _ hnorm]
 
-/-- Radial normalization into `Circle` respects multiplication in `C(X, ℂ)`. -/
+/-- Radial normalization into {name}`Circle` respects multiplication in $`C(X, \mathbb{C})`. -/
 @[simp]
 theorem normalizeToCircle_mul (f g : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (hg : ∀ x, g x ≠ 0)
     (hfg : ∀ x, (f * g) x ≠ 0 := fun y => mul_ne_zero (hf y) (hg y)) :
@@ -76,7 +82,7 @@ theorem normalizeToCircle_mul (f g : C(X, ℂ)) (hf : ∀ x, f x ≠ 0) (hg : �
   ext x
   simp [Complex.ofReal_mul, div_mul_div_comm]
 
-/-- Radial normalization sends `1 : C(X, ℂ)` to `1 : C(X, Circle)`. -/
+/-- Radial normalization sends $`1 : C(X, \mathbb{C})` to {lean}`1 : C(X, Circle)`. -/
 @[simp]
 theorem normalizeToCircle_one
     (hf : ∀ x : X, (1 : C(X, ℂ)) x ≠ 0 := fun _ => one_ne_zero) :
@@ -85,21 +91,21 @@ theorem normalizeToCircle_one
   simp [coe_normalizeToCircle_apply]
 
 /-- Radial normalization of a nowhere-zero continuous complex map on the unit interval, as a path
-in `Circle` between the normalized endpoints. -/
+in {name}`Circle` between the normalized endpoints. -/
 def normalizeToCirclePath (z : C(unitInterval, ℂ)) (hne : ∀ t, z t ≠ 0) :
     Path (z.normalizeToCircle hne 0) (z.normalizeToCircle hne 1) where
   toContinuousMap := z.normalizeToCircle hne
   source' := rfl
   target' := rfl
 
-/-- The complex value of `z.normalizeToCirclePath hne t` is `z t / ‖z t‖`. -/
+/-- The complex value of {lean}`z.normalizeToCirclePath hne t` is {lean}`z t / ‖z t‖`. -/
 @[simp]
 theorem coe_normalizeToCirclePath_apply (z : C(unitInterval, ℂ)) (hne : ∀ t, z t ≠ 0)
     (t : unitInterval) : (z.normalizeToCirclePath hne t : ℂ) = z t / (‖z t‖ : ℂ) := by
   simp only [normalizeToCirclePath, Path.coe_mk', coe_normalizeToCircle_apply]
 
 /-- A nowhere-zero continuous complex map on the unit interval with equal normalized
-endpoints gives a loop in `Circle` with complex coordinate `z t / ‖z t‖`. -/
+endpoints gives a loop in {name}`Circle` with complex coordinate $`z t / \|z t\|`. -/
 theorem exists_path_eq_div_norm (z : C(unitInterval, ℂ)) (hne : ∀ t, z t ≠ 0)
     (hp : z 1 / (‖z 1‖ : ℂ) = z 0 / (‖z 0‖ : ℂ)) :
     ∃ v : Circle, ∃ p : Path v v, ∀ t : unitInterval, (p t : ℂ) = z t / (‖z t‖ : ℂ) := by
@@ -112,8 +118,8 @@ end ContinuousMap
 
 namespace Circle
 
-/-- A point of the circle that is the direction `w / ‖w‖` of a complex number `w` forces
-`w ≠ 0`, since `0 / ‖0‖ = 0` is not on the circle. -/
+/-- A point of the circle that is the direction $`w / \|w\|` of a complex number {lean}`w` forces
+$`w \ne 0`, since $`0 / \|0\| = 0` is not on the circle. -/
 theorem ne_zero_of_coe_eq_div_norm {z : Circle} {w : ℂ} (h : (z : ℂ) = w / ‖w‖) : w ≠ 0 := by
   rintro rfl
   simp at h

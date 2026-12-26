@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback along a map with a continuous left inverse
 
-Precomposing a function of compact (multiplicative) support with a continuous map `f` that has a
-continuous left inverse `f'` keeps the support compact: the topological support of the pullback
-lies in the compact image under `f'` of the topological support of the function. Unlike Mathlib's
-`HasCompactMulSupport.comp_isClosedEmbedding`, this needs no closed embedding; obtaining one from a
-continuous left inverse by `Function.LeftInverse.isClosedEmbedding` would require `T2Space`.
+Precomposing a function of compact (multiplicative) support with a continuous map $`f` that has a
+continuous left inverse $`f'` keeps the support compact: the topological support of the pullback
+lies in the compact image under $`f'` of the topological support of the function. Unlike Mathlib's
+{name}`HasCompactMulSupport.comp_isClosedEmbedding`, this needs no closed embedding; obtaining one
+from a continuous left inverse by {name}`Function.LeftInverse.isClosedEmbedding` would require
+{name}`T2Space`.
 
 ## Main results
 
-* `HasCompactMulSupport.comp_of_leftInverse`, `HasCompactSupport.comp_of_leftInverse`: the
-  pullback of a function of compact (multiplicative) support along a continuous map with a
-  continuous left inverse has compact (multiplicative) support.
+* {forward}`HasCompactMulSupport.comp_of_leftInverse`,
+  {forward}`HasCompactSupport.comp_of_leftInverse`: the pullback of a function of compact
+  (multiplicative) support along a continuous map with a continuous left inverse has compact
+  (multiplicative) support.
 -/
 
 public section
 
-/-- Precomposing with a continuous map `f` that has a continuous left inverse `f'` preserves
-compact multiplicative support: the topological multiplicative support of `x ↦ g (f x)` lies in
-the compact image under `f'` of that of `g`. -/
-@[to_additive /-- Precomposing with a continuous map `f` that has a continuous left inverse `f'`
-preserves compact support: the topological support of `x ↦ g (f x)` lies in the compact image
-under `f'` of that of `g`. -/]
+/-- Precomposing with a continuous map {lean}`f` that has a continuous left inverse {lean}`f'`
+preserves compact multiplicative support: the topological multiplicative support of
+$`x \mapsto g(f(x))` lies in the compact image under {lean}`f'` of that of {lean}`g`. -/
+@[to_additive /-- Precomposing with a continuous map {lean}`f` that has a continuous left inverse
+{lean}`f'` preserves compact support: the topological support of $`x \mapsto g(f(x))` lies in the
+compact image under {lean}`f'` of that of {lean}`g`. -/]
 theorem HasCompactMulSupport.comp_of_leftInverse {X Y M : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [One M] {g : Y → M} (hg : HasCompactMulSupport g) {f : X → Y}
     {f' : Y → X} (hf : Continuous f) (hf' : Continuous f') (h : Function.LeftInverse f' f) :

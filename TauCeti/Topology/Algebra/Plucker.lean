@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 
+set_option doc.verso true
+
 /-!
 # Continuity of Plücker coordinates
 

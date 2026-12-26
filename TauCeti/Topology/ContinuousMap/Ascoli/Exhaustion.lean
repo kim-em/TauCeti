@@ -11,6 +11,8 @@ import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Arzelà–Ascoli with eventual local hypotheses
 
@@ -26,9 +28,9 @@ open Filter Set Topology Uniformity
 
 namespace TauCeti
 
-/-- **Arzelà–Ascoli on a countable union with eventual hypotheses.** Suppose that on each open
-set `G j`, a tail of `u` is equicontinuous, and at every point of their union the values
-eventually lie in a compact set. Then a subsequence of `u` converges locally uniformly
+/-- *Arzelà–Ascoli on a countable union with eventual hypotheses.* Suppose that on each open
+set $`G(j)`, a tail of {lean}`u` is equicontinuous, and at every point of their union the values
+eventually lie in a compact set. Then a subsequence of {lean}`u` converges locally uniformly
 on the union to a continuous limit. The equicontinuity starts may depend on the open set,
 and the compact bounds may depend on the point. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_iUnion_of_eventually_equicontinuousOn
@@ -63,7 +65,7 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_iUnion_of_eventually_equicon
   refine ⟨φ, hφ, w, (continuousOn_iUnion_iff_of_isOpen hG).2 fun j ↦
     (hvC j).congr (hw j), tendstoLocallyUniformlyOn_map_iff.1 hconv⟩
 
-/-- **Arzelà–Ascoli with eventual bounds on compact sets.** A sequence of maps on a
+/-- *Arzelà–Ascoli with eventual bounds on compact sets.* A sequence of maps on a
 second-countable locally compact space has a locally uniformly convergent subsequence whenever,
 on each compact set, a tail is equicontinuous, and at each point the values eventually
 lie in a compact set. The limit is continuous. For maps on exhausting domains, use any

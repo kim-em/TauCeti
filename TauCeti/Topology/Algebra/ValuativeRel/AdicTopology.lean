@@ -12,60 +12,68 @@ public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 public import TauCeti.Topology.Algebra.ValuativeRel.Integer
 import TauCeti.Topology.Algebra.IsUniformGroup.Subring
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic descriptions of the valuation topology
 
-Let `K` be a field whose topology is induced by its valuative relation, and let `ϖ ∈ 𝒪[K]` be a
-nonzero topologically nilpotent element, a *pseudo-uniformizer*. The valuation may have any rank.
-This file proves that the subspace topology of `𝒪[K]` is its `ϖ`-adic topology, and reads the
-consequence back in `K`: the ideals `ϖ ^ n 𝒪[K]` form a neighbourhood basis of `0` in `K`. When
-`K` is complete, `𝒪[K]` is therefore `ϖ`-adically complete. The motivating case of higher rank is
-the residue field `k(x)` of a point `x` of an adic space with a topologically nilpotent unit `ϖ`
-near `x`, whose valuation topology is thus the `ϖ`-adic one.
+Let $`K` be a field whose topology is induced by its valuative relation, and let
+$`\varpi \in \mathcal{O}[K]` be a nonzero topologically nilpotent element, a _pseudo-uniformizer_.
+The valuation may have any rank. This file proves that the subspace topology of $`\mathcal{O}[K]` is
+its $`\varpi`-adic topology, and reads the consequence back in $`K`: the ideals
+$`\varpi^n \mathcal{O}[K]` form a neighbourhood basis of $`0` in $`K`. When $`K` is complete,
+$`\mathcal{O}[K]` is therefore $`\varpi`-adically complete. The motivating case of higher rank is
+the residue field $`k(x)` of a point $`x` of an adic space with a topologically nilpotent unit
+$`\varpi` near $`x`, whose valuation topology is thus the $`\varpi`-adic one.
 
-When `𝒪[K]` is a discrete valuation ring, a uniformizer is such a `ϖ` and generates `𝓂[K]`; a
-nonarchimedean local field is the motivating example. Then the subspace topology of `𝒪[K]` is its
-`𝓂[K]`-adic topology, and the powers `𝓂[K] ^ n` form a neighbourhood basis of `0` in `K`
-consisting of open additive subgroups, which are moreover compact when `𝒪[K]` is.
+When $`\mathcal{O}[K]` is a discrete valuation ring, a uniformizer is such a $`\varpi` and generates
+$`\mathcal{m}[K]`; a nonarchimedean local field is the motivating example. Then the subspace
+topology of $`\mathcal{O}[K]` is its $`\mathcal{m}[K]`-adic topology, and the powers
+$`\mathcal{m}[K]^n` form a neighbourhood basis of $`0` in $`K` consisting of open additive
+subgroups, which are moreover compact when $`\mathcal{O}[K]` is.
 
-So near `0` the topology of `K` is described by the ideals of `𝒪[K]` alone, with no reference to
-the value group. For a local field this is the additive counterpart of the statement that the
-unit filtration `U(K,n)` is a neighbourhood basis of `1` in `Kˣ`
-(`TauCeti.hasBasis_nhds_one_unitFiltration`).
+So near $`0` the topology of $`K` is described by the ideals of $`\mathcal{O}[K]` alone, with no
+reference to the value group. For a local field this is the additive counterpart of the statement
+that the unit filtration $`U(K,n)` is a neighbourhood basis of $`1` in $`K^x`
+({name (scope := "TauCeti.NumberTheory.LocalField.UnitFiltration.Basic")}`TauCeti.hasBasis_nhds_one_unitFiltration`).
 
 ## Main results
 
-* `IsTopologicallyNilpotent.isAdic_span_singleton`: for a nonzero topologically nilpotent `ϖ`,
-  the topology of `𝒪[K]` is the `ϖ`-adic topology.
-* `IsTopologicallyNilpotent.hasBasis_nhds_zero_span_singleton_pow`: the images in `K` of the
-  ideals `(ϖ) ^ n` form a neighbourhood basis of `0` in `K`.
-* `IsTopologicallyNilpotent.isAdicComplete_span_singleton`: when `K` is complete, `𝒪[K]` is
-  `ϖ`-adically complete.
-* `Irreducible.exists_valuation_pow_lt` and `Irreducible.isTopologicallyNilpotent_coe`: the
-  valuations of the powers of a uniformizer eventually drop below any nonzero value, so a
-  uniformizer is topologically nilpotent.
-* `TauCeti.isAdic_maximalIdeal`: if `𝒪[K]` is a discrete valuation ring, the topology of `𝒪[K]`
-  is the `𝓂[K]`-adic topology.
-* `TauCeti.isAdicComplete_maximalIdeal`: when moreover `K` is complete, `𝒪[K]` is
-  `𝓂[K]`-adically complete.
-* `TauCeti.hasBasis_nhds_zero_maximalIdeal_pow`: the images in `K` of the powers `𝓂[K] ^ n` form
-  a neighbourhood basis of `0` in `K`.
-* `TauCeti.isOpen_image_maximalIdeal_pow` and `TauCeti.isCompact_image_maximalIdeal_pow`: each of
-  these images is open in `K`, and compact when `𝒪[K]` is.
+* {forward}`IsTopologicallyNilpotent.isAdic_span_singleton`: for a nonzero topologically nilpotent
+  $`\varpi`, the topology of $`\mathcal{O}[K]` is the $`\varpi`-adic topology.
+* {forward}`IsTopologicallyNilpotent.hasBasis_nhds_zero_span_singleton_pow`: the images in $`K` of
+  the ideals $`(\varpi)^n` form a neighbourhood basis of $`0` in $`K`.
+* {forward}`IsTopologicallyNilpotent.isAdicComplete_span_singleton`: when $`K` is complete,
+  $`\mathcal{O}[K]` is $`\varpi`-adically complete.
+* {forward}`Irreducible.exists_valuation_pow_lt` and
+  {forward}`Irreducible.isTopologicallyNilpotent_coe`: the valuations of the powers of a uniformizer
+  eventually drop below any nonzero value, so a uniformizer is topologically nilpotent.
+* {forward}`TauCeti.isAdic_maximalIdeal`: if $`\mathcal{O}[K]` is a discrete valuation ring, the
+  topology of $`\mathcal{O}[K]` is the $`\mathcal{m}[K]`-adic topology.
+* {forward}`TauCeti.isAdicComplete_maximalIdeal`: when moreover $`K` is complete, $`\mathcal{O}[K]`
+  is $`\mathcal{m}[K]`-adically complete.
+* {forward}`TauCeti.hasBasis_nhds_zero_maximalIdeal_pow`: the images in $`K` of the powers
+  $`\mathcal{m}[K]^n` form a neighbourhood basis of $`0` in $`K`.
+* {forward}`TauCeti.isOpen_image_maximalIdeal_pow` and
+  {forward}`TauCeti.isCompact_image_maximalIdeal_pow`: each of these images is open in $`K`, and
+  compact when $`\mathcal{O}[K]` is.
 
-For a nonarchimedean local field the remaining point-set facts are Mathlib's: `𝒪[K]` is open
-(`Valuation.isOpen_integer`) and compact (`CompactSpace 𝒪[K]`), it is `𝓂[K]`-adically complete
-(`IsAdicComplete 𝓂[K] 𝒪[K]`), and `Kˣ` is locally compact.
+For a nonarchimedean local field the remaining point-set facts are Mathlib's: $`\mathcal{O}[K]` is
+open ({name}`Valuation.isOpen_integer`) and compact (a {name}`CompactSpace` instance), it is
+$`\mathcal{m}[K]`-adically complete (an {name}`IsAdicComplete` instance), and $`K^x` is locally
+compact.
 
-The proof outline for `IsTopologicallyNilpotent.isAdic_span_singleton` follows
-`IsDedekindDomain.HeightOneSpectrum.isAdic_maximalIdeal_adicCompletionIntegers`, adapted from
-the `Valued` setting of an adic completion to the `ValuativeRel` setting of `K`.
+The proof outline for {forward}`IsTopologicallyNilpotent.isAdic_span_singleton` follows
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion")}`IsDedekindDomain.HeightOneSpectrum.isAdic_maximalIdeal_adicCompletionIntegers`,
+adapted from the {name}`Valued` setting of an adic completion to the {name}`ValuativeRel` setting of
+$`K`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter II, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§4–5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter II, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§4–5.
 -/
 
 public section
@@ -81,9 +89,9 @@ section PseudoUniformizer
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsValuativeTopology K]
   {ϖ : 𝒪[K]}
 
-/-- **The topology of `𝒪[K]` is the `ϖ`-adic topology** for a nonzero topologically nilpotent
-`ϖ`: the powers `(ϖ) ^ n` are open, and every neighbourhood of `0` in `𝒪[K]` contains one of
-them. The valuation may have any rank. -/
+/-- *The topology of $`\mathcal{O}[K]` is the {lean}`ϖ`-adic topology* for a nonzero topologically
+nilpotent {lean}`ϖ`: the powers $`(\varpi)^n` are open, and every neighbourhood of $`0` in
+$`\mathcal{O}[K]` contains one of them. The valuation may have any rank. -/
 theorem _root_.IsTopologicallyNilpotent.isAdic_span_singleton
     (hϖ : IsTopologicallyNilpotent (ϖ : K)) (hϖ0 : ϖ ≠ 0) :
     IsAdic (Ideal.span {ϖ}) := by
@@ -109,9 +117,9 @@ theorem _root_.IsTopologicallyNilpotent.isAdic_span_singleton
     refine ⟨n, fun x hx ↦ hts <| hγ <| ((hmem n x).mp hx).trans_lt ?_⟩
     simpa using hn
 
-/-- **The powers of a nonzero topologically nilpotent `ϖ` form a neighbourhood basis of `0` in
-`K`**: a subset of `K` is a neighbourhood of `0` exactly when it contains `ϖ ^ n 𝒪[K]` for some
-`n`. -/
+/-- *The powers of a nonzero topologically nilpotent {lean}`ϖ` form a neighbourhood basis of $`0` in
+{lean}`K`*: a subset of {lean}`K` is a neighbourhood of $`0` exactly when it contains
+$`\varpi^n \mathcal{O}[K]` for some $`n`. -/
 theorem _root_.IsTopologicallyNilpotent.hasBasis_nhds_zero_span_singleton_pow
     (hϖ : IsTopologicallyNilpotent (ϖ : K)) (hϖ0 : ϖ ≠ 0) :
     (𝓝 (0 : K)).HasBasis (fun _ : ℕ ↦ True)
@@ -120,8 +128,8 @@ theorem _root_.IsTopologicallyNilpotent.hasBasis_nhds_zero_span_singleton_pow
   rwa [map_nhds_subtypeVal, ZeroMemClass.coe_zero,
     nhdsWithin_eq_nhds.mpr (((valuation K).isOpen_integer).mem_nhds (zero_mem _))] at h
 
-/-- In a complete valued field `K`, the valuation ring `𝒪[K]` is `ϖ`-adically complete for every
-topologically nilpotent `ϖ`. -/
+/-- In a complete valued field {lean}`K`, the valuation ring $`\mathcal{O}[K]` is {lean}`ϖ`-adically
+complete for every topologically nilpotent {lean}`ϖ`. -/
 theorem _root_.IsTopologicallyNilpotent.isAdicComplete_span_singleton {K : Type*} [Field K]
     [ValuativeRel K] [UniformSpace K] [IsUniformAddGroup K] [IsValuativeTopology K]
     [CompleteSpace K] {ϖ : 𝒪[K]}
@@ -140,8 +148,8 @@ end PseudoUniformizer
 
 variable {K : Type*} [Field K] [ValuativeRel K] [IsDiscreteValuationRing 𝒪[K]]
 
-/-- The valuations of the powers of a uniformizer `π` of `K` eventually drop below any nonzero
-value of the valuation. -/
+/-- The valuations of the powers of a uniformizer {lean}`π` of {lean}`K` eventually drop below any
+nonzero value of the valuation. -/
 theorem _root_.Irreducible.exists_valuation_pow_lt {π : 𝒪[K]} (hπ : Irreducible π)
     (γ : (ValueGroupWithZero K)ˣ) : ∃ n : ℕ, valuation K (π : K) ^ n < γ := by
   have hπ1 : valuation K (π : K) < 1 := Valuation.integer.v_irreducible_lt_one hπ
@@ -168,7 +176,7 @@ theorem _root_.Irreducible.exists_valuation_pow_lt {π : 𝒪[K]} (hπ : Irreduc
 
 variable [TopologicalSpace K] [IsValuativeTopology K]
 
-/-- A uniformizer `π` of `K` is topologically nilpotent. -/
+/-- A uniformizer {lean}`π` of {lean}`K` is topologically nilpotent. -/
 theorem _root_.Irreducible.isTopologicallyNilpotent_coe {π : 𝒪[K]} (hπ : Irreducible π) :
     IsTopologicallyNilpotent (π : K) := by
   refine (IsValuativeTopology.hasBasis_nhds_zero K).tendsto_right_iff.mpr fun γ _ ↦ ?_
@@ -179,15 +187,16 @@ theorem _root_.Irreducible.isTopologicallyNilpotent_coe {π : 𝒪[K]} (hπ : Ir
 
 variable (K)
 
-/-- **The topology of `𝒪[K]` is the `𝓂[K]`-adic topology**: the powers `𝓂[K] ^ n` are open, and
-every neighbourhood of `0` in `𝒪[K]` contains one of them. -/
+/-- *The topology of $`\mathcal{O}[K]` is the $`\mathcal{m}[K]`-adic topology*: the powers
+$`\mathcal{m}[K]^n` are open, and every neighbourhood of $`0` in $`\mathcal{O}[K]` contains one of
+them. -/
 theorem isAdic_maximalIdeal : IsAdic 𝓂[K] := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
   rw [hπ.maximalIdeal_eq]
   exact hπ.isTopologicallyNilpotent_coe.isAdic_span_singleton hπ.ne_zero
 
-/-- **The powers of the maximal ideal form a neighbourhood basis of `0` in `K`**: a subset of `K`
-is a neighbourhood of `0` exactly when it contains `𝓂[K] ^ n` for some `n`. -/
+/-- *The powers of the maximal ideal form a neighbourhood basis of $`0` in {lean}`K`*: a subset of
+{lean}`K` is a neighbourhood of $`0` exactly when it contains $`\mathcal{m}[K]^n` for some $`n`. -/
 theorem hasBasis_nhds_zero_maximalIdeal_pow :
     (𝓝 (0 : K)).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ ((↑) : 𝒪[K] → K) '' ((𝓂[K] ^ n : Ideal 𝒪[K]) : Set 𝒪[K]) := by
@@ -195,20 +204,22 @@ theorem hasBasis_nhds_zero_maximalIdeal_pow :
   rw [hπ.maximalIdeal_eq]
   exact hπ.isTopologicallyNilpotent_coe.hasBasis_nhds_zero_span_singleton_pow hπ.ne_zero
 
-/-- Each power `𝓂[K] ^ n` of the maximal ideal is open in `K`. -/
+/-- Each power $`\mathcal{m}[K]^n` of the maximal ideal is open in {lean}`K`. -/
 theorem isOpen_image_maximalIdeal_pow (n : ℕ) :
     IsOpen (((↑) : 𝒪[K] → K) '' ((𝓂[K] ^ n : Ideal 𝒪[K]) : Set 𝒪[K])) :=
   ((valuation K).isOpen_integer).isOpenMap_subtypeVal _ ((isAdic_maximalIdeal K).isOpen_pow n)
 
-/-- If `𝒪[K]` is compact, as for a nonarchimedean local field, then each power `𝓂[K] ^ n` of the
-maximal ideal is compact in `K`. -/
+/-- If $`\mathcal{O}[K]` is compact, as for a nonarchimedean local field, then each power
+$`\mathcal{m}[K]^n` of the maximal ideal is compact in {lean}`K`. -/
 theorem isCompact_image_maximalIdeal_pow [CompactSpace 𝒪[K]] (n : ℕ) :
     IsCompact (((↑) : 𝒪[K] → K) '' ((𝓂[K] ^ n : Ideal 𝒪[K]) : Set 𝒪[K])) :=
   ((isAdic_maximalIdeal K).isClosed_pow n).isCompact.image continuous_subtypeVal
 
-/-- In a complete discretely valued field `K`, the valuation ring `𝒪[K]` is `𝓂[K]`-adically
-complete. Together with `IsAdicComplete.henselianLocalRing`, this makes `𝒪[K]` a Henselian local
-ring without any local-compactness hypothesis on `K`. -/
+/-- In a complete discretely valued field {lean}`K`, the valuation ring $`\mathcal{O}[K]` is
+$`\mathcal{m}[K]`-adically complete. Together with
+{name (scope := "TauCeti.RingTheory.Henselian.Basic")}`IsAdicComplete.henselianLocalRing`, this
+makes $`\mathcal{O}[K]` a Henselian local ring without any local-compactness hypothesis on
+{lean}`K`. -/
 theorem isAdicComplete_maximalIdeal (K : Type*) [Field K] [ValuativeRel K] [UniformSpace K]
     [IsUniformAddGroup K] [IsValuativeTopology K] [CompleteSpace K]
     [IsDiscreteValuationRing 𝒪[K]] :

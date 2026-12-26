@@ -7,68 +7,84 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 public import TauCeti.Topology.Compactification.SeparationMatrix.Stratum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner charts of the extended separation matrices
 
-The extended separation matrices (`TauCeti.IsSeparationMatrix`) compactify the families of times
-`τ : S → ℝ` modulo a common translation. Their strata (`TauCeti.separationStratum`) are indexed by
-ordered partitions of the indices into blocks: within a block the times stay at finite separations,
-and each block is infinitely far ahead of the earlier ones. This file shows that a
-neighbourhood of a stratum in the compactification is homeomorphic to the product of a real vector
-space with the corner `[0, ∞)^k`, whose corner coordinates are the *gluing parameters* `ρ = e^{-T}`
-of the time gaps `T` between consecutive blocks.
+The extended separation matrices ({name}`TauCeti.IsSeparationMatrix`) compactify the families of
+times $`\tau : S \to \mathbb{R}` modulo a common translation. Their strata
+({name}`TauCeti.separationStratum`) are indexed by ordered partitions of the indices into blocks:
+within a block the times stay at finite separations, and each block is infinitely far ahead of the
+earlier ones. This file shows that a neighbourhood of a stratum in the compactification is
+homeomorphic to the product of a real vector space with the corner $`[0, \infty)^k`, whose corner
+coordinates are the _gluing parameters_ $`\rho = e^{-T}` of the time gaps $`T` between consecutive
+blocks.
 
-Let `b : S → Fin (k + 1)` put the indices into `k + 1` blocks, with a base point `c m` in the block
-`m` (`b (c m) = m`). There are `k` breaks, the break `m : Fin k` separating the blocks
-`m.castSucc` and `m.succ`. Given times `x : S → ℝ` within the blocks and gluing parameters
-`ρ : Fin k → ℝ≥0`, run each block a time `T m = -log (ρ m) ∈ (-∞, ⊤]` ahead of the previous one.
-The matrix of separations of the result is `TauCeti.separationCornerMatrix b x ρ`:
+Let {forward_lean}`b : S → Fin (k + 1)` put the indices into $`k + 1` blocks, with a base point
+$`c(m)` in the block $`m` ($`b(c(m)) = m`). There are $`k` breaks, the break
+{forward_lean}`(m : Fin k)` separating the blocks {name}`Fin.castSucc` of $`m` and {name}`Fin.succ`
+of $`m`. Given times $`x : S \to \mathbb{R}` within the blocks and gluing parameters
+$`\rho : \operatorname{Fin}(k) \to \mathbb{R}_{\ge 0}`, run each block a time
+$`T m = -\log (\rho m) \in (-\infty, \top]` ahead of the previous one. The matrix of separations of
+the result is {forward_lean}`TauCeti.separationCornerMatrix b x ρ`:
 
-`D i j = (x i - x j) - log ∏_{b j < m.succ ≤ b i} ρ m` for `b j ≤ b i`,
+$`D(i, j) = (x(i) - x(j)) - \log \prod_{b(j) < \operatorname{succ}(m) \le b(i)} \rho(m)` for
+$`b j \le b i`,
 
-and `D i j = (x i - x j) + log ∏_{b i < m.succ ≤ b j} ρ m` otherwise, with `log 0 = ⊥`.
+and $`D(i, j) = (x(i) - x(j)) + \log \prod_{b(i) < \operatorname{succ}(m) \le b(j)} \rho(m)`
+otherwise, with $`\log 0 = \bot`.
 
-* **Positive parameters.** When every `ρ m` is positive, the matrix is the separation matrix of the
-  times `x i + t (b i)`, where the block `a` starts at the time `t a = ∑_{m.succ ≤ a} T m`
-  (`TauCeti.separationCornerMatrix_eq_separationMatrix`). In general it is an extended separation
-  matrix (`TauCeti.isSeparationMatrix_separationCornerMatrix`), by continuity in `ρ`.
-* **Faces.** An entry `D i j` is `⊤` exactly when one of the breaks between the blocks of `j` and of
-  `i` has gluing parameter `0` (`TauCeti.separationCornerMatrix_apply_eq_top_iff`). So the matrix
-  is a separation matrix, with no break, exactly when all gluing parameters are positive
-  (`TauCeti.separationCornerMatrix_mem_range_separationMatrix_iff`), and it lies in the stratum of
-  `b`, with all `k` breaks, exactly when they all vanish
-  (`TauCeti.separationCornerMatrix_mem_separationStratum_iff`). At `ρ = 0` it is assembled from the
-  separation matrices of `x` on the blocks (`TauCeti.separationCornerMatrix_zero`).
-* **The corner chart.** The extended separation matrices with `D i j ≠ ⊥` whenever `b j ≤ b i`
-  form a set `TauCeti.separationCornerSet b`, which contains the stratum of `b`
-  (`TauCeti.separationStratum_subset_separationCornerSet`) and is open in the compactification
-  (`TauCeti.separationCornerSet_mem_nhdsWithin`). For finite `S`, the corner matrix is a
-  homeomorphism
+* *Positive parameters.* When every $`\rho m` is positive, the matrix is the separation matrix of
+  the times $`x(i) + t(b(i))`, where the block $`a` starts at the time
+  $`t(a) = \sum_{\operatorname{succ}(m) \le a} T(m)`
+  ({forward}`TauCeti.separationCornerMatrix_eq_separationMatrix`). In general it is an extended
+  separation matrix ({forward}`TauCeti.isSeparationMatrix_separationCornerMatrix`), by continuity in
+  $`\rho`.
+* *Faces.* An entry $`D(i, j)` is $`\top` exactly when one of the breaks between the blocks of $`j`
+  and of $`i` has gluing parameter $`0`
+  ({forward}`TauCeti.separationCornerMatrix_apply_eq_top_iff`). So the matrix is a separation
+  matrix, with no break, exactly when all gluing parameters are positive
+  ({forward}`TauCeti.separationCornerMatrix_mem_range_separationMatrix_iff`), and it lies in the
+  stratum of $`b`, with all $`k` breaks, exactly when they all vanish
+  ({forward}`TauCeti.separationCornerMatrix_mem_separationStratum_iff`). At $`\rho = 0` it is
+  assembled from the separation matrices of $`x` on the blocks
+  ({forward}`TauCeti.separationCornerMatrix_zero`).
+* *The corner chart.* The extended separation matrices with $`D i j \ne \bot` whenever
+  $`b j \le b i` form a set {forward}`TauCeti.separationCornerSet` of $`b`, which contains the
+  stratum of $`b` ({forward}`TauCeti.separationStratum_subset_separationCornerSet`) and is open in
+  the compactification ({forward}`TauCeti.separationCornerSet_mem_nhdsWithin`). For finite $`S`, the
+  corner matrix is a homeomorphism
 
-  `TauCeti.separationCornerChart b c hc : ker (x ↦ x ∘ c) × (Fin k → ℝ≥0) ≃ₜ separationCornerSet b`
+  $$`\ker(x \mapsto x \circ c) \times (\mathrm{Fin}\,k \to \mathbb{R}_{\ge 0}) \simeq_t \operatorname{separationCornerSet}(b)`
+
+  ({forward}`TauCeti.separationCornerChart`, for a section $`c` of $`b`)
 
   from the times vanishing at the base points and the gluing parameters onto this set. Its inverse
-  reads `x i = D i (c (b i))` and `ρ m = exp (-D (c m.succ) (c m.castSucc))`.
-* **The charts cover.** For finite nonempty `S`, every extended separation matrix lies in the
-  stratum of a surjective `b : S → Fin (k + 1)` for some `k`
-  (`TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`), hence in the domain of a
-  corner chart.
+  reads $`x(i) = D(i, c(b(i)))` and
+  $`\rho(m) = \exp(-D(c(\operatorname{succ}(m)), c(\operatorname{castSucc}(m))))`.
+* *The charts cover.* For finite nonempty $`S`, every extended separation matrix lies in the stratum
+  of a surjective {forward_lean}`b : S → Fin (k + 1)` for some $`k`
+  ({name}`TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`), hence in the domain
+  of a corner chart.
 
-The gluing parameter `ρ = e^{-T}` is the one in which the trajectories of the Euclidean quartic
-converge smoothly to broken trajectories (`TauCeti.Analysis.Calculus.Morse.Quartic.Gluing`), and
-the compactified spaces of trajectories of the quartic are spaces of extended separation matrices
-(`TauCeti.quarticConnectingOrbitSeparationHomeomorph`).
+The gluing parameter $`\rho = e^{-T}` is the one in which the trajectories of the Euclidean quartic
+converge smoothly to broken trajectories
+({module -checked}`TauCeti.Analysis.Calculus.Morse.Quartic.Gluing`), and the compactified spaces of
+trajectories of the quartic are spaces of extended separation matrices
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Quartic.Compactification")}`TauCeti.quarticConnectingOrbitSeparationHomeomorph`).
 
 ## Main definitions
 
-* `TauCeti.gluingProduct ρ a c`: the product of the gluing parameters of the breaks crossed from
-  the block `a` up to the block `c`.
-* `TauCeti.separationCornerMatrix b x ρ`: the extended separation matrix with times `x` within the
-  blocks and gluing parameters `ρ` between them.
-* `TauCeti.separationCornerSet b`: the domain of the corner chart, a neighbourhood of the stratum
-  of `b`.
-* `TauCeti.separationCornerChart b c hc`: the corner chart.
+* {forward_lean}`TauCeti.gluingProduct ρ a c`: the product of the gluing parameters of the breaks
+  crossed from the block $`a` up to the block $`c`.
+* {forward_lean}`TauCeti.separationCornerMatrix b x ρ`: the extended separation matrix with times
+  $`x` within the blocks and gluing parameters $`\rho` between them.
+* {forward}`TauCeti.separationCornerSet` of $`b`: the domain of the corner chart, a neighbourhood of
+  the stratum of $`b`.
+* {forward}`TauCeti.separationCornerChart` of $`b` and a section $`c` of $`b`: the corner chart.
 
 ## References
 
@@ -93,9 +109,9 @@ variable {S : Type*} {k : ℕ}
 
 /-! ### Gluing parameters -/
 
-/-- The product of the gluing parameters `ρ m` of the breaks crossed from the block `a` up to the
-block `c`: the breaks `m` with `a < m.succ ≤ c`. It is `1` when `c ≤ a`
-(`TauCeti.gluingProduct_eq_one_of_le`). -/
+/-- The product of the gluing parameters $`\rho m` of the breaks crossed from the block {lean}`a` up
+to the block {lean}`c`: the breaks $`m` with $`a < \operatorname{succ}(m) \le c`. It is $`1` when
+$`c \le a` ({forward}`TauCeti.gluingProduct_eq_one_of_le`). -/
 def gluingProduct (ρ : Fin k → ℝ≥0) (a c : Fin (k + 1)) : ℝ≥0 :=
   ∏ m ∈ Finset.univ.filter (fun m : Fin k ↦ a < m.succ ∧ m.succ ≤ c), ρ m
 
@@ -113,7 +129,7 @@ theorem gluingProduct_eq_one_of_le (ρ : Fin k → ℝ≥0) {a c : Fin (k + 1)} 
 theorem gluingProduct_self (ρ : Fin k → ℝ≥0) (a : Fin (k + 1)) : gluingProduct ρ a a = 1 :=
   gluingProduct_eq_one_of_le ρ le_rfl
 
-/-- Crossing the single break `m` multiplies by its gluing parameter. -/
+/-- Crossing the single break {lean}`m` multiplies by its gluing parameter. -/
 @[simp]
 theorem gluingProduct_castSucc_succ (ρ : Fin k → ℝ≥0) (m : Fin k) :
     gluingProduct ρ m.castSucc m.succ = ρ m := by
@@ -134,8 +150,8 @@ theorem gluingProduct_zero_eq_zero_of_lt {a c : Fin (k + 1)} (h : a < c) :
   obtain ⟨m, hm⟩ := Fin.exists_succ_eq.2 (h.trans_le' (Fin.zero_le _)).ne'
   exact gluingProduct_eq_zero_iff.2 ⟨m, hm ▸ h, hm.le, rfl⟩
 
-/-- Crossing the breaks from the block `a` up to `b` and then up to `c` crosses those from `a` up
-to `c`. -/
+/-- Crossing the breaks from the block {lean}`a` up to {lean}`b` and then up to {lean}`c` crosses
+those from {lean}`a` up to {lean}`c`. -/
 theorem gluingProduct_mul_gluingProduct (ρ : Fin k → ℝ≥0) {a b c : Fin (k + 1)} (hab : a ≤ b)
     (hbc : b ≤ c) : gluingProduct ρ a b * gluingProduct ρ b c = gluingProduct ρ a c := by
   -- Split the breaks crossed from `a` up to `c` at the block `b`.
@@ -156,8 +172,8 @@ theorem continuous_gluingProduct (a c : Fin (k + 1)) :
     Continuous fun ρ : Fin k → ℝ≥0 ↦ gluingProduct ρ a c :=
   continuous_finsetProd _ fun m _ ↦ continuous_apply m
 
-/-- The time at which the block `a` starts when the break `m` lasts `-log (ρ m)`: the sum of the
-durations of the breaks before the block. -/
+/-- The time at which the block {lean}`a` starts when the break $`m` lasts $`-\log(\rho(m))`: the
+sum of the durations of the breaks before the block. -/
 def blockStartTime (ρ : Fin k → ℝ≥0) (a : Fin (k + 1)) : ℝ :=
   -∑ m ∈ Finset.univ.filter (fun m : Fin k ↦ m.succ ≤ a), Real.log (ρ m)
 
@@ -165,12 +181,12 @@ theorem blockStartTime_def (ρ : Fin k → ℝ≥0) (a : Fin (k + 1)) :
     blockStartTime ρ a = -∑ m ∈ Finset.univ.filter (fun m : Fin k ↦ m.succ ≤ a), Real.log (ρ m) :=
   (rfl)
 
-/-- The first block starts at time `0`. -/
+/-- The first block starts at time $`0`. -/
 @[simp]
 theorem blockStartTime_zero (ρ : Fin k → ℝ≥0) : blockStartTime ρ 0 = 0 := by
   simp [blockStartTime, Fin.succ_ne_zero]
 
-/-- The block `a.succ` starts a time `-log (ρ a)` after the block `a.castSucc`. -/
+/-- The block {lean}`a.succ` starts a time $`-\log(\rho(a))` after the block {lean}`a.castSucc`. -/
 theorem blockStartTime_succ (ρ : Fin k → ℝ≥0) (a : Fin k) :
     blockStartTime ρ a.succ = blockStartTime ρ a.castSucc - Real.log (ρ a) := by
   have hsplit : Finset.univ.filter (fun m : Fin k ↦ m.succ ≤ a.succ) =
@@ -183,15 +199,15 @@ theorem blockStartTime_succ (ρ : Fin k → ℝ≥0) (a : Fin k) :
     Finset.sum_insert (by simp [Fin.succ_le_castSucc_iff])]
   ring
 
-/-- For positive gluing parameters, the block `a` starts at minus the logarithm of the product of
-the gluing parameters of the breaks before it. -/
+/-- For positive gluing parameters, the block {lean}`a` starts at minus the logarithm of the product
+of the gluing parameters of the breaks before it. -/
 theorem blockStartTime_eq_neg_log_gluingProduct {ρ : Fin k → ℝ≥0} (hρ : ∀ m, ρ m ≠ 0)
     (a : Fin (k + 1)) : blockStartTime ρ a = -Real.log (gluingProduct ρ 0 a) := by
   simp [blockStartTime, gluingProduct, Real.log_prod fun m _ ↦ NNReal.coe_ne_zero.2 (hρ m),
     Fin.succ_pos]
 
-/-- For positive gluing parameters, the time from the start of the block `a` to that of a later
-block `c` is minus the logarithm of the product of the gluing parameters in between. -/
+/-- For positive gluing parameters, the time from the start of the block {lean}`a` to that of a
+later block {lean}`c` is minus the logarithm of the product of the gluing parameters in between. -/
 theorem blockStartTime_sub_blockStartTime {ρ : Fin k → ℝ≥0} (hρ : ∀ m, ρ m ≠ 0)
     {a c : Fin (k + 1)} (h : a ≤ c) :
     blockStartTime ρ c - blockStartTime ρ a = -Real.log (gluingProduct ρ a c) := by
@@ -204,12 +220,13 @@ theorem blockStartTime_sub_blockStartTime {ρ : Fin k → ℝ≥0} (hρ : ∀ m,
 
 /-! ### The corner matrix -/
 
-/-- The **corner matrix** of times `x` within the blocks of `b : S → Fin (k + 1)` and gluing
-parameters `ρ` between them: each block runs a time `-log (ρ m)` ahead of the previous one, the
-break `m` separating the blocks `m.castSucc` and `m.succ`. For positive parameters it is a
-separation matrix (`TauCeti.separationCornerMatrix_eq_separationMatrix`), and a vanishing parameter
-breaks the blocks on its two sides infinitely far apart
-(`TauCeti.separationCornerMatrix_apply_eq_top_iff`). -/
+/-- The *corner matrix* of times {lean}`x` within the blocks of {lean}`b : S → Fin (k + 1)` and
+gluing parameters {lean}`ρ` between them: each block runs a time $`-\log(\rho(m))` ahead of the
+previous one, the break $`m` separating the blocks {name}`Fin.castSucc` of $`m` and {name}`Fin.succ`
+of $`m`. For positive parameters it is a separation matrix
+({forward}`TauCeti.separationCornerMatrix_eq_separationMatrix`), and a vanishing parameter breaks
+the blocks on its two sides infinitely far apart
+({forward}`TauCeti.separationCornerMatrix_apply_eq_top_iff`). -/
 def separationCornerMatrix (b : S → Fin (k + 1)) (x : S → ℝ) (ρ : Fin k → ℝ≥0) :
     S → S → EReal := fun i j ↦
   ((x i - x j : ℝ) : EReal) +
@@ -228,7 +245,7 @@ theorem separationCornerMatrix_apply_of_gt {i j : S} (h : b i < b j) :
       ((x i - x j : ℝ) : EReal) + ENNReal.log (gluingProduct ρ (b i) (b j)) := by
   simp [separationCornerMatrix, h.not_ge]
 
-/-- Within a block, the corner matrix records the separations of the times `x`. -/
+/-- Within a block, the corner matrix records the separations of the times {lean}`x`. -/
 theorem separationCornerMatrix_apply_of_eq {i j : S} (h : b i = b j) :
     separationCornerMatrix b x ρ i j = ((x i - x j : ℝ) : EReal) := by
   rw [separationCornerMatrix_apply_of_le h.ge, h, gluingProduct_self]
@@ -255,9 +272,9 @@ theorem continuous_separationCornerMatrix (b : S → Fin (k + 1)) :
   · simpa only [separationCornerMatrix, h, ↓reduceIte, Pi.neg_apply] using hadd (hlog _ _).neg
   · simpa only [separationCornerMatrix, h, ↓reduceIte] using hadd (hlog _ _)
 
-/-- **Positive gluing parameters.** When every gluing parameter is positive, the corner matrix is
-the separation matrix of the times `x i` shifted by the start `TauCeti.blockStartTime ρ (b i)` of
-the block of `i`. -/
+/-- *Positive gluing parameters.* When every gluing parameter is positive, the corner matrix is
+the separation matrix of the times $`x(i)` shifted by the start of the block of $`i`, the value of
+{name}`TauCeti.blockStartTime` at $`\rho` and $`b(i)`. -/
 theorem separationCornerMatrix_eq_separationMatrix (hρ : ∀ m, ρ m ≠ 0) :
     separationCornerMatrix b x ρ = separationMatrix fun i ↦ x i + blockStartTime ρ (b i) := by
   have hlog (a c : Fin (k + 1)) :
@@ -271,7 +288,7 @@ theorem separationCornerMatrix_eq_separationMatrix (hρ : ∀ m, ρ m ≠ 0) :
   · rw [separationCornerMatrix_apply_of_gt h, hlog, ← EReal.coe_add, EReal.coe_eq_coe_iff]
     linarith [blockStartTime_sub_blockStartTime hρ h.le]
 
-/-- **The corner matrix is an extended separation matrix**, for all gluing parameters, vanishing or
+/-- *The corner matrix is an extended separation matrix*, for all gluing parameters, vanishing or
 not. -/
 theorem isSeparationMatrix_separationCornerMatrix (b : S → Fin (k + 1)) (x : S → ℝ)
     (ρ : Fin k → ℝ≥0) : IsSeparationMatrix (separationCornerMatrix b x ρ) := by
@@ -290,8 +307,8 @@ theorem isSeparationMatrix_separationCornerMatrix (b : S → Fin (k + 1)) (x : S
 
 /-! ### Faces -/
 
-/-- **The faces of the corner chart.** An entry of the corner matrix is `⊤` exactly when one of
-the breaks between the blocks of `j` and of `i` has gluing parameter `0`. -/
+/-- *The faces of the corner chart.* An entry of the corner matrix is $`\top` exactly when one of
+the breaks between the blocks of {lean}`j` and of {lean}`i` has gluing parameter $`0`. -/
 theorem separationCornerMatrix_apply_eq_top_iff {i j : S} :
     separationCornerMatrix b x ρ i j = ⊤ ↔ ∃ m, b j < m.succ ∧ m.succ ≤ b i ∧ ρ m = 0 := by
   rcases le_or_gt (b j) (b i) with h | h
@@ -315,8 +332,8 @@ theorem separationCornerMatrix_mem_range_separationMatrix_iff (hb : Function.Sur
   · obtain ⟨m, -, -, hm⟩ := separationCornerMatrix_apply_eq_top_iff.1 h
     exact hρ m hm
 
-/-- In the stratum of `b`, every block is infinitely far ahead of the previous ones: the corner
-matrix lies in this stratum exactly when every gluing parameter vanishes. -/
+/-- In the stratum of {lean}`b`, every block is infinitely far ahead of the previous ones: the
+corner matrix lies in this stratum exactly when every gluing parameter vanishes. -/
 theorem separationCornerMatrix_mem_separationStratum_iff (hb : Function.Surjective b) :
     separationCornerMatrix b x ρ ∈ separationStratum b ↔ ρ = 0 := by
   rw [mem_separationStratum_iff]
@@ -334,8 +351,8 @@ theorem separationCornerMatrix_mem_separationStratum_iff (hb : Function.Surjecti
     exact ⟨fun h ↦ lt_of_not_ge fun h' ↦ by simp [gluingProduct_eq_one_of_le _ h'] at h,
       gluingProduct_zero_eq_zero_of_lt⟩
 
-/-- **The corner of the chart.** At vanishing gluing parameters, the corner matrix is assembled
-from the separation matrices of the times `x` on the blocks, every block infinitely far ahead of
+/-- *The corner of the chart.* At vanishing gluing parameters, the corner matrix is assembled from
+the separation matrices of the times {lean}`x` on the blocks, every block infinitely far ahead of
 the previous ones. -/
 theorem separationCornerMatrix_zero (b : S → Fin (k + 1)) (x : S → ℝ) :
     separationCornerMatrix b x 0 =
@@ -356,10 +373,10 @@ section CornerSet
 
 variable {ι : Type*} [LinearOrder ι]
 
-/-- The domain of the corner chart of the stratum of `b`: the extended separation matrices in
-which no index is infinitely far behind an index of an earlier or the same fibre of `b`. It
-contains the stratum of `b` (`TauCeti.separationStratum_subset_separationCornerSet`) and is open in
-the compactification (`TauCeti.separationCornerSet_mem_nhdsWithin`). -/
+/-- The domain of the corner chart of the stratum of {lean}`b`: the extended separation matrices in
+which no index is infinitely far behind an index of an earlier or the same fibre of {lean}`b`. It
+contains the stratum of {lean}`b` ({forward}`TauCeti.separationStratum_subset_separationCornerSet`)
+and is open in the compactification ({forward}`TauCeti.separationCornerSet_mem_nhdsWithin`). -/
 def separationCornerSet (b : S → ι) : Set (S → S → EReal) :=
   {D | IsSeparationMatrix D ∧ ∀ i j, b j ≤ b i → D i j ≠ ⊥}
 
@@ -367,18 +384,19 @@ theorem mem_separationCornerSet_iff {b : S → ι} {D : S → S → EReal} :
     D ∈ separationCornerSet b ↔ IsSeparationMatrix D ∧ ∀ i j, b j ≤ b i → D i j ≠ ⊥ :=
   Iff.rfl
 
-/-- In the domain of the corner chart, an entry `D i j` with `b i ≤ b j` is not `⊤`. -/
+/-- In the domain of the corner chart, an entry {lean}`D i j` with {lean}`b i ≤ b j` is not $`\top`.
+-/
 theorem apply_ne_top_of_mem_separationCornerSet {b : S → ι} {D : S → S → EReal}
     (hD : D ∈ separationCornerSet b) {i j : S} (h : b i ≤ b j) : D i j ≠ ⊤ :=
   fun ht ↦ hD.2 j i h (hD.1.apply_eq_bot_iff.2 ht)
 
-/-- The domain of the corner chart contains the stratum of `b`. -/
+/-- The domain of the corner chart contains the stratum of {lean}`b`. -/
 theorem separationStratum_subset_separationCornerSet (b : S → ι) :
     separationStratum b ⊆ separationCornerSet b :=
   fun _ hD ↦ ⟨separationStratum_subset_setOf_isSeparationMatrix b hD, fun _ _ h hbot ↦
     h.not_gt ((apply_eq_bot_iff_of_mem_separationStratum hD).1 hbot)⟩
 
-/-- **The domain of the corner chart is open in the compactification.** -/
+/-- *The domain of the corner chart is open in the compactification.* -/
 theorem separationCornerSet_mem_nhdsWithin [Finite S] {b : S → ι} {D : S → S → EReal}
     (hD : D ∈ separationCornerSet b) :
     separationCornerSet b ∈ 𝓝[{D | IsSeparationMatrix D}] D := by
@@ -402,9 +420,9 @@ section Chart
 
 variable (c : Fin (k + 1) → S)
 
-/-- The gluing parameter of the break `m` of an extended separation matrix, read at the base points
-of the two blocks it separates: `exp (-D (c m.succ) (c m.castSucc))`, the inverse of the corner
-chart in the gluing parameters. -/
+/-- The gluing parameter of the break {lean}`m` of an extended separation matrix, read at the base
+points of the two blocks it separates: {lean}`EReal.exp (-D (c m.succ) (c m.castSucc))`, the inverse
+of the corner chart in the gluing parameters. -/
 def separationGluingParameter (D : S → S → EReal) (m : Fin k) : ℝ≥0 :=
   (EReal.exp (-D (c m.succ) (c m.castSucc))).toNNReal
 
@@ -464,13 +482,13 @@ private theorem separationCornerMatrix_separationCornerCoordinates_separationMat
 
 variable [Finite S]
 
-/-- **The corner chart** of the stratum of `b : S → Fin (k + 1)`, for base points `c m` of the
-blocks. Times vanishing at the base points and gluing parameters `ρ : Fin k → ℝ≥0` give the corner
-matrix `TauCeti.separationCornerMatrix b x ρ`, and this is a homeomorphism onto the domain
-`TauCeti.separationCornerSet b`, a neighbourhood of the stratum of `b` in the compactification. The
-face `ρ m = 0` is where the break `m` occurs
-(`TauCeti.separationCornerMatrix_apply_eq_top_iff`), and the corner `ρ = 0` is the stratum of `b`
-(`TauCeti.separationCornerMatrix_mem_separationStratum_iff`). -/
+/-- *The corner chart* of the stratum of {lean}`b : S → Fin (k + 1)`, for base points $`c(m)` of the
+blocks. Times vanishing at the base points and gluing parameters {forward_lean}`ρ : Fin k → ℝ≥0`
+give the corner matrix {forward_lean}`TauCeti.separationCornerMatrix b x ρ`, and this is a
+homeomorphism onto the domain {lean}`TauCeti.separationCornerSet b`, a neighbourhood of the stratum
+of {lean}`b` in the compactification. The face $`\rho m = 0` is where the break $`m` occurs
+({name}`TauCeti.separationCornerMatrix_apply_eq_top_iff`), and the corner $`\rho = 0` is the stratum
+of {lean}`b` ({name}`TauCeti.separationCornerMatrix_mem_separationStratum_iff`). -/
 def separationCornerChart :
     (LinearMap.ker (LinearMap.funLeft ℝ ℝ c) × (Fin k → ℝ≥0)) ≃ₜ separationCornerSet b where
   toFun p := ⟨separationCornerMatrix b p.1 p.2,

@@ -13,6 +13,9 @@ public import Mathlib.Topology.Algebra.Ring.Ideal
 public import TauCeti.RingTheory.IntegralClosure.PowRelation
 public import TauCeti.Topology.Algebra.IsUniformGroup.Subring
 public import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of nonarchimedean groups and rings
@@ -23,50 +26,56 @@ is the closure of the zero ideal, and integral closedness of an open subring sur
 The intrinsic completion of any subring is canonically the closure of its image in the ambient
 completion.
 
-They are stated here rather than alongside the Huber-ring theory that uses them, since none
-mentions a pair of definition or an adic topology, and they live in the `UniformSpace.Completion`
-namespace of the construction they describe, or in the `Subring` namespace for its intrinsic
-completion, rather than in a `TauCeti` one.
+They are stated here rather than alongside the Huber-ring theory that uses them, since none mentions
+a pair of definition or an adic topology, and they live in the {name}`UniformSpace.Completion`
+namespace of the construction they describe, or in the {name}`Subring` namespace for its intrinsic
+completion, rather than in a TauCeti one.
 
-The integral-closedness result is Huber's Lemma 2.4.3(iv), Wedhorn's Lemma 7.47(4): if `G` is *open*
-and integrally closed in `A`, the closure `Ĝ` of its image in `Â` is integrally closed in `Â`.
-The proof below is Huber's. The integral closure `H` of `Ĝ` in `Â` contains the open subring
-`Ĝ`, hence is open, so every neighbourhood of a point of `H` meets the image of `A` inside `H`.
-For such an image `i b`, an integral relation over `Ĝ` is perturbed one coefficient at a time
-into a relation whose coefficients come from `G`; openness of `Ĝ` keeps the value of the
-perturbed relation at `i b` inside `Ĝ`, and an open `G` is closed, hence exactly the preimage of
-`Ĝ`, so that value is the image of an element of `G`. Subtracting it from the constant term
-leaves an integral relation for `b` over `G`, so `b ∈ G`, and `i b` therefore lies in the image
-of `G`.
+The integral-closedness result is Huber's Lemma 2.4.3(iv), Wedhorn's Lemma 7.47(4): if $`G` is
+_open_ and integrally closed in $`A`, the closure $`\hat{G}` of its image in $`\hat{A}` is
+integrally closed in $`\hat{A}`. The proof below is Huber's. The integral closure $`H` of $`\hat{G}`
+in $`\hat{A}` contains the open subring $`\hat{G}`, hence is open, so every neighbourhood of a point
+of $`H` meets the image of $`A` inside $`H`. For such an image $`i(b)`, an integral relation over
+$`\hat{G}` is perturbed one coefficient at a time into a relation whose coefficients come from $`G`;
+openness of $`\hat{G}` keeps the value of the perturbed relation at $`i(b)` inside $`\hat{G}`, and
+an open $`G` is closed, hence exactly the preimage of $`\hat{G}`, so that value is the image of an
+element of $`G`. Subtracting it from the constant term leaves an integral relation for $`b` over
+$`G`, so $`b \in G`, and $`i(b)` therefore lies in the image of $`G`.
 
 ## Main results
 
-* `UniformSpace.Completion.isOpen_closure_image_coe`: the closure in `Â` of the image of an open
-  additive subgroup of `A` is open, and
-  `UniformSpace.Completion.isOpen_topologicalClosure_map_coeRingHom` says the same of an open
-  subring.
-* `UniformSpace.Completion.preimage_closure_image_coe`: for an *open* subgroup `G`, the preimage
-  under `A → Â` of the closure of the image of `G` is `G` itself. With the openness result above
-  this is the bijection of Wedhorn's Example 5.33 between the open subgroups of `A` and of `Â`.
-* `UniformSpace.Completion.ker_coeRingHom`: the kernel of `A → Â` is the closure of `⊥`.
-* `Subring.completionEquivClosure`: the completion of a subring is isomorphic to the closure
-  of its image in the ambient completion. It uses Mathlib's
-  `Completion.isUniformInducing_extension` and `IsUniformEmbedding.isClosedEmbedding`.
-* `UniformSpace.Completion.isIntegrallyClosedIn_topologicalClosure_map_coeRingHom`:
-  Huber's Lemma 2.4.3(iv), the closure in `Â` of the image of an open subring of `A` integrally
-  closed in `A` is integrally closed in `Â`.
+* {forward}`UniformSpace.Completion.isOpen_closure_image_coe`: the closure in $`\hat{A}` of the
+  image of an open additive subgroup of $`A` is open, and
+  {forward}`UniformSpace.Completion.isOpen_topologicalClosure_map_coeRingHom` says the same of an
+  open subring.
+* {forward}`UniformSpace.Completion.preimage_closure_image_coe`: for an _open_ subgroup $`G`, the
+  preimage under {forward_lean}`A → Â` of the closure of the image of $`G` is $`G` itself. With the
+  openness result above this is the bijection of Wedhorn's Example 5.33 between the open subgroups
+  of $`A` and of {forward_lean}`Â`.
+* {forward}`UniformSpace.Completion.ker_coeRingHom`: the kernel of $`A \to \hat{A}` is the closure
+  of $`\bot`.
+* {forward}`Subring.completionEquivClosure`: the completion of a subring is isomorphic to the
+  closure of its image in the ambient completion. It uses Mathlib's
+  {name (full := UniformSpace.Completion.isUniformInducing_extension)}`Completion.isUniformInducing_extension`
+  and {name}`IsUniformEmbedding.isClosedEmbedding`.
+* {forward}`UniformSpace.Completion.isIntegrallyClosedIn_topologicalClosure_map_coeRingHom`: Huber's
+  Lemma 2.4.3(iv), the closure in $`\hat{A}` of the image of an open subring of $`A` integrally
+  closed in $`A` is integrally closed in $`\hat{A}`.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition and Definition 5.32 and Example 5.33, for
-  the completion of a topological group and ring; `ker_coeRingHom` is the statement there that
-  the completion map has kernel `closure {0}`. Lemma 7.47(4) there is the statement that integral
-  closedness of an open subring survives completion.
-* R. Huber, *Bewertungsspektrum und rigide Geometrie*, Regensburger Mathematische Schriften 23,
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Proposition and Definition 5.32 and Example 5.33,
+  for the completion of a topological group and ring;
+  {forward (full := UniformSpace.Completion.ker_coeRingHom)}`ker_coeRingHom` is the statement there
+  that the completion map has kernel {lean}`closure {0}`. Lemma 7.47(4) there is the statement that
+  integral closedness of an open subring survives completion.
+* R. Huber, _Bewertungsspektrum und rigide Geometrie_, Regensburger Mathematische Schriften 23,
   Universität Regensburg, 1993, Lemma 2.4.3(iv), whose proof
-  `UniformSpace.Completion.isIntegrallyClosedIn_topologicalClosure_map_coeRingHom` follows.
-* Mathlib's `Mathlib/Topology/Algebra/Nonarchimedean/Completion.lean`, whose openness proof runs
-  the same `closure_image_mem_nhds`-then-`isOpen_of_mem_nhds` argument these proofs follow.
+  {forward}`UniformSpace.Completion.isIntegrallyClosedIn_topologicalClosure_map_coeRingHom` follows.
+* Mathlib's {module}`Mathlib.Topology.Algebra.Nonarchimedean.Completion`, whose openness proof runs
+  the same argument these proofs follow: first
+  {name (full := IsDenseInducing.closure_image_mem_nhds)}`closure_image_mem_nhds`, then
+  {name (full := AddSubgroup.isOpen_of_mem_nhds)}`isOpen_of_mem_nhds`.
 -/
 
 public section
@@ -88,15 +97,15 @@ theorem isOpen_closure_image_coe [IsUniformAddGroup A] {G : AddSubgroup A}
   rw [Completion.coe_zero] at hmem
   exact AddSubgroup.isOpen_of_mem_nhds ((G.map Completion.toCompl).topologicalClosure) hmem
 
-/-- **An open additive subgroup is recovered from the closure of its image.** For `G` open, the
-preimage under `A → Â` of the closure of the image of `G` is `G` itself.
+/-- *An open additive subgroup is recovered from the closure of its image.* For {lean}`G` open, the
+preimage under {forward_lean}`A → Â` of the closure of the image of {lean}`G` is {lean}`G` itself.
 
 For a uniform additive group, this is the injectivity half of the bijection
-`G ↦ closure (ι '' G)` between the open subgroups of `A` and those of `Â`
-(Wedhorn, Example 5.33); `isOpen_closure_image_coe` says the map lands in open subgroups.
-No separation assumption on `A` is needed. Separate continuity of addition suffices for this
-preimage equality: an open subgroup is closed, and the completion map induces the topology
-on `A`. -/
+$`G \mapsto \operatorname{closure}(\iota(G))` between the open subgroups of {lean}`A` and those of
+{forward_lean}`Â` (Wedhorn, Example 5.33); {name}`isOpen_closure_image_coe` says the map lands in
+open subgroups. No separation assumption on {lean}`A` is needed. Separate continuity of addition
+suffices for this preimage equality: an open subgroup is closed, and the completion map induces the
+topology on {lean}`A`. -/
 theorem preimage_closure_image_coe [SeparatelyContinuousAdd A] {G : AddSubgroup A}
     (hG : IsOpen (G : Set A)) :
     ((↑) : A → Completion A) ⁻¹' closure (((↑) : A → Completion A) '' (G : Set A))
@@ -110,13 +119,15 @@ section Ring
 
 variable {A : Type*} [Ring A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
 
-/-- The completion map `A →+* Â`, read as a function, is the coercion `A → Â`. Mathlib's
-`Filter.Germ.coe_coeRingHom` is the same statement for germs. -/
+/-- The completion map (the ring homomorphism from $`A` to $`\hat{A}`), read as a function, is the
+coercion $`A \to \hat{A}`. Mathlib's
+{name (scope := "Mathlib.Order.Filter.Germ.Basic")}`Filter.Germ.coe_coeRingHom` is the same
+statement for germs. -/
 @[simp]
 theorem coe_coeRingHom :
     ⇑(Completion.coeRingHom : A →+* Completion A) = ((↑) : A → Completion A) := (rfl)
 
-/-- The kernel of the completion map `A → Â` is the closure of the zero ideal. -/
+/-- The kernel of the completion map $`A \to \hat{A}` is the closure of the zero ideal. -/
 theorem ker_coeRingHom :
     RingHom.ker (Completion.coeRingHom : A →+* Completion A) = (⊥ : Ideal A).closure := by
   ext x
@@ -124,25 +135,27 @@ theorem ker_coeRingHom :
     Completion.isDenseInducing_coe.isInducing.closure_eq_preimage_closure_image]
   simp
 
-/-- The closure `Ĝ` in `Â` of the image of a subring `G` of `A` is, as a set, the closure of the
-image of `G` under the completion coercion. This unfolds `Subring.topologicalClosure` and
-`Subring.map` in one step; it is how every argument below passes between `Ĝ` and that closure. -/
+/-- The closure $`\hat{G}` in $`\hat{A}` of the image of a subring {lean}`G` of {lean}`A` is, as a
+set, the closure of the image of {lean}`G` under the completion coercion. This unfolds
+{name}`Subring.topologicalClosure` and {name}`Subring.map` in one step; it is how every argument
+below passes between $`\hat{G}` and that closure. -/
 theorem coe_topologicalClosure_map_coeRingHom (G : Subring A) :
     ((G.map Completion.coeRingHom).topologicalClosure : Set (Completion A))
       = closure (((↑) : A → Completion A) '' (G : Set A)) := by
   rw [Subring.coe_topologicalClosure, Subring.coe_map, coe_coeRingHom]
 
-/-- Membership in the closure `Ĝ` in `Â` of the image of a subring `G` of `A`, in the form the
-`closure` API consumes. This is the `mem_`-half of the pair whose `coe_` half is above; the
-proofs below pass between the two forms at three separate sites. -/
+/-- Membership in the closure $`\hat{G}` in $`\hat{A}` of the image of a subring {lean}`G` of
+{lean}`A`, in the form the {name}`closure` API consumes. This is the membership half of the pair
+whose coercion half is {name}`coe_topologicalClosure_map_coeRingHom` above; the proofs below pass
+between the two forms at three separate sites. -/
 @[simp]
 theorem mem_topologicalClosure_map_coeRingHom_iff {G : Subring A} {x : Completion A} :
     x ∈ (G.map Completion.coeRingHom).topologicalClosure
       ↔ x ∈ closure (((↑) : A → Completion A) '' (G : Set A)) := by
   rw [← SetLike.mem_coe, coe_topologicalClosure_map_coeRingHom]
 
-/-- The closure in `Â` of the image of an open subring of `A` is open: the subring form of
-`isOpen_closure_image_coe`. -/
+/-- The closure in $`\hat{A}` of the image of an open subring of {lean}`A` is open: the subring form
+of {name}`isOpen_closure_image_coe`. -/
 theorem isOpen_topologicalClosure_map_coeRingHom {G : Subring A} (hG : IsOpen (G : Set A)) :
     IsOpen ((G.map Completion.coeRingHom).topologicalClosure : Set (Completion A)) := by
   rw [coe_topologicalClosure_map_coeRingHom, ← Subring.coe_toAddSubgroup]
@@ -154,13 +167,13 @@ section IntegrallyClosed
 
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
 
-/-- The one analytic step of Huber's Lemma 2.4.3(iv): an element `y` of the closure `Ĝ` of the
-image of an *open* subring `G` can be replaced by the image of an element of `G` so closely that
-`Ĝ` still absorbs the error after it is multiplied by an arbitrary `z`.
+/-- The one analytic step of Huber's Lemma 2.4.3(iv): an element {lean}`y` of the closure $`\hat{G}`
+of the image of an _open_ subring {lean}`G` can be replaced by the image of an element of {lean}`G`
+so closely that $`\hat{G}` still absorbs the error after it is multiplied by an arbitrary {lean}`z`.
 
-Openness is exactly what is used: it makes `Ĝ` a neighbourhood of zero, so multiplication by `z`
-carries a small enough neighbourhood of `y` back into `Ĝ`, and `y` lies in the closure of the
-image of `G`, which supplies a point of that neighbourhood. -/
+Openness is exactly what is used: it makes $`\hat{G}` a neighbourhood of zero, so multiplication by
+{lean}`z` carries a small enough neighbourhood of {lean}`y` back into $`\hat{G}`, and {lean}`y` lies
+in the closure of the image of {lean}`G`, which supplies a point of that neighbourhood. -/
 private theorem exists_mem_coe_sub_mul_mem_topologicalClosure {G : Subring A}
     (hG : IsOpen (G : Set A)) {y : Completion A}
     (hy : y ∈ (G.map Completion.coeRingHom).topologicalClosure) (z : Completion A) :
@@ -177,14 +190,17 @@ private theorem exists_mem_coe_sub_mul_mem_topologicalClosure {G : Subring A}
       (mem_topologicalClosure_map_coeRingHom_iff.mp hy) _ hVopen hyV
   exact ⟨d, hdG, hw⟩
 
-/-- Huber's Lemma 2.4.3(iv) for a single element of `A`: if the image in `Â` of `b : A` is integral
-over the closure `Ĝ` of the image of an open subring `G`, then `b` is already integral over `G`.
+/-- Huber's Lemma 2.4.3(iv) for a single element of {lean}`A`: if the image in $`\hat{A}` of
+$`b : A` is integral over the closure $`\hat{G}` of the image of an open subring {lean}`G`, then
+{lean}`b` is already integral over {lean}`G`.
 
-An integral relation for the image of `b` over `Ĝ` is perturbed one coefficient at a time by
-`exists_mem_coe_sub_mul_mem_topologicalClosure`, which leaves the value of the relation at the
-image of `b` inside `Ĝ`. Being open, `G` is closed, hence exactly the preimage of `Ĝ`
-(`IsInducing.closure_eq_preimage_closure_image`), so that value is the image of an element of
-`G`; subtracting it from the constant term turns the perturbed relation into one over `G`. -/
+An integral relation for the image of {lean}`b` over $`\hat{G}` is perturbed one coefficient at a
+time by {name}`exists_mem_coe_sub_mul_mem_topologicalClosure`, which leaves the value of the
+relation at the image of {lean}`b` inside $`\hat{G}`. Being open, {lean}`G` is closed, hence exactly
+the preimage of $`\hat{G}`
+({name (full := Topology.IsInducing.closure_eq_preimage_closure_image)}`IsInducing.closure_eq_preimage_closure_image`),
+so that value is the image of an element of {lean}`G`; subtracting it from the constant term turns
+the perturbed relation into one over {lean}`G`. -/
 private theorem isIntegral_of_isIntegral_topologicalClosure_coe {G : Subring A}
     (hG : IsOpen (G : Set A)) {b : A}
     (hb : IsIntegral ((G.map Completion.coeRingHom).topologicalClosure) (b : Completion A)) :
@@ -223,8 +239,8 @@ private theorem isIntegral_of_isIntegral_topologicalClosure_coe {G : Subring A}
     · exact hdG (j + 1) hi
   · rwa [Finset.sum_range_succ']
 
-/-- **Huber's Lemma 2.4.3(iv)**: the closure in `Â` of the image of an open subring `G` of `A` that
-is integrally closed in `A` is integrally closed in `Â`. -/
+/-- *Huber's Lemma 2.4.3(iv)*: the closure in $`\hat{A}` of the image of an open subring {lean}`G`
+of {lean}`A` that is integrally closed in {lean}`A` is integrally closed in $`\hat{A}`. -/
 theorem isIntegrallyClosedIn_topologicalClosure_map_coeRingHom {G : Subring A}
     (hG : IsOpen (G : Set A)) [IsIntegrallyClosedIn G A] :
     IsIntegrallyClosedIn ((G.map Completion.coeRingHom).topologicalClosure) (Completion A) := by

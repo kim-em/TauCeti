@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.LocalField.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Smooth.Group.Basic
 import TauCeti.NumberTheory.LocalField.NormedField
 
+set_option doc.verso true
+
 /-!
 # Smooth maps on convolution points over a local field
 

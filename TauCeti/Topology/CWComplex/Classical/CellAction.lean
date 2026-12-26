@@ -8,35 +8,40 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import TauCeti.Topology.CWComplex.Classical.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions on the cells of a relative CW complex
 
-A monoid action carrying each open `n`-cell onto an open `n`-cell induces an action on the
-`n`-cells. Continuous translations also carry closed cells onto the corresponding closed cells when
-the ambient space is Hausdorff. For a group action, freeness on `n`-cells is equivalent to trivial
-stabilizers of open `n`-cells.
+A monoid action carrying each open $`n`-cell onto an open $`n`-cell induces an action on the
+$`n`-cells. Continuous translations also carry closed cells onto the corresponding closed cells when
+the ambient space is Hausdorff. For a group action, freeness on $`n`-cells is equivalent to trivial
+stabilizers of open $`n`-cells.
 
 ## Main results
 
-* `TauCeti.smul_mem_complex` and `TauCeti.smul_mem_skeletonLT`: a fixed translation carrying open
-  cells onto open cells of the same dimension preserves a CW complex and its skeletal filtration.
-* `TauCeti.smul_closedCell_of_smul_openCell`: continuous translations carrying an open cell onto
-  another also carry the corresponding closed cells onto each other.
-* `TauCeti.smul_openCell_eq_of_mem`: a translation sending an open cell onto some open cell and
-  mapping one of its points into an open cell sends it onto that open cell.
-* `TauCeti.cellMulAction`: the induced monoid action on `n`-cells.
-* `TauCeti.smul_openCell` and `TauCeti.smul_mem_openCell_smul`: compatibility with open cells.
-* `TauCeti.smul_closedCell`: compatibility with closed cells for continuous translations.
-* `TauCeti.isCancelSMul_cell_iff`: freeness of the induced group action on `n`-cells in terms of
-  open-cell stabilizers.
-* `TauCeti.cellActionSMul` and `TauCeti.isCellular_cellActionSMul`: continuous translations
-  preserving open cells restrict to cellular self-maps of a CW complex.
+* {forward}`TauCeti.smul_mem_complex` and {forward}`TauCeti.smul_mem_skeletonLT`: a fixed
+  translation carrying open cells onto open cells of the same dimension preserves a CW complex and
+  its skeletal filtration.
+* {forward}`TauCeti.smul_closedCell_of_smul_openCell`: continuous translations carrying an open cell
+  onto another also carry the corresponding closed cells onto each other.
+* {forward}`TauCeti.smul_openCell_eq_of_mem`: a translation sending an open cell onto some open cell
+  and mapping one of its points into an open cell sends it onto that open cell.
+* {forward}`TauCeti.cellMulAction`: the induced monoid action on $`n`-cells.
+* {forward}`TauCeti.smul_openCell` and {forward}`TauCeti.smul_mem_openCell_smul`: compatibility with
+  open cells.
+* {forward}`TauCeti.smul_closedCell`: compatibility with closed cells for continuous translations.
+* {forward}`TauCeti.isCancelSMul_cell_iff`: freeness of the induced group action on $`n`-cells in
+  terms of open-cell stabilizers.
+* {forward}`TauCeti.cellActionSMul` and {forward}`TauCeti.isCellular_cellActionSMul`: continuous
+  translations preserving open cells restrict to cellular self-maps of a CW complex.
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Section II.1 (free `G`-CW complexes).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* T. tom Dieck, _Transformation Groups_, de Gruyter, 1987, Section II.1 (free $`G`-CW complexes).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Topology of Cell Complexes.
 -/
 
@@ -64,8 +69,8 @@ lemma smul_mem_complex {C : Set E} [CWComplex C] [SMul G E]
   obtain ⟨j, hj⟩ := hcell m i
   exact openCell_subset_complex m j (hj ▸ smul_mem_smul_set hi)
 
-/-- Translation by a fixed element carrying each open cell of dimension `< n` onto an open cell of
-the same dimension preserves `skeletonLT C n`. -/
+/-- Translation by a fixed element carrying each open cell of dimension $`< n` onto an open cell of
+the same dimension preserves {lean}`skeletonLT C n`. -/
 lemma smul_mem_skeletonLT {C : Set E} [CWComplex C] [T2Space E] [SMul G E]
     {g : G} {n : ℕ∞}
     (hcell : ∀ (m : ℕ), (m : ℕ∞) < n → ∀ (i : cell C m),
@@ -88,8 +93,8 @@ lemma smul_closedCell_of_smul_openCell {C D C' D' : Set E} [RelCWComplex C D] [R
   simpa only [image_smul, h, closure_openCell_eq_closedCell] using
     image_closure_of_isCompact hcompact (continuous_const_smul g).continuousOn
 
-/-- If `g` carries `openCell n i` onto some open cell and maps a point of `openCell n i` into
-`openCell m j`, then `g • openCell n i = openCell m j`. -/
+/-- If {lean}`g` carries {lean}`openCell n i` onto some open cell and maps a point of
+{lean}`openCell n i` into {lean}`openCell m j`, then {lean}`g • openCell n i = openCell m j`. -/
 lemma smul_openCell_eq_of_mem {C D : Set E} [RelCWComplex C D] [SMul G E]
     {n m : ℕ} {i : cell C n} {j : cell C m} {g : G}
     (hcell : ∃ (k : ℕ) (l : cell C k), g • openCell n i = openCell k l)
@@ -106,23 +111,24 @@ section CellAction
 variable {C D : Set E} [RelCWComplex C D] [Monoid G] [MulAction G E] {n : ℕ}
   (hcell : ∀ (g : G) (i : cell C n), ∃ j : cell C n, g • openCell n i = openCell n j)
 
-/-- If a monoid `G` acts on `E` and carries every open `n`-cell of the relative CW complex
-`(C, D)` onto an open `n`-cell, this translation of open cells is an action of `G` on the
-`n`-cells. It is the unique such action, since a cell is determined by its open cell
-(`TauCeti.smul_openCell`). -/
+/-- If a monoid {lean}`G` acts on {lean}`E` and carries every open {lean}`n`-cell of the relative CW
+complex $`(C, D)` onto an open {lean}`n`-cell, this translation of open cells is an action of
+{lean}`G` on the {lean}`n`-cells. It is the unique such action, since a cell is determined by its
+open cell ({forward}`TauCeti.smul_openCell`). -/
 @[implicit_reducible]
 def cellMulAction : MulAction G (cell C n) :=
   letI : SMul G (cell C n) := ⟨fun g i ↦ (hcell g i).choose⟩
   Function.Injective.mulAction (openCell (C := C) n) (fun _ _ ↦ openCell_congr n)
     fun g i ↦ (hcell g i).choose_spec.symm
 
-/-- **The action on cells translates open cells.** -/
+/-- *The action on cells translates open cells.* -/
 theorem smul_openCell (g : G) (i : cell C n) :
     letI := cellMulAction hcell
     g • openCell n i = openCell n (g • i) :=
   (hcell g i).choose_spec
 
-/-- The translate by `g` of a point of the open cell of `i` lies in the open cell of `g • i`. -/
+/-- The translate by {lean}`g` of a point of the open cell of {lean}`i` lies in the open cell of
+$`g \cdot i`. -/
 theorem smul_mem_openCell_smul (g : G) {i : cell C n} {y : E} (hy : y ∈ openCell n i) :
     letI := cellMulAction hcell
     g • y ∈ openCell n (g • i) :=
@@ -138,8 +144,8 @@ end CellAction
 
 section FreeCellAction
 
-/-- The induced group action on `n`-cells is free iff `g` carries an open `n`-cell onto itself
-only when `g = 1`. -/
+/-- The induced group action on {lean}`n`-cells is free iff $`g` carries an open {lean}`n`-cell onto
+itself only when $`g = 1`. -/
 theorem isCancelSMul_cell_iff {C D : Set E} [RelCWComplex C D] [Group G] [MulAction G E] {n : ℕ}
     (hcell : ∀ (g : G) (i : cell C n), ∃ j : cell C n, g • openCell n i = openCell n j) :
     (letI := cellMulAction hcell; IsCancelSMul G (cell C n)) ↔
@@ -155,14 +161,15 @@ section CellularMap
 
 variable (C : Set E) [CWComplex C]
 
-/-- Continuous translation by `g`, restricted to a CW complex `C` whose open cells it carries
-onto open cells of the same dimension. -/
+/-- Continuous translation by {lean}`g`, restricted to a CW complex {lean}`C` whose open cells it
+carries onto open cells of the same dimension. -/
 def cellActionSMul [SMul G E] [ContinuousConstSMul G E] (g : G)
     (hg : ∀ (n : ℕ) (i : cell C n), ∃ j : cell C n, g • openCell n i = openCell n j) :
     TopCat.of C ⟶ TopCat.of C :=
   TopCat.ofHom ⟨fun x ↦ ⟨g • x.val, smul_mem_complex hg x.property⟩, by fun_prop⟩
 
-/-- On the ambient space, `TauCeti.cellActionSMul` acts by scalar multiplication by `g`. -/
+/-- On the ambient space, {name}`TauCeti.cellActionSMul` acts by scalar multiplication by {lean}`g`.
+-/
 @[simp]
 theorem coe_cellActionSMul_apply [SMul G E] [ContinuousConstSMul G E] (g : G)
     (hg : ∀ (n : ℕ) (i : cell C n), ∃ j : cell C n, g • openCell n i = openCell n j) (x : C) :
@@ -189,8 +196,8 @@ theorem cellActionSMul_mul [Mul G] [SMul G E] [IsScalarTower G G E] [ContinuousC
     ((coe_cellActionSMul_apply C g hg (cellActionSMul C h hh x)).trans
       (congrArg (g • ·) (coe_cellActionSMul_apply C h hh x))).symm)
 
-/-- **Continuous translation carrying open cells onto open cells of the same dimension is
-cellular.** -/
+/-- *Continuous translation carrying open cells onto open cells of the same dimension is
+cellular.* -/
 theorem isCellular_cellActionSMul [T2Space E] [SMul G E] [ContinuousConstSMul G E] (g : G)
     (hg : ∀ (n : ℕ) (i : cell C n), ∃ j : cell C n, g • openCell n i = openCell n j) :
     IsCellular C C (cellActionSMul C g hg) :=

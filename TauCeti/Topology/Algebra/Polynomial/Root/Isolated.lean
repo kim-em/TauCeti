@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso true
+
 /-!
 # Roots of a polynomial are isolated
 
-A nonzero polynomial over `R` has finitely many roots in an integral domain `A` that is a faithful
-`R`-algebra. When `A` carries a T₁ topology, finite sets are closed, so every point `x` of `A` has
-a neighbourhood containing no root of the polynomial other than (possibly) `x` itself.
+A nonzero polynomial over $`R` has finitely many roots in an integral domain $`A` that is a faithful
+$`R`-algebra. When $`A` carries a T₁ topology, finite sets are closed, so every point $`x` of $`A`
+has a neighbourhood containing no root of the polynomial other than (possibly) $`x` itself.
 -/
 
 public section
@@ -22,8 +24,8 @@ open Filter Topology
 
 namespace Polynomial
 
-/-- The roots of a nonzero polynomial are isolated: near any point `x` of a T₁ faithful algebra
-that is an integral domain, every root of the polynomial is `x`. -/
+/-- The roots of a nonzero polynomial are isolated: near any point {lean}`x` of a T₁ faithful
+algebra that is an integral domain, every root of the polynomial is {lean}`x`. -/
 theorem eventually_aeval_eq_zero_imp_eq {R A : Type*} [CommRing R] [CommRing A] [IsDomain A]
     [Algebra R A] [FaithfulSMul R A] [TopologicalSpace A] [T1Space A] {f : R[X]} (hf : f ≠ 0)
     (x : A) : ∀ᶠ w in 𝓝 x, aeval w f = 0 → w = x := by

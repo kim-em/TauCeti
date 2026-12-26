@@ -10,98 +10,111 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Homotopy.Path
 
 import TauCeti.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a loop and the angle swept by a path in the circle
 
-A loop `γ` in the unit circle `Circle`, based at `x`, lifts along the universal covering
-`Circle.exp : ℝ → Circle`, `t ↦ e^{it}`, to a continuous angle function `θ : [0, 1] → ℝ` with
-`exp (θ t) = γ t` (Mathlib's path lifting, `IsCoveringMap.liftPath`). Since the loop is closed,
-`θ 1 - θ 0` is an integer multiple of `2π`, and since two continuous lifts of the same map differ
-by a constant, this integer does not depend on the lift. It is the **degree** (or winding number)
-`Circle.degree γ` of the loop: the number of times it runs counterclockwise around the circle.
+A loop $`\gamma` in the unit circle {name}`Circle`, based at $`x`, lifts along the universal
+covering {lean}`Circle.exp : ℝ → Circle`, $`t \mapsto e^{it}`, to a continuous angle function
+$`\theta : [0, 1] \to \mathbb{R}` with $`\exp(\theta(t)) = \gamma(t)` (Mathlib's path lifting,
+{name}`IsCoveringMap.liftPath`). Since the loop is closed, $`\theta 1 - \theta 0` is an integer
+multiple of $`2\pi`, and since two continuous lifts of the same map differ by a constant, this
+integer does not depend on the lift. It is the *degree* (or winding number)
+{forward_lean}`Circle.degree γ` of the loop: the number of times it runs counterclockwise around the
+circle.
 
-The degree is characterized by any one continuous lift (`Circle.sub_eq_degree_mul` and
-`Circle.degree_eq_of_sub_eq`), which is how it is computed in practice. It is invariant under
-homotopies through loops, whose basepoint may move (`Circle.degree_eq_of_homotopy`), in particular
-under homotopies of based loops (`Circle.degree_eq_of_homotopic`). It is additive under the
-concatenation (`Circle.degree_trans`) and the pointwise product (`Circle.degree_mul`) of loops,
-because angle functions concatenate and add, and reversing a loop negates it
-(`Circle.degree_symm`). Raising a loop pointwise to the `n`-th power multiplies its degree by `n`
-(`Circle.degree_map_pow`, and `Circle.degree_map_zpow` for integer powers), and inverting it
-pointwise negates its degree (`Circle.degree_inv`). The degree of a monomial
-`t ↦ x(t) ^ a * y(t) ^ b` in the coordinates of a loop of the torus is `a deg x + b deg y`
-(`Circle.degree_eq_of_forall_eq_zpow_mul_zpow`).
-A loop that avoids a point has degree zero, so two loops that are never antipodal have the same
-degree (`Circle.degree_eq_of_forall_ne_neg`). In particular, the loop of directions `z t / ‖z t‖`
-of a family of complex numbers keeps its degree under perturbations of `z` smaller than `‖z‖`
-(`Circle.degree_eq_of_norm_sub_lt`), the dog-on-a-leash principle.
+The degree is characterized by any one continuous lift ({forward}`Circle.sub_eq_degree_mul` and
+{forward}`Circle.degree_eq_of_sub_eq`), which is how it is computed in practice. It is invariant
+under homotopies through loops, whose basepoint may move ({forward}`Circle.degree_eq_of_homotopy`),
+in particular under homotopies of based loops ({forward}`Circle.degree_eq_of_homotopic`). It is
+additive under the concatenation ({forward}`Circle.degree_trans`) and the pointwise product
+({forward}`Circle.degree_mul`) of loops, because angle functions concatenate and add, and reversing
+a loop negates it ({forward}`Circle.degree_symm`). Raising a loop pointwise to the $`n`-th power
+multiplies its degree by $`n` ({forward}`Circle.degree_map_pow`, and
+{forward}`Circle.degree_map_zpow` for integer powers), and inverting it pointwise negates its degree
+({forward}`Circle.degree_inv`). The degree of a monomial $`t \mapsto x(t)^a \cdot y(t)^b` in the
+coordinates of a loop of the torus is $`a \deg x + b \deg y`
+({forward}`Circle.degree_eq_of_forall_eq_zpow_mul_zpow`). A loop that avoids a point has degree
+zero, so two loops that are never antipodal have the same degree
+({forward}`Circle.degree_eq_of_forall_ne_neg`). In particular, the loop of directions
+$`z t / \|z t\|` of a family of complex numbers keeps its degree under perturbations of $`z` smaller
+than $`\|z\|` ({forward}`Circle.degree_eq_of_norm_sub_lt`), the dog-on-a-leash principle.
 
 The degree is the integer that Tau Ceti's identification
-`Circle.fundamentalGroupMulEquiv : π₁(Circle, x) ≃* Multiplicative ℤ` assigns to the class of the
-loop (`Circle.fundamentalGroupMulEquiv_fromPath`); the lift description is what makes it computable
-and gives its invariance under free homotopies, changes of basepoint
-(`Circle.degree_symm_trans_trans`) and pointwise products. It is the invariant through
-which the Maslov index of a loop of totally real subspaces is defined.
+$`\pi_1(\mathrm{Circle}, x) \simeq_{*} \operatorname{Multiplicative} \mathbb{Z}`,
+{name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup")}`Circle.fundamentalGroupMulEquiv`,
+assigns to the class of the loop
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup")}`Circle.fundamentalGroupMulEquiv_fromPath`);
+the lift description is what makes it computable and gives its invariance under free homotopies,
+changes of basepoint ({forward}`Circle.degree_symm_trans_trans`) and pointwise products. It is the
+invariant through which the Maslov index of a loop of totally real subspaces is defined.
 
-More generally, a path `γ` from `x` to `y`, not necessarily closed, has a well-defined **swept
-angle** `Circle.angleChange γ = θ 1 - θ 0`, for any continuous lift `θ`. Its exponential is
-`y / x`, it is `2π` times the degree on loops, and it is additive under concatenation and pointwise
-products, odd under reversal and pointwise inversion, and invariant under homotopies fixing the
-endpoints. It is the
-continuous part of the Maslov index of a path of Lagrangian frames.
-The same angle for an unbundled map `w : I → Circle` is `Circle.sweptAngle w`, set to `0` when
-`w` is not continuous, so that it can be defined before continuity is proved.
+More generally, a path $`\gamma` from $`x` to $`y`, not necessarily closed, has a well-defined
+*swept angle* $`\operatorname{angleChange}(\gamma) = \theta(1) - \theta(0)`, for any continuous lift
+$`\theta`. Its exponential is $`y / x`, it is $`2\pi` times the degree on loops, and it is additive
+under concatenation and pointwise products, odd under reversal and pointwise inversion, and
+invariant under homotopies fixing the endpoints. It is the continuous part of the Maslov index of a
+path of Lagrangian frames. The same angle for an unbundled map $`w` of type
+{forward_lean}`I → Circle` is {forward_lean}`Circle.sweptAngle w`, set to $`0` when $`w` is not
+continuous, so that it can be defined before continuity is proved.
 
 ## Main declarations
 
-* `Circle.degree`: the degree of a loop in the circle.
-* `Circle.sub_eq_degree_mul`: every continuous lift `θ` of a loop satisfies
-  `θ 1 - θ 0 = degree γ * (2 * π)`.
-* `Circle.degree_eq_of_homotopy`: the degree is invariant under free homotopies of loops.
-* `Circle.degree_eq_of_homotopy_div_norm`: the loops of directions of the two ends of a
-  homotopy of closed curves in `ℂ` avoiding `0` have the same degree.
-* `Circle.eq_zero_of_homotopy_div_norm_exp`: a curve whose direction turns uniformly through a
-  multiple `a` of a full turn is homotopic away from `0` to a curve of constant direction only if
-  `a = 0`.
-* `Circle.degree_symm_trans_trans`: the degree is invariant under change of basepoint.
-* `Circle.degree_trans`, `Circle.degree_symm`: the degree of a concatenation of loops is the sum
-  of the degrees, and reversing a loop negates its degree.
-* `Circle.degree_mul`: the degree of a pointwise product of loops is the sum of the degrees.
-* `Circle.degree_map_pow`: the pointwise `n`-th power of a loop has `n` times its degree.
-* `Circle.expLoop`, `Circle.degree_expLoop`: the loop `t ↦ exp(2πit)`, going once
-  counterclockwise around the circle, has degree `1`.
-* `Circle.degree_eq_of_forall_eq_pow`: for `a`, `b` of the same sign the loop `t ↦ (z / ‖z‖)ⁿ`,
-  `z = a cos 2πt + i b sin 2πt`, has degree `n`.
-* `Circle.degree_inv`: the pointwise inverse of a loop has the opposite degree.
-* `Circle.degree_map_zpow`: the pointwise `n`-th power of a loop, for an integer `n`, has `n`
-  times its degree.
-* `Circle.degree_eq_of_forall_eq_zpow_mul_zpow`: the loop `t ↦ x(t) ^ a * y(t) ^ b` built from a
-  loop `(x, y)` of the torus has degree `a deg x + b deg y`.
-* `Circle.degree_congr`: loops agreeing pointwise have the same degree.
-* `Circle.degree_eq_zero_of_forall_ne`: a loop avoiding a point of the circle has degree `0`.
-* `Circle.degree_eq_of_forall_ne_neg`: two loops that are never antipodal have the same degree.
-* `Circle.degree_eq_of_norm_sub_lt`: the loops of directions of two families `z` and `w` of complex
-  numbers with `‖z t - w t‖ < ‖w t‖` have the same degree.
-* `Circle.exists_lift`: every path in the circle has a continuous lift through `Circle.exp`.
-* `Circle.angleChange`: the angle swept by a path in the circle.
-* `Circle.angleChange_eq_sub`: it is `θ 1 - θ 0` for every continuous lift `θ`.
-* `Circle.angleChange_eq_of_homotopy`, `Circle.angleChange_eq_of_homotopic`: it is invariant
-  under homotopies along which the quotient of the endpoints is constant, in particular under
-  those fixing the endpoints.
-* `Circle.angleChange_trans`, `Circle.angleChange_mul`: it is additive under concatenation and
-  pointwise products; the corresponding laws of the degree are derived from these.
-* `Circle.angleChange_eq_add_of_halves`: it is the sum of the angles swept by the two halves of
-  the path.
-* `Circle.sweptAngle`: the angle swept by a map `I → Circle`, `0` unless it is continuous, with
-  `Circle.sweptAngle_eq_sub`, `Circle.sweptAngle_const`, `Circle.sweptAngle_mul` and
-  `Circle.sweptAngle_comp_symm`.
-* `Circle.exists_forall_eq_add_of_exp_eq`: on a preconnected space, two continuous lifts of the
-  same map through `Circle.exp` differ by a constant.
-* `Circle.exists_int_forall_eq_add_of_exp_eq`: on a preconnected space, two continuous lifts of
-  the same map through `Circle.exp` differ by a constant integer multiple of `2π`.
-* `IsPreconnected.exists_forall_sub_eq_of_coe_eq`: two real functions continuous on a preconnected
-  set and equal there in `Real.Angle` differ by a constant on it.
+* {forward}`Circle.degree`: the degree of a loop in the circle.
+* {forward}`Circle.sub_eq_degree_mul`: every continuous lift $`\theta` of a loop satisfies
+  $`\theta(1) - \theta(0) = \operatorname{degree}(\gamma) \cdot (2 \cdot \pi)`.
+* {forward}`Circle.degree_eq_of_homotopy`: the degree is invariant under free homotopies of loops.
+* {forward}`Circle.degree_eq_of_homotopy_div_norm`: the loops of directions of the two ends of a
+  homotopy of closed curves in $`\mathbb{C}` avoiding $`0` have the same degree.
+* {forward}`Circle.eq_zero_of_homotopy_div_norm_exp`: a curve whose direction turns uniformly
+  through a multiple $`a` of a full turn is homotopic away from $`0` to a curve of constant
+  direction only if $`a = 0`.
+* {forward}`Circle.degree_symm_trans_trans`: the degree is invariant under change of basepoint.
+* {forward}`Circle.degree_trans`, {forward}`Circle.degree_symm`: the degree of a concatenation of
+  loops is the sum of the degrees, and reversing a loop negates its degree.
+* {forward}`Circle.degree_mul`: the degree of a pointwise product of loops is the sum of the
+  degrees.
+* {forward}`Circle.degree_map_pow`: the pointwise $`n`-th power of a loop has $`n` times its degree.
+* {forward}`Circle.expLoop`, {forward}`Circle.degree_expLoop`: the loop $`t \mapsto \exp(2\pi i t)`,
+  going once counterclockwise around the circle, has degree $`1`.
+* {forward}`Circle.degree_eq_of_forall_eq_pow`: for $`a`, $`b` of the same sign the loop
+  $`t \mapsto (z / \|z\|)^n`, $`z = a \cos(2\pi t) + i b \sin(2\pi t)`, has degree $`n`.
+* {forward}`Circle.degree_inv`: the pointwise inverse of a loop has the opposite degree.
+* {forward}`Circle.degree_map_zpow`: the pointwise $`n`-th power of a loop, for an integer $`n`, has
+  $`n` times its degree.
+* {forward}`Circle.degree_eq_of_forall_eq_zpow_mul_zpow`: the loop $`t \mapsto x(t)^a \cdot y(t)^b`
+  built from a loop $`(x, y)` of the torus has degree $`a \deg x + b \deg y`.
+* {forward}`Circle.degree_congr`: loops agreeing pointwise have the same degree.
+* {forward}`Circle.degree_eq_zero_of_forall_ne`: a loop avoiding a point of the circle has degree
+  $`0`.
+* {forward}`Circle.degree_eq_of_forall_ne_neg`: two loops that are never antipodal have the same
+  degree.
+* {forward}`Circle.degree_eq_of_norm_sub_lt`: the loops of directions of two families $`z` and $`w`
+  of complex numbers with $`\|z t - w t\| < \|w t\|` have the same degree.
+* {forward}`Circle.exists_lift`: every path in the circle has a continuous lift through
+  {name}`Circle.exp`.
+* {forward}`Circle.angleChange`: the angle swept by a path in the circle.
+* {forward}`Circle.angleChange_eq_sub`: it is $`\theta 1 - \theta 0` for every continuous lift
+  $`\theta`.
+* {forward}`Circle.angleChange_eq_of_homotopy`, {forward}`Circle.angleChange_eq_of_homotopic`: it is
+  invariant under homotopies along which the quotient of the endpoints is constant, in particular
+  under those fixing the endpoints.
+* {forward}`Circle.angleChange_trans`, {forward}`Circle.angleChange_mul`: it is additive under
+  concatenation and pointwise products; the corresponding laws of the degree are derived from these.
+* {forward}`Circle.angleChange_eq_add_of_halves`: it is the sum of the angles swept by the two
+  halves of the path.
+* {forward}`Circle.sweptAngle`: the angle swept by a map {forward_lean}`I → Circle`, $`0` unless it
+  is continuous, with {forward}`Circle.sweptAngle_eq_sub`, {forward}`Circle.sweptAngle_const`,
+  {forward}`Circle.sweptAngle_mul` and {forward}`Circle.sweptAngle_comp_symm`.
+* {forward}`Circle.exists_forall_eq_add_of_exp_eq`: on a preconnected space, two continuous lifts of
+  the same map through {name}`Circle.exp` differ by a constant.
+* {forward}`Circle.exists_int_forall_eq_add_of_exp_eq`: on a preconnected space, two continuous
+  lifts of the same map through {name}`Circle.exp` differ by a constant integer multiple of $`2\pi`.
+* {forward}`IsPreconnected.exists_forall_sub_eq_of_coe_eq`: two real functions continuous on a
+  preconnected set and equal there in {name}`Real.Angle` differ by a constant on it.
 -/
 
 public section
@@ -120,7 +133,7 @@ theorem exp_eq_exp_iff_of_mem_Icc_of_mem_Ioo {a b x y : ℝ} (hab : b - a ≤ 2 
   · exact exp_injOn_Ico hab ⟨hx.1, hxb⟩ ⟨hy.1.le, hy.2⟩ h
   · exact exp_injOn_Ioc hab ⟨hy.1.trans hy.2, le_rfl⟩ ⟨hy.1, hy.2.le⟩ h
 
-/-- **Lifts through `exp` are unique up to a constant.** On a preconnected space, two continuous
+/-- *Lifts through {name}`exp` are unique up to a constant.* On a preconnected space, two continuous
 real functions with the same exponential differ by a constant. -/
 theorem exists_forall_eq_add_of_exp_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
     {G G' : A → ℝ} (hG : Continuous G) (hG' : Continuous G')
@@ -132,8 +145,9 @@ theorem exists_forall_eq_add_of_exp_eq {A : Type*} [TopologicalSpace A] [Preconn
     (fun a a' ↦ by simp [exp_sub, h]) a a₀
   linarith
 
-/-- **Lifts through `exp` are unique up to a full turn.** On a preconnected space, two continuous
-real functions with the same exponential differ by a constant integer multiple of `2π`. -/
+/-- *Lifts through {name}`exp` are unique up to a full turn.* On a preconnected space, two
+continuous real functions with the same exponential differ by a constant integer multiple of
+$`2\pi`. -/
 theorem exists_int_forall_eq_add_of_exp_eq {A : Type*} [TopologicalSpace A]
     [PreconnectedSpace A] {G G' : A → ℝ} (hG : Continuous G) (hG' : Continuous G')
     (h : ∀ a, exp (G a) = exp (G' a)) : ∃ m : ℤ, ∀ a, G a = G' a + m * (2 * π) := by
@@ -146,9 +160,10 @@ theorem exists_int_forall_eq_add_of_exp_eq {A : Type*} [TopologicalSpace A]
   obtain ⟨m, hm⟩ := exp_eq_one.1 hexp
   exact ⟨m, fun a ↦ by rw [hc a, hm]⟩
 
-/-- **Continuous lifts of an angle differ by a constant.** Two real functions that are continuous
-on a preconnected set and agree there modulo `2π` differ by a constant on it: this is
-`Circle.exists_forall_eq_add_of_exp_eq` on the subtype, through `Real.Angle.toCircle`. -/
+/-- *Continuous lifts of an angle differ by a constant.* Two real functions that are continuous on a
+preconnected set and agree there modulo $`2\pi` differ by a constant on it: this is
+{name}`Circle.exists_forall_eq_add_of_exp_eq` on the subtype, through {name}`Real.Angle.toCircle`.
+-/
 theorem _root_.IsPreconnected.exists_forall_sub_eq_of_coe_eq {α : Type*} [TopologicalSpace α]
     {s : Set α} (hs : IsPreconnected s) {f g : α → ℝ} (hf : ContinuousOn f s)
     (hg : ContinuousOn g s) (h : ∀ x ∈ s, (f x : Real.Angle) = g x) :
@@ -160,7 +175,7 @@ theorem _root_.IsPreconnected.exists_forall_sub_eq_of_coe_eq {α : Type*} [Topol
       simpa only [Real.Angle.toCircle_coe] using congrArg Real.Angle.toCircle (h x x.property)
   exact ⟨c, fun x hx ↦ by linarith [hc ⟨x, hx⟩]⟩
 
-/-- Every path in the circle has a continuous lift through `Circle.exp`. -/
+/-- Every path in the circle has a continuous lift through {name}`Circle.exp`. -/
 theorem exists_lift {x y : Circle} (γ : Path x y) :
     ∃ θ : C(I, ℝ), ∀ t, exp (θ t) = γ t := by
   obtain ⟨θ, hθ, -⟩ := isCoveringMap_exp.exists_path_lifts γ.toContinuousMap (Complex.arg x)
@@ -168,7 +183,7 @@ theorem exists_lift {x y : Circle} (γ : Path x y) :
   exact ⟨θ, fun t => congr_fun hθ t⟩
 
 /-- The closing condition of a loop: along any continuous lift of a loop in the circle, the
-angle changes by an integer multiple of `2π`, and this integer is the same for every lift. -/
+angle changes by an integer multiple of $`2\pi`, and this integer is the same for every lift. -/
 private theorem exists_forall_sub_eq {x : Circle} (γ : Path x x) :
     ∃ n : ℤ, ∀ θ : I → ℝ, Continuous θ → (∀ t, exp (θ t) = γ t) →
       θ 1 - θ 0 = n * (2 * π) := by
@@ -180,14 +195,15 @@ private theorem exists_forall_sub_eq {x : Circle} (γ : Path x x) :
   rw [hc 1, hc 0]
   linarith
 
-/-- The **degree** of a loop `γ` in the circle: the integer `n` such that every continuous angle
-function `θ` of the loop, `exp (θ t) = γ t`, satisfies `θ 1 - θ 0 = n * (2 * π)`. It counts how
-many times the loop runs counterclockwise around the circle. -/
+/-- The *degree* of a loop {lean}`γ` in the circle: the integer $`n` such that every continuous
+angle function $`\theta` of the loop, $`\exp(\theta(t)) = \gamma(t)`, satisfies
+$`\theta(1) - \theta(0) = n \cdot (2 \cdot \pi)`. It counts how many times the loop runs
+counterclockwise around the circle. -/
 noncomputable def degree {x : Circle} (γ : Path x x) : ℤ :=
   (exists_forall_sub_eq γ).choose
 
-/-- Every continuous lift `θ` of a loop `γ` along `Circle.exp` changes by `degree γ` full turns:
-`θ 1 - θ 0 = degree γ * (2 * π)`. -/
+/-- Every continuous lift {lean}`θ` of a loop {lean}`γ` along {name}`Circle.exp` changes by
+{lean}`degree γ` full turns: {lean}`θ 1 - θ 0 = degree γ * (2 * π)`. -/
 theorem sub_eq_degree_mul {x : Circle} (γ : Path x x) {θ : I → ℝ} (hθ : Continuous θ)
     (hθγ : ∀ t, exp (θ t) = γ t) : θ 1 - θ 0 = degree γ * (2 * π) :=
   (exists_forall_sub_eq γ).choose_spec θ hθ hθγ
@@ -205,15 +221,16 @@ theorem degree_refl (x : Circle) : degree (Path.refl x) = 0 :=
 
 /-! ### The angle swept by a path -/
 
-/-- The **angle swept** by a path `γ` in the circle: the difference `θ 1 - θ 0` along a continuous
-lift `θ` of `γ` through `Circle.exp`. It does not depend on the lift
-(`Circle.angleChange_eq_sub`); for a loop it is `2π` times the degree
-(`Circle.angleChange_eq_degree_mul`). -/
+/-- The *angle swept* by a path {lean}`γ` in the circle: the difference $`\theta 1 - \theta 0` along
+a continuous lift $`\theta` of {lean}`γ` through {name}`Circle.exp`. It does not depend on the lift
+({forward}`Circle.angleChange_eq_sub`); for a loop it is $`2\pi` times the degree
+({forward}`Circle.angleChange_eq_degree_mul`). -/
 noncomputable def angleChange {x y : Circle} (γ : Path x y) : ℝ :=
   isCoveringMap_exp.liftPath γ.toContinuousMap (Complex.arg x) (by simp [exp_arg]) 1 -
     isCoveringMap_exp.liftPath γ.toContinuousMap (Complex.arg x) (by simp [exp_arg]) 0
 
-/-- The angle swept by a path is `θ 1 - θ 0` for every continuous lift `θ` of the path. -/
+/-- The angle swept by a path is {lean}`θ 1 - θ 0` for every continuous lift {lean}`θ` of the path.
+-/
 theorem angleChange_eq_sub {x y : Circle} (γ : Path x y) {θ : I → ℝ} (hθ : Continuous θ)
     (hθγ : ∀ t, exp (θ t) = γ t) : angleChange γ = θ 1 - θ 0 := by
   have hΘ (t : I) : exp (isCoveringMap_exp.liftPath γ.toContinuousMap (Complex.arg x)
@@ -240,12 +257,12 @@ theorem angleChange_eq_of_reparam {x y x' y' : Circle} (γ : Path x y) (η : Pat
     (fun t ↦ (hθ _).trans (h t).symm), angleChange_eq_sub γ θ.continuous hθ]
   simp only [Function.comp_apply, h₀, h₁]
 
-/-- The exponential of the angle swept by a path from `x` to `y` is `y / x`. -/
+/-- The exponential of the angle swept by a path from {lean}`x` to {lean}`y` is $`y / x`. -/
 theorem exp_angleChange {x y : Circle} (γ : Path x y) : exp (angleChange γ) = y / x := by
   obtain ⟨θ, hθ⟩ := exists_lift γ
   rw [angleChange_eq_sub γ θ.continuous hθ, exp_sub, hθ, hθ, γ.source, γ.target]
 
-/-- The angle swept by a loop is `2π` times its degree. -/
+/-- The angle swept by a loop is $`2\pi` times its degree. -/
 theorem angleChange_eq_degree_mul {x : Circle} (γ : Path x x) :
     angleChange γ = degree γ * (2 * π) := by
   obtain ⟨θ, hθ⟩ := exists_lift γ
@@ -256,9 +273,9 @@ theorem angleChange_eq_degree_mul {x : Circle} (γ : Path x x) :
 theorem angleChange_refl (x : Circle) : angleChange (Path.refl x) = 0 := by
   rw [angleChange_eq_degree_mul, degree_refl, Int.cast_zero, zero_mul]
 
-/-- **Homotopy invariance of the swept angle.** If `F` is a homotopy from the path `γ₀` to the path
-`γ₁` along which the quotient `F (s, 1) / F (s, 0)` of the endpoints stays equal to `y / x` (the
-endpoints themselves may move), then the two paths sweep the same angle. -/
+/-- *Homotopy invariance of the swept angle.* If {lean}`F` is a homotopy from the path {lean}`γ₀` to
+the path {lean}`γ₁` along which the quotient $`F(s, 1) / F(s, 0)` of the endpoints stays equal to
+$`y / x` (the endpoints themselves may move), then the two paths sweep the same angle. -/
 theorem angleChange_eq_of_homotopy {x y x' y' : Circle} (γ₀ : Path x y) (γ₁ : Path x' y')
     (F : C(I × I, Circle)) (h₀ : ∀ t, F (0, t) = γ₀ t) (h₁ : ∀ t, F (1, t) = γ₁ t)
     (hF : ∀ s, F (s, 1) / F (s, 0) = y / x) : angleChange γ₀ = angleChange γ₁ := by
@@ -341,10 +358,11 @@ theorem angleChange_inv {x y : Circle} (γ : Path x y) : angleChange γ.inv = -a
     angleChange_eq_sub γ θ.continuous hθ]
   ring
 
-/-- **Subdivision of the swept angle.** If `γ₁` runs through the first half of a path `γ` and `γ₂`
-through its second half, `γ₁ s = γ (s / 2)` and `γ₂ s = γ ((s + 1) / 2)`, then `γ` sweeps the sum
-of the angles that `γ₁` and `γ₂` sweep. The endpoints of `γ₁` and `γ₂` need not be written as
-those of `γ`. -/
+/-- *Subdivision of the swept angle.* If {lean}`γ₁` runs through the first half of a path {lean}`γ`
+and {lean}`γ₂` through its second half, $`\gamma_1 s = \gamma (s / 2)` and
+$`\gamma_2 s = \gamma ((s + 1) / 2)`, then {lean}`γ` sweeps the sum of the angles that {lean}`γ₁`
+and {lean}`γ₂` sweep. The endpoints of {lean}`γ₁` and {lean}`γ₂` need not be written as those of
+{lean}`γ`. -/
 theorem angleChange_eq_add_of_halves {x y x₁ y₁ x₂ y₂ : Circle} (γ : Path x y)
     (γ₁ : Path x₁ y₁) (γ₂ : Path x₂ y₂) (h₁ : ∀ s t : I, (t : ℝ) = s / 2 → γ₁ s = γ t)
     (h₂ : ∀ s t : I, (t : ℝ) = (s + 1) / 2 → γ₂ s = γ t) :
@@ -374,19 +392,20 @@ theorem angleChange_eq_add_of_halves {x y x₁ y₁ x₂ y₂ : Circle} (γ : Pa
 /-! ### The angle swept by a map from the interval -/
 
 open Classical in
-/-- The **angle swept by a map** `w : I → Circle`: the angle `Circle.angleChange` swept by `w`, as
-a path from `w 0` to `w 1`, when `w` is continuous, and `0` otherwise. So it is `θ 1 - θ 0` for
-every continuous lift `θ` of a continuous `w` (`Circle.sweptAngle_eq_sub`). It names the angle of a
-family of points of the circle whose continuity is only proved later. -/
+/-- The *angle swept by a map* {lean}`w : I → Circle`: the angle {name}`Circle.angleChange` swept by
+{lean}`w`, as a path from {lean}`w 0` to {lean}`w 1`, when {lean}`w` is continuous, and $`0`
+otherwise. So it is $`\theta 1 - \theta 0` for every continuous lift $`\theta` of a continuous
+{lean}`w` ({forward}`Circle.sweptAngle_eq_sub`). It names the angle of a family of points of the
+circle whose continuity is only proved later. -/
 noncomputable def sweptAngle (w : I → Circle) : ℝ :=
   if h : Continuous w then angleChange ⟨⟨w, h⟩, rfl, rfl⟩ else 0
 
-/-- A continuous map sweeps the angle `Circle.angleChange` of its path. -/
+/-- A continuous map sweeps the angle {name}`Circle.angleChange` of its path. -/
 theorem sweptAngle_of_continuous {w : I → Circle} (hw : Continuous w) :
     sweptAngle w = angleChange ⟨⟨w, hw⟩, rfl, rfl⟩ :=
   dite_eq_left hw
 
-/-- A discontinuous map sweeps the angle `0` by convention. -/
+/-- A discontinuous map sweeps the angle $`0` by convention. -/
 theorem sweptAngle_of_not_continuous {w : I → Circle} (hw : ¬Continuous w) : sweptAngle w = 0 :=
   dite_eq_right hw
 
@@ -396,13 +415,13 @@ theorem sweptAngle_const (z : Circle) : sweptAngle (fun _ : I ↦ z) = 0 := by
   rw [sweptAngle_of_continuous continuous_const]
   exact angleChange_refl z
 
-/-- The angle swept by a continuous map is `θ 1 - θ 0` for every continuous lift `θ`. -/
+/-- The angle swept by a continuous map is {lean}`θ 1 - θ 0` for every continuous lift {lean}`θ`. -/
 theorem sweptAngle_eq_sub {w : I → Circle} (hw : Continuous w) {θ : I → ℝ} (hθ : Continuous θ)
     (hθw : ∀ t, exp (θ t) = w t) : sweptAngle w = θ 1 - θ 0 := by
   rw [sweptAngle_of_continuous hw]
   exact angleChange_eq_sub _ hθ hθw
 
-/-- The exponential of the angle swept by a continuous map `w` is `w 1 / w 0`. -/
+/-- The exponential of the angle swept by a continuous map {lean}`w` is {lean}`w 1 / w 0`. -/
 theorem exp_sweptAngle {w : I → Circle} (hw : Continuous w) : exp (sweptAngle w) = w 1 / w 0 := by
   rw [sweptAngle_of_continuous hw, exp_angleChange]
 
@@ -428,7 +447,7 @@ theorem sweptAngle_comp_symm {w : I → Circle} (hw : Continuous w) :
     sweptAngle_of_continuous hw, ← angleChange_symm]
   exact angleChange_congr _ _ fun _ ↦ rfl
 
-/-- A loop sweeping the angle `n * (2 * π)` has degree `n`. -/
+/-- A loop sweeping the angle $`n \cdot (2 \cdot \pi)` has degree {lean}`n`. -/
 private theorem degree_eq_of_angleChange_eq {x : Circle} (γ : Path x x) {n : ℤ}
     (h : angleChange γ = n * (2 * π)) : degree γ = n := by
   rw [angleChange_eq_degree_mul] at h
@@ -436,9 +455,9 @@ private theorem degree_eq_of_angleChange_eq {x : Circle} (γ : Path x x) {n : �
 
 /-! ### Laws of the degree -/
 
-/-- **Homotopy invariance of the degree.** If `F` is a homotopy from the loop `γ₀` to the loop
-`γ₁` through loops (`F (s, 0) = F (s, 1)` for every `s`; the basepoint may move), then the two
-loops have the same degree. -/
+/-- *Homotopy invariance of the degree.* If {lean}`F` is a homotopy from the loop {lean}`γ₀` to the
+loop {lean}`γ₁` through loops ($`F(s, 0) = F(s, 1)` for every $`s`; the basepoint may move), then
+the two loops have the same degree. -/
 theorem degree_eq_of_homotopy {x y : Circle} (γ₀ : Path x x) (γ₁ : Path y y) (F : C(I × I, Circle))
     (h₀ : ∀ t, F (0, t) = γ₀ t) (h₁ : ∀ t, F (1, t) = γ₁ t) (hF : ∀ s, F (s, 0) = F (s, 1)) :
     degree γ₀ = degree γ₁ :=
@@ -466,10 +485,10 @@ theorem degree_eq_neg_of_forall_eq_neg_symm {x y : Circle} (γ : Path x x) (η :
   degree_eq_of_angleChange_eq _ (by
     rw [angleChange_eq_neg_of_forall_eq_neg_symm γ η h, angleChange_eq_degree_mul]; push_cast; ring)
 
-/-- **Homotopy invariance of the degree of directions.** Let `F` be a homotopy of closed curves in
-`ℂ` avoiding `0` (`F (s, 0) = F (s, 1)` for every `s`; the basepoint may move). Then the loops of
-directions `F (0, t) / ‖F (0, t)‖` and `F (1, t) / ‖F (1, t)‖` of its two ends have the same
-degree. -/
+/-- *Homotopy invariance of the degree of directions.* Let {lean}`F` be a homotopy of closed curves
+in $`\mathbb{C}` avoiding $`0` ($`F(s, 0) = F(s, 1)` for every $`s`; the basepoint may move). Then
+the loops of directions $`F (0, t) / \|F (0, t)\|` and $`F (1, t) / \|F (1, t)\|` of its two ends
+have the same degree. -/
 theorem degree_eq_of_homotopy_div_norm {x y : Circle} (γ₀ : Path x x) (γ₁ : Path y y)
     (F : C(I × I, ℂ)) (hne : ∀ st, F st ≠ 0) (h₀ : ∀ t, (γ₀ t : ℂ) = F (0, t) / ‖F (0, t)‖)
     (h₁ : ∀ t, (γ₁ t : ℂ) = F (1, t) / ‖F (1, t)‖) (hF : ∀ s, F (s, 0) = F (s, 1)) :
@@ -484,9 +503,9 @@ theorem degree_eq_of_homotopy_div_norm {x y : Circle} (γ₀ : Path x x) (γ₁ 
   exact degree_eq_of_homotopy γ₀ γ₁ G (fun t => Circle.ext (by rw [hG, h₀]))
     (fun t => Circle.ext (by rw [hG, h₁])) (fun s => Circle.ext (by rw [hG, hG, hF]))
 
-/-- If a homotopy of closed curves in `ℂ` avoiding `0` joins a curve whose loop of directions
-turns uniformly through the angle `a` from `θ₀`, with `exp a = 1`, to a curve of constant direction
-`θ₀`, then `a = 0`. -/
+/-- If a homotopy of closed curves in $`\mathbb{C}` avoiding $`0` joins a curve whose loop of
+directions turns uniformly through the angle {lean}`a` from {lean}`θ₀`, with {lean}`exp a = 1`, to a
+curve of constant direction {lean}`θ₀`, then $`a = 0`. -/
 theorem eq_zero_of_homotopy_div_norm_exp {θ₀ a : ℝ} (ha : exp a = 1) (F : C(I × I, ℂ))
     (hne : ∀ st, F st ≠ 0) (h₀ : ∀ s : I, (exp (θ₀ + a * s) : ℂ) = F (0, s) / ‖F (0, s)‖)
     (h₁ : ∀ s : I, (exp θ₀ : ℂ) = F (1, s) / ‖F (1, s)‖) (hF : ∀ s, F (s, 0) = F (s, 1)) :
@@ -523,8 +542,8 @@ theorem degree_symm {x : Circle} (γ : Path x x) : degree γ.symm = -degree γ :
   degree_eq_of_angleChange_eq _ (by
     rw [angleChange_symm, angleChange_eq_degree_mul]; push_cast; ring)
 
-/-- Conjugating a loop by a path does not change its degree: `p⁻¹ ⬝ γ ⬝ p` has the degree of `γ`.
-This is the invariance of the degree under change of basepoint. -/
+/-- Conjugating a loop by a path does not change its degree: $`p^{-1} \cdot \gamma \cdot p` has the
+degree of {lean}`γ`. This is the invariance of the degree under change of basepoint. -/
 theorem degree_symm_trans_trans {x y : Circle} (γ : Path x x) (p : Path x y) :
     degree (p.symm.trans (γ.trans p)) = degree γ :=
   degree_eq_of_angleChange_eq _ (by
@@ -537,7 +556,7 @@ theorem degree_mul {x y : Circle} (γ₁ : Path x x) (γ₂ : Path y y) :
   degree_eq_of_angleChange_eq _ (by
     rw [angleChange_mul, angleChange_eq_degree_mul, angleChange_eq_degree_mul]; push_cast; ring)
 
-/-- The pointwise `n`-th power of a loop has `n` times its degree. -/
+/-- The pointwise {lean}`n`-th power of a loop has {lean}`n` times its degree. -/
 @[simp]
 theorem degree_map_pow {x : Circle} (γ : Path x x) (n : ℕ) :
     degree (γ.map (continuous_pow n)) = n * degree γ := by
@@ -549,7 +568,8 @@ theorem degree_map_pow {x : Circle} (γ : Path x x) (n : ℕ) :
     push_cast
     ring
 
-/-- The loop `t ↦ exp(2πit)` at `1`, going once counterclockwise around the unit circle. -/
+/-- The loop $`t \mapsto \exp(2\pi i t)` at $`1`, going once counterclockwise around the unit
+circle. -/
 noncomputable def expLoop : Path (1 : Circle) 1 where
   toFun t := exp (2 * π * t)
   continuous_toFun := by fun_prop
@@ -560,14 +580,15 @@ noncomputable def expLoop : Path (1 : Circle) 1 where
 theorem expLoop_apply (t : I) : expLoop t = exp (2 * π * t) :=
   (rfl)
 
-/-- The counterclockwise loop `t ↦ exp(2πit)` has degree `1`: its angle lift `t ↦ 2πt` gains one
-full turn. -/
+/-- The counterclockwise loop $`t \mapsto \exp(2\pi i t)` has degree $`1`: its angle lift
+$`t \mapsto 2\pi t` gains one full turn. -/
 @[simp]
 theorem degree_expLoop : degree expLoop = 1 :=
   degree_eq_of_sub_eq expLoop (θ := fun t => 2 * π * t) (by fun_prop) (fun _ => rfl)
     (n := 1) (by simp)
 
-/-- The numbers `a cos θ` and `b sin θ` do not vanish together for `a ≠ 0` and `b ≠ 0`. -/
+/-- The numbers $`a \cos \theta` and $`b \sin \theta` do not vanish together for $`a \ne 0` and
+$`b \ne 0`. -/
 private theorem mul_cos_sq_add_mul_sin_sq_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (θ : ℝ) :
     0 < (a * cos θ) ^ 2 + (b * sin θ) ^ 2 := by
   have h1 := cos_sq_add_sin_sq θ
@@ -577,9 +598,10 @@ private theorem mul_cos_sq_add_mul_sin_sq_pos {a b : ℝ} (ha : a ≠ 0) (hb : b
     positivity
   · positivity
 
-/-- For `a` and `b` of the same sign, a loop in the circle with values `(z / ‖z‖)ⁿ`, where
-`z = a cos 2πt + i b sin 2πt` runs once counterclockwise around an ellipse, has degree `n`, like
-the pointwise `n`-th power of `Circle.expLoop`, which is the case `a = b = 1`. -/
+/-- For {lean}`a` and {lean}`b` of the same sign, a loop in the circle with values $`(z / \|z\|)^n`,
+where $`z = a \cos(2\pi t) + i b \sin(2\pi t)` runs once counterclockwise around an ellipse, has
+degree {lean}`n`, like the pointwise {lean}`n`-th power of {name}`Circle.expLoop`, which is the case
+$`a = b = 1`. -/
 theorem degree_eq_of_forall_eq_pow {x : Circle} (γ : Path x x) {a b : ℝ} (hab : 0 < a * b)
     (n : ℕ)
     (hγ : ∀ t : I, (γ t : ℂ) =
@@ -639,7 +661,8 @@ theorem degree_inv {x : Circle} (γ : Path x x) : degree γ.inv = -degree γ :=
   degree_eq_of_angleChange_eq _ (by
     rw [angleChange_inv, angleChange_eq_degree_mul]; push_cast; ring)
 
-/-- The pointwise `n`-th power of a loop has `n` times its degree, for an integer `n`. -/
+/-- The pointwise {lean}`n`-th power of a loop has {lean}`n` times its degree, for an integer
+{lean}`n`. -/
 @[simp]
 theorem degree_map_zpow {x : Circle} (γ : Path x x) (n : ℤ) :
     degree (γ.map (continuous_zpow n)) = n * degree γ := by
@@ -649,9 +672,9 @@ theorem degree_map_zpow {x : Circle} (γ : Path x x) (n : ℤ) :
       degree_map_pow]
     ring
 
-/-- **Degrees of monomials in the coordinates of a torus loop.** If a loop `γ'` of the circle is
-`t ↦ x(t) ^ a * y(t) ^ b` for a loop `γ = (x, y)` of the torus, then
-`deg γ' = a deg x + b deg y`. -/
+/-- *Degrees of monomials in the coordinates of a torus loop.* If a loop {lean}`γ'` of the circle is
+$`t \mapsto x(t)^a \cdot y(t)^b` for a loop $`\gamma = (x, y)` of the torus, then
+$`\deg \gamma' = a \deg x + b \deg y`. -/
 theorem degree_eq_of_forall_eq_zpow_mul_zpow {x : Circle × Circle} {y : Circle} (γ : Path x x)
     (γ' : Path y y) (a b : ℤ) (h : ∀ t, γ' t = (γ t).1 ^ a * (γ t).2 ^ b) :
     degree γ' = a * degree (γ.map continuous_fst) + b * degree (γ.map continuous_snd) := by
@@ -661,7 +684,7 @@ theorem degree_eq_of_forall_eq_zpow_mul_zpow {x : Circle × Circle} {y : Circle}
 
 /-! ### Loops that avoid a point -/
 
-/-- A loop in the circle that avoids some point `c` has degree zero. -/
+/-- A loop in the circle that avoids some point {lean}`c` has degree zero. -/
 theorem degree_eq_zero_of_forall_ne {x c : Circle} (γ : Path x x) (h : ∀ t, γ t ≠ c) :
     degree γ = 0 := by
   set δ := γ.mul (Path.refl (-c⁻¹))
@@ -677,8 +700,8 @@ theorem degree_eq_zero_of_forall_ne {x c : Circle} (γ : Path x x) (h : ∀ t, �
     (fun t ↦ exp_arg _) (n := 0) (by simp)
   simpa [δ] using hδ
 
-/-- Two loops in the circle that are never antipodal, `γ₀ t ≠ -γ₁ t` for every `t`, have the same
-degree. -/
+/-- Two loops in the circle that are never antipodal, $`\gamma_0 t \ne -\gamma_1 t` for every $`t`,
+have the same degree. -/
 theorem degree_eq_of_forall_ne_neg {x y : Circle} (γ₀ : Path x x) (γ₁ : Path y y)
     (h : ∀ t, γ₀ t ≠ -γ₁ t) : degree γ₀ = degree γ₁ := by
   have h₀ := degree_eq_zero_of_forall_ne (γ₀.mul γ₁.inv) (c := -1) fun t ht ↦ h t (by
@@ -686,9 +709,10 @@ theorem degree_eq_of_forall_ne_neg {x y : Circle} (γ₀ : Path x x) (γ₁ : Pa
   rw [degree_mul, degree_inv] at h₀
   omega
 
-/-- **Dog-on-a-leash.** Let `γ₀` and `γ₁` be the loops of directions `z t / ‖z t‖` and
-`w t / ‖w t‖` of two families `z` and `w` of complex numbers. If `z` stays closer to `w` than `w`
-is to the origin, `‖z t - w t‖ < ‖w t‖` for every `t`, then the two loops have the same degree. -/
+/-- *Dog-on-a-leash.* Let {lean}`γ₀` and {lean}`γ₁` be the loops of directions $`z t / \|z t\|` and
+$`w t / \|w t\|` of two families {lean}`z` and {lean}`w` of complex numbers. If {lean}`z` stays
+closer to {lean}`w` than {lean}`w` is to the origin, $`\|z t - w t\| < \|w t\|` for every $`t`, then
+the two loops have the same degree. -/
 theorem degree_eq_of_norm_sub_lt {x y : Circle} (γ₀ : Path x x) (γ₁ : Path y y) {z w : I → ℂ}
     (h₀ : ∀ t, (γ₀ t : ℂ) = z t / ‖z t‖) (h₁ : ∀ t, (γ₁ t : ℂ) = w t / ‖w t‖)
     (h : ∀ t, ‖z t - w t‖ < ‖w t‖) : degree γ₀ = degree γ₁ := by

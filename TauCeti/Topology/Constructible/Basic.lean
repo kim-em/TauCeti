@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.GDelta.Basic
 
+set_option doc.verso true
+
 /-!
 # The interior of a dense constructible set
 

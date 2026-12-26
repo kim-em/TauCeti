@@ -8,56 +8,62 @@ module
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic
 import TauCeti.Topology.Circle.Degree
 import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reattachment maps depend on the boundary homotopy
 
-The fiberwise reattachment map of Milnor's Lemma 3.6 (`TauCeti.fiberwiseCellReattachment`)
-compares two attachments `(P × A) ∪_{α₁} ⨆ᵢ (P × D^{k i})` and `(P × A) ∪_{α₀} ⨆ᵢ (P × D^{k i})`.
-It is built from self-maps `h i` of the disc pairs and homotopies `K i : χ₁ i ≃ χ₀ i ∘ (p, h i)` of
-characteristic maps into a space `Y ⊇ A`. On the `i`-th disc it is `x ↦ h i (p, 2x)` for
-`‖x‖ ≤ 1/2` and `x ↦ K i (2 - 2‖x‖, (p, x/‖x‖))` for `1/2 ≤ ‖x‖`, so it reads `K i` only on the
-boundary spheres, where it is a homotopy `H i` in `A` from `α₁ i` to `α₀ i ∘ h i`. This file makes
-the two halves of that remark precise.
+The fiberwise reattachment map of Milnor's Lemma 3.6 ({name}`TauCeti.fiberwiseCellReattachment`)
+compares two attachments $`(P \times A) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i})` and
+$`(P \times A) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i})`. It is built from self-maps $`h i` of
+the disc pairs and homotopies $`K i : \chi_1 i \simeq \chi_0 i \circ (p, h i)` of characteristic
+maps into a space $`Y \supseteq A`. On the $`i`-th disc it is $`x \mapsto h i (p, 2x)` for
+$`\|x\| \le 1/2` and $`x \mapsto K i (2 - 2\|x\|, (p, x/\|x\|))` for $`1/2 \le \|x\|`, so it reads
+$`K i` only on the boundary spheres, where it is a homotopy $`H i` in $`A` from $`\alpha_1 i` to
+$`\alpha_0 i \circ h i`. This file makes the two halves of that remark precise.
 
-* The reattachment map depends on the homotopies only through their boundary restrictions `H i`
-  (`TauCeti.fiberwiseCellReattachment_congr`): homotopies of possibly different characteristic maps
-  that agree on the boundary spheres give the same map.
-* Its class up to homotopy relative to `P × A` can depend on these boundary homotopies
-  (`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`). Take `A`
-  the unit circle in `Y = ℂ`, one `1`-cell attached at both ends to the point `1`, constant
-  characteristic maps and `h` the identity, so that both attachments are the wedge of two circles.
-  The homotopy `K'` constant at `1` gives a map homotopic relative to `A` to the identity of the
-  wedge: it stretches the inner half of the new cell over the whole cell and sends the outer annulus
-  to `1`. The homotopy `K` whose boundary restriction winds once around `A` at the end `-1` and
-  stays at `1` at the end `+1` gives a map that, up to homotopy, sends the new circle to the loop of
-  `A` followed by the new circle. Collapsing the new cell to the point `1` and following its
-  diameter, the loop given by `K` has degree `1` in `A` and the loop given by `K'` has degree `0`; a
-  homotopy relative to `A` would make these loops homotopic relative to their endpoints, which the
-  degree forbids (`Circle.degree_eq_of_homotopic`).
+* The reattachment map depends on the homotopies only through their boundary restrictions $`H i`
+  ({forward}`TauCeti.fiberwiseCellReattachment_congr`): homotopies of possibly different
+  characteristic maps that agree on the boundary spheres give the same map.
+* Its class up to homotopy relative to $`P \times A` can depend on these boundary homotopies
+  ({forward}`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`).
+  Take $`A` the unit circle in $`Y = \mathbb{C}`, one $`1`-cell attached at both ends to the point
+  $`1`, constant characteristic maps and $`h` the identity, so that both attachments are the wedge
+  of two circles. The homotopy $`K'` constant at $`1` gives a map homotopic relative to $`A` to the
+  identity of the wedge: it stretches the inner half of the new cell over the whole cell and sends
+  the outer annulus to $`1`. The homotopy $`K` whose boundary restriction winds once around $`A` at
+  the end $`-1` and stays at $`1` at the end $`+1` gives a map that, up to homotopy, sends the new
+  circle to the loop of $`A` followed by the new circle. Collapsing the new cell to the point $`1`
+  and following its diameter, the loop given by $`K` has degree $`1` in $`A` and the loop given by
+  $`K'` has degree $`0`; a homotopy relative to $`A` would make these loops homotopic relative to
+  their endpoints, which the degree forbids ({name}`Circle.degree_eq_of_homotopic`).
 
 So the independence of the reattachment class from the homotopies
-(`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_fiberwiseCellReattachment`) needs its
-hypothesis that the comparison map `(P × A) ∪_{α₀} ⨆ᵢ (P × D^{k i}) → P × Y` has a left homotopy
-inverse relative to `P × A`. In the example the comparison map goes to the contractible space `ℂ`,
-so it has none. For Morse cells, Milnor's cell attachment theorem supplies such a left inverse,
-and the reattachment class does not depend on the homotopies of the characteristic maps in the upper
-sublevel (`TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment`).
+({name}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_fiberwiseCellReattachment`) needs its
+hypothesis that the comparison map
+$`(P \times A) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i}) \to P \times Y` has a left homotopy
+inverse relative to $`P \times A`. In the example the comparison map goes to the contractible space
+$`\mathbb{C}`, so it has none. For Morse cells, Milnor's cell attachment theorem supplies such a
+left inverse, and the reattachment class does not depend on the homotopies of the characteristic
+maps in the upper sublevel
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment`).
 Without such a left inverse, as in the example, the boundary homotopy is part of the data that
 determines the class.
 
 ## Main results
 
-* `TauCeti.fiberwiseCellReattachment_congr`: the reattachment map only depends on the restrictions
-  of the homotopies to the boundary spheres.
-* `TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`: two
-  reattachment maps between the same attachments, built from the same characteristic maps and disc
-  self-maps but from homotopies with different boundary restrictions, need not be homotopic
+* {forward}`TauCeti.fiberwiseCellReattachment_congr`: the reattachment map only depends on the
+  restrictions of the homotopies to the boundary spheres.
+* {forward}`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`:
+  two reattachment maps between the same attachments, built from the same characteristic maps and
+  disc self-maps but from homotopies with different boundary restrictions, need not be homotopic
   relative to the attached base.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6.
 -/
 
@@ -88,7 +94,7 @@ variable {P Y : Type u} [TopologicalSpace P] [TopologicalSpace Y] {A : Set Y} {�
   {K' : ∀ i, (χ₁' i).Homotopy ((χ₀' i).comp (ContinuousMap.fst.prodMk (h i)))}
   {hK' : ∀ i t p s, K' i (t, (p, TopCat.diskBoundaryInclusion (k i) s)) ∈ A}
 
-/-- **The reattachment map only depends on the boundary homotopies.** Two fiberwise reattachment
+/-- *The reattachment map only depends on the boundary homotopies.* Two fiberwise reattachment
 maps with the same attaching maps and disc self-maps agree when their homotopies, possibly between
 different characteristic maps, agree on the boundary spheres. -/
 theorem fiberwiseCellReattachment_congr
@@ -115,9 +121,10 @@ end Congr
 
 section Example
 
-/-! The example: one `1`-cell attached at both ends to the point `1` of the unit circle in `ℂ`. -/
+/-! The example: one $`1`-cell attached at both ends to the point $`1` of the unit circle in
+$`\mathbb{C}`. -/
 
-/-- The coordinate of a point of the `1`-disk. -/
+/-- The coordinate of a point of the $`1`-disk. -/
 private def diskOneCoord (w : TopCat.disk.{0} 1) : ℝ :=
   ((w : ULift.{0} (closedBall (0 : EuclideanSpace ℝ (Fin 1)) 1)).down :
     EuclideanSpace ℝ (Fin 1)) 0
@@ -126,16 +133,16 @@ private theorem continuous_diskOneCoord : Continuous diskOneCoord :=
   (EuclideanSpace.proj (0 : Fin 1)).continuous.comp
     (continuous_subtypeVal.comp continuous_uliftDown)
 
-/-- The constant attaching map at the point `1` of the unit circle. -/
+/-- The constant attaching map at the point $`1` of the unit circle. -/
 private def basepointAttachingMap :
     ∀ _ : PUnit.{1}, C(PUnit.{1} × TopCat.diskBoundary.{0} 1, sphere (0 : ℂ) 1) :=
   fun _ ↦ ContinuousMap.const _ ⟨1, by simp⟩
 
-/-- The constant characteristic map at `1 ∈ ℂ`. -/
+/-- The constant characteristic map at $`1 \in \mathbb{C}`. -/
 private def basepointCharMap : ∀ _ : PUnit.{1}, C(PUnit.{1} × TopCat.disk.{0} 1, ℂ) :=
   fun _ ↦ ContinuousMap.const _ 1
 
-/-- The identity of the `1`-disk, as a family over a point. -/
+/-- The identity of the $`1`-disk, as a family over a point. -/
 private def diskOneId : ∀ _ : PUnit.{1}, C(PUnit.{1} × TopCat.disk.{0} 1, TopCat.disk.{0} 1) :=
   fun _ ↦ ContinuousMap.snd
 
@@ -149,9 +156,9 @@ private theorem mapsTo_diskOneId (i : PUnit.{1}) (p : PUnit.{1}) :
       (range (TopCat.diskBoundaryInclusion 1)) :=
   fun _ hw ↦ hw
 
-/-- The homotopy `(t, x) ↦ ((1 - x)/2) e^{2πit} + (1 + x)/2` from the constant map `1` to itself
-on the `1`-disk. Its restriction to the end `-1` winds once around the unit circle, and to the end
-`+1` it is constant at `1`. -/
+/-- The homotopy $`(t, x) \mapsto \frac{1 - x}{2} e^{2\pi i t} + \frac{1 + x}{2}` from the constant
+map $`1` to itself on the $`1`-disk. Its restriction to the end $`-1` winds once around the unit
+circle, and to the end $`+1` it is constant at $`1`. -/
 private def windingHomotopy (i : PUnit.{1}) :
     (basepointCharMap i).Homotopy
       ((basepointCharMap i).comp (ContinuousMap.fst.prodMk (diskOneId i))) where
@@ -177,7 +184,7 @@ private def windingHomotopy (i : PUnit.{1}) :
     simp only [basepointCharMap, ContinuousMap.comp_apply, ContinuousMap.const_apply]
     ring
 
-/-- The constant homotopy at `1`. -/
+/-- The constant homotopy at $`1`. -/
 private def constHomotopy (i : PUnit.{1}) :
     (basepointCharMap i).Homotopy
       ((basepointCharMap i).comp (ContinuousMap.fst.prodMk (diskOneId i))) where
@@ -195,7 +202,7 @@ private theorem windingHomotopy_apply (i : PUnit.{1}) (t : I) (p : PUnit.{1})
       (1 - diskOneCoord w) / 2 * (Circle.exp (2 * π * t) : ℂ) + (1 + diskOneCoord w) / 2 :=
   (rfl)
 
-/-- At the end `-1` the winding homotopy runs once around the unit circle. -/
+/-- At the end $`-1` the winding homotopy runs once around the unit circle. -/
 private theorem windingHomotopy_of_diskOneCoord_eq_neg_one (i : PUnit.{1}) (t : I)
     (p : PUnit.{1}) {w : TopCat.disk.{0} 1} (hw : diskOneCoord w = -1) :
     windingHomotopy i (t, (p, w)) = Circle.exp (2 * π * t) := by
@@ -203,7 +210,7 @@ private theorem windingHomotopy_of_diskOneCoord_eq_neg_one (i : PUnit.{1}) (t : 
   push_cast
   ring
 
-/-- At the end `+1` the winding homotopy is constant at `1`. -/
+/-- At the end $`+1` the winding homotopy is constant at $`1`. -/
 private theorem windingHomotopy_of_diskOneCoord_eq_one (i : PUnit.{1}) (t : I)
     (p : PUnit.{1}) {w : TopCat.disk.{0} 1} (hw : diskOneCoord w = 1) :
     windingHomotopy i (t, (p, w)) = 1 := by
@@ -211,12 +218,12 @@ private theorem windingHomotopy_of_diskOneCoord_eq_one (i : PUnit.{1}) (t : I)
   push_cast
   ring
 
-/-- The homotopies of the constant characteristic map `1` to itself on the `1`-disk. -/
+/-- The homotopies of the constant characteristic map $`1` to itself on the $`1`-disk. -/
 private abbrev LoopHomotopy : Type :=
   ∀ i, (basepointCharMap i).Homotopy
     ((basepointCharMap i).comp (ContinuousMap.fst.prodMk (diskOneId i)))
 
-/-- A homotopy in `LoopHomotopy` keeps the ends of the disc on the unit circle. -/
+/-- A homotopy in {name}`LoopHomotopy` keeps the ends of the disc on the unit circle. -/
 private abbrev BoundaryOnCircle (K : LoopHomotopy) : Prop :=
   ∀ (i : PUnit.{1}) (t : I) (p : PUnit.{1}) (s : TopCat.diskBoundary.{0} 1),
     K i (t, (p, TopCat.diskBoundaryInclusion 1 s)) ∈ sphere (0 : ℂ) 1
@@ -247,11 +254,11 @@ private theorem collapseCell_cell (x : PUnit.{1} × TopCat.disk.{0} 1) :
     collapseCell (fiberwiseCellAttachmentCell basepointAttachingMap PUnit.unit x) = (1 : Circle) :=
   fiberwiseCellAttachmentDesc_fiberwiseCellAttachmentCell basepointAttachingMap _ _ _ PUnit.unit x
 
-/-- The base point `1` of the unit circle, over the point. -/
+/-- The base point $`1` of the unit circle, over the point. -/
 private def basepoint : PUnit.{1} × sphere (0 : ℂ) 1 :=
   (PUnit.unit, ⟨1, by simp⟩)
 
-/-- The new cell, run along its diameter `TauCeti.diskSegment` from `-1` to `+1`. -/
+/-- The new cell, run along its diameter {name}`TauCeti.diskSegment` from $`-1` to $`+1`. -/
 private def cellDiameter : C(I, fiberwiseCellAttachment basepointAttachingMap) :=
   (fiberwiseCellAttachmentCell basepointAttachingMap PUnit.unit).hom.comp
     ((ContinuousMap.const I PUnit.unit).prodMk diskSegment.toContinuousMap)
@@ -271,8 +278,8 @@ private theorem cellDiameter_one :
   rw [cellDiameter_apply, diskSegment.target]
   exact fiberwiseCellAttachmentCell_diskBoundaryInclusion _ _ _ _
 
-/-- The reattachment map of the example for a homotopy `K` keeping the ends of the disc on the unit
-circle. -/
+/-- The reattachment map of the example for a homotopy {lean}`K` keeping the ends of the disc on the
+unit circle. -/
 private def exampleReattachment (K : LoopHomotopy) (hK : BoundaryOnCircle K) :
     fiberwiseCellAttachment basepointAttachingMap ⟶ fiberwiseCellAttachment basepointAttachingMap :=
   fiberwiseCellReattachment basepointAttachingMap basepointAttachingMap basepointCharMap
@@ -300,7 +307,7 @@ private theorem exampleReattachment_cell_of_norm_le (K : LoopHomotopy) (hK : Bou
     basepointCharMap_diskBoundaryInclusion diskOneId mapsTo_diskOneId K hK PUnit.unit PUnit.unit hw
     (TopCat.coe_reattachmentRadial_of_norm_le hw)
 
-/-- On the outer annulus of the cell the reattachment map of the example reads `K` on the
+/-- On the outer annulus of the cell the reattachment map of the example reads {lean}`K` on the
 boundary. -/
 private theorem exampleReattachment_cell_of_le_norm (K : LoopHomotopy) (hK : BoundaryOnCircle K)
     {w : TopCat.disk.{0} 1} (hw : 1 / 2 ≤ ‖w.down.val‖) :
@@ -315,7 +322,7 @@ private theorem exampleReattachment_cell_of_le_norm (K : LoopHomotopy) (hK : Bou
     (TopCat.coe_reattachmentTime_of_le_norm hw)
     (TopCat.coe_annulusDir (by norm_num : (0 : ℝ) < 1 / 2) ⟨w, hw⟩)
 
-/-- The reattachment map fixes the base point of the attachment, which collapses to `1`. -/
+/-- The reattachment map fixes the base point of the attachment, which collapses to $`1`. -/
 private theorem collapseCell_exampleReattachment_incl (K : LoopHomotopy) (hK : BoundaryOnCircle K) :
     collapseCell (exampleReattachment K hK
       (fiberwiseCellAttachmentIncl basepointAttachingMap basepoint)) = (1 : Circle) := by
@@ -323,7 +330,7 @@ private theorem collapseCell_exampleReattachment_incl (K : LoopHomotopy) (hK : B
   exact Circle.ext (coe_collapseCell_incl basepoint)
 
 /-- The loop in the unit circle traced by the collapsed image of the diameter of the new cell under
-the reattachment map of `K`. -/
+the reattachment map of {lean}`K`. -/
 private def reattachmentLoop (K : LoopHomotopy) (hK : BoundaryOnCircle K) :
     Path (1 : Circle) 1 where
   toContinuousMap := collapseCell.hom.comp ((exampleReattachment K hK).hom.comp cellDiameter)
@@ -341,14 +348,15 @@ private theorem reattachmentLoop_apply (K : LoopHomotopy) (hK : BoundaryOnCircle
     reattachmentLoop K hK t = collapseCell (exampleReattachment K hK (cellDiameter t)) :=
   (rfl)
 
-/-- On the inner half of the diameter the collapsed reattachment map is `1`. -/
+/-- On the inner half of the diameter the collapsed reattachment map is $`1`. -/
 private theorem reattachmentLoop_of_norm_le (K : LoopHomotopy) (hK : BoundaryOnCircle K) {t : I}
     (ht : ‖(diskSegment.{0} t : TopCat.disk.{0} 1).down.val‖ ≤ 1 / 2) :
     reattachmentLoop K hK t = 1 := by
   rw [reattachmentLoop_apply, cellDiameter_apply, exampleReattachment_cell_of_norm_le K hK ht,
     collapseCell_cell]
 
-/-- On the outer half of the diameter the collapsed reattachment map reads `K` on the boundary. -/
+/-- On the outer half of the diameter the collapsed reattachment map reads {lean}`K` on the
+boundary. -/
 private theorem coe_reattachmentLoop_of_le_norm (K : LoopHomotopy) (hK : BoundaryOnCircle K) {t : I}
     (ht : 1 / 2 ≤ ‖(diskSegment.{0} t : TopCat.disk.{0} 1).down.val‖) :
     (reattachmentLoop K hK t : ℂ) = K PUnit.unit (TopCat.reattachmentTime (diskSegment.{0} t),
@@ -357,7 +365,7 @@ private theorem coe_reattachmentLoop_of_le_norm (K : LoopHomotopy) (hK : Boundar
   rw [reattachmentLoop_apply, cellDiameter_apply, exampleReattachment_cell_of_le_norm K hK ht]
   exact coe_collapseCell_incl _
 
-/-- The coordinate of the boundary direction of a point of the outer annulus of the `1`-disk. -/
+/-- The coordinate of the boundary direction of a point of the outer annulus of the $`1`-disk. -/
 private theorem diskOneCoord_annulusDir {d : ℝ} (hd : 0 < d)
     (w : {w : TopCat.disk.{0} 1 // d ≤ ‖w.down.val‖}) :
     diskOneCoord (TopCat.diskBoundaryInclusion 1 (TopCat.annulusDir hd w)) =
@@ -374,8 +382,8 @@ private theorem degree_reattachmentLoop_constHomotopy :
   · exact Circle.ext ((coe_reattachmentLoop_of_le_norm _ _ ht).trans
       (constHomotopy_apply _ _))
 
-/-- The winding homotopy gives a loop of degree `1`: it is `e^{2πi · 4t}` for `t ≤ 1/4` and `1`
-afterwards. -/
+/-- The winding homotopy gives a loop of degree $`1`: it is $`e^{2\pi i \cdot 4t}` for $`t \le 1/4`
+and $`1` afterwards. -/
 private theorem degree_reattachmentLoop_windingHomotopy :
     Circle.degree (reattachmentLoop windingHomotopy windingHomotopy_mem) = 1 := by
   refine Circle.degree_eq_of_sub_eq _ (θ := fun t : I ↦ 2 * π * min (4 * (t : ℝ)) 1)
@@ -407,15 +415,15 @@ private theorem degree_reattachmentLoop_windingHomotopy :
         rw [diskOneCoord_annulusDir, abs_of_pos hpos, inv_mul_cancel₀ hpos.ne']),
         Circle.coe_one]
 
-/-- **The reattachment class depends on the boundary homotopy.** Attach one `1`-cell at both ends
-to the point `1` of the unit circle `A` in `Y = ℂ`, with constant characteristic maps and the
-identity of the disc. The reattachment maps `E` and `E'` of the homotopy winding once around `A` at
-the end `-1` and of the constant homotopy are self-maps of the same attachment, the wedge of two
-circles, but they are not homotopic relative to `A`. Since the reattachment map depends on the
-homotopies only through their restrictions to the boundary spheres
-(`TauCeti.fiberwiseCellReattachment_congr`), this shows that the homotopy class of a reattachment
-map is not determined by the attaching maps and the disc self-maps: it depends on the boundary
-homotopy. -/
+/-- *The reattachment class depends on the boundary homotopy.* Attach one $`1`-cell at both ends to
+the point $`1` of the unit circle $`A` in $`Y = \mathbb{C}`, with constant characteristic maps and
+the identity of the disc. The reattachment maps $`E` and $`E'` of the homotopy winding once around
+$`A` at the end $`-1` and of the constant homotopy are self-maps of the same attachment, the wedge
+of two circles, but they are not homotopic relative to $`A`. Since the reattachment map depends on
+the homotopies only through their restrictions to the boundary spheres
+({name}`TauCeti.fiberwiseCellReattachment_congr`), this shows that the homotopy class of a
+reattachment map is not determined by the attaching maps and the disc self-maps: it depends on the
+boundary homotopy. -/
 theorem exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment :
     ∃ (α : ∀ _ : PUnit.{1}, C(PUnit.{1} × TopCat.diskBoundary.{0} 1, sphere (0 : ℂ) 1))
       (χ : ∀ _ : PUnit.{1}, C(PUnit.{1} × TopCat.disk.{0} 1, ℂ))

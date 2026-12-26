@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.CWComplex.Abstract.OpenCell
 public import TauCeti.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Closure finiteness for categorical relative CW complexes
 
@@ -23,8 +25,8 @@ one point. The resulting compact discrete set is finite.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Proposition A.1.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* A. Hatcher, _Algebraic Topology_, Appendix, Proposition A.1.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section

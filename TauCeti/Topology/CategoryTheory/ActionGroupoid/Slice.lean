@@ -12,94 +12,104 @@ public import TauCeti.Topology.CategoryTheory.InducedCategory
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 
 import TauCeti.Topology.CategoryTheory.Groupoid.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice charts of topological action groupoids
 
-Let a group `G` act on a topological space `X`, let `H` be a subgroup of `G` and let `S` be an
-`H`-invariant subset of `X`. The inclusion functor
-`CategoryTheory.ActionCategory.inclusion S : H ⋉ S ⥤ G ⋉ X` keeps the label of each arrow. With
-the object and arrow topologies of action groupoids, it is a topological chart of `G ⋉ X`: when
-`S` is open, it is an open embedding on objects, and, when `H` is also open in `G` (for instance
-when `G` is discrete), on total arrows. When `S` is a slice for `H`, that is every element of `G`
-carrying a point of `S` into `S` lies in `H`, its arrows are exactly the arrows of `G ⋉ X` with
-source and target in `S` (`CategoryTheory.ActionCategory.range_inclusion_total`).
+Let a group $`G` act on a topological space $`X`, let $`H` be a subgroup of $`G` and let $`S` be an
+$`H`-invariant subset of $`X`. The inclusion functor {name}`CategoryTheory.ActionCategory.inclusion`
+$`S : H \ltimes S \to G \ltimes X` keeps the label of each arrow. With the object and arrow
+topologies of action groupoids, it is a topological chart of $`G \ltimes X`: when $`S` is open, it
+is an open embedding on objects, and, when $`H` is also open in $`G` (for instance when $`G` is
+discrete), on total arrows. When $`S` is a slice for $`H`, that is every element of $`G` carrying a
+point of $`S` into $`S` lies in $`H`, its arrows are exactly the arrows of $`G \ltimes X` with
+source and target in $`S` ({name}`CategoryTheory.ActionCategory.range_inclusion_total`).
 
-So the full restriction of `G ⋉ X` to an open slice `S` for an open subgroup `H` is isomorphic
-to `H ⋉ S`, as a topological groupoid: on objects and on arrows the inclusion is a homeomorphism
-onto the restriction, and it is fully faithful by
-`CategoryTheory.ActionCategory.full_inclusion_iff`. For a proper action of a discrete group,
-`ProperSMul.exists_slice` provides such slices `S` at `x` for the finite stabilizer `G_x`, inside
-any neighbourhood of `x`. This is the local isotropy chart
-`Γ|S ≅ G_x ⋉ S` of the action presentation `Γ = G ⋉ X` of `[X/G]`. Every label is retained,
-including elements of `G_x` that act trivially on `S`.
+So the full restriction of $`G \ltimes X` to an open slice $`S` for an open subgroup $`H` is
+isomorphic to $`H \ltimes S`, as a topological groupoid: on objects and on arrows the inclusion is a
+homeomorphism onto the restriction, and it is fully faithful by
+{name}`CategoryTheory.ActionCategory.full_inclusion_iff`. For a proper action of a discrete group,
+{name (scope := "TauCeti.Topology.Algebra.ProperAction.Slice")}`ProperSMul.exists_slice` provides
+such slices $`S` at $`x` for the finite stabilizer $`G_x`, inside any neighbourhood of $`x`. This is
+the local isotropy chart $`\Gamma|S \cong G_x \ltimes S` of the action presentation
+$`\Gamma = G \ltimes X` of $`[X/G]`. Every label is retained, including elements of $`G_x` that act
+trivially on $`S`.
 
 For a group of positive dimension the open slice charts above do not exist, and the étale
 presentation of the orbit space is built from slices transverse to the orbits instead. Let
-`σ : X → M` be a map such that the *slice map* `Φ (h, y) = h • σ y` is a local homeomorphism
-`G × X → M`; for a locally free smooth action, `X` is a disjoint union of slices through the orbits
-and `σ` their inclusion. The pullback of `G ⋉ M` along `σ` is Mathlib's induced category
-`CategoryTheory.InducedCategory (ActionCategory G M) σ`: its objects are the points of `X`, and its
-arrows from `x` to `y` are the elements `g ∈ G` with `g • σ x = σ y`, all of them kept. An arrow
-from `x` to `y` labelled `g` is recorded by the pair `(g⁻¹, y)`, a point of `G × X` sent by the
-slice map to `σ x`. This identifies the total arrows of the pullback with the fibre product of the
-slice map and `σ`, and the source with the second projection of that fibre product, which is a local
-homeomorphism because the slice map is one (`IsLocalHomeomorph.pullback_snd`). So the source of the
-pullback is a local homeomorphism
-(`CategoryTheory.InducedCategory.isLocalHomeomorph_source_of_isLocalHomeomorph_smul`), although
-neither `G ⋉ M` nor `σ` is étale. If moreover every orbit meets the image of `σ`, the pullback
-presents the orbit space: the induced functor induces a homeomorphism of coarse spaces (in the
-namespace `CategoryTheory.InducedCategory`,
-`isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul`), and the coarse
-space of `G ⋉ M` is the orbit space by
-`TauCeti.ActionGroupoid.orbitQuotientHomeomorphIsomorphismClasses`. Here `σ` need not be open; what
-is open is `x ↦ [σ x]`, since the image of an open `V ⊆ X` in the orbit space is that of the open
-set `G • σ V`.
+$`\sigma : X \to M` be a map such that the _slice map_ $`\Phi (h, y) = h \cdot \sigma y` is a local
+homeomorphism $`G \times X \to M`; for a locally free smooth action, $`X` is a disjoint union of
+slices through the orbits and $`\sigma` their inclusion. The pullback of $`G \ltimes M` along
+$`\sigma` is Mathlib's induced category {name}`CategoryTheory.InducedCategory` of
+{name}`CategoryTheory.ActionCategory` $`G\ M` along σ (written $`\sigma`, with G and M as above):
+its objects are the points of $`X`, and its arrows from $`x` to $`y` are the elements $`g \in G`
+with $`g \cdot \sigma x = \sigma y`, all of them kept. An arrow from $`x` to $`y` labelled $`g` is
+recorded by the pair $`(g^{-1}, y)`, a point of $`G \times X` sent by the slice map to $`\sigma x`.
+This identifies the total arrows of the pullback with the fibre product of the slice map and
+$`\sigma`, and the source with the second projection of that fibre product, which is a local
+homeomorphism because the slice map is one ({name}`IsLocalHomeomorph.pullback_snd`). So the source
+of the pullback is a local homeomorphism
+({forward}`CategoryTheory.InducedCategory.isLocalHomeomorph_source_of_isLocalHomeomorph_smul`),
+although neither $`G \ltimes M` nor $`\sigma` is étale. If moreover every orbit meets the image of
+$`\sigma`, the pullback presents the orbit space: the induced functor induces a homeomorphism of
+coarse spaces (in the namespace {name}`CategoryTheory.InducedCategory`,
+{forward (full := CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul)}`isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul`),
+and the coarse space of $`G \ltimes M` is the orbit space by
+{name}`TauCeti.ActionGroupoid.orbitQuotientHomeomorphIsomorphismClasses`. Here $`\sigma` need not be
+open; what is open is $`x \mapsto [\sigma x]`, since the image of an open $`V \subseteq X` in the
+orbit space is that of the open set $`G \cdot \sigma V`.
 
-Under the same hypotheses the pullback is related to `G ⋉ M` itself by the induced functor, which
-is a topological essential equivalence (in the namespace `CategoryTheory.InducedCategory`,
-`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul`), and it is faithful.
-It is topologically full because the arrows of any pullback carry the topology of the fibre
-product. It is topologically essentially surjective although the target of `G ⋉ M` is not a local
-homeomorphism: near a point `y = g • σ x`, a local inverse of the slice map at `(g, x)` writes every
-nearby `y'` as `g' • σ x'`, with `g'` and `x'` depending continuously on `y'`, and the arrow from
-`σ x'` to `y'` labelled `g'` is the required local choice. So the étale presentation of `M ⧸ G`
-does not depend on the slices: any two families of slices meeting every orbit give pullbacks with
-topological essential equivalences to the same groupoid `G ⋉ M`. A refinement of a family of slices,
-the pullback of its presentation along a local homeomorphism `φ : Y → X` such that every orbit
-still meets the image of `σ ∘ φ`, is also a topological essential equivalence onto it (in the
-namespace `CategoryTheory.InducedCategory`,
-`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph`),
-so the refined presentation maps to `G ⋉ M` by a topological essential equivalence as well
-(`CategoryTheory.Functor.IsTopologicalEssentialEquivalence.comp`).
+Under the same hypotheses the pullback is related to $`G \ltimes M` itself by the induced functor,
+which is a topological essential equivalence (in the namespace
+{name}`CategoryTheory.InducedCategory`,
+{forward (full := CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul)}`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul`),
+and it is faithful. It is topologically full because the arrows of any pullback carry the topology
+of the fibre product. It is topologically essentially surjective although the target of
+$`G \ltimes M` is not a local homeomorphism: near a point $`y = g \cdot \sigma x`, a local inverse
+of the slice map at $`(g, x)` writes every nearby $`y'` as $`g' \cdot \sigma x'`, with $`g'` and
+$`x'` depending continuously on $`y'`, and the arrow from $`\sigma x'` to $`y'` labelled $`g'` is
+the required local choice. So the étale presentation of $`M / G` does not depend on the slices: any
+two families of slices meeting every orbit give pullbacks with topological essential equivalences to
+the same groupoid $`G \ltimes M`. A refinement of a family of slices, the pullback of its
+presentation along a local homeomorphism $`\varphi : Y \to X` such that every orbit still meets the
+image of $`\sigma \circ \varphi`, is also a topological essential equivalence onto it (in the
+namespace {name}`CategoryTheory.InducedCategory`,
+{forward (full := CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph)}`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph`),
+so the refined presentation maps to $`G \ltimes M` by a topological essential equivalence as well
+({name}`CategoryTheory.Functor.IsTopologicalEssentialEquivalence.comp`).
 
 ## Main results
 
-* `TauCeti.ActionGroupoid.isOpenEmbedding_inclusion_obj`: on objects, the inclusion of an open
-  invariant subset is an open embedding.
-* `TauCeti.ActionGroupoid.isOpenEmbedding_inclusion_total`: for an open subgroup, the inclusion
-  of an open invariant subset is an open embedding on total arrows.
-* `CategoryTheory.InducedCategory.totalHomeomorphPullbackSMul`: the total arrows of the pullback
-  of `G ⋉ M` along `σ` are the fibre product of the slice map with `σ`.
-* `CategoryTheory.InducedCategory.isLocalHomeomorph_source_of_isLocalHomeomorph_smul`: the source
-  of the pullback of `G ⋉ M` along `σ` is a local homeomorphism when the slice map is.
-* `isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul`, in the namespace
-  `CategoryTheory.InducedCategory`: when every orbit meets the image of `σ`, the coarse space of
-  the pullback is that of `G ⋉ M`.
-* `isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul`, in the namespace
-  `CategoryTheory.InducedCategory`: then the pullback is topologically essentially equivalent to
-  `G ⋉ M`.
-* `isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph`,
-  in the namespace `CategoryTheory.InducedCategory`: refining the slices along a local
+* {forward}`TauCeti.ActionGroupoid.isOpenEmbedding_inclusion_obj`: on objects, the inclusion of an
+  open invariant subset is an open embedding.
+* {forward}`TauCeti.ActionGroupoid.isOpenEmbedding_inclusion_total`: for an open subgroup, the
+  inclusion of an open invariant subset is an open embedding on total arrows.
+* {forward}`CategoryTheory.InducedCategory.totalHomeomorphPullbackSMul`: the total arrows of the
+  pullback of $`G \ltimes M` along $`\sigma` are the fibre product of the slice map with $`\sigma`.
+* {forward}`CategoryTheory.InducedCategory.isLocalHomeomorph_source_of_isLocalHomeomorph_smul`: the
+  source of the pullback of $`G \ltimes M` along $`\sigma` is a local homeomorphism when the slice
+  map is.
+* {forward (full := CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul)}`isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul`,
+  in the namespace {name}`CategoryTheory.InducedCategory`: when every orbit meets the image of
+  $`\sigma`, the coarse space of the pullback is that of $`G \ltimes M`.
+* {forward (full := CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul)}`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul`,
+  in the namespace {name}`CategoryTheory.InducedCategory`: then the pullback is topologically
+  essentially equivalent to $`G \ltimes M`.
+* {forward (full := CategoryTheory.InducedCategory.isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph)}`isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph`,
+  in the namespace {name}`CategoryTheory.InducedCategory`: refining the slices along a local
   homeomorphism whose image still meets every orbit gives a topological essential equivalence of
   presentations.
-* `CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`: when every orbit
-  meets the image of `σ`, the coarse space of the pullback is the orbit space `M ⧸ G`.
+* {forward}`CategoryTheory.InducedCategory.exists_homeomorph_isomorphismClasses_orbitRel`: when
+  every orbit meets the image of $`\sigma`, the coarse space of the pullback is the orbit space
+  $`M / G`.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Sections 5.1, 5.3 and
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Sections 5.1, 5.3 and
   5.4.
 -/
 
@@ -146,8 +156,9 @@ variable {G M X : Type*} [Group G] [MulAction G M] {σ : X → M}
 variable [TopologicalSpace G] [TopologicalSpace M] [TopologicalSpace X]
 
 variable (σ) in
-/-- A point `((h, y), x)` of the fibre product of the slice map `(h, y) ↦ h • σ y` with `σ`, read as
-the arrow of `G ⋉ M` from `σ x` to `σ y` labelled `h⁻¹`, together with its endpoints `x` and `y`. -/
+/-- A point $`((h, y), x)` of the fibre product of the slice map $`(h, y) \mapsto h \cdot \sigma y`
+with {lean}`σ`, read as the arrow of $`G \ltimes M` from $`\sigma x` to $`\sigma y` labelled
+$`h^{-1}`, together with its endpoints $`x` and $`y`. -/
 private def pullbackSMulArrow (q : (fun p : G × X ↦ p.1 • σ p.2).Pullback σ) :
     (fun a : Quiver.Total (ActionCategory G M) ↦ (a.left, a.right)).Pullback
       (Prod.map (fun x : X ↦ ActionCategory.objEquiv G M (σ x))
@@ -158,9 +169,9 @@ private def pullbackSMulArrow (q : (fun p : G × X ↦ p.1 • σ p.2).Pullback 
         (congrArg (ActionCategory.objEquiv G M) (inv_smul_eq_iff.2 q.property.symm)))⟩
 
 variable (σ) in
-/-- The total arrows of the pullback of `G ⋉ M` along `σ` are the fibre product of the slice map
-`(h, y) ↦ h • σ y` with `σ`: an arrow from `x` to `y` labelled `g` is recorded as
-`((g⁻¹, y), x)`. -/
+/-- The total arrows of the pullback of $`G \ltimes M` along {lean}`σ` are the fibre product of the
+slice map $`(h, y) \mapsto h \cdot \sigma y` with {lean}`σ`: an arrow from $`x` to $`y` labelled
+$`g` is recorded as $`((g^{-1}, y), x)`. -/
 def totalHomeomorphPullbackSMul [ContinuousInv G] (hσ : Continuous σ) :
     Quiver.Total (InducedCategory (ActionCategory G M)
         fun x : X ↦ ActionCategory.objEquiv G M (σ x)) ≃ₜ
@@ -205,8 +216,8 @@ def totalHomeomorphPullbackSMul [ContinuousInv G] (hσ : Continuous σ) :
     exact (totalHomeomorph _).symm.continuous.comp
       ((h₃.prodMk (h₂.prodMk (continuous_snd.comp h₁))).subtype_mk _)
 
-/-- An arrow of the pullback from `x` to `y` labelled `g` is the point `((g⁻¹, y), x)` of the fibre
-product. -/
+/-- An arrow of the pullback from $`x` to $`y` labelled $`g` is the point $`((g^{-1}, y), x)` of the
+fibre product. -/
 @[simp]
 theorem coe_totalHomeomorphPullbackSMul_apply [ContinuousInv G] (hσ : Continuous σ)
     (a : Quiver.Total (InducedCategory (ActionCategory G M)
@@ -214,7 +225,7 @@ theorem coe_totalHomeomorphPullbackSMul_apply [ContinuousInv G] (hσ : Continuou
     (totalHomeomorphPullbackSMul σ hσ a : (G × X) × X) = ((a.hom.hom.hom⁻¹, a.right), a.left) :=
   (rfl)
 
-/-- The point `((h, y), x)` of the fibre product is an arrow with source `x`. -/
+/-- The point $`((h, y), x)` of the fibre product is an arrow with source $`x`. -/
 @[simp]
 theorem totalHomeomorphPullbackSMul_symm_apply_left [ContinuousInv G] (hσ : Continuous σ)
     (q : (fun p : G × X ↦ p.1 • σ p.2).Pullback σ) :
@@ -222,7 +233,7 @@ theorem totalHomeomorphPullbackSMul_symm_apply_left [ContinuousInv G] (hσ : Con
   simpa only [coe_totalHomeomorphPullbackSMul_apply] using
     congrArg (fun p ↦ p.val.2) ((totalHomeomorphPullbackSMul σ hσ).apply_symm_apply q)
 
-/-- The point `((h, y), x)` of the fibre product is an arrow with target `y`. -/
+/-- The point $`((h, y), x)` of the fibre product is an arrow with target $`y`. -/
 @[simp]
 theorem totalHomeomorphPullbackSMul_symm_apply_right [ContinuousInv G] (hσ : Continuous σ)
     (q : (fun p : G × X ↦ p.1 • σ p.2).Pullback σ) :
@@ -230,7 +241,7 @@ theorem totalHomeomorphPullbackSMul_symm_apply_right [ContinuousInv G] (hσ : Co
   simpa only [coe_totalHomeomorphPullbackSMul_apply] using
     congrArg (fun p ↦ p.val.1.2) ((totalHomeomorphPullbackSMul σ hσ).apply_symm_apply q)
 
-/-- The point `((h, y), x)` of the fibre product is an arrow labelled `h⁻¹`. -/
+/-- The point $`((h, y), x)` of the fibre product is an arrow labelled $`h^{-1}`. -/
 @[simp]
 theorem totalHomeomorphPullbackSMul_symm_apply_hom [ContinuousInv G] (hσ : Continuous σ)
     (q : (fun p : G × X ↦ p.1 • σ p.2).Pullback σ) :
@@ -239,9 +250,9 @@ theorem totalHomeomorphPullbackSMul_symm_apply_hom [ContinuousInv G] (hσ : Cont
   simpa only [coe_totalHomeomorphPullbackSMul_apply] using
     congrArg (fun p ↦ p.val.1.1) ((totalHomeomorphPullbackSMul σ hσ).apply_symm_apply q)
 
-/-- **The source of the pullback of an action groupoid along a slice is a local homeomorphism.**
-If the slice map `(h, y) ↦ h • σ y` is a local homeomorphism `G × X → M`, the source of the
-pullback of `G ⋉ M` along `σ` is a local homeomorphism. -/
+/-- *The source of the pullback of an action groupoid along a slice is a local homeomorphism.* If
+the slice map $`(h, y) \mapsto h \cdot \sigma y` is a local homeomorphism $`G \times X \to M`, the
+source of the pullback of $`G \ltimes M` along {lean}`σ` is a local homeomorphism. -/
 theorem isLocalHomeomorph_source_of_isLocalHomeomorph_smul [ContinuousInv G]
     (hΦ : IsLocalHomeomorph fun p : G × X ↦ p.1 • σ p.2) :
     IsLocalHomeomorph (Quiver.Total.left : Quiver.Total (InducedCategory (ActionCategory G M)
@@ -260,11 +271,11 @@ universe u
 variable {G : Type*} {M X : Type u} [Group G] [MulAction G M] [TopologicalSpace G]
   [TopologicalSpace M] [TopologicalSpace X] {σ : X → M}
 
-/-- **The pullback along a slice presents the orbit space.** If the slice map
-`(h, y) ↦ h • σ y` is a local homeomorphism `G × X → M`, `G` acts by homeomorphisms and every orbit
-meets the image of `σ`, the induced functor induces a homeomorphism from the coarse space of the
-pullback of `G ⋉ M` along `σ`, its space of isomorphism classes, onto that of `G ⋉ M`, whose points
-are the orbits of `G`. -/
+/-- *The pullback along a slice presents the orbit space.* If the slice map
+$`(h, y) \mapsto h \cdot \sigma y` is a local homeomorphism $`G \times X \to M`, {lean}`G` acts by
+homeomorphisms and every orbit meets the image of {lean}`σ`, the induced functor induces a
+homeomorphism from the coarse space of the pullback of $`G \ltimes M` along {lean}`σ`, its space of
+isomorphism classes, onto that of $`G \ltimes M`, whose points are the orbits of {lean}`G`. -/
 theorem isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_smul
     [ContinuousConstSMul G M] (hΦ : IsLocalHomeomorph fun p : G × X ↦ p.1 • σ p.2)
     (hsurj : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) :
@@ -300,11 +311,11 @@ theorem isHomeomorph_isomorphismClasses_map_inducedFunctor_of_isLocalHomeomorph_
   exact (TauCeti.ActionGroupoid.orbitQuotientHomeomorphIsomorphismClasses G M).isOpenMap _
     (MulAction.isOpenQuotientMap_quotientMk.isOpenMap _ (hΦ.isOpenMap _ (isOpen_univ.prod hV)))
 
-/-- **The coarse space of the pullback along a slice is the orbit space.** If the slice map
-`(h, y) ↦ h • σ y` is a local homeomorphism `G × X → M`, `G` acts by homeomorphisms and every orbit
-meets the image of `σ`, the coarse space of the pullback of `G ⋉ M` along `σ`, its space of
-isomorphism classes, is homeomorphic to the orbit space `M ⧸ G`, by the homeomorphism sending the
-class of `x` to the orbit of `σ x`. -/
+/-- *The coarse space of the pullback along a slice is the orbit space.* If the slice map
+$`(h, y) \mapsto h \cdot \sigma y` is a local homeomorphism $`G \times X \to M`, {lean}`G` acts by
+homeomorphisms and every orbit meets the image of {lean}`σ`, the coarse space of the pullback of
+$`G \ltimes M` along {lean}`σ`, its space of isomorphism classes, is homeomorphic to the orbit space
+$`M / G`, by the homeomorphism sending the class of $`x` to the orbit of $`\sigma x`. -/
 theorem exists_homeomorph_isomorphismClasses_orbitRel [ContinuousConstSMul G M]
     (hΦ : IsLocalHomeomorph fun p : G × X ↦ p.1 • σ p.2)
     (hsurj : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) :
@@ -333,11 +344,11 @@ namespace CategoryTheory.InducedCategory
 variable {G M X : Type*} [Group G] [MulAction G M] [TopologicalSpace G] [TopologicalSpace M]
   [TopologicalSpace X] {σ : X → M}
 
-/-- **The pullback along a slice is topologically essentially surjective onto `G ⋉ M`.** If the
-slice map `(h, y) ↦ h • σ y` is a local homeomorphism `G × X → M` and every orbit meets the image
-of `σ`, then near every point `y` of `M` a point `x'` of `X` and an arrow of `G ⋉ M` from `σ x'` to
-the nearby point `y'` can be chosen continuously in `y'`, although the target of `G ⋉ M` is not a
-local homeomorphism. -/
+/-- *The pullback along a slice is topologically essentially surjective onto $`G \ltimes M`.* If the
+slice map $`(h, y) \mapsto h \cdot \sigma y` is a local homeomorphism $`G \times X \to M` and every
+orbit meets the image of {lean}`σ`, then near every point $`y` of {lean}`M` a point $`x'` of
+{lean}`X` and an arrow of $`G \ltimes M` from $`\sigma x'` to the nearby point $`y'` can be chosen
+continuously in $`y'`, although the target of $`G \ltimes M` is not a local homeomorphism. -/
 theorem isTopologicallyEssSurj_inducedFunctor_of_isLocalHomeomorph_smul
     (hΦ : IsLocalHomeomorph fun p : G × X ↦ p.1 • σ p.2)
     (hsurj : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) :
@@ -373,12 +384,13 @@ theorem isTopologicallyEssSurj_inducedFunctor_of_isLocalHomeomorph_smul
     -- `y'.back` is `(ActionCategory.objEquiv G M).symm y'` by definition.
     exact (ActionCategory.objEquiv G M).apply_symm_apply y'
 
-/-- **The pullback along a slice is essentially equivalent to the action groupoid.** If the slice
-map `(h, y) ↦ h • σ y` is a local homeomorphism `G × X → M` and every orbit meets the image of
-`σ`, the induced functor from the pullback of `G ⋉ M` along `σ` to `G ⋉ M` is a topological
-essential equivalence. It is also faithful (`CategoryTheory.InducedCategory.faithful`). So the
-étale presentation of `M ⧸ G` by the slices is independent of the slices: any two such families
-give presentations with topological essential equivalences to `G ⋉ M`. -/
+/-- *The pullback along a slice is essentially equivalent to the action groupoid.* If the slice map
+$`(h, y) \mapsto h \cdot \sigma y` is a local homeomorphism $`G \times X \to M` and every orbit
+meets the image of {lean}`σ`, the induced functor from the pullback of $`G \ltimes M` along
+{lean}`σ` to $`G \ltimes M` is a topological essential equivalence. It is also faithful
+({name}`CategoryTheory.InducedCategory.faithful`). So the étale presentation of $`M / G` by the
+slices is independent of the slices: any two such families give presentations with topological
+essential equivalences to $`G \ltimes M`. -/
 theorem isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul
     (hΦ : IsLocalHomeomorph fun p : G × X ↦ p.1 • σ p.2)
     (hsurj : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) :
@@ -390,12 +402,13 @@ theorem isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_sm
   toIsTopologicallyEssSurj :=
     isTopologicallyEssSurj_inducedFunctor_of_isLocalHomeomorph_smul hΦ hsurj
 
-/-- **Refining the slices gives an essentially equivalent presentation.** Let `G` be a topological
-group acting continuously on `M`, let the slice map of `σ : X → M` be a local homeomorphism, and
-let `φ : Y → X` be a local homeomorphism such that every orbit meets the image of `σ ∘ φ`. Then the
-pullback along `φ` of the presentation of `M ⧸ G` by `σ` maps to it by a topological essential
-equivalence. For instance `φ` can be the inclusion of a subfamily of the slices that still meets
-every orbit, or the disjoint union of an open cover of the slices. -/
+/-- *Refining the slices gives an essentially equivalent presentation.* Let {lean}`G` be a
+topological group acting continuously on {lean}`M`, let the slice map of $`\sigma : X \to M` be a
+local homeomorphism, and let $`\varphi : Y \to X` be a local homeomorphism such that every orbit
+meets the image of $`\sigma \circ \varphi`. Then the pullback along {lean}`φ` of the presentation of
+$`M / G` by {lean}`σ` maps to it by a topological essential equivalence. For instance {lean}`φ` can
+be the inclusion of a subfamily of the slices that still meets every orbit, or the disjoint union of
+an open cover of the slices. -/
 theorem
     isTopologicalEssentialEquivalence_inducedFunctor_of_isLocalHomeomorph_smul_of_isLocalHomeomorph
     [IsTopologicalGroup G] [ContinuousSMul G M] {Y : Type*} [TopologicalSpace Y]

@@ -8,35 +8,40 @@ module
 public import TauCeti.CategoryTheory.Comma.Groupoid
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak fiber products of topological groupoids
 
-Let `L : A ⥤ T` and `R : B ⥤ T` be functors between categories whose objects and total arrows
-(`Quiver.Total`) carry topologies, as for topological groupoids. For groupoids `A`, `B` and `T`,
-the comma category `CategoryTheory.Comma L R` is their weak fiber product: its objects are the
-triples `(a, h, b)` with `h : L a ⟶ R b`, and its arrows are the pairs of arrows of `A` and `B`
-forming commuting squares with these structure arrows.
+Let $`L : A \to T` and $`R : B \to T` be functors between categories whose objects and total arrows
+({name}`Quiver.Total`) carry topologies, as for topological groupoids. For groupoids $`A`, $`B` and
+$`T`, the comma category {name}`CategoryTheory.Comma` of $`L` and $`R` is their weak fiber product:
+its objects are the triples $`(a, h, b)` with $`h : L a \longrightarrow R b`, and its arrows are the
+pairs of arrows of $`A` and $`B` forming commuting squares with these structure arrows.
 
-This file gives `Comma L R` its topologies. An object is topologized by its left object, its
-structure arrow as a total arrow of `T`, and its right object; an arrow is topologized by its
-source, its target and its two components, as total arrows of `A` and `B`. As for the topological
-nerve, recording the target as well as the source makes source and target continuous with no
-hypothesis on `T`. With these topologies:
+This file gives {name (full := CategoryTheory.Comma)}`Comma` of $`L` and $`R` its topologies. An
+object is topologized by its left object, its structure arrow as a total arrow of $`T`, and its
+right object; an arrow is topologized by its source, its target and its two components, as total
+arrows of $`A` and $`B`. As for the topological nerve, recording the target as well as the source
+makes source and target continuous with no hypothesis on $`T`. With these topologies:
 
 * source and target are continuous, and units, composition and inversion are continuous when they
-  are in `A` and `B`;
+  are in $`A` and $`B`;
 * objects and arrows are Hausdorff, respectively second countable, when the spaces they are
   recorded in are;
-* when `A` is a groupoid, the arrows are homeomorphic to the fiber product of the objects with the
-  total arrows of `A` and `B` over the objects of `A` and `B`
-  (`CategoryTheory.Comma.totalHomeomorph`), provided `L` and `R` are continuous on total arrows
-  and the target maps of `A` and `B`, composition in `T` and inversion in `A` are continuous;
-* consequently the source is a local homeomorphism when the sources of `A` and `B` are
-  (`CategoryTheory.Comma.isLocalHomeomorph_source`), and so is the target when `A` and `B` are
-  groupoids with continuous inversion (`CategoryTheory.Comma.isLocalHomeomorph_target`);
-* the source-target map is proper when those of `A` and `B` are and the arrows of `T` are
-  Hausdorff (`CategoryTheory.Comma.isProperMap_source_target`).
+* when $`A` is a groupoid, the arrows are homeomorphic to the fiber product of the objects with the
+  total arrows of $`A` and $`B` over the objects of $`A` and $`B`
+  ({forward}`CategoryTheory.Comma.totalHomeomorph`), provided $`L` and $`R` are continuous on total
+  arrows and the target maps of $`A` and $`B`, composition in $`T` and inversion in $`A` are
+  continuous;
+* consequently the source is a local homeomorphism when the sources of $`A` and $`B` are
+  ({forward}`CategoryTheory.Comma.isLocalHomeomorph_source`), and so is the target when $`A` and
+  $`B` are groupoids with continuous inversion
+  ({forward}`CategoryTheory.Comma.isLocalHomeomorph_target`);
+* the source-target map is proper when those of $`A` and $`B` are and the arrows of $`T` are
+  Hausdorff ({forward}`CategoryTheory.Comma.isProperMap_source_target`).
 
 So the weak fiber product of two proper étale groupoids with continuous inversion over a
 topological groupoid with continuous composition and Hausdorff arrows, along functors that are
@@ -46,8 +51,8 @@ manifolds. Every arrow of the factors is retained, including isotropy acting tri
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.3.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.3.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -63,7 +68,7 @@ section Topology
 variable [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace (Quiver.Total T)]
 
 /-- The topology on the objects of a comma category, induced by the left object, the structure
-arrow as a total arrow of `T`, and the right object. -/
+arrow as a total arrow of {lean}`T`, and the right object. -/
 instance instTopologicalSpace : TopologicalSpace (Comma L R) :=
   TopologicalSpace.induced
     (fun X : Comma L R ↦ (X.left, (⟨_, _, X.hom⟩ : Quiver.Total T), X.right)) inferInstance
@@ -116,7 +121,7 @@ instance instSecondCountableTopology [SecondCountableTopology A] [SecondCountabl
 variable [TopologicalSpace (Quiver.Total A)] [TopologicalSpace (Quiver.Total B)]
 
 /-- The topology on the total arrows of a comma category, induced by the source, the target and
-the two components as total arrows of `A` and `B`. -/
+the two components as total arrows of {lean}`A` and {lean}`B`. -/
 instance instTopologicalSpaceTotal : TopologicalSpace (Quiver.Total (Comma L R)) :=
   TopologicalSpace.induced
     (fun f : Quiver.Total (Comma L R) ↦ (f.left, f.right,
@@ -168,20 +173,20 @@ theorem continuous_homRight :
     Continuous (fun f : Quiver.Total (Comma L R) ↦ (⟨_, _, f.hom.right⟩ : Quiver.Total B)) :=
   (continuous_total_iff.mp continuous_id).2.2.2
 
-/-- The arrows of a comma category are Hausdorff when its objects and the arrows of `A` and `B`
-are. -/
+/-- The arrows of a comma category are Hausdorff when its objects and the arrows of {lean}`A` and
+{lean}`B` are. -/
 instance instT2SpaceTotal [T2Space (Comma L R)] [T2Space (Quiver.Total A)]
     [T2Space (Quiver.Total B)] : T2Space (Quiver.Total (Comma L R)) :=
   isEmbedding_total.t2Space
 
-/-- The arrows of a comma category are second countable when its objects and the arrows of `A`
-and `B` are. -/
+/-- The arrows of a comma category are second countable when its objects and the arrows of {lean}`A`
+and {lean}`B` are. -/
 instance instSecondCountableTopologyTotal [SecondCountableTopology (Comma L R)]
     [SecondCountableTopology (Quiver.Total A)] [SecondCountableTopology (Quiver.Total B)] :
     SecondCountableTopology (Quiver.Total (Comma L R)) :=
   isEmbedding_total.isInducing.secondCountableTopology
 
-/-- The unit map of a comma category is continuous when those of `A` and `B` are. -/
+/-- The unit map of a comma category is continuous when those of {lean}`A` and {lean}`B` are. -/
 theorem continuous_unit (hA : Continuous fun a : A ↦ (⟨a, a, 𝟙 a⟩ : Quiver.Total A))
     (hB : Continuous fun b : B ↦ (⟨b, b, 𝟙 b⟩ : Quiver.Total B)) :
     Continuous fun X : Comma L R ↦ (⟨X, X, 𝟙 X⟩ : Quiver.Total (Comma L R)) :=
@@ -190,7 +195,7 @@ theorem continuous_unit (hA : Continuous fun a : A ↦ (⟨a, a, 𝟙 a⟩ : Qui
     by simpa [Function.comp_def] using hB.comp continuous_right⟩
 
 /-- Composition in a comma category is continuous on composable pairs of total arrows when it is
-in `A` and `B`. -/
+in {lean}`A` and {lean}`B`. -/
 theorem continuous_comp
     (hA : Continuous fun p : {p : Quiver.Total A × Quiver.Total A // p.1.right = p.2.left} ↦
       (⟨p.val.1.left, p.val.2.right, p.val.1.hom ≫ eqToHom p.property ≫ p.val.2.hom⟩ : Quiver.Total
@@ -236,9 +241,10 @@ theorem continuous_totalEquiv [IsGroupoid A] :
   ((continuous_source.prodMk (continuous_homLeft.prodMk continuous_homRight)).subtype_mk
     fun _ ↦ ⟨rfl, rfl⟩).congr fun f ↦ Subtype.ext (totalEquiv_apply_coe f).symm
 
-/-- When `A` is a groupoid, the arrow of a comma category with prescribed source and components
-depends continuously on these data, provided the target maps of `A` and `B`, inversion in `A`, the
-functors `L` and `R` on total arrows and composition in `T` are continuous. -/
+/-- When {lean}`A` is a groupoid, the arrow of a comma category with prescribed source and
+components depends continuously on these data, provided the target maps of {lean}`A` and {lean}`B`,
+inversion in {lean}`A`, the functors {lean}`L` and {lean}`R` on total arrows and composition in
+{lean}`T` are continuous. -/
 theorem continuous_totalEquiv_symm [IsGroupoid A]
     (htA : Continuous (Quiver.Total.right : Quiver.Total A → A))
     (htB : Continuous (Quiver.Total.right : Quiver.Total B → B))
@@ -279,10 +285,11 @@ theorem continuous_totalEquiv_symm [IsGroupoid A]
   subst ha hb
   simp
 
-/-- When `A` is a groupoid, the arrows of the comma category are homeomorphic to the fiber
-product of its objects with the total arrows of `A` and `B` over the objects of `A` and `B`,
-provided the target maps of `A` and `B`, inversion in `A`, the functors `L` and `R` on total
-arrows and composition in `T` are continuous. -/
+/-- When {lean}`A` is a groupoid, the arrows of the comma category are homeomorphic to the fiber
+product of its objects with the total arrows of {lean}`A` and {lean}`B` over the objects of
+{lean}`A` and {lean}`B`, provided the target maps of {lean}`A` and {lean}`B`, inversion in
+{lean}`A`, the functors {lean}`L` and {lean}`R` on total arrows and composition in {lean}`T` are
+continuous. -/
 noncomputable def totalHomeomorph [IsGroupoid A]
     (htA : Continuous (Quiver.Total.right : Quiver.Total A → A))
     (htB : Continuous (Quiver.Total.right : Quiver.Total B → B))
@@ -299,7 +306,8 @@ noncomputable def totalHomeomorph [IsGroupoid A]
   continuous_toFun := continuous_totalEquiv
   continuous_invFun := continuous_totalEquiv_symm htA htB hinv hL hR hcomp
 
-/-- The homeomorphism `CategoryTheory.Comma.totalHomeomorph` is `CategoryTheory.Comma.totalEquiv`.
+/-- The homeomorphism {name}`CategoryTheory.Comma.totalHomeomorph` is
+{name}`CategoryTheory.Comma.totalEquiv`.
 -/
 @[simp]
 theorem coe_totalHomeomorph [IsGroupoid A]
@@ -313,8 +321,8 @@ theorem coe_totalHomeomorph [IsGroupoid A]
           T)) :
     ⇑(totalHomeomorph htA htB hinv hL hR hcomp) = totalEquiv := (rfl)
 
-/-- The inverse of `CategoryTheory.Comma.totalHomeomorph` is the inverse of
-`CategoryTheory.Comma.totalEquiv`. -/
+/-- The inverse of {name}`CategoryTheory.Comma.totalHomeomorph` is the inverse of
+{name}`CategoryTheory.Comma.totalEquiv`. -/
 @[simp]
 theorem coe_totalHomeomorph_symm [IsGroupoid A]
     (htA : Continuous (Quiver.Total.right : Quiver.Total A → A))
@@ -327,10 +335,11 @@ theorem coe_totalHomeomorph_symm [IsGroupoid A]
           T)) :
     ⇑(totalHomeomorph htA htB hinv hL hR hcomp).symm = totalEquiv.symm := (rfl)
 
-/-- Given local inverses `eA` and `eB` of the sources of `A` and `B`, the points of the fiber
-product of the objects of a comma category with the total arrows of `A` and `B` whose components
-lie in the sources of `eA` and `eB` are homeomorphic, by projection to the object, to the objects
-whose left and right objects lie in the targets of `eA` and `eB`. -/
+/-- Given local inverses {lean}`eA` and {lean}`eB` of the sources of {lean}`A` and {lean}`B`, the
+points of the fiber product of the objects of a comma category with the total arrows of {lean}`A`
+and {lean}`B` whose components lie in the sources of {lean}`eA` and {lean}`eB` are homeomorphic, by
+projection to the object, to the objects whose left and right objects lie in the targets of
+{lean}`eA` and {lean}`eB`. -/
 private def fstHomeomorph (eA : OpenPartialHomeomorph (Quiver.Total A) A)
     (eB : OpenPartialHomeomorph (Quiver.Total B) B) (hA : Quiver.Total.left = ⇑eA)
     (hB : Quiver.Total.left = ⇑eB) :
@@ -375,9 +384,9 @@ private def fstHomeomorph (eA : OpenPartialHomeomorph (Quiver.Total A) A)
       · exact eB.continuousOn_symm.comp_continuous
           (continuous_right.comp continuous_subtypeVal) fun X ↦ X.property.2 }
 
-/-- The projection from the fiber product of the objects of a comma category with the total
-arrows of `A` and `B` to the objects is a local homeomorphism when the sources of `A` and `B`
-are: near a point, it is inverted by the local inverses of the two source maps. -/
+/-- The projection from the fiber product of the objects of a comma category with the total arrows
+of {lean}`A` and {lean}`B` to the objects is a local homeomorphism when the sources of {lean}`A` and
+{lean}`B` are: near a point, it is inverted by the local inverses of the two source maps. -/
 private theorem isLocalHomeomorph_fst
     (hsA : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total A → A))
     (hsB : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total B → B)) :
@@ -399,9 +408,10 @@ private theorem isLocalHomeomorph_fst
   exact ⟨_, hUo.mem_nhds ⟨haA, hbB⟩,
     hVo.isOpenEmbedding_subtypeVal.comp (fstHomeomorph eA eB hA hB).isOpenEmbedding⟩
 
-/-- The source of the comma category of a groupoid `A` and a category `B` is a local
-homeomorphism when the sources of `A` and `B` are, provided the target of `B`, inversion in `A`,
-the functors `L` and `R` on total arrows and composition in `T` are continuous. -/
+/-- The source of the comma category of a groupoid {lean}`A` and a category {lean}`B` is a local
+homeomorphism when the sources of {lean}`A` and {lean}`B` are, provided the target of {lean}`B`,
+inversion in {lean}`A`, the functors {lean}`L` and {lean}`R` on total arrows and composition in
+{lean}`T` are continuous. -/
 theorem isLocalHomeomorph_source [IsGroupoid A]
     (hsA : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total A → A))
     (hsB : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total B → B))
@@ -420,9 +430,9 @@ theorem isLocalHomeomorph_source [IsGroupoid A]
   funext f
   simp
 
-/-- The target of the comma category of two groupoids is a local homeomorphism when their
-sources are, provided inversion in `A` and `B`, the functors `L` and `R` on total arrows and
-composition in `T` are continuous. -/
+/-- The target of the comma category of two groupoids is a local homeomorphism when their sources
+are, provided inversion in {lean}`A` and {lean}`B`, the functors {lean}`L` and {lean}`R` on total
+arrows and composition in {lean}`T` are continuous. -/
 theorem isLocalHomeomorph_target [IsGroupoid A] [IsGroupoid B]
     (hsA : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total A → A))
     (hsB : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total B → B))
@@ -449,9 +459,10 @@ theorem isLocalHomeomorph_target [IsGroupoid A] [IsGroupoid B]
   exact (isLocalHomeomorph_source hsA hsB (hsB.continuous.comp hinvB) hinvA hL hR hcomp).comp
     ι.isLocalHomeomorph
 
-/-- The source-target map of a comma category is proper when those of `A` and `B` are, provided
-the functors `L` and `R` on total arrows and composition in `T` are continuous and the arrows of
-`T` are Hausdorff. Neither `T` nor the functors need to be proper. -/
+/-- The source-target map of a comma category is proper when those of {lean}`A` and {lean}`B` are,
+provided the functors {lean}`L` and {lean}`R` on total arrows and composition in {lean}`T` are
+continuous and the arrows of {lean}`T` are Hausdorff. Neither {lean}`T` nor the functors need to be
+proper. -/
 theorem isProperMap_source_target [T2Space (Quiver.Total T)]
     (hpA : IsProperMap fun f : Quiver.Total A ↦ (f.left, f.right))
     (hpB : IsProperMap fun f : Quiver.Total B ↦ (f.left, f.right))

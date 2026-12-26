@@ -9,42 +9,51 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Swap
 public import TauCeti.Topology.Circle.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral matrices acting on the torus
 
-An invertible integral `2 × 2` matrix `A` acts on the torus `S¹ × S¹` by the monomial
-homeomorphism `(a, b) ↦ (a ^ A₀₀ * b ^ A₀₁, a ^ A₁₀ * b ^ A₁₁)`. These are the linear
-homeomorphisms of the torus `ℝ² / ℤ²` read in the coordinates `S¹ = ℝ / ℤ`: the map carries the
-`(p, q)` curve `TauCeti.torusCurve p q` to the `A (p, q)` curve, so it acts on the first homology
-of the torus by `A`. Every homeomorphism of the torus is isotopic to exactly one of them, which is
-why gluings of solid tori along their boundary tori, as in Dehn filling, are normally given by such
-a matrix. Up to homotopy rather than isotopy, this is
-`Homeomorph.existsUnique_homotopic_torusHomeomorph`.
+An invertible integral $`2 \times 2` matrix $`A` acts on the torus $`S^1 \times S^1` by the monomial
+homeomorphism $`(a, b) \mapsto (a^A_{00} \cdot b^A_{01}, a^A_{10} \cdot b^A_{11})`. These are the
+linear homeomorphisms of the torus $`\mathbb{R}^2 / \mathbb{Z}^2` read in the coordinates
+$`S^1 = \mathbb{R} / \mathbb{Z}`: the map carries the $`(p, q)` curve
+{forward_lean}`TauCeti.torusCurve p q` to the $`A(p, q)` curve, so it acts on the first homology of
+the torus by $`A`. Every homeomorphism of the torus is isotopic to exactly one of them, which is why
+gluings of solid tori along their boundary tori, as in Dehn filling, are normally given by such a
+matrix. Up to homotopy rather than isotopy, this is
+{name (scope := "TauCeti.Topology.Circle.TorusHomotopy")}`Homeomorph.existsUnique_homotopic_torusHomeomorph`.
 
 ## Main definitions
 
-* `Matrix.torusMap M`: the monomial self-map of `S¹ × S¹` induced by any integral matrix `M`.
-* `Matrix.torusContinuousMap M`: the same map, as a continuous map.
-* `Matrix.GeneralLinearGroup.torusHomeomorph A`: the homeomorphism of `S¹ × S¹` induced by `A`.
-* `Matrix.GeneralLinearGroup.torusHomeomorphHom`: `A ↦ torusHomeomorph A` as a homomorphism
-  `GL₂(ℤ) →* (S¹ × S¹ ≃ₜ S¹ × S¹)`.
+* {forward_lean}`Matrix.torusMap M`: the monomial self-map of $`S^1 \times S^1` induced by any
+  integral matrix $`M`.
+* {forward_lean}`Matrix.torusContinuousMap M`: the same map, as a continuous map.
+* {forward_lean}`Matrix.GeneralLinearGroup.torusHomeomorph A`: the homeomorphism of
+  $`S^1 \times S^1` induced by $`A`.
+* {forward}`Matrix.GeneralLinearGroup.torusHomeomorphHom`:
+  {forward_lean (ns := Matrix.GeneralLinearGroup)}`fun (A : GL (Fin 2) ℤ) => torusHomeomorph A` as a
+  homomorphism from $`\mathrm{GL}_2(\mathbb{Z})` to the group of homeomorphisms of
+  $`S^1 \times S^1`.
 
 ## Main results
 
-* `Matrix.torusMap_torusMap`, `Matrix.torusMap_one`: the integral matrices act on the torus
-  through a monoid action.
-* `Matrix.torusContinuousMap_comp`, `Matrix.torusContinuousMap_one`: the same for the continuous
-  maps.
-* `Matrix.GeneralLinearGroup.torusHomeomorph_one`,
-  `Matrix.GeneralLinearGroup.torusHomeomorph_mul`,
-  `Matrix.GeneralLinearGroup.symm_torusHomeomorph`: the matrices act through a group action.
-* `Matrix.GeneralLinearGroup.torusHomeomorph_torusCurve`: the `(p, q)` curve goes to the
-  `A (p, q)` curve.
-* `Matrix.GeneralLinearGroup.torusHomeomorph_swap`: the matrix exchanging the coordinates acts by
-  exchanging the circle factors.
-* `TauCeti.exists_torusHomeomorph_eq_torusGluing`: the determinant-one gluing
-  `TauCeti.torusGluing p q s t` is induced by the matrix `[[p, -t], [q, s]]`.
+* {forward}`Matrix.torusMap_torusMap`, {forward}`Matrix.torusMap_one`: the integral matrices act on
+  the torus through a monoid action.
+* {forward}`Matrix.torusContinuousMap_comp`, {forward}`Matrix.torusContinuousMap_one`: the same for
+  the continuous maps.
+* {forward}`Matrix.GeneralLinearGroup.torusHomeomorph_one`,
+  {forward}`Matrix.GeneralLinearGroup.torusHomeomorph_mul`,
+  {forward}`Matrix.GeneralLinearGroup.symm_torusHomeomorph`: the matrices act through a group
+  action.
+* {forward}`Matrix.GeneralLinearGroup.torusHomeomorph_torusCurve`: the $`(p, q)` curve goes to the
+  $`A(p, q)` curve.
+* {forward}`Matrix.GeneralLinearGroup.torusHomeomorph_swap`: the matrix exchanging the coordinates
+  acts by exchanging the circle factors.
+* {forward}`TauCeti.exists_torusHomeomorph_eq_torusGluing`: the determinant-one gluing
+  {forward_lean}`TauCeti.torusGluing p q s t` is induced by the matrix $`[[p, -t], [q, s]]`.
 -/
 
 public section
@@ -55,9 +64,10 @@ open TauCeti
 
 namespace Matrix
 
-/-- The **monomial self-map of the torus** `S¹ × S¹` defined by an integral `2 × 2` matrix `M`,
-invertible or not: `(a, b) ↦ (a ^ M₀₀ * b ^ M₀₁, a ^ M₁₀ * b ^ M₁₁)`. For invertible `M` it is
-the homeomorphism `Matrix.GeneralLinearGroup.torusHomeomorph`. -/
+/-- The *monomial self-map of the torus* $`S^1 \times S^1` defined by an integral $`2 \times 2`
+matrix {lean}`M`, invertible or not:
+$`(a, b) \mapsto (a^M_{00} \cdot b^M_{01}, a^M_{10} \cdot b^M_{11})`. For invertible {lean}`M` it is
+the homeomorphism {forward}`Matrix.GeneralLinearGroup.torusHomeomorph`. -/
 def torusMap (M : Matrix (Fin 2) (Fin 2) ℤ) (q : Circle × Circle) : Circle × Circle :=
   (q.1 ^ M 0 0 * q.2 ^ M 0 1, q.1 ^ M 1 0 * q.2 ^ M 1 1)
 
@@ -85,7 +95,7 @@ theorem continuous_torusMap (M : Matrix (Fin 2) (Fin 2) ℤ) : Continuous M.toru
   unfold torusMap
   fun_prop
 
-/-- The monomial self-map `Matrix.torusMap M` of the torus, as a continuous map. -/
+/-- The monomial self-map {lean}`Matrix.torusMap M` of the torus, as a continuous map. -/
 def torusContinuousMap (M : Matrix (Fin 2) (Fin 2) ℤ) : C(Circle × Circle, Circle × Circle) :=
   ⟨M.torusMap, M.continuous_torusMap⟩
 
@@ -107,10 +117,10 @@ theorem torusContinuousMap_one : torusContinuousMap 1 = ContinuousMap.id (Circle
 
 namespace GeneralLinearGroup
 
-/-- The **homeomorphism of the torus** `S¹ × S¹` induced by an invertible integral `2 × 2` matrix
-`A`, `(a, b) ↦ (a ^ A₀₀ * b ^ A₀₁, a ^ A₁₀ * b ^ A₁₁)`
-(`Matrix.GeneralLinearGroup.torusHomeomorph_apply`). It carries the `(p, q)` curve to the
-`A (p, q)` curve (`Matrix.GeneralLinearGroup.torusHomeomorph_torusCurve`). -/
+/-- The *homeomorphism of the torus* $`S^1 \times S^1` induced by an invertible integral
+$`2 \times 2` matrix {lean}`A`, $`(a, b) \mapsto (a^A_{00} \cdot b^A_{01}, a^A_{10} \cdot b^A_{11})`
+({forward}`Matrix.GeneralLinearGroup.torusHomeomorph_apply`). It carries the $`(p, q)` curve to the
+$`A(p, q)` curve ({forward}`Matrix.GeneralLinearGroup.torusHomeomorph_torusCurve`). -/
 def torusHomeomorph (A : GL (Fin 2) ℤ) : Circle × Circle ≃ₜ Circle × Circle where
   toFun := Matrix.torusMap A
   invFun := Matrix.torusMap ↑A⁻¹
@@ -147,7 +157,9 @@ theorem torusHomeomorph_mul (A B : GL (Fin 2) ℤ) :
     (A * B).torusHomeomorph = B.torusHomeomorph.trans A.torusHomeomorph :=
   Homeomorph.ext fun q ↦ (torusMap_torusMap A B q).symm
 
-/-- **`A ↦ torusHomeomorph A` is a homomorphism** `GL₂(ℤ) →* (S¹ × S¹ ≃ₜ S¹ × S¹)`. -/
+/-- *{forward_lean (ns := Matrix.GeneralLinearGroup)}`fun (A : GL (Fin 2) ℤ) => torusHomeomorph A`
+is a homomorphism* from $`\mathrm{GL}_2(\mathbb{Z})` to the group of homeomorphisms of
+$`S^1 \times S^1`. -/
 def torusHomeomorphHom : GL (Fin 2) ℤ →* (Circle × Circle ≃ₜ Circle × Circle) where
   toFun := torusHomeomorph
   map_one' := torusHomeomorph_one
@@ -162,8 +174,9 @@ theorem torusHomeomorphHom_apply (A : GL (Fin 2) ℤ) : torusHomeomorphHom A = A
 theorem symm_torusHomeomorph (A : GL (Fin 2) ℤ) : A.torusHomeomorph.symm = A⁻¹.torusHomeomorph :=
   (rfl)
 
-/-- **The action on curves.** The homeomorphism of the torus induced by `A` carries the `(p, q)`
-curve `t ↦ (exp (2πipt), exp (2πiqt))` to the `(A₀₀ p + A₀₁ q, A₁₀ p + A₁₁ q)` curve. -/
+/-- *The action on curves.* The homeomorphism of the torus induced by {lean}`A` carries the
+$`(p, q)` curve $`t \mapsto (\exp(2 \pi i p t), \exp(2 \pi i q t))` to the
+$`(A_{00} p + A_{01} q, A_{10} p + A_{11} q)` curve. -/
 theorem torusHomeomorph_torusCurve (A : GL (Fin 2) ℤ) (p q : ℤ) (t : unitInterval) :
     A.torusHomeomorph (torusCurve p q t) =
       torusCurve (A 0 0 * p + A 0 1 * q) (A 1 0 * p + A 1 1 * q) t := by
@@ -185,8 +198,8 @@ end Matrix
 
 namespace TauCeti
 
-/-- The determinant-one gluing `(a, b) ↦ (a ^ p b ^ (-t), a ^ q b ^ s)` is the homeomorphism of the
-torus induced by the invertible matrix `[[p, -t], [q, s]]`. -/
+/-- The determinant-one gluing $`(a, b) \mapsto (a^p b^{-t}, a^q b^s)` is the homeomorphism of the
+torus induced by the invertible matrix $`[[p, -t], [q, s]]`. -/
 theorem exists_torusHomeomorph_eq_torusGluing (p q s t : ℤ) (h : s * p + t * q = 1) :
     ∃ A : GL (Fin 2) ℤ, (A : Matrix (Fin 2) (Fin 2) ℤ) = !![p, -t; q, s] ∧
       A.torusHomeomorph = torusGluing p q s t h := by

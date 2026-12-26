@@ -7,46 +7,51 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of proper actions of discrete groups
 
-Let a discrete group `G` act properly on a topological space `X`, in the sense of Mathlib's
-`ProperSMul`: the map `(g, y) ↦ (g • y, y)` is proper. This file constructs the local model of the
-action near a point `x`: arbitrarily small open neighbourhoods `U` of `x`, invariant under the
-stabilizer of `x`, such that every element of `G` carrying a point of `U` into `U` fixes `x`
-(`ProperSMul.exists_slice`). Such a `U` is a slice at `x` for the stabilizer, so near the orbit of
-`x` the quotient `[X/G]` is the finite quotient `[U/G_x]`. The stabilizer keeps every element
-fixing `x`, including those acting trivially on all of `U`.
+Let a discrete group $`G` act properly on a topological space $`X`, in the sense of Mathlib's
+{name}`ProperSMul`: the map $`(g, y) \mapsto (g \cdot y, y)` is proper. This file constructs the
+local model of the action near a point $`x`: arbitrarily small open neighbourhoods $`U` of $`x`,
+invariant under the stabilizer of $`x`, such that every element of $`G` carrying a point of $`U`
+into $`U` fixes $`x` ({forward}`ProperSMul.exists_slice`). Such a $`U` is a slice at $`x` for the
+stabilizer, so near the orbit of $`x` the quotient $`[X/G]` is the finite quotient $`[U/G_x]`. The
+stabilizer keeps every element fixing $`x`, including those acting trivially on all of $`U`.
 
 Two facts make this work. First, a proper action of a discrete group is properly discontinuous
-(`ProperSMul.properlyDiscontinuousSMul`), so stabilizers are finite. Second, for any proper
-action the elements moving a small neighbourhood of `x` to meet itself lie in any prescribed
-neighbourhood of the stabilizer (`ProperSMul.mem_nhdsSet_stabilizer_iff`). In a discrete group
-the stabilizer is itself open, so some neighbourhood `U` of `x` has no element outside the
-stabilizer moving a point of `U` into `U` (`ProperSMul.exists_nhds_image_smul_eq_self`).
+({forward}`ProperSMul.properlyDiscontinuousSMul`), so stabilizers are finite. Second, for any proper
+action the elements moving a small neighbourhood of $`x` to meet itself lie in any prescribed
+neighbourhood of the stabilizer ({name}`ProperSMul.mem_nhdsSet_stabilizer_iff`). In a discrete group
+the stabilizer is itself open, so some neighbourhood $`U` of $`x` has no element outside the
+stabilizer moving a point of $`U` into $`U` ({forward}`ProperSMul.exists_nhds_image_smul_eq_self`).
 Intersecting the translates of a smaller open neighbourhood by the finitely many elements of the
 stabilizer makes it invariant.
 
 Mathlib proves the properly discontinuous version
-`ProperlyDiscontinuousSMul.exists_nhds_image_smul_eq_self` for locally compact Hausdorff spaces,
-and the equivalence `properlyDiscontinuousSMul_iff_properSMul` for Hausdorff spaces whose square
-is compactly coherent. The statements here assume neither: properness is used directly.
+{name}`ProperlyDiscontinuousSMul.exists_nhds_image_smul_eq_self` for locally compact Hausdorff
+spaces, and the equivalence
+{name (scope := "Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated")}`properlyDiscontinuousSMul_iff_properSMul`
+for Hausdorff spaces whose square is compactly coherent. The statements here assume neither:
+properness is used directly.
 
 ## Main results
 
-* `ProperSMul.properlyDiscontinuousSMul`: a proper action of a discrete group is properly
+* {forward}`ProperSMul.properlyDiscontinuousSMul`: a proper action of a discrete group is properly
   discontinuous.
-* `ProperSMul.exists_nhds_image_smul_eq_self`: some neighbourhood of `x` is moved into itself
-  only by elements fixing `x`.
-* `ProperSMul.exists_slice`: every neighbourhood of `x` contains an open slice at `x` for its
-  stabilizer.
+* {forward}`ProperSMul.exists_nhds_image_smul_eq_self`: some neighbourhood of $`x` is moved into
+  itself only by elements fixing $`x`.
+* {forward}`ProperSMul.exists_slice`: every neighbourhood of $`x` contains an open slice at $`x` for
+  its stabilizer.
 
 ## References
 
-* R. S. Palais, *On the existence of slices for actions of non-compact Lie groups*, Ann. of
+* R. S. Palais, _On the existence of slices for actions of non-compact Lie groups_, Ann. of
   Math. 73 (1961), 295--323, for slices of proper actions.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2, for the local isotropy
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2, for the local isotropy
   model of a proper étale groupoid.
 -/
 
@@ -68,8 +73,9 @@ theorem properlyDiscontinuousSMul : ProperlyDiscontinuousSMul G X :=
     (ProperSMul.isCompact_setOfPred_inter_nonempty hK hL).finite_of_discrete
 
 variable (G) in
-/-- For a proper action of a discrete group, some neighbourhood `U` of `x` is moved to meet itself
-only by elements fixing `x`. No local compactness or separation of `X` is needed. -/
+/-- For a proper action of a discrete group, some neighbourhood $`U` of {lean}`x` is moved to meet
+itself only by elements fixing {lean}`x`. No local compactness or separation of {lean}`X` is needed.
+-/
 theorem exists_nhds_image_smul_eq_self (x : X) :
     ∃ U ∈ 𝓝 x, ∀ g : G, ((g • ·) '' U ∩ U).Nonempty → g • x = x := by
   obtain ⟨U, hU, hUV⟩ := mem_nhdsSet_stabilizer_iff.mp
@@ -77,9 +83,9 @@ theorem exists_nhds_image_smul_eq_self (x : X) :
   exact ⟨U, hU, fun g hg ↦ hUV (by rwa [mem_ofPred_eq, ← image_smul])⟩
 
 variable (G) in
-/-- **Slices of proper actions of discrete groups.** Every neighbourhood `W` of `x` contains an
-open neighbourhood `U` of `x`, invariant under the stabilizer of `x`, such that every element of
-`G` carrying a point of `U` into `U` fixes `x`. -/
+/-- *Slices of proper actions of discrete groups.* Every neighbourhood {lean}`W` of {lean}`x`
+contains an open neighbourhood $`U` of {lean}`x`, invariant under the stabilizer of {lean}`x`, such
+that every element of {lean}`G` carrying a point of $`U` into $`U` fixes {lean}`x`. -/
 theorem exists_slice (x : X) {W : Set X} (hW : W ∈ 𝓝 x) :
     ∃ U : SubMulAction (stabilizer G x) X, IsOpen (U : Set X) ∧ x ∈ U ∧ (U : Set X) ⊆ W ∧
       ∀ (g : G) (y : X), y ∈ U → g • y ∈ U → g ∈ stabilizer G x := by

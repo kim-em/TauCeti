@@ -18,77 +18,89 @@ public import TauCeti.Topology.Algebra.Star.Unitary
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary and special unitary matrix groups are compact
 
-For a finite index type `n` and `𝕜 = ℝ` or `ℂ` (any `RCLike` field), the unitary group
-`Matrix.unitaryGroup n 𝕜` and the special unitary group `Matrix.specialUnitaryGroup n 𝕜` are
-compact subsets of `Matrix n n 𝕜` in the entrywise topology, hence compact topological groups.
+For a finite index type $`n` and $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike`
+field), the unitary group {name}`Matrix.unitaryGroup` $`n` $`𝕜` and the special unitary group
+{name}`Matrix.specialUnitaryGroup` $`n` $`𝕜` are compact subsets of {forward_lean}`Matrix n n 𝕜`
+in the entrywise topology, hence compact topological groups.
 
 The argument is the classical one. A unitary matrix has unit rows, so all its entries lie in the
-closed unit ball (Mathlib's `entry_norm_bound_of_unitary`); the unitary group is therefore contained
-in the compact set of matrices with entries in that ball, and it is closed because it is cut out by
-the equations `star A * A = 1` and `A * star A = 1`. The special unitary group adds the closed
-condition `det A = 1`.
+closed unit ball (Mathlib's {name}`entry_norm_bound_of_unitary`); the unitary group is therefore
+contained in the compact set of matrices with entries in that ball, and it is closed because it is
+cut out by the equations {forward_lean}`star A * A = 1` and {forward_lean}`A * star A = 1`. The
+special unitary group adds the closed condition $`\det A = 1`.
 
-Mathlib already supplies the topological group structure on `unitary R` for a topological star
-monoid `R` (`isClosed_unitary` and the `IsTopologicalGroup (unitary R)` instance), so for the
-unitary group only compactness is new. The special unitary group is a different submonoid, carrying
-its own `Group` instance in `Mathlib/LinearAlgebra/UnitaryGroup.lean`, so its `ContinuousInv` and
-`IsTopologicalGroup` instances are recorded here too. Those instances and its closedness need no
-`RCLike` hypothesis, and are stated over a topological commutative star ring instead; only
-compactness is `RCLike`-specific. Hausdorffness is not proved here: it
-is inherited from the ambient matrix topology whenever `𝕜` is Hausdorff.
+Mathlib already supplies the topological group structure on $`\operatorname{unitary}(R)` for a
+topological star monoid $`R` ({name}`isClosed_unitary` and the {name}`IsTopologicalGroup`
+({name}`unitary` $`R`) instance), so for the unitary group only compactness is new. The special
+unitary group is a different submonoid, carrying its own {name}`Group` instance in
+{module}`Mathlib.LinearAlgebra.UnitaryGroup`, so its {name}`ContinuousInv` and
+{name}`IsTopologicalGroup` instances are recorded here too. Those instances and its closedness need
+no {name}`RCLike` hypothesis, and are stated over a topological commutative star ring instead; only
+compactness is {name}`RCLike`-specific. Hausdorffness is not proved here: it is inherited from the
+ambient matrix topology whenever $`\mathbb{k}` is Hausdorff.
 
-Closedness is also recorded one level up, for `TauCeti.GLSpecialUnitary`, the same group seen as
-a subgroup of the general linear group of units: its carrier is the preimage of the matrix special
-unitary group under the continuous coercion `Units.val`.  That is the form in which the
-closed-subgroup theorem consumes it.  As a topological group it is the matrix special unitary
-group (`TauCeti.GLSpecialUnitary.continuousMulEquiv`), so over `ℝ` or `ℂ` it is compact.  Over
-`ℝ` or `ℂ`, compactness of the matrix unitary group
-likewise passes to the unitary subgroup `unitarySubgroup (GL n 𝕜)`.
+Closedness is also recorded one level up, for {name}`TauCeti.GLSpecialUnitary`, the same group seen
+as a subgroup of the general linear group of units: its carrier is the preimage of the matrix
+special unitary group under the continuous coercion {name}`Units.val`. That is the form in which the
+closed-subgroup theorem consumes it. As a topological group it is the matrix special unitary group
+({forward}`TauCeti.GLSpecialUnitary.continuousMulEquiv`), so over $`\mathbb{R}` or $`\mathbb{C}` it
+is compact. Over $`\mathbb{R}` or $`\mathbb{C}`, compactness of the matrix unitary group likewise
+passes to the unitary subgroup $`\operatorname{unitarySubgroup}(\operatorname{GL}(n, \mathbb{k}))`.
 
-The file also packages closed subgroups directly inside `Matrix.unitaryGroup n 𝕜` as
-`ClosedSubgroup`: the full unitary group `ClosedSubgroup.unitaryGroup`, the special unitary group
-`ClosedSubgroup.specialUnitary` (closed over any `T1Space` topological commutative star ring),
-composition laws for transporting closed subgroups via `ContinuousMulEquiv.closedSubgroupOrderIso`
-applied to `Matrix.unitaryReindexContinuousMulEquiv`, and, over `ℝ` or `ℂ`, the block-diagonal
-product `ClosedSubgroup.fromBlocksProd` `{diag(g₁, g₂)}` of two closed subgroups of `U(n)` and
-`U(m)`, closed by compactness.
+The file also packages closed subgroups directly inside {name}`Matrix.unitaryGroup` $`n` $`𝕜` as
+{name}`ClosedSubgroup`: the full unitary group {forward}`ClosedSubgroup.unitaryGroup`, the special
+unitary group {forward}`ClosedSubgroup.specialUnitary` (closed over any {name}`T1Space` topological
+commutative star ring), composition laws for transporting closed subgroups via
+{name}`ContinuousMulEquiv.closedSubgroupOrderIso` applied to
+{name}`Matrix.unitaryReindexContinuousMulEquiv`, and, over $`\mathbb{R}` or $`\mathbb{C}`, the
+block-diagonal product {forward}`ClosedSubgroup.fromBlocksProd` $`\{\operatorname{diag}(g_1, g_2)\}`
+of two closed subgroups of $`U(n)` and $`U(m)`, closed by compactness.
 
-This is the setup the compact-group representation theory of `SU(2)` runs on; see
-`TauCeti/RepresentationTheory/SU2/Basic.lean`.
+This is the setup the compact-group representation theory of $`\operatorname{SU}(2)` runs on; see
+{module -checked}`TauCeti.RepresentationTheory.SU2.Basic`.
 
 ## Main definitions
 
-* `TauCeti.GLSpecialUnitary.continuousMulEquiv`: the special unitary subgroup of the general linear
-  group is the matrix special unitary group, as a topological group.
-* `TauCeti.GLSpecialUnitary.fromBlocksInl`: the block inclusion `g ↦ diag(g, 1)` of special unitary
-  groups, as a continuous homomorphism.
-* `ClosedSubgroup.unitaryGroup`: the full unitary group `U(n)` as a `ClosedSubgroup`.
-* `ClosedSubgroup.specialUnitary`: the special unitary group `SU(n)` as a `ClosedSubgroup`.
-* `ClosedSubgroup.fromBlocksProd`: the block-diagonal product `{diag(g₁, g₂)} ≤ U(n ⊕ m)` of
-  closed subgroups `G₁ ≤ U(n)` and `G₂ ≤ U(m)`, closed by compactness.
+* {forward}`TauCeti.GLSpecialUnitary.continuousMulEquiv`: the special unitary subgroup of the
+  general linear group is the matrix special unitary group, as a topological group.
+* {forward}`TauCeti.GLSpecialUnitary.fromBlocksInl`: the block inclusion
+  $`g \mapsto \operatorname{diag}(g, 1)` of special unitary groups, as a continuous homomorphism.
+* {forward}`ClosedSubgroup.unitaryGroup`: the full unitary group $`U(n)` as a
+  {name}`ClosedSubgroup`.
+* {forward}`ClosedSubgroup.specialUnitary`: the special unitary group $`\operatorname{SU}(n)` as a
+  {name}`ClosedSubgroup`.
+* {forward}`ClosedSubgroup.fromBlocksProd`: the block-diagonal product
+  $`\{\operatorname{diag}(g_1, g_2)\} \le U(n \oplus m)` of closed subgroups $`G_1 \le U(n)` and
+  $`G_2 \le U(m)`, closed by compactness.
 
 ## Main results
 
-* `TauCeti.Matrix.isClosed_specialUnitaryGroup`: the special unitary matrix group is closed.
-* `TauCeti.Matrix.isCompact_unitaryGroup` and `TauCeti.Matrix.isCompact_specialUnitaryGroup`: the
-  unitary and special unitary matrix groups over `ℝ` or `ℂ` are compact.
-* `TauCeti.isClosed_GLSpecialUnitary`: the special unitary subgroup of the general linear group is
+* {forward}`TauCeti.Matrix.isClosed_specialUnitaryGroup`: the special unitary matrix group is
   closed.
-* `Matrix.GeneralLinearGroup.isCompact_unitarySubgroup`: the unitary subgroup of the general linear
-  group over `ℝ` or `ℂ` is compact.
-* `Matrix.UnitaryGroup.continuous_toSpecialUnitaryAt`: rescaling a column of a unitary matrix to
-  make it special unitary is continuous.
-* `Matrix.UnitaryGroup.continuous_fromBlocksOne`,
-  `Matrix.specialUnitaryGroup.continuous_fromBlocksOne`: the block embeddings `B ↦ diag(1_r, B)`
-  of `U(m)` in `U(r + m)` and of `SU(m)` in `SU(r + m)` are continuous.
-* `ClosedSubgroup.closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_refl`,
-  `ClosedSubgroup.closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_trans`: identity and
-  composition laws for transporting closed subgroups along
-  `Matrix.unitaryReindexContinuousMulEquiv`.
+* {forward}`TauCeti.Matrix.isCompact_unitaryGroup` and
+  {forward}`TauCeti.Matrix.isCompact_specialUnitaryGroup`: the unitary and special unitary matrix
+  groups over $`\mathbb{R}` or $`\mathbb{C}` are compact.
+* {forward}`TauCeti.isClosed_GLSpecialUnitary`: the special unitary subgroup of the general linear
+  group is closed.
+* {forward}`Matrix.GeneralLinearGroup.isCompact_unitarySubgroup`: the unitary subgroup of the
+  general linear group over $`\mathbb{R}` or $`\mathbb{C}` is compact.
+* {forward}`Matrix.UnitaryGroup.continuous_toSpecialUnitaryAt`: rescaling a column of a unitary
+  matrix to make it special unitary is continuous.
+* {forward}`Matrix.UnitaryGroup.continuous_fromBlocksOne`,
+  {forward}`Matrix.specialUnitaryGroup.continuous_fromBlocksOne`: the block embeddings
+  $`B \mapsto \operatorname{diag}(1_r, B)` of $`U(m)` in $`U(r + m)` and of $`\operatorname{SU}(m)`
+  in $`\operatorname{SU}(r + m)` are continuous.
+* {forward}`ClosedSubgroup.closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_refl`,
+  {forward}`ClosedSubgroup.closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_trans`: identity
+  and composition laws for transporting closed subgroups along
+  {name}`Matrix.unitaryReindexContinuousMulEquiv`.
 -/
 
 public section
@@ -120,8 +132,8 @@ end TopologicalSemiring
 
 variable [IsTopologicalRing 𝕜]
 
-/-- The special unitary group of `n × n` matrices is a closed subset of `Matrix n n 𝕜`: it is cut
-out of the closed unitary group by the closed condition `det A = 1`. -/
+/-- The special unitary group of $`n \times n` matrices is a closed subset of {lean}`Matrix n n 𝕜`:
+it is cut out of the closed unitary group by the closed condition $`\det A = 1`. -/
 theorem isClosed_specialUnitaryGroup [T1Space 𝕜] :
     IsClosed (Matrix.specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) := by
   have hinter : (Matrix.specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜))
@@ -138,7 +150,8 @@ section RCLike
 
 variable [RCLike 𝕜]
 
-/-- The unitary group of `n × n` matrices over `ℝ` or `ℂ` is a compact subset of `Matrix n n 𝕜`. -/
+/-- The unitary group of $`n \times n` matrices over $`\mathbb{R}` or $`\mathbb{C}` is a compact
+subset of {lean}`Matrix n n 𝕜`. -/
 theorem isCompact_unitaryGroup :
     IsCompact (Matrix.unitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) := by
   have : ProperSpace 𝕜 := FiniteDimensional.proper_rclike 𝕜 𝕜
@@ -148,8 +161,8 @@ theorem isCompact_unitaryGroup :
 instance : CompactSpace (Matrix.unitaryGroup n 𝕜) :=
   isCompact_iff_compactSpace.mp isCompact_unitaryGroup
 
-/-- The special unitary group of `n × n` matrices over `ℝ` or `ℂ` is a compact subset of
-`Matrix n n 𝕜`. -/
+/-- The special unitary group of $`n \times n` matrices over $`\mathbb{R}` or $`\mathbb{C}` is a
+compact subset of {lean}`Matrix n n 𝕜`. -/
 theorem isCompact_specialUnitaryGroup :
     IsCompact (Matrix.specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
   isCompact_unitaryGroup.of_isClosed_subset isClosed_specialUnitaryGroup
@@ -167,7 +180,7 @@ section GeneralLinear
 variable (n : Type*) [Fintype n] [DecidableEq n] (𝕜 : Type*) [CommRing 𝕜] [StarRing 𝕜]
   [TopologicalSpace 𝕜] [ContinuousStar 𝕜] [IsTopologicalRing 𝕜] [T1Space 𝕜]
 
-/-- **The special unitary subgroup of the general linear group is closed.**  Its carrier is the
+/-- *The special unitary subgroup of the general linear group is closed.*  Its carrier is the
 preimage of the closed matrix special unitary group under the continuous coercion of units.  This
 is the hypothesis the closed-subgroup theorem needs in order to promote it to an embedded Lie
 subgroup. -/
@@ -183,8 +196,8 @@ section GeneralLinearEquiv
 variable (n : Type*) [Fintype n] [DecidableEq n] (𝕜 : Type*) [CommRing 𝕜] [StarRing 𝕜]
   [TopologicalSpace 𝕜] [ContinuousStar 𝕜]
 
-/-- **The special unitary subgroup of the general linear group is the matrix special unitary
-group**, as a topological group: a unit goes to its underlying matrix, and a special unitary
+/-- *The special unitary subgroup of the general linear group is the matrix special unitary
+group*, as a topological group: a unit goes to its underlying matrix, and a special unitary
 matrix to the unit it defines, whose inverse is its conjugate transpose. -/
 noncomputable def GLSpecialUnitary.continuousMulEquiv :
     GLSpecialUnitary n 𝕜 ≃ₜ* Matrix.specialUnitaryGroup n 𝕜 where
@@ -201,15 +214,15 @@ noncomputable def GLSpecialUnitary.continuousMulEquiv :
 
 variable {n 𝕜}
 
-/-- `TauCeti.GLSpecialUnitary.continuousMulEquiv` sends a unit to its underlying matrix. -/
+/-- {name}`TauCeti.GLSpecialUnitary.continuousMulEquiv` sends a unit to its underlying matrix. -/
 @[simp]
 theorem GLSpecialUnitary.coe_continuousMulEquiv_apply (g : GLSpecialUnitary n 𝕜) :
     (GLSpecialUnitary.continuousMulEquiv n 𝕜 g : Matrix n n 𝕜) = ((g : GL n 𝕜) : Matrix n n 𝕜) := by
   rw [GLSpecialUnitary.continuousMulEquiv]
   rfl
 
-/-- The inverse of `TauCeti.GLSpecialUnitary.continuousMulEquiv` sends a special unitary matrix to
-the unit with that underlying matrix. -/
+/-- The inverse of {name}`TauCeti.GLSpecialUnitary.continuousMulEquiv` sends a special unitary
+matrix to the unit with that underlying matrix. -/
 @[simp]
 theorem GLSpecialUnitary.coe_continuousMulEquiv_symm_apply (A : Matrix.specialUnitaryGroup n 𝕜) :
     (((GLSpecialUnitary.continuousMulEquiv n 𝕜).symm A : GL n 𝕜) : Matrix n n 𝕜) = A := by
@@ -225,7 +238,8 @@ instance GLSpecialUnitary.instSecondCountableTopology [SecondCountableTopology �
   (Topology.IsEmbedding.subtypeVal.comp
     (GLSpecialUnitary.continuousMulEquiv n 𝕜).toHomeomorph.isEmbedding).secondCountableTopology
 
-/-- The special unitary subgroup of the general linear group over `ℝ` or `ℂ` is compact. -/
+/-- The special unitary subgroup of the general linear group over $`\mathbb{R}` or $`\mathbb{C}` is
+compact. -/
 instance GLSpecialUnitary.instCompactSpace {𝕜 : Type*} [RCLike 𝕜] :
     CompactSpace (GLSpecialUnitary n 𝕜) :=
   (GLSpecialUnitary.continuousMulEquiv n 𝕜).toHomeomorph.symm.compactSpace
@@ -237,9 +251,10 @@ section GeneralLinearBlock
 variable (n : Type*) [Fintype n] [DecidableEq n] (𝕜 : Type*) [CommRing 𝕜] [StarRing 𝕜]
   [TopologicalSpace 𝕜] (m : Type*) [Fintype m] [DecidableEq m]
 
-/-- **The block inclusion `g ↦ diag(g, 1)`** of the special unitary group of `n × n` matrices into
-that of `(n ⊕ m) × (n ⊕ m)` matrices, as a continuous homomorphism. It is the restriction of the
-block-diagonal homomorphism `TauCeti.fromBlocksGL` to `GL n 𝕜 × {1}`. -/
+/-- *The block inclusion $`g \mapsto \operatorname{diag}(g, 1)`* of the special unitary group of
+$`n \times n` matrices into that of $`(n \oplus m) \times (n \oplus m)` matrices, as a continuous
+homomorphism. It is the restriction of the block-diagonal homomorphism {name}`TauCeti.fromBlocksGL`
+to $`\operatorname{GL}(n, \mathbb{k}) \times \{1\}`. -/
 noncomputable def GLSpecialUnitary.fromBlocksInl :
     GLSpecialUnitary n 𝕜 →ₜ* GLSpecialUnitary (n ⊕ m) 𝕜 where
   toMonoidHom :=
@@ -257,7 +272,8 @@ noncomputable def GLSpecialUnitary.fromBlocksInl :
 
 variable {n 𝕜 m}
 
-/-- The matrix of `TauCeti.GLSpecialUnitary.fromBlocksInl n 𝕜 m g` is `diag(g, 1)`. -/
+/-- The matrix of {lean}`TauCeti.GLSpecialUnitary.fromBlocksInl n 𝕜 m g` is
+$`\operatorname{diag}(g, 1)`. -/
 @[simp]
 theorem GLSpecialUnitary.coe_fromBlocksInl_apply (g : GLSpecialUnitary n 𝕜) :
     (((GLSpecialUnitary.fromBlocksInl n 𝕜 m g : GL (n ⊕ m) 𝕜)) : Matrix (n ⊕ m) (n ⊕ m) 𝕜) =
@@ -272,8 +288,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **The unitary subgroup of `GL n 𝕜` is compact** over `ℝ` or `ℂ`: the matrix unitary group is
-compact. -/
+/-- *The unitary subgroup of {lean}`GL n 𝕜` is compact* over $`\mathbb{R}` or $`\mathbb{C}`: the
+matrix unitary group is compact. -/
 theorem isCompact_unitarySubgroup :
     IsCompact ((unitarySubgroup (GL n 𝕜) : Subgroup (GL n 𝕜)) : Set (GL n 𝕜)) :=
   TauCeti.isCompact_unitarySubgroup_units_iff.mpr TauCeti.Matrix.isCompact_unitaryGroup
@@ -284,7 +300,8 @@ namespace Matrix.UnitaryGroup
 
 variable {𝕜 : Type*} [CommRing 𝕜] [StarRing 𝕜] [TopologicalSpace 𝕜] {r : ℕ}
 
-/-- The block embedding `B ↦ diag(1_r, B)` of `U(m)` in `U(r + m)` is continuous. -/
+/-- The block embedding $`B \mapsto \operatorname{diag}(1_r, B)` of $`U(m)` in $`U(r + m)` is
+continuous. -/
 theorem continuous_fromBlocksOne (m : ℕ) :
     Continuous (fromBlocksOne 𝕜 r m) := by
   refine continuous_induced_rng.2 ?_
@@ -292,8 +309,8 @@ theorem continuous_fromBlocksOne (m : ℕ) :
   exact (continuous_const.matrix_fromBlocks continuous_const continuous_const
     continuous_subtypeVal).matrix_reindex _ _
 
-/-- Multiplying the column `j` of a unitary matrix by the conjugate of its determinant,
-`A ↦ toSpecialUnitaryAt j A`, is continuous. -/
+/-- Multiplying the column {lean}`j` of a unitary matrix by the conjugate of its determinant,
+{lean}`fun (A : unitaryGroup n 𝕜) => toSpecialUnitaryAt (R := 𝕜) j A`, is continuous. -/
 theorem continuous_toSpecialUnitaryAt [IsTopologicalRing 𝕜] [ContinuousStar 𝕜] {n : Type*}
     [Fintype n] [DecidableEq n] (j : n) :
     Continuous (toSpecialUnitaryAt (R := 𝕜) j : unitaryGroup n 𝕜 → specialUnitaryGroup n 𝕜) := by
@@ -308,7 +325,8 @@ namespace Matrix.specialUnitaryGroup
 
 variable {𝕜 : Type*} [CommRing 𝕜] [StarRing 𝕜] [TopologicalSpace 𝕜] {r : ℕ}
 
-/-- The block embedding `B ↦ diag(1_r, B)` of `SU(m)` in `SU(r + m)` is continuous. -/
+/-- The block embedding $`B \mapsto \operatorname{diag}(1_r, B)` of $`\operatorname{SU}(m)` in
+$`\operatorname{SU}(r + m)` is continuous. -/
 theorem continuous_fromBlocksOne (m : ℕ) :
     Continuous (fromBlocksOne 𝕜 r m) := by
   refine continuous_induced_rng.2 ?_
@@ -325,12 +343,12 @@ section Unitary
 variable (n 𝕜 : Type*) [Fintype n] [DecidableEq n] [CommRing 𝕜] [StarRing 𝕜]
   [TopologicalSpace 𝕜]
 
-/-- The full unitary group `U(n)` as a closed subgroup of `Matrix.unitaryGroup n 𝕜`. -/
+/-- The full unitary group $`U(n)` as a closed subgroup of {lean}`Matrix.unitaryGroup n 𝕜`. -/
 def unitaryGroup : ClosedSubgroup (Matrix.unitaryGroup n 𝕜) where
   toSubgroup := ⊤
   isClosed' := isClosed_univ
 
-/-- Every unitary matrix belongs to `ClosedSubgroup.unitaryGroup n 𝕜`. -/
+/-- Every unitary matrix belongs to {lean}`ClosedSubgroup.unitaryGroup n 𝕜`. -/
 @[simp] theorem mem_unitaryGroup (U : Matrix.unitaryGroup n 𝕜) : U ∈ unitaryGroup n 𝕜 := trivial
 
 end Unitary
@@ -340,7 +358,8 @@ section SpecialUnitary
 variable (n 𝕜 : Type*) [Fintype n] [DecidableEq n] [CommRing 𝕜] [StarRing 𝕜]
   [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜] [T1Space 𝕜]
 
-/-- The special unitary group `SU(n)` as a closed subgroup of `Matrix.unitaryGroup n 𝕜`. -/
+/-- The special unitary group $`\operatorname{SU}(n)` as a closed subgroup of
+{lean}`Matrix.unitaryGroup n 𝕜`. -/
 def specialUnitary : ClosedSubgroup (Matrix.unitaryGroup n 𝕜) where
   toSubgroup := Matrix.UnitaryGroup.specialUnitarySubgroup n 𝕜
   isClosed' := by
@@ -348,7 +367,7 @@ def specialUnitary : ClosedSubgroup (Matrix.unitaryGroup n 𝕜) where
       (continuous_subtypeVal : Continuous ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜)).matrix_det
     ext U; simp
 
-/-- Membership in `ClosedSubgroup.specialUnitary n 𝕜` is having determinant `1`. -/
+/-- Membership in {lean}`ClosedSubgroup.specialUnitary n 𝕜` is having determinant $`1`. -/
 @[simp] theorem mem_specialUnitary_iff {U : Matrix.unitaryGroup n 𝕜} :
     U ∈ specialUnitary n 𝕜 ↔ (U : Matrix n n 𝕜).det = 1 :=
   Matrix.UnitaryGroup.mem_specialUnitarySubgroup_iff
@@ -360,7 +379,8 @@ section Reindex
 variable {n m p 𝕜 : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
   [Fintype p] [DecidableEq p] [CommRing 𝕜] [StarRing 𝕜] [TopologicalSpace 𝕜]
 
-/-- Reindexing a closed subgroup `G ≤ U(n)` along the identity equivalence leaves `G` unchanged. -/
+/-- Reindexing a closed subgroup $`G \le U(n)` along the identity equivalence leaves {lean}`G`
+unchanged. -/
 theorem closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_refl
     (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     (Matrix.unitaryReindexContinuousMulEquiv 𝕜 (Equiv.refl n)).closedSubgroupOrderIso G = G := by
@@ -369,8 +389,8 @@ theorem closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_refl
     Matrix.unitaryReindexContinuousMulEquiv_refl]
   exact Subgroup.map_id _
 
-/-- Reindexing a closed subgroup `G ≤ U(n)` along a composite equivalence `e.trans f` equals
-reindexing along `e` then `f`. -/
+/-- Reindexing a closed subgroup $`G \le U(n)` along a composite equivalence {lean}`e.trans f`
+equals reindexing along {lean}`e` then {lean}`f`. -/
 @[simp]
 theorem closedSubgroupOrderIso_unitaryReindexContinuousMulEquiv_trans
     (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) (e : n ≃ m) (f : m ≃ p) :
@@ -393,9 +413,10 @@ section FromBlocksProd
 
 variable {n m 𝕜 : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [RCLike 𝕜]
 
-/-- The block-diagonal product `G₁ × G₂ ≤ U(n ⊕ m)` of closed subgroups `G₁ ≤ U(n)` and
-`G₂ ≤ U(m)`: the matrices `diag(g₁, g₂)` with `g₁ ∈ G₁` and `g₂ ∈ G₂`. It is closed, being the
-compact image of `G₁ × G₂` under the block-diagonal sum. -/
+/-- The block-diagonal product $`G_1 \times G_2 \le U(n \oplus m)` of closed subgroups
+$`G_1 \le U(n)` and $`G_2 \le U(m)`: the matrices $`\operatorname{diag}(g_1, g_2)` with
+$`g_1 \in G_1` and $`g_2 \in G_2`. It is closed, being the compact image of $`G_1 \times G_2` under
+the block-diagonal sum. -/
 def fromBlocksProd (G₁ : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (G₂ : ClosedSubgroup (Matrix.unitaryGroup m 𝕜)) :
     ClosedSubgroup (Matrix.unitaryGroup (n ⊕ m) 𝕜) where
@@ -410,8 +431,8 @@ def fromBlocksProd (G₁ : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
 variable {G₁ : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
   {G₂ : ClosedSubgroup (Matrix.unitaryGroup m 𝕜)}
 
-/-- An element of `U(n ⊕ m)` lies in the block-diagonal product exactly when it is `diag(g₁, g₂)`
-with `g₁ ∈ G₁` and `g₂ ∈ G₂`. -/
+/-- An element of $`U(n \oplus m)` lies in the block-diagonal product exactly when it is
+$`\operatorname{diag}(g_1, g_2)` with $`g_1 \in G_1` and $`g_2 \in G_2`. -/
 theorem mem_fromBlocksProd_iff {g : Matrix.unitaryGroup (n ⊕ m) 𝕜} :
     g ∈ G₁.fromBlocksProd G₂ ↔ ∃ g₁ ∈ G₁, ∃ g₂ ∈ G₂,
       (g : Matrix (n ⊕ m) (n ⊕ m) 𝕜) = Matrix.fromBlocks (g₁ : Matrix n n 𝕜) 0 0 g₂ := by
@@ -422,7 +443,8 @@ theorem mem_fromBlocksProd_iff {g : Matrix.unitaryGroup (n ⊕ m) 𝕜} :
     fun ⟨g₁, h₁, g₂, h₂, hg⟩ ↦ ⟨g₁, g₂, ⟨h₁, h₂⟩,
       Subtype.ext ((Matrix.UnitaryGroup.coe_sum _).trans hg.symm)⟩⟩
 
-/-- The block-diagonal sum `diag(g₁, g₂)` of `g₁ ∈ G₁` and `g₂ ∈ G₂` lies in the product. -/
+/-- The block-diagonal sum $`\operatorname{diag}(g_1, g_2)` of $`g_1 \in G_1` and $`g_2 \in G_2`
+lies in the product. -/
 theorem sum_mem_fromBlocksProd {g₁ : Matrix.unitaryGroup n 𝕜}
     {g₂ : Matrix.unitaryGroup m 𝕜} (h₁ : g₁ ∈ G₁) (h₂ : g₂ ∈ G₂) :
     Matrix.UnitaryGroup.sum (g₁, g₂) ∈ G₁.fromBlocksProd G₂ :=

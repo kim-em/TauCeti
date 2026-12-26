@@ -7,43 +7,47 @@ module
 
 public import Mathlib.Topology.TietzeExtension
 public import TauCeti.Topology.Circle.Degree.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle-valued maps of degree zero on the boundary of the square
 
-A circle-valued map `Γ` continuous on the whole square `I²` has degree `0` around the boundary
-`∂I²` (`TauCeti.squareBoundaryDegree_eq_zero_of_continuous`). This file proves the converse: a map
-continuous on `∂I²` with degree `0` around it agrees on `∂I²` with a map continuous on the whole
-square. Read on the circle `∂I²`, a map of degree `0` to the circle extends over the disc `I²`,
-so it is null-homotopic.
+A circle-valued map $`\Gamma` continuous on the whole square $`I^2` has degree $`0` around the
+boundary $`\partial I^2` ({name}`TauCeti.squareBoundaryDegree_eq_zero_of_continuous`). This file
+proves the converse: a map continuous on $`\partial I^2` with degree $`0` around it agrees on
+$`\partial I^2` with a map continuous on the whole square. Read on the circle $`\partial I^2`, a map
+of degree $`0` to the circle extends over the disc $`I^2`, so it is null-homotopic.
 
-The proof lifts `Γ` through `Circle.exp` along `∂I²`. Lifts along the four edges, chosen to agree
-at the corners `(0, 0)`, `(1, 0)` and `(0, 1)`, change in total by `2π` times the degree as one
-runs around the boundary (`TauCeti.squareBoundaryDegree_mul_two_pi_eq`), so they also agree at the
-last corner `(1, 1)` exactly when the degree is `0`. They then glue to a real function continuous
-on `∂I²` (`TauCeti.exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero`). The boundary is
-closed in the compact square, so by the Tietze extension theorem this function extends to a real
-function continuous on the whole square, whose exponential is the required extension
-(`TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`). Together with the forward
-direction this gives `TauCeti.squareBoundaryDegree_eq_zero_iff`.
+The proof lifts $`\Gamma` through {name}`Circle.exp` along $`\partial I^2`. Lifts along the four
+edges, chosen to agree at the corners $`(0, 0)`, $`(1, 0)` and $`(0, 1)`, change in total by $`2\pi`
+times the degree as one runs around the boundary
+({name}`TauCeti.squareBoundaryDegree_mul_two_pi_eq`), so they also agree at the last corner
+$`(1, 1)` exactly when the degree is $`0`. They then glue to a real function continuous on
+$`\partial I^2` ({forward}`TauCeti.exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero`). The
+boundary is closed in the compact square, so by the Tietze extension theorem this function extends
+to a real function continuous on the whole square, whose exponential is the required extension
+({forward}`TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`). Together with the
+forward direction this gives {forward}`TauCeti.squareBoundaryDegree_eq_zero_iff`.
 
 In the clutching description of the first Chern class, a boundary frame of a line bundle over the
 square extends to a frame over the whole square exactly when its relative clutching number, the
-degree of the normalized determinant of its transition, is `0`; this file supplies the extension.
+degree of the normalized determinant of its transition, is $`0`; this file supplies the extension.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero`: a map of degree `0` on
-  `∂I²` has a continuous lift through `Circle.exp` along `∂I²`.
-* `TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`: the lift extends to a
+* {forward}`TauCeti.exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero`: a map of degree $`0`
+  on $`\partial I^2` has a continuous lift through {name}`Circle.exp` along $`\partial I^2`.
+* {forward}`TauCeti.exists_continuous_lift_of_squareBoundaryDegree_eq_zero`: the lift extends to a
   continuous real function on the whole square.
-* `TauCeti.squareBoundaryDegree_eq_zero_iff`: a map continuous on `∂I²` has degree `0` exactly
-  when it agrees on `∂I²` with a map continuous on the whole square.
+* {forward}`TauCeti.squareBoundaryDegree_eq_zero_iff`: a map continuous on $`\partial I^2` has
+  degree $`0` exactly when it agrees on $`\partial I^2` with a map continuous on the whole square.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.1 (lifting through `ℝ → S¹`, and the extension of
-  a map `S¹ → S¹` over the disc when it is null-homotopic).
+* A. Hatcher, _Algebraic Topology_, Section 1.1 (lifting through $`\mathbb{R} \to S^1`, and the
+  extension of a map $`S^1 \to S^1` over the disc when it is null-homotopic).
 -/
 
 public section
@@ -57,9 +61,10 @@ namespace TauCeti
 
 variable {Γ : (Fin 2 → I) → Circle}
 
-/-- **Lifts along the boundary of the square.** If `Γ` is continuous on the boundary `∂I²` of the
-square and has degree `0` around it, then it has a lift through `Circle.exp` continuous on `∂I²`:
-a real function `θ`, continuous on `∂I²`, with `Circle.exp (θ y) = Γ y` for every `y ∈ ∂I²`. -/
+/-- *Lifts along the boundary of the square.* If {lean}`Γ` is continuous on the boundary
+$`\partial I^2` of the square and has degree $`0` around it, then it has a lift through
+{name}`Circle.exp` continuous on $`\partial I^2`: a real function $`\theta`, continuous on
+$`\partial I^2`, with $`\exp(\theta(y)) = \Gamma(y)` for every $`y \in \partial I^2`. -/
 theorem exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero
     (h : ContinuousOn Γ (Cube.boundary (Fin 2))) (h₀ : squareBoundaryDegree Γ = 0) :
     ∃ θ : (Fin 2 → I) → ℝ, ContinuousOn θ (Cube.boundary (Fin 2)) ∧
@@ -99,9 +104,10 @@ theorem exists_continuousOn_lift_of_squareBoundaryDegree_eq_zero
   · rw [hy (y 0) 0 rfl hi, hθB', hθB]
   · rw [hy (y 0) 1 rfl hi, hθT', hθT]
 
-/-- **Lifts over the square.** If `Γ` is continuous on the boundary `∂I²` of the square and has
-degree `0` around it, then it agrees on `∂I²` with the exponential of a real function continuous
-on the whole square: there is `θ : C(I², ℝ)` with `Circle.exp (θ y) = Γ y` for every `y ∈ ∂I²`. -/
+/-- *Lifts over the square.* If {lean}`Γ` is continuous on the boundary $`\partial I^2` of the
+square and has degree $`0` around it, then it agrees on $`\partial I^2` with the exponential of a
+real function continuous on the whole square: there is $`\theta : C(I^2, \mathbb{R})` with
+$`\exp(\theta(y)) = \Gamma(y)` for every $`y \in \partial I^2`. -/
 theorem exists_continuous_lift_of_squareBoundaryDegree_eq_zero
     (h : ContinuousOn Γ (Cube.boundary (Fin 2))) (h₀ : squareBoundaryDegree Γ = 0) :
     ∃ θ : C(Fin 2 → I, ℝ), ∀ y ∈ Cube.boundary (Fin 2), Circle.exp (θ y) = Γ y := by
@@ -114,9 +120,9 @@ theorem exists_continuous_lift_of_squareBoundaryDegree_eq_zero
   simp only [ContinuousMap.restrict_apply, ContinuousMap.coe_mk, domRestrict_apply] at h'
   rw [h', hθ y hy]
 
-/-- **Maps of degree zero extend over the square.** A circle-valued map `Γ` continuous on the
-boundary `∂I²` of the square has degree `0` around it exactly when it agrees on `∂I²` with a map
-continuous on the whole square. -/
+/-- *Maps of degree zero extend over the square.* A circle-valued map {lean}`Γ` continuous on the
+boundary $`\partial I^2` of the square has degree $`0` around it exactly when it agrees on
+$`\partial I^2` with a map continuous on the whole square. -/
 theorem squareBoundaryDegree_eq_zero_iff (h : ContinuousOn Γ (Cube.boundary (Fin 2))) :
     squareBoundaryDegree Γ = 0 ↔
       ∃ Γ' : (Fin 2 → I) → Circle, Continuous Γ' ∧ EqOn Γ' Γ (Cube.boundary (Fin 2)) := by

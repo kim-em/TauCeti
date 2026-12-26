@@ -12,72 +12,77 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.Group
 import TauCeti.Algebra.Algebra.Tower
 import TauCeti.LinearAlgebra.Submodule.DirectedUnion
 import TauCeti.Topology.Algebra.Module.DiscreteSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformisations of a group scheme
 
-Let `A` be a group scheme over `Spec k`, let `R` be a `k`-algebra together with a homomorphism of
-`k`-algebras `ψ : R → ℂ` (the instances `[Algebra R ℂ] [IsScalarTower k R ℂ]`), and let `V` be a
-complex normed space. A homomorphism `e : V → A(R)` to the group of `R`-points of `A` is a
-*uniformisation* of `A` by `V` (`TauCeti.SchemePointTopology.IsUniformization`) if
+Let $`A` be a group scheme over $`\operatorname{Spec} k`, let $`R` be a $`k`-algebra together with a
+homomorphism of $`k`-algebras $`\psi : R \to \mathbb{C}` (the instances
+{name}`Algebra` for $`R` and $`\mathbb{C}` and {name}`IsScalarTower` for $`k`, $`R` and
+$`\mathbb{C}`), and let $`V` be a complex normed space. A homomorphism
+$`e : V \to A(R)` to the group of $`R`-points of $`A` is a _uniformisation_ of $`A` by $`V`
+({forward}`TauCeti.SchemePointTopology.IsUniformization`) if
 
 * it is surjective;
-* its kernel is a full lattice in `V`: a discrete subgroup that spans `V` over `ℝ`;
-* the family `V → A(ℂ)` obtained by composing `e` with the map `A(R) → A(ℂ)` induced by `ψ` is a
-  holomorphic immersion at every point of `V`;
-* every homomorphism `ℂⁿ → A(R)` whose composite with `A(R) → A(ℂ)` is holomorphic at `0` factors
-  through `e` by a `ℂ`-linear map `ℂⁿ → V`.
+* its kernel is a full lattice in $`V`: a discrete subgroup that spans $`V` over $`\mathbb{R}`;
+* the family $`V \to A(\mathbb{C})` obtained by composing $`e` with the map
+  $`A(R) \to A(\mathbb{C})` induced by $`\psi` is a holomorphic immersion at every point of $`V`;
+* every homomorphism $`\mathbb{C}^n \to A(R)` whose composite with $`A(R) \to A(\mathbb{C})` is
+  holomorphic at $`0` factors through $`e` by a $`\mathbb{C}`-linear map $`\mathbb{C}^n \to V`.
 
-The cases of interest are `R = k` a valuation ring with fraction field `ℂ`, where `e` takes values
-in the points of `A` over the base, and `R = ℂ`, where `e` takes values in the complex points of
-`A`, that is in the complex points of a fibre of `A`.
+The cases of interest are $`R = k` a valuation ring with fraction field $`\mathbb{C}`, where $`e`
+takes values in the points of $`A` over the base, and $`R = \mathbb{C}`, where $`e` takes values in
+the complex points of $`A`, that is in the complex points of a fibre of $`A`.
 
 The linear factor in the last condition is unique, and the condition holds for homomorphisms from
-every complex normed space, not only from `ℂⁿ`. Hence two uniformisations of the same `A(R)`,
-for the same `A`, `R` and map `ψ`, differ by a `ℂ`-linear isomorphism, so that the complex
-dimension of `V` is determined by `A`, `R` and `ψ`;
-conversely a uniformisation composed with a continuous linear isomorphism is one. A uniformised
-group is commutative, being a quotient of `V`; for a commutative group scheme `A` and a
-finite-dimensional `V`, the group `A(R)` has exactly `|m| ^ (2 * dim V)` points killed by a
-nonzero integer `m`.
+every complex normed space, not only from $`\mathbb{C}^n`. Hence two uniformisations of the same
+$`A(R)`, for the same $`A`, $`R` and map $`\psi`, differ by a $`\mathbb{C}`-linear isomorphism, so
+that the complex dimension of $`V` is determined by $`A`, $`R` and $`\psi`; conversely a
+uniformisation composed with a continuous linear isomorphism is one. A uniformised group is
+commutative, being a quotient of $`V`; for a commutative group scheme $`A` and a finite-dimensional
+$`V`, the group $`A(R)` has exactly $`|m|^{2 \cdot \dim V}` points killed by a nonzero integer $`m`.
 
 ## Main definitions
 
-* `TauCeti.SchemePointTopology.IsUniformization`: a homomorphism from a complex normed space to
-  the group of points of a group scheme is a uniformisation.
+* {forward}`TauCeti.SchemePointTopology.IsUniformization`: a homomorphism from a complex normed
+  space to the group of points of a group scheme is a uniformisation.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.isUniformization_iff`,
-  `TauCeti.SchemePointTopology.isUniformization_complex_iff`: the definition, unfolded, and its
-  form for the complex points, where the family of complex points under `e` is `e` itself.
-* `TauCeti.SchemePointTopology.IsUniformization.exists_linearMap`,
-  `TauCeti.SchemePointTopology.IsUniformization.linearMap_ext`,
-  `TauCeti.SchemePointTopology.IsUniformization.existsUnique_linearMap`: a homomorphism `γ` from a
-  complex normed space to `A(R)`, whose composite with `A(R) → A(ℂ)` is holomorphic at `0`,
-  factors through a uniformisation by a `ℂ`-linear map, which is unique. The uniqueness holds for
-  every additive homomorphism with discrete kernel
-  (`AddMonoidHom.linearMap_ext_of_discreteTopology_ker`).
-* `TauCeti.SchemePointTopology.IsUniformization.exists_linearEquiv`,
-  `TauCeti.SchemePointTopology.IsUniformization.finrank_eq`,
-  `TauCeti.SchemePointTopology.IsUniformization.comp_continuousLinearEquiv`: two uniformisations
-  `e : V → A(R)` and `e' : V' → A(R)` of the same `A(R)`, with the same map `A(R) → A(ℂ)`, differ
-  by a `ℂ`-linear isomorphism `V' ≃ V`, so `V` and `V'` have the same complex `finrank`; a
-  uniformisation composed with a continuous linear isomorphism is a uniformisation.
-* `TauCeti.SchemePointTopology.IsUniformization.isZLattice_toIntSubmodule_ker`,
-  `TauCeti.SchemePointTopology.IsUniformization.isZLattice`: the kernel of a uniformisation is a
-  full lattice, in the form of `IsZLattice`.
-* `TauCeti.SchemePointTopology.IsUniformization.natCard_torsionBy`: for a commutative group scheme
-  `A` uniformised by a finite-dimensional `V`, the `Nat.card` of the points of `A(R)` killed by an
-  integer `m` is `|m| ^ (2 * dim V)`; for `m ≠ 0` this is their number, and for `m = 0` it says
-  that `A(R)` is infinite unless `V = 0`.
+* {forward}`TauCeti.SchemePointTopology.isUniformization_iff`,
+  {forward}`TauCeti.SchemePointTopology.isUniformization_complex_iff`: the definition, unfolded, and
+  its form for the complex points, where the family of complex points under $`e` is $`e` itself.
+* {forward}`TauCeti.SchemePointTopology.IsUniformization.exists_linearMap`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.linearMap_ext`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.existsUnique_linearMap`: a homomorphism
+  $`\gamma` from a complex normed space to $`A(R)`, whose composite with $`A(R) \to A(\mathbb{C})`
+  is holomorphic at $`0`, factors through a uniformisation by a $`\mathbb{C}`-linear map, which is
+  unique. The uniqueness holds for every additive homomorphism with discrete kernel
+  ({name}`AddMonoidHom.linearMap_ext_of_discreteTopology_ker`).
+* {forward}`TauCeti.SchemePointTopology.IsUniformization.exists_linearEquiv`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.finrank_eq`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.comp_continuousLinearEquiv`: two
+  uniformisations $`e : V \to A(R)` and $`e' : V' \to A(R)` of the same $`A(R)`, with the same map
+  $`A(R) \to A(\mathbb{C})`, differ by a $`\mathbb{C}`-linear isomorphism $`V' \simeq V`, so $`V`
+  and $`V'` have the same complex {name (full := Module.finrank)}`finrank`; a uniformisation
+  composed with a continuous linear isomorphism is a uniformisation.
+* {forward}`TauCeti.SchemePointTopology.IsUniformization.isZLattice_toIntSubmodule_ker`,
+  {forward}`TauCeti.SchemePointTopology.IsUniformization.isZLattice`: the kernel of a uniformisation
+  is a full lattice, in the form of {name}`IsZLattice`.
+* {forward}`TauCeti.SchemePointTopology.IsUniformization.natCard_torsionBy`: for a commutative group
+  scheme $`A` uniformised by a finite-dimensional $`V`, the {name}`Nat.card` of the points of
+  $`A(R)` killed by an integer $`m` is $`|m|^{2 \cdot \dim V}`; for $`m \ne 0` this is their number,
+  and for $`m = 0` it says that $`A(R)` is infinite unless $`V = 0`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–2, for the uniformisation of a complex abelian variety by
-  the exponential map of its tangent space at `0`.
-* Compare `New.Uniformisation` and `New.Uniformisation.card_torsion`
-  (`Lib/Shimura/Uniformisation/HolomorphicFamilies`, in the folder `grh` of
+* D. Mumford, _Abelian Varieties_, §§1–2, for the uniformisation of a complex abelian variety by
+  the exponential map of its tangent space at $`0`.
+* Compare the source's definition of uniformisation and the source's lemma counting torsion points
+  (the file Lib/Shimura/Uniformisation/HolomorphicFamilies, in the folder grh of
   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
   Copyright 2026 Anthropic, PBC), cited for uniformisations of commutative group schemes.
 -/
@@ -92,35 +97,38 @@ variable {k R : Type} [CommRing k] [CommRing R] [Algebra k R] [Algebra k ℂ] [A
   [IsScalarTower k R ℂ] {A : Over (Spec (.of k))} [GrpObj A]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- A homomorphism `e` from a complex normed space `V` to the group of `R`-points of a group
-scheme `A` over `Spec k`, for a `k`-algebra `R` with the homomorphism of `k`-algebras
-`ψ = IsScalarTower.toAlgHom k R ℂ : R → ℂ`, is a **uniformisation** of `A` by `V` if it is
-surjective, its kernel is a full lattice in `V`, the family `V → A(ℂ)` obtained by applying the
-map `mapAlgHom ψ : A(R) → A(ℂ)` after `e` is a holomorphic immersion at every point, and every
-homomorphism `ℂⁿ → A(R)` whose composite with `mapAlgHom ψ` is holomorphic at `0` factors through
-`e` by a `ℂ`-linear map. See `TauCeti.SchemePointTopology.IsUniformization.exists_linearMap` for
-the last property on every complex normed space. -/
+/-- A homomorphism {lean}`e` from a complex normed space {lean}`V` to the group of {lean}`R`-points
+of a group scheme {lean}`A` over $`\operatorname{Spec} k`, for a {lean}`k`-algebra {lean}`R` with
+the homomorphism of {lean}`k`-algebras $`\psi` = {lean}`IsScalarTower.toAlgHom k R ℂ`
+$`: R \to \mathbb{C}`, is a *uniformisation* of {lean}`A` by {lean}`V` if it is surjective, its
+kernel is a full lattice in {lean}`V`, the family $`V \to A(\mathbb{C})` obtained by applying the
+map $`\operatorname{mapAlgHom}(\psi) : A(R) \to A(\mathbb{C})` after {lean}`e` is a holomorphic
+immersion at every point, and every homomorphism $`\mathbb{C}^n \to A(R)` whose composite with
+$`\operatorname{mapAlgHom}(\psi)` is holomorphic at $`0` factors through {lean}`e` by a
+$`\mathbb{C}`-linear map. See
+{forward}`TauCeti.SchemePointTopology.IsUniformization.exists_linearMap` for the last property on
+every complex normed space. -/
 structure IsUniformization (e : V →+ Additive (Points (R := R) A.hom)) : Prop where
   /-- A uniformisation is surjective. -/
   surjective : Function.Surjective e
   /-- The kernel of a uniformisation is discrete. -/
   discreteTopology_ker : DiscreteTopology e.ker
-  /-- The kernel of a uniformisation spans the space over `ℝ`. -/
+  /-- The kernel of a uniformisation spans the space over $`\mathbb{R}`. -/
   span_ker_eq_top : Submodule.span ℝ (e.ker : Set V) = ⊤
   /-- The family of complex points under a uniformisation is a holomorphic immersion at every
   point. -/
   isAnalyticImmersionAt (z : V) :
     IsAnalyticImmersionAt (fun z ↦ mapAlgHom (IsScalarTower.toAlgHom k R ℂ) (e z).toMul) z
-  /-- A homomorphism from `ℂⁿ` whose family of complex points is holomorphic at `0` factors
-  through a uniformisation by a `ℂ`-linear map. -/
+  /-- A homomorphism from $`\mathbb{C}^n` whose family of complex points is holomorphic at $`0`
+  factors through a uniformisation by a $`\mathbb{C}`-linear map. -/
   exists_linearMap_pi (n : ℕ) (γ : (Fin n → ℂ) →+ Additive (Points (R := R) A.hom)) :
     IsAnalyticFamilyAt (fun w ↦ mapAlgHom (IsScalarTower.toAlgHom k R ℂ) (γ w).toMul) 0 →
       ∃ F : (Fin n → ℂ) →ₗ[ℂ] V, ∀ w, γ w = e (F w)
 
-/-- The definition of a uniformisation, unfolded: `e` is surjective, its kernel is discrete and
-spans `V` over `ℝ`, the family of complex points under `e` is a holomorphic immersion at every
-point, and every homomorphism from `ℂⁿ` whose family of complex points is holomorphic at `0`
-factors through `e` by a `ℂ`-linear map. -/
+/-- The definition of a uniformisation, unfolded: {lean}`e` is surjective, its kernel is discrete
+and spans {lean}`V` over $`\mathbb{R}`, the family of complex points under {lean}`e` is a
+holomorphic immersion at every point, and every homomorphism from $`\mathbb{C}^n` whose family of
+complex points is holomorphic at $`0` factors through {lean}`e` by a $`\mathbb{C}`-linear map. -/
 theorem isUniformization_iff {e : V →+ Additive (Points (R := R) A.hom)} :
     IsUniformization e ↔ Function.Surjective e ∧ DiscreteTopology e.ker ∧
       Submodule.span ℝ (e.ker : Set V) = ⊤ ∧
@@ -131,10 +139,11 @@ theorem isUniformization_iff {e : V →+ Additive (Points (R := R) A.hom)} :
           ∃ F : (Fin n → ℂ) →ₗ[ℂ] V, ∀ w, γ w = e (F w) :=
   ⟨fun ⟨h₁, h₂, h₃, h₄, h₅⟩ ↦ ⟨h₁, h₂, h₃, h₄, h₅⟩, fun ⟨h₁, h₂, h₃, h₄, h₅⟩ ↦ ⟨h₁, h₂, h₃, h₄, h₅⟩⟩
 
-/-- **Uniformisations of the complex points.** A homomorphism `e` from `V` to the group of complex
-points of `A` is a uniformisation if and only if it is surjective, its kernel is a full lattice, it
-is a holomorphic immersion at every point, and every homomorphism `ℂⁿ → A(ℂ)` holomorphic at `0`
-factors through `e` by a `ℂ`-linear map. -/
+/-- *Uniformisations of the complex points.* A homomorphism {lean}`e` from {lean}`V` to the group of
+complex points of {lean}`A` is a uniformisation if and only if it is surjective, its kernel is a
+full lattice, it is a holomorphic immersion at every point, and every homomorphism
+$`\mathbb{C}^n \to A(\mathbb{C})` holomorphic at $`0` factors through {lean}`e` by a
+$`\mathbb{C}`-linear map. -/
 theorem isUniformization_complex_iff {e : V →+ Additive (Points (R := ℂ) A.hom)} :
     IsUniformization e ↔ Function.Surjective e ∧ DiscreteTopology e.ker ∧
       Submodule.span ℝ (e.ker : Set V) = ⊤ ∧
@@ -153,37 +162,38 @@ theorem isAnalyticFamilyAt (h : IsUniformization e) (z : V) :
     IsAnalyticFamilyAt (fun z ↦ mapAlgHom (IsScalarTower.toAlgHom k R ℂ) (e z).toMul) z :=
   (h.isAnalyticImmersionAt z).isAnalyticFamilyAt
 
-/-- A `ℤ`-submodule that is the kernel of a uniformisation is discrete. -/
+/-- A $`\mathbb{Z}`-submodule that is the kernel of a uniformisation is discrete. -/
 theorem discreteTopology (h : IsUniformization e) {L : Submodule ℤ V}
     (hL : e.ker = L.toAddSubgroup) : DiscreteTopology L := by
   have h' := h.discreteTopology_ker
   rw [hL] at h'
   exact inferInstanceAs (DiscreteTopology L.toAddSubgroup)
 
-/-- A discrete `ℤ`-submodule that is the kernel of a uniformisation is a full lattice. -/
+/-- A discrete $`\mathbb{Z}`-submodule that is the kernel of a uniformisation is a full lattice. -/
 theorem isZLattice (h : IsUniformization e) {L : Submodule ℤ V} [DiscreteTopology L]
     (hL : e.ker = L.toAddSubgroup) : IsZLattice ℝ L :=
   ⟨by rw [← h.span_ker_eq_top, hL, Submodule.coe_toAddSubgroup]⟩
 
-/-- The kernel of a uniformisation, as a `ℤ`-submodule, is a full lattice; its discreteness is the
-instance `AddSubgroup.discreteTopology_toIntSubmodule` applied to `h.discreteTopology_ker`. -/
+/-- The kernel of a uniformisation, as a $`\mathbb{Z}`-submodule, is a full lattice; its
+discreteness is the instance {name}`AddSubgroup.discreteTopology_toIntSubmodule` applied to
+{lean}`h.discreteTopology_ker`. -/
 theorem isZLattice_toIntSubmodule_ker (h : IsUniformization e) :
     haveI := h.discreteTopology_ker
     IsZLattice ℝ e.ker.toIntSubmodule :=
   have := h.discreteTopology_ker
   h.isZLattice (AddSubgroup.toIntSubmodule_toAddSubgroup e.ker).symm
 
-/-- **The linear factor through a uniformisation is unique.** Two `ℂ`-linear maps to `V` that
-agree after a uniformisation by `V` are equal. -/
+/-- *The linear factor through a uniformisation is unique.* Two $`\mathbb{C}`-linear maps to
+{lean}`V` that agree after a uniformisation by {lean}`V` are equal. -/
 theorem linearMap_ext (h : IsUniformization e) {W : Type*} [AddCommMonoid W] [Module ℂ W]
     {F G : W →ₗ[ℂ] V} (hFG : ∀ w, e (F w) = e (G w)) : F = G :=
   -- The kernel is discrete.
   have := h.discreteTopology_ker
   e.linearMap_ext_of_discreteTopology_ker hFG
 
-/-- **The universal property of a uniformisation.** A homomorphism `γ` from a complex normed space
-`W` to `A(R)`, whose composite with `A(R) → A(ℂ)` is holomorphic at `0`, factors through a
-uniformisation by a `ℂ`-linear map. -/
+/-- *The universal property of a uniformisation.* A homomorphism {lean}`γ` from a complex normed
+space {lean}`W` to $`A(R)`, whose composite with $`A(R) \to A(\mathbb{C})` is holomorphic at $`0`,
+factors through a uniformisation by a $`\mathbb{C}`-linear map. -/
 theorem exists_linearMap (h : IsUniformization e) {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] (γ : W →+ Additive (Points (R := R) A.hom))
     (hγ : IsAnalyticFamilyAt (fun w ↦ mapAlgHom (IsScalarTower.toAlgHom k R ℂ) (γ w).toMul) 0) :
@@ -213,8 +223,9 @@ theorem exists_linearMap (h : IsUniformization e) {W : Type*} [NormedAddCommGrou
   rw [LinearMap.comp_apply, Submodule.iSupLift_of_mem _ (hmem w)]
   exact hF {w} ⟨w, hmem w⟩
 
-/-- A homomorphism from a complex normed space to `A(R)`, whose composite with `A(R) → A(ℂ)` is
-holomorphic at `0`, factors through a uniformisation by a unique `ℂ`-linear map. -/
+/-- A homomorphism from a complex normed space to $`A(R)`, whose composite with
+$`A(R) \to A(\mathbb{C})` is holomorphic at $`0`, factors through a uniformisation by a unique
+$`\mathbb{C}`-linear map. -/
 theorem existsUnique_linearMap (h : IsUniformization e) {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] (γ : W →+ Additive (Points (R := R) A.hom))
     (hγ : IsAnalyticFamilyAt (fun w ↦ mapAlgHom (IsScalarTower.toAlgHom k R ℂ) (γ w).toMul) 0) :
@@ -256,9 +267,10 @@ section Comparison
 variable {V' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']
   {e' : V' →+ Additive (Points (R := R) A.hom)}
 
-/-- **Two uniformisations of the same group differ by a linear isomorphism.** If `e : V → A(R)`
-and `e' : V' → A(R)` are uniformisations of the same `A(R)`, for the same map `A(R) → A(ℂ)`
-induced by `ψ`, then `e' = e ∘ F` for a `ℂ`-linear isomorphism `F : V' ≃ V`. -/
+/-- *Two uniformisations of the same group differ by a linear isomorphism.* If $`e : V \to A(R)` and
+$`e' : V' \to A(R)` are uniformisations of the same $`A(R)`, for the same map
+$`A(R) \to A(\mathbb{C})` induced by $`\psi`, then $`e' = e \circ F` for a $`\mathbb{C}`-linear
+isomorphism $`F : V' \simeq V`. -/
 theorem exists_linearEquiv (h : IsUniformization e) (h' : IsUniformization e') :
     ∃ F : V' ≃ₗ[ℂ] V, ∀ z, e' z = e (F z) := by
   obtain ⟨F, hF⟩ := h.exists_linearMap e' (h'.isAnalyticFamilyAt 0)
@@ -267,9 +279,9 @@ theorem exists_linearEquiv (h : IsUniformization e) (h' : IsUniformization e') :
   · simp [← hF, ← hG]
   · simp [← hG, ← hF]
 
-/-- Two spaces that uniformise the same `A(R)`, for the same map `A(R) → A(ℂ)` induced by `ψ`,
-have the same complex `finrank` (they are even `ℂ`-linearly isomorphic, by
-`exists_linearEquiv`). -/
+/-- Two spaces that uniformise the same $`A(R)`, for the same map $`A(R) \to A(\mathbb{C})` induced
+by $`\psi`, have the same complex {name}`finrank` (they are even $`\mathbb{C}`-linearly isomorphic,
+by {name}`exists_linearEquiv`). -/
 theorem finrank_eq (h : IsUniformization e) (h' : IsUniformization e') :
     finrank ℂ V' = finrank ℂ V :=
   let ⟨F, _⟩ := h.exists_linearEquiv h'
@@ -277,11 +289,11 @@ theorem finrank_eq (h : IsUniformization e) (h' : IsUniformization e') :
 
 end Comparison
 
-/-- **The torsion count of a uniformised group.** If `e` uniformises a commutative group scheme
-`A` by a finite-dimensional space `V`, then for every integer `m` the `Nat.card` of the points of
-`A(R)` killed by `m` is `|m| ^ (2 * dim V)`. For `m ≠ 0` this is the number of such points; for
-`m = 0` every point is killed, and since `Nat.card` of an infinite type is `0`, it says that
-`A(R)` is infinite unless `V = 0`. -/
+/-- *The torsion count of a uniformised group.* If {lean}`e` uniformises a commutative group scheme
+{lean}`A` by a finite-dimensional space {lean}`V`, then for every integer {lean}`m` the
+{name}`Nat.card` of the points of $`A(R)` killed by {lean}`m` is $`|m|^{2 \cdot \dim V}`. For
+$`m \ne 0` this is the number of such points; for $`m = 0` every point is killed, and since
+{name}`Nat.card` of an infinite type is $`0`, it says that $`A(R)` is infinite unless $`V = 0`. -/
 theorem natCard_torsionBy [IsCommMonObj A] [FiniteDimensional ℂ V] (h : IsUniformization e)
     (m : ℤ) :
     Nat.card (Submodule.torsionBy ℤ (Additive (Points (R := R) A.hom)) m) =

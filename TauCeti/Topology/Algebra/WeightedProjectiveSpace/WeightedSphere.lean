@@ -8,34 +8,42 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Topology.Algebra.WeightedProjectiveSpace
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive real scalings onto a weighted sphere
 
-Let `W : ι → ℕ` be a finite family of positive weights. For a vector `v : ι → ℂ` and `t : ℝ`,
-`TauCeti.scaledWeightedNormSq W v t` is the weighted norm `∑ i, W i (t ^ W i)² |v_i|²` of the
-weighted scaling of `v` by the real number `t`. For a nonzero vector it is strictly increasing in
-`t ≥ 0`, vanishes at `0` and is unbounded, so for every `b > 0` exactly one `t > 0` puts the
-weighted scaling of `v` on the weighted sphere `∑ i, W i |z_i|² = b`
-(`TauCeti.existsUnique_pos_scaledWeightedNormSq_eq`). This scaling
-(`TauCeti.weightedSphereScale`) depends continuously on `v`
-(`TauCeti.continuous_weightedSphereScale`). Every weighted line of `ℂ^ι` therefore meets the
-weighted sphere, in an orbit of the circle acting with the weights `W`, which is how complex
-weighted projective spaces arise as symplectic quotients.
+Let $`W : \iota \to \mathbb{N}` be a finite family of positive weights. For a vector
+$`v : \iota \to \mathbb{C}` and $`t : \mathbb{R}`, {forward}`TauCeti.scaledWeightedNormSq`
+applied to $`W`, $`v` and $`t` is the weighted norm $`\sum_i W(i) \, (t^{W(i)})^2 \, |v_i|^2` of
+the weighted scaling of $`v` by the real number $`t`. For a nonzero vector it is strictly
+increasing in $`t \ge 0`, vanishes at $`0` and is unbounded, so for every $`b > 0`
+exactly one $`t > 0` puts the weighted scaling of $`v` on the weighted sphere
+$`\sum_i W(i) \, |z_i|^2 = b`
+({forward}`TauCeti.existsUnique_pos_scaledWeightedNormSq_eq`). This scaling
+({forward}`TauCeti.weightedSphereScale`) depends continuously on $`v`
+({forward}`TauCeti.continuous_weightedSphereScale`). Every weighted line of $`\mathbb{C}^{\iota}`
+therefore meets the weighted sphere, in an orbit of the circle acting with the weights $`W`, which
+is how complex weighted projective spaces arise as symplectic quotients.
 
 ## Main definitions
 
-* `TauCeti.scaledWeightedNormSq W v t`: the weighted norm of the weighted scaling of `v` by `t`.
-* `TauCeti.weightedSphereScale hW hb v`: the positive real scaling of a nonzero vector `v` onto
-  the weighted sphere `∑ i, W i |z_i|² = b`.
+* {forward}`TauCeti.scaledWeightedNormSq` applied to $`W`, $`v` and $`t`: the weighted norm of the
+  weighted scaling of $`v` by $`t`.
+* {forward}`TauCeti.weightedSphereScale` applied to the hypotheses $`W(i) \ne 0` and $`0 < b`
+  and to $`v`: the positive real scaling of a nonzero vector $`v` onto the weighted sphere
+  $`\sum_i W(i) \, |z_i|^2 = b`.
 
 ## Main results
 
-* `TauCeti.existsUnique_pos_scaledWeightedNormSq_eq`: each nonzero vector has exactly one positive
-  real scaling on each weighted sphere.
-* `TauCeti.continuous_weightedSphereScale`: that scaling depends continuously on the vector.
-* `TauCeti.scaledWeightedNormSq_weightedScale`: a weighted scaling by `c` changes the real scaling
-  parameter by `‖c‖`.
+* {forward}`TauCeti.existsUnique_pos_scaledWeightedNormSq_eq`: each nonzero vector has exactly one
+  positive real scaling on each weighted sphere.
+* {forward}`TauCeti.continuous_weightedSphereScale`: that scaling depends continuously on the
+  vector.
+* {forward}`TauCeti.scaledWeightedNormSq_weightedScale`: a weighted scaling by $`c` changes the real
+  scaling parameter by $`\|c\|`.
 -/
 
 public section
@@ -46,8 +54,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {W : ι → ℕ} {b : ℝ}
 
-/-- The weighted norm `∑ i, W i (t ^ W i)² |v_i|²` of the weighted scaling of `v : ι → ℂ` by the
-real number `t`. -/
+/-- The weighted norm $`\sum_i W(i) \, (t^{W(i)})^2 \, |v_i|^2` of the weighted scaling of
+$`v : \iota \to \mathbb{C}` by the real number {lean}`t`. -/
 noncomputable def scaledWeightedNormSq (W : ι → ℕ) (v : ι → ℂ) (t : ℝ) : ℝ :=
   ∑ i, (W i : ℝ) * (t ^ W i) ^ 2 * ‖v i‖ ^ 2
 
@@ -70,8 +78,8 @@ theorem scaledWeightedNormSq_zero (v : ι → ℂ) : scaledWeightedNormSq W v 0 
   refine Finset.sum_eq_zero fun i _ ↦ ?_
   rcases eq_or_ne (W i) 0 with h | h <;> simp [h]
 
-/-- If `v` has a nonzero coordinate of positive weight, the weighted norm of its real scaling by
-`t` is strictly increasing in `t ≥ 0`. -/
+/-- If {lean}`v` has a nonzero coordinate of positive weight, the weighted norm of its real scaling
+by $`t` is strictly increasing in $`t \ge 0`. -/
 theorem strictMonoOn_scaledWeightedNormSq {v : ι → ℂ} {i : ι} (hW : W i ≠ 0) (hi : v i ≠ 0) :
     StrictMonoOn (scaledWeightedNormSq W v) (Ici 0) := by
   intro r hr s _ hrs
@@ -85,15 +93,15 @@ theorem strictMonoOn_scaledWeightedNormSq {v : ι → ℂ} {i : ι} (hW : W i �
     (pow_lt_pow_left₀ hpow (pow_nonneg hr _) two_ne_zero) (Nat.cast_pos.2 (Nat.pos_of_ne_zero hW)))
     (pow_pos (norm_pos_iff.2 hi) 2)
 
-/-- For positive weights and a nonzero vector, the weighted norm of its real scaling by `t` is
-strictly increasing in `t ≥ 0`. -/
+/-- For positive weights and a nonzero vector, the weighted norm of its real scaling by $`t` is
+strictly increasing in $`t \ge 0`. -/
 theorem strictMonoOn_scaledWeightedNormSq_of_ne_zero (hW : ∀ i, W i ≠ 0) {v : ι → ℂ}
     (hv : v ≠ 0) : StrictMonoOn (scaledWeightedNormSq W v) (Ici 0) :=
   have hi := (Function.ne_iff.1 hv).choose_spec
   strictMonoOn_scaledWeightedNormSq (hW _) hi
 
-/-- For `t ≥ 1` the weighted norm of the real scaling of `v` by `t` is at least `t²` times the
-weighted norm of `v`. -/
+/-- For $`t \ge 1` the weighted norm of the real scaling of {lean}`v` by {lean}`t` is at least
+$`t^2` times the weighted norm of {lean}`v`. -/
 private theorem mul_scaledWeightedNormSq_one_le (v : ι → ℂ) {t : ℝ} (ht : 1 ≤ t) :
     t ^ 2 * scaledWeightedNormSq W v 1 ≤ scaledWeightedNormSq W v t := by
   rw [scaledWeightedNormSq_def, scaledWeightedNormSq_def, Finset.mul_sum]
@@ -112,9 +120,9 @@ private theorem scaledWeightedNormSq_one_pos (hW : ∀ i, W i ≠ 0) {v : ι →
   exact strictMonoOn_scaledWeightedNormSq_of_ne_zero hW hv (mem_Ici.2 le_rfl)
     (mem_Ici.2 zero_le_one) one_pos
 
-/-- **Each nonzero vector has exactly one positive real scaling on a weighted sphere.** For a
-finite family of positive weights `W`, a nonzero vector `v : ι → ℂ` and `b > 0`, there is exactly
-one `t > 0` with `∑ i, W i (t ^ W i)² |v_i|² = b`. -/
+/-- *Each nonzero vector has exactly one positive real scaling on a weighted sphere.* For a finite
+family of positive weights {lean}`W`, a nonzero vector $`v : \iota \to \mathbb{C}` and $`b > 0`,
+there is exactly one $`t > 0` with $`\sum_i W(i) \, (t^{W(i)})^2 \, |v_i|^2 = b`. -/
 theorem existsUnique_pos_scaledWeightedNormSq_eq (hW : ∀ i, W i ≠ 0) (hb : 0 < b)
     {v : ι → ℂ} (hv : v ≠ 0) :
     ∃! t : ℝ, 0 < t ∧ scaledWeightedNormSq W v t = b := by
@@ -140,8 +148,8 @@ theorem existsUnique_pos_scaledWeightedNormSq_eq (hW : ∀ i, W i ≠ 0) (hb : 0
   exact (strictMonoOn_scaledWeightedNormSq_of_ne_zero hW hv).injOn ht'.le htpos.le
     (ht'eq.trans ht.symm)
 
-/-- The weighted norm of a weighted scaling of `v` by `c` is that of the real scaling of `v` by
-`‖c‖`. -/
+/-- The weighted norm of a weighted scaling of {lean}`v` by {lean}`c` is that of the real scaling of
+{lean}`v` by $`\|c\|`. -/
 theorem scaledWeightedNormSq_weightedScale (c : ℂˣ) (v : ι → ℂ) (t : ℝ) :
     scaledWeightedNormSq W (weightedScale W c v) t = scaledWeightedNormSq W v (t * ‖(c : ℂ)‖) := by
   rw [scaledWeightedNormSq_def, scaledWeightedNormSq_def]
@@ -149,8 +157,9 @@ theorem scaledWeightedNormSq_weightedScale (c : ℂˣ) (v : ι → ℂ) (t : ℝ
   rw [weightedScale_apply, norm_mul, norm_pow]
   ring
 
-/-- The positive real scaling of a nonzero vector `v` onto the weighted sphere
-`∑ i, W i |z_i|² = b`: the unique `t > 0` with `∑ i, W i (t ^ W i)² |v_i|² = b`. -/
+/-- The positive real scaling of a nonzero vector {lean}`v` onto the weighted sphere
+$`\sum_i W(i) \, |z_i|^2 = b`: the unique $`t > 0` with
+$`\sum_i W(i) \, (t^{W(i)})^2 \, |v_i|^2 = b`. -/
 noncomputable def weightedSphereScale (hW : ∀ i, W i ≠ 0) (hb : 0 < b)
     (v : {v : ι → ℂ // v ≠ 0}) : ℝ :=
   (existsUnique_pos_scaledWeightedNormSq_eq hW hb v.property).exists.choose

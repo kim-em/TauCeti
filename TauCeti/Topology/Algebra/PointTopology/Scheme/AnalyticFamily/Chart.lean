@@ -17,48 +17,52 @@ import TauCeti.Algebra.DualNumber.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.Topology.Algebra.PointTopology.Smooth.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic charts on schemes smooth of relative dimension one
 
-Let `K` be a complete nontrivially normed field, such as `ℂ`, and `X` a scheme smooth of relative
-dimension one over `Spec K`, with its `K`-points in the point topology. A regular function `t` on
-an open `U` has *nonzero differential* at a `K`-point `x` in `U` if some tangent vector at `x`,
-that is a point `y` with values in the dual numbers `K[ε]` reducing to `x` modulo `ε`, has nonzero
-`ε`-part at `t`.
+Let $`K` be a complete nontrivially normed field, such as $`\mathbb{C}`, and $`X` a scheme smooth of
+relative dimension one over $`\operatorname{Spec} K`, with its $`K`-points in the point topology. A
+regular function $`t` on an open $`U` has _nonzero differential_ at a $`K`-point $`x` in $`U` if
+some tangent vector at $`x`, that is a point $`y` with values in the dual numbers $`K[\varepsilon]`
+reducing to $`x` modulo $`\varepsilon`, has nonzero $`\varepsilon`-part at $`t`.
 
-* Such a function is an analytic coordinate at `x`: its values form a chart of the `K`-points, a
-  homeomorphism from an open neighbourhood of `x` onto an open subset of `K`, whose inverse is an
-  analytic family of points (`TauCeti.SchemePointTopology.IsAnalyticFamilyAt`). In particular every
-  regular function near `x` is analytic in the coordinate `t`.
+* Such a function is an analytic coordinate at $`x`: its values form a chart of the $`K`-points, a
+  homeomorphism from an open neighbourhood of $`x` onto an open subset of $`K`, whose inverse is an
+  analytic family of points ({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt`). In particular
+  every regular function near $`x` is analytic in the coordinate $`t`.
 * Every point has such a function, because smoothness gives a nonvanishing partial derivative.
-  This holds in every positive relative dimension, and over every local ring `K`.
+  This holds in every positive relative dimension, and over every local ring $`K`.
 
-Over `ℂ` this says that the algebraic uniformizers are holomorphic coordinates on the complex
-points of `X`. On an affine open neighbourhood of `x` the sections form a standard smooth
-`K`-algebra of relative dimension one, and the chart is the analytic implicit function theorem for
+Over $`\mathbb{C}` this says that the algebraic uniformizers are holomorphic coordinates on the
+complex points of $`X`. On an affine open neighbourhood of $`x` the sections form a standard smooth
+$`K`-algebra of relative dimension one, and the chart is the analytic implicit function theorem for
 its submersive presentation
-(`Algebra.IsStandardSmoothOfRelativeDimension.exists_openPartialHomeomorph_apply`).
+({name}`Algebra.IsStandardSmoothOfRelativeDimension.exists_openPartialHomeomorph_apply`).
 
-Charts of this kind make the points an analytic manifold. For any atlas on the `𝕜`-points of a
-scheme whose charts are values of regular functions and whose inverses are analytic families of
+Charts of this kind make the points an analytic manifold. For any atlas on the $`\mathbb{k}`-points
+of a scheme whose charts are values of regular functions and whose inverses are analytic families of
 points, the transition maps are analytic: the value of a regular function along an analytic family
-of points is analytic. For the same reason analytic families of points are differentiable maps
-into the charted space, holomorphic over `ℂ`.
+of points is analytic. For the same reason analytic families of points are differentiable maps into
+the charted space, holomorphic over $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`: a regular function with
-  nonzero differential at `x` is an analytic coordinate at `x`.
-* `TauCeti.SchemePointTopology.exists_sectionValue_snd_ne_zero`: on a scheme smooth of positive
-  relative dimension over a local ring, every point has a regular function with nonzero
+* {forward}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`: a regular
+  function with nonzero differential at $`x` is an analytic coordinate at $`x`.
+* {forward}`TauCeti.SchemePointTopology.exists_sectionValue_snd_ne_zero`: on a scheme smooth of
+  positive relative dimension over a local ring, every point has a regular function with nonzero
   differential there.
-* `TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`: every point lies
-  in the source of a chart given by a regular function, whose inverse is an analytic family.
-* `TauCeti.SchemePointTopology.isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt`: an atlas of
-  charts given by regular functions, with analytic families as inverses, is analytic.
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mdifferentiableAt`: for such charts, an analytic
-  family of points is differentiable as a map into the charted space.
+* {forward}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_isAnalyticFamilyAt`: every
+  point lies in the source of a chart given by a regular function, whose inverse is an analytic
+  family.
+* {forward}`TauCeti.SchemePointTopology.isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt`: an
+  atlas of charts given by regular functions, with analytic families as inverses, is analytic.
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mdifferentiableAt`: for such charts, an
+  analytic family of points is differentiable as a map into the charted space.
 -/
 
 public section
@@ -75,10 +79,11 @@ section IsLocalRing
 
 variable {K : Type u} [CommRing K] [IsLocalRing K] {X : Scheme.{u}} {f : X ⟶ Spec (.of K)}
 
-/-- **Smoothness gives a nonvanishing differential.** On a scheme smooth of positive relative
-dimension over `Spec K`, for a local ring `K`, every `K`-point `x` has a regular function `t` on an
-open neighbourhood with nonzero differential at `x`: some point `y` with values in the dual numbers
-`K[ε]`, reducing to `x` modulo `ε`, has nonzero `ε`-part at `t`. -/
+/-- *Smoothness gives a nonvanishing differential.* On a scheme smooth of positive relative
+dimension over $`\operatorname{Spec} K`, for a local ring {lean}`K`, every {lean}`K`-point {lean}`x`
+has a regular function $`t` on an open neighbourhood with nonzero differential at {lean}`x`: some
+point $`y` with values in the dual numbers $`K[\varepsilon]`, reducing to {lean}`x` modulo
+$`\varepsilon`, has nonzero $`\varepsilon`-part at $`t`. -/
 theorem exists_sectionValue_snd_ne_zero {n : ℕ} [SmoothOfRelativeDimension n f] (hn : n ≠ 0)
     (x : Points (R := K) f) :
     ∃ (U : X.Opens) (t : Γ(X, U)) (y : Points (R := K[ε]) f), x.val (closedPoint K) ∈ U ∧
@@ -106,12 +111,12 @@ open scoped ContDiff Manifold
 variable {k 𝕜 : Type u} [CommRing k] [NontriviallyNormedField 𝕜] [Algebra k 𝕜] {X : Scheme.{u}}
   {f : X ⟶ Spec (.of k)} [ChartedSpace 𝕜 (Points (R := 𝕜) f)]
 
-/-- **Charts by regular functions with analytic inverses form an analytic atlas.** Suppose every
-chart `e` of an atlas on the `𝕜`-points of `X` is, on its source, the value `z ↦ s(z)` of a regular
-function `s` on an open `U` containing the underlying points of the source, and its inverse is an
-analytic family of points at every point of its target. Then the transition maps are analytic, so
-the `𝕜`-points form an analytic manifold: along the analytic inverse of one chart, the values of
-the regular function giving another chart are analytic. -/
+/-- *Charts by regular functions with analytic inverses form an analytic atlas.* Suppose every chart
+$`e` of an atlas on the {lean}`𝕜`-points of {lean}`X` is, on its source, the value $`z \mapsto s(z)`
+of a regular function $`s` on an open $`U` containing the underlying points of the source, and its
+inverse is an analytic family of points at every point of its target. Then the transition maps are
+analytic, so the {lean}`𝕜`-points form an analytic manifold: along the analytic inverse of one
+chart, the values of the regular function giving another chart are analytic. -/
 theorem isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt
     (hs : ∀ e ∈ atlas 𝕜 (Points (R := 𝕜) f), ∃ (U : X.Opens) (s : Γ(X, U)),
       ∀ z ∈ e.source, z.val (closedPoint 𝕜) ∈ U ∧ e z = z.val.sectionValue s)
@@ -127,10 +132,11 @@ theorem isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt
   filter_upwards [(e.symm.trans e').open_source.mem_nhds hw] with w' hw'
   exact ((hes _ hw'.right).right).symm
 
-/-- **Analytic families of points are differentiable maps.** For an atlas on the `𝕜`-points of `X`
-whose charts are, on their sources, values of regular functions on opens containing the underlying
-points of the sources, a family of points parametrised by a normed space and analytic at `w` is
-differentiable at `w` as a map into the charted space; over `ℂ` it is holomorphic. -/
+/-- *Analytic families of points are differentiable maps.* For an atlas on the {lean}`𝕜`-points of
+{lean}`X` whose charts are, on their sources, values of regular functions on opens containing the
+underlying points of the sources, a family of points parametrised by a normed space and analytic at
+{lean}`w` is differentiable at {lean}`w` as a map into the charted space; over $`\mathbb{C}` it is
+holomorphic. -/
 theorem IsAnalyticFamilyAt.mdifferentiableAt
     (hs : ∀ e ∈ atlas 𝕜 (Points (R := 𝕜) f), ∃ (U : X.Opens) (s : Γ(X, U)),
       ∀ z ∈ e.source, z.val (closedPoint 𝕜) ∈ U ∧ e z = z.val.sectionValue s)
@@ -150,13 +156,15 @@ end Manifold
 variable {K : Type u} [NontriviallyNormedField K] [CompleteSpace K] {X : Scheme.{u}}
   {f : X ⟶ Spec (.of K)} [SmoothOfRelativeDimension 1 f]
 
-/-- **An algebraic uniformizer is an analytic coordinate.** Let `X` be smooth of relative
-dimension one over `Spec K`, and `t` a regular function on an open `U` with nonzero differential
-at a `K`-point `x`: some point `y` with values in the dual numbers `K[ε]`, reducing to `x` modulo
-`ε`, has nonzero `ε`-part at `t`. Then `z ↦ t(z)` is a chart at `x`, a homeomorphism from an open
-neighbourhood of `x` onto an open subset of `K`, and its inverse is an analytic family of points at
-every point of the target: every regular function is analytic in the coordinate `t`. The point `x`
-lies in `U`, since at a point outside `U` the value of `t` is `0`. -/
+/-- *An algebraic uniformizer is an analytic coordinate.* Let {lean}`X` be smooth of relative
+dimension one over $`\operatorname{Spec} K`, and {lean}`t` a regular function on an open {lean}`U`
+with nonzero differential at a {lean}`K`-point {lean}`x`: some point $`y` with values in the dual
+numbers $`K[\varepsilon]`, reducing to {lean}`x` modulo $`\varepsilon`, has nonzero
+$`\varepsilon`-part at {lean}`t`. Then $`z \mapsto t(z)` is a chart at {lean}`x`, a homeomorphism
+from an open neighbourhood of {lean}`x` onto an open subset of {lean}`K`, and its inverse is an
+analytic family of points at every point of the target: every regular function is analytic in the
+coordinate {lean}`t`. The point {lean}`x` lies in {lean}`U`, since at a point outside {lean}`U` the
+value of {lean}`t` is $`0`. -/
 theorem exists_openPartialHomeomorph_sectionValue {x : Points (R := K) f} {U : X.Opens}
     {t : Γ(X, U)} (ht : ∃ y : Points (R := K[ε]) f, mapAlgHom (fstHom K K K) y = x ∧
       (y.val.sectionValue t).snd ≠ 0) :
@@ -205,11 +213,11 @@ theorem exists_openPartialHomeomorph_sectionValue {x : Points (R := K) f} {U : X
     rw [OpenPartialHomeomorph.liftOpenEmbedding_symm, chartPoint_eq_map_comp_homEquivAlgHom_symm]
     exact (isAnalyticFamilyAt_homEquivAlgHom_symm_iff.mpr (han w hw)).map hW.fromSpec hi
 
-/-- **Analytic charts on a smooth curve.** On a scheme smooth of relative dimension one over
-`Spec K`, every `K`-point `x` lies in the source of a chart given by a regular function `t` on an
-open neighbourhood `U` of the underlying point of `x`: a homeomorphism `z ↦ t(z)` from an open
-neighbourhood of `x` onto an open subset of `K`, whose inverse is an analytic family of points at
-every point of the target. -/
+/-- *Analytic charts on a smooth curve.* On a scheme smooth of relative dimension one over
+$`\operatorname{Spec} K`, every {lean}`K`-point {lean}`x` lies in the source of a chart given by a
+regular function $`t` on an open neighbourhood $`U` of the underlying point of {lean}`x`: a
+homeomorphism $`z \mapsto t(z)` from an open neighbourhood of {lean}`x` onto an open subset of
+{lean}`K`, whose inverse is an analytic family of points at every point of the target. -/
 theorem exists_openPartialHomeomorph_isAnalyticFamilyAt (x : Points (R := K) f) :
     ∃ (U : X.Opens) (t : Γ(X, U)) (e : OpenPartialHomeomorph (Points (R := K) f) K),
       x.val (closedPoint K) ∈ U ∧ x ∈ e.source ∧ (∀ z ∈ e.source, e z = z.val.sectionValue t) ∧

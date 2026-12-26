@@ -9,20 +9,26 @@ public import Mathlib.LinearAlgebra.Projectivization.Action
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 public import TauCeti.Topology.ComplexProjectiveSpace.Homogeneous
 public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unitary actions on the two models of `CPⁿ`
+# The unitary actions on the two models of $`CP^n`
 
-The unitary group `U(n + 1)` acts on the sphere-quotient model `TauCeti.ComplexProjectiveSpace n`
-by `A • [x] = [A x]` (`TauCeti.ComplexProjectiveSpace.smul_mk`), and on the projectivization
-`ℙ ℂ (Fin (n + 1) → ℂ)` through the general linear group, by `A • [v] = [A v]` for the linear
-automorphism `Matrix.UnitaryGroup.toGL A` of `ℂⁿ⁺¹`. The homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between the two models intertwines
-these actions (`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_smul`,
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_symm_toGL_smul`): both send the class of
-a vector to the class of its image under the matrix, the action of `Matrix.UnitaryGroup.toGL A` on
-vectors being matrix multiplication (`Matrix.UnitaryGroup.toGL_smul`, from
-`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic`).
+The unitary group $`U(n + 1)` acts on the sphere-quotient model
+{forward_lean}`TauCeti.ComplexProjectiveSpace n` by $`A \cdot [x] = [A x]`
+({name}`TauCeti.ComplexProjectiveSpace.smul_mk`), and on the projectivization
+$`\mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C})` through the general linear
+group, by $`A \cdot [v] = [A v]` for the linear automorphism
+of $`\mathbb{C}^{n+1}` given by {name}`Matrix.UnitaryGroup.toGL` applied to $`A`. The homeomorphism
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between the two models intertwines
+these actions ({forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_smul`,
+{forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_symm_toGL_smul`): both send the
+class of a vector to the class of its image under the matrix, the action of
+{name}`Matrix.UnitaryGroup.toGL` of $`A` on vectors being matrix multiplication
+({name}`Matrix.UnitaryGroup.toGL_smul`, from
+{module}`TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic`).
 -/
 
 public section
@@ -36,9 +42,9 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **The identification of the two models of `CPⁿ` is `U(n + 1)`-equivariant**: it sends
-`A • [x]` to the line `A • [x]`, the matrix `A` acting on the projectivization through the linear
-automorphism `Matrix.UnitaryGroup.toGL A`. -/
+/-- *The identification of the two models of $`CP^n` is $`U(n + 1)`-equivariant*: it sends
+$`A \cdot [x]` to the line $`A \cdot [x]`, the matrix {lean}`A` acting on the projectivization
+through the linear automorphism {lean}`Matrix.UnitaryGroup.toGL A`. -/
 theorem homeomorphProjectivization_smul (A : unitaryGroup (Fin (n + 1)) ℂ)
     (p : ComplexProjectiveSpace n) :
     homeomorphProjectivization n (A • p) =
@@ -50,7 +56,9 @@ theorem homeomorphProjectivization_smul (A : unitaryGroup (Fin (n + 1)) ℂ)
   rw [LinearIsometryEquiv.coe_smul_unitSphere, UnitaryGroup.toLinearIsometryEquiv_apply,
     WithLp.ofLp_toLp, UnitaryGroup.toGL_smul]
 
-/-- The inverse identification `ℙ ℂ (Fin (n + 1) → ℂ) ≃ₜ CPⁿ` is `U(n + 1)`-equivariant. -/
+/-- The inverse identification
+$`\mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C}) \simeq_{t} CP^n` is
+$`U(n + 1)`-equivariant. -/
 theorem homeomorphProjectivization_symm_toGL_smul (A : unitaryGroup (Fin (n + 1)) ℂ)
     (q : ℙ ℂ (Fin (n + 1) → ℂ)) :
     (homeomorphProjectivization n).symm (UnitaryGroup.toGL A • q) =

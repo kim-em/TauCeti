@@ -11,68 +11,78 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import TauCeti.Topology.Instances.EReal
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Order.Filter.AtTopBot.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended separation matrices
 
-A family `τ : S → ℝ` of times, up to a common translation, is recorded by its **separation
-matrix** `TauCeti.separationMatrix τ`, the matrix of the differences `τ i - τ j` viewed as extended
-reals. This file describes the closure of the separation matrices in the compact space
-`S → S → EReal`, which compactifies the families modulo translation by letting groups of times
-drift infinitely far apart.
+A family $`\tau : S \to \mathbb{R}` of times, up to a common translation, is recorded by its
+*separation matrix* {forward_lean}`TauCeti.separationMatrix τ`, the matrix of the differences
+$`\tau i - \tau j` viewed as extended reals. This file describes the closure of the separation
+matrices in the compact space {forward_lean}`S → S → EReal`, which compactifies the families modulo
+translation by letting groups of times drift infinitely far apart.
 
-A limit `D` of separation matrices is antisymmetric, `D j i = -D i j`, and additive,
-`D i k = D i j + D j k`, whenever the sum is defined, that is, unless it is `⊤ + ⊥` or `⊥ + ⊤`
-(`TauCeti.IsSeparationMatrix`). Conversely, every such matrix is a limit of separation matrices
-(`TauCeti.IsSeparationMatrix.exists_tendsto`) when `S` is finite. Indeed, the indices at a finite
-separation from `i` form a block, and the blocks are totally ordered by `D i j = ⊤` (`i` is
-infinitely far ahead of `j`). Counting the indices behind each index ranks the blocks, and moving
-each block by `n` times its rank gives separations that converge to `D` as `n → ∞`. So, for finite
-`S`, the closure of the separation matrices is exactly the set of extended separation matrices
-(`TauCeti.closure_range_separationMatrix`); it is compact, as a closed subset of the compact space
-`S → S → EReal` (`TauCeti.isCompact_setOf_isSeparationMatrix`).
+A limit $`D` of separation matrices is antisymmetric, $`D(j, i) = -D(i, j)`, and additive,
+$`D(i, k) = D(i, j) + D(j, k)`, whenever the sum is defined, that is, unless it is
+{lean}`(⊤ : EReal) + ⊥` or {lean}`(⊥ : EReal) + ⊤` ({forward}`TauCeti.IsSeparationMatrix`).
+Conversely, every such matrix is a limit of separation matrices
+({forward}`TauCeti.IsSeparationMatrix.exists_tendsto`) when $`S` is finite. Indeed, the indices at a
+finite separation from $`i` form a block, and the blocks are totally ordered by $`D i j = \top`
+($`i` is infinitely far ahead of $`j`). Counting the indices behind each index ranks the blocks, and
+moving each block by $`n` times its rank gives separations that converge to $`D` as $`n \to \infty`.
+So, for finite $`S`, the closure of the separation matrices is exactly the set of extended
+separation matrices ({forward}`TauCeti.closure_range_separationMatrix`); it is compact, as a closed
+subset of the compact space {forward_lean}`S → S → EReal`
+({forward}`TauCeti.isCompact_setOf_isSeparationMatrix`).
 
 The separation matrices themselves are the extended separation matrices with no infinite entry
-(`TauCeti.mem_range_separationMatrix_iff`). Two families have the same separation matrix exactly
-when they differ by a constant (`TauCeti.separationMatrix_eq_separationMatrix_iff`), and the
-separation matrix is a homeomorphism from the families modulo the constants, with the quotient
-topology, onto the set of separation matrices, with the topology of `S → S → EReal`
-(`TauCeti.separationMatrixHomeomorph`). Reindexing along an equivalence `S ≃ T` identifies the
-families modulo the constants on `S` and on `T` (`TauCeti.quotientSpanOneCongrLeft`). On at most
-one index the only extended separation matrix is `0` (`TauCeti.IsSeparationMatrix.eq_zero`), and
-on two indices `i ≠ j` the entry `D i j` identifies the extended separation matrices with
-`EReal = [-∞, ∞]` (`TauCeti.isSeparationMatrixHomeomorphEReal`).
+({forward}`TauCeti.mem_range_separationMatrix_iff`). Two families have the same separation matrix
+exactly when they differ by a constant
+({forward}`TauCeti.separationMatrix_eq_separationMatrix_iff`), and the separation matrix is a
+homeomorphism from the families modulo the constants, with the quotient topology, onto the set of
+separation matrices, with the topology of {forward_lean}`S → S → EReal`
+({forward}`TauCeti.separationMatrixHomeomorph`). Reindexing along an equivalence $`S \simeq T`
+identifies the families modulo the constants on $`S` and on $`T`
+({forward}`TauCeti.quotientSpanOneCongrLeft`). On at most one index the only extended separation
+matrix is $`0` ({forward}`TauCeti.IsSeparationMatrix.eq_zero`), and on two indices $`i \ne j` the
+entry $`D(i, j)` identifies the extended separation matrices with {name}`EReal`
+$`= [-\infty, \infty]` ({forward}`TauCeti.isSeparationMatrixHomeomorphEReal`).
 
 This is the topology of the compactified spaces of broken trajectories in Morse theory when the
 trajectories are parametrized by time shifts, as for the Euclidean quartic: a sequence of
 trajectories converges to a broken trajectory when the differences of its time shifts converge in
-`EReal`.
+{name}`EReal`.
 
 ## Main definitions
 
-* `TauCeti.separationMatrix τ`: the matrix of the differences `τ i - τ j`, as extended reals.
-* `TauCeti.IsSeparationMatrix D`: `D` is antisymmetric and additive whenever the sum is defined.
-* `TauCeti.separationMatrixHomeomorph`: the families modulo the constants are homeomorphic to
-  their separation matrices.
-* `TauCeti.quotientSpanOneCongrLeft`: reindexing the families modulo the constants.
-* `TauCeti.isSeparationMatrixHomeomorphEReal`: on two indices, the extended separation matrices
-  are homeomorphic to `EReal`.
+* {forward_lean}`TauCeti.separationMatrix τ`: the matrix of the differences $`\tau i - \tau j`, as
+  extended reals.
+* {forward_lean}`TauCeti.IsSeparationMatrix D`: $`D` is antisymmetric and additive whenever the sum
+  is defined.
+* {forward}`TauCeti.separationMatrixHomeomorph`: the families modulo the constants are homeomorphic
+  to their separation matrices.
+* {forward}`TauCeti.quotientSpanOneCongrLeft`: reindexing the families modulo the constants.
+* {forward}`TauCeti.isSeparationMatrixHomeomorphEReal`: on two indices, the extended separation
+  matrices are homeomorphic to {name}`EReal`.
 
 ## Main results
 
-* `TauCeti.isClosed_setOf_isSeparationMatrix`, `TauCeti.IsSeparationMatrix.of_tendsto`,
-  `TauCeti.IsSeparationMatrix.of_tendsto_coe_sub`: limits of extended separation matrices, and of
-  differences of real families, are extended separation matrices.
-* `TauCeti.isCompact_setOf_isSeparationMatrix`: the extended separation matrices form a compact
-  set.
-* `TauCeti.IsSeparationMatrix.exists_tendsto`: every extended separation matrix is a limit of
-  separation matrices.
-* `TauCeti.closure_range_separationMatrix`: the closure of the separation matrices is the set of
-  extended separation matrices.
-* `TauCeti.mem_range_separationMatrix_iff`: the separation matrices are the extended separation
-  matrices with finite entries.
-* `TauCeti.IsSeparationMatrix.eq_zero`: on at most one index, the only extended separation matrix
-  is `0`.
+* {forward}`TauCeti.isClosed_setOf_isSeparationMatrix`,
+  {forward}`TauCeti.IsSeparationMatrix.of_tendsto`,
+  {forward}`TauCeti.IsSeparationMatrix.of_tendsto_coe_sub`: limits of extended separation matrices,
+  and of differences of real families, are extended separation matrices.
+* {forward}`TauCeti.isCompact_setOf_isSeparationMatrix`: the extended separation matrices form a
+  compact set.
+* {forward}`TauCeti.IsSeparationMatrix.exists_tendsto`: every extended separation matrix is a limit
+  of separation matrices.
+* {forward}`TauCeti.closure_range_separationMatrix`: the closure of the separation matrices is the
+  set of extended separation matrices.
+* {forward}`TauCeti.mem_range_separationMatrix_iff`: the separation matrices are the extended
+  separation matrices with finite entries.
+* {forward}`TauCeti.IsSeparationMatrix.eq_zero`: on at most one index, the only extended separation
+  matrix is $`0`.
 -/
 
 public section
@@ -87,9 +97,9 @@ variable {S : Type*}
 
 /-! ### Separation matrices -/
 
-/-- The **separation matrix** of a family `τ : S → ℝ` of times: the matrix of the differences
-`τ i - τ j`, as extended reals. It determines `τ` up to a common translation
-(`TauCeti.separationMatrix_eq_separationMatrix_iff`). -/
+/-- The *separation matrix* of a family $`\tau : S \to \mathbb{R}` of times: the matrix of the
+differences $`\tau i - \tau j`, as extended reals. It determines {lean}`τ` up to a common
+translation ({forward}`TauCeti.separationMatrix_eq_separationMatrix_iff`). -/
 def separationMatrix (τ : S → ℝ) : S → S → EReal := fun i j ↦ ((τ i - τ j : ℝ) : EReal)
 
 @[simp]
@@ -123,11 +133,11 @@ theorem separationMatrix_eq_separationMatrix_iff {τ τ' : S → ℝ} :
 
 /-! ### Extended separation matrices -/
 
-/-- An **extended separation matrix**: a matrix `D : S → S → EReal` that is antisymmetric and
-additive along any three indices whenever the sum is defined. For finite `S` these are exactly the
-limits of separation matrices (`TauCeti.closure_range_separationMatrix`). The indices at a finite
-separation from each other form blocks, and `D i j = ⊤` says that the block of `i` is infinitely far
-ahead of that of `j`. -/
+/-- An *extended separation matrix*: a matrix {lean}`D : S → S → EReal` that is antisymmetric and
+additive along any three indices whenever the sum is defined. For finite {lean}`S` these are exactly
+the limits of separation matrices ({forward}`TauCeti.closure_range_separationMatrix`). The indices
+at a finite separation from each other form blocks, and $`D i j = \top` says that the block of $`i`
+is infinitely far ahead of that of $`j`. -/
 structure IsSeparationMatrix (D : S → S → EReal) : Prop where
   /-- Exchanging two indices negates their separation. -/
   apply_swap (i j : S) : D j i = -D i j
@@ -226,7 +236,8 @@ private theorem apply_ne_top_and_ne_bot_eq {i j : S} {x : ℝ} (hx : D i j = x) 
   generalize D j k = y
   induction y using EReal.rec <;> simp [← EReal.coe_add]
 
-/-- An index infinitely far ahead of `j` is infinitely far ahead of more indices than `j`. -/
+/-- An index infinitely far ahead of {lean}`j` is infinitely far ahead of more indices than
+{lean}`j`. -/
 theorem ncard_lt_of_apply_eq_top [Finite S] {i j : S} (h : D i j = ⊤) :
     {k | D j k = ⊤}.ncard < {k | D i k = ⊤}.ncard :=
   Set.ncard_lt_ncard
@@ -234,8 +245,9 @@ theorem ncard_lt_of_apply_eq_top [Finite S] {i j : S} (h : D i j = ⊤) :
       fun hsub ↦ by simpa [hD.apply_self] using hsub (Set.mem_ofPred.2 h)⟩
     (Set.toFinite _)
 
-/-- An index `i` infinitely far ahead of `j` has fewer indices infinitely far ahead of it than
-`j`: the column form of `TauCeti.IsSeparationMatrix.ncard_lt_of_apply_eq_top`. -/
+/-- An index {lean}`i` infinitely far ahead of {lean}`j` has fewer indices infinitely far ahead of
+it than {lean}`j`: the column form of {name}`TauCeti.IsSeparationMatrix.ncard_lt_of_apply_eq_top`.
+-/
 theorem ncard_lt_of_apply_eq_top' [Finite S] {i j : S} (h : D i j = ⊤) :
     {k | D k i = ⊤}.ncard < {k | D k j = ⊤}.ncard :=
   Set.ncard_lt_ncard
@@ -243,7 +255,7 @@ theorem ncard_lt_of_apply_eq_top' [Finite S] {i j : S} (h : D i j = ⊤) :
       fun hsub ↦ by simpa [hD.apply_self] using hsub (Set.mem_ofPred.2 h)⟩
     (Set.toFinite _)
 
-/-- **Every extended separation matrix is a limit of separation matrices**, for finite `S`. -/
+/-- *Every extended separation matrix is a limit of separation matrices*, for finite {lean}`S`. -/
 theorem exists_tendsto [Finite S] :
     ∃ τ : ℕ → S → ℝ, Tendsto (fun n ↦ separationMatrix (τ n)) atTop (𝓝 D) := by
   -- The approximating times move each block of indices at finite separations by `n` times its
@@ -295,13 +307,13 @@ theorem isClosed_setOf_isSeparationMatrix :
       (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id)
 
 /-- The extended separation matrices form a compact set, as a closed subset of the compact space
-`S → S → EReal`. -/
+{lean}`S → S → EReal`. -/
 theorem isCompact_setOf_isSeparationMatrix :
     IsCompact {D : S → S → EReal | IsSeparationMatrix D} :=
   isClosed_setOf_isSeparationMatrix.isCompact
 
-/-- **The closure of the separation matrices** is the set of extended separation matrices, for
-finite `S`. It is compact (`TauCeti.isCompact_setOf_isSeparationMatrix`). -/
+/-- *The closure of the separation matrices* is the set of extended separation matrices, for
+finite {lean}`S`. It is compact ({name}`TauCeti.isCompact_setOf_isSeparationMatrix`). -/
 theorem closure_range_separationMatrix [Finite S] :
     closure (range (separationMatrix : (S → ℝ) → S → S → EReal)) =
       {D | IsSeparationMatrix D} :=
@@ -330,7 +342,7 @@ theorem mem_range_separationMatrix_iff {D : S → S → EReal} :
 
 /-! ### At most two indices -/
 
-/-- On at most one index, the only extended separation matrix is `0`. -/
+/-- On at most one index, the only extended separation matrix is $`0`. -/
 theorem IsSeparationMatrix.eq_zero [Subsingleton S] {D : S → S → EReal}
     (hD : IsSeparationMatrix D) : D = 0 := funext₂ fun i j ↦ by
   obtain rfl := Subsingleton.elim i j
@@ -340,7 +352,8 @@ section TwoIndices
 
 variable {i j : S}
 
-/-- On two indices `i` and `j`, an extended separation matrix is determined by its entry `D i j`. -/
+/-- On two indices {lean}`i` and {lean}`j`, an extended separation matrix is determined by its entry
+$`D(i, j)`. -/
 private theorem injective_isSeparationMatrix_apply (hS : ∀ k, k = i ∨ k = j) :
     Function.Injective fun D : {D : S → S → EReal // IsSeparationMatrix D} ↦ D.val i j := by
   rintro ⟨D, hD⟩ ⟨D', hD'⟩ (h : D i j = D' i j)
@@ -352,8 +365,8 @@ private theorem injective_isSeparationMatrix_apply (hS : ∀ k, k = i ∨ k = j)
   · rw [hD.apply_swap, hD'.apply_swap, h]
   · exact (hD.apply_self _).trans (hD'.apply_self _).symm
 
-/-- For `i ≠ j`, the entry `D i j` of the extended separation matrices takes every value in
-`EReal`: its range is compact, hence closed, and contains the dense set of real numbers. -/
+/-- For $`i \ne j`, the entry $`D(i, j)` of the extended separation matrices takes every value in
+{name}`EReal`: its range is compact, hence closed, and contains the dense set of real numbers. -/
 private theorem surjective_isSeparationMatrix_apply (hij : i ≠ j) :
     Function.Surjective fun D : {D : S → S → EReal // IsSeparationMatrix D} ↦ D.val i j := by
   classical
@@ -370,8 +383,8 @@ private theorem surjective_isSeparationMatrix_apply (hij : i ≠ j) :
   rw [EReal.range_coe_eq_Ioo, closure_Ioo bot_ne_top]
   exact ⟨bot_le, le_top⟩
 
-/-- **On two indices `i ≠ j`**, the entry `D i j` is a homeomorphism from the extended separation
-matrices onto the closed interval `EReal = [-∞, ∞]`. -/
+/-- *On two indices $`i \ne j`*, the entry $`D(i, j)` is a homeomorphism from the extended
+separation matrices onto the closed interval {name}`EReal` $`= [-\infty, \infty]`. -/
 def isSeparationMatrixHomeomorphEReal (hij : i ≠ j) (hS : ∀ k, k = i ∨ k = j) :
     {D : S → S → EReal // IsSeparationMatrix D} ≃ₜ EReal :=
   haveI : CompactSpace {D : S → S → EReal // IsSeparationMatrix D} :=
@@ -393,8 +406,9 @@ end TwoIndices
 section Homeomorph
 
 /-- The entries of a matrix in a fixed column, as real numbers: on a separation matrix it recovers
-the family up to a constant (`TauCeti.separationMatrixHomeomorph`). The column is
-`Classical.choice ⟨i⟩`, the same index for every row `i`, since `Nonempty S` is a proposition. -/
+the family up to a constant ({forward}`TauCeti.separationMatrixHomeomorph`). The column is
+{lean}`Classical.choice ⟨i⟩`, the same index for every row {lean}`i`, since {lean}`Nonempty S` is a
+proposition. -/
 private def columnEntries (D : S → S → EReal) (i : S) : ℝ :=
   (D i (Classical.choice ⟨i⟩)).toReal
 
@@ -410,9 +424,10 @@ private theorem columnEntries_separationMatrix_sub_mem (τ : S → ℝ) :
     Pi.one_apply, smul_eq_mul, mul_one, Pi.sub_apply]
   ring
 
-/-- **The families modulo the constants are homeomorphic to their separation matrices**: the
-separation matrix descends to a homeomorphism from the quotient of `S → ℝ` by the constants, with
-the quotient topology, onto the separation matrices, with the topology of `S → S → EReal`. -/
+/-- *The families modulo the constants are homeomorphic to their separation matrices*: the
+separation matrix descends to a homeomorphism from the quotient of $`S \to \mathbb{R}` by the
+constants, with the quotient topology, onto the separation matrices, with the topology of
+{lean}`S → S → EReal`. -/
 def separationMatrixHomeomorph :
     ((S → ℝ) ⧸ ℝ ∙ (1 : S → ℝ)) ≃ₜ range (separationMatrix : (S → ℝ) → S → S → EReal) where
   toFun := Quotient.lift (fun τ ↦ ⟨separationMatrix τ, mem_range_self τ⟩) fun _ _ h ↦
@@ -449,9 +464,9 @@ theorem separationMatrixHomeomorph_symm_mk (τ : S → ℝ) :
 
 variable {T : Type*}
 
-/-- **Reindexing families of times modulo the constants.** An equivalence `e : S ≃ T` of index
-sets identifies the families on `S` modulo the constants with those on `T`, with their quotient
-topologies, by sending the class of `τ` to that of `τ ∘ e.symm`. -/
+/-- *Reindexing families of times modulo the constants.* An equivalence $`e : S \simeq T` of index
+sets identifies the families on {lean}`S` modulo the constants with those on {lean}`T`, with their
+quotient topologies, by sending the class of $`\tau` to that of $`\tau \circ e^{-1}`. -/
 def quotientSpanOneCongrLeft (e : S ≃ T) :
     ((S → ℝ) ⧸ ℝ ∙ (1 : S → ℝ)) ≃ₜ ((T → ℝ) ⧸ ℝ ∙ (1 : T → ℝ)) :=
   Homeomorph.Quotient.congr (Homeomorph.piCongrLeft (Y := fun _ : T ↦ ℝ) e)

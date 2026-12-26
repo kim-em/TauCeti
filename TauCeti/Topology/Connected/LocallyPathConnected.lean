@@ -8,14 +8,17 @@ module
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Separation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact connected sets in locally path-connected spaces; locality and retracts
 
 In a locally compact, locally path-connected R1 space (for instance a Hausdorff one), a compact
-subset `K` of a preconnected open set `U` is enclosed by a compact preconnected `L` with
-`K ⊆ interior L` and `L ⊆ U`. This is the connected refinement of Mathlib's
-`exists_compact_between`.
+subset $`K` of a preconnected open set $`U` is enclosed by a compact preconnected $`L` with
+$`K \subseteq \operatorname{interior}(L)` and $`L \subseteq U`. This is the connected refinement of
+Mathlib's {name}`exists_compact_between`.
 
 Plane separation arguments use it to replace finitely many points, or a compact set, of a
 connected open region by a single compact connected set inside the region: gluing continuous
@@ -28,11 +31,12 @@ retracts, since a retraction with a continuous section is a quotient map.
 
 ## Main results
 
-* `TauCeti.exists_isCompact_isPreconnected_between` — a compact preconnected set between a
+* {forward}`TauCeti.exists_isCompact_isPreconnected_between` — a compact preconnected set between a
   compact set and a preconnected open set containing it.
-* `LocallyPathConnectedSpace.of_forall_exists_mem_nhds` — local path-connectedness is local.
-* `Function.LeftInverse.locallyPathConnectedSpace` — a retract of a locally path-connected space
-  is locally path-connected.
+* {forward}`LocallyPathConnectedSpace.of_forall_exists_mem_nhds` — local path-connectedness is
+  local.
+* {forward}`Function.LeftInverse.locallyPathConnectedSpace` — a retract of a locally path-connected
+  space is locally path-connected.
 -/
 
 public section
@@ -43,9 +47,10 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **A compact connected set between a compact set and a connected open set.** In a locally
-compact, locally path-connected R1 space, if the compact set `K` lies in the preconnected
-open set `U`, then some compact preconnected `L` satisfies `K ⊆ interior L` and `L ⊆ U`. -/
+/-- *A compact connected set between a compact set and a connected open set.* In a locally compact,
+locally path-connected R1 space, if the compact set {lean}`K` lies in the preconnected open set
+{lean}`U`, then some compact preconnected $`L` satisfies $`K \subseteq \operatorname{interior}(L)`
+and $`L \subseteq U`. -/
 theorem exists_isCompact_isPreconnected_between [R1Space X] [LocallyCompactSpace X]
     [LocallyPathConnectedSpace X] {K U : Set X} (hK : IsCompact K) (hU : IsOpen U)
     (hUc : IsPreconnected U) (hKU : K ⊆ U) :
@@ -96,7 +101,7 @@ section Locality
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Local path-connectedness is local.** A space in which every point has a neighbourhood that
+/-- *Local path-connectedness is local.* A space in which every point has a neighbourhood that
 is locally path-connected as a subspace is locally path-connected. -/
 theorem LocallyPathConnectedSpace.of_forall_exists_mem_nhds
     (h : ∀ x : X, ∃ U ∈ 𝓝 x, LocallyPathConnectedSpace U) : LocallyPathConnectedSpace X where
@@ -110,8 +115,8 @@ theorem LocallyPathConnectedSpace.of_forall_exists_mem_nhds
     exact ⟨(↑) '' s, map_nhds_subtypeVal_eq_nhds (mem_of_mem_nhds hU) hU ▸ Filter.image_mem_map hs,
       hsc.image continuous_subtypeVal, image_subset_iff.2 hst⟩
 
-/-- **A retract of a locally path-connected space is locally path-connected.** The retraction
-`r` has the continuous section `s`, so it is a quotient map. -/
+/-- *A retract of a locally path-connected space is locally path-connected.* The retraction
+{lean}`r` has the continuous section {lean}`s`, so it is a quotient map. -/
 theorem Function.LeftInverse.locallyPathConnectedSpace [LocallyPathConnectedSpace Y] {s : X → Y}
     {r : Y → X} (h : Function.LeftInverse r s) (hr : Continuous r) (hs : Continuous s) :
     LocallyPathConnectedSpace X :=

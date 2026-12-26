@@ -7,36 +7,39 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Torsor
 
+set_option doc.verso true
+
 /-!
 # Equivariant topological torsors
 
-Let a group `G` act by group automorphisms on a group `A`. A topological right `A`-torsor `P` is
-written as a topological torsor `Torsor Aᵐᵒᵖ P` with `IsTopologicalTorsor P`, so that `p · a` is
-`MulOpposite.op a • p`. A left action of `G` on `P` is **semilinear** when
+Let a group $`G` act by group automorphisms on a group $`A`. A topological right $`A`-torsor $`P` is
+written as a topological torsor {name}`Torsor` for $`A^{\mathrm{op}}` and $`P` with
+{forward}`TauCeti.IsTopologicalTorsor` for $`P`, so that $`p \cdot a` is
+$`\operatorname{op}(a) \cdot p`. A left action of $`G` on $`P` is *semilinear* when
 
-`g • (p · a) = (g • p) · (g • a)`.
+$`g \cdot (p \cdot a) = (g \cdot p) \cdot (g \cdot a)`.
 
-A topological right `A`-torsor with a continuous semilinear action of `G` is a `(G, A)`-torsor;
-these are classified by continuous nonabelian `H¹(G, A)` in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.TopologicalTorsor`. For a
-curve `X` with base point `b`, the torsor of étale (or unipotent) paths from `b` to a rational
-point is a torsor of this kind under the fundamental group at `b`, with `G` the absolute Galois
-group.
+A topological right $`A`-torsor with a continuous semilinear action of $`G` is a $`(G, A)`-torsor;
+these are classified by continuous nonabelian $`H^1(G, A)` in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.TopologicalTorsor`.
+For a curve $`X` with base point $`b`, the torsor of étale (or unipotent) paths from $`b` to a
+rational point is a torsor of this kind under the fundamental group at $`b`, with $`G` the absolute
+Galois group.
 
 ## Main definitions
 
-* `TauCeti.Torsor.orbitHomeomorph p`: the orbit homeomorphism `A ≃ₜ P`, `a ↦ p · a`, of a point
-  `p` of a topological right `A`-torsor.
-* `TauCeti.IsSemilinearTorsor G A P`: the action of `G` on the right `A`-torsor `P` is
-  semilinear.
-* `TauCeti.TorsorEquiv G A P Q`: isomorphisms of `(G, A)`-torsors, homeomorphisms respecting both
-  actions.
+* {forward}`TauCeti.Torsor.orbitHomeomorph` applied to $`p`: the orbit homeomorphism
+  $`A \simeq_{t} P`, $`a \mapsto p \cdot a`, of a point $`p` of a topological right $`A`-torsor.
+* {forward}`TauCeti.IsSemilinearTorsor` for $`G`, $`A`, $`P`: the action of $`G` on the right
+  $`A`-torsor $`P` is semilinear.
+* {forward}`TauCeti.TorsorEquiv` for $`G`, $`A`, $`P`, $`Q`: isomorphisms of $`(G, A)`-torsors,
+  homeomorphisms respecting both actions.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. 161 (2005), §1.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.2.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. 161 (2005), §1.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.2.
 -/
 
 public section
@@ -52,8 +55,9 @@ namespace Torsor
 variable [TopologicalSpace A] {P : Type*} [TopologicalSpace P] [Torsor Aᵐᵒᵖ P]
   [IsTopologicalTorsor P]
 
-/-- The **orbit homeomorphism** `A ≃ₜ P`, `a ↦ p · a`, of a point `p` of a topological right
-`A`-torsor: `Homeomorph.smulConst p` composed with `MulOpposite.opHomeomorph`. -/
+/-- The *orbit homeomorphism* {lean}`A ≃ₜ P`, $`a \mapsto p \cdot a`, of a point {lean}`p` of a
+topological right {lean}`A`-torsor: {lean}`Homeomorph.smulConst p` composed with
+{name}`MulOpposite.opHomeomorph`. -/
 def orbitHomeomorph (p : P) : A ≃ₜ P :=
   MulOpposite.opHomeomorph.trans (Homeomorph.smulConst p)
 
@@ -65,7 +69,7 @@ theorem orbitHomeomorph_apply (p : P) (a : A) : orbitHomeomorph p a = op a • p
 theorem orbitHomeomorph_symm_apply (p q : P) : (orbitHomeomorph p).symm q = unop (q /ₛ p) :=
   (rfl)
 
-/-- The orbit homeomorphism at `p` sends `1` to `p`. -/
+/-- The orbit homeomorphism at {lean}`p` sends $`1` to {lean}`p`. -/
 theorem orbitHomeomorph_one (p : P) : orbitHomeomorph p (1 : A) = p := by
   simp
 
@@ -75,14 +79,15 @@ section Semilinear
 
 variable (G A) (P : Type*) [MulDistribMulAction G A] [Torsor Aᵐᵒᵖ P] [MulAction G P]
 
-/-- The action of `G` on a right `A`-torsor `P` is **semilinear**:
-`g • (p · a) = (g • p) · (g • a)`, where `p · a` is `MulOpposite.op a • p`. -/
+/-- The action of {lean}`G` on a right {lean}`A`-torsor {lean}`P` is *semilinear*:
+$`g \cdot (p \cdot a) = (g \cdot p) \cdot (g \cdot a)`, where $`p \cdot a` is
+$`\operatorname{op}(a) \cdot p`. -/
 class IsSemilinearTorsor : Prop where
-  /-- The action of `G` is semilinear for the right action of `A`. -/
+  /-- The action of {lean}`G` is semilinear for the right action of {lean}`A`. -/
   smul_op_smul (g : G) (a : A) (p : P) : g • (op a • p) = op (g • a) • g • p
 
 variable {G A P} [IsSemilinearTorsor G A P] in
-/-- The difference of the `G`-translates of two points is the `G`-translate of their
+/-- The difference of the {lean}`G`-translates of two points is the {lean}`G`-translate of their
 difference. -/
 theorem IsSemilinearTorsor.smul_sdiv_smul (g : G) (p q : P) :
     (g • p) /ₛ (g • q) = op (g • unop (p /ₛ q)) :=
@@ -96,12 +101,12 @@ variable (G A) (P Q R : Type*) [TopologicalSpace P] [Torsor Aᵐᵒᵖ P] [MulAc
   [TopologicalSpace Q] [Torsor Aᵐᵒᵖ Q] [MulAction G Q]
   [TopologicalSpace R] [Torsor Aᵐᵒᵖ R] [MulAction G R]
 
-/-- An **isomorphism of `(G, A)`-torsors**: a homeomorphism `P ≃ₜ Q` commuting with the right
-action of `A` and the action of `G`. -/
+/-- An *isomorphism of $`(G, A)`-torsors*: a homeomorphism {lean}`P ≃ₜ Q` commuting with the right
+action of {lean}`A` and the action of {lean}`G`. -/
 structure TorsorEquiv extends P ≃ₜ Q where
-  /-- An isomorphism of torsors commutes with the right action of `A`. -/
+  /-- An isomorphism of torsors commutes with the right action of {lean}`A`. -/
   map_op_smul' (a : Aᵐᵒᵖ) (p : P) : toFun (a • p) = a • toFun p
-  /-- An isomorphism of torsors commutes with the action of `G`. -/
+  /-- An isomorphism of torsors commutes with the action of {lean}`G`. -/
   map_smul' (g : G) (p : P) : toFun (g • p) = g • toFun p
 
 namespace TorsorEquiv
@@ -135,12 +140,12 @@ theorem ext {e e' : TorsorEquiv G A P Q} (h : ∀ p, e p = e' p) : e = e' :=
 theorem coe_toHomeomorph (e : TorsorEquiv G A P Q) : ⇑e.toHomeomorph = e :=
   (rfl)
 
-/-- An isomorphism of torsors commutes with the right action of `A`. -/
+/-- An isomorphism of torsors commutes with the right action of {lean}`A`. -/
 @[simp]
 theorem map_op_smul (e : TorsorEquiv G A P Q) (a : Aᵐᵒᵖ) (p : P) : e (a • p) = a • e p :=
   e.map_op_smul' a p
 
-/-- An isomorphism of torsors commutes with the action of `G`. -/
+/-- An isomorphism of torsors commutes with the action of {lean}`G`. -/
 @[simp]
 theorem map_smul (e : TorsorEquiv G A P Q) (g : G) (p : P) : e (g • p) = g • e p :=
   e.map_smul' g p

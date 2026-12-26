@@ -8,18 +8,20 @@ module
 public import TauCeti.Topology.Category.TopCat.Cech.Diagram
 import all TauCeti.Topology.Category.TopCat.Cech.Diagram
 
+set_option doc.verso true
+
 /-!
 # Refinements of topological Čech diagrams
 
-A map of indexing types `r : ι → κ` induces a functor between Čech index categories, sending a
-nonempty finite set to its image. If `U i ⊆ V (r i)` for all `i`, the inclusions of each finite
-intersection for `U` into the intersection for the image of its indices form a natural
-transformation between the topological Čech diagrams, compatible with the inclusions into the
-ambient space.
+A map of indexing types $`r : \iota \to \kappa` induces a functor between Čech index categories,
+sending a nonempty finite set to its image. If $`U(i) \subseteq V(r(i))` for all $`i`, the
+inclusions of each finite intersection for $`U` into the intersection for the image of its indices
+form a natural transformation between the topological Čech diagrams, compatible with the inclusions
+into the ambient space.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 -/
 
 public section
@@ -68,8 +70,8 @@ variable {X : TopCat.{v}} {ι : Type u} {κ : Type w} (U : ι → Opens X) (V : 
 
 include hr
 
-/-- The intersection indexed by `s` in a finer family is contained in the intersection indexed
-by the image of `s` in a coarser family. -/
+/-- The intersection indexed by {lean}`s` in a finer family is contained in the intersection indexed
+by the image of {lean}`s` in a coarser family. -/
 lemma cechIntersection_le_refinement (s : CechIndex ι) :
     cechIntersection U s ≤ cechIntersection V ((CechIndex.map r).obj s) := by
   classical

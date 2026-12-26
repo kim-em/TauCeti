@@ -8,53 +8,60 @@ module
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted projective spaces
 
-Let `K` be a field and `w : ι → ℕ` a family of weights. The units of `K` act on `ι → K` by the
-weighted scaling
+Let $`K` be a field and $`w : \iota \to \mathbb{N}` a family of weights. The units of $`K` act on
+$`\iota \to K` by the weighted scaling
 
-`c • z = (c ^ w i * z i)_i`
+$`c \cdot z = (c^{w_i} z_i)_i`
 
-(`TauCeti.weightedScale w c z`), which preserves the nonzero vectors. The *weighted projective
-space* `ℙ_w(K)` (`TauCeti.WeightedProjectiveSpace K w`) is the quotient of the nonzero vectors by
-this action, with the quotient topology when `K` is a topological field. The definition accepts
+({forward}`TauCeti.weightedScale` applied to $`w`, $`c` and $`z`), which preserves the nonzero
+vectors. The *weighted projective space* $`\mathbb{P}_w(K)`
+({forward}`TauCeti.WeightedProjectiveSpace` of $`K` and $`w`) is the quotient of the nonzero vectors
+by this action, with the quotient topology when $`K` is a topological field. The definition accepts
 any field and any weights, including zero weights, and is then just this orbit quotient. For unit
 weights the action is the scalar action, and the quotient is homeomorphic to the projective space
-`ℙ K (ι → K)` with its quotient topology
-(`TauCeti.WeightedProjectiveSpace.homeomorphProjectivization`).
+$`\mathbb{P} K (\iota \to K)` with its quotient topology
+({forward}`TauCeti.WeightedProjectiveSpace.homeomorphProjectivization`).
 
-The classical case is `K = ℂ`, `ι = Fin (n + 1)` and positive weights `w i > 0`: then the quotient
-is the weighted projective space `ℙ(w₀, …, wₙ)`, a basic example of a toric orbifold. There a
-point whose nonzero coordinates have weights with a common factor `d > 1` is fixed by the `d`-th
-roots of unity, so it is an orbifold point. The quotient here records only the topology; finite
-stabilizers are not erased from the action, and are recorded separately where they are needed.
+The classical case is $`K = \mathbb{C}`, {forward_lean}`ι = Fin (n + 1)` and positive weights
+$`w_i > 0`: then the quotient is the weighted projective space $`\mathbb{P}(w_0, \ldots, w_n)`, a
+basic example of a toric orbifold. There a point whose nonzero coordinates have weights with a
+common factor $`d > 1` is fixed by the $`d`-th roots of unity, so it is an orbifold point. The
+quotient here records only the topology; finite stabilizers are not erased from the action, and are
+recorded separately where they are needed.
 
 ## Main definitions
 
-* `TauCeti.weightedScale w c z`: the weighted scaling `(c ^ w i * z i)_i` of `z` by a unit `c`.
-* `TauCeti.WeightedProjectiveSpace K w`: the quotient of the nonzero vectors of `ι → K` by the
-  weighted scaling.
-* `TauCeti.WeightedProjectiveSpace.mk w z hz`: the class `[z]` of a nonzero vector `z`.
-* `TauCeti.WeightedProjectiveSpace.lift`: the descent of a function on the nonzero vectors which
-  is invariant under the weighted scaling.
-* `TauCeti.WeightedProjectiveSpace.homeomorphProjectivization`: for unit weights, the
-  homeomorphism `[z] ↦ [z]` onto the projective space `ℙ K (ι → K)`.
+* {forward}`TauCeti.weightedScale` applied to $`w`, $`c` and $`z`: the weighted scaling
+  $`(c^{w_i} z_i)_i` of $`z` by a unit $`c`.
+* {forward}`TauCeti.WeightedProjectiveSpace` of $`K` and $`w`: the quotient of the nonzero vectors
+  of $`\iota \to K` by the weighted scaling.
+* {forward}`TauCeti.WeightedProjectiveSpace.mk` applied to $`w` and $`z`: the class
+  $`[z]` of a nonzero vector $`z`.
+* {forward}`TauCeti.WeightedProjectiveSpace.lift`: the descent of a function on the nonzero vectors
+  which is invariant under the weighted scaling.
+* {forward}`TauCeti.WeightedProjectiveSpace.homeomorphProjectivization`: for unit weights, the
+  homeomorphism $`[z] \mapsto [z]` onto the projective space $`\mathbb{P} K (\iota \to K)`.
 
 ## Main results
 
-* `TauCeti.WeightedProjectiveSpace.mk_eq_mk_iff`: two nonzero vectors have the same class exactly
-  when one is a weighted scaling of the other.
-* `TauCeti.WeightedProjectiveSpace.isQuotientMap_mk'`,
-  `TauCeti.WeightedProjectiveSpace.continuous_mk`: the projection from the nonzero vectors is a
-  quotient map.
-* `TauCeti.WeightedProjectiveSpace.continuous_lift`: a continuous invariant function descends to a
-  continuous function.
+* {forward}`TauCeti.WeightedProjectiveSpace.mk_eq_mk_iff`: two nonzero vectors have the same class
+  exactly when one is a weighted scaling of the other.
+* {forward}`TauCeti.WeightedProjectiveSpace.isQuotientMap_mk'`,
+  {forward}`TauCeti.WeightedProjectiveSpace.continuous_mk`: the projection from the nonzero vectors
+  is a quotient map.
+* {forward}`TauCeti.WeightedProjectiveSpace.continuous_lift`: a continuous invariant function
+  descends to a continuous function.
 
 ## References
 
-* I. Dolgachev, *Weighted projective varieties*, in *Group Actions and Vector Fields*,
+* I. Dolgachev, _Weighted projective varieties_, in _Group Actions and Vector Fields_,
   Lecture Notes in Mathematics 956, Springer, 1982, pp. 34–71, Section 1.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, Section 9.
@@ -68,7 +75,8 @@ variable {K ι : Type*} [Field K] (w : ι → ℕ)
 
 /-! ### The weighted scaling -/
 
-/-- The weighted scaling `(c ^ w i * z i)_i` of a vector `z : ι → K` by a unit `c` of `K`. -/
+/-- The weighted scaling $`(c^{w_i} z_i)_i` of a vector $`z : \iota \to K` by a unit {lean}`c` of
+{lean}`K`. -/
 def weightedScale (c : Kˣ) (z : ι → K) : ι → K :=
   fun i ↦ (c : K) ^ w i * z i
 
@@ -125,14 +133,14 @@ def WeightedProjectiveSpace.setoid : Setoid {z : ι → K // z ≠ 0} where
         exact ⟨c * c', by rw [weightedScale_mul, hc', hc]⟩ }
 
 variable (K) in
-/-- The weighted projective space `ℙ_w(K)`: the quotient of the nonzero vectors of `ι → K` by
-the weighted scaling `c • z = (c ^ w i * z i)_i` of the units of `K`. -/
+/-- The weighted projective space $`\mathbb{P}_w(K)`: the quotient of the nonzero vectors of
+$`\iota \to K` by the weighted scaling $`c \cdot z = (c^{w_i} z_i)_i` of the units of {lean}`K`. -/
 def WeightedProjectiveSpace : Type _ :=
   Quotient (WeightedProjectiveSpace.setoid K w)
 
 namespace WeightedProjectiveSpace
 
-/-- The class `[z]` of a nonzero vector `z` in the weighted projective space. -/
+/-- The class $`[z]` of a nonzero vector {lean}`z` in the weighted projective space. -/
 def mk (z : ι → K) (hz : z ≠ 0) : WeightedProjectiveSpace K w :=
   Quotient.mk _ ⟨z, hz⟩
 
@@ -189,7 +197,7 @@ theorem lift_mk {β : Type*} (f : {z : ι → K // z ≠ 0} → β)
 variable [TopologicalSpace K]
 
 /-- The quotient topology on the weighted projective space, coinduced by
-`TauCeti.WeightedProjectiveSpace.mk'`. -/
+{name}`TauCeti.WeightedProjectiveSpace.mk'`. -/
 instance instTopologicalSpace : TopologicalSpace (WeightedProjectiveSpace K w) :=
   inferInstanceAs (TopologicalSpace (Quotient (WeightedProjectiveSpace.setoid K w)))
 
@@ -200,7 +208,7 @@ theorem isQuotientMap_mk' : Topology.IsQuotientMap (mk' (K := K) w) :=
 theorem continuous_mk' : Continuous (mk' (K := K) w) :=
   continuous_quotient_mk'
 
-/-- The class `[f x]` is continuous in `x` as long as the vector `f x` stays nonzero. -/
+/-- The class $`[f(x)]` is continuous in $`x` as long as the vector $`f(x)` stays nonzero. -/
 @[fun_prop]
 theorem continuous_mk {α : Type*} [TopologicalSpace α] {f : α → ι → K} (hf : Continuous f)
     (hf₀ : ∀ x, f x ≠ 0) : Continuous fun x ↦ mk w (f x) (hf₀ x) :=
@@ -218,9 +226,9 @@ theorem continuous_lift {β : Type*} [TopologicalSpace β] {f : {z : ι → K //
 
 open scoped LinearAlgebra.Projectivization
 
-/-- **Unit weights give projective space.** For unit weights the weighted scaling is the scalar
-action, so the weighted projective space is homeomorphic to the projective space `ℙ K (ι → K)` by
-`[z] ↦ [z]`. -/
+/-- *Unit weights give projective space.* For unit weights the weighted scaling is the scalar
+action, so the weighted projective space is homeomorphic to the projective space {lean}`ℙ K (ι → K)`
+by $`[z] \mapsto [z]`. -/
 def homeomorphProjectivization (hw : ∀ i, w i = 1) :
     WeightedProjectiveSpace K w ≃ₜ ℙ K (ι → K) where
   toFun := lift w (Projectivization.mk' K) fun c z ↦ by

@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Topology.Constructions.DoubleAlong.Basic
 public import TauCeti.Topology.Compactification.OnePoint.UnitCircleInversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double of the closed disc is the Riemann sphere
 
 The closed unit disc doubled along its boundary circle is homeomorphic to the Riemann sphere
-`OnePoint ℂ`. The first sheet is sent identically to the closed unit disc, and the second sheet is
-sent to the closed exterior by the inversion in the unit circle `w ↦ (conj w)⁻¹`, with `0 ↦ ∞`.
-Under this homeomorphism the sheet exchange of the double becomes the inversion in the unit
-circle, an orientation-reversing involution of the sphere whose fixed set is the unit circle, the
-image of the boundary.
+{lean}`OnePoint ℂ`. The first sheet is sent identically to the closed unit disc, and the second
+sheet is sent to the closed exterior by the inversion in the unit circle
+$`w \mapsto (\operatorname{conj}(w))^{-1}`, with $`0 \mapsto \infty`. Under this homeomorphism the
+sheet exchange of the double becomes the inversion in the unit circle, an orientation-reversing
+involution of the sphere whose fixed set is the unit circle, the image of the boundary.
 
-Gluing the two sheets along the boundary by `z ↦ -conj z` instead of the identity is the same as
-reparametrizing the second sheet of `DoubleAlong` by that map; the resulting sheet exchange is a
-homeomorphism fixing only the two boundary points `I` and `-I`, not the whole boundary circle.
+Gluing the two sheets along the boundary by $`z \mapsto -\operatorname{conj}(z)` instead of the
+identity is the same as reparametrizing the second sheet of
+{name (full := TauCeti.DoubleAlong)}`DoubleAlong` by that map; the resulting sheet exchange is a
+homeomorphism fixing only the two boundary points $`I` and $`-I`, not the whole boundary circle.
 
-This identifies the topological Schottky double of the closed disc. The analytic atlas on the
-double is not constructed here, so neither is the antiholomorphy of the sheet exchange, nor the
-statement that gluing the boundary charts by `z ↦ -conj z` fails to match the complex structures
-of the two sheets.
+This identifies the topological Schottky double of the closed disc. The analytic atlas on the double
+is not constructed here, so neither is the antiholomorphy of the sheet exchange, nor the statement
+that gluing the boundary charts by $`z \mapsto -\operatorname{conj}(z)` fails to match the complex
+structures of the two sheets.
 
 ## Main declarations
 
-* `TauCeti.DoubleAlong.discDoubleHomeomorph`: the doubled closed disc is `OnePoint ℂ`.
-* `TauCeti.DoubleAlong.discDoubleHomeomorph_swap`: the sheet exchange is the inversion
-  `OnePoint.unitCircleInversion`.
-* `TauCeti.DoubleAlong.discDoubleHomeomorph_image_fixed_eq_sphere`: the fixed set is the unit
-  circle.
-* `TauCeti.DoubleAlong.discNegConjSwap`: the sheet exchange for the gluing by `z ↦ -conj z`,
-  whose fixed set is `{I, -I}` (`TauCeti.DoubleAlong.discNegConjSwap_fixed`).
+* {forward}`TauCeti.DoubleAlong.discDoubleHomeomorph`: the doubled closed disc is
+  {lean}`OnePoint ℂ`.
+* {forward}`TauCeti.DoubleAlong.discDoubleHomeomorph_swap`: the sheet exchange is the inversion
+  {name}`OnePoint.unitCircleInversion`.
+* {forward}`TauCeti.DoubleAlong.discDoubleHomeomorph_image_fixed_eq_sphere`: the fixed set is the
+  unit circle.
+* {forward}`TauCeti.DoubleAlong.discNegConjSwap`: the sheet exchange for the gluing by
+  $`z \mapsto -\operatorname{conj}(z)`, whose fixed set is $`\{I, -I\}`
+  ({forward}`TauCeti.DoubleAlong.discNegConjSwap_fixed`).
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, the double of a
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, the double of a
   bordered Riemann surface.
 -/
 
@@ -121,8 +127,9 @@ private theorem discDoubleMap_surjective : Surjective discDoubleMap := by
 private theorem discDoubleMap_bijective : Bijective discDoubleMap :=
   ⟨discDoubleMap_injective, discDoubleMap_surjective⟩
 
-/-- The doubled closed unit disc is the Riemann sphere: the first sheet is the closed unit disc
-and the second sheet is its image `w ↦ (conj w)⁻¹` under the inversion in the unit circle. -/
+/-- The doubled closed unit disc is the Riemann sphere: the first sheet is the closed unit disc and
+the second sheet is its image $`w \mapsto (\operatorname{conj}(w))^{-1}` under the inversion in the
+unit circle. -/
 noncomputable def discDoubleHomeomorph : DoubleAlong discBoundary ≃ₜ OnePoint ℂ :=
   IsHomeomorph.homeomorph discDoubleMap
     (isHomeomorph_iff_continuous_bijective.2 ⟨discDoubleMap.continuous, discDoubleMap_bijective⟩)
@@ -171,9 +178,10 @@ theorem discDoubleHomeomorph_image_fixed_eq_unitCircleInversion_fixed :
   simp only [mem_image, mem_sphere_zero_iff_norm, mem_ofPred_eq,
     unitCircleInversion_eq_self_iff]
 
-/-! ### Gluing the sheets by `z ↦ -conj z` -/
+/-! ### Gluing the sheets by $`z \mapsto -\operatorname{conj}(z)` -/
 
-/-- The reflection `z ↦ -conj z` of the closed unit disc in the imaginary axis. -/
+/-- The reflection $`z \mapsto -\operatorname{conj}(z)` of the closed unit disc in the imaginary
+axis. -/
 def discNegConj (z : closedBall (0 : ℂ) 1) : closedBall (0 : ℂ) 1 :=
   ⟨-conj (z : ℂ), mem_closedBall_zero_iff.2 (by rw [norm_neg, norm_conj]; exact norm_le_one z)⟩
 
@@ -193,7 +201,7 @@ theorem discNegConj_mem_discBoundary {z : closedBall (0 : ℂ) 1} (hz : z ∈ di
   rw [mem_discBoundary, coe_discNegConj, norm_neg, norm_conj]
   exact hz
 
-/-- The continuous map underlying `discNegConjSwap`. -/
+/-- The continuous map underlying {forward}`discNegConjSwap`. -/
 private noncomputable def discNegConjSwapMap :
     C(DoubleAlong discBoundary, DoubleAlong discBoundary) :=
   desc discBoundary ((inr _).comp ⟨discNegConj, continuous_discNegConj⟩)
@@ -213,11 +221,13 @@ private theorem discNegConjSwapMap_involutive : Involutive discNegConjSwapMap :=
   | hl z => simp [discNegConjSwapMap_inl, discNegConjSwapMap_inr]
   | hr z => simp [discNegConjSwapMap_inl, discNegConjSwapMap_inr]
 
-/-- The sheet exchange for the double glued along the boundary by `z ↦ -conj z` instead of the
-identity. Reparametrizing the second sheet of that double by `z ↦ -conj z` identifies it with
-`DoubleAlong discBoundary`, and its sheet exchange becomes `inl z ↦ inr (-conj z)` and
-`inr z ↦ inl (-conj z)`. This is only the topological sheet exchange: no complex structure on the
-double is involved. -/
+/-- The sheet exchange for the double glued along the boundary by
+$`z \mapsto -\operatorname{conj}(z)` instead of the identity. Reparametrizing the second sheet of
+that double by $`z \mapsto -\operatorname{conj}(z)` identifies it with
+{lean}`DoubleAlong discBoundary`, and its sheet exchange becomes
+$`\operatorname{inl}(z) \mapsto \operatorname{inr}(-\operatorname{conj}(z))` and
+$`\operatorname{inr}(z) \mapsto \operatorname{inl}(-\operatorname{conj}(z))`. This is only the
+topological sheet exchange: no complex structure on the double is involved. -/
 noncomputable def discNegConjSwap : DoubleAlong discBoundary ≃ₜ DoubleAlong discBoundary where
   toFun := discNegConjSwapMap
   invFun := discNegConjSwapMap
@@ -236,7 +246,7 @@ theorem discNegConjSwap_inr (z : closedBall (0 : ℂ) 1) :
     discNegConjSwap (inr _ z) = inl _ (discNegConj z) :=
   discNegConjSwapMap_inr z
 
-/-- The sheet exchange for the gluing by `z ↦ -conj z` is an involution. -/
+/-- The sheet exchange for the gluing by $`z \mapsto -\operatorname{conj}(z)` is an involution. -/
 @[simp]
 theorem discNegConjSwap_discNegConjSwap (p : DoubleAlong discBoundary) :
     discNegConjSwap (discNegConjSwap p) = p :=
@@ -247,7 +257,7 @@ theorem discNegConjSwap_symm : discNegConjSwap.symm = discNegConjSwap := by
   ext p
   rw [Homeomorph.symm_apply_eq, discNegConjSwap_discNegConjSwap]
 
-/-- The boundary points fixed by `z ↦ -conj z` are `I` and `-I`. -/
+/-- The boundary points fixed by $`z \mapsto -\operatorname{conj}(z)` are {name}`I` and $`-I`. -/
 private theorem discNegConj_eq_self_and_mem_iff (z : closedBall (0 : ℂ) 1) :
     (discNegConj z = z ∧ discNegConj z ∈ discBoundary) ↔ (z : ℂ) = I ∨ (z : ℂ) = -I := by
   rw [Subtype.ext_iff, mem_discBoundary, coe_discNegConj, norm_neg, norm_conj]
@@ -268,9 +278,10 @@ private theorem discNegConj_eq_self_and_mem_iff (z : closedBall (0 : ℂ) 1) :
       rw [hw, h, ofReal_neg, ofReal_one, neg_one_mul]
   · rintro (rfl | rfl) <;> simp
 
-/-- The gluing by `z ↦ -conj z` gives a sheet exchange fixing only the two boundary points `I`
-and `-I`, unlike the identity gluing, whose sheet exchange fixes the whole boundary circle. This
-is a topological statement about fixed sets; it does not concern complex structures. -/
+/-- The gluing by $`z \mapsto -\operatorname{conj}(z)` gives a sheet exchange fixing only the two
+boundary points {name}`I` and $`-I`, unlike the identity gluing, whose sheet exchange fixes the
+whole boundary circle. This is a topological statement about fixed sets; it does not concern complex
+structures. -/
 theorem discNegConjSwap_fixed :
     {p | discNegConjSwap p = p} =
       inl discBoundary '' {z | (z : ℂ) = I ∨ (z : ℂ) = -I} := by

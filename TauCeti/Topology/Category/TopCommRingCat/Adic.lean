@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.Category.TopCommRingCat
 public import TauCeti.RingTheory.AdicRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of complete separated adic rings of finite ideal type
 
-We define the object property `TopCommRingCat.isAdicRing` cutting out complete separated
-adic rings of finite ideal type inside `TopCommRingCat`, together with its defining equivalence
-`TopCommRingCat.isAdicRing_iff` and the `TauCeti.IsAdicRing` instance on objects of the
-full subcategory `isAdicRing.FullSubcategory`.
+We define the object property {forward}`TopCommRingCat.isAdicRing` cutting out complete separated
+adic rings of finite ideal type inside {name}`TopCommRingCat`, together with its defining
+equivalence {forward}`TopCommRingCat.isAdicRing_iff` and the {name}`TauCeti.IsAdicRing` instance on
+objects of the full subcategory {forward_lean (ns := TopCommRingCat)}`isAdicRing.FullSubcategory`.
 -/
 
 public section
@@ -25,10 +28,12 @@ open CategoryTheory TauCeti
 
 namespace TopCommRingCat
 
-/-- The property of a `TopCommRingCat` being a complete separated adic ring of finite ideal type. -/
+/-- The property of a {name}`TopCommRingCat` being a complete separated adic ring of finite ideal
+type. -/
 def isAdicRing : ObjectProperty TopCommRingCat.{u} := fun R ↦ IsAdicRing R
 
-/-- A `TopCommRingCat` satisfies `isAdicRing` iff it carries an `IsAdicRing` instance. -/
+/-- A {name}`TopCommRingCat` satisfies {name}`isAdicRing` iff it carries an {name}`IsAdicRing`
+instance. -/
 @[simp]
 theorem isAdicRing_iff (R : TopCommRingCat.{u}) : isAdicRing R ↔ IsAdicRing R := Iff.rfl
 

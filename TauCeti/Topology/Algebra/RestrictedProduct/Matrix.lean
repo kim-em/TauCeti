@@ -9,23 +9,27 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Topology.Algebra.RestrictedProduct.Box
 public import TauCeti.Topology.Algebra.RestrictedProduct.Pi
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over a restricted product
 
 An invertible matrix over a restricted product acts factorwise on column vectors and preserves
-integral vectors at almost every factor. Under `TauCeti.addPiRestrictedProduct`, its translate
+integral vectors at almost every factor. Under {name}`TauCeti.addPiRestrictedProduct`, its translate
 of the integral vectors is the coordinate box of the local translates. These identities connect
 matrix actions over a restricted product to their local actions, for example when computing
 Haar measure scaling on adelic vectors.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.eventually_map_evalRingHom_smul_univ_pi_eq_self`: almost every factor
-  preserves integral vectors.
-* `Matrix.GeneralLinearGroup.smul_apply_apply_restrictedProduct`: the action is computed factorwise.
-* `Matrix.GeneralLinearGroup.preimage_addPiRestrictedProduct_symm_smul_univ_pi_box`: the translate
-  of the integral vectors corresponds to the box of local translates.
+* {forward}`Matrix.GeneralLinearGroup.eventually_map_evalRingHom_smul_univ_pi_eq_self`: almost every
+  factor preserves integral vectors.
+* {forward}`Matrix.GeneralLinearGroup.smul_apply_apply_restrictedProduct`: the action is computed
+  factorwise.
+* {forward}`Matrix.GeneralLinearGroup.preimage_addPiRestrictedProduct_symm_smul_univ_pi_box`: the
+  translate of the integral vectors corresponds to the box of local translates.
 -/
 
 public section
@@ -39,10 +43,10 @@ variable {P ι : Type*} {R : P → Type*} {S : P → Type*} [∀ v, CommRing (R 
 
 namespace Matrix.GeneralLinearGroup
 
-/-- **Almost every factor of an invertible matrix is integral.** An invertible matrix `g` over a
-restricted product `Πʳ v, [R v, O v]_[𝓕]` has, at `𝓕`-almost every factor `v`, entries and inverse
-entries in `O v`, so its image under the evaluation at `v` maps the integral vectors `O vᶥ` onto
-themselves. -/
+/-- *Almost every factor of an invertible matrix is integral.* An invertible matrix {lean}`g` over a
+restricted product {lean}`Πʳ v, [R v, O v]_[𝓕]` has, at {lean}`𝓕`-almost every factor $`v`, entries
+and inverse entries in $`O(v)`, so its image under the evaluation at $`v` maps the integral vectors
+$`O(v)^\iota` onto themselves. -/
 theorem eventually_map_evalRingHom_smul_univ_pi_eq_self {𝓕 : Filter P}
     (g : GL ι (Πʳ v, [R v, O v]_[𝓕])) :
     ∀ᶠ v in 𝓕, GeneralLinearGroup.map (evalRingHom R v) g •
@@ -68,8 +72,9 @@ theorem eventually_map_evalRingHom_smul_univ_pi_eq_self {𝓕 : Filter P}
   simp only [mem_univ_pi, SetLike.mem_coe, ← hA]
   exact forall_mulVec_mem_iff hg
 
-/-- The coordinate at `v` of the action of an invertible matrix `g` over a restricted product is
-the action of its image `g_v` under the evaluation at `v` on the coordinates at `v`. -/
+/-- The coordinate at {lean}`v` of the action of an invertible matrix {lean}`g` over a restricted
+product is the action of its image $`g_v` under the evaluation at {lean}`v` on the coordinates at
+{lean}`v`. -/
 @[simp]
 theorem smul_apply_apply_restrictedProduct {𝓕 : Filter P} (g : GL ι (Πʳ v, [R v, O v]_[𝓕]))
     (x : ι → Πʳ v, [R v, O v]_[𝓕]) (j : ι) (v : P) :
@@ -79,8 +84,9 @@ theorem smul_apply_apply_restrictedProduct {𝓕 : Filter P} (g : GL ι (Πʳ v,
   simpa only [Function.comp_def, evalRingHom_apply] using
     RingHom.map_mulVec (evalRingHom R v) (g : Matrix ι ι (Πʳ v, [R v, O v]_[𝓕])) x j
 
-/-- Under the swap of coordinates `TauCeti.addPiRestrictedProduct`, the translate by an invertible
-matrix `g` of the integral vectors `(box O)ᶥ` is the coordinate box with factors `g_v • O vᶥ`. -/
+/-- Under the swap of coordinates {name}`TauCeti.addPiRestrictedProduct`, the translate by an
+invertible matrix {lean}`g` of the integral vectors $`(\operatorname{box} O)^\iota` is the
+coordinate box with factors $`g_v \cdot O(v)^\iota`. -/
 theorem preimage_addPiRestrictedProduct_symm_smul_univ_pi_box {𝓕 : Filter P}
     (g : GL ι (Πʳ v, [R v, O v]_[𝓕])) :
     (addPiRestrictedProduct (n := ι) (𝓕 := 𝓕) (fun _ ↦ O)).symm ⁻¹'

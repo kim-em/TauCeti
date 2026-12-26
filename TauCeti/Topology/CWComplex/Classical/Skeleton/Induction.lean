@@ -9,40 +9,45 @@ public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import TauCeti.Topology.CWComplex.Classical.OpenCells
 public import TauCeti.Topology.CWComplex.Classical.Quotient
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skeletal induction for relative CW complexes
 
-Continuous maps out of a relative CW complex `C`, and more generally out of `Z × C` for a locally
-compact space `Z`, can be built one skeleton at a time.
+Continuous maps out of a relative CW complex $`C`, and more generally out of $`Z \times C` for a
+locally compact space $`Z`, can be built one skeleton at a time.
 
-* Passing from `skeletonLT C n` to `skeletonLT C (n + 1)` means extending over the closed
-  `n`-cells.  A map on `Z × skeletonLT C n`, together with one map on `Z × closedBall 0 1` for each
-  `n`-cell that agrees with it on `Z × sphere 0 1` through the characteristic map, glues to a
-  continuous map on `Z × skeletonLT C (n + 1)`.
-* Maps on `Z × skeletonLT C (k + j)` for all `j : ℕ`, each restricting to the previous one, glue
-  to a continuous map on `Z × C`.
+* Passing from $`\operatorname{skeletonLT}(C, n)` to $`\operatorname{skeletonLT}(C, n + 1)` means
+  extending over the closed $`n`-cells. A map on $`Z \times \operatorname{skeletonLT}(C, n)`,
+  together with one map on $`Z \times \operatorname{closedBall}(0, 1)` for each $`n`-cell that
+  agrees with it on $`Z \times \operatorname{sphere}(0, 1)` through the characteristic map, glues to
+  a continuous map on $`Z \times \operatorname{skeletonLT}(C, n + 1)`.
+* Maps on $`Z \times \operatorname{skeletonLT}(C, k + j)` for all $`j : \mathbb{N}`, each
+  restricting to the previous one, glue to a continuous map on $`Z \times C`.
 
 In both cases continuity of the glued map is the weak-topology axiom of the complex, in the form
-`TauCeti.continuous_prod_complex_iff`.  Taking `Z = I` builds homotopies, as in the proof that
-relative CW inclusions have the homotopy extension property; taking `Z` to be a point builds
-maps, as in the extension lemma for maps into a space whose spheres are null-homotopic.
+{name}`TauCeti.continuous_prod_complex_iff`. Taking $`Z = I` builds homotopies, as in the proof that
+relative CW inclusions have the homotopy extension property; taking $`Z` to be a point builds maps,
+as in the extension lemma for maps into a space whose spheres are null-homotopic.
 
 ## Main results
 
-* `TauCeti.exists_continuousMap_prod_skeletonLT_succ`: extension over the closed `n`-cells, from
-  `Z × skeletonLT C n` to `Z × skeletonLT C (n + 1)`.
-* `TauCeti.exists_continuousMap_closedCell_comp_map`: a map on the closed ball compatible on its
-  boundary with a map on `skeletonLT C n` descends to the closed `n`-cell.
-* `TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`: a compatible family of maps on the
-  products of `Z` with the skeleta from the `k`-th one on glues to a map on `Z × C`.
+* {forward}`TauCeti.exists_continuousMap_prod_skeletonLT_succ`: extension over the closed
+  $`n`-cells, from $`Z \times \operatorname{skeletonLT}(C, n)` to
+  $`Z \times \operatorname{skeletonLT}(C, n + 1)`.
+* {forward}`TauCeti.exists_continuousMap_closedCell_comp_map`: a map on the closed ball compatible
+  on its boundary with a map on $`\operatorname{skeletonLT}(C, n)` descends to the closed $`n`-cell.
+* {forward}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`: a compatible family of maps on
+  the products of $`Z` with the skeleta from the $`k`-th one on glues to a map on $`Z \times C`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, Proposition 0.16, and Section 4.1, Lemma 4.7, where maps and homotopies are extended
   over a CW complex cell by cell and skeleton by skeleton.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter II.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter II.
 -/
 
 public section
@@ -62,9 +67,10 @@ section Step
 
 variable {n : ℕ}
 
-/-- The extension of a map `G` given on `Z × skeletonLT C n` over `Z × skeletonLT C (n + 1)`,
-built from maps `K j` on the products of `Z` with the closed `n`-cells: on an open `n`-cell it is
-read off `K j` through the inverse of the characteristic map, and elsewhere it is `G`. -/
+/-- The extension of a map {lean}`G` given on {lean}`Z × skeletonLT C n` over
+{lean}`Z × skeletonLT C (n + 1)`, built from maps $`K(j)` on the products of {lean}`Z` with the
+closed {lean}`n`-cells: on an open {lean}`n`-cell it is read off $`K(j)` through the inverse of the
+characteristic map, and elsewhere it is {lean}`G`. -/
 private def extendOverCells (G : C(Z × (skeletonLT C n : Set X), Y))
     (K : cell C n → C(Z × closedBall (0 : Fin n → ℝ) 1, Y))
     (p : Z × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) : Y :=
@@ -113,10 +119,11 @@ private lemma extendOverCells_map
 variable [LocallyCompactSpace Z]
 
 variable (G K) in
-/-- **Extension over the closed `n`-cells.**  A map `G` on `Z × skeletonLT C n` and maps `K j` on
-`Z × closedBall 0 1`, one for each `n`-cell `j`, that agree with `G` on `Z × sphere 0 1` through
-the characteristic map of `j`, glue to a continuous map on `Z × skeletonLT C (n + 1)` that
-restricts to `G` and, through each characteristic map, to `K j`. -/
+/-- *Extension over the closed {lean}`n`-cells.* A map {lean}`G` on {lean}`Z × skeletonLT C n` and
+maps $`K(j)` on {lean}`Z × closedBall 0 1`, one for each {lean}`n`-cell $`j`, that agree with
+{lean}`G` on {lean}`Z × sphere 0 1` through the characteristic map of $`j`, glue to a continuous map
+on {lean}`Z × skeletonLT C (n + 1)` that restricts to {lean}`G` and, through each characteristic
+map, to $`K(j)`. -/
 theorem exists_continuousMap_prod_skeletonLT_succ
     (hK : ∀ j z (y : closedBall (0 : Fin n → ℝ) 1) (hy : (y : Fin n → ℝ) ∈ sphere 0 1),
       K j (z, y) = G (z, ⟨map n j y, cellFrontier_subset_skeletonLT n j ⟨y, hy, rfl⟩⟩)) :
@@ -153,9 +160,10 @@ end Step
 
 section Descent
 
-/-- **Descent to a closed cell.**  A map `ψ` on the closed ball that agrees on the boundary sphere,
-through the characteristic map of an `n`-cell `j`, with a map `f` on `skeletonLT C n`, descends
-along the characteristic map to a continuous map on the closed cell of `j`. -/
+/-- *Descent to a closed cell.* A map {lean}`ψ` on the closed ball that agrees on the boundary
+sphere, through the characteristic map of an {lean}`n`-cell {lean}`j`, with a map {lean}`f` on
+{lean}`skeletonLT C n`, descends along the characteristic map to a continuous map on the closed cell
+of {lean}`j`. -/
 theorem exists_continuousMap_closedCell_comp_map {n : ℕ} (j : cell C n)
     (ψ : C(Fin n → ℝ, Y)) (f : C((skeletonLT C n : Set X), Y))
     (hψ : ∀ y (hy : y ∈ sphere (0 : Fin n → ℝ) 1),
@@ -205,8 +213,9 @@ private lemma apply_of_le
   | succ j' h ih => rw [hF j' z x (skeletonLT_add_subset_add h hx), ih]
 
 variable (F) in
-/-- The map on `Z × C` glued from a family of maps on the products of `Z` with the skeleta: at a
-point of `C` it is the value of the map on any skeleton containing that point. -/
+/-- The map on $`Z \times C` glued from a family of maps on the products of {lean}`Z` with the
+skeleta: at a point of {lean}`C` it is the value of the map on any skeleton containing that point.
+-/
 private def glued (p : Z × C) : Y :=
   F (exists_mem_skeletonLT_add k p.2.property).choose
     (p.1, ⟨p.2, (exists_mem_skeletonLT_add k p.2.property).choose_spec⟩)
@@ -222,9 +231,9 @@ private lemma glued_apply
   · exact apply_of_le hF h z hx
 
 variable (F) in
-/-- **Gluing over the skeleta.**  Maps `F j` on `Z × skeletonLT C (k + j)` for all `j : ℕ`, each
-restricting to the previous one, glue to a continuous map on `Z × C` that restricts to every
-`F j`. -/
+/-- *Gluing over the skeleta.* Maps $`F(j)` on $`Z \times \operatorname{skeletonLT}(C, k + j)` for
+all $`j : \mathbb{N}`, each restricting to the previous one, glue to a continuous map on
+$`Z \times C` that restricts to every $`F(j)`. -/
 theorem exists_continuousMap_prod_complex_of_skeletonLT [LocallyCompactSpace Z]
     (hF : ∀ j z (x : X) (hx : x ∈ (skeletonLT C ((k + j : ℕ) : ℕ∞) : Set X)),
       F (j + 1) (z, ⟨x, skeletonLT_mono (by exact_mod_cast (k + j).le_succ) hx⟩) =

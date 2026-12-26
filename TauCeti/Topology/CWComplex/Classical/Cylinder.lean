@@ -10,54 +10,68 @@ public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.Topology.MetricSpace.Isometry.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cylinder on a relative CW complex
 
-For a relative CW complex `(C, D)` in a Hausdorff space `X`, the cylinder `C × I` in `X × I` is a
-CW complex relative to `C × {0, 1} ∪ D × I` (`TauCeti.relCWComplexCylinder`). Its `(n + 1)`-cells
-are the products of the `n`-cells of `(C, D)` with the open interval `(0, 1)`, and it has no
-`0`-cells (`TauCeti.cellCylinderEquiv`). The characteristic map of the cylinder on an `n`-cell
-keeps the `n` coordinates of the cell first and puts the interval coordinate last, sending
-`x : Fin (n + 1) → ℝ` to `(φ (Fin.init x), projIcc 0 1 _ ((x (Fin.last n) + 1) / 2))` for the
-characteristic map `φ` of the cell; on the closed unit ball the interval coordinate is just
-`(x (Fin.last n) + 1) / 2`. The base contains the two ends `C × {0}` and `C × {1}`, the images of
-the inclusions `x ↦ (x, 0)` and `x ↦ (x, 1)`.
+For a relative CW complex $`(C, D)` in a Hausdorff space $`X`, the cylinder $`C \times I` in
+$`X \times I` is a CW complex relative to $`C \times \{0, 1\} \cup D \times I`
+({forward}`TauCeti.relCWComplexCylinder`). Its $`(n + 1)`-cells are the products of the $`n`-cells
+of $`(C, D)` with the open interval $`(0, 1)`, and it has no $`0`-cells
+({forward}`TauCeti.cellCylinderEquiv`). The characteristic map of the cylinder on an $`n`-cell keeps
+the $`n` coordinates of the cell first and puts the interval coordinate last, sending
+$`x : \operatorname{Fin}(n + 1) \to \mathbb{R}` to
+$`(\varphi(\operatorname{init}(x)), \operatorname{projIcc}(0, 1, (x_n + 1) / 2))` for the
+characteristic map $`\varphi` of the cell, where $`x_n` is the last coordinate, {name}`Fin.init`
+drops it and {name}`Set.projIcc` projects onto $`[0, 1]`; on the closed unit ball the interval
+coordinate is just $`(x_n + 1) / 2`. The base contains the two ends $`C \times \{0\}` and
+$`C \times \{1\}`, the images of the inclusions
+$`x \mapsto (x, 0)` and $`x \mapsto (x, 1)`.
 
-A homotopy of maps out of `C` is a map out of `C × I`, and a homotopy relative to `D` between two
-given maps is a map out of `C × I` prescribed on `C × {0, 1} ∪ D × I`. So this relative structure is
-what lets cell-by-cell arguments (homotopy extension, compression into a subspace) apply to
-homotopies themselves; for instance, the injectivity half of Hatcher, Proposition 4.22 (a weak
-homotopy equivalence `f : Y → Z` induces injections `[K, Y] → [K, Z]` for CW complexes `K`)
-compresses a homotopy defined on `C × I` relative to its two ends.
+A homotopy of maps out of $`C` is a map out of $`C \times I`, and a homotopy relative to $`D`
+between two given maps is a map out of $`C \times I` prescribed on
+$`C \times \{0, 1\} \cup D \times I`. So this relative structure is what lets cell-by-cell arguments
+(homotopy extension, compression into a subspace) apply to homotopies themselves; for instance, the
+injectivity half of Hatcher, Proposition 4.22 (a weak homotopy equivalence $`f : Y \to Z` induces
+injections $`[K, Y] \to [K, Z]` for CW complexes $`K`) compresses a homotopy defined on
+$`C \times I` relative to its two ends.
 
-The only point that is not formal is the weak topology. Since `I` is compact, the cylinder has
-the weak topology of the closed cells `closedCell n j × I` and of the base: this holds for the
-product of a relative CW complex with any compact regular space
-(`Topology.RelCWComplex.closed_prod`), because the projection `X × Y → X` is then a closed map.
+The only point that is not formal is the weak topology. Since $`I` is compact, the cylinder has the
+weak topology of the closed cells $`\operatorname{closedCell}(n, j) \times I` and of the base: this
+holds for the product of a relative CW complex with any compact regular space
+({forward}`Topology.RelCWComplex.closed_prod`), because the projection $`X \times Y \to X` is then a
+closed map.
 
 ## Main declarations
 
-* `Topology.RelCWComplex.closed_prod`: the product of a relative CW complex with a compact regular
-  space has the weak topology of the products of its closed cells and of its base.
-* `TauCeti.relCWComplexCylinder`: the relative CW structure on `C ×ˢ univ` in `X × I`, relative to
-  `C ×ˢ {0, 1} ∪ D ×ˢ univ`.
-* `TauCeti.cellCylinderEquiv`: its `(n + 1)`-cells are the `n`-cells of `C`; it has no `0`-cells
-  (`TauCeti.isEmpty_cell_relCWComplexCylinder_zero`). Its characteristic maps, open cells,
-  closed cells and cell frontiers are described by `TauCeti.map_relCWComplexCylinder_apply`,
-  `TauCeti.openCell_relCWComplexCylinder`, `TauCeti.closedCell_relCWComplexCylinder` and
-  `TauCeti.cellFrontier_relCWComplexCylinder`.
+* {forward}`Topology.RelCWComplex.closed_prod`: the product of a relative CW complex with a compact
+  regular space has the weak topology of the products of its closed cells and of its base.
+* {forward}`TauCeti.relCWComplexCylinder`: the relative CW structure on
+  $`C \times \operatorname{univ}` in $`X \times I`, relative to
+  {forward_lean (ns := Set)}`C ×ˢ {0, 1} ∪ D ×ˢ univ`.
+* {forward}`TauCeti.cellCylinderEquiv`: its $`(n + 1)`-cells are the $`n`-cells of $`C`; it has no
+  $`0`-cells ({forward}`TauCeti.isEmpty_cell_relCWComplexCylinder_zero`). Its characteristic maps,
+  open cells, closed cells and cell frontiers are described by
+  {forward}`TauCeti.map_relCWComplexCylinder_apply`,
+  {forward}`TauCeti.openCell_relCWComplexCylinder`,
+  {forward}`TauCeti.closedCell_relCWComplexCylinder` and
+  {forward}`TauCeti.cellFrontier_relCWComplexCylinder`.
 
 ## Implementation notes
 
-The construction adapts that of the finite product `TauCeti.cwComplexProd`
-(`TauCeti/Topology/CWComplex/Classical/Product.lean`): the characteristic map of a cell of the
-cylinder is the product of the characteristic map of a cell of `C` with that of the interval,
-precomposed with the sup-norm isometry `Fin.initLastIsometry` splitting off the last coordinate.
+The construction adapts that of the finite product
+{name (scope := "TauCeti.Topology.CWComplex.Classical.Product")}`TauCeti.cwComplexProd`
+({module -checked}`TauCeti.Topology.CWComplex.Classical.Product`): the characteristic map of a cell
+of the cylinder is the product of the characteristic map of a cell of $`C` with that of the
+interval, precomposed with the sup-norm isometry {name}`Fin.initLastIsometry` splitting off the last
+coordinate.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 (products of CW complexes) and Section 4.1 (Proposition 4.22); Appendix,
   Theorem A.6, for the topology of products of CW complexes.
 -/
@@ -75,9 +89,10 @@ namespace Topology.RelCWComplex
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {Y : Type*} [TopologicalSpace Y]
   [CompactSpace Y] [RegularSpace Y]
 
-/-- **The product of a relative CW complex with a compact regular space has the weak topology**:
-a subset `A` of `C ×ˢ univ` in `X × Y` is closed if and only if its intersections with the products
-`closedCell n j ×ˢ univ` and with `D ×ˢ univ` are closed. -/
+/-- *The product of a relative CW complex with a compact regular space has the weak topology*: a
+subset {lean}`A` of {lean}`C ×ˢ univ` in $`X \times Y` is closed if and only if its intersections
+with the products $`\operatorname{closedCell}(n, j) \times \operatorname{univ}` and with
+{lean}`D ×ˢ univ` are closed. -/
 theorem closed_prod (C : Set X) {D : Set X} [RelCWComplex C D] (A : Set (X × Y))
     (hA : A ⊆ C ×ˢ univ) :
     IsClosed A ↔
@@ -125,9 +140,10 @@ end Topology.RelCWComplex
 
 namespace TauCeti
 
-/-- The characteristic map of the open interval `(0, 1)` as a `1`-cell, read on `ℝ`:
-`t ↦ projIcc 0 1 _ ((t + 1) / 2)`, which is `(t + 1) / 2` on `[-1, 1]`, carrying `[-1, 1]` onto
-`I`, `(-1, 1)` onto `(0, 1)` and `{-1, 1}` onto `{0, 1}`. -/
+/-- The characteristic map of the open interval $`(0, 1)` as a $`1`-cell, read on $`\mathbb{R}`:
+$`t \mapsto \operatorname{projIcc}(0, 1, \_, (t + 1) / 2)`, which is $`(t + 1) / 2` on $`[-1, 1]`,
+carrying $`[-1, 1]` onto $`I`, $`(-1, 1)` onto $`(0, 1)` and {lean}`({-1, 1} : Set ℝ)` onto
+{lean}`({0, 1} : Set I)`. -/
 private def intervalCellMap : PartialEquiv ℝ I where
   toFun t := projIcc 0 1 zero_le_one ((t + 1) / 2)
   invFun s := 2 * s - 1
@@ -177,8 +193,9 @@ private theorem image_sphere_intervalCellMap : intervalCellMap '' sphere 0 1 = {
 
 variable {X : Type u} [TopologicalSpace X] {C D : Set X} [RelCWComplex C D]
 
-/-- The characteristic map of the cylinder on the `n`-cell `i` of `C`: the product of the
-characteristic map of `i` with that of the interval, after splitting off the last coordinate. -/
+/-- The characteristic map of the cylinder on the {lean}`n`-cell {lean}`i` of {lean}`C`: the product
+of the characteristic map of {lean}`i` with that of the interval, after splitting off the last
+coordinate. -/
 private def cylinderCellMap {n : ℕ} (i : cell C n) : PartialEquiv (Fin (n + 1) → ℝ) (X × I) :=
   (Fin.initLastIsometry ℝ n).toEquiv.transPartialEquiv ((map n i).prod intervalCellMap)
 
@@ -214,14 +231,15 @@ private theorem source_cylinderCellMap {n : ℕ} (i : cell C n) :
     intervalCellMap_source, IsometryEquiv.coe_toEquiv, Fin.preimage_ball_prod_initLastIsometry]
 
 variable (C D) in
-/-- The cells of the cylinder on `(C, D)`: there are no `0`-cells, and the `(n + 1)`-cells are the
-`n`-cells of `C`. It is reducible so that `CylinderCell C D (n + 1)` and `cell C n` are
-identified by instance-transparency unification, as `rw` and `simp` need. -/
+/-- The cells of the cylinder on $`(C, D)`: there are no $`0`-cells, and the $`(n + 1)`-cells are
+the $`n`-cells of {lean}`C`. It is reducible so that $`\operatorname{CylinderCell}(C, D, n + 1)` and
+$`\operatorname{cell}(C, n)` are identified by instance-transparency unification, as {tactic}`rw`
+and {tactic}`simp` need. -/
 @[reducible] private def CylinderCell : ℕ → Type u
   | 0 => PEmpty
   | n + 1 => cell C n
 
-/-- The characteristic maps of the cylinder on `(C, D)`. -/
+/-- The characteristic maps of the cylinder on $`(C, D)`. -/
 private def cylinderMap : (n : ℕ) → CylinderCell C D n → PartialEquiv (Fin n → ℝ) (X × I)
   | 0, i => PEmpty.elim i
   | _ + 1, i => cylinderCellMap i
@@ -230,7 +248,8 @@ private theorem cylinderMap_succ {n : ℕ} (i : CylinderCell C D (n + 1)) :
     cylinderMap (n + 1) i = cylinderCellMap (C := C) (n := n) i :=
   (rfl)
 
-/-- A family of finite sets of cells of `C`, shifted up one dimension to cells of the cylinder. -/
+/-- A family of finite sets of cells of {lean}`C`, shifted up one dimension to cells of the
+cylinder. -/
 private def cylinderFinset (J : (n : ℕ) → Finset (cell C n)) :
     (n : ℕ) → Finset (CylinderCell C D n)
   | 0 => ∅
@@ -239,15 +258,15 @@ private def cylinderFinset (J : (n : ℕ) → Finset (cell C n)) :
 variable [T2Space X]
 
 variable (C D) in
-/-- **The cylinder on a relative CW complex.** For a relative CW complex `(C, D)` in a Hausdorff
-space `X`, the cylinder `C ×ˢ univ` in `X × I` is a CW complex relative to
-`C ×ˢ {0, 1} ∪ D ×ˢ univ`. Its `(n + 1)`-cells are the `n`-cells of `C`
-(`TauCeti.cellCylinderEquiv`), with characteristic maps
-`x ↦ (φ (Fin.init x), projIcc 0 1 _ ((x (Fin.last n) + 1) / 2))`
-(`TauCeti.map_relCWComplexCylinder_apply`), and it has no `0`-cells.
+/-- *The cylinder on a relative CW complex.* For a relative CW complex $`(C, D)` in a Hausdorff
+space {lean}`X`, the cylinder {lean}`C ×ˢ univ` in $`X \times I` is a CW complex relative to
+{lean}`C ×ˢ {0, 1} ∪ D ×ˢ univ`. Its $`(n + 1)`-cells are the $`n`-cells of {lean}`C`
+({forward}`TauCeti.cellCylinderEquiv`), with characteristic maps
+$`x \mapsto (\varphi(\operatorname{init}(x)), \operatorname{projIcc}(0, 1, (x_n + 1) / 2))`
+({forward}`TauCeti.map_relCWComplexCylinder_apply`), and it has no $`0`-cells.
 
-It is not an instance: the base of a relative CW complex is an `outParam`, and `C ×ˢ univ` carries
-other relative CW structures. -/
+It is not an instance: the base of a relative CW complex is an {name}`outParam`, and
+{lean}`C ×ˢ univ` carries other relative CW structures. -/
 @[instance_reducible]
 def relCWComplexCylinder : RelCWComplex (C ×ˢ (univ : Set I)) (C ×ˢ {0, 1} ∪ D ×ˢ univ) where
   cell := CylinderCell C D
@@ -319,13 +338,13 @@ def relCWComplexCylinder : RelCWComplex (C ×ˢ (univ : Set I)) (C ×ˢ {0, 1} �
       rw [cylinderMap_succ, image_closedBall_cylinderCellMap]
       exact ⟨hxi, mem_univ s⟩
 
-/-- The cylinder on a relative CW complex has no `0`-cells. -/
+/-- The cylinder on a relative CW complex has no $`0`-cells. -/
 instance isEmpty_cell_relCWComplexCylinder_zero :
     IsEmpty (@cell (X × I) _ (C ×ˢ univ) _ (relCWComplexCylinder C D) 0) :=
   inferInstanceAs (IsEmpty PEmpty)
 
-/-- The `(n + 1)`-cells of the cylinder on a relative CW complex `(C, D)` are the `n`-cells
-of `C`. -/
+/-- The $`(n + 1)`-cells of the cylinder on a relative CW complex $`(C, D)` are the {lean}`n`-cells
+of {lean}`C`. -/
 def cellCylinderEquiv (n : ℕ) :
     @cell (X × I) _ (C ×ˢ univ) _ (relCWComplexCylinder C D) (n + 1) ≃ cell C n :=
   Equiv.refl _
@@ -340,9 +359,9 @@ private theorem map_relCWComplexCylinder :
       cylinderCellMap (cellCylinderEquiv n i) :=
   (rfl)
 
-/-- The characteristic map of the cylinder on an `n`-cell with characteristic map `φ` is
-`x ↦ (φ (Fin.init x), projIcc 0 1 _ ((x (Fin.last n) + 1) / 2))`; on the closed unit ball its
-interval coordinate is `(x (Fin.last n) + 1) / 2`. -/
+/-- The characteristic map of the cylinder on an {lean}`n`-cell with characteristic map $`\varphi`
+is $`x \mapsto (\varphi(\operatorname{init}(x)), \operatorname{projIcc}(0, 1, (x_n + 1) / 2))`;
+on the closed unit ball its interval coordinate is {lean}`(x (Fin.last n) + 1) / 2`. -/
 @[simp]
 theorem map_relCWComplexCylinder_apply (x : Fin (n + 1) → ℝ) :
     @map (X × I) _ (C ×ˢ univ) _ (relCWComplexCylinder C D) (n + 1) i x =
@@ -351,22 +370,23 @@ theorem map_relCWComplexCylinder_apply (x : Fin (n + 1) → ℝ) :
   rw [map_relCWComplexCylinder, cylinderCellMap_apply, Fin.initLastIsometry_apply, Prod.map_apply,
     intervalCellMap_apply]
 
-/-- The open cell of the cylinder on an `n`-cell is the product of the open cell with the open
-interval `(0, 1)`. -/
+/-- The open cell of the cylinder on an {lean}`n`-cell is the product of the open cell with the open
+interval $`(0, 1)`. -/
 @[simp]
 theorem openCell_relCWComplexCylinder :
     @openCell (X × I) _ (C ×ˢ univ) _ (relCWComplexCylinder C D) (n + 1) i =
       openCell n (cellCylinderEquiv n i) ×ˢ Ioo 0 1 := by
   simp only [openCell, map_relCWComplexCylinder, image_ball_cylinderCellMap]
 
-/-- The closed cell of the cylinder on an `n`-cell is the product of the closed cell with `I`. -/
+/-- The closed cell of the cylinder on an {lean}`n`-cell is the product of the closed cell with
+$`I`. -/
 @[simp]
 theorem closedCell_relCWComplexCylinder :
     @closedCell (X × I) _ (C ×ˢ univ) _ (relCWComplexCylinder C D) (n + 1) i =
       closedCell n (cellCylinderEquiv n i) ×ˢ univ := by
   simp only [closedCell, map_relCWComplexCylinder, image_closedBall_cylinderCellMap]
 
-/-- The boundary of the cylinder on an `n`-cell is the cylinder on the boundary of the cell
+/-- The boundary of the cylinder on an {lean}`n`-cell is the cylinder on the boundary of the cell
 together with the two ends of the cylinder on the closed cell. -/
 @[simp]
 theorem cellFrontier_relCWComplexCylinder :

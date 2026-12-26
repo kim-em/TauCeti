@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Topology.Circle.AddCircle
 public import TauCeti.Topology.Circle.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of short forward secants
 
-For an injective loop `q` parametrized by `AddCircle 1`, let `S` be a continuous complex-valued
-function on pairs of points with no zeros off the diagonal near the diagonal. The directions of
-`S (q τ, q (τ + r))` have the same degree as those of `S (q τ, q (τ + d τ))` when the constant
-step `r` and continuous step `d` take values in the same sufficiently small positive interval.
-This allows one to compare secant directions under a continuous change of forward displacement,
-without choosing an ambient family of maps moving the loop.
+For an injective loop $`q` parametrized by {lean}`AddCircle (1 : ℝ)`, let $`S` be a continuous
+complex-valued function on pairs of points with no zeros off the diagonal near the diagonal. The
+directions of $`S (q \tau, q (\tau + r))` have the same degree as those of
+$`S(q(\tau), q(\tau + d(\tau)))` when the constant step $`r` and continuous step $`d` take values in
+the same sufficiently small positive interval. This allows one to compare secant directions under a
+continuous change of forward displacement, without choosing an ambient family of maps moving the
+loop.
 
 ## Main results
 
-* `ContinuousMap.degree_secant_eq`: constant and variable short forward secants have equal
+* {forward}`ContinuousMap.degree_secant_eq`: constant and variable short forward secants have equal
   degrees when their direction loops are specified pointwise by division by the norm.
 -/
 
@@ -33,9 +37,10 @@ namespace ContinuousMap
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The directions of the short forward secants `τ ↦ S (q τ, q (τ + r))` of an injective loop `q`
-have the degree of the directions of `τ ↦ S (q τ, q (τ + d τ))`, for every continuous step `d`
-with values in the same range `(0, δ)` as `r`, in which the secants are close to the diagonal. -/
+/-- The directions of the short forward secants $`\tau \mapsto S (q \tau, q (\tau + r))` of an
+injective loop {lean}`q` have the degree of the directions of {lean}`fun τ ↦ S (q τ, q (τ + d τ))`,
+for every continuous step {lean}`d` with values in the same range $`(0, \delta)` as {lean}`r`, in
+which the secants are close to the diagonal. -/
 theorem degree_secant_eq (q : C(AddCircle (1 : ℝ), X)) (hq : Injective q)
     {S : C(X × X, ℂ)} {U : Set (X × X)} (hzero : ∀ x y, (x, y) ∈ U → S (x, y) = 0 → x = y)
     {δ : ℝ} (hδ : δ ≤ 1)

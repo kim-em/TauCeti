@@ -7,37 +7,41 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total disconnectedness of discrete sets and of a universe lift
 
-A discrete set is totally disconnected, since a preconnected discrete set has at most one point.
-In a `T₁` space every finite set is discrete (`Set.Finite.isDiscrete`), which is how a finite
+A discrete set is totally disconnected, since a preconnected discrete set has at most one point. In
+a $`T_1` space every finite set is discrete ({name}`Set.Finite.isDiscrete`), which is how a finite
 ω-limit set is shown to be a single point. Likewise a continuous map from a preconnected space to a
 discrete space is constant, so it is the constant map at its limit along any nontrivial filter
-(`Continuous.eq_const_of_tendsto`). In a totally disconnected space every connected component is
-a single point, so the projection to the connected components is injective
-(`ConnectedComponents.mk_injective`).
+({forward}`Continuous.eq_const_of_tendsto`). In a totally disconnected space every connected
+component is a single point, so the projection to the connected components is injective
+({forward}`ConnectedComponents.mk_injective`).
 
-The universe lift `ULift X` of a topological space embeds into `X` via `ULift.down`
-(`Topology.IsEmbedding.uliftDown`), so it is totally disconnected when `X` is. Mathlib records the
-analogous transport for compactness (`ULift.compactSpace`) and the separation axioms; this instance
-completes the profinite instance stack on `ULift X`, which the universal properties of free
-pro-`p` groups need when a target group has to be lifted to the universe of the generating set.
+The universe lift {forward_lean}`ULift X` of a topological space embeds into $`X` via
+{name}`ULift.down` ({name}`Topology.IsEmbedding.uliftDown`), so it is totally disconnected when $`X`
+is. Mathlib records the analogous transport for compactness ({name}`ULift.compactSpace`) and the
+separation axioms; this instance completes the profinite instance stack on {forward_lean}`ULift X`,
+which the universal properties of free pro-$`p` groups need when a target group has to be lifted to
+the universe of the generating set.
 -/
 
 public section
 
 universe u v
 
-/-- **A discrete set is totally disconnected.** -/
+/-- *A discrete set is totally disconnected.* -/
 theorem IsDiscrete.isTotallyDisconnected {X : Type*} [TopologicalSpace X] {s : Set X}
     (hs : IsDiscrete s) : IsTotallyDisconnected s := fun _t hts ht ↦
   ht.isDiscrete_iff_subsingleton.1 (hs.mono hts)
 
 open Filter Topology in
-/-- **A continuous map from a preconnected space to a discrete space is constant at its limit.** If
-it tends to `x` along a nontrivial filter, then it is the constant map at `x`. -/
+/-- *A continuous map from a preconnected space to a discrete space is constant at its limit.* If
+it tends to $`x` along a nontrivial filter, then it is the constant map at $`x`. -/
 theorem Continuous.eq_const_of_tendsto {X Y : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     [TopologicalSpace Y] [DiscreteTopology Y] {f : X → Y} (hf : Continuous f) {l : Filter X}
     [l.NeBot] {y : Y} (h : Tendsto f l (𝓝 y)) : f = Function.const X y :=

@@ -7,26 +7,32 @@ module
 
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triples of topological spaces
 
-A *triple* `(X, A, B)` of topological spaces consists of subspaces `B ⊆ A ⊆ X`, recorded here as
-a pair of composable embeddings `B ⟶ A ⟶ X` in `TopCat`.  Triples carry the long exact sequence
-of a triple in relative homology, exactly as pairs carry the long exact sequence of a pair; this
-file supplies that carrier together with the three pairs `(A, B)`, `(X, B)` and `(X, A)` it
-determines and the two maps of pairs relating them.
+A _triple_ $`(X, A, B)` of topological spaces consists of subspaces $`B \subseteq A \subseteq X`,
+recorded here as a pair of composable embeddings $`B \longrightarrow A \longrightarrow X` in
+{name}`TopCat`. Triples carry the long exact sequence of a triple in relative homology, exactly as
+pairs carry the long exact sequence of a pair; this file supplies that carrier together with the
+three pairs $`(A, B)`, $`(X, B)` and $`(X, A)` it determines and the two maps of pairs relating
+them.
 
-Like `TopPair`, `TauCeti.TopTriple` is a full subcategory of a category of diagrams in `TopCat`,
-so a morphism of triples is a triple of continuous maps commuting with the two embeddings.  All
-three pair constructions are therefore functorial, and the two maps of pairs between them are
-natural.
+Like {name}`TopPair`, {forward}`TauCeti.TopTriple` is a full subcategory of a category of diagrams
+in {name}`TopCat`, so a morphism of triples is a triple of continuous maps commuting with the two
+embeddings. All three pair constructions are therefore functorial, and the two maps of pairs between
+them are natural.
 
-Nested subsets `s ⊆ t ⊆ w` of a topological space give the triple `TopTriple.ofInclusions`, whose
-three pairs are the pairs `TopPair.ofInclusion` of the three inclusions among them.
-Nested subsets `B ⊆ A` of a topological space `X` give the triple `TopTriple.ofSubset`, whose outer
-and total pairs are the pairs `TopPair.ofSubset A` and `TopPair.ofSubset B`
-(`TopTriple.ofSubsetTotalPairIso`).
+Nested subsets $`s \subseteq t \subseteq w` of a topological space give the triple
+{forward (full := TauCeti.TopTriple.ofInclusions)}`TopTriple.ofInclusions`, whose three pairs are
+the pairs {name}`TopPair.ofInclusion` of the three inclusions among them. Nested subsets
+$`B \subseteq A` of a topological space $`X` give the triple
+{forward (full := TauCeti.TopTriple.ofSubset)}`TopTriple.ofSubset`, whose outer and total pairs are
+the pairs {forward_lean}`TopPair.ofSubset A` and {forward_lean}`TopPair.ofSubset B`
+({forward (full := TauCeti.TopTriple.ofSubsetTotalPairIso)}`TopTriple.ofSubsetTotalPairIso`).
 -/
 
 @[expose] public section
@@ -37,8 +43,8 @@ universe u
 
 namespace TauCeti
 
-/-- A triple of topological spaces `B ⊆ A ⊆ X`, recorded as a pair of composable embeddings
-`B ⟶ A ⟶ X` in `TopCat`. -/
+/-- A triple of topological spaces $`B \subseteq A \subseteq X`, recorded as a pair of composable
+embeddings $`B \longrightarrow A \longrightarrow X` in {name}`TopCat`. -/
 abbrev TopTriple : Type _ :=
   ObjectProperty.FullSubcategory (fun F : ComposableArrows TopCat.{u} 2 ↦
     IsEmbedding (F.map' 0 1) ∧ IsEmbedding (F.map' 1 2))
@@ -47,22 +53,22 @@ namespace TopTriple
 
 variable (T : TopTriple.{u})
 
-/-- The ambient space `X` of a triple `(X, A, B)`. -/
+/-- The ambient space $`X` of a triple $`(X, A, B)`. -/
 abbrev fst : TopCat.{u} := T.obj.obj 2
 
-/-- The middle space `A` of a triple `(X, A, B)`. -/
+/-- The middle space $`A` of a triple $`(X, A, B)`. -/
 abbrev snd : TopCat.{u} := T.obj.obj 1
 
-/-- The smallest space `B` of a triple `(X, A, B)`. -/
+/-- The smallest space $`B` of a triple $`(X, A, B)`. -/
 abbrev thd : TopCat.{u} := T.obj.obj 0
 
-/-- The embedding `B ⟶ A` of a triple `(X, A, B)`. -/
+/-- The embedding $`B \longrightarrow A` of a triple $`(X, A, B)`. -/
 abbrev innerMap : T.thd ⟶ T.snd := T.obj.map' 0 1
 
-/-- The embedding `A ⟶ X` of a triple `(X, A, B)`. -/
+/-- The embedding $`A \longrightarrow X` of a triple $`(X, A, B)`. -/
 abbrev outerMap : T.snd ⟶ T.fst := T.obj.map' 1 2
 
-/-- The embedding `B ⟶ X` of a triple `(X, A, B)`. -/
+/-- The embedding $`B \longrightarrow X` of a triple $`(X, A, B)`. -/
 abbrev totalMap : T.thd ⟶ T.fst := T.obj.map' 0 2
 
 @[reassoc, elementwise]
@@ -77,7 +83,7 @@ lemma isEmbedding_totalMap : IsEmbedding T.totalMap := by
   rw [← T.innerMap_comp_outerMap]
   exact T.property.2.comp T.property.1
 
-/-- The image of `B` in `X` lies in the image of `A`. -/
+/-- The image of $`B` in $`X` lies in the image of $`A`. -/
 lemma range_totalMap_subset_range_outerMap : Set.range T.totalMap ⊆ Set.range T.outerMap := by
   rintro _ ⟨b, rfl⟩
   exact ⟨T.innerMap b, T.innerMap_comp_outerMap_apply b⟩
@@ -98,15 +104,16 @@ variable {B A X : TopCat.{u}} (i : B ⟶ A) (j : A ⟶ X) (hi : IsEmbedding i) (
 
 end
 
-/-- The triple `(w, t, s)` determined by nested subsets `s ⊆ t ⊆ w` of a topological space, with
-the two inclusions as its embeddings. -/
+/-- The triple $`(w, t, s)` determined by nested subsets $`s \subseteq t \subseteq w` of a
+topological space, with the two inclusions as its embeddings. -/
 abbrev ofInclusions {X : TopCat.{u}} {s t w : Set X} (hst : s ⊆ t) (htw : t ⊆ w) : TopTriple.{u} :=
   of (B := TopCat.of s) (A := TopCat.of t) (X := TopCat.of w)
     (TopCat.ofHom (ContinuousMap.inclusion hst)) (TopCat.ofHom (ContinuousMap.inclusion htw))
     (Topology.IsEmbedding.inclusion hst) (Topology.IsEmbedding.inclusion htw)
 
-/-- The triple `(X, A, B)` determined by nested subsets `B ⊆ A` of a topological space `X`, with
-the inclusion of `B` into `A` and the embedding of `A` into `X`. -/
+/-- The triple $`(X, A, B)` determined by nested subsets $`B \subseteq A` of a topological space
+{lean}`X`, with the inclusion of {lean}`B` into {lean}`A` and the embedding of {lean}`A` into
+{lean}`X`. -/
 abbrev ofSubset {X : TopCat.{u}} {A B : Set X} (h : B ⊆ A) : TopTriple.{u} :=
   of (TopCat.ofHom (ContinuousMap.inclusion h)) (TopPair.ofSubset A).map
     (Topology.IsEmbedding.inclusion h) (TopPair.ofSubset A).isEmbedding_map
@@ -123,7 +130,7 @@ abbrev homSnd (φ : T ⟶ T') : T.snd ⟶ T'.snd := φ.hom.app 1
 abbrev homThd (φ : T ⟶ T') : T.thd ⟶ T'.thd := φ.hom.app 0
 
 /-- Construct a morphism of triples from its maps on the smallest, middle and ambient spaces and
-the two commuting squares, the analogue of `TopPair.ofHom`. -/
+the two commuting squares, the analogue of {name}`TopPair.ofHom`. -/
 abbrev homMk (f₀ : T.thd ⟶ T'.thd) (f₁ : T.snd ⟶ T'.snd) (f₂ : T.fst ⟶ T'.fst)
     (w₀ : T.innerMap ≫ f₁ = f₀ ≫ T'.innerMap := by cat_disch)
     (w₁ : T.outerMap ≫ f₂ = f₁ ≫ T'.outerMap := by cat_disch) : T ⟶ T' :=
@@ -168,17 +175,17 @@ lemma hom_ext {φ ψ : T ⟶ T'} (h₂ : homFst φ = homFst ψ) : φ = ψ := by
 -- stay visible to unification; the maps of pairs below are built from identity morphisms whose
 -- source and target are the same space of two different pairs.
 
-/-- The pair `(A, B)` of a triple `(X, A, B)`. -/
+/-- The pair $`(A, B)` of a triple $`(X, A, B)`. -/
 abbrev innerPair : TopTriple.{u} ⥤ TopPair.{u} where
   obj T := { left := T.thd, right := T.snd, hom := T.innerMap, prop := T.property.1 }
   map φ := TopPair.ofHom (homSnd φ) (homThd φ) (homThd_comp_innerMap φ)
 
-/-- The pair `(X, B)` of a triple `(X, A, B)`. -/
+/-- The pair $`(X, B)` of a triple $`(X, A, B)`. -/
 abbrev totalPair : TopTriple.{u} ⥤ TopPair.{u} where
   obj T := { left := T.thd, right := T.fst, hom := T.totalMap, prop := T.isEmbedding_totalMap }
   map φ := TopPair.ofHom (homFst φ) (homThd φ) (φ.hom.naturality _).symm
 
-/-- The pair `(X, A)` of a triple `(X, A, B)`. -/
+/-- The pair $`(X, A)` of a triple $`(X, A, B)`. -/
 abbrev outerPair : TopTriple.{u} ⥤ TopPair.{u} where
   obj T := { left := T.snd, right := T.fst, hom := T.outerMap, prop := T.property.2 }
   map φ := TopPair.ofHom (homFst φ) (homSnd φ) (homSnd_comp_outerMap φ)
@@ -224,14 +231,14 @@ lemma outerPair_map_snd (φ : T ⟶ T') :
 
 -- Expose the pair maps so dependent coefficient pullback types can compute their components.
 
-/-- The map of pairs `(A, B) ⟶ (X, B)` determined by a triple `(X, A, B)`. -/
+/-- The map of pairs $`(A, B) \longrightarrow (X, B)` determined by a triple $`(X, A, B)`. -/
 def innerToTotal : innerPair.{u} ⟶ totalPair.{u} where
   app T := TopPair.ofHom T.outerMap (𝟙 _)
     ((Category.id_comp _).trans T.innerMap_comp_outerMap.symm)
   naturality _ _ φ := MorphismProperty.Arrow.Hom.ext
     ((Category.comp_id _).trans (Category.id_comp _).symm) (homSnd_comp_outerMap φ)
 
-/-- The map of pairs `(X, B) ⟶ (X, A)` determined by a triple `(X, A, B)`. -/
+/-- The map of pairs $`(X, B) \longrightarrow (X, A)` determined by a triple $`(X, A, B)`. -/
 def totalToOuter : totalPair.{u} ⟶ outerPair.{u} where
   app T := TopPair.ofHom (𝟙 _) T.innerMap
     (T.innerMap_comp_outerMap.trans (Category.comp_id _).symm)
@@ -246,8 +253,8 @@ def totalToOuter : totalPair.{u} ⟶ outerPair.{u} where
 
 @[simp] lemma totalToOuter_app_snd : TopPair.Hom.snd (totalToOuter.app T) = T.innerMap := (rfl)
 
-/-- For nested subsets `s ⊆ t ⊆ w`, the map of pairs `(w, s) ⟶ (w, t)` of the triple is induced by
-the identity of `w`. -/
+/-- For nested subsets $`s \subseteq t \subseteq w`, the map of pairs
+$`(w, s) \longrightarrow (w, t)` of the triple is induced by the identity of {lean}`w`. -/
 lemma totalToOuter_app_ofInclusions {X : TopCat.{u}} {s t w : Set X} (hst : s ⊆ t) (htw : t ⊆ w) :
     totalToOuter.app (ofInclusions hst htw) =
       TopPair.ofInclusionMap (hst.trans htw) htw (ContinuousMap.id _) fun _ hx ↦ hst hx := by
@@ -255,16 +262,16 @@ lemma totalToOuter_app_ofInclusions {X : TopCat.{u}} {s t w : Set X} (hst : s �
   · exact Subtype.ext (TopPair.ofInclusionMap_snd_apply (g := ContinuousMap.id _) _ x).symm
   · exact (TopPair.ofInclusionMap_fst_apply _ _ x).symm
 
-/-- For nested subsets `B ⊆ A` of `X`, the map of pairs `(X, B) ⟶ (X, A)` of the triple is induced
-by the identity of `X`. -/
+/-- For nested subsets $`B \subseteq A` of {lean}`X`, the map of pairs
+$`(X, B) \longrightarrow (X, A)` of the triple is induced by the identity of {lean}`X`. -/
 lemma totalToOuter_app_ofSubset {X : TopCat.{u}} {A B : Set X} (h : B ⊆ A) :
     totalToOuter.app (ofSubset h) = TopPair.ofSubsetMap (𝟙 X) fun _ hx ↦ h hx := by
   ext x : 2
   · exact Subtype.ext (TopPair.ofSubsetMap_snd_apply (𝟙 X) _ x).symm
   · exact (TopPair.ofSubsetMap_fst_apply _ _ x).symm
 
-/-- For nested subsets `B ⊆ A` of `X`, the pair `(X, B)` is isomorphic to the total pair of the
-triple `(X, A, B)`, through the identity of `X`. -/
+/-- For nested subsets $`B \subseteq A` of {lean}`X`, the pair $`(X, B)` is isomorphic to the total
+pair of the triple $`(X, A, B)`, through the identity of {lean}`X`. -/
 def ofSubsetTotalPairIso {X : TopCat.{u}} {A B : Set X} (h : B ⊆ A) :
     TopPair.ofSubset B ≅ totalPair.obj (ofSubset h) where
   hom := TopPair.ofHom (𝟙 X) (TopCat.ofHom ⟨fun q ↦ q, continuous_id⟩) rfl

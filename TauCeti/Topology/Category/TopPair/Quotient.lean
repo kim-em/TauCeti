@@ -8,14 +8,18 @@ module
 public import Mathlib.Topology.Category.TopPair
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointed quotient of a topological pair
 
-For a pair `(X, B)`, `TopPair.ordinaryPairQuotient` collapses `B` and a separately added point
-in `X ⊔ *` to one basepoint. It is the topological pushout of `X ← B → *`, so its topology
-is the quotient topology and its maps are determined by their values on `X` and the basepoint.
-In particular, when `B` is empty the result is `X` with a disjoint basepoint.
+For a pair $`(X, B)`, {forward}`TopPair.ordinaryPairQuotient` collapses $`B` and a separately added
+point in $`X \sqcup \cdot` to one basepoint. It is the topological pushout of
+$`X \leftarrow B \to \cdot`, so its topology is the quotient topology and its maps are determined by
+their values on $`X` and the basepoint. In particular, when $`B` is empty the result is $`X` with a
+disjoint basepoint.
 
 The collapse map, its fibres, the universal mapping property, and functoriality in maps of
 pairs are supplied here. These are the carrier and map interfaces used to compare relative
@@ -25,14 +29,15 @@ The construction uses Mathlib's topological pushouts and their preservation by t
 functor to types.
 
 When the ambient space is compact, so is the quotient
-(`TopPair.compactSpace_ordinaryPairQuotient`), and a map onto a Hausdorff space that collapses
-exactly the subspace, is injective off it and reaches every point except possibly the image of the
-subspace induces a homeomorphism from the quotient (`TopPair.ordinaryPairQuotientHomeomorph`).
-This is how concrete quotients, such as spheres obtained by collapsing cubes, are recognized.
+({forward}`TopPair.compactSpace_ordinaryPairQuotient`), and a map onto a Hausdorff space that
+collapses exactly the subspace, is injective off it and reaches every point except possibly the
+image of the subspace induces a homeomorphism from the quotient
+({forward}`TopPair.ordinaryPairQuotientHomeomorph`). This is how concrete quotients, such as spheres
+obtained by collapsing cubes, are recognized.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Chapter 0, quotient spaces and adjoining a basepoint.
+* A. Hatcher, _Algebraic Topology_, Chapter 0, quotient spaces and adjoining a basepoint.
 -/
 
 public section
@@ -71,7 +76,7 @@ lemma ordinaryPairQuotientπ_map (P : TopPair.{u}) (b : P.snd) :
     P.ordinaryPairQuotientπ (P.map b) = P.ordinaryPairQuotientBasepoint :=
   ConcreteCategory.congr_hom (pushout.condition (f := P.map) (g := quotientPointMap P)) b
 
-/-- **The pointed quotient is a pushout.** It is the pushout of the inclusion of the subspace and
+/-- *The pointed quotient is a pushout.* It is the pushout of the inclusion of the subspace and
 the map from the subspace to a point, with the collapse map and the basepoint as the two maps into
 it. -/
 lemma isPushout_ordinaryPairQuotient (P : TopPair.{u}) :
@@ -343,10 +348,10 @@ instance compactSpace_ordinaryPairQuotient [CompactSpace P.fst] :
 
 variable {Y : TopCat.{u}} (f : P.fst ⟶ Y) (y : Y)
 
-/-- **A map recognizing the pointed quotient is bijective.** If `f` sends exactly the subspace to
-`y`, is injective off the subspace and reaches every point other than `y`, then the map it induces
-from the pointed quotient, sending the basepoint to `y`, is bijective. When the subspace is empty,
-`y` is the point that `f` misses. -/
+/-- *A map recognizing the pointed quotient is bijective.* If {lean}`f` sends exactly the subspace
+to {lean}`y`, is injective off the subspace and reaches every point other than {lean}`y`, then the
+map it induces from the pointed quotient, sending the basepoint to {lean}`y`, is bijective. When the
+subspace is empty, {lean}`y` is the point that {lean}`f` misses. -/
 theorem ordinaryPairQuotientDesc_bijective (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
     (hinj : ∀ x x', x ∉ Set.range P.map → f x = f x' → x = x')
     (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) :
@@ -380,13 +385,13 @@ theorem ordinaryPairQuotientDesc_bijective (hy : ∀ x, f x = y ↔ x ∈ Set.ra
 
 variable [CompactSpace P.fst] [T2Space Y]
 
-/-- **Recognizing a pointed quotient.** Let `(X, B)` be a pair with `X` compact and let
-`f : X → Y` be a continuous map to a Hausdorff space which sends exactly `B` to `y`, is injective
-off `B`, and reaches every point other than `y`. Then `f` induces a homeomorphism from the
-pointed quotient `X / B` onto `Y`, sending the basepoint to `y`
-(`TopPair.ordinaryPairQuotientHomeomorph_π`,
-`TopPair.ordinaryPairQuotientHomeomorph_basepoint`). When `B` is empty, `Y` is `X` with the
-added point `y`. -/
+/-- *Recognizing a pointed quotient.* Let $`(X, B)` be a pair with $`X` compact and let
+$`f : X \to Y` be a continuous map to a Hausdorff space which sends exactly $`B` to {lean}`y`, is
+injective off $`B`, and reaches every point other than {lean}`y`. Then {lean}`f` induces a
+homeomorphism from the pointed quotient $`X / B` onto {lean}`Y`, sending the basepoint to {lean}`y`
+({forward}`TopPair.ordinaryPairQuotientHomeomorph_π`,
+{forward}`TopPair.ordinaryPairQuotientHomeomorph_basepoint`). When $`B` is empty, {lean}`Y` is $`X`
+with the added point {lean}`y`. -/
 def ordinaryPairQuotientHomeomorph (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
     (hinj : ∀ x x', x ∉ Set.range P.map → f x = f x' → x = x')
     (hsurj : ∀ z, z ≠ y → ∃ x, f x = z) :
@@ -397,7 +402,8 @@ def ordinaryPairQuotientHomeomorph (hy : ∀ x, f x = y ↔ x ∈ Set.range P.ma
 
 variable {f y}
 
-/-- The homeomorphism recognizing the pointed quotient is `f` on the image of the ambient space. -/
+/-- The homeomorphism recognizing the pointed quotient is {lean}`f` on the image of the ambient
+space. -/
 @[simp]
 lemma ordinaryPairQuotientHomeomorph_π (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
     (hinj : ∀ x x', x ∉ Set.range P.map → f x = f x' → x = x')
@@ -405,7 +411,7 @@ lemma ordinaryPairQuotientHomeomorph_π (hy : ∀ x, f x = y ↔ x ∈ Set.range
     P.ordinaryPairQuotientHomeomorph f y hy hinj hsurj (P.ordinaryPairQuotientπ x) = f x :=
   ordinaryPairQuotientπ_desc_apply _ _ _ _ x
 
-/-- The homeomorphism recognizing the pointed quotient sends the basepoint to `y`. -/
+/-- The homeomorphism recognizing the pointed quotient sends the basepoint to {lean}`y`. -/
 @[simp]
 lemma ordinaryPairQuotientHomeomorph_basepoint (hy : ∀ x, f x = y ↔ x ∈ Set.range P.map)
     (hinj : ∀ x x', x ∉ Set.range P.map → f x = f x' → x = x')

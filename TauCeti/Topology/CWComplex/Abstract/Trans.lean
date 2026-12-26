@@ -11,22 +11,27 @@ public import TauCeti.Topology.CWComplex.Classical.Image
 public import TauCeti.Topology.CWComplex.Classical.Trans
 
 import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching cells to a CW complex gives a CW complex
 
-Let `c : TopCat.RelativeCWComplex f` be a categorical relative CW complex, so that `Y` is obtained
-from `X` by attaching cells along `f : X ⟶ Y`, and let `X` carry a classical CW structure. If all
-the cells of `X` have dimension less than some `N`, and `c` attaches no cells of dimension less
-than `N`, then `Y` is a CW complex (`TopCat.RelativeCWComplex.cwComplexTrans`) when it is
-Hausdorff. Its `m`-cells are the `m`-cells of `X`, included by `f`, together with the cells that
-`c` attaches in dimension `m` (`TopCat.RelativeCWComplex.cwComplexTransCellEquiv`).
+Let $`c`, a {name}`TopCat.RelativeCWComplex` of $`f` be a categorical relative CW complex, so that
+$`Y` is obtained from $`X` by attaching cells along $`f : X \longrightarrow Y`, and let $`X` carry a
+classical CW structure. If all the cells of $`X` have dimension less than some $`N`, and $`c`
+attaches no cells of dimension less than $`N`, then $`Y` is a CW complex
+({forward}`TopCat.RelativeCWComplex.cwComplexTrans`) when it is Hausdorff. Its $`m`-cells are the
+$`m`-cells of $`X`, included by $`f`, together with the cells that $`c` attaches in dimension $`m`
+({forward}`TopCat.RelativeCWComplex.cwComplexTransCellEquiv`).
 
-The structure combines the classical relative structure `c.toRelCWComplex` with the CW structure of
-`X` carried to the range of the closed embedding `f`, by composing relative CW complexes
-(`TauCeti.relCWComplexTrans`). The condition on dimensions guarantees the compatibility that
-composition needs: the boundary of an attached `m`-cell meets the range of `f` inside its skeleton
-below dimension `m`, which is all of it.
+The structure combines the classical relative structure
+{name}`TopCat.RelativeCWComplex.toRelCWComplex` of $`c` with the CW structure of $`X` carried to the
+range of the closed embedding $`f`, by composing relative CW complexes
+({name}`TauCeti.relCWComplexTrans`). The condition on dimensions guarantees the compatibility that
+composition needs: the boundary of an attached $`m`-cell meets the range of $`f` inside its skeleton
+below dimension $`m`, which is all of it.
 
 This is how spaces built from a CW complex by attaching cells of higher dimension, such as a
 presentation complex built from a wedge of circles, or the colimit of a tower of cell attachments
@@ -34,18 +39,18 @@ killing homotopy groups, are read as CW complexes.
 
 ## Main definitions
 
-* `TopCat.RelativeCWComplex.cwComplexTrans`: the CW structure on `Y`.
-* `TopCat.RelativeCWComplex.cwComplexTransCellEquiv`: its `m`-cells are the `m`-cells of `X` and
-  the cells attached in dimension `m`.
+* {forward}`TopCat.RelativeCWComplex.cwComplexTrans`: the CW structure on $`Y`.
+* {forward}`TopCat.RelativeCWComplex.cwComplexTransCellEquiv`: its $`m`-cells are the $`m`-cells of
+  $`X` and the cells attached in dimension $`m`.
 
 ## Main results
 
-* `TopCat.RelativeCWComplex.coe_map_cwComplexTransCellEquiv_symm_inl`,
-  `TopCat.RelativeCWComplex.map_cwComplexTransCellEquiv_symm_inr`: the characteristic maps.
+* {forward}`TopCat.RelativeCWComplex.coe_map_cwComplexTransCellEquiv_symm_inl`,
+  {forward}`TopCat.RelativeCWComplex.map_cwComplexTransCellEquiv_symm_inr`: the characteristic maps.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 for CW complexes built by attaching cells inductively.
 -/
 
@@ -64,14 +69,15 @@ variable {X Y : TopCat.{u}} {f : X ⟶ Y} (c : RelativeCWComplex f) [T2Space Y]
   (hX : ∀ m, N ≤ m → IsEmpty (cell (Set.univ : Set X) m))
   (hc : ∀ m < N, IsEmpty (c.attachCells m (not_isMax m)).ι)
 
-/-- The CW structure on `X`, carried to the range of `f`. -/
+/-- The CW structure on {lean}`X`, carried to the range of {lean}`f`. -/
 private abbrev rangeRelCWComplex : RelCWComplex (Set.range f) ∅ :=
   c.isClosedEmbedding.relCWComplex Set.image_univ (Set.image_empty _)
 
 include hX hc in
-/-- The part in the range of `f` of the boundary of an attached `m`-cell lies in the skeleton of
-the range of `f` below dimension `m`: the attached cells have dimension at least `N`, and the
-range of `f` has no cells of dimension at least `N`, so that skeleton is the whole range. -/
+/-- The part in the range of {lean}`f` of the boundary of an attached {lean}`m`-cell lies in the
+skeleton of the range of {lean}`f` below dimension {lean}`m`: the attached cells have dimension at
+least {lean}`N`, and the range of {lean}`f` has no cells of dimension at least {lean}`N`, so that
+skeleton is the whole range. -/
 private lemma cellFrontier_inter_range_subset_skeletonLT :
     letI := c.rangeRelCWComplex
     letI := c.toRelCWComplex
@@ -87,11 +93,11 @@ private lemma cellFrontier_inter_range_subset_skeletonLT :
     (TauCeti.skeletonLT_eq_complex_of_isEmpty_cell _ m fun k hk ↦ ?_).superset
   exact (IsClosedEmbedding.relCWComplexCellEquiv _ _ _ k).isEmpty_congr.2 (hX k (hm.trans hk))
 
-/-- **Attaching cells to a CW complex gives a CW complex.** If `X` is a CW complex all of whose
-cells have dimension less than `N`, and the relative CW complex `c` attaches no cells of dimension
-less than `N`, then the Hausdorff space `Y` is a CW complex. Its `m`-cells are the `m`-cells of
-`X`, included by `f`, together with the cells attached in dimension `m`
-(`TopCat.RelativeCWComplex.cwComplexTransCellEquiv`). -/
+/-- *Attaching cells to a CW complex gives a CW complex.* If {lean}`X` is a CW complex all of whose
+cells have dimension less than {lean}`N`, and the relative CW complex {lean}`c` attaches no cells of
+dimension less than {lean}`N`, then the Hausdorff space {lean}`Y` is a CW complex. Its $`m`-cells
+are the $`m`-cells of {lean}`X`, included by {lean}`f`, together with the cells attached in
+dimension $`m` ({forward}`TopCat.RelativeCWComplex.cwComplexTransCellEquiv`). -/
 @[instance_reducible]
 def cwComplexTrans : Topology.CWComplex (Set.univ : Set Y) :=
   letI := c.rangeRelCWComplex
@@ -100,8 +106,8 @@ def cwComplexTrans : Topology.CWComplex (Set.univ : Set Y) :=
     (c.cellFrontier_inter_range_subset_skeletonLT hX hc)
   RelCWComplex.toCWComplex _
 
-/-- The `m`-cells of `TopCat.RelativeCWComplex.cwComplexTrans` are the `m`-cells of `X` together
-with the cells attached in dimension `m`. -/
+/-- The {lean}`m`-cells of {name}`TopCat.RelativeCWComplex.cwComplexTrans` are the {lean}`m`-cells
+of {lean}`X` together with the cells attached in dimension {lean}`m`. -/
 def cwComplexTransCellEquiv (m : ℕ) :
     @cell _ _ (Set.univ : Set Y) ∅ (c.cwComplexTrans hX hc).instRelCWComplex m ≃
       cell (Set.univ : Set X) m ⊕ (c.attachCells m (not_isMax m)).ι :=
@@ -111,8 +117,9 @@ def cwComplexTransCellEquiv (m : ℕ) :
       m).trans <|
     Equiv.sumCongr (IsClosedEmbedding.relCWComplexCellEquiv _ _ _ m) (c.toRelCWComplexCellEquiv m)
 
-/-- The characteristic map of an `m`-cell of `X`, as a cell of
-`TopCat.RelativeCWComplex.cwComplexTrans`, is its characteristic map in `X` followed by `f`. -/
+/-- The characteristic map of an {lean}`m`-cell of {lean}`X`, as a cell of
+{name}`TopCat.RelativeCWComplex.cwComplexTrans`, is its characteristic map in {lean}`X` followed by
+{lean}`f`. -/
 @[simp]
 lemma coe_map_cwComplexTransCellEquiv_symm_inl (m : ℕ) (i : cell (Set.univ : Set X) m) :
     ⇑(@map _ _ (Set.univ : Set Y) ∅ (c.cwComplexTrans hX hc).instRelCWComplex m
@@ -124,10 +131,10 @@ lemma coe_map_cwComplexTransCellEquiv_symm_inl (m : ℕ) (i : cell (Set.univ : S
       ((IsClosedEmbedding.relCWComplexCellEquiv _ _ _ m).symm i))).trans ?_
   rw [IsClosedEmbedding.coe_map_relCWComplex, Equiv.apply_symm_apply]
 
-/-- The characteristic map of a cell attached in dimension `m`, as a cell of
-`TopCat.RelativeCWComplex.cwComplexTrans`, is the inclusion of the attached disk, read on the
+/-- The characteristic map of a cell attached in dimension {lean}`m`, as a cell of
+{name}`TopCat.RelativeCWComplex.cwComplexTrans`, is the inclusion of the attached disk, read on the
 closed unit ball of the sup norm through the radial homeomorphism
-`TauCeti.diskHomeomorphClosedBall`. -/
+{name}`TauCeti.diskHomeomorphClosedBall`. -/
 @[simp]
 lemma map_cwComplexTransCellEquiv_symm_inr (m : ℕ) (i : (c.attachCells m (not_isMax m)).ι)
     (y : Metric.closedBall (0 : Fin m → ℝ) 1) :

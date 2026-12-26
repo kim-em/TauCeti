@@ -9,19 +9,23 @@ public import Mathlib.Topology.Algebra.Algebra
 public import TauCeti.Algebra.Polynomial.Eval.AlgebraMap
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Continuity of evaluation at a central scalar
 
-For a topological `R`-algebra `S`, evaluating a fixed polynomial with coefficients in `S` at
-`algebraMap R S t` depends continuously on `t`. This lets polynomial identities in a possibly
-noncommutative algebra define continuous families indexed by central scalars.
+For a topological $`R`-algebra $`S`, evaluating a fixed polynomial with coefficients in $`S` at the
+image of $`t` under {name}`algebraMap` from $`R` to $`S` depends continuously on $`t`. This lets
+polynomial identities in a possibly noncommutative algebra define continuous families indexed by
+central scalars.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Evaluation of a fixed polynomial at `algebraMap R S t` is continuous in `t`. -/
+/-- Evaluation of a fixed polynomial at the image of $`t` under {name}`algebraMap` from $`R` to $`S`
+is continuous in $`t`. -/
 theorem continuous_evalAlgebraMapRingHom {R S : Type*} [CommSemiring R] [Semiring S]
     [Algebra R S] [TopologicalSpace R] [TopologicalSpace S] [IsTopologicalSemiring S]
     [ContinuousSMul R S] (p : S[X]) :

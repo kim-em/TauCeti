@@ -10,36 +10,40 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import TauCeti.Algebra.Polynomial.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials at infinity: rational functions and forward differences
 
-Mathlib's `Mathlib/Topology/Algebra/Order/Polynomial.lean` computes the limit of `P / Q` at
-`+∞` separately when `deg P < deg Q` (the limit is `0`) and when `deg P = deg Q` (the limit is the
-quotient of the leading coefficients). This file records the common form for `deg P ≤ deg Q`: the
-limit is the coefficient of `P` in the degree of `Q`, divided by the leading coefficient of `Q`.
+Mathlib's {module}`Mathlib.Topology.Algebra.Order.Polynomial` computes the limit of $`P / Q` at
+$`+\infty` separately when $`\deg P < \deg Q` (the limit is $`0`) and when $`\deg P = \deg Q` (the
+limit is the quotient of the leading coefficients). This file records the common form for
+$`\deg P \le \deg Q`: the limit is the coefficient of $`P` in the degree of $`Q`, divided by the
+leading coefficient of $`Q`.
 
-Over an archimedean ordered field, the sign of a polynomial at all large natural numbers is that
-of its leading coefficient. Hence a polynomial of degree at most `r` that is nonnegative at all
-large natural numbers has a nonnegative coefficient of `X ^ r`. Applied to the polynomial
-`f(X + c) - f(X) - g(X + c)`, this compares a polynomial `g` that is eventually nonnegative and
-bounded by the forward differences `f(n + c) - f(n)` of a polynomial `f` of degree at most `r + 1`:
-`g` has degree at most `r`, and its coefficient of `X ^ r` is at most `c (r + 1)` times the
-coefficient of `X ^ (r + 1)` in `f`. This is how a bound on Hilbert functions by forward
+Over an archimedean ordered field, the sign of a polynomial at all large natural numbers is that of
+its leading coefficient. Hence a polynomial of degree at most $`r` that is nonnegative at all large
+natural numbers has a nonnegative coefficient of $`X^r`. Applied to the polynomial
+$`f(X + c) - f(X) - g(X + c)`, this compares a polynomial $`g` that is eventually nonnegative and
+bounded by the forward differences $`f(n + c) - f(n)` of a polynomial $`f` of degree at most
+$`r + 1`: $`g` has degree at most $`r`, and its coefficient of $`X^r` is at most $`c(r + 1)` times
+the coefficient of $`X^{r + 1}` in $`f`. This is how a bound on Hilbert functions by forward
 differences bounds the leading coefficients of Hilbert polynomials.
 
 ## Main results
 
-* `Polynomial.div_tendsto_atTop_coeff_natDegree_div_leadingCoeff_of_degree_le`: if
-  `deg P ≤ deg Q`, then `P(x) / Q(x) → P_{deg Q} / lc Q` as `x → +∞`.
-* `Polynomial.coeff_nonneg_of_eventually_eval_natCast_nonneg`: if `deg P ≤ r` and `P(n) ≥ 0` for
-  all large natural numbers `n`, then `0 ≤ P_r`.
-* `Polynomial.natDegree_le_of_eventually_eval_add_le`,
-  `Polynomial.coeff_le_of_eventually_eval_add_le`: if `deg f ≤ r + 1` and
-  `0 ≤ g(n)`, `g(n + c) + f(n) ≤ f(n + c)` for all large natural numbers `n`, then `deg g ≤ r` and
-  `g_r ≤ c (r + 1) f_{r+1}`.
-* `Polynomial.eq_zero_or_natDegree_lt_of_eventually_eval_add_le`: under the same bounds on `g`,
-  either `g = 0` or `deg g < deg f`.
+* {forward}`Polynomial.div_tendsto_atTop_coeff_natDegree_div_leadingCoeff_of_degree_le`: if
+  $`\deg P \le \deg Q`, then $`P(x) / Q(x) \to P_{\deg Q} / lc Q` as $`x \to +\infty`.
+* {forward}`Polynomial.coeff_nonneg_of_eventually_eval_natCast_nonneg`: if $`\deg P \le r` and
+  $`P(n) \ge 0` for all large natural numbers $`n`, then $`0 \le P_r`.
+* {forward}`Polynomial.natDegree_le_of_eventually_eval_add_le`,
+  {forward}`Polynomial.coeff_le_of_eventually_eval_add_le`: if $`\deg f \le r + 1` and
+  $`0 \le g(n)`, $`g(n + c) + f(n) \le f(n + c)` for all large natural numbers $`n`, then
+  $`\deg g \le r` and $`g_r \le c (r + 1) f_{r+1}`.
+* {forward}`Polynomial.eq_zero_or_natDegree_lt_of_eventually_eval_add_le`: under the same bounds on
+  $`g`, either $`g = 0` or $`\deg g < \deg f`.
 -/
 
 public section
@@ -52,9 +56,9 @@ namespace Polynomial
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] [TopologicalSpace F]
   [OrderTopology F] {P Q : F[X]}
 
-/-- If `deg P ≤ deg Q`, then `P(x) / Q(x)` tends, as `x → +∞`, to the coefficient of `P` in the
-degree of `Q` divided by the leading coefficient of `Q`. This limit is `0` when `deg P < deg Q`,
-and also when `P = Q = 0`. -/
+/-- If $`\deg P \le \deg Q`, then $`P(x) / Q(x)` tends, as $`x \to +\infty`, to the coefficient of
+{lean}`P` in the degree of {lean}`Q` divided by the leading coefficient of {lean}`Q`. This limit is
+$`0` when $`\deg P < \deg Q`, and also when $`P = Q = 0`. -/
 theorem div_tendsto_atTop_coeff_natDegree_div_leadingCoeff_of_degree_le
     (hdeg : P.degree ≤ Q.degree) :
     Tendsto (fun x ↦ P.eval x / Q.eval x) atTop (𝓝 (P.coeff Q.natDegree / Q.leadingCoeff)) := by
@@ -70,8 +74,8 @@ namespace Polynomial
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] [Archimedean F]
 
-/-- A polynomial of degree at most `r` that is nonnegative at all large natural numbers has a
-nonnegative coefficient of `X ^ r`. -/
+/-- A polynomial of degree at most {lean}`r` that is nonnegative at all large natural numbers has a
+nonnegative coefficient of $`X^r`. -/
 theorem coeff_nonneg_of_eventually_eval_natCast_nonneg {P : F[X]} {r : ℕ} (hr : P.natDegree ≤ r)
     (h : ∀ᶠ n : ℕ in atTop, 0 ≤ P.eval (n : F)) : 0 ≤ P.coeff r := by
   rcases hr.lt_or_eq with hlt | rfl
@@ -92,8 +96,8 @@ theorem coeff_nonneg_of_eventually_eval_natCast_nonneg {P : F[X]} {r : ℕ} (hr 
     exact hneg.not_ge hn
 
 omit [LinearOrder F] [IsStrictOrderedRing F] [Archimedean F] in
-/-- The coefficients above degree `r` of `f(X + c) - f(X) - g(X + c)` are those of `-g`, when
-`deg f ≤ r + 1`. -/
+/-- The coefficients above degree {lean}`r` of $`f(X + c) - f(X) - g(X + c)` are those of $`-g`,
+when $`\deg f \le r + 1`. -/
 private theorem coeff_taylor_sub_sub_taylor {f g : F[X]} {r N : ℕ} (hf : f.natDegree ≤ r + 1)
     (hN : r < N) (hg : g.natDegree ≤ N) (c : F) :
     (taylor c f - f - taylor c g).coeff N = -g.coeff N := by
@@ -101,8 +105,8 @@ private theorem coeff_taylor_sub_sub_taylor {f g : F[X]} {r N : ℕ} (hf : f.nat
     coeff_taylor_eq_coeff_of_natDegree_le hg, sub_self, zero_sub]
 
 omit [Archimedean F] in
-/-- The bound `g(n + c) + f(n) ≤ f(n + c)` says that `f(X + c) - f(X) - g(X + c)` is nonnegative
-at `n`. -/
+/-- The bound $`g(n + c) + f(n) \le f(n + c)` says that $`f(X + c) - f(X) - g(X + c)` is nonnegative
+at $`n`. -/
 private theorem eventually_eval_taylor_sub_sub_taylor_nonneg {f g : F[X]} {c : ℕ}
     (hfg : ∀ᶠ n : ℕ in atTop,
       g.eval ((n + c : ℕ) : F) + f.eval (n : F) ≤ f.eval ((n + c : ℕ) : F)) :
@@ -112,8 +116,8 @@ private theorem eventually_eval_taylor_sub_sub_taylor_nonneg {f g : F[X]} {c : �
     simp only [eval_sub, taylor_eval]
     linarith
 
-/-- **Degree bound from forward differences.** Let `deg f ≤ r + 1`. If `g` is nonnegative and
-`g(n + c) + f(n) ≤ f(n + c)` at all large natural numbers `n`, then `deg g ≤ r`. -/
+/-- *Degree bound from forward differences.* Let $`\deg f \le r + 1`. If {lean}`g` is nonnegative
+and $`g(n + c) + f(n) \le f(n + c)` at all large natural numbers $`n`, then $`\deg g \le r`. -/
 theorem natDegree_le_of_eventually_eval_add_le {f g : F[X]} {r c : ℕ} (hf : f.natDegree ≤ r + 1)
     (hg : ∀ᶠ n : ℕ in atTop, 0 ≤ g.eval (n : F))
     (hfg : ∀ᶠ n : ℕ in atTop,
@@ -135,9 +139,10 @@ theorem natDegree_le_of_eventually_eval_add_le {f g : F[X]} {r c : ℕ} (hf : f.
   rw [coeff_taylor_sub_sub_taylor hf hlt le_rfl] at h
   linarith
 
-/-- **Leading coefficient bound from forward differences.** Let `deg f ≤ r + 1`. If `g` is
-nonnegative and `g(n + c) + f(n) ≤ f(n + c)` at all large natural numbers `n`, then the coefficient
-of `X ^ r` in `g` is at most `c (r + 1)` times the coefficient of `X ^ (r + 1)` in `f`. -/
+/-- *Leading coefficient bound from forward differences.* Let $`\deg f \le r + 1`. If {lean}`g` is
+nonnegative and $`g(n + c) + f(n) \le f(n + c)` at all large natural numbers $`n`, then the
+coefficient of $`X^r` in {lean}`g` is at most $`c(r + 1)` times the coefficient of $`X^{r + 1}` in
+{lean}`f`. -/
 theorem coeff_le_of_eventually_eval_add_le {f g : F[X]} {r c : ℕ} (hf : f.natDegree ≤ r + 1)
     (hg : ∀ᶠ n : ℕ in atTop, 0 ≤ g.eval (n : F))
     (hfg : ∀ᶠ n : ℕ in atTop,
@@ -159,9 +164,9 @@ theorem coeff_le_of_eventually_eval_add_le {f g : F[X]} {r c : ℕ} (hf : f.natD
   rw [coeff_sub, coeff_sub, htf, coeff_taylor_eq_coeff_of_natDegree_le hgr] at h
   linarith
 
-/-- **Degree drop from forward differences.** If `g` is nonnegative and
-`g(n + c) + f(n) ≤ f(n + c)` at all large natural numbers `n`, then `g = 0` or
-`deg g < deg f`. -/
+/-- *Degree drop from forward differences.* If {lean}`g` is nonnegative and
+$`g(n + c) + f(n) \le f(n + c)` at all large natural numbers $`n`, then $`g = 0` or
+$`\deg g < \deg f`. -/
 theorem eq_zero_or_natDegree_lt_of_eventually_eval_add_le {f g : F[X]} {c : ℕ}
     (hg : ∀ᶠ n : ℕ in atTop, 0 ≤ g.eval (n : F))
     (hfg : ∀ᶠ n : ℕ in atTop,

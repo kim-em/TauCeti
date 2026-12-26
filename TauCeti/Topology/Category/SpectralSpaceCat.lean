@@ -8,15 +8,19 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.Topology.Spectral.Basic
 public import Mathlib.Topology.Spectral.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of spectral spaces
 
-`TauCeti.SpectralSpaceCat` is the category whose objects are spectral spaces (Mathlib's
-`SpectralSpace`: T₀, quasi-compact, quasi-sober, quasi-separated, with a basis of quasi-compact
-open sets) and whose morphisms are the spectral maps (Mathlib's `SpectralMap`: continuous maps
-under which preimages of quasi-compact open sets are quasi-compact). It is a concrete category,
-with forgetful functor to types sending a spectral map to its underlying function.
+{forward}`TauCeti.SpectralSpaceCat` is the category whose objects are spectral spaces (Mathlib's
+{name}`SpectralSpace`: T₀, quasi-compact, quasi-sober, quasi-separated, with a basis of
+quasi-compact open sets) and whose morphisms are the spectral maps (Mathlib's {name}`SpectralMap`:
+continuous maps under which preimages of quasi-compact open sets are quasi-compact). It is a
+concrete category, with forgetful functor to types sending a spectral map to its underlying
+function.
 
 Spectral maps, rather than all continuous maps, are the morphisms because these are the maps
 that pull quasi-compact open sets back to quasi-compact open sets: this is what makes the lattice
@@ -52,7 +56,7 @@ instance : CoeSort SpectralSpaceCat.{u} (Type u) :=
 theorem coe_of (X : Type u) [TopologicalSpace X] [SpectralSpace X] : (of X : Type u) = X :=
   rfl
 
-/-- The type of morphisms in `TauCeti.SpectralSpaceCat`. -/
+/-- The type of morphisms in {name}`TauCeti.SpectralSpaceCat`. -/
 @[ext]
 structure Hom (X Y : SpectralSpaceCat.{u}) where
   _mkInternal ::
@@ -78,7 +82,7 @@ abbrev ofHom {X Y : Type u} [TopologicalSpace X] [SpectralSpace X] [TopologicalS
     [SpectralSpace Y] (f : SpectralMap X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := SpectralSpaceCat) f
 
-/-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
+/-- Use the {name}`ConcreteCategory.hom` projection for {attr}`@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : SpectralSpaceCat.{u}) (f : X ⟶ Y) : SpectralMap X Y :=
   f.hom
 

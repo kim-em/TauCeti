@@ -10,33 +10,40 @@ public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 public import TauCeti.CategoryTheory.CommSq
 public import TauCeti.Topology.Algebra.PointTopology.FiberProduct
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-valued points of fibre products
 
-Let `X ⟶ Z ⟵ Y` be morphisms of schemes over `Spec k`, and let `P` with projections
-`p₁ : P ⟶ X` and `p₂ : P ⟶ Y` be a fibre product, given as an `IsPullback` square. The universal
-property identifies the `R`-points of `P` with the pairs of `R`-points of `X` and `Y` having the
-same image in `Z`, through the two projections
-(`TauCeti.SchemePointTopology.pointsEquivOfIsPullback`). Over a local topological ring with open
-units and continuous inversion on the units, this bijection is a homeomorphism onto the subspace
-of compatible pairs (`TauCeti.SchemePointTopology.pointsHomeomorphOfIsPullback`): the point functor
-preserves fibre products. No finiteness or separation assumptions are needed. The chosen fibre
-product `pullback g₁ g₂` is the special case `TauCeti.SchemePointTopology.pullbackPointsHomeomorph`,
-and a fibre product over the base itself has the product of the point spaces as its points
-(`TauCeti.SchemePointTopology.pointsProdEquivOfIsPullback`, and as a homeomorphism
-`TauCeti.SchemePointTopology.pointsProdHomeomorphOfIsPullback`).
+Let $`X \longrightarrow Z \longleftarrow Y` be morphisms of schemes over $`\operatorname{Spec} k`,
+and let $`P` with projections $`p_1 : P \longrightarrow X` and $`p_2 : P \longrightarrow Y` be a
+fibre product, given as an {name}`CategoryTheory.IsPullback` square. The universal property
+identifies the $`R`-points of $`P` with the pairs of $`R`-points of $`X` and $`Y` having the same
+image in $`Z`, through the two projections
+({forward}`TauCeti.SchemePointTopology.pointsEquivOfIsPullback`). Over a local topological ring with
+open units and continuous inversion on the units, this bijection is a homeomorphism onto the
+subspace of compatible pairs ({forward}`TauCeti.SchemePointTopology.pointsHomeomorphOfIsPullback`):
+the point functor preserves fibre products. No finiteness or separation assumptions are needed. The
+chosen fibre product $`\operatorname{pullback}(g_1, g_2)` is the special case
+{forward}`TauCeti.SchemePointTopology.pullbackPointsHomeomorph`, and a fibre product over the base
+itself has the product of the point spaces as its points
+({forward}`TauCeti.SchemePointTopology.pointsProdEquivOfIsPullback`, and as a homeomorphism
+{forward}`TauCeti.SchemePointTopology.pointsProdHomeomorphOfIsPullback`).
 
-Affine charts `Spec A ⟶ X` and `Spec B ⟶ Y` over an affine chart `Spec C ⟶ Z` give an affine
-chart `Spec (A ⊗[C] B) ⟶ P` (`TauCeti.AlgebraicGeometry.tensorProductChart`), on whose points
-the inverse comparison is the affine comparison
-`TauCeti.PointTopology.relativeTensorProductHomeomorph`.
+Affine charts $`\operatorname{Spec} A \longrightarrow X` and
+$`\operatorname{Spec} B \longrightarrow Y` over an affine chart
+$`\operatorname{Spec} C \longrightarrow Z` give an affine chart
+$`\operatorname{Spec} (A \otimes_{C} B) \longrightarrow P`
+({name}`TauCeti.AlgebraicGeometry.tensorProductChart`), on whose points the inverse comparison is
+the affine comparison {name}`TauCeti.PointTopology.relativeTensorProductHomeomorph`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 2.1 and Prop. 3.1 and
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 2.1 and Prop. 3.1 and
   their proofs, pp. 2–4.
-* A. Grothendieck, M. Raynaud, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII,
+* A. Grothendieck, M. Raynaud, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII,
   §1.1, p. 239.
 -/
 
@@ -61,8 +68,9 @@ section FibreProduct
 variable (hP : IsPullback p₁ p₂ g₁ g₂) (hp₁ : p₁ ≫ fX = fP) (hg₁ : g₁ ≫ fZ = fX)
   (hg₂ : g₂ ≫ fZ = fY)
 
-/-- **Points of a fibre product.** The `R`-points of a fibre product `P` of `X ⟶ Z ⟵ Y` are the
-pairs of `R`-points of `X` and `Y` with the same image in `Z`, through the two projections. -/
+/-- *Points of a fibre product.* The {lean}`R`-points of a fibre product {lean}`P` of
+$`X \longrightarrow Z \longleftarrow Y` are the pairs of {lean}`R`-points of {lean}`X` and {lean}`Y`
+with the same image in {lean}`Z`, through the two projections. -/
 noncomputable def pointsEquivOfIsPullback :
     Points (R := R) fP ≃
       {p : Points (R := R) fX × Points (R := R) fY // map g₁ hg₁ p.1 = map g₂ hg₂ p.2} where
@@ -107,7 +115,7 @@ theorem map_snd_pointsEquivOfIsPullback_symm (h : p₂ ≫ fY = fP)
 
 include hP hp₁ hg₁ hg₂ in
 /-- The points of a fibre product, sent to their two projections, are exactly the pairs of points
-with the same image in `Z`. -/
+with the same image in {lean}`Z`. -/
 theorem range_prodMk_map_of_isPullback (hp₂ : p₂ ≫ fY = fP) :
     Set.range (fun x : Points (R := R) fP ↦ (map p₁ hp₁ x, map p₂ hp₂ x)) =
       {p | map g₁ hg₁ p.1 = map g₂ hg₂ p.2} := by
@@ -150,8 +158,8 @@ theorem pointsEquivOfIsPullback_chartPoint (hiA : iA ≫ fX = Spec.algebraMap k 
     congr 2
 
 include hA hB in
-/-- Two chart points of `X` and `Y` over a monomorphic chart of `Z` have the same image in `Z`
-exactly when the two algebra maps agree on `C`. -/
+/-- Two chart points of {lean}`X` and {lean}`Y` over a monomorphic chart of {lean}`Z` have the same
+image in {lean}`Z` exactly when the two algebra maps agree on {lean}`C`. -/
 theorem map_chartPoint_eq_map_chartPoint_iff (hiA : iA ≫ fX = Spec.algebraMap k A)
     (hiB : iB ≫ fY = Spec.algebraMap k B) (hiC : iC ≫ fZ = Spec.algebraMap k C) [Mono iC]
     (a : A →ₐ[k] R) (b : B →ₐ[k] R) :
@@ -169,7 +177,7 @@ theorem map_chartPoint_eq_map_chartPoint_iff (hiA : iA ≫ fX = Spec.algebraMap 
   exact (chartPoint_injective fZ C iC hiC).eq_iff
 
 /-- On compatible pairs of chart points, the inverse fibre-product comparison is the
-tensor-product chart applied to the lift of the two algebra maps to `A ⊗[C] B`. -/
+tensor-product chart applied to the lift of the two algebra maps to $`A \otimes_{C} B`. -/
 theorem pointsEquivOfIsPullback_symm_chartPoint (hiA : iA ≫ fX = Spec.algebraMap k A)
     (hiB : iB ≫ fY = Spec.algebraMap k B) (hiC : iC ≫ fZ = Spec.algebraMap k C) [Mono iC]
     (a : A →ₐ[k] R) (b : B →ₐ[k] R)
@@ -249,10 +257,11 @@ theorem continuous_pointsEquivOfIsPullback_symm :
     ((PointTopology.relativeTensorProductHomeomorph k C A B R).symm.continuous.comp
       hτ)).continuousAt
 
-/-- **The point functor preserves fibre products.** Over a local topological ring with open units
-and continuous inversion on the units, the `R`-points of a fibre product `P` of `X ⟶ Z ⟵ Y` are
-homeomorphic, through the two projections, to the subspace of pairs of `R`-points of `X` and `Y`
-with the same image in `Z`. -/
+/-- *The point functor preserves fibre products.* Over a local topological ring with open units and
+continuous inversion on the units, the {lean}`R`-points of a fibre product {lean}`P` of
+$`X \longrightarrow Z \longleftarrow Y` are homeomorphic, through the two projections, to the
+subspace of pairs of {lean}`R`-points of {lean}`X` and {lean}`Y` with the same image in {lean}`Z`.
+-/
 noncomputable def pointsHomeomorphOfIsPullback :
     Points (R := R) fP ≃ₜ
       {p : Points (R := R) fX × Points (R := R) fY // map g₁ hg₁ p.1 = map g₂ hg₂ p.2} where
@@ -290,7 +299,7 @@ theorem isEmbedding_prodMk_map_of_isPullback (hp₂ : p₂ ≫ fY = fP) :
   IsEmbedding.subtypeVal.comp (pointsHomeomorphOfIsPullback hP hp₁ hg₁ hg₂).isEmbedding
 
 include hP hg₁ hg₂ in
-/-- If the points of `Z` form a Hausdorff space, the projections embed the points of a fibre
+/-- If the points of {lean}`Z` form a Hausdorff space, the projections embed the points of a fibre
 product as a closed subspace of the product of the point spaces. -/
 theorem isClosedEmbedding_prodMk_map_of_isPullback [T2Space (Points (R := R) fZ)]
     (hp₂ : p₂ ≫ fY = fP) :
@@ -306,8 +315,9 @@ section Pullback
 
 variable (g₁ g₂)
 
-/-- **Points of the fibre product.** The `R`-points of `pullback g₁ g₂` are the pairs of
-`R`-points of `X` and `Y` with the same image in `Z`, through the two projections. -/
+/-- *Points of the fibre product.* The {lean}`R`-points of {lean}`pullback g₁ g₂` are the pairs of
+{lean}`R`-points of {lean}`X` and {lean}`Y` with the same image in {lean}`Z`, through the two
+projections. -/
 noncomputable abbrev pullbackPointsEquiv :
     Points (R := R) (pullback.fst g₁ g₂ ≫ fX) ≃
       {p : Points (R := R) fX × Points (R := R) fY // map g₁ hg₁ p.1 = map g₂ hg₂ p.2} :=
@@ -316,8 +326,9 @@ noncomputable abbrev pullbackPointsEquiv :
 variable [TopologicalSpace R] [IsLocalRing R] [IsOpenUnits R] [IsTopologicalRing R]
 
 /-- Over a local topological ring with open units and continuous inversion on the units, the
-`R`-points of `pullback g₁ g₂` are homeomorphic, through the two projections, to the subspace of
-pairs of `R`-points of `X` and `Y` with the same image in `Z`. -/
+{lean}`R`-points of {lean}`pullback g₁ g₂` are homeomorphic, through the two projections, to the
+subspace of pairs of {lean}`R`-points of {lean}`X` and {lean}`Y` with the same image in {lean}`Z`.
+-/
 noncomputable abbrev pullbackPointsHomeomorph :
     Points (R := R) (pullback.fst g₁ g₂ ≫ fX) ≃ₜ
       {p : Points (R := R) fX × Points (R := R) fY // map g₁ hg₁ p.1 = map g₂ hg₂ p.2} :=
@@ -331,8 +342,9 @@ section Prod
 
 variable (hXY : IsPullback p₁ p₂ fX fY) (hp₁ : p₁ ≫ fX = fP)
 
-/-- **Points of a product.** The `R`-points of a fibre product `P` of `X` and `Y` over `Spec k` are
-the pairs of `R`-points of `X` and `Y`, through the two projections. -/
+/-- *Points of a product.* The {lean}`R`-points of a fibre product {lean}`P` of {lean}`X` and
+{lean}`Y` over $`\operatorname{Spec} k` are the pairs of {lean}`R`-points of {lean}`X` and
+{lean}`Y`, through the two projections. -/
 noncomputable def pointsProdEquivOfIsPullback :
     Points (R := R) fP ≃ Points (R := R) fX × Points (R := R) fY :=
   (pointsEquivOfIsPullback hXY hp₁ (Category.comp_id fX) (Category.comp_id fY)).trans
@@ -387,8 +399,9 @@ theorem continuous_pointsProdEquivOfIsPullback_symm :
   (continuous_pointsEquivOfIsPullback_symm hXY hp₁ _ _).comp (continuous_id.subtype_mk _)
 
 /-- Over a local topological ring with open units and continuous inversion on the units, the
-`R`-points of a fibre product `P` of `X` and `Y` over `Spec k` are homeomorphic, through the two
-projections, to the product of the `R`-points of `X` and `Y`. -/
+{lean}`R`-points of a fibre product {lean}`P` of {lean}`X` and {lean}`Y` over
+$`\operatorname{Spec} k` are homeomorphic, through the two projections, to the product of the
+{lean}`R`-points of {lean}`X` and {lean}`Y`. -/
 noncomputable def pointsProdHomeomorphOfIsPullback :
     Points (R := R) fP ≃ₜ Points (R := R) fX × Points (R := R) fY where
   toEquiv := pointsProdEquivOfIsPullback hXY hp₁

@@ -11,12 +11,15 @@ public import TauCeti.Topology.Category.TopCat.DisjointOpens
 public import TauCeti.Topology.Category.TopCat.OpenEmbedding
 import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 import TauCeti.Topology.TietzeExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normality of attaching spaces and of sequential colimits in `TopCat`
+# Normality of attaching spaces and of sequential colimits in {name}`TopCat`
 
 Spaces built by attaching along closed subspaces and then passing to a sequential colimit, such as
-the skeletal filtration of the realization of a simplicial space, stay normal and `T1`. This file
+the skeletal filtration of the realization of a simplicial space, stay normal and $`T_1`. This file
 proves the two steps.
 
 * Attaching. In a pushout square
@@ -28,29 +31,30 @@ proves the two steps.
     B ───> P
        g₂
   ```
-  of `TopCat` in which `m` is a closed embedding, so that `P` is the space `X ∪_g B` obtained by
-  attaching `B` to `X` along the closed subspace `A`, the space `P` is normal when `X` and `B` are
-  (`TauCeti.TopCat.normalSpace_of_isPushout`) and `T1` when they are
-  (`TauCeti.TopCat.t1Space_of_isPushout`). The map `f` is then a closed embedding by
-  `TauCeti.TopCat.isClosedEmbedding_of_isPushout`, so `X` is a closed subspace of `P`.
-* Sequential colimits. If `F : ℕ ⥤ TopCat` has closed embeddings as transition maps and every
-  `F.obj n` is normal, its colimit is normal (`TauCeti.TopCat.normalSpace_of_isColimit`). With
-  `CategoryTheory.Limits.IsColimit.t1Space`, a sequential colimit of `T4` spaces along closed
-  embeddings is `T4` (`TauCeti.TopCat.t4Space_of_isColimit`).
+  of {name}`TopCat` in which $`m` is a closed embedding, so that $`P` is the space $`X \cup_g B`
+  obtained by attaching $`B` to $`X` along the closed subspace $`A`, the space $`P` is normal when
+  $`X` and $`B` are ({forward}`TauCeti.TopCat.normalSpace_of_isPushout`) and $`T_1` when they are
+  ({forward}`TauCeti.TopCat.t1Space_of_isPushout`). The map $`f` is then a closed embedding by
+  {name}`TauCeti.TopCat.isClosedEmbedding_of_isPushout`, so $`X` is a closed subspace of $`P`.
+* Sequential colimits. If a functor $`F` from $`\mathbb{N}` to {name}`TopCat` has closed embeddings
+  as transition maps and every {name}`CategoryTheory.Functor.obj` $`F(n)` is normal, its colimit is
+  normal ({forward}`TauCeti.TopCat.normalSpace_of_isColimit`). With
+  {name}`CategoryTheory.Limits.IsColimit.t1Space`, a sequential colimit of $`T_4` spaces along
+  closed embeddings is $`T_4` ({forward}`TauCeti.TopCat.t4Space_of_isColimit`).
 
 Both normality proofs separate two disjoint closed sets by a continuous real function, built from
-Urysohn functions by the Tietze extension theorem. For attaching, a Urysohn function `u` on `X`
-separating the traces of the two sets is pulled back to `A` and extended to `B`, with values `0`
-and `1` on the traces there (`ContinuousMap.exists_extension_eqOn_const`). The two functions
-agree on `A`, so the sublevel and superlevel sets at `1 / 2` glue to disjoint open sets of `P`.
+Urysohn functions by the Tietze extension theorem. For attaching, a Urysohn function $`u` on $`X`
+separating the traces of the two sets is pulled back to $`A` and extended to $`B`, with values $`0`
+and $`1` on the traces there ({name}`ContinuousMap.exists_extension_eqOn_const`). The two functions
+agree on $`A`, so the sublevel and superlevel sets at $`1 / 2` glue to disjoint open sets of $`P`.
 For a sequential colimit the same extension step, applied stage by stage, gives compatible
 separating functions on all stages, and these descend to a separating function on the colimit.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition A.3, that cell complexes are normal, by the same stagewise extension.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990, Chapter 1, for adjunction spaces.
 -/
 
@@ -66,9 +70,9 @@ section Pushout
 
 variable {A B X P : TopCat.{u}} {g : A ⟶ X} {m : A ⟶ B} {f : X ⟶ P} {g₂ : B ⟶ P}
 
-/-- Attaching a normal space `B` to a normal space `X` along a closed subspace of `B` gives a
-normal space: in a pushout square in `TopCat` whose side `m : A ⟶ B` is a closed embedding, the
-corner `P` is normal. -/
+/-- Attaching a normal space {lean}`B` to a normal space {lean}`X` along a closed subspace of
+{lean}`B` gives a normal space: in a pushout square in {name}`TopCat` whose side
+$`m : A \longrightarrow B` is a closed embedding, the corner {lean}`P` is normal. -/
 theorem normalSpace_of_isPushout (sq : IsPushout g m f g₂) (hm : IsClosedEmbedding m)
     [NormalSpace X] [NormalSpace B] : NormalSpace P := by
   refine ⟨fun F G hF hG hFG ↦ ?_⟩
@@ -102,9 +106,9 @@ theorem normalSpace_of_isPushout (sq : IsPushout g m f g₂) (hm : IsClosedEmbed
     · rw [← mem_preimage, hg₂W']
       norm_num [hv₁ hpG]
 
-/-- Attaching a `T1` space `B` to a `T1` space `X` along a closed subspace of `B` gives a `T1`
-space: in a pushout square in `TopCat` whose side `m : A ⟶ B` is a closed embedding, the corner
-`P` is `T1`. -/
+/-- Attaching a $`T_1` space {lean}`B` to a $`T_1` space {lean}`X` along a closed subspace of
+{lean}`B` gives a $`T_1` space: in a pushout square in {name}`TopCat` whose side
+$`m : A \longrightarrow B` is a closed embedding, the corner {lean}`P` is $`T_1`. -/
 theorem t1Space_of_isPushout (sq : IsPushout g m f g₂) (hm : IsClosedEmbedding m) [T1Space X]
     [T1Space B] : T1Space P := by
   have hf := isClosedEmbedding_of_isPushout sq hm
@@ -143,7 +147,7 @@ section Colimit
 
 variable {F : ℕ ⥤ TopCat.{u}} {c : Cocone F}
 
-/-- The colimit of a sequence of normal spaces in `TopCat` whose transition maps are closed
+/-- The colimit of a sequence of normal spaces in {name}`TopCat` whose transition maps are closed
 embeddings is normal. -/
 theorem normalSpace_of_isColimit
     (hF : ∀ n : ℕ, IsClosedEmbedding (F.map (homOfLE (Nat.le_succ n)))) (hc : IsColimit c)
@@ -188,8 +192,8 @@ theorem normalSpace_of_isColimit
   · obtain ⟨n, x, rfl⟩ := hp p
     norm_num [hv, (hu n).2 hpT]
 
-/-- The colimit of a sequence of `T4` spaces in `TopCat` whose transition maps are closed
-embeddings is `T4`. -/
+/-- The colimit of a sequence of $`T_4` spaces in {name}`TopCat` whose transition maps are closed
+embeddings is $`T_4`. -/
 theorem t4Space_of_isColimit
     (hF : ∀ n : ℕ, IsClosedEmbedding (F.map (homOfLE (Nat.le_succ n)))) (hc : IsColimit c)
     [∀ n, T4Space (F.obj n)] : T4Space c.pt :=

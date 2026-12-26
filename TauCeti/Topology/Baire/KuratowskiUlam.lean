@@ -6,53 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Baire.BaireMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kuratowski–Ulam theorem
 
-The Kuratowski–Ulam theorem is the analogue of Fubini's theorem for Baire category: a set `s` with
-the Baire property in a product `X × Y` with `Y` second countable is comeagre if and only if,
-for comeagrely many `x`, its section `{y | (x, y) ∈ s}` is comeagre. Equivalently, `s` is meagre
-if and only if comeagrely many of its sections are meagre. No Baire hypothesis on the factors and
-no countability hypothesis on `X` is needed; exchanging the order of the two quantifiers uses
+The Kuratowski–Ulam theorem is the analogue of Fubini's theorem for Baire category: a set $`s` with
+the Baire property in a product $`X \times Y` with $`Y` second countable is comeagre if and only if,
+for comeagrely many $`x`, its section $`\{y \mid (x, y) \in s\}` is comeagre. Equivalently, $`s` is
+meagre if and only if comeagrely many of its sections are meagre. No Baire hypothesis on the factors
+and no countability hypothesis on $`X` is needed; exchanging the order of the two quantifiers uses
 second countability of both factors.
 
-The sections of `s : Set (X × Y)` are written `(x, ·) ⁻¹' s` and `(·, y) ⁻¹' s`. The curried
-filter `(residual X).curry (residual Y)` is the filter of sets with comeagrely many comeagre
-sections, so the theorem says that this filter agrees with `residual (X × Y)` on sets with the
-Baire property; one inclusion holds for all sets.
+The sections of {forward_lean}`(s : Set (X × Y))` are written {forward_lean}`(x, ·) ⁻¹' s` and
+{forward_lean}`(·, y) ⁻¹' s`. The curried filter {name}`Filter.curry` of {name}`residual` $`X` and
+{name}`residual` $`Y` is the filter of sets with comeagrely many comeagre sections, so the theorem
+says that this filter agrees with $`\operatorname{residual}(X \times Y)` on sets with the Baire
+property; one inclusion holds for all sets.
 
 This is how meagreness of a relation is checked through its sections, for example to show that
 an equivalence relation with the Baire property and meagre classes is meagre in the square.
 
 ## Main results
 
-* `Dense.eventually_dense_curry_left`: comeagrely many sections of a dense open set are dense.
-* `IsNowhereDense.eventually_isNowhereDense_curry_left`: comeagrely many sections of a nowhere
-  dense set are nowhere dense.
-* `TauCeti.curry_le_residual`: `(residual X).curry (residual Y) ≤ residual (X × Y)`, that is, a
-  comeagre subset of `X × Y` has comeagre sections over a comeagre set of `x`.
-* `IsMeagre.eventually_isMeagre_curry_left`, `IsMeagre.eventually_isMeagre_curry_right`:
-  comeagrely many sections of a meagre set are meagre.
-* `IsMeagre.prod_left`, `IsMeagre.prod_right`: a product with a meagre factor is meagre.
-* `BaireMeasurableSet.baireMeasurableSet_curry_left`: comeagrely many sections of a set with the
-  Baire property have the Baire property.
-* `BaireMeasurableSet.eventually_eventually_left_iff_mem_residual`: **the Kuratowski–Ulam
-  theorem**, with the right-hand form `eventually_eventually_right_iff_mem_residual` and the
-  exchange of quantifiers `eventually_eventually_swap`.
-* `BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre`,
-  `BaireMeasurableSet.isMeagre_of_forall_isMeagre_curry_left` and their right-hand forms
-  `eventually_isMeagre_curry_right_iff_isMeagre`, `isMeagre_of_forall_isMeagre_curry_right`: the
-  meagre-sections forms.
+* {forward}`Dense.eventually_dense_curry_left`: comeagrely many sections of a dense open set are
+  dense.
+* {forward}`IsNowhereDense.eventually_isNowhereDense_curry_left`: comeagrely many sections of a
+  nowhere dense set are nowhere dense.
+* {forward}`TauCeti.curry_le_residual`: {name}`Filter.curry` of {name}`residual` $`X` and
+  {name}`residual` $`Y` is at most {name}`residual` $`(X \times Y)`, that is, a comeagre subset of
+  $`X \times Y` has comeagre sections over a comeagre set of $`x`.
+* {forward}`IsMeagre.eventually_isMeagre_curry_left`,
+  {forward}`IsMeagre.eventually_isMeagre_curry_right`: comeagrely many sections of a meagre set are
+  meagre.
+* {forward}`IsMeagre.prod_left`, {forward}`IsMeagre.prod_right`: a product with a meagre factor is
+  meagre.
+* {forward}`BaireMeasurableSet.baireMeasurableSet_curry_left`: comeagrely many sections of a set
+  with the Baire property have the Baire property.
+* {forward}`BaireMeasurableSet.eventually_eventually_left_iff_mem_residual`: *the Kuratowski–Ulam
+  theorem*, with the right-hand form
+  {forward (full := BaireMeasurableSet.eventually_eventually_right_iff_mem_residual)}`eventually_eventually_right_iff_mem_residual`
+  and the exchange of quantifiers
+  {forward (full := BaireMeasurableSet.eventually_eventually_swap)}`eventually_eventually_swap`.
+* {forward}`BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre`,
+  {forward}`BaireMeasurableSet.isMeagre_of_forall_isMeagre_curry_left` and their right-hand forms
+  {forward (full := BaireMeasurableSet.eventually_isMeagre_curry_right_iff_isMeagre)}`eventually_isMeagre_curry_right_iff_isMeagre`,
+  {forward (full := BaireMeasurableSet.isMeagre_of_forall_isMeagre_curry_right)}`isMeagre_of_forall_isMeagre_curry_right`:
+  the meagre-sections forms.
 
 ## References
 
-* K. Kuratowski and S. Ulam, *Quelques propriétés topologiques du produit combinatoire*,
+* K. Kuratowski and S. Ulam, _Quelques propriétés topologiques du produit combinatoire_,
   Fundamenta Mathematicae 19 (1932), 247–251.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, Theorem 8.41.
-* The statements and the proof of the converse direction follow Mathlib PR #17368 by
-  Felix Weilacher (`curry_le_residual`, `IsMeagre.prod_left`, and the `BaireMeasurableSet`
-  forms of the theorem).
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, Theorem 8.41.
+* The statements and the proof of the converse direction follow Mathlib PR #17368 by Felix Weilacher
+  ({forward (full := TauCeti.curry_le_residual)}`curry_le_residual`, {forward}`IsMeagre.prod_left`,
+  and the {name}`BaireMeasurableSet` forms of the theorem).
 -/
 
 public section
@@ -65,8 +76,8 @@ section Sections
 
 variable [SecondCountableTopology Y] {s : Set (X × Y)}
 
-/-- If `s` is a dense open subset of `X × Y` with `Y` second countable, then for comeagrely many
-`x` the section `(x, ·) ⁻¹' s` is dense. -/
+/-- If {lean}`s` is a dense open subset of $`X \times Y` with {lean}`Y` second countable, then for
+comeagrely many $`x` the section {forward_lean}`(x, ·) ⁻¹' s` is dense. -/
 theorem Dense.eventually_dense_curry_left (hd : Dense s) (ho : IsOpen s) :
     ∀ᵇ x : X, Dense ((x, ·) ⁻¹' s) := by
   -- For a basic open set `t` of `Y`, the set of `x` whose section meets `t` is the projection
@@ -87,8 +98,8 @@ theorem Dense.eventually_dense_curry_left (hd : Dense s) (ho : IsOpen s) :
   subst hx
   exact ⟨y, hyt, hxy⟩
 
-/-- If `s` is a nowhere dense subset of `X × Y` with `Y` second countable, then for comeagrely many
-`x` the section `(x, ·) ⁻¹' s` is nowhere dense. -/
+/-- If {lean}`s` is a nowhere dense subset of $`X \times Y` with {lean}`Y` second countable, then
+for comeagrely many $`x` the section {forward_lean}`(x, ·) ⁻¹' s` is nowhere dense. -/
 theorem IsNowhereDense.eventually_isNowhereDense_curry_left (hs : IsNowhereDense s) :
     ∀ᵇ x : X, IsNowhereDense ((x, ·) ⁻¹' s) := by
   obtain ⟨ho, hd⟩ := isClosed_isNowhereDense_iff_compl.1 ⟨isClosed_closure, hs.closure⟩
@@ -98,8 +109,9 @@ theorem IsNowhereDense.eventually_isNowhereDense_curry_left (hs : IsNowhereDense
 
 namespace TauCeti
 
-/-- **One half of the Kuratowski–Ulam theorem.** If `Y` is second countable, every comeagre subset
-of `X × Y` has comeagre sections `(x, ·) ⁻¹' s` over a comeagre set of `x`. -/
+/-- *One half of the Kuratowski–Ulam theorem.* If {lean}`Y` is second countable, every comeagre
+subset of $`X \times Y` has comeagre sections {forward_lean}`(x, ·) ⁻¹' s` over a comeagre set of
+$`x`. -/
 theorem curry_le_residual : (residual X).curry (residual Y) ≤ residual (X × Y) := by
   refine le_countableGenerate_iff_of_countableInterFilter.2 ?_
   rintro s ⟨ho, hd⟩
@@ -107,22 +119,23 @@ theorem curry_le_residual : (residual X).curry (residual Y) ≤ residual (X × Y
   filter_upwards [hd.eventually_dense_curry_left ho] with x hx
   exact residual_of_dense_open (ho.preimage (by fun_prop)) hx
 
-/-- **One half of the Kuratowski–Ulam theorem.** If `Y` is second countable and `s` is comeagre
-in `X × Y`, then comeagrely many sections `(x, ·) ⁻¹' s` are comeagre. -/
+/-- *One half of the Kuratowski–Ulam theorem.* If {lean}`Y` is second countable and {lean}`s` is
+comeagre in $`X \times Y`, then comeagrely many sections {forward_lean}`(x, ·) ⁻¹' s` are comeagre.
+-/
 theorem eventually_eventually_left_of_mem_residual (hs : s ∈ residual (X × Y)) :
     ∀ᵇ x : X, ∀ᵇ y : Y, (x, y) ∈ s :=
   curry_le_residual hs
 
 end TauCeti
 
-/-- If `Y` is second countable and `s` is meagre in `X × Y`, then comeagrely many sections
-`(x, ·) ⁻¹' s` are meagre. -/
+/-- If {lean}`Y` is second countable and {lean}`s` is meagre in $`X \times Y`, then comeagrely many
+sections {forward_lean}`(x, ·) ⁻¹' s` are meagre. -/
 theorem IsMeagre.eventually_isMeagre_curry_left (hs : IsMeagre s) :
     ∀ᵇ x : X, IsMeagre ((x, ·) ⁻¹' s) :=
   TauCeti.eventually_eventually_left_of_mem_residual hs
 
-/-- If `Y` is second countable and `s` has the Baire property in `X × Y`, then comeagrely many
-sections `(x, ·) ⁻¹' s` have the Baire property. -/
+/-- If {lean}`Y` is second countable and {lean}`s` has the Baire property in $`X \times Y`, then
+comeagrely many sections {forward_lean}`(x, ·) ⁻¹' s` have the Baire property. -/
 theorem BaireMeasurableSet.baireMeasurableSet_curry_left (hs : BaireMeasurableSet s) :
     ∀ᵇ x : X, BaireMeasurableSet ((x, ·) ⁻¹' s) := by
   obtain ⟨u, hu, hsu⟩ := hs.residualEq_isOpen
@@ -133,8 +146,9 @@ end Sections
 
 namespace TauCeti
 
-/-- **One half of the Kuratowski–Ulam theorem.** If `X` is second countable and `s` is comeagre
-in `X × Y`, then comeagrely many sections `(·, y) ⁻¹' s` are comeagre. -/
+/-- *One half of the Kuratowski–Ulam theorem.* If {lean}`X` is second countable and {lean}`s` is
+comeagre in $`X \times Y`, then comeagrely many sections {forward_lean}`(·, y) ⁻¹' s` are comeagre.
+-/
 theorem eventually_eventually_right_of_mem_residual [SecondCountableTopology X]
     {s : Set (X × Y)} (hs : s ∈ residual (X × Y)) : ∀ᵇ y : Y, ∀ᵇ x : X, (x, y) ∈ s :=
   eventually_eventually_left_of_mem_residual
@@ -142,8 +156,8 @@ theorem eventually_eventually_right_of_mem_residual [SecondCountableTopology X]
 
 end TauCeti
 
-/-- If `X` is second countable and `s` is meagre in `X × Y`, then comeagrely many sections
-`(·, y) ⁻¹' s` are meagre. -/
+/-- If {lean}`X` is second countable and {lean}`s` is meagre in $`X \times Y`, then comeagrely many
+sections {forward_lean}`(·, y) ⁻¹' s` are meagre. -/
 theorem IsMeagre.eventually_isMeagre_curry_right [SecondCountableTopology X] {s : Set (X × Y)}
     (hs : IsMeagre s) : ∀ᵇ y : Y, IsMeagre ((·, y) ⁻¹' s) :=
   TauCeti.eventually_eventually_right_of_mem_residual hs
@@ -158,8 +172,8 @@ theorem IsMeagre.prod_right {t : Set Y} (ht : IsMeagre t) (s : Set X) : IsMeagre
 
 namespace BaireMeasurableSet
 
-/-- If `X` is second countable and `s` has the Baire property in `X × Y`, then comeagrely many
-sections `(·, y) ⁻¹' s` have the Baire property. -/
+/-- If {lean}`X` is second countable and {lean}`s` has the Baire property in $`X \times Y`, then
+comeagrely many sections {forward_lean}`(·, y) ⁻¹' s` have the Baire property. -/
 theorem baireMeasurableSet_curry_right [SecondCountableTopology X] {s : Set (X × Y)}
     (hs : BaireMeasurableSet s) : ∀ᵇ y : Y, BaireMeasurableSet ((·, y) ⁻¹' s) :=
   (hs.preimage continuous_swap (Homeomorph.prodComm Y X).isOpenMap).baireMeasurableSet_curry_left
@@ -168,9 +182,9 @@ section Left
 
 variable [SecondCountableTopology Y] {s : Set (X × Y)}
 
-/-- If `Y` is second countable, a non-meagre set `s` with the Baire property in `X × Y` is
-frequently met along the curried residual filter: the set of `x` whose section `(x, ·) ⁻¹' s` is
-non-meagre is itself non-meagre. -/
+/-- If {lean}`Y` is second countable, a non-meagre set {lean}`s` with the Baire property in
+$`X \times Y` is frequently met along the curried residual filter: the set of $`x` whose section
+{forward_lean}`(x, ·) ⁻¹' s` is non-meagre is itself non-meagre. -/
 theorem frequently_curry_of_not_isMeagre (hs : BaireMeasurableSet s) (hn : ¬ IsMeagre s) :
     ∃ᶠ p in (residual X).curry (residual Y), p ∈ s := by
   obtain ⟨u, hu, hsu⟩ := hs.residualEq_isOpen
@@ -192,9 +206,10 @@ theorem frequently_curry_of_not_isMeagre (hs : BaireMeasurableSet s) (hn : ¬ Is
   rintro ⟨x, y⟩ ⟨⟨hx, hy⟩, hpsu⟩
   exact hpsu.2 (hx y hy)
 
-/-- **The Kuratowski–Ulam theorem.** If `Y` is second countable, a set `s` with the Baire property
-in `X × Y` is comeagre if and only if comeagrely many sections `(x, ·) ⁻¹' s` are comeagre, that
-is, if and only if it belongs to the curried residual filter `(residual X).curry (residual Y)`. -/
+/-- *The Kuratowski–Ulam theorem.* If {lean}`Y` is second countable, a set {lean}`s` with the Baire
+property in $`X \times Y` is comeagre if and only if comeagrely many sections
+{forward_lean}`(x, ·) ⁻¹' s` are comeagre, that is, if and only if it belongs to the curried
+residual filter {lean}`(residual X).curry (residual Y)`. -/
 theorem eventually_eventually_left_iff_mem_residual (hs : BaireMeasurableSet s) :
     (∀ᵇ x : X, ∀ᵇ y : Y, (x, y) ∈ s) ↔ s ∈ residual (X × Y) := by
   rw [← mem_curry_iff]
@@ -203,24 +218,24 @@ theorem eventually_eventually_left_iff_mem_residual (hs : BaireMeasurableSet s) 
   have hn : ¬ IsMeagre sᶜ := by rwa [IsMeagre, compl_compl]
   exact hs.compl.frequently_curry_of_not_isMeagre hn (mem_of_superset h fun _ hp hpc ↦ hpc hp)
 
-/-- **The Kuratowski–Ulam theorem**, meagre form. If `Y` is second countable, a set `s` with the
-Baire property in `X × Y` is meagre if and only if comeagrely many sections `(x, ·) ⁻¹' s` are
-meagre. -/
+/-- *The Kuratowski–Ulam theorem*, meagre form. If {lean}`Y` is second countable, a set {lean}`s`
+with the Baire property in $`X \times Y` is meagre if and only if comeagrely many sections
+{forward_lean}`(x, ·) ⁻¹' s` are meagre. -/
 theorem eventually_isMeagre_curry_left_iff_isMeagre (hs : BaireMeasurableSet s) :
     (∀ᵇ x : X, IsMeagre ((x, ·) ⁻¹' s)) ↔ IsMeagre s :=
   hs.compl.eventually_eventually_left_iff_mem_residual
 
-/-- If `Y` is second countable, a set with the Baire property in `X × Y` all of whose sections
-`(x, ·) ⁻¹' s` are meagre is meagre. -/
+/-- If {lean}`Y` is second countable, a set with the Baire property in $`X \times Y` all of whose
+sections {forward_lean}`(x, ·) ⁻¹' s` are meagre is meagre. -/
 theorem isMeagre_of_forall_isMeagre_curry_left (hs : BaireMeasurableSet s)
     (h : ∀ x, IsMeagre ((x, ·) ⁻¹' s)) : IsMeagre s :=
   hs.eventually_isMeagre_curry_left_iff_isMeagre.1 (Eventually.of_forall h)
 
 end Left
 
-/-- **The Kuratowski–Ulam theorem**, right-hand form. If `X` is second countable, a set `s` with
-the Baire property in `X × Y` is comeagre if and only if comeagrely many sections `(·, y) ⁻¹' s`
-are comeagre. -/
+/-- *The Kuratowski–Ulam theorem*, right-hand form. If {lean}`X` is second countable, a set
+{lean}`s` with the Baire property in $`X \times Y` is comeagre if and only if comeagrely many
+sections {forward_lean}`(·, y) ⁻¹' s` are comeagre. -/
 theorem eventually_eventually_right_iff_mem_residual [SecondCountableTopology X]
     {s : Set (X × Y)} (hs : BaireMeasurableSet s) :
     (∀ᵇ y : Y, ∀ᵇ x : X, (x, y) ∈ s) ↔ s ∈ residual (X × Y) := by
@@ -236,16 +251,16 @@ theorem eventually_eventually_swap [SecondCountableTopology X] [SecondCountableT
   hs.eventually_eventually_left_iff_mem_residual.trans
     hs.eventually_eventually_right_iff_mem_residual.symm
 
-/-- **The Kuratowski–Ulam theorem**, right-hand meagre form. If `X` is second countable, a set `s`
-with the Baire property in `X × Y` is meagre if and only if comeagrely many sections
-`(·, y) ⁻¹' s` are meagre. -/
+/-- *The Kuratowski–Ulam theorem*, right-hand meagre form. If {lean}`X` is second countable, a set
+{lean}`s` with the Baire property in $`X \times Y` is meagre if and only if comeagrely many sections
+{forward_lean}`(·, y) ⁻¹' s` are meagre. -/
 theorem eventually_isMeagre_curry_right_iff_isMeagre [SecondCountableTopology X]
     {s : Set (X × Y)} (hs : BaireMeasurableSet s) :
     (∀ᵇ y : Y, IsMeagre ((·, y) ⁻¹' s)) ↔ IsMeagre s :=
   hs.compl.eventually_eventually_right_iff_mem_residual
 
-/-- If `X` is second countable, a set with the Baire property in `X × Y` all of whose sections
-`(·, y) ⁻¹' s` are meagre is meagre. -/
+/-- If {lean}`X` is second countable, a set with the Baire property in $`X \times Y` all of whose
+sections {forward_lean}`(·, y) ⁻¹' s` are meagre is meagre. -/
 theorem isMeagre_of_forall_isMeagre_curry_right [SecondCountableTopology X] {s : Set (X × Y)}
     (hs : BaireMeasurableSet s) (h : ∀ y, IsMeagre ((·, y) ⁻¹' s)) : IsMeagre s :=
   hs.eventually_isMeagre_curry_right_iff_isMeagre.1 (Eventually.of_forall h)

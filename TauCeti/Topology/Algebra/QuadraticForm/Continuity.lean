@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # Continuity of quadratic maps
 

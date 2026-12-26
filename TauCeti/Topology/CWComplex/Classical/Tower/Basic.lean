@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.CWComplex.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The union of a tower of CW complexes
 
-Let `W 0, W 1, …` be subsets of a space `X`, each a CW complex relative to a common base `D`, and
-suppose each stage is a subcomplex of the next with the same cells: a map
-`ι k n : cell (W k) n → cell (W (k + 1)) n` labels the `n`-cells of `W k` among those of
-`W (k + 1)`, and preserves characteristic maps. Suppose that a subset of the union `⋃ k, W k` is
-closed in `X` as soon as its intersection with every stage is closed in `X`. Closedness is meant in
-`X` throughout, not in the union: when the stages are closed in `X`, this asks that the union carry
-the final topology of its stages and be closed in `X`. Then the union is a CW complex relative to
-`D` (`TauCeti.relCWComplexTowerUnion`). With `D = ∅`, `Topology.RelCWComplex.toCWComplex` turns it
-into an absolute CW complex.
+Let $`W 0, W 1, \ldots` be subsets of a space $`X`, each a CW complex relative to a common base
+$`D`, and suppose each stage is a subcomplex of the next with the same cells: a map
+$`\iota(k, n) : \operatorname{cell}(W(k), n) \to \operatorname{cell}(W(k + 1), n)` labels the
+$`n`-cells of $`W(k)` among those of $`W(k + 1)`, and preserves characteristic maps. Suppose that a
+subset of the union $`\bigcup k, W k` is closed in $`X` as soon as its intersection with every stage
+is closed in $`X`. Closedness is meant in $`X` throughout, not in the union: when the stages are
+closed in $`X`, this asks that the union carry the final topology of its stages and be closed in
+$`X`. Then the union is a CW complex relative to $`D` ({forward}`TauCeti.relCWComplexTowerUnion`).
+With $`D = \emptyset`, {name}`Topology.RelCWComplex.toCWComplex` turns it into an absolute CW
+complex.
 
-An `n`-cell of the union is born at a definite stage: it is an `n`-cell of `W 0`, or an `n`-cell of
-`W (k + 1)` outside the image of `ι k n` (`TauCeti.towerNewCells`). So the `n`-cells of the union
-are the disjoint union over `k` of the new `n`-cells of `W k`, with their characteristic maps in
-`W k` (`TauCeti.relCWComplexTowerUnionCellEquiv`). The cells of the stages may have arbitrary
-dimensions in any order of the stages: a later stage may add cells of lower dimension than an
-earlier one. When `X` is Hausdorff, every stage `W k` is a subcomplex of the union, consisting of
-the cells born at stages up to `k` (`TauCeti.towerUnionSubcomplex`).
+An $`n`-cell of the union is born at a definite stage: it is an $`n`-cell of $`W(0)`, or an
+$`n`-cell of $`W(k + 1)` outside the image of $`\iota k n` ({forward}`TauCeti.towerNewCells`). So
+the $`n`-cells of the union are the disjoint union over $`k` of the new $`n`-cells of $`W(k)`, with
+their characteristic maps in $`W(k)` ({forward}`TauCeti.relCWComplexTowerUnionCellEquiv`). The cells
+of the stages may have arbitrary dimensions in any order of the stages: a later stage may add cells
+of lower dimension than an earlier one. When $`X` is Hausdorff, every stage $`W(k)` is a subcomplex
+of the union, consisting of the cells born at stages up to $`k`
+({forward}`TauCeti.towerUnionSubcomplex`).
 
-The proof checks the axioms of a relative CW complex directly. A cell of `W j` reappears in every
+The proof checks the axioms of a relative CW complex directly. A cell of $`W(j)` reappears in every
 later stage with the same characteristic map, so the open cells of two new cells, born at stages
-`j ≤ k`, can be compared inside `W k`, where the earlier one is not new. Closure-finiteness of a
-cell born at stage `k` is closure-finiteness in `W k`, since every cell of `W k` has the same
+$`j \le k`, can be compared inside $`W(k)`, where the earlier one is not new. Closure-finiteness of
+a cell born at stage $`k` is closure-finiteness in $`W(k)`, since every cell of $`W(k)` has the same
 closed cell as the cell of the union at which it was born. The weak topology of the union follows
 from that of each stage together with the closedness hypothesis on the union.
 
-The hypothesis on the topology holds, for instance, when `X` is the colimit of a sequence of
-closed embeddings and `W k` is the image of the `k`-th space: the union of the stages is all of
-`X`, and the colimit topology is the final topology of the stages. So the colimit of a sequence of
+The hypothesis on the topology holds, for instance, when $`X` is the colimit of a sequence of
+closed embeddings and $`W(k)` is the image of the $`k`-th space: the union of the stages is all of
+$`X`, and the colimit topology is the final topology of the stages. So the colimit of a sequence of
 cell attachments of arbitrary dimensions, each stage a CW complex having the previous one as a
 subcomplex, is a CW complex once every stage is identified with its image in the colimit.
 
 ## Main definitions
 
-* `TauCeti.towerNewCells`: the `n`-cells of `W k` not coming from `W (k - 1)`.
-* `TauCeti.relCWComplexTowerUnion`: the CW structure on `⋃ k, W k` relative to `D`.
-* `TauCeti.relCWComplexTowerUnionCellEquiv`: its `n`-cells are the new `n`-cells of the stages.
-* `TauCeti.towerUnionSubcomplex`: the stage `W k` as a subcomplex of the union.
+* {forward}`TauCeti.towerNewCells`: the $`n`-cells of $`W(k)` not coming from $`W(k - 1)`.
+* {forward}`TauCeti.relCWComplexTowerUnion`: the CW structure on $`\bigcup k, W k` relative to $`D`.
+* {forward}`TauCeti.relCWComplexTowerUnionCellEquiv`: its $`n`-cells are the new $`n`-cells of the
+  stages.
+* {forward}`TauCeti.towerUnionSubcomplex`: the stage $`W(k)` as a subcomplex of the union.
 
 ## Main results
 
-* `TauCeti.monotone_of_map_eq`: the stages increase.
-* `TauCeti.exists_mem_towerNewCells_map_eq`: every cell of `W k` is born at a stage `j ≤ k`.
+* {forward}`TauCeti.monotone_of_map_eq`: the stages increase.
+* {forward}`TauCeti.exists_mem_towerNewCells_map_eq`: every cell of $`W(k)` is born at a stage
+  $`j \le k`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, where a CW complex is built by attaching cells inductively and given the weak
   topology of the union of its stages, and the Appendix for the topology of cell complexes.
 -/
@@ -75,8 +82,8 @@ section NewCells
 
 variable (ι : ∀ k n, cell (W k) n → cell (W (k + 1)) n)
 
-/-- The `n`-cells of the stage `W k` that are new at that stage: every `n`-cell of `W 0`, and the
-`n`-cells of `W (k + 1)` outside the image of `ι k n`. -/
+/-- The {lean}`n`-cells of the stage {lean}`W k` that are new at that stage: every {lean}`n`-cell of
+{lean}`W 0`, and the {lean}`n`-cells of {lean}`W (k + 1)` outside the image of {lean}`ι k n`. -/
 def towerNewCells (k n : ℕ) : Set (cell (W k) n) :=
   match k with
   | 0 => univ
@@ -95,8 +102,8 @@ end NewCells
 
 variable {ι : ∀ k n, cell (W k) n → cell (W (k + 1)) n}
 
-/-- A cell of `W j` reappears in every later stage `W k` with the same characteristic map, and it
-is not new there when `j < k`. -/
+/-- A cell of {lean}`W j` reappears in every later stage {lean}`W k` with the same characteristic
+map, and it is not new there when $`j < k`. -/
 private lemma exists_map_eq_of_le (hι : ∀ k n i, map n (ι k n i) = map n i) {j k n : ℕ}
     (hjk : j ≤ k) (i : cell (W j) n) :
     ∃ i' : cell (W k) n, map n i' = map n i ∧ (j < k → i' ∉ towerNewCells ι k n) := by
@@ -115,8 +122,8 @@ theorem monotone_of_map_eq (hι : ∀ k n i, map n (ι k n i) = map n i) : Monot
   · rw [closedCell, ← hι k n i] at hx
     exact closedCell_subset_complex n (ι k n i) hx
 
-/-- Every cell of the stage `W k` is born at a stage `j ≤ k`: some new cell of `W j` has the same
-characteristic map. -/
+/-- Every cell of the stage {lean}`W k` is born at a stage $`j \le k`: some new cell of $`W(j)` has
+the same characteristic map. -/
 theorem exists_mem_towerNewCells_map_eq (hι : ∀ k n i, map n (ι k n i) = map n i) {k n : ℕ}
     (i : cell (W k) n) : ∃ j ≤ k, ∃ i' ∈ towerNewCells ι j n, map n i' = map n i := by
   induction k with
@@ -128,7 +135,7 @@ theorem exists_mem_towerNewCells_map_eq (hι : ∀ k n i, map n (ι k n i) = map
       exact ⟨j, hjk.trans k.le_succ, i', hi', hmap.trans (hι k n i₀).symm⟩
     · exact ⟨k + 1, le_rfl, i, (mem_towerNewCells_succ ι).2 hi, rfl⟩
 
-/-- Open cells of two new cells born at stages `j ≤ k` are disjoint unless the cells coincide. -/
+/-- Open cells of two new cells born at stages $`j \le k` are disjoint unless the cells coincide. -/
 private lemma disjoint_image_ball_of_le (hι : ∀ k n i, map n (ι k n i) = map n i) {j k n m : ℕ}
     (hjk : j ≤ k) (i : towerNewCells ι j n) (i' : towerNewCells ι k m)
     (hne : (⟨n, j, i⟩ : Σ n, Σ k, towerNewCells ι k n) ≠ ⟨m, k, i'⟩) :
@@ -144,15 +151,16 @@ private lemma disjoint_image_ball_of_le (hι : ∀ k n i, map n (ι k n i) = map
     rw [Subtype.ext (eq_of_heq h)]
 
 variable (ι) in
-/-- **The union of a tower of CW complexes.** Let each `W k` be a CW complex relative to `D`, and
-let `ι k n` send the `n`-cells of `W k` to `n`-cells of `W (k + 1)` with the same characteristic
-maps. If a subset of `⋃ k, W k` is closed in `X` as soon as its intersection with every `W k` is
-closed in `X`, then `⋃ k, W k` is a CW complex relative to `D`. When the stages are closed in `X`,
-this hypothesis asks that the union carry the final topology of its stages and be closed in `X`.
-Its `n`-cells are the new `n`-cells of the stages (`TauCeti.towerNewCells`), with their
-characteristic maps in their stage.
+/-- *The union of a tower of CW complexes.* Let each $`W(k)` be a CW complex relative to {lean}`D`,
+and let $`\iota k n` send the $`n`-cells of $`W(k)` to $`n`-cells of $`W(k + 1)` with the same
+characteristic maps. If a subset of {lean}`⋃ k, W k` is closed in {lean}`X` as soon as its
+intersection with every $`W(k)` is closed in {lean}`X`, then {lean}`⋃ k, W k` is a CW complex
+relative to {lean}`D`. When the stages are closed in {lean}`X`, this hypothesis asks that the union
+carry the final topology of its stages and be closed in {lean}`X`. Its $`n`-cells are the new
+$`n`-cells of the stages ({name}`TauCeti.towerNewCells`), with their characteristic maps in their
+stage.
 
-The structure is not an instance: it depends on the labels `ι`. -/
+The structure is not an instance: it depends on the labels {lean}`ι`. -/
 @[instance_reducible]
 def relCWComplexTowerUnion (hι : ∀ k n i, map n (ι k n i) = map n i)
     (hW : ∀ A ⊆ ⋃ k, W k, (∀ k, IsClosed (A ∩ W k)) → IsClosed A) :
@@ -201,34 +209,38 @@ def relCWComplexTowerUnion (hι : ∀ k n i, map n (ι k n i) = map n i)
 variable (hι : ∀ k n i, map n (ι k n i) = map n i)
   (hW : ∀ A ⊆ ⋃ k, W k, (∀ k, IsClosed (A ∩ W k)) → IsClosed A)
 
-/-- The `n`-cells of the union of a tower of CW complexes are the new `n`-cells of its stages. -/
+/-- The {lean}`n`-cells of the union of a tower of CW complexes are the new {lean}`n`-cells of its
+stages. -/
 def relCWComplexTowerUnionCellEquiv (n : ℕ) :
     @cell X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) n ≃ Σ k, towerNewCells ι k n :=
   Equiv.refl _
 
-/-- The characteristic map of a new cell of `W k`, as a cell of the union, is its characteristic
-map in `W k`. -/
+/-- The characteristic map of a new cell of {lean}`W k`, as a cell of the union, is its
+characteristic map in {lean}`W k`. -/
 @[simp]
 lemma map_relCWComplexTowerUnion (n k : ℕ) (i : towerNewCells ι k n) :
     @map X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) n
       ((relCWComplexTowerUnionCellEquiv hι hW n).symm ⟨k, i⟩) = map n (i : cell (W k) n) :=
   (rfl)
 
-/-- The open cell of a new cell of `W k`, as a cell of the union, is its open cell in `W k`. -/
+/-- The open cell of a new cell of {lean}`W k`, as a cell of the union, is its open cell in
+{lean}`W k`. -/
 @[simp]
 lemma openCell_relCWComplexTowerUnion (n k : ℕ) (i : towerNewCells ι k n) :
     @openCell X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) n
       ((relCWComplexTowerUnionCellEquiv hι hW n).symm ⟨k, i⟩) = openCell n (i : cell (W k) n) :=
   (rfl)
 
-/-- The closed cell of a new cell of `W k`, as a cell of the union, is its closed cell in `W k`. -/
+/-- The closed cell of a new cell of {lean}`W k`, as a cell of the union, is its closed cell in
+{lean}`W k`. -/
 @[simp]
 lemma closedCell_relCWComplexTowerUnion (n k : ℕ) (i : towerNewCells ι k n) :
     @closedCell X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) n
       ((relCWComplexTowerUnionCellEquiv hι hW n).symm ⟨k, i⟩) = closedCell n (i : cell (W k) n) :=
   (rfl)
 
-/-- The boundary of a new cell of `W k`, as a cell of the union, is its boundary in `W k`. -/
+/-- The boundary of a new cell of {lean}`W k`, as a cell of the union, is its boundary in
+{lean}`W k`. -/
 @[simp]
 lemma cellFrontier_relCWComplexTowerUnion (n k : ℕ) (i : towerNewCells ι k n) :
     @cellFrontier X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) n
@@ -238,8 +250,8 @@ lemma cellFrontier_relCWComplexTowerUnion (n k : ℕ) (i : towerNewCells ι k n)
 
 variable [T2Space X]
 
-/-- The stage `W k` of a tower of CW complexes is a subcomplex of the union, made of the cells born
-at the stages `j ≤ k`. -/
+/-- The stage {lean}`W k` of a tower of CW complexes is a subcomplex of the union, made of the cells
+born at the stages $`j \le k`. -/
 def towerUnionSubcomplex (k : ℕ) :
     @Subcomplex X _ (⋃ k, W k) D (relCWComplexTowerUnion ι hι hW) :=
   letI := relCWComplexTowerUnion ι hι hW
@@ -256,15 +268,15 @@ def towerUnionSubcomplex (k : ℕ) :
         refine subset_iUnion₂_of_subset n ⟨_, ⟨⟨j, i', hi'⟩, hjk, rfl⟩⟩ ?_
         rw [openCell_relCWComplexTowerUnion, openCell, openCell, hmap] }
 
-/-- The stage `W k`, as a subcomplex of the union, is `W k`. -/
+/-- The stage {lean}`W k`, as a subcomplex of the union, is {lean}`W k`. -/
 @[simp]
 lemma coe_towerUnionSubcomplex (k : ℕ) :
     letI := relCWComplexTowerUnion ι hι hW
     (towerUnionSubcomplex hι hW k : Set X) = W k :=
   (rfl)
 
-/-- The `n`-cells of the stage `W k`, as a subcomplex of the union, are the new `n`-cells of the
-stages `j ≤ k`. -/
+/-- The {lean}`n`-cells of the stage {lean}`W k`, as a subcomplex of the union, are the new
+{lean}`n`-cells of the stages $`j \le k`. -/
 @[simp]
 lemma towerUnionSubcomplex_I (k n : ℕ) :
     letI := relCWComplexTowerUnion ι hι hW

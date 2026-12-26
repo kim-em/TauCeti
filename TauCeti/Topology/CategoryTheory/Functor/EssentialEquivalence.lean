@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Topology.CategoryTheory.Functor.Continuous
 public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological essential equivalences
 
-A functor `F : C ⥤ D` between categories whose objects and total arrows carry topologies is a
-topological essential equivalence (`CategoryTheory.Functor.IsTopologicalEssentialEquivalence`), in
-the sense of Moerdijk and Mrčun, when it is
+A functor $`F \colon C \to D` between categories whose objects and total arrows carry topologies is
+a topological essential equivalence
+({forward}`CategoryTheory.Functor.IsTopologicalEssentialEquivalence`), in the sense of Moerdijk and
+Mrčun, when it is
 
-* full in the topological sense (`CategoryTheory.Functor.IsTopologicallyFull`): it is full and
-  continuous on objects, and the total arrows of `C` carry the topology induced by
-  `a ↦ (F a, a.left, a.right)`, so that, when `F` is also faithful, they are the fibre product of
-  the arrows of `D` with `C × C` over `D × D`;
+* full in the topological sense ({forward}`CategoryTheory.Functor.IsTopologicallyFull`): it is full
+  and continuous on objects, and the total arrows of $`C` carry the topology induced by
+  $`a \mapsto (F(a), \operatorname{left}(a), \operatorname{right}(a))`, so that, when $`F` is also
+  faithful, they are the fibre product of the arrows of $`D` with $`C \times C` over $`D \times D`;
 * essentially surjective in the topological sense
-  (`CategoryTheory.Functor.IsTopologicallyEssSurj`): every object `y` of `D` has a neighbourhood
-  on which an object `c y'` of `C` and an arrow `F (c y') ⟶ y'` of `D` can be chosen continuously
-  at `y`.
+  ({forward}`CategoryTheory.Functor.IsTopologicallyEssSurj`): every object $`y` of $`D` has a
+  neighbourhood on which an object $`c(y')` of $`C` and an arrow $`F(c(y')) \to y'` of $`D` can be
+  chosen continuously at $`y`.
 
-Moerdijk and Mrčun also ask `F` to be faithful; this predicate does not include it.
+Moerdijk and Mrčun also ask $`F` to be faithful; this predicate does not include it.
 
-For a Lie groupoid essential equivalence, the second condition comes from the surjective
-submersion `(x, g) ↦ t g` defined on pairs of an object `x` and an arrow `g` out of `F x`.
-When the target map of `D` is a local homeomorphism, as for an étale groupoid, the continuous local
-choices exist as soon as `F` is essentially surjective and its object map is a local
-homeomorphism (`CategoryTheory.Functor.isTopologicallyEssSurj_of_isLocalHomeomorph`).
-Conversely, a topologically essentially surjective functor into a groupoid is essentially
-surjective (`CategoryTheory.Functor.IsTopologicallyEssSurj.essSurj`). When every object of `C`
-has a compact neighbourhood, the continuous local choices also reach compact sets from compact
-sets: every compact set `K` of objects of `D` lies in the targets of arrows out of the image of a
-compact set of objects of `C`
-(`CategoryTheory.Functor.IsTopologicallyEssSurj.exists_isCompact_forall_mem_exists_nonempty_hom`).
+For a Lie groupoid essential equivalence, the second condition comes from the surjective submersion
+$`(x, g) \mapsto t g` defined on pairs of an object $`x` and an arrow $`g` out of $`F(x)`. When the
+target map of $`D` is a local homeomorphism, as for an étale groupoid, the continuous local choices
+exist as soon as $`F` is essentially surjective and its object map is a local homeomorphism
+({forward}`CategoryTheory.Functor.isTopologicallyEssSurj_of_isLocalHomeomorph`). Conversely, a
+topologically essentially surjective functor into a groupoid is essentially surjective
+({forward}`CategoryTheory.Functor.IsTopologicallyEssSurj.essSurj`). When every object of $`C` has a
+compact neighbourhood, the continuous local choices also reach compact sets from compact sets: every
+compact set $`K` of objects of $`D` lies in the targets of arrows out of the image of a compact set
+of objects of $`C`
+({forward}`CategoryTheory.Functor.IsTopologicallyEssSurj.exists_isCompact_forall_mem_exists_nonempty_hom`).
 
 Topological essential equivalences compose
-(`CategoryTheory.Functor.IsTopologicalEssentialEquivalence.comp`), when the last category is a
-topological groupoid. Topological fullness composes because the arrows of `C` are recorded by
-their images in `D` and their endpoints, and those images by their images in `E` and their
-endpoints (`CategoryTheory.Functor.IsTopologicallyFull.comp`). For essential surjectivity, a local
-choice `F (c₁ y') ⟶ y'` in `D` near `c₂ z`, carried to `E` by the second functor and followed by a
-local choice `G (c₂ z') ⟶ z'` in `E`, is a local choice for `F ⋙ G`, continuous because composition
-is (`CategoryTheory.Functor.IsTopologicallyEssSurj.comp`). A topologically full functor is
-continuous on total arrows (`CategoryTheory.Functor.IsTopologicallyFull.isTopologicallyContinuous`).
+({forward}`CategoryTheory.Functor.IsTopologicalEssentialEquivalence.comp`), when the last category
+is a topological groupoid. Topological fullness composes because the arrows of $`C` are recorded by
+their images in $`D` and their endpoints, and those images by their images in $`E` and their
+endpoints ({forward}`CategoryTheory.Functor.IsTopologicallyFull.comp`). For essential surjectivity,
+a local choice $`F(c_1(y')) \to y'` in $`D` near $`c_2 z`, carried to $`E` by the second functor and
+followed by a local choice $`G(c_2(z')) \to z'` in $`E`, is a local choice for $`F \ggg G`,
+continuous because composition is ({forward}`CategoryTheory.Functor.IsTopologicallyEssSurj.comp`). A
+topologically full functor is continuous on total arrows
+({forward}`CategoryTheory.Functor.IsTopologicallyFull.isTopologicallyContinuous`).
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Chapter 5.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -64,8 +69,9 @@ namespace CategoryTheory.Functor
 variable {C D : Type*} [Category C] [Category D] [TopologicalSpace C] [TopologicalSpace D]
   [TopologicalSpace (Quiver.Total C)] [TopologicalSpace (Quiver.Total D)]
 
-/-- A functor is *topologically full* when it is full and continuous on objects, and the total
-arrows of its source carry the topology induced by `a ↦ (F a, a.left, a.right)`. -/
+/-- A functor is _topologically full_ when it is full and continuous on objects, and the total
+arrows of its source carry the topology induced by
+$`a \mapsto (F(a), \operatorname{left}(a), \operatorname{right}(a))`. -/
 structure IsTopologicallyFull (F : C ⥤ D) : Prop where
   /-- The functor is full. -/
   full : F.Full
@@ -74,24 +80,24 @@ structure IsTopologicallyFull (F : C ⥤ D) : Prop where
   /-- The arrow topology of the source is induced by the image arrow and the two endpoints. -/
   isInducing : IsInducing fun a : Quiver.Total C ↦ (F.toPrefunctor.mapTotal a, a.left, a.right)
 
-/-- A functor is *topologically essentially surjective* when near every object `y` of the target
-one can choose an object `c y'` of the source and an arrow `α y' : F (c y') ⟶ y'`, both continuous
-at `y`. -/
+/-- A functor is _topologically essentially surjective_ when near every object $`y` of the target
+one can choose an object $`c(y')` of the source and an arrow $`\alpha(y') : F(c(y')) \to y'`, both
+continuous at $`y`. -/
 structure IsTopologicallyEssSurj (F : C ⥤ D) : Prop where
   /-- Continuous local choices of a preimage object and of an arrow from its image. -/
   exists_local_section : ∀ y : D, ∃ (c : D → C) (α : D → Quiver.Total D), ContinuousAt c y ∧
     ContinuousAt α y ∧ ∀ᶠ y' in 𝓝 y, (α y').left = F.obj (c y') ∧ (α y').right = y'
 
-/-- A functor is a *topological essential equivalence* when it is topologically full and
+/-- A functor is a _topological essential equivalence_ when it is topologically full and
 topologically essentially surjective. Faithfulness, which Moerdijk and Mrčun also ask for, is not
 included. -/
 structure IsTopologicalEssentialEquivalence (F : C ⥤ D) : Prop
     extends F.IsTopologicallyFull, F.IsTopologicallyEssSurj
 
 omit [TopologicalSpace (Quiver.Total C)] in
-/-- **Essential surjectivity along a local homeomorphism is topological.** Let `D` be a
-topological groupoid whose target map is a local homeomorphism, and `F : C ⥤ D` an essentially
-surjective functor whose object map is a local homeomorphism. Then `F` is topologically
+/-- *Essential surjectivity along a local homeomorphism is topological.* Let {lean}`D` be a
+topological groupoid whose target map is a local homeomorphism, and {lean}`F : C ⥤ D` an essentially
+surjective functor whose object map is a local homeomorphism. Then {lean}`F` is topologically
 essentially surjective. -/
 theorem isTopologicallyEssSurj_of_isLocalHomeomorph [IsGroupoid D]
     [TauCeti.IsTopologicalGroupoid D]
@@ -129,7 +135,7 @@ theorem isTopologicallyEssSurj_of_isLocalHomeomorph [IsGroupoid D]
 
 omit [TopologicalSpace (Quiver.Total C)] in
 /-- A topologically essentially surjective functor into a groupoid is essentially surjective: the
-local choice at `y` itself gives an arrow `F (c y) ⟶ y`, which is an isomorphism. -/
+local choice at $`y` itself gives an arrow $`F(c(y)) \to y`, which is an isomorphism. -/
 theorem IsTopologicallyEssSurj.essSurj [IsGroupoid D] {F : C ⥤ D}
     (hF : F.IsTopologicallyEssSurj) : F.EssSurj where
   mem_essImage y := by
@@ -138,10 +144,11 @@ theorem IsTopologicallyEssSurj.essSurj [IsGroupoid D] {F : C ⥤ D}
     exact ⟨c y, ⟨asIso (Quiver.homOfEq (α y).hom hl hr)⟩⟩
 
 omit [TopologicalSpace (Quiver.Total C)] in
-/-- **Compact sets of objects are reached from compact sets of preimages.** Let `F : C ⥤ D` be
-topologically essentially surjective, where every object of `C` has a compact neighbourhood. For
-every compact set `K` of objects of `D` there is a compact set `K'` of objects of `C` such that
-every object of `K` is the target of an arrow out of the image of some object of `K'`. -/
+/-- *Compact sets of objects are reached from compact sets of preimages.* Let {lean}`F : C ⥤ D` be
+topologically essentially surjective, where every object of {lean}`C` has a compact neighbourhood.
+For every compact set {lean}`K` of objects of {lean}`D` there is a compact set $`K'` of objects of
+{lean}`C` such that every object of {lean}`K` is the target of an arrow out of the image of some
+object of $`K'`. -/
 theorem IsTopologicallyEssSurj.exists_isCompact_forall_mem_exists_nonempty_hom
     [WeaklyLocallyCompactSpace C] {F : C ⥤ D} (hF : F.IsTopologicallyEssSurj) {K : Set D}
     (hK : IsCompact K) :
@@ -161,15 +168,16 @@ section Comp
 variable {E : Type*} [Category E] [TopologicalSpace E] [TopologicalSpace (Quiver.Total E)]
   {F : C ⥤ D} {G : D ⥤ E}
 
-/-- A topologically full functor is continuous on objects and on total arrows: its total arrow
-map is the first component of the inducing map `a ↦ (F a, a.left, a.right)`. -/
+/-- A topologically full functor is continuous on objects and on total arrows: its total arrow map
+is the first component of the inducing map
+$`a \mapsto (F(a), \operatorname{left}(a), \operatorname{right}(a))`. -/
 theorem IsTopologicallyFull.isTopologicallyContinuous (hF : F.IsTopologicallyFull) :
     F.IsTopologicallyContinuous :=
   ⟨hF.continuous_obj, continuous_fst.comp hF.isInducing.continuous⟩
 
-/-- **Topologically full functors compose.** The arrows of `C` carry the topology induced by
-their images in `D` and their endpoints, and those images carry the topology induced by their
-images in `E` and their endpoints. -/
+/-- *Topologically full functors compose.* The arrows of {lean}`C` carry the topology induced by
+their images in {lean}`D` and their endpoints, and those images carry the topology induced by their
+images in {lean}`E` and their endpoints. -/
 theorem IsTopologicallyFull.comp (hF : F.IsTopologicallyFull) (hG : G.IsTopologicallyFull) :
     (F ⋙ G).IsTopologicallyFull where
   full := have := hF.full; have := hG.full; inferInstance
@@ -189,11 +197,12 @@ theorem IsTopologicallyFull.comp (hF : F.IsTopologicallyFull) (hG : G.IsTopologi
           (hF.continuous_obj.comp (continuous_snd.comp continuous_snd)))).prodMk continuous_snd
 
 omit [TopologicalSpace (Quiver.Total C)] in
-/-- **Topologically essentially surjective functors compose.** Let `E` be a topological groupoid,
-and let `F : C ⥤ D` and `G : D ⥤ E` be topologically essentially surjective, with `G` continuous on
-total arrows. Then `F ⋙ G` is topologically essentially surjective: near `z : E`, the object
-`c₁ (c₂ z')` and the composite arrow `G (F (c₁ (c₂ z'))) ⟶ G (c₂ z') ⟶ z'` of the local choices
-for `G` and for `F` are a continuous local choice. -/
+/-- *Topologically essentially surjective functors compose.* Let {lean}`E` be a topological
+groupoid, and let {lean}`F : C ⥤ D` and {lean}`G : D ⥤ E` be topologically essentially surjective,
+with {lean}`G` continuous on total arrows. Then {lean}`F ⋙ G` is topologically essentially
+surjective: near $`z : E`, the object $`c_1(c_2(z'))` and the composite arrow
+$`G(F(c_1(c_2(z')))) \to G(c_2(z')) \to z'` of the local choices for {lean}`G` and for {lean}`F` are
+a continuous local choice. -/
 theorem IsTopologicallyEssSurj.comp [IsGroupoid E] [TauCeti.IsTopologicalGroupoid E]
     (hF : F.IsTopologicallyEssSurj) (hG : G.IsTopologicallyEssSurj)
     (hGc : Continuous G.toPrefunctor.mapTotal) : (F ⋙ G).IsTopologicallyEssSurj := by
@@ -217,7 +226,7 @@ theorem IsTopologicallyEssSurj.comp [IsGroupoid E] [TauCeti.IsTopologicalGroupoi
     simp only [hz', ↓reduceDIte]
     simp [u, h₁z'.1, h₂z'.2]
 
-/-- **Topological essential equivalences compose**, into a topological groupoid. -/
+/-- *Topological essential equivalences compose*, into a topological groupoid. -/
 theorem IsTopologicalEssentialEquivalence.comp [IsGroupoid E] [TauCeti.IsTopologicalGroupoid E]
     (hF : F.IsTopologicalEssentialEquivalence) (hG : G.IsTopologicalEssentialEquivalence) :
     (F ⋙ G).IsTopologicalEssentialEquivalence :=

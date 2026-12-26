@@ -7,37 +7,45 @@ module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal homomorphisms into restricted products
 
-A family of homomorphisms `φ i : Γ →* G i` whose values at each `γ` lie in the reference
-subgroup `U i` for all but finitely many `i` assembles into a homomorphism from `Γ` into the
-restricted product `Πʳ i, [G i, U i]`, the *diagonal*. The eventual-integrality evidence is an
-argument of the construction: for the classical example `Γ = G(K)` and `G i = G(K_v)` it is an
-arithmetic theorem about `Γ`, and nothing here manufactures it.
+A family of homomorphisms $`\varphi i`, a monoid homomorphism from $`\Gamma` to $`G i`, whose values
+at each $`\gamma` lie in the reference subgroup $`U i` for all but finitely many $`i` assembles into
+a homomorphism from $`\Gamma` into the restricted product $`\Pi^r i, [G i, U i]`, the _diagonal_.
+The eventual-integrality evidence is an argument of the construction: for the classical example
+$`\Gamma = G(K)` and $`G i = G(K_v)` it is an arithmetic theorem about $`\Gamma`, and nothing here
+manufactures it.
 
 This file records the diagonal, its coordinate formula, its kernel and the resulting injectivity
-criterion, its compatibility with componentwise maps, with a change of factors and with a
-change of reference family, and the continuity criterion. Continuity does not follow from
-continuity of the coordinate maps, because the restricted-product topology is finer than the
-topology induced from `Π i, G i`. The criterion asks for one cofinite set `S` of indices at which
-every `γ` is integral. Such a uniform set is what the restricted-product topology rewards: on the
-subset `{x | ∀ i ∈ S, x i ∈ U i}`, which then contains the image of the diagonal, it coincides
-with the topology induced from `Π i, G i`, so continuity there is decided by the coordinates.
+criterion, its compatibility with componentwise maps, with a change of factors and with a change of
+reference family, and the continuity criterion. Continuity does not follow from continuity of the
+coordinate maps, because the restricted-product topology is finer than the topology induced from
+$`\Pi i, G i`. The criterion asks for one cofinite set $`S` of indices at which every $`\gamma` is
+integral. Such a uniform set is what the restricted-product topology rewards: on the subset
+$`\{x \mid \forall i \in S,\ x i \in U i\}`, which then contains the image of the diagonal, it
+coincides with the topology induced from $`\Pi i, G i`, so continuity there is decided by the
+coordinates.
 
 The uniform integrality set cannot be dispensed with. For discrete groups with trivial reference
-subgroups, infinitely many of them nontrivial, take for `Γ` the finitely supported elements of the
-full product, topologised as a subspace of it. Its coordinate maps are continuous and each of its
-elements is eventually integral, yet the diagonal into the restricted product, which is discrete,
-is not continuous (`continuous_eval_and_not_continuous_rationalDiagonal_range_coeMonoidHom`).
+subgroups, infinitely many of them nontrivial, take for $`\Gamma` the finitely supported elements of
+the full product, topologised as a subspace of it. Its coordinate maps are continuous and each of
+its elements is eventually integral, yet the diagonal into the restricted product, which is
+discrete, is not continuous
+({forward (full := TauCeti.continuous_eval_and_not_continuous_rationalDiagonal_range_coeMonoidHom)}`continuous_eval_and_not_continuous_rationalDiagonal_range_coeMonoidHom`).
 
-The general statements have additive counterparts: `addRationalDiagonal` is the diagonal of a
-family of additive homomorphisms `Γ →+ G i`, with coordinate formula `addRationalDiagonal_apply`.
+The general statements have additive counterparts:
+{forward (full := TauCeti.addRationalDiagonal)}`addRationalDiagonal` is the diagonal of a family of
+additive homomorphisms from $`\Gamma` to $`G i`, with coordinate formula
+{forward (full := TauCeti.addRationalDiagonal_apply)}`addRationalDiagonal_apply`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -52,12 +60,12 @@ universe u v w z
 variable {ι : Type u} {G : ι → Type v}
 variable [∀ i, Group (G i)]
 
-/-- The diagonal homomorphism into a restricted product induced by a family of homomorphisms
-whose values are eventually in the reference subgroups. The eventual-integrality evidence `h` is
-an argument, not a consequence of the construction. -/
+/-- The diagonal homomorphism into a restricted product induced by a family of homomorphisms whose
+values are eventually in the reference subgroups. The eventual-integrality evidence {lean}`h` is an
+argument, not a consequence of the construction. -/
 @[to_additive addRationalDiagonal /-- The diagonal additive homomorphism into a restricted product
 induced by a family of additive homomorphisms whose values are eventually in the reference
-subgroups. The eventual-integrality evidence `h` is an argument, not a consequence of the
+subgroups. The eventual-integrality evidence {lean}`h` is an argument, not a consequence of the
 construction. -/]
 def rationalDiagonal {Γ : Type w} [MulOneClass Γ] (φ : ∀ i, Γ →* G i)
     (U : ∀ i, Subgroup (G i))
@@ -71,7 +79,7 @@ def rationalDiagonal {Γ : Type w} [MulOneClass Γ] (φ : ∀ i, Γ →* G i)
     ext i
     simp only [RestrictedProduct.mk_apply, RestrictedProduct.mul_apply, map_mul]
 
-/-- The `i`-th coordinate of the diagonal at `γ` is `φ i γ`. -/
+/-- The {lean}`i`-th coordinate of the diagonal at {lean}`γ` is {lean}`φ i γ`. -/
 @[to_additive (attr := simp) addRationalDiagonal_apply]
 theorem rationalDiagonal_apply {Γ : Type w} [MulOneClass Γ] (φ : ∀ i, Γ →* G i)
     (U : ∀ i, Subgroup (G i))
@@ -117,7 +125,7 @@ theorem injective_rationalDiagonal {Γ : Type w} [MulOneClass Γ] (φ : ∀ i, �
 
 /-- A componentwise map applied after the diagonal is the diagonal of the composed coordinate
 maps, whose eventual integrality follows from that of the original coordinates together with the
-hypothesis `hψ` that `ψ i` eventually maps `U i` into `V i`. -/
+hypothesis {lean}`hψ` that $`\psi i` eventually maps $`U i` into $`V i`. -/
 @[to_additive addRestrictedProductMap_comp_addRationalDiagonal]
 theorem restrictedProductMap_comp_rationalDiagonal {Γ : Type w} [MulOneClass Γ]
     {H : ι → Type z} [∀ i, Group (H i)]
@@ -133,8 +141,8 @@ theorem restrictedProductMap_comp_rationalDiagonal {Γ : Type w} [MulOneClass Γ
 
 /-- A change of factors applied after the diagonal is the diagonal of the transported coordinate
 maps, whose eventual integrality follows from that of the original coordinates together with the
-hypothesis `hψ` that `ψ i` eventually maps `U i` bijectively onto `V i`. The change of reference
-family is the case in which every `ψ i` is the identity. -/
+hypothesis {lean}`hψ` that $`\psi i` eventually maps $`U i` bijectively onto $`V i`. The change of
+reference family is the case in which every $`\psi i` is the identity. -/
 @[to_additive addRestrictedProductCongrRight_comp_addRationalDiagonal]
 theorem restrictedProductCongrRight_comp_rationalDiagonal {Γ : Type w} [MulOneClass Γ]
     {H : ι → Type z} [∀ i, Group (H i)]
@@ -163,7 +171,7 @@ theorem rationalDiagonal_change_family {Γ : Type w} [MulOneClass Γ] (φ : ∀ 
   simp
 
 /-- The diagonal is continuous when the coordinate maps are continuous and there is one cofinite
-set of indices at which every `γ` is integral. Pointwise eventual integrality alone builds the
+set of indices at which every $`\gamma` is integral. Pointwise eventual integrality alone builds the
 map but is not enough for continuity, because the restricted-product topology is finer than the
 topology induced from the full product. -/
 @[to_additive continuous_addRationalDiagonal]
@@ -192,14 +200,14 @@ theorem continuous_rationalDiagonal {Γ : Type w} [MulOneClass Γ] [TopologicalS
   rw [hfactor]
   exact (RestrictedProduct.continuous_inclusion hS').comp hf
 
-/-- The uniform integrality set in `continuous_rationalDiagonal` cannot be dropped. Take
-discrete groups with trivial reference subgroups, infinitely many of them nontrivial, and for `Γ`
-the range of the coercion from the restricted product to the full product, that is, the finitely
-supported elements, with the topology induced from the full product. The coordinate maps are
-continuous and every element of `Γ` is eventually integral (it is the coercion of an element of
-the restricted product), but the diagonal is not continuous:
-it would make the restricted-product topology the one induced from the full product,
-contradicting `not_isInducing_coe_bot`. -/
+/-- The uniform integrality set in {name}`continuous_rationalDiagonal` cannot be dropped. Take
+discrete groups with trivial reference subgroups, infinitely many of them nontrivial, and for
+$`\Gamma` the range of the coercion from the restricted product to the full product, that is, the
+finitely supported elements, with the topology induced from the full product. The coordinate maps
+are continuous and every element of $`\Gamma` is eventually integral (it is the coercion of an
+element of the restricted product), but the diagonal is not continuous: it would make the
+restricted-product topology the one induced from the full product, contradicting
+{name}`not_isInducing_coe_bot`. -/
 theorem continuous_eval_and_not_continuous_rationalDiagonal_range_coeMonoidHom
     [∀ i, TopologicalSpace (G i)] [∀ i, DiscreteTopology (G i)]
     (hG : {i | Nontrivial (G i)}.Infinite) :

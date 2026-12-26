@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import TauCeti.Topology.Semicontinuity.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz approximation of real bounded continuous functions from below
 
-On a pseudometric space `E`, every real bounded continuous function `f` is the pointwise limit of
-a sequence of Lipschitz functions lying below it. Shifting by `‖f‖` makes the function nonnegative,
-so we can apply the truncated inf-convolutions `TauCeti.lscApproxAux`. After shifting back, these
-are `n`-Lipschitz, lie between `-‖f‖` and `f`, and converge to `f` pointwise as `n → ∞`
-(`BoundedContinuousFunction.exists_seq_lipschitzWith_le_tendsto`). Applied to `-f`, this gives
-Lipschitz approximations from above. Integrals against bounded Lipschitz functions therefore
-control integrals against all bounded continuous functions, with no countability assumption on
-`E` or on the index of the measures.
+On a pseudometric space $`E`, every real bounded continuous function $`f` is the pointwise limit of
+a sequence of Lipschitz functions lying below it. Shifting by $`\|f\|` makes the function
+nonnegative, so we can apply the truncated inf-convolutions {name}`TauCeti.lscApproxAux`. After
+shifting back, these are $`n`-Lipschitz, lie between $`-\|f\|` and $`f`, and converge to $`f`
+pointwise as $`n \to \infty`
+({forward}`BoundedContinuousFunction.exists_seq_lipschitzWith_le_tendsto`). Applied to $`-f`, this
+gives Lipschitz approximations from above. Integrals against bounded Lipschitz functions therefore
+control integrals against all bounded continuous functions, with no countability assumption on $`E`
+or on the index of the measures.
 -/
 
 public section
@@ -32,9 +36,9 @@ namespace BoundedContinuousFunction
 
 variable {E : Type*} [PseudoMetricSpace E]
 
-/-- **Lipschitz approximation from below.** A real bounded continuous function `f` on a
-pseudometric space is the pointwise limit of bounded continuous functions `g n` that are
-`n`-Lipschitz and satisfy `-‖f‖ ≤ g n ≤ f`. -/
+/-- *Lipschitz approximation from below.* A real bounded continuous function {lean}`f` on a
+pseudometric space is the pointwise limit of bounded continuous functions $`g(n)` that are
+$`n`-Lipschitz and satisfy $`-\|f\| \le g n \le f`. -/
 theorem exists_seq_lipschitzWith_le_tendsto (f : E →ᵇ ℝ) :
     ∃ g : ℕ → E →ᵇ ℝ, (∀ n : ℕ, LipschitzWith n (g n)) ∧ (∀ n x, g n x ≤ f x) ∧
       (∀ n x, -‖f‖ ≤ g n x) ∧ ∀ x, Tendsto (fun n ↦ g n x) atTop (𝓝 (f x)) := by

@@ -10,6 +10,8 @@ public import TauCeti.Topology.Category.CompactlyGenerated.CartesianClosed
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.RegularEpi
 
+set_option doc.verso true
+
 /-!
 # Quotient maps and convenient products
 
@@ -18,8 +20,9 @@ Since taking a convenient product preserves coequalizers in each variable, the p
 two quotient maps is again a quotient map for the convenient product topologies. A continuous
 map on representatives thus descends whenever it is constant on the fibres of the product map.
 
-The characterization follows Mathlib's `TopCat.effectiveEpi_iff_isQuotientMap`. For preservation
-of quotients by convenient products see C. Rezk, *Compactly generated spaces*, Proposition 9.2.
+The characterization follows Mathlib's {name}`TopCat.effectiveEpi_iff_isQuotientMap`. For
+preservation of quotients by convenient products see C. Rezk, _Compactly generated spaces_,
+Proposition 9.2.
 -/
 
 public section

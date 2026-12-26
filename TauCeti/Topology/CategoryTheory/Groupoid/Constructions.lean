@@ -10,6 +10,9 @@ public import TauCeti.Topology.CategoryTheory.FullSubcategory
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.Topology.CategoryTheory.Prod
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions, products and action examples of topological groupoids
@@ -20,8 +23,10 @@ the restricted object set is necessary. The native action groupoid of a continuo
 of a topological group is a topological groupoid, retaining every group label, including
 ineffective isotropy.
 
-The continuity proofs and topologies are those of `FullSubcategory`, `Prod`, and
-`ActionGroupoid.Basic`; this module packages them through `IsTopologicalGroupoid`.
+The continuity proofs and topologies are those of
+{name}`CategoryTheory.ObjectProperty.FullSubcategory`, {name}`Prod`, and
+{module}`TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic`; this module packages them through
+{forward_lean (ns := TauCeti.ActionGroupoid)}`IsTopologicalGroupoid`.
 -/
 
 public section
@@ -75,7 +80,7 @@ instance IsTopologicalGroupoid.prod {C D : Type*} [Category C] [IsGroupoid C]
         (IsTopologicalGroupoid.continuous_comp (C := D)))
 
 /-- A continuous group action gives a topological groupoid with arrow space homeomorphic
-to `G × X`, not a discretization of that space. -/
+to $`G \times X`, not a discretization of that space. -/
 instance ActionGroupoid.isTopologicalGroupoid (G X : Type*) [Group G] [MulAction G X]
     [TopologicalSpace G] [TopologicalSpace X] [IsTopologicalGroup G] [ContinuousSMul G X] :
     IsTopologicalGroupoid (ActionCategory G X) where

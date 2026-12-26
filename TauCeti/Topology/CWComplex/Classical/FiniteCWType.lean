@@ -9,14 +9,18 @@ public import Mathlib.Topology.CWComplex.Classical.Finite
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Topology.CWComplex.Classical.CWType
 import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of finite CW type
 
-A topological space has *finite CW type* (`TauCeti.FiniteCWType`) if it is homotopy equivalent to
-a finite CW complex, that is, to a subspace `C` of a Hausdorff space carrying one of Mathlib's
-classical `CWComplex` structures with finitely many cells. The model lives in the same universe
-as the space, which is where singular homology compares the two.
+A topological space has _finite CW type_ ({forward}`TauCeti.FiniteCWType`) if it is homotopy
+equivalent to a finite CW complex, that is, to a subspace $`C` of a Hausdorff space carrying one of
+Mathlib's classical {name (full := Topology.CWComplex)}`CWComplex` structures with finitely many
+cells. The model lives in the same universe as the space, which is where singular homology compares
+the two.
 
 Finite CW type is the finiteness hypothesis under which homotopy invariants are computed from
 cells: it is inherited along homotopy equivalences and homeomorphisms, and holds for finite CW
@@ -26,7 +30,7 @@ to a point, have finite CW type.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0.
 -/
 
@@ -56,8 +60,8 @@ theorem skeletonLT_univ_eq_univ_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     infer_instance
 
 /-- Every map from the base of a relative CW complex to a discrete space is cellular: it sends the
-part in the base of the boundary of an `n`-cell into the skeleton of dimension `n` of the discrete
-CW structure. Collapsing the base to a point is the case of `PUnit`. -/
+part in the base of the boundary of an {lean}`n`-cell into the skeleton of dimension {lean}`n` of
+the discrete CW structure. Collapsing the base to a point is the case of {name}`PUnit`. -/
 theorem mem_skeletonLT_univ_of_mem_cellFrontier {Z : Type*} [TopologicalSpace Z] {C D : Set Z}
     [RelCWComplex C D] (g : D → X) (n : ℕ) (c : cell C n) (x : D)
     (hx : (x : Z) ∈ cellFrontier n c) : g x ∈ (skeletonLT (univ : Set X) n : Set X) := by
@@ -89,8 +93,8 @@ instance finite_univ_of_discreteTopology [_root_.Finite X] :
 
 end Discrete
 
-/-- A topological space has **finite CW type** if it is homotopy equivalent to a finite CW
-complex: a subspace `C` of a Hausdorff space `Y` in the same universe, with a classical CW
+/-- A topological space has *finite CW type* if it is homotopy equivalent to a finite CW
+complex: a subspace $`C` of a Hausdorff space $`Y` in the same universe, with a classical CW
 structure having finitely many cells. -/
 class FiniteCWType (X : Type w) [TopologicalSpace X] : Prop where
   /-- A finite CW complex homotopy equivalent to the space. -/

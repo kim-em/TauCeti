@@ -8,15 +8,20 @@ module
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import TauCeti.RingTheory.Subring.ResidueClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of residue classes over a subring
 
-Compactness passes from a subring `R` of a topological ring to each class
-`R.residueClass g x₀ = x₀ + g R^ι`; for finite `ι`, openness passes as well.
+Compactness passes from a subring $`R` of a topological ring to each class
+$`\operatorname{residueClass}_R(g, x_0) = x_0 + g R^\iota`; for finite $`\iota`, openness passes as
+well.
 
-For a compact subring and a topologically nilpotent unit `ϖ`, the lattices `ϖ^k R^ι` are small:
-every neighbourhood of `0` contains one of them (`Subring.exists_latticeMultiple_pow_subset`).
+For a compact subring and a topologically nilpotent unit $`\varpi`, the lattices
+$`\varpi^k R^{\iota}` are small: every neighbourhood of $`0` contains one of them
+({forward}`Subring.exists_latticeMultiple_pow_subset`).
 -/
 
 public section
@@ -43,18 +48,19 @@ theorem isOpen_residueClass [Finite ι] (hR : IsOpen (R : Set A)) (g : Aˣ) (x�
   rw [heq]
   exact isOpen_iInter_of_finite fun i ↦ hR.preimage (by fun_prop)
 
-/-- The lattice `g R^ι` of a compact subring is compact. -/
+/-- The lattice $`g R^{\iota}` of a compact subring is compact. -/
 theorem isCompact_latticeMultiple (hR : IsCompact (R : Set A)) (g : Aˣ) :
     IsCompact ((R.latticeMultiple g : AddSubgroup (ι → A)) : Set (ι → A)) := by
   simpa [R.residueClass_eq_vadd] using R.isCompact_residueClass hR g 0
 
-/-- For finite `ι`, the lattice `g R^ι` of an open subring is open. -/
+/-- For finite {lean}`ι`, the lattice $`g R^{\iota}` of an open subring is open. -/
 theorem isOpen_latticeMultiple [Finite ι] (hR : IsOpen (R : Set A)) (g : Aˣ) :
     IsOpen ((R.latticeMultiple g : AddSubgroup (ι → A)) : Set (ι → A)) := by
   simpa [R.residueClass_eq_vadd] using R.isOpen_residueClass hR g 0
 
-/-- **Small lattices.** For a compact subring `R` and a topologically nilpotent unit `ϖ`, every
-neighbourhood of `0` in `A^ι` contains the lattice `ϖ^k R^ι` for some `k`. -/
+/-- *Small lattices.* For a compact subring {lean}`R` and a topologically nilpotent unit {lean}`ϖ`,
+every neighbourhood of $`0` in $`A^{\iota}` contains the lattice $`\varpi^k R^{\iota}` for some
+$`k`. -/
 theorem exists_latticeMultiple_pow_subset (hR : IsCompact (R : Set A)) {ϖ : Aˣ}
     (hϖ : IsTopologicallyNilpotent (ϖ : A)) {W : Set (ι → A)} (hW : W ∈ 𝓝 0) :
     ∃ k : ℕ, ((R.latticeMultiple (ϖ ^ k) : AddSubgroup (ι → A)) : Set (ι → A)) ⊆ W := by

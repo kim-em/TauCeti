@@ -12,48 +12,53 @@ public import TauCeti.Topology.Homotopy.HurewiczFibration.LocallyTrivial
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Householder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of the unitary group over complex projective space
 
-The orbit map `A ↦ A • [e₀]` of `U(n + 1)` on `CPⁿ`, through the base point
-`TauCeti.ComplexProjectiveSpace.basePoint`, has a continuous section over each standard affine
-chart `{X_k ≠ 0}` (`TauCeti.ComplexProjectiveSpace.affineOpen`). A point of the chart with affine
-coordinates `z` has the unit representative `y = w / ‖w‖`, where `w = (z₀, …, 1, …, z_{n-1})` has
-the entry `1` in position `k`, so that `y_k = 1 / ‖w‖` is real and positive. Two Householder
-reflections compose to a unitary matrix sending `e_k` to `y`:
+The orbit map $`A \mapsto A \cdot [e_0]` of $`U(n + 1)` on $`\mathrm{CP}^n`, through the base point
+{name}`TauCeti.ComplexProjectiveSpace.basePoint`, has a continuous section over each standard affine
+chart $`\{X_k \ne 0\}` ({name}`TauCeti.ComplexProjectiveSpace.affineOpen`). A point of the chart
+with affine coordinates $`z` has the unit representative $`y = w / \|w\|`, where
+$`w = (z_0, \ldots, 1, \ldots, z_{n-1})` has the entry $`1` in position $`k`, so that
+$`y_k = 1 / \|w\|` is real and positive. Two Householder reflections compose to a unitary matrix
+sending $`e_k` to $`y`:
 
-* the reflection `1 - 2 e_k e_kᴴ` in `e_k` sends `e_k` to `-e_k`;
-* the reflection `1 - (1 + y_k)⁻¹ u uᴴ` in `u = e_k + y` sends `-e_k` to `y`. Its coefficient
-  involves only `1 + y_k ≥ 1`, so it depends continuously on the point of the chart, including
-  its centre `y = e_k`.
+* the reflection $`1 - 2 e_k e_k^{\mathsf{H}}` in $`e_k` sends $`e_k` to $`-e_k`;
+* the reflection $`1 - (1 + y_k)^{-1} u u^{\mathsf{H}}` in $`u = e_k + y` sends $`-e_k` to $`y`. Its
+  coefficient involves only $`1 + y_k \ge 1`, so it depends continuously on the point of the chart,
+  including its centre $`y = e_k`.
 
-Composing them with the permutation matrix exchanging `e₀` and `e_k` gives the section
-`TauCeti.ComplexProjectiveSpace.unitaryLocalSection k`, whose first column is `y`.
+Composing them with the permutation matrix exchanging $`e_0` and $`e_k` gives the section
+{forward_lean}`TauCeti.ComplexProjectiveSpace.unitaryLocalSection k`, whose first column is $`y`.
 
 By the passage from local sections of an orbit map to bundle charts
-(`TauCeti.orbitMapTrivialization`), each section trivializes `A ↦ A • [e₀]` over its chart, with
-fibre the stabilizer of `[e₀]`, which is the block subgroup `U(1) × U(n)`
-(`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`). The chart intertwines right
-multiplication by the stabilizer on `U(n + 1)` with right multiplication on the fibre, so
-`U(n + 1) → CPⁿ` is a principal bundle with structure group `U(1) × U(n)`. As `CPⁿ` is compact
-Hausdorff, the orbit map is a Hurewicz fibration.
+({name}`TauCeti.orbitMapTrivialization`), each section trivializes $`A \mapsto A \cdot [e_0]` over
+its chart, with fibre the stabilizer of $`[e_0]`, which is the block subgroup $`U(1) \times U(n)`
+({name}`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`). The chart intertwines
+right multiplication by the stabilizer on $`U(n + 1)` with right multiplication on the fibre, so
+$`U(n + 1) \to \mathrm{CP}^n` is a principal bundle with structure group $`U(1) \times U(n)`. As
+$`\mathrm{CP}^n` is compact Hausdorff, the orbit map is a Hurewicz fibration.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.unitaryLocalSection`: the section over the chart `X_k ≠ 0`.
-* `TauCeti.ComplexProjectiveSpace.continuousOn_unitaryLocalSection` and
-  `TauCeti.ComplexProjectiveSpace.unitaryLocalSection_smul_basePoint`: it is a continuous section
-  of the orbit map over the chart.
-* `TauCeti.ComplexProjectiveSpace.unitaryTrivialization`: the chart of the orbit map over
-  `X_k ≠ 0` determined by the section, with
-  `TauCeti.ComplexProjectiveSpace.unitaryTrivialization_apply_mul` for its equivariance.
-* `TauCeti.ComplexProjectiveSpace.isHurewiczFibration_smul_basePoint`: the orbit map
-  `U(n + 1) → CPⁿ` is a Hurewicz fibration.
+* {forward}`TauCeti.ComplexProjectiveSpace.unitaryLocalSection`: the section over the chart
+  $`X_k \ne 0`.
+* {forward}`TauCeti.ComplexProjectiveSpace.continuousOn_unitaryLocalSection` and
+  {forward}`TauCeti.ComplexProjectiveSpace.unitaryLocalSection_smul_basePoint`: it is a continuous
+  section of the orbit map over the chart.
+* {forward}`TauCeti.ComplexProjectiveSpace.unitaryTrivialization`: the chart of the orbit map over
+  $`X_k \ne 0` determined by the section, with
+  {forward}`TauCeti.ComplexProjectiveSpace.unitaryTrivialization_apply_mul` for its equivariance.
+* {forward}`TauCeti.ComplexProjectiveSpace.isHurewiczFibration_smul_basePoint`: the orbit map
+  $`U(n + 1) \to \mathrm{CP}^n` is a Hurewicz fibration.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7 (local
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7 (local
   cross-sections of the coset spaces of the classical groups).
 -/
 
@@ -71,14 +76,14 @@ variable {n : ℕ}
 
 /-! ### A unitary matrix with prescribed first column -/
 
-/-- The axis `e_k + y` of the second reflection, for the unit representative
-`y = affineUnitVector k z`. -/
+/-- The axis $`e_k + y` of the second reflection, for the unit representative
+{forward_lean}`y = affineUnitVector k z`. -/
 private def reflectionAxis (k : Fin (n + 1)) (z : Fin n → ℂ) : Fin (n + 1) → ℂ :=
   Pi.single k 1 + (affineUnitVector k z : EuclideanSpace ℂ (Fin (n + 1))).ofLp
 
-/-- The unitary matrix with first column the unit representative `y = affineUnitVector k z`: the
-permutation matrix exchanging `e₀` and `e_k`, followed by the reflection in `e_k` and the
-reflection in `e_k + y`. -/
+/-- The unitary matrix with first column the unit representative
+{forward_lean}`y = affineUnitVector k z`: the permutation matrix exchanging $`e_0` and $`e_k`,
+followed by the reflection in $`e_k` and the reflection in $`e_k + y`. -/
 private def sectionMatrix (k : Fin (n + 1)) (z : Fin n → ℂ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=
   (1 - (1 + ‖affineVector k z‖⁻¹)⁻¹ •
@@ -86,7 +91,7 @@ private def sectionMatrix (k : Fin (n + 1)) (z : Fin n → ℂ) :
     (1 - (2 : ℝ) • vecMulVec (Pi.single k (1 : ℂ)) (star (Pi.single k 1))) *
     (Equiv.swap 0 k).permMatrix ℂ
 
-/-- The Hermitian square of `e_k + y`, for the unit representative `y`, is `2 + 2 y_k`. -/
+/-- The Hermitian square of $`e_k + y`, for the unit representative $`y`, is $`2 + 2 y_k`. -/
 private theorem star_reflectionAxis_dotProduct_self (k : Fin (n + 1)) (z : Fin n → ℂ) :
     star (reflectionAxis k z) ⬝ᵥ reflectionAxis k z =
       algebraMap ℝ ℂ (2 + 2 * ‖affineVector k z‖⁻¹) := by
@@ -116,7 +121,8 @@ private theorem sectionMatrix_mem_unitaryGroup (k : Fin (n + 1)) (z : Fin n → 
     (one_sub_smul_vecMulVec_mem_unitary he (by norm_num)))
     (permMatrix_mem_unitary _)
 
-/-- The first column of `sectionMatrix k z` is the unit representative `affineUnitVector k z`. -/
+/-- The first column of {lean}`sectionMatrix k z` is the unit representative
+{lean}`affineUnitVector k z`. -/
 private theorem sectionMatrix_mulVec_single_zero (k : Fin (n + 1)) (z : Fin n → ℂ) :
     sectionMatrix k z *ᵥ Pi.single 0 1 =
       (affineUnitVector k z : EuclideanSpace ℂ (Fin (n + 1))).ofLp := by
@@ -155,7 +161,8 @@ private theorem sectionMatrix_mulVec_single_zero (k : Fin (n + 1)) (z : Fin n �
     abel
   rw [sectionMatrix, ← mulVec_mulVec, ← mulVec_mulVec, hP, hE, mulVec_neg, hU, neg_neg]
 
-/-- The unitary matrix with first column `affineUnitVector k z`, as an element of `U(n + 1)`. -/
+/-- The unitary matrix with first column {lean}`affineUnitVector k z`, as an element of $`U(n + 1)`.
+-/
 private def sectionUnitary (k : Fin (n + 1)) (z : Fin n → ℂ) : unitaryGroup (Fin (n + 1)) ℂ :=
   ⟨sectionMatrix k z, sectionMatrix_mem_unitaryGroup k z⟩
 
@@ -176,33 +183,33 @@ private theorem continuous_sectionUnitary (k : Fin (n + 1)) :
 
 /-! ### The local sections and the induced charts -/
 
-/-- **A local section of `U(n + 1) → CPⁿ`** over the affine chart `X_k ≠ 0`: a unitary matrix
-whose first column is the unit representative `w / ‖w‖` of the point, where `w` is its vector of
-homogeneous coordinates normalized by `w_k = 1`. It is continuous on the chart
-(`TauCeti.ComplexProjectiveSpace.continuousOn_unitaryLocalSection`) and sends the base point
-`[e₀]` to the given point there
-(`TauCeti.ComplexProjectiveSpace.unitaryLocalSection_smul_basePoint`); outside the chart its
-values carry no meaning. -/
+/-- *A local section of $`U(n + 1) \to \mathrm{CP}^n`* over the affine chart $`X_k \ne 0`: a unitary
+matrix whose first column is the unit representative $`w / \|w\|` of the point, where $`w` is its
+vector of homogeneous coordinates normalized by $`w_k = 1`. It is continuous on the chart
+({forward}`TauCeti.ComplexProjectiveSpace.continuousOn_unitaryLocalSection`) and sends the base
+point $`[e_0]` to the given point there
+({forward}`TauCeti.ComplexProjectiveSpace.unitaryLocalSection_smul_basePoint`); outside the chart
+its values carry no meaning. -/
 def unitaryLocalSection (k : Fin (n + 1)) (p : ComplexProjectiveSpace n) :
     unitaryGroup (Fin (n + 1)) ℂ :=
   sectionUnitary k (affineChart k p)
 
-/-- The local section over the chart `X_k ≠ 0` is continuous on that chart. -/
+/-- The local section over the chart $`X_k \ne 0` is continuous on that chart. -/
 theorem continuousOn_unitaryLocalSection (k : Fin (n + 1)) :
     ContinuousOn (unitaryLocalSection (n := n) k) (affineOpen k) := by
   rw [← affineChart_source]
   exact (continuous_sectionUnitary k).comp_continuousOn (affineChart k).continuousOn
 
-/-- The first column of the local section over `X_k ≠ 0` is the unit representative `w / ‖w‖` of
-the point, for its homogeneous coordinate vector `w` normalized by `w_k = 1`. -/
+/-- The first column of the local section over $`X_k \ne 0` is the unit representative $`w / \|w\|`
+of the point, for its homogeneous coordinate vector $`w` normalized by $`w_k = 1`. -/
 theorem col_zero_unitaryLocalSection (k : Fin (n + 1)) (p : ComplexProjectiveSpace n) :
     (unitaryLocalSection k p : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ).col 0 =
       (affineUnitVector k (affineChart k p) : EuclideanSpace ℂ (Fin (n + 1))).ofLp := by
   rw [← mulVec_single_one]
   exact sectionMatrix_mulVec_single_zero k _
 
-/-- **The local section is a section of the orbit map** over its chart: on `X_k ≠ 0` it carries
-the base point `[e₀]` to the given point. -/
+/-- *The local section is a section of the orbit map* over its chart: on $`X_k \ne 0` it carries
+the base point $`[e_0]` to the given point. -/
 theorem unitaryLocalSection_smul_basePoint {k : Fin (n + 1)} {p : ComplexProjectiveSpace n}
     (hp : p ∈ affineOpen k) : unitaryLocalSection k p • basePoint n = p := by
   have hp' : p ∈ (affineChart k).source := by rwa [affineChart_source]
@@ -214,10 +221,11 @@ theorem unitaryLocalSection_smul_basePoint {k : Fin (n + 1)} {p : ComplexProject
     col_zero_unitaryLocalSection, WithLp.toLp_ofLp]
 
 variable (n) in
-/-- **The chart of `U(n + 1) → CPⁿ` over `X_k ≠ 0`** determined by the local section `s`: it sends
-`A` to `(A • [e₀], s(A • [e₀])⁻¹ A)`, with fibre the stabilizer `U(1) × U(n)` of `[e₀]`
-(`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`), and its inverse sends
-`(p, h)` to `s(p) h`. -/
+/-- *The chart of $`U(n + 1) \to \mathrm{CP}^n` over $`X_k \ne 0`* determined by the local section
+$`s`: it sends $`A` to $`(A \cdot [e_0], s(A \cdot [e_0])^{-1} A)`, with fibre the stabilizer
+$`U(1) \times U(n)` of $`[e_0]`
+({name}`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`), and its inverse sends
+$`(p, h)` to $`s(p) h`. -/
 def unitaryTrivialization (k : Fin (n + 1)) :
     Bundle.Trivialization (MulAction.stabilizer (unitaryGroup (Fin (n + 1)) ℂ) (basePoint n))
       fun A : unitaryGroup (Fin (n + 1)) ℂ ↦ A • basePoint n :=
@@ -225,14 +233,14 @@ def unitaryTrivialization (k : Fin (n + 1)) :
     (isOpen_affineOpen k) (unitaryLocalSection k) (continuousOn_unitaryLocalSection k)
     fun _ hp ↦ unitaryLocalSection_smul_basePoint hp
 
-/-- The base of the chart over `X_k ≠ 0` is that affine chart. -/
+/-- The base of the chart over $`X_k \ne 0` is that affine chart. -/
 @[simp]
 theorem unitaryTrivialization_baseSet (k : Fin (n + 1)) :
     (unitaryTrivialization n k).baseSet = affineOpen k :=
   orbitMapTrivialization_baseSet
 
-/-- Over `X_k ≠ 0`, the fibre coordinate of `A` is `s(A • [e₀])⁻¹ A` for the local section
-`s`. -/
+/-- Over $`X_k \ne 0`, the fibre coordinate of {lean}`A` is $`s(A \cdot [e_0])^{-1} A` for the local
+section $`s`. -/
 @[simp]
 theorem unitaryTrivialization_fiberCoordinate {k : Fin (n + 1)}
     {A : unitaryGroup (Fin (n + 1)) ℂ} (hA : A • basePoint n ∈ affineOpen k) :
@@ -240,7 +248,7 @@ theorem unitaryTrivialization_fiberCoordinate {k : Fin (n + 1)}
       (unitaryLocalSection k (A • basePoint n))⁻¹ * A :=
   orbitMapTrivialization_fiberCoordinate hA
 
-/-- The inverse of the chart over `X_k ≠ 0` multiplies the local section by the fibre
+/-- The inverse of the chart over $`X_k \ne 0` multiplies the local section by the fibre
 coordinate. -/
 @[simp]
 theorem unitaryTrivialization_symm_apply (k : Fin (n + 1))
@@ -249,8 +257,8 @@ theorem unitaryTrivialization_symm_apply (k : Fin (n + 1))
     (unitaryTrivialization n k).toOpenPartialHomeomorph.symm p = unitaryLocalSection k p.1 * p.2 :=
   orbitMapTrivialization_symm_apply p
 
-/-- **The charts are principal**: they intertwine right multiplication by the stabilizer
-`U(1) × U(n)` of `[e₀]` on `U(n + 1)` with right multiplication on the fibre. -/
+/-- *The charts are principal*: they intertwine right multiplication by the stabilizer
+$`U(1) \times U(n)` of $`[e_0]` on $`U(n + 1)` with right multiplication on the fibre. -/
 theorem unitaryTrivialization_apply_mul {k : Fin (n + 1)} {A : unitaryGroup (Fin (n + 1)) ℂ}
     (hA : A • basePoint n ∈ affineOpen k)
     (h : MulAction.stabilizer (unitaryGroup (Fin (n + 1)) ℂ) (basePoint n)) :
@@ -258,8 +266,9 @@ theorem unitaryTrivialization_apply_mul {k : Fin (n + 1)} {A : unitaryGroup (Fin
       ((unitaryTrivialization n k A).1, (unitaryTrivialization n k A).2 * h) :=
   orbitMapTrivialization_apply_mul hA h
 
-/-- **`U(n + 1) → CPⁿ` is a Hurewicz fibration**: the orbit map `A ↦ A • [e₀]` is locally
-trivial over the affine charts, and `CPⁿ` is compact Hausdorff, hence normal and paracompact. -/
+/-- *$`U(n + 1) \to \mathrm{CP}^n` is a Hurewicz fibration*: the orbit map
+$`A \mapsto A \cdot [e_0]` is locally trivial over the affine charts, and $`\mathrm{CP}^n` is
+compact Hausdorff, hence normal and paracompact. -/
 theorem isHurewiczFibration_smul_basePoint :
     IsHurewiczFibration.{w} fun A : unitaryGroup (Fin (n + 1)) ℂ ↦ A • basePoint n :=
   isHurewiczFibration_of_exists_trivialization fun p ↦

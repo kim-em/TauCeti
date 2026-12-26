@@ -8,54 +8,62 @@ module
 public import TauCeti.Topology.CWComplex.Classical.Image
 public import TauCeti.Topology.CWComplex.Classical.Zero
 public import TauCeti.Topology.WedgeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on a wedge sum of CW complexes
 
-Let `X i` be a family of CW complexes whose base points `x i` are `0`-cells. The wedge sum
-`⋁ᵢ X i` is again a CW complex (`TauCeti.WedgeSum.cwComplex`, an instance). Its cells are the
-wedge point, a `0`-cell, together with the cells of the summands other than their base points
-(`TauCeti.WedgeSum.Cell`, through `TauCeti.WedgeSum.cellEquiv`). The characteristic map of a cell of
-`X i` is followed by the inclusion of `X i` (`TauCeti.WedgeSum.coe_map_inclCell`). There is no
-finiteness hypothesis on the family, and the wedge sum of the empty family is a point.
+Let $`X_i` be a family of CW complexes whose base points $`x_i` are $`0`-cells. The wedge sum
+$`\bigvee_i X_i` is again a CW complex ({forward}`TauCeti.WedgeSum.cwComplex`, an instance). Its
+cells are the wedge point, a $`0`-cell, together with the cells of the summands other than their
+base points ({forward}`TauCeti.WedgeSum.Cell`, through {forward}`TauCeti.WedgeSum.cellEquiv`). The
+characteristic map of a cell of $`X_i` is followed by the inclusion of $`X_i`
+({forward}`TauCeti.WedgeSum.coe_map_inclCell`). There is no finiteness hypothesis on the family, and
+the wedge sum of the empty family is a point.
 
-The hypothesis that `x i` is a `0`-cell is the class argument
-`Fact (x i ∈ skeletonLT (univ : Set (X i)) 1)`, so that the structure is an instance. The wedge
-point is then a `0`-cell of the wedge sum (`TauCeti.WedgeSum.base_mem_skeletonLT_one`), so wedge
-sums of such wedge sums carry the same structure.
+The hypothesis that $`x_i` is a $`0`-cell is the class argument {name}`Fact` asserting that $`x_i`
+lies in the {name}`Topology.RelCWComplex.skeletonLT` of $`X_i` at level $`1`, so that the structure
+is an instance. The wedge point is then a $`0`-cell of the wedge sum
+({forward}`TauCeti.WedgeSum.base_mem_skeletonLT_one`), so wedge sums of such wedge sums carry the
+same structure.
 
-Every cell `j` of a summand `X i`, including its base cell, gives the cell
-`TauCeti.WedgeSum.inclCell x i j` of the wedge sum, whose open and closed cells are the images of
-those of `j`. These cells make each summand a subcomplex (`TauCeti.WedgeSum.summandSubcomplex`).
+Every cell $`j` of a summand $`X_i`, including its base cell, gives the cell
+{forward}`TauCeti.WedgeSum.inclCell` applied to $`x`, $`i` and $`j` of the wedge sum, whose open and
+closed cells are the images of those of $`j`. These cells make each summand a subcomplex
+({forward}`TauCeti.WedgeSum.summandSubcomplex`).
 
-The summands are closed in the wedge sum (`TauCeti.WedgeSum.isClosedEmbedding_incl_iff`), so the
-characteristic maps of the summand cells, followed by the inclusions, keep their continuity
-properties. The weak topology of the wedge sum is its quotient topology, in which a set is closed
-as soon as its trace on every summand is (`TauCeti.WedgeSum.isClosed_iff`).
+The summands are closed in the wedge sum ({name}`TauCeti.WedgeSum.isClosedEmbedding_incl_iff`), so
+the characteristic maps of the summand cells, followed by the inclusions, keep their continuity
+properties. The weak topology of the wedge sum is its quotient topology, in which a set is closed as
+soon as its trace on every summand is ({name}`TauCeti.WedgeSum.isClosed_iff`).
 
 ## Main definitions
 
-* `TauCeti.WedgeSum.Cell`: the cells of the wedge sum.
-* `TauCeti.WedgeSum.cwComplex`: the CW structure on the wedge sum.
-* `TauCeti.WedgeSum.cellEquiv`: the cells of this structure are `TauCeti.WedgeSum.Cell`.
-* `TauCeti.WedgeSum.inclCell`: the cell of the wedge sum containing a cell of a summand.
-* `TauCeti.WedgeSum.summandSubcomplex`: a summand, as a subcomplex of the wedge sum.
+* {forward}`TauCeti.WedgeSum.Cell`: the cells of the wedge sum.
+* {forward}`TauCeti.WedgeSum.cwComplex`: the CW structure on the wedge sum.
+* {forward}`TauCeti.WedgeSum.cellEquiv`: the cells of this structure are
+  {forward}`TauCeti.WedgeSum.Cell`.
+* {forward}`TauCeti.WedgeSum.inclCell`: the cell of the wedge sum containing a cell of a summand.
+* {forward}`TauCeti.WedgeSum.summandSubcomplex`: a summand, as a subcomplex of the wedge sum.
 
 ## Main results
 
-* `TauCeti.WedgeSum.coe_map_inclCell`, `TauCeti.WedgeSum.openCell_inclCell`,
-  `TauCeti.WedgeSum.closedCell_inclCell`, `TauCeti.WedgeSum.cellFrontier_inclCell`: the
-  characteristic map, open cell, closed cell and frontier of the cell containing a cell of a
-  summand are those of the summand cell, followed by the inclusion.
-* `TauCeti.WedgeSum.openCell_cellEquiv_symm_base`,
-  `TauCeti.WedgeSum.closedCell_cellEquiv_symm_base`: the cell `TauCeti.WedgeSum.Cell.base` is the
-  wedge point.
-* `TauCeti.WedgeSum.base_mem_skeletonLT_one`: the wedge point is a `0`-cell.
-* `TauCeti.WedgeSum.coe_summandSubcomplex`: the subcomplex of a summand is its image.
+* {forward}`TauCeti.WedgeSum.coe_map_inclCell`, {forward}`TauCeti.WedgeSum.openCell_inclCell`,
+  {forward}`TauCeti.WedgeSum.closedCell_inclCell`,
+  {forward}`TauCeti.WedgeSum.cellFrontier_inclCell`: the characteristic map, open cell, closed cell
+  and frontier of the cell containing a cell of a summand are those of the summand cell, followed by
+  the inclusion.
+* {forward}`TauCeti.WedgeSum.openCell_cellEquiv_symm_base`,
+  {forward}`TauCeti.WedgeSum.closedCell_cellEquiv_symm_base`: the cell
+  {forward}`TauCeti.WedgeSum.Cell.base` is the wedge point.
+* {forward}`TauCeti.WedgeSum.base_mem_skeletonLT_one`: the wedge point is a $`0`-cell.
+* {forward}`TauCeti.WedgeSum.coe_summandSubcomplex`: the subcomplex of a summand is its image.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0, the wedge sum of cell complexes in "Operations on Spaces" (p. 10).
 -/
 
@@ -75,13 +83,13 @@ variable {ι : Type u} {X : ι → Type u} [∀ i, TopologicalSpace (X i)]
   [∀ i, CWComplex (univ : Set (X i))]
 
 variable (x : ∀ i, X i) in
-/-- The cells of the wedge sum of the CW complexes `X i` at the `0`-cells `x i`: the wedge point,
-which is a `0`-cell, and every cell of a summand whose open cell does not contain the base point,
+/-- The cells of the wedge sum of the CW complexes $`X_i` at the $`0`-cells $`x_i`: the wedge point,
+which is a $`0`-cell, and every cell of a summand whose open cell does not contain the base point,
 that is every cell of a summand other than its base point. -/
 inductive Cell : ℕ → Type u
-  /-- The wedge point, a `0`-cell. -/
+  /-- The wedge point, a $`0`-cell. -/
   | base : Cell 0
-  /-- A cell of the summand `X i` other than its base point. -/
+  /-- A cell of the summand {lean}`X i` other than its base point. -/
   | incl {n : ℕ} (i : ι) (j : cell (univ : Set (X i)) n) (hj : x i ∉ openCell n j) : Cell n
 
 variable [∀ i, T2Space (X i)] {x : ∀ i, X i}
@@ -171,7 +179,7 @@ variable [∀ i, Fact (x i ∈ skeletonLT (univ : Set (X i)) 1)]
 
 variable (x) in
 open Classical in
-/-- The cell of the wedge sum containing the open cell `j` of the summand `X i`. -/
+/-- The cell of the wedge sum containing the open cell {lean}`j` of the summand {lean}`X i`. -/
 private def toCell (i : ι) {n : ℕ} (j : cell (univ : Set (X i)) n) : Cell x n :=
   if h : x i ∈ openCell n j then
     (eq_zero_of_mem_skeletonLT_one_of_mem_openCell Fact.out h).symm ▸ .base
@@ -235,11 +243,11 @@ private lemma iUnion_cellMap :
     rw [coe_cellMap_toCell, image_comp]
     exact mem_image_of_mem _ hy
 
-/-- **The CW structure on a wedge sum.** When the base point of every CW complex `X i` is a
-`0`-cell, the wedge sum `⋁ᵢ X i` is a CW complex whose cells are the wedge point and the cells of
-the summands other than their base points (`TauCeti.WedgeSum.Cell`, through
-`TauCeti.WedgeSum.cellEquiv`), with the characteristic maps of the summands followed by the
-inclusions (`TauCeti.WedgeSum.coe_map_inclCell`). -/
+/-- *The CW structure on a wedge sum.* When the base point of every CW complex $`X_i` is a
+$`0`-cell, the wedge sum $`\bigvee_i X_i` is a CW complex whose cells are the wedge point and the
+cells of the summands other than their base points ({name}`TauCeti.WedgeSum.Cell`, through
+{forward}`TauCeti.WedgeSum.cellEquiv`), with the characteristic maps of the summands followed by the
+inclusions ({forward}`TauCeti.WedgeSum.coe_map_inclCell`). -/
 @[instance_reducible]
 def cwComplex : CWComplex (univ : Set (WedgeSum x)) where
   cell := Cell x
@@ -255,14 +263,14 @@ def cwComplex : CWComplex (univ : Set (WedgeSum x)) where
 attribute [instance] cwComplex
 
 variable (x) in
-/-- The `n`-cells of the wedge sum are the wedge point, when `n = 0`, and the `n`-cells of the
-summands other than their base points. -/
+/-- The {lean}`n`-cells of the wedge sum are the wedge point, when $`n = 0`, and the {lean}`n`-cells
+of the summands other than their base points. -/
 def cellEquiv (n : ℕ) : cell (univ : Set (WedgeSum x)) n ≃ Cell x n :=
   Equiv.refl _
 
 variable (x) in
-/-- The cell of the wedge sum containing the open cell `j` of the summand `X i`: the wedge point
-when `j` is the base point of `X i`, and `j` itself otherwise. -/
+/-- The cell of the wedge sum containing the open cell {lean}`j` of the summand {lean}`X i`: the
+wedge point when {lean}`j` is the base point of {lean}`X i`, and {lean}`j` itself otherwise. -/
 def inclCell (i : ι) {n : ℕ} (j : cell (univ : Set (X i)) n) : cell (univ : Set (WedgeSum x)) n :=
   (cellEquiv x n).symm (toCell x i j)
 
@@ -277,7 +285,7 @@ lemma inclCell_of_mem {i : ι} {j : cell (univ : Set (X i)) 0} (hj : x i ∈ ope
     inclCell x i j = (cellEquiv x 0).symm .base :=
   congrArg _ (toCell_of_mem hj)
 
-/-- **The characteristic maps of the wedge sum.** The characteristic map of the cell of the wedge
+/-- *The characteristic maps of the wedge sum.* The characteristic map of the cell of the wedge
 sum containing a cell of a summand is the characteristic map of that cell, followed by the
 inclusion of the summand. -/
 @[simp]
@@ -308,28 +316,28 @@ theorem cellFrontier_inclCell (i : ι) {n : ℕ} (j : cell (univ : Set (X i)) n)
     cellFrontier n (inclCell x i j) = incl x i '' cellFrontier n j := by
   rw [cellFrontier, coe_map_inclCell, image_comp, cellFrontier]
 
-/-- The closed cell `TauCeti.WedgeSum.Cell.base` is the wedge point. -/
+/-- The closed cell {name}`TauCeti.WedgeSum.Cell.base` is the wedge point. -/
 @[simp]
 theorem closedCell_cellEquiv_symm_base : closedCell 0 ((cellEquiv x 0).symm .base) = {base x} := by
   simp [closedCell_zero_eq_singleton]
 
-/-- The open cell `TauCeti.WedgeSum.Cell.base` is the wedge point. -/
+/-- The open cell {name}`TauCeti.WedgeSum.Cell.base` is the wedge point. -/
 @[simp]
 theorem openCell_cellEquiv_symm_base : openCell 0 ((cellEquiv x 0).symm .base) = {base x} := by
   simp [openCell_zero_eq_singleton]
 
-/-- The wedge point is a `0`-cell of the wedge sum. -/
+/-- The wedge point is a $`0`-cell of the wedge sum. -/
 theorem base_mem_skeletonLT_one : base x ∈ skeletonLT (univ : Set (WedgeSum x)) 1 :=
   CWComplex.mem_skeletonLT_iff.2 ⟨0, by simp, (cellEquiv x 0).symm .base, by simp⟩
 
-/-- The wedge point is a `0`-cell, so wedge sums of wedge sums carry the CW structure of wedge
+/-- The wedge point is a $`0`-cell, so wedge sums of wedge sums carry the CW structure of wedge
 sums. -/
 instance : Fact (base x ∈ skeletonLT (univ : Set (WedgeSum x)) 1) :=
   ⟨base_mem_skeletonLT_one⟩
 
 variable (x) in
-/-- **The summands are subcomplexes.** The `i`-th summand of the wedge sum, as a subcomplex: its
-cells are the cells of the wedge sum containing the cells of `X i`. -/
+/-- *The summands are subcomplexes.* The {lean}`i`-th summand of the wedge sum, as a subcomplex: its
+cells are the cells of the wedge sum containing the cells of {lean}`X i`. -/
 def summandSubcomplex (i : ι) : CWComplex.Subcomplex (univ : Set (WedgeSum x)) :=
   CWComplex.Subcomplex.mk' _ (range (incl x i)) (fun n => range (inclCell x i (n := n)))
     (by
@@ -345,13 +353,14 @@ def summandSubcomplex (i : ι) : CWComplex.Subcomplex (univ : Set (WedgeSum x)) 
       rw [iUnion_subtype, biUnion_range]
       simp)
 
-/-- The subcomplex of the `i`-th summand is its image in the wedge sum. -/
+/-- The subcomplex of the {lean}`i`-th summand is its image in the wedge sum. -/
 @[simp]
 theorem coe_summandSubcomplex (i : ι) :
     (summandSubcomplex x i : Set (WedgeSum x)) = range (incl x i) :=
   (rfl)
 
-/-- The cells of the subcomplex of the `i`-th summand are those containing the cells of `X i`. -/
+/-- The cells of the subcomplex of the {lean}`i`-th summand are those containing the cells of
+{lean}`X i`. -/
 @[simp]
 theorem summandSubcomplex_I (i : ι) (n : ℕ) :
     (summandSubcomplex x i).I n = range (inclCell x i (n := n)) :=

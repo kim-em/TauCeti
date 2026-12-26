@@ -9,27 +9,31 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.Completion.Basic
 
 import TauCeti.Topology.Algebra.Nonarchimedean.FirstCountable
 import TauCeti.Topology.Algebra.OpenMapping.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An open map out of a nonarchimedean group stays open, and an open surjection stays surjective
 
-For a continuous **open** homomorphism `f : G → H` from a first-countable nonarchimedean additive
-group to a uniform additive group, the induced map on separated completions is again open; if `f`
+For a continuous *open* homomorphism $`f : G \to H` from a first-countable nonarchimedean additive
+group to a uniform additive group, the induced map on separated completions is again open; if $`f`
 is moreover surjective then so is that map. Openness is what the statements turn on: a continuous
-surjection alone gives only a dense image in the completion of `H`. Nothing is asked of `H` beyond
+surjection alone gives only a dense image in the completion of $`H`. Nothing is asked of $`H` beyond
 being a uniform additive group.
 
 Openness also computes the kernel of the induced map: it is the closure of the image of the kernel
-of `f`, and for this first countability is not needed. Together with surjectivity this identifies
-the completion of `H` with the quotient of the completion of `G` by that closed subgroup, which is
-how completion commutes with passing to an open quotient (Bourbaki, *General Topology*, Chapter IX,
+of $`f`, and for this first countability is not needed. Together with surjectivity this identifies
+the completion of $`H` with the quotient of the completion of $`G` by that closed subgroup, which is
+how completion commutes with passing to an open quotient (Bourbaki, _General Topology_, Chapter IX,
 §3.1, Proposition 4, for metrisable groups).
 
 ## Main results
 
-* `AddMonoidHom.isOpenMap_completion`: the induced map on completions is open.
-* `AddMonoidHom.surjective_completion`: it is surjective when `f` is.
-* `AddMonoidHom.ker_completion`: its kernel is the closure of the image of the kernel of `f`.
+* {forward}`AddMonoidHom.isOpenMap_completion`: the induced map on completions is open.
+* {forward}`AddMonoidHom.surjective_completion`: it is surjective when $`f` is.
+* {forward}`AddMonoidHom.ker_completion`: its kernel is the closure of the image of the kernel of
+  $`f`.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {G : Type*} [AddCommGroup G] [UniformSpace G] [IsUniformAddGroup G]
 variable {H : Type*} [AddGroup H] [UniformSpace H] [IsUniformAddGroup H]
 
 /-- The image under the induced map of the first term of a basis of closures is a neighbourhood
-of zero in the completion of `H`. -/
+of zero in the completion of {lean}`H`. -/
 private theorem image_closure_image_coe_mem_nhds {f : G →+ H} (hf : Continuous f)
     (hopen : IsOpenMap f) {V : ℕ → OpenAddSubgroup G}
     (hV : (𝓝 (0 : G)).HasAntitoneBasis fun n ↦ (V n : Set G)) :
@@ -86,8 +90,8 @@ private theorem image_closure_image_coe_mem_nhds {f : G →+ H} (hf : Continuous
       (fun n ↦ Filter.mem_of_superset (himg (n + 1 - 2)) (closure_mono (hsub (n + 1 - 2))))
       (closure_mono (hsub 0) hy)
 
-/-- **A continuous open homomorphism out of a first-countable nonarchimedean additive group
-induces an open map on the separated completions.** -/
+/-- *A continuous open homomorphism out of a first-countable nonarchimedean additive group
+induces an open map on the separated completions.* -/
 theorem isOpenMap_completion [NonarchimedeanAddGroup G] [(𝓝 (0 : G)).IsCountablyGenerated]
     (f : G →+ H) (hf : Continuous f) (hopen : IsOpenMap f) :
     IsOpenMap (f.completion hf) := by
@@ -104,8 +108,8 @@ theorem isOpenMap_completion [NonarchimedeanAddGroup G] [(𝓝 (0 : G)).IsCounta
       (hV.comp_strictMono fun a b hab ↦ Nat.add_lt_add_left hab n))
     ((Set.image_mono hn).trans (Set.image_preimage_subset _ _))
 
-/-- **A continuous open surjection out of a first-countable nonarchimedean additive group induces
-a surjection on the separated completions.** -/
+/-- *A continuous open surjection out of a first-countable nonarchimedean additive group induces
+a surjection on the separated completions.* -/
 theorem surjective_completion [NonarchimedeanAddGroup G] [(𝓝 (0 : G)).IsCountablyGenerated]
     (f : G →+ H) (hf : Continuous f) (hsurj : Function.Surjective f) (hopen : IsOpenMap f) :
     Function.Surjective (f.completion hf) := by
@@ -125,13 +129,13 @@ theorem surjective_completion [NonarchimedeanAddGroup G] [(𝓝 (0 : G)).IsCount
     rw [huniv]; exact Set.mem_univ y
   exact AddMonoidHom.mem_range.mp hy
 
-/-- **The kernel of the map induced on completions by a continuous open homomorphism out of a
-nonarchimedean additive group is the closure of the image of the kernel.** Unlike
-`AddMonoidHom.surjective_completion`, this needs no first countability.
+/-- *The kernel of the map induced on completions by a continuous open homomorphism out of a
+nonarchimedean additive group is the closure of the image of the kernel.* Unlike
+{name}`AddMonoidHom.surjective_completion`, this needs no first countability.
 
 Openness cannot be dropped: a continuous injective homomorphism can kill a nonzero point of the
-completion. The identity of `ℤ`, from the `6`-adic to the `2`-adic topology, induces the
-projection `ℤ₂ × ℤ₃ → ℤ₂` on completions. -/
+completion. The identity of $`\mathbb{Z}`, from the $`6`-adic to the $`2`-adic topology, induces the
+projection $`\mathbb{Z}_2 \times \mathbb{Z}_3 \to \mathbb{Z}_2` on completions. -/
 theorem ker_completion [NonarchimedeanAddGroup G] (f : G →+ H) (hf : Continuous f)
     (hopen : IsOpenMap f) :
     (f.completion hf).ker = (f.ker.map (toCompl : G →+ Completion G)).topologicalClosure := by

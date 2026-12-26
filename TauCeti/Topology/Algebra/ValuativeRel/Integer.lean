@@ -8,28 +8,34 @@ module
 public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
 public import TauCeti.Topology.Algebra.IsOpenUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inclusion of the valuation ring
 
-Let `E` be a commutative ring with a valuative relation and valuation ring `𝒪[E]`. The structure
-map `Algebra.ofId 𝒪[E] E` is the inclusion of `𝒪[E]` into `E`. When the topology of `E` is
-defined by its valuation, `𝒪[E]` is open and closed in `E`, so this inclusion is both a closed and
-an open embedding. When `E` is a field whose topology is defined by its valuation, such as a
-nonarchimedean local field, `E` has open units, and the units of `𝒪[E]` are the elements of
-valuation one, an open subset of `𝒪[E]`, so `𝒪[E]` has open units with continuous inversion.
-This is the hypothesis under which the points of a scheme over `𝒪[E]` carry their chart topology.
+Let $`E` be a commutative ring with a valuative relation and valuation ring $`\mathcal{O}[E]`. The
+structure map {name}`Algebra.ofId` from $`\mathcal{O}[E]` to $`E` is the inclusion of
+$`\mathcal{O}[E]` into $`E`. When the
+topology of $`E` is defined by its valuation, $`\mathcal{O}[E]` is open and closed in $`E`, so this
+inclusion is both a closed and an open embedding. When $`E` is a field whose topology is defined by
+its valuation, such as a nonarchimedean local field, $`E` has open units, and the units of
+$`\mathcal{O}[E]` are the elements of valuation one, an open subset of $`\mathcal{O}[E]`, so
+$`\mathcal{O}[E]` has open units with continuous inversion. This is the hypothesis under which the
+points of a scheme over $`\mathcal{O}[E]` carry their chart topology.
 
 ## Main results
 
-* `TauCeti.coe_ofId_integer`: the structure map `𝒪[E] → E` is the inclusion.
-* `TauCeti.injective_ofId_integer` and `TauCeti.range_ofId_integer`: it is injective with
-  image `𝒪[E]`.
-* `TauCeti.isClosedEmbedding_ofId_integer` and `TauCeti.isOpenEmbedding_ofId_integer`: it is a
-  closed and open embedding.
-* `TauCeti.completeSpace_integer`: `𝒪[E]` is a complete uniform subspace when `E` is complete.
-* `TauCeti.isOpen_setOf_isUnit_integer` and `TauCeti.instIsOpenUnitsInteger`: over a field, the
-  units of `𝒪[E]` are open, and `𝒪[E]` has open units.
+* {forward}`TauCeti.coe_ofId_integer`: the structure map $`\mathcal{O}[E] \to E` is the inclusion.
+* {forward}`TauCeti.injective_ofId_integer` and {forward}`TauCeti.range_ofId_integer`: it is
+  injective with image $`\mathcal{O}[E]`.
+* {forward}`TauCeti.isClosedEmbedding_ofId_integer` and
+  {forward}`TauCeti.isOpenEmbedding_ofId_integer`: it is a closed and open embedding.
+* {forward}`TauCeti.completeSpace_integer`: $`\mathcal{O}[E]` is a complete uniform subspace when
+  $`E` is complete.
+* {forward}`TauCeti.isOpen_setOf_isUnit_integer` and {forward}`TauCeti.instIsOpenUnitsInteger`: over
+  a field, the units of $`\mathcal{O}[E]` are open, and $`\mathcal{O}[E]` has open units.
 -/
 
 public section
@@ -40,16 +46,17 @@ namespace TauCeti
 
 variable {E : Type*} [CommRing E] [ValuativeRel E]
 
-/-- The structure map of the valuation ring `𝒪[E]` into `E` is its inclusion. -/
+/-- The structure map of the valuation ring $`\mathcal{O}[E]` into {lean}`E` is its inclusion. -/
 theorem coe_ofId_integer : ⇑(Algebra.ofId 𝒪[E] E) = Subtype.val :=
   funext fun r ↦ by rw [Algebra.ofId_apply, Algebra.algebraMap_ofSubsemiring_apply]
 
-/-- The structure map of the valuation ring `𝒪[E]` into `E` is injective. -/
+/-- The structure map of the valuation ring $`\mathcal{O}[E]` into {lean}`E` is injective. -/
 theorem injective_ofId_integer : Function.Injective (Algebra.ofId 𝒪[E] E) := by
   rw [coe_ofId_integer]
   exact Subtype.val_injective
 
-/-- The image of the structure map of the valuation ring `𝒪[E]` into `E` is `𝒪[E]`. -/
+/-- The image of the structure map of the valuation ring $`\mathcal{O}[E]` into {lean}`E` is
+$`\mathcal{O}[E]`. -/
 theorem range_ofId_integer : Set.range (Algebra.ofId 𝒪[E] E) = 𝒪[E] := by
   rw [coe_ofId_integer, Subtype.range_coe]
 
@@ -57,12 +64,12 @@ section TopologicalSpace
 
 variable [TopologicalSpace E] [IsValuativeTopology E]
 
-/-- The inclusion of the valuation ring `𝒪[E]` into `E` is a closed embedding. -/
+/-- The inclusion of the valuation ring $`\mathcal{O}[E]` into {lean}`E` is a closed embedding. -/
 theorem isClosedEmbedding_ofId_integer : IsClosedEmbedding (Algebra.ofId 𝒪[E] E) := by
   rw [coe_ofId_integer]
   exact Valuation.isClosed_integer.isClosedEmbedding_subtypeVal
 
-/-- The inclusion of the valuation ring `𝒪[E]` into `E` is an open embedding. -/
+/-- The inclusion of the valuation ring $`\mathcal{O}[E]` into {lean}`E` is an open embedding. -/
 theorem isOpenEmbedding_ofId_integer : IsOpenEmbedding (Algebra.ofId 𝒪[E] E) := by
   rw [coe_ofId_integer]
   exact Valuation.isOpen_integer.isOpenEmbedding_subtypeVal
@@ -74,7 +81,7 @@ section Field
 variable {E : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsValuativeTopology E]
 
 /-- In a field whose topology is defined by its valuation, the units of the valuation ring
-`𝒪[E]`, its elements of valuation one, form an open subset of `𝒪[E]`. -/
+$`\mathcal{O}[E]`, its elements of valuation one, form an open subset of $`\mathcal{O}[E]`. -/
 theorem isOpen_setOf_isUnit_integer : IsOpen {x : 𝒪[E] | IsUnit x} := by
   have : {x : 𝒪[E] | IsUnit x} = Subtype.val ⁻¹' {y : E | (valuation E).restrict y < 1}ᶜ := by
     ext x
@@ -82,10 +89,10 @@ theorem isOpen_setOf_isUnit_integer : IsOpen {x : 𝒪[E] | IsUnit x} := by
   rw [this]
   exact ((valuation E).isClopen_ball 1).compl.isOpen.preimage continuous_subtypeVal
 
-/-- The valuation ring `𝒪[E]` of a field whose topology is defined by its valuation has open
-units: its units are open and inversion is continuous on them. This holds for every
-nonarchimedean local field `E`. The field `E` itself has open units, as a Hausdorff topological
-division ring. -/
+/-- The valuation ring $`\mathcal{O}[E]` of a field whose topology is defined by its valuation has
+open units: its units are open and inversion is continuous on them. This holds for every
+nonarchimedean local field {lean}`E`. The field {lean}`E` itself has open units, as a Hausdorff
+topological division ring. -/
 instance instIsOpenUnitsInteger : IsOpenUnits 𝒪[E] :=
   .of_isEmbedding (f := (Subring.subtype 𝒪[E] : 𝒪[E] →* E))
     (by rw [MonoidHom.coe_ofClass, Subring.coe_subtype]; exact .subtypeVal)
@@ -93,8 +100,8 @@ instance instIsOpenUnitsInteger : IsOpenUnits 𝒪[E] :=
 
 end Field
 
-/-- In a complete uniform ring `E` with a valuative topology, the valuation ring `𝒪[E]` is a
-complete uniform subspace. -/
+/-- In a complete uniform ring {lean}`E` with a valuative topology, the valuation ring
+$`\mathcal{O}[E]` is a complete uniform subspace. -/
 theorem completeSpace_integer (E : Type*) [CommRing E] [ValuativeRel E] [UniformSpace E]
     [IsValuativeTopology E] [CompleteSpace E] :
     CompleteSpace 𝒪[E] :=

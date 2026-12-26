@@ -15,51 +15,55 @@ import TauCeti.Topology.CellularSet.InverseSet.Normed
 import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.Sphere.Shrink
 import TauCeti.Topology.Sphere.Stereographic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse sets of maps into spheres are cellular
 
-Let `Q` be the closed unit ball of a finite-dimensional real normed space `E` of dimension `n`,
-and let `f` map `Q` continuously into the unit sphere `Sⁿ` of a real normed space of dimension
-`n + 1`. Suppose that the fibre `X = Q ∩ f⁻¹(y)` over some point `y` is nonempty and lies in the
-open ball, and that `f` is injective on `Q \ X`: in M. Brown's terminology, `X` is the only
-*inverse set* of `f`. Then `X` is cellular in `E`
-(`TauCeti.isCellularSet_closedBall_inter_preimage`). This is Theorem 3 of Brown's proof of the
-generalized Schoenflies theorem. Brown deduces from it that both inverse sets of a map of `Sⁿ` onto
-itself with exactly two inverse sets are cellular (his Theorem 4,
-`TauCeti.isCellularSet_preimage_singleton_of_injOn`); with the collapse of cellular sets
-(`TauCeti.IsCellularSet.exists_collapse`) this identifies the closures of the complementary domains
-of a bicollared sphere with cells (his Theorem 5,
-`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
+Let $`Q` be the closed unit ball of a finite-dimensional real normed space $`E` of dimension $`n`,
+and let $`f` map $`Q` continuously into the unit sphere $`S^n` of a real normed space of dimension
+$`n + 1`. Suppose that the fibre $`X = Q \cap f^{-1}(y)` over some point $`y` is nonempty and lies
+in the open ball, and that $`f` is injective on $`Q \setminus X`: in M. Brown's terminology, $`X` is
+the only _inverse set_ of $`f`. Then $`X` is cellular in $`E`
+({forward}`TauCeti.isCellularSet_closedBall_inter_preimage`). This is Theorem 3 of Brown's proof of
+the generalized Schoenflies theorem. Brown deduces from it that both inverse sets of a map of $`S^n`
+onto itself with exactly two inverse sets are cellular (his Theorem 4,
+{forward}`TauCeti.isCellularSet_preimage_singleton_of_injOn`); with the collapse of cellular sets
+({name}`TauCeti.IsCellularSet.exists_collapse`) this identifies the closures of the complementary
+domains of a bicollared sphere with cells (his Theorem 5,
+{name (scope := "TauCeti.Topology.Schoenflies.Disc")}`TauCeti.IsBicollar.exists_homeomorph_closure_connectedComponentIn_compl_range`).
 
 Theorem 3 reduces to its version for maps between normed spaces of the same dimension,
-`TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`. The sphere `f(∂Q)` separates `Sⁿ`
-by the Jordan–Brouwer theorem (`TauCeti.not_isPreconnected_compl_range_sphere`), while the open ball
-is mapped onto a connected set disjoint from it, so `f(Q)` misses some point `p`. Reading
-`Sⁿ \ {p}` in a stereographic chart turns `f` into a map of `Q` into `ℝⁿ` with the same only
-inverse set.
+{name}`TauCeti.isCellularSet_closedBall_inter_preimage_of_finrank_eq`. The sphere $`f(\partial Q)`
+separates $`S^n` by the Jordan–Brouwer theorem
+({name}`TauCeti.not_isPreconnected_compl_range_sphere`), while the open ball is mapped onto a
+connected set disjoint from it, so $`f(Q)` misses some point $`p`. Reading $`S^n \setminus \{p\}` in
+a stereographic chart turns $`f` into a map of $`Q` into $`\mathbb{R}^n` with the same only inverse
+set.
 
-For Theorem 4, let `g` map `Sⁿ` onto itself, injective off the fibres `A = g⁻¹(p)` and
-`B = g⁻¹(q)`, `p ≠ q`. Choose `w` with `g w ∉ {p, q}`; a large closed ball `Q` in the stereographic
-chart from `w` is a cell containing `B` in its interior. The point `g w` is not in `g(Q)`, so a
-radial squeeze about `p` in the stereographic chart from `g w`
-(`TauCeti.exists_continuousOn_injOn_mapsTo_sphere`) gives a map `k`, continuous and injective off
-`g w`, which is the identity near `p` and pushes `g(Q)` off `q`. On `Q`, the map `g⁻¹ ∘ k ∘ g`,
-extended by the identity near `A`, collapses `B` to the point `g⁻¹(k q)` and is injective
-elsewhere. So `B` is the only inverse set of a map of the cell `Q` into `Sⁿ`, and Theorem 3
-applies. The fibre `A` is cellular by exchanging `p` and `q`.
+For Theorem 4, let $`g` map $`S^n` onto itself, injective off the fibres $`A = g^{-1}(p)` and
+$`B = g^{-1}(q)`, $`p \ne q`. Choose $`w` with $`g(w) \notin \{p, q\}`; a large closed ball $`Q` in
+the stereographic chart from $`w` is a cell containing $`B` in its interior. The point $`g(w)` is
+not in $`g(Q)`, so a radial squeeze about $`p` in the stereographic chart from $`g(w)`
+({name}`TauCeti.exists_continuousOn_injOn_mapsTo_sphere`) gives a map $`k`, continuous and injective
+off $`g(w)`, which is the identity near $`p` and pushes $`g(Q)` off $`q`. On $`Q`, the map
+$`g^{-1} \circ k \circ g`, extended by the identity near $`A`, collapses $`B` to the point
+$`g^{-1}(k q)` and is injective elsewhere. So $`B` is the only inverse set of a map of the cell $`Q`
+into $`S^n`, and Theorem 3 applies. The fibre $`A` is cellular by exchanging $`p` and $`q`.
 
 ## Main results
 
-* `TauCeti.isCellularSet_closedBall_inter_preimage`: **Brown's theorem on inverse sets**: the only
-  inverse set of a map of an `n`-cell into `Sⁿ` is cellular.
-* `TauCeti.isCellularSet_preimage_singleton_of_injOn`: **Brown's theorem on two inverse sets**:
-  if a map of `Sⁿ`, `n ≥ 1`, onto itself is injective off its fibres over `p ≠ q`, its fibre over
-  `q` is cellular (and, exchanging `p` and `q`, so is its fibre over `p`).
+* {forward}`TauCeti.isCellularSet_closedBall_inter_preimage`: *Brown's theorem on inverse sets*: the
+  only inverse set of a map of an $`n`-cell into $`S^n` is cellular.
+* {forward}`TauCeti.isCellularSet_preimage_singleton_of_injOn`: *Brown's theorem on two inverse
+  sets*: if a map of $`S^n`, $`n \ge 1`, onto itself is injective off its fibres over $`p \ne q`,
+  its fibre over $`q` is cellular (and, exchanging $`p` and $`q`, so is its fibre over $`p`).
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76, Theorems 0, 3 and 4.
 -/
 
@@ -77,17 +81,17 @@ section OneInverseSet
 variable [NormedSpace ℝ F] {f : E → sphere (0 : F) 1} {y : sphere (0 : F) 1}
 
 omit [NormedSpace ℝ F] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- Two points of the closed ball with the same image under `f`, not in the fibre over `y`, are
-equal, when `f` is injective off that fibre. -/
+/-- Two points of the closed ball with the same image under {lean}`f`, not in the fibre over
+{lean}`y`, are equal, when {lean}`f` is injective off that fibre. -/
 private theorem eq_of_apply_eq (hinj : InjOn f (closedBall 0 1 \ f ⁻¹' {y})) {x x' : E}
     (hx : x ∈ closedBall 0 1) (hx' : x' ∈ closedBall 0 1) (h : f x = f x') (hy : f x ≠ y) :
     x = x' :=
   hinj ⟨hx, hy⟩ ⟨hx', fun h' ↦ hy (h.trans h')⟩ h
 
 omit [FiniteDimensional ℝ E] in
-/-- **The image of the closed ball is not the whole sphere.** By the Jordan–Brouwer separation
-theorem the embedded sphere `f(∂Q)` separates `Sⁿ`, while `f` maps the open ball onto a connected
-set disjoint from `f(∂Q)`. -/
+/-- *The image of the closed ball is not the whole sphere.* By the Jordan–Brouwer separation theorem
+the embedded sphere $`f(\partial Q)` separates $`S^n`, while {lean}`f` maps the open ball onto a
+connected set disjoint from $`f(\partial Q)`. -/
 private theorem exists_notMem_image_closedBall (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hf : ContinuousOn f (closedBall 0 1)) (hinj : InjOn f (closedBall 0 1 \ f ⁻¹' {y}))
     (hy : y ∉ f '' sphere 0 1) : ∃ p, p ∉ f '' closedBall 0 1 := by
@@ -112,11 +116,11 @@ private theorem exists_notMem_image_closedBall (hEF : finrank ℝ F = finrank �
   exact not_isPreconnected_compl_range_sphere hEF hc hi
     (hrange ▸ isPreconnected_ball.image f (hf.mono ball_subset_closedBall))
 
-/-- **Brown's theorem on inverse sets.** Let `E` be a finite-dimensional real normed space of
-dimension `n`, and let `f` map the closed unit ball `Q` of `E` continuously into the unit sphere
-`Sⁿ` of a real normed space of dimension `n + 1`. Suppose that the fibre `Q ∩ f⁻¹(y)` of a point
-`y` of `f(Q)` lies in the open ball and that `f` is injective off it, so that it is the only
-inverse set of `f`. Then this fibre is cellular. -/
+/-- *Brown's theorem on inverse sets.* Let {lean}`E` be a finite-dimensional real normed space of
+dimension $`n`, and let {lean}`f` map the closed unit ball $`Q` of {lean}`E` continuously into the
+unit sphere $`S^n` of a real normed space of dimension $`n + 1`. Suppose that the fibre
+$`Q \cap f^{-1}(y)` of a point {lean}`y` of $`f(Q)` lies in the open ball and that {lean}`f` is
+injective off it, so that it is the only inverse set of {lean}`f`. Then this fibre is cellular. -/
 theorem isCellularSet_closedBall_inter_preimage (hEF : finrank ℝ F = finrank ℝ E + 1)
     (hf : ContinuousOn f (closedBall 0 1)) (hinj : InjOn f (closedBall 0 1 \ f ⁻¹' {y}))
     (hy : y ∉ f '' sphere 0 1) (hy' : y ∈ f '' closedBall 0 1) :
@@ -161,12 +165,14 @@ section TwoInverseSets
 
 variable [InnerProductSpace ℝ F] {g : sphere (0 : F) 1 → sphere (0 : F) 1} {p q : sphere (0 : F) 1}
 
-/-- **Trading one inverse set for a point.** Let `g` be a continuous surjection of the unit sphere
-onto itself, injective off the fibres `A = g⁻¹(p)` and `B = g⁻¹(q)` over two points `p ≠ q`. Let
-`Q` be a compact set containing `B` and missing a point `w` with `g w ∉ {p, q}`. Then there is a
-map `φ` of the sphere, continuous on `Q`, whose fibre over some point `w'` within `Q` is exactly `B`
-and which is injective on `Q \ B`. It is `g⁻¹ ∘ k ∘ g` for a map `k`, continuous and injective off
-`g w`, which is the identity near `p` and pushes `g(Q)` off `q`; near `A` it is the identity. -/
+/-- *Trading one inverse set for a point.* Let {lean}`g` be a continuous surjection of the unit
+sphere onto itself, injective off the fibres $`A = g^{-1}(p)` and $`B = g^{-1}(q)` over two points
+$`p \ne q`. Let {lean}`Q` be a compact set containing $`B` and missing a point {lean}`w` with
+$`g(w) \notin \{p, q\}`. Then there is a map $`\varphi` of the sphere, continuous on {lean}`Q`,
+whose fibre over some point $`w'` within {lean}`Q` is exactly $`B` and which is injective on
+$`Q \setminus B`. It is $`g^{-1} \circ k \circ g` for a map $`k`, continuous and injective off
+{lean}`g w`, which is the identity near {lean}`p` and pushes $`g(Q)` off {lean}`q`; near $`A` it is
+the identity. -/
 private theorem exists_continuousOn_injOn_preimage_singleton [FiniteDimensional ℝ F]
     (hg : Continuous g) (hgs : Surjective g) (hpq : p ≠ q) (hinj : InjOn g (g ⁻¹' {p, q})ᶜ)
     {Q : Set (sphere (0 : F) 1)} (hQ : IsCompact Q) (hBQ : g ⁻¹' {q} ⊆ Q)
@@ -214,11 +220,11 @@ private theorem exists_continuousOn_injOn_preimage_singleton [FiniteDimensional 
       fun h ↦ hinj (hφP x hx (h ▸ hpq.symm)) (hφP b hbQ hbp)
         (by rw [hgφ x hx, hgφ b hbQ, h, hb])⟩⟩
 
-/-- **Brown's theorem on two inverse sets.** Let `E` be a real normed space of dimension `n ≥ 1`,
-and let `g` be a continuous surjection of the unit sphere `Sⁿ` of a real inner product space of
-dimension `n + 1` onto itself. Suppose that `g` is injective off the fibres over two points
-`p ≠ q`, so that these are its only inverse sets. Then the fibre over `q` is cellular; exchanging
-`p` and `q`, so is the fibre over `p`. -/
+/-- *Brown's theorem on two inverse sets.* Let {lean}`E` be a real normed space of dimension
+$`n \ge 1`, and let {lean}`g` be a continuous surjection of the unit sphere $`S^n` of a real inner
+product space of dimension $`n + 1` onto itself. Suppose that {lean}`g` is injective off the fibres
+over two points $`p \ne q`, so that these are its only inverse sets. Then the fibre over {lean}`q`
+is cellular; exchanging {lean}`p` and {lean}`q`, so is the fibre over {lean}`p`. -/
 theorem isCellularSet_preimage_singleton_of_injOn (hn : 1 ≤ finrank ℝ E)
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hg : Continuous g) (hgs : Surjective g) (hpq : p ≠ q)
     (hinj : InjOn g (g ⁻¹' {p, q})ᶜ) : IsCellularSet E (g ⁻¹' {q}) := by

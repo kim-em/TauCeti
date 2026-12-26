@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced topologies and infima of nonarchimedean group topologies
 
 Mathlib shows that group topologies are stable under pulling back along a homomorphism
-(`isTopologicalGroup_induced`) and under arbitrary infima (`isTopologicalGroup_sInf`). The same
-holds for nonarchimedean group topologies, where every neighbourhood of `1` contains an open
-subgroup:
+({name}`isTopologicalGroup_induced`) and under arbitrary infima ({name}`isTopologicalGroup_sInf`).
+The same holds for nonarchimedean group topologies, where every neighbourhood of $`1` contains an
+open subgroup:
 
 * the topology induced by a homomorphism into a nonarchimedean group is nonarchimedean, since the
   preimage of an open subgroup is an open subgroup;
 * the infimum of a set of nonarchimedean group topologies is nonarchimedean, since a neighbourhood
-  of `1` for the infimum contains a finite intersection of neighbourhoods for members of the set,
+  of $`1` for the infimum contains a finite intersection of neighbourhoods for members of the set,
   hence a finite intersection of open subgroups.
 
 Together they let one define a topology as the finest nonarchimedean group topology with some
@@ -26,9 +29,10 @@ continuity properties, and test continuity out of it against induced topologies.
 
 ## Main results
 
-* `TauCeti.nonarchimedeanGroup_induced`, `TauCeti.nonarchimedeanAddGroup_induced`: induced
-  topologies.
-* `TauCeti.nonarchimedeanGroup_sInf`, `TauCeti.nonarchimedeanAddGroup_sInf`: infima.
+* {forward}`TauCeti.nonarchimedeanGroup_induced`, {forward}`TauCeti.nonarchimedeanAddGroup_induced`:
+  induced topologies.
+* {forward}`TauCeti.nonarchimedeanGroup_sInf`, {forward}`TauCeti.nonarchimedeanAddGroup_sInf`:
+  infima.
 -/
 
 public section
@@ -37,10 +41,11 @@ open Topology
 
 namespace TauCeti
 
-/-- **Pulling back a nonarchimedean group topology.** The topology on `G` induced by a
-homomorphism `f : G →* H` into a nonarchimedean group is nonarchimedean. -/
-@[to_additive /-- **Pulling back a nonarchimedean additive group topology.** The topology on `G`
-induced by a homomorphism `f : G →+ H` into a nonarchimedean additive group is nonarchimedean. -/]
+/-- *Pulling back a nonarchimedean group topology.* The topology on {lean}`G` induced by a
+homomorphism {lean}`f : G →* H` into a nonarchimedean group is nonarchimedean. -/
+@[to_additive /-- *Pulling back a nonarchimedean additive group topology.* The topology on {lean}`G`
+induced by a homomorphism {lean}`f : G →+ H` into a nonarchimedean additive group is nonarchimedean.
+-/]
 theorem nonarchimedeanGroup_induced {G H F : Type*} [Group G] [Group H] [TopologicalSpace H]
     [NonarchimedeanGroup H] [FunLike F G H] [MonoidHomClass F G H] (f : F) :
     @NonarchimedeanGroup G _ (TopologicalSpace.induced f ‹_›) := by
@@ -51,11 +56,11 @@ theorem nonarchimedeanGroup_induced {G H F : Type*} [Group G] [Group H] [Topolog
   obtain ⟨O, hO⟩ := NonarchimedeanGroup.is_nonarchimedean V (by simpa using hV)
   exact ⟨O.comap (f : G →* H) continuous_induced_dom, fun x hx ↦ hVU (hO hx)⟩
 
-/-- **Infima of nonarchimedean group topologies.** The infimum of a set of nonarchimedean group
-topologies on `G`, the coarsest topology finer than each of them, is nonarchimedean. -/
-@[to_additive /-- **Infima of nonarchimedean additive group topologies.** The infimum of a set of
-nonarchimedean additive group topologies on `G`, the coarsest topology finer than each of them, is
-nonarchimedean. -/]
+/-- *Infima of nonarchimedean group topologies.* The infimum of a set of nonarchimedean group
+topologies on {lean}`G`, the coarsest topology finer than each of them, is nonarchimedean. -/
+@[to_additive /-- *Infima of nonarchimedean additive group topologies.* The infimum of a set of
+nonarchimedean additive group topologies on {lean}`G`, the coarsest topology finer than each of
+them, is nonarchimedean. -/]
 theorem nonarchimedeanGroup_sInf {G : Type*} [Group G] {ts : Set (TopologicalSpace G)}
     (h : ∀ t ∈ ts, @NonarchimedeanGroup G _ t) : @NonarchimedeanGroup G _ (sInf ts) := by
   let := sInf ts

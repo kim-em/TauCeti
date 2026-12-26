@@ -11,54 +11,64 @@ public import TauCeti.Topology.Circle.Degree
 public import TauCeti.Topology.Circle.Loop
 public import TauCeti.Topology.Constructions.SumProd
 public import TauCeti.Topology.MappingSpace.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free loop space of the circle
 
-The free loop space `𝓛S¹ = C(S¹, S¹)` of the circle is homotopy equivalent to `ℤ × S¹`
-(`Circle.freeLoopHomotopyEquiv`). The equivalence sends a loop `f` to its degree and to its value
-`f 1`; its homotopy inverse sends `(n, z)` to the loop `w ↦ z * w ^ n`. So the path components of
-`𝓛S¹` are indexed by the degree, and each of them is homotopy equivalent to the circle through
-evaluation at `1`.
+The free loop space $`\mathcal{L}S^1 = C(S^1, S^1)` of the circle is homotopy equivalent to
+$`\mathbb{Z} \times S^1` ({forward}`Circle.freeLoopHomotopyEquiv`). The equivalence sends a loop
+$`f` to its degree and to its value $`f(1)`; its homotopy inverse sends $`(n, z)` to the loop
+$`w \mapsto z \cdot w^n`. So the path components of $`\mathcal{L}S^1` are indexed by the degree, and
+each of them is homotopy equivalent to the circle through evaluation at $`1`.
 
-The degree of `f` is the degree of its loop `t ↦ f (e^{2πit})` (`ContinuousMap.toBasedLoop`).
-Mathlib's homotopy lifting for the covering `Circle.exp` lifts the normalized loops
-`t ↦ (f 1)⁻¹ * f (e^{2πit})` continuously in `f`, starting at the angle `0`. The lift `Θ f` ends at
-`2π` times the degree, which is therefore locally constant in `f`. Interpolating linearly between
-`Θ f` and the angle function `t ↦ 2π n t` of `w ↦ w ^ n` gives a homotopy from `f` to
-`w ↦ f 1 * w ^ n` through closed loops, continuous in `f`.
+The degree of $`f` is the degree of its loop $`t \mapsto f(e^{2\pi i t})`
+({name}`ContinuousMap.toBasedLoop`). Mathlib's homotopy lifting for the covering {name}`Circle.exp`
+lifts the normalized loops $`t \mapsto f(1)^{-1} \cdot f(e^{2\pi i t})` continuously in $`f`,
+starting at the angle $`0`. The lift $`\Theta f` ends at $`2\pi` times the degree, which is
+therefore locally constant in $`f`. Interpolating linearly between $`\Theta f` and the angle
+function $`t \mapsto 2\pi n t` of $`w \mapsto w^n` gives a homotopy from $`f` to
+$`w \mapsto f(1) \cdot w^n` through closed loops, continuous in $`f`.
 
 ## Main declarations
 
-* `Circle.freeLoopHomotopyEquiv`: the homotopy equivalence `C(S¹, S¹) ≃ₕ ℤ × S¹`.
-* `Circle.freeLoopHomotopyEquiv_symm_apply`: its homotopy inverse is `(n, z) ↦ (w ↦ z * w ^ n)`.
-* `Circle.freeLoopHomotopyEquiv_apply_symm_apply`: the equivalence is a left inverse of its
+* {forward}`Circle.freeLoopHomotopyEquiv`: the homotopy equivalence
+  $`C(S^1, S^1) \simeq_{h} \mathbb{Z} \times S^1`.
+* {forward}`Circle.freeLoopHomotopyEquiv_symm_apply`: its homotopy inverse is
+  $`(n, z) \mapsto (w \mapsto z \cdot w^n)`.
+* {forward}`Circle.freeLoopHomotopyEquiv_apply_symm_apply`: the equivalence is a left inverse of its
   homotopy inverse.
-* `ContinuousMap.circleDegree`: the degree of a circle map, continuous in the map
-  (`ContinuousMap.continuous_circleDegree`) and invariant under homotopy
-  (`ContinuousMap.Homotopic.circleDegree_eq`).
-* `Circle.degree_toBasedLoop`: it is the degree of the loop `t ↦ f (e^{2πit})`.
-* `ContinuousMap.sub_eq_circleDegree_mul`, `ContinuousMap.circleDegree_eq_degree`: the degree is
-  read off from any continuous angle function or from any loop `γ` with `γ t = f (e^{2πit})`.
-* `ContinuousMap.circleDegree_toCircle`, `ContinuousMap.circleDegree_freeLoopHomotopyEquiv_symm`:
-  a loop read as a circle map has its degree, and `w ↦ z * w ^ n` has degree `n`.
-* `ContinuousMap.circleDegree_const`, `ContinuousMap.circleDegree_id`: constant maps have degree
-  `0` and the identity has degree `1`.
-* `ContinuousMap.circleDegree_mul`: degrees add under pointwise products.
-* `Circle.freeLoopHomotopyEquiv_apply`: the equivalence is `f ↦ (f.circleDegree, f 1)`.
-* `Circle.freeLoopHomotopyEquiv_toCircle`: a loop `γ` at `x`, read as a circle map, goes to
-  `(degree γ, x)`.
-* `Circle.sigmaFreeLoopHomotopyEquiv`, `Circle.freeLoopComponentInclusion`: the same equivalence
-  from the disjoint union `Σ m : ℤ, S¹`, and its restriction `z ↦ (w ↦ z * w ^ m)` to the copy of
-  index `m`, into the loops of degree `m`.
-* `Circle.sigmaFreeLoopHomotopyEquiv_symm_apply`: the homotopy inverse of
-  `Circle.sigmaFreeLoopHomotopyEquiv` sends `f` to `f 1` in the copy of index the degree of `f`.
-* `Circle.freeLoopHomotopyEquiv_freeLoopComponentInclusion`: the loop `w ↦ z * w ^ m` goes to
-  `(m, z)`.
+* {forward}`ContinuousMap.circleDegree`: the degree of a circle map, continuous in the map
+  ({forward}`ContinuousMap.continuous_circleDegree`) and invariant under homotopy
+  ({forward}`ContinuousMap.Homotopic.circleDegree_eq`).
+* {forward}`Circle.degree_toBasedLoop`: it is the degree of the loop $`t \mapsto f(e^{2\pi i t})`.
+* {forward}`ContinuousMap.sub_eq_circleDegree_mul`, {forward}`ContinuousMap.circleDegree_eq_degree`:
+  the degree is read off from any continuous angle function or from any loop $`\gamma` with
+  $`\gamma(t) = f(e^{2\pi i t})`.
+* {forward}`ContinuousMap.circleDegree_toCircle`,
+  {forward}`ContinuousMap.circleDegree_freeLoopHomotopyEquiv_symm`: a loop read as a circle map has
+  its degree, and $`w \mapsto z \cdot w^n` has degree $`n`.
+* {forward}`ContinuousMap.circleDegree_const`, {forward}`ContinuousMap.circleDegree_id`: constant
+  maps have degree $`0` and the identity has degree $`1`.
+* {forward}`ContinuousMap.circleDegree_mul`: degrees add under pointwise products.
+* {forward}`Circle.freeLoopHomotopyEquiv_apply`: the equivalence is
+  {forward_lean (ns := Circle)}`fun f : C(Circle, Circle) => (f.circleDegree, f 1)`.
+* {forward}`Circle.freeLoopHomotopyEquiv_toCircle`: a loop $`\gamma` at $`x`, read as a circle map,
+  goes to {forward_lean (ns := Circle)}`(degree γ, x)`.
+* {forward}`Circle.sigmaFreeLoopHomotopyEquiv`, {forward}`Circle.freeLoopComponentInclusion`: the
+  same equivalence from the disjoint union $`\Sigma m : \mathbb{Z}, S^1`, and its restriction
+  $`z \mapsto (w \mapsto z \cdot w^m)` to the copy of index $`m`, into the loops of degree $`m`.
+* {forward}`Circle.sigmaFreeLoopHomotopyEquiv_symm_apply`: the homotopy inverse of
+  {forward}`Circle.sigmaFreeLoopHomotopyEquiv` sends $`f` to $`f(1)` in the copy of index the degree
+  of $`f`.
+* {forward}`Circle.freeLoopHomotopyEquiv_freeLoopComponentInclusion`: the loop
+  $`w \mapsto z \cdot w^m` goes to $`(m, z)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.30 and §1.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.30 and §1.1.
 -/
 
 public section
@@ -70,13 +80,13 @@ open scoped unitInterval
 
 namespace Circle
 
-/-- The normalized loops `t ↦ (f 1)⁻¹ * f (e^{2πit})` of the circle maps `f`, as a family over
-`C(S¹, S¹)` of paths starting at `1`. -/
+/-- The normalized loops $`t \mapsto f(1)^{-1} \cdot f(e^{2\pi i t})` of the circle maps $`f`, as a
+family over $`C(S^1, S^1)` of paths starting at $`1`. -/
 private def normalizedLoopFamily : C(I × C(Circle, Circle), Circle) :=
   ⟨fun p ↦ (p.2 1)⁻¹ * p.2 (unitToCircle p.1), by fun_prop⟩
 
-/-- The angle function of the normalized loop of `f`, lifted through `Circle.exp` continuously in
-`f` and starting at `0`. -/
+/-- The angle function of the normalized loop of $`f`, lifted through {name}`Circle.exp`
+continuously in $`f` and starting at $`0`. -/
 private noncomputable def freeLoopAngle : C(I × C(Circle, Circle), ℝ) :=
   isCoveringMap_exp.liftHomotopy normalizedLoopFamily (ContinuousMap.const _ 0)
     fun f ↦ by simp [normalizedLoopFamily, unitToCircle_zero]
@@ -88,26 +98,29 @@ private theorem exp_freeLoopAngle (t : I) (f : C(Circle, Circle)) :
 private theorem freeLoopAngle_zero (f : C(Circle, Circle)) : freeLoopAngle (0, f) = 0 :=
   isCoveringMap_exp.liftHomotopy_zero normalizedLoopFamily _ _ f
 
-/-- The **degree** of a circle map `f`: the degree of its loop `t ↦ f (e^{2πit})`
-(`ContinuousMap.toBasedLoop`), the number of times `f` winds counterclockwise around the circle.
-It is computed from any continuous angle function of that loop
-(`ContinuousMap.sub_eq_circleDegree_mul`). -/
+/-- The *degree* of a circle map {lean}`f`: the degree of its loop $`t \mapsto f(e^{2\pi i t})`
+({name}`ContinuousMap.toBasedLoop`), the number of times {lean}`f` winds counterclockwise around the
+circle. It is computed from any continuous angle function of that loop
+({forward}`ContinuousMap.sub_eq_circleDegree_mul`). -/
 noncomputable def _root_.ContinuousMap.circleDegree (f : C(Circle, Circle)) : ℤ :=
   degree f.toBasedLoop
 
-/-- The degree of the loop `t ↦ f (e^{2πit})` of a circle map `f` is the degree of `f`. -/
+/-- The degree of the loop $`t \mapsto f(e^{2\pi i t})` of a circle map {lean}`f` is the degree of
+{lean}`f`.
+-/
 @[simp]
 theorem degree_toBasedLoop (f : C(Circle, Circle)) : degree f.toBasedLoop = f.circleDegree :=
   (rfl)
 
-/-- The degree of a circle map `f` is read off from any continuous angle function `θ` of its loop,
-`exp (θ t) = f (e^{2πit})`: `θ` changes by that many full turns. -/
+/-- The degree of a circle map {lean}`f` is read off from any continuous angle function {lean}`θ` of
+its loop, $`\exp(\theta(t)) = f(e^{2\pi i t})`: {lean}`θ` changes by that many full turns. -/
 theorem _root_.ContinuousMap.sub_eq_circleDegree_mul (f : C(Circle, Circle)) {θ : I → ℝ}
     (hθ : Continuous θ) (hθf : ∀ t, exp (θ t) = f (unitToCircle t)) :
     θ 1 - θ 0 = f.circleDegree * (2 * π) :=
   sub_eq_degree_mul f.toBasedLoop hθ fun t ↦ (hθf t).trans (f.toBasedLoop_apply t).symm
 
-/-- The lifted angle of the normalized loop of `f` ends at `2π` times the degree of `f`. -/
+/-- The lifted angle of the normalized loop of {lean}`f` ends at $`2\pi` times the degree of
+{lean}`f`. -/
 private theorem freeLoopAngle_one (f : C(Circle, Circle)) :
     freeLoopAngle (1, f) = f.circleDegree * (2 * π) := by
   -- shifting by an angle of `f 1` turns the lift of the normalized loop into a lift of `f`'s loop
@@ -126,7 +139,7 @@ theorem _root_.ContinuousMap.continuous_circleDegree :
   rw [h]
   fun_prop
 
-/-- The circle map `w ↦ z * w ^ n`. -/
+/-- The circle map $`w \mapsto z \cdot w^n`. -/
 private def powLoop (p : ℤ × Circle) : C(Circle, Circle) :=
   ⟨fun w ↦ p.2 * w ^ p.1, by fun_prop⟩
 
@@ -150,8 +163,8 @@ private theorem circleDegree_powLoop (p : ℤ × Circle) : (powLoop p).circleDeg
     (θ := fun t ↦ Complex.arg p.2 + p.1 * (2 * π * t)) (by fun_prop) (fun t ↦ ?_) (by simp)
   simp [powLoop_apply, unitToCircle_apply, exp_add, exp_arg, exp_intCast_mul]
 
-/-- The straight-line homotopy of angle functions from `t ↦ 2π n t` to the lifted angle of `f`,
-as a family of closed unit-interval loops at `f 1`. -/
+/-- The straight-line homotopy of angle functions from $`t \mapsto 2\pi n t` to the lifted angle of
+$`f`, as a family of closed unit-interval loops at $`f(1)`. -/
 private noncomputable def straighteningAngle (q : (I × C(Circle, Circle)) × I) : ℝ :=
   q.1.1 * freeLoopAngle (q.2, q.1.2) + (1 - q.1.1) * (q.1.2.circleDegree * (2 * π * q.2))
 
@@ -171,8 +184,8 @@ private theorem straighteningAngle_one (p : I × C(Circle, Circle)) :
   simp only [straighteningAngle, freeLoopAngle_one, Set.Icc.coe_one, mul_one]
   ring
 
-/-- The loops `t ↦ f 1 * exp (straighteningAngle ((s, f), t))`, closed since the angle changes by
-`2π` times the degree of `f`. -/
+/-- The loops $`t \mapsto f(1) \cdot \exp(\operatorname{straighteningAngle}((s, f), t))`, closed
+since the angle changes by $`2\pi` times the degree of $`f`. -/
 private def straighteningLoop : C(I × C(Circle, Circle), ClosedUnitPath Circle) :=
   ⟨fun p ↦ ⟨(ContinuousMap.curry ⟨fun q : (I × C(Circle, Circle)) × I ↦
       q.1.2 1 * exp (straighteningAngle q), by
@@ -196,7 +209,7 @@ private theorem straighteningHomotopy_unitToCircle (p : I × C(Circle, Circle)) 
   simp [straighteningHomotopy, circleMapHomeomorphClosedUnitPath_symm_unitToCircle,
     straighteningLoop_apply]
 
-/-- A circle map goes to its degree and its value at `1`. -/
+/-- A circle map goes to its degree and its value at $`1`. -/
 private def degreeEval : C(C(Circle, Circle), ℤ × Circle) :=
   ⟨fun f ↦ (f.circleDegree, f 1),
     ContinuousMap.continuous_circleDegree.prodMk (continuous_eval_const 1)⟩
@@ -212,8 +225,9 @@ private theorem degreeEval_comp_powLoop :
     degreeEval.comp ⟨powLoop, continuous_powLoop⟩ = ContinuousMap.id _ :=
   ContinuousMap.ext degreeEval_powLoop
 
-/-- The **free loop space of the circle** is homotopy equivalent to `ℤ × S¹`. A loop `f` goes to
-its degree and its value `f 1`; the homotopy inverse sends `(n, z)` to the loop `w ↦ z * w ^ n`. -/
+/-- The *free loop space of the circle* is homotopy equivalent to $`\mathbb{Z} \times S^1`. A loop
+$`f` goes to its degree and its value $`f(1)`; the homotopy inverse sends $`(n, z)` to the loop
+$`w \mapsto z \cdot w^n`. -/
 def freeLoopHomotopyEquiv : ContinuousMap.HomotopyEquiv C(Circle, Circle) (ℤ × Circle) where
   toFun := degreeEval
   invFun := ⟨powLoop, continuous_powLoop⟩
@@ -228,50 +242,51 @@ def freeLoopHomotopyEquiv : ContinuousMap.HomotopyEquiv C(Circle, Circle) (ℤ �
       simp [straighteningAngle, exp_freeLoopAngle] }⟩
   right_inv := by rw [degreeEval_comp_powLoop]
 
-/-- The homotopy inverse of `Circle.freeLoopHomotopyEquiv` sends `(n, z)` to `w ↦ z * w ^ n`. -/
+/-- The homotopy inverse of {name}`Circle.freeLoopHomotopyEquiv` sends $`(n, z)` to
+$`w \mapsto z \cdot w^n`. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_symm_apply (p : ℤ × Circle) (w : Circle) :
     freeLoopHomotopyEquiv.symm p w = p.2 * w ^ p.1 :=
   (rfl)
 
-/-- `Circle.freeLoopHomotopyEquiv` recovers `(n, z)` from the loop `w ↦ z * w ^ n`: that loop has
-degree `n` and value `z` at `1`. -/
+/-- {name}`Circle.freeLoopHomotopyEquiv` recovers $`(n, z)` from the loop $`w \mapsto z \cdot w^n`:
+that loop has degree $`n` and value $`z` at $`1`. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_apply_symm_apply (p : ℤ × Circle) :
     freeLoopHomotopyEquiv (freeLoopHomotopyEquiv.symm p) = p :=
   degreeEval_powLoop p
 
-/-- `Circle.freeLoopHomotopyEquiv` sends a circle map to its degree and its value at `1`. -/
+/-- {name}`Circle.freeLoopHomotopyEquiv` sends a circle map to its degree and its value at $`1`. -/
 theorem freeLoopHomotopyEquiv_apply (f : C(Circle, Circle)) :
     freeLoopHomotopyEquiv f = (f.circleDegree, f 1) :=
   (rfl)
 
-/-- The integer coordinate of `Circle.freeLoopHomotopyEquiv` is the degree. -/
+/-- The integer coordinate of {name}`Circle.freeLoopHomotopyEquiv` is the degree. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_apply_fst (f : C(Circle, Circle)) :
     (freeLoopHomotopyEquiv f).1 = f.circleDegree :=
   (rfl)
 
-/-- The circle coordinate of `Circle.freeLoopHomotopyEquiv` is evaluation at `1`. -/
+/-- The circle coordinate of {name}`Circle.freeLoopHomotopyEquiv` is evaluation at $`1`. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_apply_snd (f : C(Circle, Circle)) :
     (freeLoopHomotopyEquiv f).2 = f 1 :=
   (rfl)
 
-/-- The degree of a circle map `f` is the degree of any loop `γ` tracing `f`,
-`γ t = f (e^{2πit})`. -/
+/-- The degree of a circle map {lean}`f` is the degree of any loop {lean}`γ` tracing {lean}`f`,
+$`\gamma(t) = f(e^{2\pi i t})`. -/
 theorem _root_.ContinuousMap.circleDegree_eq_degree (f : C(Circle, Circle)) {x : Circle}
     (γ : Path x x) (hγ : ∀ t, γ t = f (unitToCircle t)) : f.circleDegree = degree γ :=
   degree_congr f.toBasedLoop γ fun t ↦ (f.toBasedLoop_apply t).trans (hγ t).symm
 
-/-- A constant circle map has degree `0`. -/
+/-- A constant circle map has degree $`0`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_const (z : Circle) :
     (ContinuousMap.const Circle z).circleDegree = 0 :=
   ((ContinuousMap.const Circle z).circleDegree_eq_degree (Path.refl z) fun _ ↦ rfl).trans
     (degree_refl z)
 
-/-- The identity of the circle has degree `1`. -/
+/-- The identity of the circle has degree $`1`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_id : (ContinuousMap.id Circle).circleDegree = 1 :=
   ((ContinuousMap.id Circle).circleDegree_eq_degree expLoop fun t ↦ by
@@ -284,7 +299,7 @@ theorem _root_.ContinuousMap.circleDegree_mul (f g : C(Circle, Circle)) :
   ((f * g).circleDegree_eq_degree (f.toBasedLoop.mul g.toBasedLoop) fun _ ↦ by
     simp [Path.mul_apply]).trans (degree_mul _ _)
 
-/-- **Homotopy invariance of the degree.** Homotopic circle maps have the same degree. -/
+/-- *Homotopy invariance of the degree.* Homotopic circle maps have the same degree. -/
 theorem _root_.ContinuousMap.Homotopic.circleDegree_eq {f g : C(Circle, Circle)}
     (h : f.Homotopic g) : f.circleDegree = g.circleDegree := by
   obtain ⟨F⟩ := h
@@ -296,37 +311,37 @@ theorem _root_.ContinuousMap.Homotopic.circleDegree_eq {f g : C(Circle, Circle)}
     (x := 0) (y := 1) trivial trivial
   rwa [Function.comp_apply, Function.comp_apply, h₀, h₁] at h
 
-/-- A loop `γ`, read as a circle map, has the degree of `γ`. -/
+/-- A loop {lean}`γ`, read as a circle map, has the degree of {lean}`γ`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_toCircle {x : Circle} (γ : Path x x) :
     γ.toCircle.circleDegree = degree γ :=
   γ.toCircle.circleDegree_eq_degree γ fun t ↦ (γ.toCircle_unitToCircle t).symm
 
-/-- The circle map `w ↦ z * w ^ n` has degree `n`. -/
+/-- The circle map $`w \mapsto z \cdot w^n` has degree $`n`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_freeLoopHomotopyEquiv_symm (p : ℤ × Circle) :
     (freeLoopHomotopyEquiv.symm p).circleDegree = p.1 :=
   circleDegree_powLoop p
 
-/-- A loop `γ` at `x`, read as a circle map, goes to its degree and its base point. -/
+/-- A loop {lean}`γ` at {lean}`x`, read as a circle map, goes to its degree and its base point. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_toCircle {x : Circle} (γ : Path x x) :
     freeLoopHomotopyEquiv γ.toCircle = (degree γ, x) := by
   simp [freeLoopHomotopyEquiv_apply]
 
 /-- The disjoint union of copies of the circle indexed by the degree is homotopy equivalent to the
-free loop space of the circle: the copy of index `m` goes to the loops `w ↦ z * w ^ m`. -/
+free loop space of the circle: the copy of index $`m` goes to the loops $`w \mapsto z \cdot w^m`. -/
 def sigmaFreeLoopHomotopyEquiv : ContinuousMap.HomotopyEquiv (Σ _ : ℤ, Circle) C(Circle, Circle) :=
   (Homeomorph.sigmaEquivProd ℤ Circle).toHomotopyEquiv.trans freeLoopHomotopyEquiv.symm
 
-/-- The copy of index `m` goes to the loops `w ↦ z * w ^ m`. -/
+/-- The copy of index $`m` goes to the loops $`w \mapsto z \cdot w^m`. -/
 @[simp]
 theorem sigmaFreeLoopHomotopyEquiv_apply (p : Σ _ : ℤ, Circle) (w : Circle) :
     sigmaFreeLoopHomotopyEquiv p w = p.2 * w ^ p.1 := by
   simp [sigmaFreeLoopHomotopyEquiv, ContinuousMap.HomotopyEquiv.trans]
 
-/-- The homotopy inverse of `Circle.sigmaFreeLoopHomotopyEquiv` sends a loop to its value at `1`
-in the copy indexed by its degree. -/
+/-- The homotopy inverse of {name}`Circle.sigmaFreeLoopHomotopyEquiv` sends a loop to its value at
+$`1` in the copy indexed by its degree. -/
 @[simp]
 theorem sigmaFreeLoopHomotopyEquiv_symm_apply (f : C(Circle, Circle)) :
     sigmaFreeLoopHomotopyEquiv.symm f = ⟨f.circleDegree, f 1⟩ := by
@@ -337,25 +352,27 @@ theorem sigmaFreeLoopHomotopyEquiv_symm_apply (f : C(Circle, Circle)) :
   -- the homotopy inverse of `freeLoopHomotopyEquiv.symm` is `freeLoopHomotopyEquiv` itself
   exact ⟨rfl, rfl⟩
 
-/-- The inclusion `z ↦ (w ↦ z * w ^ m)` of the circle into the loops of degree `m`. -/
+/-- The inclusion $`z \mapsto (w \mapsto z \cdot w^m)` of the circle into the loops of degree
+{lean}`m`. -/
 def freeLoopComponentInclusion (m : ℤ) : C(Circle, C(Circle, Circle)) :=
   ⟨fun z ↦ freeLoopHomotopyEquiv.symm (m, z),
     freeLoopHomotopyEquiv.symm.continuous.comp (Continuous.prodMk_right m)⟩
 
-/-- `Circle.freeLoopComponentInclusion m` sends `z` to the loop `w ↦ z * w ^ m`. -/
+/-- {lean}`Circle.freeLoopComponentInclusion m` sends {lean}`z` to the loop
+$`w \mapsto z \cdot w^m`. -/
 @[simp]
 theorem freeLoopComponentInclusion_apply (m : ℤ) (z w : Circle) :
     freeLoopComponentInclusion m z w = z * w ^ m :=
   freeLoopHomotopyEquiv_symm_apply (m, z) w
 
-/-- The loop `w ↦ z * w ^ m` has degree `m`. -/
+/-- The loop $`w \mapsto z \cdot w^m` has degree {lean}`m`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_freeLoopComponentInclusion (m : ℤ) (z : Circle) :
     (freeLoopComponentInclusion m z).circleDegree = m :=
   circleDegree_powLoop (m, z)
 
-/-- `Circle.freeLoopComponentInclusion m` lands in the loops of degree `m`: the loop
-`w ↦ z * w ^ m` goes to `(m, z)` under `Circle.freeLoopHomotopyEquiv`. -/
+/-- {lean}`Circle.freeLoopComponentInclusion m` lands in the loops of degree {lean}`m`: the loop
+$`w \mapsto z \cdot w^m` goes to $`(m, z)` under {name}`Circle.freeLoopHomotopyEquiv`. -/
 @[simp]
 theorem freeLoopHomotopyEquiv_freeLoopComponentInclusion (m : ℤ) (z : Circle) :
     freeLoopHomotopyEquiv (freeLoopComponentInclusion m z) = (m, z) :=

@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Topology.Connected.Ends.Basic
 public import TauCeti.Topology.Homotopy.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper maps on ends
 
-A proper continuous map induces a map on ends. Its component outside a compact set `K` is
-obtained by mapping the source end's component outside the compact preimage of `K`.
+A proper continuous map induces a map on ends. Its component outside a compact set $`K` is
+obtained by mapping the source end's component outside the compact preimage of $`K`.
 A compact exhaustion of the target realizes these compatible components as an end.
 The resulting map is independent of that exhaustion, respects identities and composition,
 and is unchanged by a homotopy that is proper as a map on the whole cylinder.
@@ -23,8 +26,8 @@ second-countable manifolds and locally finite countable CW complexes.
 
 ## References
 
-* H. Freudenthal, *Über die Enden topologischer Räume und Gruppen*, Math. Z. 33 (1931), 692–713.
-* F. T. Farrell, L. R. Taylor, J. B. Wagoner, *The Whitehead theorem in the proper category*,
+* H. Freudenthal, _Über die Enden topologischer Räume und Gruppen_, Math. Z. 33 (1931), 692–713.
+* F. T. Farrell, L. R. Taylor, J. B. Wagoner, _The Whitehead theorem in the proper category_,
   Compositio Math. 27 (1973), 1–23, §1.
 -/
 
@@ -62,7 +65,7 @@ private theorem mapComponent_mono (e : EndComponents X) (f : C(X, Y)) (hf : IsPr
 variable [WeaklyLocallyCompactSpace Y] [SigmaCompactSpace Y]
 
 /-- The map on ends induced by a proper continuous map. Its component outside a compact set
-is the image of the source component outside that set's preimage (`component_map`). -/
+is the image of the source component outside that set's preimage ({forward}`component_map`). -/
 def map (e : EndComponents X) (f : C(X, Y)) (hf : IsProperMap f) : EndComponents Y :=
   let K := CompactExhaustion.choice Y
   K.endComponentsEquivSections.symm
@@ -76,8 +79,8 @@ private theorem component_map_exhaustion (e : EndComponents X) (f : C(X, Y))
   simp only [map, CompactExhaustion.endComponentsEquivSections_symm_apply, component_mk]
   exact EndSequence.component_ofSections _ _ _ _ n
 
-/-- The component of the image end outside `K` is obtained by mapping the source end's
-component outside `f ⁻¹' K`. This characterizes the map without choosing an exhaustion. -/
+/-- The component of the image end outside {lean}`K` is obtained by mapping the source end's
+component outside {lean}`f ⁻¹' K`. This characterizes the map without choosing an exhaustion. -/
 @[simp]
 theorem component_map (e : EndComponents X) (f : C(X, Y)) (hf : IsProperMap f)
     {K : Set Y} (hK : IsCompact K) :

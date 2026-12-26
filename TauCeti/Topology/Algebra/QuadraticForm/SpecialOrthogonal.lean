@@ -8,14 +8,18 @@ module
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology on special orthogonal groups in coordinates
 
-For a quadratic map `Q` on a finite coordinate space `n → R`, this file induces the
-standard coordinate topology from the faithful map of `specialOrthogonalGroup Q` into `GL(n, R)`
-defined in `TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic`. Over a topological ring the
-resulting special orthogonal group is a topological group, and it is Hausdorff when `R` is
+For a quadratic map $`Q` on a finite coordinate space $`n \to R`, this file induces the standard
+coordinate topology from the faithful map of $`\operatorname{specialOrthogonalGroup}(Q)` into
+$`\operatorname{GL}(n, R)` defined in
+{module}`TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic`. Over a topological ring the
+resulting special orthogonal group is a topological group, and it is Hausdorff when $`R` is
 Hausdorff.
 
 The construction applies to an arbitrary quadratic map on the coordinate space. It does not use a
@@ -23,10 +27,10 @@ Clifford algebra or a Spin group.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.isEmbedding_specialOrthogonalToGeneralLinear` records that it is a
+* {forward}`TauCeti.QuadraticMap.isEmbedding_specialOrthogonalToGeneralLinear` records that it is a
   topological embedding.
-* `TauCeti.QuadraticMap.continuous_coe_specialOrthogonalGroup_pi`: the inclusion into the linear
-  automorphism group is continuous for the coordinate topology.
+* {forward}`TauCeti.QuadraticMap.continuous_coe_specialOrthogonalGroup_pi`: the inclusion into the
+  linear automorphism group is continuous for the coordinate topology.
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {n : Type u} [Fintype n]
   {N : Type w} [AddCommMonoid N] [Module R N]
 
 /-- The canonical topology on a special orthogonal group in coordinates is induced by its
-faithful representation in `GL(n, R)`. -/
+faithful representation in $`\operatorname{GL}(n, R)`. -/
 instance _root_.TauCeti.QuadraticMap.instTopologicalSpaceSpecialOrthogonalGroupPi
     (Q : QuadraticMap R (n → R) N) :
     TopologicalSpace (specialOrthogonalGroup Q) :=
@@ -72,9 +76,9 @@ instance _root_.TauCeti.QuadraticMap.instT2SpaceSpecialOrthogonalGroupPi [T2Spac
     T2Space (specialOrthogonalGroup Q) :=
   (isEmbedding_specialOrthogonalToGeneralLinear Q).t2Space
 
-/-- The inclusion of a special orthogonal group in coordinates into the linear automorphism
-group is continuous for the coordinate topology. So every subset of `SO(Q)` that is open for its
-subspace topology in the linear automorphism group is also open for the coordinate topology. -/
+/-- The inclusion of a special orthogonal group in coordinates into the linear automorphism group is
+continuous for the coordinate topology. So every subset of $`\operatorname{SO}(Q)` that is open for
+its subspace topology in the linear automorphism group is also open for the coordinate topology. -/
 theorem _root_.TauCeti.QuadraticMap.continuous_coe_specialOrthogonalGroup_pi
     [IsTopologicalRing R] (Q : QuadraticMap R (n → R) N) :
     Continuous ((↑) : specialOrthogonalGroup Q → (n → R) ≃ₗ[R] (n → R)) := by

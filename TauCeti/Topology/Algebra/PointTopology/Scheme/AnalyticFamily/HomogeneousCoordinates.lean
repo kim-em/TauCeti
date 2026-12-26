@@ -7,20 +7,23 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.HomogeneousCoordinates
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of homogeneous coordinates along an analytic family
 
-Let `M` be a line bundle on a scheme `X` with global sections `s i`, and let `φ` be a family of
-points of `X` with values in a nontrivially normed field, analytic at a parameter `w`. Homogeneous
-coordinates of the points `φ z` are only defined up to a factor at each `z`, so they need not
-depend analytically on `z`; but their quotients do: where `s i` does not vanish at `φ w`, the
-quotient of the coordinates of indices `j` and `i` is the value along `φ` of the function
-`s j / s i` on the locus where `s i` does not vanish.
+Let $`M` be a line bundle on a scheme $`X` with global sections $`s_i`, and let $`\varphi` be a
+family of points of $`X` with values in a nontrivially normed field, analytic at a parameter $`w`.
+Homogeneous coordinates of the points $`\varphi z` are only defined up to a factor at each $`z`, so
+they need not depend analytically on $`z`; but their quotients do: where $`s_i` does not vanish at
+$`\varphi w`, the quotient of the coordinates of indices $`j` and $`i` is the value along $`\varphi`
+of the function $`s_j / s_i` on the locus where $`s_i` does not vanish.
 
 ## Main results
 
-* `TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`:
+* {forward}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`:
   quotients of homogeneous coordinates along an analytic family of points are analytic.
 -/
 
@@ -36,10 +39,11 @@ variable {k 𝕜 : Type u} [CommRing k] [NontriviallyNormedField 𝕜] [Algebra 
   {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
   {φ : P → Points (R := 𝕜) f} {w : P} {M : X.Modules} {ι : Type*} {s : ι → Γ(M, ⊤)}
 
-/-- **Quotients of homogeneous coordinates along an analytic family are analytic.** Let `φ` be a
-family of points of `X` analytic at `w`, let `M` be a line bundle on `X` with global sections
-`s i`, and let `v z` be a vector of homogeneous coordinates of `φ z` for every `z`. If
-`v w i ≠ 0`, then `z ↦ v z j / v z i` is analytic at `w` for every `j`. -/
+/-- *Quotients of homogeneous coordinates along an analytic family are analytic.* Let {lean}`φ` be a
+family of points of {lean}`X` analytic at {lean}`w`, let {lean}`M` be a line bundle on {lean}`X`
+with global sections {lean}`s i`, and let $`v(z)` be a vector of homogeneous coordinates of
+$`\varphi z` for every $`z`. If {lean}`v w i ≠ 0`, then $`z \mapsto v z j / v z i` is analytic at
+{lean}`w` for every {lean}`j`. -/
 theorem analyticAt_div_of_isHomogeneousCoordinates
     [AlgebraicGeometry.SheafOfModules.isInvertible X M] (hφ : IsAnalyticFamilyAt φ w)
     {v : P → ι → 𝕜}

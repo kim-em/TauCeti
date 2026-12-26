@@ -12,74 +12,85 @@ public import Mathlib.Topology.Algebra.Projectivization
 public import TauCeti.LinearAlgebra.Projectivization.AffineChart
 public import TauCeti.LinearAlgebra.Projectivization.Basic
 public import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient topology on projective space
 
-`ℙ K V` is the quotient of the nonzero vectors `{v : V // v ≠ 0}` by the action of `Kˣ`.
-When `V` carries a topology, Mathlib gives `ℙ K V` the quotient topology
-(`Projectivization.instTopologicalSpace`) and shows that the quotient map `Projectivization.mk'`
-is an open quotient map as soon as scalar multiplication by units of `K` is continuous on `V`
-(`Projectivization.isOpenQuotientMap_mk'`, in `Mathlib/Topology/Algebra/Projectivization`).
+$`\mathbb{P} K V` is the quotient of the nonzero vectors $`\{v \in V \mid v \neq 0\}` by the action
+of $`K^x`. When $`V` carries a topology, Mathlib gives $`\mathbb{P} K V` the quotient topology
+({name}`Projectivization.instTopologicalSpace`) and shows that the quotient map
+{name}`Projectivization.mk'` is an open quotient map as soon as scalar multiplication by units of
+$`K` is continuous on $`V` ({name}`Projectivization.isOpenQuotientMap_mk'`, in
+{module}`Mathlib.Topology.Algebra.Projectivization`).
 
-We prove the separation and compactness properties of this topology which make
-projective space a compact Hausdorff space, the ambient space of projective algebraic sets.
-Over a topological field `K` whose continuous linear forms on `V` separate points (for instance
-any normed space over `ℝ` or `ℂ`, by the Hahn–Banach theorem), two nonzero vectors span the same
-line exactly when `f v * g w = f w * g v` for all continuous linear forms `f` and `g`. These are
-closed conditions, so the relation is closed and `ℙ K V` is Hausdorff. Over `ℝ` or `ℂ` every
-line meets the unit sphere, so for finite-dimensional `V` the projective space is a continuous
-image of a compact sphere and is compact. Second countability passes to `ℙ K V` along the open
-quotient map. When `V` has real dimension greater than one, its nonzero vectors form a
-path-connected space, so `ℙ K V` is path-connected; over `ℝ` or `ℂ` the only other nonzero case is
-a real line, whose projectivization is a point. Hence `ℙ 𝕜 V` is path-connected, and in particular
-connected, for every nonzero normed space `V` over a normed field `𝕜` that is a normed
-`ℝ`-algebra, such as `ℝ` or `ℂ`. Relatedly, the classes of the points of a real segment between
-representatives of two distinct points avoid `0` and join the two points by a preconnected set.
+We prove the separation and compactness properties of this topology which make projective space a
+compact Hausdorff space, the ambient space of projective algebraic sets. Over a topological field
+$`K` whose continuous linear forms on $`V` separate points (for instance any normed space over
+$`\mathbb{R}` or $`\mathbb{C}`, by the Hahn–Banach theorem), two nonzero vectors span the same line
+exactly when $`f(v) \cdot g(w) = f(w) \cdot g(v)` for all continuous linear forms $`f` and $`g`.
+These are closed conditions, so the relation is closed and $`\mathbb{P} K V` is Hausdorff. Over
+$`\mathbb{R}` or $`\mathbb{C}` every line meets the unit sphere, so for finite-dimensional $`V` the
+projective space is a continuous image of a compact sphere and is compact. Second countability
+passes to $`\mathbb{P} K V` along the open quotient map. When $`V` has real dimension greater than
+one, its nonzero vectors form a path-connected space, so $`\mathbb{P} K V` is path-connected; over
+$`\mathbb{R}` or $`\mathbb{C}` the only other nonzero case is a real line, whose projectivization is
+a point. Hence $`\mathbb{P} \mathbb{k} V` is path-connected, and in particular connected, for every
+nonzero normed space $`V` over a normed field $`\mathbb{k}` that is a normed $`\mathbb{R}`-algebra,
+such as $`\mathbb{R}` or $`\mathbb{C}`. Relatedly, the classes of the points of a real segment
+between representatives of two distinct points avoid $`0` and join the two points by a preconnected
+set.
 
 Finally, over a field with continuous multiplication and inversion, the standard affine charts
-`Projectivization.affineChart i` of `ℙ K (Fin (n + 1) → K)` are homeomorphisms from the open sets
-`U_i = {[v] | v i ≠ 0}` onto the affine space `Fin n → K`. These charts form the standard atlas
-of projective space.
+{name}`Projectivization.affineChart` at the coordinate $`i` of
+$`\mathbb{P} K (\operatorname{Fin}(n + 1) \to K)` are homeomorphisms from the open sets
+$`U_i = \{[v] \mid v(i) \neq 0\}` onto the affine space {forward_lean}`Fin n → K`. These charts form
+the standard atlas of projective space.
 
 ## Main results
 
-* `Projectivization.isOpen_linearProjectionDomain`: the points where a continuous linear map does
-  not vanish form an open set.
-* `Projectivization.continuousOn_normalizedRep`: the representative normalized by a continuous
-  linear form depends continuously on the point where the form does not vanish.
-* `Projectivization.isClosed_setOfPred_mem_submodule`: for a T₁ space `V` whose projective space
-  is Hausdorff, the incidence relation is closed in `ℙ K V × V`.
-* `ContinuousLinearEquiv.mapProjectivization`: a continuous semilinear equivalence
-  `V ≃SL[σ] W` induces a homeomorphism `ℙ K V ≃ₜ ℙ L W`.
-* `Projectivization.continuousAt_linearProjection`: the map induced by a linear map depends
+* {forward}`Projectivization.isOpen_linearProjectionDomain`: the points where a continuous linear
+  map does not vanish form an open set.
+* {forward}`Projectivization.continuousOn_normalizedRep`: the representative normalized by a
+  continuous linear form depends continuously on the point where the form does not vanish.
+* {forward}`Projectivization.isClosed_setOfPred_mem_submodule`: for a T₁ space $`V` whose projective
+  space is Hausdorff, the incidence relation is closed in $`\mathbb{P} K V \times V`.
+* {forward}`ContinuousLinearEquiv.mapProjectivization`: a continuous semilinear equivalence from
+  $`V` to $`W` along $`\sigma` induces a homeomorphism $`\mathbb{P} K V \simeq_{t} \mathbb{P} L W`.
+* {forward}`Projectivization.continuousAt_linearProjection`: the map induced by a linear map depends
   jointly continuously on the linear map and the point, where it is defined.
-* `Projectivization.continuous_map_family`: the maps induced by a jointly continuous family of
-  injective linear maps depend jointly continuously on the parameter and the point.
-* `Projectivization.mk'_eq_mk'_iff_forall_strongDual`: when continuous linear forms separate
-  points, two nonzero vectors span the same line iff all the `2 × 2` minors
-  `f v * g w - f w * g v` vanish.
-* `Projectivization.instT2Space`: `ℙ K V` is Hausdorff when continuous linear forms separate
-  points.
-* `Projectivization.instCompactSpace`: `ℙ 𝕜 V` is compact for a finite-dimensional normed space
-  `V` over `ℝ` or `ℂ`.
-* `Projectivization.isClosedEmbedding_map`: over `ℝ` or `ℂ`, the map induced by an injective
-  linear map out of a finite-dimensional normed space is a closed embedding.
-* `Projectivization.instSecondCountableTopology`: `ℙ K V` is second countable when `V` is.
-* `Projectivization.pathConnectedSpace_of_one_lt_rank`: `ℙ K V` is path-connected when `V` has
-  real dimension greater than one, for any division ring `K`.
-* `Projectivization.instPathConnectedSpace`: `ℙ 𝕜 V` is path-connected for a nonzero normed space
-  `V` over a normed field that is a normed `ℝ`-algebra, such as `ℝ` or `ℂ`.
-* `Projectivization.exists_isPreconnected_of_forall_mk_mem`: a set containing the classes of the
-  nonzero points of a real segment `[u, w]` contains a preconnected set through `[u]` and `[w]`.
-* `Projectivization.isOpen_affineOpen`: the standard affine opens are open, and
-  `Projectivization.isPreconnected_affineOpen`: over a preconnected field they are preconnected.
-* `Projectivization.affineOpenPartialHomeomorph`: the standard affine chart as an open partial
-  homeomorphism from `U_i` onto `Fin n → K`, with
-  `Projectivization.isOpenEmbedding_affineChart_symm` showing that its inverse is an open
+* {forward}`Projectivization.continuous_map_family`: the maps induced by a jointly continuous family
+  of injective linear maps depend jointly continuously on the parameter and the point.
+* {forward}`Projectivization.mk'_eq_mk'_iff_forall_strongDual`: when continuous linear forms
+  separate points, two nonzero vectors span the same line iff all the $`2 \times 2` minors
+  $`f(v) \cdot g(w) - f(w) \cdot g(v)` vanish.
+* {forward}`Projectivization.instT2Space`: $`\mathbb{P} K V` is Hausdorff when continuous linear
+  forms separate points.
+* {forward}`Projectivization.instCompactSpace`: $`\mathbb{P} \mathbb{k} V` is compact for a
+  finite-dimensional normed space $`V` over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`Projectivization.isClosedEmbedding_map`: over $`\mathbb{R}` or $`\mathbb{C}`, the map
+  induced by an injective linear map out of a finite-dimensional normed space is a closed embedding.
+* {forward}`Projectivization.instSecondCountableTopology`: $`\mathbb{P} K V` is second countable
+  when $`V` is.
+* {forward}`Projectivization.pathConnectedSpace_of_one_lt_rank`: $`\mathbb{P} K V` is path-connected
+  when $`V` has real dimension greater than one, for any division ring $`K`.
+* {forward}`Projectivization.instPathConnectedSpace`: $`\mathbb{P} \mathbb{k} V` is path-connected
+  for a nonzero normed space $`V` over a normed field that is a normed $`\mathbb{R}`-algebra, such
+  as $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`Projectivization.exists_isPreconnected_of_forall_mk_mem`: a set containing the classes
+  of the nonzero points of a real segment $`[u, w]` contains a preconnected set through $`[u]` and
+  $`[w]`.
+* {forward}`Projectivization.isOpen_affineOpen`: the standard affine opens are open, and
+  {forward}`Projectivization.isPreconnected_affineOpen`: over a preconnected field they are
+  preconnected.
+* {forward}`Projectivization.affineOpenPartialHomeomorph`: the standard affine chart as an open
+  partial homeomorphism from $`U_i` onto {forward_lean}`Fin n → K`, with
+  {forward}`Projectivization.isOpenEmbedding_affineChart_symm` showing that its inverse is an open
   embedding.
-* `Projectivization.interAffineOpenHomeomorph`: the affine chart identifies the part `X ∩ U_i` of a
-  set `X` with its image in `Fin n → K`.
+* {forward}`Projectivization.interAffineOpenHomeomorph`: the affine chart identifies the part
+  $`X \cap U_i` of a set $`X` with its image in {forward_lean}`Fin n → K`.
 -/
 
 public section
@@ -96,7 +107,7 @@ variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 variable [TopologicalSpace V]
 
 /-- The set of points at which a continuous linear map does not vanish, the domain of
-`Projectivization.linearProjection G`, is open. -/
+{name}`Projectivization.linearProjection` of {lean}`G`, is open. -/
 theorem isOpen_linearProjectionDomain {W : Type*} [AddCommGroup W] [Module K W]
     [TopologicalSpace W] [T1Space W] {G : V →ₗ[K] W} (hG : Continuous G) :
     IsOpen (linearProjectionDomain G) := by
@@ -105,8 +116,8 @@ theorem isOpen_linearProjectionDomain {W : Type*} [AddCommGroup W] [Module K W]
   ext v
   simp [mk'_eq_mk]
 
-/-- **The incidence relation is closed for a T₁ space `V` with Hausdorff projective space**:
-the pairs of a point and a vector on its line form a closed subset of `ℙ K V × V`. -/
+/-- *The incidence relation is closed for a T₁ space {lean}`V` with Hausdorff projective space*:
+the pairs of a point and a vector on its line form a closed subset of {lean}`ℙ K V × V`. -/
 theorem isClosed_setOfPred_mem_submodule [T1Space V] [T2Space (ℙ K V)] :
     IsClosed {p : ℙ K V × V | p.2 ∈ p.1.submodule} := by
   -- The complement is the image, under the open embedding `ℙ K V × (V ∖ 0) → ℙ K V × V`, of the
@@ -137,8 +148,8 @@ theorem _root_.LinearEquiv.continuous_mapProjectivization (f : V ≃ₛₗ[σ] W
     Continuous f.mapProjectivization :=
   (continuous_map f.injective hf).congr fun x ↦ (LinearEquiv.mapProjectivization_apply f x).symm
 
-/-- A continuous semilinear equivalence `V ≃SL[σ] W` induces a homeomorphism `ℙ K V ≃ₜ ℙ L W`,
-sending the line spanned by `v` to the line spanned by `e v`. -/
+/-- A continuous semilinear equivalence {lean}`V ≃SL[σ] W` induces a homeomorphism
+{lean}`ℙ K V ≃ₜ ℙ L W`, sending the line spanned by $`v` to the line spanned by $`e(v)`. -/
 def _root_.ContinuousLinearEquiv.mapProjectivization (e : V ≃SL[σ] W) :
     ℙ K V ≃ₜ ℙ L W :=
   { e.toLinearEquiv.mapProjectivization with
@@ -154,7 +165,8 @@ theorem _root_.ContinuousLinearEquiv.toEquiv_mapProjectivization (e : V ≃SL[σ
     e.mapProjectivization.toEquiv = e.toLinearEquiv.mapProjectivization := by
   simp only [ContinuousLinearEquiv.mapProjectivization]
 
-/-- The homeomorphism `ContinuousLinearEquiv.mapProjectivization` is `Projectivization.map`. -/
+/-- The homeomorphism {name}`ContinuousLinearEquiv.mapProjectivization` is
+{name}`Projectivization.map`. -/
 theorem _root_.ContinuousLinearEquiv.coe_mapProjectivization (e : V ≃SL[σ] W) :
     ⇑e.mapProjectivization = map (e : V →ₛₗ[σ] W) e.injective :=
   funext fun p ↦ e.toLinearEquiv.mapProjectivization_apply p
@@ -209,10 +221,10 @@ end MapProjectivization
 
 variable [ContinuousConstSMul Kˣ V]
 
-/-- **The map induced by a linear map depends continuously on the linear map.** For a family of
-linear maps `G t` such that `G t v` depends jointly continuously on `t` and `v`, the point
-`linearProjection (G t) y` depends continuously on `(t, y)` at every `(t₀, y₀)` with `y₀` in the
-domain `linearProjectionDomain (G t₀)`. -/
+/-- *The map induced by a linear map depends continuously on the linear map.* For a family of linear
+maps $`G(t)` such that $`G(t)(v)` depends jointly continuously on $`t` and $`v`, the point
+$`\operatorname{linearProjection}(G(t), y)` depends continuously on $`(t, y)` at every $`(t_0, y_0)`
+with {lean}`y₀` in the domain {lean}`linearProjectionDomain (G t₀)`. -/
 theorem continuousAt_linearProjection {T W : Type*} [TopologicalSpace T] [AddCommGroup W]
     [Module K W] [TopologicalSpace W] [T1Space W] [Nonempty (ℙ K W)] {G : T → V →ₗ[K] W}
     (hG : Continuous fun p : T × V ↦ G p.1 p.2) {t₀ : T} {y₀ : ℙ K V}
@@ -234,9 +246,10 @@ theorem continuousAt_linearProjection {T W : Type*} [TopologicalSpace T] [AddCom
     fun x ↦ ?_
   simp [mk'_eq_mk, linearProjection_mk _ _ x.property]
 
-/-- **Families of maps induced on projective spaces.** For injective linear maps `f t : V → W`
-such that `f t v` depends jointly continuously on `t` and `v`, the map `(t, [v]) ↦ [f t v]` is
-continuous on `T × ℙ K V`, provided scalar multiplication by units of `K` is continuous on `V`. -/
+/-- *Families of maps induced on projective spaces.* For injective linear maps $`f t : V \to W` such
+that $`f(t)(v)` depends jointly continuously on $`t` and $`v`, the map $`(t, [v]) \mapsto [f t v]`
+is continuous on {lean}`T × ℙ K V`, provided scalar multiplication by units of {lean}`K` is
+continuous on {lean}`V`. -/
 theorem continuous_map_family {T W : Type*} [TopologicalSpace T] [AddCommGroup W] [Module K W]
     [TopologicalSpace W] {f : T → V →ₗ[K] W} (hf : ∀ t, Function.Injective (f t))
     (hc : Continuous fun p : T × V ↦ f p.1 p.2) :
@@ -261,9 +274,10 @@ section NormalizedRep
 variable {K V : Type*} [DivisionRing K] [TopologicalSpace K] [ContinuousInv₀ K] [AddCommGroup V]
   [Module K V] [TopologicalSpace V] [ContinuousSMul K V]
 
-/-- **The normalized representative is continuous** on the open set of points where the continuous
-linear form `f` does not vanish (`Projectivization.isOpen_linearProjectionDomain`). It is therefore
-a nowhere-vanishing continuous section of the tautological line `x ↦ x.submodule` over that set. -/
+/-- *The normalized representative is continuous* on the open set of points where the continuous
+linear form {lean}`f` does not vanish ({name}`Projectivization.isOpen_linearProjectionDomain`). It
+is therefore a nowhere-vanishing continuous section of the tautological line
+{lean}`fun x : ℙ K V ↦ x.submodule` over that set. -/
 theorem continuousOn_normalizedRep {f : V →ₗ[K] K} (hf : Continuous f) :
     ContinuousOn (normalizedRep f) (linearProjectionDomain f) := by
   intro x hx
@@ -284,9 +298,9 @@ section Field
 variable {K V : Type*} [Field K] [TopologicalSpace K] [AddCommGroup V] [Module K V]
   [TopologicalSpace V]
 
-/-- When continuous linear forms separate the points of `V`, two nonzero vectors span the same
-line iff the `2 × 2` minors `f v * g w - f w * g v` vanish for all continuous linear forms `f`
-and `g`. -/
+/-- When continuous linear forms separate the points of {lean}`V`, two nonzero vectors span the same
+line iff the $`2 \times 2` minors $`f(v) \cdot g(w) - f(w) \cdot g(v)` vanish for all continuous
+linear forms $`f` and $`g`. -/
 theorem mk'_eq_mk'_iff_forall_strongDual [SeparatingDual K V] (v w : {v : V // v ≠ 0}) :
     mk' K v = mk' K w ↔ ∀ f g : StrongDual K V, f v * g w = f w * g v := by
   rw [mk'_eq_mk'_iff]
@@ -307,9 +321,9 @@ theorem mk'_eq_mk'_iff_forall_strongDual [SeparatingDual K V] (v w : {v : V // v
     exact ⟨Units.mk0 _ hc, Subtype.ext (by rw [Units.smul_coe, Units.smul_def,
       Units.val_mk0, ← hvw])⟩
 
-/-- **Projective space is Hausdorff** over a Hausdorff topological field, when continuous linear
-forms separate the points of `V`: the relation of spanning the same line is cut out by the closed
-conditions `f v * g w = f w * g v`, and the quotient map is open. -/
+/-- *Projective space is Hausdorff* over a Hausdorff topological field, when continuous linear forms
+separate the points of {lean}`V`: the relation of spanning the same line is cut out by the closed
+conditions $`f(v) \cdot g(w) = f(w) \cdot g(v)`, and the quotient map is open. -/
 instance instT2Space [T2Space K] [ContinuousMul K] [ContinuousConstSMul Kˣ V]
     [SeparatingDual K V] : T2Space (ℙ K V) := by
   rw [t2Space_iff_of_isOpenQuotientMap isOpenQuotientMap_mk']
@@ -327,7 +341,7 @@ section RCLike
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- Every point of `ℙ 𝕜 V` is spanned by a unit vector. -/
+/-- Every point of {lean}`ℙ 𝕜 V` is spanned by a unit vector. -/
 theorem exists_norm_eq_one_mk_eq (x : ℙ 𝕜 V) :
     ∃ (v : V) (hv : v ≠ 0), ‖v‖ = 1 ∧ mk 𝕜 v hv = x := by
   refine ⟨(‖x.rep‖⁻¹ : 𝕜) • x.rep, smul_ne_zero (by simpa using x.rep_ne_zero) x.rep_ne_zero,
@@ -335,8 +349,8 @@ theorem exists_norm_eq_one_mk_eq (x : ℙ 𝕜 V) :
   conv_rhs => rw [← x.mk_rep]
   exact (mk_eq_mk_iff' 𝕜 _ _ _ x.rep_ne_zero).2 ⟨_, rfl⟩
 
-/-- **Projective space is compact** for a finite-dimensional normed space over `ℝ` or `ℂ`: it is
-the image of the compact unit sphere. -/
+/-- *Projective space is compact* for a finite-dimensional normed space over $`\mathbb{R}` or
+$`\mathbb{C}`: it is the image of the compact unit sphere. -/
 instance instCompactSpace [FiniteDimensional 𝕜 V] : CompactSpace (ℙ 𝕜 V) := by
   have := FiniteDimensional.proper_rclike 𝕜 V
   have : CompactSpace (Metric.sphere (0 : V) 1) :=
@@ -347,8 +361,9 @@ instance instCompactSpace [FiniteDimensional 𝕜 V] : CompactSpace (ℙ 𝕜 V)
   obtain ⟨v, -, hv, rfl⟩ := exists_norm_eq_one_mk_eq x
   exact ⟨⟨v, mem_sphere_zero_iff_norm.2 hv⟩, rfl⟩
 
-/-- Over `ℝ` or `ℂ`, the map of projective spaces induced by an injective linear map out of a
-finite-dimensional normed space is a closed embedding, since projective space is compact. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the map of projective spaces induced by an injective linear
+map out of a finite-dimensional normed space is a closed embedding, since projective space is
+compact. -/
 theorem isClosedEmbedding_map [FiniteDimensional 𝕜 V] {W : Type*} [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] (f : V →ₗ[𝕜] W) (hf : Function.Injective f) :
     IsClosedEmbedding (map f hf) :=
@@ -360,9 +375,9 @@ end RCLike
 
 section Connected
 
-/-- Projective space is path-connected when `V`, as a real topological vector space, has
-dimension greater than one: it is then the continuous image of the path-connected space of
-nonzero vectors. The division ring `K` is arbitrary, so this applies equally to real, complex and
+/-- Projective space is path-connected when {lean}`V`, as a real topological vector space, has
+dimension greater than one: it is then the continuous image of the path-connected space of nonzero
+vectors. The division ring {lean}`K` is arbitrary, so this applies equally to real, complex and
 quaternionic projective spaces. -/
 theorem pathConnectedSpace_of_one_lt_rank {K V : Type*} [DivisionRing K] [AddCommGroup V]
     [Module K V] [TopologicalSpace V] [Module ℝ V] [ContinuousAdd V] [ContinuousSMul ℝ V]
@@ -374,11 +389,11 @@ theorem pathConnectedSpace_of_one_lt_rank {K V : Type*} [DivisionRing K] [AddCom
     (fun x ↦ ⟨⟨x.rep, mem_compl_singleton_iff.2 x.rep_ne_zero⟩, x.mk_rep⟩)
     (continuous_mk continuous_subtypeVal _)
 
-/-- **Segments between representatives.** Let `u` and `w` be nonzero vectors of a real
-topological vector space `V` that is also a module over a real algebra `K`, and let `S ⊆ ℙ K V`
-contain the class of every nonzero point of the segment `[u, w]`. Then `[u]` and `[w]` lie in a
-preconnected subset of `S`: the point `[u]` if `[u] = [w]`, and otherwise the classes of the
-points of the segment, which then avoids `0`. -/
+/-- *Segments between representatives.* Let {lean}`u` and {lean}`w` be nonzero vectors of a real
+topological vector space {lean}`V` that is also a module over a real algebra {lean}`K`, and let
+$`S \subseteq \mathbb{P} K V` contain the class of every nonzero point of the segment $`[u, w]`.
+Then $`[u]` and $`[w]` lie in a preconnected subset of {lean}`S`: the point $`[u]` if $`[u] = [w]`,
+and otherwise the classes of the points of the segment, which then avoids $`0`. -/
 theorem exists_isPreconnected_of_forall_mk_mem {K V : Type*} [DivisionRing K] [Algebra ℝ K]
     [AddCommGroup V] [Module K V] [Module ℝ V] [IsScalarTower ℝ K V] [TopologicalSpace V]
     [ContinuousAdd V] [ContinuousSMul ℝ V] {u w : V} (hu : u ≠ 0) (hw : w ≠ 0) {S : Set (ℙ K V)}
@@ -408,11 +423,12 @@ theorem exists_isPreconnected_of_forall_mk_mem {K V : Type*} [DivisionRing K] [A
 variable {𝕜 V : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedAddCommGroup V]
   [NormedSpace 𝕜 V]
 
-/-- **Projective space is path-connected** for a nonzero normed space `V` over a normed field `𝕜`
-that is a normed `ℝ`-algebra, such as `ℝ` or `ℂ`, hence connected. In real dimension greater than
-one this is `pathConnectedSpace_of_one_lt_rank`; otherwise `V` is a real line and `ℙ 𝕜 V` is a
-single point. In particular `ℂℙⁿ` and `ℝℙⁿ` are connected for every `n`, including the point
-`n = 0`. -/
+/-- *Projective space is path-connected* for a nonzero normed space {lean}`V` over a normed field
+{lean}`𝕜` that is a normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or $`\mathbb{C}`, hence
+connected. In real dimension greater than one this is {name}`pathConnectedSpace_of_one_lt_rank`;
+otherwise {lean}`V` is a real line and {lean}`ℙ 𝕜 V` is a single point. In particular
+$`\mathbb{C}\mathbb{P}^n` and $`\mathbb{R}\mathbb{P}^n` are connected for every $`n`, including the
+point $`n = 0`. -/
 instance instPathConnectedSpace [Nontrivial V] : PathConnectedSpace (ℙ 𝕜 V) := by
   let _ : NormedSpace ℝ V := .restrictScalars ℝ 𝕜 V
   have _ := IsScalarTower.restrictScalars ℝ 𝕜 V
@@ -447,15 +463,17 @@ section AffineChart
 
 variable {K : Type*} [Field K] [TopologicalSpace K] {n : ℕ}
 
-/-- The inverse `z ↦ [Fin.insertNth i 1 z]` of the standard affine chart is continuous. -/
+/-- The inverse $`z \mapsto [\operatorname{insertNth}_i(1, z)]` of the standard affine chart, built
+with {name}`Fin.insertNth`, is continuous. -/
 theorem continuous_affineChart_symm (i : Fin (n + 1)) :
     Continuous (affineChart (K := K) i).symm := by
   rw [funext (affineChart_symm_apply i)]
   exact continuous_mk ((continuous_const (y := (1 : K))).finInsertNth (A := fun _ ↦ K) i
     continuous_id) _
 
-/-- Over a preconnected field, such as `ℝ` or `ℂ`, the standard affine open `U_i` is preconnected:
-it is the image of the affine space `Fin n → K` under the inverse of the affine chart. -/
+/-- Over a preconnected field, such as $`\mathbb{R}` or $`\mathbb{C}`, the standard affine open
+$`U_i` is preconnected: it is the image of the affine space {lean}`Fin n → K` under the inverse of
+the affine chart. -/
 theorem isPreconnected_affineOpen [PreconnectedSpace K] (i : Fin (n + 1)) :
     IsPreconnected (affineOpen (K := K) i) := by
   rw [← affineChart_source (K := K) i, ← (affineChart i).symm_image_target_eq_source,
@@ -480,8 +498,8 @@ theorem continuousOn_affineChart (i : Fin (n + 1)) :
   rw [← isOpenQuotientMap_mk'.continuousAt_comp_iff, hchart]
   exact continuousAt_pi.2 fun j ↦ (hcoord _).continuousAt.div₀ (hcoord i).continuousAt hx
 
-/-- The standard affine chart of projective space at the coordinate `i`, as an open partial
-homeomorphism from the affine open `U_i = {[v] | v i ≠ 0}` onto `Fin n → K`. -/
+/-- The standard affine chart of projective space at the coordinate {lean}`i`, as an open partial
+homeomorphism from the affine open $`U_i = \{[v] \mid v(i) \neq 0\}` onto {lean}`Fin n → K`. -/
 noncomputable def affineOpenPartialHomeomorph (i : Fin (n + 1)) :
     OpenPartialHomeomorph (ℙ K (Fin (n + 1) → K)) (Fin n → K) where
   toPartialEquiv := affineChart i
@@ -505,21 +523,22 @@ theorem coe_affineOpenPartialHomeomorph_symm (i : Fin (n + 1)) :
     ⇑(affineOpenPartialHomeomorph (K := K) i).symm = (affineChart i).symm :=
   (rfl)
 
-/-- The inverse of the standard affine chart is an open embedding onto `affineOpen i`. -/
+/-- The inverse of the standard affine chart is an open embedding onto
+$`\operatorname{affineOpen}(i)`. -/
 theorem isOpenEmbedding_affineChart_symm (i : Fin (n + 1)) :
     IsOpenEmbedding (affineChart (K := K) i).symm :=
   coe_affineOpenPartialHomeomorph_symm (K := K) i ▸
     (affineOpenPartialHomeomorph (K := K) i).symm.isOpenEmbedding (by simp)
 
-/-- **The affine part of a subset of projective space.** The standard affine chart at the
-coordinate `i` restricts to a homeomorphism from the part `X ∩ U_i` of a set `X` inside the affine
-open `U_i = {[v] | v i ≠ 0}` onto its image `Z` in `Fin n → K`. -/
+/-- *The affine part of a subset of projective space.* The standard affine chart at the coordinate
+{lean}`i` restricts to a homeomorphism from the part $`X \cap U_i` of a set {lean}`X` inside the
+affine open $`U_i = \{[v] \mid v(i) \neq 0\}` onto its image {lean}`Z` in {lean}`Fin n → K`. -/
 noncomputable def interAffineOpenHomeomorph {X : Set (ℙ K (Fin (n + 1) → K))} {i : Fin (n + 1)}
     {Z : Set (Fin n → K)} (hZ : affineChart i '' (X ∩ affineOpen i) = Z) :
     ↥(X ∩ affineOpen i) ≃ₜ Z :=
   (affineOpenPartialHomeomorph i).homeomorphOfImageSubsetSource (by simp) (by simpa using hZ)
 
-/-- The homeomorphism `Projectivization.interAffineOpenHomeomorph` is the affine chart. -/
+/-- The homeomorphism {name}`Projectivization.interAffineOpenHomeomorph` is the affine chart. -/
 @[simp]
 theorem coe_interAffineOpenHomeomorph_apply {X : Set (ℙ K (Fin (n + 1) → K))} {i : Fin (n + 1)}
     {Z : Set (Fin n → K)} (hZ : affineChart i '' (X ∩ affineOpen i) = Z)
@@ -527,7 +546,8 @@ theorem coe_interAffineOpenHomeomorph_apply {X : Set (ℙ K (Fin (n + 1) → K))
     (interAffineOpenHomeomorph hZ y : Fin n → K) = affineChart i y := by
   simp [interAffineOpenHomeomorph]
 
-/-- The inverse of `Projectivization.interAffineOpenHomeomorph` is the inverse affine chart. -/
+/-- The inverse of {name}`Projectivization.interAffineOpenHomeomorph` is the inverse affine chart.
+-/
 @[simp]
 theorem coe_interAffineOpenHomeomorph_symm_apply {X : Set (ℙ K (Fin (n + 1) → K))}
     {i : Fin (n + 1)} {Z : Set (Fin n → K)} (hZ : affineChart i '' (X ∩ affineOpen i) = Z)

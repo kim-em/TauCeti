@@ -7,62 +7,73 @@ module
 
 public import Mathlib.Topology.Category.TopCommRingCat
 public import Mathlib.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of complete separated topological commutative rings
 
-Wedhorn's structure presheaves take values among *complete separated* topological rings
-(*Adic Spaces*, arXiv:1910.05934v1, §8.1). This file defines the predicate and the full
-subcategory of `TopCommRingCat` it cuts out.
+Wedhorn's structure presheaves take values among _complete separated_ topological rings
+(_Adic Spaces_, arXiv:1910.05934v1, §8.1). This file defines the predicate and the full
+subcategory of {name}`TopCommRingCat` it cuts out.
 
-A bare topological ring carries no uniformity, so completeness is stated for the canonical
-group uniformity `IsTopologicalAddGroup.rightUniformSpace` of the additive topological
-group. Nothing is lost against any other compatible choice:
-`IsUniformAddGroup.rightUniformSpace_eq` says every uniformity making the ring a uniform
-additive group with this topology *equals* the canonical one, and the introduction and
-elimination lemmas below package that transfer so consumers never perform it by hand.
-Separatedness is stated as `T0Space`, with `IsCompleteSeparated.t2Space` providing the
-Hausdorff form the equalizer arguments consume.
+A bare topological ring carries no uniformity, so completeness is stated for the canonical group
+uniformity {name}`IsTopologicalAddGroup.rightUniformSpace` of the additive topological group.
+Nothing is lost against any other compatible choice: {name}`IsUniformAddGroup.rightUniformSpace_eq`
+says every uniformity making the ring a uniform additive group with this topology _equals_ the
+canonical one, and the introduction and elimination lemmas below package that transfer so consumers
+never perform it by hand. Separatedness is stated as {name}`T0Space`, with
+{forward (full := TauCeti.TopCommRingCat.IsCompleteSeparated.t2Space)}`IsCompleteSeparated.t2Space`
+providing the Hausdorff form the equalizer arguments consume.
 
-The predicate pins that uniformity explicitly, so that it does not depend on what is in
-scope; the `scoped instance`s `uniformSpace` and `isUniformAddGroup` then make it ambient, so
-proofs inside `TauCeti.TopCommRingCat` speak of `CompleteSpace R` directly instead of opening
-with a uniformity preamble.
+The predicate pins that uniformity explicitly, so that it does not depend on what is in scope; the
+scoped instances {forward (full := TauCeti.TopCommRingCat.uniformSpace)}`uniformSpace` and
+{forward (full := TauCeti.TopCommRingCat.isUniformAddGroup)}`isUniformAddGroup` then make it
+ambient, so proofs inside this namespace speak of {name}`CompleteSpace` $`R` directly
+instead of opening with a uniformity preamble.
 
 ## Main definitions
 
-* `TauCeti.TopCommRingCat.IsCompleteSeparated`: complete and Hausdorff for the group
+* {forward}`TauCeti.TopCommRingCat.IsCompleteSeparated`: complete and Hausdorff for the group
   uniformity of the topology.
-* `TauCeti.TopCommRingCat.isCompleteSeparated`: the same, as a named `ObjectProperty`.
-* `TauCeti.TopCommRingCat.uniformSpace` and `TauCeti.TopCommRingCat.isUniformAddGroup`: that
-  group uniformity on every object, as `scoped instance`s.
-* `TauCeti.CompleteSeparatedTopCommRingCat`: the full subcategory of `TopCommRingCat` on
-  the complete separated objects, with `CompleteSeparatedTopCommRingCat.of` and element
-  coercion.
+* {forward}`TauCeti.TopCommRingCat.isCompleteSeparated`: the same, as a named
+  {name (full := CategoryTheory.ObjectProperty)}`ObjectProperty`.
+* {forward}`TauCeti.TopCommRingCat.uniformSpace` and
+  {forward}`TauCeti.TopCommRingCat.isUniformAddGroup`: that group uniformity on every object, as
+  scoped instances.
+* {forward}`TauCeti.CompleteSeparatedTopCommRingCat`: the full subcategory of {name}`TopCommRingCat`
+  on the complete separated objects, with
+  {forward (full := TauCeti.CompleteSeparatedTopCommRingCat.of)}`CompleteSeparatedTopCommRingCat.of`
+  and element coercion.
 
 ## Main results
 
-* `TauCeti.TopCommRingCat.isCompleteSeparated_of_iff_completeSpace_and_t0Space` and
-  `TauCeti.TopCommRingCat.isCompleteSeparated_of_completeSpace_of_t0Space` : for a ring
+* {forward}`TauCeti.TopCommRingCat.isCompleteSeparated_of_iff_completeSpace_and_t0Space` and
+  {forward}`TauCeti.TopCommRingCat.isCompleteSeparated_of_completeSpace_of_t0Space` : for a ring
   carrying its own compatible uniformity, the predicate is completeness and separatedness for
   that uniformity; the second is the introduction direction in instance form. Applied at a
   completion it gives the canonical witnesses — the family the structure presheaf's values
-  come from — as the `example` below records.
-* `TauCeti.TopCommRingCat.IsCompleteSeparated.t2Space` : separatedness in Hausdorff form.
-* `TauCeti.TopCommRingCat.IsCompleteSeparated.of_isClosedEmbedding` : a closed subobject of a
-  complete separated ring is complete separated. Closedness of the range is what supplies
+  come from — as the example below records.
+* {forward}`TauCeti.TopCommRingCat.IsCompleteSeparated.t2Space` : separatedness in Hausdorff form.
+* {forward}`TauCeti.TopCommRingCat.IsCompleteSeparated.of_isClosedEmbedding` : a closed subobject of
+  a complete separated ring is complete separated. Closedness of the range is what supplies
   completeness, and separatedness is inherited along the embedding. Its consumers are the
-  `IsClosedUnderIsomorphisms` instance below, which needs no Hausdorffness because an
-  isomorphism is already a closed embedding, and the equalizer closure in
-  `CompleteSeparated/Limits.lean`, which is where the Hausdorffness input sits.
-* The `CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms` instance for
-  `TauCeti.TopCommRingCat.isCompleteSeparated` : the property transfers along isomorphisms,
-  an isomorphism being in particular a closed embedding — read off `TopCat.homeoOfIso`.
-* `TauCeti.TopCommRingCat.IsCompleteSeparated.pi` : a product of complete separated objects
-  is complete separated. This is the closure half for products; the closure instance it feeds,
-  the products that instance supplies to `CompleteSeparatedTopCommRingCat`, and their creation
-  by the inclusion `CompleteSeparatedTopCommRingCat ⥤ TopCommRingCat` are in
-  `CompleteSeparated/Limits.lean`.
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms)}`IsClosedUnderIsomorphisms`
+  instance below, which needs no Hausdorffness because an isomorphism is already a closed embedding,
+  and the equalizer closure in
+  {module -checked}`TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Limits`, which is
+  where the Hausdorffness input sits.
+* The {name}`CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms` instance for
+  {forward}`TauCeti.TopCommRingCat.isCompleteSeparated` : the property transfers along isomorphisms,
+  an isomorphism being in particular a closed embedding — read off {name}`TopCat.homeoOfIso`.
+* {forward}`TauCeti.TopCommRingCat.IsCompleteSeparated.pi` : a product of complete separated objects
+  is complete separated. This is the closure half for products; the closure instance it feeds, the
+  products that instance supplies to
+  {forward (full := TauCeti.CompleteSeparatedTopCommRingCat)}`CompleteSeparatedTopCommRingCat`, and
+  their creation by the inclusion
+  {forward_lean (ns := TauCeti)}`CategoryTheory.Functor CompleteSeparatedTopCommRingCat TopCommRingCat`
+  are in {module -checked}`TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Limits`.
 -/
 
 public section
@@ -73,31 +84,31 @@ open CategoryTheory
 
 namespace TauCeti.TopCommRingCat
 
-/-- A topological commutative ring is **complete separated** when it is complete and
-Hausdorff for the group uniformity `IsTopologicalAddGroup.rightUniformSpace` of its
+/-- A topological commutative ring is *complete separated* when it is complete and
+Hausdorff for the group uniformity {name}`IsTopologicalAddGroup.rightUniformSpace` of its
 topology. This is Wedhorn's standing convention that "complete" includes "Hausdorff"
-(*Adic Spaces*, §5.3); separatedness is stated as `T0Space`, with
-`IsCompleteSeparated.t2Space` supplying the Hausdorff form. -/
+(_Adic Spaces_, §5.3); separatedness is stated as {name}`T0Space`, with
+{forward}`IsCompleteSeparated.t2Space` supplying the Hausdorff form. -/
 structure IsCompleteSeparated (R : TopCommRingCat.{u}) : Prop where
   /-- Completeness for the group uniformity of the topology. -/
   completeSpace :
     letI : UniformSpace R := IsTopologicalAddGroup.rightUniformSpace R
     CompleteSpace R
-  /-- Separatedness; `T0Space` suffices. -/
+  /-- Separatedness; {name}`T0Space` suffices. -/
   t0Space : T0Space R
 
-/-- The group uniformity of the topology, on every object. It is `scoped` because it is a
-convention of this namespace rather than of `TopCommRingCat` at large: it is the uniformity
-`IsCompleteSeparated` is stated for, so with it in scope a proof can say `CompleteSpace R`
-without first installing the uniformity by hand. -/
+/-- The group uniformity of the topology, on every object. It is scoped because it is a convention
+of this namespace rather than of {name}`TopCommRingCat` at large: it is the uniformity
+{name}`IsCompleteSeparated` is stated for, so with it in scope a proof can say
+{lean}`CompleteSpace R` without first installing the uniformity by hand. -/
 noncomputable scoped instance uniformSpace (R : TopCommRingCat.{u}) : UniformSpace R :=
   IsTopologicalAddGroup.rightUniformSpace R
 
-/-- The group uniformity of `uniformSpace` is a uniformity of additive groups. -/
+/-- The group uniformity of {name}`uniformSpace` is a uniformity of additive groups. -/
 scoped instance isUniformAddGroup (R : TopCommRingCat.{u}) : IsUniformAddGroup R :=
   isUniformAddGroup_of_addCommGroup
 
-/-- **The predicate for a native uniformity**: a uniform topological ring is complete separated
+/-- *The predicate for a native uniformity*: a uniform topological ring is complete separated
 as a topological ring exactly when it is complete and separated for its own uniformity, since
 the group uniformity of its topology equals the given uniformity. -/
 @[simp]
@@ -107,9 +118,10 @@ theorem isCompleteSeparated_of_iff_completeSpace_and_t0Space (R : Type u) [CommR
   have hu := IsUniformAddGroup.rightUniformSpace_eq (G := R)
   exact ⟨fun h ↦ ⟨hu ▸ h.completeSpace, h.t0Space⟩, fun h ↦ ⟨by rw [hu]; exact h.1, h.2⟩⟩
 
-/-- **Introduction from a native uniformity**, in instance form: a complete Hausdorff uniform
+/-- *Introduction from a native uniformity*, in instance form: a complete Hausdorff uniform
 topological ring is complete separated as a topological ring. This is how completions,
-`Valued` rings, and closed subrings enter the subcategory. -/
+valued rings ({name (scope := "Mathlib.Topology.Algebra.Valued.ValuationTopology")}`Valued`),
+and closed subrings enter the subcategory. -/
 theorem isCompleteSeparated_of_completeSpace_of_t0Space (R : Type u) [CommRing R] [UniformSpace R]
     [IsTopologicalRing R] [IsUniformAddGroup R] [CompleteSpace R] [T0Space R] :
     IsCompleteSeparated (TopCommRingCat.of R) :=
@@ -124,13 +136,13 @@ example (B : Type u) [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopo
   isCompleteSeparated_of_completeSpace_of_t0Space _
 
 /-- Separatedness of a complete separated object, in Hausdorff form: for a topological
-additive group, `T0Space` upgrades to `T2Space`. -/
+additive group, {name}`T0Space` upgrades to {name}`T2Space`. -/
 theorem IsCompleteSeparated.t2Space {R : TopCommRingCat.{u}} (h : IsCompleteSeparated R) :
     T2Space R := by
   have := h.t0Space
   infer_instance
 
-/-- **A product of complete separated topological rings is complete separated**: the product
+/-- *A product of complete separated topological rings is complete separated*: the product
 carries the product uniformity, for which it is complete and Hausdorff. -/
 theorem IsCompleteSeparated.pi {β : Type v} {f : β → TopCommRingCat.{max u v}}
     (hf : ∀ b, IsCompleteSeparated (f b)) :
@@ -156,8 +168,8 @@ theorem IsCompleteSeparated.of_isClosedEmbedding {R S : TopCommRingCat.{u}} (f :
   exact (AddMonoidHom.isUniformInducing_of_isInducing (f := f.val) hf.toIsInducing).completeSpace
     hf.isClosed_range.isComplete
 
-/-- The complete separated objects, as a named `ObjectProperty` — the form the subcategory
-and its instance machinery key on. Consumers go through `isCompleteSeparated_iff` and the
+/-- The complete separated objects, as a named {name}`ObjectProperty` — the form the subcategory
+and its instance machinery key on. Consumers go through {forward}`isCompleteSeparated_iff` and the
 object instances rather than the definition. -/
 def isCompleteSeparated : ObjectProperty TopCommRingCat.{u} :=
   IsCompleteSeparated
@@ -186,7 +198,7 @@ open scoped TauCeti.TopCommRingCat
 namespace TauCeti
 
 /-- The category of complete separated topological commutative rings: the full subcategory
-of `TopCommRingCat` on the objects that are complete and Hausdorff for the group uniformity
+of {name}`TopCommRingCat` on the objects that are complete and Hausdorff for the group uniformity
 of their topology. This is the codomain of the adic structure presheaf. -/
 noncomputable abbrev CompleteSeparatedTopCommRingCat : Type (u + 1) :=
   TopCommRingCat.isCompleteSeparated.{u}.FullSubcategory
@@ -196,7 +208,7 @@ namespace CompleteSeparatedTopCommRingCat
 instance : CoeSort CompleteSeparatedTopCommRingCat.{u} (Type u) :=
   ⟨fun X ↦ X.obj⟩
 
-/-- Build an object of `CompleteSeparatedTopCommRingCat` from a complete Hausdorff uniform
+/-- Build an object of {name}`CompleteSeparatedTopCommRingCat` from a complete Hausdorff uniform
 topological ring. -/
 noncomputable def of (R : Type u) [CommRing R] [UniformSpace R] [IsTopologicalRing R]
     [IsUniformAddGroup R] [CompleteSpace R] [T0Space R] :

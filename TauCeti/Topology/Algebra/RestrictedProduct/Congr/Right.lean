@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the factors of a restricted product
 
 A family of multiplicative equivalences induces an equivalence of restricted products when it
-carries the reference subgroups bijectively onto one another at all but finitely many indices.
-The `Set.BijOn` hypothesis supplies both the forward and inverse restrictedness conditions; a
-one-sided `Set.MapsTo` hypothesis would only produce a homomorphism in one direction. It cannot be
-weakened: for coordinatewise equivalences that eventually map the reference subgroups into one
-another, the induced homomorphism is surjective exactly when they are eventually bijections of
+carries the reference subgroups bijectively onto one another at all but finitely many indices. The
+{name}`Set.BijOn` hypothesis supplies both the forward and inverse restrictedness conditions; a
+one-sided {name}`Set.MapsTo` hypothesis would only produce a homomorphism in one direction. It
+cannot be weakened: for coordinatewise equivalences that eventually map the reference subgroups into
+one another, the induced homomorphism is surjective exactly when they are eventually bijections of
 the reference subgroups, and the file ends with a family of identity maps for which it is not.
 
-The algebraic construction is adapted from `MulEquiv.restrictedProductCongrRight` in the FLT
-project (`ImperialCollegeLondon/FLT`, file
-`FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean`, source commit
-`a9efe585de92be60be84ac1d14ced5a1b0944333`, Apache 2.0), by Kevin Buzzard and Salvatore
+The algebraic construction is adapted from MulEquiv.restrictedProductCongrRight in the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), file
+[FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean](https://github.com/ImperialCollegeLondon/FLT/blob/a9efe585de92be60be84ac1d14ced5a1b0944333/FLT/Mathlib/Topology/Algebra/RestrictedProduct/Equiv.lean),
+source commit a9efe585de92be60be84ac1d14ced5a1b0944333, Apache 2.0), by Kevin Buzzard and Salvatore
 Mercuri. The continuity results are the two directions of FLT's
-`ContinuousMulEquiv.restrictedProductCongrRight`.
+ContinuousMulEquiv.restrictedProductCongrRight.
 
-The general statements have additive counterparts, such as `addRestrictedProductCongrRight`.
+The general statements have additive counterparts, such as
+{forward (full := TauCeti.addRestrictedProductCongrRight)}`addRestrictedProductCongrRight`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -90,7 +94,7 @@ theorem restrictedProductCongrRight_symm_apply {H : ι → Type w} [∀ i, Group
     (restrictedProductCongrRight U U' φ hφ).symm y i = (φ i).symm (y i) := by
   rfl
 
-/-- Pulling a coordinate box back along `restrictedProductCongrRight` yields the box of
+/-- Pulling a coordinate box back along {name}`restrictedProductCongrRight` yields the box of
 coordinatewise preimages. -/
 @[to_additive (attr := simp) preimage_addRestrictedProductCongrRight_box
 /-- Pulling a coordinate box back along `addRestrictedProductCongrRight` yields the box of
@@ -163,8 +167,8 @@ theorem continuous_restrictedProductCongrRight_symm {H : ι → Type w} [∀ i, 
 
 /-- For coordinatewise equivalences that eventually map the reference subgroups into one another,
 the induced homomorphism of restricted products is surjective exactly when the equivalences are
-eventually bijections of the reference subgroups. So the `Set.BijOn` hypothesis of
-`restrictedProductCongrRight` is not only sufficient but necessary. -/
+eventually bijections of the reference subgroups. So the {name}`Set.BijOn` hypothesis of
+{name}`restrictedProductCongrRight` is not only sufficient but necessary. -/
 @[to_additive addRestrictedProductMap_surjective_iff_eventually_bijOn]
 theorem restrictedProductMap_surjective_iff_eventually_bijOn {H : ι → Type w}
     [∀ i, Group (H i)] (U : ∀ i, Subgroup (G i)) (U' : ∀ i, Subgroup (H i))
@@ -179,9 +183,10 @@ theorem restrictedProductMap_surjective_iff_eventually_bijOn {H : ι → Type w}
 
 /-- Coordinatewise equivalences that merely map the reference subgroups into one another need not
 induce an equivalence of restricted products. The witness uses identity maps on
-`Multiplicative ℤ`, with every source reference subgroup `⊥` and every target reference subgroup
-`⊤`: the induced map is the inclusion of the finitely supported elements into the full product,
-which is not surjective. -/
+{lean}`Multiplicative ℤ`, with every source reference subgroup
+{lean}`(⊥ : Subgroup (Multiplicative ℤ))` and every target reference subgroup
+{lean}`(⊤ : Subgroup (Multiplicative ℤ))`: the induced map is the inclusion of the finitely
+supported elements into the full product, which is not surjective. -/
 theorem not_forall_restrictedProductMap_surjective :
     ¬ ∀ (U U' : ℕ → Subgroup (Multiplicative ℤ))
         (φ : ∀ _ : ℕ, Multiplicative ℤ ≃* Multiplicative ℤ)

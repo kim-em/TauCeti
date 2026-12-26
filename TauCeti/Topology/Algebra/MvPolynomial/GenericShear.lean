@@ -14,12 +14,14 @@ set_option doc.verso true
 /-!
 # Generic shears have constant nonzero leading coefficients
 
-For a finite family of polynomials, the directions `{name}`Fin.insertNth` applied to $`i`, $`1` and $`a``, with 1 in coordinate $`i`
-and $`a` in the remaining coordinates, on which every nonzero equation's top homogeneous
-component is nonzero form an open dense set. Together with
-`{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.coeff_shearToPolynomial_totalDegree`` and
-`MvPolynomial.natDegree_shearToPolynomial_eq_of_eval_ne_zero`, this makes each sheared equation
-a polynomial in the distinguished coordinate with constant nonzero leading coefficient.
+For a finite family of polynomials, the directions $`\operatorname{insertNth}_i(1, a)`, with 1
+in coordinate $`i` and $`a` in the remaining coordinates, on which every nonzero equation's top
+homogeneous component is nonzero form an open dense set. This makes each sheared equation a
+polynomial in the distinguished coordinate with constant nonzero leading coefficient, using
+{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.coeff_shearToPolynomial_totalDegree`
+and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.natDegree_shearToPolynomial_eq_of_eval_ne_zero`
+
 Zero equations impose no restriction; constants and the case of one original variable are
 included.
 

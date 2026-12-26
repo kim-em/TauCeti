@@ -13,51 +13,59 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
 import TauCeti.RingTheory.PowerSeries.Log.PiTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithm of `det (1 - A)`
+# The logarithm of $`\det (1 - A)`
 
-Let `S` be a complete, separated, linearly topologized commutative `ℚ`-algebra and `A` a square
-matrix over `S` whose entries are topologically nilpotent. Then `det (1 - A) - 1` is
-topologically nilpotent, and the series of traces of the powers of `A` is the logarithm of
-`det (1 - A)` (`Matrix.hasSum_log_det_one_sub`):
+Let $`S` be a complete, separated, linearly topologized commutative $`\mathbb{Q}`-algebra and $`A` a
+square matrix over $`S` whose entries are topologically nilpotent. Then $`\det (1 - A) - 1` is
+topologically nilpotent, and the series of traces of the powers of $`A` is the logarithm of
+$`\det (1 - A)` ({forward}`Matrix.hasSum_log_det_one_sub`):
 
-`log det (1 - A) = -∑ₖ tr (Aᵏ) / k`,  that is,  `exp (∑ₖ tr (Aᵏ) / k) = det (1 - A)⁻¹`
+$`\log \det(1 - A) = -\sum_k \operatorname{tr}(A^k) / k`, that is,
+$`\exp\left(\sum_k \operatorname{tr}(A^k) / k\right) = \det(1 - A)^{-1}`
 
-(`Matrix.exp_tsum_trace_mul_det_one_sub`). This is the trace–determinant identity behind the zeta
-function of a linear map, the exponential of the logarithmic generating series of the traces of
-its iterates, for a matrix whose entries are themselves series. For example, over a ring of
-Novikov series in the homology of a space, the action of a lift of a map on the homology of a
-covering space twisted by monomials of positive period has such a matrix, and the identity turns
-the series of its traces into a determinant. For `A = a • B` with `a` topologically nilpotent and
-`B` a matrix over a coefficient ring, it is the identity
-`log det (1 - a B) = -∑ₖ tr (Bᵏ) aᵏ / k` (`IsTopologicallyNilpotent.hasSum_log_aeval_charpolyRev`).
+({forward}`Matrix.exp_tsum_trace_mul_det_one_sub`). This is the trace–determinant identity behind
+the zeta function of a linear map, the exponential of the logarithmic generating series of the
+traces of its iterates, for a matrix whose entries are themselves series. For example, over a ring
+of Novikov series in the homology of a space, the action of a lift of a map on the homology of a
+covering space twisted by monomials of positive period has such a matrix, and the identity turns the
+series of its traces into a determinant. For $`A = a \cdot B` with $`a` topologically nilpotent and
+$`B` a matrix over a coefficient ring, it is the identity
+$`\log \det(1 - a B) = -\sum_k \operatorname{tr}(B^k) a^k / k`
+({forward}`IsTopologicallyNilpotent.hasSum_log_aeval_charpolyRev`).
 
-The identity is first proved for the generic matrix `Y = (x_ij)` over the ring
-`MvPowerSeries (n × n) S` of power series in its entries, and then evaluated at the entries of
-`A` by Mathlib's continuous evaluation `MvPowerSeries.eval₂`. For the generic matrix, the
-substitution `x_ij ↦ X x_ij` into a power series ring in one more variable `X` is a continuous
-ring homomorphism which sends a series to the sum of its homogeneous components `f_m Xᵐ`. It is
-injective, and it sends `det (1 - Y)` to the reversed characteristic polynomial
-`det (1 - X Y) = Matrix.charpolyRev Y`, so the identity follows from the formal identity
-`log det (1 - X Y) = -∑ₖ tr (Yᵏ) Xᵏ / k` (`Matrix.logOf_charpolyRev`), Newton's identities in
-generating-function form. No eigenvalues are used, so the coefficients need not lie in a domain.
+The identity is first proved for the generic matrix $`Y = (x_{ij})` over the ring
+{forward_lean}`MvPowerSeries (n × n) S` of power series in its entries, and then evaluated at the
+entries of $`A` by Mathlib's continuous evaluation {name}`MvPowerSeries.eval₂`. For the generic
+matrix, the substitution $`x_{ij} \mapsto X x_{ij}` into a power series ring in one more variable
+$`X` is a continuous ring homomorphism which sends a series to the sum of its homogeneous components
+$`f_m X^m`. It is injective, and it sends $`\det (1 - Y)` to the reversed characteristic polynomial
+$`\det(1 - X Y)`, which is {name}`Matrix.charpolyRev` $`Y`, so the identity follows from the formal
+identity $`\log \det(1 - X Y) = -\sum_k \operatorname{tr}(Y^k) X^k / k`
+({name}`Matrix.logOf_charpolyRev`), Newton's identities in generating-function form. No eigenvalues
+are used, so the coefficients need not lie in a domain.
 
 ## Main results
 
-* `Matrix.isTopologicallyNilpotent_det_one_sub_sub_one`: for `A` with topologically nilpotent
-  entries, `det (1 - A) - 1` is topologically nilpotent.
-* `Matrix.hasSum_log_det_one_sub`: `log det (1 - A) = -∑ₖ tr (Aᵏ⁺¹) / (k + 1)`.
-* `Matrix.exp_tsum_trace_mul_det_one_sub`: `exp (∑ₖ tr (Aᵏ⁺¹) / (k + 1)) * det (1 - A) = 1`.
-* `IsTopologicallyNilpotent.hasSum_log_aeval_charpolyRev`: for a topologically nilpotent `a` and
-  a matrix `B` over a commutative ring with an algebra map to `S`,
-  `log det (1 - a B) = -∑ₖ tr (Bᵏ⁺¹) aᵏ⁺¹ / (k + 1)`.
+* {forward}`Matrix.isTopologicallyNilpotent_det_one_sub_sub_one`: for $`A` with topologically
+  nilpotent entries, $`\det (1 - A) - 1` is topologically nilpotent.
+* {forward}`Matrix.hasSum_log_det_one_sub`:
+  $`\log \det(1 - A) = -\sum_k \operatorname{tr}(A^{k+1}) / (k + 1)`.
+* {forward}`Matrix.exp_tsum_trace_mul_det_one_sub`:
+  $`\exp\left(\sum_k \operatorname{tr}(A^{k+1}) / (k + 1)\right) \cdot \det(1 - A) = 1`.
+* {forward}`IsTopologicallyNilpotent.hasSum_log_aeval_charpolyRev`: for a topologically nilpotent
+  $`a` and a matrix $`B` over a commutative ring with an algebra map to $`S`,
+  $`\log \det(1 - a B) = -\sum_k \operatorname{tr}(B^{k+1}) a^{k+1} / (k + 1)`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2, (2.10′).
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), 369–396.
 -/
 
@@ -75,8 +83,8 @@ namespace Matrix
 
 omit [UniformSpace S] [IsUniformAddGroup S] [IsTopologicalRing S] [IsLinearTopology S S]
   [T2Space S] [CompleteSpace S] in
-/-- For a square matrix `A` with topologically nilpotent entries over a linearly topologized
-commutative ring, `det (1 - A) - 1` is topologically nilpotent. -/
+/-- For a square matrix {lean}`A` with topologically nilpotent entries over a linearly topologized
+commutative ring, {lean}`det (1 - A) - 1` is topologically nilpotent. -/
 theorem isTopologicallyNilpotent_det_one_sub_sub_one [TopologicalSpace S] [IsLinearTopology S S]
     {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n S}
     (hA : ∀ i j, IsTopologicallyNilpotent (A i j)) :
@@ -84,13 +92,14 @@ theorem isTopologicallyNilpotent_det_one_sub_sub_one [TopologicalSpace S] [IsLin
   IsTopologicallyNilpotent.mem_topologicalNilradical_iff.1 <| det_one_sub_sub_one_mem fun i j ↦
     IsTopologicallyNilpotent.mem_topologicalNilradical_iff.2 (hA i j)
 
-/-! ### Homogeneous components through the substitution `x ↦ X x` -/
+/-! ### Homogeneous components through the substitution $`x \mapsto X x` -/
 
 section Scale
 
 variable {σ : Type*} [Finite σ]
 
-/-- The coefficients `S → (MvPowerSeries σ S)⟦X⟧` of the substitution `x ↦ X x`. -/
+/-- The coefficients {lean}`S → PowerSeries (MvPowerSeries σ S)` of the substitution
+$`x \mapsto X x`. -/
 private abbrev scaleCoeff : S →+* PowerSeries (MvPowerSeries σ S) :=
   PowerSeries.C.comp MvPowerSeries.C
 
@@ -107,9 +116,9 @@ private theorem hasEval_scale : MvPowerSeries.HasEval fun s : σ ↦
   MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent fun _ ↦
     PowerSeries.WithPiTopology.isTopologicallyNilpotent_of_constantCoeff_zero (by simp)
 
-/-- The substitution `x ↦ X x` from power series in `σ` to power series in one more variable `X`
-over them. It sends a power series to the sum of its homogeneous components `f_m Xᵐ`
-(`Matrix.coeff_coeff_scaleHom`). -/
+/-- The substitution $`x \mapsto X x` from power series in {lean}`σ` to power series in one more
+variable {name}`X` over them. It sends a power series to the sum of its homogeneous components
+$`f_m X^m` ({forward}`Matrix.coeff_coeff_scaleHom`). -/
 private def scaleHom : MvPowerSeries σ S →+* PowerSeries (MvPowerSeries σ S) :=
   MvPowerSeries.eval₂Hom continuous_scaleCoeff hasEval_scale
 
@@ -124,7 +133,7 @@ private theorem scaleHom_X (s : σ) :
 
 omit [UniformSpace S] [IsUniformAddGroup S] [IsTopologicalRing S] [IsLinearTopology S S]
   [T2Space S] [CompleteSpace S] in
-/-- The image of the monomial `c xᵈ` under `x ↦ X x` is `c xᵈ X ^ |d|`. -/
+/-- The image of the monomial $`c x^d` under $`x \mapsto X x` is $`c x^d X^{|d|}`. -/
 private theorem scaleCoeff_mul_prod (c : S) (d : σ →₀ ℕ) :
     scaleCoeff c * (d.prod fun s e ↦ ((PowerSeries.X : PowerSeries (MvPowerSeries σ S)) *
         PowerSeries.C (MvPowerSeries.X s)) ^ e) =
@@ -139,8 +148,8 @@ private theorem scaleCoeff_mul_prod (c : S) (d : σ →₀ ℕ) :
   rw [mul_comm (PowerSeries.X ^ _), ← mul_assoc, ← map_mul, MvPowerSeries.monomial_mul_monomial,
     zero_add, mul_one]
 
-/-- The coefficient of `xᵈ Xᵐ` in the image of `f` under `x ↦ X x` is that of `xᵈ` in `f` when
-`|d| = m`, and zero otherwise. -/
+/-- The coefficient of $`x^d X^m` in the image of {lean}`f` under $`x \mapsto X x` is that of $`x^d`
+in {lean}`f` when $`|d| = m`, and zero otherwise. -/
 private theorem coeff_coeff_scaleHom (f : MvPowerSeries σ S) (m : ℕ) (d : σ →₀ ℕ) :
     MvPowerSeries.coeff d (PowerSeries.coeff m (scaleHom f)) =
       if d.degree = m then MvPowerSeries.coeff d f else 0 := by
@@ -162,7 +171,8 @@ private theorem coeff_coeff_scaleHom (f : MvPowerSeries σ S) (m : ℕ) (d : σ 
   · rw [ite_eq_right_iff.2 fun h ↦ absurd h he]
     split_ifs <;> simp [MvPowerSeries.coeff_monomial_ne (Ne.symm he)]
 
-/-- A series `f` whose image under `x ↦ X x` is `f Xᵏ` is homogeneous of degree `k`. -/
+/-- A series {lean}`f` whose image under $`x \mapsto X x` is $`f X^k` is homogeneous of degree
+{lean}`k`. -/
 private theorem coeff_eq_zero_of_scaleHom_eq {f : MvPowerSeries σ S} {k : ℕ}
     (hf : scaleHom f = PowerSeries.C f * PowerSeries.X ^ k) {d : σ →₀ ℕ} (hd : d.degree ≠ k) :
     MvPowerSeries.coeff d f = 0 := by
@@ -178,8 +188,8 @@ section Generic
 
 variable {n : Type*} [Fintype n]
 
-/-- The generic `n × n` matrix, whose entries are the variables of the power series ring in the
-`n × n` entries. -/
+/-- The generic $`n \times n` matrix, whose entries are the variables of the power series ring in
+the $`n \times n` entries. -/
 private def genericMatrix : Matrix n n (MvPowerSeries (n × n) S) :=
   Matrix.of fun i j ↦ MvPowerSeries.X (i, j)
 
@@ -253,7 +263,7 @@ end Generic
 
 variable {n : Type*} [Fintype n] {A : Matrix n n S}
 
-/-- Evaluation of power series in the `n × n` entries at the entries of `A`. -/
+/-- Evaluation of power series in the $`n \times n` entries at the entries of {lean}`A`. -/
 private def evalHom (hA : ∀ i j, IsTopologicallyNilpotent (A i j)) :
     MvPowerSeries (n × n) S →+* S :=
   MvPowerSeries.eval₂Hom (φ := RingHom.id S) continuous_id
@@ -278,9 +288,10 @@ private theorem evalHom_det_one_sub_genericMatrix (hA : ∀ i j, IsTopologically
 
 variable [Algebra ℚ S]
 
-/-- **The logarithm of `det (1 - A)`.** For a square matrix `A` with topologically nilpotent
-entries over a complete, separated, linearly topologized commutative `ℚ`-algebra, the logarithm
-of `det (1 - A)` is `-∑ₖ tr (Aᵏ⁺¹) / (k + 1)`. -/
+/-- *The logarithm of {lean}`det (1 - A)`.* For a square matrix {lean}`A` with topologically
+nilpotent entries over a complete, separated, linearly topologized commutative
+$`\mathbb{Q}`-algebra, the logarithm of {lean}`det (1 - A)` is
+$`-\sum_k \operatorname{tr}(A^{k+1}) / (k + 1)`. -/
 theorem hasSum_log_det_one_sub (hA : ∀ i j, IsTopologicallyNilpotent (A i j)) :
     HasSum (fun k : ℕ ↦ -(((k + 1 : ℕ) : ℚ)⁻¹ • (A ^ (k + 1)).trace))
       (NormedSpace.log (1 - A).det) := by
@@ -291,9 +302,10 @@ theorem hasSum_log_det_one_sub (hA : ∀ i j, IsTopologicallyNilpotent (A i j)) 
   refine h.congr_fun fun k ↦ ?_
   rw [Function.comp_apply, map_neg, map_rat_smul, RingHom.map_trace_pow, map_genericMatrix_evalHom]
 
-/-- **The trace–determinant identity.** For a square matrix `A` with topologically nilpotent
-entries over a complete, separated, linearly topologized commutative `ℚ`-algebra,
-`exp (∑ₖ tr (Aᵏ⁺¹) / (k + 1))` is the inverse of `det (1 - A)`. -/
+/-- *The trace–determinant identity.* For a square matrix {lean}`A` with topologically nilpotent
+entries over a complete, separated, linearly topologized commutative $`\mathbb{Q}`-algebra,
+$`\exp\left(\sum_k \operatorname{tr}(A^{k+1}) / (k + 1)\right)` is the inverse of
+{lean}`det (1 - A)`. -/
 theorem exp_tsum_trace_mul_det_one_sub (hA : ∀ i j, IsTopologicallyNilpotent (A i j)) :
     NormedSpace.exp (∑' k : ℕ, ((k + 1 : ℕ) : ℚ)⁻¹ • (A ^ (k + 1)).trace) * (1 - A).det = 1 := by
   set u := (1 - A).det
@@ -314,9 +326,9 @@ namespace IsTopologicallyNilpotent
 
 variable [Algebra ℚ S] {a : S}
 
-/-- **The logarithm of `det (1 - a B)`.** For a square matrix `B` over a commutative ring `K`
-with an algebra map to `S` and a topologically nilpotent `a`, the logarithm of
-`det (1 - a B)` is `-∑ₖ tr (Bᵏ⁺¹) aᵏ⁺¹ / (k + 1)`. -/
+/-- *The logarithm of $`\det(1 - a(B))`.* For a square matrix {lean}`B` over a commutative ring
+{lean}`K` with an algebra map to {lean}`S` and a topologically nilpotent {lean}`a`, the logarithm of
+$`\det(1 - a(B))` is $`-\sum_k \operatorname{tr}(B^{k+1}) a^{k+1} / (k + 1)`. -/
 theorem hasSum_log_aeval_charpolyRev {K : Type*} [CommRing K] [Algebra K S] {n : Type*}
     [Fintype n] [DecidableEq n] (ha : IsTopologicallyNilpotent a) (B : Matrix n n K) :
     HasSum (fun k : ℕ ↦ -(((k + 1 : ℕ) : ℚ)⁻¹ • ((B ^ (k + 1)).trace • a ^ (k + 1))))

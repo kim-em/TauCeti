@@ -10,86 +10,93 @@ public import Mathlib.Topology.NhdsWithin
 public import Mathlib.Topology.Separation.Basic
 import Mathlib.Topology.DiscreteSubset
 import TauCeti.Data.Set.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures and neighbourhoods
 
 The Seifert--van Kampen theorem takes as input two sets whose interiors cover the space. A common
-choice is the complement of a set `s` together with a set `t` surrounding it. Their interiors
-cover the space exactly when `closure s ⊆ interior t`. For a closed point `p`, any neighbourhood of
-`p` qualifies. Likewise, an open set `U` and the complement of a closed set `K ⊆ U` have interiors
-covering the space; this is the cover used by excision onto a neighbourhood.
+choice is the complement of a set $`s` together with a set $`t` surrounding it. Their interiors
+cover the space exactly when $`\operatorname{closure}(s) \subseteq \operatorname{interior}(t)`. For
+a closed point $`p`, any neighbourhood of $`p` qualifies. Likewise, an open set $`U` and the
+complement of a closed set $`K \subseteq U` have interiors covering the space; this is the cover
+used by excision onto a neighbourhood.
 
-A point `y₀` adherent to a set `B` but not in it is approached by `B` in every neighbourhood, so no
-neighbourhood of `y₀` lies in a set disjoint from `B` together with `y₀` itself. In particular, a
-point adherent to two disjoint sets but in neither has no neighbourhood that misses one of them
-away from the point.
+A point $`y_0` adherent to a set $`B` but not in it is approached by $`B` in every neighbourhood, so
+no neighbourhood of $`y_0` lies in a set disjoint from $`B` together with $`y_0` itself. In
+particular, a point adherent to two disjoint sets but in neither has no neighbourhood that misses
+one of them away from the point.
 
-A set containing a punctured neighbourhood of a non-isolated point `x` has `x` in its closure.
+A set containing a punctured neighbourhood of a non-isolated point $`x` has $`x` in its closure.
 
-Let a finite family of sets cover an open set `U`, each set of the family lying inside or outside
-`s`, such that a member meeting the closure of another lies in that closure. Then every point of
-`closure s ∩ U` lies in a member contained in the closure of a member contained in `s`. This is how
-the closure of a set is described through a stratification adapted to it. In such a family with
-open union, the members having a given point `x` in their closure still have open union, namely
-the union of all members minus the closures of the others; so a stratification near `x` can be
-shrunk to the strata adherent to `x`.
+Let a finite family of sets cover an open set $`U`, each set of the family lying inside or outside
+$`s`, such that a member meeting the closure of another lies in that closure. Then every point of
+$`\operatorname{closure}(s) \cap U` lies in a member contained in the closure of a member contained
+in $`s`. This is how the closure of a set is described through a stratification adapted to it. In
+such a family with open union, the members having a given point $`x` in their closure still have
+open union, namely the union of all members minus the closures of the others; so a stratification
+near $`x` can be shrunk to the strata adherent to $`x`.
 
 Membership in a closed set passes to limits, so pointwise limits of maps into a closed set map
 into it.
 
-In a T1 space, when the closure of a set `P` adds only finitely many points, near any point the
-closure adds only that point. In particular, when `P = R '' S` records the points of a set `S`,
-read back by a map `π`, and the added points are not read back into `S`, the points of the closure
-read back into `S` are records, form an open set, and surround every point of the closure.
+In a T1 space, when the closure of a set $`P` adds only finitely many points, near any point the
+closure adds only that point. In particular, when $`P = R '' S` records the points of a set $`S`,
+read back by a map $`\pi`, and the added points are not read back into $`S`, the points of the
+closure read back into $`S` are records, form an open set, and surround every point of the closure.
 
 ## Main declarations
 
-* `TauCeti.interior_compl_union_interior_eq_univ_iff`: the interiors of `sᶜ` and `t` cover the
-  space if and only if `closure s ⊆ interior t`.
-* `TauCeti.interior_compl_singleton_union_interior_eq_univ`: the interiors of the complement of a
-  closed point and of a neighbourhood of that point cover the space.
-* `TauCeti.interior_union_interior_compl_eq_univ`: the interiors of an open set `U` and of the
-  complement of a closed set `K ⊆ U` cover the space.
-* `TauCeti.not_subset_union_singleton_of_mem_closure`: an open neighbourhood of a point of
-  `closure B \ B` is not contained in `A ∪ {y₀}` for any `A` disjoint from `B`.
-* `TauCeti.exists_mem_subset_closure_of_mem_closure_inter`: in a finite cover of an open set `U`
-  by sets inside or outside `s` satisfying the frontier condition, a point of `closure s ∩ U` lies
-  in a member contained in the closure of a member contained in `s`.
-* `TauCeti.isOpen_sUnion_sep_mem_closure`: in a finite family with open union satisfying the
-  frontier condition, the members having a given point in their closure have open union.
-* `TauCeti.mem_closure_of_mem_nhdsNE`: a set containing a punctured neighbourhood of a
+* {forward}`TauCeti.interior_compl_union_interior_eq_univ_iff`: the interiors of $`s^c` and $`t`
+  cover the space if and only if $`\operatorname{closure}(s) \subseteq \operatorname{interior}(t)`.
+* {forward}`TauCeti.interior_compl_singleton_union_interior_eq_univ`: the interiors of the
+  complement of a closed point and of a neighbourhood of that point cover the space.
+* {forward}`TauCeti.interior_union_interior_compl_eq_univ`: the interiors of an open set $`U` and of
+  the complement of a closed set $`K \subseteq U` cover the space.
+* {forward}`TauCeti.not_subset_union_singleton_of_mem_closure`: an open neighbourhood of a point of
+  $`\operatorname{closure}(B) \setminus B` is not contained in $`A \cup \{y_0\}` for any $`A`
+  disjoint from $`B`.
+* {forward}`TauCeti.exists_mem_subset_closure_of_mem_closure_inter`: in a finite cover of an open
+  set $`U` by sets inside or outside $`s` satisfying the frontier condition, a point of
+  $`\operatorname{closure}(s) \cap U` lies in a member contained in the closure of a member
+  contained in $`s`.
+* {forward}`TauCeti.isOpen_sUnion_sep_mem_closure`: in a finite family with open union satisfying
+  the frontier condition, the members having a given point in their closure have open union.
+* {forward}`TauCeti.mem_closure_of_mem_nhdsNE`: a set containing a punctured neighbourhood of a
   non-isolated point has that point in its closure.
-* `TauCeti.mapsTo_of_tendsto_of_isClosed`: pointwise limits of maps into a closed set map into
-  it.
-* `TauCeti.subset_closure_range_domRestrict_preimage`: the values of a family that lie in an open
-  set contained in the closure of its range are dense in that set.
-* `TauCeti.mem_closure_iff_mem_closure_image_of_isInducing_domRestrict`: closure membership along
-  a continuous map `f` that is inducing on a subset `s` containing the set, assuming `f '' s` is
-  closed and `s` is saturated under `f` (`f ⁻¹' (f '' s) ⊆ s`).
-* `TauCeti.closure_eq_of_isInducing_domRestrict`: transferring a closure computation along an
-  injective continuous map `f` that is inducing on a subset `s` containing the set, assuming
-  `f '' s` is closed.
-* `TauCeti.subset_closure_range_subtypeVal_inter`: the points of `L` lying in an open set
-  contained in the closure of `L` are dense in that set.
-* `TauCeti.subset_closure_range_subtypeVal_inter_of_subset`: if the points of `L` lying in `s`
-  are dense in `s`, those lying in an open subset of `s` are dense in it.
-* `TauCeti.nhdsWithin_closure_le_nhdsWithin_insert`: if the closure of `P` adds finitely many
-  points, then near any point `w` it contains only `w` and points of `P`.
-* `TauCeti.isOpen_setOf_mem_and_eventually_mem_of_closure_image_subset`: in the closure of the
-  records `R '' S` of the points of `S`, adding only finitely many points not read back into `S`,
-  the points read back into `S` are records, form an open set, and surround every point.
-* `IsOpen.closure_sdiff_of_isClosed`: the closure of an open set with a closed subset removed.
-* `TauCeti.interior_biUnion_of_isClosed_of_pairwiseDisjoint`: the interior of a finite union of
-  pairwise-disjoint closed sets is the union of their interiors.
-* `IsOpen.closure_sdiff_biUnion`: the closure of an open set with finitely many pairwise-disjoint
-  closed subsets removed.
-* `Dense.mem_of_nonempty_interior_closure_singleton`: a dense set stable under generization
+* {forward}`TauCeti.mapsTo_of_tendsto_of_isClosed`: pointwise limits of maps into a closed set map
+  into it.
+* {forward}`TauCeti.subset_closure_range_domRestrict_preimage`: the values of a family that lie in
+  an open set contained in the closure of its range are dense in that set.
+* {forward}`TauCeti.mem_closure_iff_mem_closure_image_of_isInducing_domRestrict`: closure membership
+  along a continuous map $`f` that is inducing on a subset $`s` containing the set, assuming
+  $`f '' s` is closed and $`s` is saturated under $`f` ({forward_lean}`f ⁻¹' (f '' s) ⊆ s`).
+* {forward}`TauCeti.closure_eq_of_isInducing_domRestrict`: transferring a closure computation along
+  an injective continuous map $`f` that is inducing on a subset $`s` containing the set, assuming
+  $`f '' s` is closed.
+* {forward}`TauCeti.subset_closure_range_subtypeVal_inter`: the points of $`L` lying in an open set
+  contained in the closure of $`L` are dense in that set.
+* {forward}`TauCeti.subset_closure_range_subtypeVal_inter_of_subset`: if the points of $`L` lying in
+  $`s` are dense in $`s`, those lying in an open subset of $`s` are dense in it.
+* {forward}`TauCeti.nhdsWithin_closure_le_nhdsWithin_insert`: if the closure of $`P` adds finitely
+  many points, then near any point $`w` it contains only $`w` and points of $`P`.
+* {forward}`TauCeti.isOpen_setOf_mem_and_eventually_mem_of_closure_image_subset`: in the closure of
+  the records $`R '' S` of the points of $`S`, adding only finitely many points not read back into
+  $`S`, the points read back into $`S` are records, form an open set, and surround every point.
+* {forward}`IsOpen.closure_sdiff_of_isClosed`: the closure of an open set with a closed subset
+  removed.
+* {forward}`TauCeti.interior_biUnion_of_isClosed_of_pairwiseDisjoint`: the interior of a finite
+  union of pairwise-disjoint closed sets is the union of their interiors.
+* {forward}`IsOpen.closure_sdiff_biUnion`: the closure of an open set with finitely many
+  pairwise-disjoint closed subsets removed.
+* {forward}`Dense.mem_of_nonempty_interior_closure_singleton`: a dense set stable under generization
   contains every point whose closure has nonempty interior.
-* `Dense.frequently_mem_nhdsWithin`: a dense set occurs frequently in `𝓝[t] x` for any open set
-  `t` whose filter `𝓝[t] x` is nontrivial.
-* `Continuous.closure_image_of_dense`: the image of a dense set under a continuous map has the same
-  closure as the whole range.
+* {forward}`Dense.frequently_mem_nhdsWithin`: a dense set occurs frequently in $`\mathcal{N}[t] x`
+  for any open set $`t` whose filter $`\mathcal{N}[t] x` is nontrivial.
+* {forward}`Continuous.closure_image_of_dense`: the image of a dense set under a continuous map has
+  the same closure as the whole range.
 -/
 
 public section
@@ -100,28 +107,29 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The interiors of `sᶜ` and `t` cover the space if and only if `t` is a neighbourhood of every
-point of the closure of `s`. -/
+/-- The interiors of $`s^c` and {lean}`t` cover the space if and only if {lean}`t` is a
+neighbourhood of every point of the closure of {lean}`s`. -/
 theorem interior_compl_union_interior_eq_univ_iff {s t : Set X} :
     interior sᶜ ∪ interior t = univ ↔ closure s ⊆ interior t := by
   rw [interior_compl, ← compl_subset_iff_union, compl_compl]
 
-/-- The complement of a closed point `p` and a neighbourhood of `p` have interiors covering the
-space. -/
+/-- The complement of a closed point {lean}`p` and a neighbourhood of {lean}`p` have interiors
+covering the space. -/
 theorem interior_compl_singleton_union_interior_eq_univ {p : X} (hp : IsClosed ({p} : Set X))
     {B : Set X} (hB : B ∈ 𝓝 p) : interior {p}ᶜ ∪ interior B = univ :=
   interior_compl_union_interior_eq_univ_iff.2 <| by
     rwa [hp.closure_eq, singleton_subset_iff, mem_interior_iff_mem_nhds]
 
-/-- If the open set `U` contains the closed set `K`, the interiors of `U` and `Kᶜ` cover the
-space. -/
+/-- If the open set {lean}`U` contains the closed set {lean}`K`, the interiors of {lean}`U` and
+$`K^c` cover the space. -/
 theorem interior_union_interior_compl_eq_univ {U K : Set X} (hU : IsOpen U) (hK : IsClosed K)
     (hKU : K ⊆ U) : interior U ∪ interior Kᶜ = univ := by
   rw [union_comm, interior_compl_union_interior_eq_univ_iff, hK.closure_eq, hU.interior_eq]
   exact hKU
 
-/-- An open set `N` around a point `y₀` of `closure B \ B` is not contained in `A ∪ {y₀}` for any
-`A` disjoint from `B`: `N` meets `B` at a point other than `y₀`. -/
+/-- An open set {lean}`N` around a point {lean}`y₀` of {lean}`closure B \ B` is not contained in
+{lean}`A ∪ {y₀}` for any {lean}`A` disjoint from {lean}`B`: {lean}`N` meets {lean}`B` at a point
+other than {lean}`y₀`. -/
 theorem not_subset_union_singleton_of_mem_closure {A B N : Set X} {y₀ : X} (hN : IsOpen N)
     (hy₀N : y₀ ∈ N) (hy₀ : y₀ ∈ closure B) (hAB : Disjoint A B) (hy₀B : y₀ ∉ B) :
     ¬N ⊆ A ∪ {y₀} := fun hNA ↦ by
@@ -130,9 +138,10 @@ theorem not_subset_union_singleton_of_mem_closure {A B N : Set X} {y₀ : X} (hN
   · exact disjoint_left.1 hAB hyA hyB
   · exact hy₀B hyB
 
-/-- Let a finite family `𝒞` cover an open set `U`, each member lying inside or outside `s`, such
-that a member meeting the closure of another member lies in that closure. Then every point of
-`closure s ∩ U` lies in a member contained in the closure of a member contained in `s`. -/
+/-- Let a finite family {lean}`𝒞` cover an open set {lean}`U`, each member lying inside or outside
+{lean}`s`, such that a member meeting the closure of another member lies in that closure. Then every
+point of {lean}`closure s ∩ U` lies in a member contained in the closure of a member contained in
+{lean}`s`. -/
 theorem exists_mem_subset_closure_of_mem_closure_inter {s U : Set X} {𝒞 : Set (Set X)}
     (hU : IsOpen U) (h𝒞fin : 𝒞.Finite) (h𝒞cov : U ⊆ ⋃₀ 𝒞) (hs : ∀ C ∈ 𝒞, C ⊆ s ∨ Disjoint C s)
     (h𝒞front : ∀ B ∈ 𝒞, ∀ C ∈ 𝒞, (B ∩ closure C).Nonempty → B ⊆ closure C)
@@ -148,9 +157,9 @@ theorem exists_mem_subset_closure_of_mem_closure_inter {s U : Set X} {𝒞 : Set
   obtain ⟨C, ⟨hC, hCs⟩, hyC⟩ := mem_iUnion₂.1 hyC
   exact ⟨B, hB, hyB, C, hC, hCs, h𝒞front B hB C hC ⟨y, hyB, hyC⟩⟩
 
-/-- Let a finite family `𝒞` have open union, such that a member meeting the closure of another
-member lies in that closure. Then for every point `x`, the members having `x` in their closure have
-open union. -/
+/-- Let a finite family {lean}`𝒞` have open union, such that a member meeting the closure of another
+member lies in that closure. Then for every point {lean}`x`, the members having {lean}`x` in their
+closure have open union. -/
 theorem isOpen_sUnion_sep_mem_closure {𝒞 : Set (Set X)} (h𝒞fin : 𝒞.Finite)
     (h𝒞o : IsOpen (⋃₀ 𝒞))
     (h𝒞front : ∀ B ∈ 𝒞, ∀ C ∈ 𝒞, (B ∩ closure C).Nonempty → B ⊆ closure C) (x : X) :
@@ -167,30 +176,32 @@ theorem isOpen_sUnion_sep_mem_closure {𝒞 : Set (Set X)} (h𝒞fin : 𝒞.Fini
   rw [heq]
   exact h𝒞o.sdiff <| (h𝒞fin.subset (sep_subset _ _)).isClosed_biUnion fun _ _ ↦ isClosed_closure
 
-/-- A set containing a punctured neighbourhood of a non-isolated point `x` has `x` in its
-closure. -/
+/-- A set containing a punctured neighbourhood of a non-isolated point {lean}`x` has {lean}`x` in
+its closure. -/
 theorem mem_closure_of_mem_nhdsNE {s : Set X} {x : X} [(𝓝[≠] x).NeBot] (hs : s ∈ 𝓝[≠] x) :
     x ∈ closure s :=
   mem_closure_iff_nhdsWithin_neBot.2 (Filter.neBot_of_le (nhdsWithin_le_of_mem hs))
 
-/-- Pointwise limits of maps into a closed set `L` map into `L`: if every `u m` maps `S` into
-`L` and `u m s → v s` for every `s ∈ S`, then `v` maps `S` into `L`. -/
+/-- Pointwise limits of maps into a closed set {lean}`L` map into {lean}`L`: if every $`u(m)` maps
+{lean}`S` into {lean}`L` and $`u m s \to v s` for every $`s \in S`, then {lean}`v` maps {lean}`S`
+into {lean}`L`. -/
 theorem mapsTo_of_tendsto_of_isClosed {α ι : Type*} {l : Filter ι} [l.NeBot] {L : Set X}
     (hL : IsClosed L) {S : Set α} {u : ι → α → X} {v : α → X} (hu : ∀ m, MapsTo (u m) S L)
     (hv : ∀ s ∈ S, Filter.Tendsto (fun m ↦ u m s) l (𝓝 (v s))) :
     MapsTo v S L :=
   fun s hs ↦ hL.mem_of_tendsto (hv s hs) (Filter.Eventually.of_forall fun m ↦ hu m hs)
 
-/-- When an open set `s` lies in the closure of the values of `c`, the values of `c` lying in `s`
-are dense in `s`. -/
+/-- When an open set {lean}`s` lies in the closure of the values of {lean}`c`, the values of
+{lean}`c` lying in {lean}`s` are dense in {lean}`s`. -/
 theorem subset_closure_range_domRestrict_preimage {α : Type*} {c : α → X} {s : Set X}
     (hs : IsOpen s) (h : s ⊆ closure (range c)) :
     s ⊆ closure (range ((c ⁻¹' s).domRestrict c)) := by
   rw [range_domRestrict, image_preimage_eq_inter_range]
   exact fun x hx ↦ hs.inter_closure ⟨hx, h hx⟩
 
-/-- If `f` is continuous, `f '' s` is closed with `f ⁻¹' (f '' s) ⊆ s`, and `s.domRestrict f` is
-inducing, then closure membership for any `t ⊆ s` can be tested in the target space. -/
+/-- If {lean}`f` is continuous, $`f '' s` is closed with {lean}`f ⁻¹' (f '' s) ⊆ s`, and
+{lean}`s.domRestrict f` is inducing, then closure membership for any $`t \subseteq s` can be tested
+in the target space. -/
 theorem mem_closure_iff_mem_closure_image_of_isInducing_domRestrict {Y : Type*}
     [TopologicalSpace Y] {f : X → Y} (hf : Continuous f) {s t : Set X} (hfs : IsClosed (f '' s))
     (hpre : f ⁻¹' (f '' s) ⊆ s) (hind : IsInducing (s.domRestrict f)) (ht : t ⊆ s) {x : X} :
@@ -207,9 +218,9 @@ theorem mem_closure_iff_mem_closure_image_of_isInducing_domRestrict {Y : Type*}
   exact closure_mono (image_preimage_subset _ _)
     (mem_closure_image continuous_subtypeVal.continuousAt hx')
 
-/-- If `f` is continuous and injective, `f '' s` is closed, and `s.domRestrict f` is inducing,
-then any closure identity `closure (f '' t) = f '' u` with `t ⊆ s` pulls back to
-`closure t = u`. -/
+/-- If {lean}`f` is continuous and injective, $`f '' s` is closed, and {lean}`s.domRestrict f` is
+inducing, then any closure identity {lean}`closure (f '' t) = f '' u` with $`t \subseteq s` pulls
+back to {lean}`closure t = u`. -/
 theorem closure_eq_of_isInducing_domRestrict {Y : Type*} [TopologicalSpace Y] {f : X → Y}
     (hf : Continuous f) (hf_inj : Function.Injective f) {s t u : Set X} (hfs : IsClosed (f '' s))
     (hind : IsInducing (s.domRestrict f)) (ht : t ⊆ s) (hfu : closure (f '' t) = f '' u) :
@@ -219,23 +230,23 @@ theorem closure_eq_of_isInducing_domRestrict {Y : Type*} [TopologicalSpace Y] {f
       (hf_inj.preimage_image s).subset hind ht,
     hfu, hf_inj.mem_set_image]
 
-/-- When an open set `s` lies in the closure of `L`, the points of `L` lying in `s` are dense in
-`s`. -/
+/-- When an open set {lean}`s` lies in the closure of {lean}`L`, the points of {lean}`L` lying in
+{lean}`s` are dense in {lean}`s`. -/
 theorem subset_closure_range_subtypeVal_inter {L s : Set X} (hs : IsOpen s)
     (h : s ⊆ closure L) : s ⊆ closure (range (Subtype.val : ↥(L ∩ s) → X)) := by
   rw [Subtype.range_coe, inter_comm]
   exact fun x hx ↦ hs.inter_closure ⟨hx, h hx⟩
 
-/-- When the points of `L` lying in `s` are dense in `s`, the points of `L` lying in an open subset
-`t` of `s` are dense in `t`. -/
+/-- When the points of {lean}`L` lying in {lean}`s` are dense in {lean}`s`, the points of {lean}`L`
+lying in an open subset {lean}`t` of {lean}`s` are dense in {lean}`t`. -/
 theorem subset_closure_range_subtypeVal_inter_of_subset {L s t : Set X} (ht : IsOpen t)
     (hts : t ⊆ s) (h : s ⊆ closure (range (Subtype.val : ↥(L ∩ s) → X))) :
     t ⊆ closure (range (Subtype.val : ↥(L ∩ t) → X)) :=
   subset_closure_range_subtypeVal_inter ht fun _ hx ↦
     closure_mono (range_subset_iff.2 fun d ↦ d.property.1) (h (hts hx))
 
-/-- If the closure of `P` adds only finitely many points to `P`, then near any point `w` the
-closure of `P` contains only `w` and points of `P`. -/
+/-- If the closure of {lean}`P` adds only finitely many points to {lean}`P`, then near any point
+{lean}`w` the closure of {lean}`P` contains only {lean}`w` and points of {lean}`P`. -/
 theorem nhdsWithin_closure_le_nhdsWithin_insert [T1Space X] {P : Set X}
     (hP : (closure P \ P).Finite) (w : X) : 𝓝[closure P] w ≤ 𝓝[insert w P] w := by
   have hfar : ((closure P \ P) \ {w})ᶜ ∈ 𝓝 w := hP.sdiff.isClosed.isOpen_compl.mem_nhds (by simp)
@@ -245,12 +256,13 @@ theorem nhdsWithin_closure_le_nhdsWithin_insert [T1Space X] {P : Set X}
   rw [mem_insert_iff, not_or] at hxP
   exact hx ⟨⟨hxc, hxP.2⟩, hxP.1⟩
 
-/-- **The records in the closure of the records of a set.** Let `R : Y → X` record the points of a
-set `S`, read back by `π : X → Y`, and let the limits of records of points of `S` be such records
-or points of a finite set `B`, none of which `π` sends into `S`. In the closure of the records of
-the points of `S`, the points that `π` sends into `S` form an open set, on which each point is the
-record of its image under `π`; the other points are those of `B`; and near every point the other
-points are sent into `S`. -/
+/-- *The records in the closure of the records of a set.* Let $`R : Y \to X` record the points of a
+set {lean}`S`, read back by $`\pi : X \to Y`, and let the limits of records of points of {lean}`S`
+be such records or points of a finite set {lean}`B`, none of which {lean}`π` sends into {lean}`S`.
+In the closure of the records of the points of {lean}`S`, the points that {lean}`π` sends into
+{lean}`S` form an open set, on which each point is the record of its image under {lean}`π`; the
+other points are those of {lean}`B`; and near every point the other points are sent into {lean}`S`.
+-/
 theorem isOpen_setOf_mem_and_eventually_mem_of_closure_image_subset [T1Space X]
     {Y : Type*} {R : Y → X} {π : X → Y} {S : Set Y} {B : Set X}
     (hπR : ∀ y ∈ S, π (R y) = y) (hcl : closure (R '' S) ⊆ R '' S ∪ B)
@@ -282,8 +294,8 @@ section FiniteHoles
 
 variable {ι : Type*}
 
-/-- Removing a closed subset `K ⊆ U` from an open set `U` gives a set whose closure is
-`closure U \ interior K`. -/
+/-- Removing a closed subset $`K \subseteq U` from an open set {lean}`U` gives a set whose closure
+is {lean}`closure U \ interior K`. -/
 theorem _root_.IsOpen.closure_sdiff_of_isClosed {U K : Set X} (hU : IsOpen U) (hK : IsClosed K)
     (hKU : K ⊆ U) : closure (U \ K) = closure U \ interior K := by
   have hcodisj : Codisjoint (interior U) (interior Kᶜ) :=
@@ -310,8 +322,8 @@ theorem interior_biUnion_of_isClosed_of_pairwiseDisjoint {s : Finset ι} {K : ι
       ih ht' (hdisj.subset (Finset.coe_subset.mpr (Finset.subset_insert i t))),
       Finset.set_biUnion_insert]
 
-/-- Removing finitely many pairwise-disjoint closed subsets `K i ⊆ U` (`i ∈ s`) from an open set
-`U` gives a set whose closure is `closure U \ ⋃ i ∈ s, interior (K i)`. -/
+/-- Removing finitely many pairwise-disjoint closed subsets $`K i \subseteq U` ($`i \in s`) from an
+open set {lean}`U` gives a set whose closure is {lean}`closure U \ ⋃ i ∈ s, interior (K i)`. -/
 theorem _root_.IsOpen.closure_sdiff_biUnion {U : Set X} (hU : IsOpen U) (s : Finset ι)
     {K : ι → Set X} (hK : ∀ i ∈ s, IsClosed (K i)) (hsub : ∀ i ∈ s, K i ⊆ U)
     (hdisj : (s : Set ι).PairwiseDisjoint K) :
@@ -333,8 +345,8 @@ theorem Dense.mem_of_nonempty_interior_closure_singleton
   obtain ⟨y, hys, hy⟩ := hd.exists_mem_open isOpen_interior hx
   exact hs (specializes_iff_mem_closure.mpr (interior_subset hy)) hys
 
-/-- A dense set `D` occurs frequently in `𝓝[t] x` whenever `t` is open and `𝓝[t] x` is
-nontrivial. -/
+/-- A dense set {lean}`D` occurs frequently in $`\mathcal{N}[t] x` whenever {lean}`t` is open and
+$`\mathcal{N}[t] x` is nontrivial. -/
 theorem Dense.frequently_mem_nhdsWithin {X : Type*} [TopologicalSpace X] {D t : Set X}
     (hD : Dense D) (ht : IsOpen t) {x : X} [h : (𝓝[t] x).NeBot] :
     ∃ᶠ y in 𝓝[t] x, y ∈ D := by
@@ -343,7 +355,7 @@ theorem Dense.frequently_mem_nhdsWithin {X : Type*} [TopologicalSpace X] {D t : 
     (mem_closure_iff_nhdsWithin_neBot.mpr h)
 
 /-- The image of a dense set under a continuous map is dense in the closure of the whole range;
-compare `Continuous.range_subset_closure_image_dense`. -/
+compare {name}`Continuous.range_subset_closure_image_dense`. -/
 theorem Continuous.closure_image_of_dense {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} {s : Set X} (hf : Continuous f) (hs : Dense s) :
     closure (f '' s) = closure (range f) := by

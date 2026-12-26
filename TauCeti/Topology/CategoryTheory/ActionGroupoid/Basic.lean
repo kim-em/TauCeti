@@ -9,40 +9,46 @@ public import TauCeti.CategoryTheory.Category.QuiverTotal
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import Mathlib.Topology.IsLocalHomeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of an action groupoid
 
-For a continuous action of a topological group `G` on `X`, equip the objects and total arrows of
-Mathlib's native `CategoryTheory.ActionCategory G X` with the topologies transported from `X`
-and `G × X`. The arrow coordinates record the label and source, including labels acting
-trivially. Source, target, unit, inversion and composition are continuous with these topologies,
-and both spaces are Hausdorff and second countable when the labels and points are.
+For a continuous action of a topological group $`G` on $`X`, equip the objects and total arrows of
+Mathlib's native {name}`CategoryTheory.ActionCategory` of $`G` and $`X` with the topologies
+transported from $`X` and $`G \times X`. The arrow coordinates record the label and source,
+including labels acting trivially. Source, target, unit, inversion and composition are continuous
+with these topologies, and both spaces are Hausdorff and second countable when the labels and points
+are.
 
-The source-target map is proper precisely when the action is proper. For a discrete group,
-each fixed-label slice is an open bisection: source and target are local homeomorphisms. Thus
-these topologies give the topological action presentations used for finite quotient charts,
-without imposing faithfulness or discarding ineffective isotropy. The basic topology, units,
-composition and source charts are also available for monoid actions. The functor
-`CategoryTheory.ActionCategory.map φ f` induced by a continuous map `f` equivariant along a
-continuous monoid homomorphism `φ` is continuous on total arrows, and jointly continuous in a
-parameter when `f` varies continuously (`TauCeti.ActionGroupoid.continuous_mapTotal_map`,
-`TauCeti.ActionGroupoid.continuous_uncurry_mapTotal_map`).
+The source-target map is proper precisely when the action is proper. For a discrete group, each
+fixed-label slice is an open bisection: source and target are local homeomorphisms. Thus these
+topologies give the topological action presentations used for finite quotient charts, without
+imposing faithfulness or discarding ineffective isotropy. The basic topology, units, composition and
+source charts are also available for monoid actions. The functor
+{name}`CategoryTheory.ActionCategory.map` applied to φ and f induced by a continuous map $`f`
+equivariant along a continuous monoid homomorphism $`\varphi` is continuous on total arrows, and
+jointly continuous in a parameter when $`f` varies continuously
+({forward}`TauCeti.ActionGroupoid.continuous_mapTotal_map`,
+{forward}`TauCeti.ActionGroupoid.continuous_uncurry_mapTotal_map`).
 
-In these coordinates, the functor `CategoryTheory.ActionCategory.map φ f` induced by a map `f`
-equivariant along a homomorphism `φ` acts on total arrows as `Prod.map φ f`
-(`TauCeti.ActionGroupoid.mapTotal_map_eq`), so it is an embedding or an open embedding on total
-arrows when `φ` and `f` both are. In particular, the inclusion
-`CategoryTheory.ActionCategory.restrict U` of the action groupoid on an invariant subset is an
-embedding on total arrows (`TauCeti.ActionGroupoid.isEmbedding_mapTotal_restrict`).
+In these coordinates, the functor {name}`CategoryTheory.ActionCategory.map` applied to φ and f
+induced by a map $`f` equivariant along a homomorphism $`\varphi` acts on total arrows as
+{forward_lean}`Prod.map φ f` ({forward}`TauCeti.ActionGroupoid.mapTotal_map_eq`), so it is an
+embedding or an open embedding on total arrows when $`\varphi` and $`f` both are. In particular, the
+inclusion {name}`CategoryTheory.ActionCategory.restrict` applied to $`U` of the action groupoid on
+an invariant subset is an embedding on total arrows
+({forward}`TauCeti.ActionGroupoid.isEmbedding_mapTotal_restrict`).
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Chapter 1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Chapter 1.
 
-The algebraic identifications are `CategoryTheory.ActionCategory.objEquiv` and
-`CategoryTheory.ActionCategory.totalEquiv`; properness uses Mathlib's `ProperSMul`.
+The algebraic identifications are {name}`CategoryTheory.ActionCategory.objEquiv` and
+{name}`CategoryTheory.ActionCategory.totalEquiv`; properness uses Mathlib's {name}`ProperSMul`.
 -/
 
 public noncomputable section
@@ -58,7 +64,7 @@ section Monoid
 
 variable [Monoid G] [MulAction G X] [TopologicalSpace X]
 
-/-- The object topology of the native action category, transported from `X`. -/
+/-- The object topology of the native action category, transported from {lean}`X`. -/
 instance instTopologicalSpaceObjects : TopologicalSpace (ActionCategory G X) :=
   TopologicalSpace.induced (objEquiv G X).symm inferInstance
 
@@ -76,7 +82,7 @@ theorem objectHomeomorph_apply (x : ActionCategory G X) :
 theorem objectHomeomorph_symm_apply (x : X) :
     (objectHomeomorph G X).symm x = objEquiv G X x := (rfl)
 
-/-- A continuous map into `X` is continuous as a map into the objects of `G ⋉ X`. -/
+/-- A continuous map into {lean}`X` is continuous as a map into the objects of $`G \ltimes X`. -/
 @[fun_prop]
 theorem continuous_objEquiv_comp {Y : Type*} [TopologicalSpace Y] {f : Y → X}
     (hf : Continuous f) : Continuous fun y ↦ objEquiv G X (f y) := by
@@ -233,8 +239,8 @@ theorem isLocalHomeomorph_source :
   IsLocalHomeomorph.mk _ fun f => ⟨sourceChart G X f.hom.hom, rfl, fun _ _ => rfl⟩
 
 variable {G X} in
-/-- Near an arrow `f`, every arrow has the label of `f`, so there its target is the translate of
-its source by that fixed label. -/
+/-- Near an arrow {lean}`f`, every arrow has the label of {lean}`f`, so there its target is the
+translate of its source by that fixed label. -/
 theorem eventually_back_right_eq_smul (f : Quiver.Total (ActionCategory G X)) :
     ∀ᶠ a in 𝓝 f, a.right.back = f.hom.hom • a.left.back := by
   filter_upwards [((isOpen_discrete {f.hom.hom}).preimage (continuous_label G X)).mem_nhds rfl]
@@ -253,8 +259,8 @@ variable {G X} {N Y : Type*} [Monoid G] [Monoid N] [MulAction G X] [MulAction N 
   [TopologicalSpace G] [TopologicalSpace N] [TopologicalSpace X] [TopologicalSpace Y]
   (φ : G →* N) (f : X →ₑ[φ] Y)
 
-/-- In label-source coordinates, the functor induced by a map `f` equivariant along `φ` acts on
-total arrows as the product of `φ` and `f`. -/
+/-- In label-source coordinates, the functor induced by a map {lean}`f` equivariant along {lean}`φ`
+acts on total arrows as the product of {lean}`φ` and {lean}`f`. -/
 theorem mapTotal_map_eq : (map φ f).toPrefunctor.mapTotal =
     (arrowHomeomorph N Y).symm ∘ Prod.map φ f ∘ arrowHomeomorph G X := by
   funext ⟨_, _, g⟩
@@ -285,7 +291,7 @@ variable {M X : Type*} [Monoid M] [MulAction M X] (U : SubMulAction M X)
   [TopologicalSpace M] [TopologicalSpace X]
 
 /-- The inclusion of the action groupoid on an invariant subset is an embedding on total arrows.
-In label-source coordinates it is the product of the identity of `M` and the inclusion of the
+In label-source coordinates it is the product of the identity of {lean}`M` and the inclusion of the
 subset. -/
 theorem isEmbedding_mapTotal_restrict : IsEmbedding (restrict U).toPrefunctor.mapTotal := by
   rw [restrict_eq_map]

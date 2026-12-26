@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Category.TopCat.GlueData.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subfamilies of open gluing data
 
-Reindexing `TopCat.GlueData` selects pieces together with all their overlaps. The induced map
-`reindexMap` from the selected gluing to the original gluing is an open embedding, with image
-the union of the selected pieces. No injectivity of the index map is needed: repeated pieces
-are identified by their full overlaps. In particular, an empty subfamily gives an empty open
-subspace, and a subfamily covering the original gluing gives a homeomorphism.
+Reindexing {name}`TopCat.GlueData` selects pieces together with all their overlaps. The induced map
+{forward (full := TopCat.GlueData.reindexMap)}`reindexMap` from the selected gluing to the original
+gluing is an open embedding, with image the union of the selected pieces. No injectivity of the
+index map is needed: repeated pieces are identified by their full overlaps. In particular, an empty
+subfamily gives an empty open subspace, and a subfamily covering the original gluing gives a
+homeomorphism.
 
-The map `reindexMap` is the glued map `TopCat.GlueData.gluedMap` of the identity maps of the
-selected pieces. The key injectivity argument uses the cocycle theorem
-`TopCat.GlueData.ι_eq_iff_rel`, so identifications through omitted pieces introduce no
-additional identifications.
+The map {forward (full := TopCat.GlueData.reindexMap)}`reindexMap` is the glued map
+{name}`TopCat.GlueData.gluedMap` of the identity maps of the selected pieces. The key injectivity
+argument uses the cocycle theorem {name}`TopCat.GlueData.ι_eq_iff_rel`, so identifications through
+omitted pieces introduce no additional identifications.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 1
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 1
   (restriction of a gluing to a subfamily of charts).
 -/
 

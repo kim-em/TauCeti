@@ -10,26 +10,29 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Module
 
 import TauCeti.Order.Filter.Pi
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic topologies and finite module presentations
 
-For a finite module over an `I`-adic ring, the `I`-adic topology is the natural module
+For a finite module over an $`I`-adic ring, the $`I`-adic topology is the natural module
 topology. Consequently it is the quotient topology from any finite free presentation, with
 the product topology on the source. This description makes the topology independent of the
-chosen generators and allows the general `IsModuleTopology` API to be used for finite adic
-modules. Neither noetherianity nor completeness nor finite generation of `I` is required.
-`IsAdic.isAdic_map_algebraMap` identifies the module topology of a finite algebra with the
+chosen generators and allows the general {name}`IsModuleTopology` API to be used for finite adic
+modules. Neither noetherianity nor completeness nor finite generation of $`I` is required.
+{forward}`IsAdic.isAdic_map_algebraMap` identifies the module topology of a finite algebra with the
 adic topology of the extended ideal.
 
-The argument uses Mathlib's open quotient theorem for natural module topologies and the
-finite-sum description of ideal multiples of a span. It parallels the spanning-lattice
-argument in `TauCeti.RingTheory.Huber.ModuleTopology.Basic`, but applies to arbitrary ideals,
+The argument uses Mathlib's open quotient theorem for natural module topologies and the finite-sum
+description of ideal multiples of a span. It parallels the spanning-lattice argument in
+{module -checked}`TauCeti.RingTheory.Huber.ModuleTopology.Basic`, but applies to arbitrary ideals,
 which need not define Huber rings.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0,
   §§7.2–7.3, especially 7.2.10 and 7.3.5–7.3.6.
 -/
 
@@ -42,8 +45,8 @@ namespace IsAdic
 variable {R M : Type*} [CommRing R] [TopologicalSpace R] {I : Ideal R}
   [AddCommGroup M] [Module R M]
 
-/-- In the natural topology on a finite module over an `I`-adic ring, the submodules
-`I^n M` form a neighbourhood basis of zero. -/
+/-- In the natural topology on a finite module over an {lean}`I`-adic ring, the submodules
+$`I^n M` form a neighbourhood basis of zero. -/
 theorem hasBasis_nhds_zero_pow_smul (hI : IsAdic I)
     [TopologicalSpace M] [IsModuleTopology R M] [Module.Finite R M] :
     (𝓝 (0 : M)).HasBasis (fun _ : ℕ ↦ True)
@@ -61,8 +64,8 @@ theorem hasBasis_nhds_zero_pow_smul (hI : IsAdic I)
   simpa only [Ideal.image_fintypeLinearCombination_pi, hv] using
     hcube.map (Fintype.linearCombination R v)
 
-/-- The module topology on a finite commutative algebra over an `I`-adic ring is adic
-for the extension of `I` to the algebra. -/
+/-- The module topology on a finite commutative algebra over an {lean}`I`-adic ring is adic
+for the extension of {lean}`I` to the algebra. -/
 theorem isAdic_map_algebraMap {A : Type*} [CommRing A] [Algebra R A]
     [TopologicalSpace A] [IsModuleTopology R A] [Module.Finite R A] (hI : IsAdic I) :
     IsAdic (I.map (algebraMap R A)) := by
@@ -75,7 +78,7 @@ theorem isAdic_map_algebraMap {A : Type*} [CommRing A] [Algebra R A]
       (I.map (algebraMap R A)).hasBasis_nhds_zero_adic
 
 /-- The adic topology on a finite module is its natural module topology. Thus the general
-`IsModuleTopology` continuity and quotient-map theorems apply to finite adic modules. -/
+{name}`IsModuleTopology` continuity and quotient-map theorems apply to finite adic modules. -/
 theorem adicModuleTopology_eq_moduleTopology (hI : IsAdic I) [Module.Finite R M] :
     I.adicModuleTopology M = moduleTopology R M := by
   have : IsTopologicalRing R := hI ▸ I.nonarchimedean.toIsTopologicalRing

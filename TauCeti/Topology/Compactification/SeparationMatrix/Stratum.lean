@@ -8,67 +8,72 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TauCeti.Topology.Compactification.SeparationMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strata of the extended separation matrices
 
-An extended separation matrix `D : S → S → EReal` (`TauCeti.IsSeparationMatrix`) splits the
-indices into blocks at finite separations from each other, and orders the blocks: `D i j = ⊤`
-says that the block of `i` is infinitely far ahead of the block of `j`. This file stratifies the
-compact space of extended separation matrices by this ordered partition, recorded as a map
-`b : S → ι` to a linearly ordered type whose fibres are the blocks, ordered by `b`. The stratum
-`TauCeti.separationStratum b` consists of the extended separation matrices with
-`D i j = ⊤ ↔ b j < b i`.
+An extended separation matrix {forward_lean}`(D : S → S → EReal)`
+({name}`TauCeti.IsSeparationMatrix`) splits the indices into blocks at finite separations from each
+other, and orders the blocks: $`D i j = \top` says that the block of $`i` is infinitely far ahead of
+the block of $`j`. This file stratifies the compact space of extended separation matrices by this
+ordered partition, recorded as a map $`b : S \to \iota` to a linearly ordered type whose fibres are
+the blocks, ordered by $`b`. The stratum {forward}`TauCeti.separationStratum` of $`b` consists of
+the extended separation matrices with $`D i j = \top \leftrightarrow b j < b i`.
 
-* **Every matrix lies in a stratum.** For finite `S`, an extended separation matrix lies in the
+* *Every matrix lies in a stratum.* For finite $`S`, an extended separation matrix lies in the
   stratum of the map counting, for each index, the indices it is infinitely far ahead of
-  (`TauCeti.IsSeparationMatrix.mem_separationStratum_ncard`), and two strata are equal or disjoint
-  (`TauCeti.separationStratum_eq_separationStratum_iff`). Renumbering the blocks consecutively, it
-  lies in the stratum of a surjective map to `Fin (k + 1)` for some `k`
-  (`TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`). The stratum of a
-  constant map is the open stratum of the separation matrices themselves
-  (`TauCeti.separationStratum_const`).
-* **Each stratum is a product.** Recording the entries within each block gives a homeomorphism
-  from the stratum of `b` onto the product, over the blocks, of the spaces of families of times on
-  the block modulo a common translation (`TauCeti.separationStratumHomeomorph`). Its inverse
+  ({forward}`TauCeti.IsSeparationMatrix.mem_separationStratum_ncard`), and two strata are equal or
+  disjoint ({forward}`TauCeti.separationStratum_eq_separationStratum_iff`). Renumbering the blocks
+  consecutively, it lies in the stratum of a surjective map to {forward_lean}`Fin (k + 1)` for some
+  $`k` ({forward}`TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`). The stratum
+  of a constant map is the open stratum of the separation matrices themselves
+  ({forward}`TauCeti.separationStratum_const`).
+* *Each stratum is a product.* Recording the entries within each block gives a homeomorphism from
+  the stratum of $`b` onto the product, over the blocks, of the spaces of families of times on the
+  block modulo a common translation ({forward}`TauCeti.separationStratumHomeomorph`). Its inverse
   assembles the separation matrices of the blocks, putting the later blocks infinitely far ahead of
-  the earlier ones (`TauCeti.blockSeparationMatrix`). The family recorded on the fibre of an index
-  `c` is the column of `c`, the separations from `c`
-  (`TauCeti.separationStratumHomeomorph_apply_eq_mk`).
-* **The closure of a stratum.** For finite `S`, the closure of the stratum of `b` consists of the
-  extended separation matrices in which every block of `b` is still infinitely far ahead of the
-  earlier blocks (`TauCeti.closure_separationStratum`): in the limit, the blocks of `b` may only
-  break up further. So the stratum of `b'` lies in the closure of the stratum of `b` exactly when
-  the order of `b'` refines that of `b`
-  (`TauCeti.separationStratum_subset_closure_separationStratum_iff`).
+  the earlier ones ({forward}`TauCeti.blockSeparationMatrix`). The family recorded on the fibre of
+  an index $`c` is the column of $`c`, the separations from $`c`
+  ({forward}`TauCeti.separationStratumHomeomorph_apply_eq_mk`).
+* *The closure of a stratum.* For finite $`S`, the closure of the stratum of $`b` consists of the
+  extended separation matrices in which every block of $`b` is still infinitely far ahead of the
+  earlier blocks ({forward}`TauCeti.closure_separationStratum`): in the limit, the blocks of $`b`
+  may only break up further. So the stratum of $`b'` lies in the closure of the stratum of $`b`
+  exactly when the order of $`b'` refines that of $`b`
+  ({forward}`TauCeti.separationStratum_subset_closure_separationStratum_iff`).
 
-For the compactified spaces of broken trajectories parametrized by time shifts, as for the
-Euclidean quartic (`TauCeti.quarticConnectingOrbitSeparationHomeomorph`), the blocks are the
-coordinates moving together along one piece of a broken trajectory, and a block infinitely far
-ahead of another is traversed first: its coordinates have finished moving before those of the
-other start. A stratum with `k + 1` nonempty blocks has `k` breaks, and it is homeomorphic to the
-product of `k + 1` spaces of families of times modulo translation, one for each piece (an empty
-fibre of `b` contributes a point).
+For the compactified spaces of broken trajectories parametrized by time shifts, as for the Euclidean
+quartic
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Quartic.Compactification")}`TauCeti.quarticConnectingOrbitSeparationHomeomorph`),
+the blocks are the coordinates moving together along one piece of a broken trajectory, and a block
+infinitely far ahead of another is traversed first: its coordinates have finished moving before
+those of the other start. A stratum with $`k + 1` nonempty blocks has $`k` breaks, and it is
+homeomorphic to the product of $`k + 1` spaces of families of times modulo translation, one for each
+piece (an empty fibre of $`b` contributes a point).
 
 ## Main definitions
 
-* `TauCeti.separationStratum b`: the extended separation matrices whose blocks, in order, are the
-  fibres of `b`.
-* `TauCeti.blockSeparationMatrix b E`: the matrix assembled from matrices `E m` on the fibres of
-  `b`, with the later fibres infinitely far ahead of the earlier ones.
-* `TauCeti.separationStratumHomeomorph b`: the stratum of `b` is homeomorphic to the product over
-  the fibres of `b` of the families of times modulo the constants, and
-  `TauCeti.separationStratumRangeHomeomorph b` to the product of the separation matrices of these
-  families.
+* {forward}`TauCeti.separationStratum` of $`b`: the extended separation matrices whose blocks, in
+  order, are the fibres of $`b`.
+* {forward}`TauCeti.blockSeparationMatrix` of $`b` and $`E`: the matrix assembled from matrices
+  $`E(m)` on the fibres of $`b`, with the later fibres infinitely far ahead of the earlier ones.
+* {forward}`TauCeti.separationStratumHomeomorph` of $`b`: the stratum of $`b` is homeomorphic to the
+  product over the fibres of $`b` of the families of times modulo the constants, and
+  {forward}`TauCeti.separationStratumRangeHomeomorph` of $`b` to the product of the separation
+  matrices of these families.
 
 ## Main results
 
-* `TauCeti.IsSeparationMatrix.mem_separationStratum_ncard`: for finite `S`, every extended
+* {forward}`TauCeti.IsSeparationMatrix.mem_separationStratum_ncard`: for finite $`S`, every extended
   separation matrix lies in a stratum.
-* `TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`: for finite nonempty `S`,
-  every extended separation matrix lies in the stratum of a surjective map to `Fin (k + 1)`.
-* `TauCeti.closure_separationStratum`: the closure of a stratum.
-* `TauCeti.separationStratum_subset_closure_separationStratum_iff`: the frontier condition.
+* {forward}`TauCeti.IsSeparationMatrix.exists_surjective_mem_separationStratum`: for finite nonempty
+  $`S`, every extended separation matrix lies in the stratum of a surjective map to
+  {forward_lean}`Fin (k + 1)`.
+* {forward}`TauCeti.closure_separationStratum`: the closure of a stratum.
+* {forward}`TauCeti.separationStratum_subset_closure_separationStratum_iff`: the frontier condition.
 
 ## References
 
@@ -89,9 +94,9 @@ variable {S ι ι' : Type*} [LinearOrder ι] [LinearOrder ι']
 
 /-! ### The strata -/
 
-/-- The **stratum** of the extended separation matrices whose blocks of indices at finite
-separations are the fibres of `b : S → ι`, ordered by `b`: an index `i` is infinitely far ahead of
-`j` exactly when `b j < b i`. -/
+/-- The *stratum* of the extended separation matrices whose blocks of indices at finite separations
+are the fibres of $`b : S \to \iota`, ordered by {lean}`b`: an index $`i` is infinitely far ahead of
+$`j` exactly when $`b(j) < b(i)`. -/
 def separationStratum (b : S → ι) : Set (S → S → EReal) :=
   {D | IsSeparationMatrix D ∧ ∀ i j, D i j = ⊤ ↔ b j < b i}
 
@@ -107,20 +112,20 @@ section Mem
 
 variable {D : S → S → EReal} {b : S → ι}
 
-/-- In the stratum of `b`, an index is infinitely far ahead of exactly the indices of the earlier
-fibres. -/
+/-- In the stratum of {lean}`b`, an index is infinitely far ahead of exactly the indices of the
+earlier fibres. -/
 theorem apply_eq_top_iff_of_mem_separationStratum (hD : D ∈ separationStratum b) {i j : S} :
     D i j = ⊤ ↔ b j < b i :=
   hD.2 i j
 
-/-- In the stratum of `b`, an index is infinitely far behind exactly the indices of the later
+/-- In the stratum of {lean}`b`, an index is infinitely far behind exactly the indices of the later
 fibres. -/
 theorem apply_eq_bot_iff_of_mem_separationStratum (hD : D ∈ separationStratum b) {i j : S} :
     D i j = ⊥ ↔ b i < b j := by
   rw [hD.1.apply_eq_bot_iff, hD.2]
 
-/-- In the stratum of `b`, two indices are at a finite separation exactly when they lie in the same
-fibre. -/
+/-- In the stratum of {lean}`b`, two indices are at a finite separation exactly when they lie in the
+same fibre. -/
 theorem apply_ne_top_and_ne_bot_iff_of_mem_separationStratum (hD : D ∈ separationStratum b)
     {i j : S} : D i j ≠ ⊤ ∧ D i j ≠ ⊥ ↔ b i = b j := by
   rw [ne_eq, hD.2, ne_eq, apply_eq_bot_iff_of_mem_separationStratum hD, not_lt, not_lt,
@@ -133,7 +138,7 @@ namespace IsSeparationMatrix
 variable {D : S → S → EReal} (hD : IsSeparationMatrix D)
 include hD
 
-/-- **For finite `S`, every extended separation matrix lies in a stratum**: that of the map
+/-- *For finite {lean}`S`, every extended separation matrix lies in a stratum*: that of the map
 counting, for each index, the indices it is infinitely far ahead of. -/
 theorem mem_separationStratum_ncard [Finite S] :
     D ∈ separationStratum fun i ↦ {k | D i k = ⊤}.ncard := by
@@ -156,10 +161,10 @@ theorem separationStratum_const (m : ι) :
 
 /-! ### Assembling the blocks -/
 
-/-- The matrix assembled from matrices `E m` on the fibres `{i // b i = m}` of `b : S → ι`: the
-entries within a fibre are those of `E`, and an index of a later fibre is infinitely far ahead of an
-index of an earlier fibre. On separation matrices of the fibres, it is the inverse of the
-homeomorphism `TauCeti.separationStratumRangeHomeomorph b`. -/
+/-- The matrix assembled from matrices $`E(m)` on the fibres $`\{i \mid b(i) = m\}` of
+$`b : S \to \iota`: the entries within a fibre are those of {lean}`E`, and an index of a later fibre
+is infinitely far ahead of an index of an earlier fibre. On separation matrices of the fibres, it is
+the inverse of the homeomorphism {lean}`TauCeti.separationStratumRangeHomeomorph b`. -/
 def blockSeparationMatrix (b : S → ι) (E : ∀ m, {i // b i = m} → {i // b i = m} → EReal) :
     S → S → EReal := fun i j ↦
   if h : b j = b i then E (b i) ⟨i, rfl⟩ ⟨j, h⟩ else if b j < b i then ⊤ else ⊥
@@ -179,7 +184,7 @@ theorem blockSeparationMatrix_apply_of_gt {i j : S} (h : b i < b j) :
     blockSeparationMatrix b E i j = ⊥ := by
   simp [blockSeparationMatrix, h.ne', h.not_gt]
 
-/-- Assembling extended separation matrices on the fibres of `b` gives an extended separation
+/-- Assembling extended separation matrices on the fibres of {lean}`b` gives an extended separation
 matrix. -/
 theorem isSeparationMatrix_blockSeparationMatrix (hE : ∀ m, IsSeparationMatrix (E m)) :
     IsSeparationMatrix (blockSeparationMatrix b E) := by
@@ -216,8 +221,8 @@ theorem isSeparationMatrix_blockSeparationMatrix (hE : ∀ m, IsSeparationMatrix
   · rw [blockSeparationMatrix_apply_of_gt hij, blockSeparationMatrix_apply_of_gt hjk,
       blockSeparationMatrix_apply_of_gt (hij.trans hjk), EReal.bot_add]
 
-/-- Assembling extended separation matrices with no infinite entry on the fibres of `b` gives a
-matrix in the stratum of `b`. -/
+/-- Assembling extended separation matrices with no infinite entry on the fibres of {lean}`b` gives
+a matrix in the stratum of {lean}`b`. -/
 theorem blockSeparationMatrix_mem_separationStratum (hE : ∀ m, IsSeparationMatrix (E m))
     (hfin : ∀ m i j, E m i j ≠ ⊤) : blockSeparationMatrix b E ∈ separationStratum b := by
   refine ⟨isSeparationMatrix_blockSeparationMatrix hE, fun i j ↦ ?_⟩
@@ -226,14 +231,16 @@ theorem blockSeparationMatrix_mem_separationStratum (hE : ∀ m, IsSeparationMat
   · simp [blockSeparationMatrix_apply_of_eq rfl h, hfin, h]
   · simp [blockSeparationMatrix_apply_of_gt h, h.not_gt]
 
-/-- Assembling separation matrices on the fibres of `b` gives a matrix in the stratum of `b`. -/
+/-- Assembling separation matrices on the fibres of {lean}`b` gives a matrix in the stratum of
+{lean}`b`. -/
 theorem blockSeparationMatrix_mem_separationStratum_of_mem_range
     (hE : ∀ m, E m ∈ range separationMatrix) :
     blockSeparationMatrix b E ∈ separationStratum b :=
   blockSeparationMatrix_mem_separationStratum (fun m ↦ (mem_range_separationMatrix_iff.1 (hE m)).1)
     fun m ↦ (mem_range_separationMatrix_iff.1 (hE m)).2
 
-/-- A matrix in the stratum of `b` is assembled from its restrictions to the fibres of `b`. -/
+/-- A matrix in the stratum of {lean}`b` is assembled from its restrictions to the fibres of
+{lean}`b`. -/
 theorem blockSeparationMatrix_restrict {D : S → S → EReal} (hD : D ∈ separationStratum b) :
     blockSeparationMatrix b (fun m (i j : {i // b i = m}) ↦ D i j) = D := by
   funext i j
@@ -242,7 +249,8 @@ theorem blockSeparationMatrix_restrict {D : S → S → EReal} (hD : D ∈ separ
   · rw [blockSeparationMatrix_apply_of_eq rfl h]
   · rw [blockSeparationMatrix_apply_of_gt h, (apply_eq_bot_iff_of_mem_separationStratum hD).2 h]
 
-/-- The restriction of a matrix in the stratum of `b` to a fibre of `b` is a separation matrix. -/
+/-- The restriction of a matrix in the stratum of {lean}`b` to a fibre of {lean}`b` is a separation
+matrix. -/
 theorem restrict_mem_range_separationMatrix {D : S → S → EReal} (hD : D ∈ separationStratum b)
     (m : ι) : (fun i j : {i // b i = m} ↦ D i j) ∈ range separationMatrix :=
   mem_range_separationMatrix_iff.2
@@ -256,7 +264,7 @@ theorem separationStratum_nonempty (b : S → ι) : (separationStratum b).Nonemp
     fun _ ↦ mem_range_self _⟩
 
 /-- Two strata are equal exactly when their maps order the indices in the same way, and they are
-disjoint otherwise (`TauCeti.separationStratum_inter_nonempty_iff`). -/
+disjoint otherwise ({forward}`TauCeti.separationStratum_inter_nonempty_iff`). -/
 theorem separationStratum_eq_separationStratum_iff {b' : S → ι'} :
     separationStratum b = separationStratum b' ↔ ∀ i j, b j < b i ↔ b' j < b' i := by
   refine ⟨fun h i j ↦ ?_, fun h ↦ ?_⟩
@@ -272,8 +280,8 @@ theorem separationStratum_inter_nonempty_iff {b' : S → ι'} :
   rw [separationStratum_eq_separationStratum_iff.2 h, inter_self]
   exact separationStratum_nonempty b'
 
-/-- **Every extended separation matrix lies in the stratum of a surjective map to `Fin (k + 1)`**,
-for finite nonempty `S`: rank its blocks consecutively. -/
+/-- *Every extended separation matrix lies in the stratum of a surjective map to
+{forward_lean}`Fin (k + 1)`*, for finite nonempty {lean}`S`: rank its blocks consecutively. -/
 theorem IsSeparationMatrix.exists_surjective_mem_separationStratum [Finite S] [Nonempty S]
     {D : S → S → EReal} (hD : IsSeparationMatrix D) :
     ∃ (k : ℕ) (b : S → Fin (k + 1)), Function.Surjective b ∧ D ∈ separationStratum b := by
@@ -299,8 +307,8 @@ theorem IsSeparationMatrix.exists_surjective_mem_separationStratum [Finite S] [N
 /-! ### Each stratum is a product -/
 
 variable (b) in
-/-- The stratum of `b` is homeomorphic to the product, over the fibres of `b`, of the separation
-matrices of the families of times on the fibre, by restricting to the fibres. -/
+/-- The stratum of {lean}`b` is homeomorphic to the product, over the fibres of {lean}`b`, of the
+separation matrices of the families of times on the fibre, by restricting to the fibres. -/
 def separationStratumRangeHomeomorph :
     separationStratum b ≃ₜ
       ∀ m, range (separationMatrix : ({i // b i = m} → ℝ) → _ → _ → EReal) where
@@ -336,17 +344,17 @@ theorem coe_separationStratumRangeHomeomorph_symm_apply
   (rfl)
 
 variable (b) in
-/-- **Each stratum is a product.** The stratum of `b` is homeomorphic to the product, over the
-fibres of `b`, of the families of times on the fibre modulo a common translation, with the quotient
-topology. The matrix in the stratum corresponding to the families `τ m` is assembled from their
-separation matrices (`TauCeti.separationStratumHomeomorph_symm_mk`). -/
+/-- *Each stratum is a product.* The stratum of {lean}`b` is homeomorphic to the product, over the
+fibres of {lean}`b`, of the families of times on the fibre modulo a common translation, with the
+quotient topology. The matrix in the stratum corresponding to the families $`\tau m` is assembled
+from their separation matrices ({forward}`TauCeti.separationStratumHomeomorph_symm_mk`). -/
 def separationStratumHomeomorph :
     separationStratum b ≃ₜ ∀ m, ({i // b i = m} → ℝ) ⧸ ℝ ∙ (1 : {i // b i = m} → ℝ) :=
   (separationStratumRangeHomeomorph b).trans
     (Homeomorph.piCongrRight fun _ ↦ separationMatrixHomeomorph.symm)
 
-/-- The family modulo translation recorded on the fibre `m` by
-`TauCeti.separationStratumHomeomorph` is the one whose separation matrix is the restriction of
+/-- The family modulo translation recorded on the fibre {lean}`m` by
+{name}`TauCeti.separationStratumHomeomorph` is the one whose separation matrix is the restriction of
 the matrix to that fibre. -/
 theorem separationStratumHomeomorph_apply (D : separationStratum b) (m : ι) :
     separationStratumHomeomorph b D m = separationMatrixHomeomorph.symm
@@ -360,8 +368,9 @@ theorem separationMatrixHomeomorph_separationStratumHomeomorph_apply (D : separa
       ⟨fun i j : {i // b i = m} ↦ D.val i j, restrict_mem_range_separationMatrix D.property m⟩ := by
   rw [separationStratumHomeomorph_apply, Homeomorph.apply_symm_apply]
 
-/-- In the stratum of `b`, the restriction of a matrix to the fibre of an index `c` is the
-separation matrix of the column of `c`: the entries within a fibre are finite and add up. -/
+/-- In the stratum of {lean}`b`, the restriction of a matrix to the fibre of an index {lean}`c` is
+the separation matrix of the column of {lean}`c`: the entries within a fibre are finite and add up.
+-/
 theorem restrict_eq_separationMatrix_of_mem_separationStratum {D : S → S → EReal}
     (hD : D ∈ separationStratum b) (c : S) :
     (fun i j : {i // b i = b c} ↦ D i j) =
@@ -374,8 +383,8 @@ theorem restrict_eq_separationMatrix_of_mem_separationStratum {D : S → S → E
   rw [hD.1.apply_eq_coe_add hx.symm, hD.1.apply_swap j c]
   simp [separationMatrix_apply, sub_eq_add_neg, ← hx, ← hy]
 
-/-- The family modulo translation recorded by `TauCeti.separationStratumHomeomorph` on the fibre of
-an index `c` is the column of `c`. -/
+/-- The family modulo translation recorded by {name}`TauCeti.separationStratumHomeomorph` on the
+fibre of an index {lean}`c` is the column of {lean}`c`. -/
 theorem separationStratumHomeomorph_apply_eq_mk (D : separationStratum b) (c : S) :
     separationStratumHomeomorph b D (b c) =
       Submodule.Quotient.mk fun i : {i // b i = b c} ↦ (D.val i c).toReal := by
@@ -398,9 +407,9 @@ theorem separationStratumHomeomorph_blockSeparationMatrix (τ : ∀ m, {i // b i
 
 /-! ### The closure of a stratum -/
 
-/-- **The closure of a stratum.** For finite `S`, the closure of the stratum of `b` consists of the
-extended separation matrices in which an index is infinitely far ahead of the indices of the earlier
-fibres of `b`: in the limit, the blocks may only break up further. -/
+/-- *The closure of a stratum.* For finite {lean}`S`, the closure of the stratum of {lean}`b`
+consists of the extended separation matrices in which an index is infinitely far ahead of the
+indices of the earlier fibres of {lean}`b`: in the limit, the blocks may only break up further. -/
 theorem closure_separationStratum [Finite S] (b : S → ι) :
     closure (separationStratum b) = {D | IsSeparationMatrix D ∧ ∀ i j, b j < b i → D i j = ⊤} := by
   refine Subset.antisymm (closure_minimal (fun D hD ↦ ⟨hD.1, fun i j ↦ (hD.2 i j).2⟩) ?_)
@@ -423,9 +432,9 @@ theorem closure_separationStratum [Finite S] (b : S → ι) :
   · simp only [blockSeparationMatrix_apply_of_gt h, hD.apply_eq_bot_iff.2 (htop j i h)]
     exact tendsto_const_nhds
 
-/-- **The frontier condition.** For finite `S`, the stratum of `b'` lies in the closure of the
-stratum of `b` exactly when the order of `b'` refines that of `b`: whenever `b` puts `i` in a later
-fibre than `j`, so does `b'`. -/
+/-- *The frontier condition.* For finite {lean}`S`, the stratum of {lean}`b'` lies in the closure of
+the stratum of {lean}`b` exactly when the order of {lean}`b'` refines that of {lean}`b`: whenever
+{lean}`b` puts $`i` in a later fibre than $`j`, so does {lean}`b'`. -/
 theorem separationStratum_subset_closure_separationStratum_iff [Finite S] {b' : S → ι'} :
     separationStratum b' ⊆ closure (separationStratum b) ↔ ∀ i j, b j < b i → b' j < b' i := by
   rw [closure_separationStratum]

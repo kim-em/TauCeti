@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.RestrictedProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise maps of restricted products
@@ -19,14 +22,15 @@ everywhere-integral subgroup.
 The distinction between eventual and everywhere preservation is essential: the final theorems
 give an explicit family for which the eventual map does not preserve the integral subgroup.
 The construction is the fixed-index specialization of Mathlib's
-`RestrictedProduct.mapAlongMonoidHom`.
+{name}`RestrictedProduct.mapAlongMonoidHom`.
 
-The general statements have additive counterparts, such as `addRestrictedProductMap`.
+The general statements have additive counterparts, such as
+{forward (full := TauCeti.addRestrictedProductMap)}`addRestrictedProductMap`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -200,8 +204,10 @@ theorem mapsTo_integralSubgroup_of_forall {H : ι → Type w} [∀ i, Group (H i
 /-- Eventual preservation of reference subgroups does not imply preservation of the integral
 subgroups: an explicit pair of reference families, agreeing at all but one index, for which the
 identity componentwise map does not send the integral subgroup into the target integral subgroup.
-The witness uses copies of `Multiplicative ℤ` indexed by `ℕ`, with the source reference family
-everywhere `⊤` and the target reference family equal to `⊥` at zero and `⊤` elsewhere. -/
+The witness uses copies of {lean}`Multiplicative ℤ` indexed by $`\mathbb{N}`, with the source
+reference family everywhere {lean}`(⊤ : Subgroup (Multiplicative ℤ))` and the target reference
+family equal to {lean}`(⊥ : Subgroup (Multiplicative ℤ))` at zero and
+{lean}`(⊤ : Subgroup (Multiplicative ℤ))` elsewhere. -/
 theorem exists_not_map_integralSubgroup_le :
     ∃ (U U' : ℕ → Subgroup (Multiplicative ℤ)) (h : ∀ᶠ i in cofinite, U i = U' i),
       ¬ (integralSubgroup U).map
@@ -223,7 +229,7 @@ theorem exists_not_map_integralSubgroup_le :
   simp [U', x] at h0
 
 /-- Eventual preservation of reference subgroups does not imply preservation of the integral
-subgroups; this is the universally quantified form of `exists_not_map_integralSubgroup_le`. -/
+subgroups; this is the universally quantified form of {name}`exists_not_map_integralSubgroup_le`. -/
 theorem not_forall_mapsTo_integralSubgroup :
     ¬ ∀ (U U' : ℕ → Subgroup (Multiplicative ℤ))
         (φ : ∀ _ : ℕ, Multiplicative ℤ →* Multiplicative ℤ)

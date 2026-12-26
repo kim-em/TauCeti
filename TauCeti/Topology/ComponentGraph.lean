@@ -11,55 +11,60 @@ public import TauCeti.Topology.NoetherianSpace.Decomposition
 public import TauCeti.Topology.Sober
 
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component graph of a topological space
 
-The *component graph* `TauCeti.componentGraph X` of a topological space `X` is the simple graph
-whose vertices are the irreducible components of `X`, two distinct components being adjacent
+The _component graph_ {name}`TauCeti.componentGraph` of a topological space $`X` is the simple graph
+whose vertices are the irreducible components of $`X`, two distinct components being adjacent
 when they meet. For a Noetherian space, for instance the underlying space of a Noetherian scheme,
 it is a finite graph. It records how the components of a reducible curve, such as a fibre of a
 fibred surface, are glued together. When there are finitely many components, the graph is
 connected exactly when the space is, and likewise for preconnectedness.
 
-A map `f : X → Y` such that the closure of the image of every irreducible component of `X` is an
-irreducible component of `Y` induces a map `irreducibleComponentsMap f hf` on vertices, compatible
-with identities and with composites when the outer map is continuous. Continuous generalizing
-maps between quasi-sober spaces, such as flat morphisms of schemes
-(`AlgebraicGeometry.Flat.generalizingMap`) and in particular base changes along field extensions,
-have this property
-(`GeneralizingMap.mapsTo_closure_image_irreducibleComponents`). Adjacent components are sent to
-adjacent or equal components, so an injective vertex map preserves adjacency. Even a bijective
-vertex map need not reflect it: the normalization `ℙ¹ ⊔ ℙ¹ → V(xy) ⊆ ℙ²` of two meeting lines is
-a bijection on components, but only the target graph has an edge. For a surjective generalizing
-map into a quasi-sober space, such as the base change of a scheme along a field extension, a
-bijective vertex map is an isomorphism of component graphs
-(`GeneralizingMap.componentGraphIsoOfBijOn`).
+A map $`f : X \to Y` such that the closure of the image of every irreducible component of $`X` is an
+irreducible component of $`Y` induces a map {forward}`TauCeti.irreducibleComponentsMap` applied to
+$`f` and the hypothesis hf on vertices, compatible with identities and with composites when the
+outer map is continuous. Continuous generalizing maps between quasi-sober spaces, such as flat
+morphisms of schemes
+({name (scope := "Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen")}`AlgebraicGeometry.Flat.generalizingMap`)
+and in particular base changes along field extensions, have this property
+({name}`GeneralizingMap.mapsTo_closure_image_irreducibleComponents`). Adjacent components are sent
+to adjacent or equal components, so an injective vertex map preserves adjacency. Even a bijective
+vertex map need not reflect it: the normalization
+$`\mathbb{P}^1 \sqcup \mathbb{P}^1 \to V(xy) \subseteq \mathbb{P}^2` of two meeting lines is a
+bijection on components, but only the target graph has an edge. For a surjective generalizing map
+into a quasi-sober space, such as the base change of a scheme along a field extension, a bijective
+vertex map is an isomorphism of component graphs
+({forward}`GeneralizingMap.componentGraphIsoOfBijOn`).
 
 ## Main declarations
 
-* `TauCeti.componentGraph`: the component graph of a topological space; its vertex type is
+* {forward}`TauCeti.componentGraph`: the component graph of a topological space; its vertex type is
   finite for a Noetherian space.
-* `TauCeti.componentGraph_eq_bot_iff`: it has no edges exactly when the irreducible components
-  are pairwise disjoint.
-* `TauCeti.connected_componentGraph_iff`: with finitely many components, the component graph is
-  connected exactly when the space is.
-* `TauCeti.preconnected_componentGraph_iff`: with finitely many components, the component graph
-  is preconnected exactly when the space is.
-* `Set.MapsTo.irreducibleComponentsMap_eq_or_componentGraph_adj`: adjacent components go to
-  adjacent or equal components under the vertex map `TauCeti.irreducibleComponentsMap` from
-  `TauCeti.Topology.Irreducible`.
-* `Set.MapsTo.componentGraph_adj_irreducibleComponentsMap_of_injective`: an injective vertex map
-  preserves adjacency.
-* `GeneralizingMap.componentGraphIsoOfBijOn`: for a surjective generalizing map into a
+* {forward}`TauCeti.componentGraph_eq_bot_iff`: it has no edges exactly when the irreducible
+  components are pairwise disjoint.
+* {forward}`TauCeti.connected_componentGraph_iff`: with finitely many components, the component
+  graph is connected exactly when the space is.
+* {forward}`TauCeti.preconnected_componentGraph_iff`: with finitely many components, the component
+  graph is preconnected exactly when the space is.
+* {forward}`Set.MapsTo.irreducibleComponentsMap_eq_or_componentGraph_adj`: adjacent components go to
+  adjacent or equal components under the vertex map {name}`TauCeti.irreducibleComponentsMap` from
+  {module}`TauCeti.Topology.Irreducible`.
+* {forward}`Set.MapsTo.componentGraph_adj_irreducibleComponentsMap_of_injective`: an injective
+  vertex map preserves adjacency.
+* {forward}`GeneralizingMap.componentGraphIsoOfBijOn`: for a surjective generalizing map into a
   quasi-sober space, a bijection on components by closure of image is an isomorphism of
   component graphs.
-* `GeneralizingMap.coe_componentGraphIsoOfBijOn_symm_apply`: its inverse sends a component to
-  its preimage.
+* {forward}`GeneralizingMap.coe_componentGraphIsoOfBijOn_symm_apply`: its inverse sends a component
+  to its preimage.
 
 ## References
 
-* S. Schröer, *There is no Enriques surface over the integers*, Annals of Mathematics 197
+* S. Schröer, _There is no Enriques surface over the integers_, Annals of Mathematics 197
   (2023), §1, for the graph of irreducible components and its behaviour under field extension.
 -/
 
@@ -71,7 +76,7 @@ namespace TauCeti
 
 variable (X : Type*) [TopologicalSpace X]
 
-/-- The **component graph** of a topological space: the simple graph on its irreducible
+/-- The *component graph* of a topological space: the simple graph on its irreducible
 components in which two distinct components are adjacent when they meet. -/
 def componentGraph : SimpleGraph (irreducibleComponents X) :=
   SimpleGraph.fromRel fun Z W ↦ ((Z : Set X) ∩ W).Nonempty

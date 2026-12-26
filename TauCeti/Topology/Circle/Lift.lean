@@ -11,35 +11,42 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Topology.Circle.FreeLoop
 
 import TauCeti.Topology.Instances.AddCircle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts of circle maps to the real line
 
-Every circle map `f : S¹ → S¹` lifts through the covering `Circle.exp : ℝ → S¹` to a continuous
-`F : ℝ → ℝ` with `exp (F θ) = f (exp θ)` (`Circle.exists_lift_continuousMap`), since `ℝ` is
-simply connected.
-A full turn of the argument moves any such lift by `2π` times the degree of `f`
-(`Circle.lift_add_two_pi`). Lifts compose, so the degree is multiplicative under composition
-(`ContinuousMap.circleDegree_comp`), and a homeomorphism of the circle has degree `1` or `-1`
-(`Homeomorph.circleDegree_eq_one_or_eq_neg_one`); so the degree is a homomorphism
-`Circle.homeomorphDegree : (S¹ ≃ₜ S¹) →* ℤˣ`. A lift of a homeomorphism of degree `1` is
-strictly increasing (`Circle.strictMono_lift`, transported from
-`AddCircle.strictMono_or_strictAnti_of_lift`), and conversely a circle map with a continuous
-strictly increasing lift that moves by `2π` under a full turn is bijective
-(`Circle.bijective_of_strictMono_lift`, via `AddCircle.homeomorphOfLift`).
+Every circle map $`f : S^1 \to S^1` lifts through the covering {name}`Circle.exp`,
+$`\mathbb{R} \to S^1`, to a continuous $`F : \mathbb{R} \to \mathbb{R}` with
+$`\exp(F(\theta)) = f(\exp \theta)` ({forward}`Circle.exists_lift_continuousMap`), since
+$`\mathbb{R}` is simply connected. A full turn of the argument moves any such lift by
+$`2\pi` times the degree of $`f` ({forward}`Circle.lift_add_two_pi`). Lifts compose,
+so the degree is multiplicative under composition ({forward}`ContinuousMap.circleDegree_comp`),
+and a homeomorphism of the circle has degree $`1` or $`-1`
+({forward}`Homeomorph.circleDegree_eq_one_or_eq_neg_one`); so the degree is a
+group homomorphism {forward}`Circle.homeomorphDegree` from the homeomorphisms of the circle,
+$`S^1 \simeq_t S^1`, to the units $`\mathbb{Z}^\times`. A lift of a homeomorphism of degree $`1`
+is strictly increasing ({forward}`Circle.strictMono_lift`, transported from
+{name}`AddCircle.strictMono_or_strictAnti_of_lift`), and conversely a circle map with a continuous
+strictly increasing lift that moves by $`2\pi` under a full turn is bijective
+({forward}`Circle.bijective_of_strictMono_lift`, via {name}`AddCircle.homeomorphOfLift`).
 
 ## Main results
 
-* `Circle.exists_lift_continuousMap`: circle maps lift through `Circle.exp`.
-* `Circle.lift_add_two_pi`, `Circle.lift_add_int_mul_two_pi`: a lift of `f` moves by
-  `2π · deg f` under a full turn, and by `2π` when `f` has degree `1`
-  (`Circle.lift_add_two_pi_of_circleDegree_eq_one`).
-* `ContinuousMap.circleDegree_comp`: `deg (f ∘ g) = deg f · deg g`.
-* `Homeomorph.circleDegree_eq_one_or_eq_neg_one`: homeomorphisms of the circle have degree `±1`.
-* `Circle.homeomorphDegree`: the degree as a homomorphism `(S¹ ≃ₜ S¹) →* ℤˣ`.
-* `Circle.strictMono_lift`: lifts of homeomorphisms of degree `1` are strictly increasing.
-* `Circle.bijective_of_strictMono_lift`: a circle map with a continuous strictly increasing lift
-  that moves by `2π` under a full turn is bijective.
+* {forward}`Circle.exists_lift_continuousMap`: circle maps lift through {name}`Circle.exp`.
+* {forward}`Circle.lift_add_two_pi`, {forward}`Circle.lift_add_int_mul_two_pi`: a lift of $`f` moves
+  by $`2\pi \cdot \deg f` under a full turn, and by $`2\pi` when $`f` has degree $`1`
+  ({forward}`Circle.lift_add_two_pi_of_circleDegree_eq_one`).
+* {forward}`ContinuousMap.circleDegree_comp`: $`\deg (f \circ g) = \deg f \cdot \deg g`.
+* {forward}`Homeomorph.circleDegree_eq_one_or_eq_neg_one`: homeomorphisms of the circle have degree
+  $`\pm1`.
+* {forward}`Circle.homeomorphDegree`: the degree as a homomorphism from the group of homeomorphisms
+  $`S^1 \to S^1` to $`\mathbb{Z}^\times`.
+* {forward}`Circle.strictMono_lift`: lifts of homeomorphisms of degree $`1` are strictly increasing.
+* {forward}`Circle.bijective_of_strictMono_lift`: a circle map with a continuous strictly increasing
+  lift that moves by $`2\pi` under a full turn is bijective.
 -/
 
 public section
@@ -48,8 +55,8 @@ open Function Real TauCeti
 
 namespace Circle
 
-/-- **Circle maps lift to the real line.** Every continuous `f : S¹ → S¹` has a continuous lift
-`F : ℝ → ℝ` through `Circle.exp`, `exp (F θ) = f (exp θ)`. -/
+/-- *Circle maps lift to the real line.* Every continuous $`f : S^1 \to S^1` has a continuous lift
+$`F : \mathbb{R} \to \mathbb{R}` through {name}`Circle.exp`, $`\exp(F(\theta)) = f(\exp \theta)`. -/
 theorem exists_lift_continuousMap (f : C(Circle, Circle)) :
     ∃ F : ℝ → ℝ, Continuous F ∧ ∀ θ, exp (F θ) = f (exp θ) := by
   obtain ⟨F, ⟨-, hF⟩, -⟩ := isCoveringMap_exp.existsUnique_continuousMap_lifts
@@ -58,8 +65,8 @@ theorem exists_lift_continuousMap (f : C(Circle, Circle)) :
 
 variable {f : C(Circle, Circle)} {F : ℝ → ℝ}
 
-/-- **A full turn moves a lift by the degree.** If `F` lifts the circle map `f` through
-`Circle.exp`, then `F (θ + 2π) = F θ + 2π · deg f`. -/
+/-- *A full turn moves a lift by the degree.* If {lean}`F` lifts the circle map {lean}`f` through
+{name}`Circle.exp`, then $`F (\theta + 2\pi) = F \theta + 2\pi \cdot \deg f`. -/
 theorem lift_add_two_pi (hF : Continuous F) (hFf : ∀ θ, exp (F θ) = f (exp θ)) (θ : ℝ) :
     F (θ + 2 * π) = F θ + f.circleDegree * (2 * π) := by
   -- `F (· + 2π)` is another lift of `f`, so it differs from `F` by a constant number of turns
@@ -73,12 +80,12 @@ theorem lift_add_two_pi (hF : Continuous F) (hFf : ∀ θ, exp (F θ) = f (exp �
   have hmd : (m : ℝ) * (2 * π) = f.circleDegree * (2 * π) := by linarith
   rw [hm θ, hmd]
 
-/-- A lift of `f` moves by `2πn · deg f` under `n` full turns. -/
+/-- A lift of {lean}`f` moves by $`2\pi n \cdot \deg f` under {lean}`n` full turns. -/
 theorem lift_add_int_mul_two_pi (hF : Continuous F) (hFf : ∀ θ, exp (F θ) = f (exp θ)) (θ : ℝ)
     (n : ℤ) : F (θ + n * (2 * π)) = F θ + n * (f.circleDegree * (2 * π)) :=
   AddCircle.lift_add_int_mul (lift_add_two_pi hF hFf) θ n
 
-/-- A lift of a circle map of degree `1` moves by `2π` under a full turn. -/
+/-- A lift of a circle map of degree $`1` moves by $`2\pi` under a full turn. -/
 theorem lift_add_two_pi_of_circleDegree_eq_one (hd : f.circleDegree = 1) (hF : Continuous F)
     (hFf : ∀ θ, exp (F θ) = f (exp θ)) (θ : ℝ) : F (θ + 2 * π) = F θ + 2 * π := by
   rw [lift_add_two_pi hF hFf, hd, Int.cast_one, one_mul]
@@ -89,7 +96,7 @@ namespace ContinuousMap
 
 open Circle
 
-/-- **The degree is multiplicative**: `deg (f ∘ g) = deg f · deg g` for circle maps. -/
+/-- *The degree is multiplicative*: $`\deg (f \circ g) = \deg f \cdot \deg g` for circle maps. -/
 @[simp]
 theorem circleDegree_comp (f g : C(Circle, Circle)) :
     (f.comp g).circleDegree = f.circleDegree * g.circleDegree := by
@@ -110,7 +117,8 @@ theorem circleDegree_comp (f g : C(Circle, Circle)) :
 
 end ContinuousMap
 
-/-- **Homeomorphisms of the circle have degree `±1`**, as `deg f · deg f⁻¹ = deg id = 1`. -/
+/-- *Homeomorphisms of the circle have degree $`\pm1`*, as
+$`\deg f \cdot \deg f^{-1} = \deg id = 1`. -/
 theorem Homeomorph.circleDegree_eq_one_or_eq_neg_one (f : Circle ≃ₜ Circle) :
     f.toContinuousMap.circleDegree = 1 ∨ f.toContinuousMap.circleDegree = -1 := by
   have h : f.toContinuousMap.comp f.symm.toContinuousMap = ContinuousMap.id Circle :=
@@ -121,8 +129,9 @@ theorem Homeomorph.circleDegree_eq_one_or_eq_neg_one (f : Circle ≃ₜ Circle) 
 
 namespace Circle
 
-/-- The **degree of a homeomorphism** of the circle, as a homomorphism to the units `{±1}` of `ℤ`
-(`Homeomorph.circleDegree_eq_one_or_eq_neg_one`, `ContinuousMap.circleDegree_comp`). -/
+/-- The *degree of a homeomorphism* of the circle, as a homomorphism to the units $`\{\pm 1\}` of
+$`\mathbb{Z}` ({name}`Homeomorph.circleDegree_eq_one_or_eq_neg_one`,
+{name}`ContinuousMap.circleDegree_comp`). -/
 noncomputable def homeomorphDegree : (Circle ≃ₜ Circle) →* ℤˣ where
   toFun f := (Int.isUnit_iff.2 (Homeomorph.circleDegree_eq_one_or_eq_neg_one f)).unit
   map_one' := Units.ext <| by
@@ -141,9 +150,9 @@ theorem coe_homeomorphDegree (f : Circle ≃ₜ Circle) :
   IsUnit.unit_spec _
 
 open AddCircle in
-/-- **Lifts of degree-one homeomorphisms of the circle are strictly increasing.** This is
-`AddCircle.strictMono_or_strictAnti_of_lift`, transported along `AddCircle.homeomorphCircle'`;
-its orientation-reversing case is excluded by the degree. -/
+/-- *Lifts of degree-one homeomorphisms of the circle are strictly increasing.* This is
+{name}`AddCircle.strictMono_or_strictAnti_of_lift`, transported along
+{name}`AddCircle.homeomorphCircle'`; its orientation-reversing case is excluded by the degree. -/
 theorem strictMono_lift {f : Circle ≃ₜ Circle} (hd : f.toContinuousMap.circleDegree = 1)
     {F : ℝ → ℝ} (hF : Continuous F) (hFf : ∀ θ, exp (F θ) = f (exp θ)) : StrictMono F := by
   have : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
@@ -159,10 +168,10 @@ theorem strictMono_lift {f : Circle ≃ₜ Circle} (hd : f.toContinuousMap.circl
   linarith [pi_pos]
 
 open AddCircle in
-/-- **A circle map with a strictly increasing lift of degree one is bijective.** If `G` is a
-continuous strictly increasing lift of `g` through `Circle.exp` with `G (θ + 2π) = G θ + 2π`, then
-`g` is bijective. Transport the bijectivity of `AddCircle.homeomorphOfLift` along
-`AddCircle.homeomorphCircle'`. -/
+/-- *A circle map with a strictly increasing lift of degree one is bijective.* If {lean}`G` is a
+continuous strictly increasing lift of {lean}`g` through {name}`Circle.exp` with
+$`G (\theta + 2\pi) = G \theta + 2\pi`, then {lean}`g` is bijective. Transport the bijectivity of
+{name}`AddCircle.homeomorphOfLift` along {name}`AddCircle.homeomorphCircle'`. -/
 theorem bijective_of_strictMono_lift {g : Circle → Circle} {G : ℝ → ℝ} (hG : StrictMono G)
     (hGc : Continuous G) (hper : ∀ θ, G (θ + 2 * π) = G θ + 2 * π)
     (hGg : ∀ θ, exp (G θ) = g (exp θ)) : Bijective g := by

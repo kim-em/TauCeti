@@ -16,48 +16,52 @@ import Mathlib.Topology.MetricSpace.CantorScheme
 import TauCeti.Topology.Constructions.Pi
 import TauCeti.Topology.MetricSpace.Perfect
 import TauCeti.Topology.MetricSpace.PiNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mycielski's theorem
 
-**Mycielski's theorem**: let `X` be a nonempty perfect completely metrizable space (for example
-a nonempty perfect Polish space), and for every `n` let `R n` be a meagre set of `k n`-tuples of
-points of `X`. Then there is a continuous injection `f` of Cantor space `ℕ → Bool` into `X` that
-avoids every `R n` on injective tuples: whenever `a : Fin (k n) → (ℕ → Bool)` is injective, the
-tuple `f ∘ a` is not in `R n`.
+*Mycielski's theorem*: let $`X` be a nonempty perfect completely metrizable space (for example a
+nonempty perfect Polish space), and for every $`n` let $`R(n)` be a meagre set of $`k(n)`-tuples of
+points of $`X`. Then there is a continuous injection $`f` of Cantor space {lean}`ℕ → Bool` into $`X`
+that avoids every $`R(n)` on injective tuples: whenever
+$`a \colon \operatorname{Fin}(k(n)) \to (\mathbb{N} \to \operatorname{Bool})` is injective, the
+tuple $`f \circ a` is not in $`R(n)`.
 
-The binary case says that a meagre subset of `X × X` misses every pair `(f x, f y)` with `x ≠ y`.
-For the graph of an equivalence relation this produces a Cantor antichain: a meagre equivalence
-relation on a nonempty perfect completely metrizable space has a continuous injection of Cantor
-space whose distinct points are inequivalent. This is the last step of the category proof of
+The binary case says that a meagre subset of $`X \times X` misses every pair $`(f(x), f(y))` with
+$`x \ne y`. For the graph of an equivalence relation this produces a Cantor antichain: a meagre
+equivalence relation on a nonempty perfect completely metrizable space has a continuous injection of
+Cantor space whose distinct points are inequivalent. This is the last step of the category proof of
 Silver's theorem, where the pulled-back equivalence relation on Cantor space is shown to be meagre
 by the Kuratowski–Ulam theorem.
 
-The proof builds a scheme of nonempty open sets indexed by finite binary words, level by level.
-Each set contains the closures of its two children, which are disjoint and have diameter at most
-`1 / (j + 1)` at level `j + 1` (`IsOpen.exists_disjoint_closure_subset`). After splitting, the
-sets of the new level are shrunk so that, for every injective tuple of distinct sets of the
-level, their product lies in finitely many of the dense open sets whose intersection misses `R n`
-(`TauCeti.exists_forall_univ_pi_subset`). Two distinct branches of Cantor space pass through
-distinct sets from their first difference on (`PiNat.eventually_injective_res`), so the induced
-map sends an injective tuple into every one of these dense open sets, hence outside `R n`.
-Avoidance holds only in the limit: a dense meagre set meets every product of nonempty open sets,
-so no finite stage avoids it.
+The proof builds a scheme of nonempty open sets indexed by finite binary words, level by level. Each
+set contains the closures of its two children, which are disjoint and have diameter at most
+$`1 / (j + 1)` at level $`j + 1` ({name}`IsOpen.exists_disjoint_closure_subset`). After splitting,
+the sets of the new level are shrunk so that, for every injective tuple of distinct sets of the
+level, their product lies in finitely many of the dense open sets whose intersection misses $`R(n)`
+({name}`TauCeti.exists_forall_univ_pi_subset`). Two distinct branches of Cantor space pass through
+distinct sets from their first difference on ({name}`PiNat.eventually_injective_res`), so the
+induced map sends an injective tuple into every one of these dense open sets, hence outside $`R(n)`.
+Avoidance holds only in the limit: a dense meagre set meets every product of nonempty open sets, so
+no finite stage avoids it.
 
 ## Main results
 
-* `TauCeti.mycielski`: Mycielski's theorem.
-* `TauCeti.mycielski_prod`: the binary case, for one meagre subset of `X × X`.
-* `Setoid.hasCantorAntichainOn_univ_of_isMeagre`: a meagre equivalence relation has a Cantor
-  antichain.
+* {forward}`TauCeti.mycielski`: Mycielski's theorem.
+* {forward}`TauCeti.mycielski_prod`: the binary case, for one meagre subset of $`X \times X`.
+* {forward}`Setoid.hasCantorAntichainOn_univ_of_isMeagre`: a meagre equivalence relation has a
+  Cantor antichain.
 
 ## References
 
-* J. Mycielski, *Independent sets in topological algebras*, Fund. Math. 55 (1964), 139–147.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* J. Mycielski, _Independent sets in topological algebras_, Fund. Math. 55 (1964), 139–147.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 19.1.
-* The scheme is assembled with Mathlib's `CantorScheme.inducedMap`, as in Mathlib's proof of
-  `Perfect.exists_nat_bool_injection`.
+* The scheme is assembled with Mathlib's {name}`CantorScheme.inducedMap`, as in Mathlib's proof of
+  {name}`Perfect.exists_nat_bool_injection`.
 -/
 
 public section
@@ -71,10 +75,10 @@ section Mycielski
 
 variable {X : Type*}
 
-/-- One level of the Mycielski scheme. The nonempty open sets `S l` of level `j` (words `l` of
-length `j`) are split into disjoint children of diameter at most `1 / (j + 1)` with closures in
-their parents, and then shrunk so that the products of distinct children along injective tuples
-lie in the dense open sets `D n m` with `n, m ≤ j`. -/
+/-- One level of the Mycielski scheme. The nonempty open sets $`S(l)` of level {lean}`j` (words $`l`
+of length {lean}`j`) are split into disjoint children of diameter at most $`1 / (j + 1)` with
+closures in their parents, and then shrunk so that the products of distinct children along injective
+tuples lie in the dense open sets $`D(n, m)` with $`n, m \le j`. -/
 private theorem mycielski_step [EMetricSpace X] [PerfectSpace X] {k : ℕ → ℕ}
     {D : ∀ n, ℕ → Set (Fin (k n) → X)} (hDo : ∀ n m, IsOpen (D n m))
     (hDd : ∀ n m, Dense (D n m)) (j : ℕ) {S : List Bool → Set X}
@@ -114,10 +118,10 @@ private theorem mycielski_step [EMetricSpace X] [PerfectSpace X] {k : ℕ → �
     fun i i' hii' => ht (congrArg Subtype.val hii')
   simpa [hS' _ (htl _)] using h
 
-/-- The Mycielski scheme. In a nonempty perfect metric space, given dense open sets `D n m`, there
-is a scheme of nonempty open sets indexed by binary words, each containing the closures of its
-two disjoint children, with vanishing diameter, such that at every level `j` the products of
-distinct sets of the level along injective tuples lie in `D n m` for `n, m < j`. -/
+/-- The Mycielski scheme. In a nonempty perfect metric space, given dense open sets $`D(n, m)`,
+there is a scheme of nonempty open sets indexed by binary words, each containing the closures of its
+two disjoint children, with vanishing diameter, such that at every level $`j` the products of
+distinct sets of the level along injective tuples lie in $`D(n, m)` for $`n, m < j`. -/
 private theorem exists_mycielski_scheme [MetricSpace X] [PerfectSpace X] [Nonempty X]
     {k : ℕ → ℕ} {D : ∀ n, ℕ → Set (Fin (k n) → X)} (hDo : ∀ n m, IsOpen (D n m))
     (hDd : ∀ n m, Dense (D n m)) :
@@ -159,10 +163,11 @@ private theorem exists_mycielski_scheme [MetricSpace X] [PerfectSpace X] [Nonemp
     have h := hnextD j (lvl j) (hgood j).1 (hgood j).2 n (by omega) m (by omega) t ht htl
     simpa [A, htl, hlvl] using h
 
-/-- **Mycielski's theorem.** Let `X` be a nonempty perfect completely metrizable space, for
-example a nonempty perfect Polish space, and let `R n` be a meagre set of `k n`-tuples of points
-of `X` for each `n`. There is a continuous injection `f` of Cantor space into `X` such that for
-every `n` and every injective tuple `a` of `k n` points of Cantor space, `f ∘ a ∉ R n`. -/
+/-- *Mycielski's theorem.* Let {lean}`X` be a nonempty perfect completely metrizable space, for
+example a nonempty perfect Polish space, and let $`R(n)` be a meagre set of $`k(n)`-tuples of points
+of {lean}`X` for each $`n`. There is a continuous injection $`f` of Cantor space into {lean}`X` such
+that for every $`n` and every injective tuple $`a` of $`k(n)` points of Cantor space,
+$`f \circ a \notin R n`. -/
 theorem mycielski [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X]
     [PerfectSpace X] [Nonempty X] (k : ℕ → ℕ) (R : ∀ n, Set (Fin (k n) → X))
     (hR : ∀ n, IsMeagre (R n)) :
@@ -202,9 +207,9 @@ theorem mycielski [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableS
   exact hAD n m j hjn hjm _ hj (fun i => PiNat.res_length _ _) fun i _ =>
     map_mem ⟨a i, hdom (a i)⟩ j
 
-/-- **Mycielski's theorem, binary case.** A meagre subset `M` of `X × X`, for a nonempty perfect
-completely metrizable space `X`, misses every pair `(f x, f y)` with `x ≠ y` for some continuous
-injection `f` of Cantor space into `X`. -/
+/-- *Mycielski's theorem, binary case.* A meagre subset {lean}`M` of $`X \times X`, for a nonempty
+perfect completely metrizable space {lean}`X`, misses every pair $`(f(x), f(y))` with $`x \ne y` for
+some continuous injection $`f` of Cantor space into {lean}`X`. -/
 theorem mycielski_prod [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X]
     [PerfectSpace X] [Nonempty X] {M : Set (X × X)} (hM : IsMeagre M) :
     ∃ f : (ℕ → Bool) → X, Continuous f ∧ Injective f ∧ ∀ x y, x ≠ y → (f x, f y) ∉ M := by
@@ -219,9 +224,10 @@ end Mycielski
 
 end TauCeti
 
-/-- **A meagre equivalence relation has a Cantor antichain.** If the graph of an equivalence
-relation `E` on a nonempty completely metrizable space is meagre in `X × X`, there is a
-continuous map of Cantor space into `X` whose distinct points have `E`-inequivalent images. -/
+/-- *A meagre equivalence relation has a Cantor antichain.* If the graph of an equivalence relation
+{lean}`E` on a nonempty completely metrizable space is meagre in $`X \times X`, there is a
+continuous map of Cantor space into {lean}`X` whose distinct points have {lean}`E`-inequivalent
+images. -/
 theorem Setoid.hasCantorAntichainOn_univ_of_isMeagre {X : Type*} [TopologicalSpace X]
     [TopologicalSpace.IsCompletelyMetrizableSpace X] [Nonempty X]
     (E : Setoid X) (hE : IsMeagre {p : X × X | E p.1 p.2}) : E.HasCantorAntichainOn univ := by

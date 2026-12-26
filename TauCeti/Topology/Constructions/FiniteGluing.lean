@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 public import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients gluing only finitely many points
 
-Let `s` be an equivalence relation on a topological space `X` which identifies only points of a
-finite set `t`: whenever `s x y` holds with `x ≠ y`, the point `x` lies in `t`. The quotient
-`Quotient s` glues finitely many finite sets of points of `X` together and leaves the rest of `X`
-untouched.
+Let $`s` be an equivalence relation on a topological space $`X` which identifies only points of a
+finite set $`t`: whenever $`s(x, y)` holds with $`x \ne y`, the point $`x` lies in $`t`. The
+quotient {forward_lean}`Quotient s` glues finitely many finite sets of points of $`X` together and
+leaves the rest of $`X` untouched.
 
 The basic example is the topological carrier of a nodal curve: it is the quotient of the
-normalization by the relation identifying each node flag with its partner. If `σ` is the
+normalization by the relation identifying each node flag with its partner. If $`\sigma` is the
 involution of the normalization exchanging paired flags and fixing every other point, this is the
-relation `Equiv.Perm.SameCycle.setoid σ`, and `t` is the finite set of points moved by `σ`
-(`Equiv.Perm.SameCycle.eq_of_left` supplies the hypothesis below). The results of this file say
-that this quotient is a reasonable space: it is Hausdorff when the normalization is, and away from
-the glued points it is an open copy of the complement of the flags.
+relation the same-cycle setoid of $`\sigma`, and $`t` is the finite set of points moved by $`\sigma`
+({name (scope := "Mathlib.GroupTheory.Perm.Cycle.Basic")}`Equiv.Perm.SameCycle.eq_of_left` supplies
+the hypothesis below). The results of this file say that this quotient is a reasonable space: it is
+Hausdorff when the normalization is, and away from the glued points it is an open copy of the
+complement of the flags.
 
 ## Main results
 
-* `Setoid.isClosed_setOf_rel`: the relation is a closed subset of `X × X` when `X` is Hausdorff.
-* `Setoid.isClosedMap_quotient_mk`: the quotient map is closed when `X` is T₁.
-* `Setoid.t2Space_quotient`: the quotient is Hausdorff when `X` is.
-* `Setoid.isOpenEmbedding_domRestrict_quotient_mk`: the quotient map restricted to the complement of
-  `t` is an open embedding when `X` is T₁; `Setoid.image_quotient_mk_compl` from
-  `TauCeti.Topology.Constructions.Basic` identifies its image with the complement of the image of
-  `t`. This specializes `Setoid.isOpenEmbedding_domRestrict_quotient_mk_of_isOpen` from the same
-  file.
+* {forward}`Setoid.isClosed_setOf_rel`: the relation is a closed subset of $`X \times X` when $`X`
+  is Hausdorff.
+* {forward}`Setoid.isClosedMap_quotient_mk`: the quotient map is closed when $`X` is T₁.
+* {forward}`Setoid.t2Space_quotient`: the quotient is Hausdorff when $`X` is.
+* {forward}`Setoid.isOpenEmbedding_domRestrict_quotient_mk`: the quotient map restricted to the
+  complement of $`t` is an open embedding when $`X` is T₁; {name}`Setoid.image_quotient_mk_compl`
+  from {module}`TauCeti.Topology.Constructions.Basic` identifies its image with the complement of
+  the image of $`t`. This specializes
+  {name}`Setoid.isOpenEmbedding_domRestrict_quotient_mk_of_isOpen` from the same file.
 
-Compactness of the quotient of a compact space is Mathlib's `Quotient.compactSpace`.
+Compactness of the quotient of a compact space is Mathlib's {name}`Quotient.compactSpace`.
 -/
 
 public section
@@ -46,12 +51,13 @@ namespace Setoid
 
 variable {X : Type*} (s : Setoid X) {t : Set X}
 
-/-- A point glued to a different point lies in `t`, whichever side of the relation it is on. -/
+/-- A point glued to a different point lies in {lean}`t`, whichever side of the relation it is on.
+-/
 private theorem mem_of_rel_of_ne' (hst : ∀ ⦃x y⦄, s x y → x ≠ y → x ∈ t) {x y : X}
     (hxy : s x y) (hne : x ≠ y) : y ∈ t :=
   hst (s.symm hxy) hne.symm
 
-/-- The equivalence class of `x` lies in `insert x t`. -/
+/-- The equivalence class of {lean}`x` lies in {lean}`insert x t`. -/
 private theorem setOf_rel_subset_insert (hst : ∀ ⦃x y⦄, s x y → x ≠ y → x ∈ t) (x : X) :
     {y | s x y} ⊆ insert x t := by
   intro y hxy
@@ -59,8 +65,8 @@ private theorem setOf_rel_subset_insert (hst : ∀ ⦃x y⦄, s x y → x ≠ y 
   · exact Or.inl hne.symm
   · exact Or.inr (mem_of_rel_of_ne' s hst hxy hne)
 
-/-- If `A ⊆ U` is closed under `s`, then removing from `U` the points of `t` outside `A` leaves a
-set closed under `s`. -/
+/-- If $`A \subseteq U` is closed under {lean}`s`, then removing from {lean}`U` the points of
+{lean}`t` outside {lean}`A` leaves a set closed under {lean}`s`. -/
 private theorem mem_diff_of_rel (hst : ∀ ⦃x y⦄, s x y → x ≠ y → x ∈ t) {A U : Set X}
     (hA : ∀ ⦃a b⦄, a ∈ A → s a b → b ∈ A) (hAU : A ⊆ U) ⦃x y : X⦄ (hx : x ∈ U \ (t \ A))
     (hxy : s x y) : y ∈ U \ (t \ A) := by
@@ -136,8 +142,8 @@ theorem t2Space_quotient [T2Space X] : T2Space (Quotient s) := by
   have hvU := mem_diff_of_rel s hst hA hAU hu (s.symm (Quotient.exact huv))
   exact disjoint_left.1 hUV hvU.1 hv.1
 
-/-- If an equivalence relation on a T₁ space identifies only points of a finite set `t`, then the
-quotient map restricted to the complement of `t` is an open embedding. -/
+/-- If an equivalence relation on a T₁ space identifies only points of a finite set {lean}`t`, then
+the quotient map restricted to the complement of {lean}`t` is an open embedding. -/
 theorem isOpenEmbedding_domRestrict_quotient_mk [T1Space X] :
     IsOpenEmbedding (tᶜ.domRestrict (Quotient.mk s)) :=
   -- Points outside `t` are related only to themselves.

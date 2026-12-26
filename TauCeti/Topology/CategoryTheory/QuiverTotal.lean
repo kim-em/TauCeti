@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Topology.ContinuousOn
 public import TauCeti.CategoryTheory.Category.QuiverTotal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of composition of total arrows
 
-Let `C` be a category whose total arrows `Quiver.Total C` carry a topology, as for a topological
-groupoid, and suppose composition `Quiver.Total.comp` is continuous on the subspace of composable
-pairs. If two continuous local sections of the source compose at a point to an arrow in an open
-set, then they compose into that open set at every nearby point
-(`TauCeti.eventually_comp_mem`). This is how local bisections of an étale groupoid are seen to
-compose like the arrows they pass through.
+Let $`C` be a category whose total arrows {name}`Quiver.Total` of $`C` carry a topology, as for a
+topological groupoid, and suppose composition {name}`Quiver.Total.comp` is continuous on the
+subspace of composable pairs. If two continuous local sections of the source compose at a point to
+an arrow in an open set, then they compose into that open set at every nearby point
+({forward}`TauCeti.eventually_comp_mem`). This is how local bisections of an étale groupoid are seen
+to compose like the arrows they pass through.
 -/
 
 public section
@@ -27,9 +30,10 @@ namespace TauCeti
 
 variable {C : Type*} [Category C] [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)]
 
-/-- If composition of total arrows is continuous and two local sections `σ` and `τ` of the source
-compose at `x` to an arrow in an open set `O`, then they compose into `O` at every source near
-`x`. Here `σ y` is followed by `τ` at its target. -/
+/-- If composition of total arrows is continuous and two local sections {lean}`σ` and {lean}`τ` of
+the source compose at {lean}`x` to an arrow in an open set {lean}`O`, then they compose into
+{lean}`O` at every source near {lean}`x`. Here $`\sigma y` is followed by {lean}`τ` at its target.
+-/
 theorem eventually_comp_mem
     (hc : Continuous fun p : {p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left} ↦
       p.val.1.comp p.val.2 p.property)

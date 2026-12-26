@@ -11,6 +11,8 @@ public import TauCeti.Topology.Category.LightProfinite.Cartesian
 
 import TauCeti.Topology.Compactification.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # A universe-lifted convergent sequence
 
@@ -39,7 +41,7 @@ noncomputable def liftedSequence : LightProfinite.{u} :=
 /-- The underlying one-point compactification of the lifted sequence. -/
 noncomputable def liftedSequenceEquiv : liftedSequence.{u} ≃ₜ OnePoint ℕ := Homeomorph.ulift
 
-/-- The finite point of the convergent sequence indexed by `n`. -/
+/-- The finite point of the convergent sequence indexed by {lean}`n`. -/
 noncomputable def sequencePoint (n : ℕ) : liftedSequence.{u} := ULift.up (n : OnePoint ℕ)
 
 /-- The limit point of the convergent sequence. -/
@@ -137,7 +139,7 @@ section SequenceHead
 
 open MonoidalCategory CartesianMonoidalCategory
 
-/-- The first point of the convergent sequence, as a family over `X`. -/
+/-- The first point of the convergent sequence, as a family over {lean}`X`. -/
 noncomputable def sequenceHead (X : LightProfinite.{u}) : X ⟶ liftedSequence ⊗ X :=
   lift (CompHausLike.const X (sequencePoint.{u} 0)) (𝟙 X)
 

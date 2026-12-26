@@ -14,45 +14,50 @@ public import TauCeti.Topology.Maps.Proper.Basic
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 
 import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full restrictions of topological groupoids
 
-Let `C` be a category whose objects and total arrows `Quiver.Total C` carry topologies, as for a
-topological groupoid, and let `P` be a property of objects. The full subcategory
-`P.FullSubcategory` is the full restriction `C|U` to the set `U` of objects satisfying `P`: it
-keeps every arrow of `C` between objects of `U`. Its objects get the subspace topology of `U`,
-and its total arrows the subspace topology of the arrows with both endpoints in `U`.
+Let $`C` be a category whose objects and total arrows ({name}`Quiver.Total` of $`C`) carry
+topologies, as for a topological groupoid, and let $`P` be a property of objects. The full
+subcategory {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` is the full restriction
+$`C|U` to the set $`U` of objects satisfying $`P`: it keeps every arrow of $`C` between objects
+of $`U`. Its objects get the subspace topology of $`U`, and its total arrows the subspace
+topology of the arrows with both endpoints in $`U`.
 
 The hypotheses of a Hausdorff proper étale presentation pass to these restrictions:
 
 * the total arrows remain Hausdorff and second countable, and continuity of source, target, units,
   composition and inversion is inherited;
-* the source-target map stays proper for every `P`
-  (`TauCeti.isProperMap_source_target_fullSubcategory`), since its restriction is the pullback of
-  the original map along the embedding `U × U → C × C`;
-* when `U` is open, source and target remain local homeomorphisms
-  (`TauCeti.isLocalHomeomorph_source_fullSubcategory`,
-  `TauCeti.isLocalHomeomorph_target_fullSubcategory`), because the restricted total arrows form an
-  open subspace of the original ones (`TauCeti.isOpenEmbedding_total_fullSubcategory`);
-* when `U` is saturated in a groupoid, that is `P` is closed under isomorphisms, source and target
-  remain local homeomorphisms without any openness of `U`
-  (`TauCeti.isLocalHomeomorph_source_fullSubcategory_of_isClosedUnderIsomorphisms`,
-  `TauCeti.isLocalHomeomorph_target_fullSubcategory_of_isClosedUnderIsomorphisms`), because the
-  restricted arrows are then the full preimage of `U` under source, or under target.
+* the source-target map stays proper for every $`P`
+  ({forward}`TauCeti.isProperMap_source_target_fullSubcategory`), since its restriction is the
+  pullback of the original map along the embedding $`U \times U \to C \times C`;
+* when $`U` is open, source and target remain local homeomorphisms
+  ({forward}`TauCeti.isLocalHomeomorph_source_fullSubcategory`,
+  {forward}`TauCeti.isLocalHomeomorph_target_fullSubcategory`), because the restricted total arrows
+  form an open subspace of the original ones
+  ({forward}`TauCeti.isOpenEmbedding_total_fullSubcategory`);
+* when $`U` is saturated in a groupoid, that is $`P` is closed under isomorphisms, source and target
+  remain local homeomorphisms without any openness of $`U`
+  ({forward}`TauCeti.isLocalHomeomorph_source_fullSubcategory_of_isClosedUnderIsomorphisms`,
+  {forward}`TauCeti.isLocalHomeomorph_target_fullSubcategory_of_isClosedUnderIsomorphisms`), because
+  the restricted arrows are then the full preimage of $`U` under source, or under target.
 
 So a closed saturated restriction, such as the corner domain cut out by finitely many continuous
 arrow-invariant inequalities, is again a Hausdorff proper étale presentation, with closed
-subspaces of objects and arrows (`TauCeti.isClosedEmbedding_obj_fullSubcategory`,
-`TauCeti.isClosedEmbedding_total_fullSubcategory`).
+subspaces of objects and arrows ({forward}`TauCeti.isClosedEmbedding_obj_fullSubcategory`,
+{forward}`TauCeti.isClosedEmbedding_total_fullSubcategory`).
 
-The open case needs no saturation of `U`. All isotropy arrows at objects of `U` are kept,
+The open case needs no saturation of $`U`. All isotropy arrows at objects of $`U` are kept,
 including those acting trivially, so the restriction does not discard ineffective isotropy.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section
@@ -64,7 +69,7 @@ namespace TauCeti
 variable {C : Type*} [Category C] {P : ObjectProperty C}
 
 /-- The total arrows of a full subcategory are exactly the ambient total arrows with both
-endpoints satisfying `P`. -/
+endpoints satisfying {lean}`P`. -/
 theorem range_total_fullSubcategory :
     range (fun a : Quiver.Total P.FullSubcategory ↦
       (⟨a.left.obj, a.right.obj, a.hom.hom⟩ : Quiver.Total C)) =
@@ -76,7 +81,7 @@ theorem range_total_fullSubcategory :
   exact ⟨a.left.property, a.right.property⟩
 
 /-- For a property closed under isomorphisms of a groupoid, the total arrows of the full
-subcategory are exactly the ambient arrows whose source satisfies `P`. -/
+subcategory are exactly the ambient arrows whose source satisfies {lean}`P`. -/
 theorem range_total_fullSubcategory_eq_preimage_left [IsGroupoid C]
     [P.IsClosedUnderIsomorphisms] :
     range (fun a : Quiver.Total P.FullSubcategory ↦
@@ -87,7 +92,7 @@ theorem range_total_fullSubcategory_eq_preimage_left [IsGroupoid C]
   exact ⟨And.left, fun h ↦ ⟨h, P.prop_of_isIso a.hom h⟩⟩
 
 /-- For a property closed under isomorphisms of a groupoid, the total arrows of the full
-subcategory are exactly the ambient arrows whose target satisfies `P`. -/
+subcategory are exactly the ambient arrows whose target satisfies {lean}`P`. -/
 theorem range_total_fullSubcategory_eq_preimage_right [IsGroupoid C]
     [P.IsClosedUnderIsomorphisms] :
     range (fun a : Quiver.Total P.FullSubcategory ↦
@@ -272,7 +277,7 @@ theorem isClosedEmbedding_total_fullSubcategory (hP : IsClosed {x | P x})
     rw [range_total_fullSubcategory]
     exact (hP.preimage hs).inter (hP.preimage ht)⟩
 
-/-- **Saturated restrictions are étale.** For a property of the objects of a groupoid closed
+/-- *Saturated restrictions are étale.* For a property of the objects of a groupoid closed
 under isomorphisms, the source of the full subcategory is a local homeomorphism when the ambient
 source is one. The set of objects need be neither open nor closed: the restricted arrows are the
 full preimage of that set under the source. -/
@@ -284,7 +289,7 @@ theorem isLocalHomeomorph_source_fullSubcategory_of_isClosedUnderIsomorphisms [I
   hs.of_isEmbedding_of_range_eq isEmbedding_total_fullSubcategory isEmbedding_obj_fullSubcategory
     rfl (by rw [range_total_fullSubcategory_eq_preimage_left, P.range_fullSubcategory_obj])
 
-/-- **Saturated restrictions are étale.** For a property of the objects of a groupoid closed
+/-- *Saturated restrictions are étale.* For a property of the objects of a groupoid closed
 under isomorphisms, the target of the full subcategory is a local homeomorphism when the ambient
 target is one. -/
 theorem isLocalHomeomorph_target_fullSubcategory_of_isClosedUnderIsomorphisms [IsGroupoid C]

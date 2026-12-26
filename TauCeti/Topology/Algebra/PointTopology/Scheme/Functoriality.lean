@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the topology on scheme-valued points
 
-A morphism of schemes over `Spec k` acts on `R`-points by composition. Over a local
+A morphism of schemes over $`\operatorname{Spec} k` acts on $`R`-points by composition. Over a local
 topological ring with open units and continuous inversion on the units, this action is
 continuous, and open immersions induce open embeddings. Thus an open subscheme carries
 exactly the subspace topology on its points. No finiteness or separation assumptions
 on the schemes or coefficient ring are needed.
 
-For an open immersion, the image consists of the points whose underlying scheme
-morphism lands in the open subscheme. When `R` is local it suffices to test the image
-of the closed point of `Spec R`. On affine schemes the action agrees with
-precomposition of algebra homomorphisms under the equivalence `Spec.homEquivAlgHom`,
-as expressed by `map_homEquivAlgHom_symm`.
+For an open immersion, the image consists of the points whose underlying scheme morphism lands in
+the open subscheme. When $`R` is local it suffices to test the image of the closed point of
+$`\operatorname{Spec} R`. On affine schemes the action agrees with precomposition of algebra
+homomorphisms under the equivalence
+{name (full := AlgebraicGeometry.Spec.homEquivAlgHom)}`Spec.homEquivAlgHom`, as expressed by
+{forward (full := TauCeti.SchemePointTopology.map_homEquivAlgHom_symm)}`map_homEquivAlgHom_symm`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Prop. 3.1 and its
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Prop. 3.1 and its
   proof, pp. 3–4.
 -/
 
@@ -65,9 +69,10 @@ theorem map_chartPoint (g : X ⟶ Y) (hg : g ≫ fY = fX)
   apply Subtype.ext
   simp
 
-/-- Over a local ring, a point of `X` whose image in `Y` lies in an affine open chart
-`Spec C ⟶ Y` lies in an affine open chart `Spec A ⟶ X` mapping to it through a `k`-algebra map
-`C →ₐ[k] A`. -/
+/-- Over a local ring, a point of {lean}`X` whose image in {lean}`Y` lies in an affine open chart
+$`\operatorname{Spec} C \longrightarrow Y` lies in an affine open chart
+$`\operatorname{Spec} A \longrightarrow X` mapping to it through a {lean}`k`-algebra map
+from $`C` to $`A`. -/
 theorem exists_chartPoint_over [IsLocalRing R] (g : X ⟶ Y) (hg : g ≫ fY = fX)
     (C : CommAlgCat.{u} k) (iC : Spec (.of C) ⟶ Y) (hiC : iC ≫ fY = Spec.algebraMap k C)
     [IsOpenImmersion iC] (x : Points (R := R) fX)
@@ -103,7 +108,7 @@ theorem exists_chartPoint_over [IsLocalRing R] (g : X ⟶ Y) (hg : g ≫ fY = fX
   rw [map_chartPoint]
 
 /-- On affine schemes the induced map on points is precomposition of algebra maps,
-under the native equivalence `Spec.homEquivAlgHom`. -/
+under the native equivalence {name}`Spec.homEquivAlgHom`. -/
 @[simp]
 theorem map_homEquivAlgHom_symm {A B : Type u} [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] (φ : A →ₐ[k] B) (x : B →ₐ[k] R) :

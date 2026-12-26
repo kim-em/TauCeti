@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inversion of the Riemann sphere in the unit circle
 
-The inversion in the unit circle is the homeomorphism `w ↦ (conj w)⁻¹` of the Riemann sphere
-`OnePoint ℂ`, exchanging `0` and `∞`. It is complex conjugation followed by the Möbius
-transformation `z ↦ 1 / z`. It is an involution whose fixed set is the unit circle.
+The inversion in the unit circle is the homeomorphism $`w \mapsto (\operatorname{conj}(w))^{-1}` of
+the Riemann sphere {lean}`OnePoint ℂ`, exchanging $`0` and $`\infty`. It is complex conjugation
+followed by the Möbius transformation $`z \mapsto 1 / z`. It is an involution whose fixed set is the
+unit circle.
 
 ## Main declarations
 
-* `OnePoint.unitCircleInversion`: the inversion `w ↦ (conj w)⁻¹` of `OnePoint ℂ`.
-* `OnePoint.unitCircleInversion_unitCircleInversion`: it is an involution.
-* `OnePoint.unitCircleInversion_eq_self_iff`: it fixes exactly the unit circle.
-* `OnePoint.unitCircleInversion_coe_eq_coe_iff`: it maps a point of the closed unit disc into the
-  closed unit disc only on the unit circle.
+* {forward}`OnePoint.unitCircleInversion`: the inversion $`w \mapsto (\operatorname{conj}(w))^{-1}`
+  of {lean}`OnePoint ℂ`.
+* {forward}`OnePoint.unitCircleInversion_unitCircleInversion`: it is an involution.
+* {forward}`OnePoint.unitCircleInversion_eq_self_iff`: it fixes exactly the unit circle.
+* {forward}`OnePoint.unitCircleInversion_coe_eq_coe_iff`: it maps a point of the closed unit disc
+  into the closed unit disc only on the unit circle.
 -/
 
 public section
@@ -29,14 +34,15 @@ open Complex ComplexConjugate Matrix
 
 namespace OnePoint
 
-/-- The inversion of the Riemann sphere in the unit circle, `w ↦ (conj w)⁻¹`, exchanging `0` and
-`∞`: complex conjugation followed by the Möbius transformation `z ↦ 1 / z`. -/
+/-- The inversion of the Riemann sphere in the unit circle,
+$`w \mapsto (\operatorname{conj}(w))^{-1}`, exchanging $`0` and $`\infty`: complex conjugation
+followed by the Möbius transformation $`z \mapsto 1 / z`. -/
 noncomputable def unitCircleInversion : OnePoint ℂ ≃ₜ OnePoint ℂ :=
   conjCLE.toHomeomorph.onePointCongr.trans
     (Homeomorph.smul
       (GeneralLinearGroup.mkOfDetNeZero (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) (by simp)))
 
-/-- On `ℂ` the inversion is conjugation followed by the inverse of the inverted chart. -/
+/-- On $`\mathbb{C}` the inversion is conjugation followed by the inverse of the inverted chart. -/
 private theorem unitCircleInversion_coe_eq_invChart_symm (z : ℂ) :
     unitCircleInversion (z : OnePoint ℂ) = invChart.symm (conj z) := by
   simp [unitCircleInversion, invChart_symm_eq_smul]

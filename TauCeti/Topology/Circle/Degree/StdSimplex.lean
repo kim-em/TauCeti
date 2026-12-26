@@ -10,17 +10,21 @@ public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 public import TauCeti.Topology.Circle.Degree
 import TauCeti.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
 import TauCeti.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Angles swept around the boundary of the standard `2`-simplex
+# Angles swept around the boundary of the standard $`2`-simplex
 
-A continuous map `g` from the standard `2`-simplex to the circle sweeps no total angle around the
-boundary of the simplex: the alternating sum of the angles `Circle.sweptAngle` swept by `g` along
-the three edges, each parametrized by the unit interval through `Convexity.StdSimplex.homeomorphI`
-and included by `Convexity.StdSimplex.faceInclusion`, vanishes
-(`Circle.sum_sweptAngle_faceInclusion_eq_zero`). Since the simplex is simply connected and locally
-path connected, `g` lifts through `Circle.exp` to a continuous real function, and the angles swept
-along the edges are differences of its values at the vertices, which cancel.
+A continuous map $`g` from the standard $`2`-simplex to the circle sweeps no total angle around the
+boundary of the simplex: the alternating sum of the angles {name}`Circle.sweptAngle` swept by $`g`
+along the three edges, each parametrized by the unit interval through
+{name}`Convexity.StdSimplex.homeomorphI` and included by {name}`Convexity.StdSimplex.faceInclusion`,
+vanishes ({forward}`Circle.sum_sweptAngle_faceInclusion_eq_zero`). Since the simplex is simply
+connected and locally path connected, $`g` lifts through {name}`Circle.exp` to a continuous real
+function, and the angles swept along the edges are differences of its values at the vertices, which
+cancel.
 -/
 
 public section
@@ -30,9 +34,10 @@ open scoped unitInterval
 
 namespace Circle
 
-/-- **A map from the `2`-simplex sweeps no angle around its boundary.** For a continuous map `g`
-from the standard `2`-simplex to the circle, the alternating sum of the angles swept by `g` along
-the edges `t ↦ faceInclusion i (homeomorphI.symm t)` vanishes. -/
+/-- *A map from the $`2`-simplex sweeps no angle around its boundary.* For a continuous map
+{lean}`g` from the standard $`2`-simplex to the circle, the alternating sum of the angles swept by
+{lean}`g` along the edges
+{lean}`fun (i : Fin 3) t ↦ StdSimplex.faceInclusion i (StdSimplex.homeomorphI.symm t)` vanishes. -/
 theorem sum_sweptAngle_faceInclusion_eq_zero (g : C(StdSimplex ℝ (Fin 3), Circle)) :
     ∑ i : Fin 3, (-1 : ℝ) ^ (i : ℕ) *
       sweptAngle (fun t ↦ g (StdSimplex.faceInclusion i (StdSimplex.homeomorphI.symm t))) = 0 := by

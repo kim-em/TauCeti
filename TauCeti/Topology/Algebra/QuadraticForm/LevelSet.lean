@@ -8,30 +8,35 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths in the level sets of a real quadratic form
 
-A level set `{v | Q v = c}` of a real quadratic form with `c ≠ 0` need not be path-connected: for
-`Q (x, y) = x² - y²` and `c = 1` it is a hyperbola whose two branches are exchanged by `v ↦ -v`.
-This file shows that this sign is the only obstruction. If `Q a = Q b = c ≠ 0`, then
-`Q ((1 - t) • b + t • a) / c = (1 - t)² + t² + t (1 - t) polar Q b a / c`, which is positive on
-`[0, 1]` as soon as `polar Q b a` does not have the opposite sign to `c`. Rescaling the segment
-from `b` to `a` back into the level set then joins `b` to `a` inside it. Otherwise the same
-construction applies to `-a`, so every point of the level set is joined to `a` or to `-a`. A
-vector of the level set orthogonal to `a` lies on both sides, and then `a` and `-a` are joined.
+A level set $`\{v \mid Q(v) = c\}` of a real quadratic form with $`c \ne 0` need not be
+path-connected: for $`Q (x, y) = x^2 - y^2` and $`c = 1` it is a hyperbola whose two branches are
+exchanged by $`v \mapsto -v`. This file shows that this sign is the only obstruction. If
+$`Q a = Q b = c \ne 0`, then
+$`Q((1 - t) \cdot b + t \cdot a) / c = (1 - t)^2 + t^2 + t(1 - t) \operatorname{polar}(Q, b, a) / c`,
+which is positive on $`[0, 1]` as soon as $`\operatorname{polar}(Q, b, a)` does not have the
+opposite sign to $`c`. Rescaling the segment from $`b` to $`a` back into the level set then joins
+$`b` to $`a` inside it. Otherwise the same construction applies to $`-a`, so every point of the
+level set is joined to $`a` or to $`-a`. A vector of the level set orthogonal to $`a` lies on both
+sides, and then $`a` and $`-a` are joined.
 
 These paths are the input for the path-connectedness of the real Spin groups of indefinite
-signature, whose elements are products of vectors in the level sets `Q = 1` and `Q = -1`.
+signature, whose elements are products of vectors in the level sets $`Q = 1` and $`Q = -1`.
 
 ## Main results
 
-* `QuadraticMap.joinedIn_setOf_apply_eq_of_nonneg`: `b` is joined to `a` in the level set of `a`
-  when `0 ≤ polar Q b a * Q a`.
-* `QuadraticMap.joinedIn_setOf_apply_eq_or_joinedIn_neg`: every `b` in the level set of `a` is
-  joined there to `a` or to `-a`.
-* `QuadraticMap.joinedIn_setOf_apply_eq_neg_of_isOrtho`: `a` and `-a` are joined in their level
-  set when it contains a vector orthogonal to `a`.
+* {forward}`QuadraticMap.joinedIn_setOf_apply_eq_of_nonneg`: $`b` is joined to $`a` in the level set
+  of $`a` when $`0 \le \operatorname{polar}(Q, b, a) \cdot Q(a)`.
+* {forward}`QuadraticMap.joinedIn_setOf_apply_eq_or_joinedIn_neg`: every $`b` in the level set of
+  $`a` is joined there to $`a` or to $`-a`.
+* {forward}`QuadraticMap.joinedIn_setOf_apply_eq_neg_of_isOrtho`: $`a` and $`-a` are joined in their
+  level set when it contains a vector orthogonal to $`a`.
 -/
 
 public section
@@ -41,9 +46,9 @@ namespace QuadraticMap
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousAdd V]
   [ContinuousSMul ℝ V] (Q : QuadraticForm ℝ V)
 
-/-- **The rescaled segment.** If `Q b = Q a ≠ 0` and `polar Q b a` does not have the opposite sign
-to `Q a`, then the segment from `b` to `a`, rescaled back into the level set, joins `b` to `a`
-inside the level set `{v | Q v = Q a}`. -/
+/-- *The rescaled segment.* If $`Q b = Q a \ne 0` and {lean}`polar Q b a` does not have the opposite
+sign to {lean}`Q a`, then the segment from {lean}`b` to {lean}`a`, rescaled back into the level set,
+joins {lean}`b` to {lean}`a` inside the level set {lean}`{v | Q v = Q a}`. -/
 theorem joinedIn_setOf_apply_eq_of_nonneg {a b : V} (hab : Q b = Q a) (ha : Q a ≠ 0)
     (h : 0 ≤ polar Q b a * Q a) : JoinedIn {v | Q v = Q a} b a := by
   -- `D t` is the ratio `Q ((1 - t) • b + t • a) / Q a`.
@@ -73,9 +78,9 @@ theorem joinedIn_setOf_apply_eq_of_nonneg {a b : V} (hab : Q b = Q a) (ha : Q a 
   rw [QuadraticMap.map_smul, hQD, smul_eq_mul, ← mul_inv, Real.mul_self_sqrt (hD t).le,
     ← mul_assoc, inv_mul_cancel₀ (hD t).ne', one_mul]
 
-/-- **Every point of a level set is joined to `a` or to `-a`.** For `Q b = Q a ≠ 0`, the vector
-`b` is joined inside the level set `{v | Q v = Q a}` to whichever of `a` and `-a` has polar product
-with `b` of the sign of `Q a`. -/
+/-- *Every point of a level set is joined to {lean}`a` or to $`-a`.* For $`Q b = Q a \ne 0`, the
+vector {lean}`b` is joined inside the level set {lean}`{v | Q v = Q a}` to whichever of {lean}`a`
+and $`-a` has polar product with {lean}`b` of the sign of {lean}`Q a`. -/
 theorem joinedIn_setOf_apply_eq_or_joinedIn_neg {a b : V} (hab : Q b = Q a) (ha : Q a ≠ 0) :
     JoinedIn {v | Q v = Q a} b a ∨ JoinedIn {v | Q v = Q a} b (-a) := by
   rcases le_total 0 (polar Q b a * Q a) with h | h
@@ -85,8 +90,8 @@ theorem joinedIn_setOf_apply_eq_or_joinedIn_neg {a b : V} (hab : Q b = Q a) (ha 
       (by rwa [QuadraticMap.map_neg]) (by rwa [QuadraticMap.map_neg])
       (by rwa [polar_neg_right, QuadraticMap.map_neg, neg_mul, neg_nonneg])
 
-/-- **The antipode in a level set.** If the level set `{v | Q v = Q a}`, with `Q a ≠ 0`, contains
-a vector orthogonal to `a`, then it joins `a` to `-a`. -/
+/-- *The antipode in a level set.* If the level set {lean}`{v | Q v = Q a}`, with {lean}`Q a ≠ 0`,
+contains a vector orthogonal to {lean}`a`, then it joins {lean}`a` to $`-a`. -/
 theorem joinedIn_setOf_apply_eq_neg_of_isOrtho {a f : V} (hf : Q f = Q a) (ha : Q a ≠ 0)
     (haf : Q.IsOrtho a f) : JoinedIn {v | Q v = Q a} a (-a) := by
   have h₀ : polar Q f a = 0 := by rw [polar_comm, haf.polar_eq_zero]

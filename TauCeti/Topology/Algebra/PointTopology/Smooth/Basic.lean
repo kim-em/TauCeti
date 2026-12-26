@@ -14,6 +14,8 @@ import TauCeti.Algebra.MvPolynomial.Sum
 import TauCeti.Analysis.MvPolynomial.Implicit
 import TauCeti.Topology.Algebra.PointTopology.Localization
 
+set_option doc.verso true
+
 /-!
 # Smooth maps on affine point spaces are open
 
@@ -23,14 +25,14 @@ the finitely many relation coefficients and the relative generators. The same Ja
 gives implicit coordinates on their zero set. All coefficient coordinates are among the free
 coordinates, so varying a base point while holding the other free coordinates fixed lifts
 locally to the source. The relative solution space is identified by
-`Algebra.Presentation.pointsHomeomorph`, and
-`TauCeti.exists_openPartialHomeomorph_zeroSet` supplies its polynomial chart.
-Mathlib's `Algebra.Smooth.exists_span_eq_top_isStandardSmooth` then gives a principal
+{name}`Algebra.Presentation.pointsHomeomorph`, and
+{name}`TauCeti.exists_openPartialHomeomorph_zeroSet` supplies its polynomial chart.
+Mathlib's {name}`Algebra.Smooth.exists_span_eq_top_isStandardSmooth` then gives a principal
 localization cover, whose open embeddings of point spaces extend openness to any smooth map.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, §4, p. 11.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, §4, p. 11.
 -/
 
 public section

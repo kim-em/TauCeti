@@ -8,58 +8,67 @@ module
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Projective
 public import TauCeti.Topology.ComplexProjectiveSpace.Homogeneous
 import Mathlib.LinearAlgebra.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projective unitary group acting on `CPⁿ`
+# The projective unitary group acting on $`CP^n`
 
-The unitary group `U(n + 1)` acts on complex projective space `CPⁿ` by `A • [x] = [A x]`
-(`TauCeti.ComplexProjectiveSpace.instMulActionUnitaryGroup`). A unitary matrix fixes every point
-of `CPⁿ` exactly when it is a unit scalar `c • 1`
-(`TauCeti.ComplexProjectiveSpace.forall_smul_eq_iff_mem_range_scalarHom`): if `A x` is a multiple
-of `x` for every vector `x`, then `A` is a homothety
-(`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`). So the kernel of the action is the
-subgroup of unit scalars (`TauCeti.ComplexProjectiveSpace.ker_toPermHom_unitaryGroup`), and the
-action descends to a faithful, transitive action of the projective unitary group
+The unitary group $`U(n + 1)` acts on complex projective space $`CP^n` by $`A \cdot [x] = [A x]`
+({name}`TauCeti.ComplexProjectiveSpace.instMulActionUnitaryGroup`). A unitary matrix fixes every
+point of $`CP^n` exactly when it is a unit scalar $`c \cdot 1`
+({forward}`TauCeti.ComplexProjectiveSpace.forall_smul_eq_iff_mem_range_scalarHom`): if $`A x` is a
+multiple of $`x` for every vector $`x`, then $`A` is a homothety
+({name}`LinearMap.exists_eq_smul_id_of_forall_notLinearIndependent`). So the kernel of the action is
+the subgroup of unit scalars ({forward}`TauCeti.ComplexProjectiveSpace.ker_toPermHom_unitaryGroup`),
+and the action descends to a faithful, transitive action of the projective unitary group
 
-`PU(n + 1) = U(n + 1) ⧸ {c • 1 : |c| = 1}`
+$`PU(n + 1) = U(n + 1) / \{c \cdot 1 : |c| = 1\}`
 
-(`TauCeti.ProjectiveUnitaryGroup (Fin (n + 1)) ℂ`) on `CPⁿ`. Separately, unitary matrices
-preserve the homogeneous Fubini–Study Hermitian form on `ℂⁿ⁺¹`
-(`LinearIsometry.fubiniStudyHermitian_map_map_map`).
+({forward_lean}`TauCeti.ProjectiveUnitaryGroup (Fin (n + 1)) ℂ`) on $`CP^n`. Separately, unitary
+matrices preserve the homogeneous Fubini–Study Hermitian form on $`\mathbb{C}^{n+1}`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.FubiniStudy")}`LinearIsometry.fubiniStudyHermitian_map_map_map`).
 
-The kernel computation and the descent to a faithful action follow Mathlib's treatment of the
-action of `Matrix.ProjectiveSpecialLinearGroup` on projective space
-(`Projectivization.SL_mulAction_ker` in `Mathlib/LinearAlgebra/Projectivization/Action.lean`).
+The kernel computation and the descent to a faithful action follow Mathlib's treatment of the action
+of
+{name (scope := "Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup")}`Matrix.ProjectiveSpecialLinearGroup`
+on projective space
+({name (scope := "Mathlib.LinearAlgebra.Projectivization.Action")}`Projectivization.SL_mulAction_ker`
+in {module -checked}`Mathlib.LinearAlgebra.Projectivization.Action`).
 
-In `U(n + 1)` the stabilizer of the base point `[e₀]` is the block-diagonal subgroup
-`U(1) × U(n)` of the matrices `diag(c, B)`
-(`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`). In `PU(n + 1)` the class of
-`diag(c, B)` is also the class of `diag(1, star c • B)`
-(`TauCeti.ProjectiveUnitaryGroup.mk_prodBlockSucc`), and the stabilizer of `[e₀]` is
-isomorphic to `U(n)` (`TauCeti.ComplexProjectiveSpace.stabilizerBasePointEquiv`), the class of
-`diag(c, B)` corresponding to `star c • B`. This matches the description of `U(1) × U(n)` modulo
-its diagonal circle (`Matrix.UnitaryGroup.prodQuotientDiagonalEquiv`).
+In $`U(n + 1)` the stabilizer of the base point $`[e_0]` is the block-diagonal subgroup
+$`U(1) \times U(n)` of the matrices $`\operatorname{diag}(c, B)`
+({name}`TauCeti.ComplexProjectiveSpace.range_prodBlockSucc_eq_stabilizer`). In $`PU(n + 1)` the
+class of $`\operatorname{diag}(c, B)` is also the class of
+$`\operatorname{diag}(1, \operatorname{star}(c) \cdot B)`
+({name}`TauCeti.ProjectiveUnitaryGroup.mk_prodBlockSucc`), and the stabilizer of $`[e_0]` is
+isomorphic to $`U(n)` ({forward}`TauCeti.ComplexProjectiveSpace.stabilizerBasePointEquiv`), the
+class of $`\operatorname{diag}(c, B)` corresponding to $`\operatorname{star}(c) \cdot B`. This
+matches the description of $`U(1) \times U(n)` modulo its diagonal circle
+({name}`Matrix.UnitaryGroup.prodQuotientDiagonalEquiv`).
 
-For `n = 0`, `CP⁰` is a point, the whole of `U(1)` is the scalar kernel and `PU(1)` is trivial
-(`TauCeti.ProjectiveUnitaryGroup.instSubsingletonFinOne`).
+For $`n = 0`, $`CP^0` is a point, the whole of $`U(1)` is the scalar kernel and $`PU(1)` is trivial
+({name}`TauCeti.ProjectiveUnitaryGroup.instSubsingletonFinOne`).
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.forall_smul_eq_iff_mem_range_scalarHom`,
-  `TauCeti.ComplexProjectiveSpace.ker_toPermHom_unitaryGroup`: the kernel of the action of
-  `U(n + 1)` is the subgroup of unit scalars.
-* `TauCeti.ComplexProjectiveSpace.instMulActionProjectiveUnitaryGroup`: the action of
-  `PU(n + 1)` on `CPⁿ`, with `TauCeti.ComplexProjectiveSpace.mk_smul_projectiveUnitaryGroup`.
-* `TauCeti.ComplexProjectiveSpace.instFaithfulSMulProjectiveUnitaryGroup`,
-  `TauCeti.ComplexProjectiveSpace.instIsPretransitiveProjectiveUnitaryGroup`: it is faithful and
-  transitive.
-* `TauCeti.ComplexProjectiveSpace.stabilizerBasePointEquiv`: the stabilizer of `[e₀]` in
-  `PU(n + 1)` is isomorphic to `U(n)`.
+* {forward}`TauCeti.ComplexProjectiveSpace.forall_smul_eq_iff_mem_range_scalarHom`,
+  {forward}`TauCeti.ComplexProjectiveSpace.ker_toPermHom_unitaryGroup`: the kernel of the action of
+  $`U(n + 1)` is the subgroup of unit scalars.
+* {forward}`TauCeti.ComplexProjectiveSpace.instMulActionProjectiveUnitaryGroup`: the action of
+  $`PU(n + 1)` on $`CP^n`, with
+  {forward}`TauCeti.ComplexProjectiveSpace.mk_smul_projectiveUnitaryGroup`.
+* {forward}`TauCeti.ComplexProjectiveSpace.instFaithfulSMulProjectiveUnitaryGroup`,
+  {forward}`TauCeti.ComplexProjectiveSpace.instIsPretransitiveProjectiveUnitaryGroup`: it is
+  faithful and transitive.
+* {forward}`TauCeti.ComplexProjectiveSpace.stabilizerBasePointEquiv`: the stabilizer of $`[e_0]` in
+  $`PU(n + 1)` is isomorphic to $`U(n)`.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7.
-* W. Ballmann, *Lectures on Kähler Manifolds*, ESI Lectures in Mathematics and Physics, 2006, §4,
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7.
+* W. Ballmann, _Lectures on Kähler Manifolds_, ESI Lectures in Mathematics and Physics, 2006, §4,
   Example 5.
 -/
 
@@ -75,7 +84,7 @@ namespace ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- A unit scalar `c • 1` fixes every point of `CPⁿ`. -/
+/-- A unit scalar $`c \cdot 1` fixes every point of $`CP^n`. -/
 @[simp]
 theorem scalarHom_smul (c : unitary ℂ) (p : ComplexProjectiveSpace n) :
     UnitaryGroup.scalarHom (Fin (n + 1)) ℂ c • p = p := by
@@ -86,7 +95,7 @@ theorem scalarHom_smul (c : unitary ℂ) (p : ComplexProjectiveSpace n) :
     ext i
     simp [scalar_apply]
 
-/-- A unitary matrix fixing every point of `CPⁿ` maps every vector to a multiple of itself. -/
+/-- A unitary matrix fixing every point of $`CP^n` maps every vector to a multiple of itself. -/
 private theorem exists_toLinearIsometryEquiv_apply_eq_smul {A : unitaryGroup (Fin (n + 1)) ℂ}
     (hA : ∀ p : ComplexProjectiveSpace n, A • p = p) (v : EuclideanSpace ℂ (Fin (n + 1))) :
     ∃ c : ℂ, UnitaryGroup.toLinearIsometryEquiv A v = c • v := by
@@ -104,8 +113,8 @@ private theorem exists_toLinearIsometryEquiv_apply_eq_smul {A : unitaryGroup (Fi
   dsimp only
   rw [← h, smul_comm]
 
-/-- **The kernel of the unitary action on `CPⁿ`**: a unitary matrix fixes every point of `CPⁿ`
-exactly when it is a unit scalar `c • 1`. -/
+/-- *The kernel of the unitary action on $`CP^n`*: a unitary matrix fixes every point of $`CP^n`
+exactly when it is a unit scalar $`c \cdot 1`. -/
 theorem forall_smul_eq_iff_mem_range_scalarHom {A : unitaryGroup (Fin (n + 1)) ℂ} :
     (∀ p : ComplexProjectiveSpace n, A • p = p) ↔
       A ∈ (UnitaryGroup.scalarHom (Fin (n + 1)) ℂ).range := by
@@ -126,7 +135,7 @@ theorem forall_smul_eq_iff_mem_range_scalarHom {A : unitaryGroup (Fin (n + 1)) �
     UnitaryGroup.toLinearIsometryEquiv_single] at h
   simpa [scalar_apply, diagonal_apply, Pi.single_apply, eq_comm] using h
 
-/-- The kernel of the action of `U(n + 1)` on `CPⁿ` is the subgroup of unit scalars. -/
+/-- The kernel of the action of $`U(n + 1)` on $`CP^n` is the subgroup of unit scalars. -/
 theorem ker_toPermHom_unitaryGroup :
     (MulAction.toPermHom (unitaryGroup (Fin (n + 1)) ℂ) (ComplexProjectiveSpace n)).ker =
       (UnitaryGroup.scalarHom (Fin (n + 1)) ℂ).range := by
@@ -135,23 +144,23 @@ theorem ker_toPermHom_unitaryGroup :
     MulAction.toPerm_apply, Equiv.Perm.coe_one, id_eq]
   exact forall_smul_eq_iff_mem_range_scalarHom
 
-/-! ### The action of `PU(n + 1)` -/
+/-! ### The action of $`PU(n + 1)` -/
 
-/-- **The projective unitary group `PU(n + 1)` acts on `CPⁿ`**, through the action
-`A • [x] = [A x]` of representatives `A ∈ U(n + 1)`. -/
+/-- *The projective unitary group $`PU(n + 1)` acts on $`CP^n`*, through the action
+$`A \cdot [x] = [A x]` of representatives $`A \in U(n + 1)`. -/
 instance instMulActionProjectiveUnitaryGroup :
     MulAction (ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) (ComplexProjectiveSpace n) :=
   MulAction.compHom _ <|
     QuotientGroup.lift _ (MulAction.toPermHom _ _) ker_toPermHom_unitaryGroup.ge
 
-/-- The class of a unitary matrix acts on `CPⁿ` as the matrix does. -/
+/-- The class of a unitary matrix acts on $`CP^n` as the matrix does. -/
 @[simp]
 theorem mk_smul_projectiveUnitaryGroup (A : unitaryGroup (Fin (n + 1)) ℂ)
     (p : ComplexProjectiveSpace n) :
     (A : ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) • p = A • p :=
   (rfl)
 
-/-- **`PU(n + 1)` acts faithfully on `CPⁿ`**: only the identity fixes every point. -/
+/-- *$`PU(n + 1)` acts faithfully on $`CP^n`*: only the identity fixes every point. -/
 instance instFaithfulSMulProjectiveUnitaryGroup :
     FaithfulSMul (ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) (ComplexProjectiveSpace n) where
   eq_of_smul_eq_smul {g h} hgh := by
@@ -162,7 +171,7 @@ instance instFaithfulSMulProjectiveUnitaryGroup :
         smul_inv_smul]
     exact ProjectiveUnitaryGroup.mk_eq_mk_iff.2 ⟨c, by rw [hc, inv_mul_cancel_right]⟩
 
-/-- **`PU(n + 1)` acts transitively on `CPⁿ`.** -/
+/-- *$`PU(n + 1)` acts transitively on $`CP^n`.* -/
 instance instIsPretransitiveProjectiveUnitaryGroup :
     MulAction.IsPretransitive (ProjectiveUnitaryGroup (Fin (n + 1)) ℂ)
       (ComplexProjectiveSpace n) where
@@ -170,9 +179,10 @@ instance instIsPretransitiveProjectiveUnitaryGroup :
     obtain ⟨A, hA⟩ := MulAction.exists_smul_eq (unitaryGroup (Fin (n + 1)) ℂ) p q
     exact ⟨A, by rw [mk_smul_projectiveUnitaryGroup, hA]⟩
 
-/-! ### The stabilizer of the base point in `PU(n + 1)` -/
+/-! ### The stabilizer of the base point in $`PU(n + 1)` -/
 
-/-- The morphism `U(n) →* PU(n + 1)` stabilizing `[e₀]`, `B ↦ [diag(1, B)]`. -/
+/-- The morphism of groups from $`U(n)` to $`PU(n + 1)` stabilizing $`[e_0]`,
+$`B \mapsto [\operatorname{diag}(1, B)]`. -/
 private def unitaryToStabilizerBasePoint :
     unitaryGroup (Fin n) ℂ →*
       MulAction.stabilizer (ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) (basePoint n) :=
@@ -206,23 +216,24 @@ private theorem bijective_unitaryToStabilizerBasePoint :
       Subtype.ext (ProjectiveUnitaryGroup.mk_prodBlockSucc cB).symm⟩
 
 variable (n) in
-/-- **The stabilizer of `[e₀]` in `PU(n + 1)` is `U(n)`**: the class of `diag(c, B)` corresponds to
-`star c • B`, and `B` to the class of `diag(1, B)`. -/
+/-- *The stabilizer of $`[e_0]` in $`PU(n + 1)` is $`U(n)`*: the class of
+$`\operatorname{diag}(c, B)` corresponds to $`\operatorname{star}(c) \cdot B`, and $`B` to the class
+of $`\operatorname{diag}(1, B)`. -/
 def stabilizerBasePointEquiv :
     MulAction.stabilizer (ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) (basePoint n) ≃*
       unitaryGroup (Fin n) ℂ :=
   (MulEquiv.ofBijective _ bijective_unitaryToStabilizerBasePoint).symm
 
-/-- The isomorphism of the stabilizer of `[e₀]` in `PU(n + 1)` with `U(n)` sends `B` back to the
-class of `diag(1, B)`. -/
+/-- The isomorphism of the stabilizer of $`[e_0]` in $`PU(n + 1)` with $`U(n)` sends {lean}`B` back
+to the class of $`\operatorname{diag}(1, B)`. -/
 @[simp]
 theorem coe_stabilizerBasePointEquiv_symm (B : unitaryGroup (Fin n) ℂ) :
     ((stabilizerBasePointEquiv n).symm B : ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) =
       (UnitaryGroup.prodBlockSucc ℂ n (1, B) : ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) :=
   (rfl)
 
-/-- The isomorphism of the stabilizer of `[e₀]` in `PU(n + 1)` with `U(n)` sends the class of
-`diag(c, B)` to `star c • B`. -/
+/-- The isomorphism of the stabilizer of $`[e_0]` in $`PU(n + 1)` with $`U(n)` sends the class of
+$`\operatorname{diag}(c, B)` to $`\operatorname{star}(c) \cdot B`. -/
 @[simp]
 theorem stabilizerBasePointEquiv_mk_prodBlockSucc (cB : unitary ℂ × unitaryGroup (Fin n) ℂ)
     (h : (UnitaryGroup.prodBlockSucc ℂ n cB : ProjectiveUnitaryGroup (Fin (n + 1)) ℂ) ∈

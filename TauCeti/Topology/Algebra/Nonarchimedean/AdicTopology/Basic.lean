@@ -14,81 +14,94 @@ public import TauCeti.RingTheory.Ideal.Maps
 
 import TauCeti.RingTheory.Ideal.Quotient.Defs
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the ideal defining an adic topology
 
-For an ideal `I` of a commutative ring `R`, Mathlib's `Ideal.openAddSubgroup` records that each
-power `I ^ n` is an open additive subgroup **of `R` carried with the topology `I.adicTopology`**.
-A ring is usually met the other way round: it comes with a topology already, and `IsAdic I` is
-the statement that this topology *is* the `I`-adic one. The results here transport such facts
-across that equation — the openness, the complementary closedness, and the topological
-nilpotence of the elements of `I` — so that a ring satisfying `IsAdic I` may be used directly.
+For an ideal $`I` of a commutative ring $`R`, Mathlib's {name}`Ideal.openAddSubgroup` records that
+each power $`I^n` is an open additive subgroup *of $`R` carried with the topology
+{name}`Ideal.adicTopology` of $`I`*. A ring is usually met the other way round: it comes with a
+topology already, and {name}`IsAdic` $`I` is the statement that this topology _is_ the $`I`-adic
+one. The results here transport such facts across that equation — the openness, the complementary
+closedness, and the topological nilpotence of the elements of $`I` — so that a ring satisfying
+{name}`IsAdic` $`I` may be used directly.
 
-Closedness is the form these are wanted in: an infinite sum all of whose terms lie in `I ^ n`
-again lies in `I ^ n`, because `I ^ n` is closed and `tsum_mem` applies. That is how a power
-series evaluated at arguments of `I ^ n` is confined to `I ^ n`, in
-`TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic`.
+Closedness is the form these are wanted in: an infinite sum all of whose terms lie in $`I^n` again
+lies in $`I^n`, because $`I^n` is closed and the closedness lemma for infinite sums applies. That is
+how a power series evaluated at arguments of $`I^n` is confined to $`I^n`, in
+{module -checked}`TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic`.
 
 ## Main results
 
-* `IsAdic.comap` : an adic topology transports along an inducing ring equivalence, without
+* {forward}`IsAdic.comap` : an adic topology transports along an inducing ring equivalence, without
   separate assumptions that either ring has continuous operations.
-* `IsAdic.isOpen_pow` : in a ring whose topology is `I`-adic, every power of `I` is open.
-* `IsAdic.isOpen_iff_le_of_isRadical` : in a ring whose topology is `I`-adic, a radical ideal is
-  open if and only if it contains `I`.
-* `IsAdic.isClosed_pow` : in a ring whose topology is `I`-adic, every power of `I` is closed —
-  an open additive subgroup of a topological group being closed.
-* `IsAdic.tendsto_zero_of_mem_pow` : a family whose members lie in growing powers of `I` tends to
-  zero, provided the exponents tend to infinity.
-* `IsAdic.isTopologicallyNilpotent_of_mem` : in a ring whose topology is `I`-adic, every element
-  of `I` is topologically nilpotent.
-* `IsAdic.isTopologicallyNilpotent_iff_mem_radical` : conversely, a topologically nilpotent
-  element has a power in `I`, so the topologically nilpotent elements are exactly the radical
-  of `I`.
-* `IsAdic.isTopologicallyNilpotent_sub_one_iff` : a unit differs from `1` by a topologically
-  nilpotent element exactly when it reduces to `1` modulo the radical.
-* `IsAdic.isLinearTopology` : a ring whose topology is `I`-adic is linearly topologized, the
-  `IsAdic` counterpart of `Ideal.isLinearTopology`.
-* `IsAdic.map_of_isOpenQuotientMap` : an open quotient ring map transports an adic
+* {forward}`IsAdic.isOpen_pow` : in a ring whose topology is $`I`-adic, every power of $`I` is open.
+* {forward}`IsAdic.isOpen_iff_le_of_isRadical` : in a ring whose topology is $`I`-adic, a radical
+  ideal is open if and only if it contains $`I`.
+* {forward}`IsAdic.isClosed_pow` : in a ring whose topology is $`I`-adic, every power of $`I` is
+  closed — an open additive subgroup of a topological group being closed.
+* {forward}`IsAdic.tendsto_zero_of_mem_pow` : a family whose members lie in growing powers of $`I`
+  tends to zero, provided the exponents tend to infinity.
+* {forward}`IsAdic.isTopologicallyNilpotent_of_mem` : in a ring whose topology is $`I`-adic, every
+  element of $`I` is topologically nilpotent.
+* {forward}`IsAdic.isTopologicallyNilpotent_iff_mem_radical` : conversely, a topologically nilpotent
+  element has a power in $`I`, so the topologically nilpotent elements are exactly the radical
+  of $`I`.
+* {forward}`IsAdic.isTopologicallyNilpotent_sub_one_iff` : a unit differs from $`1` by a
+  topologically nilpotent element exactly when it reduces to $`1` modulo the radical.
+* {forward}`IsAdic.isLinearTopology` : a ring whose topology is $`I`-adic is linearly topologized,
+  the {name}`IsAdic` counterpart of {name}`Ideal.isLinearTopology`.
+* {forward}`IsAdic.map_of_isOpenQuotientMap` : an open quotient ring map transports an adic
   topology to the adic topology of the extended ideal, without finite generation or completeness.
-* `IsAdic.isOpenQuotientMap_of_surjective` : conversely, a surjection onto a ring with the adic
-  topology of the extended ideal is an open quotient map.
-* `IsAdic.continuous_of_map_le_radical` : a ring homomorphism from an `I`-adic ring to a `J`-adic
-  ring is continuous when it carries the finitely generated ideal `I` into the radical of `J`.
-* `IsAdic.continuous_iff_map_le_radical` and
-  `IsAdic.continuous_iff_forall_isTopologicallyNilpotent` : when the source has a finitely
+* {forward}`IsAdic.isOpenQuotientMap_of_surjective` : conversely, a surjection onto a ring with the
+  adic topology of the extended ideal is an open quotient map.
+* {forward}`IsAdic.continuous_of_map_le_radical` : a ring homomorphism from an $`I`-adic ring to a
+  $`J`-adic ring is continuous when it carries the finitely generated ideal $`I` into the radical of
+  $`J`.
+* {forward}`IsAdic.continuous_iff_map_le_radical` and
+  {forward}`IsAdic.continuous_iff_forall_isTopologicallyNilpotent` : when the source has a finitely
   generated ideal of definition, continuity can be tested on arbitrary ideals of definition.
-* `IsAdic.continuous_iff_exists_pos_pow_map_le` : a ring homomorphism between adic rings is
-  continuous iff `(I ^ k).map f ≤ J` for some `k > 0` (no finite generation or completeness).
-* `IsAdic.of_radical_eq` and `Ideal.adicTopology_eq_of_radical_eq` : finitely generated ideals
-  with the same radical define the same adic topology.
-* `IsAdic.isAdic_iff_isOpen_and_exists_pow_le` : an ideal of definition is characterized by
+* {forward}`IsAdic.continuous_iff_exists_pos_pow_map_le` : a ring homomorphism between adic rings is
+  continuous iff $`\operatorname{map}_f(I^k) \le J` for some $`k > 0` (no finite generation or
+  completeness).
+* {forward}`IsAdic.of_radical_eq` and {forward}`Ideal.adicTopology_eq_of_radical_eq` : finitely
+  generated ideals with the same radical define the same adic topology.
+* {forward}`IsAdic.isAdic_iff_isOpen_and_exists_pow_le` : an ideal of definition is characterized by
   openness and containment of one of its powers in a fixed ideal of definition.
-* `IsAdic.exists_pow_succ_le` : some positive power of an ideal of definition lies in any open
-  ideal.
-* `IsAdic.exists_pow_succ_le_comap` : a continuous ring homomorphism carries some positive power
-  of an ideal of definition into any open ideal of its target.
-* `IsAdic.radical_eq`, `IsAdic.le_radical`, and `IsAdic.radical` : ideals of definition have
-  the same radical, and a finitely generated radical is the largest ideal of definition.
-* `Ideal.adicTopology_eq_iInf_induced`, `Ideal.adicTopology_eq_iInf_induced_pow`, and
-  `IsAdic.eq_iInf_induced` : `I.adicTopology` (and any `I`-adic topology) is the initial topology
-  induced by the quotient maps `R → R ⧸ I ^ (n + 1)` (or `R → R ⧸ I ^ n`) into discrete rings.
+* {forward}`IsAdic.exists_pow_succ_le` : some positive power of an ideal of definition lies in any
+  open ideal.
+* {forward}`IsAdic.exists_pow_succ_le_comap` : a continuous ring homomorphism carries some positive
+  power of an ideal of definition into any open ideal of its target.
+* {forward}`IsAdic.radical_eq`, {forward}`IsAdic.le_radical`, and {forward}`IsAdic.radical` : ideals
+  of definition have the same radical, and a finitely generated radical is the largest ideal of
+  definition.
+* {forward}`Ideal.adicTopology_eq_iInf_induced`, {forward}`Ideal.adicTopology_eq_iInf_induced_pow`,
+  and {forward}`IsAdic.eq_iInf_induced` : {name}`Ideal.adicTopology` of $`I` (and any $`I`-adic
+  topology) is the initial topology induced by the quotient maps $`R \to R / I^{n + 1}` (or
+  $`R \to R / I^n`) into discrete rings.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` (`github.com/MichaelStollBayreuth/EllipticCurves`,
-Apache-2.0) at commit `66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, file
-`EllipticCurves/Mathlib/Chabauty/AdicTopology.lean`, where these appear under the same names
-among that development's Mathlib-bound material. That file describes its contents as the
-`IsAdic` counterparts of `Ideal.isLinearTopology` and `WithIdeal.isTopologicallyNilpotent_of_mem`,
-which is the reading taken here.
+Adapted from Michael Stoll's EllipticCurves
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea], file
+[EllipticCurves/Mathlib/Chabauty/AdicTopology.lean][AdicTopology], where these appear under the same
+names among that development's Mathlib-bound material. That file describes its contents as the
+{name}`IsAdic` counterparts of {name}`Ideal.isLinearTopology` and
+{name}`WithIdeal.isTopologicallyNilpotent_of_mem`, which is the reading taken here.
 
 The ideal-of-definition criterion and the results about radicals additionally follow
-A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §§7.1.4–7.1.7.
+A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §§7.1.4–7.1.7.
 The open-quotient transport theorem follows Ch. 0, (7.3.5), and the initial-topology
-characterization via discrete quotients follows N. Bourbaki, *Commutative Algebra*, Ch. III, §2,
+characterization via discrete quotients follows N. Bourbaki, _Commutative Algebra_, Ch. III, §2,
 no. 6.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[AdicTopology]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Chabauty/AdicTopology.lean
 -/
 
 public section
@@ -97,7 +110,7 @@ namespace IsAdic
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] {I : Ideal R}
 
-/-- In a ring whose topology is the `I`-adic one, every power of `I` is open. -/
+/-- In a ring whose topology is the {lean}`I`-adic one, every power of {lean}`I` is open. -/
 theorem isOpen_pow (hI : IsAdic I) (n : ℕ) : IsOpen ((I ^ n : Ideal R) : Set R) :=
   letI := I.adicTopology
   hI ▸ (I.openAddSubgroup n).isOpen
@@ -127,15 +140,15 @@ theorem comap {S : Type*} [CommRing S] [TopologicalSpace S] (hI : IsAdic I)
     obtain ⟨n, -, hn⟩ := hI.hasBasis_nhds_zero.mem_iff.mp ht
     exact ⟨n, by rw [hset]; exact fun b hb ↦ hts (hn hb)⟩
 
-/-- In a ring whose topology is the `I`-adic one, every power of `I` is closed: it is an open
-additive subgroup, and an open subgroup of a topological group is closed. -/
+/-- In a ring whose topology is the {lean}`I`-adic one, every power of {lean}`I` is closed: it is an
+open additive subgroup, and an open subgroup of a topological group is closed. -/
 theorem isClosed_pow (hI : IsAdic I) (n : ℕ) : IsClosed ((I ^ n : Ideal R) : Set R) :=
   have : NonarchimedeanRing R := hI ▸ I.nonarchimedean
   AddSubgroup.isClosed_of_isOpen (I ^ n).toAddSubgroup (hI.isOpen_pow n)
 
-/-- In a ring whose topology is the `I`-adic one, a radical ideal (for instance a prime ideal) is
-open if and only if it contains `I`: an open radical ideal contains a power of `I`, hence `I`
-itself. -/
+/-- In a ring whose topology is the {lean}`I`-adic one, a radical ideal (for instance a prime ideal)
+is open if and only if it contains {lean}`I`: an open radical ideal contains a power of {lean}`I`,
+hence {lean}`I` itself. -/
 theorem isOpen_iff_le_of_isRadical (hI : IsAdic I) {P : Ideal R} (hP : P.IsRadical) :
     IsOpen (P : Set R) ↔ I ≤ P := by
   have : IsTopologicalRing R := hI ▸ I.nonarchimedean.toIsTopologicalRing
@@ -146,27 +159,30 @@ theorem isOpen_iff_le_of_isRadical (hI : IsAdic I) {P : Ideal R} (hP : P.IsRadic
       (by simpa using hI.isOpen_pow 1)
 
 open Filter Topology in
-/-- In a ring whose topology is the `I`-adic one, a family whose members lie in growing powers of
-`I` tends to zero, provided the exponents tend to infinity. Only eventual membership is needed,
-since convergence along `l` cannot see failures outside an `l`-large set; a pointwise caller
-supplies `Filter.Eventually.of_forall`. The index filter is arbitrary: `atTop` for a sequence,
-`cofinite` for the decay condition of `MvPowerSeries.HasEval`. For the powers of a single element
-of `I` use `IsAdic.isTopologicallyNilpotent_of_mem` instead. -/
+/-- In a ring whose topology is the {lean}`I`-adic one, a family whose members lie in growing powers
+of {lean}`I` tends to zero, provided the exponents tend to infinity. Only eventual membership is
+needed, since convergence along {lean}`l` cannot see failures outside an {lean}`l`-large set; a
+pointwise caller supplies {name}`Filter.Eventually.of_forall`. The index filter is arbitrary:
+{name}`atTop` for a sequence, {name}`cofinite` for the decay condition of
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Evaluation")}`MvPowerSeries.HasEval`. For the
+powers of a single element of {lean}`I` use {forward}`IsAdic.isTopologicallyNilpotent_of_mem`
+instead. -/
 theorem tendsto_zero_of_mem_pow (hI : IsAdic I) {γ : Type*} {l : Filter γ} {g : γ → R} {e : γ → ℕ}
     (hg : ∀ᶠ i in l, g i ∈ I ^ e i) (he : Tendsto e l atTop) : Tendsto g l (𝓝 0) :=
   hI.hasBasis_nhds_zero.tendsto_right_iff.2 fun k _ ↦ by
     filter_upwards [hg, he.eventually_ge_atTop k] with i hi hik
     exact Ideal.pow_le_pow_right hik hi
 
-/-- In a ring whose topology is the `I`-adic one, every element of `I` is topologically
+/-- In a ring whose topology is the {lean}`I`-adic one, every element of {lean}`I` is topologically
 nilpotent. -/
 theorem isTopologicallyNilpotent_of_mem (hI : IsAdic I) {a : R} (ha : a ∈ I) :
     IsTopologicallyNilpotent a :=
   hI.tendsto_zero_of_mem_pow (.of_forall (Ideal.pow_mem_pow ha)) Filter.tendsto_id
 
-/-- In a ring whose topology is the `I`-adic one, the topologically nilpotent elements are exactly
-the elements of the radical of `I`: a power of a topologically nilpotent element lies in the open
-ideal `I`, and if `a ^ n ∈ I` then `a ^ m ∈ I ^ k` as soon as `m ≥ n * k`. -/
+/-- In a ring whose topology is the {lean}`I`-adic one, the topologically nilpotent elements are
+exactly the elements of the radical of {lean}`I`: a power of a topologically nilpotent element lies
+in the open ideal {lean}`I`, and if $`a^n \in I` then $`a^m \in I^k` as soon as $`m \ge n \cdot k`.
+-/
 theorem isTopologicallyNilpotent_iff_mem_radical (hI : IsAdic I) {a : R} :
     IsTopologicallyNilpotent a ↔ a ∈ I.radical := by
   refine ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
@@ -178,8 +194,8 @@ theorem isTopologicallyNilpotent_iff_mem_radical (hI : IsAdic I) {a : R} :
     rw [← Nat.add_sub_of_le hm, pow_add, pow_mul]
     exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hn k)
 
-/-- In the `I`-adic topology, a unit differs from `1` by a topologically nilpotent element
-exactly when it reduces to `1` modulo `I.radical`. -/
+/-- In the {lean}`I`-adic topology, a unit differs from $`1` by a topologically nilpotent element
+exactly when it reduces to $`1` modulo {lean}`I.radical`. -/
 theorem isTopologicallyNilpotent_sub_one_iff (hI : IsAdic I) (u : Rˣ) :
     IsTopologicallyNilpotent ((u : R) - 1) ↔
       u ∈ (Units.map (Ideal.Quotient.mk I.radical : R →* R ⧸ I.radical)).ker := by
@@ -200,8 +216,8 @@ theorem le_radical {J : Ideal R} (hI : IsAdic I) (hJ : IsAdic J) : I ≤ J.radic
   rw [← hI.radical_eq hJ]
   exact Ideal.le_radical
 
-/-- An ideal defines the `I`-adic topology exactly when it is open and some power lies in `I`.
-No finite generation hypothesis is needed (EGA I, Ch. 0, 7.1.4). -/
+/-- An ideal defines the {lean}`I`-adic topology exactly when it is open and some power lies in
+{lean}`I`. No finite generation hypothesis is needed (EGA I, Ch. 0, 7.1.4). -/
 theorem isAdic_iff_isOpen_and_exists_pow_le {J : Ideal R} (hI : IsAdic I) :
     IsAdic J ↔ IsOpen (J : Set R) ∧ ∃ n : ℕ, J ^ n ≤ I := by
   have : IsTopologicalRing R := hI ▸ I.nonarchimedean.toIsTopologicalRing
@@ -257,15 +273,15 @@ theorem radical (hI : IsAdic I) (hfg : I.radical.FG) : IsAdic I.radical := by
   exact ⟨Submodule.isOpen_mono Ideal.le_radical (by simpa using hI.isOpen_pow 1),
     Ideal.exists_pow_le_of_le_radical_of_fg le_rfl hfg⟩
 
-/-- A ring whose topology is the `I`-adic one is linearly topologized: the powers of `I` form a
-neighbourhood basis of zero consisting of ideals. This is the `IsAdic` counterpart of
-`Ideal.isLinearTopology`. -/
+/-- A ring whose topology is the {lean}`I`-adic one is linearly topologized: the powers of {lean}`I`
+form a neighbourhood basis of zero consisting of ideals. This is the {name}`IsAdic` counterpart of
+{name}`Ideal.isLinearTopology`. -/
 theorem isLinearTopology (hI : IsAdic I) : IsLinearTopology R R :=
   hI ▸ I.isLinearTopology
 
-/-- A ring homomorphism from an `I`-adic ring to a `J`-adic ring is continuous as soon as it
-carries `I` into the radical of `J`, provided `I` is finitely generated. Mapping `I` into `J`
-itself is the special case `J ≤ J.radical`. -/
+/-- A ring homomorphism from an {lean}`I`-adic ring to a {lean}`J`-adic ring is continuous as soon
+as it carries {lean}`I` into the radical of {lean}`J`, provided {lean}`I` is finitely generated.
+Mapping {lean}`I` into {lean}`J` itself is the special case {lean}`J ≤ J.radical`. -/
 theorem continuous_of_map_le_radical {S : Type*} [CommRing S] [TopologicalSpace S] {J : Ideal S}
     (hI : IsAdic I) (hJ : IsAdic J) (hfg : I.FG) {f : R →+* S} (hf : I.map f ≤ J.radical) :
     Continuous f := by
@@ -305,9 +321,10 @@ theorem continuous_iff_map_le_radical {S : Type*} [CommRing S] [TopologicalSpace
     _ ≤ (I.map f).radical := Ideal.map_radical_le f
     _ ≤ J.radical := Ideal.radical_le_radical_iff.mpr hf
 
-/-- For ideals of definition `I` of `R` and `J` of `S`, a ring homomorphism `f : R →+* S` is
-continuous if and only if `(I ^ k).map f ≤ J` for some positive integer `k`, without requiring
-finite generation or completeness (EGA I, Ch. 0, 7.1.3–7.1.4; Ch. I, 10.2.2). -/
+/-- For ideals of definition {lean}`I` of {lean}`R` and {lean}`J` of {lean}`S`, a ring homomorphism
+{lean}`f : R →+* S` is continuous if and only if $`\operatorname{map}_f(I^k) \le J` for some
+positive integer $`k`, without requiring finite generation or completeness (EGA I, Ch. 0,
+7.1.3–7.1.4; Ch. I, 10.2.2). -/
 theorem continuous_iff_exists_pos_pow_map_le {S : Type*} [CommRing S] [TopologicalSpace S]
     {J : Ideal S} (hI : IsAdic I) (hJ : IsAdic J) {f : R →+* S} :
     Continuous f ↔ ∃ k > 0, (I ^ k).map f ≤ J := by
@@ -332,9 +349,9 @@ theorem continuous_iff_forall_isTopologicallyNilpotent {S : Type*} [CommRing S]
   simp only [IsMemLE.le_iff_mem_imp_mem, Ideal.mem_comap,
       hJ.isTopologicallyNilpotent_iff_mem_radical]
 
-/-- A ring whose topology is the `I`-adic one is also `J`-adic for every finitely generated ideal
-`J` with the same radical as the finitely generated ideal `I`: each power of either ideal contains
-a power of the other. -/
+/-- A ring whose topology is the {lean}`I`-adic one is also {lean}`J`-adic for every finitely
+generated ideal {lean}`J` with the same radical as the finitely generated ideal {lean}`I`: each
+power of either ideal contains a power of the other. -/
 theorem of_radical_eq {J : Ideal R} (hI : IsAdic I) (hIfg : I.FG) (hJfg : J.FG)
     (h : I.radical = J.radical) : IsAdic J := by
   have : IsTopologicalRing R := hI ▸ I.nonarchimedean.toIsTopologicalRing
@@ -378,7 +395,7 @@ theorem map_of_isOpenQuotientMap {R S : Type*} [CommRing R] [CommRing S]
     rw [hmap]
     exact Set.image_subset_iff.mpr hn
 
-/-- Conversely, a surjective ring homomorphism out of an `I`-adic ring is an open quotient map
+/-- Conversely, a surjective ring homomorphism out of an {lean}`I`-adic ring is an open quotient map
 when its target carries the adic topology of the extended ideal. Neither finite generation nor
 completeness of the defining ideal is required. -/
 theorem isOpenQuotientMap_of_surjective {R S : Type*} [CommRing R] [CommRing S]
@@ -415,8 +432,8 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R]
 
-/-- The `I`-adic topology on a commutative ring `R` is the initial topology induced by the quotient
-maps `R → R ⧸ I ^ (n + 1)` into the discrete rings `R ⧸ I ^ (n + 1)`. -/
+/-- The {lean}`I`-adic topology on a commutative ring {lean}`R` is the initial topology induced by
+the quotient maps $`R \to R / I^{n + 1}` into the discrete rings $`R / I^{n + 1}`. -/
 theorem adicTopology_eq_iInf_induced (I : Ideal R) :
     I.adicTopology =
       ⨅ n : ℕ, TopologicalSpace.induced (Ideal.Quotient.mk (I ^ (n + 1))) ⊥ := by
@@ -429,8 +446,8 @@ theorem adicTopology_eq_iInf_induced (I : Ideal R) :
   · exact (I.hasBasis_nhds_adic x).ge_iff.mpr fun n _ ↦
       mem_iInf_of_mem n (mem_principal.mpr (Set.image_mono (Ideal.pow_le_pow_right n.le_succ)))
 
-/-- The `I`-adic topology on a commutative ring `R` is the initial topology induced by the quotient
-maps `R → R ⧸ I ^ n` into the discrete rings `R ⧸ I ^ n`. -/
+/-- The {lean}`I`-adic topology on a commutative ring {lean}`R` is the initial topology induced by
+the quotient maps $`R \to R / I^n` into the discrete rings $`R / I^n`. -/
 theorem adicTopology_eq_iInf_induced_pow (I : Ideal R) :
     I.adicTopology =
       ⨅ n : ℕ, TopologicalSpace.induced (Ideal.Quotient.mk (I ^ n)) ⊥ := by
@@ -450,8 +467,8 @@ namespace IsAdic
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] {I : Ideal R}
 
-/-- If an ideal `I` defines the topology of `R`, then the topology of `R` is the initial topology
-induced by the quotient maps `R → R ⧸ I ^ (n + 1)` into discrete rings. -/
+/-- If an ideal {lean}`I` defines the topology of {lean}`R`, then the topology of {lean}`R` is the
+initial topology induced by the quotient maps $`R \to R / I^{n + 1}` into discrete rings. -/
 theorem eq_iInf_induced (hI : IsAdic I) :
     ‹TopologicalSpace R› =
       ⨅ n : ℕ, TopologicalSpace.induced (Ideal.Quotient.mk (I ^ (n + 1))) ⊥ :=

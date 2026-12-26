@@ -9,25 +9,28 @@ public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Topology.Compactness.Paracompact
 
+set_option doc.verso true
+
 /-!
 # The coarse topology of a groupoid
 
 The coarse space of a categorical groupoid is the native quotient of its objects by
-`CategoryTheory.isIsomorphicSetoid`, with the quotient topology. A continuous source and an
+{name}`CategoryTheory.isIsomorphicSetoid`, with the quotient topology. A continuous source and an
 open target make the quotient projection open. A closed source-target range then makes the
 coarse space Hausdorff. In particular these conclusions apply to proper étale presentations.
 No topology on individual hom types, and no replacement groupoid carrier, is needed.
 
 Second countability and local compactness descend along the open quotient by
-`Topology.IsOpenQuotientMap.secondCountableTopology` and
-`Topology.IsOpenQuotientMap.locallyCompactSpace`. Together with Hausdorffness, these give
-paracompactness when the object space is locally compact and second countable. This is the
-topology needed for partitions of unity and locally finite covers on an orbifold coarse space.
-The hypotheses concern actual total arrows; ineffective isotropy is not removed.
+{name}`Topology.IsOpenQuotientMap.secondCountableTopology` and
+{name (scope := "Mathlib.Topology.Compactness.LocallyCompact")}`Topology.IsOpenQuotientMap.locallyCompactSpace`.
+Together with Hausdorffness, these give paracompactness when the object space is locally compact and
+second countable. This is the topology needed for partitions of unity and locally finite covers on
+an orbifold coarse space. The hypotheses concern actual total arrows; ineffective isotropy is not
+removed.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -69,11 +72,11 @@ theorem setOf_isomorphismClassesMk_eq_eq_range :
   · rintro ⟨a, rfl⟩
     exact isomorphismClassesMk_eq_iff.mpr ⟨a.hom⟩
 
-/-- Let `r` be a relation on a set `U` of objects that relates any two objects joined by an
-arrow, for instance the restriction of `isIsomorphicSetoid C`. A map from `U / r` to the
-isomorphism classes sending the class of each `y` to the isomorphism class of `y` is injective.
-Such a map exists only if `r` relates no other objects, so `r` is then the restriction of
-`isIsomorphicSetoid C`. -/
+/-- Let {lean}`r` be a relation on a set {lean}`U` of objects that relates any two objects joined by
+an arrow, for instance the restriction of {lean}`isIsomorphicSetoid C`. A map from $`U / r` to the
+isomorphism classes sending the class of each $`y` to the isomorphism class of $`y` is injective.
+Such a map exists only if {lean}`r` relates no other objects, so {lean}`r` is then the restriction
+of {lean}`isIsomorphicSetoid C`. -/
 theorem injective_of_mk_eq_isomorphismClassesMk {U : Set C} {r : Setoid U}
     {φ : Quotient r → Quotient (isIsomorphicSetoid C)}
     (hr : ∀ y y' : U, Nonempty ((y : C) ⟶ y') → r y y')
@@ -126,11 +129,11 @@ theorem paracompactSpace_isomorphismClasses [LocallyCompactSpace C] [SecondCount
   let := t2Space_isomorphismClasses hs ht hc
   infer_instance
 
-/-- **Open subsets give open pieces of the coarse space.** Let `r` be a relation on an open set
-`U` of objects that relates any two objects joined by an arrow. With continuous source and
-open target, a map from `U / r` to the isomorphism classes sending the class of each `y` to the
-isomorphism class of `y` is an open embedding. So the coarse space of the full subgroupoid on `U`
-is an open subspace of the coarse space. -/
+/-- *Open subsets give open pieces of the coarse space.* Let {lean}`r` be a relation on an open set
+{lean}`U` of objects that relates any two objects joined by an arrow. With continuous source and
+open target, a map from $`U / r` to the isomorphism classes sending the class of each $`y` to the
+isomorphism class of $`y` is an open embedding. So the coarse space of the full subgroupoid on
+{lean}`U` is an open subspace of the coarse space. -/
 theorem isOpenEmbedding_of_mk_eq_isomorphismClassesMk {U : Set C} {r : Setoid U}
     {φ : Quotient r → Quotient (isIsomorphicSetoid C)} (hU : IsOpen U)
     (hs : Continuous (Quiver.Total.left : Quiver.Total C → C))

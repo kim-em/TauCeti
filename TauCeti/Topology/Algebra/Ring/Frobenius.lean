@@ -7,23 +7,26 @@ module
 
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the Frobenius automorphism
 
-On a perfect ring of characteristic `p` with continuous multiplication, the Frobenius automorphism
-`frobeniusEquiv R p : x ↦ x ^ p` is continuous, since `x ↦ x ^ p` is.
+On a perfect ring of characteristic $`p` with continuous multiplication, the Frobenius automorphism
+{name}`frobeniusEquiv` of $`R` and $`p`, $`x \mapsto x^p`, is continuous, since $`x \mapsto x^p` is.
 
 ## Main statements
 
-* `TauCeti.continuous_frobeniusEquiv`: the Frobenius automorphism is continuous.
+* {forward}`TauCeti.continuous_frobeniusEquiv`: the Frobenius automorphism is continuous.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Frobenius automorphism `x ↦ x ^ p` of a perfect ring with continuous multiplication is
+/-- The Frobenius automorphism $`x \mapsto x^p` of a perfect ring with continuous multiplication is
 continuous. -/
 theorem continuous_frobeniusEquiv (R : Type*) [CommSemiring R] [TopologicalSpace R]
     [ContinuousMul R] (p : ℕ) [ExpChar R p] [PerfectRing R p] :

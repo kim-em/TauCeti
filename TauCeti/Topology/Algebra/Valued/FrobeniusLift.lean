@@ -8,47 +8,53 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius eigenvectors over complete discretely valued fields
 
-Let `K` be a complete nonarchimedean field whose valuation ring `𝒪[K]` is a discrete valuation
-ring, and let `σ` be a `q`-Frobenius lift on `K` for some `q > 1`: a ring endomorphism with
-`‖σ a - a ^ q‖ < 1` whenever `‖a‖ ≤ 1`, so that `σ` induces the `q`-th power map on the residue
-field `𝓀[K]`. Such a lift forces `q` to vanish in `𝓀[K]` as soon as `𝓀[K]` is infinite.
+Let $`K` be a complete nonarchimedean field whose valuation ring $`\mathcal{O}[K]` is a discrete
+valuation ring, and let $`\sigma` be a $`q`-Frobenius lift on $`K` for some $`q > 1`: a ring
+endomorphism with $`\|\sigma a - a^q\| < 1` whenever $`\|a\| \le 1`, so that $`\sigma` induces the
+$`q`-th power map on the residue field $`\mathcal{k}[K]`. Such a lift forces $`q` to vanish in
+$`\mathcal{k}[K]` as soon as $`\mathcal{k}[K]` is infinite.
 
-When moreover `σ` preserves norms and `𝓀[K]` is algebraically closed, the `σ`-semilinear
-equation `σ c = u * c` has solutions for every `u` with `‖u‖ ≤ 1`, close to any approximate
-solution: this is a form of Lang's theorem. A correction `c ↦ c + e * z`, where `e` is the current
-error and the residue of `z` is a root of a polynomial `X ^ q - a X + b` over `𝓀[K]`, lowers the
-error by the factor `‖ϖ‖` of a uniformizer, and completeness gives the limit.
+When moreover $`\sigma` preserves norms and $`\mathcal{k}[K]` is algebraically closed, the
+$`\sigma`-semilinear equation $`\sigma(c) = u \cdot c` has solutions for every $`u` with
+$`\|u\| \le 1`, close to any approximate solution: this is a form of Lang's theorem. A correction
+$`c \mapsto c + e \cdot z`, where $`e` is the current error and the residue of $`z` is a root of a
+polynomial $`X^q - a X + b` over $`\mathcal{k}[K]`, lowers the error by the factor $`\|\varpi\|` of
+a uniformizer, and completeness gives the limit.
 
-For the field `K^σ` of elements fixed by `σ` this gives the following.
+For the field $`K^{\sigma}` of elements fixed by $`\sigma` this gives the following.
 
-* `K^σ` attains every norm of `K`: its value group is that of `K`.
-* Every root of `X ^ q - X` in `𝓀[K]` is the residue of an element of `K^σ`.
+* $`K^{\sigma}` attains every norm of $`K`: its value group is that of $`K`.
+* Every root of $`X^q - X` in $`\mathcal{k}[K]` is the residue of an element of $`K^{\sigma}`.
 
-These are the inputs for identifying the coefficient field of `σ`-semilinear structures, such as
-Frobenius structures on differential modules, over a field with algebraically closed residue
-field. For the Witt vectors of an algebraically closed field, Mathlib proves a related statement
-by a Witt-vector computation (`WittVector.exists_frobenius_solution_fractionRing`).
+These are the inputs for identifying the coefficient field of $`\sigma`-semilinear structures, such
+as Frobenius structures on differential modules, over a field with algebraically closed residue
+field. For the Witt vectors of an algebraically closed field, Mathlib proves a related statement by
+a Witt-vector computation
+({name (scope := "Mathlib.RingTheory.WittVector.FrobeniusFractionField")}`WittVector.exists_frobenius_solution_fractionRing`).
 
 ## Main results
 
-* `Valued.integer.natCast_eq_zero_of_norm_apply_sub_pow_lt_one`: a `q`-Frobenius lift on a field
-  with infinite residue field forces `(q : 𝓀[K]) = 0`.
-* `RingHom.exists_apply_eq_mul_and_norm_sub_le`: an approximate solution `c₀` of `σ c = u * c`
-  lies within `‖σ c₀ - u * c₀‖` of an exact solution.
-* `RingHom.exists_norm_eq_one_and_apply_eq_mul`: for `‖u‖ = 1`, `σ c = u * c` has a solution of
-  norm `1`.
-* `RingHom.exists_apply_eq_self_and_norm_eq`: every norm of `K` is the norm of an element fixed
-  by `σ`.
-* `RingHom.exists_apply_eq_self_and_residue_eq`: every root of `X ^ q - X` in `𝓀[K]` is the residue
-  of an element of `𝒪[K]` fixed by `σ`.
+* {forward}`Valued.integer.natCast_eq_zero_of_norm_apply_sub_pow_lt_one`: a $`q`-Frobenius lift on a
+  field with infinite residue field forces $`(q : \mathcal{k}[K]) = 0`.
+* {forward}`RingHom.exists_apply_eq_mul_and_norm_sub_le`: an approximate solution $`c_0` of
+  $`\sigma(c) = u \cdot c` lies within $`\|\sigma(c_0) - u \cdot c_0\|` of an exact solution.
+* {forward}`RingHom.exists_norm_eq_one_and_apply_eq_mul`: for $`\|u\| = 1`, $`\sigma(c) = u \cdot c`
+  has a solution of norm $`1`.
+* {forward}`RingHom.exists_apply_eq_self_and_norm_eq`: every norm of $`K` is the norm of an element
+  fixed by $`\sigma`.
+* {forward}`RingHom.exists_apply_eq_self_and_residue_eq`: every root of $`X^q - X` in
+  $`\mathcal{k}[K]` is the residue of an element of $`\mathcal{O}[K]` fixed by $`\sigma`.
 
 ## References
 
-* N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*, arXiv:1910.03871, Appendix A,
+* N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_, arXiv:1910.03871, Appendix A,
   Lemma A.1(2) and its proof.
 -/
 
@@ -62,8 +68,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] (σ : K �
 include hσq
 
 variable {σ} in
-/-- A `q`-Frobenius lift `σ` on a field with infinite residue field forces `q` to vanish in the
-residue field: the `q`-th power map, the reduction of `σ`, is additive. -/
+/-- A {lean}`q`-Frobenius lift {lean}`σ` on a field with infinite residue field forces {lean}`q` to
+vanish in the residue field: the {lean}`q`-th power map, the reduction of {lean}`σ`, is additive. -/
 theorem Valued.integer.natCast_eq_zero_of_norm_apply_sub_pow_lt_one [Infinite 𝓀[K]] (hq : 1 < q) :
     (q : 𝓀[K]) = 0 := by
   have hadd (ξ : 𝓀[K]) : (ξ + 1) ^ q = ξ ^ q + 1 := by
@@ -90,8 +96,8 @@ theorem Valued.integer.natCast_eq_zero_of_norm_apply_sub_pow_lt_one [Infinite �
 
 namespace RingHom
 
-/-- Under a `q`-Frobenius lift `σ`, an element `z` of `𝒪[K]` whose residue is a root of the
-reduction of `X ^ q - a X + b` satisfies `‖σ z - a z + b‖ < 1`. -/
+/-- Under a {lean}`q`-Frobenius lift {lean}`σ`, an element {lean}`z` of $`\mathcal{O}[K]` whose
+residue is a root of the reduction of $`X^q - a X + b` satisfies $`\|\sigma z - a z + b\| < 1`. -/
 private theorem norm_apply_sub_mul_add_lt_one {z a b : 𝒪[K]}
     (h : residue 𝒪[K] z ^ q - residue 𝒪[K] a * residue 𝒪[K] z + residue 𝒪[K] b = 0) :
     ‖σ z - a * z + b‖ < 1 := by
@@ -106,8 +112,9 @@ private theorem norm_apply_sub_mul_add_lt_one {z a b : 𝒪[K]}
 
 variable [IsAlgClosed 𝓀[K]]
 
-/-- Over an algebraically closed residue field, for all `a b : 𝒪[K]` there is `z : 𝒪[K]` with
-`‖σ z - a z + b‖ < 1`: the residue of `z` is a root of the reduction of `X ^ q - a X + b`. -/
+/-- Over an algebraically closed residue field, for all $`a b : \mathcal{O}[K]` there is
+$`z : \mathcal{O}[K]` with $`\|\sigma z - a z + b\| < 1`: the residue of $`z` is a root of the
+reduction of $`X^q - a X + b`. -/
 private theorem exists_norm_apply_sub_mul_add_lt_one (hq : 1 < q) (a b : 𝒪[K]) :
     ∃ z : 𝒪[K], ‖σ z - a * z + b‖ < 1 := by
   let P : 𝓀[K][X] := X ^ q - (C (residue 𝒪[K] a) * X - C (residue 𝒪[K] b))
@@ -126,9 +133,9 @@ private theorem exists_norm_apply_sub_mul_add_lt_one (hq : 1 < q) (a b : 𝒪[K]
     simpa [P] using hξ
   linear_combination this
 
-/-- Over an algebraically closed residue field, for `u : 𝒪[K]` of norm `1` there is `z : 𝒪[K]` of
-norm `1` with `‖σ z - u z‖ < 1`: the residue of `z` is a nonzero root of the reduction of
-`X ^ q - u X`. -/
+/-- Over an algebraically closed residue field, for $`u : \mathcal{O}[K]` of norm $`1` there is
+$`z : \mathcal{O}[K]` of norm $`1` with $`\|\sigma z - u z\| < 1`: the residue of $`z` is a nonzero
+root of the reduction of $`X^q - u X`. -/
 private theorem exists_norm_eq_one_and_norm_apply_sub_mul_lt_one (hq : 1 < q) {u : 𝒪[K]}
     (hu : ‖(u : K)‖ = 1) : ∃ z : 𝒪[K], ‖(z : K)‖ = 1 ∧ ‖σ z - u * z‖ < 1 := by
   have hu₀ : residue 𝒪[K] u ≠ 0 := by
@@ -151,8 +158,9 @@ private theorem exists_norm_eq_one_and_norm_apply_sub_mul_lt_one (hq : 1 < q) {u
 variable [IsDiscreteValuationRing 𝒪[K]] (hσ : ∀ a, ‖σ a‖ = ‖a‖)
 include hσ
 
-/-- One step of successive approximation for `σ c = u * c`: a correction of `c` by at most the
-error `‖σ c - u * c‖` multiplies the error by at most the norm of a uniformizer `ϖ`. -/
+/-- One step of successive approximation for {lean}`σ c = u * c`: a correction of {lean}`c` by at
+most the error {lean}`‖σ c - u * c‖` multiplies the error by at most the norm of a uniformizer
+{lean}`ϖ`. -/
 private theorem exists_norm_sub_le_and_norm_apply_sub_mul_le (hq : 1 < q) {ϖ : 𝒪[K]}
     (hϖ : Irreducible ϖ) {u : K} (hu : ‖u‖ ≤ 1) (c : K) :
     ∃ c' : K, ‖c' - c‖ ≤ ‖σ c - u * c‖ ∧ ‖σ c' - u * c'‖ ≤ ‖ϖ‖ * ‖σ c - u * c‖ := by
@@ -178,10 +186,11 @@ private theorem exists_norm_sub_le_and_norm_apply_sub_mul_le (hq : 1 < q) {ϖ : 
 
 variable [CompleteSpace K]
 
-/-- **Lang's theorem for a Frobenius lift.** Let `K` be complete with discrete valuation ring and
-algebraically closed residue field, and `σ` a norm-preserving `q`-Frobenius lift (`q > 1`). For
-every `u` with `‖u‖ ≤ 1` and every `c₀ : K`, the equation `σ c = u * c` has a solution `c` with
-`‖c - c₀‖ ≤ ‖σ c₀ - u * c₀‖`. -/
+/-- *Lang's theorem for a Frobenius lift.* Let {lean}`K` be complete with discrete valuation ring
+and algebraically closed residue field, and {lean}`σ` a norm-preserving {lean}`q`-Frobenius lift
+($`q > 1`). For every {lean}`u` with $`\|u\| \le 1` and every $`c_0 : K`, the equation
+$`\sigma(c) = u \cdot c` has a solution $`c` with $`\|c - c_0\| \le \|\sigma(c_0) - u \cdot c_0\|`.
+-/
 theorem exists_apply_eq_mul_and_norm_sub_le (hq : 1 < q) {u : K} (hu : ‖u‖ ≤ 1) (c₀ : K) :
     ∃ c, σ c = u * c ∧ ‖c - c₀‖ ≤ ‖σ c₀ - u * c₀‖ := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
@@ -223,7 +232,7 @@ theorem exists_apply_eq_mul_and_norm_sub_le (hq : 1 < q) {u : K} (hu : ‖u‖ �
         exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hstep n) ih)
     exact le_of_tendsto' (hc'.sub_const c₀).norm hb
 
-/-- For `‖u‖ = 1`, the equation `σ c = u * c` has a solution of norm `1`. -/
+/-- For $`\|u\| = 1`, the equation $`\sigma(c) = u \cdot c` has a solution of norm $`1`. -/
 theorem exists_norm_eq_one_and_apply_eq_mul (hq : 1 < q) {u : K} (hu : ‖u‖ = 1) :
     ∃ c, ‖c‖ = 1 ∧ σ c = u * c := by
   obtain ⟨z, hz₁, hz⟩ := exists_norm_eq_one_and_norm_apply_sub_mul_lt_one σ hσq hq
@@ -234,8 +243,8 @@ theorem exists_norm_eq_one_and_apply_eq_mul (hq : 1 < q) {u : K} (hu : ‖u‖ =
   exact IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by linarith) |>.trans
     (max_eq_right (by linarith))
 
-/-- Every norm of `K` is the norm of an element fixed by `σ`: the field fixed by `σ` has the same
-value group as `K`. -/
+/-- Every norm of {lean}`K` is the norm of an element fixed by {lean}`σ`: the field fixed by
+{lean}`σ` has the same value group as {lean}`K`. -/
 theorem exists_apply_eq_self_and_norm_eq (hq : 1 < q) (x : K) : ∃ b, σ b = b ∧ ‖b‖ = ‖x‖ := by
   rcases eq_or_ne x 0 with rfl | hx
   · exact ⟨0, map_zero σ, rfl⟩
@@ -246,8 +255,8 @@ theorem exists_apply_eq_self_and_norm_eq (hq : 1 < q) (x : K) : ∃ b, σ b = b 
   rw [map_mul, hc]
   field_simp
 
-/-- Every root of `X ^ q - X` in the residue field `𝓀[K]` is the residue of an element of `𝒪[K]`
-fixed by `σ`. -/
+/-- Every root of $`X^q - X` in the residue field $`\mathcal{k}[K]` is the residue of an element of
+$`\mathcal{O}[K]` fixed by {lean}`σ`. -/
 theorem exists_apply_eq_self_and_residue_eq (hq : 1 < q) {ξ : 𝓀[K]} (hξ : ξ ^ q = ξ) :
     ∃ b : 𝒪[K], σ b = b ∧ residue 𝒪[K] b = ξ := by
   obtain ⟨a, rfl⟩ := residue_surjective ξ

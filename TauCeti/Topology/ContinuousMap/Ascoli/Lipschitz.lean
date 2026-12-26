@@ -8,17 +8,20 @@ module
 public import TauCeti.Topology.ContinuousMap.Ascoli
 
 import Mathlib.Topology.MetricSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps with values in a compact set
 
-For a pseudo-emetric space `X` and an emetric space `Y`, the `C`-Lipschitz maps `X → Y` with
-values in a compact set `K` form a compact subset of `C(X, Y)`
-(`TauCeti.isCompact_setOf_lipschitzWith_forall_apply_mem`). This is the Arzelà–Ascoli theorem: a
-common Lipschitz constant makes the family equicontinuous, and its values at each point lie in `K`.
-Unlike `TauCeti.isCompact_setOfPred_lipschitzWith`, the target need not be compact, so this applies
-to families of paths in a compact subset of a normed space, such as the paths `t ↦ u(s, t)` of a
-map with bounded derivative on a half-strip.
+For a pseudo-emetric space $`X` and an emetric space $`Y`, the $`C`-Lipschitz maps $`X \to Y` with
+values in a compact set $`K` form a compact subset of $`C(X, Y)`
+({forward}`TauCeti.isCompact_setOf_lipschitzWith_forall_apply_mem`). This is the Arzelà–Ascoli
+theorem: a common Lipschitz constant makes the family equicontinuous, and its values at each point
+lie in $`K`. Unlike {name}`TauCeti.isCompact_setOfPred_lipschitzWith`, the target need not be
+compact, so this applies to families of paths in a compact subset of a normed space, such as the
+paths $`t \mapsto u(s, t)` of a map with bounded derivative on a half-strip.
 -/
 
 public section
@@ -28,8 +31,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- **Arzelà–Ascoli for Lipschitz maps into a compact set.** The `C`-Lipschitz maps with values in
-a compact set `K` form a compact subset of `C(X, Y)`. -/
+/-- *Arzelà–Ascoli for Lipschitz maps into a compact set.* The {lean}`C`-Lipschitz maps with values
+in a compact set {lean}`K` form a compact subset of $`C(X, Y)`. -/
 theorem isCompact_setOf_lipschitzWith_forall_apply_mem {X Y : Type*} [PseudoEMetricSpace X]
     [EMetricSpace Y] (C : ℝ≥0) {K : Set Y} (hK : IsCompact K) :
     IsCompact {f : C(X, Y) | LipschitzWith C f ∧ ∀ x, f x ∈ K} := by

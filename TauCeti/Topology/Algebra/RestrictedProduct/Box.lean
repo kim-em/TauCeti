@@ -7,57 +7,68 @@ module
 
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 public import Mathlib.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate boxes and the open-box basis of a restricted product
 
-For a restricted product `Πʳ i, [R i, A i]_[𝓕]` and a family of subsets `C : ∀ i, Set (R i)`, the
-coordinate box `RestrictedProduct.box C` is `{x | ∀ i, x i ∈ C i}`, the preimage of `Set.univ.pi C`
-under the coercion to the full product. Coordinate boxes supply the canonical neighbourhood basis
-and explicit π-systems needed to establish second countability, Borel σ-algebra generation, and
-restricted Haar measure constructions on adelic and local-global restricted products.
+For a restricted product $`\Pi^r i, [R i, A i]_{\mathcal{F}}` and a family of subsets
+$`C : \forall i, \operatorname{Set}(R i)`, the coordinate box
+{forward_lean}`RestrictedProduct.box C` is $`\{x \mid \forall i, x i \in C i\}`, the preimage of
+{forward_lean}`Set.univ.pi C` under the coercion to the full product. Coordinate boxes supply the
+canonical neighbourhood basis and explicit π-systems needed to establish second countability, Borel
+σ-algebra generation, and restricted Haar measure constructions on adelic and local-global
+restricted products.
 
 This file develops the set-theoretic, algebraic, closedness, compactness, and openness API of
-coordinate boxes without extraneous openness assumptions on `A i`. In particular, it proves a
-sufficient condition (`isOpenEmbedding_inclusion_principal_of_forall_mem`) for a cofinite
-principal-stage inclusion to be an open embedding that requires openness of `A i` only on the
-constrained index set `S` (allowing restricted products with cofinitely open reference sets to be
-covered by open stages), and shows that over the cofinite filter the open cofinitely-`A i` boxes
-form a neighbourhood basis and a topological basis whenever `A i` is open for cofinitely many `i`.
+coordinate boxes without extraneous openness assumptions on $`A i`. In particular, it proves a
+sufficient condition
+({forward (full := RestrictedProduct.isOpenEmbedding_inclusion_principal_of_forall_mem)}`isOpenEmbedding_inclusion_principal_of_forall_mem`)
+for a cofinite principal-stage inclusion to be an open embedding that requires openness of $`A i`
+only on the constrained index set $`S` (allowing restricted products with cofinitely open reference
+sets to be covered by open stages), and shows that over the cofinite filter the open
+cofinitely-$`A i` boxes form a neighbourhood basis and a topological basis whenever $`A i` is open
+for cofinitely many $`i`.
 
 The eventual openness and compactness arguments for coordinate boxes generalize those in
-`TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`, which adapts them from the FLT project
-(`ImperialCollegeLondon/FLT`, file `TopologicalSpace.lean`, source commit
-`bc2fe8ff7396469a16c2a6d51d6117f5825d93a0`, FLT PR #1088, Apache 2.0), whose source file credits
+{module -checked}`TauCeti.Topology.Algebra.RestrictedProduct.Basic`, which adapts them from the FLT
+project ([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), file
+{module -checked}`TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace`, source commit
+bc2fe8ff7396469a16c2a6d51d6117f5825d93a0, FLT PR #1088, Apache 2.0), whose source file credits
 Matthew Jasper, Kevin Buzzard, Bhavik Mehta, Ruben Van de Velde, Bryan Wang Peng Jun, and Pietro
 Monticone.
 
 ## Main definitions
 
-* `RestrictedProduct.box`: the coordinate box `{x | ∀ i, x i ∈ C i}` in `Πʳ i, [R i, A i]_[𝓕]`.
-* `RestrictedProduct.cofiniteOpenBoxes`: the family of boxes `box C` in `Πʳ i, [R i, A i]` with
-  every `C i` open and `C i = A i` for cofinitely many `i`.
+* {forward}`RestrictedProduct.box`: the coordinate box $`\{x \mid \forall i, x i \in C i\}` in
+  $`\Pi^r i, [R i, A i]_{\mathcal{F}}`.
+* {forward}`RestrictedProduct.cofiniteOpenBoxes`: the family of boxes
+  {forward_lean (ns := RestrictedProduct)}`box C` in $`\Pi^r i, [R i, A i]` with every $`C i` open
+  and $`C i = A i` for cofinitely many $`i`.
 
 ## Main statements
 
-* `RestrictedProduct.isOpenEmbedding_inclusion_principal_of_forall_mem`: for cofinite `S`, the
-  inclusion of `Πʳ i, [R i, A i]_[𝓟 S]` into `Πʳ i, [R i, A i]` is an open embedding as soon as
-  `A i` is open for every `i ∈ S`.
-* `RestrictedProduct.isOpen_box` and `RestrictedProduct.isCompact_box`: `box C` is open in
-  `Πʳ i, [R i, A i]` when every `C i` is open and `A i ⊆ C i` cofinitely, and compact in
-  `Πʳ i, [R i, A i]_[𝓕]` when every `C i` is compact and `C i ⊆ A i` `𝓕`-eventually, with no
-  openness assumption on `A i`.
-* `RestrictedProduct.hasBasis_nhds_open_box` and
-  `RestrictedProduct.isTopologicalBasis_cofiniteOpenBoxes`: when `A i` is open for cofinitely many
-  `i`, the open cofinitely-`A i` boxes form a neighbourhood basis at every point and a topological
-  basis of `Πʳ i, [R i, A i]`.
+* {forward}`RestrictedProduct.isOpenEmbedding_inclusion_principal_of_forall_mem`: for cofinite $`S`,
+  the inclusion of $`\Pi^r i, [R i, A i]_{\mathcal{P} S}` into $`\Pi^r i, [R i, A i]` is an open
+  embedding as soon as $`A i` is open for every $`i \in S`.
+* {forward}`RestrictedProduct.isOpen_box` and {forward}`RestrictedProduct.isCompact_box`:
+  {forward_lean (ns := RestrictedProduct)}`box C` is open in $`\Pi^r i, [R i, A i]` when every
+  $`C i` is open and $`A i \subseteq C i` cofinitely, and compact in
+  $`\Pi^r i, [R i, A i]_{\mathcal{F}}` when every $`C i` is compact and $`C i \subseteq A i`
+  $`\mathcal{F}`-eventually, with no openness assumption on $`A i`.
+* {forward}`RestrictedProduct.hasBasis_nhds_open_box` and
+  {forward}`RestrictedProduct.isTopologicalBasis_cofiniteOpenBoxes`: when $`A i` is open for
+  cofinitely many $`i`, the open cofinitely-$`A i` boxes form a neighbourhood basis at every point
+  and a topological basis of $`\Pi^r i, [R i, A i]`.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* V. Platonov, A. Rapinchuk, and I. Rapinchuk, *Algebraic Groups and Number Theory*, 2nd ed.,
+* N. Bourbaki, _General Topology_.
+* V. Platonov, A. Rapinchuk, and I. Rapinchuk, _Algebraic Groups and Number Theory_, 2nd ed.,
   Lemma 3.63.
-* A. Weil, *Basic Number Theory*.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -71,36 +82,36 @@ section SetTheory
 
 variable {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)} {𝓕 : Filter ι}
 
-/-- The coordinate box `{x | ∀ i, x i ∈ C i}` in a restricted product `Πʳ i, [R i, A i]_[𝓕]`,
-cut out by a family of subsets `C : ∀ i, Set (R i)`. -/
+/-- The coordinate box $`\{x \mid \forall i, x i \in C i\}` in a restricted product
+{lean}`Πʳ i, [R i, A i]_[𝓕]`, cut out by a family of subsets {lean}`C : ∀ i, Set (R i)`. -/
 def box (C : ∀ i, Set (R i)) : Set (Πʳ i, [R i, A i]_[𝓕]) :=
   {x | ∀ i, x i ∈ C i}
 
-/-- Unfolding `box C` as `{x | ∀ i, x i ∈ C i}`. -/
+/-- Unfolding {lean}`box C` as $`\{x \mid \forall i, x i \in C i\}`. -/
 theorem box_def (C : ∀ i, Set (R i)) :
     (box C : Set (Πʳ i, [R i, A i]_[𝓕])) = {x | ∀ i, x i ∈ C i} :=
   (rfl)
 
-/-- Membership in `box C` means every coordinate lies in the corresponding factor `C i`. -/
+/-- Membership in {lean}`box C` means every coordinate lies in the corresponding factor $`C i`. -/
 @[simp, grind =]
 theorem mem_box {C : ∀ i, Set (R i)} {x : Πʳ i, [R i, A i]_[𝓕]} :
     x ∈ box C ↔ ∀ i, x i ∈ C i :=
   Iff.rfl
 
-/-- `box C` is the preimage of `Set.univ.pi C` under coercion to the full product. -/
+/-- {lean}`box C` is the preimage of {lean}`Set.univ.pi C` under coercion to the full product. -/
 @[simp]
 theorem preimage_coe_univ_pi (C : ∀ i, Set (R i)) :
     ((↑) : Πʳ i, [R i, A i]_[𝓕] → Π i, R i) ⁻¹' univ.pi C = box C := by
   ext x
   simp
 
-/-- `box C` is the intersection of the single-coordinate preimages of `C i`. -/
+/-- {lean}`box C` is the intersection of the single-coordinate preimages of $`C i`. -/
 theorem box_eq_iInter (C : ∀ i, Set (R i)) :
     (box C : Set (Πʳ i, [R i, A i]_[𝓕])) = ⋂ i, (fun x ↦ x i) ⁻¹' C i := by
   ext x
   simp
 
-/-- The box whose factors are all `Set.univ` is the whole restricted product. -/
+/-- The box whose factors are all {name}`Set.univ` is the whole restricted product. -/
 @[simp]
 theorem box_univ :
     (box (fun i ↦ (univ : Set (R i))) : Set (Πʳ i, [R i, A i]_[𝓕])) = univ := by
@@ -114,8 +125,8 @@ theorem box_eq_empty_of_eq_empty {C : ∀ i, Set (R i)} {i : ι} (hi : C i = ∅
   simp only [mem_box, mem_empty_iff_false, iff_false, not_forall]
   exact ⟨i, by simp [hi]⟩
 
-/-- A box in `Πʳ i, [R i, A i]_[𝓕]` is nonempty if and only if every factor `C i` is nonempty and
-`C i ∩ A i` is nonempty for `𝓕`-eventually all `i`. -/
+/-- A box in {lean}`Πʳ i, [R i, A i]_[𝓕]` is nonempty if and only if every factor $`C i` is nonempty
+and $`C i \cap A i` is nonempty for {lean}`𝓕`-eventually all $`i`. -/
 theorem nonempty_box_iff {C : ∀ i, Set (R i)} :
     (box C : Set (Πʳ i, [R i, A i]_[𝓕])).Nonempty ↔
       (∀ i, (C i).Nonempty) ∧ ∀ᶠ i in 𝓕, (C i ∩ A i).Nonempty := by
@@ -134,8 +145,8 @@ theorem nonempty_box_iff {C : ∀ i, Set (R i)} :
     rw [mk_apply]
     by_cases hi : (C i ∩ A i).Nonempty <;> simp [x, hi, hgC, hf]
 
-/-- When `C i ⊆ A i` for `𝓕`-eventually all `i`, `box C` is nonempty if and only if every factor
-`C i` is nonempty. -/
+/-- When $`C i \subseteq A i` for {lean}`𝓕`-eventually all $`i`, {lean}`box C` is nonempty if and
+only if every factor $`C i` is nonempty. -/
 theorem nonempty_box_iff_of_eventually_subset {C : ∀ i, Set (R i)}
     (hCA : ∀ᶠ i in 𝓕, C i ⊆ A i) :
     (box C : Set (Πʳ i, [R i, A i]_[𝓕])).Nonempty ↔ ∀ i, (C i).Nonempty := by
@@ -143,8 +154,8 @@ theorem nonempty_box_iff_of_eventually_subset {C : ∀ i, Set (R i)}
   intro hC
   exact hCA.mono fun i hi ↦ (hC i).mono (subset_inter Subset.rfl hi)
 
-/-- When `C i ⊆ A i` for `𝓕`-eventually all `i`, `box C` is empty if and only if some factor `C i`
-is empty. -/
+/-- When $`C i \subseteq A i` for {lean}`𝓕`-eventually all $`i`, {lean}`box C` is empty if and only
+if some factor $`C i` is empty. -/
 theorem box_eq_empty_iff_of_eventually_subset {C : ∀ i, Set (R i)}
     (hCA : ∀ᶠ i in 𝓕, C i ⊆ A i) :
     (box C : Set (Πʳ i, [R i, A i]_[𝓕])) = ∅ ↔ ∃ i, C i = ∅ := by
@@ -170,16 +181,16 @@ theorem box_iInter {κ : Sort*} (C : κ → ∀ i, Set (R i)) :
   simp only [mem_box, mem_iInter]
   exact forall_comm
 
-/-- Pulling `box C` back along `inclusion R A h` (`h : 𝓕 ≤ 𝓖`) gives `box C` at the coarser
-filter `𝓖`. -/
+/-- Pulling {lean}`box C` back along {lean}`inclusion R A h` ($`h : \mathcal{F} \le \mathcal{G}`)
+gives {lean}`box C` at the coarser filter {lean}`𝓖`. -/
 @[simp]
 theorem preimage_inclusion_box {𝓖 : Filter ι} (h : 𝓕 ≤ 𝓖) (C : ∀ i, Set (R i)) :
     inclusion R A h ⁻¹' box C = box C := by
   ext x
   simp
 
-/-- Pulling `box E` back along `RestrictedProduct.map φ hφ` gives the box of coordinatewise
-preimages `φ i ⁻¹' E i`. -/
+/-- Pulling {lean}`box E` back along {lean}`RestrictedProduct.map φ hφ` gives the box of
+coordinatewise preimages $`(\varphi i)^{-1}(E i)`. -/
 @[simp]
 theorem preimage_map_box {S : ι → Type*} {B : ∀ i, Set (S i)} (φ : ∀ i, R i → S i)
     (hφ : ∀ᶠ i in 𝓕, MapsTo (φ i) (A i) (B i)) (E : ∀ i, Set (S i)) :
@@ -187,22 +198,24 @@ theorem preimage_map_box {S : ι → Type*} {B : ∀ i, Set (S i)} (φ : ∀ i, 
   ext x
   simp
 
-/-- Pulling `box C` back along `structureMap` gives the product of `(↑) ⁻¹' C i` in `Π i, A i`. -/
+/-- Pulling {lean}`box C` back along {name}`structureMap` gives the product of
+{lean}`fun i ↦ ((↑) : A i → R i) ⁻¹' C i` in {lean}`Π i, A i`. -/
 @[simp]
 theorem preimage_structureMap_box (C : ∀ i, Set (R i)) :
     structureMap R A 𝓕 ⁻¹' box C = univ.pi fun i ↦ ((↑) : A i → R i) ⁻¹' C i := by
   ext x
   simp
 
-/-- The range of the top-level inclusion `Πʳ i, [R i, A i]_[⊤] → Πʳ i, [R i, A i]_[𝓕]`, which is
-the principal stage of `Set.univ` (empty exceptional set), equals the integral box `box A`. -/
+/-- The range of the top-level inclusion {lean}`Πʳ i, [R i, A i]_[⊤] → Πʳ i, [R i, A i]_[𝓕]`, which
+is the principal stage of {name}`Set.univ` (empty exceptional set), equals the integral box
+{lean}`box A`. -/
 theorem range_inclusion_top_eq_box :
     range (inclusion R A (le_top : 𝓕 ≤ ⊤)) = box A := by
   rw [range_inclusion]
   simp [box]
 
-/-- For a principal filter `𝓟 S` with `𝓕 ≤ 𝓟 S`, the range of `inclusion R A hS` is the box with
-factor `A i` on `S` and `Set.univ` outside `S`. -/
+/-- For a principal filter {lean}`𝓟 S` with {lean}`𝓕 ≤ 𝓟 S`, the range of {lean}`inclusion R A hS`
+is the box with factor $`A i` on {lean}`S` and {name}`Set.univ` outside {lean}`S`. -/
 theorem range_inclusion_principal_eq_box (S : Set ι) [DecidablePred (· ∈ S)] (hS : 𝓕 ≤ 𝓟 S) :
     range (inclusion R A hS) = box (fun i ↦ if i ∈ S then A i else univ) := by
   ext x
@@ -213,9 +226,10 @@ theorem range_inclusion_principal_eq_box (S : Set ι) [DecidablePred (· ∈ S)]
     · exact mem_univ _
   · simpa [hi] using h i
 
-/-- For any finite exception set `S₀ : Finset ι`, the range of the coercion
-`(↑) : Πʳ i, [R i, A i] → Π i, R i` is the union over `F : Finset ι` of the full-product boxes
-`Set.univ.pi` equal to `Set.univ` on `S₀ ∪ F` and `A i` outside `S₀ ∪ F`. -/
+/-- For any finite exception set {lean}`S₀ : Finset ι`, the range of the coercion
+{lean}`(↑) : Πʳ i, [R i, A i] → Π i, R i` is the union over $`F : \operatorname{Finset}(\iota)` of
+the full-product boxes {lean}`Set.univ.pi` equal to {name}`Set.univ` on $`S_0 \cup F` and $`A i`
+outside $`S_0 \cup F`. -/
 theorem range_coe_eq_iUnion_univ_pi [DecidableEq ι] (S₀ : Finset ι) :
     range ((↑) : Πʳ i, [R i, A i] → Π i, R i) =
       ⋃ F : Finset ι, univ.pi (fun i ↦ if i ∈ S₀ ∪ F then univ else A i) := by
@@ -274,8 +288,8 @@ theorem inv_box [∀ i, Inv (G i)] [∀ i, InvMemClass (S i) (G i)] (C : ∀ i, 
   ext x
   simp
 
-/-- Preimage of a box under inversion in a restricted product is the box of coordinatewise
-inversion preimages. See `RestrictedProduct.inv_box` for the `simp`-normal pointwise form. -/
+/-- Preimage of a box under inversion in a restricted product is the box of coordinatewise inversion
+preimages. See {name}`RestrictedProduct.inv_box` for the {tactic}`simp`-normal pointwise form. -/
 @[to_additive
   /-- Preimage of a box under negation in a restricted product is the box of coordinatewise
   negation preimages. See `RestrictedProduct.neg_box` for the `simp`-normal pointwise form. -/]
@@ -300,15 +314,16 @@ section Topology
 
 variable {ι : Type*} {R : ι → Type*} {A : ∀ i, Set (R i)} [∀ i, TopologicalSpace (R i)]
 
-/-- A coordinate box with closed factors is closed in `Πʳ i, [R i, A i]_[𝓕]` for every filter `𝓕`
-and arbitrary reference sets `A i`. -/
+/-- A coordinate box with closed factors is closed in {lean}`Πʳ i, [R i, A i]_[𝓕]` for every filter
+{lean}`𝓕` and arbitrary reference sets $`A i`. -/
 theorem isClosed_box {𝓕 : Filter ι} {C : ∀ i, Set (R i)} (hC : ∀ i, IsClosed (C i)) :
     IsClosed (box C : Set (Πʳ i, [R i, A i]_[𝓕])) := by
   rw [box_eq_iInter]
   exact isClosed_iInter fun i ↦ (hC i).preimage (continuous_eval i)
 
-/-- A coordinate box `box C` in `Πʳ i, [R i, A i]_[𝓕]` with compact factors `C i` satisfying
-`C i ⊆ A i` `𝓕`-eventually is compact, with no openness assumption on `A i`. -/
+/-- A coordinate box {lean}`box C` in {lean}`Πʳ i, [R i, A i]_[𝓕]` with compact factors $`C i`
+satisfying $`C i \subseteq A i` {lean}`𝓕`-eventually is compact, with no openness assumption on
+$`A i`. -/
 theorem isCompact_box {𝓕 : Filter ι} {C : ∀ i, Set (R i)} (hC : ∀ i, IsCompact (C i))
     (hCA : ∀ᶠ i in 𝓕, C i ⊆ A i) :
     IsCompact (box C : Set (Πʳ i, [R i, A i]_[𝓕])) := by
@@ -320,8 +335,9 @@ theorem isCompact_box {𝓕 : Filter ι} {C : ∀ i, Set (R i)} (hC : ∀ i, IsC
   exact isEmbedding_coe_of_principal.isCompact_preimage' (isCompact_univ_pi hC)
     (by rw [range_coe_principal]; exact fun x hx i hi ↦ hi (hx i trivial))
 
-/-- On a cofinite principal stage `Πʳ i, [R i, A i]_[𝓟 S]`, a box `box C` with open factors `C i`
-satisfying `A i ⊆ C i` cofinitely is open, with no openness assumption on `A i`. -/
+/-- On a cofinite principal stage {lean}`Πʳ i, [R i, A i]_[𝓟 S]`, a box {lean}`box C` with open
+factors $`C i` satisfying $`A i \subseteq C i` cofinitely is open, with no openness assumption on
+$`A i`. -/
 theorem isOpen_box_of_principal {S : Set ι} (hS : cofinite ≤ 𝓟 S) {C : ∀ i, Set (R i)}
     (hC : ∀ i, IsOpen (C i)) (hAC : ∀ᶠ i in cofinite, A i ⊆ C i) :
     IsOpen (box C : Set (Πʳ i, [R i, A i]_[𝓟 S])) := by
@@ -334,8 +350,8 @@ theorem isOpen_box_of_principal {S : Set ι} (hS : cofinite ≤ 𝓟 S) {C : ∀
   · exact hi.1 (x.property hi.2)
   · exact hx i hi
 
-/-- A box `box C` in `Πʳ i, [R i, A i]` with open factors `C i` satisfying `A i ⊆ C i` cofinitely
-is open, with no openness assumption on `A i`. -/
+/-- A box {lean}`box C` in {lean}`Πʳ i, [R i, A i]` with open factors $`C i` satisfying
+$`A i \subseteq C i` cofinitely is open, with no openness assumption on $`A i`. -/
 theorem isOpen_box {C : ∀ i, Set (R i)} (hC : ∀ i, IsOpen (C i))
     (hAC : ∀ᶠ i in cofinite, A i ⊆ C i) :
     IsOpen (box C : Set (Πʳ i, [R i, A i])) := by
@@ -343,15 +359,16 @@ theorem isOpen_box {C : ∀ i, Set (R i)} (hC : ∀ i, IsOpen (C i))
     preimage_inclusion_box]
   exact fun _ hS ↦ isOpen_box_of_principal hS hC hAC
 
-/-- A box `box C` in `Πʳ i, [R i, A i]` with open factors `C i` satisfying `C i = A i` cofinitely
-is open. -/
+/-- A box {lean}`box C` in {lean}`Πʳ i, [R i, A i]` with open factors $`C i` satisfying $`C i = A i`
+cofinitely is open. -/
 theorem isOpen_box_of_eventually_eq {C : ∀ i, Set (R i)} (hC : ∀ i, IsOpen (C i))
     (hCA : ∀ᶠ i in cofinite, C i = A i) :
     IsOpen (box C : Set (Πʳ i, [R i, A i])) :=
   isOpen_box hC (hCA.mono fun _ h ↦ h.symm.subset)
 
-/-- If `A i` is open for every `i` outside a set `S` and `x i ∈ A i` for every such `i`, then
-every point near `x` in `Πʳ i, [R i, A i]` also has its coordinates outside `S` in `A i`. -/
+/-- If $`A i` is open for every $`i` outside a set {lean}`S` and $`x i \in A i` for every such $`i`,
+then every point near {lean}`x` in {lean}`Πʳ i, [R i, A i]` also has its coordinates outside
+{lean}`S` in $`A i`. -/
 theorem eventually_forall_notMem_mem_of_isOpen {S : Set ι} (hA : ∀ i ∉ S, IsOpen (A i))
     {x : Πʳ i, [R i, A i]} (hx : ∀ i ∉ S, x i ∈ A i) :
     ∀ᶠ y in 𝓝 x, ∀ i ∉ S, y i ∈ A i := by
@@ -363,15 +380,16 @@ theorem eventually_forall_notMem_mem_of_isOpen {S : Set ι} (hA : ∀ i ∉ S, I
     split_ifs with hi; exacts [mem_univ _, hx i hi])] with y hy i hi
   simpa [hi] using mem_box.mp hy i
 
-/-- When `A i ⊆ interior (C i)` for all but finitely many `i`, the box of interiors `interior (C i)`
-lies inside the interior of `box C`. -/
+/-- When $`A(i) \subseteq \operatorname{interior}(C(i))` for all but finitely many $`i`, the box of
+interiors $`\operatorname{interior}(C(i))` lies inside the interior of {lean}`box C`. -/
 theorem box_interior_subset_interior_box {C : ∀ i, Set (R i)}
     (hAC : ∀ᶠ i in cofinite, A i ⊆ interior (C i)) :
     (box (fun i ↦ interior (C i)) : Set (Πʳ i, [R i, A i])) ⊆ interior (box C) :=
   interior_maximal (box_mono fun _ ↦ interior_subset) (isOpen_box (fun _ ↦ isOpen_interior) hAC)
 
-/-- For a cofinite set `S`, the inclusion of `Πʳ i, [R i, A i]_[𝓟 S]` into `Πʳ i, [R i, A i]` is an
-open embedding whenever `A i` is open for every `i ∈ S`; openness outside `S` is not needed. -/
+/-- For a cofinite set {lean}`S`, the inclusion of {lean}`Πʳ i, [R i, A i]_[𝓟 S]` into
+{lean}`Πʳ i, [R i, A i]` is an open embedding whenever $`A i` is open for every $`i \in S`; openness
+outside {lean}`S` is not needed. -/
 theorem isOpenEmbedding_inclusion_principal_of_forall_mem {S : Set ι} (hS : cofinite ≤ 𝓟 S)
     (hA : ∀ i ∈ S, IsOpen (A i)) :
     IsOpenEmbedding (inclusion R A hS) where
@@ -386,42 +404,42 @@ theorem isOpenEmbedding_inclusion_principal_of_forall_mem {S : Set ι} (hS : cof
     · split_ifs <;> simp
 
 variable (R A) in
-/-- The family of open coordinate boxes `box C` in `Πʳ i, [R i, A i]` whose factors `C i` are open
-and satisfy `C i = A i` for cofinitely many `i`. -/
+/-- The family of open coordinate boxes {forward_lean}`box C` in {lean}`Πʳ i, [R i, A i]` whose
+factors $`C i` are open and satisfy $`C i = A i` for cofinitely many $`i`. -/
 def cofiniteOpenBoxes : Set (Set (Πʳ i, [R i, A i])) :=
   {s | ∃ C : ∀ i, Set (R i), (∀ i, IsOpen (C i)) ∧ (∀ᶠ i in cofinite, C i = A i) ∧ s = box C}
 
 variable (R A) in
-/-- Unfolding `cofiniteOpenBoxes R A` as the set of coordinate boxes with open factors cofinitely
-equal to `A i`. -/
+/-- Unfolding {lean}`cofiniteOpenBoxes R A` as the set of coordinate boxes with open factors
+cofinitely equal to $`A i`. -/
 theorem cofiniteOpenBoxes_def :
     cofiniteOpenBoxes R A =
       {s | ∃ C : ∀ i, Set (R i), (∀ i, IsOpen (C i)) ∧ (∀ᶠ i in cofinite, C i = A i) ∧ s = box C} :=
   (rfl)
 
-/-- Membership in `cofiniteOpenBoxes R A` means being `box C` for open `C i` cofinitely equal to
-`A i`. -/
+/-- Membership in {lean}`cofiniteOpenBoxes R A` means being {forward_lean}`box C` for open $`C i`
+cofinitely equal to $`A i`. -/
 @[simp, grind =]
 theorem mem_cofiniteOpenBoxes_iff {s : Set (Πʳ i, [R i, A i])} :
     s ∈ cofiniteOpenBoxes R A ↔
       ∃ C : ∀ i, Set (R i), (∀ i, IsOpen (C i)) ∧ (∀ᶠ i in cofinite, C i = A i) ∧ s = box C :=
   Iff.rfl
 
-/-- A coordinate box `box C` with open factors cofinitely equal to `A i` belongs to
-`cofiniteOpenBoxes R A`. -/
+/-- A coordinate box {lean}`box C` with open factors cofinitely equal to $`A i` belongs to
+{lean}`cofiniteOpenBoxes R A`. -/
 theorem box_mem_cofiniteOpenBoxes {C : ∀ i, Set (R i)} (hC : ∀ i, IsOpen (C i))
     (hCA : ∀ᶠ i in cofinite, C i = A i) :
     (box C : Set (Πʳ i, [R i, A i])) ∈ cofiniteOpenBoxes R A :=
   ⟨C, hC, hCA, rfl⟩
 
-/-- Every set in `cofiniteOpenBoxes R A` is open in `Πʳ i, [R i, A i]`. -/
+/-- Every set in {lean}`cofiniteOpenBoxes R A` is open in {lean}`Πʳ i, [R i, A i]`. -/
 theorem isOpen_of_mem_cofiniteOpenBoxes {s : Set (Πʳ i, [R i, A i])}
     (hs : s ∈ cofiniteOpenBoxes R A) :
     IsOpen s := by
   rcases hs with ⟨C, hC, hCA, rfl⟩
   exact isOpen_box_of_eventually_eq hC hCA
 
-/-- `cofiniteOpenBoxes R A` is closed under binary intersections. -/
+/-- {lean}`cofiniteOpenBoxes R A` is closed under binary intersections. -/
 theorem inter_mem_cofiniteOpenBoxes {s t : Set (Πʳ i, [R i, A i])}
     (hs : s ∈ cofiniteOpenBoxes R A) (ht : t ∈ cofiniteOpenBoxes R A) :
     s ∩ t ∈ cofiniteOpenBoxes R A := by
@@ -430,8 +448,8 @@ theorem inter_mem_cofiniteOpenBoxes {s t : Set (Πʳ i, [R i, A i])}
   refine ⟨fun i ↦ C i ∩ D i, fun i ↦ (hC i).inter (hD i), ?_, (box_inter C D).symm⟩
   exact (hCA.and hDA).mono fun i ⟨hiC, hiD⟩ ↦ by simp [hiC, hiD]
 
-/-- When `A i` is open for cofinitely many `i`, every open neighbourhood of `x` in
-`Πʳ i, [R i, A i]` contains an open cofinitely-`A i` box around `x`. -/
+/-- When $`A i` is open for cofinitely many $`i`, every open neighbourhood of {lean}`x` in
+{lean}`Πʳ i, [R i, A i]` contains an open cofinitely-$`A i` box around {lean}`x`. -/
 theorem exists_open_box_subset_of_isOpen (hA : ∀ᶠ i in cofinite, IsOpen (A i))
     {x : Πʳ i, [R i, A i]} {U : Set (Πʳ i, [R i, A i])} (hx : x ∈ U) (hU : IsOpen U) :
     ∃ C : ∀ i, Set (R i), (∀ i, x i ∈ C i) ∧ (∀ i, IsOpen (C i)) ∧
@@ -473,8 +491,9 @@ theorem exists_open_box_subset_of_isOpen (hA : ∀ᶠ i in cofinite, IsOpen (A i
     have hyV : y' ∈ inclusion R A hS ⁻¹' U := by rw [← hWx]; exact hyW
     exact hyV
 
-/-- When `A i` is open for cofinitely many `i`, the open boxes `box C` around `x` with
-`C i = A i` cofinitely form a basis of the neighbourhood filter `𝓝 x` in `Πʳ i, [R i, A i]`. -/
+/-- When $`A i` is open for cofinitely many $`i`, the open boxes {forward_lean}`box C` around
+{lean}`x` with $`C i = A i` cofinitely form a basis of the neighbourhood filter {lean}`𝓝 x` in
+{lean}`Πʳ i, [R i, A i]`. -/
 theorem hasBasis_nhds_open_box (hA : ∀ᶠ i in cofinite, IsOpen (A i)) (x : Πʳ i, [R i, A i]) :
     (𝓝 x).HasBasis
       (fun C : ∀ i, Set (R i) ↦ (∀ i, x i ∈ C i) ∧ (∀ i, IsOpen (C i)) ∧
@@ -487,8 +506,8 @@ theorem hasBasis_nhds_open_box (hA : ∀ᶠ i in cofinite, IsOpen (A i)) (x : Π
   · rintro C ⟨hxC, hC, hCA⟩
     exact (isOpen_box_of_eventually_eq hC hCA).mem_nhds hxC
 
-/-- When `A i` is open for cofinitely many `i`, `cofiniteOpenBoxes R A` is a topological basis of
-`Πʳ i, [R i, A i]`. -/
+/-- When $`A i` is open for cofinitely many $`i`, {lean}`cofiniteOpenBoxes R A` is a topological
+basis of {lean}`Πʳ i, [R i, A i]`. -/
 theorem isTopologicalBasis_cofiniteOpenBoxes (hA : ∀ᶠ i in cofinite, IsOpen (A i)) :
     TopologicalSpace.IsTopologicalBasis (cofiniteOpenBoxes R A) := by
   refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds

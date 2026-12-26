@@ -8,75 +8,83 @@ module
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Principal
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Torus
 public import TauCeti.Topology.VectorBundle.Associated.Circle.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lines of the characters of a torus on its finite models
 
-Let `T = (S¹)^ι` be the torus of a finite type `ι`, and let `ETₙ = (S²ⁿ⁺¹)^ι → BTₙ = (CPⁿ)^ι` be
-its `n`-th finite model (`TauCeti.ComplexProjectiveSpace.torusModelPrincipalBundle`), on which `T`
-acts on the right by `x · t = t • x`. A continuous character `χ : T → U(1)` gives the complex
-line bundle `ETₙ ×_χ ℂ` over `(CPⁿ)^ι`, the Borel construction of the weight line `ℂ_χ` over a
-point, and with it the class `c₁(ETₙ ×_χ ℂ) ∈ H²((CPⁿ)^ι; ℤ)`
-(`TauCeti.PrincipalBundle.characterFirstChernClass`). This file computes these classes in terms of
-the first Chern class
+Let $`T = (S^1)^{\iota}` be the torus of a finite type $`\iota`, and let
+$`ET_n = (S^{2n+1})^{\iota} \to BT_n = (CP^n)^{\iota}` be its $`n`-th finite model
+({name}`TauCeti.ComplexProjectiveSpace.torusModelPrincipalBundle`), on which $`T` acts on the right
+by $`x \cdot t = t \cdot x`. A continuous character $`\chi : T \to U(1)` gives the complex line
+bundle $`ET_n \times_{\chi} \mathbb{C}` over $`(CP^n)^{\iota}`, the Borel construction of the weight
+line $`\mathbb{C}_{\chi}` over a point, and with it the class
+$`c_1(ET_n \times_{\chi} \mathbb{C}) \in H^2((CP^n)^{\iota}; \mathbb{Z})`
+({name}`TauCeti.PrincipalBundle.characterFirstChernClass`). This file computes these classes in
+terms of the first Chern class
 
-`c = c₁(S²ⁿ⁺¹ ×_{U(1)} ℂ) ∈ H²(CPⁿ; ℤ)`
+$`c = c_1(S^{2n+1} \times_{U(1)} \mathbb{C}) \in H^2(CP^n; \mathbb{Z})`
 
-of the line of the Hopf bundle (`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`), on which
-`U(1)` acts on the right by scalar multiplication, `v · u = u • v`. This line is the tautological
-line `O(-1)`, by `[v, w] ↦ w v`; that identification is made in
-`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Tautological`. Write
-`pᵢ : (CPⁿ)^ι → CPⁿ` for the projections and `χᵢ(t) = tᵢ` for the coordinate characters
-(`TauCeti.ComplexProjectiveSpace.torusCoordinate`).
+of the line of the Hopf bundle ({forward}`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass`),
+on which $`U(1)` acts on the right by scalar multiplication, $`v \cdot u = u \cdot v`. This line is
+the tautological line $`O(-1)`, by $`[v, w] \mapsto w v`; that identification is made in
+{module -checked}`TauCeti.Topology.ComplexProjectiveSpace.Hopf.Tautological`. Write
+$`p_i : (CP^n)^{\iota} \to CP^n` for the projections and $`\chi_i(t) = t_i` for the coordinate
+characters ({forward}`TauCeti.ComplexProjectiveSpace.torusCoordinate`).
 
-The `i`-th coordinate of a point of `ETₙ` is a point of the Hopf sphere over the `i`-th coordinate
-of its image, and `(x · t)ᵢ = tᵢ • xᵢ = xᵢ · χᵢ(t)`. So the coordinate map identifies
-`ETₙ ×_{χᵢ} U(1)` with the pullback `pᵢ^* S²ⁿ⁺¹` of the Hopf bundle, and
+The $`i`-th coordinate of a point of $`ET_n` is a point of the Hopf sphere over the $`i`-th
+coordinate of its image, and $`(x \cdot t)_i = t_i \cdot x_i = x_i \cdot \chi_i(t)`. So the
+coordinate map identifies $`ET_n \times_{\chi_i} U(1)` with the pullback $`p_i^* S^{2n+1}` of the
+Hopf bundle, and
 
-`c₁(ETₙ ×_{χᵢ} ℂ) = pᵢ^* c`, `c₁(ETₙ ×_{χᵢ⁻¹} ℂ) = -pᵢ^* c`
+$`c_1(ET_n \times_{\chi_i} \mathbb{C}) = p_i^* c`,
+$`c_1(ET_n \times_{\chi_i^{-1}} \mathbb{C}) = -p_i^* c`
 
-(`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_torusCoordinate`,
-`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_inv_torusCoordinate`). Since the
-class of the line of a character is additive in the character, the character
-`t ↦ ∏ᵢ tᵢ ^ aᵢ` of weight `a ∈ ℤ^ι` has the line of class
+({forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_torusCoordinate`,
+{forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_inv_torusCoordinate`).
+Since the class of the line of a character is additive in the character, the character
+$`t \mapsto \prod_i t_i^{a_i}` of weight $`a \in \mathbb{Z}^{\iota}` has the line of class
 
-`c₁(ETₙ ×_{∏ χᵢ ^ aᵢ} ℂ) = ∑ᵢ aᵢ pᵢ^* c`
+$`c_1(ET_n \times_{\prod \chi_i^{a_i}} \mathbb{C}) = \sum_i a_i p_i^* c`
 
-(`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`). The sign comes
-from the convention `x · t = t • x` for the right action of `T` on `ETₙ` by scalars, under which
-the lines `ETₙ ×_{χᵢ} ℂ` of the coordinate characters are the pulled back tautological lines
-`pᵢ^* O(-1)`; for the right action `x · t = t⁻¹ • x` they would be the dual lines `pᵢ^* O(1)`.
-For instance, for the circle (`ι` a point) the line of the character `z ↦ z²` has class `2c`, and
-on the two-torus the character `(z₁, z₂) ↦ z₁ z₂` has class `p₁^* c + p₂^* c`.
+({forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`). The sign
+comes from the convention $`x \cdot t = t \cdot x` for the right action of $`T` on $`ET_n` by
+scalars, under which the lines $`ET_n \times_{\chi_i} \mathbb{C}` of the coordinate characters are
+the pulled back tautological lines $`p_i^* O(-1)`; for the right action
+$`x \cdot t = t^{-1} \cdot x` they would be the dual lines $`p_i^* O(1)`. For instance, for the
+circle ($`\iota` a point) the line of the character $`z \mapsto z^2` has class $`2c`, and on the
+two-torus the character $`(z_1, z_2) \mapsto z_1 z_2` has class $`p_1^* c + p_2^* c`.
 
-The finite models are compatible: the inclusion `ETₙ → ETₙ₊₁` is equivariant over the
-coordinatewise inclusion `(CPⁿ)^ι → (CPⁿ⁺¹)^ι`, so for every character the class on the `n`-th
-model is the pullback of the class on the next one
-(`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_eq_map_inclusion`).
+The finite models are compatible: the inclusion $`ET_n \to ET_{n+1}` is equivariant over the
+coordinatewise inclusion $`(CP^n)^{\iota} \to (CP^{n+1})^{\iota}`, so for every character the class
+on the $`n`-th model is the pullback of the class on the next one
+({forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_eq_map_inclusion`).
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.torusCoordinate i`: the coordinate character `t ↦ tᵢ` of the
-  torus `(S¹)^ι`.
-* `TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass n`: the first Chern class of the line of
-  the Hopf bundle `S²ⁿ⁺¹ → CPⁿ`.
+* {forward_lean}`TauCeti.ComplexProjectiveSpace.torusCoordinate i`: the coordinate character
+  $`t \mapsto t_i` of the torus $`(S^1)^{\iota}`.
+* {forward_lean}`TauCeti.ComplexProjectiveSpace.hopfLineFirstChernClass n`: the first Chern class of
+  the line of the Hopf bundle $`S^{2n+1} \to CP^n`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_torusCoordinate`: the line of
-  `χᵢ` on `ETₙ` has class `pᵢ^* c`.
-* `TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_inv_torusCoordinate`: the
-  line of `χᵢ⁻¹` on `ETₙ` has class `-pᵢ^* c`.
-* `TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`: the line of the
-  character of weight `a` has class `∑ᵢ aᵢ pᵢ^* c`.
-* `TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_eq_map_inclusion`: the
-  classes are compatible with the inclusions of the finite models.
+* {forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_torusCoordinate`: the
+  line of $`\chi_i` on $`ET_n` has class $`p_i^* c`.
+* {forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_inv_torusCoordinate`:
+  the line of $`\chi_i^{-1}` on $`ET_n` has class $`-p_i^* c`.
+* {forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_prod_zpow`: the line
+  of the character of weight $`a` has class $`\sum_i a_i p_i^* c`.
+* {forward}`TauCeti.ComplexProjectiveSpace.characterFirstChernClass_torusModel_eq_map_inclusion`:
+  the classes are compatible with the inclusions of the finite models.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §2 (equivariant Euler classes of weight lines).
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 17, §3 (first Chern classes of line bundles).
 -/
 
@@ -90,7 +98,7 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {ι : Type} {n : ℕ}
 
-/-- The **coordinate character** `t ↦ tᵢ` of the torus `(S¹)^ι`. -/
+/-- The *coordinate character* $`t \mapsto t_i` of the torus $`(S^1)^{\iota}`. -/
 def torusCoordinate (i : ι) : (ι → sphere (0 : ℂ) 1) →ₜ* Circle where
   toFun t := t i
   map_one' := rfl
@@ -102,9 +110,9 @@ theorem torusCoordinate_apply (i : ι) (t : ι → sphere (0 : ℂ) 1) : torusCo
   (rfl)
 
 variable (n) in
-/-- The **first Chern class of the Hopf line**: the class `c₁(S²ⁿ⁺¹ ×_{U(1)} ℂ) ∈ H²(CPⁿ; ℤ)` of
-the line associated with the Hopf bundle, on which `U(1)` acts on the right by scalar
-multiplication. -/
+/-- The *first Chern class of the Hopf line*: the class
+$`c_1(S^{2n+1} \times_{U(1)} \mathbb{C}) \in H^2(CP^n; \mathbb{Z})` of the line associated with the
+Hopf bundle, on which $`U(1)` acts on the right by scalar multiplication. -/
 def hopfLineFirstChernClass :
     (TopCat.of (ComplexProjectiveSpace n)).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -125,8 +133,8 @@ theorem characterFirstChernClass_hopf_id :
       hopfLineFirstChernClass n :=
   PrincipalBundle.characterFirstChernClass_id _
 
-/-- The `i`-th coordinate of a point of the fibre of the finite torus model over `b`, a point of
-the fibre of the Hopf bundle over `b i`. -/
+/-- The {lean}`i`-th coordinate of a point of the fibre of the finite torus model over {lean}`b`, a
+point of the fibre of the Hopf bundle over {lean}`b i`. -/
 def torusModelHopfFiber (i : ι) (b : ι → ComplexProjectiveSpace n)
     (x : MapFiber (torusModelProj ι n) b) : MapFiber (mk n) (b i) :=
   ⟨x.val i, (torusModelProj_apply x.val i).symm.trans
@@ -139,8 +147,9 @@ theorem coe_torusModelHopfFiber (i : ι) (b : ι → ComplexProjectiveSpace n)
       x.val i :=
   (rfl)
 
-/-- The coordinate map turns the right action of the torus into the right action of `U(1)` on the
-Hopf sphere through the coordinate character: `(x · t)ᵢ = tᵢ • xᵢ = xᵢ · χᵢ(t)`. -/
+/-- The coordinate map turns the right action of the torus into the right action of $`U(1)` on the
+Hopf sphere through the coordinate character:
+$`(x \cdot t)_i = t_i \cdot x_i = x_i \cdot \chi_i(t)`. -/
 theorem torusModelHopfFiber_op_smul (i : ι) (b : ι → ComplexProjectiveSpace n)
     (x : MapFiber (torusModelProj ι n) b) (t : ι → sphere (0 : ℂ) 1) :
     torusModelHopfFiber i b (op t • x) =
@@ -156,7 +165,7 @@ theorem torusModelHopfFiber_op_smul (i : ι) (b : ι → ComplexProjectiveSpace 
 variable [Finite ι]
 
 /-- The coordinate map is continuous on total spaces, as a map to the pullback of the Hopf bundle
-along the `i`-th projection. -/
+along the {lean}`i`-th projection. -/
 theorem continuous_torusModelHopfFiber (i : ι) :
     Continuous fun x : TotalSpace (ι → sphere (0 : ℂ) 1) (MapFiber (torusModelProj ι n)) ↦
       TotalSpace.mk' Circle (E := ⇑(ContinuousMap.eval (X := fun _ : ι ↦ ComplexProjectiveSpace n)
@@ -166,9 +175,10 @@ theorem continuous_torusModelHopfFiber (i : ι) :
       (continuous_apply i).comp (continuous_induced_dom (f := fun x : TotalSpace
         (ι → sphere (0 : ℂ) 1) (MapFiber (torusModelProj ι n)) ↦ x.snd.val))⟩)
 
-/-- **The line of a coordinate character.** On the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the
-line of the coordinate character `t ↦ tᵢ` is the pullback of the Hopf line along the `i`-th
-projection, so its first Chern class is `pᵢ^* c`. -/
+/-- *The line of a coordinate character.* On the finite torus model
+$`(S^{2n+1})^{\iota} \to (CP^n)^{\iota}`, the line of the coordinate character $`t \mapsto t_i` is
+the pullback of the Hopf line along the {lean}`i`-th projection, so its first Chern class is
+$`p_i^* c`. -/
 @[simp]
 theorem characterFirstChernClass_torusModel_torusCoordinate (i : ι) :
     PrincipalBundle.characterFirstChernClass (MapFiber (torusModelProj ι n)) (torusCoordinate i) =
@@ -183,9 +193,10 @@ theorem characterFirstChernClass_torusModel_torusCoordinate (i : ι) :
     ← PrincipalBundle.characterFirstChernClass_id,
     PrincipalBundle.characterFirstChernClass_pullback, characterFirstChernClass_hopf_id]
 
-/-- **The line of an inverse coordinate character.** On the finite torus model
-`(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the line of the character `t ↦ tᵢ⁻¹` has first Chern class `-pᵢ^* c`, minus
-the pullback of the first Chern class of the Hopf line along the `i`-th projection. -/
+/-- *The line of an inverse coordinate character.* On the finite torus model
+$`(S^{2n+1})^{\iota} \to (CP^n)^{\iota}`, the line of the character $`t \mapsto t_i^{-1}` has first
+Chern class $`-p_i^* c`, minus the pullback of the first Chern class of the Hopf line along the
+{lean}`i`-th projection. -/
 theorem characterFirstChernClass_torusModel_inv_torusCoordinate (i : ι) :
     PrincipalBundle.characterFirstChernClass (MapFiber (torusModelProj ι n))
         (torusCoordinate i)⁻¹ =
@@ -195,8 +206,9 @@ theorem characterFirstChernClass_torusModel_inv_torusCoordinate (i : ι) :
   rw [PrincipalBundle.characterFirstChernClass_inv,
     characterFirstChernClass_torusModel_torusCoordinate]
 
-/-- **The line of a weight.** On the finite torus model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι`, the line of the
-character `t ↦ ∏ᵢ tᵢ ^ aᵢ` of weight `a ∈ ℤ^ι` has first Chern class `∑ᵢ aᵢ pᵢ^* c`. -/
+/-- *The line of a weight.* On the finite torus model $`(S^{2n+1})^{\iota} \to (CP^n)^{\iota}`, the
+line of the character $`t \mapsto \prod_i t_i^{a_i}` of weight $`a \in \mathbb{Z}^{\iota}` has first
+Chern class $`\sum_i a_i p_i^* c`. -/
 theorem characterFirstChernClass_torusModel_prod_zpow [Fintype ι] (a : ι → ℤ) :
     PrincipalBundle.characterFirstChernClass (MapFiber (torusModelProj ι n))
         (∏ i, torusCoordinate i ^ a i) =
@@ -205,9 +217,10 @@ theorem characterFirstChernClass_torusModel_prod_zpow [Fintype ι] (a : ι → �
         (hopfLineFirstChernClass n) := by
   simp
 
-/-- **The finite models are compatible.** For every character `χ` of the torus, the class of the
-line of `χ` on the model `(S²ⁿ⁺¹)^ι → (CPⁿ)^ι` is the pullback, along the coordinatewise inclusion
-`(CPⁿ)^ι → (CPⁿ⁺¹)^ι`, of the class of the line of `χ` on the next model. -/
+/-- *The finite models are compatible.* For every character {lean}`χ` of the torus, the class of the
+line of {lean}`χ` on the model $`(S^{2n+1})^{\iota} \to (CP^n)^{\iota}` is the pullback, along the
+coordinatewise inclusion $`(CP^n)^{\iota} \to (CP^{n+1})^{\iota}`, of the class of the line of
+{lean}`χ` on the next model. -/
 theorem characterFirstChernClass_torusModel_eq_map_inclusion
     (χ : (ι → sphere (0 : ℂ) 1) →ₜ* Circle) :
     PrincipalBundle.characterFirstChernClass (MapFiber (torusModelProj ι n)) χ =

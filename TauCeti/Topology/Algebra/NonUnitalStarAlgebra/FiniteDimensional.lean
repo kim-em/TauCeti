@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Algebra.Star.NonUnitalSubalgebra.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-dimensional nonunital `⋆`-subalgebras are closed
+# Finite-dimensional nonunital $`\star`-subalgebras are closed
 
-A finite-dimensional nonunital `⋆`-subalgebra of a Hausdorff topological `⋆`-algebra over a
-complete nontrivially normed field is closed, since its underlying submodule is.
+A finite-dimensional nonunital $`\star`-subalgebra of a Hausdorff topological $`\star`-algebra over
+a complete nontrivially normed field is closed, since its underlying submodule is.
 
 ## Main statements
 
-* `NonUnitalStarSubalgebra.isClosed_of_finiteDimensional`: finite-dimensional nonunital
-  `⋆`-subalgebras are closed.
+* {forward}`NonUnitalStarSubalgebra.isClosed_of_finiteDimensional`: finite-dimensional nonunital
+  $`\star`-subalgebras are closed.
 -/
 
 public section
 
 namespace NonUnitalStarSubalgebra
 
-/-- A finite-dimensional nonunital `⋆`-subalgebra of a Hausdorff topological `⋆`-algebra over a
-complete field is closed. -/
+/-- A finite-dimensional nonunital $`\star`-subalgebra of a Hausdorff topological $`\star`-algebra
+over a complete field is closed. -/
 theorem isClosed_of_finiteDimensional {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NonUnitalNonAssocRing A] [Star A] [TopologicalSpace A] [T2Space A] [IsTopologicalAddGroup A]
     [Module 𝕜 A] [ContinuousSMul 𝕜 A] (S : NonUnitalStarSubalgebra 𝕜 A) [FiniteDimensional 𝕜 S] :

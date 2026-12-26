@@ -9,13 +9,16 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import TauCeti.Topology.Algebra.QuadraticForm.Continuity
 public import TauCeti.Topology.Algebra.Group.Subgroup
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness and local compactness of the orthogonal group
 
 For a quadratic form with separating polar form on a finite free module over a domain, every
 endomorphism preserving the form is automatically invertible. Thus the orthogonal group, viewed
-in the space of linear endomorphisms, is the common zero set of the equations `Q (f x) = Q x`.
+in the space of linear endomorphisms, is the common zero set of the equations $`Q(f(x)) = Q(x)`.
 When the form is continuous, this image is closed. This description is useful when passing from
 the topology of linear endomorphisms to local orthogonal point groups.
 
@@ -24,8 +27,8 @@ module, provided the form is continuous. A topological ring structure on the sca
 continuity; the theorem takes continuity directly. Local compactness is not needed
 for closedness, but separation is: over a semiring with the indiscrete topology the module topology
 on the endomorphisms is indiscrete, and the orthogonal group of any form on a nontrivial module is
-a nonempty proper subset of it, since it omits `0`. So it is never closed there, already for
-`Q x = x ^ 2` on a field `K` in dimension one, where it is `{1, -1}`.
+a nonempty proper subset of it, since it omits $`0`. So it is never closed there, already for
+$`Q x = x^2` on a field $`K` in dimension one, where it is $`\{1, -1\}`.
 
 Over a Hausdorff topological field, the orthogonal group of a
 finite-dimensional quadratic space is also closed in the linear automorphism group with its
@@ -33,22 +36,22 @@ canonical topology, the one recording an automorphism and its inverse: it is the
 closed set of form-preserving endomorphisms under the continuous forgetful map. When the field is
 moreover locally compact, the automorphism group is locally compact, so the orthogonal group is a
 locally compact Hausdorff topological group. This is the topology in which the orthogonal point
-groups over `ℝ` and `ℚ_p` are studied.
+groups over $`\mathbb{R}` and $`\mathbb{Q}_p` are studied.
 
 ## Main results
 
-* `TauCeti.QuadraticMap.isClosed_range_orthogonalGroup_toLinearMap`: the orthogonal group is
-  closed in the endomorphism space, through its underlying linear maps.
-* `QuadraticMap.not_isClosed_range_orthogonalGroup_toLinearMap_of_indiscreteTopology`:
+* {forward}`TauCeti.QuadraticMap.isClosed_range_orthogonalGroup_toLinearMap`: the orthogonal group
+  is closed in the endomorphism space, through its underlying linear maps.
+* {forward}`QuadraticMap.not_isClosed_range_orthogonalGroup_toLinearMap_of_indiscreteTopology`:
   over scalars with the indiscrete topology this fails for every quadratic map on a nontrivial
-  module, so the `T2Space` hypothesis cannot be dropped.
-* `TauCeti.QuadraticMap.isClosed_orthogonalGroup`: the orthogonal group is closed in the linear
-  automorphism group.
-* `TauCeti.QuadraticMap.instLocallyCompactSpaceOrthogonalGroup`: the orthogonal group is locally
-  compact over a locally compact field.
-* `QuadraticMap.continuous_equivFun_orthogonalGroup_apply_basis`: the coordinates of the image of
-  a basis vector under an orthogonal transformation depend continuously on it.
-* `QuadraticMap.continuous_specialOrthogonalToOrthogonal`: the inclusion of the special
+  module, so the {name}`T2Space` hypothesis cannot be dropped.
+* {forward}`TauCeti.QuadraticMap.isClosed_orthogonalGroup`: the orthogonal group is closed in the
+  linear automorphism group.
+* {forward}`TauCeti.QuadraticMap.instLocallyCompactSpaceOrthogonalGroup`: the orthogonal group is
+  locally compact over a locally compact field.
+* {forward}`QuadraticMap.continuous_equivFun_orthogonalGroup_apply_basis`: the coordinates of the
+  image of a basis vector under an orthogonal transformation depend continuously on it.
+* {forward}`QuadraticMap.continuous_specialOrthogonalToOrthogonal`: the inclusion of the special
   orthogonal group into the orthogonal group is continuous.
 -/
 
@@ -88,8 +91,8 @@ variable {R M N : Type*} [CommSemiring R] [TopologicalSpace R] [IndiscreteTopolo
 
 /-- Over a semiring with the indiscrete topology, the orthogonal group of any quadratic map on a
 nontrivial module is not closed in the endomorphism space: that space is indiscrete, and the
-orthogonal group is nonempty and does not contain `0`. Thus the separation hypothesis of
-`isClosed_range_orthogonalGroup_toLinearMap` cannot be dropped. -/
+orthogonal group is nonempty and does not contain $`0`. Thus the separation hypothesis of
+{name}`isClosed_range_orthogonalGroup_toLinearMap` cannot be dropped. -/
 theorem _root_.QuadraticMap.not_isClosed_range_orthogonalGroup_toLinearMap_of_indiscreteTopology
     (Q : QuadraticMap R M N) :
     ¬ IsClosed (Set.range (fun g : orthogonalGroup Q => (g : M ≃ₗ[R] M).toLinearMap)) := by
@@ -138,8 +141,9 @@ section Inclusion
 variable {R M N : Type*} [CommRing R] [TopologicalSpace R] [AddCommGroup M] [Module R M]
   [AddCommMonoid N] [Module R N] (Q : QuadraticMap R M N)
 
-/-- The inclusion `SO(Q) →* O(Q)` is continuous, both groups carrying the subspace topology from
-the linear automorphism group. -/
+/-- The inclusion {name}`QuadraticMap.specialOrthogonalToOrthogonal` of $`Q`, the monoid
+homomorphism from $`SO(Q)` to $`O(Q)`, is continuous, both groups carrying the subspace topology
+from the linear automorphism group. -/
 @[fun_prop]
 theorem _root_.QuadraticMap.continuous_specialOrthogonalToOrthogonal :
     Continuous (_root_.QuadraticMap.specialOrthogonalToOrthogonal Q) :=

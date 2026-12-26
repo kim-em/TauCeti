@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Topology.Homotopy.Equiv
 public import TauCeti.Topology.Category.CompactlyGenerated.Coreflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Preservation of homotopies by the `CompactlyGenerated` coreflector
+# Preservation of homotopies by the {name}`CompactlyGenerated` coreflector
 
-Because `unitInterval` is locally compact, Hausdorff, and `0`-small, the coreflector
-`TopCat.toCompactlyGenerated.{u}` commutes with the cylinder `unitInterval × -` up to
-identity-on-points homeomorphism (`TopCat.toCompactlyGeneratedProdLeftHomeomorph`). Consequently,
-`ContinuousMap.toCompactlyGenerated` preserves homotopies, relative homotopies, and homotopy
+Because {name}`unitInterval` is locally compact, Hausdorff, and $`0`-small, the coreflector
+{forward_lean}`TopCat.toCompactlyGenerated.{u}` commutes with the cylinder {name}`unitInterval`
+$`\times -` up to identity-on-points homeomorphism
+({name}`TopCat.toCompactlyGeneratedProdLeftHomeomorph`). Consequently,
+{name}`ContinuousMap.toCompactlyGenerated` preserves homotopies, relative homotopies, and homotopy
 equivalences across arbitrary universes without separation hypotheses.
 
 ## Main declarations
 
-* `ContinuousMap.Homotopy.toCompactlyGenerated`: sends a homotopy `f₀ ≃ f₁` to a homotopy
-  `k(f₀) ≃ k(f₁)`.
-* `ContinuousMap.HomotopyRel.toCompactlyGenerated`: sends a homotopy relative to `S` to a relative
-  homotopy `k(f₀) ≃ k(f₁)`.
-* `ContinuousMap.Homotopic.toCompactlyGenerated` and
-  `ContinuousMap.HomotopicRel.toCompactlyGenerated`: preserve the (relative) homotopy relations.
-* `ContinuousMap.HomotopyEquiv.toCompactlyGenerated`: sends a homotopy equivalence `X ≃ₕ Y` to a
-  homotopy equivalence `kX ≃ₕ kY`.
+* {forward}`ContinuousMap.Homotopy.toCompactlyGenerated`: sends a homotopy $`f_0 \simeq f_1` to a
+  homotopy $`k(f_0) \simeq k(f_1)`.
+* {forward}`ContinuousMap.HomotopyRel.toCompactlyGenerated`: sends a homotopy relative to $`S` to a
+  relative homotopy $`k(f_0) \simeq k(f_1)`.
+* {forward}`ContinuousMap.Homotopic.toCompactlyGenerated` and
+  {forward}`ContinuousMap.HomotopicRel.toCompactlyGenerated`: preserve the (relative) homotopy
+  relations.
+* {forward}`ContinuousMap.HomotopyEquiv.toCompactlyGenerated`: sends a homotopy equivalence
+  $`X \simeq_h Y` to a homotopy equivalence $`kX \simeq_h kY`.
 
 ## References
 
-* N. E. Steenrod, *A convenient category of topological spaces*, Michigan Math. J. 14 (1967),
+* N. E. Steenrod, _A convenient category of topological spaces_, Michigan Math. J. 14 (1967),
   133–152.
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory*, Arch. Math.
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_, Arch. Math.
   (Basel) 22 (1971), 545–555.
 -/
 
@@ -48,9 +53,9 @@ section ToCompactlyGenerated
 
 variable {X : Type v₁} {Y : Type v₂} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Because `unitInterval` is locally compact, Hausdorff, and `0`-small, `k` commutes with the
-cylinder `unitInterval × -` and therefore carries homotopies `f₀ ≃ f₁` to homotopies
-`k(f₀) ≃ k(f₁)`. -/
+/-- Because {name}`unitInterval` is locally compact, Hausdorff, and $`0`-small, $`k` commutes with
+the cylinder {name}`unitInterval` $`\times -` and therefore carries homotopies $`f_0 \simeq f_1` to
+homotopies $`k(f_0) \simeq k(f_1)`. -/
 @[expose]
 def Homotopy.toCompactlyGenerated {f₀ f₁ : C(X, Y)} (F : f₀.Homotopy f₁) :
     f₀.toCompactlyGenerated.{u}.Homotopy f₁.toCompactlyGenerated.{u} where
@@ -64,7 +69,8 @@ theorem Homotopy.toCompactlyGenerated_apply {f₀ f₁ : C(X, Y)} (F : f₀.Homo
     (p : unitInterval × TopCat.toCompactlyGenerated.{u, v₁}.obj (TopCat.of X)) :
     F.toCompactlyGenerated.{u} p = F p := rfl
 
-/-- `k` carries homotopies relative to a subset `S : Set X` to homotopies relative to `S`. -/
+/-- $`k` carries homotopies relative to a subset {lean}`S : Set X` to homotopies relative to
+{lean}`S`. -/
 @[expose]
 def HomotopyRel.toCompactlyGenerated {f₀ f₁ : C(X, Y)} {S : Set X} (F : f₀.HomotopyRel f₁ S) :
     f₀.toCompactlyGenerated.{u}.HomotopyRel f₁.toCompactlyGenerated.{u} S :=
@@ -76,18 +82,19 @@ theorem HomotopyRel.toCompactlyGenerated_apply {f₀ f₁ : C(X, Y)} {S : Set X}
     (p : unitInterval × TopCat.toCompactlyGenerated.{u, v₁}.obj (TopCat.of X)) :
     F.toCompactlyGenerated.{u} p = F p := rfl
 
-/-- `k` preserves the homotopy relation between continuous maps. -/
+/-- $`k` preserves the homotopy relation between continuous maps. -/
 theorem Homotopic.toCompactlyGenerated {f₀ f₁ : C(X, Y)} (h : f₀.Homotopic f₁) :
     f₀.toCompactlyGenerated.{u}.Homotopic f₁.toCompactlyGenerated.{u} :=
   h.map Homotopy.toCompactlyGenerated.{u}
 
-/-- `k` preserves homotopy relative to a subset `S : Set X`. -/
+/-- $`k` preserves homotopy relative to a subset {lean}`S : Set X`. -/
 theorem HomotopicRel.toCompactlyGenerated {f₀ f₁ : C(X, Y)} {S : Set X}
     (h : f₀.HomotopicRel f₁ S) :
     f₀.toCompactlyGenerated.{u}.HomotopicRel f₁.toCompactlyGenerated.{u} S :=
   h.map HomotopyRel.toCompactlyGenerated.{u}
 
-/-- `k` preserves homotopy equivalences across arbitrary universes without separation hypotheses. -/
+/-- $`k` preserves homotopy equivalences across arbitrary universes without separation hypotheses.
+-/
 @[expose]
 def HomotopyEquiv.toCompactlyGenerated (e : X ≃ₕ Y) :
     TopCat.toCompactlyGenerated.{u, v₁}.obj (TopCat.of X) ≃ₕ

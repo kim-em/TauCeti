@@ -9,49 +9,55 @@ public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Quaternion
 public import TauCeti.Topology.Algebra.Quaternion.Unitary
 import TauCeti.RepresentationTheory.SU2.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SO(3)` is the unit quaternions modulo `±1`, which is `ℝP³`
+# $`\operatorname{SO}(3)` is the unit quaternions modulo $`\pm1`, which is $`\mathbb{RP}^3`
 
-A unit quaternion `q` acts on `ℝ³`, viewed as the pure quaternions `v₀ i + v₁ j + v₂ k`, by the
-rotation `v ↦ q * v * star q` (`Quaternion.unitaryToSpecialOrthogonalGroup`). This file shows that
-every rotation arises in this way (`Quaternion.unitaryToSpecialOrthogonalGroup_surjective`) and that
-the action is continuous, so it is a covering map with fibres `{q, -q}`
-(`Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`).
+A unit quaternion $`q` acts on $`\mathbb{R}^3`, viewed as the pure quaternions
+$`v_0 i + v_1 j + v_2 k`, by the rotation $`v \mapsto q \cdot v \cdot \operatorname{star}(q)`
+({name}`Quaternion.unitaryToSpecialOrthogonalGroup`). This file shows that every rotation arises in
+this way ({forward}`Quaternion.unitaryToSpecialOrthogonalGroup_surjective`) and that the action is
+continuous, so it is a covering map with fibres $`\{q, -q\}`
+({forward}`Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`).
 
-The unit quaternions are the unit sphere `S³` of `ℝ⁴`
-(`Quaternion.unitaryHomeomorphEuclideanSphere`), and identifying antipodal points of `S³` gives
-real projective space `ℝP³`. Since two unit quaternions give the same rotation exactly when they
-agree up to sign, the action descends to a continuous bijection from the compact space `ℝP³` onto
-the Hausdorff space `SO(3)`, hence a homeomorphism
-`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup : ℝP³ ≃ₜ SO(3)`. It sends the class
-of a unit vector `x = (a, b, c, d)` to the rotation by conjugation with the quaternion
-`a + b i + c j + d k`, and the class of `(1, 0, 0, 0)` to the identity.
+The unit quaternions are the unit sphere $`S^3` of $`\mathbb{R}^4`
+({name}`Quaternion.unitaryHomeomorphEuclideanSphere`), and identifying antipodal points of $`S^3`
+gives real projective space $`\mathbb{RP}^3`. Since two unit quaternions give the same rotation
+exactly when they agree up to sign, the action descends to a continuous bijection from the compact
+space $`\mathbb{RP}^3` onto the Hausdorff space $`\operatorname{SO}(3)`, hence a homeomorphism
+$`\mathbb{RP}^3 \simeq_{t} \operatorname{SO}(3)`
+({forward}`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup`). It sends the class of
+a unit vector $`x = (a, b, c, d)` to the rotation by conjugation with the quaternion
+$`a + b i + c j + d k`, and the class of $`(1, 0, 0, 0)` to the identity.
 
-Surjectivity is deduced from that of the Pauli double cover `TauCeti.SU2.toSO3`: through
-`Quaternion.toComplexMatrix`, conjugation by `q` on pure quaternions is conjugation by the matrix
-of `q` on traceless Hermitian matrices, read in coordinates permuted by
-`(v₀, v₁, v₂) ↦ (v₂, v₁, v₀)`.
+Surjectivity is deduced from that of the Pauli double cover {name}`TauCeti.SU2.toSO3`: through
+{name}`Quaternion.toComplexMatrix`, conjugation by $`q` on pure quaternions is conjugation by the
+matrix of $`q` on traceless Hermitian matrices, read in coordinates permuted by
+$`(v_0, v_1, v_2) \mapsto (v_2, v_1, v_0)`.
 
 ## Main definitions
 
-* `TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup`: the homeomorphism
-  `ℝP³ ≃ₜ SO(3)`.
+* {forward}`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup`: the homeomorphism
+  $`\mathbb{RP}^3 \simeq_{t} \operatorname{SO}(3)`.
 
 ## Main results
 
-* `Quaternion.unitaryToSpecialOrthogonalGroup_surjective`: every rotation of `ℝ³` is conjugation
-  by a unit quaternion.
-* `Quaternion.continuous_unitaryToSpecialOrthogonalGroup` and
-  `Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`: `S³ → SO(3)` is a covering map.
-* `TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup_mk` and
-  `TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup_symm_apply`: the homeomorphism and
-  its inverse on representatives.
+* {forward}`Quaternion.unitaryToSpecialOrthogonalGroup_surjective`: every rotation of
+  $`\mathbb{R}^3` is conjugation by a unit quaternion.
+* {forward}`Quaternion.continuous_unitaryToSpecialOrthogonalGroup` and
+  {forward}`Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`:
+  $`S^3 \to \operatorname{SO}(3)` is a covering map.
+* {forward}`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup_mk` and
+  {forward}`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup_symm_apply`: the
+  homeomorphism and its inverse on representatives.
 
 ## References
 
-* J. Stillwell, *Naive Lie Theory*, Undergraduate Texts in Mathematics, Springer, 2008, §2.3.
-* J. H. Conway and D. A. Smith, *On Quaternions and Octonions*, A K Peters, 2003, Chapter 3.
+* J. Stillwell, _Naive Lie Theory_, Undergraduate Texts in Mathematics, Springer, 2008, §2.3.
+* J. H. Conway and D. A. Smith, _On Quaternions and Octonions_, A K Peters, 2003, Chapter 3.
 -/
 
 public section
@@ -63,7 +69,7 @@ namespace Quaternion
 
 /-! ### Surjectivity through the Pauli double cover -/
 
-/-- The permutation matrix of `(v₀, v₁, v₂) ↦ (v₂, v₁, v₀)`. -/
+/-- The permutation matrix of $`(v_0, v_1, v_2) \mapsto (v_2, v_1, v_0)`. -/
 private def swapZeroTwo : Matrix (Fin 3) (Fin 3) ℝ :=
   !![0, 0, 1; 0, 1, 0; 1, 0, 0]
 
@@ -84,7 +90,7 @@ private theorem swapZeroTwo_mul_swapZeroTwo_mul (A : Matrix (Fin 3) (Fin 3) ℝ)
     swapZeroTwo * (swapZeroTwo * A) = A := by
   rw [← Matrix.mul_assoc, swapZeroTwo_mul_self, Matrix.one_mul]
 
-/-- Conjugating by `swapZeroTwo` twice is the identity. -/
+/-- Conjugating by {name}`swapZeroTwo` twice is the identity. -/
 private theorem swapZeroTwo_mul_mul_swapZeroTwo (A : Matrix (Fin 3) (Fin 3) ℝ) :
     swapZeroTwo * (swapZeroTwo * A * swapZeroTwo) * swapZeroTwo = A := by
   simp [Matrix.mul_assoc, swapZeroTwo_mul_self, swapZeroTwo_mul_swapZeroTwo_mul]
@@ -92,14 +98,14 @@ private theorem swapZeroTwo_mul_mul_swapZeroTwo (A : Matrix (Fin 3) (Fin 3) ℝ)
 private theorem det_swapZeroTwo : swapZeroTwo.det = -1 := by
   simp [swapZeroTwo, det_fin_three]
 
-/-- Applying the conjugate of `A` by `swapZeroTwo`, then `swapZeroTwo`, is applying `swapZeroTwo`,
-then `A`. -/
+/-- Applying the conjugate of {lean}`A` by {name}`swapZeroTwo`, then {name}`swapZeroTwo`, is
+applying {name}`swapZeroTwo`, then {lean}`A`. -/
 private theorem swapZeroTwo_mulVec_conj_mulVec (A : Matrix (Fin 3) (Fin 3) ℝ) (v : Fin 3 → ℝ) :
     swapZeroTwo *ᵥ ((swapZeroTwo * A * swapZeroTwo) *ᵥ v) = A *ᵥ (swapZeroTwo *ᵥ v) := by
   simp [mulVec_mulVec, ← Matrix.mul_assoc, swapZeroTwo_mul_self]
 
-/-- The matrix of the pure quaternion `v₀ i + v₁ j + v₂ k` is `i` times the Pauli matrix of
-`(v₂, v₁, v₀)`. -/
+/-- The matrix of the pure quaternion $`v_0 i + v_1 j + v_2 k` is $`i` times the Pauli matrix of
+$`(v_2, v_1, v_0)`. -/
 private theorem toComplexMatrix_mk_zero (v : Fin 3 → ℝ) :
     toComplexMatrix ⟨0, v 0, v 1, v 2⟩ = Complex.I • TauCeti.pauli (swapZeroTwo *ᵥ v) := by
   rw [toComplexMatrix_apply, TauCeti.pauli_apply, swapZeroTwo_mulVec]
@@ -107,7 +113,7 @@ private theorem toComplexMatrix_mk_zero (v : Fin 3 → ℝ) :
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp
 
 /-- Conjugation by a unit quaternion is the Pauli rotation of its special unitary matrix, in
-coordinates permuted by `swapZeroTwo`. -/
+coordinates permuted by {name}`swapZeroTwo`. -/
 private theorem rotationMatrix_eq_swapZeroTwo_mul (q : unitary ℍ[ℝ]) :
     rotationMatrix (q : ℍ[ℝ]) = swapZeroTwo *
       (TauCeti.SU2.toSO3 (unitaryEquivSpecialUnitaryGroup q) : Matrix (Fin 3) (Fin 3) ℝ) *
@@ -121,7 +127,7 @@ private theorem rotationMatrix_eq_swapZeroTwo_mul (q : unitary ℍ[ℝ]) :
   simp only [map_mul, map_star, toComplexMatrix_mk_zero, TauCeti.SU2.coe_toSO3,
     swapZeroTwo_mulVec_conj_mulVec, hv, mul_smul_comm, smul_mul_assoc]
 
-/-- **Every rotation of `ℝ³` is conjugation by a unit quaternion.** -/
+/-- *Every rotation of $`\mathbb{R}^3` is conjugation by a unit quaternion.* -/
 theorem unitaryToSpecialOrthogonalGroup_surjective :
     Function.Surjective (unitaryToSpecialOrthogonalGroup (R := ℝ)) := by
   intro A
@@ -145,7 +151,7 @@ theorem continuous_rotationMatrix :
   refine continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
   fin_cases i <;> fin_cases j <;> simp only [rotationMatrix_def] <;> fun_prop
 
-/-- The action of the unit quaternions on `ℝ³` by conjugation is continuous. -/
+/-- The action of the unit quaternions on $`\mathbb{R}^3` by conjugation is continuous. -/
 theorem continuous_unitaryToSpecialOrthogonalGroup :
     Continuous (unitaryToSpecialOrthogonalGroup (R := ℝ)) :=
   continuous_induced_rng.mpr <| by
@@ -158,8 +164,8 @@ namespace TauCeti.RealProjectiveSpace
 
 open Quaternion
 
-/-- The rotation attached to a point `x` of `S³`: conjugation by the unit quaternion with
-coordinates `x`. -/
+/-- The rotation attached to a point {lean}`x` of $`S^3`: conjugation by the unit quaternion with
+coordinates {lean}`x`. -/
 private noncomputable def sphereToSpecialOrthogonalGroup
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) : specialOrthogonalGroup (Fin 3) ℝ :=
   unitaryToSpecialOrthogonalGroup (unitaryHomeomorphEuclideanSphere.symm x)
@@ -183,7 +189,7 @@ private theorem bijective_lift_sphereToSpecialOrthogonalGroup :
     refine ⟨mk 3 (unitaryHomeomorphEuclideanSphere q), ?_⟩
     rw [RealProjectiveSpace.lift_mk, sphereToSpecialOrthogonalGroup, Homeomorph.symm_apply_apply]
 
-/-- The bijection `ℝP³ ≃ SO(3)` induced by conjugation. -/
+/-- The bijection $`\mathbb{RP}^3 \simeq \operatorname{SO}(3)` induced by conjugation. -/
 private noncomputable def equivSpecialOrthogonalGroup :
     RealProjectiveSpace 3 ≃ specialOrthogonalGroup (Fin 3) ℝ :=
   Equiv.ofBijective _ bijective_lift_sphereToSpecialOrthogonalGroup
@@ -192,9 +198,10 @@ private theorem equivSpecialOrthogonalGroup_mk (x : sphere (0 : EuclideanSpace �
     equivSpecialOrthogonalGroup (mk 3 x) = sphereToSpecialOrthogonalGroup x := by
   rw [equivSpecialOrthogonalGroup, Equiv.ofBijective_apply, RealProjectiveSpace.lift_mk]
 
-/-- **`ℝP³` is homeomorphic to `SO(3)`.** The class of a unit vector `x = (a, b, c, d)` of `ℝ⁴`
-goes to the rotation `v ↦ q * v * star q` of the pure quaternions by `q = a + b i + c j + d k`;
-this is well defined because `q` and `-q` give the same rotation. -/
+/-- *$`\mathbb{RP}^3` is homeomorphic to $`\operatorname{SO}(3)`.* The class of a unit vector
+$`x = (a, b, c, d)` of $`\mathbb{R}^4` goes to the rotation
+$`v \mapsto q \cdot v \cdot \operatorname{star}(q)` of the pure quaternions by
+$`q = a + b i + c j + d k`; this is well defined because $`q` and $`-q` give the same rotation. -/
 noncomputable def homeomorphSpecialOrthogonalGroup :
     RealProjectiveSpace 3 ≃ₜ specialOrthogonalGroup (Fin 3) ℝ :=
   Continuous.homeoOfEquivCompactToT2 (f := equivSpecialOrthogonalGroup) <|
@@ -204,8 +211,8 @@ noncomputable def homeomorphSpecialOrthogonalGroup :
         continuous_unitaryToSpecialOrthogonalGroup.comp
           unitaryHomeomorphEuclideanSphere.symm.continuous
 
-/-- The class of a unit vector `x` goes to conjugation by the unit quaternion with coordinates
-`x`. -/
+/-- The class of a unit vector {lean}`x` goes to conjugation by the unit quaternion with coordinates
+{lean}`x`. -/
 @[simp]
 theorem homeomorphSpecialOrthogonalGroup_mk (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     homeomorphSpecialOrthogonalGroup (mk 3 x) =
@@ -214,16 +221,16 @@ theorem homeomorphSpecialOrthogonalGroup_mk (x : sphere (0 : EuclideanSpace ℝ 
     Continuous.toEquiv_homeoOfEquivCompactToT2, equivSpecialOrthogonalGroup_mk,
     sphereToSpecialOrthogonalGroup]
 
-/-- The point of `ℝP³` attached to conjugation by a unit quaternion `q` is the class of the
-coordinate vector of `q`. -/
+/-- The point of $`\mathbb{RP}^3` attached to conjugation by a unit quaternion {lean}`q` is the
+class of the coordinate vector of {lean}`q`. -/
 @[simp]
 theorem homeomorphSpecialOrthogonalGroup_symm_apply (q : unitary ℍ[ℝ]) :
     homeomorphSpecialOrthogonalGroup.symm (unitaryToSpecialOrthogonalGroup q) =
       mk 3 (unitaryHomeomorphEuclideanSphere q) := by
   rw [Homeomorph.symm_apply_eq, homeomorphSpecialOrthogonalGroup_mk, Homeomorph.symm_apply_apply]
 
-/-- The identity rotation corresponds to the class of the unit quaternion `1`, that is, of
-`(1, 0, 0, 0)`. -/
+/-- The identity rotation corresponds to the class of the unit quaternion $`1`, that is, of
+$`(1, 0, 0, 0)`. -/
 @[simp]
 theorem homeomorphSpecialOrthogonalGroup_symm_one :
     homeomorphSpecialOrthogonalGroup.symm 1 = mk 3 (unitaryHomeomorphEuclideanSphere 1) := by
@@ -233,8 +240,9 @@ end TauCeti.RealProjectiveSpace
 
 namespace Quaternion
 
-/-- **`S³ → SO(3)` is a covering map**: the action of the unit quaternions on `ℝ³` by conjugation
-is the antipodal quotient `S³ → ℝP³` followed by the homeomorphism `ℝP³ ≃ₜ SO(3)`. -/
+/-- *$`S^3 \to \operatorname{SO}(3)` is a covering map*: the action of the unit quaternions on
+$`\mathbb{R}^3` by conjugation is the antipodal quotient $`S^3 \to \mathbb{RP}^3` followed by the
+homeomorphism $`\mathbb{RP}^3 \simeq_{t} \operatorname{SO}(3)`. -/
 theorem isCoveringMap_unitaryToSpecialOrthogonalGroup :
     IsCoveringMap (unitaryToSpecialOrthogonalGroup (R := ℝ)) := by
   have h := ((TauCeti.RealProjectiveSpace.isCoveringMap_mk 3).comp_homeomorph

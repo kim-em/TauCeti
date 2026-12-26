@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Topology.Algebra.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise star of open sets
 
-The pointwise star `star s` of a set is its preimage under `star` (`Set.star_preimage`), so a
-continuous star operation maps open sets to open sets, `IsOpen.star`.
+The pointwise star $`\operatorname{star}(s)` of a set is its preimage under {name}`star`
+({name}`Set.star_preimage`), so a continuous star operation maps open sets to open sets,
+{forward}`IsOpen.star`.
 -/
 
 public section

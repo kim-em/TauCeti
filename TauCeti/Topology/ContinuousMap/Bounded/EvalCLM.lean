@@ -8,27 +8,32 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a weighted sum of point evaluations
 
-For distinct points `x i` of a T₃.₅ space `Y` and real weights `w i`, the continuous linear
-functional `g ↦ ∑ i, w i * g (x i)` on the bounded continuous functions `Y →ᵇ ℝ` has norm
-`∑ i, |w i|`. For the lower bound, a bounded continuous function of norm at most `1` takes the
-value `sign (w i)` at `x i`.
+For distinct points $`x(i)` of a T₃.₅ space $`Y` and real weights $`w(i)`, the continuous linear
+functional $`g \mapsto \sum_i w(i) \, g(x(i))` on the bounded continuous functions
+({name}`BoundedContinuousFunction`) from $`Y` to $`\mathbb{R}` has norm $`\sum_i |w(i)|`. For the
+lower bound, a bounded continuous function of norm at most $`1` takes the value
+$`\operatorname{sign}(w(i))` at $`x(i)`.
 
 ## Main statements
 
-* `BoundedContinuousFunction.exists_norm_le_one_forall_apply_eq`: at finitely many distinct points
-  of a T₃.₅ space, a bounded continuous function of norm at most `1` takes any prescribed values
-  in `[-1, 1]`.
-* `BoundedContinuousFunction.sum_smul_evalCLM_apply`: the value of `∑ i, w i • evalCLM 𝕜 (x i)`
-  at `g` is `∑ i, w i • g (x i)`.
-* `BoundedContinuousFunction.norm_sum_smul_evalCLM`: the norm of `∑ i, w i • evalCLM ℝ (x i)`
-  is `∑ i, |w i|` for injective `x`.
-* `BoundedContinuousFunction.exists_sum_abs_le_of_forall_bounded`: a family of such functionals,
-  each at distinct points, that is bounded at every `g` has bounded sums `∑ i, |w n i|` (by the
-  Banach–Steinhaus theorem).
+* {forward}`BoundedContinuousFunction.exists_norm_le_one_forall_apply_eq`: at finitely many distinct
+  points of a T₃.₅ space, a bounded continuous function of norm at most $`1` takes any prescribed
+  values in $`[-1, 1]`.
+* {forward}`BoundedContinuousFunction.sum_smul_evalCLM_apply`: the value of
+  $`\sum_i w(i) \cdot \operatorname{evalCLM}_{\Bbbk}(x(i))` at $`g` is $`\sum_i w(i) \cdot g(x(i))`.
+* {forward}`BoundedContinuousFunction.norm_sum_smul_evalCLM`: the norm of
+  $`\sum_i w(i) \cdot \operatorname{evalCLM}_{\mathbb{R}}(x(i))` is $`\sum_i |w(i)|` for injective
+  $`x`.
+* {forward}`BoundedContinuousFunction.exists_sum_abs_le_of_forall_bounded`: a family of such
+  functionals, each at distinct points, that is bounded at every $`g` has bounded sums
+  $`\sum_i |w(n, i)|` (by the Banach–Steinhaus theorem).
 -/
 
 public section
@@ -39,7 +44,7 @@ namespace BoundedContinuousFunction
 
 variable {ι Y : Type*} [TopologicalSpace Y]
 
-/-- A weighted sum of point evaluations sends `g` to the weighted sum of its values. -/
+/-- A weighted sum of point evaluations sends {lean}`g` to the weighted sum of its values. -/
 theorem sum_smul_evalCLM_apply {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] [Fintype ι] (x : ι → Y) (w : ι → 𝕜) (g : Y →ᵇ E) :
     (∑ i, w i • evalCLM 𝕜 (x i) : (Y →ᵇ E) →L[𝕜] E) g = ∑ i, w i • g (x i) := by
@@ -47,8 +52,8 @@ theorem sum_smul_evalCLM_apply {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAd
 
 variable [T35Space Y]
 
-/-- At finitely many distinct points `x i` of a T₃.₅ space, a bounded continuous real function of
-norm at most `1` takes prescribed values `v i ∈ [-1, 1]`. -/
+/-- At finitely many distinct points $`x(i)` of a T₃.₅ space, a bounded continuous real function of
+norm at most $`1` takes prescribed values $`v i \in [-1, 1]`. -/
 theorem exists_norm_le_one_forall_apply_eq [Finite ι] {x : ι → Y} (hx : Function.Injective x)
     {v : ι → ℝ} (hv : ∀ i, v i ∈ Icc (-1 : ℝ) 1) : ∃ g : Y →ᵇ ℝ, ‖g‖ ≤ 1 ∧ ∀ i, g (x i) = v i := by
   have := Fintype.ofFinite ι
@@ -94,10 +99,10 @@ theorem norm_sum_smul_evalCLM [Fintype ι] {x : ι → Y} (hx : Function.Injecti
       _ ≤ ‖Q‖ * ‖g‖ := Q.le_opNorm g
       _ ≤ ‖Q‖ := mul_le_of_le_one_right (norm_nonneg Q) hg1
 
-/-- **Uniform boundedness for weighted sums of point evaluations.** If a family of weighted sums
-of point evaluations, each at distinct points of a T₃.₅ space, is bounded at every bounded
-continuous function `g`, then the sums `∑ i, |w n i|` of the absolute values of the weights are
-bounded. -/
+/-- *Uniform boundedness for weighted sums of point evaluations.* If a family of weighted sums of
+point evaluations, each at distinct points of a T₃.₅ space, is bounded at every bounded continuous
+function $`g`, then the sums $`\sum_i |w(n, i)|` of the absolute values of the weights are bounded.
+-/
 theorem exists_sum_abs_le_of_forall_bounded {κ : Type*} {ν : κ → Type*} [∀ n, Fintype (ν n)]
     {x : (n : κ) → ν n → Y} {w : (n : κ) → ν n → ℝ} (hx : ∀ n, Function.Injective (x n))
     (h : ∀ g : Y →ᵇ ℝ, ∃ C, ∀ n, |∑ i, w n i * g (x n i)| ≤ C) :

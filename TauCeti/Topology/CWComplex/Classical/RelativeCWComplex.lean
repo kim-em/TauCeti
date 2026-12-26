@@ -8,57 +8,67 @@ module
 public import Mathlib.Topology.CWComplex.Abstract.Basic
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical relative CW complexes are categorical relative CW complexes
 
-Mathlib has two notions of CW complex.  The classical `Topology.RelCWComplex C D` describes a
-subset `C` of a topological space through explicit cells and characteristic maps, while the
-categorical `TopCat.RelativeCWComplex f` presents the target of a morphism `f : X ⟶ Y` of `TopCat`
-as the colimit of a sequence of spaces, each obtained from the previous one by attaching disks
-along their boundary spheres in a pushout square.  This file goes from the first to the second:
-when the ambient space is Hausdorff (a `T2Space`, which this file assumes throughout), a classical
-relative CW complex `C` with base `D` gives a categorical relative CW complex structure on the
-inclusion of `D` into `C` (`TauCeti.toRelativeCWComplex`).
+Mathlib has two notions of CW complex. The classical {name}`Topology.RelCWComplex` $`C` $`D`
+describes a subset $`C` of a topological space through explicit cells and characteristic maps, while
+the categorical {forward_lean}`TopCat.RelativeCWComplex f` presents the target of a morphism
+$`f : X \longrightarrow Y` of {name}`TopCat` as the colimit of a sequence of spaces, each obtained
+from the previous one by attaching disks along their boundary spheres in a pushout square. This file
+goes from the first to the second: when the ambient space is Hausdorff (a {name}`T2Space`, which
+this file assumes throughout), a classical relative CW complex $`C` with base $`D` gives a
+categorical relative CW complex structure on the inclusion of $`D` into $`C`
+({forward}`TauCeti.toRelativeCWComplex`).
 
-The `n`-th space of the sequence is the skeleton `skeletonLT C n` itself, and the cells attached at
-step `n` are the `n`-cells `cell C n`.  The two ingredients are the following.
+The $`n`-th space of the sequence is the skeleton $`\operatorname{skeletonLT}(C, n)` itself, and the
+cells attached at step $`n` are the $`n`-cells $`\operatorname{cell}(C, n)`. The two ingredients are
+the following.
 
-* Attaching the `n`-cells to `skeletonLT C n` along their boundaries gives `skeletonLT C (n + 1)`:
-  the square formed by the coproducts of the disks `𝔻 n` and of their boundaries `∂𝔻 n` over the
-  `n`-cells, the characteristic maps and the inclusion of skeleta is a pushout in `TopCat`
-  (`TauCeti.isPushout_skeletonObj`).  The disk `𝔻 n` of `TopCat` is the Euclidean unit ball, which
-  is carried onto the closed unit ball of the sup norm on `Fin n → ℝ`, the domain of the
-  characteristic maps, by the radial homeomorphism `TauCeti.diskHomeomorphClosedBall`.  The
-  characteristic and attaching maps on `𝔻 n` and `∂𝔻 n` are `TauCeti.cellDiskHom` and
-  `TauCeti.cellAttachingMap`, from `TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap`.
-* `C` is the colimit in `TopCat` of its skeleta (`TauCeti.isColimitSkeletonCocone`, proved in
-  `TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit`).
+* Attaching the $`n`-cells to $`\operatorname{skeletonLT}(C, n)` along their boundaries gives
+  $`\operatorname{skeletonLT}(C, n + 1)`: the square formed by the coproducts of the disks
+  $`\mathbb{D} n` and of their boundaries $`\partial\mathbb{D} n` over the $`n`-cells, the
+  characteristic maps and the inclusion of skeleta is a pushout in {name}`TopCat`
+  ({forward}`TauCeti.isPushout_skeletonObj`). The disk $`\mathbb{D} n` of {name}`TopCat` is the
+  Euclidean unit ball, which is carried onto the closed unit ball of the sup norm on
+  {forward_lean}`Fin n → ℝ`, the domain of the characteristic maps, by the radial homeomorphism
+  {name}`TauCeti.diskHomeomorphClosedBall`. The characteristic and attaching maps on $`\mathbb{D} n`
+  and $`\partial\mathbb{D} n` are {name}`TauCeti.cellDiskHom` and {name}`TauCeti.cellAttachingMap`,
+  from {module}`TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap`.
+* $`C` is the colimit in {name}`TopCat` of its skeleta ({name}`TauCeti.isColimitSkeletonCocone`,
+  proved in {module}`TauCeti.Topology.CWComplex.Classical.Skeleton.Colimit`).
 
-In both cases the universal property comes from the weak topology of the complex: maps out of
-the next skeleton, or out of the whole complex, are built cell by cell and skeleton by skeleton
-with `TauCeti.exists_continuousMap_prod_skeletonLT_succ` and
-`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`.  These rest on the closedness axiom of
-the classical structure in a Hausdorff space.  The Hausdorff hypothesis cannot be dropped: the
-indiscrete two-point space with two `0`-cells satisfies the axioms of a classical CW complex, while
-attaching two `0`-cells to the empty space gives the discrete two-point space.
+In both cases the universal property comes from the weak topology of the complex: maps out of the
+next skeleton, or out of the whole complex, are built cell by cell and skeleton by skeleton with
+{name}`TauCeti.exists_continuousMap_prod_skeletonLT_succ` and
+{name}`TauCeti.exists_continuousMap_prod_complex_of_skeletonLT`. These rest on the closedness axiom
+of the classical structure in a Hausdorff space. The Hausdorff hypothesis cannot be dropped: the
+indiscrete two-point space with two $`0`-cells satisfies the axioms of a classical CW complex, while
+attaching two $`0`-cells to the empty space gives the discrete two-point space.
 
 ## Main definitions and results
 
-* `TauCeti.isPushout_skeletonObj`, `TauCeti.skeletonAttachCells`: `skeletonLT C (n + 1)` is
-  obtained from `skeletonLT C n` by attaching the `n`-cells.
-* `TauCeti.toRelativeCWComplex`: the categorical relative CW complex structure on `D ⟶ C`.  Its
-  `n`-th space is `skeletonLT C n` (`TauCeti.range_toRelativeCWComplex_incl_app`), its cells are
-  those of `C` (`TauCeti.toRelativeCWComplexCellsEquiv`), and its cell inclusions are the
-  characteristic maps (`TauCeti.coe_toRelativeCWComplex_cells_ι_apply`).
-* `TopCat.toTopCatCWComplex`: the absolute categorical `TopCat.CWComplex` structure on a
-  Hausdorff space `Y` carrying a classical `CWComplex` structure on `Set.univ`.
+* {forward}`TauCeti.isPushout_skeletonObj`, {forward}`TauCeti.skeletonAttachCells`:
+  $`\operatorname{skeletonLT}(C, n + 1)` is obtained from $`\operatorname{skeletonLT}(C, n)` by
+  attaching the $`n`-cells.
+* {forward}`TauCeti.toRelativeCWComplex`: the categorical relative CW complex structure on
+  $`D \longrightarrow C`. Its $`n`-th space is $`\operatorname{skeletonLT}(C, n)`
+  ({forward}`TauCeti.range_toRelativeCWComplex_incl_app`), its cells are those of $`C`
+  ({forward}`TauCeti.toRelativeCWComplexCellsEquiv`), and its cell inclusions are the characteristic
+  maps ({forward}`TauCeti.coe_toRelativeCWComplex_cells_ι_apply`).
+* {forward}`TopCat.toTopCatCWComplex`: the absolute categorical {name}`TopCat.CWComplex` structure
+  on a Hausdorff space $`Y` carrying a classical {forward_lean (ns := TopCat)}`CWComplex` structure
+  on {name}`Set.univ`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Proposition A.2, on the equivalence of the two definitions of CW complexes.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press,
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press,
   1990, for the categorical definition.
 -/
 
@@ -87,8 +97,8 @@ lemma cellAttachingMap_comp_skeletonFunctor_map (j : cell C n) :
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
   exact (coe_cellAttachingMap_apply j z).trans (coe_cellDiskHom_apply j _).symm
 
-/-- Two maps out of `skeletonLT C (n + 1)` agree when they agree on `skeletonLT C n` and through
-the characteristic map of every `n`-cell. -/
+/-- Two maps out of {lean}`skeletonLT C (n + 1)` agree when they agree on {lean}`skeletonLT C n` and
+through the characteristic map of every {lean}`n`-cell. -/
 private lemma skeletonObj_succ_hom_ext {Y : TopCat.{w}} {φ φ' : skeletonObj C (n + 1) ⟶ Y}
     (h₀ : (skeletonFunctor C).map (homOfLE n.le_succ) ≫ φ =
       (skeletonFunctor C).map (homOfLE n.le_succ) ≫ φ')
@@ -103,8 +113,8 @@ private lemma skeletonObj_succ_hom_ext {Y : TopCat.{w}} {φ φ' : skeletonObj C 
     rw [← hz]
     exact ConcreteCategory.congr_hom (h j) _
 
-/-- A map on `skeletonLT C n` and maps on the disks of the `n`-cells that are compatible along the
-attaching maps glue to a map on `skeletonLT C (n + 1)`. -/
+/-- A map on {lean}`skeletonLT C n` and maps on the disks of the {lean}`n`-cells that are compatible
+along the attaching maps glue to a map on {lean}`skeletonLT C (n + 1)`. -/
 private lemma exists_desc_skeletonObj_succ {Y : TopCat.{w}} (φ : skeletonObj C n ⟶ Y)
     (ψ : cell C n → (TopCat.disk.{w} n ⟶ Y))
     (h : ∀ j, cellAttachingMap j ≫ φ = TopCat.diskBoundaryInclusion n ≫ ψ j) :
@@ -135,10 +145,11 @@ private lemma exists_desc_skeletonObj_succ {Y : TopCat.{w}} (φ : skeletonObj C 
     exact congrArg (ψ j) ((diskHomeomorphClosedBall n).symm_apply_apply z)
 
 variable (C n) in
-/-- **Attaching the `n`-cells to the `(n - 1)`-skeleton gives the `n`-skeleton.**  The square
-formed by the inclusion of the boundary spheres into the disks over the `n`-cells, the attaching
-maps, the characteristic maps and the inclusion `skeletonLT C n ⊆ skeletonLT C (n + 1)` is a
-pushout in `TopCat`. -/
+/-- *Attaching the {lean}`n`-cells to the $`(n - 1)`-skeleton gives the {lean}`n`-skeleton.* The
+square formed by the inclusion of the boundary spheres into the disks over the {lean}`n`-cells, the
+attaching maps, the characteristic maps and the inclusion
+$`\operatorname{skeletonLT}(C, n) \subseteq \operatorname{skeletonLT}(C, n + 1)` is a pushout in
+{name}`TopCat`. -/
 theorem isPushout_skeletonObj :
     IsPushout (Sigma.desc (cellAttachingMap (C := C) (n := n)))
       (Limits.Sigma.map fun _ : cell C n ↦ TopCat.diskBoundaryInclusion.{w} n)
@@ -169,9 +180,10 @@ theorem isPushout_skeletonObj :
       exact Sigma.ι _ j ≫= h₂
 
 variable (C n) in
-/-- The `n`-skeleton `skeletonLT C (n + 1)` is obtained from `skeletonLT C n` by attaching one
-`n`-disk along its boundary sphere for each `n`-cell, through the attaching maps
-`TauCeti.cellAttachingMap`.  The body is exposed so that the cells are `cell C n` by definition. -/
+/-- The {lean}`n`-skeleton {lean}`skeletonLT C (n + 1)` is obtained from {lean}`skeletonLT C n` by
+attaching one {lean}`n`-disk along its boundary sphere for each {lean}`n`-cell, through the
+attaching maps {name}`TauCeti.cellAttachingMap`. The body is exposed so that the cells are
+{lean}`cell C n` by definition. -/
 @[expose] def skeletonAttachCells :
     AttachCells.{w} (TopCat.RelativeCWComplex.basicCell n)
       ((skeletonFunctor C).map (homOfLE n.le_succ)) where
@@ -187,8 +199,8 @@ variable (C n) in
   g₂ := Sigma.desc cellDiskHom
   isPushout := isPushout_skeletonObj C n
 
-/-- The inclusion of an `n`-cell attached in `TauCeti.skeletonAttachCells` is its characteristic
-map. -/
+/-- The inclusion of an {lean}`n`-cell attached in {name}`TauCeti.skeletonAttachCells` is its
+characteristic map. -/
 @[simp]
 lemma skeletonAttachCells_cell (j : cell C n) : (skeletonAttachCells C n).cell j = cellDiskHom j :=
   Sigma.ι_comp_desc _ j
@@ -197,11 +209,13 @@ end AttachCells
 
 section RelativeCWComplex
 
-/-- **A classical relative CW complex in a Hausdorff space is a categorical relative CW complex.**
-The inclusion of the base `D` into `C` is the transfinite composition of the inclusions of the
-skeleta `skeletonLT C n`, and the step from `skeletonLT C n` to `skeletonLT C (n + 1)` attaches
-the `n`-cells of `C` along their attaching maps.  The body is exposed so that the `n`-th space is
-the skeleton `skeletonObj C n` and the cells attached at step `n` are `cell C n` by definition. -/
+/-- *A classical relative CW complex in a Hausdorff space is a categorical relative CW complex.* The
+inclusion of the base {lean}`D` into {lean}`C` is the transfinite composition of the inclusions of
+the skeleta $`\operatorname{skeletonLT}(C, n)`, and the step from $`\operatorname{skeletonLT}(C, n)`
+to $`\operatorname{skeletonLT}(C, n + 1)` attaches the $`n`-cells of {lean}`C` along their attaching
+maps. The body is exposed so that the $`n`-th space is the skeleton
+$`\operatorname{skeletonObj}(C, n)` and the cells attached at step $`n` are
+$`\operatorname{cell}(C, n)` by definition. -/
 @[expose] def toRelativeCWComplex :
     TopCat.RelativeCWComplex.{w}
       (TopCat.ofHom (ContinuousMap.inclusion (base_subset_complex (C := C)))) where
@@ -215,20 +229,21 @@ the skeleton `skeletonObj C n` and the cells attached at step `n` are `cell C n`
 
 variable {C}
 
-/-- The `n`-th space of `TauCeti.toRelativeCWComplex C` is the skeleton `skeletonLT C n`, included
-in `C`. -/
+/-- The {lean}`n`-th space of {lean}`TauCeti.toRelativeCWComplex C` is the skeleton
+{lean}`skeletonLT C n`, included in {lean}`C`. -/
 lemma coe_toRelativeCWComplex_incl_app_apply (n : ℕ) (x : (toRelativeCWComplex C).F.obj n) :
     ((toRelativeCWComplex C).incl.app n x).val = x.val :=
   (rfl)
 
-/-- The image in `C` of the `n`-th space of `TauCeti.toRelativeCWComplex C` is `skeletonLT C n`. -/
+/-- The image in {lean}`C` of the {lean}`n`-th space of {lean}`TauCeti.toRelativeCWComplex C` is
+{lean}`skeletonLT C n`. -/
 lemma range_toRelativeCWComplex_incl_app (n : ℕ) :
     range (fun x : (toRelativeCWComplex C).F.obj n ↦ ((toRelativeCWComplex C).incl.app n x).val) =
       skeletonLT C n :=
   Subtype.range_coe
 
-/-- The cells of `TauCeti.toRelativeCWComplex C` are the cells of `C`: a cell attached at step `n`
-is an `n`-cell. -/
+/-- The cells of {lean}`TauCeti.toRelativeCWComplex C` are the cells of {lean}`C`: a cell attached
+at step $`n` is an $`n`-cell. -/
 def toRelativeCWComplexCellsEquiv : (toRelativeCWComplex C).Cells ≃ Σ n, cell C n where
   toFun γ := ⟨γ.j, γ.k⟩
   invFun γ := ⟨γ.1, not_isMax γ.1, γ.2⟩
@@ -245,9 +260,9 @@ lemma toRelativeCWComplexCellsEquiv_symm_apply (n : ℕ) (i : cell C n) :
     toRelativeCWComplexCellsEquiv.symm ⟨n, i⟩ = ⟨n, not_isMax n, i⟩ :=
   (rfl)
 
-/-- The inclusion of a cell of `TauCeti.toRelativeCWComplex C` is the characteristic map of the
-corresponding cell of `C`, read on the Euclidean disk through
-`TauCeti.diskHomeomorphClosedBall`. -/
+/-- The inclusion of a cell of {lean}`TauCeti.toRelativeCWComplex C` is the characteristic map of
+the corresponding cell of {lean}`C`, read on the Euclidean disk through
+{name}`TauCeti.diskHomeomorphClosedBall`. -/
 lemma coe_toRelativeCWComplex_cells_ι_apply (γ : (toRelativeCWComplex C).Cells)
     (z : TopCat.disk.{w} γ.j) :
     (γ.ι z : X) = map γ.j γ.k (diskHomeomorphClosedBall γ.j z) := by
@@ -267,8 +282,8 @@ section ToTopCatCWComplex
 
 variable (Y : TopCat.{w}) [T2Space Y] [Topology.CWComplex (univ : Set Y)]
 
-/-- **A Hausdorff space carrying a classical `CWComplex` structure on `Set.univ` is a categorical
-`TopCat.CWComplex`.** -/
+/-- *A Hausdorff space carrying a classical {name}`CWComplex` structure on {name}`Set.univ` is a
+categorical {name}`TopCat.CWComplex`.* -/
 def toTopCatCWComplex : TopCat.CWComplex Y where
   __ := (toRelativeCWComplex (univ : Set Y)).toTransfiniteCompositionOfShape.ofArrowIso
     (Arrow.isoMk
@@ -309,11 +324,12 @@ lemma range_toTopCatCWComplex_incl_app (n : ℕ) :
   rw [Y.toTopCatCWComplex_incl_app n, TopCat.coe_comp, hsurj.range_comp]
   simp [ContinuousMap.subtypeVal]
 
-/-- The `n`-cells attached at step `n` of `Y.toTopCatCWComplex` are `cell (univ : Set Y) n`. -/
+/-- The {lean}`n`-cells attached at step {lean}`n` of {lean}`Y.toTopCatCWComplex` are
+{lean}`cell (univ : Set Y) n`. -/
 def toTopCatCWComplexAttachCellsEquiv (n : ℕ) (hn : ¬ IsMax n) :
     ((Y.toTopCatCWComplex).attachCells n hn).ι ≃ cell (univ : Set Y) n := Equiv.refl _
 
-/-- The cells of `Y.toTopCatCWComplex` are `Σ n, cell (univ : Set Y) n`. -/
+/-- The cells of {lean}`Y.toTopCatCWComplex` are {lean}`Σ n, cell (univ : Set Y) n`. -/
 def toTopCatCWComplexCellsEquiv : (Y.toTopCatCWComplex).Cells ≃ Σ n : ℕ, cell (univ : Set Y) n where
   toFun γ := ⟨γ.j, Y.toTopCatCWComplexAttachCellsEquiv γ.j γ.hj γ.k⟩
   invFun γ :=
@@ -329,8 +345,9 @@ def toTopCatCWComplexCellsEquiv : (Y.toTopCatCWComplex).Cells ≃ Σ n : ℕ, ce
     (Y.toTopCatCWComplexCellsEquiv).symm ⟨n, i⟩ =
       ⟨n, not_isMax n, (Y.toTopCatCWComplexAttachCellsEquiv n (not_isMax n)).symm i⟩ := (rfl)
 
-/-- The inclusion of a cell of `Y.toTopCatCWComplex` is the characteristic map of the corresponding
-classical cell, read on the Euclidean disk through `TauCeti.diskHomeomorphClosedBall`. -/
+/-- The inclusion of a cell of {lean}`Y.toTopCatCWComplex` is the characteristic map of the
+corresponding classical cell, read on the Euclidean disk through
+{name}`TauCeti.diskHomeomorphClosedBall`. -/
 @[simp] lemma toTopCatCWComplex_cells_ι_apply (γ : (Y.toTopCatCWComplex).Cells)
     (z : TopCat.disk.{w} γ.j) :
     γ.ι z = map (C := (univ : Set Y)) γ.j (Y.toTopCatCWComplexAttachCellsEquiv γ.j γ.hj γ.k)

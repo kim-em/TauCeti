@@ -9,34 +9,48 @@ public import Mathlib.CategoryTheory.Functor.OfSequence
 public import TauCeti.Logic.Equiv.Sigma
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential towers of CW subcomplex inclusions
 
-While `TauCeti.cwSubcomplexTowerUnion` equips the union `⋃ k, W k` of a tower of CW subspaces inside
-an already-given ambient space `X` with a classical CW structure, sequential exhaustions (such as
-sublevel models of proper below-bounded Morse functions) present an abstract sequence
-`W₀ → W₁ → W₂ → ⋯` of Hausdorff classical CW spaces (`CWComplex (univ : Set (W k))`) in which each
-`step k : W k → W (k + 1)` is a closed embedding onto a specified CW subcomplex `subcomplex k` of
-`W (k + 1)`, equipped with compatible cell labels and characteristic maps on the closed unit ball.
-Crucially, the new cells added from `W k` to `W (k + 1)` may have **arbitrary dimensions in any
-stage order**: stage `k + 1` may attach lower-dimensional cells after stage `k` has attached
-higher-dimensional ones.
+While
+{name (scope := "TauCeti.Topology.CWComplex.Classical.Tower.Union")}`TauCeti.cwSubcomplexTowerUnion`
+equips the union $`\bigcup k, W k` of a tower of CW subspaces inside an already-given ambient space
+$`X` with a classical CW structure, sequential exhaustions (such as sublevel models of proper
+below-bounded Morse functions) present an abstract sequence $`W_0 \to W_1 \to W_2 \to \cdots` of
+Hausdorff classical CW spaces ({name}`Topology.CWComplex` on {name}`Set.univ` of $`W(k)`) in which
+each $`\operatorname{step}(k) : W(k) \to W(k + 1)` is a closed embedding onto a specified CW
+subcomplex $`\operatorname{subcomplex}(k)` of $`W(k + 1)`, equipped with compatible cell labels and
+characteristic maps on the closed unit ball. Crucially, the new cells added from $`W(k)` to
+$`W(k + 1)` may have *arbitrary dimensions in any stage order*: stage $`k + 1` may attach
+lower-dimensional cells after stage $`k` has attached higher-dimensional ones.
 
-This file defines `TauCeti.CWSubcomplexTower W newCell`, builds the birth-stage cell map
-(`birthCell`), single-step cell decomposition (`stepCellEquiv`), cumulative stagewise cell
-equivalence (`stageCellEquiv`), and sequential diagram `T.diagram : ℕ ⥤ TopCat`
-(`isClosedEmbedding_diagram_map`, `isClosedEmbedding_ι`, `t1Space_of_isColimit`), and gives
-constructors from subcomplex families (`ofSubcomplex`), cell-sum decompositions (`ofCellSum`),
-constant CW complexes (`const`), and stabilizing two-stage subcomplex embeddings (`pair`). Colimits
-and morphisms are developed in `TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Colimit` and
-`TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Hom`.
+This file defines {forward}`TauCeti.CWSubcomplexTower` $`W` $`\operatorname{newCell}`, builds the
+birth-stage cell map ({forward (full := TauCeti.CWSubcomplexTower.birthCell)}`birthCell`),
+single-step cell decomposition
+({forward (full := TauCeti.CWSubcomplexTower.stepCellEquiv)}`stepCellEquiv`), cumulative stagewise
+cell equivalence ({forward (full := TauCeti.CWSubcomplexTower.stageCellEquiv)}`stageCellEquiv`), and
+sequential diagram {forward (full := TauCeti.CWSubcomplexTower.diagram)}`diagram` from $`\mathbb{N}`
+to {name}`TopCat`
+({forward (full := TauCeti.CWSubcomplexTower.isClosedEmbedding_diagram_map)}`isClosedEmbedding_diagram_map`,
+{forward (full := TauCeti.CWSubcomplexTower.isClosedEmbedding_ι)}`isClosedEmbedding_ι`,
+{forward (full := TauCeti.CWSubcomplexTower.t1Space_of_isColimit)}`t1Space_of_isColimit`), and gives
+constructors from subcomplex families
+({forward (full := TauCeti.CWSubcomplexTower.ofSubcomplex)}`ofSubcomplex`), cell-sum decompositions
+({forward (full := TauCeti.CWSubcomplexTower.ofCellSum)}`ofCellSum`), constant CW complexes
+({forward (full := TauCeti.CWSubcomplexTower.const)}`const`), and stabilizing two-stage subcomplex
+embeddings ({forward (full := TauCeti.CWSubcomplexTower.pair)}`pair`). Colimits and morphisms are
+developed in {module -checked}`TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Colimit` and
+{module -checked}`TauCeti.Topology.CWComplex.Classical.Tower.Subcomplex.Hom`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, Propositions A.1, A.2, and A.3.
-* R. Fritsch and R. Piccinini, *Cellular Structures in Topology*, Cambridge University Press, 1990.
+* R. Fritsch and R. Piccinini, _Cellular Structures in Topology_, Cambridge University Press, 1990.
 -/
 
 public section
@@ -49,32 +63,33 @@ universe u
 
 namespace TauCeti
 
-/-- A sequential tower `W 0 → W 1 → W 2 → ⋯` of Hausdorff classical CW complexes on `Set.univ`
-along closed embeddings onto specified CW subcomplexes, with compatible cell labels and
-characteristic maps on the closed unit ball. Here `newCell k n` indexes the `n`-cells born at stage
-`k` (including `k = 0` for all `n`-cells of `W 0`); new cells at stage `k + 1` may have arbitrary
-dimensions regardless of dimensions already present in `W k`. -/
+/-- A sequential tower $`W(0) \to W(1) \to W(2) \to \cdots` of Hausdorff classical CW complexes on
+{name}`Set.univ` along closed embeddings onto specified CW subcomplexes, with compatible cell labels
+and characteristic maps on the closed unit ball. Here $`\operatorname{newCell}(k, n)` indexes the
+$`n`-cells born at stage $`k` (including $`k = 0` for all $`n`-cells of {lean}`W 0`); new cells at
+stage $`k + 1` may have arbitrary dimensions regardless of dimensions already present in $`W(k)`. -/
 structure CWSubcomplexTower (W : ℕ → Type u)
     [∀ k, TopologicalSpace (W k)] [∀ k, T2Space (W k)] [∀ k, CWComplex (univ : Set (W k))]
     (newCell : ℕ → ℕ → Type u) where
-  /-- The stage inclusion `W k → W (k + 1)`. -/
+  /-- The stage inclusion {lean}`W k → W (k + 1)`. -/
   step (k : ℕ) : C(W k, W (k + 1))
   /-- Each stage inclusion is a closed embedding. -/
   isClosedEmbedding_step (k : ℕ) : IsClosedEmbedding (step k)
-  /-- The specified CW subcomplex of `W (k + 1)` onto which `W k` embeds. -/
+  /-- The specified CW subcomplex of {lean}`W (k + 1)` onto which {lean}`W k` embeds. -/
   subcomplex (k : ℕ) : CWComplex.Subcomplex (univ : Set (W (k + 1)))
-  /-- The carrier of `subcomplex k` is the image of `step k`. -/
+  /-- The carrier of $`\operatorname{subcomplex}(k)` is the image of $`\operatorname{step}(k)`. -/
   coe_subcomplex (k : ℕ) : (subcomplex k : Set (W (k + 1))) = range (step k)
-  /-- Indexing of the `n`-cells of `W 0` by `newCell 0 n`. -/
+  /-- Indexing of the {lean}`n`-cells of {lean}`W 0` by {lean}`newCell 0 n`. -/
   cellZeroEquiv (n : ℕ) : newCell 0 n ≃ cell (univ : Set (W 0)) n
-  /-- Identification of the `n`-cells of `W k` with the `n`-cells of `subcomplex k` in
-  `W (k + 1)`. -/
+  /-- Identification of the {lean}`n`-cells of {lean}`W k` with the {lean}`n`-cells of
+  $`\operatorname{subcomplex}(k)` in {lean}`W (k + 1)`. -/
   oldCellEquiv (k n : ℕ) : cell (univ : Set (W k)) n ≃ ↥((subcomplex k).I n)
-  /-- Identification of `newCell (k + 1) n` with the `n`-cells of `W (k + 1)` outside
-  `subcomplex k`. -/
+  /-- Identification of {lean}`newCell (k + 1) n` with the {lean}`n`-cells of {lean}`W (k + 1)`
+  outside $`\operatorname{subcomplex}(k)`. -/
   newCellEquiv (k n : ℕ) : newCell (k + 1) n ≃ ↥((subcomplex k).I n)ᶜ
-  /-- On the closed unit ball, `step k` carries each characteristic map of `W k` onto the
-  corresponding characteristic map of `subcomplex k` in `W (k + 1)`. -/
+  /-- On the closed unit ball, $`\operatorname{step}(k)` carries each characteristic map of
+  {lean}`W k` onto the corresponding characteristic map of $`\operatorname{subcomplex}(k)` in
+  {lean}`W (k + 1)`. -/
   step_map_eq_map (k n : ℕ) (i : cell (univ : Set (W k)) n) {x : Fin n → ℝ}
     (hx : x ∈ closedBall 0 1) :
     step k (map (C := (univ : Set (W k))) n i x) =
@@ -88,8 +103,9 @@ section StageNewCell
 
 variable {W : ℕ → Type u} [∀ k, TopologicalSpace (W k)] [∀ k, CWComplex (univ : Set (W k))]
 
-/-- An `n`-cell `i` of `W k` is new at stage `k` relative to `E` if `k = 0`, or `k = k' + 1` and
-`i ∉ (E k').I n`. -/
+/-- An {lean}`n`-cell $`i` of {lean}`W k` is new at stage {lean}`k` relative to {lean}`E` if
+$`k = 0`, or $`k = k' + 1` and $`i` is not in {name (full := Topology.RelCWComplex.Subcomplex.I)}`I`
+of $`E(k')` in dimension $`n`. -/
 def IsStageNewCell (E : ∀ k, CWComplex.Subcomplex (univ : Set (W (k + 1)))) :
     ∀ (k : ℕ) {n : ℕ}, cell (univ : Set (W k)) n → Prop
   | 0, _, _ => True
@@ -102,7 +118,7 @@ def IsStageNewCell (E : ∀ k, CWComplex.Subcomplex (univ : Set (W (k + 1)))) :
     {k n : ℕ} (i : cell (univ : Set (W (k + 1))) n) :
     IsStageNewCell E (k + 1) i ↔ i ∉ (E k).I n := Iff.rfl
 
-/-- Canonical new-cell indexing determined by CW subcomplexes `E k` of `W (k + 1)`. -/
+/-- Canonical new-cell indexing determined by CW subcomplexes {lean}`E k` of {lean}`W (k + 1)`. -/
 abbrev StageNewCell (W : ℕ → Type u) [∀ k, TopologicalSpace (W k)]
     [∀ k, CWComplex (univ : Set (W k))]
     (E : ∀ k, CWComplex.Subcomplex (univ : Set (W (k + 1)))) (k n : ℕ) : Type u :=
@@ -120,14 +136,15 @@ variable {W : ℕ → Type u}
     x ∈ T.subcomplex k ↔ x ∈ range (T.step k) := by
   rw [← SetLike.mem_coe, T.coe_subcomplex]
 
-/-- Two `CWSubcomplexTower`s sharing the `k`-th stage map have equal `k`-th stage subcomplexes. -/
+/-- Two {name}`CWSubcomplexTower`s sharing the {lean}`k`-th stage map have equal {lean}`k`-th stage
+subcomplexes. -/
 theorem subcomplex_eq_of_step_eq {newCell₁ newCell₂ : ℕ → ℕ → Type u}
     {T₁ : CWSubcomplexTower W newCell₁} {T₂ : CWSubcomplexTower W newCell₂} {k : ℕ}
     (hstep : T₁.step k = T₂.step k) : T₁.subcomplex k = T₂.subcomplex k :=
   SetLike.coe_injective ((T₁.coe_subcomplex k).trans (by rw [hstep, ← T₂.coe_subcomplex k]))
 
-/-- Two `CWSubcomplexTower`s are equal if they have the same stage maps, initial cell labels, and
-new-cell labels; the stage subcomplexes and old-cell equivalences are uniquely determined. -/
+/-- Two {name}`CWSubcomplexTower`s are equal if they have the same stage maps, initial cell labels,
+and new-cell labels; the stage subcomplexes and old-cell equivalences are uniquely determined. -/
 @[ext] theorem ext {T₁ T₂ : CWSubcomplexTower W newCell}
     (hstep : ∀ k, T₁.step k = T₂.step k)
     (hzero : ∀ n, T₁.cellZeroEquiv n = T₂.cellZeroEquiv n)
@@ -151,7 +168,8 @@ new-cell labels; the stage subcomplexes and old-cell equivalences are uniquely d
 
 variable (T : CWSubcomplexTower W newCell)
 
-/-- The `n`-cell in its birth stage `W k` corresponding to `j : newCell k n`. -/
+/-- The {lean}`n`-cell in its birth stage {lean}`W k` corresponding to
+$`j : \operatorname{newCell}(k, n)`. -/
 def birthCell : ∀ (k n : ℕ), newCell k n → cell (univ : Set (W k)) n
   | 0, n, j => T.cellZeroEquiv n j
   | k + 1, n, j => (T.newCellEquiv k n j : cell (univ : Set (W (k + 1))) n)
@@ -165,8 +183,8 @@ lemma birthCell_injective : ∀ (k n : ℕ), Function.Injective (T.birthCell k n
   | 0, n => (T.cellZeroEquiv n).injective
   | k + 1, n => Subtype.val_injective.comp (T.newCellEquiv k n).injective
 
-/-- Decomposition of the `n`-cells of `W (k + 1)` into old cells from `W k` and new cells from
-`newCell (k + 1) n`. -/
+/-- Decomposition of the {lean}`n`-cells of {lean}`W (k + 1)` into old cells from {lean}`W k` and
+new cells from {lean}`newCell (k + 1) n`. -/
 def stepCellEquiv (k n : ℕ) :
     cell (univ : Set (W k)) n ⊕ newCell (k + 1) n ≃ cell (univ : Set (W (k + 1))) n :=
   open Classical in
@@ -186,7 +204,8 @@ def stepCellEquiv (k n : ℕ) :
     (T.stepCellEquiv k n).symm (T.newCellEquiv k n j) = Sum.inr j :=
   (T.stepCellEquiv k n).symm_apply_eq.2 (T.stepCellEquiv_inr k n j).symm
 
-/-- Equivalence between all `n`-cells born at stages `≤ k` and the `n`-cells of `W k`. -/
+/-- Equivalence between all {lean}`n`-cells born at stages $`\le k` and the {lean}`n`-cells of
+{lean}`W k`. -/
 def stageCellEquiv :
     ∀ (k n : ℕ), {p : Σ m : ℕ, newCell m n // p.1 ≤ k} ≃ cell (univ : Set (W k)) n
   | 0, n => (Equiv.sigmaFstLeZeroEquiv (newCell · n)).trans (T.cellZeroEquiv n)
@@ -215,7 +234,7 @@ def stageCellEquiv :
           ((T.stageCellEquiv k n).symm i).property⟩ := by
   simp [stageCellEquiv]
 
-/-- The sequential diagram `ℕ ⥤ TopCat.{u}` of stages `W 0 → W 1 → W 2 → ⋯`. -/
+/-- The sequential diagram {lean}`ℕ ⥤ TopCat.{u}` of stages $`W(0) \to W(1) \to W(2) \to \cdots`. -/
 @[expose, simps obj, instance_reducible]
 def diagram : ℕ ⥤ TopCat.{u} where
   obj k := TopCat.of (W k)
@@ -234,8 +253,8 @@ lemma diagram_eq_ofSequence : T.diagram = Functor.ofSequence (fun k ↦ TopCat.o
     dsimp% c.ι.app (k + 1) (T.step k x) = c.ι.app k x := by
   rw [← TopCat.hom_ofHom (T.step k), ← ConcreteCategory.comp_apply, T.step_comp_ι_app]
 
-/-- Transition maps in `T.diagram` carry the characteristic map of a cell at its birth stage `m`
-onto its characteristic map in any later stage `k ≥ m` on the closed unit ball. -/
+/-- Transition maps in {lean}`T.diagram` carry the characteristic map of a cell at its birth stage
+{lean}`m` onto its characteristic map in any later stage $`k \ge m` on the closed unit ball. -/
 theorem diagram_map_map_birthCell {m k : ℕ} (hmk : m ≤ k) (n : ℕ) (j : newCell m n)
     {x : Fin n → ℝ} (hx : x ∈ closedBall 0 1) :
     T.diagram.map (homOfLE hmk) (map (C := (univ : Set (W m))) n (T.birthCell m n j) x) =
@@ -250,7 +269,7 @@ theorem diagram_map_map_birthCell {m k : ℕ} (hmk : m ≤ k) (n : ℕ) (j : new
     exact (T.step_map_eq_map k n _ hx).trans
       (congrArg (fun i ↦ map n i x) (T.stageCellEquiv_succ_of_le k n ⟨m, j⟩ hmk).symm)
 
-/-- Every transition map `W i → W j` (`i ≤ j`) of the tower is a closed embedding. -/
+/-- Every transition map {lean}`W i → W j` ($`i \le j`) of the tower is a closed embedding. -/
 theorem isClosedEmbedding_diagram_map {i j : ℕ} (hij : i ≤ j) :
     IsClosedEmbedding (T.diagram.map (homOfLE hij)) :=
   TauCeti.TopCat.isClosedEmbedding_map_of_isWellOrderContinuous T.diagram
@@ -259,13 +278,14 @@ theorem isClosedEmbedding_diagram_map {i j : ℕ} (hij : i ≤ j) :
         diagram_map_succ, ConcreteCategory.hom_ofHom]
       exact T.isClosedEmbedding_step k) hij
 
-/-- For any colimit cocone `c` of `T.diagram`, every stage map `c.ι.app k` is a closed embedding. -/
+/-- For any colimit cocone {lean}`c` of {lean}`T.diagram`, every stage map {lean}`c.ι.app k` is a
+closed embedding. -/
 theorem isClosedEmbedding_ι {c : Cocone T.diagram} (hc : IsColimit c) (k : ℕ) :
     IsClosedEmbedding (c.ι.app k) :=
   TauCeti.TopCat.isClosedEmbedding_ι_of_isColimit
     (fun _ _ hij ↦ T.isClosedEmbedding_diagram_map hij) hc k
 
-/-- Any colimit `c.pt` of `T.diagram` is a `T₁` space. -/
+/-- Any colimit {lean}`c.pt` of {lean}`T.diagram` is a $`T_1` space. -/
 theorem t1Space_of_isColimit {c : Cocone T.diagram} (hc : IsColimit c) : T1Space c.pt :=
   hc.t1Space fun k ↦ (T.isClosedEmbedding_ι hc k).injective
 
@@ -289,8 +309,8 @@ variable (step : ∀ k, C(W k, W (k + 1))) (isClosedEmbedding_step : ∀ k, IsCl
     step k (map (C := (univ : Set (W k))) n i x) =
       map (C := (univ : Set (W (k + 1)))) n (oldCellEquiv k n i : cell _ n) x)
 
-/-- Construct a `CWSubcomplexTower` directly from stage subcomplexes `E k` and old-cell
-equivalences, using `StageNewCell W E` as the new-cell indexing. -/
+/-- Construct a {name}`CWSubcomplexTower` directly from stage subcomplexes $`E(k)` and old-cell
+equivalences, using {lean}`StageNewCell W E` as the new-cell indexing. -/
 def ofSubcomplex : CWSubcomplexTower W (StageNewCell W E) where
   step := step
   isClosedEmbedding_step := isClosedEmbedding_step
@@ -335,9 +355,10 @@ variable (step : ∀ k, C(W k, W (k + 1))) (isClosedEmbedding_step : ∀ k, IsCl
     step k (map (C := (univ : Set (W k))) n i x) =
       map (C := (univ : Set (W (k + 1)))) n (cellSumEquiv k n (Sum.inl i)) x)
 
-/-- Construct a `CWSubcomplexTower` from sum decompositions
-`cellSumEquiv k n : cell (univ : Set (W k)) n ⊕ newCell (k + 1) n ≃ cell (univ : Set (W (k + 1))) n`
-compatible with `step k` on old cells; the stage subcomplexes are synthesized automatically. -/
+/-- Construct a {name}`CWSubcomplexTower` from sum decompositions
+{lean}`fun k n => (cellSumEquiv k n : cell (univ : Set (W k)) n ⊕ newCell (k + 1) n ≃ cell (univ : Set (W (k + 1))) n)`
+compatible with $`\operatorname{step}(k)` on old cells; the stage subcomplexes are synthesized
+automatically. -/
 def ofCellSum : CWSubcomplexTower W newCell :=
   let I (k n : ℕ) : Set (cell (univ : Set (W (k + 1))) n) :=
     range fun i ↦ cellSumEquiv k n (Sum.inl i)
@@ -405,13 +426,13 @@ section Const
 
 variable (X : Type u) [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)]
 
-/-- New-cell indexing of `CWSubcomplexTower.const X`: stage `0` has all cells of `X` and stages
-`k + 1` attach no new cells (`PEmpty`). -/
+/-- New-cell indexing of {forward}`TauCeti.CWSubcomplexTower.const` applied to {lean}`X`: stage $`0`
+has all cells of {lean}`X` and stages $`k + 1` attach no new cells ({name}`PEmpty`). -/
 abbrev ConstNewCell : ℕ → ℕ → Type u
   | 0, n => cell (univ : Set X) n
   | _ + 1, _ => PEmpty
 
-/-- The constant `CWSubcomplexTower` on a Hausdorff classical CW complex `X`. -/
+/-- The constant {name}`CWSubcomplexTower` on a Hausdorff classical CW complex {lean}`X`. -/
 def const : CWSubcomplexTower (fun _ ↦ X) (ConstNewCell X) :=
   ofCellSum (fun _ ↦ ContinuousMap.id X) (fun _ ↦ .id) (fun _ ↦ Equiv.refl _)
     (fun _ _ ↦ Equiv.sumEmpty _ _) (fun _ _ _ {_} _ ↦ rfl)
@@ -432,7 +453,7 @@ lemma const_birthCell_zero (n : ℕ) (i : cell (univ : Set X) n) :
 
 end Const
 
-/-- Stage spaces `W₀, W₁, W₁, ⋯` of a two-stage stabilizing tower. -/
+/-- Stage spaces $`W_0, W_1, W_1, \cdots` of a two-stage stabilizing tower. -/
 @[expose, instance_reducible]
 def PairStage (W₀ W₁ : Type u) (k : ℕ) : Type u := Nat.casesOn k W₀ (fun _ ↦ W₁)
 
@@ -447,8 +468,9 @@ instance instCWComplexPairStage {W₀ W₁ : Type u} [TopologicalSpace W₀]
     CWComplex (univ : Set (PairStage W₀ W₁ k)) :=
   Nat.casesOn k inferInstance (fun _ ↦ inferInstance)
 
-/-- New-cell indexing of `CWSubcomplexTower.pair`: stage `0` has `cell (univ : Set W₀) n`, stage
-`1` attaches `new₁ n`, and higher stages `k + 2` attach `PEmpty`. -/
+/-- New-cell indexing of {forward}`CWSubcomplexTower.pair`: stage $`0` has
+{lean}`cell (univ : Set W₀) n`, stage $`1` attaches {lean}`new₁ n`, and higher stages $`k + 2`
+attach {name}`PEmpty`. -/
 abbrev PairNewCell (W₀ : Type u) [TopologicalSpace W₀] [CWComplex (univ : Set W₀)]
     (new₁ : ℕ → Type u) (k n : ℕ) : Type u :=
   Nat.casesOn k (cell (univ : Set W₀) n) (fun k' ↦ Nat.casesOn k' (new₁ n) (fun _ ↦ PEmpty))
@@ -465,9 +487,9 @@ variable {W₀ W₁ : Type u}
     f (map (C := (univ : Set W₀)) n i x) =
       map (C := (univ : Set W₁)) n (cellSum n (Sum.inl i)) x)
 
-/-- A two-stage-then-stabilizing `CWSubcomplexTower` built from a single closed CW subcomplex
-embedding `f : C(W₀, W₁)`: stage `1` attaches `new₁` (which may have strictly smaller dimensions
-than cells of `W₀`) and stages `k + 2` stabilize at `W₁`. -/
+/-- A two-stage-then-stabilizing {name}`CWSubcomplexTower` built from a single closed CW subcomplex
+embedding $`f : C(W_0, W_1)`: stage $`1` attaches {lean}`new₁` (which may have strictly smaller
+dimensions than cells of {lean}`W₀`) and stages $`k + 2` stabilize at {lean}`W₁`. -/
 def pair : CWSubcomplexTower (PairStage W₀ W₁) (PairNewCell W₀ new₁) :=
   ofCellSum (W := PairStage W₀ W₁)
     (fun | 0 => f | _ + 1 => ContinuousMap.id W₁) (fun | 0 => hf | _ + 1 => .id)

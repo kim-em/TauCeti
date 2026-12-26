@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Topology.Algebra.RestrictedProduct.Box
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral subgroups of restricted products
@@ -28,27 +31,30 @@ factor set apart.
 
 Every neighbourhood of the identity in a restricted product contains the elements lying in the
 reference subgroups at every index and trivial on some finite set of indices
-(`RestrictedProduct.exists_finset_forall_mem_of_mem_nhds_one`); for discrete factors these form
-arbitrarily small open subgroups
-(`RestrictedProduct.exists_isOpen_subgroup_subset_of_mem_nhds_one`).
-Dividing an element by its coordinates on a finite set of indices trivialises it there
-(`RestrictedProduct.div_prod_mulSingle_apply`). The operation `RestrictedProduct.mulIndicator`
-retains a point on a finite set and takes value one elsewhere. Its empty-set and insertion
-formulas describe the finite multiplicative indicators.
+({forward}`RestrictedProduct.exists_finset_forall_mem_of_mem_nhds_one`); for discrete factors these
+form arbitrarily small open subgroups
+({forward}`RestrictedProduct.exists_isOpen_subgroup_subset_of_mem_nhds_one`). Dividing an element by
+its coordinates on a finite set of indices trivialises it there
+({forward}`RestrictedProduct.div_prod_mulSingle_apply`). The operation
+{forward}`RestrictedProduct.mulIndicator` retains a point on a finite set and takes value one
+elsewhere. Its empty-set and insertion formulas describe the finite multiplicative indicators.
 
-Every construction and theorem here is also stated for additive groups (`integralAddSubgroup`,
-`RestrictedProductAddGroup`, `CompactOpenAddSubgroups`, …).
+Every construction and theorem here is also stated for additive groups
+({forward (full := TauCeti.integralAddSubgroup)}`integralAddSubgroup`,
+{forward (full := TauCeti.RestrictedProductAddGroup)}`RestrictedProductAddGroup`,
+{forward (full := TauCeti.CompactOpenAddSubgroups)}`CompactOpenAddSubgroups`, …).
 
 The eventual comparison results are adapted from the FLT project
-(`ImperialCollegeLondon/FLT`, file `TopologicalSpace.lean`, source commit
-`bc2fe8ff7396469a16c2a6d51d6117f5825d93a0`, FLT PR #1088, Apache 2.0), whose source file
-credits Matthew Jasper, Kevin Buzzard, Bhavik Mehta, Ruben Van de Velde, Bryan Wang Peng Jun,
-and Pietro Monticone.
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), file
+{module -checked}`TauCeti.Topology.Algebra.RestrictedProduct.TopologicalSpace`, source commit
+bc2fe8ff7396469a16c2a6d51d6117f5825d93a0, FLT PR #1088, Apache 2.0), whose source file credits
+Matthew Jasper, Kevin Buzzard, Bhavik Mehta, Ruben Van de Velde, Bryan Wang Peng Jun, and Pietro
+Monticone.
 
 ## References
 
-* N. Bourbaki, *General Topology*.
-* A. Weil, *Basic Number Theory*.
+* N. Bourbaki, _General Topology_.
+* A. Weil, _Basic Number Theory_.
 -/
 
 public section
@@ -76,18 +82,18 @@ universe u v w
 variable {ι : Type u} {G : ι → Type v}
 variable [∀ i, Group (G i)]
 
-/-- The restricted product of the family `G` relative to the reference subgroups `U`: the
-elements of `Π i, G i` whose coordinates lie in `U i` for all but finitely many `i`. -/
-@[to_additive /-- The restricted product of the family of additive groups `G` relative to the
-reference subgroups `U`: the elements of `Π i, G i` whose coordinates lie in `U i` for all but
-finitely many `i`. -/]
+/-- The restricted product of the family {lean}`G` relative to the reference subgroups {lean}`U`:
+the elements of {lean}`Π i, G i` whose coordinates lie in $`U(i)` for all but finitely many $`i`. -/
+@[to_additive /-- The restricted product of the family of additive groups {lean}`G` relative to the
+reference subgroups {lean}`U`: the elements of {lean}`Π i, G i` whose coordinates lie in $`U(i)` for
+all but finitely many $`i`. -/]
 abbrev RestrictedProductGroup (U : ∀ i, Subgroup (G i)) :=
   Πʳ i, [G i, (U i : Set (G i))]
 
-/-- A restricted product together with a distinguished factor `H` carrying **no** integrality
+/-- A restricted product together with a distinguished factor {lean}`H` carrying *no* integrality
 condition. -/
 @[to_additive /-- A restricted product of additive groups together with a distinguished factor
-`H` carrying **no** integrality condition. -/]
+{lean}`H` carrying *no* integrality condition. -/]
 abbrev RestrictedProductGroupWithFactor (H : Type w) (U : ∀ i, Subgroup (G i)) :=
   H × RestrictedProductGroup U
 
@@ -98,7 +104,7 @@ def integralSubgroupOf (U V : ∀ i, Subgroup (G i)) :
     Subgroup (Πʳ i, [G i, (U i : Set (G i))]) :=
   (Subgroup.pi Set.univ V).comap RestrictedProduct.coeMonoidHom
 
-/-- Membership means that every coordinate belongs to the corresponding subgroup `V i`. -/
+/-- Membership means that every coordinate belongs to the corresponding subgroup $`V(i)`. -/
 @[to_additive (attr := simp)]
 theorem mem_integralSubgroupOf (U V : ∀ i, Subgroup (G i))
     (x : Πʳ i, [G i, (U i : Set (G i))]) :
@@ -112,7 +118,7 @@ def integralSubgroup (U : ∀ i, Subgroup (G i)) :
     Subgroup (Πʳ i, [G i, (U i : Set (G i))]) :=
   integralSubgroupOf U U
 
-/-- Membership means that every coordinate belongs to the reference subgroup `U i`. -/
+/-- Membership means that every coordinate belongs to the reference subgroup $`U(i)`. -/
 @[to_additive (attr := simp)]
 theorem mem_integralSubgroup (U : ∀ i, Subgroup (G i))
     (x : Πʳ i, [G i, (U i : Set (G i))]) :
@@ -120,16 +126,16 @@ theorem mem_integralSubgroup (U : ∀ i, Subgroup (G i))
   simp [integralSubgroup, mem_integralSubgroupOf]
 
 /-- Cutting the reference family out by itself gives the everywhere-integral subgroup. This is the
-definition of `integralSubgroup`; it is not a `simp` lemma, since `simp [integralSubgroup]` would
-then loop. -/
+definition of {name}`integralSubgroup`; it is not a {tactic}`simp` lemma, since
+{tactic}`simp [integralSubgroup]` would then loop. -/
 @[to_additive]
 theorem integralSubgroupOf_self (U : ∀ i, Subgroup (G i)) :
     integralSubgroupOf U U = integralSubgroup U :=
   (rfl)
 
-/-- Inside a fixed restricted product, the subgroup cut out by a family `V` is contained in the
-one cut out by `V'` exactly when `V i ≤ V' i` at every index: the single-coordinate elements
-detect every `V i`. -/
+/-- Inside a fixed restricted product, the subgroup cut out by a family {lean}`V` is contained in
+the one cut out by {lean}`V'` exactly when $`V i \le V' i` at every index: the single-coordinate
+elements detect every $`V(i)`. -/
 @[to_additive]
 theorem integralSubgroupOf_le_integralSubgroupOf_iff (U V V' : ∀ i, Subgroup (G i)) :
     integralSubgroupOf U V ≤ integralSubgroupOf U V' ↔ ∀ i, V i ≤ V' i := by
@@ -145,14 +151,15 @@ theorem integralSubgroupOf_le_integralSubgroupOf_iff (U V V' : ∀ i, Subgroup (
   · rw [mem_integralSubgroupOf] at hx ⊢
     exact fun i ↦ h i (hx i)
 
-/-- The subgroup cut out by a family `V` lies in the everywhere-integral subgroup exactly when
-`V i ≤ U i` at every index. -/
+/-- The subgroup cut out by a family {lean}`V` lies in the everywhere-integral subgroup exactly when
+$`V i \le U i` at every index. -/
 @[to_additive]
 theorem integralSubgroupOf_le_integralSubgroup_iff (U V : ∀ i, Subgroup (G i)) :
     integralSubgroupOf U V ≤ integralSubgroup U ↔ ∀ i, V i ≤ U i :=
   integralSubgroupOf_le_integralSubgroupOf_iff U V U
 
-/-- As a subset of `Πʳ i, [G i, U i]`, `integralSubgroupOf U V` is the coordinate box of `V`. -/
+/-- As a subset of {lean}`Πʳ i, [G i, U i]`, {lean}`integralSubgroupOf U V` is the coordinate box of
+{lean}`V`. -/
 @[to_additive
   /-- As a subset of `Πʳ i, [G i, U i]`, `integralAddSubgroupOf U V` is the coordinate box of
   `V`. -/]
@@ -162,7 +169,8 @@ theorem coe_integralSubgroupOf_eq_box (U V : ∀ i, Subgroup (G i)) :
   ext x
   simp
 
-/-- As a subset of `Πʳ i, [G i, U i]`, `integralSubgroup U` is the coordinate box of `U`. -/
+/-- As a subset of {lean}`Πʳ i, [G i, U i]`, {lean}`integralSubgroup U` is the coordinate box of
+{lean}`U`. -/
 @[to_additive
   /-- As a subset of `Πʳ i, [G i, U i]`, `integralAddSubgroup U` is the coordinate box of
   `U`. -/]
@@ -173,8 +181,8 @@ theorem coe_integralSubgroup_eq_box (U : ∀ i, Subgroup (G i)) :
 
 variable [∀ i, TopologicalSpace (G i)]
 
-/-- Openness when every `V i` is open and the reference subgroup `U i` lies in `V i` at all but
-finitely many indices. -/
+/-- Openness when every $`V(i)` is open and the reference subgroup $`U(i)` lies in $`V(i)` at all
+but finitely many indices. -/
 @[to_additive]
 theorem isOpen_integralSubgroupOf_of_eventually_le (U V : ∀ i, Subgroup (G i))
     (hV : ∀ i, IsOpen (V i : Set (G i))) (hUV : ∀ᶠ i in cofinite, U i ≤ V i) :
@@ -182,7 +190,7 @@ theorem isOpen_integralSubgroupOf_of_eventually_le (U V : ∀ i, Subgroup (G i))
   rw [coe_integralSubgroupOf_eq_box]
   exact RestrictedProduct.isOpen_box hV hUV
 
-/-- Compactness when every `V i` is compact and lies in the reference subgroup `U i` at all but
+/-- Compactness when every $`V(i)` is compact and lies in the reference subgroup $`U(i)` at all but
 finitely many indices. -/
 @[to_additive]
 theorem isCompact_integralSubgroupOf_of_eventually_le (U V : ∀ i, Subgroup (G i))
@@ -240,9 +248,9 @@ open Topology TauCeti
 
 variable {ι : Type*}
 
-/-- Every neighbourhood of `1` in a restricted product contains the elements lying in the
-reference subobjects at every index and equal to `1` on some finite set of indices. -/
-@[to_additive /-- Every neighbourhood of `0` in a restricted product contains the elements lying
+/-- Every neighbourhood of $`1` in a restricted product contains the elements lying in the
+reference subobjects at every index and equal to $`1` on some finite set of indices. -/
+@[to_additive /-- Every neighbourhood of $`0` in a restricted product contains the elements lying
 in the reference subobjects at every index and vanishing on some finite set of indices. -/]
 theorem exists_finset_forall_mem_of_mem_nhds_one {R : ι → Type*} [∀ i, One (R i)]
     [∀ i, TopologicalSpace (R i)] {S : ι → Type*} [∀ i, SetLike (S i) (R i)]
@@ -258,10 +266,10 @@ theorem exists_finset_forall_mem_of_mem_nhds_one {R : ι → Type*} [∀ i, One 
   exact ⟨T, fun z hz hzT ↦ hT (fun i ↦ ⟨z i, hz i⟩) fun i hi ↦ Subtype.ext (hzT i hi)⟩
 
 /-- A restricted product of discrete groups has arbitrarily small open subgroups: every
-neighbourhood of `1` contains the open subgroup of the elements lying in the reference subgroups
-at every index and equal to `1` on some finite set of indices. -/
+neighbourhood of $`1` contains the open subgroup of the elements lying in the reference subgroups
+at every index and equal to $`1` on some finite set of indices. -/
 @[to_additive /-- A restricted product of discrete additive groups has arbitrarily small open
-additive subgroups: every neighbourhood of `0` contains the open additive subgroup of the elements
+additive subgroups: every neighbourhood of $`0` contains the open additive subgroup of the elements
 lying in the reference subgroups at every index and vanishing on some finite set of indices. -/]
 theorem exists_isOpen_subgroup_subset_of_mem_nhds_one {G : ι → Type*} [∀ i, Group (G i)]
     [∀ i, TopologicalSpace (G i)] [∀ i, DiscreteTopology (G i)] {C : ∀ i, Subgroup (G i)}
@@ -282,10 +290,10 @@ theorem exists_isOpen_subgroup_subset_of_mem_nhds_one {G : ι → Type*} [∀ i,
     · exact hzi
   · simpa only [hi, ite_true, Subgroup.mem_bot] using (mem_integralSubgroupOf _ _ z).mp hz i
 
-/-- Dividing `y` by its coordinates at a finite set `T` of indices leaves an element equal to `1`
-on `T` and agreeing with `y` off `T`. -/
-@[to_additive /-- Subtracting from `y` its coordinates at a finite set `T` of indices leaves an
-element vanishing on `T` and agreeing with `y` off `T`. -/]
+/-- Dividing {lean}`y` by its coordinates at a finite set {lean}`T` of indices leaves an element
+equal to $`1` on {lean}`T` and agreeing with {lean}`y` off {lean}`T`. -/
+@[to_additive /-- Subtracting from {lean}`y` its coordinates at a finite set {lean}`T` of indices
+leaves an element vanishing on {lean}`T` and agreeing with {lean}`y` off {lean}`T`. -/]
 theorem div_prod_mulSingle_apply [DecidableEq ι] {G : ι → Type*} [∀ i, CommGroup (G i)]
     {S : ι → Type*} [∀ i, SetLike (S i) (G i)] [∀ i, SubgroupClass (S i) (G i)] {C : ∀ i, S i}
     (y : Πʳ i, [G i, (C i : Set (G i))]) (T : Finset ι) (i : ι) :
@@ -305,9 +313,9 @@ section One
 
 variable [∀ i, One (G i)] [∀ i, OneMemClass (A i) (G i)]
 
-/-- The multiplicative indicator of a restricted-product element keeps its coordinates in `S`
+/-- The multiplicative indicator of a restricted-product element keeps its coordinates in {lean}`S`
 and takes value one elsewhere. -/
-@[to_additive /-- The indicator of a restricted-product element keeps its coordinates in `S`
+@[to_additive /-- The indicator of a restricted-product element keeps its coordinates in {lean}`S`
 and takes value zero elsewhere. -/]
 def mulIndicator (x : Πʳ i, [G i, B i]) (S : Finset ι) : Πʳ i, [G i, B i] :=
   ⟨fun i ↦ if i ∈ S then x i else 1,

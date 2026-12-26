@@ -9,25 +9,29 @@ public import Mathlib.Topology.Category.TopCat.Sphere
 public import TauCeti.Topology.CWComplex.Classical.CellularApproximation
 import TauCeti.AlgebraicTopology.Disk
 import TauCeti.Topology.CWComplex.Classical.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cellular approximation of maps of spheres
 
-Every map of the boundary sphere `∂Dᵐ` of the `m`-disk into a relative CW complex `W` over a base
-`D` is homotopic to a map into the skeleton `skeletonLT W m`, the union of `D` and the cells of `W`
-of dimension less than `m` (`ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`). This
-is cellular approximation (`TauCeti.exists_isCellular_homotopicRel`) for the CW structure on the
-sphere with one `0`-cell and one top cell (`TauCeti.sphereCWComplex`). It is used to move attaching
+Every map of the boundary sphere $`\partial D^m` of the $`m`-disk into a relative CW complex $`W`
+over a base $`D` is homotopic to a map into the skeleton $`\operatorname{skeletonLT}(W, m)`, the
+union of $`D` and the cells of $`W` of dimension less than $`m`
+({forward}`ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`). This is cellular
+approximation ({name}`TauCeti.exists_isCellular_homotopicRel`) for the CW structure on the sphere
+with one $`0`-cell and one top cell ({name}`TauCeti.sphereCWComplex`). It is used to move attaching
 maps of cells into the skeleta of a CW complex, or of a relative CW complex.
 
 ## Main results
 
-* `ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`: a map of `∂Dᵐ` into a relative
-  CW complex is homotopic to a map into `skeletonLT W m`.
+* {forward}`ContinuousMap.exists_homotopic_mapsTo_skeletonLT_diskBoundary`: a map of $`\partial D^m`
+  into a relative CW complex is homotopic to a map into $`\operatorname{skeletonLT}(W, m)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Theorem 4.8 (cellular approximation).
 -/
 
@@ -44,10 +48,10 @@ namespace ContinuousMap
 variable {W : Type u} [TopologicalSpace W] [T2Space W] {D : Set W}
   [RelCWComplex (univ : Set W) D]
 
-/-- **Cellular approximation of a map of a sphere.** Every map of the boundary sphere `∂Dᵐ` of the
-`m`-disk into a relative CW complex `W` over `D` is homotopic to a map into the skeleton
-`skeletonLT W m`, the union of `D` and the cells of `W` of dimension less than `m`. For a CW
-complex, `D` is empty. -/
+/-- *Cellular approximation of a map of a sphere.* Every map of the boundary sphere $`\partial D^m`
+of the {lean}`m`-disk into a relative CW complex {lean}`W` over {lean}`D` is homotopic to a map into
+the skeleton $`\operatorname{skeletonLT}(W, m)`, the union of {lean}`D` and the cells of {lean}`W`
+of dimension less than {lean}`m`. For a CW complex, {lean}`D` is empty. -/
 theorem exists_homotopic_mapsTo_skeletonLT_diskBoundary {m : ℕ}
     (f : C(TopCat.diskBoundary.{u} m, W)) :
     ∃ g : C(TopCat.diskBoundary.{u} m, W), f.Homotopic g ∧

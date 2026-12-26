@@ -10,49 +10,61 @@ public import Mathlib.Topology.Category.CompactlyGenerated
 public import Mathlib.Topology.Convenient.Category
 public import TauCeti.Topology.Category.TopCat.Compact
 public import TauCeti.Topology.Convenient.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coreflection of `CompactlyGenerated` in `TopCat`
+# Coreflection of {name}`CompactlyGenerated` in {name}`TopCat`
 
-Mathlib defines `CompactlyGenerated.{u, w}` as the full subcategory of `TopCat.{w}` spanned by
-`u`-compactly generated spaces (`UCompactlyGeneratedSpace.{u}`), with inclusion
-`CompactlyGenerated.compactlyGeneratedToTop`. Mirroring Mathlib's `GeneratedByTopCat.adj`
-(`Mathlib.Topology.Convenient.Category`), we construct the right adjoint coreflector
-`TopCat.toCompactlyGenerated.{u, w} : TopCat.{w} ⥤ CompactlyGenerated.{u, w}` equipping `X` with
-`TopologicalSpace.compactlyGenerated.{u} X`, establish the coreflection `CompactlyGenerated.adj`,
-and deduce completeness, cocompleteness, counit characterizations, and map/product functoriality:
+Mathlib defines {forward_lean}`CompactlyGenerated.{u, w}` as the full subcategory of
+{forward_lean}`TopCat.{w}` spanned by $`u`-compactly generated spaces
+({forward_lean}`UCompactlyGeneratedSpace.{u}`), with inclusion
+{name}`CompactlyGenerated.compactlyGeneratedToTop`. Mirroring Mathlib's
+{name}`GeneratedByTopCat.adj` ({module}`Mathlib.Topology.Convenient.Category`), we construct the
+right adjoint coreflector {forward}`TopCat.toCompactlyGenerated`, a functor from
+{forward_lean}`TopCat.{w}` to {forward_lean}`CompactlyGenerated.{u, w}`, equipping $`X` with the
+topology {name}`TopologicalSpace.compactlyGenerated` (at universe $`u`) on $`X`, establish the
+coreflection {forward}`CompactlyGenerated.adj`, and deduce completeness, cocompleteness, counit
+characterizations, and map/product functoriality:
 
-* `CompactlyGenerated.equivalenceGeneratedByTopCat` identifies `CompactlyGenerated.{u, w}` with
-  `GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)` over `TopCat.{w}`.
-* `CompactlyGenerated.adj : compactlyGeneratedToTop.{u, w} ⊣ TopCat.toCompactlyGenerated.{u, w}`
-  has invertible unit (`CompactlyGenerated.adjUnitIso`) and identity-on-points counit, giving
-  `Coreflective`, `CreatesColimits`, `HasLimits`, `HasColimits`, and
-  `CompactlyGenerated.limitIsoToCompactlyGeneratedLimit`.
-* `CompactlyGenerated.isIso_counit_app_iff` and `CompactlyGenerated.isHomeomorph_counit_app_iff`
-  characterize counit invertibility, specializing to `u`-small Hausdorff compactly coherent (in
-  particular weakly locally compact) spaces and colimits of `u`-compactly generated stages (for
-  Hausdorff CW complexes, see `TauCeti.Topology.Category.CompactlyGenerated.CWComplex`).
-* `TopCat.toCompactlyGeneratedProdRightHomeomorph`,
-  `TopCat.toCompactlyGeneratedProdLeftHomeomorph`,
-  `TopCat.toCompactlyGeneratedOfContinuousGeneratedBy`, `ContinuousMap.toCompactlyGenerated`, and
-  `CompactlyGenerated.continuous_eval_toCompactlyGeneratedContinuousMap`: commutation of `k` with
-  `u`-small locally compact Hausdorff products, functoriality of `k` on continuous and
-  `CompHaus.{u}`-continuous maps across universes, and ordinary product evaluation continuity on
-  `k(C(Y, Z)) × Y` (for homotopy preservation, see
-  `TauCeti.Topology.Category.CompactlyGenerated.Homotopy`).
+* {forward}`CompactlyGenerated.equivalenceGeneratedByTopCat` identifies
+  {forward_lean}`CompactlyGenerated.{u, w}` with
+  {forward_lean}`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)` over {forward_lean}`TopCat.{w}`.
+* {forward_lean (ns := CompactlyGenerated)}`(CompactlyGenerated.adj : compactlyGeneratedToTop.{u, w} ⊣ TopCat.toCompactlyGenerated.{u, w})`
+  has invertible unit ({forward}`CompactlyGenerated.adjUnitIso`) and identity-on-points counit,
+  giving {name (full := CategoryTheory.Coreflective)}`Coreflective`,
+  {name (full := CategoryTheory.CreatesColimits)}`CreatesColimits`,
+  {name (full := CategoryTheory.Limits.HasLimits)}`HasLimits`,
+  {name (full := CategoryTheory.Limits.HasColimits)}`HasColimits`, and
+  {forward}`CompactlyGenerated.limitIsoToCompactlyGeneratedLimit`.
+* {forward}`CompactlyGenerated.isIso_counit_app_iff` and
+  {forward}`CompactlyGenerated.isHomeomorph_counit_app_iff` characterize counit invertibility,
+  specializing to $`u`-small Hausdorff compactly coherent (in particular weakly locally compact)
+  spaces and colimits of $`u`-compactly generated stages (for Hausdorff CW complexes, see
+  {module -checked}`TauCeti.Topology.Category.CompactlyGenerated.CWComplex`).
+* {forward}`TopCat.toCompactlyGeneratedProdRightHomeomorph`,
+  {forward}`TopCat.toCompactlyGeneratedProdLeftHomeomorph`,
+  {forward}`TopCat.toCompactlyGeneratedOfContinuousGeneratedBy`,
+  {forward}`ContinuousMap.toCompactlyGenerated`, and
+  {forward}`CompactlyGenerated.continuous_eval_toCompactlyGeneratedContinuousMap`: commutation of
+  $`k` with $`u`-small locally compact Hausdorff products, functoriality of $`k` on continuous and
+  {forward_lean}`CompHaus.{u}`-continuous maps across universes, and ordinary product evaluation
+  continuity on $`k(C(Y, Z)) \times Y` (for homotopy preservation, see
+  {module -checked}`TauCeti.Topology.Category.CompactlyGenerated.Homotopy`).
 
 ## References
 
-* J. H. C. Whitehead, *Note on a theorem due to Borsuk*, Bull. Amer. Math. Soc. 54 (1948),
+* J. H. C. Whitehead, _Note on a theorem due to Borsuk_, Bull. Amer. Math. Soc. 54 (1948),
   1125–1132 (quotient-product lemma for locally compact factors, formalized via
-  `Topology.IsGeneratedBy.prod_right` in `TauCeti.Topology.Convenient.GeneratedBy`).
-* N. E. Steenrod, *A convenient category of topological spaces*, Michigan Math. J. 14 (1967),
+  {name}`Topology.IsGeneratedBy.prod_right` in {module}`TauCeti.Topology.Convenient.GeneratedBy`).
+* N. E. Steenrod, _A convenient category of topological spaces_, Michigan Math. J. 14 (1967),
   133–152.
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory*, Arch. Math.
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_, Arch. Math.
   (Basel) 22 (1971), 545–555.
 * M. Escardó, J. Lawson, and A. Simpson, *Comparing Cartesian closed categories of (core)
   compactly generated spaces*, Topology Appl. 143 (2004), 105–145.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Appendix.
 -/
 
 public section
@@ -63,9 +75,9 @@ open CategoryTheory Limits Topology
 
 universe u w v v' v₁ v₂ v₃
 
-/-- The coreflector `k : TopCat.{w} ⥤ CompactlyGenerated.{u, w}`, equipping a topological space
-`X` with `TopologicalSpace.compactlyGenerated.{u} X` and acting as the identity on underlying
-types and maps. -/
+/-- The coreflector $`k` : {lean}`TopCat.{w} ⥤ CompactlyGenerated.{u, w}`, equipping a topological
+space $`X` with the topology {name}`TopologicalSpace.compactlyGenerated` (at universe $`u`) on $`X`
+and acting as the identity on underlying types and maps. -/
 @[expose]
 def TopCat.toCompactlyGenerated : TopCat.{w} ⥤ CompactlyGenerated.{u, w} where
   obj X :=
@@ -79,7 +91,7 @@ def TopCat.toCompactlyGenerated : TopCat.{w} ⥤ CompactlyGenerated.{u, w} where
         (continuous_from_compactlyGenerated.{u} (t := TopologicalSpace.compactlyGenerated.{u} Y) f
           fun _ g ↦ TopologicalSpace.continuous_to_compactlyGenerated.{u} (f.hom.comp g))))
 
-/-- `TopCat.toCompactlyGenerated` preserves the underlying carrier type definitionally. -/
+/-- {name}`TopCat.toCompactlyGenerated` preserves the underlying carrier type definitionally. -/
 theorem TopCat.coe_toCompactlyGenerated_obj (X : TopCat.{w}) :
     (TopCat.toCompactlyGenerated.{u, w}.obj X : Type w) = X := rfl
 
@@ -113,16 +125,16 @@ theorem isoOfHomeo_hom_apply {X Y : CompactlyGenerated.{u, w}} (e : X ≃ₜ Y) 
 theorem isoOfHomeo_inv_apply {X Y : CompactlyGenerated.{u, w}} (e : X ≃ₜ Y) (y : Y) :
     (isoOfHomeo e).inv y = e.symm y := rfl
 
-/-- View an object of `CompactlyGenerated.{u, w}` in
-`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)`. -/
+/-- View an object of {lean}`CompactlyGenerated.{u, w}` in
+{lean}`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)`. -/
 @[expose, simps! obj]
 def toGeneratedByTopCat :
     CompactlyGenerated.{u, w} ⥤ GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K) where
   obj Y := ⟨Y.toTop, inferInstanceAs (IsGeneratedBy (fun K : CompHaus.{u} ↦ K) Y)⟩
   map f := ObjectProperty.homMk f.hom
 
-/-- View an object of `GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)` in
-`CompactlyGenerated.{u, w}`. -/
+/-- View an object of {lean}`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)` in
+{lean}`CompactlyGenerated.{u, w}`. -/
 @[expose, simps! obj_toTop]
 def ofGeneratedByTopCat :
     GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K) ⥤ CompactlyGenerated.{u, w} where
@@ -131,8 +143,8 @@ def ofGeneratedByTopCat :
       is_compactly_generated := (Topology.isGeneratedBy_compHaus_iff.{u} Y.obj).1 Y.property }
   map f := InducedCategory.homMk f.hom
 
-/-- `CompactlyGenerated.{u, w}` is equivalent to
-`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)`. -/
+/-- {lean}`CompactlyGenerated.{u, w}` is equivalent to
+{lean}`GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K)`. -/
 @[expose, simps!]
 def equivalenceGeneratedByTopCat :
     CompactlyGenerated.{u, w} ≌ GeneratedByTopCat.{w} (fun K : CompHaus.{u} ↦ K) where
@@ -157,8 +169,8 @@ theorem toGeneratedByTopCat_comp_toTopCat :
 theorem ofGeneratedByTopCat_comp_compactlyGeneratedToTop :
     ofGeneratedByTopCat.{u, w} ⋙ compactlyGeneratedToTop.{u, w} = GeneratedByTopCat.toTopCat := rfl
 
-/-- Homeomorphism identifying `TopCat.toCompactlyGenerated.obj X` with
-`WithGeneratedByTopology (fun K : CompHaus.{u} ↦ K) X`, acting as the identity on points. -/
+/-- Homeomorphism identifying {lean}`TopCat.toCompactlyGenerated.obj X` with
+{lean}`WithGeneratedByTopology (fun K : CompHaus.{u} ↦ K) X`, acting as the identity on points. -/
 @[expose]
 def toCompactlyGeneratedHomeomorphGeneratedBy (X : TopCat.{w}) :
     TopCat.toCompactlyGenerated.{u, w}.obj X ≃ₜ
@@ -185,8 +197,8 @@ theorem toCompactlyGeneratedHomeomorphGeneratedBy_symm_apply (X : TopCat.{w})
     (toCompactlyGeneratedHomeomorphGeneratedBy.{u, w} X).symm x =
       WithGeneratedByTopology.equiv (X := fun K : CompHaus.{u} ↦ K) (Y := X) x := rfl
 
-/-- Natural isomorphism comparing `TopCat.toCompactlyGenerated` with
-`TopCat.toGeneratedByTopCat ⋙ ofGeneratedByTopCat`. Both functors act as the identity on
+/-- Natural isomorphism comparing {name}`TopCat.toCompactlyGenerated` with
+{lean}`TopCat.toGeneratedByTopCat ⋙ ofGeneratedByTopCat`. Both functors act as the identity on
 underlying types and maps. -/
 @[expose]
 def toCompactlyGeneratedIsoGeneratedBy :
@@ -198,7 +210,8 @@ def toCompactlyGeneratedIsoGeneratedBy :
       inv := InducedCategory.homMk
         (TopCat.isoOfHomeo (toCompactlyGeneratedHomeomorphGeneratedBy.{u, w} X)).inv }
 
-/-- The unit isomorphism `𝟭 CompactlyGenerated ≅ i ⋙ k` of `CompactlyGenerated.adj`. -/
+/-- The unit isomorphism $`\mathbb{1}_{\mathsf{CompactlyGenerated}} \cong i \ggg k` of
+{forward}`CompactlyGenerated.adj`. -/
 @[expose]
 def adjUnitIso :
     𝟭 CompactlyGenerated.{u, w} ≅
@@ -221,8 +234,8 @@ theorem adjUnitIso_hom_app_apply (Y : CompactlyGenerated.{u, w}) (y : Y) :
 theorem adjUnitIso_inv_app_apply (Y : CompactlyGenerated.{u, w}) (y : Y) :
     dsimp% only [Functor.comp_obj, Functor.id_obj] (adjUnitIso.{u, w}.inv.app Y y) = y := rfl
 
-/-- The counit `k ⋙ i ⟶ 𝟭 TopCat` of `CompactlyGenerated.adj`, acting as the identity on
-points. -/
+/-- The counit $`k \ggg i \longrightarrow \mathbb{1}_{\mathsf{TopCat}}` of
+{forward}`CompactlyGenerated.adj`, acting as the identity on points. -/
 @[expose]
 def adjCounit :
     TopCat.toCompactlyGenerated.{u, w} ⋙ compactlyGeneratedToTop.{u, w} ⟶ 𝟭 TopCat.{w} where
@@ -235,7 +248,8 @@ theorem adjCounit_app_apply (X : TopCat.{w})
     (x : (TopCat.toCompactlyGenerated.{u, w} ⋙ compactlyGeneratedToTop.{u, w}).obj X) :
     dsimp% only [Functor.comp_obj, Functor.id_obj] (adjCounit.{u, w}.app X x) = x := rfl
 
-/-- The coreflection adjunction `i ⊣ k` between `CompactlyGenerated.{u, w}` and `TopCat.{w}`. -/
+/-- The coreflection adjunction $`i \dashv k` between {lean}`CompactlyGenerated.{u, w}` and
+{lean}`TopCat.{w}`. -/
 @[expose, simps]
 def adj : compactlyGeneratedToTop.{u, w} ⊣ TopCat.toCompactlyGenerated.{u, w} where
   unit := adjUnitIso.{u, w}.hom
@@ -262,7 +276,7 @@ instance : TopCat.toCompactlyGenerated.{u, w}.IsRightAdjoint := adj.{u, w}.isRig
 instance : TopCat.toCompactlyGenerated.{u, w}.Faithful where
   map_injective h := by ext x; exact ConcreteCategory.congr_hom h x
 
-/-- `CompactlyGenerated.{u, w}` is a coreflective subcategory of `TopCat.{w}`. -/
+/-- {lean}`CompactlyGenerated.{u, w}` is a coreflective subcategory of {lean}`TopCat.{w}`. -/
 instance instCoreflectiveCompactlyGeneratedToTop : Coreflective compactlyGeneratedToTop.{u, w} where
   R := TopCat.toCompactlyGenerated.{u, w}
   adj := adj.{u, w}
@@ -285,8 +299,8 @@ instance [UnivLE.{v, w}] : HasLimitsOfSize.{v', v} CompactlyGenerated.{u, w} :=
 instance [UnivLE.{v, w}] : HasColimitsOfSize.{v', v} CompactlyGenerated.{u, w} :=
   hasColimits_of_coreflective compactlyGeneratedToTop.{u, w}
 
-/-- Limits in `CompactlyGenerated.{u, w}` are computed by taking the limit in `TopCat.{w}` and
-applying the coreflector `TopCat.toCompactlyGenerated`. -/
+/-- Limits in {lean}`CompactlyGenerated.{u, w}` are computed by taking the limit in
+{lean}`TopCat.{w}` and applying the coreflector {name}`TopCat.toCompactlyGenerated`. -/
 @[expose]
 def limitIsoToCompactlyGeneratedLimit {J : Type v} [Category.{v'} J]
     (F : J ⥤ CompactlyGenerated.{u, w}) [HasLimit F]
@@ -302,7 +316,9 @@ def limitIsoToCompactlyGeneratedLimit {J : Type v} [Category.{v'} J]
   (HasLimit.isoOfNatIso e).trans
     (preservesLimitIso TopCat.toCompactlyGenerated.{u, w} (F ⋙ compactlyGeneratedToTop.{u, w})).symm
 
-/-- When `X : TopCat.{w}` is `u`-compactly generated, the counit `kX ⟶ X` is a homeomorphism. -/
+/-- When {lean}`X : TopCat.{w}` is $`u`-compactly generated, the counit $`kX \longrightarrow X` is a
+homeomorphism.
+-/
 @[expose]
 def counitHomeomorph (X : TopCat.{w}) [UCompactlyGeneratedSpace.{u} X] :
     TopCat.toCompactlyGenerated.{u, w}.obj X ≃ₜ X where
@@ -321,8 +337,8 @@ theorem counitHomeomorph_apply (X : TopCat.{w}) [UCompactlyGeneratedSpace.{u} X]
 theorem counitHomeomorph_symm_apply (X : TopCat.{w}) [UCompactlyGeneratedSpace.{u} X] (x : X) :
     ((counitHomeomorph.{u, w} X).symm x : X) = x := rfl
 
-/-- When `X : TopCat.{w}` is `u`-compactly generated, the counit `(k ⋙ i).obj X ⟶ X` is an
-isomorphism in `TopCat.{w}`. -/
+/-- When {lean}`X : TopCat.{w}` is $`u`-compactly generated, the counit
+$`(k \ggg i)(X) \longrightarrow X` is an isomorphism in {lean}`TopCat.{w}`. -/
 @[expose]
 def counitIso (X : TopCat.{w}) [UCompactlyGeneratedSpace.{u} X] :
     (TopCat.toCompactlyGenerated.{u, w} ⋙ compactlyGeneratedToTop.{u, w}).obj X ≅ X :=
@@ -339,35 +355,36 @@ instance (X : TopCat.{w}) :
     IsIso (TopCat.toCompactlyGenerated.{u, w}.map (adjCounit.{u, w}.app X)) := by
   rw [← adj_counit]; infer_instance
 
-/-- The counit `kX ⟶ X` at `X : TopCat.{w}` is an isomorphism in `TopCat` if and only if `X` is
-`u`-compactly generated. -/
+/-- The counit $`kX \longrightarrow X` at {lean}`X : TopCat.{w}` is an isomorphism in {name}`TopCat`
+if and only if {lean}`X` is $`u`-compactly generated. -/
 theorem isIso_counit_app_iff (X : TopCat.{w}) :
     IsIso (adj.{u, w}.counit.app X) ↔ UCompactlyGeneratedSpace.{u} X :=
   ⟨fun _ ↦ let e := TopCat.homeoOfIso (asIso (adj.{u, w}.counit.app X))
     uCompactlyGeneratedSpace_of_coinduced (X := TopCat.toCompactlyGenerated.{u, w}.obj X)
       e.continuous e.coinduced_eq.symm, fun _ ↦ inferInstance⟩
 
-/-- The counit `kX ⟶ X` at `X : TopCat.{w}` is a homeomorphism if and only if `X` is `u`-compactly
-generated. -/
+/-- The counit $`kX \longrightarrow X` at {lean}`X : TopCat.{w}` is a homeomorphism if and only if
+{lean}`X` is $`u`-compactly generated. -/
 theorem isHomeomorph_counit_app_iff (X : TopCat.{w}) :
     IsHomeomorph (adj.{u, w}.counit.app X) ↔ UCompactlyGeneratedSpace.{u} X := by
   rw [← TopCat.isIso_iff_isHomeomorph, isIso_counit_app_iff]
 
-/-- On any `u`-small Hausdorff compactly coherent space (in particular, any `u`-small Hausdorff
-weakly locally compact space), the counit `kX ⟶ X` is an isomorphism in `TopCat`. -/
+/-- On any $`u`-small Hausdorff compactly coherent space (in particular, any $`u`-small Hausdorff
+weakly locally compact space), the counit $`kX \longrightarrow X` is an isomorphism in
+{name}`TopCat`. -/
 theorem isIso_counit_app_of_compactlyCoherentSpace (X : Type w) [TopologicalSpace X]
     [T2Space X] [CompactlyCoherentSpace X] [Small.{u} X] :
     IsIso (adj.{u, w}.counit.app (TopCat.of X)) := inferInstance
 
-/-- On any colimit cocone in `TopCat` whose stages are `u`-compactly generated, the counit on the
-colimit point is an isomorphism. -/
+/-- On any colimit cocone in {name}`TopCat` whose stages are $`u`-compactly generated, the counit on
+the colimit point is an isomorphism. -/
 theorem isIso_counit_app_of_isColimit {J : Type v} [Category.{v'} J] {F : J ⥤ TopCat.{w}}
     {c : Cocone F} [∀ j, UCompactlyGeneratedSpace.{u} (F.obj j)] (hc : IsColimit c) :
     IsIso (adj.{u, w}.counit.app c.pt) :=
   have := TauCeti.TopCat.uCompactlyGeneratedSpace_of_isColimit hc; inferInstance
 
-/-- Ordinary product evaluation `k(C(Y, Z)) × Y → Z` is continuous whenever the evaluation source
-`Y` is locally compact. -/
+/-- Ordinary product evaluation $`k(C(Y, Z)) \times Y \to Z` is continuous whenever the evaluation
+source {lean}`Y` is locally compact. -/
 theorem continuous_eval_toCompactlyGeneratedContinuousMap (Y : Type v₁) (Z : Type v₂)
     [TopologicalSpace Y] [TopologicalSpace Z] [LocallyCompactSpace Y] :
     Continuous fun p :
@@ -377,13 +394,13 @@ theorem continuous_eval_toCompactlyGeneratedContinuousMap (Y : Type v₁) (Z : T
 
 end CompactlyGenerated
 
-/-! ### Functoriality of `k` on maps and locally compact products -/
+/-! ### Functoriality of $`k` on maps and locally compact products -/
 
 namespace TopCat
 
-/-- When `L` is a `u`-small locally compact Hausdorff space, refining `X × L` by
-`TopCat.toCompactlyGenerated` agrees with refining `X` alone and taking the ordinary topological
-product with `L`. -/
+/-- When {lean}`L` is a $`u`-small locally compact Hausdorff space, refining $`X \times L` by
+{name}`TopCat.toCompactlyGenerated` agrees with refining {lean}`X` alone and taking the ordinary
+topological product with {lean}`L`. -/
 @[expose]
 def toCompactlyGeneratedProdRightHomeomorph (X : Type v₁) (L : Type v₂)
     [TopologicalSpace X] [TopologicalSpace L] [LocallyCompactSpace L] [T2Space L] [Small.{u} L] :
@@ -415,9 +432,9 @@ theorem toCompactlyGeneratedProdRightHomeomorph_symm_apply {X : Type v₁} {L : 
     (p : TopCat.toCompactlyGenerated.{u, v₁}.obj (TopCat.of X) × L) :
     (toCompactlyGeneratedProdRightHomeomorph.{u} X L).symm p = p := rfl
 
-/-- When `L` is a `u`-small locally compact Hausdorff space, refining `L × X` by
-`TopCat.toCompactlyGenerated` agrees with taking the ordinary topological product of `L` with the
-refinement of `X`. -/
+/-- When {lean}`L` is a $`u`-small locally compact Hausdorff space, refining $`L \times X` by
+{name}`TopCat.toCompactlyGenerated` agrees with taking the ordinary topological product of {lean}`L`
+with the refinement of {lean}`X`. -/
 @[expose]
 def toCompactlyGeneratedProdLeftHomeomorph (L : Type v₁) (X : Type v₂)
     [TopologicalSpace L] [TopologicalSpace X] [LocallyCompactSpace L] [T2Space L] [Small.{u} L] :
@@ -449,8 +466,8 @@ theorem toCompactlyGeneratedProdLeftHomeomorph_symm_apply {L : Type v₁} {X : T
     (p : L × TopCat.toCompactlyGenerated.{u, v₂}.obj (TopCat.of X)) :
     (toCompactlyGeneratedProdLeftHomeomorph.{u} L X).symm p = p := rfl
 
-/-- Any `CompHaus.{u}`-continuous map `A → B` induces a morphism `kA ⟶ kB` in
-`CompactlyGenerated.{u, w}` acting identically on underlying points. -/
+/-- Any {lean}`CompHaus.{u}`-continuous map $`A \to B` induces a morphism $`kA \longrightarrow kB`
+in {lean}`CompactlyGenerated.{u, w}` acting identically on underlying points. -/
 @[expose]
 def toCompactlyGeneratedOfContinuousGeneratedBy {A B : Type w}
     [TopologicalSpace A] [TopologicalSpace B]
@@ -480,8 +497,8 @@ section ToCompactlyGenerated
 variable {X : Type v₁} {Y : Type v₂} {Z : Type v₃}
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- Apply the compact-generation coreflector `k` to a continuous map `C(X, Y)`, with `X` and `Y` in
-possibly distinct universes. -/
+/-- Apply the compact-generation coreflector $`k` to a continuous map $`C(X, Y)`, with {lean}`X` and
+{lean}`Y` in possibly distinct universes. -/
 @[expose]
 def toCompactlyGenerated (f : C(X, Y)) :
     C(TopCat.toCompactlyGenerated.{u, v₁}.obj (TopCat.of X),

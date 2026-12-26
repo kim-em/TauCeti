@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Topology.Inseparable
 public import Mathlib.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice operations on separation quotients
 
 Continuous binary suprema and infima respect inseparability, so they descend to the separation
-quotient `SeparationQuotient X`, and the quotient map `SeparationQuotient.mk` preserves them
-(`SeparationQuotient.mk_sup`, `SeparationQuotient.mk_inf`). For a topological lattice `X` the
-quotient is again a topological lattice (`SeparationQuotient.instLattice`,
-`SeparationQuotient.instTopologicalLattice`), and `SeparationQuotient.mk` is monotone
-(`SeparationQuotient.monotone_mk`). A bottom element descends as its class
-(`SeparationQuotient.mk_bot`), and is the least element of the quotient when it is the least
-element of `X`.
+quotient {name}`SeparationQuotient` of $`X`, and the quotient map {name}`SeparationQuotient.mk`
+preserves them ({forward}`SeparationQuotient.mk_sup`, {forward}`SeparationQuotient.mk_inf`). For a
+topological lattice $`X` the quotient is again a topological lattice
+({forward}`SeparationQuotient.instLattice`, {forward}`SeparationQuotient.instTopologicalLattice`),
+and {name}`SeparationQuotient.mk` is monotone ({forward}`SeparationQuotient.monotone_mk`). A bottom
+element descends as its class ({forward}`SeparationQuotient.mk_bot`), and is the least element of
+the quotient when it is the least element of $`X`.
 
 These are the order-theoretic analogues of the algebraic operations that Mathlib transfers to
-`SeparationQuotient`, such as `SeparationQuotient.instMul` for `ContinuousMul`. A typical example is
-a pseudometric space of sets, with the measure of the symmetric difference as distance, whose
-separation quotient identifies sets that agree up to a null set.
+{name}`SeparationQuotient`, such as
+{name (scope := "Mathlib.Topology.Algebra.SeparationQuotient.Basic")}`SeparationQuotient.instMul`
+for
+{name (scope := "Mathlib.Topology.Algebra.Monoid.Defs")}`ContinuousMul`.
+A typical example is a pseudometric space of sets, with the measure of the symmetric difference as
+distance, whose separation quotient identifies sets that agree up to a null set.
 -/
 
 public section

@@ -10,31 +10,37 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.CWComplex.Classical.OpenCells
 public import TauCeti.Topology.CWComplex.Classical.Quotient
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming the top cells of a skeleton through their characteristic maps
 
-Let `C` be a relative CW complex, `A` a set of `n`-cells, and `Ψ : I × Dⁿ → Dⁿ` a family of maps
-of the closed unit ball which fix the unit sphere. Reading `Ψ` through the characteristic map of
-every cell of `A`, and fixing every other point, gives a family of maps
-`TauCeti.cellDeformation A Ψ` of the `n`-skeleton `skeletonLT C (n + 1)`, continuous in the time
-and the point. Deformations of the closed unit ball fixing its boundary therefore become
-deformations of the `n`-skeleton supported in the open cells of `A`.
+Let $`C` be a relative CW complex, $`A` a set of $`n`-cells, and $`\Psi : I \times D^n \to D^n` a
+family of maps of the closed unit ball which fix the unit sphere. Reading $`\Psi` through the
+characteristic map of every cell of $`A`, and fixing every other point, gives a family of maps
+{forward}`TauCeti.cellDeformation` (of $`A` and $`\Psi`) of the $`n`-skeleton
+$`\operatorname{skeletonLT}(C, n + 1)`, continuous in the time and the point. Deformations of the
+closed unit ball fixing its boundary therefore become deformations of the $`n`-skeleton
+supported in the open cells of $`A`.
 
 ## Main definitions
 
-* `TauCeti.cellDeformation A Ψ`: `Ψ` read through the characteristic maps of the cells of `A`.
+* {forward}`TauCeti.cellDeformation` of $`A` and $`\Psi`: $`\Psi` read through the characteristic
+  maps of the cells of $`A`.
 
 ## Main results
 
-* `TauCeti.cellDeformation_map`: through the characteristic map of a cell of `A`, the deformation
-  is `Ψ`.
-* `TauCeti.cellDeformation_of_notMem`: points outside the open cells of `A` are fixed.
-* `TauCeti.cellDeformation_mem`: the deformation keeps the `n`-skeleton inside itself.
-* `TauCeti.continuous_cellDeformation`: the deformation is continuous on `I × skeletonLT C (n + 1)`.
-* `TauCeti.exists_homotopicRel_openCell`: a deformation of the closed unit ball fixing the unit
-  sphere, read through the characteristic map of one `n`-cell `j`, deforms maps into the
-  `n`-skeleton relative to the points not sent into the open cell `j`.
+* {forward}`TauCeti.cellDeformation_map`: through the characteristic map of a cell of $`A`, the
+  deformation is $`\Psi`.
+* {forward}`TauCeti.cellDeformation_of_notMem`: points outside the open cells of $`A` are fixed.
+* {forward}`TauCeti.cellDeformation_mem`: the deformation keeps the $`n`-skeleton inside itself.
+* {forward}`TauCeti.continuous_cellDeformation`: the deformation is continuous on
+  $`I \times \operatorname{skeletonLT}(C, n + 1)`.
+* {forward}`TauCeti.exists_homotopicRel_openCell`: a deformation of the closed unit ball fixing the
+  unit sphere, read through the characteristic map of one $`n`-cell $`j`, deforms maps into the
+  $`n`-skeleton relative to the points not sent into the open cell $`j`.
 -/
 
 public section
@@ -49,22 +55,22 @@ namespace TauCeti
 
 variable {X : Type u} [TopologicalSpace X] {C D : Set X} [RelCWComplex C D] {n : ℕ}
 
-/-- The family of maps `Ψ` of the closed unit ball read through the characteristic maps of a set
-`A` of `n`-cells, at time `t`: a point of the open cell of some `j ∈ A` moves by `Ψ` read through
-the characteristic map of `j`, and every other point is fixed. -/
+/-- The family of maps {lean}`Ψ` of the closed unit ball read through the characteristic maps of a
+set {lean}`A` of {lean}`n`-cells, at time $`t`: a point of the open cell of some $`j \in A` moves by
+{lean}`Ψ` read through the characteristic map of $`j`, and every other point is fixed. -/
 def cellDeformation (A : Set (cell C n)) (Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)) (q : I × X) : X :=
   open Classical in
   if h : ∃ j ∈ A, q.2 ∈ openCell n j then
     map n h.choose (Ψ (q.1, (map n h.choose).symm q.2))
   else q.2
 
-/-- A point outside the open cells of `A` is fixed. -/
+/-- A point outside the open cells of {lean}`A` is fixed. -/
 lemma cellDeformation_of_notMem {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)}
     {t : I} {x : X} (hx : ∀ j ∈ A, x ∉ openCell n j) : cellDeformation A Ψ (t, x) = x := by
   rw [cellDeformation, dite_eq_right fun ⟨j, hj, h⟩ ↦ hx j hj h]
 
-/-- A point of the open cell of `j ∈ A` moves by `Ψ`, read through the characteristic map of
-`j`. -/
+/-- A point of the open cell of $`j \in A` moves by {lean}`Ψ`, read through the characteristic map
+of {lean}`j`. -/
 lemma cellDeformation_of_mem {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)} {t : I}
     {x : X} {j : cell C n} (hj : j ∈ A) (hx : x ∈ openCell n j) :
     cellDeformation A Ψ (t, x) = map n j (Ψ (t, (map n j).symm x)) := by
@@ -77,15 +83,15 @@ lemma cellDeformation_of_mem {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), 
 
 variable [T2Space X]
 
-/-- The `(n-1)`-skeleton misses every open `n`-cell, and is fixed. -/
+/-- The $`(n-1)`-skeleton misses every open {lean}`n`-cell, and is fixed. -/
 lemma cellDeformation_of_mem_skeletonLT {A : Set (cell C n)}
     {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)} {t : I} {x : X}
     (hx : x ∈ (skeletonLT C (n : ℕ∞) : Set X)) : cellDeformation A Ψ (t, x) = x :=
   cellDeformation_of_notMem fun _ _ ↦ (disjoint_skeletonLT_openCell le_rfl).notMem_of_mem_left hx
 
 omit [T2Space X] in
-/-- **Through the characteristic map of a cell of `A`, the deformation is `Ψ`**, provided `Ψ`
-fixes the unit sphere. -/
+/-- *Through the characteristic map of a cell of {lean}`A`, the deformation is {lean}`Ψ`*, provided
+{lean}`Ψ` fixes the unit sphere. -/
 lemma cellDeformation_map {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)}
     (hΨ : ∀ t y, ‖y‖ = 1 → Ψ (t, y) = y) {j : cell C n} (hj : j ∈ A) (t : I)
     {y : Fin n → ℝ} (hy : ‖y‖ ≤ 1) :
@@ -99,8 +105,8 @@ lemma cellDeformation_map {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin
       (disjoint_cellFrontier_openCell le_rfl).notMem_of_mem_left
         ⟨y, mem_sphere_zero_iff_norm.2 hy, rfl⟩
 
-/-- The deformation keeps the `n`-skeleton inside itself, provided `Ψ` keeps the closed unit ball
-inside itself. -/
+/-- The deformation keeps the {lean}`n`-skeleton inside itself, provided {lean}`Ψ` keeps the closed
+unit ball inside itself. -/
 lemma cellDeformation_mem {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)}
     (hΨb : ∀ t y, ‖y‖ ≤ 1 → ‖Ψ (t, y)‖ ≤ 1) (t : I) {x : X}
     (hx : x ∈ (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X)) :
@@ -112,8 +118,8 @@ lemma cellDeformation_mem {A : Set (cell C n)} {Ψ : C(I × (Fin n → ℝ), Fin
   · push Not at hxA
     rwa [cellDeformation_of_notMem hxA]
 
-/-- **The deformation is continuous on `I × skeletonLT C (n + 1)`**, provided `Ψ` fixes the unit
-sphere and keeps the closed unit ball inside itself. -/
+/-- *The deformation is continuous on {lean}`I × skeletonLT C (n + 1)`*, provided {lean}`Ψ` fixes
+the unit sphere and keeps the closed unit ball inside itself. -/
 lemma continuous_cellDeformation (A : Set (cell C n)) {Ψ : C(I × (Fin n → ℝ), Fin n → ℝ)}
     (hΨ : ∀ t y, ‖y‖ = 1 → Ψ (t, y) = y) (hΨb : ∀ t y, ‖y‖ ≤ 1 → ‖Ψ (t, y)‖ ≤ 1) :
     Continuous fun q : I × (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set X) ↦
@@ -142,10 +148,10 @@ lemma continuous_cellDeformation (A : Set (cell C n)) {Ψ : C(I × (Fin n → �
     exact (continuous_subtypeVal.comp continuous_snd).congr fun q ↦
       (cellDeformation_of_mem_skeletonLT ((skeletonLT C n).base_subset q.2.property)).symm
 
-/-- **A deformation of the closed unit ball fixing the unit sphere, read through the
-characteristic map of an `n`-cell `j`, deforms maps into the `n`-skeleton relative to the points
-not sent into the open cell `j`.** A point `z` sent into the open cell, at `map n j y`, ends at
-`map n j (g y)`. -/
+/-- *A deformation of the closed unit ball fixing the unit sphere, read through the characteristic
+map of an {lean}`n`-cell {lean}`j`, deforms maps into the {lean}`n`-skeleton relative to the points
+not sent into the open cell {lean}`j`.* A point $`z` sent into the open cell, at
+$`\operatorname{map}(n, j, y)`, ends at $`\operatorname{map}(n, j, g(y))`. -/
 lemma exists_homotopicRel_openCell (j : cell C n) {g : C(Fin n → ℝ, Fin n → ℝ)}
     (Ψ : (ContinuousMap.id _).HomotopyRel g (frontier (closedBall 0 1)))
     (hΨb : ∀ t y, ‖y‖ ≤ 1 → ‖Ψ (t, y)‖ ≤ 1) {Z : Type*} [TopologicalSpace Z]

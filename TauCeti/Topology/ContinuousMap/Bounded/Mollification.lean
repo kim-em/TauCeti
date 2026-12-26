@@ -11,28 +11,31 @@ public import Mathlib.Analysis.Convolution
 public import TauCeti.Topology.ContinuousMap.Bounded.Smooth
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.Calculus.ContDiff.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollifying bounded uniformly continuous functions
 
-On a finite-dimensional real normed space `G` with an additive Haar measure `μ`, the
-mollification `ρ ⋆ f` of a bounded uniformly continuous function `f` by a normalized bump `ρ`
-is again bounded uniformly continuous, bounded by `‖f‖` and Lipschitz
-(`ContDiffBump.normedConvolutionBUC`). It is smooth with bounded derivatives of every order, so
-it lies in `BoundedContinuousFunction.smoothBoundedDerivativesSubmodule`
-(`ContDiffBump.normedConvolutionBUC_mem_smoothBoundedDerivativesSubmodule`), and as the radii of
-the bumps tend to zero it converges to `f` in the supremum norm
-(`ContDiffBump.tendsto_normedConvolutionBUC`). So the smooth functions with bounded derivatives
-are dense in the bounded uniformly continuous functions.
+On a finite-dimensional real normed space $`G` with an additive Haar measure $`\mu`, the
+mollification $`\rho \star f` of a bounded uniformly continuous function $`f` by a normalized bump
+$`\rho` is again bounded uniformly continuous, bounded by $`\|f\|` and Lipschitz
+({forward}`ContDiffBump.normedConvolutionBUC`). It is smooth with bounded derivatives of every
+order, so it lies in {name}`BoundedContinuousFunction.smoothBoundedDerivativesSubmodule`
+({forward}`ContDiffBump.normedConvolutionBUC_mem_smoothBoundedDerivativesSubmodule`), and as the
+radii of the bumps tend to zero it converges to $`f` in the supremum norm
+({forward}`ContDiffBump.tendsto_normedConvolutionBUC`). So the smooth functions with bounded
+derivatives are dense in the bounded uniformly continuous functions.
 
 ## Main declarations
 
-* `ContDiffBump.normedConvolutionBUC`: mollification by a normalized bump, as a bounded uniformly
-  continuous function.
-* `ContDiffBump.normedConvolutionBUC_mem_smoothBoundedDerivativesSubmodule`: the mollification
-  is smooth with bounded derivatives of every order.
-* `ContDiffBump.tendsto_normedConvolutionBUC`: mollifications converge in the supremum norm as
-  the bumps shrink.
+* {forward}`ContDiffBump.normedConvolutionBUC`: mollification by a normalized bump, as a bounded
+  uniformly continuous function.
+* {forward}`ContDiffBump.normedConvolutionBUC_mem_smoothBoundedDerivativesSubmodule`: the
+  mollification is smooth with bounded derivatives of every order.
+* {forward}`ContDiffBump.tendsto_normedConvolutionBUC`: mollifications converge in the supremum norm
+  as the bumps shrink.
 -/
 
 public section
@@ -47,8 +50,8 @@ open scoped Convolution
 variable {G F : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   [MeasurableSpace G] [BorelSpace G] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The mollification `ρ ⋆ f` of a bounded uniformly continuous function by a normalized bump, as
-a bounded uniformly continuous function: it is bounded by `‖f‖` and Lipschitz. -/
+/-- The mollification $`\rho \star f` of a bounded uniformly continuous function by a normalized
+bump, as a bounded uniformly continuous function: it is bounded by $`\|f\|` and Lipschitz. -/
 def normedConvolutionBUC (ρ : ContDiffBump (0 : G)) (μ : Measure G) [μ.IsAddHaarMeasure]
     (f : uniformContinuousSubmodule ℝ G F) : uniformContinuousSubmodule ℝ G F :=
   ⟨.ofNormedAddCommGroup (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] (f.val : G → F))
@@ -60,7 +63,7 @@ def normedConvolutionBUC (ρ : ContDiffBump (0 : G)) (μ : Measure G) [μ.IsAddH
         (ρ.contDiff_normed (n := 1))
         f.val.continuous.locallyIntegrable f.val.norm_coe_le_norm).uniformContinuous⟩
 
-/-- The mollification of `f` by `ρ` evaluates to the convolution `ρ ⋆ f`. -/
+/-- The mollification of {lean}`f` by {lean}`ρ` evaluates to the convolution $`\rho \star f`. -/
 @[simp]
 theorem coe_normedConvolutionBUC (ρ : ContDiffBump (0 : G)) (μ : Measure G)
     [μ.IsAddHaarMeasure] (f : uniformContinuousSubmodule ℝ G F) :

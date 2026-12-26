@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valued rings are nonarchimedean
 
 The open valuation balls give an additive subgroup basis at zero for the topology of a
-`Valued` ring, yielding the instance `TauCeti.instNonarchimedeanRingOfValued`.
+{name}`Valued` ring, yielding the instance {forward}`TauCeti.instNonarchimedeanRingOfValued`.
 -/
 
 public section
