@@ -13,105 +13,130 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-bounded and topologically nilpotent elements
 
-An element of a topological ring is *power-bounded* when the set of its nonnegative powers is
-bounded. Following Wedhorn, *Adic Spaces*, Definitions 5.25 and 5.27, we write
+An element of a topological ring is _power-bounded_ when the set of its nonnegative powers is
+bounded. Following Wedhorn, _Adic Spaces_, Definitions 5.25 and 5.27, we write
 
-```text
+```
 A°  = {a : A | the powers of a are bounded},
 A°° = {a : A | aⁿ → 0}
 ```
 
 for the power-bounded and the topologically nilpotent elements. Wedhorn Proposition 5.30 says that
-`A°` is a subring of `A` and that `A°°` is an ideal of `A°`; both statements need `A` to be
-nonarchimedean, that is, to have a neighbourhood basis of zero by additive subgroups. A basis by
-open *ideals* would be too strong: a nonzero Tate ring has no proper open ideal.
+$`A^\circ` is a subring of $`A` and that $`A^{\circ\circ}` is an ideal of $`A^\circ`; both
+statements need $`A` to be nonarchimedean, that is, to have a neighbourhood basis of zero by
+additive subgroups. A basis by open _ideals_ would be too strong: a nonzero Tate ring has no proper
+open ideal.
 
-The subring `A°` and its transport results do not require continuity of multiplication.
-Its integral-closure results require separate continuity, and the ideal `A°°` requires
+The subring $`A^\circ` and its transport results do not require continuity of multiplication.
+Its integral-closure results require separate continuity, and the ideal $`A^{\circ\circ}` requires
 joint continuity.
 
 ## Provenance
 
-`IsPowerBounded`, `isPowerBounded_zero`, `isPowerBounded_one`, `isPowerBounded_mul_of_commute`,
-`IsPowerBounded.mul`, `IsPowerBounded.neg`, `IsPowerBounded.of_isTopologicallyNilpotent`,
-`IsPowerBounded.isTopologicallyNilpotent_mul_of_commute` and `powerBoundedSubring` are stated as
-in William Coram's mathlib4#40013 (there `PowerBounded.subring`, and the last two under different
-names), with weaker assumptions where possible. Further results here include
-`IsPowerBounded.pow`, the nonarchimedean `IsPowerBounded.add` and `isTopologicallyNilpotent_add`,
-`topologicallyNilpotentIdeal` and `coe_topologicallyNilpotentIdeal` — #40013 carries `A°°` as a
-`Set.range` of an inclusion rather than as an ideal of `A°` — `IsBounded.isPowerBounded_of_mem`,
-and the transport lemmas. The selection and ordering of results follows AINTLIB's `Bounded.lean`,
-a prior formalisation of this theory; its proofs were not used.
+{forward (full := TauCeti.Huber.IsPowerBounded)}`IsPowerBounded`,
+{forward (full := TauCeti.Huber.isPowerBounded_zero)}`isPowerBounded_zero`,
+{forward (full := TauCeti.Huber.isPowerBounded_one)}`isPowerBounded_one`,
+{forward (full := TauCeti.Huber.isPowerBounded_mul_of_commute)}`isPowerBounded_mul_of_commute`,
+{forward (full := TauCeti.Huber.IsPowerBounded.mul)}`IsPowerBounded.mul`,
+{forward (full := TauCeti.Huber.IsPowerBounded.neg)}`IsPowerBounded.neg`,
+{forward (full := TauCeti.Huber.IsPowerBounded.of_isTopologicallyNilpotent)}`IsPowerBounded.of_isTopologicallyNilpotent`,
+{forward (full := TauCeti.Huber.IsPowerBounded.isTopologicallyNilpotent_mul_of_commute)}`IsPowerBounded.isTopologicallyNilpotent_mul_of_commute`
+and {forward (full := TauCeti.Huber.powerBoundedSubring)}`powerBoundedSubring` are stated as in
+William Coram's mathlib4#40013 (there PowerBounded.subring, and the last two under different names),
+with weaker assumptions where possible. Further results here include
+{forward (full := TauCeti.Huber.IsPowerBounded.pow)}`IsPowerBounded.pow`, the nonarchimedean
+{forward (full := TauCeti.Huber.IsPowerBounded.add)}`IsPowerBounded.add` and
+{forward (full := TauCeti.Huber.isTopologicallyNilpotent_add)}`isTopologicallyNilpotent_add`,
+{forward (full := TauCeti.Huber.topologicallyNilpotentIdeal)}`topologicallyNilpotentIdeal` and
+{forward (full := TauCeti.Huber.coe_topologicallyNilpotentIdeal)}`coe_topologicallyNilpotentIdeal` —
+#40013 carries $`A^{\circ\circ}` as a {name}`Set.range` of an inclusion rather than as an ideal of
+$`A^\circ` —
+{forward (full := TauCeti.Huber.IsBounded.isPowerBounded_of_mem)}`IsBounded.isPowerBounded_of_mem`,
+and the transport lemmas. The selection and ordering of results follows AINTLIB's
+{module}`TauCeti.RingTheory.Huber.Bounded`, a prior formalisation of this theory; its proofs were
+not used.
 
 ## Main definitions
 
-* `TauCeti.Huber.IsPowerBounded`: the powers of `a` form a bounded set.
-* `TauCeti.Huber.powerBoundedSubring`: the subring `A°` of power-bounded elements.
-* `TauCeti.Huber.topologicallyNilpotentIdeal`: the ideal `A°°` of `A°`.
+* {forward}`TauCeti.Huber.IsPowerBounded`: the powers of $`a` form a bounded set.
+* {forward}`TauCeti.Huber.powerBoundedSubring`: the subring $`A^\circ` of power-bounded elements.
+* {forward}`TauCeti.Huber.topologicallyNilpotentIdeal`: the ideal $`A^{\circ\circ}` of $`A^\circ`.
 
 ## Main results
 
-* `TauCeti.Huber.isPowerBounded_iff`: unfolding lemma for `IsPowerBounded`.
-* `TauCeti.Huber.isBounded_submonoidClosure` and `TauCeti.Huber.isBounded_subringClosure`
-  (Wedhorn Proposition 5.30(2)): the submonoid, resp. subring, generated by finitely many
-  power-bounded elements is bounded. Neither needs multiplication to be continuous: the empty
-  case is `isBounded_pair_zero_one`, which is continuity-free, where `isBounded_singleton`
-  would not be.
-* `TauCeti.Huber.isBounded_submonoidClosure_iUnion`: the submonoid generated by a finite union of
-  sets is bounded when the submonoid generated by each of them is.
-* `TauCeti.Huber.isPowerBounded_of_isBounded_of_monic`: a root of a monic polynomial whose
+* {forward}`TauCeti.Huber.isPowerBounded_iff`: unfolding lemma for
+  {forward (full := TauCeti.Huber.IsPowerBounded)}`IsPowerBounded`.
+* {forward}`TauCeti.Huber.isBounded_submonoidClosure` and
+  {forward}`TauCeti.Huber.isBounded_subringClosure` (Wedhorn Proposition 5.30(2)): the submonoid,
+  resp. subring, generated by finitely many power-bounded elements is bounded. Neither needs
+  multiplication to be continuous: the empty case is
+  {name (full := TauCeti.Huber.isBounded_pair_zero_one)}`isBounded_pair_zero_one`, which is
+  continuity-free, where {name}`TauCeti.Huber.isBounded_singleton` would not be.
+* {forward}`TauCeti.Huber.isBounded_submonoidClosure_iUnion`: the submonoid generated by a finite
+  union of sets is bounded when the submonoid generated by each of them is.
+* {forward}`TauCeti.Huber.isPowerBounded_of_isBounded_of_monic`: a root of a monic polynomial whose
   coefficients lie in a bounded subring is power-bounded — the general form behind Wedhorn
   Proposition 5.30(4).
-* `TauCeti.Huber.isPowerBounded_of_isIntegral` and
-  `TauCeti.Huber.isIntegrallyClosedIn_powerBoundedSubring` (Wedhorn Proposition 5.30(4)): `A°` is
-  integrally closed in `A`, elementwise and as a Mathlib instance.
-* `TauCeti.Huber.IsPowerBounded.of_isTopologicallyNilpotent`: `A°° ⊆ A°`.
-* `TauCeti.Huber.IsPowerBounded.of_sub_pow`: an approximate root with power-bounded input
+* {forward}`TauCeti.Huber.isPowerBounded_of_isIntegral` and
+  {forward}`TauCeti.Huber.isIntegrallyClosedIn_powerBoundedSubring` (Wedhorn Proposition 5.30(4)):
+  $`A^\circ` is integrally closed in $`A`, elementwise and as a Mathlib instance.
+* {forward}`TauCeti.Huber.IsPowerBounded.of_isTopologicallyNilpotent`:
+  $`A^{\circ\circ} \subseteq A^\circ`.
+* {forward}`TauCeti.Huber.IsPowerBounded.of_sub_pow`: an approximate root with power-bounded input
   and power-bounded error is power-bounded.
-* `TauCeti.Huber.isPowerBounded_iff_mem_of_isReduced_quotient` and
-  `TauCeti.Huber.powerBoundedSubring_eq_of_isReduced_quotient` (Fujiwara–Kato Proposition
-  B.1.3(1)): if `B` is an open bounded subring and `ϖ ∈ B` is topologically nilpotent and regular
-  in `A` with `B ⧸ ϖB` reduced, then `A° = B`.
-* `TauCeti.Huber.isTopologicallyNilpotent_add_of_commute` and
-  `TauCeti.Huber.isTopologicallyNilpotent_add`: commuting topologically nilpotent elements of a
-  nonarchimedean ring have topologically nilpotent sum. Mathlib's `IsTopologicallyNilpotent.add`
-  instead assumes a basis of open ideals, which excludes the Tate rings this is aimed at.
-* `TauCeti.Huber.map_powerBoundedSubring`, `TauCeti.Huber.powerBoundedSubringEquiv`: `A°` is
-  carried onto `B°` by a topological ring isomorphism, which therefore restricts to
-  `A° ≃+* B°`; that restriction carries `A°°` onto `B°°`
-  (`TauCeti.Huber.mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff` pointwise,
-  `TauCeti.Huber.map_topologicallyNilpotentIdeal` as an equality of ideals).
-* `TauCeti.Huber.isPowerBounded_completion_coe_of_isPowerBounded`,
-  `TauCeti.Huber.isPowerBounded_of_isPowerBounded_completion_coe`,
-  `TauCeti.Huber.isPowerBounded_completion_coe_iff`: in a uniform topological ring, an element is
-  power-bounded exactly when its image in the completion is (Wedhorn's Lemma 7.47(1) at the level
-  of elements, that `A⁰` is the preimage of `Â⁰`).
-* `TauCeti.Huber.isPowerBounded_ringEquiv_iff`,
-  `TauCeti.Huber.isTopologicallyNilpotent_ringEquiv_iff`: both constructions transport along a
-  topological ring isomorphism.
+* {forward}`TauCeti.Huber.isPowerBounded_iff_mem_of_isReduced_quotient` and
+  {forward}`TauCeti.Huber.powerBoundedSubring_eq_of_isReduced_quotient` (Fujiwara–Kato Proposition
+  B.1.3(1)): if $`B` is an open bounded subring and $`\varpi \in B` is topologically nilpotent and
+  regular in $`A` with $`B / \varpi B` reduced, then $`A^\circ = B`.
+* {forward}`TauCeti.Huber.isTopologicallyNilpotent_add_of_commute` and
+  {forward}`TauCeti.Huber.isTopologicallyNilpotent_add`: commuting topologically nilpotent elements
+  of a nonarchimedean ring have topologically nilpotent sum. Mathlib's
+  {name}`IsTopologicallyNilpotent.add` instead assumes a basis of open ideals, which excludes the
+  Tate rings this is aimed at.
+* {forward}`TauCeti.Huber.map_powerBoundedSubring`,
+  {forward}`TauCeti.Huber.powerBoundedSubringEquiv`: $`A^\circ` is carried onto $`B^\circ` by a
+  topological ring isomorphism, which therefore restricts to $`A^\circ \simeq_{+*} B^\circ`; that
+  restriction carries $`A^{\circ\circ}` onto $`B^{\circ\circ}`
+  ({forward}`TauCeti.Huber.mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff` pointwise,
+  {forward}`TauCeti.Huber.map_topologicallyNilpotentIdeal` as an equality of ideals).
+* {forward}`TauCeti.Huber.isPowerBounded_completion_coe_of_isPowerBounded`,
+  {forward}`TauCeti.Huber.isPowerBounded_of_isPowerBounded_completion_coe`,
+  {forward}`TauCeti.Huber.isPowerBounded_completion_coe_iff`: in a uniform topological ring, an
+  element is power-bounded exactly when its image in the completion is (Wedhorn's Lemma 7.47(1) at
+  the level of elements, that $`A^0` is the preimage of $`\hat{A}^0`).
+* {forward}`TauCeti.Huber.isPowerBounded_ringEquiv_iff`,
+  {forward}`TauCeti.Huber.isTopologicallyNilpotent_ringEquiv_iff`: both constructions transport
+  along a topological ring isomorphism.
 
 ## Implementation notes
 
-`topologicallyNilpotentIdeal` is an ideal of `A°`, not of `A`, and is distinct from Mathlib's
-`topologicalNilradical`, which is an ideal of the ring itself under `[IsLinearTopology R R]`. The
-present ideal requires a nonarchimedean additive group (`NonarchimedeanAddGroup A`) and
-jointly continuous multiplication (`ContinuousMul A`). The theorem
-`coe_topologicallyNilpotentIdeal` records that cutting down to `A°` loses no topologically
-nilpotent element.
+{forward (full := TauCeti.Huber.topologicallyNilpotentIdeal)}`topologicallyNilpotentIdeal` is an
+ideal of $`A^\circ`, not of $`A`, and is distinct from Mathlib's {name}`topologicalNilradical`,
+which is an ideal of the ring itself when $`R` has a linear topology ({name}`IsLinearTopology` of
+$`R` over itself). The present ideal requires a nonarchimedean
+additive group ({name}`NonarchimedeanAddGroup` on $`A`) and jointly continuous multiplication
+({name}`ContinuousMul` on $`A`). The theorem
+{forward (full := TauCeti.Huber.coe_topologicallyNilpotentIdeal)}`coe_topologicallyNilpotentIdeal`
+records that cutting down to $`A^\circ` loses no topologically nilpotent element.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Definition 5.25, Definition 5.27, Remark 5.28,
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Definition 5.25, Definition 5.27, Remark 5.28,
   Proposition 5.30.
-* K. Fujiwara, F. Kato, *Foundations of Rigid Geometry I*, Appendix B, Proposition B.1.3(1).
-* William Coram, *feat: define bounded sets and power bounded elements*,
+* K. Fujiwara, F. Kato, _Foundations of Rigid Geometry I_, Appendix B, Proposition B.1.3(1).
+* William Coram, _feat: define bounded sets and power bounded elements_,
   [mathlib4#40013](https://github.com/leanprover-community/mathlib4/pull/40013).
-* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  `projects/AdicSpaces/Adic spaces/Bounded.lean`.
+* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces),
+  [projects/AdicSpaces/Adic
+  spaces/Bounded.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/Bounded.lean).
 
 -/
 
@@ -125,14 +150,14 @@ section MonoidWithZero
 
 variable {M : Type*} [MonoidWithZero M] [TopologicalSpace M]
 
-/-- An element is *power-bounded* if the set of its nonnegative powers is bounded. -/
+/-- An element is _power-bounded_ if the set of its nonnegative powers is bounded. -/
 def IsPowerBounded (a : M) : Prop := IsBounded (Set.range (a ^ · : ℕ → M))
 
-/-- Unfolding lemma for `TauCeti.Huber.IsPowerBounded`. -/
+/-- Unfolding lemma for {name}`TauCeti.Huber.IsPowerBounded`. -/
 theorem isPowerBounded_iff {a : M} :
     IsPowerBounded a ↔ IsBounded (Set.range (a ^ · : ℕ → M)) := (Iff.rfl)
 
-/-- **Every element of a bounded submonoid is power-bounded**: its powers never leave the
+/-- *Every element of a bounded submonoid is power-bounded*: its powers never leave the
 submonoid, and the submonoid is absorbed by every neighbourhood of zero. This is the reason a
 ring of definition, and any other bounded subring, consists of power-bounded elements. -/
 theorem IsBounded.isPowerBounded_of_mem {S : Type*} [SetLike S M] [SubmonoidClass S M] {T : S}
@@ -140,18 +165,18 @@ theorem IsBounded.isPowerBounded_of_mem {S : Type*} [SetLike S M] [SubmonoidClas
   isPowerBounded_iff.mpr <| hT.subset <| by rintro _ ⟨n, rfl⟩; exact pow_mem ha n
 
 /-- Every element of a discrete monoid with zero is power-bounded, since every subset is bounded
-(`isBounded_of_discreteTopology`). -/
+({name}`isBounded_of_discreteTopology`). -/
 theorem isPowerBounded_of_discreteTopology [DiscreteTopology M] (a : M) : IsPowerBounded a :=
   isBounded_of_discreteTopology _
 
-/-- `0` is power-bounded. -/
+/-- $`0` is power-bounded. -/
 @[simp]
 theorem isPowerBounded_zero : IsPowerBounded (0 : M) := by
   refine isBounded_pair_zero_one.subset ?_
   rintro _ ⟨n, rfl⟩
   cases n <;> simp [zero_pow]
 
-/-- `1` is power-bounded. -/
+/-- $`1` is power-bounded. -/
 @[simp]
 theorem isPowerBounded_one : IsPowerBounded (1 : M) := by
   refine isBounded_pair_zero_one.subset ?_
@@ -197,7 +222,7 @@ theorem IsPowerBounded.isTopologicallyNilpotent_mul_of_commute {a b : R} (hab : 
 
 variable [ContinuousMul R]
 
-/-- Topologically nilpotent elements are power-bounded: `A°° ⊆ A°`. -/
+/-- Topologically nilpotent elements are power-bounded: $`A^{\circ\circ} \subseteq A^\circ`. -/
 theorem IsPowerBounded.of_isTopologicallyNilpotent {a : R} (ha : IsTopologicallyNilpotent a) :
     IsPowerBounded a := by
   rw [isPowerBounded_iff, isBounded_iff]
@@ -357,10 +382,11 @@ section NonarchimedeanAddGroup
 
 variable {A : Type*} [Ring A] [TopologicalSpace A] [NonarchimedeanAddGroup A]
 
-/-- If the additive subgroup generated by a bounded set `S` contains `1` and is stable under left
-multiplication by `x`, then `x` is power-bounded. Compare `IsBounded.isPowerBounded_of_mem`, which
-asks for a bounded submonoid containing `x`; here neither `S` nor the additive subgroup it generates
-need be closed under multiplication. -/
+/-- If the additive subgroup generated by a bounded set {lean}`S` contains $`1` and is stable under
+left multiplication by {lean}`x`, then {lean}`x` is power-bounded. Compare
+{name}`IsBounded.isPowerBounded_of_mem`, which asks for a bounded submonoid containing {lean}`x`;
+here neither {lean}`S` nor the additive subgroup it generates need be closed under multiplication.
+-/
 theorem isPowerBounded_of_isBounded_of_mul_mem {S : Set A} {x : A} (hS : IsBounded S)
     (hone : (1 : A) ∈ AddSubgroup.closure S)
     (hmul : ∀ y ∈ AddSubgroup.closure S, x * y ∈ AddSubgroup.closure S) : IsPowerBounded x :=
@@ -370,8 +396,9 @@ theorem isPowerBounded_of_isBounded_of_mul_mem {S : Set A} {x : A} (hS : IsBound
 
 /-- A sum of commuting power-bounded elements is power-bounded in a nonarchimedean ring.
 
-The binomial expansion writes `(a + b) ^ n` as an integer combination of products `aᵏ bᵐ`, so the
-statement follows from `IsBounded.addSubgroupClosure`. Only `a` and `b` need to commute. -/
+The binomial expansion writes $`(a + b)^n` as an integer combination of products $`a^k b^m`, so the
+statement follows from {name}`IsBounded.addSubgroupClosure`. Only {lean}`a` and {lean}`b` need to
+commute. -/
 theorem IsPowerBounded.add_of_commute {a b : A} (hab : Commute a b) (ha : IsPowerBounded a)
     (hb : IsPowerBounded b) : IsPowerBounded (a + b) := by
   refine (IsBounded.mul ha hb).addSubgroupClosure.subset ?_
@@ -394,8 +421,8 @@ variable [ContinuousMul A]
 
 /-- A sum of topologically nilpotent elements is topologically nilpotent in a nonarchimedean ring.
 
-Mathlib's `IsTopologicallyNilpotent.add` assumes a neighbourhood basis of zero by open *ideals*,
-which no nonzero Tate ring has; a basis by additive subgroups is enough. -/
+Mathlib's {name}`IsTopologicallyNilpotent.add` assumes a neighbourhood basis of zero by open
+_ideals_, which no nonzero Tate ring has; a basis by additive subgroups is enough. -/
 theorem isTopologicallyNilpotent_add_of_commute {a b : A} (hab : Commute a b)
     (ha : IsTopologicallyNilpotent a) (hb : IsTopologicallyNilpotent b) :
     IsTopologicallyNilpotent (a + b) := by
@@ -420,8 +447,8 @@ theorem isTopologicallyNilpotent_add_of_commute {a b : A} (hab : Commute a b)
     exact hVaG (Set.mul_mem_mul (hNb (n - k) (by omega)) ⟨k, rfl⟩)
 
 /-- Over a nonarchimedean commutative ring the topologically nilpotent elements are closed under
-addition. Mathlib's `IsTopologicallyNilpotent.add` instead assumes a basis of open ideals, which
-excludes the Tate rings this is aimed at. -/
+addition. Mathlib's {name}`IsTopologicallyNilpotent.add` instead assumes a basis of open ideals,
+which excludes the Tate rings this is aimed at. -/
 theorem isTopologicallyNilpotent_add {A : Type*} [CommRing A] [TopologicalSpace A]
     [NonarchimedeanAddGroup A] [ContinuousMul A] {a b : A} (ha : IsTopologicallyNilpotent a)
     (hb : IsTopologicallyNilpotent b) : IsTopologicallyNilpotent (a + b) :=
@@ -449,9 +476,9 @@ theorem isBounded_subringClosure {C : Set A} (hC : C.Finite) (h : ∀ c ∈ C, I
 /-- Wedhorn Proposition 5.30(4), general form: a root of a monic polynomial whose coefficients
 lie in a bounded subring is power-bounded.
 
-Writing `n` for the degree, the monic relation expresses `x ^ n` through the lower powers, so all
-powers of `x` lie in the additive subgroup generated by `B * {1, x, …, x ^ n}`; that generating
-set is bounded, hence so is the subgroup by `IsBounded.addSubgroupClosure`. -/
+Writing $`n` for the degree, the monic relation expresses $`x^n` through the lower powers, so all
+powers of {lean}`x` lie in the additive subgroup generated by $`B \cdot \{1, x, \ldots, x^n\}`; that
+generating set is bounded, hence so is the subgroup by {name}`IsBounded.addSubgroupClosure`. -/
 theorem isPowerBounded_of_isBounded_of_monic {B : Subring A} (hB : IsBounded (B : Set A))
     {p : Polynomial A} (hp : p.Monic) (hcoeff : ∀ i, p.coeff i ∈ B) {x : A}
     (hroot : p.eval x = 0) : IsPowerBounded x := by
@@ -498,7 +525,7 @@ section Nonarchimedean
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanAddGroup A]
 
 variable (A) in
-/-- The subring `A°` of power-bounded elements of a nonarchimedean commutative ring
+/-- The subring $`A^\circ` of power-bounded elements of a nonarchimedean commutative ring
 (Wedhorn Proposition 5.30). No continuity of multiplication is required. -/
 def powerBoundedSubring : Subring A where
   carrier := {a : A | IsPowerBounded a}
@@ -508,12 +535,12 @@ def powerBoundedSubring : Subring A where
   zero_mem' := isPowerBounded_zero
   neg_mem' := IsPowerBounded.neg
 
-/-- Membership in `A°` is power-boundedness. -/
+/-- Membership in $`A^\circ` is power-boundedness. -/
 @[simp]
 theorem mem_powerBoundedSubring {a : A} : a ∈ powerBoundedSubring A ↔ IsPowerBounded a := Iff.rfl
 
-/-- If `x` and the error `x - y ^ k` are power-bounded, then the approximate root `y` is
-power-bounded for every nonzero exponent `k`. -/
+/-- If {lean}`x` and the error $`x - y^k` are power-bounded, then the approximate root {lean}`y` is
+power-bounded for every nonzero exponent {lean}`k`. -/
 theorem IsPowerBounded.of_sub_pow [ContinuousConstSMul Aᵐᵒᵖ A] {x y : A} {k : ℕ}
     (hx : IsPowerBounded x) (hk : k ≠ 0) (he : IsPowerBounded (x - y ^ k)) :
     IsPowerBounded y := by
@@ -523,20 +550,22 @@ theorem IsPowerBounded.of_sub_pow [ContinuousConstSMul Aᵐᵒᵖ A] {x y : A} {
     (powerBoundedSubring A).sub_mem (mem_powerBoundedSubring.mpr hx)
       (mem_powerBoundedSubring.mpr he)
 
-/-- The underlying set of `A°` is the set of power-bounded elements. -/
+/-- The underlying set of $`A^\circ` is the set of power-bounded elements. -/
 @[simp, norm_cast]
 theorem coe_powerBoundedSubring : (powerBoundedSubring A : Set A) = {a | IsPowerBounded a} :=
   Set.ext fun _ ↦ mem_powerBoundedSubring
 
 /-- In a linearly topologized ring, for instance an adic or a discrete ring, every element is
-power-bounded, so `A° = A`. -/
+power-bounded, so $`A^\circ = A`. -/
 @[simp]
 theorem powerBoundedSubring_eq_top [IsLinearTopology A A] : powerBoundedSubring A = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ isPowerBounded_iff.mpr (isBounded_of_isLinearTopology _)
 
 variable [SeparatelyContinuousMul A]
 
-/-- Wedhorn Proposition 5.30(4): the power-bounded subring `A°` is integrally closed in `A`. -/
+/-- Wedhorn Proposition 5.30(4): the power-bounded subring $`A^\circ` is integrally closed in
+{lean}`A`.
+-/
 theorem isPowerBounded_of_isIntegral {x : A} (hx : IsIntegral (powerBoundedSubring A) x) :
     IsPowerBounded x := by
   obtain ⟨q, hq, hqx⟩ := hx
@@ -554,8 +583,8 @@ theorem isPowerBounded_of_isIntegral {x : A} (hx : IsIntegral (powerBoundedSubri
     · rw [h]; exact zero_mem _
     · exact Subring.subset_closure (Polynomial.coeff_mem_coeffs h)
 
-/-- **Homogeneity of power bounds**: if `c ∈ A°` and `c * S ^ n`, `c * T ^ n` are power-bounded,
-then so is `c * (S ^ a * T ^ b)` whenever `a + b ≤ n`. -/
+/-- *Homogeneity of power bounds*: if $`c \in A^\circ` and $`c \cdot S^n`, $`c \cdot T^n` are
+power-bounded, then so is $`c \cdot (S^a \cdot T^b)` whenever $`a + b \le n`. -/
 theorem mul_pow_mul_pow_mem_powerBoundedSubring {c S T : A} {n a b : ℕ} (hab : a + b ≤ n)
     (hc : c ∈ powerBoundedSubring A) (hS : c * S ^ n ∈ powerBoundedSubring A)
     (hT : c * T ^ n ∈ powerBoundedSubring A) :
@@ -571,9 +600,9 @@ theorem mul_pow_mul_pow_mem_powerBoundedSubring {c S T : A} {n a b : ℕ} (hab :
   rw [h]
   exact mul_mem (pow_mem hc r) (mul_mem (pow_mem hS a) (pow_mem hT b))
 
-/-- **Wedhorn Proposition 5.30(4), as an instance**: `A°` is integrally closed in `A`. This is the
-form Mathlib's generic integral-closure API consumes; `isPowerBounded_of_isIntegral` is the
-elementwise statement behind it. -/
+/-- *Wedhorn Proposition 5.30(4), as an instance*: $`A^\circ` is integrally closed in {lean}`A`.
+This is the form Mathlib's generic integral-closure API consumes;
+{name}`isPowerBounded_of_isIntegral` is the elementwise statement behind it. -/
 instance isIntegrallyClosedIn_powerBoundedSubring :
     IsIntegrallyClosedIn (powerBoundedSubring A) A :=
   Subring.isIntegrallyClosedIn_iff.mpr fun _ hx ↦
@@ -585,11 +614,11 @@ section ReducedQuotient
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] {B : Subring A} {ϖ : B}
 
-/-- **A bounded open subring with reduced quotient is the ring of power-bounded elements.** Let
-`B` be an open bounded subring of a topological ring `A` and `ϖ ∈ B` an element which is
-topologically nilpotent and left regular in `A`, for instance a topologically nilpotent unit of
-`A`. If `B ⧸ ϖB` is reduced, then the power-bounded elements of `A` are exactly the elements of
-`B`. -/
+/-- *A bounded open subring with reduced quotient is the ring of power-bounded elements.* Let
+{lean}`B` be an open bounded subring of a topological ring {lean}`A` and $`\varpi \in B` an element
+which is topologically nilpotent and left regular in {lean}`A`, for instance a topologically
+nilpotent unit of {lean}`A`. If $`B / \varpi B` is reduced, then the power-bounded elements of
+{lean}`A` are exactly the elements of {lean}`B`. -/
 theorem isPowerBounded_iff_mem_of_isReduced_quotient (hBo : IsOpen (B : Set A))
     (hBb : IsBounded (B : Set A)) (hϖ : IsTopologicallyNilpotent (ϖ : A))
     (hϖr : IsLeftRegular (ϖ : A)) (hred : IsReduced (B ⧸ Ideal.span {ϖ})) {x : A} :
@@ -623,7 +652,7 @@ theorem isPowerBounded_iff_mem_of_isReduced_quotient (hBo : IsOpen (B : Set A))
       exact hϖr hb ▸ b.property
   simpa using key n hn 1
 
-/-- Under the hypotheses of `isPowerBounded_iff_mem_of_isReduced_quotient`, `A° = B`. -/
+/-- Under the hypotheses of {name}`isPowerBounded_iff_mem_of_isReduced_quotient`, $`A^\circ = B`. -/
 theorem powerBoundedSubring_eq_of_isReduced_quotient [NonarchimedeanAddGroup A]
     (hBo : IsOpen (B : Set A)) (hBb : IsBounded (B : Set A))
     (hϖ : IsTopologicallyNilpotent (ϖ : A)) (hϖr : IsLeftRegular (ϖ : A))
@@ -639,7 +668,7 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanAddGroup A
   [ContinuousMul A]
 
 variable (A) in
-/-- The ideal `A°°` of topologically nilpotent elements inside `A°`
+/-- The ideal $`A^{\circ\circ}` of topologically nilpotent elements inside $`A^\circ`
 (Wedhorn Proposition 5.30). -/
 def topologicallyNilpotentIdeal : Ideal (powerBoundedSubring A) where
   carrier := {a | IsTopologicallyNilpotent (a : A)}
@@ -647,13 +676,13 @@ def topologicallyNilpotentIdeal : Ideal (powerBoundedSubring A) where
   zero_mem' := IsTopologicallyNilpotent.zero
   smul_mem' a _ hb := a.property.isTopologicallyNilpotent_mul hb
 
-/-- Membership in `A°°` is topological nilpotence. -/
+/-- Membership in $`A^{\circ\circ}` is topological nilpotence. -/
 @[simp]
 theorem mem_topologicallyNilpotentIdeal {a : powerBoundedSubring A} :
     a ∈ topologicallyNilpotentIdeal A ↔ IsTopologicallyNilpotent (a : A) := Iff.rfl
 
-/-- `A°°` is exactly the set of topologically nilpotent elements of `A`: no topologically
-nilpotent element is lost by cutting down to `A°`. -/
+/-- $`A^{\circ\circ}` is exactly the set of topologically nilpotent elements of {lean}`A`: no
+topologically nilpotent element is lost by cutting down to $`A^\circ`. -/
 @[simp]
 theorem coe_topologicallyNilpotentIdeal :
     Subtype.val '' (topologicallyNilpotentIdeal A : Set (powerBoundedSubring A)) =
@@ -669,7 +698,8 @@ variable {M N : Type*} [MonoidWithZero M] [MonoidWithZero N]
   [TopologicalSpace M] [TopologicalSpace N]
 
 /-- A morphism continuous at zero which carries neighbourhoods of zero to neighbourhoods of zero
-preserves power-boundedness. As for `IsBounded.image`, continuity at zero alone is not enough. -/
+preserves power-boundedness. As for {name}`IsBounded.image`, continuity at zero alone is not enough.
+-/
 theorem IsPowerBounded.map {F : Type*} [FunLike F M N] [MonoidWithZeroHomClass F M N] {f : F}
     (hf : ContinuousAt f 0) (hf₀ : ∀ V ∈ 𝓝 (0 : M), f '' V ∈ 𝓝 (0 : N)) {a : M}
     (ha : IsPowerBounded a) : IsPowerBounded (f a) := by
@@ -683,16 +713,17 @@ theorem IsPowerBounded.map_of_isOpenMap {F : Type*} [FunLike F M N] [MonoidWithZ
     IsPowerBounded (f a) :=
   ha.map hf fun _ hV ↦ map_zero f ▸ hf₀.image_mem_nhds hV
 
-/-- **Continuous ring automorphisms preserve power-boundedness**: if a group acts on a topological
-semiring by continuous ring automorphisms, then `g • a` is power-bounded whenever `a` is. -/
+/-- *Continuous ring automorphisms preserve power-boundedness*: if a group acts on a topological
+semiring by continuous ring automorphisms, then $`g \cdot a` is power-bounded whenever {lean}`a` is.
+-/
 theorem IsPowerBounded.smul {G R : Type*} [Group G] [Semiring R] [TopologicalSpace R]
     [MulSemiringAction G R] [ContinuousConstSMul G R] (g : G) {a : R} (ha : IsPowerBounded a) :
     IsPowerBounded (g • a) :=
   ha.map_of_isOpenMap (f := MulSemiringAction.toRingHom G R g)
     (continuous_const_smul g).continuousAt (isOpenMap_smul g)
 
-/-- The quotient map `R → R ⧸ J` preserves power-boundedness. Only continuity of translations is
-assumed on `R`, so this applies to every commutative topological ring. -/
+/-- The quotient map $`R \to R / J` preserves power-boundedness. Only continuity of translations is
+assumed on {lean}`R`, so this applies to every commutative topological ring. -/
 theorem IsPowerBounded.quotientMk {R : Type*} [CommRing R] [TopologicalSpace R]
     [SeparatelyContinuousAdd R] {a : R} (ha : IsPowerBounded a) (J : Ideal R) :
     IsPowerBounded (Ideal.Quotient.mk J a) :=
@@ -724,7 +755,7 @@ theorem _root_.ContinuousAlgEquiv.isPowerBounded_apply_iff {R : Type*} [CommSemi
 
 /-- A topological ring isomorphism maps the set of power-bounded elements onto the corresponding
 set in the target. This set-level result applies to semirings, including when the
-`powerBoundedSubring` is not available. -/
+{name}`powerBoundedSubring` is not available. -/
 @[simp]
 theorem image_ringEquiv_setOf_isPowerBounded (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) :
@@ -745,8 +776,8 @@ section TransportSubring
 variable {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
   [NonarchimedeanAddGroup A] [NonarchimedeanAddGroup B]
 
-/-- `A°` is preserved by a topological ring isomorphism: `e` carries `A°` onto `B°`. This is the
-bundled form of `TauCeti.Huber.isPowerBounded_ringEquiv_iff`. -/
+/-- $`A^\circ` is preserved by a topological ring isomorphism: {lean}`e` carries $`A^\circ` onto
+$`B^\circ`. This is the bundled form of {name}`TauCeti.Huber.isPowerBounded_ringEquiv_iff`. -/
 @[simp]
 theorem map_powerBoundedSubring (e : A ≃+* B) (he : Continuous e) (he' : Continuous e.symm) :
     (powerBoundedSubring A).map (e : A →+* B) = powerBoundedSubring B := by
@@ -754,7 +785,7 @@ theorem map_powerBoundedSubring (e : A ≃+* B) (he : Continuous e) (he' : Conti
   simpa only [Subring.coe_map, coe_powerBoundedSubring, RingHom.coe_coe] using
     image_ringEquiv_setOf_isPowerBounded e he he'
 
-/-- A topological ring isomorphism restricts to an isomorphism `A° ≃+* B°`. -/
+/-- A topological ring isomorphism restricts to an isomorphism $`A^\circ \simeq_{+*} B^\circ`. -/
 def powerBoundedSubringEquiv (e : A ≃+* B) (he : Continuous e) (he' : Continuous e.symm) :
     powerBoundedSubring A ≃+* powerBoundedSubring B :=
   e.restrict _ _ fun _ ↦ (isPowerBounded_ringEquiv_iff e he he').symm
@@ -771,9 +802,9 @@ section TransportIdeal
 variable {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
   [NonarchimedeanAddGroup A] [NonarchimedeanAddGroup B] [ContinuousMul A] [ContinuousMul B]
 
-/-- `A°°` is preserved by a topological ring isomorphism: the restricted isomorphism `A° ≃+* B°`
-carries `A°°` exactly onto `B°°`. See `TauCeti.Huber.map_topologicallyNilpotentIdeal` for the
-bundled form. -/
+/-- $`A^{\circ\circ}` is preserved by a topological ring isomorphism: the restricted isomorphism
+$`A^\circ \simeq_{+*} B^\circ` carries $`A^{\circ\circ}` exactly onto $`B^{\circ\circ}`. See
+{forward}`TauCeti.Huber.map_topologicallyNilpotentIdeal` for the bundled form. -/
 theorem mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff (e : A ≃+* B)
     (he : Continuous e) (he' : Continuous e.symm) (a : powerBoundedSubring A) :
     powerBoundedSubringEquiv e he he' a ∈ topologicallyNilpotentIdeal B
@@ -782,9 +813,9 @@ theorem mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff (e : A ≃+
     powerBoundedSubringEquiv_apply]
   exact isTopologicallyNilpotent_ringEquiv_iff e he he'
 
-/-- The restricted isomorphism `A° ≃+* B°` carries the ideal `A°°` onto `B°°`. This is the
-bundled form of
-`TauCeti.Huber.mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff`. -/
+/-- The restricted isomorphism $`A^\circ \simeq_{+*} B^\circ` carries the ideal $`A^{\circ\circ}`
+onto $`B^{\circ\circ}`. This is the bundled form of
+{name}`TauCeti.Huber.mem_topologicallyNilpotentIdeal_powerBoundedSubringEquiv_iff`. -/
 @[simp]
 theorem map_topologicallyNilpotentIdeal (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) :
@@ -808,7 +839,7 @@ open UniformSpace
 
 variable {A : Type*} [Ring A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
 
-/-- **A power-bounded element of `A` stays power-bounded in `Â`.** -/
+/-- *A power-bounded element of {lean}`A` stays power-bounded in {forward_lean}`Â`.* -/
 theorem isPowerBounded_completion_coe_of_isPowerBounded {a : A}
     (ha : IsPowerBounded a) : IsPowerBounded ((a : Completion A)) := by
   -- the coercion is `⇑Completion.coeRingHom`, so it commutes with powers; stated once here
@@ -820,8 +851,8 @@ theorem isPowerBounded_completion_coe_of_isPowerBounded {a : A}
   rw [isPowerBounded_iff, h]
   exact isBounded_image_completion_coe_of_isBounded (isPowerBounded_iff.mp ha)
 
-/-- **The converse of `isPowerBounded_completion_coe_of_isPowerBounded`.** An element of `A` whose
-image in `Â` is power-bounded was already power-bounded. -/
+/-- *The converse of {name}`isPowerBounded_completion_coe_of_isPowerBounded`.* An element of
+{lean}`A` whose image in {forward_lean}`Â` is power-bounded was already power-bounded. -/
 theorem isPowerBounded_of_isPowerBounded_completion_coe {a : A}
     (ha : IsPowerBounded ((a : Completion A))) : IsPowerBounded a := by
   have hcoe : ∀ k : ℕ, ((a : Completion A)) ^ k = ((a ^ k : A) : Completion A) :=
@@ -833,8 +864,8 @@ theorem isPowerBounded_of_isPowerBounded_completion_coe {a : A}
   rw [h] at ha
   exact isBounded_of_isBounded_image_completion_coe ha
 
-/-- **Wedhorn Lemma 7.47(1), at the level of elements: `A⁰` is the preimage of `Â⁰`.** An element of
-`A` is power-bounded exactly when its image in the completion is. -/
+/-- *Wedhorn Lemma 7.47(1), at the level of elements: $`A^0` is the preimage of $`\hat{A}^0`.* An
+element of {lean}`A` is power-bounded exactly when its image in the completion is. -/
 @[simp]
 theorem isPowerBounded_completion_coe_iff {a : A} :
     IsPowerBounded ((a : Completion A)) ↔ IsPowerBounded a :=

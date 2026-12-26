@@ -14,26 +14,30 @@ import TauCeti.Algebra.Algebra.Subalgebra.Basic
 import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.LatticeSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transported toral orders
 
-Let `A` be a Dedekind domain with fraction field `F`, let `O` be an order in an `F`-algebra `B`,
-and fix an embedding `ι : E → B`. A finite idele `g` of `B` translates the completed orders to
-`gᵥ Oᵥ gᵥ⁻¹`. The transported order in `E` imposes all these local conditions simultaneously.
-For a quadratic field in a quaternion algebra this is the global order attached to the
-translated CM point.
+Let $`A` be a Dedekind domain with fraction field $`F`, let $`O` be an order in an $`F`-algebra
+$`B`, and fix an embedding $`\iota : E \to B`. A finite idele $`g` of $`B` translates the completed
+orders to $`g_v O_v g_v^{-1}`. The transported order in $`E` imposes all these local conditions
+simultaneously. For a quadratic field in a quaternion algebra this is the global order attached to
+the translated CM point.
 
-We use the completion model `Aᵥ ⊗[A] E` of `TauCeti.OrderIdeles.FiniteIdeles`, where `Aᵥ`
-denotes the completed integers. The intersection is the pullback of the left order of the
-idele lattice `I(g)`. Its completion at every place is the specified local toral order.
-For an étale rational algebra, applying `TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`
-from `TauCeti.RingTheory.IntegralOrder.Etale` to `TauCeti.OrderIdeles.isOrder_toralOrder`
-gives finite index in the integral closure.
+We use the completion model $`A_v \otimes_{A} E` of {name}`TauCeti.OrderIdeles.FiniteIdeles`, where
+$`A_v` denotes the completed integers. The intersection is the pullback of the left order of the
+idele lattice $`I(g)`. Its completion at every place is the specified local toral order. For an
+étale rational algebra, applying
+{name (scope := "TauCeti.RingTheory.IntegralOrder.Etale")}`TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`
+from {module -checked}`TauCeti.RingTheory.IntegralOrder.Etale` to
+{forward}`TauCeti.OrderIdeles.isOrder_toralOrder` gives finite index in the integral closure.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019),
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019),
   §2.4.4, Definition 2.6 and the following paragraph.
 -/
 
@@ -51,7 +55,8 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   {E B : Type*} [Ring E] [Ring B] [Algebra A E] [Algebra A B]
   (O : Subalgebra A B) (ι : E →ₐ[A] B) (g : FiniteIdeles F O)
 
-/-- The transported toral order `E ∩ ∏ᵥ ιᵥ⁻¹(gᵥ Oᵥ gᵥ⁻¹)` of a finite idele. -/
+/-- The transported toral order $`E \cap \prod_v \iota_v^{-1}(g_v O_v g_v^{-1})` of a finite idele.
+-/
 noncomputable def toralOrder : Subalgebra A E :=
   ⨅ v : HeightOneSpectrum A,
     (((O.baseChange (v.adicCompletionIntegers F)).toralOrder

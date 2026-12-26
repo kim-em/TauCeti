@@ -9,37 +9,48 @@ public import TauCeti.RingTheory.Huber.Restricted.BaseChange
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import TauCeti.RingTheory.Huber.ClosedSubmodule
 import Mathlib.RingTheory.Flat.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A⟨T₁, …, Tₖ⟩` is faithfully flat over a complete noetherian Tate ring
+# $`A\langle T_1, \ldots, T_k\rangle` is faithfully flat over a complete noetherian Tate ring
 
-Wedhorn's Lemma 8.31(1): for a complete noetherian Tate ring `A`, the ring of restricted power
-series `A⟨T₁, …, Tₖ⟩` is faithfully flat over `A`.
+Wedhorn's Lemma 8.31(1): for a complete noetherian Tate ring $`A`, the ring of restricted power
+series $`A\langle T_1, \ldots, T_k\rangle` is faithfully flat over $`A`.
 
-Flatness is Remark 8.29 applied to the ideals of `A`: for an ideal `I`, the comparison maps
-identify `I ⊗[A] A⟨T⟩ → A ⊗[A] A⟨T⟩` with the coefficientwise inclusion `I⟨T⟩ → A⟨T⟩`, which is
-injective, and Mathlib's `Module.Flat.iff_rTensor_injective` asks for nothing more. Faithfulness is
-the prime `{∑ aᵥ Tᵛ | a₀ ∈ 𝔭}` Wedhorn writes down: the constant coefficient is a ring homomorphism
-`A⟨T⟩ → A` retracting `A → A⟨T⟩`, so every prime of `A` is the contraction of a prime of `A⟨T⟩`,
-and `Module.FaithfullyFlat.of_comap_surjective` concludes.
+Flatness is Remark 8.29 applied to the ideals of $`A`: for an ideal $`I`, the comparison maps
+identify $`I \otimes_{A} A\langle T\rangle \to A \otimes_{A} A\langle T\rangle` with the
+coefficientwise inclusion $`I\langle T\rangle \to A\langle T\rangle`, which is injective, and
+Mathlib's {name}`Module.Flat.iff_rTensor_injective` asks for nothing more. Faithfulness is the prime
+$`\{\sum a_\nu T^\nu \mid a_0 \in \mathfrak{p}\}` Wedhorn writes down: the constant coefficient is a
+ring homomorphism $`A\langle T\rangle \to A` retracting $`A \to A\langle T\rangle`, so every prime
+of $`A` is the contraction of a prime of $`A\langle T\rangle`, and
+{name}`Module.FaithfullyFlat.of_comap_surjective` concludes.
 
 ## Main results
 
-* `TauCeti.Huber.flat_restrictedMvPowerSeriesSubring`: `A⟨T₁, …, Tₖ⟩` is flat over `A`.
-* `TauCeti.Huber.faithfullyFlat_restrictedMvPowerSeriesSubring`: it is faithfully flat.
+* {forward}`TauCeti.Huber.flat_restrictedMvPowerSeriesSubring`: $`A\langle T_1, \ldots, T_k\rangle`
+  is flat over $`A`.
+* {forward}`TauCeti.Huber.faithfullyFlat_restrictedMvPowerSeriesSubring`: it is faithfully flat.
 
 ## Implementation notes
 
-For an ideal `I` of `A`, Remark 8.29 (`restrictedMvPowerSeriesBaseChange_bijective`) is applied to
-`I` with its subspace topology: `I` is closed (`isClosed_of_isNoetherian`), hence complete, hence
-carries the module topology (`IsTateRing.isModuleTopology`). Faithfulness goes through
-`Module.FaithfullyFlat.of_comap_surjective`, with the constant coefficient
-`MvPowerSeries.constantCoeff ∘ restrictedMvPowerSeriesSubringVal` as the ring homomorphism whose
-`comap` sections `Spec (A⟨T⟩) → Spec A`.
+For an ideal $`I` of $`A`, Remark 8.29
+({name (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_bijective)}`restrictedMvPowerSeriesBaseChange_bijective`)
+is applied to $`I` with its subspace topology: $`I` is closed
+({name (full := TauCeti.Huber.isClosed_of_isNoetherian)}`isClosed_of_isNoetherian`), hence complete,
+hence carries the module topology
+({name (full := TauCeti.Huber.IsTateRing.isModuleTopology)}`IsTateRing.isModuleTopology`).
+Faithfulness goes through {name}`Module.FaithfullyFlat.of_comap_surjective`, with the constant
+coefficient {name}`MvPowerSeries.constantCoeff` composed with
+{forward}`TauCeti.Huber.restrictedMvPowerSeriesSubringVal` as the ring homomorphism whose
+{name}`PrimeSpectrum.comap` sections
+$`\operatorname{Spec} (A\langle T\rangle) \to \operatorname{Spec} A`.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Lemma 8.31.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Lemma 8.31.
 -/
 
 open Filter Topology
@@ -53,7 +64,8 @@ variable {k : ℕ} {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup 
   [(𝓤 A).IsCountablyGenerated] [T0Space A] [NonarchimedeanRing A] [IsTateRing A]
   [IsNoetherianRing A]
 
-/-- **`A⟨T₁, …, Tₖ⟩` is flat over a complete noetherian Tate ring** (Wedhorn, Lemma 8.31(1)). -/
+/-- *$`A\langle T_1, \ldots, T_k\rangle` is flat over a complete noetherian Tate ring* (Wedhorn,
+Lemma 8.31(1)). -/
 theorem flat_restrictedMvPowerSeriesSubring :
     Module.Flat A (restrictedMvPowerSeriesSubring k A) := by
   rw [Module.Flat.iff_rTensor_injective]
@@ -71,8 +83,8 @@ theorem flat_restrictedMvPowerSeriesSubring :
     restrictedMvPowerSeriesSubmoduleMap_baseChange]
   exact congrArg _ hxy
 
-/-- **`A⟨T₁, …, Tₖ⟩` is faithfully flat over a complete noetherian Tate ring** (Wedhorn,
-Lemma 8.31(1)). -/
+/-- *$`A\langle T_1, \ldots, T_k\rangle` is faithfully flat over a complete noetherian Tate ring*
+(Wedhorn, Lemma 8.31(1)). -/
 theorem faithfullyFlat_restrictedMvPowerSeriesSubring :
     Module.FaithfullyFlat A (restrictedMvPowerSeriesSubring k A) := by
   have := flat_restrictedMvPowerSeriesSubring (k := k) (A := A)

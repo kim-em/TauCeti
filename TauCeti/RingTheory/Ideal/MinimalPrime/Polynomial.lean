@@ -9,19 +9,22 @@ public import Mathlib.RingTheory.Algebraic.Defs
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 import TauCeti.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes of algebras over a polynomial ring
 
-Let `B` be a reduced `R[X]`-algebra. If the image of `X` in the residue field of every minimal
-prime of `B` is transcendental over `R`, then `R[X]` embeds into every component of `Spec B`, so
-`B` is torsion-free over `R[X]` by
-`TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`.
+Let $`B` be a reduced $`R[X]`-algebra. If the image of $`X` in the residue field of every minimal
+prime of $`B` is transcendental over $`R`, then $`R[X]` embeds into every component of
+$`\operatorname{Spec} B`, so $`B` is torsion-free over $`R[X]` by
+{name}`TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`.
 
 ## Main results
 
-* `TauCeti.isTorsionFree_polynomial_of_forall_transcendental`: a reduced `R[X]`-algebra on whose
-  components `X` is transcendental is torsion-free over `R[X]`.
+* {forward}`TauCeti.isTorsionFree_polynomial_of_forall_transcendental`: a reduced $`R[X]`-algebra on
+  whose components $`X` is transcendental is torsion-free over $`R[X]`.
 -/
 
 public section
@@ -33,9 +36,10 @@ namespace TauCeti
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] [Algebra R[X] B]
   [IsScalarTower R R[X] B]
 
-/-- **A coordinate transcendental on every component makes a reduced algebra torsion-free.** Let
-`B` be a reduced `R[X]`-algebra. If the image of `X` in the residue field of every minimal prime of
-`B` is transcendental over `R`, then `B` is torsion-free over `R[X]`. -/
+/-- *A coordinate transcendental on every component makes a reduced algebra torsion-free.* Let
+{lean}`B` be a reduced $`R[X]`-algebra. If the image of {name}`X` in the residue field of every
+minimal prime of {lean}`B` is transcendental over {lean}`R`, then {lean}`B` is torsion-free over
+$`R[X]`. -/
 theorem isTorsionFree_polynomial_of_forall_transcendental [IsReduced B]
     (h : ∀ (p : Ideal B) [p.IsPrime], p ∈ minimalPrimes B →
       Transcendental R (algebraMap R[X] p.ResidueField X)) :

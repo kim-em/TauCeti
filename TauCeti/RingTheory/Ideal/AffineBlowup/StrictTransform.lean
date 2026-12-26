@@ -9,17 +9,20 @@ public import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
 import TauCeti.Algebra.Prime.Basic
 
+set_option doc.verso true
+
 /-!
 # Strict transforms of principal ideals on affine blowup charts
 
-If the associated graded ring of the center ideal `I` has no zero divisors, the chart of an
-order-one nonzerodivisor `a` has prime exceptional parameter. An equation of exact order `m`
-therefore defines a total transform given by that parameter to the power `m` times the
+If the associated graded ring of the center ideal $`I` has no zero divisors, the chart of an
+order-one nonzerodivisor $`a` has prime exceptional parameter. An equation of exact order $`m`
+therefore defines a total transform given by that parameter to the power $`m` times the
 strict-transform equation. The latter generates the kernel of restriction to the complement
 of the exceptional locus in the total transform.
 
-This adapts `QPainleve/RingTheory/Ideal/AffineBlowup/StrictTransform.lean` from
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+This adapts
+[QPainleve/RingTheory/Ideal/AffineBlowup/StrictTransform.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/RingTheory/Ideal/AffineBlowup/StrictTransform.lean)
+from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -64,9 +67,9 @@ private theorem pow_dvd_iff_of_affineBlowup_fraction [NoZeroDivisors I.Associate
       Subalgebra.coe_algebraMap]
     exact hv.symm
 
-/-- On the blowup chart of an order-one nonzerodivisor, the image of an element of `R` is
-divisible by the `m`th power of the exceptional parameter exactly when the element lies in
-`I ^ m`, provided the associated graded ring of the center has no zero divisors. -/
+/-- On the blowup chart of an order-one nonzerodivisor, the image of an element of {lean}`R` is
+divisible by the {lean}`m`th power of the exceptional parameter exactly when the element lies in
+$`I^m`, provided the associated graded ring of the center has no zero divisors. -/
 theorem pow_dvd_algebraMap_affineBlowup_iff [NoZeroDivisors I.AssociatedGraded]
     (ha : a ∈ I) (ha₂ : a ∉ I ^ 2) (haReg : IsLeftRegular a) (m : ℕ) (f : R) :
     e ^ m ∣ algebraMap R B f ↔ f ∈ I ^ m := by
@@ -98,9 +101,9 @@ theorem prime_algebraMap_affineBlowup [NoZeroDivisors I.AssociatedGraded]
   by_contra! h
   exact AssociatedGraded.mul_notMem_pow_succ hx h.1 hy h.2 ((hdvd hmul).mp hzw)
 
-/-- An equation of exact order `m` factors as `e ^ m * g` on the blowup chart, where
-`e` is the exceptional parameter and `g` generates the kernel of restriction to the
-complement of `e = 0` in the total transform. -/
+/-- An equation of exact order {lean}`m` factors as $`e^m \cdot g` on the blowup chart, where
+$`e` is the exceptional parameter and $`g` generates the kernel of restriction to the
+complement of $`e = 0` in the total transform. -/
 theorem exists_ker_away_quotient_eq_span_affineBlowup [NoZeroDivisors I.AssociatedGraded]
     (ha : a ∈ I) (ha₂ : a ∉ I ^ 2) (haReg : IsLeftRegular a)
     {m : ℕ} {f : R} (hf : f ∈ I ^ m) (hf' : f ∉ I ^ (m + 1)) :
@@ -132,8 +135,9 @@ theorem exists_ker_away_quotient_eq_span_affineBlowup [NoZeroDivisors I.Associat
     rw [← map_pow, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, mem_span_singleton, hg, ← mul_assoc]
     exact dvd_mul_right _ _
 
-/-- On a blowup chart of an order-one nonzerodivisor, the total-transform ideal of an equation
-of order `m` is the product of the strict-transform ideal and the `m`th exceptional power. -/
+/-- On a blowup chart of an order-one nonzerodivisor, the total-transform ideal of an equation of
+order {lean}`m` is the product of the strict-transform ideal and the {lean}`m`th exceptional power.
+-/
 theorem map_span_singleton_eq_pow_mul_ker_away_quotient_affineBlowup
     [NoZeroDivisors I.AssociatedGraded]
     (ha : a ∈ I) (ha₂ : a ∉ I ^ 2) (haReg : IsLeftRegular a)

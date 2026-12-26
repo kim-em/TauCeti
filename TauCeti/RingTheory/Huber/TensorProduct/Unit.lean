@@ -9,26 +9,29 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Finite.Algebra
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+
 /-!
 # The unit of the completed tensor product
 
-For an adic map `A → B` with `B` complete Hausdorff, the completed tensor product
-`B ⊗̂[A] A` is canonically `B`. The equivalence sends `b ⊗ a` to `b * algebraMap A B a`,
-and its inverse is the left coprojection. Neither completeness of `A` nor a Tate hypothesis
-is required.
+For an adic map $`A \to B` with $`B` complete Hausdorff, the completed tensor product
+$`B \hat{\otimes}_A A` is canonically $`B`. The equivalence sends $`b \otimes a` to
+$`b \cdot \operatorname{algebraMap}_{A,B}(a)`, and its inverse is the left coprojection. Neither
+completeness of $`A` nor a Tate hypothesis is required.
 
-The construction specializes `CompletedTensor.baseChangeEquiv` to the rank-one algebra
-`A`, then applies Mathlib's algebraic tensor unit. If `A⁺` maps into `B⁺`, this identifies
-the completed tensor plus ring with the specified `B⁺`. Thus the unit comparison also
-holds for Huber pairs, including pairs whose plus ring is smaller than the power-bounded
-subring. Over the base itself, for `A⁺₁ ≤ A⁺₂` on a complete Hausdorff `A`, the right unit
-carries the plus ring of `(A, A⁺₁) ⊗̂_A (A, A⁺₂)` onto the larger `A⁺₂`.
+The construction specializes
+{name (full := TauCeti.Huber.CompletedTensor.baseChangeEquiv)}`CompletedTensor.baseChangeEquiv` to
+the rank-one algebra $`A`, then applies Mathlib's algebraic tensor unit. If $`A^+` maps into $`B^+`,
+this identifies the completed tensor plus ring with the specified $`B^+`. Thus the unit comparison
+also holds for Huber pairs, including pairs whose plus ring is smaller than the power-bounded
+subring. Over the base itself, for $`A^+_1 \le A^+_2` on a complete Hausdorff $`A`, the right unit
+carries the plus ring of $`(A, A^+_1) \hat{\otimes}_A (A, A^+_2)` onto the larger $`A^+_2`.
 
 ## References
 
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
   property).
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §1.2,
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §1.2,
   proof of Proposition 1.2.2(1).
 -/
 
@@ -73,7 +76,7 @@ noncomputable def rightUnitor : CompletedTensor A B A ≃+* B :=
     inl A B A (rightUnitor A B x) = x := by
   rw [← rightUnitor_symm_apply, RingEquiv.symm_apply_apply]
 
-/-- On pure tensors, the unit comparison multiplies the two factors in `B`. -/
+/-- On pure tensors, the unit comparison multiplies the two factors in {lean}`B`. -/
 theorem rightUnitor_tmul (b : B) (a : A) :
     rightUnitor A B (toCompletion A B A (b ⊗ₜ[A] a)) = b * algebraMap A B a := by
   simp
@@ -121,7 +124,7 @@ include h
     have hx' := T.inl_mem_completedTensor_plus (A := A) S hx
     simpa only [← CompletedTensor.rightUnitor_symm_apply, RingEquiv.symm_apply_apply] using hx'
 
-/-- The completed tensor right unit carries its plus ring exactly onto `B⁺`. -/
+/-- The completed tensor right unit carries its plus ring exactly onto $`B^+`. -/
 theorem rightUnitor_plus :
     (T.completedTensor A S).plus.map (CompletedTensor.rightUnitor A B).toRingHom = T.plus := by
   ext b
@@ -160,9 +163,10 @@ namespace TauCeti.Huber.Pair.completedTensor
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsHuberRing A] [CompleteSpace A] [T2Space A] {S T : Pair A}
 
-/-- **The completed tensor plus ring over the base is the larger plus ring.** For
-`A⁺₁ ≤ A⁺₂` on the same complete Hausdorff ring, an element of `A ⊗̂_A A` lies in the plus ring of
-`(A, A⁺₁) ⊗̂_A (A, A⁺₂)` exactly when its image under the right unit lies in `A⁺₂`. -/
+/-- *The completed tensor plus ring over the base is the larger plus ring.* For $`A^+_1 \le A^+_2`
+on the same complete Hausdorff ring, an element of $`A \hat{\otimes}_A A` lies in the plus ring of
+$`(A, A^+_1) \hat{\otimes}_A (A, A^+_2)` exactly when its image under the right unit lies in
+$`A^+_2`. -/
 @[simp] theorem rightUnitor_mem_plus_self_iff (hST : S.plus ≤ T.plus)
     (x : CompletedTensor A A A) :
     x ∈ (S.completedTensor A T).plus ↔ CompletedTensor.rightUnitor A A x ∈ T.plus := by
@@ -179,8 +183,8 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
       (CompletedTensor.rightUnitor A A).injective (by simp)
     simpa only [hinr] using S.inr_mem_completedTensor_plus (A := A) T hx
 
-/-- For `A⁺₁ ≤ A⁺₂`, the right unit carries the plus ring of `(A, A⁺₁) ⊗̂_A (A, A⁺₂)` exactly onto
-`A⁺₂`. -/
+/-- For $`A^+_1 \le A^+_2`, the right unit carries the plus ring of
+$`(A, A^+_1) \hat{\otimes}_A (A, A^+_2)` exactly onto $`A^+_2`. -/
 theorem rightUnitor_plus_self (hST : S.plus ≤ T.plus) :
     (S.completedTensor A T).plus.map (CompletedTensor.rightUnitor A A).toRingHom = T.plus := by
   ext b

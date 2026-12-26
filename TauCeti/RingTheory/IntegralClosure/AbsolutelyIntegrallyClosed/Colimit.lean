@@ -11,35 +11,49 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed.Spli
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed unions and filtered colimits of absolutely integrally closed subrings
 
-By `TauCeti.IsAbsolutelyIntegrallyClosed.iSup_of_directed`, a nonempty directed union of
+By {name}`TauCeti.IsAbsolutelyIntegrallyClosed.iSup_of_directed`, a nonempty directed union of
 absolutely integrally closed subrings of a commutative ring is again absolutely integrally closed.
-Hence for `γ : D →+* K` into a field `K`, `TauCeti.absolutelyIntegrallyClosedSubrings γ` is closed
-under nonempty directed suprema (`TauCeti.absolutelyIntegrallyClosedSubrings.iSup`). For any ideal
-`J` of `D` and monotone `B : ι →o absolutelyIntegrallyClosedSubrings γ` over a nonempty directed
-preorder `ι`, `quotientFunctor J γ` sends `iSupCocone B` to a colimit cocone in `CommRingCat`
-(`TauCeti.absolutelyIntegrallyClosedSubrings.isColimitMapCoconeQuotientFunctor`).
+Hence for a ring homomorphism $`\gamma` from $`D` into a field $`K`,
+{name}`TauCeti.absolutelyIntegrallyClosedSubrings` of $`\gamma` is closed under nonempty directed
+suprema ({forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSup`). For any ideal $`J` of $`D` and
+monotone $`B` from $`\iota` to {name}`TauCeti.absolutelyIntegrallyClosedSubrings` of $`\gamma` over
+a nonempty directed preorder $`\iota`, $`\operatorname{quotientFunctor}(J, \gamma)` sends
+{forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone` of $`B` to a colimit cocone in
+{name}`CommRingCat`
+({forward}`TauCeti.absolutelyIntegrallyClosedSubrings.isColimitMapCoconeQuotientFunctor`).
 
 ## Main definitions
 
-* `TauCeti.absolutelyIntegrallyClosedSubrings.iSup`: union of a nonempty directed family in
-  `absolutelyIntegrallyClosedSubrings γ` (with `directed_val`, `iSup_val`, `mem_iSup_val`,
-  `le_iSup`, `iSup_le_iff`).
-* `TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone`: cocone of inclusions from a monotone
-  family `B : ι →o absolutelyIntegrallyClosedSubrings γ` into `iSup B` (with `iSupCocone_pt`,
-  `iSupCocone_ι_app`).
-* `TauCeti.absolutelyIntegrallyClosedSubrings.isColimitMapCoconeQuotientFunctor`: for any ideal
-  `J` of `D`, `quotientFunctor J γ` sends `iSupCocone B` to a colimit cocone in `CommRingCat`.
+* {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSup`: union of a nonempty directed family in
+  $`\operatorname{absolutelyIntegrallyClosedSubrings}(\gamma)` (with
+  {forward (full := TauCeti.absolutelyIntegrallyClosedSubrings.directed_val)}`directed_val`,
+  {forward (full := TauCeti.absolutelyIntegrallyClosedSubrings.iSup_val)}`iSup_val`,
+  {forward (full := TauCeti.absolutelyIntegrallyClosedSubrings.mem_iSup_val)}`mem_iSup_val`,
+  {name}`le_iSup`, {name}`iSup_le_iff`).
+* {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone`: cocone of inclusions from a
+  monotone family $`B` from $`\iota` to {name}`TauCeti.absolutelyIntegrallyClosedSubrings` of
+  $`\gamma` into {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSup` of $`B` (with
+  {forward (full := TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone_pt)}`iSupCocone_pt`,
+  {forward (full := TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone_ι_app)}`iSupCocone_ι_app`).
+* {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.isColimitMapCoconeQuotientFunctor`: for any
+  ideal $`J` of $`D`, $`\operatorname{quotientFunctor}(J, \gamma)` sends
+  {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSupCocone` of $`B` to a colimit cocone in
+  {name}`CommRingCat`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.absIntegrallyClosedSubrings.exists_cocone_iSup` in
-`src/Lib/Cohomology/ProperBaseChange/Theorem.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `12e5ecd90f`, Apache 2.0, Copyright 2026
-Anthropic, PBC), dropping `PreValuationRing D` via `Ideal.mem_map_iff_exists_sum_mul_map`.
+Adapted and generalized from the source's lemma on cocones over directed suprema of absolutely
+integrally closed subrings in the source's proper base change theorem file of grh-lean
+(https://github.com/lsernau/grh-lean at commit 12e5ecd90f, Apache 2.0, Copyright 2026 Anthropic,
+PBC), dropping the hypothesis that $`D` is a pre-valuation ring via
+{name}`Ideal.mem_map_iff_exists_sum_mul_map`.
 -/
 
 public section
@@ -52,28 +66,30 @@ open CategoryTheory CommRingCat Ideal Limits _root_.Subring
 
 variable {D : Type*} [CommRing D] {K : Type u} [Field K] {γ : D →+* K}
 
-/-- If a family in `absolutelyIntegrallyClosedSubrings γ` is directed, then the underlying family
-of subrings of `K` is directed. -/
+/-- If a family in {lean}`absolutelyIntegrallyClosedSubrings γ` is directed, then the underlying
+family of subrings of {lean}`K` is directed. -/
 theorem directed_val {ι : Type*} {B : ι → absolutelyIntegrallyClosedSubrings γ}
     (hdir : Directed (· ≤ ·) B) : Directed (· ≤ ·) fun i ↦ (B i).val :=
   hdir.mono_comp (· ≤ ·) fun _ _ ↦ Subtype.coe_le_coe.mpr
 
-/-- The union of a nonempty directed family in `absolutelyIntegrallyClosedSubrings γ`. -/
+/-- The union of a nonempty directed family in {lean}`absolutelyIntegrallyClosedSubrings γ`. -/
 protected def iSup {ι : Type*} [Nonempty ι] (B : ι → absolutelyIntegrallyClosedSubrings γ)
     (hdir : Directed (· ≤ ·) B) : absolutelyIntegrallyClosedSubrings γ :=
   ⟨⨆ i, (B i).val, mem_absolutelyIntegrallyClosedSubrings_iff.mpr
     ⟨le_iSup_of_le (Classical.arbitrary ι) (range_le (B (Classical.arbitrary ι))),
       IsAbsolutelyIntegrallyClosed.iSup_of_directed (directed_val hdir)⟩⟩
 
-/-- The underlying subring of `iSup B hdir` is the supremum of the underlying subrings. -/
+/-- The underlying subring of {lean}`absolutelyIntegrallyClosedSubrings.iSup B hdir` is the supremum
+of the underlying subrings. -/
 @[simp]
 theorem iSup_val {ι : Type*} [Nonempty ι] (B : ι → absolutelyIntegrallyClosedSubrings γ)
     (hdir : Directed (· ≤ ·) B) :
     (absolutelyIntegrallyClosedSubrings.iSup B hdir).val = ⨆ i, (B i).val := (rfl)
 
 -- Not `@[simp]`: `iSup_val` simplifies the LHS, so tagging this `@[simp]` violates `simpNF`.
-/-- An element of `K` lies in the directed union `absolutelyIntegrallyClosedSubrings.iSup B hdir`
-iff it lies in some `(B i).val`. -/
+/-- An element of {lean}`K` lies in the directed union
+{lean}`absolutelyIntegrallyClosedSubrings.iSup B hdir` iff it lies in some underlying subring of
+$`B(i)`. -/
 theorem mem_iSup_val {ι : Type*} [Nonempty ι] {B : ι → absolutelyIntegrallyClosedSubrings γ}
     {hdir : Directed (· ≤ ·) B} {x : K} :
     x ∈ (absolutelyIntegrallyClosedSubrings.iSup B hdir).val ↔ ∃ i, x ∈ (B i).val := by
@@ -85,7 +101,7 @@ protected theorem le_iSup {ι : Type*} [Nonempty ι] (B : ι → absolutelyInteg
     (hdir : Directed (· ≤ ·) B) (i : ι) : B i ≤ absolutelyIntegrallyClosedSubrings.iSup B hdir :=
   _root_.le_iSup (fun j ↦ (B j).val) i
 
-/-- A directed union is bounded above by `U` iff each member is bounded above by `U`. -/
+/-- A directed union is bounded above by {lean}`U` iff each member is bounded above by {lean}`U`. -/
 @[simp]
 protected theorem iSup_le_iff {ι : Type*} [Nonempty ι]
     {B : ι → absolutelyIntegrallyClosedSubrings γ} {hdir : Directed (· ≤ ·) B}
@@ -93,20 +109,23 @@ protected theorem iSup_le_iff {ι : Type*} [Nonempty ι]
     absolutelyIntegrallyClosedSubrings.iSup B hdir ≤ U ↔ ∀ i, B i ≤ U := by
   simp only [← Subtype.coe_le_coe, iSup_val, _root_.iSup_le_iff]
 
-/-- The cocone of inclusions from a monotone family `B : ι →o absolutelyIntegrallyClosedSubrings γ`
-indexed by a nonempty directed preorder `ι` into its union `iSup B`. -/
+/-- The cocone of inclusions from a monotone family
+{lean}`B : ι →o absolutelyIntegrallyClosedSubrings γ` indexed by a nonempty directed preorder
+{lean}`ι` into its union {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSup` of $`B`. -/
 def iSupCocone {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (B : ι →o absolutelyIntegrallyClosedSubrings γ) : Cocone B.monotone.functor where
   pt := absolutelyIntegrallyClosedSubrings.iSup B B.monotone.directed_le
   ι.app i := homOfLE (absolutelyIntegrallyClosedSubrings.le_iSup B B.monotone.directed_le i)
 
-/-- The vertex of `iSupCocone B` is `iSup B`. -/
+/-- The vertex of {lean}`iSupCocone B` is {forward}`TauCeti.absolutelyIntegrallyClosedSubrings.iSup`
+of $`B`. -/
 @[simp]
 theorem iSupCocone_pt {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (B : ι →o absolutelyIntegrallyClosedSubrings γ) :
     (iSupCocone B).pt = absolutelyIntegrallyClosedSubrings.iSup B B.monotone.directed_le := (rfl)
 
-/-- The leg of `iSupCocone B` at `i` is the inclusion `B i ⟶ iSup B`. -/
+/-- The leg of {lean}`iSupCocone B` at {lean}`i` is the inclusion
+$`B(i) \longrightarrow \operatorname{iSup}(B)`. -/
 @[simp]
 theorem iSupCocone_ι_app {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (B : ι →o absolutelyIntegrallyClosedSubrings γ) (i : ι) :
@@ -114,8 +133,8 @@ theorem iSupCocone_ι_app {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonem
       homOfLE ((absolutelyIntegrallyClosedSubrings.le_iSup B B.monotone.directed_le i).trans_eq
         (iSupCocone_pt B).symm) := (rfl)
 
-/-- For any ideal `J` of `D`, `quotientFunctor J γ` sends the directed-union cocone `iSupCocone B`
-to a colimit cocone in `CommRingCat`. -/
+/-- For any ideal {lean}`J` of {lean}`D`, {lean}`quotientFunctor J γ` sends the directed-union
+cocone {lean}`iSupCocone B` to a colimit cocone in {name}`CommRingCat`. -/
 noncomputable def isColimitMapCoconeQuotientFunctor (J : Ideal D) {ι : Type u} [Preorder ι]
     [IsDirectedOrder ι] [Nonempty ι] (B : ι →o absolutelyIntegrallyClosedSubrings γ) :
     IsColimit ((quotientFunctor J γ).mapCocone (iSupCocone B)) := by

@@ -28,36 +28,43 @@ import TauCeti.RingTheory.Huber.Restricted.Adic
 import TauCeti.Topology.Algebra.Module.Quotient
 import TauCeti.Topology.Algebra.Nonarchimedean.Quotient
 import TauCeti.Topology.UniformSpace.DiscreteUniformity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial reductions of adic restricted power series
 
 Reduction of restricted power series modulo an open ideal is polynomial on both the restricted
-subring (`Ideal.restrictedReduction`) and its separated completion
-(`Ideal.restrictedCompletionReduction`), without completeness or separatedness of `A`. Both maps are
-locally constant, natural under continuous coefficient homomorphisms, and commute with topological
-evaluation (`weightedEvalHom` and `weightedEvalHomCompletion`) modulo any open ideal of the target.
-For a finitely generated ideal of definition `I` and every `m : ℕ`, reducing modulo `(I·A⟨T⟩)ᵐ`
-gives `A⟨T⟩/(I·A⟨T⟩)ᵐ ≃ₐ[A] (A/Iᵐ)[T]` on both carriers, and identifies the separated completion
-`restrictedMvPowerSeriesCompletion k A` homeomorphically as a topological `A`-algebra with
-`AdicCompletion (I.map MvPolynomial.C) (MvPolynomial (Fin k) A)`.
+subring ({forward}`Ideal.restrictedReduction`) and its separated completion
+({forward}`Ideal.restrictedCompletionReduction`), without completeness or separatedness of $`A`.
+Both maps are locally constant, natural under continuous coefficient homomorphisms, and commute with
+topological evaluation ({name}`TauCeti.Huber.weightedEvalHom` and
+{name}`TauCeti.Huber.weightedEvalHomCompletion`) modulo any open ideal of the target. For a finitely
+generated ideal of definition $`I` and every $`m : \mathbb{N}`, reducing modulo
+$`(I\cdot A\langle T\rangle)^m` gives an $`A`-algebra isomorphism
+$`A\langle T\rangle/(I\cdot A\langle T\rangle)^m \simeq (A/I^m)[T]` on both carriers, and identifies
+the separated completion $`\operatorname{restrictedMvPowerSeriesCompletion}(k, A)` homeomorphically
+as a topological $`A`-algebra with
+$`\operatorname{AdicCompletion}(\operatorname{map}(C, I), \operatorname{MvPolynomial}(\operatorname{Fin}(k), A))`.
 
 ## Main definitions and results
 
-* `Ideal.restrictedReduction`, `Ideal.restrictedCompletionReduction`,
-  `Ideal.isLocallyConstant_restrictedReduction`, and
-  `Ideal.isLocallyConstant_restrictedCompletionReduction`.
-* `TauCeti.Huber.quotientPowRestrictedEquivMvPolynomialQuotient`,
-  `TauCeti.Huber.quotientPowRestrictedCompletionEquivMvPolynomialQuotient`, and
-  `TauCeti.Huber.restrictedMvPowerSeriesCompletionEquivAdicCompletion` (with `m = 1` specializations
-  and `evalₐ` comparison `evalₐ_restrictedMvPowerSeriesCompletionEquivAdicCompletion`).
-* `TauCeti.Huber.mk_weightedEvalHom_eq_eval₂_restrictedReduction` and
-  `TauCeti.Huber.mk_weightedEvalHomCompletion_eq_eval₂_restrictedCompletionReduction`.
+* {forward}`Ideal.restrictedReduction`, {forward}`Ideal.restrictedCompletionReduction`,
+  {forward}`Ideal.isLocallyConstant_restrictedReduction`, and
+  {forward}`Ideal.isLocallyConstant_restrictedCompletionReduction`.
+* {forward}`TauCeti.Huber.quotientPowRestrictedEquivMvPolynomialQuotient`,
+  {forward}`TauCeti.Huber.quotientPowRestrictedCompletionEquivMvPolynomialQuotient`, and
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionEquivAdicCompletion` (with $`m = 1`
+  specializations and {name}`AdicCompletion.evalₐ` comparison
+  {forward (full := TauCeti.Huber.evalₐ_restrictedMvPowerSeriesCompletionEquivAdicCompletion)}`evalₐ_restrictedMvPowerSeriesCompletionEquivAdicCompletion`).
+* {forward}`TauCeti.Huber.mk_weightedEvalHom_eq_eval₂_restrictedReduction` and
+  {forward}`TauCeti.Huber.mk_weightedEvalHomCompletion_eq_eval₂_restrictedCompletionReduction`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §§7.5.1–7.5.4.
-* T. Wedhorn, *Adic Spaces*, §5.6, Proposition 5.50.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §§7.5.1–7.5.4.
+* T. Wedhorn, _Adic Spaces_, §5.6, Proposition 5.50.
 -/
 
 public section
@@ -124,8 +131,8 @@ theorem coeff_restrictedReduction (J : Ideal A) (hJ : IsOpen (J : Set A))
   rw [coeff_weightedPolynomialEquivOfDiscrete_symm]
   simp
 
-/-- A restricted series reduces to `0` modulo an open ideal `J` if and only if all of its
-coefficients belong to `J`. -/
+/-- A restricted series reduces to $`0` modulo an open ideal {lean}`J` if and only if all of its
+coefficients belong to {lean}`J`. -/
 theorem restrictedReduction_eq_zero_iff {J : Ideal A} (hJ : IsOpen (J : Set A))
     {f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight} :
     restrictedReduction J hJ f = 0 ↔
@@ -169,7 +176,7 @@ local notation:max "WX" k:max A:max =>
 local notation:max "WComp" k:max A:max => restrictedMvPowerSeriesCompletion k A
 
 /-- Reduction of completed restricted series modulo an open ideal is polynomial, without requiring
-completeness or separatedness of `A`. -/
+completeness or separatedness of {lean}`A`. -/
 noncomputable def restrictedCompletionReduction (J : Ideal A) (hJ : IsOpen (J : Set A)) :
     WComp k A →+* MvPolynomial (Fin k) (A ⧸ J) :=
   letI : DiscreteTopology (A ⧸ J) := Submodule.Quotient.discreteTopology_of_isOpen J hJ
@@ -181,7 +188,8 @@ noncomputable def restrictedCompletionReduction (J : Ideal A) (hJ : IsOpen (J : 
         (QuotientRing.isOpenQuotientMap_mk J).continuous
         isWeightFamily_one_weight isWeightFamily_one_weight (by simp)))
 
-/-- `restrictedReduction` is locally constant, factoring through the discrete ring over `A ⧸ J`. -/
+/-- {name}`restrictedReduction` is locally constant, factoring through the discrete ring over
+$`A / J`. -/
 theorem isLocallyConstant_restrictedReduction (J : Ideal A) (hJ : IsOpen (J : Set A)) :
     IsLocallyConstant (restrictedReduction (k := k) J hJ) :=
   letI : DiscreteTopology (A ⧸ J) := Submodule.Quotient.discreteTopology_of_isOpen J hJ
@@ -190,13 +198,15 @@ theorem isLocallyConstant_restrictedReduction (J : Ideal A) (hJ : IsOpen (J : Se
     ((weightedPolynomialEquivOfDiscrete _ isWeightFamily_one_weight).symm : _ → _)).comp_continuous
     (continuous_weightedMap _ _ _ _)
 
-/-- `restrictedReduction` is continuous into any topology on `MvPolynomial (Fin k) (A ⧸ J)`. -/
+/-- {name}`restrictedReduction` is continuous into any topology on
+{lean}`MvPolynomial (Fin k) (A ⧸ J)`. -/
 theorem continuous_restrictedReduction (J : Ideal A)
     [TopologicalSpace (MvPolynomial (Fin k) (A ⧸ J))] (hJ : IsOpen (J : Set A)) :
     Continuous (restrictedReduction (k := k) J hJ) :=
   (J.isLocallyConstant_restrictedReduction hJ).continuous
 
-/-- `restrictedCompletionReduction` is locally constant, factoring through `WSub k (A ⧸ J)`. -/
+/-- {name}`restrictedCompletionReduction` is locally constant, factoring through
+{lean}`WSub k (A ⧸ J)`. -/
 theorem isLocallyConstant_restrictedCompletionReduction (J : Ideal A) (hJ : IsOpen (J : Set A)) :
     IsLocallyConstant (restrictedCompletionReduction (k := k) J hJ) :=
   letI : DiscreteTopology (A ⧸ J) := Submodule.Quotient.discreteTopology_of_isOpen J hJ
@@ -207,13 +217,13 @@ theorem isLocallyConstant_restrictedCompletionReduction (J : Ideal A) (hJ : IsOp
     (uniformContinuous_restrictedMvPowerSeriesCompletionEquiv.continuous.comp
       (continuous_weightedMapCompletion _ _ _ _))
 
-/-- `restrictedCompletionReduction` is continuous into any topology on `(A ⧸ J)[T]`. -/
+/-- {name}`restrictedCompletionReduction` is continuous into any topology on $`(A / J)[T]`. -/
 theorem continuous_restrictedCompletionReduction (J : Ideal A)
     [TopologicalSpace (MvPolynomial (Fin k) (A ⧸ J))] (hJ : IsOpen (J : Set A)) :
     Continuous (restrictedCompletionReduction (k := k) J hJ) :=
   (J.isLocallyConstant_restrictedCompletionReduction hJ).continuous
 
-/-- Completed reduction agrees with `restrictedReduction` on coerced series. -/
+/-- Completed reduction agrees with {name}`restrictedReduction` on coerced series. -/
 @[simp] theorem restrictedCompletionReduction_coe (J : Ideal A) (hJ : IsOpen (J : Set A))
     (f : WSub k A) :
     restrictedCompletionReduction J hJ (f : WComp k A) = restrictedReduction J hJ f := by
@@ -235,29 +245,29 @@ theorem restrictedCompletionReduction_weightedX (J : Ideal A) (hJ : IsOpen (J : 
     restrictedCompletionReduction J hJ ((WX k A i : WSub k A) : WComp k A) = MvPolynomial.X i := by
   rw [restrictedCompletionReduction_coe, restrictedReduction_weightedX]
 
-/-- On embedded polynomials, completed reduction reduces coefficients modulo `J`. -/
+/-- On embedded polynomials, completed reduction reduces coefficients modulo {lean}`J`. -/
 theorem restrictedCompletionReduction_weightedPolynomialHom
     (J : Ideal A) (hJ : IsOpen (J : Set A)) (p : MvPolynomial (Fin k) A) :
     restrictedCompletionReduction J hJ ((WPoly k A p : WSub k A) : WComp k A) =
       MvPolynomial.map (Ideal.Quotient.mk J) p := by
   rw [restrictedCompletionReduction_coe, restrictedReduction_weightedPolynomialHom]
 
-/-- Every polynomial over `A ⧸ J` lifts to the completed restricted-series algebra. -/
+/-- Every polynomial over $`A / J` lifts to the completed restricted-series algebra. -/
 theorem restrictedCompletionReduction_surjective (J : Ideal A) (hJ : IsOpen (J : Set A)) :
     Function.Surjective (restrictedCompletionReduction (k := k) J hJ) := fun p ↦ by
   obtain ⟨f, rfl⟩ := restrictedReduction_surjective (k := k) J hJ p
   exact ⟨f, restrictedCompletionReduction_coe J hJ f⟩
 
-/-- A restricted series lies in the kernel of reduction modulo an open ideal `J` if and only if
-all of its coefficients lie in `J`. -/
+/-- A restricted series lies in the kernel of reduction modulo an open ideal {lean}`J` if and only
+if all of its coefficients lie in {lean}`J`. -/
 theorem mem_ker_restrictedReduction (J : Ideal A) (hJ : IsOpen (J : Set A))
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) :
     f ∈ RingHom.ker (restrictedReduction J hJ) ↔
       ∀ ν, MvPowerSeries.coeff ν (f : MvPowerSeries (Fin k) A) ∈ J := by
   simp [RingHom.mem_ker, MvPolynomial.ext_iff, Ideal.Quotient.eq_zero_iff_mem]
 
-/-- Precomposing any map with `restrictedReduction J hJ` is continuous, since reduction factors
-through the discrete restricted-series ring over `A ⧸ J`. -/
+/-- Precomposing any map with {lean}`restrictedReduction J hJ` is continuous, since reduction
+factors through the discrete restricted-series ring over $`A / J`. -/
 theorem continuous_comp_restrictedReduction {X : Type*} [TopologicalSpace X]
     (J : Ideal A) (hJ : IsOpen (J : Set A)) (g : MvPolynomial (Fin k) (A ⧸ J) → X) :
     Continuous (g ∘ restrictedReduction (k := k) J hJ) := by
@@ -279,13 +289,13 @@ theorem isOpen_ker_restrictedReduction (J : Ideal A) (hJ : IsOpen (J : Set A)) :
       simpa only [mem_weightedNhd, weightMul_one_weight, Submodule.mem_toAddSubgroup] using hf)
     (isOpen_weightedNhd isWeightFamily_one_weight hJ)
 
-/-- Precomposing any map with `restrictedCompletionReduction J hJ` is continuous. -/
+/-- Precomposing any map with {lean}`restrictedCompletionReduction J hJ` is continuous. -/
 theorem continuous_comp_restrictedCompletionReduction {X : Type*} [TopologicalSpace X]
     (J : Ideal A) (hJ : IsOpen (J : Set A)) (g : MvPolynomial (Fin k) (A ⧸ J) → X) :
     Continuous (g ∘ restrictedCompletionReduction (k := k) J hJ) :=
   ((J.isLocallyConstant_restrictedCompletionReduction hJ).comp g).continuous
 
-/-- The kernel of `restrictedCompletionReduction` is an open ideal. -/
+/-- The kernel of {name}`restrictedCompletionReduction` is an open ideal. -/
 theorem isOpen_ker_restrictedCompletionReduction (J : Ideal A) (hJ : IsOpen (J : Set A)) :
     IsOpen (RingHom.ker (restrictedCompletionReduction (k := k) J hJ) :
       Set (restrictedMvPowerSeriesCompletion k A)) := by
@@ -417,15 +427,16 @@ theorem ker_restrictedReduction (hI : IsAdic I) (hfg : I.FG) :
   rw [RingHom.mem_ker, Ideal.restrictedReduction_eq_zero_iff,
     mem_map_weightedC_iff_of_isAdic hI hfg]
 
-/-- Reduction modulo `I ^ m` for a finitely generated ideal of definition has kernel
-`(I · A⟨T⟩) ^ m`. -/
+/-- Reduction modulo $`I^m` for a finitely generated ideal of definition has kernel
+$`(I \cdot A\langle T\rangle)^m`. -/
 theorem ker_restrictedReduction_pow (hI : IsAdic I) (hfg : I.FG) (m : ℕ) :
     RingHom.ker (restrictedReduction (k := k) (I ^ m) (hI.isOpen_pow m)) =
       I.map (WC k A) ^ m :=
   ker_pow_of_ker (WC k A) (fun J hJ ↦ restrictedReduction J hJ)
     (fun hJ hJfg ↦ ker_restrictedReduction hJ hJfg) hI hfg m
 
-/-- Infinitesimal thickening of order `m` modulo `(I · A⟨T⟩) ^ m` gives `(A ⧸ I ^ m)[T]`. -/
+/-- Infinitesimal thickening of order {lean}`m` modulo $`(I \cdot A\langle T\rangle)^m` gives
+$`(A / I^m)[T]`. -/
 noncomputable def quotientPowRestrictedEquivMvPolynomialQuotient
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) :
     (WSub k A ⧸ I.map (WC k A) ^ m) ≃ₐ[A] MvPolynomial (Fin k) (A ⧸ I ^ m) :=
@@ -434,27 +445,31 @@ noncomputable def quotientPowRestrictedEquivMvPolynomialQuotient
     (ker_restrictedReduction_pow hI hfg m)
     (restrictedReduction_surjective (I ^ m) (hI.isOpen_pow m))
 
-/-- On a represented series, the order-`m` quotient comparison computes reduction modulo `I ^ m`. -/
+/-- On a represented series, the order-{lean}`m` quotient comparison computes reduction modulo
+$`I^m`. -/
 @[simp] theorem quotientPowRestrictedEquivMvPolynomialQuotient_mk
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) (f : WSub k A) :
     quotientPowRestrictedEquivMvPolynomialQuotient hI hfg m (Ideal.Quotient.mk _ f) =
       restrictedReduction (I ^ m) (hI.isOpen_pow m) f :=
   quotientEquivOfReduction_mk ..
 
-/-- `quotientPowRestrictedEquivMvPolynomialQuotient.symm` lifts `map (mk (I ^ m)) p` to `WPoly`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientPowRestrictedEquivMvPolynomialQuotient` lifts
+{lean}`MvPolynomial.map (Ideal.Quotient.mk (I ^ m)) p` to {lean}`WPoly k A`. -/
 @[simp] theorem quotientPowRestrictedEquivMvPolynomialQuotient_symm_map_mk
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) (p : MvPolynomial (Fin k) A) :
     (quotientPowRestrictedEquivMvPolynomialQuotient hI hfg m).symm
       (MvPolynomial.map (Ideal.Quotient.mk (I ^ m)) p) = Ideal.Quotient.mk _ (WPoly k A p) := by
   rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- `quotientPowRestrictedEquivMvPolynomialQuotient.symm` sends `X i` to the class of `WX i`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientPowRestrictedEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.X i : MvPolynomial (Fin k) A)` to the class of {lean}`WX k A i`. -/
 @[simp] theorem quotientPowRestrictedEquivMvPolynomialQuotient_symm_X (hI : IsAdic I) (hfg : I.FG)
     (m : ℕ) (i : Fin k) :
     (quotientPowRestrictedEquivMvPolynomialQuotient hI hfg m).symm (MvPolynomial.X i) =
       Ideal.Quotient.mk _ (WX k A i) := by rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- `quotientPowRestrictedEquivMvPolynomialQuotient.symm` sends `C (mk (I ^ m) a)` to scalars. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientPowRestrictedEquivMvPolynomialQuotient` sends
+$`C (mk (I^m) a)` to scalars. -/
 @[simp] theorem quotientPowRestrictedEquivMvPolynomialQuotient_symm_C_mk (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (a : A) :
     (quotientPowRestrictedEquivMvPolynomialQuotient (k := k) hI hfg m).symm
@@ -489,7 +504,8 @@ theorem quotientRestrictedEquivMvPolynomialQuotient_mk (hI : IsAdic I) (hfg : I.
   rw [quotientRestrictedEquivMvPolynomialQuotient, quotientOneEquivOfPow_mk,
     quotientPowRestrictedEquivMvPolynomialQuotient_mk, map_restrictedReduction]
 
-/-- `quotientRestrictedEquivMvPolynomialQuotient.symm` lifts a reduced polynomial to `WPoly`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedEquivMvPolynomialQuotient` lifts a reduced
+polynomial to {lean}`WPoly k A`. -/
 @[simp] theorem quotientRestrictedEquivMvPolynomialQuotient_symm_map_mk (hI : IsAdic I)
     (hfg : I.FG) (p : MvPolynomial (Fin k) A) :
     (quotientRestrictedEquivMvPolynomialQuotient hI hfg).symm
@@ -497,14 +513,18 @@ theorem quotientRestrictedEquivMvPolynomialQuotient_mk (hI : IsAdic I) (hfg : I.
   quotientOneEquivOfPow_symm_map_mk _ p
     (quotientPowRestrictedEquivMvPolynomialQuotient_symm_map_mk hI hfg 1 p)
 
-/-- `quotientRestrictedEquivMvPolynomialQuotient.symm` sends `X i` to the class of `weightedX i`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.X i : MvPolynomial (Fin k) A)` to the class of $`\operatorname{weightedX}(i)`.
+-/
 @[simp] theorem quotientRestrictedEquivMvPolynomialQuotient_symm_X (hI : IsAdic I) (hfg : I.FG)
     (i : Fin k) : (quotientRestrictedEquivMvPolynomialQuotient hI hfg).symm (MvPolynomial.X i) =
       Ideal.Quotient.mk _ (WX k A i) :=
   quotientOneEquivOfPow_symm_X _ i
     (quotientPowRestrictedEquivMvPolynomialQuotient_symm_X hI hfg 1 i)
 
-/-- `quotientRestrictedEquivMvPolynomialQuotient.symm` sends `C (mk I a)` to `algebraMap A _ a`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.C (Ideal.Quotient.mk I a) : MvPolynomial (Fin k) (A ⧸ I))` to the image of $`a`
+under {name}`algebraMap` from $`A`. -/
 @[simp] theorem quotientRestrictedEquivMvPolynomialQuotient_symm_C_mk (hI : IsAdic I) (hfg : I.FG)
     (a : A) : (quotientRestrictedEquivMvPolynomialQuotient (k := k) hI hfg).symm
       (MvPolynomial.C (Ideal.Quotient.mk I a)) = algebraMap A _ a :=
@@ -526,7 +546,7 @@ section EvalCompatibility
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
   [NonarchimedeanRing B] [CompleteSpace B] [T3Space B] {φ : A →+* B} {b : Fin k → B}
 
-/-- **Polynomial reduction commutes with topological evaluation** modulo open ideals. -/
+/-- *Polynomial reduction commutes with topological evaluation* modulo open ideals. -/
 theorem mk_weightedEvalHom_eq_eval₂_restrictedReduction
     (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ (fun _ : Fin k ↦ ({1} : Set A)) b)
     {J : Ideal B} (hI : IsOpen (I : Set A)) (hJ : IsOpen (J : Set B)) (hIJ : I ≤ J.comap φ)
@@ -543,7 +563,7 @@ theorem mk_weightedEvalHom_eq_eval₂_restrictedReduction
     (((I.isLocallyConstant_restrictedReduction hI).comp ev).continuous) (fun _ ↦ by simp [ev])
     (fun _ ↦ by simp [ev])) f)
 
-/-- **Completed polynomial reduction commutes with completed topological evaluation** modulo open
+/-- *Completed polynomial reduction commutes with completed topological evaluation* modulo open
 ideals. -/
 theorem mk_weightedEvalHomCompletion_eq_eval₂_restrictedCompletionReduction
     (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ (fun _ : Fin k ↦ ({1} : Set A)) b)
@@ -564,7 +584,8 @@ theorem mk_weightedEvalHomCompletion_eq_eval₂_restrictedCompletionReduction
 
 end EvalCompatibility
 
-/-- Completed reduction modulo a finitely generated ideal of definition has kernel `I · A⟨T⟩`. -/
+/-- Completed reduction modulo a finitely generated ideal of definition has kernel
+$`I \cdot A\langle T\rangle`. -/
 theorem ker_restrictedCompletionReduction (hI : IsAdic I) (hfg : I.FG) :
     RingHom.ker (restrictedCompletionReduction (k := k) I (pow_one I ▸ hI.isOpen_pow 1)) =
       I.map (algebraMap A (WComp k A)) := by
@@ -591,16 +612,16 @@ theorem ker_restrictedCompletionReduction (hI : IsAdic I) (hfg : I.FG) :
     exact Ideal.mem_map_of_mem UniformSpace.Completion.coeRingHom hfker
   simpa only [Set.mem_preimage, SetLike.mem_coe, sub_sub_cancel] using K.sub_mem hfK hfx
 
-/-- Completed reduction modulo `I ^ m` for a finitely generated ideal of definition has kernel
-`(I · A⟨T⟩) ^ m`. -/
+/-- Completed reduction modulo $`I^m` for a finitely generated ideal of definition has kernel
+$`(I \cdot A\langle T\rangle)^m`. -/
 theorem ker_restrictedCompletionReduction_pow (hI : IsAdic I) (hfg : I.FG) (m : ℕ) :
     RingHom.ker (restrictedCompletionReduction (k := k) (I ^ m) (hI.isOpen_pow m)) =
       I.map (algebraMap A (WComp k A)) ^ m :=
   ker_pow_of_ker (algebraMap A (WComp k A)) (fun J hJ ↦ restrictedCompletionReduction J hJ)
     (fun hJ hJfg ↦ ker_restrictedCompletionReduction hJ hJfg) hI hfg m
 
-/-- Infinitesimal thickening of order `m` on the completed carrier modulo `(I · A⟨T⟩) ^ m`, with no
-completeness or separation assumption on `A`. -/
+/-- Infinitesimal thickening of order {lean}`m` on the completed carrier modulo
+$`(I \cdot A\langle T\rangle)^m`, with no completeness or separation assumption on {lean}`A`. -/
 noncomputable def quotientPowRestrictedCompletionEquivMvPolynomialQuotient (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) :
     (WComp k A ⧸ I.map (algebraMap A (WComp k A)) ^ m) ≃ₐ[A] MvPolynomial (Fin k) (A ⧸ I ^ m) :=
@@ -609,14 +630,15 @@ noncomputable def quotientPowRestrictedCompletionEquivMvPolynomialQuotient (hI :
     (ker_restrictedCompletionReduction_pow hI hfg m)
     (Ideal.restrictedCompletionReduction_surjective (I ^ m) (hI.isOpen_pow m))
 
-/-- The order-`m` comparison computes completed polynomial reduction modulo `I ^ m`. -/
+/-- The order-{lean}`m` comparison computes completed polynomial reduction modulo $`I^m`. -/
 @[simp] theorem quotientPowRestrictedCompletionEquivMvPolynomialQuotient_mk (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (x : WComp k A) :
     quotientPowRestrictedCompletionEquivMvPolynomialQuotient hI hfg m (Ideal.Quotient.mk _ x) =
       restrictedCompletionReduction (I ^ m) (hI.isOpen_pow m) x :=
   quotientEquivOfReduction_mk ..
 
-/-- `quotientPowRestrictedCompletionEquivMvPolynomialQuotient.symm` lifts `map (mk (I ^ m)) p`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientPowRestrictedCompletionEquivMvPolynomialQuotient` lifts
+{lean}`MvPolynomial.map (Ideal.Quotient.mk (I ^ m)) p`. -/
 @[simp] theorem quotientPowRestrictedCompletionEquivMvPolynomialQuotient_symm_map_mk (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (p : MvPolynomial (Fin k) A) :
     (quotientPowRestrictedCompletionEquivMvPolynomialQuotient hI hfg m).symm
@@ -624,14 +646,15 @@ noncomputable def quotientPowRestrictedCompletionEquivMvPolynomialQuotient (hI :
       Ideal.Quotient.mk _ ((WPoly k A p : WSub k A) : WComp k A) := by
   rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- `quotientPowRestrictedCompletionEquivMvPolynomialQuotient.symm` sends `X i` to `weightedX i`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientPowRestrictedCompletionEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.X i : MvPolynomial (Fin k) A)` to $`\operatorname{weightedX}(i)`. -/
 @[simp] theorem quotientPowRestrictedCompletionEquivMvPolynomialQuotient_symm_X (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (i : Fin k) :
     (quotientPowRestrictedCompletionEquivMvPolynomialQuotient hI hfg m).symm (MvPolynomial.X i) =
       Ideal.Quotient.mk _ ((WX k A i : WSub k A) : WComp k A) := by
   rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- The inverse of the order-`m` completed comparison sends `C (mk (I ^ m) a)` to scalars. -/
+/-- The inverse of the order-{lean}`m` completed comparison sends $`C (mk (I^m) a)` to scalars. -/
 @[simp] theorem quotientPowRestrictedCompletionEquivMvPolynomialQuotient_symm_C_mk (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (a : A) :
     (quotientPowRestrictedCompletionEquivMvPolynomialQuotient (k := k) hI hfg m).symm
@@ -639,13 +662,14 @@ noncomputable def quotientPowRestrictedCompletionEquivMvPolynomialQuotient (hI :
   rw [AlgEquiv.symm_apply_eq, ← Ideal.Quotient.mk_algebraMap]; simp [-Ideal.Quotient.mk_algebraMap]
 
 /-- Reduction modulo a finitely generated ideal of definition of the completed restricted-series
-algebra is `(A ⧸ I)[T]`, with no completeness or separation assumption on `A`. -/
+algebra is $`(A / I)[T]`, with no completeness or separation assumption on {lean}`A`. -/
 noncomputable def quotientRestrictedCompletionEquivMvPolynomialQuotient
     (hI : IsAdic I) (hfg : I.FG) :
     (WComp k A ⧸ I.map (algebraMap A (WComp k A))) ≃ₐ[A] MvPolynomial (Fin k) (A ⧸ I) :=
   quotientOneEquivOfPow (quotientPowRestrictedCompletionEquivMvPolynomialQuotient hI hfg 1)
 
-/-- On a completion element, the quotient comparison computes completed reduction modulo `I`. -/
+/-- On a completion element, the quotient comparison computes completed reduction modulo {lean}`I`.
+-/
 @[simp] theorem quotientRestrictedCompletionEquivMvPolynomialQuotient_mk
     (hI : IsAdic I) (hfg : I.FG) (x : WComp k A) :
     quotientRestrictedCompletionEquivMvPolynomialQuotient hI hfg (Ideal.Quotient.mk _ x) =
@@ -653,7 +677,8 @@ noncomputable def quotientRestrictedCompletionEquivMvPolynomialQuotient
   rw [quotientRestrictedCompletionEquivMvPolynomialQuotient, quotientOneEquivOfPow_mk,
     quotientPowRestrictedCompletionEquivMvPolynomialQuotient_mk, map_restrictedCompletionReduction]
 
-/-- `quotientRestrictedCompletionEquivMvPolynomialQuotient.symm` lifts a reduced polynomial. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedCompletionEquivMvPolynomialQuotient` lifts a
+reduced polynomial. -/
 @[simp] theorem quotientRestrictedCompletionEquivMvPolynomialQuotient_symm_map_mk
     (hI : IsAdic I) (hfg : I.FG) (p : MvPolynomial (Fin k) A) :
     (quotientRestrictedCompletionEquivMvPolynomialQuotient hI hfg).symm
@@ -662,7 +687,8 @@ noncomputable def quotientRestrictedCompletionEquivMvPolynomialQuotient
   quotientOneEquivOfPow_symm_map_mk _ p
     (quotientPowRestrictedCompletionEquivMvPolynomialQuotient_symm_map_mk hI hfg 1 p)
 
-/-- `quotientRestrictedCompletionEquivMvPolynomialQuotient.symm` sends `X i` to `weightedX i`. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedCompletionEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.X i : MvPolynomial (Fin k) A)` to $`\operatorname{weightedX}(i)`. -/
 @[simp] theorem quotientRestrictedCompletionEquivMvPolynomialQuotient_symm_X (hI : IsAdic I)
     (hfg : I.FG) (i : Fin k) :
     (quotientRestrictedCompletionEquivMvPolynomialQuotient hI hfg).symm (MvPolynomial.X i) =
@@ -670,7 +696,8 @@ noncomputable def quotientRestrictedCompletionEquivMvPolynomialQuotient
   quotientOneEquivOfPow_symm_X _ i
     (quotientPowRestrictedCompletionEquivMvPolynomialQuotient_symm_X hI hfg 1 i)
 
-/-- `quotientRestrictedCompletionEquivMvPolynomialQuotient.symm` sends `C (mk I a)` to scalars. -/
+/-- {name}`AlgEquiv.symm` of {name}`quotientRestrictedCompletionEquivMvPolynomialQuotient` sends
+{lean}`(MvPolynomial.C (Ideal.Quotient.mk I a) : MvPolynomial (Fin k) (A ⧸ I))` to scalars. -/
 @[simp] theorem quotientRestrictedCompletionEquivMvPolynomialQuotient_symm_C_mk (hI : IsAdic I)
     (hfg : I.FG) (a : A) :
     (quotientRestrictedCompletionEquivMvPolynomialQuotient (k := k) hI hfg).symm
@@ -707,7 +734,7 @@ private theorem bijective_mapₐ_weightedPolynomialAlgHom (hI : IsAdic I) (hfg :
   exact (e₁.bijective.of_comp_iff qmap).mp
     ((e₂.bijective.of_comp_iff' (qmap ∘ e₁)).mp (hcomp.symm ▸ Function.bijective_id))
 
-/-- **Inverse-limit description of completed restricted power series** (EGA I, Ch. 0, §7.5.1). -/
+/-- *Inverse-limit description of completed restricted power series* (EGA I, Ch. 0, §7.5.1). -/
 noncomputable def restrictedMvPowerSeriesCompletionEquivAdicCompletion
     (hI : IsAdic I) (hfg : I.FG) :
     WComp k A ≃ₐ[A] AdicCompletion (I.map (MvPolynomial.C (σ := Fin k))) (MvPolynomial (Fin k) A) :=
@@ -719,8 +746,8 @@ noncomputable def restrictedMvPowerSeriesCompletionEquivAdicCompletion
     (AlgEquiv.ofBijective (AdicCompletion.mapₐ (weightedPolynomialAlgHom (k := k) (A := A))
       (map_weightedPolynomialAlgHom_le I)) (bijective_mapₐ_weightedPolynomialAlgHom hI hfg)).symm
 
-/-- On embedded polynomials, `restrictedMvPowerSeriesCompletionEquivAdicCompletion` is
-`algebraMap`. -/
+/-- On embedded polynomials, {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion` is
+{name}`algebraMap`. -/
 @[simp] theorem restrictedMvPowerSeriesCompletionEquivAdicCompletion_weightedPolynomialHom
     (hI : IsAdic I) (hfg : I.FG) (p : MvPolynomial (Fin k) A) :
     restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg
@@ -733,7 +760,8 @@ noncomputable def restrictedMvPowerSeriesCompletionEquivAdicCompletion
     IsAdic.completionEquivAdicCompletion_coe]
   simp [ePoly, AdicCompletion.algebraMap_apply, weightedPolynomialAlgHom]
 
-/-- `restrictedMvPowerSeriesCompletionEquivAdicCompletion` sends `weightedX i` to `X i`. -/
+/-- {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion` sends
+$`\operatorname{weightedX}(i)` to {lean}`(MvPolynomial.X i : MvPolynomial (Fin k) A)`. -/
 @[simp] theorem restrictedMvPowerSeriesCompletionEquivAdicCompletion_weightedX
     (hI : IsAdic I) (hfg : I.FG) (i : Fin k) :
     restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg
@@ -742,7 +770,8 @@ noncomputable def restrictedMvPowerSeriesCompletionEquivAdicCompletion
   simpa using restrictedMvPowerSeriesCompletionEquivAdicCompletion_weightedPolynomialHom hI hfg
     (MvPolynomial.X i)
 
-/-- `restrictedMvPowerSeriesCompletionEquivAdicCompletion.symm` embeds polynomials via `WPoly`. -/
+/-- {name}`AlgEquiv.symm` of {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion` embeds
+polynomials via {lean}`WPoly k A`. -/
 @[simp] theorem restrictedMvPowerSeriesCompletionEquivAdicCompletion_symm_algebraMap
     (hI : IsAdic I) (hfg : I.FG) (p : MvPolynomial (Fin k) A) :
     (restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg).symm
@@ -750,8 +779,8 @@ noncomputable def restrictedMvPowerSeriesCompletionEquivAdicCompletion
   rw [AlgEquiv.symm_apply_eq,
     restrictedMvPowerSeriesCompletionEquivAdicCompletion_weightedPolynomialHom]
 
-/-- `restrictedMvPowerSeriesCompletionEquivAdicCompletion` is a homeomorphism for the adic topology
-on `AdicCompletion`. -/
+/-- {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion` is a homeomorphism for the adic
+topology on {name}`AdicCompletion`. -/
 theorem isHomeomorph_restrictedMvPowerSeriesCompletionEquivAdicCompletion
     (hI : IsAdic I) (hfg : I.FG) :
     @IsHomeomorph _ _ _ ((I.map (MvPolynomial.C (σ := Fin k))).map (algebraMap _ _)).adicTopology
@@ -774,8 +803,8 @@ theorem isHomeomorph_restrictedMvPowerSeriesCompletionEquivAdicCompletion
     ⟨hAdicB.continuous_of_map_le_radical hAdicC (hfg.map _) (he.le.trans Ideal.le_radical),
      hAdicC.continuous_of_map_le_radical hAdicB (hfg.map _) (hesymm.le.trans Ideal.le_radical)⟩
 
-/-- Under `restrictedMvPowerSeriesCompletionEquivAdicCompletion`, `evalₐ _ m` computes completed
-polynomial reduction modulo `I ^ m`. -/
+/-- Under {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion`,
+{name}`AdicCompletion.evalₐ` at level $`m` computes completed polynomial reduction modulo $`I^m`. -/
 theorem evalₐ_restrictedMvPowerSeriesCompletionEquivAdicCompletion
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) (x : WComp k A) :
     AdicCompletion.evalₐ _ m (restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg x) =
@@ -818,8 +847,8 @@ section Completion
 
 variable [CompleteSpace (WSub k A)] [T0Space (WSub k A)] {J : Ideal A}
 
-/-- When `WSub k A` is complete and separated, completed reduction agrees with uncompleted reduction
-through `restrictedMvPowerSeriesCompletionEquiv`. -/
+/-- When {lean}`WSub k A` is complete and separated, completed reduction agrees with uncompleted
+reduction through {name}`restrictedMvPowerSeriesCompletionEquiv`. -/
 theorem restrictedCompletionReduction_eq_restrictedReduction
     (hJ : IsOpen (J : Set A)) (x : WComp k A) :
     restrictedCompletionReduction J hJ x =
@@ -829,8 +858,8 @@ theorem restrictedCompletionReduction_eq_restrictedReduction
 
 end Completion
 
-/-- Over an `I`-adically separated ring carrying the `I`-adic topology, a restricted power series is
-uniquely determined by its polynomial reductions modulo `I ^ (m + 1)`. -/
+/-- Over an {lean}`I`-adically separated ring carrying the {lean}`I`-adic topology, a restricted
+power series is uniquely determined by its polynomial reductions modulo $`I^{m + 1}`. -/
 theorem restrictedReduction_pow_succ_injective (hI : IsAdic I) [IsHausdorff I A] :
     Function.Injective (fun (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A))
         isWeightFamily_one_weight) (m : ℕ) ↦
@@ -843,10 +872,10 @@ theorem restrictedReduction_pow_succ_injective (hI : IsAdic I) [IsHausdorff I A]
     simpa only [Ideal.coeff_restrictedReduction] using
       congrArg (fun p : MvPolynomial (Fin k) _ ↦ p.coeff ν) (congrFun hfg m)
 
-/-- **Inverse-limit characterisation of adic restricted power series** (EGA I, Ch. 0, §7.5.1):
-over an `I`-adically complete ring carrying the `I`-adic topology (without `I.FG`), every
-compatible sequence in `(A ⧸ I ^ (m + 1))[X₁, …, Xₖ]` is the reduction sequence of a unique
-series in `A⟨X₁, …, Xₖ⟩`. -/
+/-- *Inverse-limit characterisation of adic restricted power series* (EGA I, Ch. 0, §7.5.1): over an
+{lean}`I`-adically complete ring carrying the {lean}`I`-adic topology (without {lean}`I.FG`), every
+compatible sequence in $`(A / I^{m + 1})[X_1, \ldots, X_k]` is the reduction sequence of a unique
+series in $`A\langle X_1, \ldots, X_k\rangle`. -/
 theorem existsUnique_restrictedReduction_pow_succ_eq (hI : IsAdic I) [IsAdicComplete I A]
     (p : ∀ m : ℕ, MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hp : ∀ m : ℕ, MvPolynomial.map
@@ -884,8 +913,9 @@ theorem existsUnique_restrictedReduction_pow_succ_eq (hI : IsAdic I) [IsAdicComp
   exact ⟨f₀, hf₀, fun g hg ↦ restrictedReduction_pow_succ_injective hI <|
     funext fun m ↦ (hg m).trans (hf₀ m).symm⟩
 
-/-- **Universal property of adic restricted power series as the inverse limit of polynomial
-reductions**, over an `I`-adically complete ring with the `I`-adic topology (without `I.FG`). -/
+/-- *Universal property of adic restricted power series as the inverse limit of polynomial
+reductions*, over an {lean}`I`-adically complete ring with the {lean}`I`-adic topology (without
+{lean}`I.FG`). -/
 noncomputable def liftRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S] (hI : IsAdic I)
     [IsAdicComplete I A] (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hφ : ∀ m : ℕ, (MvPolynomial.map
@@ -907,7 +937,8 @@ noncomputable def liftRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S
       map_add' := fun _ _ ↦
         restrictedReduction_pow_succ_injective hI <| funext fun m ↦ by simp [hlift] }
 
-/-- Reducing `liftRestrictedReductionPowSucc hI φ hφ s` modulo `I ^ (m + 1)` recovers `φ m s`. -/
+/-- Reducing {lean}`liftRestrictedReductionPowSucc hI φ hφ s` modulo $`I^{m + 1}` recovers
+{lean}`φ m s`. -/
 @[simp]
 theorem restrictedReduction_pow_succ_liftRestrictedReductionPowSucc {S : Type*}
     [NonAssocSemiring S] (hI : IsAdic I) [IsAdicComplete I A]
@@ -920,7 +951,7 @@ theorem restrictedReduction_pow_succ_liftRestrictedReductionPowSucc {S : Type*}
   (existsUnique_restrictedReduction_pow_succ_eq hI (fun n ↦ φ n s)
     fun n ↦ RingHom.congr_fun (hφ n) s).choose_spec.1 m
 
-/-- Uniqueness of `liftRestrictedReductionPowSucc`. -/
+/-- Uniqueness of {name}`liftRestrictedReductionPowSucc`. -/
 theorem eq_liftRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S] (hI : IsAdic I)
     [IsAdicComplete I A] (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hφ : ∀ m : ℕ, (MvPolynomial.map
@@ -932,9 +963,9 @@ theorem eq_liftRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S] (hI :
     (RingHom.congr_fun (hψ m) s).trans
       (restrictedReduction_pow_succ_liftRestrictedReductionPowSucc hI φ hφ m s).symm
 
-/-- On the completed restricted-series algebra for a finitely generated ideal of definition `I`
-(with `A` not assumed complete or Hausdorff), elements are uniquely determined by their reductions
-modulo `I ^ (m + 1)`. -/
+/-- On the completed restricted-series algebra for a finitely generated ideal of definition
+{lean}`I` (with {lean}`A` not assumed complete or Hausdorff), elements are uniquely determined by
+their reductions modulo $`I^{m + 1}`. -/
 theorem restrictedCompletionReduction_pow_succ_injective (hI : IsAdic I) (hfg : I.FG) :
     Function.Injective (fun (x : restrictedMvPowerSeriesCompletion k A) (m : ℕ) ↦
       restrictedCompletionReduction (I ^ (m + 1)) (hI.isOpen_pow (m + 1)) x) := fun _ _ hxy ↦ by
@@ -970,9 +1001,9 @@ private theorem factorPow_quotientPowRestrictedCompletionEquiv_symm (hI : IsAdic
       (Ideal.pow_le_pow_right m.succ.le_succ) x]
   exact congrArg _ (by simpa [e₂] using congrArg e₂ hx)
 
-/-- **Universal property of `restrictedMvPowerSeriesCompletion` as the inverse limit of polynomial
-reductions**, for a finitely generated ideal of definition `I` (with no completeness or
-Hausdorffness assumption on `A`). -/
+/-- *Universal property of {name}`restrictedMvPowerSeriesCompletion` as the inverse limit of
+polynomial reductions*, for a finitely generated ideal of definition {lean}`I` (with no completeness
+or Hausdorffness assumption on {lean}`A`). -/
 noncomputable def liftRestrictedCompletionReductionPowSucc {S : Type*} [NonAssocSemiring S]
     (hI : IsAdic I) (hfg : I.FG) (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hφ : ∀ m : ℕ, (MvPolynomial.map
@@ -987,8 +1018,8 @@ noncomputable def liftRestrictedCompletionReductionPowSucc {S : Type*} [NonAssoc
     (fun {m} ↦ RingHom.ext fun s ↦ factorPow_quotientPowRestrictedCompletionEquiv_symm hI hfg
       (fun n ↦ φ n s) (fun n ↦ RingHom.congr_fun (hφ n) s) m)
 
-/-- Reducing `liftRestrictedCompletionReductionPowSucc hI hfg φ hφ s` modulo `I ^ (m + 1)` gives
-`φ m s`. -/
+/-- Reducing {lean}`liftRestrictedCompletionReductionPowSucc hI hfg φ hφ s` modulo $`I^{m + 1}`
+gives {lean}`φ m s`. -/
 @[simp]
 theorem restrictedCompletionReduction_pow_succ_liftRestrictedCompletionReductionPowSucc
     {S : Type*} [NonAssocSemiring S] (hI : IsAdic I) (hfg : I.FG)
@@ -1011,7 +1042,7 @@ theorem restrictedCompletionReduction_pow_succ_liftRestrictedCompletionReduction
         (fun n ↦ φ n t) (fun n ↦ RingHom.congr_fun (hφ n) t) m) s
   simpa [e] using congrArg e hmk
 
-/-- Uniqueness of `liftRestrictedCompletionReductionPowSucc`. -/
+/-- Uniqueness of {name}`liftRestrictedCompletionReductionPowSucc`. -/
 theorem eq_liftRestrictedCompletionReductionPowSucc {S : Type*} [NonAssocSemiring S]
     (hI : IsAdic I) (hfg : I.FG) (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hφ : ∀ m : ℕ, (MvPolynomial.map
@@ -1025,9 +1056,9 @@ theorem eq_liftRestrictedCompletionReductionPowSucc {S : Type*} [NonAssocSemirin
       (restrictedCompletionReduction_pow_succ_liftRestrictedCompletionReductionPowSucc hI hfg φ hφ
         m s).symm
 
-/-- **Inverse-limit characterisation of `restrictedMvPowerSeriesCompletion`** (EGA I, Ch. 0,
-§7.5.1), for any finitely generated ideal of definition `I` (with `A` not assumed complete or
-Hausdorff). -/
+/-- *Inverse-limit characterisation of {name}`restrictedMvPowerSeriesCompletion`* (EGA I, Ch. 0,
+§7.5.1), for any finitely generated ideal of definition {lean}`I` (with {lean}`A` not assumed
+complete or Hausdorff). -/
 theorem existsUnique_restrictedCompletionReduction_pow_succ_eq (hI : IsAdic I) (hfg : I.FG)
     (p : ∀ m : ℕ, MvPolynomial (Fin k) (A ⧸ I ^ (m + 1)))
     (hp : ∀ m : ℕ, MvPolynomial.map

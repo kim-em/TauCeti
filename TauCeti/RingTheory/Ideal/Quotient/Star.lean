@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.StarAlgHom
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Star on ideal quotients
 
@@ -107,8 +109,8 @@ theorem quotientMapₐ_star (f : A →ₐ[R] B) (hIJ : I ≤ J.comap f)
   exact quotientMap_star I J (f : A →+* B) hIJ
     (by simpa only [AlgHom.coe_toRingHom] using hf) x
 
-/-- The star-algebra equivalence `(A ⧸ I) ≃⋆ₐ[R] B ⧸ J` induced by `f : A ≃⋆ₐ[R] B` when
-`J = I.map f`. -/
+/-- The star-algebra equivalence {lean}`(A ⧸ I) ≃⋆ₐ[R] B ⧸ J` induced by {lean}`f : A ≃⋆ₐ[R] B` when
+{lean}`J = I.map f`. -/
 def quotientEquivStarAlg (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)) :
     (A ⧸ I) ≃⋆ₐ[R] B ⧸ J :=
   StarAlgEquiv.ofAlgEquiv (quotientEquivAlg I J f.toAlgEquiv hIJ) fun x ↦ by
@@ -119,24 +121,27 @@ def quotientEquivStarAlg (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)
       _ = Ideal.Quotient.mk J (star (f a)) := by rw [map_star]
       _ = star (quotientEquivAlg I J f.toAlgEquiv hIJ (Ideal.Quotient.mk I a)) := rfl
 
-/-- `quotientEquivStarAlg` acts on a quotient class by applying `f` to any representative. -/
+/-- {name}`quotientEquivStarAlg` acts on a quotient class by applying {lean}`f` to any
+representative. -/
 @[simp]
 theorem quotientEquivStarAlg_mk (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)) (a : A) :
     quotientEquivStarAlg I J f hIJ (Ideal.Quotient.mk I a) = Ideal.Quotient.mk J (f a) :=
   (rfl)
 
-/-- Forgetting the star structure on `quotientEquivStarAlg` recovers `quotientEquivAlg`. -/
+/-- Forgetting the star structure on {name}`quotientEquivStarAlg` recovers {name}`quotientEquivAlg`.
+-/
 @[simp]
 theorem toAlgEquiv_quotientEquivStarAlg (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)) :
     (quotientEquivStarAlg I J f hIJ).toAlgEquiv = quotientEquivAlg I J f.toAlgEquiv hIJ :=
   (rfl)
 
-/-- Evaluation of `quotientEquivStarAlg` agrees with `quotientEquivAlg`. -/
+/-- Evaluation of {name}`quotientEquivStarAlg` agrees with {name}`quotientEquivAlg`. -/
 theorem quotientEquivStarAlg_apply (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)) (x : A ⧸ I) :
     quotientEquivStarAlg I J f hIJ x = quotientEquivAlg I J f.toAlgEquiv hIJ x :=
   (rfl)
 
-/-- The inverse of `quotientEquivStarAlg` is `quotientEquivStarAlg` for `f.symm`. -/
+/-- The inverse of {name}`quotientEquivStarAlg` is {name}`quotientEquivStarAlg` for {lean}`f.symm`.
+-/
 @[simp]
 theorem quotientEquivStarAlg_symm (f : A ≃⋆ₐ[R] B) (hIJ : J = I.map (f : A →+* B)) :
     (quotientEquivStarAlg I J f hIJ).symm = quotientEquivStarAlg J I f.symm

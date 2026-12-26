@@ -10,6 +10,8 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+set_option doc.verso true
+
 /-!
 # Infinite residue fields of complete Tate rings
 
@@ -23,8 +25,8 @@ infinite residue fields used when choosing primitive elements in finite étale f
 
 ## References
 
-* D. Hansen and K. S. Kedlaya, *Sheafiness criteria for Huber rings*, §4, proof of Corollary 4.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.38 (the geometric series).
+* D. Hansen and K. S. Kedlaya, _Sheafiness criteria for Huber rings_, §4, proof of Corollary 4.7.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition 5.38 (the geometric series).
 -/
 
 public section

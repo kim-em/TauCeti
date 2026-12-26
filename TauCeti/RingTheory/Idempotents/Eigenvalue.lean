@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.Ring.Idempotent
 public import TauCeti.Algebra.Ring.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of sums of commuting idempotents
@@ -20,13 +23,13 @@ requiring finite-dimensionality or a simultaneous eigenspace decomposition.
 
 ## Main results
 
-* `Finset.exists_eq_natCast_of_sum_smul_eq_smul`: an eigenvalue of a finite sum of
+* {forward}`Finset.exists_eq_natCast_of_sum_smul_eq_smul`: an eigenvalue of a finite sum of
   commuting idempotents is a bounded natural-number cast.
-* `Finset.sum_smul_eq_card_nsmul_iff`: in an additively torsion-free group, that sum acts on a
-  vector by the number of idempotents exactly when every idempotent in the family fixes the
+* {forward}`Finset.sum_smul_eq_card_nsmul_iff`: in an additively torsion-free group, that sum acts
+  on a vector by the number of idempotents exactly when every idempotent in the family fixes the
   vector.
-* `Finset.sum_smul_eq_card_smul_iff`: the same, with the number cast into a characteristic-zero
-  domain `K` acting on the module.
+* {forward}`Finset.sum_smul_eq_card_smul_iff`: the same, with the number cast into a
+  characteristic-zero domain $`K` acting on the module.
 -/
 
 public section
@@ -40,8 +43,8 @@ variable {K A M ι : Type*} [Ring K] [IsDomain K] [Semiring A]
 /-- If a finite sum of pairwise commuting idempotents scales a nonzero vector, its eigenvalue is
 the cast of a natural number bounded by the number of idempotents.
 
-No finite-dimensionality or splitting hypothesis is needed. Torsion-freeness over the domain `K`
-is exactly what makes a scalar determined by its action on the nonzero vector. -/
+No finite-dimensionality or splitting hypothesis is needed. Torsion-freeness over the domain
+{lean}`K` is exactly what makes a scalar determined by its action on the nonzero vector. -/
 theorem exists_eq_natCast_of_sum_smul_eq_smul
     (s : Finset ι) (p : ι → A)
     (hp : ∀ i ∈ s, IsIdempotentElem (p i))

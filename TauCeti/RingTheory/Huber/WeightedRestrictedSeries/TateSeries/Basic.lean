@@ -14,49 +14,64 @@ import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.GaussValuation
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.NonUnit
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricted power-series rings `A⟨T₁, …, T_N⟩` and coefficient plus subrings
+# Restricted power-series rings $`A\langle T_1, \ldots, T_N\rangle` and coefficient plus subrings
 
-Over a nonarchimedean commutative ring `A`, `TauCeti.Huber.tateSeries N A` is the ring of
-restricted power series in `N` variables — the specialization of
-`TauCeti.Huber.weightedRestrictedSubring` to the trivial weight family `Tᵢ = {1}`, with coordinate
-variables `TauCeti.Huber.tateSeries.X` and coefficientwise subring
-`TauCeti.Huber.tateSeriesPlus N A Aplus`, carrying termwise formal partial derivatives
-`TauCeti.Huber.tateSeries.pderiv` and formal Jacobian determinants
-`TauCeti.Huber.tateSeries.jacobian`.
+Over a nonarchimedean commutative ring $`A`, {forward}`TauCeti.Huber.tateSeries` of $`N` and $`A` is
+the ring of restricted power series in $`N` variables — the specialization of
+{name}`TauCeti.Huber.weightedRestrictedSubring` to the trivial weight family $`T_i = \{1\}`, with
+coordinate variables {forward}`TauCeti.Huber.tateSeries.X` and coefficientwise subring
+$`\operatorname{tateSeriesPlus}(N, A, \mathit{Aplus})`, carrying termwise formal partial derivatives
+{forward}`TauCeti.Huber.tateSeries.pderiv` and formal Jacobian determinants
+{forward}`TauCeti.Huber.tateSeries.jacobian`.
 
-For a Huber pair `S = (A, A⁺)`, `TauCeti.Huber.tateSeriesPair N A S` is the uncompleted unit-weight
-Huber pair `S.weighted isWeightFamily_one_weight`, whose plus ring equals
-`tateSeriesPlus N A S.plus` (`TauCeti.Huber.Pair.weighted_plus_one_weight`).
+For a Huber pair $`S = (A, A^+)`, {forward}`TauCeti.Huber.tateSeriesPair` of $`N`, $`A` and $`S` is
+the uncompleted unit-weight Huber pair {name}`TauCeti.Huber.Pair.weighted` of $`S` at
+{name}`TauCeti.Huber.isWeightFamily_one_weight`, whose plus ring equals
+{forward}`TauCeti.Huber.tateSeriesPlus` of $`N`, $`A` and the plus ring
+{name}`TauCeti.Huber.Pair.plus` of $`S` ({name}`TauCeti.Huber.Pair.weighted_plus_one_weight`).
 
 ## Main definitions
 
-* `TauCeti.Huber.tateSeries` and `TauCeti.Huber.tateSeries.X`: `A⟨T₁, …, T_N⟩` and coordinate `Tᵢ`.
-* `TauCeti.Huber.tateSeries.pderiv`: formal partial derivative `∂/∂Tⱼ` on `tateSeries N A`.
-* `TauCeti.Huber.tateSeries.jacobianMatrix` and `TauCeti.Huber.tateSeries.jacobian`: the formal
-  `N × N` Jacobian matrix `(∂Fᵢ/∂Tⱼ)` and its determinant in `tateSeries N A`.
-* `TauCeti.Huber.tateSeries.renameAlgHom`, `TauCeti.Huber.tateSeries.castSuccAlgHom`, and
-  `TauCeti.Huber.tateSeries.mapRingHom`: variable renaming, `N ↪ N + 1` inclusion, and base change.
-* `TauCeti.Huber.tateSeriesPlus` and `TauCeti.Huber.tateSeriesPair`: the coefficientwise subring
-  `A⁺⟨T₁, …, T_N⟩` and Huber pair `(A⟨T⟩, A⁺⟨T⟩)`.
+* {forward}`TauCeti.Huber.tateSeries` and {forward}`TauCeti.Huber.tateSeries.X`:
+  $`A\langle T_1, \ldots, T_N\rangle` and coordinate $`T_i`.
+* {forward}`TauCeti.Huber.tateSeries.pderiv`: formal partial derivative $`\partial/\partial T_j` on
+  $`A\langle T_1, \ldots, T_N\rangle`.
+* {forward}`TauCeti.Huber.tateSeries.jacobianMatrix` and
+  {forward}`TauCeti.Huber.tateSeries.jacobian`: the formal $`N \times N` Jacobian matrix
+  $`(\partial F_i/\partial T_j)` and its determinant in $`A\langle T_1, \ldots, T_N\rangle`.
+* {forward}`TauCeti.Huber.tateSeries.renameAlgHom`,
+  {forward}`TauCeti.Huber.tateSeries.castSuccAlgHom`, and
+  {forward}`TauCeti.Huber.tateSeries.mapRingHom`: variable renaming, $`N \hookrightarrow N + 1`
+  inclusion, and base change.
+* {forward}`TauCeti.Huber.tateSeriesPlus` and {forward}`TauCeti.Huber.tateSeriesPair`: the
+  coefficientwise subring $`A^+\langle T_1, \ldots, T_N\rangle` and Huber pair
+  $`(A\langle T\rangle, A^+\langle T\rangle)`.
 
 ## Main results
 
-* `TauCeti.Huber.mem_tateSeriesPlus_iff`: `f ∈ tateSeriesPlus N A Aplus` iff every coefficient of
-  `f` lies in `Aplus`.
-* `TauCeti.Huber.tateSeries.pderiv_mem_tateSeriesPlus` and
-  `TauCeti.Huber.tateSeries.jacobian_mem_tateSeriesPlus`: `∂/∂Tⱼ` and formal Jacobians preserve
-  `tateSeriesPlus`.
-* `TauCeti.Huber.exists_pow_smul_mem_tateSeriesPlus`: rescaling into an open subring by `ϖ ^ m`.
-* `TauCeti.Huber.tateSeriesPlus_map_le_of_continuous`: preservation of `tateSeriesPlus` under
-  continuous ring homomorphisms.
+* {forward}`TauCeti.Huber.mem_tateSeriesPlus_iff`:
+  $`f \in \operatorname{tateSeriesPlus}(N, A, \mathit{Aplus})` iff every coefficient of $`f` lies in
+  $`\mathit{Aplus}`.
+* {forward}`TauCeti.Huber.tateSeries.pderiv_mem_tateSeriesPlus` and
+  {forward}`TauCeti.Huber.tateSeries.jacobian_mem_tateSeriesPlus`: $`\partial/\partial T_j` and
+  formal Jacobians preserve {forward (full := TauCeti.Huber.tateSeriesPlus)}`tateSeriesPlus`.
+* {forward}`TauCeti.Huber.exists_pow_smul_mem_tateSeriesPlus`: rescaling into an open subring by
+  $`\varpi^m`.
+* {forward}`TauCeti.Huber.tateSeriesPlus_map_le_of_continuous`: preservation of
+  {forward (full := TauCeti.Huber.tateSeriesPlus)}`tateSeriesPlus` under continuous ring
+  homomorphisms.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Example 5.54, Proposition 5.49, and Example 7.57.
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, Vieweg (1996), §1.7.
-* P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343v3, §6 and §24.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Example 5.54, Proposition 5.49, and Example
+  7.57.
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, Vieweg (1996), §1.7.
+* P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343v3, §6 and §24.
 -/
 
 public section
@@ -69,20 +84,20 @@ section Nonarchimedean
 
 variable (N : ℕ) (A : Type*) [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- **The ring `A⟨T₁, …, T_N⟩` of restricted power series**, defined as
-`TauCeti.Huber.weightedRestrictedSubring` at the trivial weight family `Tᵢ = {1}`. Over a complete
-Hausdorff base `A` it is canonically isomorphic to the completed Tate algebra
-`TauCeti.Huber.restrictedMvPowerSeriesCompletion N A`, while as a subring of
-`MvPowerSeries (Fin N) A` it carries termwise formal partial derivatives. -/
+/-- *The ring $`A\langle T_1, \ldots, T_N\rangle` of restricted power series*, defined as
+{name}`TauCeti.Huber.weightedRestrictedSubring` at the trivial weight family $`T_i = \{1\}`. Over a
+complete Hausdorff base {lean}`A` it is canonically isomorphic to the completed Tate algebra
+{lean}`TauCeti.Huber.restrictedMvPowerSeriesCompletion N A`, while as a subring of
+{lean}`MvPowerSeries (Fin N) A` it carries termwise formal partial derivatives. -/
 abbrev tateSeries : Type _ :=
   weightedRestrictedSubring (fun _ : Fin N ↦ ({1} : Set A)) isWeightFamily_one_weight
 
-/-- **The `i`-th coordinate variable `Tᵢ ∈ A⟨T₁, …, T_N⟩`.** -/
+/-- *The {lean}`i`-th coordinate variable $`T_i \in A\langle T_1, \ldots, T_N\rangle`.* -/
 noncomputable def tateSeries.X (i : Fin N) : tateSeries N A :=
   weightedX (fun _ : Fin N ↦ ({1} : Set A)) isWeightFamily_one_weight i
 
-/-- **The subring `A⁺⟨T₁, …, T_N⟩` of restricted power series whose coefficients all lie in
-`Aplus`.** -/
+/-- *The subring $`A^+\langle T_1, \ldots, T_N\rangle` of restricted power series whose coefficients
+all lie in {lean}`Aplus`.* -/
 abbrev tateSeriesPlus (Aplus : Subring A) : Subring (tateSeries N A) :=
   weightedSubring (fun _ : Fin N ↦ ({1} : Set A)) isWeightFamily_one_weight Aplus
 
@@ -97,7 +112,8 @@ theorem tateSeries.coe_X (i : Fin N) :
     (tateSeries.X N A i : MvPowerSeries (Fin N) A) = MvPowerSeries.X i := by
   rw [tateSeries.X_eq_weightedX, coe_weightedX]
 
-/-- Transporting a coordinate variable `tateSeries.X n A (Fin.cast h.symm j)` along `h : n = m`.
+/-- Transporting a coordinate variable {lean}`tateSeries.X n A (Fin.cast h.symm j)` along
+$`h : n = m`.
 -/
 theorem tateSeries.X_cast {n m : ℕ} (h : n = m) (j : Fin m) :
     tateSeries.X n A (Fin.cast h.symm j) =
@@ -108,18 +124,20 @@ theorem tateSeries.coe_algebraMap (a : A) :
     (algebraMap A (tateSeries N A) a : MvPowerSeries (Fin N) A) = MvPowerSeries.C a := by
   rw [algebraMap_weightedRestrictedSubring, coe_weightedC]
 
-/-- A pseudouniformiser of `A` remains a pseudouniformiser in `tateSeries N A` via `algebraMap`. -/
+/-- A pseudouniformiser of {lean}`A` remains a pseudouniformiser in {lean}`tateSeries N A` via
+{name}`algebraMap`. -/
 theorem tateSeries.isPseudoUniformizer_algebraMap {ϖ : A} (hϖ : IsPseudoUniformizer ϖ) :
     IsPseudoUniformizer (algebraMap A (tateSeries N A) ϖ) := by
   rw [algebraMap_weightedRestrictedSubring]
   exact hϖ.map (continuous_weightedC isWeightFamily_one_weight)
 
-/-- Over a nonzero base ring, no coordinate variable `Tᵢ` is a unit of `A⟨T₁, …, T_N⟩`. -/
+/-- Over a nonzero base ring, no coordinate variable $`T_i` is a unit of
+$`A\langle T_1, \ldots, T_N\rangle`. -/
 theorem tateSeries.not_isUnit_X [Nontrivial A] (i : Fin N) :
     ¬IsUnit (tateSeries.X N A i) :=
   not_isUnit_weightedX i
 
-/-- **Formal partial derivative `∂/∂Tⱼ` on `tateSeries N A`.** -/
+/-- *Formal partial derivative $`\partial/\partial T_j` on {lean}`tateSeries N A`.* -/
 noncomputable def tateSeries.pderiv (j : Fin N) :
     tateSeries N A →ₗ[A] tateSeries N A where
   toFun f := ⟨MvPowerSeries.pderiv j (f : MvPowerSeries (Fin N) A),
@@ -178,8 +196,8 @@ theorem tateSeries.pderiv_X_of_ne {j i : Fin N} (h : i ≠ j) :
     tateSeries.pderiv j (tateSeries.X N A i) = 0 := by
   rw [tateSeries.pderiv_X, Pi.single_eq_of_ne h.symm]
 
-/-- **Coefficientwise characterization of `tateSeriesPlus`:** a restricted series lies in
-`tateSeriesPlus N A Aplus` if and only if all of its coefficients belong to `Aplus`. -/
+/-- *Coefficientwise characterization of {name}`tateSeriesPlus`:* a restricted series lies in
+{lean}`tateSeriesPlus N A Aplus` if and only if all of its coefficients belong to {lean}`Aplus`. -/
 theorem mem_tateSeriesPlus_iff {Aplus : Subring A} {f : tateSeries N A} :
     f ∈ tateSeriesPlus N A Aplus ↔
       ∀ ν, MvPowerSeries.coeff ν (f : MvPowerSeries (Fin N) A) ∈ Aplus := by
@@ -199,7 +217,7 @@ theorem tateSeries.X_mem_tateSeriesPlus (Aplus : Subring A) (i : Fin N) :
     weightedC_mul_weightedX_mem_weightedSubring (T := fun _ : Fin N ↦ ({1} : Set A))
       (hT := isWeightFamily_one_weight) (R := Aplus) (i := i) (Set.mem_singleton (1 : A))
 
-/-- Formal partial differentiation preserves `tateSeriesPlus`. -/
+/-- Formal partial differentiation preserves {name}`tateSeriesPlus`. -/
 theorem tateSeries.pderiv_mem_tateSeriesPlus {Aplus : Subring A} {f : tateSeries N A}
     (hf : f ∈ tateSeriesPlus N A Aplus) (j : Fin N) :
     tateSeries.pderiv j f ∈ tateSeriesPlus N A Aplus := by
@@ -208,7 +226,8 @@ theorem tateSeries.pderiv_mem_tateSeriesPlus {Aplus : Subring A} {f : tateSeries
 
 section Jacobian
 
-/-- **The formal Jacobian matrix `(∂Fᵢ/∂Tⱼ)` of an `N`-tuple of restricted series.** -/
+/-- *The formal Jacobian matrix $`(\partial F_i/\partial T_j)` of an {lean}`N`-tuple of restricted
+series.* -/
 noncomputable def tateSeries.jacobianMatrix (F : Fin N → tateSeries N A) :
     Matrix (Fin N) (Fin N) (tateSeries N A) :=
   Matrix.of fun i j ↦ tateSeries.pderiv j (F i)
@@ -218,7 +237,8 @@ theorem tateSeries.jacobianMatrix_apply (F : Fin N → tateSeries N A) (i j : Fi
     tateSeries.jacobianMatrix F i j = tateSeries.pderiv j (F i) :=
   (rfl)
 
-/-- **The formal Jacobian determinant `det(∂Fᵢ/∂Tⱼ) ∈ A⟨T₁, …, T_N⟩`.** -/
+/-- *The formal Jacobian determinant
+$`\det(\partial F_i/\partial T_j) \in A\langle T_1, \ldots, T_N\rangle`.* -/
 noncomputable def tateSeries.jacobian (F : Fin N → tateSeries N A) : tateSeries N A :=
   (tateSeries.jacobianMatrix F).det
 
@@ -226,8 +246,9 @@ theorem tateSeries.jacobian_def (F : Fin N → tateSeries N A) :
     tateSeries.jacobian F = (tateSeries.jacobianMatrix F).det :=
   (rfl)
 
-/-- Coercing `tateSeries.jacobian F` to `MvPowerSeries (Fin N) A` computes the determinant of the
-power-series Jacobian matrix `(MvPowerSeries.pderiv j (F i))`. -/
+/-- Coercing {lean}`tateSeries.jacobian F` to {lean}`MvPowerSeries (Fin N) A` computes the
+determinant of the power-series Jacobian matrix
+{lean}`Matrix.of fun i j ↦ MvPowerSeries.pderiv j (F i : MvPowerSeries (Fin N) A)`. -/
 @[simp]
 theorem tateSeries.coe_jacobian (F : Fin N → tateSeries N A) :
     (tateSeries.jacobian F : MvPowerSeries (Fin N) A) =
@@ -235,7 +256,8 @@ theorem tateSeries.coe_jacobian (F : Fin N → tateSeries N A) :
   rw [tateSeries.jacobian_def, ← Subring.subtype_apply, RingHom.map_det, RingHom.mapMatrix_apply]
   congr 1
 
-/-- If each equation `F i` has coefficients in `Aplus`, then so does `tateSeries.jacobian F`. -/
+/-- If each equation $`F(i)` has coefficients in {lean}`Aplus`, then so does
+{lean}`tateSeries.jacobian F`. -/
 theorem tateSeries.jacobian_mem_tateSeriesPlus {Aplus : Subring A} {F : Fin N → tateSeries N A}
     (hF : ∀ i, F i ∈ tateSeriesPlus N A Aplus) :
     tateSeries.jacobian F ∈ tateSeriesPlus N A Aplus := by
@@ -260,7 +282,8 @@ theorem tateSeries.jacobian_fin_one (F : Fin 1 → tateSeries 1 A) :
 
 end Jacobian
 
-/-- **Variable renaming `A⟨T₁, …, T_N⟩ →ₐ[A] A⟨T₁, …, T_M⟩` along an embedding `Fin N ↪ Fin M`.** -/
+/-- *Variable renaming an $`A`-algebra homomorphism from $`A\langle T_1, \ldots, T_N\rangle` to
+$`A\langle T_1, \ldots, T_M\rangle` along an embedding {lean}`Fin N ↪ Fin M`.* -/
 noncomputable def tateSeries.renameAlgHom {M : ℕ} (e : Fin N ↪ Fin M) :
     tateSeries N A →ₐ[A] tateSeries M A :=
   weightedRenameAlgHom e isWeightFamily_one_weight isWeightFamily_one_weight fun _ ↦ subset_rfl
@@ -271,7 +294,7 @@ theorem tateSeries.coe_renameAlgHom {M : ℕ} (e : Fin N ↪ Fin M) (f : tateSer
       MvPowerSeries.rename e (f : MvPowerSeries (Fin N) A) := by
   rw [tateSeries.renameAlgHom, weightedRenameAlgHom_apply, coe_weightedRename]
 
-/-- `tateSeries.renameAlgHom e` is continuous. -/
+/-- {lean}`tateSeries.renameAlgHom (A := A) e` is continuous. -/
 theorem tateSeries.continuous_renameAlgHom {M : ℕ} (e : Fin N ↪ Fin M) :
     Continuous (tateSeries.renameAlgHom (A := A) e) := by
   have h : (tateSeries.renameAlgHom (A := A) e : tateSeries N A → tateSeries M A) =
@@ -288,7 +311,7 @@ theorem tateSeries.renameAlgHom_X {M : ℕ} (e : Fin N ↪ Fin M) (i : Fin N) :
     (S := fun _ : Fin M ↦ ({1} : Set A)) (hT := isWeightFamily_one_weight)
     (hS := isWeightFamily_one_weight) e (fun _ ↦ subset_rfl) i
 
-/-- **The identity law:** renaming along `Function.Embedding.refl` is the identity algebra
+/-- *The identity law:* renaming along {name}`Function.Embedding.refl` is the identity algebra
 homomorphism. -/
 @[simp]
 theorem tateSeries.renameAlgHom_id :
@@ -298,7 +321,7 @@ theorem tateSeries.renameAlgHom_id :
     rw [AlgHom.id_apply, tateSeries.renameAlgHom, weightedRenameAlgHom_apply]
     exact RingHom.congr_fun (weightedRename_id isWeightFamily_one_weight) f
 
-/-- **The composition law:** composing two variable renamings equals renaming along the composite
+/-- *The composition law:* composing two variable renamings equals renaming along the composite
 embedding. -/
 @[simp]
 theorem tateSeries.renameAlgHom_comp {M K : ℕ} (e₁ : Fin N ↪ Fin M) (e₂ : Fin M ↪ Fin K) :
@@ -310,7 +333,7 @@ theorem tateSeries.renameAlgHom_comp {M K : ℕ} (e₁ : Fin N ↪ Fin M) (e₂ 
       isWeightFamily_one_weight isWeightFamily_one_weight (fun _ ↦ subset_rfl)
       (fun _ ↦ subset_rfl)) f).symm
 
-/-- Variable renaming along `e : Fin N ↪ Fin M` preserves `tateSeriesPlus`. -/
+/-- Variable renaming along {lean}`e : Fin N ↪ Fin M` preserves {name}`tateSeriesPlus`. -/
 theorem tateSeries.renameAlgHom_mem_tateSeriesPlus {M : ℕ} (e : Fin N ↪ Fin M)
     {Aplus : Subring A} {f : tateSeries N A} (hf : f ∈ tateSeriesPlus N A Aplus) :
     tateSeries.renameAlgHom e f ∈ tateSeriesPlus M A Aplus := by
@@ -325,7 +348,8 @@ theorem tateSeries.renameAlgHom_mem_tateSeriesPlus {M : ℕ} (e : Fin N ↪ Fin 
   · rw [MvPowerSeries.coeff_rename_eq_zero e _ hdom]
     exact Aplus.zero_mem
 
-/-- Partial differentiation at an embedded variable commutes with `tateSeries.renameAlgHom`. -/
+/-- Partial differentiation at an embedded variable commutes with {name}`tateSeries.renameAlgHom`.
+-/
 @[simp]
 theorem tateSeries.pderiv_renameAlgHom_apply {M : ℕ} (e : Fin N ↪ Fin M) (j : Fin N)
     (f : tateSeries N A) :
@@ -340,8 +364,8 @@ theorem tateSeries.pderiv_renameAlgHom_apply {M : ℕ} (e : Fin N ↪ Fin M) (j 
     simp [Function.comp_apply, MvPowerSeries.pderiv_X_of_ne (e.injective.ne hij)]
   · exact fun hj ↦ absurd (Finset.mem_univ j) hj
 
-/-- Partial differentiation at a variable outside `Set.range e` annihilates
-`tateSeries.renameAlgHom e f`. -/
+/-- Partial differentiation at a variable outside {lean}`Set.range e` annihilates
+{lean}`tateSeries.renameAlgHom e f`. -/
 theorem tateSeries.pderiv_renameAlgHom_of_notMem_range {M : ℕ} (e : Fin N ↪ Fin M) {m : Fin M}
     (hm : m ∉ Set.range e) (f : tateSeries N A) :
     tateSeries.pderiv m (tateSeries.renameAlgHom e f) = 0 := by
@@ -352,13 +376,14 @@ theorem tateSeries.pderiv_renameAlgHom_of_notMem_range {M : ℕ} (e : Fin N ↪ 
   exact Finset.sum_eq_zero fun j _ ↦ by
     simp [Function.comp_apply, MvPowerSeries.pderiv_X_of_ne (fun h ↦ hm ⟨j, h⟩)]
 
-/-- **Inclusion `A⟨T₁, …, T_N⟩ →ₐ[A] A⟨T₁, …, T_N, S⟩` of the first `N` variables.** -/
+/-- *Inclusion an $`A`-algebra homomorphism from $`A\langle T_1, \ldots, T_N\rangle` to
+$`A\langle T_1, \ldots, T_N, S\rangle` of the first {lean}`N` variables.* -/
 noncomputable abbrev tateSeries.castSuccAlgHom :
     tateSeries N A →ₐ[A] tateSeries (N + 1) A :=
   tateSeries.renameAlgHom Fin.castSuccEmb
 
-/-- A series depending only on the first `N` variables has zero derivative with respect to the last
-variable `S = T_N`. -/
+/-- A series depending only on the first {lean}`N` variables has zero derivative with respect to the
+last variable $`S = T_N`. -/
 @[simp]
 theorem tateSeries.pderiv_castSuccAlgHom_last (f : tateSeries N A) :
     tateSeries.pderiv (Fin.last N) (tateSeries.castSuccAlgHom f) = 0 :=
@@ -369,8 +394,9 @@ section Map
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B] [NonarchimedeanRing B] {φ : A →+* B}
 
-/-- **Coefficientwise functoriality on `tateSeries N`:** a continuous ring homomorphism
-`φ : A →+* B` induces a continuous ring homomorphism `tateSeries N A →+* tateSeries N B`. -/
+/-- *Coefficientwise functoriality on {lean}`tateSeries N`:* a continuous ring homomorphism
+{lean}`φ : A →+* B` induces a continuous ring homomorphism
+{lean}`tateSeries N A →+* tateSeries N B`. -/
 noncomputable def tateSeries.mapRingHom (hφ : Continuous φ) :
     tateSeries N A →+* tateSeries N B :=
   weightedMap hφ isWeightFamily_one_weight isWeightFamily_one_weight fun _ ↦ by simp
@@ -381,7 +407,7 @@ theorem tateSeries.coe_mapRingHom (hφ : Continuous φ) (f : tateSeries N A) :
       MvPowerSeries.map φ (f : MvPowerSeries (Fin N) A) :=
   coe_weightedMap hφ _ f
 
-/-- `tateSeries.mapRingHom hφ` is continuous. -/
+/-- {lean}`tateSeries.mapRingHom hφ` is continuous. -/
 theorem tateSeries.continuous_mapRingHom (hφ : Continuous φ) :
     Continuous (tateSeries.mapRingHom (N := N) hφ) :=
   continuous_weightedMap hφ isWeightFamily_one_weight isWeightFamily_one_weight fun _ ↦ by simp
@@ -404,7 +430,8 @@ theorem tateSeries.mapRingHom_X (hφ : Continuous φ) (i : Fin N) :
     tateSeries.mapRingHom hφ (tateSeries.X N A i) = tateSeries.X N B i :=
   weightedMap_weightedX hφ _ i
 
-/-- **The identity law:** the map induced by `RingHom.id A` is the identity ring homomorphism. -/
+/-- *The identity law:* the map induced by {lean}`RingHom.id A` is the identity ring homomorphism.
+-/
 @[simp]
 theorem tateSeries.mapRingHom_id :
     tateSeries.mapRingHom (N := N) (φ := RingHom.id A)
@@ -412,7 +439,7 @@ theorem tateSeries.mapRingHom_id :
       RingHom.id (tateSeries N A) :=
   weightedMap_id isWeightFamily_one_weight
 
-/-- **The composition law:** composing two coefficientwise maps equals the map induced by the
+/-- *The composition law:* composing two coefficientwise maps equals the map induced by the
 composite ring homomorphism. -/
 @[simp]
 theorem tateSeries.mapRingHom_comp {C : Type*} [CommRing C] [TopologicalSpace C]
@@ -423,8 +450,8 @@ theorem tateSeries.mapRingHom_comp {C : Type*} [CommRing C] [TopologicalSpace C]
   (weightedMap_comp hφ hψ isWeightFamily_one_weight isWeightFamily_one_weight
     isWeightFamily_one_weight _ _).symm
 
-/-- If `φ` maps `Aplus` into `Bplus`, then `tateSeries.mapRingHom hφ` maps
-`tateSeriesPlus N A Aplus` into `tateSeriesPlus N B Bplus`. -/
+/-- If {lean}`φ` maps {lean}`Aplus` into {lean}`Bplus`, then {lean}`tateSeries.mapRingHom hφ` maps
+{lean}`tateSeriesPlus N A Aplus` into {lean}`tateSeriesPlus N B Bplus`. -/
 theorem tateSeries.mapRingHom_mem_tateSeriesPlus (hφ : Continuous φ) {Aplus : Subring A}
     {Bplus : Subring B} (hAB : ∀ a ∈ Aplus, φ a ∈ Bplus) {f : tateSeries N A}
     (hf : f ∈ tateSeriesPlus N A Aplus) :
@@ -432,14 +459,14 @@ theorem tateSeries.mapRingHom_mem_tateSeriesPlus (hφ : Continuous φ) {Aplus : 
   rw [mem_tateSeriesPlus_iff] at hf ⊢
   exact fun ν ↦ by rw [tateSeries.coe_mapRingHom, MvPowerSeries.coeff_map]; exact hAB _ (hf ν)
 
-/-- Formal partial differentiation commutes with `tateSeries.mapRingHom`. -/
+/-- Formal partial differentiation commutes with {name}`tateSeries.mapRingHom`. -/
 @[simp]
 theorem tateSeries.pderiv_mapRingHom (hφ : Continuous φ) (j : Fin N) (f : tateSeries N A) :
     tateSeries.pderiv j (tateSeries.mapRingHom hφ f) =
       tateSeries.mapRingHom hφ (tateSeries.pderiv j f) := by
   apply Subtype.ext; ext ν; simp [MvPowerSeries.coeff_pderiv]
 
-/-- The formal Jacobian matrix commutes entrywise with `tateSeries.mapRingHom`. -/
+/-- The formal Jacobian matrix commutes entrywise with {name}`tateSeries.mapRingHom`. -/
 @[simp]
 theorem tateSeries.jacobianMatrix_mapRingHom (hφ : Continuous φ) (F : Fin N → tateSeries N A) :
     tateSeries.jacobianMatrix (fun i ↦ tateSeries.mapRingHom hφ (F i)) =
@@ -447,7 +474,7 @@ theorem tateSeries.jacobianMatrix_mapRingHom (hφ : Continuous φ) (F : Fin N �
   ext i j
   simp
 
-/-- The formal Jacobian determinant commutes with `tateSeries.mapRingHom`. -/
+/-- The formal Jacobian determinant commutes with {name}`tateSeries.mapRingHom`. -/
 @[simp]
 theorem tateSeries.jacobian_mapRingHom (hφ : Continuous φ) (F : Fin N → tateSeries N A) :
     tateSeries.jacobian (fun i ↦ tateSeries.mapRingHom hφ (F i)) =
@@ -457,9 +484,9 @@ theorem tateSeries.jacobian_mapRingHom (hφ : Continuous φ) (F : Fin N → tate
 
 end Map
 
-/-- **Rescaling a restricted series into an open subring:** if `ϖ` is topologically nilpotent and
-`Aplus` is an open subring of `A`, then every `f : tateSeries N A` satisfies
-`ϖ ^ m • f ∈ tateSeriesPlus N A Aplus` for some `m : ℕ`. -/
+/-- *Rescaling a restricted series into an open subring:* if {lean}`ϖ` is topologically nilpotent
+and {lean}`Aplus` is an open subring of {lean}`A`, then every {lean}`f : tateSeries N A` satisfies
+{lean}`∃ m : ℕ, ϖ ^ m • f ∈ tateSeriesPlus N A Aplus` for some $`m : \mathbb{N}`. -/
 theorem exists_pow_smul_mem_tateSeriesPlus {Aplus : Subring A}
     (hopen : IsOpen (Aplus : Set A)) {ϖ : A} (hϖ : IsTopologicallyNilpotent ϖ)
     (f : tateSeries N A) :
@@ -477,15 +504,15 @@ section HuberPair
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
 
-/-- **The uncompleted unit-weight restricted power-series Huber pair `(A⟨T⟩, A⁺⟨T⟩)`** over a Huber
-pair `S = (A, A⁺)`. -/
+/-- *The uncompleted unit-weight restricted power-series Huber pair
+$`(A\langle T\rangle, A^+\langle T\rangle)`* over a Huber pair $`S = (A, A^+)`. -/
 noncomputable abbrev tateSeriesPair (N : ℕ) (A : Type*) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsHuberRing A] (S : Pair A) : Pair (tateSeries N A) :=
   S.weighted (k := N) isWeightFamily_one_weight
 
-/-- A continuous ring homomorphism `tateSeries N A →+* B` mapping `Aplus.plus` (via constants) and
-every coordinate `tateSeries.X N A i` into `Bplus.plus` carries all of
-`tateSeriesPlus N A Aplus.plus` into `Bplus.plus`. -/
+/-- A continuous ring homomorphism {lean}`tateSeries N A →+* B` mapping {lean}`Aplus.plus` (via
+constants) and every coordinate {lean}`tateSeries.X N A` $`i` into {lean}`Bplus.plus` carries all of
+{lean}`tateSeriesPlus N A Aplus.plus` into {lean}`Bplus.plus`. -/
 theorem tateSeriesPlus_map_le_of_continuous {N : ℕ} {B : Type*} [CommRing B] [TopologicalSpace B]
     [IsTopologicalRing B] [IsHuberRing B] (Aplus : Pair A) (Bplus : Pair B)
     {ψ : tateSeries N A →+* B} (hψ : Continuous ψ)

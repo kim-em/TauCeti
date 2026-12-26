@@ -7,28 +7,31 @@ module
 
 public import Mathlib.RingTheory.Ideal.Operations
 public import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the powers of an ideal
 
-A criterion for the powers of an ideal `I` to become constant: if some `i ∈ I` is such that
-`1 + i` annihilates `I ^ n`, then `I ^ (n + 1) = I ^ n`, and hence, by
-`Submodule.pow_eq_pow_of_pow_succ_eq_pow`, the powers are constant from `n` on. The ring need not
-be commutative.
+A criterion for the powers of an ideal $`I` to become constant: if some $`i \in I` is such that
+$`1 + i` annihilates $`I^n`, then $`I^{n + 1} = I^n`, and hence, by
+{name}`Submodule.pow_eq_pow_of_pow_succ_eq_pow`, the powers are constant from $`n` on. The ring need
+not be commutative.
 
-In Wedhorn's proof of Proposition 7.49(2) such an `i` is produced from a finitely generated `I` by
-localizing at `1 + I`; that step is not part of this file.
+In Wedhorn's proof of Proposition 7.49(2) such an $`i` is produced from a finitely generated $`I` by
+localizing at $`1 + I`; that step is not part of this file.
 
 ## Main results
 
-* `Ideal.pow_succ_eq_pow_of_forall_mul_eq_zero`: an `i ∈ I` whose `1 + i` annihilates `I ^ n`
-  gives `I ^ (n + 1) = I ^ n`.
-* `Ideal.pow_eq_pow_of_forall_mul_eq_zero`: hence `I ^ k = I ^ n` for all `k ≥ n`.
+* {forward}`Ideal.pow_succ_eq_pow_of_forall_mul_eq_zero`: an $`i \in I` whose $`1 + i` annihilates
+  $`I^n` gives $`I^{n + 1} = I^n`.
+* {forward}`Ideal.pow_eq_pow_of_forall_mul_eq_zero`: hence $`I^k = I^n` for all $`k \ge n`.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], proof of Proposition 7.49(2), where this criterion is
-  the closing step.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], proof of Proposition 7.49(2), where this criterion
+  is the closing step.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace Ideal
 
 variable {R : Type*} [Ring R] {I : Ideal R} {i : R} {n : ℕ}
 
-/-- If some `i ∈ I` is such that `1 + i` annihilates `I ^ n`, then `I ^ (n + 1) = I ^ n`. -/
+/-- If some $`i \in I` is such that $`1 + i` annihilates $`I^n`, then $`I^{n + 1} = I^n`. -/
 theorem pow_succ_eq_pow_of_forall_mul_eq_zero (hi : i ∈ I) (h : ∀ x ∈ I ^ n, (1 + i) * x = 0) :
     I ^ (n + 1) = I ^ n := by
   -- For `n ≠ 0`, `x = -(i * x)` lies in `I * I ^ n = I ^ (n + 1)`. At `n = 0` that identity fails
@@ -51,8 +54,8 @@ theorem pow_succ_eq_pow_of_forall_mul_eq_zero (hi : i ∈ I) (h : ∀ x ∈ I ^ 
       I.pow_succ' hn]
     exact neg_mem (mul_mem_mul hi hx)
 
-/-- If some `i ∈ I` is such that `1 + i` annihilates `I ^ n`, then the powers of `I` are constant
-from `n` on. -/
+/-- If some $`i \in I` is such that $`1 + i` annihilates $`I^n`, then the powers of {lean}`I` are
+constant from {lean}`n` on. -/
 theorem pow_eq_pow_of_forall_mul_eq_zero (hi : i ∈ I) (h : ∀ x ∈ I ^ n, (1 + i) * x = 0) {k : ℕ}
     (hk : n ≤ k) : I ^ k = I ^ n :=
   Submodule.pow_eq_pow_of_pow_succ_eq_pow (pow_succ_eq_pow_of_forall_mul_eq_zero hi h) hk

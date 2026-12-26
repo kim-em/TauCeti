@@ -8,47 +8,51 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending homomorphisms along integral maps
 
-Let `φ : A →+* C` be an integral ring homomorphism and `ψ : A →+* L` a ring homomorphism into an
-algebraically closed field `L` whose kernel contains `ker φ`. Then `ψ` extends along `φ` to a ring
-homomorphism `χ : C →+* L` satisfying `χ.comp φ = ψ`. The same holds for `k`-algebra
-homomorphisms over any commutative semiring `k`, generalizing the `L = k` case of rational points.
+Let $`\varphi \colon A \to C` be an integral ring homomorphism and $`\psi \colon A \to L` a ring
+homomorphism into an algebraically closed field $`L` whose kernel contains $`\ker \varphi`. Then
+$`\psi` extends along $`\varphi` to a ring homomorphism $`\chi \colon C \to L` satisfying
+$`\chi \circ \varphi = \psi`. The same holds for $`k`-algebra homomorphisms over any commutative
+semiring $`k`, generalizing the $`L = k` case of rational points.
 
-The proof combines lying over (`Ideal.exists_ideal_over_prime_of_isIntegral`) for the prime ideal
-`ker ψ` with `IsAlgClosed.lift` on the resulting algebraic extension `C ⧸ q` of the domain
-`A ⧸ ker ψ`.
+The proof combines lying over ({name}`Ideal.exists_ideal_over_prime_of_isIntegral`) for the prime
+ideal $`\ker \psi` with {name}`IsAlgClosed.lift` on the resulting algebraic extension $`C / q` of
+the domain $`A / \ker \psi`.
 
 ## Main results
 
-* `RingHom.exists_ringHom_comp_eq_of_isIntegral`: extends `ψ : A →+* L` along an integral
-  `φ : A →+* C` with `ker φ ≤ ker ψ`.
-* `AlgHom.exists_algHom_comp_eq_of_isIntegral`: the `k`-algebra version of
-  `RingHom.exists_ringHom_comp_eq_of_isIntegral`.
+* {forward}`RingHom.exists_ringHom_comp_eq_of_isIntegral`: extends $`\psi \colon A \to L` along an
+  integral $`\varphi \colon A \to C` with $`\ker \varphi \le \ker \psi`.
+* {forward}`AlgHom.exists_algHom_comp_eq_of_isIntegral`: the $`k`-algebra version of
+  {forward}`RingHom.exists_ringHom_comp_eq_of_isIntegral`.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 5,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Chapter 5,
   Theorem 5.10 (lying over).
 
 ## Provenance
 
-The general `RingHom` and `AlgHom` statements are adapted from `grh-lean`
+The general {name}`RingHom` and {name}`AlgHom` statements are adapted from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/PointClass/NoetherNormalization.lean`
-(`New.Variety.CutsOutLocus.exists_algHom_comp_eq_of_integral`).
+src/Lib/Cohomology/PointClass/NoetherNormalization.lean
+(the source's lemma on extending algebra homomorphisms along integral maps).
 -/
 
 public section
 
 namespace RingHom
 
-/-- **Extending a ring homomorphism along an integral map.** Let `φ : A →+* C` be an integral ring
-homomorphism and `ψ : A →+* L` a ring homomorphism into an algebraically closed field `L` with
-`ker φ ≤ ker ψ`. Then `ψ` extends along `φ` to a ring homomorphism `χ : C →+* L` satisfying
-`χ.comp φ = ψ`. -/
+/-- *Extending a ring homomorphism along an integral map.* Let {lean}`φ : A →+* C` be an integral
+ring homomorphism and {lean}`ψ : A →+* L` a ring homomorphism into an algebraically closed field
+{lean}`L` with {lean}`ker φ ≤ ker ψ`. Then {lean}`ψ` extends along {lean}`φ` to a ring homomorphism
+$`\chi \colon C \to L` satisfying $`\chi \circ \varphi = \psi`. -/
 theorem exists_ringHom_comp_eq_of_isIntegral {A C L : Type*} [CommRing A] [CommRing C] [Field L]
     [IsAlgClosed L] (φ : A →+* C) (ψ : A →+* L) (hφ : φ.IsIntegral)
     (hker : RingHom.ker φ ≤ RingHom.ker ψ) :
@@ -76,10 +80,11 @@ end RingHom
 
 namespace AlgHom
 
-/-- **Extending an algebra homomorphism along an integral map.** Let `φ : A →ₐ[k] C` be an integral
-`k`-algebra homomorphism and `ψ : A →ₐ[k] L` a `k`-algebra homomorphism into an algebraically
-closed field `L` with `ker φ ≤ ker ψ`. Then `ψ` extends along `φ` to a `k`-algebra homomorphism
-`χ : C →ₐ[k] L` satisfying `χ.comp φ = ψ`. -/
+/-- *Extending an algebra homomorphism along an integral map.* Let {lean}`φ : A →ₐ[k] C` be an
+integral {lean}`k`-algebra homomorphism and {lean}`ψ : A →ₐ[k] L` a {lean}`k`-algebra homomorphism
+into an algebraically closed field {lean}`L` with $`\ker \varphi \le \ker \psi`. Then {lean}`ψ`
+extends along {lean}`φ` to a {lean}`k`-algebra homomorphism $`\chi \colon C \to L` satisfying
+$`\chi \circ \varphi = \psi`. -/
 theorem exists_algHom_comp_eq_of_isIntegral {k A C L : Type*} [CommSemiring k] [CommRing A]
     [Algebra k A] [CommRing C] [Algebra k C] [Field L] [IsAlgClosed L] [Algebra k L]
     (φ : A →ₐ[k] C) (ψ : A →ₐ[k] L) (hφ : φ.toRingHom.IsIntegral)

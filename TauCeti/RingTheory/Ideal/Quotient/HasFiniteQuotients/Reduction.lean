@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso true
+
 /-!
 # Separating finite families by reduction
 
@@ -15,8 +17,9 @@ For a commutative ring with finite quotients, a finite family of distinct elemen
 distinct modulo all but finitely many ideals. The exceptional ideals are precisely those
 containing a difference of two distinct elements in the family.
 
-The number field case is the finite-exception argument in Cox, (11.31), as formalized in
-Xiangmiao Yin's [proof](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Residue.lean#L252-L291).
+The number field case is the finite-exception argument in Cox, (11.31), as formalized in Xiangmiao
+Yin's
+[proof](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Residue.lean#L252-L291).
 -/
 
 public section

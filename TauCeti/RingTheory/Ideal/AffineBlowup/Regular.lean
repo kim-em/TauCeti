@@ -14,41 +14,46 @@ import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
 import TauCeti.RingTheory.RegularLocalRing.Locus
 import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the affine blowup algebra of a regular pair
 
-Let `a, g` be a weakly regular sequence on a Noetherian ring `R`, and let `S` be a localization
-of `R` away from `a`. The affine blowup algebra `R[g/a] = R[(a, g)/a] ⊆ S`, the chart `D₊(a)` of
-the blowup of `Spec R` along `V(a, g)`, is a regular ring as soon as `S` and `R ⧸ (a, g)` are:
+Let $`a, g` be a weakly regular sequence on a Noetherian ring $`R`, and let $`S` be a localization
+of $`R` away from $`a`. The affine blowup algebra $`R[g/a] = R[(a, g)/a] \subseteq S`, the chart
+$`D_+(a)` of the blowup of $`\operatorname{Spec} R` along $`V(a, g)`, is a regular ring as soon as
+$`S` and $`R / (a, g)` are:
 
-* away from `a`, the chart is `S` itself, since `R[g/a]` is an intermediate ring of `S`;
-* along `a`, the element `a` is a nonzerodivisor of `R[g/a]` and the quotient
-  `R[g/a] ⧸ (a) ≅ R[X] ⧸ (aX - g, a) = R[X] ⧸ (a, g)` is the polynomial ring `(R ⧸ (a, g))[X]`
-  (`Ideal.affineBlowupQuotEquivPolynomial`),
-  which is regular; regularity then lifts along the nonzerodivisor `a`.
+* away from $`a`, the chart is $`S` itself, since $`R[g/a]` is an intermediate ring of $`S`;
+* along $`a`, the element $`a` is a nonzerodivisor of $`R[g/a]` and the quotient
+  $`R[g/a] / (a) \cong R[X] / (aX - g, a) = R[X] / (a, g)` is the polynomial ring $`(R / (a, g))[X]`
+  ({name}`Ideal.affineBlowupQuotEquivPolynomial`),
+  which is regular; regularity then lifts along the nonzerodivisor $`a`.
 
-The main instance is the blowup of a two-dimensional regular local ring `A` at its closed point.
-If `x, y` generate the maximal ideal `𝔪` of `A`, then `x, y` is a regular sequence, `A_x` is
-regular and `A ⧸ 𝔪` is a field, so the chart `A[𝔪/x]` is a regular ring. The charts of `x` and
-of `y` cover the blowup of `Spec A` at its closed point, so this blowup is a regular scheme; this is
-the local computation behind the regularity of the blowup of a regular two-dimensional scheme at a
-closed point, in `TauCeti/AlgebraicGeometry/Blowup/Regular.lean`.
+The main instance is the blowup of a two-dimensional regular local ring $`A` at its closed point. If
+$`x, y` generate the maximal ideal $`\mathfrak{m}` of $`A`, then $`x, y` is a regular sequence,
+$`A_x` is regular and $`A / \mathfrak{m}` is a field, so the chart $`A[\mathfrak{m}/x]` is a regular
+ring. The charts of $`x` and of $`y` cover the blowup of $`\operatorname{Spec} A` at its closed
+point, so this blowup is a regular scheme; this is the local computation behind the regularity of
+the blowup of a regular two-dimensional scheme at a closed point, in
+{module -checked}`TauCeti.AlgebraicGeometry.Blowup.Regular`.
 
 ## Main results
 
-* `RingTheory.Sequence.IsWeaklyRegular.isRegularRing_affineBlowup`: for a weakly regular sequence
-  `a, g` on a Noetherian ring with `R_a` and `R ⧸ (a, g)` regular, the affine blowup algebra
-  `R[(a, g)/a]` is a regular ring.
-* `TauCeti.IsRegularLocalRing.isRegularRing_affineBlowup_maximalIdeal`: for a regular local ring
-  `A` of dimension two and an element `x` of a pair generating its maximal ideal `𝔪`, the affine
-  blowup algebra `A[𝔪/x]` is a regular ring.
+* {forward}`RingTheory.Sequence.IsWeaklyRegular.isRegularRing_affineBlowup`: for a weakly regular
+  sequence $`a, g` on a Noetherian ring with $`R_a` and $`R / (a, g)` regular, the affine blowup
+  algebra $`R[(a, g)/a]` is a regular ring.
+* {forward}`TauCeti.IsRegularLocalRing.isRegularRing_affineBlowup_maximalIdeal`: for a regular local
+  ring $`A` of dimension two and an element $`x` of a pair generating its maximal ideal
+  $`\mathfrak{m}`, the affine blowup algebra $`A[\mathfrak{m}/x]` is a regular ring.
 
 ## References
 
 * The Stacks Project, Lemma 10.106.7 (00NU), for lifting regularity along a nonzerodivisor, and
   Lemma 10.106.3 (00NQ), for regular systems of parameters as regular sequences.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, Section 8.1
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, Section 8.1
   (blowing up), where blowups of regular schemes along regular centres are shown to be regular.
 -/
 
@@ -62,10 +67,11 @@ variable {R : Type*} [CommRing R] {a g : R}
 
 variable (S : Type*) [CommRing S] [Algebra R S] [IsLocalization.Away a S]
 
-/-- **The chart of a blowup along a regular pair is regular.** Let `a, g` be a weakly regular
-sequence on a Noetherian ring `R`, and let `S` be a localization of `R` away from `a`. If `S` and
-`R ⧸ (a, g)` are regular rings, then so is the affine blowup algebra `R[(a, g)/a] ⊆ S`, the chart
-`D₊(a)` of the blowup of `Spec R` along `V(a, g)`. -/
+/-- *The chart of a blowup along a regular pair is regular.* Let $`a, g` be a weakly regular
+sequence on a Noetherian ring {lean}`R`, and let {lean}`S` be a localization of {lean}`R` away from
+{lean}`a`. If {lean}`S` and $`R / (a, g)` are regular rings, then so is the affine blowup algebra
+$`R[(a, g)/a] \subseteq S`, the chart $`D_+(a)` of the blowup of $`\operatorname{Spec} R` along
+$`V(a, g)`. -/
 theorem isRegularRing_affineBlowup [IsNoetherianRing R] (hag : IsWeaklyRegular R [a, g])
     [IsRegularRing S] [IsRegularRing (R ⧸ Ideal.span {a, g})] :
     IsRegularRing ((Ideal.span {a, g}).affineBlowup a S) := by
@@ -101,10 +107,11 @@ namespace TauCeti.IsRegularLocalRing
 
 variable {A : Type*} [CommRing A] [IsRegularLocalRing A]
 
-/-- **Blowing up the closed point of a regular surface: the charts are regular.** Let `A` be a
-regular local ring of dimension two whose maximal ideal `𝔪` is generated by `x` and `y`, and let
-`S` be a localization of `A` away from `x`. Then the affine blowup algebra `A[𝔪/x] ⊆ S`, the
-chart `D₊(x)` of the blowup of `Spec A` at its closed point, is a regular ring. -/
+/-- *Blowing up the closed point of a regular surface: the charts are regular.* Let {lean}`A` be a
+regular local ring of dimension two whose maximal ideal $`\mathfrak{m}` is generated by {lean}`x`
+and {lean}`y`, and let {lean}`S` be a localization of {lean}`A` away from {lean}`x`. Then the affine
+blowup algebra $`A[\mathfrak{m}/x] \subseteq S`, the chart $`D_+(x)` of the blowup of
+$`\operatorname{Spec} A` at its closed point, is a regular ring. -/
 theorem isRegularRing_affineBlowup_maximalIdeal (hdim : ringKrullDim A = 2) {x y : A}
     (hxy : Ideal.span {x, y} = maximalIdeal A) (S : Type*) [CommRing S] [Algebra A S]
     [IsLocalization.Away x S] : IsRegularRing ((maximalIdeal A).affineBlowup x S) := by

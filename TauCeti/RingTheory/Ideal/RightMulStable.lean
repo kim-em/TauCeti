@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right multiplication stability of left ideals from generators
 
-Let `J : ι → Submodule A A` be a family of left ideals of a ring `A` that is directed downwards.
-The family is stable under right multiplication by `b : A` if for each `i` some `J j` satisfies
-`J j * b ⊆ J i`. For an `R`-algebra `A`, the elements `b` with this property form a subalgebra, so
-stability under right multiplication by a generating set implies stability under right
-multiplication by every element (`TauCeti.exists_forall_mul_mem_of_adjoin_eq_top`).
+Let $`J : \iota \to \operatorname{Submodule}(A, A)` be a family of left ideals of a ring $`A` that
+is directed downwards. The family is stable under right multiplication by $`b : A` if for each $`i`
+some $`J(j)` satisfies $`J(j) \cdot b \subseteq J(i)`. For an $`R`-algebra $`A`, the elements $`b`
+with this property form a subalgebra, so stability under right multiplication by a generating set
+implies stability under right multiplication by every element
+({forward}`TauCeti.exists_forall_mul_mem_of_adjoin_eq_top`).
 
-This is the condition under which the smooth vectors of a module for `J` are exactly those killed
-by some `J i` (`TauCeti.mem_smoothPart_iff_of_mul_mem`), and it is checked on generators for the
-left ideals of enveloping algebras of current algebras.
+This is the condition under which the smooth vectors of a module for $`J` are exactly those killed
+by some $`J(i)`
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Smooth.Coreflection")}`TauCeti.mem_smoothPart_iff_of_mul_mem`),
+and it is checked on generators for the left ideals of enveloping algebras of current algebras.
 -/
 
 public section
@@ -27,9 +32,10 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A] {ι : Type*} {J : ι → Submodule A A}
 
-/-- If the directed family `J` of left ideals of an `R`-algebra `A` is stable under right
-multiplication by every element of a generating set `s` (for each `x ∈ s` and `i` some `J j`
-satisfies `J j * x ⊆ J i`), then it is stable under right multiplication by every element of `A`. -/
+/-- If the directed family {lean}`J` of left ideals of an {lean}`R`-algebra {lean}`A` is stable
+under right multiplication by every element of a generating set {lean}`s` (for each $`x \in s` and
+{lean}`i` some $`J(j)` satisfies $`J(j) \cdot x \subseteq J(i)`), then it is stable under right
+multiplication by every element of {lean}`A`. -/
 theorem exists_forall_mul_mem_of_adjoin_eq_top {R : Type*} [CommSemiring R] [Algebra R A]
     (hJ : Directed (· ≥ ·) J) {s : Set A} (hs : Algebra.adjoin R s = ⊤)
     (h : ∀ x ∈ s, ∀ i, ∃ j, ∀ a ∈ J j, a * x ∈ J i) (b : A) (i : ι) :

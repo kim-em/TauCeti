@@ -9,17 +9,22 @@ public import Mathlib.RingTheory.Regular.LinearMap
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.RingTheory.Ideal.Colon
 import Mathlib.RingTheory.Nilpotent.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals together with their annihilators
 
-In a reduced Noetherian ring, an ideal `J` and its annihilator together contain a nonzerodivisor.
-An element killing `J.annihilator ⊔ J` lies in `J.annihilator` and kills itself, so it is
-nilpotent, hence zero; Mathlib's `IsSMulRegular.subsingleton_linearMap_iff` turns this into a
-regular element of `J.annihilator ⊔ J`.
+In a reduced Noetherian ring, an ideal $`J` and its annihilator together contain a nonzerodivisor.
+An element killing $`\operatorname{annihilator}(J) \sqcup J` lies in {name}`Submodule.annihilator`
+of $`J` and kills itself, so it is nilpotent, hence zero; Mathlib's
+{name}`IsSMulRegular.subsingleton_linearMap_iff` turns this into a regular element of
+$`\operatorname{annihilator}(J) \sqcup J`.
 
-This is the input that splits an idempotent off the total ring of fractions of a reduced
-Noetherian ring with two minimal primes, as in `IsLocalRing.isDomain_of_isIntegrallyClosed`.
+This is the input that splits an idempotent off the total ring of fractions of a reduced Noetherian
+ring with two minimal primes, as in
+{name (scope := "TauCeti.RingTheory.IntegralClosure.LocalRing")}`IsLocalRing.isDomain_of_isIntegrallyClosed`.
 
 A nilpotent ideal of a nontrivial ring, at the other extreme, kills a nonzero element: its last
 nonzero power does. For a submodule and its quotient, the product of their
@@ -27,17 +32,18 @@ annihilators annihilates the ambient module.
 
 ## Main results
 
-* `Ideal.exists_mem_annihilator_sup_isSMulRegular`: in a reduced Noetherian ring, every ideal
-  together with its annihilator contains a nonzerodivisor.
-* `Ideal.exists_ne_zero_forall_mul_eq_zero_of_isNilpotent`: a nilpotent ideal of a nontrivial
-  ring kills a nonzero element.
-* `Submodule.annihilator_mul_annihilator_quotient_le`: the product of annihilators in an extension.
+* {forward}`Ideal.exists_mem_annihilator_sup_isSMulRegular`: in a reduced Noetherian ring, every
+  ideal together with its annihilator contains a nonzerodivisor.
+* {forward}`Ideal.exists_ne_zero_forall_mul_eq_zero_of_isNilpotent`: a nilpotent ideal of a
+  nontrivial ring kills a nonzero element.
+* {forward}`Submodule.annihilator_mul_annihilator_quotient_le`: the product of annihilators in an
+  extension.
 -/
 
 public section
 
-/-- In a reduced Noetherian ring, every ideal `J` together with its annihilator contains a
-nonzerodivisor: some element of `J.annihilator ⊔ J` is regular on `R`. -/
+/-- In a reduced Noetherian ring, every ideal {lean}`J` together with its annihilator contains a
+nonzerodivisor: some element of {lean}`J.annihilator ⊔ J` is regular on {lean}`R`. -/
 theorem Ideal.exists_mem_annihilator_sup_isSMulRegular {R : Type*} [CommRing R]
     [IsNoetherianRing R] [IsReduced R] (J : Ideal R) :
     ∃ b ∈ J.annihilator ⊔ J, IsSMulRegular R b := by
@@ -58,8 +64,8 @@ theorem Ideal.exists_mem_annihilator_sup_isSMulRegular {R : Type*} [CommRing R]
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective q
   rw [hmk, map_smul, h0, smul_zero, LinearMap.zero_apply]
 
-/-- A nilpotent ideal `I` of a nontrivial commutative ring kills a nonzero element: every nonzero
-element of the last nonzero power of `I` will do. -/
+/-- A nilpotent ideal {lean}`I` of a nontrivial commutative ring kills a nonzero element: every
+nonzero element of the last nonzero power of {lean}`I` will do. -/
 theorem Ideal.exists_ne_zero_forall_mul_eq_zero_of_isNilpotent {R : Type*} [CommSemiring R]
     [Nontrivial R] {I : Ideal R} (hI : IsNilpotent I) : ∃ s ≠ 0, ∀ x ∈ I, x * s = 0 := by
   obtain ⟨s, hsmem, hs⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (pow_pred_nilpotencyClass hI)

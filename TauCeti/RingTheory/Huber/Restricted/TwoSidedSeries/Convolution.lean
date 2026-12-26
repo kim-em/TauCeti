@@ -7,39 +7,42 @@ module
 
 public import TauCeti.RingTheory.Huber.Restricted.TwoSidedSeries.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.DiscreteConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of two-sided restricted series
 
 The coefficient family underlying a two-sided restricted series is closed under additive
-convolution.  For restricted families `f g : ℤ → A`, the coefficient at `n` is
+convolution.  For restricted families $`f g : \mathbb{Z} \to A`, the coefficient at $`n` is
 
-```text
+```
 ∑' (i,j), i + j = n, f i * g j.
 ```
 
-The products `f i * g j` tend to zero cofinitely on `ℤ × ℤ`; completeness of `A` upgrades this
-to summability on every addition fiber. The resulting coefficients again tend to zero: modulo an
-open additive subgroup, only finitely many pairs contribute, hence only their finitely many degrees
-can contribute.
+The products $`f(i) \cdot g(j)` tend to zero cofinitely on $`\mathbb{Z} \times \mathbb{Z}`;
+completeness of $`A` upgrades this to summability on every addition fiber. The resulting
+coefficients again tend to zero: modulo an open additive subgroup, only finitely many pairs
+contribute, hence only their finitely many degrees can contribute.
 
-This supplies the analytic part of multiplication on Wedhorn's `A⟨X, X⁻¹⟩` (Example 6.39).
-This module constructs the bilinear convolution; the unit and the ring structure are built in
-`TauCeti.RingTheory.Huber.Restricted.TwoSidedSeries.Ring`.
+This supplies the analytic part of multiplication on Wedhorn's $`A\langle X, X^{-1}\rangle` (Example
+6.39). This module constructs the bilinear convolution; the unit and the ring structure are built in
+{module -checked}`TauCeti.RingTheory.Huber.Restricted.TwoSidedSeries.Ring`.
 
 ## Main results
 
-* `TauCeti.Huber.addConvolutionExists_of_mem_twoSidedRestrictedSubmodule`: every coefficient
-  convolution is summable.
-* `TauCeti.Huber.addRingConvolution_mem_twoSidedRestrictedSubmodule`: convolution preserves the
-  two-sided restricted condition.
-* `TauCeti.Huber.twoSidedRestrictedMul`: convolution as a bilinear map on the restricted
+* {forward}`TauCeti.Huber.addConvolutionExists_of_mem_twoSidedRestrictedSubmodule`: every
+  coefficient convolution is summable.
+* {forward}`TauCeti.Huber.addRingConvolution_mem_twoSidedRestrictedSubmodule`: convolution preserves
+  the two-sided restricted condition.
+* {forward}`TauCeti.Huber.twoSidedRestrictedMul`: convolution as a bilinear map on the restricted
   coefficient module.
-* `TauCeti.Huber.twoSidedRestrictedMul_comm`: commutativity of this multiplication.
+* {forward}`TauCeti.Huber.twoSidedRestrictedMul_comm`: commutativity of this multiplication.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Example 6.39 and Lemma 8.33.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Example 6.39 and Lemma 8.33.
 -/
 
 public section
@@ -89,10 +92,10 @@ section Bilinear
 variable {A : Type*} [CommRing A] [UniformSpace A] [hA : IsUniformAddGroup A]
   [NonarchimedeanRing A] [hComplete : CompleteSpace A] [T2Space A]
 
-/-- **Multiplication convolution on two-sided restricted coefficients**, as a bilinear map.
+/-- *Multiplication convolution on two-sided restricted coefficients*, as a bilinear map.
 
 Its value is Mathlib's additive discrete convolution, restricted to the coefficient submodule by
-`addRingConvolution_mem_twoSidedRestrictedSubmodule`. -/
+{name}`addRingConvolution_mem_twoSidedRestrictedSubmodule`. -/
 noncomputable def twoSidedRestrictedMul :
     twoSidedRestrictedSubmodule A A →ₗ[A]
       twoSidedRestrictedSubmodule A A →ₗ[A] twoSidedRestrictedSubmodule A A :=
@@ -115,16 +118,16 @@ noncomputable def twoSidedRestrictedMul :
       (addConvolutionExists_of_mem_twoSidedRestrictedSubmodule f.property g.property))
 
 include hA hComplete in
-/-- The coefficient family of `twoSidedRestrictedMul f g` is the additive ring convolution of
-the coefficient families of `f` and `g`. -/
+/-- The coefficient family of {lean}`twoSidedRestrictedMul f g` is the additive ring convolution of
+the coefficient families of {lean}`f` and {lean}`g`. -/
 @[simp]
 theorem coe_twoSidedRestrictedMul (f g : twoSidedRestrictedSubmodule A A) :
     ((twoSidedRestrictedMul f g : twoSidedRestrictedSubmodule A A) : ℤ → A) =
       (f : ℤ → A) ⋆ᵣ₊ (g : ℤ → A) := (rfl)
 
 include hA hComplete in
-/-- The `n`-th coefficient of `twoSidedRestrictedMul f g` is the sum over pairs of degrees adding
-to `n`. -/
+/-- The {lean}`n`-th coefficient of {lean}`twoSidedRestrictedMul f g` is the sum over pairs of
+degrees adding to {lean}`n`. -/
 -- Not `@[simp]`: the preceding coercion lemma and Mathlib's `addRingConvolution_apply` already
 -- simplify this left-hand side to the same sum.
 theorem coe_twoSidedRestrictedMul_apply (f g : twoSidedRestrictedSubmodule A A) (n : ℤ) :

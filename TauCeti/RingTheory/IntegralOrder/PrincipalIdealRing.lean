@@ -8,30 +8,35 @@ module
 public import Mathlib.Algebra.Ring.Action.ConjAct
 public import TauCeti.RingTheory.IntegralOrder.Maximal
 import TauCeti.Algebra.Module.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders in a division algebra with a left-principal order
 
-Let `R` be a domain with fraction field `F` and `B` a division `F`-algebra. If some `R`-order `O`
-of `B` has only principal left ideals, then every `R`-order of `B` lies in a conjugate `u O u⁻¹`.
-Given an order `Λ`, a nonzero `d ∈ R` clearing the denominators of a finite generating set has
-`d Λ ⊆ O`, so the left `O`-ideal `I = {x ∈ O : x Λ ⊆ O}` is nonzero, and `I = O g` with `g ≠ 0`.
-For `o ∈ Λ` the element `g o` again lies in `I`, so `g o = y g` with `y ∈ O`, that is
-`o = g⁻¹ y g`. Hence `Λ ⊆ g⁻¹ O g`. When `O` is moreover maximal, its conjugates are maximal, so
-they are exactly the maximal orders of `B`.
+Let $`R` be a domain with fraction field $`F` and $`B` a division $`F`-algebra. If some $`R`-order
+$`O` of $`B` has only principal left ideals, then every $`R`-order of $`B` lies in a conjugate
+$`u O u^{-1}`. Given an order $`\Lambda`, a nonzero $`d \in R` clearing the denominators of a finite
+generating set has $`d \Lambda \subseteq O`, so the left $`O`-ideal
+$`I = \{x \in O : x \Lambda \subseteq O\}` is nonzero, and $`I = O g` with $`g \ne 0`. For
+$`o \in \Lambda` the element $`g o` again lies in $`I`, so $`g o = y g` with $`y \in O`, that is
+$`o = g^{-1} y g`. Hence $`\Lambda \subseteq g^{-1} O g`. When $`O` is moreover maximal, its
+conjugates are maximal, so they are exactly the maximal orders of $`B`.
 
-The Hurwitz order of `ℍ[ℚ,-1,-1]` is the motivating example.
+The Hurwitz order of $`\mathbb{H}[\mathbb{Q},-1,-1]` is the motivating example.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.IsOrder.exists_le_map_of_isPrincipalIdealRing`: if `O` is an order of a
-  division algebra whose left ideals are principal, every order lies in a conjugate `u O u⁻¹`.
-* `TauCeti.IntegralOrder.isMaximalOrder_iff_exists_eq_map_of_isPrincipalIdealRing`: if moreover
-  `O` is maximal, the maximal orders are exactly the conjugates `u O u⁻¹`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.exists_le_map_of_isPrincipalIdealRing`: if $`O` is an
+  order of a division algebra whose left ideals are principal, every order lies in a conjugate
+  $`u O u^{-1}`.
+* {forward}`TauCeti.IntegralOrder.isMaximalOrder_iff_exists_eq_map_of_isPrincipalIdealRing`: if
+  moreover $`O` is maximal, the maximal orders are exactly the conjugates $`u O u^{-1}`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Graduate Texts in Mathematics 288 (2021), Proposition 11.3.7.
+* J. Voight, _Quaternion algebras_, Graduate Texts in Mathematics 288 (2021), Proposition 11.3.7.
 -/
 
 public section
@@ -42,9 +47,9 @@ variable {R F B : Type*} [CommRing R] [Field F] [Algebra R F] [IsFractionRing R 
   [DivisionRing B] [Algebra F B] [Algebra R B] [IsScalarTower R F B]
   {O : Subalgebra R B} [IsPrincipalIdealRing O]
 
-/-- **Every order lies in a conjugate of a left-principal order.** If `O` is an `R`-order in a
-division algebra `B` whose left ideals are all principal, then for every `R`-order `Λ` in `B` there
-is a unit `u` with `Λ ⊆ u O u⁻¹`. -/
+/-- *Every order lies in a conjugate of a left-principal order.* If {lean}`O` is an {lean}`R`-order
+in a division algebra {lean}`B` whose left ideals are all principal, then for every {lean}`R`-order
+{lean}`Λ` in {lean}`B` there is a unit $`u` with $`\Lambda \subseteq u O u^{-1}`. -/
 theorem IsOrder.exists_le_map_of_isPrincipalIdealRing {Λ : Subalgebra R B} (hΛ : IsOrder F Λ)
     (hO : IsOrder F O) :
     ∃ u : Bˣ, Λ ≤ O.map
@@ -91,9 +96,9 @@ theorem IsOrder.exists_le_map_of_isPrincipalIdealRing {Λ : Subalgebra R B} (hΛ
     simpa [ConjAct.units_smul_def, mul_assoc] using this
   rw [hy', inv_mul_cancel_left₀ hg₀]
 
-/-- **Maximal orders are the conjugates of a left-principal maximal order.** If `O` is a maximal
-`R`-order in a division algebra `B` whose left ideals are all principal, then an `R`-order of `B` is
-maximal exactly when it is `u O u⁻¹` for some unit `u`. -/
+/-- *Maximal orders are the conjugates of a left-principal maximal order.* If {lean}`O` is a maximal
+{lean}`R`-order in a division algebra {lean}`B` whose left ideals are all principal, then an
+{lean}`R`-order of {lean}`B` is maximal exactly when it is $`u O u^{-1}` for some unit $`u`. -/
 theorem isMaximalOrder_iff_exists_eq_map_of_isPrincipalIdealRing (hO : IsMaximalOrder F O)
     {Λ : Subalgebra R B} :
     IsMaximalOrder F Λ ↔ ∃ u : Bˣ, Λ = O.map

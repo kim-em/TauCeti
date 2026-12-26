@@ -9,27 +9,34 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Invariant.Basic
 public import Mathlib.RingTheory.LocalRing.Defs
 import TauCeti.RingTheory.IntegralClosure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures in Galois fixed fields
 
-For a Galois subgroup `H ≤ Gal(L/K)` and a subring or base ring `A` acting on `L` through `K`, the
-`H`-fixed subalgebra `(integralClosure A L)^H` is isomorphic as an `A`-algebra to
-`integralClosure A (IntermediateField.fixedField H)`
-(`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv`). When `H` is normal, this equivalence
-intertwines the quotient action of `Gal(L/K) ⧸ H` with `IsGalois.normalAutEquivQuotient H`
-(`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_smul`), and transfers `IsLocalRing` from
-`integralClosure A L` to `integralClosure A (fixedField H)`.
+For a Galois subgroup $`H \le \operatorname{Gal}(L/K)` and a subring or base ring $`A` acting on
+$`L` through $`K`, the $`H`-fixed subalgebra $`\operatorname{integralClosure}(A, L)^H` is isomorphic
+as an $`A`-algebra to {name}`integralClosure` of $`A` in {name}`IntermediateField.fixedField` $`H`
+({forward}`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv`). When $`H` is normal, this
+equivalence intertwines the quotient action of $`\operatorname{Gal}(L/K) / H` with
+{name}`IsGalois.normalAutEquivQuotient` applied to $`H`
+({forward}`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_smul`), and transfers
+{name}`IsLocalRing` from $`\operatorname{integralClosure}(A, L)` to
+$`\operatorname{integralClosure}(A, \operatorname{fixedField}(H))`.
 
 ## Main definitions and results
 
-* `TauCeti.fixedPointsSubalgebraIntegralClosureEquiv`:
-  `(integralClosure A L)^H ≃ₐ[A] integralClosure A (fixedField H)`.
-* `TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_smul` and
-  `TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_symm_smul`: equivariance under the quotient
-  action of `Gal(L/K) ⧸ H` and `IsGalois.normalAutEquivQuotient H`.
-* `TauCeti.instIsLocalRingIntegralClosureFixedField`: transfers `IsLocalRing` to
-  `integralClosure A (fixedField H)`.
+* {forward}`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv`: an $`A`-algebra isomorphism from
+  $`\operatorname{integralClosure}(A, L)^H` to
+  $`\operatorname{integralClosure}(A, \operatorname{fixedField}(H))`.
+* {forward}`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_smul` and
+  {forward}`TauCeti.fixedPointsSubalgebraIntegralClosureEquiv_symm_smul`: equivariance under the
+  quotient action of $`\operatorname{Gal}(L/K) / H` and {name}`IsGalois.normalAutEquivQuotient`
+  applied to $`H`.
+* {forward}`TauCeti.instIsLocalRingIntegralClosureFixedField`: transfers {name}`IsLocalRing` to
+  $`\operatorname{integralClosure}(A, \operatorname{fixedField}(H))`.
 -/
 
 public section
@@ -43,8 +50,8 @@ open _root_.IntermediateField
 variable (A : Type*) {K L : Type*} [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra K L]
   [Algebra A L] [IsScalarTower A K L] (H : Subgroup (L ≃ₐ[K] L))
 
-/-- The `A`-subalgebra of `H`-fixed elements of `integralClosure A L` is isomorphic as an
-`A`-algebra to `integralClosure A (IntermediateField.fixedField H)`. -/
+/-- The {lean}`A`-subalgebra of {lean}`H`-fixed elements of {lean}`integralClosure A L` is
+isomorphic as an {lean}`A`-algebra to {lean}`integralClosure A (IntermediateField.fixedField H)`. -/
 def fixedPointsSubalgebraIntegralClosureEquiv :
     FixedPoints.subalgebra A (integralClosure A L) H ≃ₐ[A] integralClosure A (fixedField H) :=
   haveI := IsScalarTower.to₁₃₄ A K (fixedField H) L
@@ -74,8 +81,9 @@ section Galois
 
 variable [FiniteDimensional K L] [IsGalois K L] [H.Normal]
 
-/-- `fixedPointsSubalgebraIntegralClosureEquiv` intertwines the quotient action of `Gal(L/K) ⧸ H`
-with the Galois action of `Gal(fixedField H / K)` via `IsGalois.normalAutEquivQuotient H`. -/
+/-- {name}`fixedPointsSubalgebraIntegralClosureEquiv` intertwines the quotient action of
+$`\operatorname{Gal}(L/K) / H` with the Galois action of {lean}`Gal(fixedField H / K)` via
+{lean}`IsGalois.normalAutEquivQuotient H`. -/
 @[simp]
 theorem fixedPointsSubalgebraIntegralClosureEquiv_smul (q : (L ≃ₐ[K] L) ⧸ H)
     (x : FixedPoints.subalgebra A (integralClosure A L) H) :
@@ -88,8 +96,8 @@ theorem fixedPointsSubalgebraIntegralClosureEquiv_smul (q : (L ≃ₐ[K] L) ⧸ 
       -- Quotient action on `FixedPoints.subalgebra` reduces definitionally to the representative.
       rfl
 
-/-- `(fixedPointsSubalgebraIntegralClosureEquiv A H).symm` intertwines the Galois action of
-`Gal(fixedField H / K)` with `(IsGalois.normalAutEquivQuotient H).symm`. -/
+/-- {lean}`(fixedPointsSubalgebraIntegralClosureEquiv A H).symm` intertwines the Galois action of
+{lean}`Gal(fixedField H / K)` with {lean}`(IsGalois.normalAutEquivQuotient H).symm`. -/
 @[simp]
 theorem fixedPointsSubalgebraIntegralClosureEquiv_symm_smul
     (τ : fixedField H ≃ₐ[K] fixedField H) (y : integralClosure A (fixedField H)) :
@@ -101,7 +109,7 @@ theorem fixedPointsSubalgebraIntegralClosureEquiv_symm_smul
 end Galois
 
 variable {A H} in
-/-- If `integralClosure A L` is local, so is `integralClosure A (fixedField H)`. -/
+/-- If {lean}`integralClosure A L` is local, so is {lean}`integralClosure A (fixedField H)`. -/
 instance instIsLocalRingIntegralClosureFixedField [IsLocalRing (integralClosure A L)] :
     IsLocalRing (integralClosure A (fixedField H)) :=
   haveI := IsScalarTower.to₁₃₄ A K (fixedField H) L

@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import TauCeti.RingTheory.Ideal.Order.Basic
 import TauCeti.RingTheory.LocalRing.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local order at the closed point of a local ring
 
-In a local ring `R`, `IsLocalRing.closedPoint R` is the prime `maximalIdeal R` in
-`PrimeSpectrum R`. This file records the topological specialization
-`Ideal.orderAt_closedPoint`, identifying the order of an ideal at `IsLocalRing.closedPoint R` with
-its `localOrder`.
+In a local ring $`R`, {name}`IsLocalRing.closedPoint` of $`R` is the prime
+$`\operatorname{maximalIdeal}(R)` in {name}`PrimeSpectrum` of $`R`. This file records the
+topological specialization {forward}`Ideal.orderAt_closedPoint`, identifying the order of an ideal
+at {name}`IsLocalRing.closedPoint` of $`R` with its {name (full := Ideal.localOrder)}`localOrder`.
 -/
 
 public section

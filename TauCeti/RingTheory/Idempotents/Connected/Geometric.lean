@@ -16,21 +16,25 @@ import TauCeti.RingTheory.Idempotents.Connected.ScalarExtension
 import TauCeti.RingTheory.Spectrum.Prime.TensorProduct
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness of algebras over a field
 
-Let `A` be a commutative algebra over a field `k`. This file studies when the spectrum of
-`A ⊗[k] K` is connected for every field `K` over `k`, that is, when `A` is geometrically connected.
-Everything is stated for prime spectra, so the base field, the algebra and the extension fields
-may lie in independent universes.
+Let $`A` be a commutative algebra over a field $`k`. This file studies when the spectrum of
+$`A \otimes_{k} K` is connected for every field $`K` over $`k`, that is, when $`A` is geometrically
+connected. Everything is stated for prime spectra, so the base field, the algebra and the extension
+fields may lie in independent universes.
 
 The main results are the following.
 
 * Geometric connectedness can be tested over a single algebraically closed extension.
-* A connected algebra with a `k`-rational point, that is, an augmentation `A →ₐ[k] k`, is
-  geometrically connected. The rational point is needed: a separable quadratic extension `L` of `k`
-  is connected, while `L ⊗[k] L` is a product of two fields.
+* A connected algebra with a $`k`-rational point, that is, an augmentation a $`k`-algebra
+  homomorphism from $`A` to $`k`, is geometrically connected. The rational point is needed: a
+  separable quadratic extension $`L` of $`k` is connected, while $`L \otimes_{k} L` is a product of
+  two fields.
 * The tensor product of a connected algebra with a geometrically connected algebra is connected.
 
 No finiteness hypothesis is needed. These are the affine inputs for the identity component of an
@@ -39,27 +43,33 @@ through the identity.
 
 ## Implementation notes
 
-For a rational point, the projection `Spec (A ⊗[k] L) → Spec A` for an algebraic extension `L` of
-`k` is open and, being integral, closed, and its fibre over the rational point is a single point
-(`PrimeSpectrum.asIdeal_eq_ker_tensorProduct_of_comap_eq_ker`).
-Mathlib's `IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton` then bounds the
-number of connected components by one.
+For a rational point, the projection
+$`\operatorname{Spec} (A \otimes_{k} L) \to \operatorname{Spec} A` for an algebraic extension $`L`
+of $`k` is open and, being integral, closed, and its fibre over the rational point is a single point
+({name}`PrimeSpectrum.asIdeal_eq_ker_tensorProduct_of_comap_eq_ker`). Mathlib's
+{name}`IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton` then bounds the number
+of connected components by one.
 
-For the tensor product, the projection `Spec (B ⊗[k] A) → Spec B` is open with connected fibres
-`Spec (A ⊗[k] κ(x))`. An idempotent `e` therefore splits `Spec B` into the two disjoint open images
-of `D(e)` and `D(1 - e)`, one of which is empty.
+For the tensor product, the projection
+$`\operatorname{Spec} (B \otimes_{k} A) \to \operatorname{Spec} B` is open with connected fibres
+$`\operatorname{Spec} (A \otimes_{k} \kappa(x))`. An idempotent $`e` therefore splits
+$`\operatorname{Spec} B` into the two disjoint open images of $`D(e)` and $`D(1 - e)`, one of which
+is empty.
 
 The scheme-theoretic counterparts, for schemes in a single universe, are
-`TauCeti.geometricallyConnected_of_section` and `TauCeti.geometricallyConnected_tensorProduct`.
+{name (scope := "TauCeti.AlgebraicGeometry.Geometrically.Connected")}`TauCeti.geometricallyConnected_of_section`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.Geometrically.Connected")}`TauCeti.geometricallyConnected_tensorProduct`.
 
 ## Main declarations
 
-* `TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_isAlgClosed_tensorProduct`: connectedness
-  over one algebraically closed extension gives connectedness over every field extension.
-* `TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_algHom`: a connected algebra with a
-  rational point is geometrically connected.
-* `TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_forall_field`: the tensor product of a
-  connected algebra and a geometrically connected algebra is connected.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_isAlgClosed_tensorProduct`:
+  connectedness over one algebraically closed extension gives connectedness over every field
+  extension.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_algHom`: a connected algebra with
+  a rational point is geometrically connected.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_tensorProduct_of_forall_field`: the tensor product
+  of a connected algebra and a geometrically connected algebra is connected.
 
 ## References
 
@@ -67,7 +77,7 @@ The scheme-theoretic counterparts, for schemes in a single universe, are
   of a rational point.
 * [The Stacks Project, Lemma 33.7.4 (0385)](https://stacks.math.columbia.edu/tag/0385), for the
   tensor product.
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.34.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.34.
 -/
 
 public section
@@ -81,9 +91,9 @@ universe u v w x
 
 variable {k : Type u} [Field k] {A : Type v} [CommRing A] [Algebra k A]
 
-/-- **Geometric connectedness can be tested over one algebraically closed extension.** If the
-spectrum of `L ⊗[k] A` is connected for a single algebraically closed field `L` over `k`, then the
-spectrum of `A ⊗[k] K` is connected for every field `K` over `k`. -/
+/-- *Geometric connectedness can be tested over one algebraically closed extension.* If the spectrum
+of $`L \otimes_{k} A` is connected for a single algebraically closed field {lean}`L` over {lean}`k`,
+then the spectrum of $`A \otimes_{k} K` is connected for every field {lean}`K` over {lean}`k`. -/
 theorem connectedSpace_primeSpectrum_tensorProduct_of_isAlgClosed_tensorProduct
     (k : Type u) [Field k] (A : Type v) [CommRing A] [Algebra k A]
     (L : Type w) [Field L] [Algebra k L] [IsAlgClosed L]
@@ -123,9 +133,9 @@ private theorem connectedSpace_primeSpectrum_tensorProduct_of_algHom_of_isAlgebr
     preconnectedSpace_iff_subsingleton_connectedComponents.mpr this
   exact ⟨inferInstance⟩
 
-/-- **A connected algebra with a rational point is geometrically connected.** If the spectrum of
-a `k`-algebra `A` is connected and `A` has an augmentation `ε : A →ₐ[k] k`, then the spectrum of
-`A ⊗[k] K` is connected for every field `K` over `k`. -/
+/-- *A connected algebra with a rational point is geometrically connected.* If the spectrum of a
+{lean}`k`-algebra {lean}`A` is connected and {lean}`A` has an augmentation {lean}`ε : A →ₐ[k] k`,
+then the spectrum of $`A \otimes_{k} K` is connected for every field {lean}`K` over {lean}`k`. -/
 theorem connectedSpace_primeSpectrum_tensorProduct_of_algHom
     [ConnectedSpace (PrimeSpectrum A)] (ε : A →ₐ[k] k) (K : Type w) [Field K] [Algebra k K] :
     ConnectedSpace (PrimeSpectrum (A ⊗[k] K)) := by
@@ -144,8 +154,9 @@ variable {B : Type w} [CommRing B] [Algebra k B]
 
 include hA
 
-/-- The fibre of `Spec (B ⊗[k] A) → Spec B` over a point `x` is the spectrum of `A ⊗[k] κ(x)`,
-which is connected when `A` is geometrically connected. -/
+/-- The fibre of $`\operatorname{Spec} (B \otimes_{k} A) \to \operatorname{Spec} B` over a point
+{lean}`x` is the spectrum of $`A \otimes_{k} \kappa(x)`, which is connected when {lean}`A` is
+geometrically connected. -/
 private theorem connectedSpace_primeSpectrum_tensorProduct_residueField (x : PrimeSpectrum B) :
     ConnectedSpace (PrimeSpectrum ((B ⊗[k] A) ⊗[B] x.asIdeal.ResidueField)) :=
   let κ := x.asIdeal.ResidueField
@@ -155,8 +166,9 @@ private theorem connectedSpace_primeSpectrum_tensorProduct_residueField (x : Pri
         (Algebra.TensorProduct.comm k κ A).toRingEquiv)
   (homeomorphOfRingEquiv e).connectedSpace_iff.mpr (hA κ)
 
-/-- For an idempotent `e` of `B ⊗[k] A` with `A` geometrically connected, the images of `D(e)` and
-`D(1 - e)` in `Spec B` are complementary: `e` is zero or one on each connected fibre. -/
+/-- For an idempotent {lean}`e` of $`B \otimes_{k} A` with {lean}`A` geometrically connected, the
+images of $`D(e)` and $`D(1 - e)` in $`\operatorname{Spec} B` are complementary: {lean}`e` is zero
+or one on each connected fibre. -/
 private theorem mem_image_comap_basicOpen_one_sub_iff {e : B ⊗[k] A} (he : IsIdempotentElem e)
     (x : PrimeSpectrum B) :
     x ∈ comap (algebraMap B (B ⊗[k] A)) '' basicOpen (1 - e) ↔
@@ -172,9 +184,9 @@ private theorem mem_image_comap_basicOpen_one_sub_iff {e : B ⊗[k] A} (he : IsI
   · rw [map_sub, map_one, h, sub_self]
     exact iff_of_false (not_not_intro IsNilpotent.zero) not_isNilpotent_one
 
-/-- **The tensor product of a connected algebra and a geometrically connected algebra is
-connected.** If the spectrum of `B` is connected and the spectrum of `A ⊗[k] K` is connected for
-every field `K` over `k`, then the spectrum of `B ⊗[k] A` is connected. -/
+/-- *The tensor product of a connected algebra and a geometrically connected algebra is connected.*
+If the spectrum of {lean}`B` is connected and the spectrum of $`A \otimes_{k} K` is connected for
+every field $`K` over {lean}`k`, then the spectrum of $`B \otimes_{k} A` is connected. -/
 theorem connectedSpace_primeSpectrum_tensorProduct_of_forall_field
     [ConnectedSpace (PrimeSpectrum B)] : ConnectedSpace (PrimeSpectrum (B ⊗[k] A)) := by
   obtain ⟨x⟩ : Nonempty (PrimeSpectrum B) := inferInstance

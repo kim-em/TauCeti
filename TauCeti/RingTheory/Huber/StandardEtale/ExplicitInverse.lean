@@ -11,45 +11,51 @@ import Mathlib.Data.Fin.SuccPred
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.GaussValuation
 
+set_option doc.verso true
+
 /-!
 # Explicit Jacobian inverses for standard étale presentations
 
-In a standard étale presentation $C = A\langle T_1, \dots, T_N\rangle /
-\overline{(F_1, \dots, F_N)}$ over a complete Hausdorff Tate pair $(A, A^+)$ with
-pseudo-uniformiser $\varpi$, the formal Jacobian determinant $J = \det(\partial F_i / \partial T_j)$
-becomes invertible in $C$ with $\varpi^k \cdot \pi(J)^{-1} \in C^+$. Adjoining one restricted
-variable $T_{N+1}$ and the equation $F'_{N+1} = T_{N+1} \cdot J - \varpi^k$ promotes this implicit
-witness to an explicit coordinate without changing $(C, C^+)$, while squaring the formal Jacobian
-determinant to $J^2$ with scale exponent $2k$. Conversely, for any $A^+$-integral system $F'$ and
-$k' : \mathbb{N}$, the model quotient of `explicitInverseSystem` automatically carries a canonical
-`StandardEtalePresentation` with scale exponent $2k'$.
+In a standard étale presentation
+$`C = A\langle T_1, \dots, T_N\rangle / \overline{(F_1, \dots, F_N)}`
+over a complete Hausdorff Tate pair $`(A, A^+)` with
+pseudo-uniformiser $`\varpi`, the formal Jacobian determinant
+$`J = \det(\partial F_i / \partial T_j)` becomes invertible in $`C` with
+$`\varpi^k \cdot \pi(J)^{-1} \in C^+`. Adjoining one restricted variable $`T_{N+1}` and the equation
+$`F'_{N+1} = T_{N+1} \cdot J - \varpi^k` promotes this implicit witness to an explicit coordinate
+without changing $`(C, C^+)`, while squaring the formal Jacobian determinant to $`J^2` with scale
+exponent $`2k`. Conversely, for any $`A^+`-integral system $`F'` and $`k' : \mathbb{N}`, the model
+quotient of {forward}`TauCeti.Huber.explicitInverseSystem` automatically carries a canonical
+{name}`TauCeti.Huber.StandardEtalePresentation`
+with scale exponent $`2k'`.
 
 ## Main definitions and results
 
-* `TauCeti.Huber.explicitInverseSystem`: enlarges `F' : Fin N' → tateSeries N' A` to
-  `Fin (N' + 1) → tateSeries (N' + 1) A` by appending
-  `T_{N'+1} * castSuccAlgHom (jacobian F') - algebraMap A _ (ϖ ^ k')`.
-* `TauCeti.Huber.jacobian_explicitInverseSystem` and
-  `TauCeti.Huber.pderiv_explicitInverseSystem_last_castSucc`: partial derivatives of the appended
-  relation and the formal Jacobian identity
-  `jacobian (explicitInverseSystem A ϖ F' k') =
-    tateSeries.castSuccAlgHom (tateSeries.jacobian F') ^ 2`.
-* `TauCeti.Huber.StandardEtalePresentation.ofExplicitInverse` and
-  `TauCeti.Huber.StandardEtalePresentation.π_X_last_sq_mul_π_jacobian_of_explicitInverseSystem`:
-  canonical presentation of the model quotient pair of `explicitInverseSystem A ϖ F' k'` with scale
-  exponent `2 * k'`, and the characteristic identity `π(T_{N'}) ^ 2 * π(jacobian) = ϖ ^ (2 * k')`.
-* `TauCeti.Huber.StandardEtalePresentation.withInverseHom` and
-  `TauCeti.Huber.StandardEtalePresentation.withInverse`: upgrades any
-  `P : StandardEtalePresentation Aplus ϖ Cplus` to a presentation of `Cplus` in `P.N + 1`
-  variables using `explicitInverseSystem A ϖ P.F P.k` and scale exponent `2 * P.k`.
+* {forward}`TauCeti.Huber.explicitInverseSystem`: enlarges a system
+  $`F' : \mathrm{Fin}(N') \to A\langle T_1, \dots, T_{N'}\rangle` to a system in $`N' + 1`
+  variables by appending
+  $`T_{N'+1} \cdot \operatorname{castSucc}(\operatorname{jacobian}(F')) - \varpi^{k'}`.
+* {forward}`TauCeti.Huber.jacobian_explicitInverseSystem` and
+  {forward}`TauCeti.Huber.pderiv_explicitInverseSystem_last_castSucc`: partial derivatives of the
+  appended relation and the formal Jacobian identity
+  $`\operatorname{jacobian}(\operatorname{explicitInverseSystem}(A, \varpi, F', k')) = \operatorname{castSucc}(\operatorname{jacobian}(F'))^2`.
+* {forward}`TauCeti.Huber.StandardEtalePresentation.ofExplicitInverse` and
+  {forward}`TauCeti.Huber.StandardEtalePresentation.π_X_last_sq_mul_π_jacobian_of_explicitInverseSystem`:
+  canonical presentation of the model quotient pair of
+  $`\operatorname{explicitInverseSystem}(A, \varpi, F', k')` with scale exponent $`2k'`, and the
+  characteristic identity $`\pi(T_{N'})^2 \cdot \pi(\operatorname{jacobian}) = \varpi^{2k'}`.
+* {forward}`TauCeti.Huber.StandardEtalePresentation.withInverseHom` and
+  {forward}`TauCeti.Huber.StandardEtalePresentation.withInverse`: upgrades any standard étale
+  presentation $`P` of $`C^+` over $`A^+` to a presentation of $`C^+` in $`P.N + 1` variables using
+  $`\operatorname{explicitInverseSystem}(A, \varpi, P.F, P.k)` and scale exponent $`2 \cdot P.k`.
 
 ## References
 
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, Vieweg (1996),
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, Vieweg (1996),
   §1.6–1.7, Proposition 1.7.1.
-* O. Gabber and L. Ramero, *Almost Ring Theory*, Lecture Notes in Math. **1800**, Springer (2003),
+* O. Gabber and L. Ramero, _Almost Ring Theory_, Lecture Notes in Math. *1800*, Springer (2003),
   Lemma 5.4.8.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS **116** (2012), Proposition 6.4.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS *116* (2012), Proposition 6.4.
 -/
 
 public section
@@ -62,13 +68,13 @@ section ExplicitInverse
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- **Enlarged system adjoining the relation `T_{N'} * J(F') = ϖ ^ k'`.** Given `ϖ : A`,
-`F' : Fin N' → tateSeries N' A`, and an exponent `k' : ℕ`, this system in `N' + 1` restricted
-variables keeps the embedded equations `F'_0, …, F'_{N'-1}` and appends
-`T_{N'} * J(F') - ϖ ^ k'`. In a quotient where this system vanishes, the appended equation imposes
-the relation `T_{N'} * J(F') = ϖ ^ k'`; when `ϖ` is a unit in `A` (in particular, a
-pseudouniformiser of a Tate ring), this forces the image of `J(F')` to be invertible in the
-quotient with `T_{N'} = ϖ ^ k' * J(F')⁻¹`. -/
+/-- *Enlarged system adjoining the relation $`T_{N'} \cdot J(F') = \varpi^{k'}`.* Given
+$`\varpi : A`, {lean}`F' : Fin N' → tateSeries N' A`, and an exponent $`k' : \mathbb{N}`, this
+system in $`N' + 1` restricted variables keeps the embedded equations $`F'_0, \ldots, F'_{N'-1}` and
+appends $`T_{N'} \cdot J(F') - \varpi^{k'}`. In a quotient where this system vanishes, the appended
+equation imposes the relation $`T_{N'} \cdot J(F') = \varpi^{k'}`; when {lean}`ϖ` is a unit in
+{lean}`A` (in particular, a pseudouniformiser of a Tate ring), this forces the image of $`J(F')` to
+be invertible in the quotient with $`T_{N'} = \varpi^{k'} \cdot J(F')^{-1}`. -/
 noncomputable def explicitInverseSystem (A : Type*) [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] (ϖ : A) {N' : ℕ} (F' : Fin N' → tateSeries N' A) (k' : ℕ) :
     Fin (N' + 1) → tateSeries (N' + 1) A :=
@@ -91,8 +97,8 @@ theorem explicitInverseSystem_last (ϖ : A) {N' : ℕ} (F' : Fin N' → tateSeri
         algebraMap A (tateSeries (N' + 1) A) (ϖ ^ k') := by
   simp [explicitInverseSystem]
 
-/-- If `ϖ ∈ Aplus` and every equation of `F'` has coefficients in `Aplus`, then every equation of
-`explicitInverseSystem A ϖ F' k'` has coefficients in `Aplus`. -/
+/-- If {lean}`ϖ ∈ Aplus` and every equation of {lean}`F'` has coefficients in {lean}`Aplus`, then
+every equation of {lean}`explicitInverseSystem A ϖ F' k'` has coefficients in {lean}`Aplus`. -/
 theorem explicitInverseSystem_mem_tateSeriesPlus {Aplus : Subring A} {ϖ : A} (hϖ : ϖ ∈ Aplus)
     {N' : ℕ} {F' : Fin N' → tateSeries N' A}
     (hF' : ∀ i, F' i ∈ tateSeriesPlus N' A Aplus) (k' : ℕ) (j : Fin (N' + 1)) :
@@ -136,8 +142,8 @@ theorem pderiv_explicitInverseSystem_last_castSucc (ϖ : A) {N' : ℕ}
   exact congrArg (tateSeries.X (N' + 1) A (Fin.last N') * ·)
     (tateSeries.pderiv_renameAlgHom_apply Fin.castSuccEmb j (tateSeries.jacobian F'))
 
-/-- **The formal Jacobian determinant of `explicitInverseSystem A ϖ F' k'` is the square of the
-embedded Jacobian determinant of `F'`.** -/
+/-- *The formal Jacobian determinant of {lean}`explicitInverseSystem A ϖ F' k'` is the square of the
+embedded Jacobian determinant of {lean}`F'`.* -/
 @[simp]
 theorem jacobian_explicitInverseSystem (ϖ : A) {N' : ℕ} (F' : Fin N' → tateSeries N' A) (k' : ℕ) :
     tateSeries.jacobian (explicitInverseSystem A ϖ F' k') =
@@ -233,11 +239,12 @@ private theorem exists_unit_π_jacobian_explicitInverseSystem (Aplus : Pair A) {
     (by simpa only [Pair.weighted_plus_one_weight Aplus] using
       tateSeries.X_mem_tateSeriesPlus Aplus.plus (Fin.last N'))
 
-/-- **Canonical standard étale presentation of the quotient by `explicitInverseSystem A ϖ F' k'`.**
-For any `A⁺`-integral system `F' : Fin N' → tateSeries N' A` and `k' : ℕ`, the equation
-`T_{N'} · J(F') = ϖ ^ k'` forces `J(F')` to divide the unit `ϖ ^ k'` in the quotient ring, so
-`J(explicitInverseSystem) = J(F') ^ 2` maps to a unit `u` with
-`ϖ ^ (2 * k') · u⁻¹ = T_{N'} ^ 2 ∈ plus`. -/
+/-- *Canonical standard étale presentation of the quotient by
+{lean}`explicitInverseSystem A ϖ F' k'`.* For any $`A^+`-integral system
+{lean}`F' : Fin N' → tateSeries N' A` and $`k' : \mathbb{N}`, the equation
+$`T_{N'} \cdot J(F') = \varpi^{k'}` forces $`J(F')` to divide the unit {lean}`ϖ ^ k'` in the
+quotient ring, so $`J` of {name}`explicitInverseSystem` equals $`J(F')^2` maps to a unit $`u` with
+$`\varpi^{2k'} \cdot u^{-1} = T_{N'}^2 \in \operatorname{plus}`. -/
 noncomputable def ofExplicitInverse (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     {N' : ℕ} (F' : Fin N' → tateSeries N' A) (hF' : ∀ i, F' i ∈ tateSeriesPlus N' A Aplus.plus)
     (k' : ℕ) :
@@ -264,8 +271,8 @@ theorem ofExplicitInverse_k (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUniformizer
     (ofExplicitInverse Aplus hϖ F' hF' k').k = 2 * k' :=
   ofQuotient_k _ _ _ _ _ _
 
-/-- The defining equation family of `ofExplicitInverse` is `explicitInverseSystem A ϖ F' k'`
-(transported along `ofExplicitInverse_N`). -/
+/-- The defining equation family of {name}`ofExplicitInverse` is
+{lean}`explicitInverseSystem A ϖ F' k'` (transported along {name}`ofExplicitInverse_N`). -/
 @[simp]
 theorem ofExplicitInverse_F (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     {N' : ℕ} (F' : Fin N' → tateSeries N' A) (hF' : ∀ i, F' i ∈ tateSeriesPlus N' A Aplus.plus)
@@ -274,8 +281,8 @@ theorem ofExplicitInverse_F (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUniformizer
       (ofExplicitInverse Aplus hϖ F' hF' k').F = explicitInverseSystem A ϖ F' k' :=
   ofQuotient_F _ _ _ _ _ _
 
-/-- The presenting map of `ofExplicitInverse` evaluates on a series as `Ideal.Quotient.mk`
-(transported along `ofExplicitInverse_N`). -/
+/-- The presenting map of {name}`ofExplicitInverse` evaluates on a series as
+{name}`Ideal.Quotient.mk` (transported along {name}`ofExplicitInverse_N`). -/
 @[simp]
 theorem ofExplicitInverse_π_apply (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUniformizer ϖ)
     {N' : ℕ} (F' : Fin N' → tateSeries N' A) (hF' : ∀ i, F' i ∈ tateSeriesPlus N' A Aplus.plus)
@@ -285,9 +292,10 @@ theorem ofExplicitInverse_π_apply (Aplus : Pair A) {ϖ : A} (hϖ : IsPseudoUnif
       Ideal.Quotient.mk (Ideal.span (Set.range (explicitInverseSystem A ϖ F' k'))).closure f :=
   ofQuotient_π_apply _ _ _ _ _ _ f
 
-/-- **Characteristic Jacobian identity for explicit-inverse presentations:** for any presentation
-`Q` whose defining system is `explicitInverseSystem A ϖ F' k'`, the square of the last coordinate
-satisfies `Q.π(T_{N'}) ^ 2 * Q.π(Q.jacobian) = algebraMap A C (ϖ ^ (2 * k'))`. -/
+/-- *Characteristic Jacobian identity for explicit-inverse presentations:* for any presentation
+{lean}`Q` whose defining system is {lean}`explicitInverseSystem A ϖ F' k'`, the square of the last
+coordinate satisfies $`\pi(T_{N'})^2 \cdot \pi(J)` equals {lean}`algebraMap A C (ϖ ^ (2 * k'))`,
+where $`\pi` is {lean}`Q.π` and $`J` is {lean}`Q.jacobian`. -/
 theorem π_X_last_sq_mul_π_jacobian_of_explicitInverseSystem
     {Aplus : Pair A} {ϖ : A}
     {C : Type*} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
@@ -324,8 +332,9 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopo
   {C : Type*} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
   [Algebra A C] {Cplus : Pair C}
 
-/-- Chosen `ϖ ^ P.k`-scaled inverse `ϖ ^ P.k · P.π(P.jacobian)⁻¹ ∈ Cplus.plus` associated to a
-standard étale presentation `P`. -/
+/-- Chosen {lean}`ϖ ^ P.k`-scaled inverse $`\varpi^{k} \cdot \pi(J)^{-1}`, an element of
+{lean}`Cplus.plus`, where $`k` is {lean}`P.k`, $`\pi` is {lean}`P.π` and $`J` is {lean}`P.jacobian`
+associated to a standard étale presentation {lean}`P`. -/
 private noncomputable def scaledJacobianInv
     (P : StandardEtalePresentation Aplus ϖ Cplus) : C :=
   algebraMap A C (ϖ ^ P.k) * ↑P.exists_unit_π_jacobian.choose⁻¹
@@ -374,8 +383,10 @@ private theorem withInversePairHom_toRingHom_apply
   have : CompleteSpace C := P.completeSpace
   rw [withInversePairHom, tateSeriesPair.toRingHom_evalHom, toBasePairHom_toRingHom]
 
-/-- **Extended `A`-algebra quotient homomorphism `tateSeries (P.N + 1) A →ₐ[A] C`** extending `P.π`
-along `tateSeries.castSuccAlgHom` and sending `T_{P.N}` to `ϖ ^ P.k · P.π(P.jacobian)⁻¹ ∈ C⁺`. -/
+/-- *Extended {lean}`A`-algebra quotient homomorphism {lean}`tateSeries (P.N + 1) A →ₐ[A] C`*
+extending {lean}`P.π` along {name}`tateSeries.castSuccAlgHom` and sending $`T_N`, where $`N` is
+{lean}`P.N`, to $`\varpi^{k} \cdot \pi(J)^{-1} \in C^{+}`, where $`k` is {lean}`P.k`, $`\pi` is
+{lean}`P.π` and $`J` is {lean}`P.jacobian`. -/
 noncomputable def withInverseHom (P : StandardEtalePresentation Aplus ϖ Cplus) :
     tateSeries (P.N + 1) A →ₐ[A] C :=
   { P.withInversePairHom.toRingHom with
@@ -383,7 +394,7 @@ noncomputable def withInverseHom (P : StandardEtalePresentation Aplus ϖ Cplus) 
     commutes' a := by
       rw [P.withInversePairHom_toRingHom_apply, tateSeries.coe_algebraMap, weightedEval_C] }
 
-/-- `P.withInverseHom` is continuous. -/
+/-- {lean}`P.withInverseHom` is continuous. -/
 theorem continuous_withInverseHom (P : StandardEtalePresentation Aplus ϖ Cplus) :
     Continuous P.withInverseHom :=
   P.withInversePairHom.continuous_toRingHom
@@ -415,22 +426,26 @@ theorem withInverseHom_castSuccAlgHom
     · simp [← tateSeries.X_eq_weightedX, withInverseHom_X_apply, withInverseTuple]
   exact congrArg (fun φ : tateSeries P.N A →+* C ↦ φ f) hext
 
-/-- On an original coordinate `i : Fin P.N`, `P.withInverseHom` agrees with `P.π`. -/
+/-- On an original coordinate {lean}`i : Fin P.N`, {lean}`P.withInverseHom` agrees with {lean}`P.π`.
+-/
 @[simp]
 theorem withInverseHom_X_castSucc (P : StandardEtalePresentation Aplus ϖ Cplus) (i : Fin P.N) :
     P.withInverseHom (tateSeries.X (P.N + 1) A i.castSucc) = P.π (tateSeries.X P.N A i) := by
   rw [withInverseHom_X_apply, withInverseTuple, Fin.snoc_castSucc]
 
-/-- On the newly adjoined variable `T_{P.N}`, `P.withInverseHom` satisfies the explicit inverse
-relation `P.withInverseHom T_{P.N} * P.π P.jacobian = algebraMap A C (ϖ ^ P.k)`. -/
+/-- On the newly adjoined variable $`T_N`, where $`N` is {lean}`P.N`,, {lean}`P.withInverseHom`
+satisfies the explicit inverse relation $`\varphi(T_N) \cdot \pi(J)` equals
+{lean}`algebraMap A C (ϖ ^ P.k)`, where $`\varphi` is {lean}`P.withInverseHom`, $`N` is {lean}`P.N`,
+$`\pi` is {lean}`P.π` and $`J` is {lean}`P.jacobian`. -/
 theorem withInverseHom_last_mul_π_jacobian (P : StandardEtalePresentation Aplus ϖ Cplus) :
     P.withInverseHom (tateSeries.X (P.N + 1) A (Fin.last P.N)) * P.π P.jacobian =
       algebraMap A C (ϖ ^ P.k) := by
   rw [withInverseHom_X_apply, withInverseTuple, Fin.snoc_last, P.jacobian_def,
     ← P.exists_unit_π_jacobian.choose_spec.1, mul_comm, mul_scaledJacobianInv]
 
-/-- On the newly adjoined variable `T_{P.N}`, `P.withInverseHom` evaluates to the `ϖ ^ P.k`-scaled
-inverse of any unit `u : Cˣ` representing `P.π P.jacobian`. -/
+/-- On the newly adjoined variable $`T_N`, where $`N` is {lean}`P.N`,, {lean}`P.withInverseHom`
+evaluates to the {lean}`ϖ ^ P.k`-scaled inverse of any unit $`u : C^x` representing
+{lean}`P.π P.jacobian`. -/
 theorem withInverseHom_last (P : StandardEtalePresentation Aplus ϖ Cplus)
     {u : Cˣ} (hu : (u : C) = P.π P.jacobian) :
     P.withInverseHom (tateSeries.X (P.N + 1) A (Fin.last P.N)) =
@@ -443,7 +458,7 @@ theorem withInverseHom_last (P : StandardEtalePresentation Aplus ϖ Cplus)
     _ = algebraMap A C (ϖ ^ P.k) * ↑u⁻¹ * (u : C) := by
         rw [mul_assoc, Units.inv_mul, mul_one]
 
-/-- The extended homomorphism `P.withInverseHom` is a topological quotient map. -/
+/-- The extended homomorphism {lean}`P.withInverseHom` is a topological quotient map. -/
 theorem isQuotientMap_withInverseHom (P : StandardEtalePresentation Aplus ϖ Cplus) :
     Topology.IsQuotientMap P.withInverseHom :=
   Topology.IsQuotientMap.of_comp (tateSeries.continuous_renameAlgHom Fin.castSuccEmb)
@@ -528,8 +543,8 @@ private theorem le_ker_withInverseHom (P : StandardEtalePresentation Aplus ϖ Cp
     map_sub, map_mul, AlgHom.commutes, withInverseHom_castSuccAlgHom]
   rw [← P.jacobian_def, P.withInverseHom_last_mul_π_jacobian, sub_self]
 
-/-- The kernel of `P.withInverseHom` is the closure of the ideal generated by the enlarged system
-`explicitInverseSystem A ϖ P.F P.k`. -/
+/-- The kernel of {lean}`P.withInverseHom` is the closure of the ideal generated by the enlarged
+system {lean}`explicitInverseSystem A ϖ P.F P.k`. -/
 theorem ker_withInverseHom (P : StandardEtalePresentation Aplus ϖ Cplus) :
     RingHom.ker (P.withInverseHom : tateSeries (P.N + 1) A →+* C) =
       (Ideal.span (Set.range (explicitInverseSystem A ϖ P.F P.k))).closure :=
@@ -562,10 +577,11 @@ private theorem mem_plus_iff_isIntegral_withInverseHom
     exact fun hc ↦ Subring.integralClosure_subring_le_iff.mpr hmap_le
       ((mem_integralClosure_iff _ _).mpr hc)
 
-/-- **Upgrade a `StandardEtalePresentation` by adjoining an explicit scaled Jacobian inverse.**
-Given `P : StandardEtalePresentation Aplus ϖ Cplus`, this produces a new presentation of the *same*
-Huber pair `Cplus` in `P.N + 1` variables with equations `explicitInverseSystem A ϖ P.F P.k`,
-projection `P.withInverseHom`, and scale exponent `2 * P.k`. -/
+/-- *Upgrade a {name}`StandardEtalePresentation` by adjoining an explicit scaled Jacobian inverse.*
+Given {lean}`P : StandardEtalePresentation Aplus ϖ Cplus`, this produces a new presentation of the
+_same_ Huber pair {lean}`Cplus` in {lean}`P.N + 1` variables with equations
+{lean}`explicitInverseSystem A ϖ P.F P.k`, projection {lean}`P.withInverseHom`, and scale exponent
+{lean}`2 * P.k`. -/
 noncomputable def withInverse (P : StandardEtalePresentation Aplus ϖ Cplus) :
     StandardEtalePresentation Aplus ϖ Cplus where
   isPseudoUniformizer := P.isPseudoUniformizer
@@ -596,30 +612,32 @@ theorem withInverse_N (P : StandardEtalePresentation Aplus ϖ Cplus) :
 theorem withInverse_k (P : StandardEtalePresentation Aplus ϖ Cplus) :
     P.withInverse.k = 2 * P.k := (rfl)
 
-/-- The defining equation family of `P.withInverse` is `explicitInverseSystem A ϖ P.F P.k`
-(transported along `P.withInverse_N`). -/
+/-- The defining equation family of {lean}`P.withInverse` is
+{lean}`explicitInverseSystem A ϖ P.F P.k` (transported along {lean}`P.withInverse_N`). -/
 @[simp]
 theorem withInverse_F (P : StandardEtalePresentation Aplus ϖ Cplus) :
     cast (congrArg (fun n ↦ Fin n → tateSeries n A) P.withInverse_N) P.withInverse.F =
       explicitInverseSystem A ϖ P.F P.k := (rfl)
 
-/-- The presenting map of `P.withInverse` evaluates on a series as `P.withInverseHom`
-(transported along `P.withInverse_N`). -/
+/-- The presenting map of {lean}`P.withInverse` evaluates on a series as {lean}`P.withInverseHom`
+(transported along {lean}`P.withInverse_N`). -/
 @[simp]
 theorem withInverse_π_apply (P : StandardEtalePresentation Aplus ϖ Cplus)
     (f : tateSeries (P.N + 1) A) :
     P.withInverse.π (cast (congrArg (tateSeries · A) P.withInverse_N.symm) f) =
       P.withInverseHom f := (rfl)
 
-/-- On an original coordinate `i : Fin P.N`, `P.withInverse.π` agrees with `P.π`. -/
+/-- On an original coordinate {lean}`i : Fin P.N`, {lean}`P.withInverse.π` agrees with {lean}`P.π`.
+-/
 theorem withInverse_π_X_castSucc (P : StandardEtalePresentation Aplus ϖ Cplus) (i : Fin P.N) :
     P.withInverse.π (tateSeries.X P.withInverse.N A (Fin.cast P.withInverse_N.symm i.castSucc)) =
       P.π (tateSeries.X P.N A i) := by
   rw [tateSeries.X_cast P.withInverse_N i.castSucc, withInverse_π_apply,
     withInverseHom_X_castSucc]
 
-/-- On the newly adjoined coordinate `T_{P.N}`, `P.withInverse.π` evaluates to the
-`ϖ ^ P.k`-scaled inverse of any unit `u : Cˣ` representing `P.π P.jacobian`. -/
+/-- On the newly adjoined coordinate $`T_N`, where $`N` is {lean}`P.N`,, {lean}`P.withInverse.π`
+evaluates to the {lean}`ϖ ^ P.k`-scaled inverse of any unit $`u : C^x` representing
+{lean}`P.π P.jacobian`. -/
 theorem withInverse_π_X_last (P : StandardEtalePresentation Aplus ϖ Cplus)
     {u : Cˣ} (hu : (u : C) = P.π P.jacobian) :
     P.withInverse.π

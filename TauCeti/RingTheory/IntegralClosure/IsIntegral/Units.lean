@@ -9,27 +9,32 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 
 import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilating polynomials of units with integral inverses
 
-If `y` is a unit of a (possibly noncommutative) `K`-algebra `A` whose inverse is integral over the
-commutative ring `K`, reversing a monic polynomial annihilating `y⁻¹` produces a polynomial
-`p : K[X]` with constant term `p.coeff 0 = 1` and `Polynomial.aeval y p = 0`
-(`IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero`).
+If $`y` is a unit of a (possibly noncommutative) $`K`-algebra $`A` whose inverse is integral over
+the commutative ring $`K`, reversing a monic polynomial annihilating $`y^{-1}` produces a polynomial
+$`p : K[X]` with constant term $`\operatorname{coeff}(p, 0) = 1` and
+$`\operatorname{aeval}(y, p) = 0` ({forward}`IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero`).
 
 ## Main results
 
-* `IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero`: a unit `y` with `IsIntegral K (↑hy.unit⁻¹)`
-  is annihilated by a polynomial `p : K[X]` with `p.coeff 0 = 1`.
+* {forward}`IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero`: a unit $`y` with $`y^{-1}` integral
+  over $`K` (see {name}`IsIntegral`) is annihilated by a polynomial $`p : K[X]` with
+  $`\operatorname{coeff}(p, 0) = 1`.
 -/
 
 public section
 
 open Polynomial
 
-/-- If `y` is a unit of an algebra `A` over a commutative ring `K` and its inverse is integral
-over `K`, then `y` is annihilated by a polynomial `p : K[X]` with constant term `p.coeff 0 = 1`. -/
+/-- If {lean}`y` is a unit of an algebra {lean}`A` over a commutative ring {lean}`K` and its inverse
+is integral over {lean}`K`, then {lean}`y` is annihilated by a polynomial $`p : K[X]` with constant
+term $`\operatorname{coeff}(p, 0) = 1`. -/
 theorem IsUnit.exists_coeff_zero_eq_one_and_aeval_eq_zero {K A : Type*} [CommRing K] [Ring A]
     [Algebra K A] {y : A} (hy : IsUnit y) (hy_int : IsIntegral K (↑hy.unit⁻¹ : A)) :
     ∃ p : K[X], p.coeff 0 = 1 ∧ aeval y p = 0 := by

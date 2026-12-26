@@ -60,30 +60,33 @@ Consequently every linear map from it to a topological module is continuous, by 
   6.18(1), and concludes continuity as well as openness onto the image. Here
   {forward}`TauCeti.Huber.IsTateRing.isModuleTopology` supplies continuity, while
   {forward}`LinearMap.isStrictMap_of_isClosed_range_of_isTateRing` supplies strictness under a
-  closed-range hypothesis. The proposition itself is `LinearMap.isStrictMap_of_module_finite`, which
-  obtains closedness of the range from `TauCeti.Huber.isClosed_of_isNoetherian`.
+  closed-range hypothesis. The proposition itself is
+  {name (scope := "TauCeti.RingTheory.Huber.StrictMorphism")}`LinearMap.isStrictMap_of_module_finite`,
+  which obtains closedness of the range from
+  {name (scope := "TauCeti.RingTheory.Huber.ClosedSubmodule")}`TauCeti.Huber.isClosed_of_isNoetherian`.
 * L. Henkel, _An Open Mapping Theorem for rings which have a zero sequence of units_,
   [arXiv:1407.5647](https://arxiv.org/abs/1407.5647).
 
 ## Provenance
 
-{forward}`TauCeti.Huber.IsTateRing.isModuleTopology` is adapted from the AINTLIB project
-(Chris Birkbeck, Apache-2.0), `projects/AdicSpaces/Adic spaces/WedhornBanachTheorem.lean` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, whose private
-`continuous_of_moduleFinite_of_topNilpUnit` (lines 1113-1149) proves the continuity consequence by
-the same route: present the source as a topological quotient along a finite generating family, then
-transfer continuity across the quotient.
+{forward}`TauCeti.Huber.IsTateRing.isModuleTopology` is adapted from the AINTLIB project (Chris
+Birkbeck, Apache-2.0), the file WedhornBanachTheorem.lean in the directory projects/AdicSpaces/Adic
+spaces at commit 37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c, whose private continuity lemma for finite
+modules over a ring with a topologically nilpotent unit (lines 1113-1149) proves the continuity
+consequence by the same route: present the source as a topological quotient along a finite
+generating family, then transfer continuity across the quotient.
 
 The proof is not transcribed, and the route is only the same as far as the presentation. There the
-presentation map is built by hand, its openness is discharged by a `wedhorn_6_16_of_topNilpUnit`
-that this repository does not have, and continuity is then pushed across the quotient by hand, in
-twenty-five lines. Here the presentation is
+presentation map is built by hand, its openness is discharged by a version of Wedhorn's Theorem 6.16
+for rings with a topologically nilpotent unit that this repository does not have, and continuity is
+then pushed across the quotient by hand, in twenty-five lines. Here the presentation is
 {forward}`TauCeti.Huber.IsTateRing.isQuotientMap_linearCombination` above, and what is transferred
 is not continuity of one map but the module topology itself, after which every linear map out of the
 source is continuous by Mathlib's {name}`IsModuleTopology.continuous_of_linearMap`. The hypotheses
-differ too: the topologically nilpotent unit is supplied by `[IsTateRing A]` rather than taken as an
-explicit argument, and in the consequence the target is asked only to be a topological $`A`-module,
-where the source lemma asks it to be complete, separated and countably uniform.
+differ too: the topologically nilpotent unit is supplied by an instance of
+{name}`TauCeti.Huber.IsTateRing` on $`A` rather than taken as an explicit argument, and in the
+consequence the target is asked only to be a topological $`A`-module, where the source lemma asks
+it to be complete, separated and countably uniform.
 
 -/
 
@@ -127,8 +130,10 @@ complete first-countable uniform module to a completely metrisable module is str
 its range is closed. The target needs only continuous constant scalar actions.
 
 The closed range supplies a Baire target for the corestriction. This is the strictness step of
-Wedhorn Proposition 6.18(2); `LinearMap.isStrictMap_of_module_finite` additionally obtains
-continuity and closedness of the range from its finite and noetherian module hypotheses. -/
+Wedhorn Proposition 6.18(2);
+{name (scope := "TauCeti.RingTheory.Huber.StrictMorphism")}`LinearMap.isStrictMap_of_module_finite`
+additionally obtains continuity and closedness of the range from its finite and noetherian module
+hypotheses. -/
 theorem isStrictMap_of_isClosed_range_of_isTateRing
     [TopologicalSpace.IsCompletelyMetrizableSpace N] (f : M →ₗ[A] N)
     (hfc : ContinuousAt (f : M → N) 0) (hr : IsClosed (f.range : Set N)) :
@@ -148,18 +153,18 @@ variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [Comple
   [T0Space N] [BaireSpace N] [Module A N] [ContinuousSMul A N]
   {ι : Type*} [Fintype ι]
 
-/-- *A finite spanning family presents {lean}`N` as an open quotient of `Aᶥ`.* The
-linear-combination map `a ↦ ∑ aᵢ • gᵢ` is surjective because {lean}`g` spans and continuous because
-the action is, hence open by {name}`LinearMap.isOpenMap_of_isTateRing`.
+/-- *A finite spanning family presents {lean}`N` as an open quotient of $`A^{\iota}`.* The
+linear-combination map $`a \mapsto \sum_i a_i \cdot g_i` is surjective because {lean}`g` spans and
+continuous because the action is, hence open by {name}`LinearMap.isOpenMap_of_isTateRing`.
 
 Openness is the content. It is what turns "every element of {lean}`N` is a combination of the
 $`g_i`" into "every _small_ element is a combination with _small_ coefficients", and that
 quantitative form is what the Banach-theorem arguments over a Tate ring consume. It is the open
 presentation used by the BGR §3.7.2/1 density argument,
-`TauCeti.Huber.eq_top_of_dense_of_module_finite`.
+{name (scope := "TauCeti.RingTheory.Huber.DenseSubmodule")}`TauCeti.Huber.eq_top_of_dense_of_module_finite`.
 
 The target is $`T_0` and Baire, and {lean}`g` spans. The source of
-{name}`LinearMap.isOpenMap_of_isTateRing` is instantiated at $`\iota \to A`, where the `Pi`
+{name}`LinearMap.isOpenMap_of_isTateRing` is instantiated at $`\iota \to A`, where the Pi
 instances transfer completeness, uniform additive group structure, and first countability from
 {lean}`A`. -/
 theorem IsTateRing.isOpenMap_linearCombination (g : ι → N)
@@ -213,27 +218,33 @@ explicitly, as {tactic}`have := IsTateRing.isModuleTopology (A := A) (M := M)`.
 For a finite complete normed module with continuous scalar action, import
 {module -checked}`Mathlib.Analysis.Normed.Group.Uniform` and
 {module}`Mathlib.Topology.Baire.CompleteMetrizable` to supply the topological additive group and
-Baire hypotheses by instance. After obtaining the witness as above, `eq_moduleTopology A M`
-identifies the norm topology with {lean}`moduleTopology A M`. This is the topology comparison used
-in Johansson–Newton, _Extended eigenvarieties for overconvergent cohomology_, §2.1; see also
-Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §3.7.3.
+Baire hypotheses by instance. After obtaining the witness as above, {name}`eq_moduleTopology`
+applied to {lean}`A` and {lean}`M` identifies the norm topology with {lean}`moduleTopology A M`.
+This is the topology comparison used in Johansson–Newton, _Extended eigenvarieties for
+overconvergent cohomology_, §2.1; see also Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_,
+§3.7.3.
 
 The *continuity conjunct* of Wedhorn Proposition 6.18(2) is the immediate consequence: with that in
-scope, `IsModuleTopology.continuous_of_linearMap f` gives `Continuous f` for every linear
-`f : M →ₗ[A] N` into every topological {lean}`A`-module $`N`, with no continuity hypothesis on $`f`
-— finiteness of the source is what supplies it. Two hypotheses of 6.18(2) are absent from that
-consequence, and their absence is the content. {lean}`A` is *not* asked to be noetherian: that
-hypothesis is spent entirely on closedness of the range, which continuity does not need. And the
-target is asked only to be a topological {lean}`A`-module — no completeness, no separation, no
-countably generated uniformity, not even a uniform structure. Both are genuine weakenings, not
-oversights; the source carries the whole burden, as it must, since it is the source being finitely
-generated that makes the quotient presentation available. The openness conjunct of 6.18(2) is
-{name}`LinearMap.isStrictMap_of_isClosed_range_of_isTateRing`, which takes the closed range as a
-hypothesis; `LinearMap.isStrictMap_of_module_finite` combines the two conjuncts into 6.18(2).
+scope, {name}`IsModuleTopology.continuous_of_linearMap` applied to $`f` gives continuity of $`f`
+({name}`Continuous`) for every linear map $`f` from $`M` into every topological {lean}`A`-module
+$`N`, with no continuity hypothesis on $`f` — finiteness of the source is what supplies it. Two
+hypotheses of 6.18(2) are absent from that consequence, and their absence is the content. {lean}`A`
+is *not* asked to be
+noetherian: that hypothesis is spent entirely on closedness of the range, which continuity does not
+need. And the target is asked only to be a topological {lean}`A`-module — no completeness, no
+separation, no countably generated uniformity, not even a uniform structure. Both are genuine
+weakenings, not oversights; the source carries the whole burden, as it must, since it is the source
+being finitely generated that makes the quotient presentation available. The openness conjunct of
+6.18(2) is {name}`LinearMap.isStrictMap_of_isClosed_range_of_isTateRing`, which takes the closed
+range as a hypothesis;
+{name (scope := "TauCeti.RingTheory.Huber.StrictMorphism")}`LinearMap.isStrictMap_of_module_finite`
+combines the two conjuncts into 6.18(2).
 
-Mathlib's `LinearMap.continuous_of_finiteDimensional` is the same phenomenon over a complete
-nontrivially normed field, where finite-dimensionality plays the role finite generation plays here;
-neither statement subsumes the other, since a Tate ring need not be a field. -/
+Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Module.FiniteDimension")}`LinearMap.continuous_of_finiteDimensional`
+is the same phenomenon over a complete nontrivially normed field, where finite-dimensionality plays
+the role finite generation plays here; neither statement subsumes the other, since a Tate ring need
+not be a field. -/
 theorem IsTateRing.isModuleTopology : IsModuleTopology A M := by
   obtain ⟨n, g, hspan⟩ := Module.Finite.exists_fin (R := A) (M := M)
   exact ⟨(IsTateRing.isQuotientMap_linearCombination g hspan).eq_coinduced.trans

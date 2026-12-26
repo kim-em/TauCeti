@@ -16,49 +16,62 @@ import TauCeti.RingTheory.AdicCompletion.CofinalLimit
 import TauCeti.RingTheory.AdicCompletion.Coprime
 import TauCeti.RingTheory.AdicCompletion.Extended
 import TauCeti.RingTheory.AdicCompletion.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completions of invariant rings and completed-local quotient comparison
 
-Let a finite group `G` act on a commutative ring `S` by ring automorphisms over a Noetherian
-invariant base ring `A` (`[Algebra.IsInvariant A S G]`) with `[Module.Finite A S]`, without any
-invertibility assumption on `#G`. Exactness of `I`-adic completion on `0 → S^G → S → S^{#G}`
-together with `AdicCompletion.mapAlgebraMapLinearEquiv` identifies the image of
-`AdicCompletion I A →ₐ[A] AdicCompletion (I S) S` with the `G`-fixed subring even when `A → S` is
-not injective.
+Let a finite group $`G` act on a commutative ring $`S` by ring automorphisms over a Noetherian
+invariant base ring $`A` ({name}`Algebra.IsInvariant` for $`A`, $`S` and $`G`) with
+{name}`Module.Finite` for $`A` and $`S`, without any invertibility assumption on $`\#G`. Exactness
+of $`I`-adic completion on $`0 \to S^G \to S \to S^{\#G}` together with
+{name}`AdicCompletion.mapAlgebraMapLinearEquiv` identifies the image of the $`A`-algebra map
+({name}`AlgHom`) from {name}`AdicCompletion` of $`A` at $`I` to {name}`AdicCompletion` of $`S` at
+$`I S` with the $`G`-fixed subring even when $`A \to S` is not injective.
 
-At a maximal ideal `𝔪` of `S` lying over `𝔭` in `A`, the `G`-orbit of `𝔪` is a finite family of
-pairwise coprime maximal ideals whose intersection has a power inside `𝔭 S`
-(`Ideal.pow_card_mem_map_under`). Cofinal invariance, `AdicCompletion.coprimeEquiv`, and Shapiro's
-lemma on the orbit identify the image of `AdicCompletion 𝔭 A →ₐ[A] AdicCompletion 𝔪 S` with the
-`(MulAction.stabilizer G 𝔪)`-fixed subring (injective under `[FaithfulSMul A S]`). Consequently,
-when `[FaithfulSMul A S]` and `[FaithfulSMul B S]`, for any subgroup `H ≥ MulAction.stabilizer G 𝔪`
-and `H`-invariant intermediate ring `B` with `𝔪` lying over `𝔮` in `B`,
-`AdicCompletion 𝔭 A ≃ₐ[A] AdicCompletion 𝔮 B`, completed stalks at `𝔭` and `𝔮` are isomorphic, and
-local regularity transfers between any localizations `Aₚ` at `𝔭` and `B_𝔮` at `𝔮`.
+At a maximal ideal $`\mathfrak{m}` of $`S` lying over $`\mathfrak{p}` in $`A`, the $`G`-orbit of
+$`\mathfrak{m}` is a finite family of pairwise coprime maximal ideals whose intersection has a power
+inside $`\mathfrak{p} S` ({name}`Ideal.pow_card_mem_map_under`). Cofinal invariance,
+{name}`AdicCompletion.coprimeEquiv`, and Shapiro's lemma on the orbit identify the image of the
+$`A`-algebra map from {name}`AdicCompletion` of $`A` at 𝔭 to {name}`AdicCompletion` of $`S` at 𝔪
+with the ({name}`MulAction.stabilizer` of 𝔪 in $`G`)-fixed subring (injective under
+{name}`FaithfulSMul` for $`A` and $`S`). Consequently, under
+{name}`FaithfulSMul` for $`A` and $`S` and for $`B` and $`S`, for any subgroup $`H` containing
+{name}`MulAction.stabilizer` of 𝔪 in $`G` and $`H`-invariant intermediate ring $`B` with
+$`\mathfrak{m}` lying over $`\mathfrak{q}` in $`B`, an $`A`-algebra isomorphism between
+{name}`AdicCompletion` of $`A` at 𝔭 and {name}`AdicCompletion` of $`B` at 𝔮, completed stalks at
+$`\mathfrak{p}` and $`\mathfrak{q}` are isomorphic, and local regularity transfers between any
+localizations $`A_p` at $`\mathfrak{p}` and $`B_{\mathfrak{q}}` at $`\mathfrak{q}`.
 
 ## Main definitions and results
 
-* `TauCeti.Algebra.IsInvariant.mem_range_mapₐ_ofId_iff`: the image of `AdicCompletion I A` in
-  `AdicCompletion (I S) S` is the `G`-fixed subring.
-* `TauCeti.Algebra.IsInvariant.mapₐ_ofId_injective_of_isMaximal` and
-  `TauCeti.Algebra.IsInvariant.mem_range_mapₐ_ofId_iff_of_isMaximal`: injectivity (under
-  `[FaithfulSMul A S]`) and decomposition-group fixed-point image at a maximal ideal `𝔪`.
-* `TauCeti.Algebra.IsInvariant.mapₐ_ofId_bijective_of_stabilizer_le` and
-  `TauCeti.Algebra.IsInvariant.adicCompletionEquivOfStabilizerLe`: `AdicCompletion 𝔭 A ≃ₐ[A]
-  AdicCompletion 𝔮 B` when `MulAction.stabilizer G 𝔪 ≤ H`.
-* `TauCeti.Algebra.IsInvariant.adicCompletionAtPrimeEquivOfStabilizerLe` (with
-  `adicCompletionAtPrimeEquivOfStabilizerLe_mapₐ` and
-  `adicCompletionAtPrimeEquivOfStabilizerLe_apply`) and
-  `TauCeti.Algebra.IsInvariant.isRegularLocalRing_atPrime_iff_of_stabilizer_le`: completed-stalk
-  isomorphism and local regularity comparison between localizations `Aₚ` and `B_𝔮`.
+* {forward}`TauCeti.Algebra.IsInvariant.mem_range_mapₐ_ofId_iff`: the image of
+  {name}`AdicCompletion` of $`A` at $`I` in {name}`AdicCompletion` of $`S` at $`I S` is the
+  $`G`-fixed subring.
+* {forward}`TauCeti.Algebra.IsInvariant.mapₐ_ofId_injective_of_isMaximal` and
+  {forward}`TauCeti.Algebra.IsInvariant.mem_range_mapₐ_ofId_iff_of_isMaximal`: injectivity (under
+  {name}`FaithfulSMul` for $`A` and $`S`) and decomposition-group fixed-point image at a
+  maximal ideal $`\mathfrak{m}`.
+* {forward}`TauCeti.Algebra.IsInvariant.mapₐ_ofId_bijective_of_stabilizer_le` and
+  {forward}`TauCeti.Algebra.IsInvariant.adicCompletionEquivOfStabilizerLe`: an $`A`-algebra
+  isomorphism between {name}`AdicCompletion` of $`A` at 𝔭 and {name}`AdicCompletion` of $`B` at 𝔮
+  when $`H` contains {name}`MulAction.stabilizer` of 𝔪 in $`G`.
+* {forward}`TauCeti.Algebra.IsInvariant.adicCompletionAtPrimeEquivOfStabilizerLe` (with
+  {forward (full := TauCeti.Algebra.IsInvariant.adicCompletionAtPrimeEquivOfStabilizerLe_mapₐ)}`adicCompletionAtPrimeEquivOfStabilizerLe_mapₐ`
+  and
+  {forward (full := TauCeti.Algebra.IsInvariant.adicCompletionAtPrimeEquivOfStabilizerLe_apply)}`adicCompletionAtPrimeEquivOfStabilizerLe_apply`)
+  and {forward}`TauCeti.Algebra.IsInvariant.isRegularLocalRing_atPrime_iff_of_stabilizer_le`:
+  completed-stalk isomorphism and local regularity comparison between localizations $`A_p` and
+  $`B_{\mathfrak{q}}`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter V, §2, no. 2, and *Lie Groups and Lie Algebras*,
+* N. Bourbaki, _Commutative Algebra_, Chapter V, §2, no. 2, and _Lie Groups and Lie Algebras_,
   Chapter V, §5, Exercise 8.
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé V, §2.
-* L. Smith, *Polynomial Invariants of Finite Groups*, §7.5.
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé V, §2.
+* L. Smith, _Polynomial Invariants of Finite Groups_, §7.5.
 -/
 
 public section
@@ -210,10 +223,11 @@ private theorem extendedSubalgebraEquiv_map_toAlgHom (I : Ideal A)
   apply AdicCompletion.mapₐ_congr; intro; rfl
 
 variable {G} [Finite G] [IsNoetherianRing A] [Module.Finite A S] in
-/-- **Invariants of an adic completion along an extended ideal.** For a finite group `G` acting on
-`S` with Noetherian invariant base ring `A` (`[Algebra.IsInvariant A S G]`, not necessarily
-injective into `S`) and `S` module-finite over `A`, the image of `AdicCompletion I A` inside
-`AdicCompletion (I.map (algebraMap A S)) S` consists precisely of the `G`-fixed elements. -/
+/-- *Invariants of an adic completion along an extended ideal.* For a finite group {lean}`G` acting
+on {lean}`S` with Noetherian invariant base ring {lean}`A` ({lean}`[Algebra.IsInvariant A S G]`, not
+necessarily injective into {lean}`S`) and {lean}`S` module-finite over {lean}`A`, the image of
+{lean}`AdicCompletion I A` inside {lean}`AdicCompletion (I.map (algebraMap A S)) S` consists
+precisely of the {lean}`G`-fixed elements. -/
 theorem mem_range_mapₐ_ofId_iff [Algebra.IsInvariant A S G] (I : Ideal A)
     (hle : I ≤ (I.map (algebraMap A S)).comap (Algebra.ofId A S) :=
       fun _ hx ↦ Ideal.mem_comap.mpr (Ideal.mem_map_of_mem _ hx))
@@ -309,10 +323,10 @@ private theorem orbitPiMapₐ_bijective [Algebra.IsInvariant A S G] :
       (fun _ hx ↦ Ideal.mem_comap.mpr (map_le_orbitInf G 𝔭 𝔪 hx))
       (exists_orbitInf_pow_le_map G 𝔭 𝔪))
 
-/-- **Completed invariant ring injects into completion at a maximal ideal.** For a finite group `G`
-acting on `S` with Noetherian faithful invariant base ring `A` and `S` module-finite over `A`, if
-`𝔪` is a maximal ideal of `S` lying over `𝔭` in `A`, then
-`AdicCompletion 𝔭 A →ₐ[A] AdicCompletion 𝔪 S` is injective. -/
+/-- *Completed invariant ring injects into completion at a maximal ideal.* For a finite group
+{lean}`G` acting on {lean}`S` with Noetherian faithful invariant base ring {lean}`A` and {lean}`S`
+module-finite over {lean}`A`, if {lean}`𝔪` is a maximal ideal of {lean}`S` lying over {lean}`𝔭` in
+{lean}`A`, then {lean}`AdicCompletion 𝔭 A →ₐ[A] AdicCompletion 𝔪 S` is injective. -/
 theorem mapₐ_ofId_injective_of_isMaximal [Algebra.IsInvariant A S G]
     (h𝔭𝔪 : 𝔭 ≤ 𝔪.comap (Algebra.ofId A S) :=
       fun a ha ↦ Ideal.mem_comap.mpr ((𝔪.mem_of_liesOver 𝔭 a).mp ha)) :
@@ -345,10 +359,11 @@ private theorem orbitPiMapₐ_mapₐ_toAlgHom (g : G)
 
 variable {G} in
 omit [FaithfulSMul A S] in
-/-- **Decomposition-group invariants of the completion at a maximal ideal.** For a finite group `G`
-acting on `S` with Noetherian invariant base ring `A` and `S` module-finite over `A`, if `𝔪` is a
-maximal ideal of `S` lying over `𝔭` in `A`, then the image of `AdicCompletion 𝔭 A` inside
-`AdicCompletion 𝔪 S` consists precisely of the `(MulAction.stabilizer G 𝔪)`-fixed elements. -/
+/-- *Decomposition-group invariants of the completion at a maximal ideal.* For a finite group
+{lean}`G` acting on {lean}`S` with Noetherian invariant base ring {lean}`A` and {lean}`S`
+module-finite over {lean}`A`, if {lean}`𝔪` is a maximal ideal of {lean}`S` lying over {lean}`𝔭` in
+{lean}`A`, then the image of {lean}`AdicCompletion 𝔭 A` inside {lean}`AdicCompletion 𝔪 S` consists
+precisely of the {lean}`(MulAction.stabilizer G 𝔪)`-fixed elements. -/
 theorem mem_range_mapₐ_ofId_iff_of_isMaximal [Algebra.IsInvariant A S G]
     (h𝔭𝔪 : 𝔭 ≤ 𝔪.comap (Algebra.ofId A S) :=
       fun a ha ↦ Ideal.mem_comap.mpr ((𝔪.mem_of_liesOver 𝔭 a).mp ha))
@@ -408,10 +423,10 @@ variable {A B S G : Type*} [CommRing A] [CommRing B] [CommRing S]
   (H : Subgroup G) [SMulCommClass H B S] [Algebra.IsInvariant B S H] [FaithfulSMul B S]
   (𝔭 : Ideal A) (𝔮 : Ideal B) (𝔪 : Ideal S) [𝔪.IsMaximal] [𝔪.LiesOver 𝔭] [𝔪.LiesOver 𝔮]
 
-/-- **Completed-local quotient comparison.** If `H ≤ G` contains `MulAction.stabilizer G 𝔪` for a
-maximal ideal `𝔪` of `S`, and `B` is an `H`-invariant intermediate ring between `A` and `S` with `𝔪`
-lying over `𝔮` in `B` and `𝔭` in `A`, then `AdicCompletion 𝔭 A →ₐ[A] AdicCompletion 𝔮 B` is
-bijective. -/
+/-- *Completed-local quotient comparison.* If $`H \le G` contains {lean}`MulAction.stabilizer G 𝔪`
+for a maximal ideal {lean}`𝔪` of {lean}`S`, and {lean}`B` is an {lean}`H`-invariant intermediate
+ring between {lean}`A` and {lean}`S` with {lean}`𝔪` lying over {lean}`𝔮` in {lean}`B` and {lean}`𝔭`
+in {lean}`A`, then {lean}`AdicCompletion 𝔭 A →ₐ[A] AdicCompletion 𝔮 B` is bijective. -/
 theorem mapₐ_ofId_bijective_of_stabilizer_le (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (h𝔭𝔮 : 𝔭 ≤ 𝔮.comap (Algebra.ofId A B) :=
       (have := Ideal.LiesOver.tower_bot 𝔪 𝔮 𝔭;
@@ -449,8 +464,8 @@ theorem mapₐ_ofId_bijective_of_stabilizer_le (hH : MulAction.stabilizer G 𝔪
       exact (mapₐ_toAlgHom_subgroup_eq 𝔪 A B H hg h rfl hh z).trans (hzH h hh)
     exact ⟨x, mapₐ_ofId_injective_of_isMaximal H 𝔮 𝔪 h𝔮𝔪 ((hcomp x).trans hx)⟩
 
-/-- Bundled `A`-algebra isomorphism `AdicCompletion 𝔭 A ≃ₐ[A] AdicCompletion 𝔮 B` when
-`MulAction.stabilizer G 𝔪 ≤ H`. -/
+/-- Bundled {lean}`A`-algebra isomorphism {lean}`AdicCompletion 𝔭 A ≃ₐ[A] AdicCompletion 𝔮 B` when
+{lean}`MulAction.stabilizer G 𝔪 ≤ H`. -/
 noncomputable def adicCompletionEquivOfStabilizerLe (hH : MulAction.stabilizer G 𝔪 ≤ H) :
     AdicCompletion 𝔭 A ≃ₐ[A] AdicCompletion 𝔮 B :=
   AlgEquiv.ofBijective
@@ -459,8 +474,8 @@ noncomputable def adicCompletionEquivOfStabilizerLe (hH : MulAction.stabilizer G
         fun a ha ↦ Ideal.mem_comap.mpr ((𝔮.mem_of_liesOver 𝔭 a).mp ha)))
     (mapₐ_ofId_bijective_of_stabilizer_le H 𝔭 𝔮 𝔪 hH)
 
-/-- Applying `adicCompletionEquivOfStabilizerLe` agrees with
-`AdicCompletion.mapₐ (Algebra.ofId A B)`. -/
+/-- Applying {name}`adicCompletionEquivOfStabilizerLe` agrees with
+{lean}`AdicCompletion.mapₐ (Algebra.ofId A B)`. -/
 @[simp] theorem adicCompletionEquivOfStabilizerLe_apply (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (x : AdicCompletion 𝔭 A) :
     adicCompletionEquivOfStabilizerLe H 𝔭 𝔮 𝔪 hH x =
@@ -469,14 +484,16 @@ noncomputable def adicCompletionEquivOfStabilizerLe (hH : MulAction.stabilizer G
           fun a ha ↦ Ideal.mem_comap.mpr ((𝔮.mem_of_liesOver 𝔭 a).mp ha)) x := by
   rw [adicCompletionEquivOfStabilizerLe, AlgEquiv.ofBijective_apply]
 
-/-- `adicCompletionEquivOfStabilizerLe` extends `algebraMap A B` along `AdicCompletion.of`. -/
+/-- {name}`adicCompletionEquivOfStabilizerLe` extends {lean}`algebraMap A B` along
+{name}`AdicCompletion.of`. -/
 theorem adicCompletionEquivOfStabilizerLe_of (hH : MulAction.stabilizer G 𝔪 ≤ H) (a : A) :
     adicCompletionEquivOfStabilizerLe H 𝔭 𝔮 𝔪 hH (AdicCompletion.of 𝔭 A a) =
       AdicCompletion.of 𝔮 B (algebraMap A B a) := by simp
 
-/-- **Completed-stalk quotient comparison.** Under the hypotheses of
-`mapₐ_ofId_bijective_of_stabilizer_le`, for any localizations `Aₚ` of `A` at `𝔭` and `B_𝔮` of `B` at
-`𝔮`, their completions along their maximal ideals are canonically isomorphic as `A`-algebras. -/
+/-- *Completed-stalk quotient comparison.* Under the hypotheses of
+{name}`mapₐ_ofId_bijective_of_stabilizer_le`, for any localizations {lean}`Aₚ` of {lean}`A` at
+{lean}`𝔭` and {lean}`B_𝔮` of {lean}`B` at {lean}`𝔮`, their completions along their maximal ideals
+are canonically isomorphic as {lean}`A`-algebras. -/
 noncomputable def adicCompletionAtPrimeEquivOfStabilizerLe (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (Aₚ : Type*) [CommRing Aₚ] [Algebra A Aₚ] [𝔭.IsPrime] [IsLocalization.AtPrime Aₚ 𝔭]
     [IsLocalRing Aₚ] (B_𝔮 : Type*) [CommRing B_𝔮] [Algebra B B_𝔮] [Algebra A B_𝔮]
@@ -490,8 +507,9 @@ noncomputable def adicCompletionAtPrimeEquivOfStabilizerLe (hH : MulAction.stabi
     ((adicCompletionEquivOfStabilizerLe H 𝔭 𝔮 𝔪 hH).trans
       ((AdicCompletion.equivMaximalIdealOfAtPrime 𝔮 B_𝔮).restrictScalars A))
 
-/-- `adicCompletionAtPrimeEquivOfStabilizerLe` intertwines the canonical completion maps out of
-`AdicCompletion 𝔭 A` and `AdicCompletion 𝔮 B` via `adicCompletionEquivOfStabilizerLe`. -/
+/-- {name}`adicCompletionAtPrimeEquivOfStabilizerLe` intertwines the canonical completion maps out
+of {lean}`AdicCompletion 𝔭 A` and {lean}`AdicCompletion 𝔮 B` via
+{name}`adicCompletionEquivOfStabilizerLe`. -/
 @[simp] theorem adicCompletionAtPrimeEquivOfStabilizerLe_mapₐ (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (Aₚ : Type*) [CommRing Aₚ] [Algebra A Aₚ] [𝔭.IsPrime] [IsLocalization.AtPrime Aₚ 𝔭]
     [IsLocalRing Aₚ] (B_𝔮 : Type*) [CommRing B_𝔮] [Algebra B B_𝔮] [Algebra A B_𝔮]
@@ -512,8 +530,9 @@ noncomputable def adicCompletionAtPrimeEquivOfStabilizerLe (hH : MulAction.stabi
   simp only [AlgEquiv.trans_apply, AlgEquiv.restrictScalars_apply,
     AdicCompletion.equivMaximalIdealOfAtPrime_apply, hx]
 
-/-- When `𝔭` and `𝔮` are maximal, `adicCompletionAtPrimeEquivOfStabilizerLe` conjugates
-`adicCompletionEquivOfStabilizerLe` by `AdicCompletion.equivMaximalIdealOfAtPrime`. -/
+/-- When {lean}`𝔭` and {lean}`𝔮` are maximal, {name}`adicCompletionAtPrimeEquivOfStabilizerLe`
+conjugates {name}`adicCompletionEquivOfStabilizerLe` by
+{name}`AdicCompletion.equivMaximalIdealOfAtPrime`. -/
 theorem adicCompletionAtPrimeEquivOfStabilizerLe_apply (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (Aₚ : Type*) [CommRing Aₚ] [Algebra A Aₚ] [𝔭.IsMaximal] [IsLocalization.AtPrime Aₚ 𝔭]
     [IsLocalRing Aₚ] (B_𝔮 : Type*) [CommRing B_𝔮] [Algebra B B_𝔮] [Algebra A B_𝔮]
@@ -526,9 +545,10 @@ theorem adicCompletionAtPrimeEquivOfStabilizerLe_apply (hH : MulAction.stabilize
   rw [adicCompletionAtPrimeEquivOfStabilizerLe, AlgEquiv.trans_apply, AlgEquiv.trans_apply,
     AlgEquiv.restrictScalars_apply]
 
-/-- **Local regularity comparison across stabilizer quotients.** Under the hypotheses of
-`mapₐ_ofId_bijective_of_stabilizer_le`, for any localizations `Aₚ` of `A` at `𝔭` and `B_𝔮` of `B`
-at `𝔮`, `Aₚ` is a regular local ring if and only if `B_𝔮` is. -/
+/-- *Local regularity comparison across stabilizer quotients.* Under the hypotheses of
+{name}`mapₐ_ofId_bijective_of_stabilizer_le`, for any localizations {lean}`Aₚ` of {lean}`A` at
+{lean}`𝔭` and {lean}`B_𝔮` of {lean}`B` at {lean}`𝔮`, {lean}`Aₚ` is a regular local ring if and only
+if {lean}`B_𝔮` is. -/
 theorem isRegularLocalRing_atPrime_iff_of_stabilizer_le (hH : MulAction.stabilizer G 𝔪 ≤ H)
     (Aₚ : Type*) [CommRing Aₚ] [Algebra A Aₚ] [𝔭.IsPrime] [IsLocalization.AtPrime Aₚ 𝔭]
     [IsLocalRing Aₚ] (B_𝔮 : Type*) [CommRing B_𝔮] [Algebra B B_𝔮] [𝔮.IsPrime]

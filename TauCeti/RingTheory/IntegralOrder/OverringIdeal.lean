@@ -9,38 +9,44 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overrings of finite index and ideals
 
-Let `ι : R →+* E` be an injective homomorphism of commutative rings and `n` a natural number
-invertible in `E`; the main example is `R` a ring free of finite rank over `ℤ` and `E = R ⊗ ℚ`.
-An *overring of index `n`* of `R` is a subring `S` of `E` containing `ι(R)` such that `ι(R)` has
-index `n` in `S`. Since `n` kills `S / ι(R)`, such an overring satisfies `n S ⊆ ι(R)`, and
-`J = ι⁻¹(n S)` is an ideal of `R` with `n R ⊆ J` and `J * J ⊆ n J`, of index `n` over `n R`.
-Conversely every such ideal `J` gives the overring `n⁻¹ ι(J)`. This file proves that these
-constructions are inverse to each other (`RingHom.overringEquivIdeal`).
+Let $`\iota` from $`R` to $`E` be an injective homomorphism of commutative rings and $`n` a natural
+number invertible in $`E`; the main example is $`R` a ring free of finite rank over $`\mathbb{Z}`
+and $`E = R \otimes \mathbb{Q}`. An _overring of index $`n`_ of $`R` is a subring $`S` of $`E`
+containing $`\iota(R)` such that $`\iota(R)` has index $`n` in $`S`. Since $`n` kills
+$`S / \iota(R)`, such an overring satisfies $`n S \subseteq \iota(R)`, and $`J = \iota^{-1}(n S)` is
+an ideal of $`R` with $`n R \subseteq J` and $`J \cdot J \subseteq n(J)`, of index $`n` over $`n R`.
+Conversely every such ideal $`J` gives the overring $`n^{-1} \iota(J)`. This file proves that these
+constructions are inverse to each other ({forward}`RingHom.overringEquivIdeal`).
 
 This turns counts of overrings of a given index, as in the count of the overrings of prime index
-of a cubic ring by Bhargava, Shankar and Tsimerman, into counts of ideals of `R` itself. The same
+of a cubic ring by Bhargava, Shankar and Tsimerman, into counts of ideals of $`R` itself. The same
 correspondence, without the index, underlies the description of maximality at a prime by ideals
-in `TauCeti.RingTheory.IntegralOrder.LocalMaximality`.
+in {module -checked}`TauCeti.RingTheory.IntegralOrder.LocalMaximality`.
 
 ## Main definitions
 
-* `RingHom.overringEquivIdeal ι hι hn`: the overrings of index `n` of `ι(R)` in `E` correspond to
-  the ideals `J` of `R` with `n R ⊆ J`, `J * J ⊆ n J` and `[J : n R] = n`.
+* {forward}`RingHom.overringEquivIdeal` applied to ι, hι and hn: the overrings of index $`n` of
+  $`\iota(R)` in $`E` correspond to the ideals $`J` of $`R` with $`n R \subseteq J`,
+  $`J \cdot J \subseteq n(J)` and $`[J : n R] = n`.
 
 ## Main results
 
-* `RingHom.mem_overringEquivIdeal_iff`: the ideal attached to `S` consists of the `x` with
-  `n⁻¹ ι(x) ∈ S`.
-* `RingHom.mem_overringEquivIdeal_symm_iff`: the overring attached to `J` is `n⁻¹ ι(J)`.
+* {forward}`RingHom.mem_overringEquivIdeal_iff`: the ideal attached to $`S` consists of the $`x`
+  with $`n^{-1} \iota(x) \in S`.
+* {forward}`RingHom.mem_overringEquivIdeal_symm_iff`: the overring attached to $`J` is
+  $`n^{-1} \iota(J)`.
 
 ## References
 
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3.
+  terms*, Invent. Math. *193* (2013), 439–499, §3.
 -/
 
 public section
@@ -49,7 +55,8 @@ namespace RingHom
 
 variable {R E : Type*} [CommRing R] [CommRing E] (ι : R →+* E) {n : ℕ} (hn : IsUnit (n : E))
 
-/-- An element of an overring of index `n` becomes integral after multiplication by `n`. -/
+/-- An element of an overring of index {lean}`n` becomes integral after multiplication by {lean}`n`.
+-/
 private theorem exists_eq_mul_of_relIndex_eq {S : Subring E}
     (hS : ι.range.toAddSubgroup.relIndex S.toAddSubgroup = n) {z : E} (hz : z ∈ S) :
     ∃ x, ι x = n * z := by
@@ -58,7 +65,7 @@ private theorem exists_eq_mul_of_relIndex_eq {S : Subring E}
   obtain ⟨x, hx⟩ := h
   exact ⟨x, hx⟩
 
-/-- The ideal of the `x ∈ R` with `n⁻¹ ι(x) ∈ S`. -/
+/-- The ideal of the $`x \in R` with $`n^{-1} \iota(x) \in S`. -/
 private def idealOfOverring (S : Subring E) (hS : ι.range ≤ S) : Ideal R where
   carrier := {x | ↑hn.unit⁻¹ * ι x ∈ S}
   add_mem' {x y} hx hy := by simpa [mul_add] using S.add_mem hx hy
@@ -66,7 +73,8 @@ private def idealOfOverring (S : Subring E) (hS : ι.range ≤ S) : Ideal R wher
   smul_mem' c x hx := by
     simpa [mul_left_comm] using S.mul_mem (hS ⟨c, rfl⟩) hx
 
-/-- The subring `n⁻¹ ι(J)` of `E`, for an ideal `J` with `n R ⊆ J` and `J * J ⊆ n J`. -/
+/-- The subring $`n^{-1} \iota(J)` of {lean}`E`, for an ideal {lean}`J` with $`n R \subseteq J` and
+$`J \cdot J \subseteq n(J)`. -/
 private def overringOfIdeal (J : Ideal R) (hJ : Ideal.span {(n : R)} ≤ J)
     (hmul : J * J ≤ Ideal.span {(n : R)} * J) : Subring E where
   carrier := {z | ∃ x ∈ J, ↑hn.unit⁻¹ * ι x = z}
@@ -86,20 +94,20 @@ private def overringOfIdeal (J : Ideal R) (hJ : Ideal.span {(n : R)} ≤ J)
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨-x, J.neg_mem hx, by simp⟩
 
-/-- The additive map `x ↦ n⁻¹ ι(x)`. -/
+/-- The additive map $`x \mapsto n^{-1} \iota(x)`. -/
 private noncomputable def invMul : R →+ E :=
   (AddMonoidHom.mulLeft (↑hn.unit⁻¹ : E)).comp ι.toAddMonoidHom
 
 private theorem invMul_apply (x : R) : invMul ι hn x = ↑hn.unit⁻¹ * ι x := rfl
 
-/-- `n⁻¹ ι(y n) = ι(y)`. -/
+/-- $`n^{-1} \iota(y n) = \iota(y)`. -/
 private theorem inv_mul_map_mul_natCast (y : R) : ↑hn.unit⁻¹ * ι (y * n) = ι y := by
   rw [map_mul, map_natCast, mul_left_comm, hn.val_inv_mul, mul_one]
 
 private theorem invMul_injective (hι : Function.Injective ι) : Function.Injective (invMul ι hn) :=
   fun x y h ↦ hι <| by simpa [invMul_apply] using h
 
-/-- `n⁻¹ ι(n R) = ι(R)`. -/
+/-- $`n^{-1} \iota(n R) = \iota(R)`. -/
 private theorem map_invMul_span :
     (Ideal.span {(n : R)}).toAddSubgroup.map (invMul ι hn) = ι.range.toAddSubgroup := by
   ext z
@@ -111,7 +119,7 @@ private theorem map_invMul_span :
   · rintro ⟨y, rfl⟩
     exact ⟨y * n, ⟨y, rfl⟩, inv_mul_map_mul_natCast ι hn y⟩
 
-/-- An overring of index `n` is `n⁻¹ ι` of the ideal attached to it. -/
+/-- An overring of index {lean}`n` is $`n^{-1} \iota` of the ideal attached to it. -/
 private theorem mem_iff_exists_of_relIndex_eq {S : Subring E}
     (hS : ι.range.toAddSubgroup.relIndex S.toAddSubgroup = n) {z : E} :
     z ∈ S ↔ ∃ x, ↑hn.unit⁻¹ * ι x ∈ S ∧ ↑hn.unit⁻¹ * ι x = z := by
@@ -129,8 +137,8 @@ private theorem mem_overringOfIdeal {J : Ideal R} (hJ : Ideal.span {(n : R)} ≤
     z ∈ overringOfIdeal ι hn J hJ hmul ↔ ∃ x ∈ J, ↑hn.unit⁻¹ * ι x = z :=
   Iff.rfl
 
-/-- The ideal attached to an overring `S` of index `n` contains `n R`, satisfies `J * J ⊆ n J`,
-and has index `n` over `n R`. -/
+/-- The ideal attached to an overring {lean}`S` of index {lean}`n` contains $`n R`, satisfies
+$`J \cdot J \subseteq n(J)`, and has index {lean}`n` over $`n R`. -/
 private theorem idealOfOverring_prop (hι : Function.Injective ι) {S : Subring E}
     (hle : ι.range ≤ S) (hS : ι.range.toAddSubgroup.relIndex S.toAddSubgroup = n) :
     Ideal.span {(n : R)} ≤ idealOfOverring ι hn S hle ∧
@@ -158,7 +166,7 @@ private theorem idealOfOverring_prop (hι : Function.Injective ι) {S : Subring 
   · rw [← AddSubgroup.relIndex_map_map_of_injective _ _ (invMul_injective ι hn hι),
       map_invMul_span, hmap, hS]
 
-/-- The subring `n⁻¹ ι(J)` contains `ι(R)` with index `[J : n R]`. -/
+/-- The subring $`n^{-1} \iota(J)` contains $`\iota(R)` with index $`[J : n R]`. -/
 private theorem overringOfIdeal_prop (hι : Function.Injective ι) {J : Ideal R}
     (hJ : Ideal.span {(n : R)} ≤ J) (hmul : J * J ≤ Ideal.span {(n : R)} * J)
     (hrel : (Ideal.span {(n : R)}).toAddSubgroup.relIndex J.toAddSubgroup = n) :
@@ -176,10 +184,11 @@ private theorem overringOfIdeal_prop (hι : Function.Injective ι) {J : Ideal R}
     rw [← map_invMul_span ι hn, ← hmap,
       AddSubgroup.relIndex_map_map_of_injective _ _ (invMul_injective ι hn hι), hrel]
 
-/-- **Overrings of index `n` and ideals.** Let `ι : R →+* E` be injective and `n` invertible in
-`E`. The subrings `S` of `E` containing `ι(R)` in which `ι(R)` has index `n` correspond to the
-ideals `J` of `R` with `n R ⊆ J`, `J * J ⊆ n J` and `[J : n R] = n`, through `J = ι⁻¹(n S)` and
-`S = n⁻¹ ι(J)`. -/
+/-- *Overrings of index {lean}`n` and ideals.* Let {lean}`ι : R →+* E` be injective and {lean}`n`
+invertible in {lean}`E`. The subrings $`S` of {lean}`E` containing $`\iota(R)` in which $`\iota(R)`
+has index {lean}`n` correspond to the ideals $`J` of {lean}`R` with $`n R \subseteq J`,
+$`J \cdot J \subseteq n(J)` and $`[J : n R] = n`, through $`J = \iota^{-1}(n S)` and
+$`S = n^{-1} \iota(J)`. -/
 noncomputable def overringEquivIdeal (hι : Function.Injective ι) :
     {S : Subring E // ι.range ≤ S ∧ ι.range.toAddSubgroup.relIndex S.toAddSubgroup = n} ≃
       {J : Ideal R // Ideal.span {(n : R)} ≤ J ∧ J * J ≤ Ideal.span {(n : R)} * J ∧
@@ -196,15 +205,15 @@ noncomputable def overringEquivIdeal (hι : Function.Injective ι) :
     ext x
     exact ⟨fun ⟨y, hy, hyx⟩ ↦ invMul_injective ι hn hι hyx ▸ hy, fun hx ↦ ⟨x, hx, rfl⟩⟩
 
-/-- The ideal attached to an overring `S` of index `n` consists of the `x ∈ R` with
-`n⁻¹ ι(x) ∈ S`. -/
+/-- The ideal attached to an overring {lean}`S` of index {lean}`n` consists of the $`x \in R` with
+$`n^{-1} \iota(x) \in S`. -/
 @[simp]
 theorem mem_overringEquivIdeal_iff (hι : Function.Injective ι)
     (S : {S : Subring E // ι.range ≤ S ∧ ι.range.toAddSubgroup.relIndex S.toAddSubgroup = n})
     (x : R) : x ∈ (overringEquivIdeal ι hn hι S).val ↔ ↑hn.unit⁻¹ * ι x ∈ S.val :=
   Iff.rfl
 
-/-- The overring attached to an ideal `J` is `n⁻¹ ι(J)`. -/
+/-- The overring attached to an ideal {lean}`J` is $`n^{-1} \iota(J)`. -/
 @[simp]
 theorem mem_overringEquivIdeal_symm_iff (hι : Function.Injective ι)
     (J : {J : Ideal R // Ideal.span {(n : R)} ≤ J ∧ J * J ≤ Ideal.span {(n : R)} * J ∧

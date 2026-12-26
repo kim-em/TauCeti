@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.TotallySplit
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 import Mathlib.LinearAlgebra.StdBasis
 
+set_option doc.verso true
+
 /-!
 # Maps from function algebras to connected rings
 

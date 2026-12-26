@@ -12,55 +12,70 @@ import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.RingTheory.MvPowerSeries.DiagonalSum
 import TauCeti.RingTheory.MvPowerSeries.Rename
 import TauCeti.Topology.Algebra.Nonarchimedean.ZeroAtFilter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A⟨X, Y⟩` modulo `1 - XY`
+# $`A\langle X, Y\rangle` modulo $`1 - XY`
 
-Let `A` be a nonarchimedean ring and write `j₁, j₂ : A⟨Z⟩ → A⟨X, Y⟩` for the maps of restricted
-power series sending `Z` to `X` and to `Y` (`TauCeti.Huber.weightedRename` along
-`Fin.castSuccEmb` and `Fin.succEmb 1`). In the proof of Lemma 8.33 Wedhorn considers the row
+Let $`A` be a nonarchimedean ring and write $`j_1, j_2 : A\langle Z\rangle \to A\langle X, Y\rangle`
+for the maps of restricted power series sending $`Z` to $`X` and to $`Y`
+({name}`TauCeti.Huber.weightedRename` along {name}`Fin.castSuccEmb` and {lean}`Fin.succEmb 1`). In
+the proof of Lemma 8.33 Wedhorn considers the row
 
-```text
+```
 0 → A → A⟨ζ⟩ × A⟨η⟩ → A⟨ζ, ζ⁻¹⟩ → 0,        λ(g, h) = g(ζ) - h(ζ⁻¹),
 ```
 
-and in (8.2.1) writes the ring of the overlap as `A⟨ζ, η⟩ ⧸ (f - ζ, 1 - ζη) = A⟨ζ, ζ⁻¹⟩ ⧸ (f - ζ)`.
-Read in `A⟨ζ, ζ⁻¹⟩ = A⟨X, Y⟩ ⧸ (1 - XY)`, `λ` is induced by `j₁ - j₂`, and the two facts about the
-row that the proof uses become statements about `A⟨X, Y⟩`:
+and in (8.2.1) writes the ring of the overlap as
+$`A\langle\zeta, \eta\rangle / (f - \zeta, 1 - \zeta\eta) = A\langle\zeta, \zeta^{-1}\rangle / (f - \zeta)`.
+Read in $`A\langle\zeta, \zeta^{-1}\rangle = A\langle X, Y\rangle / (1 - XY)`, $`\lambda` is induced
+by $`j_1 - j_2`, and the two facts about the row that the proof uses become statements about
+$`A\langle X, Y\rangle`:
 
-* `A⟨ζ, ζ⁻¹⟩ = A⟨ζ⟩ + ζ⁻¹ A⟨ζ⁻¹⟩`: every `u ∈ A⟨X, Y⟩` is `j₁ a + Y · j₂ b + (1 - XY) · w` with
-  `a, b, w` restricted, when `A` is complete and separated;
-* `im ι = ker λ`: if `j₁ a - j₂ b = (1 - XY) · w` with `w` restricted, then `a` and `b` are the same
-  constant, when `A` is separated.
+* $`A\langle\zeta, \zeta^{-1}\rangle = A\langle\zeta\rangle + \zeta^{-1} A\langle\zeta^{-1}\rangle`:
+  every $`u \in A\langle X, Y\rangle` is $`j_1 a + Y \cdot j_2 b + (1 - XY) \cdot w` with $`a, b, w`
+  restricted, when $`A` is complete and separated;
+* $`\operatorname{im} \iota = \ker \lambda`: if $`j_1 a - j_2 b = (1 - XY) \cdot w` with $`w`
+  restricted, then $`a` and $`b` are the same constant, when $`A` is separated.
 
-In the second statement `w` ranges over `A⟨X, Y⟩`, not over all of `A[[X, Y]]`, where `1 - XY` is a
-unit.
+In the second statement $`w` ranges over $`A\langle X, Y\rangle`, not over all of $`A[[X, Y]]`,
+where $`1 - XY` is a unit.
 
-The same decomposition, read on coefficients rather than in `A⟨X, Y⟩`, is
-`TauCeti.Huber.twoSidedRestrictedSubmodule_eq_sup` for two-sided restricted series.
+The same decomposition, read on coefficients rather than in $`A\langle X, Y\rangle`, is
+{name (scope := "TauCeti.RingTheory.Huber.Restricted.TwoSidedSeries.Basic")}`TauCeti.Huber.twoSidedRestrictedSubmodule_eq_sup`
+for two-sided restricted series.
 
 ## Main results
 
-* `TauCeti.Huber.exists_eq_weightedRename_add_weightedX_mul_weightedRename_add_one_sub_mul`: the
-  decomposition, hence the surjectivity of `λ`.
-* `TauCeti.Huber.exists_eq_weightedC_of_weightedRename_sub_weightedRename_eq_one_sub_mul`: the
-  kernel of `λ` is the image of `A`.
+* {forward}`TauCeti.Huber.exists_eq_weightedRename_add_weightedX_mul_weightedRename_add_one_sub_mul`:
+  the decomposition, hence the surjectivity of $`\lambda`.
+* {forward}`TauCeti.Huber.exists_eq_weightedC_of_weightedRename_sub_weightedRename_eq_one_sub_mul`:
+  the kernel of $`\lambda` is the image of $`A`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), (8.2.1) and the proof of
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), (8.2.1) and the proof of
   Lemma 8.33, p. 84.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `37bbdaeb9`,
-`projects/AdicSpaces/Adic spaces/LaurentCoverExact.lean`, states both facts for its
-`LaurentTateAlgebra A := TateAlgebra₂ A ⧸ (XY - 1)`: `ker_lambdaMap_le_range_iotaHom` (the kernel,
-with the diagonal-constancy argument used here) and `lambdaMap_surjective` (the decomposition by
-diagonal sums, in the variant `j₁ a + j₂ b` with `b` having zero constant term). The statements
-here are about `A⟨X, Y⟩` itself rather than a quotient, over this repository's
-`weightedRestrictedSubring`, and the decomposition is stated in the variant
-`j₁ a + X₁ · j₂ b + (1 - X₀X₁) w` with no condition on the constant term of `b`.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[37bbdaeb9][AINTLIB-37bbdae], the file LaurentCoverExact.lean in the directory
+projects/AdicSpaces/Adic spaces, states both facts for its LaurentTateAlgebra, defined as
+$`\operatorname{TateAlgebra}_2(A) / (XY - 1)`:
+[ker\_lambdaMap\_le\_range\_iotaHom][AINTLIB-977] (the kernel, with the diagonal-constancy
+argument used here) and [lambdaMap\_surjective][AINTLIB-1510] (the decomposition by diagonal
+sums, in the variant $`j_1 a + j_2 b` with $`b` having zero constant term). The statements here are
+about $`A\langle X, Y\rangle` itself rather than a quotient, over this repository's
+{name}`TauCeti.Huber.weightedRestrictedSubring`, and the decomposition is stated in the variant
+$`j_1 a + X_1 \cdot j_2 b + (1 - X_0X_1) w` with no condition on the constant term of $`b`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-977]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean#L977
+[AINTLIB-1510]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean#L1510
 -/
 
 public section
@@ -81,7 +96,7 @@ end DiagonalSum
 
 /-! ### Coefficients in two variables -/
 
-/-- The multi-index of `XY`. -/
+/-- The multi-index of $`XY`. -/
 private noncomputable abbrev diagStep : Fin 2 →₀ ℕ := single 0 1 + single 1 1
 
 private theorem index_cases (ν : Fin 2 →₀ ℕ) :
@@ -194,12 +209,14 @@ private theorem exists_eq_C_of_rename_sub_rename_eq_one_sub_mul [TopologicalSpac
   rw [eq_zero_of_rename_sub_rename_eq_one_sub_mul hw h, mul_zero, sub_eq_zero] at h
   exact ⟨_, eq_C_of_rename_eq_rename (by decide) h, right_eq_C_of_rename_eq_rename (by decide) h⟩
 
-/-! ### The two statements in `A⟨X, Y⟩` -/
+/-! ### The two statements in $`A\langle X, Y\rangle` -/
 
-/-- **Every element of `A⟨X, Y⟩` is `a(X) + Y · b(Y)` modulo `1 - XY`**, with `a, b ∈ A⟨Z⟩` and
-the multiple of `1 - XY` restricted, when `A` is complete and separated. This is Wedhorn's
-`A⟨ζ, ζ⁻¹⟩ = A⟨ζ⟩ + ζ⁻¹ A⟨ζ⁻¹⟩` in the proof of Lemma 8.33, the surjectivity of `λ`; its kernel is
-`TauCeti.Huber.exists_eq_weightedC_of_weightedRename_sub_weightedRename_eq_one_sub_mul`. -/
+/-- *Every element of $`A\langle X, Y\rangle` is $`a(X) + Y \cdot b(Y)` modulo $`1 - XY`*, with
+$`a, b \in A\langle Z\rangle` and the multiple of $`1 - XY` restricted, when {lean}`A` is complete
+and separated. This is Wedhorn's
+$`A\langle\zeta, \zeta^{-1}\rangle = A\langle\zeta\rangle + \zeta^{-1} A\langle\zeta^{-1}\rangle` in
+the proof of Lemma 8.33, the surjectivity of $`\lambda`; its kernel is
+{forward}`TauCeti.Huber.exists_eq_weightedC_of_weightedRename_sub_weightedRename_eq_one_sub_mul`. -/
 theorem exists_eq_weightedRename_add_weightedX_mul_weightedRename_add_one_sub_mul [UniformSpace A]
     [IsUniformAddGroup A] [NonarchimedeanRing A] [CompleteSpace A] [T0Space A]
     (u : weightedRestrictedSubring (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight) :
@@ -217,11 +234,12 @@ theorem exists_eq_weightedRename_add_weightedX_mul_weightedRename_add_one_sub_mu
   refine ⟨⟨a, ?_⟩, ⟨b, ?_⟩, ⟨w, ?_⟩, Subtype.ext <| by simpa using h⟩ <;>
     simpa [isWeightedRestricted_one_weight_iff]
 
-/-- **A series in `X` and a series in `Y` that agree modulo `1 - XY` in `A⟨X, Y⟩` are the same
-constant**: if `a(X) - b(Y) = (1 - XY) · w` with `a, b ∈ A⟨Z⟩` and `w ∈ A⟨X, Y⟩`, then
-`a = b = c` for some `c ∈ A`, when `A` is separated. This is the inclusion `ker λ ⊆ im ι` in the
-proof of Wedhorn's Lemma 8.33; the other inclusion follows from
-`TauCeti.Huber.weightedRename_weightedC`. -/
+/-- *A series in {name}`X` and a series in $`Y` that agree modulo $`1 - XY` in
+$`A\langle X, Y\rangle` are the same constant*: if $`a(X) - b(Y) = (1 - XY) \cdot w` with
+$`a, b \in A\langle Z\rangle` and $`w \in A\langle X, Y\rangle`, then $`a = b = c` for some
+$`c \in A`, when {lean}`A` is separated. This is the inclusion
+$`\ker \lambda \subseteq \operatorname{im} \iota` in the proof of Wedhorn's Lemma 8.33; the other
+inclusion follows from {name}`TauCeti.Huber.weightedRename_weightedC`. -/
 theorem exists_eq_weightedC_of_weightedRename_sub_weightedRename_eq_one_sub_mul [TopologicalSpace A]
     [NonarchimedeanRing A] [T0Space A]
     {a b : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight}

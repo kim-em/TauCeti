@@ -10,40 +10,44 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Noetherian.Nilpotent
 import Mathlib.Tactic.NoncommRing
 import TauCeti.RingTheory.Ideal.PowerStabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Localising at `1 + I`
+# Localising at $`1 + I`
 
-For an ideal `I` of a semiring `B`, the set `1 + I` is a submonoid of `B`. If `B` is commutative,
-`I` is finitely generated, and its image in a localisation at `1 + I` lies in every prime there,
-then a single element of `1 + I` annihilates a power of `I`.
+For an ideal $`I` of a semiring $`B`, the set $`1 + I` is a submonoid of $`B`. If $`B` is
+commutative, $`I` is finitely generated, and its image in a localisation at $`1 + I` lies in every
+prime there, then a single element of $`1 + I` annihilates a power of $`I`.
 
-Over a commutative *ring* that annihilator makes the powers of `I` constant, which is the form
+Over a commutative _ring_ that annihilator makes the powers of $`I` constant, which is the form
 Wedhorn's argument actually uses and the one stated last below: its conclusion mentions neither the
 localisation nor the submonoid.
 
-Only these implications are proved here, and only under `I.FG`; the converses are not stated.
+Only these implications are proved here, and only under {name}`Ideal.FG` of $`I`; the converses are
+not stated.
 
-The nilpotence step is not about localisation at all: the image of `I` is finitely generated and
-lies in the nilradical, so Mathlib's `Ideal.FG.isNilpotent_iff_le_nilradical` makes it nilpotent.
-Localisation enters only afterwards, to turn "the image of `I ^ n` is zero" into an annihilator
-lying in `1 + I`.
+The nilpotence step is not about localisation at all: the image of $`I` is finitely generated and
+lies in the nilradical, so Mathlib's {name}`Ideal.FG.isNilpotent_iff_le_nilradical` makes it
+nilpotent. Localisation enters only afterwards, to turn "the image of $`I^n` is zero" into an
+annihilator lying in $`1 + I`.
 
 ## Main results
 
-* `Ideal.oneAdd`: `1 + I` as a submonoid of an arbitrary semiring `B`. Membership is recorded
-  existentially, as `∃ a ∈ I, x = 1 + a`, so that no subtraction is needed.
-* `Ideal.exists_mem_oneAdd_forall_mul_eq_zero`: if `I` is finitely generated and its image in a
-  localisation `C` at `1 + I` is contained in every prime of `C`, there is a single `s ∈ 1 + I`
-  with `s * x = 0` for every `x ∈ I ^ n`.
-* `Ideal.exists_forall_pow_eq_pow`: over a commutative ring, the same hypotheses make the powers
-  of `I` constant from some point on.
+* {forward}`Ideal.oneAdd`: $`1 + I` as a submonoid of an arbitrary semiring $`B`. Membership is
+  recorded existentially, as $`\exists a \in I,\ x = 1 + a`, so that no subtraction is needed.
+* {forward}`Ideal.exists_mem_oneAdd_forall_mul_eq_zero`: if $`I` is finitely generated and its image
+  in a localisation $`C` at $`1 + I` is contained in every prime of $`C`, there is a single
+  $`s \in 1 + I` with $`s \cdot x = 0` for every $`x \in I^n`.
+* {forward}`Ideal.exists_forall_pow_eq_pow`: over a commutative ring, the same hypotheses make the
+  powers of $`I` constant from some point on.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 7.49(2). The construction here
-  follows the argument of that proposition's proof, which localises at `1 + I` in exactly this
-  way; the statements below are stated for their own sake and do not mention `Spa`.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 7.49(2). The construction here
+  follows the argument of that proposition's proof, which localises at $`1 + I` in exactly this
+  way; the statements below are stated for their own sake and do not mention $`\operatorname{Spa}`.
 -/
 
 public section
@@ -54,8 +58,8 @@ section Semiring
 
 variable {B : Type*} [Semiring B] (I : Ideal B)
 
-/-- **`1 + I` is a submonoid.** Closure is the identity `(1 + a)(1 + b) = 1 + (a + b + a * b)`,
-which needs no commutativity: `a * b` lies in `I` because `I` is closed under left
+/-- *$`1 + I` is a submonoid.* Closure is the identity $`(1 + a)(1 + b) = 1 + (a + b + a \cdot b)`,
+which needs no commutativity: $`a \cdot b` lies in {lean}`I` because {lean}`I` is closed under left
 multiplication. -/
 def oneAdd : Submonoid B where
   carrier := {x | ∃ a ∈ I, x = 1 + a}
@@ -73,10 +77,10 @@ section Localisation
 variable {B C : Type*} [CommSemiring B] [CommSemiring C] [Algebra B C] {I : Ideal B}
   [IsLocalization (oneAdd I) C]
 
-/-- **A single element of `1 + I` annihilates a power of `I`.** Let `I` be a finitely generated
-ideal of `B` whose image in a localisation `C` at `1 + I` is contained in every prime of `C`.
-Then there are `n : ℕ` and `s ∈ 1 + I` with `s * x = 0` for every `x ∈ I ^ n` — one `s` serving
-the whole of `I ^ n`, not one per element. -/
+/-- *A single element of $`1 + I` annihilates a power of {lean}`I`.* Let {lean}`I` be a finitely
+generated ideal of {lean}`B` whose image in a localisation {lean}`C` at $`1 + I` is contained in
+every prime of {lean}`C`. Then there are $`n : \mathbb{N}` and $`s \in 1 + I` with $`s \cdot x = 0`
+for every $`x \in I^n` — one $`s` serving the whole of $`I^n`, not one per element. -/
 theorem exists_mem_oneAdd_forall_mul_eq_zero (hfg : I.FG)
     (hprime : ∀ P : Ideal C, P.IsPrime → I.map (algebraMap B C) ≤ P) :
     ∃ (n : ℕ) (s : B), s ∈ oneAdd I ∧ ∀ x ∈ I ^ n, s * x = 0 := by
@@ -119,14 +123,14 @@ section CommRing
 variable {B C : Type*} [CommRing B] [CommSemiring C] [Algebra B C] {I : Ideal B}
   [IsLocalization (oneAdd I) C]
 
-/-- **The powers of `I` are eventually constant.** If `I` is a finitely generated ideal of a
-commutative ring `B` whose image in a localisation `C` at `1 + I` lies in every prime of `C`, then
-`I ^ k = I ^ n` for some `n` and all `k ≥ n`.
+/-- *The powers of {lean}`I` are eventually constant.* If {lean}`I` is a finitely generated ideal of
+a commutative ring {lean}`B` whose image in a localisation {lean}`C` at $`1 + I` lies in every prime
+of {lean}`C`, then $`I^k = I^n` for some $`n` and all $`k \ge n`.
 
 This is the closing step of Wedhorn's proof of Proposition 7.49(2), and the reason the localisation
-is introduced there at all. Note what the conclusion does *not* mention: neither `C` nor `1 + I`
-survives it, so a caller who has discharged the hypothesis is left with a statement purely about
-`I`. -/
+is introduced there at all. Note what the conclusion does _not_ mention: neither {lean}`C` nor
+$`1 + I` survives it, so a caller who has discharged the hypothesis is left with a statement purely
+about {lean}`I`. -/
 theorem exists_forall_pow_eq_pow (hfg : I.FG)
     (hprime : ∀ P : Ideal C, P.IsPrime → I.map (algebraMap B C) ≤ P) :
     ∃ n : ℕ, ∀ k, n ≤ k → I ^ k = I ^ n := by

@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic
 
 import TauCeti.RingTheory.AdicCompletion.Topology
 
+set_option doc.verso true
+
 /-!
 # A completion criterion for topologically finite type adic algebras
 
-Over a noetherian `I`-adic ring `A`, a topological `A`-algebra `B` is strictly topologically
+Over a noetherian $`I`-adic ring $`A`, a topological $`A`-algebra $`B` is strictly topologically
 of finite type if and only if its canonical map to its adic completion is a homeomorphism
-and its first infinitesimal quotient `B / I²B` is of finite type over `A / I²`.
+and its first infinitesimal quotient $`B / I^2B` is of finite type over $`A / I^2`.
 This is the completion formulation of EGA I, Ch. 0, 7.5.5, (b) ⇔ (c).
 
-The completion is Mathlib's compatible-family carrier `AdicCompletion (I B) B`, equipped
-here with the adic topology of the extended ideal. The comparison is the canonical algebra
-map, so it preserves the given `A`-algebra structures. The source ring `A` need not be
-complete, and no choice of uniformity on either ring is required. Comparison of this
-topology with the initial topology of the quotient projections is a separate result.
+The completion is Mathlib's compatible-family carrier {name}`AdicCompletion` of $`B` with respect to
+the ideal $`I(B)`, equipped here with the adic topology of the extended ideal. The comparison is the
+canonical algebra map, so it preserves the given $`A`-algebra structures. The source ring $`A` need
+not be complete, and no choice of uniformity on either ring is required. Comparison of this topology
+with the initial topology of the quotient projections is a separate result.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.5.5.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.5.5.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
   [IsNoetherianRing A] {I : Ideal A}
   {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Algebra A B]
 
-/-- **The completion criterion for strictly topologically finite type algebras.** The
+/-- *The completion criterion for strictly topologically finite type algebras.* The
 canonical map to the adic completion is a homeomorphism, and the first infinitesimal quotient
 is of finite type. The completion has the adic topology of the extended ideal. -/
 theorem isStrictlyTopologicallyFiniteType_algebraMap_iff_isHomeomorph_adicCompletion

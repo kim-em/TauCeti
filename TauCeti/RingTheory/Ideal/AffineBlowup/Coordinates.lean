@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Ideal.AffineBlowup.BaseChange
 
 import Mathlib.Algebra.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial coordinates of a blowup chart
 
@@ -21,11 +23,12 @@ realizing the native affine blowup algebra.
 
 ## References
 
-* J. Kollár, *Lectures on Resolution of Singularities*, (3.60.2).
-* AxiomMath/MMP, revision `53e5ba1a99cff54a19cae10b910942ef991710e2`,
-  `MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean`, lines 55–100,
-  for the coordinate substitution and its generator equations. The equivalence below uses
-  Tau Ceti's universal property of the affine blowup algebra.
+* J. Kollár, _Lectures on Resolution of Singularities_, (3.60.2).
+* AxiomMath/MMP, revision
+  [53e5ba1a99cff54a19cae10b910942ef991710e2](https://github.com/AxiomMath/MMP/commit/53e5ba1a99cff54a19cae10b910942ef991710e2),
+  [MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean),
+  lines 55–100, for the coordinate substitution and its generator equations. The equivalence below
+  uses Tau Ceti's universal property of the affine blowup algebra.
 -/
 
 public noncomputable section
@@ -40,8 +43,8 @@ variable {A σ : Type*} [CommSemiring A] (x : σ → A) (s : Set σ) (p : σ)
 variable (I : Ideal A) (hx : ∀ i ∈ s, x i ∈ I)
 variable (S : Type*) [CommSemiring S] [Algebra A S] [IsLocalization.Away (x p) S]
 
-/-- On the blowup chart of `x p`, replace each other centre generator by its fraction over
-`x p`, retaining the pullbacks of all the remaining coordinates. -/
+/-- On the blowup chart of {lean}`x p`, replace each other centre generator by its fraction over
+{lean}`x p`, retaining the pullbacks of all the remaining coordinates. -/
 def affineBlowupCoordinate (i : σ) : I.affineBlowup (x p) S :=
   open Classical in
   if h : i ∈ s ∧ i ≠ p then
@@ -80,7 +83,7 @@ variable {R σ : Type*} [CommSemiring R] (s : Set σ) (p : σ)
 
 local notation "P" => MvPolynomial σ R
 
-/-- The pullback substitution for the chart of the `p`-th variable of a coordinate centre. -/
+/-- The pullback substitution for the chart of the {lean}`p`-th variable of a coordinate centre. -/
 def coordinateBlowupSubst : P →ₐ[R] P :=
   open Classical in
   aeval fun i => if i ∈ s ∧ i ≠ p then X i * X p else X i
@@ -270,8 +273,8 @@ local notation "B" => (Ideal.affineBlowup I (X p) L)
 local notation "C" => (Ideal.affineBlowup J (x p) M)
 
 /-- The polynomial map whose values on the variables are the coordinates of the chart over
-`Spec A`. The chart is the native affine blowup algebra for the ideal extended from the
-polynomial coordinate ring. -/
+$`\operatorname{Spec} A`. The chart is the native affine blowup algebra for the ideal extended from
+the polynomial coordinate ring. -/
 def coordinateBlowupChartHom : Poly →ₐ[R] C :=
   ((Ideal.affineBlowupMap I (X p) : B →ₐ[Poly] C).restrictScalars R).comp
     (coordinateBlowupEquiv s p L).toAlgHom

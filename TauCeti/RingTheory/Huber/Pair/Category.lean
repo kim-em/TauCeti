@@ -8,31 +8,36 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import TauCeti.RingTheory.Huber.Pair
 public import TauCeti.Topology.Category.TopCommRingCat.CompleteSeparated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of Huber pairs
 
-`TauCeti.HuberPairCat` bundles Huber pairs `(A, A⁺)` with the morphisms
-`TauCeti.Huber.Pair.Hom`: continuous ring homomorphisms carrying `A⁺` into `B⁺`. The adic
+{forward}`TauCeti.HuberPairCat` bundles Huber pairs $`(A, A^+)` with the morphisms
+{name}`TauCeti.Huber.Pair.Hom`: continuous ring homomorphisms carrying $`A^+` into $`B^+`. The adic
 spectrum is a contravariant functor out of the full subcategory of sheafy Huber pairs
-(`TauCeti.HuberPairCat.isSheafy`, `TauCeti.AdicSpace.spaFunctor`).
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic")}`TauCeti.HuberPairCat.isSheafy`,
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Affinoid.Basic")}`TauCeti.AdicSpace.spaFunctor`).
 
 ## Main definitions
 
-* `TauCeti.HuberPairCat`: the bundled category, with object constructor `HuberPairCat.of`.
-* `TauCeti.HuberPairCat.Hom.hom` and `TauCeti.HuberPairCat.ofHom`: conversions between
-  categorical morphisms and morphisms of Huber pairs.
-* `TauCeti.HuberPairCat.hom_id`, `TauCeti.HuberPairCat.hom_comp`: identity and composition of
-  the underlying morphisms of Huber pairs.
-* `TauCeti.HuberPairCat.hom_ext`: equality of morphisms from their underlying ring
+* {forward}`TauCeti.HuberPairCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.HuberPairCat.of)}`HuberPairCat.of`.
+* {forward}`TauCeti.HuberPairCat.Hom.hom` and {forward}`TauCeti.HuberPairCat.ofHom`: conversions
+  between categorical morphisms and morphisms of Huber pairs.
+* {forward}`TauCeti.HuberPairCat.hom_id`, {forward}`TauCeti.HuberPairCat.hom_comp`: identity and
+  composition of the underlying morphisms of Huber pairs.
+* {forward}`TauCeti.HuberPairCat.hom_ext`: equality of morphisms from their underlying ring
   homomorphisms.
-* `TauCeti.HuberPairCat.toTopCommRingCat`: the functor forgetting the ring of integral
+* {forward}`TauCeti.HuberPairCat.toTopCommRingCat`: the functor forgetting the ring of integral
   elements.
-* `TauCeti.HuberPairCat.isCompleteSeparated`: the Huber pairs whose ring is complete and
-  Hausdorff, in the sense of `TauCeti.TopCommRingCat.IsCompleteSeparated`.
-* `TauCeti.HuberPairCat.uniformSpace`, `TauCeti.HuberPairCat.isUniformAddGroup`: the group
-  uniformity of the topology on every object, as `scoped` instances, for which
-  `TauCeti.HuberPairCat.completeSpace_of_isCompleteSeparated` gives completeness.
+* {forward}`TauCeti.HuberPairCat.isCompleteSeparated`: the Huber pairs whose ring is complete and
+  Hausdorff, in the sense of {name}`TauCeti.TopCommRingCat.IsCompleteSeparated`.
+* {forward}`TauCeti.HuberPairCat.uniformSpace`, {forward}`TauCeti.HuberPairCat.isUniformAddGroup`:
+  the group uniformity of the topology on every object, as scoped instances, for which
+  {forward}`TauCeti.HuberPairCat.completeSpace_of_isCompleteSeparated` gives completeness.
 -/
 
 public section
@@ -45,7 +50,7 @@ namespace TauCeti
 
 open Huber
 
-/-- The category of Huber pairs: a Huber ring `A` with a ring of integral elements `A⁺`. -/
+/-- The category of Huber pairs: a Huber ring $`A` with a ring of integral elements $`A^+`. -/
 structure HuberPairCat where
   /-- The underlying Huber ring. -/
   carrier : Type u
@@ -76,7 +81,7 @@ abbrev of {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
 /-- A morphism of bundled Huber pairs. -/
 @[ext]
 structure Hom (X Y : HuberPairCat.{u}) where
-  /-- The underlying morphism of Huber pairs. Use `Hom.hom` to access it. -/
+  /-- The underlying morphism of Huber pairs. Use {forward}`Hom.hom` to access it. -/
   hom' : Pair.Hom X.pair Y.pair
 
 instance : Category HuberPairCat.{u} where
@@ -110,13 +115,13 @@ theorem hom_id : (𝟙 X : X ⟶ X).hom = Pair.Hom.id X.pair := (rfl)
 theorem hom_comp (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).hom = g.hom.comp f.hom := (rfl)
 
 /-- Constructing a categorical morphism preserves its underlying morphism of Huber pairs. Not
-`@[simp]`: `ConcreteCategory.hom_ofHom` already proves it. -/
+{attr}`@[simp]`: {name}`ConcreteCategory.hom_ofHom` already proves it. -/
 theorem hom_ofHom {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsHuberRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
     {S : Pair A} {T : Pair B} (f : Pair.Hom S T) : (ofHom f).hom = f := (rfl)
 
 /-- A categorical morphism is recovered from its underlying morphism of Huber pairs. Not
-`@[simp]`: `ConcreteCategory.ofHom_hom` already proves it. -/
+{attr}`@[simp]`: {name}`ConcreteCategory.ofHom_hom` already proves it. -/
 theorem ofHom_hom (f : X ⟶ Y) : ofHom (S := X.pair) (T := Y.pair) f.hom = f := (rfl)
 
 /-- Converting a composite of morphisms of Huber pairs gives the composite categorical morphism. -/
@@ -134,7 +139,7 @@ theorem ofHom_id {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRi
     [IsHuberRing A] (S : Pair A) : ofHom (Pair.Hom.id S) = 𝟙 (of S) :=
   (rfl)
 
-/-- `ofHom` is injective. -/
+/-- {name}`ofHom` is injective. -/
 @[simp]
 theorem ofHom_inj {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsHuberRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
@@ -170,12 +175,12 @@ abbrev isCompleteSeparated : ObjectProperty HuberPairCat.{u} :=
   TopCommRingCat.isCompleteSeparated.inverseImage toTopCommRingCat
 
 /-- The group uniformity of the topology, on every object: the uniformity for which
-`isCompleteSeparated` asks completeness. It is `scoped`, as for
-`TauCeti.TopCommRingCat.uniformSpace`. -/
+{name}`isCompleteSeparated` asks completeness. It is scoped, as for
+{name}`TauCeti.TopCommRingCat.uniformSpace`. -/
 noncomputable scoped instance uniformSpace (X : HuberPairCat.{u}) : UniformSpace X :=
   IsTopologicalAddGroup.rightUniformSpace X
 
-/-- The group uniformity of `uniformSpace` is a uniformity of additive groups. -/
+/-- The group uniformity of {name}`uniformSpace` is a uniformity of additive groups. -/
 scoped instance isUniformAddGroup (X : HuberPairCat.{u}) : IsUniformAddGroup X :=
   isUniformAddGroup_of_addCommGroup
 

@@ -8,41 +8,51 @@ module
 public import TauCeti.RepresentationTheory.GroupAlgebra.CyclicPrime
 public import TauCeti.RingTheory.IntegralOrder.Maximal
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal order of the rational group algebra of a group of prime order
 
-Let `p` be a prime and `G` a group of order `p`, so that `G` is cyclic. Let `K` be a `p`-th
-cyclotomic field and `χ : G →* K` a nontrivial character; it sends every `g ≠ 1` to a primitive
-`p`-th root of unity. The map `x ↦ (ε(x), χ(x))`, where `ε` is the augmentation, is the isomorphism
-of `ℚ`-algebras `TauCeti.groupAlgebraEquivProd : ℚ[G] ≃ ℚ × K` sending the averaging idempotent
-`e₁ = p⁻¹ ∑_g g` to `(1, 0)`.
+Let $`p` be a prime and $`G` a group of order $`p`, so that $`G` is cyclic. Let $`K` be a $`p`-th
+cyclotomic field and $`\chi \colon G \to K` a nontrivial character; it sends every $`g \ne 1` to a
+primitive $`p`-th root of unity. The map $`x \mapsto (\varepsilon(x), \chi(x))`, where
+$`\varepsilon` is the augmentation, is the isomorphism of $`\mathbb{Q}`-algebras
+{name}`TauCeti.groupAlgebraEquivProd`, $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K`,
+sending the averaging idempotent $`e_1 = p^{-1} \sum_g g` to $`(1, 0)`.
 
-Under this isomorphism the integral closure of `ℤ` in `ℚ[G]` corresponds to `ℤ × 𝓞_K`, and
-`𝓞_K = ℤ[ζ]` for a primitive `p`-th root of unity `ζ`. Every integral element is therefore
-`P(g) + k e₁` for an integer polynomial `P` and an integer `k`, so the integral closure is the ring
-`ℤ[G][e₁]` obtained by adjoining `e₁` to the group ring `ℤ[G]`. Since this integral closure is an
-order and `ℚ[G]` is commutative, it is the unique maximal `ℤ`-order of `ℚ[G]`. The element `k e₁`
-lies in `ℤ[G]` exactly when `p ∣ k`, so `ℤ[G]` has index `p` in the maximal order, and `ℤ[G]`
-consists of the elements whose two components `(a, b) ∈ ℤ × 𝓞_K` are congruent modulo `ζ - 1`.
+Under this isomorphism the integral closure of $`\mathbb{Z}` in $`\mathbb{Q}[G]` corresponds to
+$`\mathbb{Z} \times \mathcal{O}_K`, and $`\mathcal{O}_K = \mathbb{Z}[\zeta]` for a primitive $`p`-th
+root of unity $`\zeta`. Every integral element is therefore $`P(g) + k e_1` for an integer
+polynomial $`P` and an integer $`k`, so the integral closure is the ring $`\mathbb{Z}[G][e_1]`
+obtained by adjoining $`e_1` to the group ring $`\mathbb{Z}[G]`. Since this integral closure is an
+order and $`\mathbb{Q}[G]` is commutative, it is the unique maximal $`\mathbb{Z}`-order of
+$`\mathbb{Q}[G]`. The element $`k e_1` lies in $`\mathbb{Z}[G]` exactly when $`p \mid k`, so
+$`\mathbb{Z}[G]` has index $`p` in the maximal order, and $`\mathbb{Z}[G]` consists of the elements
+whose two components $`(a, b) \in \mathbb{Z} \times \mathcal{O}_K` are congruent modulo
+$`\zeta - 1`.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.mem_integralClosure_iff_groupAlgebraEquivProd_mem`: the integral closure
-  of `ℤ` in `ℚ[G]` corresponds to `ℤ × 𝓞_K`.
-* `TauCeti.IntegralOrder.mem_integralClosure_iff_exists_add_zsmul_average`: the integral elements
-  of `ℚ[G]` are the elements `y + k e₁` with `y ∈ ℤ[G]` and `k ∈ ℤ`.
-* `TauCeti.IntegralOrder.integralClosure_eq_adjoin_average`: the integral closure is `ℤ[G][e₁]`.
-* `TauCeti.IntegralOrder.isMaximalOrder_iff_eq_adjoin_average`: `ℤ[G][e₁]` is the unique maximal
-  `ℤ`-order of `ℚ[G]`.
-* `TauCeti.IntegralOrder.relIndex_groupRingSubalgebra_integralClosure`: the group ring `ℤ[G]` has
-  index `p` in the maximal order.
-* `TauCeti.IntegralOrder.mem_groupRingSubalgebra_iff_groupAlgebraEquivProd`: `ℤ[G]` corresponds to
-  the pairs `(a, b) ∈ ℤ × 𝓞_K` with `a ≡ b` modulo `ζ - 1`.
+* {forward}`TauCeti.IntegralOrder.mem_integralClosure_iff_groupAlgebraEquivProd_mem`: the integral
+  closure of $`\mathbb{Z}` in $`\mathbb{Q}[G]` corresponds to $`\mathbb{Z} \times \mathcal{O}_K`.
+* {forward}`TauCeti.IntegralOrder.mem_integralClosure_iff_exists_add_zsmul_average`: the integral
+  elements of $`\mathbb{Q}[G]` are the elements $`y + k e_1` with $`y \in \mathbb{Z}[G]` and
+  $`k \in \mathbb{Z}`.
+* {forward}`TauCeti.IntegralOrder.integralClosure_eq_adjoin_average`: the integral closure is
+  $`\mathbb{Z}[G][e_1]`.
+* {forward}`TauCeti.IntegralOrder.isMaximalOrder_iff_eq_adjoin_average`: $`\mathbb{Z}[G][e_1]` is
+  the unique maximal $`\mathbb{Z}`-order of $`\mathbb{Q}[G]`.
+* {forward}`TauCeti.IntegralOrder.relIndex_groupRingSubalgebra_integralClosure`: the group ring
+  $`\mathbb{Z}[G]` has index $`p` in the maximal order.
+* {forward}`TauCeti.IntegralOrder.mem_groupRingSubalgebra_iff_groupAlgebraEquivProd`:
+  $`\mathbb{Z}[G]` corresponds to the pairs $`(a, b) \in \mathbb{Z} \times \mathcal{O}_K` with
+  $`a \equiv b` modulo $`\zeta - 1`.
 
 ## References
 
-* H. Johnston, *Notes on Galois modules*, Example 13.9.
+* H. Johnston, _Notes on Galois modules_, Example 13.9.
 -/
 
 public section
@@ -58,9 +68,10 @@ section Character
 variable {K : Type*} [Field K] [CharZero K] [IsCyclotomicExtension {p} ℚ K] {χ : G →* K}
   (hG : Nat.card G = p) (hχ : χ ≠ 1)
 
-/-- **The integral closure of `ℤ` in `ℚ[G]` corresponds to `ℤ × 𝓞_K`.** An element of `ℚ[G]` is
-integral over `ℤ` exactly when its augmentation is an integer and its image under `χ` is an
-algebraic integer of `K`. -/
+/-- *The integral closure of $`\mathbb{Z}` in $`\mathbb{Q}[G]` corresponds to
+$`\mathbb{Z} \times \mathcal{O}_K`.* An element of $`\mathbb{Q}[G]` is integral over $`\mathbb{Z}`
+exactly when its augmentation is an integer and its image under {lean}`χ` is an algebraic integer of
+{lean}`K`. -/
 theorem mem_integralClosure_iff_groupAlgebraEquivProd_mem {x : MonoidAlgebra ℚ G} :
     x ∈ integralClosure ℤ (MonoidAlgebra ℚ G) ↔
       groupAlgebraEquivProd K hG hχ x ∈ (⊥ : Subalgebra ℤ ℚ).prod (integralClosure ℤ K) := by
@@ -70,8 +81,9 @@ theorem mem_integralClosure_iff_groupAlgebraEquivProd_mem {x : MonoidAlgebra ℚ
     mem_integralClosure_iff, Algebra.mem_bot, IsIntegrallyClosed.isIntegral_iff, Set.mem_range]
 
 include hG hχ in
-/-- Every integral element of `ℚ[G]` is `y + k e₁` with `y ∈ ℤ[G]` and `k ∈ ℤ`: its `χ`-component
-lies in `𝓞_K = ℤ[χ g]`, the image of `ℤ[G]`, and `e₁ ↦ (1, 0)` corrects the augmentation. -/
+/-- Every integral element of $`\mathbb{Q}[G]` is $`y + k e_1` with $`y \in \mathbb{Z}[G]` and
+$`k \in \mathbb{Z}`: its {lean}`χ`-component lies in $`\mathcal{O}_K = \mathbb{Z}[\chi g]`, the
+image of $`\mathbb{Z}[G]`, and $`e_1 \mapsto (1, 0)` corrects the augmentation. -/
 private theorem exists_add_zsmul_average_eq [Fintype G] {x : MonoidAlgebra ℚ G}
     (hx : x ∈ integralClosure ℤ (MonoidAlgebra ℚ G)) :
     ∃ y ∈ groupRingSubalgebra ℤ ℚ G, ∃ k : ℤ, y + k • GroupAlgebra.average ℚ G = x := by
@@ -100,9 +112,10 @@ private theorem exists_add_zsmul_average_eq [Fintype G] {x : MonoidAlgebra ℚ G
 
 end Character
 
-/-- **The integral elements of `ℚ[G]`.** For a group `G` of prime order, the elements of `ℚ[G]`
-integral over `ℤ` are exactly the elements `y + k e₁` with `y ∈ ℤ[G]`, `k ∈ ℤ`, and
-`e₁ = #G⁻¹ ∑_g g` the averaging idempotent. -/
+/-- *The integral elements of $`\mathbb{Q}[G]`.* For a group {lean}`G` of prime order, the elements
+of $`\mathbb{Q}[G]` integral over $`\mathbb{Z}` are exactly the elements $`y + k e_1` with
+$`y \in \mathbb{Z}[G]`, $`k \in \mathbb{Z}`, and $`e_1 = \#G^{-1} \sum_g g` the averaging
+idempotent. -/
 theorem mem_integralClosure_iff_exists_add_zsmul_average [Fintype G] (hG : Nat.card G = p)
     {x : MonoidAlgebra ℚ G} :
     x ∈ integralClosure ℤ (MonoidAlgebra ℚ G) ↔
@@ -124,8 +137,9 @@ theorem mem_integralClosure_iff_exists_add_zsmul_average [Fintype G] (hG : Nat.c
     exact Subalgebra.mem_prod.2 ⟨one_mem _, zero_mem _⟩
   exact add_mem ((groupRing_isOrder ℤ ℚ G).le_integralClosure hy) (zsmul_mem he k)
 
-/-- **The integral closure of `ℤ` in `ℚ[G]` is `ℤ[G][e₁]`.** For a group `G` of prime order, it is
-the subring generated by the group ring `ℤ[G]` and the averaging idempotent `e₁ = #G⁻¹ ∑_g g`. -/
+/-- *The integral closure of $`\mathbb{Z}` in $`\mathbb{Q}[G]` is $`\mathbb{Z}[G][e_1]`.* For a
+group {lean}`G` of prime order, it is the subring generated by the group ring $`\mathbb{Z}[G]` and
+the averaging idempotent $`e_1 = \#G^{-1} \sum_g g`. -/
 theorem integralClosure_eq_adjoin_average [Fintype G] (hG : Nat.card G = p) :
     integralClosure ℤ (MonoidAlgebra ℚ G) = Algebra.adjoin ℤ
       (insert (GroupAlgebra.average ℚ G) (groupRingSubalgebra ℤ ℚ G : Set _)) := by
@@ -137,8 +151,9 @@ theorem integralClosure_eq_adjoin_average [Fintype G] (hG : Nat.card G = p) :
     · exact (mem_integralClosure_iff_exists_add_zsmul_average hG).2 ⟨0, zero_mem _, 1, by simp⟩
     · exact (groupRing_isOrder ℤ ℚ G).le_integralClosure hx
 
-/-- For a group `G` of prime order, the integral closure of `ℤ` in `ℚ[G]` is a `ℤ`-order: it is
-spanned over `ℤ` by the group elements and the averaging idempotent. -/
+/-- For a group {lean}`G` of prime order, the integral closure of $`\mathbb{Z}` in $`\mathbb{Q}[G]`
+is a $`\mathbb{Z}`-order: it is spanned over $`\mathbb{Z}` by the group elements and the averaging
+idempotent. -/
 theorem integralClosure_isOrder_of_card_eq_prime (hG : Nat.card G = p) :
     IsOrder ℚ (integralClosure ℤ (MonoidAlgebra ℚ G)) := by
   have : Finite G := Nat.finite_of_card_ne_zero (by rw [hG]; exact hp.out.ne_zero)
@@ -155,9 +170,9 @@ theorem integralClosure_isOrder_of_card_eq_prime (hG : Nat.card G = p) :
     Module.Finite.iff_fg.2 ((Submodule.fg_span ((Set.finite_range _).insert _)).of_le hle)
   exact (groupRing_isOrder ℤ ℚ G).of_le (groupRing_isOrder ℤ ℚ G).le_integralClosure
 
-/-- **The maximal order of `ℚ[G]` for `G` of prime order.** The ring `ℤ[G][e₁]` obtained by
-adjoining the averaging idempotent `e₁ = #G⁻¹ ∑_g g` to the group ring is the unique maximal
-`ℤ`-order of `ℚ[G]`. -/
+/-- *The maximal order of $`\mathbb{Q}[G]` for {lean}`G` of prime order.* The ring
+$`\mathbb{Z}[G][e_1]` obtained by adjoining the averaging idempotent $`e_1 = \#G^{-1} \sum_g g` to
+the group ring is the unique maximal $`\mathbb{Z}`-order of $`\mathbb{Q}[G]`. -/
 theorem isMaximalOrder_iff_eq_adjoin_average [Fintype G] (hG : Nat.card G = p)
     {Λ : Subalgebra ℤ (MonoidAlgebra ℚ G)} :
     IsMaximalOrder ℚ Λ ↔ Λ = Algebra.adjoin ℤ
@@ -165,9 +180,10 @@ theorem isMaximalOrder_iff_eq_adjoin_average [Fintype G] (hG : Nat.card G = p)
   rw [isMaximalOrder_iff_eq_integralClosure (integralClosure_isOrder_of_card_eq_prime hG),
     integralClosure_eq_adjoin_average hG]
 
-/-- **The index of `ℤ[G]` in the maximal order.** For a group `G` of prime order `p`, the group ring
-`ℤ[G]` has index `p` in the maximal order of `ℚ[G]`, the integral closure of `ℤ`; the quotient is
-cyclic, generated by the class of the averaging idempotent `e₁`. -/
+/-- *The index of $`\mathbb{Z}[G]` in the maximal order.* For a group {lean}`G` of prime order
+{lean}`p`, the group ring $`\mathbb{Z}[G]` has index {lean}`p` in the maximal order of
+$`\mathbb{Q}[G]`, the integral closure of $`\mathbb{Z}`; the quotient is cyclic, generated by the
+class of the averaging idempotent $`e_1`. -/
 theorem relIndex_groupRingSubalgebra_integralClosure (hG : Nat.card G = p) :
     (Subalgebra.toSubmodule (groupRingSubalgebra ℤ ℚ G)).toAddSubgroup.relIndex
       (Subalgebra.toSubmodule (integralClosure ℤ (MonoidAlgebra ℚ G))).toAddSubgroup = p := by
@@ -202,8 +218,9 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {p} ℚ K]
   (hG : Nat.card G = p) (hχ : χ ≠ 1) {ζ : K} (hζ : IsPrimitiveRoot ζ p)
 
 include hG in
-/-- The components of an element of `ℤ[G]` under `ℚ[G] ≃ ℚ × K` are congruent modulo `ζ - 1`:
-this holds for a group element `h ↦ (1, ζ ^ i)`, and is preserved by `ℤ`-linear combinations. -/
+/-- The components of an element of $`\mathbb{Z}[G]` under
+$`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` are congruent modulo $`\zeta - 1`: this holds for a
+group element $`h \mapsto (1, \zeta^i)`, and is preserved by $`\mathbb{Z}`-linear combinations. -/
 private theorem exists_dvd_sub_of_mem_groupRingSubalgebra {y : MonoidAlgebra ℚ G}
     (hy : y ∈ groupRingSubalgebra ℤ ℚ G) :
     ∃ (a : ℤ) (b : 𝓞 K), groupAlgebraEquivProd K hG hχ y = ((a : ℚ), (b : K)) ∧
@@ -234,9 +251,10 @@ private theorem exists_dvd_sub_of_mem_groupRingSubalgebra {y : MonoidAlgebra ℚ
     push_cast
     ring
 
-/-- **The group ring inside `ℤ × 𝓞_K`.** Under the isomorphism `ℚ[G] ≃ ℚ × K`, the group ring
-`ℤ[G]` corresponds to the pairs `(a, b) ∈ ℤ × 𝓞_K` with `a ≡ b` modulo `ζ - 1`, for any primitive
-`p`-th root of unity `ζ ∈ K`. -/
+/-- *The group ring inside $`\mathbb{Z} \times \mathcal{O}_K`.* Under the isomorphism
+$`\mathbb{Q}[G] \simeq \mathbb{Q} \times K`, the group ring $`\mathbb{Z}[G]` corresponds to the
+pairs $`(a, b) \in \mathbb{Z} \times \mathcal{O}_K` with $`a \equiv b` modulo $`\zeta - 1`, for any
+primitive {lean}`p`-th root of unity $`\zeta \in K`. -/
 theorem mem_groupRingSubalgebra_iff_groupAlgebraEquivProd {x : MonoidAlgebra ℚ G} :
     x ∈ groupRingSubalgebra ℤ ℚ G ↔ ∃ (a : ℤ) (b : 𝓞 K),
       groupAlgebraEquivProd K hG hχ x = ((a : ℚ), (b : K)) ∧ hζ.toInteger - 1 ∣ (a : 𝓞 K) - b := by

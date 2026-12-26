@@ -12,44 +12,49 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.CoefficientLattice
 -- Non-public: a full lattice over a principal ideal domain is free.
 import Mathlib.Algebra.Module.Lattice.Full
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal orders in matrix algebras
 
-Let `R` be a domain with fraction field `F`. The matrices with entries in `R` form an `R`-order
-`M_n(R)` in `M_n(F)` (`TauCeti.IntegralOrder.IsOrder.matrix`). This file shows that it is a
-maximal order when `R` is integrally closed, and that over a principal ideal domain the maximal
-orders of `M_n(F)` are exactly its conjugates `g M_n(R) g⁻¹` for `g ∈ GL_n(F)`.
+Let $`R` be a domain with fraction field $`F`. The matrices with entries in $`R` form an $`R`-order
+$`M_n(R)` in $`M_n(F)` ({name}`TauCeti.IntegralOrder.IsOrder.matrix`). This file shows that it is a
+maximal order when $`R` is integrally closed, and that over a principal ideal domain the maximal
+orders of $`M_n(F)` are exactly its conjugates $`g M_n(R) g^{-1}` for
+$`g \in \operatorname{GL}_n(F)`.
 
-**Maximality.** If `Γ ⊇ M_n(R)` is an order and `x ∈ Γ`, the matrix units of `M_n(R)` pick out
-the entries of `x`: `∑ₖ Eₖᵢ x Eⱼₖ` is the scalar matrix `x i j • 1`, which lies in `Γ` and is
-therefore integral over `R`. So `x i j` is integral over `R`, hence lies in `R`. The argument
-works verbatim for the matrices over the integral closure of `R` in any commutative `F`-algebra
-`E` in which that integral closure is an order, for instance a number field.
+*Maximality.* If $`\Gamma \supseteq M_n(R)` is an order and $`x \in \Gamma`, the matrix units of
+$`M_n(R)` pick out the entries of $`x`: $`\sum_k E_{ki} \, x \, E_{jk}` is the scalar matrix
+$`x i j \cdot 1`, which lies in $`\Gamma` and is therefore integral over $`R`. So $`x_{ij}` is
+integral over $`R`, hence lies in $`R`. The argument works verbatim for the matrices over the
+integral closure of $`R` in any commutative $`F`-algebra $`E` in which that integral closure is an
+order, for instance a number field.
 
-**Conjugacy.** The conjugate `g M_n(R) g⁻¹` is the order of matrices preserving the column
-lattice `g Rⁿ` (`Matrix.GeneralLinearGroup.mem_map_innerAut_bot_matrix_iff`). Conversely, given
-any order `Λ`, the `R`-module spanned by the columns of its elements is a finitely generated
-`Λ`-stable `R`-submodule `L` of `Fⁿ` containing `Rⁿ`. Over a principal ideal domain `L` is free
-of rank `n`, so `L = g Rⁿ` for the matrix `g` whose columns are a basis of `L`, and then
-`Λ ⊆ g M_n(R) g⁻¹`. Maximality of the conjugates, which follows from that of `M_n(R)`, turns this
-into the classification of maximal orders.
+*Conjugacy.* The conjugate $`g M_n(R) g^{-1}` is the order of matrices preserving the column lattice
+$`g R^n` ({name}`Matrix.GeneralLinearGroup.mem_map_innerAut_bot_matrix_iff`). Conversely, given any
+order $`\Lambda`, the $`R`-module spanned by the columns of its elements is a finitely generated
+$`\Lambda`-stable $`R`-submodule $`L` of $`F^n` containing $`R^n`. Over a principal ideal domain
+$`L` is free of rank $`n`, so $`L = g R^n` for the matrix $`g` whose columns are a basis of $`L`,
+and then $`\Lambda \subseteq g M_n(R) g^{-1}`. Maximality of the conjugates, which follows from that
+of $`M_n(R)`, turns this into the classification of maximal orders.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.isMaximalOrder_integralClosure_matrix`: if the integral closure of `R`
-  in a commutative `F`-algebra `E` is an order, the matrices over it form a maximal order in
-  `M_n(E)`.
-* `TauCeti.IntegralOrder.isMaximalOrder_bot_matrix`: for an integrally closed domain `R`, `M_n(R)`
-  is a maximal `R`-order in `M_n(F)`.
-* `TauCeti.IntegralOrder.IsOrder.exists_le_map_innerAut_bot_matrix`: over a principal ideal
-  domain, every order in `M_n(F)` lies in some `g M_n(R) g⁻¹`.
-* `TauCeti.IntegralOrder.isMaximalOrder_iff_exists_eq_map_innerAut_bot_matrix`: over a principal
-  ideal domain, the maximal orders of `M_n(F)` are exactly the `g M_n(R) g⁻¹`.
+* {forward}`TauCeti.IntegralOrder.isMaximalOrder_integralClosure_matrix`: if the integral closure of
+  $`R` in a commutative $`F`-algebra $`E` is an order, the matrices over it form a maximal order in
+  $`M_n(E)`.
+* {forward}`TauCeti.IntegralOrder.isMaximalOrder_bot_matrix`: for an integrally closed domain $`R`,
+  $`M_n(R)` is a maximal $`R`-order in $`M_n(F)`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.exists_le_map_innerAut_bot_matrix`: over a principal ideal
+  domain, every order in $`M_n(F)` lies in some $`g M_n(R) g^{-1}`.
+* {forward}`TauCeti.IntegralOrder.isMaximalOrder_iff_exists_eq_map_innerAut_bot_matrix`: over a
+  principal ideal domain, the maximal orders of $`M_n(F)` are exactly the $`g M_n(R) g^{-1}`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, GTM 288, Lemma 10.5.3 and Corollary 10.5.5.
+* J. Voight, _Quaternion algebras_, GTM 288, Lemma 10.5.3 and Corollary 10.5.5.
 -/
 
 public section
@@ -64,9 +69,9 @@ section Maximal
 
 variable {R E : Type*} [CommRing R] [CommRing E] [Algebra R E]
 
-/-- **Integral overrings of `M_n(R)`.** A subalgebra `Γ` of `M_n(E)` which contains the matrices
-with entries in the image of `R`, and all of whose elements are integral over `R`, consists of
-matrices with entries in the integral closure of `R` in `E`. -/
+/-- *Integral overrings of $`M_n(R)`.* A subalgebra {lean}`Γ` of $`M_n(E)` which contains the
+matrices with entries in the image of {lean}`R`, and all of whose elements are integral over
+{lean}`R`, consists of matrices with entries in the integral closure of {lean}`R` in {lean}`E`. -/
 theorem le_integralClosure_matrix_of_forall_isIntegral {Γ : Subalgebra R (Matrix n n E)}
     (hle : (⊥ : Subalgebra R E).matrix ≤ Γ) (hΓ : ∀ x ∈ Γ, IsIntegral R x) :
     Γ ≤ (integralClosure R E).matrix := by
@@ -87,9 +92,9 @@ theorem le_integralClosure_matrix_of_forall_isIntegral {Γ : Subalgebra R (Matri
 
 variable {F : Type*} [CommRing F] [Algebra F E]
 
-/-- **Matrices over the integral closure form a maximal order.** If the integral closure of `R`
-in a commutative `F`-algebra `E` is an `R`-order, then the matrices with entries in it form a
-maximal `R`-order in `M_n(E)`. -/
+/-- *Matrices over the integral closure form a maximal order.* If the integral closure of {lean}`R`
+in a commutative {lean}`F`-algebra {lean}`E` is an {lean}`R`-order, then the matrices with entries
+in it form a maximal {lean}`R`-order in $`M_n(E)`. -/
 theorem isMaximalOrder_integralClosure_matrix (h : IsOrder F (integralClosure R E)) :
     IsMaximalOrder F ((integralClosure R E).matrix : Subalgebra R (Matrix n n E)) :=
   ⟨h.matrix, fun _ hΓ hle => le_integralClosure_matrix_of_forall_isIntegral
@@ -103,8 +108,8 @@ section Field
 
 variable {R F : Type*} [CommRing R] [Field F] [Algebra R F] [IsFractionRing R F]
 
-/-- **`M_n(R)` is a maximal order.** For an integrally closed domain `R` with fraction field `F`,
-the matrices with entries in `R` form a maximal `R`-order in `M_n(F)`. -/
+/-- *$`M_n(R)` is a maximal order.* For an integrally closed domain {lean}`R` with fraction field
+{lean}`F`, the matrices with entries in {lean}`R` form a maximal {lean}`R`-order in $`M_n(F)`. -/
 theorem isMaximalOrder_bot_matrix [IsIntegrallyClosed R] :
     IsMaximalOrder F ((⊥ : Subalgebra R F).matrix : Subalgebra R (Matrix n n F)) := by
   rw [← IsIntegrallyClosed.integralClosure_eq_bot R F]
@@ -119,8 +124,9 @@ section PrincipalIdealRing
 variable {R F : Type*} [CommRing R] [IsPrincipalIdealRing R] [Field F] [Algebra R F]
   [IsFractionRing R F]
 
-/-- **Orders in `M_n(F)` over a principal ideal domain.** Every `R`-order `Λ` in `M_n(F)` lies in a
-conjugate `g M_n(R) g⁻¹` of the matrices over `R`, for some `g ∈ GL_n(F)`. -/
+/-- *Orders in $`M_n(F)` over a principal ideal domain.* Every {lean}`R`-order {lean}`Λ` in
+$`M_n(F)` lies in a conjugate $`g M_n(R) g^{-1}` of the matrices over {lean}`R`, for some
+$`g \in \operatorname{GL}_n(F)`. -/
 theorem IsOrder.exists_le_map_innerAut_bot_matrix {Λ : Subalgebra R (Matrix n n F)}
     (hΛ : IsOrder F Λ) : ∃ g : GL n F, Λ ≤ (⊥ : Subalgebra R F).matrix.map
       ((innerAut g).restrictScalars R : Matrix n n F →ₐ[R] Matrix n n F) := by
@@ -164,9 +170,9 @@ theorem IsOrder.exists_le_map_innerAut_bot_matrix {Λ : Subalgebra R (Matrix n n
   rw [hL] at hv ⊢
   exact hstab hx hv
 
-/-- **Maximal orders in `M_n(F)` over a principal ideal domain.** An `R`-order in `M_n(F)` is
-maximal exactly when it is a conjugate `g M_n(R) g⁻¹` of the matrices over `R`, for some
-`g ∈ GL_n(F)`. -/
+/-- *Maximal orders in $`M_n(F)` over a principal ideal domain.* An {lean}`R`-order in $`M_n(F)` is
+maximal exactly when it is a conjugate $`g M_n(R) g^{-1}` of the matrices over {lean}`R`, for some
+$`g \in \operatorname{GL}_n(F)`. -/
 theorem isMaximalOrder_iff_exists_eq_map_innerAut_bot_matrix {Λ : Subalgebra R (Matrix n n F)} :
     IsMaximalOrder F Λ ↔ ∃ g : GL n F, Λ = (⊥ : Subalgebra R F).matrix.map
       ((innerAut g).restrictScalars R : Matrix n n F →ₐ[R] Matrix n n F) := by

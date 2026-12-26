@@ -8,31 +8,36 @@ module
 public import TauCeti.GroupTheory.Divisible.Rat
 public import TauCeti.GroupTheory.Divisible.Units
 public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of absolutely integrally closed rings
 
-Every unit of an absolutely integrally closed ring `D` has an `n`-th root for every `n ≠ 0`, and
-that root is again a unit, so the unit group `Dˣ` is `ℕ`-rootable. Hence every unit `x` of `D` is
-`r (ofAdd 1)` for a homomorphism `r : Multiplicative ℚ →* Dˣ`: a compatible system of roots of
-`x`. This is `TauCeti.exists_monoidHom_rat_apply_ofAdd_one x` with the instance
-`TauCeti.IsAbsolutelyIntegrallyClosed.unitsIsRootableByNat` (see the example at the end of the
-file). More precisely, `TauCeti.factorialRootsEquiv` identifies such homomorphisms with the
-compatible systems of factorial roots `y (n + 1) ^ (n + 1) = y n` in `Dˣ`, and every unit starts
-one.
+Every unit of an absolutely integrally closed ring $`D` has an $`n`-th root for every $`n \ne 0`,
+and that root is again a unit, so the unit group $`D^x` is $`\mathbb{N}`-rootable. Hence every unit
+$`x` of $`D` is $`r(\operatorname{ofAdd}(1))` for a monoid homomorphism $`r` from
+{name}`Multiplicative` $`\mathbb{Q}` to $`D^x`: a compatible system of roots of $`x`. This is
+{name}`TauCeti.exists_monoidHom_rat_apply_ofAdd_one` applied to $`x` with the instance
+{forward}`TauCeti.IsAbsolutelyIntegrallyClosed.unitsIsRootableByNat` (see the example at the end of
+the file). More precisely, {name}`TauCeti.factorialRootsEquiv` identifies such homomorphisms with
+the compatible systems of factorial roots $`y (n + 1)^{n + 1} = y n` in $`D^x`, and every unit
+starts one.
 
 ## Main results
 
-* `TauCeti.IsAbsolutelyIntegrallyClosed.unitsIsRootableByNat`: the unit group of an absolutely
-  integrally closed ring is `ℕ`-rootable. Like `TauCeti.IsAlgClosed.unitsIsRootableByNat` it is
-  proved with `TauCeti.isRootableBy_units_nat_of_exists_pow`.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.unitsIsRootableByNat`: the unit group of an
+  absolutely integrally closed ring is $`\mathbb{N}`-rootable. Like
+  {name (scope := "TauCeti.FieldTheory.IsAlgClosed.Units")}`TauCeti.IsAlgClosed.unitsIsRootableByNat`
+  it is proved with {name}`TauCeti.isRootableBy_units_nat_of_exists_pow`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `Lib/PadicComparison/ToricTower`, declarations
-  `New.Variety.compatibleRoots` and `New.Variety.compatibleRootsAt`, and file
-  `Lib/PadicComparison/Descent/TestCategory`, declaration `New.Variety.exists_compatible_roots`.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file Lib/PadicComparison/ToricTower, declarations
+  New.Variety.compatibleRoots and New.Variety.compatibleRootsAt, and file
+  Lib/PadicComparison/Descent/TestCategory, declaration New.Variety.exists_compatible_roots.
 -/
 
 public section
@@ -43,8 +48,8 @@ variable {D : Type*} [CommRing D] [TauCeti.IsAbsolutelyIntegrallyClosed D]
 
 namespace TauCeti.IsAbsolutelyIntegrallyClosed
 
-/-- The unit group of an absolutely integrally closed ring is `ℕ`-rootable: an `n`-th root of a
-unit, which exists in the ring, is a unit. -/
+/-- The unit group of an absolutely integrally closed ring is $`\mathbb{N}`-rootable: an $`n`-th
+root of a unit, which exists in the ring, is a unit. -/
 instance unitsIsRootableByNat : IsRootableBy Dˣ ℕ :=
   isRootableBy_units_nat_of_exists_pow fun _ hn x ↦
     exists_pow_nat_eq (x : D) (Nat.pos_of_ne_zero hn)

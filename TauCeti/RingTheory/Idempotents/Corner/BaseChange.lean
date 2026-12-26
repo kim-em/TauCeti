@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of idempotent corners
 
-For an idempotent `e` of an `R`-algebra `A` and a commutative `R`-algebra `S`, scalar extension
-identifies `S ⊗[R] eAe` with the corner of `S ⊗[R] A` cut out by `1 ⊗ e`.
-The comparison sends `s ⊗ a` to `s ⊗ a.val`. No centrality or flatness is required:
-compression onto a corner splits its inclusion as an `R`-linear map, and the splitting
-survives tensoring.
+For an idempotent $`e` of an $`R`-algebra $`A` and a commutative $`R`-algebra $`S`, scalar extension
+identifies $`S \otimes_{R} eAe` with the corner of $`S \otimes_{R} A` cut out by $`1 \otimes e`. The
+comparison sends $`s \otimes a` to $`s \otimes a`, with $`a` viewed as an element of $`A`. No
+centrality or flatness is required: compression onto a corner splits its inclusion as an $`R`-linear
+map, and the splitting survives tensoring.
 
-The main declaration is `IsIdempotentElem.baseChangeCornerAlgEquiv`. This allows coefficient
-changes for algebras defined as idempotent blocks to be inherited from an ambient algebra.
+The main declaration is {forward}`IsIdempotentElem.baseChangeCornerAlgEquiv`. This allows
+coefficient changes for algebras defined as idempotent blocks to be inherited from an ambient
+algebra.
 -/
 
 public section

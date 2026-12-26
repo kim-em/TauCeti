@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.Discriminant.Opposite
 public import TauCeti.RingTheory.IntegralOrder.Basic
 
+set_option doc.verso true
+
 /-!
 # The regular discriminant of an opposite order
 
 An order over a fraction ring and its opposite have the same regular discriminant when the
 ambient regular trace form is nondegenerate. This applies to orders in finite-dimensional
-division `ℚ`-algebras, as used for the right class-index bound in Masser and Wüstholz,
-*Factorization estimates for abelian varieties*, §3, last paragraph.
+division $`\mathbb{Q}`-algebras, as used for the right class-index bound in Masser and Wüstholz,
+_Factorization estimates for abelian varieties_, §3, last paragraph.
 -/
 
 public section

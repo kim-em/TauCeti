@@ -10,38 +10,40 @@ public import TauCeti.RingTheory.OrderOfVanishing
 import Mathlib.Data.ENat.BigOperators
 import TauCeti.RingTheory.QuasiFinite.Basic
 
+set_option doc.verso true
+
 /-!
 # The local projection formula for finite maps of curves
 
-Let `A` be a local Noetherian domain of dimension at most one and `B` a domain finite
-over `A`, with injective structure map. For `a ≠ 0` in `A`, the pullback of the Cartier
-equation `a` satisfies
+Let $`A` be a local Noetherian domain of dimension at most one and $`B` a domain finite
+over $`A`, with injective structure map. For $`a \ne 0` in $`A`, the pullback of the Cartier
+equation $`a` satisfies
 
-`∑ m, [κ(m) : κ(A)] * ord_{Bₘ}(a) = rank_A B * ord_A(a)`.
+$`\sum_m [\kappa(m) : \kappa(A)] \cdot \operatorname{ord}_{B_m}(a) = \operatorname{rank}_A B \cdot \operatorname{ord}_A(a)`.
 
-The sum is over the maximal ideals of `B`. Only the finitely many containing the image
-of `a` contribute. The residue degree is expressed as `length_A (B ⧸ m)`, which
-`MaximalSpectrum.length_quotient_eq_length_residueField` rewrites as `[κ(Bₘ) : κ(A)]`, and
-`rank_A B` is also the degree of the extension of fraction fields, by
-`IsFractionRing.finrank_eq`. Neither ring needs to be normal and `B` need not be flat
-over `A`: this includes finite birational maps onto singular curves.
+The sum is over the maximal ideals of $`B`. Only the finitely many containing the image of $`a`
+contribute. The residue degree is expressed as $`\operatorname{length}_A(B / m)`, which
+{name}`MaximalSpectrum.length_quotient_eq_length_residueField` rewrites as
+$`[\kappa(B_m) : \kappa(A)]`, and $`\operatorname{rank}_A B` is also the degree of the extension of
+fraction fields, by {name}`IsFractionRing.finrank_eq`. Neither ring needs to be normal and $`B` need
+not be flat over $`A`: this includes finite birational maps onto singular curves.
 
 This is the local multiplicity comparison used to compare the degree of a pulled-back
 Cartier divisor with the degree of the original divisor. On the semilocal inverse image
 of a point of the target curve, its left-hand side is the sum of the multiplicities at
 the points above it, weighted by their residue degrees.
 
-The proof computes the length of `B/aB` in two ways. The torsion-free module formula
-`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord` computes it using the generic rank;
-`TauCeti.length_quotient_span_singleton_eq_finsum_ord` decomposes it into local orders.
+The proof computes the length of $`B/aB` in two ways. The torsion-free module formula
+{name}`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord` computes it using the generic rank;
+{name}`TauCeti.length_quotient_span_singleton_eq_finsum_ord` decomposes it into local orders.
 The localizations may be chosen arbitrarily, so the result applies to scheme stalks
-without requiring them to be the concrete `Localization.AtPrime` types.
+without requiring them to be the concrete {name}`Localization.AtPrime` types.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.3, degrees under finite
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.3, degrees under finite
   morphisms of curves, and Section 9.2, the projection formula on arithmetic surfaces.
-* W. Fulton, *Intersection Theory*, Appendix A.2–A.3, lengths of cokernels and their
+* W. Fulton, _Intersection Theory_, Appendix A.2–A.3, lengths of cokernels and their
   decomposition into local contributions.
 -/
 
@@ -59,7 +61,7 @@ variable {A B : Type*} [CommRing A] [IsNoetherianRing A]
 
 /-- The local projection formula for a nonzero Cartier equation under a finite injective
 map of domains of dimension at most one. The multiplicity at each point above the closed point
-is weighted by its residue degree, expressed as the length of `B ⧸ m` over `A`.
+is weighted by its residue degree, expressed as the length of $`B / m` over {lean}`A`.
 The natural-number right-hand side also asserts finiteness of the sum. -/
 theorem finsum_ord_algebraMap_mul_length_quotient_eq_finrank_mul_ord {a : A} (ha : a ≠ 0) :
     (∑ᶠ m : MaximalSpectrum B,

@@ -7,25 +7,31 @@ module
 
 public import TauCeti.RingTheory.IntegralOrder.Basic
 import TauCeti.Algebra.MonoidAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One trace-dual lattice bounds every overorder
 
-Let `R` be an integrally closed domain with fraction field `F` and `E` a finite-dimensional
-`F`-algebra whose regular trace form `(x, y) ↦ Tr_F (x * y)` is nondegenerate. Fix an `R`-order
-`Λ` in `E` and an `F`-basis `e` of `E` inside `Λ`, and let `r = det (Tr_F (e i * e j))` be its
-Gram determinant, which is nonzero. Every element of an overorder `Γ ⊇ Λ` is integral over `R`, so
-the regular traces `Tr_F (x * e j)` for `x ∈ Γ` lie in `R`; Cramer's rule in the fixed Gram matrix
-then puts `r • x` in the `R`-span of `e`. Hence every overorder of `Λ` lies in the single module
-`r⁻¹ • span R e`, which depends on `Λ` and `e` but not on `Γ`.
+Let $`R` be an integrally closed domain with fraction field $`F` and $`E` a finite-dimensional
+$`F`-algebra whose regular trace form $`(x, y) \mapsto \operatorname{Tr}_F (x \cdot y)` is
+nondegenerate. Fix an $`R`-order $`\Lambda` in $`E` and an $`F`-basis $`e` of $`E` inside
+$`\Lambda`, and let $`r = \det(\operatorname{Tr}_F(e(i) \cdot e(j)))` be its Gram determinant, which
+is nonzero. Every element of an overorder $`\Gamma \supseteq \Lambda` is integral over $`R`, so the
+regular traces $`\operatorname{Tr}_F(x \cdot e(j))` for $`x \in \Gamma` lie in $`R`; Cramer's rule
+in the fixed Gram matrix then puts $`r \cdot x` in the $`R`-span of $`e`. Hence every overorder of
+$`\Lambda` lies in the single module $`r^{-1} \cdot \operatorname{span}(R, e)`, which depends on
+$`\Lambda` and $`e` but not on $`\Gamma`.
 
-Over a noetherian `R` this module is noetherian, so the overorders of `Λ` satisfy the ascending
-chain condition. This is the finiteness input for the existence of maximal orders containing a given
-order.
+Over a noetherian $`R` this module is noetherian, so the overorders of $`\Lambda` satisfy the
+ascending chain condition. This is the finiteness input for the existence of maximal orders
+containing a given order.
 
-When instead the integral closure of a noetherian `R` in a commutative `E` is a finite `R`-module,
-every subalgebra between an order `Λ` and the integral closure is finitely generated, so the
-overorders of `Λ` are exactly the interval `[Λ, 𝓞_E]` of subalgebras.
+When instead the integral closure of a noetherian $`R` in a commutative $`E` is a finite
+$`R`-module, every subalgebra between an order $`\Lambda` and the integral closure is finitely
+generated, so the overorders of $`\Lambda` are exactly the interval $`[\Lambda, \mathcal{O}_E]` of
+subalgebras.
 
 For the integral group ring of a finite group, the group order itself is a common denominator
 for all overorders. The regular trace of the product with the inverse of a group basis element
@@ -33,23 +39,24 @@ extracts the corresponding coefficient multiplied by the group order.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.det_smul_mem_span`: if `Γ` is an `R`-subalgebra of integral elements
-  containing the `F`-basis `e`, then `r • x ∈ span R e` for every `x ∈ Γ`.
-* `TauCeti.IntegralOrder.toSubmodule_le_inv_det_smul_span`: for a nondegenerate regular trace form,
-  every such `Γ` lies in `r⁻¹ • span R e`.
-* `TauCeti.IntegralOrder.IsOrder.wellFoundedGT_overorder`: over a noetherian integrally closed `R`,
-  the orders containing a given order satisfy the ascending chain condition.
-* `TauCeti.IntegralOrder.IsOrder.isOrder_iff_le_integralClosure`: over a noetherian `R` whose
-  integral closure in `E` is a finite `R`-module, a subalgebra containing an order is an order
-  exactly when it lies in the integral closure.
-* `TauCeti.IntegralOrder.IsOrder.setOf_overorder_eq_Icc`: in that setting, the overorders of `Λ`
-  form the interval `[Λ, 𝓞_E]`.
-* `TauCeti.IntegralOrder.card_smul_mem_groupRingSubalgebra`: the group order clears denominators
-  in every integral overorder of `R[G]`.
+* {forward}`TauCeti.IntegralOrder.det_smul_mem_span`: if $`\Gamma` is an $`R`-subalgebra of integral
+  elements containing the $`F`-basis $`e`, then $`r \cdot x \in \operatorname{span}(R, e)` for every
+  $`x \in \Gamma`.
+* {forward}`TauCeti.IntegralOrder.toSubmodule_le_inv_det_smul_span`: for a nondegenerate regular
+  trace form, every such $`\Gamma` lies in $`r^{-1} \cdot \operatorname{span}(R, e)`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.wellFoundedGT_overorder`: over a noetherian integrally
+  closed $`R`, the orders containing a given order satisfy the ascending chain condition.
+* {forward}`TauCeti.IntegralOrder.IsOrder.isOrder_iff_le_integralClosure`: over a noetherian $`R`
+  whose integral closure in $`E` is a finite $`R`-module, a subalgebra containing an order is an
+  order exactly when it lies in the integral closure.
+* {forward}`TauCeti.IntegralOrder.IsOrder.setOf_overorder_eq_Icc`: in that setting, the overorders
+  of $`\Lambda` form the interval $`[\Lambda, \mathcal{O}_E]`.
+* {forward}`TauCeti.IntegralOrder.card_smul_mem_groupRingSubalgebra`: the group order clears
+  denominators in every integral overorder of $`R[G]`.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, proof of Lemma 10.3.7 and paragraph 10.4.2; Voight uses the
+* J. Voight, _Quaternion algebras_, proof of Lemma 10.3.7 and paragraph 10.4.2; Voight uses the
   reduced trace of a separable algebra, and here the regular trace is used instead.
 -/
 
@@ -68,8 +75,9 @@ namespace IsOrder
 
 variable {Λ Γ : Subalgebra R E}
 
-/-- Over a noetherian ring `R` whose integral closure in `E` is a finite `R`-module, a subalgebra
-containing an order is an order exactly when it lies in the integral closure of `R`. -/
+/-- Over a noetherian ring {lean}`R` whose integral closure in {lean}`E` is a finite
+{lean}`R`-module, a subalgebra containing an order is an order exactly when it lies in the integral
+closure of {lean}`R`. -/
 theorem isOrder_iff_le_integralClosure (hΛ : IsOrder F Λ) (hle : Λ ≤ Γ) :
     IsOrder F Γ ↔ Γ ≤ integralClosure R E := by
   refine ⟨le_integralClosure, fun h => ?_⟩
@@ -78,9 +86,9 @@ theorem isOrder_iff_le_integralClosure (hΛ : IsOrder F Λ) (hle : Λ ≤ Γ) :
       inferInstance |>.of_le h)
   exact hΛ.of_le hle
 
-/-- **Overorders form an interval.** Over a noetherian ring `R` whose integral closure in `E` is a
-finite `R`-module, the orders containing an order `Λ` are exactly the subalgebras between `Λ` and
-the integral closure of `R`. -/
+/-- *Overorders form an interval.* Over a noetherian ring {lean}`R` whose integral closure in
+{lean}`E` is a finite {lean}`R`-module, the orders containing an order {lean}`Λ` are exactly the
+subalgebras between {lean}`Λ` and the integral closure of {lean}`R`. -/
 theorem setOf_overorder_eq_Icc (hΛ : IsOrder F Λ) :
     {Γ : Subalgebra R E | Λ ≤ Γ ∧ IsOrder F Γ} = Set.Icc Λ (integralClosure R E) := by
   ext Γ
@@ -94,10 +102,11 @@ variable {R F E : Type*} [CommRing R] [Field F] [Ring E]
   [Algebra R F] [IsFractionRing R F] [Algebra F E] [Algebra R E] [IsScalarTower R F E]
   [FiniteDimensional F E] [IsIntegrallyClosed R]
 
-/-- **Cramer's bound for subalgebras of integral elements.** Let `e` be an `F`-basis of `E` lying in
-an `R`-subalgebra `Γ` all of whose elements are integral over the integrally closed domain `R`, and
-let `r = det (Tr_F (e i * e j))` be the Gram determinant of the regular trace form. Then `r • x`
-lies in the `R`-span of `e` for every `x ∈ Γ`. -/
+/-- *Cramer's bound for subalgebras of integral elements.* Let {lean}`e` be an {lean}`F`-basis of
+{lean}`E` lying in an {lean}`R`-subalgebra {lean}`Γ` all of whose elements are integral over the
+integrally closed domain {lean}`R`, and let $`r = \det(\operatorname{Tr}_F(e(i) \cdot e(j)))` be the
+Gram determinant of the regular trace form. Then $`r \cdot x` lies in the {lean}`R`-span of
+{lean}`e` for every $`x \in \Gamma`. -/
 theorem det_smul_mem_span {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Basis ι F E)
     {Γ : Subalgebra R E} (he : ∀ i, e i ∈ Γ) (hint : ∀ x ∈ Γ, IsIntegral R x) {x : E}
     (hx : x ∈ Γ) :
@@ -109,11 +118,12 @@ theorem det_smul_mem_span {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Basis 
   exact (Algebra.regularTraceForm F E).dualSubmodule_anti
     (span_le.2 <| Set.range_subset_iff.2 he) (hΓ hx)
 
-/-- **One trace-dual lattice bounds every overorder.** Let `R` be integrally closed, let the regular
-trace form of `E` be nondegenerate, and let `e` be an `F`-basis of `E` with Gram determinant
-`r = det (Tr_F (e i * e j))`. Every `R`-subalgebra `Γ` of integral elements containing `e` lies in
-`r⁻¹ • span R e`. Taking `e` inside an order `Λ`, this applies to every overorder `Γ ⊇ Λ`, and the
-bound does not depend on `Γ`. -/
+/-- *One trace-dual lattice bounds every overorder.* Let {lean}`R` be integrally closed, let the
+regular trace form of {lean}`E` be nondegenerate, and let {lean}`e` be an {lean}`F`-basis of
+{lean}`E` with Gram determinant $`r = \det(\operatorname{Tr}_F(e(i) \cdot e(j)))`. Every
+{lean}`R`-subalgebra {lean}`Γ` of integral elements containing {lean}`e` lies in
+$`r^{-1} \cdot \operatorname{span}(R, e)`. Taking {lean}`e` inside an order $`\Lambda`, this applies
+to every overorder $`\Gamma \supseteq \Lambda`, and the bound does not depend on {lean}`Γ`. -/
 theorem toSubmodule_le_inv_det_smul_span (hB : (Algebra.regularTraceForm F E).Nondegenerate)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Basis ι F E) {Γ : Subalgebra R E}
     (he : ∀ i, e i ∈ Γ) (hint : ∀ x ∈ Γ, IsIntegral R x) :
@@ -124,10 +134,11 @@ theorem toSubmodule_le_inv_det_smul_span (hB : (Algebra.regularTraceForm F E).No
   exact mem_smul_pointwise_iff_exists _ _ _ |>.2
     ⟨_, det_smul_mem_span e he hint hx, by rw [smul_smul, inv_mul_cancel₀ hr, one_smul]⟩
 
-/-- **Ascending chain condition for overorders.** Let `R` be an integrally closed noetherian domain
-and let the regular trace form of `E` be nondegenerate. For an `R`-order `Λ` in `E`, the `R`-orders
-in `E` containing `Λ` satisfy the ascending chain condition: they all lie in one finitely generated
-`R`-module, the trace-dual lattice of an `F`-basis of `E` inside `Λ`. -/
+/-- *Ascending chain condition for overorders.* Let {lean}`R` be an integrally closed noetherian
+domain and let the regular trace form of {lean}`E` be nondegenerate. For an {lean}`R`-order
+{lean}`Λ` in {lean}`E`, the {lean}`R`-orders in {lean}`E` containing {lean}`Λ` satisfy the ascending
+chain condition: they all lie in one finitely generated {lean}`R`-module, the trace-dual lattice of
+an {lean}`F`-basis of {lean}`E` inside {lean}`Λ`. -/
 theorem IsOrder.wellFoundedGT_overorder [IsNoetherianRing R]
     (hB : (Algebra.regularTraceForm F E).Nondegenerate) {Λ : Subalgebra R E}
     (hΛ : IsOrder F Λ) : WellFoundedGT {Γ : Subalgebra R E // Λ ≤ Γ ∧ IsOrder F Γ} := by
@@ -151,8 +162,9 @@ theorem IsOrder.wellFoundedGT_overorder [IsNoetherianRing R]
     exact Subtype.ext (Subalgebra.toSubmodule_injective h')
   exact hf.wellFoundedGT
 
-/-- Multiplication by `Nat.card G` takes every integral overorder of `R[G]` into `R[G]`,
-where `R` is integrally closed in its fraction field. For infinite `G` this scalar is zero. -/
+/-- Multiplication by {lean}`Nat.card G` takes every integral overorder of $`R[G]` into $`R[G]`,
+where {lean}`R` is integrally closed in its fraction field. For infinite {lean}`G` this scalar is
+zero. -/
 theorem card_smul_mem_groupRingSubalgebra {R K G : Type*} [CommRing R] [Field K] [Algebra R K]
     [IsFractionRing R K] [IsIntegrallyClosed R] [Group G]
     {Γ : Subalgebra R (MonoidAlgebra K G)} (hle : groupRingSubalgebra R K G ≤ Γ)

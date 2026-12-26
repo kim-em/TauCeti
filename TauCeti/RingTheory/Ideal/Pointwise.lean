@@ -7,31 +7,40 @@ module
 
 public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.Ideal.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals under pointwise group actions
 
 A group acting on a ring by ring automorphisms permutes its maximal ideals: the translate
-`g • I` is the preimage of `I` under the ring automorphism `g⁻¹`. This is the maximal-ideal
-companion of Mathlib's `Ideal.IsPrime.smul`. In a commutative semiring, distinct ideals in the
-orbit of a maximal ideal are therefore pairwise coprime. For an `A`-linear action on `S`, any
-extended ideal `I.map (algebraMap A S)` and any ideal stabilized by `g` map into themselves under
-`MulSemiringAction.toAlgHom A S g`. Contracting an ideal along `algebraMap A B` intertwines
-the pointwise actions of automorphisms of `A` and `B` that `algebraMap A B` intertwines.
+$`g \cdot I` is the preimage of $`I` under the ring automorphism $`g^{-1}`. This is the
+maximal-ideal companion of Mathlib's {name}`Ideal.IsPrime.smul`. In a commutative semiring, distinct
+ideals in the orbit of a maximal ideal are therefore pairwise coprime. For an $`A`-linear action on
+$`S`, any extended ideal {name}`Ideal.map` of $`I` along {name}`algebraMap` from $`A` to $`S` and
+any ideal stabilized by $`g` map into themselves under {name}`MulSemiringAction.toAlgHom` applied to
+$`A`, $`S` and $`g`. Contracting an ideal along {name}`algebraMap` from $`A` to $`B` intertwines the
+pointwise actions of automorphisms of $`A` and $`B` that {name}`algebraMap` from $`A` to $`B`
+intertwines.
 
 ## Main results
 
-* `Ideal.IsMaximal.smul`: the translate of a maximal ideal is maximal.
-* `Ideal.pairwise_isCoprime_orbit_of_isMaximal`: distinct ideals in the orbit of a maximal ideal
-  are pairwise coprime.
-* `Ideal.map_le_comap_toAlgHom`: an extended ideal from `A` is mapped into itself by any `A`-linear
-  action element.
-* `Ideal.le_comap_toAlgHom_of_mem_stabilizer`: an element of `MulAction.stabilizer G I` maps `I`
-  into itself via `MulSemiringAction.toAlgHom`.
-* `Ideal.under_smul_eq_smul_under`: if `algebraMap A B (σ • a) = δ • algebraMap A B a` for all
-  `a`, then `(δ • Q).under A = σ • Q.under A`.
-* `Ideal.orbit_inertia_stabilizer`: for any `G`-action, the orbits of the inertia subgroup of
-  `MulAction.stabilizer G Q` coincide with the orbits of `Q.inertia G`.
+* {forward}`Ideal.IsMaximal.smul`: the translate of a maximal ideal is maximal.
+* {forward}`Ideal.pairwise_isCoprime_orbit_of_isMaximal`: distinct ideals in the orbit of a maximal
+  ideal are pairwise coprime.
+* {forward}`Ideal.map_le_comap_toAlgHom`: an extended ideal from $`A` is mapped into itself by any
+  $`A`-linear action element.
+* {forward}`Ideal.le_comap_toAlgHom_of_mem_stabilizer`: an element of the stabilizer
+  {name}`MulAction.stabilizer` of $`I` in $`G` maps $`I` into itself via
+  {name}`MulSemiringAction.toAlgHom`.
+* {forward}`Ideal.under_smul_eq_smul_under`: if
+  $`\operatorname{algebraMap}_{A,B}(\sigma \cdot a) = \delta \cdot \operatorname{algebraMap}_{A,B}(a)`
+  for all $`a`, then
+  $`\operatorname{under}(A, \delta \cdot Q) = \sigma \cdot \operatorname{under}(A, Q)`.
+* {forward}`Ideal.orbit_inertia_stabilizer`: for any $`G`-action, the orbits of the inertia subgroup
+  of the stabilizer {name}`MulAction.stabilizer` of $`Q` in $`G` coincide with the orbits of the
+  inertia subgroup {name}`Ideal.inertia` of $`Q` in $`G`.
 -/
 
 public section
@@ -44,8 +53,8 @@ section Semiring
 
 variable {M R : Type*} [Group M] [Semiring R] [MulSemiringAction M R]
 
-/-- **Translates of maximal ideals are maximal.** The translate `g • I` is the preimage of `I`
-under a ring automorphism, so it is maximal whenever `I` is. -/
+/-- *Translates of maximal ideals are maximal.* The translate $`g \cdot I` is the preimage of
+{lean}`I` under a ring automorphism, so it is maximal whenever {lean}`I` is. -/
 instance IsMaximal.smul {I : Ideal R} [I.IsMaximal] (g : M) : (g • I).IsMaximal := by
   rw [I.pointwise_smul_eq_comap]
   infer_instance
@@ -68,8 +77,8 @@ theorem pairwise_isCoprime_orbit_of_isMaximal (I : Ideal R) [I.IsMaximal] (G : T
 
 end CommSemiring
 
-/-- Extending an ideal of `A` to `S` gives an ideal mapped into itself by any `A`-linear action of
-`G`. -/
+/-- Extending an ideal of {lean}`A` to {lean}`S` gives an ideal mapped into itself by any
+{lean}`A`-linear action of {lean}`G`. -/
 theorem map_le_comap_toAlgHom {A S G : Type*} [CommSemiring A] [Semiring S] [Algebra A S]
     [Monoid G] [MulSemiringAction G S] [SMulCommClass G A S] (I : Ideal A) (g : G) :
     I.map (algebraMap A S) ≤ (I.map (algebraMap A S)).comap (MulSemiringAction.toAlgHom A S g) :=
@@ -78,8 +87,8 @@ theorem map_le_comap_toAlgHom {A S G : Type*} [CommSemiring A] [Semiring S] [Alg
       (((MulSemiringAction.toAlgHom A S g).commutes a).symm ▸
         mem_map_of_mem (algebraMap A S) ha))
 
-/-- An element of `MulAction.stabilizer G I` maps `I` into itself via
-`MulSemiringAction.toAlgHom`. -/
+/-- An element of {lean}`MulAction.stabilizer G I` maps {lean}`I` into itself via
+{name}`MulSemiringAction.toAlgHom`. -/
 theorem le_comap_toAlgHom_of_mem_stabilizer {A S G : Type*} [CommSemiring A] [Semiring S]
     [Algebra A S] [Group G] [MulSemiringAction G S] [SMulCommClass G A S] (I : Ideal S) {g : G}
     (hg : g ∈ MulAction.stabilizer G I) :
@@ -89,9 +98,10 @@ theorem le_comap_toAlgHom_of_mem_stabilizer {A S G : Type*} [CommSemiring A] [Se
   rw [mem_comap, RingHom.coe_coe, MulSemiringAction.toAlgHom_apply, ← hg']
   exact smul_mem_pointwise_smul g s I hs
 
-/-- **Contraction intertwines pointwise actions.** If `σ` acting on `A` and `δ` acting on `B` are
-intertwined by `algebraMap A B`, then the contraction of `δ • Q` to `A` is `σ` applied to the
-contraction of `Q`. Unlike `Ideal.smul_under`, the groups acting on `A` and on `B` may differ. -/
+/-- *Contraction intertwines pointwise actions.* If {lean}`σ` acting on {lean}`A` and {lean}`δ`
+acting on {lean}`B` are intertwined by {lean}`algebraMap A B`, then the contraction of
+$`\delta \cdot Q` to {lean}`A` is {lean}`σ` applied to the contraction of {lean}`Q`. Unlike
+{name}`Ideal.smul_under`, the groups acting on {lean}`A` and on {lean}`B` may differ. -/
 theorem under_smul_eq_smul_under {A B G H : Type*} [CommSemiring A] [Semiring B] [Algebra A B]
     [Group G] [Group H] [MulSemiringAction G A] [MulSemiringAction H B] {σ : G} {δ : H}
     (h : ∀ a : A, algebraMap A B (σ • a) = δ • algebraMap A B a) (Q : Ideal B) :
@@ -100,8 +110,9 @@ theorem under_smul_eq_smul_under {A B G H : Type*} [CommSemiring A] [Semiring B]
   rw [mem_pointwise_smul_iff_inv_smul_mem, mem_under, mem_under, ← smul_inv_smul σ y, h,
     inv_smul_smul, smul_mem_pointwise_smul_iff]
 
-/-- For any action of `G` on `X`, the orbits of the inertia subgroup of the stabilizer of `Q`
-coincide with the orbits of `Q.inertia G`, because `Q.inertia G ≤ MulAction.stabilizer G Q`. -/
+/-- For any action of {lean}`G` on {lean}`X`, the orbits of the inertia subgroup of the stabilizer
+of {lean}`Q` coincide with the orbits of {lean}`Q.inertia G`, because
+{lean}`Q.inertia G ≤ MulAction.stabilizer G Q`. -/
 theorem orbit_inertia_stabilizer {G R X : Type*} [Group G] [Ring R] [MulSemiringAction G R]
     [MulAction G X] (Q : Ideal R) (x : X) :
     MulAction.orbit (Q.inertia (MulAction.stabilizer G Q)) x = MulAction.orbit (Q.inertia G) x := by

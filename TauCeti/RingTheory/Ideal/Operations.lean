@@ -25,114 +25,128 @@ import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on ideal multiplication and the ideal action
 
-This file collects general facts about the multiplication of ideals and about the action `I • N`
-of an ideal on a module, complementing `Mathlib/RingTheory/Ideal/Operations.lean`.
+This file collects general facts about the multiplication of ideals and about the action
+$`I \cdot N` of an ideal on a module, complementing {module}`Mathlib.RingTheory.Ideal.Operations`.
 
 ## Main results
 
-* `Ideal.eq_one_of_mul_eq_one`: a two-sided left factor of the unit ideal is the unit ideal.
-  Over a commutative semiring, this implies that the divisor antidiagonal of the unit ideal
+* {forward}`Ideal.eq_one_of_mul_eq_one`: a two-sided left factor of the unit ideal is the unit
+  ideal. Over a commutative semiring, this implies that the divisor antidiagonal of the unit ideal
   is a singleton.
-* `Ideal.le_of_sup_eq_top_of_mul_le`: if `L ⊔ B = ⊤` with `L` two-sided and `B * C ≤ L`, then
-  `C ≤ L`.
-* `Ideal.exists_pow_le_pow` and `Ideal.exists_pow_le_trans`: power cofinality of left ideals
-  passes to arbitrary powers and is transitive.
-* `Ideal.toAddSubgroup_mul_eq_closure_mul`: additive generators of a product of ideals.
-* `Ideal.smul_top_eq_top_of_surjective`: an ideal that expands the whole of a module expands the
-  whole of the target of any surjective linear map out of it, for instance of every factor of a
-  product.
-* `Ideal.smul_top_eq_comap_mul`: the action on an ideal identifies its product submodule.
-* `Submodule.exists_finite_free_of_mem_ideal_smul_top`: an element of an ideal multiple lifts
-  to the same ideal multiple in a finite free module.
-* `Ideal.image_fintypeLinearCombination_pi`: linear combinations with coefficients in an ideal
-  give precisely the ideal multiple of the span.
-* `Ideal.pow_card_mul_prod_induction`: a property of pairs of an ideal and an element, stable
-  under multiplication, passes from the factors of a finite product to the product with any
-  cofactor, at the power `J ^ card ι`.
-* `Ideal.pow_smul_eq_span_prod_smul`: `I ^ n • N` is spanned by the vectors `(a₁ ⋯ aₙ) • y` with
-  `aᵢ ∈ I` and `y ∈ N`.
-* `Ideal.mem_iff_notMem_of_mul_mem_of_mul_notMem_sq`: if `x * y` lies in a prime `P` but not
-  in `P ^ 2`, then `P` contains exactly one of `x` and `y`.
-* `Ideal.smul_top_eq_top_of_isIdempotentElem`: an idempotent ideal `I` satisfies `I • ⊤ = ⊤` as a
-  module over `R`.
-* `Ideal.span_range_fin_two_eq_top_iff`: a pair generates the unit ideal exactly when its entries
-  are coprime.
-* `Ideal.mem_span_pair_sq`: the elements of `(u, v)²` are the binary quadratic forms in `u, v`.
-* `Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`: when `2` is a unit, a square root of `1` congruent
-  to `1` modulo a square-zero ideal is `1`.
+* {forward}`Ideal.le_of_sup_eq_top_of_mul_le`: if $`L \sqcup B = \top` with $`L` two-sided and
+  $`B \cdot C \le L`, then $`C \le L`.
+* {forward}`Ideal.exists_pow_le_pow` and {forward}`Ideal.exists_pow_le_trans`: power cofinality of
+  left ideals passes to arbitrary powers and is transitive.
+* {forward}`Ideal.toAddSubgroup_mul_eq_closure_mul`: additive generators of a product of ideals.
+* {forward}`Ideal.smul_top_eq_top_of_surjective`: an ideal that expands the whole of a module
+  expands the whole of the target of any surjective linear map out of it, for instance of every
+  factor of a product.
+* {forward}`Ideal.smul_top_eq_comap_mul`: the action on an ideal identifies its product submodule.
+* {forward}`Submodule.exists_finite_free_of_mem_ideal_smul_top`: an element of an ideal multiple
+  lifts to the same ideal multiple in a finite free module.
+* {forward}`Ideal.image_fintypeLinearCombination_pi`: linear combinations with coefficients in an
+  ideal give precisely the ideal multiple of the span.
+* {forward}`Ideal.pow_card_mul_prod_induction`: a property of pairs of an ideal and an element,
+  stable under multiplication, passes from the factors of a finite product to the product with any
+  cofactor, at the power $`J^{\operatorname{card} \iota}`.
+* {forward}`Ideal.pow_smul_eq_span_prod_smul`: $`I^n \cdot N` is spanned by the vectors
+  $`(a_1 \cdots a_n) \cdot y` with $`a_i \in I` and $`y \in N`.
+* {forward}`Ideal.mem_iff_notMem_of_mul_mem_of_mul_notMem_sq`: if $`x \cdot y` lies in a prime $`P`
+  but not in $`P^2`, then $`P` contains exactly one of $`x` and $`y`.
+* {forward}`Ideal.smul_top_eq_top_of_isIdempotentElem`: an idempotent ideal $`I` satisfies
+  $`I \cdot \top = \top` as a module over $`R`.
+* {forward}`Ideal.span_range_fin_two_eq_top_iff`: a pair generates the unit ideal exactly when its
+  entries are coprime.
+* {forward}`Ideal.mem_span_pair_sq`: the elements of $`(u, v)^2` are the binary quadratic forms in
+  $`u, v`.
+* {forward}`Ideal.eq_one_of_sq_eq_one_of_sub_one_mem`: when $`2` is a unit, a square root of $`1`
+  congruent to $`1` modulo a square-zero ideal is $`1`.
 
-* `Ideal.mem_span_range_fin_two_sq_iff`: the square of the ideal generated by a pair consists of
-  the binary quadratic forms in its entries.
-* `Ideal.mem_span_singleton_pow_smul_top_iff`: on the ring itself, membership in `(π)^n • ⊤` is
-  divisibility by `π ^ n`; `Ideal.mem_span_singleton_pow_smul_top_iff_algebraMap_pow_dvd` is the
-  same on an `R`-algebra `S`, with divisibility by `algebraMap R S π ^ n`, and
-  `Ideal.mem_span_natCast_pow_smul_top_iff` is its form for a natural number `π`.
-* `LinearMap.apply_mem_of_mem_smul_top`: a linear functional carries `I • M` into `I`.
-* `LinearMap.apply_mem_smul_top_of_mem_smul_top`: a linear map in `I • Hom(M, N)` has values in
-  `I • N`.
-* `LinearMap.map_pow_smul_top_le`: a linear map with values in `I • N` raises the `I`-adic
-  filtration.
-* `LinearMap.smul_ker_le_map_ker_comp`, `LinearMap.smul_top_le_range_comp`: if `K` kills the
-  cokernel of `φ`, it multiplies `ker l` into the image of `ker (l ∘ φ)`, and it kills the
-  cokernel of `l ∘ φ` for surjective `l`.
-* `Module.Basis.mem_smul_top_iff`: for a module with a basis, `I • M` consists of the vectors
-  whose coordinates all lie in `I`.
-* `Ideal.mem_smul_top_pi_iff`: in a finite product, `I • ∏ i, N i` consists of the families whose
-  components lie in `I • N i`.
-* `Module.Basis.mem_smul_top_linearMap_iff`: for `M` with a finite basis, `I • Hom(M, N)` consists
-  of the linear maps whose values on the basis lie in `I • N`.
-* `Ideal.span_insert_eq_top_of_subset`: a generating set `S` may be replaced by a set `S'`, both
-  taken together with a common element `a`, as soon as every element of `S` is `a` itself or
-  belongs to `S'`.
-* `IsSMulRegular.of_span_singleton_le`: if a regular element belongs to the principal ideal
+* {forward}`Ideal.mem_span_range_fin_two_sq_iff`: the square of the ideal generated by a pair
+  consists of the binary quadratic forms in its entries.
+* {forward}`Ideal.mem_span_singleton_pow_smul_top_iff`: on the ring itself, membership in
+  $`(\pi)^n \cdot \top` is divisibility by $`\pi^n`;
+  {forward}`Ideal.mem_span_singleton_pow_smul_top_iff_algebraMap_pow_dvd` is the same on an
+  $`R`-algebra $`S`, with divisibility by $`\operatorname{algebraMap}(R, S, \pi)^n`, and
+  {forward}`Ideal.mem_span_natCast_pow_smul_top_iff` is its form for a natural number $`\pi`.
+* {forward}`LinearMap.apply_mem_of_mem_smul_top`: a linear functional carries $`I \cdot M` into
+  $`I`.
+* {forward}`LinearMap.apply_mem_smul_top_of_mem_smul_top`: a linear map in
+  $`I \cdot \operatorname{Hom}(M, N)` has values in $`I \cdot N`.
+* {forward}`LinearMap.map_pow_smul_top_le`: a linear map with values in $`I \cdot N` raises the
+  $`I`-adic filtration.
+* {forward}`LinearMap.smul_ker_le_map_ker_comp`, {forward}`LinearMap.smul_top_le_range_comp`: if
+  $`K` kills the cokernel of $`\varphi`, it multiplies $`\ker l` into the image of
+  $`\ker (l \circ \varphi)`, and it kills the cokernel of $`l \circ \varphi` for surjective $`l`.
+* {forward}`Module.Basis.mem_smul_top_iff`: for a module with a basis, $`I \cdot M` consists of the
+  vectors whose coordinates all lie in $`I`.
+* {forward}`Ideal.mem_smul_top_pi_iff`: in a finite product, $`I \cdot \prod_i N_i` consists of the
+  families whose components lie in $`I \cdot N i`.
+* {forward}`Module.Basis.mem_smul_top_linearMap_iff`: for $`M` with a finite basis,
+  $`I \cdot \operatorname{Hom}(M, N)` consists of the linear maps whose values on the basis lie in
+  $`I \cdot N`.
+* {forward}`Ideal.span_insert_eq_top_of_subset`: a generating set $`S` may be replaced by a set
+  $`S'`, both taken together with a common element $`a`, as soon as every element of $`S` is $`a`
+  itself or belongs to $`S'`.
+* {forward}`IsSMulRegular.of_span_singleton_le`: if a regular element belongs to the principal ideal
   generated by another element, then the latter is regular.
-* `Ideal.span_pair_sq_eq_span_singleton_of_isCoprime`: if `x ^ 2 = z m` with `z` and `m`
-  coprime, then `(z, x) ^ 2 = (z)`.
-* `Ideal.span_pair_mul_left_right_of_isCoprime`: if `x` and `y` are coprime, then
-  `Ideal.span {x, y * z} = Ideal.span {x, z}`.
-* `IsSMulRegular.span_singleton_mul_right_mono` and
-  `IsSMulRegular.span_singleton_mul_right_inj`: multiplication by the principal ideal of a regular
-  element preserves and reflects inclusion and equality of ideals.
-* `Ideal.span_singleton_inf_span_singleton_eq_span_singleton_mul_of_isRelPrime`: in a
+* {forward}`Ideal.span_pair_sq_eq_span_singleton_of_isCoprime`: if $`x^2 = z m` with $`z` and $`m`
+  coprime, then $`(z, x)^2 = (z)`.
+* {forward}`Ideal.span_pair_mul_left_right_of_isCoprime`: if $`x` and $`y` are coprime, then
+  $`(x, y z) = (x, z)`.
+* {forward}`IsSMulRegular.span_singleton_mul_right_mono` and
+  {forward}`IsSMulRegular.span_singleton_mul_right_inj`: multiplication by the principal ideal of a
+  regular element preserves and reflects inclusion and equality of ideals.
+* {forward}`Ideal.span_singleton_inf_span_singleton_eq_span_singleton_mul_of_isRelPrime`: in a
   decomposition monoid, such as a unique factorization domain, relatively prime elements generate
   principal ideals intersecting in the principal ideal of their product.
-* `Ideal.span_singleton_pow_inf_span_singleton_pow_eq_span_singleton_mul` propagates principal
-  product intersections to arbitrary powers over a commutative ring without zero divisors,
-  including the zero ring. Its `of_isSMulRegular` form applies to regular scalars in any
-  commutative ring.
-* `Ideal.iInf_pow_eq_iInf_of_pairwise_isCoprime`: raising the intersection of a finite pairwise
-  coprime family of ideals to a power commutes with intersection.
-* `Ideal.span_singleton_pow_sup_span_singleton_pow`: the left ideals generated by `a ^ j` and
-  `a ^ m` have as supremum the left ideal generated by `a ^ min j m`.
-* `Ideal.sup_pow_le_sup_pow_right`: modulo a two-sided ideal `I`, powers of
-  `I ⊔ J` are controlled by the corresponding power of the left ideal `J`.
-* `Ideal.span_pair_pow_eq_span_singleton`: if `z (1 - t) = x ^ n` with `t ∈ (x, z)` and
-  the left ideals `(x, z)` and `(z)` are two-sided, then `(x, z) ^ n = (z)`.
-* `Ideal.pow_pow_sub_pow_pow_mem_pow_succ`: if `(n : R) ∈ I` for a natural number `n` and
-  `a ≡ b` modulo `I` for commuting `a` and `b`, then `a ^ n ^ k ≡ b ^ n ^ k` modulo `I ^ (k + 1)`.
-* `Ideal.isTwoSided_span_of_subset_center`: a left ideal spanned by central elements is two-sided.
-* `Ideal.coe_span_subset_of_forall_mul_mem`: a left ideal lies in an additive submonoid containing
-  every left multiple of its generators.
-* `Submodule.mem_span_algebraMap_smul_iff`: over an algebra `A`, the action on a submodule `N` of
-  the left ideal spanned by a scalar `x` produces exactly the multiples `x • w` with `w ∈ N`.
-* `Submodule.mem_span_range_smul_top_iff_exists_fun`: the action on `M` of the ideal generated by
-  finitely many elements `fᵢ` produces exactly the sums `∑ fᵢ • mᵢ`.
-* `Submodule.mem_span_singleton_smul_top_iff`: the action on `M` of the principal ideal `(r)`
-  produces exactly the multiples `r • y`.
-* `Submodule.span_smul_le_iff`, `Submodule.span_mul_span_mul_smul_le`: bounding the action of
-  (products of) spanned ideals on a submodule by checking generators.
-* `Submodule.map_subtype_smul_top_inf_comap`: for submodules `N₀` and `L` and a left ideal `J`,
-  pushing `J • ⊤ ⊓ L.comap N₀.subtype` forward along the inclusion `N₀ → M` gives `J • N₀ ⊓ L`.
-* `Submodule.comap_subtype_smul`: inside a submodule `N`, the preimage of `I • N` is `I • ⊤`.
-* `Subalgebra.toSubmodule_sup_pow_restrictScalars_eq_top`: if a subalgebra and a principal left
-  ideal additively span the ambient algebra, and the subalgebra contains a generator of the
+* {forward}`Ideal.span_singleton_pow_inf_span_singleton_pow_eq_span_singleton_mul` propagates
+  principal product intersections to arbitrary powers over a commutative ring without zero divisors,
+  including the zero ring. Its variant
+  {forward}`Ideal.span_singleton_pow_inf_span_singleton_pow_eq_span_singleton_mul_of_isSMulRegular`
+  applies to regular scalars in any commutative ring.
+* {forward}`Ideal.iInf_pow_eq_iInf_of_pairwise_isCoprime`: raising the intersection of a finite
+  pairwise coprime family of ideals to a power commutes with intersection.
+* {forward}`Ideal.span_singleton_pow_sup_span_singleton_pow`: the left ideals generated by $`a^j`
+  and $`a^m` have as supremum the left ideal generated by $`a^{\min(j, m)}`.
+* {forward}`Ideal.sup_pow_le_sup_pow_right`: modulo a two-sided ideal $`I`, powers of
+  $`I \sqcup J` are controlled by the corresponding power of the left ideal $`J`.
+* {forward}`Ideal.span_pair_pow_eq_span_singleton`: if $`z (1 - t) = x^n` with $`t \in (x, z)` and
+  the left ideals $`(x, z)` and $`(z)` are two-sided, then $`(x, z)^n = (z)`.
+* {forward}`Ideal.pow_pow_sub_pow_pow_mem_pow_succ`: if $`(n : R) \in I` for a natural number $`n`
+  and $`a \equiv b` modulo $`I` for commuting $`a` and $`b`, then $`a^{n^k} \equiv b^{n^k}` modulo
+  $`I^{k + 1}`.
+* {forward}`Ideal.isTwoSided_span_of_subset_center`: a left ideal spanned by central elements is
+  two-sided.
+* {forward}`Ideal.coe_span_subset_of_forall_mul_mem`: a left ideal lies in an additive submonoid
+  containing every left multiple of its generators.
+* {forward}`Submodule.mem_span_algebraMap_smul_iff`: over an algebra $`A`, the action on a submodule
+  $`N` of the left ideal spanned by a scalar $`x` produces exactly the multiples $`x \cdot w` with
+  $`w \in N`.
+* {forward}`Submodule.mem_span_range_smul_top_iff_exists_fun`: the action on $`M` of the ideal
+  generated by finitely many elements $`f_i` produces exactly the sums $`\sum f_i \cdot m_i`.
+* {forward}`Submodule.mem_span_singleton_smul_top_iff`: the action on $`M` of the principal ideal
+  $`(r)` produces exactly the multiples $`r \cdot y`.
+* {forward}`Submodule.span_smul_le_iff`, {forward}`Submodule.span_mul_span_mul_smul_le`: bounding
+  the action of (products of) spanned ideals on a submodule by checking generators.
+* {forward}`Submodule.map_subtype_smul_top_inf_comap`: for submodules $`N_0` and $`L` and a left
+  ideal $`J`, pushing $`J \cdot \top \sqcap L` pulled back along the inclusion of $`N_0` forward
+  along the inclusion $`N_0 \to M` gives $`J \cdot N_0 \sqcap L`.
+* {forward}`Submodule.comap_subtype_smul`: inside a submodule $`N`, the preimage of $`I \cdot N` is
+  $`I \cdot \top`.
+* {forward}`Subalgebra.toSubmodule_sup_pow_restrictScalars_eq_top`: if a subalgebra and a principal
+  left ideal additively span the ambient algebra, and the subalgebra contains a generator of the
   ideal, then the same holds with the ideal replaced by any power.
-* `Ideal.span_setOf_mul_eq_mul_eq_top`: if `I * J` is generated as a left ideal by `c` in a ring,
-  the elements `u` with `u * c = a * b` for some `a ∈ I` and `b ∈ J` generate the unit left ideal.
+* {forward}`Ideal.span_setOf_mul_eq_mul_eq_top`: if $`I \cdot J` is generated as a left ideal by
+  $`c` in a ring, the elements $`u` with $`u \cdot c = a \cdot b` for some $`a \in I` and $`b \in J`
+  generate the unit left ideal.
 -/
 
 public section
@@ -143,8 +157,8 @@ namespace Ideal
 
 variable {R : Type*} [Ring R] {I J : Ideal R} {S T : Set R}
 
-/-- If `S` and `T` additively generate the ideals `I` and `J`, then their pairwise products
-additively generate `I * J`. -/
+/-- If {lean}`S` and {lean}`T` additively generate the ideals {lean}`I` and {lean}`J`, then their
+pairwise products additively generate $`I \cdot J`. -/
 theorem toAddSubgroup_mul_eq_closure_mul
     (hI : I.toAddSubgroup = AddSubgroup.closure S)
     (hJ : J.toAddSubgroup = AddSubgroup.closure T) :
@@ -165,8 +179,8 @@ theorem eq_one_of_mul_eq_one [I.IsTwoSided] (h : I * J = 1) : I = 1 := by
   rw [one_eq_top] at h ⊢
   exact eq_top_mono mul_le_left h
 
-/-- Any left multiple of the `n`-th power of an element of an ideal lies in the `n`-th power of
-the ideal. -/
+/-- Any left multiple of the {lean}`n`-th power of an element of an ideal lies in the {lean}`n`-th
+power of the ideal. -/
 theorem mul_pow_mem_pow {ϖ : R} (hϖ : ϖ ∈ I) (n : ℕ) (c : R) : c * ϖ ^ n ∈ I ^ n :=
   (I ^ n).mul_mem_left c (pow_mem_pow hϖ n)
 
@@ -179,8 +193,8 @@ theorem list_prod_mem_pow {l : List R} (h : ∀ a ∈ l, a ∈ I) : l.prod ∈ I
       Submodule.pow_succ]
     exact Ideal.mul_mem_mul (ih fun b hb ↦ h b (by simp [hb])) (h a (by simp))
 
-/-- If a power of a left ideal `I` lies in `J`, then for every `n`, some power of `I` lies in
-`J ^ n`. -/
+/-- If a power of a left ideal {lean}`I` lies in {lean}`J`, then for every {lean}`n`, some power of
+{lean}`I` lies in $`J^n`. -/
 theorem exists_pow_le_pow (hIJ : ∃ k : ℕ, I ^ k ≤ J) (n : ℕ) :
     ∃ m : ℕ, I ^ m ≤ J ^ n := by
   obtain ⟨k, hk⟩ := hIJ
@@ -195,15 +209,16 @@ theorem exists_pow_le_pow (hIJ : ∃ k : ℕ, I ^ k ≤ J) (n : ℕ) :
     · rw [Nat.mul_succ, Submodule.pow_add _ hk0, Submodule.pow_succ]
       exact Ideal.mul_mono ih hk
 
-/-- Power containment of left ideals is transitive: if some power of `I` lies in `J` and some
-power of `J` lies in `L`, then some power of `I` lies in `L`. -/
+/-- Power containment of left ideals is transitive: if some power of {lean}`I` lies in {lean}`J` and
+some power of {lean}`J` lies in {lean}`L`, then some power of {lean}`I` lies in {lean}`L`. -/
 theorem exists_pow_le_trans {L : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (hJL : ∃ n : ℕ, J ^ n ≤ L) : ∃ m : ℕ, I ^ m ≤ L :=
   let ⟨n, hn⟩ := hJL
   let ⟨m, hm⟩ := exists_pow_le_pow hIJ n
   ⟨m, hm.trans hn⟩
 
-/-- If the two-sided ideal `L` and `B` are comaximal and `B * C ≤ L`, then `C ≤ L`. -/
+/-- If the two-sided ideal {lean}`L` and {lean}`B` are comaximal and $`B \cdot C \le L`, then
+$`C \le L`. -/
 theorem le_of_sup_eq_top_of_mul_le {L B C : Ideal R} [L.IsTwoSided] (h : L ⊔ B = ⊤)
     (hBC : B * C ≤ L) : C ≤ L := by
   rw [← sup_eq_left, ← sup_mul_eq_of_coprime_left (K := C) h]
@@ -215,26 +230,28 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The product of an element of `I ^ i` and an element of `I ^ j` lies in `I ^ (i + j)`. -/
+/-- The product of an element of $`I^i` and an element of $`I^j` lies in $`I^{i + j}`. -/
 theorem mul_mem_pow_add {I : Ideal R} {i j : ℕ} {x y : R} (hx : x ∈ I ^ i) (hy : y ∈ I ^ j) :
     x * y ∈ I ^ (i + j) := by
   rw [pow_add]
   exact mul_mem_mul hx hy
 
-/-- Every element lies in `I ^ 0 = ⊤`. -/
+/-- Every element lies in $`I^0 = \top`. -/
 theorem mem_pow_zero (I : Ideal R) (r : R) : r ∈ I ^ 0 := by
   rw [pow_zero, one_eq_top]
   exact Submodule.mem_top
 
-/-- The product `I * J`, viewed as a submodule of `I`, is the action of `J` on `I`. -/
+/-- The product $`I \cdot J`, viewed as a submodule of {lean}`I`, is the action of {lean}`J` on
+{lean}`I`. -/
 theorem smul_top_eq_comap_mul (I J : Ideal R) :
     J • (⊤ : Submodule R I) = Submodule.comap I.subtype (I * J) := by
   ext x
   simp only [Submodule.mem_smul_top_iff, Submodule.mem_comap, Submodule.coe_subtype,
     Ideal.smul_eq_mul, mul_comm J I]
 
-/-- If `I * I = I`, then `I • ⊤ = ⊤` for the module `⊤ : Submodule R I`: every element of `I` is a
-sum of products of two elements of `I`, so `I` expands itself. -/
+/-- If $`I \cdot I = I`, then $`I \cdot \top = \top` for the module {lean}`⊤ : Submodule R I`: every
+element of {lean}`I` is a sum of products of two elements of {lean}`I`, so {lean}`I` expands itself.
+-/
 theorem smul_top_eq_top_of_isIdempotentElem {I : Ideal R} (hI : IsIdempotentElem I) :
     I • (⊤ : Submodule R I) = ⊤ := by
   apply Submodule.map_injective_of_injective I.injective_subtype
@@ -245,29 +262,31 @@ theorem span_range_fin_two_eq_top_iff (v : Fin 2 → R) :
     span (Set.range v) = ⊤ ↔ IsCoprime (v 0) (v 1) := by
   rw [Fin.range_fin_two, span_insert, sup_eq_top_iff_isCoprime]
 
-/-- The elements of `(u, v)²` are the binary quadratic forms `a u² + b u v + c v²`. -/
+/-- The elements of $`(u, v)^2` are the binary quadratic forms $`a u^2 + b u v + c v^2`. -/
 theorem mem_span_pair_sq {u v f : R} :
     f ∈ span {u, v} ^ 2 ↔ ∃ a b c, a * u ^ 2 + b * u * v + c * v ^ 2 = f := by
   rw [sq, span_pair_mul_span_pair, mul_comm v u, Set.insert_idem, Submodule.mem_span_triple]
   simp only [smul_eq_mul, sq, mul_assoc]
 
-/-- The square of the ideal generated by a pair `v₀, v₁` consists of the binary quadratic forms
-`a v₀² + b v₀ v₁ + c v₁²`. -/
+/-- The square of the ideal generated by a pair $`v_0, v_1` consists of the binary quadratic forms
+$`a v_0^2 + b v_0 v_1 + c v_1^2`. -/
 theorem mem_span_range_fin_two_sq_iff (v : Fin 2 → R) {x : R} :
     x ∈ span (Set.range v) ^ 2 ↔ ∃ a b c : R, x = a * v 0 ^ 2 + b * v 0 * v 1 + c * v 1 ^ 2 := by
   rw [Fin.range_fin_two, mem_span_pair_sq]
   simp only [eq_comm]
 
-/-- Membership in the `n`-th power of the principal ideal `(π)` is divisibility by `π ^ n`. -/
+/-- Membership in the {lean}`n`-th power of the principal ideal $`(\pi)` is divisibility by
+$`\pi^n`. -/
 theorem mem_span_singleton_pow_iff (π x : R) (n : ℕ) : x ∈ span {π} ^ n ↔ π ^ n ∣ x := by
   rw [span_singleton_pow, mem_span_singleton]
 
-/-- On the ring itself, membership in `(π)^n • ⊤` is divisibility by `π ^ n`. -/
+/-- On the ring itself, membership in $`(\pi)^n \cdot \top` is divisibility by $`\pi^n`. -/
 theorem mem_span_singleton_pow_smul_top_iff (π x : R) (n : ℕ) :
     x ∈ (span {π} ^ n • ⊤ : Submodule R R) ↔ π ^ n ∣ x := by
   rw [span_singleton_pow, smul_eq_mul, mul_top, mem_span_singleton]
 
-/-- On an `R`-algebra `S`, membership in `(π)^n • ⊤` is divisibility by the image of `π ^ n`. -/
+/-- On an {lean}`R`-algebra {lean}`S`, membership in $`(\pi)^n \cdot \top` is divisibility by the
+image of $`\pi^n`. -/
 theorem mem_span_singleton_pow_smul_top_iff_algebraMap_pow_dvd {S : Type*} [CommSemiring S]
     [Algebra R S] (π : R) (n : ℕ) (x : S) :
     x ∈ (span {π} ^ n • ⊤ : Submodule R S) ↔ algebraMap R S π ^ n ∣ x := by
@@ -275,14 +294,14 @@ theorem mem_span_singleton_pow_smul_top_iff_algebraMap_pow_dvd {S : Type*} [Comm
     Submodule.mem_smul_pointwise_iff_exists]
   simp [Algebra.smul_def, dvd_iff_exists_eq_mul_right, eq_comm]
 
-/-- On an `R`-algebra `S`, membership in `(p)^n • ⊤` for a natural number `p` is divisibility by
-`p ^ n` in `S`. -/
+/-- On an {lean}`R`-algebra {lean}`S`, membership in $`(p)^n \cdot \top` for a natural number
+{lean}`p` is divisibility by $`p^n` in {lean}`S`. -/
 theorem mem_span_natCast_pow_smul_top_iff {S : Type*} [CommSemiring S] [Algebra R S] (p n : ℕ)
     (x : S) : x ∈ (span {(p : R)} ^ n • ⊤ : Submodule R S) ↔ (p : S) ^ n ∣ x := by
   rw [mem_span_singleton_pow_smul_top_iff_algebraMap_pow_dvd, map_natCast]
 
-/-- If `x * y` lies in a prime `P` but not in `P ^ 2`, then `P` contains exactly one of `x`
-and `y`. -/
+/-- If $`x \cdot y` lies in a prime {lean}`P` but not in $`P^2`, then {lean}`P` contains exactly one
+of {lean}`x` and {lean}`y`. -/
 theorem mem_iff_notMem_of_mul_mem_of_mul_notMem_sq (P : Ideal R) [P.IsPrime] {x y : R}
     (h : x * y ∈ P) (hsq : x * y ∉ P ^ 2) : x ∈ P ↔ y ∉ P :=
   ⟨fun hx hy ↦ hsq (by simpa [pow_two] using mul_mem_mul hx hy),
@@ -294,16 +313,16 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- If `I` contains a nonzero natural number `q`, then it contains `n!` to depth `k` as soon as
-`q^k ≤ n`. No primality assumption on `q` is needed. -/
+/-- If {lean}`I` contains a nonzero natural number {lean}`q`, then it contains $`n!` to depth
+{lean}`k` as soon as $`q^k \le n`. No primality assumption on {lean}`q` is needed. -/
 theorem natCast_factorial_mem_pow (I : Ideal R) {q : ℕ} (hq : q ≠ 0) (hI : (q : R) ∈ I)
     {k n : ℕ} (hn : q ^ k ≤ n) : (n.factorial : R) ∈ I ^ k := by
   obtain ⟨c, hc⟩ := Nat.dvd_factorial (pow_pos (Nat.pos_of_ne_zero hq) k) hn
   rw [hc, Nat.cast_mul, Nat.cast_pow]
   exact (I ^ k).mul_mem_right _ (Ideal.pow_mem_pow hI k)
 
-/-- **A square root of `1` congruent to `1` modulo a square-zero ideal is `1`** when `2` is a
-unit: `2 (x - 1) = (x ^ 2 - 1) - (x - 1) ^ 2` vanishes. -/
+/-- *A square root of $`1` congruent to $`1` modulo a square-zero ideal is $`1`* when $`2` is a
+unit: $`2 (x - 1) = (x^2 - 1) - (x - 1)^2` vanishes. -/
 theorem eq_one_of_sq_eq_one_of_sub_one_mem {I : Ideal R} (hI : I ^ 2 = ⊥)
     (h2 : IsUnit (2 : R)) {x : R} (hx : x - 1 ∈ I) (hx2 : x ^ 2 = 1) : x = 1 := by
   have hsq : (x - 1) ^ 2 = 0 := by
@@ -320,9 +339,10 @@ section Surjective
 variable {R : Type*} [Semiring R] {M N : Type*} [AddCommMonoid M] [AddCommMonoid N] [Module R M]
     [Module R N]
 
-/-- **Expanding a module expands its quotients**: if `I • ⊤ = ⊤` in `M` then `I • ⊤ = ⊤` in the
-target of any surjective linear map out of `M`. For a product `∀ i, M i` and a projection this says
-that properness of `I • ⊤` in one factor implies properness in the product. -/
+/-- *Expanding a module expands its quotients*: if $`I \cdot \top = \top` in {lean}`M` then
+$`I \cdot \top = \top` in the target of any surjective linear map out of {lean}`M`. For a product
+$`\forall i, M(i)` and a projection this says that properness of $`I \cdot \top` in one factor
+implies properness in the product. -/
 theorem smul_top_eq_top_of_surjective (I : Ideal R) (f : M →ₗ[R] N) (hf : Function.Surjective f)
     (h : I • (⊤ : Submodule R M) = ⊤) : I • (⊤ : Submodule R N) = ⊤ := by
   have := congrArg (Submodule.map f) h
@@ -330,8 +350,9 @@ theorem smul_top_eq_top_of_surjective (I : Ideal R) (f : M →ₗ[R] N) (hf : Fu
 
 end Surjective
 
-/-- The linear-combination map carries the tuples with all coefficients in a two-sided ideal `J`
-onto the ideal multiple `J • span v` of the submodule spanned by the family. -/
+/-- The linear-combination map carries the tuples with all coefficients in a two-sided ideal
+{lean}`J` onto the ideal multiple $`J \cdot \operatorname{span}(v)` of the submodule spanned by the
+family. -/
 theorem image_fintypeLinearCombination_pi {R M ι : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [Fintype ι] (J : Ideal R) [J.IsTwoSided] (v : ι → M) :
     Fintype.linearCombination R v '' Set.univ.pi (fun _ ↦ (J : Set R)) =
@@ -352,10 +373,11 @@ section Prod
 
 variable {A S ι : Type*} [CommMonoid A] [CommSemiring S]
 
-/-- Let `P I x` be a property of an ideal `I` of `S` and an element `x` of `A`, which holds for
-`⊤` and every element, and passes to products in the form `P I x → P J y → P (I * J) (x * y)`.
-If `P J (f i)` for every factor of a finite product, then `P (J ^ card ι) (g * ∏ i, f i)` for
-every cofactor `g`. -/
+/-- Let $`P(I, x)` be a property of an ideal $`I` of {lean}`S` and an element $`x` of {lean}`A`,
+which holds for $`\top` and every element, and passes to products in the form
+$`P(I, x) \to P(J, y) \to P(I \cdot J, x \cdot y)`. If $`P(J, f(i))` for every factor of a finite
+product, then $`P(J^{\operatorname{card} \iota}, g \cdot \prod_i f(i))` for every cofactor
+{lean}`g`. -/
 theorem pow_card_mul_prod_induction [Fintype ι] {J : Ideal S} (P : Ideal S → A → Prop)
     (htop : ∀ x, P ⊤ x) (hmul : ∀ {I : Ideal S} {x y : A}, P I x → P J y → P (I * J) (x * y))
     {f : ι → A} (hf : ∀ i, P J (f i)) (g : A) :
@@ -376,8 +398,8 @@ section PowSMul
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- **Generators of `I ^ n • N`.** The submodule `I ^ n • N` is spanned by the vectors
-`(a₁ ⋯ aₙ) • y` with `a₁, …, aₙ ∈ I` and `y ∈ N`. -/
+/-- *Generators of $`I^n \cdot N`.* The submodule $`I^n \cdot N` is spanned by the vectors
+$`(a_1 \cdots a_n) \cdot y` with $`a_1, \ldots, a_n \in I` and $`y \in N`. -/
 theorem pow_smul_eq_span_prod_smul (I : Ideal R) (n : ℕ) (N : Submodule R M) :
     I ^ n • N =
       Submodule.span R {y | ∃ a : Fin n → R, (∀ i, a i ∈ I) ∧ ∃ z ∈ N, (∏ i, a i) • z = y} := by
@@ -415,10 +437,10 @@ namespace Submodule
 variable {R A V : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [AddCommMonoid V]
   [Module R V] [Module A V] [IsScalarTower R A V]
 
-/-- For an `R`-algebra `A`, possibly noncommutative, the action on a submodule `N` of the
-left ideal spanned by a scalar `x : R` consists of the multiples `x • w` with `w ∈ N`.
-This extends the membership criterion from `Submodule.ideal_span_singleton_smul` to
-noncommutative algebras. -/
+/-- For an {lean}`R`-algebra {lean}`A`, possibly noncommutative, the action on a submodule {lean}`N`
+of the left ideal spanned by a scalar $`x : R` consists of the multiples $`x \cdot w` with
+$`w \in N`. This extends the membership criterion from {name}`Submodule.ideal_span_singleton_smul`
+to noncommutative algebras. -/
 theorem mem_span_algebraMap_smul_iff (N : Submodule A V) (x : R) {v : V} :
     v ∈ Ideal.span {algebraMap R A x} • N ↔ ∃ w ∈ N, x • w = v := by
   constructor
@@ -433,8 +455,9 @@ theorem mem_span_algebraMap_smul_iff (N : Submodule A V) (x : R) {v : V} :
     exact smul_mem_smul (Ideal.mem_span_singleton_self _) hw
 
 omit [AddCommMonoid V] [Module R V] [Module A V] [IsScalarTower R A V] in
-/-- For an `R`-algebra `A`, possibly noncommutative, and a scalar `x : R`, a vector `v : ι → A` lies
-in `x A • (ι → A)` exactly when each of its coordinates lies in the left ideal `x A`. -/
+/-- For an {lean}`R`-algebra {lean}`A`, possibly noncommutative, and a scalar $`x : R`, a vector
+$`v : \iota \to A` lies in $`x A \cdot (\iota \to A)` exactly when each of its coordinates lies in
+the left ideal $`x A`. -/
 theorem mem_span_algebraMap_smul_top_pi_iff {ι : Type*} (x : R) {v : ι → A} :
     v ∈ Ideal.span {algebraMap R A x} • (⊤ : Submodule A (ι → A)) ↔
       ∀ i, v i ∈ Ideal.span {algebraMap R A x} := by
@@ -454,14 +477,15 @@ namespace Submodule
 
 variable {R M ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [Fintype ι]
 
-/-- The elements of `(f₁, …, f_r) M` are exactly the sums `∑ fᵢ mᵢ` with `mᵢ ∈ M`. -/
+/-- The elements of $`(f_1, \ldots, f_r) M` are exactly the sums $`\sum f_i m_i` with $`m_i \in M`.
+-/
 theorem mem_span_range_smul_top_iff_exists_fun {f : ι → R} {x : M} :
     x ∈ Ideal.span (Set.range f) • (⊤ : Submodule R M) ↔ ∃ m : ι → M, ∑ i, f i • m i = x := by
   rw [span_smul_eq, ← LinearMap.range_id, ← range_lsum_smul, LinearMap.mem_range,
     Finsupp.equivFunOnFinite.exists_congr_left]
   simp [Finsupp.sum_fintype]
 
-/-- The elements of `(r) M` are exactly the multiples `r • y` with `y ∈ M`. -/
+/-- The elements of $`(r) M` are exactly the multiples $`r \cdot y` with $`y \in M`. -/
 theorem mem_span_singleton_smul_top_iff {r : R} {x : M} :
     x ∈ Ideal.span {r} • (⊤ : Submodule R M) ↔ ∃ y, r • y = x := by
   rw [ideal_span_singleton_smul, mem_smul_pointwise_iff_exists]
@@ -471,7 +495,8 @@ end Submodule
 
 universe u
 
-/-- An element of `I • ⊤` is the image of an element of `I • ⊤` in a finite free module. -/
+/-- An element of $`I \cdot \top` is the image of an element of $`I \cdot \top` in a finite free
+module. -/
 theorem Submodule.exists_finite_free_of_mem_ideal_smul_top
     {R : Type u} {M : Type*} [Ring R] [AddCommMonoid M] [Module R M]
     {I : Ideal R} {x : M} (hx : x ∈ I • (⊤ : Submodule R M)) :
@@ -495,7 +520,8 @@ namespace Submodule
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The ideal spanned by `s` multiplies `p` into `q` exactly when every element of `s` does. -/
+/-- The ideal spanned by {lean}`s` multiplies {lean}`p` into {lean}`q` exactly when every element of
+{lean}`s` does. -/
 theorem span_smul_le_iff {s : Set R} {p q : Submodule R M} :
     Ideal.span s • p ≤ q ↔ ∀ r ∈ s, ∀ x ∈ p, r • x ∈ q := by
   rw [← p.span_eq, span_smul_span, span_le, p.span_eq]
@@ -503,8 +529,9 @@ theorem span_smul_le_iff {s : Set R} {p q : Submodule R M} :
     rintro _ ⟨r, hr, x, hx, rfl⟩
     exact h r hr x hx⟩
 
-/-- A triple product `span s * span t * K` multiplies `p` into `q` as soon as `j • k • k' • x ∈ q`
-for all generators `j ∈ s`, `k ∈ t` and all `k' ∈ K`, `x ∈ p`. -/
+/-- A triple product $`\operatorname{span}(s) \cdot \operatorname{span}(t) \cdot K` multiplies
+{lean}`p` into {lean}`q` as soon as $`j \cdot k \cdot k' \cdot x \in q` for all generators
+$`j \in s`, $`k \in t` and all $`k' \in K`, $`x \in p`. -/
 theorem span_mul_span_mul_smul_le {s t : Set R} {K : Ideal R} {p q : Submodule R M}
     (h : ∀ j ∈ s, ∀ k ∈ t, ∀ k' ∈ K, ∀ x ∈ p, j • k • k' • x ∈ q) :
     (Ideal.span s * (Ideal.span t * K)) • p ≤ q := by
@@ -524,9 +551,10 @@ namespace Submodule
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- For submodules `N₀` and `L` of `M` and a left ideal `J`, pushing the submodule
-`J • ⊤ ⊓ L.comap N₀.subtype` of `N₀` (the ideal multiple `J • ⊤` of `N₀`, met with the preimage
-of `L`) forward along the inclusion `N₀ → M` gives `J • N₀ ⊓ L`. -/
+/-- For submodules {lean}`N₀` and {lean}`L` of {lean}`M` and a left ideal {lean}`J`, pushing the
+submodule {lean}`J • ⊤ ⊓ L.comap N₀.subtype` of {lean}`N₀` (the ideal multiple $`J \cdot \top` of
+{lean}`N₀`, met with the preimage of {lean}`L`) forward along the inclusion $`N_0 \to M` gives
+$`J \cdot N_0 \sqcap L`. -/
 @[simp]
 theorem map_subtype_smul_top_inf_comap (N₀ : Submodule R M) (J : Ideal R) (L : Submodule R M) :
     (J • ⊤ ⊓ L.comap N₀.subtype).map N₀.subtype = J • N₀ ⊓ L := by
@@ -534,7 +562,7 @@ theorem map_subtype_smul_top_inf_comap (N₀ : Submodule R M) (J : Ideal R) (L :
   -- `map_top`, `range_subtype` carry `J • ⊤` to `J • N₀`
   simp [← Submodule.map_inf_eq_map_inf_comap]
 
-/-- Inside a submodule `N`, the preimage of `I • N` is `I • ⊤`. -/
+/-- Inside a submodule {lean}`N`, the preimage of $`I \cdot N` is $`I \cdot \top`. -/
 theorem comap_subtype_smul (I : Ideal R) (N : Submodule R M) :
     (I • N).comap N.subtype = I • ⊤ := by
   rw [← comap_map_eq_of_injective N.subtype_injective (I • ⊤), map_smul'', map_top,
@@ -546,8 +574,9 @@ namespace IsSMulRegular
 
 variable {R : Type*} [Semiring R] {a b : R}
 
-/-- If a regular element `b` belongs to the principal ideal generated by `a`, then `a` is regular.
-Equivalently, regularity descends along an inclusion `(b) ⊆ (a)` of principal left ideals. -/
+/-- If a regular element {lean}`b` belongs to the principal ideal generated by {lean}`a`, then
+{lean}`a` is regular. Equivalently, regularity descends along an inclusion $`(b) \subseteq (a)` of
+principal left ideals. -/
 theorem of_span_singleton_le (hb : IsSMulRegular R b) (h : Ideal.span {b} ≤ Ideal.span {a}) :
     IsSMulRegular R a := by
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp (h (Ideal.mem_span_singleton_self b))
@@ -555,7 +584,7 @@ theorem of_span_singleton_le (hb : IsSMulRegular R b) (h : Ideal.span {b} ≤ Id
   exact hb.of_mul
 
 /-- Multiplication by the principal ideal of a regular element preserves and reflects
-inclusion of ideals. This generalizes `Ideal.span_singleton_mul_right_mono`, which assumes
+inclusion of ideals. This generalizes {name}`Ideal.span_singleton_mul_right_mono`, which assumes
 a domain and a nonzero element. -/
 theorem span_singleton_mul_right_mono {R : Type*} [CommSemiring R] {a : R}
     (ha : IsSMulRegular R a) {I J : Ideal R} :
@@ -569,7 +598,8 @@ theorem span_singleton_mul_right_mono {R : Type*} [CommSemiring R] {a : R}
   · exact Ideal.mul_mono_right
 
 /-- Multiplication by the principal ideal of a regular element is injective on ideals. This
-generalizes `Ideal.span_singleton_mul_right_inj`, which assumes a domain and a nonzero element. -/
+generalizes {name}`Ideal.span_singleton_mul_right_inj`, which assumes a domain and a nonzero
+element. -/
 theorem span_singleton_mul_right_inj {R : Type*} [CommSemiring R] {a : R}
     (ha : IsSMulRegular R a) {I J : Ideal R} :
     Ideal.span {a} * I = Ideal.span {a} * J ↔ I = J := by
@@ -583,11 +613,11 @@ section Span
 
 variable {R : Type*} [Semiring R] {a : R} {S S' : Set R}
 
-/-- **Replacing one generating set by another**: if every element of `S` is either `a` itself or an
-element of `S'`, then `S'` together with `a` generates the unit ideal as soon as `S` together with
-`a` does. Note that `S'` need not be contained in `S`, and may be larger: the hypothesis constrains
-only where the elements of `S` are found. Both spans contain `a`, so only the rest of `S` has to be
-accounted for. -/
+/-- *Replacing one generating set by another*: if every element of {lean}`S` is either {lean}`a`
+itself or an element of {lean}`S'`, then {lean}`S'` together with {lean}`a` generates the unit ideal
+as soon as {lean}`S` together with {lean}`a` does. Note that {lean}`S'` need not be contained in
+{lean}`S`, and may be larger: the hypothesis constrains only where the elements of {lean}`S` are
+found. Both spans contain {lean}`a`, so only the rest of {lean}`S` has to be accounted for. -/
 theorem span_insert_eq_top_of_subset (hsub : S ⊆ insert a S')
     (hspan : span (insert a S) = ⊤) : span (insert a S') = ⊤ :=
   eq_top_mono (span_mono <| Set.insert_subset (Set.mem_insert _ _) hsub) hspan
@@ -602,8 +632,8 @@ theorem span_singleton_pow_sup_span_singleton_pow (a : R) (j m : ℕ) :
   · rw [min_eq_right h, sup_eq_right, span_singleton_le_iff_mem, mem_span_singleton']
     exact ⟨a ^ (j - m), pow_sub_mul_pow a h⟩
 
-/-- A left ideal lies in an additive submonoid `U` as soon as every left multiple of each of its
-generators lies in `U`. -/
+/-- A left ideal lies in an additive submonoid {lean}`U` as soon as every left multiple of each of
+its generators lies in {lean}`U`. -/
 theorem coe_span_subset_of_forall_mul_mem {U : AddSubmonoid R} (h : ∀ x ∈ S, ∀ r : R, r * x ∈ U) :
     (span S : Set R) ⊆ U := by
   intro y hy
@@ -637,8 +667,8 @@ namespace LinearMap
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- A linear functional `f : M → R` carries `I • M` into the ideal `I`: the ideal action on `R`
-itself is multiplication, and `f` is linear over it. -/
+/-- A linear functional $`f : M \to R` carries $`I \cdot M` into the ideal {lean}`I`: the ideal
+action on {lean}`R` itself is multiplication, and {lean}`f` is linear over it. -/
 theorem apply_mem_of_mem_smul_top (f : M →ₗ[R] R) {I : Ideal R} [I.IsTwoSided] {x : M}
     (hx : x ∈ I • (⊤ : Submodule R M)) : f x ∈ I := by
   have := Submodule.smul_top_le_comap_smul_top I f hx
@@ -653,28 +683,28 @@ open Submodule
 variable {R M N P : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N] [AddCommMonoid P] [Module R P]
 
-/-- If the cokernel of `φ` is killed by `K`, then `K` multiplies `ker l` into the image of
-`ker (l ∘ φ)`. -/
+/-- If the cokernel of {lean}`φ` is killed by {lean}`K`, then {lean}`K` multiplies {lean}`ker l`
+into the image of $`\ker (l \circ \varphi)`. -/
 theorem smul_ker_le_map_ker_comp {φ : P →ₗ[R] M} {K : Ideal R}
     (hφ : K • (⊤ : Submodule R M) ≤ range φ) (l : M →ₗ[R] N) :
     K • ker l ≤ (ker (l ∘ₗ φ)).map φ := by
   rw [ker_comp, map_comap_eq]
   exact le_inf ((smul_mono_right K le_top).trans hφ) smul_le_right
 
-/-- A linear map in `I • Hom(M, N)` takes its values in `I • N`. -/
+/-- A linear map in $`I \cdot \operatorname{Hom}(M, N)` takes its values in $`I \cdot N`. -/
 theorem apply_mem_smul_top_of_mem_smul_top {I : Ideal R} {f : M →ₗ[R] N}
     (hf : f ∈ I • (⊤ : Submodule R (M →ₗ[R] N))) (x : M) : f x ∈ I • (⊤ : Submodule R N) :=
   smul_top_le_comap_smul_top I (applyₗ x) hf
 
-/-- **Maps divisible by `I` raise the `I`-adic filtration.** A linear map with values in `I • ⊤`
-sends `I ^ n • ⊤` into `I ^ (n + 1) • ⊤`. -/
+/-- *Maps divisible by {lean}`I` raise the {lean}`I`-adic filtration.* A linear map with values in
+$`I \cdot \top` sends $`I^n \cdot \top` into $`I^{n + 1} \cdot \top`. -/
 theorem map_pow_smul_top_le {I : Ideal R} (f : M →ₗ[R] N)
     (hf : ∀ x, f x ∈ I • (⊤ : Submodule R N)) (n : ℕ) :
     (I ^ n • ⊤ : Submodule R M).map f ≤ I ^ (n + 1) • ⊤ := by
   rw [map_smul'', pow_succ', mul_comm, ← smul_eq_mul, Submodule.smul_assoc]
   exact smul_mono le_rfl (map_le_iff_le_comap.2 fun x _ ↦ hf x)
 
-/-- Composing with a surjection keeps the cokernel killed by `K`. -/
+/-- Composing with a surjection keeps the cokernel killed by {lean}`K`. -/
 theorem smul_top_le_range_comp {φ : P →ₗ[R] M} {K : Ideal R}
     (hφ : K • (⊤ : Submodule R M) ≤ range φ) {l : M →ₗ[R] N} (hl : Function.Surjective l) :
     K • (⊤ : Submodule R N) ≤ range (l ∘ₗ φ) := by
@@ -687,8 +717,8 @@ namespace Module.Basis
 
 variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- For a module with a basis `b`, a vector lies in `I • M` exactly when all of its coordinates
-lie in the ideal `I`. -/
+/-- For a module with a basis {lean}`b`, a vector lies in $`I \cdot M` exactly when all of its
+coordinates lie in the ideal {lean}`I`. -/
 theorem mem_smul_top_iff (b : Basis ι R M) {I : Ideal R} [I.IsTwoSided] {x : M} :
     x ∈ I • (⊤ : Submodule R M) ↔ ∀ i, b.repr x i ∈ I := by
   refine ⟨fun hx i ↦ LinearMap.apply_mem_of_mem_smul_top (b.coord i) hx, fun hx ↦ ?_⟩
@@ -702,8 +732,8 @@ namespace Ideal
 variable {R ι : Type*} [Semiring R] {N : ι → Type*} [∀ i, AddCommMonoid (N i)]
   [∀ i, Module R (N i)]
 
-/-- In a finite product of modules, `I • ∏ i, N i` consists of the families all of whose
-components lie in `I • N i`. -/
+/-- In a finite product of modules, $`I \cdot \prod_i N_i` consists of the families all of whose
+components lie in $`I \cdot N i`. -/
 theorem mem_smul_top_pi_iff (I : Ideal R) [Finite ι] {v : ∀ i, N i} :
     v ∈ I • (⊤ : Submodule R (∀ i, N i)) ↔ ∀ i, v i ∈ I • (⊤ : Submodule R (N i)) := by
   classical
@@ -721,8 +751,8 @@ namespace Module.Basis
 variable {R M N ι : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N]
   [Module R N]
 
-/-- For a module `M` with a finite basis `b`, a linear map `M →ₗ[R] N` lies in `I • ⊤` exactly when
-its values on the basis vectors lie in `I • N`. -/
+/-- For a module {lean}`M` with a finite basis {lean}`b`, a linear map {lean}`M →ₗ[R] N` lies in
+$`I \cdot \top` exactly when its values on the basis vectors lie in $`I \cdot N`. -/
 theorem mem_smul_top_linearMap_iff (b : Basis ι R M) [Finite ι] {I : Ideal R}
     {f : M →ₗ[R] N} :
     f ∈ I • (⊤ : Submodule R (M →ₗ[R] N)) ↔ ∀ i, f (b i) ∈ I • (⊤ : Submodule R N) := by
@@ -743,8 +773,8 @@ instance (priority := low) Ideal.isTwoSided_sup {R : Type*} [Semiring R] (I J : 
     exact Submodule.add_mem _ (Ideal.mem_sup_left (I.mul_mem_right b hi))
       (Ideal.mem_sup_right (J.mul_mem_right b hj))
 
-/-- The `n`-th power of the supremum of a two-sided ideal and a left ideal is contained in
-the first ideal plus the `n`-th power of the second. -/
+/-- The {lean}`n`-th power of the supremum of a two-sided ideal and a left ideal is contained in
+the first ideal plus the {lean}`n`-th power of the second. -/
 theorem Ideal.sup_pow_le_sup_pow_right {R : Type*} [Semiring R] (I J : Ideal R)
     [I.IsTwoSided] (n : ℕ) :
     (I ⊔ J) ^ n ≤ I ⊔ J ^ n := by
@@ -761,11 +791,11 @@ theorem Ideal.sup_pow_le_sup_pow_right {R : Type*} [Semiring R] (I J : Ideal R)
           (Ideal.mul_le_left.trans le_sup_left))
         (sup_le (Ideal.mul_le_right.trans le_sup_left) le_sup_right)
 
-/-- **A pair generating a power of one of its members.** If the left ideals `(x, z)` and
-`(z)` are two-sided and `z (1 - t) = x ^ n` for some `t` in `(x, z)`, then `(x, z) ^ n = (z)`.
+/-- *A pair generating a power of one of its members.* If the left ideals $`(x, z)` and
+$`(z)` are two-sided and $`z (1 - t) = x^n` for some {lean}`t` in $`(x, z)`, then $`(x, z)^n = (z)`.
 The two-sidedness hypotheses hold automatically in a commutative ring.
-Modulo `z`, the ideal `(x, z)` becomes `(x)`, whose `n`-th power vanishes; conversely
-`z = x ^ n (1 + t + ⋯ + t ^ (n - 1)) + z t ^ n`. -/
+Modulo {lean}`z`, the ideal $`(x, z)` becomes $`(x)`, whose {lean}`n`-th power vanishes; conversely
+$`z = x^n (1 + t + \cdots + t^{n - 1}) + z t^n`. -/
 theorem Ideal.span_pair_pow_eq_span_singleton {R : Type*} [Ring R] {x z t : R} {n : ℕ}
     [(Ideal.span {x, z}).IsTwoSided] [(Ideal.span {z}).IsTwoSided]
     (hz : z * (1 - t) = x ^ n) (ht : t ∈ Ideal.span {x, z}) :
@@ -803,9 +833,10 @@ theorem Ideal.span_pair_pow_eq_span_singleton {R : Type*} [Ring R] {x z t : R} {
     exact add_mem (Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hxm n))
       (Ideal.mul_mem_left _ _ (Ideal.pow_mem_pow ht n))
 
-/-- If the natural number `n` has its image `(n : R)` in a left ideal `I` and `a ≡ b` modulo `I`
-for commuting `a` and `b`, then `a ^ n ^ k ≡ b ^ n ^ k` modulo `I ^ (k + 1)`. Over a commutative
-ring this is `SModEq.pow_pow_add_one`; its case `I = (n)` is `dvd_sub_pow_of_dvd_sub`. -/
+/-- If the natural number {lean}`n` has its image $`(n : R)` in a left ideal {lean}`I` and
+$`a \equiv b` modulo {lean}`I` for commuting {lean}`a` and {lean}`b`, then $`a^{n^k} \equiv b^{n^k}`
+modulo $`I^{k + 1}`. Over a commutative ring this is {name}`SModEq.pow_pow_add_one`; its case
+$`I = (n)` is {name}`dvd_sub_pow_of_dvd_sub`. -/
 theorem Ideal.pow_pow_sub_pow_pow_mem_pow_succ {R : Type*} [Ring R] {I : Ideal R} {n : ℕ}
     (hn : (n : R) ∈ I) {a b : R} (hab : Commute a b) (h : a - b ∈ I) (k : ℕ) :
     a ^ n ^ k - b ^ n ^ k ∈ I ^ (k + 1) := by
@@ -821,9 +852,10 @@ theorem Ideal.pow_pow_sub_pow_pow_mem_pow_succ {R : Type*} [Ring R] {I : Ideal R
   simpa [a', b'] using Ideal.map_mem_pow_of_le_comap S.subtype le_rfl
     (SModEq.sub_mem.mp (h'.pow_pow_add_one (p := n) (by simpa using hn) k))
 
-/-- **A pair whose square is principal.** In a commutative semiring, if `x ^ 2 = z m` with `z`
-and `m` coprime, then `(z, x) ^ 2 = (z)`. For a squarefree integer `d = p m` with `p` prime,
-applied to a square root `x` of `d`, this is the ramified factorization `(p) = (p, √d) ^ 2`. -/
+/-- *A pair whose square is principal.* In a commutative semiring, if $`x^2 = z m` with {lean}`z`
+and {lean}`m` coprime, then $`(z, x)^2 = (z)`. For a squarefree integer $`d = p m` with $`p` prime,
+applied to a square root {lean}`x` of $`d`, this is the ramified factorization
+$`(p) = (p, \sqrt{d})^2`. -/
 theorem Ideal.span_pair_sq_eq_span_singleton_of_isCoprime {R : Type*} [CommSemiring R]
     {z x m : R} (hx : x ^ 2 = z * m) (hm : IsCoprime z m) :
     Ideal.span {z, x} ^ 2 = Ideal.span {z} := by
@@ -846,8 +878,8 @@ theorem Ideal.span_pair_sq_eq_span_singleton_of_isCoprime {R : Type*} [CommSemir
       (Ideal.mul_mem_left _ v (Ideal.pow_mem_pow hxI 2))
     rwa [← hz, ← Ideal.span_singleton_le_iff_mem] at h
 
-/-- If `I * J` is generated as a left ideal by `c` in a ring `R`, the elements `u` with
-`u * c = a * b` for some `a ∈ I` and `b ∈ J` generate the unit left ideal. -/
+/-- If $`I \cdot J` is generated as a left ideal by {lean}`c` in a ring {lean}`R`, the elements $`u`
+with $`u \cdot c = a \cdot b` for some $`a \in I` and $`b \in J` generate the unit left ideal. -/
 theorem Ideal.span_setOf_mul_eq_mul_eq_top {R : Type*} [Ring R] {I J : Ideal R} {c : R}
     (hIJ : I * J = Ideal.span {c}) :
     Ideal.span {u : R | ∃ a ∈ I, ∃ b ∈ J, u * c = a * b} = ⊤ := by
@@ -863,8 +895,8 @@ theorem Ideal.span_setOf_mul_eq_mul_eq_top {R : Type*} [Ring R] {I J : Ideal R} 
   exact (Ideal.eq_top_iff_one _).mpr (add_sub_cancel z 1 ▸ S.add_mem hz h1z)
 
 /-- In a commutative semiring, a factor coprime to the first generator of a two-generator ideal
-cancels from a product in the second generator: if `IsCoprime x y`, then
-`Ideal.span {x, y * z} = Ideal.span {x, z}`. -/
+cancels from a product in the second generator: if {lean}`IsCoprime x y`, then
+{lean}`Ideal.span {x, y * z} = Ideal.span {x, z}`. -/
 theorem Ideal.span_pair_mul_left_right_of_isCoprime {R : Type u} [CommSemiring R] {x y : R}
     (h : IsCoprime x y) (z : R) :
     Ideal.span {x, y * z} = Ideal.span {x, z} := by
@@ -876,9 +908,9 @@ namespace Subalgebra
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- If every element of `S` is a sum of an element of a subalgebra `T` and an element of a
-principal left ideal `I`, and `T` contains a generator of `I`, then the same holds with `I`
-replaced by any power. -/
+/-- If every element of {lean}`S` is a sum of an element of a subalgebra {lean}`T` and an element of
+a principal left ideal {lean}`I`, and {lean}`T` contains a generator of {lean}`I`, then the same
+holds with {lean}`I` replaced by any power. -/
 theorem toSubmodule_sup_pow_restrictScalars_eq_top {T : Subalgebra R S} {I : Ideal S} {π : S}
     (hπ : Ideal.span {π} = I) (hπT : π ∈ T)
     (h : T.toSubmodule ⊔ I.restrictScalars R = ⊤) (n : ℕ) :
@@ -948,8 +980,8 @@ theorem span_singleton_pow_inf_span_singleton_pow_eq_span_singleton_mul [NoZeroD
     (IsRegular.of_ne_zero' hq).left.isSMulRegular h r s
 
 open Function in
-/-- For a finite pairwise coprime family of ideals in a commutative semiring, `(⨅ i, I i) ^ n`
-equals `⨅ i, I i ^ n`. -/
+/-- For a finite pairwise coprime family of ideals in a commutative semiring, {lean}`(⨅ i, I i) ^ n`
+equals {lean}`⨅ i, I i ^ n`. -/
 theorem iInf_pow_eq_iInf_of_pairwise_isCoprime {R ι : Type*} [CommSemiring R] [Finite ι]
     (I : ι → Ideal R) (hI : Pairwise (IsCoprime on I)) (n : ℕ) :
     (⨅ i, I i) ^ n = ⨅ i, I i ^ n := by
@@ -977,8 +1009,8 @@ theorem Ideal.IsPrime.pow_add_pow_notMem {R : Type*} [Ring R] {P : Ideal R}
   exact hb (hP.mem_of_pow_mem n
     ((Ideal.add_mem_iff_right P (Ideal.pow_mem_of_mem P ha m hm)).mp h))
 
-/-- An additive homomorphism `φ : P →+ Q` annihilating `r • u a` for every `r ∈ I` and `a : A`
-vanishes on `I • Submodule.span R (Set.range u)`. -/
+/-- An additive homomorphism {lean}`φ : P →+ Q` annihilating $`r \cdot u a` for every $`r \in I` and
+$`a : A` vanishes on {lean}`I • Submodule.span R (Set.range u)`. -/
 theorem AddMonoidHom.map_eq_zero_of_mem_ideal_smul_span_range {R A P Q : Type*}
     [CommSemiring R] [AddCommMonoid P] [Module R P] [AddCommMonoid Q]
     (φ : P →+ Q) (I : Ideal R) (u : A → P) (hφ : ∀ r ∈ I, ∀ a, φ (r • u a) = 0) {x : P}

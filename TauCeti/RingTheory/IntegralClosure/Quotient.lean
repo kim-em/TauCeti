@@ -11,61 +11,69 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.Algebra.Polynomial.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality over an algebra, tested on quotients
 
-A failure of `x : R` to be integral over `A` is already a failure modulo a **minimal prime** ideal
-of `R`.
+A failure of $`x : R` to be integral over $`A` is already a failure modulo a *minimal prime* ideal
+of $`R`.
 That is what this file proves, together with the elementary description of integrality in a
-quotient that the argument runs on: `x` becomes integral over `A` in `R ⧸ J` exactly when some
-monic polynomial over `A` sends `x` into `J`.
+quotient that the argument runs on: $`x` becomes integral over $`A` in $`R / J` exactly when some
+monic polynomial over $`A` sends $`x` into $`J`.
 
-The point of reaching a *prime* is that `R ⧸ J` is then a **domain**. So a theorem about integral
-elements proved only for domains extends to an arbitrary commutative ring, as long as its
-hypothesis survives pulling back along `Ideal.Quotient.mk J`. The valuative criterion
-`TauCeti.isIntegral_of_forall_valuation_le_one` — the hard direction of Wedhorn's Proposition
-7.18 — is such a theorem, and is what this file was written for.
+The point of reaching a _prime_ is that $`R / J` is then a *domain*. So a theorem about integral
+elements proved only for domains extends to an arbitrary commutative ring, as long as its hypothesis
+survives pulling back along {name}`Ideal.Quotient.mk` $`J`. The valuative criterion
+{name (scope := "TauCeti.RingTheory.Valuation.Integral.OfValuationLeOne")}`TauCeti.isIntegral_of_forall_valuation_le_one`
+— the hard direction of Wedhorn's Proposition 7.18 — is such a theorem, and is what this file was
+written for.
 
 ## Main results
 
-* `TauCeti.isIntegral_quotient_iff` : integrality of `x` over `A` after passing to `R ⧸ J` is the
-  statement that some monic polynomial over `A` sends `x` into `J`.
-* `TauCeti.isIntegral_of_forall_isMinimalPrime` : if `x` becomes integral over `A` in `R ⧸ J`
-  for every minimal prime `J` of `R`, then it is integral over `A`. In particular it suffices
-  that `x` becomes integral in every prime quotient.
-* `TauCeti.isIntegral_of_forall_isMinimalPrime_map` : the same for a subring `B ⊆ R`, phrased
-  with the image subring `B.map (Ideal.Quotient.mk J)` that a criterion quantifying over subrings
-  of `R ⧸ J` needs.
+* {forward}`TauCeti.isIntegral_quotient_iff` : integrality of $`x` over $`A` after passing to
+  $`R / J` is the statement that some monic polynomial over $`A` sends $`x` into $`J`.
+* {forward}`TauCeti.isIntegral_of_forall_isMinimalPrime` : if $`x` becomes integral over $`A` in
+  $`R / J` for every minimal prime $`J` of $`R`, then it is integral over $`A`. In particular it
+  suffices that $`x` becomes integral in every prime quotient.
+* {forward}`TauCeti.isIntegral_of_forall_isMinimalPrime_map` : the same for a subring
+  $`B \subseteq R`, phrased with the image subring {name}`Subring.map` of $`B` along
+  {name}`Ideal.Quotient.mk` $`J` that a criterion quantifying over subrings of $`R / J` needs.
 
 The first of these needs only a ring and a two-sided ideal; commutativity enters with the prime,
 so the other two ask for it.
 
-Mathlib's integrality-in-a-quotient lemmas, `RingHom.IsIntegral.quotient` and
-`isIntegral_quotientMap_iff`, say that a *ring hom* is integral, with source and target both
-quotiented. The criterion here is about a single element, keeps `A` unquotiented, and hands back
-the monic witness, which is what the argument below consumes.
+Mathlib's integrality-in-a-quotient lemmas,
+{name (scope := "Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic")}`RingHom.IsIntegral.quotient`
+and
+{name (scope := "Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic")}`isIntegral_quotientMap_iff`,
+say that a _ring hom_ is integral, with source and target both quotiented. The criterion here is
+about a single element, keeps $`A` unquotiented, and hands back the monic witness, which is what the
+argument below consumes.
 
 ## Method
 
 The statement is the positive one — integral in every minimal prime quotient implies integral —
 and the argument runs on its contrapositive, which is where the prime comes from.
 
-The values `f(x)` of monic polynomials `f` over `A` form a **submonoid** of `R`: monic
-polynomials are closed under multiplication and evaluation is multiplicative, and `f = 1` gives
-the unit. Non-integrality of `x` says exactly that `0` is not one of those values — that the zero
-ideal is disjoint from the submonoid. `Ideal.exists_le_prime_disjoint` then supplies a **prime**
-ideal still disjoint from it, `Ideal.exists_minimalPrimes_le` a minimal prime inside that one,
-and `isIntegral_quotient_iff` reads that disjointness back as non-integrality in the quotient.
+The values $`f(x)` of monic polynomials $`f` over $`A` form a *submonoid* of $`R`: monic polynomials
+are closed under multiplication and evaluation is multiplicative, and $`f = 1` gives the unit.
+Non-integrality of $`x` says exactly that $`0` is not one of those values — that the zero ideal is
+disjoint from the submonoid. {name}`Ideal.exists_le_prime_disjoint` then supplies a *prime* ideal
+still disjoint from it, {name}`Ideal.exists_minimalPrimes_le` a minimal prime inside that one, and
+{forward (full := TauCeti.isIntegral_quotient_iff)}`isIntegral_quotient_iff` reads that disjointness
+back as non-integrality in the quotient.
 
 Packaging the monic values as a submonoid is the whole trick: the multiplicative closure Mathlib's
 Zorn argument needs is precisely "a product of monic polynomials is monic", so no bespoke
-maximality argument is required here, and no finiteness or noetherian hypothesis on `R` appears.
+maximality argument is required here, and no finiteness or noetherian hypothesis on $`R` appears.
 
 The subring form is a corollary rather than a separate argument. Only one direction of the
-comparison is needed — that integrality over the image subring implies integrality over `B` —
-and it holds because `B` surjects onto that image, so a monic polynomial over the image lifts to
-a monic polynomial over `B`.
+comparison is needed — that integrality over the image subring implies integrality over $`B` —
+and it holds because $`B` surjects onto that image, so a monic polynomial over the image lifts to
+a monic polynomial over $`B`.
 -/
 
 public section
@@ -80,8 +88,9 @@ variable {A R : Type*} [CommRing A] [Ring R] [Algebra A R]
 
 /-! ### Integrality after passing to a quotient -/
 
-/-- **Integrality in a quotient is a monic polynomial landing in the ideal.** The reduction of `x`
-is integral over `A` in `R ⧸ J` exactly when some monic polynomial over `A` sends `x` into `J`. -/
+/-- *Integrality in a quotient is a monic polynomial landing in the ideal.* The reduction of
+{lean}`x` is integral over {lean}`A` in $`R / J` exactly when some monic polynomial over {lean}`A`
+sends {lean}`x` into {lean}`J`. -/
 theorem isIntegral_quotient_iff (x : R) (J : Ideal R) [J.IsTwoSided] :
     IsIntegral A (Ideal.Quotient.mk J x) ↔
       ∃ f : A[X], f.Monic ∧ aeval x f ∈ J := by
@@ -96,12 +105,12 @@ variable {A R : Type*} [CommRing A] [CommRing R] [Algebra A R]
 
 /-! ### Non-integrality is witnessed modulo a prime -/
 
-/-- The values of monic polynomials over `A` at `x`, as a submonoid of `R`. It is a submonoid
-because a product of monic polynomials is monic and evaluation is multiplicative, and `1` is
-monic.
+/-- The values of monic polynomials over {lean}`A` at {lean}`x`, as a submonoid of {lean}`R`. It is
+a submonoid because a product of monic polynomials is monic and evaluation is multiplicative, and
+$`1` is monic.
 
-Packaging them this way is what lets `Ideal.exists_le_prime_disjoint` run the maximality argument
-instead of a bespoke one. -/
+Packaging them this way is what lets {name}`Ideal.exists_le_prime_disjoint` run the maximality
+argument instead of a bespoke one. -/
 private def monicValues (A : Type*) [CommRing A] [Algebra A R] (x : R) : Submonoid R where
   carrier := {r | ∃ f : A[X], f.Monic ∧ aeval x f = r}
   mul_mem' := by
@@ -109,12 +118,13 @@ private def monicValues (A : Type*) [CommRing A] [Algebra A R] (x : R) : Submono
     exact ⟨f * g, hf.mul hg, map_mul _ _ _⟩
   one_mem' := ⟨1, monic_one, map_one _⟩
 
-/-- **Integrality is detected in the minimal prime quotients.** If the reduction of `x` is
-integral over `A` in `R ⧸ J` for every minimal prime ideal `J` of `R`, then `x` is integral over
-`A`. In particular it is enough that `x` is integral in every prime quotient.
+/-- *Integrality is detected in the minimal prime quotients.* If the reduction of {lean}`x` is
+integral over {lean}`A` in $`R / J` for every minimal prime ideal $`J` of {lean}`R`, then {lean}`x`
+is integral over {lean}`A`. In particular it is enough that {lean}`x` is integral in every prime
+quotient.
 
 This is what lets a criterion for integrality that has been proved only for domains be applied to
-an arbitrary commutative ring: every `R ⧸ J` here is a domain, so the criterion supplies exactly
+an arbitrary commutative ring: every $`R / J` here is a domain, so the criterion supplies exactly
 the hypotheses this lemma consumes. -/
 theorem isIntegral_of_forall_isMinimalPrime {x : R}
     (h : ∀ J : Ideal R, IsMinimalPrime J → IsIntegral A (Ideal.Quotient.mk J x)) :
@@ -141,28 +151,29 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The subring form -/
 
-/-- The corestriction of `Ideal.Quotient.mk J` to a map onto the image subring `B.map (mk J)`. It
-is the surjection along which a monic polynomial over the image is lifted back to one over `B`. -/
+/-- The corestriction of {lean}`Ideal.Quotient.mk J` to a map onto the image subring
+{lean}`B.map (Ideal.Quotient.mk J)`. It is the surjection along which a monic polynomial over the
+image is lifted back to one over {lean}`B`. -/
 private def quotMap (B : Subring R) (J : Ideal R) : B →+* B.map (Ideal.Quotient.mk J) :=
   (Ideal.Quotient.mk J).restrict B _ fun b hb ↦ Subring.mem_map.2 ⟨b, hb, rfl⟩
 
-/-- `quotMap` is surjective: the image subring consists exactly of the reductions of elements of
-`B`. -/
+/-- {name}`quotMap` is surjective: the image subring consists exactly of the reductions of elements
+of {lean}`B`. -/
 private theorem quotMap_surjective (B : Subring R) (J : Ideal R) :
     Function.Surjective (quotMap B J) := by
   rintro ⟨y, hy⟩
   obtain ⟨b, hb, rfl⟩ := Subring.mem_map.1 hy
   exact ⟨⟨b, hb⟩, rfl⟩
 
-/-- Corestricting `Ideal.Quotient.mk J` and then including the image subring is the structure map
-of `B` into `R ⧸ J`: both send `b` to its class. Naming the identity keeps the definitional step
-out of the proof below. -/
+/-- Corestricting {lean}`Ideal.Quotient.mk J` and then including the image subring is the structure
+map of {lean}`B` into $`R / J`: both send $`b` to its class. Naming the identity keeps the
+definitional step out of the proof below. -/
 private theorem algebraMap_comp_quotMap (B : Subring R) (J : Ideal R) :
     (algebraMap (B.map (Ideal.Quotient.mk J)) (R ⧸ J)).comp (quotMap B J) = algebraMap B (R ⧸ J) :=
   rfl
 
-/-- Integrality over the image subring implies integrality over `B` itself: `B` surjects onto the
-image, so a monic polynomial over the image lifts to a monic polynomial over `B`. -/
+/-- Integrality over the image subring implies integrality over {lean}`B` itself: {lean}`B` surjects
+onto the image, so a monic polynomial over the image lifts to a monic polynomial over {lean}`B`. -/
 theorem isIntegral_of_isIntegral_map (B : Subring R) (x : R) (J : Ideal R)
     (h : IsIntegral (B.map (Ideal.Quotient.mk J)) (Ideal.Quotient.mk J x)) :
     IsIntegral B (Ideal.Quotient.mk J x) := by
@@ -172,10 +183,11 @@ theorem isIntegral_of_isIntegral_map (B : Subring R) (x : R) (J : Ideal R)
   refine ⟨f, hfm, ?_⟩
   rw [← hgx, ← hfg, eval₂_map, algebraMap_comp_quotMap]
 
-/-- **The subring form of `isIntegral_of_forall_isMinimalPrime`.** If the reduction of `x` is
-integral over the image subring `B.map (Ideal.Quotient.mk J)` for every minimal prime `J` of `R`,
-then `x` is integral over the subring `B` itself. The image subring is the shape a criterion that
-quantifies over subrings of `R ⧸ J` produces. -/
+/-- *The subring form of {name}`isIntegral_of_forall_isMinimalPrime`.* If the reduction of {lean}`x`
+is integral over the image subring {name}`Subring.map` of $`B` along {name}`Ideal.Quotient.mk` $`J`
+for every minimal prime $`J` of {lean}`R`, then {lean}`x` is integral over the subring {lean}`B`
+itself. The image subring is the shape a criterion that quantifies over subrings of $`R / J`
+produces. -/
 theorem isIntegral_of_forall_isMinimalPrime_map {B : Subring R} {x : R}
     (h : ∀ J : Ideal R, IsMinimalPrime J →
       IsIntegral (B.map (Ideal.Quotient.mk J)) (Ideal.Quotient.mk J x)) : IsIntegral B x :=

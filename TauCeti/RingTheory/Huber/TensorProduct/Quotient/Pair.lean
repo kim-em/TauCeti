@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.Huber.QuotientMapping
 
 import TauCeti.Topology.Maps.OpenQuotient
 
+set_option doc.verso true
+
 /-!
 # Quotient mappings of completed tensor products of Huber pairs
 
@@ -20,17 +22,18 @@ The induced map is an open surjection on rings, and its target plus ring is the 
 of the image of its source plus ring. Thus completed base change preserves the quotient-pair
 condition in presentations of affinoid algebras, including the specified integral elements.
 
-The ring-level open quotient theorem is `CompletedTensor.isOpenQuotientMap_map`. To identify
-plus rings, the integral closure of the image of the source tensor plus ring is open and hence
-closed. The target factor plus rings map into it by integrality, so the universal property of
-the completed tensor plus ring gives the reverse inclusion. Completeness and separation of the
-input rings, noetherianity and sheafiness are not required.
+The ring-level open quotient theorem is
+{name (full := TauCeti.Huber.CompletedTensor.isOpenQuotientMap_map)}`CompletedTensor.isOpenQuotientMap_map`.
+To identify plus rings, the integral closure of the image of the source tensor plus ring is open and
+hence closed. The target factor plus rings map into it by integrality, so the universal property of
+the completed tensor plus ring gives the reverse inclusion. Completeness and separation of the input
+rings, noetherianity and sheafiness are not required.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, proof of Proposition 1.2.2(2).
 -/
 
@@ -60,7 +63,7 @@ private theorem map_mem_integralClosure {D : Type*} [CommRing D]
   exact (mem_integralClosure_iff _ _).mpr <|
     hx.map_of_comp_eq d φ (by ext; rfl)
 
-/-- **Completed tensor products preserve quotient mappings of Huber pairs.** The induced map
+/-- *Completed tensor products preserve quotient mappings of Huber pairs.* The induced map
 is an open surjection, and the target plus ring is the integral closure of the image of the
 source plus ring. In particular this applies to completed base change, taking either factor
 map to be the identity. -/

@@ -7,37 +7,41 @@ module
 
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes of a finite product of domains
 
-Let `A` be a commutative ring with a ring isomorphism `e : A ≃+* Π i, D i` onto a finite product
-of domains. The minimal primes of `A` are exactly the kernels of the projections
-`A → Π i, D i → D i`, and every prime of `A` contains exactly one of them: two distinct kernels
-are comaximal, since `e⁻¹ (Pi.single i 1)` lies in the `j`-th kernel and `1 - e⁻¹ (Pi.single i 1)`
-in the `i`-th. Geometrically, the irreducible components of `Spec A` are the pairwise disjoint
-pieces `Spec (D i)`.
+Let $`A` be a commutative ring with a ring isomorphism $`e : A \simeq_{+*} \Pi i, D(i)` onto a
+finite product of domains. The minimal primes of $`A` are exactly the kernels of the projections
+$`A \to \Pi i, D i \to D i`, and every prime of $`A` contains exactly one of them: two distinct
+kernels are comaximal, since $`e^{-1}(\operatorname{single}(i, 1))` (see {name}`Pi.single`) lies in
+the $`j`-th kernel and $`1 - e^{-1}(\operatorname{single}(i, 1))` in the $`i`-th. Geometrically, the
+irreducible components of $`\operatorname{Spec} A` are the pairwise disjoint pieces
+$`\operatorname{Spec}(D(i))`.
 
-The same uniqueness descends along a localization: if a localization `R[S⁻¹]` of a ring `R` is a
-finite product of domains, then every prime of `R` disjoint from `S` contains at most one minimal
-prime of `R`. For instance, when the generic fibre `R[1/ϖ]` of a ring `R` flat over a discrete
-valuation ring with uniformizer `ϖ` is a finite product of domains, a point of `Spec R[1/ϖ]` lies
-on exactly one irreducible component of `Spec R`, although a point of the special fibre may lie
-on several.
+The same uniqueness descends along a localization: if a localization $`R[S^{-1}]` of a ring $`R` is
+a finite product of domains, then every prime of $`R` disjoint from $`S` contains at most one
+minimal prime of $`R`. For instance, when the generic fibre $`R[1/\varpi]` of a ring $`R` flat over
+a discrete valuation ring with uniformizer $`\varpi` is a finite product of domains, a point of
+$`\operatorname{Spec} R[1/\varpi]` lies on exactly one irreducible component of
+$`\operatorname{Spec} R`, although a point of the special fibre may lie on several.
 
 ## Main results
 
-* `RingEquiv.eq_of_ker_evalRingHom_comp_le`: a proper ideal of a ring isomorphic to a product
-  contains the kernel of at most one projection.
-* `RingEquiv.exists_ker_evalRingHom_comp_le`: a prime of a ring isomorphic to a finite product
-  contains the kernel of some projection.
-* `RingEquiv.minimalPrimes_eq_range_ker_evalRingHom_comp`: the minimal primes of a finite product
-  of domains are the kernels of the projections.
-* `RingEquiv.eq_of_mem_minimalPrimes_of_le`: two minimal primes of a finite product of domains
-  contained in a common proper ideal are equal.
-* `RingEquiv.eq_of_mem_minimalPrimes_of_le_of_isLocalization`: if a localization `R[S⁻¹]` is a
-  finite product of domains, two minimal primes of `R` contained in a common prime disjoint from
-  `S` are equal.
+* {forward}`RingEquiv.eq_of_ker_evalRingHom_comp_le`: a proper ideal of a ring isomorphic to a
+  product contains the kernel of at most one projection.
+* {forward}`RingEquiv.exists_ker_evalRingHom_comp_le`: a prime of a ring isomorphic to a finite
+  product contains the kernel of some projection.
+* {forward}`RingEquiv.minimalPrimes_eq_range_ker_evalRingHom_comp`: the minimal primes of a finite
+  product of domains are the kernels of the projections.
+* {forward}`RingEquiv.eq_of_mem_minimalPrimes_of_le`: two minimal primes of a finite product of
+  domains contained in a common proper ideal are equal.
+* {forward}`RingEquiv.eq_of_mem_minimalPrimes_of_le_of_isLocalization`: if a localization
+  $`R[S^{-1}]` is a finite product of domains, two minimal primes of $`R` contained in a common
+  prime disjoint from $`S` are equal.
 -/
 
 public section
@@ -111,8 +115,8 @@ theorem eq_of_mem_minimalPrimes_of_le (e : A ≃+* Π i, D i) {p q P : Ideal A}
   obtain ⟨j, rfl⟩ := hq
   rw [eq_of_ker_evalRingHom_comp_le e hP hpP hqP]
 
-/-- If a localization `R[S⁻¹]` of `R` is isomorphic to a finite product of domains, two minimal
-primes of `R` contained in a common prime disjoint from `S` are equal. -/
+/-- If a localization $`R[S^{-1}]` of {lean}`R` is isomorphic to a finite product of domains, two
+minimal primes of {lean}`R` contained in a common prime disjoint from {lean}`S` are equal. -/
 theorem eq_of_mem_minimalPrimes_of_le_of_isLocalization {R : Type*} [CommSemiring R]
     (e : A ≃+* Π i, D i) (S : Submonoid R) [Algebra R A] [IsLocalization S A]
     {p q P : Ideal R} [P.IsPrime] (hPS : Disjoint (S : Set R) P) (hp : p ∈ minimalPrimes R)

@@ -10,6 +10,9 @@ import TauCeti.RingTheory.Huber.WeightedEval.Finite
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Iterate.Pair
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.OpenIdeal
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partly unweighted presentations of Huber pairs
@@ -20,21 +23,22 @@ old weighted variables. The new weighted variables must belong to the original p
 The resulting map is a quotient mapping of pairs, including the integral-closure condition on
 the plus rings, rather than just an open quotient of rings.
 
-For a morphism of Huber pairs topologically of finite type, the new weights can be chosen as
-images of finite subsets of the source ring. This puts the weights of a second presentation
-over the original coefficient ring, as required to flatten successive weighted presentations.
-Neither coefficient ring needs to be Tate, complete, or Hausdorff.
-`Pair.exists_openQuotientMap_of_weighted_presentation` refines a quotient presentation of the
-target by a finite weight family on the target, adding the unweighted variables that enumerate it.
+For a morphism of Huber pairs topologically of finite type, the new weights can be chosen as images
+of finite subsets of the source ring. This puts the weights of a second presentation over the
+original coefficient ring, as required to flatten successive weighted presentations. Neither
+coefficient ring needs to be Tate, complete, or Hausdorff.
+{forward (full := TauCeti.Huber.Pair.exists_openQuotientMap_of_weighted_presentation)}`Pair.exists_openQuotientMap_of_weighted_presentation`
+refines a quotient presentation of the target by a finite weight family on the target, adding the
+unweighted variables that enumerate it.
 
 The underlying open quotient is
-`TauCeti.Huber.exists_isOpenQuotientMap_completion_weightedRestrictedSubring_append`.
+{name}`TauCeti.Huber.exists_isOpenQuotientMap_completion_weightedRestrictedSubring_append`.
 The plus-ring argument follows the generator criterion and the unweighted presentation in
-`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic`.
+{module}`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark and Definition 8.41 and
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark and Definition 8.41 and
   Proposition 8.46(1).
 -/
 
@@ -47,9 +51,9 @@ namespace TauCeti.Huber.Pair
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   (S : Pair A) {k : ℕ} {T V : Fin k → Set A}
 
-/-- If every product of a coefficient from `V i` with the `i`-th weighted variable lies in the plus
-ring of the completed weighted pair, then the weighted variables are power bounded with respect to
-the weights `V`. -/
+/-- If every product of a coefficient from {lean}`V i` with the {lean}`i`-th weighted variable lies
+in the plus ring of the completed weighted pair, then the weighted variables are power bounded with
+respect to the weights {lean}`V`. -/
 private theorem isWeightedVarPowerBounded_weightedX_of_mem_plus
     (hT : IsWeightFamily T) (hVfin : ∀ i, (V i).Finite)
     (hVX : ∀ i, ∀ a ∈ V i,
@@ -65,9 +69,10 @@ private theorem isWeightedVarPowerBounded_weightedX_of_mem_plus
     using (S.weighted hT).completion.isRingOfIntegralElements.isPowerBounded_of_mem (hVX i a ha)
 
 /-- A continuous ring homomorphism from the completed weighted power series with the extra
-unweighted variables `Xⱼ ↦ tⱼ Xᵢ` to the completed power series for `T`, which is compatible with
-the coefficients and sends the variables as prescribed, is a morphism of pairs, provided the new
-weights `V` satisfy that `a Xᵢ` lies in the target plus ring for `a ∈ V i`. -/
+unweighted variables $`X_j \mapsto t_j X_i` to the completed power series for {lean}`T`, which is
+compatible with the coefficients and sends the variables as prescribed, is a morphism of pairs,
+provided the new weights {lean}`V` satisfy that $`a X_i` lies in the target plus ring for
+$`a \in V i`. -/
 theorem exists_hom_toRingHom_eq_of_weightedX {m : ℕ} {idx : Fin m → Fin k} {t : Fin m → A}
     (hT : IsWeightFamily T) (htT : ∀ j, t j ∈ T (idx j)) (hV : IsWeightFamily V)
     (hVX : ∀ i, ∀ a ∈ V i,
@@ -163,10 +168,10 @@ theorem exists_isQuotientMapping_weightedCompletionHom_append
 variable {S} {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   {U : Pair B}
 
-/-- When a morphism of Huber pairs `f` carries open ideals to ideals generating open ideals,
-every weight family `T` over the target admits finite weights `V` over the source, generating an
-open ideal, such that `f(V)` generates an open ideal and `f a Xᵢ` lies in the plus ring of the
-completed weighted power series for `T` whenever `a ∈ V i`. -/
+/-- When a morphism of Huber pairs {lean}`f` carries open ideals to ideals generating open ideals,
+every weight family {lean}`T` over the target admits finite weights $`V` over the source, generating
+an open ideal, such that $`f(V)` generates an open ideal and $`f a X_i` lies in the plus ring of the
+completed weighted power series for {lean}`T` whenever $`a \in V i`. -/
 theorem exists_finset_weights_image_mem_plus (f : Hom S U)
     (hopen : ∀ ⦃J : Ideal A⦄, IsOpen (J : Set A) → IsOpen (J.map f.toRingHom : Set B))
     {T : Fin k → Set B} (hT : IsWeightFamily T) :
@@ -228,14 +233,16 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsHuberRing A] {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsHuberRing B] {U : Pair A} (V : Pair B)
 
-/-- Refining a quotient presentation `π` of `V` by a finite weight family `Q` on `B`: there is a
-presentation `σ`, with extra unweighted variables `Xⱼ`, of the completed power series for `Q` as an
-open quotient of a completed weighted power-series pair over `U`. It extends `π` along the
-coefficients and sends `Xⱼ` to `tⱼ X_{idx j}`, where every element of `Q i` is some `tⱼ` with
-`idx j = i`. The construction adapts the presentation in the proof of
-`TauCeti.Huber.IsTopologicallyFiniteType.comp`
-(`TauCeti/RingTheory/Huber/TopologicallyFiniteType/Comp.lean`): the second weights are moved to the
-original base and unweighted variables are added. The caller uses `Q = rationalWeight T s`. -/
+/-- Refining a quotient presentation {lean}`π` of {lean}`V` by a finite weight family {lean}`Q` on
+{lean}`B`: there is a presentation $`\sigma`, with extra unweighted variables $`X_j`, of the
+completed power series for {lean}`Q` as an open quotient of a completed weighted power-series pair
+over {lean}`U`. It extends {lean}`π` along the coefficients and sends $`X_j` to
+$`t_j X_{\operatorname{idx}(j)}`, where every element of $`Q(i)` is some $`t_j` with
+$`\operatorname{idx}(j) = i`. The construction adapts the presentation in the proof of
+{name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp")}`TauCeti.Huber.IsTopologicallyFiniteType.comp`
+({module -checked}`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp`): the second weights are
+moved to the original base and unweighted variables are added. The caller uses
+$`Q = \operatorname{rationalWeight}(T, s)`. -/
 theorem exists_openQuotientMap_of_weighted_presentation
     (f : Pair.Hom U V) (hf : f.IsTopologicallyFiniteType) {k n : ℕ} {R : Fin k → Set A}
     (hRfin : ∀ i, (R i).Finite)

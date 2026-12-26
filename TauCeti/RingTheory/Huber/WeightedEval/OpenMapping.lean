@@ -12,22 +12,25 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Completion
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.FirstCountable
 import TauCeti.Topology.Algebra.GroupCompletion
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spanning evaluations out of `A⟨X⟩_T` are open
+# Spanning evaluations out of $`A\langle X\rangle_T` are open
 
-Let `A` be a Tate ring and `B` a complete Hausdorff Huber `A`-algebra with continuous structure
-map. Evaluation `A⟨X₁, …, Xₙ⟩_T → B` at a weight-bounded family `b₁, …, bₙ`, extended to the
-completion (`weightedEvalHomCompletion`), is an open quotient map as soon as the `bᵢ` span `B` as
-an `A`-module. It is surjective because already the linear polynomials `∑ aᵢ Xᵢ` hit every element
-of `B`, and open by the open mapping theorem over a Tate ring
-(`LinearMap.isOpenMap_of_isTateRing`), applied to the evaluation as an `A`-linear
-map between complete metrizable modules.
+Let $`A` be a Tate ring and $`B` a complete Hausdorff Huber $`A`-algebra with continuous structure
+map. Evaluation $`A\langle X_1, \ldots, X_n\rangle_T \to B` at a weight-bounded family
+$`b_1, \ldots, b_n`, extended to the completion ({name}`TauCeti.Huber.weightedEvalHomCompletion`),
+is an open quotient map as soon as the $`b_i` span $`B` as an $`A`-module. It is surjective because
+already the linear polynomials $`\sum_i a_i X_i` hit every element of $`B`, and open by the open
+mapping theorem over a Tate ring ({name}`LinearMap.isOpenMap_of_isTateRing`), applied to the
+evaluation as an $`A`-linear map between complete metrizable modules.
 
 ## Main results
 
-* `TauCeti.Huber.isOpenQuotientMap_weightedEvalHomCompletion`: evaluation at a weight-bounded
-  family spanning `B` over `A` is an open quotient map.
+* {forward}`TauCeti.Huber.isOpenQuotientMap_weightedEvalHomCompletion`: evaluation at a
+  weight-bounded family spanning $`B` over $`A` is an open quotient map.
 -/
 
 public section
@@ -40,9 +43,9 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [IsHuberRing B] [CompleteSpace B] [T0Space B] [Algebra A B]
 
-/-- Evaluation `A⟨X₁, …, Xₙ⟩ → B` at a weight-bounded family spanning `B` over `A` is an open
-quotient map: it is surjective because the family spans, and open by the open mapping theorem
-over the Tate ring `A`. -/
+/-- Evaluation $`A\langle X_1, \ldots, X_n\rangle \to B` at a weight-bounded family spanning
+{lean}`B` over {lean}`A` is an open quotient map: it is surjective because the family spans, and
+open by the open mapping theorem over the Tate ring {lean}`A`. -/
 theorem isOpenQuotientMap_weightedEvalHomCompletion (hcont : Continuous (algebraMap A B))
     {n : ℕ} {T : Fin n → Set A} (hT : IsWeightFamily T)
     {b : Fin n → B} (hb : IsWeightBounded (algebraMap A B) T b)

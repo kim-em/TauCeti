@@ -9,49 +9,52 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Jacobson.Radical
 import TauCeti.RingTheory.Idempotents.Jacobson
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting orthogonal idempotents modulo an ideal in the Jacobson radical
 
-Let `f : R →+* S` be a ring homomorphism, not necessarily between commutative rings, whose kernel
-lies in the Jacobson radical of `R`, and along which idempotents lift: every idempotent of `S` is
-the image of an idempotent of `R`. This file shows that orthogonal families of idempotents then
-lift too, even orthogonally to a prescribed idempotent of `R`, and that complete families of
+Let $`f \colon R \to S` be a ring homomorphism, not necessarily between commutative rings, whose
+kernel lies in the Jacobson radical of $`R`, and along which idempotents lift: every idempotent of
+$`S` is the image of an idempotent of $`R`. This file shows that orthogonal families of idempotents
+then lift too, even orthogonally to a prescribed idempotent of $`R`, and that complete families of
 orthogonal idempotents lift to complete families. Over a nil ideal, idempotents always lift, and
-this is Mathlib's `OrthogonalIdempotents.lift_of_isNilpotent_ker`; in general, lifting single
+this is Mathlib's {name}`OrthogonalIdempotents.lift_of_isNilpotent_ker`; in general, lifting single
 idempotents is a hypothesis, which holds for instance for integral algebras over a Henselian local
 ring.
 
-The lifts of single idempotents need not be orthogonal, and the proof corrects them by
-conjugation. Let `e` be an idempotent of `R` and `a` an idempotent of `S` orthogonal to `f e`.
-Lift `f e + a` to an idempotent `k`. The element `e k e` of the corner `eRe` is congruent to `e`,
-so it is invertible in the corner, and this produces an idempotent `e'' = k e t e k` below `k`,
-where `t (e k e) = e`, with `f e'' = f e`. Then `k - e''` is an idempotent lifting `a` and
-orthogonal to `e''`. Finally `e''` and `e` are congruent modulo the radical, so they are conjugate
-by the unit `v = e e'' + (1 - e) (1 - e'')`, which is congruent to `1`; conjugating `k - e''` by
-`v` gives a lift of `a` orthogonal to `e`. Families are then lifted one idempotent at a time, as in
+The lifts of single idempotents need not be orthogonal, and the proof corrects them by conjugation.
+Let $`e` be an idempotent of $`R` and $`a` an idempotent of $`S` orthogonal to $`f(e)`. Lift
+$`f(e) + a` to an idempotent $`k`. The element $`eke` of the corner $`eRe` is congruent to $`e`, so
+it is invertible in the corner, and this produces an idempotent $`e'' = k e t e k` below $`k`, where
+$`t(eke) = e`, with $`f(e'') = f(e)`. Then $`k - e''` is an idempotent lifting $`a` and orthogonal
+to $`e''`. Finally $`e''` and $`e` are congruent modulo the radical, so they are conjugate by the
+unit $`v = e e'' + (1 - e)(1 - e'')`, which is congruent to $`1`; conjugating $`k - e''` by $`v`
+gives a lift of $`a` orthogonal to $`e`. Families are then lifted one idempotent at a time, as in
 Mathlib's proof over nil ideals.
 
 ## Main results
 
-* `TauCeti.exists_mul_eq_of_map_eq_of_ker_le_jacobson`: an element `w` of a corner `eRe` with
-  `f w = f e` is invertible in the corner.
-* `IsIdempotentElem.exists_units_mul_mul_eq_of_map_eq_of_ker_le_jacobson`: idempotents with the
-  same image are conjugate by a unit mapping to `1`.
-* `TauCeti.exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson_of_surjOn`: an idempotent of
-  `S` orthogonal to the image of an idempotent `e` lifts to an idempotent orthogonal to `e`.
-* `OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`: a finite family of orthogonal
-  idempotents of `S`, orthogonal to the image of an idempotent `e`, lifts to a family of orthogonal
-  idempotents orthogonal to `e`.
-* `OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn`: a finite family of orthogonal
-  idempotents of `S` summing to the image of an idempotent `e` lifts to a family of orthogonal
-  idempotents summing to `e`.
-* `CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`: a finite complete family of
-  orthogonal idempotents of `S` lifts to a complete family of orthogonal idempotents.
+* {forward}`TauCeti.exists_mul_eq_of_map_eq_of_ker_le_jacobson`: an element $`w` of a corner $`eRe`
+  with $`f(w) = f(e)` is invertible in the corner.
+* {forward}`IsIdempotentElem.exists_units_mul_mul_eq_of_map_eq_of_ker_le_jacobson`: idempotents with
+  the same image are conjugate by a unit mapping to $`1`.
+* {forward}`TauCeti.exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson_of_surjOn`: an idempotent
+  of $`S` orthogonal to the image of an idempotent $`e` lifts to an idempotent orthogonal to $`e`.
+* {forward}`OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`: a finite family of orthogonal
+  idempotents of $`S`, orthogonal to the image of an idempotent $`e`, lifts to a family of
+  orthogonal idempotents orthogonal to $`e`.
+* {forward}`OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn`: a finite family of
+  orthogonal idempotents of $`S` summing to the image of an idempotent $`e` lifts to a family of
+  orthogonal idempotents summing to $`e`.
+* {forward}`CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`: a finite complete
+  family of orthogonal idempotents of $`S` lifts to a complete family of orthogonal idempotents.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001),
   Proposition (21.25), for lifting orthogonal idempotents modulo an ideal in the radical.
 -/
 
@@ -63,8 +66,8 @@ variable {R S : Type*} [Ring R] [Ring S] {f : R →+* S}
 
 namespace TauCeti
 
-/-- An element mapping to `1` along a ring homomorphism whose kernel lies in the Jacobson radical
-has a two-sided inverse, which also maps to `1`. -/
+/-- An element mapping to $`1` along a ring homomorphism whose kernel lies in the Jacobson radical
+has a two-sided inverse, which also maps to $`1`. -/
 private theorem exists_mul_eq_one_of_map_eq_one (hJ : RingHom.ker f ≤ Ring.jacobson R) {x : R}
     (hx : f x = 1) : ∃ t : R, x * t = 1 ∧ t * x = 1 ∧ f t = 1 := by
   have hmem : x - 1 ∈ Ring.jacobson R := hJ (by simp [RingHom.mem_ker, hx])
@@ -74,10 +77,10 @@ private theorem exists_mul_eq_one_of_map_eq_one (hJ : RingHom.ker f ≤ Ring.jac
   calc f ↑u⁻¹ = f x * f ↑u⁻¹ := by rw [hx, one_mul]
     _ = 1 := by rw [← map_mul, ← hu, Units.mul_inv, map_one]
 
-/-- **Units of a corner lift modulo the Jacobson radical.** Let `f : R →+* S` be a ring
-homomorphism whose kernel lies in the Jacobson radical. An element `w` of the corner `eRe` of an
-idempotent `e` with `f w = f e` is invertible in the corner: some `t` with `f t = 1` satisfies
-`w t = e = t w`. -/
+/-- *Units of a corner lift modulo the Jacobson radical.* Let {lean}`f : R →+* S` be a ring
+homomorphism whose kernel lies in the Jacobson radical. An element {lean}`w` of the corner $`eRe` of
+an idempotent {lean}`e` with {lean}`f w = f e` is invertible in the corner: some $`t` with
+$`f(t) = 1` satisfies $`wt = e = tw`. -/
 theorem exists_mul_eq_of_map_eq_of_ker_le_jacobson (hJ : RingHom.ker f ≤ Ring.jacobson R)
     {e w : R} (he : IsIdempotentElem e) (hew : e * w = w) (hwe : w * e = w) (hw : f w = f e) :
     ∃ t : R, w * t = e ∧ t * w = e ∧ f t = 1 := by
@@ -90,10 +93,10 @@ theorem exists_mul_eq_of_map_eq_of_ker_le_jacobson (hJ : RingHom.ker f ≤ Ring.
   · rw [← hl, mul_assoc, h₁, mul_one]
   · rw [← hr, ← mul_assoc, h₂, one_mul]
 
-/-- **Idempotents congruent modulo the Jacobson radical are conjugate.** Let `f : R →+* S` be a
-ring homomorphism whose kernel lies in the Jacobson radical. Idempotents `e` and `e'` of `R` with
-`f e = f e'` are conjugate, `u⁻¹ e u = e'`, by a unit `u` with `f u = 1` and `f u⁻¹ = 1`, namely
-`u = e e' + (1 - e) (1 - e')`. -/
+/-- *Idempotents congruent modulo the Jacobson radical are conjugate.* Let {lean}`f : R →+* S` be a
+ring homomorphism whose kernel lies in the Jacobson radical. Idempotents {lean}`e` and {lean}`e'` of
+{lean}`R` with {lean}`f e = f e'` are conjugate, $`u^{-1} e u = e'`, by a unit $`u` with $`f(u) = 1`
+and $`f u^{-1} = 1`, namely $`u = e e' + (1 - e)(1 - e')`. -/
 theorem _root_.IsIdempotentElem.exists_units_mul_mul_eq_of_map_eq_of_ker_le_jacobson
     (hJ : RingHom.ker f ≤ Ring.jacobson R) {e e' : R} (he : IsIdempotentElem e)
     (he' : IsIdempotentElem e') (h : f e = f e') :
@@ -110,8 +113,8 @@ theorem _root_.IsIdempotentElem.exists_units_mul_mul_eq_of_map_eq_of_ker_le_jaco
     simp [add_mul, mul_assoc, he'.eq, he'.one_sub_mul_self]
   rw [Units.inv_mk, Units.val_mk, Units.val_mk, mul_assoc, hl, ← hr, ← mul_assoc, h₂, one_mul]
 
-/-- If `f e` lies below `f k` for idempotents `e` and `k`, then some idempotent below `k` lifts
-`f e`. -/
+/-- If {lean}`f e` lies below {lean}`f k` for idempotents {lean}`e` and {lean}`k`, then some
+idempotent below {lean}`k` lifts {lean}`f e`. -/
 private theorem exists_isIdempotentElem_mul_eq_of_mul_map_eq (hJ : RingHom.ker f ≤ Ring.jacobson R)
     {e k : R} (he : IsIdempotentElem e) (hk : IsIdempotentElem k) (hek : f e * f k = f e)
     (hke : f k * f e = f e) :
@@ -134,10 +137,10 @@ variable (hJ : RingHom.ker f ≤ Ring.jacobson R)
   (hf : Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e})
 include hJ hf
 
-/-- **Orthogonal idempotents lift modulo the Jacobson radical.** Let `f : R →+* S` be a ring
-homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. An
-idempotent `a` of `S` orthogonal to the image of an idempotent `e` of `R` lifts to an idempotent
-of `R` orthogonal to `e`. -/
+/-- *Orthogonal idempotents lift modulo the Jacobson radical.* Let {lean}`f : R →+* S` be a ring
+homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. An idempotent
+{lean}`a` of {lean}`S` orthogonal to the image of an idempotent {lean}`e` of {lean}`R` lifts to an
+idempotent of {lean}`R` orthogonal to {lean}`e`. -/
 theorem exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson_of_surjOn {a : S}
     (ha : IsIdempotentElem a) {e : R} (he : IsIdempotentElem e) (hae : a * f e = 0)
     (hea : f e * a = 0) :
@@ -164,7 +167,7 @@ theorem exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson_of_surjOn {a : S}
   · rw [← he_eq, hconj, hqe, mul_zero, zero_mul]
   · rw [← he_eq, hconj, heq, mul_zero, zero_mul]
 
-/-- Orthogonal families indexed by `Fin n` lift, orthogonally to a prescribed idempotent. -/
+/-- Orthogonal families indexed by {lean}`Fin n` lift, orthogonally to a prescribed idempotent. -/
 private theorem lift_of_ker_le_jacobson_of_surjOn_aux {n : ℕ} {a : Fin n → S}
     (ha : OrthogonalIdempotents a) {e : R} (he : IsIdempotentElem e) (h₁ : ∀ i, a i * f e = 0)
     (h₂ : ∀ i, f e * a i = 0) :
@@ -204,11 +207,11 @@ variable (hJ : RingHom.ker f ≤ Ring.jacobson R)
   (hf : Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e})
 include hJ hf
 
-/-- **Orthogonal families of idempotents lift modulo the Jacobson radical.** Let `f : R →+* S` be
-a ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. A
-finite family of orthogonal idempotents of `S`, each orthogonal to the image of an idempotent `e`
-of `R`, lifts to a family of orthogonal idempotents of `R`, each orthogonal to `e`. For `e = 0`
-this lifts arbitrary finite orthogonal families. -/
+/-- *Orthogonal families of idempotents lift modulo the Jacobson radical.* Let {lean}`f : R →+* S`
+be a ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. A
+finite family of orthogonal idempotents of {lean}`S`, each orthogonal to the image of an idempotent
+{lean}`e` of {lean}`R`, lifts to a family of orthogonal idempotents of {lean}`R`, each orthogonal to
+{lean}`e`. For $`e = 0` this lifts arbitrary finite orthogonal families. -/
 theorem OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn {I : Type*} [Finite I]
     {a : I → S} (ha : OrthogonalIdempotents a) {e : R} (he : IsIdempotentElem e)
     (h₁ : ∀ i, a i * f e = 0) (h₂ : ∀ i, f e * a i = 0) :
@@ -219,10 +222,11 @@ theorem OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn {I : Type*} [Fin
   exact ⟨_, h₃.embedding (Fintype.equivFin I).toEmbedding,
     by ext x; simpa using congr($h₄ (Fintype.equivFin I x)), fun _ ↦ h₅ _⟩
 
-/-- **Orthogonal families of idempotents lift with a prescribed sum modulo the Jacobson
-radical.** Let `f : R →+* S` be a ring homomorphism whose kernel lies in the Jacobson radical, along
-which idempotents lift. A finite family of orthogonal idempotents of `S` summing to the image of an
-idempotent `e` of `R` lifts to a family of orthogonal idempotents of `R` summing to `e`. -/
+/-- *Orthogonal families of idempotents lift with a prescribed sum modulo the Jacobson radical.* Let
+{lean}`f : R →+* S` be a ring homomorphism whose kernel lies in the Jacobson radical, along which
+idempotents lift. A finite family of orthogonal idempotents of {lean}`S` summing to the image of an
+idempotent {lean}`e` of {lean}`R` lifts to a family of orthogonal idempotents of {lean}`R` summing
+to {lean}`e`. -/
 theorem OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn {I : Type*} [Fintype I]
     {a : I → S} (ha : OrthogonalIdempotents a) {e : R} (he : IsIdempotentElem e)
     (hsum : ∑ i, a i = f e) :
@@ -245,10 +249,10 @@ theorem OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn {I : Type
   refine ⟨a', h₁, h₂, (sub_eq_zero.1 (h.eq_zero_of_mem_jacobson (hJ ?_))).symm⟩
   simp [RingHom.mem_ker, h₂', hsum]
 
-/-- **Complete families of orthogonal idempotents lift modulo the Jacobson radical.** Let
-`f : R →+* S` be a ring homomorphism whose kernel lies in the Jacobson radical, along which
-idempotents lift. A finite complete family of orthogonal idempotents of `S` lifts to a complete
-family of orthogonal idempotents of `R`. -/
+/-- *Complete families of orthogonal idempotents lift modulo the Jacobson radical.* Let
+{lean}`f : R →+* S` be a ring homomorphism whose kernel lies in the Jacobson radical, along which
+idempotents lift. A finite complete family of orthogonal idempotents of {lean}`S` lifts to a
+complete family of orthogonal idempotents of {lean}`R`. -/
 theorem CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn {I : Type*} [Fintype I]
     {a : I → S} (ha : CompleteOrthogonalIdempotents a) :
     ∃ a' : I → R, CompleteOrthogonalIdempotents a' ∧ f ∘ a' = a := by

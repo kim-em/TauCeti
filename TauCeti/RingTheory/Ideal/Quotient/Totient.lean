@@ -19,30 +19,34 @@ import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 -- `TauCeti.residueFieldAlgEquivOfSurjective`.
 import TauCeti.RingTheory.LocalRing.Card
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units and unimodular vectors of the quotient by a power of a maximal ideal
 
-For a maximal ideal `P` of a commutative ring and `e ≠ 0`, the quotient `R ⧸ P ^ e` is a local
-ring (`Ideal.isLocalRing_quotient_pow`) whose nonunits are the residues of `P` and whose residue
-field is `R ⧸ P` (`Ideal.card_residueField_quotient_pow`). This file counts its units:
-`#(R ⧸ P ^ e)ˣ · #(R ⧸ P) = #(R ⧸ P ^ e) · (#(R ⧸ P) - 1)`, where `#` is `Nat.card`. This is the
-local step of Euler's totient for ideals. When `R ⧸ P ^ e` is finite it is the unit count
-`TauCeti.IsLocalRing.card_residueField_mul_card_units` of a finite local ring with residue field
-`R ⧸ P`; when it is infinite both sides vanish. In the same way the unimodular vectors
-`v : ι → R ⧸ P ^ e` with `n` coordinates satisfy
-`#{v unimodular} · #(R ⧸ P)ⁿ = #(R ⧸ P ^ e)ⁿ · (#(R ⧸ P)ⁿ - 1)`; for `n = 2` these are the bottom
-rows of `GL₂(R ⧸ P ^ e)`, which count the cosets of the congruence level `K₁(P ^ e)`.
+For a maximal ideal $`P` of a commutative ring and $`e \ne 0`, the quotient $`R / P^e` is a local
+ring ({forward}`Ideal.isLocalRing_quotient_pow`) whose nonunits are the residues of $`P` and whose
+residue field is $`R / P` ({forward}`Ideal.card_residueField_quotient_pow`). This file counts its
+units: $`\#(R / P^e)^\times \cdot \#(R / P) = \#(R / P^e) \cdot (\#(R / P) - 1)`, where $`\#` is
+{name}`Nat.card`. This is the local step of Euler's totient for ideals. When $`R / P^e` is finite it
+is the unit count {name}`TauCeti.IsLocalRing.card_residueField_mul_card_units` of a finite local
+ring with residue field $`R / P`; when it is infinite both sides vanish. In the same way the
+unimodular vectors $`v : \iota \to R / P^e` with $`n` coordinates satisfy
+$`\#\{v \text{ unimodular}\} \cdot \#(R / P)^n = \#(R / P^e)^n \cdot (\#(R / P)^n - 1)`; for
+$`n = 2` these are the bottom rows of $`\operatorname{GL}_2(R / P^e)`, which count the cosets of the
+congruence level $`K_1(P^e)`.
 
 ## Main results
 
-* `Ideal.isLocalRing_quotient_pow`, `Ideal.card_residueField_quotient_pow`: `R ⧸ P ^ e` is a local
-  ring with residue field of size `#(R ⧸ P)`.
-* `Ideal.card_units_quotient_pow_mul_card_quotient`: `#(R ⧸ P ^ e)ˣ · #(R ⧸ P) =
-  #(R ⧸ P ^ e) · (#(R ⧸ P) - 1)` for a maximal ideal `P` and `e ≠ 0`, with no finiteness
-  hypothesis.
-* `Ideal.card_isUnimodular_quotient_pow_mul_card_quotient_pow`: the count of unimodular vectors
-  over `R ⧸ P ^ e`, again with no finiteness hypothesis.
+* {forward}`Ideal.isLocalRing_quotient_pow`, {forward}`Ideal.card_residueField_quotient_pow`:
+  $`R / P^e` is a local ring with residue field of size $`\#(R / P)`.
+* {forward}`Ideal.card_units_quotient_pow_mul_card_quotient`:
+  $`\#(R / P^e)^\times \cdot \#(R / P) = \#(R / P^e) \cdot (\#(R / P) - 1)` for a maximal ideal $`P`
+  and $`e \ne 0`, with no finiteness hypothesis.
+* {forward}`Ideal.card_isUnimodular_quotient_pow_mul_card_quotient_pow`: the count of unimodular
+  vectors over $`R / P^e`, again with no finiteness hypothesis.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R]
 
-/-- For a maximal ideal `P` and `e ≠ 0`, the quotient `R ⧸ P ^ e` is a local ring: its nonunits
-are the residues of the elements of `P`, which are closed under addition. -/
+/-- For a maximal ideal {lean}`P` and $`e \ne 0`, the quotient $`R / P^e` is a local ring: its
+nonunits are the residues of the elements of {lean}`P`, which are closed under addition. -/
 theorem isLocalRing_quotient_pow (P : Ideal R) [P.IsMaximal] {e : ℕ} (he : e ≠ 0) :
     IsLocalRing (R ⧸ P ^ e) := by
   have : Nontrivial (R ⧸ P ^ e) := Ideal.Quotient.nontrivial_iff.mpr
@@ -64,8 +68,8 @@ theorem isLocalRing_quotient_pow (P : Ideal R) [P.IsMaximal] {e : ℕ} (he : e �
     not_not] at ha hb ⊢
   exact add_mem ha hb
 
-/-- For a maximal ideal `P`, the residue field of the local ring `R ⧸ P ^ e` is `R ⧸ P`, so it
-has `#(R ⧸ P)` elements. Here `e ≠ 0`, as `R ⧸ P ^ 0` is the zero ring. -/
+/-- For a maximal ideal {lean}`P`, the residue field of the local ring $`R / P^e` is $`R / P`, so it
+has $`\#(R / P)` elements. Here $`e \ne 0`, as $`R / P^0` is the zero ring. -/
 theorem card_residueField_quotient_pow (P : Ideal R) [P.IsMaximal] {e : ℕ}
     [IsLocalRing (R ⧸ P ^ e)] :
     Nat.card (IsLocalRing.ResidueField (R ⧸ P ^ e)) = Nat.card (R ⧸ P) := by
@@ -77,11 +81,11 @@ theorem card_residueField_quotient_pow (P : Ideal R) [P.IsMaximal] {e : ℕ}
     (ψ := (Ideal.Quotient.factor (pow_le_self he)).toIntAlgHom)
     (Quotient.factor_surjective (pow_le_self he))).toEquiv
 
-/-- **Units of the quotient by a prime power.** For a maximal ideal `P` of a commutative ring and
-`e ≠ 0`, `#(R ⧸ P ^ e)ˣ · #(R ⧸ P) = #(R ⧸ P ^ e) · (#(R ⧸ P) - 1)`, where `#` is `Nat.card`,
-which is `0` on infinite types. The units of the local ring `R ⧸ P ^ e` are the residues outside
-`P`, so when `R ⧸ P ^ e` is finite they make up `1 - 1 / #(R ⧸ P)` of the quotient. When
-`R ⧸ P ^ e` is infinite both sides are `0`. -/
+/-- *Units of the quotient by a prime power.* For a maximal ideal {lean}`P` of a commutative ring
+and $`e \ne 0`, $`\#(R / P^e)^\times \cdot \#(R / P) = \#(R / P^e) \cdot (\#(R / P) - 1)`, where
+$`\#` is {name}`Nat.card`, which is $`0` on infinite types. The units of the local ring $`R / P^e`
+are the residues outside {lean}`P`, so when $`R / P^e` is finite they make up $`1 - 1 / \#(R / P)`
+of the quotient. When $`R / P^e` is infinite both sides are $`0`. -/
 theorem card_units_quotient_pow_mul_card_quotient (P : Ideal R) [P.IsMaximal] {e : ℕ}
     (he : e ≠ 0) :
     Nat.card (R ⧸ P ^ e)ˣ * Nat.card (R ⧸ P) =
@@ -116,11 +120,12 @@ theorem card_units_quotient_pow_mul_card_quotient (P : Ideal R) [P.IsMaximal] {e
     fun x y hxy ↦ by simpa using congrArg Units.val hxy
   exact .inl Nat.card_eq_zero_of_infinite
 
-/-- **Unimodular vectors modulo a prime power.** For a maximal ideal `P`, `e ≠ 0`, and a finite
-index type `ι` with `n` elements,
-`#{v : ι → R ⧸ P ^ e | v unimodular} · #(R ⧸ P)ⁿ = #(R ⧸ P ^ e)ⁿ · (#(R ⧸ P)ⁿ - 1)`, where `#` is
-`Nat.card`, which is `0` on infinite types. A vector is unimodular exactly when one of its
-coordinates lies outside `P`. When `R ⧸ P ^ e` is infinite both sides are `0`. -/
+/-- *Unimodular vectors modulo a prime power.* For a maximal ideal {lean}`P`, $`e \ne 0`, and a
+finite index type {lean}`ι` with $`n` elements,
+$`\#\{v : \iota \to R / P^e \mid v \text{ unimodular}\} \cdot \#(R / P)^n = \#(R / P^e)^n \cdot (\#(R / P)^n - 1)`,
+where $`\#` is {name}`Nat.card`, which is $`0` on infinite types. A vector is unimodular exactly
+when one of its coordinates lies outside {lean}`P`. When $`R / P^e` is infinite both sides are $`0`.
+-/
 theorem card_isUnimodular_quotient_pow_mul_card_quotient_pow (P : Ideal R) [P.IsMaximal]
     {e : ℕ} (he : e ≠ 0) (ι : Type*) [Fintype ι] :
     Nat.card {v : ι → R ⧸ P ^ e // Module.IsUnimodular (R ⧸ P ^ e) v} *

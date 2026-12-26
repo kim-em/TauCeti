@@ -20,9 +20,9 @@ unit-radius restricted series. It is the coordinate ring of the closed $`p`-adic
 basic example of a complete strongly noetherian Tate ring, the class of rings to which Tate
 acyclicity (Wedhorn, Theorem 8.28) applies.
 
-Every property is an instance of a general result over a complete nontrivially normed field
-with an ultrametric norm, so the statements below are `example`s recording the instances that
-apply to $`\mathbb{Q}_p`:
+Every property is an instance of a general result over a complete nontrivially normed field with an
+ultrametric norm, so the statements below are {name (full := Lean.Parser.Command.example)}`example`s
+recording the instances that apply to $`\mathbb{Q}_p`:
 
 * $`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle` is complete and Hausdorff, because the Gauss norm
   of restricted series over a complete ring is complete;

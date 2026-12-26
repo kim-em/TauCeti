@@ -9,39 +9,47 @@ public import Mathlib.Algebra.Star.Rat
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Data.Matrix.Basis
 public import TauCeti.RingTheory.IntegralOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star-orders
 
-Let `B` be a `ℚ`-algebra with an involution `x ↦ star x`, for instance a finite-dimensional
-semisimple `ℚ`-algebra with a positive involution as in the PEL data of Shimura varieties. A
-*star-order* in `B` is a `ℤ`-order `O` in `B` (in the sense of `TauCeti.IntegralOrder.IsOrder`)
-which is stable under the involution, `star O = O`. It inherits the involution, and every
-statement about overorders or maximality is made about the underlying `ℤ`-subalgebra.
+Let $`B` be a $`\mathbb{Q}`-algebra with an involution $`x \mapsto \operatorname{star}(x)`, for
+instance a finite-dimensional semisimple $`\mathbb{Q}`-algebra with a positive involution as in the
+PEL data of Shimura varieties. A _star-order_ in $`B` is a $`\mathbb{Z}`-order $`O` in $`B` (in the
+sense of {name}`TauCeti.IntegralOrder.IsOrder`) which is stable under the involution,
+$`\operatorname{star}(O) = O`. It inherits the involution, and every statement about overorders or
+maximality is made about the underlying $`\mathbb{Z}`-subalgebra.
 
 ## Main definitions
 
-* `TauCeti.StarOrder B`: a star-stable `ℤ`-subalgebra of `B` which is a `ℤ`-order in `B`.
-* `TauCeti.StarOrder.toSubring`: the underlying subring of a star-order.
-* `TauCeti.StarOrder.orderEquiv`: star-orders are the same as `ℤ`-subalgebras of `B` which are
-  orders and are star-stable; both directions retain the carrier.
-* `TauCeti.StarOrder.ofTrivialStar`: in an algebra with trivial involution every order is a
+* {forward}`TauCeti.StarOrder` of $`B`: a star-stable $`\mathbb{Z}`-subalgebra of $`B` which is a
+  $`\mathbb{Z}`-order in $`B`.
+* {forward}`TauCeti.StarOrder.toSubring`: the underlying subring of a star-order.
+* {forward}`TauCeti.StarOrder.orderEquiv`: star-orders are the same as $`\mathbb{Z}`-subalgebras of
+  $`B` which are orders and are star-stable; both directions retain the carrier.
+* {forward}`TauCeti.StarOrder.ofTrivialStar`: in an algebra with trivial involution every order is a
   star-order.
-* `TauCeti.StarOrder.int`: the integer order `ℤ ⊆ ℚ` with the identity involution.
-* `TauCeti.StarOrder.matrix n`: the star-order `M_n(ℤ)` of `M_n(ℚ)` with the transpose involution.
+* {forward}`TauCeti.StarOrder.int`: the integer order $`\mathbb{Z} \subseteq \mathbb{Q}` with the
+  identity involution.
+* {forward}`TauCeti.StarOrder.matrix` of $`n`: the star-order $`M_n(\mathbb{Z})` of
+  $`M_n(\mathbb{Q})` with the transpose involution.
 
 ## Main results
 
-* `TauCeti.StarOrder.toSubalgebra_le_toSubalgebra`: inclusions of star-orders are inclusions of
-  the underlying subalgebras.
-* `TauCeti.StarOrder.mem_int`: the integer order of `ℚ` consists of the integers.
-* `TauCeti.StarOrder.single_mem_matrix`: `M_n(ℤ)` contains the standard matrix units.
+* {forward}`TauCeti.StarOrder.toSubalgebra_le_toSubalgebra`: inclusions of star-orders are
+  inclusions of the underlying subalgebras.
+* {forward}`TauCeti.StarOrder.mem_int`: the integer order of $`\mathbb{Q}` consists of the integers.
+* {forward}`TauCeti.StarOrder.single_mem_matrix`: $`M_n(\mathbb{Z})` contains the standard matrix
+  units.
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Definitions 1.1.1.2
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, Definitions 1.1.1.2
   to 1.1.1.4 and §1.2.1.
-* R. Kottwitz, *Points on some Shimura varieties over finite fields*, §5.
+* R. Kottwitz, _Points on some Shimura varieties over finite fields_, §5.
 -/
 
 public section
@@ -52,11 +60,11 @@ open IntegralOrder
 
 variable (B : Type*) [Ring B] [StarRing B] [Algebra ℚ B]
 
-/-- A *star-order* in a `ℚ`-algebra `B` with involution: a `ℤ`-subalgebra of `B` which is stable
-under the involution and is a `ℤ`-order in `B` (finitely generated over `ℤ` and spanning `B` over
-`ℚ`). -/
+/-- A _star-order_ in a $`\mathbb{Q}`-algebra {lean}`B` with involution: a $`\mathbb{Z}`-subalgebra
+of {lean}`B` which is stable under the involution and is a $`\mathbb{Z}`-order in {lean}`B`
+(finitely generated over $`\mathbb{Z}` and spanning {lean}`B` over $`\mathbb{Q}`). -/
 structure StarOrder extends StarSubalgebra ℤ B where
-  /-- The underlying `ℤ`-subalgebra is a `ℤ`-order in `B`. -/
+  /-- The underlying $`\mathbb{Z}`-subalgebra is a $`\mathbb{Z}`-order in {lean}`B`. -/
   isOrder : IsOrder ℚ toSubalgebra
 
 namespace StarOrder
@@ -118,7 +126,7 @@ theorem toSubalgebra_injective :
 theorem ext {O O' : StarOrder B} (h : ∀ x, x ∈ O ↔ x ∈ O') : O = O' :=
   SetLike.ext h
 
-/-- Inclusions of star-orders are inclusions of the underlying `ℤ`-subalgebras. -/
+/-- Inclusions of star-orders are inclusions of the underlying $`\mathbb{Z}`-subalgebras. -/
 @[simp]
 theorem toSubalgebra_le_toSubalgebra : O.toSubalgebra ≤ O'.toSubalgebra ↔ O ≤ O' :=
   Iff.rfl
@@ -132,7 +140,7 @@ theorem star_toSubalgebra : star O.toSubalgebra = O.toSubalgebra :=
 instance instStarRing : StarRing O :=
   StarSubalgebra.starRing O.toStarSubalgebra
 
-/-- A star-stable `ℤ`-subalgebra which is an order is a star-order. -/
+/-- A star-stable $`\mathbb{Z}`-subalgebra which is an order is a star-order. -/
 def ofSubalgebra (Λ : Subalgebra ℤ B) (h : IsOrder ℚ Λ) (hstar : star Λ = Λ) : StarOrder B where
   toSubalgebra := Λ
   star_mem' {x} hx := by
@@ -145,26 +153,26 @@ theorem toSubalgebra_ofSubalgebra (Λ : Subalgebra ℤ B) (h : IsOrder ℚ Λ) (
     (ofSubalgebra Λ h hstar).toSubalgebra = Λ :=
   (rfl)
 
-/-- **Star-orders as star-stable orders.** A star-order is the same as a `ℤ`-subalgebra of `B`
-which is a `ℤ`-order and is star-stable. Both directions retain the carrier. -/
+/-- *Star-orders as star-stable orders.* A star-order is the same as a $`\mathbb{Z}`-subalgebra of
+{lean}`B` which is a $`\mathbb{Z}`-order and is star-stable. Both directions retain the carrier. -/
 def orderEquiv : StarOrder B ≃ {Λ : Subalgebra ℤ B // IsOrder ℚ Λ ∧ star Λ = Λ} where
   toFun O := ⟨O.toSubalgebra, O.isOrder, O.star_toSubalgebra⟩
   invFun Λ := ofSubalgebra Λ.val Λ.property.1 Λ.property.2
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `StarOrder.orderEquiv` forgets the star structure to the underlying subalgebra. -/
+/-- {name}`StarOrder.orderEquiv` forgets the star structure to the underlying subalgebra. -/
 @[simp]
 theorem coe_orderEquiv_apply : (orderEquiv O : Subalgebra ℤ B) = O.toSubalgebra :=
   (rfl)
 
-/-- The inverse of `StarOrder.orderEquiv` retains the given subalgebra. -/
+/-- The inverse of {name}`StarOrder.orderEquiv` retains the given subalgebra. -/
 @[simp]
 theorem toSubalgebra_orderEquiv_symm (Λ : {Λ : Subalgebra ℤ B // IsOrder ℚ Λ ∧ star Λ = Λ}) :
     (orderEquiv.symm Λ).toSubalgebra = Λ.val :=
   (rfl)
 
-/-- In an algebra with trivial involution, every `ℤ`-order is a star-order. -/
+/-- In an algebra with trivial involution, every $`\mathbb{Z}`-order is a star-order. -/
 def ofTrivialStar [TrivialStar B] (Λ : Subalgebra ℤ B) (h : IsOrder ℚ Λ) : StarOrder B :=
   ofSubalgebra Λ h <| SetLike.ext fun x => by rw [Subalgebra.mem_star_iff, star_trivial]
 
@@ -176,25 +184,28 @@ theorem toSubalgebra_ofTrivialStar [TrivialStar B] (Λ : Subalgebra ℤ B) (h : 
 
 /-! ### Examples -/
 
-/-- The integer order `ℤ ⊆ ℚ`, a star-order for the identity involution of `ℚ`. -/
+/-- The integer order $`\mathbb{Z} \subseteq \mathbb{Q}`, a star-order for the identity involution
+of $`\mathbb{Q}`. -/
 def int : StarOrder ℚ :=
   ofTrivialStar ⊥ isOrder_bot
 
-/-- The integer order of `ℚ` consists of the images of the integers. -/
+/-- The integer order of $`\mathbb{Q}` consists of the images of the integers. -/
 @[simp]
 theorem mem_int {x : ℚ} : x ∈ int ↔ ∃ m : ℤ, (m : ℚ) = x := by
   refine (Algebra.mem_bot (R := ℤ) (A := ℚ)).trans ?_
   simp only [Set.mem_range, eq_intCast]
 
-/-- `StarOrder.orderEquiv` sends the integer order of `ℚ` to the scalar order `⊥`. -/
+/-- {name}`StarOrder.orderEquiv` sends the integer order of $`\mathbb{Q}` to the scalar order
+{lean}`(⊥ : Subalgebra ℤ ℚ)`.
+-/
 theorem orderEquiv_int : (orderEquiv int : Subalgebra ℤ ℚ) = ⊥ :=
   (rfl)
 
-/-- The integer order of `ℚ` contains `2`. -/
+/-- The integer order of $`\mathbb{Q}` contains $`2`. -/
 theorem two_mem_int : (2 : ℚ) ∈ int :=
   mem_int.2 ⟨2, by simp⟩
 
-/-- The integer order of `ℚ` does not contain `1 / 2`. -/
+/-- The integer order of $`\mathbb{Q}` does not contain $`1 / 2`. -/
 theorem half_notMem_int : (1 / 2 : ℚ) ∉ int := fun h => by
   obtain ⟨m, hm⟩ := mem_int.1 h
   have hden := congrArg Rat.den hm
@@ -205,8 +216,9 @@ section Matrix
 
 variable (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- The star-order `M_n(ℤ)` in `M_n(ℚ)`, where the involution of `M_n(ℚ)` is the conjugate
-transpose, which is the transpose since the involution of `ℚ` is trivial. -/
+/-- The star-order $`M_n(\mathbb{Z})` in $`M_n(\mathbb{Q})`, where the involution of
+$`M_n(\mathbb{Q})` is the conjugate transpose, which is the transpose since the involution of
+$`\mathbb{Q}` is trivial. -/
 def matrix : StarOrder (Matrix n n ℚ) where
   toSubalgebra := (Algebra.ofId ℤ ℚ).mapMatrix.range
   star_mem' {x} := by
@@ -223,7 +235,7 @@ def matrix : StarOrder (Matrix n n ℚ) where
 
 variable {n}
 
-/-- A matrix lies in `M_n(ℤ)` exactly when all of its entries are integers. -/
+/-- A matrix lies in $`M_n(\mathbb{Z})` exactly when all of its entries are integers. -/
 @[simp]
 theorem mem_matrix {x : Matrix n n ℚ} : x ∈ matrix n ↔ ∀ i j, ∃ m : ℤ, (m : ℚ) = x i j := by
   refine ⟨?_, fun h => ?_⟩
@@ -232,7 +244,7 @@ theorem mem_matrix {x : Matrix n n ℚ} : x ∈ matrix n ↔ ∀ i j, ∃ m : �
   · choose y hy using h
     exact ⟨Matrix.of y, by ext i j; simp [hy]⟩
 
-/-- The star-order `M_n(ℤ)` contains the standard matrix units. -/
+/-- The star-order $`M_n(\mathbb{Z})` contains the standard matrix units. -/
 theorem single_mem_matrix (i j : n) : Matrix.single i j (1 : ℚ) ∈ matrix n :=
   ⟨Matrix.single i j 1, by ext; simp [Matrix.single_apply]⟩
 

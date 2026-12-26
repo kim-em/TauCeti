@@ -7,30 +7,42 @@ module
 
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Iterate.Basic
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted iteration for Huber pairs
 
 The weighted iteration isomorphism identifies the completed Huber pairs
-`(A⟨X,Y⟩_U, A⟨X,Y⟩_U⁺)^` and `((A⟨X⟩_T, A⟨X⟩_T⁺)^⟨Y⟩_W)^`, when the first block of
-weights is `T` and the second block maps to `W` under the structure map of `A⟨X⟩_T`.
-In particular, it identifies the plus rings exactly, rather than merely sending one into
-the other. This permits weighted finite-type presentations of Huber pairs to be iterated.
+$`(A\langle X,Y\rangle_U, A\langle X,Y\rangle_U^+)^\wedge` and
+$`((A\langle X\rangle_T, A\langle X\rangle_T^+)^\wedge\langle Y\rangle_W)^\wedge`, when the first
+block of weights is $`T` and the second block maps to $`W` under the structure map of
+$`A\langle X\rangle_T`. In particular, it identifies the plus rings exactly, rather than merely
+sending one into the other. This permits weighted finite-type presentations of Huber pairs to be
+iterated.
 
-The maps `Pair.iterateSplitHom` and `Pair.iterateJoinHom` are mutually inverse morphisms of
-Huber pairs. `Pair.map_iterateSplitHom_plus` identifies the plus rings, and
-`Pair.isQuotientMapping_iterateSplitHom` makes the splitting usable in quotient presentations.
-The weights need not be finite and the base need not be Tate, complete, or Hausdorff.
+The maps {forward (full := TauCeti.Huber.Pair.iterateSplitHom)}`Pair.iterateSplitHom` and
+{forward (full := TauCeti.Huber.Pair.iterateJoinHom)}`Pair.iterateJoinHom` are mutually inverse
+morphisms of Huber pairs.
+{forward (full := TauCeti.Huber.Pair.map_iterateSplitHom_plus)}`Pair.map_iterateSplitHom_plus`
+identifies the plus rings, and
+{forward (full := TauCeti.Huber.Pair.isQuotientMapping_iterateSplitHom)}`Pair.isQuotientMapping_iterateSplitHom`
+makes the splitting usable in quotient presentations. The weights need not be finite and the base
+need not be Tate, complete, or Hausdorff.
 
-The underlying ring isomorphism is `TauCeti.Huber.iterateRingEquiv`, and the plus rings satisfy
-the generator characterization `Pair.weighted_completion_plus_le_comap`.
-`Pair.Hom.IsTopologicallyFiniteType.comp` uses the splitting to flatten iterated presentations.
-`Pair.exists_iterate_pairHoms` compares the weighted completion over concatenated weights with
-the iterated completion by an open quotient morphism, together with the first-block embedding.
+The underlying ring isomorphism is {name}`TauCeti.Huber.iterateRingEquiv`, and the plus rings
+satisfy the generator characterization
+{name (full := TauCeti.Huber.Pair.weighted_completion_plus_le_comap)}`Pair.weighted_completion_plus_le_comap`.
+{name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp")}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp`
+uses the splitting to flatten iterated presentations.
+{forward (full := TauCeti.Huber.Pair.exists_iterate_pairHoms)}`Pair.exists_iterate_pairHoms`
+compares the weighted completion over concatenated weights with the iterated completion by an open
+quotient morphism, together with the first-block embedding.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Remark and Definition 8.41 and Proposition 8.46.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Remark and Definition 8.41 and Proposition 8.46.
 -/
 
 public section
@@ -88,7 +100,7 @@ def iterateSplitHom : Hom (S.weighted hU).completion
           using (S.weighted hT).completion.weightedC_mul_weightedX_mem_weighted_completion_plus hW
             (hUW j ▸ Set.mem_image_of_mem _ ht)
 
-/-- The splitting morphism has `TauCeti.Huber.iterateSplitHom` as its underlying ring map. -/
+/-- The splitting morphism has {name}`TauCeti.Huber.iterateSplitHom` as its underlying ring map. -/
 @[simp]
 theorem Hom.toRingHom_iterateSplitHom :
     (S.iterateSplitHom hT hW hU hTU hUW).toRingHom =
@@ -114,7 +126,7 @@ def iterateJoinHom : Hom (((S.weighted hT).completion).weighted hW).completion
         iterateFirstBlockHom_coe_weightedC]
         using S.weightedC_mul_weightedX_mem_weighted_completion_plus hU ht
 
-/-- The joining morphism has `TauCeti.Huber.iterateJoinHom` as its underlying ring map. -/
+/-- The joining morphism has {name}`TauCeti.Huber.iterateJoinHom` as its underlying ring map. -/
 @[simp]
 theorem Hom.toRingHom_iterateJoinHom :
     (S.iterateJoinHom hT hW hU hTU hUW).toRingHom =
@@ -152,7 +164,7 @@ theorem map_iterateSplitHom_plus :
     exact DFunLike.congr_fun (Huber.iterateSplitHom_comp_iterateJoinHom hT hW hU hTU hUW) a
 
 /-- The splitting is a quotient mapping of Huber pairs. The exact plus-ring equality is
-`map_iterateSplitHom_plus`. -/
+{name}`map_iterateSplitHom_plus`. -/
 theorem isQuotientMapping_iterateSplitHom :
     (S.iterateSplitHom hT hW hU hTU hUW).IsQuotientMapping := by
   apply (Hom.isQuotientMapping_iff_isOpenQuotientMap_and_isIntegral _).mpr
@@ -186,12 +198,13 @@ namespace TauCeti.Huber.Pair
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   {U : Pair A}
 
-/-- Iterating weighted completions: the weighted completion over `R` followed by the weights `W`
-and the extra unweighted variables is compared with the weighted completion over the concatenated
-weights by an open quotient morphism `e` from the latter to the iterated completion. The morphism
-`ι` embeds the first completion into the concatenated one as the first block of variables, so that
-`e ∘ ι` is the coefficient inclusion and `ι` preserves the coefficients from `A`. Moreover `e`
-sends the last variables to the corresponding variables of the iterated completion. -/
+/-- Iterating weighted completions: the weighted completion over {lean}`R` followed by the weights
+{lean}`W` and the extra unweighted variables is compared with the weighted completion over the
+concatenated weights by an open quotient morphism $`e` from the latter to the iterated completion.
+The morphism $`\iota` embeds the first completion into the concatenated one as the first block of
+variables, so that $`e \circ \iota` is the coefficient inclusion and $`\iota` preserves the
+coefficients from {lean}`A`. Moreover $`e` sends the last variables to the corresponding variables
+of the iterated completion. -/
 theorem exists_iterate_pairHoms {k n m : ℕ} {R : Fin k → Set A}
     (hR : IsWeightFamily R) {W : Fin n → Set A}
     (hZ : IsWeightFamily (Fin.append R (Fin.append W fun _ : Fin m ↦ ({1} : Set A))))

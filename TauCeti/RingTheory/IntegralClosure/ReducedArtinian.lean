@@ -12,37 +12,40 @@ import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.IntegralClosure.Pi
 import TauCeti.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures in reduced Artinian rings
 
-Let `R → E` be a ring homomorphism with `E` reduced and Artinian, for instance a finite product of
-fields, and suppose `R` is integrally closed in `E`. Then `R` is normal in the sense of Stacks,
-Definition 10.37.11 (00GV): every localization of `R` at a prime is an integrally closed domain.
-Indeed, for a prime `Q` of `R` the localization `E_Q` of `E` at the image of `R ∖ Q` is again
-reduced and Artinian, and it is local: two distinct primes of `E` are separated by an idempotent,
-which is integral over `R`, hence comes from `R`, and so cannot lie over primes contained in
-`Q`. Thus `E_Q` is a field, and `R_Q`, which is integrally closed in `E_Q`, is an integrally closed
-domain.
+Let $`R \to E` be a ring homomorphism with $`E` reduced and Artinian, for instance a finite product
+of fields, and suppose $`R` is integrally closed in $`E`. Then $`R` is normal in the sense of
+Stacks, Definition 10.37.11 (00GV): every localization of $`R` at a prime is an integrally closed
+domain. Indeed, for a prime $`Q` of $`R` the localization $`E_Q` of $`E` at the image of
+$`R \setminus Q` is again reduced and Artinian, and it is local: two distinct primes of $`E` are
+separated by an idempotent, which is integral over $`R`, hence comes from $`R`, and so cannot lie
+over primes contained in $`Q`. Thus $`E_Q` is a field, and $`R_Q`, which is integrally closed in
+$`E_Q`, is an integrally closed domain.
 
 This applies to the integral closure of any ring in a finite étale algebra over a field, a finite
 product of fields. It is the normality of the finite algebra attached to a finite étale cover of
 the punctured spectrum of a normal local domain, whose generic fibre is a finite étale algebra
 over the fraction field.
 
-A reduced Artinian ring `E` is the finite product of its residue fields `E ⧸ 𝔪`
-(`IsArtinianRing.equivPi`), so the integral closure of any ring `R` in an `R`-algebra `E` of this
-kind, for instance a finite étale algebra over a field, is the product of the integral closures of
-`R` in the fields `E ⧸ 𝔪`.
+A reduced Artinian ring $`E` is the finite product of its residue fields $`E / \mathfrak{m}`
+({name}`IsArtinianRing.equivPi`), so the integral closure of any ring $`R` in an $`R`-algebra $`E`
+of this kind, for instance a finite étale algebra over a field, is the product of the integral
+closures of $`R` in the fields $`E / \mathfrak{m}`.
 
 ## Main results
 
-* `IsIntegrallyClosedIn.isDomain_localization_atPrime` and
-  `IsIntegrallyClosedIn.isIntegrallyClosed_localization_atPrime`: a ring integrally closed in a
-  reduced Artinian ring is normal.
-* `IsArtinianRing.integralClosureEquivPi`: for a reduced Artinian `R`-algebra `E`, the integral
-  closure of `R` in `E` is the product of the integral closures of `R` in the residue fields of
-  `E`.
+* {forward}`IsIntegrallyClosedIn.isDomain_localization_atPrime` and
+  {forward}`IsIntegrallyClosedIn.isIntegrallyClosed_localization_atPrime`: a ring integrally closed
+  in a reduced Artinian ring is normal.
+* {forward}`IsArtinianRing.integralClosureEquivPi`: for a reduced Artinian $`R`-algebra $`E`, the
+  integral closure of $`R` in $`E` is the product of the integral closures of $`R` in the residue
+  fields of $`E`.
 
 ## References
 
@@ -51,11 +54,15 @@ kind, for instance a finite étale algebra over a field, is the product of the i
   integral closure in the generic fibre of a finite étale cover of a punctured spectrum.
 * The normality argument generalizes the étale case in T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Common/EtaleNormal.lean`, where `E` is the generic fibre of an étale algebra
-  over an integrally closed domain (`eq_of_comap_le_of_etale` and
-  `isField_localization_tensor_fractionRing_of_etale`), as ported to
-  `TauCeti.RingTheory.Etale.Normal`.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Common/EtaleNormal.lean][EtaleNormal], where $`E` is the generic fibre of an
+  étale algebra over an integrally closed domain
+  ({name (scope := "TauCeti.RingTheory.Etale.Normal")}`eq_of_comap_le_of_etale` and
+  {name (scope := "TauCeti.RingTheory.Etale.Normal")}`isField_localization_tensor_fractionRing_of_etale`),
+  as ported to {module -checked}`TauCeti.RingTheory.Etale.Normal`.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[EtaleNormal]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Common/EtaleNormal.lean
 -/
 
 public section
@@ -65,8 +72,9 @@ namespace IsIntegrallyClosedIn
 variable {R : Type*} (E : Type*) [CommRing R] [CommRing E] [Algebra R E]
   [IsIntegrallyClosedIn R E]
 
-/-- If `R` is integrally closed in an Artinian ring `E`, two primes of `E` whose contractions
-lie in a common prime `Q` of `R` coincide: an idempotent separating them would come from `R`. -/
+/-- If {lean}`R` is integrally closed in an Artinian ring {lean}`E`, two primes of {lean}`E` whose
+contractions lie in a common prime {lean}`Q` of {lean}`R` coincide: an idempotent separating them
+would come from {lean}`R`. -/
 private theorem eq_of_under_le [IsArtinianRing E] (Q : Ideal R) [Q.IsPrime] (P₁ P₂ : Ideal E)
     [P₁.IsPrime] [P₂.IsPrime] (h₁ : P₁.under R ≤ Q) (h₂ : P₂.under R ≤ Q) : P₁ = P₂ := by
   by_contra hne
@@ -85,8 +93,8 @@ private theorem eq_of_under_le [IsArtinianRing E] (Q : Ideal R) [Q.IsPrime] (P�
   exact ‹Q.IsPrime›.ne_top ((Ideal.eq_top_iff_one Q).mpr (by
     simpa using Q.add_mem (h₁ he₁) (h₂ hcompl)))
 
-/-- If `R` is integrally closed in a reduced Artinian ring `E` and `Q` is a prime of `R`, a
-nonzero localization of `E` at the image of `R ∖ Q` is a field. -/
+/-- If {lean}`R` is integrally closed in a reduced Artinian ring {lean}`E` and {lean}`Q` is a prime
+of {lean}`R`, a nonzero localization of {lean}`E` at the image of $`R \setminus Q` is a field. -/
 private theorem isField_localization [IsArtinianRing E] [IsReduced E] (Q : Ideal R) [Q.IsPrime]
     (Lq : Type*) [CommRing Lq] [Algebra E Lq]
     [IsLocalization (Algebra.algebraMapSubmonoid E Q.primeCompl) Lq] [Nontrivial Lq] :
@@ -116,8 +124,8 @@ private theorem isField_localization [IsArtinianRing E] [IsReduced E] (Q : Ideal
     rw [← IsLocalization.map_under M Lq m', heq, IsLocalization.map_under M Lq m]
   exact IsArtinianRing.isField_of_isReduced_of_isLocalRing Lq
 
-/-- If `R` is integrally closed in a reduced Artinian ring `E`, every localization of `R` at a
-prime is an integrally closed domain, as a conjunction. -/
+/-- If {lean}`R` is integrally closed in a reduced Artinian ring {lean}`E`, every localization of
+{lean}`R` at a prime is an integrally closed domain, as a conjunction. -/
 private theorem isDomain_and_isIntegrallyClosed_localization_atPrime [IsArtinianRing E]
     [IsReduced E] (Q : Ideal R) [Q.IsPrime] :
     IsDomain (Localization.AtPrime Q) ∧ IsIntegrallyClosed (Localization.AtPrime Q) := by
@@ -131,16 +139,16 @@ private theorem isDomain_and_isIntegrallyClosed_localization_atPrime [IsArtinian
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
   exact ⟨hinj.isDomain _, IsIntegrallyClosed.of_isIntegrallyClosedIn _ (Localization M)⟩
 
-/-- **A ring integrally closed in a reduced Artinian ring has domains as local rings.** If `R` is
-integrally closed in a reduced Artinian ring `E`, for instance a finite product of fields, then
-every localization of `R` at a prime is a domain. -/
+/-- *A ring integrally closed in a reduced Artinian ring has domains as local rings.* If {lean}`R`
+is integrally closed in a reduced Artinian ring {lean}`E`, for instance a finite product of fields,
+then every localization of {lean}`R` at a prime is a domain. -/
 theorem isDomain_localization_atPrime [IsArtinianRing E] [IsReduced E] (Q : Ideal R) [Q.IsPrime] :
     IsDomain (Localization.AtPrime Q) :=
   (isDomain_and_isIntegrallyClosed_localization_atPrime E Q).1
 
-/-- **A ring integrally closed in a reduced Artinian ring is normal.** If `R` is integrally closed
-in a reduced Artinian ring `E`, for instance a finite product of fields, then every localization
-of `R` at a prime is integrally closed. -/
+/-- *A ring integrally closed in a reduced Artinian ring is normal.* If {lean}`R` is integrally
+closed in a reduced Artinian ring {lean}`E`, for instance a finite product of fields, then every
+localization of {lean}`R` at a prime is integrally closed. -/
 theorem isIntegrallyClosed_localization_atPrime [IsArtinianRing E] [IsReduced E] (Q : Ideal R)
     [Q.IsPrime] : IsIntegrallyClosed (Localization.AtPrime Q) :=
   (isDomain_and_isIntegrallyClosed_localization_atPrime E Q).2
@@ -151,16 +159,16 @@ namespace IsArtinianRing
 
 variable (R E : Type*) [CommRing R] [CommRing E] [Algebra R E] [IsArtinianRing E] [IsReduced E]
 
-/-- **Integral closure in a reduced Artinian algebra.** If `E` is a reduced Artinian `R`-algebra,
-for instance a finite étale algebra over a field, the integral closure of `R` in `E` is isomorphic
-to the product of the integral closures of `R` in the residue fields `E ⧸ 𝔪` of `E`, by reducing
-modulo each maximal ideal. -/
+/-- *Integral closure in a reduced Artinian algebra.* If {lean}`E` is a reduced Artinian
+{lean}`R`-algebra, for instance a finite étale algebra over a field, the integral closure of
+{lean}`R` in {lean}`E` is isomorphic to the product of the integral closures of {lean}`R` in the
+residue fields $`E / \mathfrak{m}` of {lean}`E`, by reducing modulo each maximal ideal. -/
 noncomputable def integralClosureEquivPi :
     integralClosure R E ≃ₐ[R] ∀ 𝔪 : MaximalSpectrum E, integralClosure R (E ⧸ 𝔪.asIdeal) :=
   ((equivPi E).restrictScalars R).mapIntegralClosure.trans (TauCeti.integralClosurePiAlgEquiv R _)
 
-/-- The comparison `IsArtinianRing.integralClosureEquivPi` reduces an integral element modulo each
-maximal ideal. -/
+/-- The comparison {name}`IsArtinianRing.integralClosureEquivPi` reduces an integral element modulo
+each maximal ideal. -/
 @[simp]
 theorem coe_integralClosureEquivPi_apply (x : integralClosure R E) (𝔪 : MaximalSpectrum E) :
     (integralClosureEquivPi R E x 𝔪 : E ⧸ 𝔪.asIdeal) = Ideal.Quotient.mk 𝔪.asIdeal (x : E) := by

@@ -7,35 +7,39 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of primitive decompositions in a commutative ring
 
 Commuting primitive idempotents with nonzero product are equal
-(`TauCeti.IsPrimitiveIdempotent.eq_of_commute_of_mul_ne_zero`). In a commutative ring every pair
-of idempotents commutes, so a primitive idempotent is a term of every complete family of
+({name}`TauCeti.IsPrimitiveIdempotent.eq_of_commute_of_mul_ne_zero`). In a commutative ring every
+pair of idempotents commutes, so a primitive idempotent is a term of every complete family of
 orthogonal primitive idempotents, and any two such families agree up to reindexing. This is the
 uniqueness of the block decomposition of a ring along the primitive idempotents of its centre:
 unlike the noncommutative uniqueness theorem
-`CompleteOrthogonalIdempotents.exists_equiv_linearEquiv_span_singleton`, which matches the left
-ideals `Aeᵢ` only up to isomorphism, here the idempotents themselves agree.
+{name (scope := "TauCeti.RingTheory.Idempotents.Primitive.Decomposition")}`CompleteOrthogonalIdempotents.exists_equiv_linearEquiv_span_singleton`,
+which matches the left ideals $`Ae_i` only up to isomorphism, here the idempotents themselves agree.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.existsUnique_eq_of_isPrimitiveIdempotent`: in a commutative ring,
-  a primitive idempotent is exactly one term of a complete orthogonal family of primitive
+* {forward}`CompleteOrthogonalIdempotents.existsUnique_eq_of_isPrimitiveIdempotent`: in a
+  commutative ring, a primitive idempotent is exactly one term of a complete orthogonal family of
+  primitive idempotents.
+* {forward}`CompleteOrthogonalIdempotents.exists_equiv_of_isPrimitiveIdempotent`: in a commutative
+  ring, two complete orthogonal families of primitive idempotents indexed by finite types agree up
+  to a bijection of the index types.
+* {forward}`CompleteOrthogonalIdempotents.exists_eq_sum_of_isIdempotentElem`: in a commutative ring,
+  every idempotent is the sum of a subfamily of a complete orthogonal family of primitive
   idempotents.
-* `CompleteOrthogonalIdempotents.exists_equiv_of_isPrimitiveIdempotent`: in a commutative ring,
-  two complete orthogonal families of primitive idempotents indexed by finite types agree up to a
-  bijection of the index types.
-* `CompleteOrthogonalIdempotents.exists_eq_sum_of_isIdempotentElem`: in a commutative ring, every
-  idempotent is the sum of a subfamily of a complete orthogonal family of primitive idempotents.
-* `CompleteOrthogonalIdempotents.span_range_eq_span_setOf_isIdempotentElem`: hence such a family
-  spans, over any scalars, the same submodule as all idempotents.
+* {forward}`CompleteOrthogonalIdempotents.span_range_eq_span_setOf_isIdempotentElem`: hence such a
+  family spans, over any scalars, the same submodule as all idempotents.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Propositions 12.1.1 and 12.1.2.
+* P. Webb, _A Course in Finite Group Representation Theory_, Propositions 12.1.1 and 12.1.2.
 -/
 
 public section
@@ -44,9 +48,10 @@ namespace CompleteOrthogonalIdempotents
 
 variable {A : Type*} [CommRing A] {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **A primitive idempotent is exactly one term of a primitive decomposition of `1`**, in a
-commutative ring. From `f = ∑ i, f * e i`, some `f * e i` is nonzero, and then `f = e i` because
-commuting primitive idempotents with nonzero product are equal; orthogonality makes `i` unique. -/
+/-- *A primitive idempotent is exactly one term of a primitive decomposition of $`1`*, in a
+commutative ring. From {lean}`f = ∑ i, f * e i`, some $`f \cdot e(i)` is nonzero, and then
+$`f = e(i)` because commuting primitive idempotents with nonzero product are equal; orthogonality
+makes $`i` unique. -/
 theorem existsUnique_eq_of_isPrimitiveIdempotent {e : ι → A}
     (he : CompleteOrthogonalIdempotents e) (hep : ∀ i, TauCeti.IsPrimitiveIdempotent (e i))
     {f : A} (hf : TauCeti.IsPrimitiveIdempotent f) :
@@ -62,7 +67,7 @@ theorem existsUnique_eq_of_isPrimitiveIdempotent {e : ι → A}
   by_contra hji
   exact hi (he.ortho hji)
 
-/-- **Uniqueness of the primitive decomposition of `1` in a commutative ring.** Two complete
+/-- *Uniqueness of the primitive decomposition of $`1` in a commutative ring.* Two complete
 orthogonal families of primitive idempotents indexed by finite types agree up to a bijection of
 the index types: each term of one family is exactly one term of the other. -/
 theorem exists_equiv_of_isPrimitiveIdempotent {e : ι → A} {f : κ → A}
@@ -78,9 +83,10 @@ theorem exists_equiv_of_isPrimitiveIdempotent {e : ι → A} {f : κ → A}
   · exact (hf.existsUnique_eq_of_isPrimitiveIdempotent hfp (hfp j)).unique
       ((hτ j).trans (hσ (τ j))) rfl
 
-/-- **Every idempotent is a sum of primitive ones**, in a commutative ring with a complete
-orthogonal family of primitive idempotents `e`. From `f = ∑ i, f * e i`, each `f * e i` is `0` or
-`e i` because `e i` is primitive, so `f` is the sum of the `e i` with `f * e i = e i`. -/
+/-- *Every idempotent is a sum of primitive ones*, in a commutative ring with a complete orthogonal
+family of primitive idempotents {lean}`e`. From {lean}`f = ∑ i, f * e i`, each $`f \cdot e(i)` is
+$`0` or $`e(i)` because $`e(i)` is primitive, so {lean}`f` is the sum of the $`e(i)` with
+$`f \cdot e(i) = e(i)`. -/
 theorem exists_eq_sum_of_isIdempotentElem {e : ι → A} (he : CompleteOrthogonalIdempotents e)
     (hep : ∀ i, TauCeti.IsPrimitiveIdempotent (e i)) {f : A} (hf : IsIdempotentElem f) :
     ∃ s : Finset ι, f = ∑ i ∈ s, e i := by
@@ -93,10 +99,10 @@ theorem exists_eq_sum_of_isIdempotentElem {e : ι → A} (he : CompleteOrthogona
   · exact h
   · exact ((hep i).mul_eq_zero_or_eq_of_commute hf (Commute.all _ _)).resolve_right h
 
-/-- **A primitive decomposition of `1` spans the idempotents**, in a commutative ring: over any
-scalars `K`, a complete orthogonal family of primitive idempotents `e` spans the same `K`-submodule
-as all idempotents, every idempotent being a sum of members of `e`. In particular, if the
-idempotents span the ring, so does `e`. -/
+/-- *A primitive decomposition of $`1` spans the idempotents*, in a commutative ring: over any
+scalars {lean}`K`, a complete orthogonal family of primitive idempotents {lean}`e` spans the same
+{lean}`K`-submodule as all idempotents, every idempotent being a sum of members of {lean}`e`. In
+particular, if the idempotents span the ring, so does {lean}`e`. -/
 theorem span_range_eq_span_setOf_isIdempotentElem (K : Type*) [Semiring K] [Module K A]
     {e : ι → A} (he : CompleteOrthogonalIdempotents e)
     (hep : ∀ i, TauCeti.IsPrimitiveIdempotent (e i)) :

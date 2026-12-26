@@ -8,32 +8,37 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.RingTheory.Idempotented.NondegMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate modules form a Grothendieck abelian category
 
-Let `H` be an idempotented algebra over a commutative ring `A`. The category `NondegMod A H` of
-nondegenerate modules is a full subcategory of the modules over the unitization `A ⊕ H`, closed
-under colimits and finite limits. So filtered colimits of nondegenerate modules are computed on
-underlying modules and are exact, as they are for modules.
+Let $`H` be an idempotented algebra over a commutative ring $`A`. The category
+{forward}`TauCeti.NondegMod` $`A` $`H` of nondegenerate modules is a full subcategory of the modules
+over the unitization $`A \oplus H`, closed under colimits and finite limits. So filtered colimits of
+nondegenerate modules are computed on underlying modules and are exact, as they are for modules.
 
-A separator is the nondegenerate part `H • (A ⊕ H)` of the regular module: an element `m` of a
-nondegenerate module has a local unit `e ∈ H`, and `r ↦ r • m` sends `e ∈ H • (A ⊕ H)` to
-`e • m = m`.
+A separator is the nondegenerate part $`H \cdot (A \oplus H)` of the regular module: an element $`m`
+of a nondegenerate module has a local unit $`e \in H`, and $`r \mapsto r \cdot m` sends
+$`e \in H \cdot (A \oplus H)` to $`e \cdot m = m`.
 
 ## Main results
 
-* `TauCeti.NondegMod.nondegeneratePartRegularHom x`: the homomorphism `r ↦ r • x` from the
-  nondegenerate part of the regular module, for an element `x` of a nondegenerate module.
-* `TauCeti.NondegMod.isSeparator_nondegeneratePartRegular`: the nondegenerate part of the regular
-  module is a separator.
-* the instances `HasExactColimitsOfShape` (for every shape for which modules have exact colimits)
-  and `TauCeti.NondegMod.isGrothendieckAbelian`: when `A` and `H` are `v`-small, `NondegMod.{v} A H`
-  is a Grothendieck abelian category.
+* {forward_lean}`TauCeti.NondegMod.nondegeneratePartRegularHom x`: the homomorphism
+  $`r \mapsto r \cdot x` from the nondegenerate part of the regular module, for an element $`x` of a
+  nondegenerate module.
+* {forward}`TauCeti.NondegMod.isSeparator_nondegeneratePartRegular`: the nondegenerate part of the
+  regular module is a separator.
+* the instances {name}`CategoryTheory.HasExactColimitsOfShape` (for every shape for which modules
+  have exact colimits) and {forward}`TauCeti.NondegMod.isGrothendieckAbelian`: when $`A` and $`H`
+  are $`v`-small, {forward}`TauCeti.NondegMod` $`A` $`H` (in universe $`v`) is a Grothendieck
+  abelian category.
 
 ## References
 
-* J. N. Bernstein, *Le "centre" de Bernstein*, edited by P. Deligne, in *Représentations des groupes
+* J. N. Bernstein, _Le "centre" de Bernstein_, edited by P. Deligne, in *Représentations des groupes
   réductifs sur un corps local*, Hermann, Paris (1984), §1.1.
 -/
 
@@ -60,28 +65,29 @@ instance hasExactColimitsOfShape (J : Type*) [Category J]
 instance ab5OfSize : AB5OfSize.{v, v} (NondegMod.{v} A H) where
   ofShape _ _ _ := inferInstance
 
-/-- The nondegenerate part `H • (A ⊕ H)` of the regular module over the unitization, as a
-nondegenerate module (with the underlying type shrunk to the universe `v`). -/
+/-- The nondegenerate part $`H \cdot (A \oplus H)` of the regular module over the unitization, as a
+nondegenerate module (with the underlying type shrunk to the universe $`v`). -/
 @[expose]
 noncomputable def nondegeneratePartRegular [Small.{v} A] [Small.{v} H] : NondegMod.{v} A H :=
   (nondegeneratePartFunctor.{v} A H).obj (ModuleCat.of _ (Shrink.{v} (Unitization A H)))
 
-/-- The underlying module of `nondegeneratePartRegular A H` is the nondegenerate part of the
-regular module `Shrink (A ⊕ H)`. -/
+/-- The underlying module of {lean}`nondegeneratePartRegular A H` is the nondegenerate part of the
+regular module {lean}`Shrink (A ⊕ H)`. -/
 theorem nondegeneratePartRegular_obj [Small.{v} A] [Small.{v} H] :
     (nondegeneratePartRegular.{v} A H).obj =
       ModuleCat.of _ (nondegeneratePart A H (Shrink.{v} (Unitization A H))) :=
   (rfl)
 
-/-- The homomorphism `r ↦ r • x` from the nondegenerate part of the regular module to a
-nondegenerate module `X`, for an element `x` of `X`. -/
+/-- The homomorphism $`r \mapsto r \cdot x` from the nondegenerate part of the regular module to a
+nondegenerate module {lean}`X`, for an element {lean}`x` of {lean}`X`. -/
 noncomputable def nondegeneratePartRegularHom [Small.{v} A] [Small.{v} H] {X : NondegMod.{v} A H}
     (x : X.obj) : nondegeneratePartRegular.{v} A H ⟶ X :=
   ObjectProperty.homMk (ModuleCat.ofHom
     ((LinearMap.toSpanSingleton _ X.obj x ∘ₗ (Shrink.linearEquiv _ _).toLinearMap) ∘ₗ
       (nondegeneratePart A H _).subtype))
 
-/-- `nondegeneratePartRegularHom x` sends `r ∈ H • (A ⊕ H)` to `r • x`. -/
+/-- {forward_lean}`nondegeneratePartRegularHom x` sends $`r \in H \cdot (A \oplus H)` to
+$`r \cdot x`. -/
 @[simp]
 theorem nondegeneratePartRegularHom_apply [Small.{v} A] [Small.{v} H] {X : NondegMod.{v} A H}
     (x : X.obj) (r : nondegeneratePart A H (Shrink.{v} (Unitization A H))) :
@@ -109,7 +115,7 @@ theorem isSeparator_nondegeneratePartRegular [Small.{v} A] [Small.{v} H] :
 instance hasSeparator [Small.{v} A] [Small.{v} H] : HasSeparator (NondegMod.{v} A H) :=
   ⟨_, isSeparator_nondegeneratePartRegular A H⟩
 
-/-- **Nondegenerate modules form a Grothendieck abelian category.** -/
+/-- *Nondegenerate modules form a Grothendieck abelian category.* -/
 instance isGrothendieckAbelian [Small.{v} A] [Small.{v} H] :
     IsGrothendieckAbelian.{v} (NondegMod.{v} A H) where
 

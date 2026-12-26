@@ -8,35 +8,45 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Basic
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of completed tensor Huber pairs under localising the base ring
 
-Let `A → B` and `A → C` be adic homomorphisms of Huber rings, `(B, B⁺)` and `(C, C⁺)` Huber pairs,
-and `A → A⟨T₀/s₀⟩` a completed rational localisation of `A`. Building on the topological ring
-equivalence `TauCeti.Huber.CompletedTensor.completionLocBaseEquiv` (from `Rational.Base.Basic`),
-this file identifies the completed tensor plus rings of `(B, B⁺) ⊗̂_{A⟨T₀/s₀⟩} (C, C⁺)` and
-`(B, B⁺) ⊗̂_A (C, C⁺)` (`Pair.completedTensor.map_plus_completionLocBaseEquiv`) and packages the
-comparison as mutually inverse Huber-pair morphisms `ofBaseLocalization` and `toBaseLocalization`.
+Let $`A \to B` and $`A \to C` be adic homomorphisms of Huber rings, $`(B, B^+)` and $`(C, C^+)`
+Huber pairs, and $`A \to A\langle T_0/s_0\rangle` a completed rational localisation of $`A`.
+Building on the topological ring equivalence
+{name}`TauCeti.Huber.CompletedTensor.completionLocBaseEquiv` (from
+{module}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Basic`), this file identifies the
+completed tensor plus rings of $`(B, B^+) \hat{\otimes}_{A\langle T_0/s_0\rangle} (C, C^+)` and
+$`(B, B^+) \hat{\otimes}_A (C, C^+)`
+({forward (full := TauCeti.Huber.Pair.completedTensor.map_plus_completionLocBaseEquiv)}`Pair.completedTensor.map_plus_completionLocBaseEquiv`)
+and packages the comparison as mutually inverse Huber-pair morphisms
+{forward (full := TauCeti.Huber.Pair.completedTensor.ofBaseLocalization)}`ofBaseLocalization` and
+{forward (full := TauCeti.Huber.Pair.completedTensor.toBaseLocalization)}`toBaseLocalization`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.completedTensor.ofBaseLocalization`,
-  `TauCeti.Huber.Pair.completedTensor.toBaseLocalization`: mutually inverse morphisms of Huber
-  pairs for `completionLocBaseEquiv`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.ofBaseLocalization`,
+  {forward}`TauCeti.Huber.Pair.completedTensor.toBaseLocalization`: mutually inverse morphisms of
+  Huber pairs for
+  {name (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv)}`completionLocBaseEquiv`.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.completedTensor.map_plus_completionLocBaseEquiv`:
-  `completionLocBaseEquiv` preserves the completed tensor plus ring.
+* {forward}`TauCeti.Huber.Pair.completedTensor.map_plus_completionLocBaseEquiv`:
+  {name (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv)}`completionLocBaseEquiv`
+  preserves the completed tensor plus ring.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §3, proof of Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §7.5 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §7.5 and §8.1.
 -/
 
 public section
@@ -96,8 +106,9 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   (P₀ : PairOfDefinition A) (T₀ : Set A) (s₀ : A) (S₀ : Type*) [CommRing S₀] [Algebra A S₀]
   [IsLocalization.Away s₀ S₀] (hden₀ : HasDenominatorPower P₀ T₀ s₀ S₀) (UB : Pair B) (UC : Pair C)
 
-/-- `completionLocBaseEquiv` identifies the completed tensor plus ring over `A⟨T₀/s₀⟩` with that
-over `A`, for any Huber pairs on `B` and `C`. -/
+/-- {name}`completionLocBaseEquiv` identifies the completed tensor plus ring over
+$`A\langle T_0/s_0\rangle` with that over {lean}`A`, for any Huber pairs on {lean}`B` and {lean}`C`.
+-/
 theorem map_plus_completionLocBaseEquiv :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ((UB.completedTensor (Completion S₀) UC).plus.map
@@ -132,7 +143,7 @@ theorem map_plus_completionLocBaseEquiv :
               UB.inr_mem_completedTensor_plus (A := Completion S₀) UC hc)
 
 /-- Membership in the completed tensor plus ring is preserved and reflected by
-`completionLocBaseEquiv`. -/
+{name}`completionLocBaseEquiv`. -/
 theorem mem_completedTensor_plus_iff_completionLocBaseEquiv :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ x : CompletedTensor (Completion S₀) B C,
@@ -143,8 +154,9 @@ theorem mem_completedTensor_plus_iff_completionLocBaseEquiv :
     rw [← map_plus_completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ UB UC α β hαc hβc hα hβ,
       RingEquiv.toRingHom_eq_coe, Subring.mem_map_equiv, RingEquiv.symm_apply_apply]
 
-/-- The forward Huber-pair morphism `(B, B⁺) ⊗̂_{A⟨T₀/s₀⟩} (C, C⁺) → (B, B⁺) ⊗̂_A (C, C⁺)` out of
-the localised base. -/
+/-- The forward Huber-pair morphism
+$`(B, B^+) \hat{\otimes}_{A\langle T_0/s_0\rangle} (C, C^+) \to (B, B^+) \hat{\otimes}_A (C, C^+)`
+out of the localised base. -/
 noncomputable def ofBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     Hom (UB.completedTensor (Completion S₀) UC) (UB.completedTensor A UC) :=
@@ -156,8 +168,9 @@ noncomputable def ofBaseLocalization :
         (mem_completedTensor_plus_iff_completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ UB UC
           α β hαc hβc hα hβ x).mp hx }
 
-/-- The inverse Huber-pair morphism `(B, B⁺) ⊗̂_A (C, C⁺) → (B, B⁺) ⊗̂_{A⟨T₀/s₀⟩} (C, C⁺)` into the
-localised base. -/
+/-- The inverse Huber-pair morphism
+$`(B, B^+) \hat{\otimes}_A (C, C^+) \to (B, B^+) \hat{\otimes}_{A\langle T_0/s_0\rangle} (C, C^+)`
+into the localised base. -/
 noncomputable def toBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     Hom (UB.completedTensor A UC) (UB.completedTensor (Completion S₀) UC) :=
@@ -169,21 +182,21 @@ noncomputable def toBaseLocalization :
         (mem_completedTensor_plus_iff_completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ UB UC
           α β hαc hβc hα hβ _).mpr (by simpa using hy) }
 
-/-- The underlying ring homomorphism of `ofBaseLocalization`. -/
+/-- The underlying ring homomorphism of {name}`ofBaseLocalization`. -/
 @[simp] theorem toRingHom_ofBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     (ofBaseLocalization P₀ T₀ s₀ S₀ hden₀ UB UC α β hαc hβc hα hβ).toRingHom =
       (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ).toRingHom :=
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => (rfl)
 
-/-- The underlying ring homomorphism of `toBaseLocalization`. -/
+/-- The underlying ring homomorphism of {name}`toBaseLocalization`. -/
 @[simp] theorem toRingHom_toBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     (toBaseLocalization P₀ T₀ s₀ S₀ hden₀ UB UC α β hαc hβc hα hβ).toRingHom =
       (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ).symm.toRingHom :=
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => (rfl)
 
-/-- `toBaseLocalization` is a left inverse to `ofBaseLocalization`. -/
+/-- {name}`toBaseLocalization` is a left inverse to {name}`ofBaseLocalization`. -/
 @[simp] theorem toBaseLocalization_comp_ofBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     (toBaseLocalization P₀ T₀ s₀ S₀ hden₀ UB UC α β hαc hβc hα hβ).comp
@@ -191,7 +204,7 @@ noncomputable def toBaseLocalization :
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => by
     ext x; simp
 
-/-- `ofBaseLocalization` is a left inverse to `toBaseLocalization`. -/
+/-- {name}`ofBaseLocalization` is a left inverse to {name}`toBaseLocalization`. -/
 @[simp] theorem ofBaseLocalization_comp_toBaseLocalization :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     (ofBaseLocalization P₀ T₀ s₀ S₀ hden₀ UB UC α β hαc hβc hα hβ).comp

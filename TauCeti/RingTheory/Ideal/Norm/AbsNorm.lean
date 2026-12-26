@@ -21,135 +21,144 @@ import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.Norm.Congruence
 import TauCeti.RingTheory.Ideal.Operations
 import Mathlib.Algebra.FiniteSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute ideal norm under ring isomorphisms, prime factorizations, and congruences
 
 Identifying two rings along an isomorphism identifies their ideals, and the absolute norm is
-insensitive to that identification. In a Dedekind domain with finite quotients, the absolute
-norm of a nonzero ideal stays nonzero when cast into characteristic zero. A proper ideal
-contains no natural number prime to its absolute norm, and for any nonzero ideal of a Dedekind
-domain its absolute norm factors as the product over all height-one primes of the residue
-cardinality raised to the prime multiplicity. In a Dedekind domain that is infinite and finite
-over `ℤ`, each prime factor of an ideal lies over a prime factor `p` of its absolute norm, with
-multiplicity at most the exponent of `p` in the norm. An ideal of prime absolute norm `p` is a
-maximal ideal over `p` with residue field `𝔽_p`, and modulo it every element is congruent to an
-integer multiple of any element outside it. Over `ℤ` itself, the absolute norm of the ideal `(n)`
-is `|n|`.
+insensitive to that identification. In a Dedekind domain with finite quotients, the absolute norm of
+a nonzero ideal stays nonzero when cast into characteristic zero. A proper ideal contains no natural
+number prime to its absolute norm, and for any nonzero ideal of a Dedekind domain its absolute norm
+factors as the product over all height-one primes of the residue cardinality raised to the prime
+multiplicity. In a Dedekind domain that is infinite and finite over $`\mathbb{Z}`, each prime factor
+of an ideal lies over a prime factor $`p` of its absolute norm, with multiplicity at most the
+exponent of $`p` in the norm. An ideal of prime absolute norm $`p` is a maximal ideal over $`p` with
+residue field $`\mathbb{F}_p`, and modulo it every element is congruent to an integer multiple of
+any element outside it. Over $`\mathbb{Z}` itself, the absolute norm of the ideal $`(n)` is $`|n|`.
 
-The cardinality of the quotient of a submodule `p` by a submodule `N` of `p` is the index of the
-image of `N` in `p`, as additive subgroups of the ambient module.
+The cardinality of the quotient of a submodule $`p` by a submodule $`N` of $`p` is the index of the
+image of $`N` in $`p`, as additive subgroups of the ambient module.
 A submodule with finite quotient has nonzero index, and the index of the image of a submodule
 under an injective linear map is its index times the index of the range; in particular a linear
 equivalence preserves the index. Preimages under a surjective linear map keep the index, so a
 linear equivalence matches the submodules of a given index. A left ideal contains its index, and
-a ring isomorphism preserves the index of an ideal. Submodules of index `i` contain the multiples
-of `i`, so counting them reduces to a quotient. Indices multiply in finite products, so when the
-coordinate projections of a finite product are scalar actions, the submodules of index `i` are the
-families of coordinate submodules with indices multiplying to `i`. The norm of a height-one prime
+a ring isomorphism preserves the index of an ideal. Submodules of index $`i` contain the multiples
+of $`i`, so counting them reduces to a quotient. Indices multiply in finite products, so when the
+coordinate projections of a finite product are scalar actions, the submodules of index $`i` are the
+families of coordinate submodules with indices multiplying to $`i`. The norm of a height-one prime
 is the size of the residue field of its localisation. The nonzero ideals of a given norm form a
 named finite set.
 
-In a Dedekind domain that is free of finite rank over `ℤ`, congruent elements whose norms
+In a Dedekind domain that is free of finite rank over $`\mathbb{Z}`, congruent elements whose norms
 have nonnegative product generate principal ideals with congruent absolute norms.
 
-In a torsion-free module, the multiples of `a • s` have index `#(R ⧸ (a))` in the multiples of a
-nonzero `s`, so the index `Submodule.cardQuot` is multiplicative along this chain.
+In a torsion-free module, the multiples of $`a \cdot s` have index $`\#(R / (a))` in the multiples
+of a nonzero $`s`, so the index {name}`Submodule.cardQuot` is multiplicative along this chain.
 
 ## Main results
 
-* `Submodule.cardQuot_eq_relIndex_map_subtype`: for a submodule `N` of a submodule `p`,
-  `#(p ⧸ N)` is the index of the image of `N` in `p`.
-* `Submodule.cardQuot_comap_subtype`: the restriction of `N` to `p` has index the index of `N`
-  in `p`.
-* `Submodule.cardQuot_ne_zero`: a submodule with finite quotient has nonzero index.
-* `Submodule.finite_quotient_of_cardQuot_ne_zero`: conversely, a submodule with nonzero index has
-  finite quotient.
-* `Submodule.enatCard_quotient_eq_cardQuot`: the quotient by a submodule of nonzero index has
-  `ℕ∞`-cardinality its index.
-* `Submodule.cardQuot_map_of_injective`: for an injective linear map `f`,
-  `#(N ⧸ f P) = #(M ⧸ P) * #(N ⧸ range f)`.
-* `Submodule.cardQuot_map_equiv`: a linear equivalence preserves the index of a submodule.
-* `Submodule.cardQuot_span_singleton_map_equiv`: in particular it preserves the index of a cyclic
-  submodule, `#(N ⧸ R ∙ e x) = #(M ⧸ R ∙ x)`.
-* `Submodule.cardQuot_comap_of_surjective`: preimages under a surjective semilinear map keep the
-  index.
-* `Submodule.subtypeCardQuotEquiv`: a linear equivalence matches the submodules of a given index,
-  by images (`Submodule.coe_subtypeCardQuotEquiv_apply`) and preimages
-  (`Submodule.coe_subtypeCardQuotEquiv_symm_apply`).
-* `Submodule.span_natCast_smul_top_le_of_cardQuot_dvd`: a submodule contains the multiples of any
-  natural number divisible by its index.
-* `Submodule.subtypeCardQuotQuotientEquiv`: submodules of index `i` correspond to submodules of
-  index `i` in the quotient by the multiples of `i`.
-* `Submodule.finite_submodule_cardQuot_eq`: there are finitely many submodules of index `i` in a
-  finitely generated module when the base ring modulo `i` is finite.
-* `Submodule.cardQuot_pi`: the index of a product of submodules is the product of their indices.
-* `Submodule.subtypeCardQuotPiEquiv`: through a linear equivalence with a finite product whose
-  coordinate projections are scalar actions, submodules of index `i` correspond to families of
-  coordinate submodules whose indices multiply to `i`.
-* `Submodule.natCast_cardQuot_mem`: a left ideal of finite index contains its index.
-* `Ideal.cardQuot_map_of_ringEquiv`: a ring isomorphism preserves the index of an ideal.
-* `Ideal.absNorm_comap_of_ringEquiv`, `Ideal.absNorm_map_of_ringEquiv`, `Ideal.absNorm_smul`: the
-  absolute norm of an ideal is unchanged by transporting it along a ring isomorphism, in either
-  direction, or by the pointwise action of a group of ring automorphisms.
-* `Ideal.absNorm_map_of_ringEquiv_eq_natCard`: the absolute norm of an ideal transported from an
-  arbitrary commutative ring is the cardinality of the original quotient.
-* `Ideal.absNorm_ne_zero_of_mem_factors`: a prime factor of an ideal with finite quotient has
-  nonzero absolute norm.
-* `Ideal.natCast_absNorm_ne_zero`, `IsDedekindDomain.HeightOneSpectrum.natCast_absNorm_ne_zero`:
-  in a Dedekind domain with finite quotients, the absolute norm of a nonzero ideal, in particular
-  of a height-one prime, stays nonzero when cast into characteristic zero.
-* `Ideal.natCast_notMem_of_coprime_absNorm`: a natural number prime to the absolute norm of a
-  proper ideal does not lie in it.
-* `Finset.disjoint_setOf_natCast_mem_of_coprime_prod_absNorm`: prime support whose norm product
-  is coprime to a natural number is disjoint from the primes containing that number.
-* `Ideal.finprod_pow_count_eq_absNorm`: for a nonzero ideal `J` of a Dedekind domain `R`, the
-  absolute norm equals `∏ᶠ v, (#(R ⧸ v)) ^ count v J`.
-* `Ideal.hasFiniteMulSupport_pow_count`: for a nonzero ideal `J`, every family `v ↦ f v ^ count v J`
-  has finite multiplicative support.
-* `Ideal.exists_mem_primesOverFinset_of_mem_normalizedFactors`,
-  `Nat.Prime.count_normalizedFactors_le_factorization`: in a Dedekind domain that is infinite and
-  finite over `ℤ`, a prime factor of an ideal `I` lies over a prime factor `p` of the norm of `I`,
-  with multiplicity at most the exponent of `p` in the norm.
-* `Ideal.mem_primesOverFinset_of_mem_normalizedFactors_of_absNorm_dvd_pow`,
-  `Ideal.sum_primesOverFinset_inertiaDeg_mul_count_normalizedFactors_eq`: for a rational prime `p`,
-  if `absNorm I ∣ p ^ a`, the prime factors of `I` lie over `p`; if `absNorm I = p ^ a`, then
-  `∑_{P ∣ p} f(P) · v_P(I) = a`.
-* `Ideal.ne_bot_of_prime_absNorm`, `Ideal.isMaximal_of_prime_absNorm`,
-  `Ideal.liesOver_span_absNorm_of_prime`, `Ideal.inertiaDeg_int_eq_one_of_prime_absNorm`: in a
-  Dedekind domain, an ideal of prime absolute norm `p` is a nonzero maximal ideal over `p` of
-  residue degree one over `ℤ`.
-* `IsDedekindDomain.HeightOneSpectrum.absNorm_eq_natCard_residueField`: the norm of a
+* {forward}`Submodule.cardQuot_eq_relIndex_map_subtype`: for a submodule $`N` of a submodule $`p`,
+  $`\#(p / N)` is the index of the image of $`N` in $`p`.
+* {forward}`Submodule.cardQuot_comap_subtype`: the restriction of $`N` to $`p` has index the index
+  of $`N` in $`p`.
+* {forward}`Submodule.cardQuot_ne_zero`: a submodule with finite quotient has nonzero index.
+* {forward}`Submodule.finite_quotient_of_cardQuot_ne_zero`: conversely, a submodule with nonzero
+  index has finite quotient.
+* {forward}`Submodule.enatCard_quotient_eq_cardQuot`: the quotient by a submodule of nonzero index
+  has {lean}`ℕ∞`-cardinality its index.
+* {forward}`Submodule.cardQuot_map_of_injective`: for an injective linear map $`f`,
+  $`\#(N / f(P)) = \#(M / P) \cdot \#(N / \operatorname{range}(f))`.
+* {forward}`Submodule.cardQuot_map_equiv`: a linear equivalence preserves the index of a submodule.
+* {forward}`Submodule.cardQuot_span_singleton_map_equiv`: in particular it preserves the index of a
+  cyclic submodule, $`\#(N / R \bullet e(x)) = \#(M / R \bullet x)`.
+* {forward}`Submodule.cardQuot_comap_of_surjective`: preimages under a surjective semilinear map
+  keep the index.
+* {forward}`Submodule.subtypeCardQuotEquiv`: a linear equivalence matches the submodules of a given
+  index, by images ({forward}`Submodule.coe_subtypeCardQuotEquiv_apply`) and preimages
+  ({forward}`Submodule.coe_subtypeCardQuotEquiv_symm_apply`).
+* {forward}`Submodule.span_natCast_smul_top_le_of_cardQuot_dvd`: a submodule contains the multiples
+  of any natural number divisible by its index.
+* {forward}`Submodule.subtypeCardQuotQuotientEquiv`: submodules of index $`i` correspond to
+  submodules of index $`i` in the quotient by the multiples of $`i`.
+* {forward}`Submodule.finite_submodule_cardQuot_eq`: there are finitely many submodules of index
+  $`i` in a finitely generated module when the base ring modulo $`i` is finite.
+* {forward}`Submodule.cardQuot_pi`: the index of a product of submodules is the product of their
+  indices.
+* {forward}`Submodule.subtypeCardQuotPiEquiv`: through a linear equivalence with a finite product
+  whose coordinate projections are scalar actions, submodules of index $`i` correspond to families
+  of coordinate submodules whose indices multiply to $`i`.
+* {forward}`Submodule.natCast_cardQuot_mem`: a left ideal of finite index contains its index.
+* {forward}`Ideal.cardQuot_map_of_ringEquiv`: a ring isomorphism preserves the index of an ideal.
+* {forward}`Ideal.absNorm_comap_of_ringEquiv`, {forward}`Ideal.absNorm_map_of_ringEquiv`,
+  {forward}`Ideal.absNorm_smul`: the absolute norm of an ideal is unchanged by transporting it along
+  a ring isomorphism, in either direction, or by the pointwise action of a group of ring
+  automorphisms.
+* {forward}`Ideal.absNorm_map_of_ringEquiv_eq_natCard`: the absolute norm of an ideal transported
+  from an arbitrary commutative ring is the cardinality of the original quotient.
+* {forward}`Ideal.absNorm_ne_zero_of_mem_factors`: a prime factor of an ideal with finite quotient
+  has nonzero absolute norm.
+* {forward}`Ideal.natCast_absNorm_ne_zero`,
+  {forward}`IsDedekindDomain.HeightOneSpectrum.natCast_absNorm_ne_zero`: in a Dedekind domain with
+  finite quotients, the absolute norm of a nonzero ideal, in particular of a height-one prime, stays
+  nonzero when cast into characteristic zero.
+* {forward}`Ideal.natCast_notMem_of_coprime_absNorm`: a natural number prime to the absolute norm of
+  a proper ideal does not lie in it.
+* {forward}`Finset.disjoint_setOf_natCast_mem_of_coprime_prod_absNorm`: prime support whose norm
+  product is coprime to a natural number is disjoint from the primes containing that number.
+* {forward}`Ideal.finprod_pow_count_eq_absNorm`: for a nonzero ideal $`J` of a Dedekind domain $`R`,
+  the absolute norm equals $`\prod_{v} \#(R / v)^{\operatorname{count}(v, J)}`.
+* {forward}`Ideal.hasFiniteMulSupport_pow_count`: for a nonzero ideal $`J`, every family
+  $`v \mapsto f(v)^{\operatorname{count}(v, J)}` has finite multiplicative support.
+* {forward}`Ideal.exists_mem_primesOverFinset_of_mem_normalizedFactors`,
+  {forward}`Nat.Prime.count_normalizedFactors_le_factorization`: in a Dedekind domain that is
+  infinite and finite over $`\mathbb{Z}`, a prime factor of an ideal $`I` lies over a prime factor
+  $`p` of the norm of $`I`, with multiplicity at most the exponent of $`p` in the norm.
+* {forward}`Ideal.mem_primesOverFinset_of_mem_normalizedFactors_of_absNorm_dvd_pow`,
+  {forward}`Ideal.sum_primesOverFinset_inertiaDeg_mul_count_normalizedFactors_eq`: for a rational
+  prime $`p`, if $`\operatorname{absNorm}(I) \mid p^a`, the prime factors of $`I` lie over $`p`; if
+  $`\operatorname{absNorm}(I) = p^a`, then $`\sum_{P \mid p} f(P) \cdot v_P(I) = a`.
+* {forward}`Ideal.ne_bot_of_prime_absNorm`, {forward}`Ideal.isMaximal_of_prime_absNorm`,
+  {forward}`Ideal.liesOver_span_absNorm_of_prime`,
+  {forward}`Ideal.inertiaDeg_int_eq_one_of_prime_absNorm`: in a Dedekind domain, an ideal of prime
+  absolute norm $`p` is a nonzero maximal ideal over $`p` of residue degree one over $`\mathbb{Z}`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.absNorm_eq_natCard_residueField`: the norm of a
   height-one prime is the cardinality of the residue field of its localisation.
-* `IsDedekindDomain.HeightOneSpectrum.finite_residueField`: this residue field is finite over a
-  Dedekind domain with finite quotients.
-* `IsDedekindDomain.HeightOneSpectrum.one_lt_absNorm`: in that case the norm is greater than one.
-* `Ideal.absNormFiber`: the finite set of nonzero ideals of a given norm in a Dedekind domain with
-  finite quotients, with membership `Ideal.mem_absNormFiber` and set coercion
-  `Ideal.coe_absNormFiber`. The fibre at zero is empty and the fibre at one contains the unit ideal.
-* `Int.absNorm_span_singleton`, `Int.absNorm_le_natAbs_of_dvd_span_singleton`: the absolute norm
-  of the ideal `(n)` of `ℤ` is `|n|`, and that of an ideal dividing `(n)`, for `n ≠ 0`, is at most
-  `|n|`.
-* `Ideal.natCast_absNorm_span_singleton_eq_of_sub_mem`: congruent elements whose norms have
-  nonnegative product generate ideals with absolute norms congruent modulo `m`.
-* `Submodule.cardQuot_span_singleton_smul`: `#(M ⧸ R • (a • s)) = #(R ⧸ (a)) * #(M ⧸ R • s)` for
-  `s ≠ 0` in a torsion-free module `M`.
-* `Submodule.cardQuot_eq_index`: `S.cardQuot` is the index of `S.toAddSubgroup`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.finite_residueField`: this residue field is finite
+  over a Dedekind domain with finite quotients.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.one_lt_absNorm`: in that case the norm is greater
+  than one.
+* {forward}`Ideal.absNormFiber`: the finite set of nonzero ideals of a given norm in a Dedekind
+  domain with finite quotients, with membership {forward}`Ideal.mem_absNormFiber` and set coercion
+  {forward}`Ideal.coe_absNormFiber`. The fibre at zero is empty and the fibre at one contains the
+  unit ideal.
+* {forward}`Int.absNorm_span_singleton`, {forward}`Int.absNorm_le_natAbs_of_dvd_span_singleton`: the
+  absolute norm of the ideal $`(n)` of $`\mathbb{Z}` is $`|n|`, and that of an ideal dividing
+  $`(n)`, for $`n \ne 0`, is at most $`|n|`.
+* {forward}`Ideal.natCast_absNorm_span_singleton_eq_of_sub_mem`: congruent elements whose norms have
+  nonnegative product generate ideals with absolute norms congruent modulo $`m`.
+* {forward}`Submodule.cardQuot_span_singleton_smul`:
+  $`\#(M / R \bullet (a \cdot s)) = \#(R / (a)) \cdot \#(M / R \bullet s)` for $`s \ne 0` in a
+  torsion-free module $`M`.
+* {forward}`Submodule.cardQuot_eq_index`: {name}`Submodule.cardQuot` of $`S` is the index of
+  {name}`Submodule.toAddSubgroup` of $`S`.
 -/
 
 public section
 
 namespace Submodule
 
-/-- The quotient cardinality `Submodule.cardQuot` of a submodule equals the index of its underlying
-additive subgroup. -/
+/-- The quotient cardinality {name}`Submodule.cardQuot` of a submodule equals the index of its
+underlying additive subgroup. -/
 theorem cardQuot_eq_index {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (S : Submodule R M) : S.cardQuot = S.toAddSubgroup.index :=
   -- `Submodule.cardQuot` is defined as `S.toAddSubgroup.index`.
   rfl
 
-/-- The cardinality of the quotient of `p` by a submodule `N` of `p` is the index of the image of
-`N` in `p`, as additive subgroups of the ambient module. -/
+/-- The cardinality of the quotient of {lean}`p` by a submodule {lean}`N` of {lean}`p` is the index
+of the image of {lean}`N` in {lean}`p`, as additive subgroups of the ambient module. -/
 theorem cardQuot_eq_relIndex_map_subtype {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (p : Submodule R M) (N : Submodule R p) :
     N.cardQuot = (N.map p.subtype).toAddSubgroup.relIndex p.toAddSubgroup := by
@@ -160,8 +169,8 @@ theorem cardQuot_eq_relIndex_map_subtype {R M : Type*} [Ring R] [AddCommGroup M]
   rw [cardQuot, ← AddSubgroup.relIndex_top_right, map_toAddSubgroup, ← hp,
     AddSubgroup.relIndex_map_map_of_injective _ _ p.injective_subtype]
 
-/-- The cardinality of the quotient of `p` by the restriction of `N` to `p` is the index of `N`
-in `p`, as additive subgroups of the ambient module. -/
+/-- The cardinality of the quotient of {lean}`p` by the restriction of {lean}`N` to {lean}`p` is the
+index of {lean}`N` in {lean}`p`, as additive subgroups of the ambient module. -/
 theorem cardQuot_comap_subtype {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     (p N : Submodule R M) :
     (N.comap p.subtype).cardQuot = N.toAddSubgroup.relIndex p.toAddSubgroup := by
@@ -182,33 +191,33 @@ theorem finite_quotient_of_cardQuot_ne_zero {R M : Type*} [Ring R] [AddCommGroup
     {S : Submodule R M} (hS : S.cardQuot ≠ 0) : Finite (M ⧸ S) :=
   Nat.finite_of_card_ne_zero (by rwa [← cardQuot_apply])
 
-/-- A submodule of nonzero index `S.cardQuot` has a quotient of `ℕ∞`-cardinality `S.cardQuot`.
-The hypothesis is needed: for an infinite quotient `S.cardQuot = 0` but the quotient has
-`ℕ∞`-cardinality `⊤`. -/
+/-- A submodule of nonzero index {lean}`S.cardQuot` has a quotient of {lean}`ℕ∞`-cardinality
+{lean}`S.cardQuot`. The hypothesis is needed: for an infinite quotient {lean}`S.cardQuot = 0` but
+the quotient has {lean}`ℕ∞`-cardinality {lean}`(⊤ : ℕ∞)`. -/
 theorem enatCard_quotient_eq_cardQuot {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {S : Submodule R M} (hS : S.cardQuot ≠ 0) : ENat.card (M ⧸ S) = S.cardQuot := by
   have := finite_quotient_of_cardQuot_ne_zero hS
   rw [ENat.card_eq_coe_natCard, cardQuot_apply]
 
-/-- **The index of an injective image**: for an injective linear map `f : M → N`, the index of
-`f P` in `N` is the index of `P` in `M` times the index of the range of `f`. Both sides are `0`
-when an index is infinite. -/
+/-- *The index of an injective image*: for an injective linear map $`f : M \to N`, the index of
+{lean}`P.map f` in {lean}`N` is the index of {lean}`P` in {lean}`M` times the index of the range of
+{lean}`f`. Both sides are $`0` when an index is infinite. -/
 theorem cardQuot_map_of_injective {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] {f : M →ₗ[R] N} (hf : Function.Injective f)
     (P : Submodule R M) : (P.map f).cardQuot = P.cardQuot * (LinearMap.range f).cardQuot := by
   rw [cardQuot, cardQuot, cardQuot, map_toAddSubgroup, LinearMap.range_toAddSubgroup]
   exact AddSubgroup.index_map_of_injective _ hf
 
-/-- **The index is invariant under linear equivalences**: the image of `P` under a linear
-equivalence `e : M ≃ N` has the same index in `N` as `P` has in `M`. -/
+/-- *The index is invariant under linear equivalences*: the image of {lean}`P` under a linear
+equivalence $`e : M \simeq N` has the same index in {lean}`N` as {lean}`P` has in {lean}`M`. -/
 @[simp]
 theorem cardQuot_map_equiv {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) (P : Submodule R M) :
     (P.map (e : M →ₗ[R] N)).cardQuot = P.cardQuot := by
   rw [cardQuot_map_of_injective e.injective, LinearEquiv.range, cardQuot_top, mul_one]
 
-/-- A linear equivalence `e` preserves the index of the cyclic submodule generated by `x`:
-`R ∙ e x` has the same index as `R ∙ x`. -/
+/-- A linear equivalence {lean}`e` preserves the index of the cyclic submodule generated by
+{lean}`x`: {lean}`R ∙ e x` has the same index as $`R \cdot x`. -/
 @[simp]
 theorem cardQuot_span_singleton_map_equiv {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) (x : M) :
@@ -216,8 +225,9 @@ theorem cardQuot_span_singleton_map_equiv {R M N : Type*} [Ring R] [AddCommGroup
   rw [← cardQuot_map_equiv e, map_span, Set.image_singleton, LinearEquiv.coe_toLinearMap]
 
 /-- Pulling a submodule back along a surjective semilinear map preserves its index. Adapted from
-`cardQuot_comap_of_surjective` in `src/New/Spanning/RemainingTerms/Discriminants.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
+{name}`cardQuot_comap_of_surjective` in
+[src/New/Spanning/RemainingTerms/Discriminants.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/RemainingTerms/Discriminants.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). -/
 theorem cardQuot_comap_of_surjective {R S M N : Type*} [Ring R] [Ring S] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module S N] {σ : R →+* S} {f : M →ₛₗ[σ] N}
     (hf : Function.Surjective f) (P : Submodule S N) : (P.comap f).cardQuot = P.cardQuot := by
@@ -229,8 +239,8 @@ theorem cardQuot_comap_of_surjective {R S M N : Type*} [Ring R] [Ring S] [AddCom
   rw [h_eq]
   exact P.toAddSubgroup.index_comap_of_surjective hf
 
-/-- A linear equivalence `M ≃ N` matches the submodules of `M` of index `n` with those of `N`,
-by taking images. -/
+/-- A linear equivalence $`M \simeq N` matches the submodules of {lean}`M` of index {lean}`n` with
+those of {lean}`N`, by taking images. -/
 noncomputable def subtypeCardQuotEquiv {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) (n : ℕ) :
     {P : Submodule R M // P.cardQuot = n} ≃ {P : Submodule R N // P.cardQuot = n} :=
@@ -262,8 +272,8 @@ theorem span_natCast_smul_top_le_of_cardQuot_dvd {R M : Type*} [CommRing R] [Add
   rw [Set.mem_singleton_iff.mp hr, Nat.cast_smul_eq_nsmul, hk, mul_nsmul]
   exact N.toAddSubgroup.nsmul_mem (N.toAddSubgroup.nsmul_index_mem x) k
 
-/-- Submodules of index `i` contain `(i) • ⊤`, so they correspond to the submodules of index
-`i` of `M ⧸ (i) • ⊤`. -/
+/-- Submodules of index {lean}`i` contain $`(i) \cdot \top`, so they correspond to the submodules of
+index {lean}`i` of $`M / (i) \cdot \top`. -/
 noncomputable def subtypeCardQuotQuotientEquiv {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (i : ℕ) :
     {N : Submodule R M // N.cardQuot = i} ≃
@@ -292,8 +302,8 @@ theorem coe_subtypeCardQuotQuotientEquiv_symm_apply {R M : Type*} [CommRing R] [
       N.val.comap (Ideal.span {(i : R)} • (⊤ : Submodule R M)).mkQ :=
   (rfl)
 
-/-- A finitely generated module has finitely many submodules of index `i` whenever the
-base ring modulo `i` is finite. -/
+/-- A finitely generated module has finitely many submodules of index {lean}`i` whenever the
+base ring modulo {lean}`i` is finite. -/
 theorem finite_submodule_cardQuot_eq {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Finite R M] (i : ℕ) [Finite (R ⧸ Ideal.span {(i : R)})] :
     Finite {N : Submodule R M // N.cardQuot = i} := by
@@ -312,9 +322,10 @@ theorem cardQuot_pi {R : Type*} [Ring R] {ι : Type*} [Fintype ι]
   -- Restricting scalars to `ℤ` preserves the underlying quotients and lets us use `quotientPi`.
   exact Nat.card_congr (Submodule.quotientPi (fun k ↦ (N k).restrictScalars ℤ)).toEquiv
 
-/-- Through a linear equivalence `e : M ≃ ∀ k, X k` with a finite product whose coordinate
-projections are scalar actions (`Submodule.piEquivOfScalarAction`), the submodules of index `i`
-correspond to the families of coordinate submodules whose indices multiply to `i`. -/
+/-- Through a linear equivalence {lean}`e : M ≃ ∀ k, X k` with a finite product whose coordinate
+projections are scalar actions ({name}`Submodule.piEquivOfScalarAction`), the submodules of index
+{lean}`i` correspond to the families of coordinate submodules whose indices multiply to {lean}`i`.
+-/
 noncomputable def subtypeCardQuotPiEquiv {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*} [∀ k, AddCommGroup (X k)]
     [∀ k, Module R (X k)] (e : M ≃ₗ[R] ∀ k, X k)
@@ -327,8 +338,8 @@ noncomputable def subtypeCardQuotPiEquiv {R M : Type*} [Ring R] [AddCommGroup M]
       change _ ↔ (((piEquivOfScalarAction X h).symm N).map e.symm.toLinearMap).cardQuot = i
       rw [piEquivOfScalarAction_symm_apply, cardQuot_map_equiv, cardQuot_pi]).symm
 
-/-- The family of coordinate submodules of a submodule `N`: the preimages under each coordinate
-inclusion of the transport of `N` along `e`. -/
+/-- The family of coordinate submodules of a submodule {lean}`N`: the preimages under each
+coordinate inclusion of the transport of {lean}`N` along {lean}`e`. -/
 @[simp]
 theorem coe_subtypeCardQuotPiEquiv_apply {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*} [∀ k, AddCommGroup (X k)]
@@ -339,7 +350,8 @@ theorem coe_subtypeCardQuotPiEquiv_apply {R M : Type*} [Ring R] [AddCommGroup M]
       (N.val.comap e.symm.toLinearMap).comap (LinearMap.single R X k) := by
   simp [subtypeCardQuotPiEquiv]
 
-/-- The inverse correspondence takes the product of the coordinate submodules back along `e`. -/
+/-- The inverse correspondence takes the product of the coordinate submodules back along {lean}`e`.
+-/
 @[simp]
 theorem coe_subtypeCardQuotPiEquiv_symm_apply {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*}
@@ -350,7 +362,7 @@ theorem coe_subtypeCardQuotPiEquiv_symm_apply {R M : Type*} [Ring R] [AddCommGro
       (Submodule.pi Set.univ N.val).map e.symm.toLinearMap := by
   simp [subtypeCardQuotPiEquiv]
 
-/-- A left ideal contains its index (which is `0` if the index is infinite). -/
+/-- A left ideal contains its index (which is $`0` if the index is infinite). -/
 theorem natCast_cardQuot_mem {R : Type*} [Ring R] (I : Submodule R R) : (I.cardQuot : R) ∈ I := by
   have h := I.toAddSubgroup.nsmul_index_mem 1
   rwa [nsmul_eq_mul, mul_one, ← cardQuot] at h
@@ -404,9 +416,9 @@ theorem absNorm_smul {G : Type*} [Group G] [MulSemiringAction G R] (g : G) (I : 
   exact absNorm_map_of_ringEquiv (MulSemiringAction.toRingAut G R g) I
 
 /-- The absolute norm of an ideal transported along an isomorphism from an arbitrary commutative
-ring `A` is the cardinality of the quotient of `A` by the original ideal. Use this to compute the
-norm of an ideal in coordinates where the absolute norm itself is not available, for instance in a
-concrete model of a ring of integers that is not known to be a Dedekind domain. -/
+ring {lean}`A` is the cardinality of the quotient of {lean}`A` by the original ideal. Use this to
+compute the norm of an ideal in coordinates where the absolute norm itself is not available, for
+instance in a concrete model of a ring of integers that is not known to be a Dedekind domain. -/
 theorem absNorm_map_of_ringEquiv_eq_natCard {A : Type*} [CommRing A] [Infinite R']
     {F : Type*} [EquivLike F A R'] [RingEquivClass F A R'] (e : F) (I : Ideal A) :
     absNorm (I.map (e : A →+* R')) = Nat.card (A ⧸ I) := by
@@ -422,14 +434,15 @@ theorem absNorm_ne_zero_of_mem_factors (I : Ideal R) {P : Ideal R} [Finite (R �
     exact Submodule.cardQuot_ne_zero I
   exact ne_zero_of_dvd_ne_zero hI (map_dvd absNorm (dvd_of_mem_factors hP))
 
-/-- In a Dedekind domain with finite quotients, the absolute norm of a nonzero ideal stays
-nonzero when cast into any `AddMonoidWithOne` of characteristic zero, such as `ℝ` or `ℂ`. -/
+/-- In a Dedekind domain with finite quotients, the absolute norm of a nonzero ideal stays nonzero
+when cast into any {name}`AddMonoidWithOne` of characteristic zero, such as $`\mathbb{R}` or
+$`\mathbb{C}`. -/
 theorem natCast_absNorm_ne_zero [Ring.HasFiniteQuotients R] {α : Type*} [AddMonoidWithOne α]
     [CharZero α] {I : Ideal R} (hI : I ≠ ⊥) : (absNorm I : α) ≠ 0 :=
   Nat.cast_ne_zero.mpr (absNorm_eq_zero_iff.not.mpr hI)
 
-/-- A natural number prime to the absolute norm of a proper ideal `I` does not lie in `I`, since
-`I` contains its norm (`Ideal.absNorm_mem`). -/
+/-- A natural number prime to the absolute norm of a proper ideal {lean}`I` does not lie in
+{lean}`I`, since {lean}`I` contains its norm ({name}`Ideal.absNorm_mem`). -/
 theorem natCast_notMem_of_coprime_absNorm {I : Ideal R} (hI : I ≠ ⊤) {a : ℕ}
     (ha : a.Coprime (absNorm I)) : (a : R) ∉ I := fun h ↦ hI <| by
   obtain ⟨u, v, huv⟩ := (Nat.isCoprime_iff_coprime.mpr ha).map (Int.castRingHom R)
@@ -437,7 +450,7 @@ theorem natCast_notMem_of_coprime_absNorm {I : Ideal R} (hI : I ≠ ⊤) {a : �
   simpa using I.add_mem (I.mul_mem_left u h) (I.mul_mem_left v (absNorm_mem I))
 
 open _root_.IsDedekindDomain in
-/-- **Prime-factorization formula for the absolute norm of a nonzero ideal.** -/
+/-- *Prime-factorization formula for the absolute norm of a nonzero ideal.* -/
 theorem finprod_pow_count_eq_absNorm {J : Ideal R} (hJ : J ≠ ⊥) :
     (∏ᶠ v : HeightOneSpectrum R,
         Nat.card (R ⧸ v.asIdeal) ^ (Associates.mk v.asIdeal).count (Associates.mk J).factors) =
@@ -452,9 +465,10 @@ theorem finprod_pow_count_eq_absNorm {J : Ideal R} (hJ : J ≠ ⊥) :
     Submodule.cardQuot_apply, Ideal.count_associates_factors_eq_multiplicity]
 
 open _root_.IsDedekindDomain in
-/-- For a nonzero ideal `J` of a Dedekind domain, the family `v ↦ f v ^ count v J` in any monoid has
-finite multiplicative support, since only finitely many `v` divide `J`. This is the support
-condition for `finprod_pow_count_eq_absNorm` and its images under monoid homomorphisms. -/
+/-- For a nonzero ideal {lean}`J` of a Dedekind domain, the family
+$`v \mapsto f(v)^{\operatorname{count}(v, J)}` in any monoid has finite multiplicative support,
+since only finitely many $`v` divide {lean}`J`. This is the support condition for
+{name}`finprod_pow_count_eq_absNorm` and its images under monoid homomorphisms. -/
 theorem hasFiniteMulSupport_pow_count {M : Type*} [Monoid M] (f : HeightOneSpectrum R → M)
     {J : Ideal R} (_hJ : J ≠ ⊥) :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum R ↦
@@ -470,8 +484,8 @@ namespace Ideal
 variable {S : Type*} [CommRing S] [IsDedekindDomain S] [Infinite S] [Module.Finite ℤ S]
 
 open _root_.IsDedekindDomain UniqueFactorizationMonoid in
-/-- In a Dedekind domain `S` that is infinite and finite over `ℤ`, a prime factor `P` of an ideal
-`I` lies over a prime factor `p` of the absolute norm of `I`. -/
+/-- In a Dedekind domain {lean}`S` that is infinite and finite over $`\mathbb{Z}`, a prime factor
+{lean}`P` of an ideal {lean}`I` lies over a prime factor $`p` of the absolute norm of {lean}`I`. -/
 theorem exists_mem_primesOverFinset_of_mem_normalizedFactors {I P : Ideal S}
     (hP : P ∈ normalizedFactors I) :
     ∃ p, ∃ _ : p ∈ (absNorm I).primeFactors, P ∈ primesOverFinset (span {(p : ℤ)}) S := by
@@ -495,9 +509,9 @@ theorem exists_mem_primesOverFinset_of_mem_normalizedFactors {I P : Ideal S}
       (liesOver_span_iff hPprime.ne_top (Nat.prime_iff_prime_int.mp hp)).2 (by simpa using hpP)⟩⟩
 
 open _root_.IsDedekindDomain UniqueFactorizationMonoid in
-/-- In a Dedekind domain `S` that is infinite and finite over `ℤ`, a prime `P` over a rational
-prime `p` occurs in an ideal `I` with multiplicity at most the exponent of `p` in the absolute norm
-of `I`. For `I = ⊥` both sides are `0`. -/
+/-- In a Dedekind domain {lean}`S` that is infinite and finite over $`\mathbb{Z}`, a prime {lean}`P`
+over a rational prime {lean}`p` occurs in an ideal {lean}`I` with multiplicity at most the exponent
+of {lean}`p` in the absolute norm of {lean}`I`. For $`I = \bot` both sides are $`0`. -/
 theorem _root_.Nat.Prime.count_normalizedFactors_le_factorization [DecidableEq (Ideal S)]
     {I P : Ideal S} {p : ℕ} (hp : p.Prime) (hP : P ∈ primesOverFinset (span {(p : ℤ)}) S) :
     (normalizedFactors I).count P ≤ (absNorm I).factorization p := by
@@ -525,9 +539,9 @@ theorem _root_.Nat.Prime.count_normalizedFactors_le_factorization [DecidableEq (
     ((hp.pow_dvd_iff_le_factorization hn).1 hnorm)
 
 open _root_.IsDedekindDomain UniqueFactorizationMonoid in
-/-- In a Dedekind domain `S` that is infinite and finite over `ℤ`, if the absolute norm of an ideal
-`I` divides a power `p ^ a` of a rational prime `p`, then every prime factor `Q` of `I` lies over
-`p`. -/
+/-- In a Dedekind domain {lean}`S` that is infinite and finite over $`\mathbb{Z}`, if the absolute
+norm of an ideal {lean}`I` divides a power $`p^a` of a rational prime {lean}`p`, then every prime
+factor {lean}`Q` of {lean}`I` lies over {lean}`p`. -/
 theorem mem_primesOverFinset_of_mem_normalizedFactors_of_absNorm_dvd_pow {p a : ℕ}
     (hp : p.Prime) {I Q : Ideal S} (hI : absNorm I ∣ p ^ a) (hQ : Q ∈ normalizedFactors I) :
     Q ∈ primesOverFinset (span {(p : ℤ)}) S := by
@@ -539,9 +553,10 @@ theorem mem_primesOverFinset_of_mem_normalizedFactors_of_absNorm_dvd_pow {p a : 
   rwa [← hqp]
 
 open _root_.IsDedekindDomain UniqueFactorizationMonoid in
-/-- In a Dedekind domain `S` that is infinite and finite over `ℤ`, if an ideal `I` has prime-power
-absolute norm `p ^ a` for a rational prime `p`, then the residue-degree-weighted multiplicity sum
-over the primes of `S` above `p` equals `a`: `∑_{P ∣ p} f(P) · v_P(I) = a`. -/
+/-- In a Dedekind domain {lean}`S` that is infinite and finite over $`\mathbb{Z}`, if an ideal
+{lean}`I` has prime-power absolute norm $`p^a` for a rational prime {lean}`p`, then the
+residue-degree-weighted multiplicity sum over the primes of {lean}`S` above {lean}`p` equals
+{lean}`a`: $`\sum_{P \mid p} f(P) \cdot v_P(I) = a`. -/
 theorem sum_primesOverFinset_inertiaDeg_mul_count_normalizedFactors_eq {p a : ℕ}
     (hp : p.Prime) {I : Ideal S} (hI : absNorm I = p ^ a) :
     ∑ P ∈ primesOverFinset (span {(p : ℤ)}) S,
@@ -586,21 +601,21 @@ theorem ne_bot_of_prime_absNorm (hv : (absNorm v).Prime) : v ≠ ⊥ := by
 theorem isMaximal_of_prime_absNorm (hv : (absNorm v).Prime) : v.IsMaximal :=
   (isPrime_of_irreducible_absNorm hv).isMaximal (ne_bot_of_prime_absNorm hv)
 
-/-- An ideal of prime absolute norm `p` lies over the rational prime `p`. -/
+/-- An ideal of prime absolute norm $`p` lies over the rational prime $`p`. -/
 theorem liesOver_span_absNorm_of_prime (hv : (absNorm v).Prime) :
     v.LiesOver (span {(absNorm v : ℤ)}) :=
   ⟨span_singleton_absNorm hv⟩
 
-/-- In a Dedekind domain that is infinite and finite over `ℤ`, an ideal of prime absolute norm `p`
-has residue degree one over `ℤ`: its residue field is `𝔽_p`. -/
+/-- In a Dedekind domain that is infinite and finite over $`\mathbb{Z}`, an ideal of prime absolute
+norm $`p` has residue degree one over $`\mathbb{Z}`: its residue field is $`\mathbb{F}_p`. -/
 theorem inertiaDeg_int_eq_one_of_prime_absNorm [Infinite S] [Module.Finite ℤ S]
     (hv : (absNorm v).Prime) : v.inertiaDeg ℤ = 1 := by
   have := liesOver_span_absNorm_of_prime hv
   have := isMaximal_of_prime_absNorm hv
   exact Nat.pow_right_injective hv.two_le ((pow_inertiaDeg (absNorm v) v).trans (pow_one _).symm)
 
-/-- Modulo an ideal `v` of prime absolute norm, every element is congruent to an integer multiple
-of any given `a ∉ v`. -/
+/-- Modulo an ideal {lean}`v` of prime absolute norm, every element is congruent to an integer
+multiple of any given $`a \notin v`. -/
 theorem exists_sub_intCast_mul_mem_of_prime_absNorm (hv : (absNorm v).Prime) {a : S} (ha : a ∉ v)
     (y : S) : ∃ c : ℤ, y - c * a ∈ v := by
   have : Fact (absNorm v).Prime := ⟨hv⟩
@@ -614,9 +629,13 @@ theorem exists_sub_intCast_mul_mem_of_prime_absNorm (hv : (absNorm v).Prime) {a 
 end Ideal
 
 open IsDedekindDomain in
-/-- If the product of the prime norms is coprime to `M`, none of the primes contain the image of
-`M` in the Dedekind domain. This generalizes the separation argument in
-`New.Data.normQ_mem_and_notMem_of_mem_Q` of lsernau/grh-lean (revision `72fead1`). -/
+/-- If the product of the prime norms is coprime to {lean}`M`, none of the primes contain the image
+of {lean}`M` in the Dedekind domain. This generalizes the separation argument in
+[`New.Data.normQ_mem_and_notMem_of_mem_Q`][Rows-74] of lsernau/grh-lean (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[Rows-74]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean#L74
+-/
 theorem Finset.disjoint_setOf_natCast_mem_of_coprime_prod_absNorm {R : Type*} [CommRing R]
     [IsDedekindDomain R] (Q : Finset (HeightOneSpectrum R)) {M : ℕ}
     (hM : (∏ w ∈ Q, w.asIdeal.absNorm).Coprime M) :
@@ -628,8 +647,8 @@ theorem Finset.disjoint_setOf_natCast_mem_of_coprime_prod_absNorm {R : Type*} [C
 namespace IsDedekindDomain.HeightOneSpectrum
 
 /-- The absolute norm of a height-one prime of a Dedekind domain with finite quotients stays
-nonzero when cast into any `AddMonoidWithOne` of characteristic zero. This is
-`Ideal.natCast_absNorm_ne_zero` for `P.asIdeal`, stated for use with dot notation. -/
+nonzero when cast into any {name}`AddMonoidWithOne` of characteristic zero. This is
+{name}`Ideal.natCast_absNorm_ne_zero` for {lean}`P.asIdeal`, stated for use with dot notation. -/
 theorem natCast_absNorm_ne_zero {R : Type*} [CommRing R] [IsDedekindDomain R]
     [Ring.HasFiniteQuotients R] {α : Type*} [AddMonoidWithOne α] [CharZero α]
     (P : HeightOneSpectrum R) : (Ideal.absNorm P.asIdeal : α) ≠ 0 :=
@@ -639,12 +658,12 @@ end IsDedekindDomain.HeightOneSpectrum
 
 namespace Int
 
-/-- The absolute norm of the ideal of `ℤ` generated by `n` is `|n|`. -/
+/-- The absolute norm of the ideal of $`\mathbb{Z}` generated by {lean}`n` is $`|n|`. -/
 theorem absNorm_span_singleton (n : ℤ) : Ideal.absNorm (Ideal.span {n}) = n.natAbs := by
   rw [Ideal.absNorm_span_singleton, Algebra.norm_self, MonoidHom.id_apply]
 
-/-- An ideal of `ℤ` dividing the ideal generated by a nonzero `n` has absolute norm at most
-`|n|`. -/
+/-- An ideal of $`\mathbb{Z}` dividing the ideal generated by a nonzero {lean}`n` has absolute norm
+at most $`|n|`. -/
 theorem absNorm_le_natAbs_of_dvd_span_singleton {I : Ideal ℤ} {n : ℤ} (hn : n ≠ 0)
     (h : I ∣ Ideal.span {n}) : Ideal.absNorm I ≤ n.natAbs := by
   rw [← absNorm_span_singleton]
@@ -683,9 +702,10 @@ theorem Ideal.absNorm_coprime_of_isCoprime_span_natCast [IsDedekindDomain S]
     exact sup_le hIle hnle
   exact hPmax.ne_top (top_unique htop)
 
-/-- **Congruent elements with norms of nonnegative product generate ideals of congruent norms.**
-If `a ≡ b` modulo the ideal `(m)` of a Dedekind domain `S` that is free of finite rank over `ℤ`,
-and `N(a) N(b) ≥ 0`, then the absolute norms of `(a)` and `(b)` are congruent modulo `m`. -/
+/-- *Congruent elements with norms of nonnegative product generate ideals of congruent norms.* If
+$`a \equiv b` modulo the ideal $`(m)` of a Dedekind domain {lean}`S` that is free of finite rank
+over $`\mathbb{Z}`, and $`N(a) N(b) \ge 0`, then the absolute norms of $`(a)` and $`(b)` are
+congruent modulo {lean}`m`. -/
 theorem Ideal.natCast_absNorm_span_singleton_eq_of_sub_mem [IsDedekindDomain S]
     {m : ℕ}
     {a b : S} (hab : 0 ≤ Algebra.norm ℤ a * Algebra.norm ℤ b)
@@ -701,9 +721,10 @@ namespace Submodule
 variable {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
   [Module.IsTorsionFree R M]
 
-/-- **The index of the multiples of `a • s`** in a torsion-free module is the index of `(a)` in `R`
-times the index of the multiples of `s`, for `s ≠ 0`: the multiples of `s` form a copy of `R` in
-which those of `a • s` are the ideal `(a)`. Both sides are `0` when an index is infinite. -/
+/-- *The index of the multiples of $`a \cdot s`* in a torsion-free module is the index of $`(a)` in
+{lean}`R` times the index of the multiples of {lean}`s`, for $`s \ne 0`: the multiples of {lean}`s`
+form a copy of {lean}`R` in which those of $`a \cdot s` are the ideal $`(a)`. Both sides are $`0`
+when an index is infinite. -/
 theorem cardQuot_span_singleton_smul (a : R) {s : M} (hs : s ≠ 0) :
     (span R {a • s}).cardQuot = (Ideal.span {a}).cardQuot * (span R {s}).cardQuot := by
   let f := LinearMap.toSpanSingleton R M s
@@ -749,23 +770,25 @@ variable (R : Type*) [CommRing R] [IsDedekindDomain R] [Ring.HasFiniteQuotients 
 
 open scoped nonZeroDivisors
 
-/-- The fibre of nonzero ideals of absolute norm `i` is finite. -/
+/-- The fibre of nonzero ideals of absolute norm {lean}`i` is finite. -/
 theorem finite_absNormFiber (i : ℕ) : {J : (Ideal R)⁰ | absNorm (J : Ideal R) = i}.Finite :=
   (Ring.HasFiniteQuotients.finite_absNorm_eq (S := R) i).preimage Subtype.val_injective.injOn
 
-/-- The finite set of nonzero ideals of absolute norm `i` in a Dedekind domain with finite
+/-- The finite set of nonzero ideals of absolute norm {lean}`i` in a Dedekind domain with finite
 quotients. -/
 noncomputable def absNormFiber (i : ℕ) : Finset (Ideal R)⁰ :=
   (finite_absNormFiber R i).toFinset
 
 variable {R} in
-/-- A nonzero ideal belongs to the fibre at `i` exactly when its absolute norm is `i`. -/
+/-- A nonzero ideal belongs to the fibre at {lean}`i` exactly when its absolute norm is {lean}`i`.
+-/
 @[simp]
 theorem mem_absNormFiber {i : ℕ} {J : (Ideal R)⁰} :
     J ∈ absNormFiber R i ↔ absNorm (J : Ideal R) = i := by
   simp [absNormFiber]
 
-/-- The absolute-norm fibre, viewed as a set, is the preimage of `{i}` under the absolute norm. -/
+/-- The absolute-norm fibre, viewed as a set, is the preimage of {lean}`({i} : Set ℕ)` under the
+absolute norm. -/
 theorem coe_absNormFiber (i : ℕ) :
     (absNormFiber R i : Set (Ideal R)⁰) = (fun J : (Ideal R)⁰ ↦ absNorm (J : Ideal R)) ⁻¹' {i} := by
   ext J

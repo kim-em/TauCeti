@@ -9,37 +9,42 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.MvPowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generators of the unit ideal of `A⟨X⟩` that are not units
+# Generators of the unit ideal of $`A\langle X\rangle` that are not units
 
 In a Tate ring an ideal is open exactly when it is the unit ideal
-(`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`). So a finite set `T` generates an open ideal, as
-in the definition of the rational subsets `R(T/s)`, exactly when it generates the unit ideal.
-This does not make any element of `T` a unit. In the ring `A⟨X₁, …, Xₖ⟩` of restricted power
-series over a nonzero Hausdorff ring `A` the two elements `Xᵢ` and `1 - Xᵢ` sum to `1`, but
-neither is a unit. When `A` is a Tate ring so is `A⟨X₁, …, Xₖ⟩`
-(`TauCeti.Huber.isTateRing_weightedRestrictedSubring`), which gives the counterexample. Over a
-complete nonarchimedean field `K`, with `T = {X, 1 - X}`, the two rational subsets `R(T/X)` and
-`R(T/(1 - X))` of the closed unit disc `Spa(K⟨X⟩, K⟨X⟩°)` cover it (Wedhorn, Corollary 7.53),
-although neither denominator is a unit.
+({name (scope := "TauCeti.RingTheory.Huber.OpenIdeal")}`TauCeti.Huber.IsTateRing.isOpen_iff_eq_top`).
+So a finite set $`T` generates an open ideal, as in the definition of the rational subsets
+$`R(T/s)`, exactly when it generates the unit ideal. This does not make any element of $`T` a unit.
+In the ring $`A\langle X_1, \ldots, X_k\rangle` of restricted power series over a nonzero Hausdorff
+ring $`A` the two elements $`X_i` and $`1 - X_i` sum to $`1`, but neither is a unit. When $`A` is a
+Tate ring so is $`A\langle X_1, \ldots, X_k\rangle`
+({name}`TauCeti.Huber.isTateRing_weightedRestrictedSubring`), which gives the counterexample. Over a
+complete nonarchimedean field $`K`, with $`T = \{X, 1 - X\}`, the two rational subsets $`R(T/X)` and
+$`R(T/(1 - X))` of the closed unit disc
+$`\operatorname{Spa}(K\langle X\rangle, K\langle X\rangle^\circ)` cover it (Wedhorn, Corollary
+7.53), although neither denominator is a unit.
 
-The variable `Xᵢ` has constant coefficient `0`, so it is not a unit for any weights. The inverse
-of `1 - Xᵢ` in the ring of all power series is the geometric series `∑ₙ Xᵢⁿ`, whose coefficients
-are all `1` and so do not tend to `0`; this is why `A` is assumed Hausdorff, and why the unit
-weight is used.
+The variable $`X_i` has constant coefficient $`0`, so it is not a unit for any weights. The inverse
+of $`1 - X_i` in the ring of all power series is the geometric series $`\sum_n X_i^n`, whose
+coefficients are all $`1` and so do not tend to $`0`; this is why $`A` is assumed Hausdorff, and why
+the unit weight is used.
 
 ## Main results
 
-* `TauCeti.Huber.not_isUnit_weightedX`: `Xᵢ` is not a unit of `A⟨X⟩_T`.
-* `TauCeti.Huber.not_isUnit_one_sub_weightedX`: `1 - Xᵢ` is not a unit of `A⟨X⟩` when `A` is
-  nonzero and Hausdorff.
-* `TauCeti.Huber.span_weightedX_one_sub_weightedX_eq_top`: `Xᵢ` and `1 - Xᵢ` generate the unit
-  ideal.
+* {forward}`TauCeti.Huber.not_isUnit_weightedX`: $`X_i` is not a unit of $`A\langle X\rangle_T`.
+* {forward}`TauCeti.Huber.not_isUnit_one_sub_weightedX`: $`1 - X_i` is not a unit of
+  $`A\langle X\rangle` when $`A` is nonzero and Hausdorff.
+* {forward}`TauCeti.Huber.span_weightedX_one_sub_weightedX_eq_top`: $`X_i` and $`1 - X_i` generate
+  the unit ideal.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Remark 7.30, for rational subsets of Tate rings.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Remark 7.30, for rational subsets of Tate rings.
 -/
 
 public section
@@ -48,14 +53,15 @@ namespace TauCeti.Huber
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] {k : ℕ}
 
-/-- **The variable `Xᵢ` is not a unit** of the ring `A⟨X⟩_T` of weighted restricted power series
-over a nonzero ring: its constant coefficient is `0`. -/
+/-- *The variable $`X_i` is not a unit* of the ring $`A\langle X\rangle_T` of weighted restricted
+power series over a nonzero ring: its constant coefficient is $`0`. -/
 theorem not_isUnit_weightedX [Nontrivial A] {T : Fin k → Set A} {hT : IsWeightFamily T}
     (i : Fin k) : ¬IsUnit (weightedX T hT i) := fun h ↦ by
   simpa using MvPowerSeries.isUnit_constantCoeff _ (h.map (weightedRestrictedSubring T hT).subtype)
 
-/-- **`1 - Xᵢ` is not a unit of `A⟨X⟩`** over a nonzero Hausdorff ring `A`: its inverse among all
-power series is the geometric series `∑ₙ Xᵢⁿ`, whose coefficients do not tend to `0`. -/
+/-- *$`1 - X_i` is not a unit of $`A\langle X\rangle`* over a nonzero Hausdorff ring {lean}`A`: its
+inverse among all power series is the geometric series $`\sum_n X_i^n`, whose coefficients do not
+tend to $`0`. -/
 theorem not_isUnit_one_sub_weightedX [T0Space A] [Nontrivial A] (i : Fin k) :
     ¬IsUnit (1 - weightedX (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight i) := by
   rintro ⟨u, hu⟩
@@ -74,7 +80,7 @@ theorem not_isUnit_one_sub_weightedX [T0Space A] [Nontrivial A] (i : Fin k) :
   simp only [Function.comp_def, hcoeff, one_pow] at hlim
   exact one_ne_zero (tendsto_const_nhds_iff.mp hlim)
 
-/-- **`Xᵢ` and `1 - Xᵢ` generate the unit ideal** of `A⟨X⟩_T`: they sum to `1`. -/
+/-- *$`X_i` and $`1 - X_i` generate the unit ideal* of $`A\langle X\rangle_T`: they sum to $`1`. -/
 theorem span_weightedX_one_sub_weightedX_eq_top {T : Fin k → Set A} {hT : IsWeightFamily T}
     (i : Fin k) : Ideal.span {weightedX T hT i, 1 - weightedX T hT i} = ⊤ :=
   Ideal.eq_top_of_isUnit_mem _

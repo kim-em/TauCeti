@@ -6,48 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Idempotents.Corner.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms to the base field at a primitive idempotent
 
-Let `A` be a commutative Artinian `k`-algebra over a field `k` and `e` a primitive idempotent of
-`A`. There is at most one `k`-algebra homomorphism `φ : A → k` with `φ(e) = 1`
-(`TauCeti.IsPrimitiveIdempotent.algHom_ext`): if two differed at `x`, a rescaling `w` of
-`x - φ(x)` would have `φ(w) = 0` and `ψ(w) = 1`, but the corner `eA` is a local ring, so one of
-`w e` and `(1 - w) e` is invertible there (`TauCeti.IsPrimitiveIdempotent.exists_mul_mul_eq_or`),
-and both homomorphisms send `e` to `1`.
+Let $`A` be a commutative Artinian $`k`-algebra over a field $`k` and $`e` a primitive idempotent of
+$`A`. There is at most one $`k`-algebra homomorphism $`\varphi : A \to k` with $`\varphi(e) = 1`
+({forward}`TauCeti.IsPrimitiveIdempotent.algHom_ext`): if two differed at $`x`, a rescaling $`w` of
+$`x - \varphi(x)` would have $`\varphi(w) = 0` and $`\psi(w) = 1`, but the corner $`eA` is a local
+ring, so one of $`w e` and $`(1 - w) e` is invertible there
+({name}`TauCeti.IsPrimitiveIdempotent.exists_mul_mul_eq_or`), and both homomorphisms send $`e` to
+$`1`.
 
-Over an algebraically closed field such a homomorphism exists when `A` is of finite type, by the
-weak Nullstellensatz (`IsIdempotentElem.exists_algHom_apply_eq_one`, in
-`TauCeti.RingTheory.FiniteType.PointSeparation`).
+Over an algebraically closed field such a homomorphism exists when $`A` is of finite type, by the
+weak Nullstellensatz
+({name (scope := "TauCeti.RingTheory.FiniteType.PointSeparation")}`IsIdempotentElem.exists_algHom_apply_eq_one`,
+in {module -checked}`TauCeti.RingTheory.FiniteType.PointSeparation`).
 
-Such a homomorphism `φ` describes the local ring `eA` completely: its maximal ideal, the elements
-`x e` with `φ(x) = 0`, consists of nilpotent elements
-(`TauCeti.IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero`), so `eA = k e + (nilpotents)`.
-This survives any ring homomorphism `F : A → A'` compatible with a field homomorphism `k → k'`
-whose image spans `A'` over `k'`: every element of `F(e) A'` is then `c F(e) + m` with `m`
-nilpotent, and an idempotent of this form is `0` or `F(e)`
-(`IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add`), so `F(e)` stays primitive provided
-`F(e) ≠ 0`.
+Such a homomorphism $`\varphi` describes the local ring $`eA` completely: its maximal ideal, the
+elements $`x e` with $`\varphi(x) = 0`, consists of nilpotent elements
+({forward}`TauCeti.IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero`), so
+$`eA = k e + (\text{nilpotents})`. This survives any ring homomorphism $`F : A \to A'` compatible
+with a field homomorphism $`k \to k'` whose image spans $`A'` over $`k'`: every element of
+$`F(e) A'` is then $`c F(e) + m` with $`m` nilpotent, and an idempotent of this form is $`0` or
+$`F(e)` ({forward}`IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add`), so $`F(e)` stays
+primitive provided $`F(e) \ne 0`.
 
 ## Main results
 
-* `TauCeti.IsPrimitiveIdempotent.algHom_ext`: two `k`-algebra homomorphisms `A → k` taking the
-  value `1` at a primitive idempotent of the Artinian ring `A` are equal.
-* `TauCeti.IsPrimitiveIdempotent.exists_mul_mul_eq_of_apply_ne_zero`: if `φ(e) = 1` and
-  `φ(w) ≠ 0`, then `w e` is invertible in the corner `eA`.
-* `TauCeti.IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero`: for a primitive idempotent
-  `e` of a commutative Artinian `k`-algebra and a `k`-algebra homomorphism `φ` with `φ(e) = 1`,
-  `x e` is nilpotent whenever `φ(x) = 0`.
-* `IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add`: an idempotent `c β + m`, with `β`
-  idempotent and `m` nilpotent with `m β = m`, is `0` or `β`.
-* `TauCeti.IsPrimitiveIdempotent.map_of_span_eq_top`: such an `e` stays
-  primitive under a ring homomorphism `F`, compatible with a field homomorphism `k → k'`, whose
-  image spans the target over `k'`, provided `F e ≠ 0`.
+* {forward}`TauCeti.IsPrimitiveIdempotent.algHom_ext`: two $`k`-algebra homomorphisms $`A \to k`
+  taking the value $`1` at a primitive idempotent of the Artinian ring $`A` are equal.
+* {forward}`TauCeti.IsPrimitiveIdempotent.exists_mul_mul_eq_of_apply_ne_zero`: if $`\varphi(e) = 1`
+  and $`\varphi(w) \ne 0`, then $`w e` is invertible in the corner $`eA`.
+* {forward}`TauCeti.IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero`: for a primitive
+  idempotent $`e` of a commutative Artinian $`k`-algebra and a $`k`-algebra homomorphism $`\varphi`
+  with $`\varphi(e) = 1`, $`x e` is nilpotent whenever $`\varphi(x) = 0`.
+* {forward}`IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add`: an idempotent $`c \beta + m`,
+  with $`\beta` idempotent and $`m` nilpotent with $`m \beta = m`, is $`0` or $`\beta`.
+* {forward}`TauCeti.IsPrimitiveIdempotent.map_of_span_eq_top`: such an $`e` stays
+  primitive under a ring homomorphism $`F`, compatible with a field homomorphism $`k \to k'`, whose
+  image spans the target over $`k'`, provided $`F e \ne 0`.
 
 ## References
 
-* A. Martínez, *Modular representation theory of finite groups*, pp. 9–10, for `A` the centre of
+* A. Martínez, _Modular representation theory of finite groups_, pp. 9–10, for $`A` the centre of
   a group algebra.
 -/
 
@@ -57,9 +62,9 @@ variable {k A : Type*} [Field k] [CommRing A] [Algebra k A] {e : A}
 
 namespace TauCeti
 
-/-- **Uniqueness of a character at a primitive idempotent.** Two `k`-algebra homomorphisms
-`A → k` taking the value `1` at a primitive idempotent `e` of a commutative Artinian `k`-algebra
-`A` are equal. -/
+/-- *Uniqueness of a character at a primitive idempotent.* Two {lean}`k`-algebra homomorphisms
+$`A \to k` taking the value $`1` at a primitive idempotent {lean}`e` of a commutative Artinian
+{lean}`k`-algebra {lean}`A` are equal. -/
 theorem IsPrimitiveIdempotent.algHom_ext [IsArtinianRing A] (he : IsPrimitiveIdempotent e)
     {φ ψ : A →ₐ[k] k} (hφ : φ e = 1) (hψ : ψ e = 1) : φ = ψ := by
   ext x
@@ -77,10 +82,11 @@ theorem IsPrimitiveIdempotent.algHom_ext [IsArtinianRing A] (he : IsPrimitiveIde
     rw [map_mul, map_mul, map_sub, map_one, hψw, hψ] at this
     simp at this
 
-/-- **Elements with nonzero character value are invertible at a primitive idempotent.** Let `e` be
-a primitive idempotent of a commutative Artinian `k`-algebra `A` and `φ : A → k` a `k`-algebra
-homomorphism with `φ(e) = 1`. If `φ(w) ≠ 0`, then `w e` is invertible in the local ring `eA`:
-there is a `z` with `w z e = e`. -/
+/-- *Elements with nonzero character value are invertible at a primitive idempotent.* Let {lean}`e`
+be a primitive idempotent of a commutative Artinian {lean}`k`-algebra {lean}`A` and
+$`\varphi : A \to k` a {lean}`k`-algebra homomorphism with $`\varphi(e) = 1`. If
+$`\varphi(w) \ne 0`, then $`w e` is invertible in the local ring $`eA`: there is a $`z` with
+$`w z e = e`. -/
 theorem IsPrimitiveIdempotent.exists_mul_mul_eq_of_apply_ne_zero [IsArtinianRing A]
     (he : IsPrimitiveIdempotent e) {φ : A →ₐ[k] k} (hφ : φ e = 1) {w : A} (hw : φ w ≠ 0) :
     ∃ z, w * z * e = e := by
@@ -93,9 +99,9 @@ theorem IsPrimitiveIdempotent.exists_mul_mul_eq_of_apply_ne_zero [IsArtinianRing
     rw [map_mul, map_mul, map_sub, map_one, hw', hφ] at this
     simp at this
 
-/-- **The maximal ideal of a local corner is nil.** Let `e` be a primitive idempotent of a
-commutative Artinian `k`-algebra `A` and `φ : A → k` a `k`-algebra homomorphism with `φ(e) = 1`.
-If `φ(x) = 0`, then `x e` is nilpotent. -/
+/-- *The maximal ideal of a local corner is nil.* Let {lean}`e` be a primitive idempotent of a
+commutative Artinian {lean}`k`-algebra {lean}`A` and $`\varphi : A \to k` a {lean}`k`-algebra
+homomorphism with $`\varphi(e) = 1`. If $`\varphi(x) = 0`, then $`x e` is nilpotent. -/
 theorem IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero [IsArtinianRing A]
     (he : IsPrimitiveIdempotent e) {φ : A →ₐ[k] k} (hφ : φ e = 1) {x : A} (hx : φ x = 0) :
     IsNilpotent (x * e) := by
@@ -112,9 +118,9 @@ theorem IsPrimitiveIdempotent.isNilpotent_mul_of_apply_eq_zero [IsArtinianRing A
   refine ⟨n + 1, ?_⟩
   rw [mul_pow, he.isIdempotentElem.pow_succ_eq, pow_succ', mul_assoc, hxn, mul_zero]
 
-/-- **Idempotents of a corner with nilpotent radical.** In a commutative `K`-algebra `A`, let `β`
-be an idempotent and `e` an idempotent of the form `e = c β + m` with `c ∈ K`, `m`
-nilpotent and `m β = m`. Then `e` is `0` or `β`. -/
+/-- *Idempotents of a corner with nilpotent radical.* In a commutative {lean}`K`-algebra {lean}`A`,
+let {lean}`β` be an idempotent and {lean}`e` an idempotent of the form $`e = c \beta + m` with
+$`c \in K`, {lean}`m` nilpotent and $`m \beta = m`. Then {lean}`e` is $`0` or {lean}`β`. -/
 theorem _root_.IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add {K : Type*} [Field K]
     [Algebra K A] {β e m : A} (hβ : IsIdempotentElem β) (he : IsIdempotentElem e)
     {c : K} (hm : IsNilpotent m) (hmβ : m * β = m) (he' : e = algebraMap K A c * β + m) :
@@ -152,11 +158,11 @@ theorem _root_.IsIdempotentElem.eq_zero_or_eq_of_eq_algebraMap_mul_add {K : Type
     refine eq_of_isNilpotent_sub_of_isIdempotentElem_of_commute he hβ ?_ (Commute.all _ _)
     rwa [he', sub_eq_zero.1 h1, map_one, one_mul, add_sub_cancel_left]
 
-/-- **Primitivity survives a map whose image spans.** Let `e` be a primitive idempotent of a
-commutative Artinian `k`-algebra `A` with a `k`-algebra homomorphism `φ : A → k`, `φ(e) = 1`, and
-`F : A → A'` a ring homomorphism to a commutative `k'`-algebra, compatible with a field
-homomorphism `f : k → k'`, whose image spans `A'` over `k'`. If `F e ≠ 0`, then `F e` is
-primitive. -/
+/-- *Primitivity survives a map whose image spans.* Let {lean}`e` be a primitive idempotent of a
+commutative Artinian {lean}`k`-algebra {lean}`A` with a {lean}`k`-algebra homomorphism
+$`\varphi : A \to k`, $`\varphi(e) = 1`, and $`F : A \to A'` a ring homomorphism to a commutative
+{lean}`k'`-algebra, compatible with a field homomorphism $`f : k \to k'`, whose image spans
+{lean}`A'` over {lean}`k'`. If {lean}`F e ≠ 0`, then {lean}`F e` is primitive. -/
 theorem IsPrimitiveIdempotent.map_of_span_eq_top [IsArtinianRing A]
     {k' A' : Type*} [Field k'] [CommRing A'] [Algebra k' A'] (he : IsPrimitiveIdempotent e)
     {φ : A →ₐ[k] k} (hφ : φ e = 1) (f : k →+* k') (F : A →+* A')

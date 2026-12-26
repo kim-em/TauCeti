@@ -9,20 +9,23 @@ public import Mathlib.RingTheory.Ideal.Quotient.Index
 import Mathlib.Data.SetLike.Fintype
 import TauCeti.Algebra.Module.Submodule.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Submodules between a module and an ideal multiple
 
-For a finitely generated submodule `N` and an ideal `I` of finite index, the intermediate
-submodules between `I • N` and `N` are the images of the submodules of the finite module `N / IN`.
-In particular, a common denominator bounds the possible sublattices of a fixed integral lattice.
+For a finitely generated submodule $`N` and an ideal $`I` of finite index, the intermediate
+submodules between $`I \cdot N` and $`N` are the images of the submodules of the finite module
+$`N / IN`. In particular, a common denominator bounds the possible sublattices of a fixed integral
+lattice.
 -/
 
 public section
 
 namespace Submodule
 
-/-- If `R / I` is finite and `N` is finitely generated, only finitely many submodules lie
-between `I • N` and `N`. -/
+/-- If $`R / I` is finite and {lean}`N` is finitely generated, only finitely many submodules lie
+between $`I \cdot N` and {lean}`N`. -/
 theorem finite_Icc_smul {R V : Type*} [CommRing R] [AddCommMonoid V] [Module R V]
     (N : Submodule R V) (hN : N.FG) (I : Ideal R) [Finite (R ⧸ I)] :
     (Set.Icc (I • N) N).Finite := by

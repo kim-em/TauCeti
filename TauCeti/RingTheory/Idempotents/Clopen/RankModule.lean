@@ -13,31 +13,36 @@ import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.RingTheory.Idempotents.BalancedExtension
 import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero and base-change API for clopen-glued modules
 
-This file extends the clopen-glued module `PrimeSpectrum.ClopenGlued` from
-`TauCeti.RingTheory.Spectrum.Prime.Rank.Decomposition` with its vanishing on the zero rank
-function (`PrimeSpectrum.subsingleton_clopenGlued_zero`) and compatibility with arbitrary extension
-of scalars (`PrimeSpectrum.balancedExtensionClopenGluedEquiv`), together with its coordinatewise
-pure-tensor evaluation rule (`PrimeSpectrum.coe_balancedExtensionClopenGluedEquiv_tmul`).
+This file extends the clopen-glued module {name}`PrimeSpectrum.ClopenGlued` from
+{module}`TauCeti.RingTheory.Spectrum.Prime.Rank.Decomposition` with its vanishing on the zero rank
+function ({forward}`PrimeSpectrum.subsingleton_clopenGlued_zero`) and compatibility with arbitrary
+extension of scalars ({forward}`PrimeSpectrum.balancedExtensionClopenGluedEquiv`), together with its
+coordinatewise pure-tensor evaluation rule
+({forward}`PrimeSpectrum.coe_balancedExtensionClopenGluedEquiv_tmul`).
 
 ## Main definitions
 
-* `PrimeSpectrum.balancedExtensionClopenGluedEquiv`: compatibility of `PrimeSpectrum.ClopenGlued`
-  with arbitrary extension of scalars along `φ : R →+* S`.
+* {forward}`PrimeSpectrum.balancedExtensionClopenGluedEquiv`: compatibility of
+  {name}`PrimeSpectrum.ClopenGlued` with arbitrary extension of scalars along a ring homomorphism
+  $`\varphi` from $`R` to $`S`.
 
 ## Main results
 
-* `PrimeSpectrum.subsingleton_clopenGlued_zero`: `PrimeSpectrum.ClopenGlued 0` is a
-  subsingleton.
-* `PrimeSpectrum.coe_balancedExtensionClopenGluedEquiv_tmul`: coordinatewise evaluation of
-  `PrimeSpectrum.balancedExtensionClopenGluedEquiv` on pure tensors.
+* {forward}`PrimeSpectrum.subsingleton_clopenGlued_zero`: {name}`PrimeSpectrum.ClopenGlued` of the
+  zero function $`0` is a subsingleton.
+* {forward}`PrimeSpectrum.coe_balancedExtensionClopenGluedEquiv_tmul`: coordinatewise evaluation of
+  {forward}`PrimeSpectrum.balancedExtensionClopenGluedEquiv` on pure tensors.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, §2, pp. 71–72
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, §2, pp. 71–72
   and Exercise II.2.6, p. 79.
 -/
 
@@ -68,7 +73,8 @@ section BaseChange
 
 variable {R : Type u} [CommRing R] (f : LocallyConstant (PrimeSpectrum R) ℕ)
 
-/-- Every value in the finite range of `f ∘ Spec φ` lies in the finite range of `f`. -/
+/-- Every value in the finite range of $`f \circ \operatorname{Spec} \varphi` lies in the finite
+range of {lean}`f`. -/
 theorem mem_range_finite_of_mem_comap {S : Type v} [CommRing S] (φ : R →+* S) {k : ℕ}
     (hk : k ∈ (f.comap ⟨comap φ, continuous_comap φ⟩).range_finite.toFinset) :
     k ∈ f.range_finite.toFinset := by
@@ -140,8 +146,8 @@ private theorem subsingleton_rankPiece_of_notMem_comap {S : Type v} [CommRing S]
     infer_instance
   infer_instance
 
-/-- Extension of scalars along `φ : R →+* S` carries `PrimeSpectrum.ClopenGlued f` to the
-clopen-glued module of the pulled-back rank function on `Spec S`. -/
+/-- Extension of scalars along {lean}`φ : R →+* S` carries {lean}`PrimeSpectrum.ClopenGlued f` to
+the clopen-glued module of the pulled-back rank function on $`\operatorname{Spec} S`. -/
 noncomputable def balancedExtensionClopenGluedEquiv {S : Type v} [CommRing S] (φ : R →+* S) :
     TauCeti.BalancedExtension φ (ClopenGlued f) ≃ₗ[S]
       ClopenGlued (f.comap ⟨comap φ, continuous_comap φ⟩) :=
@@ -150,8 +156,8 @@ noncomputable def balancedExtensionClopenGluedEquiv {S : Type v} [CommRing S] (�
     (LinearEquiv.piRestrictOfSubsingleton S _ (range_comap_subset f φ)
       (subsingleton_rankPiece_of_notMem_comap f φ))
 
-/-- Coordinatewise evaluation of `PrimeSpectrum.balancedExtensionClopenGluedEquiv` on a pure
-tensor `s ⊗ x`. -/
+/-- Coordinatewise evaluation of {name}`PrimeSpectrum.balancedExtensionClopenGluedEquiv` on a pure
+tensor $`s \otimes x`. -/
 @[simp]
 theorem coe_balancedExtensionClopenGluedEquiv_tmul {S : Type v} [CommRing S] (φ : R →+* S)
     (s : S) (x : ClopenGlued f)

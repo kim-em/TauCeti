@@ -16,57 +16,68 @@ public import TauCeti.Algebra.Module.Submodule.Union
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.BaseChange
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Basis
 public import TauCeti.RingTheory.LocalRing.InfiniteResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence relations with a local ring of invariants
 
-Let `s = algebraMap A B` and `t : A →+* B` define an equivalence relation `Spec B ⇉ Spec A`
-(`RingHom.IsSpecEquivRel`) with `B` finite free over `A` through `s`, and suppose that its ring of
-invariants `C = {a : s a = t a}` is a local ring. This file proves that there are elements `aᵢ ∈ A`
-whose images `t aᵢ` form a basis of `B` over `A` (`RingHom.IsSpecEquivRel.exists_basis_eq_apply`).
-By `RingHom.IsSpecEquivRel.basis` and `RingHom.IsSpecEquivRel.tensorProductEquiv`, the `aᵢ` then
-form a basis of `A` over `C`, and `A ⊗[C] A ≅ B`: the quotient map `Spec A ⟶ Spec C` is finite
-free, and the relation is its kernel pair. This is the local case of the quotient of an affine
-scheme by a finite locally free equivalence relation (SGA 3, Exposé V, Théorème 4.1), for relations
-which are finite free over `Spec A`.
+Let $`s` given by {name}`algebraMap` from $`A` to $`B` and $`t`, a ring homomorphism from $`A` to
+$`B`, define an equivalence relation
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` ({name}`RingHom.IsSpecEquivRel`)
+with $`B` finite free over $`A` through $`s`, and suppose that its ring of invariants
+$`C = \{a : s(a) = t(a)\}` is a local ring. This file proves that there are elements $`a_i \in A`
+whose images $`t a_i` form a basis of $`B` over $`A`
+({forward}`RingHom.IsSpecEquivRel.exists_basis_eq_apply`). By {name}`RingHom.IsSpecEquivRel.basis`
+and {name}`RingHom.IsSpecEquivRel.tensorProductEquiv`, the $`a_i` then form a basis of $`A` over
+$`C`, and $`A \otimes_{C} A \cong B`: the quotient map
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is finite free, and the relation is
+its kernel pair. This is the local case of the quotient of an affine scheme by a finite locally free
+equivalence relation (SGA 3, Exposé V, Théorème 4.1), for relations which are finite free over
+$`\operatorname{Spec} A`.
 
-When the residue field of `C` is infinite, the elements are found by general position. Since `A`
-is integral over `C` and the points of `Spec C` are the orbits of the relation, the maximal ideals
-of `A` form a single orbit, which is finite because `B` is finite over `A`
-(`RingHom.IsSpecEquivRel.finite_maximalSpectrum`). Fix a basis of `B` over `A`. For each maximal
-ideal `q` of `A`, reducing coordinates modulo `q` gives a map from `B` to `κ(q)ⁿ`, and the images of
-the `t a` span `κ(q)ⁿ`, because `t(A)` spans `B` (`RingHom.IsSpecEquivRel.span_range_eq_top`). The
-`aᵢ` are chosen one at a time: the elements `a` for which the image of `t a` lies in the span of
-the images of the earlier `t aⱼ` form a proper `C`-submodule of `A` for each `q`, and a module over
-a local ring with infinite residue field is not a finite union of proper submodules
-(`Submodule.exists_forall_notMem_of_forall_ne_top_of_isLocalRing`). The resulting matrix of
-coordinates has a determinant that lies in no maximal ideal of `A`, so it is a unit.
+When the residue field of $`C` is infinite, the elements are found by general position. Since $`A`
+is integral over $`C` and the points of $`\operatorname{Spec} C` are the orbits of the relation, the
+maximal ideals of $`A` form a single orbit, which is finite because $`B` is finite over $`A`
+({forward}`RingHom.IsSpecEquivRel.finite_maximalSpectrum`). Fix a basis of $`B` over $`A`. For each
+maximal ideal $`q` of $`A`, reducing coordinates modulo $`q` gives a map from $`B` to
+$`\kappa(q)^n`, and the images of the $`t(a)` span $`\kappa(q)^n`, because $`t(A)` spans $`B`
+({name}`RingHom.IsSpecEquivRel.span_range_eq_top`). The $`a_i` are chosen one at a time: the
+elements $`a` for which the image of $`t(a)` lies in the span of the images of the earlier $`t a_j`
+form a proper $`C`-submodule of $`A` for each $`q`, and a module over a local ring with infinite
+residue field is not a finite union of proper submodules
+({name}`Submodule.exists_forall_notMem_of_forall_ne_top_of_isLocalRing`). The resulting matrix of
+coordinates has a determinant that lies in no maximal ideal of $`A`, so it is a unit.
 
-In general, base change along a faithfully flat local map `C → C'` with infinite residue field
-(`IsLocalRing.exists_faithfullyFlat_infinite_residueField`) gives the relation
-`Spec (A' ⊗[A] B) ⇉ Spec A'` with `A' = C' ⊗[C] A`, which is again finite free, and whose ring of
-invariants is `C'` because invariants commute with flat base change
-(`RingHom.eqLocus_eq_range_of_isPushout`,
-`RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`). By the first case `A'` is finite
-free over `C'` of rank `rank_A B`, so `A` is finite and flat over `C` by faithfully flat descent,
-hence free of the same rank over the local ring `C`. Then the images `t aᵢ` of a basis `aᵢ` of
-`A` over `C` span `B` over `A`, and so form a basis because there are `rank_A B` of them.
+In general, base change along a faithfully flat local map $`C \to C'` with infinite residue field
+({name}`IsLocalRing.exists_faithfullyFlat_infinite_residueField`) gives the relation
+$`\operatorname{Spec}(A' \otimes_{A} B) \rightrightarrows \operatorname{Spec} A'` with
+$`A' = C' \otimes_{C} A`, which is again finite free, and whose ring of invariants is $`C'` because
+invariants commute with flat base change ({name}`RingHom.eqLocus_eq_range_of_isPushout`,
+{name}`RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`). By the first case $`A'` is
+finite free over $`C'` of rank $`\operatorname{rank}_A B`, so $`A` is finite and flat over $`C` by
+faithfully flat descent, hence free of the same rank over the local ring $`C`. Then the images
+$`t a_i` of a basis $`a_i` of $`A` over $`C` span $`B` over $`A`, and so form a basis because there
+are $`\operatorname{rank}_A B` of them.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.finite_maximalSpectrum`: if the ring of invariants is local, `A` has
-  finitely many maximal ideals.
-* `RingHom.IsSpecEquivRel.exists_basis_eq_apply`: if the ring of invariants is local, some basis of
-  `B` over `A` consists of elements `t aᵢ`.
-* `RingHom.IsSpecEquivRel.free_of_isLocalRing`: then `A` is free over the ring of invariants `C`.
+* {forward}`RingHom.IsSpecEquivRel.finite_maximalSpectrum`: if the ring of invariants is local, $`A`
+  has finitely many maximal ideals.
+* {forward}`RingHom.IsSpecEquivRel.exists_basis_eq_apply`: if the ring of invariants is local, some
+  basis of $`B` over $`A` consists of elements $`t a_i`.
+* {forward}`RingHom.IsSpecEquivRel.free_of_isLocalRing`: then $`A` is free over the ring of
+  invariants $`C`.
 
-The finiteness of `A` over `C` and the isomorphism `A ⊗[C] A ≅ B` hold without assuming that `C`
-is local; they are proved in `TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient`.
+The finiteness of $`A` over $`C` and the isomorphism $`A \otimes_{C} A \cong B` hold without
+assuming that $`C` is local; they are proved in
+{module -checked}`TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 public section
 
@@ -80,10 +91,10 @@ variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {t : A →+* B}
   (h : (algebraMap A B).IsSpecEquivRel t)
 include h
 
-/-- **`A` is semilocal over a local ring of invariants.** If `B` is finite projective over `A` and
-the ring of invariants `C = {a : s a = t a}` is local, then `A` has finitely many maximal ideals:
-they all lie over the maximal ideal of `C`, so they form a single orbit of the relation, and this
-orbit is finite because `B` is finite over `A`. -/
+/-- *{lean}`A` is semilocal over a local ring of invariants.* If {lean}`B` is finite projective over
+{lean}`A` and the ring of invariants $`C = \{a : s(a) = t(a)\}` is local, then {lean}`A` has
+finitely many maximal ideals: they all lie over the maximal ideal of $`C`, so they form a single
+orbit of the relation, and this orbit is finite because {lean}`B` is finite over {lean}`A`. -/
 theorem finite_maximalSpectrum [Module.Finite A B] [Module.Projective A B]
     [IsLocalRing ((algebraMap A B).eqLocus t)] : _root_.Finite (MaximalSpectrum A) := by
   set C := (algebraMap A B).eqLocus t
@@ -242,10 +253,11 @@ private theorem free_finite_finrank_of_isLocalRing [Module.Finite A B] [Module.F
   have : Nontrivial A := (Subtype.val_injective : Function.Injective ((↑) : C → A)).nontrivial
   exact Module.finrank_baseChange
 
-/-- **A basis of `B` from the base, over a local ring of invariants.** Let `Spec B ⇉ Spec A` be an
-equivalence relation with `B` finite free over `A` through `s`, whose ring of invariants
-`C = {a : s a = t a}` is a local ring. Then some basis of `B` over `A` consists of images `t aᵢ` of
-elements `aᵢ ∈ A`: any basis `aᵢ` of `A` over `C` will do. -/
+/-- *A basis of {lean}`B` from the base, over a local ring of invariants.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` be an equivalence relation with
+{lean}`B` finite free over {lean}`A` through $`s`, whose ring of invariants
+$`C = \{a : s(a) = t(a)\}` is a local ring. Then some basis of {lean}`B` over {lean}`A` consists of
+images $`t a_i` of elements $`a_i \in A`: any basis $`a_i` of {lean}`A` over $`C` will do. -/
 theorem exists_basis_eq_apply [Module.Finite A B] [Module.Free A B]
     [IsLocalRing ((algebraMap A B).eqLocus t)] :
     ∃ (b : Module.Basis (Fin (Module.finrank A B)) A B) (a : Fin (Module.finrank A B) → A),
@@ -265,8 +277,8 @@ theorem exists_basis_eq_apply [Module.Finite A B] [Module.Free A B]
 
 variable [Module.Finite A B] [Module.Free A B] [IsLocalRing ((algebraMap A B).eqLocus t)]
 
-/-- **The quotient map is free.** If `B` is finite free over `A` and the ring of invariants `C` is
-local, then `A` is a free `C`-module. -/
+/-- *The quotient map is free.* If {lean}`B` is finite free over {lean}`A` and the ring of
+invariants $`C` is local, then {lean}`A` is a free $`C`-module. -/
 theorem free_of_isLocalRing : Module.Free ((algebraMap A B).eqLocus t) A :=
   have ⟨b, _, hb⟩ := h.exists_basis_eq_apply
   .of_basis (h.basis b hb)

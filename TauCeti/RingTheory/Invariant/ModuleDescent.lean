@@ -13,60 +13,65 @@ import TauCeti.Algebra.Group.Action.MulDistribMulAction
 public import TauCeti.LinearAlgebra.TensorProduct.SMulDistribClass
 import TauCeti.RepresentationTheory.NormInvariants
 import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of modules along a free action of a finite group
 
-Let a finite group `G` act freely on a commutative `A`-algebra `B` by `A`-algebra automorphisms
-with ring of invariants `A`; by Chase–Harrison–Rosenberg this says that `B` is a finite étale
-`G`-torsor over `A` (`TauCeti.Algebra.isFiniteEtaleTorsor_iff`), up to injectivity of `A → B`.
+Let a finite group $`G` act freely on a commutative $`A`-algebra $`B` by $`A`-algebra automorphisms
+with ring of invariants $`A`; by Chase–Harrison–Rosenberg this says that $`B` is a finite étale
+$`G`-torsor over $`A` (`TauCeti.Algebra.isFiniteEtaleTorsor_iff`), up to injectivity of $`A \to B`.
 This file constructs the two comparison isomorphisms of finite Galois descent for modules: every
-`B`-module with semilinear `G`-action is the base change of its invariants, and, when `A → B` is
-injective, every `A`-module is the invariants of its base change.
+$`B`-module with semilinear $`G`-action is the base change of its invariants, and, when $`A \to B`
+is injective, every $`A`-module is the invariants of its base change.
 
-A *semilinear* action on a `B`-module `N` is a distributive action of `G` with
-`g • (b • n) = (g • b) • (g • n)` (Mathlib's `SMulDistribClass G B N`). Such an action is
-`A`-linear (`TauCeti.MulSemiringAction.smulCommClass_of_smulDistribClass`), so its invariants form
-the `A`-submodule `Nᴳ := (Representation.ofDistribMulAction A G N).invariants`. The statements
-assume the instance `SMulCommClass G A N` that this submodule needs, and the lemma supplies it
-where it is not already found. The two constructions are
+A _semilinear_ action on a $`B`-module $`N` is a distributive action of $`G` with
+$`g \cdot (b \cdot n) = (g \cdot b) \cdot (g \cdot n)` (Mathlib's `SMulDistribClass G B N`). Such an
+action is $`A`-linear ({name}`TauCeti.MulSemiringAction.smulCommClass_of_smulDistribClass`), so its
+invariants form the $`A`-submodule `Nᴳ := (Representation.ofDistribMulAction A G N).invariants`. The
+statements assume the instance `SMulCommClass G A N` that this submodule needs, and the lemma
+supplies it where it is not already found. The two constructions are
 
-  `N ↦ Nᴳ`  and  `M ↦ B ⊗[A] M`, with `G` acting on the left factor.
+  `N ↦ Nᴳ`  and  $`M \mapsto B \otimes_{A} M`, with $`G` acting on the left factor.
 
-Mathlib's action on the left factor of `B ⊗[A] M` asks for `SMulCommClass A G B`, the symmetric
-form of `SMulCommClass G A B`; the statements about `B ⊗[A] M` assume both.
+Mathlib's action on the left factor of $`B \otimes_{A} M` asks for `SMulCommClass A G B`, the
+symmetric form of `SMulCommClass G A B`; the statements about $`B \otimes_{A} M` assume both.
 
 The descent isomorphisms are
 
-* `B ⊗[A] Nᴳ ≃ₗ[B] N`, `b ⊗ n ↦ b • n`, for every `B`-module with semilinear action
-  (`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`);
-* `M ≃ₗ[A] (B ⊗[A] M)ᴳ`, `m ↦ 1 ⊗ m`, for every `A`-module, when moreover `A → B` is injective
-  (`TauCeti.MulSemiringAction.invariantsBaseChangeEquiv`). This one only needs an element of
-  trace `1` in place of freeness, so it also covers non-free actions with `|G|` invertible.
+* `B ⊗[A] Nᴳ ≃ₗ[B] N`, $`b \otimes n \mapsto b \cdot n`, for every $`B`-module with semilinear
+  action ({forward}`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`);
+* `M ≃ₗ[A] (B ⊗[A] M)ᴳ`, $`m \mapsto 1 \otimes m`, for every $`A`-module, when moreover $`A \to B`
+  is injective ({forward}`TauCeti.MulSemiringAction.invariantsBaseChangeEquiv`). This one only needs
+  an element of trace $`1` in place of freeness, so it also covers non-free actions with $`|G|`
+  invertible.
 
-The first needs no injectivity of `A → B`. The second does: for `A = A₁ × A₂` acting on a torsor
-`B` over `A₁` through the first factor, the invariants of `B ⊗[A] A = B` are `A₁`, not `A`.
+The first needs no injectivity of $`A \to B`. The second does: for $`A = A_1 \times A_2` acting on a
+torsor $`B` over $`A_1` through the first factor, the invariants of $`B \otimes_{A} A = B` are
+$`A_1`, not $`A`.
 
-Both proofs are explicit. Freeness gives elements `xᵢ, yᵢ ∈ B` with
-`∑ i, xᵢ * g • yᵢ = 1` for `g = 1` and `0` otherwise, and then every `n ∈ N` is
-`n = ∑ i, xᵢ • ∑ g, g • (yᵢ • n)` (`TauCeti.MulSemiringAction.sum_smul_sum_smul_smul`), which
-inverts the first map. For the second, an element `c ∈ B` of trace `∑ g, g • c = 1`, which exists
-for a free action (`TauCeti.MulSemiringAction.exists_sum_smul_eq_one`), gives the `A`-linear
-retraction `b ↦ ∑ g, g • (c * b)` of `A → B` (`TauCeti.MulSemiringAction.traceCoord`), and every
-invariant `z ∈ B ⊗[A] M` is
-`z = ∑ g, g • (c • z)`, which is `1 ⊗ m` for the image `m` of `z` under that retraction.
+Both proofs are explicit. Freeness gives elements $`x_i, y_i \in B` with `∑ i, xᵢ * g • yᵢ = 1` for
+$`g = 1` and $`0` otherwise, and then every $`n \in N` is `n = ∑ i, xᵢ • ∑ g, g • (yᵢ • n)`
+({name}`TauCeti.MulSemiringAction.sum_smul_sum_smul_smul`), which inverts the first map. For the
+second, an element $`c \in B` of trace `∑ g, g • c = 1`, which exists for a free action
+({name}`TauCeti.MulSemiringAction.exists_sum_smul_eq_one`), gives the $`A`-linear retraction
+`b ↦ ∑ g, g • (c * b)` of $`A \to B` ({name}`TauCeti.MulSemiringAction.traceCoord`), and every
+invariant $`z \in B \otimes_{A} M` is `z = ∑ g, g • (c • z)`, which is $`1 \otimes m` for the image
+$`m` of $`z` under that retraction.
 
 ## Main definitions
 
-* `TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`: `B ⊗[A] Nᴳ ≃ₗ[B] N`.
-* `TauCeti.MulSemiringAction.invariantsBaseChangeEquiv` and
-  `TauCeti.MulSemiringAction.invariantsBaseChangeEquivOfIsUnitCard`: `M ≃ₗ[A] (B ⊗[A] M)ᴳ` from an
-  element of trace `1` or when `Nat.card G` is invertible in `A`.
+* {forward}`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`: `B ⊗[A] Nᴳ ≃ₗ[B] N`.
+* {forward}`TauCeti.MulSemiringAction.invariantsBaseChangeEquiv` and
+  {forward}`TauCeti.MulSemiringAction.invariantsBaseChangeEquivOfIsUnitCard`: `M ≃ₗ[A] (B ⊗[A] M)ᴳ`
+  from an element of trace $`1` or when {forward_lean}`Nat.card G` is invertible in $`A`.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, §1.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, §1.
 -/
 
 public section
@@ -84,7 +89,8 @@ variable (A B G) (N : Type*) [AddCommGroup N] [Module A N] [Module B N] [IsScala
   [DistribMulAction G N] [SMulDistribClass G B N] [SMulCommClass G A N]
 
 omit [SMulCommClass G A B] in
-/-- The trace of `b • m` for an invariant `m` is `a • m`, where `a ∈ A` is the trace of `b`. -/
+/-- The trace of $`b \cdot m` for an invariant {lean}`m` is $`a \cdot m`, where $`a \in A` is the
+trace of {lean}`b`. -/
 private theorem trace_smul_of_mem_invariants [Fintype G] [Algebra.IsInvariant A B G] (b : B)
     {m : N} (hm : m ∈ (Representation.ofDistribMulAction A G N).invariants) :
     ∃ a : A, algebraMap A B a = ∑ g : G, g • b ∧
@@ -98,8 +104,9 @@ private theorem trace_smul_of_mem_invariants [Fintype G] [Algebra.IsInvariant A 
 
 variable {A B G N}
 
-/-- The descent map `B ⊗[A] Nᴳ → N`, `b ⊗ n ↦ b • n`, is bijective for a free action with ring of
-invariants `A`. Its inverse is `n ↦ ∑ i, xᵢ ⊗ ∑ g, g • (yᵢ • n)` for a dual basis `xᵢ, yᵢ`. -/
+/-- The descent map `B ⊗[A] Nᴳ → N`, $`b \otimes n \mapsto b \cdot n`, is bijective for a free
+action with ring of invariants {lean}`A`. Its inverse is `n ↦ ∑ i, xᵢ ⊗ ∑ g, g • (yᵢ • n)` for a
+dual basis $`x_i, y_i`. -/
 private theorem bijective_liftBaseChange_subtype_invariants [Finite G] [Algebra.IsInvariant A B G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤) :
     Function.Bijective
@@ -134,9 +141,9 @@ private theorem bijective_liftBaseChange_subtype_invariants [Finite G] [Algebra.
   exact sum_smul_sum_smul_smul hS n
 
 variable (A B G N) in
-/-- **Galois descent of modules.** For a free action of a finite group `G` on `B` with ring of
-invariants `A`, every `B`-module `N` with a semilinear action of `G` is the base change of its
-invariants: `B ⊗[A] Nᴳ ≃ₗ[B] N`, `b ⊗ n ↦ b • n`. -/
+/-- *Galois descent of modules.* For a free action of a finite group {lean}`G` on {lean}`B` with
+ring of invariants {lean}`A`, every {lean}`B`-module {lean}`N` with a semilinear action of {lean}`G`
+is the base change of its invariants: `B ⊗[A] Nᴳ ≃ₗ[B] N`, $`b \otimes n \mapsto b \cdot n`. -/
 noncomputable def baseChangeInvariantsEquiv [Finite G] [Algebra.IsInvariant A B G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤) :
     B ⊗[A] (Representation.ofDistribMulAction A G N).invariants ≃ₗ[B] N :=
@@ -159,7 +166,7 @@ variable [SMulCommClass A G B]
 
 variable (A B G) (M : Type*) [AddCommGroup M] [Module A M]
 
-/-- The map `m ↦ 1 ⊗ m` from `M` to the invariants of `B ⊗[A] M`. -/
+/-- The map $`m \mapsto 1 \otimes m` from {lean}`M` to the invariants of $`B \otimes_{A} M`. -/
 private noncomputable def oneTmul :
     M →ₗ[A] (Representation.ofDistribMulAction A G (B ⊗[A] M)).invariants :=
   (TensorProduct.mk A B M 1).codRestrict _ fun m ↦
@@ -167,8 +174,9 @@ private noncomputable def oneTmul :
 
 variable {A B G M}
 
-/-- For a finite group with ring of invariants `A ⊆ B` and an element of `B` of trace `1`, the map
-`m ↦ 1 ⊗ m` identifies `M` with the invariants of `B ⊗[A] M`. -/
+/-- For a finite group with ring of invariants $`A \subseteq B` and an element of {lean}`B` of trace
+$`1`, the map $`m \mapsto 1 \otimes m` identifies {lean}`M` with the invariants of
+$`B \otimes_{A} M`. -/
 private theorem bijective_oneTmul [Fintype G] [FaithfulSMul A B] [Algebra.IsInvariant A B G]
     (hc : ∃ c : B, ∑ g : G, g • c = 1) :
     Function.Bijective (oneTmul A B G M) := by
@@ -197,10 +205,11 @@ private theorem bijective_oneTmul [Fintype G] [FaithfulSMul A B] [Algebra.IsInva
           simp only [smul_distrib_smul, hz, ← Finset.sum_smul, hc, one_smul]
 
 variable (A B G M) in
-/-- **Galois descent of modules.** For a finite group `G` acting on `B` with ring of invariants
-`A ⊆ B`, and an element of `B` of trace `1` (as for a free action, by `exists_sum_smul_eq_one`),
-every `A`-module `M` is recovered as the invariants of its base change:
-`M ≃ₗ[A] (B ⊗[A] M)ᴳ`, `m ↦ 1 ⊗ m`, with `G` acting on the left factor. -/
+/-- *Galois descent of modules.* For a finite group {lean}`G` acting on {lean}`B` with ring of
+invariants $`A \subseteq B`, and an element of {lean}`B` of trace $`1` (as for a free action, by
+{name}`exists_sum_smul_eq_one`), every {lean}`A`-module {lean}`M` is recovered as the invariants of
+its base change: `M ≃ₗ[A] (B ⊗[A] M)ᴳ`, $`m \mapsto 1 \otimes m`, with {lean}`G` acting on the left
+factor. -/
 noncomputable def invariantsBaseChangeEquiv [Fintype G] [FaithfulSMul A B]
     [Algebra.IsInvariant A B G] (hc : ∃ c : B, ∑ g : G, g • c = 1) :
     M ≃ₗ[A] (Representation.ofDistribMulAction A G (B ⊗[A] M)).invariants :=
@@ -219,9 +228,10 @@ theorem one_tmul_invariantsBaseChangeEquiv_symm [Fintype G] [FaithfulSMul A B]
   rw [← coe_invariantsBaseChangeEquiv_apply hc, LinearEquiv.apply_symm_apply]
 
 variable (A B G M) in
-/-- **Reynolds descent of base-changed invariants.** When `G` is a finite group whose order is a
-unit in `A` acting on `B` with ring of invariants `A ⊆ B`, every `A`-module `M` is recovered as
-the invariants of its base change: `M ≃ₗ[A] (B ⊗[A] M)ᴳ`, `m ↦ 1 ⊗ m`. -/
+/-- *Reynolds descent of base-changed invariants.* When {lean}`G` is a finite group whose order is a
+unit in {lean}`A` acting on {lean}`B` with ring of invariants $`A \subseteq B`, every
+{lean}`A`-module {lean}`M` is recovered as the invariants of its base change: `M ≃ₗ[A] (B ⊗[A] M)ᴳ`,
+$`m \mapsto 1 \otimes m`. -/
 noncomputable def invariantsBaseChangeEquivOfIsUnitCard [Finite G] [FaithfulSMul A B]
     [Algebra.IsInvariant A B G] (hG : IsUnit (Nat.card G : A)) :
     M ≃ₗ[A] (Representation.ofDistribMulAction A G (B ⊗[A] M)).invariants :=

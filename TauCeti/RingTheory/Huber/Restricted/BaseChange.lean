@@ -12,128 +12,179 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import TauCeti.RingTheory.Huber.ClosedSubmodule
 import Mathlib.Algebra.FiveLemma
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for restricted power series
 
-Wedhorn's Remark 8.29 compares `M ⊗[A] A⟨T₁, …, Tₖ⟩` with `M⟨T₁, …, Tₖ⟩` for a finitely generated
-module `M` over a complete noetherian Tate ring, and finds them isomorphic. This file builds the
-comparison map in the generality where it exists — writing it down needs no finiteness and no
-completeness, only continuity of the scalar action, beyond the hypotheses the two objects
-themselves carry, namely that `A` is nonarchimedean (without which `A⟨T₁, …, Tₖ⟩` is not a
-subring) and `ContinuousAdd M` (without which `M⟨T₁, …, Tₖ⟩` is not a submodule) — and then proves
-Remark 8.29 by reducing along a strict finite presentation of `M`.
+Wedhorn's Remark 8.29 compares $`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle` with
+$`M\langle T_1, \ldots, T_k\rangle` for a finitely generated module $`M` over a complete noetherian
+Tate ring, and finds them isomorphic. This file builds the comparison map in the generality where it
+exists — writing it down needs no finiteness and no completeness, only continuity of the scalar
+action, beyond the hypotheses the two objects themselves carry, namely that $`A` is nonarchimedean
+(without which $`A\langle T_1, \ldots, T_k\rangle` is not a subring) and {name}`ContinuousAdd` of
+$`M` (without
+which $`M\langle T_1, \ldots, T_k\rangle` is not a submodule) — and then proves Remark 8.29 by
+reducing along a strict finite presentation of $`M`.
 
-The ambient map is Mathlib's: `TensorProduct.piScalarRightHom A A M (Fin k →₀ ℕ)` already has the
-type `M ⊗[A] MvPowerSeries (Fin k) A →ₗ[A] MvPowerSeries (Fin k) M`.
+The ambient map is Mathlib's: {name}`TensorProduct.piScalarRightHom`, at index type
+{forward_lean}`Fin k →₀ ℕ`, is already an $`A`-linear map
+$`M \otimes_{A} A[[T_1, \ldots, T_k]] \to M[[T_1, \ldots, T_k]]` from
+$`M \otimes_A` {forward_lean}`MvPowerSeries (Fin k) A` to {forward_lean}`MvPowerSeries (Fin k) M`.
 
 ## Main definitions
 
-* `mvPowerSeriesBaseChange` : that map, with its codomain ascribed as `MvPowerSeries (Fin k) M`.
-* `restrictedMvPowerSeriesBaseChange` : the comparison map of Remark 8.29 itself,
-  `M ⊗[A] A⟨T₁, …, Tₖ⟩ →ₗ[A] M⟨T₁, …, Tₖ⟩`.
-* `restrictedMvPowerSeriesFinPiEquiv` and `tensorFinPiEquiv` : the two identifications the finite
-  free case runs through.
+* {forward (full := TauCeti.Huber.mvPowerSeriesBaseChange)}`mvPowerSeriesBaseChange` : that map,
+  with its codomain ascribed as {forward_lean}`MvPowerSeries (Fin k) M`.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange)}`restrictedMvPowerSeriesBaseChange`:
+  the comparison map of Remark 8.29 itself, the $`A`-linear map
+  $`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \to M\langle T_1, \ldots, T_k\rangle`.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesFinPiEquiv)}`restrictedMvPowerSeriesFinPiEquiv`
+  and {forward (full := TauCeti.Huber.tensorFinPiEquiv)}`tensorFinPiEquiv` : the two identifications
+  the finite free case runs through.
 
 ## Main results
 
-* `mvPowerSeriesBaseChange_tmul`: the map sends `m ⊗ₜ f` to the coefficientwise scalar action
-  `s ↦ coeff s f • m`, and `coeff_mvPowerSeriesBaseChange_tmul` reads off a single coefficient.
-* `IsRestricted.mvPowerSeriesBaseChange_tmul`: that series is restricted whenever `f` is. It is
-  where `ContinuousSMul A M` is used — continuity of `a ↦ a • m` in the *scalar*, which
-  `ContinuousConstSMul` does not give.
-* `restrictedMvPowerSeriesSubmoduleMap_baseChange`: the comparison map is **natural in `M`** —
-  an `A`-linear map continuous at `0` commutes with base change, which is what lets a
-  presentation of `M`
-  be pushed through the functor.
-* `coe_restrictedMvPowerSeriesBaseChange`, with `coe_restrictedMvPowerSeriesBaseChange_tmul`: read
-  in the ambient series, the restricted map is the ambient one, at a general element and at a pure
-  tensor; `coeff_restrictedMvPowerSeriesBaseChange_tmul` reads off a single coefficient.
+* {forward (full := TauCeti.Huber.mvPowerSeriesBaseChange_tmul)}`mvPowerSeriesBaseChange_tmul`:
+  the map sends $`m \otimes f` to the coefficientwise scalar action
+  $`s \mapsto \operatorname{coeff}_s(f) \cdot m`, and
+  {forward (full := TauCeti.Huber.coeff_mvPowerSeriesBaseChange_tmul)}`coeff_mvPowerSeriesBaseChange_tmul`
+  reads off a single coefficient.
+* {forward (full := TauCeti.Huber.IsRestricted.mvPowerSeriesBaseChange_tmul)}`IsRestricted.mvPowerSeriesBaseChange_tmul`:
+  that series is restricted whenever $`f` is. It is where {name}`ContinuousSMul` is used —
+  continuity of $`a \mapsto a \cdot m` in the _scalar_, which {name}`ContinuousConstSMul` does not
+  give.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesSubmoduleMap_baseChange)}`restrictedMvPowerSeriesSubmoduleMap_baseChange`:
+  the comparison map is *natural in $`M`* — an $`A`-linear map continuous at $`0` commutes with base
+  change, which is what lets a presentation of $`M` be pushed through the functor.
+* {forward (full := TauCeti.Huber.coe_restrictedMvPowerSeriesBaseChange)}`coe_restrictedMvPowerSeriesBaseChange`,
+  with
+  {forward (full := TauCeti.Huber.coe_restrictedMvPowerSeriesBaseChange_tmul)}`coe_restrictedMvPowerSeriesBaseChange_tmul`:
+  read in the ambient series, the restricted map is the ambient one, at a general element and at a
+  pure tensor;
+  {forward (full := TauCeti.Huber.coeff_restrictedMvPowerSeriesBaseChange_tmul)}`coeff_restrictedMvPowerSeriesBaseChange_tmul`
+  reads off a single coefficient.
 
-* `restrictedMvPowerSeriesBaseChangeFinEquiv`, with
-  `restrictedMvPowerSeriesBaseChange_fin_bijective`: **Remark 8.29's conclusion in the finite free
-  case** — the comparison map packaged as a linear
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChangeFinEquiv)}`restrictedMvPowerSeriesBaseChangeFinEquiv`,
+  with
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_fin_bijective)}`restrictedMvPowerSeriesBaseChange_fin_bijective`:
+  *Remark 8.29's conclusion in the finite free case* — the comparison map packaged as a linear
   equivalence, and its bijectivity in the form a reduction argument consumes.
-* `restrictedMvPowerSeriesFinPiEquiv_baseChange`: the transported equality behind it. For
-  `M = Fin n → A` the comparison map is Mathlib's tensor-pi equivalence transported along
-  `restrictedMvPowerSeriesFinPiEquiv`, so it is an isomorphism — the base case the finitely
-  generated statement reduces to.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesFinPiEquiv_baseChange)}`restrictedMvPowerSeriesFinPiEquiv_baseChange`:
+  the transported equality behind it. For {forward_lean}`M = Fin n → A` the comparison map is
+  Mathlib's tensor-pi equivalence transported along
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesFinPiEquiv)}`restrictedMvPowerSeriesFinPiEquiv`,
+  so it is an isomorphism — the base case the finitely generated statement reduces to.
 
-* `restrictedMvPowerSeriesBaseChange_surjective_of_presentation`: **Remark 8.29's comparison map
-  is surjective** for an `M` presented by a surjection `Aᵐ ↠ M` that is continuous at `0` and
-  pushes the neighbourhoods of `0` forward. Only the presentation is used — no noetherian
-  hypothesis and no property of its kernel, both of which belong to injectivity.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_surjective_of_presentation)}`restrictedMvPowerSeriesBaseChange_surjective_of_presentation`:
+  *Remark 8.29's comparison map is surjective* for an $`M` presented by a surjection
+  $`A^m \twoheadrightarrow M` that is continuous at $`0` and pushes the neighbourhoods of $`0`
+  forward. Only the presentation is used — no noetherian hypothesis and no property of its kernel,
+  both of which belong to injectivity.
 
-* `restrictedMvPowerSeriesBaseChange_injective_of_presentation`: **the comparison map is
-  injective** for an `M` presented by `Aⁿ →[u] Aᵐ →[p] M → 0` whose first map is strict onto its
-  image. This is the half surjectivity leaves open, and it is where exactness of the presentation
-  is used; it runs on Mathlib's four lemma rather than on a hand-rolled diagram chase. It asks `M`
-  to be an `AddCommGroup`, unlike the rest of this file: a diagram chase subtracts.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_injective_of_presentation)}`restrictedMvPowerSeriesBaseChange_injective_of_presentation`:
+  *the comparison map is injective* for an $`M` presented by
+  $`A^n \xrightarrow{u} A^m \xrightarrow{p} M \to 0` whose first map is strict onto its image. This
+  is the half surjectivity leaves open, and it is where exactness of the presentation is used; it
+  runs on Mathlib's four lemma rather than on a hand-rolled diagram chase. It asks $`M` to be an
+  {name}`AddCommGroup`, unlike the rest of this file: a diagram chase subtracts.
 
-* `restrictedMvPowerSeriesBaseChange_bijective`: **Remark 8.29** — over a complete noetherian
-  Tate ring the comparison map is bijective for every finite `M` with its canonical topology,
-  Mathlib's module topology. The two presentation-level halves are applied to the strict
-  presentation `TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap` supplies;
-  that is where the Tate, noetherian and completeness hypotheses on `A` enter, and the only place
-  they do. Nothing beyond the module topology is asked of `M`.
-* `restrictedMvPowerSeriesBaseChangeEquiv`: the same, packaged as
-  `M ⊗[A] A⟨T₁, …, Tₖ⟩ ≃ₗ[A] M⟨T₁, …, Tₖ⟩`, with `restrictedMvPowerSeriesBaseChangeEquiv_apply`
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_bijective)}`restrictedMvPowerSeriesBaseChange_bijective`:
+  *Remark 8.29* — over a complete noetherian Tate ring the comparison map is bijective for every
+  finite $`M` with its canonical topology, Mathlib's module topology. The two presentation-level
+  halves are applied to the strict presentation
+  {name}`TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap` supplies; that is where
+  the Tate, noetherian and completeness hypotheses on $`A` enter, and the only place they do.
+  Nothing beyond the module topology is asked of $`M`.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChangeEquiv)}`restrictedMvPowerSeriesBaseChangeEquiv`:
+  the same, packaged as an $`A`-linear equivalence
+  $`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \simeq M\langle T_1, \ldots, T_k\rangle`, with
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChangeEquiv_apply)}`restrictedMvPowerSeriesBaseChangeEquiv_apply`
   identifying it with the comparison map.
 
-The two presentation-level statements hypothesise the topological properties of the presentation,
-`hmap` and `hstrict`, rather than deriving them, and so carry no Tate, noetherian or completeness
-assumption; the headline theorem is where those are spent.
+The two presentation-level statements hypothesise the topological properties of the presentation
+(continuity and strictness) rather than deriving them, and so carry no Tate, noetherian or
+completeness assumption; the headline theorem is where those are spent.
 
 ## Implementation notes
 
-`MvPowerSeries σ R` is a plain `def` for `(σ →₀ ℕ) → R`, so Mathlib's lemmas about
-`TensorProduct.piScalarRightHom` are stated about a type that `rw` and `simp` will not unfold to
-reach a goal phrased in power series. Two declarations answer this, and nothing else here crosses
-the gap:
+{forward_lean}`MvPowerSeries σ R` is a plain {lit}`def` for {forward_lean}`(σ →₀ ℕ) → R`, so
+Mathlib's lemmas about {name}`TensorProduct.piScalarRightHom` are stated about a type that
+{tactic}`rw` and {tactic}`simp` will not unfold to reach a goal phrased in power series. Two
+declarations answer this, and nothing else here crosses the gap:
 
-* `mvPowerSeriesBaseChange` ascribes the codomain of `TensorProduct.piScalarRightHom` as
-  `MvPowerSeries (Fin k) M`. The `simp` steps of the tensor induction behind
-  `restrictedMvPowerSeriesBaseChange` — `map_zero`, `map_add` — match that ascription; against the
-  unascribed `(Fin k →₀ ℕ) → M` form they rewrite to a term the goal no longer matches
+* {forward (full := TauCeti.Huber.mvPowerSeriesBaseChange)}`mvPowerSeriesBaseChange` ascribes the
+  codomain of {name}`TensorProduct.piScalarRightHom` as {forward_lean}`MvPowerSeries (Fin k) M`. The
+  {tactic}`simp` steps of the tensor induction behind
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange)}`restrictedMvPowerSeriesBaseChange`
+  — {name}`map_zero`, {name}`map_add` — match that ascription; against the unascribed
+  {forward_lean}`(Fin k →₀ ℕ) → M` form they rewrite to a term the goal no longer matches
   syntactically.
-* `mvPowerSeriesBaseChange_tmul` restates Mathlib's `piScalarRightHom_tmul` at the series type.
+* {forward (full := TauCeti.Huber.mvPowerSeriesBaseChange_tmul)}`mvPowerSeriesBaseChange_tmul`
+  restates Mathlib's {name (full := TensorProduct.piScalarRightHom_tmul)}`piScalarRightHom_tmul` at
+  the series type.
 
-The finite free equality is stated as `finPiEquiv (baseChange x) = tensorFinPiEquiv x` rather
-than through `(finPiEquiv …).symm`, because the equivalences' bodies are unexposed: `_apply`
-computes across the module boundary while `_symm_apply` on a *composite* does not. The isomorphism
-itself is then packaged separately, so consumers get a `LinearEquiv` without paying that cost.
+The finite free equality is stated as
+$`\operatorname{finPiEquiv}(\operatorname{baseChange}(x)) = \operatorname{tensorFinPiEquiv}(x)`
+rather than through $`\operatorname{finPiEquiv}^{-1}`, because the equivalences' bodies are
+unexposed:
+{forward (full := TauCeti.Huber.restrictedMvPowerSeriesFinPiEquiv_apply)}`restrictedMvPowerSeriesFinPiEquiv_apply`
+computes across the module boundary while a {lit}`_symm_apply` lemma on a _composite_ does not. The
+isomorphism itself is then packaged separately, so consumers get a {name}`LinearEquiv` without
+paying that cost.
 
-Coefficients are read through the `(· : (Fin k →₀ ℕ) → M)` ascription, as `IsRestricted` itself is
-phrased: `MvPowerSeries.coeff` is unavailable here because it is `R`-linear on `R`-valued series
-and so asks for `Semiring` on the coefficients, which a module of coefficients does not have.
+Coefficients are read through the ascription to {forward_lean}`(Fin k →₀ ℕ) → M`, as
+{name}`TauCeti.Huber.IsRestricted` itself is phrased: {name}`MvPowerSeries.coeff` is unavailable
+here because it is $`R`-linear on $`R`-valued series and so asks for {name}`Semiring` on the
+coefficients, which a module of coefficients does not have.
 
 ## Provenance
 
-Nothing here is ported. The ambient map is Mathlib's `TensorProduct.piScalarRightHom`, and the
-finite free case runs through Mathlib's `TensorProduct.comm` and `TensorProduct.piScalarRight`;
-everything else — the restricted comparison map, its coefficient lemmas, and the identification
-`restrictedMvPowerSeriesFinPiEquiv` — is this repository's own.
+Nothing here is ported. The ambient map is Mathlib's {name}`TensorProduct.piScalarRightHom`, and the
+finite free case runs through Mathlib's {name}`TensorProduct.comm` and
+{name}`TensorProduct.piScalarRight`; everything else — the restricted comparison map, its
+coefficient lemmas, and the identification
+{forward (full := TauCeti.Huber.restrictedMvPowerSeriesFinPiEquiv)}`restrictedMvPowerSeriesFinPiEquiv`
+— is this repository's own.
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB` @ `37bbdaeb9`, Apache-2.0), a prior formalisation of this
-material, **does** have counterparts, and they were consulted rather than ported:
-`Adic spaces/RestrictedModule.lean` defines `restrictedModule` and `restrictedModule.map` at
-module coefficients with `restrictedModule_map_surjective`, and `Adic spaces/Wedhorn828.lean`
-proves `muMap_bijective_of_finite` — Remark 8.29 in full, both halves, for `Module.Finite A M`.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB] @ [37bbdaeb9][AINTLIB-37bbdae], Apache-2.0), a
+prior formalisation of this material, *does* have counterparts, and they were consulted rather than
+ported: [Adic spaces/RestrictedModule.lean][AINTLIB-RM] defines
+[restrictedModule][AINTLIB-RM-57] and [restrictedModule.map][AINTLIB-RM-78] at module coefficients
+with [restrictedModule\_map\_surjective][AINTLIB-RM-155], and
+[Adic spaces/Wedhorn828.lean][AINTLIB-W] proves [muMap\_bijective\_of\_finite][AINTLIB-W-121] —
+Remark 8.29 in full, both halves, for a module that is {name}`Module.Finite`.
 
-The hypotheses differ, which is why this is a separate development rather than a port. AINTLIB
-fixes `M` to carry the *module topology* and assumes `Module.Finite A M`, deriving openness of
-`Aⁿ ↠ M` from its own `IsModuleTopology.isOpenMap_of_surjective_of_finite`, which the pinned
-Mathlib does not have; its section variables also include `HasLocLiftPowerBounded`, the typeclass
-this repository deliberately replaced. The presentation-level statements here instead take a
-strict presentation as a hypothesis and so carry no Tate, noetherian, completeness or
-module-topology assumption at all; `restrictedMvPowerSeriesBaseChange_bijective` then discharges
-that hypothesis for a finite `M` with its module topology over a complete noetherian Tate ring —
-openness of `Aⁿ ↠ M` is now Mathlib's own `IsModuleTopology.isOpenMap_of_surjective`, and
-strictness of the relation map comes from this repository's open mapping theorem on `Aᵐ`.
+The hypotheses differ, which is why this is a separate development rather than a port. AINTLIB fixes
+$`M` to carry the _module topology_ and assumes {name}`Module.Finite`, deriving openness of
+$`A^n \twoheadrightarrow M` from its own
+[IsModuleTopology.isOpenMap\_of\_surjective\_of\_finite][AINTLIB-NT-122], which
+the pinned Mathlib does not have; its section variables also include
+[HasLocLiftPowerBounded][AINTLIB-P-1570], the typeclass this repository deliberately replaced. The
+presentation-level statements here instead take a strict presentation as a hypothesis and so carry
+no Tate, noetherian, completeness or module-topology assumption at all;
+{forward (full := TauCeti.Huber.restrictedMvPowerSeriesBaseChange_bijective)}`restrictedMvPowerSeriesBaseChange_bijective`
+then discharges that hypothesis for a finite $`M` with its module topology over a complete
+noetherian Tate ring — openness of $`A^n \twoheadrightarrow M` is now Mathlib's own
+{name}`IsModuleTopology.isOpenMap_of_surjective`, and strictness of the relation map comes from this
+repository's open mapping theorem on $`A^m`.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Remark 8.29.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Remark 8.29.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-RM]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/RestrictedModule.lean
+[AINTLIB-RM-57]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/RestrictedModule.lean#L57
+[AINTLIB-RM-78]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/RestrictedModule.lean#L78
+[AINTLIB-RM-155]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/RestrictedModule.lean#L155
+[AINTLIB-W]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Wedhorn828.lean
+[AINTLIB-W-121]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Wedhorn828.lean#L121
+[AINTLIB-NT-122]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/NoetherianTateModules.lean#L122
+[AINTLIB-P-1570]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/Presheaf.lean#L1570
 -/
 
 public section
@@ -147,16 +198,16 @@ section Ambient
 variable {k : ℕ} {A M : Type*} [CommSemiring A] [TopologicalSpace A] [AddCommMonoid M]
   [TopologicalSpace M] [Module A M]
 
-/-- Mathlib's base-change map at the index type of `k`-variable power series, with its codomain
-ascribed as `MvPowerSeries (Fin k) M` rather than `(Fin k →₀ ℕ) → M`. It sends `m ⊗ₜ f` to
-`s ↦ coeff s f • m`. -/
+/-- Mathlib's base-change map at the index type of {lean}`k`-variable power series, with its
+codomain ascribed as {lean}`MvPowerSeries (Fin k) M` rather than {lean}`(Fin k →₀ ℕ) → M`. It sends
+$`m \otimes f` to $`s \mapsto \operatorname{coeff}(s, f) \cdot m`. -/
 abbrev mvPowerSeriesBaseChange :
     TensorProduct A M (MvPowerSeries (Fin k) A) →ₗ[A] MvPowerSeries (Fin k) M :=
   TensorProduct.piScalarRightHom A A M (Fin k →₀ ℕ)
 
 omit [TopologicalSpace A] [TopologicalSpace M] in
-/-- `mvPowerSeriesBaseChange` sends a pure tensor `m ⊗ₜ f` to the coefficientwise scalar action
-`s ↦ coeff s f • m`. -/
+/-- {name}`mvPowerSeriesBaseChange` sends a pure tensor $`m \otimes f` to the coefficientwise scalar
+action $`s \mapsto \operatorname{coeff}(s, f) \cdot m`. -/
 @[simp]
 theorem mvPowerSeriesBaseChange_tmul (m : M) (f : MvPowerSeries (Fin k) A) :
     mvPowerSeriesBaseChange (TensorProduct.tmul A m f)
@@ -169,8 +220,8 @@ theorem mvPowerSeriesBaseChange_tmul (m : M) (f : MvPowerSeries (Fin k) A) :
   TensorProduct.piScalarRightHom_tmul A A M (Fin k →₀ ℕ) m f
 
 omit [TopologicalSpace A] [TopologicalSpace M] in
-/-- The coefficient of `mvPowerSeriesBaseChange (m ⊗ₜ f)` at `s`, read through the function-type
-ascription that `IsRestricted` also uses. -/
+/-- The coefficient of {lean}`mvPowerSeriesBaseChange (m ⊗ₜ f)` at {lean}`s`, read through the
+function-type ascription that {name}`IsRestricted` also uses. -/
 @[simp]
 theorem coeff_mvPowerSeriesBaseChange_tmul (m : M) (f : MvPowerSeries (Fin k) A) (s : Fin k →₀ ℕ) :
     (mvPowerSeriesBaseChange (TensorProduct.tmul A m f) : (Fin k →₀ ℕ) → M) s
@@ -178,9 +229,10 @@ theorem coeff_mvPowerSeriesBaseChange_tmul (m : M) (f : MvPowerSeries (Fin k) A)
 
 /-- A pure tensor with restricted second factor base-changes to a restricted series.
 
-The hypothesis is `ContinuousSMul A M`, not `ContinuousConstSMul A M`: the continuity needed is of
-`a ↦ a • m` in the **scalar** variable, since it is the coefficients that vary and the vector that
-is fixed. `ContinuousConstSMul` gives continuity in the vector variable instead. -/
+The hypothesis is {lean}`ContinuousSMul A M`, not {lean}`ContinuousConstSMul A M`: the continuity
+needed is of $`a \mapsto a \cdot m` in the *scalar* variable, since it is the coefficients that vary
+and the vector that is fixed. {name}`ContinuousConstSMul` gives continuity in the vector variable
+instead. -/
 theorem IsRestricted.mvPowerSeriesBaseChange_tmul [ContinuousSMul A M] {f : MvPowerSeries (Fin k) A}
     (hf : IsRestricted f) (m : M) :
     IsRestricted (mvPowerSeriesBaseChange (TensorProduct.tmul A m f)) := by
@@ -189,15 +241,15 @@ theorem IsRestricted.mvPowerSeriesBaseChange_tmul [ContinuousSMul A M] {f : MvPo
 
 end Ambient
 
-/-! ### Between the restricted objects -/
+/-! # Between the restricted objects -/
 
 section Restricted
 
 variable {k : ℕ} {A M : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
   [AddCommMonoid M] [TopologicalSpace M] [Module A M] [ContinuousSMul A M] [ContinuousAdd M]
 
-/-- Base change of an element of `M ⊗[A] A⟨T₁, …, Tₖ⟩`, read in the ambient series, is
-restricted. -/
+/-- Base change of an element of $`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle`, read in the
+ambient series, is restricted. -/
 private theorem isRestricted_mvPowerSeriesBaseChange_map
     (x : TensorProduct A M (restrictedMvPowerSeriesSubring k A)) :
     IsRestricted (mvPowerSeriesBaseChange
@@ -207,11 +259,12 @@ private theorem isRestricted_mvPowerSeriesBaseChange_map
       simpa using (mem_restrictedMvPowerSeriesSubring.mp f.property).mvPowerSeriesBaseChange_tmul m
   | add y z hy hz => simpa using hy.add hz
 
-/-- **The comparison map of Wedhorn Remark 8.29**: `M ⊗[A] A⟨T₁, …, Tₖ⟩ →ₗ[A] M⟨T₁, …, Tₖ⟩`.
+/-- *The comparison map of Wedhorn Remark 8.29*: the $`A`-linear map
+$`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \to M\langle T_1, \ldots, T_k\rangle`.
 
 Mathlib's base-change map restricted on both sides. Remark 8.29 asserts that it is an isomorphism
-when `M` is finitely generated over a complete noetherian Tate ring; that is
-`restrictedMvPowerSeriesBaseChange_bijective` below. -/
+when {lean}`M` is finitely generated over a complete noetherian Tate ring; that is
+{forward}`restrictedMvPowerSeriesBaseChange_bijective` below. -/
 noncomputable def restrictedMvPowerSeriesBaseChange :
     TensorProduct A M (restrictedMvPowerSeriesSubring k A) →ₗ[A]
       restrictedMvPowerSeriesSubmodule k A M :=
@@ -221,9 +274,9 @@ noncomputable def restrictedMvPowerSeriesBaseChange :
     fun x ↦ mem_restrictedMvPowerSeriesSubmodule.mpr
       (isRestricted_mvPowerSeriesBaseChange_map x)
 
-/-- Read in the ambient series, `restrictedMvPowerSeriesBaseChange` is `mvPowerSeriesBaseChange`
-of the underlying series. The definition's body is not exposed, so this is how a consumer computes
-with it. -/
+/-- Read in the ambient series, {name}`restrictedMvPowerSeriesBaseChange` is
+{name}`mvPowerSeriesBaseChange` of the underlying series. The definition's body is not exposed, so
+this is how a consumer computes with it. -/
 @[simp]
 theorem coe_restrictedMvPowerSeriesBaseChange
     (x : TensorProduct A M (restrictedMvPowerSeriesSubring k A)) :
@@ -233,8 +286,8 @@ theorem coe_restrictedMvPowerSeriesBaseChange
       = mvPowerSeriesBaseChange
           (TensorProduct.map LinearMap.id restrictedMvPowerSeriesSubringVal.toLinearMap x) := (rfl)
 
-/-- Read in the ambient series, `restrictedMvPowerSeriesBaseChange` agrees with
-`mvPowerSeriesBaseChange` on a pure tensor. -/
+/-- Read in the ambient series, {name}`restrictedMvPowerSeriesBaseChange` agrees with
+{name}`mvPowerSeriesBaseChange` on a pure tensor. -/
 theorem coe_restrictedMvPowerSeriesBaseChange_tmul (m : M)
     (f : restrictedMvPowerSeriesSubring k A) :
     ((restrictedMvPowerSeriesBaseChange (TensorProduct.tmul A m f) :
@@ -248,8 +301,8 @@ theorem coe_restrictedMvPowerSeriesBaseChange_tmul (m : M)
   rfl
 
 
-/-- The coefficient of `restrictedMvPowerSeriesBaseChange (m ⊗ₜ f)` at `s`, read through the
-function-type ascription that `IsRestricted` also uses. -/
+/-- The coefficient of {lean}`restrictedMvPowerSeriesBaseChange (m ⊗ₜ f)` at {lean}`s`, read through
+the function-type ascription that {name}`IsRestricted` also uses. -/
 @[simp]
 theorem coeff_restrictedMvPowerSeriesBaseChange_tmul (m : M)
     (f : restrictedMvPowerSeriesSubring k A) (s : Fin k →₀ ℕ) :
@@ -259,10 +312,10 @@ theorem coeff_restrictedMvPowerSeriesBaseChange_tmul (m : M)
   rw [coe_restrictedMvPowerSeriesBaseChange_tmul]
   exact coeff_mvPowerSeriesBaseChange_tmul m _ s
 
-/-- **The comparison map is natural in `M`.** An `A`-linear `φ : M → N` continuous at `0`
-commutes with
-base change, so a presentation of `M` can be pushed through `M ↦ M⟨T₁, …, Tₖ⟩`. This is the
-naturality the finitely generated case of Remark 8.29 runs on. -/
+/-- *The comparison map is natural in {lean}`M`.* An {lean}`A`-linear $`\varphi : M \to N`
+continuous at $`0` commutes with base change, so a presentation of {lean}`M` can be pushed through
+$`M \mapsto M\langle T_1, \ldots, T_k\rangle`. This is the naturality the finitely generated case of
+Remark 8.29 runs on. -/
 @[simp]
 theorem restrictedMvPowerSeriesSubmoduleMap_baseChange {N : Type*} [AddCommMonoid N]
     [TopologicalSpace N] [Module A N] [ContinuousSMul A N] [ContinuousAdd N]
@@ -280,14 +333,15 @@ theorem restrictedMvPowerSeriesSubmoduleMap_baseChange {N : Type*} [AddCommMonoi
 
 end Restricted
 
-/-! ### The finite free case of Remark 8.29 -/
+/-! # The finite free case of Remark 8.29 -/
 
 section FiniteFree
 
 variable {k n : ℕ} {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- `(Fin n → A)⟨T₁, …, Tₖ⟩ ≃ₗ[A] Fin n → A⟨T₁, …, Tₖ⟩`: a restricted series with finite-tuple
-coefficients is the tuple of its component series. -/
+/-- the $`A`-linear equivalence
+$`(\operatorname{Fin}(n) \to A)\langle T_1, \ldots, T_k\rangle \simeq (\operatorname{Fin}(n) \to A\langle T_1, \ldots, T_k\rangle)`:
+a restricted series with finite-tuple coefficients is the tuple of its component series. -/
 noncomputable def restrictedMvPowerSeriesFinPiEquiv (k n : ℕ) (A : Type*) [CommRing A]
     [TopologicalSpace A] [NonarchimedeanRing A] :
     restrictedMvPowerSeriesSubmodule k A (Fin n → A) ≃ₗ[A]
@@ -295,8 +349,9 @@ noncomputable def restrictedMvPowerSeriesFinPiEquiv (k n : ℕ) (A : Type*) [Com
   (restrictedMvPowerSeriesSubmodulePiEquiv k A fun _ : Fin n ↦ A).trans
     (LinearEquiv.piCongrRight fun _ ↦ (restrictedMvPowerSeriesSubringLinearEquiv k A).symm)
 
-/-- `(Fin n → A) ⊗[A] A⟨T₁, …, Tₖ⟩ ≃ₗ[A] Fin n → A⟨T₁, …, Tₖ⟩`, from Mathlib: the tensor factors
-through the finite index. -/
+/-- the $`A`-linear equivalence
+$`(\operatorname{Fin}(n) \to A) \otimes_{A} A\langle T_1, \ldots, T_k\rangle \simeq (\operatorname{Fin}(n) \to A\langle T_1, \ldots, T_k\rangle)`,
+from Mathlib: the tensor factors through the finite index. -/
 noncomputable def tensorFinPiEquiv (k n : ℕ) (A : Type*) [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] :
     TensorProduct A (Fin n → A) (restrictedMvPowerSeriesSubring k A) ≃ₗ[A]
@@ -304,8 +359,8 @@ noncomputable def tensorFinPiEquiv (k n : ℕ) (A : Type*) [CommRing A] [Topolog
   (TensorProduct.comm A _ _).trans
     (TensorProduct.piScalarRight A A (restrictedMvPowerSeriesSubring k A) (Fin n))
 
-/-- `restrictedMvPowerSeriesFinPiEquiv` reads off the `i`-th component series: its `s`-th
-coefficient is the `i`-th entry of `f`'s. -/
+/-- {name}`restrictedMvPowerSeriesFinPiEquiv` reads off the {lean}`i`-th component series: its
+{lean}`s`-th coefficient is the {lean}`i`-th entry of {lean}`f`'s. -/
 @[simp]
 theorem restrictedMvPowerSeriesFinPiEquiv_apply
     (f : restrictedMvPowerSeriesSubmodule k A (Fin n → A)) (i : Fin n) (s : Fin k →₀ ℕ) :
@@ -318,9 +373,9 @@ theorem restrictedMvPowerSeriesFinPiEquiv_apply
     LinearEquiv.piCongrRight_apply, coe_restrictedMvPowerSeriesSubringLinearEquiv_symm,
     restrictedMvPowerSeriesSubmodulePiEquiv_apply]
 
-/-- `restrictedMvPowerSeriesFinPiEquiv.symm` assembles a tuple of component series into a
-tuple-valued series: the `i`-th entry of its `s`-th coefficient is the `s`-th coefficient of the
-`i`-th component. -/
+/-- {lean}`(restrictedMvPowerSeriesFinPiEquiv k n A).symm` assembles a tuple of component series
+into a tuple-valued series: the {lean}`i`-th entry of its {lean}`s`-th coefficient is the
+{lean}`s`-th coefficient of the {lean}`i`-th component. -/
 @[simp]
 theorem restrictedMvPowerSeriesFinPiEquiv_symm_apply
     (g : Fin n → restrictedMvPowerSeriesSubring k A) (i : Fin n) (s : Fin k →₀ ℕ) :
@@ -335,19 +390,20 @@ theorem restrictedMvPowerSeriesFinPiEquiv_symm_apply
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- `tensorFinPiEquiv` on a pure tensor is the scalar action componentwise. -/
+/-- {name}`tensorFinPiEquiv` on a pure tensor is the scalar action componentwise. -/
 @[simp]
 theorem tensorFinPiEquiv_tmul (m : Fin n → A) (f : restrictedMvPowerSeriesSubring k A) (i : Fin n) :
     tensorFinPiEquiv k n A (TensorProduct.tmul A m f) i = m i • f := by
   simp only [tensorFinPiEquiv, LinearEquiv.trans_apply, TensorProduct.comm_tmul,
     TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul]
 
-/-- **Wedhorn Remark 8.29 for a finite free module**: transported along the two identifications,
+/-- *Wedhorn Remark 8.29 for a finite free module*: transported along the two identifications,
 the comparison map is Mathlib's tensor-pi equivalence. Both are isomorphisms, so the comparison
 map is one too.
 
-The whole content is commutativity of `A`: the tensor side produces `m i * coeff s f` and the
-comparison map produces `coeff s f * m i`. -/
+The whole content is commutativity of {lean}`A`: the tensor side produces
+$`m(i) \cdot \operatorname{coeff}(s, f)` and the comparison map produces
+$`\operatorname{coeff}(s, f) \cdot m(i)`. -/
 @[simp]
 theorem restrictedMvPowerSeriesFinPiEquiv_baseChange
     (x : TensorProduct A (Fin n → A) (restrictedMvPowerSeriesSubring k A)) :
@@ -365,16 +421,17 @@ theorem restrictedMvPowerSeriesFinPiEquiv_baseChange
       rw [mul_comm, MvPowerSeries.coeff_apply]
   | add y z hy hz => simp [hy, hz]
 
-/-- **Remark 8.29 for a finite free module, as an isomorphism.** The comparison map
-`restrictedMvPowerSeriesBaseChange` at `M = Fin n → A`, packaged as a linear equivalence; see
-`restrictedMvPowerSeriesBaseChangeFinEquiv_apply` for the identification with the map itself. -/
+/-- *Remark 8.29 for a finite free module, as an isomorphism.* The comparison map
+{name}`restrictedMvPowerSeriesBaseChange` at {forward_lean}`M = Fin n → A`, packaged as a linear
+equivalence; see {forward}`restrictedMvPowerSeriesBaseChangeFinEquiv_apply` for the identification
+with the map itself. -/
 noncomputable def restrictedMvPowerSeriesBaseChangeFinEquiv (k n : ℕ) (A : Type*) [CommRing A]
     [TopologicalSpace A] [NonarchimedeanRing A] :
     TensorProduct A (Fin n → A) (restrictedMvPowerSeriesSubring k A) ≃ₗ[A]
       restrictedMvPowerSeriesSubmodule k A (Fin n → A) :=
   (tensorFinPiEquiv k n A).trans (restrictedMvPowerSeriesFinPiEquiv k n A).symm
 
-/-- The finite free isomorphism *is* the comparison map. -/
+/-- The finite free isomorphism _is_ the comparison map. -/
 @[simp]
 theorem restrictedMvPowerSeriesBaseChangeFinEquiv_apply
     (x : TensorProduct A (Fin n → A) (restrictedMvPowerSeriesSubring k A)) :
@@ -382,7 +439,7 @@ theorem restrictedMvPowerSeriesBaseChangeFinEquiv_apply
   rw [restrictedMvPowerSeriesBaseChangeFinEquiv, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_eq, restrictedMvPowerSeriesFinPiEquiv_baseChange]
 
-/-- **The comparison map is bijective for a finite free module** — Remark 8.29's conclusion in the
+/-- *The comparison map is bijective for a finite free module* — Remark 8.29's conclusion in the
 base case, in the form a reduction argument consumes. -/
 theorem restrictedMvPowerSeriesBaseChange_fin_bijective :
     Function.Bijective (restrictedMvPowerSeriesBaseChange :
@@ -396,23 +453,25 @@ theorem restrictedMvPowerSeriesBaseChange_fin_bijective :
   rw [h]
   exact (restrictedMvPowerSeriesBaseChangeFinEquiv k n A).bijective
 
-/-- **Remark 8.29's comparison map is surjective for a finitely generated module.** If `M` is
-presented by a surjection `Aᵐ ↠ M` that is continuous at `0` and pushes the neighbourhoods of `0`
-forward, then every restricted series with coefficients in `M` comes from `M ⊗[A] A⟨T₁, …, Tₖ⟩`.
+/-- *Remark 8.29's comparison map is surjective for a finitely generated module.* If {lean}`M` is
+presented by a surjection $`A^m \twoheadrightarrow M` that is continuous at $`0` and pushes the
+neighbourhoods of $`0` forward, then every restricted series with coefficients in {lean}`M` comes
+from $`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle`.
 
 The three ingredients meet here and each supplies one thing. The presentation lifts a restricted
-series over `M` to one over `Aᵐ` (`restrictedMvPowerSeriesSubmoduleMap_surjective`, where `hmap` is
-what makes the lifted coefficients converge); the finite free case identifies that with a tensor
-(`restrictedMvPowerSeriesBaseChange_fin_bijective`); and naturality carries it back down
-(`restrictedMvPowerSeriesSubmoduleMap_baseChange`). No noetherian hypothesis and no property of
-the kernel are needed — those enter only for *injectivity*, which is the other half of Remark 8.29
-and is `restrictedMvPowerSeriesBaseChange_injective_of_presentation`.
+series over {lean}`M` to one over $`A^m` ({name}`restrictedMvPowerSeriesSubmoduleMap_surjective`,
+where {lean}`hmap` is what makes the lifted coefficients converge); the finite free case identifies
+that with a tensor ({name}`restrictedMvPowerSeriesBaseChange_fin_bijective`); and naturality carries
+it back down ({name}`restrictedMvPowerSeriesSubmoduleMap_baseChange`). No noetherian hypothesis and
+no property of the kernel are needed — those enter only for _injectivity_, which is the other half
+of Remark 8.29 and is {forward}`restrictedMvPowerSeriesBaseChange_injective_of_presentation`.
 
-`hmap` is stated as the filter inequality the proof consumes rather than as `IsOpenMap p`, which is
-strictly stronger: `M` carries `ContinuousAdd` rather than `IsTopologicalAddGroup`, so without
-translation invariance global openness does not follow from openness at `0`. A caller holding
-`IsOpenMap p` passes `map_zero p ▸ hopen.nhds_le 0`; over a complete Tate ring that open map is
-`LinearMap.isOpenMap_of_isTateRing`. -/
+{lean}`hmap` is stated as the filter inequality the proof consumes rather than as
+{lean}`IsOpenMap p`, which is strictly stronger: {lean}`M` carries {name}`ContinuousAdd` rather than
+{name}`IsTopologicalAddGroup`, so without translation invariance global openness does not follow
+from openness at $`0`. A caller holding {lean}`IsOpenMap p` passes
+{lean}`fun hopen : IsOpenMap p => (map_zero p ▸ hopen.nhds_le 0 : nhds (0 : M) ≤ Filter.map p (nhds 0))`;
+over a complete Tate ring that open map is {name}`LinearMap.isOpenMap_of_isTateRing`. -/
 theorem restrictedMvPowerSeriesBaseChange_surjective_of_presentation {m : ℕ} {M : Type*}
     [AddCommMonoid M] [TopologicalSpace M] [Module A M] [ContinuousAdd M]
     [ContinuousSMul A M] [(nhds (0 : Fin m → A)).IsCountablyGenerated]
@@ -427,11 +486,12 @@ theorem restrictedMvPowerSeriesBaseChange_surjective_of_presentation {m : ℕ} {
   exact ⟨TensorProduct.map p LinearMap.id z, by
     rw [← restrictedMvPowerSeriesSubmoduleMap_baseChange p hp z, hz, hx]⟩
 
-/-- **Remark 8.29's comparison map is injective for a finitely generated module.** Given a
-presentation `Aⁿ →[u] Aᵐ →[p] M → 0` whose first map is strict onto its image, the comparison map
-`M ⊗[A] A⟨T₁, …, Tₖ⟩ → M⟨T₁, …, Tₖ⟩` is injective. With
-`restrictedMvPowerSeriesBaseChange_surjective_of_presentation` this gives Remark 8.29,
-`restrictedMvPowerSeriesBaseChange_bijective`, once a strict presentation is in hand.
+/-- *Remark 8.29's comparison map is injective for a finitely generated module.* Given a
+presentation $`A^n \xrightarrow{u} A^m \xrightarrow{p} M \to 0` whose first map is strict onto its
+image, the comparison map
+$`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \to M\langle T_1, \ldots, T_k\rangle` is injective.
+With {name}`restrictedMvPowerSeriesBaseChange_surjective_of_presentation` this gives Remark 8.29,
+{forward}`restrictedMvPowerSeriesBaseChange_bijective`, once a strict presentation is in hand.
 
 The proof is a four lemma applied to
 
@@ -441,22 +501,23 @@ Aⁿ ⊗ A⟨T⟩ ⟶ Aᵐ ⊗ A⟨T⟩ ⟶ M ⊗ A⟨T⟩ ⟶ 0
 Aⁿ⟨T⟩     ⟶ Aᵐ⟨T⟩     ⟶ M⟨T⟩
 ```
 
-with the comparison map at `Aⁿ`, at `Aᵐ` and at `M` down the sides. Each input is already
+with the comparison map at $`A^n`, at $`A^m` and at {lean}`M` down the sides. Each input is already
 available: the top row is exact because tensoring is right exact, the bottom row is
-`restrictedMvPowerSeriesSubmoduleMap_range_eq_ker`, the two outer verticals are bijective by
-`restrictedMvPowerSeriesBaseChange_fin_bijective`, and the squares commute by
-`restrictedMvPowerSeriesSubmoduleMap_baseChange`.
+{name}`restrictedMvPowerSeriesSubmoduleMap_range_eq_ker`, the two outer verticals are bijective by
+{name}`restrictedMvPowerSeriesBaseChange_fin_bijective`, and the squares commute by
+{name}`restrictedMvPowerSeriesSubmoduleMap_baseChange`.
 
-`M` is asked to be an `AddCommGroup`, where the rest of this file works with `AddCommMonoid`: a
-diagram chase subtracts, and Mathlib's four lemma is stated over `AddCommGroup` for that reason.
-Nothing else here needs it.
+{lean}`M` is asked to be an {name}`AddCommGroup`, where the rest of this file works with
+{name}`AddCommMonoid`: a diagram chase subtracts, and Mathlib's four lemma is stated over
+{name}`AddCommGroup` for that reason. Nothing else here needs it.
 
-`hstrict` is the one input the presentation does not supply. It holds as soon as `range u` is
-closed in `Aᵐ`, and over a complete noetherian Tate ring every submodule of a finitely generated
-module is closed (`TauCeti.Huber.isClosed_of_isNoetherian`). That deduction is made once, in
-`TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap`; here strictness is
-hypothesised, exactly as `restrictedMvPowerSeriesSubmoduleMap_range_eq_ker` hypothesises it, so
-that this statement carries no hypothesis on `A` beyond the ambient ones. -/
+{lean}`hstrict` is the one input the presentation does not supply. It holds as soon as
+{lean}`LinearMap.range u` is closed in $`A^m`, and over a complete noetherian Tate ring every
+submodule of a finitely generated module is closed ({name}`TauCeti.Huber.isClosed_of_isNoetherian`).
+That deduction is made once, in
+{name}`TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap`; here strictness is
+hypothesised, exactly as {name}`restrictedMvPowerSeriesSubmoduleMap_range_eq_ker` hypothesises it,
+so that this statement carries no hypothesis on {lean}`A` beyond the ambient ones. -/
 theorem restrictedMvPowerSeriesBaseChange_injective_of_presentation {m : ℕ} {M : Type*}
     [AddCommGroup M] [TopologicalSpace M] [Module A M] [ContinuousAdd M] [ContinuousSMul A M]
     [(nhds (0 : Fin n → A)).IsCountablyGenerated] (u : (Fin n → A) →ₗ[A] (Fin m → A))
@@ -495,26 +556,29 @@ variable {k : ℕ} {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup 
   {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M] [TopologicalSpace M]
   [ContinuousAdd M] [IsModuleTopology A M]
 
-/-- **Remark 8.29.** Over a complete noetherian Tate ring `A`, the comparison map
-`M ⊗[A] A⟨T₁, …, Tₖ⟩ → M⟨T₁, …, Tₖ⟩` is bijective for every finitely generated `A`-module `M`
-"endowed with its canonical topology (Proposition 6.18(1))" — Mathlib's module topology,
-`IsModuleTopology A M`, which every complete first-countable module topology on `M` is
-(`TauCeti.Huber.IsTateRing.isModuleTopology`).
+/-- *Remark 8.29.* Over a complete noetherian Tate ring {lean}`A`, the comparison map
+$`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \to M\langle T_1, \ldots, T_k\rangle` is bijective
+for every finitely generated {lean}`A`-module {lean}`M` "endowed with its canonical topology
+(Proposition 6.18(1))" — Mathlib's module topology, {lean}`IsModuleTopology A M`, which every
+complete first-countable module topology on {lean}`M` is
+({name}`TauCeti.Huber.IsTateRing.isModuleTopology`).
 
-This is Wedhorn's argument as he gives it: choose a presentation `Aⁿ →[u] Aᵐ →[p] M → 0` with `u`
-strict and `p` open — `TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap`, which
-is where `A` being Tate, noetherian and complete is spent — and apply the two presentation-level
-halves, `restrictedMvPowerSeriesBaseChange_injective_of_presentation` and
-`restrictedMvPowerSeriesBaseChange_surjective_of_presentation`. Openness of `p` is passed to the
-latter as the filter inequality it consumes, and strictness of `u` to the former as the openness
-at `0` of `u.rangeRestrict`, read off through
-`LinearMap.isStrictMap_iff_isOpenQuotientMap_rangeRestrict`.
+This is Wedhorn's argument as he gives it: choose a presentation
+$`A^n \xrightarrow{u} A^m \xrightarrow{p} M \to 0` with $`u` strict and $`p` open —
+{name}`TauCeti.Huber.IsTateRing.exists_presentation_isStrictMap_isOpenMap`, which is where {lean}`A`
+being Tate, noetherian and complete is spent — and apply the two presentation-level halves,
+{name}`restrictedMvPowerSeriesBaseChange_injective_of_presentation` and
+{name}`restrictedMvPowerSeriesBaseChange_surjective_of_presentation`. Openness of $`p` is passed to
+the latter as the filter inequality it consumes, and strictness of $`u` to the former as the
+openness at $`0` of {name}`LinearMap.rangeRestrict` of $`u`, read off through
+{name}`LinearMap.isStrictMap_iff_isOpenQuotientMap_rangeRestrict`.
 
-No completeness or separation of `M` is assumed: the presentation is open because the module
-topology is the quotient topology along `Aᵐ ↠ M`, and strict because its relations have closed
-range in `Aᵐ`. `ContinuousAdd M` appears among the hypotheses only because `M⟨T₁, …, Tₖ⟩` is a
-submodule under it; it follows from `IsModuleTopology A M` (`IsModuleTopology.toContinuousAdd`),
-which instance search cannot use since `A` does not occur in the goal. -/
+No completeness or separation of {lean}`M` is assumed: the presentation is open because the module
+topology is the quotient topology along $`A^m \twoheadrightarrow M`, and strict because its
+relations have closed range in $`A^m`. {lean}`ContinuousAdd M` appears among the hypotheses only
+because $`M\langle T_1, \ldots, T_k\rangle` is a submodule under it; it follows from
+{lean}`IsModuleTopology A M` ({name}`IsModuleTopology.toContinuousAdd`), which instance search
+cannot use since {lean}`A` does not occur in the goal. -/
 theorem restrictedMvPowerSeriesBaseChange_bijective :
     Function.Bijective (restrictedMvPowerSeriesBaseChange :
       TensorProduct A M (restrictedMvPowerSeriesSubring k A) →
@@ -528,16 +592,17 @@ theorem restrictedMvPowerSeriesBaseChange_bijective :
       (map_zero p ▸ hopen.nhds_le 0)⟩
 
 variable (k A M) in
-/-- **Remark 8.29**, packaged: `M ⊗[A] A⟨T₁, …, Tₖ⟩ ≃ₗ[A] M⟨T₁, …, Tₖ⟩` for a finite module `M`
-with its module topology over a complete noetherian Tate ring.
-`restrictedMvPowerSeriesBaseChange_bijective` is the content. -/
+/-- *Remark 8.29*, packaged: the $`A`-linear equivalence
+$`M \otimes_{A} A\langle T_1, \ldots, T_k\rangle \simeq M\langle T_1, \ldots, T_k\rangle` for a
+finite module {lean}`M` with its module topology over a complete noetherian Tate ring.
+{name}`restrictedMvPowerSeriesBaseChange_bijective` is the content. -/
 noncomputable def restrictedMvPowerSeriesBaseChangeEquiv :
     TensorProduct A M (restrictedMvPowerSeriesSubring k A) ≃ₗ[A]
       restrictedMvPowerSeriesSubmodule k A M :=
   LinearEquiv.ofBijective restrictedMvPowerSeriesBaseChange
     restrictedMvPowerSeriesBaseChange_bijective
 
-/-- `restrictedMvPowerSeriesBaseChangeEquiv` *is* the comparison map. -/
+/-- {name}`restrictedMvPowerSeriesBaseChangeEquiv` _is_ the comparison map. -/
 @[simp]
 theorem restrictedMvPowerSeriesBaseChangeEquiv_apply
     (x : TensorProduct A M (restrictedMvPowerSeriesSubring k A)) :

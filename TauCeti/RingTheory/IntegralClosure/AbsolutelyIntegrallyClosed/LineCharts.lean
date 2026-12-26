@@ -27,38 +27,44 @@ import TauCeti.RingTheory.Noetherian.LinearMap
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Separable
 import TauCeti.RingTheory.Spectrum.Prime.Idempotent
 import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris descent and Kummer surjectivity for two charts of a line
 
-For commutative rings `A → B, C → D` with `D = B[1 / t] = C[1 / s]`, `t * s = 1` in `D`, and `D`
-integral over `A[t, s]`, together with an ideal `I` of `A` satisfying an extension-divisibility
-condition along `algebraMap A D` (and, for clopen descent, such that `A` surjects onto the fibre
-product `B ×_D C`), this file proves the commutative algebra behind Mayer–Vietoris exactness of
-locally constant `ZMod ℓ`-valued functions on spectra modulo `I`:
+For commutative rings $`A \to B, C \to D` with $`D = B[1 / t] = C[1 / s]`, $`t \cdot s = 1` in $`D`,
+and $`D` integral over $`A[t, s]`, together with an ideal $`I` of $`A` satisfying an
+extension-divisibility condition along {name}`algebraMap` from $`A` to $`D` (and, for clopen
+descent, such that $`A` surjects onto the fibre product $`B \times_D C`), this file proves the
+commutative algebra behind Mayer–Vietoris exactness of locally constant
+{forward_lean}`ZMod ℓ`-valued functions on spectra modulo $`I`:
 
-* `TauCeti.exists_eq_basicOpen_of_isClopen_of_preimage_eq`: when `A` surjects onto `B ×_D C`,
-  `D` is integral over `A[t, s]` with `t * s = 1`, and `I` satisfies the extension-divisibility
-  property, compatible clopens of `Spec (B / J)` and `Spec (C / L)` descend to a basic open of a
-  single element of `A`.
-* `TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_pow_eq_mul`: general Kummer surjectivity
-  from an `ℓ`-th-power factorization hypothesis.
-* `TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_isLocalRing`,
-  `TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_away`: when `D` is a domain, `A`, `B`, `C`
-  are absolutely integrally closed, `ℓ` is invertible in `A`, and `I` satisfies extension
-  divisibility along `algebraMap A D`, every locally constant `ZMod ℓ`-valued function on
-  `Spec (D / K)` is a difference of pullbacks from `Spec (B / J)` and `Spec (C / L)`, either when
-  `A` is local or when `B = A[1/a]` with `a * (1 - t) = 1`, `(a - 1) * (s - 1) = 1`, and either
-  `a * (a - 1) ∈ I` or every `r ∈ I` admits `ε` with `ε + r * ε ^ 2 = 1`.
+* {forward}`TauCeti.exists_eq_basicOpen_of_isClopen_of_preimage_eq`: when $`A` surjects onto
+  $`B \times_D C`, $`D` is integral over $`A[t, s]` with $`t \cdot s = 1`, and $`I` satisfies the
+  extension-divisibility property, compatible clopens of $`\operatorname{Spec} (B / J)` and
+  $`\operatorname{Spec} (C / L)` descend to a basic open of a single element of $`A`.
+* {forward}`TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_pow_eq_mul`: general Kummer
+  surjectivity from an $`\mathcal{l}`-th-power factorization hypothesis.
+* {forward}`TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_isLocalRing`,
+  {forward}`TauCeti.exists_locallyConstant_eq_comap_sub_comap_of_away`: when $`D` is a domain, $`A`,
+  $`B`, $`C` are absolutely integrally closed, $`\mathcal{l}` is invertible in $`A`, and $`I`
+  satisfies extension divisibility along {name}`algebraMap` from $`A` to $`D`, every locally
+  constant {forward_lean}`ZMod ℓ`-valued function on $`\operatorname{Spec} (D / K)` is a difference
+  of pullbacks from $`\operatorname{Spec} (B / J)` and $`\operatorname{Spec} (C / L)`, either when
+  $`A` is local or when $`B = A[1/a]` with $`a \cdot (1 - t) = 1`, $`(a - 1) \cdot (s - 1) = 1`, and
+  either $`a \cdot (a - 1) \in I` or every $`r \in I` admits $`\varepsilon` with
+  $`\varepsilon + r \cdot \varepsilon^2 = 1`.
 
 ## Provenance
 
-Adapted from `New.Variety.exists_eq_basicOpen_of_isClopen_of_preimage_eq` and
-`New.Variety.exists_eq_locConstSpec_map_sub_map` in
-`src/Lib/Cohomology/ProperBaseChange/LineCharts.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), expressed over
-TauCeti's `TauCeti.IsAbsolutelyIntegrallyClosed`, `TauCeti.HenselianLocalRing.exists_eq_aeval`, and
-`PrimeSpectrum.fiberIdempotent`.
+Adapted from the source's clopen-descent theorem (the counterpart of
+{forward}`TauCeti.exists_eq_basicOpen_of_isClopen_of_preimage_eq`) and the source's
+Kummer-surjectivity theorem in the source's file src/Lib/Cohomology/ProperBaseChange/LineCharts.lean
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+expressed over TauCeti's {name}`TauCeti.IsAbsolutelyIntegrallyClosed`,
+{name}`TauCeti.HenselianLocalRing.exists_eq_aeval`, and {name}`PrimeSpectrum.fiberIdempotent`.
 -/
 
 public section
@@ -154,9 +160,10 @@ private theorem exists_sum_smul_eq_of_mem_sup {R S D E : Type*} [CommRing R] [Co
       (Submodule.span_span_of_tower R _ _).le
   exact (Submodule.mem_span_image_finset_iff_exists_fun _).mp (h_img (h_le hΨ))
 
-/-- Build a finitely generated Noetherian subring `R ≤ A` and a finite `R`-submodule `Y ⊆ D`
-containing `insert 1 G` such that every power `Y ^ n` sits inside a finitely generated `R`-module
-`M ≤ P ⊔ Q ⊔ Y` with `P ≤ B`, `Q ≤ C`, and `P * Q ≤ M`. -/
+/-- Build a finitely generated Noetherian subring $`R \le A` and a finite $`R`-submodule
+$`Y \subseteq D` containing {lean}`insert 1 G` such that every power $`Y^n` sits inside a finitely
+generated $`R`-module $`M \le P \sqcup Q \sqcup Y` with $`P \le B`, $`Q \le C`, and
+$`P \cdot Q \le M`. -/
 private theorem exists_isNoetherian_pow_le_fg (hts : algebraMap B D t * algebraMap C D s = 1)
     (hD : ∀ x : D, IsIntegral (Algebra.adjoin A {algebraMap B D t, algebraMap C D s}) x)
     (G : Set D) [Finite G] :
@@ -215,8 +222,9 @@ private theorem exists_isNoetherian_pow_le_fg (hts : algebraMap B D t * algebraM
   simp only [Set.mem_union, Set.mem_Icc] at hx ⊢
   omega
 
-/-- Lift a pair of idempotents `x : B` and `y : C` modulo `I` whose cross-differences in `D` are
-divisible by `ϖ ∈ I` to a single element `k : A` congruent to `x` and `y` modulo `I`. -/
+/-- Lift a pair of idempotents $`x : B` and $`y : C` modulo {lean}`I` whose cross-differences in
+{lean}`D` are divisible by $`\varpi \in I` to a single element $`k : A` congruent to {lean}`x` and
+{lean}`y` modulo {lean}`I`. -/
 private theorem exists_common_lift_of_isIdempotentElem
     (hts : algebraMap B D t * algebraMap C D s = 1)
     (hD : ∀ x : D, IsIntegral (Algebra.adjoin A {algebraMap B D t, algebraMap C D s}) x)
@@ -289,11 +297,12 @@ private theorem exists_common_lift_of_isIdempotentElem
        simp [hy, n, IsIdempotentElem.pow_succ_eq, Algebra.smul_def,
          quotient_mk_map_eq_zero I _ hϖ]⟩
 
-/-- Clopen descent for two charts of a line modulo `I`: assuming `t * s = 1` in `D`, `D` is
-integral over `A[t, s]`, `A` surjects onto the fibre product `B ×_D C`, and any two elements of
-`I.map (algebraMap A D)` are simultaneously divisible by `algebraMap A D i` for some `i ∈ I`, any
-pair of compatible clopens of `Spec (B / J)` and `Spec (C / L)` descends to a basic open of a
-single element `k : A`. -/
+/-- Clopen descent for two charts of a line modulo {lean}`I`: assuming $`t \cdot s = 1` in
+{lean}`D`, {lean}`D` is integral over $`A[t, s]`, {lean}`A` surjects onto the fibre product
+$`B \times_D C`, and any two elements of {lean}`I.map (algebraMap A D)` are simultaneously divisible
+by the image of $`i` under {lean}`algebraMap A D` for some $`i \in I`, any pair of compatible
+clopens of $`\operatorname{Spec} (B / J)` and $`\operatorname{Spec} (C / L)` descends to a basic
+open of a single element $`k : A`. -/
 theorem exists_eq_basicOpen_of_isClopen_of_preimage_eq
     (hts : algebraMap B D t * algebraMap C D s = 1)
     (hD : ∀ x : D, IsIntegral (Algebra.adjoin A {algebraMap B D t, algebraMap C D s}) x)
@@ -363,9 +372,10 @@ private theorem exists_binom_remainder {R S M : Type*} [CommRing R] [CommRing S]
       simp only [Algebra.smul_def, map_add, map_one]
       ring
 
-/-- Local-ring Kummer factorization: over an absolutely integrally closed local ring `A`, any
-`w ∈ D` with `w ^ ℓ = 1 + ϖ • G` (`ϖ` non-unit, `ℓ` unit) adjusts by `1 + ϖ • c` to a product of
-elements congruent to `1` mod `ϖ` from `B` and `C`, via multivariate Hensel lifting. -/
+/-- Local-ring Kummer factorization: over an absolutely integrally closed local ring {lean}`A`, any
+$`w \in D` with $`w^{\mathcal{l}} = 1 + \varpi \cdot G` ({lean}`ϖ` non-unit, {lean}`ℓ` unit) adjusts
+by $`1 + \varpi \cdot c` to a product of elements congruent to $`1` mod {lean}`ϖ` from {lean}`B` and
+{name}`C`, via multivariate Hensel lifting. -/
 private theorem exists_pow_eq_mul_of_local (hts : algebraMap B D t * algebraMap C D s = 1)
     (hD : ∀ x : D, IsIntegral (Algebra.adjoin A {algebraMap B D t, algebraMap C D s}) x)
     [IsLocalRing A] [IsAbsolutelyIntegrallyClosed A] {ℓ : ℕ}
@@ -522,11 +532,12 @@ private theorem algebraMap_residueField_eq_pow_of_sub_mem {A R' D : Type*} [Comm
     at h0
   simpa only [← Ideal.Quotient.algebraMap_eq, ← IsScalarTower.algebraMap_apply] using h0
 
-/-- General Kummer surjectivity: over a domain `D` with absolutely integrally closed `A, B, C` and
-`ℓ` invertible in `A`, if every `ℓ`-th root of unity in `D / K` lifts to `W ∈ D` whose `ℓ`-th power
-factors as `a * b` with `a ≡ 1 (mod J)` and `b ≡ 1 (mod L)`, then every locally constant
-`ZMod ℓ`-valued function on `Spec (D / K)` is a difference of pullbacks from `Spec (B / J)` and
-`Spec (C / L)`. -/
+/-- General Kummer surjectivity: over a domain {lean}`D` with absolutely integrally closed
+$`A, B, C` and {lean}`ℓ` invertible in {lean}`A`, if every {lean}`ℓ`-th root of unity in $`D / K`
+lifts to $`W \in D` whose {lean}`ℓ`-th power factors as $`a \cdot b` with
+$`a \equiv 1 (\operatorname{mod}(J))` and $`b \equiv 1 (\operatorname{mod}(L))`, then every locally
+constant {lean}`ZMod ℓ`-valued function on $`\operatorname{Spec} (D / K)` is a difference of
+pullbacks from $`\operatorname{Spec} (B / J)` and $`\operatorname{Spec} (C / L)`. -/
 theorem exists_locallyConstant_eq_comap_sub_comap_of_pow_eq_mul {A B C D : Type*} [CommRing A]
     [CommRing B] [CommRing C] [CommRing D] [Algebra A B] [Algebra A C] [Algebra A D] [Algebra B D]
     [Algebra C D] [IsScalarTower A B D] [IsScalarTower A C D] [IsDomain D] {ℓ : ℕ}
@@ -659,11 +670,13 @@ private theorem exists_locallyConstant_eq_comap_sub_comap_of_nonunit_factor {A B
   obtain ⟨ϖ, hϖ, G, hG⟩ := hI _ (Ideal.Quotient.eq.mp hw_eq)
   exact h_step h_unit w G ϖ hϖ hG
 
-/-- Local-ring Kummer surjectivity for two charts of a line modulo `I`: assuming `A` is local,
-`D` is a domain, `A`, `B`, and `C` are absolutely integrally closed, `ℓ` is invertible in `A`,
-`t * s = 1` in `D` with `D` integral over `A[t, s]`, and every element of `I.map (algebraMap A D)`
-is divisible by `algebraMap A D i` for some `i ∈ I`, every locally constant `ZMod ℓ`-valued
-function on `Spec (D / K)` is a difference of pullbacks from `Spec (B / J)` and `Spec (C / L)`. -/
+/-- Local-ring Kummer surjectivity for two charts of a line modulo {lean}`I`: assuming {lean}`A` is
+local, {lean}`D` is a domain, {lean}`A`, {lean}`B`, and {name}`C` are absolutely integrally closed,
+{lean}`ℓ` is invertible in {lean}`A`, $`t \cdot s = 1` in {lean}`D` with {lean}`D` integral over
+$`A[t, s]`, and every element of {lean}`I.map (algebraMap A D)` is divisible by the image of $`i`
+under {lean}`algebraMap A D` for some $`i \in I`, every locally constant {lean}`ZMod ℓ`-valued
+function on $`\operatorname{Spec} (D / K)` is a difference of pullbacks from
+$`\operatorname{Spec} (B / J)` and $`\operatorname{Spec} (C / L)`. -/
 theorem exists_locallyConstant_eq_comap_sub_comap_of_isLocalRing
     (hts : algebraMap B D t * algebraMap C D s = 1)
     (hD : ∀ x : D, IsIntegral (Algebra.adjoin A {algebraMap B D t, algebraMap C D s}) x)
@@ -691,12 +704,15 @@ theorem exists_locallyConstant_eq_comap_sub_comap_of_isLocalRing
         by rw [map_mul, quotient_mk_one_add_smul_eq_one I hϖ c, mul_one]⟩) u
 
 omit [IsLocalization.Away s D] in
-/-- Away-localization Kummer surjectivity for two charts of a line modulo `I`: assuming `D` is a
-domain, `A`, `B`, and `C` are absolutely integrally closed, `ℓ` is invertible in `A`,
-`a * (1 - t) = 1` in `B`, `(a - 1) * (s - 1) = 1` in `C`, `B = A[1/a]`, either `a * (a - 1) ∈ I` or
-every `r ∈ I` admits `ε` with `ε + r * ε ^ 2 = 1`, and every element of `I.map (algebraMap A D)` is
-divisible by `algebraMap A D i` for some `i ∈ I`, every locally constant `ZMod ℓ`-valued function
-on `Spec (D / K)` is a difference of pullbacks from `Spec (B / J)` and `Spec (C / L)`. -/
+/-- Away-localization Kummer surjectivity for two charts of a line modulo {lean}`I`: assuming
+{lean}`D` is a domain, {lean}`A`, {lean}`B`, and {name}`C` are absolutely integrally closed,
+{lean}`ℓ` is invertible in {lean}`A`, $`a \cdot (1 - t) = 1` in {lean}`B`,
+$`(a - 1) \cdot (s - 1) = 1` in {name}`C`, $`B = A[1/a]`, either $`a \cdot (a - 1) \in I` or every
+$`r \in I` admits $`\varepsilon` with $`\varepsilon + r \cdot \varepsilon^2 = 1`, and every element
+of {lean}`I.map (algebraMap A D)` is divisible by the image of $`i` under {lean}`algebraMap A D` for
+some $`i \in I`, every locally constant {lean}`ZMod ℓ`-valued function on
+$`\operatorname{Spec} (D / K)` is a difference of pullbacks from $`\operatorname{Spec} (B / J)` and
+$`\operatorname{Spec} (C / L)`. -/
 theorem exists_locallyConstant_eq_comap_sub_comap_of_away
     [IsDomain D] {ℓ : ℕ} (hℓ : IsUnit (ℓ : A))
     [IsAbsolutelyIntegrallyClosed A] [IsAbsolutelyIntegrallyClosed B]

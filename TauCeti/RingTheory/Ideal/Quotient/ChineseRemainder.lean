@@ -7,22 +7,29 @@ module
 
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.RingTheory.Ideal.Quotient.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chinese remainder equivalences for rings and modules
 
-If the ideals `Iᵢ` of a commutative ring `R` are pairwise coprime and finitely many, then for any
-`R`-module `M` the natural map `M → Πᵢ (R ⧸ Iᵢ) ⊗[R] M` is surjective with kernel `(⋂ᵢ Iᵢ) • M`
-(Mathlib's `Ideal.pi_tensorProductMk_quotient_surjective` and `Ideal.ker_tensorProductMk_quotient`).
-This file packages the two facts into a linear equivalence
-`M ⧸ (⋂ᵢ Iᵢ) • M ≃ₗ[R] Πᵢ (R ⧸ Iᵢ) ⊗[R] M`.
+If the ideals $`I_i` of a commutative ring $`R` are pairwise coprime and finitely many, then for any
+$`R`-module $`M` the natural map $`M \to \Pi_i (R / I_i) \otimes_{R} M` is surjective with kernel
+$`(\bigcap_i I_i) \cdot M` (Mathlib's {name}`Ideal.pi_tensorProductMk_quotient_surjective` and
+{name}`Ideal.ker_tensorProductMk_quotient`). This file packages the two facts into a linear
+equivalence $`M / (\bigcap_i I_i) \cdot M \simeq_{R} \Pi_i (R / I_i) \otimes_{R} M`.
 
 ## Main declarations
 
-* `Ideal.quotientEquivPiOfEqInf`: the ring equivalence for an ideal equal to the intersection.
-* `Ideal.quotientSpanEquivPiOfAssociatedProd`: the ring equivalence for pairwise coprime factors.
-* `Ideal.quotientSMulTopEquivPiTensorProduct`: the Chinese remainder equivalence for modules.
-* `Ideal.quotientSMulTopEquivPiTensorProduct_mk`: it sends the class of `m` to `(1 ⊗ₜ m)ᵢ`.
+* {forward}`Ideal.quotientEquivPiOfEqInf`: the ring equivalence for an ideal equal to the
+  intersection.
+* {forward}`Ideal.quotientSpanEquivPiOfAssociatedProd`: the ring equivalence for pairwise coprime
+  factors.
+* {forward}`Ideal.quotientSMulTopEquivPiTensorProduct`: the Chinese remainder equivalence for
+  modules.
+* {forward}`Ideal.quotientSMulTopEquivPiTensorProduct_mk`: it sends the class of $`m` to
+  $`(1 \otimes m)_i`.
 -/
 
 public section
@@ -47,7 +54,7 @@ class modulo the corresponding ideal. -/
   rw [quotientEquivPiOfEqInf, RingEquiv.trans_apply, quotEquivOfEq_mk]
   exact quotientInfRingEquivPiQuotient_mk_apply hI x i
 
-/-- If `g` is associated to the product of pairwise coprime elements, the quotient by `(g)`
+/-- If {lean}`g` is associated to the product of pairwise coprime elements, the quotient by $`(g)`
 is the product of the quotients by the individual factors. -/
 noncomputable def quotientSpanEquivPiOfAssociatedProd {R ι : Type*} [CommRing R] [Fintype ι]
     {p : ι → R} {g : R} (h : Pairwise (IsCoprime on p)) (hg : Associated g (∏ i, p i)) :
@@ -70,15 +77,17 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
   (M : Type*) [AddCommGroup M] [Module R M]
   (I : ι → Ideal R) (hI : Pairwise (IsCoprime on I))
 
-/-- **Chinese remainder theorem for modules.** If finitely many ideals `Iᵢ` of `R` are pairwise
-coprime, then for any `R`-module `M` the natural map `M → Πᵢ (R ⧸ Iᵢ) ⊗[R] M` induces a linear
-equivalence `M ⧸ (⋂ᵢ Iᵢ) • M ≃ₗ[R] Πᵢ (R ⧸ Iᵢ) ⊗[R] M`. -/
+/-- *Chinese remainder theorem for modules.* If finitely many ideals $`I_i` of {lean}`R` are
+pairwise coprime, then for any {lean}`R`-module {lean}`M` the natural map
+$`M \to \Pi_i (R / I_i) \otimes_{R} M` induces a linear equivalence
+$`M / (\bigcap_i I_i) \cdot M \simeq_{R} \Pi_i (R / I_i) \otimes_{R} M`. -/
 noncomputable def quotientSMulTopEquivPiTensorProduct :
     (M ⧸ (⨅ i, I i) • (⊤ : Submodule R M)) ≃ₗ[R] Π i, (R ⧸ I i) ⊗[R] M :=
   (Submodule.quotEquivOfEq _ _ (ker_tensorProductMk_quotient M I hI).symm).trans
     (LinearMap.quotKerEquivOfSurjective _ (pi_tensorProductMk_quotient_surjective M I hI))
 
-/-- The Chinese remainder equivalence sends the class of `m` to the family `(1 ⊗ₜ m)ᵢ`. -/
+/-- The Chinese remainder equivalence sends the class of {lean}`m` to the family $`(1 \otimes m)_i`.
+-/
 @[simp]
 theorem quotientSMulTopEquivPiTensorProduct_mk (m : M) :
     quotientSMulTopEquivPiTensorProduct M I hI (Submodule.Quotient.mk m) =

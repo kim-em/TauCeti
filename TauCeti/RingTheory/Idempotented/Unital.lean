@@ -7,23 +7,31 @@ module
 
 public import TauCeti.RingTheory.Idempotented.NondegMod
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate modules over a unital algebra
 
-Let `H` be a unital algebra over a commutative ring `A`. A module `M` over the unitization `A ⊕ H`
-is nondegenerate exactly when `1 ∈ H` acts as the identity, and then the action of `H ⊆ A ⊕ H`
-makes `M` an `H`-module. Conversely an `H`-module is a module over `A ⊕ H` through the algebra map
-`A ⊕ H → H`, `(a, h) ↦ a • 1 + h`, and it is nondegenerate. These constructions are inverse
-equivalences `NondegMod A H ≌ ModuleCat H` (`TauCeti.nondegModEquivModuleCat`); for `H = A` this
-is `NondegMod A A ≌ ModuleCat A`.
+Let $`H` be a unital algebra over a commutative ring $`A`. A module $`M` over the unitization
+$`A \oplus H` is nondegenerate exactly when $`1 \in H` acts as the identity, and then the action of
+$`H \subseteq A \oplus H` makes $`M` an $`H`-module. Conversely an $`H`-module is a module over
+$`A \oplus H` through the algebra map $`A \oplus H \to H`, $`(a, h) \mapsto a \cdot 1 + h`, and it
+is nondegenerate. These constructions are inverse equivalences
+$`\operatorname{NondegMod}(A, H) \simeq \operatorname{ModuleCat}(H)` (an equivalence of categories)
+({forward}`TauCeti.nondegModEquivModuleCat`); for $`H = A` this is
+$`\operatorname{NondegMod}(A, A) \simeq \operatorname{ModuleCat}(A)` (an equivalence of categories).
 
-The module-level statements, `TauCeti.isNondegenerate_iff_one_smul` and the `H`-module structure
-`TauCeti.IsNondegenerate.module`, are in `TauCeti.RingTheory.Idempotented.Basic`.
+The module-level statements, {name}`TauCeti.isNondegenerate_iff_one_smul` and the $`H`-module
+structure {name}`TauCeti.IsNondegenerate.module`, are in
+{module}`TauCeti.RingTheory.Idempotented.Basic`.
 
 ## Main definitions
 
-* `TauCeti.nondegModEquivModuleCat A H`: the equivalence `NondegMod A H ≌ ModuleCat H`.
+* {forward}`TauCeti.nondegModEquivModuleCat` applied to $`A` and $`H`: the equivalence
+  $`\operatorname{NondegMod}(A, H) \simeq \operatorname{ModuleCat}(H)`
+  (an equivalence of categories).
 -/
 
 public section
@@ -40,8 +48,8 @@ section ModuleCat
 
 variable [CommRing A] [Ring H] [Algebra A H]
 
-/-- An `H`-module, viewed as a module over `A ⊕ H` through the algebra map `A ⊕ H → H`,
-`(a, h) ↦ a • 1 + h`, is nondegenerate. -/
+/-- An {lean}`H`-module, viewed as a module over $`A \oplus H` through the algebra map
+$`A \oplus H \to H`, $`(a, h) \mapsto a \cdot 1 + h`, is nondegenerate. -/
 theorem isNondegenerate_restrictScalars (M : ModuleCat.{v} H) :
     IsNondegenerate A H ((ModuleCat.restrictScalars
       (Unitization.lift (NonUnitalAlgHom.id A H) : Unitization A H →+* H)).obj M) :=
@@ -53,15 +61,15 @@ theorem isNondegenerate_restrictScalars (M : ModuleCat.{v} H) :
 
 variable (A H)
 
-/-- The functor from `H`-modules to nondegenerate modules over `A ⊕ H`, restricting scalars along
-`A ⊕ H → H`, `(a, h) ↦ a • 1 + h`. -/
+/-- The functor from {lean}`H`-modules to nondegenerate modules over $`A \oplus H`, restricting
+scalars along $`A \oplus H \to H`, $`(a, h) \mapsto a \cdot 1 + h`. -/
 @[expose] noncomputable def moduleCatToNondegMod : ModuleCat.{v} H ⥤ NondegMod.{v} A H :=
   (nondegenerateModuleProperty.{v} A H).lift
     (ModuleCat.restrictScalars (Unitization.lift (NonUnitalAlgHom.id A H) : Unitization A H →+* H))
     fun M ↦ (nondegenerateModuleProperty_iff _).2 (isNondegenerate_restrictScalars M)
 
-/-- The functor from nondegenerate modules over `A ⊕ H` to `H`-modules, through the action of
-`H ⊆ A ⊕ H`. -/
+/-- The functor from nondegenerate modules over $`A \oplus H` to {lean}`H`-modules, through the
+action of $`H \subseteq A \oplus H`. -/
 @[expose] noncomputable def nondegModToModuleCat : NondegMod.{v} A H ⥤ ModuleCat.{v} H where
   obj X := @ModuleCat.of H _ X.obj _ ((nondegenerateModuleProperty_iff _).1 X.property).module
   map {X Y} f :=
@@ -74,36 +82,39 @@ variable (A H)
 
 variable {A H}
 
-/-- In `(moduleCatToNondegMod A H).obj M`, `(a, h) ∈ A ⊕ H` acts on `M` as `a • 1 + h ∈ H`. -/
+/-- In {lean}`(moduleCatToNondegMod A H).obj M`, $`(a, h) \in A \oplus H` acts on {lean}`M` as
+$`a \cdot 1 + h \in H`. -/
 @[simp]
 theorem moduleCatToNondegMod_obj_smul (M : ModuleCat.{v} H) (r : Unitization A H)
     (m : ((moduleCatToNondegMod A H).obj M).obj) :
     r • m = (Unitization.lift (NonUnitalAlgHom.id A H) r : H) • (show M from m) :=
   rfl
 
-/-- `moduleCatToNondegMod` sends a linear map to the same function. -/
+/-- {name}`moduleCatToNondegMod` sends a linear map to the same function. -/
 @[simp]
 theorem moduleCatToNondegMod_map_hom_apply {M N : ModuleCat.{v} H} (f : M ⟶ N)
     (m : ((moduleCatToNondegMod A H).obj M).obj) :
     ((moduleCatToNondegMod A H).map f).hom m = f (show M from m) :=
   rfl
 
-/-- In `(nondegModToModuleCat A H).obj X`, `h ∈ H` acts on `X` as `h ∈ A ⊕ H`. -/
+/-- In {lean}`(nondegModToModuleCat A H).obj X`, $`h \in H` acts on {lean}`X` as
+$`h \in A \oplus H`. -/
 @[simp]
 theorem nondegModToModuleCat_obj_smul (X : NondegMod.{v} A H) (h : H)
     (m : (nondegModToModuleCat A H).obj X) :
     h • m = (h : Unitization A H) • (show X.obj from m) :=
   rfl
 
-/-- `nondegModToModuleCat` sends a homomorphism of nondegenerate modules to the same function. -/
+/-- {name}`nondegModToModuleCat` sends a homomorphism of nondegenerate modules to the same function.
+-/
 @[simp]
 theorem nondegModToModuleCat_map_apply {X Y : NondegMod.{v} A H} (f : X ⟶ Y)
     (m : (nondegModToModuleCat A H).obj X) :
     (nondegModToModuleCat A H).map f m = f.hom (show X.obj from m) :=
   rfl
 
-/-- A nondegenerate module is its own image under `nondegModToModuleCat` followed by
-`moduleCatToNondegMod`: `a • 1 + h` acts as `(a, h)`. -/
+/-- A nondegenerate module is its own image under {name}`nondegModToModuleCat` followed by
+{name}`moduleCatToNondegMod`: $`a \cdot 1 + h` acts as $`(a, h)`. -/
 private noncomputable def unitLinearEquiv (X : NondegMod.{v} A H) :
     X.obj ≃ₗ[Unitization A H]
       ((moduleCatToNondegMod A H).obj ((nondegModToModuleCat A H).obj X)).obj where
@@ -125,8 +136,8 @@ private noncomputable def unitLinearEquiv (X : NondegMod.{v} A H) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- An `H`-module is its own image under `moduleCatToNondegMod` followed by
-`nondegModToModuleCat`. -/
+/-- An {lean}`H`-module is its own image under {name}`moduleCatToNondegMod` followed by
+{name}`nondegModToModuleCat`. -/
 private noncomputable def counitLinearEquiv (M : ModuleCat.{v} H) :
     (nondegModToModuleCat A H).obj ((moduleCatToNondegMod A H).obj M) ≃ₗ[H] M where
   toFun m := m
@@ -143,7 +154,8 @@ private noncomputable def counitLinearEquiv (M : ModuleCat.{v} H) :
 
 variable (A H)
 
-/-- **Nondegenerate modules over a unital algebra are modules**: `NondegMod A H ≌ ModuleCat H`. -/
+/-- *Nondegenerate modules over a unital algebra are modules*: {lean}`NondegMod A H ≌ ModuleCat H`.
+-/
 noncomputable def nondegModEquivModuleCat : NondegMod.{v} A H ≌ ModuleCat.{v} H where
   functor := nondegModToModuleCat A H
   inverse := moduleCatToNondegMod A H
@@ -157,13 +169,15 @@ noncomputable def nondegModEquivModuleCat : NondegMod.{v} A H ≌ ModuleCat.{v} 
 
 variable {A H}
 
-/-- The functor of `TauCeti.nondegModEquivModuleCat` is `TauCeti.nondegModToModuleCat`. -/
+/-- The functor of {name}`TauCeti.nondegModEquivModuleCat` is {name}`TauCeti.nondegModToModuleCat`.
+-/
 @[simp]
 theorem nondegModEquivModuleCat_functor :
     (nondegModEquivModuleCat.{v} A H).functor = nondegModToModuleCat A H := by
   rfl
 
-/-- The inverse of `TauCeti.nondegModEquivModuleCat` is `TauCeti.moduleCatToNondegMod`. -/
+/-- The inverse of {name}`TauCeti.nondegModEquivModuleCat` is {name}`TauCeti.moduleCatToNondegMod`.
+-/
 @[simp]
 theorem nondegModEquivModuleCat_inverse :
     (nondegModEquivModuleCat.{v} A H).inverse = moduleCatToNondegMod A H := by

@@ -8,31 +8,40 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Pushout
 public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed pushout of rational localisation Huber pairs
 
-Let `A → B` and `A → C` be adic homomorphisms of Huber rings, `(A, A⁺)`, `(B, B⁺)` and
-`(C, C⁺)` Huber pairs, and `(D, D⁺) = (B, B⁺) ⊗̂_A (C, C⁺)` their completed tensor product.
-Combining the fixed-base comparison `toRationalLocalization` / `ofRationalLocalization` (from
-`Rational.Pair`) with base-localisation invariance `toBaseLocalization` / `ofBaseLocalization`
-(from `Rational.Base.Pair`), this file proves that `(D⟨T''/(inl(s) · inr(s'))⟩, D_W⁺)` is a
-`TauCeti.Huber.IsCompletedPushout` over any compatible rational localisation
-`(A⟨T₀/s₀⟩, A_0⁺)`.
+Let $`A \to B` and $`A \to C` be adic homomorphisms of Huber rings, $`(A, A^+)`, $`(B, B^+)` and
+$`(C, C^+)` Huber pairs, and $`(D, D^+) = (B, B^+) \mathbin{\hat{\otimes}_A} (C, C^+)` their
+completed tensor product. Combining the fixed-base comparison
+{name}`TauCeti.Huber.Pair.completedTensor.toRationalLocalization` /
+{name}`TauCeti.Huber.Pair.completedTensor.ofRationalLocalization` (from
+{module}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Pair`) with base-localisation invariance
+{name}`TauCeti.Huber.Pair.completedTensor.toBaseLocalization` /
+{name}`TauCeti.Huber.Pair.completedTensor.ofBaseLocalization` (from
+{module}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Pair`), this file proves that
+$`(D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle, D_W^+)` is a
+{name}`TauCeti.Huber.IsCompletedPushout` over any compatible rational localisation
+$`(A\langle T_0/s_0\rangle, A_0^+)`.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.completedTensor.isCompletedPushout_rationalLocalizationPair`: the localised
-  completed tensor pair is a `TauCeti.Huber.IsCompletedPushout` over `(A⟨T₀/s₀⟩, A_0⁺)`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.isCompletedPushout_rationalLocalizationPair`: the
+  localised completed tensor pair is a {name}`TauCeti.Huber.IsCompletedPushout` over
+  $`(A\langle T_0/s_0\rangle, A_0^+)`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §3, proof of Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51,
-  §7.5 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51, §7.5 and §8.1.
 -/
 
 public section
@@ -81,10 +90,11 @@ variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
   [IsHuberRing A] [IsHuberRing B] [IsHuberRing C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)] [DecidableEq (CompletedTensor A B C)]
 
-/-- **The localised completed tensor pair is a completed pushout of the localised factor pairs.**
-Given morphisms `f₀ : (A⟨T₀/s₀⟩, A_0⁺) → (B⟨T/s⟩, B_U⁺)` and
-`g₀ : (A⟨T₀/s₀⟩, A_0⁺) → (C⟨T'/s'⟩, C_V⁺)` compatible with `A → B` and `A → C`, `(D⟨T''/s''⟩, D_W⁺)`
-forms a `TauCeti.Huber.IsCompletedPushout` square with `f₀` and `g₀`. -/
+/-- *The localised completed tensor pair is a completed pushout of the localised factor pairs.*
+Given morphisms $`f_0 : (A\langle T_0/s_0\rangle, A_0^+) \to (B\langle T/s\rangle, B_U^+)` and
+$`g_0 : (A\langle T_0/s_0\rangle, A_0^+) \to (C\langle T'/s'\rangle, C_V^+)` compatible with
+$`A \to B` and $`A \to C`, $`(D\langle T''/s''\rangle, D_W^+)` forms a
+{name}`TauCeti.Huber.IsCompletedPushout` square with {lean}`f₀` and {lean}`g₀`. -/
 theorem isCompletedPushout_rationalLocalizationPair
     (P₀ : PairOfDefinition A) (UA : Pair A) (hP₀ : P₀.ringOfDefinition ≤ UA.plus)
     (T₀ : Finset A) (s₀ : A) (S₀ : Type u) [CommRing S₀] [Algebra A S₀]

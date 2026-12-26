@@ -10,42 +10,49 @@ public import Mathlib.RingTheory.Ideal.Height
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Data.ENat.Lattice
 import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic rank of an ideal
 
-The *arithmetic rank* `ara I` of an ideal `I` of a commutative semiring `R` is the least number
-of elements of `R` generating an ideal with the same radical as `I`, and `⊤` when no finite family
-does. It depends only on the radical of `I`, so for a ring it is an invariant of the closed subset
-`V(I)` of `Spec R`: the least number of hypersurfaces cutting out `V(I)` set-theoretically.
+The _arithmetic rank_ $`\operatorname{ara}(I)` of an ideal $`I` of a commutative semiring $`R` is
+the least number of elements of $`R` generating an ideal with the same radical as $`I`, and
+{lean}`(⊤ : ℕ∞)` when no finite family does. It depends only on the radical of $`I`, so for a ring
+it is an invariant of the closed subset $`V(I)` of $`\operatorname{Spec} R`: the least number of
+hypersurfaces cutting out $`V(I)` set-theoretically.
 
-It is at most the number of generators of `I`. In a Noetherian ring Krull's height theorem bounds
-it below by the height of `I`, and in a Noetherian local ring the maximal ideal has arithmetic
+It is at most the number of generators of $`I`. In a Noetherian ring Krull's height theorem bounds
+it below by the height of $`I`, and in a Noetherian local ring the maximal ideal has arithmetic
 rank equal to its height, the Krull dimension: a system of parameters generates an ideal with
-radical `𝔪`.
+radical $`\mathfrak{m}`.
 
-The arithmetic rank bounds the cohomological dimension of `I`, since the Čech complex of `r`
-elements generating `I` up to radical has length `r`. Through that bound it enters Grothendieck's
-connectedness theorem, which compares the connectedness dimensions of a complete local ring `A`
-and of `A ⧸ I`.
+The arithmetic rank bounds the cohomological dimension of $`I`, since the Čech complex of $`r`
+elements generating $`I` up to radical has length $`r`. Through that bound it enters Grothendieck's
+connectedness theorem, which compares the connectedness dimensions of a complete local ring $`A`
+and of $`A / I`.
 
 ## Main definitions
 
-* `Ideal.arithmeticRank I`: the arithmetic rank of `I`, in `ℕ∞`.
+* {forward}`Ideal.arithmeticRank` of $`I`: the arithmetic rank of $`I`, in {lean}`ℕ∞`.
 
 ## Main results
 
-* `Ideal.arithmeticRank_le_card`, `Ideal.arithmeticRank_le_card_of_fintype`: a finite family
-  generating an ideal with radical `√I` bounds the arithmetic rank.
-* `Ideal.exists_card_eq_arithmeticRank`: a finite arithmetic rank is attained.
-* `Ideal.arithmeticRank_congr`: the arithmetic rank depends only on the radical.
-* `Ideal.arithmeticRank_eq_zero_iff`: `ara I = 0` exactly when `I` consists of nilpotents.
-* `Ideal.height_le_arithmeticRank`: in a Noetherian ring, `ht I ≤ ara I` for proper `I`.
-* `IsLocalRing.maximalIdeal_arithmeticRank_eq_height`: in a Noetherian local ring, `ara 𝔪 = ht 𝔪`.
+* {forward}`Ideal.arithmeticRank_le_card`, {forward}`Ideal.arithmeticRank_le_card_of_fintype`: a
+  finite family generating an ideal with radical $`\sqrt{I}` bounds the arithmetic rank.
+* {forward}`Ideal.exists_card_eq_arithmeticRank`: a finite arithmetic rank is attained.
+* {forward}`Ideal.arithmeticRank_congr`: the arithmetic rank depends only on the radical.
+* {forward}`Ideal.arithmeticRank_eq_zero_iff`: $`\operatorname{ara}(I) = 0` exactly when $`I`
+  consists of nilpotents.
+* {forward}`Ideal.height_le_arithmeticRank`: in a Noetherian ring,
+  $`ht(I) \le \operatorname{ara}(I)` for proper $`I`.
+* {forward}`IsLocalRing.maximalIdeal_arithmeticRank_eq_height`: in a Noetherian local ring,
+  $`\operatorname{ara}(\mathfrak{m}) = ht(\mathfrak{m})`.
 
 ## References
 
-* M. P. Brodmann and R. Y. Sharp, *Local cohomology*, 2nd ed., Cambridge University Press (2013),
+* M. P. Brodmann and R. Y. Sharp, _Local cohomology_, 2nd ed., Cambridge University Press (2013),
   §3.3 (arithmetic rank and the Čech complex) and Chapter 19 (connectivity).
 * [Stacks Project, Lemma 52.14.1](https://stacks.math.columbia.edu/tag/0ECR).
 -/
@@ -56,19 +63,20 @@ namespace Ideal
 
 variable {R : Type*} [CommSemiring R] {I J : Ideal R}
 
-/-- The **arithmetic rank** of an ideal `I`: the least number of elements generating an ideal
-with the same radical as `I`, or `⊤` if no finite family does. -/
+/-- The *arithmetic rank* of an ideal {lean}`I`: the least number of elements generating an ideal
+with the same radical as {lean}`I`, or {lean}`(⊤ : ℕ∞)` if no finite family does. -/
 noncomputable def arithmeticRank (I : Ideal R) : ℕ∞ :=
   ⨅ s : {s : Finset R // (span (s : Set R)).radical = I.radical}, (s.val.card : ℕ∞)
 
-/-- A finite set generating an ideal with the radical of `I` bounds the arithmetic rank of `I`. -/
+/-- A finite set generating an ideal with the radical of {lean}`I` bounds the arithmetic rank of
+{lean}`I`. -/
 theorem arithmeticRank_le_card {s : Finset R} (hs : (span (s : Set R)).radical = I.radical) :
     I.arithmeticRank ≤ s.card :=
   iInf_le (fun s : {s : Finset R // (span (s : Set R)).radical = I.radical} ↦ (s.val.card : ℕ∞))
     ⟨s, hs⟩
 
-/-- A finite family generating an ideal with the radical of `I` bounds the arithmetic rank of `I`
-by its length. -/
+/-- A finite family generating an ideal with the radical of {lean}`I` bounds the arithmetic rank of
+{lean}`I` by its length. -/
 theorem arithmeticRank_le_card_of_fintype {ι : Type*} [Fintype ι] (f : ι → R)
     (hf : (span (Set.range f)).radical = I.radical) : I.arithmeticRank ≤ Fintype.card ι := by
   classical
@@ -77,13 +85,13 @@ theorem arithmeticRank_le_card_of_fintype {ι : Type*} [Fintype ι] (f : ι → 
   · exact_mod_cast Finset.card_image_le
 
 /-- The arithmetic rank is finite exactly when some finite set generates an ideal with the
-radical of `I`. -/
+radical of {lean}`I`. -/
 theorem arithmeticRank_ne_top_iff :
     I.arithmeticRank ≠ ⊤ ↔ ∃ s : Finset R, (span (s : Set R)).radical = I.radical := by
   rw [arithmeticRank, ENat.iInf_natCast_ne_top, nonempty_subtype]
 
 /-- A finite arithmetic rank is the cardinality of a set generating an ideal with the radical
-of `I`. -/
+of {lean}`I`. -/
 theorem exists_card_eq_arithmeticRank (h : I.arithmeticRank ≠ ⊤) :
     ∃ s : Finset R, (span (s : Set R)).radical = I.radical ∧ (s.card : ℕ∞) = I.arithmeticRank := by
   have : Nonempty {s : Finset R // (span (s : Set R)).radical = I.radical} := by
@@ -92,8 +100,8 @@ theorem exists_card_eq_arithmeticRank (h : I.arithmeticRank ≠ ⊤) :
     (fun s : {s : Finset R // (span (s : Set R)).radical = I.radical} ↦ (s.val.card : ℕ∞))
   exact ⟨s, hs, h⟩
 
-/-- The arithmetic rank is at most `n` exactly when at most `n` elements generate an ideal with
-the radical of `I`. -/
+/-- The arithmetic rank is at most {lean}`n` exactly when at most {lean}`n` elements generate an
+ideal with the radical of {lean}`I`. -/
 theorem arithmeticRank_le_iff {n : ℕ} :
     I.arithmeticRank ≤ n ↔ ∃ s : Finset R, s.card ≤ n ∧ (span (s : Set R)).radical = I.radical := by
   refine ⟨fun h ↦ ?_, fun ⟨s, hn, hs⟩ ↦ (arithmeticRank_le_card hs).trans (by exact_mod_cast hn)⟩
@@ -158,7 +166,7 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] {I : Ideal R}
 
-/-- **Krull's height theorem** for the arithmetic rank: in a Noetherian ring a proper ideal has
+/-- *Krull's height theorem* for the arithmetic rank: in a Noetherian ring a proper ideal has
 height at most its arithmetic rank. -/
 theorem height_le_arithmeticRank [IsNoetherianRing R] (hI : I ≠ ⊤) :
     I.height ≤ I.arithmeticRank := by
@@ -175,7 +183,7 @@ namespace IsLocalRing
 variable (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
 /-- In a Noetherian local ring the maximal ideal has arithmetic rank equal to its height: some
-system of parameters generates an ideal with radical `𝔪`. -/
+system of parameters generates an ideal with radical $`\mathfrak{m}`. -/
 theorem maximalIdeal_arithmeticRank_eq_height :
     (maximalIdeal R).arithmeticRank = (maximalIdeal R).height := by
   refine le_antisymm ?_ (Ideal.height_le_arithmeticRank Ideal.IsPrime.ne_top')

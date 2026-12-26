@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenspace
 public import TauCeti.RingTheory.Idempotents.Module
 import TauCeti.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint eigenspaces of modules over a split algebra
@@ -18,9 +21,9 @@ For a finite product these eigenspaces form an internal direct sum, with project
 multiplication by the coordinate idempotents. The description uses the given splitting and the
 module's existing scalar actions.
 
-* `AlgEquiv.jointEigenspace_evalAlgHom_comp_eq_smul_top` identifies an individual eigenspace,
-  even for an infinite product.
-* `AlgEquiv.isInternal_jointEigenspace_evalAlgHom_comp` gives the internal direct sum for a
+* {forward}`AlgEquiv.jointEigenspace_evalAlgHom_comp_eq_smul_top` identifies an individual
+  eigenspace, even for an infinite product.
+* {forward}`AlgEquiv.isInternal_jointEigenspace_evalAlgHom_comp` gives the internal direct sum for a
   finite product.
 -/
 
@@ -33,7 +36,7 @@ namespace AlgEquiv
 variable {R A ι M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- The joint eigenspace for the `i`-th character of a split algebra is the image of the
+/-- The joint eigenspace for the {lean}`i`-th character of a split algebra is the image of the
 coordinate idempotent. -/
 theorem jointEigenspace_evalAlgHom_comp_eq_smul_top [DecidableEq ι] (e : A ≃ₐ[R] (ι → R)) (i : ι) :
     ((Pi.evalAlgHom R (fun _ : ι ↦ R) i).comp e.toAlgHom).jointEigenspace R M =
@@ -66,8 +69,8 @@ theorem isInternal_jointEigenspace_evalAlgHom_comp [DecidableEq ι] (e : A ≃�
     (fun _ : ι ↦ R)).map e.symm.toAlgHom.toRingHom)
 
 -- Run before simplification erases composition with the identity splitting.
-/-- In the joint eigenspace decomposition, the `i`-th component is multiplication by the
-`i`-th coordinate idempotent. -/
+/-- In the joint eigenspace decomposition, the {lean}`i`-th component is multiplication by the
+{lean}`i`-th coordinate idempotent. -/
 @[simp↓]
 theorem coe_ofBijective_coeLinearMap_symm_apply_jointEigenspace_evalAlgHom_comp [DecidableEq ι]
     (e : A ≃ₐ[R] (ι → R)) (x : M) (i : ι) :

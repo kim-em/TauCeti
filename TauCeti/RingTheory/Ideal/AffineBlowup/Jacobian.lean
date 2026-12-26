@@ -14,14 +14,16 @@ import TauCeti.RingTheory.FittingIdeal.BaseChange
 import TauCeti.RingTheory.FittingIdeal.Determinant
 import TauCeti.RingTheory.FittingIdeal.Matrix
 
+set_option doc.verso true
+
 /-!
 # Jacobian ideal of an affine blowup chart
 
-In the chart of the first generator `a` of a weakly regular sequence `a, g₀, …, g_{m-1}`
-generating `I`, the affine blowup algebra `A[I/a]` is presented by the `m` equations
-`a Xᵢ - gᵢ = 0`, whose Jacobian matrix is `a • I_m`. The zeroth Fitting ideal of the relative
-differentials `Ω[A[I/a]⁄A]` is therefore `(a)^m = (I · A[I/a])^m`.
-Adapted from [QPainleve (Apache-2.0)][QPainleve].
+In the chart of the first generator $`a` of a weakly regular sequence $`a, g_0, \ldots, g_{m-1}`
+generating $`I`, the affine blowup algebra $`A[I/a]` is presented by the $`m` equations
+$`a X_i - g_i = 0`, whose Jacobian matrix is $`a \cdot I_m`. The zeroth Fitting ideal of the
+relative differentials $`\Omega_{A[I/a]/A}` is therefore $`(a)^m = (I \cdot A[I/a])^m`. Adapted from
+[QPainleve (Apache-2.0)][QPainleve].
 
 [QPainleve]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Ramification.lean
 -/
@@ -34,8 +36,8 @@ namespace Ideal
 
 variable {A : Type*} [CommRing A] (S : Type*) [CommRing S]
 
-/-- On the blowup chart of the first generator of a weakly regular sequence of length `m + 1`,
-the zeroth Fitting ideal of the relative differentials is the `m`-th power of the extension of
+/-- On the blowup chart of the first generator of a weakly regular sequence of length $`m + 1`,
+the zeroth Fitting ideal of the relative differentials is the {lean}`m`-th power of the extension of
 the center ideal. -/
 theorem fittingIdeal_kaehlerDifferential_affineBlowup_eq_map_pow
     {m : ℕ} {a : A} {g : Fin m → A} [Algebra A S] [IsLocalization.Away a S]

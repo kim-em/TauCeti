@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 
+set_option doc.verso true
+
 /-!
 # Northcott absolute norm on nonzero ideals
 
@@ -23,7 +25,7 @@ open scoped nonZeroDivisors
 
 /-- The absolute norm on nonzero ideals of a Dedekind domain with finite quotients is Northcott.
 For nonzero ideals it equals quotient cardinality, whose sublevel sets are finite by
-`Ring.HasFiniteQuotients.finite_cardQuot_le`. -/
+{name}`Ring.HasFiniteQuotients.finite_cardQuot_le`. -/
 instance instNorthcottAbsNormNonZeroDivisors {R : Type*} [CommRing R] [IsDedekindDomain R]
     [Ring.HasFiniteQuotients R] :
     Northcott (fun I : (Ideal R)⁰ ↦ Ideal.absNorm (I : Ideal R)) := by

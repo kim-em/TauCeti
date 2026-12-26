@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Plus
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Flat.EquationalCriterion
 
+set_option doc.verso true
+
 /-!
 # Finite étale completed base change
 
@@ -19,13 +21,14 @@ Neither sheafiness nor noetherianity is required. The original base and the fini
 factor need not be complete; both structure maps must be adic.
 
 The proof uses the canonical finite projective comparison
-`CompletedTensor.baseChangeEquiv` and its exact transport of plus rings. Thus no
-uniformisation or replacement of the specified plus ring by power-bounded elements occurs.
+{name (full := TauCeti.Huber.CompletedTensor.baseChangeEquiv)}`CompletedTensor.baseChangeEquiv` and
+its exact transport of plus rings. Thus no uniformisation or replacement of the specified plus ring
+by power-bounded elements occurs.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §7, Lemma 7.3(ii).
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §7, Lemma 7.3(ii).
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371
   (2015), §8.2, Definition 8.2.16 and the following base-extension assertion.
 -/
 
@@ -85,8 +88,8 @@ private theorem isFiniteEtale_inl_finiteAlgebra [Module.Finite A B] [Algebra.Eta
         (by simp [CompletedTensor.algebraMap_leftAlgebra]) (AlgHom.id C _)).map_mem_plus x hx
       rwa [finiteAlgebra.lift_toRingHom] at hmem
 
-/-- **Finite étale morphisms of Huber pairs are stable under completed base change.**
-The new base `C` is complete Hausdorff, and both structure maps are adic. The algebras
+/-- *Finite étale morphisms of Huber pairs are stable under completed base change.*
+The new base {lean}`C` is complete Hausdorff, and both structure maps are adic. The algebras
 are arbitrary compatible presentations of the two given pair maps. -/
 theorem completedTensor.isFiniteEtale_inl
     {S : Pair A} {T : Pair C} {U : Pair B}

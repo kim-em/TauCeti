@@ -9,30 +9,34 @@ public import TauCeti.RingTheory.Huber.TateGauge.Spectral.Topology
 public import TauCeti.RingTheory.Valuation.Continuous.Basic
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 import TauCeti.RingTheory.Valuation.LtAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous valuations for the spectral topology
 
-Let `A` be a Tate ring and `A_sp = SpectralTop A` the ring `A` with its spectral topology, which
-is coarser than the topology of `A`. This file shows that the two topologies cannot be told
-apart by valuations: a valuation is continuous for the topology of `A` exactly when it is
-continuous for the spectral topology.
+Let $`A` be a Tate ring and $`A_{sp}` (that is, {forward_lean (ns := TauCeti.Huber)}`SpectralTop A`)
+the ring $`A` with its spectral topology, which is coarser than the topology of $`A`. This file
+shows that the two topologies cannot be told apart by valuations: a valuation is continuous for the
+topology of $`A` exactly when it is continuous for the spectral topology.
 
-One direction is continuity of the identity `A → A_sp`. Conversely, if `v` is continuous on `A`
-and `v(b) ≠ 0`, pick a pseudouniformiser `ϖ` and `n` with `v(ϖ)ⁿ < v(b)`; since `v` is below `1`
-on the topologically nilpotent elements `A°°`, the spectral neighbourhood `ϖⁿ • A°°` of zero lies
-in the additive subgroup `{x | v(x) < v(b)}`, which is therefore open for the spectral topology.
+One direction is continuity of the identity $`A \to A_{sp}`. Conversely, if $`v` is continuous on
+$`A` and $`v(b) \ne 0`, pick a pseudouniformiser $`\varpi` and $`n` with $`v(\varpi)^n < v(b)`;
+since $`v` is below $`1` on the topologically nilpotent elements $`A^{\circ\circ}`, the spectral
+neighbourhood $`\varpi^n \cdot A^{\circ\circ}` of zero lies in the additive subgroup
+$`\{x \mid v(x) < v(b)\}`, which is therefore open for the spectral topology.
 
 ## Main results
 
-* `TauCeti.Huber.SpectralTop.valuation_isContinuous_iff`: a valuation on `A_sp` is continuous
-  exactly when its pullback to `A` is.
+* {forward}`TauCeti.Huber.SpectralTop.valuation_isContinuous_iff`: a valuation on $`A_{sp}` is
+  continuous exactly when its pullback to $`A` is.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Definition 2.4.3 and Definition 2.8.13.
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definition 7.7.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definition 7.7.
 -/
 
 public section
@@ -43,8 +47,8 @@ namespace TauCeti.Huber.SpectralTop
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
 
-/-- **Valuations do not see the spectral topology.** A valuation on `SpectralTop A` is continuous
-exactly when its pullback to `A` is continuous for the topology of `A`. -/
+/-- *Valuations do not see the spectral topology.* A valuation on {lean}`SpectralTop A` is
+continuous exactly when its pullback to {lean}`A` is continuous for the topology of {lean}`A`. -/
 theorem valuation_isContinuous_iff {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀]
     {v : Valuation (SpectralTop A) Γ₀} :
     v.IsContinuous ↔ (v.comap (toSpectralTop A : A →+* SpectralTop A)).IsContinuous := by

@@ -12,29 +12,33 @@ public import Mathlib.RingTheory.Invariant.Defs
 
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral elements fixed by a Galois group
 
-Let `R` be integrally closed in a field `K` and let `L / K` be a Galois extension, possibly
-infinite. An element of `L` lies in the image of `R` exactly when it is integral over `R` and
-fixed by every `K`-automorphism of `L`. This combines the fixed-field theorem for infinite Galois
-extensions with the integral closedness of `R` in `K`. For instance, an algebraic integer in an
-algebraic closure of `ℚ` fixed by the absolute Galois group is a rational integer. The nontrivial
-direction is `TauCeti.Algebra.isInvariant_integralClosure`
-(`TauCeti/RingTheory/Invariant/Basic.lean`), stated for any group acting on `L` with fixed field
-`K`, applied to `Gal(L/K)`.
+Let $`R` be integrally closed in a field $`K` and let $`L / K` be a Galois extension, possibly
+infinite. An element of $`L` lies in the image of $`R` exactly when it is integral over $`R` and
+fixed by every $`K`-automorphism of $`L`. This combines the fixed-field theorem for infinite Galois
+extensions with the integral closedness of $`R` in $`K`. For instance, an algebraic integer in an
+algebraic closure of $`\mathbb{Q}` fixed by the absolute Galois group is a rational integer. The
+nontrivial direction is {name}`TauCeti.Algebra.isInvariant_integralClosure`
+({module}`TauCeti.RingTheory.Invariant.Basic`), stated for any group acting on $`L` with fixed field
+$`K`, applied to $`\operatorname{Gal}(L/K)`.
 
-Mathlib's `Algebra.isInvariant_of_isGalois` records the analogous fact for a finite Galois
-extension of the fraction field of an integrally closed domain, phrased through the integral
-closure of that domain in `L`.
+Mathlib's {name (scope := "Mathlib.RingTheory.Invariant.Galois")}`Algebra.isInvariant_of_isGalois`
+records the analogous fact for a finite Galois extension of the fraction field of an integrally
+closed domain, phrased through the integral closure of that domain in $`L`.
 
 ## Main results
 
-* `TauCeti.InfiniteGalois.mem_range_algebraMap_iff_isIntegral_and_fixed`: an element of a Galois
-  extension `L / K` comes from `R` if and only if it is integral over `R` and fixed by `Gal(L/K)`.
-* `TauCeti.InfiniteGalois.continuousSMul_integralClosure`: `Gal(L/K)` acts continuously on the
-  integral closure of `R` in `L`, with the discrete topology on the latter.
+* {forward}`TauCeti.InfiniteGalois.mem_range_algebraMap_iff_isIntegral_and_fixed`: an element of a
+  Galois extension $`L / K` comes from $`R` if and only if it is integral over $`R` and fixed by
+  $`\operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.InfiniteGalois.continuousSMul_integralClosure`: $`\operatorname{Gal}(L/K)` acts
+  continuously on the integral closure of $`R` in $`L`, with the discrete topology on the latter.
 -/
 
 public section
@@ -45,8 +49,9 @@ variable {R K L : Type*} [CommRing R] [Field K] [Field L] [Algebra R K] [Algebra
   [Algebra R L] [IsScalarTower R K L] [IsIntegrallyClosedIn R K] [IsGalois K L]
 
 variable (K) in
-/-- For `R` integrally closed in `K` and a Galois extension `L / K`, an element of `L` comes from
-`R` if and only if it is integral over `R` and fixed by every `K`-automorphism of `L`. -/
+/-- For {lean}`R` integrally closed in {lean}`K` and a Galois extension $`L / K`, an element of
+{lean}`L` comes from {lean}`R` if and only if it is integral over {lean}`R` and fixed by every
+{lean}`K`-automorphism of {lean}`L`. -/
 theorem mem_range_algebraMap_iff_isIntegral_and_fixed (x : L) :
     x ∈ Set.range (algebraMap R L) ↔ IsIntegral R x ∧ ∀ τ : Gal(L/K), τ x = x := by
   refine ⟨?_, fun ⟨hx, hfix⟩ ↦ ?_⟩
@@ -59,9 +64,9 @@ theorem mem_range_algebraMap_iff_isIntegral_and_fixed (x : L) :
 
 omit [IsIntegrallyClosedIn R K] [IsGalois K L] in
 variable (R K L) in
-/-- For an algebraic extension `L / K`, `Gal(L/K)` acts continuously on the integral closure of a
-ring `R` below `K` in `L`, with the discrete topology on the latter: stabilizers of algebraic
-elements are open in the Krull topology. -/
+/-- For an algebraic extension $`L / K`, $`\operatorname{Gal}(L/K)` acts continuously on the
+integral closure of a ring {lean}`R` below {lean}`K` in {lean}`L`, with the discrete topology on the
+latter: stabilizers of algebraic elements are open in the Krull topology. -/
 theorem continuousSMul_integralClosure [Algebra.IsAlgebraic K L]
     [TopologicalSpace (integralClosure R L)] [DiscreteTopology (integralClosure R L)] :
     ContinuousSMul Gal(L/K) (integralClosure R L) := by

@@ -11,49 +11,58 @@ public import Mathlib.RingTheory.RingHom.Unramified
 public import TauCeti.RingTheory.Huber.ModuleTopology.FiniteEtale
 
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal lifting for morphisms of Huber pairs
 
-Huber defines unramified, smooth and étale morphisms of adic spaces by infinitesimal lifting
-(Huber 1996, Definition 1.6.5): for a morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs, a test
-pair `(C, C⁺)` and an ideal `I ⊆ C` of square zero, one asks whether every morphism
-`(B, B⁺) → (C ⧸ I, (C ⧸ I)⁺)` under `(A, A⁺)` lifts to `(B, B⁺) → (C, C⁺)`, uniquely or at all.
-This file records these three lifting conditions for a single morphism of Huber pairs. The test
-pairs range over complete Hausdorff Huber rings `C` and closed ideals `I` of square zero, the
-quotient `C ⧸ I` carrying the quotient pair `Pair.quotient`; a non-closed ideal would give a
+Huber defines unramified, smooth and étale morphisms of adic spaces by infinitesimal lifting (Huber
+1996, Definition 1.6.5): for a morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs, a test
+pair $`(C, C^+)` and an ideal $`I \subseteq C` of square zero, one asks whether every morphism
+$`(B, B^+) \to (C / I, (C / I)^+)` under $`(A, A^+)` lifts to $`(B, B^+) \to (C, C^+)`, uniquely or
+at all. This file records these three lifting conditions for a single morphism of Huber pairs. The
+test pairs range over complete Hausdorff Huber rings $`C` and closed ideals $`I` of square zero, the
+quotient $`C / I` carrying the quotient pair
+{name (full := TauCeti.Huber.Pair.quotient)}`Pair.quotient`; a non-closed ideal would give a
 non-Hausdorff quotient, which is not a test object for adic spaces. The test rings live in the
-universe of `B`.
+universe of $`B`.
 
-* `TauCeti.Huber.Pair.Hom.IsFormallyUnramified`: lifts are unique.
-* `TauCeti.Huber.Pair.Hom.IsFormallySmooth`: lifts exist.
-* `TauCeti.Huber.Pair.Hom.IsFormallyEtale`: lifts exist and are unique.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFormallyUnramified`: lifts are unique.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFormallySmooth`: lifts exist.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFormallyEtale`: lifts exist and are unique.
 
 These are the affinoid cores of Huber's unramified, smooth and étale morphisms, which add a
 finiteness condition (locally of finite type, respectively of finite presentation).
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.isFormallyEtale_iff_isFormallyUnramified_and_isFormallySmooth`: étale
-  is smooth and unramified.
-* `TauCeti.Huber.Pair.Hom.isFormallyEtale_id` and the composition lemmas
-  `IsFormallyUnramified.comp`, `IsFormallySmooth.comp`, `IsFormallyEtale.comp`, with the
-  cancellation lemmas `IsFormallyUnramified.of_comp` and `IsFormallyEtale.of_comp`.
-* `TauCeti.Huber.Pair.Hom.isFormallyUnramified_of_surjective`: surjective morphisms, for instance
-  quotient maps, are formally unramified.
-* `TauCeti.Huber.Pair.Hom.not_isFormallySmooth_quotientHom`: the quotient of a complete Hausdorff
-  Huber pair by a nonzero ideal of square zero is unramified but not formally smooth, since the
-  identity does not factor through it.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFormallyEtale`: finite étale morphisms of Huber pairs are
-  formally étale.
-* `TauCeti.Huber.Pair.Hom.isFormallyUnramified_ofDiscrete_iff`,
-  `isFormallySmooth_ofDiscrete_iff`, `isFormallyEtale_ofDiscrete_iff`: on discrete Huber pairs
-  the three conditions are Mathlib's `RingHom.FormallyUnramified`, `RingHom.FormallySmooth` and
-  `RingHom.FormallyEtale`.
+* {forward}`TauCeti.Huber.Pair.Hom.isFormallyEtale_iff_isFormallyUnramified_and_isFormallySmooth`:
+  étale is smooth and unramified.
+* {forward}`TauCeti.Huber.Pair.Hom.isFormallyEtale_id` and the composition lemmas
+  {forward (full := TauCeti.Huber.Pair.Hom.IsFormallyUnramified.comp)}`IsFormallyUnramified.comp`,
+  {forward (full := TauCeti.Huber.Pair.Hom.IsFormallySmooth.comp)}`IsFormallySmooth.comp`,
+  {forward (full := TauCeti.Huber.Pair.Hom.IsFormallyEtale.comp)}`IsFormallyEtale.comp`, with the
+  cancellation lemmas
+  {forward (full := TauCeti.Huber.Pair.Hom.IsFormallyUnramified.of_comp)}`IsFormallyUnramified.of_comp`
+  and {forward (full := TauCeti.Huber.Pair.Hom.IsFormallyEtale.of_comp)}`IsFormallyEtale.of_comp`.
+* {forward}`TauCeti.Huber.Pair.Hom.isFormallyUnramified_of_surjective`: surjective morphisms, for
+  instance quotient maps, are formally unramified.
+* {forward}`TauCeti.Huber.Pair.Hom.not_isFormallySmooth_quotientHom`: the quotient of a complete
+  Hausdorff Huber pair by a nonzero ideal of square zero is unramified but not formally smooth,
+  since the identity does not factor through it.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFormallyEtale`: finite étale morphisms of Huber
+  pairs are formally étale.
+* {forward}`TauCeti.Huber.Pair.Hom.isFormallyUnramified_ofDiscrete_iff`,
+  {forward (full := TauCeti.Huber.Pair.Hom.isFormallySmooth_ofDiscrete_iff)}`isFormallySmooth_ofDiscrete_iff`,
+  {forward (full := TauCeti.Huber.Pair.Hom.isFormallyEtale_ofDiscrete_iff)}`isFormallyEtale_ofDiscrete_iff`:
+  on discrete Huber pairs the three conditions are Mathlib's {name}`RingHom.FormallyUnramified`,
+  {name}`RingHom.FormallySmooth` and {name}`RingHom.FormallyEtale`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of Mathematics
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of Mathematics
   E30 (1996), §1.6, Definition 1.6.5 and Proposition 1.6.6(i).
 -/
 
@@ -69,22 +78,23 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
 
 namespace Hom
 
-/-- A morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs is *formally unramified* if lifts along
-square-zero thickenings are unique: for every complete Hausdorff Huber pair `(C, C⁺)` and every
-closed ideal `I ⊆ C` with `I² = 0`, two morphisms `(B, B⁺) → (C, C⁺)` that agree on `(A, A⁺)` and
-after reduction to `(C ⧸ I, (C ⧸ I)⁺)` are equal (Huber 1996, Definition 1.6.5, for affinoid
-test objects). -/
+/-- A morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs is _formally unramified_ if lifts
+along square-zero thickenings are unique: for every complete Hausdorff Huber pair $`(C, C^+)` and
+every closed ideal $`I \subseteq C` with $`I^2 = 0`, two morphisms $`(B, B^+) \to (C, C^+)` that
+agree on $`(A, A^+)` and after reduction to $`(C / I, (C / I)^+)` are equal (Huber 1996, Definition
+1.6.5, for affinoid test objects). -/
 def IsFormallyUnramified (φ : Hom S T) : Prop :=
   ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
     [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
     IsClosed (I : Set C) → I ^ 2 = ⊥ → ∀ g₁ g₂ : Hom T U, g₁.comp φ = g₂.comp φ →
       (quotientHom U I).comp g₁ = (quotientHom U I).comp g₂ → g₁ = g₂
 
-/-- A morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs is *formally smooth* if lifts along
-square-zero thickenings exist: for every complete Hausdorff Huber pair `(C, C⁺)`, every closed ideal
-`I ⊆ C` with `I² = 0`, every `a : (A, A⁺) → (C, C⁺)` and every `b : (B, B⁺) → (C ⧸ I, (C ⧸ I)⁺)`
-with `b ∘ φ` the reduction of `a`, there is `g : (B, B⁺) → (C, C⁺)` with `g ∘ φ = a` reducing to
-`b` (Huber 1996, Definition 1.6.5, for affinoid test objects). -/
+/-- A morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs is _formally smooth_ if lifts along
+square-zero thickenings exist: for every complete Hausdorff Huber pair $`(C, C^+)`, every closed
+ideal $`I \subseteq C` with $`I^2 = 0`, every $`a : (A, A^+) \to (C, C^+)` and every
+$`b : (B, B^+) \to (C / I, (C / I)^+)` with $`b \circ \varphi` the reduction of $`a`, there is
+$`g : (B, B^+) \to (C, C^+)` with $`g \circ \varphi = a` reducing to $`b` (Huber 1996, Definition
+1.6.5, for affinoid test objects). -/
 def IsFormallySmooth (φ : Hom S T) : Prop :=
   ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
     [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
@@ -92,9 +102,9 @@ def IsFormallySmooth (φ : Hom S T) : Prop :=
       b.comp φ = (quotientHom U I).comp a →
         ∃ g : Hom T U, g.comp φ = a ∧ (quotientHom U I).comp g = b
 
-/-- A morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs is *formally étale* if lifts along
-square-zero thickenings exist and are unique, in the sense of `Pair.Hom.IsFormallySmooth` (Huber
-1996, Definition 1.6.5, for affinoid test objects). -/
+/-- A morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs is _formally étale_ if lifts along
+square-zero thickenings exist and are unique, in the sense of {name}`Pair.Hom.IsFormallySmooth`
+(Huber 1996, Definition 1.6.5, for affinoid test objects). -/
 def IsFormallyEtale (φ : Hom S T) : Prop :=
   ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
     [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
@@ -104,7 +114,7 @@ def IsFormallyEtale (φ : Hom S T) : Prop :=
 
 variable {φ : Hom S T}
 
-/-- Unfolding lemma for `Pair.Hom.IsFormallyUnramified`. -/
+/-- Unfolding lemma for {name}`Pair.Hom.IsFormallyUnramified`. -/
 theorem isFormallyUnramified_iff : φ.IsFormallyUnramified ↔
     ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
       [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
@@ -112,7 +122,7 @@ theorem isFormallyUnramified_iff : φ.IsFormallyUnramified ↔
         (quotientHom U I).comp g₁ = (quotientHom U I).comp g₂ → g₁ = g₂ :=
   Iff.rfl
 
-/-- Unfolding lemma for `Pair.Hom.IsFormallySmooth`. -/
+/-- Unfolding lemma for {name}`Pair.Hom.IsFormallySmooth`. -/
 theorem isFormallySmooth_iff : φ.IsFormallySmooth ↔
     ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
       [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
@@ -121,7 +131,7 @@ theorem isFormallySmooth_iff : φ.IsFormallySmooth ↔
           ∃ g : Hom T U, g.comp φ = a ∧ (quotientHom U I).comp g = b :=
   Iff.rfl
 
-/-- Unfolding lemma for `Pair.Hom.IsFormallyEtale`. -/
+/-- Unfolding lemma for {name}`Pair.Hom.IsFormallyEtale`. -/
 theorem isFormallyEtale_iff : φ.IsFormallyEtale ↔
     ∀ (C : Type v) [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C]
       [IsHuberRing C] [CompleteSpace C] [T2Space C] (U : Pair C) (I : Ideal C),
@@ -154,7 +164,7 @@ theorem IsFormallyEtale.existsUnique_of_sqZero_quotient (hφ : φ.IsFormallyEtal
     ∃! g : Hom T U, g.comp φ = a ∧ (quotientHom U I).comp g = b :=
   hφ C U I hIc hI a b hab
 
-/-- **Formally étale is formally unramified and formally smooth.** -/
+/-- *Formally étale is formally unramified and formally smooth.* -/
 theorem isFormallyEtale_iff_isFormallyUnramified_and_isFormallySmooth :
     φ.IsFormallyEtale ↔ φ.IsFormallyUnramified ∧ φ.IsFormallySmooth := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨hu, hs⟩ ↦ ?_⟩
@@ -177,13 +187,13 @@ theorem IsFormallyEtale.isFormallyUnramified (hφ : φ.IsFormallyEtale) :
 theorem IsFormallyEtale.isFormallySmooth (hφ : φ.IsFormallyEtale) : φ.IsFormallySmooth :=
   (isFormallyEtale_iff_isFormallyUnramified_and_isFormallySmooth.mp hφ).2
 
-/-- **The identity of a Huber pair is formally étale**: the unique lift is `a` itself. -/
+/-- *The identity of a Huber pair is formally étale*: the unique lift is {lean}`a` itself. -/
 theorem isFormallyEtale_id (T : Pair B) : (Hom.id T).IsFormallyEtale := by
   intro C _ _ _ _ _ _ _ U I _ _ a b hab
   exact ⟨a, ⟨comp_id a, by simpa using hab.symm⟩, fun g hg ↦ by simpa using hg.1⟩
 
-/-- **Surjective morphisms are formally unramified**: a morphism out of `(B, B⁺)` is determined by
-its composite with a surjection onto `B`. -/
+/-- *Surjective morphisms are formally unramified*: a morphism out of $`(B, B^+)` is determined by
+its composite with a surjection onto {lean}`B`. -/
 theorem isFormallyUnramified_of_surjective (hφ : Function.Surjective φ.toRingHom) :
     φ.IsFormallyUnramified := by
   intro C _ _ _ _ _ _ _ U I _ _ g₁ g₂ h₁ _
@@ -200,7 +210,7 @@ section Comp
 variable {D : Type v} [CommRing D] [TopologicalSpace D] [IsTopologicalRing D] [IsHuberRing D]
   {V : Pair D} {ψ : Hom T V}
 
-/-- **Composites of formally unramified morphisms are formally unramified.** -/
+/-- *Composites of formally unramified morphisms are formally unramified.* -/
 theorem IsFormallyUnramified.comp (hψ : ψ.IsFormallyUnramified) (hφ : φ.IsFormallyUnramified) :
     (ψ.comp φ).IsFormallyUnramified := by
   intro C _ _ _ _ _ _ _ U I hIc hI g₁ g₂ h₁ h₂
@@ -208,8 +218,8 @@ theorem IsFormallyUnramified.comp (hψ : ψ.IsFormallyUnramified) (hφ : φ.IsFo
   · simpa only [comp_assoc] using h₁
   · simp only [← comp_assoc, h₂]
 
-/-- **Composites of formally smooth morphisms are formally smooth**: lift first along `φ`, then
-along `ψ`. -/
+/-- *Composites of formally smooth morphisms are formally smooth*: lift first along {lean}`φ`, then
+along {lean}`ψ`. -/
 theorem IsFormallySmooth.comp (hψ : ψ.IsFormallySmooth) (hφ : φ.IsFormallySmooth) :
     (ψ.comp φ).IsFormallySmooth := by
   intro C _ _ _ _ _ _ _ U I hIc hI a b hab
@@ -218,22 +228,23 @@ theorem IsFormallySmooth.comp (hψ : ψ.IsFormallySmooth) (hφ : φ.IsFormallySm
   obtain ⟨h, hhψ, hhb⟩ := hψ.exists_of_sqZero_quotient hIc hI g b hgb.symm
   exact ⟨h, by rw [← comp_assoc, hhψ, hgφ], hhb⟩
 
-/-- **Composites of formally étale morphisms are formally étale.** -/
+/-- *Composites of formally étale morphisms are formally étale.* -/
 theorem IsFormallyEtale.comp (hψ : ψ.IsFormallyEtale) (hφ : φ.IsFormallyEtale) :
     (ψ.comp φ).IsFormallyEtale :=
   isFormallyEtale_iff_isFormallyUnramified_and_isFormallySmooth.mpr
     ⟨hψ.isFormallyUnramified.comp hφ.isFormallyUnramified,
     hψ.isFormallySmooth.comp hφ.isFormallySmooth⟩
 
-/-- If `ψ ∘ φ` is formally unramified, so is `ψ`. -/
+/-- If $`\psi \circ \varphi` is formally unramified, so is {lean}`ψ`. -/
 theorem IsFormallyUnramified.of_comp (h : (ψ.comp φ).IsFormallyUnramified) :
     ψ.IsFormallyUnramified := by
   intro C _ _ _ _ _ _ _ U I hIc hI g₁ g₂ h₁ h₂
   exact h.eq_of_sqZero_quotient hIc hI (by simp only [← comp_assoc, h₁]) h₂
 
-/-- If `ψ ∘ φ` is formally étale and `φ` is formally unramified, then `ψ` is formally étale: the
-lift along `ψ ∘ φ` of `a ∘ φ` is a lift of `a` along `ψ`, because two morphisms out of `(B, B⁺)`
-agreeing on `(A, A⁺)` and modulo `I` agree. -/
+/-- If $`\psi \circ \varphi` is formally étale and {lean}`φ` is formally unramified, then {lean}`ψ`
+is formally étale: the lift along $`\psi \circ \varphi` of $`a \circ \varphi` is a lift of {lean}`a`
+along {lean}`ψ`, because two morphisms out of $`(B, B^+)` agreeing on $`(A, A^+)` and modulo
+{lean}`I` agree. -/
 theorem IsFormallyEtale.of_comp (h : (ψ.comp φ).IsFormallyEtale) (hφ : φ.IsFormallyUnramified) :
     ψ.IsFormallyEtale := by
   intro C _ _ _ _ _ _ _ U I hIc hI a b hab
@@ -245,8 +256,8 @@ theorem IsFormallyEtale.of_comp (h : (ψ.comp φ).IsFormallyEtale) (hφ : φ.IsF
 
 end Comp
 
-/-- **Finite étale morphisms of Huber pairs are formally étale**
-(`Pair.Hom.IsFiniteEtale.existsUnique_of_sqZero_quotient`). -/
+/-- *Finite étale morphisms of Huber pairs are formally étale*
+({name}`Pair.Hom.IsFiniteEtale.existsUnique_of_sqZero_quotient`). -/
 theorem IsFiniteEtale.isFormallyEtale (hφ : φ.IsFiniteEtale) : φ.IsFormallyEtale := by
   intro C _ _ _ _ _ _ _ U I _ hI a b hab
   exact hφ.existsUnique_of_sqZero_quotient hI a b hab
@@ -256,9 +267,9 @@ section Quotient
 variable {R : Type u} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
   [IsHuberRing R] [CompleteSpace R] [T2Space R]
 
-/-- **The quotient by a nonzero ideal of square zero is not formally smooth.** For a complete
-Hausdorff Huber pair `(R, R⁺)` and an ideal `J ≠ 0` with `J² = 0`, the quotient morphism
-`(R, R⁺) → (R ⧸ J, (R ⧸ J)⁺)` is not formally smooth: the identity of `(R, R⁺)` has no lift
+/-- *The quotient by a nonzero ideal of square zero is not formally smooth.* For a complete
+Hausdorff Huber pair $`(R, R^+)` and an ideal $`J \ne 0` with $`J^2 = 0`, the quotient morphism
+$`(R, R^+) \to (R / J, (R / J)^+)` is not formally smooth: the identity of $`(R, R^+)` has no lift
 along it. -/
 theorem not_isFormallySmooth_quotientHom (S : Pair R) {J : Ideal R} (hJ : J ^ 2 = ⊥)
     (hJ0 : J ≠ ⊥) : ¬ (quotientHom S J).IsFormallySmooth := by
@@ -289,11 +300,11 @@ section Discrete
 
 /-! ### Discrete Huber pairs
 
-On discrete Huber pairs `(A, A)` and `(B, B)`, the three lifting conditions are the algebraic ones:
-every ring map out of a discrete ring is continuous, a lift of a morphism into a quotient pair
-carries `B⁺ = B` into `C⁺` because the square-zero ideal lies in `C⁺` (`Pair.Hom.liftQuotient`),
-and conversely every square-zero thickening of rings is a test object once given the discrete
-topology. -/
+On discrete Huber pairs $`(A, A)` and $`(B, B)`, the three lifting conditions are the algebraic
+ones: every ring map out of a discrete ring is continuous, a lift of a morphism into a quotient pair
+carries $`B^+ = B` into $`C^+` because the square-zero ideal lies in $`C^+`
+({name}`Pair.Hom.liftQuotient`), and conversely every square-zero thickening of rings is a test
+object once given the discrete topology. -/
 
 variable {A B : Type u} [CommRing A] [TopologicalSpace A] [DiscreteTopology A] [CommRing B]
   [TopologicalSpace B] [DiscreteTopology B]
@@ -311,7 +322,8 @@ private def ofDiscreteQuotient {E : Type*} [CommRing E] [TopologicalSpace E] [Di
       (by rw [discrete_plus]; exact Subring.mem_top e)
     rwa [toRingHom_quotientHom, he] at this
 
-/-- On discrete Huber pairs, formal unramifiedness is Mathlib's `Algebra.FormallyUnramified`. -/
+/-- On discrete Huber pairs, formal unramifiedness is Mathlib's {name}`Algebra.FormallyUnramified`.
+-/
 private theorem isFormallyUnramified_ofDiscrete_algebraMap_iff [Algebra A B] :
     (Hom.ofDiscrete (algebraMap A B)).IsFormallyUnramified ↔ Algebra.FormallyUnramified A B := by
   rw [Algebra.FormallyUnramified.iff_comp_injective]
@@ -332,7 +344,7 @@ private theorem isFormallyUnramified_ofDiscrete_algebraMap_iff [Algebra A B] :
       (AlgHom.ext fun b ↦ by simpa using congr(($h₂).toRingHom b))
     exact Hom.ext (RingHom.ext fun b ↦ AlgHom.congr_fun this b)
 
-/-- On discrete Huber pairs, formal smoothness is Mathlib's `Algebra.FormallySmooth`. -/
+/-- On discrete Huber pairs, formal smoothness is Mathlib's {name}`Algebra.FormallySmooth`. -/
 private theorem isFormallySmooth_ofDiscrete_algebraMap_iff [Algebra A B] :
     (Hom.ofDiscrete (algebraMap A B)).IsFormallySmooth ↔ Algebra.FormallySmooth A B := by
   rw [Algebra.FormallySmooth.iff_comp_surjective]
@@ -360,25 +372,25 @@ private theorem isFormallySmooth_ofDiscrete_algebraMap_iff [Algebra A B] :
     simp only [toRingHom_comp, toRingHom_liftQuotient, toRingHom_ofDiscrete, RingHom.comp_apply]
     exact g.commutes x
 
-/-- On discrete Huber pairs, formal unramifiedness of `Pair.Hom.ofDiscrete φ` is Mathlib's
-`RingHom.FormallyUnramified φ`. -/
+/-- On discrete Huber pairs, formal unramifiedness of {lean}`Pair.Hom.ofDiscrete φ` is Mathlib's
+{lean}`RingHom.FormallyUnramified φ`. -/
 theorem isFormallyUnramified_ofDiscrete_iff (φ : A →+* B) :
     (Hom.ofDiscrete φ).IsFormallyUnramified ↔ φ.FormallyUnramified := by
   let _ := φ.toAlgebra
   rw [← φ.algebraMap_toAlgebra, RingHom.formallyUnramified_algebraMap]
   exact isFormallyUnramified_ofDiscrete_algebraMap_iff
 
-/-- On discrete Huber pairs, formal smoothness of `Pair.Hom.ofDiscrete φ` is Mathlib's
-`RingHom.FormallySmooth φ`. This is the lifting-level form of the comparison over a discrete base
-in Huber 1996, Proposition 1.6.6(i). -/
+/-- On discrete Huber pairs, formal smoothness of {lean}`Pair.Hom.ofDiscrete φ` is Mathlib's
+{lean}`RingHom.FormallySmooth φ`. This is the lifting-level form of the comparison over a discrete
+base in Huber 1996, Proposition 1.6.6(i). -/
 theorem isFormallySmooth_ofDiscrete_iff (φ : A →+* B) :
     (Hom.ofDiscrete φ).IsFormallySmooth ↔ φ.FormallySmooth := by
   let _ := φ.toAlgebra
   rw [← φ.algebraMap_toAlgebra, RingHom.formallySmooth_algebraMap]
   exact isFormallySmooth_ofDiscrete_algebraMap_iff
 
-/-- On discrete Huber pairs, formal étaleness of `Pair.Hom.ofDiscrete φ` is Mathlib's
-`RingHom.FormallyEtale φ`. -/
+/-- On discrete Huber pairs, formal étaleness of {lean}`Pair.Hom.ofDiscrete φ` is Mathlib's
+{lean}`RingHom.FormallyEtale φ`. -/
 theorem isFormallyEtale_ofDiscrete_iff (φ : A →+* B) :
     (Hom.ofDiscrete φ).IsFormallyEtale ↔ φ.FormallyEtale := by
   let _ := φ.toAlgebra

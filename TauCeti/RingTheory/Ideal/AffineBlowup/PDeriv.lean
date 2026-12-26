@@ -9,26 +9,30 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import TauCeti.RingTheory.Ideal.AffineBlowup.Coordinates
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Derivation.Logarithmic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives on the polynomial charts of a coordinate blowup
 
-The chart of the pivot variable `Xₚ` of the centre `{Xᵢ = 0 : i ∈ s}` is the substitution
-`TauCeti.coordinateBlowupSubst s p`, which sends `Xᵢ` to `Xᵢ Xₚ` for `i ∈ s` other than `p`
-and fixes the remaining variables. This file compares partial derivatives before and after the
-substitution. For a centre variable `Xₘ` other than the pivot, differentiating along `Xₘ` after
-the substitution is `Xₚ` times the substitution of the derivative (the derivative blowup
-formula). For a variable outside the centre and other than the pivot, differentiation commutes
-with the substitution. In the chart of `Xₘ` itself, it commutes only modulo the ideal of the other
-centre variables.
+The chart of the pivot variable $`X_p` of the centre $`\{X_i = 0 : i \in s\}` is the substitution
+{name}`TauCeti.coordinateBlowupSubst` applied to $`s` and $`p`, which sends $`X_i` to $`X_i X_p` for
+$`i \in s` other than $`p` and fixes the remaining variables. This file compares partial derivatives
+before and after the substitution. For a centre variable $`X_m` other than the pivot,
+differentiating along $`X_m` after the substitution is $`X_p` times the substitution of the
+derivative (the derivative blowup formula). For a variable outside the centre and other than the
+pivot, differentiation commutes with the substitution. In the chart of $`X_m` itself, it commutes
+only modulo the ideal of the other centre variables.
 
 ## Main results
 
-* `TauCeti.iterate_pderiv_coordinateBlowupSubst_of_mem`: the derivative blowup formula,
-  `∂ᵏ/∂Xₘᵏ ∘ φ = Xₚᵏ · φ ∘ ∂ᵏ/∂Xₘᵏ` for a centre variable `Xₘ` other than the pivot.
-* `TauCeti.iterate_pderiv_coordinateBlowupSubst_of_notMem`: for `Xₘ` outside the centre and
-  other than the pivot, iterated partial derivatives along `Xₘ` commute with the substitution.
-* `TauCeti.iterate_pderiv_coordinateBlowupSubst_self_sub_mem`: in the chart of `Xₘ`, they
+* {forward}`TauCeti.iterate_pderiv_coordinateBlowupSubst_of_mem`: the derivative blowup formula,
+  $`\partial^k/\partial X_m^k \circ \varphi = X_p^k \cdot \varphi \circ \partial^k/\partial X_m^k`
+  for a centre variable $`X_m` other than the pivot.
+* {forward}`TauCeti.iterate_pderiv_coordinateBlowupSubst_of_notMem`: for $`X_m` outside the centre
+  and other than the pivot, iterated partial derivatives along $`X_m` commute with the substitution.
+* {forward}`TauCeti.iterate_pderiv_coordinateBlowupSubst_self_sub_mem`: in the chart of $`X_m`, they
   commute with the substitution modulo the ideal of the other centre variables.
 
 ## References
@@ -50,8 +54,8 @@ section CommSemiring
 
 variable [CommSemiring R] {s : Set σ} {p m : σ}
 
-/-- After the substitution, a variable other than `Xₘ` and `Xₚ` has zero derivative along
-`Xₘ`. -/
+/-- After the substitution, a variable other than $`X_m` and $`X_p` has zero derivative along
+$`X_m`. -/
 private theorem pderiv_coordinateBlowupSubst_X_of_ne {i : σ} (hi : i ≠ m) (hmp : m ≠ p) :
     pderiv m (coordinateBlowupSubst (R := R) s p (X i)) = 0 := by
   obtain rfl | hip := eq_or_ne i p
@@ -61,9 +65,9 @@ private theorem pderiv_coordinateBlowupSubst_X_of_ne {i : σ} (hi : i ≠ m) (hm
       pderiv_X_of_ne hmp.symm, smul_zero, smul_zero, add_zero]
   · rw [coordinateBlowupSubst_X_of_notMem s p his, pderiv_X_of_ne hi]
 
-/-- If differentiating along `Xₘ` after the substitution is multiplication by `c` after
-differentiating, on the variables, then so on all polynomials and all iterates, provided `c` has
-zero derivative along `Xₘ`. -/
+/-- If differentiating along $`X_m` after the substitution is multiplication by {lean}`c` after
+differentiating, on the variables, then so on all polynomials and all iterates, provided {lean}`c`
+has zero derivative along $`X_m`. -/
 private theorem iterate_pderiv_coordinateBlowupSubst_of_forall {c : MvPolynomial σ R}
     (hc : pderiv m c = 0)
     (h : ∀ i, pderiv m (coordinateBlowupSubst s p (X i)) =
@@ -85,8 +89,9 @@ private theorem iterate_pderiv_coordinateBlowupSubst_of_forall {c : MvPolynomial
     rw [Function.iterate_succ_apply, step, (pderiv m).iterate_apply_mul_of_apply_eq_zero hc, ih,
       ← mul_assoc, ← pow_succ', Function.iterate_succ_apply]
 
-/-- **The derivative blowup formula.** For a centre variable `Xₘ` other than the pivot `Xₚ`,
-`∂ᵏ/∂Xₘᵏ` of the substitution of `g` is `Xₚ ^ k` times the substitution of `∂ᵏg/∂Xₘᵏ`. -/
+/-- *The derivative blowup formula.* For a centre variable $`X_m` other than the pivot $`X_p`,
+$`\partial^k/\partial X_m^k` of the substitution of {lean}`g` is $`X_p^k` times the substitution of
+$`\partial^k g/\partial X_m^k`. -/
 theorem iterate_pderiv_coordinateBlowupSubst_of_mem (hm : m ∈ s) (hmp : m ≠ p) (k : ℕ)
     (g : MvPolynomial σ R) :
     (pderiv m)^[k] (coordinateBlowupSubst s p g) =
@@ -98,7 +103,7 @@ theorem iterate_pderiv_coordinateBlowupSubst_of_mem (hm : m ∈ s) (hmp : m ≠ 
     simp
   · rw [pderiv_coordinateBlowupSubst_X_of_ne hi hmp, pderiv_X_of_ne hi, map_zero, mul_zero]
 
-/-- For a variable `Xₘ` outside the centre and other than the pivot, differentiation along `Xₘ`
+/-- For a variable $`X_m` outside the centre and other than the pivot, differentiation along $`X_m`
 commutes with the substitution. -/
 theorem iterate_pderiv_coordinateBlowupSubst_of_notMem (hm : m ∉ s) (hmp : m ≠ p) (k : ℕ)
     (g : MvPolynomial σ R) :
@@ -116,7 +121,7 @@ section CommRing
 
 variable [CommRing R] {s : Set σ} {m : σ}
 
-/-- In the chart of a centre variable `Xₘ`, differentiation along `Xₘ` commutes with the
+/-- In the chart of a centre variable $`X_m`, differentiation along $`X_m` commutes with the
 substitution modulo the ideal of the other centre variables. -/
 theorem iterate_pderiv_coordinateBlowupSubst_self_sub_mem (hm : m ∈ s) (k : ℕ)
     (g : MvPolynomial σ R) :

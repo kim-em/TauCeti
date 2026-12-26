@@ -7,19 +7,22 @@ module
 
 public import TauCeti.RingTheory.Extension.Cotangent.Smooth
 
+set_option doc.verso true
+
 /-!
 # Projective cotangent modules at augmented points
 
-For an augmentation `f : A →ₐ[R] R` of a formally smooth `R`-algebra `A`, the module
-`ker(f) / ker(f)²` is projective over `R`. This is the specialization of
-`Algebra.Extension.projective_cotangent_of_formallySmooth` to the extension `A → R` given by `f`.
-It does not require a noetherian base or a finite-type algebra. It supplies the projectivity
-input for forming the adjoint comodule of a smooth affine group over a ring.
+For an augmentation $`f`, an $`R`-algebra homomorphism from $`A` to $`R` of a formally smooth
+$`R`-algebra $`A`, the module $`\ker(f) / \ker(f)^2` is projective over $`R`. This is the
+specialization of {name}`Algebra.Extension.projective_cotangent_of_formallySmooth` to the extension
+$`A \to R` given by $`f`. It does not require a noetherian base or a finite-type algebra. It
+supplies the projectivity input for forming the adjoint comodule of a smooth affine group over a
+ring.
 
 ## References
 
 * The Stacks Project, Tags 00TH and 031I (cotangent sequence and formal smoothness).
-* B. Conrad, *Reductive Group Schemes*, §3.1 (the Lie algebra over a base).
+* B. Conrad, _Reductive Group Schemes_, §3.1 (the Lie algebra over a base).
 -/
 
 public section

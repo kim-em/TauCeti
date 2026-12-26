@@ -12,54 +12,62 @@ public import TauCeti.Topology.Maps.OpenQuotient
 
 import TauCeti.RingTheory.Huber.TensorProduct.Quotient.Pair
 import TauCeti.RingTheory.Huber.TensorProduct.Restricted.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed base change of homomorphisms and pair morphisms of finite type
 
-Let `A → B` be an adic homomorphism of Huber rings and `A → C` a homomorphism topologically of
-finite type (`TauCeti.Huber.IsTopologicallyFiniteType`), presented by an open quotient map
-`π : A⟨X⟩_T → C` out of the completed weighted restricted power series with finite weights `T`.
-Then the coprojection `B → C ⊗̂_A B` is again topologically of finite type: base change of `π`
-is an open quotient map `B⟨X⟩_{λ(T)} → C ⊗̂_A B` out of the completed weighted restricted power
-series over `B` with the image weights
-(`TauCeti.Huber.CompletedTensor.isOpenQuotientMap_baseChangePresentation`), and these weights are
-again finite.
+Let $`A \to B` be an adic homomorphism of Huber rings and $`A \to C` a homomorphism topologically of
+finite type ({name}`TauCeti.Huber.IsTopologicallyFiniteType`), presented by an open quotient map
+$`\pi : A\langle X\rangle_T \to C` out of the completed weighted restricted power series with finite
+weights $`T`. Then the coprojection $`B \to C \hat{\otimes}_A B` is again topologically of finite
+type: base change of $`\pi` is an open quotient map
+$`B\langle X\rangle_{\lambda(T)} \to C \hat{\otimes}_A B` out of the completed weighted restricted
+power series over $`B` with the image weights
+({name}`TauCeti.Huber.CompletedTensor.isOpenQuotientMap_baseChangePresentation`), and these weights
+are again finite.
 
-When `A → B` and `A → C` underlie morphisms of Huber pairs `(A, A⁺) → (B, B⁺)` and
-`(A, A⁺) → (C, C⁺)`, the same base-change presentation controls the completed tensor plus rings:
+When $`A \to B` and $`A \to C` underlie morphisms of Huber pairs $`(A, A^+) \to (B, B^+)` and
+$`(A, A^+) \to (C, C^+)`, the same base-change presentation controls the completed tensor plus
+rings:
 
-1. **Topological finite type of Huber pairs** (Wedhorn, Definition 8.42; Huber 1994,
-   Proposition 3.7): if `(A, A⁺) → (C, C⁺)` is topologically of finite type, presented by a
-   quotient mapping `(A⟨X⟩_T, A⟨X⟩_T⁺)^ → (C, C⁺)`, then `(B, B⁺) → (C, C⁺) ⊗̂_A (B, B⁺)` is
-   topologically of finite type, presented by composing the inverse restricted-series comparison
-   `(B⟨X⟩_{λ(T)}, B⟨X⟩_{λ(T)}⁺)^ → (A⟨X⟩_T, A⟨X⟩_T⁺)^ ⊗̂_A (B, B⁺)` with the base change of the
-   quotient mapping (`TauCeti.Huber.Pair.completedTensor.isQuotientMapping_map`).
-2. **+Weakly finite type of Huber pairs** (Huber 1996, Definition 1.2.1(ii) and Corollary 1.2.3):
-   if `(A, A⁺) → (C, C⁺)` is of +weakly finite type, with `C⁺ = plusClosure (f(A⁺) ∪ E)`, then
-   `(B, B⁺) → (C, C⁺) ⊗̂_A (B, B⁺)` is of +weakly finite type with finite generating set the left
-   image of `E`.
+1. *Topological finite type of Huber pairs* (Wedhorn, Definition 8.42; Huber 1994, Proposition 3.7):
+   if $`(A, A^+) \to (C, C^+)` is topologically of finite type, presented by a quotient mapping
+   $`\widehat{(A\langle X\rangle_T, A\langle X\rangle_T^+)} \to (C, C^+)`, then
+   $`(B, B^+) \to (C, C^+) \hat{\otimes}_A (B, B^+)` is topologically of finite type, presented by
+   composing the inverse restricted-series comparison
+   $`\widehat{(B\langle X\rangle_{\lambda(T)}, B\langle X\rangle_{\lambda(T)}^+)} \to \widehat{(A\langle X\rangle_T, A\langle X\rangle_T^+)} \hat{\otimes}_A (B, B^+)`
+   with the base change of the quotient mapping
+   ({name}`TauCeti.Huber.Pair.completedTensor.isQuotientMapping_map`).
+2. *+Weakly finite type of Huber pairs* (Huber 1996, Definition 1.2.1(ii) and Corollary 1.2.3): if
+   $`(A, A^+) \to (C, C^+)` is of +weakly finite type, with
+   $`C^+ = \operatorname{plusClosure}(f(A^+) \cup E)`, then
+   $`(B, B^+) \to (C, C^+) \hat{\otimes}_A (B, B^+)` is of +weakly finite type with finite
+   generating set the left image of $`E`.
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr`,
-  `TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inl`: completed base change of
+* {forward}`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr`,
+  {forward}`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inl`: completed base change of
   ring homomorphisms topologically of finite type.
-* `TauCeti.Huber.CompletedTensor.isNoetherianType_of_isTopologicallyFiniteType`: if moreover `B`
-  is of noetherian type, so is `B ⊗̂_A C`.
-* `TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inr`,
-  `TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inl`: completed base change of
-  morphisms of Huber pairs topologically of finite type.
-* `TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inr`,
-  `TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inl`: completed base change of
+* {forward}`TauCeti.Huber.CompletedTensor.isNoetherianType_of_isTopologicallyFiniteType`: if
+  moreover $`B` is of noetherian type, so is $`B \hat{\otimes}_A C`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inr`,
+  {forward}`TauCeti.Huber.Pair.completedTensor.isTopologicallyFiniteType_inl`: completed base change
+  of morphisms of Huber pairs topologically of finite type.
+* {forward}`TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inr`,
+  {forward}`TauCeti.Huber.Pair.completedTensor.isPlusWeaklyFiniteType_inl`: completed base change of
   morphisms of Huber pairs of +weakly finite type.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Lemma 3.5 and Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, Definition 1.2.1, Proposition 1.2.2, and Corollary 1.2.3.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], §8.6, Theorem 8.56.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], §8.6, Theorem 8.56.
 -/
 
 public section
@@ -71,13 +79,16 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   [Algebra A B] [Algebra A C] [hAB : IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- **Completed base change preserves topological finite type.** If `A → C` is topologically of
-finite type and `A → B` is adic, then the right coprojection `B → C ⊗̂_A B` is topologically of
-finite type. A presentation `A⟨X⟩_T → C` with finite weights `T` base changes to a presentation
-`B⟨X⟩_{λ(T)} → C ⊗̂_A B` with the image weights.
+/-- *Completed base change preserves topological finite type.* If $`A \to C` is topologically of
+finite type and $`A \to B` is adic, then the right coprojection $`B \to C \hat{\otimes}_A B` is
+topologically of finite type. A presentation $`A\langle X\rangle_T \to C` with finite weights $`T`
+base changes to a presentation $`B\langle X\rangle_{\lambda(T)} \to C \hat{\otimes}_A B` with the
+image weights.
 
-The adicness of `A → C` is part of the data needed to form `C ⊗̂_A B`; it follows from the
-finite type hypothesis by `TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`. -/
+The adicness of $`A \to C` is part of the data needed to form $`C \hat{\otimes}_A B`; it follows
+from the finite type hypothesis by
+{name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic")}`TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`.
+-/
 theorem isTopologicallyFiniteType_inr (h : IsTopologicallyFiniteType (algebraMap A C)) :
     IsTopologicallyFiniteType (inr A C B) := by
   obtain ⟨k, T, hTfin, hT, π, hπ, hcomm⟩ := isTopologicallyFiniteType_iff.mp h
@@ -87,10 +98,10 @@ theorem isTopologicallyFiniteType_inr (h : IsTopologicallyFiniteType (algebraMap
   ext b
   simp [algebraMap_completion_weightedRestrictedSubring_apply]
 
-/-- If `A → C` is topologically of finite type and `A → B` is adic, then the left coprojection
-`B → B ⊗̂_A C` is topologically of finite type. This is
-`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr` transported along the exchange of
-the two factors. -/
+/-- If $`A \to C` is topologically of finite type and $`A \to B` is adic, then the left coprojection
+$`B \to B \hat{\otimes}_A C` is topologically of finite type. This is
+{name}`TauCeti.Huber.CompletedTensor.isTopologicallyFiniteType_inr` transported along the exchange
+of the two factors. -/
 theorem isTopologicallyFiniteType_inl (h : IsTopologicallyFiniteType (algebraMap A C)) :
     IsTopologicallyFiniteType (inl A B C) := by
   have hq : IsOpenQuotientMap (comm A C B).toRingHom := by
@@ -101,10 +112,10 @@ theorem isTopologicallyFiniteType_inl (h : IsTopologicallyFiniteType (algebraMap
   ext b
   simp
 
-/-- **Completed base change preserves noetherian type** (Huber 1994, proof of Proposition 3.7;
-Wedhorn, proof of Theorem 8.56(ii)). If `B` is of noetherian type and `A → C` is topologically of
-finite type, then `B ⊗̂_A C` is of noetherian type, because the left coprojection
-`B → B ⊗̂_A C` is topologically of finite type. -/
+/-- *Completed base change preserves noetherian type* (Huber 1994, proof of Proposition 3.7;
+Wedhorn, proof of Theorem 8.56(ii)). If {lean}`B` is of noetherian type and $`A \to C` is
+topologically of finite type, then $`B \hat{\otimes}_A C` is of noetherian type, because the left
+coprojection $`B \to B \hat{\otimes}_A C` is topologically of finite type. -/
 theorem isNoetherianType_of_isTopologicallyFiniteType [IsNoetherianType B]
     (h : IsTopologicallyFiniteType (algebraMap A C)) : IsNoetherianType (CompletedTensor A B C) :=
   IsNoetherianType.of_isTopologicallyFiniteType (isTopologicallyFiniteType_inl h)
@@ -118,10 +129,11 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
   [Algebra A B] [Algebra A C] [hAB : IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- **Completed base change preserves topological finite type of Huber pairs** (Huber 1994,
-Proposition 3.7; Wedhorn, Definition 8.42 and Theorem 8.56). If `f : (A, A⁺) → (C, C⁺)` is
-topologically of finite type over `A` and `A → B` preserves the chosen rings of integral elements,
-then the right coprojection `(B, B⁺) → (C, C⁺) ⊗̂_A (B, B⁺)` is topologically of finite type. -/
+/-- *Completed base change preserves topological finite type of Huber pairs* (Huber 1994,
+Proposition 3.7; Wedhorn, Definition 8.42 and Theorem 8.56). If $`f : (A, A^+) \to (C, C^+)` is
+topologically of finite type over {lean}`A` and $`A \to B` preserves the chosen rings of integral
+elements, then the right coprojection $`(B, B^+) \to (C, C^+) \hat{\otimes}_A (B, B^+)` is
+topologically of finite type. -/
 theorem isTopologicallyFiniteType_inr {S : Pair A} {T : Pair C} (U : Pair B)
     (hplus : S.plus ≤ U.plus.comap (algebraMap A B)) {f : Hom S T}
     (hf : f.IsTopologicallyFiniteType) (hfA : f.toRingHom = algebraMap A C) :
@@ -144,9 +156,10 @@ theorem isTopologicallyFiniteType_inr {S : Pair A} {T : Pair C} (U : Pair B)
   ext b
   simp [algebraMap_completion_weightedRestrictedSubring_apply]
 
-/-- **Symmetric form of `isTopologicallyFiniteType_inr`**: if `f : (A, A⁺) → (C, C⁺)` is
-topologically of finite type over `A` and `A → B` preserves the chosen rings of integral elements,
-then the left coprojection `(B, B⁺) → (B, B⁺) ⊗̂_A (C, C⁺)` is topologically of finite type. -/
+/-- *Symmetric form of {name}`isTopologicallyFiniteType_inr`*: if $`f : (A, A^+) \to (C, C^+)` is
+topologically of finite type over {lean}`A` and $`A \to B` preserves the chosen rings of integral
+elements, then the left coprojection $`(B, B^+) \to (B, B^+) \hat{\otimes}_A (C, C^+)` is
+topologically of finite type. -/
 theorem isTopologicallyFiniteType_inl {S : Pair A} {T : Pair C} (U : Pair B)
     (hplus : S.plus ≤ U.plus.comap (algebraMap A B)) {f : Hom S T}
     (hf : f.IsTopologicallyFiniteType) (hfA : f.toRingHom = algebraMap A C) :
@@ -155,10 +168,10 @@ theorem isTopologicallyFiniteType_inl {S : Pair A} {T : Pair C} (U : Pair B)
   exact (isTopologicallyFiniteType_inr U hplus hf hfA).comp_isQuotientMapping
     (isQuotientMapping_commHom A T U)
 
-/-- **Completed base change preserves +weakly finite type of Huber pairs** (Huber 1996,
-Definition 1.2.1(ii) and Corollary 1.2.3(ii)): if `f : (A, A⁺) → (C, C⁺)` is of +weakly finite
-type over `A` and `A → B` preserves the chosen rings of integral elements, then the right
-coprojection `(B, B⁺) → (C, C⁺) ⊗̂_A (B, B⁺)` is of +weakly finite type. -/
+/-- *Completed base change preserves +weakly finite type of Huber pairs* (Huber 1996,
+Definition 1.2.1(ii) and Corollary 1.2.3(ii)): if $`f : (A, A^+) \to (C, C^+)` is of +weakly finite
+type over {lean}`A` and $`A \to B` preserves the chosen rings of integral elements, then the right
+coprojection $`(B, B^+) \to (C, C^+) \hat{\otimes}_A (B, B^+)` is of +weakly finite type. -/
 theorem isPlusWeaklyFiniteType_inr {S : Pair A} {T : Pair C} (U : Pair B)
     (hplus : S.plus ≤ U.plus.comap (algebraMap A B)) {f : Hom S T}
     (hf : f.IsPlusWeaklyFiniteType) (hfA : f.toRingHom = algebraMap A C) :
@@ -191,9 +204,10 @@ theorem isPlusWeaklyFiniteType_inr {S : Pair A} {T : Pair C} (U : Pair B)
     exact subset_plusClosure X (Or.inl ⟨algebraMap A B a, hplus ha, by simp⟩)
   · exact subset_plusClosure X (Or.inr (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hc₀)))
 
-/-- **Symmetric form of `isPlusWeaklyFiniteType_inr`**: if `f : (A, A⁺) → (C, C⁺)` is of +weakly
-finite type over `A` and `A → B` preserves the chosen rings of integral elements, then the left
-coprojection `(B, B⁺) → (B, B⁺) ⊗̂_A (C, C⁺)` is of +weakly finite type. -/
+/-- *Symmetric form of {name}`isPlusWeaklyFiniteType_inr`*: if $`f : (A, A^+) \to (C, C^+)` is of
++weakly finite type over {lean}`A` and $`A \to B` preserves the chosen rings of integral elements,
+then the left coprojection $`(B, B^+) \to (B, B^+) \hat{\otimes}_A (C, C^+)` is of +weakly finite
+type. -/
 theorem isPlusWeaklyFiniteType_inl {S : Pair A} {T : Pair C} (U : Pair B)
     (hplus : S.plus ≤ U.plus.comap (algebraMap A B)) {f : Hom S T}
     (hf : f.IsPlusWeaklyFiniteType) (hfA : f.toRingHom = algebraMap A C) :

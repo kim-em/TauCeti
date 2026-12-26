@@ -13,6 +13,9 @@ public import TauCeti.RingTheory.MvPowerSeries.Rescale
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss norm topology on restricted multivariate series
@@ -27,57 +30,60 @@ base it identifies the completed Huber Tate algebra with the Banach algebra of r
 This allows normed-ring results, including Weierstrass division, to be transported to the completed
 topological algebra without changing its topology.
 
-More generally, let each weight set be a single multiplicative unit `uᵢ`
-(`TauCeti.IsNormMulUnit`), and let `cᵢ = ‖uᵢ‖⁻¹`. The Huber condition `aᵥ ∈ uᵛ · U` says that
-`u⁻ᵛ aᵥ ∈ U`, and `‖u⁻ᵛ aᵥ‖ = ‖aᵥ‖ cᵛ`
-(`MvPowerSeries.norm_coeff_rescale_units_inv`). So the Huber ring with the weights `{uᵢ}` is the
-Gauss-normed ring at the radii `c`, again with the same topology. Radii that are not inverse
-norms of multiplicative units of `R` are not reached by such singleton weights.
+More generally, let each weight set be a single multiplicative unit $`u_i`
+({name}`TauCeti.IsNormMulUnit`), and let $`c_i = \|u_i\|^{-1}`. The Huber condition
+$`a_v \in u^v \cdot U` says that $`u^{-v} a_v \in U`, and $`\|u^{-v} a_v\| = \|a_v\| c^v`
+({name}`MvPowerSeries.norm_coeff_rescale_units_inv`). So the Huber ring with the weights $`\{u_i\}`
+is the Gauss-normed ring at the radii $`c`, again with the same topology. Radii that are not inverse
+norms of multiplicative units of $`R` are not reached by such singleton weights.
 
 Over a nontrivially normed field the Gauss-normed algebra is itself a Tate ring, at any positive
-polyradii: a constant of norm strictly between `0` and `1` is a pseudouniformiser. At unit radius
+polyradii: a constant of norm strictly between $`0` and $`1` is a pseudouniformiser. At unit radius
 its Gauss unit ball is its power-bounded subring, so transporting across the topological ring
-comparison identifies the power-bounded subring of `K⟨X₁, …, Xₙ⟩` with `K°⟨X₁, …, Xₙ⟩`.
-For an ultrametric normed algebra `A` over such a field, the structure map `A → A⟨X⟩ ⧸ I` to a
-quotient of the unit-radius algebra is then adic for the quotient topology.
+comparison identifies the power-bounded subring of $`K\langle X_1, \ldots, X_n\rangle` with
+$`K^\circ\langle X_1, \ldots, X_n\rangle`. For an ultrametric normed algebra $`A` over such a field,
+the structure map $`A \to A\langle X\rangle / I` to a quotient of the unit-radius algebra is then
+adic for the quotient topology.
 
-The normed series are Mathlib's `MvPowerSeries.IsRestricted.subring`, with the Gauss norm
-constructed using William Coram's `MvPowerSeries.gaussNorm` infrastructure; no second series
+The normed series are Mathlib's {name}`MvPowerSeries.IsRestricted.subring`, with the Gauss norm
+constructed using William Coram's {name}`MvPowerSeries.gaussNorm` infrastructure; no second series
 type or norm is introduced here.
 
 ## Main results
 
-* `TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`: the identity ring equivalence between
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`: the identity ring equivalence between
   Huber restricted series and Gauss-normed restricted series, continuous in both directions.
-* `TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`: the resulting topological
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`: the resulting topological
   ring comparison for the Huber completion over a complete coefficient ring.
-* `TauCeti.Huber.restrictedMvPowerSeriesGaussAlgEquiv` and
-  `TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussAlgEquiv`: the same comparisons as
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesGaussAlgEquiv` and
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussAlgEquiv`: the same comparisons as
   coefficient-algebra equivalences.
-* `TauCeti.Huber.isWeightedRestricted_units_iff_isRestricted`: for weights given by
-  multiplicative units `uᵢ` with `‖uᵢ‖ * cᵢ = 1`, weighted restrictedness is restrictedness at
-  the radii `c`.
-* `TauCeti.Huber.weightedRestrictedGaussAlgEquiv`: the identity algebra equivalence between the
-  Huber ring with these weights and the Gauss-normed ring at the radii `c`, continuous in both
+* {forward}`TauCeti.Huber.isWeightedRestricted_units_iff_isRestricted`: for weights given by
+  multiplicative units $`u_i` with $`\|u_i\| \cdot c_i = 1`, weighted restrictedness is
+  restrictedness at the radii $`c`.
+* {forward}`TauCeti.Huber.weightedRestrictedGaussAlgEquiv`: the identity algebra equivalence between
+  the Huber ring with these weights and the Gauss-normed ring at the radii $`c`, continuous in both
   directions.
-* `TauCeti.Huber.IsTateRing.isRestricted_subring`: over a nontrivially normed field with an
+* {forward}`TauCeti.Huber.IsTateRing.isRestricted_subring`: over a nontrivially normed field with an
   ultrametric norm, the Gauss-normed algebra of restricted series is a Tate ring.
-* `TauCeti.Huber.weightedSubring_powerBoundedSubring_eq`: over an ultrametric normed field `K`,
-  the power-bounded subring of `K⟨X₁, …, Xₙ⟩` is `K°⟨X₁, …, Xₙ⟩`.
-* `TauCeti.Huber.weightedSubringEquivUnitClosedBall`,
-  `TauCeti.Huber.coe_weightedSubringEquivUnitClosedBall`, and
-  `TauCeti.Huber.coe_weightedSubringEquivUnitClosedBall_symm`: canonical ring equivalence
-  `K°⟨X₁, …, Xₙ⟩ ≃+* K⟨X₁, …, Xₙ⟩°` for any ultrametric normed field `K`.
-* `TauCeti.Huber.one_le_norm_weightedX_pow_sub_weightedX`: for `q > 1`, `Tᵢ ^ q - Tᵢ` has unit
-  Gauss norm at least `1`.
-* `TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient`: for an ultrametric
-  normed algebra `A` over a nontrivially normed field, the structure map `A → A⟨X⟩ ⧸ I` is adic
-  for the quotient topology.
+* {forward}`TauCeti.Huber.weightedSubring_powerBoundedSubring_eq`: over an ultrametric normed field
+  $`K`, the power-bounded subring of $`K\langle X_1, \ldots, X_n\rangle` is
+  $`K^\circ\langle X_1, \ldots, X_n\rangle`.
+* {forward}`TauCeti.Huber.weightedSubringEquivUnitClosedBall`,
+  {forward}`TauCeti.Huber.coe_weightedSubringEquivUnitClosedBall`, and
+  {forward}`TauCeti.Huber.coe_weightedSubringEquivUnitClosedBall_symm`: canonical ring equivalence
+  $`K^\circ\langle X_1, \ldots, X_n\rangle \simeq_{+*} K\langle X_1, \ldots, X_n\rangle^\circ` for
+  any ultrametric normed field $`K`.
+* {forward}`TauCeti.Huber.one_le_norm_weightedX_pow_sub_weightedX`: for $`q > 1`, $`T_i^q - T_i` has
+  unit Gauss norm at least $`1`.
+* {forward}`TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient`: for an
+  ultrametric normed algebra $`A` over a nontrivially normed field, the structure map
+  $`A \to A\langle X\rangle / I` is adic for the quotient topology.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1, §5.1.3, and §5.2.1.
-* T. Wedhorn, *Adic Spaces*, §5.6, for the restricted-series topology.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1, §5.1.3, and §5.2.1.
+* T. Wedhorn, _Adic Spaces_, §5.6, for the restricted-series topology.
 -/
 
 public section
@@ -135,14 +141,14 @@ theorem coe_restrictedMvPowerSeriesGaussEquiv_symm
     (restrictedMvPowerSeriesGaussEquiv.symm f : MvPowerSeries (Fin n) R) = f :=
   RingEquiv.coe_subringCongr_apply weightedRestrictedSubring_eq_isRestricted_subring.symm f
 
-/-- The Gauss comparison sends the Huber constant `r` to the constant `r`. -/
+/-- The Gauss comparison sends the Huber constant {lean}`r` to the constant {lean}`r`. -/
 @[simp]
 theorem restrictedMvPowerSeriesGaussEquiv_weightedC (r : R) :
     restrictedMvPowerSeriesGaussEquiv (n := n)
       (weightedC _ isWeightFamily_one_weight r) = algebraMap R _ r :=
   Subtype.ext (by simp)
 
-/-- The Gauss comparison sends the Huber variable `Xᵢ` to the variable `Xᵢ`. -/
+/-- The Gauss comparison sends the Huber variable $`X_i` to the variable $`X_i`. -/
 @[simp]
 theorem restrictedMvPowerSeriesGaussEquiv_weightedX (i : Fin n) :
     restrictedMvPowerSeriesGaussEquiv (R := R)
@@ -215,8 +221,8 @@ theorem continuous_restrictedMvPowerSeriesGaussEquiv_symm :
   simpa only [one_pow, Finsupp.prod, Finset.prod_const_one, mul_one, Set.mem_ofPred_eq] using
     (MvPowerSeries.norm_coeff_mul_prod_le f ν).trans_lt hf
 
-/-- For `q > 1` and any coordinate `i : Fin n`, the restricted series `Tᵢ ^ q - Tᵢ` has
-`Tᵢ`-coefficient `-1`, hence unit Gauss norm at least `1`. -/
+/-- For $`q > 1` and any coordinate {lean}`i : Fin n`, the restricted series $`T_i^q - T_i` has
+$`T_i`-coefficient $`-1`, hence unit Gauss norm at least $`1`. -/
 theorem one_le_norm_weightedX_pow_sub_weightedX [NormOneClass R] (i : Fin n) {q : ℕ}
     (hq : 1 < q) :
     1 ≤ ‖restrictedMvPowerSeriesGaussEquiv
@@ -362,16 +368,16 @@ section UnitWeight
 
 /-! ### Weights given by multiplicative units
 
-Let each `u i` be a multiplicative unit (`TauCeti.IsNormMulUnit`) and let `‖u i‖ * c i = 1`.
-The Huber ring with the weights `Tᵢ = {u i}` and the Gauss-normed ring at the radii `c` then
-have the same underlying power series and the same topology. -/
+Let each $`u(i)` be a multiplicative unit ({name}`TauCeti.IsNormMulUnit`) and let
+$`\|u(i)\| \cdot c(i) = 1`. The Huber ring with the weights $`T_i = \{u(i)\}` and the Gauss-normed
+ring at the radii $`c` then have the same underlying power series and the same topology. -/
 
 variable (u : Fin n → Rˣ) (hu : ∀ i, IsNormMulUnit (u i : R)) {c : Fin n → ℝ}
   (hc : ∀ i, ‖(u i : R)‖ * c i = 1)
 
 include hu hc in
-/-- **Unit weights encode radii.** A series is restricted for the weights `Tᵢ = {u i}` exactly
-when it is restricted at the radii `c`. -/
+/-- *Unit weights encode radii.* A series is restricted for the weights $`T_i = \{u(i)\}` exactly
+when it is restricted at the radii {lean}`c`. -/
 theorem isWeightedRestricted_units_iff_isRestricted {f : MvPowerSeries (Fin n) R} :
     IsWeightedRestricted (fun i ↦ ({(u i : R)} : Set R)) f ↔ MvPowerSeries.IsRestricted c f := by
   rw [isWeightedRestricted_units_iff, isWeightedRestricted_one_weight_iff,
@@ -379,8 +385,8 @@ theorem isWeightedRestricted_units_iff_isRestricted {f : MvPowerSeries (Fin n) R
   simp only [MvPowerSeries.norm_coeff_rescale_units_inv u hu hc]
 
 include hu hc in
-/-- The Huber subring with the unit weights `Tᵢ = {u i}` is Mathlib's subring of series
-restricted at the radii `c`. This is an equality of subrings; their topologies are compared
+/-- The Huber subring with the unit weights $`T_i = \{u(i)\}` is Mathlib's subring of series
+restricted at the radii {lean}`c`. This is an equality of subrings; their topologies are compared
 below. -/
 theorem weightedRestrictedSubring_units_eq_isRestricted_subring :
     weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u) =
@@ -390,7 +396,7 @@ theorem weightedRestrictedSubring_units_eq_isRestricted_subring :
   exact isWeightedRestricted_units_iff_isRestricted u hu hc
 
 /-- The identity on underlying series identifies the Huber ring with the unit weights
-`Tᵢ = {u i}` with the Gauss-normed ring of series restricted at the radii `c`, as
+$`T_i = \{u(i)\}` with the Gauss-normed ring of series restricted at the radii {lean}`c`, as
 coefficient algebras. -/
 noncomputable def weightedRestrictedGaussAlgEquiv :
     weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u) ≃ₐ[R]
@@ -413,14 +419,15 @@ theorem coe_weightedRestrictedGaussAlgEquiv_symm
     ((weightedRestrictedGaussAlgEquiv u hu hc).symm f : MvPowerSeries (Fin n) R) = f := by
   simp [weightedRestrictedGaussAlgEquiv, RingEquiv.coe_subringCongr_apply]
 
-/-- The unit-weight Gauss comparison sends the Huber constant `r` to the constant `r`. -/
+/-- The unit-weight Gauss comparison sends the Huber constant {lean}`r` to the constant {lean}`r`.
+-/
 @[simp]
 theorem weightedRestrictedGaussAlgEquiv_weightedC (r : R) :
     weightedRestrictedGaussAlgEquiv u hu hc (weightedC _ (isWeightFamily_units u) r) =
       algebraMap R _ r :=
   Subtype.ext (by simp)
 
-/-- The unit-weight Gauss comparison sends the Huber variable `Xᵢ` to the variable `Xᵢ`. -/
+/-- The unit-weight Gauss comparison sends the Huber variable $`X_i` to the variable $`X_i`. -/
 @[simp]
 theorem weightedRestrictedGaussAlgEquiv_weightedX (i : Fin n) :
     weightedRestrictedGaussAlgEquiv u hu hc (weightedX _ (isWeightFamily_units u) i) =
@@ -430,7 +437,7 @@ theorem weightedRestrictedGaussAlgEquiv_weightedX (i : Fin n) :
 variable [∀ i, Fact (0 < c i)]
 
 /-- The unit-weight Gauss comparison is continuous from the Huber topology to the Gauss norm
-topology: coefficients of `f(u⁻¹ X)` in a small ball give a small Gauss norm. -/
+topology: coefficients of $`f(u^{-1} X)` in a small ball give a small Gauss norm. -/
 theorem continuous_weightedRestrictedGaussAlgEquiv :
     Continuous (weightedRestrictedGaussAlgEquiv u hu hc) := by
   refine continuous_of_continuousAt_zero (weightedRestrictedGaussAlgEquiv u hu hc) ?_
@@ -447,7 +454,7 @@ theorem continuous_weightedRestrictedGaussAlgEquiv :
   exact (mem_ball_zero_iff.mp h).le
 
 /-- The inverse unit-weight Gauss comparison is continuous: a small Gauss norm places every
-coefficient of `f(u⁻¹ X)` in any prescribed open additive subgroup. -/
+coefficient of $`f(u^{-1} X)` in any prescribed open additive subgroup. -/
 theorem continuous_weightedRestrictedGaussAlgEquiv_symm :
     Continuous (weightedRestrictedGaussAlgEquiv u hu hc).symm := by
   refine continuous_of_continuousAt_zero (weightedRestrictedGaussAlgEquiv u hu hc).symm ?_
@@ -469,10 +476,10 @@ section Tate
 variable {σ K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] {c : σ → ℝ}
   [∀ i, Fact (0 < c i)]
 
-/-- **The Gauss-normed Tate algebra over a nontrivially normed field is a Tate ring.** Over a
-field `K` with a nontrivial ultrametric norm, the ring `K⟨X/c⟩` of restricted power series with
-its Gauss norm at positive polyradii `c` is a Tate ring; every constant `ϖ` with `0 < ‖ϖ‖ < 1` is
-a pseudouniformiser. -/
+/-- *The Gauss-normed Tate algebra over a nontrivially normed field is a Tate ring.* Over a field
+{lean}`K` with a nontrivial ultrametric norm, the ring $`K\langle X/c\rangle` of restricted power
+series with its Gauss norm at positive polyradii {lean}`c` is a Tate ring; every constant $`\varpi`
+with $`0 < \|\varpi\| < 1` is a pseudouniformiser. -/
 instance IsTateRing.isRestricted_subring :
     IsTateRing (MvPowerSeries.IsRestricted.subring (R := K) c) := by
   -- a constant keeps its norm and stays a unit
@@ -487,8 +494,9 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- Over an ultrametric normed field `K`, the power-bounded subring of `K⟨X₁, …, Xₙ⟩`
-is the subring `K°⟨X₁, …, Xₙ⟩` of series with power-bounded coefficients. -/
+/-- Over an ultrametric normed field {lean}`K`, the power-bounded subring of
+$`K\langle X_1, \ldots, X_n\rangle` is the subring $`K^\circ\langle X_1, \ldots, X_n\rangle` of
+series with power-bounded coefficients. -/
 theorem weightedSubring_powerBoundedSubring_eq (n : ℕ) :
     weightedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight
         (powerBoundedSubring K) =
@@ -513,9 +521,9 @@ theorem weightedSubring_powerBoundedSubring_eq (n : ℕ) :
     · simpa only [one_pow, Finsupp.prod, Finset.prod_const_one, mul_one,
         coe_restrictedMvPowerSeriesGaussEquiv] using hnt _
 
-/-- **Unit-ball comparison for integral series.** The Gauss comparison restricts to a ring
-equivalence between the integral subring `K°⟨T₁, …, Tₙ⟩` and the Gauss unit ball
-`K⟨T₁, …, Tₙ⟩°`. -/
+/-- *Unit-ball comparison for integral series.* The Gauss comparison restricts to a ring equivalence
+between the integral subring $`K^\circ\langle T_1, \ldots, T_n\rangle` and the Gauss unit ball
+$`K\langle T_1, \ldots, T_n\rangle^\circ`. -/
 noncomputable def weightedSubringEquivUnitClosedBall :
     weightedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight
         (powerBoundedSubring K) ≃+*
@@ -525,8 +533,8 @@ noncomputable def weightedSubringEquivUnitClosedBall :
     simp only [weightMul_one_weight, Subring.mem_toAddSubgroup, mem_powerBoundedSubring,
       isPowerBounded_iff_norm_le_one, coe_restrictedMvPowerSeriesGaussEquiv]
 
-/-- `weightedSubringEquivUnitClosedBall` acts on the underlying restricted series via
-`restrictedMvPowerSeriesGaussEquiv`. -/
+/-- {name}`weightedSubringEquivUnitClosedBall` acts on the underlying restricted series via
+{name}`restrictedMvPowerSeriesGaussEquiv`. -/
 @[simp]
 theorem coe_weightedSubringEquivUnitClosedBall
     (f : weightedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight
@@ -536,8 +544,9 @@ theorem coe_weightedSubringEquivUnitClosedBall
       restrictedMvPowerSeriesGaussEquiv f.val :=
   (rfl)
 
-/-- `weightedSubringEquivUnitClosedBall.symm` acts on the underlying restricted series via
-`restrictedMvPowerSeriesGaussEquiv.symm`. -/
+/-- {name}`RingEquiv.symm` of {name}`TauCeti.Huber.weightedSubringEquivUnitClosedBall` acts on the
+underlying restricted series via {name}`RingEquiv.symm` of
+{name}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`. -/
 @[simp]
 theorem coe_weightedSubringEquivUnitClosedBall_symm
     (g : Subring.unitClosedBall (MvPowerSeries.IsRestricted.subring (R := K)
@@ -561,9 +570,10 @@ variable (K : Type*) [NontriviallyNormedField K] {A : Type*} [NormedCommRing A] 
   [IsUltrametricDist A] {m : ℕ}
 
 include K in
-/-- The structure map `A → A⟨X₁, …, Xₘ⟩ ⧸ I` is adic for the quotient topology. This supplies
-the adicness hypotheses under which `TauCeti.Huber.CompletedTensor` forms the completed tensor
-product of two such quotients over `A`. -/
+/-- The structure map $`A \to A\langle X_1, \ldots, X_m\rangle / I` is adic for the quotient
+topology. This supplies the adicness hypotheses under which
+{name (scope := "TauCeti.RingTheory.Huber.TensorProduct.Completion")}`TauCeti.Huber.CompletedTensor`
+forms the completed tensor product of two such quotients over {lean}`A`. -/
 theorem isAdicHom_algebraMap_isRestrictedSubring_quotient
     (I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1))) :
     IsAdicHom (algebraMap A (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I)) := by

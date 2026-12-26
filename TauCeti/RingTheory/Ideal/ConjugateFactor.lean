@@ -9,13 +9,15 @@ public import Mathlib.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Ideal.Radical
 
+set_option doc.verso true
+
 /-!
 # Splitting an ideal into conjugate factors
 
-If `b` and its conjugate are comaximal and their product lies in the radical of a
-conjugation-invariant ideal `J`, then the primes of `J` split into those containing `b`
+If $`b` and its conjugate are comaximal and their product lies in the radical of a
+conjugation-invariant ideal $`J`, then the primes of $`J` split into those containing $`b`
 and those containing its conjugate. The corresponding factor supported on the first set
-can be computed as `J + (b^n)` for any sufficiently large `n`. This construction does
+can be computed as $`J + (b^n)` for any sufficiently large $`n`. This construction does
 not require prime factorization of ideals.
 -/
 
@@ -25,8 +27,8 @@ namespace Ideal
 
 variable {R : Type*} [CommSemiring R]
 
-/-- An invariant ideal is the product of a unique factor supported at its primes
-containing `b` and that factor's image under `e`, provided `b` and `e b` are coprime
+/-- An invariant ideal is the product of a unique factor supported at its primes containing
+{lean}`b` and that factor's image under {lean}`e`, provided {lean}`b` and {lean}`e b` are coprime
 and their product lies in the ideal's radical. -/
 theorem existsUnique_conjugate_factor (J : Ideal R) (e : R →+* R)
     (hJ : J.map e = J) {b : R} (hb : IsCoprime b (e b)) (hm : b * e b ∈ J.radical) :

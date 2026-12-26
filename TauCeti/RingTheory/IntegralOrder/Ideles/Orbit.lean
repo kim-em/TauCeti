@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.IntegralOrder.Ideles.PicardGroup
 public import TauCeti.RingTheory.IntegralOrder.Ideles.Toral
 
+set_option doc.verso true
+
 /-!
 # Toral translates of an idele lattice
 
-For an embedding `ι : E → B` and a finite idele `g` of an order `O` in `B`, let `Λ` be the
-transported order in `E`. A finite idele `α` of `Λ` translates the lattice of `g` to the
-lattice with local generators `ιᵥ(αᵥ) gᵥ`. We express this translate using right multiplication
-by the conjugated idele `toralMap ι g hO α`.
+For an embedding $`\iota : E \to B` and a finite idele $`g` of an order $`O` in $`B`, let $`\Lambda`
+be the transported order in $`E`. A finite idele $`\alpha` of $`\Lambda` translates the lattice of
+$`g` to the lattice with local generators $`\iota_v(\alpha_v) g_v`. We express this translate using
+right multiplication by the conjugated idele $`\operatorname{toralMap}(\iota, g, hO, \alpha)`.
 
-The stabilizer is precisely the group of unit ideles of `Λ`. For commutative `E`, two
-translates agree up to a global unit of `E` exactly when the corresponding ideal classes
-of `Λ` agree. Together with `TauCeti.OrderIdeles.toPic_surjective` this describes the
+The stabilizer is precisely the group of unit ideles of $`\Lambda`. For commutative $`E`, two
+translates agree up to a global unit of $`E` exactly when the corresponding ideal classes
+of $`\Lambda` agree. Together with {name}`TauCeti.OrderIdeles.toPic_surjective` this describes the
 classes of translates without assuming that the transported order is maximal.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019),
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019),
   §2.4.4, Remark 2.7 and Definition 2.8.
 -/
 
@@ -54,7 +56,7 @@ private theorem mem_units_toralMap_iff (hO : span F (O : Set B) = ⊤) (v : Heig
     ← map_inv, Units.coe_map, Units.coe_map]
   simp
 
-/-- The conjugated map on finite ideles, with components `gᵥ⁻¹ ιᵥ(αᵥ) gᵥ`. -/
+/-- The conjugated map on finite ideles, with components $`g_v^{-1} \iota_v(\alpha_v) g_v`. -/
 def toralMap (ι : E →ₐ[A] B) (g : FiniteIdeles F O) (hO : span F (O : Set B) = ⊤) :
     FiniteIdeles F (toralOrder F O ι g) →* FiniteIdeles F O :=
   RestrictedProduct.mapAlongMonoidHom _ _ (fun v ↦ v) Filter.tendsto_id
@@ -87,7 +89,7 @@ theorem lattice_mul_toralMap_eq_iff (hO : span F (O : Set B) = ⊤)
   rw [lattice_eq_lattice_iff hO, mul_inv_rev, mul_assoc, inv_mul_cancel_left,
     ← map_inv, ← map_mul, ← Subgroup.mem_comap, comap_unitIdeles_toralMap]
 
-/-- Translating by a principal idele acts by the corresponding global element of `Bˣ`. -/
+/-- Translating by a principal idele acts by the corresponding global element of $`B^x`. -/
 theorem mul_toralMap_principal (hO : span F (O : Set B) = ⊤) (b : Eˣ) :
     g * toralMap ι g hO (principal F _ (span_toralOrder hO) b) =
       principal F O hO (Units.map ι.toMonoidHom b) * g := by
@@ -96,7 +98,7 @@ theorem mul_toralMap_principal (hO : span F (O : Set B) = ⊤) (b : Eˣ) :
 
 end ToralMap
 
-/-- The classes of toral translates modulo the global action of `Eˣ` are distinguished
+/-- The classes of toral translates modulo the global action of $`E^x` are distinguished
 exactly by their Picard classes. -/
 theorem toPic_eq_iff_exists_smul_lattice_eq {E : Type*} [CommRing E] [Algebra A E]
     [Algebra F E] [IsScalarTower A F E] {ι : E →ₐ[A] B} (hO : span F (O : Set B) = ⊤)

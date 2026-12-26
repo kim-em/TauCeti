@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated primes and localization at a prime
 
-For a module `M` over a commutative ring `R` and a finitely generated prime `p`, this file
-characterises when the maximal ideal of a localization `Rₚ` of `R` at `p` is an associated prime
-of a localization `Mₚ` of `M` at `p`. This is the case of Stacks, Lemma 0310 (1) and (2) at the
-maximal ideal of `Rₚ`.
+For a module $`M` over a commutative ring $`R` and a finitely generated prime $`p`, this file
+characterises when the maximal ideal of a localization $`R_p` of $`R` at $`p` is an associated prime
+of a localization $`M_p` of $`M` at $`p`. This is the case of Stacks, Lemma 0310 (1) and (2) at the
+maximal ideal of $`R_p`.
 
 ## Main results
 
-* `LinearMap.maximalIdeal_mem_associatedPrimes_iff_of_isLocalizedModule`: the maximal ideal of
-  `Rₚ` is associated to `Mₚ` exactly when `p` is an associated prime of `M`.
+* {forward}`LinearMap.maximalIdeal_mem_associatedPrimes_iff_of_isLocalizedModule`: the maximal ideal
+  of $`R_p` is associated to $`M_p` exactly when $`p` is an associated prime of $`M`.
 -/
 
 public section
@@ -34,15 +37,16 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 -- `IsLocalRing Rₚ` cannot be found by typeclass search, which does not know `p`, so it is an
 -- `optParam`, as in Mathlib's `IsLocalization.AtPrime.under_maximalIdeal`. It is a `Prop`, so any
 -- instance a caller has in scope unifies with the default.
-/-- Let `p` be a finitely generated prime of `R`, let `Rₚ` be a localization of `R` at `p` and let
-`f : M →ₗ[R] Mₚ` be a localization of `M` at `p`. The maximal ideal of `Rₚ` is an associated
-prime of `Mₚ` exactly when `p` is an associated prime of `M`. This is Stacks, Lemma 0310 (1) and
-(2) at the maximal ideal of `Rₚ`: it combines Mathlib's formalizations of those two parts,
-`mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule` and
-`comap_mem_associatedPrimes_of_mem_associatedPrimes_of_isLocalizedModule_of_fg` in the namespace
-`Module.associatedPrimes`, and upgrades
-`Module.associatedPrimes.mem_associatedPrimes_atPrime_of_mem_associatedPrimes` to an iff. The
-finite generation of `p` is automatic when `R` is Noetherian. -/
+/-- Let {lean}`p` be a finitely generated prime of {lean}`R`, let {lean}`Rₚ` be a localization of
+{lean}`R` at {lean}`p` and let {lean}`f : M →ₗ[R] Mₚ` be a localization of {lean}`M` at {lean}`p`.
+The maximal ideal of {lean}`Rₚ` is an associated prime of {lean}`Mₚ` exactly when {lean}`p` is an
+associated prime of {lean}`M`. This is Stacks, Lemma 0310 (1) and (2) at the maximal ideal of
+{lean}`Rₚ`: it combines Mathlib's formalizations of those two parts,
+{name}`mem_associatedPrimes_of_comap_mem_associatedPrimes_of_isLocalizedModule` and
+{name}`comap_mem_associatedPrimes_of_mem_associatedPrimes_of_isLocalizedModule_of_fg` in the
+namespace Module.associatedPrimes, and upgrades
+{name}`Module.associatedPrimes.mem_associatedPrimes_atPrime_of_mem_associatedPrimes` to an iff. The
+finite generation of {lean}`p` is automatic when {lean}`R` is Noetherian. -/
 @[stacks 0310 "(1) and (2), at the maximal ideal of the localization"]
 theorem maximalIdeal_mem_associatedPrimes_iff_of_isLocalizedModule {p : Ideal R} [p.IsPrime]
     [IsLocalization.AtPrime Rₚ p] (f : M →ₗ[R] Mₚ) [IsLocalizedModule p.primeCompl f]

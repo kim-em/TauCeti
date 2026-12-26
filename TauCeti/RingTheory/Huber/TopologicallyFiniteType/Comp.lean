@@ -12,50 +12,54 @@ import TauCeti.RingTheory.Huber.WeightedEval.Finite
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Iterate.Pair
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.OpenIdeal
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of topological finite type
 
-For ring homomorphisms `φ : A → B` and `ψ : B → C` with `A` a Huber ring, weighted finite-type
-presentations combine into a weighted finite-type presentation of `ψ ∘ φ`. The key point is to
-replace the weights of the second presentation by images of sufficiently small finite weights in
-`A`. The corresponding weighted variables are power-bounded, so the second presentation is an open
-quotient of one with those image weights and extra unweighted variables. Weighted iteration then
-gives a presentation over `A`.
+For ring homomorphisms $`\varphi : A \to B` and $`\psi : B \to C` with $`A` a Huber ring, weighted
+finite-type presentations combine into a weighted finite-type presentation of $`\psi \circ \varphi`.
+The key point is to replace the weights of the second presentation by images of sufficiently small
+finite weights in $`A`. The corresponding weighted variables are power-bounded, so the second
+presentation is an open quotient of one with those image weights and extra unweighted variables.
+Weighted iteration then gives a presentation over $`A`.
 
 For strict finite-type presentations the construction has the simpler form
 
-```text
+```
 A⟨X₁, …, Xₖ, Y₁, …, Yₘ⟩ ≅ A⟨X₁, …, Xₖ⟩⟨Y₁, …, Yₘ⟩ ↠ B⟨Y₁, …, Yₘ⟩ ↠ C.
 ```
 
-The first map is the iteration isomorphism `TauCeti.Huber.iterateRingEquiv`, and the second is
-the presentation of `φ` applied coefficientwise, which is again an open quotient map by
-`IsOpenQuotientMap.weightedMapCompletion`. No completeness is required of `B` or `C`.
+The first map is the iteration isomorphism {name}`TauCeti.Huber.iterateRingEquiv`, and the second is
+the presentation of $`\varphi` applied coefficientwise, which is again an open quotient map by
+{name}`IsOpenQuotientMap.weightedMapCompletion`. No completeness is required of $`B` or $`C`.
 
 This gives Wedhorn's Proposition 6.33(1): the composite of homomorphisms topologically of finite
 type over a Huber base is topologically of finite type. No Tate hypothesis is needed.
 
 The same weighted presentation composes morphisms of Huber pairs topologically of finite type
 (Wedhorn, Definition 8.42), where the plus rings must be controlled as well:
-`TauCeti.Huber.Pair.exists_isQuotientMapping_weightedCompletionHom_image_append` replaces the
-weights of the second presentation by images of finite weight sets in `A` while adding unweighted
+{name}`TauCeti.Huber.Pair.exists_isQuotientMapping_weightedCompletionHom_image_append` replaces the
+weights of the second presentation by images of finite weight sets in $`A` while adding unweighted
 variables, and each step is a quotient mapping of completed weighted pairs. This gives the
 composition statement of Wedhorn's Proposition 8.46(1) over any Huber base, with no Tate or
 completeness hypothesis.
 
 ## Main results
 
-* `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.comp`: strict topological finite type is
+* {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.comp`: strict topological finite type is
   stable under composition, over a Huber base.
-* `TauCeti.Huber.IsTopologicallyFiniteType.comp`: Wedhorn Proposition 6.33(1) for Huber rings.
-* `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp`: Wedhorn Proposition 8.46(1), the
+* {forward}`TauCeti.Huber.IsTopologicallyFiniteType.comp`: Wedhorn Proposition 6.33(1) for Huber
+  rings.
+* {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp`: Wedhorn Proposition 8.46(1), the
   composite of morphisms of Huber pairs topologically of finite type over a Huber base is
   topologically of finite type.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.50,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.50,
   Definition 6.28, Proposition and Definition 6.29, Propositions 6.33 and 6.34, Remark and
   Definition 8.41, Definition 8.42, and Proposition 8.46.
 -/
@@ -70,9 +74,11 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing B] [TopologicalSpace B] [NonarchimedeanRing B]
   [CommRing C] [TopologicalSpace C] {φ : A →+* B} {ψ : B →+* C}
 
-/-- **Strict topological finite type is stable under composition.** If `φ : A → B` and
-`ψ : B → C` are strictly topologically of finite type and `A` is Huber, then so is `ψ ∘ φ`,
-presented by `A⟨X₁, …, Xₖ, Y₁, …, Yₘ⟩ ≅ A⟨X₁, …, Xₖ⟩⟨Y₁, …, Yₘ⟩ ↠ B⟨Y₁, …, Yₘ⟩ ↠ C`. -/
+/-- *Strict topological finite type is stable under composition.* If $`\varphi : A \to B` and
+$`\psi : B \to C` are strictly topologically of finite type and {lean}`A` is Huber, then so is
+$`\psi \circ \varphi`, presented by
+$`A\langle X_1, \ldots, X_k, Y_1, \ldots, Y_m\rangle \cong A\langle X_1, \ldots, X_k\rangle\langle Y_1, \ldots, Y_m\rangle \twoheadrightarrow B\langle Y_1, \ldots, Y_m\rangle \twoheadrightarrow C`.
+-/
 theorem IsStrictlyTopologicallyFiniteType.comp [IsHuberRing A]
     (hψ : IsStrictlyTopologicallyFiniteType ψ) (hφ : IsStrictlyTopologicallyFiniteType φ) :
     IsStrictlyTopologicallyFiniteType (ψ.comp φ) := by
@@ -97,9 +103,9 @@ theorem IsStrictlyTopologicallyFiniteType.comp [IsHuberRing A]
   -- on a constant series each of the three maps acts as the corresponding structure map
   simp [β, e, algebraMap_completion_weightedRestrictedSubring_apply]
 
-/-- If `φ : A → B` is topologically of finite type, then for any weighted presentation `U` of a
-`B`-algebra there are finite weight sets `V i ⊆ A` with `φ '' V i` a weight family and the
-variables power-bounded with these weights. -/
+/-- If $`\varphi : A \to B` is topologically of finite type, then for any weighted presentation
+{lean}`U` of a {lean}`B`-algebra there are finite weight sets $`V i \subseteq A` with
+$`\varphi '' V i` a weight family and the variables power-bounded with these weights. -/
 private theorem exists_finite_weights_isWeightedVarPowerBounded [IsHuberRing A] [IsHuberRing B]
     (hφ : IsTopologicallyFiniteType φ) {m : ℕ} {U : Fin m → Set B} (hU : IsWeightFamily U) :
     ∃ V : Fin m → Set A, (∀ i, (V i).Finite) ∧ IsWeightFamily V ∧
@@ -157,8 +163,9 @@ private theorem comp_assoc_five_factor {A R₁ R₂ R₃ R₄ R₅ B C : Type*}
     _ = (ρ.comp b₂).comp φ := by rw [hθ, hπ]
     _ = ψ.comp φ := by rw [hρ]
 
-/-- **Wedhorn Proposition 6.33(1).** If `φ : A → B` and `ψ : B → C` are topologically of finite
-type and `A` is a Huber ring, then `ψ ∘ φ` is topologically of finite type. -/
+/-- *Wedhorn Proposition 6.33(1).* If $`\varphi : A \to B` and $`\psi : B \to C` are topologically
+of finite type and {lean}`A` is a Huber ring, then $`\psi \circ \varphi` is topologically of finite
+type. -/
 theorem IsTopologicallyFiniteType.comp [IsHuberRing A]
     (hψ : IsTopologicallyFiniteType ψ) (hφ : IsTopologicallyFiniteType φ) :
     IsTopologicallyFiniteType (ψ.comp φ) := by
@@ -206,18 +213,19 @@ open UniformSpace
 /-! ### Morphisms of Huber pairs
 
 The presentation of the composite is the weighted one above, now as quotient mappings of Huber
-pairs: `(A⟨X, Y, Z⟩, A⟨X, Y, Z⟩⁺)^ ↠ (A⟨X⟩⟨Y, Z⟩, A⟨X⟩⟨Y, Z⟩⁺)^ ↠ (B⟨Y, Z⟩, B⟨Y, Z⟩⁺)^ ↠
-(B⟨Y⟩, B⟨Y⟩⁺)^ ↠ (C, C⁺)`, each step controlling the plus rings as well as the rings.
+pairs:
+$`(A\langle X, Y, Z\rangle, A\langle X, Y, Z\rangle^{+})^{\wedge} \twoheadrightarrow (A\langle X\rangle\langle Y, Z\rangle, A\langle X\rangle\langle Y, Z\rangle^{+})^{\wedge} \twoheadrightarrow (B\langle Y, Z\rangle, B\langle Y, Z\rangle^{+})^{\wedge} \twoheadrightarrow (B\langle Y\rangle, B\langle Y\rangle^{+})^{\wedge} \twoheadrightarrow (C, C^{+})`,
+each step controlling the plus rings as well as the rings.
 -/
 
 variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
 
-/-- **The composite of morphisms of Huber pairs topologically of finite type is topologically of
-finite type** (Wedhorn, Proposition 8.46(1)): for `f : (A, A⁺) → (B, B⁺)` and
-`g : (B, B⁺) → (C, C⁺)` topologically of finite type over a Huber ring `A`, so is `g ∘ f`. Neither
-completeness nor a Tate hypothesis is assumed. -/
+/-- *The composite of morphisms of Huber pairs topologically of finite type is topologically of
+finite type* (Wedhorn, Proposition 8.46(1)): for $`f : (A, A^+) \to (B, B^+)` and
+$`g : (B, B^+) \to (C, C^+)` topologically of finite type over a Huber ring {lean}`A`, so is
+$`g \circ f`. Neither completeness nor a Tate hypothesis is assumed. -/
 theorem Hom.IsTopologicallyFiniteType.comp {S : Pair A} {U : Pair B} {V : Pair C}
     {f : Hom S U} {g : Hom U V} (hg : g.IsTopologicallyFiniteType)
     (hf : f.IsTopologicallyFiniteType) : (g.comp f).IsTopologicallyFiniteType := by

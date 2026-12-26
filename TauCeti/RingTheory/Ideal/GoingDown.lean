@@ -8,29 +8,35 @@ module
 public import Mathlib.RingTheory.Ideal.GoingDown
 public import Mathlib.RingTheory.Ideal.Height
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes and heights under going down
 
-If an `R`-algebra `S` satisfies going down, then for every ideal `I` of `R`, the contraction of a
-minimal prime over `I S` is a minimal prime over `I`: a strictly smaller prime of `R` containing
-`I` would lift, by going down, to a strictly smaller prime of `S` containing `I S`. Taking
-`I = ⊥`, minimal primes of `S` contract to minimal primes of `R`. Flat algebras satisfy going down
-(`Algebra.HasGoingDown.of_flat`), so geometrically a flat morphism of affine schemes sends generic
-points of irreducible components to generic points of irreducible components.
+If an $`R`-algebra $`S` satisfies going down, then for every ideal $`I` of $`R`, the contraction of
+a minimal prime over $`I S` is a minimal prime over $`I`: a strictly smaller prime of $`R`
+containing $`I` would lift, by going down, to a strictly smaller prime of $`S` containing $`I S`.
+Taking $`I = \bot`, minimal primes of $`S` contract to minimal primes of $`R`. Flat algebras satisfy
+going down ({name}`Algebra.HasGoingDown.of_flat`), so geometrically a flat morphism of affine
+schemes sends generic points of irreducible components to generic points of irreducible components.
 
-Going down also does not lower heights: it lifts every chain of primes of `R` ending at `P ∩ R` to
-a chain of the same length ending at a prime `P` of `S`, so `ht (P ∩ R) ≤ ht P`, and the same
-holds for every ideal `P` by passing to its minimal primes. Unlike Mathlib's
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`, this needs no Noetherian hypothesis.
+Going down also does not lower heights: it lifts every chain of primes of $`R` ending at $`P \cap R`
+to a chain of the same length ending at a prime $`P` of $`S`, so $`ht (P \cap R) \le ht P`, and the
+same holds for every ideal $`P` by passing to its minimal primes. Unlike Mathlib's
+{name (scope := "Mathlib.RingTheory.Ideal.KrullsHeightTheorem")}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`,
+this needs no Noetherian hypothesis.
 
 ## Main results
 
-* `Ideal.hasGoingDown_quotient`: going down survives quotienting by an ideal of the base.
-* `Ideal.under_mem_minimalPrimes_of_mem_minimalPrimes_map`: under going down, minimal primes
-  over `I S` contract to minimal primes over `I`.
-* `Ideal.under_mem_minimalPrimes`: under going down, minimal primes contract to minimal primes.
-* `Ideal.height_under_le_height_of_hasGoingDown`: under going down, `ht (P ∩ R) ≤ ht P`.
+* {forward}`Ideal.hasGoingDown_quotient`: going down survives quotienting by an ideal of the base.
+* {forward}`Ideal.under_mem_minimalPrimes_of_mem_minimalPrimes_map`: under going down, minimal
+  primes over $`I S` contract to minimal primes over $`I`.
+* {forward}`Ideal.under_mem_minimalPrimes`: under going down, minimal primes contract to minimal
+  primes.
+* {forward}`Ideal.height_under_le_height_of_hasGoingDown`: under going down,
+  $`ht (P \cap R) \le ht P`.
 -/
 
 public section
@@ -66,8 +72,8 @@ theorem hasGoingDown_quotient (I : Ideal R) :
   rw [map_comap_of_surjective r Ideal.Quotient.mk_surjective] at hlo
   exact ⟨P₀.map s, map_le_iff_le_comap.mpr hP₀Q₀, isPrime_map_quotientMk_of_isPrime hIS, hlo⟩
 
-/-- If `S` satisfies going down over `R`, then for an ideal `I` of `R`, the contraction of a
-minimal prime over `I S` is a minimal prime over `I`. -/
+/-- If {lean}`S` satisfies going down over {lean}`R`, then for an ideal {lean}`I` of {lean}`R`, the
+contraction of a minimal prime over $`I S` is a minimal prime over {lean}`I`. -/
 theorem under_mem_minimalPrimes_of_mem_minimalPrimes_map {I : Ideal R} {Q : Ideal S}
     (hQ : Q ∈ (I.map (algebraMap R S)).minimalPrimes) : Q.under R ∈ I.minimalPrimes := by
   have : Q.IsPrime := hQ.1.1
@@ -77,14 +83,14 @@ theorem under_mem_minimalPrimes_of_mem_minimalPrimes_map {I : Ideal R} {Q : Idea
   obtain ⟨Q', hQ'Q, hQ', hQ'P⟩ := exists_ideal_lt_liesOver_of_lt Q (hle.lt_of_not_ge hne)
   exact hQ'Q.not_ge (hQ.2 ⟨hQ', map_le_of_le_comap (hP.2.trans_eq hQ'P.over)⟩ hQ'Q.le)
 
-/-- If `S` satisfies going down over `R`, then the contraction of a minimal prime of `S` is a
-minimal prime of `R`. -/
+/-- If {lean}`S` satisfies going down over {lean}`R`, then the contraction of a minimal prime of
+{lean}`S` is a minimal prime of {lean}`R`. -/
 theorem under_mem_minimalPrimes {Q : Ideal S} (hQ : Q ∈ minimalPrimes S) :
     Q.under R ∈ minimalPrimes R :=
   under_mem_minimalPrimes_of_mem_minimalPrimes_map (I := ⊥) (by rwa [map_bot])
 
-/-- Going down does not lower heights: every ideal `P` of `S` has height at least that of
-`P ∩ R`. -/
+/-- Going down does not lower heights: every ideal {lean}`P` of {lean}`S` has height at least that
+of $`P \cap R`. -/
 theorem height_under_le_height_of_hasGoingDown (P : Ideal S) : (P.under R).height ≤ P.height := by
   -- It suffices to treat the minimal primes `Q` of `P`, which lie over primes containing `P ∩ R`.
   rw [P.height_eq_inf_minimalPrimes]

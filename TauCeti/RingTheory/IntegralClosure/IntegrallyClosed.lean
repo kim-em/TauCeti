@@ -13,83 +13,92 @@ public import TauCeti.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Localization.AsSubring
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrally closed algebras and subrings
 
-For a field `k` and a nontrivial commutative `k`-algebra `A`, being integrally closed in `A`
-means every element of `A` algebraic over `k` is a constant. An algebraically closed field is
+For a field $`k` and a nontrivial commutative $`k`-algebra $`A`, being integrally closed in $`A`
+means every element of $`A` algebraic over $`k` is a constant. An algebraically closed field is
 integrally closed in every domain algebra.
 
-If `R` is integrally closed in `A`, divisibility in `R` can be tested on `n`-th powers by any
-element of `R` that becomes a unit in `A`: a quotient `b / a` in `A` whose `n`-th power lies in `R`
-is integral over `R`. This is the non-domain form of Mathlib's `IsIntegrallyClosed.pow_dvd_pow_iff`.
+If $`R` is integrally closed in $`A`, divisibility in $`R` can be tested on $`n`-th powers by any
+element of $`R` that becomes a unit in $`A`: a quotient $`b / a` in $`A` whose $`n`-th power lies in
+$`R` is integral over $`R`. This is the non-domain form of Mathlib's
+{name}`IsIntegrallyClosed.pow_dvd_pow_iff`.
 
-If `x ∈ R` is a nonzerodivisor and `R ⧸ (x)` is reduced, then `R` is integrally closed in its
-localization `R[1/x]`: if `a / x` is integral over `R` then `a ^ n` is divisible by `x`, so `a` is,
-and one removes the powers of `x` from a denominator one at a time. For instance, this applies to
-the root `y` of `A[y] ⧸ (y ^ e - f)` for `e ≥ 1`, a nonzerodivisor `f` and a reduced `A ⧸ (f)`:
-the quotient by `y` is `A ⧸ (f)`.
+If $`x \in R` is a nonzerodivisor and $`R / (x)` is reduced, then $`R` is integrally closed in its
+localization $`R[1/x]`: if $`a / x` is integral over $`R` then $`a^n` is divisible by $`x`, so $`a`
+is, and one removes the powers of $`x` from a denominator one at a time. For instance, this applies
+to the root $`y` of $`A[y] / (y^e - f)` for $`e \ge 1`, a nonzerodivisor $`f` and a reduced
+$`A / (f)`: the quotient by $`y` is $`A / (f)`.
 
-If a subring `S` of `B` is integrally closed in `B`, then its preimage under a ring homomorphism
-`f : A → B` is integrally closed in `A`: an element of `A` integral over the preimage is sent by
-`f` to an element integral over `S`, which therefore lies in `S`. Conversely, a surjective ring
-homomorphism carries an integrally closed subring containing its kernel to an integrally closed
+If a subring $`S` of $`B` is integrally closed in $`B`, then its preimage under a ring homomorphism
+$`f : A \to B` is integrally closed in $`A`: an element of $`A` integral over the preimage is sent
+by $`f` to an element integral over $`S`, which therefore lies in $`S`. Conversely, a surjective
+ring homomorphism carries an integrally closed subring containing its kernel to an integrally closed
 subring: lift a monic integral equation, whose evaluation then lies in the kernel.
 
-If `R` is integrally closed in `A`, an element of `R` is a square in `A` exactly when it is a square
-in `R`: a square root in `A` is integral, so it lies in `R`. In particular an element of an
-integrally closed domain is a square in its fraction field exactly when it is a square in the ring.
+If $`R` is integrally closed in $`A`, an element of $`R` is a square in $`A` exactly when it is a
+square in $`R`: a square root in $`A` is integral, so it lies in $`R`. In particular an element of
+an integrally closed domain is a square in its fraction field exactly when it is a square in the
+ring.
 
-In an integrally closed domain, if `b ^ e = u ϖ ^ e` with `ϖ ≠ 0` and `e ≠ 0`, then `ϖ` divides
-`b` (Mathlib's `IsIntegrallyClosed.pow_dvd_pow_iff`) and the quotient `b / ϖ` is an `e`-th root
-of `u`.
+In an integrally closed domain, if $`b^e = u \varpi^e` with $`\varpi \ne 0` and $`e \ne 0`, then
+$`\varpi` divides $`b` (Mathlib's {name}`IsIntegrallyClosed.pow_dvd_pow_iff`) and the quotient
+$`b / \varpi` is an $`e`-th root of $`u`.
 
 ## Main results
 
-* `TauCeti.isIntegrallyClosedIn_iff_forall_isAlgebraic`: the elementwise criterion for a field
-  to be integrally closed in a nontrivial commutative algebra.
-* `IsIntegrallyClosedIn.transcendental_of_notMem_span_one`: if a field is integrally closed in a
-  nontrivial algebra, every element outside the line spanned by `1` is transcendental.
-* `TauCeti.isIntegrallyClosedIn_of_isAlgClosed`: an algebraically closed field is integrally
-  closed in every domain algebra.
-* `IsIntegrallyClosedIn.pow_dvd_pow_iff`: for `a ∈ R` invertible in `A` and `n ≠ 0`,
-  `a ^ n ∣ b ^ n ↔ a ∣ b` in `R`.
-* `IsIntegrallyClosedIn.exists_algebraMap_eq_of_pow_eq_algebraMap`: an element of `A` some nonzero
-  power of which is the image of a unit of `R` is itself the image of a unit of `R`.
-* `IsIntegrallyClosedIn.exists_algebraMap_eq_of_add_eq_of_mul_eq`: an element of `A` which,
-  together with some `y ∈ A`, has sum and product in the image of `R` is itself in that image.
-* `IsIntegrallyClosedIn.exists_units_map_eq_of_zpow_eq`: the same for unit groups and integer
-  exponents, i.e. `Rˣ` is saturated in `Aˣ`.
-* `IsIntegrallyClosedIn.of_ringEquiv`: transport along a semilinear ring isomorphism.
-* `IsIntegrallyClosedIn.of_isLocalization_of_le_powers`: `R` is integrally closed in its
-  localization at any submonoid of the powers of a nonzerodivisor `x` with `R ⧸ (x)` reduced.
-* `IsIntegrallyClosedIn.of_isLocalization_away`: the case of the localization `R[1/x]`.
-* `IsIntegrallyClosedIn.of_isLocalization_away_of_radical_eq_span`: the same conclusion if
-  the radical of `(x)` has a nonzerodivisor generator.
-* `IsIntegrallyClosedIn.of_isLocalization_of_le_nonZeroDivisors`: an integrally closed ring is
-  integrally closed in its localization at any submonoid of nonzerodivisors.
-* `Subring.isIntegrallyClosedIn_comap`: the preimage of an integrally closed subring is integrally
-  closed.
-* `Subring.integralClosure_adjoin_toSubring_le_iff`: for a subring `U` integrally closed in `K`
-  and a set `s : Set K`, `(integralClosure (Algebra.adjoin S s) K).toSubring ≤ U ↔ S ≤ U ∧ s ⊆ U`.
-* `Subring.isIntegrallyClosedIn_map_of_ker_le`: a surjective ring homomorphism carries an
+* {forward}`TauCeti.isIntegrallyClosedIn_iff_forall_isAlgebraic`: the elementwise criterion for a
+  field to be integrally closed in a nontrivial commutative algebra.
+* {forward}`IsIntegrallyClosedIn.transcendental_of_notMem_span_one`: if a field is integrally closed
+  in a nontrivial algebra, every element outside the line spanned by $`1` is transcendental.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_isAlgClosed`: an algebraically closed field is
+  integrally closed in every domain algebra.
+* {forward}`IsIntegrallyClosedIn.pow_dvd_pow_iff`: for $`a \in R` invertible in $`A` and $`n \ne 0`,
+  $`a^n \mid b^n \leftrightarrow a \mid b` in $`R`.
+* {forward}`IsIntegrallyClosedIn.exists_algebraMap_eq_of_pow_eq_algebraMap`: an element of $`A` some
+  nonzero power of which is the image of a unit of $`R` is itself the image of a unit of $`R`.
+* {forward}`IsIntegrallyClosedIn.exists_algebraMap_eq_of_add_eq_of_mul_eq`: an element of $`A`
+  which, together with some $`y \in A`, has sum and product in the image of $`R` is itself in that
+  image.
+* {forward}`IsIntegrallyClosedIn.exists_units_map_eq_of_zpow_eq`: the same for unit groups and
+  integer exponents, i.e. $`R^x` is saturated in $`A^x`.
+* {forward}`IsIntegrallyClosedIn.of_ringEquiv`: transport along a semilinear ring isomorphism.
+* {forward}`IsIntegrallyClosedIn.of_isLocalization_of_le_powers`: $`R` is integrally closed in its
+  localization at any submonoid of the powers of a nonzerodivisor $`x` with $`R / (x)` reduced.
+* {forward}`IsIntegrallyClosedIn.of_isLocalization_away`: the case of the localization $`R[1/x]`.
+* {forward}`IsIntegrallyClosedIn.of_isLocalization_away_of_radical_eq_span`: the same conclusion if
+  the radical of $`(x)` has a nonzerodivisor generator.
+* {forward}`IsIntegrallyClosedIn.of_isLocalization_of_le_nonZeroDivisors`: an integrally closed ring
+  is integrally closed in its localization at any submonoid of nonzerodivisors.
+* {forward}`Subring.isIntegrallyClosedIn_comap`: the preimage of an integrally closed subring is
+  integrally closed.
+* {forward}`Subring.integralClosure_adjoin_toSubring_le_iff`: for a subring $`U` integrally closed
+  in $`K` and a set $`s \subseteq K`,
+  {lean}`∀ {K : Type} [CommRing K] (S U : Subring K) (s : Set K), (integralClosure (Algebra.adjoin S s) K).toSubring ≤ U ↔ S ≤ U ∧ s ⊆ U`.
+* {forward}`Subring.isIntegrallyClosedIn_map_of_ker_le`: a surjective ring homomorphism carries an
   integrally closed subring containing its kernel to an integrally closed subring.
-* `Subring.mem_of_pow_mem_of_isIntegrallyClosedIn`: a subring integrally closed in `A` contains
-  every element some positive power of which it contains.
-* `IsIntegrallyClosed.dvd_of_eval_scaleRoots_eq_zero`: in an integrally closed domain, if `a / b`
-  is a root of a monic polynomial `p`, in the form `(p.scaleRoots b)(a) = 0`, then `b ∣ a`.
-* `TauCeti.exists_eq_mul_of_pow_eq_mul_pow`: in an integrally closed domain, an `e`-th root `b`
-  of `u ϖ ^ e` gives an `e`-th root `b / ϖ` of `u`.
-* `IsIntegrallyClosedIn.isSquare_algebraMap_iff`: if `R` is integrally closed in `A`, an element of
-  `R` is a square in `A` if and only if it is a square in `R`; for instance, an element of an
-  integrally closed domain is a square in its fraction field exactly when it is one in the ring.
-* `Subring.perfectRing_of_isIntegrallyClosedIn`: a subring integrally closed in a perfect ring is
-  perfect.
-* `Function.LeftInverse.isIntegrallyClosed_of_nonZeroDivisors_le` and
-  `Function.LeftInverse.isIntegrallyClosed`: a ring retract of an integrally closed commutative ring
-  whose section preserves nonzerodivisors (in particular when the ambient ring has no zero divisors)
-  is integrally closed.
+* {forward}`Subring.mem_of_pow_mem_of_isIntegrallyClosedIn`: a subring integrally closed in $`A`
+  contains every element some positive power of which it contains.
+* {forward}`IsIntegrallyClosed.dvd_of_eval_scaleRoots_eq_zero`: in an integrally closed domain, if
+  $`a / b` is a root of a monic polynomial $`p`, in the form
+  $`\operatorname{scaleRoots}(p, b)(a) = 0`, then $`b \mid a`.
+* {forward}`TauCeti.exists_eq_mul_of_pow_eq_mul_pow`: in an integrally closed domain, an $`e`-th
+  root $`b` of $`u \varpi^e` gives an $`e`-th root $`b / \varpi` of $`u`.
+* {forward}`IsIntegrallyClosedIn.isSquare_algebraMap_iff`: if $`R` is integrally closed in $`A`, an
+  element of $`R` is a square in $`A` if and only if it is a square in $`R`; for instance, an
+  element of an integrally closed domain is a square in its fraction field exactly when it is one in
+  the ring.
+* {forward}`Subring.perfectRing_of_isIntegrallyClosedIn`: a subring integrally closed in a perfect
+  ring is perfect.
+* {forward}`Function.LeftInverse.isIntegrallyClosed_of_nonZeroDivisors_le` and
+  {forward}`Function.LeftInverse.isIntegrallyClosed`: a ring retract of an integrally closed
+  commutative ring whose section preserves nonzerodivisors (in particular when the ambient ring has
+  no zero divisors) is integrally closed.
 -/
 
 public section
@@ -98,8 +107,8 @@ namespace TauCeti
 
 variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
 
-/-- A field `k` is integrally closed in a nontrivial commutative `k`-algebra `A` exactly when
-every element of `A` algebraic over `k` lies in the image of `k`. -/
+/-- A field {lean}`k` is integrally closed in a nontrivial commutative {lean}`k`-algebra {lean}`A`
+exactly when every element of {lean}`A` algebraic over {lean}`k` lies in the image of {lean}`k`. -/
 theorem isIntegrallyClosedIn_iff_forall_isAlgebraic [Nontrivial A] :
     IsIntegrallyClosedIn k A ↔ ∀ x : A, IsAlgebraic k x → ∃ c : k, algebraMap k A c = x := by
   constructor
@@ -121,10 +130,10 @@ namespace IsIntegrallyClosedIn
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [IsIntegrallyClosedIn R A]
 
-/-- If `R` is integrally closed in `A` and `a ∈ R` is a unit in `A`, then for `n ≠ 0`,
-`a ^ n` divides `b ^ n` in `R` exactly when `a` divides `b` in `R`. Compare
-`IsIntegrallyClosed.pow_dvd_pow_iff`, which asks `R` to be a domain integrally closed in its
-fraction field. -/
+/-- If {lean}`R` is integrally closed in {lean}`A` and $`a \in R` is a unit in {lean}`A`, then for
+$`n \ne 0`, $`a^n` divides $`b^n` in {lean}`R` exactly when {lean}`a` divides {lean}`b` in
+{lean}`R`. Compare {name}`IsIntegrallyClosed.pow_dvd_pow_iff`, which asks {lean}`R` to be a domain
+integrally closed in its fraction field. -/
 theorem pow_dvd_pow_iff {n : ℕ} (hn : n ≠ 0) {a b : R} (ha : IsUnit (algebraMap R A a)) :
     a ^ n ∣ b ^ n ↔ a ∣ b := by
   refine ⟨fun ⟨c, hc⟩ ↦ ?_, fun h ↦ pow_dvd_pow_of_dvd h n⟩
@@ -137,8 +146,8 @@ theorem pow_dvd_pow_iff {n : ℕ} (hn : n ≠ 0) {a b : R} (ha : IsUnit (algebra
   refine ⟨d, IsIntegralClosure.algebraMap_injective R R A ?_⟩
   simp [hd, ← hu, mul_left_comm (u : A)]
 
-/-- If `R` is integrally closed in `A`, an element of `A` some nonzero power of which is the image
-of a unit of `R` is itself the image of a unit of `R`. -/
+/-- If {lean}`R` is integrally closed in {lean}`A`, an element of {lean}`A` some nonzero power of
+which is the image of a unit of {lean}`R` is itself the image of a unit of {lean}`R`. -/
 theorem exists_algebraMap_eq_of_pow_eq_algebraMap {n : ℕ} (hn : n ≠ 0) {x : A} {w : Rˣ}
     (h : x ^ n = algebraMap R A w) : ∃ v : Rˣ, algebraMap R A v = x := by
   obtain ⟨a, rfl⟩ := exists_algebraMap_eq_of_isIntegral_pow (Nat.pos_of_ne_zero hn)
@@ -147,9 +156,9 @@ theorem exists_algebraMap_eq_of_pow_eq_algebraMap {n : ℕ} (hn : n ≠ 0) {x : 
   exact ⟨((isUnit_pow_iff hn).mp (ha ▸ w.isUnit)).unit, rfl⟩
 
 open Polynomial in
-/-- If `R` is integrally closed in `A` and `x, y ∈ A` have sum and product in the image of `R`,
-then `x` is itself the image of an element of `R`: it is a root of the monic polynomial
-`X ^ 2 - (x + y) X + x y` over `R`. -/
+/-- If {lean}`R` is integrally closed in {lean}`A` and $`x, y \in A` have sum and product in the
+image of {lean}`R`, then {lean}`x` is itself the image of an element of {lean}`R`: it is a root of
+the monic polynomial $`X^2 - (x + y) X + x y` over {lean}`R`. -/
 theorem exists_algebraMap_eq_of_add_eq_of_mul_eq {x y : A} {s p : R}
     (hs : x + y = algebraMap R A s) (hp : x * y = algebraMap R A p) :
     ∃ r : R, algebraMap R A r = x := by
@@ -157,9 +166,10 @@ theorem exists_algebraMap_eq_of_add_eq_of_mul_eq {x y : A} {s p : R}
   simp only [eval₂_add, eval₂_sub, eval₂_pow, eval₂_X, eval₂_mul, eval₂_C, ← hs, ← hp]
   ring
 
-/-- If `R` is integrally closed in `A`, a unit of `A` some nonzero integer power of which comes from
-`Rˣ` itself comes from `Rˣ`: the image of `Rˣ` in `Aˣ` is saturated. This is the unit-group,
-integer-exponent form of `exists_algebraMap_eq_of_pow_eq_algebraMap`. -/
+/-- If {lean}`R` is integrally closed in {lean}`A`, a unit of {lean}`A` some nonzero integer power
+of which comes from $`R^x` itself comes from $`R^x`: the image of $`R^x` in $`A^x` is saturated.
+This is the unit-group, integer-exponent form of {name}`exists_algebraMap_eq_of_pow_eq_algebraMap`.
+-/
 theorem exists_units_map_eq_of_zpow_eq {n : ℤ} (hn : n ≠ 0) {y : Aˣ} {w : Rˣ}
     (h : y ^ n = Units.map (algebraMap R A : R →* A) w) :
     ∃ v : Rˣ, Units.map (algebraMap R A : R →* A) v = y := by
@@ -173,8 +183,8 @@ theorem exists_units_map_eq_of_zpow_eq {n : ℤ} (hn : n ≠ 0) {y : Aˣ} {w : R
       (x := (y : A)) (by simpa using congr(((($h)⁻¹ : Aˣ) : A)))
     exact ⟨v, Units.ext (by simpa using hv)⟩
 
-/-- If `k` is integrally closed in `A`, an element of `A` outside the line `k ∙ 1` is
-transcendental over `k`. -/
+/-- If $`k` is integrally closed in $`A`, an element of $`A` outside the line $`k \cdot 1` is
+transcendental over $`k`. -/
 theorem transcendental_of_notMem_span_one {K B : Type*} [Field K] [CommRing B] [Algebra K B]
     [Nontrivial B] (hex : IsIntegrallyClosedIn K B) {u : B}
     (hu : u ∉ Submodule.span K {(1 : B)}) : Transcendental K u := fun halg ↦ by
@@ -182,10 +192,10 @@ theorem transcendental_of_notMem_span_one {K B : Type*} [Field K] [CommRing B] [
   exact hu (hc ▸ Submodule.mem_span_singleton.mpr ⟨c, by simp [Algebra.smul_def]⟩)
 
 omit [IsIntegrallyClosedIn R A] in
-/-- **Integral closedness is invariant under semilinear isomorphisms**: if `τ : A ≃+* B` carries
-the image of `R` onto the image of `S` along `σ : R ≃+* S`, and `R` is integrally closed in `A`,
-then `S` is integrally closed in `B`. Over the identity of `R` this is
-`AlgEquiv.isIntegrallyClosedIn`. -/
+/-- *Integral closedness is invariant under semilinear isomorphisms*: if {lean}`τ : A ≃+* B` carries
+the image of {lean}`R` onto the image of {lean}`S` along {lean}`σ : R ≃+* S`, and {lean}`R` is
+integrally closed in {lean}`A`, then {lean}`S` is integrally closed in {lean}`B`. Over the identity
+of {lean}`R` this is {name}`AlgEquiv.isIntegrallyClosedIn`. -/
 theorem of_ringEquiv {S B : Type*} [CommRing S] [CommRing B] [Algebra S B]
     (h : IsIntegrallyClosedIn R A) (σ : R ≃+* S) (τ : A ≃+* B)
     (hτ : ∀ r, τ (algebraMap R A r) = algebraMap S B (σ r)) : IsIntegrallyClosedIn S B := by
@@ -199,9 +209,10 @@ theorem of_ringEquiv {S B : Type*} [CommRing S] [CommRing B] [Algebra S B]
     exact ⟨σ r, by rw [← hτ, hr, RingHom.coe_coe, τ.apply_symm_apply]⟩
 
 omit [IsIntegrallyClosedIn R A] in
-/-- **A ring is integrally closed in its localization at a nonzerodivisor with reduced quotient.**
-If `x ∈ R` is a nonzerodivisor and `R ⧸ (x)` is reduced, then `R` is integrally closed in its
-localization `A` at any submonoid `M` of the powers of `x`, such as the powers of `x ^ e`. -/
+/-- *A ring is integrally closed in its localization at a nonzerodivisor with reduced quotient.* If
+$`x \in R` is a nonzerodivisor and $`R / (x)` is reduced, then {lean}`R` is integrally closed in its
+localization {lean}`A` at any submonoid {lean}`M` of the powers of {lean}`x`, such as the powers of
+$`x^e`. -/
 theorem of_isLocalization_of_le_powers {x : R} (hx : x ∈ nonZeroDivisors R)
     [IsReduced (R ⧸ Ideal.span {x})] (M : Submonoid R) (hM : M ≤ Submonoid.powers x)
     [IsLocalization M A] : IsIntegrallyClosedIn R A := by
@@ -234,15 +245,15 @@ theorem of_isLocalization_of_le_powers {x : R} (hx : x ∈ nonZeroDivisors R)
     ring
 
 omit [IsIntegrallyClosedIn R A] in
-/-- If `x ∈ R` is a nonzerodivisor and `R ⧸ (x)` is reduced, then `R` is integrally closed in its
-localization away from `x`. -/
+/-- If $`x \in R` is a nonzerodivisor and $`R / (x)` is reduced, then {lean}`R` is integrally closed
+in its localization away from {lean}`x`. -/
 theorem of_isLocalization_away {x : R} (hx : x ∈ nonZeroDivisors R)
     [IsReduced (R ⧸ Ideal.span {x})] [IsLocalization.Away x A] : IsIntegrallyClosedIn R A :=
   of_isLocalization_of_le_powers hx (Submonoid.powers x) le_rfl
 
-/-- If the reduced divisor of `x` is generated by a nonzerodivisor `g`, then `R` is
-integrally closed in its localization away from `x`. The multiplicity of `x` along the
-components of this divisor need not be constant. -/
+/-- If the reduced divisor of {lean}`x` is generated by a nonzerodivisor {lean}`g`, then {lean}`R`
+is integrally closed in its localization away from {lean}`x`. The multiplicity of {lean}`x` along
+the components of this divisor need not be constant. -/
 theorem of_isLocalization_away_of_radical_eq_span {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] {x g : R} [IsLocalization.Away x A]
     (hg : g ∈ nonZeroDivisors R) (h : (Ideal.span {x}).radical = Ideal.span {g}) :
@@ -258,9 +269,9 @@ theorem of_isLocalization_away_of_radical_eq_span {R A : Type*} [CommRing R] [Co
   exact of_isLocalization_away hg
 
 omit [IsIntegrallyClosedIn R A] in
-/-- **An integrally closed ring is integrally closed in its localizations.** If `R` is integrally
-closed and `M` consists of nonzerodivisors, then `R` is integrally closed in its localization at
-`M`. -/
+/-- *An integrally closed ring is integrally closed in its localizations.* If {lean}`R` is
+integrally closed and {lean}`M` consists of nonzerodivisors, then {lean}`R` is integrally closed in
+its localization at {lean}`M`. -/
 theorem of_isLocalization_of_le_nonZeroDivisors [IsIntegrallyClosed R]
     {M : Submonoid R} (hM : M ≤ nonZeroDivisors R) [IsLocalization M A] :
     IsIntegrallyClosedIn R A :=
@@ -274,24 +285,24 @@ namespace Subring
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- **The preimage of an integrally closed subring is integrally closed**: if `S` is integrally
-closed in `B`, then `S.comap f` is integrally closed in `A` for every ring homomorphism
-`f : A →+* B`. -/
+/-- *The preimage of an integrally closed subring is integrally closed*: if {lean}`S` is integrally
+closed in {lean}`B`, then {lean}`S.comap f` is integrally closed in {lean}`A` for every ring
+homomorphism {lean}`f : A →+* B`. -/
 instance isIntegrallyClosedIn_comap (f : A →+* B) (S : Subring B) [IsIntegrallyClosedIn S B] :
     IsIntegrallyClosedIn (S.comap f) A :=
   Subring.isIntegrallyClosedIn_iff.mpr fun _ hx ↦ (Subring.isIntegrallyClosedIn_iff (S := S)).mp
     inferInstance (hx.map_of_comp_eq (f.restrict _ S fun _ hy ↦ hy) f rfl)
 
-/-- A subring `S` integrally closed in `A` contains every element `a` some positive power of which
-lies in `S`, as `a` is then integral over `S`. -/
+/-- A subring {lean}`S` integrally closed in {lean}`A` contains every element {lean}`a` some
+positive power of which lies in {lean}`S`, as {lean}`a` is then integral over {lean}`S`. -/
 theorem mem_of_pow_mem_of_isIntegrallyClosedIn {S : Subring A} [IsIntegrallyClosedIn S A] {a : A}
     {n : ℕ} (hn : 0 < n) (ha : a ^ n ∈ S) : a ∈ S := by
   have hpow : IsIntegral S (a ^ n) := isIntegral_algebraMap (R := S) (x := (⟨a ^ n, ha⟩ : S))
   obtain ⟨y, hy⟩ := IsIntegrallyClosedIn.exists_algebraMap_eq_of_isIntegral_pow hn hpow
   exact hy ▸ y.property
 
-/-- **A subring integrally closed in a perfect ring is perfect**: the `p`-th root in `A` of an
-element of `S` has a power in `S`, so it lies in `S`. -/
+/-- *A subring integrally closed in a perfect ring is perfect*: the {lean}`p`-th root in {lean}`A`
+of an element of {lean}`S` has a power in {lean}`S`, so it lies in {lean}`S`. -/
 instance perfectRing_of_isIntegrallyClosedIn (S : Subring A) [IsIntegrallyClosedIn S A] (p : ℕ)
     [PerfectRing A p] : PerfectRing S p := by
   have hA := PerfectRing.bijective_frobenius (R := A) (p := p)
@@ -334,9 +345,10 @@ theorem isIntegrallyClosedIn_map_of_ker_le (S : Subring A) [IsIntegrallyClosedIn
 
 end Subring
 
-/-- **A ring retract of an integrally closed ring along a nonzerodivisor-preserving section is
-integrally closed.** If `i : R →+* A` admits a left inverse `π : A →+* R`, carries nonzerodivisors
-of `R` to nonzerodivisors of `A`, and `A` is integrally closed, then `R` is integrally closed. -/
+/-- *A ring retract of an integrally closed ring along a nonzerodivisor-preserving section is
+integrally closed.* If {lean}`i : R →+* A` admits a left inverse {lean}`π : A →+* R`, carries
+nonzerodivisors of {lean}`R` to nonzerodivisors of {lean}`A`, and {lean}`A` is integrally closed,
+then {lean}`R` is integrally closed. -/
 theorem Function.LeftInverse.isIntegrallyClosed_of_nonZeroDivisors_le {R A : Type*} [CommRing R]
     [CommRing A] [IsIntegrallyClosed A] {i : R →+* A} {π : A →+* R} (h : Function.LeftInverse π i)
     (hnzd : nonZeroDivisors R ≤ (nonZeroDivisors A).comap i) : IsIntegrallyClosed R := by
@@ -353,9 +365,9 @@ theorem Function.LeftInverse.isIntegrallyClosed_of_nonZeroDivisors_le {R A : Typ
   refine ⟨π y, (IsLocalization.map_units (FractionRing R) b).mul_right_cancel ?_⟩
   rw [hzb, ← h a, ← hyb, map_mul, h b.val, map_mul]
 
-/-- **A ring retract of an integrally closed ring without zero divisors is integrally closed.** If
-`i : R →+* A` admits a left inverse `π : A →+* R` and `A` is integrally closed without zero
-divisors, then `R` is integrally closed. -/
+/-- *A ring retract of an integrally closed ring without zero divisors is integrally closed.* If
+{lean}`i : R →+* A` admits a left inverse {lean}`π : A →+* R` and {lean}`A` is integrally closed
+without zero divisors, then {lean}`R` is integrally closed. -/
 theorem Function.LeftInverse.isIntegrallyClosed {R A : Type*} [CommRing R] [CommRing A]
     [NoZeroDivisors A] [IsIntegrallyClosed A] {i : R →+* A} {π : A →+* R}
     (h : Function.LeftInverse π i) : IsIntegrallyClosed R :=
@@ -365,9 +377,9 @@ theorem Function.LeftInverse.isIntegrallyClosed {R A : Type*} [CommRing R] [Comm
 variable {R : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
 
 open Polynomial in
-/-- **Rational root test in an integrally closed domain.** If `a / b` is a root of a monic
-polynomial `p`, in the denominator-free form `(p.scaleRoots b)(a) = 0`, then `b` divides `a`.
-For `b = 0` the equation reads `a ^ n = 0`, so `a = 0`. -/
+/-- *Rational root test in an integrally closed domain.* If $`a / b` is a root of a monic polynomial
+{lean}`p`, in the denominator-free form $`\operatorname{scaleRoots}(p, b)(a) = 0`, then {lean}`b`
+divides {lean}`a`. For $`b = 0` the equation reads $`a^n = 0`, so $`a = 0`. -/
 theorem IsIntegrallyClosed.dvd_of_eval_scaleRoots_eq_zero {p : R[X]} (hp : p.Monic) {a b : R}
     (h : (p.scaleRoots b).eval a = 0) : b ∣ a := by
   rcases eq_or_ne b 0 with rfl | hb
@@ -385,9 +397,9 @@ theorem IsIntegrallyClosed.dvd_of_eval_scaleRoots_eq_zero {p : R[X]} (hp : p.Mon
 
 namespace TauCeti
 
-/-- In an integrally closed domain, an `e`-th root `b` of `u ϖ ^ e` with `ϖ ≠ 0` and `e ≠ 0`
-gives an `e`-th root `b / ϖ` of `u`: the element `b` is divisible by `ϖ`, since `ϖ ^ e` divides
-`b ^ e`. -/
+/-- In an integrally closed domain, an {lean}`e`-th root {lean}`b` of $`u \varpi^e` with
+$`\varpi \ne 0` and $`e \ne 0` gives an {lean}`e`-th root $`b / \varpi` of {lean}`u`: the element
+{lean}`b` is divisible by {lean}`ϖ`, since $`\varpi^e` divides $`b^e`. -/
 theorem exists_eq_mul_of_pow_eq_mul_pow {ϖ u b : R} (hϖ : ϖ ≠ 0) {e : ℕ} (he : e ≠ 0)
     (hb : b ^ e = u * ϖ ^ e) : ∃ s : R, b = ϖ * s ∧ s ^ e = u := by
   obtain ⟨s, hs⟩ := (IsIntegrallyClosed.pow_dvd_pow_iff he (a := ϖ) (b := b)).mp
@@ -397,10 +409,11 @@ theorem exists_eq_mul_of_pow_eq_mul_pow {ϖ u b : R} (hϖ : ϖ ≠ 0) {e : ℕ} 
 
 end TauCeti
 
-/-- If `R` is integrally closed in `A`, an element of `R` is a square in `A` if and only if it is a
-square in `R`: a square root in `A` is integral over `R`, hence lies in `R`. For instance, a
-non-square of a field `k` stays a non-square in every `k`-algebra in which `k` is algebraically
-closed, such as the function field of a geometrically integral `k`-scheme. -/
+/-- If {lean}`R` is integrally closed in {lean}`A`, an element of {lean}`R` is a square in {lean}`A`
+if and only if it is a square in {lean}`R`: a square root in {lean}`A` is integral over {lean}`R`,
+hence lies in {lean}`R`. For instance, a non-square of a field $`k` stays a non-square in every
+$`k`-algebra in which $`k` is algebraically closed, such as the function field of a geometrically
+integral $`k`-scheme. -/
 @[simp]
 theorem IsIntegrallyClosedIn.isSquare_algebraMap_iff {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [IsIntegrallyClosedIn R A] {x : R} :
@@ -411,9 +424,10 @@ theorem IsIntegrallyClosedIn.isSquare_algebraMap_iff {R A : Type*} [CommRing R] 
   rw [← map_mul, (IsIntegralClosure.algebraMap_injective R R A).eq_iff] at hr
   exact ⟨y, hr⟩
 
-/-- Universal property of the integral closure of `Algebra.adjoin S s` in `K`: when a subring
-`U ≤ K` is integrally closed in `K`, `(integralClosure (Algebra.adjoin S s) K).toSubring ≤ U`
-holds if and only if `S ≤ U` and `s ⊆ U`. -/
+/-- Universal property of the integral closure of {lean}`Algebra.adjoin S s` in {lean}`K`: when a
+subring $`U \le K` is integrally closed in {lean}`K`,
+{lean}`(integralClosure (Algebra.adjoin S s) K).toSubring ≤ U` holds if and only if $`S \le U` and
+$`s \subseteq U`. -/
 theorem Subring.integralClosure_adjoin_toSubring_le_iff {K : Type*} [CommRing K]
     {S U : Subring K} {s : Set K} [IsIntegrallyClosedIn U K] :
     (integralClosure (Algebra.adjoin S s) K).toSubring ≤ U ↔ S ≤ U ∧ s ⊆ U := by

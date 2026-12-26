@@ -9,52 +9,66 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.TateSeries.Eval
 public import TauCeti.RingTheory.Huber.WeightedEval.Newton
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.RingTheory.Subsemiring.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multivariable Newton–Hensel lifting for `tateSeries`
+# Multivariable Newton–Hensel lifting for
+{forward_lean (ns := TauCeti.Huber.tateSeries)}`tateSeries`
 
-Let `C` be a complete Hausdorff nonarchimedean ring with a pair of definition `P` whose ring of
-definition `C₀` contains a pseudouniformiser `ϖ` of `C`. Given `F : Fin N → tateSeries N C` with
-`F i ∈ tateSeriesPlus N C C₀`, a point `t : Fin N → C₀` with scaled Jacobian inverse
-`M * J(t) = ϖ ^ k • 1`, and a residual bound `Fᵢ(t) ∈ ϖ ^ e • C₀` (`2 * k + 1 ≤ e`), this file
-specialises `TauCeti.Huber.existsUnique_weightedEval_eq_zero`,
-`TauCeti.Huber.pow_dvd_sub_of_weightedEval_eq_zero`, and `TauCeti.Huber.eq_of_weightedEval_eq_zero`
-to `tateSeries N C`, provides an adjugate constructor for scaled Jacobian inverses, treats
-coefficientwise `ϖ ^ e`-perturbations of the defining system, and establishes functoriality of
-Newton roots under continuous ring homomorphisms:
+Let $`C` be a complete Hausdorff nonarchimedean ring with a pair of definition $`P` whose ring of
+definition $`C_0` contains a pseudouniformiser $`\varpi` of $`C`. Given
+$`F : \operatorname{Fin}(N) \to \operatorname{tateSeries}(N, C)` with
+$`F(i) \in \operatorname{tateSeriesPlus}(N, C, C_0)`, a point $`t : \operatorname{Fin}(N) \to C_0`
+with scaled Jacobian inverse $`M \cdot J(t) = \varpi^k \cdot 1`, and a residual bound
+$`F_i(t) \in \varpi^e \cdot C_0` ($`2 \cdot k + 1 \le e`), this file specialises
+{name}`TauCeti.Huber.existsUnique_weightedEval_eq_zero`,
+{name}`TauCeti.Huber.pow_dvd_sub_of_weightedEval_eq_zero`, and
+{name}`TauCeti.Huber.eq_of_weightedEval_eq_zero` to $`\operatorname{tateSeries}(N, C)`, provides an
+adjugate constructor for scaled Jacobian inverses, treats coefficientwise $`\varpi^e`-perturbations
+of the defining system, and establishes functoriality of Newton roots under continuous ring
+homomorphisms:
 
-1. **Adjugate scaled inverse** (`tateSeries.adjugateJacobianMatrixInv`,
-   `tateSeries.adjugateJacobianMatrixInv_mul`): given a subring `R ≤ C` containing the evaluated
-   Jacobian entries and a scaled scalar inverse `s` of `weightedEval φ x (tateSeries.jacobian F)`,
-   constructs an `R`-valued matrix `M` with `M * J(x) = (s * weightedEval φ x (jacobian F)) • 1`.
-2. **Existence, uniqueness, and error bound** (`existsUnique_weightedEval_tateSeries_eq_zero` and
-   `existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub`): `F` (or any coefficientwise
-   `ϖ ^ e`-perturbation `G`) has a unique zero `u ∈ C₀^N` with `u ≡ t mod ϖ ^ (k + 1)`, and
-   `u ≡ t mod ϖ ^ (e - k)`.
-3. **Functoriality** (`map_weightedEval_tateSeries_eq_zero`): continuous ring homomorphisms
-   preserve Newton roots.
+1. *Adjugate scaled inverse*
+   ({forward (full := TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv)}`tateSeries.adjugateJacobianMatrixInv`,
+   {forward (full := TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv_mul)}`tateSeries.adjugateJacobianMatrixInv_mul`):
+   given a subring $`R \le C` containing the evaluated Jacobian entries and a scaled scalar inverse
+   $`s` of $`\operatorname{weightedEval}(\varphi, x, \operatorname{jacobian}(F))`,
+   constructs an $`R`-valued matrix $`M` with
+   $`M \cdot J(x) = (s \cdot \operatorname{weightedEval}(\varphi, x, \operatorname{jacobian}(F))) \cdot 1`.
+2. *Existence, uniqueness, and error bound*
+   ({forward (full := TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero)}`existsUnique_weightedEval_tateSeries_eq_zero`
+   and
+   {forward (full := TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub)}`existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub`):
+   $`F` (or any coefficientwise $`\varpi^e`-perturbation $`G`) has a unique zero $`u \in C_0^N` with
+   $`u \equiv t \bmod \varpi^{k + 1}`, and $`u \equiv t \bmod \varpi^{e - k}`.
+3. *Functoriality*
+   ({forward (full := TauCeti.Huber.map_weightedEval_tateSeries_eq_zero)}`map_weightedEval_tateSeries_eq_zero`):
+   continuous ring homomorphisms preserve Newton roots.
 
 ## Main definitions
 
-* `TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv`: integral `s`-scaled inverse of the
+* {forward}`TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv`: integral $`s`-scaled inverse of the
   evaluated Jacobian matrix via the adjugate.
 
 ## Main results
 
-* `TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv_mul`: left inverse identity for
-  `tateSeries.adjugateJacobianMatrixInv`.
-* `TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero`: multivariable Newton–Hensel lifting
-  and quantitative error bound `u ≡ t mod ϖ ^ (e - k)` on `tateSeries N C`.
-* `TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub`: Newton–Hensel lifting
-  after a coefficientwise `ϖ ^ e`-perturbation of the defining series.
-* `TauCeti.Huber.map_weightedEval_tateSeries_eq_zero`: compatibility of Newton roots with
+* {forward}`TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv_mul`: left inverse identity for
+  {forward (full := TauCeti.Huber.tateSeries.adjugateJacobianMatrixInv)}`tateSeries.adjugateJacobianMatrixInv`.
+* {forward}`TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero`: multivariable Newton–Hensel
+  lifting and quantitative error bound $`u \equiv t \bmod \varpi^{e - k}` on
+  $`\operatorname{tateSeries}(N, C)`.
+* {forward}`TauCeti.Huber.existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub`: Newton–Hensel
+  lifting after a coefficientwise $`\varpi^e`-perturbation of the defining series.
+* {forward}`TauCeti.Huber.map_weightedEval_tateSeries_eq_zero`: compatibility of Newton roots with
   continuous ring homomorphisms.
 
 ## References
 
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, Vieweg (1996),
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, Vieweg (1996),
   Proposition 1.7.1.
-* O. Gabber and L. Ramero, *Almost Ring Theory*, Lecture Notes in Math. **1800**, Springer (2003),
+* O. Gabber and L. Ramero, _Almost Ring Theory_, Lecture Notes in Math. *1800*, Springer (2003),
   Lemma 5.4.8.
 -/
 
@@ -66,9 +80,10 @@ namespace TauCeti.Huber
 
 section Adjugate
 
-/-- **Adjugate construction of an integral scaled Jacobian inverse:** given a subring `R` of `C`
-containing every evaluated partial derivative `weightedEval φ x (∂ⱼFᵢ)` and a scalar `s ∈ R`,
-this defines the `R`-valued matrix `s • adjugate J(x)`. -/
+/-- *Adjugate construction of an integral scaled Jacobian inverse:* given a subring {lean}`R` of
+{lean}`C` containing every evaluated partial derivative
+$`\operatorname{weightedEval}(\varphi, x, \partial_j F_i)` and a scalar $`s \in R`, this defines the
+{lean}`R`-valued matrix $`s \cdot \operatorname{adjugate}(J(x))`. -/
 noncomputable def tateSeries.adjugateJacobianMatrixInv
     {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
     {C : Type*} [CommRing C] [TopologicalSpace C] (R : Subring C)
@@ -79,9 +94,9 @@ noncomputable def tateSeries.adjugateJacobianMatrixInv
   (⟨s, hs⟩ : R) • (Matrix.of fun i j ↦ ⟨weightedEval φ x
     (MvPowerSeries.pderiv j (F i : MvPowerSeries (Fin N) A)), hJ i j⟩).adjugate
 
-/-- **Scaled inverse identity for `tateSeries.adjugateJacobianMatrixInv`:** over `C`,
-`(tateSeries.adjugateJacobianMatrixInv R φ x F hJ hs) * J(x)` equals
-`(s * weightedEval φ x (tateSeries.jacobian F)) • 1`. -/
+/-- *Scaled inverse identity for {name}`tateSeries.adjugateJacobianMatrixInv`:* over {lean}`C`,
+{lean}`tateSeries.adjugateJacobianMatrixInv R φ x F hJ hs` times $`J(x)` equals
+{lean}`(s * weightedEval φ x (tateSeries.jacobian F)) • (1 : Matrix (Fin N) (Fin N) C)`. -/
 theorem tateSeries.adjugateJacobianMatrixInv_mul
     {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
     {C : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
@@ -120,11 +135,12 @@ section Newton
 variable {C : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
   [NonarchimedeanRing C] [CompleteSpace C] [T0Space C]
 
-/-- **Multivariable Newton–Hensel lifting for `tateSeries`:** if `F : Fin N → tateSeries N C` has
-coefficients in `P.ringOfDefinition`, its Jacobian at `t` has an integral `ϖ ^ k`-scaled left
-inverse `M`, and `F(t) ≡ 0 mod ϖ ^ e` with `2 * k + 1 ≤ e`, then `F` has a unique zero `u` in
-`P.ringOfDefinition^N` congruent to `t` modulo `ϖ ^ (k + 1)`, and `u` satisfies
-`u ≡ t mod ϖ ^ (e - k)`. -/
+/-- *Multivariable Newton–Hensel lifting for {name}`tateSeries`:* if
+{lean}`F : Fin N → tateSeries N C` has coefficients in {lean}`P.ringOfDefinition`, its Jacobian at
+{lean}`t` has an integral $`\varpi^k`-scaled left inverse {lean}`M`, and
+$`F(t) \equiv 0 \bmod \varpi^e` with $`2 \cdot k + 1 \le e`, then {lean}`F` has a unique zero $`u`
+in {lean}`Fin N → P.ringOfDefinition` congruent to {lean}`t` modulo $`\varpi^{k + 1}`, and $`u`
+satisfies $`u \equiv t \bmod \varpi^{e - k}`. -/
 theorem existsUnique_weightedEval_tateSeries_eq_zero
     (P : PairOfDefinition C) (ϖ : P.ringOfDefinition) (hϖ : IsPseudoUniformizer (ϖ : C))
     (N : ℕ) (F : Fin N → tateSeries N C)
@@ -166,12 +182,13 @@ theorem existsUnique_weightedEval_tateSeries_eq_zero
     pow_dvd_sub_of_weightedEval_eq_zero P hϖ.isUnit hFres hF₀ hJ hFt_smul hu_mod hu_zero⟩,
     fun v hv_mod hv_zero ↦ hu_uniq v ⟨hv_mod, hv_zero⟩⟩
 
-/-- **Newton–Hensel lifting for a coefficientwise `ϖ ^ e`-perturbed `tateSeries` system:**
-if `F : Fin N → tateSeries N C` has coefficients in `P.ringOfDefinition`, `M * J_F(t) = ϖ ^ k • 1`,
-`F(t) ≡ 0 mod ϖ ^ e` with `2 * k + 1 ≤ e`, and `G : Fin N → tateSeries N C` satisfies
-`Gᵢ - Fᵢ ≡ 0 mod ϖ ^ e` coefficientwise in `P.ringOfDefinition`, then `G` has a unique zero `u` in
-`P.ringOfDefinition^N` congruent to `t` modulo `ϖ ^ (k + 1)`, and `u` satisfies
-`u ≡ t mod ϖ ^ (e - k)`. -/
+/-- *Newton–Hensel lifting for a coefficientwise $`\varpi^e`-perturbed {name}`tateSeries` system:*
+if {lean}`F : Fin N → tateSeries N C` has coefficients in {lean}`P.ringOfDefinition`,
+$`M \cdot J_F(t) = \varpi^k \cdot 1`, $`F(t) \equiv 0 \bmod \varpi^e` with $`2 \cdot k + 1 \le e`,
+and {lean}`G : Fin N → tateSeries N C` satisfies $`G_i - F_i \equiv 0 \bmod \varpi^e`
+coefficientwise in {lean}`P.ringOfDefinition`, then {lean}`G` has a unique zero $`u` in
+{lean}`Fin N → P.ringOfDefinition` congruent to {lean}`t` modulo $`\varpi^{k + 1}`, and $`u`
+satisfies $`u \equiv t \bmod \varpi^{e - k}`. -/
 theorem existsUnique_weightedEval_tateSeries_eq_zero_of_coeff_sub
     (P : PairOfDefinition C) (ϖ : P.ringOfDefinition) (hϖ : IsPseudoUniformizer (ϖ : C))
     (N : ℕ) (F G : Fin N → tateSeries N C)
@@ -256,10 +273,11 @@ end Newton
 
 section Functoriality
 
-/-- **Functoriality of Newton roots along a continuous ring homomorphism:** if `u ∈ C₀^N` is a
-zero of `F` congruent to `t` modulo `ϖ ^ (k + 1)` under the Newton hypotheses over `(C, P, ϖ)`,
-and `φ : C →+* C'` is continuous with `φ(C₀) ⊆ C'₀`, then `φ ∘ u` is the unique zero of the mapped
-system `tateSeries.mapRingHom hφ ∘ F` congruent to `φ ∘ t` modulo `(φ ϖ) ^ (k + 1)`. -/
+/-- *Functoriality of Newton roots along a continuous ring homomorphism:* if $`u \in C_0^N` is a
+zero of {lean}`F` congruent to {lean}`t` modulo $`\varpi^{k + 1}` under the Newton hypotheses over
+$`(C, P, \varpi)`, and {lean}`φ : C →+* C'` is continuous with $`\varphi(C_0) \subseteq C'_0`, then
+$`\varphi \circ u` is the unique zero of the mapped system {lean}`tateSeries.mapRingHom hφ ∘ F`
+congruent to $`\varphi \circ t` modulo {lean}`(φ ϖ) ^ (k + 1)`. -/
 theorem map_weightedEval_tateSeries_eq_zero
     {C : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C]
     [NonarchimedeanRing C] [CompleteSpace C]

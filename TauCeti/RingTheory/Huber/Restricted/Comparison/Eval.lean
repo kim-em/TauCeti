@@ -8,33 +8,36 @@ module
 public import TauCeti.RingTheory.Huber.Restricted.Gauss.Norm
 public import TauCeti.RingTheory.Huber.WeightedEval.Completion
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.BoundedEval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-bounded evaluation under the unit-radius Gauss comparison
 
-This file compares Huber's topological evaluation homomorphisms `TauCeti.Huber.weightedEvalHom` and
-`TauCeti.Huber.weightedEvalHomCompletion` (at unit weights) with bounded normed evaluation
-`RingHom.restrictedEval₂OfBound` across the unit-radius Gauss comparisons
-`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv` and
-`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`.
+This file compares Huber's topological evaluation homomorphisms
+{name}`TauCeti.Huber.weightedEvalHom` and {name}`TauCeti.Huber.weightedEvalHomCompletion` (at unit
+weights) with bounded normed evaluation {name}`RingHom.restrictedEval₂OfBound` across the
+unit-radius Gauss comparisons {name}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv` and
+{name}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`.
 
-From this identification, we transfer the coefficient-map norm bound to both `weightedEvalHom` and
-`weightedEvalHomCompletion`, without pulling in adic ideal reduction or noetherianity
-infrastructure.
+From this identification, we transfer the coefficient-map norm bound to both
+{name}`TauCeti.Huber.weightedEvalHom` and {name}`TauCeti.Huber.weightedEvalHomCompletion`, without
+pulling in adic ideal reduction or noetherianity infrastructure.
 
 ## Main results
 
-* `TauCeti.Huber.weightedEvalHom_eq_restrictedEval₂OfBound` and
-  `TauCeti.Huber.weightedEvalHomCompletion_eq_restrictedEval₂OfBound`: Huber evaluation and bounded
-  normed evaluation agree under the uncompleted and completed Gauss comparisons.
-* `TauCeti.Huber.norm_weightedEvalHom_le` and
-  `TauCeti.Huber.norm_weightedEvalHomCompletion_le`: Huber evaluation obeys the coefficient-map
-  norm bound, measured in the Gauss norm.
+* {forward}`TauCeti.Huber.weightedEvalHom_eq_restrictedEval₂OfBound` and
+  {forward}`TauCeti.Huber.weightedEvalHomCompletion_eq_restrictedEval₂OfBound`: Huber evaluation and
+  bounded normed evaluation agree under the uncompleted and completed Gauss comparisons.
+* {forward}`TauCeti.Huber.norm_weightedEvalHom_le` and
+  {forward}`TauCeti.Huber.norm_weightedEvalHomCompletion_le`: Huber evaluation obeys the
+  coefficient-map norm bound, measured in the Gauss norm.
 
 ## References
 
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* T. Wedhorn, *Adic Spaces*, §5.6, Proposition 5.50.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* T. Wedhorn, _Adic Spaces_, §5.6, Proposition 5.50.
 -/
 
 public section

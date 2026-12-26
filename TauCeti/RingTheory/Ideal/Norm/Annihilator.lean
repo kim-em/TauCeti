@@ -10,6 +10,8 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Quotient.Card
 import TauCeti.RingTheory.Ideal.Annihilator
 
+set_option doc.verso true
+
 /-!
 # The absolute norm of the annihilator of a finite module
 
@@ -22,8 +24,8 @@ public section
 
 open Submodule
 
-/-- The absolute norm of the annihilator of a module over an infinite Dedekind domain divides
-its cardinality. For infinite modules the cardinality is zero by the convention for `Nat.card`. -/
+/-- The absolute norm of the annihilator of a module over an infinite Dedekind domain divides its
+cardinality. For infinite modules the cardinality is zero by the convention for {name}`Nat.card`. -/
 theorem Module.absNorm_annihilator_dvd_natCard (R : Type*) (M : Type*)
     [CommRing R] [IsDedekindDomain R] [Infinite R] [AddCommGroup M] [Module R M] :
     (Module.annihilator R M).absNorm ∣ Nat.card M := by

@@ -9,24 +9,28 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import TauCeti.Order.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Clopen subsets of `PrimeSpectrum` and idempotents
+# Clopen subsets of {name}`PrimeSpectrum` and idempotents
 
-Mathlib's `PrimeSpectrum.isIdempotentElemEquivClopens` identifies idempotents `e : R` of a
-commutative ring with clopen subsets `U` of `Spec R` via `U = D(e)`. This file records
-compatibility of that identification with membership in prime ideals, disjoint unions, and complete
-orthogonal families of idempotents.
+Mathlib's {name}`PrimeSpectrum.isIdempotentElemEquivClopens` identifies idempotents $`e : R` of a
+commutative ring with clopen subsets $`U` of $`\operatorname{Spec} R` via $`U = D(e)`. This file
+records compatibility of that identification with membership in prime ideals, disjoint unions, and
+complete orthogonal families of idempotents.
 
 ## Main results
 
-* `PrimeSpectrum.mem_asIdeal_isIdempotentElemEquivClopens_symm_iff`: `e_U ∈ p` iff `p ∉ U`.
-* `PrimeSpectrum.isIdempotentElemEquivClopens_symm_mul_eq_zero_of_disjoint`: disjoint clopens give
-  orthogonal idempotents.
-* `PrimeSpectrum.isIdempotentElemEquivClopens_symm_finset_sup`: finite disjoint unions correspond
-  to sums of idempotents.
-* `PrimeSpectrum.completeOrthogonalIdempotents_isIdempotentElemEquivClopens_symm`: finite clopen
-  partitions of `Spec R` give complete orthogonal families of idempotents.
+* {forward}`PrimeSpectrum.mem_asIdeal_isIdempotentElemEquivClopens_symm_iff`: $`e_U \in p` iff
+  $`p \notin U`.
+* {forward}`PrimeSpectrum.isIdempotentElemEquivClopens_symm_mul_eq_zero_of_disjoint`: disjoint
+  clopens give orthogonal idempotents.
+* {forward}`PrimeSpectrum.isIdempotentElemEquivClopens_symm_finset_sup`: finite disjoint unions
+  correspond to sums of idempotents.
+* {forward}`PrimeSpectrum.completeOrthogonalIdempotents_isIdempotentElemEquivClopens_symm`: finite
+  clopen partitions of $`\operatorname{Spec} R` give complete orthogonal families of idempotents.
 -/
 
 public section
@@ -39,7 +43,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The idempotent of a clopen `U` lies in a prime ideal `p` if and only if `p ∉ U`. -/
+/-- The idempotent of a clopen {lean}`U` lies in a prime ideal {lean}`p` if and only if
+$`p \notin U`. -/
 theorem mem_asIdeal_isIdempotentElemEquivClopens_symm_iff
     (U : Clopens (PrimeSpectrum R)) (p : PrimeSpectrum R) :
     (isIdempotentElemEquivClopens.symm U).val ∈ p.asIdeal ↔ p ∉ U := by
@@ -75,7 +80,8 @@ theorem isIdempotentElemEquivClopens_symm_finset_sup {ι : Type*} (s : Finset ι
     (congrArg Subtype.val isIdempotentElemEquivClopens_symm_bot)
     fun _ _ h ↦ isIdempotentElemEquivClopens_symm_sup_of_disjoint h
 
-/-- A finite clopen partition of `Spec R` gives a complete orthogonal family of idempotents. -/
+/-- A finite clopen partition of $`\operatorname{Spec} R` gives a complete orthogonal family of
+idempotents. -/
 theorem completeOrthogonalIdempotents_isIdempotentElemEquivClopens_symm {ι : Type*} [Fintype ι]
     (U : ι → Clopens (PrimeSpectrum R)) (hdisj : Pairwise (Function.onFun Disjoint U))
     (hcover : Finset.univ.sup U = ⊤) :

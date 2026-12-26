@@ -13,56 +13,62 @@ import TauCeti.RingTheory.AdicCompletion.Surjective
 import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.Huber.Restricted.Adic
 import TauCeti.RingTheory.Huber.WeightedEval.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically finite type and adic topologies
 
-A topologically finite type homomorphism of Huber rings is continuous and preserves open ideals,
-so it is adic (`TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`). This allows finite type
+A topologically finite type homomorphism of Huber rings is continuous and preserves open ideals, so
+it is adic ({forward}`TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`). This allows finite type
 presentations to supply adic homomorphisms without choosing compatible rings of definition again.
 
-Let `A` be a ring with the `I`-adic topology for a finitely generated ideal `I`, and let `B` be a
-topological `A`-algebra. This file also characterises when `B` is *strictly topologically of
-finite type* over `A`, that is, an open quotient of a restricted power-series algebra
-`A⟨X₁, …, Xₖ⟩` over `A` (`TauCeti.Huber.IsStrictlyTopologicallyFiniteType`), by conditions on
-`B` and on its reduction `B ⧸ I·B`.
+Let $`A` be a ring with the $`I`-adic topology for a finitely generated ideal $`I`, and let $`B` be
+a topological $`A`-algebra. This file also characterises when $`B` is *strictly topologically of
+finite type* over $`A`, that is, an open quotient of a restricted power-series algebra
+$`A\langle X_1, \ldots, X_k\rangle` over $`A`
+({name}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType`), by conditions on $`B` and on its
+reduction $`B / I\cdot B`.
 
 ## Main results
 
-* `TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`: a topologically finite type homomorphism
-  of Huber rings is adic.
-* `TauCeti.Huber.isPrecomplete_of_surjective`, `TauCeti.Huber.isPrecomplete_module_of_surjective`,
-  and `TauCeti.Huber.isAdicComplete_submodule_of_fg_of_surjective`: over an `I`-adic ring `A` with
-  `I` finitely generated, every quotient `B` of `A⟨X₁, …, Xₙ⟩` and every finite `B`-module is
-  `I·B`-adically precomplete, and every finitely generated submodule of an `I·B`-adically
-  separated `B`-module is `I·B`-adically complete.
-* `TauCeti.Huber.isStrictlyTopologicallyFiniteType_of_isAdic`: if `B` is `I·B`-adic,
-  `I·B`-adically separated and complete, and `B ⧸ I·B` is a finitely generated `A ⧸ I`-algebra,
-  then `B` is strictly topologically of finite type over `A`. The presentation sends the
-  variables to lifts of generators of `B ⧸ I·B`, using the evaluation map of Wedhorn's
-  Proposition 5.50 (`TauCeti.Huber.weightedEvalHomCompletion`).
-* `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isAdic` and
-  `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.finiteType_quotient`: conversely, an algebra
-  strictly topologically of finite type is `I·B`-adic, and its reduction is a finitely generated
-  `A ⧸ I`-algebra.
-* `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isNoetherianRing` and
-  `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isAdicComplete`: if moreover `A` is
-  noetherian, such an algebra is noetherian and `I·B`-adically separated and complete.
-* `TauCeti.Huber.isStrictlyTopologicallyFiniteType_algebraMap_iff`: for noetherian `A`, being
-  strictly topologically of finite type is equivalent to the conjunction of these four
+* {forward}`TauCeti.Huber.IsTopologicallyFiniteType.isAdicHom`: a topologically finite type
+  homomorphism of Huber rings is adic.
+* {forward}`TauCeti.Huber.isPrecomplete_of_surjective`,
+  {forward}`TauCeti.Huber.isPrecomplete_module_of_surjective`, and
+  {forward}`TauCeti.Huber.isAdicComplete_submodule_of_fg_of_surjective`: over an $`I`-adic ring $`A`
+  with $`I` finitely generated, every quotient $`B` of $`A\langle X_1, \ldots, X_n\rangle` and every
+  finite $`B`-module is $`I\cdot B`-adically precomplete, and every finitely generated submodule of
+  an $`I\cdot B`-adically separated $`B`-module is $`I\cdot B`-adically complete.
+* {forward}`TauCeti.Huber.isStrictlyTopologicallyFiniteType_of_isAdic`: if $`B` is $`I\cdot B`-adic,
+  $`I\cdot B`-adically separated and complete, and $`B / I\cdot B` is a finitely generated
+  $`A / I`-algebra, then $`B` is strictly topologically of finite type over $`A`. The presentation
+  sends the variables to lifts of generators of $`B / I\cdot B`, using the evaluation map of
+  Wedhorn's Proposition 5.50 ({name}`TauCeti.Huber.weightedEvalHomCompletion`).
+* {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isAdic` and
+  {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.finiteType_quotient`: conversely, an
+  algebra strictly topologically of finite type is $`I\cdot B`-adic, and its reduction is a finitely
+  generated $`A / I`-algebra.
+* {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isNoetherianRing` and
+  {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.isAdicComplete`: if moreover $`A` is
+  noetherian, such an algebra is noetherian and $`I\cdot B`-adically separated and complete.
+* {forward}`TauCeti.Huber.isStrictlyTopologicallyFiniteType_algebraMap_iff`: for noetherian $`A`,
+  being strictly topologically of finite type is equivalent to the conjunction of these four
   conditions (EGA I, Ch. 0, 7.5.5, (a) ⇔ (c)).
 
-Neither completeness of `A` nor continuity of the structure map `A → B` is assumed: the
-presenting algebra `A⟨X₁, …, Xₖ⟩` is a completion in any case, and a ring homomorphism into an
-`I·B`-adic ring is automatically continuous.
+Neither completeness of $`A` nor continuity of the structure map $`A \to B` is assumed: the
+presenting algebra $`A\langle X_1, \ldots, X_k\rangle` is a completion in any case, and a ring
+homomorphism into an $`I\cdot B`-adic ring is automatically continuous.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.5.5
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.5.5
   Proposition, (a) ⇔ (c).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.50: the
-  universal property of `A⟨X₁, …, Xₖ⟩`, used through `TauCeti.Huber.weightedEvalHomCompletion` to
-  build the presentation in `TauCeti.Huber.isStrictlyTopologicallyFiniteType_of_isAdic`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.50: the
+  universal property of $`A\langle X_1, \ldots, X_k\rangle`, used through
+  {name}`TauCeti.Huber.weightedEvalHomCompletion` to build the presentation in
+  {forward}`TauCeti.Huber.isStrictlyTopologicallyFiniteType_of_isAdic`.
 -/
 
 public section
@@ -87,8 +93,8 @@ section Precompleteness
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
   {I : Ideal A} {B : Type*} [CommRing B] [Algebra A B]
 
-/-- Every quotient `B` of `A⟨X₁, …, Xₙ⟩` over an `I`-adic ring `A` (with `I` finitely generated)
-is `I·B`-adically precomplete. -/
+/-- Every quotient {lean}`B` of $`A\langle X_1, \ldots, X_n\rangle` over an {lean}`I`-adic ring
+{lean}`A` (with {lean}`I` finitely generated) is $`I\cdot B`-adically precomplete. -/
 theorem isPrecomplete_of_surjective (hI : IsAdic I) (hfg : I.FG) {n : ℕ}
     {π : restrictedMvPowerSeriesCompletion n A →ₐ[A] B} (hπ : Function.Surjective π) :
     IsPrecomplete (I.map (algebraMap A B)) B := by
@@ -98,8 +104,9 @@ theorem isPrecomplete_of_surjective (hI : IsAdic I) (hfg : I.FG) {n : ℕ}
   have : IsPrecomplete I B := IsPrecomplete.of_surjective I π.toLinearMap hπ
   exact IsPrecomplete.map_algebraMap_iff.mpr inferInstance
 
-/-- Every finite module `E` over a quotient `B` of `A⟨X₁, …, Xₙ⟩` over an `I`-adic ring `A`
-(with `I` finitely generated) is `I·B`-adically precomplete. -/
+/-- Every finite module {lean}`E` over a quotient {lean}`B` of $`A\langle X_1, \ldots, X_n\rangle`
+over an {lean}`I`-adic ring {lean}`A` (with {lean}`I` finitely generated) is $`I\cdot B`-adically
+precomplete. -/
 theorem isPrecomplete_module_of_surjective (hI : IsAdic I) (hfg : I.FG) {E : Type*}
     [AddCommGroup E] [Module B E] [Module.Finite B E] {n : ℕ}
     {π : restrictedMvPowerSeriesCompletion n A →ₐ[A] B} (hπ : Function.Surjective π) :
@@ -107,10 +114,11 @@ theorem isPrecomplete_module_of_surjective (hI : IsAdic I) (hfg : I.FG) {E : Typ
   have := isPrecomplete_of_surjective hI hfg hπ
   exact IsPrecomplete.of_finite (I.map (algebraMap A B)) E
 
-/-- In an `I·B`-adically separated module `E` over a quotient `B` of `A⟨X₁, …, Xₙ⟩` over an
-`I`-adic ring `A` (with `I` finitely generated) — for instance a finite free module over a
-separated `B`, via `IsHausdorff.of_free` — every finitely generated submodule `M` is
-`I·B`-adically separated and complete. -/
+/-- In an $`I\cdot B`-adically separated module {lean}`E` over a quotient {lean}`B` of
+$`A\langle X_1, \ldots, X_n\rangle` over an {lean}`I`-adic ring {lean}`A` (with {lean}`I` finitely
+generated) — for instance a finite free module over a separated {lean}`B`, via
+{name}`IsHausdorff.of_free` — every finitely generated submodule {lean}`M` is $`I\cdot B`-adically
+separated and complete. -/
 theorem isAdicComplete_submodule_of_fg_of_surjective (hI : IsAdic I) (hfg : I.FG) {E : Type*}
     [AddCommGroup E] [Module B E] [IsHausdorff (I.map (algebraMap A B)) E] {n : ℕ}
     {π : restrictedMvPowerSeriesCompletion n A →ₐ[A] B} (hπ : Function.Surjective π)
@@ -128,7 +136,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] {I
   {B : Type*} [CommRing B] [TopologicalSpace B] [Algebra A B]
 
 omit [TopologicalSpace B] in
-/-- The ideal `I·A⟨X₁, …, Xₖ⟩` maps onto `I·B` along a presentation of `B`. -/
+/-- The ideal $`I\cdot A\langle X_1, \ldots, X_k\rangle` maps onto $`I\cdot B` along a presentation
+of {lean}`B`. -/
 private theorem map_map_algebraMap_eq {k : ℕ} {π : restrictedMvPowerSeriesCompletion k A →+* B}
     (hcomm : π.comp (algebraMap A (restrictedMvPowerSeriesCompletion k A)) = algebraMap A B) :
     (I.map (algebraMap A (restrictedMvPowerSeriesCompletion k A))).map π =
@@ -139,9 +148,9 @@ private theorem map_map_algebraMap_eq {k : ℕ} {π : restrictedMvPowerSeriesCom
 
 section Presentation
 
-/-- **An algebra strictly topologically of finite type is adic for the extended ideal.** If `B`
-is an open quotient of `A⟨X₁, …, Xₖ⟩` over an `I`-adic ring `A`, with `I` finitely generated,
-then the topology of `B` is the `I·B`-adic one. -/
+/-- *An algebra strictly topologically of finite type is adic for the extended ideal.* If {lean}`B`
+is an open quotient of $`A\langle X_1, \ldots, X_k\rangle` over an {lean}`I`-adic ring {lean}`A`,
+with {lean}`I` finitely generated, then the topology of {lean}`B` is the $`I\cdot B`-adic one. -/
 theorem IsStrictlyTopologicallyFiniteType.isAdic
     (h : IsStrictlyTopologicallyFiniteType (algebraMap A B)) (hI : IsAdic I) (hfg : I.FG) :
     IsAdic (I.map (algebraMap A B)) := by
@@ -150,8 +159,8 @@ theorem IsStrictlyTopologicallyFiniteType.isAdic
   exact (isAdic_map_algebraMap_restrictedMvPowerSeriesCompletion k hI hfg).map_of_isOpenQuotientMap
     π hπ
 
-/-- **An algebra strictly topologically of finite type over a noetherian `I`-adic ring is
-noetherian.** -/
+/-- *An algebra strictly topologically of finite type over a noetherian {lean}`I`-adic ring is
+noetherian.* -/
 theorem IsStrictlyTopologicallyFiniteType.isNoetherianRing [IsNoetherianRing A]
     (h : IsStrictlyTopologicallyFiniteType (algebraMap A B)) (hI : IsAdic I) :
     IsNoetherianRing B := by
@@ -159,8 +168,8 @@ theorem IsStrictlyTopologicallyFiniteType.isNoetherianRing [IsNoetherianRing A]
   have := isNoetherianRing_restrictedMvPowerSeriesCompletion_of_isAdic k hI
   exact isNoetherianRing_of_surjective _ _ π hπ.surjective
 
-/-- **An algebra strictly topologically of finite type over a noetherian `I`-adic ring is
-`I·B`-adically separated and complete.** The ring `A` itself need not be complete. -/
+/-- *An algebra strictly topologically of finite type over a noetherian {lean}`I`-adic ring is
+$`I\cdot B`-adically separated and complete.* The ring {lean}`A` itself need not be complete. -/
 theorem IsStrictlyTopologicallyFiniteType.isAdicComplete [IsNoetherianRing A]
     (h : IsStrictlyTopologicallyFiniteType (algebraMap A B)) (hI : IsAdic I) :
     IsAdicComplete (I.map (algebraMap A B)) B := by
@@ -178,9 +187,9 @@ theorem IsStrictlyTopologicallyFiniteType.isAdicComplete [IsNoetherianRing A]
   rw [← hmap]
   exact (IsAdicComplete.map_algebraMap_iff J B).mpr inferInstance
 
-/-- **The reduction of an algebra strictly topologically of finite type is of finite type.** If
-`B` is strictly topologically of finite type over an `I`-adic ring `A`, with `I` finitely
-generated, then `B ⧸ I·B` is a finitely generated `A ⧸ I`-algebra. -/
+/-- *The reduction of an algebra strictly topologically of finite type is of finite type.* If
+{lean}`B` is strictly topologically of finite type over an {lean}`I`-adic ring {lean}`A`, with
+{lean}`I` finitely generated, then $`B / I\cdot B` is a finitely generated $`A / I`-algebra. -/
 theorem IsStrictlyTopologicallyFiniteType.finiteType_quotient
     (h : IsStrictlyTopologicallyFiniteType (algebraMap A B)) (hI : IsAdic I) (hfg : I.FG) :
     Algebra.FiniteType (A ⧸ I) (B ⧸ I.map (algebraMap A B)) := by
@@ -222,11 +231,12 @@ end Presentation
 
 section Lift
 
-/-- **An adically complete algebra with a finite type reduction is strictly topologically of
-finite type** (EGA I, Ch. 0, 7.5.5, (a) ⇒ (c)). Let `A` be `I`-adic with `I` finitely generated,
-and let `B` be an `A`-algebra that is `I·B`-adic, `I·B`-adically separated and complete, and whose
-reduction `B ⧸ I·B` is a finitely generated `A ⧸ I`-algebra. Then `B` is an open quotient of some
-`A⟨X₁, …, Xₖ⟩` over `A`. Neither `A` nor the structure map is assumed complete or continuous. -/
+/-- *An adically complete algebra with a finite type reduction is strictly topologically of finite
+type* (EGA I, Ch. 0, 7.5.5, (a) ⇒ (c)). Let {lean}`A` be {lean}`I`-adic with {lean}`I` finitely
+generated, and let {lean}`B` be an {lean}`A`-algebra that is $`I\cdot B`-adic, $`I\cdot B`-adically
+separated and complete, and whose reduction $`B / I\cdot B` is a finitely generated
+$`A / I`-algebra. Then {lean}`B` is an open quotient of some $`A\langle X_1, \ldots, X_k\rangle`
+over {lean}`A`. Neither {lean}`A` nor the structure map is assumed complete or continuous. -/
 theorem isStrictlyTopologicallyFiniteType_of_isAdic (hI : IsAdic I) (hfg : I.FG)
     (hB : IsAdic (I.map (algebraMap A B))) [hc : IsAdicComplete (I.map (algebraMap A B)) B]
     [Algebra.FiniteType (A ⧸ I) (B ⧸ I.map (algebraMap A B))] :
@@ -283,10 +293,11 @@ theorem isStrictlyTopologicallyFiniteType_of_isAdic (hI : IsAdic I) (hfg : I.FG)
 
 end Lift
 
-/-- **EGA I, Ch. 0, 7.5.5, (a) ⇔ (c).** Over a noetherian ring `A` with the `I`-adic topology, a
-topological `A`-algebra `B` is strictly topologically of finite type exactly when `B` is
-noetherian, `I·B`-adic, `I·B`-adically separated and complete, and `B ⧸ I·B` is a finitely
-generated `A ⧸ I`-algebra. Noetherianity of `B` follows from the other three conditions. -/
+/-- *EGA I, Ch. 0, 7.5.5, (a) ⇔ (c).* Over a noetherian ring {lean}`A` with the {lean}`I`-adic
+topology, a topological {lean}`A`-algebra {lean}`B` is strictly topologically of finite type exactly
+when {lean}`B` is noetherian, $`I\cdot B`-adic, $`I\cdot B`-adically separated and complete, and
+$`B / I\cdot B` is a finitely generated $`A / I`-algebra. Noetherianity of {lean}`B` follows from
+the other three conditions. -/
 theorem isStrictlyTopologicallyFiniteType_algebraMap_iff [IsNoetherianRing A]
     (hI : IsAdic I) :
     IsStrictlyTopologicallyFiniteType (algebraMap A B) ↔

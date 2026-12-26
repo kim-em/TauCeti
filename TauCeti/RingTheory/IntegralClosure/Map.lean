@@ -8,32 +8,37 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import TauCeti.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of integral closures
 
-An `R`-algebra map `f : A → B` restricts to a map `f.mapIntegralClosure` between the integral
-closures of `R` in `A` and in `B`, and more generally to `TauCeti.IsIntegralClosure.map S T f`
-between any abstract integral closures `S` of `R` in `A` and `T` of `R` in `B`. This file records
-that these restrictions are functorial and preserve injectivity, and that primes of an integral
-closure of `R` in `A` are contractions of primes of an integral closure of `R` in `B` when `f` is
-injective: the integral closure in `B` is integral over `R`, so lying over applies along the
-restricted map.
+An $`R`-algebra map $`f : A \to B` restricts to a map {name}`AlgHom.mapIntegralClosure` of $`f`
+between the integral closures of $`R` in $`A` and in $`B`, and more generally to
+{forward}`TauCeti.IsIntegralClosure.map` of $`S`, $`T` and $`f` between any abstract integral
+closures $`S` of $`R` in $`A` and $`T` of $`R` in $`B`. This file records that these restrictions
+are functorial and preserve injectivity, and that primes of an integral closure of $`R` in $`A` are
+contractions of primes of an integral closure of $`R` in $`B` when $`f` is injective: the integral
+closure in $`B` is integral over $`R`, so lying over applies along the restricted map.
 
 ## Main definitions and results
 
-* `AlgHom.mapIntegralClosure_comp`: the restriction to `integralClosure` is functorial.
-* `AlgHom.mapIntegralClosure_injective`: it preserves injectivity.
-* `TauCeti.IsIntegralClosure.map`: the restriction `S →ₐ[R] T` of `f : A →ₐ[R] B` between abstract
-  integral closures `S` of `R` in `A` and `T` of `R` in `B`, with
-  `TauCeti.IsIntegralClosure.algebraMap_map`, `TauCeti.IsIntegralClosure.map_id`,
-  `TauCeti.IsIntegralClosure.map_comp`, and `TauCeti.IsIntegralClosure.map_injective`.
-* `Ideal.exists_isPrime_comap_mapIntegralClosure_eq`,
-  `Ideal.exists_isPrime_comap_isIntegralClosure_map_eq`: a prime of an integral closure of `R` in
-  `A` is the contraction of a prime of an integral closure of `R` in `B` along the restriction of
-  an injective `f : A →ₐ[R] B`.
-* `TauCeti.isLocalRing_integralClosure_of_injective`: if the integral closure in `B` is local and
-  `f` is injective, then the integral closure in `A` is local.
+* {forward}`AlgHom.mapIntegralClosure_comp`: the restriction to {name}`integralClosure` is
+  functorial.
+* {forward}`AlgHom.mapIntegralClosure_injective`: it preserves injectivity.
+* {forward}`TauCeti.IsIntegralClosure.map`: the restriction (an $`R`-algebra map from $`S` to $`T`)
+  of an $`R`-algebra map $`f` from $`A` to $`B` between abstract integral closures $`S` of $`R` in
+  $`A` and $`T` of $`R` in $`B`, with {forward}`TauCeti.IsIntegralClosure.algebraMap_map`,
+  {forward}`TauCeti.IsIntegralClosure.map_id`, {forward}`TauCeti.IsIntegralClosure.map_comp`, and
+  {forward}`TauCeti.IsIntegralClosure.map_injective`.
+* {forward}`Ideal.exists_isPrime_comap_mapIntegralClosure_eq`,
+  {forward}`Ideal.exists_isPrime_comap_isIntegralClosure_map_eq`: a prime of an integral closure of
+  $`R` in $`A` is the contraction of a prime of an integral closure of $`R` in $`B` along the
+  restriction of an injective an $`R`-algebra map $`f` from $`A` to $`B`.
+* {forward}`TauCeti.isLocalRing_integralClosure_of_injective`: if the integral closure in $`B` is
+  local and $`f` is injective, then the integral closure in $`A` is local.
 -/
 
 public section
@@ -57,9 +62,9 @@ theorem mapIntegralClosure_injective {f : A →ₐ[R] B} (hf : Function.Injectiv
 
 end AlgHom
 
-/-- Lying over for integral closures: along an injective `R`-algebra map `f : A → B`, every prime
-of the integral closure of `R` in `A` is the contraction of a prime of the integral closure of `R`
-in `B`. -/
+/-- Lying over for integral closures: along an injective {lean}`R`-algebra map $`f : A \to B`, every
+prime of the integral closure of {lean}`R` in {lean}`A` is the contraction of a prime of the
+integral closure of {lean}`R` in {lean}`B`. -/
 theorem Ideal.exists_isPrime_comap_mapIntegralClosure_eq (P : Ideal (integralClosure R A))
     [P.IsPrime] {f : A →ₐ[R] B} (hf : Function.Injective f) :
     ∃ Q : Ideal (integralClosure R B), Q.IsPrime ∧ Q.comap f.mapIntegralClosure = P := by
@@ -75,16 +80,17 @@ theorem Ideal.exists_isPrime_comap_mapIntegralClosure_eq (P : Ideal (integralClo
 
 namespace TauCeti
 
-/-- An `R`-algebra homomorphism `f : A →ₐ[R] B` restricts to an `R`-algebra homomorphism
-`S →ₐ[R] T` between any integral closures `S` of `R` in `A` and `T` of `R` in `B`. -/
+/-- An {lean}`R`-algebra homomorphism {lean}`f : A →ₐ[R] B` restricts to an {lean}`R`-algebra
+homomorphism {lean}`S →ₐ[R] T` between any integral closures {lean}`S` of {lean}`R` in {lean}`A` and
+{lean}`T` of {lean}`R` in {lean}`B`. -/
 noncomputable def IsIntegralClosure.map (S T : Type*) [CommRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] [IsIntegralClosure S R A] [CommRing T] [Algebra R T] [Algebra T B]
     [IsScalarTower R T B] [IsIntegralClosure T R B] (f : A →ₐ[R] B) : S →ₐ[R] T :=
   (IsIntegralClosure.equiv R (integralClosure R B) B T).toAlgHom.comp
     (f.mapIntegralClosure.comp (IsIntegralClosure.equiv R S A (integralClosure R A)).toAlgHom)
 
-/-- Applying `TauCeti.IsIntegralClosure.map S T f` commutes with the ambient algebra maps into `A`
-and `B`. -/
+/-- Applying {lean}`TauCeti.IsIntegralClosure.map S T f` commutes with the ambient algebra maps into
+{lean}`A` and {lean}`B`. -/
 @[simp]
 theorem IsIntegralClosure.algebraMap_map (S T : Type*) [CommRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] [IsIntegralClosure S R A] [CommRing T] [Algebra R T] [Algebra T B]
@@ -94,8 +100,8 @@ theorem IsIntegralClosure.algebraMap_map (S T : Type*) [CommRing S] [Algebra R S
     IsIntegralClosure.algebraMap_equiv]
   exact congrArg f (IsIntegralClosure.algebraMap_equiv R S A (integralClosure R A) x)
 
-/-- Restricting the identity `R`-algebra homomorphism on `A` to an integral closure `S` gives the
-identity on `S`. -/
+/-- Restricting the identity {lean}`R`-algebra homomorphism on {lean}`A` to an integral closure
+{lean}`S` gives the identity on {lean}`S`. -/
 @[simp]
 theorem IsIntegralClosure.map_id (S : Type*) [CommRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] [IsIntegralClosure S R A] :
@@ -103,8 +109,8 @@ theorem IsIntegralClosure.map_id (S : Type*) [CommRing S] [Algebra R S] [Algebra
   ext x
   exact IsIntegralClosure.algebraMap_injective S R A (by simp)
 
-/-- Restricting a composite `R`-algebra homomorphism between abstract integral closures gives the
-composite of the restricted homomorphisms. -/
+/-- Restricting a composite {lean}`R`-algebra homomorphism between abstract integral closures gives
+the composite of the restricted homomorphisms. -/
 theorem IsIntegralClosure.map_comp (S T U : Type*) [CommRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] [IsIntegralClosure S R A] [CommRing T] [Algebra R T] [Algebra T B]
     [IsScalarTower R T B] [IsIntegralClosure T R B] [CommRing U] [Algebra R U] [Algebra U C]
@@ -114,8 +120,8 @@ theorem IsIntegralClosure.map_comp (S T U : Type*) [CommRing S] [Algebra R S] [A
   ext x
   exact IsIntegralClosure.algebraMap_injective U R C (by simp)
 
-/-- Restricting an injective `R`-algebra homomorphism between abstract integral closures preserves
-injectivity. -/
+/-- Restricting an injective {lean}`R`-algebra homomorphism between abstract integral closures
+preserves injectivity. -/
 theorem IsIntegralClosure.map_injective (S T : Type*) [CommRing S] [Algebra R S] [Algebra S A]
     [IsScalarTower R S A] [IsIntegralClosure S R A] [CommRing T] [Algebra R T] [Algebra T B]
     [IsScalarTower R T B] [IsIntegralClosure T R B] {f : A →ₐ[R] B}
@@ -123,8 +129,8 @@ theorem IsIntegralClosure.map_injective (S T : Type*) [CommRing S] [Algebra R S]
   IsIntegralClosure.algebraMap_injective S R A <| hf <| by
     simpa only [IsIntegralClosure.algebraMap_map] using congrArg (algebraMap T B) h
 
-/-- Along an injective `f : A →ₐ[R] B`, if `integralClosure R B` is local, so is
-`integralClosure R A`. -/
+/-- Along an injective {lean}`f : A →ₐ[R] B`, if {lean}`integralClosure R B` is local, so is
+{lean}`integralClosure R A`. -/
 theorem isLocalRing_integralClosure_of_injective [IsLocalRing (integralClosure R B)]
     {f : A →ₐ[R] B} (hf : Function.Injective f) : IsLocalRing (integralClosure R A) :=
   have : IsLocalHom f.mapIntegralClosure.toRingHom :=
@@ -136,9 +142,10 @@ theorem isLocalRing_integralClosure_of_injective [IsLocalRing (integralClosure R
 
 end TauCeti
 
-/-- Lying over between abstract integral closures: along an injective `R`-algebra map `f : A → B`,
-every prime of an integral closure `S` of `R` in `A` is the contraction along
-`TauCeti.IsIntegralClosure.map S T f` of a prime of an integral closure `T` of `R` in `B`. -/
+/-- Lying over between abstract integral closures: along an injective {lean}`R`-algebra map
+$`f : A \to B`, every prime of an integral closure {lean}`S` of {lean}`R` in {lean}`A` is the
+contraction along {lean}`TauCeti.IsIntegralClosure.map S T f` of a prime of an integral closure
+{lean}`T` of {lean}`R` in {lean}`B`. -/
 theorem Ideal.exists_isPrime_comap_isIntegralClosure_map_eq
     {S : Type*} [CommRing S] [Algebra R S] [Algebra S A] [IsScalarTower R S A]
     [IsIntegralClosure S R A] (P : Ideal S) [P.IsPrime] (T : Type*) [CommRing T] [Algebra R T]

@@ -10,23 +10,26 @@ public import Mathlib.Topology.Homeomorph.Defs
 
 import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Transitivity of completed base change
 
-For adic structure maps and a compatible tower `A → C → D`, successive completed base
-change from `A` to `C` and then to `D` agrees with completed base change directly to `D`.
+For adic structure maps and a compatible tower $`A \to C \to D`, successive completed base
+change from $`A` to $`C` and then to $`D` agrees with completed base change directly to $`D`.
 The comparison is a homeomorphic ring equivalence, preserves the coprojections, and
-identifies the completed tensor plus rings when `C → D` preserves the chosen rings of
+identifies the completed tensor plus rings when $`C \to D` preserves the chosen rings of
 integral elements. The rings need not be complete, uniform or sheafy.
 
-`CompletedTensor.rightAlgebra` equips `B ⊗̂_A C` with its `C`-algebra structure. It is not a
-global instance, to avoid conflicting with the existing base algebra structure.
+{name (full := TauCeti.Huber.CompletedTensor.rightAlgebra)}`CompletedTensor.rightAlgebra` equips
+$`B \hat{\otimes}_A C` with its $`C`-algebra structure. It is not a global instance, to avoid
+conflicting with the existing base algebra structure.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §1.2,
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §1.2,
   proof of Proposition 1.2.2(1) (the completed cocartesian construction).
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the universal property).
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the universal property).
 -/
 
 public section
@@ -120,8 +123,9 @@ private theorem baseChangeHom_comp_baseChangeInv :
 
 end Construction
 
-/-- Transitivity of completed base change: `(B ⊗̂_A C) ⊗̂_C D ≃ B ⊗̂_A D`.
-The intermediate `C`-algebra structure is `CompletedTensor.rightAlgebra`. -/
+/-- Transitivity of completed base change:
+$`(B \hat{\otimes}_A C) \hat{\otimes}_C D \simeq B \hat{\otimes}_A D`. The intermediate
+{lean}`C`-algebra structure is {name}`CompletedTensor.rightAlgebra`. -/
 noncomputable def cancelBaseChange :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -151,7 +155,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   (cancelBaseChange A B C D).toEquiv.isHomeomorph_iff.mpr
     ⟨continuous_cancelBaseChange A B C D, continuous_cancelBaseChange_symm A B C D⟩
 
-/-- Cancellation preserves the coprojection from `B`. -/
+/-- Cancellation preserves the coprojection from {lean}`B`. -/
 @[simp] theorem cancelBaseChange_inl_inl (b : B) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -161,7 +165,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   intro hAD
   simp [cancelBaseChange, baseChangeHom, baseChangeLeft]
 
-/-- Cancellation carries the intermediate scalar to its image in `D`. -/
+/-- Cancellation carries the intermediate scalar to its image in {lean}`D`. -/
 @[simp] theorem cancelBaseChange_inl_inr (c : C) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -171,7 +175,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   intro hAD
   simp [cancelBaseChange, baseChangeHom, baseChangeLeft]
 
-/-- Cancellation preserves the coprojection from `D`. -/
+/-- Cancellation preserves the coprojection from {lean}`D`. -/
 @[simp] theorem cancelBaseChange_inr (d : D) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -180,7 +184,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   intro hAD
   simp [cancelBaseChange, baseChangeHom]
 
-/-- Inverse cancellation includes `B` through the two left coprojections. -/
+/-- Inverse cancellation includes {lean}`B` through the two left coprojections. -/
 @[simp] theorem cancelBaseChange_symm_inl (b : B) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -190,7 +194,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   intro hAD
   simp [cancelBaseChange, baseChangeInv]
 
-/-- Inverse cancellation preserves the coprojection from `D`. -/
+/-- Inverse cancellation preserves the coprojection from {lean}`D`. -/
 @[simp] theorem cancelBaseChange_symm_inr (d : D) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -199,7 +203,7 @@ theorem isHomeomorph_cancelBaseChange : IsHomeomorph (cancelBaseChange A B C D) 
   intro hAD
   simp [cancelBaseChange, baseChangeInv]
 
-/-- Cancellation sends `(b ⊗ c) ⊗ d` to `b ⊗ (g(c)d)`. -/
+/-- Cancellation sends $`(b \otimes c) \otimes d` to $`b \otimes (g(c)d)`. -/
 theorem cancelBaseChange_tmul (b : B) (c : C) (d : D) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -211,7 +215,7 @@ theorem cancelBaseChange_tmul (b : B) (c : C) (d : D) :
   intro hAD
   simp [mul_assoc]
 
-/-- Inverse cancellation sends `b ⊗ d` to `(b ⊗ 1) ⊗ d`. -/
+/-- Inverse cancellation sends $`b \otimes d` to $`(b \otimes 1) \otimes d`. -/
 theorem cancelBaseChange_symm_tmul (b : B) (d : D) :
     let _ : IsAdicHom (algebraMap A D) := by
       rw [IsScalarTower.algebraMap_eq A C D]
@@ -239,7 +243,7 @@ variable (A B C D : Type*) [CommRing A] [CommRing B] [CommRing C] [CommRing D]
 attribute [local instance] CompletedTensor.rightAlgebra CompletedTensor.isAdicHom_rightAlgebra
 
 /-- Transitivity of completed base change identifies the actual tensor plus rings, provided
-`C → D` preserves the chosen rings of integral elements. No maximality of the plus rings
+$`C \to D` preserves the chosen rings of integral elements. No maximality of the plus rings
 is required. -/
 theorem cancelBaseChange_plus (S : Pair B) (T : Pair C) (U : Pair D)
     (hCD : T.plus ≤ U.plus.comap (algebraMap C D)) :

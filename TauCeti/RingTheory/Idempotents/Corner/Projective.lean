@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Module.Projective.RestrictScalars
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
+set_option doc.verso true
+
 /-!
 # Projectivity over central idempotent corners
 
-For a central idempotent `e` of a semiring `R`, compression is a surjective homomorphism
-`R → eRe`. The regular module of `eRe`, restricted along compression, is an `R`-linear retract
-of `R`, and hence projective. Consequently a module over `eRe` is projective precisely
-when its restriction along compression is projective over `R`.
+For a central idempotent $`e` of a semiring $`R`, compression is a surjective homomorphism
+$`R \to eRe`. The regular module of $`eRe`, restricted along compression, is an $`R`-linear retract
+of $`R`, and hence projective. Consequently a module over $`eRe` is projective precisely
+when its restriction along compression is projective over $`R`.
 
 This comparison also applies to polynomial coefficient rings cut out by constant central
 idempotents. It allows projectivity of a summand supported on one central block to be

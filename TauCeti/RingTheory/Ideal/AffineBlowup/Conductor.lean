@@ -8,23 +8,26 @@ module
 public import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 public import TauCeti.RingTheory.Conductor
 import TauCeti.RingTheory.Ideal.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor of an affine blowup chart
 
-For a nonzerodivisor `a`, `Ideal.conductor_affineBlowup_le_colon` bounds the conductor of
-`A[I/a]` by `((a) : I)`. If `I² ⊆ (a)(I + (a))`, `Ideal.conductor_affineBlowup_eq_colon`
-proves equality using Mathlib's colon API and the single-denominator formula
-`Ideal.mem_affineBlowup_iff_exists_mul_eq`.
-The reverse inclusion needs no nonzerodivisor hypothesis
-(`Ideal.colon_le_conductor_affineBlowup`). The conductor is the maximal ideal in the nonprincipal
-nodal case by `Ideal.conductor_affineBlowup_eq_of_isMaximal`; without a nonzerodivisor hypothesis,
-a maximal ideal `I` with `I² ⊆ (a)(I + (a))` is the conductor as soon as `A → A[I/a]` is not
-surjective (`Ideal.conductor_affineBlowup_eq_of_isMaximal_of_not_surjective`). For a
-two-generated maximal ideal `𝔪 = (a, b)` of a local ring with `b² ∈ a𝔪`, the conductor of
-`A[𝔪/a]` is therefore `𝔪` as soon as the closed fibre of the chart has rank greater than one
-(`TauCeti.conductor_affineBlowup_eq_maximalIdeal`); this is the form in which the local
-structure of a node supplies its hypotheses.
+For a nonzerodivisor $`a`, {forward}`Ideal.conductor_affineBlowup_le_colon` bounds the conductor of
+$`A[I/a]` by $`((a) : I)`. If $`I^2 \subseteq (a)(I + (a))`,
+{forward}`Ideal.conductor_affineBlowup_eq_colon` proves equality using Mathlib's colon API and the
+single-denominator formula {name}`Ideal.mem_affineBlowup_iff_exists_mul_eq`. The reverse inclusion
+needs no nonzerodivisor hypothesis ({forward}`Ideal.colon_le_conductor_affineBlowup`). The conductor
+is the maximal ideal in the nonprincipal nodal case by
+{forward}`Ideal.conductor_affineBlowup_eq_of_isMaximal`; without a nonzerodivisor hypothesis, a
+maximal ideal $`I` with $`I^2 \subseteq (a)(I + (a))` is the conductor as soon as $`A \to A[I/a]` is
+not surjective ({forward}`Ideal.conductor_affineBlowup_eq_of_isMaximal_of_not_surjective`). For a
+two-generated maximal ideal $`\mathfrak{m} = (a, b)` of a local ring with $`b^2 \in a\mathfrak{m}`,
+the conductor of $`A[\mathfrak{m}/a]` is therefore $`\mathfrak{m}` as soon as the closed fibre of
+the chart has rank greater than one ({forward}`TauCeti.conductor_affineBlowup_eq_maximalIdeal`);
+this is the form in which the local structure of a node supplies its hypotheses.
 
 See the Stacks Project, Tags 052P (blowup algebras) and 0C46 (nodal curves).
 
@@ -44,8 +47,8 @@ namespace Ideal
 variable {A S : Type*} [CommRing A] [CommRing S] [Algebra A S]
   {I : Ideal A} {a : A} [IsLocalization.Away a S]
 
-/-- If `a` is a nonzerodivisor, the conductor of `A → A[I/a]` is contained in
-`((a) : I)`, since every `b/a` for `b ∈ I` lies in the chart. -/
+/-- If {lean}`a` is a nonzerodivisor, the conductor of $`A \to A[I/a]` is contained in
+$`((a) : I)`, since every $`b/a` for $`b \in I` lies in the chart. -/
 theorem conductor_affineBlowup_le_colon (ha₀ : a ∈ nonZeroDivisors A) :
     TauCeti.Algebra.conductor A (I.affineBlowup a S) ≤ (span {a}).colon (I : Set A) := by
   intro r hr
@@ -60,9 +63,9 @@ theorem conductor_affineBlowup_le_colon (ha₀ : a ∈ nonZeroDivisors A) :
   simpa only [smul_eq_mul, map_mul, Subtype.coe_mk] using
     IsLocalization.eq_mk'_iff_mul_eq.mp hcz
 
-/-- If `I² ⊆ (a)(I + (a))`, the colon ideal `((a) : I)` lies in the conductor of `A → A[I/a]`:
-every element of the chart is `b/a` for some `b ∈ I + (a)`. No nonzerodivisor hypothesis on `a`
-is needed. -/
+/-- If $`I^2 \subseteq (a)(I + (a))`, the colon ideal $`((a) : I)` lies in the conductor of
+$`A \to A[I/a]`: every element of the chart is $`b/a` for some $`b \in I + (a)`. No nonzerodivisor
+hypothesis on {lean}`a` is needed. -/
 theorem colon_le_conductor_affineBlowup (hI : I ^ 2 ≤ span {a} * (I ⊔ span {a})) :
     (span {a}).colon (I : Set A) ≤ TauCeti.Algebra.conductor A (I.affineBlowup a S) := by
   have hprod : (span {a}).colon (I : Set A) * (I ⊔ span {a}) ≤ span {a} := by
@@ -79,16 +82,16 @@ theorem colon_le_conductor_affineBlowup (hI : I ^ 2 ≤ span {a} * (I ⊔ span {
   simp only [Subalgebra.coe_mul, Subalgebra.coe_algebraMap]
   rw [hz', ← divBy_mul, ← hc, divBy_mul_cancel_right]
 
-/-- For a nonzerodivisor `a` with `I² ⊆ (a)(I + (a))`, the conductor of `A → A[I/a]`
-is the colon ideal `((a) : I)`. -/
+/-- For a nonzerodivisor {lean}`a` with $`I^2 \subseteq (a)(I + (a))`, the conductor of
+$`A \to A[I/a]` is the colon ideal $`((a) : I)`. -/
 theorem conductor_affineBlowup_eq_colon (ha₀ : a ∈ nonZeroDivisors A)
     (hI : I ^ 2 ≤ span {a} * (I ⊔ span {a})) :
     TauCeti.Algebra.conductor A (I.affineBlowup a S) = (span {a}).colon (I : Set A) :=
   le_antisymm (conductor_affineBlowup_le_colon ha₀) (colon_le_conductor_affineBlowup hI)
 
-/-- A maximal ideal `I` with `I² ⊆ (a)(I + (a))` not contained in `(a)` is the conductor of
-`A[I/a]` for a nonzerodivisor `a`. At a node, `I` is nonprincipal and `a ∈ I`,
-so `I` is not contained in `(a)` (Stacks, Tag 0C46). -/
+/-- A maximal ideal {lean}`I` with $`I^2 \subseteq (a)(I + (a))` not contained in $`(a)` is the
+conductor of $`A[I/a]` for a nonzerodivisor {lean}`a`. At a node, {lean}`I` is nonprincipal and
+$`a \in I`, so {lean}`I` is not contained in $`(a)` (Stacks, Tag 0C46). -/
 theorem conductor_affineBlowup_eq_of_isMaximal [I.IsMaximal] (ha₀ : a ∈ nonZeroDivisors A)
     (hI : I ^ 2 ≤ span {a} * (I ⊔ span {a})) (hle : ¬ I ≤ span {a}) :
     TauCeti.Algebra.conductor A (I.affineBlowup a S) = I := by
@@ -99,8 +102,8 @@ theorem conductor_affineBlowup_eq_of_isMaximal [I.IsMaximal] (ha₀ : a ∈ nonZ
   rw [← pow_two]
   exact hI.trans Ideal.mul_le_left
 
-/-- A maximal ideal `I` with `I² ⊆ (a)(I + (a))` is the conductor of `A → A[I/a]` as soon as
-this map is not surjective. No nonzerodivisor hypothesis on `a` is needed. -/
+/-- A maximal ideal {lean}`I` with $`I^2 \subseteq (a)(I + (a))` is the conductor of $`A \to A[I/a]`
+as soon as this map is not surjective. No nonzerodivisor hypothesis on {lean}`a` is needed. -/
 theorem conductor_affineBlowup_eq_of_isMaximal_of_not_surjective [I.IsMaximal]
     (hI : I ^ 2 ≤ span {a} * (I ⊔ span {a}))
     (hs : ¬ Function.Surjective (algebraMap A (I.affineBlowup a S))) :
@@ -116,9 +119,10 @@ namespace TauCeti
 
 open Ideal
 
-/-- **The conductor of the blowup chart of a node.** Let `𝔪 = (a, b)` be the maximal ideal of a
-local ring `R` with `b² ∈ a𝔪`. If the closed fibre `κ ⊗ R[𝔪/a]` of the chart has rank greater
-than one over the residue field `κ`, then the conductor of `R → R[𝔪/a]` is `𝔪`. -/
+/-- *The conductor of the blowup chart of a node.* Let $`\mathfrak{m} = (a, b)` be the maximal ideal
+of a local ring {lean}`R` with $`b^2 \in a\mathfrak{m}`. If the closed fibre
+$`\kappa \otimes R[\mathfrak{m}/a]` of the chart has rank greater than one over the residue field
+$`\kappa`, then the conductor of $`R \to R[\mathfrak{m}/a]` is $`\mathfrak{m}`. -/
 theorem conductor_affineBlowup_eq_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R]
     {a b : R} {T : Type*} [CommRing T] [Algebra R T] [IsLocalization.Away a T]
     (hI : span {a, b} = maximalIdeal R)

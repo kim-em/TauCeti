@@ -8,23 +8,28 @@ module
 public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated Cauchy products modulo powers of an ideal
 
-Let `I` be an ideal of a commutative ring and `a`, `b` sequences with `aₙ` and `bₙ` in `Iⁿ`. Then
-the Cauchy product `cₙ = Σ_(i + j = n) aᵢ bⱼ` satisfies
+Let $`I` be an ideal of a commutative ring and $`a`, $`b` sequences with $`a_n` and $`b_n` in
+$`I^n`. Then the Cauchy product $`c_n = \Sigma_{i + j = n} a_i b_j` satisfies
 
-`(Σ_(i < N) aᵢ) (Σ_(j < N) bⱼ) ≡ Σ_(n < N) cₙ  (mod I^N)`
+$`(\Sigma_{i < N}(a_i))(\Sigma_{j < N}(b_j)) \equiv \Sigma_{n < N}(c_n, \operatorname{mod}(I)^N)`
 
-(`Ideal.sum_range_mul_sum_range_sub_mem_pow`): the two sides differ by the products `aᵢ bⱼ` with
-`i, j < N ≤ i + j`, each of which lies in `I^(i + j) ⊆ I^N`. So, in an `I`-adically complete ring,
-the sum of a sequence with `aₙ ∈ Iⁿ` turns Cauchy products into products, one truncation at a
-time; the plethystic exponential `Ω[g + h] = Ω[g] Ω[h]` of the symmetric functions is an instance.
+({forward}`Ideal.sum_range_mul_sum_range_sub_mem_pow`): the two sides differ by the products
+$`a_i b_j` with $`i, j < N \le i + j`, each of which lies in $`I^{i + j} \subseteq I^N`. So, in an
+$`I`-adically complete ring, the sum of a sequence with $`a_n \in I^n` turns Cauchy products into
+products, one truncation at a time; the plethystic exponential
+$`\Omega[g + h] = \Omega[g] \Omega[h]` of the symmetric functions is an instance.
 
-The double sum is rearranged by `Finset.Nat.sum_range_sum_antidiagonal` and
-`Finset.Nat.sum_range_sum_range_eq_add`, which rest on Mathlib's `Finset.sum_range_diag_flip`, as
-does Mathlib's Cauchy product formula for series (`cauchy_product`).
+The double sum is rearranged by {name}`Finset.Nat.sum_range_sum_antidiagonal` and
+{name}`Finset.Nat.sum_range_sum_range_eq_add`, which rest on Mathlib's
+{name}`Finset.sum_range_diag_flip`, as does Mathlib's Cauchy product formula for series
+({name (scope := "Mathlib.Algebra.Order.CauSeq.BigOperators")}`cauchy_product`).
 -/
 
 public section
@@ -33,9 +38,9 @@ open Finset
 
 namespace Ideal
 
-/-- **Truncated Cauchy products modulo powers of an ideal**: if `aₙ` and `bₙ` lie in `Iⁿ` for every
-`n`, then `(Σ_(i < N) aᵢ) (Σ_(j < N) bⱼ)` and `Σ_(n < N) Σ_(i + j = n) aᵢ bⱼ` are congruent modulo
-`I^N`. -/
+/-- *Truncated Cauchy products modulo powers of an ideal*: if $`a_n` and $`b_n` lie in $`I^n` for
+every $`n`, then $`(\Sigma_{i < N} a_i) (\Sigma_{j < N} b_j)` and
+$`\Sigma_{n < N} \Sigma_{i + j = n} a_i b_j` are congruent modulo $`I^N`. -/
 theorem sum_range_mul_sum_range_sub_mem_pow {R : Type*} [CommRing R] {I : Ideal R} {a b : ℕ → R}
     (ha : ∀ n, a n ∈ I ^ n) (hb : ∀ n, b n ∈ I ^ n) (N : ℕ) :
     (∑ i ∈ range N, a i) * (∑ j ∈ range N, b j) -

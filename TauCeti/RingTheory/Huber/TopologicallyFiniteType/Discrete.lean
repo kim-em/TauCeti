@@ -8,31 +8,38 @@ module
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
 
 import TauCeti.Topology.Maps.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological finite type over a discrete ring
 
-Over a discrete nonarchimedean ring `A`, `Â⟨X₁, …, Xₖ⟩_T ≃+* A[X₁, …, Xₖ]`, so ring-level
+Over a discrete nonarchimedean ring $`A`,
+$`\hat{A}\langle X_1, \ldots, X_k\rangle_T \simeq_{+*} A[X_1, \ldots, X_k]`, so ring-level
 topological finite type collapses to algebraic finite type together with target discreteness:
-`IsTopologicallyFiniteType φ ↔ DiscreteTopology B ∧ φ.FiniteType`, and finite-type homomorphisms
-between discrete rings are strictly topologically of finite type.
+{lean}`∀ {A B : Type} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] [DiscreteTopology A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] (φ : A →+* B), TauCeti.Huber.IsTopologicallyFiniteType φ ↔ DiscreteTopology B ∧ φ.FiniteType`,
+and finite-type homomorphisms between discrete rings are strictly topologically of finite type.
 
-For the pair-level comparisons (`Pair.Hom.IsTopologicallyFiniteType` over a discrete base and
-`Pair.discrete`), see `TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Discrete`.
+For the pair-level comparisons
+({name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Basic")}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType`
+over a discrete base and
+{name (scope := "TauCeti.RingTheory.Huber.Pair")}`TauCeti.Huber.Pair.discrete`), see
+{module -checked}`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Discrete`.
 
 ## Main results
 
-* `TauCeti.Huber.IsTopologicallyFiniteType.discreteTopology`,
-  `TauCeti.Huber.IsTopologicallyFiniteType.finiteType`,
-  `TauCeti.Huber.IsStrictlyTopologicallyFiniteType.of_finiteType`,
-  `TauCeti.Huber.IsTopologicallyFiniteType.of_finiteType`,
-  `TauCeti.Huber.isTopologicallyFiniteType_iff_discreteTopology_and_finiteType`.
+* {forward}`TauCeti.Huber.IsTopologicallyFiniteType.discreteTopology`,
+  {forward}`TauCeti.Huber.IsTopologicallyFiniteType.finiteType`,
+  {forward}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType.of_finiteType`,
+  {forward}`TauCeti.Huber.IsTopologicallyFiniteType.of_finiteType`,
+  {forward}`TauCeti.Huber.isTopologicallyFiniteType_iff_discreteTopology_and_finiteType`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48,
   Proposition and Definition 6.29, Example 6.32(1), and Definition 8.42.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces* (1996), §1.2.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_ (1996), §1.2.
 -/
 
 public section
@@ -41,9 +48,9 @@ open UniformSpace
 
 namespace TauCeti.Huber
 
-/-- **Discrete topology ascends along homomorphisms topologically of finite type**: over a discrete
-ring `A`, every weighted restricted power-series ring `A⟨X⟩_T` and its completion are discrete, so
-any open quotient `B` is discrete as well. -/
+/-- *Discrete topology ascends along homomorphisms topologically of finite type*: over a discrete
+ring {lean}`A`, every weighted restricted power-series ring $`A\langle X\rangle_T` and its
+completion are discrete, so any open quotient {lean}`B` is discrete as well. -/
 theorem IsTopologicallyFiniteType.discreteTopology {A : Type*} [CommRing A] [TopologicalSpace A]
     [NonarchimedeanRing A] {B : Type*} [CommRing B] [TopologicalSpace B] {φ : A →+* B}
     [DiscreteTopology A] (hφ : IsTopologicallyFiniteType φ) : DiscreteTopology B := by
@@ -57,9 +64,10 @@ section Ring
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A] [DiscreteTopology A]
   {B : Type*} [CommRing B] [TopologicalSpace B] {φ : A →+* B}
 
-/-- Over a discrete nonarchimedean ring `A`, every ring homomorphism `φ : A →+* B` topologically of
-finite type is algebraically of finite type (`RingHom.FiniteType`), because `B` is a quotient of
-`Â⟨X₁, …, Xₖ⟩_T ≃+* A[X₁, …, Xₖ]`. -/
+/-- Over a discrete nonarchimedean ring {lean}`A`, every ring homomorphism {lean}`φ : A →+* B`
+topologically of finite type is algebraically of finite type ({name}`RingHom.FiniteType`), because
+{lean}`B` is a quotient of
+$`\hat{A}\langle X_1, \ldots, X_k\rangle_T \simeq_{+*} A[X_1, \ldots, X_k]`. -/
 theorem IsTopologicallyFiniteType.finiteType (hφ : IsTopologicallyFiniteType φ) :
     φ.FiniteType := by
   obtain ⟨k, T, _, hT, π, hπ, rfl⟩ := isTopologicallyFiniteType_iff.mp hφ
@@ -71,9 +79,11 @@ theorem IsTopologicallyFiniteType.finiteType (hφ : IsTopologicallyFiniteType φ
   exact (RingHom.finiteType_algebraMap.mpr inferInstance).comp_surjective
     (hπ.surjective.comp e.surjective)
 
-/-- Between discrete rings (`A` nonarchimedean), an algebraically finite-type homomorphism
-`φ : A →+* B` is strictly topologically of finite type: any polynomial presentation
-`A[X₁, …, Xₖ] ↠ B` transports along `A[X₁, …, Xₖ] ≃+* Â⟨X₁, …, Xₖ⟩` to an open quotient map. -/
+/-- Between discrete rings ({lean}`A` nonarchimedean), an algebraically finite-type homomorphism
+{lean}`φ : A →+* B` is strictly topologically of finite type: any polynomial presentation
+$`A[X_1, \ldots, X_k] \twoheadrightarrow B` transports along
+$`A[X_1, \ldots, X_k] \simeq_{+*} \hat{A}\langle X_1, \ldots, X_k\rangle` to an open quotient map.
+-/
 theorem IsStrictlyTopologicallyFiniteType.of_finiteType [DiscreteTopology B] (hφ : φ.FiniteType) :
     IsStrictlyTopologicallyFiniteType φ := by
   let _ : Algebra A B := φ.toAlgebra
@@ -84,16 +94,16 @@ theorem IsStrictlyTopologicallyFiniteType.of_finiteType [DiscreteTopology B] (h�
       isOpenQuotientMap_weightedCompletionQuotientHom _ isWeightFamily_one_weight ψ hψ,
       RingHom.ext (weightedCompletionQuotientHom_algebraMap _ isWeightFamily_one_weight ψ)⟩
 
-/-- Between discrete rings (`A` nonarchimedean), an algebraically finite-type homomorphism
-`φ : A →+* B` is topologically of finite type. -/
+/-- Between discrete rings ({lean}`A` nonarchimedean), an algebraically finite-type homomorphism
+{lean}`φ : A →+* B` is topologically of finite type. -/
 theorem IsTopologicallyFiniteType.of_finiteType [DiscreteTopology B] (hφ : φ.FiniteType) :
     IsTopologicallyFiniteType φ :=
   (IsStrictlyTopologicallyFiniteType.of_finiteType hφ).isTopologicallyFiniteType
 
-/-- **Characterization of topological finite type over a discrete base**: for a discrete
-nonarchimedean ring `A` and an arbitrary topological ring `B`, a ring homomorphism `φ : A →+* B`
-is topologically of finite type if and only if `B` is discrete and `φ` is algebraically of finite
-type. -/
+/-- *Characterization of topological finite type over a discrete base*: for a discrete
+nonarchimedean ring {lean}`A` and an arbitrary topological ring {lean}`B`, a ring homomorphism
+{lean}`φ : A →+* B` is topologically of finite type if and only if {lean}`B` is discrete and
+{lean}`φ` is algebraically of finite type. -/
 theorem isTopologicallyFiniteType_iff_discreteTopology_and_finiteType :
     IsTopologicallyFiniteType φ ↔ DiscreteTopology B ∧ φ.FiniteType :=
   ⟨fun h ↦ ⟨h.discreteTopology, h.finiteType⟩, fun ⟨_, h⟩ ↦ .of_finiteType h⟩

@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
+set_option doc.verso true
+
 /-!
 # Polynomials over an idempotent corner
 
-For any idempotent `e` of a semiring `A`, polynomials over `eAe` identify with the corner
-of `A[X]` at the constant idempotent `C e`. The comparison includes coefficients into `A`.
-The polynomial variable maps to `C e * X`.
-Neither centrality of `e` nor commutativity of `A` is required.
+For any idempotent $`e` of a semiring $`A`, polynomials over $`eAe` identify with the corner
+of $`A[X]` at the constant idempotent $`C(e)`. The comparison includes coefficients into $`A`.
+The polynomial variable maps to $`C(e) \cdot X`.
+Neither centrality of $`e` nor commutativity of $`A` is required.
 
 This comparison allows polynomial scalar calculations over a block algebra to be used in
 modules cut out by its idempotent. In particular, regularity in the polynomial ring over
@@ -32,8 +34,8 @@ open Polynomial
 variable {A : Type*} [Semiring A] {e : A} (he : IsIdempotentElem e)
 
 include he in
-/-- A polynomial belongs to the corner at `C e` exactly when every coefficient belongs to
-the corner at `e`. -/
+/-- A polynomial belongs to the corner at {lean}`C e` exactly when every coefficient belongs to
+the corner at {lean}`e`. -/
 theorem mem_corner_C_iff (p : A[X]) :
     p ∈ Subsemigroup.corner (C e) ↔
       ∀ n, p.coeff n ∈ Subsemigroup.corner e := by
@@ -74,8 +76,8 @@ private theorem polynomialVal_polynomialLift (p : (he.map C).Corner) :
   exact congrArg Subtype.val
     (he.compress_val ⟨_, (he.mem_corner_C_iff p.val).mp p.property n⟩)
 
-/-- Including the coefficients identifies polynomials over `eAe` with the corner of `A[X]`
-at `C e`. This is an isomorphism of unital semirings: the target's unit is `C e`. -/
+/-- Including the coefficients identifies polynomials over $`eAe` with the corner of $`A[X]`
+at {lean}`C e`. This is an isomorphism of unital semirings: the target's unit is {lean}`C e`. -/
 def polynomialCornerRingEquiv : he.Corner[X] ≃+* (he.map C).Corner where
   toFun p := (⟨he.polynomialVal p, he.polynomialVal_mem p⟩ : (he.map C).Corner)
   invFun := he.polynomialLift
@@ -124,7 +126,7 @@ theorem val_polynomialCornerRingEquiv_X :
   split_ifs <;> simp
 
 /-- For a central idempotent, mapping coefficients by compression and then including them
-into `A[X]` is multiplication by `C e`. This identifies compressed polynomial scalars with
+into $`A[X]` is multiplication by {lean}`C e`. This identifies compressed polynomial scalars with
 their action on the corresponding block. -/
 @[simp]
 theorem val_polynomialCornerRingEquiv_map_compress

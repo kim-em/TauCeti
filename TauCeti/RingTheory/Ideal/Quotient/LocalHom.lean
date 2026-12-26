@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Jacobson.Ideal
 import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 
+set_option doc.verso true
+
 /-!
 # When reduction between ideal quotients reflects units
 
@@ -20,7 +22,7 @@ criterion, it also applies to the residue map of a local domain with nonzero max
 
 public section
 
-/-- The preimage of the Jacobson radical of `R ⧸ J` is the Jacobson radical of `J`. -/
+/-- The preimage of the Jacobson radical of $`R / J` is the Jacobson radical of {lean}`J`. -/
 theorem Ideal.comap_ringJacobson_quotient_mk {R : Type*} [Ring R] (J : Ideal R) [J.IsTwoSided] :
     (Ring.jacobson (R ⧸ J)).comap (Quotient.mk J) = J.jacobson := by
   rw [← Ideal.jacobson_bot, Ideal.comap_jacobson_of_surjective Quotient.mk_surjective,
@@ -28,8 +30,8 @@ theorem Ideal.comap_ringJacobson_quotient_mk {R : Type*} [Ring R] (J : Ideal R) 
 
 namespace Ideal.Quotient
 
-/-- Reduction from `R/J` to `R/I` reflects units exactly when `I` is contained in the
-Jacobson radical of `J`. -/
+/-- Reduction from $`R/J` to $`R/I` reflects units exactly when {lean}`I` is contained in the
+Jacobson radical of {lean}`J`. -/
 theorem isLocalHom_factor_iff {R : Type*} [CommRing R] {I J : Ideal R} (h : J ≤ I) :
     IsLocalHom (factor h) ↔ I ≤ J.jacobson := by
   rw [RingHom.isLocalHom_iff_ker_le_jacobson (factor_surjective h), factor_ker,

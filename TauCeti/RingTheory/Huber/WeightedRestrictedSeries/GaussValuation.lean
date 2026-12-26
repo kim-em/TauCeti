@@ -12,61 +12,69 @@ import Mathlib.Data.Finsupp.Lex
 import Mathlib.RingTheory.Valuation.Integral
 import TauCeti.RingTheory.Huber.Continuous.ValuativeCriterion
 import TauCeti.RingTheory.Valuation.LtAddSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit-radius Gauss valuation on restricted multivariate power series
 
-Let `v : Valuation A Γ₀` be a continuous valuation on a commutative nonarchimedean ring `A` taking
-values in a linearly ordered commutative group with zero `Γ₀`. For a restricted power series
-`f = ∑_ν a_ν X^ν` in the trivial-weight subring `A⟨X₁, …, Xₖ⟩`, only finitely many coefficients
-can exceed any nonzero value attained by `v`, because `{a : A | v a < v b}` is an open additive
-subgroup of `A` whenever `v b ≠ 0`. Consequently the set of coefficient values `{v(a_ν) | ν}` has a
-greatest element in `Γ₀`, attained at some multi-index whenever `f` is not in the kernel of all
-coefficient valuations, without any completeness hypothesis on `Γ₀`.
+Let $`v : \operatorname{Valuation}(A, \Gamma_0)` be a continuous valuation on a commutative
+nonarchimedean ring $`A` taking values in a linearly ordered commutative group with zero
+$`\Gamma_0`. For a restricted power series $`f = \sum_{\nu} a_{\nu} X^{\nu}` in the trivial-weight
+subring $`A\langle X_1, \ldots, X_k\rangle`, only finitely many coefficients can exceed any nonzero
+value attained by $`v`, because $`\{a \in A \mid v(a) < v(b)\}` is an open additive subgroup of $`A`
+whenever $`v b \ne 0`. Consequently the set of coefficient values $`\{v(a_{\nu}) \mid \nu\}` has a
+greatest element in $`\Gamma_0`, attained at some multi-index whenever $`f` is not in the kernel of
+all coefficient valuations, without any completeness hypothesis on $`\Gamma_0`.
 
-Taking this maximum defines the *unit-radius Gauss valuation* `W` on `A⟨X₁, …, Xₖ⟩`.
-Multiplicativity follows by choosing the lexicographically least multi-indices at which `f` and `g`
-attain their maximal coefficient valuations (`Lex (Fin k →₀ ℕ)`): at their sum `ν₀ + μ₀`, every
-other summand in the Cauchy product has strictly smaller valuation, so the ultrametric equality
-`W(f g) = W(f) W(g)` holds. Because `W(g)` is itself an attained value of `v`, the strict sublevel
-set `{f | W f < W g}` for `W g ≠ 0` coincides with the open subgroup neighbourhood
-`{a | v a < W g}⟨X⟩`, making `W` continuous.
+Taking this maximum defines the _unit-radius Gauss valuation_ $`W` on
+$`A\langle X_1, \ldots, X_k\rangle`. Multiplicativity follows by choosing the lexicographically
+least multi-indices at which $`f` and $`g` attain their maximal coefficient valuations
+({forward_lean}`Lex (Fin k →₀ ℕ)`): at their sum $`\nu_0 + \mu_0`, every other summand in the Cauchy
+product has strictly smaller valuation, so the ultrametric equality $`W(f g) = W(f) W(g)` holds.
+Because $`W(g)` is itself an attained value of $`v`, the strict sublevel set
+$`\{f \mid W(f) < W(g)\}` for $`W g \ne 0` coincides with the open subgroup neighbourhood
+$`\{a \mid v(a) < W(g)\}\langle X\rangle`, making $`W` continuous.
 
 As an application via Wedhorn's valuative criterion for integrality by continuous valuations
-(`TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one`), for any open integrally closed
-subring `R` of a Huber ring `A`, the coefficientwise subring `R⟨X₁, …, Xₖ⟩` is already integrally
-closed in `A⟨X₁, …, Xₖ⟩`: any element integral over `R⟨X⟩` has Gauss valuation at most `1` for
-every continuous valuation bounded by `1` on `R`, so each of its coefficients is integral over `R`
-and therefore lies in `R`. In particular, for any Huber pair `S = (A, A⁺)`, the plus ring of
-`S.weighted isWeightFamily_one_weight` is `A⁺⟨X₁, …, Xₖ⟩` on the nose, with no integral closure
-needed.
+({name}`TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one`), for any open integrally
+closed subring $`R` of a Huber ring $`A`, the coefficientwise subring
+$`R\langle X_1, \ldots, X_k\rangle` is already integrally closed in
+$`A\langle X_1, \ldots, X_k\rangle`: any element integral over $`R\langle X\rangle` has Gauss
+valuation at most $`1` for every continuous valuation bounded by $`1` on $`R`, so each of its
+coefficients is integral over $`R` and therefore lies in $`R`. In particular, for any Huber pair
+$`S = (A, A^+)`, the plus ring of $`S` weighted by the trivial weight family is
+$`A^+\langle X_1, \ldots, X_k\rangle` on the nose, with no integral closure needed.
 
 ## Main definitions
 
-* `TauCeti.Huber.weightedGaussValuation`: the unit-radius Gauss valuation on
-  `weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight` extending
-  a continuous valuation `v : Valuation A Γ₀`.
+* {forward}`TauCeti.Huber.weightedGaussValuation`: the unit-radius Gauss valuation on
+  $`A\langle X_1, \ldots, X_k\rangle` extending
+  a continuous valuation $`v : \operatorname{Valuation}(A, \Gamma_0)`.
 
 ## Main results
 
-* `TauCeti.Huber.weightedGaussValuation_le_iff`,
-  `TauCeti.Huber.weightedGaussValuation_eq_zero_iff`, and
-  `TauCeti.Huber.exists_coeff_eq_weightedGaussValuation`:
+* {forward}`TauCeti.Huber.weightedGaussValuation_le_iff`,
+  {forward}`TauCeti.Huber.weightedGaussValuation_eq_zero_iff`, and
+  {forward}`TauCeti.Huber.exists_coeff_eq_weightedGaussValuation`:
   the Gauss valuation is the attained maximum of the coefficient valuations.
-* `TauCeti.Huber.isContinuous_weightedGaussValuation`: the Gauss valuation of a continuous
+* {forward}`TauCeti.Huber.isContinuous_weightedGaussValuation`: the Gauss valuation of a continuous
   valuation is continuous.
-* `TauCeti.Huber.isIntegrallyClosedIn_weightedSubring_one_weight`: if `R` is an open integrally
-  closed subring of a Huber ring `A`, then `R⟨X₁, …, Xₖ⟩` is integrally closed in `A⟨X₁, …, Xₖ⟩`.
-* `TauCeti.Huber.isRingOfIntegralElements_weightedSubring_one_weight` and
-  `TauCeti.Huber.Pair.weighted_plus_one_weight`: `A⁺⟨X₁, …, Xₖ⟩` is a ring of integral elements of
-  `A⟨X₁, …, Xₖ⟩`, equal to `(S.weighted isWeightFamily_one_weight).plus`.
+* {forward}`TauCeti.Huber.isIntegrallyClosedIn_weightedSubring_one_weight`: if $`R` is an open
+  integrally closed subring of a Huber ring $`A`, then $`R\langle X_1, \ldots, X_k\rangle` is
+  integrally closed in $`A\langle X_1, \ldots, X_k\rangle`.
+* {forward}`TauCeti.Huber.isRingOfIntegralElements_weightedSubring_one_weight` and
+  {forward}`TauCeti.Huber.Pair.weighted_plus_one_weight`: $`A^+\langle X_1, \ldots, X_k\rangle` is a
+  ring of integral elements of $`A\langle X_1, \ldots, X_k\rangle`, equal to
+  the plus ring of $`S` weighted by the trivial weight family.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Remark and Definition 5.48, Proposition 7.18(1), and
-  Example 7.57.
-* R. Huber, *Continuous valuations*, Math. Z. 212 (1993), 455–477, Lemma 3.3.
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry*, Annals of Mathematics
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Remark and Definition 5.48, Proposition 7.18(1),
+  and Example 7.57.
+* R. Huber, _Continuous valuations_, Math. Z. 212 (1993), 455–477, Lemma 3.3.
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_, Annals of Mathematics
   Studies 207 (2020), Lecture 4.
 -/
 
@@ -81,8 +89,9 @@ section GaussValuation
 variable {k : ℕ} {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
   {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation A Γ₀}
 
-/-- For a continuous valuation `v` and an element `b` with `v b ≠ 0`, only finitely many
-coefficients of a unit-weight restricted series have valuation at least `v b`. -/
+/-- For a continuous valuation {lean}`v` and an element {lean}`b` with {lean}`v b ≠ 0`, only
+finitely many coefficients of a unit-weight restricted series have valuation at least {lean}`v b`.
+-/
 private theorem finite_coeff_ge_of_ne_zero (hv : v.IsContinuous)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight)
     {b : A} (hb : v b ≠ 0) :
@@ -96,8 +105,8 @@ private theorem finite_coeff_ge_of_ne_zero (hv : v.IsContinuous)
   intro hlt
   exact not_lt_of_ge hν ((v.mem_ltAddSubgroupOfNeZero hb).mp hlt)
 
-/-- Every unit-weight restricted series has a greatest coefficient valuation in `Γ₀`, attained at
-some multi-index whenever that greatest value is nonzero. -/
+/-- Every unit-weight restricted series has a greatest coefficient valuation in {lean}`Γ₀`, attained
+at some multi-index whenever that greatest value is nonzero. -/
 private theorem exists_greatest_coeff_val (hv : v.IsContinuous)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) :
     ∃ γ : Γ₀, (∀ ν, v (coeff ν (f : MvPowerSeries (Fin k) A)) ≤ γ) ∧
@@ -147,8 +156,8 @@ private theorem weightedGaussValAux_le_iff (hv : v.IsContinuous)
   · obtain ⟨ν, hν⟩ := exists_coeff_eq_weightedGaussValAux hv f h0
     exact hν ▸ h ν
 
-/-- Whenever the auxiliary Gauss value of `f` is nonzero, there is a lexicographically least
-multi-index at which `f` attains it. -/
+/-- Whenever the auxiliary Gauss value of {lean}`f` is nonzero, there is a lexicographically least
+multi-index at which {lean}`f` attains it. -/
 private theorem exists_lex_min_coeff_eq_weightedGaussValAux (hv : v.IsContinuous)
     {f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight}
     (hf : weightedGaussValAux hv f ≠ 0) :
@@ -218,8 +227,9 @@ private theorem weightedGaussValAux_mul (hv : v.IsContinuous)
           (mul_lt_mul_of_pos_left (hμ₀_min p.2 hlt2) (pos_iff_ne_zero.mpr hf0))
     exact hprod_eq ▸ coeff_le_weightedGaussValAux hv (f * g) (ν₀ + μ₀)
 
-/-- **The unit-radius Gauss valuation on `A⟨X₁, …, Xₖ⟩`** extending a continuous valuation `v` on
-`A`, sending each restricted power series `f = ∑_ν a_ν X^ν` to `max_ν v(a_ν)`. -/
+/-- *The unit-radius Gauss valuation on $`A\langle X_1, \ldots, X_k\rangle`* extending a continuous
+valuation {lean}`v` on {lean}`A`, sending each restricted power series
+$`f = \sum_{\nu} a_{\nu} X^{\nu}` to $`\max_{\nu} v(a_{\nu})`. -/
 noncomputable def weightedGaussValuation (k : ℕ) (hv : v.IsContinuous) :
     Valuation
       (weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight) Γ₀ where
@@ -237,7 +247,8 @@ noncomputable def weightedGaussValuation (k : ℕ) (hv : v.IsContinuous) :
     exact (v.map_add _ _).trans
       (max_le_max (coeff_le_weightedGaussValAux hv f ν) (coeff_le_weightedGaussValAux hv g ν))
 
-/-- Every coefficient of `f` has `v`-valuation at most `weightedGaussValuation k hv f`. -/
+/-- Every coefficient of {lean}`f` has {lean}`v`-valuation at most
+{lean}`weightedGaussValuation k hv f`. -/
 theorem coeff_le_weightedGaussValuation (hv : v.IsContinuous)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight)
     (ν : Fin k →₀ ℕ) :
@@ -252,8 +263,8 @@ theorem exists_coeff_eq_weightedGaussValuation (hv : v.IsContinuous)
   · exact ⟨0, (nonpos_iff_eq_zero.mp (h0 ▸ coeff_le_weightedGaussValuation hv f 0)).trans h0.symm⟩
   · exact exists_coeff_eq_weightedGaussValAux hv f h0
 
-/-- `weightedGaussValuation k hv f ≤ γ` holds if and only if every coefficient of `f` has
-valuation at most `γ`. -/
+/-- {lean}`weightedGaussValuation k hv f ≤ γ` holds if and only if every coefficient of {lean}`f`
+has valuation at most {lean}`γ`. -/
 theorem weightedGaussValuation_le_iff (hv : v.IsContinuous)
     {f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight}
     {γ : Γ₀} :
@@ -261,8 +272,8 @@ theorem weightedGaussValuation_le_iff (hv : v.IsContinuous)
       ∀ ν, v (coeff ν (f : MvPowerSeries (Fin k) A)) ≤ γ :=
   weightedGaussValAux_le_iff hv
 
-/-- The unit-radius Gauss valuation of `f` vanishes if and only if every coefficient of `f` lies in
-the support of `v`. -/
+/-- The unit-radius Gauss valuation of {lean}`f` vanishes if and only if every coefficient of
+{lean}`f` lies in the support of {lean}`v`. -/
 @[simp]
 theorem weightedGaussValuation_eq_zero_iff (hv : v.IsContinuous)
     {f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight} :
@@ -270,8 +281,8 @@ theorem weightedGaussValuation_eq_zero_iff (hv : v.IsContinuous)
       ∀ ν, v (coeff ν (f : MvPowerSeries (Fin k) A)) = 0 := by
   simp only [← nonpos_iff_eq_zero, weightedGaussValuation_le_iff hv]
 
-/-- Because the Gauss valuation is attained, the strict bound `weightedGaussValuation k hv f < γ`
-is equivalent to the strict bound on every coefficient. -/
+/-- Because the Gauss valuation is attained, the strict bound
+{lean}`weightedGaussValuation k hv f < γ` is equivalent to the strict bound on every coefficient. -/
 theorem weightedGaussValuation_lt_iff (hv : v.IsContinuous)
     {f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight}
     {γ : Γ₀} :
@@ -281,7 +292,7 @@ theorem weightedGaussValuation_lt_iff (hv : v.IsContinuous)
   obtain ⟨ν, hν⟩ := exists_coeff_eq_weightedGaussValuation hv (f := f)
   exact hν ▸ h ν
 
-/-- On constants, the unit-radius Gauss valuation restricts to `v`. -/
+/-- On constants, the unit-radius Gauss valuation restricts to {lean}`v`. -/
 @[simp]
 theorem weightedGaussValuation_weightedC (hv : v.IsContinuous) (a : A) :
     weightedGaussValuation k hv (weightedC (fun _ : Fin k ↦ ({1} : Set A))
@@ -292,7 +303,7 @@ theorem weightedGaussValuation_weightedC (hv : v.IsContinuous) (a : A) :
   · simpa only [coe_weightedC, coeff_zero_C] using
       coeff_le_weightedGaussValuation hv (weightedC _ isWeightFamily_one_weight a) 0
 
-/-- Every coordinate variable `Xᵢ` has unit-radius Gauss valuation `1`. -/
+/-- Every coordinate variable $`X_i` has unit-radius Gauss valuation $`1`. -/
 @[simp]
 theorem weightedGaussValuation_weightedX (hv : v.IsContinuous) (i : Fin k) :
     weightedGaussValuation k hv (weightedX (fun _ : Fin k ↦ ({1} : Set A))
@@ -304,7 +315,7 @@ theorem weightedGaussValuation_weightedX (hv : v.IsContinuous) (i : Fin k) :
       coeff_le_weightedGaussValuation hv (weightedX _ isWeightFamily_one_weight i)
         (Finsupp.single i 1)
 
-/-- Each monomial `a X^ν` has unit-radius Gauss valuation `v a`. -/
+/-- Each monomial $`a X^{\nu}` has unit-radius Gauss valuation {lean}`v a`. -/
 @[simp]
 theorem weightedGaussValuation_monomial (hv : v.IsContinuous) (ν : Fin k →₀ ℕ) (a : A) :
     weightedGaussValuation k hv
@@ -317,7 +328,7 @@ theorem weightedGaussValuation_monomial (hv : v.IsContinuous) (ν : Fin k →₀
       coeff_le_weightedGaussValuation hv
         (weightedPolynomialHom _ isWeightFamily_one_weight (MvPolynomial.monomial ν a)) ν
 
-/-- **The unit-radius Gauss valuation of a continuous valuation is continuous.** -/
+/-- *The unit-radius Gauss valuation of a continuous valuation is continuous.* -/
 theorem isContinuous_weightedGaussValuation (hv : v.IsContinuous) :
     (weightedGaussValuation k hv).IsContinuous := by
   rw [Valuation.isContinuous_iff_forall_ne_zero]
@@ -338,15 +349,16 @@ theorem isContinuous_weightedGaussValuation (hv : v.IsContinuous) :
 
 end GaussValuation
 
-/-! ### Integral closedness of `R⟨X₁, …, Xₖ⟩` in `A⟨X₁, …, Xₖ⟩` -/
+/-! ### Integral closedness of $`R\langle X_1, \ldots, X_k\rangle` in
+$`A\langle X_1, \ldots, X_k\rangle` -/
 
 section IntegrallyClosed
 
 variable {k : ℕ} {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsHuberRing A]
 
-/-- **If `R` is an open integrally closed subring of a Huber ring `A`, then `R⟨X₁, …, Xₖ⟩` is
-integrally closed in `A⟨X₁, …, Xₖ⟩`.** -/
+/-- *If {lean}`R` is an open integrally closed subring of a Huber ring {lean}`A`, then
+$`R\langle X_1, \ldots, X_k\rangle` is integrally closed in $`A\langle X_1, \ldots, X_k\rangle`.* -/
 theorem isIntegrallyClosedIn_weightedSubring_one_weight {R : Subring A}
     (hR : IsOpen (R : Set A)) [IsIntegrallyClosedIn R A] :
     IsIntegrallyClosedIn
@@ -381,8 +393,9 @@ theorem isIntegrallyClosedIn_weightedSubring_one_weight {R : Subring A}
     (coeff_le_weightedGaussValuation _ f ν).trans ((Valuation.mem_integer_iff W f).mp hfW)
   exact (TauCeti.ValuationSpectrum.valuation_le_iff w _ 1).mp (by simpa only [map_one] using hcW)
 
-/-- **If `R` is a ring of integral elements of a Huber ring `A`, then `R⟨X₁, …, Xₖ⟩` is a ring of
-integral elements of `A⟨X₁, …, Xₖ⟩`**, with no integral closure needed. -/
+/-- *If {lean}`R` is a ring of integral elements of a Huber ring {lean}`A`, then
+$`R\langle X_1, \ldots, X_k\rangle` is a ring of integral elements of
+$`A\langle X_1, \ldots, X_k\rangle`*, with no integral closure needed. -/
 theorem isRingOfIntegralElements_weightedSubring_one_weight {R : Subring A}
     (hR : IsRingOfIntegralElements R) :
     IsRingOfIntegralElements
@@ -394,8 +407,9 @@ theorem isRingOfIntegralElements_weightedSubring_one_weight {R : Subring A}
         hR.le_powerBoundedSubring
       isIntegrallyClosedIn := isIntegrallyClosedIn_weightedSubring_one_weight hR.isOpen }
 
-/-- **For the trivial weight `{1}`, the plus ring of `S.weighted isWeightFamily_one_weight` is
-`S.plus⟨X₁, …, Xₖ⟩` on the nose.** -/
+/-- *For the trivial weight {lean}`({1} : Set A)`, the plus ring of
+{lean}`S.weighted isWeightFamily_one_weight` is $`S^+\langle X_1, \ldots, X_k\rangle` on the nose.*
+-/
 theorem Pair.weighted_plus_one_weight (S : Pair A) :
     (S.weighted (k := k) isWeightFamily_one_weight).plus =
       weightedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight S.plus := by

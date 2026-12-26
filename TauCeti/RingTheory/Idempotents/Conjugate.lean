@@ -9,32 +9,35 @@ public import TauCeti.RingTheory.Idempotents.Hom
 public import TauCeti.Order.Atoms
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate idempotents
 
-Let `e` and `f` be idempotents of a ring `A`. An isomorphism of left ideals `Ae ≅ Af` is right
-multiplication by an element `a ∈ eAf`, with inverse right multiplication by `b ∈ fAe`, and then
-`a b = e` and `b a = f`. If moreover `A(1 - e) ≅ A(1 - f)`, given in the same way by `a'` and `b'`,
-then `u = a + a'` is a unit with inverse `b + b'`, and `u⁻¹ e u = f`.
+Let $`e` and $`f` be idempotents of a ring $`A`. An isomorphism of left ideals $`Ae \cong Af` is
+right multiplication by an element $`a \in eAf`, with inverse right multiplication by $`b \in fAe`,
+and then $`a b = e` and $`b a = f`. If moreover $`A(1 - e) \cong A(1 - f)`, given in the same way by
+$`a'` and $`b'`, then $`u = a + a'` is a unit with inverse $`b + b'`, and $`u^{-1} e u = f`.
 
-If `1` is a sum of orthogonal idempotents `fᵢ` with simple left ideals `Afᵢ`, every idempotent `x`
-is conjugate to a partial sum of the `fᵢ`: the left ideals of a subfamily give a complement of `Ax`
-(`TauCeti.exists_isCompl_finset_sup_of_isAtom`), and complements of the same left ideal are
-isomorphic.
+If $`1` is a sum of orthogonal idempotents $`f_i` with simple left ideals $`Af_i`, every idempotent
+$`x` is conjugate to a partial sum of the $`f_i`: the left ideals of a subfamily give a complement
+of $`Ax` ({name}`TauCeti.exists_isCompl_finset_sup_of_isAtom`), and complements of the same left
+ideal are isomorphic.
 
 ## Main results
 
-* `IsIdempotentElem.exists_units_mul_mul_eq_of_linearEquiv`: if `Ae ≅ Af` and
-  `A(1 - e) ≅ A(1 - f)`, then `f = u⁻¹ e u` for a unit `u`.
-* `OrthogonalIdempotents.span_singleton_sum_eq_sup`: the left ideal of a partial sum of orthogonal
-  idempotents is the sum of the left ideals of its terms.
-* `CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`: every idempotent is conjugate to a
-  partial sum of a complete family of orthogonal idempotents with simple left ideals.
+* {forward}`IsIdempotentElem.exists_units_mul_mul_eq_of_linearEquiv`: if $`Ae \cong Af` and
+  $`A(1 - e) \cong A(1 - f)`, then $`f = u^{-1} e u` for a unit $`u`.
+* {forward}`OrthogonalIdempotents.span_singleton_sum_eq_sup`: the left ideal of a partial sum of
+  orthogonal idempotents is the sum of the left ideals of its terms.
+* {forward}`CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`: every idempotent is
+  conjugate to a partial sum of a complete family of orthogonal idempotents with simple left ideals.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001),
   Exercise 21.16, as used in the proof of Theorem (23.6).
 -/
 
@@ -46,8 +49,8 @@ open TauCeti
 
 variable {A : Type*} [Ring A] {e f : A}
 
-/-- **Idempotents with isomorphic left ideals and complements are conjugate**: if `Ae ≅ Af` and
-`A(1 - e) ≅ A(1 - f)` as left `A`-modules, then `f = u⁻¹ e u` for a unit `u`. -/
+/-- *Idempotents with isomorphic left ideals and complements are conjugate*: if $`Ae \cong Af` and
+$`A(1 - e) \cong A(1 - f)` as left {lean}`A`-modules, then $`f = u^{-1} e u` for a unit $`u`. -/
 theorem exists_units_mul_mul_eq_of_linearEquiv (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
     (φ : (Ideal.span {e} : Ideal A) ≃ₗ[A] (Ideal.span {f} : Ideal A))
     (ψ : (Ideal.span {1 - e} : Ideal A) ≃ₗ[A] (Ideal.span {1 - f} : Ideal A)) :
@@ -99,11 +102,12 @@ open IsIdempotentElem
 
 variable {A : Type*} [Ring A] {ι : Type*} [Fintype ι] {f : ι → A}
 
-/-- **Idempotents are conjugate to partial sums**: if `1` is a sum of orthogonal idempotents `fᵢ`
-whose left ideals `Afᵢ` are simple, then every idempotent `x` is conjugate to a partial sum
-`∑ i ∈ t, fᵢ`. A subfamily whose left ideals give a complement of `Ax` exists by
-`TauCeti.exists_isCompl_finset_sup_of_isAtom`; complements of the same left ideal are isomorphic,
-which supplies the two isomorphisms of `IsIdempotentElem.exists_units_mul_mul_eq_of_linearEquiv`. -/
+/-- *Idempotents are conjugate to partial sums*: if $`1` is a sum of orthogonal idempotents $`f_i`
+whose left ideals $`Af_i` are simple, then every idempotent {lean}`x` is conjugate to a partial sum
+$`\sum_{i \in t} f_i`. A subfamily whose left ideals give a complement of $`Ax` exists by
+{name}`TauCeti.exists_isCompl_finset_sup_of_isAtom`; complements of the same left ideal are
+isomorphic, which supplies the two isomorphisms of
+{name}`IsIdempotentElem.exists_units_mul_mul_eq_of_linearEquiv`. -/
 theorem exists_units_mul_mul_eq_sum (hf : CompleteOrthogonalIdempotents f)
     (hsimple : ∀ i, IsSimpleModule A (Ideal.span {f i} : Ideal A)) {x : A}
     (hx : IsIdempotentElem x) :

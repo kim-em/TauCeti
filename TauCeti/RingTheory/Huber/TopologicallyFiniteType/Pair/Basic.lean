@@ -9,60 +9,65 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.QuotientMapping
 
 import TauCeti.RingTheory.Huber.WeightedEval.OpenMapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Huber pairs topologically of finite type
 
-A morphism `f : (A, A⁺) → (B, B⁺)` of Huber pairs is *topologically of finite type* (Wedhorn,
-Definition 8.42) when it factors as the structure map into the completion of a weighted
-restricted power-series pair `(A⟨X₁, …, Xₖ⟩_T, A⟨X⟩_T⁺)` (Remark and Definition 8.41), each weight
-`Tᵢ` finite, followed by a quotient mapping onto `(B, B⁺)`. A quotient mapping is an open
-surjection whose target plus ring is the integral closure of the image of the source plus ring, so
-the definition controls `B⁺` as well as `B`. This is the affinoid notion from which morphisms of
-adic spaces locally of finite type are built.
+A morphism $`f : (A, A^+) \to (B, B^+)` of Huber pairs is _topologically of finite type_ (Wedhorn,
+Definition 8.42) when it factors as the structure map into the completion of a weighted restricted
+power-series pair $`(A\langle X_1, \ldots, X_k\rangle_T, A\langle X\rangle_T^+)` (Remark and
+Definition 8.41), each weight $`T_i` finite, followed by a quotient mapping onto $`(B, B^+)`. A
+quotient mapping is an open surjection whose target plus ring is the integral closure of the image
+of the source plus ring, so the definition controls $`B^+` as well as $`B`. This is the affinoid
+notion from which morphisms of adic spaces locally of finite type are built.
 
 Forgetting the plus rings recovers the ring-level notion
-`TauCeti.Huber.IsTopologicallyFiniteType` of Wedhorn's Proposition and Definition 6.29(i), and
-`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_exists_isOpenQuotientMap` says exactly what
-the plus rings add: the target plus ring is the integral closure of the image of the completed
-weighted plus ring.
+{name}`TauCeti.Huber.IsTopologicallyFiniteType` of Wedhorn's Proposition and Definition 6.29(i), and
+{forward}`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_exists_isOpenQuotientMap` says
+exactly what the plus rings add: the target plus ring is the integral closure of the image of the
+completed weighted plus ring.
 
-As for the ring-level notion, completeness of `A` and `B` is not imposed by the definition; Wedhorn
-states it for complete affinoid rings, and a consumer that needs completeness assumes it alongside.
-Over a complete Hausdorff pair the identity is topologically of finite type, presented with no
-variables, and hence so is every quotient mapping out of such a pair.
+As for the ring-level notion, completeness of $`A` and $`B` is not imposed by the definition;
+Wedhorn states it for complete affinoid rings, and a consumer that needs completeness assumes it
+alongside. Over a complete Hausdorff pair the identity is topologically of finite type, presented
+with no variables, and hence so is every quotient mapping out of such a pair.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType`: Wedhorn Definition 8.42.
+* {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType`: Wedhorn Definition 8.42.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_exists_isOpenQuotientMap`: the definition
-  in terms of a ring-level presentation together with the integral-closure condition on `B⁺`.
-* `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom`: the
-  underlying ring homomorphism is topologically of finite type.
-* `TauCeti.Huber.Pair.isTopologicallyFiniteType_weightedCompletionHom`: the structure map into a
-  completed weighted pair with finite weights is topologically of finite type.
-* `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp_isQuotientMapping` and
-  `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.quotientHom`: the notion is stable under
-  composing with a quotient mapping, in particular under passing to a quotient pair.
-* `TauCeti.Huber.Pair.exists_isQuotientMapping_weightedCompletionHom` and
-  `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.exists_isQuotientMapping_one_weight`: over a
-  Tate ring the weights can be removed, so a morphism topologically of finite type is presented
-  by an unweighted completed pair `(A⟨Y₁, …, Yₘ⟩, A⟨Y⟩⁺)`.
-* `TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_id` and
-  `TauCeti.Huber.Pair.Hom.IsQuotientMapping.isTopologicallyFiniteType`: over a complete Hausdorff
-  Huber pair, the identity and every quotient mapping are topologically of finite type.
-* `TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_of_span_eq_top`: over a Tate ring, a morphism
-  into a complete Hausdorff pair is topologically of finite type when finitely many elements of the
-  target plus ring span the target over the source and the target plus ring is integral over the
-  image of the source plus ring.
+* {forward}`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_exists_isOpenQuotientMap`: the
+  definition in terms of a ring-level presentation together with the integral-closure condition on
+  $`B^+`.
+* {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom`:
+  the underlying ring homomorphism is topologically of finite type.
+* {forward}`TauCeti.Huber.Pair.isTopologicallyFiniteType_weightedCompletionHom`: the structure map
+  into a completed weighted pair with finite weights is topologically of finite type.
+* {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp_isQuotientMapping` and
+  {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.quotientHom`: the notion is stable
+  under composing with a quotient mapping, in particular under passing to a quotient pair.
+* {forward}`TauCeti.Huber.Pair.exists_isQuotientMapping_weightedCompletionHom` and
+  {forward}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.exists_isQuotientMapping_one_weight`:
+  over a Tate ring the weights can be removed, so a morphism topologically of finite type is
+  presented by an unweighted completed pair
+  $`(A\langle Y_1, \ldots, Y_m\rangle, A\langle Y\rangle^+)`.
+* {forward}`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_id` and
+  {forward}`TauCeti.Huber.Pair.Hom.IsQuotientMapping.isTopologicallyFiniteType`: over a complete
+  Hausdorff Huber pair, the identity and every quotient mapping are topologically of finite type.
+* {forward}`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_of_span_eq_top`: over a Tate ring, a
+  morphism into a complete Hausdorff pair is topologically of finite type when finitely many
+  elements of the target plus ring span the target over the source and the target plus ring is
+  integral over the image of the source plus ring.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 6.34, Lemma 7.47,
-  Remark and Definition 8.41, and Definition 8.42.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 6.34, Lemma
+  7.47, Remark and Definition 8.41, and Definition 8.42.
 -/
 
 public section
@@ -80,16 +85,17 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 namespace Hom
 
-/-- **Wedhorn Definition 8.42**: a morphism `f : (A, A⁺) → (B, B⁺)` of Huber pairs is
-*topologically of finite type* when it factors as the structure map into a completed weighted pair
-`(A⟨X₁, …, Xₖ⟩_T, A⟨X⟩_T⁺)^`, each weight `Tᵢ` finite, followed by a quotient mapping onto
-`(B, B⁺)`. -/
+/-- *Wedhorn Definition 8.42*: a morphism $`f : (A, A^+) \to (B, B^+)` of Huber pairs is
+_topologically of finite type_ when it factors as the structure map into a completed weighted pair
+$`(A\langle X_1, \ldots, X_k\rangle_T, A\langle X\rangle_T^+)^\wedge`, each weight $`T_i` finite,
+followed by a quotient mapping onto $`(B, B^+)`. -/
 def IsTopologicallyFiniteType (f : Hom S U) : Prop :=
   ∃ (k : ℕ) (T : Fin k → Set A) (_ : ∀ i, (T i).Finite) (hT : IsWeightFamily T)
     (π : Hom (S.weighted hT).completion U),
     π.IsQuotientMapping ∧ π.comp (S.weightedCompletionHom hT) = f
 
-/-- Unfolding lemma for the sealed definition `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType`.
+/-- Unfolding lemma for the sealed definition
+{name}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType`.
 -/
 theorem isTopologicallyFiniteType_iff {f : Hom S U} :
     f.IsTopologicallyFiniteType ↔
@@ -98,9 +104,10 @@ theorem isTopologicallyFiniteType_iff {f : Hom S U} :
         π.IsQuotientMapping ∧ π.comp (S.weightedCompletionHom hT) = f :=
   (Iff.rfl)
 
-/-- **A morphism of Huber pairs is topologically of finite type exactly when its underlying ring
-homomorphism has a presentation `π : Â⟨X⟩_T ↠ B` whose image of the plus ring of `Â⟨X⟩_T` has
-integral closure `B⁺`.** The plus rings add nothing beyond this integral-closure condition. -/
+/-- *A morphism of Huber pairs is topologically of finite type exactly when its underlying ring
+homomorphism has a presentation $`\pi : \hat{A}\langle X\rangle_T \twoheadrightarrow B` whose image
+of the plus ring of $`\hat{A}\langle X\rangle_T` has integral closure $`B^+`.* The plus rings add
+nothing beyond this integral-closure condition. -/
 theorem isTopologicallyFiniteType_iff_exists_isOpenQuotientMap {f : Hom S U} :
     f.IsTopologicallyFiniteType ↔
       ∃ (k : ℕ) (T : Fin k → Set A) (_ : ∀ i, (T i).Finite) (hT : IsWeightFamily T)
@@ -120,8 +127,8 @@ theorem isTopologicallyFiniteType_iff_exists_isOpenQuotientMap {f : Hom S U} :
     exact ⟨k, T, hTfin, hT, π', ⟨hπ, hplus⟩, Hom.ext <| by
       rw [toRingHom_comp, toRingHom_weightedCompletionHom, ← hcomm]⟩
 
-/-- **The underlying ring homomorphism of a morphism of Huber pairs topologically of finite type is
-topologically of finite type**, in the sense of Wedhorn's Proposition and Definition 6.29(i). -/
+/-- *The underlying ring homomorphism of a morphism of Huber pairs topologically of finite type is
+topologically of finite type*, in the sense of Wedhorn's Proposition and Definition 6.29(i). -/
 theorem IsTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom {f : Hom S U}
     (h : f.IsTopologicallyFiniteType) :
     _root_.TauCeti.Huber.IsTopologicallyFiniteType f.toRingHom := by
@@ -129,23 +136,23 @@ theorem IsTopologicallyFiniteType.isTopologicallyFiniteType_toRingHom {f : Hom S
     isTopologicallyFiniteType_iff_exists_isOpenQuotientMap.mp h
   exact _root_.TauCeti.Huber.isTopologicallyFiniteType_iff.mpr ⟨k, T, hTfin, hT, π, hπ, hcomm⟩
 
-/-- **A presentation composes with a quotient mapping**: if `f` is topologically of finite type
-and `g` is a quotient mapping, then `g ∘ f` is topologically of finite type. -/
+/-- *A presentation composes with a quotient mapping*: if {lean}`f` is topologically of finite type
+and {lean}`g` is a quotient mapping, then $`g \circ f` is topologically of finite type. -/
 theorem IsTopologicallyFiniteType.comp_isQuotientMapping {f : Hom S U} {g : Hom U V}
     (hf : f.IsTopologicallyFiniteType) (hg : g.IsQuotientMapping) :
     (g.comp f).IsTopologicallyFiniteType := by
   obtain ⟨k, T, hTfin, hT, π, hπ, rfl⟩ := isTopologicallyFiniteType_iff.mp hf
   exact ⟨k, T, hTfin, hT, g.comp π, hg.comp hπ, comp_assoc ..⟩
 
-/-- **Topological finite type passes to a quotient pair**: if `f : (A, A⁺) → (B, B⁺)` is
-topologically of finite type, then so is its composite with `(B, B⁺) → (B ⧸ J, (B ⧸ J)⁺)`. -/
+/-- *Topological finite type passes to a quotient pair*: if $`f : (A, A^+) \to (B, B^+)` is
+topologically of finite type, then so is its composite with $`(B, B^+) \to (B / J, (B / J)^+)`. -/
 theorem IsTopologicallyFiniteType.quotientHom {f : Hom S U} (hf : f.IsTopologicallyFiniteType)
     (J : Ideal B) : ((U.quotientHom J).comp f).IsTopologicallyFiniteType :=
   hf.comp_isQuotientMapping (isQuotientMapping_quotientHom U J)
 
 end Hom
 
-/-- **The structure map into a completed weighted pair is topologically of finite type** when every
+/-- *The structure map into a completed weighted pair is topologically of finite type* when every
 weight is finite: it is presented by the identity. -/
 theorem isTopologicallyFiniteType_weightedCompletionHom (hTfin : ∀ i, (T i).Finite)
     (hT : IsWeightFamily T) : (S.weightedCompletionHom hT).IsTopologicallyFiniteType :=
@@ -162,11 +169,11 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   {S : Pair A} {U : Pair B}
 
 variable (S) in
-/-- **Over a Tate ring a completed weighted pair is a quotient of an unweighted one**: for a
-finite weight family `T`, there is a quotient mapping
-`(A⟨Y₁, …, Yₘ⟩, A⟨Y⟩⁺) → (A⟨X⟩_T, A⟨X⟩_T⁺)^` under `(A, A⁺)`, sending each `Yⱼ` to a weighted
-variable `t Xᵢ`. Pair form of
-`TauCeti.Huber.isStrictlyTopologicallyFiniteType_algebraMap_completion_weightedRestrictedSubring`.
+/-- *Over a Tate ring a completed weighted pair is a quotient of an unweighted one*: for a finite
+weight family {lean}`T`, there is a quotient mapping
+$`(A\langle Y_1, \ldots, Y_m\rangle, A\langle Y\rangle^+) \to (A\langle X\rangle_T, A\langle X\rangle_T^+)^\wedge`
+under $`(A, A^+)`, sending each $`Y_j` to a weighted variable $`t X_i`. Pair form of
+{name}`TauCeti.Huber.isStrictlyTopologicallyFiniteType_algebraMap_completion_weightedRestrictedSubring`.
 -/
 theorem exists_isQuotientMapping_weightedCompletionHom {k : ℕ} {T : Fin k → Set A}
     (hT : IsWeightFamily T) (hTfin : ∀ i, (T i).Finite) :
@@ -216,10 +223,10 @@ theorem exists_isQuotientMapping_weightedCompletionHom {k : ℕ} {T : Fin k → 
       Hom.toRingHom_weightedCompletionHom]
     exact hθA
 
-/-- **Over a Tate ring a morphism of Huber pairs topologically of finite type has an unweighted
-presentation**: it factors as the structure map into some `(A⟨Y₁, …, Yₘ⟩, A⟨Y⟩⁺)` followed by a
-quotient mapping. Pair form of
-`TauCeti.Huber.IsTopologicallyFiniteType.isStrictlyTopologicallyFiniteType`. -/
+/-- *Over a Tate ring a morphism of Huber pairs topologically of finite type has an unweighted
+presentation*: it factors as the structure map into some
+$`(A\langle Y_1, \ldots, Y_m\rangle, A\langle Y\rangle^+)` followed by a quotient mapping. Pair form
+of {name}`TauCeti.Huber.IsTopologicallyFiniteType.isStrictlyTopologicallyFiniteType`. -/
 theorem Hom.IsTopologicallyFiniteType.exists_isQuotientMapping_one_weight {f : Hom S U}
     (hf : f.IsTopologicallyFiniteType) :
     ∃ (m : ℕ) (π : Hom (S.weighted (isWeightFamily_one_weight (k := m))).completion U),
@@ -238,9 +245,10 @@ variable {A B : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTo
   [CompleteSpace A] [T0Space A] [IsHuberRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
-/-- **The identity of a complete Hausdorff Huber pair is topologically of finite type**, presented
-with no variables: `Â⟨⟩` is `Â = A`, and the extension of `A⟨⟩ ≃ A` to the completion is a
-quotient mapping with section the structure map. -/
+/-- *The identity of a complete Hausdorff Huber pair is topologically of finite type*, presented
+with no variables: $`\hat{A}\langle\rangle` is {forward_lean}`Â = A`, and the extension of
+$`A\langle\rangle \simeq A` to the completion is a quotient mapping with section the structure map.
+-/
 theorem Hom.isTopologicallyFiniteType_id (S : Pair A) :
     (Hom.id S).IsTopologicallyFiniteType := by
   let T : Fin 0 → Set A := finZeroElim
@@ -268,8 +276,8 @@ theorem Hom.isTopologicallyFiniteType_id (S : Pair A) :
       hinv a ▸ Subring.mem_map.mpr ⟨_, (S.weightedCompletionHom hT).map_mem_plus a ha, rfl⟩
     exact isIntegral_algebraMap (R := (S.weighted hT).completion.plus.map _) (x := ⟨a, hmem⟩)
 
-/-- **Every quotient mapping out of a complete Hausdorff Huber pair is topologically of finite
-type**, presented with no variables. -/
+/-- *Every quotient mapping out of a complete Hausdorff Huber pair is topologically of finite
+type*, presented with no variables. -/
 theorem Hom.IsQuotientMapping.isTopologicallyFiniteType {S : Pair A} {U : Pair B} {f : Hom S U}
     (hf : f.IsQuotientMapping) : f.IsTopologicallyFiniteType := by
   simpa using (Hom.isTopologicallyFiniteType_id S).comp_isQuotientMapping hf
@@ -284,10 +292,11 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [IsHuberRing B] [CompleteSpace B] [T0Space B] {S : Pair A} {U : Pair B}
 
-/-- **Over a Tate ring, a morphism into a complete Hausdorff pair is topologically of finite type
+/-- *Over a Tate ring, a morphism into a complete Hausdorff pair is topologically of finite type
 when finitely many elements of the target plus ring span the target and the target plus ring is
-integral over the image of the source plus ring.** Evaluation at elements `b₁, …, bₙ` of `B⁺`
-spanning `B` over `A` presents `φ` as a quotient mapping out of `(A⟨X₁, …, Xₙ⟩, A⟨X⟩⁺)`. -/
+integral over the image of the source plus ring.* Evaluation at elements $`b_1, \ldots, b_n` of
+$`B^+` spanning {lean}`B` over {lean}`A` presents {lean}`φ` as a quotient mapping out of
+$`(A\langle X_1, \ldots, X_n\rangle, A\langle X\rangle^+)`. -/
 theorem Hom.isTopologicallyFiniteType_of_span_eq_top [Algebra A B] {φ : Hom S U}
     (hφA : algebraMap A B = φ.toRingHom) {n : ℕ} {b : Fin n → B} (hbU : ∀ j, b j ∈ U.plus)
     (hspan : Submodule.span A (Set.range b) = ⊤)

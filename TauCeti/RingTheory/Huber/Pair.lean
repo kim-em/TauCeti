@@ -22,7 +22,7 @@ set_option doc.verso true
 A _ring of integral elements_ of a Huber ring $`A` is an open subring $`A^+` which is integrally
 closed in $`A` and consists of power-bounded elements, and a _Huber pair_ $`(A, A^+)` is a Huber
 ring together with such a subring. Huber pairs are the affine objects of the theory: the adic
-spectrum `Spa(A, A⁺)` is built from one.
+spectrum $`\operatorname{Spa}(A, A^+)` is built from one.
 
 A Huber ring has many rings of integral elements, so $`A^+` is carried as explicit data rather
 than selected by a typeclass.
@@ -30,15 +30,15 @@ than selected by a typeclass.
 ## Main definitions
 
 * {forward}`TauCeti.Huber.IsRingOfIntegralElements`: $`A^+` is open, integrally closed in $`A` in
-  the sense of Mathlib's {name}`IsIntegrallyClosedIn`, and contained in `A°`.
+  the sense of Mathlib's {name}`IsIntegrallyClosedIn`, and contained in $`A^\circ`.
 * {forward}`TauCeti.Huber.Pair`: a Huber pair, that is, a choice of $`A^+`.
 * {forward}`TauCeti.Huber.Pair.Hom`: a continuous ring homomorphism carrying $`A^+` into $`B^+`, a
   {name}`RingHomClass` through {forward}`TauCeti.Huber.Pair.Hom.toRingHom`.
 
 ## Main results
 
-* {forward}`TauCeti.Huber.IsRingOfIntegralElements.mem_of_isTopologicallyNilpotent`: `A°° ⊆ A⁺` for
-  every ring of integral elements.
+* {forward}`TauCeti.Huber.IsRingOfIntegralElements.mem_of_isTopologicallyNilpotent`:
+  $`A^{\circ\circ} \subseteq A^+` for every ring of integral elements.
 * {forward}`TauCeti.Huber.IsRingOfIntegralElements.mem_of_pow_mem`: $`A^+` contains every element
   some positive power of which lies in $`A^+`.
 * {forward}`TauCeti.Huber.IsRingOfIntegralElements.exists_isPseudoUniformizer`: in a Tate ring,
@@ -50,8 +50,8 @@ than selected by a typeclass.
 * {forward}`TauCeti.Huber.IsRingOfIntegralElements.comap_subtype`: $`A^+ \cap S` is a ring of
   integral elements of every subring $`S`.
 * {forward}`TauCeti.Huber.isRingOfIntegralElements_powerBoundedSubring`,
-  {forward}`TauCeti.Huber.Pair.powerBounded`: `A⁺ = A°` is a ring of integral elements, the largest
-  one.
+  {forward}`TauCeti.Huber.Pair.powerBounded`: $`A^+ = A^\circ` is a ring of integral elements, the
+  largest one.
 * {forward}`TauCeti.Huber.Pair.instPerfectRingPlus`: the plus ring of a Huber pair on a perfect ring
   is perfect.
 * {forward}`TauCeti.Huber.Pair.discrete`, {forward}`TauCeti.Huber.Pair.Hom.ofDiscrete`: a discrete
@@ -65,11 +65,13 @@ than selected by a typeclass.
 * {forward}`TauCeti.Huber.plusClosure`,
   {forward}`TauCeti.Huber.isRingOfIntegralElements_plusClosure` and
   {forward}`TauCeti.Huber.plusClosure_le`: the smallest ring of integral elements containing a set
-  of power-bounded elements, the integral closure of the subring it generates together with `A°°`.
+  of power-bounded elements, the integral closure of the subring it generates together with
+  $`A^{\circ\circ}`.
 * {forward}`TauCeti.Huber.map_plusClosure_le`: a continuous ring homomorphism $`f` carries
-  `plusClosure X` into `plusClosure (f '' X)`.
+  $`\operatorname{plusClosure}(X)` into $`\operatorname{plusClosure}(f(X))`.
 * {forward}`TauCeti.Huber.Pair.Hom.plusClosure_image_union_le`: for a morphism
-  $`f : (A, A^+) \to (B, B^+)` and $`E \subseteq B^+`, `plusClosure (f(A⁺) ∪ E) ⊆ B⁺`.
+  $`f : (A, A^+) \to (B, B^+)` and $`E \subseteq B^+`,
+  $`\operatorname{plusClosure}(f(A^+) \cup E) \subseteq B^+`.
 * {forward}`TauCeti.Huber.Pair.quotient`: the quotient Huber pair, whose plus ring is the integral
   closure of the image of the original plus ring.
 * {forward}`TauCeti.Huber.Pair.Hom.quotientLift`: the universal factorisation of a morphism
@@ -84,7 +86,9 @@ than selected by a typeclass.
 
 ## Provenance
 
-The selection of results follows AINTLIB's `AffinoidRings.lean`; its proofs were not used. That
+The selection of results follows AINTLIB's
+[AffinoidRings.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/AffinoidRings.lean);
+its proofs were not used. That
 AINTLIB file was also consulted for the quotient-pair construction and its universal property. Its
 quotient uses the same integral closure of the image plus ring; this file bundles the construction
 with the current Tau Ceti Huber-pair API.
@@ -92,8 +96,10 @@ with the current Tau Ceti Huber-pair API.
 ## References
 
 * {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Definition 7.14, Remark 7.15, and Definition 7.22.
-* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  `projects/AdicSpaces/Adic spaces/AffinoidRings.lean`.
+* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces),
+  [projects/AdicSpaces/Adic
+  spaces/AffinoidRings.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/AffinoidRings.lean).
 -/
 
 public section
@@ -105,7 +111,7 @@ namespace TauCeti.Huber
 variable {A : Type*} [CommRing A] [TopologicalSpace A]
 
 /-- A subring $`A^+` of a nonarchimedean ring is a _ring of integral elements_ if it is open,
-integrally closed in {lean}`A`, and contained in the power-bounded subring `A°`. -/
+integrally closed in {lean}`A`, and contained in the power-bounded subring $`A^\circ`. -/
 structure IsRingOfIntegralElements [NonarchimedeanRing A] (Aplus : Subring A) : Prop where
   /-- $`A^+` is open in {lean}`A`. -/
   isOpen : IsOpen (Aplus : Set A)
@@ -134,7 +140,7 @@ theorem mem_of_isTopologicallyNilpotent_of_isIntegrallyClosedIn {Aplus : Subring
   obtain ⟨y, hy⟩ := IsIntegrallyClosedIn.exists_algebraMap_eq_of_isIntegral_pow hn hpow
   exact hy ▸ y.property
 
-/-- `A°° ⊆ A⁺` for every ring of integral elements. -/
+/-- $`A^{\circ\circ} \subseteq A^+` for every ring of integral elements. -/
 theorem IsRingOfIntegralElements.mem_of_isTopologicallyNilpotent [NonarchimedeanRing A]
     {Aplus : Subring A} (h : IsRingOfIntegralElements Aplus) {a : A}
     (ha : IsTopologicallyNilpotent a) : a ∈ Aplus :=
@@ -293,8 +299,8 @@ instance Hom.instRingHomClass {S : Pair A} {T : Pair B} : RingHomClass (Hom S T)
 /-- The function underlying a morphism of Huber pairs is that of its ring homomorphism.
 
 Not {attr}`@[simp]`: the Huber library states its API through
-{name (full := TauCeti.Huber.Pair.Hom.toRingHom)}`toRingHom`, and rewriting `f.toRingHom a` to `f a`
-would take those terms out of reach of that API. -/
+{name (full := TauCeti.Huber.Pair.Hom.toRingHom)}`toRingHom`, and rewriting
+{lean}`f.toRingHom` applied to $`a` to $`f(a)` would take those terms out of reach of that API. -/
 theorem Hom.coe_toRingHom {S : Pair A} {T : Pair B} (f : Hom S T) : ⇑f.toRingHom = ⇑f := (rfl)
 
 /-- The identity morphism of a Huber pair is the identity function. -/
@@ -337,9 +343,9 @@ theorem Hom.isIntegral_plus_map_comp {S : Pair A} {T : Pair B} {U : Pair C}
   exact Subring.integralClosure_subring_le_iff.mpr hmap hc
 
 variable (A) in
-/-- A discrete ring is a Huber pair with $`A^+ = A`: every element is power-bounded, the whole
-ring is open, and `⊤` is trivially integrally closed. This is the witness that the definitions
-above are satisfiable. -/
+/-- A discrete ring is a Huber pair with $`A^+ = A`: every element is power-bounded, the whole ring
+is open, and {lean}`(⊤ : Subring A)` is trivially integrally closed. This is the witness that the
+definitions above are satisfiable. -/
 def discrete [DiscreteTopology A] : Pair A where
   plus := ⊤
   isRingOfIntegralElements :=
@@ -360,7 +366,7 @@ variable [DiscreteTopology A]
   {C : Type*} [CommRing C] [TopologicalSpace C] [DiscreteTopology C]
 
 /-- Package any ring homomorphism between discrete commutative rings as a morphism of discrete
-Huber pairs `Pair.discrete A → Pair.discrete B`. -/
+Huber pairs {lean}`Hom (Pair.discrete A) (Pair.discrete B)`. -/
 def Hom.ofDiscrete (φ : A →+* B) : Hom (discrete A) (discrete B) where
   toRingHom := φ
   continuous_toRingHom := continuous_of_discreteTopology
@@ -370,8 +376,8 @@ def Hom.ofDiscrete (φ : A →+* B) : Hom (discrete A) (discrete B) where
 @[simp]
 theorem Hom.toRingHom_ofDiscrete (φ : A →+* B) : (Hom.ofDiscrete φ).toRingHom = φ := (rfl)
 
-/-- Any morphism `Pair.discrete A → Pair.discrete B` (both plus subrings equal to the whole ring)
-equals {name}`Pair.Hom.ofDiscrete` applied to its underlying ring homomorphism. -/
+/-- Any morphism {lean}`Hom (Pair.discrete A) (Pair.discrete B)` (both plus subrings equal to the
+whole ring) equals {name}`Pair.Hom.ofDiscrete` applied to its underlying ring homomorphism. -/
 @[simp]
 theorem Hom.ofDiscrete_toRingHom (f : Hom (discrete A) (discrete B)) :
     Hom.ofDiscrete f.toRingHom = f := by
@@ -384,10 +390,10 @@ section
 variable [IsTopologicalRing A] [IsHuberRing A]
 
 variable (A) in
-/-- In a Huber ring, `A°` is a ring of integral elements: it is open
+/-- In a Huber ring, $`A^\circ` is a ring of integral elements: it is open
 ({name}`TauCeti.Huber.isOpen_powerBoundedSubring`) and integrally closed in {lean}`A`
 ({name}`TauCeti.Huber.isPowerBounded_of_isIntegral`, Wedhorn Proposition 5.30(4)). Since every ring
-of integral elements is contained in `A°`, it is the largest one. -/
+of integral elements is contained in $`A^\circ`, it is the largest one. -/
 theorem _root_.TauCeti.Huber.isRingOfIntegralElements_powerBoundedSubring :
     IsRingOfIntegralElements (powerBoundedSubring A) where
   isOpen := isOpen_powerBoundedSubring A
@@ -395,14 +401,14 @@ theorem _root_.TauCeti.Huber.isRingOfIntegralElements_powerBoundedSubring :
   le_powerBoundedSubring := le_rfl
 
 variable (A) in
-/-- The Huber pair with `A⁺ = A°`, a ring of integral elements by
+/-- The Huber pair with $`A^+ = A^\circ`, a ring of integral elements by
 {name}`TauCeti.Huber.isRingOfIntegralElements_powerBoundedSubring`. Since every ring of integral
-elements is contained in `A°`, this is the largest one. -/
+elements is contained in $`A^\circ`, this is the largest one. -/
 def powerBounded : Pair A where
   plus := powerBoundedSubring A
   isRingOfIntegralElements := isRingOfIntegralElements_powerBoundedSubring A
 
-/-- The ring of integral elements of the largest Huber pair is `A°`. -/
+/-- The ring of integral elements of the largest Huber pair is $`A^\circ`. -/
 @[simp]
 theorem powerBounded_plus : (powerBounded A).plus = powerBoundedSubring A := (rfl)
 
@@ -607,7 +613,7 @@ section PlusClosure
 
 /-- *The smallest ring of integral elements containing {lean}`X`* (Wedhorn, Remark 7.15(2)): the
 integral closure in {lean}`A` of the subring generated by {lean}`X` and the topologically nilpotent
-elements. For `X ⊆ A°` in a Huber ring it is a ring of integral elements
+elements. For $`X \subseteq A^\circ` in a Huber ring it is a ring of integral elements
 ({forward}`TauCeti.Huber.isRingOfIntegralElements_plusClosure`), and it lies in every ring of
 integral elements containing {lean}`X` ({forward}`TauCeti.Huber.plusClosure_le`). For
 $`X = \emptyset` it is the smallest ring of integral elements of {lean}`A`. -/
@@ -629,22 +635,23 @@ private theorem closure_le_plusClosure (X : Set A) :
 theorem subset_plusClosure (X : Set A) : X ⊆ plusClosure X := fun _ ha ↦
   closure_le_plusClosure X (Subring.subset_closure (Or.inl ha))
 
-/-- `A°° ⊆ plusClosure X`. -/
+/-- $`A^{\circ\circ} \subseteq \operatorname{plusClosure}(X)`. -/
 theorem mem_plusClosure_of_isTopologicallyNilpotent (X : Set A) {a : A}
     (ha : IsTopologicallyNilpotent a) : a ∈ plusClosure X :=
   closure_le_plusClosure X (Subring.subset_closure (Or.inr ha))
 
 /-- *{lean}`plusClosure X` lies in every open subring integrally closed in {lean}`A` containing
 {lean}`X`*, in particular in every ring of integral elements containing {lean}`X`: such a subring
-contains `A°°`. -/
+contains $`A^{\circ\circ}`. -/
 theorem plusClosure_le {X : Set A} {S : Subring A} (hopen : IsOpen (S : Set A))
     [IsIntegrallyClosedIn S A] (hX : X ⊆ S) : plusClosure X ≤ S :=
   Subring.integralClosure_subring_le_iff.mpr <| Subring.closure_le.mpr <|
     Set.union_subset hX fun _ ha ↦ mem_of_isTopologicallyNilpotent_of_isIntegrallyClosedIn hopen ha
 
-/-- *For `X ⊆ A°` in a Huber ring, {lean}`plusClosure X` is a ring of integral elements* (Wedhorn,
-Remark 7.15(2)): the subring generated by {lean}`X` and `A°°` is open, since `A°°` is, and consists
-of power-bounded elements, so its integral closure is a ring of integral elements. -/
+/-- *For $`X \subseteq A^\circ` in a Huber ring, {lean}`plusClosure X` is a ring of integral
+elements* (Wedhorn, Remark 7.15(2)): the subring generated by {lean}`X` and $`A^{\circ\circ}` is
+open, since $`A^{\circ\circ}` is, and consists of power-bounded elements, so its integral closure is
+a ring of integral elements. -/
 theorem isRingOfIntegralElements_plusClosure [IsTopologicalRing A] [IsHuberRing A] {X : Set A}
     (hX : X ⊆ powerBoundedSubring A) : IsRingOfIntegralElements (plusClosure X) := by
   refine Pair.isRingOfIntegralElements_integralClosure
@@ -671,8 +678,8 @@ theorem map_plusClosure_le {B : Type*} [CommRing B] [TopologicalSpace B] {f : A 
   rw [plusClosure_def, Subalgebra.mem_toSubring, mem_integralClosure_iff] at ha ⊢
   exact ha.map_of_comp_eq (f.restrict R R' hR) f (RingHom.ext fun _ ↦ rfl)
 
-/-- `plusClosure (f(A⁺) ∪ E) ⊆ B⁺` for every $`E \subseteq B^+`: $`B^+` is a ring of integral
-elements containing $`f(A^+)`. -/
+/-- $`\operatorname{plusClosure}(f(A^+) \cup E) \subseteq B^+` for every $`E \subseteq B^+`: $`B^+`
+is a ring of integral elements containing $`f(A^+)`. -/
 theorem Pair.Hom.plusClosure_image_union_le [IsTopologicalRing A] [IsHuberRing A] {B : Type*}
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B] {S : Pair A}
     {U : Pair B} (f : Hom S U) {E : Set B} (hE : E ⊆ U.plus) :

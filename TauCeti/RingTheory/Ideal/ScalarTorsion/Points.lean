@@ -9,34 +9,37 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Ideal.ScalarTorsion
 
+set_option doc.verso true
+
 /-!
 # Points of the torsion-free quotient of an algebra
 
-Let `A` be a commutative algebra over a commutative ring `R`. If `R` is a domain, then the quotient
-`A ⧸ scalarTorsionIdeal R A` is the largest torsion-free quotient of `A`. This file describes its
-points. The quotient has the same points as `A` in each torsion-free `R`-algebra. If every torsion
-element of `A` is nilpotent, then the quotient also has the same points as `A` in each reduced
-`R`-algebra, for example in a field in which a prime number is zero.
+Let $`A` be a commutative algebra over a commutative ring $`R`. If $`R` is a domain, then the
+quotient of $`A` by {name}`TauCeti.scalarTorsionIdeal` is the largest torsion-free quotient of $`A`.
+This file describes its points. The quotient has the same points as $`A` in each torsion-free
+$`R`-algebra. If every torsion element of $`A` is nilpotent, then the quotient also has the same
+points as $`A` in each reduced $`R`-algebra, for example in a field in which a prime number is zero.
 
-The hypothesis on the torsion is necessary. For `A = ℤ[x] / (2 * x)` the quotient is `ℤ`, and the
-point `x ↦ 1` of `A` in `ZMod 2` does not factor through it.
+The hypothesis on the torsion is necessary. For $`A = \mathbb{Z}[x] / (2x)` the quotient is
+$`\mathbb{Z}`, and the point $`x \mapsto 1` of $`A` in {lean}`ZMod 2` does not factor through it.
 
 ## Main definitions
 
-* `TauCeti.scalarTorsionQuotientPointsEquiv`: the points in a torsion-free algebra.
-* `TauCeti.scalarTorsionQuotientPointsEquivOfReduced`: the points in a reduced algebra, if
+* {name}`TauCeti.scalarTorsionQuotientPointsEquiv`: the points in a torsion-free algebra.
+* {name}`TauCeti.scalarTorsionQuotientPointsEquivOfReduced`: the points in a reduced algebra, if
   every torsion element is nilpotent.
 
 ## Main results
 
-* `AlgHom.scalarTorsionIdeal_le_nilradical_of_ker_le`: every torsion element of `A` is nilpotent if
-  `A` has a map to a torsion-free algebra whose kernel consists of nilpotent elements.
+* {name}`AlgHom.scalarTorsionIdeal_le_nilradical_of_ker_le`: every torsion element of $`A` is
+  nilpotent if $`A` has a map to a torsion-free algebra whose kernel consists of nilpotent
+  elements.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, the discussion
-  after Proposition VIII.3.7](https://arxiv.org/abs/2102.13459). There `A` is the algebra of
-  excursion operators over `ℤ_ℓ`.
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, the discussion
+  after Proposition VIII.3.7](https://arxiv.org/abs/2102.13459). There $`A` is the algebra of
+  excursion operators over $`\mathbb{Z}_\ell`.
 -/
 
 public section
@@ -48,8 +51,8 @@ section TorsionFree
 variable {R A : Type*} (B : Type*) [CommRing R]
 
 variable {B} in
-/-- Every scalar-torsion element of `A` is nilpotent if `A` has a map to a torsion-free algebra
-whose kernel consists of nilpotent elements. -/
+/-- Every scalar-torsion element of {lean}`A` is nilpotent if {lean}`A` has a map to a torsion-free
+algebra whose kernel consists of nilpotent elements. -/
 theorem _root_.AlgHom.scalarTorsionIdeal_le_nilradical_of_ker_le [CommSemiring A] [Algebra R A]
     [Semiring B] [Algebra R B] [Module.IsTorsionFree R B] (f : A →ₐ[R] B)
     (hf : RingHom.ker (f : A →+* B) ≤ nilradical A) : scalarTorsionIdeal R A ≤ nilradical A :=
@@ -57,8 +60,8 @@ theorem _root_.AlgHom.scalarTorsionIdeal_le_nilradical_of_ker_le [CommSemiring A
 
 variable [Ring A] [Algebra R A] [Semiring B] [Algebra R B] [Module.IsTorsionFree R B]
 
-/-- **Points in a torsion-free algebra.** The quotient of `A` by its scalar torsion has the same
-points as `A` in a torsion-free algebra. -/
+/-- *Points in a torsion-free algebra.* The quotient of {lean}`A` by its scalar torsion has the same
+points as {lean}`A` in a torsion-free algebra. -/
 def scalarTorsionQuotientPointsEquiv :
     (A ⧸ scalarTorsionIdeal R A →ₐ[R] B) ≃ (A →ₐ[R] B) :=
   Ideal.Quotient.algHomEquivOfLeKer R _ AlgHom.scalarTorsionIdeal_le_ker
@@ -80,9 +83,10 @@ section Reduced
 variable {R A : Type*} (B : Type*) [CommSemiring R] [CommRing A] [Algebra R A] [Semiring B]
   [Algebra R B] [IsReduced B]
 
-/-- **Points in a reduced algebra.** If every scalar-torsion element of `A` is nilpotent, then the
-quotient of `A` by its scalar torsion has the same points as `A` in a reduced algebra. The reduced
-algebra may have torsion, for example it may be a field of positive characteristic over `ℤ`. -/
+/-- *Points in a reduced algebra.* If every scalar-torsion element of {lean}`A` is nilpotent, then
+the quotient of {lean}`A` by its scalar torsion has the same points as {lean}`A` in a reduced
+algebra. The reduced algebra may have torsion, for example it may be a field of positive
+characteristic over $`\mathbb{Z}`. -/
 def scalarTorsionQuotientPointsEquivOfReduced (h : scalarTorsionIdeal R A ≤ nilradical A) :
     (A ⧸ scalarTorsionIdeal R A →ₐ[R] B) ≃ (A →ₐ[R] B) :=
   Ideal.Quotient.algHomEquivOfLeKer R _ fun f _ hx ↦

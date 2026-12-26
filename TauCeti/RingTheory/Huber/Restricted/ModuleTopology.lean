@@ -8,28 +8,32 @@ module
 public import TauCeti.RingTheory.Huber.Restricted.PowerSeries
 public import TauCeti.Topology.UniformSpace.UniformConvergence.Limit
 public import Mathlib.Topology.Algebra.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform coefficient topology on restricted series with module coefficients
 
-The topology on `M⟨T₁, …, Tₖ⟩` has basic zero neighbourhoods consisting of series all of whose
-coefficients lie in a prescribed zero neighbourhood of `M`. This is the topology of uniform
-convergence of coefficients. It inherits completeness and Hausdorffness separately from the
-coefficient module, and finite-support series are dense. Continuous linear maps act
-continuously coefficientwise.
+The topology on $`M\langle T_1, \ldots, T_k\rangle` has basic zero neighbourhoods consisting of
+series all of whose coefficients lie in a prescribed zero neighbourhood of $`M`. This is the
+topology of uniform convergence of coefficients. It inherits completeness and Hausdorffness
+separately from the coefficient module, and finite-support series are dense. Continuous linear maps
+act continuously coefficientwise.
 
-`restrictedMvPowerSeriesSubmoduleUniformSpace` supplies this uniform structure on the existing
-carrier `restrictedMvPowerSeriesSubmodule`. Use `open scoped TauCeti.Huber.RestrictedUniform`
-to install it together with completeness, Hausdorffness, additive compatibility and fixed-scalar
-uniform continuity under their respective hypotheses. The instances stay non-global to avoid
-clashing with the product/subtype topology available under
-`open scoped MvPowerSeries.WithPiTopology`. The algebraic restricted-series API stays available
-under either choice. Public statements select the uniform coefficient structure explicitly
-with `letI`.
+{forward (full := TauCeti.Huber.restrictedMvPowerSeriesSubmoduleUniformSpace)}`restrictedMvPowerSeriesSubmoduleUniformSpace`
+supplies this uniform structure on the existing carrier
+{forward_lean (ns := TauCeti.Huber)}`restrictedMvPowerSeriesSubmodule`. Use
+{syntax command}`open scoped TauCeti.Huber.RestrictedUniform` to install it together with
+completeness, Hausdorffness, additive compatibility and fixed-scalar uniform continuity under their
+respective hypotheses. The instances stay non-global to avoid clashing with the product/subtype
+topology available under {syntax command}`open scoped MvPowerSeries.WithPiTopology`. The
+algebraic restricted-series API stays available under either choice. Public statements select the
+uniform coefficient structure explicitly with {tactic}`letI`.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §5.6 and Remark 8.29.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §5.6 and Remark 8.29.
 -/
 
 public section
@@ -62,8 +66,9 @@ variable {k : ℕ} {A M : Type*} [Semiring A] [AddCommMonoid M] [UniformSpace M]
   [ContinuousAdd M] [Module A M] [ContinuousConstSMul A M]
 
 /-- The uniform structure of uniform convergence of coefficients on restricted series with
-module coefficients. Activate it with `open scoped TauCeti.Huber.RestrictedUniform` to
-distinguish it from the product subtype uniformity. -/
+module coefficients. Activate it with
+{syntax command}`open scoped TauCeti.Huber.RestrictedUniform` to distinguish it from the product
+subtype uniformity. -/
 @[instance_reducible]
 def restrictedMvPowerSeriesSubmoduleUniformSpace (k : ℕ) (A M : Type*) [Semiring A]
     [AddCommMonoid M] [UniformSpace M] [ContinuousAdd M] [Module A M]

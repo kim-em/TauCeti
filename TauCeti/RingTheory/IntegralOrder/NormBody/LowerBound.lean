@@ -10,35 +10,40 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.RingTheory.Semisimple.BaseChange
 import TauCeti.RingTheory.Semisimple.PositiveInvolution.RegularTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower bound `p(D) ≥ 2 ^ m` for the norm-body invariant
+# The lower bound $`p(D) \ge 2^m` for the norm-body invariant
 
-Let `D` be a finite-dimensional semisimple `ℚ`-algebra of dimension `m ≥ 1`, for instance a
-division algebra. In the real coordinates of any rational basis `b`, the norm region contains a
-bounded symmetric convex body whose volume, multiplied by the square root of the absolute regular
-discriminant of `b`, is exactly `2 ^ m`
-(`Module.Basis.two_pow_card_le_sqrt_mul_regularNormBodyVolume`). For a division algebra this is
-Masser and Wüstholz's inequality `p(D) ≥ 2 ^ m` for the normalized norm-body volume
-(`TauCeti.two_pow_finrank_le_regularNormBodyInvariant`). Together with Minkowski's theorem in the
-norm region it removes `p(D)` from the rank-one estimate for the class index of an order, which
-becomes `i₁(O) ≤ √|disc O|`.
+Let $`D` be a finite-dimensional semisimple $`\mathbb{Q}`-algebra of dimension $`m \ge 1`, for
+instance a division algebra. In the real coordinates of any rational basis $`b`, the norm region
+contains a bounded symmetric convex body whose volume, multiplied by the square root of the absolute
+regular discriminant of $`b`, is exactly $`2^m`
+({forward}`Module.Basis.two_pow_card_le_sqrt_mul_regularNormBodyVolume`). For a division algebra
+this is Masser and Wüstholz's inequality $`p(D) \ge 2^m` for the normalized norm-body volume
+({forward}`TauCeti.two_pow_finrank_le_regularNormBodyInvariant`). Together with Minkowski's theorem
+in the norm region it removes $`p(D)` from the rank-one estimate for the class index of an order,
+which becomes $`i_1(O) \le \sqrt{|\operatorname{disc} O|}`.
 
-The body is a cube. The real algebra `D_ℝ = ℝ ⊗_ℚ D` is semisimple, so it has a basis `f` of
-regular discriminant `±1` in which `N(x) ^ 2 ≤ (‖x‖² / m) ^ m`, with `N` the regular norm and
-`‖x‖` the Euclidean norm of the coordinates
-(`IsSemisimpleRing.exists_basis_abs_regularDiscr_eq_one_and_norm_sq_le`, an orthonormal basis for
-a positive involution of `D_ℝ`). The open unit cube for the sup norm in the coordinates of `f`
-therefore lies in the norm region and has volume `2 ^ m`; changing to the coordinates of `b`
-multiplies its volume and the square root of the absolute discriminant by reciprocal factors.
+The body is a cube. The real algebra $`D_{\mathbb{R}} = \mathbb{R} \otimes_{\mathbb{Q}} D` is
+semisimple, so it has a basis $`f` of regular discriminant $`\pm1` in which
+$`N(x)^2 \le (\|x\|^2 / m)^m`, with $`N` the regular norm and $`\|x\|` the Euclidean norm of the
+coordinates ({name}`IsSemisimpleRing.exists_basis_abs_regularDiscr_eq_one_and_norm_sq_le`, an
+orthonormal basis for a positive involution of $`D_{\mathbb{R}}`). The open unit cube for the sup
+norm in the coordinates of $`f` therefore lies in the norm region and has volume $`2^m`; changing to
+the coordinates of $`b` multiplies its volume and the square root of the absolute discriminant by
+reciprocal factors.
 
-Masser and Wüstholz obtain the bound from a cyclic presentation of `D` over its centre and
+Masser and Wüstholz obtain the bound from a cyclic presentation of $`D` over its centre and
 Hadamard's inequality at every place; here Hadamard's inequality is applied once, to the left
-multiplication matrices in an orthonormal basis of `D_ℝ`, and no cyclic presentation is needed.
+multiplication matrices in an orthonormal basis of $`D_{\mathbb{R}}`, and no cyclic presentation is
+needed.
 
 ## References
 
-* D. Masser and G. Wüstholz, *Factorization estimates for abelian varieties*, Publ. Math. IHÉS 81
+* D. Masser and G. Wüstholz, _Factorization estimates for abelian varieties_, Publ. Math. IHÉS 81
   (1995), §3, Lemma 3.3.
 -/
 
@@ -51,9 +56,9 @@ namespace Module.Basis
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The cube spanned by a real basis `g` of discriminant `±1` in which the regular norm is
+/-- The cube spanned by a real basis {lean}`g` of discriminant $`\pm1` in which the regular norm is
 controlled by the Euclidean norm of the coordinates, read in the coordinates of a second basis
-`c`, is an admissible body of normalized volume `2 ^ card ι`. -/
+{lean}`c`, is an admissible body of normalized volume {lean}`2 ^ Fintype.card ι`. -/
 private theorem exists_volume_mul_sqrt_regularDiscr_eq {A : Type*} [Ring A] [Algebra ℝ A]
     [Nonempty ι] (g c : Basis ι ℝ A) (hg : |Algebra.regularDiscr ℝ g| = 1)
     (hnorm : ∀ x, Algebra.norm ℝ x ^ 2 ≤
@@ -98,10 +103,10 @@ private theorem exists_volume_mul_sqrt_regularDiscr_eq {A : Type*} [Ring A] [Alg
 
 variable {D : Type*} [Ring D] [Algebra ℚ D] [IsSemisimpleRing D] [Nontrivial D]
 
-/-- **Lower bound for the norm-body volume.** For a rational basis `b` of a nontrivial
-finite-dimensional semisimple `ℚ`-algebra, the supremal volume of an admissible body in the norm
-region, multiplied by the square root of the absolute regular discriminant of `b`, is at least
-`2 ^ card ι`. -/
+/-- *Lower bound for the norm-body volume.* For a rational basis {lean}`b` of a nontrivial
+finite-dimensional semisimple $`\mathbb{Q}`-algebra, the supremal volume of an admissible body in
+the norm region, multiplied by the square root of the absolute regular discriminant of {lean}`b`, is
+at least {lean}`2 ^ Fintype.card ι`. -/
 theorem two_pow_card_le_sqrt_mul_regularNormBodyVolume (b : Basis ι ℚ D) :
     2 ^ Fintype.card ι ≤
       ENNReal.ofReal √|(Algebra.regularDiscr ℚ b : ℝ)| * b.regularNormBodyVolume := by
@@ -135,8 +140,8 @@ namespace TauCeti
 
 variable {D : Type*} [DivisionRing D] [Algebra ℚ D] [FiniteDimensional ℚ D]
 
-/-- **Masser–Wüstholz norm-body bound.** The normalized norm-body volume of a finite-dimensional
-rational division algebra `D` is at least `2 ^ dim D`. -/
+/-- *Masser–Wüstholz norm-body bound.* The normalized norm-body volume of a finite-dimensional
+rational division algebra {lean}`D` is at least $`2^{\dim D}`. -/
 theorem two_pow_finrank_le_regularNormBodyInvariant :
     (2 : ℝ) ^ finrank ℚ D ≤ regularNormBodyInvariant D := by
   classical

@@ -13,46 +13,56 @@ public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 public import TauCeti.RingTheory.Idempotented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of nondegenerate modules over an idempotented algebra
 
-Let `H` be a nonunital algebra over a commutative ring `A`. A module over `H` is a module over its
-unitization `A ⊕ H`, and `NondegMod A H` is the full subcategory of `ModuleCat (Unitization A H)` on
-the nondegenerate modules, those with `H • M = M`. For the Hecke algebra of a locally profinite
-group, with coefficients in which small compact open subgroups have invertible pro-order, these
-are the smooth representations.
+Let $`H` be a nonunital algebra over a commutative ring $`A`. A module over $`H` is a module over
+its unitization $`A \oplus H`, and {forward}`TauCeti.NondegMod` of $`A` and $`H` is the full
+subcategory of $`\operatorname{ModuleCat}(\operatorname{Unitization}(A, H))` on the
+nondegenerate modules, those with $`H \cdot M = M`. For the Hecke algebra of a locally profinite
+group, with coefficients in which small compact open subgroups have invertible pro-order,
+these are the smooth representations.
 
-When `H` is idempotented this subcategory is closed under subobjects, quotients, finite limits and
-all colimits, so it is abelian and the inclusion is exact and preserves colimits. The inclusion
-also has a right adjoint, the nondegenerate part `M ↦ H • M`, so that limits of nondegenerate
+When $`H` is idempotented this subcategory is closed under subobjects, quotients, finite limits and
+all colimits, so it is abelian and the inclusion is exact and preserves colimits. The inclusion also
+has a right adjoint, the nondegenerate part $`M \mapsto H \cdot M`, so that limits of nondegenerate
 modules are the nondegenerate parts of the limits of modules.
 
 ## Main definitions
 
-* `TauCeti.nondegenerateModuleProperty A H`: the property of a module over `A ⊕ H` of being
-  nondegenerate.
-* `TauCeti.NondegMod A H`: the category of nondegenerate modules.
-* `TauCeti.nondegeneratePartFunctor A H`: the nondegenerate part, as a functor to `NondegMod A H`.
-* `TauCeti.nondegeneratePartAdjunction A H`: the inclusion is left adjoint to the nondegenerate
-  part.
+* {forward}`TauCeti.nondegenerateModuleProperty` of $`A` and $`H`: the property of a module over
+  $`A \oplus H` of being nondegenerate.
+* {forward}`TauCeti.NondegMod` of $`A` and $`H`: the category of nondegenerate modules.
+* {forward}`TauCeti.nondegeneratePartFunctor` of $`A` and $`H`: the nondegenerate part, as a functor
+  to {forward}`TauCeti.NondegMod` of $`A` and $`H`.
+* {forward}`TauCeti.nondegeneratePartAdjunction` of $`A` and $`H`: the inclusion is left adjoint to
+  the nondegenerate part.
 
 ## Main results
 
-* `TauCeti.isNondegenerate_of_isColimit`: a colimit of nondegenerate modules is nondegenerate.
-* `TauCeti.isNondegenerate_of_isLimit`: over an idempotented algebra, a finite limit of
+* {forward}`TauCeti.isNondegenerate_of_isColimit`: a colimit of nondegenerate modules is
+  nondegenerate.
+* {forward}`TauCeti.isNondegenerate_of_isLimit`: over an idempotented algebra, a finite limit of
   nondegenerate modules is nondegenerate.
-* the instance `HasColimits` on `TauCeti.NondegMod A H`, and for idempotented `H`, the instances
-  `Abelian` and `HasLimits` on it and `Coreflective` on its inclusion into modules.
-* `TauCeti.NondegMod.epi_iff_surjective`: for idempotented `H`, the epimorphisms of nondegenerate
-  modules are the surjections.
-* `TauCeti.nondegeneratePartAdjunction_counit_app`: the counit of the coreflection is the
-  inclusion `H • M → M`; `TauCeti.coe_nondegeneratePartAdjunction_unit_app` and
-  `TauCeti.coe_nondegeneratePartAdjunction_homEquiv_apply` compute its unit and hom-equivalence.
+* the instance {name (full := CategoryTheory.Limits.HasColimits)}`HasColimits` on
+  {forward}`TauCeti.NondegMod` of $`A` and $`H`, and for idempotented $`H`, the instances
+  {name (full := CategoryTheory.Abelian)}`Abelian` and
+  {name (full := CategoryTheory.Limits.HasLimits)}`HasLimits` on it and
+  {name (full := CategoryTheory.Coreflective)}`Coreflective` on its inclusion into modules.
+* {forward}`TauCeti.NondegMod.epi_iff_surjective`: for idempotented $`H`, the epimorphisms of
+  nondegenerate modules are the surjections.
+* {forward}`TauCeti.nondegeneratePartAdjunction_counit_app`: the counit of the coreflection is the
+  inclusion $`H \cdot M \to M`; {forward}`TauCeti.coe_nondegeneratePartAdjunction_unit_app` and
+  {forward}`TauCeti.coe_nondegeneratePartAdjunction_homEquiv_apply` compute its unit and
+  hom-equivalence.
 
 ## References
 
-* J. N. Bernstein, *Le "centre" de Bernstein*, edited by P. Deligne, in *Représentations des groupes
+* J. N. Bernstein, _Le "centre" de Bernstein_, edited by P. Deligne, in *Représentations des groupes
   réductifs sur un corps local*, Hermann, Paris (1984), §1.1.
 -/
 
@@ -67,18 +77,18 @@ namespace TauCeti
 variable (A : Type u₁) (H : Type u₂) [CommRing A] [NonUnitalRing H] [Module A H]
   [IsScalarTower A H H] [SMulCommClass A H H]
 
-/-- The property of a module over the unitization `A ⊕ H` of being nondegenerate. -/
+/-- The property of a module over the unitization $`A \oplus H` of being nondegenerate. -/
 def nondegenerateModuleProperty : ObjectProperty (ModuleCat.{v} (Unitization A H)) :=
   fun M ↦ IsNondegenerate A H M
 
-/-- The category of nondegenerate modules over a nonunital `A`-algebra `H`: the full subcategory
-of modules `M` over the unitization `A ⊕ H` with `H • M = M`. -/
+/-- The category of nondegenerate modules over a nonunital {lean}`A`-algebra {lean}`H`: the full
+subcategory of modules $`M` over the unitization $`A \oplus H` with $`H \cdot M = M`. -/
 abbrev NondegMod := (nondegenerateModuleProperty.{v} A H).FullSubcategory
 
 variable {A H}
 
-/-- An object of `ModuleCat (Unitization A H)` satisfies `nondegenerateModuleProperty A H` exactly
-when it is nondegenerate. -/
+/-- An object of {lean}`ModuleCat (Unitization A H)` satisfies
+{lean}`nondegenerateModuleProperty A H` exactly when it is nondegenerate. -/
 @[simp]
 theorem nondegenerateModuleProperty_iff (M : ModuleCat.{v} (Unitization A H)) :
     nondegenerateModuleProperty A H M ↔ IsNondegenerate A H M :=
@@ -117,7 +127,7 @@ theorem isNondegenerate_of_isLimit [IsIdempotented H] {J : Type} [SmallCategory 
 
 namespace NondegMod
 
-/-- The underlying module of an object of `NondegMod A H` is nondegenerate. -/
+/-- The underlying module of an object of {lean}`NondegMod A H` is nondegenerate. -/
 theorem isNondegenerate (M : NondegMod.{v} A H) : IsNondegenerate A H M.obj :=
   M.property
 
@@ -156,8 +166,8 @@ end NondegMod
 
 variable (A H) [IsIdempotented H]
 
-/-- The nondegenerate part `H • M`, as a functor from modules over the unitization `A ⊕ H` to
-nondegenerate modules. -/
+/-- The nondegenerate part $`H \cdot M`, as a functor from modules over the unitization
+$`A \oplus H` to nondegenerate modules. -/
 @[expose, simps obj_obj map]
 def nondegeneratePartFunctor : ModuleCat.{v} (Unitization A H) ⥤ NondegMod.{v} A H where
   obj M := ⟨ModuleCat.of _ (nondegeneratePart A H M),
@@ -183,8 +193,8 @@ def nondegeneratePartAdjunction :
           -- functor, so `LinearMap.codRestrict_apply` and `Subtype.coe_eta` do not match.
           right_inv _ := rfl } }
 
-/-- The hom-equivalence of `TauCeti.nondegeneratePartAdjunction` corestricts a homomorphism
-`X → M` out of a nondegenerate module to the nondegenerate part `H • M`. -/
+/-- The hom-equivalence of {name}`TauCeti.nondegeneratePartAdjunction` corestricts a homomorphism
+$`X \to M` out of a nondegenerate module to the nondegenerate part $`H \cdot M`. -/
 theorem coe_nondegeneratePartAdjunction_homEquiv_apply (X : NondegMod.{v} A H)
     (M : ModuleCat.{v} (Unitization A H)) (f : X.obj ⟶ M) (x : X.obj) :
     Subtype.val (((nondegeneratePartAdjunction.{v} A H).homEquiv X M f).hom.hom x) = f.hom x := by
@@ -195,8 +205,8 @@ theorem coe_nondegeneratePartAdjunction_homEquiv_apply (X : NondegMod.{v} A H)
   -- unfolding the functor.
   rfl
 
-/-- The inverse hom-equivalence of `TauCeti.nondegeneratePartAdjunction` composes a homomorphism
-into `H • M` with the inclusion `H • M → M`. -/
+/-- The inverse hom-equivalence of {name}`TauCeti.nondegeneratePartAdjunction` composes a
+homomorphism into $`H \cdot M` with the inclusion $`H \cdot M \to M`. -/
 theorem nondegeneratePartAdjunction_homEquiv_symm_apply (X : NondegMod.{v} A H)
     (M : ModuleCat.{v} (Unitization A H)) (g : X ⟶ (nondegeneratePartFunctor.{v} A H).obj M) :
     ((nondegeneratePartAdjunction.{v} A H).homEquiv X M).symm g =
@@ -205,14 +215,15 @@ theorem nondegeneratePartAdjunction_homEquiv_symm_apply (X : NondegMod.{v} A H)
   -- This is the `invFun` field, so it holds by `rfl`.
   rfl
 
-/-- The unit of `TauCeti.nondegeneratePartAdjunction` at a nondegenerate module `X` sends `x` to
-itself, viewed in `H • X = X`. -/
+/-- The unit of {name}`TauCeti.nondegeneratePartAdjunction` at a nondegenerate module {lean}`X`
+sends {lean}`x` to itself, viewed in $`H \cdot X = X`. -/
 theorem coe_nondegeneratePartAdjunction_unit_app (X : NondegMod.{v} A H) (x : X.obj) :
     Subtype.val (((nondegeneratePartAdjunction.{v} A H).unit.app X).hom.hom x) = x := by
   rw [← Adjunction.homEquiv_id, coe_nondegeneratePartAdjunction_homEquiv_apply]
   simp
 
-/-- The counit of `TauCeti.nondegeneratePartAdjunction` is the inclusion `H • M → M`. -/
+/-- The counit of {name}`TauCeti.nondegeneratePartAdjunction` is the inclusion $`H \cdot M \to M`.
+-/
 @[simp]
 theorem nondegeneratePartAdjunction_counit_app (M : ModuleCat.{v} (Unitization A H)) :
     (nondegeneratePartAdjunction.{v} A H).counit.app M =
@@ -231,7 +242,7 @@ instance : HasLimits (NondegMod.{v} A H) :=
   hasLimits_of_coreflective (nondegenerateModuleProperty.{v} A H).ι
 
 variable {A H} in
-/-- **A morphism of nondegenerate modules is an epimorphism iff it is surjective**: the inclusion
+/-- *A morphism of nondegenerate modules is an epimorphism iff it is surjective*: the inclusion
 into modules is a left adjoint, so it preserves epimorphisms, and it is faithful, so it reflects
 them. -/
 theorem NondegMod.epi_iff_surjective {M N : NondegMod.{v} A H} (f : M ⟶ N) :

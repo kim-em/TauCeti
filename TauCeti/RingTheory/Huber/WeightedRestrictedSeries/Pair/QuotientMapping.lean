@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Huber.QuotientMapping
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plus rings under weighted coefficient quotients
@@ -25,15 +28,16 @@ integral-closure condition on plus rings. They apply to coefficient quotients be
 presentations, with arbitrary weights and without assuming that the base ring is Tate. Constants
 in the target plus ring are integral over the images of source constants; weighted variables lift to
 source weighted variables. The generator criterion
-`TauCeti.Huber.Pair.Hom.isQuotientMapping_of_isIntegral_weighted` then controls the entire
+{forward}`TauCeti.Huber.Pair.Hom.isQuotientMapping_of_isIntegral_weighted` then controls the entire
 completed plus ring.
 
-The pair-composition theorem `TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp`
-uses `TauCeti.Huber.Pair.Hom.IsQuotientMapping.weightedMapCompletion`.
+The pair-composition theorem
+{name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp")}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType.comp`
+uses {forward}`TauCeti.Huber.Pair.Hom.IsQuotientMapping.weightedMapCompletion`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 8.41,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 8.41,
   Definition 8.42 and Proposition 8.46.
 -/
 
@@ -47,8 +51,8 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   {S : Pair A} {k : ℕ} {T : Fin k → Set A} {hT : IsWeightFamily T}
 
-/-- **A morphism onto a completed weighted pair is a quotient mapping** as soon as it is an open
-quotient map and the constants from `A⁺` and the weighted variables `t Xᵢ` (`t ∈ Tᵢ`) are
+/-- *A morphism onto a completed weighted pair is a quotient mapping* as soon as it is an open
+quotient map and the constants from $`A^+` and the weighted variables $`t X_i` ($`t \in T_i`) are
 integral over the image of the source plus ring. -/
 theorem Hom.isQuotientMapping_of_isIntegral_weighted {W : Pair B}
     (θ : Hom W (S.weighted hT).completion) (hθ : IsOpenQuotientMap θ.toRingHom)

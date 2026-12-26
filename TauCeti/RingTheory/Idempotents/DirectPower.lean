@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Idempotents.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A principal left ideal as a finite direct power of another
 
-Let `A` be a semiring, `f` an idempotent of `A` and `ι` a finite type. Suppose given elements
-`gₐ ∈ Af` and `tₐ ∈ Ae`, for `a : ι`, with
+Let $`A` be a semiring, $`f` an idempotent of $`A` and $`\iota` a finite type. Suppose given
+elements $`g_a \in Af` and $`t_a \in Ae`, for $`a : \iota`, with
 
-* `tₐ g_b = δ_(ab) f` for all `a`, `b`, and
-* `∑ₐ gₐ tₐ = e`.
+* $`t_a g_b = \delta_{ab} f` for all $`a`, $`b`, and
+* $`\sum_a g_a t_a = e`.
 
-Then `e` is idempotent, and `TauCeti.piSpanSingletonLinearEquiv` identifies the left ideal `Ae`
-with the direct power `(Af)^ι`, by `x ↦ (x gₐ)ₐ`, with inverse `(hₐ)ₐ ↦ ∑ₐ hₐ tₐ`. Equivalently,
-`e` is the sum of the orthogonal idempotents `gₐ tₐ`, each equivalent to `f`.
+Then $`e` is idempotent, and {forward}`TauCeti.piSpanSingletonLinearEquiv` identifies the left ideal
+$`Ae` with the direct power $`(Af)^{\iota}`, by $`x \mapsto (x g_a)_a`, with inverse
+$`(h_a)_a \mapsto \sum_a h_a t_a`. Equivalently, $`e` is the sum of the orthogonal idempotents
+$`g_a t_a`, each equivalent to $`f`.
 
-Conversely, every isomorphism of left `A`-modules `Ae ≃ (Af)^ι` between left ideals of
-idempotents is of this form (`TauCeti.exists_mul_eq_ite_and_sum_mul_eq_of_linearEquiv`): `gₐ` is
-the `a`-th component of the image of `e`, and `tₐ` is the preimage of `f` placed in position `a`.
-This turns an abstract decomposition of a regular module into elements, which then transport
-along ring homomorphisms; this is how the decomposition of a nilHecke algebra into divided
+Conversely, every isomorphism of left $`A`-modules $`Ae \simeq (Af)^{\iota}` between left ideals of
+idempotents is of this form ({forward}`TauCeti.exists_mul_eq_ite_and_sum_mul_eq_of_linearEquiv`):
+$`g_a` is the $`a`-th component of the image of $`e`, and $`t_a` is the preimage of $`f` placed in
+position $`a`. This turns an abstract decomposition of a regular module into elements, which then
+transport along ring homomorphisms; this is how the decomposition of a nilHecke algebra into divided
 powers passes to the quiver Hecke algebras containing it as a corner.
 
-The same elements split every left `A`-module `M`: `TauCeti.smulTopPiLinearEquiv` identifies the
-piece `e • M` with `(f • M)^ι`, by `x ↦ (tₐ x)ₐ`, with inverse `(yₐ)ₐ ↦ ∑ₐ gₐ yₐ`. This is the
-form in which a decomposition of an idempotent passes to the functors `M ↦ eM` cutting out a
-piece of a module.
+The same elements split every left $`A`-module $`M`: {forward}`TauCeti.smulTopPiLinearEquiv`
+identifies the piece $`e \cdot M` with $`(f \cdot M)^{\iota}`, by $`x \mapsto (t_a x)_a`, with
+inverse $`(y_a)_a \mapsto \sum_a g_a y_a`. This is the form in which a decomposition of an
+idempotent passes to the functors $`M \mapsto eM` cutting out a piece of a module.
 
-The case of a single summand is the classical criterion `Ae ≅ Af` iff `e = gt`, `f = tg` for
-some `g ∈ eAf`, `t ∈ fAe` (Lam, Proposition 21.20).
+The case of a single summand is the classical criterion $`Ae \cong Af` iff $`e = gt`, $`f = tg` for
+some $`g \in eAf`, $`t \in fAe` (Lam, Proposition 21.20).
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001), §21.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001), §21.
 -/
 
 public section
@@ -53,7 +57,8 @@ variable (hg : ∀ a, g a * f = g a) (htg : ∀ a b, t a * g b = if a = b then f
   (hgt : ∑ a, g a * t a = e)
 
 include hg htg hgt in
-/-- If `∑ₐ gₐ tₐ = e`, with `gₐ f = gₐ` and `tₐ g_b = δ_(ab) f`, then `e` is idempotent. -/
+/-- If $`\sum_a g_a t_a = e`, with $`g_a f = g_a` and $`t_a g_b = \delta_{ab} f`, then {lean}`e` is
+idempotent. -/
 theorem isIdempotentElem_of_sum_mul_eq : IsIdempotentElem e := by
   have hab (a b : ι) : g a * t a * (g b * t b) = if a = b then g a * t a else 0 := by
     rw [mul_assoc, ← mul_assoc (t a), htg]
@@ -66,21 +71,22 @@ theorem isIdempotentElem_of_sum_mul_eq : IsIdempotentElem e := by
 variable (ht : ∀ a, t a * e = t a) (hf : IsIdempotentElem f)
 
 include htg hgt ht in
-/-- Each `tₐ` lies in `fA`. -/
+/-- Each $`t_a` lies in $`fA`. -/
 theorem mul_eq_self_of_mul_eq_ite (a : ι) : f * t a = t a := by
   conv_rhs => rw [← ht a, ← hgt, Finset.mul_sum]
   simp only [← mul_assoc, htg, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 include hg htg hgt in
-/-- Each `gₐ` lies in `eA`. -/
+/-- Each $`g_a` lies in $`eA`. -/
 theorem mul_eq_self_of_sum_mul_eq (a : ι) : e * g a = g a := by
   rw [← hgt, Finset.sum_mul]
   simp only [mul_assoc, htg, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hg]
 
 include hg htg hgt ht hf in
-/-- **Splitting `Ae` as `(Af)^ι`.** Given `gₐ ∈ Af` and `tₐ ∈ Ae` with `tₐ g_b = δ_(ab) f` and
-`∑ₐ gₐ tₐ = e`, the map `x ↦ (x gₐ)ₐ` is an isomorphism of left modules `Ae ≃ (Af)^ι`, with
-inverse `(hₐ)ₐ ↦ ∑ₐ hₐ tₐ`. -/
+/-- *Splitting $`Ae` as $`(Af)^{\iota}`.* Given $`g_a \in Af` and $`t_a \in Ae` with
+$`t_a g_b = \delta_{ab} f` and $`\sum_a g_a t_a = e`, the map $`x \mapsto (x g_a)_a` is an
+isomorphism of left modules $`Ae \simeq (Af)^{\iota}`, with inverse
+$`(h_a)_a \mapsto \sum_a h_a t_a`. -/
 def piSpanSingletonLinearEquiv :
     (Ideal.span {e} : Ideal A) ≃ₗ[A] (ι → (Ideal.span {f} : Ideal A)) where
   toFun x a := ⟨x * g a, (mem_span_singleton_iff_mul_eq_self hf).2 (by rw [mul_assoc, hg])⟩
@@ -118,10 +124,11 @@ variable {S M : Type*} [Semiring S] [AddCommMonoid M] [Module A M] [Module S M]
   [SMulCommClass A S M]
 
 include hg htg hgt ht hf in
-/-- **Splitting `eM` as `(fM)^ι`.** Given `gₐ ∈ Af` and `tₐ ∈ Ae` with `tₐ g_b = δ_(ab) f` and
-`∑ₐ gₐ tₐ = e`, the map `x ↦ (tₐ x)ₐ` is an isomorphism `e • M ≃ (f • M)^ι` for every left
-`A`-module `M`, with inverse `(yₐ)ₐ ↦ ∑ₐ gₐ yₐ`. It is linear over every ring `S` whose action
-on `M` commutes with that of `A`. -/
+/-- *Splitting $`eM` as $`(fM)^{\iota}`.* Given $`g_a \in Af` and $`t_a \in Ae` with
+$`t_a g_b = \delta_{ab} f` and $`\sum_a g_a t_a = e`, the map $`x \mapsto (t_a x)_a` is an
+isomorphism $`e \cdot M \simeq (f \cdot M)^{\iota}` for every left {lean}`A`-module {lean}`M`, with
+inverse $`(y_a)_a \mapsto \sum_a g_a y_a`. It is linear over every ring {lean}`S` whose action on
+{lean}`M` commutes with that of {lean}`A`. -/
 def smulTopPiLinearEquiv :
     ↥(e • (⊤ : Submodule S M)) ≃ₗ[S] (ι → ↥(f • (⊤ : Submodule S M))) where
   toFun x a := ⟨t a • (x : M),
@@ -160,8 +167,8 @@ section OfLinearEquiv
 variable (φ : (Ideal.span {e} : Ideal A) ≃ₗ[A] (ι → (Ideal.span {f} : Ideal A)))
 
 omit [Fintype ι] in
-/-- For an isomorphism `φ : Ae ≃ (Af)^ι`, the preimage `tₐ` of `f` in position `a` and the
-components `g_b` of `φ e` satisfy `tₐ g_b = δ_(ab) f`. -/
+/-- For an isomorphism $`\varphi : Ae \simeq (Af)^{\iota}`, the preimage $`t_a` of {lean}`f` in
+position {lean}`a` and the components $`g_b` of $`\varphi e` satisfy $`t_a g_b = \delta_{ab} f`. -/
 theorem coe_symm_single_mul_coe_apply_eq_ite (he : IsIdempotentElem e) (a b : ι) :
     (φ.symm (Pi.single a (spanSingletonGenerator f)) : A) * (φ (spanSingletonGenerator e) b : A) =
       if a = b then f else 0 := by
@@ -170,8 +177,8 @@ theorem coe_symm_single_mul_coe_apply_eq_ite (he : IsIdempotentElem e) (a b : ι
     (φ.symm (Pi.single a (spanSingletonGenerator f)))
   simpa [Pi.single_apply, eq_comm, apply_ite Subtype.val] using h.symm
 
-/-- For an isomorphism `φ : Ae ≃ (Af)^ι`, the components `gₐ` of `φ e` and the preimages `tₐ`
-of `f` in position `a` satisfy `∑ₐ gₐ tₐ = e`. -/
+/-- For an isomorphism $`\varphi : Ae \simeq (Af)^{\iota}`, the components $`g_a` of $`\varphi e`
+and the preimages $`t_a` of {lean}`f` in position $`a` satisfy $`\sum_a g_a t_a = e`. -/
 theorem sum_coe_apply_mul_coe_symm_single_eq (hf : IsIdempotentElem f) :
     ∑ a, (φ (spanSingletonGenerator e) a : A) *
       (φ.symm (Pi.single a (spanSingletonGenerator f)) : A) = e := by
@@ -188,11 +195,12 @@ theorem sum_coe_apply_mul_coe_symm_single_eq (hf : IsIdempotentElem f) :
 
 end OfLinearEquiv
 
-/-- **Every isomorphism `Ae ≃ (Af)^ι` comes from elements.** For idempotents `e` and `f`, an
-isomorphism of left modules `Ae ≃ (Af)^ι` yields `gₐ ∈ Af` and `tₐ ∈ Ae` with
-`tₐ g_b = δ_(ab) f` and `∑ₐ gₐ tₐ = e`: the `gₐ` are the components of the image of `e`, and
-`tₐ` is the preimage of `f` in position `a`
-(`TauCeti.coe_symm_single_mul_coe_apply_eq_ite`, `TauCeti.sum_coe_apply_mul_coe_symm_single_eq`).
+/-- *Every isomorphism $`Ae \simeq (Af)^{\iota}` comes from elements.* For idempotents {lean}`e` and
+{lean}`f`, an isomorphism of left modules $`Ae \simeq (Af)^{\iota}` yields $`g_a \in Af` and
+$`t_a \in Ae` with $`t_a g_b = \delta_{ab} f` and $`\sum_a g_a t_a = e`: the $`g_a` are the
+components of the image of {lean}`e`, and $`t_a` is the preimage of {lean}`f` in position $`a`
+({name}`TauCeti.coe_symm_single_mul_coe_apply_eq_ite`,
+{name}`TauCeti.sum_coe_apply_mul_coe_symm_single_eq`).
 -/
 theorem exists_mul_eq_ite_and_sum_mul_eq_of_linearEquiv (he : IsIdempotentElem e)
     (hf : IsIdempotentElem f)

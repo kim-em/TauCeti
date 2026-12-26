@@ -9,76 +9,87 @@ public import TauCeti.RingTheory.Huber.Restricted.ModuleTopology
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import TauCeti.Topology.Algebra.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of restricted series with module coefficients
 
-Let `A` be a semiring and `M` an `A`-module whose topology comes from a uniform additive group
-structure and on which each fixed scalar acts continuously. With the topology of uniform
-convergence of coefficients
-(`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleUniformSpace`), the module `M⟨T₁, …, Tₖ⟩` of
-restricted series behaves as the completed direct sum of copies of `M`, one for each monomial `Tˢ`.
-This file proves the corresponding universal property.
+Let $`A` be a semiring and $`M` an $`A`-module whose topology comes from a uniform additive group
+structure and on which each fixed scalar acts continuously. With the topology of uniform convergence
+of coefficients ({name}`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleUniformSpace`), the module
+$`M\langle T_1, \ldots, T_k\rangle` of restricted series behaves as the completed direct sum of
+copies of $`M`, one for each monomial $`T^s`. This file proves the corresponding universal property.
 
-Each monomial gives an `A`-linear map `m ↦ m Tˢ` from `M` to `M⟨T₁, …, Tₖ⟩`. Every restricted
-series `f` is the sum `f = ∑ₛ fₛ Tˢ` of its monomial terms in this topology
-(`hasSum_restrictedMvPowerSeriesSubmoduleMonomial`). The target `N` is a complete Hausdorff
-nonarchimedean topological `A`-module, and `(φₛ)ₛ` is a family of `A`-linear maps `M → N`,
-indexed by the monomials and equicontinuous at `0`. Then
+Each monomial gives an $`A`-linear map $`m \mapsto m T^s` from $`M` to
+$`M\langle T_1, \ldots, T_k\rangle`. Every restricted series $`f` is the sum $`f = \sum_s f_s T^s`
+of its monomial terms in this topology
+({forward (full := TauCeti.Huber.hasSum_restrictedMvPowerSeriesSubmoduleMonomial)}`hasSum_restrictedMvPowerSeriesSubmoduleMonomial`).
+The target $`N` is a complete Hausdorff nonarchimedean topological $`A`-module, and $`(\varphi_s)_s`
+is a family of $`A`-linear maps $`M \to N`, indexed by the monomials and equicontinuous at $`0`.
+Then
 
-```text
+```
 Φ(f) = ∑ₛ φₛ(fₛ)
 ```
 
-converges and defines the unique continuous `A`-linear map `Φ : M⟨T₁, …, Tₖ⟩ → N` with
-`Φ(m Tˢ) = φₛ(m)`. The equicontinuity hypothesis cannot be dropped: for every continuous linear
-`Ψ` out of `M⟨T₁, …, Tₖ⟩` the family `Ψ(· Tˢ)` is equicontinuous at `0`
-(`equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial`), because `m Tˢ` lies in the
-basic neighbourhood `{f | ∀ t, fₜ ∈ V}` of `0` as soon as `m ∈ V`. Continuous `A`-linear maps
-out of `M⟨T₁, …, Tₖ⟩` therefore correspond exactly to such families.
+converges and defines the unique continuous $`A`-linear map
+$`\Phi : M\langle T_1, \ldots, T_k\rangle \to N` with $`\Phi(m T^s) = \varphi_s(m)`. The
+equicontinuity hypothesis cannot be dropped: for every continuous linear $`\Psi` out of
+$`M\langle T_1, \ldots, T_k\rangle` the family $`\Psi(\cdot T^s)` is equicontinuous at $`0`
+({forward (full := TauCeti.Huber.equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial)}`equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial`),
+because $`m T^s` lies in the basic neighbourhood $`\{f \mid \forall t,\ f_t \in V\}` of $`0` as soon
+as $`m \in V`. Continuous $`A`-linear maps out of $`M\langle T_1, \ldots, T_k\rangle` therefore
+correspond exactly to such families.
 
-The expansion `f = ∑ₛ fₛ Tˢ`, uniqueness, and the equicontinuity of `Ψ(· Tˢ)` hold more
-generally for any uniform `A`-module `M` with continuous addition and fixed-scalar
-multiplication; `M` need not have additive inverses. The equicontinuity statement
-also needs no additive-group structure on its target. Neither completeness nor separatedness
-of `M` is used. They are needed only for `M⟨T₁, …, Tₖ⟩` itself to be complete and Hausdorff
-(`completeSpace_restrictedMvPowerSeriesSubmodule` and
-`t2Space_restrictedMvPowerSeriesSubmodule`). The completeness and the nonarchimedean property of
-`N` are what make the sums `∑ₛ φₛ(fₛ)` converge, and they are not needed for uniqueness
-(`restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous`).
+The expansion $`f = \sum_s f_s T^s`, uniqueness, and the equicontinuity of $`\Psi(\cdot T^s)` hold
+more generally for any uniform $`A`-module $`M` with continuous addition and fixed-scalar
+multiplication; $`M` need not have additive inverses. The equicontinuity statement also needs no
+additive-group structure on its target. Neither completeness nor separatedness of $`M` is used. They
+are needed only for $`M\langle T_1, \ldots, T_k\rangle` itself to be complete and Hausdorff
+({name (full := TauCeti.Huber.completeSpace_restrictedMvPowerSeriesSubmodule)}`completeSpace_restrictedMvPowerSeriesSubmodule`
+and
+{name (full := TauCeti.Huber.t2Space_restrictedMvPowerSeriesSubmodule)}`t2Space_restrictedMvPowerSeriesSubmodule`).
+The completeness and the nonarchimedean property of $`N` are what make the sums
+$`\sum_s \varphi_s(f_s)` converge, and they are not needed for uniqueness
+({forward (full := TauCeti.Huber.restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous)}`restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous`).
 
-This is the module-coefficient counterpart of the universal property of the ring `A⟨T₁, …, Tₖ⟩`
-(Wedhorn, Proposition 5.50, `existsUnique_continuous_ringHom_weightedRestrictedSubring`). That
-statement concerns the multiplicative structure, which `M⟨T₁, …, Tₖ⟩` does not have, so neither
-result implies the other.
+This is the module-coefficient counterpart of the universal property of the ring
+$`A\langle T_1, \ldots, T_k\rangle` (Wedhorn, Proposition 5.50,
+{name (scope := "TauCeti.RingTheory.Huber.WeightedEval.UniversalProperty")}`TauCeti.Huber.existsUnique_continuous_ringHom_weightedRestrictedSubring`).
+That statement concerns the multiplicative structure, which $`M\langle T_1, \ldots, T_k\rangle` does
+not have, so neither result implies the other.
 
 ## Main definitions
 
-* `TauCeti.Huber.restrictedMvPowerSeriesSubmoduleMonomial`: the monomial map `m ↦ m Tˢ`,
-  `M →ₗ[A] M⟨T₁, …, Tₖ⟩`.
-* `TauCeti.Huber.restrictedMvPowerSeriesSubmoduleLift`: the map `f ↦ ∑ₛ φₛ(fₛ)` out of
-  `M⟨T₁, …, Tₖ⟩` induced by an equicontinuous family `(φₛ)ₛ`.
+* {name}`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleMonomial`: the monomial map
+  $`m \mapsto m T^s`, an $`A`-linear map $`M \to_{A} M\langle T_1, \ldots, T_k\rangle`.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleLift`: the map
+  $`f \mapsto \sum_s \varphi_s(f_s)` out of $`M\langle T_1, \ldots, T_k\rangle` induced by an
+  equicontinuous family $`(\varphi_s)_s`.
 
 ## Main results
 
-* `TauCeti.Huber.hasSum_restrictedMvPowerSeriesSubmoduleMonomial`: every restricted series is the
-  sum of its monomial terms.
-* `TauCeti.Huber.restrictedMvPowerSeriesSubmoduleMap_monomial`: the functoriality of
-  `M ↦ M⟨T₁, …, Tₖ⟩` acts on monomials through their coefficients.
-* `TauCeti.Huber.restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous`: a continuous
-  linear map out of `M⟨T₁, …, Tₖ⟩` into a Hausdorff module is determined by its values on
-  monomials.
-* `TauCeti.Huber.continuous_restrictedMvPowerSeriesSubmoduleLift` and
-  `TauCeti.Huber.restrictedMvPowerSeriesSubmoduleLift_monomial`: the lift is continuous and takes
-  the prescribed values on monomials.
-* `TauCeti.Huber.existsUnique_continuous_linearMap_restrictedMvPowerSeriesSubmodule`: the
+* {forward}`TauCeti.Huber.hasSum_restrictedMvPowerSeriesSubmoduleMonomial`: every restricted series
+  is the sum of its monomial terms.
+* {name}`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleMap_monomial`: the functoriality of
+  $`M \mapsto M\langle T_1, \ldots, T_k\rangle` acts on monomials through their coefficients.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous`: a
+  continuous linear map out of $`M\langle T_1, \ldots, T_k\rangle` into a Hausdorff module is
+  determined by its values on monomials.
+* {forward}`TauCeti.Huber.continuous_restrictedMvPowerSeriesSubmoduleLift` and
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesSubmoduleLift_monomial`: the lift is continuous and
+  takes the prescribed values on monomials.
+* {forward}`TauCeti.Huber.existsUnique_continuous_linearMap_restrictedMvPowerSeriesSubmodule`: the
   universal property.
-* `TauCeti.Huber.equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial`: its converse,
-  that every continuous linear map out of `M⟨T₁, …, Tₖ⟩` arises from an equicontinuous family.
+* {forward}`TauCeti.Huber.equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial`: its
+  converse, that every continuous linear map out of $`M\langle T_1, \ldots, T_k\rangle` arises from
+  an equicontinuous family.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §5.6 and Proposition 5.50.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §5.6 and Proposition 5.50.
 -/
 
 public section
@@ -96,8 +107,8 @@ section Lift
 
 variable {N : Type*} [AddCommGroup N] [UniformSpace N] [Module A N]
 
-/-- The terms `φₛ(fₛ)` tend to `0`, because the coefficients `fₛ` do and the `φₛ` are
-equicontinuous at `0`. -/
+/-- The terms $`\varphi_s(f_s)` tend to $`0`, because the coefficients $`f_s` do and the
+$`\varphi_s` are equicontinuous at $`0`. -/
 private theorem tendsto_cofinite_apply_coeff {φ : (Fin k →₀ ℕ) → M →ₗ[A] N}
     (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) (f : restrictedMvPowerSeriesSubmodule k A M) :
     Tendsto (fun s ↦ φ s (((f : MvPowerSeries (Fin k) M) : (Fin k →₀ ℕ) → M) s)) cofinite
@@ -110,13 +121,14 @@ private theorem tendsto_cofinite_apply_coeff {φ : (Fin k →₀ ℕ) → M →�
 variable [IsUniformAddGroup N] [ContinuousConstSMul A N] [T2Space N] [CompleteSpace N]
   [NonarchimedeanAddGroup N]
 
-/-- The linear map `f ↦ ∑ₛ φₛ(fₛ)` out of `M⟨T₁, …, Tₖ⟩` induced by a family of linear maps
-`φₛ : M → N` equicontinuous at `0`, into a complete Hausdorff nonarchimedean module. It sends
-`m Tˢ` to `φₛ(m)` (`restrictedMvPowerSeriesSubmoduleLift_monomial`). When `M` is a uniform
-additive group it is continuous for the topology of uniform convergence of coefficients
-(`continuous_restrictedMvPowerSeriesSubmoduleLift`), and it is the unique continuous linear map
-sending `m Tˢ` to `φₛ(m)`
-(`existsUnique_continuous_linearMap_restrictedMvPowerSeriesSubmodule`). -/
+/-- The linear map $`f \mapsto \sum_s \varphi_s(f_s)` out of $`M\langle T_1, \ldots, T_k\rangle`
+induced by a family of linear maps $`\varphi_s : M \to N` equicontinuous at $`0`, into a complete
+Hausdorff nonarchimedean module. It sends $`m T^s` to $`\varphi_s(m)`
+({forward}`restrictedMvPowerSeriesSubmoduleLift_monomial`). When {lean}`M` is a uniform additive
+group it is continuous for the topology of uniform convergence of coefficients
+({forward}`continuous_restrictedMvPowerSeriesSubmoduleLift`), and it is the unique continuous linear
+map sending $`m T^s` to $`\varphi_s(m)`
+({forward}`existsUnique_continuous_linearMap_restrictedMvPowerSeriesSubmodule`). -/
 noncomputable def restrictedMvPowerSeriesSubmoduleLift (φ : (Fin k →₀ ℕ) → M →ₗ[A] N)
     (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) :
     restrictedMvPowerSeriesSubmodule k A M →ₗ[A] N where
@@ -134,7 +146,7 @@ noncomputable def restrictedMvPowerSeriesSubmoduleLift (φ : (Fin k →₀ ℕ) 
     rw [RingHom.id_apply, ← (hf.hasSum.const_smul a).tsum_eq]
     exact tsum_congr fun s ↦ map_smul (φ s) _ _
 
-/-- The lift of `(φₛ)ₛ` sends `f` to the sum of the terms `φₛ(fₛ)`. -/
+/-- The lift of $`(\varphi_s)_s` sends {lean}`f` to the sum of the terms $`\varphi_s(f_s)`. -/
 theorem hasSum_restrictedMvPowerSeriesSubmoduleLift {φ : (Fin k →₀ ℕ) → M →ₗ[A] N}
     (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) (f : restrictedMvPowerSeriesSubmodule k A M) :
     HasSum (fun s ↦ φ s (((f : MvPowerSeries (Fin k) M) : (Fin k →₀ ℕ) → M) s))
@@ -142,7 +154,7 @@ theorem hasSum_restrictedMvPowerSeriesSubmoduleLift {φ : (Fin k →₀ ℕ) →
   (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
     (tendsto_cofinite_apply_coeff hφ f)).hasSum
 
-/-- The lift of `(φₛ)ₛ` sends the monomial `m Tˢ` to `φₛ(m)`. -/
+/-- The lift of $`(\varphi_s)_s` sends the monomial $`m T^s` to $`\varphi_s(m)`. -/
 @[simp]
 theorem restrictedMvPowerSeriesSubmoduleLift_monomial {φ : (Fin k →₀ ℕ) → M →ₗ[A] N}
     (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) (s : Fin k →₀ ℕ) (m : M) :
@@ -161,7 +173,7 @@ section Uniform
 variable {k : ℕ} {A M : Type*} [Semiring A] [AddCommMonoid M] [UniformSpace M] [ContinuousAdd M]
   [Module A M] [ContinuousConstSMul A M]
 
-/-- **Every restricted series is the sum of its monomial terms**: `f = ∑ₛ fₛ Tˢ` for the
+/-- *Every restricted series is the sum of its monomial terms*: $`f = \sum_s f_s T^s` for the
 topology of uniform convergence of coefficients. -/
 theorem hasSum_restrictedMvPowerSeriesSubmoduleMonomial
     (f : restrictedMvPowerSeriesSubmodule k A M) :
@@ -198,8 +210,8 @@ theorem hasSum_restrictedMvPowerSeriesSubmoduleMonomial
   · have : t ∉ hfin.toFinset := fun h ↦ ht (hS h)
     simpa [ht] using this
 
-/-- **A continuous linear map out of `M⟨T₁, …, Tₖ⟩` is determined by its values on monomials**,
-since every restricted series is the sum of its monomial terms. -/
+/-- *A continuous linear map out of $`M\langle T_1, \ldots, T_k\rangle` is determined by its values
+on monomials*, since every restricted series is the sum of its monomial terms. -/
 theorem restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous {N : Type*}
     [AddCommMonoid N] [TopologicalSpace N] [T2Space N] [Module A N] :
     letI := restrictedMvPowerSeriesSubmoduleUniformSpace k A M;
@@ -212,8 +224,9 @@ theorem restrictedMvPowerSeriesSubmodule_linearMap_ext_of_continuous {N : Type*}
   have hf := hasSum_restrictedMvPowerSeriesSubmoduleMonomial f
   exact (hf.map Ψ hΨ).unique (by simpa only [Function.comp_def, h] using hf.map Ψ' hΨ')
 
-/-- **The converse of the universal property**: the values `Ψ(m Tˢ)` of a continuous linear map
-`Ψ` out of `M⟨T₁, …, Tₖ⟩` form a family of linear maps `M → N` equicontinuous at `0`. -/
+/-- *The converse of the universal property*: the values $`\Psi(m T^s)` of a continuous linear map
+{lean}`Ψ` out of $`M\langle T_1, \ldots, T_k\rangle` form a family of linear maps $`M \to N`
+equicontinuous at $`0`. -/
 theorem equicontinuousAt_comp_restrictedMvPowerSeriesSubmoduleMonomial {N : Type*}
     [AddCommMonoid N] [UniformSpace N] [Module A N] :
     letI := restrictedMvPowerSeriesSubmoduleUniformSpace k A M;
@@ -244,7 +257,8 @@ section Lift
 variable {N : Type*} [AddCommGroup N] [UniformSpace N] [IsUniformAddGroup N] [Module A N]
   [ContinuousConstSMul A N] [T2Space N] [CompleteSpace N] [NonarchimedeanAddGroup N]
 
-/-- The lift of `(φₛ)ₛ` is continuous for the topology of uniform convergence of coefficients. -/
+/-- The lift of $`(\varphi_s)_s` is continuous for the topology of uniform convergence of
+coefficients. -/
 theorem continuous_restrictedMvPowerSeriesSubmoduleLift {φ : (Fin k →₀ ℕ) → M →ₗ[A] N}
     (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) :
     letI := restrictedMvPowerSeriesSubmoduleUniformSpace k A M;
@@ -262,9 +276,10 @@ theorem continuous_restrictedMvPowerSeriesSubmoduleLift {φ : (Fin k →₀ ℕ)
     (hasBasis_nhds_zero_restrictedMvPowerSeriesSubmodule.mem_of_mem hV) fun f hf ↦ hWU ?_
   exact tsum_mem W.isClosed fun s ↦ hVW _ (hf s) s
 
-/-- **The universal property of `M⟨T₁, …, Tₖ⟩`.** A family of `A`-linear maps `φₛ : M → N`, one
-for each monomial and equicontinuous at `0`, into a complete Hausdorff nonarchimedean module
-extends uniquely to a continuous `A`-linear map `M⟨T₁, …, Tₖ⟩ → N` sending `m Tˢ` to `φₛ(m)`. -/
+/-- *The universal property of $`M\langle T_1, \ldots, T_k\rangle`.* A family of {lean}`A`-linear
+maps $`\varphi_s : M \to N`, one for each monomial and equicontinuous at $`0`, into a complete
+Hausdorff nonarchimedean module extends uniquely to a continuous {lean}`A`-linear map
+$`M\langle T_1, \ldots, T_k\rangle \to N` sending $`m T^s` to $`\varphi_s(m)`. -/
 theorem existsUnique_continuous_linearMap_restrictedMvPowerSeriesSubmodule
     (φ : (Fin k →₀ ℕ) → M →ₗ[A] N) (hφ : EquicontinuousAt (fun s ↦ ⇑(φ s)) 0) :
     letI := restrictedMvPowerSeriesSubmoduleUniformSpace k A M;

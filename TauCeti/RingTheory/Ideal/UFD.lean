@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.LocalProperties.Invertible
 import Mathlib.RingTheory.Localization.Submodule
 
+set_option doc.verso true
+
 /-!
 # Height-one ideals on locally factorial rings
 

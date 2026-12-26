@@ -9,61 +9,70 @@ public import TauCeti.RingTheory.Huber.Pair
 public import TauCeti.RingTheory.Huber.WeightedEval.Basic
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Huber pair `A⟨X⟩_T`
+# The Huber pair $`A\langle X\rangle_T`
 
-Let `(A, A⁺)` be a Huber pair and `T = (T₁, …, Tₖ)` a weight family of subsets of `A`. Wedhorn
-(Remark and Definition 8.41) makes the weighted restricted power-series ring `A⟨X⟩_T` into a Huber
-pair: the series all of whose coefficients satisfy `aν ∈ Tν · A⁺`,
+Let $`(A, A^+)` be a Huber pair and $`T = (T_1, \ldots, T_k)` a weight family of subsets of $`A`.
+Wedhorn (Remark and Definition 8.41) makes the weighted restricted power-series ring
+$`A\langle X\rangle_T` into a Huber pair: the series all of whose coefficients satisfy
+$`a_\nu \in T^\nu \cdot A^+`,
 
-```text
+```
 A⁺⟨X⟩_T = { ∑ aν Xν ∈ A⟨X⟩_T | aν ∈ Tν · A⁺ for every ν },
 ```
 
-form a subring (`TauCeti.Huber.weightedSubring`), and its integral closure in `A⟨X⟩_T` is a ring
-of integral elements. Wedhorn takes this pair as the source of the quotient mappings that present
-morphisms of Huber pairs topologically of finite type (Definition 8.42).
+form a subring ({name}`TauCeti.Huber.weightedSubring`), and its integral closure in
+$`A\langle X\rangle_T` is a ring of integral elements. Wedhorn takes this pair as the source of the
+quotient mappings that present morphisms of Huber pairs topologically of finite type (Definition
+8.42).
 
-The subring `A⁺⟨X⟩_T` is open since `A⁺` is, and it consists of power-bounded elements although
-`A⁺` need not be bounded: a series in it is a polynomial with coefficients in `Tν · A⁺` plus a
-series in the bounded ring of definition `A₀⟨X⟩_T`.
+The subring $`A^+\langle X\rangle_T` is open since $`A^+` is, and it consists of power-bounded
+elements although $`A^+` need not be bounded: a series in it is a polynomial with coefficients in
+$`T^\nu \cdot A^+` plus a series in the bounded ring of definition $`A_0\langle X\rangle_T`.
 
-The plus ring is the smallest closed, integrally closed subring of `A⟨X⟩_T` containing the
-constants from `A⁺` and the weighted variables `t Xᵢ` with `t ∈ Tᵢ`. Consequently a continuous
-ring homomorphism out of `A⟨X⟩_T` into a Huber pair `(B, B⁺)` is a morphism of Huber pairs as soon
-as it carries those generators into `B⁺`.
+The plus ring is the smallest closed, integrally closed subring of $`A\langle X\rangle_T` containing
+the constants from $`A^+` and the weighted variables $`t X_i` with $`t \in T_i`. Consequently a
+continuous ring homomorphism out of $`A\langle X\rangle_T` into a Huber pair $`(B, B^+)` is a
+morphism of Huber pairs as soon as it carries those generators into $`B^+`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.weighted`: the Huber pair `(A⟨X⟩_T, A⟨X⟩_T⁺)`, whose plus ring is the
-  integral closure of `A⁺⟨X⟩_T`.
-* `TauCeti.Huber.Pair.weightedHom`: the structure map `(A, A⁺) → (A⟨X⟩_T, A⟨X⟩_T⁺)`, the constant
-  series, as a morphism of Huber pairs.
+* {forward}`TauCeti.Huber.Pair.weighted`: the Huber pair
+  $`(A\langle X\rangle_T, A\langle X\rangle_T^+)`, whose plus ring is the integral closure of
+  $`A^+\langle X\rangle_T`.
+* {forward}`TauCeti.Huber.Pair.weightedHom`: the structure map
+  $`(A, A^+) \to (A\langle X\rangle_T, A\langle X\rangle_T^+)`, the constant series, as a morphism
+  of Huber pairs.
 
 ## Main results
 
-* `TauCeti.Huber.exists_mvPolynomial_sub_mem_weightedNhd_of_mem_weightedSubring`: a series of
-  `R⟨X⟩_T` is approximated by polynomials whose coefficients meet the `R` bound.
-* `TauCeti.Huber.weightedSubring_le_powerBoundedSubring`: for a Huber ring `A` and a subring
-  `R ⊆ A°`, every series with coefficients in `Tν · R` is power-bounded in `A⟨X⟩_T`.
-* `TauCeti.Huber.Pair.weightedSubring_le_weighted_plus`,
-  `TauCeti.Huber.Pair.weightedC_mem_weighted_plus` and
-  `TauCeti.Huber.Pair.weightedC_mul_weightedX_mem_weighted_plus`: the plus ring contains
-  `A⁺⟨X⟩_T`, the constants from `A⁺` and the weighted variables `t Xᵢ`.
-* `TauCeti.Huber.Pair.weighted_plus_le`: it is the smallest closed, integrally closed subring
-  containing those generators.
-* `TauCeti.Huber.Pair.weighted_plus_le_comap`: a continuous ring homomorphism out of `A⟨X⟩_T`
-  sending the generators into a ring of integral elements `B⁺` sends the whole plus ring into `B⁺`.
-* `TauCeti.Huber.PairOfDefinition.weighted_ringOfDefinition_le_weighted_plus`: the ring of
-  definition `A₀⟨X⟩_T` lies in the plus ring when `A₀ ⊆ A⁺`.
-* `TauCeti.Huber.isWeightBounded_one_weight_of_mem_plus`: every tuple in a plus ring is unit-weight
-  bounded along any ring homomorphism.
+* {forward}`TauCeti.Huber.exists_mvPolynomial_sub_mem_weightedNhd_of_mem_weightedSubring`: a series
+  of $`R\langle X\rangle_T` is approximated by polynomials whose coefficients meet the $`R` bound.
+* {forward}`TauCeti.Huber.weightedSubring_le_powerBoundedSubring`: for a Huber ring $`A` and a
+  subring $`R \subseteq A^\circ`, every series with coefficients in $`T^\nu \cdot R` is
+  power-bounded in $`A\langle X\rangle_T`.
+* {forward}`TauCeti.Huber.Pair.weightedSubring_le_weighted_plus`,
+  {forward}`TauCeti.Huber.Pair.weightedC_mem_weighted_plus` and
+  {forward}`TauCeti.Huber.Pair.weightedC_mul_weightedX_mem_weighted_plus`: the plus ring contains
+  $`A^+\langle X\rangle_T`, the constants from $`A^+` and the weighted variables $`t X_i`.
+* {forward}`TauCeti.Huber.Pair.weighted_plus_le`: it is the smallest closed, integrally closed
+  subring containing those generators.
+* {forward}`TauCeti.Huber.Pair.weighted_plus_le_comap`: a continuous ring homomorphism out of
+  $`A\langle X\rangle_T` sending the generators into a ring of integral elements $`B^+` sends the
+  whole plus ring into $`B^+`.
+* {forward}`TauCeti.Huber.PairOfDefinition.weighted_ringOfDefinition_le_weighted_plus`: the ring of
+  definition $`A_0\langle X\rangle_T` lies in the plus ring when $`A_0 \subseteq A^+`.
+* {forward}`TauCeti.Huber.isWeightBounded_one_weight_of_mem_plus`: every tuple in a plus ring is
+  unit-weight bounded along any ring homomorphism.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48 for
-  `A⟨X⟩_T` and Remark and Definition 8.41 for its plus ring.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48
+  for $`A\langle X\rangle_T` and Remark and Definition 8.41 for its plus ring.
 -/
 
 public section
@@ -81,11 +90,11 @@ section Nonarchimedean
 
 variable [NonarchimedeanRing A]
 
-/-- **Truncating a series of `R⟨X⟩_T`**: for every open subgroup `U` of `A`, a series all of whose
-coefficients meet the `R` bound differs by an element of `U⟨X⟩` from a polynomial whose
-coefficients still meet the `R` bound. Compare
-`TauCeti.Huber.exists_mvPolynomial_forall_coeff_sub_mem`, which approximates any restricted series
-but says nothing about the coefficients of the polynomial. -/
+/-- *Truncating a series of $`R\langle X\rangle_T`*: for every open subgroup {lean}`U` of {lean}`A`,
+a series all of whose coefficients meet the {lean}`R` bound differs by an element of
+$`U\langle X\rangle` from a polynomial whose coefficients still meet the {lean}`R` bound. Compare
+{name}`TauCeti.Huber.exists_mvPolynomial_forall_coeff_sub_mem`, which approximates any restricted
+series but says nothing about the coefficients of the polynomial. -/
 theorem exists_mvPolynomial_sub_mem_weightedNhd_of_mem_weightedSubring {R : Subring A}
     {f : weightedRestrictedSubring T hT} (hf : f ∈ weightedSubring T hT R) (U : OpenAddSubgroup A) :
     ∃ p : MvPolynomial (Fin k) A, (∀ ν, p.coeff ν ∈ weightMul T ν R.toAddSubgroup) ∧
@@ -109,10 +118,11 @@ end Nonarchimedean
 
 variable [IsTopologicalRing A] [IsHuberRing A]
 
-/-! ### Power-boundedness of `R⟨X⟩_T` -/
+/-! ### Power-boundedness of $`R\langle X\rangle_T` -/
 
-/-- **A series with coefficients in `Tν · R` is power-bounded** in `A⟨X⟩_T`, for a subring
-`R ⊆ A°` of a Huber ring `A`. This holds although `R` need not be bounded. -/
+/-- *A series with coefficients in $`T^\nu \cdot R` is power-bounded* in $`A\langle X\rangle_T`, for
+a subring $`R \subseteq A^\circ` of a Huber ring {lean}`A`. This holds although {lean}`R` need not
+be bounded. -/
 theorem weightedSubring_le_powerBoundedSubring {R : Subring A} (hR : R ≤ powerBoundedSubring A) :
     weightedSubring T hT R ≤ powerBoundedSubring (weightedRestrictedSubring T hT) := by
   intro f hf
@@ -136,37 +146,40 @@ namespace Pair
 
 variable (S : Pair A)
 
-/-- **The Huber pair `(A⟨X⟩_T, A⟨X⟩_T⁺)`** (Wedhorn, Remark and Definition 8.41): its plus ring is
-the integral closure in `A⟨X⟩_T` of the subring `A⁺⟨X⟩_T` of series all of whose coefficients
-satisfy `aν ∈ Tν · A⁺`. -/
+/-- *The Huber pair $`(A\langle X\rangle_T, A\langle X\rangle_T^+)`* (Wedhorn, Remark and Definition
+8.41): its plus ring is the integral closure in $`A\langle X\rangle_T` of the subring
+$`A^+\langle X\rangle_T` of series all of whose coefficients satisfy $`a_\nu \in T^\nu \cdot A^+`.
+-/
 noncomputable def weighted : Pair (weightedRestrictedSubring T hT) where
   plus := (integralClosure (weightedSubring T hT S.plus) (weightedRestrictedSubring T hT)).toSubring
   isRingOfIntegralElements := isRingOfIntegralElements_integralClosure
     (isOpen_weightedSubring hT S.isRingOfIntegralElements.isOpen)
     (weightedSubring_le_powerBoundedSubring hT S.isRingOfIntegralElements.le_powerBoundedSubring)
 
-/-- The plus ring of `A⟨X⟩_T` is the integral closure of `A⁺⟨X⟩_T`. -/
+/-- The plus ring of $`A\langle X\rangle_T` is the integral closure of $`A^+\langle X\rangle_T`. -/
 @[simp]
 theorem weighted_plus : (S.weighted hT).plus =
     (integralClosure (weightedSubring T hT S.plus) (weightedRestrictedSubring T hT)).toSubring :=
   (rfl)
 
-/-- The plus ring of `A⟨X⟩_T` contains `A⁺⟨X⟩_T`. -/
+/-- The plus ring of $`A\langle X\rangle_T` contains $`A^+\langle X\rangle_T`. -/
 theorem weightedSubring_le_weighted_plus : weightedSubring T hT S.plus ≤ (S.weighted hT).plus :=
   fun f hf ↦ algebraMap_mem (integralClosure (weightedSubring T hT S.plus) _) ⟨f, hf⟩
 
-/-- The plus ring of `A⟨X⟩_T` contains the constants from `A⁺`. -/
+/-- The plus ring of $`A\langle X\rangle_T` contains the constants from $`A^+`. -/
 theorem weightedC_mem_weighted_plus {a : A} (ha : a ∈ S.plus) :
     weightedC T hT a ∈ (S.weighted hT).plus :=
   S.weightedSubring_le_weighted_plus hT ((weightedC_mem_weightedSubring hT).mpr ha)
 
-/-- The plus ring of `A⟨X⟩_T` contains the weighted variables `t Xᵢ` with `t ∈ Tᵢ`. -/
+/-- The plus ring of $`A\langle X\rangle_T` contains the weighted variables $`t X_i` with
+$`t \in T_i`. -/
 theorem weightedC_mul_weightedX_mem_weighted_plus {i : Fin k} {t : A} (ht : t ∈ T i) :
     weightedC T hT t * weightedX T hT i ∈ (S.weighted hT).plus :=
   S.weightedSubring_le_weighted_plus hT (weightedC_mul_weightedX_mem_weightedSubring ht)
 
-/-- **`A⟨X⟩_T⁺` is the smallest closed, integrally closed subring of `A⟨X⟩_T` containing the
-constants from `A⁺` and the weighted variables `t Xᵢ` with `t ∈ Tᵢ`.** -/
+/-- *$`A\langle X\rangle_T^+` is the smallest closed, integrally closed subring of
+$`A\langle X\rangle_T` containing the constants from $`A^+` and the weighted variables $`t X_i` with
+$`t \in T_i`.* -/
 theorem weighted_plus_le {B : Subring (weightedRestrictedSubring T hT)}
     (hB : IsClosed (B : Set (weightedRestrictedSubring T hT)))
     [IsIntegrallyClosedIn B (weightedRestrictedSubring T hT)]
@@ -191,9 +204,10 @@ theorem weighted_plus_le {B : Subring (weightedRestrictedSubring T hT)}
 
 variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
-/-- **Morphisms out of `(A⟨X⟩_T, A⟨X⟩_T⁺)`**: a continuous ring homomorphism `ψ : A⟨X⟩_T → B`
-carrying the constants from `A⁺` and the weighted variables `t Xᵢ` (`t ∈ Tᵢ`) into the plus ring
-of a Huber pair `(B, B⁺)` carries all of `A⟨X⟩_T⁺` into `B⁺`. -/
+/-- *Morphisms out of $`(A\langle X\rangle_T, A\langle X\rangle_T^+)`*: a continuous ring
+homomorphism $`\psi : A\langle X\rangle_T \to B` carrying the constants from $`A^+` and the weighted
+variables $`t X_i` ($`t \in T_i`) into the plus ring of a Huber pair $`(B, B^+)` carries all of
+$`A\langle X\rangle_T^+` into $`B^+`. -/
 theorem weighted_plus_le_comap (S' : Pair B) {ψ : weightedRestrictedSubring T hT →+* B}
     (hψ : Continuous ψ) (hC : ∀ a ∈ S.plus, ψ (weightedC T hT a) ∈ S'.plus)
     (hX : ∀ i, ∀ t ∈ T i, ψ (weightedC T hT t * weightedX T hT i) ∈ S'.plus) :
@@ -203,8 +217,8 @@ theorem weighted_plus_le_comap (S' : Pair B) {ψ : weightedRestrictedSubring T h
     ((S'.plus.toAddSubgroup.isClosed_of_isOpen S'.isRingOfIntegralElements.isOpen).preimage hψ)
     hC hX
 
-/-- **The structure map `(A, A⁺) → (A⟨X⟩_T, A⟨X⟩_T⁺)`**, the constant-series embedding, as a
-morphism of Huber pairs. -/
+/-- *The structure map $`(A, A^+) \to (A\langle X\rangle_T, A\langle X\rangle_T^+)`*, the
+constant-series embedding, as a morphism of Huber pairs. -/
 noncomputable def weightedHom : Hom S (S.weighted hT) where
   toRingHom := weightedC T hT
   continuous_toRingHom := continuous_weightedC hT
@@ -216,16 +230,17 @@ theorem Hom.toRingHom_weightedHom : (S.weightedHom hT).toRingHom = weightedC T h
 
 end Pair
 
-/-- The ring of definition `A₀⟨X⟩_T` lies in the plus ring of `A⟨X⟩_T` when `A₀ ⊆ A⁺`, so the
-pair of definition `(A₀⟨X⟩_T, I⟨X⟩_T)` is compatible with the Huber pair `(A⟨X⟩_T, A⟨X⟩_T⁺)`. -/
+/-- The ring of definition $`A_0\langle X\rangle_T` lies in the plus ring of $`A\langle X\rangle_T`
+when $`A_0 \subseteq A^+`, so the pair of definition $`(A_0\langle X\rangle_T, I\langle X\rangle_T)`
+is compatible with the Huber pair $`(A\langle X\rangle_T, A\langle X\rangle_T^+)`. -/
 theorem PairOfDefinition.weighted_ringOfDefinition_le_weighted_plus (P : PairOfDefinition A)
     {S : Pair A} (hP : P.ringOfDefinition ≤ S.plus) :
     (P.weighted hT).ringOfDefinition ≤ (S.weighted hT).plus := by
   rw [PairOfDefinition.weighted_ringOfDefinition, PairOfDefinition.weightedRingOfDefinition_def]
   exact (weightedSubring_mono hP).trans (S.weightedSubring_le_weighted_plus hT)
 
-/-- A tuple of elements in the plus ring `Bplus.plus` is unit-weight bounded along any ring
-homomorphism `φ : R →+* B`. -/
+/-- A tuple of elements in the plus ring {lean}`Bplus.plus` is unit-weight bounded along any ring
+homomorphism {lean}`φ : R →+* B`. -/
 theorem isWeightBounded_one_weight_of_mem_plus {N : ℕ} {R B : Type*} [CommSemiring R]
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
     (φ : R →+* B) (Bplus : Pair B) {u : Fin N → B} (hu : ∀ i, u i ∈ Bplus.plus) :

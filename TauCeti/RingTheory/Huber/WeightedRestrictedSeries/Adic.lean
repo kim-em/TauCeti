@@ -9,32 +9,36 @@ public import TauCeti.RingTheory.Huber.AdicHom.Basic
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight families along adic homomorphisms
 
-Over Huber rings a weight family is admissible exactly when each weight set generates an open
-ideal (`TauCeti.Huber.isWeightFamily_iff_isOpen_span`). Adic homomorphisms carry open ideals to
+Over Huber rings a weight family is admissible exactly when each weight set generates an open ideal
+({name}`TauCeti.Huber.isWeightFamily_iff_isOpen_span`). Adic homomorphisms carry open ideals to
 ideals generating open ideals, so they carry weight families to weight families. For an adic
-homomorphism `λ : A → B` and weights `T` on `A`, the weighted restricted power series
-`B⟨X⟩_{λ(T)}` are therefore defined, which is what base change of `A⟨X⟩_T` along `λ` needs.
-Without adicness this fails: for `ℤ_p → ℤ_p⟦T⟧` the ideal `p · ℤ_p⟦T⟧` is not open.
+homomorphism $`\lambda : A \to B` and weights $`T` on $`A`, the weighted restricted power series
+$`B\langle X\rangle_{\lambda(T)}` are therefore defined, which is what base change of
+$`A\langle X\rangle_T` along $`\lambda` needs. Without adicness this fails: for
+$`\mathbb{Z}_p \to \mathbb{Z}_p⟦T⟧` the ideal $`p \cdot \mathbb{Z}_p⟦T⟧` is not open.
 
-The coefficient map `A → A⟨X⟩_T` into the completed weighted series is itself adic, so
-`A⟨X⟩_T` is an admissible factor of the completed tensor product of Huber rings.
+The coefficient map $`A \to A\langle X\rangle_T` into the completed weighted series is itself adic,
+so $`A\langle X\rangle_T` is an admissible factor of the completed tensor product of Huber rings.
 
 ## Main results
 
-* `TauCeti.Huber.IsAdicHom.isWeightFamily_image`: an adic homomorphism carries weight families
-  to weight families.
-* `TauCeti.Huber.isAdicHom_algebraMap_completion_weightedRestrictedSubring`: the coefficient map
-  into the completion of `A⟨X⟩_T` is adic.
+* {forward}`TauCeti.Huber.IsAdicHom.isWeightFamily_image`: an adic homomorphism carries weight
+  families to weight families.
+* {forward}`TauCeti.Huber.isAdicHom_algebraMap_completion_weightedRestrictedSubring`: the
+  coefficient map into the completion of $`A\langle X\rangle_T` is adic.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Lemma 6.20 and Remark and Definition 5.48.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Lemma 6.20 and Remark and Definition 5.48.
 -/
 
 public section
@@ -46,9 +50,10 @@ namespace TauCeti.Huber
 variable {k : ℕ} {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] {T : Fin k → Set A}
 
-/-- **An adic homomorphism carries weight families to weight families.** If `f : A → B` is adic
-and every `T i` generates an open ideal of `A`, then every `f(T i)` generates an open ideal of
-`B`, so the weighted restricted power series `B⟨X⟩_{f(T)}` are defined. -/
+/-- *An adic homomorphism carries weight families to weight families.* If $`f : A \to B` is adic and
+every {lean}`T i` generates an open ideal of {lean}`A`, then every {lean}`f '' T i` generates an
+open ideal of {lean}`B`, so the weighted restricted power series $`B\langle X\rangle_{f(T)}` are
+defined. -/
 theorem IsAdicHom.isWeightFamily_image {f : A →+* B} (hf : IsAdicHom f)
     (hT : IsWeightFamily T) : IsWeightFamily fun i ↦ f '' T i := by
   -- both rings are Huber, since `f` relates a pair of definition of each
@@ -59,8 +64,9 @@ theorem IsAdicHom.isWeightFamily_image {f : A →+* B} (hf : IsAdicHom f)
   rw [← Ideal.map_span]
   exact hf.isOpen_map (isWeightFamily_iff_isOpen_span.mp hT i)
 
-/-- **The coefficient map into the completed weighted series is adic.** It is continuous, and it
-carries open ideals of `A` to ideals generating open ideals of the completion of `A⟨X⟩_T`. -/
+/-- *The coefficient map into the completed weighted series is adic.* It is continuous, and it
+carries open ideals of {lean}`A` to ideals generating open ideals of the completion of
+$`A\langle X\rangle_T`. -/
 instance isAdicHom_algebraMap_completion_weightedRestrictedSubring [IsHuberRing A]
     {hT : IsWeightFamily T} :
     IsAdicHom (algebraMap A (Completion (weightedRestrictedSubring T hT))) := by

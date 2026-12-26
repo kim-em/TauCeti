@@ -14,12 +14,14 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.RingTheory.Localization.Module
 public import Mathlib.RingTheory.Finiteness.Small
 
+set_option doc.verso true
+
 /-!
 # Reflexive duals over normal domains
 
 Over a Noetherian integrally closed domain, the dual of every finite module is reflexive.
 In particular its double dual is a reflexive module, even when the original module has torsion.
-The assertion uses the canonical evaluation map of Mathlib's `Module.IsReflexive`.
+The assertion uses the canonical evaluation map of Mathlib's {name}`Module.IsReflexive`.
 
 In codimension at most one the local rings are principal ideal domains and finite torsion-free
 modules are free. In higher codimension dual modules have depth at least two; the local depth

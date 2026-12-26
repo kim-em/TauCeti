@@ -8,35 +8,44 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 import TauCeti.RingTheory.AdicCompletion.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient maps which become bijective modulo an ideal
 
-Let `f : R →+* S` be a ring homomorphism and `K` an ideal of `S` such that `R → S ⧸ K` is
-bijective. Then for every ideal `I` of `R`, the map `R ⧸ I → S ⧸ (I S + K)` induced by `f` is
-bijective (`Ideal.quotientMap_sup_bijective`): adding the equations of `I` on both sides keeps
-the quotients identified.
+Let $`f \colon R \to S` (a ring homomorphism) be a ring homomorphism and $`K` an ideal of $`S` such
+that $`R \to S / K` is bijective. Then for every ideal $`I` of $`R`, the map
+$`R / I \to S / (I S + K)` induced by $`f` is bijective
+({forward}`Ideal.quotientMap_sup_bijective`): adding the equations of $`I` on both sides keeps the
+quotients identified.
 
-For example, if `p` is a unit of `R`, then `R → R[t] ⧸ (tp - 1)` is bijective, so
-`R ⧸ I ≅ R[t] ⧸ (I, tp - 1)`. The analytic counterpart of this example, on stalks of holomorphic
-functions at a point where `p` does not vanish, identifies the stalks of the affine analytic models
-of a basic open subset.
+For example, if $`p` is a unit of $`R`, then $`R \to R[t] / (tp - 1)` is bijective, so
+$`R / I \cong R[t] / (I, tp - 1)`. The analytic counterpart of this example, on stalks of
+holomorphic functions at a point where $`p` does not vanish, identifies the stalks of the affine
+analytic models of a basic open subset.
 
-We also record `Ideal.quotientMap_pow_bijective`: for a principal ideal `I = (ξ)` of `R`, if
-`f : R →+* S` is surjective modulo `f ξ` and divisibility by `ξ ^ n` descends along `f`, then
-`R ⧸ I ^ n →+* S ⧸ (f ξ) ^ n` is bijective, and `Ideal.quotientMap_bijective_of_eq`, which
-transports bijectivity of `Ideal.quotientMap` along an equality of target ideals.
+We also record {forward}`Ideal.quotientMap_pow_bijective`: for a principal ideal $`I = (\xi)` of
+$`R`, if $`f \colon R \to S` (a ring homomorphism) is surjective modulo $`f \xi` and divisibility by
+$`\xi^n` descends along $`f`, then $`R / I^n \to S / (f(\xi))^n` (a ring homomorphism) is bijective,
+and {forward}`Ideal.quotientMap_bijective_of_eq`, which transports bijectivity of
+{name}`Ideal.quotientMap` along an equality of target ideals.
 
-Finally, `Ideal.map_comap_of_quotientMap_surjective` generalises Mathlib's
-`Ideal.map_comap_of_surjective`: if `f` is surjective modulo `J S` for an ideal `J` of `R`, then
-every ideal of `S` containing `J S` is extended from its contraction.
+Finally, {forward}`Ideal.map_comap_of_quotientMap_surjective` generalises Mathlib's
+{name}`Ideal.map_comap_of_surjective`: if $`f` is surjective modulo $`J S` for an ideal $`J` of
+$`R`, then every ideal of $`S` containing $`J S` is extended from its contraction.
 
 ## Provenance
 
-`Ideal.quotientMap_pow_bijective` is adapted and generalized from `New.Period.BdRPlus` in
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`Ideal.quotientMap_pow_bijective` is adapted and generalized from the source's declaration
+New.Period.BdRPlus in [src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] of
+[grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -46,17 +55,17 @@ namespace Ideal
 variable {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S} {K : Ideal S}
 
 /-- Bijectivity of a map of quotients only depends on the target ideal, not on the way it is
-written: this transports bijectivity along an equality of ideals, which `rw` cannot do inside the
-proof argument of `Ideal.quotientMap`. -/
+written: this transports bijectivity along an equality of ideals, which {tactic}`rw` cannot do
+inside the proof argument of {name}`Ideal.quotientMap`. -/
 theorem quotientMap_bijective_of_eq {I : Ideal R} {K' : Ideal S} (e : K = K')
     {h₁ : I ≤ K.comap f} {h₂ : I ≤ K'.comap f} (h : Function.Bijective (quotientMap K f h₁)) :
     Function.Bijective (quotientMap K' f h₂) := by
   subst e
   exact h
 
-/-- If `f : R →+* S` is surjective modulo `J S` for an ideal `J` of `R`, then every ideal `K` of
-`S` containing `J S` is extended from its contraction to `R`. For `J = ⊥` this is
-`Ideal.map_comap_of_surjective`. -/
+/-- If {lean}`f : R →+* S` is surjective modulo $`J S` for an ideal {lean}`J` of {lean}`R`, then
+every ideal {lean}`K` of {lean}`S` containing $`J S` is extended from its contraction to {lean}`R`.
+For $`J = \bot` this is {name}`Ideal.map_comap_of_surjective`. -/
 theorem map_comap_of_quotientMap_surjective {J : Ideal R}
     (hf : Function.Surjective (quotientMap (J.map f) f le_comap_map)) (hK : J.map f ≤ K) :
     (K.comap f).map f = K := by
@@ -72,8 +81,8 @@ theorem map_comap_of_quotientMap_surjective {J : Ideal R}
   rw [← sub_sub_cancel (f x) s]
   exact sub_mem (mem_map_of_mem f hx) (hJ hy)
 
-/-- **Adding equations to a presentation.** If `R → S ⧸ K` is bijective, then so is the map
-`R ⧸ I → S ⧸ (I S + K)` induced by `f`, for every ideal `I` of `R`. -/
+/-- *Adding equations to a presentation.* If $`R \to S / K` is bijective, then so is the map
+$`R / I \to S / (I S + K)` induced by {lean}`f`, for every ideal {lean}`I` of {lean}`R`. -/
 theorem quotientMap_sup_bijective (hf : Function.Bijective ((Ideal.Quotient.mk K).comp f))
     (I : Ideal R) :
     Function.Bijective (Ideal.quotientMap (I.map f ⊔ K) f (le_comap_of_map_le le_sup_left)) := by
@@ -88,8 +97,9 @@ theorem quotientMap_sup_bijective (hf : Function.Bijective ((Ideal.Quotient.mk K
     rw [quotientMap_mk, Ideal.Quotient.eq]
     exact mem_sup_right (Ideal.Quotient.eq.mp ha)
 
-/-- If `f : R →+* S` is surjective modulo `f ξ`, `I = (ξ)`, and divisibility by `ξ ^ n` descends
-along `f`, then the induced quotient map `R ⧸ I ^ n →+* S ⧸ (f ξ) ^ n` is bijective. -/
+/-- If {lean}`f : R →+* S` is surjective modulo {lean}`f ξ`, $`I = (\xi)`, and divisibility by
+$`\xi^n` descends along {lean}`f`, then the induced quotient map $`R / I^n \to S / (f(\xi))^n` (a
+ring homomorphism) is bijective. -/
 theorem quotientMap_pow_bijective (f : R →+* S) {I : Ideal R} {ξ : R} (hI : I = span {ξ})
     (hsurj : ∀ y : S, ∃ x : R, f ξ ∣ y - f x) (n : ℕ)
     (hdvd : ∀ x : R, f ξ ^ n ∣ f x → ξ ^ n ∣ x) :

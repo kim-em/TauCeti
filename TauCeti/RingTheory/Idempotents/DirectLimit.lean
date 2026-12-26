@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Colimit.CommonStage
 public import Mathlib.Algebra.Ring.Idempotent
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso true
+
 /-!
 # Idempotents in directed colimits
 

@@ -11,26 +11,30 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local order of an ideal
 
-The order of an ideal in a local ring is the supremum of the natural numbers `n` for which
-it is contained in the `n`-th power of the maximal ideal. Its value lies in `ℕ∞`.
+The order of an ideal in a local ring is the supremum of the natural numbers $`n` for which
+it is contained in the $`n`-th power of the maximal ideal. Its value lies in {lean}`ℕ∞`.
 The threshold characterization gives formulas for sums and generating families, including
 empty families. No Noetherian hypothesis is needed for these formulas; Krull intersection
 is needed to characterize infinite order by vanishing.
 
-`Ideal.orderAt` applies this construction after localization at a prime. It is the local
+{forward}`Ideal.orderAt` applies this construction after localization at a prime. It is the local
 algebraic order used in order-threshold loci of marked ideals, rather than the order of their
 reduced supports.
 
 Order is superadditive on products and powers of ideals. It is additive on products, and so
-multiplies by `n` on `n`-th powers, when the associated graded ring `gr_𝔪 R` has no zero divisors,
-in particular in a regular local ring, where `gr_𝔪 R` is a polynomial ring over the residue field
-(`TauCeti.IsRegularLocalRing.isDomain_associatedGraded`).
-It is not multiplicative in an arbitrary local ring: in `k[ε] ⧸ (ε²)` the maximal ideal has
-order one while its square is zero, of order `∞`.
+multiplies by $`n` on $`n`-th powers, when the associated graded ring $`gr_{\mathfrak{m}} R` has no
+zero divisors, in particular in a regular local ring, where $`gr_{\mathfrak{m}} R` is a polynomial
+ring over the residue field
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.AssociatedGraded")}`TauCeti.IsRegularLocalRing.isDomain_associatedGraded`).
+It is not multiplicative in an arbitrary local ring: in $`k[\varepsilon] / (\varepsilon^2)` the
+maximal ideal has order one while its square is zero, of order $`\infty`.
 
 This is the order convention of Bierstone–Milman, *Canonical desingularization in
 characteristic zero by blowing up the maximum strata of a local invariant* (1997),
@@ -47,7 +51,7 @@ section Local
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- The order of an ideal in a local ring, with value `∞` if it lies in every power of
+/-- The order of an ideal in a local ring, with value $`\infty` if it lies in every power of
 the maximal ideal. -/
 noncomputable def localOrder (I : Ideal R) : ℕ∞ :=
   ⨆ (n : ℕ) (_ : I ≤ maximalIdeal R ^ n), (n : ℕ∞)
@@ -56,7 +60,8 @@ noncomputable def localOrder (I : Ideal R) : ℕ∞ :=
 theorem localOrder_def (I : Ideal R) :
     I.localOrder = ⨆ (n : ℕ) (_ : I ≤ maximalIdeal R ^ n), (n : ℕ∞) := (rfl)
 
-/-- An ideal has order at least `n` exactly when it lies in the `n`-th maximal-ideal power. -/
+/-- An ideal has order at least {lean}`n` exactly when it lies in the {lean}`n`-th maximal-ideal
+power. -/
 @[simp]
 theorem natCast_le_localOrder_iff (I : Ideal R) (n : ℕ) :
     (n : ℕ∞) ≤ I.localOrder ↔ I ≤ maximalIdeal R ^ n := by
@@ -73,7 +78,8 @@ theorem natCast_le_localOrder_iff (I : Ideal R) (n : ℕ) :
   · intro h
     exact le_iSup_of_le n (le_iSup_of_le h le_rfl)
 
-/-- An ideal has finite order `n` exactly when it lies in `𝔪^n` and not in `𝔪^(n + 1)`. -/
+/-- An ideal has finite order {lean}`n` exactly when it lies in $`\mathfrak{m}^n` and not in
+$`\mathfrak{m}^{n + 1}`. -/
 theorem localOrder_eq_natCast_iff (I : Ideal R) (n : ℕ) :
     I.localOrder = n ↔ I ≤ maximalIdeal R ^ n ∧ ¬ I ≤ maximalIdeal R ^ (n + 1) := by
   refine ⟨fun h ↦ ⟨(natCast_le_localOrder_iff I n).mp h.ge, fun h1 ↦ ?_⟩, fun ⟨h1, h2⟩ ↦ ?_⟩
@@ -86,7 +92,8 @@ theorem localOrder_eq_natCast_iff (I : Ideal R) (n : ℕ) :
       exact hge
     exact le_antisymm (Order.le_of_lt_add_one hlt) ((natCast_le_localOrder_iff I n).mpr h1)
 
-/-- A principal ideal has order `1` exactly when its generator lies in `𝔪 \ 𝔪²`. -/
+/-- A principal ideal has order $`1` exactly when its generator lies in
+$`\mathfrak{m} \setminus \mathfrak{m}^2`. -/
 theorem localOrder_span_singleton_eq_one_iff (x : R) :
     (span {x}).localOrder = 1 ↔ x ∈ maximalIdeal R ∧ x ∉ maximalIdeal R ^ 2 := by
   simpa only [Nat.cast_one, pow_one, span_singleton_le_iff_mem] using
@@ -156,7 +163,7 @@ theorem localOrder_iSup {ι : Sort*} (I : ι → Ideal R) :
   simp
 
 /-- The order of a generated ideal is the infimum of the orders of the principal ideals
-of its generators. The empty infimum is `∞`. -/
+of its generators. The empty infimum is $`\infty`. -/
 theorem localOrder_span (s : Set R) :
     (span s).localOrder = ⨅ x ∈ s, (span {x}).localOrder := by
   apply ENat.eq_of_forall_natCast_le_iff
@@ -169,14 +176,15 @@ theorem localOrder_span_range {ι : Type*} (f : ι → R) :
     (span (Set.range f)).localOrder = ⨅ i, (span {f i}).localOrder := by
   rw [span_range_eq_iSup, localOrder_iSup]
 
-/-- An ideal of finite order `r` contains an element outside the `(r + 1)`-st power of the
+/-- An ideal of finite order {lean}`r` contains an element outside the $`(r + 1)`-st power of the
 maximal ideal. -/
 theorem exists_mem_notMem_maximalIdeal_pow_succ {I : Ideal R} {r : ℕ}
     (h : I.localOrder = r) : ∃ x ∈ I, x ∉ maximalIdeal R ^ (r + 1) :=
   Set.not_subset.mp ((localOrder_eq_natCast_iff I r).mp h).2
 
-/-- Local order is superadditive on products. Equality holds in a regular local ring, but not
-in general: in `k[ε] ⧸ (ε²)` the maximal ideal has order one and its square has order `∞`. -/
+/-- Local order is superadditive on products. Equality holds in a regular local ring, but not in
+general: in $`k[\varepsilon] / (\varepsilon^2)` the maximal ideal has order one and its square has
+order $`\infty`. -/
 theorem localOrder_add_le_localOrder_mul (I J : Ideal R) :
     I.localOrder + J.localOrder ≤ (I * J).localOrder := by
   cases hI : I.localOrder with
@@ -189,7 +197,7 @@ theorem localOrder_add_le_localOrder_mul (I J : Ideal R) :
       exact mul_mono ((natCast_le_localOrder_iff I r).mp hI.ge)
         ((natCast_le_localOrder_iff J s).mp hJ.ge)
 
-/-- The `n`-th power of an ideal has at least `n` times its order. -/
+/-- The {lean}`n`-th power of an ideal has at least {lean}`n` times its order. -/
 theorem nsmul_localOrder_le_localOrder_pow (I : Ideal R) (n : ℕ) :
     n • I.localOrder ≤ (I ^ n).localOrder := by
   induction n with
@@ -198,9 +206,9 @@ theorem nsmul_localOrder_le_localOrder_pow (I : Ideal R) (n : ℕ) :
     rw [succ_nsmul, pow_succ]
     exact (add_le_add ih le_rfl).trans (localOrder_add_le_localOrder_mul _ _)
 
-/-- **Ideal order is multiplicative when initial forms multiply.** If the associated graded ring
-`gr_𝔪 R` has no zero divisors, as for a regular local ring, then the order of a product of ideals
-is the sum of their orders. -/
+/-- *Ideal order is multiplicative when initial forms multiply.* If the associated graded ring
+$`gr_{\mathfrak{m}} R` has no zero divisors, as for a regular local ring, then the order of a
+product of ideals is the sum of their orders. -/
 @[simp]
 theorem localOrder_mul [NoZeroDivisors (maximalIdeal R).AssociatedGraded] (I J : Ideal R) :
     (I * J).localOrder = I.localOrder + J.localOrder := by
@@ -220,9 +228,9 @@ theorem localOrder_mul [NoZeroDivisors (maximalIdeal R).AssociatedGraded] (I J :
       refine ⟨(natCast_le_localOrder_iff _ _).mp ?_, fun h ↦ hxy (h (mul_mem_mul hxI hyJ))⟩
       simpa only [hI, hJ, Nat.cast_add] using hlower
 
-/-- **Ideal order of a power.** If `gr_𝔪 R` has no zero divisors, as for a regular local ring, the
-`n`-th power of an ideal has exactly `n` times its order. This includes `n = 0`, where both sides
-vanish, and the zero ideal, of order `∞`. -/
+/-- *Ideal order of a power.* If $`gr_{\mathfrak{m}} R` has no zero divisors, as for a regular local
+ring, the {lean}`n`-th power of an ideal has exactly {lean}`n` times its order. This includes
+$`n = 0`, where both sides vanish, and the zero ideal, of order $`\infty`. -/
 @[simp]
 theorem localOrder_pow [NoZeroDivisors (maximalIdeal R).AssociatedGraded] (I : Ideal R) (n : ℕ) :
     (I ^ n).localOrder = n • I.localOrder := by
@@ -230,8 +238,8 @@ theorem localOrder_pow [NoZeroDivisors (maximalIdeal R).AssociatedGraded] (I : I
   | zero => simp
   | succ n ih => rw [pow_succ, localOrder_mul, ih, succ_nsmul]
 
-/-- If `gr_𝔪 R` has no zero divisors, as for a regular local ring, the local order of a finite
-product of ideals is the sum of their local orders. -/
+/-- If $`gr_{\mathfrak{m}} R` has no zero divisors, as for a regular local ring, the local order of
+a finite product of ideals is the sum of their local orders. -/
 @[simp]
 theorem localOrder_prod [NoZeroDivisors (maximalIdeal R).AssociatedGraded]
     {ι : Type*} (s : Finset ι) (I : ι → Ideal R) :
@@ -294,7 +302,7 @@ theorem natCast_le_orderAt_iff (I : Ideal R) (p : PrimeSpectrum R) (n : ℕ) :
         maximalIdeal (Localization.AtPrime p.asIdeal) ^ n :=
   natCast_le_localOrder_iff _ _
 
-/-- An ideal contained in the `n`-th power of a prime has order at least `n` there. -/
+/-- An ideal contained in the {lean}`n`-th power of a prime has order at least {lean}`n` there. -/
 theorem natCast_le_orderAt_of_le_pow {I : Ideal R} {p : PrimeSpectrum R} {n : ℕ}
     (h : I ≤ p.asIdeal ^ n) : (n : ℕ∞) ≤ I.orderAt p := by
   rw [natCast_le_orderAt_iff, ← Localization.AtPrime.map_eq_maximalIdeal, ← Ideal.map_pow]
@@ -355,7 +363,7 @@ theorem orderAt_add_le_orderAt_mul (I J : Ideal R) (p : PrimeSpectrum R) :
     I.orderAt p + J.orderAt p ≤ (I * J).orderAt p := by
   simpa only [orderAt, Ideal.map_mul] using localOrder_add_le_localOrder_mul _ _
 
-/-- At a prime, the `n`-th power of an ideal has at least `n` times its order. -/
+/-- At a prime, the {lean}`n`-th power of an ideal has at least {lean}`n` times its order. -/
 theorem nsmul_orderAt_le_orderAt_pow (I : Ideal R) (n : ℕ) (p : PrimeSpectrum R) :
     n • I.orderAt p ≤ (I ^ n).orderAt p := by
   simpa only [orderAt, Ideal.map_pow] using nsmul_localOrder_le_localOrder_pow _ n
@@ -368,8 +376,8 @@ theorem orderAt_mul (I J : Ideal R) (p : PrimeSpectrum R)
     (I * J).orderAt p = I.orderAt p + J.orderAt p := by
   simp only [orderAt_def, Ideal.map_mul, localOrder_mul]
 
-/-- At a prime whose local ring has an associated graded ring without zero divisors, for instance
-a prime with regular localization, the `n`-th power of an ideal has exactly `n` times its
+/-- At a prime whose local ring has an associated graded ring without zero divisors, for instance a
+prime with regular localization, the {lean}`n`-th power of an ideal has exactly {lean}`n` times its
 order. -/
 @[simp]
 theorem orderAt_pow (I : Ideal R) (n : ℕ) (p : PrimeSpectrum R)

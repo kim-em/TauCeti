@@ -13,6 +13,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Index
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import TauCeti.RingTheory.Ideal.Extended
 
+set_option doc.verso true
+
 /-!
 # Unitary subgroups of star-orders
 
@@ -22,7 +24,7 @@ In particular, nested star-orders give a finite-index inclusion of unitary group
 
 ## References
 
-* J. Voight, *Quaternion algebras*, §38.3.1.
+* J. Voight, _Quaternion algebras_, §38.3.1.
 -/
 
 public section

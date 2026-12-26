@@ -11,38 +11,42 @@ public import TauCeti.RingTheory.Huber.Uniform
 import Mathlib.Topology.Baire.CompleteMetrizable
 import TauCeti.RingTheory.Huber.ZeroSequenceOfUnits
 import TauCeti.Topology.Algebra.OpenMapping.Henkel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Perfect complete Tate rings of characteristic `p`
+# Perfect complete Tate rings of characteristic $`p`
 
-Let `R` be a complete Hausdorff Tate ring of characteristic `p` which is perfect, so that
-Frobenius `φ : R → R`, `x ↦ x ^ p`, is a bijective ring endomorphism. Frobenius is continuous;
-by the open mapping theorem it is also open, so its inverse is continuous too. Openness bounds
-`p`-th roots: if `R₀` is a ring of definition and `ϖ ∈ R₀` a pseudouniformiser, then for some
-`c` every `x` with `x ^ p ∈ ϖ ^ c R₀` lies in `R₀`. Iterating this bounds `R°`, so `R` is
-uniform. This is the uniformity half of the statement that, in characteristic `p`, perfectoid
-Tate rings are exactly the perfect complete Tate rings.
+Let $`R` be a complete Hausdorff Tate ring of characteristic $`p` which is perfect, so that
+Frobenius $`\varphi : R \to R`, $`x \mapsto x^p`, is a bijective ring endomorphism. Frobenius is
+continuous; by the open mapping theorem it is also open, so its inverse is continuous too. Openness
+bounds $`p`-th roots: if $`R_0` is a ring of definition and $`\varpi \in R_0` a pseudouniformiser,
+then for some $`c` every $`x` with $`x^p \in \varpi^c R_0` lies in $`R_0`. Iterating this bounds
+$`R^\circ`, so $`R` is uniform. This is the uniformity half of the statement that, in characteristic
+$`p`, perfectoid Tate rings are exactly the perfect complete Tate rings.
 
 ## Main results
 
-* `TauCeti.Huber.isOpenMap_frobenius`: Frobenius is an open map.
-* `TauCeti.Huber.continuous_iterateFrobeniusEquiv_symm`: taking `p ^ n`-th roots is continuous.
-* `TauCeti.Huber.IsUniform.of_perfectRing`: `R` is uniform.
-* `RingHom.perfectRing_topologicalClosure_range`: the closure of a perfect ring's image in `R`
-  is perfect; no topology on the source or continuity of the homomorphism is required.
+* {forward}`TauCeti.Huber.isOpenMap_frobenius`: Frobenius is an open map.
+* {forward}`TauCeti.Huber.continuous_iterateFrobeniusEquiv_symm`: taking $`p^n`-th roots is
+  continuous.
+* {forward}`TauCeti.Huber.IsUniform.of_perfectRing`: $`R` is uniform.
+* {forward}`RingHom.perfectRing_topologicalClosure_range`: the closure of a perfect ring's image in
+  $`R` is perfect; no topology on the source or continuity of the homomorphism is required.
 
 ## Implementation notes
 
-Henkel's open mapping theorem `TauCeti.HasZeroSequenceOfUnits.isOpenMap` is applied to Frobenius
-as an `R`-equivariant map `R → R`, with `R` acting on the source by multiplication and on the
-target through Frobenius, `a • y = a ^ p * y`. Both actions live on the type `R`, so the target
-is taken to be the top additive subgroup `(⊤ : AddSubgroup R)`, a copy of `R` on which `R` has
-no action of its own.
+Henkel's open mapping theorem {name}`TauCeti.HasZeroSequenceOfUnits.isOpenMap` is applied to
+Frobenius as an $`R`-equivariant map $`R \to R`, with $`R` acting on the source by multiplication
+and on the target through Frobenius, $`a \cdot y = a^p \cdot y`. Both actions live on the type $`R`,
+so the target is taken to be the top additive subgroup $`\top`, the top {name}`AddSubgroup` of $`R`,
+a copy of $`R` on which $`R` has no action of its own.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, proof of Proposition 3.5.
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Remark 3.0.3.
+* P. Scholze, _Étale cohomology of diamonds_, proof of Proposition 3.5.
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Remark 3.0.3.
 -/
 
 public section
@@ -54,8 +58,9 @@ namespace TauCeti.Huber
 variable {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
   [IsTateRing R] [CompleteSpace R] [T2Space R]
 
-/-- **Frobenius is open** on a perfect complete Hausdorff Tate ring of characteristic `p`, by the
-open mapping theorem. In other words, the inverse `x ↦ x ^ (1 / p)` of Frobenius is continuous. -/
+/-- *Frobenius is open* on a perfect complete Hausdorff Tate ring of characteristic {lean}`p`, by
+the open mapping theorem. In other words, the inverse $`x \mapsto x^{1 / p}` of Frobenius is
+continuous. -/
 theorem isOpenMap_frobenius (p : ℕ) [Fact p.Prime] [CharP R p] [PerfectRing R p] :
     IsOpenMap (frobenius R p) := by
   -- the target of Henkel's theorem: a copy of `R`, acted on by `R` through Frobenius
@@ -90,8 +95,8 @@ theorem isOpenMap_frobenius (p : ℕ) [Fact p.Prime] [CharP R p] [PerfectRing R 
   rw [hφ]
   exact hN.isOpenMap_subtypeVal.comp hf
 
-/-- The `p ^ n`-th root map `(iterateFrobeniusEquiv R p n).symm` is continuous on a perfect
-complete Hausdorff Tate ring of characteristic `p`. -/
+/-- The $`p^n`-th root map {lean}`(iterateFrobeniusEquiv R p n).symm` is continuous on a perfect
+complete Hausdorff Tate ring of characteristic {lean}`p`. -/
 @[fun_prop, continuity]
 theorem continuous_iterateFrobeniusEquiv_symm (p : ℕ) [Fact p.Prime] [CharP R p]
     [PerfectRing R p] (n : ℕ) : Continuous (iterateFrobeniusEquiv R p n).symm := by
@@ -103,8 +108,9 @@ theorem continuous_iterateFrobeniusEquiv_symm (p : ℕ) [Fact p.Prime] [CharP R 
     rw [iterateFrobeniusEquiv_symm_add, iterateFrobeniusEquiv_one, RingEquiv.coe_trans]
     exact ih.comp h1
 
-/-- **A perfect complete Hausdorff Tate ring of characteristic `p` is uniform** (Scholze, *Étale
-cohomology of diamonds*, proof of Proposition 3.5): its power-bounded subring `R°` is bounded. -/
+/-- *A perfect complete Hausdorff Tate ring of characteristic {lean}`p` is uniform* (Scholze, *Étale
+cohomology of diamonds*, proof of Proposition 3.5): its power-bounded subring $`R^\circ` is bounded.
+-/
 theorem IsUniform.of_perfectRing (p : ℕ) [Fact p.Prime] [CharP R p] [PerfectRing R p] :
     IsUniform R := by
   obtain ⟨P⟩ := IsHuberRing.nonempty_pairOfDefinition (A := R)

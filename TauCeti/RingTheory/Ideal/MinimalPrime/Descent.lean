@@ -9,19 +9,21 @@ public import TauCeti.LinearAlgebra.TensorProduct.FiniteExtension
 public import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
 public import TauCeti.RingTheory.Ideal.MinimalPrime.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Descent of minimal primes to a finite field extension
 
-For an algebraic field extension `L / K`, finitely many minimal primes of `L ⊗[K] A` can
+For an algebraic field extension $`L / K`, finitely many minimal primes of $`L \otimes_{K} A` can
 already be distinguished over a finite intermediate field. Contraction then gives a bijection
 on minimal primes. This also holds over every larger intermediate field, so the field of
 definition may be enlarged to accommodate other finite splitting problems.
 
-The finiteness hypothesis on the minimal primes holds whenever `L ⊗[K] A` is Noetherian.
+The finiteness hypothesis on the minimal primes holds whenever $`L \otimes_{K} A` is Noetherian.
 
 ## References
 
-* The Stacks Project, Section 33.8, *Geometrically irreducible schemes*.
+* The Stacks Project, Section 33.8, _Geometrically irreducible schemes_.
 -/
 
 public section

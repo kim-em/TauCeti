@@ -16,52 +16,57 @@ import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated primes and regular elements
 
-Facts about the associated primes of a module `M` over a commutative ring `R`. The first is used
-to bound the depth of `M` by the dimensions `dim (R ⧸ p)` of its associated primes `p`:
+Facts about the associated primes of a module $`M` over a commutative ring $`R`. The first is used
+to bound the depth of $`M` by the dimensions $`\dim (R / p)` of its associated primes $`p`:
 
-* `IsAssociatedPrime.exists_le_isAssociatedPrime_quotSMulTop`: if `R` is Noetherian, `M` is
-  finite, and `x` is `M`-regular and lies in the Jacobson radical of the annihilator of `M`, then
-  every associated prime of `M` lies in an associated prime of `M ⧸ x M`. This comes from
-  Nakayama's lemma applied to the elements of `M` killed by `p`.
+* {forward}`IsAssociatedPrime.exists_le_isAssociatedPrime_quotSMulTop`: if $`R` is Noetherian, $`M`
+  is finite, and $`x` is $`M`-regular and lies in the Jacobson radical of the annihilator of $`M`,
+  then every associated prime of $`M` lies in an associated prime of $`M / x M`. This comes from
+  Nakayama's lemma applied to the elements of $`M` killed by $`p`.
 
 A separate fact describes the associated primes of a reduced ring:
 
-* `IsAssociatedPrime.mem_minimalPrimes_of_isReduced`: every associated prime of a reduced ring is
-  a minimal prime.
+* {forward}`IsAssociatedPrime.mem_minimalPrimes_of_isReduced`: every associated prime of a reduced
+  ring is a minimal prime.
 
-For an `R`-algebra `S`, two facts compare the associated primes of an `S`-module `M` over `S`
-and over `R`, using `Submodule.comap_colon_singleton` from `TauCeti.RingTheory.Ideal.Colon`:
+For an $`R`-algebra $`S`, two facts compare the associated primes of an $`S`-module $`M` over $`S`
+and over $`R`, using {name}`Submodule.comap_colon_singleton` from
+{module}`TauCeti.RingTheory.Ideal.Colon`:
 
-* `IsAssociatedPrime.comap`: the contraction of an associated prime over `S` is an associated
-  prime over `R`.
-* `IsAssociatedPrime.exists_isAssociatedPrime_comap_eq`: if `S` is Noetherian, every maximal ideal
-  of `R` that is an associated prime over `R` is such a contraction.
+* {forward}`IsAssociatedPrime.comap`: the contraction of an associated prime over $`S` is an
+  associated prime over $`R`.
+* {forward}`IsAssociatedPrime.exists_isAssociatedPrime_comap_eq`: if $`S` is Noetherian, every
+  maximal ideal of $`R` that is an associated prime over $`R` is such a contraction.
 
 Over a Noetherian ring, prime avoidance characterises the ideals containing a regular element:
 
-* `Ideal.exists_mem_isSMulRegular_iff_of_finite_associatedPrimes`,
-  `Ideal.exists_mem_isSMulRegular_iff`: an ideal `I` contains an `M`-regular element if and only if
-  it lies in no associated prime of `M`, for `M` with finitely many associated primes, in
-  particular for `M` finite (Stacks, Tag 00LL).
+* {forward}`Ideal.exists_mem_isSMulRegular_iff_of_finite_associatedPrimes`,
+  {forward}`Ideal.exists_mem_isSMulRegular_iff`: an ideal $`I` contains an $`M`-regular element if
+  and only if it lies in no associated prime of $`M`, for $`M` with finitely many associated primes,
+  in particular for $`M` finite (Stacks, Tag 00LL).
 
 For a finitely generated ideal over an arbitrary commutative ring, associatedness still admits
 direct annihilator and linear-map characterizations without assuming the ring is Noetherian:
 
-* `Ideal.FG.isAssociatedPrime_iff`: a finitely generated prime ideal is an associated prime of `M`
-  if and only if it is the exact annihilator of some element of `M` (weakening
-  `[IsNoetherianRing R]` in Mathlib's `isAssociatedPrime_iff`).
-* `Ideal.FG.isAssociatedPrime_iff_exists_smul_eq_zero`: a finitely generated maximal ideal is an
-  associated prime of `M` if and only if it annihilates a nonzero element of `M`.
-* `Ideal.FG.isAssociatedPrime_iff_nontrivial_linearMap`: a finitely generated maximal ideal `m` is
-  an associated prime of `M` if and only if `(R ⧸ m) →ₗ[R] M` is nontrivial.
+* {forward}`Ideal.FG.isAssociatedPrime_iff`: a finitely generated prime ideal is an associated prime
+  of $`M` if and only if it is the exact annihilator of some element of $`M` (weakening
+  the hypothesis {forward_lean}`IsNoetherianRing R` in Mathlib's {name}`isAssociatedPrime_iff`).
+* {forward}`Ideal.FG.isAssociatedPrime_iff_exists_smul_eq_zero`: a finitely generated maximal ideal
+  is an associated prime of $`M` if and only if it annihilates a nonzero element of $`M`.
+* {forward}`Ideal.FG.isAssociatedPrime_iff_nontrivial_linearMap`: a finitely generated maximal ideal
+  $`m` is an associated prime of $`M` if and only if the space of $`R`-linear maps from $`R ⧸ m` to
+  $`M` is nontrivial.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, proof of Theorem 17.2.
+* H. Matsumura, _Commutative Ring Theory_, proof of Theorem 17.2.
 -/
 
 public section
@@ -73,8 +78,8 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R] {p : Ideal R}
 
 /-- Every associated prime of a reduced ring is a minimal prime: an associated prime is the
-radical of the annihilator of some `x ≠ 0`, so it lies in a minimal prime that does not contain
-`x`. -/
+radical of the annihilator of some $`x \ne 0`, so it lies in a minimal prime that does not contain
+$`x`. -/
 theorem IsAssociatedPrime.mem_minimalPrimes_of_isReduced [IsReduced R]
     (hp : IsAssociatedPrime p R) : p ∈ minimalPrimes R := by
   obtain ⟨hp, x, rfl⟩ := hp
@@ -99,9 +104,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {p : Ideal R}
 
 namespace IsAssociatedPrime
 
-/-- Let `M` be a finite module over a Noetherian ring and `x` an `M`-regular element of the
-Jacobson radical of the annihilator of `M`. Every associated prime of `M` is contained in an
-associated prime of `M ⧸ x M`. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring and {lean}`x` an {lean}`M`-regular
+element of the Jacobson radical of the annihilator of {lean}`M`. Every associated prime of {lean}`M`
+is contained in an associated prime of $`M / x M`. -/
 theorem exists_le_isAssociatedPrime_quotSMulTop [IsNoetherianRing R] [Module.Finite R M] {x : R}
     (hp : IsAssociatedPrime p M) (reg : IsSMulRegular M x)
     (hx : x ∈ (Module.annihilator R M).jacobson) :
@@ -142,9 +147,9 @@ section RegularElements
 
 variable [IsNoetherianRing R]
 
-/-- **Prime avoidance for regular elements.** An ideal `I` of a Noetherian ring contains an
-element that is regular on a module `M` with finitely many associated primes if and only if `I`
-is contained in no associated prime of `M`. This generalises the finite-module case
+/-- *Prime avoidance for regular elements.* An ideal {lean}`I` of a Noetherian ring contains an
+element that is regular on a module {lean}`M` with finitely many associated primes if and only if
+{lean}`I` is contained in no associated prime of {lean}`M`. This generalises the finite-module case
 (Stacks, Tag 00LL). -/
 theorem Ideal.exists_mem_isSMulRegular_iff_of_finite_associatedPrimes
     (hfin : (associatedPrimes R M).Finite) (I : Ideal R) :
@@ -163,9 +168,9 @@ theorem Ideal.exists_mem_isSMulRegular_iff_of_finite_associatedPrimes
 
 variable [Module.Finite R M]
 
-/-- **Prime avoidance for regular elements.** An ideal `I` of a Noetherian ring contains an
-element that is regular on a finite module `M` if and only if `I` is contained in no associated
-prime of `M`. -/
+/-- *Prime avoidance for regular elements.* An ideal {lean}`I` of a Noetherian ring contains an
+element that is regular on a finite module {lean}`M` if and only if {lean}`I` is contained in no
+associated prime of {lean}`M`. -/
 theorem Ideal.exists_mem_isSMulRegular_iff (I : Ideal R) :
     (∃ a ∈ I, IsSMulRegular M a) ↔ ∀ p ∈ associatedPrimes R M, ¬ I ≤ p :=
   I.exists_mem_isSMulRegular_iff_of_finite_associatedPrimes (associatedPrimes.finite R M)
@@ -179,17 +184,17 @@ variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] [AddCom
 
 namespace IsAssociatedPrime
 
-/-- An associated prime of an `S`-module `M` contracts to an associated prime of `M` as an
-`R`-module. -/
+/-- An associated prime of an {lean}`S`-module {lean}`M` contracts to an associated prime of
+{lean}`M` as an {lean}`R`-module. -/
 theorem comap {q : Ideal S} (hq : IsAssociatedPrime q M) :
     IsAssociatedPrime (q.comap (algebraMap R S)) M := by
   obtain ⟨hq, x, rfl⟩ := hq
   exact ⟨Ideal.comap_isPrime _ _, x, by
     rw [Ideal.comap_radical, Submodule.comap_colon_singleton, Submodule.restrictScalars_bot]⟩
 
-/-- Let `S` be a Noetherian `R`-algebra. A maximal ideal of `R` that is an associated prime of an
-`S`-module `M`, viewed as an `R`-module, is the contraction of an associated prime of `M` over
-`S`. -/
+/-- Let {lean}`S` be a Noetherian {lean}`R`-algebra. A maximal ideal of {lean}`R` that is an
+associated prime of an {lean}`S`-module {lean}`M`, viewed as an {lean}`R`-module, is the contraction
+of an associated prime of {lean}`M` over {lean}`S`. -/
 theorem exists_isAssociatedPrime_comap_eq [IsNoetherianRing S] {p : Ideal R} [hmax : p.IsMaximal]
     (hp : IsAssociatedPrime p M) :
     ∃ q : Ideal S, IsAssociatedPrime q M ∧ q.comap (algebraMap R S) = p := by
@@ -216,9 +221,9 @@ section AddCommMonoid
 
 variable {R M : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- A finitely generated prime ideal is an associated prime of `M` if and only if it is the exact
-annihilator of some element of `M`. This weakens `[IsNoetherianRing R]` in Mathlib's
-`isAssociatedPrime_iff` to `p.FG`. -/
+/-- A finitely generated prime ideal is an associated prime of {lean}`M` if and only if it is the
+exact annihilator of some element of {lean}`M`. This weakens {lean}`[IsNoetherianRing R]` in
+Mathlib's {name}`isAssociatedPrime_iff` to {lean}`p.FG`. -/
 theorem isAssociatedPrime_iff {p : Ideal R} (hp : p.FG) :
     IsAssociatedPrime p M ↔ p.IsPrime ∧ ∃ x : M, p = (⊥ : Submodule R M).colon {x} := by
   refine ⟨fun ⟨hp', x, hx⟩ ↦ ⟨hp', ?_⟩, fun ⟨hp', x, hx⟩ ↦ ⟨hp', x, by rw [← hx, hp'.radical]⟩⟩
@@ -270,8 +275,8 @@ theorem isAssociatedPrime_iff {p : Ideal R} (hp : p.FG) :
     exact hw0 <| ((Module.End.isUnit_iff _).1 (IsLocalizedModule.map_units f t)).1 (by
       simpa [Module.algebraMap_end_apply] using htw)
 
-/-- A finitely generated maximal ideal is an associated prime of `M` if and only if some nonzero
-element of `M` is annihilated by it. -/
+/-- A finitely generated maximal ideal is an associated prime of {lean}`M` if and only if some
+nonzero element of {lean}`M` is annihilated by it. -/
 theorem isAssociatedPrime_iff_exists_smul_eq_zero {m : Ideal R} [m.IsMaximal] (hm : m.FG) :
     IsAssociatedPrime m M ↔ ∃ x : M, x ≠ 0 ∧ ∀ r ∈ m, r • x = 0 := by
   rw [hm.isAssociatedPrime_iff, and_iff_right (Ideal.IsMaximal.isPrime ‹_›)]
@@ -288,8 +293,8 @@ section AddCommGroup
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- A finitely generated maximal ideal `m` is an associated prime of `M` if and only if there is a
-nonzero `R`-linear map `R ⧸ m →ₗ[R] M`. -/
+/-- A finitely generated maximal ideal {lean}`m` is an associated prime of {lean}`M` if and only if
+there is a nonzero {lean}`R`-linear map {lean}`R ⧸ m →ₗ[R] M`. -/
 theorem isAssociatedPrime_iff_nontrivial_linearMap {m : Ideal R} [m.IsMaximal] (hm : m.FG) :
     IsAssociatedPrime m M ↔ Nontrivial ((R ⧸ m) →ₗ[R] M) := by
   rw [(m.quotientLinearMapEquivTorsionBySet M).nontrivial_congr, nontrivial_iff_exists_ne 0,

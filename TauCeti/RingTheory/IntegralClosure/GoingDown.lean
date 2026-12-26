@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.IntegralClosure.GoingDown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Going down for torsion-free integral algebras
 
-Mathlib proves going down for an integral extension `R ⊆ S` of an integrally closed domain `R`
-when `S` is a domain (Stacks, Proposition 10.38.7 (00H8)). This file removes the requirement that
-`S` be a domain, replacing injectivity of `R → S` by torsion-freeness of `S` as an `R`-module.
+Mathlib proves going down for an integral extension $`R \subseteq S` of an integrally closed domain
+$`R` when $`S` is a domain (Stacks, Proposition 10.38.7 (00H8)). This file removes the requirement
+that $`S` be a domain, replacing injectivity of $`R \to S` by torsion-freeness of $`S` as an
+$`R`-module.
 
-A prime `Q` of `S` contains a minimal prime `𝔭` of `S`. Elements of a minimal prime are zero
-divisors, while torsion-freeness makes the image of every nonzero element of `R` a
-non-zero-divisor, so `𝔭` lies over the zero ideal of `R`. Thus `S ⧸ 𝔭` is an integral extension
-domain of `R`, Mathlib's theorem applies to it, and primes of `S ⧸ 𝔭` pull back to primes of `S`
-below `Q`.
+A prime $`Q` of $`S` contains a minimal prime $`\mathfrak{p}` of $`S`. Elements of a minimal prime
+are zero divisors, while torsion-freeness makes the image of every nonzero element of $`R` a
+non-zero-divisor, so $`\mathfrak{p}` lies over the zero ideal of $`R`. Thus $`S / \mathfrak{p}` is
+an integral extension domain of $`R`, Mathlib's theorem applies to it, and primes of
+$`S / \mathfrak{p}` pull back to primes of $`S` below $`Q`.
 
-Torsion-freeness cannot be dropped. Over an integrally closed local domain `(R, 𝔪)` of
-positive dimension, the finite algebra `R × R ⧸ 𝔪` has the prime `R × 0` lying over `𝔪`, and no
-smaller prime of `R × R ⧸ 𝔪` lies over `0`. This is the closed-point factor that finite normal
-algebras over a local ring must exclude when studying finite étale covers of punctured spectra.
+Torsion-freeness cannot be dropped. Over an integrally closed local domain $`(R, \mathfrak{m})` of
+positive dimension, the finite algebra $`R \times R / \mathfrak{m}` has the prime $`R \times 0`
+lying over $`\mathfrak{m}`, and no smaller prime of $`R \times R / \mathfrak{m}` lies over $`0`.
+This is the closed-point factor that finite normal algebras over a local ring must exclude when
+studying finite étale covers of punctured spectra.
 
 ## Main results
 
-* `Algebra.HasGoingDown.of_isIntegral_of_isTorsionFree`: an integral, torsion-free algebra over an
-  integrally closed domain satisfies going down.
+* {forward}`Algebra.HasGoingDown.of_isIntegral_of_isTorsionFree`: an integral, torsion-free algebra
+  over an integrally closed domain satisfies going down.
 
 ## References
 
@@ -42,9 +47,9 @@ namespace Algebra.HasGoingDown
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- An integral algebra `S` over an integrally closed domain `R` satisfies going down as soon as
-`S` is torsion free as an `R`-module. This generalizes Stacks, Proposition 10.38.7 (00H8), where
-`S` is a domain containing `R`. -/
+/-- An integral algebra {lean}`S` over an integrally closed domain {lean}`R` satisfies going down as
+soon as {lean}`S` is torsion free as an {lean}`R`-module. This generalizes Stacks, Proposition
+10.38.7 (00H8), where {lean}`S` is a domain containing {lean}`R`. -/
 @[stacks 00H8 "for a torsion-free integral algebra, not necessarily a domain"]
 instance of_isIntegral_of_isTorsionFree [IsDomain R] [IsIntegrallyClosed R]
     [Algebra.IsIntegral R S] [Module.IsTorsionFree R S] : Algebra.HasGoingDown R S where

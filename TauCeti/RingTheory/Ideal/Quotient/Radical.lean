@@ -14,13 +14,16 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.RingTheory.Finiteness.NilpotentKer
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.RingTheory.Ideal.Quotient.PowTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient by the radical of an ideal
 
-For an ideal `I` of a commutative ring `A`, the quotient `A ⧸ √I` is the universal reduced
-quotient of `A ⧸ I`: every ring homomorphism from `A ⧸ I` to a reduced ring factors uniquely
-through `A ⧸ √I` (`Ideal.Quotient.bijective_comp_factor_radical`).
+For an ideal $`I` of a commutative ring $`A`, the quotient $`A / \sqrt{I}` is the universal reduced
+quotient of $`A / I`: every ring homomorphism from $`A / I` to a reduced ring factors uniquely
+through $`A / \sqrt{I}` ({forward}`Ideal.Quotient.bijective_comp_factor_radical`).
 
 A quotient algebra is module-finite if its reduced quotient is module-finite and its
 nilradical is finitely generated (for instance, when the radical of the defining ideal is
@@ -28,7 +31,7 @@ finitely generated, or when the quotient is noetherian). This is useful for pass
 finite residue fields to finite infinitesimal neighbourhoods, without assuming that the algebra
 itself is finite over the coefficient ring.
 
-The descent step is Mathlib's `Module.finite_of_surjective_of_ker_le_nilradical`.
+The descent step is Mathlib's {name}`Module.finite_of_surjective_of_ker_le_nilradical`.
 -/
 
 public section
@@ -37,9 +40,9 @@ namespace Ideal
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **The universal reduced quotient of `A ⧸ I`.** Every ring homomorphism from `A ⧸ I` to a
-reduced ring factors uniquely through `A ⧸ √I`: precomposition with the projection
-`A ⧸ I → A ⧸ √I` is a bijection. -/
+/-- *The universal reduced quotient of $`A / I`.* Every ring homomorphism from $`A / I` to a
+reduced ring factors uniquely through $`A / \sqrt{I}`: precomposition with the projection
+$`A / I \to A / \sqrt{I}` is a bijection. -/
 theorem Quotient.bijective_comp_factor_radical (I : Ideal A) (T : Type*) [Semiring T]
     [IsReduced T] :
     Function.Bijective fun g : A ⧸ I.radical →+* T ↦ g.comp (Quotient.factor I.le_radical) := by
@@ -51,10 +54,10 @@ theorem Quotient.bijective_comp_factor_radical (I : Ideal A) (T : Type*) [Semiri
   · refine Quotient.ringHom_ext (RingHom.ext fun a ↦ ?_)
     simp
 
-/-- Finiteness of the quotient by the radical descends to the original quotient when the
-nilradical of the original quotient is finitely generated. That hypothesis holds in particular
-when `I.radical` is finitely generated, since its image in `A ⧸ I` is the nilradical, and when
-`A ⧸ I` is noetherian. -/
+/-- Finiteness of the quotient by the radical descends to the original quotient when the nilradical
+of the original quotient is finitely generated. That hypothesis holds in particular when
+{lean}`I.radical` is finitely generated, since its image in $`A / I` is the nilradical, and when
+$`A / I` is noetherian. -/
 theorem moduleFinite_quotient_of_radical (I : Ideal A) (hI : (nilradical (A ⧸ I)).FG)
     [Module.Finite R (A ⧸ I.radical)] : Module.Finite R (A ⧸ I) := by
   have hrad : I.radical.map (Quotient.mk I) = nilradical (A ⧸ I) := by

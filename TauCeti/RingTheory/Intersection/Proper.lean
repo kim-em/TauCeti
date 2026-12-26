@@ -8,16 +8,19 @@ module
 public import TauCeti.RingTheory.Intersection.Basic
 public import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 import TauCeti.RingTheory.Regular.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local intersection multiplicities of products of equations
 
-Let `R` be a two-dimensional Cohen–Macaulay Noetherian local ring. If each pair `(f, gᵢ)`
+Let $`R` be a two-dimensional Cohen–Macaulay Noetherian local ring. If each pair $`(f, g_i)`
 has radical the maximal ideal, then
 
-`length R/(f, ∏ᵢ gᵢ^nᵢ) = ∑ᵢ nᵢ length R/(f, gᵢ)`.
+$`\operatorname{length}_R R/(f, \prod_i g_i^{n_i}) = \sum_i n_i \operatorname{length}_R R/(f, g_i)`.
 
-Neither the fixed curve `f = 0` nor any of the curves `gᵢ = 0` is required to be
+Neither the fixed curve $`f = 0` nor any of the curves $`g_i = 0` is required to be
 irreducible or reduced. This gives local additivity, with multiplicities, for Cartier
 curves meeting properly on a regular surface, since regular local rings are
 Cohen–Macaulay. In particular the fixed curve may itself be a union of special-fibre
@@ -31,18 +34,18 @@ infinite. Empty products and zero exponents are allowed.
 
 ## Main results
 
-* `Module.IsCohenMacaulay.mk_mem_nonZeroDivisors_of_radical_eq`: in a two-dimensional
-  Cohen–Macaulay local ring, if `(f, g)` has radical the maximal ideal, then `g` is a
-  non-zero-divisor on `R ⧸ (f)`; this uses `Module.IsCohenMacaulay.isRegular_of_le_radical`.
-* `TauCeti.length_quotient_span_pair_prod_pow_eq_sum_of_isCohenMacaulay`: the finite formula
-  above for proper intersections on a two-dimensional Cohen–Macaulay local ring, deduced from
-  the general non-zero-divisor formula
-  `TauCeti.length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors` of
-  `TauCeti.RingTheory.Intersection.Basic`.
+* {forward}`Module.IsCohenMacaulay.mk_mem_nonZeroDivisors_of_radical_eq`: in a two-dimensional
+  Cohen–Macaulay local ring, if $`(f, g)` has radical the maximal ideal, then $`g` is a
+  non-zero-divisor on $`R / (f)`; this uses {name}`Module.IsCohenMacaulay.isRegular_of_le_radical`.
+* {forward}`TauCeti.length_quotient_span_pair_prod_pow_eq_sum_of_isCohenMacaulay`: the finite
+  formula above for proper intersections on a two-dimensional Cohen–Macaulay local ring, deduced
+  from the general non-zero-divisor formula
+  {name}`TauCeti.length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors` of
+  {module}`TauCeti.RingTheory.Intersection.Basic`.
 
 ## References
 
-* J.-P. Serre, *Local Algebra*, Chapter V, §3, local intersection multiplicities and
+* J.-P. Serre, _Local Algebra_, Chapter V, §3, local intersection multiplicities and
   additivity.
 * The Stacks Project, Proposition 10.103.4 (Tag 00N6), regularity of systems of
   parameters on Cohen–Macaulay modules.
@@ -56,12 +59,12 @@ namespace Module.IsCohenMacaulay
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- **A proper-intersection partner is a non-zero-divisor on the first curve.** In a
-two-dimensional Cohen–Macaulay local ring, if `(f, g)` has radical the maximal ideal, then the
-image of `g` in `R ⧸ (f)` is a non-zero-divisor. The pair is a system of parameters, hence a
-regular sequence by `Module.IsCohenMacaulay.isRegular_of_le_radical`, and its last entry is
-left-regular modulo the first by `RingTheory.Sequence.IsWeaklyRegular.isLeftRegular_mk_ofList`.
-Neither `f` nor `g` needs to be prime. -/
+/-- *A proper-intersection partner is a non-zero-divisor on the first curve.* In a two-dimensional
+Cohen–Macaulay local ring, if $`(f, g)` has radical the maximal ideal, then the image of {lean}`g`
+in $`R / (f)` is a non-zero-divisor. The pair is a system of parameters, hence a regular sequence by
+{name}`Module.IsCohenMacaulay.isRegular_of_le_radical`, and its last entry is left-regular modulo
+the first by {name}`RingTheory.Sequence.IsWeaklyRegular.isLeftRegular_mk_ofList`. Neither {lean}`f`
+nor {lean}`g` needs to be prime. -/
 theorem mk_mem_nonZeroDivisors_of_radical_eq (hR : IsCohenMacaulay R R)
     (hd : ringKrullDim R = 2) {f g : R} (hfg : (span {f, g}).radical = maximalIdeal R) :
     Ideal.Quotient.mk (span {f}) g ∈ nonZeroDivisors (R ⧸ span {f}) := by

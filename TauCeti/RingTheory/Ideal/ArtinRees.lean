@@ -10,108 +10,123 @@ public import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 
 import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Consequences of the Artin–Rees lemma for `I`-adic filtrations
+# Consequences of the Artin–Rees lemma for $`I`-adic filtrations
 
-Mathlib's Artin–Rees lemma, `Ideal.exists_pow_inf_eq_pow_smul`, compares the `I`-adic filtration
-of a module with the filtration it induces on a submodule. This file draws three consequences that
-the adic theory uses: lifting through a surjection with control on the filtration, the
-Artin–Rees lemma for a finitely generated submodule of an arbitrary module, comparing the
-filtration it induces on another submodule with that submodule's `I`-adic filtration, and the
-comparison of `Hom` with reduction modulo powers of `I`.
+Mathlib's Artin–Rees lemma, {name}`Ideal.exists_pow_inf_eq_pow_smul`, compares the $`I`-adic
+filtration of a module with the filtration it induces on a submodule. This file draws three
+consequences that the adic theory uses: lifting through a surjection with control on the filtration,
+the Artin–Rees lemma for a finitely generated submodule of an arbitrary module, comparing the
+filtration it induces on another submodule with that submodule's $`I`-adic filtration, and the
+comparison of $`\operatorname{Hom}` with reduction modulo powers of $`I`.
 
-Fix a submodule `N` of a finite module `M` over a noetherian ring. Then **one shift `k₀` serves
-every surjection onto `N` and every depth at once**: for any module `P` and any surjection
-`φ : P →ₗ[R] N`, an element of `N` lying `k₀` steps deeper than `m` in the *ambient* filtration
-of `M` is the image under `φ` of something at depth `m` in `P`.
+Fix a submodule $`N` of a finite module $`M` over a noetherian ring. Then *one shift $`k_0` serves
+every surjection onto $`N` and every depth at once*: for any module $`P` and any surjective
+$`R`-linear map $`\varphi : P \to N`, an element of $`N` lying $`k_0` steps deeper than $`m` in
+the _ambient_ filtration of $`M` is the image under $`\varphi` of something at depth $`m` in $`P`.
 
-The order of quantifiers is the content. `k₀` comes from `Ideal.exists_pow_inf_eq_pow_smul`,
-which mentions only `I` and `N`, so it is bound outside `P` and `φ`; a statement giving a
+The order of quantifiers is the content. $`k_0` comes from {name}`Ideal.exists_pow_inf_eq_pow_smul`,
+which mentions only $`I` and $`N`, so it is bound outside $`P` and $`\varphi`; a statement giving a
 constant only after the surjection is fixed would be strictly weaker and would not compose.
 
 The shift is what makes the statement useful and what makes it non-trivial. Membership in
-`I ^ n • ⊤` is measured in `M`, while a lift is constrained by the filtration `N` inherits, and
-those two differ; Artin–Rees is exactly the input that bounds the discrepancy by a constant
-independent of `n`. Without the shift the statement is false in general.
+$`I^n \cdot \top` is measured in $`M`, while a lift is constrained by the filtration $`N` inherits,
+and those two differ; Artin–Rees is exactly the input that bounds the discrepancy by a constant
+independent of $`n`. Without the shift the statement is false in general.
 
-For finite modules `M` and `N` over a noetherian ring, the comparison maps
-`Hom(M, N) / I ^ n Hom(M, N) → Hom(M, N / I ^ n N)` need not be injective or surjective, but their
-kernels and cokernels form pro-zero towers, with one shift `k` for every level. For `R = ℤ`,
-`I = (2)`, `M = ℤ / 2` and `N = ℤ`, the source is zero while the target `Hom(ℤ / 2, ℤ / 2ⁿ)` is
-`ℤ / 2` for `n ≥ 1`, with zero transition maps. The cokernel half says that a map
-`M → N / I ^ (n + k) N`, reduced modulo `I ^ n N`, lifts to a map `M → N`. For an `R`-algebra
-`M = S` and `N = R`, it turns an `R`-linear retraction of `R / I ^ (n + k) → S / I ^ (n + k) S`
-into an `R`-linear map `S → R` that is a retraction modulo `I ^ n`.
+For finite modules $`M` and $`N` over a noetherian ring, the comparison maps
+$`\operatorname{Hom}(M, N) / I^n \operatorname{Hom}(M, N) \to \operatorname{Hom}(M, N / I^n N)` need
+not be injective or surjective, but their kernels and cokernels form pro-zero towers, with one shift
+$`k` for every level. For $`R = \mathbb{Z}`, $`I = (2)`, $`M = \mathbb{Z} / 2` and
+$`N = \mathbb{Z}`, the source is zero while the target
+$`\operatorname{Hom}(\mathbb{Z} / 2, \mathbb{Z} / 2^n)` is $`\mathbb{Z} / 2` for $`n \ge 1`, with
+zero transition maps. The cokernel half says that a map $`M \to N / I^{n + k} N`, reduced modulo
+$`I^n N`, lifts to a map $`M \to N`. For an $`R`-algebra $`M = S` and $`N = R`, it turns an
+$`R`-linear retraction of $`R / I^{n + k} \to S / I^{n + k} S` into an $`R`-linear map $`S \to R`
+that is a retraction modulo $`I^n`.
 
 Nothing here is topological or adic-space-specific — it is filtration algebra over an arbitrary
 commutative noetherian ring — so it sits beside Mathlib's own Artin–Rees material rather than in
 the Huber development that consumes it.
 
 The last section isolates the conclusion of the Artin–Rees lemma as a property of an ideal,
-`Ideal.IsArtinRees`: for every inclusion `M ⊆ N` of finitely generated modules, the `I`-adic
-topology of `N` induces the `I`-adic topology of `M`. Every ideal of a noetherian ring has it, and
-it replaces noetherianity in coherence arguments over non-noetherian rings (Bhatt–Morrow–Scholze,
-Lemma 3.27).
+{forward}`Ideal.IsArtinRees`: for every inclusion $`M \subseteq N` of finitely generated modules,
+the $`I`-adic topology of $`N` induces the $`I`-adic topology of $`M`. Every ideal of a noetherian
+ring has it, and it replaces noetherianity in coherence arguments over non-noetherian rings
+(Bhatt–Morrow–Scholze, Lemma 3.27).
 
 ## Main definitions
 
-* `Ideal.IsArtinRees I`: the Artin–Rees property of the ideal `I`.
+* {forward}`Ideal.IsArtinRees` of $`I`: the Artin–Rees property of the ideal $`I`.
 
 ## Main results
 
-* `TauCeti.ArtinRees.exists_controlled_lift`: there is a shift depending only on `I` and the
-  submodule — quantified before the surjection — for which every surjection onto that submodule
-  admits lifts with control on the `I`-adic filtration.
-* `Ideal.exists_pow_add_smul_inf_eq_pow_smul`: for `N₀` finitely generated and a submodule `L`,
-  one shift `k` gives `I ^ (n + k) • N₀ ⊓ L = I ^ n • (I ^ k • N₀ ⊓ L)` for all `n`; this is the
+* {forward}`TauCeti.ArtinRees.exists_controlled_lift`: there is a shift depending only on $`I` and
+  the submodule — quantified before the surjection — for which every surjection onto that submodule
+  admits lifts with control on the $`I`-adic filtration.
+* {forward}`Ideal.exists_pow_add_smul_inf_eq_pow_smul`: for $`N_0` finitely generated and a
+  submodule $`L`, one shift $`k` gives
+  $`I^{n + k} \cdot N_0 \sqcap L = I^n \cdot (I^k \cdot N_0 \sqcap L)` for all $`n`; this is the
   form used to compare natural topologies of finite modules over Huber rings.
-* `Ideal.exists_inf_pow_add_le_pow_smul`: one shift `k` gives `J ⊓ I ^ (n + k) ≤ I ^ n • J` for
-  ideals `I` and `J` and all `n`, so the `I`-adic topology of `R` induces that of `J`.
-* `Ideal.exists_mem_pow_smul_top_of_range_le`: there is a shift `k` such that a linear map between
-  finite modules with values in `I ^ (n + k) N` lies in `I ^ n • Hom(M, N)`.
-* `Ideal.exists_mkQ_comp_eq_factorPow_comp`: there is a shift `k` such that the reduction modulo
-  `I ^ n N` of any linear map `M → N / I ^ (n + k) N` lifts to a linear map `M → N`.
-* `Ideal.isArtinRees_of_isNoetherianRing`: every ideal of a noetherian ring has the Artin–Rees
-  property.
-* `Ideal.IsArtinRees.exists_pow_smul_eq_smul`: for a principal ideal `(f)` with the Artin–Rees
-  property and a finitely generated `M ≤ N`, there is `c` such that `f ^ c • y ∈ M` forces
-  `f ^ c • y ∈ f • M`.
-* `Ideal.IsArtinRees.exists_pow_smul_mem_of_pow_smul_mem`: for a principal ideal `(f)` with the
-  Artin–Rees property, a nonzerodivisor `f` on `N` and a finitely generated `M ≤ N`, the `f`-power
-  torsion of `N ⧸ M` is killed by a single power of `f`.
+* {forward}`Ideal.exists_inf_pow_add_le_pow_smul`: one shift $`k` gives
+  $`J \sqcap I^{n + k} \le I^n \cdot J` for ideals $`I` and $`J` and all $`n`, so the $`I`-adic
+  topology of $`R` induces that of $`J`.
+* {forward}`Ideal.exists_mem_pow_smul_top_of_range_le`: there is a shift $`k` such that a linear map
+  between finite modules with values in $`I^{n + k} N` lies in
+  $`I^n \cdot \operatorname{Hom}(M, N)`.
+* {forward}`Ideal.exists_mkQ_comp_eq_factorPow_comp`: there is a shift $`k` such that the reduction
+  modulo $`I^n N` of any linear map $`M \to N / I^{n + k} N` lifts to a linear map $`M \to N`.
+* {forward}`Ideal.isArtinRees_of_isNoetherianRing`: every ideal of a noetherian ring has the
+  Artin–Rees property.
+* {forward}`Ideal.IsArtinRees.exists_pow_smul_eq_smul`: for a principal ideal $`(f)` with the
+  Artin–Rees property and a finitely generated $`M \le N`, there is $`c` such that
+  $`f^c \cdot y \in M` forces $`f^c \cdot y \in f \cdot M`.
+* {forward}`Ideal.IsArtinRees.exists_pow_smul_mem_of_pow_smul_mem`: for a principal ideal $`(f)`
+  with the Artin–Rees property, a nonzerodivisor $`f` on $`N` and a finitely generated $`M \le N`,
+  the $`f`-power torsion of $`N / M` is killed by a single power of $`f`.
 
 ## Provenance
 
-Adapted from AINTLIB's `ArtinRees.controlled_lift`, branch `dev/adic-spaces`, commit `37bbdaeb`,
-Apache-2.0, Chris Birkbeck, `projects/AdicSpaces/Adic spaces/ArtinReesConvergence.lean`, whose
-reference is given there as Wedhorn Lemma 8.31; the citation below is that source's own
-attribution. That lemma is not itself an Artin–Rees statement: in arXiv:1910.05934v1 it says
-that for a noetherian complete Tate ring `A` the ring `A⟨X⟩` is faithfully flat over `A`, and
-that `A⟨X⟩ / (f - X)` and `A⟨X⟩ / (1 - f X)` are flat over `A` for every `f ∈ A`.
-Two generalisations:
+Adapted from AINTLIB's controlled-lift lemma (in the namespace ArtinRees), branch [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces),
+commit [37bbdaeb][AINTLIB-37bbdae], Apache-2.0, Chris Birkbeck, [projects/AdicSpaces/Adic
+spaces/ArtinReesConvergence.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb/projects/AdicSpaces/Adic%20spaces/ArtinReesConvergence.lean),
+whose reference is given there as Wedhorn Lemma 8.31; the citation below is that source's own
+attribution. That lemma is not itself an Artin–Rees statement: in arXiv:1910.05934v1 it says that
+for a noetherian complete Tate ring $`A` the ring $`A\langle X\rangle` is faithfully flat over $`A`,
+and that $`A\langle X\rangle / (f - X)` and $`A\langle X\rangle / (1 - f X)` are flat over $`A` for
+every $`f \in A`. Two generalisations:
 
-* the source fixes the ambient module to `Fin l → R` and the source of the surjection to
-  `Fin k → R`, presenting the map as `∑ j, c j • s j` for a chosen spanning family; here the
-  ambient module, the source and the map are arbitrary, since the proof uses only surjectivity.
-  The source's `surjMap` and its two lemmas are consequently dropped — that map is Mathlib's
-  `Fintype.linearCombination`, and the image computation is `Submodule.map_smul''` composed with
-  `Submodule.map_top`;
-* the source takes the Artin–Rees conclusion as a hypothesis `hAR` together with the constant
-  `k₀`; here both come from `Ideal.exists_pow_inf_eq_pow_smul`, so no caller has to supply them.
+* the source fixes the ambient module to {forward_lean}`Fin l → R` and the source of the surjection
+  to {forward_lean}`Fin k → R`, presenting the map as $`\sum_j c(j) \cdot s(j)` for a chosen
+  spanning family; here the ambient module, the source and the map are arbitrary, since the proof
+  uses only surjectivity. The source's auxiliary surjection map and its two lemmas are consequently
+  dropped — that map is Mathlib's {name}`Fintype.linearCombination`, and the image computation is
+  {name}`Submodule.map_smul''` composed with {name}`Submodule.map_top`;
+* the source takes the Artin–Rees conclusion as a hypothesis (there named hAR) together with the
+  constant $`k_0`; here both come from {name}`Ideal.exists_pow_inf_eq_pow_smul`, so no caller has to
+  supply them.
 
-One declaration is not ported: the source's `pi_smul_top_component`, which has no consumer.
+One declaration is not ported: the source's auxiliary lemma on the components of a smul of the top
+submodule of a product, which has no consumer.
 
 ## References
 
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212 (2018),
-  Lemma 5.3 (the pro-isomorphism comparing `Hom` with reduction modulo powers of `I`).
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212 (2018),
+  Lemma 5.3 (the pro-isomorphism comparing $`\operatorname{Hom}` with reduction modulo powers of
+  $`I`).
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
   Publ. Math. IHÉS 128 (2018), §3.4, Lemma 3.27 (the Artin–Rees property of an ideal).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 8.31 (flatness of
-  `A⟨X⟩`; cited by the AINTLIB source).
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb`, `projects/AdicSpaces/Adic spaces/ArtinReesConvergence.lean`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 8.31 (flatness of
+  $`A\langle X\rangle`; cited by the AINTLIB source).
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+  [37bbdaeb][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+  spaces/ArtinReesConvergence.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb/projects/AdicSpaces/Adic%20spaces/ArtinReesConvergence.lean).
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -120,10 +135,11 @@ namespace TauCeti.ArtinRees
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **Artin–Rees controlled lift.** For an ideal `I` and a submodule `N` of a finite module over a
-noetherian ring there is a shift `k₀` — depending on `I` and `N` alone, so independent of both
-the depth and the surjection — such that for every surjection `φ` onto `N`, every `v : N` whose
-image in `M` lies in `I ^ (m + k₀) • ⊤` has a `φ`-preimage in `I ^ m • ⊤`. -/
+/-- *Artin–Rees controlled lift.* For an ideal {lean}`I` and a submodule {lean}`N` of a finite
+module over a noetherian ring there is a shift $`k_0` — depending on {lean}`I` and {lean}`N` alone,
+so independent of both the depth and the surjection — such that for every surjection $`\varphi` onto
+{lean}`N`, every $`v : N` whose image in {lean}`M` lies in $`I^{m + k_0} \cdot \top` has a
+$`\varphi`-preimage in $`I^m \cdot \top`. -/
 theorem exists_controlled_lift [IsNoetherianRing R] [Module.Finite R M] (I : Ideal R)
     (N : Submodule R M) :
     ∃ k₀ : ℕ, ∀ {P : Type*} [AddCommGroup P] [Module R P] (φ : P →ₗ[R] N),
@@ -150,13 +166,14 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
 namespace Ideal
 
-/-- **Artin–Rees for a finitely generated submodule.** If `N₀` is a finitely generated submodule
-over a noetherian ring and `L` is any submodule, there is a shift `k`, depending on `I`, `N₀`
-and `L`, such that `I ^ (n + k) • N₀ ⊓ L` equals `I ^ n • (I ^ k • N₀ ⊓ L)` for every `n`.
-The ambient module need not be finite: only `N₀` is, so Mathlib's
-`Ideal.exists_pow_inf_eq_pow_smul` is applied inside `N₀`.
-In particular `I ^ (n + k) • N₀ ⊓ L ≤ I ^ n • L`; when `L ≤ N₀`, this shows that the
-filtration `N₀` induces on `L` is cofinal in the `I`-adic filtration of `L`. -/
+/-- *Artin–Rees for a finitely generated submodule.* If {lean}`N₀` is a finitely generated submodule
+over a noetherian ring and {lean}`L` is any submodule, there is a shift $`k`, depending on
+{lean}`I`, {lean}`N₀` and {lean}`L`, such that $`I^{n + k} \cdot N_0 \sqcap L` equals
+$`I^n \cdot (I^k \cdot N_0 \sqcap L)` for every $`n`. The ambient module need not be finite: only
+{lean}`N₀` is, so Mathlib's {name}`Ideal.exists_pow_inf_eq_pow_smul` is applied inside {lean}`N₀`.
+In particular $`I^{n + k} \cdot N_0 \sqcap L \le I^n \cdot L`; when $`L \le N_0`, this shows that
+the filtration {lean}`N₀` induces on {lean}`L` is cofinal in the {lean}`I`-adic filtration of
+{lean}`L`. -/
 theorem exists_pow_add_smul_inf_eq_pow_smul [IsNoetherianRing R] (I : Ideal R)
     {N₀ : Submodule R M} (hN₀ : N₀.FG) (L : Submodule R M) :
     ∃ k : ℕ, ∀ n : ℕ, I ^ (n + k) • N₀ ⊓ L = I ^ n • (I ^ k • N₀ ⊓ L) := by
@@ -168,9 +185,9 @@ theorem exists_pow_add_smul_inf_eq_pow_smul [IsNoetherianRing R] (I : Ideal R)
   rwa [Submodule.map_subtype_smul_top_inf_comap, Nat.add_sub_cancel, Submodule.map_smul'',
     Submodule.map_subtype_smul_top_inf_comap] at h
 
-/-- **Artin–Rees for an ideal.** For ideals `I` and `J` of a noetherian ring there is a shift `k`
-such that `J ⊓ I ^ (n + k) ≤ I ^ n • J` for every `n`: the `I`-adic topology of `R` induces the
-`I`-adic topology of `J`. -/
+/-- *Artin–Rees for an ideal.* For ideals {lean}`I` and {lean}`J` of a noetherian ring there is a
+shift $`k` such that $`J \sqcap I^{n + k} \le I^n \cdot J` for every $`n`: the {lean}`I`-adic
+topology of {lean}`R` induces the {lean}`I`-adic topology of {lean}`J`. -/
 theorem exists_inf_pow_add_le_pow_smul [IsNoetherianRing R] (I J : Ideal R) :
     ∃ k : ℕ, ∀ n : ℕ, J ⊓ I ^ (n + k) ≤ I ^ n • J := by
   obtain ⟨k, hk⟩ := I.exists_pow_add_smul_inf_eq_pow_smul (IsNoetherian.noetherian ⊤) J
@@ -185,10 +202,12 @@ section Hom
 
 variable {N : Type*} [AddCommGroup N] [Module R N]
 
-/-- **Artin–Rees for `Hom`, kernel half.** For finite modules `M` and `N` over a noetherian ring
-there is a shift `k` such that, for every `n`, a linear map `M → N` with values in `I ^ (n + k) N`
-lies in `I ^ n • Hom(M, N)`. So the kernels of the comparison maps
-`Hom(M, N) / I ^ n Hom(M, N) → Hom(M, N / I ^ n N)` form a pro-zero tower. -/
+/-- *Artin–Rees for $`\operatorname{Hom}`, kernel half.* For finite modules {lean}`M` and {lean}`N`
+over a noetherian ring there is a shift $`k` such that, for every $`n`, a linear map $`M \to N` with
+values in $`I^{n + k} N` lies in $`I^n \cdot \operatorname{Hom}(M, N)`. So the kernels of the
+comparison maps
+$`\operatorname{Hom}(M, N) / I^n \operatorname{Hom}(M, N) \to \operatorname{Hom}(M, N / I^n N)` form
+a pro-zero tower. -/
 theorem exists_mem_pow_smul_top_of_range_le [IsNoetherianRing R] [Module.Finite R M]
     [Module.Finite R N] (I : Ideal R) :
     ∃ k : ℕ, ∀ (n : ℕ) (f : M →ₗ[R] N), LinearMap.range f ≤ I ^ (n + k) • ⊤ →
@@ -210,10 +229,12 @@ theorem exists_mem_pow_smul_top_of_range_le [IsNoetherianRing R] [Module.Finite 
       congrArg Subtype.val hgf
   exact (LinearMap.cancel_right hπ).mp hgf' ▸ hg
 
-/-- **Artin–Rees for `Hom`, cokernel half.** For finite modules `M` and `N` over a noetherian ring
-there is a shift `k` such that, for every `n`, the reduction modulo `I ^ n N` of a linear map
-`M → N / I ^ (n + k) N` lifts to a linear map `M → N`. So the cokernels of the comparison maps
-`Hom(M, N) / I ^ n Hom(M, N) → Hom(M, N / I ^ n N)` form a pro-zero tower. -/
+/-- *Artin–Rees for $`\operatorname{Hom}`, cokernel half.* For finite modules {lean}`M` and
+{lean}`N` over a noetherian ring there is a shift $`k` such that, for every $`n`, the reduction
+modulo $`I^n N` of a linear map $`M \to N / I^{n + k} N` lifts to a linear map $`M \to N`. So the
+cokernels of the comparison maps
+$`\operatorname{Hom}(M, N) / I^n \operatorname{Hom}(M, N) \to \operatorname{Hom}(M, N / I^n N)` form
+a pro-zero tower. -/
 theorem exists_mkQ_comp_eq_factorPow_comp [IsNoetherianRing R] [Module.Finite R M]
     [Module.Finite R N] (I : Ideal R) :
     ∃ k : ℕ, ∀ (n : ℕ) (g : M →ₗ[R] N ⧸ (I ^ (n + k) • ⊤ : Submodule R N)),
@@ -272,21 +293,23 @@ variable {R : Type u} [CommRing R]
 
 namespace Ideal
 
-/-- An ideal `I` of `R` has the *Artin–Rees property* if for every finitely generated submodule
-`M` of a finitely generated `R`-module `N`, the `I`-adic topology of `N` induces the `I`-adic
-topology of `M`: for every `n` there is `c` with `I ^ c • N ∩ M ≤ I ^ n • M`. -/
+/-- An ideal {lean}`I` of {lean}`R` has the _Artin–Rees property_ if for every finitely generated
+submodule $`M` of a finitely generated {lean}`R`-module $`N`, the {lean}`I`-adic topology of $`N`
+induces the {lean}`I`-adic topology of $`M`: for every $`n` there is $`c` with
+$`I^c \cdot N \cap M \le I^n \cdot M`. -/
 def IsArtinRees (I : Ideal R) : Prop :=
   ∀ (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N] (M : Submodule R N), M.FG →
     ∀ n : ℕ, ∃ c : ℕ, I ^ c • ⊤ ⊓ M ≤ I ^ n • M
 
-/-- Unfolds `Ideal.IsArtinRees`; use it to establish the property from another module. -/
+/-- Unfolds {name}`Ideal.IsArtinRees`; use it to establish the property from another module. -/
 theorem isArtinRees_iff (I : Ideal R) :
     I.IsArtinRees ↔ ∀ (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N]
       (M : Submodule R N), M.FG → ∀ n : ℕ, ∃ c : ℕ, I ^ c • ⊤ ⊓ M ≤ I ^ n • M :=
   Iff.rfl
 
-/-- If `I` has the Artin–Rees property, then for every finitely generated submodule `M` of a
-finitely generated module `N` and every `n` there is `c` with `I ^ c • N ∩ M ≤ I ^ n • M`. -/
+/-- If {lean}`I` has the Artin–Rees property, then for every finitely generated submodule {lean}`M`
+of a finitely generated module {lean}`N` and every {lean}`n` there is $`c` with
+$`I^c \cdot N \cap M \le I^n \cdot M`. -/
 theorem IsArtinRees.exists_pow_smul_inf_le {I : Ideal R} (hI : I.IsArtinRees) {N : Type v}
     [AddCommGroup N] [Module R N] [Module.Finite R N] {M : Submodule R N} (hM : M.FG) (n : ℕ) :
     ∃ c : ℕ, I ^ c • ⊤ ⊓ M ≤ I ^ n • M := by
@@ -300,7 +323,7 @@ theorem IsArtinRees.exists_pow_smul_inf_le {I : Ideal R} (hI : I.IsArtinRees) {N
     Submodule.map_comap_eq_of_surjective e.surjective] using
     Submodule.map_mono (f := e.toLinearMap) hc
 
-/-- **Artin–Rees lemma**: every ideal of a noetherian ring has the Artin–Rees property. -/
+/-- *Artin–Rees lemma*: every ideal of a noetherian ring has the Artin–Rees property. -/
 theorem isArtinRees_of_isNoetherianRing [IsNoetherianRing R] (I : Ideal R) : I.IsArtinRees := by
   refine (isArtinRees_iff I).mpr fun N _ _ _ M _ n ↦ ?_
   obtain ⟨k, hk⟩ := I.exists_pow_inf_eq_pow_smul M
@@ -308,9 +331,9 @@ theorem isArtinRees_of_isNoetherianRing [IsNoetherianRing R] (I : Ideal R) : I.I
   rw [hk (n + k) (Nat.le_add_left k n), Nat.add_sub_cancel]
   exact smul_mono_right _ inf_le_right
 
-/-- The Artin–Rees property of a principal ideal `(f)`: for every finitely generated submodule `M`
-of a finitely generated module `N` there is `c` such that whenever `f ^ c • y ∈ M`, already
-`f ^ c • y = f • z` for some `z ∈ M`. -/
+/-- The Artin–Rees property of a principal ideal $`(f)`: for every finitely generated submodule
+{lean}`M` of a finitely generated module {lean}`N` there is $`c` such that whenever
+$`f^c \cdot y \in M`, already $`f^c \cdot y = f \cdot z` for some $`z \in M`. -/
 theorem IsArtinRees.exists_pow_smul_eq_smul {f : R} (hf : (span {f}).IsArtinRees) {N : Type v}
     [AddCommGroup N] [Module R N] [Module.Finite R N] {M : Submodule R N} (hM : M.FG) :
     ∃ c : ℕ, ∀ y : N, f ^ c • y ∈ M → ∃ z ∈ M, f ^ c • y = f • z := by
@@ -325,9 +348,10 @@ theorem IsArtinRees.exists_pow_smul_eq_smul {f : R} (hf : (span {f}).IsArtinRees
   obtain ⟨z, hz, hzy⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp h
   exact ⟨z, hz, hzy.symm⟩
 
-/-- If the principal ideal `(f)` has the Artin–Rees property, `f` is a nonzerodivisor on a finitely
-generated module `N` and `M ≤ N` is finitely generated, then the `f`-power torsion of `N ⧸ M` is
-killed by a single power `f ^ c`: whenever `f ^ k • y ∈ M`, already `f ^ c • y ∈ M`. -/
+/-- If the principal ideal $`(f)` has the Artin–Rees property, {lean}`f` is a nonzerodivisor on a
+finitely generated module {lean}`N` and $`M \le N` is finitely generated, then the {lean}`f`-power
+torsion of $`N / M` is killed by a single power $`f^c`: whenever $`f^k \cdot y \in M`, already
+$`f^c \cdot y \in M`. -/
 theorem IsArtinRees.exists_pow_smul_mem_of_pow_smul_mem {f : R} (hf : (span {f}).IsArtinRees)
     {N : Type v} [AddCommGroup N] [Module R N] [Module.Finite R N] (hreg : IsSMulRegular N f)
     {M : Submodule R N} (hM : M.FG) :

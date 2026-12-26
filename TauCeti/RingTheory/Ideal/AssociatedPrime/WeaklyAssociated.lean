@@ -8,40 +8,43 @@ module
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly associated primes
 
-A prime `p` of a commutative ring `R` is *weakly associated* to an `R`-module `M` if it is minimal
-among the primes containing the annihilator of some element of `M`. Every associated prime is
-weakly associated, and over a Noetherian ring the two notions agree. By Stacks, Tag 0566, `p` is
-weakly associated to `M` exactly when some element of `M_p` has an annihilator with radical
-`p R_p`; these are the primes that Raynaud and Gruson call associated to `M`.
+A prime $`p` of a commutative ring $`R` is _weakly associated_ to an $`R`-module $`M` if it is
+minimal among the primes containing the annihilator of some element of $`M`. Every associated prime
+is weakly associated, and over a Noetherian ring the two notions agree. By Stacks, Tag 0566, $`p` is
+weakly associated to $`M` exactly when some element of $`M_p` has an annihilator with radical
+$`p R_p`; these are the primes that Raynaud and Gruson call associated to $`M`.
 
-An element `x` of `M` is zero as soon as, for each weakly associated prime `p`, some element
-outside `p` kills `x`: otherwise a prime minimal over the annihilator of `x` is weakly associated,
-and it contains every element killing `x`.
+An element $`x` of $`M` is zero as soon as, for each weakly associated prime $`p`, some element
+outside $`p` kills $`x`: otherwise a prime minimal over the annihilator of $`x` is weakly
+associated, and it contains every element killing $`x`.
 
 ## Main definitions
 
-* `TauCeti.IsWeaklyAssociatedPrime I M`: the ideal `I` is minimal among the primes containing the
-  annihilator of some element of `M`.
+* {forward}`TauCeti.IsWeaklyAssociatedPrime` $`I` $`M`: the ideal $`I` is minimal among the primes
+  containing the annihilator of some element of $`M`.
 
 ## Main results
 
-* `TauCeti.IsWeaklyAssociatedPrime.isPrime`: a weakly associated ideal is prime.
-* `IsAssociatedPrime.isWeaklyAssociatedPrime`: associated primes are weakly associated.
-* `TauCeti.isWeaklyAssociatedPrime_iff_isAssociatedPrime`: over a Noetherian ring, the weakly
-  associated primes are the associated primes.
-* `TauCeti.eq_zero_of_forall_isWeaklyAssociatedPrime`: an element killed by some element outside
-  each weakly associated prime is zero.
+* {forward}`TauCeti.IsWeaklyAssociatedPrime.isPrime`: a weakly associated ideal is prime.
+* {forward}`IsAssociatedPrime.isWeaklyAssociatedPrime`: associated primes are weakly associated.
+* {forward}`TauCeti.isWeaklyAssociatedPrime_iff_isAssociatedPrime`: over a Noetherian ring, the
+  weakly associated primes are the associated primes.
+* {forward}`TauCeti.eq_zero_of_forall_isWeaklyAssociatedPrime`: an element killed by some element
+  outside each weakly associated prime is zero.
 
 ## References
 
-* The Stacks Project, Section 10.66, *Weakly associated primes* (Tag 0546): Definition 10.66.1
+* The Stacks Project, Section 10.66, _Weakly associated primes_ (Tag 0546): Definition 10.66.1
   (Tag 0547) and Lemmas 10.66.2 (Tag 0566), 10.66.6 (Tag 0589), 10.66.9 (Tag 058A) and 10.66.17
   (Tag 05CB).
-* M. Raynaud and L. Gruson, *Critères de platitude et de projectivité*, Première partie,
+* M. Raynaud and L. Gruson, _Critères de platitude et de projectivité_, Première partie,
   Définition 3.2.1.
 -/
 
@@ -51,8 +54,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommSemiring R] (I : Ideal R) (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- The ideal `I` is *weakly associated* to the module `M` if it is minimal among the primes
-containing the annihilator of some element of `M` (Stacks, Tag 0547). -/
+/-- The ideal {lean}`I` is _weakly associated_ to the module {lean}`M` if it is minimal among the
+primes containing the annihilator of some element of {lean}`M` (Stacks, Tag 0547). -/
 def IsWeaklyAssociatedPrime : Prop :=
   ∃ x : M, I ∈ ((⊥ : Submodule R M).colon {x}).minimalPrimes
 
@@ -85,9 +88,10 @@ theorem isWeaklyAssociatedPrime_iff_isAssociatedPrime [IsNoetherianRing R] :
   obtain ⟨y, rfl⟩ := Submodule.exists_eq_colon_of_mem_minimalPrimes hx
   exact Submodule.isAssociatedPrime_iff.2 ⟨hx.1.1, y, rfl⟩
 
-/-- **Elements are detected at the weakly associated primes** (Stacks, Tag 05CB). If, for every
-weakly associated prime `I` of `M`, some element outside `I` kills `x`, then `x = 0`. Equivalently,
-an element of `M` whose image in `M_I` vanishes for every weakly associated prime `I` is zero. -/
+/-- *Elements are detected at the weakly associated primes* (Stacks, Tag 05CB). If, for every weakly
+associated prime $`I` of {lean}`M`, some element outside $`I` kills {lean}`x`, then $`x = 0`.
+Equivalently, an element of {lean}`M` whose image in $`M_I` vanishes for every weakly associated
+prime $`I` is zero. -/
 theorem eq_zero_of_forall_isWeaklyAssociatedPrime {x : M}
     (h : ∀ I : Ideal R, IsWeaklyAssociatedPrime I M → ∃ s ∉ I, s • x = 0) : x = 0 := by
   by_contra hx

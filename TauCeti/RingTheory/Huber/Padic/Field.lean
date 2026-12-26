@@ -27,10 +27,12 @@ ultrametric norm, so it is a Tate ring by
 definition and pseudouniformiser.
 
 No {name}`Ideal.comap` is needed here. Mathlib's $`\mathbb{Z}_p` is the subtype
-`{x : ℚ_[p] // ‖x‖ ≤ 1}` and `PadicInt.subring p` is a separate declaration cutting out the same
-set, so $`\mathbb{Z}_p` and `↥(PadicInt.subring p)` are definitionally equal. That is why
-`idealOfDefinition := maximalIdeal ℤ_\[p\]` typechecks against the expected
-`Ideal ↥(PadicInt.subring p)` below.
+$`\{x \in \mathbb{Q}_p \mid \|x\| \le 1\}` and {name}`PadicInt.subring` $`p` is a separate
+declaration cutting out the same set, so $`\mathbb{Z}_p` and the type underlying
+{name}`PadicInt.subring` $`p` are definitionally equal. That is why setting the field
+{name}`TauCeti.Huber.PairOfDefinition.idealOfDefinition` to {name}`IsLocalRing.maximalIdeal` of
+$`\mathbb{Z}_p` typechecks against the expected {name}`Ideal` of the type underlying
+{name}`PadicInt.subring` $`p` below.
 
 ## Main definitions
 
@@ -103,11 +105,11 @@ The membership form is used because the equation
 _are_ definitionally equal — marking {name}`pairOfDefinition` {attr}`@[expose]` makes that very
 statement typecheck and closes it by {name}`rfl` — but at the transparency the elaborator uses it
 will not unfold a definition whose body is unexposed, so checking {lean}`Ideal ℤ_[p]` against
-`Ideal ↥pairOfDefinition.ringOfDefinition` fails with the note that {name}`pairOfDefinition` "was
-not unfolded because their definition is not exposed". This is a limit on elaboration, not a
-statement that the projection cannot reduce. Exposing the body is not worth it here, since it would
-force the proof-only {name}`isOpen_padicIntSubring` public too; membership sidesteps the issue
-entirely, as {lean}`x` already inhabits the dependent type. -/
+{lean}`Ideal ↥(pairOfDefinition (p := p)).ringOfDefinition` fails with the note that
+{name}`pairOfDefinition` "was not unfolded because their definition is not exposed". This is a limit
+on elaboration, not a statement that the projection cannot reduce. Exposing the body is not worth it
+here, since it would force the proof-only {name}`isOpen_padicIntSubring` public too; membership
+sidesteps the issue entirely, as {lean}`x` already inhabits the dependent type. -/
 @[simp]
 theorem mem_pairOfDefinition_idealOfDefinition
     {x : (pairOfDefinition (p := p)).ringOfDefinition} :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Jacobson.Semiperfect
 public import TauCeti.RingTheory.TwoSidedIdeal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting full idempotents modulo the Jacobson radical
@@ -22,7 +25,7 @@ algebras, which are semiperfect. No choice of matrix decomposition or base field
 
 ## Main results
 
-* `TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_eq`: a full idempotent of the
+* {forward}`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_eq`: a full idempotent of the
   radical quotient of a semiperfect ring lifts to a full idempotent of the ring.
 
 ## References

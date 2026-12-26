@@ -7,18 +7,20 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Nilpotence in ring quotients
 
 For a positive power of a two-sided ideal, nilpotence in the quotient is equivalent to
 nilpotence modulo the original ideal. The zeroth-power quotient is the zero ring. In particular,
-the class of any element of `I` has vanishing `n`-th power modulo `I ^ n`.
+the class of any element of $`I` has vanishing $`n`-th power modulo $`I^n`.
 This allows a representation kernel to be refined by taking powers without losing nilpotence of
 its operators.
 The ring need not be commutative.
 
-For commutative rings, the quotient by the nilradical is reduced, and the image of an ideal `I`
-in `R ⧸ I ^ n` consists of nilpotent elements.
+For commutative rings, the quotient by the nilradical is reduced, and the image of an ideal $`I`
+in $`R / I^n` consists of nilpotent elements.
 -/
 
 public section
@@ -33,7 +35,7 @@ instance isReduced_quotient_nilradical (A : Type*) [CommRing A] :
 
 variable {A : Type*} [Ring A]
 
-/-- The `n`-th power of the class of an element of `I` vanishes modulo `I ^ n`. -/
+/-- The {lean}`n`-th power of the class of an element of {lean}`I` vanishes modulo $`I^n`. -/
 theorem _root_.Ideal.Quotient.mk_pow_eq_zero_of_mem {I : Ideal A} [I.IsTwoSided] {a : A}
     (ha : a ∈ I) (n : ℕ) : (Ideal.Quotient.mk (I ^ n) a) ^ n = 0 := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
@@ -63,7 +65,7 @@ theorem _root_.Ideal.isNilpotent_quotient_pow_iff
       rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, pow_mul]
       exact Ideal.pow_mem_pow he n
 
-/-- An element of a two-sided ideal `I` is nilpotent modulo every power of `I`. -/
+/-- An element of a two-sided ideal {lean}`I` is nilpotent modulo every power of {lean}`I`. -/
 theorem _root_.Ideal.Quotient.isNilpotent_mk_pow_of_mem {I : Ideal A} [I.IsTwoSided] {a : A}
     (ha : a ∈ I) (n : ℕ) : IsNilpotent (Ideal.Quotient.mk (I ^ n) a) :=
   ⟨n, Ideal.Quotient.mk_pow_eq_zero_of_mem ha n⟩
@@ -72,7 +74,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The image of an ideal `I` in `R ⧸ I ^ n` consists of nilpotent elements. -/
+/-- The image of an ideal {lean}`I` in $`R / I^n` consists of nilpotent elements. -/
 theorem _root_.Ideal.map_mk_pow_le_nilradical (I : Ideal R) (n : ℕ) :
     I.map (Ideal.Quotient.mk (I ^ n)) ≤ nilradical (R ⧸ I ^ n) :=
   Ideal.map_le_iff_le_comap.2 fun _ ha ↦

@@ -7,42 +7,49 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Completion
 public import Mathlib.Topology.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of completed tensor rings
 
-Let `A → B`, `A → C`, `A' → B'` and `A' → C'` be adic homomorphisms of Huber rings, and let
-`α : A → A'`, `φ : B → B'` and `ψ : C → C'` be ring homomorphisms forming commutative squares
-with the structure maps, with `φ` and `ψ` continuous. Then `φ` and `ψ` induce a continuous ring
-homomorphism `B ⊗̂_A C → B' ⊗̂_{A'} C'` of separated completed tensor rings, characterized by its
-values on the two coprojections. The construction is functorial: it preserves identities and
-composites. No continuity of `α` is needed, since it only enters through the two squares.
+Let $`A \to B`, $`A \to C`, $`A' \to B'` and $`A' \to C'` be adic homomorphisms of Huber rings, and
+let $`\alpha : A \to A'`, $`\varphi : B \to B'` and $`\psi : C \to C'` be ring homomorphisms forming
+commutative squares with the structure maps, with $`\varphi` and $`\psi` continuous. Then $`\varphi`
+and $`\psi` induce a continuous ring homomorphism
+$`B \widehat{\otimes}_A C \to B' \widehat{\otimes}_{A'} C'` of separated completed tensor rings,
+characterized by its values on the two coprojections. The construction is functorial: it preserves
+identities and composites. No continuity of $`\alpha` is needed, since it only enters through the
+two squares.
 
 Only the topological ring maps are constructed here; functoriality on completed tensor products of
-Huber pairs is in `TauCeti.RingTheory.Huber.TensorProduct.Map.Pair`.
+Huber pairs is in {module -checked}`TauCeti.RingTheory.Huber.TensorProduct.Map.Pair`.
 
-Continuous `A`-algebra isomorphisms `B ≃A[A] B'` and `C ≃A[A] C'` induce a continuous
-`A`-algebra isomorphism `B ⊗̂_A C ≃A[A] B' ⊗̂_A C'` of completed tensor rings.
+Continuous $`A`-algebra isomorphisms $`B \simeq_{A} B'` and $`C \simeq_{A} C'` induce a continuous
+$`A`-algebra isomorphism $`B \widehat{\otimes}_A C \simeq_{A} B' \widehat{\otimes}_A C'` of
+completed tensor rings.
 
 ## Main definitions
 
-* `TauCeti.Huber.CompletedTensor.map`: the continuous ring homomorphism of completed tensor rings
-  induced by compatible continuous ring homomorphisms of the factors.
-* `TauCeti.Huber.CompletedTensor.congr`: the continuous `A`-algebra isomorphism of completed
-  tensor rings induced by continuous `A`-algebra isomorphisms of the factors.
+* {forward}`TauCeti.Huber.CompletedTensor.map`: the continuous ring homomorphism of completed tensor
+  rings induced by compatible continuous ring homomorphisms of the factors.
+* {forward}`TauCeti.Huber.CompletedTensor.congr`: the continuous $`A`-algebra isomorphism of
+  completed tensor rings induced by continuous $`A`-algebra isomorphisms of the factors.
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.map_toCompletion`: on the dense image of the algebraic tensor
-  product, `map` is Mathlib's heterobasic tensor product `Algebra.TensorProduct.mapRingHom` of
-  the given maps.
-* `TauCeti.Huber.CompletedTensor.map_id`, `TauCeti.Huber.CompletedTensor.map_comp`: functoriality.
+* {forward}`TauCeti.Huber.CompletedTensor.map_toCompletion`: on the dense image of the algebraic
+  tensor product, {forward (full := TauCeti.Huber.CompletedTensor.map)}`map` is Mathlib's
+  heterobasic tensor product {name}`Algebra.TensorProduct.mapRingHom` of the given maps.
+* {forward}`TauCeti.Huber.CompletedTensor.map_id`,
+  {forward}`TauCeti.Huber.CompletedTensor.map_comp`: functoriality.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, proof of Proposition 1.2.2(1).
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the universal property of the
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the universal property of the
   completed tensor product).
 -/
 
@@ -71,7 +78,7 @@ namespace CompletedTensor
 omit [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] [IsTopologicalRing A]
   [IsTopologicalRing B] [IsTopologicalRing C] [IsAdicHom (algebraMap A B)]
   [IsAdicHom (algebraMap A C)] in
-/-- The composites of `φ` and `ψ` with the target coprojections agree on `A`. -/
+/-- The composites of {lean}`φ` and {lean}`ψ` with the target coprojections agree on {lean}`A`. -/
 theorem inl_comp_comp_algebraMap (α : A →+* A') (φ : B →+* B') (ψ : C →+* C')
     (hφ : φ.comp (algebraMap A B) = (algebraMap A' B').comp α)
     (hψ : ψ.comp (algebraMap A C) = (algebraMap A' C').comp α) :
@@ -85,8 +92,9 @@ variable (α : A →+* A') (φ : B →+* B') (ψ : C →+* C')
   (hψ : ψ.comp (algebraMap A C) = (algebraMap A' C').comp α)
   (hφc : Continuous φ) (hψc : Continuous ψ)
 
-/-- The continuous ring homomorphism `B ⊗̂_A C → B' ⊗̂_{A'} C'` of completed tensor rings induced
-by continuous ring homomorphisms `φ : B → B'` and `ψ : C → C'` lying over `α : A → A'`. -/
+/-- The continuous ring homomorphism $`B \widehat{\otimes}_A C \to B' \widehat{\otimes}_{A'} C'` of
+completed tensor rings induced by continuous ring homomorphisms $`\varphi : B \to B'` and
+$`\psi : C \to C'` lying over $`\alpha : A \to A'`. -/
 noncomputable def map : CompletedTensor A B C →+* CompletedTensor A' B' C' :=
   lift ((inl A' B' C').comp φ) ((inr A' B' C').comp ψ) (inl_comp_comp_algebraMap α φ ψ hφ hψ)
     ((continuous_inl A' B' C').comp hφc) ((continuous_inr A' B' C').comp hψc)
@@ -95,28 +103,30 @@ noncomputable def map : CompletedTensor A B C →+* CompletedTensor A' B' C' :=
 @[fun_prop] theorem continuous_map : Continuous (map α φ ψ hφ hψ hφc hψc) :=
   continuous_lift _ _ _ _ _
 
-/-- The induced map sends the left coprojection of `b` to the left coprojection of `φ b`. -/
+/-- The induced map sends the left coprojection of {lean}`b` to the left coprojection of
+{lean}`φ b`. -/
 @[simp] theorem map_inl (b : B) :
     map α φ ψ hφ hψ hφc hψc (inl A B C b) = inl A' B' C' (φ b) :=
   lift_inl _ _ _ _ _ b
 
-/-- The induced map sends the right coprojection of `c` to the right coprojection of `ψ c`. -/
+/-- The induced map sends the right coprojection of {lean}`c` to the right coprojection of
+{lean}`ψ c`. -/
 @[simp] theorem map_inr (c : C) :
     map α φ ψ hφ hψ hφc hψc (inr A B C c) = inr A' B' C' (ψ c) :=
   lift_inr _ _ _ _ _ c
 
-/-- The induced map restricts to `φ` on the left factor. -/
+/-- The induced map restricts to {lean}`φ` on the left factor. -/
 @[simp] theorem map_comp_inl :
     (map α φ ψ hφ hψ hφc hψc).comp (inl A B C) = (inl A' B' C').comp φ :=
   lift_comp_inl _ _ _ _ _
 
-/-- The induced map restricts to `ψ` on the right factor. -/
+/-- The induced map restricts to {lean}`ψ` on the right factor. -/
 @[simp] theorem map_comp_inr :
     (map α φ ψ hφ hψ hφc hψc).comp (inr A B C) = (inr A' B' C').comp ψ :=
   lift_comp_inr _ _ _ _ _
 
 /-- On the algebraic tensor product, the induced map is the heterobasic tensor product
-`Algebra.TensorProduct.mapRingHom` of `φ` and `ψ`. -/
+{name}`Algebra.TensorProduct.mapRingHom` of {lean}`φ` and {lean}`ψ`. -/
 @[simp] theorem map_toCompletion (x : B ⊗[A] C) :
     map α φ ψ hφ hψ hφc hψc (toCompletion A B C x) =
       toCompletion A' B' C' (Algebra.TensorProduct.mapRingHom α φ ψ hφ hψ x) := by
@@ -131,8 +141,8 @@ theorem map_comp_toCompletion :
   RingHom.ext (map_toCompletion α φ ψ hφ hψ hφc hψc)
 
 variable {α φ ψ hφ hψ hφc hψc} in
-/-- A continuous ring homomorphism `B ⊗̂_A C → B' ⊗̂_{A'} C'` is the induced map exactly when it
-restricts to `φ` and `ψ` on the two factors. -/
+/-- A continuous ring homomorphism $`B \widehat{\otimes}_A C \to B' \widehat{\otimes}_{A'} C'` is
+the induced map exactly when it restricts to {lean}`φ` and {lean}`ψ` on the two factors. -/
 theorem eq_map_iff {f : CompletedTensor A B C →+* CompletedTensor A' B' C'} (hf : Continuous f) :
     f = map α φ ψ hφ hψ hφc hψc ↔
       f.comp (inl A B C) = (inl A' B' C').comp φ ∧ f.comp (inr A B C) = (inr A' B' C').comp ψ := by
@@ -166,8 +176,9 @@ section Congr
 variable [Algebra A B'] [Algebra A C'] [IsAdicHom (algebraMap A B')] [IsAdicHom (algebraMap A C')]
   (e : B ≃A[A] B') (f : C ≃A[A] C')
 
-/-- The isomorphism `B ⊗̂_A C ≃A[A] B' ⊗̂_A C'` of completed tensor rings induced by continuous
-`A`-algebra isomorphisms `B ≃A[A] B'` and `C ≃A[A] C'`. -/
+/-- The isomorphism $`B \widehat{\otimes}_A C \simeq_{A} B' \widehat{\otimes}_A C'` of completed
+tensor rings induced by continuous {lean}`A`-algebra isomorphisms {lean}`B ≃A[A] B'` and
+{lean}`C ≃A[A] C'`. -/
 noncomputable def congr : CompletedTensor A B C ≃A[A] CompletedTensor A B' C' where
   toAlgEquiv := AlgEquiv.ofCommutes (e := RingEquiv.ofRingHom
     (map (RingHom.id A) e f (by ext; simp [AlgHomClass.commutes])
@@ -184,22 +195,22 @@ noncomputable def congr : CompletedTensor A B C ≃A[A] CompletedTensor A B' C' 
   continuous_toFun := continuous_map ..
   continuous_invFun := continuous_map ..
 
-/-- The induced isomorphism sends the left coprojection of `b` to that of `e b`. -/
+/-- The induced isomorphism sends the left coprojection of {lean}`b` to that of {lean}`e b`. -/
 @[simp] theorem congr_inl (b : B) : congr e f (inl A B C b) = inl A B' C' (e b) :=
   map_inl ..
 
-/-- The induced isomorphism sends the right coprojection of `c` to that of `f c`. -/
+/-- The induced isomorphism sends the right coprojection of {lean}`c` to that of {lean}`f c`. -/
 @[simp] theorem congr_inr (c : C) : congr e f (inr A B C c) = inr A B' C' (f c) :=
   map_inr ..
 
-/-- The inverse of the induced isomorphism sends the left coprojection of `b'` to that of
-`e.symm b'`. -/
+/-- The inverse of the induced isomorphism sends the left coprojection of $`b'` to that of
+$`e^{-1}(b')`. -/
 @[simp] theorem congr_symm_inl (b : B') :
     (congr e f).symm (inl A B' C' b) = inl A B C (e.symm b) :=
   map_inl ..
 
-/-- The inverse of the induced isomorphism sends the right coprojection of `c'` to that of
-`f.symm c'`. -/
+/-- The inverse of the induced isomorphism sends the right coprojection of $`c'` to that of
+$`f^{-1}(c')`. -/
 @[simp] theorem congr_symm_inr (c : C') :
     (congr e f).symm (inr A B' C' c) = inr A B C (f.symm c) :=
   map_inr ..

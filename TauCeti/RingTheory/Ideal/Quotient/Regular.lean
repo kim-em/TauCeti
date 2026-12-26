@@ -11,51 +11,62 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.Module.Submodule.Pointwise
 import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements: finite ideals and principal-quotient cardinalities
 
-Let `R` be a commutative ring and `a ∈ nonZeroDivisors R`.
+Let $`R` be a commutative ring and $`a \in \operatorname{nonZeroDivisors}(R)`.
 
-1. **Modulo a finite ideal.** If `I` is an ideal of `R` whose underlying set is finite (rather than
-   merely of finite index in `R`), multiplication by `a` is an injective endomorphism of the finite
-   set `I`, hence surjective, so `a • I = I` (`Ideal.smul_eq_self_of_finite`). Consequently:
-   * `I ≤ Ideal.span {a}` (`Ideal.le_span_singleton_of_finite`), so the Third Isomorphism Theorem
-     identifies `(R ⧸ I) ⧸ Ideal.span {mk I a}` with `R ⧸ Ideal.span {a}`
-     (`Ideal.quotientSpanSingletonQuotientEquivOfFinite`).
-   * The image of `a` in `R ⧸ I` remains a non-zero-divisor
-     (`Ideal.Quotient.mk_mem_nonZeroDivisors_of_finite`): if `a * r ∈ I = a • I`, then
-     `a * r = a * y` for some `y ∈ I`, and cancelling `a` gives `r = y ∈ I`.
+1. *Modulo a finite ideal.* If $`I` is an ideal of $`R` whose underlying set is finite (rather than
+   merely of finite index in $`R`), multiplication by $`a` is an injective endomorphism of the
+   finite set $`I`, hence surjective, so $`a \cdot I = I` ({forward}`Ideal.smul_eq_self_of_finite`).
+   Consequently:
+   * $`I \le \operatorname{span}\{a\}` ({forward}`Ideal.le_span_singleton_of_finite`), so the Third
+     Isomorphism Theorem identifies $`(R / I) / \operatorname{span}\{\operatorname{mk}(I, a)\}` with
+     $`R / \operatorname{span}\{a\}` ({forward}`Ideal.quotientSpanSingletonQuotientEquivOfFinite`).
+   * The image of $`a` in $`R / I` remains a non-zero-divisor
+     ({forward}`Ideal.Quotient.mk_mem_nonZeroDivisors_of_finite`): if
+     $`a \cdot r \in I = a \cdot I`, then $`a \cdot r = a \cdot y` for some $`y \in I`, and
+     cancelling $`a` gives $`r = y \in I`.
 
    This applies to the finite torsion ideal killed when projecting an order inside a finite product
-   of domains onto its infinite factors. Finiteness of `I` itself is essential: in `ℤ`, the ideal
-   `2ℤ` has finite index (`ℤ ⧸ 2ℤ` is finite), yet `2 ∈ nonZeroDivisors ℤ` maps to `0` in `ℤ ⧸ 2ℤ`.
+   of domains onto its infinite factors. Finiteness of $`I` itself is essential: in $`\mathbb{Z}`,
+   the ideal $`2\mathbb{Z}` has finite index ($`\mathbb{Z} / 2\mathbb{Z}` is finite), yet
+   {lean}`2 ∈ nonZeroDivisors ℤ` maps to $`0` in $`\mathbb{Z} / 2\mathbb{Z}`.
 
-2. **Multiplicativity of principal-quotient cardinalities.** For any ideal `I : Ideal R` (finite or
-   infinite), multiplication by `a ∈ nonZeroDivisors R` identifies `R ⧸ I` with the image of `(a)`
-   inside `R ⧸ ((a) * I)`, so `Nat.card (R ⧸ (Ideal.span {a} * I)) =
-   Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ I)`
-   (`Ideal.natCard_quotient_span_singleton_mul_ideal`). In particular, `Nat.card (R ⧸ (x))` is
-   multiplicative on regular elements (`Ideal.natCard_quotient_span_singleton_mul`,
-   `Ideal.natCard_quotient_span_singleton_prod`, `Ideal.natCard_quotient_span_singleton_pow`),
-   without requiring `R` to be a Dedekind domain.
+2. *Multiplicativity of principal-quotient cardinalities.* For any ideal $`I` of $`R` (finite or
+   infinite), multiplication by $`a \in \operatorname{nonZeroDivisors}(R)` identifies $`R / I` with
+   the image of $`(a)` inside $`R / ((a) \cdot I)`, so, writing $`\#` for {name}`Nat.card`,
+   $`\#(R / ((a) \cdot I)) = \#(R / (a)) \cdot \#(R / I)`
+   ({forward}`Ideal.natCard_quotient_span_singleton_mul_ideal`). In particular, $`\#(R / (x))`
+   is multiplicative on regular elements ({forward}`Ideal.natCard_quotient_span_singleton_mul`,
+   {forward}`Ideal.natCard_quotient_span_singleton_prod`,
+   {forward}`Ideal.natCard_quotient_span_singleton_pow`), without requiring $`R` to be a Dedekind
+   domain.
 
-3. **Regularity on a quotient.** The class of `x` is a nonzerodivisor on `R ⧸ I` exactly when
-   `x * a ∈ I` implies `a ∈ I` (`Ideal.Quotient.isLeftRegular_mk_iff`).
+3. *Regularity on a quotient.* The class of $`x` is a nonzerodivisor on $`R / I` exactly when
+   $`x \cdot a \in I` implies $`a \in I` ({forward}`Ideal.Quotient.isLeftRegular_mk_iff`).
 
 ## Main results
 
-* `Ideal.smul_eq_self_of_finite`, `Ideal.le_span_singleton_of_finite`: for a finite ideal `I` and
-  `a ∈ nonZeroDivisors R`, `a • I = I` and `I ≤ Ideal.span {a}`.
-* `Ideal.quotientSpanSingletonQuotientEquivOfFinite`: `(R ⧸ I) ⧸ (mk I a) ≃+* R ⧸ (a)` when `I` is
-  finite and `a ∈ nonZeroDivisors R`.
-* `Ideal.Quotient.mk_mem_nonZeroDivisors_of_finite`: a non-zero-divisor of `R` maps to a
-  non-zero-divisor in `R ⧸ I` whenever `I` is finite as a set.
-* `Ideal.natCard_quotient_span_singleton_mul_ideal`, `Ideal.natCard_quotient_span_singleton_mul`,
-  `Ideal.natCard_quotient_span_singleton_prod`, `Ideal.natCard_quotient_span_singleton_pow`:
-  multiplicativity of `Nat.card` of quotients by products with regular principal ideals.
-* `Ideal.Quotient.isLeftRegular_mk_iff`: the class of `x` is a nonzerodivisor on `R ⧸ I` exactly
-  when `x * a ∈ I` implies `a ∈ I`.
+* {forward}`Ideal.smul_eq_self_of_finite`, {forward}`Ideal.le_span_singleton_of_finite`: for a
+  finite ideal $`I` and $`a \in \operatorname{nonZeroDivisors}(R)`, $`a \cdot I = I` and
+  $`I \le \operatorname{span}\{a\}`.
+* {forward}`Ideal.quotientSpanSingletonQuotientEquivOfFinite`:
+  $`(R / I) / (\operatorname{mk}(I, a)) \simeq_{+*} R / (a)` when $`I` is finite and
+  $`a \in \operatorname{nonZeroDivisors}(R)`.
+* {forward}`Ideal.Quotient.mk_mem_nonZeroDivisors_of_finite`: a non-zero-divisor of $`R` maps to a
+  non-zero-divisor in $`R / I` whenever $`I` is finite as a set.
+* {forward}`Ideal.natCard_quotient_span_singleton_mul_ideal`,
+  {forward}`Ideal.natCard_quotient_span_singleton_mul`,
+  {forward}`Ideal.natCard_quotient_span_singleton_prod`,
+  {forward}`Ideal.natCard_quotient_span_singleton_pow`: multiplicativity of {name}`Nat.card` of
+  quotients by products with regular principal ideals.
+* {forward}`Ideal.Quotient.isLeftRegular_mk_iff`: the class of $`x` is a nonzerodivisor on $`R / I`
+  exactly when $`x \cdot a \in I` implies $`a \in I`.
 -/
 
 public section
@@ -68,7 +79,7 @@ section FiniteIdeal
 
 variable {R : Type*} [CommRing R] (I : Ideal R) [Finite I]
 
-/-- Multiplication by a non-zero-divisor fixes any finite ideal: `a • I = I`. -/
+/-- Multiplication by a non-zero-divisor fixes any finite ideal: $`a \cdot I = I`. -/
 theorem smul_eq_self_of_finite {a : R} (ha : a ∈ nonZeroDivisors R) :
     a • I = I :=
   Submodule.smul_eq_self_of_finite I fun _ _ h ↦
@@ -82,16 +93,16 @@ theorem le_span_singleton_of_finite {a : R} (ha : a ∈ nonZeroDivisors R) :
   obtain ⟨y, _, rfl⟩ := Submodule.mem_smul_pointwise_iff_exists x a I |>.mp hx
   exact Ideal.mem_span_singleton.mpr ⟨y, rfl⟩
 
-/-- When `I` is a finite ideal and `a ∈ nonZeroDivisors R`, `(R ⧸ I) ⧸ (mk I a)` is canonically
-isomorphic to `R ⧸ (a)`, since `I ≤ (a)`. -/
+/-- When {lean}`I` is a finite ideal and {lean}`a ∈ nonZeroDivisors R`, $`(R / I) / (mk I a)` is
+canonically isomorphic to $`R / (a)`, since $`I \le (a)`. -/
 noncomputable def quotientSpanSingletonQuotientEquivOfFinite {a : R}
     (ha : a ∈ nonZeroDivisors R) :
     ((R ⧸ I) ⧸ Ideal.span {Ideal.Quotient.mk I a}) ≃+* (R ⧸ Ideal.span {a}) :=
   (Ideal.quotEquivOfEq (by simp [Ideal.map_span])).trans
     (DoubleQuot.quotQuotEquivQuotOfLE (I.le_span_singleton_of_finite ha))
 
-/-- `quotientSpanSingletonQuotientEquivOfFinite` maps the iterated quotient class of `r` to the
-class of `r` modulo `(a)`. -/
+/-- {name}`quotientSpanSingletonQuotientEquivOfFinite` maps the iterated quotient class of {lean}`r`
+to the class of {lean}`r` modulo $`(a)`. -/
 @[simp]
 theorem quotientSpanSingletonQuotientEquivOfFinite_mk {a : R} (ha : a ∈ nonZeroDivisors R)
     (r : R) :
@@ -100,8 +111,8 @@ theorem quotientSpanSingletonQuotientEquivOfFinite_mk {a : R} (ha : a ∈ nonZer
       Ideal.Quotient.mk (Ideal.span {a}) r :=
   (rfl)
 
-/-- The inverse of `quotientSpanSingletonQuotientEquivOfFinite` maps the class of `r` modulo `(a)`
-to the iterated quotient class of `r`. -/
+/-- The inverse of {name}`quotientSpanSingletonQuotientEquivOfFinite` maps the class of {lean}`r`
+modulo $`(a)` to the iterated quotient class of {lean}`r`. -/
 @[simp]
 theorem quotientSpanSingletonQuotientEquivOfFinite_symm_mk {a : R} (ha : a ∈ nonZeroDivisors R)
     (r : R) :
@@ -112,8 +123,8 @@ theorem quotientSpanSingletonQuotientEquivOfFinite_symm_mk {a : R} (ha : a ∈ n
 
 namespace Quotient
 
-/-- **Regularity modulo a finite ideal.** A non-zero-divisor of `R` maps to a non-zero-divisor in
-`R ⧸ I` whenever the ideal `I` is finite as a set. -/
+/-- *Regularity modulo a finite ideal.* A non-zero-divisor of {lean}`R` maps to a non-zero-divisor
+in $`R / I` whenever the ideal {lean}`I` is finite as a set. -/
 theorem mk_mem_nonZeroDivisors_of_finite {a : R} (ha : a ∈ nonZeroDivisors R) :
     Ideal.Quotient.mk I a ∈ nonZeroDivisors (R ⧸ I) := by
   rw [mem_nonZeroDivisors_iff_left]
@@ -134,10 +145,11 @@ section Cardinality
 
 variable {R : Type*} [CommRing R]
 
-/-- **Multiplicativity of quotient cardinality by a regular principal ideal.** For any ideal `I`
-and `a ∈ nonZeroDivisors R`, multiplication by `a` identifies `R ⧸ I` with the image of `(a)` in
-`R ⧸ ((a) * I)`, so `Nat.card (R ⧸ (Ideal.span {a} * I)) =
-Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ I)` (`0` when infinite). -/
+/-- *Multiplicativity of quotient cardinality by a regular principal ideal.* For any ideal {lean}`I`
+and {lean}`a ∈ nonZeroDivisors R`, multiplication by {lean}`a` identifies $`R / I` with the image of
+$`(a)` in $`R / ((a) \cdot I)`, so
+{lean}`Nat.card (R ⧸ (Ideal.span {a} * I)) = Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ I)` ($`0`
+when infinite). -/
 theorem natCard_quotient_span_singleton_mul_ideal (I : Ideal R) {a : R}
     (ha : a ∈ nonZeroDivisors R) :
     Nat.card (R ⧸ (Ideal.span {a} * I)) =
@@ -166,18 +178,18 @@ theorem natCard_quotient_span_singleton_mul_ideal (I : Ideal R) {a : R}
   rw [← Submodule.card_quotient_mul_card_quotient (Ideal.span {a}) T Ideal.mul_le_left,
     ← Nat.card_congr e.toEquiv, mul_comm]
 
-/-- For `a ∈ nonZeroDivisors R` and any `b : R`,
-`Nat.card (R ⧸ Ideal.span {a * b}) = Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ Ideal.span {b})`
-(`0` when infinite). -/
+/-- For {lean}`a ∈ nonZeroDivisors R` and any $`b : R`,
+{lean}`Nat.card (R ⧸ Ideal.span {a * b}) = Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ Ideal.span {b})`
+($`0` when infinite). -/
 theorem natCard_quotient_span_singleton_mul {a : R} (ha : a ∈ nonZeroDivisors R) (b : R) :
     Nat.card (R ⧸ Ideal.span {a * b}) =
       Nat.card (R ⧸ Ideal.span {a}) * Nat.card (R ⧸ Ideal.span {b}) := by
   rw [← Ideal.span_singleton_mul_span_singleton,
     (Ideal.span {b}).natCard_quotient_span_singleton_mul_ideal ha]
 
-/-- **Multiplicativity of principal-quotient cardinalities along a finite product of regular
-elements.** If `f i ∈ nonZeroDivisors R` for every `i ∈ s`, then
-`Nat.card (R ⧸ Ideal.span {∏ i ∈ s, f i}) = ∏ i ∈ s, Nat.card (R ⧸ Ideal.span {f i})`. -/
+/-- *Multiplicativity of principal-quotient cardinalities along a finite product of regular
+elements.* If $`f(i) \in \operatorname{nonZeroDivisors}(R)` for every $`i \in s`, then
+{lean}`Nat.card (R ⧸ Ideal.span {∏ i ∈ s, f i}) = ∏ i ∈ s, Nat.card (R ⧸ Ideal.span {f i})`. -/
 theorem natCard_quotient_span_singleton_prod {ι : Type*} (s : Finset ι) (f : ι → R)
     (hf : ∀ i ∈ s, f i ∈ nonZeroDivisors R) :
     Nat.card (R ⧸ Ideal.span {∏ i ∈ s, f i}) =
@@ -190,8 +202,9 @@ theorem natCard_quotient_span_singleton_prod {ι : Type*} (s : Finset ι) (f : �
       natCard_quotient_span_singleton_mul (hf i (Finset.mem_insert_self i s)),
       ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)]
 
-/-- For `a ∈ nonZeroDivisors R`,
-`Nat.card (R ⧸ Ideal.span {a ^ n}) = Nat.card (R ⧸ Ideal.span {a}) ^ n` (`0` when infinite). -/
+/-- For {lean}`a ∈ nonZeroDivisors R`,
+{lean}`Nat.card (R ⧸ Ideal.span {a ^ n}) = Nat.card (R ⧸ Ideal.span {a}) ^ n` ($`0` when infinite).
+-/
 theorem natCard_quotient_span_singleton_pow {a : R} (ha : a ∈ nonZeroDivisors R) (n : ℕ) :
     Nat.card (R ⧸ Ideal.span {a ^ n}) = Nat.card (R ⧸ Ideal.span {a}) ^ n := by
   simpa using natCard_quotient_span_singleton_prod (Finset.range n) (fun _ ↦ a) fun _ _ ↦ ha
@@ -202,7 +215,8 @@ namespace Quotient
 
 variable {R : Type*} [CommRing R]
 
-/-- The class of `x` is a nonzerodivisor on `R ⧸ I` exactly when `x * a ∈ I` implies `a ∈ I`. -/
+/-- The class of {lean}`x` is a nonzerodivisor on $`R / I` exactly when $`x \cdot a \in I` implies
+$`a \in I`. -/
 theorem isLeftRegular_mk_iff {I : Ideal R} {x : R} :
     IsLeftRegular (Ideal.Quotient.mk I x) ↔ ∀ a, x * a ∈ I → a ∈ I := by
   rw [isLeftRegular_iff_right_eq_zero_of_mul, Ideal.Quotient.mk_surjective.forall]

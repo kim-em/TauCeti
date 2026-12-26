@@ -7,11 +7,13 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
+set_option doc.verso true
+
 /-!
 # Characters with values in an integrally closed extension
 
-If `B` is an integral `R`-algebra and `R` is integrally closed in `S`, every `R`-algebra
-homomorphism `B → S` factors uniquely through `R`. The source need not be commutative.
+If $`B` is an integral $`R`-algebra and $`R` is integrally closed in $`S`, every $`R`-algebra
+homomorphism $`B \to S` factors uniquely through $`R`. The source need not be commutative.
 This gives descent of rational points of finite algebras over valuation rings.
 
 ## References
@@ -27,8 +29,8 @@ variable {R B S : Type*} [CommRing R] [Ring B] [Algebra R B] [CommRing S] [Algeb
 
 namespace AlgHom
 
-/-- The `R`-valued character whose composite with `algebraMap R S` is `f`, when `B` is
-integral over `R` and `R` is integrally closed in `S`. -/
+/-- The {lean}`R`-valued character whose composite with {lean}`algebraMap R S` is {lean}`f`, when
+{lean}`B` is integral over {lean}`R` and {lean}`R` is integrally closed in {lean}`S`. -/
 noncomputable def codRestrictOfIsIntegrallyClosedIn (f : B →ₐ[R] S) : B →ₐ[R] R where
   toFun b := IsIntegralClosure.mk' R (f b) ((Algebra.IsIntegral.isIntegral (R := R) b).map f)
   map_zero' := by simp only [map_zero, IsIntegralClosure.mk'_zero]
@@ -42,7 +44,7 @@ noncomputable def codRestrictOfIsIntegrallyClosedIn (f : B →ₐ[R] S) : B →�
   commutes' r := by simp only [AlgHom.commutes, IsIntegralClosure.mk'_algebraMap,
     Algebra.algebraMap_self_apply]
 
-/-- Composing the restricted character with `algebraMap R S` recovers the original value. -/
+/-- Composing the restricted character with {lean}`algebraMap R S` recovers the original value. -/
 @[simp, grind =]
 theorem algebraMap_codRestrictOfIsIntegrallyClosedIn (f : B →ₐ[R] S) (b : B) :
     algebraMap R S (f.codRestrictOfIsIntegrallyClosedIn b) = f b :=
@@ -53,8 +55,9 @@ end AlgHom
 
 namespace TauCeti
 
-/-- Composing with `algebraMap R S` gives a bijection from `R`-valued to `S`-valued characters
-of an integral algebra when `R` is integrally closed in `S`. -/
+/-- Composing with {lean}`algebraMap R S` gives a bijection from {lean}`R`-valued to
+{lean}`S`-valued characters of an integral algebra when {lean}`R` is integrally closed in {lean}`S`.
+-/
 noncomputable def algHomEquivAlgHomOfIsIntegrallyClosedIn (R B S : Type*)
     [CommRing R] [Ring B] [Algebra R B] [CommRing S] [Algebra R S]
     [Algebra.IsIntegral R B] [IsIntegrallyClosedIn R S] :
@@ -70,7 +73,7 @@ noncomputable def algHomEquivAlgHomOfIsIntegrallyClosedIn (R B S : Type*)
 
 variable (R B S)
 
-/-- The character descent equivalence composes character values with `algebraMap R S`. -/
+/-- The character descent equivalence composes character values with {lean}`algebraMap R S`. -/
 @[simp, grind =]
 theorem algHomEquivAlgHomOfIsIntegrallyClosedIn_apply (f : B →ₐ[R] R) (b : B) :
     algHomEquivAlgHomOfIsIntegrallyClosedIn R B S f b = algebraMap R S (f b) := (rfl)

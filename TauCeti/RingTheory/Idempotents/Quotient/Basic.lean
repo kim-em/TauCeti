@@ -8,30 +8,33 @@ module
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.TwoSidedIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of idempotent corners
 
-For an idempotent `e` of a ring `A` and a two-sided ideal `I`, taking the corner commutes with
+For an idempotent $`e` of a ring $`A` and a two-sided ideal $`I`, taking the corner commutes with
 passing to the quotient:
 
-`eAe / eIe ≃ e'(A/I)e'`, where `e'` is the image of `e`.
+$`eAe / eIe \simeq e'(A/I)e'`, where $`e'` is the image of $`e`.
 
-Here `eIe` consists of the elements of the corner whose ambient value lies in `I`. The quotient
-map is surjective on corners: lift an element of the target and multiply its lift by `e` on both
-sides. Its kernel is precisely `eIe`. The equivalence is also an algebra equivalence when `A`
+Here $`eIe` consists of the elements of the corner whose ambient value lies in $`I`. The quotient
+map is surjective on corners: lift an element of the target and multiply its lift by $`e` on both
+sides. Its kernel is precisely $`eIe`. The equivalence is also an algebra equivalence when $`A`
 is an algebra over a commutative semiring.
 
-By `IsIdempotentElem.cornerIdeal_eq_bot_iff`, the corner ideal `eIe` vanishes exactly when
-`(AeA) I (AeA) = 0`.
+By {forward}`IsIdempotentElem.cornerIdeal_eq_bot_iff`, the corner ideal $`eIe` vanishes exactly when
+$`(AeA) I (AeA) = 0`.
 
-The ideal `eIe` is nilpotent whenever `I` is nilpotent, with the same vanishing exponent. Applied
+The ideal $`eIe` is nilpotent whenever $`I` is nilpotent, with the same vanishing exponent. Applied
 to the Jacobson radical of an Artinian algebra, these facts compute the quotient of a corner by
 a nilpotent ideal. This is the quotient calculation used when selecting one primitive
 idempotent from each simple-module isomorphism class to obtain a basic algebra.
 
 The equivalences use Mathlib's first isomorphism theorem
-`RingHom.quotientKerEquivOfSurjective`.
+{name}`RingHom.quotientKerEquivOfSurjective`.
 
 ## References
 
@@ -47,8 +50,8 @@ section Semiring
 
 variable {A : Type*} [Semiring A] {e : A} (he : IsIdempotentElem e)
 
-/-- The left ideal `I ∩ eAe` of the corner: its elements have ambient value in `I`.
-For two-sided `I`, this is the ideal `eIe`. -/
+/-- The left ideal $`I \cap eAe` of the corner: its elements have ambient value in {lean}`I`.
+For two-sided {lean}`I`, this is the ideal $`eIe`. -/
 def cornerIdeal (I : Ideal A) : Ideal he.Corner where
   carrier := {x | x.val ∈ I}
   zero_mem' := I.zero_mem
@@ -75,7 +78,7 @@ instance cornerIdeal_isTwoSided (I : Ideal A) [I.IsTwoSided] :
     (he.cornerIdeal I).IsTwoSided where
   mul_mem_of_left _ hx := I.mul_mem_right _ hx
 
-/-- The `n`th power of a restricted ideal is contained in the restriction of `Iⁿ`.
+/-- The {lean}`n`th power of a restricted ideal is contained in the restriction of $`I^n`.
 The reverse inclusion need not hold. -/
 theorem cornerIdeal_pow_le (I : Ideal A) (n : ℕ) :
     (he.cornerIdeal I) ^ n ≤ he.cornerIdeal (I ^ n) := by
@@ -105,8 +108,8 @@ section Ring
 variable {A : Type*} [Ring A] {e : A} (he : IsIdempotentElem e)
   (I : Ideal A) [I.IsTwoSided]
 
-/-- For a two-sided ideal `I` and `J = AeA`, the corner ideal `eIe` vanishes exactly when
-`J I J = 0`. -/
+/-- For a two-sided ideal {lean}`I` and $`J = AeA`, the corner ideal $`eIe` vanishes exactly when
+$`J I J = 0`. -/
 theorem cornerIdeal_eq_bot_iff :
     he.cornerIdeal I = ⊥ ↔
       (TwoSidedIdeal.span {e}).asIdeal * I * (TwoSidedIdeal.span {e}).asIdeal = ⊥ := by
@@ -142,7 +145,7 @@ theorem cornerIdeal_eq_bot_iff :
     rw [he.mul_corner_val, he.corner_val_mul] at hzero
     exact Ideal.mem_bot.mpr (Subtype.ext (Ideal.mem_bot.mp hzero))
 
-/-- The quotient homomorphism restricted to the corner `eAe`. -/
+/-- The quotient homomorphism restricted to the corner $`eAe`. -/
 def cornerQuotientHom :
     he.Corner →+* (he.map (Ideal.Quotient.mk I)).Corner :=
   he.cornerMap (he.map _) (Ideal.Quotient.mk I).toNonUnitalRingHom rfl
@@ -152,7 +155,7 @@ theorem val_cornerQuotientHom (x : he.Corner) :
     (he.cornerQuotientHom I x).val = Ideal.Quotient.mk I x.val :=
   he.val_cornerMap _ _ _ x
 
-/-- The quotient homomorphism is surjective on the corner, even when `e` is not full. -/
+/-- The quotient homomorphism is surjective on the corner, even when {lean}`e` is not full. -/
 theorem cornerQuotientHom_surjective : Function.Surjective (he.cornerQuotientHom I) :=
   he.cornerMap_surjective _ (Ideal.Quotient.mk I).toNonUnitalRingHom rfl
     Ideal.Quotient.mk_surjective

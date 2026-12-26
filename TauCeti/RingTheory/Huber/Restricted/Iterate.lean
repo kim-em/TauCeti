@@ -8,51 +8,57 @@ module
 public import TauCeti.RingTheory.Huber.Restricted.UnitWeight
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Iterate.Basic
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iteration compatibility of the completed Gauss comparison
 
-For a complete ultrametric normed ring `R` that is a Huber ring, Huber's iteration isomorphism
-`TauCeti.Huber.iterateRingEquiv` splits `k + m` variables into an inner block of `k` variables and
-an outer block of `m` variables, while `TauCeti.MvPowerSeries.restrictedFinAddEquiv` performs the
-same splitting on Gauss-normed restricted power series.
+For a complete ultrametric normed ring $`R` that is a Huber ring, Huber's iteration isomorphism
+{name}`TauCeti.Huber.iterateRingEquiv` splits $`k + m` variables into an inner block of $`k`
+variables and an outer block of $`m` variables, while
+{name}`TauCeti.MvPowerSeries.restrictedFinAddEquiv` performs the same splitting on Gauss-normed
+restricted power series.
 
-This file constructs the iterated completed Gauss comparisons, both at the trivial weight `{1}`
-(without assuming `[NormOneClass R]`) and at singleton multiplicative-unit weights `Tₗ = {uₗ}` with
-`‖uₗ‖ * cₗ = 1`, and proves that they intertwine `iterateSplitHom`, `iterateRingEquiv`,
-`iterateJoinHom`, and `iterateFirstBlockHom` with `restrictedFinAddEquiv`, its inverse, and
-`restrictedFinAddFirstBlockAlgHom`. Consequently, all four iteration maps preserve the transported
-Gauss norms.
+This file constructs the iterated completed Gauss comparisons, both at the trivial weight $`\{1\}`
+(without assuming {name}`NormOneClass` for $`R`) and at singleton multiplicative-unit weights
+$`T_l = \{u_l\}` with $`\|u_l\| \cdot c_l = 1`, and proves that they intertwine
+{name}`TauCeti.Huber.iterateSplitHom`, {name}`TauCeti.Huber.iterateRingEquiv`,
+{name}`TauCeti.Huber.iterateJoinHom`, and {name}`TauCeti.Huber.iterateFirstBlockHom` with
+{name}`TauCeti.MvPowerSeries.restrictedFinAddEquiv`, its inverse, and
+{name}`TauCeti.MvPowerSeries.restrictedFinAddFirstBlockAlgHom`. Consequently, all four iteration
+maps preserve the transported Gauss norms.
 
 ## Main definitions
 
-* `TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv`: the iterated completed Gauss comparison
-  at unit radius `{1}`.
-* `TauCeti.Huber.weightedRestrictedIterateGaussEquiv`: the iterated completed Gauss comparison for
-  multiplicative-unit weights `{uₗ}`.
-* `TauCeti.Huber.restrictedMvPowerSeriesIterateGaussAlgEquiv` and
-  `TauCeti.Huber.weightedRestrictedIterateGaussAlgEquiv`: the same comparisons as `R`-algebra
-  equivalences for the structure induced by `iterateStructureHom`.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv`: the iterated completed Gauss
+  comparison at unit radius $`\{1\}`.
+* {forward}`TauCeti.Huber.weightedRestrictedIterateGaussEquiv`: the iterated completed Gauss
+  comparison for multiplicative-unit weights $`\{u_l\}`.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesIterateGaussAlgEquiv` and
+  {forward}`TauCeti.Huber.weightedRestrictedIterateGaussAlgEquiv`: the same comparisons as
+  $`R`-algebra equivalences for the structure induced by {name}`TauCeti.Huber.iterateStructureHom`.
 
 ## Main results
 
-* `TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom`,
-  `TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv`,
-  `TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom`, and
-  `TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_iterateFirstBlockHom`: iteration
-  compatibility at unit radius, with Gauss-norm preservation
-  `TauCeti.Huber.norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom`.
-* `TauCeti.Huber.weightedRestrictedIterateGaussEquiv_iterateSplitHom`,
-  `TauCeti.Huber.weightedRestrictedIterateGaussEquiv_iterateRingEquiv`,
-  `TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom`, and
-  `TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_iterateFirstBlockHom`: iteration
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom`,
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv`,
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom`, and
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_iterateFirstBlockHom`:
+  iteration compatibility at unit radius, with Gauss-norm preservation
+  {forward}`TauCeti.Huber.norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom`.
+* {forward}`TauCeti.Huber.weightedRestrictedIterateGaussEquiv_iterateSplitHom`,
+  {forward}`TauCeti.Huber.weightedRestrictedIterateGaussEquiv_iterateRingEquiv`,
+  {forward}`TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom`, and
+  {forward}`TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_iterateFirstBlockHom`: iteration
   compatibility for multiplicative-unit weights, with Gauss-norm preservation
-  `TauCeti.Huber.norm_weightedRestrictedIterateGaussEquiv_iterateSplitHom`.
+  {forward}`TauCeti.Huber.norm_weightedRestrictedIterateGaussEquiv_iterateSplitHom`.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Remark and Definition 5.48 and Proposition 5.50.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Remark and Definition 5.48 and Proposition 5.50.
 -/
 
 public section
@@ -133,9 +139,9 @@ section OneWeight
 
 variable {k m : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- **The iterated completed Gauss comparison at unit radius.** Identifies
-`restrictedMvPowerSeriesCompletion m (restrictedMvPowerSeriesCompletion k R)` with
-`R{X₁, …, Xₖ}{Y₁, …, Yₘ}` without assuming `[NormOneClass R]`. -/
+/-- *The iterated completed Gauss comparison at unit radius.* Identifies
+{lean}`restrictedMvPowerSeriesCompletion m (restrictedMvPowerSeriesCompletion k R)` with
+$`R\{X_1, \ldots, X_k\}\{Y_1, \ldots, Y_m\}` without assuming {lean}`[NormOneClass R]`. -/
 noncomputable def restrictedMvPowerSeriesIterateGaussEquiv :
     restrictedMvPowerSeriesCompletion m (restrictedMvPowerSeriesCompletion k R) ≃+*
       IsRestricted.subring
@@ -163,8 +169,8 @@ theorem continuous_restrictedMvPowerSeriesIterateGaussEquiv_symm :
   exact (continuous_weightedMapCompletionEquiv_symm ..).comp
     continuous_restrictedMvPowerSeriesCompletionGaussEquiv_symm
 
-/-- On a constant of the outer completion, `restrictedMvPowerSeriesIterateGaussEquiv` applies
-`restrictedMvPowerSeriesCompletionGaussEquiv` and embeds the result as a constant series. -/
+/-- On a constant of the outer completion, {name}`restrictedMvPowerSeriesIterateGaussEquiv` applies
+{name}`restrictedMvPowerSeriesCompletionGaussEquiv` and embeds the result as a constant series. -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedC
     (b : restrictedMvPowerSeriesCompletion k R) :
@@ -178,7 +184,8 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedC
     weightedMapCompletionEquiv_coe_weightedC, restrictedMvPowerSeriesCompletionGaussEquiv_coe]
   exact Subtype.ext (by simp)
 
-/-- On the `j`-th outer variable, `restrictedMvPowerSeriesIterateGaussEquiv` returns `X j`. -/
+/-- On the {lean}`j`-th outer variable, {name}`restrictedMvPowerSeriesIterateGaussEquiv` returns
+$`X_j`. -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedX (j : Fin m) :
     restrictedMvPowerSeriesIterateGaussEquiv
@@ -192,7 +199,7 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedX (j : Fin m) :
 
 variable [IsHuberRing R]
 
-/-- **Huber variable splitting commutes with Gauss-normed variable splitting at unit radius.** -/
+/-- *Huber variable splitting commutes with Gauss-normed variable splitting at unit radius.* -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom
     (hUW : ∀ j : Fin m,
@@ -218,8 +225,8 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom
     restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedC
     restrictedMvPowerSeriesIterateGaussEquiv_coe_weightedX) x
 
-/-- `iterateRingEquiv` at unit radius intertwines the completed Gauss comparisons with
-`restrictedFinAddEquiv`. -/
+/-- {name}`iterateRingEquiv` at unit radius intertwines the completed Gauss comparisons with
+{name}`restrictedFinAddEquiv`. -/
 theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv
     (hUW : ∀ j : Fin m,
       algebraMap R (restrictedMvPowerSeriesCompletion k R) ''
@@ -233,8 +240,8 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv
         (restrictedMvPowerSeriesCompletionGaussEquiv x) := by
   rw [iterateRingEquiv_apply, restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom]
 
-/-- `iterateJoinHom` at unit radius intertwines the completed Gauss comparisons with
-`restrictedFinAddEquiv.symm`. -/
+/-- {name}`iterateJoinHom` at unit radius intertwines the completed Gauss comparisons with
+the inverse of {name}`restrictedFinAddEquiv`. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom
     (hUW : ∀ j : Fin m,
@@ -252,8 +259,8 @@ theorem restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom
     ← restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom hUW,
     ← RingHom.comp_apply, iterateSplitHom_comp_iterateJoinHom, RingHom.id_apply]
 
-/-- `iterateFirstBlockHom` at unit radius intertwines the completed Gauss comparisons with
-`restrictedFinAddFirstBlockAlgHom`. -/
+/-- {name}`iterateFirstBlockHom` at unit radius intertwines the completed Gauss comparisons with
+{name}`restrictedFinAddFirstBlockAlgHom`. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionGaussEquiv_iterateFirstBlockHom
     (x : restrictedMvPowerSeriesCompletion k R) :
@@ -271,7 +278,7 @@ theorem restrictedMvPowerSeriesCompletionGaussEquiv_iterateFirstBlockHom
     (fun r ↦ Subtype.ext (by simp)) (fun l ↦ Subtype.ext (by simp))
     (fun r ↦ Subtype.ext (by simp)) (fun i ↦ Subtype.ext (by simp))) x
 
-/-- `iterateSplitHom` at unit radius preserves the Gauss norm transported across the completed
+/-- {name}`iterateSplitHom` at unit radius preserves the Gauss norm transported across the completed
 Gauss comparisons. -/
 theorem norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom
     (hUW : ∀ j : Fin m,
@@ -285,8 +292,8 @@ theorem norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom
       ‖restrictedMvPowerSeriesCompletionGaussEquiv x‖ := by
   rw [restrictedMvPowerSeriesIterateGaussEquiv_iterateSplitHom, norm_restrictedFinAddEquiv]
 
-/-- `iterateRingEquiv` at unit radius preserves the Gauss norm transported across the completed
-Gauss comparisons. -/
+/-- {name}`iterateRingEquiv` at unit radius preserves the Gauss norm transported across the
+completed Gauss comparisons. -/
 theorem norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv
     (hUW : ∀ j : Fin m,
       algebraMap R (restrictedMvPowerSeriesCompletion k R) ''
@@ -299,8 +306,8 @@ theorem norm_restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv
       ‖restrictedMvPowerSeriesCompletionGaussEquiv x‖ := by
   rw [restrictedMvPowerSeriesIterateGaussEquiv_iterateRingEquiv, norm_restrictedFinAddEquiv]
 
-/-- `iterateJoinHom` at unit radius preserves the Gauss norm transported across the completed Gauss
-comparisons. -/
+/-- {name}`iterateJoinHom` at unit radius preserves the Gauss norm transported across the completed
+Gauss comparisons. -/
 theorem norm_restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom
     (hUW : ∀ j : Fin m,
       algebraMap R (restrictedMvPowerSeriesCompletion k R) ''
@@ -313,8 +320,8 @@ theorem norm_restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom
       ‖restrictedMvPowerSeriesIterateGaussEquiv y‖ := by
   rw [restrictedMvPowerSeriesCompletionGaussEquiv_iterateJoinHom, norm_restrictedFinAddEquiv_symm]
 
-/-- `iterateFirstBlockHom` at unit radius preserves the Gauss norm transported across the completed
-Gauss comparisons. -/
+/-- {name}`iterateFirstBlockHom` at unit radius preserves the Gauss norm transported across the
+completed Gauss comparisons. -/
 theorem norm_restrictedMvPowerSeriesCompletionGaussEquiv_iterateFirstBlockHom
     (x : restrictedMvPowerSeriesCompletion k R) :
     ‖restrictedMvPowerSeriesCompletionGaussEquiv
@@ -395,10 +402,11 @@ private theorem symm_image_innerUnits_subset
     (fun i ↦ hu (Fin.castAdd m i)) (c := c ∘ Fin.castAdd m)
     (fun i ↦ hc (Fin.castAdd m i))).symm.commutes (u (Fin.natAdd k j) : R)
 
-/-- **The iterated completed Gauss comparison for multiplicative-unit weights.** For any admissible
-outer weight family `W` on the inner completion with `W j = algebraMap R _ '' {u (k + j)}`,
-identifies `Completion (weightedRestrictedSubring W hW)` with
-`R{X₁, …, Xₖ / c₁}{Y₁, …, Yₘ / c₂}`. -/
+/-- *The iterated completed Gauss comparison for multiplicative-unit weights.* For any admissible
+outer weight family {lean}`W` on the inner completion with
+$`W(j) = \operatorname{algebraMap}(R, -)(\{u(k + j)\})`, identifies
+{lean}`Completion (weightedRestrictedSubring W hW)` with
+$`R\{X_1, \ldots, X_k / c_1\}\{Y_1, \ldots, Y_m / c_2\}`. -/
 noncomputable def weightedRestrictedIterateGaussEquiv
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -431,7 +439,7 @@ noncomputable def weightedRestrictedIterateGaussEquiv
     (weightedRestrictedCompletionGaussAlgEquiv (innerUnits u (c := c))
       (isNormMulUnit_innerUnits u hu) (norm_innerUnits_mul u hc)).toRingEquiv
 
-/-- `weightedRestrictedIterateGaussEquiv` is continuous. -/
+/-- {name}`weightedRestrictedIterateGaussEquiv` is continuous. -/
 theorem continuous_weightedRestrictedIterateGaussEquiv
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -447,7 +455,7 @@ theorem continuous_weightedRestrictedIterateGaussEquiv
     (isNormMulUnit_innerUnits u hu) (norm_innerUnits_mul u hc)).comp
     (continuous_weightedMapCompletionEquiv ..)
 
-/-- The inverse of `weightedRestrictedIterateGaussEquiv` is continuous. -/
+/-- The inverse of {name}`weightedRestrictedIterateGaussEquiv` is continuous. -/
 theorem continuous_weightedRestrictedIterateGaussEquiv_symm
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -463,8 +471,9 @@ theorem continuous_weightedRestrictedIterateGaussEquiv_symm
     (continuous_weightedRestrictedCompletionGaussAlgEquiv_symm (innerUnits u (c := c))
       (isNormMulUnit_innerUnits u hu) (norm_innerUnits_mul u hc))
 
-/-- On a constant of the outer weighted completion, `weightedRestrictedIterateGaussEquiv` applies
-the inner `weightedRestrictedCompletionGaussAlgEquiv` and embeds the result as a constant. -/
+/-- On a constant of the outer weighted completion, {name}`weightedRestrictedIterateGaussEquiv`
+applies the inner {name}`weightedRestrictedCompletionGaussAlgEquiv` and embeds the result as a
+constant. -/
 @[simp]
 theorem weightedRestrictedIterateGaussEquiv_coe_weightedC
     {W : Fin m → Set (Completion (weightedRestrictedSubring
@@ -489,7 +498,8 @@ theorem weightedRestrictedIterateGaussEquiv_coe_weightedC
   exact weightedRestrictedCompletionGaussAlgEquiv_coe_weightedC (innerUnits u (c := c))
     (isNormMulUnit_innerUnits u hu) (norm_innerUnits_mul u hc) _
 
-/-- On the `j`-th outer variable, `weightedRestrictedIterateGaussEquiv` returns `X j`. -/
+/-- On the {lean}`j`-th outer variable, {name}`weightedRestrictedIterateGaussEquiv` returns $`X_j`.
+-/
 @[simp]
 theorem weightedRestrictedIterateGaussEquiv_coe_weightedX
     {W : Fin m → Set (Completion (weightedRestrictedSubring
@@ -511,7 +521,7 @@ theorem weightedRestrictedIterateGaussEquiv_coe_weightedX
 
 variable [IsHuberRing R]
 
-/-- **Huber variable splitting commutes with Gauss-normed variable splitting for unit weights.** -/
+/-- *Huber variable splitting commutes with Gauss-normed variable splitting for unit weights.* -/
 @[simp]
 theorem weightedRestrictedIterateGaussEquiv_iterateSplitHom
     {W : Fin m → Set (Completion (weightedRestrictedSubring
@@ -547,8 +557,8 @@ theorem weightedRestrictedIterateGaussEquiv_iterateSplitHom
     (weightedRestrictedIterateGaussEquiv_coe_weightedC u hu hc hW hUW)
     (weightedRestrictedIterateGaussEquiv_coe_weightedX u hu hc hW hUW)) x
 
-/-- `iterateRingEquiv` for unit weights intertwines the completed Gauss comparisons with
-`restrictedFinAddEquiv`. -/
+/-- {name}`iterateRingEquiv` for unit weights intertwines the completed Gauss comparisons with
+{name}`restrictedFinAddEquiv`. -/
 theorem weightedRestrictedIterateGaussEquiv_iterateRingEquiv
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -566,8 +576,8 @@ theorem weightedRestrictedIterateGaussEquiv_iterateRingEquiv
       restrictedFinAddEquiv (r := c) (weightedRestrictedCompletionGaussAlgEquiv u hu hc x) := by
   rw [iterateRingEquiv_apply, weightedRestrictedIterateGaussEquiv_iterateSplitHom]
 
-/-- `iterateJoinHom` for unit weights intertwines the completed Gauss comparisons with
-`restrictedFinAddEquiv.symm`. -/
+/-- {name}`iterateJoinHom` for unit weights intertwines the completed Gauss comparisons with
+the inverse of {name}`restrictedFinAddEquiv`. -/
 @[simp]
 theorem weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom
     {W : Fin m → Set (Completion (weightedRestrictedSubring
@@ -589,8 +599,8 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom
     ← weightedRestrictedIterateGaussEquiv_iterateSplitHom u hu hc hW hUW,
     ← RingHom.comp_apply, iterateSplitHom_comp_iterateJoinHom, RingHom.id_apply]
 
-/-- `iterateFirstBlockHom` for unit weights intertwines the completed Gauss comparisons with
-`restrictedFinAddFirstBlockAlgHom`. -/
+/-- {name}`iterateFirstBlockHom` for unit weights intertwines the completed Gauss comparisons with
+{name}`restrictedFinAddFirstBlockAlgHom`. -/
 @[simp]
 theorem weightedRestrictedCompletionGaussAlgEquiv_iterateFirstBlockHom
     (x : Completion (weightedRestrictedSubring
@@ -620,8 +630,8 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_iterateFirstBlockHom
     (weightedRestrictedCompletionGaussAlgEquiv_coe_weightedX (fun i ↦ u (Fin.castAdd m i))
       (fun i ↦ hu (Fin.castAdd m i)) (fun i ↦ hc (Fin.castAdd m i)))) x
 
-/-- `iterateSplitHom` for unit weights preserves the Gauss norm transported across the completed
-Gauss comparisons. -/
+/-- {name}`iterateSplitHom` for unit weights preserves the Gauss norm transported across the
+completed Gauss comparisons. -/
 theorem norm_weightedRestrictedIterateGaussEquiv_iterateSplitHom
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -639,8 +649,8 @@ theorem norm_weightedRestrictedIterateGaussEquiv_iterateSplitHom
       ‖weightedRestrictedCompletionGaussAlgEquiv u hu hc x‖ := by
   rw [weightedRestrictedIterateGaussEquiv_iterateSplitHom, norm_restrictedFinAddEquiv]
 
-/-- `iterateRingEquiv` for unit weights preserves the Gauss norm transported across the completed
-Gauss comparisons. -/
+/-- {name}`iterateRingEquiv` for unit weights preserves the Gauss norm transported across the
+completed Gauss comparisons. -/
 theorem norm_weightedRestrictedIterateGaussEquiv_iterateRingEquiv
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -658,8 +668,8 @@ theorem norm_weightedRestrictedIterateGaussEquiv_iterateRingEquiv
       ‖weightedRestrictedCompletionGaussAlgEquiv u hu hc x‖ := by
   rw [weightedRestrictedIterateGaussEquiv_iterateRingEquiv, norm_restrictedFinAddEquiv]
 
-/-- `iterateJoinHom` for unit weights preserves the Gauss norm transported across the completed
-Gauss comparisons. -/
+/-- {name}`iterateJoinHom` for unit weights preserves the Gauss norm transported across the
+completed Gauss comparisons. -/
 theorem norm_weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom
     {W : Fin m → Set (Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -676,7 +686,7 @@ theorem norm_weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom
       ‖weightedRestrictedIterateGaussEquiv u hu hc hW hUW y‖ := by
   rw [weightedRestrictedCompletionGaussAlgEquiv_iterateJoinHom, norm_restrictedFinAddEquiv_symm]
 
-/-- `iterateFirstBlockHom` for unit weights preserves the Gauss norm transported across the
+/-- {name}`iterateFirstBlockHom` for unit weights preserves the Gauss norm transported across the
 completed Gauss comparisons. -/
 theorem norm_weightedRestrictedCompletionGaussAlgEquiv_iterateFirstBlockHom
     (x : Completion (weightedRestrictedSubring
@@ -702,8 +712,9 @@ variable {k m : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [Compl
 local notation "Inner₁" => IsRestricted.subring (R := R) (fun _ : Fin k ↦ (1 : ℝ))
 local notation "Iter₁" => IsRestricted.subring (R := Inner₁) (fun _ : Fin m ↦ (1 : ℝ))
 
-/-- On `algebraMap` from the inner completion, `restrictedMvPowerSeriesIterateGaussEquiv` acts via
-`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
+/-- On {name}`algebraMap` from the inner completion,
+{name}`restrictedMvPowerSeriesIterateGaussEquiv` acts via
+{name}`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
 theorem restrictedMvPowerSeriesIterateGaussEquiv_algebraMap
     (b : restrictedMvPowerSeriesCompletion k R) :
     restrictedMvPowerSeriesIterateGaussEquiv
@@ -715,8 +726,8 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_algebraMap
 
 variable [IsHuberRing R]
 
-/-- `restrictedMvPowerSeriesIterateGaussEquiv` intertwines `iterateStructureHom` at trivial weights
-with `algebraMap R` into the iterated unit-radius Gauss-normed algebra. -/
+/-- {name}`restrictedMvPowerSeriesIterateGaussEquiv` intertwines {name}`iterateStructureHom` at
+trivial weights with {lean}`algebraMap R` into the iterated unit-radius Gauss-normed algebra. -/
 theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateStructureHom (a : R) :
     restrictedMvPowerSeriesIterateGaussEquiv
         (iterateStructureHom (k := k) (m := m) isWeightFamily_one_weight
@@ -724,8 +735,8 @@ theorem restrictedMvPowerSeriesIterateGaussEquiv_iterateStructureHom (a : R) :
       algebraMap R Iter₁ a := by
   simp [← IsScalarTower.algebraMap_apply R Inner₁ Iter₁]
 
-/-- **Iterated unit-radius Gauss comparison as an `R`-algebra equivalence**, with respect to the
-`R`-algebra structure induced by `iterateStructureHom`. -/
+/-- *Iterated unit-radius Gauss comparison as an {lean}`R`-algebra equivalence*, with respect to the
+{lean}`R`-algebra structure induced by {name}`iterateStructureHom`. -/
 noncomputable def restrictedMvPowerSeriesIterateGaussAlgEquiv :
     letI := (iterateStructureHom (k := k) (m := m) (A := R) isWeightFamily_one_weight
       isWeightFamily_one_weight).toAlgebra
@@ -736,8 +747,8 @@ noncomputable def restrictedMvPowerSeriesIterateGaussAlgEquiv :
     rw [RingHom.algebraMap_toAlgebra,
       restrictedMvPowerSeriesIterateGaussEquiv_iterateStructureHom]
 
-/-- The underlying `RingEquiv` of `restrictedMvPowerSeriesIterateGaussAlgEquiv` is
-`restrictedMvPowerSeriesIterateGaussEquiv`. -/
+/-- The underlying {name}`RingEquiv` of {name}`restrictedMvPowerSeriesIterateGaussAlgEquiv` is
+{name}`restrictedMvPowerSeriesIterateGaussEquiv`. -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_toRingEquiv :
     letI := (iterateStructureHom (k := k) (m := m) (A := R) isWeightFamily_one_weight
@@ -745,7 +756,7 @@ theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_toRingEquiv :
     (restrictedMvPowerSeriesIterateGaussAlgEquiv (k := k) (m := m) (R := R)).toRingEquiv =
       restrictedMvPowerSeriesIterateGaussEquiv := (rfl)
 
-/-- Pointwise coercion of `restrictedMvPowerSeriesIterateGaussAlgEquiv`. -/
+/-- Pointwise coercion of {name}`restrictedMvPowerSeriesIterateGaussAlgEquiv`. -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_apply
     (x : restrictedMvPowerSeriesCompletion m (restrictedMvPowerSeriesCompletion k R)) :
@@ -754,7 +765,7 @@ theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_apply
     restrictedMvPowerSeriesIterateGaussAlgEquiv x = restrictedMvPowerSeriesIterateGaussEquiv x :=
   (rfl)
 
-/-- Pointwise coercion of `restrictedMvPowerSeriesIterateGaussAlgEquiv.symm`. -/
+/-- Pointwise coercion of the inverse of {name}`restrictedMvPowerSeriesIterateGaussAlgEquiv`. -/
 @[simp]
 theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_symm_apply (y : Iter₁) :
     letI := (iterateStructureHom (k := k) (m := m) (A := R) isWeightFamily_one_weight
@@ -762,8 +773,8 @@ theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_symm_apply (y : Iter₁) :
     (restrictedMvPowerSeriesIterateGaussAlgEquiv (k := k) (m := m) (R := R)).symm y =
       restrictedMvPowerSeriesIterateGaussEquiv.symm y := (rfl)
 
-/-- **Commutative square of `R`-algebra equivalences** between trivial-weight `iterateAlgEquiv` and
-unit-radius `restrictedFinAddAlgEquiv`. -/
+/-- *Commutative square of {lean}`R`-algebra equivalences* between trivial-weight
+{name}`iterateAlgEquiv` and unit-radius {name}`restrictedFinAddAlgEquiv`. -/
 theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_iterateAlgEquiv
     (hUW : ∀ j : Fin m,
       algebraMap R (restrictedMvPowerSeriesCompletion k R) ''
@@ -780,7 +791,8 @@ theorem restrictedMvPowerSeriesIterateGaussAlgEquiv_iterateAlgEquiv
     isWeightFamily_one_weight).toAlgebra
   exact AlgEquiv.ext fun x ↦ by simp
 
-/-- **Trivial-weight `(iterateRingEquiv ...).symm` commutes with `restrictedFinAddEquiv.symm`.** -/
+/-- *Trivial-weight the inverse of {name}`iterateRingEquiv` commutes with the inverse of
+{name}`restrictedFinAddEquiv`.* -/
 theorem restrictedMvPowerSeriesCompletionGaussEquiv_iterateRingEquiv_symm
     (hUW : ∀ j : Fin m,
       algebraMap R (restrictedMvPowerSeriesCompletion k R) ''
@@ -816,8 +828,8 @@ variable {k m : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [Compl
 local notation "Inner" => IsRestricted.subring (R := R) (c ∘ Fin.castAdd m)
 local notation "Iter" => IsRestricted.subring (R := Inner) (c ∘ Fin.natAdd k)
 
-/-- On `algebraMap` from the inner completion, `weightedRestrictedIterateGaussEquiv` acts via the
-inner Gauss comparison. -/
+/-- On {name}`algebraMap` from the inner completion, {name}`weightedRestrictedIterateGaussEquiv`
+acts via the inner Gauss comparison. -/
 theorem weightedRestrictedIterateGaussEquiv_algebraMap
     (b : Completion (weightedRestrictedSubring
       (fun i ↦ ({(u (Fin.castAdd m i) : R)} : Set R))
@@ -833,16 +845,16 @@ theorem weightedRestrictedIterateGaussEquiv_algebraMap
 
 variable [IsHuberRing R]
 
-/-- `weightedRestrictedIterateGaussEquiv` intertwines `iterateStructureHom` with `algebraMap R`
-into the iterated Gauss-normed algebra. -/
+/-- {name}`weightedRestrictedIterateGaussEquiv` intertwines {name}`iterateStructureHom` with
+{lean}`algebraMap R` into the iterated Gauss-normed algebra. -/
 theorem weightedRestrictedIterateGaussEquiv_iterateStructureHom (a : R) :
     weightedRestrictedIterateGaussEquiv u hu hc hW hUW
         (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW a) =
       algebraMap R Iter a := by
   simp [← IsScalarTower.algebraMap_apply R Inner Iter]
 
-/-- **Iterated unit-weight Gauss comparison as an `R`-algebra equivalence**, with respect to the
-`R`-algebra structure induced by `iterateStructureHom`. -/
+/-- *Iterated unit-weight Gauss comparison as an {lean}`R`-algebra equivalence*, with respect to the
+{lean}`R`-algebra structure induced by {name}`iterateStructureHom`. -/
 noncomputable def weightedRestrictedIterateGaussAlgEquiv :
     letI := (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW).toAlgebra
     Completion (weightedRestrictedSubring W hW) ≃ₐ[R] Iter :=
@@ -851,15 +863,15 @@ noncomputable def weightedRestrictedIterateGaussAlgEquiv :
     rw [RingHom.algebraMap_toAlgebra,
       weightedRestrictedIterateGaussEquiv_iterateStructureHom]
 
-/-- The underlying `RingEquiv` of `weightedRestrictedIterateGaussAlgEquiv` is
-`weightedRestrictedIterateGaussEquiv`. -/
+/-- The underlying {name}`RingEquiv` of {name}`weightedRestrictedIterateGaussAlgEquiv` is
+{name}`weightedRestrictedIterateGaussEquiv`. -/
 @[simp]
 theorem weightedRestrictedIterateGaussAlgEquiv_toRingEquiv :
     letI := (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW).toAlgebra
     (weightedRestrictedIterateGaussAlgEquiv u hu hc hW hUW).toRingEquiv =
       weightedRestrictedIterateGaussEquiv u hu hc hW hUW := (rfl)
 
-/-- Pointwise coercion of `weightedRestrictedIterateGaussAlgEquiv`. -/
+/-- Pointwise coercion of {name}`weightedRestrictedIterateGaussAlgEquiv`. -/
 @[simp]
 theorem weightedRestrictedIterateGaussAlgEquiv_apply
     (x : Completion (weightedRestrictedSubring W hW)) :
@@ -867,15 +879,15 @@ theorem weightedRestrictedIterateGaussAlgEquiv_apply
     weightedRestrictedIterateGaussAlgEquiv u hu hc hW hUW x =
       weightedRestrictedIterateGaussEquiv u hu hc hW hUW x := (rfl)
 
-/-- Pointwise coercion of `weightedRestrictedIterateGaussAlgEquiv.symm`. -/
+/-- Pointwise coercion of the inverse of {name}`weightedRestrictedIterateGaussAlgEquiv`. -/
 @[simp]
 theorem weightedRestrictedIterateGaussAlgEquiv_symm_apply (y : Iter) :
     letI := (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW).toAlgebra
     (weightedRestrictedIterateGaussAlgEquiv u hu hc hW hUW).symm y =
       (weightedRestrictedIterateGaussEquiv u hu hc hW hUW).symm y := (rfl)
 
-/-- **Commutative square of `R`-algebra equivalences** between `iterateAlgEquiv` and
-`restrictedFinAddAlgEquiv` at multiplicative-unit weights. -/
+/-- *Commutative square of {lean}`R`-algebra equivalences* between {name}`iterateAlgEquiv` and
+{name}`restrictedFinAddAlgEquiv` at multiplicative-unit weights. -/
 theorem weightedRestrictedIterateGaussAlgEquiv_iterateAlgEquiv :
     letI := (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW).toAlgebra
     (iterateAlgEquiv (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW
@@ -886,8 +898,8 @@ theorem weightedRestrictedIterateGaussAlgEquiv_iterateAlgEquiv :
   let _ := (iterateStructureHom (isWeightFamily_units fun i ↦ u (Fin.castAdd m i)) hW).toAlgebra
   exact AlgEquiv.ext fun x ↦ by simp
 
-/-- **`(iterateRingEquiv ...).symm` commutes with `restrictedFinAddEquiv.symm`** at
-multiplicative-unit weights. -/
+/-- *the inverse of {name}`iterateRingEquiv` commutes with the inverse of
+{name}`restrictedFinAddEquiv`* at multiplicative-unit weights. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_iterateRingEquiv_symm
     (y : Completion (weightedRestrictedSubring W hW)) :
     weightedRestrictedCompletionGaussAlgEquiv u hu hc

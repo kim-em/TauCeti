@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RingTheory.Huber.WeightedEval.Basic
 
+set_option doc.verso true
+
 /-!
 # Evaluation bounds for finite weights
 
 For a finite weight family, the boundedness condition for evaluating weighted restricted series
 can be checked on individual weighted variables. The powers of each finite set of weighted
-variables lie in its bounded submonoid closure. For singleton weights `Tᵢ = {tᵢ}`, both
-`TauCeti.Huber.IsWeightedVarPowerBounded` and `TauCeti.Huber.IsWeightBounded` reduce to
-power-boundedness of each `φ tᵢ * bᵢ`.
+variables lie in its bounded submonoid closure. For singleton weights $`T_i = \{t_i\}`, both
+{name}`TauCeti.Huber.IsWeightedVarPowerBounded` and {name}`TauCeti.Huber.IsWeightBounded` reduce to
+power-boundedness of each $`\varphi(t_i) \cdot b_i`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.30(2)
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.30(2)
   and Proposition 5.50.
 -/
 
@@ -53,8 +55,8 @@ theorem isWeightedVarPowerBounded_iff_of_finite {φ : A →+* B} {T : Fin k → 
     obtain ⟨_, ⟨t, ht, rfl⟩, _, rfl, rfl⟩ := hx
     exact h i t ht
 
-/-- For finite weights, a tuple is weight-bounded precisely when every generator `φ t * b i`
-of each weighted variable is power-bounded. -/
+/-- For finite weights, a tuple is weight-bounded precisely when every generator
+$`\varphi(t) \cdot b(i)` of each weighted variable is power-bounded. -/
 theorem isWeightBounded_iff_of_finite {φ : A →+* B} {T : Fin k → Set A}
     {b : Fin k → B} (hT : ∀ i, (T i).Finite) :
     IsWeightBounded φ T b ↔ ∀ i, ∀ t ∈ T i, IsPowerBounded (φ t * b i) :=

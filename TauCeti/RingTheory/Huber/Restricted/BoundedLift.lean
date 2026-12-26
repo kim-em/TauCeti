@@ -11,61 +11,87 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Quotient
 import TauCeti.Logic.Equiv.Basic
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Kernel
 import TauCeti.Topology.Algebra.GroupCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and bounded lifts across the Huber–Gauss restricted-series comparison
 
-Under the unit-radius Gauss comparisons `restrictedMvPowerSeriesGaussEquiv` and
-`restrictedMvPowerSeriesCompletionGaussEquiv`, coefficientwise kernels, continuous additive
-lifts, and norm-controlled preimages of restricted power series transport directly between
-Mathlib's Gauss-normed subring `MvPowerSeries.IsRestricted.subring` and the Huber carriers
-`weightedRestrictedSubring` and `restrictedMvPowerSeriesCompletion`:
+Under the unit-radius Gauss comparisons
+{name (full := TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv)}`restrictedMvPowerSeriesGaussEquiv`
+and
+{name (full := TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv)}`restrictedMvPowerSeriesCompletionGaussEquiv`,
+coefficientwise kernels, continuous additive lifts, and norm-controlled preimages of restricted
+power series transport directly between Mathlib's Gauss-normed subring
+{name}`MvPowerSeries.IsRestricted.subring` and the Huber carriers
+{name (full := TauCeti.Huber.weightedRestrictedSubring)}`weightedRestrictedSubring` and
+{forward_lean (ns := TauCeti.Huber)}`restrictedMvPowerSeriesCompletion`:
 
-* **Coefficientwise kernels under the Gauss comparison:** over a complete ultrametric normed
-  commutative ring `R` (without requiring completeness of `S`), `weightedMapCompletion` kills an
-  element of `R⟨X₁, …, Xₖ⟩` if and only if every coefficient of its compared series lies in
-  `RingHom.ker φ` (`mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv`),
+* *Coefficientwise kernels under the Gauss comparison:* over a complete ultrametric normed
+  commutative ring $`R` (without requiring completeness of $`S`),
+  {name (full := TauCeti.Huber.weightedMapCompletion)}`weightedMapCompletion` kills an element of
+  $`R\langle X_1, \ldots, X_k\rangle` if and only if every coefficient of its compared series lies
+  in the kernel {name}`RingHom.ker` of $`\varphi`
+  ({forward (full := TauCeti.Huber.mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv)}`mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv`),
   matching the general-weight kernel and injectivity results in
-  `TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Kernel`.
-* **Continuous additive lifts:** a bounded additive map `ψ : S →+ R` induces continuous additive
-  maps `weightedAddMap` on `weightedRestrictedSubring` and `weightedAddMapCompletion` on
-  `restrictedMvPowerSeriesCompletion` (defined without completeness hypotheses via
-  `AddMonoidHom.completion`). Both are functorial (`weightedAddMap_id`, `weightedAddMap_comp`,
-  `weightedAddMapCompletion_id`, `weightedAddMapCompletion_comp`), agree with `weightedMap` and
-  `weightedMapCompletion` on bounded ring homomorphisms, commute with the Gauss comparisons
-  (`restrictedMvPowerSeriesGaussEquiv_weightedAddMap`,
-  `restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion`), obey the same norm
-  bound `L`, are continuous (`continuous_weightedAddMap`, `continuous_weightedAddMapCompletion`),
-  and satisfy the additive right-inverse property when `ψ` is a right inverse to `φ`
-  (`rightInverse_weightedAddMap`, `rightInverse_weightedAddMapCompletion`).
-* **Bounded, sharp approximate, and exact Gauss-norm lifts:** uniformly `L`-bounded, sharp
-  approximate (`‖b‖ + ε`), and exact norm-attaining coefficient lifts transfer across both Huber
-  carriers with the same compared Gauss-norm bounds.
+  {module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Kernel`.
+* *Continuous additive lifts:* a bounded additive map $`\psi` from $`S` to $`R` induces continuous
+  additive maps {forward (full := TauCeti.Huber.weightedAddMap)}`weightedAddMap` on
+  {name (full := TauCeti.Huber.weightedRestrictedSubring)}`weightedRestrictedSubring` and
+  {forward (full := TauCeti.Huber.weightedAddMapCompletion)}`weightedAddMapCompletion` on
+  {forward_lean (ns := TauCeti.Huber)}`restrictedMvPowerSeriesCompletion` (defined without
+  completeness hypotheses via {name}`AddMonoidHom.completion`). Both are functorial
+  ({forward (full := TauCeti.Huber.weightedAddMap_id)}`weightedAddMap_id`,
+  {forward (full := TauCeti.Huber.weightedAddMap_comp)}`weightedAddMap_comp`,
+  {forward (full := TauCeti.Huber.weightedAddMapCompletion_id)}`weightedAddMapCompletion_id`,
+  {forward (full := TauCeti.Huber.weightedAddMapCompletion_comp)}`weightedAddMapCompletion_comp`),
+  agree with {name (full := TauCeti.Huber.weightedMap)}`weightedMap` and
+  {name (full := TauCeti.Huber.weightedMapCompletion)}`weightedMapCompletion` on bounded ring
+  homomorphisms, commute with the Gauss comparisons
+  ({forward (full := TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv_weightedAddMap)}`restrictedMvPowerSeriesGaussEquiv_weightedAddMap`,
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion)}`restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion`),
+  obey the same norm bound $`L`, are continuous
+  ({forward (full := TauCeti.Huber.continuous_weightedAddMap)}`continuous_weightedAddMap`,
+  {forward (full := TauCeti.Huber.continuous_weightedAddMapCompletion)}`continuous_weightedAddMapCompletion`),
+  and satisfy the additive right-inverse property when $`\psi` is a right inverse to $`\varphi`
+  ({forward (full := TauCeti.Huber.rightInverse_weightedAddMap)}`rightInverse_weightedAddMap`,
+  {forward (full := TauCeti.Huber.rightInverse_weightedAddMapCompletion)}`rightInverse_weightedAddMapCompletion`).
+* *Bounded, sharp approximate, and exact Gauss-norm lifts:* uniformly $`L`-bounded, sharp
+  approximate ($`\|b\| + \varepsilon`), and exact norm-attaining coefficient lifts transfer across
+  both Huber carriers with the same compared Gauss-norm bounds.
 
 ## Main definitions
 
-* `TauCeti.Huber.weightedAddMap`: the continuous additive map on trivial-weight Huber restricted
-  series induced by a bounded additive map `ψ : S →+ R`.
-* `TauCeti.Huber.weightedAddMapCompletion`: its continuous extension to completed Huber
-  restricted-series algebras `S⟨X₁, …, Xₖ⟩ →+ R⟨X₁, …, Xₖ⟩`.
+* {forward}`TauCeti.Huber.weightedAddMap`: the continuous additive map on trivial-weight Huber
+  restricted series induced by a bounded additive map $`\psi` from $`S` to $`R`.
+* {forward}`TauCeti.Huber.weightedAddMapCompletion`: its continuous extension to completed Huber
+  restricted-series algebras an additive map from $`S\langle X_1, \ldots, X_k\rangle` to
+  $`R\langle X_1, \ldots, X_k\rangle`.
 
 ## Main results
 
-* `TauCeti.Huber.ker_weightedMapCompletion_eq_comap_restrictedMvPowerSeriesCompletionGaussEquiv`
-  and `TauCeti.Huber.mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv`:
-  coefficientwise kernel of `weightedMapCompletion` under the completed Gauss comparison over a
-  complete ultrametric base `R`.
-* `TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv_weightedAddMap` and
-  `TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion`: naturality
-  of `weightedAddMap` and `weightedAddMapCompletion` under the Gauss comparisons.
-* `TauCeti.Huber.continuous_weightedAddMap`, `TauCeti.Huber.continuous_weightedAddMapCompletion`,
-  `TauCeti.Huber.rightInverse_weightedAddMap`, and
-  `TauCeti.Huber.rightInverse_weightedAddMapCompletion`: continuity and additive right-inverse
-  properties for `weightedAddMap` and `weightedAddMapCompletion`.
-* `TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_le`,
-  `TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_lt_add`, and
-  `TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_eq`: bounded, sharp approximate, and
-  exact Gauss-norm lifts on completed Huber restricted-series algebras.
+* {forward}`TauCeti.Huber.ker_weightedMapCompletion_eq_comap_restrictedMvPowerSeriesCompletionGaussEquiv`
+  and
+  {forward}`TauCeti.Huber.mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv`:
+  coefficientwise kernel of
+  {name (full := TauCeti.Huber.weightedMapCompletion)}`weightedMapCompletion` under the completed
+  Gauss comparison over a complete ultrametric base $`R`.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv_weightedAddMap` and
+  {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion`:
+  naturality of {forward (full := TauCeti.Huber.weightedAddMap)}`weightedAddMap` and
+  {forward (full := TauCeti.Huber.weightedAddMapCompletion)}`weightedAddMapCompletion` under the
+  Gauss comparisons.
+* {forward}`TauCeti.Huber.continuous_weightedAddMap`,
+  {forward}`TauCeti.Huber.continuous_weightedAddMapCompletion`,
+  {forward}`TauCeti.Huber.rightInverse_weightedAddMap`, and
+  {forward}`TauCeti.Huber.rightInverse_weightedAddMapCompletion`: continuity and additive
+  right-inverse properties for {forward (full := TauCeti.Huber.weightedAddMap)}`weightedAddMap` and
+  {forward (full := TauCeti.Huber.weightedAddMapCompletion)}`weightedAddMapCompletion`.
+* {forward}`TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_le`,
+  {forward}`TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_lt_add`, and
+  {forward}`TauCeti.Huber.exists_weightedMapCompletion_eq_and_norm_eq`: bounded, sharp approximate,
+  and exact Gauss-norm lifts on completed Huber restricted-series algebras.
 -/
 
 public section
@@ -82,8 +108,8 @@ section Kernels
 
 variable {φ : R →+* S} (hφc : Continuous φ)
 
-/-- The kernel of `weightedMap` at trivial weights is the preimage under the Gauss comparison of
-the kernel of `restrictedMap`. -/
+/-- The kernel of {name}`weightedMap` at trivial weights is the preimage under the Gauss comparison
+of the kernel of {name}`restrictedMap`. -/
 theorem ker_weightedMap_eq_comap_restrictedMvPowerSeriesGaussEquiv {C : ℝ}
     (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) :
     RingHom.ker (weightedMap (k := k) hφc isWeightFamily_one_weight
@@ -97,10 +123,11 @@ theorem ker_weightedMap_eq_comap_restrictedMvPowerSeriesGaussEquiv {C : ℝ}
 
 variable [CompleteSpace R]
 
-/-- **Coefficientwise kernel of `weightedMapCompletion` under the Gauss comparison.** Over a
-complete ultrametric normed commutative ring `R`, an element of `R⟨X₁, …, Xₖ⟩` lies in
-`RingHom.ker (weightedMapCompletion …)` if and only if every coefficient of its compared series lies
-in `RingHom.ker φ`. -/
+/-- *Coefficientwise kernel of {name}`weightedMapCompletion` under the Gauss comparison.* Over a
+complete ultrametric normed commutative ring {lean}`R`, an element of
+$`R\langle X_1, \ldots, X_k\rangle` lies in
+{lean}`RingHom.ker (weightedMapCompletion hφc isWeightFamily_one_weight isWeightFamily_one_weight (fun _ ↦ by simp))`
+if and only if every coefficient of its compared series lies in {lean}`RingHom.ker φ`. -/
 theorem mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGaussEquiv
     (f : restrictedMvPowerSeriesCompletion k R) :
     f ∈ RingHom.ker (weightedMapCompletion hφc isWeightFamily_one_weight
@@ -119,9 +146,9 @@ theorem mem_ker_weightedMapCompletion_iff_restrictedMvPowerSeriesCompletionGauss
       UniformSpace.Completion.completeRingEquivSelf_coe, coe_restrictedMvPowerSeriesGaussEquiv_symm]
   rw [hcoe]
 
-/-- Over a complete ultrametric normed commutative ring `R`, the kernel of `weightedMapCompletion`
-at trivial weights is the preimage under the completed Gauss comparison of the kernel of
-`restrictedMap`. -/
+/-- Over a complete ultrametric normed commutative ring {lean}`R`, the kernel of
+{name}`weightedMapCompletion` at trivial weights is the preimage under the completed Gauss
+comparison of the kernel of {name}`restrictedMap`. -/
 theorem ker_weightedMapCompletion_eq_comap_restrictedMvPowerSeriesCompletionGaussEquiv {C : ℝ}
     (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) :
     RingHom.ker (weightedMapCompletion (k := k) hφc isWeightFamily_one_weight
@@ -139,9 +166,9 @@ section AdditiveLift
 
 variable (ψ : S →+ R) {L : ℝ} (hψ : ∀ b, ‖ψ b‖ ≤ L * ‖b‖)
 
-/-- **Continuous additive lift on Huber restricted series.** A bounded additive map `ψ : S →+ R`
+/-- *Continuous additive lift on Huber restricted series.* A bounded additive map {lean}`ψ : S →+ R`
 acts coefficientwise on the trivial-weight Huber restricted-series subring, transported from
-`TauCeti.MvPowerSeries.restrictedAddMap` across the identity Gauss comparison. -/
+{name}`TauCeti.MvPowerSeries.restrictedAddMap` across the identity Gauss comparison. -/
 noncomputable def weightedAddMap :
     weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight →+
       weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set R)) isWeightFamily_one_weight :=
@@ -149,7 +176,7 @@ noncomputable def weightedAddMap :
     ((restrictedAddMap (c := fun _ : Fin k ↦ (1 : ℝ)) ψ hψ).comp
       (restrictedMvPowerSeriesGaussEquiv (n := k) (R := S)).toAddMonoidHom)
 
-/-- The Gauss comparison intertwines `weightedAddMap` with `restrictedAddMap`. -/
+/-- The Gauss comparison intertwines {name}`weightedAddMap` with {name}`restrictedAddMap`. -/
 @[simp]
 theorem restrictedMvPowerSeriesGaussEquiv_weightedAddMap
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight) :
@@ -157,7 +184,7 @@ theorem restrictedMvPowerSeriesGaussEquiv_weightedAddMap
       restrictedAddMap ψ hψ (restrictedMvPowerSeriesGaussEquiv g) :=
   (restrictedMvPowerSeriesGaussEquiv (n := k) (R := R)).apply_symm_apply _
 
-/-- `weightedAddMap` applies `ψ` to each power-series coefficient. -/
+/-- {name}`weightedAddMap` applies {lean}`ψ` to each power-series coefficient. -/
 @[simp]
 theorem coeff_weightedAddMap
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight)
@@ -167,7 +194,8 @@ theorem coeff_weightedAddMap
   rw [← coe_restrictedMvPowerSeriesGaussEquiv, restrictedMvPowerSeriesGaussEquiv_weightedAddMap,
     coeff_restrictedAddMap, coe_restrictedMvPowerSeriesGaussEquiv]
 
-/-- `weightedAddMap` sends the constant series `weightedC b` to `weightedC (ψ b)`. -/
+/-- {name}`weightedAddMap` sends the constant series $`\operatorname{weightedC}(b)` to
+$`\operatorname{weightedC}(\psi(b))`. -/
 @[simp]
 theorem weightedAddMap_weightedC (b : S) :
     weightedAddMap (k := k) ψ hψ (weightedC _ isWeightFamily_one_weight b) =
@@ -200,8 +228,8 @@ theorem weightedAddMap_comp {T : Type*} [NormedCommRing T] [IsUltrametricDist T]
       (weightedAddMap χ hχ).comp (weightedAddMap ψ hψ) :=
   AddMonoidHom.ext fun _ ↦ Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- On the underlying additive homomorphism of a bounded ring homomorphism, `weightedAddMap` agrees
-with `weightedMap`. -/
+/-- On the underlying additive homomorphism of a bounded ring homomorphism, {name}`weightedAddMap`
+agrees with {name}`weightedMap`. -/
 @[simp]
 theorem weightedAddMap_toAddMonoidHom {φ : R →+* S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) :
     weightedAddMap (k := k) (φ : R →+ S) hφ =
@@ -209,14 +237,14 @@ theorem weightedAddMap_toAddMonoidHom {φ : R →+* S} {C : ℝ} (hφ : ∀ r, �
         isWeightFamily_one_weight isWeightFamily_one_weight (fun _ ↦ by simp) : _ →+ _) :=
   AddMonoidHom.ext fun _ ↦ Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- `weightedAddMap` is continuous for the Huber restricted-series topologies. -/
+/-- {name}`weightedAddMap` is continuous for the Huber restricted-series topologies. -/
 @[continuity]
 theorem continuous_weightedAddMap :
     Continuous (weightedAddMap (k := k) ψ hψ) :=
   continuous_restrictedMvPowerSeriesGaussEquiv_symm.comp
     ((continuous_restrictedAddMap ψ hψ).comp continuous_restrictedMvPowerSeriesGaussEquiv)
 
-/-- `weightedAddMap` obeys the same Gauss-norm bound `L` as `ψ`. -/
+/-- {name}`weightedAddMap` obeys the same Gauss-norm bound {lean}`L` as {lean}`ψ`. -/
 theorem norm_restrictedMvPowerSeriesGaussEquiv_weightedAddMap_le
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight) :
     ‖restrictedMvPowerSeriesGaussEquiv (weightedAddMap ψ hψ g)‖ ≤
@@ -224,8 +252,8 @@ theorem norm_restrictedMvPowerSeriesGaussEquiv_weightedAddMap_le
   rw [restrictedMvPowerSeriesGaussEquiv_weightedAddMap]
   exact norm_restrictedAddMap_le ψ hψ _
 
-/-- A bounded additive right inverse `ψ` to a continuous ring homomorphism `φ` induces an additive
-right inverse to `weightedMap`. -/
+/-- A bounded additive right inverse {lean}`ψ` to a continuous ring homomorphism {lean}`φ` induces
+an additive right inverse to {name}`weightedMap`. -/
 theorem rightInverse_weightedAddMap {φ : R →+* S} (hφc : Continuous φ)
     (hinv : Function.RightInverse ψ φ) :
     Function.RightInverse (weightedAddMap (k := k) ψ hψ)
@@ -233,15 +261,16 @@ theorem rightInverse_weightedAddMap {φ : R →+* S} (hφc : Continuous φ)
   fun g ↦ Subtype.ext <| MvPowerSeries.ext fun ν ↦ by
     rw [coe_weightedMap, coeff_map, coeff_weightedAddMap, hinv]
 
-/-- **Continuous additive lift on completed Huber restricted-series algebras.** The continuous
-extension of `weightedAddMap ψ hψ` to `S⟨X₁, …, Xₖ⟩ →+ R⟨X₁, …, Xₖ⟩`, defined without requiring
-completeness of `R` or `S`. -/
+/-- *Continuous additive lift on completed Huber restricted-series algebras.* The continuous
+extension of {lean}`weightedAddMap ψ hψ` to an additive homomorphism
+$`S\langle X_1, \ldots, X_k\rangle \to R\langle X_1, \ldots, X_k\rangle`, defined without
+requiring completeness of {lean}`R` or {lean}`S`. -/
 noncomputable def weightedAddMapCompletion :
     restrictedMvPowerSeriesCompletion k S →+ restrictedMvPowerSeriesCompletion k R :=
   (weightedAddMap (k := k) ψ hψ).completion (continuous_weightedAddMap ψ hψ)
 
-/-- On the canonical image of an uncompleted restricted series, `weightedAddMapCompletion` agrees
-with `weightedAddMap`. -/
+/-- On the canonical image of an uncompleted restricted series, {name}`weightedAddMapCompletion`
+agrees with {name}`weightedAddMap`. -/
 @[simp]
 theorem weightedAddMapCompletion_coe
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight) :
@@ -249,7 +278,8 @@ theorem weightedAddMapCompletion_coe
       (weightedAddMap ψ hψ g : restrictedMvPowerSeriesCompletion k R) :=
   AddMonoidHom.completion_coe _ _ g
 
-/-- `weightedAddMapCompletion` is continuous on the completed Huber restricted-series algebras. -/
+/-- {name}`weightedAddMapCompletion` is continuous on the completed Huber restricted-series
+algebras. -/
 @[continuity]
 theorem continuous_weightedAddMapCompletion :
     Continuous (weightedAddMapCompletion (k := k) ψ hψ) :=
@@ -274,7 +304,7 @@ theorem weightedAddMapCompletion_comp {T : Type*} [NormedCommRing T] [IsUltramet
     weightedAddMap_comp ψ hψ χ hχ hχψ]
 
 /-- On the underlying additive homomorphism of a bounded ring homomorphism,
-`weightedAddMapCompletion` agrees with `weightedMapCompletion`. -/
+{name}`weightedAddMapCompletion` agrees with {name}`weightedMapCompletion`. -/
 @[simp]
 theorem weightedAddMapCompletion_toAddMonoidHom {φ : R →+* S} {C : ℝ}
     (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) :
@@ -289,9 +319,9 @@ theorem weightedAddMapCompletion_toAddMonoidHom {φ : R →+* S} {C : ℝ}
   · rw [weightedAddMapCompletion_coe, AddMonoidHom.coe_ofClass, weightedMapCompletion_coe,
       weightedAddMap_toAddMonoidHom (k := k) hφ, AddMonoidHom.coe_ofClass]
 
-/-- Over a complete source ring `S`, an injective bounded additive map induces an injective
+/-- Over a complete source ring {lean}`S`, an injective bounded additive map induces an injective
 additive map on completed Huber restricted-series algebras (without requiring completeness of
-`R`). -/
+{lean}`R`). -/
 theorem weightedAddMapCompletion_injective [CompleteSpace S] (hψinj : Function.Injective ψ) :
     Function.Injective (weightedAddMapCompletion (k := k) ψ hψ) := by
   intro g₁ g₂ h
@@ -306,8 +336,9 @@ theorem weightedAddMapCompletion_injective [CompleteSpace S] (hψinj : Function.
   exact (restrictedMvPowerSeriesCompletionEquiv k S).injective
     (weightedAddMap_injective ψ hψ hψinj h)
 
-/-- A bounded additive right inverse `ψ` to a continuous ring homomorphism `φ` induces an additive
-right inverse to `weightedMapCompletion`, without completeness assumptions on `R` or `S`. -/
+/-- A bounded additive right inverse {lean}`ψ` to a continuous ring homomorphism {lean}`φ` induces
+an additive right inverse to {name}`weightedMapCompletion`, without completeness assumptions on
+{lean}`R` or {lean}`S`. -/
 theorem rightInverse_weightedAddMapCompletion {φ : R →+* S} (hφc : Continuous φ)
     (hinv : Function.RightInverse ψ φ) :
     Function.RightInverse (weightedAddMapCompletion (k := k) ψ hψ)
@@ -323,7 +354,7 @@ theorem rightInverse_weightedAddMapCompletion {φ : R →+* S} (hφc : Continuou
 variable [CompleteSpace R] [CompleteSpace S]
 
 /-- Over complete ultrametric normed commutative rings, the completed Gauss comparison intertwines
-`weightedAddMapCompletion` with `restrictedAddMap`. -/
+{name}`weightedAddMapCompletion` with {name}`restrictedAddMap`. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion
     (g : restrictedMvPowerSeriesCompletion k S) :
@@ -338,8 +369,8 @@ theorem restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion
     restrictedMvPowerSeriesCompletionGaussEquiv_coe,
     restrictedMvPowerSeriesGaussEquiv_weightedAddMap]
 
-/-- Over complete ultrametric normed commutative rings, `weightedAddMapCompletion` obeys the same
-bound `L` in the compared Gauss norms as `ψ`. -/
+/-- Over complete ultrametric normed commutative rings, {name}`weightedAddMapCompletion` obeys the
+same bound {lean}`L` in the compared Gauss norms as {lean}`ψ`. -/
 theorem norm_restrictedMvPowerSeriesCompletionGaussEquiv_weightedAddMapCompletion_le
     (g : restrictedMvPowerSeriesCompletion k S) :
     ‖restrictedMvPowerSeriesCompletionGaussEquiv (weightedAddMapCompletion ψ hψ g)‖ ≤
@@ -353,8 +384,8 @@ section BoundedAndSharpLifts
 
 variable {φ : R →+* S} (hφc : Continuous φ)
 
-/-- Uniformly `L`-bounded coefficient lifts produce Huber restricted-series preimages with the
-same bound `L` in the compared Gauss norms. -/
+/-- Uniformly {lean}`L`-bounded coefficient lifts produce Huber restricted-series preimages with the
+same bound {lean}`L` in the compared Gauss norms. -/
 theorem exists_weightedMap_eq_and_norm_le {L : ℝ}
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ L * ‖b‖)
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight) :
@@ -369,7 +400,7 @@ theorem exists_weightedMap_eq_and_norm_le {L : ℝ}
       exists_map_eq_and_norm_le φ hlift (restrictedMvPowerSeriesGaussEquiv g))
 
 /-- Sharp approximate coefficient lifts produce Huber restricted-series preimages of compared Gauss
-norm strictly below `‖restrictedMvPowerSeriesGaussEquiv g‖ + ε`. -/
+norm strictly below {lean}`‖restrictedMvPowerSeriesGaussEquiv g‖ + ε`. -/
 theorem exists_weightedMap_eq_and_norm_lt_add
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε)
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight)
@@ -385,8 +416,8 @@ theorem exists_weightedMap_eq_and_norm_lt_add
       exists_map_eq_and_norm_lt_add φ (g := restrictedMvPowerSeriesGaussEquiv g)
         (fun _ _ hδ ↦ hlift _ _ hδ) hε)
 
-/-- Exact norm-attaining lifts for a contractive `φ` produce Huber restricted-series preimages of
-the exact same compared Gauss norm. -/
+/-- Exact norm-attaining lifts for a contractive {lean}`φ` produce Huber restricted-series preimages
+of the exact same compared Gauss norm. -/
 theorem exists_weightedMap_eq_and_norm_eq (hφ1 : ∀ r, ‖φ r‖ ≤ ‖r‖)
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖)
     (g : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set S)) isWeightFamily_one_weight) :
@@ -401,9 +432,9 @@ theorem exists_weightedMap_eq_and_norm_eq (hφ1 : ∀ r, ‖φ r‖ ≤ ‖r‖)
 
 variable [CompleteSpace R] [CompleteSpace S]
 
-/-- Over complete ultrametric normed commutative rings, uniformly `L`-bounded coefficient lifts
-produce preimages in `R⟨X₁, …, Xₖ⟩` along `weightedMapCompletion` with the same bound `L` in the
-compared Gauss norms. -/
+/-- Over complete ultrametric normed commutative rings, uniformly {lean}`L`-bounded coefficient
+lifts produce preimages in $`R\langle X_1, \ldots, X_k\rangle` along {name}`weightedMapCompletion`
+with the same bound {lean}`L` in the compared Gauss norms. -/
 theorem exists_weightedMapCompletion_eq_and_norm_le {L : ℝ}
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ L * ‖b‖)
     (g : restrictedMvPowerSeriesCompletion k S) :
@@ -423,9 +454,9 @@ theorem exists_weightedMapCompletion_eq_and_norm_le {L : ℝ}
         ← restrictedMvPowerSeriesCompletionEquiv_symm_apply, RingEquiv.symm_apply_apply]
     exact hle
 
-/-- Over complete ultrametric normed commutative rings, sharp approximate coefficient lifts
-produce preimages in `R⟨X₁, …, Xₖ⟩` along `weightedMapCompletion` of compared Gauss norm strictly
-below `‖restrictedMvPowerSeriesCompletionGaussEquiv g‖ + ε`. -/
+/-- Over complete ultrametric normed commutative rings, sharp approximate coefficient lifts produce
+preimages in $`R\langle X_1, \ldots, X_k\rangle` along {name}`weightedMapCompletion` of compared
+Gauss norm strictly below {lean}`‖restrictedMvPowerSeriesCompletionGaussEquiv g‖ + ε`. -/
 theorem exists_weightedMapCompletion_eq_and_norm_lt_add
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε)
     (g : restrictedMvPowerSeriesCompletion k S) {ε : ℝ} (hε : 0 < ε) :
@@ -445,9 +476,9 @@ theorem exists_weightedMapCompletion_eq_and_norm_lt_add
         ← restrictedMvPowerSeriesCompletionEquiv_symm_apply, RingEquiv.symm_apply_apply]
     exact hlt
 
-/-- Over complete ultrametric normed commutative rings, exact norm-attaining coefficient lifts for
-a contractive `φ` produce preimages in `R⟨X₁, …, Xₖ⟩` along `weightedMapCompletion` of the exact
-same compared Gauss norm. -/
+/-- Over complete ultrametric normed commutative rings, exact norm-attaining coefficient lifts for a
+contractive {lean}`φ` produce preimages in $`R\langle X_1, \ldots, X_k\rangle` along
+{name}`weightedMapCompletion` of the exact same compared Gauss norm. -/
 theorem exists_weightedMapCompletion_eq_and_norm_eq (hφ1 : ∀ r, ‖φ r‖ ≤ ‖r‖)
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖)
     (g : restrictedMvPowerSeriesCompletion k S) :

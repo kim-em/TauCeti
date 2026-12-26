@@ -25,72 +25,80 @@ import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Submodule
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UnitBall
 import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated submodules, Artin–Rees, and adhesiveness over complete rank-one bases
 
-Let `O` be a valuation domain carrying `TauCeti.Huber.IsCompleteRankOneBase O ϖ` with
-pseudouniformiser `ϖ`. Even when `O` is non-noetherian (such as `𝒪_{ℂ_p}`), its valued fraction
-field `K = O[1/ϖ]` is a complete nonarchimedean field of rank one, and the completed restricted
-power-series algebra `P = O⟨ξ₁, …, ξₙ⟩` is isomorphic to the closed Gauss unit ball of the
-noetherian Tate algebra `T = K⟨ξ₁, …, ξₙ⟩`, with `T ≅ P[1/ϖ]`.
+Let $`O` be a valuation domain carrying {name}`TauCeti.Huber.IsCompleteRankOneBase` for $`O`
+with pseudouniformiser $`\varpi`. Even when $`O` is non-noetherian (such as
+$`\mathcal{O}_{\mathbb{C}_p}`), its valued fraction field $`K = O[1/\varpi]` is a complete
+nonarchimedean field of rank one, and the completed restricted power-series algebra
+$`P = O\langle\xi_1, \ldots, \xi_n\rangle` is isomorphic to the closed Gauss unit ball of the
+noetherian Tate algebra $`T = K\langle\xi_1, \ldots, \xi_n\rangle`, with $`T \cong P[1/\varpi]`.
 
-Every submodule of a finite free `T`-module `ι → T` admits a finite set of norm-one strict
-generators (`Submodule.exists_finset_norm_eq_one_isRestricted_subring`). Clearing denominators of
-those generators by a single power `ϖ ^ k` yields a simultaneous uniform approximation lemma for
-arbitrary `P`-submodules of `ι → P`, from which all module-theoretic finiteness and topological
-properties of algebras presented over `O⟨ξ₁, …, ξₙ⟩` follow (Bosch–Lütkebohmert I, §1,
-Proposition 1.1(c), Lemma 1.2, and Corollary 1.4; Fujiwara–Kato, Ch. 0, §8.5, Proposition 8.5.3).
+Every submodule of a finite free $`T`-module $`\iota \to T` admits a finite set of norm-one strict
+generators ({name}`Submodule.exists_finset_norm_eq_one_isRestricted_subring`). Clearing denominators
+of those generators by a single power $`\varpi^k` yields a simultaneous uniform approximation lemma
+for arbitrary $`P`-submodules of $`\iota \to P`, from which all module-theoretic finiteness and
+topological properties of algebras presented over $`O\langle\xi_1, \ldots, \xi_n\rangle` follow
+(Bosch–Lütkebohmert I, §1, Proposition 1.1(c), Lemma 1.2, and Corollary 1.4; Fujiwara–Kato, Ch. 0,
+§8.5, Proposition 8.5.3).
 
 ## Main results
 
-* **Noetherian generic fibre**: for any quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, the localisation
-  `A[1/ϖ]` (`Localization.Away (algebraMap O A ϖ)`) is noetherian
-  (`TauCeti.Huber.isNoetherianRing_localization_away_of_surjective`).
-* **Artin–Rees, subspace topology, and strictness**: for any finite `A`-module `E` and any
-  `A`-submodule `M ≤ E` (not necessarily finitely generated or saturated), there exists `k : ℕ`
-  such that `M ⊓ ((ϖ) ^ (m + k) • ⊤) ≤ (ϖ) ^ m • M` for all `m : ℕ`
-  (`TauCeti.Huber.exists_inf_pow_smul_le_of_surjective`). Consequently the `ϖ`-adic topology on `M`
-  coincides with the subspace topology induced from `E`
-  (`TauCeti.Huber.isEmbedding_subtype_adicModuleTopology_of_surjective`), and every `A`-linear map
-  into `E` is strict for the `ϖ`-adic module topologies
-  (`TauCeti.Huber.isStrictMap_adicModuleTopology_of_surjective`).
-* **Finite generation of `ϖ`-saturated submodules**: every `ϖ`-saturated `A`-submodule `M` of a
-  finite `A`-module `E` (including any finite free `A`-module) — that is, `M` satisfying
-  `∀ x : E, ϖ • x ∈ M → x ∈ M`, equivalently `E ⧸ M` having no `ϖ`-torsion — is finitely generated
-  (`TauCeti.Huber.fg_of_forall_smul_mem_of_surjective`).
-* **Adhesiveness (`ϖ`-power torsion and finite presentation)**: for every finite `A`-module `E`,
-  the `ϖ`-primary torsion submodule `Ideal.primaryComponent E (Ideal.span {algebraMap O A ϖ})` is
-  `ϖ`-saturated, hence finitely generated (`TauCeti.Huber.fg_primaryComponent_of_surjective`) and
-  annihilated by a single power of `ϖ`
-  (`TauCeti.Huber.exists_pow_smul_eq_zero_primaryComponent_of_surjective`). Every finite `A`-module
-  without `ϖ`-torsion is finitely presented over `A`
-  (`TauCeti.Huber.finitePresentation_of_torsionBy_eq_bot_of_surjective`), and for an arbitrary
-  finite `A`-module `E` the torsion-free quotient `E ⧸ E[ϖ^∞]` is finitely presented
-  (`TauCeti.Huber.finitePresentation_quotient_primaryComponent_of_surjective`).
-* **Adic completeness and closedness**: inside a `ϖ`-adically separated finite `A`-module `E`,
-  every finitely generated submodule `M` is closed in `E` and `E ⧸ M` is `ϖ`-adically complete
-  (`TauCeti.Huber.isClosed_adicModuleTopology_of_fg_of_surjective`,
-  `TauCeti.Huber.isAdicComplete_quotient_of_fg_of_surjective`), building on the general
-  `I`-adic precompleteness of quotients of `O⟨ξ₁, …, ξₙ⟩` in
-  `TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic`. In particular, every algebra `A`
-  topologically of finite presentation over `O` is automatically `ϖ`-adically separated and
-  complete (`TauCeti.Huber.IsTopologicallyFinitePresentation.isAdicComplete`), as is every finitely
-  presented `A`-module
-  (`TauCeti.Huber.IsTopologicallyFinitePresentation.isAdicComplete_of_finitePresentation`).
+* *Noetherian generic fibre*: for any quotient $`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle`, the
+  localisation $`A[1/\varpi]` ({name}`Localization.Away` at the image of $`\varpi` in $`A`) is
+  noetherian ({forward}`TauCeti.Huber.isNoetherianRing_localization_away_of_surjective`).
+* *Artin–Rees, subspace topology, and strictness*: for any finite $`A`-module $`E` and any
+  $`A`-submodule $`M \le E` (not necessarily finitely generated or saturated), there exists
+  $`k : \mathbb{N}` such that $`M \sqcap ((\varpi)^{m + k} \cdot \top) \le (\varpi)^m \cdot M` for
+  all $`m : \mathbb{N}` ({forward}`TauCeti.Huber.exists_inf_pow_smul_le_of_surjective`).
+  Consequently the $`\varpi`-adic topology on $`M` coincides with the subspace topology induced from
+  $`E` ({forward}`TauCeti.Huber.isEmbedding_subtype_adicModuleTopology_of_surjective`), and every
+  $`A`-linear map into $`E` is strict for the $`\varpi`-adic module topologies
+  ({forward}`TauCeti.Huber.isStrictMap_adicModuleTopology_of_surjective`).
+* *Finite generation of $`\varpi`-saturated submodules*: every $`\varpi`-saturated $`A`-submodule
+  $`M` of a finite $`A`-module $`E` (including any finite free $`A`-module) — that is, $`M`
+  satisfying $`\forall x \in E,\ \varpi \cdot x \in M \to x \in M`, equivalently $`E / M` having no
+  $`\varpi`-torsion — is finitely generated
+  ({forward}`TauCeti.Huber.fg_of_forall_smul_mem_of_surjective`).
+* *Adhesiveness ($`\varpi`-power torsion and finite presentation)*: for every finite $`A`-module
+  $`E`, the $`\varpi`-primary torsion submodule
+  {name}`Ideal.primaryComponent` of $`E` at the ideal of $`A` spanned by $`\varpi` is
+  $`\varpi`-saturated, hence finitely generated
+  ({forward}`TauCeti.Huber.fg_primaryComponent_of_surjective`) and annihilated by a single power of
+  $`\varpi`
+  ({forward}`TauCeti.Huber.exists_pow_smul_eq_zero_primaryComponent_of_surjective`). Every finite
+  $`A`-module without $`\varpi`-torsion is finitely presented over $`A`
+  ({forward}`TauCeti.Huber.finitePresentation_of_torsionBy_eq_bot_of_surjective`), and for an
+  arbitrary finite $`A`-module $`E` the torsion-free quotient $`E / E[\varpi^{\infty}]` is finitely
+  presented ({forward}`TauCeti.Huber.finitePresentation_quotient_primaryComponent_of_surjective`).
+* *Adic completeness and closedness*: inside a $`\varpi`-adically separated finite $`A`-module $`E`,
+  every finitely generated submodule $`M` is closed in $`E` and $`E / M` is $`\varpi`-adically
+  complete ({forward}`TauCeti.Huber.isClosed_adicModuleTopology_of_fg_of_surjective`,
+  {forward}`TauCeti.Huber.isAdicComplete_quotient_of_fg_of_surjective`), building on the general
+  $`I`-adic precompleteness of quotients of $`O\langle\xi_1, \ldots, \xi_n\rangle` in
+  {module}`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic`. In particular, every algebra $`A`
+  topologically of finite presentation over $`O` is automatically $`\varpi`-adically separated and
+  complete ({forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isAdicComplete`), as is every
+  finitely presented $`A`-module
+  ({forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isAdicComplete_of_finitePresentation`).
 
-The core theorems take a surjective `O`-algebra homomorphism `π : O⟨ξ₁, …, ξₙ⟩ →ₐ[O] A` and
-require no topology on `A`; specializations are provided both for
-`TauCeti.Huber.IsStrictlyTopologicallyFiniteType` and for
-`TauCeti.Huber.IsTopologicallyFinitePresentation`.
+The core theorems take a surjective $`O`-algebra homomorphism $`\pi` from
+$`O\langle\xi_1, \ldots, \xi_n\rangle` to $`A` (over $`O`) and require no topology on $`A`;
+specializations are provided both for {name}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType` and
+for {name}`TauCeti.Huber.IsTopologicallyFinitePresentation`.
 
 ## References
 
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*, Math. Ann. 295
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_, Math. Ann. 295
   (1993), §1, Proposition 1.1(c), Lemma 1.2, and Corollary 1.4.
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, Lecture Notes in Math. 2105, Springer, 2014,
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, Lecture Notes in Math. 2105, Springer, 2014,
   §7.3, Corollary 6, Lemma 7, and Proposition 8.
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. 0, §8.5, Proposition 8.5.3.
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. 0, §8.5, Proposition 8.5.3.
 -/
 
 public section
@@ -108,8 +116,9 @@ open scoped Valued
 variable {O : Type u} [CommRing O] [IsDomain O] [ValuationRing O] [TopologicalSpace O]
   [NonarchimedeanRing O] (ϖ : O) [IsCompleteRankOneBase O ϖ]
 
-/-- The valued fraction field `WithVal (ValuationRing.valuation O (FractionRing O))` used internally
-to realise `O⟨ξ₁, …, ξₙ⟩` as the closed Gauss unit ball of a Tate algebra. -/
+/-- The valued fraction field {lean}`WithVal (ValuationRing.valuation O (FractionRing O))` used
+internally to realise $`O\langle\xi_1, \ldots, \xi_n\rangle` as the closed Gauss unit ball of a Tate
+algebra. -/
 private abbrev ValuedFractionField (O : Type u) [CommRing O] [IsDomain O] [ValuationRing O] :
     Type u :=
   WithVal (ValuationRing.valuation O (FractionRing O))
@@ -117,8 +126,8 @@ private abbrev ValuedFractionField (O : Type u) [CommRing O] [IsDomain O] [Valua
 include ϖ
 
 omit [NonarchimedeanRing O] in
-/-- Identify `O` as a topological ring with the `NormedField.valuation` integer subring of
-`ValuedFractionField O`. -/
+/-- Identify {lean}`O` as a topological ring with the {name}`NormedField.valuation` integer subring
+of {lean}`ValuedFractionField O`. -/
 private theorem exists_normedIntegerEquiv
     [(Valued.v (R := ValuedFractionField O)).RankOne] :
     ∃ e₀ : O ≃+* (NormedField.valuation (K := ValuedFractionField O)).integer,
@@ -145,8 +154,8 @@ private theorem exists_normedIntegerEquiv
       (Continuous.subtype_mk continuous_subtypeVal _),
     hcomp, fun a ↦ by simp [e₀]⟩
 
-/-- Identify `O⟨ξ₁, …, ξₙ⟩` with the closed Gauss unit ball of the Tate algebra over
-`ValuedFractionField O`, matching `algebraMap` on constants. -/
+/-- Identify $`O\langle\xi_1, \ldots, \xi_n\rangle` with the closed Gauss unit ball of the Tate
+algebra over {lean}`ValuedFractionField O`, matching {name}`algebraMap` on constants. -/
 private theorem exists_unitClosedBallEquiv (n : ℕ)
     [(Valued.v (R := ValuedFractionField O)).RankOne] :
     ∃ e : restrictedMvPowerSeriesCompletion n O ≃+*
@@ -188,10 +197,11 @@ private theorem exists_unitClosedBallEquiv (n : ℕ)
     MvPowerSeries.coe_algebraMap_isRestrictedSubring, MvPowerSeries.coeff_C, MvPowerSeries.coeff_C]
   split_ifs <;> [exact he₀_coe a; rfl]
 
-/-- Core bridge from `P = O⟨ξ₁, …, ξₙ⟩` into a noetherian normed `P`-algebra `T` (the Gauss-normed
-Tate algebra over `ValuedFractionField O`): `algebraMap P T` is injective with range the closed unit
-ball of `T`, realising `T` as `P[1/ϖ]`, together with strict norm-one generation for submodules of
-finite free `T`-modules. Packaging this avoids leaking the non-canonical `Valuation.RankOne` choice
+/-- Core bridge from $`P = O\langle\xi_1, \ldots, \xi_n\rangle` into a noetherian normed
+$`P`-algebra $`T` (the Gauss-normed Tate algebra over {lean}`ValuedFractionField O`):
+{name}`algebraMap` from $`P` to $`T` is injective with range the closed unit ball of $`T`, realising
+$`T` as $`P[1/\varpi]`, together with strict norm-one generation for submodules of finite free
+$`T`-modules. Packaging this avoids leaking the non-canonical {name}`Valuation.RankOne` choice
 outside private proofs. -/
 private theorem exists_tate_bridge (n : ℕ) :
     ∃ (T : Type u) (_ : NormedCommRing T) (_ : IsUltrametricDist T) (_ : IsNoetherianRing T)
@@ -262,8 +272,8 @@ variable {O : Type*} [CommRing O] [IsDomain O] [ValuationRing O] [TopologicalSpa
 
 include ϖ
 
-/-- Over a complete rank-one valuation base `O` with pseudouniformiser `ϖ`, the generic fibre
-`O⟨ξ₁, …, ξₙ⟩[1/ϖ]` is a noetherian ring. -/
+/-- Over a complete rank-one valuation base {lean}`O` with pseudouniformiser {lean}`ϖ`, the generic
+fibre $`O\langle\xi_1, \ldots, \xi_n\rangle[1/\varpi]` is a noetherian ring. -/
 theorem isNoetherianRing_localization_away_restrictedMvPowerSeriesCompletion (n : ℕ) :
     IsNoetherianRing (Localization.Away
       (algebraMap O (restrictedMvPowerSeriesCompletion n O) ϖ)) := by
@@ -275,8 +285,8 @@ theorem isNoetherianRing_localization_away_restrictedMvPowerSeriesCompletion (n 
       (Submonoid.powers (algebraMap O (restrictedMvPowerSeriesCompletion n O) ϖ)) T
       (Localization.Away (algebraMap O (restrictedMvPowerSeriesCompletion n O) ϖ))).toRingEquiv
 
-/-- For any `O`-algebra `A` receiving a surjective `O`-algebra homomorphism from
-`O⟨ξ₁, …, ξₙ⟩`, the generic fibre `A[1/ϖ]` is noetherian. -/
+/-- For any {lean}`O`-algebra {lean}`A` receiving a surjective {lean}`O`-algebra homomorphism from
+$`O\langle\xi_1, \ldots, \xi_n\rangle`, the generic fibre $`A[1/\varpi]` is noetherian. -/
 theorem isNoetherianRing_localization_away_of_surjective {A : Type*} [CommRing A] [Algebra O A]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A} (hπ : Function.Surjective π) :
     IsNoetherianRing (Localization.Away (algebraMap O A ϖ)) := by
@@ -292,8 +302,8 @@ theorem isNoetherianRing_localization_away_of_surjective {A : Type*} [CommRing A
       (algebraMap O (restrictedMvPowerSeriesCompletion n O) ϖ)).toRingHom
     (IsLocalization.Away.mapₐ_surjective_of_surjective _ hπ)
 
-/-- If `A` is strictly topologically of finite type over a complete rank-one valuation base `O`,
-its generic fibre `A[1/ϖ]` is noetherian. -/
+/-- If {lean}`A` is strictly topologically of finite type over a complete rank-one valuation base
+{lean}`O`, its generic fibre $`A[1/\varpi]` is noetherian. -/
 theorem IsStrictlyTopologicallyFiniteType.isNoetherianRing_localization_away
     {A : Type*} [CommRing A] [TopologicalSpace A] [Algebra O A]
     (h : IsStrictlyTopologicallyFiniteType (algebraMap O A)) :
@@ -301,21 +311,23 @@ theorem IsStrictlyTopologicallyFiniteType.isNoetherianRing_localization_away
   obtain ⟨n, π, hπ⟩ := h.exists_surjective_algHom
   exact isNoetherianRing_localization_away_of_surjective ϖ hπ
 
-/-- If `A` is topologically of finite presentation over a complete rank-one valuation base `O`,
-its generic fibre `A[1/ϖ]` is noetherian. -/
+/-- If {lean}`A` is topologically of finite presentation over a complete rank-one valuation base
+{lean}`O`, its generic fibre $`A[1/\varpi]` is noetherian. -/
 theorem IsTopologicallyFinitePresentation.isNoetherianRing_localization_away
     {A : Type*} [CommRing A] [Algebra O A] (h : IsTopologicallyFinitePresentation O A) :
     IsNoetherianRing (Localization.Away (algebraMap O A ϖ)) := by
   obtain ⟨n, π, hπ, -⟩ := (isTopologicallyFinitePresentation_iff O A).mp h
   exact isNoetherianRing_localization_away_of_surjective ϖ hπ
 
-/-! ### Uniform approximation in finite free modules over `O⟨ξ₁, …, ξₙ⟩` -/
+/-! ### Uniform approximation in finite free modules over $`O\langle\xi_1, \ldots, \xi_n\rangle` -/
 
-/-- **Simultaneous integral generator lemma over `O⟨ξ₁, …, ξₙ⟩`.** Let `P = O⟨ξ₁, …, ξₙ⟩` and
-`ι` be a finite index type. For ANY `P`-submodule `M` of `ι → P` (not assumed saturated or
-finitely generated), there exist a finite set `G ⊆ ι → P` and `k : ℕ` such that:
-1. `(ϖ ^ k) • g ∈ M` for every `g ∈ G`, and
-2. every `v : ι → P` with `(ϖ ^ r) • v ∈ M` for some `r : ℕ` is a `P`-linear combination of `G`. -/
+/-- *Simultaneous integral generator lemma over $`O\langle\xi_1, \ldots, \xi_n\rangle`.* Let
+$`P = O\langle\xi_1, \ldots, \xi_n\rangle` and {lean}`ι` be a finite index type. For ANY
+$`P`-submodule {lean}`M` of $`\iota \to P` (not assumed saturated or finitely generated), there
+exist a finite set $`G \subseteq \iota \to P` and $`k : \mathbb{N}` such that:
+1. $`(\varpi^k) \cdot g \in M` for every $`g \in G`, and
+2. every $`v : \iota \to P` with $`(\varpi^r) \cdot v \in M` for some $`r : \mathbb{N}` is a
+   $`P`-linear combination of $`G`. -/
 private theorem exists_finset_pow_smul_mem_and_eq_sum {n : ℕ} {ι : Type*} [Finite ι]
     (M : Submodule (restrictedMvPowerSeriesCompletion n O)
       (ι → restrictedMvPowerSeriesCompletion n O)) :
@@ -366,10 +378,11 @@ private theorem exists_finset_pow_smul_mem_and_eq_sum {n : ℕ} {ι : Type*} [Fi
       ⟨algebraMap O P ϖ ^ r, (Submonoid.mem_powers_iff _ _).mpr ⟨r, rfl⟩, ?_⟩
     rwa [M.span_eq, ← map_pow, algebraMap_smul]
 
-/-! ### Artin–Rees, subspace `ϖ`-adic topology, and strictness -/
+/-! ### Artin–Rees, subspace $`\varpi`-adic topology, and strictness -/
 
-/-- **Artin–Rees over `O⟨ξ₁, …, ξₙ⟩` on finite products.** Every submodule `M` of `ι → O⟨ξ₁, …, ξₙ⟩`
-(`ι` finite) satisfies a uniform Artin–Rees bound for `(ϖ)`. -/
+/-- *Artin–Rees over $`O\langle\xi_1, \ldots, \xi_n\rangle` on finite products.* Every submodule
+{lean}`M` of $`\iota \to O\langle\xi_1, \ldots, \xi_n\rangle` ({lean}`ι` finite) satisfies a uniform
+Artin–Rees bound for $`(\varpi)`. -/
 theorem exists_inf_pow_smul_le_pi_restrictedMvPowerSeriesCompletion {n : ℕ} {ι : Type*} [Finite ι]
     (M : Submodule (restrictedMvPowerSeriesCompletion n O)
       (ι → restrictedMvPowerSeriesCompletion n O)) :
@@ -394,11 +407,13 @@ theorem exists_inf_pow_smul_le_pi_restrictedMvPowerSeriesCompletion {n : ℕ} {�
   rw [hterm]
   exact Submodule.smul_mem_pointwise_smul _ _ _ (M.smul_mem (p g) (hGk g hg))
 
-/-- **Artin–Rees for submodules of finite modules over quotients of `O⟨ξ₁, …, ξₙ⟩`**
-(Bosch–Lütkebohmert I, Lemma 1.2(a); Bosch 2014, §7.3, Lemma 7(ii)). Let `π : O⟨ξ₁, …, ξₙ⟩ →ₐ[O] A`
-be surjective and `E` be a finite `A`-module. Every `A`-submodule `M` of `E` (not assumed finitely
-generated or saturated) satisfies `M ⊓ ((ϖ) ^ (m + k) • ⊤) ≤ (ϖ) ^ m • M` for some `k : ℕ` and
-all `m : ℕ`. -/
+/-- *Artin–Rees for submodules of finite modules over quotients of
+$`O\langle\xi_1, \ldots, \xi_n\rangle`* (Bosch–Lütkebohmert I, Lemma 1.2(a); Bosch 2014, §7.3, Lemma
+7(ii)). Let $`\pi` from $`O\langle\xi_1, \ldots, \xi_n\rangle` to $`A` (over $`O`) be surjective and
+{lean}`E` be a finite {lean}`A`-module. Every {lean}`A`-submodule {lean}`M` of {lean}`E` (not
+assumed finitely generated or saturated) satisfies
+$`M \sqcap ((\varpi)^{m + k} \cdot \top) \le (\varpi)^m \cdot M` for some $`k : \mathbb{N}` and all
+$`m : \mathbb{N}`. -/
 theorem exists_inf_pow_smul_le_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module.Finite A E]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A} (hπ : Function.Surjective π)
@@ -440,8 +455,9 @@ theorem exists_inf_pow_smul_le_of_surjective {A E : Type*} [CommRing A] [Algebra
   rw [hM'_def, Submodule.mem_comap, Submodule.restrictScalars_mem] at hwM'
   exact Submodule.smul_mem_pointwise_smul _ _ _ hwM'
 
-/-- The `ϖ`-adic topology on any submodule `M` of a finite module `E` over a quotient `A` of
-`O⟨ξ₁, …, ξₙ⟩` equals the subspace topology induced from `E` (Bosch–Lütkebohmert I, Lemma 1.2(a)).
+/-- The {lean}`ϖ`-adic topology on any submodule {lean}`M` of a finite module {lean}`E` over a
+quotient {lean}`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle` equals the subspace topology induced
+from {lean}`E` (Bosch–Lütkebohmert I, Lemma 1.2(a)).
 -/
 theorem isEmbedding_subtype_adicModuleTopology_of_surjective {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
@@ -453,8 +469,9 @@ theorem isEmbedding_subtype_adicModuleTopology_of_surjective {A E : Type*} [Comm
   M.isEmbedding_subtype_adicModuleTopology_of_exists_inf_pow_smul_le _
     (exists_inf_pow_smul_le_of_surjective ϖ hπ M)
 
-/-- Every `A`-linear map from an arbitrary `A`-module `F` into a finite `A`-module `E` over a
-quotient `A` of `O⟨ξ₁, …, ξₙ⟩` is strict for the `ϖ`-adic module topologies. -/
+/-- Every {lean}`A`-linear map from an arbitrary {lean}`A`-module {lean}`F` into a finite
+{lean}`A`-module {lean}`E` over a quotient {lean}`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle` is
+strict for the {lean}`ϖ`-adic module topologies. -/
 theorem isStrictMap_adicModuleTopology_of_surjective {A F E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup F] [Module A F] [AddCommGroup E] [Module A E] [Module.Finite A E]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A}
@@ -466,7 +483,7 @@ theorem isStrictMap_adicModuleTopology_of_surjective {A F E : Type*} [CommRing A
     (isEmbedding_subtype_adicModuleTopology_of_surjective ϖ hπ (LinearMap.range f))
 
 /-- Artin–Rees for submodules of finite modules over an algebra strictly topologically of finite
-type over `O`. -/
+type over {lean}`O`. -/
 theorem IsStrictlyTopologicallyFiniteType.exists_inf_pow_smul_le {A E : Type*} [CommRing A]
     [TopologicalSpace A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsStrictlyTopologicallyFiniteType (algebraMap O A)) (M : Submodule A E) :
@@ -476,8 +493,8 @@ theorem IsStrictlyTopologicallyFiniteType.exists_inf_pow_smul_le {A E : Type*} [
   obtain ⟨n, π, hπ⟩ := h.exists_surjective_algHom
   exact exists_inf_pow_smul_le_of_surjective ϖ hπ M
 
-/-- Subspace `ϖ`-adic topology for submodules of finite modules over an algebra strictly
-topologically of finite type over `O`. -/
+/-- Subspace {lean}`ϖ`-adic topology for submodules of finite modules over an algebra strictly
+topologically of finite type over {lean}`O`. -/
 theorem IsStrictlyTopologicallyFiniteType.isEmbedding_subtype_adicModuleTopology {A E : Type*}
     [CommRing A] [TopologicalSpace A] [Algebra O A] [AddCommGroup E] [Module A E]
     [Module.Finite A E] (h : IsStrictlyTopologicallyFiniteType (algebraMap O A))
@@ -489,7 +506,7 @@ theorem IsStrictlyTopologicallyFiniteType.isEmbedding_subtype_adicModuleTopology
     (h.exists_inf_pow_smul_le ϖ M)
 
 /-- Strictness of linear maps into finite modules over an algebra strictly topologically of finite
-type over `O`. -/
+type over {lean}`O`. -/
 theorem IsStrictlyTopologicallyFiniteType.isStrictMap_adicModuleTopology {A F E : Type*}
     [CommRing A] [TopologicalSpace A] [Algebra O A] [AddCommGroup F] [Module A F]
     [AddCommGroup E] [Module A E] [Module.Finite A E]
@@ -501,7 +518,7 @@ theorem IsStrictlyTopologicallyFiniteType.isStrictMap_adicModuleTopology {A F E 
     (h.isEmbedding_subtype_adicModuleTopology ϖ (LinearMap.range f))
 
 /-- Artin–Rees for submodules of finite modules over an algebra topologically of finite
-presentation over `O`. -/
+presentation over {lean}`O`. -/
 theorem IsTopologicallyFinitePresentation.exists_inf_pow_smul_le {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsTopologicallyFinitePresentation O A) (M : Submodule A E) :
@@ -511,8 +528,8 @@ theorem IsTopologicallyFinitePresentation.exists_inf_pow_smul_le {A E : Type*} [
   obtain ⟨n, π, hπ, -⟩ := (isTopologicallyFinitePresentation_iff O A).mp h
   exact exists_inf_pow_smul_le_of_surjective ϖ hπ M
 
-/-- Subspace `ϖ`-adic topology for submodules of finite modules over an algebra topologically of
-finite presentation over `O`. -/
+/-- Subspace {lean}`ϖ`-adic topology for submodules of finite modules over an algebra topologically
+of finite presentation over {lean}`O`. -/
 theorem IsTopologicallyFinitePresentation.isEmbedding_subtype_adicModuleTopology {A E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsTopologicallyFinitePresentation O A) (M : Submodule A E) :
@@ -523,7 +540,7 @@ theorem IsTopologicallyFinitePresentation.isEmbedding_subtype_adicModuleTopology
     (h.exists_inf_pow_smul_le ϖ M)
 
 /-- Strictness of linear maps into finite modules over an algebra topologically of finite
-presentation over `O`. -/
+presentation over {lean}`O`. -/
 theorem IsTopologicallyFinitePresentation.isStrictMap_adicModuleTopology {A F E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup F] [Module A F] [AddCommGroup E] [Module A E]
     [Module.Finite A E] (h : IsTopologicallyFinitePresentation O A) (f : F →ₗ[A] E) :
@@ -533,9 +550,10 @@ theorem IsTopologicallyFinitePresentation.isStrictMap_adicModuleTopology {A F E 
   f.isStrictMap_adicModuleTopology_of_isEmbedding _
     (h.isEmbedding_subtype_adicModuleTopology ϖ (LinearMap.range f))
 
-/-! ### Finite generation of `ϖ`-saturated submodules and adhesiveness -/
+/-! ### Finite generation of $`\varpi`-saturated submodules and adhesiveness -/
 
-/-- **Saturated submodules of finite free modules over `O⟨ξ₁, …, ξₙ⟩` are finitely generated.** -/
+/-- *Saturated submodules of finite free modules over $`O\langle\xi_1, \ldots, \xi_n\rangle` are
+finitely generated.* -/
 theorem fg_of_forall_smul_mem_pi_restrictedMvPowerSeriesCompletion {n : ℕ} {ι : Type*} [Finite ι]
     {M : Submodule (restrictedMvPowerSeriesCompletion n O)
       (ι → restrictedMvPowerSeriesCompletion n O)}
@@ -548,11 +566,11 @@ theorem fg_of_forall_smul_mem_pi_restrictedMvPowerSeriesCompletion {n : ℕ} {ι
   · obtain ⟨p, rfl⟩ := hGsum 0 u (by simpa only [pow_zero, one_smul] using hu)
     exact Submodule.sum_mem _ fun g hg ↦ Submodule.smul_mem _ (p g) (Submodule.subset_span hg)
 
-/-- **Saturated submodules of finite modules over quotients of `O⟨ξ₁, …, ξₙ⟩` are finitely
-generated** (Bosch–Lütkebohmert I, Lemma 1.2(c); Bosch 2014, §7.3, Lemma 7(i)). Let `A` be a
-quotient of `O⟨ξ₁, …, ξₙ⟩` and `E` be a finite `A`-module (for instance any finite free
-`A`-module). Every `A`-submodule `M ≤ E` satisfying `∀ x : E, ϖ • x ∈ M → x ∈ M` is finitely
-generated. -/
+/-- *Saturated submodules of finite modules over quotients of $`O\langle\xi_1, \ldots, \xi_n\rangle`
+are finitely generated* (Bosch–Lütkebohmert I, Lemma 1.2(c); Bosch 2014, §7.3, Lemma 7(i)). Let
+{lean}`A` be a quotient of $`O\langle\xi_1, \ldots, \xi_n\rangle` and {lean}`E` be a finite
+{lean}`A`-module (for instance any finite free {lean}`A`-module). Every {lean}`A`-submodule
+$`M \le E` satisfying {lean}`∀ x : E, ϖ • x ∈ M → x ∈ M` is finitely generated. -/
 theorem fg_of_forall_smul_mem_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E] [Module.Finite A E]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A} (hπ : Function.Surjective π)
@@ -578,8 +596,8 @@ theorem fg_of_forall_smul_mem_of_surjective {A E : Type*} [CommRing A] [Algebra 
   exact (Submodule.map_comap_eq_of_surjective hqP (M.restrictScalars P) ▸
     hM'.map qP).of_restrictScalars P
 
-/-- **Saturated submodules of finite modules over strictly topologically finite type `O`-algebras
-are finitely generated** (including all finite free modules). -/
+/-- *Saturated submodules of finite modules over strictly topologically finite type
+{lean}`O`-algebras are finitely generated* (including all finite free modules). -/
 theorem IsStrictlyTopologicallyFiniteType.fg_of_forall_smul_mem {A E : Type*} [CommRing A]
     [TopologicalSpace A] [Algebra O A] [AddCommGroup E] [Module A E] [Module O E]
     [IsScalarTower O A E] [Module.Finite A E]
@@ -589,8 +607,8 @@ theorem IsStrictlyTopologicallyFiniteType.fg_of_forall_smul_mem {A E : Type*} [C
   obtain ⟨n, π, hπ⟩ := h.exists_surjective_algHom
   exact fg_of_forall_smul_mem_of_surjective ϖ hπ hsat
 
-/-- **Saturated submodules of finite modules over algebras topologically of finite presentation
-are finitely generated** (including all finite free modules). -/
+/-- *Saturated submodules of finite modules over algebras topologically of finite presentation
+are finitely generated* (including all finite free modules). -/
 theorem IsTopologicallyFinitePresentation.fg_of_forall_smul_mem {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E]
     [Module.Finite A E] (h : IsTopologicallyFinitePresentation O A) {M : Submodule A E}
@@ -599,8 +617,9 @@ theorem IsTopologicallyFinitePresentation.fg_of_forall_smul_mem {A E : Type*} [C
   obtain ⟨n, π, hπ, -⟩ := (isTopologicallyFinitePresentation_iff O A).mp h
   exact fg_of_forall_smul_mem_of_surjective ϖ hπ hsat
 
-/-- **Finiteness of `ϖ`-power torsion (adhesiveness).** Over any quotient `A` of `O⟨ξ₁, …, ξₙ⟩`,
-the `(ϖ)`-primary torsion submodule `E[ϖ^∞]` of a finite `A`-module `E` is finitely generated
+/-- *Finiteness of {lean}`ϖ`-power torsion (adhesiveness).* Over any quotient {lean}`A` of
+$`O\langle\xi_1, \ldots, \xi_n\rangle`, the $`(\varpi)`-primary torsion submodule
+$`E[\varpi^{\infty}]` of a finite {lean}`A`-module {lean}`E` is finitely generated
 (Bosch–Lütkebohmert I, Lemma 1.2(c); Fujiwara–Kato, Ch. 0, Proposition 8.5.3). -/
 theorem fg_primaryComponent_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module.Finite A E]
@@ -615,8 +634,9 @@ theorem fg_primaryComponent_of_surjective {A E : Type*} [CommRing A] [Algebra O 
   rw [pow_succ, mul_smul, algebraMap_smul A ϖ x]
   exact hm
 
-/-- **Bounded `ϖ`-power torsion.** Over any quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, the `(ϖ)`-primary
-torsion of a finite `A`-module `E` is annihilated by a single power of `ϖ`. -/
+/-- *Bounded {lean}`ϖ`-power torsion.* Over any quotient {lean}`A` of
+$`O\langle\xi_1, \ldots, \xi_n\rangle`, the $`(\varpi)`-primary torsion of a finite {lean}`A`-module
+{lean}`E` is annihilated by a single power of {lean}`ϖ`. -/
 theorem exists_pow_smul_eq_zero_primaryComponent_of_surjective {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E]
     [Module.Finite A E] {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A}
@@ -630,9 +650,9 @@ theorem exists_pow_smul_eq_zero_primaryComponent_of_surjective {A E : Type*} [Co
     ⟨algebraMap O A ϖ ^ k, Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) k⟩
   simpa only [← map_pow, algebraMap_smul] using hmem
 
-/-- **Finite `ϖ`-torsion-free modules are finitely presented** (Bosch–Lütkebohmert I, Lemma 1.2(c)).
-Over any quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, every finite `A`-module `E` with no `ϖ`-torsion is
-finitely presented over `A`. -/
+/-- *Finite {lean}`ϖ`-torsion-free modules are finitely presented* (Bosch–Lütkebohmert I, Lemma
+1.2(c)). Over any quotient {lean}`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle`, every finite
+{lean}`A`-module {lean}`E` with no {lean}`ϖ`-torsion is finitely presented over {lean}`A`. -/
 theorem finitePresentation_of_torsionBy_eq_bot_of_surjective {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E]
     [Module.Finite A E] {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A}
@@ -646,8 +666,9 @@ theorem finitePresentation_of_torsionBy_eq_bot_of_surjective {A E : Type*} [Comm
     rw [Submodule.mem_torsionBy_iff, ← algebraMap_smul A, ← map_smul, algebraMap_smul, hu]
   exact (Submodule.mem_bot _).mp (htors ▸ hqu)
 
-/-- For any finite module `E` over a quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, the quotient of `E` by its
-`ϖ`-primary torsion submodule `E[ϖ^∞]` is finitely presented over `A`. -/
+/-- For any finite module {lean}`E` over a quotient {lean}`A` of
+$`O\langle\xi_1, \ldots, \xi_n\rangle`, the quotient of {lean}`E` by its {lean}`ϖ`-primary torsion
+submodule $`E[\varpi^{\infty}]` is finitely presented over {lean}`A`. -/
 theorem finitePresentation_quotient_primaryComponent_of_surjective {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A} (hπ : Function.Surjective π) :
@@ -667,7 +688,8 @@ theorem finitePresentation_quotient_primaryComponent_of_surjective {A E : Type*}
     rwa [hprim] at hq'
   exact finitePresentation_of_torsionBy_eq_bot_of_surjective ϖ hπ htors
 
-/-- Finiteness of `(ϖ)`-primary torsion over an algebra strictly topologically of finite type. -/
+/-- Finiteness of $`(\varpi)`-primary torsion over an algebra strictly topologically of finite type.
+-/
 theorem IsStrictlyTopologicallyFiniteType.fg_primaryComponent {A E : Type*} [CommRing A]
     [TopologicalSpace A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsStrictlyTopologicallyFiniteType (algebraMap O A)) :
@@ -675,7 +697,8 @@ theorem IsStrictlyTopologicallyFiniteType.fg_primaryComponent {A E : Type*} [Com
   obtain ⟨n, π, hπ⟩ := h.exists_surjective_algHom
   exact fg_primaryComponent_of_surjective ϖ hπ
 
-/-- Finiteness of `(ϖ)`-primary torsion over an algebra topologically of finite presentation. -/
+/-- Finiteness of $`(\varpi)`-primary torsion over an algebra topologically of finite presentation.
+-/
 theorem IsTopologicallyFinitePresentation.fg_primaryComponent {A E : Type*} [CommRing A]
     [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsTopologicallyFinitePresentation O A) :
@@ -683,7 +706,7 @@ theorem IsTopologicallyFinitePresentation.fg_primaryComponent {A E : Type*} [Com
   obtain ⟨n, π, hπ, -⟩ := (isTopologicallyFinitePresentation_iff O A).mp h
   exact fg_primaryComponent_of_surjective ϖ hπ
 
-/-- Finite `ϖ`-torsion-free modules over an algebra strictly topologically of finite type are
+/-- Finite {lean}`ϖ`-torsion-free modules over an algebra strictly topologically of finite type are
 finitely presented. -/
 theorem IsStrictlyTopologicallyFiniteType.finitePresentation_of_torsionBy_eq_bot {A E : Type*}
     [CommRing A] [TopologicalSpace A] [Algebra O A] [AddCommGroup E] [Module A E] [Module O E]
@@ -694,7 +717,7 @@ theorem IsStrictlyTopologicallyFiniteType.finitePresentation_of_torsionBy_eq_bot
   obtain ⟨n, π, hπ⟩ := h.exists_surjective_algHom
   exact finitePresentation_of_torsionBy_eq_bot_of_surjective ϖ hπ htors
 
-/-- Finite `ϖ`-torsion-free modules over an algebra topologically of finite presentation are
+/-- Finite {lean}`ϖ`-torsion-free modules over an algebra topologically of finite presentation are
 finitely presented. -/
 theorem IsTopologicallyFinitePresentation.finitePresentation_of_torsionBy_eq_bot {A E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E]
@@ -705,7 +728,7 @@ theorem IsTopologicallyFinitePresentation.finitePresentation_of_torsionBy_eq_bot
   exact finitePresentation_of_torsionBy_eq_bot_of_surjective ϖ hπ htors
 
 /-- Over an algebra topologically of finite presentation, the quotient of any finite module by its
-`ϖ`-primary torsion is finitely presented. -/
+{lean}`ϖ`-primary torsion is finitely presented. -/
 theorem IsTopologicallyFinitePresentation.finitePresentation_quotient_primaryComponent
     {A E : Type*} [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.Finite A E]
     (h : IsTopologicallyFinitePresentation O A) :
@@ -724,10 +747,10 @@ private theorem isPrecomplete_span_module_of_surjective {A E : Type*} [CommRing 
   exact isPrecomplete_module_of_surjective (IsCompleteRankOneBase.isAdic (O := O) (ϖ := ϖ))
     (Submodule.fg_span_singleton ϖ) hπ
 
-/-- **Finitely generated submodules of separated finite modules are closed** (Bosch–Lütkebohmert I,
-Lemma 1.2(b)). In a `ϖ`-adically separated finite module `E` over a quotient `A` of
-`O⟨ξ₁, …, ξₙ⟩`, every finitely generated submodule `M` is closed for the `ϖ`-adic module topology
-on `E`. -/
+/-- *Finitely generated submodules of separated finite modules are closed* (Bosch–Lütkebohmert I,
+Lemma 1.2(b)). In a {lean}`ϖ`-adically separated finite module {lean}`E` over a quotient {lean}`A`
+of $`O\langle\xi_1, \ldots, \xi_n\rangle`, every finitely generated submodule {lean}`M` is closed
+for the {lean}`ϖ`-adic module topology on {lean}`E`. -/
 theorem isClosed_adicModuleTopology_of_fg_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module.Finite A E]
     [IsHausdorff (Ideal.span {algebraMap O A ϖ}) E] {n : ℕ}
@@ -740,8 +763,9 @@ theorem isClosed_adicModuleTopology_of_fg_of_surjective {A E : Type*} [CommRing 
   exact M.isClosed_adicModuleTopology_of_exists_inf_pow_smul_le _
     (exists_inf_pow_smul_le_of_surjective ϖ hπ M)
 
-/-- If `M` is a finitely generated submodule of a `ϖ`-adically separated finite module `E` over a
-quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, then `E ⧸ M` is `ϖ`-adically separated and complete. -/
+/-- If {lean}`M` is a finitely generated submodule of a {lean}`ϖ`-adically separated finite module
+{lean}`E` over a quotient {lean}`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle`, then $`E / M` is
+{lean}`ϖ`-adically separated and complete. -/
 theorem isAdicComplete_quotient_of_fg_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module.Finite A E]
     [IsHausdorff (Ideal.span {algebraMap O A ϖ}) E] {n : ℕ}
@@ -752,10 +776,10 @@ theorem isAdicComplete_quotient_of_fg_of_surjective {A E : Type*} [CommRing A] [
     (isClosed_adicModuleTopology_of_fg_of_surjective ϖ hπ hM)
   toIsPrecomplete := isPrecomplete_span_module_of_surjective ϖ hπ
 
-/-- **Algebras topologically of finite presentation are `ϖ`-adically separated and complete**
-(Bosch–Lütkebohmert I, Proposition 1.1(c)). Because the presentation ideal in `O⟨ξ₁, …, ξₙ⟩` is
-finitely generated, it is closed for the `ϖ`-adic topology without assuming `A` separated in
-advance. -/
+/-- *Algebras topologically of finite presentation are {lean}`ϖ`-adically separated and complete*
+(Bosch–Lütkebohmert I, Proposition 1.1(c)). Because the presentation ideal in
+$`O\langle\xi_1, \ldots, \xi_n\rangle` is finitely generated, it is closed for the {lean}`ϖ`-adic
+topology without assuming {lean}`A` separated in advance. -/
 theorem IsTopologicallyFinitePresentation.isAdicComplete {A : Type*} [CommRing A] [Algebra O A]
     (h : IsTopologicallyFinitePresentation O A) :
     IsAdicComplete (Ideal.span {algebraMap O A ϖ}) A := by
@@ -783,8 +807,8 @@ theorem IsTopologicallyFinitePresentation.isAdicComplete {A : Type*} [CommRing A
   rw [← hmap]
   exact (IsAdicComplete.congr_ringEquiv _ e).mpr hQ'
 
-/-- **Finitely presented modules over an algebra topologically of finite presentation are
-`ϖ`-adically separated and complete** (Bosch–Lütkebohmert I, Corollary 1.4). -/
+/-- *Finitely presented modules over an algebra topologically of finite presentation are
+{lean}`ϖ`-adically separated and complete* (Bosch–Lütkebohmert I, Corollary 1.4). -/
 theorem IsTopologicallyFinitePresentation.isAdicComplete_of_finitePresentation {A E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.FinitePresentation A E]
     (h : IsTopologicallyFinitePresentation O A) :
@@ -801,7 +825,7 @@ theorem IsTopologicallyFinitePresentation.isAdicComplete_of_finitePresentation {
       toIsPrecomplete := IsPrecomplete.of_surjective _ eqv.toLinearMap eqv.surjective }
 
 /-- Every finitely generated submodule of a finitely presented module over an algebra topologically
-of finite presentation is `ϖ`-adically separated and complete. -/
+of finite presentation is {lean}`ϖ`-adically separated and complete. -/
 theorem IsTopologicallyFinitePresentation.isAdicComplete_submodule_of_fg {A E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.FinitePresentation A E]
     (h : IsTopologicallyFinitePresentation O A) {M : Submodule A E} (hM : M.FG) :
@@ -813,7 +837,7 @@ theorem IsTopologicallyFinitePresentation.isAdicComplete_submodule_of_fg {A E : 
     (IsCompleteRankOneBase.isAdic (O := O) (ϖ := ϖ)) (Submodule.fg_span_singleton ϖ) hπ hM
 
 /-- Every finitely generated submodule of a finitely presented module over an algebra topologically
-of finite presentation is closed for the `ϖ`-adic module topology. -/
+of finite presentation is closed for the {lean}`ϖ`-adic module topology. -/
 theorem IsTopologicallyFinitePresentation.isClosed_adicModuleTopology_of_fg {A E : Type*}
     [CommRing A] [Algebra O A] [AddCommGroup E] [Module A E] [Module.FinitePresentation A E]
     (h : IsTopologicallyFinitePresentation O A) {M : Submodule A E} (hM : M.FG) :

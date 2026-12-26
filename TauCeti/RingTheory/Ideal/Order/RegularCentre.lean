@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Ideal.Order.Basic
 public import TauCeti.RingTheory.Regular.AssociatedGraded
 
+set_option doc.verso true
+
 /-!
 # Ideal order at a regular centre
 

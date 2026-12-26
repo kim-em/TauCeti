@@ -11,28 +11,31 @@ import Mathlib.RingTheory.Flat.Stability
 import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.IsTensorProduct
 import TauCeti.RingTheory.Ideal.GoingDown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes of tensor products
 
-Minimal primes behave well under extension of scalars along a flat algebra. If `L` is flat
-over a commutative semiring `K`, a minimal prime of `L ⊗[K] A` contracts to a minimal prime of
-the commutative ring `A`, because the tensor product is flat over `A` and satisfies going down.
+Minimal primes behave well under extension of scalars along a flat algebra. If $`L` is flat over a
+commutative semiring $`K`, a minimal prime of $`L \otimes_{K} A` contracts to a minimal prime of the
+commutative ring $`A`, because the tensor product is flat over $`A` and satisfies going down.
 
-For an ideal `I` of a commutative ring `A`, a minimal prime `Q` over the extension of `I` to
-`E ⊗[K] A` is the extension of its contraction `P` whenever `E ⊗[K] (A ⧸ P)` is a domain.
-The extension of `P` is then prime and lies between the extension of `I` and `Q`, so minimality
-forces equality. This applies to components of arbitrary closed subsets as well as to minimal
-primes of the whole tensor product.
+For an ideal $`I` of a commutative ring $`A`, a minimal prime $`Q` over the extension of $`I` to
+$`E \otimes_{K} A` is the extension of its contraction $`P` whenever $`E \otimes_{K} (A / P)` is a
+domain. The extension of $`P` is then prime and lies between the extension of $`I` and $`Q`, so
+minimality forces equality. This applies to components of arbitrary closed subsets as well as to
+minimal primes of the whole tensor product.
 
 ## Main results
 
-* `Ideal.eq_map_comap_includeRight_of_isDomain`: a minimal prime over an extended ideal is
+* {forward}`Ideal.eq_map_comap_includeRight_of_isDomain`: a minimal prime over an extended ideal is
   extended from its contraction when the tensor product of the contracted quotient is a domain.
-* `Ideal.comap_tensorProduct_map_mem_minimalPrimes`: changing the left tensor factor by a flat
-  extension also preserves minimal primes under contraction.
-* `Ideal.comap_includeRight_mem_minimalPrimes`: under flat scalar extension, minimal primes of
-  a tensor product contract to minimal primes of the right factor.
+* {forward}`Ideal.comap_tensorProduct_map_mem_minimalPrimes`: changing the left tensor factor by a
+  flat extension also preserves minimal primes under contraction.
+* {forward}`Ideal.comap_includeRight_mem_minimalPrimes`: under flat scalar extension, minimal primes
+  of a tensor product contract to minimal primes of the right factor.
 -/
 
 public section
@@ -46,8 +49,9 @@ section CommRing
 
 variable {K : Type*} [CommRing K] {A : Type*} [CommRing A] [Algebra K A]
 
-/-- A minimal prime `Q` over the extension of an ideal of `A` to `E ⊗[K] A` is the extension
-of its contraction `P` from `A` to `E ⊗[K] A`, provided `E ⊗[K] (A ⧸ P)` is a domain. -/
+/-- A minimal prime {lean}`Q` over the extension of an ideal of {lean}`A` to $`E \otimes_{K} A` is
+the extension of its contraction $`P` from {lean}`A` to $`E \otimes_{K} A`, provided
+$`E \otimes_{K} (A / P)` is a domain. -/
 theorem eq_map_comap_includeRight_of_isDomain {E : Type*} [CommRing E] [Algebra K E]
     (Q : Ideal (E ⊗[K] A)) {I : Ideal A}
     (hQ : Q ∈ (I.map (includeRight (R := K) (A := E) (B := A) : A →+* E ⊗[K] A)).minimalPrimes)
@@ -67,8 +71,8 @@ theorem eq_map_comap_includeRight_of_isDomain {E : Type*} [CommRing E] [Algebra 
 
 end CommRing
 
-/-- A minimal prime of `L ⊗[K] A` contracts to a minimal prime of `A` when `L` is flat over `K`:
-then `L ⊗[K] A` is flat over `A` and satisfies going down. -/
+/-- A minimal prime of $`L \otimes_{K} A` contracts to a minimal prime of {lean}`A` when {lean}`L`
+is flat over {lean}`K`: then $`L \otimes_{K} A` is flat over {lean}`A` and satisfies going down. -/
 theorem comap_includeRight_mem_minimalPrimes
     {K : Type*} [CommSemiring K] {A : Type*} [CommRing A] [Algebra K A]
     {L : Type*} [CommRing L] [Algebra K L]

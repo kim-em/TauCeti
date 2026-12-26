@@ -11,26 +11,30 @@ public import TauCeti.Algebra.Module.FreeClassIndex
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.RingTheory.IntegralOrder.Basic
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class indices of orders
 
 The class index of an order is the supremum of the least free indices of its full stable
-lattices. The module invariant `Module.freeClassIndex` is defined independently in
-`TauCeti.Algebra.Module.FreeClassIndex`. Thus the class-index definition does not assume the
+lattices. The module invariant {name}`Module.freeClassIndex` is defined independently in
+{module}`TauCeti.Algebra.Module.FreeClassIndex`. Thus the class-index definition does not assume the
 finiteness theorem for class indices.
 
 Every full stable lattice admits an embedding of the standard free module of positive finite
 index. All indices are indices of additive groups.
 
-The class index is submultiplicative in the rank, `Subalgebra.classIndex_add_le_mul`: a full
-stable lattice in `D^(a + b)` is an extension of its projection to `D^b` by its intersection with
-`D^a`. Hence the class index in rank `e` is at most the `e`-th power of the rank-one class index,
-`Subalgebra.classIndex_le_classIndex_one_pow`, which reduces bounds on class indices to rank one.
+The class index is submultiplicative in the rank, {forward}`Subalgebra.classIndex_add_le_mul`: a
+full stable lattice in $`D^{a + b}` is an extension of its projection to $`D^b` by its intersection
+with $`D^a`. Hence the class index in rank $`e` is at most the $`e`-th power of the rank-one class
+index, {forward}`Subalgebra.classIndex_le_classIndex_one_pow`, which reduces bounds on class indices
+to rank one.
 
 ## References
 
-D. Masser and G. Wüstholz, *Factorization estimates for abelian varieties*, §2, and the end of §3
+D. Masser and G. Wüstholz, _Factorization estimates for abelian varieties_, §2, and the end of §3
 for the reduction to rank one.
 -/
 
@@ -93,8 +97,8 @@ theorem classIndex_zero : O.classIndex 0 = 1 := by
     exact (Module.one_le_freeClassIndex (R := O) (e := 0) (M := M)).trans
       (le_iSup_of_le M (le_iSup_of_le hM le_rfl))
 
-/-- The class index is submultiplicative in the rank: a full stable lattice in `D^(a + b)` is an
-extension of its projection to the last `b` coordinates by its intersection with `D^a`. -/
+/-- The class index is submultiplicative in the rank: a full stable lattice in $`D^{a + b}` is an
+extension of its projection to the last {lean}`b` coordinates by its intersection with $`D^a`. -/
 theorem classIndex_add_le_mul (a b : ℕ) :
     O.classIndex (a + b) ≤ O.classIndex a * O.classIndex b := by
   refine (classIndex_le_iff O (a + b)).2 fun M _ => ?_
@@ -139,7 +143,8 @@ theorem classIndex_add_le_mul (a b : ℕ) :
     _ ≤ O.classIndex a * O.classIndex b := by
         gcongr <;> exact freeClassIndex_le_classIndex O _ _
 
-/-- The class index in rank `e` is at most the `e`-th power of the class index in rank one. -/
+/-- The class index in rank {lean}`e` is at most the {lean}`e`-th power of the class index in rank
+one. -/
 theorem classIndex_le_classIndex_one_pow (e : ℕ) : O.classIndex e ≤ O.classIndex 1 ^ e := by
   induction e with
   | zero => simp
@@ -195,7 +200,7 @@ open scoped Pointwise
 variable {D : Type*} [Ring D] [Algebra ℚ D]
   {O : Subalgebra ℤ D} {e : ℕ}
 
-/-- Every full stable lattice contains an injective image of `O^e` of positive finite additive
+/-- Every full stable lattice contains an injective image of $`O^e` of positive finite additive
 index. -/
 theorem IsOrder.exists_injective_index_ne_zero (hO : IsOrder ℚ O)
     (M : Submodule O (Fin e → D)) [(M.restrictScalars ℤ).IsFullLattice ℚ] :

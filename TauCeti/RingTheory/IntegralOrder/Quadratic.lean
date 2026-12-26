@@ -9,6 +9,9 @@ public import Mathlib.Algebra.QuadraticAlgebra.Integral
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of rank two
@@ -16,31 +19,35 @@ import TauCeti.RingTheory.Ideal.Operations
 Two facts about orders in quadratic algebras, used for orders cut out of a quadratic algebra by
 an embedding into a larger algebra.
 
-*Conjugation.* Let `R` be integrally closed in `K`. If an element `x` of an `R`-subalgebra `Λ` of
-the quadratic algebra `QuadraticAlgebra K a b` is integral over `R`, then its trace lies in `R` and
-its conjugate `star x = trace x - x` lies in `Λ`. Hence every order of a quadratic algebra is
-stable under conjugation.
+_Conjugation._ Let $`R` be integrally closed in $`K`. If an element $`x` of an $`R`-subalgebra
+$`\Lambda` of the quadratic algebra {forward_lean}`QuadraticAlgebra K a b` is integral over $`R`,
+then its trace lies in $`R` and its conjugate
+$`\operatorname{star}(x) = \operatorname{trace}(x) - x` lies in $`\Lambda`. Hence every order of a
+quadratic algebra is stable under conjugation.
 
-*Conductors.* Let `𝒪` be an `R`-submodule of an `R`-algebra `A`, free with a basis `1, θ`. Every
-`R`-submodule `M` with `R · 1 ≤ M ≤ 𝒪`, in particular every subalgebra of `𝒪`, has the form
-`M = R · 1 + 𝔣 𝒪` for exactly one ideal `𝔣` of `R`: the conductor `𝔣 = {r ∈ R | r 𝒪 ⊆ M}`, the
-colon ideal `(M : 𝒪)`. For `R = ℤ` and `𝒪` the ring of integers of a quadratic field this is the
-classical description `ℤ + f 𝒪` of its orders, with `𝔣 = (f)`.
+_Conductors._ Let $`\mathcal{O}` be an $`R`-submodule of an $`R`-algebra $`A`, free with a basis
+$`1, \theta`. Every $`R`-submodule $`M` with $`R \cdot 1 \le M \le \mathcal{O}`, in particular every
+subalgebra of $`\mathcal{O}`, has the form $`M = R \cdot 1 + \mathfrak{f} \mathcal{O}` for exactly
+one ideal $`\mathfrak{f}` of $`R`: the conductor
+$`\mathfrak{f} = \{r \in R \mid r \mathcal{O} \subseteq M\}`, the colon ideal $`(M : \mathcal{O})`.
+For $`R = \mathbb{Z}` and $`\mathcal{O}` the ring of integers of a quadratic field this is the
+classical description $`\mathbb{Z} + f \mathcal{O}` of its orders, with $`\mathfrak{f} = (f)`.
 
 ## Main results
 
-* `TauCeti.QuadraticAlgebra.star_mem_of_isIntegral`: an integral element of a subalgebra of a
-  quadratic algebra has its conjugate in the subalgebra.
-* `Submodule.eq_repr_smul_one_add`: an element of `𝒪` is `c₀ + c₁ θ` in coordinates for a basis
-  `1, θ` of `𝒪`.
-* `Submodule.eq_one_sup_colon_smul`: an `R`-submodule between `R · 1` and `𝒪` is
-  `R · 1 + (M : 𝒪) 𝒪`.
-* `Submodule.colon_eq_of_eq_one_sup_smul`: the ideal in such a description is the conductor.
-* `Submodule.existsUnique_eq_one_sup_smul`: existence and uniqueness of the conductor.
+* {forward}`TauCeti.QuadraticAlgebra.star_mem_of_isIntegral`: an integral element of a subalgebra of
+  a quadratic algebra has its conjugate in the subalgebra.
+* {forward}`Submodule.eq_repr_smul_one_add`: an element of $`\mathcal{O}` is $`c_0 + c_1 \theta` in
+  coordinates for a basis $`1, \theta` of $`\mathcal{O}`.
+* {forward}`Submodule.eq_one_sup_colon_smul`: an $`R`-submodule between $`R \cdot 1` and
+  $`\mathcal{O}` is $`R \cdot 1 + (M : \mathcal{O}) \mathcal{O}`.
+* {forward}`Submodule.colon_eq_of_eq_one_sup_smul`: the ideal in such a description is the
+  conductor.
+* {forward}`Submodule.existsUnique_eq_one_sup_smul`: existence and uniqueness of the conductor.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Lemma 7.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, Lemma 7.2.
 -/
 
 public section
@@ -50,9 +57,11 @@ namespace TauCeti.QuadraticAlgebra
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] [IsIntegrallyClosedIn R K]
   {a b : K}
 
-/-- **Quadratic orders are stable under conjugation.** Let `R` be integrally closed in `K`. If `x`
-lies in an `R`-subalgebra `Λ` of `QuadraticAlgebra K a b` and is integral over `R`, then so does
-its conjugate `star x = trace x - x`, as the trace of `x` lies in `R`. -/
+/-- *Quadratic orders are stable under conjugation.* Let {lean}`R` be integrally closed in
+{lean}`K`. If {lean}`x` lies in an {lean}`R`-subalgebra {lean}`Λ` of {lean}`QuadraticAlgebra K a b`
+and is integral over {lean}`R`, then so does its conjugate
+$`\operatorname{star}(x) = \operatorname{trace}(x) - x`, as the trace of {lean}`x` lies in
+{lean}`R`. -/
 theorem star_mem_of_isIntegral {Λ : Subalgebra R (QuadraticAlgebra K a b)}
     {x : QuadraticAlgebra K a b} (hint : IsIntegral R x) (hx : x ∈ Λ) : star x ∈ Λ := by
   obtain ⟨t, ht⟩ := _root_.QuadraticAlgebra.trace_mem_range_of_isIntegral hint
@@ -65,16 +74,19 @@ namespace Submodule
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {M 𝒪 : Submodule R A}
 
-/-- An element of `𝒪` is `c₀ + c₁ θ` in coordinates for a basis `1, θ` of `𝒪`. -/
+/-- An element of {lean}`𝒪` is $`c_0 + c_1 \theta` in coordinates for a basis $`1, \theta` of
+{lean}`𝒪`. -/
 theorem eq_repr_smul_one_add (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0 : A) = 1) {n : A}
     (hn : n ∈ 𝒪) : n = b.repr ⟨n, hn⟩ 0 • (1 : A) + b.repr ⟨n, hn⟩ 1 • (b 1 : A) := by
   have h := congrArg Subtype.val (b.sum_repr ⟨n, hn⟩)
   rw [Fin.sum_univ_two] at h
   simpa [hb] using h.symm
 
-/-- **Every intermediate module of a rank-two order is `R + 𝔣 𝒪`.** Let `𝒪` be an `R`-submodule
-of `A` with a basis whose first vector is `1`. An `R`-submodule `M` with `R · 1 ≤ M ≤ 𝒪` is
-`R · 1 + 𝔣 𝒪` for its conductor `𝔣 = (M : 𝒪) = {r ∈ R | r 𝒪 ⊆ M}`. -/
+/-- *Every intermediate module of a rank-two order is $`R + \mathfrak{f} \mathcal{O}`.* Let
+{lean}`𝒪` be an {lean}`R`-submodule of {lean}`A` with a basis whose first vector is $`1`. An
+{lean}`R`-submodule {lean}`M` with $`R \cdot 1 \le M \le \mathcal{O}` is
+$`R \cdot 1 + \mathfrak{f} \mathcal{O}` for its conductor
+$`\mathfrak{f} = (M : \mathcal{O}) = \{r \in R \mid r \mathcal{O} \subseteq M\}`. -/
 theorem eq_one_sup_colon_smul (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0 : A) = 1)
     (h1 : 1 ≤ M) (hM : M ≤ 𝒪) : M = 1 ⊔ M.colon (𝒪 : Set A) • 𝒪 := by
   have hone (r : R) : r • (1 : A) ∈ (1 : Submodule R A) := smul_mem _ r (one_le.1 le_rfl)
@@ -93,9 +105,9 @@ theorem eq_one_sup_colon_smul (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0 : A) 
   rw [hm']
   exact add_mem (mem_sup_left (hone c₀)) (mem_sup_right (smul_mem_smul hcolon (b 1).property))
 
-/-- **The conductor is determined by the order.** Let `𝒪` be an `R`-submodule of `A` with a basis
-whose first vector is `1`. If `M = R · 1 + 𝔣 𝒪` for an ideal `𝔣` of `R`, then `𝔣` is the conductor
-`(M : 𝒪)`. -/
+/-- *The conductor is determined by the order.* Let {lean}`𝒪` be an {lean}`R`-submodule of {lean}`A`
+with a basis whose first vector is $`1`. If $`M = R \cdot 1 + \mathfrak{f} \mathcal{O}` for an ideal
+{lean}`𝔣` of {lean}`R`, then {lean}`𝔣` is the conductor $`(M : \mathcal{O})`. -/
 theorem colon_eq_of_eq_one_sup_smul (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0 : A) = 1)
     {𝔣 : Ideal R} (h : M = 1 ⊔ 𝔣 • 𝒪) : M.colon (𝒪 : Set A) = 𝔣 := by
   refine le_antisymm (fun r hr => ?_) fun r hr => mem_colon.2 fun n hn => ?_
@@ -113,9 +125,10 @@ theorem colon_eq_of_eq_one_sup_smul (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0
   · rw [h]
     exact mem_sup_right (smul_mem_smul hr hn)
 
-/-- **Existence and uniqueness of the conductor.** Let `𝒪` be an `R`-submodule of `A` with a basis
-whose first vector is `1`. An `R`-submodule `M` with `R · 1 ≤ M ≤ 𝒪` is `R · 1 + 𝔣 𝒪` for exactly
-one ideal `𝔣` of `R`. -/
+/-- *Existence and uniqueness of the conductor.* Let {lean}`𝒪` be an {lean}`R`-submodule of
+{lean}`A` with a basis whose first vector is $`1`. An {lean}`R`-submodule {lean}`M` with
+$`R \cdot 1 \le M \le \mathcal{O}` is $`R \cdot 1 + \mathfrak{f} \mathcal{O}` for exactly one ideal
+$`\mathfrak{f}` of {lean}`R`. -/
 theorem existsUnique_eq_one_sup_smul (b : Module.Basis (Fin 2) R 𝒪) (hb : (b 0 : A) = 1)
     (h1 : 1 ≤ M) (hM : M ≤ 𝒪) : ∃! 𝔣 : Ideal R, M = 1 ⊔ 𝔣 • 𝒪 :=
   ⟨_, eq_one_sup_colon_smul b hb h1 hM, fun _ h => (colon_eq_of_eq_one_sup_smul b hb h).symm⟩

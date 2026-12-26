@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal ideals as kernels of maps into an algebraically closed field
 
-Every maximal ideal of a commutative algebra over a field `k` with residue field integral over `k`
-is the kernel of a `k`-algebra homomorphism into any algebraically closed extension of `k`
-(`Ideal.IsMaximal.exists_algHom_ker_eq`). Applied to a maximal ideal containing a nonunit
-`x - y`, it gives a homomorphism taking equal values at `x` and `y`
-(`TauCeti.exists_algHom_apply_eq_of_sub_mem_nonunits`).
+Every maximal ideal of a commutative algebra over a field $`k` with residue field integral over $`k`
+is the kernel of a $`k`-algebra homomorphism into any algebraically closed extension of $`k`
+({forward}`Ideal.IsMaximal.exists_algHom_ker_eq`). Applied to a maximal ideal containing a nonunit
+$`x - y`, it gives a homomorphism taking equal values at $`x` and $`y`
+({forward}`TauCeti.exists_algHom_apply_eq_of_sub_mem_nonunits`).
 
 ## References
 
@@ -24,8 +27,9 @@ is the kernel of a `k`-algebra homomorphism into any algebraically closed extens
 
 public section
 
-/-- A maximal ideal `m` of a commutative algebra over a field `k`, with `A ⧸ m` integral over `k`,
-is the kernel of a `k`-algebra homomorphism into any algebraically closed extension `K` of `k`. -/
+/-- A maximal ideal {lean}`m` of a commutative algebra over a field {lean}`k`, with $`A / m`
+integral over {lean}`k`, is the kernel of a {lean}`k`-algebra homomorphism into any algebraically
+closed extension {lean}`K` of {lean}`k`. -/
 theorem Ideal.IsMaximal.exists_algHom_ker_eq (k K : Type*) {A : Type*} [Field k] [Field K]
     [IsAlgClosed K] [Algebra k K] [CommRing A] [Algebra k A] {m : Ideal A}
     [Algebra.IsIntegral k (A ⧸ m)] (hm : m.IsMaximal) :
@@ -37,9 +41,10 @@ theorem Ideal.IsMaximal.exists_algHom_ker_eq (k K : Type*) {A : Type*} [Field k]
 
 namespace TauCeti
 
-/-- In a commutative algebra `A` over a field `k` whose residue fields at maximal ideals are
-integral over `k`, if `x - y` is a nonunit then some `k`-algebra homomorphism into an
-algebraically closed extension `K` of `k` takes the same value at `x` and at `y`. -/
+/-- In a commutative algebra {lean}`A` over a field {lean}`k` whose residue fields at maximal ideals
+are integral over {lean}`k`, if $`x - y` is a nonunit then some {lean}`k`-algebra homomorphism into
+an algebraically closed extension {lean}`K` of {lean}`k` takes the same value at {lean}`x` and at
+{lean}`y`. -/
 theorem exists_algHom_apply_eq_of_sub_mem_nonunits {k : Type*} (K : Type*) {A : Type*} [Field k]
     [Field K] [IsAlgClosed K] [Algebra k K] [CommRing A] [Algebra k A]
     (hA : ∀ m : Ideal A, m.IsMaximal → Algebra.IsIntegral k (A ⧸ m)) {x y : A}

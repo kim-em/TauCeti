@@ -9,19 +9,25 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Completion
 public import Mathlib.Topology.Homeomorph.Defs
 
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of completed tensor rings
 
 The completed tensor product of Huber rings along adic structure maps is associative.
-`TauCeti.Huber.CompletedTensor.assoc` is the ring equivalence preserving the three
-coprojections, and `isHomeomorph_assoc` gives its topological compatibility. The input rings
-need not be complete. The construction applies the continuous universal property of
-`CompletedTensor.lift` twice in each direction; uniqueness identifies the composites.
+{forward}`TauCeti.Huber.CompletedTensor.assoc` is the ring equivalence preserving the three
+coprojections, and
+{forward (full := TauCeti.Huber.CompletedTensor.isHomeomorph_assoc)}`isHomeomorph_assoc` gives its
+topological compatibility. The input rings need not be complete. The construction applies the
+continuous universal property of
+{name (full := TauCeti.Huber.CompletedTensor.lift)}`CompletedTensor.lift` twice in each direction;
+uniqueness identifies the composites.
 
 ## References
 
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
   property, whose iterated application gives the associator).
 -/
 
@@ -190,7 +196,8 @@ theorem isHomeomorph_assoc : IsHomeomorph (assoc A B C D) :=
       algebraMap A (CompletedTensor A (CompletedTensor A B C) D) a := by
   rw [RingEquiv.symm_apply_eq, assoc_algebraMap]
 
-/-- On pure tensors the associator sends `(b ⊗ c) ⊗ d` to `b ⊗ (c ⊗ d)`. -/
+/-- On pure tensors the associator sends $`(b \otimes c) \otimes d` to $`b \otimes (c \otimes d)`.
+-/
 theorem assoc_tmul (b : B) (c : C) (d : D) :
     assoc A B C D
       (toCompletion A (CompletedTensor A B C) D
@@ -199,7 +206,7 @@ theorem assoc_tmul (b : B) (c : C) (d : D) :
         (b ⊗ₜ[A] toCompletion A C D (c ⊗ₜ[A] d)) := by
   simp [mul_assoc]
 
-/-- On pure tensors the inverse sends `b ⊗ (c ⊗ d)` to `(b ⊗ c) ⊗ d`. -/
+/-- On pure tensors the inverse sends $`b \otimes (c \otimes d)` to $`(b \otimes c) \otimes d`. -/
 theorem assoc_symm_tmul (b : B) (c : C) (d : D) :
     (assoc A B C D).symm
       (toCompletion A B (CompletedTensor A C D)

@@ -8,27 +8,31 @@ module
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.RingTheory.Idempotents.Quotient.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of principal ideals of idempotents
 
-For an idempotent `e` in a semiring `R`, right multiplication by `e` retracts the regular
-module onto its principal left ideal `Re`. Thus `Re` is projective. This is the projectivity
-input for constructing projective covers from primitive idempotents.
-If `R` is projective over a coefficient semiring `k` acting compatibly with multiplication
-(`IsScalarTower k R R`), the same retraction makes `Re` projective over those coefficients.
+For an idempotent $`e` in a semiring $`R`, right multiplication by $`e` retracts the regular module
+onto its principal left ideal $`\operatorname{Re}`. Thus $`\operatorname{Re}` is projective. This is
+the projectivity input for constructing projective covers from primitive idempotents. If $`R` is
+projective over a coefficient semiring $`k` acting compatibly with multiplication
+({name}`IsScalarTower` $`k`, $`R`, $`R`), the same retraction makes $`\operatorname{Re}` projective
+over those coefficients.
 
-For an idempotent `e` of an `R`-algebra `S` that is projective over a commutative semiring `R`, with
-`e S = R e`, the surjection `R → R e` splits, so some `c : R` acts as the identity on `e` and
-kills the annihilator of `e` (`IsIdempotentElem.exists_smul_eq_self_and_mul_eq_zero`).
+For an idempotent $`e` of an $`R`-algebra $`S` that is projective over a commutative semiring $`R`,
+with $`e S = R e`, the surjection $`R \to R e` splits, so some $`c : R` acts as the identity on $`e`
+and kills the annihilator of $`e` ({forward}`IsIdempotentElem.exists_smul_eq_self_and_mul_eq_zero`).
 
-For an idempotent `e` of a ring `R`, the left-module quotient `R ⧸ (e)` is projective, being
-isomorphic to the principal left ideal `R(1 - e)`
-(`Module.Projective.quotient_span_singleton_of_isIdempotentElem`).
+For an idempotent $`e` of a ring $`R`, the left-module quotient $`R / (e)` is projective, being
+isomorphic to the principal left ideal $`R(1 - e)`
+({forward}`Module.Projective.quotient_span_singleton_of_isIdempotentElem`).
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., §21.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., §21.
 -/
 
 public section
@@ -53,9 +57,9 @@ theorem projective_span_singleton (he : IsIdempotentElem e) :
     Module.Projective R (Ideal.span {e} : Ideal R) :=
   he.projective_span_singleton_restrictScalars (k := R)
 
-/-- Let `e` be an idempotent of an `R`-algebra `S` that is projective as an `R`-module, with
-`e S = R e`. Then the surjection `R → R e` splits: some `c : R` has `c e = e` and kills the
-annihilator of `e`. -/
+/-- Let {lean}`e` be an idempotent of an {lean}`R`-algebra {lean}`S` that is projective as an
+{lean}`R`-module, with $`e S = R e`. Then the surjection $`R \to R e` splits: some $`c : R` has
+$`c e = e` and kills the annihilator of {lean}`e`. -/
 theorem exists_smul_eq_self_and_mul_eq_zero {R S : Type*} [CommSemiring R] [Semiring S]
     [Algebra R S]
     [Module.Projective R S] {e : S} (he : IsIdempotentElem e)
@@ -80,8 +84,8 @@ theorem exists_smul_eq_self_and_mul_eq_zero {R S : Type*} [CommSemiring R] [Semi
 
 end IsIdempotentElem
 
-/-- For an idempotent `e` of a ring `R`, the left-module quotient `R ⧸ (e)` is projective: it is
-linearly isomorphic to the principal left ideal `R(1 - e)`. -/
+/-- For an idempotent {lean}`e` of a ring {lean}`R`, the left-module quotient $`R / (e)` is
+projective: it is linearly isomorphic to the principal left ideal $`R(1 - e)`. -/
 theorem Module.Projective.quotient_span_singleton_of_isIdempotentElem {R : Type*} [Ring R]
     {e : R} (he : IsIdempotentElem e) : Module.Projective R (R ⧸ Ideal.span {e}) :=
   have := he.one_sub.projective_span_singleton

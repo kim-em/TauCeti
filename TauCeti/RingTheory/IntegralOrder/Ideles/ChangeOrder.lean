@@ -7,46 +7,56 @@ module
 
 public import TauCeti.RingTheory.IntegralOrder.Ideles.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Congr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the reference order of the idele group
 
-Let `A` be a Dedekind domain with fraction field `F` and let `B` be an `F`-algebra. The finite
-idele group `J_f(Λ)` of `TauCeti.OrderIdeles.FiniteIdeles` is the restricted product of the unit
-groups `B_vˣ = (𝒪_v ⊗[A] B)ˣ` with respect to the unit groups `Λ_vˣ` of the completions of an
-`A`-order `Λ` in `B`. This file shows that, up to a canonical isomorphism, this group depends
-only on `B`: two orders `Λ` and `Γ` have the same completions at all but finitely many places
-(`eventually_baseChange_eq`), so changing the reference order changes only finitely many of the
-compact open factors `Λ_vˣ`, and the identity in every coordinate is an isomorphism
-`J_f(Λ) ≃* J_f(Γ)` (`TauCeti.OrderIdeles.changeOrder`). It carries principal ideles to principal
-ideles.
+Let $`A` be a Dedekind domain with fraction field $`F` and let $`B` be an $`F`-algebra. The finite
+idele group $`J_f(\Lambda)` of {name}`TauCeti.OrderIdeles.FiniteIdeles` is the restricted product of
+the unit groups $`B_v^x = (\mathcal{O}_v \otimes_{A} B)^x` with respect to the unit groups
+$`\Lambda_v^x` of the completions of an $`A`-order $`\Lambda` in $`B`. This file shows that, up to a
+canonical isomorphism, this group depends only on $`B`: two orders $`\Lambda` and $`\Gamma` have the
+same completions at all but finitely many places
+({forward (full := TauCeti.OrderIdeles.eventually_baseChange_eq)}`eventually_baseChange_eq`), so
+changing the reference order changes only finitely many of the compact open factors $`\Lambda_v^x`,
+and the identity in every coordinate is an isomorphism $`J_f(\Lambda) \simeq_{*} J_f(\Gamma)`
+({forward}`TauCeti.OrderIdeles.changeOrder`). It carries principal ideles to principal ideles.
 
-Inside the common group `J_f(B)` the unit subgroups `U_f(Λ)` of all orders can be compared: the
-image of `U_f(Λ)` in `J_f(Γ)` consists of the ideles with every component in `Λ_vˣ`, so it lies in
-`U_f(Γ)` when `Λ ≤ Γ`; correspondingly `I(α) ⊆ I_Γ(α)`. Over a number field `K` the same holds for
-the full idele groups `J(Λ)`, whose archimedean factors do not involve the order.
+Inside the common group $`J_f(B)` the unit subgroups $`U_f(\Lambda)` of all orders can be compared:
+the image of $`U_f(\Lambda)` in $`J_f(\Gamma)` consists of the ideles with every component in
+$`\Lambda_v^x`, so it lies in $`U_f(\Gamma)` when $`\Lambda \le \Gamma`; correspondingly
+$`I(\alpha) \subseteq I_{\Gamma}(\alpha)`. Over a number field $`K` the same holds for the full
+idele groups $`J(\Lambda)`, whose archimedean factors do not involve the order.
 
 ## Main definitions
 
-* `TauCeti.OrderIdeles.changeOrder`: the isomorphism `J_f(Λ) ≃* J_f(Γ)` for two orders.
-* `TauCeti.OrderIdeles.Ideles.changeOrder`: the isomorphism `J(Λ) ≃* J(Γ)` over a number field.
+* {forward}`TauCeti.OrderIdeles.changeOrder`: the isomorphism $`J_f(\Lambda) \simeq_{*} J_f(\Gamma)`
+  for two orders.
+* {forward}`TauCeti.OrderIdeles.Ideles.changeOrder`: the isomorphism
+  $`J(\Lambda) \simeq_{*} J(\Gamma)` over a number field.
 
 ## Main results
 
-* `TauCeti.OrderIdeles.eventually_baseChange_eq`: two orders have the same completion at all but
-  finitely many places.
-* `TauCeti.OrderIdeles.changeOrder_principal`: changing the order preserves principal ideles.
-* `TauCeti.OrderIdeles.unitIdeles_eq_integralSubgroup`: `U_f(Λ)` is the everywhere-integral
-  subgroup of the restricted product `J_f(Λ)`.
-* `TauCeti.OrderIdeles.map_unitIdeles_changeOrder`,
-  `TauCeti.OrderIdeles.mem_map_unitIdeles_changeOrder`: the image of `U_f(Λ)` in `J_f(Γ)` is the
-  subgroup of ideles with every component a unit of `Λ_v`.
-* `TauCeti.OrderIdeles.map_unitIdeles_changeOrder_le`: for orders `Λ ≤ Γ`, `U_f(Λ) ≤ U_f(Γ)`.
-* `TauCeti.OrderIdeles.lattice_le_lattice_changeOrder`: for orders `Λ ≤ Γ`, `I(α) ⊆ I_Γ(α)`.
+* {forward}`TauCeti.OrderIdeles.eventually_baseChange_eq`: two orders have the same completion at
+  all but finitely many places.
+* {forward}`TauCeti.OrderIdeles.changeOrder_principal`: changing the order preserves principal
+  ideles.
+* {forward}`TauCeti.OrderIdeles.unitIdeles_eq_integralSubgroup`: $`U_f(\Lambda)` is the
+  everywhere-integral subgroup of the restricted product $`J_f(\Lambda)`.
+* {forward}`TauCeti.OrderIdeles.map_unitIdeles_changeOrder`,
+  {forward}`TauCeti.OrderIdeles.mem_map_unitIdeles_changeOrder`: the image of $`U_f(\Lambda)` in
+  $`J_f(\Gamma)` is the subgroup of ideles with every component a unit of $`\Lambda_v`.
+* {forward}`TauCeti.OrderIdeles.map_unitIdeles_changeOrder_le`: for orders $`\Lambda \le \Gamma`,
+  $`U_f(\Lambda) \le U_f(\Gamma)`.
+* {forward}`TauCeti.OrderIdeles.lattice_le_lattice_changeOrder`: for orders $`\Lambda \le \Gamma`,
+  $`I(\alpha) \subseteq I_{\Gamma}(\alpha)`.
 
 ## References
 
-* A. Fröhlich, *Locally free modules over arithmetic orders*, J. Reine Angew. Math. 274/275
+* A. Fröhlich, _Locally free modules over arithmetic orders_, J. Reine Angew. Math. 274/275
   (1975), 112–138, §2.
 -/
 
@@ -64,8 +74,8 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   {B : Type*} [Ring B] [Algebra A B] [Algebra F B] [IsScalarTower A F B]
   {Λ Γ Δ : Subalgebra A B}
 
-/-- **Orders agree almost everywhere.** Two `A`-orders in `B` have the same completion at all but
-finitely many height-one primes of `A`. -/
+/-- *Orders agree almost everywhere.* Two {lean}`A`-orders in {lean}`B` have the same completion at
+all but finitely many height-one primes of {lean}`A`. -/
 theorem eventually_baseChange_eq (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) :
     ∀ᶠ v : HeightOneSpectrum A in Filter.cofinite,
       Λ.baseChange (v.adicCompletionIntegers F) = Γ.baseChange (v.adicCompletionIntegers F) := by
@@ -79,17 +89,18 @@ theorem eventually_baseChange_eq (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) :
 
 omit [Algebra F B] [IsScalarTower A F B] in
 variable (F Λ) in
-/-- `U_f(Λ)` is the everywhere-integral subgroup of the restricted product `J_f(Λ)`. -/
+/-- $`U_f(\Lambda)` is the everywhere-integral subgroup of the restricted product $`J_f(\Lambda)`.
+-/
 theorem unitIdeles_eq_integralSubgroup :
     unitIdeles F Λ =
       integralSubgroup fun v : HeightOneSpectrum A ↦
         (Λ.baseChange (v.adicCompletionIntegers F)).toSubmonoid.units :=
   Subgroup.ext fun α ↦ mem_unitIdeles.trans (mem_integralSubgroup _ α).symm
 
-/-- **Changing the reference order.** For two `A`-orders `Λ` and `Γ` in `B`, the finite idele
-groups `J_f(Λ)` and `J_f(Γ)` are the same restricted product of the `(𝒪_v ⊗[A] B)ˣ`, since the
-completions of `Λ` and `Γ` differ at only finitely many places. This is the identity in every
-coordinate. -/
+/-- *Changing the reference order.* For two {lean}`A`-orders {lean}`Λ` and {lean}`Γ` in {lean}`B`,
+the finite idele groups $`J_f(\Lambda)` and $`J_f(\Gamma)` are the same restricted product of the
+$`(\mathcal{O}_v \otimes_{A} B)^x`, since the completions of {lean}`Λ` and {lean}`Γ` differ at only
+finitely many places. This is the identity in every coordinate. -/
 noncomputable def changeOrder (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) :
     FiniteIdeles F Λ ≃* FiniteIdeles F Γ :=
   restrictedProductCongr _ _ <| (eventually_baseChange_eq hΛ hΓ).mono fun _ hv ↦ by rw [hv]
@@ -113,14 +124,14 @@ theorem changeOrder_trans (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) (hΔ : IsOrd
     (changeOrder hΛ hΓ).trans (changeOrder hΓ hΔ) = changeOrder hΛ hΔ :=
   restrictedProductCongr_trans _ _ _ _ _
 
-/-- **Principal ideles do not depend on the order.** -/
+/-- *Principal ideles do not depend on the order.* -/
 @[simp]
 theorem changeOrder_principal (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) (b : Bˣ) :
     changeOrder hΛ hΓ (principal F Λ hΛ.span_eq_top b) = principal F Γ hΓ.span_eq_top b :=
   RestrictedProduct.ext _ _ fun v ↦ Units.ext (by simp)
 
-/-- **The unit ideles of one order inside the ideles of another.** The image of `U_f(Λ)` in
-`J_f(Γ)` is the subgroup of ideles whose every component is a unit of `Λ_v`. -/
+/-- *The unit ideles of one order inside the ideles of another.* The image of $`U_f(\Lambda)` in
+$`J_f(\Gamma)` is the subgroup of ideles whose every component is a unit of $`\Lambda_v`. -/
 theorem map_unitIdeles_changeOrder (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) :
     (unitIdeles F Λ).map (changeOrder hΛ hΓ : FiniteIdeles F Λ →* FiniteIdeles F Γ) =
       integralSubgroupOf _ fun v : HeightOneSpectrum A ↦
@@ -128,23 +139,24 @@ theorem map_unitIdeles_changeOrder (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) :
   rw [unitIdeles_eq_integralSubgroup]
   exact map_integralSubgroup_restrictedProductCongr _ _ _
 
-/-- An idele of `J_f(Γ)` comes from `U_f(Λ)` exactly when every component is a unit of `Λ_v`. -/
+/-- An idele of $`J_f(\Gamma)` comes from $`U_f(\Lambda)` exactly when every component is a unit of
+$`\Lambda_v`. -/
 theorem mem_map_unitIdeles_changeOrder (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ)
     {α : FiniteIdeles F Γ} :
     α ∈ (unitIdeles F Λ).map (changeOrder hΛ hΓ) ↔
       ∀ v, α v ∈ (Λ.baseChange (v.adicCompletionIntegers F)).toSubmonoid.units := by
   rw [map_unitIdeles_changeOrder, mem_integralSubgroupOf]
 
-/-- **Unit ideles grow with the order.** For orders `Λ ≤ Γ`, the image of `U_f(Λ)` in `J_f(Γ)` lies
-in `U_f(Γ)`. -/
+/-- *Unit ideles grow with the order.* For orders $`\Lambda \le \Gamma`, the image of
+$`U_f(\Lambda)` in $`J_f(\Gamma)` lies in $`U_f(\Gamma)`. -/
 theorem map_unitIdeles_changeOrder_le (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) (hle : Λ ≤ Γ) :
     (unitIdeles F Λ).map (changeOrder hΛ hΓ) ≤ unitIdeles F Γ := by
   rw [map_unitIdeles_changeOrder, unitIdeles_eq_integralSubgroup, ← integralSubgroupOf_self,
     integralSubgroupOf_le_integralSubgroupOf_iff]
   exact fun v ↦ Submonoid.units_mono fun _ hx ↦ Subalgebra.baseChange_mono _ hle hx
 
-/-- **Lattices grow with the order.** For orders `Λ ≤ Γ`, the lattice `I(α)` of a finite idele
-relative to `Λ` lies in its lattice relative to `Γ`. -/
+/-- *Lattices grow with the order.* For orders $`\Lambda \le \Gamma`, the lattice $`I(\alpha)` of a
+finite idele relative to {lean}`Λ` lies in its lattice relative to {lean}`Γ`. -/
 theorem lattice_le_lattice_changeOrder (hΛ : IsOrder F Λ) (hΓ : IsOrder F Γ) (hle : Λ ≤ Γ)
     (α : FiniteIdeles F Λ) : lattice F Λ α ≤ lattice F Γ (changeOrder hΛ hΓ α) := fun x hx ↦
   mem_lattice_iff.2 fun v ↦ by
@@ -161,9 +173,10 @@ open NumberField IntegralOrder
 variable {K : Type*} [Field K] [NumberField K] {B : Type*} [Ring B] [Algebra K B]
   [Algebra (𝓞 K) B] [IsScalarTower (𝓞 K) K B] {Λ Γ Δ : Subalgebra (𝓞 K) B}
 
-/-- **Changing the reference order of the full ideles.** For two `𝓞_K`-orders `Λ` and `Γ` in `B`,
-the idele groups `J(Λ)` and `J(Γ)` agree: the archimedean factors do not involve the order, and the
-finite parts are identified by `TauCeti.OrderIdeles.changeOrder`. -/
+/-- *Changing the reference order of the full ideles.* For two $`\mathcal{O}_K`-orders {lean}`Λ` and
+{lean}`Γ` in {lean}`B`, the idele groups $`J(\Lambda)` and $`J(\Gamma)` agree: the archimedean
+factors do not involve the order, and the finite parts are identified by
+{name}`TauCeti.OrderIdeles.changeOrder`. -/
 noncomputable def changeOrder (hΛ : IsOrder K Λ) (hΓ : IsOrder K Γ) : Ideles K Λ ≃* Ideles K Γ :=
   .prodCongr (.refl _) (OrderIdeles.changeOrder hΛ hΓ)
 
@@ -191,22 +204,22 @@ theorem changeOrder_trans (hΛ : IsOrder K Λ) (hΓ : IsOrder K Γ) (hΔ : IsOrd
     (changeOrder hΛ hΓ).trans (changeOrder hΓ hΔ) = changeOrder hΛ hΔ :=
   MulEquiv.ext fun α ↦ Prod.ext rfl <| by ext; simp
 
-/-- **Principal ideles do not depend on the order.** -/
+/-- *Principal ideles do not depend on the order.* -/
 @[simp]
 theorem changeOrder_principal (hΛ : IsOrder K Λ) (hΓ : IsOrder K Γ) (b : Bˣ) :
     changeOrder hΛ hΓ (principal K Λ hΛ.span_eq_top b) = principal K Γ hΓ.span_eq_top b :=
   Prod.ext (funext fun _ ↦ Units.ext (by simp)) (by simp)
 
-/-- **The unit ideles of one order inside the ideles of another.** The image of `U(Λ)` in `J(Γ)`
-consists of the ideles whose every finite component is a unit of `Λ_v`. -/
+/-- *The unit ideles of one order inside the ideles of another.* The image of $`U(\Lambda)` in
+$`J(\Gamma)` consists of the ideles whose every finite component is a unit of $`\Lambda_v`. -/
 theorem mem_map_unitIdeles_changeOrder (hΛ : IsOrder K Λ) (hΓ : IsOrder K Γ) {α : Ideles K Γ} :
     α ∈ (unitIdeles K Λ).map (changeOrder hΛ hΓ) ↔
       ∀ v, α.2 v ∈ (Λ.baseChange (v.adicCompletionIntegers K)).toSubmonoid.units := by
   rw [Subgroup.map_equiv_eq_comap_symm, Subgroup.mem_comap, mem_unitIdeles]
   simp
 
-/-- **Unit ideles grow with the order.** For orders `Λ ≤ Γ`, the image of `U(Λ)` in `J(Γ)` lies in
-`U(Γ)`. -/
+/-- *Unit ideles grow with the order.* For orders $`\Lambda \le \Gamma`, the image of $`U(\Lambda)`
+in $`J(\Gamma)` lies in $`U(\Gamma)`. -/
 theorem map_unitIdeles_changeOrder_le (hΛ : IsOrder K Λ) (hΓ : IsOrder K Γ) (hle : Λ ≤ Γ) :
     (unitIdeles K Λ).map (MonoidHom.ofClass (changeOrder hΛ hΓ)) ≤ unitIdeles K Γ := fun _ hα ↦
   mem_unitIdeles.2 <| OrderIdeles.map_unitIdeles_changeOrder_le hΛ hΓ hle <|

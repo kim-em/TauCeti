@@ -8,19 +8,23 @@ module
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.Algebra.DirectSum.Internal
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading a corner at a homogeneous idempotent
 
-The corner `eAe` of a degree-zero idempotent in a graded algebra inherits the ambient grading.
+The corner $`eAe` of a degree-zero idempotent in a graded algebra inherits the ambient grading.
 Its homogeneous components are the ambient components of its elements. Centrality is needed
 only to make compression an algebra map; in that case compression is a graded surjection.
 
 This construction lets homogeneous central idempotents split a graded algebra into graded
 blocks, while keeping each block's unit equal to its defining idempotent.
 
-A graded algebra map `f : A → B` read in the corner of `B` at `1` (`GradedAlgHom.toCornerOne`)
-preserves degrees; induction along it is extension of scalars along `f`.
+A graded algebra map $`f : A \to B` read in the corner of $`B` at $`1`
+({forward}`GradedAlgHom.toCornerOne`) preserves degrees; induction along it is extension of scalars
+along $`f`.
 -/
 
 public section
@@ -32,7 +36,8 @@ namespace IsIdempotentElem
 variable {R A ι : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   {e : A} (he : IsIdempotentElem e)
 
-/-- The degree-`i` piece of the corner is its intersection with the ambient degree-`i` piece. -/
+/-- The degree-{lean}`i` piece of the corner is its intersection with the ambient degree-{lean}`i`
+piece. -/
 def grading (𝒜 : ι → Submodule R A) (i : ι) : Submodule R he.Corner where
   carrier := {x | x.val ∈ 𝒜 i}
   zero_mem' := (𝒜 i).zero_mem
@@ -166,8 +171,9 @@ variable {R A B ι : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra 
   [Algebra R B] [DecidableEq ι] [AddMonoid ι] {𝒜 : ι → Submodule R A} {ℬ : ι → Submodule R B}
   [GradedAlgebra 𝒜] [GradedAlgebra ℬ] (f : 𝒜 →ₐᵍ[R] ℬ)
 
-/-- A graded algebra map `f : A → B`, read in the corner of `B` at the idempotent `1`. Induction
-along it, in the sense of maps into corner rings, is extension of scalars along `f`. -/
+/-- A graded algebra map $`f : A \to B`, read in the corner of {lean}`B` at the idempotent $`1`.
+Induction along it, in the sense of maps into corner rings, is extension of scalars along {lean}`f`.
+-/
 def toCornerOne : A →ₐ[R] (IsIdempotentElem.one : IsIdempotentElem (1 : B)).Corner :=
   (IsIdempotentElem.one.compressAlgHom R (Set.mem_center_iff.mp Set.one_mem_center)).comp
     f.toAlgHom
@@ -177,7 +183,7 @@ theorem val_toCornerOne_apply (a : A) : (f.toCornerOne a).val = f a := by
   rw [toCornerOne, AlgHom.comp_apply, IsIdempotentElem.val_compressAlgHom, one_mul,
     GradedAlgHom.coe_toAlgHom]
 
-/-- `GradedAlgHom.toCornerOne` preserves degrees. -/
+/-- {name}`GradedAlgHom.toCornerOne` preserves degrees. -/
 theorem toCornerOne_mem_grading ⦃i : ι⦄ ⦃a : A⦄ (ha : a ∈ 𝒜 i) :
     f.toCornerOne a ∈ IsIdempotentElem.one.grading ℬ i := by
   rw [IsIdempotentElem.mem_grading_iff, val_toCornerOne_apply]

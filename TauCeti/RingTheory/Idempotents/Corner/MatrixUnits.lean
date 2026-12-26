@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Data.Matrix.Lift
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix algebras over a corner
 
-A semiring `R` with a complete system of `n × n` matrix units `Eᵢⱼ` (`TauCeti.IsMatrixUnits`) is a
-matrix algebra over each of its diagonal corners: for every index `b`, the map
-`x ↦ (E_{bi} x E_{jb})ᵢⱼ` is an isomorphism of `R` with `Mₙ(E_{bb} R E_{bb})`, with inverse
-`(cᵢⱼ) ↦ ∑ E_{ib} cᵢⱼ E_{bj}`. Consequently, in an algebra `R` over a commutative semiring `A`, the
-map `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ` is an isomorphism `Mₙ(A) ≃ R` exactly when the diagonal corner has rank
-one, in the sense that `a ↦ a E_{bb}` is a bijection of `A` onto `E_{bb} R E_{bb}`: every element
-of the corner is a scalar multiple of `E_{bb}`, and distinct scalars give distinct multiples of
-`E_{bb}`.
+A semiring $`R` with a complete system of $`n \times n` matrix units $`E_{ij}`
+({name}`TauCeti.IsMatrixUnits`) is a matrix algebra over each of its diagonal corners: for every
+index $`b`, the map $`x \mapsto (E_{bi} x E_{jb})_{ij}` is an isomorphism of $`R` with
+$`M_n(E_{bb} R E_{bb})`, with inverse $`(c_{ij}) \mapsto \sum E_{ib} c_{ij} E_{bj}`. Consequently,
+in an algebra $`R` over a commutative semiring $`A`, the map $`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`
+is an isomorphism $`M_n(A) \simeq R` exactly when the diagonal corner has rank one, in the sense
+that $`a \mapsto a E_{bb}` is a bijection of $`A` onto $`E_{bb} R E_{bb}`: every element of the
+corner is a scalar multiple of $`E_{bb}`, and distinct scalars give distinct multiples of $`E_{bb}`.
 
 This is how an algebra is recognised as a matrix algebra over its coefficient ring once it is
 known to contain matrix units with rank-one diagonal corners. For a Cayley–Hamilton algebra over a
@@ -28,20 +31,20 @@ determinant has degree one on them.
 
 ## Main definitions
 
-* `TauCeti.IsMatrixUnits.algEquivMatrixCorner`: the isomorphism `R ≃ₐ[A] Mₙ(E_{bb} R E_{bb})`,
-  `x ↦ (E_{bi} x E_{jb})ᵢⱼ`.
+* {forward}`TauCeti.IsMatrixUnits.algEquivMatrixCorner`: the isomorphism
+  $`R \simeq_{A} M_n(E_{bb} R E_{bb})` of $`A`-algebras, $`x \mapsto (E_{bi} x E_{jb})_{ij}`.
 
 ## Main results
 
-* `TauCeti.IsMatrixUnits.completeOrthogonalIdempotents`: the diagonal matrix units `Eᵢᵢ` form a
-  complete family of orthogonal idempotents.
-* `TauCeti.IsMatrixUnits.liftAlgHom_bijective_iff`: **reconstruction from rank-one corners**,
-  `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ` is an isomorphism `Mₙ(A) ≃ R` if and only if `a ↦ a E_{bb}` is a bijection
-  of `A` onto the corner `E_{bb} R E_{bb}`.
+* {forward}`TauCeti.IsMatrixUnits.completeOrthogonalIdempotents`: the diagonal matrix units
+  $`E_{ii}` form a complete family of orthogonal idempotents.
+* {forward}`TauCeti.IsMatrixUnits.liftAlgHom_bijective_iff`: *reconstruction from rank-one corners*,
+  $`(a_{ij}) \mapsto \sum a_{ij} E_{ij}` is an isomorphism $`M_n(A) \simeq R` if and only if
+  $`a \mapsto a E_{bb}` is a bijection of $`A` onto the corner $`E_{bb} R E_{bb}`.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on Modules and Rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §17A, for rings containing a complete system of matrix units.
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, arXiv:0809.0415v2, proof of Theorem 2.22(i), p. 34.
@@ -62,13 +65,13 @@ section Semiring
 variable [Semiring R] {E : n → n → R} (hE : IsMatrixUnits E)
 include hE
 
-/-- The diagonal matrix units `Eᵢᵢ` form a complete family of orthogonal idempotents. -/
+/-- The diagonal matrix units $`E_{ii}` form a complete family of orthogonal idempotents. -/
 theorem completeOrthogonalIdempotents : CompleteOrthogonalIdempotents fun i ↦ E i i where
   idem := hE.isIdempotentElem
   ortho _ _ h := hE.mul_of_ne h _ _
   complete := hE.sum_eq_one
 
-/-- `E_{bi} x E_{jb}` lies in the corner of `E_{bb}`. -/
+/-- $`E_{bi} x E_{jb}` lies in the corner of $`E_{bb}`. -/
 theorem mul_mul_mem_corner (b i j : n) (x : R) :
     E b i * x * E j b ∈ Subsemigroup.corner (E b b) :=
   (Subsemigroup.mem_corner_iff (hE.isIdempotentElem b)).2
@@ -81,7 +84,7 @@ section Algebra
 variable {A : Type*} [CommSemiring A] [Semiring R] [Algebra A R] {E : n → n → R}
   (hE : IsMatrixUnits E)
 
-/-- The entry `E_{bi} x E_{jb}` of `x`, as an element of the corner of `E_{bb}`. -/
+/-- The entry $`E_{bi} x E_{jb}` of {lean}`x`, as an element of the corner of $`E_{bb}`. -/
 private def cornerEntry (b : n) (x : R) (i j : n) : (hE.isIdempotentElem b).Corner :=
   ⟨E b i * x * E j b, hE.mul_mul_mem_corner b i j x⟩
 
@@ -89,9 +92,10 @@ private theorem val_cornerEntry (b : n) (x : R) (i j : n) :
     (hE.cornerEntry b x i j).val = E b i * x * E j b := (rfl)
 
 variable (A) in
-/-- **A semiring with a complete system of matrix units is a matrix algebra over a diagonal
-corner**: for every index `b`, the map `x ↦ (E_{bi} x E_{jb})ᵢⱼ` is an isomorphism
-`R ≃ₐ[A] Mₙ(E_{bb} R E_{bb})`, with inverse `(cᵢⱼ) ↦ ∑ E_{ib} cᵢⱼ E_{bj}`. -/
+/-- *A semiring with a complete system of matrix units is a matrix algebra over a diagonal corner*:
+for every index {lean}`b`, the map $`x \mapsto (E_{bi} x E_{jb})_{ij}` is an isomorphism
+$`R \simeq_{A} M_n(E_{bb} R E_{bb})` of $`A`-algebras, with inverse
+$`(c_{ij}) \mapsto \sum E_{ib} c_{ij} E_{bj}`. -/
 noncomputable def algEquivMatrixCorner (b : n) :
     R ≃ₐ[A] Matrix n n (hE.isIdempotentElem b).Corner where
   toFun x := of (hE.cornerEntry b x)
@@ -135,8 +139,8 @@ theorem val_algEquivMatrixCorner_apply (b : n) (x : R) (i j : n) :
 theorem algEquivMatrixCorner_symm_apply (b : n) (c : Matrix n n (hE.isIdempotentElem b).Corner) :
     (hE.algEquivMatrixCorner A b).symm c = ∑ i, ∑ j, E i b * (c i j).val * E b j := (rfl)
 
-/-- The isomorphism with the matrix algebra over the corner of `E_{bb}` sends `Eᵢⱼ` to the matrix
-unit `Matrix.single i j 1`. -/
+/-- The isomorphism with the matrix algebra over the corner of $`E_{bb}` sends $`E_{ij}` to the
+matrix unit {lean}`Matrix.single i j 1`. -/
 @[simp]
 theorem algEquivMatrixCorner_apply_eq_single_one (b i j : n) :
     hE.algEquivMatrixCorner A b (E i j) = single i j 1 := by
@@ -144,8 +148,9 @@ theorem algEquivMatrixCorner_apply_eq_single_one (b i j : n) :
   rw [val_algEquivMatrixCorner_apply, hE.mul_mul_eq, single_apply]
   split_ifs <;> simp
 
-/-- Through the isomorphism `R ≃ₐ[A] Mₙ(E_{bb} R E_{bb})`, the map `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ` becomes
-the entrywise scalar map `(aᵢⱼ) ↦ (aᵢⱼ E_{bb})ᵢⱼ`. -/
+/-- Through the isomorphism $`R \simeq_{A} M_n(E_{bb} R E_{bb})` of $`A`-algebras, the map
+$`(a_{ij}) \mapsto \sum a_{ij} E_{ij}` becomes the entrywise scalar map
+$`(a_{ij}) \mapsto (a_{ij} E_{bb})_{ij}`. -/
 theorem algEquivMatrixCorner_liftAlgHom (b : n) (M : Matrix n n A) :
     hE.algEquivMatrixCorner A b (hE.liftAlgHom A M) = M.map (algebraMap A _) := by
   induction M using Matrix.induction_on' with
@@ -155,11 +160,12 @@ theorem algEquivMatrixCorner_liftAlgHom (b : n) (M : Matrix n n A) :
     rw [liftAlgHom_single, map_smul, algEquivMatrixCorner_apply_eq_single_one, map_single,
       smul_single, Algebra.algebraMap_eq_smul_one]
 
-/-- **Reconstruction from rank-one corners.** For a complete system of matrix units `E` in an
-`A`-algebra `R` and any index `b`, the map `Mₙ(A) → R`, `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ`, is bijective, hence
-an isomorphism of `A`-algebras, if and only if `a ↦ a E_{bb}` is a bijection of `A` onto the
-corner `E_{bb} R E_{bb}`: every element of the corner is a scalar multiple of `E_{bb}`, and
-distinct scalars give distinct multiples of `E_{bb}`. -/
+/-- *Reconstruction from rank-one corners.* For a complete system of matrix units {lean}`E` in an
+{lean}`A`-algebra {lean}`R` and any index {lean}`b`, the map $`M_n(A) \to R`,
+$`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`, is bijective, hence an isomorphism of {lean}`A`-algebras, if
+and only if $`a \mapsto a E_{bb}` is a bijection of {lean}`A` onto the corner $`E_{bb} R E_{bb}`:
+every element of the corner is a scalar multiple of $`E_{bb}`, and distinct scalars give distinct
+multiples of $`E_{bb}`. -/
 theorem liftAlgHom_bijective_iff (b : n) :
     Function.Bijective (hE.liftAlgHom A) ↔
       Function.Bijective (algebraMap A (hE.isIdempotentElem b).Corner) := by

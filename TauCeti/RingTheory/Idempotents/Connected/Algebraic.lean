@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Idempotents.Algebraic
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Reduced connected algebraic algebras are fields
 

@@ -20,81 +20,97 @@ public import Mathlib.RingTheory.TensorProduct.Pi
 import TauCeti.Algebra.Group.Action.MulDistribMulAction
 import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free actions of finite groups on rings
 
-Let a finite group `G` act on a commutative `R`-algebra `A` by `R`-algebra automorphisms, and
-suppose that `R` is the ring of invariants (`Algebra.IsInvariant R A G`), for instance
-`R = Aᴳ`. The action of `G` on `Spec A` is **free** when no `g ≠ 1` fixes a geometric point. The
-fixed locus of `g` is the closed subscheme cut out by the elements `g • a - a`, so freeness says
-that for every `g ≠ 1` these elements generate the unit ideal of `A`.
+Let a finite group $`G` act on a commutative $`R`-algebra $`A` by $`R`-algebra automorphisms, and
+suppose that $`R` is the ring of invariants (`Algebra.IsInvariant R A G`), for instance $`R = A^G`.
+The action of $`G` on $`\operatorname{Spec} A` is *free* when no $`g \ne 1` fixes a geometric point.
+The fixed locus of $`g` is the closed subscheme cut out by the elements $`g \cdot a - a`, so
+freeness says that for every $`g \ne 1` these elements generate the unit ideal of $`A`.
 
-This file proves the theorem of Chase, Harrison and Rosenberg that a free action makes `A` a
-Galois extension of `R` with group `G`: the map
+This file proves the theorem of Chase, Harrison and Rosenberg that a free action makes $`A` a
+Galois extension of $`R` with group $`G`: the map
 
-  `A ⊗[R] A → (G → A)`,  `a ⊗ b ↦ (a * g • b)_g`
+  $`A \otimes_{R} A \to (G \to A)`,  $`a \otimes b \mapsto (a \cdot g \cdot b)_g`
 
-(`TauCeti.MulSemiringAction.tensorToPi`) is an isomorphism, `A` is a finite `R`-module, and `A` is
-formally unramified over `R`. If moreover `R → A` is injective, as for `R = Aᴳ`, then `A` is a
-projective, faithfully flat and étale `R`-algebra. Geometrically, `Spec A → Spec Aᴳ` is then a
-finite étale surjection, and `Spec A ×_{Spec Aᴳ} Spec A` is the disjoint union of `|G|` copies of
-`Spec A`, the copy indexed by `g` mapping by the identity to the first factor and by the
-automorphism induced by `g` to the second. This is the input that makes the affine invariant
-quotient by a free action of a finite group a finite locally free quotient.
+({forward}`TauCeti.MulSemiringAction.tensorToPi`) is an isomorphism, $`A` is a finite $`R`-module,
+and $`A` is formally unramified over $`R`. If moreover $`R \to A` is injective, as for $`R = A^G`,
+then $`A` is a projective, faithfully flat and étale $`R`-algebra. Geometrically,
+$`\operatorname{Spec} A \to \operatorname{Spec} A^G` is then a finite étale surjection, and
+$`\operatorname{Spec} A \times_{\operatorname{Spec} A^G} \operatorname{Spec} A` is the disjoint
+union of $`|G|` copies of $`\operatorname{Spec} A`, the copy indexed by $`g` mapping by the identity
+to the first factor and by the automorphism induced by $`g` to the second. This is the input that
+makes the affine invariant quotient by a free action of a finite group a finite locally free
+quotient.
 
-Surjectivity of `tensorToPi` is equivalent to freeness, for any `R`
-(`TauCeti.MulSemiringAction.tensorToPi_surjective_iff`). Freeness gives, for each `g ≠ 1`, an
-element of `A ⊗[R] A` whose components at `1` and at `g` are `1` and `0`, and the product of
-these elements over all `g ≠ 1` maps to the indicator function of `1`. Writing that product as
-`∑ i, xᵢ ⊗ yᵢ`, so that `∑ i, xᵢ * g • yᵢ` is `1` for `g = 1` and `0` otherwise, every `b : A` is
-`b = ∑ i, (∑ g, g • (yᵢ * b)) * xᵢ`, where each `∑ g, g • (yᵢ * b)` is invariant and so comes from
-`R`. This identity shows that `A` is a finite `R`-module and that `tensorToPi` is injective. When
-`R → A` is injective the coefficients `∑ g, g • (yᵢ * b)` have unique, hence `R`-linear,
-preimages in `R`, so the identity is a finite dual basis of `A` over `R` and `A` is projective.
+Surjectivity of {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` is equivalent
+to freeness, for any $`R` ({forward}`TauCeti.MulSemiringAction.tensorToPi_surjective_iff`). Freeness
+gives, for each $`g \ne 1`, an element of $`A \otimes_{R} A` whose components at $`1` and at $`g`
+are $`1` and $`0`, and the product of these elements over all $`g \ne 1` maps to the indicator
+function of $`1`. Writing that product as $`\sum_i x_i \otimes y_i`, so that
+$`\sum_i x_i \, (g \cdot y_i)` is $`1` for $`g = 1` and $`0` otherwise, every $`b : A` is
+$`b = \sum_i \left(\sum_g g \cdot (y_i b)\right) x_i`, where each $`\sum_g g \cdot (y_i b)` is
+invariant and so comes from $`R`. This identity shows that $`A` is a finite $`R`-module and that
+{forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` is injective. When $`R \to A`
+is injective the coefficients $`\sum_g g \cdot (y_i b)` have unique, hence $`R`-linear, preimages in
+$`R`, so the identity is a finite dual basis of $`A` over $`R` and $`A` is projective.
 
-The map `tensorToPi` and its elementary identities also apply to monoid actions on commutative
-semirings. The freeness criterion, bijectivity, module finiteness and projectivity allow a
-commutative semiring as the base, while the algebra carrying the action is a commutative ring.
-The invariant tensor identity `mul_tmul_eq_tmul_mul` also allows a noncommutative semiring target.
+The map {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` and its elementary
+identities also apply to monoid actions on commutative semirings. The freeness criterion,
+bijectivity, module finiteness and projectivity allow a commutative semiring as the base, while the
+algebra carrying the action is a commutative ring. The invariant tensor identity
+{forward (full := TauCeti.MulSemiringAction.mul_tmul_eq_tmul_mul)}`mul_tmul_eq_tmul_mul` also allows
+a noncommutative semiring target.
 
 ## Main definitions
 
-* `TauCeti.MulSemiringAction.tensorToPi R A G`: the `A`-algebra map
-  `A ⊗[R] A →ₐ[A] (G → A)`, `a ⊗ b ↦ (a * g • b)_g`.
+* {forward}`TauCeti.MulSemiringAction.tensorToPi` applied to $`R`, $`A`, $`G`: the $`A`-algebra map
+  from $`A \otimes_{R} A` to $`G \to A`, $`a \otimes b \mapsto (a \cdot g \cdot b)_g`.
 
 ## Main results
 
-* `TauCeti.MulSemiringAction.tensorToPi_baseChange`: `tensorToPi` commutes with base change, for
-  `G` acting on `A' ⊗[R] A` through the right factor.
-* `TauCeti.MulSemiringAction.bijective_tensorToPi_baseChange_iff`: for a finite monoid and a
-  faithfully flat `R → A'`, `tensorToPi` for `A' ⊗[R] A` is bijective exactly when it is for `A`.
-* `TauCeti.MulSemiringAction.tensorToPi_surjective_iff`: `tensorToPi` is surjective exactly when
+* {forward}`TauCeti.MulSemiringAction.tensorToPi_baseChange`:
+  {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` commutes with base change,
+  for $`G` acting on $`A' \otimes_{R} A` through the right factor.
+* {forward}`TauCeti.MulSemiringAction.bijective_tensorToPi_baseChange_iff`: for a finite monoid and
+  a faithfully flat $`R \to A'`,
+  {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` for $`A' \otimes_{R} A` is
+  bijective exactly when it is for $`A`.
+* {forward}`TauCeti.MulSemiringAction.tensorToPi_surjective_iff`:
+  {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` is surjective exactly when
   the action is free.
-* `TauCeti.MulSemiringAction.tensorToPi_bijective`: for a free action with invariant ring `R`,
-  `tensorToPi` is bijective.
-* `TauCeti.MulSemiringAction.moduleFinite`, `TauCeti.MulSemiringAction.projective`,
-  `TauCeti.MulSemiringAction.faithfullyFlat`: for a free action with invariant ring `R`, `A` is
-  a finite `R`-module, and if `R → A` is injective it is projective and faithfully flat.
-* `TauCeti.MulSemiringAction.formallyUnramified`, `TauCeti.MulSemiringAction.etale`: `A` is
-  formally unramified over `R`, and étale if `R → A` is injective.
-* `TauCeti.MulSemiringAction.sum_smul_sum_smul_smul`: the dual basis identity
-  `n = ∑ i, xᵢ • ∑ g, g • (yᵢ • n)` for a module with semilinear action.
-* `TauCeti.MulSemiringAction.exists_sum_smul_eq_one`: for a free action on a commutative ring,
-  some element has trace `∑ g, g • c = 1`.
-* `TauCeti.MulSemiringAction.span_range_smul_sub_eq_top_of_faithfulSMul`,
-  `TauCeti.MulSemiringAction.exists_sum_smul_eq_one_of_faithfulSMul`: a faithful action on a field
-  is free, so for a finite group some element has trace `1`.
-* `RingHom.sum_mul_sum_smul`: pairing a dual basis of `tensorToPi` with traces, after a map
-  equivariant along `π : G' → G`, sums the translates by the kernel of `π`.
-* `TauCeti.MulSemiringAction.span_range_smul_sub_eq_top_iff`: on a finite-type algebra over a
-  field, freeness of `g` means that `g` fixes no point valued in an algebraically closed field.
+* {forward}`TauCeti.MulSemiringAction.tensorToPi_bijective`: for a free action with invariant ring
+  $`R`, {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` is bijective.
+* {forward}`TauCeti.MulSemiringAction.moduleFinite`,
+  {forward}`TauCeti.MulSemiringAction.projective`,
+  {forward}`TauCeti.MulSemiringAction.faithfullyFlat`: for a free action with invariant ring $`R`,
+  $`A` is a finite $`R`-module, and if $`R \to A` is injective it is projective and faithfully flat.
+* {forward}`TauCeti.MulSemiringAction.formallyUnramified`,
+  {forward}`TauCeti.MulSemiringAction.etale`: $`A` is formally unramified over $`R`, and étale if
+  $`R \to A` is injective.
+* {forward}`TauCeti.MulSemiringAction.sum_smul_sum_smul_smul`: the dual basis identity
+  $`n = \sum_i x_i \cdot \sum_g g \cdot (y_i \cdot n)` for a module with semilinear action.
+* {forward}`TauCeti.MulSemiringAction.exists_sum_smul_eq_one`: for a free action on a commutative
+  ring, some element has trace $`\sum_g g \cdot c = 1`.
+* {forward}`TauCeti.MulSemiringAction.span_range_smul_sub_eq_top_of_faithfulSMul`,
+  {forward}`TauCeti.MulSemiringAction.exists_sum_smul_eq_one_of_faithfulSMul`: a faithful action on
+  a field is free, so for a finite group some element has trace $`1`.
+* {forward}`RingHom.sum_mul_sum_smul`: pairing a dual basis of
+  {forward (full := TauCeti.MulSemiringAction.tensorToPi)}`tensorToPi` with traces, after a map
+  equivariant along $`\pi : G' \to G`, sums the translates by the kernel of $`\pi`.
+* {forward}`TauCeti.MulSemiringAction.span_range_smul_sub_eq_top_iff`: on a finite-type algebra over
+  a field, freeness of $`g` means that $`g` fixes no point valued in an algebraically closed field.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
 -/
 
 public section
@@ -108,11 +124,13 @@ section Semiring
 variable (R A G : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A] [Monoid G]
   [MulSemiringAction G A] [SMulCommClass G R A]
 
-/-- The `A`-algebra map `A ⊗[R] A → (G → A)` sending `a ⊗ b` to `g ↦ a * g • b`.
-It is defined for monoid actions on commutative semirings. When `A` and `R` are rings and `G` is
-a finite group, on spectra it is the morphism from the disjoint union of `|G|` copies of `Spec A` to
-`Spec A ×_{Spec R} Spec A` whose `g`-th component is the identity on the first factor and the
-automorphism of `Spec A` induced by `g` on the second. -/
+/-- The {lean}`A`-algebra map $`A \otimes_{R} A \to (G \to A)` sending $`a \otimes b` to
+$`g \mapsto a \cdot g \cdot b`. It is defined for monoid actions on commutative semirings. When
+{lean}`A` and {lean}`R` are rings and {lean}`G` is a finite group, on spectra it is the morphism
+from the disjoint union of $`|G|` copies of $`\operatorname{Spec} A` to
+$`\operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} A` whose $`g`-th
+component is the identity on the first factor and the automorphism of $`\operatorname{Spec} A`
+induced by $`g` on the second. -/
 noncomputable def tensorToPi : A ⊗[R] A →ₐ[A] (G → A) :=
   AlgHom.pi fun g ↦ Algebra.TensorProduct.lift (AlgHom.id A A)
     (MulSemiringAction.toAlgHom R A g) fun _ _ ↦ Commute.all _ _
@@ -122,14 +140,16 @@ variable {R A G}
 @[simp]
 theorem tensorToPi_tmul (a b : A) (g : G) : tensorToPi R A G (a ⊗ₜ b) g = a * g • b := (rfl)
 
-/-- The component of `tensorToPi` at the identity is multiplication `A ⊗[R] A → A`. -/
+/-- The component of {name}`tensorToPi` at the identity is multiplication $`A \otimes_{R} A \to A`.
+-/
 theorem tensorToPi_apply_one (z : A ⊗[R] A) :
     tensorToPi R A G z 1 = Algebra.TensorProduct.lmul' R z := by
   induction z using TensorProduct.inductionOn with
   | tmul a b => simp
   | add x y hx hy => simp [hx, hy]
 
-/-- Twisting the right factor by `k` shifts the components of `tensorToPi` by `k`. -/
+/-- Twisting the right factor by {lean}`k` shifts the components of {name}`tensorToPi` by {lean}`k`.
+-/
 theorem tensorToPi_map_toAlgHom (k : G) (z : A ⊗[R] A) (g : G) :
     tensorToPi R A G
         (Algebra.TensorProduct.map (AlgHom.id R A) (MulSemiringAction.toAlgHom R A k) z) g =
@@ -139,10 +159,11 @@ theorem tensorToPi_map_toAlgHom (k : G) (z : A ⊗[R] A) (g : G) :
   | add x y hx hy => simp [hx, hy]
 
 attribute [local instance] Algebra.TensorProduct.rightMulSemiringAction in
-/-- `tensorToPi` commutes with base change along `R → A'`, with `G` acting on `A' ⊗[R] A`
-through the right factor: read through `A' ⊗[R] (A ⊗[R] A) ≃ (A' ⊗[R] A) ⊗[A'] (A' ⊗[R] A)`,
-the map `tensorToPi` for `A' ⊗[R] A` is `id ⊗ tensorToPi R A G` followed by
-`A' ⊗[R] (G → A) → (G → A' ⊗[R] A)`. -/
+/-- {name}`tensorToPi` commutes with base change along $`R \to A'`, with {lean}`G` acting on
+$`A' \otimes_{R} A` through the right factor: read through
+$`A' \otimes_{R} (A \otimes_{R} A) \simeq (A' \otimes_{R} A) \otimes_{A'} (A' \otimes_{R} A)`, the
+map {name}`tensorToPi` for $`A' \otimes_{R} A` is $`id \otimes \operatorname{tensorToPi}(R, A, G)`
+followed by $`A' \otimes_{R} (G \to A) \to (G \to A' \otimes_{R} A)`. -/
 theorem tensorToPi_baseChange (A' : Type*) [CommSemiring A'] [Algebra R A']
     (z : A' ⊗[R] (A ⊗[R] A)) :
     tensorToPi A' (A' ⊗[R] A) G
@@ -166,8 +187,9 @@ variable {R A G : Type*} [CommRing R] [CommRing A] [Algebra R A] [Monoid G] [Fin
   [MulSemiringAction G A] [SMulCommClass G R A]
 
 attribute [local instance] Algebra.TensorProduct.rightMulSemiringAction in
-/-- Bijectivity of `tensorToPi` descends along a faithfully flat extension of the base: for
-`R → A'` faithfully flat, the map for `A' ⊗[R] A` is bijective exactly when the map for `A` is. -/
+/-- Bijectivity of {name}`tensorToPi` descends along a faithfully flat extension of the base: for
+$`R \to A'` faithfully flat, the map for $`A' \otimes_{R} A` is bijective exactly when the map for
+{lean}`A` is. -/
 theorem bijective_tensorToPi_baseChange_iff (A' : Type*) [CommRing A'] [Algebra R A']
     [Module.FaithfullyFlat R A'] :
     Function.Bijective (tensorToPi A' (A' ⊗[R] A) G) ↔
@@ -197,7 +219,7 @@ section InvariantTensor
 variable {R A G : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Group G]
   [MulSemiringAction G A] [Algebra.IsInvariant R A G]
 
-/-- An invariant element of `A` passes through the tensor product over the invariant ring. -/
+/-- An invariant element of {lean}`A` passes through the tensor product over the invariant ring. -/
 theorem mul_tmul_eq_tmul_mul {c : A} (hc : ∀ g : G, g • c = c) (a b : A) :
     (a * c) ⊗ₜ[R] b = a ⊗ₜ[R] (c * b) := by
   obtain ⟨r, rfl⟩ := Algebra.IsInvariant.isInvariant (A := R) (G := G) c hc
@@ -210,8 +232,9 @@ section DualBasis
 variable {A G N : Type*} [Semiring A] [Monoid G] [MulSemiringAction G A] [AddCommMonoid N]
   [Module A N] [DistribMulAction G N] [SMulDistribClass G A N]
 
-/-- The dual basis identity `n = ∑ i, xᵢ • ∑ g, g • (yᵢ • n)` for an `A`-module with semilinear
-action, where `∑ i, xᵢ * g • yᵢ` is the indicator function of `1`. -/
+/-- The dual basis identity $`n = \sum_i x_i \cdot \sum_g g \cdot (y_i \cdot n)` for an
+{lean}`A`-module with semilinear action, where $`\sum_i x_i \, (g \cdot y_i)` is the indicator
+function of $`1`. -/
 theorem sum_smul_sum_smul_smul [Fintype G] [DecidableEq G] {S : Finset (A × A)}
     (hS : ∀ g : G, ∑ p ∈ S, p.1 * g • p.2 = (Pi.single 1 1 : G → A) g) (n : N) :
     ∑ p ∈ S, p.1 • ∑ g : G, g • (p.2 • n) = n := by
@@ -227,8 +250,8 @@ section Ring
 variable {R A G : Type*} [CommSemiring R] [CommRing A] [Algebra R A] [Group G]
   [MulSemiringAction G A] [SMulCommClass G R A]
 
-/-- If `g • a - a` generate the unit ideal, some element of `A ⊗[R] A` has components `1` at the
-identity and `0` at `g`. -/
+/-- If $`g \cdot a - a` generate the unit ideal, some element of $`A \otimes_{R} A` has components
+$`1` at the identity and $`0` at {lean}`g`. -/
 private theorem exists_tensorToPi_one_eq_one_and_eq_zero {g : G}
     (hg : Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     ∃ u : A ⊗[R] A, tensorToPi R A G u 1 = 1 ∧ tensorToPi R A G u g = 0 := by
@@ -244,8 +267,8 @@ private theorem exists_tensorToPi_one_eq_one_and_eq_zero {g : G}
   refine ⟨algebraMap A _ (tensorToPi R A G v g) - v, ?_, by simp⟩
   simpa [ψ] using hv
 
-/-- For a free action of a finite group, some element of `A ⊗[R] A` maps to the indicator function
-of the identity under `tensorToPi`. -/
+/-- For a free action of a finite group, some element of $`A \otimes_{R} A` maps to the indicator
+function of the identity under {name}`tensorToPi`. -/
 private theorem exists_tensorToPi_eq_single [Finite G] [DecidableEq G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     ∃ u : A ⊗[R] A, tensorToPi R A G u = Pi.single 1 1 := by
@@ -261,8 +284,8 @@ private theorem exists_tensorToPi_eq_single [Finite G] [DecidableEq G]
   · rw [Pi.single_eq_of_ne hh]
     exact Finset.prod_eq_zero (i := ⟨h, hh⟩) (Finset.mem_univ _) (hu ⟨h, hh⟩)
 
-/-- An element of `A ⊗[R] A` mapping to the indicator function of the identity forces every
-`g ≠ 1` to act freely. -/
+/-- An element of $`A \otimes_{R} A` mapping to the indicator function of the identity forces every
+$`g \ne 1` to act freely. -/
 private theorem span_eq_top_of_tensorToPi_eq_single [DecidableEq G] {u : A ⊗[R] A}
     (hu : tensorToPi R A G u = Pi.single 1 1) {g : G} (hg : g ≠ 1) :
     Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤ := by
@@ -278,8 +301,8 @@ private theorem span_eq_top_of_tensorToPi_eq_single [DecidableEq G] {u : A ⊗[R
   rw [Ideal.eq_top_iff_one, h]
   exact neg_mem <| Ideal.sum_mem _ fun p _ ↦ Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨p.2, rfl⟩)
 
-/-- **Chase–Harrison–Rosenberg.** For a finite group, `tensorToPi` is surjective exactly when the
-action is free: for every `g ≠ 1`, the elements `g • a - a` generate the unit ideal. -/
+/-- *Chase–Harrison–Rosenberg.* For a finite group, {name}`tensorToPi` is surjective exactly when
+the action is free: for every $`g \ne 1`, the elements $`g \cdot a - a` generate the unit ideal. -/
 theorem tensorToPi_surjective_iff [Finite G] :
     Function.Surjective (tensorToPi R A G) ↔
       ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤ := by
@@ -302,15 +325,15 @@ theorem tensorToPi_surjective_iff [Finite G] :
   ext g
   simp [Pi.single_apply]
 
-/-- The finite family attached to a preimage of the indicator function of `1` under
-`tensorToPi`. -/
+/-- The finite family attached to a preimage of the indicator function of $`1` under
+{name}`tensorToPi`. -/
 theorem exists_finset_sum_mul_smul [DecidableEq G] {u : A ⊗[R] A}
     (hu : tensorToPi R A G u = Pi.single 1 1) :
     ∃ S : Finset (A × A), ∀ g : G, ∑ p ∈ S, p.1 * g • p.2 = (Pi.single 1 1 : G → A) g := by
   obtain ⟨S, rfl⟩ := TensorProduct.exists_finset u
   exact ⟨S, fun g ↦ by simpa using congr_fun hu g⟩
 
-/-- The dual basis identity `b = ∑ i, (∑ g, g • (yᵢ * b)) * xᵢ`. -/
+/-- The dual basis identity $`b = \sum_i \left(\sum_g g \cdot (y_i b)\right) x_i`. -/
 private theorem sum_sum_smul_mul [Fintype G] [DecidableEq G] {S : Finset (A × A)}
     (hS : ∀ g : G, ∑ p ∈ S, p.1 * g • p.2 = (Pi.single 1 1 : G → A) g) (b : A) :
     ∑ p ∈ S, (∑ g : G, g • (p.2 * b)) * p.1 = b := by
@@ -320,7 +343,7 @@ section Invariant
 
 variable [Algebra.IsInvariant R A G]
 
-/-- The inverse of `tensorToPi`, written in terms of the dual basis. -/
+/-- The inverse of {name}`tensorToPi`, written in terms of the dual basis. -/
 private theorem sum_tmul_eq [Fintype G] [DecidableEq G] {S : Finset (A × A)}
     (hS : ∀ g : G, ∑ p ∈ S, p.1 * g • p.2 = (Pi.single 1 1 : G → A) g) (z : A ⊗[R] A) :
     ∑ p ∈ S, (∑ g : G, g • p.2 * tensorToPi R A G z g) ⊗ₜ[R] p.1 = z := by
@@ -339,8 +362,8 @@ private theorem sum_tmul_eq [Fintype G] [DecidableEq G] {S : Finset (A × A)}
     simp only [map_add, Pi.add_apply, mul_add, Finset.sum_add_distrib, add_tmul]
     rw [hx, hy]
 
-/-- **Chase–Harrison–Rosenberg.** For a free action of a finite group with invariant ring `R`,
-`tensorToPi : A ⊗[R] A → (G → A)` is bijective. -/
+/-- *Chase–Harrison–Rosenberg.* For a free action of a finite group with invariant ring {lean}`R`,
+{lean}`tensorToPi : A ⊗[R] A → (G → A)` is bijective. -/
 theorem tensorToPi_bijective [Finite G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Function.Bijective (tensorToPi R A G) := by
@@ -353,8 +376,9 @@ theorem tensorToPi_bijective [Finite G]
   simp
 
 omit [SMulCommClass G R A] in
-/-- For a free action of a finite group, `A` is a finite `R`-module whenever every fixed point of
-`A` lies in the image of `R`; no compatibility of the action with `R` is assumed. -/
+/-- For a free action of a finite group, {lean}`A` is a finite {lean}`R`-module whenever every fixed
+point of {lean}`A` lies in the image of {lean}`R`; no compatibility of the action with {lean}`R` is
+assumed. -/
 theorem moduleFinite [Finite G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Module.Finite R A := by
@@ -369,8 +393,8 @@ theorem moduleFinite [Finite G]
   rw [← hr, ← Algebra.smul_def]
   exact Submodule.smul_mem _ _ (Submodule.subset_span (Finset.mem_image_of_mem _ hp))
 
-/-- For a free action of a finite group with invariant ring `R`, if `R → A` is injective then `A`
-is a projective `R`-module. -/
+/-- For a free action of a finite group with invariant ring {lean}`R`, if $`R \to A` is injective
+then {lean}`A` is a projective {lean}`R`-module. -/
 theorem projective [Finite G] [FaithfulSMul R A]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Module.Projective R A := by
@@ -393,8 +417,8 @@ section InvariantRing
 variable {R A G : Type*} [CommRing R] [CommRing A] [Algebra R A] [Group G]
   [MulSemiringAction G A] [SMulCommClass G R A] [Algebra.IsInvariant R A G]
 
-/-- For a free action of a finite group with invariant ring `R`, if `R → A` is injective then `A`
-is a faithfully flat `R`-module. -/
+/-- For a free action of a finite group with invariant ring {lean}`R`, if $`R \to A` is injective
+then {lean}`A` is a faithfully flat {lean}`R`-module. -/
 theorem faithfullyFlat [Finite G] [FaithfulSMul R A]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Module.FaithfullyFlat R A := by
@@ -406,8 +430,8 @@ theorem faithfullyFlat [Finite G] [FaithfulSMul R A]
         exact bot_le)
   exact ⟨⟨Q, hQ⟩, PrimeSpectrum.ext hQP⟩
 
-/-- For a free action of a finite group with invariant ring `R`, `A` is formally unramified over
-`R`. -/
+/-- For a free action of a finite group with invariant ring {lean}`R`, {lean}`A` is formally
+unramified over {lean}`R`. -/
 theorem formallyUnramified [Finite G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Algebra.FormallyUnramified R A := by
@@ -423,8 +447,8 @@ theorem formallyUnramified [Finite G]
     · simp [hu, Pi.single_eq_of_ne hg]
   · rw [← tensorToPi_apply_one (G := G), hu, Pi.single_eq_same]
 
-/-- For a free action of a finite group with invariant ring `R`, if `R → A` is injective then `A`
-is an étale `R`-algebra. -/
+/-- For a free action of a finite group with invariant ring {lean}`R`, if $`R \to A` is injective
+then {lean}`A` is an étale {lean}`R`-algebra. -/
 theorem etale [Finite G] [FaithfulSMul R A]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     Algebra.Etale R A := by
@@ -441,7 +465,7 @@ section Trace
 variable {A G : Type*} [CommRing A] [Group G] [MulSemiringAction G A]
 
 /-- For a free action of a finite group on a commutative ring, some element has trace
-`∑ g, g • c` equal to `1`. Equivalently, the trace to the fixed subring is surjective. -/
+$`\sum_g g \cdot c` equal to $`1`. Equivalently, the trace to the fixed subring is surjective. -/
 theorem exists_sum_smul_eq_one [Fintype G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     ∃ c : A, ∑ g : G, g • c = 1 := by
@@ -471,8 +495,8 @@ theorem exists_sum_smul_eq_one [Fintype G]
   obtain ⟨c, hc⟩ := h1
   exact ⟨c, by simpa [t] using hc⟩
 
-/-- A faithful action of a group on a field is free: for `g ≠ 1` the elements `g • a - a` generate
-the unit ideal. -/
+/-- A faithful action of a group on a field is free: for $`g \ne 1` the elements $`g \cdot a - a`
+generate the unit ideal. -/
 theorem span_range_smul_sub_eq_top_of_faithfulSMul {G K : Type*} [Group G] [Field K]
     [MulSemiringAction G K] [FaithfulSMul G K] {g : G} (hg : g ≠ 1) :
     Ideal.span (Set.range fun a : K ↦ g • a - a) = ⊤ := by
@@ -481,16 +505,17 @@ theorem span_range_smul_sub_eq_top_of_faithfulSMul {G K : Type*} [Group G] [Fiel
     exact hg (eq_of_smul_eq_smul fun a : K ↦ by rw [h, one_smul])
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span ⟨a, rfl⟩) (sub_ne_zero.2 ha).isUnit
 
-/-- For a faithful action of a finite group on a field, some element has trace `∑ g, g • c` equal to
-`1`. -/
+/-- For a faithful action of a finite group on a field, some element has trace $`\sum_g g \cdot c`
+equal to $`1`. -/
 theorem exists_sum_smul_eq_one_of_faithfulSMul (G K : Type*) [Group G] [Fintype G] [Field K]
     [MulSemiringAction G K] [FaithfulSMul G K] : ∃ c : K, ∑ g : G, g • c = 1 :=
   exists_sum_smul_eq_one fun _ ↦ span_range_smul_sub_eq_top_of_faithfulSMul
 
-/-- Let `(xᵢ, yᵢ)` be a finite family with `∑ i, xᵢ * g • yᵢ` equal to `1` at `g = 1` and `0`
-elsewhere, as for a preimage of the indicator function of `1` under `tensorToPi`. After a ring map
-`f : A → C` equivariant along `π : G' → G`, pairing the `xᵢ` with the traces of `yᵢ * c` gives the
-sum of the translates of `c` by the kernel of `π`. -/
+/-- Let $`(x_i, y_i)` be a finite family with $`\sum_i x_i \, (g \cdot y_i)` equal to $`1` at
+$`g = 1` and $`0` elsewhere, as for a preimage of the indicator function of $`1` under
+{name}`tensorToPi`. After a ring map $`f : A \to C` equivariant along $`\pi : G' \to G`, pairing the
+$`x_i` with the traces of $`y_i \cdot c` gives the sum of the translates of {lean}`c` by the kernel
+of {lean}`π`. -/
 theorem _root_.RingHom.sum_mul_sum_smul [DecidableEq G] {G' C : Type*} [Group G'] [Fintype G']
     [CommRing C] [MulSemiringAction G' C] (f : A →+* C) (π : G' →* G)
     (hπ : ∀ (g : G') (a : A), g • f a = f (π g • a))
@@ -515,9 +540,9 @@ variable {A G : Type*} [CommRing A] [Monoid G] [MulSemiringAction G A]
 variable {k K : Type*} [Field k] [Field K] [IsAlgClosed K] [Algebra k K]
   [Algebra k A] [Algebra.FiniteType k A] [SMulCommClass G k A]
 
-/-- On a finite-type algebra over a field, the elements `g • a - a` generate the unit ideal
-exactly when `g` fixes no point valued in an algebraically closed extension field. Thus freeness
-in the sense of `tensorToPi_surjective_iff` can be tested on geometric points. -/
+/-- On a finite-type algebra over a field, the elements $`g \cdot a - a` generate the unit ideal
+exactly when {lean}`g` fixes no point valued in an algebraically closed extension field. Thus
+freeness in the sense of {name}`tensorToPi_surjective_iff` can be tested on geometric points. -/
 theorem span_range_smul_sub_eq_top_iff (g : G) :
     Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤ ↔
       ∀ x : A →ₐ[k] K, x.comp (MulSemiringAction.toAlgHom k A g) ≠ x := by

@@ -10,44 +10,51 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Adic
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Polydisc
 public import TauCeti.RingTheory.Huber.WeightedEval.Completion
 public import Mathlib.Topology.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor products of closed polydiscs
 
-For a Huber ring `A`, write `A⟨T₁, …, Tₙ⟩` for `restrictedMvPowerSeriesCompletion n A`, with
-coordinates `Pair.polydiscVar n A i`. This file proves that the completed tensor product of two
-of them is again one:
+For a Huber ring $`A`, write $`A\langle T_1, \ldots, T_n\rangle` for
+$`\operatorname{restrictedMvPowerSeriesCompletion}(n, A)`, with coordinates
+{name (full := TauCeti.Huber.Pair.polydiscVar)}`Pair.polydiscVar` applied to $`n`, $`A` and $`i`.
+This file proves that the completed tensor product of two of them is again one:
 
-```text
+```
 A⟨T₁, …, Tₘ⟩ ⊗̂_A A⟨S₁, …, Sₙ⟩ ≃ A⟨T₁, …, Tₘ, S₁, …, Sₙ⟩,
   Tᵢ ⊗ 1 ↦ T_{castAdd i},   1 ⊗ Sⱼ ↦ T_{natAdd j}.
 ```
 
 The forward map comes from the universal property of the completed tensor product
-(`TauCeti.Huber.CompletedTensor.lift`), each factor being evaluated at the corresponding block of
-coordinates (`TauCeti.Huber.weightedEvalHomCompletion`). The inverse evaluates the coordinates at
-`Tᵢ ⊗ 1` and `1 ⊗ Sⱼ`. Both composites are the identity because continuous maps out of either
-side are determined by generators.
+({name}`TauCeti.Huber.CompletedTensor.lift`), each factor being evaluated at the corresponding block
+of coordinates ({name}`TauCeti.Huber.weightedEvalHomCompletion`). The inverse evaluates the
+coordinates at $`T_i \otimes 1` and $`1 \otimes S_j`. Both composites are the identity because
+continuous maps out of either side are determined by generators.
 
-On spaces this is the fibre product of two closed polydiscs over `Spa A`.
+On spaces this is the fibre product of two closed polydiscs over $`\operatorname{Spa}(A)`.
 
 ## Main definitions
 
-* `TauCeti.Huber.CompletedTensor.polydiscEquiv`: the isomorphism of topological `A`-algebras
-  `A⟨T⟩ ⊗̂_A A⟨S⟩ ≃A[A] A⟨T, S⟩`.
+* {forward}`TauCeti.Huber.CompletedTensor.polydiscEquiv`: the isomorphism of topological
+  $`A`-algebras
+  $`A\langle T\rangle \mathbin{\hat{\otimes}_A} A\langle S\rangle \simeq_{A} A\langle T, S\rangle`
+  (a continuous $`A`-algebra isomorphism).
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.polydiscEquiv_inl_polydiscVar` and
-  `…_inr_polydiscVar`: the coordinates of the two factors go to the two blocks of coordinates.
+* {forward}`TauCeti.Huber.CompletedTensor.polydiscEquiv_inl_polydiscVar` and
+  {forward}`TauCeti.Huber.CompletedTensor.polydiscEquiv_inr_polydiscVar`:
+  the coordinates of the two factors go to the two blocks of coordinates.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Lemma 3.5(i) and the proof of Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §1.2, proof of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §1.2, proof of
   Proposition 1.2.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.50.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition 5.50.
 -/
 
 public section
@@ -59,7 +66,8 @@ namespace TauCeti.Huber.CompletedTensor
 variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsHuberRing A]
   (m n : ℕ)
 
-/-- Evaluation of `A⟨T₁, …, Tₖ⟩` at the coordinates `T_{e i}` of `A⟨T₁, …, Tₗ⟩`. -/
+/-- Evaluation of $`A\langle T_1, \ldots, T_k\rangle` at the coordinates $`T_{e i}` of
+$`A\langle T_1, \ldots, T_l\rangle`. -/
 private noncomputable def polydiscBlock {k l : ℕ} (e : Fin k → Fin l) :
     restrictedMvPowerSeriesCompletion k A →+* restrictedMvPowerSeriesCompletion l A :=
   weightedEvalHomCompletion isWeightFamily_one_weight
@@ -82,7 +90,8 @@ private theorem polydiscBlock_polydiscVar {k l : ℕ} (e : Fin k → Fin l) (i :
     polydiscBlock A e (Pair.polydiscVar k A i) = Pair.polydiscVar l A (e i) := by
   rw [polydiscBlock, weightedEvalHomCompletion_coe, weightedEvalHom_weightedX]
 
-/-- The forward map `A⟨T⟩ ⊗̂_A A⟨S⟩ → A⟨T, S⟩`. -/
+/-- The forward map
+$`A\langle T\rangle \mathbin{\hat{\otimes}_A} A\langle S\rangle \to A\langle T, S\rangle`. -/
 private noncomputable def toPolydisc :
     CompletedTensor A (restrictedMvPowerSeriesCompletion m A)
         (restrictedMvPowerSeriesCompletion n A) →+*
@@ -95,7 +104,7 @@ private noncomputable def toPolydisc :
 private theorem continuous_toPolydisc : Continuous (toPolydisc A m n) :=
   continuous_lift _ _ _ _ _
 
-/-- The images of the coordinates in the completed tensor product, in the order `T, S`. -/
+/-- The images of the coordinates in the completed tensor product, in the order $`T, S`. -/
 private noncomputable def tensorVar :
     Fin (m + n) → CompletedTensor A (restrictedMvPowerSeriesCompletion m A)
       (restrictedMvPowerSeriesCompletion n A) :=
@@ -112,7 +121,8 @@ private theorem isPowerBounded_tensorVar (i : Fin (m + n)) :
     simpa [tensorVar] using (isAdicHom_inr A _ _).isPowerBounded_map
       (Pair.isPowerBounded_polydiscVar _ A j)
 
-/-- The inverse map `A⟨T, S⟩ → A⟨T⟩ ⊗̂_A A⟨S⟩`. -/
+/-- The inverse map
+$`A\langle T, S\rangle \to A\langle T\rangle \mathbin{\hat{\otimes}_A} A\langle S\rangle`. -/
 private noncomputable def ofPolydisc :
     restrictedMvPowerSeriesCompletion (m + n) A →+*
       CompletedTensor A (restrictedMvPowerSeriesCompletion m A)
@@ -193,10 +203,12 @@ private theorem toPolydisc_algebraMap (a : A) :
       algebraMap A (restrictedMvPowerSeriesCompletion (m + n) A) a := by
   rw [algebraMap_eq_inl, RingHom.comp_apply, toPolydisc_inl, polydiscBlock_algebraMap]
 
-/-- **The completed tensor product of two closed polydiscs is a closed polydisc.** For a Huber
-ring `A`, `A⟨T₁, …, Tₘ⟩ ⊗̂_A A⟨S₁, …, Sₙ⟩` is isomorphic as a topological `A`-algebra to
-`A⟨T₁, …, Tₘ, S₁, …, Sₙ⟩`, the coordinates of the left factor going to the first `m` coordinates
-and those of the right factor to the last `n`. -/
+/-- *The completed tensor product of two closed polydiscs is a closed polydisc.* For a Huber ring
+{lean}`A`,
+$`A\langle T_1, \ldots, T_m\rangle \mathbin{\hat{\otimes}_A} A\langle S_1, \ldots, S_n\rangle` is
+isomorphic as a topological {lean}`A`-algebra to
+$`A\langle T_1, \ldots, T_m, S_1, \ldots, S_n\rangle`, the coordinates of the left factor going to
+the first {lean}`m` coordinates and those of the right factor to the last {lean}`n`. -/
 noncomputable def polydiscEquiv :
     CompletedTensor A (restrictedMvPowerSeriesCompletion m A)
         (restrictedMvPowerSeriesCompletion n A) ≃A[A]
@@ -207,21 +219,21 @@ noncomputable def polydiscEquiv :
   continuous_toFun := continuous_toPolydisc A m n
   continuous_invFun := continuous_ofPolydisc A m n
 
-/-- `polydiscEquiv` is `toPolydisc` by definition of `AlgEquiv.ofCommutes` and
-`RingEquiv.ofRingHom`. -/
+/-- {name}`polydiscEquiv` is {name}`toPolydisc` by definition of {name}`AlgEquiv.ofCommutes` and
+{name}`RingEquiv.ofRingHom`. -/
 private theorem polydiscEquiv_apply
     (x : CompletedTensor A (restrictedMvPowerSeriesCompletion m A)
       (restrictedMvPowerSeriesCompletion n A)) :
     polydiscEquiv A m n x = toPolydisc A m n x :=
   rfl
 
-/-- The coordinate `Tᵢ ⊗ 1` goes to the coordinate `T_{castAdd i}`. -/
+/-- The coordinate $`T_i \otimes 1` goes to the coordinate $`T_{\operatorname{castAdd}(i)}`. -/
 @[simp] theorem polydiscEquiv_inl_polydiscVar (i : Fin m) :
     polydiscEquiv A m n (inl A _ _ (Pair.polydiscVar m A i)) =
       Pair.polydiscVar (m + n) A (Fin.castAdd n i) := by
   rw [polydiscEquiv_apply, toPolydisc_inl, polydiscBlock_polydiscVar]
 
-/-- The coordinate `1 ⊗ Sⱼ` goes to the coordinate `T_{natAdd j}`. -/
+/-- The coordinate $`1 \otimes S_j` goes to the coordinate $`T_{\operatorname{natAdd}(j)}`. -/
 @[simp] theorem polydiscEquiv_inr_polydiscVar (j : Fin n) :
     polydiscEquiv A m n (inr A _ _ (Pair.polydiscVar n A j)) =
       Pair.polydiscVar (m + n) A (Fin.natAdd m j) := by
@@ -233,20 +245,21 @@ private theorem polydiscEquiv_apply
       algebraMap A (restrictedMvPowerSeriesCompletion (m + n) A) a :=
   AlgHomClass.commutes _ a
 
-/-- The inverse isomorphism is the identity on the base ring. Not `@[simp]`: the simp normal form
-of `algebraMap A (restrictedMvPowerSeriesCompletion (m + n) A) a` is a coerced `weightedC`. -/
+/-- The inverse isomorphism is the identity on the base ring. Not {attr}`@[simp]`: the simp normal
+form of {lean}`algebraMap A (restrictedMvPowerSeriesCompletion (m + n) A) a` is a coerced
+{name}`weightedC`. -/
 theorem polydiscEquiv_symm_algebraMap (a : A) :
     (polydiscEquiv A m n).symm (algebraMap A (restrictedMvPowerSeriesCompletion (m + n) A) a) =
       algebraMap A _ a :=
   AlgHomClass.commutes _ a
 
-/-- The inverse sends the first `m` coordinates to the left factor. -/
+/-- The inverse sends the first {lean}`m` coordinates to the left factor. -/
 @[simp] theorem polydiscEquiv_symm_polydiscVar_castAdd (i : Fin m) :
     (polydiscEquiv A m n).symm (Pair.polydiscVar (m + n) A (Fin.castAdd n i)) =
       inl A _ _ (Pair.polydiscVar m A i) := by
   rw [ContinuousAlgEquiv.symm_apply_eq, polydiscEquiv_inl_polydiscVar]
 
-/-- The inverse sends the last `n` coordinates to the right factor. -/
+/-- The inverse sends the last {lean}`n` coordinates to the right factor. -/
 @[simp] theorem polydiscEquiv_symm_polydiscVar_natAdd (j : Fin n) :
     (polydiscEquiv A m n).symm (Pair.polydiscVar (m + n) A (Fin.natAdd m j)) =
       inr A _ _ (Pair.polydiscVar n A j) := by

@@ -8,46 +8,53 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import TauCeti.RingTheory.Idempotented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplication map `H ⊗_H M → M` of a nondegenerate module
+# The multiplication map $`H \otimes_H M \to M` of a nondegenerate module
 
-Let `A` be a commutative ring, `H` a nonunital `A`-algebra and `M` a module over the unitization
-`A ⊕ H` (a left `H`-module) whose `A`-module structure is the restriction of scalars. The tensor
-product `H ⊗_H M` is the quotient of `H ⊗_A M` by the elements `h h' ⊗ m - h ⊗ h' m`
-(`TauCeti.TensorOverSelf A H M`). It is the tensor product `TauCeti.BalancedTensorProduct` balanced
-over the unitization, which acts on `H` on the right by multiplication, so the `A`-part of the
-relations holds already in `H ⊗_A M`. Linear maps out of it are induced by bilinear maps balanced
-over `H` (`TauCeti.TensorOverSelf.lift`). The action of `H` on `M` induces the multiplication map
-`TauCeti.TensorOverSelf.mulMap : H ⊗_H M → M`, `h ⊗ m ↦ h m`, whose range is the nondegenerate part
-`H M` (`TauCeti.TensorOverSelf.range_mulMap`).
+Let $`A` be a commutative ring, $`H` a nonunital $`A`-algebra and $`M` a module over the unitization
+$`A \oplus H` (a left $`H`-module) whose $`A`-module structure is the restriction of scalars. The
+tensor product $`H \otimes_H M` is the quotient of $`H \otimes_A M` by the elements
+$`h h' \otimes m - h \otimes h' m` ({forward}`TauCeti.TensorOverSelf` applied to $`A`, $`H` and
+$`M`). It is the tensor product {name}`TauCeti.BalancedTensorProduct` balanced over the unitization,
+which acts on $`H` on the right by multiplication, so the $`A`-part of the relations holds already
+in $`H \otimes_A M`. Linear maps out of it are induced by bilinear maps balanced over $`H`
+({forward}`TauCeti.TensorOverSelf.lift`). The action of $`H` on $`M` induces the multiplication map
+{forward}`TauCeti.TensorOverSelf.mulMap`, $`H \otimes_H M \to M`, $`h \otimes m \mapsto h m`,
+whose range is the nondegenerate part $`H M` ({forward}`TauCeti.TensorOverSelf.range_mulMap`).
 
-When `H` is idempotented, the multiplication map is injective for every `M`: an element of
-`H ⊗_H M` is `g ⊗ x` where `g` is a common local unit of its left factors and `x` its image in `M`.
-So it is bijective when `M` is nondegenerate (`TauCeti.TensorOverSelf.mulMap_bijective`), and its
-inverse sends `m` to `e ⊗ m` for any `e : H` with `e m = m`
-(`TauCeti.TensorOverSelf.mulLinearEquiv_symm_apply`). The relations
-`h h' ⊗ m - h ⊗ h' m` are needed for this: in `H ⊗_A M` itself, `e ⊗ m` can depend on the local
-unit `e`.
+When $`H` is idempotented, the multiplication map is injective for every $`M`: an element of
+$`H \otimes_H M` is $`g \otimes x` where $`g` is a common local unit of its left factors and $`x`
+its image in $`M`. So it is bijective when $`M` is nondegenerate
+({forward}`TauCeti.TensorOverSelf.mulMap_bijective`), and its inverse sends $`m` to $`e \otimes m`
+for any $`e : H` with $`e m = m` ({forward}`TauCeti.TensorOverSelf.mulLinearEquiv_symm_apply`). The
+relations $`h h' \otimes m - h \otimes h' m` are needed for this: in $`H \otimes_A M` itself,
+$`e \otimes m` can depend on the local unit $`e`.
 
 ## Main definitions
 
-* `TauCeti.TensorOverSelf A H M`: the tensor product `H ⊗_H M`.
-* `TauCeti.TensorOverSelf.lift`: the linear map `H ⊗_H M → N` induced by a balanced bilinear map.
-* `TauCeti.TensorOverSelf.mulMap`: the multiplication map `H ⊗_H M → M`.
-* `TauCeti.TensorOverSelf.mulLinearEquiv`: for nondegenerate `M`, the isomorphism `H ⊗_H M ≃ M`.
+* {forward}`TauCeti.TensorOverSelf` applied to $`A`, $`H` and $`M`: the tensor product
+  $`H \otimes_H M`.
+* {forward}`TauCeti.TensorOverSelf.lift`: the linear map $`H \otimes_H M \to N` induced by a
+  balanced bilinear map.
+* {forward}`TauCeti.TensorOverSelf.mulMap`: the multiplication map $`H \otimes_H M \to M`.
+* {forward}`TauCeti.TensorOverSelf.mulLinearEquiv`: for nondegenerate $`M`, the isomorphism
+  $`H \otimes_H M \simeq M`.
 
 ## Main results
 
-* `TauCeti.TensorOverSelf.mulMap_injective`: the multiplication map is injective.
-* `TauCeti.TensorOverSelf.range_mulMap`: its range is the nondegenerate part `H M`.
-* `TauCeti.TensorOverSelf.mulMap_bijective`: it is bijective for nondegenerate `M`.
-* `TauCeti.TensorOverSelf.mulLinearEquiv_symm_apply`: its inverse is `m ↦ e ⊗ m` for any local unit
-  `e` of `m`.
+* {forward}`TauCeti.TensorOverSelf.mulMap_injective`: the multiplication map is injective.
+* {forward}`TauCeti.TensorOverSelf.range_mulMap`: its range is the nondegenerate part $`H M`.
+* {forward}`TauCeti.TensorOverSelf.mulMap_bijective`: it is bijective for nondegenerate $`M`.
+* {forward}`TauCeti.TensorOverSelf.mulLinearEquiv_symm_apply`: its inverse is
+  $`m \mapsto e \otimes m` for any local unit $`e` of $`m`.
 
 ## References
 
-* J. N. Bernstein, *Le "centre" de Bernstein*, edited by P. Deligne, in *Représentations des groupes
+* J. N. Bernstein, _Le "centre" de Bernstein_, edited by P. Deligne, in *Représentations des groupes
   réductifs sur un corps local*, Hermann, Paris (1984), §1.1–§1.2.
 -/
 
@@ -60,9 +67,10 @@ namespace TauCeti
 variable (A H : Type*) [CommRing A] [NonUnitalRing H] [Module A H] [IsScalarTower A H H]
   [SMulCommClass A H H] (M : Type*) [AddCommGroup M] [Module (Unitization A H) M] [Module A M]
 
-/-- **The tensor product `H ⊗_H M`**: the quotient of `H ⊗_A M` by the elements
-`h h' ⊗ m - h ⊗ h' m`, as the tensor product balanced over the unitization `A ⊕ H`, which acts on
-`H` on the right by multiplication (`Unitization.instModuleMulOpposite`). -/
+/-- *The tensor product $`H \otimes_H M`*: the quotient of $`H \otimes_A M` by the elements
+$`h h' \otimes m - h \otimes h' m`, as the tensor product balanced over the unitization
+$`A \oplus H`, which acts on {lean}`H` on the right by multiplication
+({name}`Unitization.instModuleMulOpposite`). -/
 abbrev TensorOverSelf := BalancedTensorProduct A (Unitization A H) H M
 
 namespace TensorOverSelf
@@ -71,13 +79,13 @@ open BalancedTensorProduct (tmul)
 
 variable {A H M}
 
-/-- `h h' ⊗ m = h ⊗ h' m` in `H ⊗_H M`. -/
+/-- $`h h' \otimes m = h \otimes h' m` in $`H \otimes_H M`. -/
 theorem tmul_mul (h h' : H) (m : M) :
     tmul A (Unitization A H) (h * h') m =
       tmul A (Unitization A H) h ((h' : Unitization A H) • m) := by
   rw [← Unitization.op_inr_smul (R := A), BalancedTensorProduct.balance]
 
-/-- If `g g₁ = g₁` and `g₁ x = x`, then `g₁ ⊗ x = g ⊗ x`. -/
+/-- If $`g g_1 = g_1` and $`g_1 x = x`, then $`g_1 \otimes x = g \otimes x`. -/
 theorem tmul_eq_tmul_of_mul_eq {g g₁ : H} {x : M} (hg : g * g₁ = g₁)
     (hx : (g₁ : Unitization A H) • x = x) :
     tmul A (Unitization A H) g₁ x = tmul A (Unitization A H) g x := by
@@ -85,8 +93,9 @@ theorem tmul_eq_tmul_of_mul_eq {g g₁ : H} {x : M} (hg : g * g₁ = g₁)
 
 variable [IsScalarTower A (Unitization A H) M]
 
-/-- **The universal property of `H ⊗_H M`**: a bilinear map `f : H → M → N` which is balanced,
-`f (h h') m = f h (h' m)`, induces a linear map `H ⊗_H M → N`, `h ⊗ m ↦ f h m`. -/
+/-- *The universal property of $`H \otimes_H M`*: a bilinear map $`f : H \to M \to N` which is
+balanced, $`f(h h', m) = f(h, h' m)`, induces a linear map $`H \otimes_H M \to N`,
+$`h \otimes m \mapsto f h m`. -/
 def lift {N : Type*} [AddCommGroup N] [Module A N] (f : H →ₗ[A] M →ₗ[A] N)
     (hf : ∀ (h h' : H) (m : M), f (h * h') m = f h ((h' : Unitization A H) • m)) :
     TensorOverSelf A H M →ₗ[A] N :=
@@ -103,7 +112,7 @@ theorem lift_tmul {N : Type*} [AddCommGroup N] [Module A N] (f : H →ₗ[A] M �
   BalancedTensorProduct.lift_tmul _ _ _ _
 
 variable (A H M) in
-/-- **The multiplication map `H ⊗_H M → M`**, `h ⊗ m ↦ h m`. -/
+/-- *The multiplication map $`H \otimes_H M \to M`*, $`h \otimes m \mapsto h m`. -/
 def mulMap : TensorOverSelf A H M →ₗ[A] M :=
   lift ((Algebra.lsmul A A M).toLinearMap ∘ₗ Unitization.inrHom A A H) fun h h' m ↦ by
     simp [Unitization.inr_mul]
@@ -113,7 +122,7 @@ theorem mulMap_tmul (h : H) (m : M) :
     mulMap A H M (tmul A (Unitization A H) h m) = (h : Unitization A H) • m :=
   lift_tmul _ _ h m
 
-/-- **The range of the multiplication map is the nondegenerate part `H M`.** -/
+/-- *The range of the multiplication map is the nondegenerate part $`H M`.* -/
 theorem range_mulMap :
     LinearMap.range (mulMap A H M) = (nondegeneratePart A H M).restrictScalars A := by
   -- the range is stable under `A ⊕ H`, as `r (h m) = (r h) m`
@@ -137,8 +146,8 @@ theorem range_mulMap :
 
 variable [IsIdempotented H]
 
-/-- Every element of `H ⊗_H M` is `g ⊗ x`, for `x` its image in `M` and a suitable `g : H` with
-`g x = x`. -/
+/-- Every element of $`H \otimes_H M` is $`g \otimes x`, for $`x` its image in {lean}`M` and a
+suitable $`g : H` with $`g x = x`. -/
 theorem exists_eq_tmul_mulMap (z : TensorOverSelf A H M) :
     ∃ g : H, z = tmul A (Unitization A H) g (mulMap A H M z) ∧
       (g : Unitization A H) • mulMap A H M z = mulMap A H M z := by
@@ -162,18 +171,19 @@ theorem exists_eq_tmul_mulMap (z : TensorOverSelf A H M) :
       rw [map_add, BalancedTensorProduct.tmul_add]
     · rw [map_add, smul_add, inr_smul_eq_of_mul_eq hg₁ e₁, inr_smul_eq_of_mul_eq hg₂ e₂]
 
-/-- **The multiplication map `H ⊗_H M → M` is injective** for idempotented `H`. -/
+/-- *The multiplication map $`H \otimes_H M \to M` is injective* for idempotented {lean}`H`. -/
 theorem mulMap_injective : Function.Injective (mulMap A H M) := by
   refine (injective_iff_map_eq_zero _).2 fun z hz ↦ ?_
   obtain ⟨g, hg, -⟩ := exists_eq_tmul_mulMap z
   rw [hg, hz, BalancedTensorProduct.tmul_zero]
 
-/-- **`H ⊗_H M ≃ M` for nondegenerate `M`**: the multiplication map is bijective. -/
+/-- *$`H \otimes_H M \simeq M` for nondegenerate {lean}`M`*: the multiplication map is bijective. -/
 theorem mulMap_bijective (hM : IsNondegenerate A H M) : Function.Bijective (mulMap A H M) :=
   ⟨mulMap_injective, LinearMap.range_eq_top.1 <| by
     rw [range_mulMap, hM.nondegeneratePart_eq_top, Submodule.restrictScalars_top]⟩
 
-/-- **The isomorphism `H ⊗_H M ≃ M`** of a nondegenerate module, given by multiplication. -/
+/-- *The isomorphism $`H \otimes_H M \simeq M`* of a nondegenerate module, given by multiplication.
+-/
 noncomputable def mulLinearEquiv (hM : IsNondegenerate A H M) : TensorOverSelf A H M ≃ₗ[A] M :=
   LinearEquiv.ofBijective (mulMap A H M) (mulMap_bijective hM)
 
@@ -182,7 +192,8 @@ theorem mulLinearEquiv_apply (hM : IsNondegenerate A H M) (z : TensorOverSelf A 
     mulLinearEquiv hM z = mulMap A H M z :=
   LinearEquiv.ofBijective_apply _ _
 
-/-- **The inverse of `H ⊗_H M ≃ M` is `m ↦ e ⊗ m`** for any `e : H` with `e m = m`. -/
+/-- *The inverse of $`H \otimes_H M \simeq M` is $`m \mapsto e \otimes m`* for any $`e : H` with
+$`e m = m`. -/
 theorem mulLinearEquiv_symm_apply (hM : IsNondegenerate A H M) {e : H} {m : M}
     (he : (e : Unitization A H) • m = m) :
     (mulLinearEquiv hM).symm m = tmul A (Unitization A H) e m :=

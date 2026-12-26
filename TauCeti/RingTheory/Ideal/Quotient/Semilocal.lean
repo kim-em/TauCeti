@@ -11,24 +11,28 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal ideals over an ideal with semilocal quotient
 
-The maximal ideals of a commutative ring `R` containing an ideal `𝔞` are the pullbacks of the
-maximal ideals of `R ⧸ 𝔞`. So if the quotient `R ⧸ 𝔞` is semilocal (has only finitely many maximal
-ideals), then `𝔞` lies in only finitely many maximal ideals of `R`. This applies for instance
-when `R ⧸ 𝔞` is Artinian (`IsArtinianRing.setOfPred_isMaximal_finite`), in particular when it is
-finite. It also applies to every nonzero ideal of a Noetherian ring of dimension at most one, such
-as a Dedekind domain: the maximal ideals containing such an ideal are minimal primes over it, and a
-Noetherian ring has only finitely many of those.
+The maximal ideals of a commutative ring $`R` containing an ideal $`\mathfrak{a}` are the pullbacks
+of the maximal ideals of $`R / \mathfrak{a}`. So if the quotient $`R / \mathfrak{a}` is semilocal
+(has only finitely many maximal ideals), then $`\mathfrak{a}` lies in only finitely many maximal
+ideals of $`R`. This applies for instance when $`R / \mathfrak{a}` is Artinian
+({name}`IsArtinianRing.setOfPred_isMaximal_finite`), in particular when it is finite. It also
+applies to every nonzero ideal of a Noetherian ring of dimension at most one, such as a Dedekind
+domain: the maximal ideals containing such an ideal are minimal primes over it, and a Noetherian
+ring has only finitely many of those.
 
 ## Main results
 
-* `Ideal.finite_setOfPred_isMaximal_and_le`: an ideal with semilocal quotient ring lies in only
-  finitely many maximal ideals.
-* `Ideal.finite_setOfPred_isMaximal_and_le_of_ne_bot`: a nonzero ideal of a Noetherian ring of
-  dimension at most one lies in only finitely many maximal ideals.
+* {forward}`Ideal.finite_setOfPred_isMaximal_and_le`: an ideal with semilocal quotient ring lies in
+  only finitely many maximal ideals.
+* {forward}`Ideal.finite_setOfPred_isMaximal_and_le_of_ne_bot`: a nonzero ideal of a Noetherian ring
+  of dimension at most one lies in only finitely many maximal ideals.
 -/
 
 public section
@@ -56,16 +60,16 @@ end Ideal
 
 namespace TauCeti
 
-/-- A maximal ideal of `B` containing the ideal `J` is the preimage of a maximal ideal of
-`B ⧸ J`. -/
+/-- A maximal ideal of {lean}`B` containing the ideal {lean}`J` is the preimage of a maximal ideal
+of $`B / J`. -/
 theorem exists_maximalSpectrum_comap_mk_eq {B : Type*} [CommRing B] {J : Ideal B}
     {m : MaximalSpectrum B} (hJm : J ≤ m.asIdeal) :
     ∃ q : MaximalSpectrum (B ⧸ J), q.asIdeal.comap (Ideal.Quotient.mk J) = m.asIdeal :=
   ⟨⟨_, Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective
     (by rwa [Ideal.mk_ker])⟩, Ideal.comap_map_mk hJm⟩
 
-/-- For a domain `B` finite over a Noetherian domain `A` of dimension at most one, a nonzero
-`b : B` lies in only finitely many maximal ideals of `B`. -/
+/-- For a domain {lean}`B` finite over a Noetherian domain {lean}`A` of dimension at most one, a
+nonzero $`b : B` lies in only finitely many maximal ideals of {lean}`B`. -/
 theorem finite_setOf_mem_maximalSpectrum (A : Type*) {B : Type*} [CommRing A] [IsDomain A]
     [IsNoetherianRing A] [Ring.KrullDimLE 1 A] [CommRing B] [IsDomain B] [Algebra A B]
     [Module.Finite A B] {b : B} (hb : b ≠ 0) :

@@ -8,65 +8,74 @@ module
 public import TauCeti.RingTheory.Huber.WeightedEval.UniversalProperty
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Completion
 public import TauCeti.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The universal property of the completed algebra of `A⟨X⟩_T`
+# The universal property of the completed algebra of $`A\langle X\rangle_T`
 
 Wedhorn's Proposition 5.50 —
-`existsUnique_continuous_ringHom_weightedRestrictedSubring_of_isWeightedVarPowerBounded` — is the
-universal property of the restricted-series ring `A⟨X⟩_T` itself. This file carries it across the
-separated completion: a ring homomorphism `φ : A →+* B` into a complete Hausdorff nonarchimedean
-ring, continuous at zero, together with weight-bounded values `bᵢ`, extends to the completion of
-`A⟨X⟩_T` in exactly one continuous way.
+{name (full := TauCeti.Huber.existsUnique_continuous_ringHom_weightedRestrictedSubring_of_isWeightedVarPowerBounded)}`existsUnique_continuous_ringHom_weightedRestrictedSubring_of_isWeightedVarPowerBounded`
+— is the universal property of the restricted-series ring $`A\langle X\rangle_T` itself. This file
+carries it across the separated completion: a ring homomorphism $`\varphi` from $`A` to $`B` into a
+complete Hausdorff nonarchimedean ring, continuous at zero, together with weight-bounded values
+$`b_i`, extends to the completion of $`A\langle X\rangle_T` in exactly one continuous way.
 
 Neither half is new mathematics; both compose 5.50 with a standard property of the completion.
-Existence is `UniformSpace.Completion.extensionHom` applied to the evaluation homomorphism, which
-is available exactly because the target is already assumed complete and Hausdorff — the same
+Existence is {name}`UniformSpace.Completion.extensionHom` applied to the evaluation homomorphism,
+which is available exactly because the target is already assumed complete and Hausdorff — the same
 hypotheses 5.50 carries, so the completed statement asks for nothing extra. Uniqueness is
-`completion_weightedRestrictedSubring_ringHom_ext_of_continuous`, itself
-`UniformSpace.Completion.ringHom_ext_of_continuous` — two continuous ring homomorphisms out of a
-completion that agree after composing with the coercion are equal — applied to 5.50's own
-uniqueness clause for the restrictions along
-`UniformSpace.Completion.coeRingHom`.
+{forward (full := TauCeti.Huber.completion_weightedRestrictedSubring_ringHom_ext_of_continuous)}`completion_weightedRestrictedSubring_ringHom_ext_of_continuous`,
+itself {name}`UniformSpace.Completion.ringHom_ext_of_continuous` — two continuous ring homomorphisms
+out of a completion that agree after composing with the coercion are equal — applied to 5.50's own
+uniqueness clause for the restrictions along {name}`UniformSpace.Completion.coeRingHom`.
 
-At the trivial weight family `Tᵢ = {1}` the domain is the completed restricted power-series
-algebra `TauCeti.Huber.restrictedMvPowerSeriesCompletion k A`, written `A⟨X₁,…,Xₖ⟩` for an
-arbitrary Tate ring, so this is that algebra's universal property. It is
-stated for a general weight family because nothing in the argument uses triviality.
+At the trivial weight family $`T_i = \{1\}` the domain is the completed restricted power-series
+algebra {name}`TauCeti.Huber.restrictedMvPowerSeriesCompletion` of $`k` and $`A`, written
+$`A\langle X_1,\ldots,X_k\rangle` for an arbitrary Tate ring, so this is that algebra's universal
+property. It is stated for a general weight family because nothing in the argument uses triviality.
 
 Into a complete Hausdorff linearly topologised ring, such as an adic ring, the completed
-restricted-series algebra is free on its variables: a continuous ring homomorphism from `A`
+restricted-series algebra is free on its variables: a continuous ring homomorphism from $`A`
 extends uniquely, for arbitrary values of the variables. Every element of a linearly
 topologised ring is power-bounded, so the universal property applies with no condition
 on the values.
 
 ## Main definitions
 
-* `weightedEvalHomCompletion`: the evaluation homomorphism of 5.50, extended to the completion.
-* `weightedEvalCompletionAlgHomOfIsLinearTopology`: evaluation of the completion of `A⟨X⟩_T` in a
-  complete Hausdorff linearly topologised `A`-algebra at an arbitrary tuple `b : Fin k → B`.
+* {forward (full := TauCeti.Huber.weightedEvalHomCompletion)}`weightedEvalHomCompletion`: the
+  evaluation homomorphism of 5.50, extended to the completion.
+* {forward (full := TauCeti.Huber.weightedEvalCompletionAlgHomOfIsLinearTopology)}`weightedEvalCompletionAlgHomOfIsLinearTopology`:
+  evaluation of the completion of $`A\langle X\rangle_T` in a complete Hausdorff linearly
+  topologised $`A`-algebra at an arbitrary tuple $`b \colon \operatorname{Fin}(k) \to B`.
 
 ## Main results
 
-* `existsUnique_continuous_ringHom_completion_weightedRestrictedSubring`: the `∃!` that the phrase
-  "universal property" names, under `IsWeightBounded`.
+* {forward (full := TauCeti.Huber.existsUnique_continuous_ringHom_completion_weightedRestrictedSubring)}`existsUnique_continuous_ringHom_completion_weightedRestrictedSubring`:
+  the $`\exists!` that the phrase "universal property" names, under
+  {name}`TauCeti.Huber.IsWeightBounded`.
 * existsUnique_continuous_ringHom_completion_weightedRestrictedSubring_of_isWeightedVarPowerBounded
-  — the same under `IsWeightedVarPowerBounded`, the coordinatewise condition Proposition 5.50
-  states. This is the one to cite as 5.50.
-* `existsUnique_continuous_ringHom_restrictedMvPowerSeriesCompletion_of_isLinearTopology` and
-  `existsUnique_continuous_algHom_completion_weightedRestrictedSubring_of_isLinearTopology`: the
-  universal property into a complete Hausdorff linearly topologised ring or `A`-algebra, with no
-  condition on the values of the variables.
-* `completion_weightedRestrictedSubring_ringHom_ext_of_continuous`: the uniqueness half on its own,
-  which asks of the target only a semiring structure and a Hausdorff topology.
-* `weightedEvalHomCompletion_coe`: the value of the extension on the image of `A⟨X⟩_T`. The body of
-  the definition is not exported, so this is how a consumer computes with it.
-* `continuous_weightedEvalHomCompletion`: the extension is continuous.
+  — the same under {name}`TauCeti.Huber.IsWeightedVarPowerBounded`, the coordinatewise condition
+  Proposition 5.50 states. This is the one to cite as 5.50.
+* {forward (full := TauCeti.Huber.existsUnique_continuous_ringHom_restrictedMvPowerSeriesCompletion_of_isLinearTopology)}`existsUnique_continuous_ringHom_restrictedMvPowerSeriesCompletion_of_isLinearTopology`
+  and
+  {forward (full := TauCeti.Huber.existsUnique_continuous_algHom_completion_weightedRestrictedSubring_of_isLinearTopology)}`existsUnique_continuous_algHom_completion_weightedRestrictedSubring_of_isLinearTopology`:
+  the universal property into a complete Hausdorff linearly topologised ring or $`A`-algebra, with
+  no condition on the values of the variables.
+* {forward (full := TauCeti.Huber.completion_weightedRestrictedSubring_ringHom_ext_of_continuous)}`completion_weightedRestrictedSubring_ringHom_ext_of_continuous`:
+  the uniqueness half on its own, which asks of the target only a semiring structure and a Hausdorff
+  topology.
+* {forward (full := TauCeti.Huber.weightedEvalHomCompletion_coe)}`weightedEvalHomCompletion_coe`:
+  the value of the extension on the image of $`A\langle X\rangle_T`. The body of the definition is
+  not exported, so this is how a consumer computes with it.
+* {forward (full := TauCeti.Huber.continuous_weightedEvalHomCompletion)}`continuous_weightedEvalHomCompletion`:
+  the extension is continuous.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 5.50.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.5.3, for
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 5.50.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.5.3, for
   the universal property of restricted power series over an adic ring.
 -/
 
@@ -82,19 +91,20 @@ variable {k : ℕ} {A : Type*} [CommRing A] [TopologicalSpace A] [Nonarchimedean
 /-! ### Uniqueness
 
 Uniqueness asks far less of the target than existence does, so it is proved first, under its own
-hypotheses on `B`. -/
+hypotheses on $`B`. -/
 
 section Uniqueness
 
 variable {B : Type*} [Semiring B] [TopologicalSpace B] [T2Space B]
 
-/-- **A continuous homomorphism out of the completion of `A⟨X⟩_T` is determined by its values on
-the generators.** Two of them agreeing on every constant series *and* every variable are equal.
+/-- *A continuous homomorphism out of the completion of $`A\langle X\rangle_T` is determined by its
+values on the generators.* Two of them agreeing on every constant series _and_ every variable are
+equal.
 
-This is `weightedRestrictedSubring_ringHom_ext_of_continuous` carried across the completion: that
-lemma identifies the two restrictions along `UniformSpace.Completion.coeRingHom`, and
-`UniformSpace.Completion.ringHom_ext_of_continuous` propagates the agreement to the completion
-by density of the image of the coercion. The completeness and `T3Space` hypotheses that the
+This is {name}`weightedRestrictedSubring_ringHom_ext_of_continuous` carried across the completion:
+that lemma identifies the two restrictions along {name}`UniformSpace.Completion.coeRingHom`, and
+{name}`UniformSpace.Completion.ringHom_ext_of_continuous` propagates the agreement to the completion
+by density of the image of the coercion. The completeness and {name}`T3Space` hypotheses that the
 universal property below carries are what the evaluation homomorphism needs in order to exist;
 uniqueness needs neither. -/
 theorem completion_weightedRestrictedSubring_ringHom_ext_of_continuous (hT : IsWeightFamily T)
@@ -123,15 +133,15 @@ section UniversalProperty
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanRing B]
   [CompleteSpace B] [T3Space B] {φ : A →+* B} {b : Fin k → B}
 
-/-- The evaluation homomorphism of Proposition 5.50, extended to the completion of `A⟨X⟩_T`.
-The extension exists because the target is complete and Hausdorff. -/
+/-- The evaluation homomorphism of Proposition 5.50, extended to the completion of
+$`A\langle X\rangle_T`. The extension exists because the target is complete and Hausdorff. -/
 noncomputable def weightedEvalHomCompletion (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0)
     (hb : IsWeightBounded φ T b) :
     Completion (weightedRestrictedSubring T hT) →+* B :=
   Completion.extensionHom (weightedEvalHom hT hφ hb) (continuous_weightedEvalHom hT hφ hb)
 
-/-- The extension is the evaluation homomorphism on the image of `A⟨X⟩_T`. The body of
-`weightedEvalHomCompletion` is not exported, so this is how a consumer computes with it. -/
+/-- The extension is the evaluation homomorphism on the image of $`A\langle X\rangle_T`. The body of
+{name}`weightedEvalHomCompletion` is not exported, so this is how a consumer computes with it. -/
 @[simp]
 theorem weightedEvalHomCompletion_coe (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0)
     (hb : IsWeightBounded φ T b) (f : weightedRestrictedSubring T hT) :
@@ -139,28 +149,28 @@ theorem weightedEvalHomCompletion_coe (hT : IsWeightFamily T) (hφ : ContinuousA
       = weightedEvalHom hT hφ hb f :=
   Completion.extensionHom_coe (weightedEvalHom hT hφ hb) (continuous_weightedEvalHom hT hφ hb) f
 
-/-- The extended evaluation homomorphism is continuous: it is a `UniformSpace.Completion`
+/-- The extended evaluation homomorphism is continuous: it is a {name}`UniformSpace.Completion`
 extension, and those are continuous by construction. -/
 theorem continuous_weightedEvalHomCompletion (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0)
     (hb : IsWeightBounded φ T b) : Continuous (weightedEvalHomCompletion hT hφ hb) :=
   Completion.continuous_extension
 
-/-- **The universal property of the completion of `A⟨X⟩_T`, under `IsWeightBounded`.** Given
-`φ : A →+* B` continuous at zero and weight-bounded values `b`, there is exactly one continuous
-ring homomorphism from the completion of `A⟨X⟩_T` to `B` restricting to `φ` on the constants and
-sending each `Xᵢ` to `bᵢ`.
+/-- *The universal property of the completion of $`A\langle X\rangle_T`, under
+{name}`IsWeightBounded`.* Given {lean}`φ : A →+* B` continuous at zero and weight-bounded values
+{lean}`b`, there is exactly one continuous ring homomorphism from the completion of
+$`A\langle X\rangle_T` to {lean}`B` restricting to {lean}`φ` on the constants and sending each
+$`X_i` to $`b_i`.
 
-This mirrors `existsUnique_continuous_ringHom_weightedRestrictedSubring`, the uncompleted
-statement under the same uniform hypothesis. Proposition 5.50's own hypothesis is the
-coordinatewise one, so the theorem to cite as 5.50 is the `_of_isWeightedVarPowerBounded` form of
-this one, below:
-`existsUnique_continuous_ringHom_completion_weightedRestrictedSubring_of_isWeightedVarPowerBounded`.
+This mirrors {name}`existsUnique_continuous_ringHom_weightedRestrictedSubring`, the uncompleted
+statement under the same uniform hypothesis. Proposition 5.50's own hypothesis is the coordinatewise
+one, so the theorem to cite as 5.50 is the coordinatewise form of this one, below:
+{forward}`existsUnique_continuous_ringHom_completion_weightedRestrictedSubring_of_isWeightedVarPowerBounded`.
 
-As in the uncompleted statement, uniqueness is among *continuous* homomorphisms, and continuity is
-used at both steps of the argument: 5.50 pins `ψ` down on the image of `A⟨X⟩_T` from its values on
-the constants and the variables, by density of the polynomials, and the density of that image in
-the completion carries the agreement the rest of the way. Whether a discontinuous homomorphism
-with the same values can exist is not addressed here. -/
+As in the uncompleted statement, uniqueness is among _continuous_ homomorphisms, and continuity is
+used at both steps of the argument: 5.50 pins $`\psi` down on the image of $`A\langle X\rangle_T`
+from its values on the constants and the variables, by density of the polynomials, and the density
+of that image in the completion carries the agreement the rest of the way. Whether a discontinuous
+homomorphism with the same values can exist is not addressed here. -/
 theorem existsUnique_continuous_ringHom_completion_weightedRestrictedSubring
     (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ T b) :
     ∃! ψ : Completion (weightedRestrictedSubring T hT) →+* B, Continuous ψ ∧
@@ -184,13 +194,13 @@ theorem existsUnique_continuous_ringHom_completion_weightedRestrictedSubring
       (continuous_weightedEvalHomCompletion hT hφ hb)
       (fun a ↦ (hC a).trans (hC₀ a).symm) fun i ↦ (hX i).trans (hX₀ i).symm⟩
 
-/-- **Wedhorn 5.50 for the completed algebra**, under the hypothesis Proposition 5.50 itself
-carries: each weighted variable `φ(Tᵢ) · bᵢ` power-bounded as a set, one index at a time.
+/-- *Wedhorn 5.50 for the completed algebra*, under the hypothesis Proposition 5.50 itself carries:
+each weighted variable $`\varphi(T_i) \cdot b_i` power-bounded as a set, one index at a time.
 
 This is the theorem to cite as 5.50 for the completion. It is the statement above composed with
-`isWeightBounded_of_isWeightedVarPowerBounded`, exactly as
-`existsUnique_continuous_ringHom_weightedRestrictedSubring_of_isWeightedVarPowerBounded` relates
-to its own uniform form. -/
+{name}`isWeightBounded_of_isWeightedVarPowerBounded`, exactly as
+{name}`existsUnique_continuous_ringHom_weightedRestrictedSubring_of_isWeightedVarPowerBounded`
+relates to its own uniform form. -/
 theorem
   existsUnique_continuous_ringHom_completion_weightedRestrictedSubring_of_isWeightedVarPowerBounded
     (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0) (hb : IsWeightedVarPowerBounded φ T b) :
@@ -209,10 +219,11 @@ section LinearTopology
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B]
   [IsLinearTopology B B] [CompleteSpace B] [T2Space B]
 
-/-- **The universal property of `A⟨X₁, …, Xₖ⟩` for linearly topologised targets.** A continuous
-ring homomorphism `φ : A → B` into a complete Hausdorff linearly topologised ring, such as an
-adic ring, extends to exactly one continuous ring homomorphism `A⟨X₁, …, Xₖ⟩ → B` sending each
-`Xᵢ` to a prescribed `bᵢ`, with no condition on the `bᵢ`. -/
+/-- *The universal property of $`A\langle X_1, \ldots, X_k\rangle` for linearly topologised
+targets.* A continuous ring homomorphism $`\varphi : A \to B` into a complete Hausdorff linearly
+topologised ring, such as an adic ring, extends to exactly one continuous ring homomorphism
+$`A\langle X_1, \ldots, X_k\rangle \to B` sending each $`X_i` to a prescribed $`b_i`, with no
+condition on the $`b_i`. -/
 theorem existsUnique_continuous_ringHom_restrictedMvPowerSeriesCompletion_of_isLinearTopology
     {φ : A →+* B} (hφ : Continuous φ) (b : Fin k → B) :
     ∃! ψ : restrictedMvPowerSeriesCompletion k A →+* B, Continuous ψ ∧
@@ -229,8 +240,8 @@ theorem existsUnique_continuous_ringHom_restrictedMvPowerSeriesCompletion_of_isL
 variable [Algebra A B]
 
 /-- Evaluation of the completed restricted-series algebra in a complete Hausdorff linearly
-topologised `A`-algebra (with `algebraMap A B` continuous at `0`) at `b : Fin k → B`
-(EGA I, Ch. 0, §7.5.3). -/
+topologised {lean}`A`-algebra (with {lean}`algebraMap A B` continuous at $`0`) at
+{lean}`b : Fin k → B` (EGA I, Ch. 0, §7.5.3). -/
 noncomputable def weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeightFamily T)
     (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B) :
     Completion (weightedRestrictedSubring T hT) →ₐ[A] B :=
@@ -244,7 +255,7 @@ noncomputable def weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeightF
       rw [algebraMap_completion_weightedRestrictedSubring_apply, weightedEvalHomCompletion_coe,
         weightedEvalHom_weightedC] }
 
-/-- Underlying ring homomorphism of `weightedEvalCompletionAlgHomOfIsLinearTopology`. -/
+/-- Underlying ring homomorphism of {name}`weightedEvalCompletionAlgHomOfIsLinearTopology`. -/
 @[simp]
 theorem coe_weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeightFamily T)
     (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B) :
@@ -256,8 +267,8 @@ theorem coe_weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeightFamily 
         (isWeightBounded_of_isLinearTopology (algebraMap A B) T b) :=
   RingHom.ext fun _ ↦ rfl
 
-/-- On the uncompleted subring, `weightedEvalCompletionAlgHomOfIsLinearTopology` agrees with
-`weightedEvalAlgHomOfIsLinearTopology`. -/
+/-- On the uncompleted subring, {name}`weightedEvalCompletionAlgHomOfIsLinearTopology` agrees with
+{name}`weightedEvalAlgHomOfIsLinearTopology`. -/
 @[simp]
 theorem weightedEvalCompletionAlgHomOfIsLinearTopology_coe (hT : IsWeightFamily T)
     (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B)
@@ -272,7 +283,8 @@ theorem weightedEvalCompletionAlgHomOfIsLinearTopology_coe (hT : IsWeightFamily 
   exact weightedEvalHomCompletion_coe hT hA
     (isWeightBounded_of_isLinearTopology (algebraMap A B) T b) f
 
-/-- `weightedEvalCompletionAlgHomOfIsLinearTopology` sends each coordinate variable `Xᵢ` to `bᵢ`. -/
+/-- {name}`weightedEvalCompletionAlgHomOfIsLinearTopology` sends each coordinate variable $`X_i` to
+$`b_i`. -/
 theorem weightedEvalCompletionAlgHomOfIsLinearTopology_weightedX (hT : IsWeightFamily T)
     (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B) (i : Fin k) :
     weightedEvalCompletionAlgHomOfIsLinearTopology hT hA b
@@ -281,7 +293,7 @@ theorem weightedEvalCompletionAlgHomOfIsLinearTopology_weightedX (hT : IsWeightF
   rw [weightedEvalCompletionAlgHomOfIsLinearTopology_coe,
     weightedEvalAlgHomOfIsLinearTopology_weightedX]
 
-/-- `weightedEvalCompletionAlgHomOfIsLinearTopology` is continuous. -/
+/-- {name}`weightedEvalCompletionAlgHomOfIsLinearTopology` is continuous. -/
 theorem continuous_weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeightFamily T)
     (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B) :
     Continuous (weightedEvalCompletionAlgHomOfIsLinearTopology hT hA b) :=
@@ -290,8 +302,8 @@ theorem continuous_weightedEvalCompletionAlgHomOfIsLinearTopology (hT : IsWeight
   continuous_weightedEvalHomCompletion hT hA
     (isWeightBounded_of_isLinearTopology (algebraMap A B) T b)
 
-/-- **Universal property of the completion of `A⟨X⟩_T` for complete Hausdorff linearly topologised
-`A`-algebras** (EGA I, Ch. 0, §7.5.3). -/
+/-- *Universal property of the completion of $`A\langle X\rangle_T` for complete Hausdorff linearly
+topologised {lean}`A`-algebras* (EGA I, Ch. 0, §7.5.3). -/
 theorem existsUnique_continuous_algHom_completion_weightedRestrictedSubring_of_isLinearTopology
     (hT : IsWeightFamily T) (hA : ContinuousAt (algebraMap A B) 0) (b : Fin k → B) :
     ∃! ψ : Completion (weightedRestrictedSubring T hT) →ₐ[A] B,

@@ -10,41 +10,44 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.RingTheory.Localization.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent spaces and localization at a maximal ideal
 
-Let `p` be a maximal ideal of a commutative ring `R`, and let `Rₚ` be a localization of `R` at
-`p`. The map from `R` to `Rₚ` identifies the cotangent space `p / p²` with the cotangent space
-`pRₚ / (pRₚ)²` of the local ring `Rₚ`. This file constructs that identification and proves that
-it is semilinear for the canonical equivalence between the two residue fields. So the two
-cotangent spaces have the same dimension, and when `Rₚ` is Noetherian its regularity can be read
-off from the dimension of `p / p²` over `R / p`.
+Let $`p` be a maximal ideal of a commutative ring $`R`, and let $`R_p` be a localization of $`R` at
+$`p`. The map from $`R` to $`R_p` identifies the cotangent space $`p / p^2` with the cotangent space
+$`pR_p / (pR_p)^2` of the local ring $`R_p`. This file constructs that identification and proves
+that it is semilinear for the canonical equivalence between the two residue fields. So the two
+cotangent spaces have the same dimension, and when $`R_p` is Noetherian its regularity can be read
+off from the dimension of $`p / p^2` over $`R / p`.
 
 This is the localization bridge used to compare the augmentation-ideal model of the tangent
 space of an affine group with the Zariski tangent space of its spectrum at the identity.
 
-The file also has a lemma at an arbitrary prime `q` of a ring `A`,
-`Ideal.exists_lift_linearIndependent_toCotangent`: a finite family in the maximal ideal of a
-localization of `A` at `q` can be cleared of denominators while preserving linear independence
+The file also has a lemma at an arbitrary prime $`q` of a ring $`A`,
+{forward}`Ideal.exists_lift_linearIndependent_toCotangent`: a finite family in the maximal ideal of
+a localization of $`A` at $`q` can be cleared of denominators while preserving linear independence
 of its cotangent classes and its product up to a unit.
 
 ## Main declarations
 
-* `Ideal.exists_lift_linearIndependent_toCotangent`: clears denominators in a finite family
+* {forward}`Ideal.exists_lift_linearIndependent_toCotangent`: clears denominators in a finite family
   with linearly independent cotangent classes.
-* `Ideal.cotangentLocalizationEquiv`: localization at a maximal ideal preserves the cotangent
-  space.
-* `Ideal.cotangentLocalizationEquiv_smul`: the equivalence is semilinear for the canonical
+* {forward}`Ideal.cotangentLocalizationEquiv`: localization at a maximal ideal preserves the
+  cotangent space.
+* {forward}`Ideal.cotangentLocalizationEquiv_smul`: the equivalence is semilinear for the canonical
   residue-field equivalence.
-* `Ideal.finrank_cotangent_eq_finrank_cotangentSpace`: the two cotangent spaces have the same
-  dimension over their residue fields.
-* `Ideal.isRegularLocalRing_iff_finrank_cotangent`: a Noetherian `Rₚ` is regular exactly when
-  `p / p²` has dimension `dim Rₚ`.
+* {forward}`Ideal.finrank_cotangent_eq_finrank_cotangentSpace`: the two cotangent spaces have the
+  same dimension over their residue fields.
+* {forward}`Ideal.isRegularLocalRing_iff_finrank_cotangent`: a Noetherian $`R_p` is regular exactly
+  when $`p / p^2` has dimension $`\dim R_p`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §10.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §10.a.
 -/
 
 public section
@@ -53,10 +56,10 @@ open IsLocalRing
 
 namespace Ideal
 
-/-- Let `L` be a localization of `A` at a prime `q`. A finite family in the maximal ideal of `L`
-with linearly independent cotangent classes admits representatives in `A` whose images still
-have linearly independent cotangent classes and whose product agrees with the original product
-in `L` up to a unit. -/
+/-- Let {lean}`L` be a localization of {lean}`A` at a prime {lean}`q`. A finite family in the
+maximal ideal of {lean}`L` with linearly independent cotangent classes admits representatives in
+{lean}`A` whose images still have linearly independent cotangent classes and whose product agrees
+with the original product in {lean}`L` up to a unit. -/
 theorem exists_lift_linearIndependent_toCotangent {A L : Type*} [CommRing A] [CommRing L]
     [Algebra A L] (q : Ideal A) [q.IsPrime] [IsLocalization.AtPrime L q] [IsLocalRing L]
     {ι : Type*} [Fintype ι] (f : ι → maximalIdeal L)
@@ -86,7 +89,7 @@ variable (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime
 private theorem le_comap_maximalIdeal : p ≤ (maximalIdeal Rₚ).comap (Algebra.ofId R Rₚ) :=
   (IsLocalization.AtPrime.under_maximalIdeal Rₚ p).ge
 
-/-- The cotangent map `p / p² → pRₚ / (pRₚ)²` induced by localization is bijective. -/
+/-- The cotangent map $`p / p^2 \to pR_p / (pR_p)^2` induced by localization is bijective. -/
 private theorem mapCotangent_algebraMap_bijective :
     Function.Bijective (p.mapCotangent (maximalIdeal Rₚ) (Algebra.ofId R Rₚ)
       (le_comap_maximalIdeal p Rₚ)) := by
@@ -108,12 +111,12 @@ private theorem mapCotangent_algebraMap_bijective :
       simpa using add_mem (Ideal.pow_le_self two_ne_zero hy) hz
     exact ⟨p.toCotangent ⟨x, hx⟩, (toCotangent_eq _).2 hy⟩
 
-/-- The canonical linear equivalence `p / p² ≃ pRₚ / (pRₚ)²` induced by localization. -/
+/-- The canonical linear equivalence $`p / p^2 \simeq pR_p / (pR_p)^2` induced by localization. -/
 noncomputable def cotangentLocalizationEquiv :
     p.Cotangent ≃ₗ[R] (maximalIdeal Rₚ).Cotangent :=
   .ofBijective _ (mapCotangent_algebraMap_bijective p Rₚ)
 
-/-- On a class represented by `x ∈ p`, the cotangent localization equivalence is induced by the
+/-- On a class represented by $`x \in p`, the cotangent localization equivalence is induced by the
 ring localization map. -/
 @[simp]
 theorem cotangentLocalizationEquiv_toCotangent (x : p) :
@@ -123,7 +126,7 @@ theorem cotangentLocalizationEquiv_toCotangent (x : p) :
   (rfl)
 
 /-- The cotangent localization equivalence is semilinear for the canonical equivalence between
-the residue field `R / p` and the residue field of `Rₚ`. -/
+the residue field $`R / p` and the residue field of {lean}`Rₚ`. -/
 @[simp]
 theorem cotangentLocalizationEquiv_smul (r : R ⧸ p) (x : p.Cotangent) :
     cotangentLocalizationEquiv p Rₚ (r • x) =
@@ -132,8 +135,9 @@ theorem cotangentLocalizationEquiv_smul (r : R ⧸ p) (x : p.Cotangent) :
   simp [← Ideal.Quotient.algebraMap_eq,
     IsScalarTower.algebraMap_apply R Rₚ (Rₚ ⧸ maximalIdeal Rₚ)]
 
-/-- Localization at a maximal ideal `p` preserves the dimension of the cotangent space: `p / p²`
-over `R / p` has the dimension of the cotangent space of `Rₚ` over its residue field. -/
+/-- Localization at a maximal ideal {lean}`p` preserves the dimension of the cotangent space:
+$`p / p^2` over $`R / p` has the dimension of the cotangent space of {lean}`Rₚ` over its residue
+field. -/
 theorem finrank_cotangent_eq_finrank_cotangentSpace :
     Module.finrank (R ⧸ p) p.Cotangent =
       Module.finrank (IsLocalRing.ResidueField Rₚ) (CotangentSpace Rₚ) := by
@@ -144,8 +148,8 @@ theorem finrank_cotangent_eq_finrank_cotangentSpace :
     (cotangentLocalizationEquiv_smul p Rₚ)
   rw [Module.finrank, Module.finrank, ← Cardinal.toNat_lift, h, Cardinal.toNat_lift]
 
-/-- A Noetherian localization `Rₚ` at a maximal ideal `p` is a regular local ring if and only if
-`p / p²` has dimension `dim Rₚ` over `R / p`. -/
+/-- A Noetherian localization {lean}`Rₚ` at a maximal ideal {lean}`p` is a regular local ring if and
+only if $`p / p^2` has dimension $`\dim R_p` over $`R / p`. -/
 theorem isRegularLocalRing_iff_finrank_cotangent [IsNoetherianRing Rₚ] :
     IsRegularLocalRing Rₚ ↔
       (Module.finrank (R ⧸ p) p.Cotangent : WithBot ℕ∞) = ringKrullDim Rₚ := by

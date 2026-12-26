@@ -6,29 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisibility and kernel criteria under `p`-power approximation
+# Divisibility and kernel criteria under $`p`-power approximation
 
 General commutative-semiring criteria for transferring divisibility and principal-ideal kernels
-along a ring homomorphism `h : A →+* B` when every element of `B` admits `p`-power approximations
-from `A` modulo an element `μ` in the kernel:
+along a ring homomorphism $`h` from $`A` to $`B` when every element of $`B` admits $`p`-power
+approximations from $`A` modulo an element $`\mu` in the kernel:
 
-* `RingHom.dvd_of_forall_map_eq_zero`: transfers divisibility by `h ν` from a family of
-  homomorphisms `θA : ι → A →+* R` to a commuting family `θB : ι → B →+* R`.
-* `RingHom.dvd_of_forall_iterate_map_eq_zero`: specialization to iterated endomorphisms
-  `θA ∘ φA^[s j]` and `θB ∘ φB^[s j]`.
-* `RingHom.ker_eq_span_singleton_of_approx`: deduces `ker θB = Ideal.span {h ξ}` from
-  `ker θA = Ideal.span {ξ}` under `p`-power approximation modulo `μ ∈ ker θA`.
+* {forward}`RingHom.dvd_of_forall_map_eq_zero`: transfers divisibility by $`h \nu` from a family of
+  homomorphisms $`\theta_A` from $`A` to $`R` to a commuting family $`\theta_B` from $`B` to $`R`,
+  both indexed by $`\iota`.
+* {forward}`RingHom.dvd_of_forall_iterate_map_eq_zero`: specialization to iterated endomorphisms
+  $`\theta_A \circ \varphi_A^{[s(j)]}` and $`\theta_B \circ \varphi_B^{[s(j)]}`.
+* {forward}`RingHom.ker_eq_span_singleton_of_approx`: deduces $`\ker \theta_B = (h(\xi))` from
+  $`\ker \theta_A = (\xi)` under $`p`-power approximation modulo $`\mu \in \ker \theta_A`.
 
 ## References
 
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), 485–571.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean`
-  (`New.Period.BPlus.dvd_of_thetaBPlus_frobEnd_eq_zero`, `New.Period.thetaBPlus_eq_zero_iff`).
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), 485–571.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's
+  divisibility lemma for thetaBPlus along Frobenius iterates, the source's characterization of the
+  kernel of thetaBPlus).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
@@ -37,8 +45,8 @@ namespace RingHom
 
 variable {A B R : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring R]
 
-/-- Transfer of simultaneous-kernel divisibility from `A` to `B` along a `p`-power approximation
-modulo an element `μ` killed by every `θA j`. -/
+/-- Transfer of simultaneous-kernel divisibility from {lean}`A` to {lean}`B` along a {lean}`p`-power
+approximation modulo an element {lean}`μ` killed by every $`\theta_A(j)`. -/
 theorem dvd_of_forall_map_eq_zero {ι : Type*} (h : A →+* B) (θA : ι → A →+* R)
     (θB : ι → B →+* R) (hθ : ∀ (j : ι) (a : A), θB j (h a) = θA j a) {p μ ν : A}
     (hp : IsUnit (h p)) (hμ : ∀ j : ι, θA j μ = 0) {y : B}
@@ -53,8 +61,9 @@ theorem dvd_of_forall_map_eq_zero {ι : Type*} (h : A →+* B) (θA : ι → A �
   exact (hp.pow n).dvd_mul_left.mp
     (hyn ▸ dvd_add (map_dvd h hνa) ((map_dvd h hνμ).mul_right _))
 
-/-- Transfer of iterated-endomorphism kernel divisibility from `A` to `B` along `p`-power
-approximations modulo an element `μ` killed by all `θA ∘ φA^[s j]`. -/
+/-- Transfer of iterated-endomorphism kernel divisibility from {lean}`A` to {lean}`B` along
+{lean}`p`-power approximations modulo an element {lean}`μ` killed by all
+$`\theta_A \circ \varphi_A^{[s(j)]}`. -/
 theorem dvd_of_forall_iterate_map_eq_zero (h : A →+* B) (φA : A →+* A) (φB : B →+* B)
     (hφ : ∀ a : A, φB (h a) = h (φA a)) (θA : A →+* R) (θB : B →+* R)
     (hθ : ∀ a : A, θB (h a) = θA a) {p μ ν : A} (hp : IsUnit (h p)) {s : ℕ → ℕ}
@@ -73,7 +82,8 @@ theorem dvd_of_forall_iterate_map_eq_zero (h : A →+* B) (φA : A →+* A) (φB
   simpa only [ψA, ψB, RingHom.comp_apply, RingHom.coe_pow] using
     (congrArg θB hcomm).trans (hθ _)
 
-/-- Under `p`-power approximation modulo `μ ∈ ker θA`, `ker θA = (ξ)` gives `ker θB = (h ξ)`. -/
+/-- Under {lean}`p`-power approximation modulo {lean}`μ ∈ ker θA`, $`\ker \theta_A = (\xi)` gives
+$`\ker \theta_B = (h(\xi))`. -/
 theorem ker_eq_span_singleton_of_approx (θB : B →+* R) (h : A →+* B) (θA : A →+* R)
     (hθ : ∀ a : A, θB (h a) = θA a) {p ξ μ : A} (hp : IsUnit (h p)) (hμ : θA μ = 0)
     (hker : ∀ a : A, θA a = 0 ↔ ξ ∣ a)

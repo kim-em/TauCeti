@@ -10,58 +10,66 @@ public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Ideal.Span
 public import TauCeti.Algebra.Algebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotented algebras and their nondegenerate modules
 
-A (not necessarily unital) ring `H` is *idempotented*, or *locally unital*, if every finite subset
-of `H` admits an idempotent `e` with `e * x = x = x * e` for all `x` in the subset. Such an `H` is
-the union of its corner rings `eHe`, each of which is unital with unit `e`. The basic example is
-the Hecke algebra of locally constant compactly supported functions on a locally profinite group
-with coefficients in a ring `A` in which the pro-orders of small compact open subgroups are
-invertible: its local units are the normalised characteristic functions of those subgroups, and
-its nondegenerate modules are the smooth representations of the group over `A`.
+A (not necessarily unital) ring $`H` is _idempotented_, or _locally unital_, if every finite subset
+of $`H` admits an idempotent $`e` with $`e \cdot x = x = x \cdot e` for all $`x` in the subset. Such
+an $`H` is the union of its corner rings $`eHe`, each of which is unital with unit $`e`. The basic
+example is the Hecke algebra of locally constant compactly supported functions on a locally
+profinite group with coefficients in a ring $`A` in which the pro-orders of small compact open
+subgroups are invertible: its local units are the normalised characteristic functions of those
+subgroups, and its nondegenerate modules are the smooth representations of the group over $`A`.
 
-A left module over a nonunital `A`-algebra `H` is the same as a unital module over its forced
-unitization `Unitization A H = A ⊕ H`, and we work with the latter. Such a module `M` is
-*nondegenerate* if `H • M = M`. When `H` is idempotented this means that every `m : M` has a local
-unit, an idempotent `e : H` with `e • m = m`, and then every finite subset of `M` has a common local
-unit.
+A left module over a nonunital $`A`-algebra $`H` is the same as a unital module over its forced
+unitization $`\operatorname{Unitization}(A, H) = A \oplus H`, and we work with the latter. Such a
+module $`M` is _nondegenerate_ if $`H \cdot M = M`. When $`H` is idempotented this means that every
+$`m : M` has a local unit, an idempotent $`e : H` with $`e \cdot m = m`, and then every finite
+subset of $`M` has a common local unit.
 
 ## Main definitions
 
-* `TauCeti.IsIdempotented H`: every finite subset of `H` has an idempotent two-sided local unit.
-* `TauCeti.nondegeneratePart A H M`: the submodule `H • M` spanned by the elements `h • m`.
-* `TauCeti.IsNondegenerate A H M`: the module `M` satisfies `H • M = M`.
-* `TauCeti.IsNondegenerate.module`: over a unital `H`, the `H`-module structure of a
+* {forward}`TauCeti.IsIdempotented` of $`H`: every finite subset of $`H` has an idempotent two-sided
+  local unit.
+* {forward}`TauCeti.nondegeneratePart` of $`A`, $`H` and $`M`: the submodule $`H \cdot M` spanned by
+  the elements $`h \cdot m`.
+* {forward}`TauCeti.IsNondegenerate` of $`A`, $`H` and $`M`: the module $`M` satisfies
+  $`H \cdot M = M`.
+* {forward}`TauCeti.IsNondegenerate.module`: over a unital $`H`, the $`H`-module structure of a
   nondegenerate module.
 
 ## Main results
 
-* `TauCeti.IsIdempotented.iUnion_corner`: an idempotented ring is the union of its corners `eHe`,
-  and these form a directed family (`TauCeti.IsIdempotented.directed_corner`).
-* `TauCeti.IsIdempotented.subsingleton_of_mul_eq_zero`: a nontrivial ring with the zero
+* {forward}`TauCeti.IsIdempotented.iUnion_corner`: an idempotented ring is the union of its corners
+  $`eHe`, and these form a directed family ({forward}`TauCeti.IsIdempotented.directed_corner`).
+* {forward}`TauCeti.IsIdempotented.subsingleton_of_mul_eq_zero`: a nontrivial ring with the zero
   multiplication is not idempotented.
-* `TauCeti.mem_nondegeneratePart_iff`: over an idempotented `H`, the elements of `H • M` are
-  exactly those fixed by some idempotent of `H`.
-* `TauCeti.IsNondegenerate.exists_isIdempotentElem_forall_smul_eq`: finitely many elements of a
-  nondegenerate module have a common idempotent local unit.
-* `TauCeti.inl_smul_eq_inr_smul`: the scalar `a : A` acts on `m` as `a • e` for any local unit
-  `e` of `m`. Hence (`TauCeti.IsNondegenerate.map_smul_of_map_inr_smul`) an additive map out of a
-  nondegenerate module commuting with the action of `H` is linear over `Unitization A H`.
-* `TauCeti.IsNondegenerate.of_injective`, `TauCeti.IsNondegenerate.of_surjective`: submodules
-  and quotients of nondegenerate modules are nondegenerate.
-* `TauCeti.isNondegenerate_iff_le_nondegeneratePart`: `H • M` is the largest nondegenerate
-  submodule of `M`.
-* `TauCeti.isNondegenerate_span_singleton`: the principal left ideals `He` are nondegenerate.
-* `TauCeti.isNondegenerate_iff_one_smul`: over a unital `H`, a module is nondegenerate exactly when
-  `1 ∈ H` acts as the identity.
+* {forward}`TauCeti.mem_nondegeneratePart_iff`: over an idempotented $`H`, the elements of
+  $`H \cdot M` are exactly those fixed by some idempotent of $`H`.
+* {forward}`TauCeti.IsNondegenerate.exists_isIdempotentElem_forall_smul_eq`: finitely many elements
+  of a nondegenerate module have a common idempotent local unit.
+* {forward}`TauCeti.inl_smul_eq_inr_smul`: the scalar $`a : A` acts on $`m` as $`a \cdot e` for any
+  local unit $`e` of $`m`. Hence ({forward}`TauCeti.IsNondegenerate.map_smul_of_map_inr_smul`) an
+  additive map out of a nondegenerate module commuting with the action of $`H` is linear over
+  {forward_lean}`Unitization A H`.
+* {forward}`TauCeti.IsNondegenerate.of_injective`, {forward}`TauCeti.IsNondegenerate.of_surjective`:
+  submodules and quotients of nondegenerate modules are nondegenerate.
+* {forward}`TauCeti.isNondegenerate_iff_le_nondegeneratePart`: $`H \cdot M` is the largest
+  nondegenerate submodule of $`M`.
+* {forward}`TauCeti.isNondegenerate_span_singleton`: the principal left ideals $`He` are
+  nondegenerate.
+* {forward}`TauCeti.isNondegenerate_iff_one_smul`: over a unital $`H`, a module is nondegenerate
+  exactly when $`1 \in H` acts as the identity.
 
 ## References
 
-* J. N. Bernstein, *Draft of: Representations of p-adic groups*, lectures written by K. E. Rumelhart
+* J. N. Bernstein, _Draft of: Representations of p-adic groups_, lectures written by K. E. Rumelhart
   (1992), Chapter I, §2.1.
-* J. N. Bernstein, *Le "centre" de Bernstein*, edited by P. Deligne, in *Représentations des groupes
+* J. N. Bernstein, _Le "centre" de Bernstein_, edited by P. Deligne, in *Représentations des groupes
   réductifs sur un corps local*, Hermann, Paris (1984), §1.1–§1.2.
 -/
 
@@ -69,9 +77,9 @@ public section
 
 namespace TauCeti
 
-/-- A multiplicative structure `H` is *idempotented* (or *locally unital*) if every finite subset
-of `H` has a two-sided local unit which is idempotent: an `e` with `e * e = e` and
-`e * x = x = x * e` for every `x` in the subset. -/
+/-- A multiplicative structure {lean}`H` is _idempotented_ (or _locally unital_) if every finite
+subset of {lean}`H` has a two-sided local unit which is idempotent: an $`e` with $`e \cdot e = e`
+and $`e \cdot x = x = x \cdot e` for every $`x` in the subset. -/
 class IsIdempotented (H : Type*) [Mul H] : Prop where
   /-- Every finite subset has an idempotent two-sided local unit. -/
   exists_isIdempotentElem (s : Finset H) :
@@ -79,26 +87,26 @@ class IsIdempotented (H : Type*) [Mul H] : Prop where
 
 namespace IsIdempotented
 
-/-- A unital multiplicative structure is idempotented, with local unit `1`. -/
+/-- A unital multiplicative structure is idempotented, with local unit $`1`. -/
 instance (priority := 100) of_mulOneClass (H : Type*) [MulOneClass H] : IsIdempotented H :=
   ⟨fun _ ↦ ⟨1, .one, fun x _ ↦ ⟨one_mul x, mul_one x⟩⟩⟩
 
 variable {H : Type*} [Semigroup H] [IsIdempotented H]
 
-/-- Every finite subset of an idempotented semigroup lies in the corner `eHe` of an idempotent. -/
+/-- Every finite subset of an idempotented semigroup lies in the corner $`eHe` of an idempotent. -/
 theorem exists_subset_corner (s : Finset H) :
     ∃ e : H, IsIdempotentElem e ∧ (s : Set H) ⊆ Subsemigroup.corner e := by
   obtain ⟨e, he, hs⟩ := exists_isIdempotentElem s
   exact ⟨e, he, fun x hx ↦ (Subsemigroup.mem_corner_iff he).2 (hs x hx)⟩
 
-/-- An idempotented semigroup is the union of its corners `eHe` over all idempotents `e`. -/
+/-- An idempotented semigroup is the union of its corners $`eHe` over all idempotents $`e`. -/
 theorem iUnion_corner :
     ⋃ e : {e : H // IsIdempotentElem e}, (Subsemigroup.corner e.val : Set H) = Set.univ := by
   refine Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 ?_
   obtain ⟨e, he, hx⟩ := exists_subset_corner {x}
   exact ⟨⟨e, he⟩, hx (by simp)⟩
 
-/-- The corners `eHe` of an idempotented semigroup form a directed family. -/
+/-- The corners $`eHe` of an idempotented semigroup form a directed family. -/
 theorem directed_corner :
     Directed (· ≤ ·) fun e : {e : H // IsIdempotentElem e} ↦ Subsemigroup.corner e.val := by
   classical
@@ -113,9 +121,9 @@ theorem directed_corner :
     · rw [← hxr, mul_assoc, hr]
   exact ⟨⟨f, hf⟩, key e₁ he₁ (hs e₁ (by simp)), key e₂ he₂ (hs e₂ (by simp))⟩
 
-/-- An idempotented structure with zero multiplication is trivial: every `x` equals `e * x = 0`
-for a local unit `e`. In particular a nonzero ring with the zero multiplication is not
-idempotented. -/
+/-- An idempotented structure with zero multiplication is trivial: every $`x` equals
+$`e \cdot x = 0` for a local unit $`e`. In particular a nonzero ring with the zero multiplication is
+not idempotented. -/
 theorem subsingleton_of_mul_eq_zero {H : Type*} [Mul H] [Zero H] [IsIdempotented H]
     (h : ∀ x y : H, x * y = 0) : Subsingleton H := by
   classical
@@ -125,10 +133,10 @@ theorem subsingleton_of_mul_eq_zero {H : Type*} [Mul H] [Zero H] [IsIdempotented
 
 end IsIdempotented
 
-/-- Finitely supported functions `ι →₀ R`, for `R` with `0` and `1`, are idempotented under
-pointwise multiplication: the indicator function of a finite set containing the supports is a
-local unit. When `R` is a ring, `ι →₀ R` is a nonunital ring, which has no unit when `ι` is
-infinite and `R` is nontrivial. -/
+/-- Finitely supported functions {lean}`ι →₀ R`, for {lean}`R` with $`0` and $`1`, are idempotented
+under pointwise multiplication: the indicator function of a finite set containing the supports is a
+local unit. When {lean}`R` is a ring, {lean}`ι →₀ R` is a nonunital ring, which has no unit when
+{lean}`ι` is infinite and {lean}`R` is nontrivial. -/
 instance (ι R : Type*) [MulZeroOneClass R] : IsIdempotented (ι →₀ R) := by
   classical
   refine ⟨fun s ↦ ⟨Finsupp.indicator (s.biUnion Finsupp.support) fun _ _ ↦ 1, ?_, ?_⟩⟩
@@ -153,48 +161,51 @@ variable (A H : Type*) [CommSemiring A] [NonUnitalSemiring H] [Module A H]
   (M : Type*) [AddCommMonoid M] [Module (Unitization A H) M]
 
 open Pointwise in
-/-- The *nondegenerate part* `H • M` of a module `M` over the unitization `A ⊕ H` of a nonunital
-`A`-algebra `H`: the submodule spanned by the elements `h • m` with `h : H` and `m : M`, that is,
-the pointwise action of `H ⊆ A ⊕ H` on the submodule `⊤`. -/
+/-- The _nondegenerate part_ $`H \cdot M` of a module {lean}`M` over the unitization $`A \oplus H`
+of a nonunital {lean}`A`-algebra {lean}`H`: the submodule spanned by the elements $`h \cdot m` with
+$`h : H` and $`m : M`, that is, the pointwise action of $`H \subseteq A \oplus H` on the submodule
+{lean}`(⊤ : Submodule (Unitization A H) M)`. -/
 def nondegeneratePart : Submodule (Unitization A H) M :=
   Set.range (Unitization.inr : H → Unitization A H) • (⊤ : Submodule (Unitization A H) M)
 
-/-- A module `M` over the unitization `A ⊕ H` of a nonunital `A`-algebra `H` is *nondegenerate*
-if `H • M = M`. -/
+/-- A module {lean}`M` over the unitization $`A \oplus H` of a nonunital {lean}`A`-algebra {lean}`H`
+is _nondegenerate_ if $`H \cdot M = M`. -/
 def IsNondegenerate : Prop :=
   nondegeneratePart A H M = ⊤
 
 variable {A H M}
 
-/-- A module is nondegenerate exactly when `H • M = M`. -/
+/-- A module is nondegenerate exactly when $`H \cdot M = M`. -/
 theorem isNondegenerate_iff_nondegeneratePart_eq_top :
     IsNondegenerate A H M ↔ nondegeneratePart A H M = ⊤ :=
   Iff.rfl
 
-/-- In a nondegenerate module `M`, the submodule `H • M` is everything. -/
+/-- In a nondegenerate module {lean}`M`, the submodule $`H \cdot M` is everything. -/
 theorem IsNondegenerate.nondegeneratePart_eq_top (hM : IsNondegenerate A H M) :
     nondegeneratePart A H M = ⊤ :=
   hM
 
-/-- Every element `h • m` lies in `H • M`. -/
+/-- Every element $`h \cdot m` lies in $`H \cdot M`. -/
 @[simp]
 theorem inr_smul_mem_nondegeneratePart (h : H) (m : M) :
     (h : Unitization A H) • m ∈ nondegeneratePart A H M :=
   Submodule.mem_set_smul_of_mem_mem ⟨h, rfl⟩ Submodule.mem_top
 
-/-- `H • M` is contained in a submodule `N` exactly when `N` contains every `h • m`. -/
+/-- $`H \cdot M` is contained in a submodule {lean}`N` exactly when {lean}`N` contains every
+$`h \cdot m`. -/
 theorem nondegeneratePart_le_iff {N : Submodule (Unitization A H) M} :
     nondegeneratePart A H M ≤ N ↔ ∀ (h : H) (m : M), (h : Unitization A H) • m ∈ N := by
   rw [nondegeneratePart, Submodule.set_smul_le_iff]
   exact ⟨fun hN h m ↦ hN ⟨h, rfl⟩ Submodule.mem_top, fun hN _ m ⟨h, hh⟩ _ ↦ hh ▸ hN h m⟩
 
-/-- The nondegenerate part vanishes exactly when `H` acts by zero. -/
+/-- The nondegenerate part vanishes exactly when {lean}`H` acts by zero. -/
 theorem nondegeneratePart_eq_bot_iff :
     nondegeneratePart A H M = ⊥ ↔ ∀ (h : H) (m : M), (h : Unitization A H) • m = 0 := by
   simp [← le_bot_iff, nondegeneratePart_le_iff]
 
-/-- An element of the unitization `A ⊕ H` lying in `H • (A ⊕ H)` lies in `H`: the left ideal
-`H • (A ⊕ H)` is contained in the kernel of the projection `A ⊕ H → A`. -/
+/-- An element of the unitization $`A \oplus H` lying in $`H \cdot (A \oplus H)` lies in {lean}`H`:
+the left ideal $`H \cdot (A \oplus H)` is contained in the kernel of the projection
+$`A \oplus H \to A`. -/
 theorem inr_snd_eq_of_mem_nondegeneratePart {u : Unitization A H}
     (hu : u ∈ nondegeneratePart A H (Unitization A H)) : (u.snd : Unitization A H) = u := by
   have hle : nondegeneratePart A H (Unitization A H) ≤
@@ -219,20 +230,22 @@ theorem IsNondegenerate.of_surjective {N : Type*} [AddCommMonoid N] [Module (Uni
     LinearMap.range_eq_map, ← hM.nondegeneratePart_eq_top]
   exact map_nondegeneratePart_le f
 
-/-- If `e • m = m` and `f * e = e`, then `f • m = m`. -/
+/-- If $`e \cdot m = m` and $`f \cdot e = e`, then $`f \cdot m = m`. -/
 theorem inr_smul_eq_of_mul_eq {e f : H} {m : M} (hm : (e : Unitization A H) • m = m)
     (hfe : f * e = e) : (f : Unitization A H) • m = m := by
   rw [← hm, smul_smul, ← Unitization.inr_mul, hfe]
 
-/-- The scalar `a : A` acts on an element `m` as the element `a • e` of `H`, for any `e : H`
-fixing `m`. Thus on nondegenerate modules the action of `A` is determined by that of `H`. -/
+/-- The scalar $`a : A` acts on an element {lean}`m` as the element $`a \cdot e` of {lean}`H`, for
+any $`e : H` fixing {lean}`m`. Thus on nondegenerate modules the action of {lean}`A` is determined
+by that of {lean}`H`. -/
 theorem inl_smul_eq_inr_smul {e : H} {m : M} (hm : (e : Unitization A H) • m = m) (a : A) :
     (Unitization.inl a : Unitization A H) • m = ((a • e : H) : Unitization A H) • m := by
   conv_lhs => rw [← hm]
   rw [smul_smul, Unitization.inl_mul_inr]
 
-/-- An additive map out of a nondegenerate module which commutes with the action of `H` is
-linear over the unitization `A ⊕ H`: the action of `A` is determined by that of `H`. -/
+/-- An additive map out of a nondegenerate module which commutes with the action of {lean}`H` is
+linear over the unitization $`A \oplus H`: the action of {lean}`A` is determined by that of
+{lean}`H`. -/
 theorem IsNondegenerate.map_smul_of_map_inr_smul (hM : IsNondegenerate A H M) {N : Type*}
     [AddCommMonoid N] [Module (Unitization A H) N] (f : M →+ N)
     (hf : ∀ (h : H) (m : M), f ((h : Unitization A H) • m) = (h : Unitization A H) • f m)
@@ -248,8 +261,8 @@ theorem IsNondegenerate.map_smul_of_map_inr_smul (hM : IsNondegenerate A H M) {N
 
 variable [IsIdempotented H]
 
-/-- Over an idempotented algebra `H`, an element lies in `H • M` exactly when some idempotent of
-`H` fixes it. -/
+/-- Over an idempotented algebra {lean}`H`, an element lies in $`H \cdot M` exactly when some
+idempotent of {lean}`H` fixes it. -/
 theorem mem_nondegeneratePart_iff {m : M} :
     m ∈ nondegeneratePart A H M ↔
       ∃ e : H, IsIdempotentElem e ∧ (e : Unitization A H) • m = m := by
@@ -275,8 +288,8 @@ theorem mem_nondegeneratePart_iff {m : M} :
       inr_smul_eq_of_mul_eq he₂ (hs e₂ (by simp)).1]
   | zero => exact ⟨0, .zero, smul_zero _⟩
 
-/-- Over an idempotented algebra `H`, a module is nondegenerate exactly when each of its elements
-is fixed by some idempotent of `H`. -/
+/-- Over an idempotented algebra {lean}`H`, a module is nondegenerate exactly when each of its
+elements is fixed by some idempotent of {lean}`H`. -/
 theorem isNondegenerate_iff :
     IsNondegenerate A H M ↔
       ∀ m : M, ∃ e : H, IsIdempotentElem e ∧ (e : Unitization A H) • m = m := by
@@ -324,7 +337,7 @@ theorem isNondegenerate_nondegeneratePart :
   exact ⟨e, he, Subtype.ext hem⟩
 
 /-- A submodule is nondegenerate exactly when it is contained in the nondegenerate part:
-`H • M` is the largest nondegenerate submodule of `M`. -/
+$`H \cdot M` is the largest nondegenerate submodule of {lean}`M`. -/
 theorem isNondegenerate_iff_le_nondegeneratePart (N : Submodule (Unitization A H) M) :
     IsNondegenerate A H N ↔ N ≤ nondegeneratePart A H M := by
   refine ⟨fun hN ↦ ?_, fun hN ↦ isNondegenerate_nondegeneratePart.of_injective
@@ -335,7 +348,7 @@ theorem isNondegenerate_iff_le_nondegeneratePart (N : Submodule (Unitization A H
   rw [← hem]
   exact inr_smul_mem_nondegeneratePart e m
 
-/-- The principal left ideal `He` generated by an element of an idempotented algebra is a
+/-- The principal left ideal $`He` generated by an element of an idempotented algebra is a
 nondegenerate module. -/
 theorem isNondegenerate_span_singleton (e : H) :
     IsNondegenerate A H (Ideal.span {(e : Unitization A H)}) := by
@@ -349,28 +362,29 @@ section Unital
 variable {A H : Type*} [CommSemiring A] [Semiring H] [Algebra A H]
   {M : Type*} [AddCommMonoid M] [Module (Unitization A H) M]
 
-/-- Over a unital algebra `H`, a module over `A ⊕ H` is nondegenerate exactly when `1 ∈ H` acts
-as the identity. -/
+/-- Over a unital algebra {lean}`H`, a module over $`A \oplus H` is nondegenerate exactly when
+$`1 \in H` acts as the identity. -/
 theorem isNondegenerate_iff_one_smul :
     IsNondegenerate A H M ↔ ∀ m : M, ((1 : H) : Unitization A H) • m = m := by
   refine ⟨fun hM m ↦ ?_, fun h ↦ isNondegenerate_iff.2 fun m ↦ ⟨1, .one, h m⟩⟩
   obtain ⟨e, -, he⟩ := isNondegenerate_iff.1 hM m
   exact inr_smul_eq_of_mul_eq he (one_mul e)
 
-/-- In a nondegenerate module over the unitization of a unital algebra, `1 ∈ H` acts as the
+/-- In a nondegenerate module over the unitization of a unital algebra, $`1 \in H` acts as the
 identity. -/
 theorem IsNondegenerate.one_smul (hM : IsNondegenerate A H M) (m : M) :
     ((1 : H) : Unitization A H) • m = m :=
   isNondegenerate_iff_one_smul.1 hM m
 
-/-- In a nondegenerate module over the unitization of a unital algebra, `a ∈ A` acts as
-`a • 1 ∈ H`. -/
+/-- In a nondegenerate module over the unitization of a unital algebra, $`a \in A` acts as
+$`a \cdot 1 \in H`. -/
 theorem IsNondegenerate.inl_smul (hM : IsNondegenerate A H M) (a : A) (m : M) :
     (Unitization.inl a : Unitization A H) • m = ((algebraMap A H a : H) : Unitization A H) • m := by
   rw [inl_smul_eq_inr_smul (hM.one_smul m), Algebra.algebraMap_eq_smul_one]
 
-/-- The `H`-module structure of a nondegenerate module over the unitization `A ⊕ H` of a unital
-algebra `H`: `h` acts as `h ∈ A ⊕ H` (`TauCeti.IsNondegenerate.smul_def`). -/
+/-- The {lean}`H`-module structure of a nondegenerate module over the unitization $`A \oplus H` of a
+unital algebra {lean}`H`: $`h` acts as $`h \in A \oplus H`
+({forward}`TauCeti.IsNondegenerate.smul_def`). -/
 abbrev IsNondegenerate.module (hM : IsNondegenerate A H M) : Module H M where
   smul h m := (h : Unitization A H) • m
   one_smul := hM.one_smul
@@ -385,7 +399,8 @@ abbrev IsNondegenerate.module (hM : IsNondegenerate A H M) : Module H M where
   zero_smul m :=
     (congrArg (fun x : Unitization A H ↦ x • m) (Unitization.inr_zero A)).trans (zero_smul _ m)
 
-/-- In the `H`-module structure of a nondegenerate module, `h` acts as `h ∈ A ⊕ H`. -/
+/-- In the {lean}`H`-module structure of a nondegenerate module, {lean}`h` acts as
+$`h \in A \oplus H`. -/
 theorem IsNondegenerate.smul_def (hM : IsNondegenerate A H M) (h : H) (m : M) :
     letI := hM.module
     h • m = (h : Unitization A H) • m :=

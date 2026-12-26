@@ -8,51 +8,59 @@ module
 public import TauCeti.RingTheory.Huber.Completion.Uniform
 public import TauCeti.RingTheory.Huber.TateGauge.Spectral.Topology
 public import TauCeti.Topology.UniformSpace.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniformization of a Tate Huber pair
 
-Let `A` be a Tate ring. Its *uniformization* `A^u` is the separated completion of `A` for its
-spectral topology `SpectralTop A`, that is, for the spectral seminorm `|·|_sp` of any norm datum.
-It is a complete Hausdorff uniform Tate ring, and the canonical map `ι : A → A^u` is continuous,
-has dense image, and kills exactly the elements with `|x|_sp = 0`. For a Huber pair `(A, A⁺)` the
-plus ring `A^{u+}` is the closure of `ι(A⁺)`, and `ι` is a morphism of Huber pairs
-`(A, A⁺) → (A^u, A^{u+})`.
+Let $`A` be a Tate ring. Its _uniformization_ $`A^u` is the separated completion of $`A` for its
+spectral topology {forward_lean (ns := TauCeti.Huber.Pair.Hom)}`SpectralTop A`, that is, for the
+spectral seminorm $`|\cdot|_{\mathrm{sp}}` of any norm datum. It is a complete Hausdorff uniform
+Tate ring, and the canonical map $`\iota : A \to A^u` is continuous, has dense image, and kills
+exactly the elements with $`|x|_{\mathrm{sp}} = 0`. For a Huber pair $`(A, A^+)` the plus ring
+$`A^{u+}` is the closure of $`\iota(A^+)`, and $`\iota` is a morphism of Huber pairs
+$`(A, A^+) \to (A^u, A^{u+})`.
 
-For a Tate Huber pair `(A, A⁺)`, `ι` is universal among morphisms into complete Hausdorff
-Huber pairs `(B, B⁺)` with `B` uniform: every such morphism factors uniquely through `ι`. The
-key input is that a continuous homomorphism into a uniform ring is continuous for the spectral
-topology of its source (`TauCeti.Huber.SpectralTop.continuous_comp_toSpectralTop_symm`). In
-particular, when `A` is itself complete, Hausdorff and uniform, `ι` is an isomorphism.
+For a Tate Huber pair $`(A, A^+)`, $`\iota` is universal among morphisms into complete Hausdorff
+Huber pairs $`(B, B^+)` with $`B` uniform: every such morphism factors uniquely through $`\iota`.
+The key input is that a continuous homomorphism into a uniform ring is continuous for the spectral
+topology of its source ({name}`TauCeti.Huber.SpectralTop.continuous_comp_toSpectralTop_symm`). In
+particular, when $`A` is itself complete, Hausdorff and uniform, $`\iota` is an isomorphism.
 
 ## Main definitions
 
-* `TauCeti.Huber.Uniformization A`: the complete Hausdorff uniform Tate ring `A^u`.
-* `TauCeti.Huber.toUniformization A`: the canonical map `ι : A →+* A^u`.
-* `TauCeti.Huber.Uniformization.lift`: the extension to `A^u` of a continuous homomorphism into
-  a complete Hausdorff uniform ring.
-* `TauCeti.Huber.Pair.uniformization`: the Huber pair `(A^u, A^{u+})`.
-* `TauCeti.Huber.Pair.uniformizationHom`: `ι` as a morphism of Huber pairs.
-* `TauCeti.Huber.Pair.Hom.uniformizationLift`: the factorisation of a morphism into a complete
-  Hausdorff uniform Huber pair through `ι`.
+* {forward}`TauCeti.Huber.Uniformization` applied to $`A`: the complete Hausdorff uniform Tate ring
+  $`A^u`.
+* {forward}`TauCeti.Huber.toUniformization` applied to $`A`: the canonical map $`\iota`, a ring
+  homomorphism from $`A` to $`A^u`.
+* {forward}`TauCeti.Huber.Uniformization.lift`: the extension to $`A^u` of a continuous homomorphism
+  into a complete Hausdorff uniform ring.
+* {forward}`TauCeti.Huber.Pair.uniformization`: the Huber pair $`(A^u, A^{u+})`.
+* {forward}`TauCeti.Huber.Pair.uniformizationHom`: $`\iota` as a morphism of Huber pairs.
+* {forward}`TauCeti.Huber.Pair.Hom.uniformizationLift`: the factorisation of a morphism into a
+  complete Hausdorff uniform Huber pair through $`\iota`.
 
 ## Main results
 
-* `TauCeti.Huber.denseRange_toUniformization`: `ι` has dense range.
-* `TauCeti.Huber.toUniformization_eq_zero_iff`: `ι x = 0` if and only if `|x|_sp = 0`.
-* `TauCeti.Huber.Uniformization.ringHom_ext`: continuous homomorphisms out of `A^u` are
-  determined on the image of `ι`.
-* `TauCeti.Huber.isHomeomorph_toUniformization_iff`: for complete Hausdorff `A`, `ι` is a
-  homeomorphism if and only if `A` is uniform.
-* `TauCeti.Huber.Pair.uniformization_plus`: `A^{u+}` is the closure of `ι(A⁺)`.
-* `TauCeti.Huber.Pair.Hom.uniformizationLift_comp_uniformizationHom` and
-  `TauCeti.Huber.Pair.Hom.ext_uniformization`: the universal property of the uniformization.
+* {forward}`TauCeti.Huber.denseRange_toUniformization`: $`\iota` has dense range.
+* {forward}`TauCeti.Huber.toUniformization_eq_zero_iff`: $`\iota x = 0` if and only if
+  $`|x|_{\mathrm{sp}} = 0`.
+* {forward}`TauCeti.Huber.Uniformization.ringHom_ext`: continuous homomorphisms out of $`A^u` are
+  determined on the image of $`\iota`.
+* {forward}`TauCeti.Huber.isHomeomorph_toUniformization_iff`: for complete Hausdorff $`A`, $`\iota`
+  is a homeomorphism if and only if $`A` is uniform.
+* {forward}`TauCeti.Huber.Pair.uniformization_plus`: $`A^{u+}` is the closure of $`\iota(A^+)`.
+* {forward}`TauCeti.Huber.Pair.Hom.uniformizationLift_comp_uniformizationHom` and
+  {forward}`TauCeti.Huber.Pair.Hom.ext_uniformization`: the universal property of the
+  uniformization.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Definition 2.8.13.
-* D. Hansen and K. S. Kedlaya, *Sheafiness criteria for Huber rings*, §2, Remark 2.11.
+* D. Hansen and K. S. Kedlaya, _Sheafiness criteria for Huber rings_, §2, Remark 2.11.
 -/
 
 public section
@@ -65,36 +73,36 @@ section Ring
 
 variable (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
 
-/-- The *uniformization* `A^u` of a Tate ring `A`: the separated completion of `A` for its
-spectral topology (Kedlaya–Liu, Definition 2.8.13). It is a complete Hausdorff Tate ring
-(`TauCeti.Huber.IsTateRing.completion`) and it is uniform (`TauCeti.Huber.IsUniform.completion`,
-as `SpectralTop A` is uniform). -/
+/-- The _uniformization_ $`A^u` of a Tate ring {lean}`A`: the separated completion of {lean}`A` for
+its spectral topology (Kedlaya–Liu, Definition 2.8.13). It is a complete Hausdorff Tate ring
+({name}`TauCeti.Huber.IsTateRing.completion`) and it is uniform
+({name}`TauCeti.Huber.IsUniform.completion`, as {lean}`SpectralTop A` is uniform). -/
 abbrev Uniformization := Completion (SpectralTop A)
 
-/-- The canonical map `ι : A → A^u`: the continuous identity `A → SpectralTop A` followed by the
-completion map. -/
+/-- The canonical map $`\iota : A \to A^u`: the continuous identity {lean}`A → SpectralTop A`
+followed by the completion map. -/
 noncomputable def toUniformization : A →+* Uniformization A :=
   Completion.coeRingHom.comp (toSpectralTop A : A →+* SpectralTop A)
 
 variable {A}
 
-/-- `ι x` is the image in the completion of `x`, viewed in the spectral topology. -/
+/-- $`\iota x` is the image in the completion of {lean}`x`, viewed in the spectral topology. -/
 theorem toUniformization_apply (x : A) :
     toUniformization A x = ((toSpectralTop A x : SpectralTop A) : Completion (SpectralTop A)) :=
   (rfl)
 
-/-- The canonical map `ι : A → A^u` is continuous. -/
+/-- The canonical map $`\iota : A \to A^u` is continuous. -/
 @[fun_prop]
 theorem continuous_toUniformization : Continuous (toUniformization A) :=
   (Completion.continuous_coe _).comp SpectralTop.continuous_toSpectralTop
 
-/-- The canonical map `ι : A → A^u` has dense range. -/
+/-- The canonical map $`\iota : A \to A^u` has dense range. -/
 theorem denseRange_toUniformization : DenseRange (toUniformization A) :=
   Completion.denseRange_coe.comp (toSpectralTop A).surjective.denseRange
     (Completion.continuous_coe _)
 
-/-- **The kernel of the uniformization map**: `ι x = 0` exactly when the spectral seminorm of `x`
-vanishes, for any norm datum `d`. -/
+/-- *The kernel of the uniformization map*: $`\iota x = 0` exactly when the spectral seminorm of
+{lean}`x` vanishes, for any norm datum {lean}`d`. -/
 theorem toUniformization_eq_zero_iff (d : TateNormDatum A) {x : A} :
     toUniformization A x = 0 ↔ spectralSeminorm d x = 0 := by
   -- `ι x = 0` says that `x` and `0` are inseparable in `SpectralTop A`, that is, that `x` lies in
@@ -111,33 +119,34 @@ namespace Uniformization
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [CompleteSpace B] [T0Space B] [IsUniform B]
 
-/-- **The universal property of the uniformization, at ring level**: a continuous homomorphism
-`φ : A → B` into a complete Hausdorff uniform ring extends to `A^u`. -/
+/-- *The universal property of the uniformization, at ring level*: a continuous homomorphism
+$`\varphi : A \to B` into a complete Hausdorff uniform ring extends to $`A^u`. -/
 noncomputable def lift (φ : A →+* B) (hφ : Continuous φ) : Uniformization A →+* B :=
   -- `φ` is continuous for the spectral topology of `A`, hence extends to the completion.
   Completion.extensionHom (φ.comp ((toSpectralTop A).symm : SpectralTop A →+* A))
     (SpectralTop.continuous_comp_toSpectralTop_symm hφ)
 
-/-- The extension of `φ` to `A^u` is continuous. -/
+/-- The extension of {lean}`φ` to $`A^u` is continuous. -/
 @[fun_prop]
 theorem continuous_lift (φ : A →+* B) (hφ : Continuous φ) : Continuous (lift φ hφ) :=
   Completion.continuous_extension
 
-/-- The extension of `φ` to `A^u` restricts to `φ` along `ι`. -/
+/-- The extension of {lean}`φ` to $`A^u` restricts to {lean}`φ` along $`\iota`. -/
 @[simp]
 theorem lift_toUniformization (φ : A →+* B) (hφ : Continuous φ) (x : A) :
     lift φ hφ (toUniformization A x) = φ x := by
   rw [toUniformization_apply]
   exact (Completion.extensionHom_coe _ _ (toSpectralTop A x)).trans (by simp)
 
-/-- The extension of `φ` to `A^u` restricts to `φ` along `ι`, as ring homomorphisms. -/
+/-- The extension of {lean}`φ` to $`A^u` restricts to {lean}`φ` along $`\iota`, as ring
+homomorphisms. -/
 @[simp]
 theorem lift_comp_toUniformization (φ : A →+* B) (hφ : Continuous φ) :
     (lift φ hφ).comp (toUniformization A) = φ :=
   RingHom.ext (lift_toUniformization φ hφ)
 
-/-- **Continuous homomorphisms out of `A^u` are determined on the image of `ι`**, for a Hausdorff
-target. -/
+/-- *Continuous homomorphisms out of $`A^u` are determined on the image of $`\iota`*, for a
+Hausdorff target. -/
 theorem ringHom_ext {C : Type*} [Semiring C] [TopologicalSpace C] [T2Space C]
     {f g : Uniformization A →+* C} (hf : Continuous f) (hg : Continuous g)
     (h : f.comp (toUniformization A) = g.comp (toUniformization A)) : f = g :=
@@ -145,8 +154,9 @@ theorem ringHom_ext {C : Type*} [Semiring C] [TopologicalSpace C] [T2Space C]
 
 end Uniformization
 
-/-- If the uniformization map `ι : A → A^u` is a homeomorphism, then `A` is uniform, since `A^u`
-is. The converse holds for complete Hausdorff `A` (`TauCeti.Huber.isHomeomorph_toUniformization`).
+/-- If the uniformization map $`\iota : A \to A^u` is a homeomorphism, then {lean}`A` is uniform,
+since $`A^u` is. The converse holds for complete Hausdorff {lean}`A`
+({forward}`TauCeti.Huber.isHomeomorph_toUniformization`).
 -/
 theorem IsUniform.of_isHomeomorph_toUniformization (h : IsHomeomorph (toUniformization A)) :
     IsUniform A :=
@@ -160,8 +170,8 @@ section Complete
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsTateRing A]
 
-/-- **A complete Hausdorff uniform Tate ring is its own uniformization**: `ι : A → A^u` is a
-homeomorphism, with inverse the extension of the identity of `A`. -/
+/-- *A complete Hausdorff uniform Tate ring is its own uniformization*: $`\iota : A \to A^u` is a
+homeomorphism, with inverse the extension of the identity of {lean}`A`. -/
 theorem isHomeomorph_toUniformization [CompleteSpace A] [T0Space A] [IsUniform A] :
     IsHomeomorph (toUniformization A) := by
   let r := Uniformization.lift (RingHom.id A) continuous_id
@@ -173,8 +183,8 @@ theorem isHomeomorph_toUniformization [CompleteSpace A] [T0Space A] [IsUniform A
     RingHom.congr_fun hιr⟩ continuous_toUniformization
     hr).isHomeomorph
 
-/-- **A complete Hausdorff Tate ring is its own uniformization exactly when it is uniform**: the
-uniformization map `ι : A → A^u` is a homeomorphism if and only if `A` is uniform. -/
+/-- *A complete Hausdorff Tate ring is its own uniformization exactly when it is uniform*: the
+uniformization map $`\iota : A \to A^u` is a homeomorphism if and only if {lean}`A` is uniform. -/
 theorem isHomeomorph_toUniformization_iff [CompleteSpace A] [T0Space A] :
     IsHomeomorph (toUniformization A) ↔ IsUniform A :=
   ⟨IsUniform.of_isHomeomorph_toUniformization, fun _ ↦ isHomeomorph_toUniformization⟩
@@ -185,13 +195,14 @@ namespace Pair
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
 
-/-- **The uniformization `(A^u, A^{u+})` of a Tate Huber pair `(A, A⁺)`**: the completion of the
-pair `(SpectralTop A, A⁺)`. Its plus ring is the closure of `ι(A⁺)` (`uniformization_plus`)
-(Kedlaya–Liu, Definition 2.8.13). -/
+/-- *The uniformization $`(A^u, A^{u+})` of a Tate Huber pair $`(A, A^+)`*: the completion of the
+pair ({lean}`SpectralTop A`, $`A^+`). Its plus ring is the closure of $`\iota(A^+)`
+({forward}`uniformization_plus`) (Kedlaya–Liu, Definition 2.8.13). -/
 noncomputable def uniformization (S : Pair A) : Pair (Uniformization A) :=
   (SpectralTop.pair S).completion
 
-/-- The plus ring `A^{u+}` of the uniformization is the closure of the image of `A⁺` under `ι`. -/
+/-- The plus ring $`A^{u+}` of the uniformization is the closure of the image of $`A^+` under
+$`\iota`. -/
 theorem uniformization_plus (S : Pair A) :
     S.uniformization.plus = (S.plus.map (toUniformization A)).topologicalClosure := by
   have h : (SpectralTop.pair S).plus = S.plus.map (toSpectralTop A : A →+* SpectralTop A) := by
@@ -199,11 +210,11 @@ theorem uniformization_plus (S : Pair A) :
     rw [SpectralTop.mem_pair_plus, Subring.mem_map_equiv]
   rw [uniformization, completion_plus, completionPlus_def, h, Subring.map_map, toUniformization]
 
-/-- **The uniformization map `ι : (A, A⁺) → (A^u, A^{u+})`** as a morphism of Huber pairs. -/
+/-- *The uniformization map $`\iota : (A, A^+) \to (A^u, A^{u+})`* as a morphism of Huber pairs. -/
 noncomputable def uniformizationHom (S : Pair A) : Hom S S.uniformization :=
   (SpectralTop.pair S).completionHom.comp (SpectralTop.pairHom S)
 
-/-- The underlying ring homomorphism of `uniformizationHom S` is `ι`. -/
+/-- The underlying ring homomorphism of {lean}`uniformizationHom S` is $`\iota`. -/
 @[simp]
 theorem Hom.toRingHom_uniformizationHom (S : Pair A) :
     S.uniformizationHom.toRingHom = toUniformization A := by
@@ -213,31 +224,32 @@ theorem Hom.toRingHom_uniformizationHom (S : Pair A) :
 variable {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [CompleteSpace B] [T0Space B] [IsHuberRing B] [IsUniform B] {S : Pair A} {T : Pair B}
 
-/-- **The universal property of the uniformization**: a morphism `f : (A, A⁺) → (B, B⁺)` into a
-complete Hausdorff Huber pair with `B` uniform factors through `ι` (Kedlaya–Liu, Definition
-2.8.13). The factorisation is unique by `TauCeti.Huber.Pair.Hom.ext_uniformization`. -/
+/-- *The universal property of the uniformization*: a morphism $`f : (A, A^+) \to (B, B^+)` into a
+complete Hausdorff Huber pair with {lean}`B` uniform factors through $`\iota` (Kedlaya–Liu,
+Definition 2.8.13). The factorisation is unique by
+{forward}`TauCeti.Huber.Pair.Hom.ext_uniformization`. -/
 noncomputable def Hom.uniformizationLift (f : Hom S T) : Hom S.uniformization T :=
   Hom.extension (S := SpectralTop.pair S)
     { toRingHom := f.toRingHom.comp ((toSpectralTop A).symm : SpectralTop A →+* A)
       continuous_toRingHom := SpectralTop.continuous_comp_toSpectralTop_symm f.continuous_toRingHom
       map_mem_plus := fun _ ha ↦ f.map_mem_plus _ (SpectralTop.mem_pair_plus.mp ha) }
 
-/-- The underlying ring homomorphism of `f.uniformizationLift` is the ring-level extension
-`TauCeti.Huber.Uniformization.lift`. -/
+/-- The underlying ring homomorphism of {lean}`f.uniformizationLift` is the ring-level extension
+{name}`TauCeti.Huber.Uniformization.lift`. -/
 @[simp]
 theorem Hom.toRingHom_uniformizationLift (f : Hom S T) :
     f.uniformizationLift.toRingHom = Uniformization.lift f.toRingHom f.continuous_toRingHom :=
   Hom.toRingHom_extension _
 
-/-- The factorisation `f.uniformizationLift` restricts to `f` along `ι`. -/
+/-- The factorisation {lean}`f.uniformizationLift` restricts to {lean}`f` along $`\iota`. -/
 @[simp]
 theorem Hom.uniformizationLift_comp_uniformizationHom (f : Hom S T) :
     f.uniformizationLift.comp S.uniformizationHom = f := by
   ext x
   simp
 
-/-- **Morphisms out of the uniformization are determined on `A`**: two morphisms into a
-Hausdorff Huber pair that agree after `ι` are equal. -/
+/-- *Morphisms out of the uniformization are determined on {lean}`A`*: two morphisms into a
+Hausdorff Huber pair that agree after $`\iota` are equal. -/
 theorem Hom.ext_uniformization {C : Type*} [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] [T2Space C] [IsHuberRing C] {U : Pair C}
     {g h : Hom S.uniformization U}
@@ -252,10 +264,10 @@ namespace Pair
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsTateRing A] [CompleteSpace A] [T0Space A] [IsUniform A]
 
-/-- **A complete Hausdorff uniform Tate Huber pair is its own uniformization**: `ι` is an
+/-- *A complete Hausdorff uniform Tate Huber pair is its own uniformization*: $`\iota` is an
 isomorphism of Huber pairs, with inverse the factorisation of the identity. This direction
-composes to the identity of `(A^u, A^{u+})`; the other is
-`TauCeti.Huber.Pair.Hom.uniformizationLift_comp_uniformizationHom` for the identity. -/
+composes to the identity of $`(A^u, A^{u+})`; the other is
+{name}`TauCeti.Huber.Pair.Hom.uniformizationLift_comp_uniformizationHom` for the identity. -/
 theorem uniformizationHom_comp_uniformizationLift_id (S : Pair A) :
     S.uniformizationHom.comp (Hom.id S).uniformizationLift = Hom.id S.uniformization :=
   Hom.ext_uniformization <| by

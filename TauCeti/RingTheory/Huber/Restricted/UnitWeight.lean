@@ -10,43 +10,48 @@ public import TauCeti.RingTheory.Huber.WeightedEval.Completion
 public import TauCeti.RingTheory.Huber.WeightedEval.UnitWeight
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Rename
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.BoundedEval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed comparison and naturality for unit weights
 
-When each weight is a singleton multiplicative unit `Tᵢ = {uᵢ}` (`TauCeti.IsNormMulUnit`) and
-`‖uᵢ‖ * cᵢ = 1`, `TauCeti.Huber.weightedRestrictedGaussAlgEquiv` identifies the Huber weighted
-restricted-series subring `R⟨X⟩_T` with the Gauss-normed ring `R{X/c}` at polyradii `c`. This file
-extends that comparison to completions and establishes naturality for polynomials, variable
-renamings, bounded coefficient maps, and bounded evaluation (using the singleton-weight boundedness
-characterisations from `TauCeti.RingTheory.Huber.WeightedEval.UnitWeight`).
+When each weight is a singleton multiplicative unit $`T_i = \{u_i\}` ({name}`TauCeti.IsNormMulUnit`)
+and $`\|u_i\| \cdot c_i = 1`, {name}`TauCeti.Huber.weightedRestrictedGaussAlgEquiv` identifies the
+Huber weighted restricted-series subring $`R\langle X\rangle_T` with the Gauss-normed ring
+$`R\{X/c\}` at polyradii $`c`. This file extends that comparison to completions and establishes
+naturality for polynomials, variable renamings, bounded coefficient maps, and bounded evaluation
+(using the singleton-weight boundedness characterisations from
+{module}`TauCeti.RingTheory.Huber.WeightedEval.UnitWeight`).
 
 ## Main definitions
 
-* `TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv`: the completed `R`-algebra comparison
-  between the separated completion of `R⟨X⟩_T` for `Tᵢ = {uᵢ}` and `R{X/c}` over a complete
-  ultrametric base `R`.
+* {forward}`TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv`: the completed $`R`-algebra
+  comparison between the separated completion of $`R\langle X\rangle_T` for $`T_i = \{u_i\}` and
+  $`R\{X/c\}` over a complete ultrametric base $`R`.
 
 ## Main results
 
-* `TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedPolynomialHom`,
-  `TauCeti.Huber.coe_weightedRestrictedGaussAlgEquiv_weightedRename`, and
-  `TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedRename_equiv`: compatibility with
+* {forward}`TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedPolynomialHom`,
+  {forward}`TauCeti.Huber.coe_weightedRestrictedGaussAlgEquiv_weightedRename`, and
+  {forward}`TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedRename_equiv`: compatibility with
   polynomial inclusions and variable renamings.
-* `TauCeti.Huber.continuous_weightedRestrictedCompletionGaussAlgEquiv` and its `_symm`:
+* {forward}`TauCeti.Huber.continuous_weightedRestrictedCompletionGaussAlgEquiv` and
+  {forward}`TauCeti.Huber.continuous_weightedRestrictedCompletionGaussAlgEquiv_symm`:
   continuity of the completed unit-weight Gauss comparison in both directions.
-* `TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedMap` and
-  `TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_weightedMapCompletion`: naturality for
-  bounded coefficient homomorphisms before and after completion.
-* `TauCeti.Huber.weightedEvalHom_units_eq_restrictedEval₂OfBound` and
-  `TauCeti.Huber.weightedEvalHomCompletion_units_eq_restrictedEval₂OfBound`: Huber weighted
-  evaluation agrees with `RingHom.restrictedEval₂OfBound` and satisfies the same operator-norm
+* {forward}`TauCeti.Huber.weightedRestrictedGaussAlgEquiv_weightedMap` and
+  {forward}`TauCeti.Huber.weightedRestrictedCompletionGaussAlgEquiv_weightedMapCompletion`:
+  naturality for bounded coefficient homomorphisms before and after completion.
+* {forward}`TauCeti.Huber.weightedEvalHom_units_eq_restrictedEval₂OfBound` and
+  {forward}`TauCeti.Huber.weightedEvalHomCompletion_units_eq_restrictedEval₂OfBound`: Huber weighted
+  evaluation agrees with {name}`RingHom.restrictedEval₂OfBound` and satisfies the same operator-norm
   bound.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], §5.6, Propositions 5.49 and 5.50.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], §5.6, Propositions 5.49 and 5.50.
 -/
 
 public section
@@ -62,7 +67,7 @@ variable {k m : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
   {c : Fin k → ℝ} (hc : ∀ i, ‖(u i : R)‖ * c i = 1)
 
 /-- The unit-weight Gauss comparison carries the Huber polynomial inclusion to
-`TauCeti.MvPowerSeries.polynomialToRestricted`. -/
+{name}`TauCeti.MvPowerSeries.polynomialToRestricted`. -/
 @[simp]
 theorem weightedRestrictedGaussAlgEquiv_weightedPolynomialHom (p : MvPolynomial (Fin k) R) :
     weightedRestrictedGaussAlgEquiv u hu hc
@@ -70,7 +75,7 @@ theorem weightedRestrictedGaussAlgEquiv_weightedPolynomialHom (p : MvPolynomial 
       polynomialToRestricted c p :=
   Subtype.ext (by simp)
 
-/-- The inverse unit-weight Gauss comparison carries `polynomialToRestricted` to the Huber
+/-- The inverse unit-weight Gauss comparison carries {name}`polynomialToRestricted` to the Huber
 polynomial inclusion. -/
 @[simp]
 theorem weightedRestrictedGaussAlgEquiv_symm_polynomialToRestricted
@@ -80,7 +85,7 @@ theorem weightedRestrictedGaussAlgEquiv_symm_polynomialToRestricted
   Subtype.ext (by simp)
 
 /-- On underlying formal power series, the unit-weight Gauss comparison commutes with renaming
-variables along any embedding `e : Fin k ↪ Fin m`. -/
+variables along any embedding {lean}`e : Fin k ↪ Fin m`. -/
 theorem coe_weightedRestrictedGaussAlgEquiv_weightedRename
     (v : Fin m → Rˣ) (hv : ∀ j, IsNormMulUnit (v j : R)) {d : Fin m → ℝ}
     (hd : ∀ j, ‖(v j : R)‖ * d j = 1) (e : Fin k ↪ Fin m)
@@ -92,8 +97,9 @@ theorem coe_weightedRestrictedGaussAlgEquiv_weightedRename
       rename e (weightedRestrictedGaussAlgEquiv u hu hc f : MvPowerSeries (Fin k) R) := by
   simp only [coe_weightedRestrictedGaussAlgEquiv, coe_weightedRename]
 
-/-- Along an equivalence of variables `e : Fin k ≃ Fin m`, the unit-weight Gauss comparison
-intertwines `TauCeti.Huber.weightedRename` with `MvPowerSeries.IsRestricted.renameAlgEquivOfEq`. -/
+/-- Along an equivalence of variables {lean}`e : Fin k ≃ Fin m`, the unit-weight Gauss comparison
+intertwines {name}`TauCeti.Huber.weightedRename` with
+{name}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq`. -/
 theorem weightedRestrictedGaussAlgEquiv_weightedRename_equiv
     (v : Fin m → Rˣ) (hv : ∀ j, IsNormMulUnit (v j : R)) {d : Fin m → ℝ}
     (hd : ∀ j, ‖(v j : R)‖ * d j = 1) (e : Fin k ≃ Fin m)
@@ -107,9 +113,10 @@ theorem weightedRestrictedGaussAlgEquiv_weightedRename_equiv
 
 variable [CompleteSpace R]
 
-/-- **The completed unit-weight Gauss comparison.** Over a complete ultrametric normed commutative
-ring `R`, the separated completion of `R⟨X⟩_T` at singleton multiplicative-unit weights
-`Tᵢ = {uᵢ}` (`‖uᵢ‖ * cᵢ = 1`) is isomorphic as an `R`-algebra to `R{X/c}`. -/
+/-- *The completed unit-weight Gauss comparison.* Over a complete ultrametric normed commutative
+ring {lean}`R`, the separated completion of $`R\langle X\rangle_T` at singleton multiplicative-unit
+weights $`T_i = \{u_i\}` ($`\|u_i\| \cdot c_i = 1`) is isomorphic as an {lean}`R`-algebra to
+$`R\{X/c\}`. -/
 noncomputable def weightedRestrictedCompletionGaussAlgEquiv :
     UniformSpace.Completion
         (weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u)) ≃ₐ[R]
@@ -119,7 +126,7 @@ noncomputable def weightedRestrictedCompletionGaussAlgEquiv :
     (weightedRestrictedGaussAlgEquiv u hu hc)
 
 /-- On elements of the uncompleted subring, the completed unit-weight Gauss comparison agrees
-with `weightedRestrictedGaussAlgEquiv`. -/
+with {name}`weightedRestrictedGaussAlgEquiv`. -/
 @[simp]
 theorem weightedRestrictedCompletionGaussAlgEquiv_coe
     (f : weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u)) :
@@ -141,7 +148,8 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_symm_apply
             (isWeightFamily_units u))) := by
   simp [weightedRestrictedCompletionGaussAlgEquiv]
 
-/-- The completed unit-weight Gauss comparison sends the Huber constant `r` to `algebraMap R _ r`.
+/-- The completed unit-weight Gauss comparison sends the Huber constant {lean}`r` to
+the image of {lean}`r` under the structure map {name}`algebraMap` of $`R`.
 -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_coe_weightedC (r : R) :
     weightedRestrictedCompletionGaussAlgEquiv u hu hc
@@ -151,7 +159,7 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_coe_weightedC (r : R) :
       algebraMap R _ r := by
   rw [weightedRestrictedCompletionGaussAlgEquiv_coe, weightedRestrictedGaussAlgEquiv_weightedC]
 
-/-- The completed unit-weight Gauss comparison sends the Huber variable `Xᵢ` to `Xᵢ`. -/
+/-- The completed unit-weight Gauss comparison sends the Huber variable $`X_i` to $`X_i`. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_coe_weightedX (i : Fin k) :
     weightedRestrictedCompletionGaussAlgEquiv u hu hc
         ((weightedX _ (isWeightFamily_units u) i :
@@ -161,7 +169,7 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_coe_weightedX (i : Fin k) :
   rw [weightedRestrictedCompletionGaussAlgEquiv_coe, weightedRestrictedGaussAlgEquiv_weightedX]
 
 /-- Under the completed unit-weight Gauss comparison, the polynomial map into the completion is
-`TauCeti.MvPowerSeries.polynomialToRestricted`. -/
+{name}`TauCeti.MvPowerSeries.polynomialToRestricted`. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_comp_weightedPolynomialHom :
     (weightedRestrictedCompletionGaussAlgEquiv u hu hc).toRingHom.comp
         (UniformSpace.Completion.coeRingHom.comp
@@ -169,7 +177,7 @@ theorem weightedRestrictedCompletionGaussAlgEquiv_comp_weightedPolynomialHom :
       (polynomialToRestricted c).toRingHom :=
   RingHom.ext fun p ↦ by simp [UniformSpace.Completion.coeRingHom]
 
-/-- The inverse completed unit-weight Gauss comparison sends `polynomialToRestricted` to the
+/-- The inverse completed unit-weight Gauss comparison sends {name}`polynomialToRestricted` to the
 polynomial map into the completion. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_symm_comp_polynomialToRestricted :
     (weightedRestrictedCompletionGaussAlgEquiv u hu hc).symm.toRingHom.comp
@@ -199,7 +207,7 @@ theorem continuous_weightedRestrictedCompletionGaussAlgEquiv_symm :
       UniformSpace.Completion.coe_completeAlgEquivSelf_symm, Function.comp_apply]
 
 /-- On completions, the unit-weight Gauss comparison commutes with renaming variables along an
-equivalence `e : Fin k ≃ Fin m`. -/
+equivalence {lean}`e : Fin k ≃ Fin m`. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_mapRingHom_weightedRename_equiv
     (v : Fin m → Rˣ) (hv : ∀ j, IsNormMulUnit (v j : R)) {d : Fin m → ℝ}
     [∀ j, Fact (0 < d j)] (hd : ∀ j, ‖(v j : R)‖ * d j = 1) (e : Fin k ≃ Fin m)
@@ -248,8 +256,8 @@ theorem weightedRestrictedGaussAlgEquiv_weightedMap
 
 variable [∀ i, Fact (0 < c i)] [CompleteSpace R] [CompleteSpace S]
 
-/-- The completed unit-weight Gauss comparison commutes with `weightedMapCompletion` and
-`restrictedMap`. -/
+/-- The completed unit-weight Gauss comparison commutes with {name}`weightedMapCompletion` and
+{name}`restrictedMap`. -/
 theorem weightedRestrictedCompletionGaussAlgEquiv_weightedMapCompletion
     (f : UniformSpace.Completion
       (weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u))) :
@@ -288,9 +296,10 @@ variable {k : ℕ} {R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
   (hφc : ContinuousAt φ 0) (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) (ha : ∀ i, ‖a i‖ ≤ c i)
   (hb : IsWeightBounded φ (fun i ↦ ({(u i : R)} : Set R)) a)
 
-/-- Huber weighted evaluation for unit weights `Tᵢ = {uᵢ}` agrees with bounded normed evaluation
-`RingHom.restrictedEval₂OfBound` at polyradii `c`. Any `IsWeightBounded` witness may be used,
-including `isWeightBounded_singleton_of_norm_le hφ (fun i ↦ (hc i).le) ha`. -/
+/-- Huber weighted evaluation for unit weights $`T_i = \{u_i\}` agrees with bounded normed
+evaluation {name}`RingHom.restrictedEval₂OfBound` at polyradii {lean}`c`. Any
+{name}`IsWeightBounded` witness may be used, including
+{lean}`isWeightBounded_singleton_of_norm_le hφ (fun i ↦ (hc i).le) ha`. -/
 theorem weightedEvalHom_units_eq_restrictedEval₂OfBound
     (f : weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u)) :
     weightedEvalHom (isWeightFamily_units u) hφc hb f =
@@ -302,7 +311,7 @@ variable [∀ i, Fact (0 < c i)]
 
 include hφ ha in
 /-- Huber weighted evaluation for unit weights obeys the coefficient-map bound in the Gauss norm at
-polyradii `c`. -/
+polyradii {lean}`c`. -/
 theorem norm_weightedEvalHom_units_le
     (f : weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u)) :
     ‖weightedEvalHom (isWeightFamily_units u) hφc hb f‖ ≤
@@ -313,7 +322,7 @@ theorem norm_weightedEvalHom_units_le
 variable [CompleteSpace R]
 
 /-- Completed Huber weighted evaluation for unit weights agrees with bounded normed evaluation
-through `weightedRestrictedCompletionGaussAlgEquiv`. -/
+through {name}`weightedRestrictedCompletionGaussAlgEquiv`. -/
 theorem weightedEvalHomCompletion_units_eq_restrictedEval₂OfBound
     (f : UniformSpace.Completion
       (weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u))) :
@@ -329,7 +338,7 @@ theorem weightedEvalHomCompletion_units_eq_restrictedEval₂OfBound
 
 include hφ ha in
 /-- Completed Huber weighted evaluation for unit weights obeys the coefficient-map bound in the
-Gauss norm transported by `weightedRestrictedCompletionGaussAlgEquiv`. -/
+Gauss norm transported by {name}`weightedRestrictedCompletionGaussAlgEquiv`. -/
 theorem norm_weightedEvalHomCompletion_units_le
     (f : UniformSpace.Completion
       (weightedRestrictedSubring (fun i ↦ ({(u i : R)} : Set R)) (isWeightFamily_units u))) :

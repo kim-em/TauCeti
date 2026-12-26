@@ -8,17 +8,23 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Restricted.Basic
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed base change of weighted restricted Huber pairs
 
-The topological ring equivalence `CompletedTensor.weightedRestrictedEquiv` identifies
-`A⟨X⟩_T ⊗̂_A B` with `B⟨X⟩_{λ(T)}` for an adic coefficient map `λ : A → B`.
-This file proves that it identifies their specified rings of integral elements as well,
-provided `λ` preserves the coefficient plus rings. Thus the comparison is one of complete
-Huber pairs, not just of topological rings. The mutually inverse pair morphisms
-`completedTensor.toWeighted` and `completedTensor.ofWeighted` bundle this comparison.
-This is the restricted-series model for base change of affinoid presentations.
+The topological ring equivalence
+{name (full := TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv)}`CompletedTensor.weightedRestrictedEquiv`
+identifies $`A\langle X\rangle_T \mathbin{\widehat{\otimes}}_A B` with
+$`B\langle X\rangle_{\lambda(T)}` for an adic coefficient map $`\lambda : A \to B`. This file proves
+that it identifies their specified rings of integral elements as well, provided $`\lambda` preserves
+the coefficient plus rings. Thus the comparison is one of complete Huber pairs, not just of
+topological rings. The mutually inverse pair morphisms
+{forward (full := TauCeti.Huber.Pair.completedTensor.toWeighted)}`completedTensor.toWeighted` and
+{forward (full := TauCeti.Huber.Pair.completedTensor.ofWeighted)}`completedTensor.ofWeighted` bundle
+this comparison. This is the restricted-series model for base change of affinoid presentations.
 
 The proof uses the existing generator criteria for the two plus rings: constants from
 the coefficient plus ring and the weighted variables generate the completed weighted
@@ -27,9 +33,9 @@ assumed, and neither plus ring is replaced by the full power-bounded subring.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Lemma 3.5(i) and the proof of Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §1.2,
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §1.2,
   proof of Proposition 1.2.2.
 -/
 

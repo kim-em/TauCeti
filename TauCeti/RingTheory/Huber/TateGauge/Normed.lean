@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Huber.TateGauge.NormDatum
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 
+set_option doc.verso true
+
 /-!
 # Compatible normed Tate structures
 
 A norm datum on a Hausdorff topological Tate ring gives a genuine ring norm. On a ring
 with its additive group uniformity, this norm induces exactly the original uniformity.
-We install it as an explicitly chosen `NormedCommRing` structure, retaining the original
+We install it as an explicitly chosen {name}`NormedCommRing` structure, retaining the original
 uniform space definitionally; completeness therefore transfers without a new completion.
 The chosen topological pseudo-uniformiser becomes a multiplicative pseudo-uniformiser
 for this norm.
@@ -24,9 +26,9 @@ their properties are registered as global instances.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371
   (2015), §2.4 and Remark 2.4.4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 

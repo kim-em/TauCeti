@@ -7,21 +7,25 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero prime ideals lying over a prime
 
-For an injective algebra map of commutative rings `R → B`, the nonzero prime ideals of `B`
-lying over a nonzero prime `v` of `R` correspond to `Ideal.primesOver v.asIdeal B`.
-The correspondence is `IsDedekindDomain.HeightOneSpectrum.liesOverEquivPrimesOver`.
-It uses Mathlib's type of nonzero prime ideals, `IsDedekindDomain.HeightOneSpectrum`,
-without requiring either ring to be Dedekind or the extension to be integral.
-For an integral extension of domains, `TauCeti.sigmaPrimesOverEquivPrimesAbove` assembles these
-fibres into the canonical carrier of primes above a set; its forward map keeps the top prime,
-and its inverse indexes that prime by its contraction.
+For an injective algebra map of commutative rings $`R \to B`, the nonzero prime ideals of $`B` lying
+over a nonzero prime $`v` of $`R` correspond to {name}`Ideal.primesOver` of $`v` in $`B`. The
+correspondence is {forward}`IsDedekindDomain.HeightOneSpectrum.liesOverEquivPrimesOver`. It uses
+Mathlib's type of nonzero prime ideals, {name}`IsDedekindDomain.HeightOneSpectrum`, without
+requiring either ring to be Dedekind or the extension to be integral. For an integral extension of
+domains, {forward}`TauCeti.sigmaPrimesOverEquivPrimesAbove` assembles these fibres into the
+canonical carrier of primes above a set; its forward map keeps the top prime, and its inverse
+indexes that prime by its contraction.
 
-An isomorphism of `R`-algebras `S ≃ₐ[R] T` matches the primes of `S` and of `T` above an ideal
-of `R`, so the two have equally many: `Ideal.ncard_primesOver_congr`.
+An isomorphism of $`R`-algebras $`S \cong_R T` (an {name}`AlgEquiv`) matches the primes of $`S`
+and of $`T` above an ideal of $`R`, so the two have equally many:
+{forward}`Ideal.ncard_primesOver_congr`.
 -/
 
 public section
@@ -30,7 +34,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
 
-/-- A height one prime of `B` taken from the subtype of those lying over `v` lies over `v`. -/
+/-- A height one prime of {lean}`B` taken from the subtype of those lying over {lean}`v` lies over
+{lean}`v`. -/
 instance liesOver_val {v : HeightOneSpectrum R}
     (w : {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal}) :
     w.val.asIdeal.LiesOver v.asIdeal :=
@@ -38,9 +43,9 @@ instance liesOver_val {v : HeightOneSpectrum R}
 
 variable (B) [FaithfulSMul R B]
 
-/-- The nonzero prime ideals of `B` lying over a nonzero prime `v` of `R` are precisely
-`Ideal.primesOver v.asIdeal B`. Injectivity of the algebra map ensures that an ideal lying
-above `v` is nonzero; neither ring needs to be a Dedekind domain. -/
+/-- The nonzero prime ideals of {lean}`B` lying over a nonzero prime {lean}`v` of {lean}`R` are
+precisely {lean}`Ideal.primesOver v.asIdeal B`. Injectivity of the algebra map ensures that an ideal
+lying above {lean}`v` is nonzero; neither ring needs to be a Dedekind domain. -/
 def liesOverEquivPrimesOver (v : HeightOneSpectrum R) :
     {w : HeightOneSpectrum B // w.asIdeal.LiesOver v.asIdeal} ≃ v.asIdeal.primesOver B where
   toFun w := ⟨w.val.asIdeal, w.val.isPrime, w.property⟩
@@ -111,9 +116,9 @@ namespace Ideal
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
 
-/-- An isomorphism of `R`-algebras `S ≃ₐ[R] T` matches the primes above an ideal `p` of `R`: there
-are as many primes of `T` above `p` as there are of `S`. Pulling back along the isomorphism is
-the bijection. -/
+/-- An isomorphism of {lean}`R`-algebras {lean}`S ≃ₐ[R] T` matches the primes above an ideal
+{lean}`p` of {lean}`R`: there are as many primes of {lean}`T` above {lean}`p` as there are of
+{lean}`S`. Pulling back along the isomorphism is the bijection. -/
 theorem ncard_primesOver_congr (e : S ≃ₐ[R] T) (p : Ideal R) :
     (p.primesOver T).ncard = (p.primesOver S).ncard := by
   refine Set.ncard_congr (fun Q _ ↦ Q.comap e) (fun Q hQ ↦ ?_) (fun Q Q' _ _ h ↦ ?_)

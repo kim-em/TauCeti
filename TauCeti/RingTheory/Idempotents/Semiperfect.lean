@@ -14,62 +14,65 @@ public import TauCeti.RingTheory.Idempotents.Conjugate
 public import TauCeti.Algebra.Group.Idempotent
 
 import TauCeti.RingTheory.Idempotents.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiperfect rings and local idempotents
 
-A ring `A` is semiperfect when its radical quotient `A ⧸ J(A)` is semisimple and idempotents lift
-modulo `J(A)` (`TauCeti.IsSemiperfectRing`). This file proves Lam's characterization (23.6): `A` is
-semiperfect exactly when `1` is a sum of pairwise orthogonal idempotents whose corners `eᵢAeᵢ` are
-local rings; equivalently, `A` is a finite direct sum of left ideals `Aeᵢ` with local endomorphism
-rings.
+A ring $`A` is semiperfect when its radical quotient $`A / J(A)` is semisimple and idempotents lift
+modulo $`J(A)` ({name}`TauCeti.IsSemiperfectRing`). This file proves Lam's characterization (23.6):
+$`A` is semiperfect exactly when $`1` is a sum of pairwise orthogonal idempotents whose corners
+$`e_i A e_i` are local rings; equivalently, $`A` is a finite direct sum of left ideals $`A e_i` with
+local endomorphism rings.
 
-**Only if.** The proof lifts idempotents one at a time, as the definition of semiperfectness
+*Only if.* The proof lifts idempotents one at a time, as the definition of semiperfectness
 allows, and does not need to lift a whole orthogonal family.
 
-* Write `1 = ē₁ + ⋯ + ēₙ` in `A ⧸ J(A)` with orthogonal primitive idempotents, and lift each `ēᵢ`
-  to an idempotent `eᵢ`. The corner `eᵢAeᵢ` is local
-  (`IsIdempotentElem.isLocalRing_corner_of_isPrimitiveIdempotent_mk`).
-* The lifts need not be orthogonal, but the sum map `⨁ Aeᵢ ⟶ A` is an isomorphism. It is onto, as
-  its image contains `∑ eᵢ`, which is `1` modulo the radical and so a unit. Its kernel `K` is a
-  finitely generated direct summand, as `A` is projective, and every element of `K` has components
-  in the radical, so `K = J(A) K` and `K = 0` by Nakayama's lemma
-  (`Submodule.FG.eq_bot_of_le_jacobson_smul`).
-* The idempotents of the decomposition `A = ⨁ Aeᵢ` are orthogonal, and generate the same left
-  ideals, so their images modulo the radical are again primitive and their corners local.
+* Write {forward_lean}`1 = ē₁ + ⋯ + ēₙ` in $`A / J(A)` with orthogonal primitive idempotents, and
+  lift each {forward_lean}`ēᵢ` to an idempotent $`e_i`. The corner $`e_i A e_i` is local
+  ({name}`IsIdempotentElem.isLocalRing_corner_of_isPrimitiveIdempotent_mk`).
+* The lifts need not be orthogonal, but the sum map $`\bigoplus_i A e_i \to A` is an isomorphism. It
+  is onto, as its image contains $`\sum_i e_i`, which is $`1` modulo the radical and so a unit. Its
+  kernel $`K` is a finitely generated direct summand, as $`A` is projective, and every element of
+  $`K` has components in the radical, so $`K = J(A) K` and $`K = 0` by Nakayama's lemma
+  ({name}`Submodule.FG.eq_bot_of_le_jacobson_smul`).
+* The idempotents of the decomposition $`A = \bigoplus_i A e_i` are orthogonal, and generate the
+  same left ideals, so their images modulo the radical are again primitive and their corners local.
 
-**If.** Each `Aeᵢ` is projective with local endomorphism ring, so it has a unique maximal
-submodule, its radical `J(A) eᵢ` (`Module.Projective.isCoatom_jacobson_of_isLocalRing_end`), and
-the left ideal of `ēᵢ` in `A ⧸ J(A)` is simple. Hence `A ⧸ J(A)` is semisimple. An idempotent `x`
-of `A ⧸ J(A)` is conjugate by a unit to a partial sum of the `ēᵢ`
-(`CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`), and that unit lifts to a unit of `A`
-(`TauCeti.Ring.isLocalHom_mk_jacobson`), which conjugates the corresponding partial sum of the `eᵢ`
-to an idempotent lifting `x`.
+*If.* Each $`A e_i` is projective with local endomorphism ring, so it has a unique maximal
+submodule, its radical $`J(A) e_i` ({name}`Module.Projective.isCoatom_jacobson_of_isLocalRing_end`),
+and the left ideal of {forward_lean}`ēᵢ` in $`A / J(A)` is simple. Hence $`A / J(A)` is semisimple.
+An idempotent $`x` of $`A / J(A)` is conjugate by a unit to a partial sum of the {forward_lean}`ēᵢ`
+({name}`CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`), and that unit lifts to a unit
+of $`A` ({name}`TauCeti.Ring.isLocalHom_mk_jacobson`), which conjugates the corresponding partial
+sum of the $`e_i` to an idempotent lifting $`x`.
 
-**Examples.** In a local ring, `1` alone is such a decomposition. In a finite product of
-semiperfect rings, the decompositions of the factors, extended by zero, together decompose `1`
-(`CompleteOrthogonalIdempotents.sigma_single`), and the corners stay local
-(`IsIdempotentElem.isLocalRing_corner_pi_single`); so the product is semiperfect.
+*Examples.* In a local ring, $`1` alone is such a decomposition. In a finite product of
+semiperfect rings, the decompositions of the factors, extended by zero, together decompose $`1`
+({name}`CompleteOrthogonalIdempotents.sigma_single`), and the corners stay local
+({name}`IsIdempotentElem.isLocalRing_corner_pi_single`); so the product is semiperfect.
 
 ## Main results
 
-* `TauCeti.IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corner`: **in a
-  semiperfect ring, `1` is a sum of orthogonal idempotents with local corners.**
-* `IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson`: a local idempotent generates a
-  simple left ideal modulo the radical.
-* `CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson`: if `1` is a sum of
+* {forward}`TauCeti.IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corner`: *in
+  a semiperfect ring, $`1` is a sum of orthogonal idempotents with local corners.*
+* {forward}`IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson`: a local idempotent
+  generates a simple left ideal modulo the radical.
+* {forward}`CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson`: if $`1` is a sum of
   orthogonal idempotents with local corners, the radical quotient is semisimple.
-* `TauCeti.IsSemiperfectRing.of_isLocalRing_corner`: **such a ring is semiperfect.**
-* `TauCeti.IsSemiperfectRing.of_linearEquiv_pi`: so is a ring that is a finite product of modules
-  with local endomorphism rings, as a left module over itself.
-* `TauCeti.isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_corner`: Lam's
-  characterization.
-* `TauCeti.IsSemiperfectRing.of_isLocalRing`: a local ring is semiperfect.
-* `TauCeti.IsSemiperfectRing.pi`: a finite product of semiperfect rings is semiperfect.
+* {forward}`TauCeti.IsSemiperfectRing.of_isLocalRing_corner`: *such a ring is semiperfect.*
+* {forward}`TauCeti.IsSemiperfectRing.of_linearEquiv_pi`: so is a ring that is a finite product of
+  modules with local endomorphism rings, as a left module over itself.
+* {forward}`TauCeti.isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_corner`:
+  Lam's characterization.
+* {forward}`TauCeti.IsSemiperfectRing.of_isLocalRing`: a local ring is semiperfect.
+* {forward}`TauCeti.IsSemiperfectRing.pi`: a finite product of semiperfect rings is semiperfect.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001),
   (21.18) and Theorem (23.6). The proof of the "only if" direction here replaces the lifting of
   orthogonal families by Nakayama's lemma.
 -/
@@ -84,7 +87,7 @@ universe u
 
 variable {A : Type u} [Ring A]
 
-/-- **In a semiperfect ring, `1` is a sum of orthogonal idempotents with local corners.**
+/-- *In a semiperfect ring, $`1` is a sum of orthogonal idempotents with local corners.*
 Primitive idempotents of the semisimple radical quotient are lifted one at a time; the lifts need
 not be orthogonal, but the left ideals they generate decompose the ring by Nakayama's lemma, and
 the idempotents of that decomposition are orthogonal with local corners. -/
@@ -172,11 +175,11 @@ theorem IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corne
 
 section Converse
 
-/-- **A local idempotent is simple modulo the radical**: if the corner `eAe` is local, the left
-ideal of `ē` in `A ⧸ J(A)` is simple. The left ideal `Ae` is projective with local endomorphism
-ring, so its radical is its unique maximal submodule
-(`Module.Projective.isCoatom_jacobson_of_isLocalRing_end`); that radical is `Ae ∩ J(A)`, the
-kernel of `Ae ⟶ A ⧸ J(A)`. -/
+/-- *A local idempotent is simple modulo the radical*: if the corner $`e A e` is local, the left
+ideal of {forward_lean}`ē` in $`A / J(A)` is simple. The left ideal $`A e` is projective with local
+endomorphism ring, so its radical is its unique maximal submodule
+({name}`Module.Projective.isCoatom_jacobson_of_isLocalRing_end`); that radical is $`A e \cap J(A)`,
+the kernel of $`A e \to A / J(A)`. -/
 theorem _root_.IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson {e : A}
     (he : IsIdempotentElem e) [IsLocalRing he.Corner] :
     IsSimpleModule (A ⧸ Ring.jacobson A)
@@ -229,9 +232,9 @@ theorem _root_.IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson {e : A
 
 variable {ι : Type*} [Fintype ι] {e : ι → A}
 
-/-- **The radical quotient is semisimple** when `1` is a sum of orthogonal idempotents with local
-corners: it is the sum of the simple left ideals of the images `ēᵢ`
-(`IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson`). -/
+/-- *The radical quotient is semisimple* when $`1` is a sum of orthogonal idempotents with local
+corners: it is the sum of the simple left ideals of the images {forward_lean}`ēᵢ`
+({name}`IsIdempotentElem.isSimpleModule_span_singleton_mk_jacobson`). -/
 theorem _root_.CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson
     (he : CompleteOrthogonalIdempotents e) (hloc : ∀ i, IsLocalRing (he.idem i).Corner) :
     IsSemisimpleRing (A ⧸ Ring.jacobson A) := by
@@ -249,13 +252,13 @@ theorem _root_.CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson
   rw [← Finset.sup_univ_eq_iSup, ← hsum]
   simpa using congrArg (fun y ↦ (Ideal.span {y} : Ideal _)) hē.complete
 
-/-- **A ring in which `1` is a sum of orthogonal idempotents with local corners is
-semiperfect** (Lam (23.6), the "if" direction). The radical quotient is semisimple
-(`CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson`). An idempotent `x` of it is
-conjugate to a partial sum `∑ i ∈ t, ēᵢ` by a unit
-(`CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`); lifting that unit to a unit `w` of
-`A` (`TauCeti.Ring.isLocalHom_mk_jacobson`) gives the idempotent `w⁻¹ (∑ i ∈ t, eᵢ) w` lifting
-`x`. -/
+/-- *A ring in which $`1` is a sum of orthogonal idempotents with local corners is semiperfect* (Lam
+(23.6), the "if" direction). The radical quotient is semisimple
+({name}`CompleteOrthogonalIdempotents.isSemisimpleRing_quotient_jacobson`). An idempotent $`x` of it
+is conjugate to a partial sum $`\sum_{i \in t} \bar{e}_i` by a unit
+({name}`CompleteOrthogonalIdempotents.exists_units_mul_mul_eq_sum`); lifting that unit to a unit
+$`w` of {lean}`A` ({name}`TauCeti.Ring.isLocalHom_mk_jacobson`) gives the idempotent
+$`w^{-1} \left(\sum_{i \in t} e_i\right) w` lifting $`x`. -/
 theorem IsSemiperfectRing.of_isLocalRing_corner (he : CompleteOrthogonalIdempotents e)
     (hloc : ∀ i, IsLocalRing (he.idem i).Corner) : IsSemiperfectRing A where
   isSemisimpleRing := he.isSemisimpleRing_quotient_jacobson hloc
@@ -279,9 +282,9 @@ theorem IsSemiperfectRing.of_isLocalRing_corner (he : CompleteOrthogonalIdempote
 
 end Converse
 
-/-- **A decomposition of the ring into modules with local endomorphism rings makes it
-semiperfect.** If `A` is, as a left module over itself, isomorphic to a finite product of modules
-with local endomorphism rings, then `A` is semiperfect. -/
+/-- *A decomposition of the ring into modules with local endomorphism rings makes it semiperfect.*
+If {lean}`A` is, as a left module over itself, isomorphic to a finite product of modules with local
+endomorphism rings, then {lean}`A` is semiperfect. -/
 theorem IsSemiperfectRing.of_linearEquiv_pi {n : ℕ} {P : Fin n → Type*}
     [∀ i, AddCommGroup (P i)] [∀ i, Module A (P i)] [∀ i, IsLocalRing (Module.End A (P i))]
     (φ : A ≃ₗ[A] ∀ i, P i) : IsSemiperfectRing A := by
@@ -318,7 +321,7 @@ theorem IsSemiperfectRing.of_linearEquiv_pi {n : ℕ} {P : Fin n → Type*}
   have : IsLocalRing (Module.End A (Ideal.span {e i} : Ideal A)) := iso.conjRingEquiv.isLocalRing
   exact (he.idem i).isLocalRing_corner_of_isLocalRing_end
 
-/-- **Lam (23.6)**: a ring is semiperfect exactly when `1` is a sum of orthogonal idempotents with
+/-- *Lam (23.6)*: a ring is semiperfect exactly when $`1` is a sum of orthogonal idempotents with
 local corners, that is, when the ring is a finite direct sum of left ideals with local
 endomorphism rings. -/
 theorem isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_corner :
@@ -327,7 +330,7 @@ theorem isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_c
   ⟨fun _ ↦ IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corner,
     fun ⟨_, _, hf, hloc⟩ ↦ IsSemiperfectRing.of_isLocalRing_corner hf hloc⟩
 
-/-- **A local ring is semiperfect.** -/
+/-- *A local ring is semiperfect.* -/
 instance IsSemiperfectRing.of_isLocalRing [IsLocalRing A] : IsSemiperfectRing A :=
   have he : CompleteOrthogonalIdempotents fun _ : Unit ↦ (1 : A) :=
     CompleteOrthogonalIdempotents.unique_iff.2 rfl
@@ -338,7 +341,7 @@ instance IsSemiperfectRing.of_isLocalRing [IsLocalRing A] : IsSemiperfectRing A 
     .of_surjective' ((he.idem ()).compressAlgHom ℤ hc).toRingHom
       ((he.idem ()).compressAlgHom_surjective ℤ hc)
 
-/-- **A finite product of semiperfect rings is semiperfect.** -/
+/-- *A finite product of semiperfect rings is semiperfect.* -/
 instance IsSemiperfectRing.pi {ι : Type*} [Finite ι] (L : ι → Type*) [∀ i, Ring (L i)]
     [∀ i, IsSemiperfectRing (L i)] : IsSemiperfectRing (∀ i, L i) := by
   classical

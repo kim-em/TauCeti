@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Topology
 
+set_option doc.verso true
+
 /-!
 # Continuous maps out of the tensor topology
 
@@ -22,8 +24,8 @@ ring-level input for extending compatible maps to the separated completed tensor
 
 ## References
 
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Proposition 3.7.
 -/
 

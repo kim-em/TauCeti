@@ -10,44 +10,48 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 import Mathlib.Algebra.Algebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes, radicals and domains
 
 The zero ideal is the unique minimal prime of an integral domain. Since the minimal primes over an
-ideal `I` intersect in `I.radical` (`Ideal.sInf_minimalPrimes`), an element lies outside
-`I.radical` if and only if it avoids some minimal prime over `I`. In particular, a reduced ring
-embeds into the product of its quotients by its minimal primes. No finiteness of the set of
-minimal primes is needed. Likewise an ideal lies in the nilradical exactly when it lies in every
-minimal prime, and in a reduced ring such an ideal is zero.
+ideal $`I` intersect in {name}`Ideal.radical` of $`I` ({name}`Ideal.sInf_minimalPrimes`), an element
+lies outside {name}`Ideal.radical` of $`I` if and only if it avoids some minimal prime over $`I`. In
+particular, a reduced ring embeds into the product of its quotients by its minimal primes. No
+finiteness of the set of minimal primes is needed. Likewise an ideal lies in the nilradical exactly
+when it lies in every minimal prime, and in a reduced ring such an ideal is zero.
 
-A reduced `P`-algebra `B` is torsion-free as soon as no nonzerodivisor of `P` vanishes in `B ⧸ p`
-for any minimal prime `p` of `B`: each quotient `B ⧸ p` is then a torsion-free domain, and `B`
-embeds into their product.
+A reduced $`P`-algebra $`B` is torsion-free as soon as no nonzerodivisor of $`P` vanishes in
+$`B / p` for any minimal prime $`p` of $`B`: each quotient $`B / p` is then a torsion-free domain,
+and $`B` embeds into their product.
 
-In a domain, the minimal primes over the ideal of a product `p * q` of two primes are exactly `(p)`
-and `(q)`: this is the ideal of a hypersurface with two components (one, if `p` and `q` are
-associated).
+In a domain, the minimal primes over the ideal of a product $`p \cdot q` of two primes are exactly
+$`(p)` and $`(q)`: this is the ideal of a hypersurface with two components (one, if $`p` and $`q`
+are associated).
 
 ## Main results
 
-* `IsDomain.uniqueMinimalPrimes`: an integral domain has a unique minimal prime.
-* `Ideal.injective_pi_quotient_mk_minimalPrimes`: a reduced ring embeds into the product of its
-  quotients by its minimal primes.
-* `Ideal.notMem_radical_iff_exists_mem_minimalPrimes_notMem`: an element lies outside `I.radical`
-  if and only if some minimal prime over `I` does not contain it.
-* `Ideal.le_nilradical_iff_forall_mem_minimalPrimes_le`: an ideal lies in the nilradical if and only
-  if it lies in every minimal prime.
-* `Ideal.eq_bot_of_forall_mem_minimalPrimes_le`: in a reduced ring, an ideal contained in every
-  minimal prime is zero.
-* `Ideal.comap_mem_minimalPrimes_of_ringEquiv`, `minimalPrimes.equivOfRingEquiv`: a ring
-  isomorphism `A ≃+* B` identifies the minimal primes of `A` with those of `B`.
-* `Ideal.minimalPrimes_span_singleton_mul`: in a domain, the minimal primes over the ideal of a
-  product `p * q` of two primes are `(p)` and `(q)`.
-* `TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`: a reduced algebra in whose
-  components no nonzerodivisor of `P` vanishes is torsion-free over `P`.
-* `TauCeti.isTorsionFree_quotient_span_singleton_mul`: the quotient of a domain by a product of two
-  primes, neither dividing the image of a nonzerodivisor of `P`, is torsion-free over `P`.
+* {forward}`IsDomain.uniqueMinimalPrimes`: an integral domain has a unique minimal prime.
+* {forward}`Ideal.injective_pi_quotient_mk_minimalPrimes`: a reduced ring embeds into the product of
+  its quotients by its minimal primes.
+* {forward}`Ideal.notMem_radical_iff_exists_mem_minimalPrimes_notMem`: an element lies outside
+  {name}`Ideal.radical` of $`I` if and only if some minimal prime over $`I` does not contain it.
+* {forward}`Ideal.le_nilradical_iff_forall_mem_minimalPrimes_le`: an ideal lies in the nilradical if
+  and only if it lies in every minimal prime.
+* {forward}`Ideal.eq_bot_of_forall_mem_minimalPrimes_le`: in a reduced ring, an ideal contained in
+  every minimal prime is zero.
+* {forward}`Ideal.comap_mem_minimalPrimes_of_ringEquiv`, {forward}`minimalPrimes.equivOfRingEquiv`:
+  a ring isomorphism $`A \simeq_{+*} B` identifies the minimal primes of $`A` with those of $`B`.
+* {forward}`Ideal.minimalPrimes_span_singleton_mul`: in a domain, the minimal primes over the ideal
+  of a product $`p \cdot q` of two primes are $`(p)` and $`(q)`.
+* {forward}`TauCeti.isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero`: a reduced algebra
+  in whose components no nonzerodivisor of $`P` vanishes is torsion-free over $`P`.
+* {forward}`TauCeti.isTorsionFree_quotient_span_singleton_mul`: the quotient of a domain by a
+  product of two primes, neither dividing the image of a nonzerodivisor of $`P`, is torsion-free
+  over $`P`.
 -/
 
 public section
@@ -61,14 +65,14 @@ instance IsDomain.uniqueMinimalPrimes (R : Type*) [CommSemiring R] [IsDomain R] 
 namespace Ideal
 
 /-- A reduced ring embeds into the product of its quotients by its minimal primes: the
-intersection of the minimal primes is the nilradical, which is `0`. -/
+intersection of the minimal primes is the nilradical, which is $`0`. -/
 theorem injective_pi_quotient_mk_minimalPrimes (A : Type*) [CommRing A] [IsReduced A] :
     Function.Injective (RingHom.pi fun p : minimalPrimes A ↦ Ideal.Quotient.mk p.val) := by
   rw [RingHom.injective_iff_ker_eq_bot, Ideal.ker_Pi_Quotient_mk, iInf_subtype, ← sInf_eq_iInf,
     minimalPrimes, Ideal.sInf_minimalPrimes, Ideal.radical_bot_of_isReduced]
 
-/-- An element lies outside the radical of an ideal `I` if and only if some minimal prime over `I`
-does not contain it. -/
+/-- An element lies outside the radical of an ideal {lean}`I` if and only if some minimal prime over
+{lean}`I` does not contain it. -/
 theorem notMem_radical_iff_exists_mem_minimalPrimes_notMem {A : Type*} [CommSemiring A]
     (I : Ideal A) {a : A} : a ∉ I.radical ↔ ∃ p ∈ I.minimalPrimes, a ∉ p := by
   simp only [← I.sInf_minimalPrimes, Ideal.mem_sInf, not_forall, exists_prop]
@@ -97,8 +101,9 @@ theorem comap_mem_minimalPrimes_of_ringEquiv {A B : Type*} [CommSemiring A] [Com
   simpa only [Ideal.mem_comap, RingHom.coe_coe, RingEquiv.symm_apply_apply] using
     hp.2 ⟨Ideal.comap_isPrime q _, bot_le⟩ hle (Ideal.mem_comap.mp hx)
 
-/-- In a domain, the minimal primes over the ideal of a product `p * q` of two prime elements are
-exactly the ideals of `p` and of `q`. If `p` and `q` are associated, these two ideals coincide. -/
+/-- In a domain, the minimal primes over the ideal of a product $`p \cdot q` of two prime elements
+are exactly the ideals of {lean}`p` and of {lean}`q`. If {lean}`p` and {lean}`q` are associated,
+these two ideals coincide. -/
 theorem minimalPrimes_span_singleton_mul {A : Type*} [CommSemiring A] [IsDomain A] {p q : A}
     (hp : Prime p) (hq : Prime q) :
     (span {p * q}).minimalPrimes = {span {p}, span {q}} := by
@@ -139,8 +144,8 @@ namespace minimalPrimes
 
 variable {A B : Type*} [CommSemiring A] [CommSemiring B]
 
-/-- A ring isomorphism `f : A ≃+* B` identifies the minimal primes of `A` with those of `B`, by
-pulling back along `f.symm`. -/
+/-- A ring isomorphism {lean}`f : A ≃+* B` identifies the minimal primes of {lean}`A` with those of
+{lean}`B`, by pulling back along {lean}`f.symm`. -/
 @[expose] def equivOfRingEquiv (f : A ≃+* B) : minimalPrimes A ≃ minimalPrimes B where
   toFun p := ⟨p.val.comap f.symm, Ideal.comap_mem_minimalPrimes_of_ringEquiv f.symm p.property⟩
   invFun p := ⟨p.val.comap f, Ideal.comap_mem_minimalPrimes_of_ringEquiv f p.property⟩
@@ -163,9 +168,9 @@ end minimalPrimes
 
 namespace TauCeti
 
-/-- A reduced `P`-algebra `B` is torsion-free as soon as no nonzerodivisor of `P` vanishes in
-`B ⧸ p` for any minimal prime `p` of `B`: each such quotient is then a torsion-free domain, and `B`
-embeds into their product. -/
+/-- A reduced {lean}`P`-algebra {lean}`B` is torsion-free as soon as no nonzerodivisor of {lean}`P`
+vanishes in $`B / p` for any minimal prime $`p` of {lean}`B`: each such quotient is then a
+torsion-free domain, and {lean}`B` embeds into their product. -/
 theorem isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero {P B : Type*} [CommRing P]
     [CommRing B] [Algebra P B] [IsReduced B]
     (h : ∀ p ∈ minimalPrimes B, ∀ a ∈ nonZeroDivisors P, algebraMap P (B ⧸ p) a ≠ 0) :
@@ -178,8 +183,9 @@ theorem isTorsionFree_of_algebraMap_quotient_minimalPrimes_ne_zero {P B : Type*}
   exact (Ideal.injective_pi_quotient_mk_minimalPrimes B).moduleIsTorsionFree _
     fun a b ↦ map_smul (AlgHom.pi fun p : minimalPrimes B ↦ Ideal.Quotient.mkₐ P p.val) a b
 
-/-- Let `p` and `q` be prime elements of a domain `B` that is a `P`-algebra. If neither divides the
-image of a nonzerodivisor of `P`, then `B ⧸ (p * q)` is torsion-free over `P`. -/
+/-- Let {lean}`p` and {lean}`q` be prime elements of a domain {lean}`B` that is a {lean}`P`-algebra.
+If neither divides the image of a nonzerodivisor of {lean}`P`, then $`B / (p \cdot q)` is
+torsion-free over {lean}`P`. -/
 theorem isTorsionFree_quotient_span_singleton_mul {P B : Type*} [CommRing P] [CommRing B]
     [IsDomain B] [Algebra P B] {p q : B} (hp : Prime p) (hq : Prime q)
     (hpP : ∀ a ∈ nonZeroDivisors P, ¬p ∣ algebraMap P B a)

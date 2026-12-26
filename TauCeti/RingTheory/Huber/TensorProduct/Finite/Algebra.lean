@@ -10,28 +10,33 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Completion
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.Topology.Algebra.Algebra
 import TauCeti.RingTheory.Huber.ModuleTopology.FiniteAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed base change of finite algebras
 
-For a module-finite `A`-algebra `B` carrying its natural `A`-module topology and a Huber
-`A`-algebra `C` (with adic structure maps from `A`), the tensor topology on `C ⊗[A] B` agrees with
-the natural `C`-module topology (`tensorTopology_eq_moduleTopology_of_finite`). Whenever `C ⊗[A] B`
-is naturally complete over `C` — in particular when `C` is complete Hausdorff and `B` is projective
-over `A`, or when `C` is complete Hausdorff of noetherian type — the canonical map
-`C ⊗[A] B → CompletedTensor A C B` is bijective
-(`CompletedTensor.toCompletion_bijective_of_isNaturallyComplete`). Neither completeness of `A` nor
-étaleness of `B` is necessary.
+For a module-finite $`A`-algebra $`B` carrying its natural $`A`-module topology and a Huber
+$`A`-algebra $`C` (with adic structure maps from $`A`), the tensor topology on $`C \otimes_{A} B`
+agrees with the natural $`C`-module topology
+({forward (full := TauCeti.Huber.tensorTopology_eq_moduleTopology_of_finite)}`tensorTopology_eq_moduleTopology_of_finite`).
+Whenever $`C \otimes_{A} B` is naturally complete over $`C` — in particular when $`C` is complete
+Hausdorff and $`B` is projective over $`A`, or when $`C` is complete Hausdorff of noetherian type —
+the canonical map $`C \otimes_{A} B \to \operatorname{CompletedTensor}(A, C, B)` is bijective
+({forward (full := TauCeti.Huber.CompletedTensor.toCompletion_bijective_of_isNaturallyComplete)}`CompletedTensor.toCompletion_bijective_of_isNaturallyComplete`).
+Neither completeness of $`A` nor étaleness of $`B` is necessary.
 
-Whenever `C ⊗[A] B` is naturally complete over `C`, the equivalence
-`CompletedTensor.baseChangeEquiv` is the canonical tensor map, not an unspecified isomorphism,
-and is a homeomorphism for the natural `C`-module topology. The corresponding plus-ring transport
-for Huber pairs lives in `TauCeti.RingTheory.Huber.TensorProduct.Plus`.
+Whenever $`C \otimes_{A} B` is naturally complete over $`C`, the equivalence
+{forward (full := TauCeti.Huber.CompletedTensor.baseChangeEquiv)}`CompletedTensor.baseChangeEquiv`
+is the canonical tensor map, not an unspecified isomorphism, and is a homeomorphism for the natural
+$`C`-module topology. The corresponding plus-ring transport for Huber pairs lives in
+{module -checked}`TauCeti.RingTheory.Huber.TensorProduct.Plus`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §7, proof of Lemma 7.3(ii).
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §7, proof of Lemma 7.3(ii).
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371
   (2015), §2.2, Lemma 2.2.12(a), and §2.4, Remark 2.4.2.
 -/
 
@@ -94,9 +99,9 @@ private theorem isHomeomorph_toCompletion_tensorTopology
 
 namespace CompletedTensor
 
-/-- For a module-finite `A`-algebra `B` carrying the `A`-module topology and a Huber `A`-algebra
-`C` such that `C ⊗[A] B` is naturally complete over `C`, the canonical map
-`C ⊗[A] B → CompletedTensor A C B` is bijective. -/
+/-- For a module-finite {lean}`A`-algebra {lean}`B` carrying the {lean}`A`-module topology and a
+Huber {lean}`A`-algebra {lean}`C` such that $`C \otimes_{A} B` is naturally complete over {lean}`C`,
+the canonical map {lean}`C ⊗[A] B → CompletedTensor A C B` is bijective. -/
 theorem toCompletion_bijective_of_isNaturallyComplete
     (h : IsNaturallyComplete C (C ⊗[A] B)) :
     Function.Bijective (toCompletion A C B) := by
@@ -111,10 +116,10 @@ noncomputable local instance tensorModuleTopology : TopologicalSpace (C ⊗[A] B
 local instance : IsTopologicalRing (C ⊗[A] B) := IsModuleTopology.isTopologicalRing C _
 local instance : IsHuberRing (C ⊗[A] B) := IsHuberRing.of_isModuleTopology (A := C)
 
-/-- **Completed base change of a naturally complete finite algebra needs no completion.**
-The forward map is the canonical map on algebraic tensors, as a `C`-algebra isomorphism via
-`CompletedTensor.leftAlgebra`. The topology on the source for the homeomorphism theorem below is
-the natural `C`-module topology. -/
+/-- *Completed base change of a naturally complete finite algebra needs no completion.* The forward
+map is the canonical map on algebraic tensors, as a {lean}`C`-algebra isomorphism via
+{name}`CompletedTensor.leftAlgebra`. The topology on the source for the homeomorphism theorem below
+is the natural {lean}`C`-module topology. -/
 noncomputable def baseChangeEquiv (h : IsNaturallyComplete C (C ⊗[A] B)) :
     C ⊗[A] B ≃ₐ[C] CompletedTensor A C B :=
   .ofCommutes (RingEquiv.ofBijective (toCompletion A C B)

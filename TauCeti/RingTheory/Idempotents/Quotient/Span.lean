@@ -7,20 +7,24 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete orthogonal idempotents spanning a quotient
 
-Let `A` be a `k`-algebra, `J` a two-sided ideal of `A`, and `e : ι → A` a complete family of
-orthogonal idempotents whose classes span `A ⧸ J` over `k`, so that `A ⧸ J` is a quotient of a
-finite product of copies of `k` (a finite product of copies of `k` itself when `k` is a field).
-Then every element `a` of `A` acts on the `j`-th idempotent through a scalar: both
-`e j * a` and `a * e j` are congruent to `c • e j` modulo `J` for a single `c : k`.
+Let $`A` be a $`k`-algebra, $`J` a two-sided ideal of $`A`, and $`e : \iota \to A` a complete family
+of orthogonal idempotents whose classes span $`A / J` over $`k`, so that $`A / J` is a quotient of a
+finite product of copies of $`k` (a finite product of copies of $`k` itself when $`k` is a field).
+Then every element $`a` of $`A` acts on the $`j`-th idempotent through a scalar: both
+$`e(j) \cdot a` and $`a \cdot e(j)` are congruent to $`c \cdot e j` modulo $`J` for a single
+$`c : k`.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.exists_mul_sub_smul_mem`: for every `a` and `j` there is a
-  scalar `c` with `e j * a ≡ c • e j ≡ a * e j` modulo `J`.
+* {forward}`CompleteOrthogonalIdempotents.exists_mul_sub_smul_mem`: for every $`a` and $`j` there is
+  a scalar $`c` with $`e(j) \cdot a \equiv c \cdot e(j) \equiv a \cdot e(j)` modulo $`J`.
 -/
 
 public section
@@ -30,8 +34,9 @@ namespace CompleteOrthogonalIdempotents
 variable {k : Type*} {A : Type*} [CommRing k] [Ring A] [Algebra k A]
   {ι : Type*} [Fintype ι] {e : ι → A} {J : Ideal A} [J.IsTwoSided]
 
-/-- If the classes of the `e i` span `A ⧸ J` over `k`, then for every `a` and `j` there is a
-scalar `c` with `e j * a ≡ c • e j ≡ a * e j` modulo `J`. -/
+/-- If the classes of the $`e(i)` span $`A / J` over {lean}`k`, then for every {lean}`a` and
+{lean}`j` there is a scalar $`c` with $`e(j) \cdot a \equiv c \cdot e(j) \equiv a \cdot e(j)` modulo
+{lean}`J`. -/
 theorem exists_mul_sub_smul_mem (he : CompleteOrthogonalIdempotents e)
     (hquot : Submodule.span k (Set.range fun i ↦ Ideal.Quotient.mk J (e i)) = ⊤) (a : A)
     (j : ι) : ∃ c : k, e j * a - c • e j ∈ J ∧ a * e j - c • e j ∈ J := by

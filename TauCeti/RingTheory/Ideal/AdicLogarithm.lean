@@ -13,14 +13,16 @@ import Mathlib.RingTheory.AdicCompletion.Topology
 import Mathlib.RingTheory.Jacobson.Ideal
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.ExpLog
 
+set_option doc.verso true
+
 /-!
 # Logarithms in adically complete rational algebras
 
-For an ideal `I` in a commutative rational algebra complete and separated for the `I`-adic
-filtration, `I.adicLogOneAdd x` evaluates the formal series `log(1 + X)` at `x ∈ I`.
-It is associated to `x`, since `log(1 + X) / X` has constant coefficient one.
-In particular it generates the same principal ideal as `x`. The construction is algebraic
-and does not select a topology on the target ring.
+For an ideal $`I` in a commutative rational algebra complete and separated for the $`I`-adic
+filtration, {forward}`Ideal.adicLogOneAdd` of $`I` applied to $`x` evaluates the formal series
+$`\log(1 + X)` at $`x \in I`. It is associated to $`x`, since $`\log(1 + X) / X` has constant
+coefficient one. In particular it generates the same principal ideal as $`x`. The construction is
+algebraic and does not select a topology on the target ring.
 
 The logarithm turns products of principal units into sums and powers into multiples,
 by comparison with the logarithm in the adic topology.
@@ -35,7 +37,7 @@ open PowerSeries
 
 variable {R S : Type*} [CommRing R] [Algebra ℚ R] (I : Ideal R) [IsAdicComplete I R]
 
-/-- The `I`-adically convergent logarithm of `1 + x`, for `x ∈ I`. -/
+/-- The {lean}`I`-adically convergent logarithm of $`1 + x`, for $`x \in I`. -/
 def adicLogOneAdd (x : I) : R :=
   adicEval₂Hom (algebraMap ℚ R) I x.property (log ℚ)
 
@@ -79,7 +81,8 @@ theorem adicLogOneAdd_mul {u v : R} (hu : u - 1 ∈ I) (hv : v - 1 ∈ I) :
     congrArg Multiplicative.toAdd
       (map_mul logHom ⟨u, mem_principalUnitGroup.mpr hu⟩ ⟨v, mem_principalUnitGroup.mpr hv⟩)
 
-/-- The logarithm of `1 + x` is associated to `x` in an adically complete rational algebra. -/
+/-- The logarithm of $`1 + x` is associated to {lean}`x` in an adically complete rational algebra.
+-/
 theorem associated_adicLogOneAdd (x : I) : Associated (I.adicLogOneAdd x) (x : R) := by
   let u : ℚ⟦X⟧ := mk fun n ↦ coeff (n + 1) (log ℚ)
   have hu : IsUnit u := isUnit_iff_constantCoeff.mpr (by simp [u])
@@ -109,7 +112,7 @@ theorem adicLogOneAdd_eq_zero_iff (x : I) : I.adicLogOneAdd x = 0 ↔ (x : R) = 
 theorem adicLogOneAdd_zero : I.adicLogOneAdd 0 = 0 :=
   (I.adicLogOneAdd_eq_zero_iff 0).mpr rfl
 
-/-- To first order in the ideal filtration, `log(1 + x)` is `x`. -/
+/-- To first order in the ideal filtration, $`\log(1 + x)` is {lean}`x`. -/
 theorem adicLogOneAdd_sub_mem_sq (x : I) : I.adicLogOneAdd x - x ∈ I ^ 2 := by
   let v : ℚ⟦X⟧ := mk fun n ↦ coeff (n + 2) (log ℚ)
   have hlog : log ℚ = X + X ^ 2 * v := by

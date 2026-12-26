@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Data.Nat.Cast.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-torsion ideal of an algebra
@@ -17,19 +20,21 @@ The elements of an algebra killed by a regular scalar form an ideal. Its underly
 submodule is Mathlib's torsion submodule, and its quotient is torsion-free over a domain.
 This ideal is useful for constructing flat closures of affine group schemes over Dedekind domains.
 
-Over `ℤ`, the ideal `scalarTorsionIdeal ℤ A` of a ring `A` consists of the elements of finite
-additive order, and `A ⧸ scalarTorsionIdeal ℤ A` is the torsion-free quotient of `A`. It is
-additively torsion-free, and it is the zero ring exactly when `A` has positive characteristic.
-If every prime other than `p` is invertible in `A`, each of its elements of finite additive order
-is killed by a power of `p`.
+Over $`\mathbb{Z}`, the ideal $`\operatorname{scalarTorsionIdeal}(\mathbb{Z}, A)` of a ring $`A`
+consists of the elements of finite additive order, and
+$`A / \operatorname{scalarTorsionIdeal}(\mathbb{Z}, A)` is the torsion-free quotient of $`A`. It is
+additively torsion-free, and it is the zero ring exactly when $`A` has positive characteristic. If
+every prime other than $`p` is invertible in $`A`, each of its elements of finite additive order is
+killed by a power of $`p`.
 
-An algebra map sends scalar torsion to scalar torsion (`AlgHom.scalarTorsionIdeal_le_comap`), it
-detects scalar torsion if its kernel is torsion (`AlgHom.comap_scalarTorsionIdeal_of_ker_le`), and
-it kills scalar torsion if its target is torsion-free (`AlgHom.scalarTorsionIdeal_le_ker`).
-The ideal is two-sided (`TauCeti.isTwoSided_scalarTorsionIdeal`).
+An algebra map sends scalar torsion to scalar torsion
+({forward}`AlgHom.scalarTorsionIdeal_le_comap`), it detects scalar torsion if its kernel is torsion
+({forward}`AlgHom.comap_scalarTorsionIdeal_of_ker_le`), and it kills scalar torsion if its target is
+torsion-free ({forward}`AlgHom.scalarTorsionIdeal_le_ker`). The ideal is two-sided
+({forward}`TauCeti.isTwoSided_scalarTorsionIdeal`).
 
-The construction uses `Submodule.torsion` and the quotient-torsion argument from
-`Mathlib.Algebra.Module.Torsion.Basic`.
+The construction uses {name}`Submodule.torsion` and the quotient-torsion argument from
+{module}`Mathlib.Algebra.Module.Torsion.Basic`.
 -/
 
 public section
@@ -121,18 +126,19 @@ instance isTorsionFree_quotient_scalarTorsionIdeal :
 section Int
 
 variable {A} in
-/-- Over `ℤ`, the scalar-torsion ideal consists of the elements of finite additive order. -/
+/-- Over $`\mathbb{Z}`, the scalar-torsion ideal consists of the elements of finite additive order.
+-/
 theorem mem_scalarTorsionIdeal_int_iff {x : A} :
     x ∈ scalarTorsionIdeal ℤ A ↔ IsOfFinAddOrder x := by
   simp [isOfFinAddOrder_iff_zsmul_eq_zero, mem_nonZeroDivisors_iff_ne_zero]
 
-/-- The torsion-free quotient `A ⧸ scalarTorsionIdeal ℤ A` is additively torsion-free. -/
+/-- The torsion-free quotient {lean}`A ⧸ scalarTorsionIdeal ℤ A` is additively torsion-free. -/
 instance hasUniqueDiv_quotient_scalarTorsionIdeal_int :
     HasUniqueDiv (A ⧸ scalarTorsionIdeal ℤ A) :=
   .of_isTorsionFree ℤ _
 
-/-- The torsion-free quotient `A ⧸ scalarTorsionIdeal ℤ A` is the zero ring exactly when `A` has
-positive characteristic. -/
+/-- The torsion-free quotient {lean}`A ⧸ scalarTorsionIdeal ℤ A` is the zero ring exactly when
+{lean}`A` has positive characteristic. -/
 theorem scalarTorsionIdeal_int_eq_top_iff : scalarTorsionIdeal ℤ A = ⊤ ↔ ringChar A ≠ 0 := by
   -- `A` has characteristic `addOrderOf 1`, and `1` has finite order iff `addOrderOf 1 ≠ 0`.
   rw [ringChar.eq_iff.mpr (CharP.addOrderOf_one A), Ideal.eq_top_iff_one,
@@ -140,8 +146,8 @@ theorem scalarTorsionIdeal_int_eq_top_iff : scalarTorsionIdeal ℤ A = ⊤ ↔ r
   simp
 
 variable {A} in
-/-- If every prime other than `p` is invertible in `A`, then every element of finite additive
-order is killed by a power of `p`. -/
+/-- If every prime other than {lean}`p` is invertible in {lean}`A`, then every element of finite
+additive order is killed by a power of {lean}`p`. -/
 theorem exists_natCast_pow_mul_eq_zero_of_mem_scalarTorsionIdeal {p : ℕ}
     (hA : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : A)) {x : A} (hx : x ∈ scalarTorsionIdeal ℤ A) :
     ∃ d : ℕ, (p : A) ^ d * x = 0 := by

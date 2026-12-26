@@ -7,37 +7,40 @@ module
 
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.RingTheory.Idempotents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal nonzero idempotents are linearly independent
 
-Let `k` be a ring whose multiplication cancels (`IsCancelMulZero`, so in particular any integral
-domain), let `A` be a ring that is a torsion-free `k`-module -- no nonzero scalar annihilates a
-nonzero element -- on which `k` acts compatibly with multiplication (`IsScalarTower k A A`, as for
-any `k`-algebra), and let `e : ι → A` be a family of pairwise orthogonal idempotents, none of them
-zero.
-Then the `eᵢ` are linearly independent over `k`: multiplying a vanishing combination
-`∑ᵢ gᵢ • eᵢ = 0` by `e_j` kills every term but the `j`-th, which orthogonality and idempotence
-leave as `g_j • e_j = 0`.
+Let $`k` be a ring whose multiplication cancels ({name}`IsCancelMulZero`, so in particular any
+integral domain), let $`A` be a ring that is a torsion-free $`k`-module -- no nonzero scalar
+annihilates a nonzero element -- on which $`k` acts compatibly with multiplication
+({name}`IsScalarTower` $`k`, $`A`, $`A`, as for any $`k`-algebra), and let $`e : \iota \to A` be a
+family of pairwise orthogonal idempotents, none of them zero. Then the $`e_i` are linearly
+independent over $`k`: multiplying a vanishing combination $`\sum_i g_i \cdot e_i = 0` by $`e_j`
+kills every term but the $`j`-th, which orthogonality and idempotence leave as $`g_j \cdot e_j = 0`.
 
-Mathlib has orthogonal families of idempotents (`OrthogonalIdempotents`, in
-`Mathlib/RingTheory/Idempotents.lean`) and the ring-theoretic decompositions they generate, but
+Mathlib has orthogonal families of idempotents ({name}`OrthogonalIdempotents`, in
+{module}`Mathlib.RingTheory.Idempotents`) and the ring-theoretic decompositions they generate, but
 records nothing about their linear independence, which is what makes a complete orthogonal family
-of the right size a *basis*.
+of the right size a _basis_.
 
 ## Main results
 
-* `OrthogonalIdempotents.linearIndependent`: **a family of pairwise orthogonal nonzero
-  idempotents is linearly independent.**
-* `OrthogonalIdempotents.linearIndependent_sigma`: cornerwise linearly independent families form
-  one linearly independent family (over any semiring).
+* {forward}`OrthogonalIdempotents.linearIndependent`: *a family of pairwise orthogonal nonzero
+  idempotents is linearly independent.*
+* {forward}`OrthogonalIdempotents.linearIndependent_sigma`: cornerwise linearly independent families
+  form one linearly independent family (over any semiring).
 -/
 
 public section
 
-/-- **A family of pairwise orthogonal nonzero idempotents of a ring `A` is linearly independent**
-over a ring `k` with cancellative multiplication, provided `A` is a torsion-free `k`-module on which
-`k` acts compatibly with multiplication (for example, a torsion-free `k`-algebra). -/
+/-- *A family of pairwise orthogonal nonzero idempotents of a ring {lean}`A` is linearly
+independent* over a ring {lean}`k` with cancellative multiplication, provided {lean}`A` is a
+torsion-free {lean}`k`-module on which {lean}`k` acts compatibly with multiplication (for example, a
+torsion-free {lean}`k`-algebra). -/
 theorem OrthogonalIdempotents.linearIndependent {k A ι : Type*} [Ring k] [IsCancelMulZero k]
     [Ring A] [Module k A] [IsScalarTower k A A] [Module.IsTorsionFree k A] {e : ι → A}
     (he : OrthogonalIdempotents e) (he₀ : ∀ i, e i ≠ 0) : LinearIndependent k e := by
@@ -46,9 +49,9 @@ theorem OrthogonalIdempotents.linearIndependent {k A ι : Type*} [Ring k] [IsCan
   intro s g hg j hj
   simpa [Finset.sum_mul, smul_mul_assoc, he.mul_eq, he₀ j, hj] using congrArg (· * e j) hg
 
-/-- Cutting an element `x` of the `(j, i)`-corner of an orthogonal family (`e j * x = x` and
-`x * e i = x`) by two members of the family leaves `x` when those members are `e j` and `e i`,
-and gives `0` otherwise. -/
+/-- Cutting an element {lean}`x` of the $`(j, i)`-corner of an orthogonal family
+({lean}`e j * x = x` and {lean}`x * e i = x`) by two members of the family leaves {lean}`x` when
+those members are {lean}`e j` and {lean}`e i`, and gives $`0` otherwise. -/
 theorem OrthogonalIdempotents.mul_mul_eq_ite {A ι : Type*} [Semiring A] {e : ι → A}
     (he : OrthogonalIdempotents e) {i j i' j' : ι} {x : A} (hl : e j * x = x) (hr : x * e i = x)
     [Decidable (j' = j ∧ i' = i)] :
@@ -62,10 +65,10 @@ theorem OrthogonalIdempotents.mul_mul_eq_ite {A ι : Type*} [Semiring A] {e : ι
     · rw [← hr]
       simp only [mul_assoc, he.ortho (Ne.symm hi), mul_zero]
 
-/-- Let `e` be an orthogonal family of idempotents in a semiring `A`, and for each pair `i, j` let
-`f i j` be a family in the `(j, i)`-corner (`e j * x = x` and `x * e i = x`). If every `f i j` is
-linearly independent over a semiring `k`, then so is the combined family indexed by
-`Σ i j, α i j`. -/
+/-- Let {lean}`e` be an orthogonal family of idempotents in a semiring {lean}`A`, and for each pair
+$`i, j` let {lean}`f` at $`i, j` be a family in the $`(j, i)`-corner ($`e(j) \cdot x = x` and
+$`x \cdot e(i) = x`). If every {lean}`f` at $`i, j` is linearly independent over a semiring
+{lean}`k`, then so is the combined family indexed by {lean}`Σ i j, α i j`. -/
 theorem OrthogonalIdempotents.linearIndependent_sigma {k A ι : Type*} [Semiring k] [Semiring A]
     [Module k A] [SMulCommClass k A A] [IsScalarTower k A A] {e : ι → A}
     (he : OrthogonalIdempotents e) {α : ι → ι → Type*} (f : ∀ i j, α i j → A)

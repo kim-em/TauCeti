@@ -14,70 +14,74 @@ import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.Algebra.Module.Torsion.Finite
 import TauCeti.RingTheory.Valuation.AdicSeparated
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded power torsion and the Artin–Rees property under a bounded isogeny
 
-An element `f` of a commutative ring `R` has *bounded power torsion*
-(`TauCeti.HasBoundedPowTorsion f`) if for every finitely generated `R`-module `N` a single power
-of `f` kills the whole `f`-power torsion of `N`: there is `c` such that `f ^ k • y = 0` for some
-`k` forces `f ^ c • y = 0`.
+An element $`f` of a commutative ring $`R` has _bounded power torsion_
+({forward}`TauCeti.HasBoundedPowTorsion` of $`f`) if for every finitely generated $`R`-module $`N` a
+single power of $`f` kills the whole $`f`-power torsion of $`N`: there is $`c` such that
+$`f^k \cdot y = 0` for some $`k` forces $`f^c \cdot y = 0`.
 
-This property implies the Artin–Rees property of the principal ideal `(f)`
-(`TauCeti.HasBoundedPowTorsion.isArtinRees`): if `f ^ (n + e) • y` lies in a submodule `M` and
-`f ^ e` kills the `f`-power torsion of `N ⧸ M`, then already `f ^ e • y ∈ M`, so
-`f ^ (n + e) • y ∈ f ^ n • M`. Bounded power torsion is visibly insensitive to bounded
-`f`-torsion, whereas it is not known here whether the Artin–Rees property is, so it moves
-along an injective ring map `R → S` whose cokernel is killed by a power of `f`. If
-`algebraMap R S` is injective and a fixed power `f ^ c` carries `S` into the image of `R`, then
-`f` has bounded power torsion on `R` if and only if its image does on `S`
-(`TauCeti.hasBoundedPowTorsion_algebraMap_iff`). In one direction the
-`S`-span of finitely many generators is, up to `f ^ c`, their `R`-span; in the other, the kernel
-of `N → S ⊗[R] N` is killed by `f ^ c` (`TauCeti.pow_smul_eq_zero_of_one_tmul_eq_zero`), because
-an `R`-linear map `S → R` lifting `s ↦ f ^ c • s`
-(`TauCeti.exists_linearMap_algebraMap_apply_eq_pow_smul`) splits multiplication by `f ^ c`.
-The property also passes to finite algebras (`TauCeti.HasBoundedPowTorsion.algebraMap_of_finite`),
-for instance to a finite product of copies of `R`.
+This property implies the Artin–Rees property of the principal ideal $`(f)`
+({forward}`TauCeti.HasBoundedPowTorsion.isArtinRees`): if $`f^{n + e} \cdot y` lies in a submodule
+$`M` and $`f^e` kills the $`f`-power torsion of $`N / M`, then already $`f^e \cdot y \in M`, so
+$`f^{n + e} \cdot y \in f^n \cdot M`. Bounded power torsion is visibly insensitive to bounded
+$`f`-torsion, whereas it is not known here whether the Artin–Rees property is, so it moves along an
+injective ring map $`R \to S` whose cokernel is killed by a power of $`f`. If the map
+{name}`algebraMap` $`R \to S` is injective and a fixed power $`f^c` carries $`S` into the image of
+$`R`, then $`f` has bounded power torsion on $`R` if and only if its image does on $`S`
+({forward}`TauCeti.hasBoundedPowTorsion_algebraMap_iff`). In one direction the $`S`-span of finitely
+many generators is, up to $`f^c`, their $`R`-span; in the other, the kernel of
+$`N \to S \otimes_{R} N` is killed by $`f^c`
+({forward}`TauCeti.pow_smul_eq_zero_of_one_tmul_eq_zero`), because an $`R`-linear map $`S \to R`
+lifting $`s \mapsto f^c \cdot s` ({forward}`TauCeti.exists_linearMap_algebraMap_apply_eq_pow_smul`)
+splits multiplication by $`f^c`. The property also passes to finite algebras
+({forward}`TauCeti.HasBoundedPowTorsion.algebraMap_of_finite`), for instance to a finite product of
+copies of $`R`.
 
-It holds in every noetherian ring (`TauCeti.hasBoundedPowTorsion_of_isNoetherianRing`), and for
-every `f` in a valuation ring that is `f`-adically separated
-(`TauCeti.hasBoundedPowTorsion_of_valuationRing`), for instance for `p` in the valuation ring
-`O_C` of a complete algebraically closed extension `C` of `ℚ_p`, which is not noetherian. There
-the torsion submodule of a finitely generated module is finitely generated
-(`Submodule.finite_torsion_of_valuationRing`), hence killed by one nonzero element, which divides
-a power of `f`.
+It holds in every noetherian ring ({forward}`TauCeti.hasBoundedPowTorsion_of_isNoetherianRing`), and
+for every $`f` in a valuation ring that is $`f`-adically separated
+({forward}`TauCeti.hasBoundedPowTorsion_of_valuationRing`), for instance for $`p` in the valuation
+ring $`O_C` of a complete algebraically closed extension $`C` of $`\mathbb{Q}_p`, which is not
+noetherian. There the torsion submodule of a finitely generated module is finitely generated
+({name}`Submodule.finite_torsion_of_valuationRing`), hence killed by one nonzero element, which
+divides a power of $`f`.
 
 This is the form in which the Artin–Rees property is transported along a bounded isogeny in
-Bhatt–Morrow–Scholze's proof that `W_r(O_C)` is coherent: the ghost map embeds `W_r(O_C)` into
-`O_C ^ r` with cokernel killed by a power of `p`, and the Artin–Rees property of `(p)` in `O_C ^ r`
-is carried back to `W_r(O_C)`. Their Lemma 3.28 asserts that the Artin–Rees property itself is
-invariant under such maps between `f`-torsion-free rings; the proof given there rests on the
-remark that the Artin–Rees property does not depend on bounded `f`-torsion, which is exactly what
+Bhatt–Morrow–Scholze's proof that $`W_r(O_C)` is coherent: the ghost map embeds $`W_r(O_C)` into
+$`O_C^r` with cokernel killed by a power of $`p`, and the Artin–Rees property of $`(p)` in $`O_C^r`
+is carried back to $`W_r(O_C)`. Their Lemma 3.28 asserts that the Artin–Rees property itself is
+invariant under such maps between $`f`-torsion-free rings; the proof given there rests on the
+remark that the Artin–Rees property does not depend on bounded $`f`-torsion, which is exactly what
 the bounded power torsion property makes precise. Whether the Artin–Rees property for all
 finitely generated modules transfers without it is not addressed here.
 
 ## Main definitions
 
-* `TauCeti.HasBoundedPowTorsion f`: every finitely generated module has `f`-power torsion killed
-  by a single power of `f`.
+* {forward}`TauCeti.HasBoundedPowTorsion` of $`f`: every finitely generated module has $`f`-power
+  torsion killed by a single power of $`f`.
 
 ## Main results
 
-* `TauCeti.HasBoundedPowTorsion.isArtinRees`: bounded power torsion implies the Artin–Rees
-  property of `(f)`.
-* `TauCeti.hasBoundedPowTorsion_algebraMap_iff`: bounded power torsion is invariant under an
-  injective ring map whose cokernel is killed by a power of `f`.
-* `TauCeti.pow_smul_eq_zero_of_one_tmul_eq_zero`: for such a map, `f ^ c` kills the kernel of
-  `N → S ⊗[R] N`.
-* `TauCeti.HasBoundedPowTorsion.algebraMap_of_finite`: bounded power torsion passes to finite
-  algebras.
-* `TauCeti.hasBoundedPowTorsion_of_isNoetherianRing`,
-  `TauCeti.hasBoundedPowTorsion_of_valuationRing`: noetherian rings and `f`-adically separated
-  valuation rings have bounded power torsion.
+* {forward}`TauCeti.HasBoundedPowTorsion.isArtinRees`: bounded power torsion implies the Artin–Rees
+  property of $`(f)`.
+* {forward}`TauCeti.hasBoundedPowTorsion_algebraMap_iff`: bounded power torsion is invariant under
+  an injective ring map whose cokernel is killed by a power of $`f`.
+* {forward}`TauCeti.pow_smul_eq_zero_of_one_tmul_eq_zero`: for such a map, $`f^c` kills the kernel
+  of $`N \to S \otimes_{R} N`.
+* {forward}`TauCeti.HasBoundedPowTorsion.algebraMap_of_finite`: bounded power torsion passes to
+  finite algebras.
+* {forward}`TauCeti.hasBoundedPowTorsion_of_isNoetherianRing`,
+  {forward}`TauCeti.hasBoundedPowTorsion_of_valuationRing`: noetherian rings and $`f`-adically
+  separated valuation rings have bounded power torsion.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
   Publ. Math. IHÉS 128 (2018), Lemma 3.28 and the proof of Proposition 3.24.
 -/
 
@@ -91,23 +95,23 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-- An element `f` of `R` has *bounded power torsion* if for every finitely generated `R`-module
-`N` the `f`-power torsion of `N` is killed by a single power of `f`: there is `c` such that
-`f ^ k • y = 0` for some `k` implies `f ^ c • y = 0`. Every element of a noetherian ring has
-this property; it implies the Artin–Rees property of `(f)`. -/
+/-- An element {lean}`f` of {lean}`R` has _bounded power torsion_ if for every finitely generated
+{lean}`R`-module $`N` the {lean}`f`-power torsion of $`N` is killed by a single power of {lean}`f`:
+there is $`c` such that $`f^k \cdot y = 0` for some $`k` implies $`f^c \cdot y = 0`. Every element
+of a noetherian ring has this property; it implies the Artin–Rees property of $`(f)`. -/
 def HasBoundedPowTorsion (f : R) : Prop :=
   ∀ (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N],
     ∃ c : ℕ, ∀ (y : N) (k : ℕ), f ^ k • y = 0 → f ^ c • y = 0
 
-/-- Unfolds `TauCeti.HasBoundedPowTorsion`; use it to establish the property from modules in the
-universe of `R`. -/
+/-- Unfolds {name}`TauCeti.HasBoundedPowTorsion`; use it to establish the property from modules in
+the universe of {lean}`R`. -/
 theorem hasBoundedPowTorsion_iff (f : R) :
     HasBoundedPowTorsion f ↔ ∀ (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N],
       ∃ c : ℕ, ∀ (y : N) (k : ℕ), f ^ k • y = 0 → f ^ c • y = 0 :=
   Iff.rfl
 
-/-- If `f` has bounded power torsion, then the `f`-power torsion of every finitely generated
-module, in any universe, is killed by a single power of `f`. -/
+/-- If {lean}`f` has bounded power torsion, then the {lean}`f`-power torsion of every finitely
+generated module, in any universe, is killed by a single power of {lean}`f`. -/
 theorem HasBoundedPowTorsion.exists_pow_smul_eq_zero {f : R} (hf : HasBoundedPowTorsion f)
     (N : Type v) [AddCommGroup N] [Module R N] [Module.Finite R N] :
     ∃ c : ℕ, ∀ (y : N) (k : ℕ), f ^ k • y = 0 → f ^ c • y = 0 := by
@@ -119,8 +123,8 @@ theorem HasBoundedPowTorsion.exists_pow_smul_eq_zero {f : R} (hf : HasBoundedPow
   rw [map_smul, map_zero]
   exact hc _ k (by rw [← map_smul, hy, map_zero])
 
-/-- **Bounded power torsion implies Artin–Rees.** If `f` has bounded power torsion, then the
-principal ideal `(f)` has the Artin–Rees property. -/
+/-- *Bounded power torsion implies Artin–Rees.* If {lean}`f` has bounded power torsion, then the
+principal ideal $`(f)` has the Artin–Rees property. -/
 theorem HasBoundedPowTorsion.isArtinRees {f : R} (hf : HasBoundedPowTorsion f) :
     (span {f}).IsArtinRees := by
   refine (isArtinRees_iff _).mpr fun N _ _ _ M _ n ↦ ?_
@@ -137,7 +141,7 @@ theorem HasBoundedPowTorsion.isArtinRees {f : R} (hf : HasBoundedPowTorsion f) :
   exact Submodule.smul_mem_pointwise_smul _ _ _ hy
 
 /-- Every element of a noetherian ring has bounded power torsion: the submodules killed by
-`f ^ k` form an increasing chain in a noetherian module, which stabilizes. -/
+$`f^k` form an increasing chain in a noetherian module, which stabilizes. -/
 theorem hasBoundedPowTorsion_of_isNoetherianRing [IsNoetherianRing R] (f : R) :
     HasBoundedPowTorsion f := by
   intro N _ _ _
@@ -151,9 +155,10 @@ theorem hasBoundedPowTorsion_of_isNoetherianRing [IsNoetherianRing R] (f : R) :
   · exact (Submodule.mem_torsionBy_iff _ _).mp ((hc k hck).ge hyk)
   · exact (Submodule.mem_torsionBy_iff _ _).mp (chain.monotone hkc hyk)
 
-/-- **Bounded power torsion passes to finite algebras.** If `f` has bounded power torsion in `R`
-and `S` is a finite `R`-algebra, then the image of `f` has bounded power torsion in `S`: a finitely
-generated `S`-module is a finitely generated `R`-module. -/
+/-- *Bounded power torsion passes to finite algebras.* If {lean}`f` has bounded power torsion in
+{lean}`R` and {lean}`S` is a finite {lean}`R`-algebra, then the image of {lean}`f` has bounded power
+torsion in {lean}`S`: a finitely generated {lean}`S`-module is a finitely generated
+{lean}`R`-module. -/
 theorem HasBoundedPowTorsion.algebraMap_of_finite {S : Type v} [CommRing S] [Algebra R S]
     [Module.Finite R S] {f : R} (hf : HasBoundedPowTorsion f) :
     HasBoundedPowTorsion (algebraMap R S f) := by
@@ -170,9 +175,9 @@ section Isogeny
 
 variable {S : Type v} [CommRing S] [Algebra R S] {f : R} {c : ℕ}
 
-/-- **Bounded power torsion along a bounded isogeny, upwards.** If `f` has bounded power torsion
-in `R` and `f ^ c` carries `S` into the image of `R`, then the image of `f` has bounded power
-torsion in `S`. -/
+/-- *Bounded power torsion along a bounded isogeny, upwards.* If {lean}`f` has bounded power torsion
+in {lean}`R` and $`f^c` carries {lean}`S` into the image of {lean}`R`, then the image of {lean}`f`
+has bounded power torsion in {lean}`S`. -/
 theorem HasBoundedPowTorsion.algebraMap_of_pow_smul_mem_range (hf : HasBoundedPowTorsion f)
     (hc : ∀ s : S, f ^ c • s ∈ Set.range (algebraMap R S)) :
     HasBoundedPowTorsion (algebraMap R S f) := by
@@ -199,9 +204,10 @@ theorem HasBoundedPowTorsion.algebraMap_of_pow_smul_mem_range (hf : HasBoundedPo
     he y₀ k (Subtype.ext (by simp [y₀, smul_comm (f ^ k) (f ^ c) y, hy]))
   simpa [y₀, pow_add, mul_smul] using congrArg Subtype.val hy₀
 
-/-- If `algebraMap R S` is injective and `f ^ c` carries `S` into the image of `R`, then there is
-an `R`-linear map `σ : S → R` with `algebraMap R S (σ s) = f ^ c • s`: it sends `s` to the unique
-preimage of `f ^ c • s`. -/
+/-- If {lean}`algebraMap R S` is injective and $`f^c` carries {lean}`S` into the image of {lean}`R`,
+then there is an {lean}`R`-linear map $`\sigma : S \to R` with
+$`\operatorname{algebraMap}_{R, S}(\sigma(s)) = f^c \cdot s`: it sends $`s` to the unique preimage
+of $`f^c \cdot s`. -/
 theorem exists_linearMap_algebraMap_apply_eq_pow_smul (hinj : Function.Injective (algebraMap R S))
     (hc : ∀ s : S, f ^ c • s ∈ Set.range (algebraMap R S)) :
     ∃ σ : S →ₗ[R] R, ∀ s : S, algebraMap R S (σ s) = f ^ c • s := by
@@ -212,9 +218,10 @@ theorem exists_linearMap_algebraMap_apply_eq_pow_smul (hinj : Function.Injective
              rw [RingHom.id_apply, smul_eq_mul, map_mul, hσf, hσf, smul_comm, Algebra.smul_def r] },
     hσf⟩
 
-/-- If `algebraMap R S` is injective and `f ^ c` carries `S` into the image of `R`, then `f ^ c`
-kills the kernel of `N → S ⊗[R] N`, `y ↦ 1 ⊗ y`: composing it with `σ ⊗ N`, for `σ : S → R`
-lifting `s ↦ f ^ c • s`, gives multiplication by `f ^ c` on `N`. -/
+/-- If {lean}`algebraMap R S` is injective and $`f^c` carries {lean}`S` into the image of {lean}`R`,
+then $`f^c` kills the kernel of $`N \to S \otimes_{R} N`, $`y \mapsto 1 \otimes y`: composing it
+with $`\sigma \otimes N`, for $`\sigma : S \to R` lifting $`s \mapsto f^c \cdot s`, gives
+multiplication by $`f^c` on {lean}`N`. -/
 theorem pow_smul_eq_zero_of_one_tmul_eq_zero {N : Type*} [AddCommGroup N] [Module R N]
     (hinj : Function.Injective (algebraMap R S))
     (hc : ∀ s : S, f ^ c • s ∈ Set.range (algebraMap R S)) {y : N}
@@ -224,9 +231,9 @@ theorem pow_smul_eq_zero_of_one_tmul_eq_zero {N : Type*} [AddCommGroup N] [Modul
   have h := congrArg (fun z ↦ TensorProduct.lid R N (σ.rTensor N z)) hy
   simpa only [LinearMap.rTensor_tmul, hσ, TensorProduct.lid_tmul, map_zero] using h
 
-/-- **Bounded power torsion along a bounded isogeny, downwards.** If `algebraMap R S` is injective,
-`f ^ c` carries `S` into the image of `R`, and the image of `f` has bounded power torsion in `S`,
-then `f` has bounded power torsion in `R`. -/
+/-- *Bounded power torsion along a bounded isogeny, downwards.* If {lean}`algebraMap R S` is
+injective, $`f^c` carries {lean}`S` into the image of {lean}`R`, and the image of {lean}`f` has
+bounded power torsion in {lean}`S`, then {lean}`f` has bounded power torsion in {lean}`R`. -/
 theorem HasBoundedPowTorsion.of_algebraMap (hinj : Function.Injective (algebraMap R S))
     (hc : ∀ s : S, f ^ c • s ∈ Set.range (algebraMap R S))
     (hf : HasBoundedPowTorsion (algebraMap R S f)) : HasBoundedPowTorsion f := by
@@ -241,11 +248,11 @@ theorem HasBoundedPowTorsion.of_algebraMap (hinj : Function.Injective (algebraMa
   rw [pow_add, mul_smul]
   exact pow_smul_eq_zero_of_one_tmul_eq_zero hinj hc h0
 
-/-- **Bounded power torsion is invariant under a bounded isogeny.** If `algebraMap R S` is
-injective and `f ^ c` carries `S` into the image of `R`, then the image of `f` has bounded power
-torsion in `S` if and only if `f` has bounded power torsion in `R`. Combined with
-`TauCeti.HasBoundedPowTorsion.isArtinRees`, the Artin–Rees property of `(f)` in `R` follows from
-bounded power torsion in `S`. -/
+/-- *Bounded power torsion is invariant under a bounded isogeny.* If {lean}`algebraMap R S` is
+injective and $`f^c` carries {lean}`S` into the image of {lean}`R`, then the image of {lean}`f` has
+bounded power torsion in {lean}`S` if and only if {lean}`f` has bounded power torsion in {lean}`R`.
+Combined with {name}`TauCeti.HasBoundedPowTorsion.isArtinRees`, the Artin–Rees property of $`(f)` in
+{lean}`R` follows from bounded power torsion in {lean}`S`. -/
 theorem hasBoundedPowTorsion_algebraMap_iff (hinj : Function.Injective (algebraMap R S))
     (hc : ∀ s : S, f ^ c • s ∈ Set.range (algebraMap R S)) :
     HasBoundedPowTorsion (algebraMap R S f) ↔ HasBoundedPowTorsion f :=
@@ -257,9 +264,9 @@ section ValuationRing
 
 variable [IsDomain R] [ValuationRing R]
 
-/-- **Bounded power torsion over a valuation ring.** In an `f`-adically separated valuation ring,
-`f` has bounded power torsion. This applies to `p` in the valuation ring `O_C` of a complete
-algebraically closed extension `C` of `ℚ_p`, which is not noetherian. -/
+/-- *Bounded power torsion over a valuation ring.* In an {lean}`f`-adically separated valuation
+ring, {lean}`f` has bounded power torsion. This applies to $`p` in the valuation ring $`O_C` of a
+complete algebraically closed extension $`C` of $`\mathbb{Q}_p`, which is not noetherian. -/
 theorem hasBoundedPowTorsion_of_valuationRing (f : R) [IsHausdorff (span {f}) R] :
     HasBoundedPowTorsion f := by
   intro N _ _ _

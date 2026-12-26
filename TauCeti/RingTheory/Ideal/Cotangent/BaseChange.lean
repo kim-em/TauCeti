@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Ideal.CotangentBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relations in the cotangent space after flat base change
 
-Let `S` be a flat `R`-algebra and `I` an ideal of `R`. Mathlib's
-`Ideal.tensorCotangentHom_injective_of_flat` says that `S ⊗[R] I / I²` embeds into the cotangent
-space of the extended ideal of `S ⊗[R] R`. Transporting along `S ⊗[R] R ≃ S`, this file states
-the result as a criterion inside `S`: an element `∑ cᵢ ⊗ xᵢ` of `S ⊗[R] I / I²` vanishes if and
-only if `∑ cᵢ xᵢ` lies in `(IS)²`.
+Let $`S` be a flat $`R`-algebra and $`I` an ideal of $`R`. Mathlib's
+{name}`Ideal.tensorCotangentHom_injective_of_flat` says that $`S \otimes_{R} I / I^2` embeds into
+the cotangent space of the extended ideal of $`S \otimes_{R} R`. Transporting along
+$`S \otimes_{R} R \simeq S`, this file states the result as a criterion inside $`S`: an element
+$`\sum_i c_i \otimes x_i` of $`S \otimes_{R} I / I^2` vanishes if and only if $`\sum_i c_i x_i` lies
+in $`(IS)^2`.
 
 ## Main results
 
-* `Ideal.sum_tmul_toCotangent_eq_zero_iff_of_flat`: over a flat `R`-algebra `S`,
-  `∑ cᵢ ⊗ xᵢ = 0` in `S ⊗[R] I / I²` if and only if `∑ cᵢ xᵢ ∈ (IS)²`.
+* {forward}`Ideal.sum_tmul_toCotangent_eq_zero_iff_of_flat`: over a flat $`R`-algebra $`S`,
+  $`\sum_i c_i \otimes x_i = 0` in $`S \otimes_{R} I / I^2` if and only if
+  $`\sum_i c_i x_i \in (IS)^2`.
 -/
 
 public section
@@ -30,8 +35,9 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Over a flat `R`-algebra `S`, an element `∑ cᵢ ⊗ xᵢ` of `S ⊗[R] I / I²` vanishes if and only
-if `∑ cᵢ xᵢ` lies in the square of the extension of `I` to `S`. -/
+/-- Over a flat {lean}`R`-algebra {lean}`S`, an element $`\sum_i c_i \otimes x_i` of
+$`S \otimes_{R} I / I^2` vanishes if and only if $`\sum_i c_i x_i` lies in the square of the
+extension of {lean}`I` to {lean}`S`. -/
 theorem sum_tmul_toCotangent_eq_zero_iff_of_flat [Module.Flat R S] (I : Ideal R) {ι : Type*}
     (t : Finset ι) (c : ι → S) (x : ι → I) :
     ∑ i ∈ t, c i ⊗ₜ[R] I.toCotangent (x i) = 0 ↔

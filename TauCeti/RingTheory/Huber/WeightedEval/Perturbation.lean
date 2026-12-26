@@ -11,60 +11,72 @@ public import TauCeti.RingTheory.Huber.WeightedEval.Continuous
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Complete
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 public import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Small perturbations of the variables of `A⟨X⟩`
+# Small perturbations of the variables of $`A\langle X\rangle`
 
-Let `A` be a complete Hausdorff nonarchimedean ring with a pair of definition `(A₀, I)`, and let
-`A⟨X⟩ = A⟨X₁, …, Xₖ⟩` be the ring of restricted power series. For power-bounded
-`ε₁, …, εₖ ∈ A⟨X⟩`, the universal property of `A⟨X⟩` gives a unique continuous `A`-algebra
-endomorphism `θ_ε` with `θ_ε(Xᵢ) = Xᵢ + εᵢ`. This file shows that when every `εᵢ` lies in
-`I⟨X⟩`, the series with all coefficients in `I`, then `θ_ε` is an automorphism of `A⟨X⟩` whose
-inverse is again of the form `θ_ε'` with `ε'ᵢ ∈ I⟨X⟩`. So a change of variables that is the
-identity modulo the ideal of definition is invertible: this is what lets a presentation of a
-quotient of `A⟨X⟩` be transported along generators that are close to the given ones.
+Let $`A` be a complete Hausdorff nonarchimedean ring with a pair of definition $`(A_0, I)`, and let
+$`A\langle X\rangle = A\langle X_1, \ldots, X_k\rangle` be the ring of restricted power series. For
+power-bounded $`\varepsilon_1, \ldots, \varepsilon_k \in A\langle X\rangle`, the universal property
+of $`A\langle X\rangle` gives a unique continuous $`A`-algebra endomorphism $`\theta_{\varepsilon}`
+with $`\theta_{\varepsilon}(X_i) = X_i + \varepsilon_i`. This file shows that when every
+$`\varepsilon_i` lies in $`I\langle X\rangle`, the series with all coefficients in $`I`, then
+$`\theta_{\varepsilon}` is an automorphism of $`A\langle X\rangle` whose inverse is again of the
+form $`\theta_{\varepsilon}'` with $`\varepsilon'_i \in I\langle X\rangle`. So a change of variables
+that is the identity modulo the ideal of definition is invertible: this is what lets a presentation
+of a quotient of $`A\langle X\rangle` be transported along generators that are close to the given
+ones.
 
-The proof is a Neumann series. Write `Iⁿ⟨X⟩` for the series with all coefficients in `Iⁿ`. Then
-`f ↦ f - θ_ε(f)` carries `Iᵐ⟨X⟩` into `Iᵐ⁺¹⟨X⟩`
-(`TauCeti.Huber.perturbX_sub_mem_weightedNhd`), so for each variable the series
-`yᵢ = ∑ (1 - θ_ε)ⁿ Xᵢ` converges and `θ_ε(yᵢ) = Xᵢ`. The substitution `Xᵢ ↦ yᵢ` is then a right
-inverse of `θ_ε` by the uniqueness half of the universal property, and a right inverse of the
+The proof is a Neumann series. Write $`I^n\langle X\rangle` for the series with all coefficients in
+$`I^n`. Then $`f \mapsto f - \theta_{\varepsilon}(f)` carries $`I^m\langle X\rangle` into
+$`I^{m+1}\langle X\rangle` ({forward}`TauCeti.Huber.perturbX_sub_mem_weightedNhd`), so for each
+variable the series $`y_i = \sum_n (1 - \theta_{\varepsilon})^n X_i` converges and
+$`\theta_{\varepsilon}(y_i) = X_i`. The substitution $`X_i \mapsto y_i` is then a right inverse of
+$`\theta_{\varepsilon}` by the uniqueness half of the universal property, and a right inverse of the
 same shape for it makes the two inverses agree.
 
-The perturbation also preserves `S⟨X⟩` for every closed subring `S` of `A` containing the
-coefficients of the `εᵢ` (`TauCeti.Huber.perturbX_mem_weightedSubring`); the cases of interest
-are a ring of definition `A₀` and a ring of integral elements `A⁺`.
+The perturbation also preserves $`S\langle X\rangle` for every closed subring $`S` of $`A`
+containing the coefficients of the $`\varepsilon_i`
+({forward}`TauCeti.Huber.perturbX_mem_weightedSubring`); the cases of interest are a ring of
+definition $`A_0` and a ring of integral elements $`A^+`.
 
 ## Main definitions
 
-* `TauCeti.Huber.perturbX`: the continuous `A`-algebra endomorphism `Xᵢ ↦ Xᵢ + εᵢ` of `A⟨X⟩`.
-* `TauCeti.Huber.perturbXEquiv`: for `εᵢ ∈ I⟨X⟩`, the same map as a continuous `A`-algebra
-  automorphism.
+* {forward}`TauCeti.Huber.perturbX`: the continuous $`A`-algebra endomorphism
+  $`X_i \mapsto X_i + \varepsilon_i` of $`A\langle X\rangle`.
+* {forward}`TauCeti.Huber.perturbXEquiv`: for $`\varepsilon_i \in I\langle X\rangle`, the same map
+  as a continuous $`A`-algebra automorphism.
 
 ## Main results
 
-* `TauCeti.Huber.perturbX_eq_of_continuous`: `θ_ε` is the only continuous `A`-algebra
-  endomorphism with `Xᵢ ↦ Xᵢ + εᵢ`.
-* `TauCeti.Huber.perturbX_mem_weightedSubring`: `θ_ε` preserves `S⟨X⟩` for closed subrings `S`.
-* `TauCeti.Huber.perturbX_sub_mem_weightedNhd`: `θ_ε(f) - f ∈ Iᵐ⁺ⁿ⟨X⟩` for `f ∈ Iᵐ⟨X⟩` when
-  every `εᵢ` lies in `Iⁿ⟨X⟩`.
-* `TauCeti.Huber.exists_perturbX_inverse`: `θ_ε` has a two-sided inverse `θ_ε'` with
-  `ε'ᵢ ∈ I⟨X⟩`.
-* `TauCeti.Huber.perturbX_bijective`: `θ_ε` is bijective.
-* `TauCeti.Huber.coe_perturbXEquiv_symm`: the inverse is the perturbation by
-  `θ_ε⁻¹(Xᵢ) - Xᵢ`.
-* `TauCeti.Huber.perturbXEquiv_mem_weightedSubring_iff`: `θ_ε` and its inverse preserve `S⟨X⟩`
-  for subrings `S` containing `I`, in particular `A₀⟨X⟩`
-  (`TauCeti.Huber.perturbXEquiv_mem_weightedRingOfDefinition_iff`) and `A⁺⟨X⟩` for every ring of
-  integral elements `A⁺`
-  (`TauCeti.Huber.perturbXEquiv_mem_weightedSubring_iff_of_isRingOfIntegralElements`).
+* {forward}`TauCeti.Huber.perturbX_eq_of_continuous`: $`\theta_{\varepsilon}` is the only continuous
+  $`A`-algebra endomorphism with $`X_i \mapsto X_i + \varepsilon_i`.
+* {forward}`TauCeti.Huber.perturbX_mem_weightedSubring`: $`\theta_{\varepsilon}` preserves
+  $`S\langle X\rangle` for closed subrings $`S`.
+* {forward}`TauCeti.Huber.perturbX_sub_mem_weightedNhd`:
+  $`\theta_{\varepsilon}(f) - f \in I^{m+n}\langle X\rangle` for $`f \in I^m\langle X\rangle` when
+  every $`\varepsilon_i` lies in $`I^n\langle X\rangle`.
+* {forward}`TauCeti.Huber.exists_perturbX_inverse`: $`\theta_{\varepsilon}` has a two-sided inverse
+  $`\theta_{\varepsilon}'` with $`\varepsilon'_i \in I\langle X\rangle`.
+* {forward}`TauCeti.Huber.perturbX_bijective`: $`\theta_{\varepsilon}` is bijective.
+* {forward}`TauCeti.Huber.coe_perturbXEquiv_symm`: the inverse is the perturbation by
+  $`\theta_{\varepsilon}^{-1}(X_i) - X_i`.
+* {forward}`TauCeti.Huber.perturbXEquiv_mem_weightedSubring_iff`: $`\theta_{\varepsilon}` and its
+  inverse preserve $`S\langle X\rangle` for subrings $`S` containing $`I`, in particular
+  $`A_0\langle X\rangle` ({forward}`TauCeti.Huber.perturbXEquiv_mem_weightedRingOfDefinition_iff`)
+  and $`A^+\langle X\rangle` for every ring of integral elements $`A^+`
+  ({forward}`TauCeti.Huber.perturbXEquiv_mem_weightedSubring_iff_of_isRingOfIntegralElements`).
 
 ## References
 
-* [R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*], proof of
+* \[R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_\], proof of
   Proposition 1.7.1, point (3), where small perturbations of topological generators are shown to
   define automorphisms for noetherian rings.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.50, the universal property of `A⟨X⟩`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition 5.50, the universal property of
+  $`A\langle X\rangle`.
 -/
 
 public section
@@ -78,7 +90,7 @@ variable {k : ℕ} {A : Type*} [CommRing A]
 local notation "A⟨X⟩" =>
   weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight
 
-/-! ### The `I`-adic levels of `A⟨X⟩` -/
+/-! ### The $`I`-adic levels of $`A\langle X\rangle` -/
 
 section Levels
 
@@ -94,7 +106,8 @@ private theorem weightedX_mem_weightedNhd_idealImage_zero (i : Fin k) :
     simpa using P.weightedC_mul_weightedX_mem_weightedRingOfDefinition isWeightFamily_one_weight
       (Set.mem_singleton 1) (i := i))
 
-/-- If every `εᵢ` lies in `Iⁿ⟨X⟩` then `(X + ε)ᵛ ≡ Xᵛ` modulo `Iⁿ⟨X⟩`. -/
+/-- If every $`\varepsilon_i` lies in $`I^n\langle X\rangle` then $`(X + \varepsilon)^v \equiv X^v`
+modulo $`I^n\langle X\rangle`. -/
 private theorem prod_pow_sub_prod_pow_mem {n : ℕ} {ε : Fin k → A⟨X⟩} (hεI : ∀ i, ε i ∈ 𝓘 n)
     (ν : Fin k →₀ ℕ) :
     ∏ i, (weightedX _ isWeightFamily_one_weight i + ε i) ^ ν i -
@@ -113,17 +126,18 @@ private theorem prod_pow_sub_prod_pow_mem {n : ℕ} {ε : Fin k → A⟨X⟩} (h
 
 end Levels
 
-/-! ### The substitution `Xᵢ ↦ Xᵢ + εᵢ` -/
+/-! ### The substitution $`X_i \mapsto X_i + \varepsilon_i` -/
 
 section Perturbation
 
 variable [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanRing A] [CompleteSpace A]
   [T0Space A]
 
-/-- The continuous `A`-algebra endomorphism `θ_ε` of `A⟨X⟩` with `θ_ε(Xᵢ) = Xᵢ + εᵢ`, for
-power-bounded `εᵢ`. It is the evaluation of Wedhorn's Proposition 5.50 at the power-bounded tuple
-`X + ε`, and is the only continuous `A`-algebra map with these values
-(`TauCeti.Huber.perturbX_eq_of_continuous`). -/
+/-- The continuous {lean}`A`-algebra endomorphism $`\theta_{\varepsilon}` of $`A\langle X\rangle`
+with $`\theta_{\varepsilon}(X_i) = X_i + \varepsilon_i`, for power-bounded $`\varepsilon_i`. It is
+the evaluation of Wedhorn's Proposition 5.50 at the power-bounded tuple $`X + \varepsilon`, and is
+the only continuous {lean}`A`-algebra map with these values
+({forward}`TauCeti.Huber.perturbX_eq_of_continuous`). -/
 noncomputable def perturbX (ε : Fin k → A⟨X⟩) (hε : ∀ i, IsPowerBounded (ε i)) :
     A⟨X⟩ →ₐ[A] A⟨X⟩ where
   toRingHom := weightedEvalHom isWeightFamily_one_weight
@@ -136,31 +150,32 @@ noncomputable def perturbX (ε : Fin k → A⟨X⟩) (hε : ∀ i, IsPowerBounde
 variable (ε : Fin k → weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set A))
   isWeightFamily_one_weight) (hε : ∀ i, IsPowerBounded (ε i))
 
-/-- `θ_ε(f)` is the evaluation of `f` at `X + ε`. -/
+/-- $`\theta_{\varepsilon}(f)` is the evaluation of {lean}`f` at $`X + \varepsilon`. -/
 theorem perturbX_apply (f : A⟨X⟩) :
     perturbX ε hε f = weightedEval (weightedC _ isWeightFamily_one_weight)
       (fun i ↦ weightedX _ isWeightFamily_one_weight i + ε i) (f : MvPowerSeries (Fin k) A) :=
   coe_weightedEvalHom _ _ _ f
 
-/-- `θ_ε` sends `Xᵢ` to `Xᵢ + εᵢ`. -/
+/-- $`\theta_{\varepsilon}` sends $`X_i` to $`X_i + \varepsilon_i`. -/
 @[simp]
 theorem perturbX_weightedX (i : Fin k) :
     perturbX ε hε (weightedX _ isWeightFamily_one_weight i) =
       weightedX _ isWeightFamily_one_weight i + ε i :=
   weightedEvalHom_weightedX _ _ _ i
 
-/-- `θ_ε` fixes the constants. -/
+/-- $`\theta_{\varepsilon}` fixes the constants. -/
 @[simp]
 theorem perturbX_weightedC (a : A) :
     perturbX ε hε (weightedC _ isWeightFamily_one_weight a) =
       weightedC _ isWeightFamily_one_weight a :=
   weightedEvalHom_weightedC _ _ _ a
 
-/-- `θ_ε` is continuous. -/
+/-- $`\theta_{\varepsilon}` is continuous. -/
 theorem continuous_perturbX : Continuous (perturbX ε hε) :=
   continuous_weightedEvalHom _ _ _
 
-/-- **`θ_ε` is the only continuous `A`-algebra endomorphism with `Xᵢ ↦ Xᵢ + εᵢ`.** -/
+/-- *$`\theta_{\varepsilon}` is the only continuous {lean}`A`-algebra endomorphism with
+$`X_i \mapsto X_i + \varepsilon_i`.* -/
 theorem perturbX_eq_of_continuous {φ : A⟨X⟩ →ₐ[A] A⟨X⟩} (hφ : Continuous φ)
     (hX : ∀ i, φ (weightedX _ isWeightFamily_one_weight i) =
       weightedX _ isWeightFamily_one_weight i + ε i) :
@@ -175,7 +190,8 @@ theorem perturbX_zero : perturbX (0 : Fin k → A⟨X⟩) (fun _ ↦ isPowerBoun
     AlgHom.id A A⟨X⟩ :=
   perturbX_eq_of_continuous _ _ continuous_id fun _ ↦ by simp
 
-/-- The terms of `θ_ε(f)`: it is the sum of the `aᵥ (X + ε)ᵛ` over the coefficients `aᵥ` of `f`. -/
+/-- The terms of $`\theta_{\varepsilon}(f)`: it is the sum of the $`a_v (X + \varepsilon)^v` over
+the coefficients $`a_v` of {lean}`f`. -/
 theorem hasSum_perturbX (f : A⟨X⟩) :
     HasSum (fun ν ↦ weightedC _ isWeightFamily_one_weight (MvPowerSeries.coeff ν
         (f : MvPowerSeries (Fin k) A)) *
@@ -187,9 +203,10 @@ theorem hasSum_perturbX (f : A⟨X⟩) :
   rwa [← perturbX_apply ε hε, show weightedEvalTerm _ _ _ = _ from
     funext (weightedEvalTerm_def _ _ _)] at h
 
-/-- **`θ_ε` preserves `S⟨X⟩`** for a closed subring `S` of `A` containing the coefficients of every
-`εᵢ`. With `S` a ring of definition or a ring of integral elements, which are open and hence
-closed, this says that the perturbation preserves `A₀⟨X⟩` and `A⁺⟨X⟩`. -/
+/-- *$`\theta_{\varepsilon}` preserves $`S\langle X\rangle`* for a closed subring {lean}`S` of
+{lean}`A` containing the coefficients of every $`\varepsilon_i`. With {lean}`S` a ring of definition
+or a ring of integral elements, which are open and hence closed, this says that the perturbation
+preserves $`A_0\langle X\rangle` and $`A^+\langle X\rangle`. -/
 theorem perturbX_mem_weightedSubring {S : Subring A} (hS : IsClosed (S : Set A))
     (hεS : ∀ i, ε i ∈ weightedSubring _ isWeightFamily_one_weight S) {f : A⟨X⟩}
     (hf : f ∈ weightedSubring _ isWeightFamily_one_weight S) :
@@ -208,9 +225,10 @@ variable (P : PairOfDefinition A)
 local notation "𝓘" n => weightedNhd (fun _ : Fin k ↦ ({1} : Set A)) isWeightFamily_one_weight
   (P.idealImage n)
 
-/-- **`f ↦ θ_ε(f) - f` raises the `I`-adic level**: if every `εᵢ` lies in `Iⁿ⟨X⟩`, then
-`θ_ε(f) - f ∈ Iᵐ⁺ⁿ⟨X⟩` for every `f ∈ Iᵐ⟨X⟩`. In particular, for `n = 1`, `θ_ε` is the identity
-modulo `I⟨X⟩` on `A₀⟨X⟩`. -/
+/-- *$`f \mapsto \theta_{\varepsilon}(f) - f` raises the $`I`-adic level*: if every $`\varepsilon_i`
+lies in $`I^n\langle X\rangle`, then $`\theta_{\varepsilon}(f) - f \in I^{m+n}\langle X\rangle` for
+every $`f \in I^m\langle X\rangle`. In particular, for $`n = 1`, $`\theta_{\varepsilon}` is the
+identity modulo $`I\langle X\rangle` on $`A_0\langle X\rangle`. -/
 theorem perturbX_sub_mem_weightedNhd {n : ℕ} (hεI : ∀ i, ε i ∈ 𝓘 n) {m : ℕ} {f : A⟨X⟩}
     (hf : f ∈ 𝓘 m) : perturbX ε hε f - f ∈ 𝓘 (m + n) := by
   have h₀ := hasSum_perturbX (0 : Fin k → A⟨X⟩) (fun _ ↦ isPowerBounded_zero) f
@@ -224,8 +242,9 @@ theorem perturbX_sub_mem_weightedNhd {n : ℕ} (hεI : ∀ i, ε i ∈ 𝓘 n) {
 
 /-! ### Invertibility -/
 
-/-- **`θ_ε` has a right inverse of the same shape**: for `εᵢ ∈ I⟨X⟩` there are `ε'ᵢ ∈ I⟨X⟩` with
-`θ_ε ∘ θ_ε' = id`. -/
+/-- *$`\theta_{\varepsilon}` has a right inverse of the same shape*: for
+$`\varepsilon_i \in I\langle X\rangle` there are $`\varepsilon'_i \in I\langle X\rangle` with
+$`\theta_{\varepsilon} \circ \theta_{\varepsilon}' = id`. -/
 private theorem exists_perturbX_comp_eq_id (hεI : ∀ i, ε i ∈ 𝓘 1) :
     ∃ (ε' : Fin k → A⟨X⟩) (hε' : ∀ i, ε' i ∈ 𝓘 1),
       (perturbX ε hε).comp
@@ -263,8 +282,10 @@ private theorem exists_perturbX_comp_eq_id (hεI : ∀ i, ε i ∈ 𝓘 1) :
     rw [← hy i, sub_add_cancel]
   rw [hX, hθ]
 
-/-- **Small perturbations of the variables are invertible**: for `εᵢ ∈ I⟨X⟩` there are
-`ε'ᵢ ∈ I⟨X⟩` with `θ_ε ∘ θ_ε' = id` and `θ_ε' ∘ θ_ε = id`. -/
+/-- *Small perturbations of the variables are invertible*: for
+$`\varepsilon_i \in I\langle X\rangle` there are $`\varepsilon'_i \in I\langle X\rangle` with
+$`\theta_{\varepsilon} \circ \theta_{\varepsilon}' = id` and
+$`\theta_{\varepsilon}' \circ \theta_{\varepsilon} = id`. -/
 theorem exists_perturbX_inverse (hεI : ∀ i, ε i ∈ 𝓘 1) :
     ∃ (ε' : Fin k → A⟨X⟩) (hε' : ∀ i, ε' i ∈ 𝓘 1),
       (perturbX ε hε).comp
@@ -281,15 +302,16 @@ theorem exists_perturbX_inverse (hεI : ∀ i, ε i ∈ 𝓘 1) :
     rw [← AlgHom.comp_id (perturbX ε hε), ← h₂, ← AlgHom.comp_assoc, h₁, AlgHom.id_comp]
   exact ⟨ε', hε', h₁, h ▸ h₂⟩
 
-/-- **Small perturbations of the variables are bijective.** -/
+/-- *Small perturbations of the variables are bijective.* -/
 theorem perturbX_bijective (hεI : ∀ i, ε i ∈ 𝓘 1) : Function.Bijective (perturbX ε hε) := by
   obtain ⟨ε', hε', h₁, h₂⟩ := exists_perturbX_inverse ε hε P hεI
   exact ⟨Function.LeftInverse.injective (AlgHom.congr_fun h₂),
     Function.RightInverse.surjective (AlgHom.congr_fun h₁)⟩
 
 variable {ε} in
-/-- The shifts `ε'` of the inverse `θ_ε'` of `θ_ε`, chosen once by
-`TauCeti.Huber.exists_perturbX_inverse`; `perturbXEquiv` is built from them. -/
+/-- The shifts $`\varepsilon'` of the inverse $`\theta_{\varepsilon}'` of $`\theta_{\varepsilon}`,
+chosen once by {name}`TauCeti.Huber.exists_perturbX_inverse`; {forward}`perturbXEquiv` is built from
+them. -/
 private noncomputable def perturbXInv (hεI : ∀ i, ε i ∈ 𝓘 1) : Fin k → A⟨X⟩ :=
   (exists_perturbX_inverse ε
     (fun i ↦ P.isPowerBounded_of_mem_weightedNhd_idealImage (hεI i)) P hεI).choose
@@ -300,8 +322,9 @@ private theorem perturbXInv_mem (hεI : ∀ i, ε i ∈ 𝓘 1) (i : Fin k) :
   (exists_perturbX_inverse ε
     (fun i ↦ P.isPowerBounded_of_mem_weightedNhd_idealImage (hεI i)) P hεI).choose_spec.choose i
 
-/-- **The perturbation `Xᵢ ↦ Xᵢ + εᵢ` as a continuous automorphism** of `A⟨X⟩`, for `εᵢ ∈ I⟨X⟩`.
-Its inverse is the perturbation by `θ_ε⁻¹(Xᵢ) - Xᵢ` (`TauCeti.Huber.coe_perturbXEquiv_symm`). -/
+/-- *The perturbation $`X_i \mapsto X_i + \varepsilon_i` as a continuous automorphism* of
+$`A\langle X\rangle`, for $`\varepsilon_i \in I\langle X\rangle`. Its inverse is the perturbation by
+$`\theta_{\varepsilon}^{-1}(X_i) - X_i` ({forward}`TauCeti.Huber.coe_perturbXEquiv_symm`). -/
 noncomputable def perturbXEquiv {ε : Fin k → A⟨X⟩} (hεI : ∀ i, ε i ∈ 𝓘 1) :
     A⟨X⟩ ≃A[A] A⟨X⟩ :=
   -- the inverse is `θ_ε'` with `ε' = perturbXInv P hεI`, which unfolds to the chosen witness
@@ -333,7 +356,8 @@ private theorem coe_perturbXEquiv_symm_eq_perturbXInv (hεI : ∀ i, ε i ∈ �
   rfl
 
 variable {ε} in
-/-- The inverse of `θ_ε` moves each variable by an element of `I⟨X⟩`. -/
+/-- The inverse of $`\theta_{\varepsilon}` moves each variable by an element of
+$`I\langle X\rangle`. -/
 theorem perturbXEquiv_symm_weightedX_sub_mem (hεI : ∀ i, ε i ∈ 𝓘 1) (i : Fin k) :
     (perturbXEquiv P hεI).symm (weightedX _ isWeightFamily_one_weight i) -
       weightedX _ isWeightFamily_one_weight i ∈ 𝓘 1 := by
@@ -341,7 +365,8 @@ theorem perturbXEquiv_symm_weightedX_sub_mem (hεI : ∀ i, ε i ∈ 𝓘 1) (i 
   exact perturbXInv_mem P hεI i
 
 variable {ε} in
-/-- **The inverse of `θ_ε` is a perturbation**: it is `θ_ε'` with `ε'ᵢ = θ_ε⁻¹(Xᵢ) - Xᵢ`. -/
+/-- *The inverse of $`\theta_{\varepsilon}` is a perturbation*: it is $`\theta_{\varepsilon}'` with
+$`\varepsilon'_i = \theta_{\varepsilon}^{-1}(X_i) - X_i`. -/
 theorem coe_perturbXEquiv_symm (hεI : ∀ i, ε i ∈ 𝓘 1) :
     ⇑(perturbXEquiv P hεI).symm = perturbX
       (fun i ↦ (perturbXEquiv P hεI).symm (weightedX _ isWeightFamily_one_weight i) -
@@ -353,8 +378,9 @@ theorem coe_perturbXEquiv_symm (hεI : ∀ i, ε i ∈ 𝓘 1) :
     fun _ ↦ (add_sub_cancel _ _).symm).symm
 
 variable {ε} in
-/-- **`θ_ε` preserves `S⟨X⟩` in both directions**, for a subring `S` of `A` containing the
-image of `I` (and therefore open): `θ_ε(f) ∈ S⟨X⟩` if and only if `f ∈ S⟨X⟩`. -/
+/-- *$`\theta_{\varepsilon}` preserves $`S\langle X\rangle` in both directions*, for a subring
+{lean}`S` of {lean}`A` containing the image of $`I` (and therefore open):
+$`\theta_{\varepsilon}(f) \in S\langle X\rangle` if and only if $`f \in S\langle X\rangle`. -/
 theorem perturbXEquiv_mem_weightedSubring_iff {S : Subring A}
     (hIS : P.idealImage 1 ≤ S.toAddSubgroup) (hεI : ∀ i, ε i ∈ 𝓘 1) {f : A⟨X⟩} :
     perturbXEquiv P hεI f ∈ weightedSubring _ isWeightFamily_one_weight S ↔
@@ -370,7 +396,7 @@ theorem perturbXEquiv_mem_weightedSubring_iff {S : Subring A}
     (fun i ↦ hle (perturbXEquiv_symm_weightedX_sub_mem P hεI i)) hf
 
 variable {ε} in
-/-- **`θ_ε` preserves `A₀⟨X⟩` in both directions.** -/
+/-- *$`\theta_{\varepsilon}` preserves $`A_0\langle X\rangle` in both directions.* -/
 theorem perturbXEquiv_mem_weightedRingOfDefinition_iff (hεI : ∀ i, ε i ∈ 𝓘 1) {f : A⟨X⟩} :
     perturbXEquiv P hεI f ∈ P.weightedRingOfDefinition isWeightFamily_one_weight ↔
       f ∈ P.weightedRingOfDefinition isWeightFamily_one_weight := by
@@ -378,8 +404,9 @@ theorem perturbXEquiv_mem_weightedRingOfDefinition_iff (hεI : ∀ i, ε i ∈ �
   exact perturbXEquiv_mem_weightedSubring_iff P (P.idealImage_le_ringOfDefinition 1) hεI
 
 variable {ε} in
-/-- **`θ_ε` preserves `A⁺⟨X⟩` in both directions**, for every ring of integral elements `A⁺`: it
-contains the image of `I`, whose elements are topologically nilpotent. -/
+/-- *$`\theta_{\varepsilon}` preserves $`A^+\langle X\rangle` in both directions*, for every ring of
+integral elements $`A^+`: it contains the image of $`I`, whose elements are topologically nilpotent.
+-/
 theorem perturbXEquiv_mem_weightedSubring_iff_of_isRingOfIntegralElements {Aplus : Subring A}
     (hA : IsRingOfIntegralElements Aplus) (hεI : ∀ i, ε i ∈ 𝓘 1) {f : A⟨X⟩} :
     perturbXEquiv P hεI f ∈ weightedSubring _ isWeightFamily_one_weight Aplus ↔

@@ -7,30 +7,33 @@ module
 
 public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational algebraic integers
 
-`ℤ` is integrally closed in `ℚ`, so an algebraic integer that happens to be rational is an
-integer. This file records the numerical reading of that fact: an identity `n · z = m` between an
-algebraic integer `z` and two natural numbers is a divisibility `n ∣ m`. It holds in an arbitrary
-ring of characteristic zero, which need not contain `m / n`: scaling the roots of a monic integer
-polynomial `p` killing `z` by `n` gives one with the integer root `m`, so `n ∣ m` by the rational
-root test in `ℤ`.
+$`\mathbb{Z}` is integrally closed in $`\mathbb{Q}`, so an algebraic integer that happens to be
+rational is an integer. This file records the numerical reading of that fact: an identity
+$`n \cdot z = m` between an algebraic integer $`z` and two natural numbers is a divisibility
+$`n \mid m`. It holds in an arbitrary ring of characteristic zero, which need not contain $`m / n`:
+scaling the roots of a monic integer polynomial $`p` killing $`z` by $`n` gives one with the integer
+root $`m`, so $`n \mid m` by the rational root test in $`\mathbb{Z}`.
 
 ## Main results
 
-* `IsIntegral.dvd_of_natCast_mul_eq`: if `(n : k) * z = m` with `z` integral over `ℤ` in a ring of
-  characteristic zero, then `n ∣ m`.
+* {forward}`IsIntegral.dvd_of_natCast_mul_eq`: if $`(n : k) \cdot z = m` with $`z` integral over
+  $`\mathbb{Z}` in a ring of characteristic zero, then $`n \mid m`.
 -/
 
 public section
 
 open Polynomial
 
-/-- **A rational algebraic integer is an integer**, read as a divisibility: if `n · z = m` for
-natural numbers `m` and `n`, and `z` is integral over `ℤ` in a ring of characteristic zero, then
-`n` divides `m`. -/
+/-- *A rational algebraic integer is an integer*, read as a divisibility: if $`n \cdot z = m` for
+natural numbers {lean}`m` and {lean}`n`, and {lean}`z` is integral over $`\mathbb{Z}` in a ring of
+characteristic zero, then {lean}`n` divides {lean}`m`. -/
 theorem IsIntegral.dvd_of_natCast_mul_eq {k : Type*} [Ring k] [CharZero k] {m n : ℕ} {z : k}
     (hz : IsIntegral ℤ z) (h : (n : k) * z = m) : n ∣ m := by
   obtain ⟨p, hp, hpz⟩ := hz

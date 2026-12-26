@@ -10,51 +10,64 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.GaussValuation
 public import TauCeti.RingTheory.Valuation.Continuous.Valued
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit Gauss valuation on the Tate algebra and comparison with the Gauss norm
 
-Over an ultrametric normed field `K` (equipped with the valuation `NormedField.toValued`), the
-trivial-weight restricted power-series ring `K⟨T₁, …, Tₙ⟩` carries the unit Gauss valuation
-`TauCeti.Huber.unitGaussValuation n K`, defined as the unit-radius
-`TauCeti.Huber.weightedGaussValuation` extending `NormedField.valuation` and taking values in `ℝ≥0`.
+Over an ultrametric normed field $`K` (equipped with the valuation {name}`NormedField.toValued`),
+the trivial-weight restricted power-series ring $`K\langle T_1, \ldots, T_n\rangle` carries the unit
+Gauss valuation {name}`TauCeti.Huber.unitGaussValuation` (applied to $`n` and $`K`), defined as the
+unit-radius {name}`TauCeti.Huber.weightedGaussValuation` extending {name}`NormedField.valuation` and
+taking values in $`\mathbb{R}\ge0`.
 
-This file defines `TauCeti.Huber.unitGaussValuation`, identifies its real value with the Gauss norm
-`MvPowerSeries.gaussNorm` transported across `TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`, and
-characterizes the elements of `unitGaussValuation` at most `1` as the integral subring
-`weightedSubring` (equivalently, by `TauCeti.Huber.weightedSubring_powerBoundedSubring_eq`, as
-the power-bounded elements of `K⟨T₁, …, Tₙ⟩`).
+This file defines {forward}`TauCeti.Huber.unitGaussValuation`, identifies its real value with the
+Gauss norm {name}`MvPowerSeries.gaussNorm` transported across
+{name}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`, and characterizes the elements of
+{forward (full := TauCeti.Huber.unitGaussValuation)}`unitGaussValuation` at most $`1` as the
+integral subring {name}`TauCeti.Huber.weightedSubring` (equivalently, by
+{name}`TauCeti.Huber.weightedSubring_powerBoundedSubring_eq`, as the power-bounded elements of
+$`K\langle T_1, \ldots, T_n\rangle`).
 
 ## Main definitions
 
-* `TauCeti.Huber.unitGaussValuation`: the unit-radius Gauss valuation `K⟨T₁, …, Tₙ⟩ → ℝ≥0`,
-  defined as the unit-radius `TauCeti.Huber.weightedGaussValuation` of `NormedField.valuation`.
+* {forward}`TauCeti.Huber.unitGaussValuation`: the unit-radius Gauss valuation
+  $`K\langle T_1, \ldots, T_n\rangle \to \mathbb{R}\ge0`, defined as the unit-radius
+  {name}`TauCeti.Huber.weightedGaussValuation` of {name}`NormedField.valuation`.
 
 ## Main results
 
-* `TauCeti.Huber.unitGaussValuation_def`, `TauCeti.Huber.isContinuous_unitGaussValuation`,
-  `TauCeti.Huber.unitGaussValuation_weightedC`, `TauCeti.Huber.unitGaussValuation_weightedX`, and
-  `TauCeti.Huber.unitGaussValuation_monomial`: continuity and values on generators and monomials.
-* `TauCeti.Huber.nnNorm_coeff_le_unitGaussValuation`,
-  `TauCeti.Huber.exists_nnNorm_coeff_eq_unitGaussValuation`,
-  `TauCeti.Huber.unitGaussValuation_le_iff`, and `TauCeti.Huber.unitGaussValuation_lt_iff`:
-  coefficientwise characterization of `unitGaussValuation`.
-* `TauCeti.Huber.coe_unitGaussValuation_eq_norm`, `TauCeti.Huber.coe_unitGaussValuation`,
-  `TauCeti.Huber.unitGaussValuation_eq_zero_iff`, and
-  `TauCeti.Huber.exists_units_unitGaussValuation_mul_weightedC_eq_one`: identification with the
-  Gauss norm and scalar normalization.
-* `TauCeti.Huber.unitGaussValuation_le_one_iff_mem_weightedSubring` and
-  `TauCeti.Huber.unitGaussValuation_le_one_iff_mem_powerBoundedSubring`: the elements of unit
-  Gauss valuation at most `1` are those of `K°⟨T₁, …, Tₙ⟩`, that is, the power-bounded ones.
-* `TauCeti.Huber.isTopologicallyNilpotent_iff_unitGaussValuation_lt_one`: over a nontrivially
-  normed field, the topologically nilpotent elements are those of unit Gauss valuation less than
-  `1`.
+* {forward}`TauCeti.Huber.unitGaussValuation_def`,
+  {forward}`TauCeti.Huber.isContinuous_unitGaussValuation`,
+  {forward}`TauCeti.Huber.unitGaussValuation_weightedC`,
+  {forward}`TauCeti.Huber.unitGaussValuation_weightedX`, and
+  {forward}`TauCeti.Huber.unitGaussValuation_monomial`: continuity and values on generators and
+  monomials.
+* {forward}`TauCeti.Huber.nnNorm_coeff_le_unitGaussValuation`,
+  {forward}`TauCeti.Huber.exists_nnNorm_coeff_eq_unitGaussValuation`,
+  {forward}`TauCeti.Huber.unitGaussValuation_le_iff`, and
+  {forward}`TauCeti.Huber.unitGaussValuation_lt_iff`: coefficientwise characterization of
+  {forward (full := TauCeti.Huber.unitGaussValuation)}`unitGaussValuation`.
+* {forward}`TauCeti.Huber.coe_unitGaussValuation_eq_norm`,
+  {forward}`TauCeti.Huber.coe_unitGaussValuation`,
+  {forward}`TauCeti.Huber.unitGaussValuation_eq_zero_iff`, and
+  {forward}`TauCeti.Huber.exists_units_unitGaussValuation_mul_weightedC_eq_one`: identification with
+  the Gauss norm and scalar normalization.
+* {forward}`TauCeti.Huber.unitGaussValuation_le_one_iff_mem_weightedSubring` and
+  {forward}`TauCeti.Huber.unitGaussValuation_le_one_iff_mem_powerBoundedSubring`: the elements of
+  unit Gauss valuation at most $`1` are those of $`K^{\circ}\langle T_1, \ldots, T_n\rangle`, that
+  is, the power-bounded ones.
+* {forward}`TauCeti.Huber.isTopologicallyNilpotent_iff_unitGaussValuation_lt_one`: over a
+  nontrivially normed field, the topologically nilpotent elements are those of unit Gauss valuation
+  less than $`1`.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48 and
-  Example 7.57.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48
+  and Example 7.57.
 -/
 
 public section
@@ -67,7 +80,8 @@ section UnitGaussValuation
 
 variable (n : ℕ) (K : Type*) [NormedField K] [IsUltrametricDist K]
 
-/-- **The unit Gauss valuation on `K⟨T₁, …, Tₙ⟩`**, sending `f = ∑_ν a_ν T^ν` to `max_ν ‖a_ν‖₊`. -/
+/-- *The unit Gauss valuation on $`K\langle T_1, \ldots, T_n\rangle`*, sending
+$`f = \sum_{\nu} a_{\nu} T^{\nu}` to $`\max_{\nu} \|a_{\nu}\|_{+}`. -/
 noncomputable def unitGaussValuation :
     Valuation
       (weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight)
@@ -75,14 +89,14 @@ noncomputable def unitGaussValuation :
   weightedGaussValuation n (v := NormedField.valuation (K := K))
     isContinuous_normedField_valuation
 
-/-- Unfolding equation bridging `unitGaussValuation` to `weightedGaussValuation`. -/
+/-- Unfolding equation bridging {name}`unitGaussValuation` to {name}`weightedGaussValuation`. -/
 theorem unitGaussValuation_def :
     unitGaussValuation n K =
       weightedGaussValuation n (v := NormedField.valuation (K := K))
         isContinuous_normedField_valuation :=
   (rfl)
 
-/-- **The unit Gauss valuation is continuous.** -/
+/-- *The unit Gauss valuation is continuous.* -/
 theorem isContinuous_unitGaussValuation :
     (unitGaussValuation n K).IsContinuous := by
   rw [unitGaussValuation_def]
@@ -92,21 +106,21 @@ section Generators
 
 variable {n K}
 
-/-- On constants, the unit Gauss valuation is the `‖·‖₊` norm. -/
+/-- On constants, the unit Gauss valuation is the $`\|\cdot\|_{+}` norm. -/
 @[simp]
 theorem unitGaussValuation_weightedC (a : K) :
     unitGaussValuation n K
       (weightedC (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight a) = ‖a‖₊ := by
   rw [unitGaussValuation_def, weightedGaussValuation_weightedC, NormedField.valuation_apply]
 
-/-- Every coordinate variable `Xᵢ` has unit Gauss valuation `1`. -/
+/-- Every coordinate variable $`X_i` has unit Gauss valuation $`1`. -/
 @[simp]
 theorem unitGaussValuation_weightedX (i : Fin n) :
     unitGaussValuation n K
       (weightedX (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight i) = 1 := by
   rw [unitGaussValuation_def, weightedGaussValuation_weightedX]
 
-/-- Each monomial `a X^ν` has unit Gauss valuation `‖a‖₊`. -/
+/-- Each monomial $`a X^{\nu}` has unit Gauss valuation {lean}`‖a‖₊`. -/
 @[simp]
 theorem unitGaussValuation_monomial (ν : Fin n →₀ ℕ) (a : K) :
     unitGaussValuation n K
@@ -120,7 +134,7 @@ section Coefficients
 
 variable {n K}
 
-/-- Every coefficient of `f` has `‖·‖₊` at most `unitGaussValuation n K f`. -/
+/-- Every coefficient of {lean}`f` has $`\|\cdot\|_{+}` at most {lean}`unitGaussValuation n K f`. -/
 theorem nnNorm_coeff_le_unitGaussValuation
     (f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight)
     (ν : Fin n →₀ ℕ) :
@@ -128,7 +142,7 @@ theorem nnNorm_coeff_le_unitGaussValuation
   rw [unitGaussValuation_def, ← NormedField.valuation_apply (K := K)]
   exact coeff_le_weightedGaussValuation _ f ν
 
-/-- The unit Gauss valuation is attained by the `‖·‖₊` of some coefficient. -/
+/-- The unit Gauss valuation is attained by the $`\|\cdot\|_{+}` of some coefficient. -/
 theorem exists_nnNorm_coeff_eq_unitGaussValuation
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     ∃ ν, ‖MvPowerSeries.coeff ν (f : MvPowerSeries (Fin n) K)‖₊ = unitGaussValuation n K f := by
@@ -137,8 +151,8 @@ theorem exists_nnNorm_coeff_eq_unitGaussValuation
     exists_coeff_eq_weightedGaussValuation (v := NormedField.valuation (K := K))
       isContinuous_normedField_valuation (f := f)
 
-/-- `unitGaussValuation n K f ≤ r` holds if and only if every coefficient of `f` has `‖·‖₊` at most
-`r`. -/
+/-- {lean}`unitGaussValuation n K f ≤ r` holds if and only if every coefficient of {lean}`f` has
+$`\|\cdot\|_{+}` at most {lean}`r`. -/
 theorem unitGaussValuation_le_iff
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight}
     {r : ℝ≥0} :
@@ -147,8 +161,8 @@ theorem unitGaussValuation_le_iff
   rw [unitGaussValuation_def, weightedGaussValuation_le_iff]
   simp only [NormedField.valuation_apply]
 
-/-- Because `unitGaussValuation` is attained, `unitGaussValuation n K f < r` holds if and only if
-every coefficient of `f` has `‖·‖₊` strictly less than `r`. -/
+/-- Because {name}`unitGaussValuation` is attained, {lean}`unitGaussValuation n K f < r` holds if
+and only if every coefficient of {lean}`f` has $`\|\cdot\|_{+}` strictly less than {lean}`r`. -/
 theorem unitGaussValuation_lt_iff
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight}
     {r : ℝ≥0} :
@@ -161,7 +175,7 @@ end Coefficients
 
 variable {K} in
 /-- The unit Gauss valuation has real value equal to the Gauss norm of
-`restrictedMvPowerSeriesGaussEquiv f`. -/
+{lean}`restrictedMvPowerSeriesGaussEquiv f`. -/
 theorem coe_unitGaussValuation_eq_norm
     (f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight) :
     (unitGaussValuation n K f : ℝ) =
@@ -175,7 +189,7 @@ theorem coe_unitGaussValuation_eq_norm
     rw [← hν, coe_restrictedMvPowerSeriesGaussEquiv, ← coe_nnNorm]
     exact NNReal.coe_le_coe.mpr (nnNorm_coeff_le_unitGaussValuation f ν)
 
-/-- **The unit Gauss valuation coerces to Mathlib's unit-radius `MvPowerSeries.gaussNorm`.** -/
+/-- *The unit Gauss valuation coerces to Mathlib's unit-radius {name}`MvPowerSeries.gaussNorm`.* -/
 theorem coe_unitGaussValuation
     (f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight) :
     (unitGaussValuation n K f : ℝ) =
@@ -193,9 +207,9 @@ theorem unitGaussValuation_eq_zero_iff
   exact ⟨fun h ↦ Subtype.ext (MvPowerSeries.ext fun ν ↦ by simp [h ν]), fun h ν ↦ by simp [h]⟩
 
 variable {n K} in
-/-- Every nonzero restricted power series `s` over an ultrametric normed field can be rescaled by
-a scalar unit `c : Kˣ` to have unit Gauss valuation `1`, dividing the unit Gauss valuation of
-every series by `unitGaussValuation n K s`. -/
+/-- Every nonzero restricted power series {lean}`s` over an ultrametric normed field can be rescaled
+by a scalar unit $`c : K^x` to have unit Gauss valuation $`1`, dividing the unit Gauss valuation of
+every series by {lean}`unitGaussValuation n K s`. -/
 theorem exists_units_unitGaussValuation_mul_weightedC_eq_one
     {s : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight}
     (hs : s ≠ 0) :
@@ -213,7 +227,8 @@ theorem exists_units_unitGaussValuation_mul_weightedC_eq_one
   · simp [hν, mul_inv_cancel₀ hs_pos.ne']
   · simp [hν, div_eq_mul_inv]
 
-/-- A series has unit Gauss valuation at most `1` if and only if it lies in `K°⟨T₁, …, Tₙ⟩`. -/
+/-- A series has unit Gauss valuation at most $`1` if and only if it lies in
+$`K^{\circ}\langle T_1, \ldots, T_n\rangle`. -/
 theorem unitGaussValuation_le_one_iff_mem_weightedSubring
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     unitGaussValuation n K f ≤ 1 ↔
@@ -225,7 +240,7 @@ theorem unitGaussValuation_le_one_iff_mem_weightedSubring
     isPowerBounded_iff_norm_le_one, ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 variable {n K} in
-/-- **A series has unit Gauss valuation at most `1` if and only if it is power-bounded.** -/
+/-- *A series has unit Gauss valuation at most $`1` if and only if it is power-bounded.* -/
 theorem unitGaussValuation_le_one_iff_mem_powerBoundedSubring
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     unitGaussValuation n K f ≤ 1 ↔ f ∈ powerBoundedSubring
@@ -238,8 +253,8 @@ section Nontrivial
 
 variable {n : ℕ} {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- **The topologically nilpotent elements of `K⟨T₁, …, Tₙ⟩` are the series of unit Gauss
-valuation less than `1`**, over a nontrivially normed ultrametric field `K`. -/
+/-- *The topologically nilpotent elements of $`K\langle T_1, \ldots, T_n\rangle` are the series of
+unit Gauss valuation less than $`1`*, over a nontrivially normed ultrametric field {lean}`K`. -/
 theorem isTopologicallyNilpotent_iff_unitGaussValuation_lt_one
     {f : weightedRestrictedSubring (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight} :
     IsTopologicallyNilpotent f ↔ unitGaussValuation n K f < 1 := by

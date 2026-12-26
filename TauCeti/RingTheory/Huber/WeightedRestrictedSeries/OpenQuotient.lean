@@ -11,26 +11,29 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Surjective
 
 import TauCeti.Topology.Algebra.Nonarchimedean.Completion.Surjective
 
+set_option doc.verso true
+
 /-!
 # Weighted restricted series preserve open quotient maps
 
-An open quotient map `φ : A → B` of nonarchimedean rings, with `𝓝 (0 : A)` countably
-generated, induces open quotient maps on weighted restricted series and their separated
+An open quotient map $`\varphi : A \to B` of nonarchimedean rings, with $`\mathcal{N} (0 : A)`
+countably generated, induces open quotient maps on weighted restricted series and their separated
 completions when each target weight is the image of the corresponding source weight.
 
-Surjectivity is `IsOpenQuotientMap.weightedMap_surjective`. For openness, a target series whose
-coefficients lie in the image of a weighted neighbourhood lifts to a series in that
-neighbourhood: a restricted lift can be corrected at its finitely many exceptional
-coefficients using `IsWeightedRestricted.exists_coeff_mem_weightMul`.
+Surjectivity is {name}`IsOpenQuotientMap.weightedMap_surjective`. For openness, a target series
+whose coefficients lie in the image of a weighted neighbourhood lifts to a series in that
+neighbourhood: a restricted lift can be corrected at its finitely many exceptional coefficients
+using
+{name (full := TauCeti.Huber.IsWeightedRestricted.exists_coeff_mem_weightMul)}`IsWeightedRestricted.exists_coeff_mem_weightMul`.
 Completion then preserves openness and surjectivity through
-`AddMonoidHom.isOpenMap_completion` and `AddMonoidHom.surjective_completion`.
+{name}`AddMonoidHom.isOpenMap_completion` and {name}`AddMonoidHom.surjective_completion`.
 
 These coefficientwise open quotients let finite-type presentations be transported to
 weighted restricted-series algebras in further variables.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §5.6 and Proposition 6.33.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §5.6 and Proposition 6.33.
 -/
 
 public section

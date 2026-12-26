@@ -15,54 +15,59 @@ import TauCeti.Algebra.Ring.Semireal
 import TauCeti.Algebra.Ring.SumsOfSquares
 import TauCeti.RingTheory.Ideal.MinimalPrime.Localization
 import TauCeti.RingTheory.Localization.FormallyReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real ideals and the real radical
 
-An ideal `I` of a commutative ring is *real* if a sum of squares lies in `I` only when each of the
-squared elements does. Equivalently the quotient by `I` is formally real. A real ideal is radical,
+An ideal $`I` of a commutative ring is _real_ if a sum of squares lies in $`I` only when each of the
+squared elements does. Equivalently the quotient by $`I` is formally real. A real ideal is radical,
 the minimal primes over a real ideal are real, and a prime ideal is real exactly when the fraction
-field of its quotient is semireal, that is, `-1` is not a sum of squares in it.
+field of its quotient is semireal, that is, $`-1` is not a sum of squares in it.
 
-The *real radical* of `I` is the intersection of the real ideals containing `I`. It is the least
-real ideal containing `I`. It consists of the elements `a` for which `a ^ (2 * m) + s ∈ I` for some
-`m` and some sum of squares `s`, and it is the intersection of the real prime ideals containing
-`I`; if there are none, it is the unit ideal.
+The _real radical_ of $`I` is the intersection of the real ideals containing $`I`. It is the least
+real ideal containing $`I`. It consists of the elements $`a` for which $`a^{2 \cdot m} + s \in I`
+for some $`m` and some sum of squares $`s`, and it is the intersection of the real prime ideals
+containing $`I`; if there are none, it is the unit ideal.
 
 The last two descriptions rest on the fact that an ideal which is maximal among those that contain
-no element of the form `a ^ (2 * m) + s` is a real prime ideal. No noetherian hypothesis is needed.
+no element of the form $`a^{2 \cdot m} + s` is a real prime ideal. No noetherian hypothesis is
+needed.
 
 ## Main definitions
 
-* `Ideal.IsReal`: the predicate that an ideal is real.
-* `Ideal.realRadical`: the real radical of an ideal.
+* {forward}`Ideal.IsReal`: the predicate that an ideal is real.
+* {forward}`Ideal.realRadical`: the real radical of an ideal.
 
 ## Main results
 
-* `Ideal.isReal_iff_forall_isSumSq`: the definition in terms of `IsSumSq`.
-* `Ideal.isReal_iff_isFormallyReal_quotient`: an ideal is real exactly when its quotient is
+* {forward}`Ideal.isReal_iff_forall_isSumSq`: the definition in terms of {name}`IsSumSq`.
+* {forward}`Ideal.isReal_iff_isFormallyReal_quotient`: an ideal is real exactly when its quotient is
   formally real.
-* `Ideal.IsReal.isRadical`, `Ideal.IsReal.of_mem_minimalPrimes`: a real ideal is radical, and the
-  minimal primes over it are real.
-* `Ideal.isReal_iff_isSemireal`, `Ideal.isReal_iff_isSemireal_fractionRing`: a prime ideal is real
-  exactly when the fraction field of its quotient is semireal.
-* `Ideal.isReal_realRadical`, `Ideal.realRadical_le_iff`: the real radical is the least real ideal
-  containing the given one.
-* `Ideal.mem_realRadical_iff`: the description of the members of the real radical.
-* `Ideal.realRadical_eq_self_iff`, `Ideal.IsReal.realRadical_eq`: an ideal equals its real
-  radical exactly when it is real.
-* `Ideal.realRadical_mono`, `Ideal.realRadical_realRadical`: the real radical is a monotone and
-  idempotent operation on ideals.
-* `Ideal.realRadical_eq_sInf`: the real radical is the intersection of the real primes containing
-  the ideal.
+* {forward}`Ideal.IsReal.isRadical`, {forward}`Ideal.IsReal.of_mem_minimalPrimes`: a real ideal is
+  radical, and the minimal primes over it are real.
+* {forward}`Ideal.isReal_iff_isSemireal`, {forward}`Ideal.isReal_iff_isSemireal_fractionRing`: a
+  prime ideal is real exactly when the fraction field of its quotient is semireal.
+* {forward}`Ideal.isReal_realRadical`, {forward}`Ideal.realRadical_le_iff`: the real radical is the
+  least real ideal containing the given one.
+* {forward}`Ideal.mem_realRadical_iff`: the description of the members of the real radical.
+* {forward}`Ideal.realRadical_eq_self_iff`, {forward}`Ideal.IsReal.realRadical_eq`: an ideal equals
+  its real radical exactly when it is real.
+* {forward}`Ideal.realRadical_mono`, {forward}`Ideal.realRadical_realRadical`: the real radical is a
+  monotone and idempotent operation on ideals.
+* {forward}`Ideal.realRadical_eq_sInf`: the real radical is the intersection of the real primes
+  containing the ideal.
 
 ## References
 
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, §4.1:
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, §4.1:
   Definition 4.1.3, p. 84, Lemmas 4.1.5 and 4.1.6, p. 84, and Proposition 4.1.7, p. 85.
 
-The definitions and parts of the API are adapted from B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>, `POLY/Positivity/Positivstellensatz.lean`.
+The definitions and parts of the API are adapted from B. Braams,
+[lean-POLY](https://github.com/bjbraams/lean-POLY), {url}`https://github.com/bjbraams/lean-POLY`,
+[POLY/Positivity/Positivstellensatz.lean](https://github.com/bjbraams/lean-POLY/blob/HEAD/POLY/Positivity/Positivstellensatz.lean).
 -/
 
 public section
@@ -73,7 +78,7 @@ section Semiring
 
 variable {A : Type*} [Semiring A] {I J : Ideal A}
 
-/-- An ideal is *real* if a sum of squares lies in it only when each of the squared elements does
+/-- An ideal is _real_ if a sum of squares lies in it only when each of the squared elements does
 (Bochnak–Coste–Roy, Definition 4.1.3, p. 84). The unit ideal is real. Over a noncommutative
 semiring this is a property of left ideals. -/
 def IsReal (I : Ideal A) : Prop :=
@@ -83,8 +88,8 @@ def IsReal (I : Ideal A) : Prop :=
 theorem isReal_def :
     I.IsReal ↔ ∀ (n : ℕ) (a : Fin n → A), ∑ i, a i ^ 2 ∈ I → ∀ i, a i ∈ I := .rfl
 
-/-- An ideal `I` is real exactly when `a ^ 2 + s ∈ I`, with `s` a sum of squares, implies
-`a ∈ I`. -/
+/-- An ideal {lean}`I` is real exactly when $`a^2 + s \in I`, with $`s` a sum of squares, implies
+$`a \in I`. -/
 theorem isReal_iff_forall_isSumSq :
     I.IsReal ↔ ∀ ⦃a s : A⦄, IsSumSq s → a ^ 2 + s ∈ I → a ∈ I := by
   refine ⟨fun hI a s hs h ↦ ?_, fun hI n a h i ↦ ?_⟩
@@ -94,7 +99,7 @@ theorem isReal_iff_forall_isSumSq :
   · rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at h
     exact hI (by simpa only [sq] using .sum_mul_self _ _) h
 
-/-- A real ideal contains `a` if it contains `a ^ 2 + s` for a sum of squares `s`. -/
+/-- A real ideal contains {lean}`a` if it contains $`a^2 + s` for a sum of squares {lean}`s`. -/
 theorem IsReal.mem_of_sq_add_mem (hI : I.IsReal) {a s : A} (hs : IsSumSq s)
     (h : a ^ 2 + s ∈ I) : a ∈ I :=
   isReal_iff_forall_isSumSq.1 hI hs h
@@ -107,9 +112,9 @@ theorem isReal_top : (⊤ : Ideal A).IsReal := fun _ _ _ _ ↦ Submodule.mem_top
 theorem isReal_sInf {s : Set (Ideal A)} (hs : ∀ J ∈ s, J.IsReal) : (sInf s).IsReal :=
   fun n a h i ↦ mem_sInf.2 fun {_} hJ ↦ hs _ hJ n a (mem_sInf.1 h hJ) i
 
-/-- The *real radical* of an ideal `I`: the intersection of the real ideals containing `I`
-(Bochnak–Coste–Roy, Proposition 4.1.7, p. 85). It is the unit ideal if no proper real ideal
-contains `I`. -/
+/-- The _real radical_ of an ideal {lean}`I`: the intersection of the real ideals containing
+{lean}`I` (Bochnak–Coste–Roy, Proposition 4.1.7, p. 85). It is the unit ideal if no proper real
+ideal contains {lean}`I`. -/
 def realRadical (I : Ideal A) : Ideal A :=
   sInf {J : Ideal A | I ≤ J ∧ J.IsReal}
 
@@ -125,7 +130,7 @@ theorem isReal_realRadical (I : Ideal A) : I.realRadical.IsReal :=
 theorem le_realRadical (I : Ideal A) : I ≤ I.realRadical :=
   le_sInf fun _ hJ ↦ hJ.1
 
-/-- The real radical of `I` is the least real ideal containing `I`. -/
+/-- The real radical of {lean}`I` is the least real ideal containing {lean}`I`. -/
 theorem realRadical_le_iff (hJ : J.IsReal) : I.realRadical ≤ J ↔ I ≤ J :=
   ⟨I.le_realRadical.trans, fun h ↦ sInf_le ⟨h, hJ⟩⟩
 
@@ -182,7 +187,7 @@ theorem IsReal.of_mem_minimalPrimes {P : Ideal A} (hI : I.IsReal) (hP : P ∈ I.
 theorem radical_le_realRadical (I : Ideal A) : I.radical ≤ I.realRadical :=
   I.isReal_realRadical.isRadical.radical_le_iff.2 I.le_realRadical
 
-/-- The submonoid of the elements `a ^ (2 * m) + s` with `s` a sum of squares. -/
+/-- The submonoid of the elements $`a^{2 \cdot m} + s` with $`s` a sum of squares. -/
 private def evenPowAddSumSq (a : A) : Submonoid A where
   carrier := {x | ∃ m : ℕ, ∃ s : A, IsSumSq s ∧ a ^ (2 * m) + s = x}
   one_mem' := ⟨0, 0, .zero, by rw [mul_zero, pow_zero, add_zero]⟩
@@ -197,7 +202,7 @@ private def evenPowAddSumSq (a : A) : Submonoid A where
 private theorem mem_evenPowAddSumSq {a x : A} :
     x ∈ evenPowAddSumSq a ↔ ∃ m : ℕ, ∃ s : A, IsSumSq s ∧ a ^ (2 * m) + s = x := .rfl
 
-/-- An ideal that is maximal among those disjoint from `evenPowAddSumSq a` is real. -/
+/-- An ideal that is maximal among those disjoint from {lean}`evenPowAddSumSq a` is real. -/
 private theorem isReal_of_maximal_disjoint {a : A} {P : Ideal A}
     (hP : Maximal (· ∈ {J : Ideal A | Disjoint (J : Set A) (evenPowAddSumSq a)}) P) :
     P.IsReal := by
@@ -216,8 +221,8 @@ private theorem isReal_of_maximal_disjoint {a : A} {P : Ideal A}
   exact Set.disjoint_left.1 hP.prop hmem <| mem_evenPowAddSumSq.2
     ⟨m, t + r * r * s, ht.add ((IsSumSq.mul_self r).mul hs), by rw [← hmt, add_assoc]⟩
 
-/-- If `I` contains no element of the form `a ^ (2 * m) + s` with `s` a sum of squares, then some
-real prime ideal containing `I` does not contain `a`. -/
+/-- If {lean}`I` contains no element of the form $`a^{2 \cdot m} + s` with $`s` a sum of squares,
+then some real prime ideal containing {lean}`I` does not contain {lean}`a`. -/
 private theorem exists_isPrime_isReal_notMem {a : A}
     (ha : ¬ ∃ m : ℕ, ∃ s : A, IsSumSq s ∧ a ^ (2 * m) + s ∈ I) :
     ∃ P : Ideal A, I ≤ P ∧ P.IsPrime ∧ P.IsReal ∧ a ∉ P := by
@@ -233,9 +238,9 @@ private theorem exists_isPrime_isReal_notMem {a : A}
       Set.disjoint_left.1 hP.prop (P.pow_mem_of_mem haP (2 * 1) (by simp))
         (mem_evenPowAddSumSq.2 ⟨1, 0, .zero, add_zero _⟩)⟩
 
-/-- **Membership in the real radical.** An element `a` lies in the real radical of `I` exactly when
-`a ^ (2 * m) + s ∈ I` for some `m` and some sum of squares `s` (Bochnak–Coste–Roy,
-Proposition 4.1.7, p. 85). -/
+/-- *Membership in the real radical.* An element {lean}`a` lies in the real radical of {lean}`I`
+exactly when $`a^{2 \cdot m} + s \in I` for some $`m` and some sum of squares $`s`
+(Bochnak–Coste–Roy, Proposition 4.1.7, p. 85). -/
 theorem mem_realRadical_iff {a : A} :
     a ∈ I.realRadical ↔ ∃ m : ℕ, ∃ s : A, IsSumSq s ∧ a ^ (2 * m) + s ∈ I := by
   refine ⟨fun ha ↦ ?_, fun ⟨m, s, hs, h⟩ ↦ ?_⟩
@@ -246,7 +251,7 @@ theorem mem_realRadical_iff {a : A} :
     exact I.isReal_realRadical.isRadical
       ⟨m, I.isReal_realRadical.mem_of_sq_add_mem hs (I.le_realRadical h)⟩
 
-/-- The real radical of `I` is the intersection of the real prime ideals containing `I`
+/-- The real radical of {lean}`I` is the intersection of the real prime ideals containing {lean}`I`
 (Bochnak–Coste–Roy, Proposition 4.1.7, p. 85). It is the unit ideal if there are none. -/
 theorem realRadical_eq_sInf (I : Ideal A) :
     I.realRadical = sInf {P : Ideal A | I ≤ P ∧ P.IsPrime ∧ P.IsReal} := by
@@ -278,14 +283,15 @@ section CommRing
 
 variable {A : Type*} [CommRing A] (P : Ideal A)
 
-/-- A prime ideal `P` is real exactly when a fraction field `K` of `A ⧸ P` is semireal
-(Bochnak–Coste–Roy, Lemma 4.1.6, p. 84). That `P` is prime follows from the existence of `K`. -/
+/-- A prime ideal {lean}`P` is real exactly when a fraction field {lean}`K` of $`A / P` is semireal
+(Bochnak–Coste–Roy, Lemma 4.1.6, p. 84). That {lean}`P` is prime follows from the existence of
+{lean}`K`. -/
 theorem isReal_iff_isSemireal (K : Type*) [Field K] [Algebra (A ⧸ P) K]
     [IsFractionRing (A ⧸ P) K] : P.IsReal ↔ IsSemireal K := by
   rw [isReal_iff_isFormallyReal_quotient, IsFractionRing.isFormallyReal_iff (A ⧸ P) K,
     isFormallyReal_iff_isSemireal]
 
-/-- A prime ideal `P` is real exactly when the fraction field of `A ⧸ P` is semireal
+/-- A prime ideal {lean}`P` is real exactly when the fraction field of $`A / P` is semireal
 (Bochnak–Coste–Roy, Lemma 4.1.6, p. 84). -/
 theorem isReal_iff_isSemireal_fractionRing [P.IsPrime] :
     P.IsReal ↔ IsSemireal (FractionRing (A ⧸ P)) :=

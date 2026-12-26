@@ -11,57 +11,61 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Basic.Real.Pointwise
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge of a Tate ring
 
-Let `A` be a commutative ring, `A₀` a subring and `ϖ` a unit of `A`. For a real base `a > 1` the
-*Tate gauge* is
-`tateGauge A₀ ϖ a x = inf { a ^ (-n) | n ∈ ℤ, ϖ ^ (-n) * x ∈ A₀ }`,
-so `x` has gauge at most `a ^ (-n)` when it lies in `ϖ ^ n A₀`. Multiplication by `ϖ ^ k` scales
-the gauge exactly by `a ^ (-k)`, and changing the base `a > 1` to `b > 1` raises it to the power
-`log b / log a`. When `ϖ ∈ A₀`, every element of `A` is moved into `A₀` by some power of `ϖ`
-(that is, `A = A₀[1/ϖ]`) and `a > 1`, the gauge is an ultrametric ring seminorm whose closed ball
-of radius `a ^ (-n)` is exactly `ϖ ^ n A₀`.
+Let $`A` be a commutative ring, $`A_0` a subring and $`\varpi` a unit of $`A`. For a real base
+$`a > 1` the _Tate gauge_ is
+$`\operatorname{tateGauge}(A_0, \varpi, a, x) = \inf \{ a^{-n} \mid n \in \mathbb{Z},\ \varpi^{-n} x \in A_0 \}`,
+so $`x` has gauge at most $`a^{-n}` when it lies in $`\varpi^n A_0`. Multiplication by $`\varpi^k`
+scales the gauge exactly by $`a^{-k}`, and changing the base $`a > 1` to $`b > 1` raises it to the
+power $`\log b / \log a`. When $`\varpi \in A_0`, every element of $`A` is moved into $`A_0` by some
+power of $`\varpi` (that is, $`A = A_0[1/\varpi]`) and $`a > 1`, the gauge is an ultrametric ring
+seminorm whose closed ball of radius $`a^{-n}` is exactly $`\varpi^n A_0`.
 
-When moreover `A` is a topological ring in which the sets `ϖ ^ n A₀`, `n ≥ 0`, form a
+When moreover $`A` is a topological ring in which the sets $`\varpi^n A_0`, $`n \ge 0`, form a
 neighbourhood basis of zero, as for a ring of definition of a Tate ring and a pseudo-uniformiser
 in it, the gauge recovers the topology: its open balls about zero form a neighbourhood basis of
-zero. Its zero set is the closure of zero, so it separates points exactly when `A` is Hausdorff,
-and it takes the value one at one when `A` is moreover nonzero. Two subrings with this property
+zero. Its zero set is the closure of zero, so it separates points exactly when $`A` is Hausdorff,
+and it takes the value one at one when $`A` is moreover nonzero. Two subrings with this property
 give gauges bounded by constant multiples of each other.
 
 This is how a Tate ring is given a norm. The gauge is explicit data attached to the choice of the
-subring `A₀`, the unit `ϖ ∈ A₀` and the base `a`, and its exact `ϖ`-scaling makes `ϖ` a
-multiplicative pseudo-uniformiser for it; a topologically nilpotent unit need not scale an
-arbitrary compatible norm in this way.
+subring $`A_0`, the unit $`\varpi \in A_0` and the base $`a`, and its exact $`\varpi`-scaling makes
+$`\varpi` a multiplicative pseudo-uniformiser for it; a topologically nilpotent unit need not scale
+an arbitrary compatible norm in this way.
 
 ## Main definitions
 
-* `TauCeti.Huber.tateGauge A₀ ϖ a`: the Tate gauge.
-* `TauCeti.Huber.tateSeminorm`: the Tate gauge as a `RingSeminorm`, when `ϖ ∈ A₀`,
-  `A = A₀[1/ϖ]` and `a > 1`.
+* {forward}`TauCeti.Huber.tateGauge`: the Tate gauge of $`A_0`, $`\varpi` and $`a`.
+* {forward}`TauCeti.Huber.tateSeminorm`: the Tate gauge as a {name}`RingSeminorm`, when
+  $`\varpi \in A_0`, $`A = A_0[1/\varpi]` and $`a > 1`.
 
 ## Main results
 
-* `TauCeti.Huber.tateGauge_zpow_mul`: exact scaling
-  `tateGauge A₀ ϖ a (ϖ ^ k * x) = a ^ (-k) * tateGauge A₀ ϖ a x`.
-* `TauCeti.Huber.tateGauge_rpow`: changing the base.
-* `TauCeti.Huber.isNonarchimedean_tateGauge` and `TauCeti.Huber.tateGauge_le_zpow_iff`: the gauge
-  is ultrametric, and its closed ball of radius `a ^ (-n)` is `ϖ ^ n A₀`.
-* `TauCeti.Huber.hasBasis_tateGauge` and `TauCeti.Huber.exists_tateSeminorm`: the gauge is an
-  ultrametric ring seminorm defining the topology.
-* `TauCeti.Huber.tateGauge_equiv`: changing the subring gives a bounded-equivalent gauge.
-* `TauCeti.Huber.tateGauge_eq_zero_iff` and
-  `TauCeti.Huber.t2Space_iff_forall_tateGauge_eq_zero_iff`: the zero set of the gauge is the
-  closure of zero, so the gauge separates points exactly when the ring is Hausdorff.
-* `TauCeti.Huber.tateGauge_one`: in a nonzero Hausdorff ring the gauge of one is one.
+* {forward}`TauCeti.Huber.tateGauge_zpow_mul`: exact scaling
+  $`\operatorname{tateGauge}(A_0, \varpi, a, \varpi^k x) = a^{-k} \cdot \operatorname{tateGauge}(A_0, \varpi, a, x)`.
+* {forward}`TauCeti.Huber.tateGauge_rpow`: changing the base.
+* {forward}`TauCeti.Huber.isNonarchimedean_tateGauge` and
+  {forward}`TauCeti.Huber.tateGauge_le_zpow_iff`: the gauge is ultrametric, and its closed ball of
+  radius $`a^{-n}` is $`\varpi^n A_0`.
+* {forward}`TauCeti.Huber.hasBasis_tateGauge` and {forward}`TauCeti.Huber.exists_tateSeminorm`: the
+  gauge is an ultrametric ring seminorm defining the topology.
+* {forward}`TauCeti.Huber.tateGauge_equiv`: changing the subring gives a bounded-equivalent gauge.
+* {forward}`TauCeti.Huber.tateGauge_eq_zero_iff` and
+  {forward}`TauCeti.Huber.t2Space_iff_forall_tateGauge_eq_zero_iff`: the zero set of the gauge is
+  the closure of zero, so the gauge separates points exactly when the ring is Hausdorff.
+* {forward}`TauCeti.Huber.tateGauge_one`: in a nonzero Hausdorff ring the gauge of one is one.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4 and Remark 2.4.4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -73,9 +77,10 @@ namespace TauCeti.Huber
 
 variable {A : Type*} [CommRing A]
 
-/-- The *Tate gauge* of a subring `A₀`, a unit `ϖ` and a base `a`: the infimum of `a ^ (-n)` over
-the integers `n` with `ϖ ^ (-n) * x ∈ A₀`, that is with `x ∈ ϖ ^ n A₀`. If no such `n` exists, the
-set is empty and the gauge takes the junk value `sInf ∅ = 0`. -/
+/-- The _Tate gauge_ of a subring {lean}`A₀`, a unit {lean}`ϖ` and a base {lean}`a`: the infimum of
+$`a^{-n}` over the integers $`n` with $`\varpi^{-n} \cdot x \in A_0`, that is with
+$`x \in \varpi^n A_0`. If no such $`n` exists, the set is empty and the gauge takes the junk value
+{lean}`sInf ∅ = 0`. -/
 noncomputable def tateGauge (A₀ : Subring A) (ϖ : Aˣ) (a : ℝ) (x : A) : ℝ :=
   sInf ((fun n : ℤ ↦ a ^ (-n)) '' {n | ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀})
 
@@ -95,25 +100,26 @@ theorem tateGauge_nonneg (ha : 0 ≤ a) (x : A) : 0 ≤ tateGauge A₀ ϖ a x :=
     rintro _ ⟨n, -, rfl⟩
     exact zpow_nonneg ha _
 
-/-- The radii `a ^ (-n)` whose infimum defines the Tate gauge of `B₀` at `x` are bounded below. -/
+/-- The radii $`a^{-n}` whose infimum defines the Tate gauge of {lean}`B₀` at {lean}`x` are bounded
+below. -/
 private theorem bddBelow_tateGauge_radii (ha : 0 ≤ a) (B₀ : Subring A) (x : A) :
     BddBelow ((fun n : ℤ ↦ a ^ (-n)) '' {n | ((ϖ ^ (-n) : Aˣ) : A) * x ∈ B₀}) :=
   ⟨0, by rintro _ ⟨n, -, rfl⟩; exact zpow_nonneg ha _⟩
 
-/-- An element of `ϖ ^ n A₀` has Tate gauge at most `a ^ (-n)`. -/
+/-- An element of $`\varpi^n A_0` has Tate gauge at most $`a^{-n}`. -/
 theorem tateGauge_le_zpow (ha : 0 ≤ a) {x : A} {n : ℤ}
     (hn : ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀) : tateGauge A₀ ϖ a x ≤ a ^ (-n) :=
   csInf_le (bddBelow_tateGauge_radii ha _ _) ⟨n, hn, rfl⟩
 
-/-- An element of `A₀` has Tate gauge at most one. -/
+/-- An element of {lean}`A₀` has Tate gauge at most one. -/
 theorem tateGauge_le_one {x : A} (hx : x ∈ A₀) : tateGauge A₀ ϖ a x ≤ 1 := by
   by_cases hb : BddBelow ((fun n : ℤ ↦ a ^ (-n)) '' {n | ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀})
   · exact (csInf_le hb ⟨0, by simpa using hx, rfl⟩).trans_eq (zpow_zero _)
   · rw [tateGauge_def, Real.sInf_of_not_bddBelow hb]
     exact zero_le_one
 
-/-- The Tate gauge is below `r` exactly when `x ∈ ϖ ^ n A₀` for some `n` with `a ^ (-n) < r`,
-provided some power of `ϖ` moves `x` into `A₀`. -/
+/-- The Tate gauge is below {lean}`r` exactly when $`x \in \varpi^n A_0` for some $`n` with
+$`a^{-n} < r`, provided some power of {lean}`ϖ` moves {lean}`x` into {lean}`A₀`. -/
 theorem tateGauge_lt_iff (ha : 0 ≤ a) {x : A} (hx : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x ∈ A₀)
     {r : ℝ} :
     tateGauge A₀ ϖ a x < r ↔ ∃ n : ℤ, ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀ ∧ a ^ (-n) < r := by
@@ -134,7 +140,7 @@ private theorem zpow_neg_mul_zpow_mul (n k : ℤ) (x : A) :
     ((ϖ ^ (-n) : Aˣ) : A) * (((ϖ ^ k : Aˣ) : A) * x) = ((ϖ ^ (-(n - k)) : Aˣ) : A) * x := by
   rw [← mul_assoc, coe_zpow_mul_coe_zpow, neg_sub, neg_add_eq_sub]
 
-/-- Multiplication by `ϖ ^ k` scales the Tate gauge exactly by `a ^ (-k)`. -/
+/-- Multiplication by $`\varpi^k` scales the Tate gauge exactly by $`a^{-k}`. -/
 theorem tateGauge_zpow_mul (ha : 0 < a) (k : ℤ) (x : A) :
     tateGauge A₀ ϖ a (((ϖ ^ k : Aˣ) : A) * x) = a ^ (-k) * tateGauge A₀ ϖ a x := by
   rw [tateGauge_def, tateGauge_def, ← smul_eq_mul (a ^ (-k)),
@@ -176,8 +182,8 @@ private theorem tateGauge_eq_zero_of_forall (ha : 1 < a) {x : A}
 theorem tateGauge_zero (ha : 1 < a) : tateGauge A₀ ϖ a 0 = 0 :=
   tateGauge_eq_zero_of_forall ha fun _ ↦ by simp
 
-/-- If `ϖ ^ k B₀ ⊆ A₀` and a power of `ϖ` moves `x` into `B₀`, then the Tate gauge of `A₀` at
-`x` is at most `a ^ k` times that of `B₀`. -/
+/-- If $`\varpi^k B_0 \subseteq A_0` and a power of {lean}`ϖ` moves {lean}`x` into {lean}`B₀`, then
+the Tate gauge of {lean}`A₀` at {lean}`x` is at most $`a^k` times that of {lean}`B₀`. -/
 theorem tateGauge_le_zpow_mul_tateGauge (ha : 0 < a) {B₀ : Subring A} (x : A)
     (hB : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x ∈ B₀) {k : ℤ}
     (hk : ∀ y ∈ B₀, ((ϖ ^ k : Aˣ) : A) * y ∈ A₀) :
@@ -191,7 +197,7 @@ theorem tateGauge_le_zpow_mul_tateGauge (ha : 0 < a) {B₀ : Subring A} (x : A)
         rw [← mul_assoc, ← zpow_add₀ ha.ne', add_neg_cancel, zpow_zero, one_mul]
     _ ≤ a ^ k * tateGauge B₀ ϖ a x := by gcongr
 
-/-- Changing the base `a > 1` to `b > 1` raises the Tate gauge to the power `log b / log a`. -/
+/-- Changing the base $`a > 1` to $`b > 1` raises the Tate gauge to the power $`\log b / \log a`. -/
 theorem tateGauge_rpow (ha : 1 < a) {b : ℝ} (hb : 1 < b) (x : A) :
     tateGauge A₀ ϖ b x = tateGauge A₀ ϖ a x ^ (Real.log b / Real.log a) := by
   have ha₀ : 0 < a := zero_lt_one.trans ha
@@ -223,8 +229,8 @@ section Seminorm
 variable (hϖ : (ϖ : A) ∈ A₀) (hA : ∀ x : A, ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x ∈ A₀)
 include hϖ
 
-/-- If `ϖ ∈ A₀`, the sets `ϖ ^ n A₀` decrease in `n`: an element of `ϖ ^ n A₀` lies in `ϖ ^ m A₀`
-for every `m ≤ n`. -/
+/-- If $`\varpi \in A_0`, the sets $`\varpi^n A_0` decrease in {lean}`n`: an element of
+$`\varpi^n A_0` lies in $`\varpi^m A_0` for every $`m \le n`. -/
 theorem zpow_neg_mul_mem_of_le {x : A} {m n : ℤ} (hmn : m ≤ n)
     (hn : ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀) : ((ϖ ^ (-m) : Aˣ) : A) * x ∈ A₀ := by
   obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.2 hmn)
@@ -236,8 +242,8 @@ theorem zpow_neg_mul_mem_of_le {x : A} {m n : ℤ} (hmn : m ≤ n)
   rw [h]
   exact A₀.mul_mem (A₀.pow_mem hϖ k) hn
 
-/-- If some power of `ϖ` moves `x` into `A₀`, then membership of `x` in the closed ball of radius
-`a ^ (-n)` of the Tate gauge is equivalent to membership in `ϖ ^ n A₀`. -/
+/-- If some power of {lean}`ϖ` moves {lean}`x` into {lean}`A₀`, then membership of {lean}`x` in the
+closed ball of radius $`a^{-n}` of the Tate gauge is equivalent to membership in $`\varpi^n A_0`. -/
 theorem tateGauge_le_zpow_iff {x : A}
     (hx : ∃ m : ℤ, ((ϖ ^ m : Aˣ) : A) * x ∈ A₀) (ha : 1 < a) {n : ℤ} :
     tateGauge A₀ ϖ a x ≤ a ^ (-n) ↔ ((ϖ ^ (-n) : Aˣ) : A) * x ∈ A₀ := by
@@ -265,7 +271,7 @@ theorem isNonarchimedean_tateGauge (ha : 0 ≤ a) :
     exact A₀.add_mem (zpow_neg_mul_mem_of_le hϖ h hn) hm
 
 omit hϖ in
-/-- Multiplying an eligible element by an element of `A₀` does not increase the Tate gauge. -/
+/-- Multiplying an eligible element by an element of {lean}`A₀` does not increase the Tate gauge. -/
 theorem tateGauge_mul_le_of_mem {x y : A}
     (hy : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * y ∈ A₀) (ha : 0 ≤ a) (hx : x ∈ A₀) :
     tateGauge A₀ ϖ a (x * y) ≤ tateGauge A₀ ϖ a y := by
@@ -274,7 +280,8 @@ theorem tateGauge_mul_le_of_mem {x y : A}
   exact A₀.mul_mem hx hm
 
 omit hϖ in
-/-- The Tate gauge is submultiplicative on elements that some powers of `ϖ` move into `A₀`. -/
+/-- The Tate gauge is submultiplicative on elements that some powers of {lean}`ϖ` move into
+{lean}`A₀`. -/
 theorem tateGauge_mul_le (x y : A) (hx : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x ∈ A₀)
     (hy : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * y ∈ A₀) (ha : 0 < a) :
     tateGauge A₀ ϖ a (x * y) ≤ tateGauge A₀ ϖ a x * tateGauge A₀ ϖ a y := by
@@ -293,8 +300,8 @@ theorem tateGauge_mul_le (x y : A) (hx : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x �
   exact tateGauge_mul_le_of_mem hy ha.le hm
 
 include hA in
-/-- The Tate gauge of `A₀`, `ϖ` and `a > 1` as a ring seminorm, when every element of `A` is
-moved into `A₀` by some power of `ϖ`. -/
+/-- The Tate gauge of {lean}`A₀`, {lean}`ϖ` and $`a > 1` as a ring seminorm, when every element of
+{lean}`A` is moved into {lean}`A₀` by some power of {lean}`ϖ`. -/
 noncomputable def tateSeminorm (ha : 1 < a) : RingSeminorm A where
   toFun := tateGauge A₀ ϖ a
   map_zero' := tateGauge_zero ha
@@ -308,8 +315,8 @@ noncomputable def tateSeminorm (ha : 1 < a) : RingSeminorm A where
 theorem coe_tateSeminorm (ha : 1 < a) : ⇑(tateSeminorm hϖ hA ha) = tateGauge A₀ ϖ a :=
   (rfl)
 
-/-- An element that some power of `ϖ` moves into `A₀` has Tate gauge zero exactly when it lies in
-every `ϖ ^ n A₀`, `n ≥ 0`. -/
+/-- An element that some power of {lean}`ϖ` moves into {lean}`A₀` has Tate gauge zero exactly when
+it lies in every $`\varpi^n A_0`, $`n \ge 0`. -/
 theorem tateGauge_eq_zero_iff_forall {x : A}
     (hx : ∃ m : ℤ, ((ϖ ^ m : Aˣ) : A) * x ∈ A₀) (ha : 1 < a) :
     tateGauge A₀ ϖ a x = 0 ↔ ∀ n : ℕ, ((ϖ ^ (-(n : ℤ)) : Aˣ) : A) * x ∈ A₀ :=
@@ -330,15 +337,16 @@ include hb
 private theorem mem_nhds_zero_of_hasBasis : (A₀ : Set A) ∈ 𝓝 (0 : A) := by
   simpa using hb.mem_of_mem (i := 0) trivial
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero in an `R₀` space, then the
-closure of zero consists of the elements lying in every `ϖ ^ n A₀`. -/
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero in an $`R_0` space,
+then the closure of zero consists of the elements lying in every $`\varpi^n A_0`. -/
 private theorem mem_closure_zero_iff_forall [R0Space A] {x : A} :
     x ∈ closure ({0} : Set A) ↔ ∀ n : ℕ, ((ϖ ^ (-(n : ℤ)) : Aˣ) : A) * x ∈ A₀ := by
   rw [R0Space.closure_singleton, hb.ker]
   simp
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero and multiplication is
-separately continuous, then every element of `A` is moved into `A₀` by some power of `ϖ`. -/
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero and multiplication
+is separately continuous, then every element of {lean}`A` is moved into {lean}`A₀` by some power of
+{lean}`ϖ`. -/
 theorem exists_zpow_mul_mem_of_hasBasis [SeparatelyContinuousMul A] (x : A) :
     ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * x ∈ A₀ := by
   have h : (· * x) ⁻¹' (A₀ : Set A) ∈ 𝓝 (0 : A) :=
@@ -349,7 +357,7 @@ theorem exists_zpow_mul_mem_of_hasBasis [SeparatelyContinuousMul A] (x : A) :
   refine ⟨n, hn ?_⟩
   simp [← mul_pow]
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero, then so do the open
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero, then so do the open
 balls about zero of the Tate gauge. -/
 theorem hasBasis_tateGauge [SeparatelyContinuousMul A] (ha : 1 < a) (hϖ : (ϖ : A) ∈ A₀) :
     (𝓝 (0 : A)).HasBasis (fun ε : ℝ ↦ 0 < ε) (fun ε ↦ {x | tateGauge A₀ ϖ a x < ε}) := by
@@ -360,9 +368,9 @@ theorem hasBasis_tateGauge [SeparatelyContinuousMul A] (ha : 1 < a) (hϖ : (ϖ :
   exact ⟨n, trivial, fun x hx ↦ (tateGauge_le_zpow (zero_le_one.trans ha.le) hx).trans_lt <|
     by simpa [zpow_neg] using hn⟩
 
-/-- A ring with separately continuous multiplication in which the sets `ϖ ^ n A₀`, `n ≥ 0`, form
-a neighbourhood basis of zero carries an ultrametric ring seminorm, equal to the Tate gauge, whose
-open balls about zero form a neighbourhood basis of zero. -/
+/-- A ring with separately continuous multiplication in which the sets $`\varpi^n A_0`, $`n \ge 0`,
+form a neighbourhood basis of zero carries an ultrametric ring seminorm, equal to the Tate gauge,
+whose open balls about zero form a neighbourhood basis of zero. -/
 theorem exists_tateSeminorm [SeparatelyContinuousMul A] (ha : 1 < a) (hϖ : (ϖ : A) ∈ A₀) :
     ∃ α : RingSeminorm A, (∀ x, α x = tateGauge A₀ ϖ a x) ∧ IsNonarchimedean α ∧
       (𝓝 (0 : A)).HasBasis (fun ε : ℝ ↦ 0 < ε) (fun ε ↦ {x | α x < ε}) := by
@@ -381,9 +389,9 @@ private theorem exists_tateGauge_le_zpow_mul [SeparatelyContinuousMul A] (ha : 0
     (exists_zpow_mul_mem_of_hasBasis hbB x) fun y hy ↦ hk ?_⟩
   simpa [← mul_assoc, ← mul_pow] using hy
 
-/-- For two subrings `A₀` and `B₀` such that the sets `ϖ ^ n A₀` and the sets `ϖ ^ n B₀` both form
-neighbourhood bases of zero, the two Tate gauges for any positive base are bounded by constant
-multiples of each other. -/
+/-- For two subrings {lean}`A₀` and {lean}`B₀` such that the sets $`\varpi^n A_0` and the sets
+$`\varpi^n B_0` both form neighbourhood bases of zero, the two Tate gauges for any positive base are
+bounded by constant multiples of each other. -/
 theorem tateGauge_equiv [SeparatelyContinuousMul A] (ha : 0 < a) {B₀ : Subring A}
     (hbB : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True)
       (fun n ↦ {x | ((ϖ ^ (-(n : ℤ)) : Aˣ) : A) * x ∈ B₀})) :
@@ -396,16 +404,16 @@ theorem tateGauge_equiv [SeparatelyContinuousMul A] (ha : 0 < a) {B₀ : Subring
   · exact mul_le_mul_of_nonneg_right (le_max_left _ _) (tateGauge_nonneg ha.le _)
   · exact mul_le_mul_of_nonneg_right (le_max_right _ _) (tateGauge_nonneg ha.le _)
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero and `ϖ ∈ A₀`, then the
-zero set of the Tate gauge is the closure of zero. -/
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero and
+$`\varpi \in A_0`, then the zero set of the Tate gauge is the closure of zero. -/
 theorem tateGauge_eq_zero_iff [SeparatelyContinuousMul A] [R0Space A] (ha : 1 < a)
     (hϖ : (ϖ : A) ∈ A₀) {x : A} :
     tateGauge A₀ ϖ a x = 0 ↔ x ∈ closure ({0} : Set A) := by
   rw [tateGauge_eq_zero_iff_forall hϖ (exists_zpow_mul_mem_of_hasBasis hb x) ha,
     mem_closure_zero_iff_forall hb]
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero and `ϖ ∈ A₀`, then the
-Tate gauge separates points exactly when `A` is Hausdorff. -/
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero and
+$`\varpi \in A_0`, then the Tate gauge separates points exactly when {lean}`A` is Hausdorff. -/
 theorem t2Space_iff_forall_tateGauge_eq_zero_iff [SeparatelyContinuousMul A]
     [IsTopologicalAddGroup A] (ha : 1 < a)
     (hϖ : (ϖ : A) ∈ A₀) : T2Space A ↔ ∀ x, (tateGauge A₀ ϖ a x = 0 ↔ x = 0) := by
@@ -413,8 +421,8 @@ theorem t2Space_iff_forall_tateGauge_eq_zero_iff [SeparatelyContinuousMul A]
     ← closure_subset_iff_isClosed, Set.subset_def, Set.mem_singleton_iff]
   exact ⟨fun h x ↦ ⟨h x, fun hx ↦ hx ▸ subset_closure rfl⟩, fun h x ↦ (h x).1⟩
 
-/-- If the sets `ϖ ^ n A₀`, `n ≥ 0`, form a neighbourhood basis of zero in a nonzero T₁ ring
-with `ϖ ∈ A₀`, then the Tate gauge of one is one. -/
+/-- If the sets $`\varpi^n A_0`, $`n \ge 0`, form a neighbourhood basis of zero in a nonzero T₁ ring
+with $`\varpi \in A_0`, then the Tate gauge of one is one. -/
 theorem tateGauge_one [T1Space A] [Nontrivial A] (ha : 1 < a)
     (hϖ : (ϖ : A) ∈ A₀) : tateGauge A₀ ϖ a 1 = 1 := by
   have h1 : ∃ n : ℤ, ((ϖ ^ n : Aˣ) : A) * 1 ∈ A₀ := ⟨0, by simp⟩

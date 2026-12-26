@@ -9,16 +9,18 @@ public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import TauCeti.Algebra.Ring.Action.End
 public import TauCeti.RingTheory.Invariant.Basic
 
+set_option doc.verso true
+
 /-!
 # The orbit polynomial of an algebra generator
 
-For a faithful finite group action with invariant ring `R`, the orbit polynomial of a generator
-of the `R`-algebra is its minimal polynomial, mapped to the algebra. Its derivative is therefore
+For a faithful finite group action with invariant ring $`R`, the orbit polynomial of a generator
+of the $`R`-algebra is its minimal polynomial, mapped to the algebra. Its derivative is therefore
 the product of the nonidentity displacements. This connects the different of a monogenic
 extension with its ramification filtration.
 
-The orbit polynomial and its derivative are those of `MulSemiringAction.charpoly` and
-`TauCeti.MulSemiringAction.eval_derivative_charpoly`.
+The orbit polynomial and its derivative are those of {name}`MulSemiringAction.charpoly` and
+{name}`TauCeti.MulSemiringAction.eval_derivative_charpoly`.
 -/
 
 public section
@@ -33,7 +35,7 @@ variable {R S G : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
   [Algebra.IsInvariant R S G] [FaithfulSMul G S]
 
 /-- The minimal polynomial of an algebra generator is the orbit polynomial of a faithful
-finite group action with invariant ring `R`. -/
+finite group action with invariant ring {lean}`R`. -/
 theorem map_minpoly_eq_charpoly_of_adjoin_eq_top {x : S}
     (hx : Algebra.adjoin R {x} = ⊤) :
     (minpoly R x).map (algebraMap R S) = MulSemiringAction.charpoly G x := by

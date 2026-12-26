@@ -11,18 +11,25 @@ import TauCeti.RingTheory.Ideal.Operations
 public import TauCeti.RingTheory.PicardGroup.Quotient
 public import TauCeti.RingTheory.Ideal.Quotient.Finite
 
+set_option doc.verso true
+
 /-!
 # Quotients by products with invertible ideals
 
-For an ideal `I` that is invertible as an `R`-module and an ideal `J` whose quotient has
-trivial Picard group (for instance, a semilocal quotient), `I / IJ` is isomorphic to `R / J`.
-Consequently, when `R` is an algebra over a field and both ideals have finite codimension,
-codimension is additive on `I * J`.
+For an ideal $`I` that is invertible as an $`R`-module and an ideal $`J` whose quotient has
+trivial Picard group (for instance, a semilocal quotient), $`I / IJ` is isomorphic to $`R / J`.
+Consequently, when $`R` is an algebra over a field and both ideals have finite codimension,
+codimension is additive on $`I \cdot J`.
 Neither a domain hypothesis nor a choice of fraction field is required.
 
-These are the commutative-algebra steps in the point-to-class surjectivity argument,
-adapted from Chris Birkbeck's AINTLIB (`github.com/CBirkbeck/AINTLIB`,
-`HasseWeil/Pic0/ToClassSurjective.lean`, revision `dev/hasse-weil @ 513e83879e2f`, Apache-2.0).
+These are the commutative-algebra steps in the point-to-class surjectivity argument, adapted from
+Chris Birkbeck's AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+[HasseWeil/Pic0/ToClassSurjective.lean][ToClassSurjective], revision [dev/hasse-weil @
+513e83879e2f][AINTLIB-513e838], Apache-2.0).
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[ToClassSurjective]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/Pic0/ToClassSurjective.lean
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
 -/
 
 public section
@@ -31,9 +38,9 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R]
 
-/-- For an invertible ideal `I` and a quotient `R / J` with trivial Picard group (for
-instance, a semilocal quotient), the quotient `I / IJ` is isomorphic to `R / J` as an
-`R`-module. -/
+/-- For an invertible ideal {lean}`I` and a quotient $`R / J` with trivial Picard group (for
+instance, a semilocal quotient), the quotient $`I / IJ` is isomorphic to $`R / J` as an
+{lean}`R`-module. -/
 theorem nonempty_quotient_comap_mul_linearEquiv_quotient (I J : Ideal R)
     [Module.Invertible R I] [Subsingleton (CommRing.Pic (R ⧸ J))] :
     Nonempty ((I ⧸ Submodule.comap I.subtype (I * J)) ≃ₗ[R] R ⧸ J) := by

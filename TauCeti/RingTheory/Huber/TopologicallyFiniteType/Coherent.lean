@@ -11,55 +11,64 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Saturated
 import Mathlib.RingTheory.Finiteness.Ideal
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of algebras topologically of finite presentation
 
-Let `O` be a valuation domain carrying `TauCeti.Huber.IsCompleteRankOneBase O ϖ`, possibly
-non-noetherian (such as `𝒪_{ℂ_p}`). Over a quotient `A` of a restricted power-series algebra
-`O⟨ξ₁, …, ξₙ⟩`, every finite `A`-module without `ϖ`-torsion is finitely presented
-(`TauCeti.Huber.finitePresentation_of_torsionBy_eq_bot_of_surjective`). This file draws the
-ring-theoretic consequences of Bosch–Lütkebohmert I, §1, which make algebras topologically of
-finite presentation behave like noetherian rings in the absence of noetherianity: they are the
-coherent rings underlying coherent sheaves on admissible formal schemes, and being topologically
-of finite presentation is a property of the algebra rather than of a chosen presentation.
+Let $`O` be a valuation domain carrying {name}`TauCeti.Huber.IsCompleteRankOneBase` (for $`O` and ϖ,
+written $`\varpi`), possibly non-noetherian (such as $`\mathcal{O}_{\mathbb{C}_p}`). Over a quotient
+$`A` of a restricted power-series algebra $`O\langle\xi_1, \ldots, \xi_n\rangle`, every finite
+$`A`-module without $`\varpi`-torsion is finitely presented
+({name}`TauCeti.Huber.finitePresentation_of_torsionBy_eq_bot_of_surjective`). This file draws the
+ring-theoretic consequences of Bosch–Lütkebohmert I, §1, which make algebras topologically of finite
+presentation behave like noetherian rings in the absence of noetherianity: they are the coherent
+rings underlying coherent sheaves on admissible formal schemes, and being topologically of finite
+presentation is a property of the algebra rather than of a chosen presentation.
 
 ## Main results
 
-* `TauCeti.Huber.isCoherent_of_torsionBy_eq_bot_of_surjective`: over a quotient of `O⟨ξ⟩`, a
-  finite module without `ϖ`-torsion is coherent.
-* `TauCeti.Huber.isCoherentRing_restrictedMvPowerSeriesCompletion`: `O⟨ξ₁, …, ξₙ⟩` is a coherent
-  ring.
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.isCoherentRing`: an algebra topologically of
-  finite presentation is a coherent ring (Bosch–Lütkebohmert I, Proposition 1.3), that is, its
-  finitely generated ideals are finitely presented
-  (`TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_of_fg`).
-* `TauCeti.Huber.isCoherent_primaryComponent_of_surjective`: the `ϖ`-power torsion of a coherent
-  module over a quotient of `O⟨ξ⟩` is coherent (Bosch–Lütkebohmert I, Lemma 1.4(c)).
-* `TauCeti.Huber.isAdmissibleAlgebra_of_torsionBy_eq_bot`: a quotient of `O⟨ξ⟩` without
-  `ϖ`-torsion is admissible, and `TauCeti.Huber.isTopologicallyFinitePresentation_of_flat`: a flat
-  `O`-algebra topologically of finite type is topologically of finite presentation
-  (Bosch–Lütkebohmert I, Proposition 1.1(c)).
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.isAdmissibleAlgebra_quotient_primaryComponent`:
-  the quotient of an algebra topologically of finite presentation by its `ϖ`-power torsion is
+* {forward}`TauCeti.Huber.isCoherent_of_torsionBy_eq_bot_of_surjective`: over a quotient of
+  $`O\langle\xi\rangle`, a finite module without $`\varpi`-torsion is coherent.
+* {forward}`TauCeti.Huber.isCoherentRing_restrictedMvPowerSeriesCompletion`:
+  $`O\langle\xi_1, \ldots, \xi_n\rangle` is a coherent ring.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isCoherentRing`: an algebra
+  topologically of finite presentation is a coherent ring (Bosch–Lütkebohmert I, Proposition 1.3),
+  that is, its finitely generated ideals are finitely presented
+  ({forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_of_fg`).
+* {forward}`TauCeti.Huber.isCoherent_primaryComponent_of_surjective`: the $`\varpi`-power torsion of
+  a coherent module over a quotient of $`O\langle\xi\rangle` is coherent (Bosch–Lütkebohmert I,
+  Lemma 1.4(c)).
+* {forward}`TauCeti.Huber.isAdmissibleAlgebra_of_torsionBy_eq_bot`: a quotient of
+  $`O\langle\xi\rangle` without $`\varpi`-torsion is admissible, and
+  {forward}`TauCeti.Huber.isTopologicallyFinitePresentation_of_flat`: a flat $`O`-algebra
+  topologically of finite type is topologically of finite presentation (Bosch–Lütkebohmert I,
+  Proposition 1.1(c)).
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isAdmissibleAlgebra_quotient_primaryComponent`:
+  the quotient of an algebra topologically of finite presentation by its $`\varpi`-power torsion is
   admissible.
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.iff_of_surjective`: once `A` is topologically
-  of finite presentation, every surjection `O⟨ξ⟩ → A` has finitely generated kernel.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.iff_of_surjective`: once $`A` is
+  topologically of finite presentation, every surjection $`O\langle\xi\rangle \to A` has finitely
+  generated kernel.
 
 ## Implementation notes
 
-The independence of the presentation is proved without lifting maps between restricted
-power-series algebras. For a surjection `π : O⟨ξ⟩ → A` with kernel `𝔞`, let `𝔞'` be the preimage of
-the `ϖ`-power torsion of `A`, which is `ϖ`-saturated and hence finitely generated, and let `ϖᵏ`
-kill that torsion. Then `𝔞 = (𝔞 + ϖᵏ·O⟨ξ⟩) ∩ 𝔞'`. The first ideal is finitely generated because
-`A ⧸ ϖᵏA` and `(O ⧸ ϖᵏ)[ξ]` are finitely presented `O ⧸ ϖᵏ`-algebras, and the intersection of two
-finitely generated ideals of the coherent ring `O⟨ξ⟩` is finitely generated.
+The independence of the presentation is proved without lifting maps between restricted power-series
+algebras. For a surjection $`\pi : O\langle\xi\rangle \to A` with kernel $`\mathfrak{a}`, let
+$`\mathfrak{a}'` be the preimage of the $`\varpi`-power torsion of $`A`, which is
+$`\varpi`-saturated and hence finitely generated, and let $`\varpi^k` kill that torsion. Then
+$`\mathfrak{a} = (\mathfrak{a} + \varpi^k\cdot O\langle\xi\rangle) \cap \mathfrak{a}'`. The first
+ideal is finitely generated because $`A / \varpi^kA` and $`(O / \varpi^k)[\xi]` are finitely
+presented $`O / \varpi^k`-algebras, and the intersection of two finitely generated ideals of the
+coherent ring $`O\langle\xi\rangle` is finitely generated.
 
 ## References
 
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*, Math. Ann. 295
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_, Math. Ann. 295
   (1993), §1, Proposition 1.1(c), Proposition 1.3 and Lemma 1.4(c).
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. 0, §8.5 and Ch. I, §2.3,
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. 0, §8.5 and Ch. I, §2.3,
   Corollary 2.3.2.
 -/
 
@@ -75,9 +84,10 @@ variable {O : Type u} [CommRing O] [IsDomain O] [ValuationRing O] [TopologicalSp
 /-! ### Coherence -/
 
 include ϖ in
-/-- **Finite `ϖ`-torsion-free modules are coherent.** Over a quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, a
-finite `A`-module `E` without `ϖ`-torsion is coherent: its finitely generated submodules are again
-finite and `ϖ`-torsion-free, hence finitely presented. -/
+/-- *Finite {lean}`ϖ`-torsion-free modules are coherent.* Over a quotient {lean}`A` of
+$`O\langle\xi_1, \ldots, \xi_n\rangle`, a finite {lean}`A`-module {lean}`E` without
+{lean}`ϖ`-torsion is coherent: its finitely generated submodules are again finite and
+{lean}`ϖ`-torsion-free, hence finitely presented. -/
 theorem isCoherent_of_torsionBy_eq_bot_of_surjective {A E : Type*} [CommRing A] [Algebra O A]
     [AddCommGroup E] [Module A E] [Module O E] [IsScalarTower O A E] [Module.Finite A E]
     {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A} (hπ : Function.Surjective π)
@@ -93,9 +103,9 @@ theorem isCoherent_of_torsionBy_eq_bot_of_surjective {A E : Type*} [CommRing A] 
     exact (Submodule.mem_bot _).mpr (Subtype.ext hx')
 
 include ϖ in
-/-- **Restricted power series over a complete rank-one valuation ring form a coherent ring**:
-every finitely generated ideal of `O⟨ξ₁, …, ξₙ⟩` is finitely presented, although `O⟨ξ₁, …, ξₙ⟩`
-is noetherian only when `O` is. -/
+/-- *Restricted power series over a complete rank-one valuation ring form a coherent ring*: every
+finitely generated ideal of $`O\langle\xi_1, \ldots, \xi_n\rangle` is finitely presented, although
+$`O\langle\xi_1, \ldots, \xi_n\rangle` is noetherian only when {lean}`O` is. -/
 theorem isCoherentRing_restrictedMvPowerSeriesCompletion (n : ℕ) :
     IsCoherentRing (restrictedMvPowerSeriesCompletion n O) := by
   have : IsAdicRing O := IsCompleteRankOneBase.isAdicRing ϖ
@@ -107,9 +117,9 @@ theorem isCoherentRing_restrictedMvPowerSeriesCompletion (n : ℕ) :
 variable {A : Type*} [CommRing A] [Algebra O A]
 
 include ϖ in
-/-- **Algebras topologically of finite presentation are coherent rings** (Bosch–Lütkebohmert I,
+/-- *Algebras topologically of finite presentation are coherent rings* (Bosch–Lütkebohmert I,
 §1, Proposition 1.3). Consequently every finitely presented module over such an algebra is
-coherent (`TauCeti.IsCoherentRing.isCoherent_of_finitePresentation`), and kernels, cokernels,
+coherent ({name}`TauCeti.IsCoherentRing.isCoherent_of_finitePresentation`), and kernels, cokernels,
 intersections, tensor products and annihilators of coherent modules are coherent. -/
 theorem IsTopologicallyFinitePresentation.isCoherentRing
     (hA : IsTopologicallyFinitePresentation O A) : IsCoherentRing A := by
@@ -127,9 +137,10 @@ theorem IsTopologicallyFinitePresentation.finitePresentation_of_fg
   (hA.isCoherentRing ϖ).finitePresentation_of_fg hJ
 
 include ϖ in
-/-- **The `ϖ`-power torsion of a coherent module is coherent** (Bosch–Lütkebohmert I, §1,
-Lemma 1.4(c)). Over a quotient `A` of `O⟨ξ₁, …, ξₙ⟩`, the `(ϖ)`-primary torsion submodule
-`E[ϖ^∞]` of a coherent `A`-module `E` is coherent. -/
+/-- *The {lean}`ϖ`-power torsion of a coherent module is coherent* (Bosch–Lütkebohmert I, §1, Lemma
+1.4(c)). Over a quotient {lean}`A` of $`O\langle\xi_1, \ldots, \xi_n\rangle`, the
+$`(\varpi)`-primary torsion submodule $`E[\varpi^{\infty}]` of a coherent {lean}`A`-module {lean}`E`
+is coherent. -/
 theorem isCoherent_primaryComponent_of_surjective {E : Type*} [AddCommGroup E] [Module A E]
     [Module.IsCoherent A E] {n : ℕ} {π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A}
     (hπ : Function.Surjective π) :
@@ -137,7 +148,7 @@ theorem isCoherent_primaryComponent_of_surjective {E : Type*} [AddCommGroup E] [
   Module.IsCoherent.of_fg_submodule (fg_primaryComponent_of_surjective ϖ hπ)
 
 include ϖ in
-/-- The `ϖ`-power torsion of a coherent module over an algebra topologically of finite
+/-- The {lean}`ϖ`-power torsion of a coherent module over an algebra topologically of finite
 presentation is coherent (Bosch–Lütkebohmert I, §1, Lemma 1.4(c)). -/
 theorem IsTopologicallyFinitePresentation.isCoherent_primaryComponent {E : Type*}
     [AddCommGroup E] [Module A E] [Module.IsCoherent A E]
@@ -148,10 +159,11 @@ theorem IsTopologicallyFinitePresentation.isCoherent_primaryComponent {E : Type*
 /-! ### Torsion-free quotients are admissible -/
 
 include ϖ in
-/-- **A `ϖ`-torsion-free algebra topologically of finite type is admissible**
-(Bosch–Lütkebohmert I, §1, Proposition 1.1(c)). If `π : O⟨ξ₁, …, ξₙ⟩ → A` is surjective and `A`
-has no `ϖ`-torsion, then `ker π` is `ϖ`-saturated, hence finitely generated, so `A` is
-topologically of finite presentation and admissible. -/
+/-- *A {lean}`ϖ`-torsion-free algebra topologically of finite type is admissible*
+(Bosch–Lütkebohmert I, §1, Proposition 1.1(c)). If
+$`\pi : O\langle\xi_1, \ldots, \xi_n\rangle \to A` is surjective and {lean}`A` has no
+{lean}`ϖ`-torsion, then $`\ker \pi` is {lean}`ϖ`-saturated, hence finitely generated, so {lean}`A`
+is topologically of finite presentation and admissible. -/
 theorem isAdmissibleAlgebra_of_torsionBy_eq_bot {n : ℕ}
     (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π)
     (htors : Submodule.torsionBy O A ϖ = ⊥) :
@@ -166,7 +178,7 @@ theorem isAdmissibleAlgebra_of_torsionBy_eq_bot {n : ℕ}
   exact hπx
 
 include ϖ in
-/-- **A flat `O`-algebra topologically of finite type is topologically of finite presentation**
+/-- *A flat {lean}`O`-algebra topologically of finite type is topologically of finite presentation*
 (Bosch–Lütkebohmert I, §1, Proposition 1.1(c); Fujiwara–Kato, Ch. I, §2.3, Corollary 2.3.2). -/
 theorem isTopologicallyFinitePresentation_of_flat [Module.Flat O A] {n : ℕ}
     (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π) :
@@ -177,10 +189,11 @@ theorem isTopologicallyFinitePresentation_of_flat [Module.Flat O A] {n : ℕ}
     ((isSMulRegular_iff_torsionBy_eq_bot A ϖ).mp hϖ)).isTopologicallyFinitePresentation
 
 include ϖ in
-/-- **The torsion-free quotient is admissible.** If `A` is topologically of finite presentation,
-then so is its quotient by the `ϖ`-power torsion ideal `A[ϖ^∞]`, which has no `ϖ`-torsion. It is
-the `ϖ`-power torsion, not the `ϖ`-torsion, that has to be divided out: for
-`A = O⟨T⟩ ⧸ (ϖ²T)` the quotient by `A[ϖ]` still has `ϖ`-torsion. -/
+/-- *The torsion-free quotient is admissible.* If {lean}`A` is topologically of finite presentation,
+then so is its quotient by the {lean}`ϖ`-power torsion ideal $`A[\varpi^{\infty}]`, which has no
+{lean}`ϖ`-torsion. It is the {lean}`ϖ`-power torsion, not the {lean}`ϖ`-torsion, that has to be
+divided out: for $`A = O\langle T\rangle / (\varpi^2T)` the quotient by $`A[\varpi]` still has
+{lean}`ϖ`-torsion. -/
 theorem IsTopologicallyFinitePresentation.isAdmissibleAlgebra_quotient_primaryComponent
     (hA : IsTopologicallyFinitePresentation O A) :
     IsAdmissibleAlgebra ϖ (A ⧸ (Ideal.span {algebraMap O A ϖ}).primaryComponent A) := by
@@ -192,9 +205,11 @@ theorem IsTopologicallyFinitePresentation.isAdmissibleAlgebra_quotient_primaryCo
 
 omit [IsDomain O] [ValuationRing O] in
 include ϖ in
-/-- For a surjection `π : O⟨ξ⟩ → A` onto an algebra topologically of finite presentation and every
-`k`, the ideal `ker π + ϖᵏ·O⟨ξ⟩ = π⁻¹(ϖᵏA)` is finitely generated, because it is the kernel of a
-surjection `(O ⧸ ϖᵏ)[ξ] → A ⧸ ϖᵏA` of finitely presented `O ⧸ ϖᵏ`-algebras. -/
+/-- For a surjection $`\pi : O\langle\xi\rangle \to A` onto an algebra topologically of finite
+presentation and every {lean}`k`, the ideal
+$`\ker \pi + \varpi^k\cdot O\langle\xi\rangle = \pi^{-1}(\varpi^kA)` is finitely generated, because
+it is the kernel of a surjection $`(O / \varpi^k)[\xi] \to A / \varpi^kA` of finitely presented
+$`O / \varpi^k`-algebras. -/
 private theorem fg_comap_span_pow_of_surjective (hA : IsTopologicallyFinitePresentation O A)
     {n : ℕ} (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π)
     (k : ℕ) :
@@ -232,9 +247,9 @@ private theorem fg_comap_span_pow_of_surjective (hA : IsTopologicallyFinitePrese
   exact Ideal.FG.map ⟨{ϖ ^ k}, by simp⟩ _
 
 include ϖ in
-/-- **Topological finite presentation does not depend on the presentation** (Bosch–Lütkebohmert
-I, §1, p. 293). Every surjection `π : O⟨ξ₁, …, ξₙ⟩ → A` onto an algebra topologically of finite
-presentation has finitely generated kernel. -/
+/-- *Topological finite presentation does not depend on the presentation* (Bosch–Lütkebohmert I, §1,
+p. 293). Every surjection $`\pi : O\langle\xi_1, \ldots, \xi_n\rangle \to A` onto an algebra
+topologically of finite presentation has finitely generated kernel. -/
 theorem IsTopologicallyFinitePresentation.iff_of_surjective {n : ℕ}
     (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π) :
     IsTopologicallyFinitePresentation O A ↔

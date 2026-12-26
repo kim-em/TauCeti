@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive ideals and the Jacobson radical
@@ -14,7 +17,7 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 A primitive ideal is the annihilator of a nonzero simple left module. We define this
 using the quotients by maximal left ideals, so the predicate does not depend on a
 choice of universe for the simple module. The characterization by arbitrary simple
-modules follows from Mathlib's `isSimpleModule_iff_quot_maximal`.
+modules follows from Mathlib's {name}`isSimpleModule_iff_quot_maximal`.
 
 The Jacobson radical is the intersection of the primitive ideals. Thus a ring has
 zero Jacobson radical exactly when its simple left modules separate its elements.
@@ -23,9 +26,9 @@ primitive ideals are exactly maximal ideals.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* The simple-module realization uses `isSimpleModule_iff_quot_maximal`, and the
-  radical inclusion uses `IsSemisimpleModule.jacobson_le_annihilator`.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* The simple-module realization uses {name}`isSimpleModule_iff_quot_maximal`, and the
+  radical inclusion uses {name}`IsSemisimpleModule.jacobson_le_annihilator`.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {R : Type u} [Ring R]
 
 /-- A primitive ideal is the annihilator of the simple left module associated to
 a maximal left ideal. Equivalently, it is the annihilator of a simple left module in any universe;
-see `isPrimitive_annihilator` and `IsPrimitive.exists_annihilator`. -/
+see {forward}`isPrimitive_annihilator` and {forward}`IsPrimitive.exists_annihilator`. -/
 def IsPrimitive (I : Ideal R) : Prop :=
   ∃ J : Ideal R, J.IsMaximal ∧ Module.annihilator R (R ⧸ J) = I
 
@@ -84,8 +87,8 @@ theorem IsPrimitive.jacobson_le {I : Ideal R} (hI : I.IsPrimitive) :
   obtain ⟨M, _, _, hM, rfl⟩ := hI.exists_annihilator
   exact IsSemisimpleModule.jacobson_le_annihilator R M
 
-/-- **Primitive ideals are prime.** If `a * r * b` lies in a primitive ideal `P` for every `r`,
-then `a ∈ P` or `b ∈ P`. -/
+/-- *Primitive ideals are prime.* If $`a \cdot r \cdot b` lies in a primitive ideal {lean}`P` for
+every $`r`, then $`a \in P` or $`b \in P`. -/
 theorem IsPrimitive.mem_or_mem_of_forall_mul_mul_mem {P : Ideal R} (hP : P.IsPrimitive)
     {a b : R} (h : ∀ r, a * r * b ∈ P) : a ∈ P ∨ b ∈ P := by
   obtain ⟨M, _, _, hM, rfl⟩ := hP.exists_annihilator

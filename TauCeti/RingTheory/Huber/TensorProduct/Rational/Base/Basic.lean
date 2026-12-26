@@ -7,43 +7,54 @@ module
 
 public import TauCeti.RingTheory.Huber.AdicHom.Localization
 public import TauCeti.RingTheory.Huber.TensorProduct.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of completed tensor rings under localising the base ring
 
-Let `A → B` and `A → C` be adic homomorphisms of topological rings and let `A → A⟨T₀/s₀⟩` be a
-completed rational localisation of `A`. Given any continuous extensions `α : A⟨T₀/s₀⟩ →+* B` and
-`β : A⟨T₀/s₀⟩ →+* C` of the `A`-algebra structures on `B` and `C`, `α` and `β` are automatically
-adic because their composites with `A → A⟨T₀/s₀⟩` are adic
-(`TauCeti.Huber.PairOfDefinition.isAdicHom_of_comp_toCompletionLoc`). Moreover, because continuous
-homomorphisms out of `A⟨T₀/s₀⟩` into Hausdorff rings are determined by their restriction to `A`
-(`TauCeti.Huber.PairOfDefinition.completion_locTopology_ringHom_ext_of_continuous`), `inl ∘ α` and
-`inr ∘ β` agree in the Hausdorff ring `B ⊗̂_A C`, giving the universal-property lift that
-identifies `B ⊗̂_{A⟨T₀/s₀⟩} C` with `B ⊗̂_A C` as a topological ring
-(`CompletedTensor.completionLocBaseEquiv`). Only the topological rings are compared here; the
-Huber-pair upgrade on rings of integral elements is in
-`TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Pair`.
+Let $`A \to B` and $`A \to C` be adic homomorphisms of topological rings and let
+$`A \to A\langle T_0/s_0\rangle` be a completed rational localisation of $`A`. Given any continuous
+extensions $`\alpha`, a ring homomorphism from $`A\langle T_0/s_0\rangle` to $`B`, and $`\beta`, a
+ring homomorphism from $`A\langle T_0/s_0\rangle` to $`C`, of the $`A`-algebra structures on $`B`
+and $`C`, $`\alpha` and $`\beta` are automatically adic because their composites with
+$`A \to A\langle T_0/s_0\rangle` are adic
+({name}`TauCeti.Huber.PairOfDefinition.isAdicHom_of_comp_toCompletionLoc`). Moreover, because
+continuous homomorphisms out of $`A\langle T_0/s_0\rangle` into Hausdorff rings are determined by
+their restriction to $`A`
+({name}`TauCeti.Huber.PairOfDefinition.completion_locTopology_ringHom_ext_of_continuous`),
+$`\operatorname{inl} \circ \alpha` and $`\operatorname{inr} \circ \beta` agree in the Hausdorff ring
+$`B \mathbin{\hat{\otimes}}_A C`, giving the universal-property lift that identifies
+$`B \mathbin{\hat{\otimes}}_{A\langle T_0/s_0\rangle} C` with $`B \mathbin{\hat{\otimes}}_A C` as a
+topological ring
+({forward (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv)}`CompletedTensor.completionLocBaseEquiv`).
+Only the topological rings are compared here; the Huber-pair upgrade on rings of integral elements
+is in {module -checked}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Base.Pair`.
 
 ## Main definitions
 
-* `TauCeti.Huber.CompletedTensor.completionLocBaseEquiv`: topological ring equivalence
-  `B ⊗̂_{A⟨T₀/s₀⟩} C ≃+* B ⊗̂_A C` for continuous extensions `α`, `β` of the `A`-algebra actions.
+* {forward}`TauCeti.Huber.CompletedTensor.completionLocBaseEquiv`: topological ring equivalence
+  $`B \mathbin{\hat{\otimes}}_{A\langle T_0/s_0\rangle} C \simeq_{+*} B \mathbin{\hat{\otimes}}_A C`
+  for continuous extensions $`\alpha`, $`\beta` of the $`A`-algebra actions.
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocBaseEquiv`:
-  `completionLocBaseEquiv` is a homeomorphism.
-* `TauCeti.Huber.CompletedTensor.completionLocBaseEquiv_inl`,
-  `completionLocBaseEquiv_inr`, `completionLocBaseEquiv_toCompletion_tmul`: compatibility with
-  coprojections and pure tensors.
+* {forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocBaseEquiv`:
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv)}`completionLocBaseEquiv`
+  is a homeomorphism.
+* {forward}`TauCeti.Huber.CompletedTensor.completionLocBaseEquiv_inl`,
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv_inr)}`completionLocBaseEquiv_inr`,
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocBaseEquiv_toCompletion_tmul)}`completionLocBaseEquiv_toCompletion_tmul`:
+  compatibility with coprojections and pure tensors.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §3, proof of Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §7.5 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §7.5 and §8.1.
 -/
 
 public section
@@ -106,9 +117,11 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   (P₀ : PairOfDefinition A) (T₀ : Set A) (s₀ : A) (S₀ : Type*) [CommRing S₀] [Algebra A S₀]
   [IsLocalization.Away s₀ S₀] (hden₀ : HasDenominatorPower P₀ T₀ s₀ S₀)
 
-/-- **Base-ring localisation invariance for completed tensor products.** When the adic structure
-maps `A → B` and `A → C` extend to continuous ring homomorphisms `α : A⟨T₀/s₀⟩ → B` and
-`β : A⟨T₀/s₀⟩ → C`, `B ⊗̂_{A⟨T₀/s₀⟩} C` is canonically isomorphic to `B ⊗̂_A C`. -/
+/-- *Base-ring localisation invariance for completed tensor products.* When the adic structure maps
+$`A \to B` and $`A \to C` extend to continuous ring homomorphisms
+$`\alpha : A\langle T_0/s_0\rangle \to B` and $`\beta : A\langle T_0/s_0\rangle \to C`,
+$`B \mathbin{\hat{\otimes}}_{A\langle T_0/s_0\rangle} C` is canonically isomorphic to
+$`B \mathbin{\hat{\otimes}}_A C`. -/
 noncomputable def completionLocBaseEquiv :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     CompletedTensor (Completion S₀) B C ≃+* CompletedTensor A B C :=
@@ -133,21 +146,21 @@ noncomputable def completionLocBaseEquiv :
       (hom_ext ((continuous_lift ..).comp (continuous_lift ..)) continuous_id
         (by ext b; simp [fwd, inv]) (by ext c; simp [fwd, inv]))
 
-/-- `completionLocBaseEquiv` is continuous. -/
+/-- {name}`completionLocBaseEquiv` is continuous. -/
 @[fun_prop] theorem continuous_completionLocBaseEquiv :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     Continuous (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ) :=
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ =>
     continuous_lift ..
 
-/-- The inverse of `completionLocBaseEquiv` is continuous. -/
+/-- The inverse of {name}`completionLocBaseEquiv` is continuous. -/
 @[fun_prop] theorem continuous_completionLocBaseEquiv_symm :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     Continuous (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ).symm :=
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ =>
     continuous_lift ..
 
-/-- `completionLocBaseEquiv` is a homeomorphism. -/
+/-- {name}`completionLocBaseEquiv` is a homeomorphism. -/
 theorem isHomeomorph_completionLocBaseEquiv :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     IsHomeomorph (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ) :=
@@ -156,7 +169,7 @@ theorem isHomeomorph_completionLocBaseEquiv :
       ⟨continuous_completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ,
         continuous_completionLocBaseEquiv_symm P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ⟩
 
-/-- `completionLocBaseEquiv` preserves the left coprojection. -/
+/-- {name}`completionLocBaseEquiv` preserves the left coprojection. -/
 @[simp] theorem completionLocBaseEquiv_inl :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ b : B, completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ
@@ -164,7 +177,7 @@ theorem isHomeomorph_completionLocBaseEquiv :
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => fun b ↦ by
     simp [completionLocBaseEquiv]
 
-/-- `completionLocBaseEquiv` preserves the right coprojection. -/
+/-- {name}`completionLocBaseEquiv` preserves the right coprojection. -/
 @[simp] theorem completionLocBaseEquiv_inr :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ c : C, completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ
@@ -172,7 +185,7 @@ theorem isHomeomorph_completionLocBaseEquiv :
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => fun c ↦ by
     simp [completionLocBaseEquiv]
 
-/-- The inverse of `completionLocBaseEquiv` preserves the left coprojection. -/
+/-- The inverse of {name}`completionLocBaseEquiv` preserves the left coprojection. -/
 @[simp] theorem completionLocBaseEquiv_symm_inl :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ b : B, (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ).symm
@@ -180,7 +193,7 @@ theorem isHomeomorph_completionLocBaseEquiv :
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => fun b ↦ by
     simp [completionLocBaseEquiv]
 
-/-- The inverse of `completionLocBaseEquiv` preserves the right coprojection. -/
+/-- The inverse of {name}`completionLocBaseEquiv` preserves the right coprojection. -/
 @[simp] theorem completionLocBaseEquiv_symm_inr :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ c : C, (completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ).symm
@@ -188,7 +201,8 @@ theorem isHomeomorph_completionLocBaseEquiv :
   funCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ => fun c ↦ by
     simp [completionLocBaseEquiv]
 
-/-- `completionLocBaseEquiv` sends pure tensors `b ⊗ₜ c` over `A⟨T₀/s₀⟩` to `b ⊗ₜ c` over `A`. -/
+/-- {name}`completionLocBaseEquiv` sends pure tensors $`b \otimes c` over $`A\langle T_0/s_0\rangle`
+to $`b \otimes c` over {lean}`A`. -/
 theorem completionLocBaseEquiv_toCompletion_tmul :
     withCompletionLocBase A B C P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ in
     ∀ (b : B) (c : C), completionLocBaseEquiv P₀ T₀ s₀ S₀ hden₀ α β hαc hβc hα hβ

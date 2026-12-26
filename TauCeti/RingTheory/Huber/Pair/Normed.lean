@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Huber.Pair
 public import TauCeti.RingTheory.Huber.Normed
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso true
+
 /-!
 # Rings of integral elements in normed fields
 
@@ -24,9 +26,10 @@ open Filter Topology
 
 namespace TauCeti.Huber
 
-/-- In a ring of integral elements `K⁺` of `K` that is a valuation ring, every element of `K` or
-its inverse lies in `K⁺`. An element `x` of `K` is the quotient of `cⁿ x` by `cⁿ`, both in `K⁺` for
-some `c` of norm less than one and `n` large, and one of these divides the other in `K⁺`. -/
+/-- In a ring of integral elements $`K^+` of {lean}`K` that is a valuation ring, every element of
+{lean}`K` or its inverse lies in $`K^+`. An element {lean}`x` of {lean}`K` is the quotient of
+$`c^n x` by $`c^n`, both in $`K^+` for some $`c` of norm less than one and $`n` large, and one of
+these divides the other in $`K^+`. -/
 theorem IsRingOfIntegralElements.mem_or_inv_mem {K : Type*} [NontriviallyNormedField K]
     [NonarchimedeanRing K] {Kplus : Subring K} (hK : IsRingOfIntegralElements Kplus)
     [ValuationRing Kplus] (x : K) : x ∈ Kplus ∨ x⁻¹ ∈ Kplus := by
@@ -51,9 +54,9 @@ theorem IsRingOfIntegralElements.mem_or_inv_mem {K : Type*} [NontriviallyNormedF
     rw [mul_left_cancel₀ (hc n) (congrArg Subtype.val hd)]
     exact d.property
 
-/-- For a valuation subring `O ≠ K` containing a ring of integral elements, an element of norm
-less than one has `O`-valuation less than one: were it a unit of `O`, the powers of its inverse
-would carry every element of `K` into `O`. -/
+/-- For a valuation subring $`O \ne K` containing a ring of integral elements, an element of norm
+less than one has {lean}`O`-valuation less than one: were it a unit of {lean}`O`, the powers of its
+inverse would carry every element of {lean}`K` into {lean}`O`. -/
 theorem IsRingOfIntegralElements.valuation_lt_one_of_norm_lt_one {K : Type*} [NormedField K]
     [NonarchimedeanRing K] {Kplus : Subring K} (hK : IsRingOfIntegralElements Kplus)
     {O : ValuationSubring K} (hle : Kplus ≤ O.toSubring) (hO : O ≠ ⊤) {a : K} (ha : ‖a‖ < 1) :

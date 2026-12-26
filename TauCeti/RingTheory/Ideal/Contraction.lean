@@ -11,10 +11,12 @@ import Mathlib.Data.Set.Card
 import Mathlib.Order.Preorder.Finite
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Prime ideals above an ideal in an increasing union
 
-If the finite sets of prime ideals above `p` stabilize in size along an increasing union
+If the finite sets of prime ideals above $`p` stabilize in size along an increasing union
 of integral algebras, contraction from the union to any stable stage is bijective.
 This gives a way to count primes in an infinite extension from its finite layers. If the
 counts are only known to be finite and uniformly bounded, some stage attains the largest count,
@@ -25,8 +27,8 @@ public section
 
 namespace Ideal
 
-/-- Contraction along an injective integral algebra homomorphism maps the primes above `p`
-onto the primes above `p`. -/
+/-- Contraction along an injective integral algebra homomorphism maps the primes above {lean}`p`
+onto the primes above {lean}`p`. -/
 theorem image_comap_primesOver {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] (p : Ideal R) (f : A →ₐ[R] B) (hf : Function.Injective f)
     (hint : (f : A →+* B).IsIntegral) :
@@ -41,9 +43,9 @@ theorem image_comap_primesOver {R A B : Type*} [CommRing R] [CommRing A] [CommRi
       rw [under_def, ← f.comp_algebraMap, ← comap_comap, hPQ, ← under_def, ← Q.over_def p]⟩
     exact ⟨P, ⟨hP, hPp⟩, hPQ⟩
 
-/-- In an integral algebra, let `S n` be an increasing sequence of subalgebras whose union is
-all of the algebra. If the prime sets over `p` at and after `n₀` are finite with the same size,
-contraction gives a bijection to the prime set over `p` at `n₀`. -/
+/-- In an integral algebra, let $`S(n)` be an increasing sequence of subalgebras whose union is all
+of the algebra. If the prime sets over {lean}`p` at and after {lean}`n₀` are finite with the same
+size, contraction gives a bijection to the prime set over {lean}`p` at {lean}`n₀`. -/
 theorem bijOn_under_primesOver_of_stable_ncard {R B : Type*} [CommRing R] [CommRing B]
     [Algebra R B] [Algebra.IsIntegral R B] (p : Ideal R) (S : ℕ → Subalgebra R B)
     (hmono : Monotone S) (hcover : ∀ x : B, ∃ n, x ∈ S n) (n₀ : ℕ)

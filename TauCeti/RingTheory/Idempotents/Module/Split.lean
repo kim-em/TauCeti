@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Idempotents.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent summands of modules over a split algebra
 
-The idempotents `(1, 0)` and `(0, 1)` split a module over `F × F` into two `F`-modules.
-`TauCeti.splitSummandEquiv` gives the corresponding coordinates, and
-`TauCeti.splitSummandHomEquiv` identifies linear maps over `F × F` with pairs of
-`F`-linear maps between the corresponding summands.
+The idempotents $`(1, 0)` and $`(0, 1)` split a module over $`F \times F` into two $`F`-modules.
+{forward}`TauCeti.splitSummandEquiv` gives the corresponding coordinates, and
+{forward}`TauCeti.splitSummandHomEquiv` identifies linear maps over $`F \times F` with pairs of
+$`F`-linear maps between the corresponding summands.
 -/
 
 public section
@@ -26,19 +29,19 @@ variable {F V : Type*} [CommRing F] [AddCommGroup V] [Module (F × F) V]
   [Module F V] [IsScalarTower F (F × F) V]
 
 variable (F V) in
-/-- The first idempotent summand of a module over the split algebra `F × F`. -/
+/-- The first idempotent summand of a module over the split algebra $`F \times F`. -/
 abbrev splitFst : Submodule F V := ((1, 0) : F × F) • ⊤
 
 variable (F V) in
-/-- The second idempotent summand of a module over the split algebra `F × F`. -/
+/-- The second idempotent summand of a module over the split algebra $`F \times F`. -/
 abbrev splitSnd : Submodule F V := ((0, 1) : F × F) • ⊤
 
-/-- The first idempotent summand consists of the vectors fixed by `(1, 0)`. -/
+/-- The first idempotent summand consists of the vectors fixed by $`(1, 0)`. -/
 theorem mem_splitFst_iff {v : V} : v ∈ splitFst F V ↔ ((1, 0) : F × F) • v = v :=
   IsIdempotentElem.mem_smul_top_iff_smul_eq_self (by
     ext <;> simp)
 
-/-- The second idempotent summand consists of the vectors fixed by `(0, 1)`. -/
+/-- The second idempotent summand consists of the vectors fixed by $`(0, 1)`. -/
 theorem mem_splitSnd_iff {v : V} : v ∈ splitSnd F V ↔ ((0, 1) : F × F) • v = v :=
   IsIdempotentElem.mem_smul_top_iff_smul_eq_self (by
     ext <;> simp)

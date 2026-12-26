@@ -8,48 +8,52 @@ module
 public import TauCeti.RingTheory.Huber.LocalizationTopology.CompleteSeparated.Basic
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Trivial
 public import TauCeti.RingTheory.Huber.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stably uniform Tate rings
 
-A Tate ring is *stably uniform* when each of its completed rational localizations is uniform.
-A rational localization is represented by a finite numerator set `T`, a denominator `s`, and
-the condition that the ideal spanned by `T` is open.  The coordinate ring is the separated
-completion `A⟨T/s⟩` of the corresponding topological localization.  This is Wedhorn's
-convention; a presentation in the convention where only `insert s T` must generate the unit ideal
-is covered by the numerator set `insert s T`, which has the same ring `A₀[T/s]` by
-`TauCeti.Huber.PairOfDefinition.locSubring_insert_eq_of_divBy_mem` (as `s/s = 1`).
+A Tate ring is _stably uniform_ when each of its completed rational localizations is uniform.
+A rational localization is represented by a finite numerator set $`T`, a denominator $`s`, and
+the condition that the ideal spanned by $`T` is open.  The coordinate ring is the separated
+completion $`A\langle T/s\rangle` of the corresponding topological localization.  This is Wedhorn's
+convention; a presentation in the convention where only $`\{s\} \cup T` must generate the unit ideal
+is covered by the numerator set $`\{s\} \cup T`, which has the same ring $`A_0[T/s]` by
+{name}`TauCeti.Huber.PairOfDefinition.locSubring_insert_eq_of_divBy_mem` (as $`s/s = 1`).
 
 The definition quantifies over pairs of definition because the current construction of
-`A⟨T/s⟩` uses one to present its topology.  The ring `A⟨T/s⟩` does not depend on that choice
-(`TauCeti.Huber.PairOfDefinition.completionLocObj_congr_pairOfDefinition`), so the rational
-localizations over a single pair of definition already decide stable uniformity.  The definition
-does not involve a ring of integral elements: stable uniformity is a property of the underlying
-Tate ring, not of the choice of plus ring.
+$`A\langle T/s\rangle` uses one to present its topology. The ring $`A\langle T/s\rangle` does not
+depend on that choice
+({name}`TauCeti.Huber.PairOfDefinition.completionLocObj_congr_pairOfDefinition`), so the rational
+localizations over a single pair of definition already decide stable uniformity. The definition does
+not involve a ring of integral elements: stable uniformity is a property of the underlying Tate
+ring, not of the choice of plus ring.
 
-The definition needs no completeness or separation hypothesis on `A`, since each `A⟨T/s⟩` is
-itself a separated completion.  When `A` is complete and Hausdorff, the trivial rational
-localization `A⟨{1}/1⟩` is canonically isomorphic to `A`.  Consequently, stable uniformity then
-implies uniformity of `A` itself; this is the first basic consequence needed by
-the Buzzard–Verberkmoes sheafiness criterion.
+The definition needs no completeness or separation hypothesis on $`A`, since each
+$`A\langle T/s\rangle` is itself a separated completion. When $`A` is complete and Hausdorff, the
+trivial rational localization $`A\langle \{1\}/1\rangle` is canonically isomorphic to $`A`.
+Consequently, stable uniformity then implies uniformity of $`A` itself; this is the first basic
+consequence needed by the Buzzard–Verberkmoes sheafiness criterion.
 
 ## Main definitions
 
-* `TauCeti.Huber.IsStablyUniform`: every completed rational localization of a Tate ring is
+* {forward}`TauCeti.Huber.IsStablyUniform`: every completed rational localization of a Tate ring is
   uniform.
 
 ## Main results
 
-* `TauCeti.Huber.isStablyUniform_iff`: the defining property, exposed as an equivalence.
-* `TauCeti.Huber.isStablyUniform_iff_forall_isUniform_completionLocObj`: it suffices to check the
-  rational localizations over one pair of definition.
-* `TauCeti.Huber.IsStablyUniform.isUniform`: a stably uniform complete Hausdorff Tate ring is
-  uniform.
+* {forward}`TauCeti.Huber.isStablyUniform_iff`: the defining property, exposed as an equivalence.
+* {forward}`TauCeti.Huber.isStablyUniform_iff_forall_isUniform_completionLocObj`: it suffices to
+  check the rational localizations over one pair of definition.
+* {forward}`TauCeti.Huber.IsStablyUniform.isUniform`: a stably uniform complete Hausdorff Tate ring
+  is uniform.
 
 ## References
 
-* D. Hansen, K. S. Kedlaya, *Sheafiness criteria for Huber rings*, Definitions 2.3 and 3.13.
-* K. Buzzard, A. Verberkmoes, *Stably uniform affinoids are sheafy*, J. reine angew. Math. 740
+* D. Hansen, K. S. Kedlaya, _Sheafiness criteria for Huber rings_, Definitions 2.3 and 3.13.
+* K. Buzzard, A. Verberkmoes, _Stably uniform affinoids are sheafy_, J. reine angew. Math. 740
   (2018), 25–39.
 -/
 
@@ -59,10 +63,10 @@ namespace TauCeti.Huber
 
 open Topology
 
-/-- A Tate ring is *stably uniform* when every completed rational localization `A⟨T/s⟩` is
-uniform.  The openness of the ideal spanned by `T` is exactly the admissibility
-condition for the rational localization; it supplies the denominator-power hypothesis needed to
-construct its topology. -/
+/-- A Tate ring is _stably uniform_ when every completed rational localization
+$`A\langle T/s\rangle` is uniform. The openness of the ideal spanned by $`T` is exactly the
+admissibility condition for the rational localization; it supplies the denominator-power hypothesis
+needed to construct its topology. -/
 class IsStablyUniform (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsTateRing A] : Prop where
   /-- Every admissible completed rational localization is uniform. -/
@@ -90,12 +94,12 @@ theorem isStablyUniform_iff : IsStablyUniform A ↔
     fun h ↦ ⟨fun P T s hT ↦ h P T s hT⟩⟩
 
 variable {A} in
-/-- **One pair of definition suffices**: for any fixed pair of definition `P`, a Tate ring is
-stably uniform exactly when its admissible completed rational localizations `A⟨T/s⟩` over `P`
-are uniform. Unlike `isStablyUniform_iff`, which ranges over all pairs of definition, the
-localizations here are the bundled objects `P.completionLocObj` of
-`CompleteSeparatedTopCommRingCat`, so uniformity can be moved along isomorphisms of these objects
-with `CategoryTheory.Iso.isUniform_iff`. -/
+/-- *One pair of definition suffices*: for any fixed pair of definition {lean}`P`, a Tate ring is
+stably uniform exactly when its admissible completed rational localizations $`A\langle T/s\rangle`
+over {lean}`P` are uniform. Unlike {name}`isStablyUniform_iff`, which ranges over all pairs of
+definition, the localizations here are the bundled objects {lean}`P.completionLocObj` of
+{name}`CompleteSeparatedTopCommRingCat`, so uniformity can be moved along isomorphisms of these
+objects with {name}`CategoryTheory.Iso.isUniform_iff`. -/
 theorem isStablyUniform_iff_forall_isUniform_completionLocObj (P : PairOfDefinition A) :
     IsStablyUniform A ↔ ∀ (T : Finset A) (s : A) (hT : IsOpen (Ideal.span (T : Set A) : Set A)),
       IsUniform (P.completionLocObj T s (Localization.Away s)
@@ -108,9 +112,9 @@ theorem isStablyUniform_iff_forall_isUniform_completionLocObj (P : PairOfDefinit
   rwa [P.completionLocObj_congr_pairOfDefinition P' _ _ _ _
     (P'.hasDenominatorPower_of_isOpen_span T s _ hT), P'.completionLocObj_obj] at hP
 
-/-- A stably uniform complete Hausdorff Tate ring is uniform.  This is stable uniformity applied to
-the trivial rational localization `A⟨{1}/1⟩`, transported back along its canonical topological
-ring isomorphism with `A`. -/
+/-- A stably uniform complete Hausdorff Tate ring is uniform. This is stable uniformity applied to
+the trivial rational localization $`A\langle \{1\}/1\rangle`, transported back along its canonical
+topological ring isomorphism with {lean}`A`. -/
 theorem IsStablyUniform.isUniform {A : Type*} [CommRing A] [UniformSpace A]
     [IsUniformAddGroup A] [IsTopologicalRing A] [CompleteSpace A] [T0Space A] [IsTateRing A]
     [IsStablyUniform A] : IsUniform A := by

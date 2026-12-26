@@ -10,124 +10,139 @@ public import TauCeti.RingTheory.KrullDimension.LocalRing
 public import TauCeti.RingTheory.KrullDimension.Regular
 public import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.OrderOfVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length of a quotient by two equations
 
-Fix a commutative ring `R` and two of its elements `f` and `g`. The quotient `R ⧸ (f, g)` by the
-ideal the two generate carries the length `Module.length R (R ⧸ (f, g))`, which is finite when
-`(f, g)` is primary to the maximal ideal of a noetherian local ring. That finite number is the
-local intersection multiplicity of the two curves `f = 0` and `g = 0` meeting at the closed point,
+Fix a commutative ring $`R` and two of its elements $`f` and $`g`. The quotient $`R / (f, g)` by the
+ideal the two generate carries the length $`\operatorname{length}_R(R / (f, g))`, which is finite
+when $`(f, g)` is primary to the maximal ideal of a noetherian local ring. That finite number is the
+local intersection multiplicity of the two curves $`f = 0` and $`g = 0` meeting at the closed point,
 and counting the intersection with multiplicity is a statement about a surface, given at the end of
-this introduction; the statements below are the local algebra that reading rests on, in an
-arbitrary commutative ring, with no hypothesis of regularity anywhere: the order of vanishing of
-`g` along `f = 0` is that length, the length is symmetric in the two equations, it vanishes
-exactly when the two equations generate the unit ideal, it is positive when both equations lie in
-the maximal ideal of a local ring, it is a natural number for an `𝔪`-primary pair, and it is
-additive over a product of equations. In a general ring `(f, g)` is only the ideal of the two
-equations, not a point: it is the unit ideal exactly when the two curves have no common point.
+this introduction; the statements below are the local algebra that reading rests on, in an arbitrary
+commutative ring, with no hypothesis of regularity anywhere: the order of vanishing of $`g` along
+$`f = 0` is that length, the length is symmetric in the two equations, it vanishes exactly when the
+two equations generate the unit ideal, it is positive when both equations lie in the maximal ideal
+of a local ring, it is a natural number for an $`\mathfrak{m}`-primary pair, and it is additive over
+a product of equations. In a general ring $`(f, g)` is only the ideal of the two equations, not a
+point: it is the unit ideal exactly when the two curves have no common point.
 
-Additivity needs a non-zero-divisor on the first curve, and primality of `(f)` is what supplies
-one: for a prime ideal `(f)`, that is, for an irreducible first curve, the quotient `R ⧸ (f)` is a
-domain. A reducible first equation is not covered by it. In `k[[x, y]]` the union of the two axes,
-cut out by the reducible equation `f = x * y`, is not a domain, so a second equation can have a
+Additivity needs a non-zero-divisor on the first curve, and primality of $`(f)` is what supplies
+one: for a prime ideal $`(f)`, that is, for an irreducible first curve, the quotient $`R / (f)` is a
+domain. A reducible first equation is not covered by it. In $`k[[x, y]]` the union of the two axes,
+cut out by the reducible equation $`f = x \cdot y`, is not a domain, so a second equation can have a
 zero divisor on it, and the curve itself is a ring of infinite length. What
-`TauCeti.exists_nat_length_quotient_span_pair` makes finite is the quotient by an `𝔪`-primary pair,
-which for the two axes together with the second equation `g = x + y` has length two.
-For a two-dimensional Cohen–Macaulay local ring, finite additivity over products of equations
-meeting a possibly reducible first curve properly is proved in
-`TauCeti.RingTheory.Intersection.Proper`.
+{forward}`TauCeti.exists_nat_length_quotient_span_pair` makes finite is the quotient by an
+$`\mathfrak{m}`-primary pair, which for the two axes together with the second equation $`g = x + y`
+has length two. For a two-dimensional Cohen–Macaulay local ring, finite additivity over products of
+equations meeting a possibly reducible first curve properly is proved in
+{module -checked}`TauCeti.RingTheory.Intersection.Proper`.
 
-The four statements for such a first equation in a two-dimensional noetherian local ring are
-below: they ask that `(R, 𝔪)` be of Krull dimension two, that `f` be a non-zero-divisor, and that
-`(f)` be prime. No hypothesis `f ∈ 𝔪` is placed on `f` in them, because in a local ring a prime
-`(f)` is a proper ideal and `f` is then a nonunit lying in `𝔪`. On a two-dimensional regular local
-surface an element of `𝔪 \ 𝔪²` is a parameter, and the curve it cuts out is regular, hence
-irreducible, hence a domain, so the theorem for an irreducible first curve applies to it; the
-domain instance for a parameter is
-`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`, and the additivity a parameter
-gives is in `TauCeti.RingTheory.RegularLocalRing.Intersection`. An irreducible curve on a surface
-need not be a parameter — an irreducible singular divisor may have
-its equation in `𝔪²` — and the statements here apply to it all the same.
+The four statements for such a first equation in a two-dimensional noetherian local ring are below:
+they ask that $`(R, \mathfrak{m})` be of Krull dimension two, that $`f` be a non-zero-divisor, and
+that $`(f)` be prime. No hypothesis $`f \in \mathfrak{m}` is placed on $`f` in them, because in a
+local ring a prime $`(f)` is a proper ideal and $`f` is then a nonunit lying in $`\mathfrak{m}`. On
+a two-dimensional regular local surface an element of $`\mathfrak{m} \setminus \mathfrak{m}^2` is a
+parameter, and the curve it cuts out is regular, hence irreducible, hence a domain, so the theorem
+for an irreducible first curve applies to it; the domain instance for a parameter is
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Basic")}`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
+and the additivity a parameter gives is in
+{module -checked}`TauCeti.RingTheory.RegularLocalRing.Intersection`. An irreducible curve on a
+surface need not be a parameter — an irreducible singular divisor may have its equation in
+$`\mathfrak{m}^2` — and the statements here apply to it all the same.
 
 The curve reading of the finite length is therefore a statement about a surface: on a
-two-dimensional noetherian local ring an `𝔪`-primary pair `(f, g)` is a proper intersection of the
-two curves `f = 0` and `g = 0` at the closed point, sharing no component there, and the natural
-number `TauCeti.exists_nat_length_quotient_span_pair` gives for it is their local intersection
-multiplicity.
+two-dimensional noetherian local ring an $`\mathfrak{m}`-primary pair $`(f, g)` is a proper
+intersection of the two curves $`f = 0` and $`g = 0` at the closed point, sharing no component
+there, and the natural number {forward}`TauCeti.exists_nat_length_quotient_span_pair` gives for it
+is their local intersection multiplicity.
 
 ## Main results
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `ord_eq_length_quotient_span_pair`: the order of vanishing of one equation along the other is
-  the length of the quotient by the two equations, in any commutative ring;
-* `length_quotient_span_pair_eq_zero_iff`: that length vanishes exactly when the two equations
-  generate the unit ideal, `Ideal.span {f, g} = ⊤`;
-* `length_quotient_span_pair_eq_zero_iff_isUnit`: the same vanishing read on the first curve, where
-  it says that the second equation is a unit there, that is, that the two zero loci have no common
-  point, and in a local ring with `f ∈ 𝔪` that the closed point does not lie on the curve `g = 0`;
-* `one_le_length_quotient_span_pair`: in a local ring, the length of the quotient by two equations
-  through the closed point is positive;
-* `exists_nat_length_quotient_span_pair`: in a noetherian local ring, two equations generating an
-  `𝔪`-primary ideal give a finite length, which is a natural number;
-* `length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors`: that length is additive over a
-  product of equations, which is additivity over a union of curves, whenever the image of the
-  second factor `h` on the first curve is a non-zero-divisor; `g` is unrestricted, and no
-  finiteness is assumed, so the three lengths may be infinite;
-* `length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors`: the n-ary form of that
-  additivity, `length R/(f, ∏ᵢ gᵢ^nᵢ) = ∑ᵢ nᵢ • length R/(f, gᵢ)` whenever each `gᵢ` is a
-  non-zero-divisor on the first curve, again with possibly infinite lengths;
-* `length_quotient_span_pair_mul_eq_add`: the same additivity for an irreducible first curve, that
-  is, a prime `(f)`, where it is enough that the second factor `h` lie outside `(f)`, so that its
-  image there is a nonzero element of the domain `R ⧸ (f)` and hence a non-zero-divisor; the three
-  lengths may be infinite here as well;
-* `length_quotient_span_pair_comm`: that length is symmetric in the two equations, which
-  transports the additivity above to the first equation;
-* `radical_span_pair_eq_maximalIdeal_of_prime`, `isFiniteLength_quotient_span_pair_of_prime` and
-  `exists_nat_length_quotient_span_pair_of_prime`: in a two-dimensional noetherian local ring, an
-  irreducible first equation, a non-zero-divisor `f` with `(f)` prime, which lies in `𝔪` for that
-  reason, and a second equation outside `(f)` give a finite length and a natural number for it, a
-  unit second equation giving the unit ideal and length zero, and give an ideal with radical `𝔪`,
-  a proper intersection, once that second equation also lies in `𝔪`, as the radical theorem
-  requires;
-* `length_quotient_span_pair_mul_eq_add_of_prime`: the same additivity over a product of equations
-  for such a first equation, with no condition at all on the two further equations, so that it is
-  an identity of lengths, of intersection numbers wherever both pairs are proper intersections.
+* {forward (full := TauCeti.ord_eq_length_quotient_span_pair)}`ord_eq_length_quotient_span_pair`:
+  the order of vanishing of one equation along the other is the length of the quotient by the two
+  equations, in any commutative ring;
+* {forward (full := TauCeti.length_quotient_span_pair_eq_zero_iff)}`length_quotient_span_pair_eq_zero_iff`:
+  that length vanishes exactly when the two equations generate the unit ideal,
+  $`\operatorname{span}\{f, g\} = \top`;
+* {forward (full := TauCeti.length_quotient_span_pair_eq_zero_iff_isUnit)}`length_quotient_span_pair_eq_zero_iff_isUnit`:
+  the same vanishing read on the first curve, where it says that the second equation is a unit
+  there, that is, that the two zero loci have no common point, and in a local ring with
+  $`f \in \mathfrak{m}` that the closed point does not lie on the curve $`g = 0`;
+* {forward (full := TauCeti.one_le_length_quotient_span_pair)}`one_le_length_quotient_span_pair`: in
+  a local ring, the length of the quotient by two equations through the closed point is positive;
+* {forward (full := TauCeti.exists_nat_length_quotient_span_pair)}`exists_nat_length_quotient_span_pair`:
+  in a noetherian local ring, two equations generating an $`\mathfrak{m}`-primary ideal give a
+  finite length, which is a natural number;
+* {forward (full := TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors)}`length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors`:
+  that length is additive over a product of equations, which is additivity over a union of curves,
+  whenever the image of the second factor $`h` on the first curve is a non-zero-divisor; $`g` is
+  unrestricted, and no finiteness is assumed, so the three lengths may be infinite;
+* {forward (full := TauCeti.length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors)}`length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors`:
+  the n-ary form of that additivity,
+  $`\operatorname{length}_R R/(f, \prod_i g_i^{n_i}) = \sum_i n_i \cdot \operatorname{length}_R R/(f, g_i)`
+  whenever each $`g_i` is a non-zero-divisor on the first curve, again with possibly infinite
+  lengths;
+* {forward (full := TauCeti.length_quotient_span_pair_mul_eq_add)}`length_quotient_span_pair_mul_eq_add`:
+  the same additivity for an irreducible first curve, that is, a prime $`(f)`, where it is enough
+  that the second factor $`h` lie outside $`(f)`, so that its image there is a nonzero element of
+  the domain $`R / (f)` and hence a non-zero-divisor; the three lengths may be infinite here as
+  well;
+* {forward (full := TauCeti.length_quotient_span_pair_comm)}`length_quotient_span_pair_comm`: that
+  length is symmetric in the two equations, which transports the additivity above to the first
+  equation;
+* {forward (full := TauCeti.radical_span_pair_eq_maximalIdeal_of_prime)}`radical_span_pair_eq_maximalIdeal_of_prime`,
+  {forward (full := TauCeti.isFiniteLength_quotient_span_pair_of_prime)}`isFiniteLength_quotient_span_pair_of_prime`
+  and
+  {forward (full := TauCeti.exists_nat_length_quotient_span_pair_of_prime)}`exists_nat_length_quotient_span_pair_of_prime`:
+  in a two-dimensional noetherian local ring, an irreducible first equation, a non-zero-divisor $`f`
+  with $`(f)` prime, which lies in $`\mathfrak{m}` for that reason, and a second equation outside
+  $`(f)` give a finite length and a natural number for it, a unit second equation giving the unit
+  ideal and length zero, and give an ideal with radical $`\mathfrak{m}`, a proper intersection, once
+  that second equation also lies in $`\mathfrak{m}`, as the radical theorem requires;
+* {forward (full := TauCeti.length_quotient_span_pair_mul_eq_add_of_prime)}`length_quotient_span_pair_mul_eq_add_of_prime`:
+  the same additivity over a product of equations for such a first equation, with no condition at
+  all on the two further equations, so that it is an identity of lengths, of intersection numbers
+  wherever both pairs are proper intersections.
 
-The regular surface statements, where a parameter cuts out a curve that is a one-dimensional
-regular local ring, live in `TauCeti.RingTheory.RegularLocalRing.Intersection`. The general
-length facts they rest on are in `TauCeti.RingTheory.Length`: the length of `A ⧸ 𝔪` for a local
-ring `A`, and the finite length of a quotient of a noetherian local ring by a maximal-primary
-ideal.
+The regular surface statements, where a parameter cuts out a curve that is a one-dimensional regular
+local ring, live in {module -checked}`TauCeti.RingTheory.RegularLocalRing.Intersection`. The general
+length facts they rest on are in {module}`TauCeti.RingTheory.Length`: the length of
+$`A / \mathfrak{m}` for a local ring $`A`, and the finite length of a quotient of a noetherian local
+ring by a maximal-primary ideal.
 
 ## Implementation notes
 
-The length of `R ⧸ (f, g)` is compared with the order of vanishing in `R ⧸ (f)` through the third
-isomorphism theorem for rings `DoubleQuot.quotQuotEquivQuotSupₐ`, which identifies
-`(R ⧸ (f)) ⧸ (g)` with `R ⧸ (f) ⊔ (g)`, and through Mathlib's `Module.length_eq_of_surjective`,
-which identifies the length of a module over a surjective quotient with its length over the
-original ring. The two vanishing criteria use `Module.length_eq_zero_iff` and
-`Submodule.Quotient.subsingleton_iff`, the general form of the fact that `R ⧸ I` is trivial
-exactly when `I = ⊤`. Additivity is `Ring.ord_mul`, the additivity of the order of vanishing over a
-product, read as a length; over a finite product of powers it is `Ring.ord_pow` together with
-`TauCeti.Ring.ord_prod`. The finiteness of an `𝔪`-primary pair of equations, and with it the
-natural number it becomes, is `Ideal.isFiniteLength_quotient_of_isMaximal_radical` in
-`TauCeti.RingTheory.Length`.
+The length of $`R / (f, g)` is compared with the order of vanishing in $`R / (f)` through the third
+isomorphism theorem for rings {name}`DoubleQuot.quotQuotEquivQuotSupₐ`, which identifies
+$`(R / (f)) / (g)` with $`R / (f) \sqcup (g)`, and through Mathlib's
+{name}`Module.length_eq_of_surjective`, which identifies the length of a module over a surjective
+quotient with its length over the original ring. The two vanishing criteria use
+{name}`Module.length_eq_zero_iff` and {name}`Submodule.Quotient.subsingleton_iff`, the general form
+of the fact that $`R / I` is trivial exactly when $`I = \top`. Additivity is {name}`Ring.ord_mul`,
+the additivity of the order of vanishing over a product, read as a length; over a finite product of
+powers it is {name}`Ring.ord_pow` together with {name}`TauCeti.Ring.ord_prod`. The finiteness of an
+$`\mathfrak{m}`-primary pair of equations, and with it the natural number it becomes, is
+{name}`Ideal.isFiniteLength_quotient_of_isMaximal_radical` in {module}`TauCeti.RingTheory.Length`.
 
 The four statements for an irreducible first equation use the dimension drop of
-`TauCeti.ringKrullDim_quotient_span_singleton_eq_one` in
-`TauCeti.RingTheory.KrullDimension.Regular`: a non-zero-divisor `f` of a two-dimensional
-noetherian local ring, lying in `𝔪` as a prime `(f)` is a proper ideal, leaves a curve, a ring of
-Krull dimension one, and a nonzero element of the maximal ideal of a one-dimensional local domain
-has that maximal ideal in the radical of the ideal it generates. The two ideals are finally
-compared through the quotient by `(f)`, both containing the kernel of that quotient map, by
-`Ideal.map_eq_iff_sup_ker_eq_of_surjective`, which compares the two suprema with the kernel, each
-of which is then the ideal itself.
+{name}`TauCeti.ringKrullDim_quotient_span_singleton_eq_one` in
+{module}`TauCeti.RingTheory.KrullDimension.Regular`: a non-zero-divisor $`f` of a two-dimensional
+noetherian local ring, lying in $`\mathfrak{m}` as a prime $`(f)` is a proper ideal, leaves a curve,
+a ring of Krull dimension one, and a nonzero element of the maximal ideal of a one-dimensional local
+domain has that maximal ideal in the radical of the ideal it generates. The two ideals are finally
+compared through the quotient by $`(f)`, both containing the kernel of that quotient map, by
+{name}`Ideal.map_eq_iff_sup_ker_eq_of_surjective`, which compares the two suprema with the kernel,
+each of which is then the ideal itself.
 
 ## References
 
-* J.-P. Serre, *Local Algebra*, Chapter V, §3: the order of vanishing as a length, and the
+* J.-P. Serre, _Local Algebra_, Chapter V, §3: the order of vanishing as a length, and the
   additivity of that order over a product of equations.
 -/
 
@@ -144,23 +159,25 @@ section Quotient
 
 variable {R : Type u} [CommRing R]
 
-/-- **The order of vanishing of an equation along another is a length.**
+/-- *The order of vanishing of an equation along another is a length.*
 
-For elements `f` and `g` of a commutative ring, the order of vanishing of `g` in the quotient by
-`(f)` is the length of that quotient by the image of `g`, which the third isomorphism theorem
-identifies with the length of `R ⧸ (f, g)`. This is an algebraic identity in an arbitrary
-commutative ring, where no hypothesis is placed on `f` or on `g` and the length may be infinite. It
-is the local intersection multiplicity of the two equations where the two curves meet at the closed
-point: in a two-dimensional regular local ring with `f` a parameter, that is
-`f ∈ maximalIdeal R \ maximalIdeal R ^ 2`, whose principal ideal is prime by
-`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`, and with a second equation `g` in
-`𝔪` outside `(f)`, so that `(f, g)` has radical `𝔪` and the two curves meet properly there, the
-length is finite by `TauCeti.isFiniteLength_quotient_span_pair_of_prime` and is the order of
-vanishing of `g` on the discrete valuation ring `R ⧸ (f)`, and it is positive, that is, the
-multiplicity of two curves meeting at the closed point, by
-`TauCeti.one_le_length_quotient_span_pair`. Finiteness asks only that `g` lie outside `(f)`, a unit
-`g` giving the unit ideal and length zero, and the length vanishes exactly when the two equations
-generate the unit ideal, by `TauCeti.length_quotient_span_pair_eq_zero_iff`. -/
+For elements {lean}`f` and {lean}`g` of a commutative ring, the order of vanishing of {lean}`g` in
+the quotient by $`(f)` is the length of that quotient by the image of {lean}`g`, which the third
+isomorphism theorem identifies with the length of $`R / (f, g)`. This is an algebraic identity in an
+arbitrary commutative ring, where no hypothesis is placed on {lean}`f` or on {lean}`g` and the
+length may be infinite. It is the local intersection multiplicity of the two equations where the two
+curves meet at the closed point: in a two-dimensional regular local ring with {lean}`f` a parameter,
+that is $`f \in \operatorname{maximalIdeal}(R) \setminus \operatorname{maximalIdeal}(R)^2`, whose
+principal ideal is prime by
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Basic")}`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
+and with a second equation {lean}`g` in $`\mathfrak{m}` outside $`(f)`, so that $`(f, g)` has
+radical $`\mathfrak{m}` and the two curves meet properly there, the length is finite by
+{forward}`TauCeti.isFiniteLength_quotient_span_pair_of_prime` and is the order of vanishing of
+{lean}`g` on the discrete valuation ring $`R / (f)`, and it is positive, that is, the multiplicity
+of two curves meeting at the closed point, by {forward}`TauCeti.one_le_length_quotient_span_pair`.
+Finiteness asks only that {lean}`g` lie outside $`(f)`, a unit {lean}`g` giving the unit ideal and
+length zero, and the length vanishes exactly when the two equations generate the unit ideal, by
+{forward}`TauCeti.length_quotient_span_pair_eq_zero_iff`. -/
 theorem ord_eq_length_quotient_span_pair (f g : R) :
     Ring.ord (R ⧸ Ideal.span {f}) (Ideal.Quotient.mk (Ideal.span {f}) g)
       = Module.length R (R ⧸ Ideal.span {f, g}) := by
@@ -170,46 +187,48 @@ theorem ord_eq_length_quotient_span_pair (f g : R) :
     Ideal.map_span, Set.image_singleton,
     Module.length_eq_of_surjective (R := R ⧸ Ideal.span {f}) Ideal.Quotient.mk_surjective]
 
-/-- **The length of the quotient by two equations is symmetric in them.** The two equations
-generate the same ideal in either order, so the length of the quotient by them does not depend on
-the order, in an arbitrary commutative ring, where that length may be infinite. Together with
-`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors` this transports additivity
-over a product of equations from the second equation to the first. Where the pair `(f, g)` is a
-proper intersection, that is, where its radical is the maximal ideal of a noetherian local ring,
-that length is the local intersection multiplicity of the two curves there, and the additivity
-transported here is one of intersection numbers. -/
+/-- *The length of the quotient by two equations is symmetric in them.* The two equations generate
+the same ideal in either order, so the length of the quotient by them does not depend on the order,
+in an arbitrary commutative ring, where that length may be infinite. Together with
+{forward}`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors` this transports
+additivity over a product of equations from the second equation to the first. Where the pair
+$`(f, g)` is a proper intersection, that is, where its radical is the maximal ideal of a noetherian
+local ring, that length is the local intersection multiplicity of the two curves there, and the
+additivity transported here is one of intersection numbers. -/
 theorem length_quotient_span_pair_comm (f g : R) :
     Module.length R (R ⧸ Ideal.span {f, g}) = Module.length R (R ⧸ Ideal.span {g, f}) := by
   rw [Ideal.span_pair_comm]
 
-/-- **The length of the quotient by two equations vanishes exactly when they generate the unit
-ideal.** In an arbitrary commutative ring, the module `R ⧸ (f, g)` is of length zero exactly when
-it is trivial, that is, exactly when `Ideal.span {f, g} = ⊤`; no hypothesis is placed on `f` or on
-`g`. The two curves then have no common point, and there is nothing to intersect. -/
+/-- *The length of the quotient by two equations vanishes exactly when they generate the unit
+ideal.* In an arbitrary commutative ring, the module $`R / (f, g)` is of length zero exactly when it
+is trivial, that is, exactly when {lean}`Ideal.span {f, g} = ⊤`; no hypothesis is placed on
+{lean}`f` or on {lean}`g`. The two curves then have no common point, and there is nothing to
+intersect. -/
 @[simp]
 theorem length_quotient_span_pair_eq_zero_iff (f g : R) :
     Module.length R (R ⧸ Ideal.span {f, g}) = 0 ↔ Ideal.span {f, g} = ⊤ := by
   rw [Module.length_eq_zero_iff, Submodule.Quotient.subsingleton_iff]
 
-/-- **The length of the quotient by two equations vanishes exactly when the second equation is a
-unit along the first.** In an arbitrary commutative ring, the length of `R ⧸ (f, g)` vanishes
-exactly when the image of `g` in `R ⧸ (f)` is a unit, which by
-`TauCeti.length_quotient_span_pair_eq_zero_iff` is the same as the two equations generating the
-unit ideal; no hypothesis is placed on `f` or on `g`. In a local ring `(R, 𝔪)` with `f ∈ 𝔪`, the
-image of `g` is a unit in `R ⧸ (f)` exactly when `g ∉ 𝔪`, that is, exactly when the closed point
-does not lie on the curve `g = 0`. -/
+/-- *The length of the quotient by two equations vanishes exactly when the second equation is a unit
+along the first.* In an arbitrary commutative ring, the length of $`R / (f, g)` vanishes exactly
+when the image of {lean}`g` in $`R / (f)` is a unit, which by
+{name}`TauCeti.length_quotient_span_pair_eq_zero_iff` is the same as the two equations generating
+the unit ideal; no hypothesis is placed on {lean}`f` or on {lean}`g`. In a local ring
+$`(R, \mathfrak{m})` with $`f \in \mathfrak{m}`, the image of {lean}`g` is a unit in $`R / (f)`
+exactly when $`g \notin \mathfrak{m}`, that is, exactly when the closed point does not lie on the
+curve $`g = 0`. -/
 theorem length_quotient_span_pair_eq_zero_iff_isUnit (f g : R) :
     Module.length R (R ⧸ Ideal.span {f, g}) = 0
       ↔ IsUnit (Ideal.Quotient.mk (Ideal.span {f}) g) := by
   rw [← ord_eq_length_quotient_span_pair f g, Ring.ord, Module.length_eq_zero_iff,
     Submodule.Quotient.subsingleton_iff, Ideal.span_singleton_eq_top]
 
-/-- **The length of the quotient by an equation and a product of two further equations is the
-sum of the two lengths.** If the image of `h` in `R ⧸ (f)` is a non-zero-divisor, then the length of
-`R ⧸ (f, g * h)` is the sum of the lengths of `R ⧸ (f, g)` and `R ⧸ (f, h)`: by
-`TauCeti.ord_eq_length_quotient_span_pair` this is the additivity `Ring.ord_mul` of the order of
-vanishing on the curve `f = 0`. No hypothesis on `R` beyond commutativity is placed, and no
-finiteness on the three lengths, so this is additivity of lengths, of which the three may be
+/-- *The length of the quotient by an equation and a product of two further equations is the sum of
+the two lengths.* If the image of {lean}`h` in $`R / (f)` is a non-zero-divisor, then the length of
+$`R / (f, g \cdot h)` is the sum of the lengths of $`R / (f, g)` and $`R / (f, h)`: by
+{name}`TauCeti.ord_eq_length_quotient_span_pair` this is the additivity {name}`Ring.ord_mul` of the
+order of vanishing on the curve $`f = 0`. No hypothesis on {lean}`R` beyond commutativity is placed,
+and no finiteness on the three lengths, so this is additivity of lengths, of which the three may be
 infinite, and not of intersection numbers. -/
 theorem length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors {f g h : R}
     (hh : Ideal.Quotient.mk (Ideal.span {f}) h ∈ nonZeroDivisors (R ⧸ Ideal.span {f})) :
@@ -218,31 +237,32 @@ theorem length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors {f g h : R}
   rw [← ord_eq_length_quotient_span_pair f (g * h), map_mul, Ring.ord_mul (R ⧸ Ideal.span {f}) hh,
     ← ord_eq_length_quotient_span_pair f g, ← ord_eq_length_quotient_span_pair f h]
 
-/-- **On an irreducible first curve the length is additive over a product of equations.**
+/-- *On an irreducible first curve the length is additive over a product of equations.*
 
-Let `(f)` be prime in a commutative ring `R`, that is, the curve `f = 0` is irreducible, and
-let `g` and `h` be two further equations with `h ∉ (f)`, so that the curve `h = 0` does not
-contain the curve `f = 0`. Then the length of `R ⧸ (f, g * h)` is the sum of the lengths of
-`R ⧸ (f, g)` and `R ⧸ (f, h)`: the quotient `R ⧸ (f)` is a domain, by
-`Ideal.Quotient.isDomain_iff_prime`, so the image of `h` in it is a non-zero-divisor, and
-`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors` applies. The lengths may be
-infinite, and this is the additivity of the order of vanishing of a product on a domain, read as a
-length by `TauCeti.ord_eq_length_quotient_span_pair`; that all three lengths are natural numbers is
-the separate matter of `TauCeti.exists_nat_length_quotient_span_pair`, applied to the ideals
-`Ideal.span {f, g * h}`, `Ideal.span {f, g}` and `Ideal.span {f, h}`.
+Let $`(f)` be prime in a commutative ring {lean}`R`, that is, the curve $`f = 0` is irreducible, and
+let {lean}`g` and {lean}`h` be two further equations with $`h \notin (f)`, so that the curve
+$`h = 0` does not contain the curve $`f = 0`. Then the length of $`R / (f, g \cdot h)` is the sum of
+the lengths of $`R / (f, g)` and $`R / (f, h)`: the quotient $`R / (f)` is a domain, by
+{name}`Ideal.Quotient.isDomain_iff_prime`, so the image of {lean}`h` in it is a non-zero-divisor,
+and {name}`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors` applies. The lengths
+may be infinite, and this is the additivity of the order of vanishing of a product on a domain, read
+as a length by {name}`TauCeti.ord_eq_length_quotient_span_pair`; that all three lengths are natural
+numbers is the separate matter of {forward}`TauCeti.exists_nat_length_quotient_span_pair`, applied
+to the ideals {lean}`Ideal.span {f, g * h}`, {lean}`Ideal.span {f, g}` and
+{lean}`Ideal.span {f, h}`.
 
-Primality of `(f)` is the one hypothesis not placed on a regular surface in
-`TauCeti.length_quotient_span_pair_mul_eq_add_of_notMem_sq`, where the quotient by a parameter is a
-regular local ring, hence a domain, and `(f)` is therefore prime; and it is not a restriction to
-smooth first curves: a reducible
-first equation, `f = x * y` for a node or a tangent pair of lines, is precisely the case left out
-here. The curve itself, `k[[x, y]] ⧸ (x * y)`, is a one-dimensional ring of infinite length, and
-what is finite is the proper-intersection quotient by `x * y` and a second equation through the
-closed point, by `TauCeti.exists_nat_length_quotient_span_pair`. The hypothesis of this theorem
-is not met there, `k[[x, y]] ⧸ (x * y)` being not a domain, so additivity over the components of
+Primality of $`(f)` is the one hypothesis not placed on a regular surface in
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Intersection")}`TauCeti.length_quotient_span_pair_mul_eq_add_of_notMem_sq`,
+where the quotient by a parameter is a regular local ring, hence a domain, and $`(f)` is therefore
+prime; and it is not a restriction to smooth first curves: a reducible first equation,
+$`f = x \cdot y` for a node or a tangent pair of lines, is precisely the case left out here. The
+curve itself, $`k[[x, y]] / (x \cdot y)`, is a one-dimensional ring of infinite length, and what is
+finite is the proper-intersection quotient by $`x \cdot y` and a second equation through the closed
+point, by {forward}`TauCeti.exists_nat_length_quotient_span_pair`. The hypothesis of this theorem is
+not met there, $`k[[x, y]] / (x \cdot y)` being not a domain, so additivity over the components of
 such a curve is not reached by this domain argument. The Cohen–Macaulay argument in
-`TauCeti.RingTheory.Intersection.Proper` proves additivity for proper intersections without
-requiring either equation to be prime. -/
+{module -checked}`TauCeti.RingTheory.Intersection.Proper` proves additivity for proper intersections
+without requiring either equation to be prime. -/
 theorem length_quotient_span_pair_mul_eq_add {f g h : R} (_ : (Ideal.span {f}).IsPrime)
     (hh : h ∉ Ideal.span {f}) :
     Module.length R (R ⧸ Ideal.span {f, g * h})
@@ -250,11 +270,13 @@ theorem length_quotient_span_pair_mul_eq_add {f g h : R} (_ : (Ideal.span {f}).I
   length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero fun hzero => hh ((Submodule.Quotient.mk_eq_zero _).mp hzero))
 
-/-- **The length of the quotient by an equation and a finite product of powers is the weighted
-sum of the lengths.** If the image of each `gᵢ` in `R ⧸ (f)` is a non-zero-divisor, then
-`length R/(f, ∏ᵢ gᵢ^nᵢ) = ∑ᵢ nᵢ • length R/(f, gᵢ)`. This is the n-ary form of
-`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors`: no hypothesis on `R`
-beyond commutativity is placed and no finiteness is assumed, so the lengths may be infinite. -/
+/-- *The length of the quotient by an equation and a finite product of powers is the weighted sum of
+the lengths.* If the image of each $`g_i` in $`R / (f)` is a non-zero-divisor, then
+$`\operatorname{length}_R R/(f, \prod_i g_i^{n_i}) = \sum_i n_i \cdot \operatorname{length}_R R/(f, g_i)`.
+This is the n-ary form of
+{name}`TauCeti.length_quotient_span_pair_mul_eq_add_of_mem_nonZeroDivisors`: no hypothesis on
+{lean}`R` beyond commutativity is placed and no finiteness is assumed, so the lengths may be
+infinite. -/
 theorem length_quotient_span_pair_prod_pow_eq_sum_of_mem_nonZeroDivisors
     {ι : Type*} (s : Finset ι) (f : R) (g : ι → R) (n : ι → ℕ)
     (hg : ∀ i ∈ s, Ideal.Quotient.mk (span {f}) (g i) ∈ nonZeroDivisors (R ⧸ span {f})) :
@@ -272,14 +294,14 @@ section LocalRing
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- **The length of the quotient of a local ring by two equations through the closed point is
-positive.** If `f` and `g` lie in the maximal ideal of a local ring `(R, 𝔪)`, then
-`Module.length R (R ⧸ (f, g)) ≥ 1`: the two equations then generate an ideal properly contained
-in `𝔪`, and the quotient by such an ideal is not the zero ring, so by
-`TauCeti.length_quotient_span_pair_eq_zero_iff` the length does not vanish. For `f` a
-parameter of a two-dimensional regular local ring, this is the positivity of the local
-intersection multiplicity of two curves through the closed point, whose finiteness for a proper
-intersection is `TauCeti.isFiniteLength_quotient_span_pair_of_prime`. -/
+/-- *The length of the quotient of a local ring by two equations through the closed point is
+positive.* If {lean}`f` and {lean}`g` lie in the maximal ideal of a local ring $`(R, \mathfrak{m})`,
+then {lean}`Module.length R (R ⧸ Ideal.span {f, g}) ≥ 1`: the two equations then generate an ideal
+properly contained in $`\mathfrak{m}`, and the quotient by such an ideal is not the zero ring, so by
+{name}`TauCeti.length_quotient_span_pair_eq_zero_iff` the length does not vanish. For {lean}`f` a
+parameter of a two-dimensional regular local ring, this is the positivity of the local intersection
+multiplicity of two curves through the closed point, whose finiteness for a proper intersection is
+{forward}`TauCeti.isFiniteLength_quotient_span_pair_of_prime`. -/
 theorem one_le_length_quotient_span_pair {f g : R} (hf : f ∈ maximalIdeal R)
     (hgm : g ∈ maximalIdeal R) : 1 ≤ Module.length R (R ⧸ Ideal.span {f, g}) := by
   -- both equations lie in the maximal ideal, so the ideal they generate lies in it as well
@@ -307,29 +329,30 @@ section NoetherianLocalRing
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 
-/-- **In a noetherian local ring, two equations generating an `𝔪`-primary ideal have a finite
-length, which is a natural number.** Let `(R, 𝔪)` be a noetherian local ring, and let `f` and `g`
-be two equations generating an ideal with radical `𝔪`. Then the length
-`Module.length R (R ⧸ (f, g))` is finite, by
-`Ideal.isFiniteLength_quotient_of_isMaximal_radical`, hence a natural number. No dimension
-hypothesis is placed on `R`: what the condition says is that the closed point is the only common
-point of the two equations there, and in a two-dimensional local ring it is what says that the two
-curves they define meet properly at the closed point and share no component there. The finite
-length is then the local intersection multiplicity of the two curves, and the natural number of
-the theorem is that intersection multiplicity. Nothing beyond it is claimed: the intersection
-numbers and the component multiplicities of a special fibre of a model are a separate application
-of these results.
+/-- *In a noetherian local ring, two equations generating an $`\mathfrak{m}`-primary ideal have a
+finite length, which is a natural number.* Let $`(R, \mathfrak{m})` be a noetherian local ring, and
+let {lean}`f` and {lean}`g` be two equations generating an ideal with radical $`\mathfrak{m}`. Then
+the length $`\operatorname{length}_R(R / (f, g))` is finite, by
+{name}`Ideal.isFiniteLength_quotient_of_isMaximal_radical`, hence a natural number. No dimension
+hypothesis is placed on {lean}`R`: what the condition says is that the closed point is the only
+common point of the two equations there, and in a two-dimensional local ring it is what says that
+the two curves they define meet properly at the closed point and share no component there. The
+finite length is then the local intersection multiplicity of the two curves, and the natural number
+of the theorem is that intersection multiplicity. Nothing beyond it is claimed: the intersection
+numbers and the component multiplicities of a special fibre of a model are a separate application of
+these results.
 
-No regularity is assumed of `R`, and no hypothesis of the form `f ∉ 𝔪²` is placed on `f`: a
-reducible first equation is admitted, and this is what a reducible or singular curve needs. In
-`k[[x, y]]`, for instance, the union of the two axes, cut out by `f = x * y`, lies in `𝔪²` and meets
-the curve `g = x + y` properly, with local intersection multiplicity two.
+No regularity is assumed of {lean}`R`, and no hypothesis of the form $`f \notin \mathfrak{m}^2` is
+placed on {lean}`f`: a reducible first equation is admitted, and this is what a reducible or
+singular curve needs. In $`k[[x, y]]`, for instance, the union of the two axes, cut out by
+$`f = x \cdot y`, lies in $`\mathfrak{m}^2` and meets the curve $`g = x + y` properly, with local
+intersection multiplicity two.
 
-On a two-dimensional regular local ring this condition is available for a parameter, whose
-principal ideal is prime by
-`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`, by
-`TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, and the finiteness specialization of it is
-then `TauCeti.isFiniteLength_quotient_span_pair_of_prime`. -/
+On a two-dimensional regular local ring this condition is available for a parameter, whose principal
+ideal is prime by
+{name (scope := "TauCeti.RingTheory.RegularLocalRing.Basic")}`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
+by {forward}`TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, and the finiteness specialization
+of it is then {forward}`TauCeti.isFiniteLength_quotient_span_pair_of_prime`. -/
 theorem exists_nat_length_quotient_span_pair {f g : R}
     (hprim : (Ideal.span {f, g}).radical = maximalIdeal R) :
     ∃ n : ℕ, Module.length R (R ⧸ Ideal.span {f, g}) = n := by
@@ -344,28 +367,28 @@ section PrimeCurve
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 
-/-- **An irreducible first equation and a proper intersection generate an ideal with radical the
-maximal ideal.**
+/-- *An irreducible first equation and a proper intersection generate an ideal with radical the
+maximal ideal.*
 
-Let `(R, 𝔪)` be a two-dimensional noetherian local ring, let `f` be a non-zero-divisor whose
-principal ideal is prime, that is, `f` cuts out an irreducible curve through the closed point, and
-let `g ∈ 𝔪` with `g ∉ (f)`, so that the closed point lies on the curve `g = 0` and that curve does
-not contain the curve `f = 0`. Then the radical of `(f, g)` is `𝔪`, which is the
-proper-intersection condition of `TauCeti.exists_nat_length_quotient_span_pair`. No regularity is
-assumed of `R`, and `f` need not be a parameter: a prime Cartier curve on a singular surface is
-covered as well.
+Let $`(R, \mathfrak{m})` be a two-dimensional noetherian local ring, let {lean}`f` be a
+non-zero-divisor whose principal ideal is prime, that is, {lean}`f` cuts out an irreducible curve
+through the closed point, and let $`g \in \mathfrak{m}` with $`g \notin (f)`, so that the closed
+point lies on the curve $`g = 0` and that curve does not contain the curve $`f = 0`. Then the
+radical of $`(f, g)` is $`\mathfrak{m}`, which is the proper-intersection condition of
+{name}`TauCeti.exists_nat_length_quotient_span_pair`. No regularity is assumed of {lean}`R`, and
+{lean}`f` need not be a parameter: a prime Cartier curve on a singular surface is covered as well.
 
-No hypothesis `f ∈ 𝔪` is placed on `f`: a prime `(f)` is a proper ideal of the local ring `R` by
-`Ideal.IsPrime.ne_top`, and `IsLocalRing.le_maximalIdeal` puts it in the maximal ideal, so that `f`
-is a nonunit lying in `𝔪`.
+No hypothesis $`f \in \mathfrak{m}` is placed on {lean}`f`: a prime $`(f)` is a proper ideal of the
+local ring {lean}`R` by {name}`Ideal.IsPrime.ne_top`, and {name}`IsLocalRing.le_maximalIdeal` puts
+it in the maximal ideal, so that {lean}`f` is a nonunit lying in $`\mathfrak{m}`.
 
-The curve `R ⧸ (f)` is a local domain: it is a quotient by an ideal of the maximal ideal of the
-local ring `R`, and `(f)` is prime. Its dimension is that of a curve, `f` being a non-zero-divisor,
-by `TauCeti.ringKrullDim_quotient_span_singleton_eq_one`, and the image of `g` in it is nonzero,
-because `g ∉ (f)`, so `g` generates an ideal with radical the maximal ideal of that curve. An
-ideal of `R` that contains the kernel `(f)` of the quotient map is determined by its image there,
-and the images in question are the maximal ideal of the curve and the image of `𝔪`, so the radical
-of `(f, g)` is `𝔪`. -/
+The curve $`R / (f)` is a local domain: it is a quotient by an ideal of the maximal ideal of the
+local ring {lean}`R`, and $`(f)` is prime. Its dimension is that of a curve, {lean}`f` being a
+non-zero-divisor, by {name}`TauCeti.ringKrullDim_quotient_span_singleton_eq_one`, and the image of
+{lean}`g` in it is nonzero, because $`g \notin (f)`, so {lean}`g` generates an ideal with radical
+the maximal ideal of that curve. An ideal of {lean}`R` that contains the kernel $`(f)` of the
+quotient map is determined by its image there, and the images in question are the maximal ideal of
+the curve and the image of $`\mathfrak{m}`, so the radical of $`(f, g)` is $`\mathfrak{m}`. -/
 theorem radical_span_pair_eq_maximalIdeal_of_prime (hd : ringKrullDim R = 2) {f g : R}
     (hfnd : f ∈ nonZeroDivisors R) (hfprime : (Ideal.span {f}).IsPrime) (hgm : g ∈ maximalIdeal R)
     (hg : g ∉ Ideal.span {f}) : (Ideal.span {f, g}).radical = maximalIdeal R := by
@@ -434,13 +457,14 @@ theorem radical_span_pair_eq_maximalIdeal_of_prime (hd : ringKrullDim R = 2) {f 
   exact (Ideal.map_eq_iff_sup_ker_eq_of_surjective (Ideal.Quotient.mk (Ideal.span {f}))
     Ideal.Quotient.mk_surjective).mp hrad
 
-/-- **In a two-dimensional noetherian local ring, a second equation outside an irreducible
-first equation has finite length.** This is the finiteness of
-`TauCeti.exists_nat_length_quotient_span_pair` when the first equation is an irreducible one, that
-is, a non-zero-divisor `f` with `(f)` prime, which lies in `𝔪` for that reason. The length is finite
-whether or not the second curve contains the closed point, a unit `g` giving the unit ideal and
-length zero. When `g` lies in `𝔪` as well, the two curves meet properly at the closed point, by
-`TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, and that finite length is their local
+/-- *In a two-dimensional noetherian local ring, a second equation outside an irreducible first
+equation has finite length.* This is the finiteness of
+{name}`TauCeti.exists_nat_length_quotient_span_pair` when the first equation is an irreducible one,
+that is, a non-zero-divisor {lean}`f` with $`(f)` prime, which lies in $`\mathfrak{m}` for that
+reason. The length is finite whether or not the second curve contains the closed point, a unit
+{lean}`g` giving the unit ideal and length zero. When {lean}`g` lies in $`\mathfrak{m}` as well, the
+two curves meet properly at the closed point, by
+{name}`TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, and that finite length is their local
 intersection multiplicity there. -/
 theorem isFiniteLength_quotient_span_pair_of_prime (hd : ringKrullDim R = 2) {f g : R}
     (hfnd : f ∈ nonZeroDivisors R) (hfprime : (Ideal.span {f}).IsPrime) (hg : g ∉ Ideal.span {f}) :
@@ -460,12 +484,13 @@ theorem isFiniteLength_quotient_span_pair_of_prime (hd : ringKrullDim R = 2) {f 
     let _ : Subsingleton (R ⧸ (⊤ : Ideal R)) := Submodule.Quotient.subsingleton_iff.mpr rfl
     exact IsFiniteLength.of_subsingleton
 
-/-- **In a two-dimensional noetherian local ring, the length by an irreducible first equation
-and a second equation outside it is a natural number.** This is
-`TauCeti.exists_nat_length_quotient_span_pair` when the first equation is irreducible, that is, a
-non-zero-divisor `f` with `(f)` prime, which lies in `𝔪` for that reason. A second equation `g` in
-`𝔪` gives a proper intersection at the closed point, and that natural number is the local
-intersection multiplicity of the two curves there; a unit `g` gives the natural number zero. -/
+/-- *In a two-dimensional noetherian local ring, the length by an irreducible first equation and a
+second equation outside it is a natural number.* This is
+{name}`TauCeti.exists_nat_length_quotient_span_pair` when the first equation is irreducible, that
+is, a non-zero-divisor {lean}`f` with $`(f)` prime, which lies in $`\mathfrak{m}` for that reason. A
+second equation {lean}`g` in $`\mathfrak{m}` gives a proper intersection at the closed point, and
+that natural number is the local intersection multiplicity of the two curves there; a unit {lean}`g`
+gives the natural number zero. -/
 theorem exists_nat_length_quotient_span_pair_of_prime (hd : ringKrullDim R = 2) {f g : R}
     (hfnd : f ∈ nonZeroDivisors R) (hfprime : (Ideal.span {f}).IsPrime) (hg : g ∉ Ideal.span {f}) :
     ∃ n : ℕ, Module.length R (R ⧸ Ideal.span {f, g}) = n := by
@@ -473,31 +498,33 @@ theorem exists_nat_length_quotient_span_pair_of_prime (hd : ringKrullDim R = 2) 
     Module.length_ne_top_iff.mpr (isFiniteLength_quotient_span_pair_of_prime hd hfnd hfprime hg)
   exact ⟨(Module.length R (R ⧸ Ideal.span {f, g})).toNat, (ENat.natCast_toNat hc).symm⟩
 
-/-- **In a two-dimensional noetherian local ring, the length by an irreducible first equation
-and a product of two further equations is the sum of the two lengths.** Let `(R, 𝔪)` be a
-two-dimensional noetherian local ring, let `f` be a non-zero-divisor with `(f)` prime, that is, an
-irreducible first curve, which lies in `𝔪` for that reason, and let `g` and `h` be two further
-equations. Then
+/-- *In a two-dimensional noetherian local ring, the length by an irreducible first equation and a
+product of two further equations is the sum of the two lengths.* Let $`(R, \mathfrak{m})` be a
+two-dimensional noetherian local ring, let {lean}`f` be a non-zero-divisor with $`(f)` prime, that
+is, an irreducible first curve, which lies in $`\mathfrak{m}` for that reason, and let {lean}`g` and
+{lean}`h` be two further equations. Then
 
-`Module.length R (R ⧸ (f, g * h)) = Module.length R (R ⧸ (f, g)) + Module.length R (R ⧸ (f, h))`,
+{lean}`Module.length R (R ⧸ Ideal.span {f, g * h}) = Module.length R (R ⧸ Ideal.span {f, g}) + Module.length R (R ⧸ Ideal.span {f, h})`,
 
-the quotient by the two equations `f` and `g * h` having length the sum of the lengths of the
-quotients by `f` and `g` and by `f` and `h`. No condition is placed on `g` or on `h`, so this is
-additivity of lengths, of which the three may be infinite, and not of intersection numbers.
+the quotient by the two equations {lean}`f` and $`g \cdot h` having length the sum of the lengths of
+the quotients by {lean}`f` and {lean}`g` and by {lean}`f` and {lean}`h`. No condition is placed on
+{lean}`g` or on {lean}`h`, so this is additivity of lengths, of which the three may be infinite, and
+not of intersection numbers.
 
-This is `TauCeti.length_quotient_span_pair_mul_eq_add` in the case where the first curve is
-irreducible, the image of `h` in the domain `R ⧸ (f)` then being a non-zero-divisor whenever it is
-nonzero. The case where that image is zero, that is `h ∈ (f)`, is included: the images of `h` and
-of `g * h` are then both zero, so `R ⧸ (f, h)` and `R ⧸ (f, g * h)` are the curve `f = 0` itself,
-of infinite length, as `TauCeti.length_self_eq_top_of_ringKrullDim_pos` makes that curve a ring of
-infinite length over itself; the length of the remaining summand `R ⧸ (f, g)` is arbitrary, finite
-or infinite, and its sum with an infinite length is again infinite, which is the asserted
-additivity.
+This is {name}`TauCeti.length_quotient_span_pair_mul_eq_add` in the case where the first curve is
+irreducible, the image of {lean}`h` in the domain $`R / (f)` then being a non-zero-divisor whenever
+it is nonzero. The case where that image is zero, that is $`h \in (f)`, is included: the images of
+{lean}`h` and of $`g \cdot h` are then both zero, so $`R / (f, h)` and $`R / (f, g \cdot h)` are the
+curve $`f = 0` itself, of infinite length, as {name}`TauCeti.length_self_eq_top_of_ringKrullDim_pos`
+makes that curve a ring of infinite length over itself; the length of the remaining summand
+$`R / (f, g)` is arbitrary, finite or infinite, and its sum with an infinite length is again
+infinite, which is the asserted additivity.
 
-Where both pairs are proper intersections, that is, where `g` and `h` lie in `𝔪` outside `(f)`, the
-two ideals have radical `𝔪` by `TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, all three
-lengths are natural numbers by `TauCeti.exists_nat_length_quotient_span_pair_of_prime`, and the
-statement is the additivity of the two intersection numbers. -/
+Where both pairs are proper intersections, that is, where {lean}`g` and {lean}`h` lie in
+$`\mathfrak{m}` outside $`(f)`, the two ideals have radical $`\mathfrak{m}` by
+{name}`TauCeti.radical_span_pair_eq_maximalIdeal_of_prime`, all three lengths are natural numbers by
+{name}`TauCeti.exists_nat_length_quotient_span_pair_of_prime`, and the statement is the additivity
+of the two intersection numbers. -/
 theorem length_quotient_span_pair_mul_eq_add_of_prime (hd : ringKrullDim R = 2) {f g h : R}
     (hfnd : f ∈ nonZeroDivisors R) (hfprime : (Ideal.span {f}).IsPrime) :
     Module.length R (R ⧸ Ideal.span {f, g * h})

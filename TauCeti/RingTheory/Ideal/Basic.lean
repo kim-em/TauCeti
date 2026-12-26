@@ -9,13 +9,16 @@ public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.RingTheory.Ideal.Defs
 import Mathlib.Data.Set.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero ideals of infinite rings
 
 In an infinite ring without zero divisors, every nonzero ideal is infinite
-(`Ideal.infinite_of_ne_bot`): right multiplication by a nonzero element of the ideal embeds the
-ring into it.
+({forward}`Ideal.infinite_of_ne_bot`): right multiplication by a nonzero element of the ideal embeds
+the ring into it.
 -/
 
 public section

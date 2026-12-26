@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a principal left ideal along a contracting homotopy
 
-Let `A` be a semiring. Right multiplication by `a ∈ A` maps the left ideal `Ae` to `Af` as soon as
-`a ∈ Af`. Suppose there are elements `a₀ ∈ Ae₁`, `b₀ ∈ Ae₀`, `a₁ ∈ Ae₂` and `b₁ ∈ Ae₁` with
+Let $`A` be a semiring. Right multiplication by $`a \in A` maps the left ideal $`Ae` to $`Af` as
+soon as $`a \in Af`. Suppose there are elements $`a_0 \in Ae_1`, $`b_0 \in Ae_0`, $`a_1 \in Ae_2`
+and $`b_1 \in Ae_1` with
 
-* `a₀ b₀ = e₀`, `b₁ a₁ = e₂` and `b₀ a₀ + a₁ b₁ = e₁`,
-* `a₀ a₁ = 0` and `b₁ b₀ = 0`.
+* $`a_0 b_0 = e_0`, $`b_1 a_1 = e_2` and $`b_0 a_0 + a_1 b_1 = e_1`,
+* $`a_0 a_1 = 0` and $`b_1 b_0 = 0`.
 
-Read as right multiplications, `a₀ : Ae₀ → Ae₁` and `a₁ : Ae₁ → Ae₂` form a complex
-`0 → Ae₀ → Ae₁ → Ae₂ → 0` and `b₀`, `b₁` a contracting homotopy of it. Then `e₀`, `e₁`, `e₂` are
-idempotent (`TauCeti.isIdempotentElem_of_splitting_left`,
-`TauCeti.isIdempotentElem_of_splitting_middle` and `TauCeti.isIdempotentElem_of_splitting_right`),
-and `TauCeti.prodSpanSingletonLinearEquiv` identifies `Ae₀ × Ae₂` with `Ae₁`, by
-`(x, z) ↦ x a₀ + z b₁`, with inverse `w ↦ (w b₀, w a₁)`. Equivalently, `e₁` is the sum of the
-orthogonal idempotents `b₀ a₀` and `a₁ b₁`, which are equivalent to `e₀` and `e₂`. The four
-elements are then also absorbed on the left, so `a₀ ∈ e₀Ae₁`, `b₀ ∈ e₁Ae₀`, `a₁ ∈ e₁Ae₂` and
-`b₁ ∈ e₂Ae₁` (`TauCeti.mul_left_differential_of_splitting` and its three companions).
+Read as right multiplications, $`a_0 \colon Ae_0 \to Ae_1` and $`a_1 \colon Ae_1 \to Ae_2` form a
+complex $`0 \to Ae_0 \to Ae_1 \to Ae_2 \to 0` and $`b_0`, $`b_1` a contracting homotopy of it. Then
+$`e_0`, $`e_1`, $`e_2` are idempotent ({forward}`TauCeti.isIdempotentElem_of_splitting_left`,
+{forward}`TauCeti.isIdempotentElem_of_splitting_middle` and
+{forward}`TauCeti.isIdempotentElem_of_splitting_right`), and
+{forward}`TauCeti.prodSpanSingletonLinearEquiv` identifies $`Ae_0 \times Ae_2` with $`Ae_1`, by
+$`(x, z) \mapsto x a_0 + z b_1`, with inverse $`w \mapsto (w b_0, w a_1)`. Equivalently, $`e_1` is
+the sum of the orthogonal idempotents $`b_0 a_0` and $`a_1 b_1`, which are equivalent to $`e_0` and
+$`e_2`. The four elements are then also absorbed on the left, so $`a_0 \in e_0 A e_1`,
+$`b_0 \in e_1 A e_0`, $`a_1 \in e_1 A e_2` and $`b_1 \in e_2 A e_1`
+({forward}`TauCeti.mul_left_differential_of_splitting` and its three companions).
 
 This is the shape of the Serre decomposition of projective modules over quiver Hecke algebras
 (Khovanov–Lauda, Rouquier), where the elements are words in crossings and dots.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Proposition 2.13.
 -/
 
@@ -50,8 +56,8 @@ variable (ha₀ : a₀ * e₁ = a₀) (hb₀ : b₀ * e₀ = b₀) (ha₁ : a₁
   (ha : a₀ * a₁ = 0) (hb : b₁ * b₀ = 0)
 
 include ha₀ h₀ h₁ ha in
-/-- The first idempotent of a split complex of principal left ideals: if `a₀ e₁ = a₀`,
-`a₀ b₀ = e₀`, `b₀ a₀ + a₁ b₁ = e₁` and `a₀ a₁ = 0`, then `e₀` is idempotent. -/
+/-- The first idempotent of a split complex of principal left ideals: if $`a_0 e_1 = a_0`,
+$`a_0 b_0 = e_0`, $`b_0 a_0 + a_1 b_1 = e_1` and $`a_0 a_1 = 0`, then {lean}`e₀` is idempotent. -/
 theorem isIdempotentElem_of_splitting_left : IsIdempotentElem e₀ := by
   calc e₀ * e₀ = a₀ * (b₀ * a₀ + a₁ * b₁) * b₀ := by
         rw [mul_add, add_mul, ← mul_assoc a₀ a₁, ha, zero_mul, zero_mul, add_zero, ← h₀]
@@ -59,8 +65,8 @@ theorem isIdempotentElem_of_splitting_left : IsIdempotentElem e₀ := by
     _ = e₀ := by rw [h₁, ha₀, h₀]
 
 include hb₁ h₂ h₁ hb in
-/-- The last idempotent of a split complex of principal left ideals: if `b₁ e₁ = b₁`,
-`b₁ a₁ = e₂`, `b₀ a₀ + a₁ b₁ = e₁` and `b₁ b₀ = 0`, then `e₂` is idempotent. -/
+/-- The last idempotent of a split complex of principal left ideals: if $`b_1 e_1 = b_1`,
+$`b_1 a_1 = e_2`, $`b_0 a_0 + a_1 b_1 = e_1` and $`b_1 b_0 = 0`, then {lean}`e₂` is idempotent. -/
 theorem isIdempotentElem_of_splitting_right : IsIdempotentElem e₂ := by
   calc e₂ * e₂ = b₁ * (b₀ * a₀ + a₁ * b₁) * a₁ := by
         rw [mul_add, add_mul, ← mul_assoc b₁ b₀, hb, zero_mul, zero_mul, zero_add, ← h₂]
@@ -68,35 +74,35 @@ theorem isIdempotentElem_of_splitting_right : IsIdempotentElem e₂ := by
     _ = e₂ := by rw [h₁, hb₁, h₂]
 
 include ha₀ hb₁ h₁ in
-/-- The middle idempotent of a split complex of principal left ideals: if `a₀ e₁ = a₀`,
-`b₁ e₁ = b₁` and `b₀ a₀ + a₁ b₁ = e₁`, then `e₁` is idempotent. -/
+/-- The middle idempotent of a split complex of principal left ideals: if $`a_0 e_1 = a_0`,
+$`b_1 e_1 = b_1` and $`b_0 a_0 + a_1 b_1 = e_1`, then {lean}`e₁` is idempotent. -/
 theorem isIdempotentElem_of_splitting_middle : IsIdempotentElem e₁ := by
   calc e₁ * e₁ = (b₀ * a₀ + a₁ * b₁) * e₁ := by rw [h₁]
     _ = e₁ := by rw [add_mul, mul_assoc, mul_assoc, ha₀, hb₁, h₁]
 
 include ha₀ h₀ h₁ ha in
 /-- In a split complex of principal left ideals the first differential satisfies
-`e₀ a₀ = a₀`, so `a₀ ∈ e₀Ae₁`. -/
+$`e_0 a_0 = a_0`, so $`a_0 \in e_0 A e_1`. -/
 theorem mul_left_differential_of_splitting : e₀ * a₀ = a₀ := by
   calc e₀ * a₀ = a₀ * (b₀ * a₀ + a₁ * b₁) := by
         rw [mul_add, ← mul_assoc, ← mul_assoc, h₀, ha, zero_mul, add_zero]
     _ = a₀ := by rw [h₁, ha₀]
 
 include hb₀ h₀ h₁ hb in
-/-- In a split complex of principal left ideals the first homotopy satisfies `e₁ b₀ = b₀`,
-so `b₀ ∈ e₁Ae₀`. -/
+/-- In a split complex of principal left ideals the first homotopy satisfies $`e_1 b_0 = b_0`,
+so $`b_0 \in e_1 A e_0`. -/
 theorem mul_left_homotopy_of_splitting : e₁ * b₀ = b₀ := by
   rw [← h₁, add_mul, mul_assoc, mul_assoc, h₀, hb, mul_zero, add_zero, hb₀]
 
 include ha₁ h₂ h₁ ha in
 /-- In a split complex of principal left ideals the second differential satisfies
-`e₁ a₁ = a₁`, so `a₁ ∈ e₁Ae₂`. -/
+$`e_1 a_1 = a_1`, so $`a_1 \in e_1 A e_2`. -/
 theorem mul_right_differential_of_splitting : e₁ * a₁ = a₁ :=
   mul_left_homotopy_of_splitting ha₁ h₂ ((add_comm _ _).trans h₁) ha
 
 include hb₁ h₂ h₁ hb in
-/-- In a split complex of principal left ideals the second homotopy satisfies `e₂ b₁ = b₁`,
-so `b₁ ∈ e₂Ae₁`. -/
+/-- In a split complex of principal left ideals the second homotopy satisfies $`e_2 b_1 = b_1`,
+so $`b_1 \in e_2 A e_1`. -/
 theorem mul_right_homotopy_of_splitting : e₂ * b₁ = b₁ :=
   mul_left_differential_of_splitting hb₁ h₂ ((add_comm _ _).trans h₁) hb
 
@@ -110,10 +116,11 @@ variable (ha₀ : a₀ * e₁ = a₀) (hb₀ : b₀ * e₀ = b₀) (ha₁ : a₁
   (h₀ : a₀ * b₀ = e₀) (h₂ : b₁ * a₁ = e₂) (h₁ : b₀ * a₀ + a₁ * b₁ = e₁)
   (ha : a₀ * a₁ = 0) (hb : b₁ * b₀ = 0)
 
-/-- **Splitting `Ae₁` as `Ae₀ ⊕ Ae₂`.** Given `a₀ ∈ Ae₁`, `b₀ ∈ Ae₀`, `a₁ ∈ Ae₂` and `b₁ ∈ Ae₁`
-with `a₀ b₀ = e₀`, `b₁ a₁ = e₂`, `b₀ a₀ + a₁ b₁ = e₁`, `a₀ a₁ = 0` and `b₁ b₀ = 0`, the map
-`(x, z) ↦ x a₀ + z b₁` is an isomorphism of left modules `Ae₀ × Ae₂ ≃ Ae₁`, with inverse
-`w ↦ (w b₀, w a₁)`. -/
+/-- *Splitting $`Ae_1` as $`Ae_0 \oplus Ae_2`.* Given $`a_0 \in Ae_1`, $`b_0 \in Ae_0`,
+$`a_1 \in Ae_2` and $`b_1 \in Ae_1` with $`a_0 b_0 = e_0`, $`b_1 a_1 = e_2`,
+$`b_0 a_0 + a_1 b_1 = e_1`, $`a_0 a_1 = 0` and $`b_1 b_0 = 0`, the map
+$`(x, z) \mapsto x a_0 + z b_1` is an isomorphism of left modules $`Ae_0 \times Ae_2 \simeq Ae_1`,
+with inverse $`w \mapsto (w b_0, w a_1)`. -/
 def prodSpanSingletonLinearEquiv :
     ((Ideal.span {e₀} : Ideal A) × (Ideal.span {e₂} : Ideal A)) ≃ₗ[A]
       (Ideal.span {e₁} : Ideal A) where

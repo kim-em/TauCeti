@@ -8,85 +8,95 @@ module
 public import TauCeti.RingTheory.Huber.Basic
 import TauCeti.Topology.Algebra.Nonarchimedean.SubmodulesBasis
 public import TauCeti.Topology.Algebra.Ring.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ϖⁿ • M₀` submodules basis, and the `A`-module topology it induces
+# The $`\varpi^n \cdot M_0` submodules basis, and the $`A`-module topology it induces
 
-Let `A` be a Tate ring, `A₀` a ring of definition, `ϖ ∈ A₀` a pseudouniformiser, and `M₀` an
-`A₀`-submodule of an `A`-module `M` with `A · M₀ = M`. This file exhibits the family `ϖⁿ • M₀`
-as a `SubmodulesBasis`, which is Mathlib's machinery for turning such a family into a topology;
-`SubmodulesBasis.topology` and `.nonarchimedean` then apply.
+Let $`A` be a Tate ring, $`A_0` a ring of definition, $`\varpi \in A_0` a pseudouniformiser, and
+$`M_0` an $`A_0`-submodule of an $`A`-module $`M` with $`A \cdot M_0 = M`. This file exhibits the
+family $`\varpi^n \cdot M_0` as a {name}`SubmodulesBasis`, which is Mathlib's machinery for turning
+such a family into a topology; {name}`SubmodulesBasis.topology` and
+{name}`SubmodulesBasis.nonarchimedean` then apply.
 
-The result that the family is a neighbourhood basis at `0` says nothing about `ϖ`: it is proved
-for an arbitrary `SubmodulesBasis` in
-`TauCeti/Topology/Algebra/Nonarchimedean/SubmodulesBasis.lean`, and
-`hasBasis_nhds_zero_pow_smul` specializes it to this family. The abstract result that mutually
-cofinal families induce the same topology is `SubmodulesBasis.topology_eq_iff`;
-`submodulesBasis_pow_smul_topology_eq` combines it with the lattice- and
-pseudouniformiser-cofinality lemmas for open subrings.
+The result that the family is a neighbourhood basis at $`0` says nothing about $`\varpi`: it is
+proved for an arbitrary {name}`SubmodulesBasis` in
+{module}`TauCeti.Topology.Algebra.Nonarchimedean.SubmodulesBasis`, and
+{forward (full := TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_pow_smul)}`hasBasis_nhds_zero_pow_smul`
+specializes it to this family. The abstract result that mutually cofinal families induce the same
+topology is {name}`SubmodulesBasis.topology_eq_iff`;
+{forward (full := TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq)}`submodulesBasis_pow_smul_topology_eq`
+combines it with the lattice- and pseudouniformiser-cofinality lemmas for open subrings.
 
-**Two of Proposition 6.18(1)'s clauses are established for the induced topology** — that it is an
-`A`-module topology (`powSmulModuleFilterBasis`, since `SubmodulesBasis.toModuleFilterBasis`
-gives only an `A₀`-module one) and that it is first countable at `0`
-(`isCountablyGenerated_nhds_zero`).
+*Two of Proposition 6.18(1)'s clauses are established for the induced topology* — that it is an
+$`A`-module topology
+({forward (full := TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis)}`powSmulModuleFilterBasis`,
+since {name}`SubmodulesBasis.toModuleFilterBasis` gives only an $`A_0`-module one) and that it is
+first countable at $`0`
+({forward (full := TauCeti.Huber.PairOfDefinition.isCountablyGenerated_nhds_zero)}`isCountablyGenerated_nhds_zero`).
 
-**Completeness and uniqueness are not.** 6.18(1) asserts the topology is the *unique* complete
-first-countable `A`-module topology on a finitely generated module; neither half is proved below,
+*Completeness and uniqueness are not.* 6.18(1) asserts the topology is the _unique_ complete
+first-countable $`A`-module topology on a finitely generated module; neither half is proved below,
 so this is a construction of that topology's neighbourhood basis together with three of its
-properties, not an identification with the topology 6.18(1) characterises. What *is* proved is
-the weaker statement that the construction does not depend on the lattice or the
-pseudouniformiser it starts from (`submodulesBasis_pow_smul_topology_eq`): two finitely generated
-lattices spanning `M`, and two pseudouniformisers lying in the fixed ring of definition, give the
-same topology. That is well-definedness of Remark 6.19's recipe in those two choices, for a fixed
-ring of definition `A₀`: the remark chooses `A₀` as well, and independence of that choice is not
-proved here. Nor is it 6.18(1)'s uniqueness, which quantifies over topologies never presented by a
-lattice at all.
+properties, not an identification with the topology 6.18(1) characterises. What _is_ proved is the
+weaker statement that the construction does not depend on the lattice or the pseudouniformiser it
+starts from
+({forward (full := TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq)}`submodulesBasis_pow_smul_topology_eq`):
+two finitely generated lattices spanning $`M`, and two pseudouniformisers lying in the fixed ring of
+definition, give the same topology. That is well-definedness of Remark 6.19's recipe in those two
+choices, for a fixed ring of definition $`A_0`: the remark chooses $`A_0` as well, and independence
+of that choice is not proved here. Nor is it 6.18(1)'s uniqueness, which quantifies over topologies
+never presented by a lattice at all.
 
-**The hypotheses are weaker than Wedhorn's.** Remark 6.19 assumes `A` noetherian and `M₀`
-finitely generated. The basis and topology declarations use neither — only `A · M₀ = M`.
-The absorption and cofinality lemmas in `TauCeti.Topology.Algebra.Ring.Subring` work over any
-open subring and need only separately continuous multiplication on `A`. Their finite-generation
-hypotheses enter when one exponent must serve a whole submodule. The topology comparison here
-uses both spanning and finite generation for both lattices. `A` noetherian is used nowhere.
+*The hypotheses are weaker than Wedhorn's.* Remark 6.19 assumes $`A` noetherian and $`M_0` finitely
+generated. The basis and topology declarations use neither — only $`A \cdot M_0 = M`. The absorption
+and cofinality lemmas in {module}`TauCeti.Topology.Algebra.Ring.Subring` work over any open subring
+and need only separately continuous multiplication on $`A`. Their finite-generation hypotheses enter
+when one exponent must serve a whole submodule. The topology comparison here uses both spanning and
+finite generation for both lattices. $`A` noetherian is used nowhere.
 
 ## Main results
 
-* `TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul`: the family is a `SubmodulesBasis`.
-* `TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis`: the same family as a filter basis
-  for scalars from `A`, not just from `A₀` — Proposition 6.18(1)'s `A`-module clause.
-* `TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq_of_isPseudoUniformizer`:
+* {forward}`TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul`: the family is a
+  {name}`SubmodulesBasis`.
+* {forward}`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis`: the same family as a filter
+  basis for scalars from $`A`, not just from $`A_0` — Proposition 6.18(1)'s $`A`-module clause.
+* {forward}`TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq_of_isPseudoUniformizer`:
   changing the pseudouniformiser does not change the topology induced by a fixed spanning lattice.
-* `TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq`: two finitely
-  generated lattices spanning `M` over `A`, filtered by two pseudouniformisers, induce the *same*
-  topology — Remark 6.19's recipe is well defined in these choices, for a fixed `A₀`.
-* `TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_pow_smul`: the family, ℕ-indexed, is a
-  neighbourhood basis at `0` for the induced topology.
-* `TauCeti.Huber.PairOfDefinition.isCountablyGenerated_nhds_zero`: the induced topology has a
-  countable fundamental system of neighbourhoods of `0` — 6.18(1)'s first-countability clause.
+* {forward}`TauCeti.Huber.PairOfDefinition.submodulesBasis_pow_smul_topology_eq`: two finitely
+  generated lattices spanning $`M` over $`A`, filtered by two pseudouniformisers, induce the _same_
+  topology — Remark 6.19's recipe is well defined in these choices, for a fixed $`A_0`.
+* {forward}`TauCeti.Huber.PairOfDefinition.hasBasis_nhds_zero_pow_smul`: the family, ℕ-indexed, is a
+  neighbourhood basis at $`0` for the induced topology.
+* {forward}`TauCeti.Huber.PairOfDefinition.isCountablyGenerated_nhds_zero`: the induced topology has
+  a countable fundamental system of neighbourhoods of $`0` — 6.18(1)'s first-countability clause.
 
-The elementary facts about `rⁿ • M₀` over an arbitrary subring — antitonicity, absorption of
+The elementary facts about $`r^n \cdot M_0` over an arbitrary subring — antitonicity, absorption of
 further powers, and the ambient-scalar bridge — carry no Huber content and live in
-`TauCeti.Algebra.Module.Submodule.Pointwise`.
+{module}`TauCeti.Algebra.Module.Submodule.Pointwise`.
 
 ## Implementation notes
 
-The neighbourhoods are `A₀`-submodules, not `A`-submodules, so `SubmodulesBasis` is instantiated
-at `R := P.ringOfDefinition`: `M` carries its `A₀`-module structure by restriction of scalars
-along `A₀ → A`, which typeclass inference supplies unaided.
+The neighbourhoods are $`A_0`-submodules, not $`A`-submodules, so {name}`SubmodulesBasis` is
+instantiated at $`R` set to {name}`TauCeti.Huber.PairOfDefinition.ringOfDefinition` of $`P`: $`M`
+carries its $`A_0`-module structure by restriction of scalars along $`A_0 \to A`, which typeclass
+inference supplies unaided.
 
-The family is written out as `ϖⁿ • M₀` rather than wrapped in a definition of its own: Mathlib's
-pointwise action on submodules already *is* that operation, and
-`TauCeti.Algebra.Module.Submodule.Pointwise` supplies the facts about it.
+The family is written out as $`\varpi^n \cdot M_0` rather than wrapped in a definition of its own:
+Mathlib's pointwise action on submodules already _is_ that operation, and
+{module}`TauCeti.Algebra.Module.Submodule.Pointwise` supplies the facts about it.
 
-The family is `ϖⁿ • M₀` rather than `Iⁿ • M₀` for the ideal of definition `I`. That is Wedhorn's
-own indexing. The topology constructions consume the pseudouniformiser's neighbourhood basis,
-`TauCeti.Huber.IsPseudoUniformizer.hasBasis_nhds_zero`; the absorption lemmas need only
-topological nilpotence and the openness of the ring of definition. This is a choice of
-presentation and not a constraint — nothing here shows an `I`-indexed family would fail.
+The family is $`\varpi^n \cdot M_0` rather than $`I^n \cdot M_0` for the ideal of definition $`I`.
+That is Wedhorn's own indexing. The topology constructions consume the pseudouniformiser's
+neighbourhood basis, {name}`TauCeti.Huber.IsPseudoUniformizer.hasBasis_nhds_zero`; the absorption
+lemmas need only topological nilpotence and the openness of the ring of definition. This is a choice
+of presentation and not a constraint — nothing here shows an $`I`-indexed family would fail.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 6.18 and
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 6.18 and
   Remark 6.19.
 -/
 
@@ -101,11 +111,12 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {M : Type*} [AddCommGroup M] [Module A M]
 
 
-/-- **The `smul` half of `SubmodulesBasis`**: every scalar close enough to `0` in `A₀` carries a
-given `m` into `ϖⁿ • M₀`.
+/-- *The {name (full := SubmodulesBasis.smul)}`smul` half of {name}`SubmodulesBasis`*: every scalar
+close enough to $`0` in $`A_0` carries a given {lean}`m` into $`\varpi^n \cdot M_0`.
 
-`m` is carried into `M₀` by `ϖᵏ` for some `k` (`Subring.exists_pow_smul_mem`), and `ϖⁿ⁺ᵏ A₀` is a
-neighbourhood of `0`; the two combine by arithmetic inside `A₀`. -/
+{lean}`m` is carried into {lean}`M₀` by $`\varpi^k` for some $`k`
+({name}`Subring.exists_pow_smul_mem`), and $`\varpi^{n+k} A_0` is a neighbourhood of $`0`; the two
+combine by arithmetic inside $`A_0`. -/
 theorem eventually_smul_mem_pow_smul (P : PairOfDefinition A) {s : A} (hs : IsPseudoUniformizer s)
     (hs0 : s ∈ P.ringOfDefinition) (M₀ : Submodule P.ringOfDefinition M) {m : M}
     (hm : m ∈ Submodule.span A (M₀ : Set M)) (n : ℕ) :
@@ -123,15 +134,16 @@ theorem eventually_smul_mem_pow_smul (P : PairOfDefinition A) {s : A} (hs : IsPs
   rw [Subring.smul_def]
   exact M₀.smul_mem_pow_smul hs0 hb hab hk
 
-/-- **The `ϖⁿ • M₀` family is a `SubmodulesBasis`**, for a pseudouniformiser `ϖ` in a ring of
-definition `A₀` and an `A₀`-submodule `M₀` spanning `M` over `A`.
+/-- *The $`\varpi^n \cdot M_0` family is a {name}`SubmodulesBasis`*, for a pseudouniformiser
+$`\varpi` in a ring of definition $`A_0` and an $`A_0`-submodule {lean}`M₀` spanning {lean}`M` over
+{lean}`A`.
 
-`SubmodulesBasis.topology` then makes `M` a topological `A₀`-module for which this family is a
-neighbourhood basis of `0`, and `SubmodulesBasis.nonarchimedean` makes it a nonarchimedean
-additive group.
+{name}`SubmodulesBasis.topology` then makes {lean}`M` a topological $`A_0`-module for which this
+family is a neighbourhood basis of $`0`, and {name}`SubmodulesBasis.nonarchimedean` makes it a
+nonarchimedean additive group.
 
-This is the basis half of Wedhorn's Remark 6.19. He states it for `A` noetherian and `M₀`
-finitely generated, and identifies the resulting topology with the one of his Proposition
+This is the basis half of Wedhorn's Remark 6.19. He states it for {lean}`A` noetherian and
+{lean}`M₀` finitely generated, and identifies the resulting topology with the one of his Proposition
 6.18(1); neither hypothesis is used here, and no such identification is proved here. -/
 theorem submodulesBasis_pow_smul (P : PairOfDefinition A) {s : A} (hs : IsPseudoUniformizer s)
     (hs0 : s ∈ P.ringOfDefinition) (M₀ : Submodule P.ringOfDefinition M)
@@ -142,9 +154,9 @@ theorem submodulesBasis_pow_smul (P : PairOfDefinition A) {s : A} (hs : IsPseudo
       (M₀.pow_smul_antitone (le_max_right i j))⟩
   smul _ i := P.eventually_smul_mem_pow_smul hs hs0 M₀ (hspan ▸ Submodule.mem_top) i
 
-/-- **The A-module filter basis.** `SubmodulesBasis.toModuleFilterBasis` only ever produces a
-filter basis over `A₀`; Wedhorn's Proposition 6.18(1) is about an `A`-module topology, so the
-three `ModuleFilterBasis` axioms are re-established with scalars from `A`. -/
+/-- *The A-module filter basis.* {name}`SubmodulesBasis.toModuleFilterBasis` only ever produces a
+filter basis over $`A_0`; Wedhorn's Proposition 6.18(1) is about an {lean}`A`-module topology, so
+the three {name}`ModuleFilterBasis` axioms are re-established with scalars from {lean}`A`. -/
 def powSmulModuleFilterBasis (P : PairOfDefinition A) {s : A} (hs : IsPseudoUniformizer s)
     (hs0 : s ∈ P.ringOfDefinition) (M₀ : Submodule P.ringOfDefinition M)
     (hspan : Submodule.span A (M₀ : Set M) = ⊤) : ModuleFilterBasis A M where
@@ -183,8 +195,8 @@ def powSmulModuleFilterBasis (P : PairOfDefinition A) {s : A} (hs : IsPseudoUnif
     rw [SetLike.mem_coe]
     exact M₀.smul_mem_pow_smul hs0 hb hcb hk
 
-/-- **Membership in the filter basis is the `ϖⁿ • M₀` family**, in normal form, so a consumer
-never unfolds `TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis`. -/
+/-- *Membership in the filter basis is the $`\varpi^n \cdot M_0` family*, in normal form, so a
+consumer never unfolds {name}`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis`. -/
 @[simp]
 theorem mem_powSmulModuleFilterBasis (P : PairOfDefinition A) {s : A}
     (hs : IsPseudoUniformizer s) (hs0 : s ∈ P.ringOfDefinition)
@@ -194,10 +206,10 @@ theorem mem_powSmulModuleFilterBasis (P : PairOfDefinition A) {s : A}
       ∃ n : ℕ, U = ((⟨s, hs0⟩ : P.ringOfDefinition) ^ n • M₀ : Submodule _ M) :=
   (Iff.rfl)
 
-/-- **The `A`-module topology is the `A₀`-level one.** Widening the scalars from `A₀` to `A`
-re-establishes the `ModuleFilterBasis` axioms but leaves the underlying `AddGroupFilterBasis`
-untouched, hence the topology too. This is what lets a consumer transport
-`SubmodulesBasis.nonarchimedean` and the rest of the `A₀`-level API across. -/
+/-- *The {lean}`A`-module topology is the $`A_0`-level one.* Widening the scalars from $`A_0` to
+{lean}`A` re-establishes the {name}`ModuleFilterBasis` axioms but leaves the underlying
+{name}`AddGroupFilterBasis` untouched, hence the topology too. This is what lets a consumer
+transport {name}`SubmodulesBasis.nonarchimedean` and the rest of the $`A_0`-level API across. -/
 @[simp]
 theorem powSmulModuleFilterBasis_topology (P : PairOfDefinition A) {s : A}
     (hs : IsPseudoUniformizer s) (hs0 : s ∈ P.ringOfDefinition)
@@ -206,14 +218,14 @@ theorem powSmulModuleFilterBasis_topology (P : PairOfDefinition A) {s : A}
       = (P.submodulesBasis_pow_smul hs hs0 M₀ hspan).topology :=
   (rfl)
 
-/-- **The `ϖⁿ • M₀` family is a neighbourhood basis at `0`, indexed by `ℕ`.** A set is a
-neighbourhood of `0` for the topology `M₀` induces exactly when it contains `ϖⁿ • M₀` for some
-`n`.
+/-- *The $`\varpi^n \cdot M_0` family is a neighbourhood basis at $`0`, indexed by $`\mathbb{N}`.* A
+set is a neighbourhood of $`0` for the topology {lean}`M₀` induces exactly when it contains
+$`\varpi^n \cdot M_0` for some $`n`.
 
-This is `SubmodulesBasis.hasBasis_nhds_zero` at this family; nothing about `ϖ`, `M₀` or the Huber
-data enters. Stated for the `SubmodulesBasis` topology;
-`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis_topology` identifies that with the
-`A`-module one. -/
+This is {name}`SubmodulesBasis.hasBasis_nhds_zero` at this family; nothing about $`\varpi`,
+{lean}`M₀` or the Huber data enters. Stated for the {name}`SubmodulesBasis` topology;
+{name}`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis_topology` identifies that with the
+{lean}`A`-module one. -/
 theorem hasBasis_nhds_zero_pow_smul (P : PairOfDefinition A) {s : A}
     (hs : IsPseudoUniformizer s) (hs0 : s ∈ P.ringOfDefinition)
     (M₀ : Submodule P.ringOfDefinition M) (hspan : Submodule.span A (M₀ : Set M) = ⊤) :
@@ -221,21 +233,22 @@ theorem hasBasis_nhds_zero_pow_smul (P : PairOfDefinition A) {s : A}
       (fun _ : ℕ ↦ True) fun n ↦ ((⟨s, hs0⟩ : P.ringOfDefinition) ^ n • M₀ : Set M) :=
   (P.submodulesBasis_pow_smul hs hs0 M₀ hspan).hasBasis_nhds_zero
 
-/-- **The topology has a countable fundamental system of neighbourhoods of `0`**, namely the
-`ℕ`-indexed family `ϖⁿ • M₀`. This is the first-countability clause of Proposition 6.18(1).
+/-- *The topology has a countable fundamental system of neighbourhoods of $`0`*, namely the
+$`\mathbb{N}`-indexed family $`\varpi^n \cdot M_0`. This is the first-countability clause of
+Proposition 6.18(1).
 
-Stated for the `SubmodulesBasis` topology, as the two neighbourhood facts above are;
-`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis_topology` identifies that with the
-`A`-module topology Proposition 6.18(1) is about. -/
+Stated for the {name}`SubmodulesBasis` topology, as the two neighbourhood facts above are;
+{name}`TauCeti.Huber.PairOfDefinition.powSmulModuleFilterBasis_topology` identifies that with the
+{lean}`A`-module topology Proposition 6.18(1) is about. -/
 theorem isCountablyGenerated_nhds_zero (P : PairOfDefinition A) {s : A}
     (hs : IsPseudoUniformizer s) (hs0 : s ∈ P.ringOfDefinition)
     (M₀ : Submodule P.ringOfDefinition M) (hspan : Submodule.span A (M₀ : Set M) = ⊤) :
     (@nhds M (P.submodulesBasis_pow_smul hs hs0 M₀ hspan).topology 0).IsCountablyGenerated :=
   (P.hasBasis_nhds_zero_pow_smul hs hs0 M₀ hspan).isCountablyGenerated
 
-/-- **Changing the pseudouniformiser does not change the induced topology.** This is the direct
+/-- *Changing the pseudouniformiser does not change the induced topology.* This is the direct
 topological form of
-`Subring.exists_pow_smul_le_pow_smul_of_isUnit`; unlike the
+{name}`Subring.exists_pow_smul_le_pow_smul_of_isUnit`; unlike the
 comparison of two lattices, it requires no finite-generation hypothesis. -/
 theorem submodulesBasis_pow_smul_topology_eq_of_isPseudoUniformizer (P : PairOfDefinition A)
     {s t : A} (hs : IsPseudoUniformizer s) (ht : IsPseudoUniformizer t)
@@ -250,23 +263,22 @@ theorem submodulesBasis_pow_smul_topology_eq_of_isPseudoUniformizer (P : PairOfD
     fun n ↦ (P.ringOfDefinition.exists_pow_smul_le_pow_smul_of_isUnit P.isOpen_ringOfDefinition
       hs.isUnit ht.isTopologicallyNilpotent hs0 ht0 M₀ n).imp fun _ ↦ SetLike.coe_subset_coe.2⟩
 
-/-- **The induced topology does not depend on the lattice or the pseudouniformiser.** Two finitely
-generated `A₀`-submodules that each span `M` over `A`, filtered by any two pseudouniformisers in
-`A₀`, induce the same topology.
+/-- *The induced topology does not depend on the lattice or the pseudouniformiser.* Two finitely
+generated $`A_0`-submodules that each span {lean}`M` over {lean}`A`, filtered by any two
+pseudouniformisers in $`A_0`, induce the same topology.
 
-This is what makes Remark 6.19 well posed in its lattice. The remark says to *choose* a
-finitely generated `M₀` with `A · M₀ = M` and then describes the topology by the family
-`ϖⁿ • M₀`; for that description to name a topology at all, neither the lattice nor the
-pseudouniformiser may matter.
-The ring of definition `P` is still fixed on both sides here, so independence of that remaining
-choice — which Remark 6.19 makes as well — is not proved.
+This is what makes Remark 6.19 well posed in its lattice. The remark says to _choose_ a finitely
+generated {lean}`M₀` with $`A \cdot M_0 = M` and then describes the topology by the family
+$`\varpi^n \cdot M_0`; for that description to name a topology at all, neither the lattice nor the
+pseudouniformiser may matter. The ring of definition {lean}`P` is still fixed on both sides here, so
+independence of that remaining choice — which Remark 6.19 makes as well — is not proved.
 
-Finite generation is required of both lattices. Nothing else is: each already spans `M`, so no
+Finite generation is required of both lattices. Nothing else is: each already spans {lean}`M`, so no
 containment hypothesis between them is needed.
 
-Proposition 6.18(1) asserts something strictly stronger — uniqueness among *all* complete
-first-countable `A`-module topologies, including those given by no lattice — which is not proved
-here. -/
+Proposition 6.18(1) asserts something strictly stronger — uniqueness among _all_ complete
+first-countable {lean}`A`-module topologies, including those given by no lattice — which is not
+proved here. -/
 theorem submodulesBasis_pow_smul_topology_eq (P : PairOfDefinition A) {s t : A}
     (hs : IsPseudoUniformizer s) (ht : IsPseudoUniformizer t)
     (hs0 : s ∈ P.ringOfDefinition) (ht0 : t ∈ P.ringOfDefinition)

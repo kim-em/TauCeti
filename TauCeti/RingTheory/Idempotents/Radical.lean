@@ -17,71 +17,92 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.Algebra.Group.Idempotent
 import TauCeti.Algebra.Polynomial.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unipotent radical attached to an idempotent element
 
-For an element `e` of a semiring `A` that is a compatible `k`-module, the upper-right blocks
-`TauCeti.upperBlocks k e` are the elements `z : A` satisfying `e * z = z` and `z * e = 0`. They
-form a `k`-submodule of square-zero elements. When `A` is a ring and `e` is idempotent, the map
-`y ↦ 1 + e * y * (1 - e)` defines a group homomorphism
-`IsIdempotentElem.radicalHom he : Multiplicative A →* Aˣ` whose range consists of the units
-`u : Aˣ` with `(u : A) - 1 ∈ upperBlocks k e` (`IsIdempotentElem.mem_range_radicalHom_iff`). For
-`A = Matrix n n k`, this recovers the unipotent radical of the parabolic subgroup of `GL n k`
-stabilizing the image of `e`.
+For an element $`e` of a semiring $`A` that is a compatible $`k`-module, the upper-right blocks
+{forward}`TauCeti.upperBlocks` of $`k` and $`e` are the elements $`z : A` satisfying
+$`e \cdot z = z` and $`z \cdot e = 0`. They form a $`k`-submodule of square-zero elements. When $`A`
+is a ring and $`e` is idempotent, the map $`y \mapsto 1 + e \cdot y \cdot (1 - e)` defines a group
+homomorphism {forward}`IsIdempotentElem.radicalHom` of $`he`, from {name}`Multiplicative` $`A` to
+$`A^\times`, whose range consists of the units $`u : A^x` with
+$`(u : A) - 1 \in \operatorname{upperBlocks}(k, e)`
+({forward}`IsIdempotentElem.mem_range_radicalHom_iff`). For {forward_lean}`A = Matrix n n k`, this
+recovers the unipotent radical of the parabolic subgroup of $`\operatorname{GL}(n, k)` stabilizing
+the image of $`e`.
 
-If `A` is a `k`-algebra and a polynomial `p(g)` in `g : A` is a projection onto the image of `e`
-(`e * aeval g p = aeval g p` and `aeval g p * e = e`), then every two-sided translate
-`x = u * g * u'` by elements of this unipotent radical is conjugate to `g` by the explicit
-unipotent unit `he.radicalHom (ofAdd (aeval x p - aeval g p))`
-(`IsIdempotentElem.semiconjBy_radicalHom_aeval_sub`).
+If $`A` is a $`k`-algebra and a polynomial $`p(g)` in $`g : A` is a projection onto the image of
+$`e` ($`e \cdot \operatorname{aeval}(g, p) = \operatorname{aeval}(g, p)` and
+$`\operatorname{aeval}(g, p) \cdot e = e`), then every two-sided translate $`x = u \cdot g \cdot u'`
+by elements of this unipotent radical is conjugate to $`g` by the explicit unipotent unit
+$`\operatorname{radicalHom}_{he}(\operatorname{ofAdd}(\operatorname{aeval}(x, p) - \operatorname{aeval}(g, p)))`
+({forward}`IsIdempotentElem.semiconjBy_radicalHom_aeval_sub`).
 
-The units commuting with an idempotent `e` of a ring, `(Submonoid.centralizer {e}).units` (for a
-coordinate projector of matrices, the block diagonal invertible matrices), normalise the range `N`
-of `he.radicalHom`. For `h` in the centralizer and `u ∈ N` the diagonal blocks
-`e (h u) e + (1 - e) (h u) (1 - e)` recover `h`, so if `h u` lies in a subring containing `e`, so
-does `h`.
+The units commuting with an idempotent $`e` of a ring, the units ({name}`Submonoid.units`) of
+{name}`Submonoid.centralizer` $`\{e\}` (for a coordinate projector of matrices, the block diagonal
+invertible matrices), normalise the range $`N` of $`\operatorname{radicalHom}_{he}`. For $`h` in the
+centralizer and $`u \in N` the diagonal blocks $`e (h u) e + (1 - e) (h u) (1 - e)` recover $`h`, so
+if $`h u` lies in a subring containing $`e`, so does $`h`.
 
 ## Main definitions
 
-* `TauCeti.upperBlocks`: the submodule `{z | e * z = z ∧ z * e = 0}` of upper-right blocks.
-* `IsIdempotentElem.radicalHom`: the homomorphism `y ↦ 1 + e * y * (1 - e)` into `Aˣ`.
+* {forward}`TauCeti.upperBlocks`: the submodule {forward_lean}`{z | e * z = z ∧ z * e = 0}` of
+  upper-right blocks.
+* {forward}`IsIdempotentElem.radicalHom`: the homomorphism $`y \mapsto 1 + e \cdot y \cdot (1 - e)`
+  into $`A^x`.
 
 ## Main results
 
-* `IsIdempotentElem.units_map_radicalHom`: ring homomorphisms carry `he.radicalHom` to the
-  `radicalHom` of the image idempotent.
-* `IsIdempotentElem.mem_range_radicalHom_iff`:
-  `u ∈ he.radicalHom.range ↔ (u : A) - 1 ∈ upperBlocks k e`.
-* `IsIdempotentElem.continuous_radicalHom`: over a topological ring `A`, `he.radicalHom` is
-  continuous.
-* `TauCeti.aeval_sub_aeval_mem_upperBlocks`: if `e * (g * e) = g * e` and `x - g ∈ upperBlocks k e`,
-  then `aeval x p - aeval g p ∈ upperBlocks k e` for every polynomial `p`.
-* `TauCeti.semiconjBy_one_add_aeval_sub` and `IsIdempotentElem.semiconjBy_radicalHom_aeval_sub`:
-  every translate of `g` by the unipotent radical is conjugate to `g` within the unipotent radical.
-* `IsIdempotentElem.units_centralizer_le_normalizer`: the units commuting with `e` normalise the
-  range of `radicalHom`.
-* `IsIdempotentElem.mul_mul_add_mul_mul_of_mem_range` and `IsIdempotentElem.val_mem_of_mul_mem`:
-  the diagonal blocks of `h u` recover `h`, so `h u ∈ S` implies `h ∈ S` for a subring `S`
-  containing `e`.
-* `IsIdempotentElem.radicalHom_sub_eq_idempotentConjUnit` and
-  `IsIdempotentElem.semiconjBy_radicalHom_sub`: if the idempotents `e` and `f` have the same image
-  (`e f = f`, `f e = e`), then the unit `1 + e - f` of `TauCeti.idempotentConjUnit` lies in the
-  range of `radicalHom` and conjugates `e` to `f`.
-* `IsIdempotentElem.isConj_mul_self_of_mem_range_radicalHom`: if `2` is invertible, every element
-  of the range of `radicalHom` is conjugate to its square.
+* {forward}`IsIdempotentElem.units_map_radicalHom`: ring homomorphisms carry
+  {forward}`IsIdempotentElem.radicalHom` of $`he` to the
+  {forward (full := IsIdempotentElem.radicalHom)}`radicalHom` of the image idempotent.
+* {forward}`IsIdempotentElem.mem_range_radicalHom_iff`:
+  $`u \in \operatorname{range}(\operatorname{radicalHom}_{he}) \iff (u : A) - 1 \in \operatorname{upperBlocks}(k, e)`.
+* {forward}`IsIdempotentElem.continuous_radicalHom`: over a topological ring $`A`,
+  {forward}`IsIdempotentElem.radicalHom` of $`he` is continuous.
+* {forward}`TauCeti.aeval_sub_aeval_mem_upperBlocks`: if $`e \cdot (g \cdot e) = g \cdot e` and
+  $`x - g \in \operatorname{upperBlocks}(k, e)`, then
+  $`\operatorname{aeval}(x, p) - \operatorname{aeval}(g, p) \in \operatorname{upperBlocks}(k, e)`
+  for every polynomial $`p`.
+* {forward}`TauCeti.semiconjBy_one_add_aeval_sub` and
+  {forward}`IsIdempotentElem.semiconjBy_radicalHom_aeval_sub`: every translate of $`g` by the
+  unipotent radical is conjugate to $`g` within the unipotent radical.
+* {forward}`IsIdempotentElem.units_centralizer_le_normalizer`: the units commuting with $`e`
+  normalise the range of {forward (full := IsIdempotentElem.radicalHom)}`radicalHom`.
+* {forward}`IsIdempotentElem.mul_mul_add_mul_mul_of_mem_range` and
+  {forward}`IsIdempotentElem.val_mem_of_mul_mem`: the diagonal blocks of $`h u` recover $`h`, so
+  $`h u \in S` implies $`h \in S` for a subring $`S` containing $`e`.
+* {forward}`IsIdempotentElem.radicalHom_sub_eq_idempotentConjUnit` and
+  {forward}`IsIdempotentElem.semiconjBy_radicalHom_sub`: if the idempotents $`e` and $`f` have the
+  same image ($`e f = f`, $`f e = e`), then the unit $`1 + e - f` of
+  {name}`TauCeti.idempotentConjUnit` lies in the range of
+  {forward (full := IsIdempotentElem.radicalHom)}`radicalHom` and conjugates $`e` to $`f`.
+* {forward}`IsIdempotentElem.isConj_mul_self_of_mem_range_radicalHom`: if $`2` is invertible, every
+  element of the range of {forward (full := IsIdempotentElem.radicalHom)}`radicalHom` is conjugate
+  to its square.
 
 ## References
 
-* L. Alpöge, `New.upperBlocks`, `New.radicalHom`, and `New.semiconjBy_radicalHom_aeval_sub` in
-  `src/Lib/General/LinearAlgebra/IdempotentRadical.lean`,
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7>.
-* The centralizer results follow `New.blockDiagonalGroup`, `New.conj_mem_range_radicalHom`,
-  `New.semiconjBy_radicalHom_sub` and `New.isConj_mul_self_of_mem_range_radicalHom` in
-  `src/Lib/Adelic/TraceFormula/CoprimeFactors.lean` of the community Riemann hypothesis repository
-  (https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, Apache 2.0,
-  descended from grh-lean, https://github.com/lsernau/grh-lean). Here the unipotent conjugator is
-  Tau Ceti's `TauCeti.idempotentConjUnit`.
+* L. Alpöge, the source's upper-blocks definition, its radical homomorphism, and its conjugation
+  lemma for polynomial translates in
+  [src/Lib/General/LinearAlgebra/IdempotentRadical.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/dba5aded4bf7/src/Lib/General/LinearAlgebra/IdempotentRadical.lean),
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/dba5aded4bf7`.
+* The centralizer results follow the source's block-diagonal group, its lemma that conjugation
+  preserves the range of the radical homomorphism, its conjugation lemma for idempotents with the
+  same image and its lemma that elements of the range of the radical homomorphism are conjugate to
+  their squares in
+  [src/Lib/Adelic/TraceFormula/CoprimeFactors.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean)
+  of the community Riemann hypothesis repository
+  (https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from grh-lean,
+  https://github.com/lsernau/grh-lean). Here the unipotent conjugator is Tau Ceti's
+  {name}`TauCeti.idempotentConjUnit`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -96,8 +117,8 @@ variable {k A : Type*} [Semiring k] [Semiring A] [Module k A] [SMulCommClass k A
   [IsScalarTower k A A] {e : A}
 
 variable (k e) in
-/-- The upper-right blocks with respect to `e`: elements `z : A` with `e * z = z` and
-`z * e = 0`. -/
+/-- The upper-right blocks with respect to {lean}`e`: elements $`z : A` with $`e \cdot z = z` and
+$`z \cdot e = 0`. -/
 def upperBlocks : Submodule k A where
   carrier := {z : A | e * z = z ∧ z * e = 0}
   add_mem' := by
@@ -108,24 +129,27 @@ def upperBlocks : Submodule k A where
     rintro c z ⟨hez, hze⟩
     exact ⟨by rw [mul_smul_comm, hez], by rw [smul_mul_assoc, hze, smul_zero]⟩
 
-/-- Membership characterization for `TauCeti.upperBlocks`. -/
+/-- Membership characterization for {name}`TauCeti.upperBlocks`. -/
 @[simp]
 theorem mem_upperBlocks_iff {z : A} : z ∈ upperBlocks k e ↔ e * z = z ∧ z * e = 0 :=
   Iff.rfl
 
-/-- Every `y ∈ upperBlocks k e` annihilates any `z` with `e * z = z` on the left. -/
+/-- Every {lean}`y ∈ upperBlocks k e` annihilates any {lean}`z` with $`e \cdot z = z` on the left.
+-/
 theorem mul_eq_zero_of_mem_upperBlocks {y z : A} (hy : y ∈ upperBlocks k e) (hz : e * z = z) :
     y * z = 0 := by
   rw [← hz, ← mul_assoc, (mem_upperBlocks_iff.mp hy).2, zero_mul]
 
-/-- `upperBlocks k e` is stable under left multiplication by any `g` with `e * (g * e) = g * e`. -/
+/-- {lean}`upperBlocks k e` is stable under left multiplication by any {lean}`g` with
+$`e \cdot (g \cdot e) = g \cdot e`. -/
 theorem mul_mem_upperBlocks_left {g z : A} (hg : e * (g * e) = g * e) (hz : z ∈ upperBlocks k e) :
     g * z ∈ upperBlocks k e := by
   obtain ⟨hez, hze⟩ := mem_upperBlocks_iff.mp hz
   exact mem_upperBlocks_iff.mpr ⟨by rw [← hez, ← mul_assoc g, ← mul_assoc, hg],
     by rw [mul_assoc, hze, mul_zero]⟩
 
-/-- `upperBlocks k e` is stable under right multiplication by any `g` with `e * (g * e) = g * e`. -/
+/-- {lean}`upperBlocks k e` is stable under right multiplication by any {lean}`g` with
+$`e \cdot (g \cdot e) = g \cdot e`. -/
 theorem mul_mem_upperBlocks_right {g z : A} (hg : e * (g * e) = g * e) (hz : z ∈ upperBlocks k e) :
     z * g ∈ upperBlocks k e := by
   obtain ⟨hez, -⟩ := mem_upperBlocks_iff.mp hz
@@ -144,14 +168,15 @@ section Ring
 
 variable {A : Type*} [Ring A] {e : A}
 
-/-- For an idempotent `e`, `e * y * (1 - e)` lies in `upperBlocks k e`. -/
+/-- For an idempotent {lean}`e`, $`e \cdot y \cdot (1 - e)` lies in {lean}`upperBlocks k e`. -/
 theorem mul_mul_one_sub_mem_upperBlocks {k : Type*} [Semiring k] [Module k A] [SMulCommClass k A A]
     [IsScalarTower k A A] (he : IsIdempotentElem e) (y : A) :
     e * y * (1 - e) ∈ upperBlocks k e :=
   mem_upperBlocks_iff.mpr ⟨by rw [← mul_assoc, ← mul_assoc, he.eq],
     by rw [mul_assoc, he.one_sub_mul_self, mul_zero]⟩
 
-/-- The homomorphism `y ↦ 1 + e * y * (1 - e)` from `Multiplicative A` to `Aˣ`. -/
+/-- The homomorphism $`y \mapsto 1 + e \cdot y \cdot (1 - e)` from {lean}`Multiplicative A` to
+$`A^x`. -/
 noncomputable def radicalHom (he : IsIdempotentElem e) : Multiplicative A →* Aˣ :=
   MonoidHom.toHomUnits
     { toFun y := 1 + e * y.toAdd * (1 - e)
@@ -163,14 +188,15 @@ noncomputable def radicalHom (he : IsIdempotentElem e) : Multiplicative A →* A
         rw [toAdd_mul]
         linear_combination (norm := noncomm_ring) -h_zero }
 
-/-- Underlying ring element of `IsIdempotentElem.radicalHom`. -/
+/-- Underlying ring element of {name}`IsIdempotentElem.radicalHom`. -/
 @[simp]
 theorem coe_radicalHom (he : IsIdempotentElem e) (y : Multiplicative A) :
     (he.radicalHom y : A) = 1 + e * y.toAdd * (1 - e) := by
   rfl
 
 -- Not `@[simp]`: `coe_radicalHom` rewrites the LHS, and `k` is not determined by it (`simpNF`).
-/-- On an upper-right block `z ∈ upperBlocks k e`, `he.radicalHom (ofAdd z)` is `1 + z`. -/
+/-- On an upper-right block {lean}`z ∈ upperBlocks k e`, {lean}`he.radicalHom (ofAdd z)` is
+$`1 + z`. -/
 theorem coe_radicalHom_of_mem {k : Type*} [Semiring k] [Module k A] [SMulCommClass k A A]
     [IsScalarTower k A A] (he : IsIdempotentElem e) {z : A} (hz : z ∈ upperBlocks k e) :
     (he.radicalHom (ofAdd z) : A) = 1 + z := by
@@ -178,14 +204,15 @@ theorem coe_radicalHom_of_mem {k : Type*} [Semiring k] [Module k A] [SMulCommCla
   rw [coe_radicalHom, toAdd_ofAdd, hez, mul_sub, mul_one, hze, sub_zero]
 
 -- Not `@[simp]`: `coe_radicalHom` rewrites the LHS (`simpNF`).
-/-- Elements of `IsIdempotentElem.radicalHom he` fix `e` under left multiplication. -/
+/-- Elements of {lean}`IsIdempotentElem.radicalHom he` fix {lean}`e` under left multiplication. -/
 theorem coe_radicalHom_mul_self (he : IsIdempotentElem e) (y : Multiplicative A) :
     (he.radicalHom y : A) * e = e := by
   rw [coe_radicalHom, add_mul, one_mul, mul_assoc (e * y.toAdd), he.one_sub_mul_self, mul_zero,
     add_zero]
 
-/-- **Naturality of `radicalHom`.** A ring homomorphism `f : A → B` carrying the idempotent `e` to
-the idempotent `e'` carries `1 + e * y * (1 - e)` to `1 + e' * f y * (1 - e')`. -/
+/-- *Naturality of {name}`radicalHom`.* A ring homomorphism $`f : A \to B` carrying the idempotent
+{lean}`e` to the idempotent {lean}`e'` carries $`1 + e \cdot y \cdot (1 - e)` to
+{lean}`1 + e' * f y * (1 - e')`. -/
 theorem units_map_radicalHom {B F : Type*} [Ring B] [FunLike F A B] [RingHomClass F A B]
     (he : IsIdempotentElem e) {e' : B} (he' : IsIdempotentElem e') (f : F) (hf : f e = e')
     (y : Multiplicative A) :
@@ -195,7 +222,8 @@ theorem units_map_radicalHom {B F : Type*} [Ring B] [FunLike F A B] [RingHomClas
   simp only [Units.coe_map, MonoidHom.coe_ofClass, coe_radicalHom, toAdd_ofAdd, map_add, map_mul,
     map_sub, map_one]
 
-/-- A unit `u : Aˣ` lies in the range of `he.radicalHom` iff `(u : A) - 1 ∈ upperBlocks k e`. -/
+/-- A unit $`u : A^x` lies in the range of {lean}`he.radicalHom` iff
+{lean}`(u : A) - 1 ∈ upperBlocks k e`. -/
 theorem mem_range_radicalHom_iff {k : Type*} [Semiring k] [Module k A] [SMulCommClass k A A]
     [IsScalarTower k A A] (he : IsIdempotentElem e) {u : Aˣ} :
     u ∈ he.radicalHom.range ↔ (u : A) - 1 ∈ upperBlocks k e := by
@@ -207,7 +235,7 @@ theorem mem_range_radicalHom_iff {k : Type*} [Semiring k] [Module k A] [SMulComm
     refine ⟨ofAdd ((u : A) - 1), Units.ext ?_⟩
     rw [he.coe_radicalHom_of_mem hu, add_sub_cancel]
 
-/-- Over a topological ring `A`, `IsIdempotentElem.radicalHom he` is continuous. -/
+/-- Over a topological ring {lean}`A`, {lean}`IsIdempotentElem.radicalHom he` is continuous. -/
 theorem continuous_radicalHom [TopologicalSpace A] [IsTopologicalRing A] (he : IsIdempotentElem e) :
     Continuous he.radicalHom := by
   have hval : Continuous fun y : Multiplicative A ↦ (he.radicalHom y : A) := by
@@ -215,8 +243,8 @@ theorem continuous_radicalHom [TopologicalSpace A] [IsTopologicalRing A] (he : I
     exact continuous_const.add ((continuous_const.mul continuous_toAdd).mul continuous_const)
   exact Continuous.of_coeHom_comp hval
 
-/-- If `e * (g * e) = g * e`, then translating `g` on both sides by elements of `he.radicalHom`
-changes `g` by an element of `upperBlocks k e`. -/
+/-- If $`e \cdot (g \cdot e) = g \cdot e`, then translating {lean}`g` on both sides by elements of
+{lean}`he.radicalHom` changes {lean}`g` by an element of {lean}`upperBlocks k e`. -/
 theorem radicalHom_mul_mul_sub_mem_upperBlocks {k : Type*} [Semiring k] [Module k A]
     [SMulCommClass k A A] [IsScalarTower k A A] (he : IsIdempotentElem e) {g : A}
     (hg : e * (g * e) = g * e) (y z : Multiplicative A) :
@@ -242,7 +270,8 @@ namespace TauCeti
 
 section Algebra
 
-/-- If `e * aeval g p = aeval g p` and `aeval g p * e = e`, then `e * (g * e) = g * e`. -/
+/-- If {lean}`e * aeval g p = aeval g p` and {lean}`aeval g p * e = e`, then
+$`e \cdot (g \cdot e) = g \cdot e`. -/
 theorem mul_mul_eq_mul_of_aeval {k A : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
     {e g : A} {p : k[X]} (h_range : e * aeval g p = aeval g p) (h_fix : aeval g p * e = e) :
     e * (g * e) = g * e := by
@@ -253,8 +282,8 @@ theorem mul_mul_eq_mul_of_aeval {k A : Type*} [CommSemiring k] [Semiring A] [Alg
 
 variable {k A : Type*} [CommSemiring k] [Ring A] [Algebra k A] {e : A}
 
-/-- If `e * (g * e) = g * e` and `x - g ∈ upperBlocks k e`, then `aeval x p - aeval g p` lies in
-`upperBlocks k e` for every polynomial `p`. -/
+/-- If $`e \cdot (g \cdot e) = g \cdot e` and {lean}`x - g ∈ upperBlocks k e`, then
+{lean}`aeval x p - aeval g p` lies in {lean}`upperBlocks k e` for every polynomial {lean}`p`. -/
 theorem aeval_sub_aeval_mem_upperBlocks {g x : A} (hg : e * (g * e) = g * e)
     (hx : x - g ∈ upperBlocks k e) (p : k[X]) : aeval x p - aeval g p ∈ upperBlocks k e := by
   obtain ⟨hx_range, hx_ker⟩ := mem_upperBlocks_iff.mp hx
@@ -276,8 +305,8 @@ theorem aeval_sub_aeval_mem_upperBlocks {g x : A} (hg : e * (g * e) = g * e)
   refine mem_upperBlocks_iff.mpr ⟨?_, by rw [sub_mul, h_image, sub_self]⟩
   linear_combination (norm := noncomm_ring) -h_quot
 
-/-- If `p(g)` is a projection onto the image of `e` and `x - g ∈ upperBlocks k e`, then
-`1 + (aeval x p - aeval g p)` intertwines `x` and `g`. -/
+/-- If $`p(g)` is a projection onto the image of {lean}`e` and {lean}`x - g ∈ upperBlocks k e`, then
+{lean}`1 + (aeval x p - aeval g p)` intertwines {lean}`x` and {lean}`g`. -/
 theorem semiconjBy_one_add_aeval_sub {g x : A} {p : k[X]}
     (h_range : e * aeval g p = aeval g p) (h_fix : aeval g p * e = e)
     (hx : x - g ∈ upperBlocks k e) : SemiconjBy (1 + (aeval x p - aeval g p)) x g := by
@@ -302,9 +331,10 @@ namespace IsIdempotentElem
 
 open TauCeti
 
-/-- If `e` is idempotent, `p(g)` is a projection onto its image, and `x = u * g * u'` with
-`u, u'` in the image of `he.radicalHom`, then `he.radicalHom (ofAdd (aeval x p - aeval g p))`
-conjugates `x` to `g`. -/
+/-- If {lean}`e` is idempotent, $`p(g)` is a projection onto its image, and
+$`x = u \cdot g \cdot u'` with $`u, u'` in the image of {lean}`he.radicalHom`, then
+$`\operatorname{radicalHom}_{he}(\operatorname{ofAdd}(\operatorname{aeval}(x, p) - \operatorname{aeval}(g, p)))`
+conjugates {lean}`x` to {lean}`g`. -/
 theorem semiconjBy_radicalHom_aeval_sub {k A : Type*} [CommSemiring k] [Ring A] [Algebra k A]
     {e : A} (he : IsIdempotentElem e) {g x : Aˣ} {p : k[X]}
     (h_range : e * aeval (g : A) p = aeval (g : A) p)
@@ -323,8 +353,8 @@ section Centralizer
 
 variable {A : Type*} [Ring A] {e : A}
 
-/-- **The centralizer normalises the radical.** The units commuting with the idempotent `e`
-normalise the range of `he.radicalHom`. -/
+/-- *The centralizer normalises the radical.* The units commuting with the idempotent {lean}`e`
+normalise the range of {lean}`he.radicalHom`. -/
 theorem units_centralizer_le_normalizer (he : IsIdempotentElem e) :
     (Submonoid.centralizer {e}).units ≤ Subgroup.normalizer (he.radicalHom.range : Set Aˣ) := by
   have h_conj {h u : Aˣ} (hh : h ∈ (Submonoid.centralizer {e}).units)
@@ -341,8 +371,8 @@ theorem units_centralizer_le_normalizer (he : IsIdempotentElem e) :
   refine fun h hh ↦ Subgroup.mem_normalizer_iff.2 fun u ↦ ⟨h_conj hh, fun hu ↦ ?_⟩
   simpa [mul_assoc] using h_conj (inv_mem hh) hu
 
-/-- For `h` commuting with the idempotent `e` and `u` in the range of `he.radicalHom`, the two
-diagonal blocks of `h u` add up to `h`. -/
+/-- For {lean}`h` commuting with the idempotent {lean}`e` and {lean}`u` in the range of
+{lean}`he.radicalHom`, the two diagonal blocks of $`h u` add up to {lean}`h`. -/
 theorem mul_mul_add_mul_mul_of_mem_range (he : IsIdempotentElem e) {h u : Aˣ}
     (hh : h ∈ (Submonoid.centralizer {e}).units) (hu : u ∈ he.radicalHom.range) :
     e * ((h * u : Aˣ) : A) * e + (1 - e) * ((h * u : Aˣ) : A) * (1 - e) = h := by
@@ -356,8 +386,9 @@ theorem mul_mul_add_mul_mul_of_mem_range (he : IsIdempotentElem e) {h u : Aˣ}
   rw [Units.val_mul, h_first, h_second, mul_assoc, he.one_sub.eq, ← mul_add, add_sub_cancel,
     mul_one]
 
-/-- Let `S` be a subring containing the idempotent `e`, `h` a unit commuting with `e` and `u` in the
-range of `he.radicalHom`. If `h u` lies in `S`, so does `h`. -/
+/-- Let {lean}`S` be a subring containing the idempotent {lean}`e`, {lean}`h` a unit commuting with
+{lean}`e` and {lean}`u` in the range of {lean}`he.radicalHom`. If $`h u` lies in {lean}`S`, so does
+{lean}`h`. -/
 theorem val_mem_of_mul_mem (he : IsIdempotentElem e) {S : Subring A} (heS : e ∈ S) {h u : Aˣ}
     (hh : h ∈ (Submonoid.centralizer {e}).units) (hu : u ∈ he.radicalHom.range)
     (hhu : ((h * u : Aˣ) : A) ∈ S) : (h : A) ∈ S := by
@@ -365,8 +396,9 @@ theorem val_mem_of_mul_mem (he : IsIdempotentElem e) {S : Subring A} (heS : e �
   rw [← he.mul_mul_add_mul_mul_of_mem_range hh hu]
   apply_rules [add_mem, mul_mem]
 
-/-- If the idempotents `e` and `f` have the same image (`e f = f` and `f e = e`), then
-`he.radicalHom (ofAdd (e - f))` is the unit `1 + e - f` of `TauCeti.idempotentConjUnit`. -/
+/-- If the idempotents {lean}`e` and {lean}`f` have the same image ($`e f = f` and $`f e = e`), then
+{lean}`he.radicalHom (ofAdd (e - f))` is the unit $`1 + e - f` of
+{name}`TauCeti.idempotentConjUnit`. -/
 theorem radicalHom_sub_eq_idempotentConjUnit (he : IsIdempotentElem e) {f : A} (hef : e * f = f)
     (hfe : f * e = e) : he.radicalHom (ofAdd (e - f)) = idempotentConjUnit e f hef hfe := by
   have h_mem : e - f ∈ upperBlocks ℕ e :=
@@ -374,15 +406,16 @@ theorem radicalHom_sub_eq_idempotentConjUnit (he : IsIdempotentElem e) {f : A} (
   ext
   rw [he.coe_radicalHom_of_mem h_mem, coe_idempotentConjUnit, add_sub_assoc]
 
-/-- If the idempotents `e` and `f` have the same image (`e f = f` and `f e = e`), then the element
-`he.radicalHom (ofAdd (e - f))` of the radical of `e` conjugates `e` to `f`. -/
+/-- If the idempotents {lean}`e` and {lean}`f` have the same image ($`e f = f` and $`f e = e`), then
+the element {lean}`he.radicalHom (ofAdd (e - f))` of the radical of {lean}`e` conjugates {lean}`e`
+to {lean}`f`. -/
 theorem semiconjBy_radicalHom_sub (he : IsIdempotentElem e) {f : A} (hef : e * f = f)
     (hfe : f * e = e) : SemiconjBy (he.radicalHom (ofAdd (e - f)) : A) e f := by
   rw [SemiconjBy, he.radicalHom_sub_eq_idempotentConjUnit hef hfe, ← Units.mul_inv_eq_iff_eq_mul]
   exact idempotentConjUnit_mul_mul_inv e f hef hfe
 
-/-- If `2` is invertible, every element `m` of the range of `he.radicalHom` is conjugate to `m * m`,
-by the unit `1 + e`. -/
+/-- If $`2` is invertible, every element {lean}`m` of the range of {lean}`he.radicalHom` is
+conjugate to $`m \cdot m`, by the unit $`1 + e`. -/
 theorem isConj_mul_self_of_mem_range_radicalHom [Invertible (2 : A)] (he : IsIdempotentElem e)
     {m : Aˣ} (hm : m ∈ he.radicalHom.range) : IsConj m (m * m) := by
   set c : A := ⅟2

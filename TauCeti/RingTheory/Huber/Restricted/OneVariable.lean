@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Normed.Ring.Ultra
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Complete
 public import TauCeti.RingTheory.MvPowerSeries.Rename
 public import Mathlib.RingTheory.PowerSeries.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two models of the one-variable restricted power-series ring
 
 This file identifies the two models of the one-variable Tate algebra used in Tau Ceti. The Huber
-development uses restricted multivariate power series indexed by `Fin 1`, while Weierstrass
-division uses Mathlib's univariate `PowerSeries`, whose variable type is `Unit`. Renaming the
-variable along `finOneEquiv` identifies their restrictedness conditions and hence gives an
-equivalence between the two subrings.
+development uses restricted multivariate power series indexed by {lean}`Fin 1`, while Weierstrass
+division uses Mathlib's univariate {name}`PowerSeries`, whose variable type is {name}`Unit`.
+Renaming the variable along {name}`finOneEquiv` identifies their restrictedness conditions and hence
+gives an equivalence between the two subrings.
 
 Over a complete nonarchimedean normed ring, the Huber completion agrees with the plain restricted
 series ring. Composing that comparison with the variable-renaming equivalence identifies the
 completed Huber algebra with Mathlib's univariate restricted-series ring.
 
-The comparison is stated over commutative normed rings because Mathlib packages variable
-renaming of power series, `MvPowerSeries.rename`, only over a commutative semiring. The
-ultrametric hypothesis is needed only for the target ring: Mathlib defines
-`PowerSeries.IsRestricted.subring` only under `[IsUltrametricDist R]`. It also makes `R` a
-nonarchimedean ring (`IsUltrametricDist.nonarchimedeanRing`), as the Huber side requires.
+The comparison is stated over commutative normed rings because Mathlib packages variable renaming of
+power series, {name}`MvPowerSeries.rename`, only over a commutative semiring. The ultrametric
+hypothesis is needed only for the target ring: Mathlib defines
+{name}`PowerSeries.IsRestricted.subring` only under {name}`IsUltrametricDist` on $`R`. It also makes
+$`R` a nonarchimedean ring ({name}`IsUltrametricDist.nonarchimedeanRing`), as the Huber side
+requires.
 
-Independently of any norm, the one-variable polynomials `A[T]`, evaluated at the variable, are
-dense in every one-variable weighted ring `A⟨T⟩_T`. This is how facts about `A[T]`, such as
-factorisation into linear factors over an algebraically closed field, reach `A⟨T⟩_T`.
+Independently of any norm, the one-variable polynomials $`A[T]`, evaluated at the variable, are
+dense in every one-variable weighted ring $`A\langle T\rangle_T`. This is how facts about $`A[T]`,
+such as factorisation into linear factors over an algebraically closed field, reach
+$`A\langle T\rangle_T`.
 
 ## Main results
 
-* `TauCeti.Huber.denseRange_eval₂RingHom_weightedX`: evaluation of `A[T]` at the variable has
-  dense range in `A⟨T⟩_T`, and keeps coefficients
-  (`TauCeti.Huber.coeff_eval₂_weightedC_weightedX`).
-* `TauCeti.Huber.isRestricted_renameEquiv_finOne_iff`: renaming the sole variable from `Fin 1`
-  to `Unit` identifies the Huber restrictedness predicate with Mathlib's radius-one one.
-* `TauCeti.Huber.restrictedMvPowerSeriesSubringOneEquiv`: the two uncompleted one-variable
+* {forward}`TauCeti.Huber.denseRange_eval₂RingHom_weightedX`: evaluation of $`A[T]` at the variable
+  has dense range in $`A\langle T\rangle_T`, and keeps coefficients
+  ({forward}`TauCeti.Huber.coeff_eval₂_weightedC_weightedX`).
+* {forward}`TauCeti.Huber.isRestricted_renameEquiv_finOne_iff`: renaming the sole variable from
+  {lean}`Fin 1` to {name}`Unit` identifies the Huber restrictedness predicate with Mathlib's
+  radius-one one.
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesSubringOneEquiv`: the two uncompleted one-variable
   restricted-series models are equivalent as rings.
-* `TauCeti.Huber.weightedRestrictedSubringOneEquiv`: the same equivalence for the trivially
-  weighted ring `R⟨T⟩`, the coordinate ring of the closed unit disc; it preserves coefficients
-  (`TauCeti.Huber.coeff_weightedRestrictedSubringOneEquiv`).
-* `TauCeti.Huber.restrictedMvPowerSeriesCompletionOneEquiv`: over a complete base, the completed
-  Huber model is equivalent to Mathlib's univariate restricted-series ring.
+* {forward}`TauCeti.Huber.weightedRestrictedSubringOneEquiv`: the same equivalence for the trivially
+  weighted ring $`R\langle T\rangle`, the coordinate ring of the closed unit disc; it preserves
+  coefficients ({forward}`TauCeti.Huber.coeff_weightedRestrictedSubringOneEquiv`).
+* {forward}`TauCeti.Huber.restrictedMvPowerSeriesCompletionOneEquiv`: over a complete base, the
+  completed Huber model is equivalent to Mathlib's univariate restricted-series ring.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, §5.6, for restricted power series and their topology.
+* T. Wedhorn, _Adic Spaces_, §5.6, for restricted power series and their topology.
 -/
 
 public section
@@ -63,8 +69,9 @@ section Polynomial
 
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- **One-variable polynomials are dense in `A⟨T⟩_T`**: evaluating `A[T]` at the variable has
-dense range. See Wedhorn 5.49(1) and `TauCeti.Huber.dense_weightedPolynomials`. -/
+/-- *One-variable polynomials are dense in $`A\langle T\rangle_T`*: evaluating $`A[T]` at the
+variable has dense range. See Wedhorn 5.49(1) and {name}`TauCeti.Huber.dense_weightedPolynomials`.
+-/
 theorem denseRange_eval₂RingHom_weightedX {T : Fin 1 → Set A} (hT : IsWeightFamily T) :
     DenseRange (Polynomial.eval₂RingHom (weightedC T hT) (weightedX T hT 0)) := by
   -- the polynomial subring is the image of `MvPolynomial (Fin 1) A`, which factors through `A[T]`
@@ -78,8 +85,8 @@ theorem denseRange_eval₂RingHom_weightedX {T : Fin 1 → Set A} (hT : IsWeight
     ((weightedPolynomialsEquiv hT).symm ⟨f, hf⟩), ?_⟩
   rw [← RingHom.comp_apply, ← hcomp, ← coe_weightedPolynomialsEquiv, RingEquiv.apply_symm_apply]
 
-/-- **Evaluating a polynomial at the variable keeps its coefficients**: the coefficient of `Tⁿ` in
-`p(T) ∈ A⟨T⟩_T` is the `n`-th coefficient of `p`. -/
+/-- *Evaluating a polynomial at the variable keeps its coefficients*: the coefficient of $`T^n` in
+$`p(T) \in A\langle T\rangle_T` is the {lean}`n`-th coefficient of {lean}`p`. -/
 @[simp]
 theorem coeff_eval₂_weightedC_weightedX {T : Fin 1 → Set A} (hT : IsWeightFamily T)
     (p : Polynomial A) (n : ℕ) :
@@ -102,7 +109,7 @@ section Comparison
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 
 omit [IsUltrametricDist R] in
-/-- **Renaming the sole variable preserves restrictedness.** The Huber predicate asks directly
+/-- *Renaming the sole variable preserves restrictedness.* The Huber predicate asks directly
 that the coefficients tend to zero, while Mathlib's radius-one predicate asks the same of their
 norms. The exponent sets are identified by the unique-coordinate equivalence. -/
 theorem isRestricted_renameEquiv_finOne_iff {f : MvPowerSeries (Fin 1) R} :
@@ -121,9 +128,10 @@ theorem isRestricted_renameEquiv_finOne_iff {f : MvPowerSeries (Fin 1) R} :
     exact (PowerSeries.coeff_rename finOneEquiv f _).trans <|
       congrArg (fun m ↦ MvPowerSeries.coeff m f) ((Finsupp.uniqueEquiv (0 : Fin 1)).left_inv n)
 
-/-- **The two one-variable restricted-series models are the same ring.** The Huber model uses
-`Fin 1` as its variable type; Mathlib's `PowerSeries` uses `Unit`. The equivalence is variable
-renaming along `finOneEquiv`, restricted to the subrings whose coefficients tend to zero. -/
+/-- *The two one-variable restricted-series models are the same ring.* The Huber model uses
+{lean}`Fin 1` as its variable type; Mathlib's {name}`PowerSeries` uses {name}`Unit`. The equivalence
+is variable renaming along {name}`finOneEquiv`, restricted to the subrings whose coefficients tend
+to zero. -/
 noncomputable def restrictedMvPowerSeriesSubringOneEquiv :
     restrictedMvPowerSeriesSubring 1 R ≃+*
       PowerSeries.IsRestricted.subring (R := R) 1 where
@@ -149,8 +157,8 @@ theorem coe_restrictedMvPowerSeriesSubringOneEquiv
         (f : MvPowerSeries (Fin 1) R) := by
   simp [restrictedMvPowerSeriesSubringOneEquiv]
 
-/-- The inverse one-variable equivalence renames the sole variable back from `Unit` to `Fin 1`
-on underlying power series. -/
+/-- The inverse one-variable equivalence renames the sole variable back from {name}`Unit` to
+{lean}`Fin 1` on underlying power series. -/
 @[simp]
 theorem coe_restrictedMvPowerSeriesSubringOneEquiv_symm
     (f : PowerSeries.IsRestricted.subring (R := R) 1) :
@@ -159,21 +167,23 @@ theorem coe_restrictedMvPowerSeriesSubringOneEquiv_symm
       MvPowerSeries.renameEquiv R finOneEquiv.symm (f : PowerSeries R) := by
   simp [restrictedMvPowerSeriesSubringOneEquiv]
 
-/-- **The trivially weighted one-variable restricted-series ring is Mathlib's.** The ring
-`R⟨T⟩ = weightedRestrictedSubring (fun _ : Fin 1 ↦ {1}) _`, the coordinate ring of the closed unit
-disc in the Huber development, is the univariate ring of power series restricted at the unit
-radius, after renaming its variable from `Fin 1` to `Unit`. -/
+/-- *The trivially weighted one-variable restricted-series ring is Mathlib's.* The ring
+$`R\langle T\rangle`, namely
+{lean}`weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight`, the
+coordinate ring of the closed unit disc in the Huber development, is the univariate ring of power
+series restricted at the unit radius, after renaming its variable from {lean}`Fin 1` to
+{name}`Unit`. -/
 noncomputable def weightedRestrictedSubringOneEquiv :
     weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight ≃+*
       PowerSeries.IsRestricted.subring (R := R) 1 :=
   (RingEquiv.subringCongr (weightedRestrictedSubring_one_weight (k := 1) (A := R))).trans
     restrictedMvPowerSeriesSubringOneEquiv
 
-/-- The trivially weighted one-variable equivalence is variable renaming on underlying power
-series. It is not a `simp` lemma: on constants and on the variable, where `simp` should land on
-Mathlib's univariate `PowerSeries.C` and `PowerSeries.X`, use
-`coe_weightedRestrictedSubringOneEquiv_weightedC` and
-`coe_weightedRestrictedSubringOneEquiv_weightedX`. -/
+/-- The trivially weighted one-variable equivalence is variable renaming on underlying power series.
+It is not a {tactic}`simp` lemma: on constants and on the variable, where {tactic}`simp` should land
+on Mathlib's univariate {name}`PowerSeries.C` and {name}`PowerSeries.X`, use
+{forward}`coe_weightedRestrictedSubringOneEquiv_weightedC` and
+{forward}`coe_weightedRestrictedSubringOneEquiv_weightedX`. -/
 theorem coe_weightedRestrictedSubringOneEquiv
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight) :
     ((weightedRestrictedSubringOneEquiv f : PowerSeries.IsRestricted.subring (R := R) 1) :
@@ -182,7 +192,7 @@ theorem coe_weightedRestrictedSubringOneEquiv
   simp [weightedRestrictedSubringOneEquiv]
 
 /-- The trivially weighted one-variable equivalence preserves coefficients: the coefficient of
-`Tⁿ` in `f` is the `n`-th coefficient of the corresponding univariate series. -/
+$`T^n` in {lean}`f` is the {lean}`n`-th coefficient of the corresponding univariate series. -/
 @[simp]
 theorem coeff_weightedRestrictedSubringOneEquiv
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R)) isWeightFamily_one_weight)
@@ -194,7 +204,7 @@ theorem coeff_weightedRestrictedSubringOneEquiv
   simp [coe_weightedRestrictedSubringOneEquiv, Subsingleton.elim (finOneEquiv.symm ()) 0]
 
 /-- The inverse trivially weighted one-variable equivalence renames the sole variable back from
-`Unit` to `Fin 1` on underlying power series. -/
+{name}`Unit` to {lean}`Fin 1` on underlying power series. -/
 @[simp]
 theorem coe_weightedRestrictedSubringOneEquiv_symm
     (f : PowerSeries.IsRestricted.subring (R := R) 1) :
@@ -204,15 +214,15 @@ theorem coe_weightedRestrictedSubringOneEquiv_symm
       MvPowerSeries.renameEquiv R finOneEquiv.symm (f : PowerSeries R) := by
   simp [weightedRestrictedSubringOneEquiv]
 
-/-- The trivially weighted one-variable equivalence sends the constant `a` to the constant
-power series `a`. -/
+/-- The trivially weighted one-variable equivalence sends the constant {lean}`a` to the constant
+power series {lean}`a`. -/
 @[simp]
 theorem coe_weightedRestrictedSubringOneEquiv_weightedC (a : R) :
     ((weightedRestrictedSubringOneEquiv (weightedC _ isWeightFamily_one_weight a) :
         PowerSeries.IsRestricted.subring (R := R) 1) : PowerSeries R) = PowerSeries.C a := by
   simp [coe_weightedRestrictedSubringOneEquiv, PowerSeries.C_apply]
 
-/-- The trivially weighted one-variable equivalence sends the variable `T` to the variable of
+/-- The trivially weighted one-variable equivalence sends the variable $`T` to the variable of
 Mathlib's univariate power series. -/
 @[simp]
 theorem coe_weightedRestrictedSubringOneEquiv_weightedX :
@@ -227,7 +237,7 @@ section Complete
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- **The completed one-variable Huber algebra is the univariate restricted-series ring.**
+/-- *The completed one-variable Huber algebra is the univariate restricted-series ring.*
 Completeness identifies the completion with the trivial-weight restricted-series subring; the
 trivial-weight comparison and variable renaming then give the displayed ring equivalence. -/
 noncomputable def restrictedMvPowerSeriesCompletionOneEquiv :
@@ -236,7 +246,7 @@ noncomputable def restrictedMvPowerSeriesCompletionOneEquiv :
   (restrictedMvPowerSeriesCompletionEquiv 1 R).trans weightedRestrictedSubringOneEquiv
 
 /-- The completed comparison sends a restricted series in the canonical dense subring to the
-same series, with its sole variable renamed from `Fin 1` to `Unit`. -/
+same series, with its sole variable renamed from {lean}`Fin 1` to {name}`Unit`. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionOneEquiv_coe
     (f : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set R))
@@ -245,8 +255,8 @@ theorem restrictedMvPowerSeriesCompletionOneEquiv_coe
         (f : restrictedMvPowerSeriesCompletion 1 R) = weightedRestrictedSubringOneEquiv f := by
   simp [restrictedMvPowerSeriesCompletionOneEquiv, RingEquiv.trans_apply]
 
-/-- The inverse completed comparison renames the sole variable back from `Unit` to `Fin 1` and
-then includes the resulting restricted series in the completion. -/
+/-- The inverse completed comparison renames the sole variable back from {name}`Unit` to
+{lean}`Fin 1` and then includes the resulting restricted series in the completion. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionOneEquiv_symm_apply
     (f : PowerSeries.IsRestricted.subring (R := R) 1) :

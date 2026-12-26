@@ -9,16 +9,19 @@ public import Mathlib.Order.Directed
 public import Mathlib.RingTheory.Ideal.Prime
 
 import Mathlib.LinearAlgebra.Span.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of prime ideals
 
 The union of a nonempty directed family of prime ideals, in particular of a nonempty chain, is a
-prime ideal (`Ideal.isPrime_sSup_of_directedOn`). This complements Mathlib's
-`Ideal.sInf_isPrime_of_isChain`, for the intersection of a nonempty chain. Together they show that
-every nonempty chain of primes has a least upper bound and a greatest lower bound among the
-primes, which makes the prime spectrum of a ring whose primes are totally ordered, such as a
-valuation domain, a complete linear order.
+prime ideal ({forward}`Ideal.isPrime_sSup_of_directedOn`). This complements Mathlib's
+{name (scope := "Mathlib.RingTheory.Ideal.Maximal")}`Ideal.sInf_isPrime_of_isChain`, for the
+intersection of a nonempty chain. Together they show that every nonempty chain of primes has a least
+upper bound and a greatest lower bound among the primes, which makes the prime spectrum of a ring
+whose primes are totally ordered, such as a valuation domain, a complete linear order.
 -/
 
 public section

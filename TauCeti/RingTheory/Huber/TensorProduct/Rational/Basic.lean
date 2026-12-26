@@ -8,58 +8,71 @@ module
 public import TauCeti.RingTheory.Huber.AdicHom.Localization
 public import TauCeti.RingTheory.Huber.LocalizationTopology.Restriction
 public import TauCeti.RingTheory.Huber.TensorProduct.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor products of completed localisations
 
-Let `A → B` and `A → C` be adic homomorphisms of Huber rings and `D = B ⊗̂_A C` their separated
-completed tensor ring, with coprojections `inl : B → D` and `inr : C → D`. Localising the factors
-at `s ∈ B` with numerators `T` and at `s' ∈ C` with numerators `T'` and then taking the completed
-tensor product gives the localisation of `D` at the common denominator `inl(s) · inr(s')`:
+Let $`A \to B` and $`A \to C` be adic homomorphisms of Huber rings and $`D = B \hat{\otimes}_A C`
+their separated completed tensor ring, with coprojections $`\operatorname{inl} \colon B \to D` and
+$`\operatorname{inr} \colon C \to D`. Localising the factors at $`s \in B` with numerators $`T` and
+at $`s' \in C` with numerators $`T'` and then taking the completed tensor product gives the
+localisation of $`D` at the common denominator
+$`\operatorname{inl}(s) \cdot \operatorname{inr}(s')`:
 
-```text
+```
 B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩ ≅ D⟨T''/(inl(s) · inr(s'))⟩,
 T'' = ({inl(s)} ∪ inl(T)) · ({inr(s')} ∪ inr(T')).
 ```
 
 These are the numerators of the intersection of two rational subsets
-(`TauCeti.ValuationSpectrum.rationalSubset_inter`): on adic spectra the right-hand side
-corresponds to the intersection of the preimages of `R(T/s)` and `R(T'/s')` under the two
-coprojections, whose preimages are `R(inl(T)/inl(s))` and `R(inr(T')/inr(s'))`
-(`TauCeti.Huber.Pair.Hom.spaComap_preimage_rationalSubset`). So this is the ring-level statement
-that completed rational localisation commutes with completed tensor products, as needed to compare
-the rational subsets of a fibre product of affinoid adic spaces with those of its factors.
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic")}`TauCeti.ValuationSpectrum.rationalSubset_inter`):
+on adic spectra the right-hand side corresponds to the intersection of the preimages of $`R(T/s)`
+and $`R(T'/s')` under the two coprojections, whose preimages are
+$`R(\operatorname{inl}(T)/\operatorname{inl}(s))` and
+$`R(\operatorname{inr}(T')/\operatorname{inr}(s'))`
+({name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair")}`TauCeti.Huber.Pair.Hom.spaComap_preimage_rationalSubset`).
+So this is the ring-level statement that completed rational localisation commutes with completed
+tensor products, as needed to compare the rational subsets of a fibre product of affinoid adic
+spaces with those of its factors.
 
-Both directions of the isomorphism come from universal properties. A map out of `B⟨T/s⟩` is
-determined by a continuous map out of `B` inverting `s` and making the fractions `t/s`
-power-bounded
-(`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`),
-and a map out of the completed tensor ring by compatible continuous maps out of the factors
-(`TauCeti.Huber.CompletedTensor.lift`). The two composites are the identity because continuous maps
-out of either side are determined by their restrictions to `B` and `C`. Only the topological rings
-are compared here; the Huber-pair upgrade on rings of integral elements is in
-`TauCeti.RingTheory.Huber.TensorProduct.Rational.Pair`.
+Both directions of the isomorphism come from universal properties. A map out of
+$`B\langle T/s\rangle` is determined by a continuous map out of $`B` inverting $`s` and making the
+fractions $`t/s` power-bounded
+({name}`TauCeti.Huber.PairOfDefinition.existsUnique_continuous_ringHom_completion_locTopology`), and
+a map out of the completed tensor ring by compatible continuous maps out of the factors
+({name}`TauCeti.Huber.CompletedTensor.lift`). The two composites are the identity because continuous
+maps out of either side are determined by their restrictions to $`B` and $`C`. Only the topological
+rings are compared here; the Huber-pair upgrade on rings of integral elements is in
+{module -checked}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Pair`.
 
 ## Main definitions
 
-* `TauCeti.Huber.CompletedTensor.completionLocEquiv`: the ring isomorphism
-  `B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩ ≃+* D⟨T''/(inl(s) · inr(s'))⟩`.
+* {forward}`TauCeti.Huber.CompletedTensor.completionLocEquiv`: the ring isomorphism
+  $`B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle \simeq_{+*} D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle`.
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocEquiv`: the isomorphism is a
+* {forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocEquiv`: the isomorphism is a
   homeomorphism.
-* `TauCeti.Huber.CompletedTensor.completionLocEquiv_inl_toCompletionLoc` and `…_inr_…`: it sends
-  `b ⊗ 1` and `1 ⊗ c` to the images of `inl(b)` and `inr(c)`.
-* `TauCeti.Huber.CompletedTensor.completionLocEquiv_toCompletion_tmul`,
-  `completionLocEquiv_inl_divBy`, `completionLocEquiv_inr_divBy`: action of `completionLocEquiv` on
-  pure tensors and distinguished fractions.
+* {forward}`TauCeti.Huber.CompletedTensor.completionLocEquiv_inl_toCompletionLoc` and
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocEquiv_inr_toCompletionLoc)}`completionLocEquiv_inr_toCompletionLoc`:
+  it sends $`b \otimes 1` and $`1 \otimes c` to the images of $`\operatorname{inl}(b)` and
+  $`\operatorname{inr}(c)`.
+* {forward}`TauCeti.Huber.CompletedTensor.completionLocEquiv_toCompletion_tmul`,
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocEquiv_inl_divBy)}`completionLocEquiv_inl_divBy`,
+  {forward (full := TauCeti.Huber.CompletedTensor.completionLocEquiv_inr_divBy)}`completionLocEquiv_inr_divBy`:
+  action of {forward (full := TauCeti.Huber.CompletedTensor.completionLocEquiv)}`completionLocEquiv`
+  on pure tensors and distinguished fractions.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51.
 -/
 
 public section
@@ -114,10 +127,13 @@ variable (P : PairOfDefinition B) (T : Finset B) (s : B) (S : Type*) [CommRing S
       insert (inr A B C s') (T'.image (inr A B C)) : Finset _)
     (inl A B C s * inr A B C s') S'')
 
-/-! ### The map `B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩ → D⟨T''/s''⟩` -/
+/-! ### The map
+$`B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle \to D\langle T''/s''\rangle` -/
 
-/-- `B → D → D⟨T''/s''⟩` extends to `B⟨T/s⟩`: `inl(s)` divides the denominator, and `t/s` is the
-fraction `(inl(t) · inr(s'))/(inl(s) · inr(s'))`. -/
+/-- $`B \to D \to D\langle T''/s''\rangle` extends to $`B\langle T/s\rangle`:
+$`\operatorname{inl}(s)` divides the denominator, and $`t/s` is the fraction
+$`(\operatorname{inl}(t) \cdot \operatorname{inr}(s'))/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))`.
+-/
 private theorem existsUnique_leftLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -143,7 +159,7 @@ private theorem existsUnique_leftLoc :
       (Finset.mul_mem_mul (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ ht))
         (Finset.mem_insert_self _ _))
 
-/-- `C → D → D⟨T''/s''⟩` extends to `C⟨T'/s'⟩`. -/
+/-- $`C \to D \to D\langle T''/s''\rangle` extends to $`C\langle T'/s'\rangle`. -/
 private theorem existsUnique_rightLoc :
     letI := locUniformSpace P' T' s' S' hden'
     letI := isUniformAddGroup_locUniformSpace P' T' s' S' hden'
@@ -171,7 +187,8 @@ private theorem existsUnique_rightLoc :
         exact Finset.mul_mem_mul (Finset.mem_insert_self _ _)
           (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ ht')))
 
-/-- The extension `B⟨T/s⟩ → D⟨T''/s''⟩` of `B → D → D⟨T''/s''⟩`. -/
+/-- The extension $`B\langle T/s\rangle \to D\langle T''/s''\rangle` of
+$`B \to D \to D\langle T''/s''\rangle`. -/
 private noncomputable def leftLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -203,7 +220,8 @@ private theorem leftLoc_comp_toCompletionLoc :
       (toCompletionLoc Q _ _ S'' hden'').comp (inl A B C) :=
   (existsUnique_leftLoc P T s S hden T' s' Q S'' hden'').choose_spec.1.2
 
-/-- The extension `C⟨T'/s'⟩ → D⟨T''/s''⟩` of `C → D → D⟨T''/s''⟩`. -/
+/-- The extension $`C\langle T'/s'\rangle \to D\langle T''/s''\rangle` of
+$`C \to D \to D\langle T''/s''\rangle`. -/
 private noncomputable def rightLoc :
     letI := locUniformSpace P' T' s' S' hden'
     letI := isUniformAddGroup_locUniformSpace P' T' s' S' hden'
@@ -235,7 +253,8 @@ private theorem rightLoc_comp_toCompletionLoc :
       (toCompletionLoc Q _ _ S'' hden'').comp (inr A B C) :=
   (existsUnique_rightLoc T s P' T' s' S' hden' Q S'' hden'').choose_spec.1.2
 
-/-- The forward map `B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩ → D⟨T''/s''⟩`. -/
+/-- The forward map
+$`B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle \to D\langle T''/s''\rangle`. -/
 private noncomputable def toLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -441,12 +460,15 @@ private theorem toLoc_inr :
   have _ := isHuberRing_completion_locTopology Q _ _ S'' hden''
   exact lift_inr _ _ _ _ _
 
-/-! ### The map `D⟨T''/s''⟩ → B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩` -/
+/-! ### The map
+$`D\langle T''/s''\rangle \to B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle` -/
 
-/-- The unit `s ⊗ s'` and the power-bounded numerators for the map
-`B ⊗̂_A C → B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩`: its image of `inl(s) · inr(s')` is a unit, and the images of the
-numerators of `inl(T) ∪ {inl(s)}` and `inr(T') ∪ {inr(s')}` are power-bounded multiples of the
-images of `inl(s)` and `inr(s')`. -/
+/-- The unit $`s \otimes s'` and the power-bounded numerators for the map
+$`B \hat{\otimes}_A C \to B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle`: its image of
+$`\operatorname{inl}(s) \cdot \operatorname{inr}(s')` is a unit, and the images of the numerators of
+$`\operatorname{inl}(T) \cup \{\operatorname{inl}(s)\}` and
+$`\operatorname{inr}(T') \cup \{\operatorname{inr}(s')\}` are power-bounded multiples of the images
+of $`\operatorname{inl}(s)` and $`\operatorname{inr}(s')`. -/
 private theorem isUnit_and_exists_isPowerBounded_map_inl_inr :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -520,9 +542,11 @@ private theorem isUnit_and_exists_isPowerBounded_map_inl_inr :
     rw [hf, map_inr, map_inr, ← map_mul, mul_assoc, hs'.val_inv_mul, mul_one]
   exact ⟨hu, hleft, hright⟩
 
-/-- `D → B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩` extends to `D⟨T''/s''⟩`: the denominator becomes the unit
-`s ⊗ s'`, and the fraction of `inl(t) · inr(s')` is `(t/s) ⊗ 1`, the image of a power-bounded
-element under the adic coprojection (symmetrically for `inr(t') · inl(s)`). -/
+/-- $`D \to B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle` extends to
+$`D\langle T''/s''\rangle`: the denominator becomes the unit $`s \otimes s'`, and the fraction of
+$`\operatorname{inl}(t) \cdot \operatorname{inr}(s')` is $`(t/s) \otimes 1`, the image of a
+power-bounded element under the adic coprojection (symmetrically for
+$`\operatorname{inr}(t') \cdot \operatorname{inl}(s)`). -/
 private theorem existsUnique_ofLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -583,7 +607,8 @@ private theorem existsUnique_ofLoc :
   rw [key]
   exact hy.mul hz
 
-/-- The inverse map `D⟨T''/s''⟩ → B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩`. -/
+/-- The inverse map
+$`D\langle T''/s''\rangle \to B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle`. -/
 private noncomputable def ofLoc :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -769,12 +794,15 @@ private theorem ofLoc_comp_toLoc :
     simp only [RingHom.comp_apply, RingHom.id_apply, toLoc_inr, rightLoc_toCompletionLoc,
       ofLoc_toCompletionLoc, map_inr]
 
-/-- **Completed localisations commute with completed tensor products.** For adic homomorphisms
-`A → B` and `A → C` of Huber rings, the completed tensor product `B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩` of
-completed localisations is isomorphic to the completed localisation of `D = B ⊗̂_A C` at the
-denominator `inl(s) · inr(s')` with the numerators `({inl(s)} ∪ inl(T)) · ({inr(s')} ∪ inr(T'))`.
-It sends `b ⊗ 1` and `1 ⊗ c` to the images of `inl(b)` and `inr(c)`, and it is a homeomorphism
-(`TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocEquiv`). -/
+/-- *Completed localisations commute with completed tensor products.* For adic homomorphisms
+$`A \to B` and $`A \to C` of Huber rings, the completed tensor product
+$`B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle` of completed localisations is
+isomorphic to the completed localisation of $`D = B \hat{\otimes}_A C` at the denominator
+$`\operatorname{inl}(s) \cdot \operatorname{inr}(s')` with the numerators
+$`(\{\operatorname{inl}(s)\} \cup \operatorname{inl}(T)) \cdot (\{\operatorname{inr}(s')\} \cup \operatorname{inr}(T'))`.
+It sends $`b \otimes 1` and $`1 \otimes c` to the images of $`\operatorname{inl}(b)` and
+$`\operatorname{inr}(c)`, and it is a homeomorphism
+({forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_completionLocEquiv`). -/
 noncomputable def completionLocEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -820,7 +848,7 @@ noncomputable def completionLocEquiv :
     (toLoc_comp_ofLoc P T s S hden P' T' s' S' hden' Q S'' hden'')
     (ofLoc_comp_toLoc P T s S hden P' T' s' S' hden' Q S'' hden'')
 
-/-- The isomorphism sends `b ⊗ 1` to the image of `inl(b)`. -/
+/-- The isomorphism sends $`b \otimes 1` to the image of $`\operatorname{inl}(b)`. -/
 @[simp] theorem completionLocEquiv_inl_toCompletionLoc (b : B) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -848,7 +876,7 @@ noncomputable def completionLocEquiv :
   exact (toLoc_inl P T s S hden P' T' s' S' hden' Q S'' hden'' _).trans
     (leftLoc_toCompletionLoc P T s S hden T' s' Q S'' hden'' b)
 
-/-- The isomorphism sends `1 ⊗ c` to the image of `inr(c)`. -/
+/-- The isomorphism sends $`1 \otimes c` to the image of $`\operatorname{inr}(c)`. -/
 @[simp] theorem completionLocEquiv_inr_toCompletionLoc (c : C) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -876,7 +904,7 @@ noncomputable def completionLocEquiv :
   exact (toLoc_inr P T s S hden P' T' s' S' hden' Q S'' hden'' _).trans
     (rightLoc_toCompletionLoc T s P' T' s' S' hden' Q S'' hden'' c)
 
-/-- The inverse sends the image of `inl(b)` to `b ⊗ 1`. -/
+/-- The inverse sends the image of $`\operatorname{inl}(b)` to $`b \otimes 1`. -/
 @[simp] theorem completionLocEquiv_symm_toCompletionLoc_inl (b : B) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -904,7 +932,7 @@ noncomputable def completionLocEquiv :
   exact (ofLoc_toCompletionLoc P T s S hden P' T' s' S' hden' Q S'' hden'' _).trans
     (by simp only [map_inl])
 
-/-- The inverse sends the image of `inr(c)` to `1 ⊗ c`. -/
+/-- The inverse sends the image of $`\operatorname{inr}(c)` to $`1 \otimes c`. -/
 @[simp] theorem completionLocEquiv_symm_toCompletionLoc_inr (c : C) :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden
@@ -936,8 +964,8 @@ section
 
 open TensorProduct TauCeti.Localization
 
-/-- On pure tensors of images of `b ∈ B` and `c ∈ C`, `completionLocEquiv` sends
-`ρ_B(b) ⊗ ρ_C(c)` to `ρ_D(b ⊗ c)`. -/
+/-- On pure tensors of images of $`b \in B` and $`c \in C`, {name}`completionLocEquiv` sends
+$`\rho_B(b) \otimes \rho_C(c)` to $`\rho_D(b \otimes c)`. -/
 theorem completionLocEquiv_toCompletion_tmul (b : B) (c : C) :
     withRationalTensor A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden''
@@ -949,8 +977,9 @@ theorem completionLocEquiv_toCompletion_tmul (b : B) (c : C) :
       completionLocEquiv_inl_toCompletionLoc, completionLocEquiv_inr_toCompletionLoc,
       ← Completion.coe_mul]
 
-/-- `completionLocEquiv` sends `(b/s) ⊗ 1` to `(inl(b) · inr(s')) / (inl(s) · inr(s'))` in
-`D⟨T''/s''⟩`. -/
+/-- {name}`completionLocEquiv` sends $`(b/s) \otimes 1` to
+$`(\operatorname{inl}(b) \cdot \operatorname{inr}(s')) / (\operatorname{inl}(s) \cdot \operatorname{inr}(s'))`
+in $`D\langle T''/s''\rangle`. -/
 @[simp] theorem completionLocEquiv_inl_divBy (b : B) :
     withRationalTensor A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden''
@@ -968,8 +997,9 @@ theorem completionLocEquiv_toCompletion_tmul (b : B) (c : C) :
       map_divBy_mul_toCompletionLoc P T s S hden b (inl A (Completion S) (Completion S')),
       toCompletionLoc_apply]
 
-/-- `completionLocEquiv` sends `1 ⊗ (c/s')` to `(inl(s) · inr(c)) / (inl(s) · inr(s'))` in
-`D⟨T''/s''⟩`. -/
+/-- {name}`completionLocEquiv` sends $`1 \otimes (c/s')` to
+$`(\operatorname{inl}(s) \cdot \operatorname{inr}(c)) / (\operatorname{inl}(s) \cdot \operatorname{inr}(s'))`
+in $`D\langle T''/s''\rangle`. -/
 @[simp] theorem completionLocEquiv_inr_divBy (c : C) :
     withRationalTensor A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden''
@@ -1037,7 +1067,9 @@ end
     Continuous (completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden'').symm :=
   continuous_ofLoc P T s S hden P' T' s' S' hden' Q S'' hden''
 
-/-- **`B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩` is `D⟨T''/(inl(s) · inr(s'))⟩` as a topological ring.** -/
+/-- *$`B\langle T/s\rangle \hat{\otimes}_A C\langle T'/s'\rangle` is
+$`D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle` as a topological ring.*
+-/
 theorem isHomeomorph_completionLocEquiv :
     letI := locUniformSpace P T s S hden
     letI := isUniformAddGroup_locUniformSpace P T s S hden

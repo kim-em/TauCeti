@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures and base change of the fraction field
 
-Let `A` be a domain with fraction field `K`, and let `L` be an algebraic extension of `K`. Every
-element of `L` is an element of the integral closure of `A` in `L` divided by an element of `A`.
-Hence the integral closure spans `L` over `K`, and, for any `K`-algebra `K'`, the tensor product
-`K' ⊗[K] L` is spanned over `K'` by the elements `1 ⊗ b` with `b` in the integral closure of `A`
-in `L`.
+Let $`A` be a domain with fraction field $`K`, and let $`L` be an algebraic extension of $`K`. Every
+element of $`L` is an element of the integral closure of $`A` in $`L` divided by an element of $`A`.
+Hence the integral closure spans $`L` over $`K`, and, for any $`K`-algebra $`K'`, the tensor product
+$`K' \otimes_{K} L` is spanned over $`K'` by the elements $`1 \otimes b` with $`b` in the integral
+closure of $`A` in $`L`.
 
 ## Main results
 
-* `TauCeti.span_integralClosure_eq_top`: the integral closure of `A` in `L` spans `L` over `K`.
-* `TauCeti.span_one_tmul_integralClosure_eq_top`: the elements `1 ⊗ b`, for `b` in the integral
-  closure of `A` in `L`, span `K' ⊗[K] L` over `K'`.
+* {forward}`TauCeti.span_integralClosure_eq_top`: the integral closure of $`A` in $`L` spans $`L`
+  over $`K`.
+* {forward}`TauCeti.span_one_tmul_integralClosure_eq_top`: the elements $`1 \otimes b`, for $`b` in
+  the integral closure of $`A` in $`L`, span $`K' \otimes_{K} L` over $`K'`.
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {A K L K' : Type*} [CommRing A] [Field K] [Algebra A K]
   [IsFractionRing A K] [CommRing L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   [Algebra.IsAlgebraic K L]
 
-/-- The integral closure of `A` in `L` spans `L` over `K`: every element of `L` is an element of
-the integral closure divided by a nonzero element of `A`. -/
+/-- The integral closure of {lean}`A` in {lean}`L` spans {lean}`L` over {lean}`K`: every element of
+{lean}`L` is an element of the integral closure divided by a nonzero element of {lean}`A`. -/
 theorem span_integralClosure_eq_top :
     Submodule.span K (integralClosure A L : Set L) = ⊤ := by
   have := IsDomain.of_faithfulSMul A K
@@ -49,8 +53,8 @@ theorem span_integralClosure_eq_top :
 
 variable [CommRing K'] [Algebra K K']
 
-/-- The elements `1 ⊗ b`, for `b` in the integral closure of `A` in `L`, span `K' ⊗[K] L` over
-`K'`. -/
+/-- The elements $`1 \otimes b`, for $`b` in the integral closure of {lean}`A` in {lean}`L`, span
+$`K' \otimes_{K} L` over {lean}`K'`. -/
 theorem span_one_tmul_integralClosure_eq_top :
     Submodule.span K' (Set.range fun b : integralClosure A L => (1 : K') ⊗ₜ[K] (b : L)) = ⊤ := by
   have h := congrArg (Submodule.baseChange K')

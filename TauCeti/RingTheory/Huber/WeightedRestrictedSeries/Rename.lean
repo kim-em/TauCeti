@@ -8,49 +8,66 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Renaming the variables of `A⟨X⟩_T`
+# Renaming the variables of $`A\langle X\rangle_T`
 
-An embedding `e : Fin k ↪ Fin m` of variables renames power series in `k` variables to power
-series in `m` variables, `Xᵢ ↦ X_{e i}`. Renaming preserves weighted restrictedness as soon as each
-weight `T i` lies in the weight `S (e i)` of the variable it is sent to, and so induces a
-continuous ring homomorphism `A⟨X⟩_T → A⟨X⟩_S`.
+An embedding $`e \colon \operatorname{Fin}(k) \hookrightarrow \operatorname{Fin}(m)` of variables
+renames power series in $`k` variables to power series in $`m` variables, $`X_i \mapsto X_{e i}`.
+Renaming preserves weighted restrictedness as soon as each weight $`T(i)` lies in the weight
+$`S(e(i))` of the variable it is sent to, and so induces a continuous ring homomorphism
+$`A\langle X\rangle_T \to A\langle X\rangle_S`.
 
-At the trivial weight these include the two maps `A⟨ζ⟩ → A⟨X, Y⟩`, `ζ ↦ X` and `ζ ↦ Y`, that
-compare the pieces of a two-piece Laurent cover with their overlap in Wedhorn's Lemma 8.33.
+At the trivial weight these include the two maps $`A\langle\zeta\rangle \to A\langle X, Y\rangle`,
+$`\zeta \mapsto X` and $`\zeta \mapsto Y`, that compare the pieces of a two-piece Laurent cover with
+their overlap in Wedhorn's Lemma 8.33.
 
 ## Main definitions
 
-* `TauCeti.Huber.weightedRename`: the ring homomorphism `A⟨X⟩_T → A⟨X⟩_S` induced by an embedding
-  of the variables; `TauCeti.Huber.weightedRenameAlgHom` is its `A`-algebra-homomorphism form, and
-  `TauCeti.Huber.coe_weightedRename` says it is `MvPowerSeries.rename`.
+* {forward}`TauCeti.Huber.weightedRename`: the ring homomorphism
+  $`A\langle X\rangle_T \to A\langle X\rangle_S` induced by an embedding of the variables;
+  {forward}`TauCeti.Huber.weightedRenameAlgHom` is its $`A`-algebra-homomorphism form, and
+  {forward}`TauCeti.Huber.coe_weightedRename` says it is {name}`MvPowerSeries.rename`.
 
 ## Main results
 
-* `TauCeti.Huber.IsWeightedRestricted.rename`: renaming along an embedding carries `T`-restricted
-  series to `S`-restricted ones.
-* `TauCeti.Huber.weightedRename_weightedC` and `TauCeti.Huber.weightedRename_weightedX`: the
-  induced homomorphism fixes the constants and sends `Xᵢ` to `X_{e i}`.
-* `TauCeti.Huber.continuous_weightedRename`: it is continuous.
-* `TauCeti.Huber.weightedRename_injective` and `TauCeti.Huber.weightedRename_inj` (`simp`): it is
-  injective, so equality may be read off after renaming.
-* `TauCeti.Huber.weightedRename_id` and `TauCeti.Huber.weightedRename_comp`: the identity and
-  composition laws, which make the construction functorial in the variables.
+* {forward}`TauCeti.Huber.IsWeightedRestricted.rename`: renaming along an embedding carries
+  $`T`-restricted series to $`S`-restricted ones.
+* {forward}`TauCeti.Huber.weightedRename_weightedC` and
+  {forward}`TauCeti.Huber.weightedRename_weightedX`: the induced homomorphism fixes the constants
+  and sends $`X_i` to $`X_{e i}`.
+* {forward}`TauCeti.Huber.continuous_weightedRename`: it is continuous.
+* {forward}`TauCeti.Huber.weightedRename_injective` and {forward}`TauCeti.Huber.weightedRename_inj`
+  ({tactic}`simp`): it is injective, so equality may be read off after renaming.
+* {forward}`TauCeti.Huber.weightedRename_id` and {forward}`TauCeti.Huber.weightedRename_comp`: the
+  identity and composition laws, which make the construction functorial in the variables.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48, and
-  the proof of Lemma 8.33.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48,
+  and the proof of Lemma 8.33.
 
 ## Provenance
 
-The renaming is Mathlib's `MvPowerSeries.rename`. AINTLIB (`github.com/CBirkbeck/AINTLIB`,
-Apache-2.0) at commit `37bbdaeb9`, `projects/AdicSpaces/Adic spaces/TateAlgebra.lean`, has the two
-trivial-weight maps from its `TateAlgebra A` into `TateAlgebra₂ A` as `posIncl` and `negIncl`,
-built on its own `varInclHom`, with `posIncl_algebraMap` and `posIncl_X` and their `negIncl`
-counterparts. Those are the two trivial-weight instances of `weightedRename` here, which is
-defined for an arbitrary embedding of the variables and arbitrary weights `T i ⊆ S (e i)`.
+The renaming is Mathlib's {name}`MvPowerSeries.rename`. AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit [37bbdaeb9][AINTLIB-37bbdae],
+[projects/AdicSpaces/Adic
+spaces/TateAlgebra.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/TateAlgebra.lean),
+has the two trivial-weight maps from its [TateAlgebra][AINTLIB-76] over $`A` into its second Tate
+algebra type over $`A` as the positive inclusion and the negative inclusion, built on its own
+variable-inclusion homomorphism, with its lemma on the positive inclusion of constants and its
+lemma on the positive inclusion of the variable and their the negative inclusion counterparts.
+Those are the two
+trivial-weight instances of {forward (full := TauCeti.Huber.weightedRename)}`weightedRename` here,
+which is defined for an arbitrary embedding of the variables and arbitrary weights
+$`T(i) \subseteq S(e(i))`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-76]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/TateAlgebra.lean#L76
 -/
 
 public section
@@ -87,10 +104,12 @@ private theorem weightMul_le_weightMul_embDomain (e : Fin k ↪ Fin m) {T : Fin 
 
 variable [TopologicalSpace A]
 
-/-- **Renaming preserves weighted restrictedness**: along an embedding `e` of the variables with
-each `T i ⊆ S (e i)`, a `T`-restricted series renames to an `S`-restricted one. The weights of the
-variables outside the image of `e` are arbitrary. This renames the variables, where
-`TauCeti.Huber.IsWeightedRestricted.map` changes the coefficient ring. -/
+/-- *Renaming preserves weighted restrictedness*: along an embedding {lean}`e` of the variables with
+each $`T(i) \subseteq S(e(i))`, a {lean}`T`-restricted series renames to an {lean}`S`-restricted
+one. The weights of the variables outside the image of {lean}`e` are arbitrary. This renames the
+variables, where
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Map")}`TauCeti.Huber.IsWeightedRestricted.map`
+changes the coefficient ring. -/
 theorem IsWeightedRestricted.rename (e : Fin k ↪ Fin m) {T : Fin k → Set A} {S : Fin m → Set A}
     (hTS : ∀ i, T i ⊆ S (e i)) {f : MvPowerSeries (Fin k) A} (hf : IsWeightedRestricted T f) :
     IsWeightedRestricted S (MvPowerSeries.rename e f) := by
@@ -104,19 +123,21 @@ theorem IsWeightedRestricted.rename (e : Fin k ↪ Fin m) {T : Fin k → Set A} 
 
 variable [NonarchimedeanRing A]
 
-/-- **The homomorphism `A⟨X⟩_T → A⟨X⟩_S` induced by an embedding `e` of the variables**, sending
-`Xᵢ` to `X_{e i}`. Each weight `T i` must lie in the weight `S (e i)` of its image.
+/-- *The homomorphism $`A\langle X\rangle_T \to A\langle X\rangle_S` induced by an embedding
+{lean}`e` of the variables*, sending $`X_i` to $`X_{e i}`. Each weight $`T(i)` must lie in the
+weight $`S(e(i))` of its image.
 
-It moves the variables and keeps the coefficients, where `TauCeti.Huber.weightedMap` moves the
-coefficients along a ring map and keeps the variables. Its values are computed by
-`TauCeti.Huber.coe_weightedRename`. -/
+It moves the variables and keeps the coefficients, where
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Map")}`TauCeti.Huber.weightedMap`
+moves the coefficients along a ring map and keeps the variables. Its values are computed by
+{forward}`TauCeti.Huber.coe_weightedRename`. -/
 noncomputable def weightedRename (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} (hT : IsWeightFamily T) (hS : IsWeightFamily S) (hTS : ∀ i, T i ⊆ S (e i)) :
     weightedRestrictedSubring T hT →+* weightedRestrictedSubring S hS :=
   (MvPowerSeries.rename e).toRingHom.restrict _ _ fun _ hf ↦
     mem_weightedRestrictedSubring.mpr <| (mem_weightedRestrictedSubring.mp hf).rename e hTS
 
-/-- `weightedRename` is `MvPowerSeries.rename` with its domain and codomain cut down. -/
+/-- {name}`weightedRename` is {name}`MvPowerSeries.rename` with its domain and codomain cut down. -/
 @[simp]
 theorem coe_weightedRename (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} {hT : IsWeightFamily T} {hS : IsWeightFamily S} (hTS : ∀ i, T i ⊆ S (e i))
@@ -124,14 +145,14 @@ theorem coe_weightedRename (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     (weightedRename e hT hS hTS f : MvPowerSeries (Fin m) A) =
       MvPowerSeries.rename e (f : MvPowerSeries (Fin k) A) := (rfl)
 
-/-- `weightedRename` fixes the constant series. -/
+/-- {name}`weightedRename` fixes the constant series. -/
 @[simp]
 theorem weightedRename_weightedC (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} {hT : IsWeightFamily T} {hS : IsWeightFamily S} (hTS : ∀ i, T i ⊆ S (e i))
     (a : A) : weightedRename e hT hS hTS (weightedC T hT a) = weightedC S hS a :=
   Subtype.ext (by simp)
 
-/-- The `A`-algebra-homomorphism form of `weightedRename`. -/
+/-- The {lean}`A`-algebra-homomorphism form of {name}`weightedRename`. -/
 noncomputable def weightedRenameAlgHom (e : Fin k ↪ Fin m)
     {T : Fin k → Set A} {S : Fin m → Set A} (hT : IsWeightFamily T) (hS : IsWeightFamily S)
     (hTS : ∀ i, T i ⊆ S (e i)) :
@@ -141,7 +162,7 @@ noncomputable def weightedRenameAlgHom (e : Fin k ↪ Fin m)
     rw [algebraMap_weightedRestrictedSubring, algebraMap_weightedRestrictedSubring]
     exact weightedRename_weightedC e hTS a
 
-/-- The algebra-homomorphism form has the same underlying function as `weightedRename`. -/
+/-- The algebra-homomorphism form has the same underlying function as {name}`weightedRename`. -/
 @[simp]
 theorem weightedRenameAlgHom_apply (e : Fin k ↪ Fin m)
     {T : Fin k → Set A} {S : Fin m → Set A} (hT : IsWeightFamily T) (hS : IsWeightFamily S)
@@ -149,14 +170,14 @@ theorem weightedRenameAlgHom_apply (e : Fin k ↪ Fin m)
     weightedRenameAlgHom e hT hS hTS f = weightedRename e hT hS hTS f := by
   simp [weightedRenameAlgHom]
 
-/-- `weightedRename` sends the variable `Xᵢ` to `X_{e i}`. -/
+/-- {name}`weightedRename` sends the variable $`X_i` to $`X_{e i}`. -/
 @[simp]
 theorem weightedRename_weightedX (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} {hT : IsWeightFamily T} {hS : IsWeightFamily S} (hTS : ∀ i, T i ⊆ S (e i))
     (i : Fin k) : weightedRename e hT hS hTS (weightedX T hT i) = weightedX S hS (e i) :=
   Subtype.ext (by simp)
 
-/-- **`weightedRename` is continuous** for the weighted topologies, so it is a morphism of
+/-- *{name}`weightedRename` is continuous* for the weighted topologies, so it is a morphism of
 topological rings. -/
 theorem continuous_weightedRename (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} (hT : IsWeightFamily T) (hS : IsWeightFamily S) (hTS : ∀ i, T i ⊆ S (e i)) :
@@ -170,16 +191,16 @@ theorem continuous_weightedRename (e : Fin k ↪ Fin m) {T : Fin k → Set A}
   · simpa using weightMul_le_weightMul_embDomain e hTS s _ (mem_weightedNhd.mp hf s)
   · simp [MvPowerSeries.coeff_rename_eq_zero e _ (by rwa [← funext (embDomain_eq_mapDomain e)])]
 
-/-- **`weightedRename` is injective**, because `MvPowerSeries.rename` along an embedding is and
-the coercion to the ambient series ring is. -/
+/-- *{name}`weightedRename` is injective*, because {name}`MvPowerSeries.rename` along an embedding
+is and the coercion to the ambient series ring is. -/
 theorem weightedRename_injective (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} {hT : IsWeightFamily T} {hS : IsWeightFamily S} (hTS : ∀ i, T i ⊆ S (e i)) :
     Function.Injective (weightedRename e hT hS hTS) := fun f g hfg ↦ Subtype.ext <|
   MvPowerSeries.rename_injective e <| by
     simpa only [coe_weightedRename] using congrArg Subtype.val hfg
 
-/-- **Equality after renaming is equality**: the `iff` form of
-`TauCeti.Huber.weightedRename_injective`. -/
+/-- *Equality after renaming is equality*: the biconditional form of
+{name}`TauCeti.Huber.weightedRename_injective`. -/
 @[simp]
 theorem weightedRename_inj (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     {S : Fin m → Set A} {hT : IsWeightFamily T} {hS : IsWeightFamily S} (hTS : ∀ i, T i ⊆ S (e i))
@@ -187,7 +208,7 @@ theorem weightedRename_inj (e : Fin k ↪ Fin m) {T : Fin k → Set A}
     weightedRename e hT hS hTS f = weightedRename e hT hS hTS g ↔ f = g :=
   (weightedRename_injective e hTS).eq_iff
 
-/-- **The identity law**: renaming along `Function.Embedding.refl` is the identity. -/
+/-- *The identity law*: renaming along {name}`Function.Embedding.refl` is the identity. -/
 @[simp]
 theorem weightedRename_id {T : Fin k → Set A} (hT : IsWeightFamily T) :
     weightedRename (Function.Embedding.refl (Fin k)) hT hT (fun i ↦ (subset_rfl : T i ⊆ T i))
@@ -202,9 +223,13 @@ theorem weightedRename_id {T : Fin k → Set A} (hT : IsWeightFamily T) :
       = (f : MvPowerSeries (Fin k) A)
   exact MvPowerSeries.rename_id_apply _
 
-/-- **The composition law**: renaming along a composite embedding is the composite of the
-renamings. With `weightedRename_id` this is what makes `A⟨X⟩_T` functorial in the variables, as
-`weightedMap_comp` and `weightedMap_id` do for the coefficient ring. -/
+/-- *The composition law*: renaming along a composite embedding is the composite of the renamings.
+With {name}`weightedRename_id` this is what makes $`A\langle X\rangle_T` functorial in the
+variables, as
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Map")}`TauCeti.Huber.weightedMap_comp`
+and
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Map")}`TauCeti.Huber.weightedMap_id`
+do for the coefficient ring. -/
 theorem weightedRename_comp {n : ℕ} (e₁ : Fin k ↪ Fin m)
     (e₂ : Fin m ↪ Fin n) {T : Fin k → Set A} {S : Fin m → Set A} {R : Fin n → Set A}
     (hT : IsWeightFamily T) (hS : IsWeightFamily S) (hR : IsWeightFamily R)

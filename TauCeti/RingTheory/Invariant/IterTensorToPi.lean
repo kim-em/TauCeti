@@ -11,43 +11,52 @@ public import TauCeti.RingTheory.PiTensorProduct.Map
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import TauCeti.LinearAlgebra.PiTensorProduct.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iterated Galois map of a group action
 
-Let a monoid `G` act on a commutative `R`-algebra `A` by `R`-algebra endomorphisms. The Galois map
-`TauCeti.MulSemiringAction.tensorToPi R A G : A ⊗[R] A → (G → A)` sends `a ⊗ b` to
-`g ↦ a * g • b`. This file constructs its iterate on the `(k + 1)`-fold tensor power,
+Let a monoid $`G` act on a commutative $`R`-algebra $`A` by $`R`-algebra endomorphisms. The Galois
+map {name}`TauCeti.MulSemiringAction.tensorToPi` $`R`, $`A`, $`G` from $`A \otimes_R A` to $`(G \to A)` sends $`a \otimes b` to
+$`g \mapsto a \cdot g \cdot b`. This file constructs its iterate on the $`(k + 1)`-fold tensor
+power,
 
-  `A^{⊗(k+1)} → (G^k → A)`,  `a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₖ ↦ ((gᵢ)ᵢ ↦ a₀ * g₀ • a₁ * ⋯ * gₖ₋₁ • aₖ)`,
+  $`A^{\otimes(k+1)} \to (G^k \to A)`,
+  $`a_0 \otimes a_1 \otimes \cdots \otimes a_k \mapsto ((g_i)_i \mapsto a_0 \cdot g_0 \cdot a_1 \cdot \cdots \cdot g_{k-1} \cdot a_k)`,
 
-and proves that it is bijective whenever `tensorToPi` is and `G` is finite. When `A` is a finite
-étale `G`-torsor over `R`, so that `Spec A → Spec R` is a torsor under the constant group `G`, this
-identifies the `(k + 1)`-fold fibre power of the cover with `G^k` copies of `Spec A`: the copy
-indexed by `(g₀, …, gₖ₋₁)` consists of the points `(x, g₀⁻¹ • x, …, gₖ₋₁⁻¹ • x)`. The cases
-`k = 0, 1, 2` are the cover, its fibre square and its fibre cube, which carry descent data along
-the cover. The tensor power is Mathlib's `PiTensorProduct` indexed by `Fin (k + 1)`, and the
-group coordinates are indexed by `Fin k`; every group coordinate is measured from the zeroth
-tensor factor, so the map is in vertex rather than edge coordinates.
+and proves that it is bijective whenever
+{forward_lean (ns := TauCeti.MulSemiringAction)}`tensorToPi` is and $`G` is finite. When $`A` is a
+finite étale $`G`-torsor over $`R`, so that $`\operatorname{Spec} A \to \operatorname{Spec} R` is a
+torsor under the constant group $`G`, this identifies the $`(k + 1)`-fold fibre power of the cover
+with $`G^k` copies of $`\operatorname{Spec} A`: the copy indexed by $`(g_0, \ldots, g_{k-1})`
+consists of the points $`(x, g_0^{-1} \cdot x, \ldots, g_{k-1}^{-1} \cdot x)`. The cases
+$`k = 0, 1, 2` are the cover, its fibre square and its fibre cube, which carry descent data along
+the cover. The tensor power is Mathlib's {name}`PiTensorProduct` indexed by
+{forward_lean}`Fin (k + 1)`, and the group coordinates are indexed by {forward_lean}`Fin k`; every
+group coordinate is measured from the zeroth tensor factor, so the map is in vertex rather than edge
+coordinates.
 
 ## Main definitions
 
-* `TauCeti.MulSemiringAction.iterTensorToPi R A G k`: the `R`-algebra map
-  `(⨂[R] _ : Fin (k + 1), A) →ₐ[R] ((Fin k → G) → A)`.
+* {forward}`TauCeti.MulSemiringAction.iterTensorToPi` applied to $`R`, $`A`, $`G` and $`k`: the $`R`-algebra map
+  from $`\bigotimes_{R,\, \_ : \operatorname{Fin}(k + 1)} A` to $`((\operatorname{Fin}(k) \to G) \to A)`.
 
 ## Main results
 
-* `TauCeti.MulSemiringAction.evalAlgHom_comp_iterTensorToPi`: each coordinate is the product map
-  of the actions of the vertices.
-* `TauCeti.MulSemiringAction.iterTensorToPi_tprod`: the value on pure tensors,
-  `a₀ * ∏ i, gᵢ • aᵢ₊₁`.
-* `TauCeti.MulSemiringAction.iterTensorToPi_bijective`: for a finite group `G`, if `tensorToPi` is
-  bijective then so is every `iterTensorToPi`.
+* {forward}`TauCeti.MulSemiringAction.evalAlgHom_comp_iterTensorToPi`: each coordinate is the
+  product map of the actions of the vertices.
+* {forward}`TauCeti.MulSemiringAction.iterTensorToPi_tprod`: the value on pure tensors,
+  $`a_0 \cdot \prod_i g_i \cdot a_{i+1}`.
+* {forward}`TauCeti.MulSemiringAction.iterTensorToPi_bijective`: for a finite group $`G`, if
+  {forward_lean (ns := TauCeti.MulSemiringAction)}`tensorToPi` is bijective then so is every
+  {forward (full := TauCeti.MulSemiringAction.iterTensorToPi)}`iterTensorToPi`.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, §1.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, §1.
 -/
 
 public section
@@ -59,33 +68,34 @@ namespace TauCeti.MulSemiringAction
 variable (R A G : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A] [Monoid G]
   [MulSemiringAction G A] [SMulCommClass G R A]
 
-/-- The iterated Galois map `A^{⊗(k+1)} → (G^k → A)`, sending `a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₖ` to
-`(gᵢ)ᵢ ↦ a₀ * ∏ i, gᵢ • aᵢ₊₁`. The `j`-th tensor factor is moved by the `j`-th vertex
-`Fin.cons 1 g j`, so every group coordinate is measured from the zeroth factor. For `k = 1` its
-value `a₀ * g • a₁` on `a₀ ⊗ a₁` at `g` is that of `tensorToPi R A G`. Each coordinate is the
-product map `PiTensorProduct.productMap` of the actions of the vertices. -/
+/-- The iterated Galois map $`A^{\otimes(k+1)} \to (G^k \to A)`, sending
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_k` to $`(g_i)_i \mapsto a_0 \cdot \prod_i g_i \cdot a_{i+1}`. The $`j`-th tensor
+factor is moved by the $`j`-th vertex {name}`Fin.cons` applied to $`1`, $`g` and $`j`, so every group coordinate is measured from
+the zeroth factor. For $`k = 1` its value $`a_0 \cdot g \cdot a_1` on $`a_0 \otimes a_1` at $`g` is
+that of {lean}`tensorToPi R A G`. Each coordinate is the product map
+{name}`PiTensorProduct.productMap` of the actions of the vertices. -/
 noncomputable def iterTensorToPi (k : ℕ) : (⨂[R] _ : Fin (k + 1), A) →ₐ[R] ((Fin k → G) → A) :=
   AlgHom.pi fun g : Fin k → G ↦
     productMap fun j ↦ MulSemiringAction.toAlgHom R A (Fin.cons (α := fun _ ↦ G) 1 g j)
 
 variable {R A G}
 
-/-- The coordinate of the iterated Galois map at `g : Fin k → G` is the product map
-`PiTensorProduct.productMap` of the actions of the vertices `Fin.cons 1 g j`. -/
+/-- The coordinate of the iterated Galois map at {lean}`g : Fin k → G` is the product map
+{name}`PiTensorProduct.productMap` of the actions of the vertices {name}`Fin.cons` applied to $`1`, $`g` and $`j`. -/
 @[simp]
 theorem evalAlgHom_comp_iterTensorToPi (k : ℕ) (g : Fin k → G) :
     (Pi.evalAlgHom R (fun _ : Fin k → G ↦ A) g).comp (iterTensorToPi R A G k) =
       productMap fun j ↦ MulSemiringAction.toAlgHom R A (Fin.cons (α := fun _ ↦ G) 1 g j) :=
   (rfl)
 
-/-- The iterated Galois map on a pure tensor `a₀ ⊗ a₁ ⊗ ⋯ ⊗ aₖ`. -/
+/-- The iterated Galois map on a pure tensor $`a_0 \otimes a_1 \otimes \cdots \otimes a_k`. -/
 @[simp]
 theorem iterTensorToPi_tprod {k : ℕ} (a : Fin (k + 1) → A) (g : Fin k → G) :
     iterTensorToPi R A G k (tprod R a) g = a 0 * ∏ i, g i • a i.succ := by
   simp [iterTensorToPi, Fin.prod_univ_succ]
 
-/-- If the Galois map `tensorToPi R A G` of a finite group is bijective, so is every iterated Galois
-map `A^{⊗(k+1)} → (G^k → A)`. -/
+/-- If the Galois map {lean}`tensorToPi R A G` of a finite group is bijective, so is every iterated
+Galois map $`A^{\otimes(k+1)} \to (G^k \to A)`. -/
 theorem iterTensorToPi_bijective [Finite G] (h : Function.Bijective (tensorToPi R A G)) (k : ℕ) :
     Function.Bijective (iterTensorToPi R A G k) := by
   classical

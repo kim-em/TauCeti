@@ -8,20 +8,23 @@ module
 public import TauCeti.RingTheory.CentralIdempotent
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner of an idempotent primitive in the centre
 
-Let `b` be a primitive idempotent of the centre of an `R`-algebra `A`. Then the corner `bAb`,
-which is the two-sided ideal `bA` since `b` is central, has no central idempotents besides `0` and
-`1`. A central idempotent `z` of `bA` commutes with every `x ∈ A` through the compression `b x`,
-so it is a central idempotent of `A` with `b z = z b = z`; primitivity of `b` in the centre leaves
-only `z = 0` and `z = b`.
+Let $`b` be a primitive idempotent of the centre of an $`R`-algebra $`A`. Then the corner $`bAb`,
+which is the two-sided ideal $`bA` since $`b` is central, has no central idempotents besides $`0`
+and $`1`. A central idempotent $`z` of $`bA` commutes with every $`x \in A` through the compression
+$`b x`, so it is a central idempotent of $`A` with $`b z = z b = z`; primitivity of $`b` in the
+centre leaves only $`z = 0` and $`z = b`.
 
 ## Main results
 
-* `TauCeti.IsPrimitiveIdempotent.centralIdempotents_corner_subset`: the corner of an idempotent
-  primitive in the centre has no central idempotents besides `0` and `1`.
+* {forward}`TauCeti.IsPrimitiveIdempotent.centralIdempotents_corner_subset`: the corner of an
+  idempotent primitive in the centre has no central idempotents besides $`0` and $`1`.
 -/
 
 public section
@@ -32,10 +35,10 @@ namespace IsPrimitiveIdempotent
 
 variable {R A : Type*} [CommSemiring R] [Ring A] [Algebra R A] {b : Subalgebra.center R A}
 
-/-- **The corner of an idempotent primitive in the centre has no nontrivial central
-idempotents.** If `b` is a primitive idempotent of the centre of `A`, a central idempotent `z` of
-the corner `bA` is a central idempotent of `A` with `b z = z`, so `z` is `0` or `b`. The
-idempotence of `b` in `A`, which indexes the corner, is the argument `he`. -/
+/-- *The corner of an idempotent primitive in the centre has no nontrivial central idempotents.* If
+{lean}`b` is a primitive idempotent of the centre of {lean}`A`, a central idempotent $`z` of the
+corner $`bA` is a central idempotent of {lean}`A` with $`b z = z`, so $`z` is $`0` or {lean}`b`. The
+idempotence of {lean}`b` in {lean}`A`, which indexes the corner, is the argument {lean}`he`. -/
 theorem centralIdempotents_corner_subset (hb : IsPrimitiveIdempotent b)
     (he : IsIdempotentElem (b : A)) : centralIdempotents he.Corner ⊆ {0, 1} := by
   intro z hz

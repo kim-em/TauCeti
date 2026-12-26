@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Finite.Algebra
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 import Mathlib.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plus rings of completed tensor products
@@ -19,16 +22,16 @@ This agrees with the construction using integral closure before completion. In p
 enlarging either factor plus ring enlarges the tensor plus ring, without changing the
 underlying topological ring. No completeness or sheafiness assumption on the inputs is needed.
 
-For a finite algebra `B` over `A` whose base change `C ⊗[A] B` is naturally complete over `C`,
-`TauCeti.Huber.Pair.finiteAlgebra.map_plus_baseChangeEquiv` shows that
-`CompletedTensor.baseChangeEquiv` carries the integral-closure plus ring onto the completed tensor
-plus ring.
+For a finite algebra $`B` over $`A` whose base change $`C \otimes_{A} B` is naturally complete over
+$`C`, {forward}`TauCeti.Huber.Pair.finiteAlgebra.map_plus_baseChangeEquiv` shows that
+{name (full := TauCeti.Huber.CompletedTensor.baseChangeEquiv)}`CompletedTensor.baseChangeEquiv`
+carries the integral-closure plus ring onto the completed tensor plus ring.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, §3,
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, §3,
   proof of Lemma 3.9(i).
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, §2.4,
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, §2.4,
   Definition 2.4.1 and (2.4.3.1).
 -/
 

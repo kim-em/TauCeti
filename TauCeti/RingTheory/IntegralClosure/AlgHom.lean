@@ -8,28 +8,31 @@ module
 public import Mathlib.RingTheory.Polynomial.IsIntegral
 public import TauCeti.FieldTheory.Minpoly.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Testing integrality on characters
 
-Let `B` be a commutative integral algebra over an algebraically closed field `K`, and let
-`R → K → B` be a scalar tower. An element `y : B` is integral over `R` exactly when every
-`K`-algebra homomorphism `χ : B →ₐ[K] K` takes it to an element integral over `R`. If `R` is
-integrally closed in `K`, this is equivalent to every `χ y` lying in the image of `R`.
-The first criterion requires neither injectivity of `R → K` nor integral closedness.
+Let $`B` be a commutative integral algebra over an algebraically closed field $`K`, and let
+$`R \to K \to B` be a scalar tower. An element $`y : B` is integral over $`R` exactly when every
+$`K`-algebra homomorphism $`\chi` from $`B` to $`K` takes it to an element integral over $`R`. If
+$`R` is integrally closed in $`K`, this is equivalent to every $`\chi y` lying in the image of $`R`.
+The first criterion requires neither injectivity of $`R \to K` nor integral closedness.
 
 Finite-dimensional algebras satisfy the integrality hypothesis by instance search. Reducedness
 is unnecessary: the minimal polynomial retains the multiplicities that account for nilpotents.
-Integrality of `y` alone over `K` would not suffice: `K(t)` has no `K`-valued characters.
+Integrality of $`y` alone over $`K` would not suffice: $`K(t)` has no $`K`-valued characters.
 
-For the resulting finite generation of powers, use Mathlib's `IsIntegral.fg_adjoin_singleton`:
-`(Algebra.adjoin R {y}).toSubmodule` is finitely generated and contains every `y ^ n` by
-`Subalgebra.pow_mem` and `Algebra.subset_adjoin`. More explicitly,
-`Submodule.span_range_natDegree_eq_adjoin` identifies it with the span of the first
-`(minpoly R y).natDegree` powers. The finite-span assertion is already in Mathlib.
+For the resulting finite generation of powers, use Mathlib's {name}`IsIntegral.fg_adjoin_singleton`:
+{name}`Subalgebra.toSubmodule` of {name}`Algebra.adjoin` applied to $`R` and $`\{y\}` is finitely
+generated and contains every $`y^n` by {name}`Subalgebra.pow_mem` and {name}`Algebra.subset_adjoin`.
+More explicitly, {name}`Submodule.span_range_natDegree_eq_adjoin` identifies it with the span of the
+first {name}`Polynomial.natDegree` of {name}`minpoly` over $`R` of $`y` powers. The finite-span
+assertion is already in Mathlib.
 
 The forward implications use only that homomorphisms preserve integrality
-(`IsIntegral.map`), and, for the image criterion, that `R` is integrally closed in `K`.
-They require neither algebraic closedness of `K` nor integrality of the whole algebra.
+({name}`IsIntegral.map`), and, for the image criterion, that $`R` is integrally closed in $`K`.
+They require neither algebraic closedness of $`K` nor integrality of the whole algebra.
 
 ## References
 

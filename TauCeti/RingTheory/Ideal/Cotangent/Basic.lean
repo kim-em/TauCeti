@@ -9,52 +9,59 @@ public import Mathlib.RingTheory.Extension.Basic
 import Mathlib.RingTheory.Ideal.Span
 import TauCeti.Algebra.Algebra.Hom
 import TauCeti.RingTheory.RingHom.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent spaces of ideals and kernels
 
-If elements `f₁, f₂, …` generate an ideal `I`, their classes span the conormal module `I ⧸ I²`
-over `R ⧸ I`. Conversely, elements of an ideal `I` of `A` whose images span the cotangent space
-`I ⧸ I ^ 2` over `A` generate `I` modulo `I ^ 2`. For a surjective `R`-algebra homomorphism
-`f : A →ₐ[R] S` onto a module-finite `R`-algebra, if the kernel of `f` is finitely generated over
-`A`, then its cotangent space is finite over `R`. The main case is an augmentation
-`f : A →ₐ[R] R`, whose kernel is the augmentation ideal. A square-zero ideal `I` is isomorphic to
-its cotangent space, which makes `I` a module over `R ⧸ I`. For a surjective `A`-algebra map
-`θ : R →ₐ[A] B` and `μ ∈ ker θ`, multiplication by `μ` descends to an additive map
-`B →+ R ⧸ (ker θ)²` compatible with `θ.kerSquareLift`, and when `ker θ = Ideal.span {ξ}` with `ξ`
-regular its fibers are characterized by multiplication by `θ τ`.
+If elements $`f_1, f_2, \ldots` generate an ideal $`I`, their classes span the conormal module
+$`I / I^2` over $`R / I`. Conversely, elements of an ideal $`I` of $`A` whose images span the
+cotangent space $`I / I^2` over $`A` generate $`I` modulo $`I^2`. For a surjective $`R`-algebra
+homomorphism $`f` from $`A` to $`S` onto a module-finite $`R`-algebra, if the kernel of $`f` is
+finitely generated over $`A`, then its cotangent space is finite over $`R`. The main case is an
+augmentation $`f` from $`A` to $`R`, whose kernel is the augmentation ideal. A square-zero ideal
+$`I` is isomorphic to its cotangent space, which makes $`I` a module over $`R / I`. For a surjective
+$`A`-algebra map $`\theta \colon R \to B` and $`\mu \in \ker \theta`, multiplication by $`\mu`
+descends to an additive map $`B \to R / (\ker \theta)^2` of additive groups compatible with
+{name}`AlgHom.kerSquareLift` of $`\theta`, and when $`\ker \theta = \operatorname{span}\{\xi\}`
+with $`\xi` regular its fibers are characterized by multiplication by $`\theta \tau`.
 
 ## Main declarations
 
-* `Ideal.span_range_toCotangent_eq_top`: the classes of generators of `I` span `I ⧸ I²` over
-  `R ⧸ I`.
-* `Ideal.le_span_sup_sq_of_span_toCotangent_eq_top`: elements whose images span the cotangent
-  space generate the ideal modulo its square.
-* `Ideal.toCotangentEquivOfSqEqBot`: a square-zero ideal is isomorphic to its cotangent space.
-* `AlgHom.finite_cotangent_ker_of_fg`: finite generation of the kernel gives finiteness of its
-  cotangent space over the base.
-* `AlgHom.finite_cotangent_ker`: the noetherian specialization.
-* `AlgHom.smul_cotangent_ker`: on the cotangent space of an augmentation ideal, `A` acts through
-  the augmentation.
-* `AlgHom.kerSquareMul`, `AlgHom.kerSquareMul_apply`, `AlgHom.kerSquareLift_kerSquareMul`,
-  `AlgHom.mul_kerSquareMul`: for surjective `θ : R →ₐ[A] B` and `μ ∈ ker θ`, the additive map
-  `B →+ R ⧸ (ker θ)²` induced by multiplication by `μ`.
-* `AlgHom.map_mul_eq_zero_of_ker_eq_span`, `AlgHom.mk_mul_eq_mk_mul_iff`,
-  `AlgHom.kerSquareMul_eq_mk_mul_iff`: kernel-generator characterization of `AlgHom.kerSquareMul`
-  when `ker θ = Ideal.span {ξ}` with `ξ` regular.
+* {forward}`Ideal.span_range_toCotangent_eq_top`: the classes of generators of $`I` span $`I / I^2`
+  over $`R / I`.
+* {forward}`Ideal.le_span_sup_sq_of_span_toCotangent_eq_top`: elements whose images span the
+  cotangent space generate the ideal modulo its square.
+* {forward}`Ideal.toCotangentEquivOfSqEqBot`: a square-zero ideal is isomorphic to its cotangent
+  space.
+* {forward}`AlgHom.finite_cotangent_ker_of_fg`: finite generation of the kernel gives finiteness of
+  its cotangent space over the base.
+* {forward}`AlgHom.finite_cotangent_ker`: the noetherian specialization.
+* {forward}`AlgHom.smul_cotangent_ker`: on the cotangent space of an augmentation ideal, $`A` acts
+  through the augmentation.
+* {forward}`AlgHom.kerSquareMul`, {forward}`AlgHom.kerSquareMul_apply`,
+  {forward}`AlgHom.kerSquareLift_kerSquareMul`, {forward}`AlgHom.mul_kerSquareMul`: for surjective
+  $`\theta \colon R \to B` (an $`A`-algebra map) and $`\mu \in \ker \theta`, the additive map
+  $`B \to R / (\ker \theta)^2` of additive groups induced by multiplication by $`\mu`.
+* {forward}`AlgHom.map_mul_eq_zero_of_ker_eq_span`, {forward}`AlgHom.mk_mul_eq_mk_mul_iff`,
+  {forward}`AlgHom.kerSquareMul_eq_mk_mul_iff`: kernel-generator characterization of
+  {forward}`AlgHom.kerSquareMul` when $`\ker \theta = \operatorname{span}\{\xi\}` with $`\xi`
+  regular.
 
 ## References
 
-* Mathlib's `Algebra.Extension.Cotangent.finite` provides the generic cotangent-space finiteness
-  result used here.
+* Mathlib's {name}`Algebra.Extension.Cotangent.finite` provides the generic cotangent-space
+  finiteness result used here.
 
 ## Provenance
 
-The `AlgHom.kerSquareMul` section is adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/PadicComparison/HodgeTate/GenericFibre.lean`
-(`New.Variety.thickeningOver.mulMu`, `New.Variety.thickeningOver.mulMu_proj_mul`,
-`New.Variety.thickeningOver.exact_mulMu_proj`).
+The {forward}`AlgHom.kerSquareMul` section is adapted and generalized from grh-lean
+(https://github.com/lsernau/grh-lean, commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
+Apache 2.0, Copyright 2026 Anthropic, PBC), src/Lib/PadicComparison/HodgeTate/GenericFibre.lean
+(New.Variety.thickeningOver.mulMu, New.Variety.thickeningOver.mulMu_proj_mul,
+New.Variety.thickeningOver.exact_mulMu_proj).
 -/
 
 public section
@@ -65,8 +72,8 @@ section
 
 variable {R : Type*} [CommRing R] {I : Ideal R} {ι : Type*}
 
-/-- If the elements `f i` generate `I`, their classes span the conormal module `I ⧸ I²` over
-`R ⧸ I`. -/
+/-- If the elements $`f(i)` generate {lean}`I`, their classes span the conormal module $`I / I^2`
+over $`R / I`. -/
 theorem span_range_toCotangent_eq_top {f : ι → I}
     (hf : Ideal.span (Set.range fun i ↦ (f i : R)) = I) :
     Submodule.span (R ⧸ I) (Set.range fun i ↦ I.toCotangent (f i)) = ⊤ := by
@@ -86,7 +93,7 @@ variable {R : Type*} [CommRing R] (I : Ideal R) [Module.Finite R I]
 instance : Module.Finite R I.Cotangent :=
   .of_surjective I.toCotangent I.toCotangent_surjective
 
-/-- The conormal module of a finitely generated ideal `I` is finite over `R ⧸ I`. -/
+/-- The conormal module of a finitely generated ideal {lean}`I` is finite over $`R / I`. -/
 instance : Module.Finite (R ⧸ I) I.Cotangent :=
   .of_restrictScalars_finite R _ _
 
@@ -96,8 +103,8 @@ section
 
 variable {A : Type*} [CommRing A]
 
-/-- Elements of an ideal `I` whose images span the cotangent space `I ⧸ I ^ 2` over `A` generate
-`I` modulo `I ^ 2`. -/
+/-- Elements of an ideal {lean}`I` whose images span the cotangent space $`I / I^2` over {lean}`A`
+generate {lean}`I` modulo $`I^2`. -/
 theorem le_span_sup_sq_of_span_toCotangent_eq_top (I : Ideal A) {ι : Type*} {f : ι → I}
     (h : Submodule.span A (Set.range (I.toCotangent ∘ f)) = ⊤) :
     I ≤ span (Set.range fun i ↦ (f i : A)) ⊔ I ^ 2 := by
@@ -120,8 +127,8 @@ section SqEqBot
 
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-/-- For a square-zero ideal `I`, the quotient map `I → I ⧸ I²` is an isomorphism of `R`-modules.
-Through it a square-zero ideal is a module over `R ⧸ I`. -/
+/-- For a square-zero ideal {lean}`I`, the quotient map $`I \to I / I^2` is an isomorphism of
+{lean}`R`-modules. Through it a square-zero ideal is a module over $`R / I`. -/
 noncomputable def toCotangentEquivOfSqEqBot (hI : I ^ 2 = ⊥) : I ≃ₗ[R] I.Cotangent :=
   .ofBijective I.toCotangent
     ⟨(injective_iff_map_eq_zero _).mpr fun x hx ↦ by
@@ -172,8 +179,8 @@ section Augmentation
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (s : A →ₐ[R] R)
 
-/-- On the cotangent space of the kernel of an augmentation `s : A →ₐ[R] R`, an element `a` of
-`A` acts as the scalar `s a` of `R`. -/
+/-- On the cotangent space of the kernel of an augmentation {lean}`s : A →ₐ[R] R`, an element
+{lean}`a` of {lean}`A` acts as the scalar {lean}`s a` of {lean}`R`. -/
 theorem smul_cotangent_ker (a : A) (x : (RingHom.ker (s : A →+* R)).Cotangent) :
     a • x = s a • x := by
   rw [← algebraMap_smul A (s a) x, ← sub_eq_zero, ← sub_smul]
@@ -195,7 +202,8 @@ section Mul
 
 variable (θ : R →ₐ[A] B) (hθ : Function.Surjective θ) (μ : R) (hμ : θ μ = 0)
 
-/-- For surjective `θ : R →ₐ[A] B` and `μ ∈ ker θ`, the map `B →+ R ⧸ (ker θ)²`, `θ x ↦ ⟦μ * x⟧`. -/
+/-- For surjective {lean}`θ : R →ₐ[A] B` and $`\mu \in \ker \theta`, the map
+$`B \to R / (\ker \theta)^2` of additive groups, $`\theta(x) \mapsto [\mu x]`. -/
 noncomputable def kerSquareMul : B →+ R ⧸ RingHom.ker (θ : R →+* B) ^ 2 :=
   θ.kerSquareLift.toRingHom.squareZeroMul
     (by exact Ideal.Quotient.lift_surjective_of_surjective _ _ hθ)
@@ -212,14 +220,15 @@ theorem kerSquareMul_apply (x : R) :
 
 -- Cannot be `@[simp]` for the same reason as `AlgHom.kerSquareLift_mk`: `RingHom.ker θ.toRingHom`
 -- in the type of `AlgHom.kerSquareLift` simplifies via `AlgHom.toRingHom_eq_coe`, failing `simpNF`.
-/-- The image of `kerSquareMul` lies in the kernel of `AlgHom.kerSquareLift`. -/
+/-- The image of {name}`kerSquareMul` lies in the kernel of {name}`AlgHom.kerSquareLift`. -/
 theorem kerSquareLift_kerSquareMul (t : B) :
     θ.kerSquareLift (θ.kerSquareMul hθ μ hμ t) = 0 := by
   rw [kerSquareMul, ← AlgHom.coe_toRingHom θ.kerSquareLift,
     ← AlgHom.toRingHom_eq_coe θ.kerSquareLift]
   exact RingHom.map_squareZeroMul _ _ _ _ _ t
 
-/-- Multiplication in `R ⧸ (ker θ)²` acts on `kerSquareMul` through `AlgHom.kerSquareLift`. -/
+/-- Multiplication in $`R / (\ker \theta)^2` acts on {name}`kerSquareMul` through
+{name}`AlgHom.kerSquareLift`. -/
 @[simp]
 theorem mul_kerSquareMul (b : R ⧸ RingHom.ker (θ : R →+* B) ^ 2) (t : B) :
     b * θ.kerSquareMul hθ μ hμ t = θ.kerSquareMul hθ μ hμ (θ.kerSquareLift b * t) := by
@@ -229,14 +238,14 @@ theorem mul_kerSquareMul (b : R ⧸ RingHom.ker (θ : R →+* B) ^ 2) (t : B) :
 
 end Mul
 
-/-- If `ker θ = (ξ)`, then `θ` annihilates every multiple `ξ * τ`. -/
+/-- If $`\ker \theta = (\xi)`, then {lean}`θ` annihilates every multiple $`\xi \cdot \tau`. -/
 theorem map_mul_eq_zero_of_ker_eq_span {θ : R →ₐ[A] B} {ξ : R}
     (hker : RingHom.ker (θ : R →+* B) = Ideal.span {ξ}) (τ : R) : θ (ξ * τ) = 0 := by
   rw [map_mul, ← RingHom.coe_coe θ,
     RingHom.mem_ker.mp (hker.symm ▸ Ideal.mem_span_singleton_self ξ), zero_mul]
 
-/-- When `ker θ = (ξ)` with `ξ` regular, `ξ * x` and `ξ * y` have the same image in
-`R ⧸ (ker θ)²` if and only if `θ x = θ y`. -/
+/-- When $`\ker \theta = (\xi)` with {lean}`ξ` regular, $`\xi \cdot x` and $`\xi \cdot y` have the
+same image in $`R / (\ker \theta)^2` if and only if {lean}`θ x = θ y`. -/
 theorem mk_mul_eq_mk_mul_iff {θ : R →ₐ[A] B} {ξ : R}
     (hker : RingHom.ker (θ : R →+* B) = Ideal.span {ξ}) (hξ : IsRegular ξ) (x y : R) :
     Ideal.Quotient.mk (RingHom.ker (θ : R →+* B) ^ 2) (ξ * x) =
@@ -248,8 +257,8 @@ theorem mk_mul_eq_mk_mul_iff {θ : R →ₐ[A] B} {ξ : R}
   rw [hsub, ← Ideal.mem_span_singleton, ← hker, RingHom.mem_ker, map_sub, sub_eq_zero,
     RingHom.coe_coe]
 
-/-- When `ker θ = (ξ)` with `ξ` regular, `kerSquareMul` for `ξ * τ` sends `a` to the class of
-`ξ * y` if and only if `θ τ * a = θ y`. -/
+/-- When $`\ker \theta = (\xi)` with {lean}`ξ` regular, {name}`kerSquareMul` for $`\xi \cdot \tau`
+sends {lean}`a` to the class of $`\xi \cdot y` if and only if {lean}`θ τ * a = θ y`. -/
 theorem kerSquareMul_eq_mk_mul_iff {θ : R →ₐ[A] B} (hθ : Function.Surjective θ) {ξ τ : R}
     (hker : RingHom.ker (θ : R →+* B) = Ideal.span {ξ}) (hξ : IsRegular ξ) (y : R) (a : B) :
     θ.kerSquareMul hθ (ξ * τ) (θ.map_mul_eq_zero_of_ker_eq_span hker τ) a =

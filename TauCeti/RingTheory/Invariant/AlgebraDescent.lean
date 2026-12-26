@@ -9,49 +9,55 @@ public import Mathlib.RingTheory.IsTensorProduct
 public import TauCeti.RingTheory.Invariant.Basic
 public import TauCeti.RingTheory.IsTensorProduct.Pushout
 public import TauCeti.RingTheory.Invariant.ModuleDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of algebras along a free action of a finite group
 
-Let a finite group `G` act freely on a commutative `A`-algebra `B` by `A`-algebra automorphisms
-with ring of invariants `A`, so that `B` is a finite étale `G`-torsor over `A` when `A → B` is
-injective. A `B`-algebra `C` carries a *semilinear* action of `G` when `G` acts on `C` by ring
-automorphisms with `g • (b • c) = (g • b) • (g • c)` (Mathlib's `SMulDistribClass G B C`). This
-file shows that such a `C` descends to its subalgebra of fixed points `Cᴳ`:
+Let a finite group $`G` act freely on a commutative $`A`-algebra $`B` by $`A`-algebra automorphisms
+with ring of invariants $`A`, so that $`B` is a finite étale $`G`-torsor over $`A` when $`A \to B`
+is injective. A $`B`-algebra $`C` carries a _semilinear_ action of $`G` when $`G` acts on $`C` by
+ring automorphisms with $`g \cdot (b \cdot c) = (g \cdot b) \cdot (g \cdot c)` (Mathlib's
+{name}`SMulDistribClass` for $`G`, $`B`, $`C`). This file shows that such a $`C` descends to its
+subalgebra of fixed points $`C^G`:
 
-* `C` is the base change of the `A`-algebra `Cᴳ` along `A → B`
-  (`TauCeti.MulSemiringAction.isPushout_fixedPoints`), so `B ⊗[A] Cᴳ ≃ₐ[B] C`,
-  `b ⊗ c ↦ b • c`, is `Algebra.IsPushout.equiv A B Cᴳ C`;
-* a `B`-algebra map out of `C` is determined by its values on `Cᴳ`
-  (`TauCeti.MulSemiringAction.algHom_ext_fixedPoints`);
-* every `A`-algebra map `Cᴳ → C'ᴳ` between the fixed points of two such algebras extends uniquely
-  to a `B`-algebra map `C → C'`, and the extension is `G`-equivariant
-  (`TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`); conversely a
-  `G`-equivariant `B`-algebra map restricts to the fixed points
-  (`AlgHom.fixedPointsAlgHom`).
+* $`C` is the base change of the $`A`-algebra $`C^G` along $`A \to B`
+  ({forward}`TauCeti.MulSemiringAction.isPushout_fixedPoints`), so $`B \otimes_A C^G \simeq C` as
+  $`B`-algebras, $`b \otimes c \mapsto b \cdot c`, is
+  {name}`Algebra.IsPushout.equiv` for $`A`, $`B`, $`C^G`, $`C`;
+* a $`B`-algebra map out of $`C` is determined by its values on $`C^G`
+  ({forward}`TauCeti.MulSemiringAction.algHom_ext_fixedPoints`);
+* every $`A`-algebra map $`C^G \to {C'}^G` between the fixed points of two such algebras extends
+  uniquely to a $`B`-algebra map $`C \to C'`, and the extension is $`G`-equivariant
+  ({forward}`TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`); conversely a
+  $`G`-equivariant $`B`-algebra map restricts to the fixed points
+  ({name}`AlgHom.fixedPointsAlgHom`).
 
-So passing to fixed points is effective on objects and fully faithful on `G`-equivariant maps:
-an affine scheme over `Spec B` with a compatible action of `G` is the base change of an affine
-scheme over `Spec A`, and every `G`-equivariant morphism between two such schemes is the base
-change of a unique morphism between their descents. This is
-the affine case of descent along a finite étale Galois cover, for instance the projection of an
-affine scheme with a free action of a finite group to its invariant quotient.
+So passing to fixed points is effective on objects and fully faithful on $`G`-equivariant maps: an
+affine scheme over $`\operatorname{Spec} B` with a compatible action of $`G` is the base change of
+an affine scheme over $`\operatorname{Spec} A`, and every $`G`-equivariant morphism between two such
+schemes is the base change of a unique morphism between their descents. This is the affine case of
+descent along a finite étale Galois cover, for instance the projection of an affine scheme with a
+free action of a finite group to its invariant quotient.
 
-The effectivity statement is the module form `TauCeti.MulSemiringAction.baseChangeInvariantsEquiv`
-applied to `C`, whose invariant submodule is the fixed-point subalgebra.
+The effectivity statement is the module form
+{name}`TauCeti.MulSemiringAction.baseChangeInvariantsEquiv` applied to $`C`, whose invariant
+submodule is the fixed-point subalgebra.
 
 ## Main results
 
-* `TauCeti.MulSemiringAction.isPushout_fixedPoints`: `C = B ⊗[A] Cᴳ`.
-* `TauCeti.MulSemiringAction.algHom_ext_fixedPoints`: `B`-algebra maps out of `C` agreeing on
-  `Cᴳ` are equal.
-* `TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`: descent of morphisms.
+* {forward}`TauCeti.MulSemiringAction.isPushout_fixedPoints`: $`C = B \otimes_A C^G`.
+* {forward}`TauCeti.MulSemiringAction.algHom_ext_fixedPoints`: $`B`-algebra maps out of $`C`
+  agreeing on $`C^G` are equal.
+* {forward}`TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`: descent of morphisms.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, §1.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, §1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
 -/
 
 public section
@@ -68,9 +74,10 @@ section Effective
 variable (A B G) (C : Type*) [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
   [MulSemiringAction G C] [SMulDistribClass G B C] [SMulCommClass G A C]
 
-/-- **Galois descent of algebras.** For a free action of a finite group `G` on `B` with ring of
-invariants `A`, every `B`-algebra `C` with a semilinear action of `G` by ring automorphisms is
-the base change of its fixed points: `B ⊗[A] Cᴳ ≃ₐ[B] C`, `b ⊗ c ↦ b • c`. -/
+/-- *Galois descent of algebras.* For a free action of a finite group {lean}`G` on {lean}`B` with
+ring of invariants {lean}`A`, every {lean}`B`-algebra {lean}`C` with a semilinear action of
+{lean}`G` by ring automorphisms is the base change of its fixed points: $`B \otimes_A C^G \simeq C`
+as $`B`-algebras, $`b \otimes c \mapsto b \cdot c`. -/
 theorem isPushout_fixedPoints [Finite G] [Algebra.IsInvariant A B G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤) :
     Algebra.IsPushout A B (FixedPoints.subalgebra A C G) C where
@@ -91,9 +98,9 @@ variable {C C' : Type*} [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower 
 
 variable [Finite G] [Algebra.IsInvariant A B G]
 
-/-- **Descent of morphisms, uniqueness.** For a free action of a finite group `G` on `B` with ring
-of invariants `A`, two `B`-algebra maps out of a `B`-algebra `C` with semilinear action are equal
-once they agree on the fixed points `Cᴳ`. -/
+/-- *Descent of morphisms, uniqueness.* For a free action of a finite group {lean}`G` on {lean}`B`
+with ring of invariants {lean}`A`, two {lean}`B`-algebra maps out of a {lean}`B`-algebra {lean}`C`
+with semilinear action are equal once they agree on the fixed points $`C^G`. -/
 theorem algHom_ext_fixedPoints
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤)
     {D : Type*} [Semiring D] [Algebra A D] [Algebra B D] [IsScalarTower A B D] {f f' : C →ₐ[B] D}
@@ -103,11 +110,12 @@ theorem algHom_ext_fixedPoints
     ext x
     exact h x)
 
-/-- **Descent of morphisms.** For a free action of a finite group `G` on `B` with ring of
-invariants `A`, and `B`-algebras `C`, `C'` with semilinear actions of `G`, every `A`-algebra map
-`φ : Cᴳ →ₐ[A] C'ᴳ` extends to a unique `B`-algebra map `f : C →ₐ[B] C'`, and this extension is
-`G`-equivariant. Together with `AlgHom.fixedPointsAlgHom`, this identifies `G`-equivariant
-`B`-algebra maps `C → C'` with `A`-algebra maps `Cᴳ → C'ᴳ`. -/
+/-- *Descent of morphisms.* For a free action of a finite group {lean}`G` on {lean}`B` with ring of
+invariants {lean}`A`, and {lean}`B`-algebras {lean}`C`, {lean}`C'` with semilinear actions of
+{lean}`G`, every {lean}`A`-algebra map $`\varphi : C^G \to {C'}^G` extends to a unique
+{lean}`B`-algebra map $`f : C \to C'`, and this extension is {lean}`G`-equivariant. Together with
+{name}`AlgHom.fixedPointsAlgHom`, this identifies {lean}`G`-equivariant {lean}`B`-algebra maps
+$`C \to C'` with {lean}`A`-algebra maps $`C^G \to {C'}^G`. -/
 theorem existsUnique_algHom_extend_fixedPoints
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤)
     (φ : FixedPoints.subalgebra A C G →ₐ[A] FixedPoints.subalgebra A C' G) :

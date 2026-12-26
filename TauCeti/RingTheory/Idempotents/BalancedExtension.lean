@@ -7,14 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced extension of principal idempotent ideals
 
-Along any ring homomorphism `f : R →+* S` of possibly noncommutative rings, the balanced extension
-of scalars `TauCeti.BalancedExtension f (Ideal.span {e})` of the principal left ideal `Re` generated
-by an idempotent `e : R` is `S`-linearly isomorphic to the principal left ideal `S f(e)`
-(`IsIdempotentElem.balancedExtensionSpanSingletonEquiv`).
+Along any ring homomorphism $`f : R \to S` (a {name}`RingHom`) of possibly noncommutative rings,
+the balanced extension of scalars {name}`TauCeti.BalancedExtension` along $`f` of the principal
+left ideal $`\operatorname{Re}` (the {name}`Ideal.span` of $`\{e\}`) generated
+by an idempotent $`e : R` is $`S`-linearly isomorphic to the principal left ideal $`S f(e)`
+({forward}`IsIdempotentElem.balancedExtensionSpanSingletonEquiv`).
 -/
 
 public section
@@ -49,8 +53,8 @@ private theorem balancedExtensionSpanSingletonInv_apply (e : R)
       y.val • TauCeti.BalancedExtension.tmul f (1 : S) (TauCeti.spanSingletonGenerator e) :=
   (rfl)
 
-/-- Along any ring homomorphism `f : R →+* S`, balanced extension of scalars sends the principal
-left ideal `Re` of an idempotent `e` to `S f(e)`. -/
+/-- Along any ring homomorphism {lean}`f : R →+* S`, balanced extension of scalars sends the
+principal left ideal $`\operatorname{Re}` of an idempotent {lean}`e` to $`S f(e)`. -/
 noncomputable def _root_.IsIdempotentElem.balancedExtensionSpanSingletonEquiv
     {e : R} (he : IsIdempotentElem e) :
     TauCeti.BalancedExtension f (Ideal.span {e} : Ideal R) ≃ₗ[S]

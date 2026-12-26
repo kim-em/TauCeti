@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weighted monomials in subrings of `A⟨X⟩_T`
+# Weighted monomials in subrings of $`A\langle X\rangle_T`
 
-For a weight family `T = (T₁, …, Tₖ)` of subsets of a nonarchimedean ring `A`, the weighted
-variables `t Xᵢ` with `t ∈ Tᵢ` generate the weighted monomials `t Xν` with `t ∈ Tν`, and together
-with constants from a subring `R ⊆ A` they generate every monomial `a Xν` with `a ∈ Tν · R`. These
-membership statements hold for arbitrary subrings of `A⟨X⟩_T` and are the polynomial part of the
-generation results for `R⟨X⟩_T`.
+For a weight family $`T = (T_1, \ldots, T_k)` of subsets of a nonarchimedean ring $`A`, the weighted
+variables $`t X_i` with $`t \in T_i` generate the weighted monomials $`t X^\nu` with $`t \in T^\nu`,
+and together with constants from a subring $`R \subseteq A` they generate every monomial $`a X^\nu`
+with $`a \in T^\nu \cdot R`. These membership statements hold for arbitrary subrings of
+$`A\langle X\rangle_T` and are the polynomial part of the generation results for
+$`R\langle X\rangle_T`.
 
 ## Main results
 
-* `TauCeti.Huber.weightedC_mul_weightedX_mem_weightedSubring`: `R⟨X⟩_T` contains the weighted
-  variables `t Xᵢ`.
-* `TauCeti.Huber.weightedPolynomialHom_monomial_mem`: a subring containing the weighted variables
-  contains the weighted monomials `t Xν`.
-* `TauCeti.Huber.weightedPolynomialHom_monomial_mem_of_mem_weightMul`: a subring containing the
-  constants from `R` and the weighted monomials contains every monomial `a Xν` with
-  `a ∈ Tν · R`.
+* {forward}`TauCeti.Huber.weightedC_mul_weightedX_mem_weightedSubring`: $`R\langle X\rangle_T`
+  contains the weighted variables $`t X_i`.
+* {forward}`TauCeti.Huber.weightedPolynomialHom_monomial_mem`: a subring containing the weighted
+  variables contains the weighted monomials $`t X^\nu`.
+* {forward}`TauCeti.Huber.weightedPolynomialHom_monomial_mem_of_mem_weightMul`: a subring containing
+  the constants from $`R` and the weighted monomials contains every monomial $`a X^\nu` with
+  $`a \in T^\nu \cdot R`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48 for
-  `A⟨X⟩_T`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48
+  for $`A\langle X\rangle_T`.
 -/
 
 public section
@@ -42,7 +46,8 @@ variable {k : ℕ} {A : Type*} [CommRing A] [TopologicalSpace A] [Nonarchimedean
   {T : Fin k → Set A} (hT : IsWeightFamily T)
 
 variable {hT} in
-/-- `R⟨X⟩_T` contains the weighted variables `t Xᵢ` with `t ∈ Tᵢ`, for any subring `R`. -/
+/-- $`R\langle X\rangle_T` contains the weighted variables $`t X_i` with $`t \in T_i`, for any
+subring {lean}`R`. -/
 theorem weightedC_mul_weightedX_mem_weightedSubring {R : Subring A} {i : Fin k} {t : A}
     (ht : t ∈ T i) : weightedC T hT t * weightedX T hT i ∈ weightedSubring T hT R := by
   have h : weightedPolynomialHom T hT (MvPolynomial.monomial (Finsupp.single i 1) t) ∈
@@ -52,8 +57,8 @@ theorem weightedC_mul_weightedX_mem_weightedSubring {R : Subring A} {i : Fin k} 
         (by rwa [weightPow_single, pow_one]) R.one_mem
   simpa [← MvPolynomial.C_mul_X_eq_monomial] using h
 
-/-- A subring of `A⟨X⟩_T` containing every weighted variable `t Xᵢ` with `t ∈ Tᵢ` contains every
-weighted monomial `t Xν` with `t ∈ Tν`. -/
+/-- A subring of $`A\langle X\rangle_T` containing every weighted variable $`t X_i` with
+$`t \in T_i` contains every weighted monomial $`t X^\nu` with $`t \in T^\nu`. -/
 theorem weightedPolynomialHom_monomial_mem {B : Subring (weightedRestrictedSubring T hT)}
     (hX : ∀ i, ∀ t ∈ T i, weightedC T hT t * weightedX T hT i ∈ B) (ν : Fin k →₀ ℕ) :
     ∀ t ∈ weightPow T ν, weightedPolynomialHom T hT (MvPolynomial.monomial ν t) ∈ B := by
@@ -82,8 +87,9 @@ theorem weightedPolynomialHom_monomial_mem {B : Subring (weightedRestrictedSubri
         weightedPolynomialHom_X]
       exact mul_mem (ih a ha) (hX i b hb)
 
-/-- A subring of `A⟨X⟩_T` containing the constants from `R` and every weighted monomial `t Xν`
-with `t ∈ Tν` contains every monomial `a Xν` with `a ∈ Tν · R`. -/
+/-- A subring of $`A\langle X\rangle_T` containing the constants from {lean}`R` and every weighted
+monomial $`t X^\nu` with $`t \in T^\nu` contains every monomial $`a X^\nu` with
+$`a \in T^\nu \cdot R`. -/
 theorem weightedPolynomialHom_monomial_mem_of_mem_weightMul
     {Q : Subring (weightedRestrictedSubring T hT)} {R : Subring A}
     (hC : ∀ a ∈ R, weightedC T hT a ∈ Q)

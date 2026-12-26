@@ -14,55 +14,60 @@ public import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.RingTheory.Subsemiring.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's method for restricted power series with integral coefficients
 
-Let `C` be a complete topological ring with a pair of definition whose ring of definition `A₀`
-contains an element `ϖ` that is a unit of `C`, such as a pseudouniformiser. Let `F` be a
-restricted power series in `N` variables with coefficients in `A₀`, evaluated at points of `A₀^N`
-by `TauCeti.Huber.weightedEval`. This file proves the multivariable Newton–Hensel lemma for such
-series, with a Jacobian matrix that is only invertible up to a power of `ϖ`.
+Let $`C` be a complete topological ring with a pair of definition whose ring of definition $`A_0`
+contains an element $`\varpi` that is a unit of $`C`, such as a pseudouniformiser. Let $`F` be a
+restricted power series in $`N` variables with coefficients in $`A_0`, evaluated at points of
+$`A_0^N` by {name}`TauCeti.Huber.weightedEval`. This file proves the multivariable Newton–Hensel
+lemma for such series, with a Jacobian matrix that is only invertible up to a power of $`\varpi`.
 
-The values of `F` at points of `A₀^N` lie in `A₀`
-(`TauCeti.Huber.weightedEval_mem`). More precisely, Taylor's estimate holds
-termwise: if
-`x ≡ t mod ϖᵃ` and `x' ≡ x mod ϖᵇ` with `a ≤ b`, then
-`F(x') - F(x) - ∑ⱼ ∂ⱼF(t) (x'ⱼ - xⱼ)` lies in `ϖ^(a + b) A₀`. Each term of this sum is a
-coefficient of `F` times the corresponding estimate for a monomial
-(`MvPolynomial.mul_dvd_eval_sub_eval_sub_sum_pderiv`), and `ϖ^(a + b) A₀` is closed. Partial
-derivatives are the formal ones, `MvPowerSeries.pderiv`; no division by integers occurs, so the
-results hold in every characteristic.
+The values of $`F` at points of $`A_0^N` lie in $`A_0` ({name}`TauCeti.Huber.weightedEval_mem`).
+More precisely, Taylor's estimate holds termwise: if $`x \equiv t \bmod \varpi^a` and
+$`x' \equiv x \bmod \varpi^b` with $`a \le b`, then
+$`F(x') - F(x) - \sum_j \partial_j F(t) (x'_j - x_j)` lies in $`\varpi^{a + b} A_0`. Each term of
+this sum is a coefficient of $`F` times the corresponding estimate for a monomial
+({name}`MvPolynomial.mul_dvd_eval_sub_eval_sub_sum_pderiv`), and $`\varpi^{a + b} A_0` is closed.
+Partial derivatives are the formal ones, {name}`MvPowerSeries.pderiv`; no division by integers
+occurs, so the results hold in every characteristic.
 
-With `a = k + 1` this is the linearisation hypothesis of the quantitative Newton method
-`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_mul_eq_pow_smul`, applied to `A₀`, which is
-`ϖ`-adically complete when `ϖ` is a pseudouniformiser and `C` is Hausdorff. Writing `J(t)` for
-the Jacobian matrix `(∂ⱼFᵢ(t))`, if `M J(t) = ϖᵏ` for an integral matrix `M` and
-`F(t) ∈ ϖ^(2k + 1) A₀^N`, then `F` has exactly one zero in `t + ϖ^(k + 1) A₀^N`, and
-`F(t) ∈ ϖᵉ A₀^N` puts that zero in `t + ϖ^(e - k) A₀^N`.
+With $`a = k + 1` this is the linearisation hypothesis of the quantitative Newton method
+{name}`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_mul_eq_pow_smul`, applied to $`A_0`, which is
+$`\varpi`-adically complete when $`\varpi` is a pseudouniformiser and $`C` is Hausdorff. Writing
+$`J(t)` for the Jacobian matrix $`(\partial_j F_i(t))`, if $`M J(t) = \varpi^k` for an integral
+matrix $`M` and $`F(t) \in \varpi^{2k + 1} A_0^N`, then $`F` has exactly one zero in
+$`t + \varpi^{k + 1} A_0^N`, and $`F(t) \in \varpi^e A_0^N` puts that zero in
+$`t + \varpi^{e - k} A_0^N`.
 
 ## Main results
 
-* `TauCeti.Huber.weightedEval_sub_weightedEval_sub_sum_mem_pow_smul`: Taylor's estimate
-  `F(x') - F(x) - ∑ⱼ ∂ⱼF(t) (x'ⱼ - xⱼ) ∈ ϖ^(a + b) A₀`.
-* `TauCeti.Huber.weightedEval_sub_mem_pow_smul`: first-order congruence
-  `g(u) - g(t) ∈ ϖ^m A₀` for `u ≡ t mod ϖ^m`.
-* `TauCeti.Huber.weightedEval_mem_pow_smul_of_coeff`: `g(t) ∈ ϖ^m A₀` when all coefficients of `g`
-  lie in `ϖ^m A₀`.
-* `TauCeti.Huber.existsUnique_weightedEval_eq_zero`: Newton's method, the existence and
-  uniqueness of a zero in `t + ϖ^(k + 1) A₀^N`.
-* `TauCeti.Huber.pow_dvd_sub_of_weightedEval_eq_zero`: the error bound `u ≡ t mod ϖ^(e - k)`.
-* `TauCeti.Huber.exists_mul_jacobianMatrix_eq_pow_smul_one_of_dvd` and
-  `TauCeti.Huber.exists_mul_jacobianMatrix_eq_pow_smul_one_of_coeff_mem`: stability of a
-  `ϖᵏ`-scaled Jacobian inverse under `ϖ^(k + 1)`-perturbations of the point or coefficients.
-* `TauCeti.Huber.eq_of_weightedEval_eq_zero`: local uniqueness of zeros in `t + ϖ^(k + 1) A₀^N`
-  without a residual hypothesis on `F(t)`.
+* {forward}`TauCeti.Huber.weightedEval_sub_weightedEval_sub_sum_mem_pow_smul`: Taylor's estimate
+  $`F(x') - F(x) - \sum_j \partial_j F(t) (x'_j - x_j) \in \varpi^{a + b} A_0`.
+* {forward}`TauCeti.Huber.weightedEval_sub_mem_pow_smul`: first-order congruence
+  $`g(u) - g(t) \in \varpi^m A_0` for $`u \equiv t \bmod \varpi^m`.
+* {forward}`TauCeti.Huber.weightedEval_mem_pow_smul_of_coeff`: $`g(t) \in \varpi^m A_0` when all
+  coefficients of $`g` lie in $`\varpi^m A_0`.
+* {forward}`TauCeti.Huber.existsUnique_weightedEval_eq_zero`: Newton's method, the existence and
+  uniqueness of a zero in $`t + \varpi^{k + 1} A_0^N`.
+* {forward}`TauCeti.Huber.pow_dvd_sub_of_weightedEval_eq_zero`: the error bound
+  $`u \equiv t \bmod \varpi^{e - k}`.
+* {forward}`TauCeti.Huber.exists_mul_jacobianMatrix_eq_pow_smul_one_of_dvd` and
+  {forward}`TauCeti.Huber.exists_mul_jacobianMatrix_eq_pow_smul_one_of_coeff_mem`: stability of a
+  $`\varpi^k`-scaled Jacobian inverse under $`\varpi^{k + 1}`-perturbations of the point or
+  coefficients.
+* {forward}`TauCeti.Huber.eq_of_weightedEval_eq_zero`: local uniqueness of zeros in
+  $`t + \varpi^{k + 1} A_0^N` without a residual hypothesis on $`F(t)`.
 
 ## References
 
-* [R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*], proof of
+* \[R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_\], proof of
   Proposition 1.7.1, point (1).
-* [O. Gabber and L. Ramero, *Almost ring theory*], Lemma 5.4.8.
+* \[O. Gabber and L. Ramero, _Almost ring theory_\], Lemma 5.4.8.
 -/
 
 public section
@@ -76,9 +81,10 @@ variable {C : Type*} [CommRing C]
 variable [UniformSpace C] [IsUniformAddGroup C] [IsTopologicalRing C] [CompleteSpace C]
   (P : PairOfDefinition C) {N : ℕ}
 
-/-- **Taylor's estimate for restricted series with integral coefficients.** Let `ϖ ∈ A₀` be a
-unit of `C`. If `x ≡ t mod ϖᵃ` and `x' ≡ x mod ϖᵇ` in `A₀^N` with `a ≤ b`, then the gradient of
-`F` at `t` linearises `F` from `x` to `x'` up to an error in `ϖ^(a + b) A₀`. -/
+/-- *Taylor's estimate for restricted series with integral coefficients.* Let $`\varpi \in A_0` be a
+unit of {lean}`C`. If $`x \equiv t \bmod \varpi^a` and $`x' \equiv x \bmod \varpi^b` in $`A_0^N`
+with $`a \le b`, then the gradient of {lean}`F` at {lean}`t` linearises {lean}`F` from {lean}`x` to
+{lean}`x'` up to an error in $`\varpi^{a + b} A_0`. -/
 theorem weightedEval_sub_weightedEval_sub_sum_mem_pow_smul {ϖ : P.ringOfDefinition}
     (hϖ : IsUnit (ϖ : C)) {F : MvPowerSeries (Fin N) C}
     (hF : IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) F)
@@ -126,9 +132,9 @@ theorem weightedEval_sub_weightedEval_sub_sum_mem_pow_smul {ϖ : P.ringOfDefinit
   simp only [weightedEvalTerm_def, RingHom.id_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
   linear_combination -(MvPowerSeries.coeff μ F * hq')
 
-/-- **First-order congruence for restricted power series with integral coefficients:** if `g` is
-unit-weight restricted with coefficients in `A₀` and `u ≡ t mod ϖ ^ m` coordinatewise in `A₀`,
-then `g(u) - g(t) ∈ ϖ ^ m • A₀`. -/
+/-- *First-order congruence for restricted power series with integral coefficients:* if {lean}`g` is
+unit-weight restricted with coefficients in $`A_0` and $`u \equiv t \bmod \varpi^m` coordinatewise
+in $`A_0`, then $`g(u) - g(t) \in \varpi^m \cdot A_0`. -/
 theorem weightedEval_sub_mem_pow_smul {ϖ : P.ringOfDefinition} (hϖ : IsUnit (ϖ : C))
     {g : MvPowerSeries (Fin N) C}
     (hg : IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) g)
@@ -160,9 +166,9 @@ theorem weightedEval_sub_mem_pow_smul {ϖ : P.ringOfDefinition} (hϖ : IsUnit (�
   exact (SubsemiringClass.coe_mem_smul_iff_dvd P.ringOfDefinition).mpr
     (sub_add_cancel (gu - gt) lin ▸ dvd_add hrem hlin)
 
-/-- **Coefficientwise divisibility passes to evaluation:** if `g` is unit-weight restricted and
-every coefficient of `g` lies in `ϖ ^ m • A₀`, then `g(t) ∈ ϖ ^ m • A₀` for every
-`t : Fin N → A₀`. -/
+/-- *Coefficientwise divisibility passes to evaluation:* if {lean}`g` is unit-weight restricted and
+every coefficient of {lean}`g` lies in $`\varpi^m \cdot A_0`, then $`g(t) \in \varpi^m \cdot A_0`
+for every $`t \colon \operatorname{Fin}(N) \to A_0`. -/
 theorem weightedEval_mem_pow_smul_of_coeff {ϖ : P.ringOfDefinition} (hϖ : IsUnit (ϖ : C))
     {g : MvPowerSeries (Fin N) C}
     (hg : IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) g)
@@ -185,7 +191,7 @@ section Newton
 
 variable {ϖ : P.ringOfDefinition} {F : Fin N → MvPowerSeries (Fin N) C}
 
-/-- The evaluation of `F` on `A₀^N`, as a map `A₀^N → A₀^N`. -/
+/-- The evaluation of {lean}`F` on $`A_0^N`, as a map $`A_0^N \to A_0^N`. -/
 private noncomputable def evalOD
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
     (x : Fin N → P.ringOfDefinition) (i : Fin N) : P.ringOfDefinition :=
@@ -193,14 +199,14 @@ private noncomputable def evalOD
     weightedEval_mem P.isClosed_ringOfDefinition (hF₀ i) fun l ↦ (x l).property⟩
 
 omit [IsUniformAddGroup C] [CompleteSpace C] in
-/-- `F` vanishes at `u ∈ A₀^N` exactly when its evaluation on `A₀^N` does. -/
+/-- {lean}`F` vanishes at $`u \in A_0^N` exactly when its evaluation on $`A_0^N` does. -/
 private theorem evalOD_eq_zero_iff
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
     (u : Fin N → P.ringOfDefinition) : evalOD P hF₀ u = 0 ↔
       ∀ i, weightedEval (RingHom.id C) (fun l ↦ (u l : C)) (F i) = 0 := by
   simp [funext_iff, evalOD, Subtype.ext_iff]
 
-/-- The Jacobian matrix of `F` at `t`, as a matrix over `A₀`. -/
+/-- The Jacobian matrix of {lean}`F` at {lean}`t`, as a matrix over $`A_0`. -/
 private noncomputable def jacobianOD
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
     (t : Fin N → P.ringOfDefinition) : Matrix (Fin N) (Fin N) P.ringOfDefinition :=
@@ -210,7 +216,8 @@ private noncomputable def jacobianOD
       fun l ↦ (t l).property⟩
 
 omit [IsUniformAddGroup C] [CompleteSpace C] in
-/-- Each entry of `jacobianOD` coerces to the evaluated partial derivative `∂ⱼFᵢ(t)` in `C`. -/
+/-- Each entry of {name}`jacobianOD` coerces to the evaluated partial derivative
+$`\partial_j F_i(t)` in {lean}`C`. -/
 @[simp]
 private theorem jacobianOD_apply
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
@@ -219,7 +226,7 @@ private theorem jacobianOD_apply
       weightedEval (RingHom.id C) (fun l ↦ (t l : C)) (MvPowerSeries.pderiv j (F i)) :=
   (rfl)
 
-/-- Taylor's estimate on `A₀^N`, in the form of the linearisation hypothesis of the quantitative
+/-- Taylor's estimate on $`A_0^N`, in the form of the linearisation hypothesis of the quantitative
 Newton method. -/
 private theorem pow_dvd_evalOD_sub
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))
@@ -238,7 +245,7 @@ private theorem pow_dvd_evalOD_sub
   · simp [evalOD, jacobianOD, Matrix.mulVec, dotProduct]
 
 omit [IsUniformAddGroup C] [CompleteSpace C] in
-/-- The scaled inverse of the Jacobian matrix over `C` is one over `A₀`. -/
+/-- The scaled inverse of the Jacobian matrix over {lean}`C` is one over $`A_0`. -/
 private theorem mul_jacobianOD_eq
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
     {t : Fin N → P.ringOfDefinition} {k : ℕ} {M : Matrix (Fin N) (Fin N) P.ringOfDefinition}
@@ -254,10 +261,11 @@ private theorem mul_jacobianOD_eq
     M (jacobianOD P hF₀ t) (ϖ ^ k)).mp
       (by simpa only [Subring.coe_subtype, map_pow, hjac] using hM)
 
-/-- **Error bound in Newton's method for restricted series.** Let `ϖ ∈ A₀` be a unit of `C`, and
-let `M` be an integral matrix with `M J(t) = ϖᵏ`, where `J(t) = (∂ⱼFᵢ(t))` is the Jacobian matrix
-of `F` at `t ∈ A₀^N`. If `F(t) ∈ ϖᵉ A₀^N`, then every zero `u ∈ A₀^N` of `F` with
-`u ≡ t mod ϖ^(k + 1)` satisfies `u ≡ t mod ϖ^(e - k)`. -/
+/-- *Error bound in Newton's method for restricted series.* Let $`\varpi \in A_0` be a unit of
+{lean}`C`, and let {lean}`M` be an integral matrix with $`M J(t) = \varpi^k`, where
+$`J(t) = (\partial_j F_i(t))` is the Jacobian matrix of {lean}`F` at $`t \in A_0^N`. If
+$`F(t) \in \varpi^e A_0^N`, then every zero $`u \in A_0^N` of {lean}`F` with
+$`u \equiv t \bmod \varpi^{k + 1}` satisfies $`u \equiv t \bmod \varpi^{e - k}`. -/
 theorem pow_dvd_sub_of_weightedEval_eq_zero (hϖ : IsUnit (ϖ : C))
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
@@ -277,10 +285,11 @@ theorem pow_dvd_sub_of_weightedEval_eq_zero (hϖ : IsUnit (ϖ : C))
     (fun i ↦ (SubsemiringClass.coe_mem_smul_iff_dvd P.ringOfDefinition).mp (ht i)) hu
     ((evalOD_eq_zero_iff P hF₀ u).mpr hFu) i
 
-/-- **Newton's method for restricted series with integral coefficients.** Let `C` be Hausdorff,
-let `ϖ ∈ A₀` be a pseudouniformiser, and let `M` be an integral matrix with `M J(t) = ϖᵏ`, where
-`J(t) = (∂ⱼFᵢ(t))` is the Jacobian matrix of `F` at `t ∈ A₀^N`. If `F(t) ∈ ϖ^(2k + 1) A₀^N`, then
-`F` has exactly one zero `u ∈ A₀^N` with `u ≡ t mod ϖ^(k + 1)`. -/
+/-- *Newton's method for restricted series with integral coefficients.* Let {lean}`C` be Hausdorff,
+let $`\varpi \in A_0` be a pseudouniformiser, and let {lean}`M` be an integral matrix with
+$`M J(t) = \varpi^k`, where $`J(t) = (\partial_j F_i(t))` is the Jacobian matrix of {lean}`F` at
+$`t \in A_0^N`. If $`F(t) \in \varpi^{2k + 1} A_0^N`, then {lean}`F` has exactly one zero
+$`u \in A_0^N` with $`u \equiv t \bmod \varpi^{k + 1}`. -/
 theorem existsUnique_weightedEval_eq_zero [T0Space C] (hϖ : IsPseudoUniformizer (ϖ : C))
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))
     (hF₀ : ∀ i ν, MvPowerSeries.coeff ν (F i) ∈ P.ringOfDefinition)
@@ -299,9 +308,10 @@ theorem existsUnique_weightedEval_eq_zero [T0Space C] (hϖ : IsPseudoUniformizer
     (fun i ↦ (SubsemiringClass.coe_mem_smul_iff_dvd P.ringOfDefinition).mp (ht i))
     fun x x' hx _ n hn hxx' ↦ pow_dvd_evalOD_sub P hF hF₀ hϖ.isUnit x x' hx n hn hxx'
 
-/-- **Matrix perturbation for `ϖ ^ k`-scaled inverses over `A₀`:** if `M * J₁ = ϖ ^ k • 1`
-and `J₂ ≡ J₁ mod ϖ ^ (k + 1)` entrywise over `A₀`, then there is `M' ≡ M mod ϖ` satisfying
-`M' * J₂ = ϖ ^ k • 1` and `J₂ * M' = ϖ ^ k • 1` over `C`. -/
+/-- *Matrix perturbation for $`\varpi^k`-scaled inverses over $`A_0`:* if
+$`M \cdot J_1 = \varpi^k \cdot 1` and $`J_2 \equiv J_1 \bmod \varpi^{k + 1}` entrywise over $`A_0`,
+then there is $`M' \equiv M \bmod \varpi` satisfying $`M' \cdot J_2 = \varpi^k \cdot 1` and
+$`J_2 \cdot M' = \varpi^k \cdot 1` over {lean}`C`. -/
 private theorem exists_mul_eq_pow_smul_one_of_matrix_dvd [T0Space C]
     (hϖ : IsPseudoUniformizer (ϖ : C)) {k : ℕ}
     {M J₁ J₂ : Matrix (Fin N) (Fin N) P.ringOfDefinition}
@@ -350,9 +360,10 @@ private theorem exists_mul_eq_pow_smul_one_of_matrix_dvd [T0Space C]
     (Matrix.mul_eq_smul_one_comm
       (isRegular_iff_mem_nonZeroDivisors.mp (hϖ.isUnit.pow k).isRegular)).mp hleft⟩
 
-/-- **Stability of the `ϖ ^ k`-scaled Jacobian inverse under `ϖ ^ (k + 1)`-perturbations:** if
-`M * J(t) = ϖ ^ k • 1` and `u ≡ t mod ϖ ^ (k + 1)` in `A₀^N`, then there is an integral matrix
-`M' ≡ M mod ϖ` satisfying both `M' * J(u) = ϖ ^ k • 1` and `J(u) * M' = ϖ ^ k • 1`. -/
+/-- *Stability of the $`\varpi^k`-scaled Jacobian inverse under $`\varpi^{k + 1}`-perturbations:* if
+$`M \cdot J(t) = \varpi^k \cdot 1` and $`u \equiv t \bmod \varpi^{k + 1}` in $`A_0^N`, then there is
+an integral matrix $`M' \equiv M \bmod \varpi` satisfying both $`M' \cdot J(u) = \varpi^k \cdot 1`
+and $`J(u) \cdot M' = \varpi^k \cdot 1`. -/
 theorem exists_mul_jacobianMatrix_eq_pow_smul_one_of_dvd [T0Space C]
     (hϖ : IsPseudoUniformizer (ϖ : C))
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))
@@ -381,10 +392,10 @@ theorem exists_mul_jacobianMatrix_eq_pow_smul_one_of_dvd [T0Space C]
           weightedEval_sub_mem_pow_smul P hϖ.isUnit ((hF i).pderiv_one_weight j)
             (MvPowerSeries.coeff_pderiv_mem (hF₀ i) j) hu
 
-/-- **Stability of the `ϖ ^ k`-scaled Jacobian inverse under `ϖ ^ (k + 1)`-perturbations of the
-defining series:** if `M * J_F(t) = ϖ ^ k • 1` and `Gᵢ - Fᵢ` has all coefficients in
-`ϖ ^ (k + 1) • A₀`, then there is an integral matrix `M' ≡ M mod ϖ` satisfying both
-`M' * J_G(t) = ϖ ^ k • 1` and `J_G(t) * M' = ϖ ^ k • 1`. -/
+/-- *Stability of the $`\varpi^k`-scaled Jacobian inverse under $`\varpi^{k + 1}`-perturbations of
+the defining series:* if $`M \cdot J_F(t) = \varpi^k \cdot 1` and $`G_i - F_i` has all coefficients
+in $`\varpi^{k + 1} \cdot A_0`, then there is an integral matrix $`M' \equiv M \bmod \varpi`
+satisfying both $`M' \cdot J_G(t) = \varpi^k \cdot 1` and $`J_G(t) \cdot M' = \varpi^k \cdot 1`. -/
 theorem exists_mul_jacobianMatrix_eq_pow_smul_one_of_coeff_mem [T0Space C]
     (hϖ : IsPseudoUniformizer (ϖ : C))
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))
@@ -434,9 +445,10 @@ theorem exists_mul_jacobianMatrix_eq_pow_smul_one_of_coeff_mem [T0Space C]
   push_cast
   ring
 
-/-- **Uniqueness of zeros in `t + ϖ ^ (k + 1) A₀^N`:** any two zeros `u, u' ∈ A₀^N` of `F`
-congruent to `t` modulo `ϖ ^ (k + 1)` are equal, provided the Jacobian of `F` at `t` has an
-integral `ϖ ^ k`-scaled left inverse `M` (with no residual hypothesis on `F(t)`). -/
+/-- *Uniqueness of zeros in $`t + \varpi^{k + 1} A_0^N`:* any two zeros $`u, u' \in A_0^N` of
+{lean}`F` congruent to {lean}`t` modulo $`\varpi^{k + 1}` are equal, provided the Jacobian of
+{lean}`F` at {lean}`t` has an integral $`\varpi^k`-scaled left inverse {lean}`M` (with no residual
+hypothesis on $`F(t)`). -/
 theorem eq_of_weightedEval_eq_zero [T0Space C]
     (hϖ : IsPseudoUniformizer (ϖ : C))
     (hF : ∀ i, IsWeightedRestricted (fun _ : Fin N ↦ ({1} : Set C)) (F i))

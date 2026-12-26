@@ -9,52 +9,62 @@ public import Mathlib.Algebra.Ring.CentroidHom
 public import Mathlib.CategoryTheory.Center.Preadditive
 public import TauCeti.RingTheory.Idempotented.NondegMod
 import TauCeti.CategoryTheory.Linear.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bimodule endomorphisms form the centre of nondegenerate modules
 
-Let `H` be an idempotented algebra over a commutative ring `A`. A bimodule endomorphism of `H`,
-that is an additive map `φ : H → H` with `φ(xy) = x φ(y) = φ(x) y` (Mathlib's centroid
-`CentroidHom H`), acts on every nondegenerate module `M` by `m ↦ φ(e) • m`, for any `e ∈ H` with
-`e • m = m`. The value does not depend on `e`: for a local unit `f` of `e` and `e'`,
-`φ(e) • m = (φ(f) e) • m = φ(f) • m`, and likewise for `e'`. These actions commute with module
-homomorphisms, so they form an element of the centre of the category `NondegMod A H`.
+Let $`H` be an idempotented algebra over a commutative ring $`A`. A bimodule endomorphism of $`H`,
+that is an additive map $`\varphi : H \to H` with $`\varphi(xy) = x \varphi(y) = \varphi(x) y`
+(Mathlib's centroid {name}`CentroidHom` $`H`), acts on every nondegenerate module $`M` by
+$`m \mapsto \varphi(e) \cdot m`, for any $`e \in H` with $`e \cdot m = m`. The value does not depend
+on $`e`: for a local unit $`f` of $`e` and $`e'`,
+$`\varphi(e) \cdot m = (\varphi(f) e) \cdot m = \varphi(f) \cdot m`, and likewise for $`e'`. These
+actions commute with module homomorphisms, so they form an element of the centre of the category
+{name}`TauCeti.NondegMod` $`A` $`H`.
 
-This gives a ring homomorphism `CentroidHom H →+* CatCenter (NondegMod A H)`
-(`TauCeti.NondegMod.centroidToCatCenter`), defined for modules in every universe. For
-`NondegMod.{max u₁ u₂} A H`, modules in a universe large enough to contain the regular module of
-the unitization, it is injective, because on the nondegenerate part `H` of that regular module,
-`φ` acts by `x ↦ φ(x)` (`TauCeti.NondegMod.centroidToCatCenter_injective`). It is also
-surjective, so it is a ring isomorphism (`TauCeti.NondegMod.centroidEquivCatCenter`): a central
-`z` acts on the regular module `H • (A ⊕ H)`, whose elements are those of `H`, by a map `φ` that
-is left `H`-linear and, by naturality for right multiplications, right `H`-linear; naturality for
-the maps `u ↦ u • m` shows that `z` acts on `m` by `φ(e)` for a local unit `e` of `m`.
+This gives a ring homomorphism from {name}`CentroidHom` $`H` to {name}`CategoryTheory.CatCenter` of
+{name}`TauCeti.NondegMod` $`A` $`H` ({forward}`TauCeti.NondegMod.centroidToCatCenter`), defined for
+modules in every universe. For $`\operatorname{NondegMod}(A, H)` in universe $`\max(u_1, u_2)`,
+modules in a universe large enough to contain the regular module of the unitization, it is
+injective, because on the nondegenerate part $`H` of that regular module, $`\varphi` acts by
+$`x \mapsto \varphi(x)` ({forward}`TauCeti.NondegMod.centroidToCatCenter_injective`). It is also
+surjective, so it is a ring isomorphism ({forward}`TauCeti.NondegMod.centroidEquivCatCenter`): a
+central $`z` acts on the regular module $`H \cdot (A \oplus H)`, whose elements are those of $`H`,
+by a map $`\varphi` that is left $`H`-linear and, by naturality for right multiplications, right
+$`H`-linear; naturality for the maps $`u \mapsto u \cdot m` shows that $`z` acts on $`m` by
+$`\varphi(e)` for a local unit $`e` of $`m`.
 
 ## Main definitions
 
-* `CentroidHom.moduleEnd φ hM`: the action of `φ` on a nondegenerate module `M`.
-* `TauCeti.NondegMod.centroidToCatCenter A H`: the ring homomorphism from the bimodule
-  endomorphisms of `H` to the centre of `NondegMod A H`.
-* `TauCeti.NondegMod.centroidEquivCatCenter A H`: the ring isomorphism
-  `CentroidHom H ≃+* CatCenter (NondegMod A H)` for modules in universe `max u₁ u₂`.
+* {forward}`CentroidHom.moduleEnd` φ hM: the action of $`\varphi` on a nondegenerate module $`M`.
+* {forward}`TauCeti.NondegMod.centroidToCatCenter` $`A` $`H`: the ring homomorphism from the
+  bimodule endomorphisms of $`H` to the centre of {name}`TauCeti.NondegMod` $`A` $`H`.
+* {forward}`TauCeti.NondegMod.centroidEquivCatCenter` $`A` $`H`: the ring isomorphism between
+  {name}`CentroidHom` $`H` and {name}`CategoryTheory.CatCenter` of {name}`TauCeti.NondegMod` $`A`
+  $`H` for modules in universe $`\max u_1 u_2`.
 
 ## Main results
 
-* `CentroidHom.moduleEnd_apply_of_smul_eq`,
-  `TauCeti.NondegMod.centroidToCatCenter_app_apply`: `φ` acts on `m` by `φ(e)` for every
-  `e ∈ H` with `e • m = m`.
-* `CentroidHom.moduleEnd_one`, `CentroidHom.moduleEnd_zero`, `CentroidHom.moduleEnd_add`,
-  `CentroidHom.moduleEnd_mul`: the action respects the ring operations of `CentroidHom H`.
-* `TauCeti.NondegMod.centroidToCatCenter_injective`: distinct bimodule endomorphisms act
-  differently on nondegenerate modules in universe `max u₁ u₂`.
-* `TauCeti.NondegMod.centroidToCatCenter_surjective`: every element of the centre of
-  `NondegMod A H` (universe `max u₁ u₂`) comes from a bimodule endomorphism of `H`.
+* {forward}`CentroidHom.moduleEnd_apply_of_smul_eq`,
+  {forward}`TauCeti.NondegMod.centroidToCatCenter_app_apply`: $`\varphi` acts on $`m` by
+  $`\varphi(e)` for every $`e \in H` with $`e \cdot m = m`.
+* {forward}`CentroidHom.moduleEnd_one`, {forward}`CentroidHom.moduleEnd_zero`,
+  {forward}`CentroidHom.moduleEnd_add`, {forward}`CentroidHom.moduleEnd_mul`: the action respects
+  the ring operations of {name}`CentroidHom` $`H`.
+* {forward}`TauCeti.NondegMod.centroidToCatCenter_injective`: distinct bimodule endomorphisms act
+  differently on nondegenerate modules in universe $`\max u_1 u_2`.
+* {forward}`TauCeti.NondegMod.centroidToCatCenter_surjective`: every element of the centre of
+  {name}`TauCeti.NondegMod` $`A` $`H` (universe $`\max u_1 u_2`) comes from a bimodule endomorphism
+  of $`H`.
 
 ## References
 
-* J. Bernstein, *Second adjointness for representations of reductive p-adic groups*, 1987
+* J. Bernstein, _Second adjointness for representations of reductive p-adic groups_, 1987
   manuscript, §1.1–1.2 and §1.8, pp. 3–4 and 8 (the centre of the category of nondegenerate
-  modules and the bimodule endomorphisms of `H`).
+  modules and the bimodule endomorphisms of $`H`).
 -/
 
 public section
@@ -69,9 +79,9 @@ variable {A H : Type*} [CommSemiring A] [NonUnitalSemiring H] [Module A H]
   [IsScalarTower A H H] [SMulCommClass A H H] [IsIdempotented H]
   {M : Type*} [AddCommMonoid M] [Module (Unitization A H) M]
 
-/-- A bimodule endomorphism `φ` of `H` gives the same action `φ(e) • m = φ(e') • m` through any
-two elements `e, e'` of `H` fixing `m`: both equal `φ(f) • m` for a local unit `f` of `e` and
-`e'`. -/
+/-- A bimodule endomorphism {lean}`φ` of {lean}`H` gives the same action
+$`\varphi(e) \cdot m = \varphi(e') \cdot m` through any two elements $`e, e'` of {lean}`H` fixing
+{lean}`m`: both equal $`\varphi(f) \cdot m` for a local unit $`f` of {lean}`e` and {lean}`e'`. -/
 theorem inr_apply_smul_eq_of_smul_eq (φ : CentroidHom H) {m : M} {e e' : H}
     (he : (e : Unitization A H) • m = m) (he' : (e' : Unitization A H) • m = m) :
     (φ e : Unitization A H) • m = (φ e' : Unitization A H) • m := by
@@ -82,8 +92,8 @@ theorem inr_apply_smul_eq_of_smul_eq (φ : CentroidHom H) {m : M} {e e' : H}
     rw [← hfe, map_mul_right, Unitization.inr_mul, mul_smul, he]
   rw [key (hf e (by simp)).1 he, key (hf e' (by simp)).1 he']
 
-/-- The underlying function of `CentroidHom.moduleEnd`: `m ↦ φ(e) • m` for a chosen local unit `e`
-of `m`. -/
+/-- The underlying function of {forward}`CentroidHom.moduleEnd`: $`m \mapsto \varphi(e) \cdot m` for
+a chosen local unit $`e` of {lean}`m`. -/
 private noncomputable def moduleEndFun (φ : CentroidHom H) (hM : IsNondegenerate A H M) (m : M) :
     M :=
   (φ (isNondegenerate_iff.1 hM m).choose : Unitization A H) • m
@@ -93,8 +103,9 @@ private theorem moduleEndFun_eq_of_smul_eq (φ : CentroidHom H) (hM : IsNondegen
     φ.moduleEndFun hM m = (φ e : Unitization A H) • m :=
   φ.inr_apply_smul_eq_of_smul_eq (isNondegenerate_iff.1 hM m).choose_spec.2 he
 
-/-- The action `m ↦ φ(e) • m` of a bimodule endomorphism `φ` of `H` on a nondegenerate module
-`M`, where `e ∈ H` is any element with `e • m = m` (`CentroidHom.moduleEnd_apply_of_smul_eq`). -/
+/-- The action $`m \mapsto \varphi(e) \cdot m` of a bimodule endomorphism {lean}`φ` of {lean}`H` on
+a nondegenerate module {lean}`M`, where $`e \in H` is any element with $`e \cdot m = m`
+({forward}`CentroidHom.moduleEnd_apply_of_smul_eq`). -/
 noncomputable def moduleEnd (φ : CentroidHom H) (hM : IsNondegenerate A H M) :
     M →ₗ[Unitization A H] M := by
   classical
@@ -122,7 +133,8 @@ noncomputable def moduleEnd (φ : CentroidHom H) (hM : IsNondegenerate A H M) :
   rw [hact hfhm, hact hfm, smul_smul, smul_smul, ← Unitization.inr_mul, ← Unitization.inr_mul,
     ← map_mul_right, ← map_mul_left, (hf h (by simp)).1, (hf h (by simp)).2]
 
-/-- A bimodule endomorphism `φ` acts on `m` by `φ(e)`, for any `e ∈ H` with `e • m = m`. -/
+/-- A bimodule endomorphism {lean}`φ` acts on {lean}`m` by $`\varphi(e)`, for any $`e \in H` with
+$`e \cdot m = m`. -/
 theorem moduleEnd_apply_of_smul_eq (φ : CentroidHom H) (hM : IsNondegenerate A H M) {m : M}
     {e : H} (he : (e : Unitization A H) • m = m) :
     φ.moduleEnd hM m = (φ e : Unitization A H) • m :=
@@ -191,8 +203,9 @@ variable {A : Type u₁} {H : Type u₂} [CommRing A] [NonUnitalRing H] [Module 
 
 variable (A H)
 
-/-- The element of the centre of `NondegMod A H` given by a bimodule endomorphism `φ` of `H`,
-acting on each nondegenerate module `M` by `m ↦ φ(e) • m` for a local unit `e` of `m`. -/
+/-- The element of the centre of {lean}`NondegMod A H` given by a bimodule endomorphism {lean}`φ` of
+{lean}`H`, acting on each nondegenerate module $`M` by $`m \mapsto \varphi(e) \cdot m` for a local
+unit $`e` of $`m`. -/
 private noncomputable def centroidToCatCenterAux (φ : CentroidHom H) :
     CatCenter (NondegMod.{v} A H) :=
   .of
@@ -209,9 +222,10 @@ private theorem centroidToCatCenterAux_app_hom_hom (φ : CentroidHom H) (M : Non
     ((centroidToCatCenterAux.{v} A H φ).app M).hom.hom = φ.moduleEnd M.isNondegenerate :=
   rfl
 
-/-- **Bimodule endomorphisms of `H` give central endomorphisms of nondegenerate modules.** The
-ring homomorphism from the centroid of `H` to the centre of `NondegMod A H`, sending `φ` to the
-natural transformation `m ↦ φ(e) • m` (`e` a local unit of `m`). -/
+/-- *Bimodule endomorphisms of {lean}`H` give central endomorphisms of nondegenerate modules.* The
+ring homomorphism from the centroid of {lean}`H` to the centre of {lean}`NondegMod A H`, sending
+$`\varphi` to the natural transformation $`m \mapsto \varphi(e) \cdot m` ($`e` a local unit of
+$`m`). -/
 noncomputable def centroidToCatCenter : CentroidHom H →+* CatCenter (NondegMod.{v} A H) where
   toFun := centroidToCatCenterAux.{v} A H
   map_one' := by
@@ -229,28 +243,30 @@ noncomputable def centroidToCatCenter : CentroidHom H →+* CatCenter (NondegMod
 
 variable {A H}
 
-/-- A bimodule endomorphism `φ` acts on a nondegenerate module `M` by `φ.moduleEnd`. -/
+/-- A bimodule endomorphism {lean}`φ` acts on a nondegenerate module {lean}`M` by
+{lean}`φ.moduleEnd M.isNondegenerate`. -/
 @[simp]
 theorem centroidToCatCenter_app_hom_hom (φ : CentroidHom H) (M : NondegMod.{v} A H) :
     ((centroidToCatCenter.{v} A H φ).app M).hom.hom = φ.moduleEnd M.isNondegenerate :=
   (rfl)
 
-/-- A bimodule endomorphism `φ` acts on an element `m` of a nondegenerate module by `φ(e)`, for any
-`e ∈ H` with `e • m = m`. -/
+/-- A bimodule endomorphism {lean}`φ` acts on an element {lean}`m` of a nondegenerate module by
+$`\varphi(e)`, for any $`e \in H` with $`e \cdot m = m`. -/
 theorem centroidToCatCenter_app_apply (φ : CentroidHom H) (M : NondegMod.{v} A H) {m : M.obj}
     {e : H} (he : (e : Unitization A H) • m = m) :
     ((centroidToCatCenter.{v} A H φ).app M).hom.hom m = (φ e : Unitization A H) • m :=
   φ.moduleEnd_apply_of_smul_eq M.isNondegenerate he
 
-/-- The regular nondegenerate module `H • (A ⊕ H)`: the nondegenerate part of the unitization,
-whose elements are those of `H` (`TauCeti.inr_snd_eq_of_mem_nondegeneratePart`). -/
+/-- The regular nondegenerate module $`H \cdot (A \oplus H)`: the nondegenerate part of the
+unitization, whose elements are those of {lean}`H`
+({name}`TauCeti.inr_snd_eq_of_mem_nondegeneratePart`). -/
 private noncomputable abbrev regular : NondegMod.{max u₁ u₂} A H :=
   (nondegeneratePartFunctor.{max u₁ u₂} A H).obj (ModuleCat.of _ (Unitization A H))
 
-/-! The module operations of `regular` are those of the submodule `H • (A ⊕ H)` only after
-unfolding `nondegeneratePartFunctor` inside the instances, so `Submodule.coe_zero`,
-`Submodule.coe_add` and `Submodule.coe_smul` cannot rewrite them. The following lemmas state these
-definitional equalities once. -/
+/-! The module operations of {name}`regular` are those of the submodule $`H \cdot (A \oplus H)` only
+after unfolding {name}`nondegeneratePartFunctor` inside the instances, so
+{name}`Submodule.coe_zero`, {name}`Submodule.coe_add` and {name}`Submodule.coe_smul` cannot rewrite
+them. The following lemmas state these definitional equalities once. -/
 
 private theorem regular_val_zero : (0 : (regular (A := A) (H := H)).obj).val = 0 :=
   rfl
@@ -263,7 +279,7 @@ private theorem regular_val_smul (r : Unitization A H) (u : (regular (A := A) (H
     (r • u).val = r * u.val :=
   rfl
 
-/-- An element `h ∈ H`, as an element of the regular nondegenerate module. -/
+/-- An element $`h \in H`, as an element of the regular nondegenerate module. -/
 private noncomputable def regularElem (h : H) : (regular (A := A) (H := H)).obj :=
   ⟨(h : Unitization A H), by
     classical
@@ -271,9 +287,9 @@ private noncomputable def regularElem (h : H) : (regular (A := A) (H := H)).obj 
     simpa [← Unitization.inr_mul, (heh h (by simp)).1] using
       inr_smul_mem_nondegeneratePart (A := A) e (h : Unitization A H)⟩
 
-/-- **Distinct bimodule endomorphisms act differently** on nondegenerate modules in universe
-`max u₁ u₂`, large enough to contain the regular module of the unitization: on its nondegenerate
-part `H`, `φ` acts by `x ↦ φ(x)`. -/
+/-- *Distinct bimodule endomorphisms act differently* on nondegenerate modules in universe
+$`\max u_1 u_2`, large enough to contain the regular module of the unitization: on its nondegenerate
+part {lean}`H`, $`\varphi` acts by $`x \mapsto \varphi(x)`. -/
 theorem centroidToCatCenter_injective :
     Function.Injective (centroidToCatCenter.{max u₁ u₂} A H) := by
   classical
@@ -293,26 +309,28 @@ theorem centroidToCatCenter_injective :
 
 /-! ### The centre is the centroid -/
 
-/-- Right multiplication by `y ∈ H`, an endomorphism of the regular nondegenerate module. -/
+/-- Right multiplication by $`y \in H`, an endomorphism of the regular nondegenerate module. -/
 private noncomputable def regularMulRight (y : H) :
     regular (A := A) (H := H) ⟶ regular (A := A) (H := H) :=
   (nondegeneratePartFunctor.{max u₁ u₂} A H).map
     (ModuleCat.ofHom (LinearMap.toSpanSingleton (Unitization A H) (Unitization A H) y))
 
-/-- The morphism `u ↦ u • m` from the regular nondegenerate module to a nondegenerate module. -/
+/-- The morphism $`u \mapsto u \cdot m` from the regular nondegenerate module to a nondegenerate
+module. -/
 private noncomputable def regularToSpan (M : NondegMod.{max u₁ u₂} A H) (m : M.obj) :
     regular (A := A) (H := H) ⟶ M :=
   ObjectProperty.homMk (ModuleCat.ofHom
     (LinearMap.toSpanSingleton (Unitization A H) M.obj m ∘ₗ
       (nondegeneratePart A H (Unitization A H)).subtype))
 
-/-- `regularMulRight y` multiplies on the right by `y`; this holds by unfolding
-`nondegeneratePartFunctor.map`, which `simp` cannot see through. -/
+/-- {name}`regularMulRight` applied to {lean}`y` multiplies on the right by {lean}`y`; this holds by
+unfolding {name}`CategoryTheory.Functor.map` of {name}`nondegeneratePartFunctor`, which
+{tactic}`simp` cannot see through. -/
 private theorem regularMulRight_val (y : H) (u : (regular (A := A) (H := H)).obj) :
     ((regularMulRight y).hom.hom u).val = u.val * y :=
   rfl
 
-/-- `regularToSpan M m` acts by `u ↦ u • m`, by definition. -/
+/-- {lean}`regularToSpan M m` acts by $`u \mapsto u \cdot m`, by definition. -/
 private theorem regularToSpan_apply (M : NondegMod.{max u₁ u₂} A H) (m : M.obj)
     (u : (regular (A := A) (H := H)).obj) :
     (regularToSpan M m).hom.hom u = u.val • m :=
@@ -345,8 +363,8 @@ private theorem catCenter_app_hom_apply (z : CatCenter (NondegMod.{v} A H))
   simpa using congr(($(z.naturality f)).hom.hom x)
 
 variable (A H) in
-/-- The function `H → H` given by an element `z` of the centre: `z` acting on `h ∈ H` in the
-regular nondegenerate module. -/
+/-- The function $`H \to H` given by an element {lean}`z` of the centre: {lean}`z` acting on
+$`h \in H` in the regular nondegenerate module. -/
 private noncomputable def catCenterToFun (z : CatCenter (NondegMod.{max u₁ u₂} A H)) (h : H) :
     H :=
   ((z.app regular).hom.hom (regularElem h)).val.snd
@@ -356,7 +374,8 @@ private theorem inr_catCenterToFun (z : CatCenter (NondegMod.{max u₁ u₂} A H
       ((z.app regular).hom.hom (regularElem h)).val :=
   inr_snd_eq_of_mem_nondegeneratePart ((z.app regular).hom.hom (regularElem h)).property
 
-/-- The bimodule endomorphism of `H` given by an element of the centre of `NondegMod A H`. -/
+/-- The bimodule endomorphism of {lean}`H` given by an element of the centre of
+{lean}`NondegMod A H`. -/
 private noncomputable def catCenterToCentroid (z : CatCenter (NondegMod.{max u₁ u₂} A H)) :
     CentroidHom H where
   toFun := catCenterToFun A H z
@@ -372,14 +391,15 @@ private noncomputable def catCenterToCentroid (z : CatCenter (NondegMod.{max u�
     rw [Unitization.inr_mul, inr_catCenterToFun, inr_catCenterToFun, regularElem_mul_eq_mulRight,
       catCenter_app_hom_apply, regularMulRight_val]
 
-/-- `catCenterToCentroid z` is `catCenterToFun A H z`, by definition. -/
+/-- {lean}`catCenterToCentroid z` is {lean}`catCenterToFun A H z`, by definition. -/
 private theorem catCenterToCentroid_apply (z : CatCenter (NondegMod.{max u₁ u₂} A H)) (h : H) :
     catCenterToCentroid z h = catCenterToFun A H z h :=
   rfl
 
-/-- **The centre of `NondegMod A H` is the centroid of `H`**: every central endomorphism of
-the identity functor of nondegenerate modules in universe `max u₁ u₂` comes from a bimodule
-endomorphism of `H`, namely its action on the regular nondegenerate module `H • (A ⊕ H)`. -/
+/-- *The centre of {lean}`NondegMod A H` is the centroid of {lean}`H`*: every central endomorphism
+of the identity functor of nondegenerate modules in universe $`\max u_1 u_2` comes from a bimodule
+endomorphism of {lean}`H`, namely its action on the regular nondegenerate module
+$`H \cdot (A \oplus H)`. -/
 theorem centroidToCatCenter_surjective :
     Function.Surjective (centroidToCatCenter.{max u₁ u₂} A H) := by
   intro z
@@ -391,8 +411,8 @@ theorem centroidToCatCenter_surjective :
   rw [catCenterToCentroid_apply, regularToSpan_apply, inr_catCenterToFun]
 
 variable (A H) in
-/-- **The centre of the category of nondegenerate modules** is the ring of bimodule
-endomorphisms of `H`: `CentroidHom H ≃+* CatCenter (NondegMod A H)`. -/
+/-- *The centre of the category of nondegenerate modules* is the ring of bimodule
+endomorphisms of {lean}`H`: {lean}`CentroidHom H ≃+* CatCenter (NondegMod A H)`. -/
 noncomputable def centroidEquivCatCenter :
     CentroidHom H ≃+* CatCenter (NondegMod.{max u₁ u₂} A H) :=
   RingEquiv.ofBijective (centroidToCatCenter.{max u₁ u₂} A H)

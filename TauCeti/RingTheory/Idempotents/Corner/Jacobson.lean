@@ -8,51 +8,56 @@ module
 public import TauCeti.RingTheory.Idempotents.Quotient.Basic
 public import TauCeti.RingTheory.Jacobson.Basic
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobson radical of a corner ring
 
-Let `e` be an idempotent of a ring `A` and `eAe` its corner ring (`IsIdempotentElem.Corner`), with
-unit `e`. This file proves that the Jacobson radical of the corner is the corner of the Jacobson
-radical:
+Let $`e` be an idempotent of a ring $`A` and $`eAe` its corner ring
+({name}`IsIdempotentElem.Corner`), with unit $`e`. This file proves that the Jacobson radical of the
+corner is the corner of the Jacobson radical:
 
-`J(eAe) = eJ(A)e = J(A) ∩ eAe`.
+$`J(eAe) = eJ(A)e = J(A) \cap eAe`.
 
-The proof goes through units. An element `x` of the corner is a unit of `eAe` exactly when
-`1 - e + x` is a unit of `A` (`IsIdempotentElem.isUnit_corner_iff`): the map `x ↦ 1 - e + x` is
-multiplicative, because the cross terms `(1 - e) * x` and `x * (1 - e)` vanish, and an inverse
-`w` of `1 - e + x` in `A` cuts down to the inverse `ewe` of `x` in the corner. With the
-elementwise descriptions of the radical (`TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left`
-and its right-handed form) and the swap `1 + ab ↦ 1 + ba` (`TauCeti.isUnit_one_add_mul_comm`),
-this compares the radicals.
+The proof goes through units. An element $`x` of the corner is a unit of $`eAe` exactly when
+$`1 - e + x` is a unit of $`A` ({forward}`IsIdempotentElem.isUnit_corner_iff`): the map
+$`x \mapsto 1 - e + x` is multiplicative, because the cross terms $`(1 - e) \cdot x` and
+$`x \cdot (1 - e)` vanish, and an inverse $`w` of $`1 - e + x` in $`A` cuts down to the inverse
+$`ewe` of $`x` in the corner. With the elementwise descriptions of the radical
+({name}`TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left` and its right-handed form) and the
+swap $`1 + ab \mapsto 1 + ba` ({name}`TauCeti.isUnit_one_add_mul_comm`), this compares the radicals.
 
-Combined with the quotient calculation of `TauCeti.RingTheory.Idempotents.Quotient.Basic`, the
-radical quotient of the corner is the corner of the radical quotient,
-`eAe ⧸ J(eAe) ≃ ē (A ⧸ J(A)) ē` (`IsIdempotentElem.cornerQuotientJacobsonEquiv`). This is how
-the semisimple part of a corner ring is read off from that of the ambient ring, for instance to
-recognise a corner ring as basic.
+Combined with the quotient calculation of {module}`TauCeti.RingTheory.Idempotents.Quotient.Basic`,
+the radical quotient of the corner is the corner of the radical quotient,
+$`eAe / J(eAe) \simeq \bar{e} (A / J(A)) \bar{e}`
+({forward}`IsIdempotentElem.cornerQuotientJacobsonEquiv`). This is how the semisimple part of a
+corner ring is read off from that of the ambient ring, for instance to recognise a corner ring as
+basic.
 
 ## Main definitions
 
-* `IsIdempotentElem.cornerQuotientJacobsonEquiv`: the radical quotient of the corner `eAe` is the
-  corner of the radical quotient of `A`.
+* {forward}`IsIdempotentElem.cornerQuotientJacobsonEquiv`: the radical quotient of the corner $`eAe`
+  is the corner of the radical quotient of $`A`.
 
 ## Main results
 
-* `IsIdempotentElem.isUnit_corner_iff`: `x` is a unit of `eAe` if and only if `1 - e + x` is a
-  unit of `A`.
-* `IsIdempotentElem.isUnit_compress_iff_of_commute`: for `c` commuting with `e`, the compression
-  `ece` is a unit of `eAe` if and only if `1 - e + ce` is a unit of `A`.
-* `IsIdempotentElem.exists_mul_mul_eq_of_isUnit_compress`: for `v` commuting with `e`, if `eve`
-  is a unit of `eAe` then `v z e = e` for some `z`.
-* `IsIdempotentElem.mem_jacobson_corner_iff`: an element of `eAe` lies in its Jacobson radical
-  if and only if it lies in the Jacobson radical of `A`.
-* `IsIdempotentElem.jacobson_corner`: `J(eAe) = eJ(A)e`, as ideals of the corner.
-* `IsIdempotentElem.jacobson_corner_eq_bot_iff`: `J(eAe) = 0` if and only if `(AeA) J(A) (AeA) = 0`.
+* {forward}`IsIdempotentElem.isUnit_corner_iff`: $`x` is a unit of $`eAe` if and only if
+  $`1 - e + x` is a unit of $`A`.
+* {forward}`IsIdempotentElem.isUnit_compress_iff_of_commute`: for $`c` commuting with $`e`, the
+  compression $`ece` is a unit of $`eAe` if and only if $`1 - e + ce` is a unit of $`A`.
+* {forward}`IsIdempotentElem.exists_mul_mul_eq_of_isUnit_compress`: for $`v` commuting with $`e`, if
+  $`eve` is a unit of $`eAe` then $`v z e = e` for some $`z`.
+* {forward}`IsIdempotentElem.mem_jacobson_corner_iff`: an element of $`eAe` lies in its Jacobson
+  radical if and only if it lies in the Jacobson radical of $`A`.
+* {forward}`IsIdempotentElem.jacobson_corner`: $`J(eAe) = eJ(A)e`, as ideals of the corner.
+* {forward}`IsIdempotentElem.jacobson_corner_eq_bot_iff`: $`J(eAe) = 0` if and only if
+  $`(AeA) J(A) (AeA) = 0`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001),
   §21.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, CUP (2006), Section I.6.
@@ -64,8 +69,8 @@ namespace IsIdempotentElem
 
 variable {A : Type*} [Ring A] {e : A} (he : IsIdempotentElem e)
 
-/-- **Units of a corner ring.** An element `x` of the corner `eAe` is a unit there exactly when
-`1 - e + x` is a unit of `A`. -/
+/-- *Units of a corner ring.* An element {lean}`x` of the corner $`eAe` is a unit there exactly when
+$`1 - e + x` is a unit of {lean}`A`. -/
 theorem isUnit_corner_iff {x : he.Corner} : IsUnit x ↔ IsUnit (1 - e + x.val) := by
   constructor
   · -- `x ↦ 1 - e + x` is a monoid homomorphism `eAe → A`: the cross terms vanish.
@@ -96,14 +101,17 @@ theorem isUnit_corner_iff {x : he.Corner} : IsUnit x ↔ IsUnit (1 - e + x.val) 
       Subtype.ext (by rwa [Corner.val_mul, val_compress, Corner.val_one]),
       Subtype.ext (by rwa [Corner.val_mul, val_compress, Corner.val_one])⟩
 
-/-- **Corner units of a commuting element.** If `c` commutes with `e`, the compression `ece` of
-`c` is a unit of the corner `eAe` exactly when `1 - e + ce` is a unit of `A`. -/
+/-- *Corner units of a commuting element.* If {lean}`c` commutes with {lean}`e`, the compression
+$`ece` of {lean}`c` is a unit of the corner $`eAe` exactly when $`1 - e + ce` is a unit of
+{lean}`A`.
+-/
 theorem isUnit_compress_iff_of_commute {c : A} (hc : Commute e c) :
     IsUnit (he.compress c) ↔ IsUnit (1 - e + c * e) := by
   rw [he.isUnit_corner_iff, val_compress, hc.eq, mul_assoc, he.eq]
 
-/-- **A commuting element that is a corner unit is invertible against `e`.** If `v` commutes with
-`e` and its compression `eve` is a unit of the corner `eAe`, then `v z e = e` for some `z`. -/
+/-- *A commuting element that is a corner unit is invertible against {lean}`e`.* If {lean}`v`
+commutes with {lean}`e` and its compression $`eve` is a unit of the corner $`eAe`, then $`v z e = e`
+for some $`z`. -/
 theorem exists_mul_mul_eq_of_isUnit_compress {v : A} (hv : Commute e v)
     (h : IsUnit (he.compress v)) : ∃ z, v * z * e = e := by
   obtain ⟨u, hu⟩ := h
@@ -117,14 +125,15 @@ theorem exists_mul_mul_eq_of_isUnit_compress {v : A} (hv : Commute e v)
         rw [mul_assoc (e * v), h1, hv.eq, mul_assoc, h1]
     _ = e := h
 
-/-- `1 - e + (1 + y)` is `1 + y` for an element `y` of the corner. -/
+/-- $`1 - e + (1 + y)` is $`1 + y` for an element {lean}`y` of the corner. -/
 private theorem one_sub_add_val_one_add (y : he.Corner) :
     1 - e + (1 + y : he.Corner).val = 1 + y.val := by
   rw [Corner.val_add, Corner.val_one]
   abel
 
-/-- **The Jacobson radical of a corner ring is cut out by the ambient radical.** An element of
-the corner `eAe` lies in `Ring.jacobson eAe` exactly when it lies in `Ring.jacobson A`. -/
+/-- *The Jacobson radical of a corner ring is cut out by the ambient radical.* An element of the
+corner $`eAe` lies in {name}`Ring.jacobson` of $`eAe` exactly when it lies in
+{lean}`Ring.jacobson A`. -/
 @[simp]
 theorem mem_jacobson_corner_iff {x : he.Corner} :
     x ∈ Ring.jacobson he.Corner ↔ x.val ∈ Ring.jacobson A := by
@@ -146,21 +155,22 @@ theorem mem_jacobson_corner_iff {x : he.Corner} :
     rw [he.isUnit_corner_iff, he.one_sub_add_val_one_add]
     exact hu
 
-/-- **`J(eAe) = eJ(A)e`.** The Jacobson radical of the corner ring `eAe` is the restriction to the
-corner of the Jacobson radical of `A`. -/
+/-- *$`J(eAe) = eJ(A)e`.* The Jacobson radical of the corner ring $`eAe` is the restriction to the
+corner of the Jacobson radical of {lean}`A`. -/
 theorem jacobson_corner : Ring.jacobson he.Corner = he.cornerIdeal (Ring.jacobson A) := by
   ext x
   rw [mem_jacobson_corner_iff, mem_cornerIdeal]
 
-/-- The radical of `eAe` vanishes exactly when `J (rad A) J = 0` for `J = AeA`. -/
+/-- The radical of $`eAe` vanishes exactly when $`J (\operatorname{rad} A) J = 0` for $`J = AeA`. -/
 theorem jacobson_corner_eq_bot_iff :
     Ring.jacobson he.Corner = ⊥ ↔
       (TwoSidedIdeal.span {e}).asIdeal * Ring.jacobson A *
         (TwoSidedIdeal.span {e}).asIdeal = ⊥ := by
   rw [he.jacobson_corner, he.cornerIdeal_eq_bot_iff]
 
-/-- **The radical quotient of a corner ring is the corner of the radical quotient**:
-`eAe ⧸ J(eAe) ≃ ē (A ⧸ J(A)) ē`, where `ē` is the image of `e`. -/
+/-- *The radical quotient of a corner ring is the corner of the radical quotient*:
+$`eAe / J(eAe) \simeq \bar{e} (A / J(A)) \bar{e}`, where {forward_lean}`ē` is the image of
+{lean}`e`. -/
 noncomputable def cornerQuotientJacobsonEquiv :
     (he.Corner ⧸ Ring.jacobson he.Corner) ≃+*
       (he.map (Ideal.Quotient.mk (Ring.jacobson A))).Corner :=

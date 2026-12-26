@@ -7,14 +7,17 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal multiples of the top submodule of a finite product
 
 ## Main results
 
-* `Submodule.smul_top_eq_pi`: in a finite product of modules, `I • ⊤` is the product of the
-  `I • ⊤` of the factors.
+* {forward}`Submodule.smul_top_eq_pi`: in a finite product of modules, $`I \cdot \top` is the
+  product of the $`I \cdot \top` of the factors.
 -/
 
 public section
@@ -24,8 +27,8 @@ namespace Submodule
 variable {R ι : Type*} [Semiring R] {M : ι → Type*} [∀ i, AddCommMonoid (M i)]
   [∀ i, Module R (M i)]
 
-/-- In a finite product, the ideal multiple `I • ⊤` is the product of the ideal multiples
-`I • ⊤` of the factors. -/
+/-- In a finite product, the ideal multiple $`I \cdot \top` is the product of the ideal multiples
+$`I \cdot \top` of the factors. -/
 theorem smul_top_eq_pi [Finite ι] (I : Ideal R) :
     I • (⊤ : Submodule R (∀ i, M i)) = pi Set.univ fun i ↦ I • (⊤ : Submodule R (M i)) := by
   classical

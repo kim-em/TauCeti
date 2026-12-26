@@ -10,30 +10,36 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.FirstCountable
 import Mathlib.Data.Finsupp.Encodable
 import TauCeti.Order.Filter.Cofinite.Lift
 
+set_option doc.verso true
+
 /-!
 # Weighted restricted series lift along an open surjection
 
-A continuous open surjection `φ : A → B` of nonarchimedean rings whose source has
-countably generated `𝓝 0` induces a surjection on weighted restricted series when the target
+A continuous open surjection $`\varphi : A \to B` of nonarchimedean rings whose source has countably
+generated $`\mathcal{N} 0` induces a surjection on weighted restricted series when the target
 weights are the images of the source weights.
 
 The coefficients can be lifted subject to their index-dependent weighted neighbourhoods.
-`TauCeti.exists_lift_eventually_mem_cofinite` supplies the diagonal choice, so one family of
+{name}`TauCeti.exists_lift_eventually_mem_cofinite` supplies the diagonal choice, so one family of
 lifts satisfies every weighted neighbourhood bound eventually. For each bound, the finitely
 many coefficients outside the target weighted additive subgroup are lifted arbitrarily.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), §5.6 and Proposition 6.33.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), §5.6 and Proposition 6.33.
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`,
-`projects/AdicSpaces/Adic spaces/RestrictedModule.lean`, has the corresponding statement for
-modules in one variable, `restrictedModule_map_surjective`, with both sides assumed Hausdorff.
-This version treats weighted multivariate series. Nothing was copied.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], the file [projects/AdicSpaces/Adic
+spaces/RestrictedModule.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/RestrictedModule.lean),
+has the corresponding statement for modules in one variable, the source's lemma on surjectivity of
+the induced map of restricted modules, with both sides assumed Hausdorff. This version treats
+weighted multivariate series. Nothing was copied.
 
-The proof shares `TauCeti.exists_lift_eventually_mem_cofinite` with
-`TauCeti.exists_lift_tendsto_cofinite_nhds`.
+The proof shares {name}`TauCeti.exists_lift_eventually_mem_cofinite` with
+{name (scope := "TauCeti.Topology.LiftTendstoCofinite")}`TauCeti.exists_lift_tendsto_cofinite_nhds`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section

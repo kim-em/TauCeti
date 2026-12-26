@@ -8,23 +8,28 @@ module
 public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by left and two-sided ideals
 
 A linear map or equivalence from the quotient by a left ideal is determined by its value on the
-class of `1` (`TauCeti.map_quotient_mk_eq_smul_map_mk_one` and
-`TauCeti.map_idealQuotient_mk_eq_smul_map_one`).
+class of $`1` ({forward}`TauCeti.map_quotient_mk_eq_smul_map_mk_one` and
+{forward}`TauCeti.map_idealQuotient_mk_eq_smul_map_one`).
 
-For a two-sided ideal `I` of a ring `R` and an element `x ∈ R`, the fibre of the quotient map
-`Ideal.Quotient.mk I : R →+* R ⧸ I` over `Ideal.Quotient.mk I x` is the coset `x + I`
-(`Ideal.Quotient.preimage_mk_singleton`). This specializes `Ideal.Quotient.quotient_ring_saturate`
-to a single residue class without assuming commutativity of multiplication.
+For a two-sided ideal $`I` of a ring $`R` and an element $`x \in R`, the fibre of the quotient map
+{name}`Ideal.Quotient.mk` $`I`, the ring homomorphism from $`R` to $`R ⧸ I` over
+{name}`Ideal.Quotient.mk` $`I` applied to $`x` is the coset $`x + I`
+({forward}`Ideal.Quotient.preimage_mk_singleton`). This specializes
+{name}`Ideal.Quotient.quotient_ring_saturate` to a single residue class without assuming
+commutativity of multiplication.
 
-An element `a` is idempotent modulo `I` if and only if `a * a - a ∈ I`
-(`Ideal.Quotient.isIdempotentElem_mk_iff`). In a commutative ring, two elements have the same
-residue modulo the principal ideal `(a)` if and only if `a ∣ x - y`
-(`Ideal.Quotient.mk_span_singleton_eq_iff_dvd`).
+An element $`a` is idempotent modulo $`I` if and only if $`a \cdot a - a \in I`
+({forward}`Ideal.Quotient.isIdempotentElem_mk_iff`). In a commutative ring, two elements have the
+same residue modulo the principal ideal $`(a)` if and only if $`a \mid x - y`
+({forward}`Ideal.Quotient.mk_span_singleton_eq_iff_dvd`).
 -/
 
 public section
@@ -50,15 +55,15 @@ namespace TauCeti
 
 variable {R M : Type*} [Ring R] [AddCommMonoid M] [Module R M] {J : Ideal R}
 
-/-- A linear map out of `R ⧸ J` takes the value `r • f (Submodule.Quotient.mk 1)` at the
-class of `r`. -/
+/-- A linear map out of $`R / J` takes the value {lean}`r • f (Submodule.Quotient.mk 1)` at the
+class of {lean}`r`. -/
 theorem map_quotient_mk_eq_smul_map_mk_one {F : Type*} [FunLike F (R ⧸ J) M]
     [LinearMapClass F R (R ⧸ J) M] (f : F) (r : R) :
     f (Submodule.Quotient.mk r) = r • f (Submodule.Quotient.mk 1) := by
   rw [Submodule.Quotient.mk_eq_smul_mk_one J r, map_smul]
 
-/-- A linear map between quotients by left ideals sending the class of `1` to the class
-of `a` sends the class of `x` to the class of `x * a`. -/
+/-- A linear map between quotients by left ideals sending the class of $`1` to the class
+of {lean}`a` sends the class of {lean}`x` to the class of $`x \cdot a`. -/
 theorem map_quotient_mk_eq_mk_mul {I : Ideal R} {F : Type*}
     [FunLike F (R ⧸ I) (R ⧸ J)] [LinearMapClass F R (R ⧸ I) (R ⧸ J)]
     (f : F) {a : R} (ha : f (Submodule.Quotient.mk 1) = Submodule.Quotient.mk a) (x : R) :
@@ -80,7 +85,8 @@ section
 
 variable {R : Type*} [Ring R] (I : Ideal R) [I.IsTwoSided]
 
-/-- The fibre of the quotient map `R →+* R ⧸ I` over the class of `x` is the coset `x + I`. -/
+/-- The fibre of the quotient map {lean}`R →+* R ⧸ I` over the class of {lean}`x` is the coset
+$`x + I`. -/
 theorem preimage_mk_singleton (x : R) :
     mk I ⁻¹' {mk I x} = (x + ·) '' (I : Set R) := by
   ext y
@@ -91,14 +97,15 @@ theorem preimage_mk_singleton (x : R) :
   simpa using hz
 
 variable {I} in
-/-- An element is idempotent modulo a two-sided ideal `I` if and only if `a * a - a ∈ I`. -/
+/-- An element is idempotent modulo a two-sided ideal {lean}`I` if and only if
+$`a \cdot a - a \in I`. -/
 theorem isIdempotentElem_mk_iff {a : R} : IsIdempotentElem (mk I a) ↔ a * a - a ∈ I := by
   rw [IsIdempotentElem, ← map_mul, Ideal.Quotient.eq]
 
 end
 
-/-- Two elements of a commutative ring have the same residue modulo the principal ideal `(a)`
-if and only if `a ∣ x - y`. -/
+/-- Two elements of a commutative ring have the same residue modulo the principal ideal $`(a)`
+if and only if $`a \mid x - y`. -/
 theorem mk_span_singleton_eq_iff_dvd {R : Type*} [CommRing R] {a x y : R} :
     mk (Ideal.span {a}) x = mk (Ideal.span {a}) y ↔ a ∣ x - y :=
   Ideal.Quotient.eq.trans Ideal.mem_span_singleton

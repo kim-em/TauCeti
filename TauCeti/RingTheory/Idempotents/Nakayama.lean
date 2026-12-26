@@ -9,38 +9,42 @@ public import Mathlib.RingTheory.Jacobson.Radical
 
 import Mathlib.RingTheory.Nakayama
 import TauCeti.RingTheory.Ideal.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nakayama's lemma for an idempotent
 
-An idempotent endomorphism `e` of a finitely generated module `M` over a not necessarily
-commutative ring `A` whose image lies in `I • M`, for an ideal `I` in the Jacobson radical, is
-zero: applying `e` to `range e ≤ I • M` gives `range e ≤ I • range e`, and Nakayama's lemma, in the
-form of Mathlib's `Submodule.FG.eq_bot_of_le_jacobson_smul`, concludes.
+An idempotent endomorphism $`e` of a finitely generated module $`M` over a not necessarily
+commutative ring $`A` whose image lies in $`I \cdot M`, for an ideal $`I` in the Jacobson radical,
+is zero: applying $`e` to $`\operatorname{range}(e) \le I \cdot M` gives
+$`\operatorname{range}(e) \le I \cdot \operatorname{range}(e)`, and Nakayama's lemma, in the form of
+Mathlib's {name}`Submodule.FG.eq_bot_of_le_jacobson_smul`, concludes.
 
-Let `T` be a not necessarily commutative algebra over a commutative ring `S`, `J` an ideal of `S`
-in the Jacobson radical, and `e` an idempotent of `T` whose summand `e T` is a finitely generated
-`S`-module. If `e T ⊆ S e + JT`, then `e T = S e`: applying left multiplication by `e` to
-`e T ⊆ S e + JT` gives `e T ⊆ S e + J • e T`, and Nakayama's lemma, in the form of Mathlib's
-`Submodule.le_of_le_smul_of_le_jacobson`, concludes.
+Let $`T` be a not necessarily commutative algebra over a commutative ring $`S`, $`J` an ideal of
+$`S` in the Jacobson radical, and $`e` an idempotent of $`T` whose summand $`e T` is a finitely
+generated $`S`-module. If $`e T \subseteq S e + JT`, then $`e T = S e`: applying left multiplication
+by $`e` to $`e T \subseteq S e + JT` gives $`e T \subseteq S e + J \cdot e T`, and Nakayama's lemma,
+in the form of Mathlib's {name}`Submodule.le_of_le_smul_of_le_jacobson`, concludes.
 
-The extended ideal `JT` is read as `J • T` through `Ideal.mem_map_algebraMap_iff`, which does not
-need `T` to be commutative.
+The extended ideal $`JT` is read as $`J \cdot T` through {name}`Ideal.mem_map_algebraMap_iff`, which
+does not need $`T` to be commutative.
 
 ## Main results
 
-* `IsIdempotentElem.eq_zero_of_range_le_smul_top`: an idempotent endomorphism of a finitely
-  generated module with image in `I • ⊤`, for `I` in the Jacobson radical, is zero.
-* `IsIdempotentElem.exists_smul_eq_mul_of_mul_sub_smul_mem`: in a not necessarily commutative
-  `S`-algebra `T`, an idempotent `e` with `e T` finitely generated over `S` and
-  `e T ⊆ S e + JT`, for `J` in the Jacobson radical of `S`, has `e T = S e`.
+* {forward}`IsIdempotentElem.eq_zero_of_range_le_smul_top`: an idempotent endomorphism of a finitely
+  generated module with image in $`I \cdot \top`, for $`I` in the Jacobson radical, is zero.
+* {forward}`IsIdempotentElem.exists_smul_eq_mul_of_mul_sub_smul_mem`: in a not necessarily
+  commutative $`S`-algebra $`T`, an idempotent $`e` with $`e T` finitely generated over $`S` and
+  $`e T \subseteq S e + JT`, for $`J` in the Jacobson radical of $`S`, has $`e T = S e`.
 -/
 
 public section
 
-/-- **Nakayama's lemma for an idempotent endomorphism.** An idempotent endomorphism of a finitely
-generated module over a not necessarily commutative ring `A` whose image lies in `I • ⊤`, for an
-ideal `I` in the Jacobson radical of `A`, is zero. -/
+/-- *Nakayama's lemma for an idempotent endomorphism.* An idempotent endomorphism of a finitely
+generated module over a not necessarily commutative ring {lean}`A` whose image lies in
+$`I \cdot \top`, for an ideal {lean}`I` in the Jacobson radical of {lean}`A`, is zero. -/
 theorem IsIdempotentElem.eq_zero_of_range_le_smul_top {A M : Type*} [Ring A] [AddCommGroup M]
     [Module A M] [Module.Finite A M] {I : Ideal A} (hI : I ≤ Ring.jacobson A)
     {e : Module.End A M} (he : IsIdempotentElem e) (h : LinearMap.range e ≤ I • ⊤) : e = 0 := by
@@ -55,9 +59,10 @@ theorem IsIdempotentElem.eq_zero_of_range_le_smul_top {A M : Type*} [Ring A] [Ad
     exact Module.Finite.fg_top.map e
   exact LinearMap.range_eq_bot.mp (Submodule.FG.eq_bot_of_le_jacobson_smul hfg hN)
 
-/-- **Nakayama's lemma for an idempotent.** Let `T` be a not necessarily commutative `S`-algebra,
-`J` an ideal of `S` in the Jacobson radical, and `e` an idempotent of `T` such that `e T` is a
-finitely generated `S`-module. If `e T ⊆ S e + JT`, then `e T = S e`. -/
+/-- *Nakayama's lemma for an idempotent.* Let {lean}`T` be a not necessarily commutative
+{lean}`S`-algebra, {lean}`J` an ideal of {lean}`S` in the Jacobson radical, and {lean}`e` an
+idempotent of {lean}`T` such that $`e T` is a finitely generated {lean}`S`-module. If
+$`e T \subseteq S e + JT`, then $`e T = S e`. -/
 theorem IsIdempotentElem.exists_smul_eq_mul_of_mul_sub_smul_mem {S T : Type*} [CommRing S]
     [Ring T] [Algebra S T] {J : Ideal S} (hJ : J ≤ Ring.jacobson S) {e : T}
     (he : IsIdempotentElem e) (hfg : (LinearMap.mulLeft S e).range.FG)

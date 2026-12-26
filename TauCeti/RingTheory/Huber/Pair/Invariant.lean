@@ -10,57 +10,65 @@ public import TauCeti.RingTheory.Huber.Subring
 public import TauCeti.RingTheory.Invariant.Basic
 public import TauCeti.Topology.Algebra.ConstMulAction
 public import TauCeti.Topology.Algebra.IsUniformGroup.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant Huber pair of a finite group action
 
-Let a finite group `G` act on a Tate ring `A` by continuous ring automorphisms, and let `(A, A⁺)`
-be a Huber pair. The fixed subring `Aᴳ`, with the subspace topology, is again a Tate ring, and
-`A^{+G} = A⁺ ∩ Aᴳ` is a ring of integral elements of it, so `(Aᴳ, A^{+G})` is a Huber pair. No
-hypothesis is made on the order of `G`: it may be divisible by the residue characteristic, and it
-need not be invertible in `A`, so `Aᴳ` is in general not the image of an averaging operator.
+Let a finite group $`G` act on a Tate ring $`A` by continuous ring automorphisms, and let
+$`(A, A^+)` be a Huber pair. The fixed subring $`A^G`, with the subspace topology, is again a Tate
+ring, and $`A^{+G} = A^+ \cap A^G` is a ring of integral elements of it, so $`(A^G, A^{+G})` is a
+Huber pair. No hypothesis is made on the order of $`G`: it may be divisible by the residue
+characteristic, and it need not be invertible in $`A`, so $`A^G` is in general not the image of an
+averaging operator.
 
-The pseudouniformiser of `Aᴳ` is the orbit product `∏ g, g • ϖ` of a pseudouniformiser `ϖ` of
-`A`. Since `Aᴳ` contains a pseudouniformiser of `A`, it has the same bounded subsets and the same
-power-bounded elements as `A`, so `(Aᴳ)° = A° ∩ Aᴳ`. The ring `A` is integral over `Aᴳ`; when
-`G` also preserves `A⁺`, `A⁺` is the integral closure of `A^{+G}` in `A`. If `A` is Hausdorff,
-`Aᴳ` is closed in `A`, so it is complete whenever `A` is.
+The pseudouniformiser of $`A^G` is the orbit product $`\prod_g g \cdot \varpi` of a
+pseudouniformiser $`\varpi` of $`A`. Since $`A^G` contains a pseudouniformiser of $`A`, it has the
+same bounded subsets and the same power-bounded elements as $`A`, so
+$`(A^G)^\circ = A^\circ \cap A^G`. The ring $`A` is integral over $`A^G`; when $`G` also preserves
+$`A^+`, $`A^+` is the integral closure of $`A^{+G}` in $`A`. If $`A` is Hausdorff, $`A^G` is closed
+in $`A`, so it is complete whenever $`A` is.
 
-The invariant pair is the base of the quotient `|Spa(A, A⁺)| / G ≅ |Spa(Aᴳ, A^{+G})|` of the adic
-spectrum by `G`, and of finite quotients of affinoid perfectoid spaces.
+The invariant pair is the base of the quotient
+$`|\operatorname{Spa}(A, A^+)| / G \cong |\operatorname{Spa}(A^G, A^{+G})|` of the adic spectrum by
+$`G`, and of finite quotients of affinoid perfectoid spaces.
 
 ## Main definitions
 
-* `TauCeti.Huber.invariantPair G P`: the Huber pair `(Aᴳ, A⁺ ∩ Aᴳ)`.
-* `TauCeti.Huber.invariantPair.inclusion`: its inclusion into `(A, A⁺)`.
-* `TauCeti.Huber.invariantPair.map`: the morphism of invariant pairs induced by an equivariant
-  morphism of Huber pairs.
-* `TauCeti.Huber.invariantPair.subgroup`: the inclusion `(Aᴳ, A^{+G}) → (Aᴴ, A^{+H})` for a
-  subgroup `H ≤ G`.
+* {forward}`TauCeti.Huber.invariantPair` applied to $`G` and $`P`: the Huber pair
+  $`(A^G, A^+ \cap A^G)`.
+* {forward}`TauCeti.Huber.invariantPair.inclusion`: its inclusion into $`(A, A^+)`.
+* {forward}`TauCeti.Huber.invariantPair.map`: the morphism of invariant pairs induced by an
+  equivariant morphism of Huber pairs.
+* {forward}`TauCeti.Huber.invariantPair.subgroup`: the inclusion $`(A^G, A^{+G}) \to (A^H, A^{+H})`
+  for a subgroup $`H \le G`.
 
 ## Main results
 
-* `TauCeti.Huber.IsPseudoUniformizer.orbitProd`: the orbit product of a pseudouniformiser is a
-  pseudouniformiser.
-* `TauCeti.Huber.IsPseudoUniformizer.orbitProd_fixedPoints`: it is also a pseudouniformiser of
-  the fixed subring.
-* `TauCeti.Huber.isTateRing_fixedPoints`: `Aᴳ` is a Tate ring, as an instance.
-* `TauCeti.Huber.powerBoundedSubring_fixedPoints`: `(Aᴳ)° = A° ∩ Aᴳ`.
-* `TauCeti.Huber.isPowerBounded_coe_fixedPoints_iff`,
-  `TauCeti.Huber.mem_powerBoundedSubring_fixedPoints`: elementwise, `x ∈ (Aᴳ)°` iff `x` is
-  power-bounded in `A`.
-* `TauCeti.Huber.dvd_powerBoundedSubring_fixedPoints_iff`: divisibility in `(Aᴳ)°` by a unit of
-  `A` is divisibility by it in `A°`.
-* `TauCeti.Huber.integralClosure_map_invariantPair_plus`: if `G` preserves `A⁺`, then `A⁺` is the
-  integral closure of `A^{+G}` in `A`.
-* The `CompleteSpace` instance on `FixedPoints.subring A G` for a complete Hausdorff ring; its
-  uniform additive group structure comes from the general `Subring.isUniformAddGroup`.
+* {forward}`TauCeti.Huber.IsPseudoUniformizer.orbitProd`: the orbit product of a pseudouniformiser
+  is a pseudouniformiser.
+* {forward}`TauCeti.Huber.IsPseudoUniformizer.orbitProd_fixedPoints`: it is also a pseudouniformiser
+  of the fixed subring.
+* {forward}`TauCeti.Huber.isTateRing_fixedPoints`: $`A^G` is a Tate ring, as an instance.
+* {forward}`TauCeti.Huber.powerBoundedSubring_fixedPoints`: $`(A^G)^\circ = A^\circ \cap A^G`.
+* {forward}`TauCeti.Huber.isPowerBounded_coe_fixedPoints_iff`,
+  {forward}`TauCeti.Huber.mem_powerBoundedSubring_fixedPoints`: elementwise, $`x \in (A^G)^\circ`
+  iff $`x` is power-bounded in $`A`.
+* {forward}`TauCeti.Huber.dvd_powerBoundedSubring_fixedPoints_iff`: divisibility in $`(A^G)^\circ`
+  by a unit of $`A` is divisibility by it in $`A^\circ`.
+* {forward}`TauCeti.Huber.integralClosure_map_invariantPair_plus`: if $`G` preserves $`A^+`, then
+  $`A^+` is the integral closure of $`A^{+G}` in $`A`.
+* The {name}`CompleteSpace` instance on {name}`FixedPoints.subring` of $`A` and $`G` for a complete
+  Hausdorff ring; its uniform additive group structure comes from the general
+  {name}`Subring.isUniformAddGroup`.
 
 ## References
 
-* D. Hansen, *Quotients of adic spaces by finite groups*, Math. Res. Lett. 28 (2021),
+* D. Hansen, _Quotients of adic spaces by finite groups_, Math. Res. Lett. 28 (2021),
   §2 and the proof of Theorem 3.1, Steps 1 and 3: the invariant pseudouniformiser, the
-  invariant Tate ring and the integral closure of `A^{+G}`.
+  invariant Tate ring and the integral closure of $`A^{+G}`.
 -/
 
 public section
@@ -84,9 +92,9 @@ instance [UniformSpace A] [CompleteSpace A] [T2Space A] [ContinuousConstSMul G A
 
 end Uniform
 
-/-- **The orbit product of a pseudouniformiser is a pseudouniformiser.** For a finite group acting
-by continuous ring automorphisms, each `g • ϖ` is a pseudouniformiser, and so is their product
-`∏ g, g • ϖ`, which is fixed by `G`. -/
+/-- *The orbit product of a pseudouniformiser is a pseudouniformiser.* For a finite group acting by
+continuous ring automorphisms, each $`g \cdot \varpi` is a pseudouniformiser, and so is their
+product $`\prod_g g \cdot \varpi`, which is fixed by {lean}`G`. -/
 theorem IsPseudoUniformizer.orbitProd {R : Type*} [CommSemiring R] [TopologicalSpace R]
     [ContinuousMul R] [MulSemiringAction G R] [Fintype G] [ContinuousConstSMul G R] {ϖ : R}
     (hϖ : IsPseudoUniformizer ϖ) : IsPseudoUniformizer (TauCeti.orbitProd G ϖ) := by
@@ -95,8 +103,8 @@ theorem IsPseudoUniformizer.orbitProd {R : Type*} [CommSemiring R] [TopologicalS
     Finset.univ_nonempty fun g _ ↦
       hϖ.map (φ := MulSemiringAction.toRingHom G R g) (continuous_const_smul g)
 
-/-- **The orbit product of a pseudouniformiser is a pseudouniformiser of the fixed subring.** Its
-inverse is the orbit product of `ϖ⁻¹`, which is again invariant. -/
+/-- *The orbit product of a pseudouniformiser is a pseudouniformiser of the fixed subring.* Its
+inverse is the orbit product of $`\varpi^{-1}`, which is again invariant. -/
 theorem IsPseudoUniformizer.orbitProd_fixedPoints [TopologicalSpace A] [ContinuousMul A]
     [Fintype G] [ContinuousConstSMul G A] {ϖ : A} (hϖ : IsPseudoUniformizer ϖ) :
     IsPseudoUniformizer
@@ -117,10 +125,11 @@ theorem exists_isPseudoUniformizer_mem_fixedPoints :
   obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
   exact ⟨_, hϖ.orbitProd G, TauCeti.orbitProd_mem_subring G ϖ⟩
 
-/-- **The fixed subring of a finite group acting on a Tate ring is a Tate ring** for the subspace
-topology. If `ϖ` is a pseudouniformiser of `A`, its orbit product `N(ϖ) = ∏ g, g • ϖ` is a
-pseudouniformiser of `A` and of `Aᴳ` (`IsPseudoUniformizer.orbitProd_fixedPoints`). No hypothesis
-is made on the order of `G`. -/
+/-- *The fixed subring of a finite group acting on a Tate ring is a Tate ring* for the subspace
+topology. If $`\varpi` is a pseudouniformiser of {lean}`A`, its orbit product
+$`N(\varpi) = \prod_g g \cdot \varpi` is a pseudouniformiser of {lean}`A` and of $`A^G`
+({name}`IsPseudoUniformizer.orbitProd_fixedPoints`). No hypothesis is made on the order of
+{lean}`G`. -/
 instance isTateRing_fixedPoints : IsTateRing (FixedPoints.subring A G) := by
   have := Fintype.ofFinite G
   obtain ⟨ϖ, hϖ⟩ := IsTateRing.exists_isPseudoUniformizer (A := A)
@@ -129,8 +138,8 @@ instance isTateRing_fixedPoints : IsTateRing (FixedPoints.subring A G) := by
     (Units.map (FixedPoints.subring A G).subtype.toMonoidHom v) (hϖ.orbitProd G)
     (v : FixedPoints.subring A G).property (↑v⁻¹ : FixedPoints.subring A G).property
 
-/-- **Power-bounded invariants** (`(Aᴳ)° = A° ∩ Aᴳ`): an invariant element is power-bounded in
-`Aᴳ` exactly when it is power-bounded in `A`. -/
+/-- *Power-bounded invariants* ($`(A^G)^\circ = A^\circ \cap A^G`): an invariant element is
+power-bounded in $`A^G` exactly when it is power-bounded in {lean}`A`. -/
 theorem powerBoundedSubring_fixedPoints :
     powerBoundedSubring (FixedPoints.subring A G) =
       (powerBoundedSubring A).comap (FixedPoints.subring A G).subtype :=
@@ -138,7 +147,8 @@ theorem powerBoundedSubring_fixedPoints :
   (FixedPoints.subring A G).powerBoundedSubring_eq_comap hϖ hmem
 
 variable {G} in
-/-- An invariant element is power-bounded in `Aᴳ` exactly when it is power-bounded in `A`. -/
+/-- An invariant element is power-bounded in $`A^G` exactly when it is power-bounded in {lean}`A`.
+-/
 @[simp]
 theorem isPowerBounded_coe_fixedPoints_iff {x : FixedPoints.subring A G} :
     IsPowerBounded x ↔ IsPowerBounded (x : A) :=
@@ -146,15 +156,15 @@ theorem isPowerBounded_coe_fixedPoints_iff {x : FixedPoints.subring A G} :
   ((FixedPoints.subring A G).isPowerBounded_coe_iff hϖ hmem).symm
 
 variable {G} in
-/-- An invariant element lies in `(Aᴳ)°` exactly when it is power-bounded in `A`. -/
+/-- An invariant element lies in $`(A^G)^\circ` exactly when it is power-bounded in {lean}`A`. -/
 theorem mem_powerBoundedSubring_fixedPoints {x : FixedPoints.subring A G} :
     x ∈ powerBoundedSubring (FixedPoints.subring A G) ↔ IsPowerBounded (x : A) :=
   mem_powerBoundedSubring.trans isPowerBounded_coe_fixedPoints_iff
 
 variable {G} in
-/-- **Divisibility by a unit of `A` in `(Aᴳ)°`.** If `a ∈ (Aᴳ)°` is a unit of `A`, then `a ∣ b` in
-`(Aᴳ)°` exactly when `b = a c` for some power-bounded `c ∈ A`: the quotient `c` is automatically
-invariant, because `a` and `b` are. -/
+/-- *Divisibility by a unit of {lean}`A` in $`(A^G)^\circ`.* If $`a \in (A^G)^\circ` is a unit of
+{lean}`A`, then $`a \mid b` in $`(A^G)^\circ` exactly when $`b = a c` for some power-bounded
+$`c \in A`: the quotient $`c` is automatically invariant, because {lean}`a` and {lean}`b` are. -/
 theorem dvd_powerBoundedSubring_fixedPoints_iff
     {a b : powerBoundedSubring (FixedPoints.subring A G)}
     (ha : IsUnit ((a : FixedPoints.subring A G) : A)) :
@@ -170,10 +180,10 @@ theorem dvd_powerBoundedSubring_fixedPoints_iff
       _ = (a : FixedPoints.subring A G) * c := h
   exact ⟨⟨⟨c, hcG⟩, mem_powerBoundedSubring_fixedPoints.mpr hc⟩, Subtype.ext (Subtype.ext h)⟩
 
-/-- **The invariant Huber pair** `(Aᴳ, A^{+G})` of a finite group acting by continuous ring
-automorphisms on a Tate ring, where `A^{+G} = A⁺ ∩ Aᴳ`. Neither the order of `G` nor stability of
-`A⁺` under `G` is assumed; only `integralClosure_map_invariantPair_plus` assumes that `G`
-preserves `A⁺`. -/
+/-- *The invariant Huber pair* $`(A^G, A^{+G})` of a finite group acting by continuous ring
+automorphisms on a Tate ring, where $`A^{+G} = A^+ \cap A^G`. Neither the order of {lean}`G` nor
+stability of $`A^+` under {lean}`G` is assumed; only
+{forward}`integralClosure_map_invariantPair_plus` assumes that {lean}`G` preserves $`A^+`. -/
 def invariantPair (P : Pair A) : Pair (FixedPoints.subring A G) where
   plus := P.plus.comap (FixedPoints.subring A G).subtype
   isRingOfIntegralElements := P.isRingOfIntegralElements.comap_subtype _
@@ -185,20 +195,20 @@ theorem invariantPair_plus (P : Pair A) :
     (invariantPair G P).plus = P.plus.comap (FixedPoints.subring A G).subtype :=
   (rfl)
 
-/-- An invariant element lies in `A^{+G}` exactly when it lies in `A⁺`. -/
+/-- An invariant element lies in $`A^{+G}` exactly when it lies in $`A^+`. -/
 theorem mem_invariantPair_plus {P : Pair A} {x : FixedPoints.subring A G} :
     x ∈ (invariantPair G P).plus ↔ (x : A) ∈ P.plus :=
   Iff.rfl
 
-/-- As a subring of `A`, the plus ring of the invariant pair is `A⁺ ∩ Aᴳ`. -/
+/-- As a subring of {lean}`A`, the plus ring of the invariant pair is $`A^+ \cap A^G`. -/
 theorem map_subtype_invariantPair_plus (P : Pair A) :
     (invariantPair G P).plus.map (FixedPoints.subring A G).subtype =
       P.plus ⊓ FixedPoints.subring A G := by
   rw [invariantPair_plus, Subring.map_comap_eq, Subring.range_subtype, inf_comm]
 
-/-- **`A⁺` is the integral closure of `A^{+G}` in `A`** when `G` preserves `A⁺`: every element of
-`A⁺` is a root of its orbit polynomial, whose coefficients lie in `A^{+G}`, and `A⁺` is integrally
-closed in `A`. -/
+/-- *$`A^+` is the integral closure of $`A^{+G}` in {lean}`A`* when {lean}`G` preserves $`A^+`:
+every element of $`A^+` is a root of its orbit polynomial, whose coefficients lie in $`A^{+G}`, and
+$`A^+` is integrally closed in {lean}`A`. -/
 theorem integralClosure_map_invariantPair_plus (P : Pair A)
     (hP : ∀ g : G, ∀ a ∈ P.plus, g • a ∈ P.plus) :
     (integralClosure ↥((invariantPair G P).plus.map (FixedPoints.subring A G).subtype)
@@ -211,8 +221,9 @@ theorem integralClosure_map_invariantPair_plus (P : Pair A)
 section Inclusion
 
 variable (G) in
-/-- The inclusion `(Aᴳ, A^{+G}) → (A, A⁺)` of the invariant pair, a morphism of Huber pairs. It
-induces the restriction `Spa(A, A⁺) → Spa(Aᴳ, A^{+G})`, `v ↦ v|_{Aᴳ}`, of adic spectra. -/
+/-- The inclusion $`(A^G, A^{+G}) \to (A, A^+)` of the invariant pair, a morphism of Huber pairs. It
+induces the restriction $`\operatorname{Spa}(A, A^+) \to \operatorname{Spa}(A^G, A^{+G})`,
+$`v \mapsto v|_{A^G}`, of adic spectra. -/
 def invariantPair.inclusion (P : Pair A) : (invariantPair G P).Hom P where
   toRingHom := algebraMap (FixedPoints.subring A G) A
   continuous_toRingHom := by
@@ -229,8 +240,8 @@ theorem invariantPair.toRingHom_inclusion (P : Pair A) :
   (rfl)
 
 variable (G) in
-/-- The plus ring `A^{+G}` of the invariant pair is the preimage of `A⁺` under the algebra map of
-the fixed subring, which underlies `invariantPair.inclusion`. -/
+/-- The plus ring $`A^{+G}` of the invariant pair is the preimage of $`A^+` under the algebra map of
+the fixed subring, which underlies {name}`invariantPair.inclusion`. -/
 theorem invariantPair.comap_algebraMap_plus (P : Pair A) :
     P.plus.comap (algebraMap (FixedPoints.subring A G) A) = (invariantPair G P).plus := by
   rw [invariantPair_plus, Algebra.algebraMap_ofSubring]
@@ -243,8 +254,9 @@ variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Is
   [MulSemiringAction G B] [ContinuousConstSMul G B]
 
 variable (G) in
-/-- The morphism of invariant pairs `(Aᴳ, A^{+G}) → (Bᴳ, B^{+G})` induced by a `G`-equivariant
-morphism of Huber pairs `(A, A⁺) → (B, B⁺)`: the restriction to invariant elements. -/
+/-- The morphism of invariant pairs $`(A^G, A^{+G}) \to (B^G, B^{+G})` induced by a
+{lean}`G`-equivariant morphism of Huber pairs $`(A, A^+) \to (B, B^+)`: the restriction to invariant
+elements. -/
 def invariantPair.map {P : Pair A} {Q : Pair B} (f : P.Hom Q)
     (hf : ∀ (g : G) (a : A), f.toRingHom (g • a) = g • f.toRingHom a) :
     (invariantPair G P).Hom (invariantPair G Q) where
@@ -252,7 +264,8 @@ def invariantPair.map {P : Pair A} {Q : Pair B} (f : P.Hom Q)
   continuous_toRingHom := (f.continuous_toRingHom.comp continuous_subtypeVal).subtype_mk _
   map_mem_plus _ ha := f.map_mem_plus _ ha
 
-/-- After forgetting to `B`, the induced morphism of invariant pairs is the original morphism. -/
+/-- After forgetting to {lean}`B`, the induced morphism of invariant pairs is the original morphism.
+-/
 @[simp]
 theorem invariantPair.coe_map_apply {P : Pair A} {Q : Pair B} (f : P.Hom Q)
     (hf : ∀ (g : G) (a : A), f.toRingHom (g • a) = g • f.toRingHom a)
@@ -260,7 +273,7 @@ theorem invariantPair.coe_map_apply {P : Pair A} {Q : Pair B} (f : P.Hom Q)
     ((invariantPair.map G f hf).toRingHom x : B) = f.toRingHom x :=
   (rfl)
 
-/-- The identity morphism of `(A, A⁺)` induces the identity of `(Aᴳ, A^{+G})`. -/
+/-- The identity morphism of $`(A, A^+)` induces the identity of $`(A^G, A^{+G})`. -/
 @[simp]
 theorem invariantPair.map_id (P : Pair A) :
     invariantPair.map G (Pair.Hom.id P) (fun _ _ ↦ by simp) = Pair.Hom.id (invariantPair G P) :=
@@ -297,7 +310,8 @@ end Functoriality
 section Subgroup
 
 variable (G) in
-/-- For a subgroup `H ≤ G`, the inclusion `(Aᴳ, A^{+G}) → (Aᴴ, A^{+H})` of invariant pairs. -/
+/-- For a subgroup $`H \le G`, the inclusion $`(A^G, A^{+G}) \to (A^H, A^{+H})` of invariant pairs.
+-/
 def invariantPair.subgroup (H : Subgroup G) (P : Pair A) :
     (invariantPair G P).Hom (invariantPair H P) where
   toRingHom := (FixedPoints.subring A G).subtype.codRestrict (FixedPoints.subring A H)
@@ -305,7 +319,7 @@ def invariantPair.subgroup (H : Subgroup G) (P : Pair A) :
   continuous_toRingHom := continuous_subtypeVal.subtype_mk _
   map_mem_plus _ ha := ha
 
-/-- After forgetting to `A`, the inclusion of invariant pairs is the identity. -/
+/-- After forgetting to {lean}`A`, the inclusion of invariant pairs is the identity. -/
 @[simp]
 theorem invariantPair.coe_subgroup_apply (H : Subgroup G) (P : Pair A)
     (x : FixedPoints.subring A G) :
@@ -323,8 +337,8 @@ theorem invariantPair.subgroup_top_bijective (P : Pair A) :
   ⟨invariantPair.subgroup_injective ⊤ P, fun y ↦
     ⟨⟨y, fun g ↦ y.property ⟨g, Subgroup.mem_top g⟩⟩, Subtype.ext (by simp)⟩⟩
 
-/-- Including `(Aᴳ, A^{+G})` into `(Aᴴ, A^{+H})` and then into `(A, A⁺)` is the inclusion of the
-invariant pair of `G`. -/
+/-- Including $`(A^G, A^{+G})` into $`(A^H, A^{+H})` and then into $`(A, A^+)` is the inclusion of
+the invariant pair of {lean}`G`. -/
 @[simp]
 theorem invariantPair.inclusion_comp_subgroup (H : Subgroup G) (P : Pair A) :
     (invariantPair.inclusion H P).comp (invariantPair.subgroup G H P) =

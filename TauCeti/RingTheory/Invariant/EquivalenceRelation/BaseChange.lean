@@ -8,48 +8,57 @@ module
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Basic
 public import TauCeti.RingTheory.IsTensorProduct.EqLocus
 public import TauCeti.RingTheory.IsTensorProduct.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of affine equivalence relations and their invariants
 
-Let `s = algebraMap A B` and `t : A →+* B` give two morphisms `Spec B ⇉ Spec A`, and let `R` be a
-ring of coefficients on which they agree, `t ∘ (R → A) = s ∘ (R → A)`. Base change along a map
-`R → R'` replaces `A` by `A' = R' ⊗[R] A` and `B` by `B' = A' ⊗[A] B`, with first morphism
-`A' → B'`; these are expressed by `Algebra.IsPushout R R' A A'` and `Algebra.IsPushout A A' B B'`,
-so that localizations are allowed as well as tensor products. The second morphism is the ring
-homomorphism `t' : A' →+* B'` which is `t` on `A` and the first morphism on `R'`; it exists by
-`Algebra.IsPushout.liftRingHom`, and the results below take any `t'` with these two properties.
+Let $`s = \operatorname{algebraMap}(A, B)` and $`t`, a ring homomorphism from $`A` to $`B`, give two
+morphisms $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`, and let $`R` be a ring
+of coefficients on which they agree, $`t \circ (R \to A) = s \circ (R \to A)`. Base change along a
+map $`R \to R'` replaces $`A` by $`A' = R' \otimes_{R} A` and $`B` by $`B' = A' \otimes_{A} B`, with
+first morphism $`A' \to B'`; these are expressed by {name}`Algebra.IsPushout` for $`R`, $`R'`, $`A`,
+$`A'` and {name}`Algebra.IsPushout` for $`A`, $`A'`, $`B`, $`B'`, so that localizations are allowed
+as well as tensor products. The second morphism is the ring homomorphism $`t'` from $`A'` to $`B'`
+which is $`t` on $`A` and the first morphism on $`R'`; it exists by
+{name}`Algebra.IsPushout.liftRingHom`, and the results below take any $`t'` with these two
+properties.
 
 This file proves that the relation is preserved, and combines with
-`TauCeti.RingTheory.IsTensorProduct.EqLocus`, which shows that its invariants are preserved.
+{module}`TauCeti.RingTheory.IsTensorProduct.EqLocus`, which shows that its invariants are preserved.
 
-* If `Spec B ⇉ Spec A` is an equivalence relation, so is `Spec B' ⇉ Spec A'`
-  (`RingHom.IsSpecEquivRel.of_isPushout`). A point of `Spec B'` is a point of `Spec B` together
-  with a compatible point of `Spec R'`, so reflexivity, symmetry and transitivity are inherited.
-  When `B` is a finite projective `A`-module, so is `B'` over `A'`
-  (`Module.Finite.of_isPushout`, `Module.Projective.of_isPushout`).
-* If `R'` is flat over `R`, the invariants commute with base change: the ring of invariants
-  `{a' : s' a' = t' a'}` of `A'` is generated over `R'` by the image of the ring of invariants
-  `{a : s a = t a}` of `A` (`RingHom.eqLocus_eq_adjoin_of_isPushout`). In particular, if `R` is
-  the ring of invariants of `A`, then `R'` is the ring of invariants of `A'`
-  (`RingHom.eqLocus_eq_range_of_isPushout`). These hold for any pair of ring homomorphisms, and
-  are proved in `TauCeti.RingTheory.IsTensorProduct.EqLocus`.
+* If $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation, so
+  is $`\operatorname{Spec} B' \rightrightarrows \operatorname{Spec} A'`
+  ({forward}`RingHom.IsSpecEquivRel.of_isPushout`). A point of $`\operatorname{Spec} B'` is a point
+  of $`\operatorname{Spec} B` together with a compatible point of $`\operatorname{Spec} R'`, so
+  reflexivity, symmetry and transitivity are inherited. When $`B` is a finite projective
+  $`A`-module, so is $`B'` over $`A'` ({name}`Module.Finite.of_isPushout`,
+  {name}`Module.Projective.of_isPushout`).
+* If $`R'` is flat over $`R`, the invariants commute with base change: the ring of invariants
+  $`\{a' : s'(a') = t'(a')\}` of $`A'` is generated over $`R'` by the image of the ring of
+  invariants $`\{a : s(a) = t(a)\}` of $`A` ({name}`RingHom.eqLocus_eq_adjoin_of_isPushout`). In
+  particular, if $`R` is the ring of invariants of $`A`, then $`R'` is the ring of invariants of
+  $`A'` ({name}`RingHom.eqLocus_eq_range_of_isPushout`). These hold for any pair of ring
+  homomorphisms, and are proved in {module}`TauCeti.RingTheory.IsTensorProduct.EqLocus`.
 
-Base change along the flat maps `C → C_𝔭` from the ring of invariants `C` to its localizations
-reduces the construction of the quotient of an affine scheme by a finite locally free equivalence
-relation (SGA 3, Exposé V, Théorème 4.1) to the case of a local ring of invariants.
+Base change along the flat maps $`C \to C_{\mathfrak{p}}` from the ring of invariants $`C` to its
+localizations reduces the construction of the quotient of an affine scheme by a finite locally free
+equivalence relation (SGA 3, Exposé V, Théorème 4.1) to the case of a local ring of invariants.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.of_isPushout`: an equivalence relation remains one after base change.
-* `RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`: the base change of the relation
-  along a flat map `C → C'` from its ring of invariants `C` is an equivalence relation whose ring of
-  invariants is a copy of `C'`.
+* {forward}`RingHom.IsSpecEquivRel.of_isPushout`: an equivalence relation remains one after base
+  change.
+* {forward}`RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`: the base change of the
+  relation along a flat map $`C \to C'` from its ring of invariants $`C` is an equivalence relation
+  whose ring of invariants is a copy of $`C'`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 
 public section
@@ -67,10 +76,12 @@ variable {A B A' B' : Type u} {R' : Type*} [CommRing A] [CommRing B] [CommRing R
   [Algebra A B'] [IsScalarTower A A' B'] [IsScalarTower A B B'] [IsPushout A A' B B']
   {t : A →+* B} {t' : A' →+* B'}
 
-/-- **Base change of an equivalence relation.** If `Spec B ⇉ Spec A`, given by `s = algebraMap A B`
-and `t`, is an equivalence relation, then so is its base change `Spec B' ⇉ Spec A'` along any map
-`R → R'`, where `A' = R' ⊗[R] A`, `B' = A' ⊗[A] B`, and `t' : A' →+* B'` is `t` on `A` and the first
-morphism on `R'`. -/
+/-- *Base change of an equivalence relation.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`, given by
+$`s = \operatorname{algebraMap}(A, B)` and {lean}`t`, is an equivalence relation, then so is its
+base change $`\operatorname{Spec} B' \rightrightarrows \operatorname{Spec} A'` along any map
+$`R \to R'`, where $`A' = R' \otimes_{R} A`, $`B' = A' \otimes_{A} B`, and {lean}`t' : A' →+* B'` is
+{lean}`t` on {lean}`A` and the first morphism on {lean}`R'`. -/
 theorem IsSpecEquivRel.of_isPushout (R : Type*) [CommRing R] [Algebra R A] [Algebra R R']
     [Algebra R A'] [IsScalarTower R R' A'] [IsScalarTower R A A'] [IsPushout R R' A A']
     (h : (algebraMap A B).IsSpecEquivRel t)
@@ -122,12 +133,13 @@ open TensorProduct
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {t : A →+* B}
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- **Flat base change of the relation and its invariants.** Let `Spec B ⇉ Spec A` be an
-equivalence relation with ring of invariants `C = {a : s a = t a}`, and let `C'` be a flat
-`C`-algebra. Put `A' = C' ⊗[C] A` and `B' = A' ⊗[A] B`. Then there is a ring homomorphism
-`t' : A' →+* B'`, which is `t` on `A` and the first morphism `A' → B'` on `C'`, such that
-`Spec B' ⇉ Spec A'` is an equivalence relation whose ring of invariants is the image of `C'` in
-`A'`, a copy of `C'`. -/
+/-- *Flat base change of the relation and its invariants.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` be an equivalence relation with
+ring of invariants $`C = \{a : s(a) = t(a)\}`, and let {lean}`C'` be a flat $`C`-algebra. Put
+$`A' = C' \otimes_{C} A` and $`B' = A' \otimes_{A} B`. Then there is a ring homomorphism $`t'` from
+$`A'` to $`B'`, which is {lean}`t` on {lean}`A` and the first morphism $`A' \to B'` on {lean}`C'`,
+such that $`\operatorname{Spec} B' \rightrightarrows \operatorname{Spec} A'` is an equivalence
+relation whose ring of invariants is the image of {lean}`C'` in $`A'`, a copy of {lean}`C'`. -/
 theorem IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus
     (h : (algebraMap A B).IsSpecEquivRel t) (C' : Type u) [CommRing C']
     [Algebra ((algebraMap A B).eqLocus t) C'] [Module.Flat ((algebraMap A B).eqLocus t) C'] :

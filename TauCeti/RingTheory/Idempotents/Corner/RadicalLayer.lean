@@ -9,21 +9,24 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Ideal.LeftIdealSMul
 public import TauCeti.RingTheory.Idempotents.Module
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corners of the first radical layer
 
-For a two-sided ideal `J` of a `k`-algebra `A` and elements `f` and `g` of `A`, the corner
-`f (J / J²) g` of the first radical layer `J / J²` is the `k`-subspace of `A ⧸ J ^ 2` spanned by
-the classes of the elements `f x g` with `x ∈ J`. For idempotents `f` and `g`, it is the piece
-`f M` of the first radical layer `M = J(Ag) / J²(Ag)` of the left ideal `Ag`.
+For a two-sided ideal $`J` of a $`k`-algebra $`A` and elements $`f` and $`g` of $`A`, the corner
+$`f (J / J^2) g` of the first radical layer $`J / J^2` is the $`k`-subspace of $`A / J^2` spanned by
+the classes of the elements $`f x g` with $`x \in J`. For idempotents $`f` and $`g`, it is the piece
+$`f M` of the first radical layer $`M = J(Ag) / J^2(Ag)` of the left ideal $`Ag`.
 
 ## Main definitions
 
-* `TauCeti.radicalLayerCorner k J f g`: the corner `f (J / J²) g` as a `k`-subspace of
-  `A ⧸ J ^ 2`.
-* `IsIdempotentElem.smulTopRadicalLayerEquiv`: for idempotents `f` and `g`, the piece `f M` of
-  the first radical layer `M` of `Ag` is the corner `f (J / J²) g`.
+* {forward}`TauCeti.radicalLayerCorner` applied to $`k`, $`J`, $`f` and $`g`: the corner
+  $`f (J / J^2) g` as a $`k`-subspace of $`A / J^2`.
+* {forward}`IsIdempotentElem.smulTopRadicalLayerEquiv`: for idempotents $`f` and $`g`, the piece
+  $`f M` of the first radical layer $`M` of $`Ag` is the corner $`f (J / J^2) g`.
 
 ## References
 
@@ -41,11 +44,12 @@ section Corner
 
 variable (k : Type*) {A : Type*} [CommSemiring k] [Ring A] [Algebra k A]
 
-/-- The corner `f (J / J²) g` of the first radical layer `J / J²`, as a `k`-subspace of
-`A ⧸ J ^ 2`: the classes of the elements `f x g` with `x ∈ J`. When `A` is a finite-dimensional
-basic algebra over an algebraically closed field, `J` is its Jacobson radical, and `eⱼ` and `eᵢ`
-belong to a complete family of primitive orthogonal idempotents, a basis of the `(j, i)`-corner
-`eⱼ (J / J²) eᵢ` gives the arrows `i → j` of the quiver of `A`. -/
+/-- The corner $`f (J / J^2) g` of the first radical layer $`J / J^2`, as a {lean}`k`-subspace of
+$`A / J^2`: the classes of the elements $`f x g` with $`x \in J`. When {lean}`A` is a
+finite-dimensional basic algebra over an algebraically closed field, {lean}`J` is its Jacobson
+radical, and $`e_j` and $`e_i` belong to a complete family of primitive orthogonal idempotents, a
+basis of the $`(j, i)`-corner $`e_j (J / J^2) e_i` gives the arrows $`i \to j` of the quiver of
+{lean}`A`. -/
 def radicalLayerCorner (J : Ideal A) [J.IsTwoSided] (f g : A) : Submodule k (A ⧸ J ^ 2) :=
   (J.restrictScalars k).map
     ((Ideal.Quotient.mkₐ k (J ^ 2)).toLinearMap ∘ₗ LinearMap.mulLeftRight k (f, g))
@@ -69,8 +73,8 @@ variable {k : Type*} {A : Type*} [CommRing k] [Ring A] [Algebra k A]
   {J : Ideal A} [J.IsTwoSided] {f g : A}
 
 variable (k J) in
-/-- The `k`-linear map from the first radical layer `J(Ag) / J²(Ag)` of the left ideal `Ag` to
-`A ⧸ J ^ 2`, sending a class to the class of the underlying element of `A`. -/
+/-- The {lean}`k`-linear map from the first radical layer $`J(Ag) / J^2(Ag)` of the left ideal $`Ag`
+to $`A / J^2`, sending a class to the class of the underlying element of {lean}`A`. -/
 private noncomputable def radicalLayerToQuotient (g : A) :
     (↥(J • (⊤ : Submodule A (Ideal.span {g} : Ideal A))) ⧸
         J • (⊤ : Submodule A ↥(J • (⊤ : Submodule A (Ideal.span {g} : Ideal A))))) →ₗ[k]
@@ -87,9 +91,10 @@ private theorem radicalLayerToQuotient_mk
       Ideal.Quotient.mk (J ^ 2) ((y : (Ideal.span {g} : Ideal A)) : A) :=
   (rfl)
 
-/-- **The corners of the first radical layer.** For idempotents `f` and `g` and a two-sided ideal
-`J`, the piece `f M` of the first radical layer `M = J(Ag) / J²(Ag)` of the left ideal `Ag` is
-the corner `f (J / J²) g`, by sending a class to the class of the underlying element of `A`. -/
+/-- *The corners of the first radical layer.* For idempotents {lean}`f` and {lean}`g` and a
+two-sided ideal {lean}`J`, the piece $`f M` of the first radical layer $`M = J(Ag) / J^2(Ag)` of the
+left ideal $`Ag` is the corner $`f (J / J^2) g`, by sending a class to the class of the underlying
+element of {lean}`A`. -/
 noncomputable def smulTopRadicalLayerEquiv (hf : IsIdempotentElem f) (hg : IsIdempotentElem g) :
     ↥(f • (⊤ : Submodule k (↥(J • (⊤ : Submodule A (Ideal.span {g} : Ideal A))) ⧸
         J • (⊤ : Submodule A ↥(J • (⊤ : Submodule A (Ideal.span {g} : Ideal A))))))) ≃ₗ[k]

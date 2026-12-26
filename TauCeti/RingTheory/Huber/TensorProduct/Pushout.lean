@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 public import TauCeti.CategoryTheory.Adjunction.PushoutCocone
 public import TauCeti.RingTheory.Huber.Completion.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed pushouts of Huber pairs
@@ -17,28 +20,36 @@ The outgoing morphisms need only be continuous and preserve integral elements; t
 be adic. This diagram-level interface lets one use the completed tensor product without
 choosing algebra structures on the two factors.
 
-`IsCompletedPushout` says that the completion (`TauCeti.HuberPairCat.completion`, the reflector
-onto complete Hausdorff Huber pairs) of the square is a pushout. Through the completion adjunction
-this is the universal property above (`IsCompletedPushout.existsUnique_desc`,
-`IsCompletedPushout.of_existsUnique_desc`), and `exists_isCompletedPushout` constructs
-such a square along any two adic morphisms. The construction uses the existing completed
-tensor pair, with adic coprojections and dense algebraic tensors. No uniformisation or
-sheafiness assumption is involved. The input rings need not themselves be complete.
+{forward (full := TauCeti.Huber.IsCompletedPushout)}`IsCompletedPushout` says that the completion
+({name}`TauCeti.HuberPairCat.completion`, the reflector onto complete Hausdorff Huber pairs) of the
+square is a pushout. Through the completion adjunction this is the universal property above
+({forward (full := TauCeti.Huber.IsCompletedPushout.existsUnique_desc)}`IsCompletedPushout.existsUnique_desc`,
+{forward (full := TauCeti.Huber.IsCompletedPushout.of_existsUnique_desc)}`IsCompletedPushout.of_existsUnique_desc`),
+and {forward (full := TauCeti.Huber.exists_isCompletedPushout)}`exists_isCompletedPushout`
+constructs such a square along any two adic morphisms. The construction uses the existing completed
+tensor pair, with adic coprojections and dense algebraic tensors. No uniformisation or sheafiness
+assumption is involved. The input rings need not themselves be complete.
 
 ## Main definitions and results
 
-* `TauCeti.Huber.IsCompletedPushout`: the completion of the square is a pushout.
-* `TauCeti.Huber.IsCompletedPushout.existsUnique_desc` and
-  `TauCeti.Huber.IsCompletedPushout.of_existsUnique_desc`: the universal property against complete
-  Hausdorff Huber pairs, with `desc`, `desc_comp_left`, `desc_comp_right`, `hom_ext` and `of_iso`.
-* `TauCeti.Huber.Pair.completedTensor.isCompletedPushout`,
-  `TauCeti.Huber.exists_isCompletedPushout`: the completed tensor pair is a completed pushout.
+* {forward}`TauCeti.Huber.IsCompletedPushout`: the completion of the square is a pushout.
+* {forward}`TauCeti.Huber.IsCompletedPushout.existsUnique_desc` and
+  {forward}`TauCeti.Huber.IsCompletedPushout.of_existsUnique_desc`: the universal property against
+  complete Hausdorff Huber pairs, with
+  {forward (full := TauCeti.Huber.IsCompletedPushout.desc)}`desc`,
+  {forward (full := TauCeti.Huber.IsCompletedPushout.desc_comp_left)}`desc_comp_left`,
+  {forward (full := TauCeti.Huber.IsCompletedPushout.desc_comp_right)}`desc_comp_right`,
+  {forward (full := TauCeti.Huber.IsCompletedPushout.hom_ext)}`hom_ext` and
+  {forward (full := TauCeti.Huber.IsCompletedPushout.of_iso)}`of_iso`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.isCompletedPushout`,
+  {forward}`TauCeti.Huber.exists_isCompletedPushout`: the completed tensor pair is a completed
+  pushout.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Proposition 3.7 and Lemma 3.9(i).
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1.
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1.
 -/
 
 public section
@@ -56,9 +67,9 @@ variable {A B C E : Type u}
   [CommRing E] [TopologicalSpace E] [IsTopologicalRing E] [IsHuberRing E]
   {S : Pair A} {T : Pair B} {U : Pair C} {W : Pair E}
 
-/-- A commuting square of Huber pairs is a *completed pushout* if its completion is a pushout of
+/-- A commuting square of Huber pairs is a _completed pushout_ if its completion is a pushout of
 complete Hausdorff Huber pairs: compatible morphisms into any complete Hausdorff Huber pair
-factor uniquely through its bottom-right vertex (`IsCompletedPushout.existsUnique_desc`).
+factor uniquely through its bottom-right vertex ({forward}`IsCompletedPushout.existsUnique_desc`).
 Completeness of the vertices is not part of this predicate. -/
 def IsCompletedPushout (f : Pair.Hom S T) (g : Pair.Hom S U)
     (i : Pair.Hom T W) (j : Pair.Hom U W) : Prop :=
@@ -68,8 +79,8 @@ def IsCompletedPushout (f : Pair.Hom S T) (g : Pair.Hom S U)
       (by rw [← Functor.map_comp, w, Functor.map_comp])))
 
 open CategoryTheory Limits HuberPairCat in
-/-- **A completed pushout is a pushout after completion**: the square commutes and its image
-under the reflector `HuberPairCat.completion` is a pushout of complete Hausdorff Huber pairs. -/
+/-- *A completed pushout is a pushout after completion*: the square commutes and its image under the
+reflector {name}`HuberPairCat.completion` is a pushout of complete Hausdorff Huber pairs. -/
 theorem isCompletedPushout_iff {f : Pair.Hom S T} {g : Pair.Hom S U} {i : Pair.Hom T W}
     {j : Pair.Hom U W} :
     IsCompletedPushout f g i j ↔ ∃ w : ofHom f ≫ ofHom i = ofHom g ≫ ofHom j,
@@ -84,7 +95,7 @@ open CategoryTheory TauCeti.HuberPairCat
 
 variable {f : Pair.Hom S T} {g : Pair.Hom S U} {i : Pair.Hom T W} {j : Pair.Hom U W}
 
-/-- **Building a completed pushout from its universal property**: a commuting square through
+/-- *Building a completed pushout from its universal property*: a commuting square through
 which compatible morphisms into every complete Hausdorff Huber pair factor uniquely. -/
 theorem of_existsUnique_desc (condition : i.comp f = j.comp g)
     (existsUnique_desc : ∀ (D : Type u) [CommRing D] [UniformSpace D] [IsUniformAddGroup D]

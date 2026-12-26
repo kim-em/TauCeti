@@ -9,16 +9,19 @@ public import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
 public import TauCeti.RingTheory.Idempotents.Projective
 public import TauCeti.Algebra.Module.Projective.Top
 
+set_option doc.verso true
+
 /-!
 # Primitive idempotents and simple heads
 
-In a left Artinian ring `R`, an idempotent `e` is primitive exactly when the head of its left
-ideal `Re` is simple. The head is the quotient `Re / J Re`, where `J` is the Jacobson radical.
-Every surjection from `Re` onto a nonzero module is then a projective cover. If the target is
+In a left Artinian ring $`R`, an idempotent $`e` is primitive exactly when the head of its left
+ideal $`\operatorname{Re}` is simple. The head is the quotient
+$`\operatorname{Re} / J \operatorname{Re}`, where $`J` is the Jacobson radical. Every surjection
+from $`\operatorname{Re}` onto a nonzero module is then a projective cover. If the target is
 semisimple, it is necessarily simple. Given a complete primitive orthogonal family, these ideals
 supply projective covers of every simple module. Since an indecomposable finitely generated
-projective module is the projective cover of its simple head, every such module is isomorphic to
-one of these ideals.
+projective module is the projective cover of its simple head, every such module is isomorphic to one
+of these ideals.
 
 This connects the decomposition of the regular module by primitive idempotents to the simple
 modules. It uses the general simple-head theorem for indecomposable projectives and the existing
@@ -28,7 +31,7 @@ occurrence theorem for simple quotients of a complete orthogonal family.
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. 1, §I.4.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., §§23–24.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., §§23–24.
 -/
 
 public section
@@ -53,8 +56,8 @@ theorem isPrimitiveIdempotent_of_isSimpleModule_quotient_jacobson_smul_top
 
 variable [IsArtinianRing R]
 
-/-- The head `Re / J Re` of the left ideal of a primitive idempotent in a left Artinian ring
-is simple. -/
+/-- The head $`\operatorname{Re} / J \operatorname{Re}` of the left ideal of a primitive idempotent
+in a left Artinian ring is simple. -/
 theorem IsPrimitiveIdempotent.isSimpleModule_quotient_jacobson_smul_top
     (he : IsPrimitiveIdempotent e) :
     IsSimpleModule R ((Ideal.span {e} : Ideal R) ⧸
@@ -98,8 +101,8 @@ theorem exists_isProjectiveCover_of_isSimpleModule (he : CompleteOrthogonalIdemp
   obtain ⟨i, f, hf⟩ := he.exists_surjective_of_isSimpleModule S
   exact ⟨i, f, (hprim i).isProjectiveCover_of_surjective hf⟩
 
-/-- **The ideals of a complete primitive orthogonal family exhaust the indecomposable finitely
-generated projectives.** -/
+/-- *The ideals of a complete primitive orthogonal family exhaust the indecomposable finitely
+generated projectives.* -/
 theorem exists_nonempty_linearEquiv_span_singleton (he : CompleteOrthogonalIdempotents e)
     (hprim : ∀ i, TauCeti.IsPrimitiveIdempotent (e i)) (P : Type*) [AddCommGroup P] [Module R P]
     [Module.Finite R P] [Module.Projective R P] (hP : TauCeti.IsIndecomposableModule R P) :

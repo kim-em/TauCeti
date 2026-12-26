@@ -18,91 +18,113 @@ import Mathlib.RingTheory.TensorProduct.DirectLimitFG
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Extended ideals and annihilators under scalar extension
 
-The scalar multiplication equivalence `S ⊗[R] R ≃ₗ[S] S` identifies the base change of
-an ideal with its extension along `algebraMap R S`. This permits kernel computations
-on tensor products to be read as membership statements in extended ideals.
+The $`S`-linear scalar multiplication equivalence $`S \otimes_R R \simeq S` identifies the base
+change of an ideal with its extension along {name}`algebraMap` from $`R` to $`S`. This permits
+kernel computations on tensor products to be read as membership statements in extended ideals.
 A two-sided ideal with flat quotient is recovered by contracting its scalar extension along an
-injective scalar map (`Ideal.comap_map_includeRight_of_flat_quotient_of_injective`). In particular,
+injective scalar map
+({forward}`Ideal.comap_map_includeRight_of_flat_quotient_of_injective`). In particular,
 a flat closed subscheme over a domain is the schematic closure of its generic fibre.
 Contraction of a two-sided ideal to the coefficients commutes with flat scalar extension
-(`Ideal.map_comap_algebraMap_eq_of_flat`). The base change of a nilpotent ideal to a commutative
-algebra consists of nilpotent elements (`Ideal.isNilpotent_of_mem_baseChange`).
+({forward}`Ideal.map_comap_algebraMap_eq_of_flat`). The base change of a nilpotent ideal to a
+commutative algebra consists of nilpotent elements ({forward}`Ideal.isNilpotent_of_mem_baseChange`).
 The extension of a module annihilator is contained in its annihilator after arbitrary
-scalar extension, without a flatness hypothesis. The coefficient algebra `S` need not be
+scalar extension, without a flatness hypothesis. The coefficient algebra $`S` need not be
 commutative; extended ideals are left ideals.
 
-For an ideal `I` and a module `M` over a commutative ring `R`, injectivity of `I ⊗ M → R ⊗ M` is
-the vanishing of `Tor₁(R ⧸ I, M)`; over a commutative semiring only the injectivity is meaningful.
-`Ideal.sup_subtype_rTensor_injective` propagates it from `I` and `J` to `I ⊔ J`,
-provided `I M ∩ J M = (I ⊓ J) M`. For an `M`-regular element `x` it holds for the ideal `(x)`
-(`IsSMulRegular.span_singleton_subtype_rTensor_injective`). For a flat module `M` it holds for
-every ideal. Whenever it holds, multiplication identifies `I ⊗[R] M` with the submodule `I M`
-(`Ideal.tensorEquivSMulTop`): a bilinear map `B` on `I × M` gives a map on `I M` with
-`a • x ↦ B a x`.
+For an ideal $`I` and a module $`M` over a commutative ring $`R`, injectivity of
+$`I \otimes M \to R \otimes M` is the vanishing of $`\operatorname{Tor}_1(R / I, M)`; over a
+commutative semiring only the injectivity is meaningful.
+{forward}`Ideal.sup_subtype_rTensor_injective` propagates it from $`I` and $`J` to $`I \sqcup J`,
+provided $`IM \cap JM = (I \sqcap J)M`. For an $`M`-regular element $`x` it holds for the ideal
+$`(x)` ({forward}`IsSMulRegular.span_singleton_subtype_rTensor_injective`). For a flat module $`M`
+it holds for every ideal. Whenever it holds, multiplication identifies $`I \otimes_R M` with the
+submodule $`IM` ({forward}`Ideal.tensorEquivSMulTop`): a bilinear map $`B` on $`I \times M` gives a
+map on $`IM` with $`a \cdot x \mapsto B(a, x)`.
 
-Along a flat ring map `R → S` the base change `S ⊗[R] I` is the extended ideal `I S`
-(`Ideal.liftBaseChange_idealMap_bijective`), so the fibres of `I` and `I S` at a field-valued point
-of `S` have the same dimension (`Ideal.finrank_tensor_map_of_flat`). Without flatness, over a
-commutative `S`, the map `S ⊗[R] I → I S` is still surjective
-(`Ideal.liftBaseChange_idealMap_surjective`), hence bijective when `I` and `I S` are invertible
-(`Ideal.liftBaseChange_idealMap_bijective_of_invertible`), and its kernel
-is killed by `I S` (`Ideal.isTorsionBySet_ker_liftBaseChange_idealMap`). For an invertible ideal
-`I` over a commutative ring, `I S` is invertible exactly when `S` has no `I`-torsion
-(`Ideal.invertible_map_iff`). For an `S`-module `M`
-which is flat over `R`, it follows that `I S ⊗[S] M → M` is injective, that is
-`Tor₁ˢ(S ⧸ I S, M) = 0` (`Module.Flat.map_subtype_rTensor_injective`). For an idempotent ideal
-`I`, `I S • (S ⊗[R] I) = S ⊗[R] I` (`Ideal.smul_top_baseChange_eq_top`), and it follows that
-`S ⊗[R] (I ⊗[R] I) ≅ I S ⊗[S] I S` (`Ideal.baseChangeTensorSelfEquiv`), which is how basic
-setups of almost mathematics base change (Gabber–Ramero, *Almost ring theory*, Remark 2.1.4(ii)).
-For a flat ideal `I`, the elements of `I` killed by a scalar form the product of `I` with the
-annihilator of that scalar (`Ideal.inf_ker_mulLeft_eq_mul_of_flat`).
+Along a flat ring map $`R \to S` the base change $`S \otimes_R I` is the extended ideal $`IS`
+({forward}`Ideal.liftBaseChange_idealMap_bijective`), so the fibres of $`I` and $`IS` at a
+field-valued point of $`S` have the same dimension ({forward}`Ideal.finrank_tensor_map_of_flat`).
+Without flatness, over a commutative $`S`, the map $`S \otimes_R I \to IS` is still surjective
+({forward}`Ideal.liftBaseChange_idealMap_surjective`), hence bijective when $`I` and $`IS` are
+invertible ({forward}`Ideal.liftBaseChange_idealMap_bijective_of_invertible`), and its kernel
+is killed by $`IS` ({forward}`Ideal.isTorsionBySet_ker_liftBaseChange_idealMap`). For an invertible
+ideal $`I` over a commutative ring, $`IS` is invertible exactly when $`S` has no $`I`-torsion
+({forward}`Ideal.invertible_map_iff`). For an $`S`-module $`M`
+which is flat over $`R`, it follows that $`IS \otimes_S M \to M` is injective, that is
+$`\operatorname{Tor}_1^S(S / IS, M) = 0` ({forward}`Module.Flat.map_subtype_rTensor_injective`).
+For an idempotent ideal $`I`, $`IS \cdot (S \otimes_R I) = S \otimes_R I`
+({forward}`Ideal.smul_top_baseChange_eq_top`), and it follows that there is an $`S`-linear
+equivalence $`S \otimes_R (I \otimes_R I) \simeq IS \otimes_S IS`
+({forward}`Ideal.baseChangeTensorSelfEquiv`), which is how basic
+setups of almost mathematics base change (Gabber–Ramero, _Almost ring theory_, Remark 2.1.4(ii)).
+For a flat ideal $`I`, the elements of $`I` killed by a scalar form the product of $`I` with the
+annihilator of that scalar ({forward}`Ideal.inf_ker_mulLeft_eq_mul_of_flat`).
 
-If the image of a tensor in `M ⊗[R] I` vanishes in `M ⊗[R] I.map (algebraMap R A)`,
-then its image vanishes in `M ⊗[R] I.map (algebraMap R B)` for every `R`-subalgebra `B`
-containing a suitable finite set of coefficients (`Ideal.exists_finset_lTensor_idealMap_eq_zero`).
-If the inclusion of the extended ideal into `A` stays injective after tensoring with `M` over `R`,
-it suffices that the original inclusion `I → R` kills the tensor after tensoring with `M`
-(`Ideal.exists_finset_lTensor_idealMap_eq_zero_of_injective`).
+If the image of a tensor in $`M \otimes_R I` vanishes in $`M \otimes_R IA`, then its image
+vanishes in $`M \otimes_R IB` for every $`R`-subalgebra $`B` containing a suitable finite set of
+coefficients ({forward}`Ideal.exists_finset_lTensor_idealMap_eq_zero`); here $`IA` and $`IB` are
+the extensions of $`I` to $`A` and $`B`. If the inclusion of the extended ideal into $`A` stays
+injective after tensoring with $`M` over $`R`, it suffices that the original inclusion $`I \to R`
+kills the tensor after tensoring with $`M`
+({forward}`Ideal.exists_finset_lTensor_idealMap_eq_zero_of_injective`).
 
-For an ideal `J` of `S` with `R → S ⧸ J` surjective, every element of `S ⊗[R] M` is `1 ⊗ m` modulo
-`J (S ⊗[R] M)` (`TensorProduct.exists_sub_one_tmul_mem_smul_top`). For an ideal `J` of `R`,
-`m ∈ J M` gives `1 ⊗ m ∈ (J S) (S ⊗[R] M)` (`TensorProduct.one_tmul_mem_map_smul_top`).
+For an ideal $`J` of $`S` with $`R \to S / J` surjective, every element of $`S \otimes_R M` is
+$`1 \otimes m` modulo $`J(S \otimes_R M)`
+({forward}`TensorProduct.exists_sub_one_tmul_mem_smul_top`).
+For an ideal $`J` of $`R`, $`m \in JM` gives $`1 \otimes m \in (JS)(S \otimes_R M)`
+({forward}`TensorProduct.one_tmul_mem_map_smul_top`).
 
-For a flat ideal `I` of a commutative ring `R`, a reduced commutative `R`-algebra `S`, and `t : R`,
-if every element of `I` factors as `s * k` with `k ∈ I` and `s ∈ √(t)`, then `t` is regular on
-`I ⊗[R] S` (`Ideal.isSMulRegular_tensorProduct_of_isReduced`); when this holds for every regular
-`t`, `I ⊗[R] S` is torsion-free over `R` (`Ideal.isTorsionFree_tensorProduct_of_isReduced`).
+For a flat ideal $`I` of a commutative ring $`R`, a reduced commutative $`R`-algebra $`S`, and
+$`t \in R`, if every element of $`I` factors as $`s k` with $`k \in I` and $`s \in \sqrt{(t)}`,
+then $`t` is regular on $`I \otimes_R S`
+({forward}`Ideal.isSMulRegular_tensorProduct_of_isReduced`);
+when this holds for every regular $`t`, $`I \otimes_R S` is torsion-free over $`R`
+({forward}`Ideal.isTorsionFree_tensorProduct_of_isReduced`).
 
-When `algebraMap S A t` is radical in `A` and `(Ideal.span {t}).radical • ⊤ = ⊤` on an
-`S`-module `M` annihilated by `t : S`, the entire tensor product `A ⊗[S] M` is subsingleton
-(`TauCeti.subsingleton_tensorProduct_of_isRadical`). For an `R`-module `Q`
-with `K • ⊤ = ⊤`, the extended ideal satisfies `K S • ⊤ = ⊤` on `D ⊗[R] Q`
-(`Ideal.smul_top_eq_top_tensorProduct`), and if `K ≤ (Ideal.span {t}).radical` then the radical of
-`(algebraMap R S t)` generates `D ⊗[R] Q` (`Ideal.radical_smul_top_eq_top_tensorProduct`).
-Combining these for an idempotent ideal `K : Ideal R` with `K ≤ (Ideal.span {t}).radical` and an
-`R`-module `N` annihilated by `t`, the quotient map `A → A ⧸ I` induces a bijection after
-tensoring with `D ⊗[R] (N ⊗[R] K)` whenever `I ⊆ (algebraMap R A t)` or `algebraMap R A t` is
-radical in `A` (`Ideal.rTensor_mkQ_bijective_of_isIdempotentElem`).
+When the image of $`t` under {name}`algebraMap` from $`S` to $`A` is radical in $`A` and
+$`\sqrt{(t)} \cdot M = M` for an $`S`-module $`M` annihilated by $`t \in S`, the entire tensor
+product $`A \otimes_S M` is subsingleton
+({forward}`TauCeti.subsingleton_tensorProduct_of_isRadical`).
+For an $`R`-module $`Q` with $`KQ = Q`, the extended ideal satisfies
+$`(KS)(D \otimes_R Q) = D \otimes_R Q` ({forward}`Ideal.smul_top_eq_top_tensorProduct`), and if
+$`K \le \sqrt{(t)}` then the radical of the ideal generated by the image of $`t` in $`S` generates
+$`D \otimes_R Q` ({forward}`Ideal.radical_smul_top_eq_top_tensorProduct`).
+Combining these for an idempotent ideal $`K` of $`R` with $`K \le \sqrt{(t)}` and an
+$`R`-module $`N` annihilated by $`t`, the quotient map $`A \to A / I` induces a bijection after
+tensoring with $`D \otimes_R (N \otimes_R K)` whenever $`I` is contained in the ideal generated by
+the image of $`t` in $`A`, or that image is radical in $`A`
+({forward}`Ideal.rTensor_mkQ_bijective_of_isIdempotentElem`).
 
 ## References
 
 * [Stacks Project, Lemma 10.128.3](https://stacks.math.columbia.edu/tag/00R6) for the
   finite-coefficient step in spreading kernel-tensor vanishing.
-* `grh-lean`, https://github.com/lsernau/grh-lean (at commit `647eeedb4f0a`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.MaxIdealTensor.isTorsionFree_of_isReduced`).
-* [ShortProof]: `grh-lean`,
+* grh-lean, https://github.com/lsernau/grh-lean (at commit [647eeedb4f0a][grh-commit],
+  Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [src/Lib/PadicComparison/Descent/AlmostDescent.lean][grh-file]
+  ([New.Variety.MaxIdealTensor.isTorsionFree\_of\_isReduced][grh-169]).
+* ShortProof: grh-lean,
   https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207,
-  file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.rTensor_ideal_subtype_eq_zero`, `New.Variety.tensorPush_quotient_ne_zero`);
+  file [src/Lib/PadicComparison/Descent/AlmostDescent.lean][grh-file]
+  (an auxiliary lemma on vanishing of tensors with an ideal inclusion, and
+  [New.Variety.tensorPush\_quotient\_ne\_zero][grh-584]);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Source of the generalized radical-vanishing,
   ideal-generation, and quotient-bijectivity theorems
-  `TauCeti.subsingleton_tensorProduct_of_isRadical`, `Ideal.smul_top_eq_top_tensorProduct`,
-  `Ideal.radical_smul_top_eq_top_tensorProduct`, and
-  `Ideal.rTensor_mkQ_bijective_of_isIdempotentElem`.
+  {forward}`TauCeti.subsingleton_tensorProduct_of_isRadical`,
+  {forward}`Ideal.smul_top_eq_top_tensorProduct`,
+  {forward}`Ideal.radical_smul_top_eq_top_tensorProduct`, and
+  {forward}`Ideal.rTensor_mkQ_bijective_of_isIdempotentElem`.
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
+[grh-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean
+[grh-169]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L169
+[grh-584]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L584
 -/
 
 public section
@@ -119,9 +141,9 @@ open LinearMap
 variable {R A M : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
   [AddCommMonoid M] [Module R M]
 
-/-- If the image of a tensor vanishes in `M ⊗[R] I.map (algebraMap R A)`, a finite coefficient
-set ensures that its image vanishes in `M ⊗[R] I.map (algebraMap R B)` for every `R`-subalgebra
-`B` that contains the set. -/
+/-- If the image of a tensor vanishes in {lean}`M ⊗[R] I.map (algebraMap R A)`, a finite coefficient
+set ensures that its image vanishes in $`M \otimes_R IB` for every {lean}`R`-subalgebra $`B` that
+contains the set, where $`IB` is the extension of {lean}`I` to $`B`. -/
 theorem exists_finset_lTensor_idealMap_eq_zero (I : Ideal R)
     {t : M ⊗[R] I} (ht : (Algebra.idealMap A I).lTensor M t = 0) :
     ∃ s : Finset A, ∀ B : Subalgebra R A, (↑s : Set A) ⊆ B →
@@ -154,9 +176,10 @@ theorem exists_finset_lTensor_idealMap_eq_zero (I : Ideal R)
     simpa only [rTensor_comp_apply, hw, rTensor_comm, u] using h
   exact (TensorProduct.comm R M _).map_eq_zero_iff.mp (hEval.symm.trans (by rw [hvanish, map_zero]))
 
-/-- If the extended ideal inclusion into `A` stays injective after tensoring with `M` over `R`,
-a tensor killed by the original ideal inclusion has zero image in `M ⊗[R] I.map (algebraMap R B)`
-for every `R`-subalgebra `B` containing a suitable finite set of coefficients. -/
+/-- If the extended ideal inclusion into {lean}`A` stays injective after tensoring with {lean}`M`
+over {lean}`R`, a tensor killed by the original ideal inclusion has zero image in
+$`M \otimes_R IB` for every {lean}`R`-subalgebra $`B` containing a suitable finite set of
+coefficients, where $`IB` is the extension of {lean}`I` to $`B`. -/
 theorem exists_finset_lTensor_idealMap_eq_zero_of_injective (I : Ideal R)
     (hA : Function.Injective
       (((I.map (algebraMap R A)).subtype.restrictScalars R).lTensor M))
@@ -203,8 +226,8 @@ theorem comap_map_includeRight_of_flat_quotient_of_injective {R A B : Type*} [Co
       AlgHom.id_apply, Ideal.Quotient.mkₐ_eq_mk, TensorProduct.tmul_zero] using hb'
   exact Ideal.Quotient.eq_zero_iff_mem.mp hzero
 
-/-- For a nilpotent ideal `I` of an `R`-algebra `A` and a commutative `R`-algebra `S`, every element
-of the base change `S ⊗[R] I` is nilpotent. -/
+/-- For a nilpotent ideal {lean}`I` of an {lean}`R`-algebra {lean}`A` and a commutative
+{lean}`R`-algebra {lean}`S`, every element of the base change $`S \otimes_{R} I` is nilpotent. -/
 theorem isNilpotent_of_mem_baseChange {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     (S : Type*) [CommSemiring S] [Algebra R S] {I : Ideal A} (hI : IsNilpotent I)
     {x : S ⊗[R] A} (hx : x ∈ (I.restrictScalars R).baseChange S) : IsNilpotent x := by
@@ -220,7 +243,7 @@ namespace LinearMap
 variable {R S M : Type*} [CommRing R] [Ring S] [Algebra R S]
   [AddCommGroup M] [Module R M]
 
-/-- Flatness tests membership in an extended scalar-source kernel on `s ⊗ₜ 1`. -/
+/-- Flatness tests membership in an extended scalar-source kernel on {lean}`s ⊗ₜ[R] (1 : R)`. -/
 theorem mem_map_ker_iff_of_flat [Module.Flat R S] (f : R →ₗ[R] M) (s : S) :
     s ∈ Ideal.map (algebraMap R S) (ker f) ↔ f.baseChange S (s ⊗ₜ[R] 1) = 0 := by
   rw [Ideal.map_eq_baseChange_map_rid, ← f.ker_baseChange_of_flat S,
@@ -234,7 +257,7 @@ variable {R S T : Type*} [CommRing R] [Ring S] [Ring T]
   [Algebra R S] [Algebra R T]
 
 /-- Extension along a flat coefficient algebra commutes with contracting a two-sided ideal to
-the coefficient ring. The ideal of `T` is extended along the right tensor inclusion and
+the coefficient ring. The ideal of {lean}`T` is extended along the right tensor inclusion and
 contracted along the left tensor inclusion. -/
 theorem map_comap_algebraMap_eq_of_flat [Module.Flat R S] (I : Ideal T) [I.IsTwoSided] :
     (I.comap (algebraMap R T)).map (algebraMap R S) =
@@ -284,9 +307,10 @@ namespace Ideal
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If `I ⊗ M → R ⊗ M` and `J ⊗ M → R ⊗ M` are injective, that is, if
-`Tor₁(R ⧸ I, M) = Tor₁(R ⧸ J, M) = 0`, and `I M ∩ J M = (I ⊓ J) M`, then `(I ⊔ J) ⊗ M → R ⊗ M` is
-injective as well. -/
+/-- If $`I \otimes M \to R \otimes M` and $`J \otimes M \to R \otimes M` are injective, that is, if
+$`\operatorname{Tor}_1(R / I, M) = \operatorname{Tor}_1(R / J, M) = 0`, and
+$`I M \cap J M = (I \sqcap J) M`, then $`(I \sqcup J) \otimes M \to R \otimes M` is injective as
+well. -/
 theorem sup_subtype_rTensor_injective {I J : Ideal R}
     (hI : Function.Injective (I.subtype.rTensor M))
     (hJ : Function.Injective (J.subtype.rTensor M))
@@ -318,8 +342,9 @@ theorem sup_subtype_rTensor_injective {I J : Ideal R}
 
 variable (I : Ideal R) (M)
 
-/-- When `I ⊗[R] M → R ⊗[R] M` is injective (for instance when `M` is flat), multiplication
-`a ⊗ x ↦ a • x` identifies `I ⊗[R] M` with the submodule `I M`. -/
+/-- When $`I \otimes_{R} M \to R \otimes_{R} M` is injective (for instance when {lean}`M` is flat),
+multiplication $`a \otimes x \mapsto a \cdot x` identifies $`I \otimes_{R} M` with the submodule
+$`I M`. -/
 noncomputable def tensorEquivSMulTop (hI : Function.Injective (I.subtype.rTensor M)) :
     I ⊗[R] M ≃ₗ[R] (I • ⊤ : Submodule R M) :=
   (LinearEquiv.ofInjective ((TensorProduct.lid R M).toLinearMap ∘ₗ I.subtype.rTensor M)
@@ -344,8 +369,9 @@ section IsSMulRegular
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- If `x` is `M`-regular, the map `(x) ⊗[R] M → R ⊗[R] M` is injective. For a commutative ring `R`
-and an `R`-module `M`, this says `Tor₁ᴿ(R ⧸ (x), M) = 0`. -/
+/-- If {lean}`x` is {lean}`M`-regular, the map $`(x) \otimes_{R} M \to R \otimes_{R} M` is
+injective. For a commutative ring {lean}`R` and an {lean}`R`-module {lean}`M`, this says
+$`\operatorname{Tor}_1^R(R / (x), M) = 0`. -/
 theorem IsSMulRegular.span_singleton_subtype_rTensor_injective {x : R}
     (reg : IsSMulRegular M x) :
     Function.Injective ((Ideal.span {x}).subtype.rTensor M) := by
@@ -372,10 +398,11 @@ namespace Ideal
 variable {R S F : Type*} [CommRing R] [CommRing S] [Algebra R S] [Field F] [Algebra R F]
   [Algebra S F] [IsScalarTower R S F]
 
-/-- Along a flat ring map `R → S`, the fibre of the extended ideal `I S` at a field-valued point
-`S → F` has the same dimension as the fibre of `I`: by flatness, `S ⊗[R] I` is `I S`. The
-identification `S ⊗[R] I ≃ I S` follows the construction in the proof of Mathlib's
-`Ideal.FG.of_FG_map_of_faithfullyFlat`. -/
+/-- Along a flat ring map $`R \to S`, the fibre of the extended ideal $`I S` at a field-valued point
+$`S \to F` has the same dimension as the fibre of {lean}`I`: by flatness, $`S \otimes_{R} I` is
+$`I S`. The identification $`S \otimes_{R} I \simeq I S` follows the construction in the proof of
+Mathlib's
+{name (scope := "Mathlib.RingTheory.Finiteness.Descent")}`Ideal.FG.of_FG_map_of_faithfullyFlat`. -/
 theorem finrank_tensor_map_of_flat [Module.Flat R S] (I : Ideal R) :
     Module.finrank F (F ⊗[S] I.map (algebraMap R S)) = Module.finrank F (F ⊗[R] I) := by
   let f : S ⊗[R] I →ₗ[S] S := (AlgebraTensorModule.rid R S S).toLinearMap ∘ₗ I.subtype.baseChange S
@@ -396,7 +423,8 @@ variable {R S D Q : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
   [AddCommMonoid D] [Module R D] [Module S D] [IsScalarTower R S D]
   [AddCommMonoid Q] [Module R Q]
 
-/-- If `K • ⊤ = ⊤` on an `R`-module `Q`, then `K.map (algebraMap R S) • ⊤ = ⊤` on `D ⊗[R] Q`. -/
+/-- If $`K \cdot \top = \top` on an {lean}`R`-module {lean}`Q`, then
+{lean}`K.map (algebraMap R S) • (⊤ : Submodule S (D ⊗[R] Q)) = ⊤` on $`D \otimes_{R} Q`. -/
 theorem smul_top_eq_top_tensorProduct (K : Ideal R) (hQ : K • (⊤ : Submodule R Q) = ⊤) :
     K.map (algebraMap R S) • (⊤ : Submodule S (D ⊗[R] Q)) = ⊤ := by
   refine top_unique fun z _ ↦ ?_
@@ -416,7 +444,7 @@ namespace Ideal
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S] (I : Ideal R)
 
-/-- The map `S ⊗[R] I → I S` induced by `I → I S` is surjective. -/
+/-- The map $`S \otimes_{R} I \to I S` induced by $`I \to I S` is surjective. -/
 theorem liftBaseChange_idealMap_surjective :
     Function.Surjective ((Algebra.idealMap S I).liftBaseChange S) := by
   let J := I.map (algebraMap R S)
@@ -428,14 +456,15 @@ theorem liftBaseChange_idealMap_surjective :
   obtain ⟨x, rfl⟩ := hz
   exact ⟨x, Subtype.ext hzy⟩
 
-/-- If an ideal `I` and its extension `I S` are invertible, the map `S ⊗[R] I → I S` induced by
-`I → I S` is bijective. -/
+/-- If an ideal {lean}`I` and its extension $`I S` are invertible, the map
+$`S \otimes_{R} I \to I S` induced by $`I \to I S` is bijective. -/
 theorem liftBaseChange_idealMap_bijective_of_invertible [Module.Invertible R I]
     [Module.Invertible S (I.map (algebraMap R S))] :
     Function.Bijective ((Algebra.idealMap S I).liftBaseChange S) :=
   Module.Invertible.bijective_of_surjective (liftBaseChange_idealMap_surjective S I)
 
-/-- The kernel of the surjection `S ⊗[R] I → I S` is killed by the extended ideal `I S`. -/
+/-- The kernel of the surjection $`S \otimes_{R} I \to I S` is killed by the extended ideal $`I S`.
+-/
 theorem isTorsionBySet_ker_liftBaseChange_idealMap :
     Module.IsTorsionBySet S (LinearMap.ker ((Algebra.idealMap S I).liftBaseChange S))
       (I.map (algebraMap R S)) := by
@@ -463,7 +492,7 @@ theorem isTorsionBySet_ker_liftBaseChange_idealMap :
 
 variable {I}
 
-/-- For an idempotent ideal `I`, `I S • (S ⊗[R] I) = S ⊗[R] I`. -/
+/-- For an idempotent ideal {lean}`I`, $`I S \cdot (S \otimes_{R} I) = S \otimes_{R} I`. -/
 theorem smul_top_baseChange_eq_top (hI : IsIdempotentElem I) :
     I.map (algebraMap R S) • (⊤ : Submodule S (S ⊗[R] I)) = ⊤ :=
   I.smul_top_eq_top_tensorProduct (smul_top_eq_top_of_isIdempotentElem hI)
@@ -476,8 +505,9 @@ open LinearMap
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If an `S`-module `M` is flat over `R`, then `Tor₁ˢ(S ⧸ J S, M) = 0` for every ideal `J` of `R`:
-the map `J S ⊗[S] M → M` is injective. -/
+/-- If an {lean}`S`-module {lean}`M` is flat over {lean}`R`, then
+$`\operatorname{Tor}_1^s(S / J S, M) = 0` for every ideal {lean}`J` of {lean}`R`: the map
+$`J S \otimes_{S} M \to M` is injective. -/
 theorem Flat.map_subtype_rTensor_injective {S : Type*} [CommRing S] [Algebra R S] [Module S M]
     [IsScalarTower R S M] [Flat R M] (J : Ideal R) :
     Function.Injective ((J.map (algebraMap R S)).subtype.rTensor M) := by
@@ -511,7 +541,8 @@ namespace Ideal
 
 variable {R : Type*} (S : Type*) [CommRing R] [CommRing S] [Algebra R S] {I : Ideal R}
 
-/-- Over a flat `R`-algebra `S`, the map `S ⊗[R] I → I S` induced by `I → I S` is bijective. -/
+/-- Over a flat {lean}`R`-algebra {lean}`S`, the map $`S \otimes_{R} I \to I S` induced by
+$`I \to I S` is bijective. -/
 theorem liftBaseChange_idealMap_bijective [Module.Flat R S] (I : Ideal R) :
     Function.Bijective ((Algebra.idealMap S I).liftBaseChange S) := by
   refine ⟨?_, liftBaseChange_idealMap_surjective S I⟩
@@ -525,9 +556,10 @@ theorem liftBaseChange_idealMap_bijective [Module.Flat R S] (I : Ideal R) :
     exact (AlgebraTensorModule.rid R S S).injective.comp
       (Module.Flat.lTensor_preserves_injective_linearMap _ I.injective_subtype)
 
-/-- For an idempotent ideal `I`, the square `π ⊗ π` of `π : S ⊗[R] I → I S` is bijective: its
-kernel is generated by `ker π ⊗ (S ⊗[R] I)` and `(S ⊗[R] I) ⊗ ker π`, which vanish since `I S`
-kills `ker π` and `I S • (S ⊗[R] I) = S ⊗[R] I`. -/
+/-- For an idempotent ideal {lean}`I`, the square $`\pi \otimes \pi` of
+$`\pi : S \otimes_{R} I \to I S` is bijective: its kernel is generated by
+$`\ker \pi \otimes (S \otimes_{R} I)` and $`(S \otimes_{R} I) \otimes \ker \pi`, which vanish since
+$`I S` kills $`\ker \pi` and $`I S \cdot (S \otimes_{R} I) = S \otimes_{R} I`. -/
 private theorem map_liftBaseChange_idealMap_bijective (hI : IsIdempotentElem I) :
     Function.Bijective (TensorProduct.map ((Algebra.idealMap S I).liftBaseChange S)
       ((Algebra.idealMap S I).liftBaseChange S)) := by
@@ -548,8 +580,9 @@ private theorem map_liftBaseChange_idealMap_bijective (hI : IsIdempotentElem I) 
   obtain ⟨z, rfl⟩ := hz
   rw [Subsingleton.elim y 0, Subsingleton.elim z 0, map_zero, map_zero, add_zero]
 
-/-- For an idempotent ideal `I`, the base change of `I ⊗[R] I` is the tensor square of the
-extended ideal: `S ⊗[R] (I ⊗[R] I) ≅ I S ⊗[S] I S` (Gabber–Ramero Remark 2.1.4(ii)). -/
+/-- For an idempotent ideal {lean}`I`, the base change of $`I \otimes_{R} I` is the tensor square of
+the extended ideal: $`S \otimes_{R} (I \otimes_{R} I) \cong I S \otimes_{S} I S` (Gabber–Ramero
+Remark 2.1.4(ii)). -/
 noncomputable def baseChangeTensorSelfEquiv (hI : IsIdempotentElem I) :
     S ⊗[R] (I ⊗[R] I) ≃ₗ[S] I.map (algebraMap R S) ⊗[S] I.map (algebraMap R S) :=
   AlgebraTensorModule.distribBaseChange R S I I ≪≫ₗ
@@ -561,7 +594,8 @@ theorem baseChangeTensorSelfEquiv_tmul (hI : IsIdempotentElem I) (s : S) (a b : 
       s • (Algebra.idealMap S I a ⊗ₜ[S] Algebra.idealMap S I b) := by
   simp [baseChangeTensorSelfEquiv, TensorProduct.smul_tmul']
 
-/-- For an invertible ideal `I`, if `S` has no `I`-torsion, then `S ⊗[R] I → I S` is injective. -/
+/-- For an invertible ideal {lean}`I`, if {lean}`S` has no {lean}`I`-torsion, then
+$`S \otimes_{R} I \to I S` is injective. -/
 theorem liftBaseChange_idealMap_injective_of_invertible [Module.Invertible R I]
     (h : ∀ s : S, (∀ a ∈ I, algebraMap R S a * s = 0) → s = 0) :
     Function.Injective ((Algebra.idealMap S I).liftBaseChange S) := by
@@ -572,9 +606,9 @@ theorem liftBaseChange_idealMap_injective_of_invertible [Module.Invertible R I]
     (x := ⟨x, hx⟩) (a := ⟨algebraMap R S a, mem_map_of_mem _ ha⟩))
   simpa [Algebra.smul_def] using key
 
-/-- **The extension of an invertible ideal is invertible exactly when there is no torsion**: for an
-invertible ideal `I` of `R`, the extended ideal `I S` is an invertible `S`-module if and only if no
-nonzero `s : S` is killed by `I`. -/
+/-- *The extension of an invertible ideal is invertible exactly when there is no torsion*: for an
+invertible ideal {lean}`I` of {lean}`R`, the extended ideal $`I S` is an invertible {lean}`S`-module
+if and only if no nonzero $`s : S` is killed by {lean}`I`. -/
 theorem invertible_map_iff [Module.Invertible R I] :
     Module.Invertible S (I.map (algebraMap R S)) ↔
       ∀ s : S, (∀ a ∈ I, algebraMap R S a * s = 0) → s = 0 := by
@@ -587,8 +621,8 @@ theorem invertible_map_iff [Module.Invertible R I] :
   · exact .congr (.ofBijective _ ⟨liftBaseChange_idealMap_injective_of_invertible S h,
       liftBaseChange_idealMap_surjective S I⟩)
 
-/-- For a flat ideal `I`, the elements of `I` killed by `a` form the product of `I` with
-the kernel of multiplication by `a` on `R`. -/
+/-- For a flat ideal {lean}`I`, the elements of {lean}`I` killed by {lean}`a` form the product of
+{lean}`I` with the kernel of multiplication by {lean}`a` on {lean}`R`. -/
 theorem inf_ker_mulLeft_eq_mul_of_flat (I : Ideal R) [Module.Flat R I] (a : R) :
     I ⊓ LinearMap.ker (LinearMap.mulLeft R a) = I * LinearMap.ker (LinearMap.mulLeft R a) := by
   let K := LinearMap.ker (LinearMap.mulLeft R a)
@@ -623,7 +657,8 @@ section Monoid
 variable {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M]
   [Module R M]
 
-/-- If `m ∈ J M` for an ideal `J` of `R`, then `1 ⊗ m ∈ (J S) (S ⊗[R] M)`. -/
+/-- If $`m \in J M` for an ideal {lean}`J` of {lean}`R`, then
+$`1 \otimes m \in (J S) (S \otimes_{R} M)`. -/
 theorem one_tmul_mem_map_smul_top {J : Ideal R} {m : M} (hm : m ∈ (J • ⊤ : Submodule R M)) :
     (1 : S) ⊗ₜ[R] m ∈ (J.map (algebraMap R S) • ⊤ : Submodule S (S ⊗[R] M)) := by
   refine Submodule.smul_induction_on hm (fun a ha y _ ↦ ?_) (fun x y hx hy ↦ ?_)
@@ -636,8 +671,8 @@ end Monoid
 
 variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M]
 
-/-- If `R → S ⧸ J` is surjective, then every element of `S ⊗[R] M` is of the form `1 ⊗ m` modulo
-`J (S ⊗[R] M)`. -/
+/-- If $`R \to S / J` is surjective, then every element of $`S \otimes_{R} M` is of the form
+$`1 \otimes m` modulo $`J (S \otimes_{R} M)`. -/
 theorem exists_sub_one_tmul_mem_smul_top {J : Ideal S}
     (hJ : Function.Surjective ((Ideal.Quotient.mk J).comp (algebraMap R S))) (x : S ⊗[R] M) :
     ∃ m : M, x - 1 ⊗ₜ m ∈ (J • ⊤ : Submodule S (S ⊗[R] M)) := by
@@ -667,8 +702,9 @@ section Reduced
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsReduced S]
 
-/-- For a flat ideal `I` of `R`, a reduced `R`-algebra `S`, and `t : R`, if every `m ∈ I` factors
-as `s * k` with `k ∈ I` and `s ∈ √(t)`, then `t` is regular on `I ⊗[R] S`. -/
+/-- For a flat ideal {lean}`I` of {lean}`R`, a reduced {lean}`R`-algebra {lean}`S`, and $`t : R`, if
+every $`m \in I` factors as $`s \cdot k` with $`k \in I` and $`s \in \sqrt{t}`, then {lean}`t` is
+regular on $`I \otimes_{R} S`. -/
 theorem isSMulRegular_tensorProduct_of_isReduced (I : Ideal R) [Module.Flat R I] {t : R}
     (hI : ∀ m ∈ I, ∃ s ∈ (Ideal.span {t}).radical, ∃ k ∈ I, s * k = m) :
     IsSMulRegular (I ⊗[R] S) t := by
@@ -697,9 +733,9 @@ theorem isSMulRegular_tensorProduct_of_isReduced (I : Ideal R) [Module.Flat R I]
   rw [LinearMap.lsmul_eq_distribSMulToLinearMap, LinearMap.lTensor_smul_action] at h_inj
   exact fun a b h ↦ h_inj (by simpa using h)
 
-/-- For a flat ideal `I` of `R` and a reduced `R`-algebra `S`, if for every regular element `t`
-of `R` each `m ∈ I` factors as `s * k` with `k ∈ I` and `s ∈ √(t)`, then `I ⊗[R] S` is
-torsion-free over `R`. -/
+/-- For a flat ideal {lean}`I` of {lean}`R` and a reduced {lean}`R`-algebra {lean}`S`, if for every
+regular element $`t` of {lean}`R` each $`m \in I` factors as $`s \cdot k` with $`k \in I` and
+$`s \in \sqrt{t}`, then $`I \otimes_{R} S` is torsion-free over {lean}`R`. -/
 theorem isTorsionFree_tensorProduct_of_isReduced (I : Ideal R) [Module.Flat R I]
     (hI : ∀ t : R, IsRegular t → ∀ m ∈ I,
       ∃ s ∈ (Ideal.span {t}).radical, ∃ k ∈ I, s * k = m) :
@@ -717,8 +753,9 @@ section RadicalVanishing
 variable {S A M : Type*} [CommSemiring S] [Semiring A] [Algebra S A]
   [AddCommMonoid M] [Module S M]
 
-/-- If `t : S` annihilates `M`, `(Ideal.span {t}).radical • ⊤ = ⊤` on `M`, and
-`algebraMap S A t` is radical in `A`, then `A ⊗[S] M` is subsingleton. -/
+/-- If $`t : S` annihilates {lean}`M`, {lean}`(Ideal.span {t}).radical • (⊤ : Submodule S M) = ⊤` on
+{lean}`M`, and {lean}`algebraMap S A t` is radical in {lean}`A`, then $`A \otimes_{S} M` is
+subsingleton. -/
 theorem subsingleton_tensorProduct_of_isRadical {t : S}
     (htM : ∀ z : M, t • z = 0) (hM : (Ideal.span {t}).radical • (⊤ : Submodule S M) = ⊤)
     (htA : IsRadical (algebraMap S A t)) :
@@ -753,8 +790,10 @@ variable {R S D Q : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid D] [Module R D] [Module S D] [IsScalarTower R S D]
   [AddCommMonoid Q] [Module R Q]
 
-/-- If `K • ⊤ = ⊤` on an `R`-module `Q` and `K ≤ (Ideal.span {t}).radical`, then
-`(Ideal.span {algebraMap R S t}).radical • ⊤ = ⊤` on `D ⊗[R] Q`. -/
+/-- If $`K \cdot \top = \top` on an {lean}`R`-module {lean}`Q` and
+{lean}`K ≤ (Ideal.span {t}).radical`, then
+{lean}`(Ideal.span {algebraMap R S t}).radical • (⊤ : Submodule S (D ⊗[R] Q)) = ⊤` on
+$`D \otimes_{R} Q`. -/
 theorem radical_smul_top_eq_top_tensorProduct (K : Ideal R)
     (hQ : K • (⊤ : Submodule R Q) = ⊤) {t : R} (hKt : K ≤ (Ideal.span {t}).radical) :
     (Ideal.span {algebraMap R S t}).radical • (⊤ : Submodule S (D ⊗[R] Q)) = ⊤ := by
@@ -770,11 +809,13 @@ variable {R S D N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup D] [Module R D] [Module S D] [IsScalarTower R S D]
   [AddCommGroup N] [Module R N]
 
-/-- Quotient invariance for tensor products with an idempotent ideal: for an ideal `I : Ideal A`,
-an idempotent ideal `K : Ideal R` with `K ≤ (Ideal.span {t}).radical`, and an `R`-module `N`
-killed by `t`, if `I` is either contained in `(algebraMap R A t)` or `algebraMap R A t` is radical
-in `A`, then the quotient map `A → A ⧸ I` induces a bijection
-`A ⊗[S] (D ⊗[R] (N ⊗[R] K)) → (A ⧸ I) ⊗[S] (D ⊗[R] (N ⊗[R] K))`. -/
+/-- Quotient invariance for tensor products with an idempotent ideal: for an ideal
+{lean}`I : Ideal A`, an idempotent ideal {lean}`K : Ideal R` with
+{lean}`K ≤ (Ideal.span {t}).radical`, and an {lean}`R`-module {lean}`N` killed by {lean}`t`, if
+{lean}`I` is either contained in {lean}`(algebraMap R A t)` or {lean}`algebraMap R A t` is radical
+in {lean}`A`, then the quotient map $`A \to A / I` induces a bijection
+$`A \otimes_{S} (D \otimes_{R} (N \otimes_{R} K)) \to (A / I) \otimes_{S} (D \otimes_{R} (N \otimes_{R} K))`.
+-/
 theorem rTensor_mkQ_bijective_of_isIdempotentElem {A : Type*} [Ring A] [Algebra R A]
     [Algebra S A] [IsScalarTower R S A] (I : Ideal A) (K : Ideal R) (hK : IsIdempotentElem K)
     {t : R} (hKt : K ≤ (Ideal.span {t}).radical) (hN : ∀ x : N, t • x = 0)

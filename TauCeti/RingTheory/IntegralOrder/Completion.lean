@@ -9,15 +9,17 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Gluing
 public import TauCeti.RingTheory.IntegralOrder.Basic
 public import TauCeti.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Completion of the integral closure
 
-For a commutative algebra `E` over the fraction field of a Dedekind domain `A` admitting an
-`A`-order, the image of the integral closure in the completed algebra generates the local
+For a commutative algebra $`E` over the fraction field of a Dedekind domain $`A` admitting an
+$`A`-order, the image of the integral closure in the completed algebra generates the local
 integral closure over the completed integers. This identifies the reference lattice for
 testing local maximality, including at split primes.
 
-The approximation theorem `TauCeti.exists_sub_tmul_mem_baseChange_and_forall_ne` reduces the
+The approximation theorem {name}`TauCeti.exists_sub_tmul_mem_baseChange_and_forall_ne` reduces the
 comparison to a global element integral at one place and in the given order everywhere else.
 The local monic relation bounds the powers needed there. Adding just these powers to the order
 bounds all powers globally.

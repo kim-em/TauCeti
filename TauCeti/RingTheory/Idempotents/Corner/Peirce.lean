@@ -9,44 +9,49 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.RingTheory.Idempotents.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-sided Peirce decomposition
 
-Let `e₁, …, eₙ` be a complete family of orthogonal idempotents in a semiring `A` that is a module
-over a semiring `k` compatibly with multiplication. Every `x ∈ A` is the sum `∑ᵢ ∑ⱼ eᵢ x eⱼ`, and
-this decomposition is unique: `A` is the internal direct sum of the corners `eᵢ A eⱼ`
-(`TauCeti.cornerSubmodule k (e i) (e j)`), indexed by pairs `(i, j)`. The component of `x` at
-`(i, j)` is `eᵢ x eⱼ`.
+Let $`e_1, \ldots, e_n` be a complete family of orthogonal idempotents in a semiring $`A` that is a
+module over a semiring $`k` compatibly with multiplication. Every $`x \in A` is the sum
+$`\sum_i \sum_j e_i x e_j`, and this decomposition is unique: $`A` is the internal direct sum of the
+corners $`e_i A e_j` ({name}`TauCeti.cornerSubmodule` of $`k`, $`e(i)` and $`e(j)` (here k, e, i, j
+as above)), indexed by pairs $`(i, j)`. The component of $`x` at $`(i, j)` is $`e_i x e_j`.
 
 This is the decomposition in which a generalized matrix algebra is written as a matrix of blocks,
 and in which the trace of a block matrix is read off from the diagonal. The one-sided version, the
-decomposition `M = ⨁ᵢ eᵢ M` of a module, is `TauCeti.isInternal_smul_top`.
+decomposition $`M = \bigoplus_i e_i M` of a module, is
+{name (scope := "TauCeti.RingTheory.Idempotents.Module")}`TauCeti.isInternal_smul_top`.
 
 ## Main definitions
 
-* `TauCeti.blockLinear`: the linear map `x ↦ (eᵢ x eⱼ)_{i, j}` cutting an element into the matrix of
-  its blocks.
+* {forward}`TauCeti.blockLinear`: the linear map $`x \mapsto (e_i x e_j)_{i, j}` cutting an element
+  into the matrix of its blocks.
 
 ## Main results
 
-* `TauCeti.blockLinear_mul_blockLinear`: for idempotents summing to `1`, cutting into blocks turns
-  multiplication in `A` into matrix multiplication.
-* `OrthogonalIdempotents.mul_coeLinearMap_cornerSubmodule_mul`: cutting a sum of elements
-  `zᵢⱼ ∈ eᵢ A eⱼ` down by `eₖ` on the left and `eₗ` on the right recovers `zₖₗ`.
-* `CompleteOrthogonalIdempotents.isInternal_cornerSubmodule`: **the two-sided Peirce
-  decomposition** `A = ⨁_{(i, j)} eᵢ A eⱼ`.
-* `CompleteOrthogonalIdempotents.coe_ofBijective_coeLinearMap_cornerSubmodule_symm_apply`: the
-  component of `x` at `(i, j)` is `eᵢ x eⱼ`.
-* `TauCeti.sum_ite_idem_mul_prod_ofFn`: for idempotents summing to `1`, summing over the paths of
-  idempotents ending at `u'` the products of the blocks of `f₀, …, fₖ₋₁` along the path gives
-  `f₀ ⋯ fₖ₋₁ e u'`.
-* `CompleteOrthogonalIdempotents.sum_ite_mul_prod_ofFn_mul`: summing over paths of idempotents,
-  the products of the blocks of `f₀, …, fₖ₋₁` along the path give the block of `f₀ ⋯ fₖ₋₁`.
+* {forward}`TauCeti.blockLinear_mul_blockLinear`: for idempotents summing to $`1`, cutting into
+  blocks turns multiplication in $`A` into matrix multiplication.
+* {forward}`OrthogonalIdempotents.mul_coeLinearMap_cornerSubmodule_mul`: cutting a sum of elements
+  $`z_{ij} \in e_i A e_j` down by $`e_k` on the left and $`e_l` on the right recovers $`z_{kl}`.
+* {forward}`CompleteOrthogonalIdempotents.isInternal_cornerSubmodule`: *the two-sided Peirce
+  decomposition* $`A = \bigoplus_{(i, j)} e_i A e_j`.
+* {forward}`CompleteOrthogonalIdempotents.coe_ofBijective_coeLinearMap_cornerSubmodule_symm_apply`:
+  the component of $`x` at $`(i, j)` is $`e_i x e_j`.
+* {forward}`TauCeti.sum_ite_idem_mul_prod_ofFn`: for idempotents summing to $`1`, summing over the
+  paths of idempotents ending at $`u'` the products of the blocks of $`f_0, \ldots, f_{k-1}` along
+  the path gives $`f_0 \cdots f_{k-1} e u'`.
+* {forward}`CompleteOrthogonalIdempotents.sum_ite_mul_prod_ofFn_mul`: summing over paths of
+  idempotents, the products of the blocks of $`f_0, \ldots, f_{k-1}` along the path give the block
+  of $`f_0 \cdots f_{k-1}`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Graduate Texts in Mathematics 131,
   Springer, 2001, §21.
 -/
 
@@ -59,9 +64,9 @@ namespace OrthogonalIdempotents
 variable {k A ι : Type*} [Semiring k] [Semiring A] [Module k A] [SMulCommClass k A A]
   [IsScalarTower k A A] {e : ι → A}
 
-/-- **Cutting a sum down to one corner reads off a component**: if `z` is a family of elements
-`zᵢⱼ ∈ eᵢ A eⱼ`, then `eₖ (∑ zᵢⱼ) eₗ = zₖₗ`. This is what makes the two-sided Peirce
-decomposition direct. -/
+/-- *Cutting a sum down to one corner reads off a component*: if {lean}`z` is a family of elements
+$`z_{ij} \in e_i A e_j`, then $`e_k \left(\sum z_{ij}\right) e_l = z_{kl}`. This is what makes the
+two-sided Peirce decomposition direct. -/
 theorem mul_coeLinearMap_cornerSubmodule_mul [DecidableEq ι] (he : OrthogonalIdempotents e)
     (z : ⨁ p : ι × ι, TauCeti.cornerSubmodule k (e p.1) (e p.2)) (i j : ι) :
     e i * DirectSum.coeLinearMap (fun p : ι × ι ↦ TauCeti.cornerSubmodule k (e p.1) (e p.2)) z *
@@ -89,15 +94,15 @@ variable {k A ι : Type*} [Semiring k] [Semiring A] [Module k A] [SMulCommClass 
   [IsScalarTower k A A] [Fintype ι] {e : ι → A}
 
 /-- Every element is the sum of its cuts by a complete family of orthogonal idempotents:
-`x = ∑ᵢ ∑ⱼ eᵢ x eⱼ`. Only completeness `∑ᵢ eᵢ = 1` is used. -/
+$`x = \sum_i \sum_j e_i x e_j`. Only completeness $`\sum_i e_i = 1` is used. -/
 theorem sum_sum_mul_mul (he : CompleteOrthogonalIdempotents e) (x : A) :
     ∑ i, ∑ j, e i * x * e j = x := by
   simp_rw [← Finset.mul_sum, ← Finset.sum_mul, he.complete, one_mul, mul_one]
 
 variable [DecidableEq ι]
 
-/-- **The two-sided Peirce decomposition.** A complete family of orthogonal idempotents decomposes
-`A` as the internal direct sum `A = ⨁_{(i, j)} eᵢ A eⱼ` of its corners. -/
+/-- *The two-sided Peirce decomposition.* A complete family of orthogonal idempotents decomposes
+{lean}`A` as the internal direct sum $`A = \bigoplus_{(i, j)} e_i A e_j` of its corners. -/
 theorem isInternal_cornerSubmodule (he : CompleteOrthogonalIdempotents e) :
     DirectSum.IsInternal fun p : ι × ι ↦ TauCeti.cornerSubmodule k (e p.1) (e p.2) := by
   -- Injectivity: each component is recovered by cutting down to its corner. Surjectivity: the
@@ -120,9 +125,9 @@ theorem isInternal_cornerSubmodule (he : CompleteOrthogonalIdempotents e) :
     exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
       Submodule.mem_iSup_of_mem (i, j) (TauCeti.mul_mul_mem_cornerSubmodule k _ _ x)
 
-/-- **The `(i, j)` component of `x` in the two-sided Peirce decomposition is `eᵢ x eⱼ`.** The
-isomorphism `⨁_{(i, j)} eᵢ A eⱼ ≃ₗ[k] A` is the canonical
-`LinearEquiv.ofBijective (DirectSum.coeLinearMap _)` of an internal direct sum. -/
+/-- *The $`(i, j)` component of {lean}`x` in the two-sided Peirce decomposition is $`e_i x e_j`.*
+The isomorphism of $`k`-modules from $`\bigoplus_{(i, j)} e_i A e_j` to $`A` is the canonical
+{name}`LinearEquiv.ofBijective` of {name}`DirectSum.coeLinearMap` for an internal direct sum. -/
 @[simp]
 theorem coe_ofBijective_coeLinearMap_cornerSubmodule_symm_apply
     (he : CompleteOrthogonalIdempotents e) (x : A) (p : ι × ι) :
@@ -150,7 +155,9 @@ variable {R A S : Type*} [Semiring R] [Semiring A] [Module R A] [SMulCommClass R
   [IsScalarTower R A A] {ι : S → A}
 
 variable (ι) in
-/-- The map `a ↦ (ι s * a * ι t)_{s, t}` cutting an element of `A` into its idempotent blocks. -/
+/-- The map $`a \mapsto (\iota(s) \, a \, \iota(t))_{s, t}` cutting an element of {lean}`A` into its
+idempotent blocks.
+-/
 noncomputable def blockLinear : A →ₗ[R] Matrix S S A where
   toFun a := Matrix.of fun s t => ι s * a * ι t
   map_add' a b := by ext; simp [mul_add, add_mul]
@@ -161,8 +168,8 @@ variable (ι) in
 theorem blockLinear_apply (a : A) (s t : S) : blockLinear (R := R) ι a s t = ι s * a * ι t :=
   (rfl)
 
-/-- **Products of blocks.** For idempotents `ι s` summing to `1`,
-`∑ u, (ι s * a * ι u) * (ι u * a' * ι t) = ι s * (a * a') * ι t`. -/
+/-- *Products of blocks.* For idempotents $`\iota s` summing to $`1`,
+{lean}`∀ s t, ∑ u, (ι s * a * ι u) * (ι u * a' * ι t) = ι s * (a * a') * ι t`. -/
 theorem blockLinear_mul_blockLinear [Fintype S] (hιι : ∀ s, ι s * ι s = ι s)
     (hsum : ∑ s, ι s = 1) (a a' : A) :
     blockLinear (R := R) ι a * blockLinear (R := R) ι a' = blockLinear (R := R) ι (a * a') := by
@@ -177,9 +184,10 @@ section PathSum
 
 variable {A ι : Type*} [Semiring A] [Fintype ι] [DecidableEq ι] {e : ι → A}
 
-/-- **Summing over paths of idempotents ending at `u'`.** Summing over the paths
-`v₀ → v₁ → ⋯ → v_k = u'` of idempotents, the products `e v₀ (e v₀ f₀ e v₁) ⋯ (e vₖ₋₁ fₖ₋₁ e vₖ)`
-add up to `f₀ ⋯ fₖ₋₁ e u'`, for idempotents summing to `1`; orthogonality is not needed. -/
+/-- *Summing over paths of idempotents ending at {lean}`u'`.* Summing over the paths
+$`v_0 \to v_1 \to \cdots \to v_k = u'` of idempotents, the products
+$`e(v_0) (e(v_0) f_0 e(v_1)) \cdots (e(v_{k-1}) f_{k-1} e(v_k))` add up to
+$`f_0 \cdots f_{k-1} e u'`, for idempotents summing to $`1`; orthogonality is not needed. -/
 theorem sum_ite_idem_mul_prod_ofFn (hιι : ∀ u, e u * e u = e u)
     (hsum : ∑ u, e u = 1) (u' : ι) :
     ∀ {k : ℕ} (f : Fin k → A),
@@ -215,10 +223,11 @@ namespace CompleteOrthogonalIdempotents
 
 variable {A ι : Type*} [Semiring A] [Fintype ι] [DecidableEq ι] {e : ι → A}
 
-/-- **Summing over paths of idempotents.** For a complete family of orthogonal idempotents `e`,
-the sum over the paths `u = v₀ → v₁ → ⋯ → v_k = u'` of the products
-`e u (e v₀ f₀ e v₁) ⋯ (e vₖ₋₁ fₖ₋₁ e vₖ) e u'` is `e u f₀ ⋯ fₖ₋₁ e u'`: the entry from `u` to `u'`
-of a product of matrices of blocks is the block of the product. -/
+/-- *Summing over paths of idempotents.* For a complete family of orthogonal idempotents {lean}`e`,
+the sum over the paths $`u = v_0 \to v_1 \to \cdots \to v_k = u'` of the products
+$`e(u) (e(v_0) f_0 e(v_1)) \cdots (e(v_{k-1}) f_{k-1} e(v_k)) e(u')` is
+$`e u f_0 \cdots f_{k-1} e u'`: the entry from {lean}`u` to {lean}`u'` of a product of matrices of
+blocks is the block of the product. -/
 theorem sum_ite_mul_prod_ofFn_mul (he : CompleteOrthogonalIdempotents e) {k : ℕ}
     (f : Fin k → A) (u u' : ι) :
     ∑ v : Fin (k + 1) → ι, (if v 0 = u ∧ v (Fin.last k) = u' then

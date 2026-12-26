@@ -11,26 +11,31 @@ import TauCeti.Algebra.Algebra.Subalgebra.Span
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.RingTheory.QuasiFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite ideles and the Picard group of an order
 
-For a commutative order `Λ` in an algebra `E` over the fraction field `F` of a Dedekind
-domain `A`, a finite idele `α` determines the invertible ideal `E ∩ ∏ᵥ αᵥ Λᵥ`. In particular,
-for a transported toral order this uses its own local units, including at the conductor.
-The construction works for split algebras as well as fields.
+For a commutative order $`\Lambda` in an algebra $`E` over the fraction field $`F` of a Dedekind
+domain $`A`, a finite idele $`\alpha` determines the invertible ideal
+$`E \cap \prod_v \alpha_v \Lambda_v`. In particular, for a transported toral order this uses its own
+local units, including at the conductor. The construction works for split algebras as well as
+fields.
 
-* `TauCeti.OrderIdeles.toInvertibleSubmodule` equips the idele lattice with its action by
-  the order and its multiplicative inverse. When `E` is the fraction field of `Λ`, Mathlib's
-  `FractionalIdeal.unitsMulEquivSubmodule` identifies the target with the group of invertible
+* {forward}`TauCeti.OrderIdeles.toInvertibleSubmodule` equips the idele lattice with its action by
+  the order and its multiplicative inverse. When $`E` is the fraction field of $`\Lambda`, Mathlib's
+  {name}`FractionalIdeal.unitsMulEquivSubmodule` identifies the target with the group of invertible
   fractional ideals.
-* `TauCeti.OrderIdeles.quotientEquivPic` identifies the quotient by principal and unit ideles
-  with `CommRing.Pic Λ`. It uses Mathlib's `Submodule.unitsToPic` and its exact sequence.
-  Each invertible ideal admits local generators because the completed orders are semilocal.
+* {forward}`TauCeti.OrderIdeles.quotientEquivPic` identifies the quotient by principal and unit
+  ideles with $`\operatorname{Pic}(\Lambda)`. It uses Mathlib's {name}`Submodule.unitsToPic` and its
+  exact sequence. Each invertible ideal admits local generators because the completed orders are
+  semilocal.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019),
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019),
   §2.4.4, Remark 2.7 and Definition 2.8.
 -/
 
@@ -49,7 +54,7 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A]
   {E : Type*} [CommRing E] [Algebra A E] [Algebra F E] [IsScalarTower A F E]
   {Λ : Subalgebra A E}
 
-/-- The invertible `Λ`-submodule of `E` cut out by a finite idele. Its inverse is the
+/-- The invertible {lean}`Λ`-submodule of {lean}`E` cut out by a finite idele. Its inverse is the
 intersection lattice of the inverse idele. -/
 def toInvertibleSubmodule (hΛ : span F (Λ : Set E) = ⊤) :
     FiniteIdeles F Λ →* (Submodule Λ E)ˣ :=
@@ -120,8 +125,8 @@ theorem eventually_baseChange_eq_of_invertible (hΛ : IsOrder F Λ) (I : (Submod
   simpa only [smul_eq_mul, ← baseChange_mul, ← Subalgebra.restrictScalars_one,
     ← restrictScalars_mul, Units.mul_inv, mul_one] using hle
 
-/-- Every invertible `Λ`-submodule of `E` is the intersection lattice `E ∩ ∏ᵥ αᵥ Λᵥ` of some
-finite idele `α`. -/
+/-- Every invertible {lean}`Λ`-submodule of {lean}`E` is the intersection lattice
+$`E \cap \prod_v \alpha_v \Lambda_v` of some finite idele $`\alpha`. -/
 theorem toInvertibleSubmodule_surjective (hΛ : IsOrder F Λ) :
     Function.Surjective (toInvertibleSubmodule hΛ.span_eq_top) := by
   intro I

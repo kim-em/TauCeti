@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Colimits of algebras with a fixed residue ring
 
-Fix an ideal `I` of a commutative ring `R`. If the canonical maps `R / I → B / IB` are
+Fix an ideal $`I` of a commutative ring $`R`. If the canonical maps $`R / I \to B / IB` are
 isomorphisms for every algebra in a diagram, the same holds for its colimit. No filteredness
 or nonemptiness assumption on the diagram is needed. This gives the residue-ring
 identification in constructions by colimits of étale neighbourhoods.
 
-Use `I.bijective_algebraMap_quotient_colimit D hD` for bijectivity and
-`I.quotientColimitEquiv D hD` for the corresponding algebra equivalence, where
-`hD` gives bijectivity of the canonical residue map at each object of `D`.
+Use {forward}`Ideal.bijective_algebraMap_quotient_colimit` applied to $`I`, $`D` and $`hD` for
+bijectivity and {forward}`Ideal.quotientColimitEquiv` applied to the same data for the
+corresponding algebra equivalence, where $`hD` gives bijectivity of the canonical residue map
+at each object of $`D`.
 
-The proof constructs compatible residue maps to `R / I` and descends them through the
-colimit. Maps into an algebra annihilated by `I` are unique whenever `R / I → B / IB` is
+The proof constructs compatible residue maps to $`R / I` and descends them through the
+colimit. Maps into an algebra annihilated by $`I` are unique whenever $`R / I \to B / IB` is
 surjective.
 
 ## References
@@ -109,7 +112,7 @@ theorem bijective_algebraMap_quotient_colimit : Function.Bijective
   exact ⟨colimitToResidue I D hD a, congrArg (fun f ↦ f a) he⟩
 
 /-- The canonical residue-algebra equivalence for a colimit of algebras with residue ring
-`R / I`. -/
+$`R / I`. -/
 noncomputable def quotientColimitEquiv :
     (R ⧸ I) ≃ₐ[R] ↑(colimit D) ⧸ I.map (algebraMap R ↑(colimit D)) :=
   AlgEquiv.ofBijective (IsScalarTower.toAlgHom R (R ⧸ I)

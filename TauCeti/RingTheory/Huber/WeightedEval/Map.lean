@@ -6,47 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Huber.WeightedEval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The evaluation of a weighted restricted power series
 
-`TauCeti/RingTheory/Huber/WeightedEval/Basic.lean` proves that the terms `φ(coeff ν f) · bν` of
-Wedhorn's evaluation (Proposition 5.50) are summable. This file takes their sum and gives it the
-API a universal property needs: the value on a constant series, the value on a variable, and
-additivity in the series.
+{module}`TauCeti.RingTheory.Huber.WeightedEval.Basic` proves that the terms
+$`\varphi(\operatorname{coeff}(\nu, f)) \cdot b^{\nu}` of Wedhorn's evaluation (Proposition 5.50)
+are summable. This file takes their sum and gives it the API a universal property needs: the value
+on a constant series, the value on a variable, and additivity in the series.
 
-Multiplicativity is **not** proved here. `weightedEval (f * g) = weightedEval f * weightedEval g`
-is a Cauchy-product argument — the coefficients of `f * g` are sums over the antidiagonal, so the
-statement is a reindexing of a double sum rather than a consequence of anything below — and it is
-the remaining step before 5.50 can be stated as a universal property.
+Multiplicativity is *not* proved here.
+$`\operatorname{weightedEval}(f \cdot g) = \operatorname{weightedEval}(f) \cdot \operatorname{weightedEval}(g)`
+is a Cauchy-product argument — the coefficients of $`f \cdot g` are sums over the antidiagonal, so
+the statement is a reindexing of a double sum rather than a consequence of anything below — and it
+is the remaining step before 5.50 can be stated as a universal property.
 
 ## Main definitions
 
-* `TauCeti.Huber.weightedEval`: the sum `∑' ν, φ(coeff ν f) · bν`.
+* {forward}`TauCeti.Huber.weightedEval`: the sum
+  $`\sum_{\nu} \varphi(\operatorname{coeff}(\nu, f)) \cdot b^{\nu}`.
 
 ## Main results
 
-* `TauCeti.Huber.weightedEval_monomial`, with `TauCeti.Huber.weightedEval_C` and
-  `TauCeti.Huber.weightedEval_X` as its cases at `ν = 0` and `ν = single i 1`: the value on a
-  monomial is its own term, which is what makes this *the* evaluation at `b`.
-  These, and the value on `0`, are unconditional: each of the three term families is supported on
-  at most one index — the zero series gives the family that vanishes identically — so the sum is a
-  single term and no summability hypothesis is involved.
-* `TauCeti.Huber.hasSum_weightedEval`: under the hypotheses of the summability theorem, the
-  terms have `weightedEval` as their sum. This is the consumer-facing statement — it names the sum
-  instead of leaving a `tsum` to be manipulated — and is not itself used below.
-* `TauCeti.Huber.weightedEval_zero` and `TauCeti.Huber.weightedEval_add_of_summable`: the
-  evaluation is additive in the series, the latter stated where additivity is actually true — two
-  summable term families, with no weights, completeness or restrictedness in sight.
-  `TauCeti.Huber.weightedEval_add` and its corollaries are that composed with a way of producing
-  summability.
-* `TauCeti.Huber.weightedEval_mem`: a series with coefficients in a closed subsemiring takes
-  values in it at points of it, because the subsemiring contains every term of the evaluation. A
-  ring of definition is open, hence closed, so this applies to it.
+* {forward}`TauCeti.Huber.weightedEval_monomial`, with {forward}`TauCeti.Huber.weightedEval_C` and
+  {forward}`TauCeti.Huber.weightedEval_X` as its cases at $`\nu = 0` and
+  $`\nu = \operatorname{single}(i, 1)`: the value on a monomial is its own term, which is what makes
+  this _the_ evaluation at $`b`. These, and the value on $`0`, are unconditional: each of the three
+  term families is supported on at most one index — the zero series gives the family that vanishes
+  identically — so the sum is a single term and no summability hypothesis is involved.
+* {forward}`TauCeti.Huber.hasSum_weightedEval`: under the hypotheses of the summability theorem, the
+  terms have {forward (full := TauCeti.Huber.weightedEval)}`weightedEval` as their sum. This is the
+  consumer-facing statement — it names the sum instead of leaving a {name}`tsum` to be manipulated —
+  and is not itself used below.
+* {forward}`TauCeti.Huber.weightedEval_zero` and
+  {forward}`TauCeti.Huber.weightedEval_add_of_summable`: the evaluation is additive in the series,
+  the latter stated where additivity is actually true — two summable term families, with no weights,
+  completeness or restrictedness in sight. {forward}`TauCeti.Huber.weightedEval_add` and its
+  corollaries are that composed with a way of producing summability.
+* {forward}`TauCeti.Huber.weightedEval_mem`: a series with coefficients in a closed subsemiring
+  takes values in it at points of it, because the subsemiring contains every term of the evaluation.
+  A ring of definition is open, hence closed, so this applies to it.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.50.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Proposition 5.50.
 -/
 
 public section
@@ -59,19 +65,19 @@ section Values
 
 variable {k : ℕ} {A B : Type*} [CommSemiring A] [CommSemiring B] [TopologicalSpace B]
 
-/-- **Wedhorn's evaluation** of a series at a tuple `b` along `φ`: the sum of the terms
-`φ(coeff ν f) · bν`.
+/-- *Wedhorn's evaluation* of a series at a tuple {lean}`b` along {lean}`φ`: the sum of the terms
+$`\varphi(\operatorname{coeff}(\nu, f)) \cdot b^{\nu}`.
 
-Unconditionally a `tsum`, so it is junk when the family is not summable. The results that take a
-genuine infinite sum — `TauCeti.Huber.weightedEval_add` and its corollaries — therefore obtain
-summability from `TauCeti.Huber.summable_weightedEvalTerm` and pass it to
-`TauCeti.Huber.weightedEval_add_of_summable`. The values on `0`, on a constant and on a variable
-need none of that: their term families are supported on at most one index, so the sum is read off
-that index directly. -/
+Unconditionally a {name}`tsum`, so it is junk when the family is not summable. The results that take
+a genuine infinite sum — {forward}`TauCeti.Huber.weightedEval_add` and its corollaries — therefore
+obtain summability from {name}`TauCeti.Huber.summable_weightedEvalTerm` and pass it to
+{forward}`TauCeti.Huber.weightedEval_add_of_summable`. The values on $`0`, on a constant and on a
+variable need none of that: their term families are supported on at most one index, so the sum is
+read off that index directly. -/
 noncomputable def weightedEval (φ : A →+* B) (b : Fin k → B) (f : MvPowerSeries (Fin k) A) : B :=
   ∑' ν, weightedEvalTerm φ b f ν
 
-/-- Unfolding lemma for `TauCeti.Huber.weightedEval`. -/
+/-- Unfolding lemma for {name}`TauCeti.Huber.weightedEval`. -/
 theorem weightedEval_def (φ : A →+* B) (b : Fin k → B) (f : MvPowerSeries (Fin k) A) :
     weightedEval φ b f = ∑' ν, weightedEvalTerm φ b f ν := (rfl)
 
@@ -81,9 +87,9 @@ theorem weightedEval_zero (φ : A →+* B) (b : Fin k → B) :
     weightedEval φ b (0 : MvPowerSeries (Fin k) A) = 0 := by
   simp [weightedEval_def, weightedEvalTerm_def]
 
-/-- **The evaluation of a monomial is its term.** Every other coefficient of `monomial ν a`
-vanishes, so the sum collapses to the index `ν`. The values on a constant and on a variable are
-the two special cases below. -/
+/-- *The evaluation of a monomial is its term.* Every other coefficient of
+$`\operatorname{monomial}(\nu, a)` vanishes, so the sum collapses to the index {lean}`ν`. The values
+on a constant and on a variable are the two special cases below. -/
 @[simp]
 theorem weightedEval_monomial (φ : A →+* B) (b : Fin k → B) (ν : Fin k →₀ ℕ) (a : A) :
     weightedEval φ b (MvPowerSeries.monomial ν a) = φ a * ∏ i, b i ^ ν i := by
@@ -93,14 +99,15 @@ theorem weightedEval_monomial (φ : A →+* B) (b : Fin k → B) (ν : Fin k →
   · intro μ hμ
     simp [weightedEvalTerm_def, MvPowerSeries.coeff_monomial, hμ]
 
-/-- **The evaluation sends a constant series to its image**, the monomial at `ν = 0`. -/
+/-- *The evaluation sends a constant series to its image*, the monomial at $`\nu = 0`. -/
 @[simp]
 theorem weightedEval_C (φ : A →+* B) (b : Fin k → B) (a : A) :
     weightedEval φ b (MvPowerSeries.C a) = φ a := by
   rw [← MvPowerSeries.monomial_zero_eq_C_apply, weightedEval_monomial]
   simp
 
-/-- **The evaluation sends a variable to its value**, the monomial at `ν = single i 1`. -/
+/-- *The evaluation sends a variable to its value*, the monomial at
+$`\nu = \operatorname{single}(i, 1)`. -/
 @[simp]
 theorem weightedEval_X (φ : A →+* B) (b : Fin k → B) (i : Fin k) :
     weightedEval φ b (MvPowerSeries.X i) = b i := by
@@ -115,9 +122,9 @@ section Additive
 variable {k : ℕ} {A B : Type*} [CommSemiring A] [CommSemiring B] [TopologicalSpace B]
   [ContinuousAdd B] [T2Space B] {φ : A →+* B} {b : Fin k → B}
 
-/-- **The evaluation is additive in the series**, at the level where that is actually true: two
-summable term families. Nothing topological about `A`, no completeness, no weights and no
-restrictedness enter — those hypotheses exist only to *produce* summability, and every additivity
+/-- *The evaluation is additive in the series*, at the level where that is actually true: two
+summable term families. Nothing topological about {lean}`A`, no completeness, no weights and no
+restrictedness enter — those hypotheses exist only to _produce_ summability, and every additivity
 result below is this one composed with a way of producing it.
 
 Both summability hypotheses are needed: a sum of two families is the sum of their sums only when
@@ -140,10 +147,10 @@ variable {k : ℕ} {A B : Type*} [CommRing A] [TopologicalSpace A] [Nonarchimede
   [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanAddGroup B] [CompleteSpace B]
   {φ : A →+* B} {T : Fin k → Set A} {b : Fin k → B}
 
-/-- **The terms sum to the evaluation.** This is for consumers: it names the sum, so that a caller
-holding the summability hypotheses does not have to manipulate a `tsum`. Nothing in this file uses
-it — additivity goes through `TauCeti.Huber.weightedEval_add_of_summable`, which asks only for
-`Summable`. -/
+/-- *The terms sum to the evaluation.* This is for consumers: it names the sum, so that a caller
+holding the summability hypotheses does not have to manipulate a {name}`tsum`. Nothing in this file
+uses it — additivity goes through {name}`TauCeti.Huber.weightedEval_add_of_summable`, which asks
+only for {name}`Summable`. -/
 theorem hasSum_weightedEval (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ T b)
     {f : MvPowerSeries (Fin k) A} (hf : IsWeightedRestricted T f) :
     HasSum (weightedEvalTerm φ b f) (weightedEval φ b f) := by
@@ -151,14 +158,14 @@ theorem hasSum_weightedEval (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ T
   -- the wrapper being transparent.
   simpa only [weightedEval_def] using (summable_weightedEvalTerm hφ hb hf).hasSum
 
-/-- `TauCeti.Huber.hasSum_weightedEval` under Wedhorn's coordinatewise hypothesis. -/
+/-- {name}`TauCeti.Huber.hasSum_weightedEval` under Wedhorn's coordinatewise hypothesis. -/
 theorem hasSum_weightedEval_of_isWeightedVarPowerBounded (hφ : ContinuousAt φ 0)
     (hb : IsWeightedVarPowerBounded φ T b) {f : MvPowerSeries (Fin k) A}
     (hf : IsWeightedRestricted T f) :
     HasSum (weightedEvalTerm φ b f) (weightedEval φ b f) :=
   hasSum_weightedEval hφ (isWeightBounded_of_isWeightedVarPowerBounded hb) hf
 
-/-- `TauCeti.Huber.hasSum_weightedEval` at the one-weight family, where the hypothesis is that
+/-- {name}`TauCeti.Huber.hasSum_weightedEval` at the one-weight family, where the hypothesis is that
 each variable is power-bounded. -/
 theorem hasSum_weightedEval_of_forall_isPowerBounded (hφ : ContinuousAt φ 0)
     (hb : ∀ i, IsPowerBounded (b i)) {f : MvPowerSeries (Fin k) A}
@@ -168,9 +175,9 @@ theorem hasSum_weightedEval_of_forall_isPowerBounded (hφ : ContinuousAt φ 0)
 
 variable [T2Space B]
 
-/-- **The evaluation is additive on `T`-restricted series.** This is
-`TauCeti.Huber.weightedEval_add_of_summable` with summability supplied by
-`TauCeti.Huber.summable_weightedEvalTerm`. -/
+/-- *The evaluation is additive on {lean}`T`-restricted series.* This is
+{name}`TauCeti.Huber.weightedEval_add_of_summable` with summability supplied by
+{name}`TauCeti.Huber.summable_weightedEvalTerm`. -/
 theorem weightedEval_add (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ T b)
     {f g : MvPowerSeries (Fin k) A} (hf : IsWeightedRestricted T f)
     (hg : IsWeightedRestricted T g) :
@@ -178,14 +185,14 @@ theorem weightedEval_add (hφ : ContinuousAt φ 0) (hb : IsWeightBounded φ T b)
   weightedEval_add_of_summable (summable_weightedEvalTerm hφ hb hf)
     (summable_weightedEvalTerm hφ hb hg)
 
-/-- `TauCeti.Huber.weightedEval_add` under Wedhorn's coordinatewise hypothesis. -/
+/-- {name}`TauCeti.Huber.weightedEval_add` under Wedhorn's coordinatewise hypothesis. -/
 theorem weightedEval_add_of_isWeightedVarPowerBounded (hφ : ContinuousAt φ 0)
     (hb : IsWeightedVarPowerBounded φ T b) {f g : MvPowerSeries (Fin k) A}
     (hf : IsWeightedRestricted T f) (hg : IsWeightedRestricted T g) :
     weightedEval φ b (f + g) = weightedEval φ b f + weightedEval φ b g :=
   weightedEval_add hφ (isWeightBounded_of_isWeightedVarPowerBounded hb) hf hg
 
-/-- `TauCeti.Huber.weightedEval_add` at the one-weight family. -/
+/-- {name}`TauCeti.Huber.weightedEval_add` at the one-weight family. -/
 theorem weightedEval_add_of_forall_isPowerBounded (hφ : ContinuousAt φ 0)
     (hb : ∀ i, IsPowerBounded (b i)) {f g : MvPowerSeries (Fin k) A}
     (hf : IsWeightedRestricted (fun _ : Fin k ↦ ({1} : Set A)) f)
@@ -200,9 +207,10 @@ section Closed
 variable {k : ℕ} {A B S : Type*} [CommSemiring A] [CommSemiring B] [TopologicalSpace B]
   [SetLike S B] [SubsemiringClass S B]
 
-/-- **Evaluation stays in a closed subsemiring.** If the coefficients of `f`, mapped along `φ`,
-and the entries of `b` lie in a closed subsemiring `s`, then so does `weightedEval φ b f`. When the
-term family is not summable the evaluation is the junk value `0`, which also lies in `s`. -/
+/-- *Evaluation stays in a closed subsemiring.* If the coefficients of {lean}`f`, mapped along
+{lean}`φ`, and the entries of {lean}`b` lie in a closed subsemiring {lean}`s`, then so does
+{lean}`weightedEval φ b f`. When the term family is not summable the evaluation is the junk value
+$`0`, which also lies in {lean}`s`. -/
 theorem weightedEval_mem {s : S} (hs : IsClosed (s : Set B)) {φ : A →+* B} {b : Fin k → B}
     {f : MvPowerSeries (Fin k) A} (hf : ∀ ν, φ (MvPowerSeries.coeff ν f) ∈ s)
     (hb : ∀ i, b i ∈ s) : weightedEval φ b f ∈ s := by

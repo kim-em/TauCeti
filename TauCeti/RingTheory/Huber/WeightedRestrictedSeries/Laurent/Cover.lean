@@ -9,62 +9,69 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Laurent.Basic
 
 import Mathlib.RingTheory.Ideal.Prod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-piece Laurent cover
 
-Let `A` be a complete separated nonarchimedean ring and let `f : A`.  Following Wedhorn (8.2.1),
+Let $`A` be a complete separated nonarchimedean ring and let $`f : A`.  Following Wedhorn (8.2.1),
 we use the presentations
 
-```text
+```
 A⟨X⟩/(f-X),   A⟨Y⟩/(1-fY),   A⟨X,Y⟩/(1-XY, f-X)
 ```
 
 for the two Laurent pieces and their overlap.  These are the algebraic quotients by the relation
-ideals; they are the coordinate rings of the pieces when `A` is a strongly noetherian Tate ring
+ideals; they are the coordinate rings of the pieces when $`A` is a strongly noetherian Tate ring
 (Wedhorn, Examples 6.38 and 6.39), where the relation ideals are closed.
 
 This file descends the exact Laurent row from
-`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Laurent.Basic` to these presentations.  The
-difference of the two restriction maps is surjective, and its kernel consists exactly of pairs of
-equal constants.  This is exactness in the middle and at the right end of the algebraic sequence
+{module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Laurent.Basic` to these presentations.
+The difference of the two restriction maps is surjective, and its kernel consists exactly of pairs
+of equal constants. This is exactness in the middle and at the right end of the algebraic sequence
 for the two-piece Laurent cover in Wedhorn's Lemma 8.33; injectivity of the first map (Wedhorn,
 Corollary 8.32) is not proved in this file.
 
-The proof uses the decomposition of every restricted Laurent series as a series in `X` plus `Y`
-times a series in `Y`.  Multiplying that decomposition by `f-X` expresses an arbitrary element of
+The proof uses the decomposition of every restricted Laurent series as a series in $`X` plus $`Y`
+times a series in $`Y`.  Multiplying that decomposition by $`f-X` expresses an arbitrary element of
 the overlap relation ideal as the image of the two piece relation ideals.
 
 ## Main definitions
 
-* `TauCeti.Huber.laurentCoverLeIdeal`, `TauCeti.Huber.laurentCoverGeIdeal` and
-  `TauCeti.Huber.laurentCoverOverlapIdeal`: the relation ideals `(f-X)` and `(1-fY)` of the two
-  pieces, and `(f-X)` in the overlap ring `A⟨X, X⁻¹⟩`.
-* `TauCeti.Huber.laurentCoverLe`, `TauCeti.Huber.laurentCoverGe` and
-  `TauCeti.Huber.laurentCoverOverlap`: the three quotient rings, the presentations above.
-* `TauCeti.Huber.laurentCoverLeToOverlap` and `TauCeti.Huber.laurentCoverGeToOverlap`: the
-  restrictions of the two pieces to the overlap.
-* `TauCeti.Huber.laurentCoverDiff`: the Čech differential, the difference of the two
+* {forward}`TauCeti.Huber.laurentCoverLeIdeal`, {forward}`TauCeti.Huber.laurentCoverGeIdeal` and
+  {forward}`TauCeti.Huber.laurentCoverOverlapIdeal`: the relation ideals $`(f-X)` and $`(1-fY)` of
+  the two pieces, and $`(f-X)` in the overlap ring $`A\langle X, X^{-1}\rangle`.
+* {forward}`TauCeti.Huber.laurentCoverLe`, {forward}`TauCeti.Huber.laurentCoverGe` and
+  {forward}`TauCeti.Huber.laurentCoverOverlap`: the three quotient rings, the presentations above.
+* {forward}`TauCeti.Huber.laurentCoverLeToOverlap` and
+  {forward}`TauCeti.Huber.laurentCoverGeToOverlap`: the restrictions of the two pieces to the
+  overlap.
+* {forward}`TauCeti.Huber.laurentCoverDiff`: the Čech differential, the difference of the two
   restrictions.
 
 ## Main results
 
-* `TauCeti.Huber.laurentCoverDiff_surjective`: the difference of the two restriction maps is
-  surjective.
-* `TauCeti.Huber.exact_algebraMap_laurentCoverDiff`: exactness in the middle, a pair has equal
-  restrictions to the overlap exactly when it is a pair of equal constants.
+* {forward}`TauCeti.Huber.laurentCoverDiff_surjective`: the difference of the two restriction maps
+  is surjective.
+* {forward}`TauCeti.Huber.exact_algebraMap_laurentCoverDiff`: exactness in the middle, a pair has
+  equal restrictions to the overlap exactly when it is a pair of equal constants.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 8.33, pp. 83-84.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 8.33, pp. 83-84.
 
 ## Provenance
 
-AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `37bbdaeb9`,
-`projects/AdicSpaces/Adic spaces/LaurentCoverExact.lean`, treats the same cover.  Its complete
-exactness theorem is for the discrete case; its general section stops before constructing the
-difference map.  The quotient descent below instead uses Tau Ceti's exact Laurent row and its
-restricted-series decomposition.
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[37bbdaeb9][AINTLIB-37bbdae], the file LaurentCoverExact.lean in projects/AdicSpaces/Adic spaces,
+treats the same cover. Its complete exactness theorem is for the discrete case; its general section
+stops before constructing the difference map. The quotient descent below instead uses Tau Ceti's
+exact Laurent row and its restricted-series decomposition.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -85,49 +92,49 @@ section Topological
 
 variable [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- The relation ideal `(f-X)` defining the Laurent piece `{|f| ≤ 1}`. -/
+/-- The relation ideal $`(f-X)` defining the Laurent piece $`\{|f| \le 1\}`. -/
 noncomputable def laurentCoverLeIdeal (f : A) : Ideal R₁ :=
   Ideal.span {weightedC _ isWeightFamily_one_weight f - weightedX _ isWeightFamily_one_weight 0}
 
-/-- The defining presentation of `laurentCoverLeIdeal`. -/
+/-- The defining presentation of {name}`laurentCoverLeIdeal`. -/
 theorem laurentCoverLeIdeal_def (f : A) :
     laurentCoverLeIdeal A f =
       Ideal.span
         {weightedC _ isWeightFamily_one_weight f -
           weightedX _ isWeightFamily_one_weight 0} := by rfl
 
-/-- Membership in the principal relation ideal defining the piece `{|f| ≤ 1}`. -/
+/-- Membership in the principal relation ideal defining the piece $`\{|f| \le 1\}`. -/
 theorem mem_laurentCoverLeIdeal_iff (f : A) {a : R₁} :
     a ∈ laurentCoverLeIdeal A f ↔
       ∃ b, b * (weightedC _ isWeightFamily_one_weight f -
         weightedX _ isWeightFamily_one_weight 0) = a := by
   rw [laurentCoverLeIdeal_def, Ideal.mem_span_singleton']
 
-/-- The relation ideal `(1-fY)` defining the Laurent piece `{|f| ≥ 1}`. -/
+/-- The relation ideal $`(1-fY)` defining the Laurent piece $`\{|f| \ge 1\}`. -/
 noncomputable def laurentCoverGeIdeal (f : A) : Ideal R₁ :=
   Ideal.span {1 - weightedC _ isWeightFamily_one_weight f * weightedX _ isWeightFamily_one_weight 0}
 
-/-- The defining presentation of `laurentCoverGeIdeal`. -/
+/-- The defining presentation of {name}`laurentCoverGeIdeal`. -/
 theorem laurentCoverGeIdeal_def (f : A) :
     laurentCoverGeIdeal A f =
       Ideal.span
         {1 - weightedC _ isWeightFamily_one_weight f *
           weightedX _ isWeightFamily_one_weight 0} := by rfl
 
-/-- Membership in the principal relation ideal defining the piece `{|f| ≥ 1}`. -/
+/-- Membership in the principal relation ideal defining the piece $`\{|f| \ge 1\}`. -/
 theorem mem_laurentCoverGeIdeal_iff (f : A) {a : R₁} :
     a ∈ laurentCoverGeIdeal A f ↔
       ∃ b, b * (1 - weightedC _ isWeightFamily_one_weight f *
         weightedX _ isWeightFamily_one_weight 0) = a := by
   rw [laurentCoverGeIdeal_def, Ideal.mem_span_singleton']
 
-/-- The relation ideal `(f-X)` in `A⟨X, X⁻¹⟩`; quotienting by it defines the overlap of the
-two Laurent pieces. -/
+/-- The relation ideal $`(f-X)` in $`A\langle X, X^{-1}\rangle`; quotienting by it defines the
+overlap of the two Laurent pieces. -/
 noncomputable def laurentCoverOverlapIdeal (f : A) : Ideal R± :=
   Ideal.span {algebraMap A R± f -
     Ideal.Quotient.mk (laurentIdeal A) (weightedX _ isWeightFamily_one_weight 0)}
 
-/-- The defining presentation of `laurentCoverOverlapIdeal`. -/
+/-- The defining presentation of {name}`laurentCoverOverlapIdeal`. -/
 theorem laurentCoverOverlapIdeal_def (f : A) :
     laurentCoverOverlapIdeal A f =
       Ideal.span {algebraMap A R± f -
@@ -141,21 +148,24 @@ theorem mem_laurentCoverOverlapIdeal_iff (f : A) {a : R±} :
           (weightedX _ isWeightFamily_one_weight 0)) = a := by
   rw [laurentCoverOverlapIdeal_def, Ideal.mem_span_singleton']
 
-/-- The algebraic quotient presentation `A⟨X⟩/(f-X)` of the Laurent piece `{|f| ≤ 1}`. It is the
-coordinate ring of the piece when `A` is a complete separated strongly noetherian Tate ring. -/
+/-- The algebraic quotient presentation $`A\langle X\rangle/(f-X)` of the Laurent piece
+$`\{|f| \le 1\}`. It is the coordinate ring of the piece when {lean}`A` is a complete separated
+strongly noetherian Tate ring. -/
 noncomputable abbrev laurentCoverLe (f : A) := R₁ ⧸ laurentCoverLeIdeal A f
 
-/-- The algebraic quotient presentation `A⟨Y⟩/(1-fY)` of the Laurent piece `{|f| ≥ 1}`. It is the
-coordinate ring of the piece when `A` is a complete separated strongly noetherian Tate ring. -/
+/-- The algebraic quotient presentation $`A\langle Y\rangle/(1-fY)` of the Laurent piece
+$`\{|f| \ge 1\}`. It is the coordinate ring of the piece when {lean}`A` is a complete separated
+strongly noetherian Tate ring.
+-/
 noncomputable abbrev laurentCoverGe (f : A) := R₁ ⧸ laurentCoverGeIdeal A f
 
-/-- The algebraic quotient presentation `A⟨X,Y⟩/(1-XY, f-X)` of the overlap `{|f| = 1}` of the two
-Laurent pieces. It is the coordinate ring of the overlap when `A` is a complete separated
-strongly noetherian Tate ring. -/
+/-- The algebraic quotient presentation $`A\langle X,Y\rangle/(1-XY, f-X)` of the overlap
+$`\{|f| = 1\}` of the two Laurent pieces. It is the coordinate ring of the overlap when {lean}`A` is
+a complete separated strongly noetherian Tate ring. -/
 noncomputable abbrev laurentCoverOverlap (f : A) :=
   R± ⧸ laurentCoverOverlapIdeal A f
 
-/-- In the overlap ring the class of `X` is the image of `f`. -/
+/-- In the overlap ring the class of $`X` is the image of {lean}`f`. -/
 @[simp]
 theorem mk_weightedC_eq_mk_weightedX_in_laurentCoverOverlap (f : A) :
     Ideal.Quotient.mk (laurentCoverOverlapIdeal A f)
@@ -206,19 +216,20 @@ private theorem laurentCoverGeIdeal_le_ker (f : A) :
     mk_weightedC_eq_mk_weightedX_in_laurentCoverOverlap, ← map_mul,
     mk_weightedX_zero_mul_mk_weightedX_one A, map_one, sub_self]
 
-/-- The restriction from the piece `{|f| ≤ 1}` to the overlap. -/
+/-- The restriction from the piece $`\{|f| \le 1\}` to the overlap. -/
 noncomputable def laurentCoverLeToOverlap (f : A) :
     laurentCoverLe A f →ₐ[A] laurentCoverOverlap A f :=
   Ideal.Quotient.liftₐ (laurentCoverLeIdeal A f) (laurentCoverLeMap A f)
     (laurentCoverLeIdeal_le_ker A f)
 
-/-- The restriction from the piece `{|f| ≥ 1}` to the overlap. -/
+/-- The restriction from the piece $`\{|f| \ge 1\}` to the overlap. -/
 noncomputable def laurentCoverGeToOverlap (f : A) :
     laurentCoverGe A f →ₐ[A] laurentCoverOverlap A f :=
   Ideal.Quotient.liftₐ (laurentCoverGeIdeal A f) (laurentCoverGeMap A f)
     (laurentCoverGeIdeal_le_ker A f)
 
-/-- The restriction from `{|f| ≤ 1}` sends a representative to the same series in the overlap. -/
+/-- The restriction from $`\{|f| \le 1\}` sends a representative to the same series in the overlap.
+-/
 @[simp]
 theorem laurentCoverLeToOverlap_mk (f : A) (a : R₁) :
     laurentCoverLeToOverlap A f (Ideal.Quotient.mk (laurentCoverLeIdeal A f) a) =
@@ -237,7 +248,8 @@ theorem laurentCoverLeToOverlap_mk (f : A) (a : R₁) :
     simp only [laurentCoverLeMap, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
       weightedRenameAlgHom_apply]
 
-/-- The restriction from `{|f| ≥ 1}` sends a representative to the same series in the overlap. -/
+/-- The restriction from $`\{|f| \ge 1\}` sends a representative to the same series in the overlap.
+-/
 @[simp]
 theorem laurentCoverGeToOverlap_mk (f : A) (a : R₁) :
     laurentCoverGeToOverlap A f (Ideal.Quotient.mk (laurentCoverGeIdeal A f) a) =
@@ -270,8 +282,8 @@ theorem laurentCoverDiff_apply (f : A) (x : laurentCoverLe A f) (y : laurentCove
       laurentCoverLeToOverlap A f x - laurentCoverGeToOverlap A f y := by
   rfl
 
-/-- On quotient representatives, the Čech differential is represented by `laurentDiff A (a, b)`
-in the overlap quotient. -/
+/-- On quotient representatives, the Čech differential is represented by
+{lean}`laurentDiff A (a, b)` in the overlap quotient. -/
 theorem laurentCoverDiff_mk (f : A) (a b : R₁) :
     laurentCoverDiff A f
         (Ideal.Quotient.mk (laurentCoverLeIdeal A f) a,
@@ -287,8 +299,8 @@ section Complete
 variable [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanRing A] [CompleteSpace A]
   [T0Space A]
 
-/-- The difference of the two restriction maps from the quotient presentations `laurentCoverLe`
-and `laurentCoverGe` to `laurentCoverOverlap` is surjective. -/
+/-- The difference of the two restriction maps from the quotient presentations
+{name}`laurentCoverLe` and {name}`laurentCoverGe` to {name}`laurentCoverOverlap` is surjective. -/
 theorem laurentCoverDiff_surjective (f : A) : Function.Surjective (laurentCoverDiff A f) := by
   intro z
   obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -330,8 +342,9 @@ private theorem laurentDiff_pieceRelations (f : A) (u : R₂) :
       (weightedRename (Fin.succEmb 1) isWeightFamily_one_weight
         isWeightFamily_one_weight (fun _ ↦ subset_rfl) d)
 
-/-- If the images of `a` and `b` agree in the overlap, they differ from a common constant `z` by
-multiples of the generators `f - X₀` and `1 - f X₀` of the two Laurent ideals. -/
+/-- If the images of {lean}`a` and {lean}`b` agree in the overlap, they differ from a common
+constant $`z` by multiples of the generators $`f - X_0` and $`1 - f X_0` of the two Laurent ideals.
+-/
 private theorem exists_weightedC_eq_sub_of_laurentCoverDiff_mk_eq_zero (f : A) (a b : R₁)
     (h : laurentCoverDiff A f
       (Ideal.Quotient.mk (laurentCoverLeIdeal A f) a,
@@ -365,8 +378,8 @@ private theorem exists_weightedC_eq_sub_of_laurentCoverDiff_mk_eq_zero (f : A) (
   · simpa only [Prod.algebraMap_apply, algebraMap_weightedRestrictedSubring] using
       congrArg Prod.snd hz
 
-/-- The forward direction of `exact_algebraMap_laurentCoverDiff`: a pair of quotient classes with
-equal restrictions to the overlap is the image of a constant. -/
+/-- The forward direction of {forward}`exact_algebraMap_laurentCoverDiff`: a pair of quotient
+classes with equal restrictions to the overlap is the image of a constant. -/
 private theorem exists_algebraMap_eq_of_laurentCoverDiff_mk_eq_zero (f : A) (a b : R₁)
     (h : laurentCoverDiff A f
       (Ideal.Quotient.mk (laurentCoverLeIdeal A f) a,
@@ -386,12 +399,14 @@ private theorem exists_algebraMap_eq_of_laurentCoverDiff_mk_eq_zero (f : A) (a b
     rw [laurentCoverGeIdeal]
     exact Ideal.mul_mem_right d _ (Ideal.mem_span_singleton_self _)
 
-/-- **Wedhorn's Lemma 8.33, exactness in the middle, for the algebraic presentations.** For the
-quotients `laurentCoverLe` and `laurentCoverGe`, a pair of elements has equal restrictions to
-`laurentCoverOverlap` exactly when it is a pair of equal constants. The corresponding
-statement for the completed rational localisations is
-`TauCeti.ValuationSpectrum.laurentCover_exact`, and the one for the presentation-limit presheaf is
-`TauCeti.ValuationSpectrum.exists_presentationLimitMap_eq_of_laurentCoverOpen`. -/
+/-- *Wedhorn's Lemma 8.33, exactness in the middle, for the algebraic presentations.* For the
+quotients {name}`laurentCoverLe` and {name}`laurentCoverGe`, a pair of elements has equal
+restrictions to {name}`laurentCoverOverlap` exactly when it is a pair of equal constants. The
+corresponding statement for the completed rational localisations is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Localization.LaurentCover.Basic")}`TauCeti.ValuationSpectrum.laurentCover_exact`,
+and the one for the presentation-limit presheaf is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.LaurentCover.Basic")}`TauCeti.ValuationSpectrum.exists_presentationLimitMap_eq_of_laurentCoverOpen`.
+-/
 theorem exact_algebraMap_laurentCoverDiff (f : A) :
     Function.Exact
       (algebraMap A (laurentCoverLe A f × laurentCoverGe A f))

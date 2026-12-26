@@ -11,50 +11,59 @@ public import TauCeti.Algebra.CharP.ZModCast
 public import TauCeti.RingTheory.Idempotents.Combination
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idempotent decomposition of a Frobenius-fixed element
 
-Let `R` be a commutative ring of prime characteristic `p` and let `x : R` satisfy `x ^ p = x`.
-Over a connected base such an `x` is one of the `p` scalars `i ∈ 𝔽_p`, but in general `x` is a
-locally constant `𝔽_p`-valued function on `Spec R`: there are unique orthogonal idempotents
-`(e_i)_{i ∈ 𝔽_p}` summing to one with `x = ∑ i e_i`, and `e_i` cuts out the clopen locus where
-`x = i`. They are given by the explicit formula
+Let $`R` be a commutative ring of prime characteristic $`p` and let $`x : R` satisfy $`x^p = x`.
+Over a connected base such an $`x` is one of the $`p` scalars $`i \in \mathbb{F}_p`, but in general
+$`x` is a locally constant $`\mathbb{F}_p`-valued function on $`\operatorname{Spec} R`: there are
+unique orthogonal idempotents $`(e_i)_{i \in \mathbb{F}_p}` summing to one with
+$`x = \sum_i i\, e_i`, and $`e_i` cuts out the clopen locus where $`x = i`. They are given by the
+explicit formula
 
-`e_i = 1 - (x - i) ^ (p - 1)`,
+$`e_i = 1 - (x - i)^{p - 1}`,
 
-and conversely `∑ i e_i` is fixed by the `p`-power map for every complete family of orthogonal
-idempotents indexed by `𝔽_p`. So the Frobenius-fixed subring of `R` is in bijection with such
-families. Perfectness of `R` plays no role.
+and conversely $`\sum_i i\, e_i` is fixed by the $`p`-power map for every complete family of
+orthogonal idempotents indexed by $`\mathbb{F}_p`. So the Frobenius-fixed subring of $`R` is in
+bijection with such families. Perfectness of $`R` plays no role.
 
-This is the description of the fixed scalars `R^{φ = 1}` of a Frobenius module over a possibly
-disconnected base: a fixed scalar is a locally constant function rather than an element of the
-diagonal copy of `𝔽_p`. On `𝔽_p × 𝔽_p`, for instance, `x = (0, 1)` has the two nonzero idempotents
-`(1, 0)` and `(0, 1)`, and it is not a scalar.
+This is the description of the fixed scalars $`R^{\varphi = 1}` of a Frobenius module over a
+possibly disconnected base: a fixed scalar is a locally constant function rather than an element of
+the diagonal copy of $`\mathbb{F}_p`. On $`\mathbb{F}_p \times \mathbb{F}_p`, for instance,
+$`x = (0, 1)` has the two nonzero idempotents $`(1, 0)` and $`(0, 1)`, and it is not a scalar.
 
 ## Main definitions
 
-* `TauCeti.frobeniusFixedIdempotent p x i`: the element `1 - (x - i) ^ (p - 1)`.
-* `TauCeti.frobeniusFixedIdempotentEquiv`: the bijection between the elements of `R` fixed by the
-  `p`-power map and the complete families of orthogonal idempotents indexed by `ZMod p`.
+* {forward}`TauCeti.frobeniusFixedIdempotent` applied to $`p`, $`x` and $`i`: the element
+  $`1 - (x - i)^{p - 1}`.
+* {forward}`TauCeti.frobeniusFixedIdempotentEquiv`: the bijection between the elements of $`R` fixed
+  by the $`p`-power map and the complete families of orthogonal idempotents indexed by
+  {forward_lean}`ZMod p`.
 
 ## Main results
 
-* `TauCeti.completeOrthogonalIdempotents_frobeniusFixedIdempotent`: for `x ^ p = x`, the
-  `frobeniusFixedIdempotent p x i` form a complete family of orthogonal idempotents, and
-  `TauCeti.sum_zmodCast_mul_frobeniusFixedIdempotent` says that `x = ∑ i, i * e_i`.
-* `TauCeti.frobeniusFixedIdempotent_sum_zmodCast_mul`: uniqueness, every complete family of
-  orthogonal idempotents `f` is the family attached to `∑ i, i * f i`.
-* `TauCeti.sum_zmodCast_mul_pow_char`: conversely, `∑ i, i * f i` is fixed by the `p`-power map.
-* `TauCeti.map_frobeniusFixedIdempotent`: ring homomorphisms, such as restriction to a clopen
-  piece of `Spec R`, carry the decomposition of `x` to that of its image.
-* `TauCeti.pow_char_eq_self_iff_mem_range_zmodCast` and
-  `TauCeti.natCard_frobeniusFixedSubring_one`: when `R` has no idempotents besides `0` and `1`,
-  the solutions of `x ^ p = x` are exactly the `p` elements of the image of `ZMod p`.
+* {forward}`TauCeti.completeOrthogonalIdempotents_frobeniusFixedIdempotent`: for $`x^p = x`, the
+  {forward}`TauCeti.frobeniusFixedIdempotent` applied to $`p`, $`x` and $`i` form a complete family
+  of orthogonal idempotents, and {forward}`TauCeti.sum_zmodCast_mul_frobeniusFixedIdempotent` says
+  that $`x = \sum_i i \cdot e_i`.
+* {forward}`TauCeti.frobeniusFixedIdempotent_sum_zmodCast_mul`: uniqueness, every complete family of
+  orthogonal idempotents $`f` is the family attached to $`\sum_i i \cdot f(i)`.
+* {forward}`TauCeti.sum_zmodCast_mul_pow_char`: conversely, $`\sum_i i \cdot f(i)` is fixed by the
+  $`p`-power map.
+* {forward}`TauCeti.map_frobeniusFixedIdempotent`: ring homomorphisms, such as restriction to a
+  clopen piece of $`\operatorname{Spec} R`, carry the decomposition of $`x` to that of its image.
+* {forward}`TauCeti.pow_char_eq_self_iff_mem_range_zmodCast` and
+  {forward}`TauCeti.natCard_frobeniusFixedSubring_one`: when $`R` has no idempotents besides $`0`
+  and $`1`, the solutions of $`x^p = x` are exactly the $`p` elements of the image of
+  {forward_lean}`ZMod p`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Lemmas 3.1.3 and 3.1.4.
 -/
 
@@ -66,10 +75,10 @@ section Def
 
 variable {R : Type*} [CommRing R] (p : ℕ) (x : R) (i : ZMod p)
 
-/-- The element `1 - (x - i) ^ (p - 1)` attached to `x` and a residue `i ∈ 𝔽_p`. When
-`x ^ p = x` in characteristic `p`, these are the unique complete orthogonal idempotents with
-`x = ∑ i, i * e_i`, and `e_i` is the indicator of the locus where `x = i`
-(`TauCeti.completeOrthogonalIdempotents_frobeniusFixedIdempotent`). -/
+/-- The element $`1 - (x - i)^{p - 1}` attached to {lean}`x` and a residue $`i \in \mathbb{F}_p`.
+When $`x^p = x` in characteristic {lean}`p`, these are the unique complete orthogonal idempotents
+with $`x = \sum_i i \cdot e_i`, and $`e_i` is the indicator of the locus where $`x = i`
+({forward}`TauCeti.completeOrthogonalIdempotents_frobeniusFixedIdempotent`). -/
 def frobeniusFixedIdempotent : R :=
   1 - (x - (i.cast : R)) ^ (p - 1)
 
@@ -77,8 +86,9 @@ theorem frobeniusFixedIdempotent_def :
     frobeniusFixedIdempotent p x i = 1 - (x - (i.cast : R)) ^ (p - 1) :=
   (rfl)
 
-/-- A ring homomorphism carries the idempotents attached to `x` to those attached to its image.
-Restriction to a clopen piece of `Spec R` is the case of the projection `R → R ⧸ (1 - e)`. -/
+/-- A ring homomorphism carries the idempotents attached to {lean}`x` to those attached to its
+image. Restriction to a clopen piece of $`\operatorname{Spec} R` is the case of the projection
+$`R \to R / (1 - e)`. -/
 @[simp]
 theorem map_frobeniusFixedIdempotent {S F : Type*} [CommRing S] [FunLike F R S]
     [RingHomClass F R S] (f : F) :
@@ -91,7 +101,8 @@ variable {R : Type*} [CommRing R] (p : ℕ) [hp : Fact p.Prime] [CharP R p]
 
 variable {p} {x : R}
 
-/-- For `x ^ p = x`, the element `x` acts on `frobeniusFixedIdempotent p x i` as the scalar `i`. -/
+/-- For $`x^p = x`, the element {lean}`x` acts on {lean}`frobeniusFixedIdempotent p x i` as the
+scalar {lean}`i`. -/
 theorem mul_frobeniusFixedIdempotent (hx : x ^ p = x) (i : ZMod p) :
     x * frobeniusFixedIdempotent p x i = (i.cast : R) * frobeniusFixedIdempotent p x i := by
   -- The one real step: `(x - i) * (x - i) ^ (p - 1) = (x - i) ^ p = x - i`.
@@ -100,7 +111,7 @@ theorem mul_frobeniusFixedIdempotent (hx : x ^ p = x) (i : ZMod p) :
   rw [frobeniusFixedIdempotent_def]
   linear_combination -h
 
-/-- For `x ^ p = x`, each `frobeniusFixedIdempotent p x i` is idempotent. -/
+/-- For $`x^p = x`, each {lean}`frobeniusFixedIdempotent p x i` is idempotent. -/
 theorem isIdempotentElem_frobeniusFixedIdempotent (hx : x ^ p = x) (i : ZMod p) :
     IsIdempotentElem (frobeniusFixedIdempotent p x i) := by
   -- With `y = x - i` and `y ^ p = y`: `y ^ (2p - 2) = y ^ p * y ^ (p - 2) = y ^ (p - 1)`.
@@ -109,8 +120,8 @@ theorem isIdempotentElem_frobeniusFixedIdempotent (hx : x ^ p = x) (i : ZMod p) 
   rw [IsIdempotentElem, ← pow_add, show p - 1 + (p - 1) = p + (p - 2) by omega, pow_add,
     sub_zmodCast_pow_char hx, ← pow_succ', show p - 2 + 1 = p - 1 by omega]
 
-/-- For `x ^ p = x`, the `frobeniusFixedIdempotent p x i` form a complete family of orthogonal
-idempotents indexed by `ZMod p`. -/
+/-- For $`x^p = x`, the {forward}`TauCeti.frobeniusFixedIdempotent` applied to $`p`, $`x` and $`i`
+form a complete family of orthogonal idempotents indexed by {lean}`ZMod p`. -/
 theorem completeOrthogonalIdempotents_frobeniusFixedIdempotent (hx : x ^ p = x) :
     CompleteOrthogonalIdempotents (frobeniusFixedIdempotent p x) := by
   refine .of_prod_one_sub ⟨isIdempotentElem_frobeniusFixedIdempotent hx, fun i j hij ↦ ?_⟩ ?_
@@ -125,14 +136,15 @@ theorem completeOrthogonalIdempotents_frobeniusFixedIdempotent (hx : x ^ p = x) 
     rw [Finset.prod_pow, prod_sub_zmodCast, hx, sub_self,
       zero_pow (Nat.sub_ne_zero_of_lt hp.out.one_lt)]
 
-/-- For `x ^ p = x`, the element `x` is the combination `∑ i, i * e_i` of its idempotents. -/
+/-- For $`x^p = x`, the element {lean}`x` is the combination $`\sum_i i \cdot e_i` of its
+idempotents. -/
 theorem sum_zmodCast_mul_frobeniusFixedIdempotent (hx : x ^ p = x) :
     ∑ i : ZMod p, (i.cast : R) * frobeniusFixedIdempotent p x i = x := by
   simp_rw [← mul_frobeniusFixedIdempotent hx, ← Finset.mul_sum,
     (completeOrthogonalIdempotents_frobeniusFixedIdempotent hx).complete, mul_one]
 
-/-- Uniqueness of the decomposition: a complete family of orthogonal idempotents `f` indexed by
-`ZMod p` is the family of idempotents attached to `∑ i, i * f i`. -/
+/-- Uniqueness of the decomposition: a complete family of orthogonal idempotents {lean}`f` indexed
+by {lean}`ZMod p` is the family of idempotents attached to $`\sum_i i \cdot f(i)`. -/
 theorem frobeniusFixedIdempotent_sum_zmodCast_mul {f : ZMod p → R}
     (hf : CompleteOrthogonalIdempotents f) :
     frobeniusFixedIdempotent p (∑ i : ZMod p, (i.cast : R) * f i) = f := by
@@ -143,16 +155,16 @@ theorem frobeniusFixedIdempotent_sum_zmodCast_mul {f : ZMod p → R}
     (fun j _ hji ↦ by simp [ZMod.pow_card_sub_one_eq_one (sub_ne_zero.mpr hji)]) (by simp)]
   simp [zero_pow (Nat.sub_ne_zero_of_lt hp.out.one_lt)]
 
-/-- Every combination `∑ i, i * f i` of a complete family of orthogonal idempotents indexed by
-`ZMod p` is fixed by the `p`-power map. -/
+/-- Every combination $`\sum_i i \cdot f(i)` of a complete family of orthogonal idempotents indexed
+by {lean}`ZMod p` is fixed by the {lean}`p`-power map. -/
 theorem sum_zmodCast_mul_pow_char {f : ZMod p → R} (hf : CompleteOrthogonalIdempotents f) :
     (∑ i : ZMod p, (i.cast : R) * f i) ^ p = ∑ i : ZMod p, (i.cast : R) * f i := by
   simp_rw [hf.sum_mul_pow, zmodCast_pow_char]
 
 variable (R p) in
-/-- The elements of `R` fixed by the `p`-power map correspond to the complete families of
-orthogonal idempotents indexed by `ZMod p`: a fixed element `x` goes to its idempotents
-`frobeniusFixedIdempotent p x`, and a family `f` goes to `∑ i, i * f i`. -/
+/-- The elements of {lean}`R` fixed by the {lean}`p`-power map correspond to the complete families
+of orthogonal idempotents indexed by {lean}`ZMod p`: a fixed element $`x` goes to its idempotents
+{name}`frobeniusFixedIdempotent` of $`x`, and a family $`f` goes to $`\sum_i i \cdot f(i)`. -/
 def frobeniusFixedIdempotentEquiv :
     frobeniusFixedSubring R p 1 ≃ {f : ZMod p → R // CompleteOrthogonalIdempotents f} where
   toFun x := ⟨frobeniusFixedIdempotent p (x : R),
@@ -175,8 +187,9 @@ theorem coe_frobeniusFixedIdempotentEquiv_symm_apply
     ((frobeniusFixedIdempotentEquiv R p).symm f : R) = ∑ i : ZMod p, (i.cast : R) * f.val i :=
   (rfl)
 
-/-- If `R` has no idempotents other than `0` and `1`, for instance if `Spec R` is connected, the
-solutions of `x ^ p = x` are exactly the images of the residues `i ∈ ZMod p`. -/
+/-- If {lean}`R` has no idempotents other than $`0` and $`1`, for instance if
+$`\operatorname{Spec} R` is connected, the solutions of $`x^p = x` are exactly the images of the
+residues $`i` in {lean}`ZMod p`. -/
 theorem pow_char_eq_self_iff_mem_range_zmodCast
     (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1) :
     x ^ p = x ↔ x ∈ Set.range (ZMod.cast : ZMod p → R) := by
@@ -193,8 +206,8 @@ theorem pow_char_eq_self_iff_mem_range_zmodCast
   · rintro ⟨i, rfl⟩
     exact zmodCast_pow_char i
 
-/-- If `R` has no idempotents other than `0` and `1`, exactly `p` elements of `R` are fixed by the
-`p`-power map. -/
+/-- If {lean}`R` has no idempotents other than $`0` and $`1`, exactly {lean}`p` elements of
+{lean}`R` are fixed by the {lean}`p`-power map. -/
 theorem natCard_frobeniusFixedSubring_one (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1) :
     Nat.card (frobeniusFixedSubring R p 1) = p := by
   have hset : (frobeniusFixedSubring R p 1 : Set R) = Set.range (ZMod.cast : ZMod p → R) := by

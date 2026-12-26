@@ -11,54 +11,60 @@ public import TauCeti.RingTheory.Huber.WeightedEval.Completion
 public import Mathlib.Topology.Homeomorph.Defs
 
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed base change of weighted restricted power series
 
-Let `λ : A → B` be an adic homomorphism of Huber rings and `T` a weight family on `A`. Write
-`A⟨X⟩_T` for the completion of the weighted restricted power series over `A`, and `B⟨X⟩_{T_B}`
-for those over `B` with the image weights `T_B i = λ(T i)`, which are again a weight family
-(`TauCeti.Huber.IsAdicHom.isWeightFamily_image`). This file proves that the natural map
+Let $`\lambda : A \to B` be an adic homomorphism of Huber rings and $`T` a weight family on $`A`.
+Write $`A\langle X\rangle_T` for the completion of the weighted restricted power series over $`A`,
+and $`B\langle X\rangle_{T_B}` for those over $`B` with the image weights $`T_B(i) = \lambda(T(i))`,
+which are again a weight family ({name}`TauCeti.Huber.IsAdicHom.isWeightFamily_image`). This file
+proves that the natural map
 
-```text
+```
 A⟨X⟩_T ⊗̂_A B → B⟨X⟩_{T_B},    f ⊗ b ↦ λ(f) · b,
 ```
 
-induced by the coefficientwise map `λ : A⟨X⟩_T → B⟨X⟩_{T_B}` and the structure map of `B`, is an
-isomorphism of topological rings. Its inverse sends the constant series `b` to `1 ⊗ b` and the
-variable `Xᵢ` to `Xᵢ ⊗ 1`.
+induced by the coefficientwise map $`\lambda : A\langle X\rangle_T \to B\langle X\rangle_{T_B}` and
+the structure map of $`B`, is an isomorphism of topological rings. Its inverse sends the constant
+series $`b` to $`1 \otimes b` and the variable $`X_i` to $`X_i \otimes 1`.
 
-Both maps come from universal properties: the forward map from that of the completed tensor
-product (`TauCeti.Huber.CompletedTensor.lift`), the inverse from Wedhorn's Proposition 5.50 for
-`B⟨X⟩_{T_B}` (`TauCeti.Huber.weightedEvalHomCompletion`). For the latter the weighted monomials
-`λ(t) Xᵛ ⊗ 1` must be bounded; they are the images of the bounded weighted monomials of
-`A⟨X⟩_T` under the left coprojection, which is adic. The two composites are the identity
-because continuous maps out of either side are determined on generators.
+Both maps come from universal properties: the forward map from that of the completed tensor product
+({name}`TauCeti.Huber.CompletedTensor.lift`), the inverse from Wedhorn's Proposition 5.50 for
+$`B\langle X\rangle_{T_B}` ({name}`TauCeti.Huber.weightedEvalHomCompletion`). For the latter the
+weighted monomials $`\lambda(t) X^{v} \otimes 1` must be bounded; they are the images of the bounded
+weighted monomials of $`A\langle X\rangle_T` under the left coprojection, which is adic. The two
+composites are the identity because continuous maps out of either side are determined on generators.
 
 Only the topological rings are compared here; rings of integral elements are not.
 
 ## Main definitions
 
-* `TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv`: the ring isomorphism
-  `A⟨X⟩_T ⊗̂_A B ≃+* B⟨X⟩_{T_B}`.
+* {forward}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv`: the ring isomorphism
+  $`A\langle X\rangle_T \widehat{\otimes}_A B \simeq_{+*} B\langle X\rangle_{T_B}`.
 
 ## Main results
 
-* `TauCeti.Huber.CompletedTensor.isHomeomorph_weightedRestrictedEquiv` and `…_symm`: it is a
+* {forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_weightedRestrictedEquiv` and
+  {forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_weightedRestrictedEquiv_symm`: it is a
   homeomorphism.
-* `TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_inl` and `…_inr`: it is the
-  coefficientwise map on the left factor and the structure map on the right factor.
-* `TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_symm_weightedC` and `…_symm_weightedX`:
-  the inverse sends constants to the right factor and each variable to the variable of the left
-  factor.
+* {forward}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_inl` and
+  {forward}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_inr`: it is the coefficientwise
+  map on the left factor and the structure map on the right factor.
+* {forward}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_symm_weightedC` and
+  {forward}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv_symm_weightedX`: the inverse
+  sends constants to the right factor and each variable to the variable of the left factor.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, Lemma 3.5(i) and the proof of Proposition 3.7.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, §1.2, proof of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, §1.2, proof of
   Proposition 1.2.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.50.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition 5.50.
 -/
 
 public section
@@ -73,14 +79,14 @@ variable {k : ℕ} {A : Type*} (B : Type*) [CommRing A] [TopologicalSpace A] [Is
   [IsHuberRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   [Algebra A B] [hAB : IsAdicHom (algebraMap A B)] {T : Fin k → Set A} (hT : IsWeightFamily T)
 
-/-- The coefficientwise map `A⟨X⟩_T → B⟨X⟩_{T_B}` on completions. -/
+/-- The coefficientwise map $`A\langle X\rangle_T \to B\langle X\rangle_{T_B}` on completions. -/
 private noncomputable abbrev coeffMap :
     Completion (weightedRestrictedSubring T hT) →+*
       Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
         (hAB.isWeightFamily_image hT)) :=
   weightedMapCompletion hAB.continuous hT _ fun _ ↦ subset_rfl
 
-/-- The coefficientwise map is compatible with the two coefficient maps out of `A`. -/
+/-- The coefficientwise map is compatible with the two coefficient maps out of {lean}`A`. -/
 private theorem coeffMap_comp_algebraMap :
     (coeffMap B hT).comp (algebraMap A (Completion (weightedRestrictedSubring T hT))) =
       (algebraMap B (Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
@@ -88,7 +94,7 @@ private theorem coeffMap_comp_algebraMap :
   ext a
   simp
 
-/-- The forward map `A⟨X⟩_T ⊗̂_A B → B⟨X⟩_{T_B}`. -/
+/-- The forward map $`A\langle X\rangle_T \widehat{\otimes}_A B \to B\langle X\rangle_{T_B}`. -/
 private noncomputable def toWeighted :
     CompletedTensor A (Completion (weightedRestrictedSubring T hT)) B →+*
       Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
@@ -98,8 +104,9 @@ private noncomputable def toWeighted :
     (continuous_algebraMap_completion_weightedRestrictedSubring k B _)
 
 omit [IsHuberRing B] in
-/-- The weighted monomials `λ(t) Xᵛ ⊗ 1` are bounded in `A⟨X⟩_T ⊗̂_A B`: they are the images of
-the weighted monomials of `A⟨X⟩_T` under the adic left coprojection. -/
+/-- The weighted monomials $`\lambda(t) X^{v} \otimes 1` are bounded in
+$`A\langle X\rangle_T \widehat{\otimes}_A B`: they are the images of the weighted monomials of
+$`A\langle X\rangle_T` under the adic left coprojection. -/
 private theorem isWeightBounded_inr :
     IsWeightBounded (inr A (Completion (weightedRestrictedSubring T hT)) B)
       (fun i ↦ algebraMap A B '' T i)
@@ -114,7 +121,8 @@ private theorem isWeightBounded_inr :
   refine ⟨_, ⟨_, ⟨ν, rfl⟩, t, ht, rfl⟩, ?_⟩
   simp only [map_mul, map_prod, map_pow, inr_algebraMap, ← inl_algebraMap]
 
-/-- The inverse map `B⟨X⟩_{T_B} → A⟨X⟩_T ⊗̂_A B`, from the universal property of `B⟨X⟩_{T_B}`. -/
+/-- The inverse map $`B\langle X\rangle_{T_B} \to A\langle X\rangle_T \widehat{\otimes}_A B`, from
+the universal property of $`B\langle X\rangle_{T_B}`. -/
 private noncomputable def ofWeighted :
     Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
         (hAB.isWeightFamily_image hT)) →+*
@@ -175,12 +183,13 @@ private theorem toWeighted_comp_ofWeighted :
   · simp only [RingHom.comp_apply, RingHom.id_apply, ofWeighted_weightedX, toWeighted_inl,
       weightedMapCompletion_coe, weightedMap_weightedX]
 
-/-- **Completed base change of weighted restricted power series.** For an adic homomorphism
-`λ : A → B` of Huber rings and a weight family `T` on `A`, the completed tensor product
-`A⟨X⟩_T ⊗̂_A B` is isomorphic to `B⟨X⟩_{λ(T)}`, the completed weighted restricted power series
-over `B` with the image weights. The isomorphism is `λ` coefficientwise on the left factor and
-the structure map on the right factor, and it is a homeomorphism
-(`TauCeti.Huber.CompletedTensor.isHomeomorph_weightedRestrictedEquiv`). -/
+/-- *Completed base change of weighted restricted power series.* For an adic homomorphism
+$`\lambda : A \to B` of Huber rings and a weight family {lean}`T` on {lean}`A`, the completed tensor
+product $`A\langle X\rangle_T \widehat{\otimes}_A B` is isomorphic to
+$`B\langle X\rangle_{\lambda(T)}`, the completed weighted restricted power series over {lean}`B`
+with the image weights. The isomorphism is $`\lambda` coefficientwise on the left factor and the
+structure map on the right factor, and it is a homeomorphism
+({forward}`TauCeti.Huber.CompletedTensor.isHomeomorph_weightedRestrictedEquiv`). -/
 noncomputable def weightedRestrictedEquiv :
     CompletedTensor A (Completion (weightedRestrictedSubring T hT)) B ≃+*
       Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
@@ -188,21 +197,23 @@ noncomputable def weightedRestrictedEquiv :
   RingEquiv.ofRingHom (toWeighted B hT) (ofWeighted B hT) (toWeighted_comp_ofWeighted B hT)
     (ofWeighted_comp_toWeighted B hT)
 
-/-- On the left factor the isomorphism is the coefficientwise map `A⟨X⟩_T → B⟨X⟩_{λ(T)}`. -/
+/-- On the left factor the isomorphism is the coefficientwise map
+$`A\langle X\rangle_T \to B\langle X\rangle_{\lambda(T)}`. -/
 @[simp] theorem weightedRestrictedEquiv_inl (f : Completion (weightedRestrictedSubring T hT)) :
     weightedRestrictedEquiv B hT (inl _ _ _ f) =
       weightedMapCompletion hAB.continuous hT (hAB.isWeightFamily_image hT)
         (fun _ ↦ subset_rfl) f :=
   toWeighted_inl B hT f
 
-/-- On the right factor the isomorphism is the structure map `B → B⟨X⟩_{λ(T)}`. -/
+/-- On the right factor the isomorphism is the structure map
+$`B \to B\langle X\rangle_{\lambda(T)}`. -/
 @[simp] theorem weightedRestrictedEquiv_inr (b : B) :
     weightedRestrictedEquiv B hT (inr _ _ _ b) =
       algebraMap B (Completion (weightedRestrictedSubring (fun i ↦ algebraMap A B '' T i)
         (hAB.isWeightFamily_image hT))) b :=
   toWeighted_inr B hT b
 
-/-- The inverse sends the constant series `b` to `1 ⊗ b`. -/
+/-- The inverse sends the constant series {lean}`b` to $`1 \otimes b`. -/
 @[simp] theorem weightedRestrictedEquiv_symm_weightedC (b : B) :
     (weightedRestrictedEquiv B hT).symm
         (weightedC _ (hAB.isWeightFamily_image hT) b :
@@ -211,7 +222,8 @@ noncomputable def weightedRestrictedEquiv :
       inr A (Completion (weightedRestrictedSubring T hT)) B b :=
   ofWeighted_weightedC B hT b
 
-/-- The inverse sends the variable `Xᵢ` of `B⟨X⟩_{λ(T)}` to `Xᵢ ⊗ 1`. -/
+/-- The inverse sends the variable $`X_i` of $`B\langle X\rangle_{\lambda(T)}` to $`X_i \otimes 1`.
+-/
 @[simp] theorem weightedRestrictedEquiv_symm_weightedX (i : Fin k) :
     (weightedRestrictedEquiv B hT).symm
         (weightedX _ (hAB.isWeightFamily_image hT) i :
@@ -231,12 +243,15 @@ noncomputable def weightedRestrictedEquiv :
     Continuous (weightedRestrictedEquiv B hT).symm :=
   continuous_ofWeighted B hT
 
-/-- **The completed base change of `A⟨X⟩_T` is `B⟨X⟩_{λ(T)}` as a topological ring.** -/
+/-- *The completed base change of $`A\langle X\rangle_T` is $`B\langle X\rangle_{\lambda(T)}` as a
+topological ring.* -/
 theorem isHomeomorph_weightedRestrictedEquiv : IsHomeomorph (weightedRestrictedEquiv B hT) :=
   (weightedRestrictedEquiv B hT).toEquiv.isHomeomorph_iff.mpr
     ⟨continuous_weightedRestrictedEquiv B hT, continuous_weightedRestrictedEquiv_symm B hT⟩
 
-/-- The inverse isomorphism `B⟨X⟩_{λ(T)} → A⟨X⟩_T ⊗̂_A B` is a homeomorphism. -/
+/-- The inverse isomorphism
+$`B\langle X\rangle_{\lambda(T)} \to A\langle X\rangle_T \widehat{\otimes}_A B` is a homeomorphism.
+-/
 theorem isHomeomorph_weightedRestrictedEquiv_symm :
     IsHomeomorph (weightedRestrictedEquiv B hT).symm :=
   (weightedRestrictedEquiv B hT).symm.toEquiv.isHomeomorph_iff.mpr

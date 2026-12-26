@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Huber.WeightedEval.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The evaluation of `A⟨X⟩_T` is continuous
+# The evaluation of $`A\langle X\rangle_T` is continuous
 
-`WeightedEval/Hom.lean` packages Wedhorn's evaluation as a ring homomorphism `A⟨X⟩_T →+* B`. This
-file proves it continuous for the topology of `A⟨X⟩_T`, which is the last property Proposition
-5.50 asks of the extension apart from its uniqueness.
+{module}`TauCeti.RingTheory.Huber.WeightedEval.Hom` packages Wedhorn's evaluation as a ring
+homomorphism $`A\langle X\rangle_T \to B`. This file proves it continuous for the topology of
+$`A\langle X\rangle_T`, which is the last property Proposition 5.50 asks of the extension apart from
+its uniqueness.
 
 The argument is the one that made the terms summable, run at a fixed series rather than along the
-cofinite filter, and it shares its estimate: a basic neighbourhood `U⟨X⟩` of zero bounds *every*
-coefficient of `f` by `Tν · U`, so `TauCeti.Huber.weightedEvalTerm_mem_of_mem_weightMul` — applied
-at every `ν` rather than at cofinitely many — puts *every* term of the evaluation in a prescribed
-open subgroup `G` of `B`. The partial sums then lie in `G` because it is a subgroup, and the sum
-lies in `G` because an open subgroup is closed.
+cofinite filter, and it shares its estimate: a basic neighbourhood $`U\langle X\rangle` of zero
+bounds _every_ coefficient of $`f` by $`T^\nu \cdot U`, so
+{name}`TauCeti.Huber.weightedEvalTerm_mem_of_mem_weightMul` — applied at every $`\nu` rather than at
+cofinitely many — puts _every_ term of the evaluation in a prescribed open subgroup $`G` of $`B`.
+The partial sums then lie in $`G` because it is a subgroup, and the sum lies in $`G` because an open
+subgroup is closed.
 
 ## Main results
 
-* `TauCeti.Huber.continuous_weightedEvalHom`: the evaluation homomorphism is continuous.
+* {forward}`TauCeti.Huber.continuous_weightedEvalHom`: the evaluation homomorphism is continuous.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition 5.50.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Proposition 5.50.
 -/
 
 public section
@@ -40,13 +45,15 @@ variable {k : ℕ} {A B : Type*} [CommRing A] [TopologicalSpace A] [Nonarchimede
   [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanRing B] [CompleteSpace B]
   [T3Space B] {φ : A →+* B} {T : Fin k → Set A} {b : Fin k → B}
 
-/-- **The evaluation homomorphism `A⟨X⟩_T →+* B` is continuous**, under the hypotheses that make
-it exist: `φ` continuous at zero and the weighted monomials `φ(Tν) · bν` bounded.
+/-- *The evaluation ring homomorphism $`A\langle X\rangle_T \to B` is continuous*, under the
+hypotheses that make it exist: {lean}`φ` continuous at zero and the weighted monomials
+$`\varphi(T^\nu) \cdot b^\nu` bounded.
 
-With `weightedEvalHom_weightedC` and `weightedEvalHom_weightedX`, this gives every property
-Proposition 5.50 asks of the extension except the uniqueness, which is
-`TauCeti.Huber.weightedRestrictedSubring_ringHom_ext_of_continuous`;
-`WeightedEval/UniversalProperty.lean` assembles the two into 5.50. -/
+With {name}`weightedEvalHom_weightedC` and {name}`weightedEvalHom_weightedX`, this gives every
+property Proposition 5.50 asks of the extension except the uniqueness, which is
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Polynomial")}`TauCeti.Huber.weightedRestrictedSubring_ringHom_ext_of_continuous`;
+{module -checked}`TauCeti.RingTheory.Huber.WeightedEval.UniversalProperty` assembles the two into
+5.50. -/
 theorem continuous_weightedEvalHom (hT : IsWeightFamily T) (hφ : ContinuousAt φ 0)
     (hb : IsWeightBounded φ T b) : Continuous (weightedEvalHom hT hφ hb) := by
   have _ : IsTopologicalRing (weightedRestrictedSubring T hT) :=

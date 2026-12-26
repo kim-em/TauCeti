@@ -9,69 +9,80 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.Pair
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Comp
 import TauCeti.RingTheory.Huber.ModuleTopology.NaturallyComplete
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite morphisms of Huber pairs
 
-A morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs is *finite* (Huber 1996, (1.4.2)) if it is
-topologically of finite type as a morphism of Huber pairs, that is, it factors through a quotient
+A morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs is _finite_ (Huber 1996, (1.4.2)) if it
+is topologically of finite type as a morphism of Huber pairs, that is, it factors through a quotient
 mapping out of a completed weighted restricted power-series pair
-(`Pair.Hom.IsTopologicallyFiniteType`), and the ring maps `A → B` and `A⁺ → B⁺` are integral.
-Huber states this for complete pairs; completeness is not imposed here, and a consumer that needs
-it assumes it alongside, as the results below on quotient mappings do for the source. Integrality
-of `A⁺ → B⁺` is stated as integrality of every element of `B⁺` over the image of `A⁺`, which
-implies it (`Pair.Hom.IsFinite.isIntegral_restrict`) and pins down the plus ring:
-`B⁺` is the integral closure of the image of `A⁺` (`Pair.Hom.IsFinite.plus_eq`). This is the
-affinoid notion from which finite morphisms of adic spaces are built. The plus-ring condition is
-not implied by the others: the identity of `K` is a finite ring map, but `(K, K⁺) → (K, K°)` is not
-finite when `K⁺ ⊊ K°` (`Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`).
+({name (full := TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType)}`Pair.Hom.IsTopologicallyFiniteType`),
+and the ring maps $`A \to B` and $`A^+ \to B^+` are integral. Huber states this for complete pairs;
+completeness is not imposed here, and a consumer that needs it assumes it alongside, as the results
+below on quotient mappings do for the source. Integrality of $`A^+ \to B^+` is stated as integrality
+of every element of $`B^+` over the image of $`A^+`, which implies it
+({forward (full := TauCeti.Huber.Pair.Hom.IsFinite.isIntegral_restrict)}`Pair.Hom.IsFinite.isIntegral_restrict`)
+and pins down the plus ring: $`B^+` is the integral closure of the image of $`A^+`
+({forward (full := TauCeti.Huber.Pair.Hom.IsFinite.plus_eq)}`Pair.Hom.IsFinite.plus_eq`). This is
+the affinoid notion from which finite morphisms of adic spaces are built. The plus-ring condition is
+not implied by the others: the identity of $`K` is a finite ring map, but
+$`(K, K^+) \to (K, K^\circ)` is not finite when $`K^+ \subsetneq K^\circ`
+({forward (full := TauCeti.Huber.Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id)}`Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`).
 
 Every quotient mapping out of a complete Hausdorff pair is finite, in particular the identity and
 the canonical maps to quotient pairs, and finite morphisms compose over a Tate base.
 
 Over a Tate ring, for a target that is complete and Hausdorff, the topological finite type clause
-follows once the ring map is module-finite and `B⁺` is integral over the image of `A⁺`
-(`Pair.Hom.isFinite_of_finite_of_isIntegral_plus`). Generators `b₁, …, bₙ` of `B` as an `A`-module
-can be taken in `B⁺`, because `B⁺` is open and scaling by a power of a pseudouniformiser is
-invertible (`exists_span_range_eq_top_of_mem_nhds_zero`). Evaluation at them gives a continuous
-surjection `A⟨X₁, …, Xₙ⟩ → B`, which the open mapping theorem makes open as soon as `B` is complete
-and Hausdorff (`isOpenQuotientMap_weightedEvalHomCompletion`). It carries the plus ring of `A⟨X⟩`
-into `B⁺`, which is integral over the image of `A⁺`
-(`Pair.Hom.isTopologicallyFiniteType_of_span_eq_top`). Consequently a finite étale morphism of
-Huber pairs over a complete Hausdorff Tate ring is finite (`Pair.Hom.IsFiniteEtale.isFinite`): its
-target is a finite projective module, hence complete and Hausdorff for its natural topology.
+follows once the ring map is module-finite and $`B^+` is integral over the image of $`A^+`
+({forward (full := TauCeti.Huber.Pair.Hom.isFinite_of_finite_of_isIntegral_plus)}`Pair.Hom.isFinite_of_finite_of_isIntegral_plus`).
+Generators $`b_1, \ldots, b_n` of $`B` as an $`A`-module can be taken in $`B^+`, because $`B^+` is
+open and scaling by a power of a pseudouniformiser is invertible
+({name (full := TauCeti.Huber.exists_span_range_eq_top_of_mem_nhds_zero)}`exists_span_range_eq_top_of_mem_nhds_zero`).
+Evaluation at them gives a continuous surjection $`A\langle X_1, \ldots, X_n\rangle \to B`, which
+the open mapping theorem makes open as soon as $`B` is complete and Hausdorff
+({name (scope := "TauCeti.RingTheory.Huber.WeightedEval.OpenMapping")}`TauCeti.Huber.isOpenQuotientMap_weightedEvalHomCompletion`).
+It carries the plus ring of $`A\langle X\rangle` into $`B^+`, which is integral over the image of
+$`A^+`
+({name (full := TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_of_span_eq_top)}`Pair.Hom.isTopologicallyFiniteType_of_span_eq_top`).
+Consequently a finite étale morphism of Huber pairs over a complete Hausdorff Tate ring is finite
+({forward (full := TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite)}`Pair.Hom.IsFiniteEtale.isFinite`):
+its target is a finite projective module, hence complete and Hausdorff for its natural topology.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.Hom.IsFinite`: finite morphisms of Huber pairs.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite`: finite morphisms of Huber pairs.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.Hom.IsFinite.plus_eq`: the plus ring of the target is the integral closure
-  of the image of the plus ring of the source.
-* `TauCeti.Huber.Pair.Hom.IsFinite.isIntegral_restrict`: the plus-ring map `A⁺ → B⁺` of a finite
-  morphism is integral.
-* `TauCeti.Huber.Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`: a finite morphism whose ring map
-  is the identity does not enlarge the plus ring.
-* `TauCeti.Huber.Pair.Hom.IsFinite.mem_plus_of_injective`: a finite morphism with injective ring
-  map reflects membership in the plus ring.
-* `TauCeti.Huber.Pair.Hom.IsQuotientMapping.isFinite`, `TauCeti.Huber.Pair.Hom.isFinite_id` and
-  `TauCeti.Huber.Pair.Hom.isFinite_quotientHom`: quotient mappings out of a complete Hausdorff pair,
-  in particular the identity and quotient maps, are finite.
-* `TauCeti.Huber.Pair.Hom.IsFinite.comp`: finite morphisms compose over a Tate base.
-* `TauCeti.Huber.Pair.Hom.isFinite_of_finite_of_isIntegral_plus`: over a Tate ring, a
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite.plus_eq`: the plus ring of the target is the integral
+  closure of the image of the plus ring of the source.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite.isIntegral_restrict`: the plus-ring map $`A^+ \to B^+`
+  of a finite morphism is integral.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`: a finite morphism whose
+  ring map is the identity does not enlarge the plus ring.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite.mem_plus_of_injective`: a finite morphism with injective
+  ring map reflects membership in the plus ring.
+* {forward}`TauCeti.Huber.Pair.Hom.IsQuotientMapping.isFinite`,
+  {forward}`TauCeti.Huber.Pair.Hom.isFinite_id` and
+  {forward}`TauCeti.Huber.Pair.Hom.isFinite_quotientHom`: quotient mappings out of a complete
+  Hausdorff pair, in particular the identity and quotient maps, are finite.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFinite.comp`: finite morphisms compose over a Tate base.
+* {forward}`TauCeti.Huber.Pair.Hom.isFinite_of_finite_of_isIntegral_plus`: over a Tate ring, a
   module-finite morphism into a complete Hausdorff pair whose target plus ring is integral over the
   image of the source plus ring is finite.
-* `TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`: over a complete Hausdorff Tate ring, a finite
-  étale morphism of Huber pairs is finite.
+* {forward}`TauCeti.Huber.Pair.Hom.IsFiniteEtale.isFinite`: over a complete Hausdorff Tate ring, a
+  finite étale morphism of Huber pairs is finite.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.4, (1.4.2), and Example 1.6.6(ii).
-* B. Zavyalov, *Quotients of admissible formal schemes and adic spaces by finite groups*,
+* B. Zavyalov, _Quotients of admissible formal schemes and adic spaces by finite groups_,
   Appendix B.2, Definition B.2.6 and Lemmas B.2.8–B.2.9.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Definition 8.42.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Definition 8.42.
 -/
 
 public section
@@ -86,33 +97,33 @@ variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [
 
 namespace Hom
 
-/-- A morphism `φ : (A, A⁺) → (B, B⁺)` of Huber pairs is *finite* (Huber 1996, (1.4.2)) if it is
-topologically of finite type as a morphism of Huber pairs and the ring maps `A → B` and
-`A⁺ → B⁺` are integral, the latter in the form that every element of `B⁺` is integral over the
-image of `A⁺`. -/
+/-- A morphism $`\varphi : (A, A^+) \to (B, B^+)` of Huber pairs is _finite_ (Huber 1996, (1.4.2))
+if it is topologically of finite type as a morphism of Huber pairs and the ring maps $`A \to B` and
+$`A^+ \to B^+` are integral, the latter in the form that every element of $`B^+` is integral over
+the image of $`A^+`. -/
 structure IsFinite (φ : Hom S U) : Prop where
-  /-- `φ` is topologically of finite type as a morphism of Huber pairs. -/
+  /-- {lean}`φ` is topologically of finite type as a morphism of Huber pairs. -/
   isTopologicallyFiniteType : φ.IsTopologicallyFiniteType
-  /-- The ring map `A → B` is integral. -/
+  /-- The ring map $`A \to B` is integral. -/
   isIntegral : φ.toRingHom.IsIntegral
-  /-- Every element of `B⁺` is integral over the image of `A⁺`. -/
+  /-- Every element of $`B^+` is integral over the image of $`A^+`. -/
   isIntegral_plus : ∀ b ∈ U.plus, IsIntegral (S.plus.map φ.toRingHom) b
 
-/-- **Membership in the target plus ring of a finite morphism is integrality over the image of
-the source plus ring.** -/
+/-- *Membership in the target plus ring of a finite morphism is integrality over the image of
+the source plus ring.* -/
 theorem IsFinite.mem_plus_iff {φ : Hom S U} (hφ : φ.IsFinite) {b : B} :
     b ∈ U.plus ↔ IsIntegral (S.plus.map φ.toRingHom) b :=
   ⟨hφ.isIntegral_plus b, φ.mem_plus_of_isIntegral⟩
 
-/-- **The plus ring of the target of a finite morphism is the integral closure of the image of
-the plus ring of the source.** -/
+/-- *The plus ring of the target of a finite morphism is the integral closure of the image of
+the plus ring of the source.* -/
 theorem IsFinite.plus_eq {φ : Hom S U} (hφ : φ.IsFinite) :
     U.plus = (integralClosure (S.plus.map φ.toRingHom) B).toSubring := by
   ext b
   rw [hφ.mem_plus_iff, Subalgebra.mem_toSubring, mem_integralClosure_iff]
 
-/-- **The plus-ring map `A⁺ → B⁺` of a finite morphism is integral**: a monic polynomial over the
-image of `A⁺` lifts to a monic polynomial over `A⁺`. -/
+/-- *The plus-ring map $`A^+ \to B^+` of a finite morphism is integral*: a monic polynomial over the
+image of $`A^+` lifts to a monic polynomial over $`A^+`. -/
 theorem IsFinite.isIntegral_restrict {φ : Hom S U} (hφ : φ.IsFinite) :
     (φ.toRingHom.restrict S.plus U.plus φ.map_mem_plus).IsIntegral := by
   rintro ⟨b, hb⟩
@@ -132,8 +143,9 @@ theorem IsFinite.isIntegral_restrict {φ : Hom S U} (hφ : φ.IsFinite) :
   rw [← Subring.coe_subtype, Polynomial.hom_eval₂]
   simpa using hp
 
-/-- **A finite morphism with injective ring map reflects the plus ring**: if `φ a ∈ B⁺` then
-`a ∈ A⁺`, since `a` is then integral over `A⁺` and `A⁺` is integrally closed in `A`. -/
+/-- *A finite morphism with injective ring map reflects the plus ring*: if $`\varphi a \in B^+` then
+$`a \in A^+`, since {lean}`a` is then integral over $`A^+` and $`A^+` is integrally closed in
+{lean}`A`. -/
 theorem IsFinite.mem_plus_of_injective {φ : Hom S U} (hφ : φ.IsFinite)
     (hinj : Function.Injective φ.toRingHom) {a : A} (ha : φ.toRingHom a ∈ U.plus) :
     a ∈ S.plus := by
@@ -146,8 +158,9 @@ theorem IsFinite.mem_plus_of_injective {φ : Hom S U} (hφ : φ.IsFinite)
   simpa only [Polynomial.hom_eval₂, map_zero, Subring.subtype_apply] using
     congrArg U.plus.subtype hq
 
-/-- **A finite morphism whose ring map is the identity does not enlarge the plus ring.** Thus
-`(K, K⁺) → (K, K°)` is not finite when `K⁺ ⊊ K°`, although its ring map is. -/
+/-- *A finite morphism whose ring map is the identity does not enlarge the plus ring.* Thus
+$`(K, K^+) \to (K, K^\circ)` is not finite when $`K^+ \subsetneq K^\circ`, although its ring map is.
+-/
 theorem IsFinite.plus_eq_of_toRingHom_eq_id {S' : Pair A} {φ : Hom S S'} (hφ : φ.IsFinite)
     (h : φ.toRingHom = RingHom.id A) : S'.plus = S.plus :=
   le_antisymm
@@ -169,7 +182,7 @@ variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Is
   {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [CompleteSpace A] [T0Space A] [IsHuberRing A] {S : Pair A} {U : Pair B}
 
-/-- **A quotient mapping out of a complete Hausdorff Huber pair is finite**: it is topologically
+/-- *A quotient mapping out of a complete Hausdorff Huber pair is finite*: it is topologically
 of finite type, presented with no variables, and surjective. -/
 theorem Hom.IsQuotientMapping.isFinite {f : Hom S U} (hf : f.IsQuotientMapping) : f.IsFinite where
   isTopologicallyFiniteType := hf.isTopologicallyFiniteType
@@ -181,12 +194,12 @@ end QuotientMapping
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [CompleteSpace A] [T0Space A] [IsHuberRing A] (S : Pair A)
 
-/-- **The identity of a complete Hausdorff Huber pair is finite.** -/
+/-- *The identity of a complete Hausdorff Huber pair is finite.* -/
 @[simp]
 theorem Hom.isFinite_id : (Hom.id S).IsFinite :=
   (Hom.isQuotientMapping_id S).isFinite
 
-/-- **The canonical morphism from a complete Hausdorff Huber pair to a quotient pair is finite**,
+/-- *The canonical morphism from a complete Hausdorff Huber pair to a quotient pair is finite*,
 for every ideal. -/
 @[simp]
 theorem Hom.isFinite_quotientHom (J : Ideal A) : (S.quotientHom J).IsFinite :=
@@ -203,7 +216,7 @@ variable {B C : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [
   {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
   {S : Pair A} {U : Pair B}
 
-/-- **Finite morphisms compose over a Tate base.** -/
+/-- *Finite morphisms compose over a Tate base.* -/
 theorem Hom.IsFinite.comp {f : Hom S U} {g : Hom U V} (hg : g.IsFinite)
     (hf : f.IsFinite) : (g.comp f).IsFinite where
   isTopologicallyFiniteType := hg.isTopologicallyFiniteType.comp hf.isTopologicallyFiniteType
@@ -220,8 +233,8 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   {B : Type*} [CommRing B] [UniformSpace B] [IsUniformAddGroup B] [IsTopologicalRing B]
   [IsHuberRing B] [CompleteSpace B] [T0Space B] {S : Pair A} {U : Pair B}
 
-/-- **Over a Tate ring, a module-finite morphism of Huber pairs into a complete Hausdorff pair is
-finite as soon as the target plus ring is integral over the image of the source plus ring**: the
+/-- *Over a Tate ring, a module-finite morphism of Huber pairs into a complete Hausdorff pair is
+finite as soon as the target plus ring is integral over the image of the source plus ring*: the
 topological finite type clause is automatic (Zavyalov, Appendix B.2, Lemmas B.2.8–B.2.9). The
 source need not be complete. -/
 theorem Hom.isFinite_of_finite_of_isIntegral_plus {φ : Hom S U} (hfin : φ.toRingHom.Finite)
@@ -244,7 +257,7 @@ variable {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [Is
   {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
   [IsTateRing A] [CompleteSpace A] [T2Space A] {S : Pair A} {U : Pair B}
 
-/-- **A finite étale morphism of Huber pairs over a complete Hausdorff Tate ring is finite**
+/-- *A finite étale morphism of Huber pairs over a complete Hausdorff Tate ring is finite*
 (compare Huber 1996, Example 1.6.6(ii), stated for noetherian complete f-adic rings). -/
 theorem Hom.IsFiniteEtale.isFinite {φ : Hom S U} (hφ : φ.IsFiniteEtale) : φ.IsFinite := by
   let _ : Algebra A B := φ.toRingHom.toAlgebra

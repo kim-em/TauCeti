@@ -11,37 +11,43 @@ public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.RingTheory.Filtration
 import TauCeti.RingTheory.Ideal.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of Krull's intersection theorem
 
 For a finite module over a noetherian commutative ring:
 * the intersection of all positive powers of all maximal ideals acting on the module is zero
-  (`Ideal.iInf_isMaximal_pow_smul_eq_bot`), where the quantifier over all maximal ideals is
+  ({forward}`Ideal.iInf_isMaximal_pow_smul_eq_bot`), where the quantifier over all maximal ideals is
   essential because the powers of one maximal ideal need not separate a nonlocal ring;
-* every submodule `N` is closed in the `I`-adic topology for any ideal `I` contained in the
-  Jacobson radical (`Ideal.iInf_sup_pow_smul_eq_of_le_jacobson`), and in particular every ideal `J`
-  satisfies `⨅ n, J ⊔ I ^ n = J` (`Ideal.iInf_sup_pow_eq_of_le_jacobson`);
-* for an arbitrary ideal `I`, an element `x` lies in the `I`-adic closure `⨅ n, N ⊔ I ^ n • ⊤` of
-  a submodule `N` exactly when `(1 - r) • x ∈ N` for some `r ∈ I`
-  (`Ideal.mem_iInf_sup_pow_smul_iff`), and likewise for ideals (`Ideal.mem_iInf_sup_pow_iff`).
+* every submodule $`N` is closed in the $`I`-adic topology for any ideal $`I` contained in the
+  Jacobson radical ({forward}`Ideal.iInf_sup_pow_smul_eq_of_le_jacobson`), and in particular every
+  ideal $`J` satisfies {lean}`∀ {R : Type} [CommRing R] (I J : Ideal R), ⨅ n : ℕ, J ⊔ I ^ n = J`
+  ({forward}`Ideal.iInf_sup_pow_eq_of_le_jacobson`);
+* for an arbitrary ideal $`I`, an element $`x` lies in the $`I`-adic closure
+  {lean}`fun {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (I : Ideal R) (N : Submodule R M) => ⨅ n : ℕ, N ⊔ I ^ n • (⊤ : Submodule R M)`
+  of a submodule $`N` exactly when $`(1 - r) \cdot x \in N` for some $`r \in I`
+  ({forward}`Ideal.mem_iInf_sup_pow_smul_iff`), and likewise for ideals
+  ({forward}`Ideal.mem_iInf_sup_pow_iff`).
 
-For an algebra `A` over a noetherian commutative ring `R`, finite as an `R`-module but not
-necessarily commutative, the powers of the two-sided ideal of `A` extended from an ideal `I` of
-`R` are the modules `I ^ n • A` (`Ideal.pow_smul_top_eq_restrictScalars_map_pow`), so:
-* an element of every power of the extended ideal is fixed by multiplication by a scalar in `I`
-  (`Ideal.mem_iInf_map_algebraMap_pow_iff`);
-* the powers of the extended ideal meet in zero exactly when `1 - r` is left regular in `A` for
-  every scalar `r ∈ I` (`Ideal.iInf_map_algebraMap_pow_eq_bot_iff`), for instance when `A` has no
-  zero divisors and no scalar in `I` becomes `1`.
+For an algebra $`A` over a noetherian commutative ring $`R`, finite as an $`R`-module but not
+necessarily commutative, the powers of the two-sided ideal of $`A` extended from an ideal $`I` of
+$`R` are the modules $`I^n \cdot A` ({name}`Ideal.pow_smul_top_eq_restrictScalars_map_pow`), so:
+* an element of every power of the extended ideal is fixed by multiplication by a scalar in $`I`
+  ({forward}`Ideal.mem_iInf_map_algebraMap_pow_iff`);
+* the powers of the extended ideal meet in zero exactly when $`1 - r` is left regular in $`A` for
+  every scalar $`r \in I` ({forward}`Ideal.iInf_map_algebraMap_pow_eq_bot_iff`), for instance when
+  $`A` has no zero divisors and no scalar in $`I` becomes $`1`.
 
-The proofs use Mathlib's Krull intersection theorem `Ideal.mem_iInf_smul_pow_eq_bot_iff`.
+The proofs use Mathlib's Krull intersection theorem {name}`Ideal.mem_iInf_smul_pow_eq_bot_iff`.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 8.10.
-* G. Hochschild, *An Addition to Ado's Theorem*, Proceedings of the American Mathematical
-  Society **17** (1966), 531-533, for the extended-ideal form.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 8.10.
+* G. Hochschild, _An Addition to Ado's Theorem_, Proceedings of the American Mathematical
+  Society *17* (1966), 531-533, for the extended-ideal form.
 -/
 
 public section
@@ -80,8 +86,9 @@ theorem iInf_isMaximal_pow_eq_bot :
   simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using
     (iInf_isMaximal_pow_smul_eq_bot (R := R) (M := R))
 
-/-- **The `I`-adic closure of a submodule.** For a finite module `M` over a noetherian ring, `x`
-lies in every `N ⊔ I ^ n • ⊤` exactly when `(1 - r) • x ∈ N` for some `r ∈ I`. -/
+/-- *The {lean}`I`-adic closure of a submodule.* For a finite module {lean}`M` over a noetherian
+ring, {lean}`x` lies in every $`N \sqcup I^n \cdot \top` exactly when $`(1 - r) \cdot x \in N` for
+some $`r \in I`. -/
 theorem mem_iInf_sup_pow_smul_iff (I : Ideal R) (N : Submodule R M) (x : M) :
     x ∈ ⨅ n : ℕ, N ⊔ I ^ n • ⊤ ↔ ∃ r ∈ I, (1 - r) • x ∈ N := by
   refine ⟨fun hx ↦ ?_, fun ⟨r, hr, hx⟩ ↦ (Submodule.mem_iInf _).mpr fun n ↦ ?_⟩
@@ -102,8 +109,9 @@ theorem mem_iInf_sup_pow_smul_iff (I : Ideal R) (N : Submodule R M) (x : M) :
     exact add_mem (Submodule.mem_sup_left (N.smul_mem _ hx))
       (Submodule.mem_sup_right (Submodule.smul_mem_smul (pow_mem_pow hr n) Submodule.mem_top))
 
-/-- Every submodule `N` of a finite module over a noetherian ring `R` is closed in the `I`-adic
-topology for any ideal `I ≤ Ring.jacobson R`: `⨅ n, N ⊔ I ^ n • ⊤ = N`. -/
+/-- Every submodule {lean}`N` of a finite module over a noetherian ring {lean}`R` is closed in the
+{lean}`I`-adic topology for any ideal {lean}`I ≤ Ring.jacobson R`: {lean}`⨅ n, N ⊔ I ^ n • ⊤ = N`.
+-/
 theorem iInf_sup_pow_smul_eq_of_le_jacobson (I : Ideal R) (hI : I ≤ Ring.jacobson R)
     (N : Submodule R M) :
     (⨅ n : ℕ, N ⊔ I ^ n • ⊤) = N := by
@@ -114,15 +122,15 @@ theorem iInf_sup_pow_smul_eq_of_le_jacobson (I : Ideal R) (hI : I ≤ Ring.jacob
     simpa [sub_eq_neg_add] using Ring.mem_jacobson_iff.mp (neg_mem (hI hr)) 1
   exact (N.smul_mem_iff_of_isUnit hu).mp hrx
 
-/-- Every ideal `J` of a noetherian ring `R` is closed in the `I`-adic topology for any ideal
-`I ≤ Ring.jacobson R`: `⨅ n, J ⊔ I ^ n = J`. -/
+/-- Every ideal {lean}`J` of a noetherian ring {lean}`R` is closed in the {lean}`I`-adic topology
+for any ideal {lean}`I ≤ Ring.jacobson R`: {lean}`⨅ n, J ⊔ I ^ n = J`. -/
 theorem iInf_sup_pow_eq_of_le_jacobson (I : Ideal R) (hI : I ≤ Ring.jacobson R) (J : Ideal R) :
     (⨅ n : ℕ, J ⊔ I ^ n) = J := by
   simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using
     I.iInf_sup_pow_smul_eq_of_le_jacobson (M := R) hI J
 
-/-- **The `I`-adic closure of an ideal.** In a noetherian ring, `x` lies in every `J ⊔ I ^ n`
-exactly when `(1 - r) * x ∈ J` for some `r ∈ I`. -/
+/-- *The {lean}`I`-adic closure of an ideal.* In a noetherian ring, {lean}`x` lies in every
+$`J \sqcup I^n` exactly when $`(1 - r) \cdot x \in J` for some $`r \in I`. -/
 theorem mem_iInf_sup_pow_iff (I J : Ideal R) (x : R) :
     x ∈ ⨅ n : ℕ, J ⊔ I ^ n ↔ ∃ r ∈ I, (1 - r) * x ∈ J := by
   simpa only [Ideal.smul_eq_mul, Ideal.mul_top, smul_eq_mul] using
@@ -134,9 +142,9 @@ section ExtendedIdeal
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **The Krull intersection theorem for an extended ideal.** If `R` is Noetherian and `A` is a
-finite `R`-module, an element of every power of the two-sided ideal of `A` generated by `I` is
-fixed by multiplication by some scalar in `I`. -/
+/-- *The Krull intersection theorem for an extended ideal.* If {lean}`R` is Noetherian and {lean}`A`
+is a finite {lean}`R`-module, an element of every power of the two-sided ideal of {lean}`A`
+generated by {lean}`I` is fixed by multiplication by some scalar in {lean}`I`. -/
 theorem mem_iInf_map_algebraMap_pow_iff [IsNoetherianRing R] [Module.Finite R A] (I : Ideal R)
     (x : A) :
     x ∈ ⨅ n : ℕ, (I.map (algebraMap R A)) ^ n ↔ ∃ r ∈ I, algebraMap R A r * x = x := by
@@ -148,15 +156,16 @@ theorem mem_iInf_map_algebraMap_pow_iff [IsNoetherianRing R] [Module.Finite R A]
   exact ⟨fun ⟨r, hr⟩ ↦ ⟨r, r.property, by rwa [← Algebra.smul_def]⟩,
     fun ⟨r, hrI, hr⟩ ↦ ⟨⟨r, hrI⟩, by rwa [Algebra.smul_def]⟩⟩
 
-/-- **The powers of an extended ideal meet in zero.** If `R` is Noetherian and `A` is a finite
-`R`-module, the powers of the two-sided ideal of `A` generated by `I` have zero intersection if
-and only if `1 - r` is left regular in `A` for every scalar `r ∈ I`. Both directions come from
-`Ideal.mem_iInf_map_algebraMap_pow_iff`: an element of every power is killed by some `1 - r`, and
-conversely an element killed by `1 - r` is fixed by `r` and so lies in every power. The
-regularity holds, for instance, when `A` has no zero divisors and no scalar in `I` becomes `1`,
-as for an augmentation whose kernel contains the image of `I`.
+/-- *The powers of an extended ideal meet in zero.* If {lean}`R` is Noetherian and {lean}`A` is a
+finite {lean}`R`-module, the powers of the two-sided ideal of {lean}`A` generated by {lean}`I` have
+zero intersection if and only if $`1 - r` is left regular in {lean}`A` for every scalar $`r \in I`.
+Both directions come from {name}`Ideal.mem_iInf_map_algebraMap_pow_iff`: an element of every power
+is killed by some $`1 - r`, and conversely an element killed by $`1 - r` is fixed by $`r` and so
+lies in every power. The regularity holds, for instance, when {lean}`A` has no zero divisors and no
+scalar in {lean}`I` becomes $`1`, as for an augmentation whose kernel contains the image of
+{lean}`I`.
 
-Together with `Ideal.mem_iInf_map_algebraMap_pow_iff` this is the passage from the commutative
+Together with {name}`Ideal.mem_iInf_map_algebraMap_pow_iff` this is the passage from the commutative
 Krull intersection theorem to a two-sided ideal of a noncommutative ring. -/
 theorem iInf_map_algebraMap_pow_eq_bot_iff [IsNoetherianRing R] [Module.Finite R A]
     (I : Ideal R) :

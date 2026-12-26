@@ -10,68 +10,85 @@ public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Diagonal
 
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The row `0 → A → A⟨ζ⟩ × A⟨η⟩ → A⟨ζ, ζ⁻¹⟩ → 0`
+# The row
+$`0 \to A \to A\langle\zeta\rangle \times A\langle\eta\rangle \to A\langle\zeta, \zeta^{-1}\rangle \to 0`
 
-Let `A` be a nonarchimedean commutative ring. For the full short exact row, assume moreover that
-`A` is complete and separated; the individual constructions and injectivity use weaker
+Let $`A` be a nonarchimedean commutative ring. For the full short exact row, assume moreover that
+$`A` is complete and separated; the individual constructions and injectivity use weaker
 hypotheses. Wedhorn's ring of the overlap of a two-piece Laurent cover is
 
-```text
+```
 A⟨ζ, ζ⁻¹⟩ = A⟨X, Y⟩ ⧸ (1 - XY),
 ```
 
-the quotient of the restricted power series in two variables by `TauCeti.Huber.laurentIdeal`. In
-it the class of `X` is a unit with inverse the class of `Y`
-(`TauCeti.Huber.isUnit_mk_weightedX_zero`), which is what the notation `ζ⁻¹` refers to.
+the quotient of the restricted power series in two variables by
+{forward}`TauCeti.Huber.laurentIdeal`. In it the class of $`X` is a unit with inverse the class of
+$`Y` ({forward}`TauCeti.Huber.isUnit_mk_weightedX_zero`), which is what the notation $`\zeta^{-1}`
+refers to.
 
-The two pieces `A⟨ζ⟩` and `A⟨η⟩` are copies of the restricted power series in one variable, mapped
-into `A⟨X, Y⟩` by `ζ ↦ X` and `η ↦ Y` (`TauCeti.Huber.weightedRename` along `Fin.castSuccEmb` and
-`Fin.succEmb 1`). This file assembles them into the row
+The two pieces $`A\langle\zeta\rangle` and $`A\langle\eta\rangle` are copies of the restricted power
+series in one variable, mapped into $`A\langle X, Y\rangle` by $`\zeta \mapsto X` and
+$`\eta \mapsto Y` ({name}`TauCeti.Huber.weightedRename` along {name}`Fin.castSuccEmb` and
+{lean}`Fin.succEmb 1`). This file assembles them into the row
 
-```text
-0 → A --ι--> A⟨ζ⟩ × A⟨η⟩ --λ--> A⟨ζ, ζ⁻¹⟩ → 0,
-```
+$$`0 \to A \xrightarrow{\iota} A\langle\zeta\rangle \times A\langle\eta\rangle \xrightarrow{\lambda} A\langle\zeta, \zeta^{-1}\rangle \to 0,`
 
-with `ι` the constants on both pieces — the structure map of the product `A`-algebra — and
-`λ (g, h) = g(ζ) - h(ζ⁻¹)`, and proves that it is exact: `ι` is injective, `λ` is surjective, and
-the kernel of `λ` is the image of `ι`. The two substantial inputs are the decomposition
-`A⟨ζ, ζ⁻¹⟩ = A⟨ζ⟩ + ζ⁻¹A⟨ζ⁻¹⟩` and the rigidity of the overlap — a series in `ζ` agreeing with a
-series in `ζ⁻¹` is constant — both proved in
-`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Diagonal`; completeness of `A` enters only
-through the first.
+with $`\iota` the constants on both pieces — the structure map of the product $`A`-algebra — and
+$`\lambda(g, h) = g(\zeta) - h(\zeta^{-1})`, and proves that it is exact: $`\iota` is injective,
+$`\lambda` is surjective, and the kernel of $`\lambda` is the image of $`\iota`. The two substantial
+inputs are the decomposition
+$`A\langle\zeta, \zeta^{-1}\rangle = A\langle\zeta\rangle + \zeta^{-1}A\langle\zeta^{-1}\rangle` and
+the rigidity of the overlap — a series in $`\zeta` agreeing with a series in $`\zeta^{-1}` is
+constant — both proved in {module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Diagonal`;
+completeness of $`A` enters only through the first.
 
 ## Main definitions
 
-* `TauCeti.Huber.laurentIdeal`: the ideal `(1 - XY)` of `A⟨X, Y⟩`.
-* `TauCeti.Huber.laurentDiff`: the map `λ`. The map `ι` is the structure map of the product
-  algebra `A⟨ζ⟩ × A⟨η⟩`, so it needs no definition of its own.
+* {forward}`TauCeti.Huber.laurentIdeal`: the ideal $`(1 - XY)` of $`A\langle X, Y\rangle`.
+* {forward}`TauCeti.Huber.laurentDiff`: the map $`\lambda`. The map $`\iota` is the structure map of
+  the product algebra $`A\langle\zeta\rangle \times A\langle\eta\rangle`, so it needs no definition
+  of its own.
 
 ## Main results
 
-* `TauCeti.Huber.algebraMap_prod_weightedRestrictedSubring_injective` and
-  `TauCeti.Huber.laurentDiff_surjective`: the two ends of the row.
-* `TauCeti.Huber.exact_algebraMap_laurentDiff`: exactness in the middle, `ker λ = im ι`.
-* `TauCeti.Huber.isUnit_mk_weightedX_zero`: the class of `X` is a unit in `A⟨ζ, ζ⁻¹⟩`.
-* `TauCeti.Huber.laurentIdeal_ne_top`: `A⟨ζ, ζ⁻¹⟩` is not the zero ring when `A` is not. In
-  particular `1 - XY`, which is a unit in `A[[X, Y]]`, is not one in `A⟨X, Y⟩`.
+* {name}`TauCeti.Huber.algebraMap_prod_weightedRestrictedSubring_injective` and
+  {forward}`TauCeti.Huber.laurentDiff_surjective`: the two ends of the row.
+* {forward}`TauCeti.Huber.exact_algebraMap_laurentDiff`: exactness in the middle,
+  $`\ker \lambda = \operatorname{im} \iota`.
+* {forward}`TauCeti.Huber.isUnit_mk_weightedX_zero`: the class of $`X` is a unit in
+  $`A\langle\zeta, \zeta^{-1}\rangle`.
+* {forward}`TauCeti.Huber.laurentIdeal_ne_top`: $`A\langle\zeta, \zeta^{-1}\rangle` is not the zero
+  ring when $`A` is not. In particular $`1 - XY`, which is a unit in $`A[[X, Y]]`, is not one in
+  $`A\langle X, Y\rangle`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 6.39, (8.2.1) and the
-  proof of Lemma 8.33, p. 84.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 6.39, (8.2.1) and
+  the proof of Lemma 8.33, p. 84.
 
 ## Provenance
 
-As recorded in the sibling file `…WeightedRestrictedSeries.Diagonal`, AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `37bbdaeb9`,
-`projects/AdicSpaces/Adic spaces/LaurentCoverExact.lean`, assembles the same row for its
-`LaurentTateAlgebra A := TateAlgebra₂ A ⧸ (XY - 1)`, out of homomorphisms `iotaHom` and
-`lambdaMap` and the two statements `ker_lambdaMap_le_range_iotaHom` and `lambdaMap_surjective`.
-Here the two inputs are the trivial-weight statements of `…Diagonal`, `ι` is the structure map of
-the product algebra rather than a named homomorphism, and the row is packaged as
-`Function.Exact`.
+As recorded in the sibling file
+{module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Diagonal`, AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit [37bbdaeb9][AINTLIB-37bbdae],
+[projects/AdicSpaces/Adic
+spaces/LaurentCoverExact.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/LaurentCoverExact.lean),
+assembles the same row for its
+$`\operatorname{LaurentTateAlgebra}(A) := \operatorname{TateAlgebra}_2(A) / (XY - 1)`, out of
+homomorphisms iotaHom and lambdaMap and the two statements the source's lemma that the kernel of
+lambdaMap lies in the range of iotaHom and the source's surjectivity lemma for lambdaMap. Here the
+two inputs are the trivial-weight statements of
+{module}`TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Diagonal`, $`\iota` is the structure map
+of the product algebra rather than a named homomorphism, and the row is packaged as
+{name}`Function.Exact`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -84,16 +101,16 @@ section Topological
 
 variable [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- **The ideal `(1 - XY)` of `A⟨X, Y⟩`**, whose quotient is Wedhorn's ring `A⟨ζ, ζ⁻¹⟩` of the
-overlap of a two-piece Laurent cover: killing `1 - XY` makes the class of `Y` inverse to the class
-of `X`. -/
+/-- *The ideal $`(1 - XY)` of $`A\langle X, Y\rangle`*, whose quotient is Wedhorn's ring
+$`A\langle\zeta, \zeta^{-1}\rangle` of the overlap of a two-piece Laurent cover: killing $`1 - XY`
+makes the class of $`Y` inverse to the class of $`X`. -/
 noncomputable def laurentIdeal :
     Ideal (weightedRestrictedSubring (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight) :=
   Ideal.span
     {1 - weightedX (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight 0 *
       weightedX (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight 1}
 
-/-- Membership in `(1 - XY)` is divisibility by `1 - XY`. -/
+/-- Membership in $`(1 - XY)` is divisibility by $`1 - XY`. -/
 theorem mem_laurentIdeal
     {u : weightedRestrictedSubring (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight} :
     u ∈ laurentIdeal A ↔ ∃ w, u =
@@ -101,7 +118,8 @@ theorem mem_laurentIdeal
         weightedX (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight 1) * w :=
   Ideal.mem_span_singleton.trans dvd_def
 
-/-- In `A⟨ζ, ζ⁻¹⟩`, the class of `Y` is a right inverse to the class of `X`. -/
+/-- In $`A\langle\zeta, \zeta^{-1}\rangle`, the class of $`Y` is a right inverse to the class of
+$`X`. -/
 @[simp]
 theorem mk_weightedX_zero_mul_mk_weightedX_one :
     Ideal.Quotient.mk (laurentIdeal A)
@@ -112,8 +130,9 @@ theorem mk_weightedX_zero_mul_mk_weightedX_one :
     mem_laurentIdeal]
   exact ⟨-1, by ring⟩
 
-/-- **The class of `X` is a unit in `A⟨ζ, ζ⁻¹⟩`**, with inverse the class of `Y`. This is what
-makes the quotient a ring of Laurent, rather than of ordinary, restricted series. -/
+/-- *The class of $`X` is a unit in $`A\langle\zeta, \zeta^{-1}\rangle`*, with inverse the class of
+$`Y`. This is what makes the quotient a ring of Laurent, rather than of ordinary, restricted series.
+-/
 theorem isUnit_mk_weightedX_zero :
     IsUnit (Ideal.Quotient.mk (laurentIdeal A)
       (weightedX (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight 0)) :=
@@ -122,8 +141,10 @@ theorem isUnit_mk_weightedX_zero :
       (weightedX (fun _ : Fin 2 ↦ ({1} : Set A)) isWeightFamily_one_weight 1))
     (mk_weightedX_zero_mul_mk_weightedX_one A)
 
-/-- **Wedhorn's `λ : A⟨ζ⟩ × A⟨η⟩ → A⟨ζ, ζ⁻¹⟩`**, `(g, h) ↦ g(ζ) - h(ζ⁻¹)`: the difference of the
-classes of `g` read in `X` and of `h` read in `Y`. It is additive but not multiplicative. -/
+/-- *Wedhorn's
+$`\lambda : A\langle\zeta\rangle \times A\langle\eta\rangle \to A\langle\zeta, \zeta^{-1}\rangle`*,
+$`(g, h) \mapsto g(\zeta) - h(\zeta^{-1})`: the difference of the classes of $`g` read in $`X` and
+of $`h` read in $`Y`. It is additive but not multiplicative. -/
 noncomputable def laurentDiff :
     ((weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight) ×
         weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight) →ₗ[A]
@@ -154,9 +175,9 @@ section Separated
 
 variable [TopologicalSpace A] [NonarchimedeanRing A] [T0Space A]
 
-/-- **The row is exact in the middle**: a pair `(g, h)` with `g(ζ) = h(ζ⁻¹)` in `A⟨ζ, ζ⁻¹⟩` is a
-pair of equal constants, and conversely. This is Wedhorn's `ker λ = im ι` in the proof of
-Lemma 8.33. -/
+/-- *The row is exact in the middle*: a pair $`(g, h)` with $`g(\zeta) = h(\zeta^{-1})` in
+$`A\langle\zeta, \zeta^{-1}\rangle` is a pair of equal constants, and conversely. This is Wedhorn's
+$`\ker \lambda = \operatorname{im} \iota` in the proof of Lemma 8.33. -/
 theorem exact_algebraMap_laurentDiff :
     Function.Exact (algebraMap A
       ((weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight) ×
@@ -172,9 +193,9 @@ theorem exact_algebraMap_laurentDiff :
   · rintro ⟨c, rfl⟩
     simp
 
-/-- **`A⟨ζ, ζ⁻¹⟩` is not the zero ring** when `A` is not: the ideal `(1 - XY)` is proper. Note
-that `1 - XY` *is* a unit in the ambient ring `A[[X, Y]]` of all power series, its inverse being
-the series `∑ (XY)ⁿ`, which is not restricted. -/
+/-- *$`A\langle\zeta, \zeta^{-1}\rangle` is not the zero ring* when {lean}`A` is not: the ideal
+$`(1 - XY)` is proper. Note that $`1 - XY` _is_ a unit in the ambient ring $`A[[X, Y]]` of all power
+series, its inverse being the series $`\sum (XY)^n`, which is not restricted. -/
 theorem laurentIdeal_ne_top [Nontrivial A] : laurentIdeal A ≠ ⊤ := by
   rw [Ne, Ideal.eq_top_iff_one, mem_laurentIdeal]
   rintro ⟨w, hw⟩
@@ -192,8 +213,10 @@ section Complete
 variable [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanRing A] [CompleteSpace A]
   [T0Space A]
 
-/-- **`λ` is surjective**: every element of `A⟨ζ, ζ⁻¹⟩` is `g(ζ) - h(ζ⁻¹)`. This is Wedhorn's
-decomposition `A⟨ζ, ζ⁻¹⟩ = A⟨ζ⟩ + ζ⁻¹A⟨ζ⁻¹⟩`, read through `λ`. -/
+/-- *$`\lambda` is surjective*: every element of $`A\langle\zeta, \zeta^{-1}\rangle` is
+$`g(\zeta) - h(\zeta^{-1})`. This is Wedhorn's decomposition
+$`A\langle\zeta, \zeta^{-1}\rangle = A\langle\zeta\rangle + \zeta^{-1}A\langle\zeta^{-1}\rangle`,
+read through $`\lambda`. -/
 theorem laurentDiff_surjective : Function.Surjective (laurentDiff A) := by
   intro u
   obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective u

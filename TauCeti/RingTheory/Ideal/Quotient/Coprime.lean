@@ -7,35 +7,39 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.GroupTheory.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements coprime to an ideal whose quotient has a torsion unit group
 
-Let `C` be an ideal of a commutative ring `R` such that every unit of `R ⧸ C` has finite order,
-for instance because `R ⧸ C` is finite. An element `x` with `(x) + C = R` is a unit modulo `C`,
-so it has finite order there: some positive power of `x` is congruent to `1` modulo `C`. Conversely,
-an element with a positive power congruent to `1` modulo `C` is coprime to `C`; this direction holds
-for a left ideal of any ring, with no hypothesis on the quotient.
+Let $`C` be an ideal of a commutative ring $`R` such that every unit of $`R / C` has finite order,
+for instance because $`R / C` is finite. An element $`x` with $`(x) + C = R` is a unit modulo $`C`,
+so it has finite order there: some positive power of $`x` is congruent to $`1` modulo $`C`.
+Conversely, an element with a positive power congruent to $`1` modulo $`C` is coprime to $`C`; this
+direction holds for a left ideal of any ring, with no hypothesis on the quotient.
 
-Consequently coprimality to `C` descends along any ring homomorphism `f : S →+* R`: if `f x` is
-coprime to `C`, then `x` is coprime to the contraction `C.comap f`, since the inverse of `x` modulo
-`C.comap f` can be taken to be a power of `x` itself. Here `S` need not be commutative, and
-coprimality in `S` is taken with respect to the left ideal `span {x}`. For an order `O` in a
-number field and its conductor `𝔣`, this says that an element of `O` coprime to `𝔣` in the
-maximal order is already coprime to `𝔣` in `O`.
+Consequently coprimality to $`C` descends along any ring homomorphism $`f` from $`S` to $`R`: if
+$`f(x)` is coprime to $`C`, then $`x` is coprime to the contraction {name}`Ideal.comap` of $`C`
+along $`f`, since the inverse of $`x` modulo {name}`Ideal.comap` of $`C` along $`f` can be taken to
+be a power of $`x` itself. Here $`S` need not be commutative, and coprimality in $`S` is taken with
+respect to the left ideal {name}`Submodule.span` of $`\{x\}`. For an order $`O` in a number field
+and its conductor $`\mathfrak{f}`, this says that an element of $`O` coprime to $`\mathfrak{f}` in
+the maximal order is already coprime to $`\mathfrak{f}` in $`O`.
 
 ## Main results
 
-* `Ideal.Quotient.isUnit_mk_iff`: the class of `x` is a unit modulo `C` exactly when
-  `(x) + C = R`; no finiteness is needed here.
-* `Ideal.Quotient.isUnit_mk_iff_forall_isPrime`: the class of `x` is a unit modulo `C` exactly
-  when `x` lies in no prime ideal containing `C`.
-* `Ideal.sup_eq_top_of_pow_sub_one_mem`: an element with a positive power congruent to `1` modulo
-  a left ideal `I` of any ring is coprime to `I`.
-* `Ideal.exists_pow_sub_one_mem_iff_sup_eq_top`: if the unit group of `R ⧸ C` is torsion, an
-  element is coprime to `C` exactly when it has a positive power congruent to `1` modulo `C`.
-* `Ideal.span_singleton_sup_comap_eq_top`: coprimality to an ideal whose quotient has a torsion
-  unit group descends along a ring homomorphism.
+* {forward}`Ideal.Quotient.isUnit_mk_iff`: the class of $`x` is a unit modulo $`C` exactly when
+  $`(x) + C = R`; no finiteness is needed here.
+* {forward}`Ideal.Quotient.isUnit_mk_iff_forall_isPrime`: the class of $`x` is a unit modulo $`C`
+  exactly when $`x` lies in no prime ideal containing $`C`.
+* {forward}`Ideal.sup_eq_top_of_pow_sub_one_mem`: an element with a positive power congruent to $`1`
+  modulo a left ideal $`I` of any ring is coprime to $`I`.
+* {forward}`Ideal.exists_pow_sub_one_mem_iff_sup_eq_top`: if the unit group of $`R / C` is torsion,
+  an element is coprime to $`C` exactly when it has a positive power congruent to $`1` modulo $`C`.
+* {forward}`Ideal.span_singleton_sup_comap_eq_top`: coprimality to an ideal whose quotient has a
+  torsion unit group descends along a ring homomorphism.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [Ring S] {C : Ideal R}
 
-/-- The class of `x` is a unit of `R ⧸ C` exactly when `x` is coprime to `C`. -/
+/-- The class of {lean}`x` is a unit of $`R / C` exactly when {lean}`x` is coprime to {lean}`C`. -/
 theorem Quotient.isUnit_mk_iff {x : R} : IsUnit (Quotient.mk C x) ↔ span {x} ⊔ C = ⊤ := by
   rw [eq_top_iff_one, mem_span_singleton_sup]
   constructor
@@ -56,7 +60,8 @@ theorem Quotient.isUnit_mk_iff {x : R} : IsUnit (Quotient.mk C x) ↔ span {x} �
     refine IsUnit.of_mul_eq_one_right (Quotient.mk C a) ?_
     simpa [Quotient.eq_zero_iff_mem.mpr hb] using congrArg (Quotient.mk C) hab
 
-/-- The class of `x` is a unit of `R ⧸ C` exactly when `x` lies in no prime ideal containing `C`.
+/-- The class of {lean}`x` is a unit of $`R / C` exactly when {lean}`x` lies in no prime ideal
+containing {lean}`C`.
 -/
 theorem Quotient.isUnit_mk_iff_forall_isPrime {x : R} :
     IsUnit (Quotient.mk C x) ↔ ∀ p : Ideal R, p.IsPrime → C ≤ p → x ∉ p := by
@@ -68,8 +73,8 @@ theorem Quotient.isUnit_mk_iff_forall_isPrime {x : R} :
   exact h m hm.isPrime (le_sup_right.trans hle)
     (hle (le_sup_left (a := span {x}) (mem_span_singleton_self x)))
 
-/-- An element with a positive power congruent to `1` modulo a left ideal `I` is coprime to `I`:
-`1 = x ^ (n - 1) * x - (x ^ n - 1)`. No commutativity or finiteness is needed. -/
+/-- An element with a positive power congruent to $`1` modulo a left ideal {lean}`I` is coprime to
+{lean}`I`: $`1 = x^{n - 1} \cdot x - (x^n - 1)`. No commutativity or finiteness is needed. -/
 theorem sup_eq_top_of_pow_sub_one_mem {I : Ideal S} {x : S} {n : ℕ} (hn : 0 < n)
     (h : x ^ n - 1 ∈ I) : span {x} ⊔ I = ⊤ := by
   refine (eq_top_iff_one _).mpr (Submodule.mem_sup.mpr
@@ -78,9 +83,10 @@ theorem sup_eq_top_of_pow_sub_one_mem {I : Ideal S} {x : S} {n : ℕ} (hn : 0 < 
   rw [← pow_succ, Nat.sub_add_cancel hn]
   abel
 
-/-- If every unit of the quotient ring `R ⧸ C` has finite order, an element is coprime to `C`
-exactly when it has a positive power congruent to `1` modulo `C`. The direction from a power
-congruent to `1` needs no hypothesis on `C`: see `Ideal.sup_eq_top_of_pow_sub_one_mem`. -/
+/-- If every unit of the quotient ring $`R / C` has finite order, an element is coprime to {lean}`C`
+exactly when it has a positive power congruent to $`1` modulo {lean}`C`. The direction from a power
+congruent to $`1` needs no hypothesis on {lean}`C`: see {name}`Ideal.sup_eq_top_of_pow_sub_one_mem`.
+-/
 theorem exists_pow_sub_one_mem_iff_sup_eq_top (hC : IsMulTorsion (R ⧸ C)ˣ) {x : R} :
     (∃ n, 0 < n ∧ x ^ n - 1 ∈ C) ↔ span {x} ⊔ C = ⊤ := by
   refine ⟨fun ⟨n, hn, h⟩ ↦ sup_eq_top_of_pow_sub_one_mem hn h, fun hx ↦ ?_⟩
@@ -90,9 +96,9 @@ theorem exists_pow_sub_one_mem_iff_sup_eq_top (hC : IsMulTorsion (R ⧸ C)ˣ) {x
     (hu.unit_spec ▸ Units.isOfFinOrder_val.mpr (hC hu.unit))
   exact ⟨n, hn, Quotient.eq.mp (by simpa using h)⟩
 
-/-- **Coprimality descends along a ring homomorphism to an ideal whose quotient has a torsion
-unit group.** If `f x` is coprime to an ideal `C` of a commutative ring and every unit of `R ⧸ C`
-has finite order, then `x` is coprime to `C.comap f`. -/
+/-- *Coprimality descends along a ring homomorphism to an ideal whose quotient has a torsion unit
+group.* If {lean}`f x` is coprime to an ideal {lean}`C` of a commutative ring and every unit of
+$`R / C` has finite order, then {lean}`x` is coprime to {lean}`C.comap f`. -/
 theorem span_singleton_sup_comap_eq_top (hC : IsMulTorsion (R ⧸ C)ˣ) (f : S →+* R) {x : S}
     (hx : span {f x} ⊔ C = ⊤) :
     span {x} ⊔ C.comap f = ⊤ := by

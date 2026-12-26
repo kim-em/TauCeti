@@ -7,31 +7,35 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Map.Basic
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of completed tensor products of Huber pairs
 
-Morphisms `(B, B⁺) → (B', B'⁺)` and `(C, C⁺) → (C', C'⁺)` of Huber pairs lying over a ring
-homomorphism `α : A → A'` induce a morphism of completed tensor products of Huber pairs
-`(B, B⁺) ⊗̂_A (C, C⁺) → (B', B'⁺) ⊗̂_{A'} (C', C'⁺)`, functorially in identities and
-composites. The underlying ring homomorphism is `TauCeti.Huber.CompletedTensor.map` from
-`TauCeti.RingTheory.Huber.TensorProduct.Map.Basic`.
+Morphisms $`(B, B^+) \to (B', B'^+)` and $`(C, C^+) \to (C', C'^+)` of Huber pairs lying over a ring
+homomorphism $`\alpha : A \to A'` induce a morphism of completed tensor products of Huber pairs
+$`(B, B^+) \hat{\otimes}_A (C, C^+) \to (B', B'^+) \hat{\otimes}_{A'} (C', C'^+)`, functorially in
+identities and composites. The underlying ring homomorphism is
+{name}`TauCeti.Huber.CompletedTensor.map` from
+{module}`TauCeti.RingTheory.Huber.TensorProduct.Map.Basic`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.completedTensor.map`: the induced morphism of completed tensor products of
-  Huber pairs.
+* {forward}`TauCeti.Huber.Pair.completedTensor.map`: the induced morphism of completed tensor
+  products of Huber pairs.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.completedTensor.map_id`, `TauCeti.Huber.Pair.completedTensor.map_comp`:
-  functoriality.
+* {forward}`TauCeti.Huber.Pair.completedTensor.map_id`,
+  {forward}`TauCeti.Huber.Pair.completedTensor.map_comp`: functoriality.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.2, proof of Proposition 1.2.2(1).
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the universal property of the
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the universal property of the
   completed tensor product).
 -/
 
@@ -60,8 +64,9 @@ variable {A B C A' B' C' A'' B'' C'' : Type*}
   (hg : g.toRingHom.comp (algebraMap A C) = (algebraMap A' C').comp α)
 
 /-- The morphism of completed tensor products of Huber pairs
-`(B, B⁺) ⊗̂_A (C, C⁺) → (B', B'⁺) ⊗̂_{A'} (C', C'⁺)` induced by morphisms of Huber pairs
-`(B, B⁺) → (B', B'⁺)` and `(C, C⁺) → (C', C'⁺)` lying over `α : A → A'`. -/
+$`(B, B^+) \hat{\otimes}_A (C, C^+) \to (B', B'^+) \hat{\otimes}_{A'} (C', C'^+)` induced by
+morphisms of Huber pairs $`(B, B^+) \to (B', B'^+)` and $`(C, C^+) \to (C', C'^+)` lying over
+$`\alpha : A \to A'`. -/
 noncomputable def map : Hom (S.completedTensor A T) (S'.completedTensor A' T') :=
   lift ((inl A' S' T').comp f) ((inr A' S' T').comp g) (by
     simpa only [Hom.toRingHom_comp, toRingHom_inl, toRingHom_inr] using
@@ -76,12 +81,12 @@ completed tensor rings. -/
     simp only [map, toRingHom_lift, CompletedTensor.lift_comp_inl, CompletedTensor.lift_comp_inr,
       Hom.toRingHom_comp, toRingHom_inl, toRingHom_inr, and_self])
 
-/-- The induced morphism restricts to `f` on the left factor. -/
+/-- The induced morphism restricts to {lean}`f` on the left factor. -/
 @[simp] theorem map_comp_inl : (map α f g hf hg).comp (inl A S T) = (inl A' S' T').comp f := by
   ext1
   simp
 
-/-- The induced morphism restricts to `g` on the right factor. -/
+/-- The induced morphism restricts to {lean}`g` on the right factor. -/
 @[simp] theorem map_comp_inr : (map α f g hf hg).comp (inr A S T) = (inr A' S' T').comp g := by
   ext1
   simp

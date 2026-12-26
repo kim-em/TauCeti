@@ -8,43 +8,49 @@ module
 public import TauCeti.Data.Matrix.Lift
 public import TauCeti.RingTheory.Idempotents.Lifting.Jacobson
 import TauCeti.RingTheory.Idempotents.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting matrix units modulo an ideal in the Jacobson radical
 
-Let `f : R →+* S` be a ring homomorphism, not necessarily between commutative rings, whose kernel
-lies in the Jacobson radical of `R`, and along which idempotents lift: every idempotent of `S` is
-the image of an idempotent of `R`. This file shows
-that systems of matrix units lift along `f`: a family `Ēᵢⱼ` in `S` with `Ēᵢⱼ Ēₖₗ = δⱼₖ Ēᵢₗ`
-whose diagonal sums to the image of an idempotent `e` lifts to such a family in `R` whose diagonal
-sums to `e`. In particular complete systems of matrix units (`TauCeti.IsMatrixUnits`) lift, and so
-do block systems: a complete family of orthogonal idempotents of `S` together with a system of
-matrix units in each of their corners, as in a product `∏ᵢ M_{dᵢ}(k)` of matrix algebras.
+Let $`f : R \to S` be a ring homomorphism, not necessarily between commutative rings, whose kernel
+lies in the Jacobson radical of $`R`, and along which idempotents lift: every idempotent of $`S` is
+the image of an idempotent of $`R`. This file shows that systems of matrix units lift along $`f`: a
+family {forward_lean}`Ēᵢⱼ` in $`S` with $`\bar{E}_{ij} \bar{E}_{kl} = \delta_{jk} \bar{E}_{il}`
+whose diagonal sums to the image of an idempotent $`e` lifts to such a family in $`R` whose diagonal
+sums to $`e`. In particular complete systems of matrix units ({name}`TauCeti.IsMatrixUnits`) lift,
+and so do block systems: a complete family of orthogonal idempotents of $`S` together with a system
+of matrix units in each of their corners, as in a product $`\prod_i M_{d_i}(k)` of matrix algebras.
 
 This is how a ring whose radical quotient is a product of matrix algebras, for instance a
 Cayley–Hamilton algebra over a henselian local ring whose residual determinant is split, acquires
 matrix units of its own, from which it is recognised as a generalized matrix algebra.
 
-The entries of a system of matrix units are automatically in the range of `f`: off the diagonal,
-`Ēᵢⱼ` is the difference of the idempotents `Ēᵢᵢ + Ēᵢⱼ` and `Ēᵢᵢ`. The proof first lifts the
-diagonal `Ēᵢᵢ` to orthogonal idempotents `dᵢ` summing to `e`
-(`OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn`). Fix an index `b`, and lift
-`Ē_{bi}` and `Ē_{ib}` to elements `Xᵢ ∈ d_b R dᵢ` and `Yᵢ ∈ dᵢ R d_b`. Then `Xᵢ Yᵢ` lies in the
-corner of `d_b` and is congruent to `d_b`, so it has an inverse `tᵢ` there. With `Fᵢ = Yᵢ tᵢ`, the
-elements `Fᵢ Xⱼ` form a system of matrix units: `Xⱼ Fₖ = δⱼₖ d_b`, and `Fᵢ Xᵢ` is an idempotent
-commuting with `dᵢ` and congruent to it, hence equal to it.
+The entries of a system of matrix units are automatically in the range of $`f`: off the diagonal,
+{forward_lean}`Ēᵢⱼ` is the difference of the idempotents $`\bar{E}_{ii} + \bar{E}_{ij}` and
+{forward_lean}`Ēᵢᵢ`. The proof first lifts the diagonal {forward_lean}`Ēᵢᵢ` to orthogonal
+idempotents $`d_i` summing to $`e`
+({name}`OrthogonalIdempotents.lift_sum_eq_of_ker_le_jacobson_of_surjOn`). Fix an index $`b`, and
+lift $`\bar{E}_{bi}` and $`\bar{E}_{ib}` to elements $`X_i \in d_b R d_i` and $`Y_i \in d_i R d_b`.
+Then $`X_i Y_i` lies in the corner of $`d_b` and is congruent to $`d_b`, so it has an inverse $`t_i`
+there. With $`F_i = Y_i t_i`, the elements $`F_i X_j` form a system of matrix units:
+$`X_j F_k = \delta_{jk} d_b`, and $`F_i X_i` is an idempotent commuting with $`d_i` and congruent to
+it, hence equal to it.
 
 ## Main results
 
-* `IsIdempotentElem.lift_matrixUnits_of_ker_le_jacobson`: matrix units in the corner of the image
-  of an idempotent `e` lift to matrix units in the corner of `e`.
-* `TauCeti.IsMatrixUnits.lift_of_ker_le_jacobson`: complete systems of matrix units lift.
-* `CompleteOrthogonalIdempotents.lift_matrixUnits_of_ker_le_jacobson`: block systems of matrix
-  units, one in the corner of each member of a complete family of orthogonal idempotents, lift.
+* {forward}`IsIdempotentElem.lift_matrixUnits_of_ker_le_jacobson`: matrix units in the corner of the
+  image of an idempotent $`e` lift to matrix units in the corner of $`e`.
+* {forward}`TauCeti.IsMatrixUnits.lift_of_ker_le_jacobson`: complete systems of matrix units lift.
+* {forward}`CompleteOrthogonalIdempotents.lift_matrixUnits_of_ker_le_jacobson`: block systems of
+  matrix units, one in the corner of each member of a complete family of orthogonal idempotents,
+  lift.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001), §21,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001), §21,
   for lifting idempotents and matrix units modulo an ideal in the radical.
 * G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
   pseudorepresentations over arbitrary rings*, arXiv:0809.0415v2, proof of Theorem 2.22, p. 34.
@@ -56,8 +62,8 @@ open TauCeti
 
 variable {R S : Type*} [Ring R] [Ring S] {f : R →+* S}
 
-/-- Products `Fᵢ Xⱼ` form matrix units when `Xⱼ ∈ d_b R dⱼ`, `Fᵢ ∈ dᵢ R` and `Xᵢ Fᵢ = d_b`, for
-orthogonal idempotents `d`. -/
+/-- Products $`F_i X_j` form matrix units when $`X_j \in d_b R d_j`, $`F_i \in d_i R` and
+$`X_i F_i = d_b`, for orthogonal idempotents {lean}`d`. -/
 private theorem mul_mul_mul_eq_ite {n : Type*} [DecidableEq n] {d : n → R}
     (hd : OrthogonalIdempotents d) {b : n} {X F : n → R} (hdX : ∀ i, d b * X i = X i)
     (hXd : ∀ i, X i * d i = X i) (hdF : ∀ i, d i * F i = F i) (hXF : ∀ i, X i * F i = d b)
@@ -72,8 +78,8 @@ private theorem mul_mul_mul_eq_ite {n : Type*} [DecidableEq n] {d : n → R}
       _ = 0 := by rw [hd.ortho h]; simp
 
 /-- The entries of a system of matrix units lie in the range of a ring homomorphism along which
-idempotents lift: off the diagonal, `Ēᵢⱼ` is the difference of the idempotents `Ēᵢᵢ + Ēᵢⱼ` and
-`Ēᵢᵢ`. -/
+idempotents lift: off the diagonal, {forward_lean}`Ēᵢⱼ` is the difference of the idempotents
+$`\bar{E}_{ii} + \bar{E}_{ij}` and {forward_lean}`Ēᵢᵢ`. -/
 private theorem exists_eq_of_mul_eq {n : Type*} [DecidableEq n]
     (hf : Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e}) {Ē : n → n → S}
     (hĒ : ∀ i j k l, Ē i j * Ē k l = if j = k then Ē i l else 0) (i j : n) :
@@ -89,10 +95,12 @@ variable (hJ : RingHom.ker f ≤ Ring.jacobson R)
   (hf : Set.SurjOn f {e | IsIdempotentElem e} {e | IsIdempotentElem e})
 include hJ hf
 
-/-- **Matrix units lift modulo the Jacobson radical.** Let `f : R →+* S` be a ring homomorphism
-whose kernel lies in the Jacobson radical, along which idempotents lift, and let `e` be an
-idempotent of `R`. A family `Ē` of elements of `S` with `Ēᵢⱼ Ēₖₗ = δⱼₖ Ēᵢₗ` whose diagonal sums to
-`f e` lifts to a family `E` in `R` with `Eᵢⱼ Eₖₗ = δⱼₖ Eᵢₗ` whose diagonal sums to `e`. -/
+/-- *Matrix units lift modulo the Jacobson radical.* Let {lean}`f : R →+* S` be a ring homomorphism
+whose kernel lies in the Jacobson radical, along which idempotents lift, and let {lean}`e` be an
+idempotent of {lean}`R`. A family {lean}`Ē` of elements of {lean}`S` with
+$`\bar{E}_{ij} \bar{E}_{kl} = \delta_{jk} \bar{E}_{il}` whose diagonal sums to {lean}`f e` lifts to
+a family $`E` in {lean}`R` with $`E_{ij} E_{kl} = \delta_{jk} E_{il}` whose diagonal sums to
+{lean}`e`. -/
 theorem IsIdempotentElem.lift_matrixUnits_of_ker_le_jacobson {n : Type*} [Fintype n]
     [DecidableEq n] {e : R} (he : IsIdempotentElem e) {Ē : n → n → S}
     (hĒ : ∀ i j k l, Ē i j * Ē k l = if j = k then Ē i l else 0) (hsum : ∑ i, Ē i i = f e) :
@@ -139,10 +147,10 @@ theorem IsIdempotentElem.lift_matrixUnits_of_ker_le_jacobson {n : Type*} [Fintyp
   refine hE.eq_of_commute_of_sub_mem_jacobson (hd.idem i) (hr.trans hl.symm) (hJ ?_)
   simp [RingHom.mem_ker, map_sub, hfX, hfY, hft, hfd, hĒ']
 
-/-- **Complete systems of matrix units lift modulo the Jacobson radical.** Let `f : R →+* S` be a
-ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. A
-complete system of matrix units in `S` is the image of a complete system of matrix units in
-`R`. -/
+/-- *Complete systems of matrix units lift modulo the Jacobson radical.* Let {lean}`f : R →+* S` be
+a ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. A
+complete system of matrix units in {lean}`S` is the image of a complete system of matrix units in
+{lean}`R`. -/
 theorem TauCeti.IsMatrixUnits.lift_of_ker_le_jacobson {n : Type*} [Fintype n] [DecidableEq n]
     {Ē : n → n → S} (hĒ : IsMatrixUnits Ē) :
     ∃ E : n → n → R, IsMatrixUnits E ∧ ∀ i j, f (E i j) = Ē i j := by
@@ -150,12 +158,13 @@ theorem TauCeti.IsMatrixUnits.lift_of_ker_le_jacobson {n : Type*} [Fintype n] [D
     hĒ.mul_eq (by rw [hĒ.sum_eq_one, map_one])
   exact ⟨E, ⟨h₁, h₂⟩, h₃⟩
 
-/-- **Block systems of matrix units lift modulo the Jacobson radical.** Let `f : R →+* S` be a
-ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift.
-Suppose that for each block `b`, the family `Ē b` satisfies `Ēᵢⱼ Ēₖₗ = δⱼₖ Ēᵢₗ`, and that the block
-idempotents `∑ᵢ Ē b i i` form a complete family of orthogonal idempotents, as for the
-matrix units of the factors of `∏_b M_{n_b}(k)`. Then `Ē` is the image of a family `E` in `R` with
-the same properties. -/
+/-- *Block systems of matrix units lift modulo the Jacobson radical.* Let {lean}`f : R →+* S` be a
+ring homomorphism whose kernel lies in the Jacobson radical, along which idempotents lift. Suppose
+that for each block $`b`, the family $`\bar{E}(b)` satisfies
+$`\bar{E}_{ij} \bar{E}_{kl} = \delta_{jk} \bar{E}_{il}`, and that the block idempotents
+$`\sum_i \bar{E}(b, i, i)` form a complete family of orthogonal idempotents, as for the matrix units
+of the factors of $`\prod_b M_{n_b}(k)`. Then {lean}`Ē` is the image of a family $`E` in {lean}`R`
+with the same properties. -/
 theorem CompleteOrthogonalIdempotents.lift_matrixUnits_of_ker_le_jacobson {ι : Type*} [Fintype ι]
     {n : ι → Type*} [∀ b, Fintype (n b)] [∀ b, DecidableEq (n b)] {Ē : (b : ι) → n b → n b → S}
     (hc : CompleteOrthogonalIdempotents fun b ↦ ∑ i, Ē b i i)

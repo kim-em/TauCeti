@@ -9,45 +9,60 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 public import TauCeti.RingTheory.Huber.TensorProduct.Rational.Basic
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor products of rational localisation Huber pairs
 
-Let `A → B` and `A → C` be adic homomorphisms of Huber rings, `(B, B⁺)` and `(C, C⁺)` Huber pairs,
-`(D, D⁺) = (B, B⁺) ⊗̂_A (C, C⁺)` their completed tensor product, and `p_B`, `p_C` the maps on
-`Spa` induced by `inl` and `inr`. For rational subsets `U = R(T/s) ⊆ Spa(B, B⁺)` and
-`V = R(T'/s') ⊆ Spa(C, C⁺)`, write `W = p_B⁻¹(R(T/s)) ∩ p_C⁻¹(R(T'/s'))` and `D_W⁺` for the
-rational-localisation plus ring of `D⟨T''/(inl(s) · inr(s'))⟩`
-(`(rationalLocalizationPair Q (UB.completedTensor A UC) hQ _ _ S'' hden'').plus`).
+Let $`A \to B` and $`A \to C` be adic homomorphisms of Huber rings, $`(B, B^+)` and $`(C, C^+)`
+Huber pairs, $`(D, D^+) = (B, B^+) \mathbin{\widehat{\otimes}}_A (C, C^+)` their completed tensor
+product, and $`p_B`, $`p_C` the maps on $`\operatorname{Spa}` induced by
+{forward_lean (ns := TauCeti.Huber.Pair.completedTensor)}`inl` and
+{forward_lean (ns := TauCeti.Huber.Pair.completedTensor)}`inr`. For rational subsets
+$`U = R(T/s) \subseteq \operatorname{Spa}(B, B^+)` and
+$`V = R(T'/s') \subseteq \operatorname{Spa}(C, C^+)`, write
+$`W = p_B^{-1}(R(T/s)) \cap p_C^{-1}(R(T'/s'))` and $`D_W^+` for the rational-localisation plus ring
+of $`D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle`
+($`\operatorname{rationalLocalizationPair}(Q, \operatorname{completedTensor}(UB, A, UC), hQ, \_, \_, S'', hden'')^+`).
 
 This file upgrades the topological ring equivalence
-`TauCeti.Huber.CompletedTensor.completionLocEquiv` (from `Rational.Basic`) between
-`B⟨T/s⟩ ⊗̂_A C⟨T'/s'⟩` and `D⟨T''/(inl(s) · inr(s'))⟩` to Huber pairs without completeness,
-Hausdorffness, Tate or sheafiness hypotheses: it identifies the
-completed tensor plus ring with `D_W⁺` and constructs inverse Huber-pair morphisms
-`toRationalLocalization` and `ofRationalLocalization`.
+{name}`TauCeti.Huber.CompletedTensor.completionLocEquiv` (from
+{module}`TauCeti.RingTheory.Huber.TensorProduct.Rational.Basic`) between
+$`B\langle T/s\rangle \mathbin{\widehat{\otimes}}_A C\langle T'/s'\rangle` and
+$`D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle` to Huber pairs without
+completeness, Hausdorffness, Tate or sheafiness hypotheses: it identifies the completed tensor plus
+ring with $`D_W^+` and constructs inverse Huber-pair morphisms
+{forward (full := TauCeti.Huber.Pair.completedTensor.toRationalLocalization)}`toRationalLocalization`
+and
+{forward (full := TauCeti.Huber.Pair.completedTensor.ofRationalLocalization)}`ofRationalLocalization`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.completedTensor.toRationalLocalization`,
-  `TauCeti.Huber.Pair.completedTensor.ofRationalLocalization`: mutually inverse morphisms of Huber
-  pairs between `(B⟨T/s⟩, B_U⁺) ⊗̂_A (C⟨T'/s'⟩, C_V⁺)` and `(D⟨T''/s''⟩, D_W⁺)`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.toRationalLocalization`,
+  {forward}`TauCeti.Huber.Pair.completedTensor.ofRationalLocalization`: mutually inverse morphisms
+  of Huber pairs between
+  $`(B\langle T/s\rangle, B_U^+) \mathbin{\widehat{\otimes}}_A (C\langle T'/s'\rangle, C_V^+)` and
+  $`(D\langle T''/s''\rangle, D_W^+)`.
 
 ## Main results
 
-* `TauCeti.Huber.Pair.completedTensor.map_plus_completionLocEquiv`: `completionLocEquiv` carries
-  the completed tensor plus ring onto
-  `(rationalLocalizationPair Q (UB.completedTensor A UC) hQ _ _ S'' hden'').plus`, the plus ring
-  `D_W⁺` of `D⟨T''/(inl(s) · inr(s'))⟩`.
+* {forward}`TauCeti.Huber.Pair.completedTensor.map_plus_completionLocEquiv`:
+  {name (full := TauCeti.Huber.CompletedTensor.completionLocEquiv)}`completionLocEquiv` carries the
+  completed tensor plus ring onto
+  $`\operatorname{rationalLocalizationPair}(Q, \operatorname{completedTensor}(UB, A, UC), hQ, \_, \_, S'', hden'')^+`,
+  the plus ring $`D_W^+` of
+  $`D\langle T''/(\operatorname{inl}(s) \cdot \operatorname{inr}(s'))\rangle`.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4, after Definition 2.4.12.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217 (1994),
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217 (1994),
   §3, proof of Proposition 3.7.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and Definition 5.51,
-  §7.5 and §8.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and Definition
+  5.51, §7.5 and §8.1.
 -/
 
 public section
@@ -326,8 +341,9 @@ private theorem completionLocEquiv_symm_plus_le :
         (fun _ hy ↦ O_U.inr_mem_completedTensor_plus (A := A) O_V hy) hc)
       hd
 
-/-- **`completionLocEquiv` maps the plus ring of `(B⟨T/s⟩, B_U⁺) ⊗̂_A (C⟨T'/s'⟩, C_V⁺)` onto the
-plus ring of `D⟨T''/s''⟩`.** -/
+/-- *{name}`completionLocEquiv` maps the plus ring of
+$`(B\langle T/s\rangle, B_U^+) \mathbin{\widehat{\otimes}}_A (C\langle T'/s'\rangle, C_V^+)` onto
+the plus ring of $`D\langle T''/s''\rangle`.* -/
 theorem map_plus_completionLocEquiv :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     (((rationalLocalizationPair P UB hP T s S hden).completedTensor A
@@ -338,8 +354,9 @@ theorem map_plus_completionLocEquiv :
     Subring.map_equiv_eq_of_le_comap _ (completionLocEquiv_plus_le ..)
       (completionLocEquiv_symm_plus_le ..)
 
-/-- Membership in the plus ring of `(B⟨T/s⟩, B_U⁺) ⊗̂_A (C⟨T'/s'⟩, C_V⁺)` is tested in the plus
-ring of `D⟨T''/s''⟩` via `completionLocEquiv`. -/
+/-- Membership in the plus ring of
+$`(B\langle T/s\rangle, B_U^+) \mathbin{\widehat{\otimes}}_A (C\langle T'/s'\rangle, C_V^+)` is
+tested in the plus ring of $`D\langle T''/s''\rangle` via {name}`completionLocEquiv`. -/
 theorem mem_completedTensor_plus_iff_completionLocEquiv :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     ∀ x : CompletedTensor A (Completion S) (Completion S'),
@@ -352,7 +369,8 @@ theorem mem_completedTensor_plus_iff_completionLocEquiv :
       RingEquiv.toRingHom_eq_coe, Subring.mem_map_equiv, RingEquiv.symm_apply_apply]
 
 /-- The forward rational-localisation comparison
-`(B⟨T/s⟩, B_U⁺) ⊗̂_A (C⟨T'/s'⟩, C_V⁺) → (D⟨T''/s''⟩, D_W⁺)` as a morphism of Huber pairs. -/
+$`(B\langle T/s\rangle, B_U^+) \mathbin{\widehat{\otimes}}_A (C\langle T'/s'\rangle, C_V^+) \to (D\langle T''/s''\rangle, D_W^+)`
+as a morphism of Huber pairs. -/
 noncomputable def toRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     Hom ((rationalLocalizationPair P UB hP T s S hden).completedTensor A
@@ -364,7 +382,8 @@ noncomputable def toRationalLocalization :
     map_mem_plus := fun _ hx ↦ (mem_completedTensor_plus_iff_completionLocEquiv ..).mp hx }
 
 /-- The inverse rational-localisation comparison
-`(D⟨T''/s''⟩, D_W⁺) → (B⟨T/s⟩, B_U⁺) ⊗̂_A (C⟨T'/s'⟩, C_V⁺)` as a morphism of Huber pairs. -/
+$`(D\langle T''/s''\rangle, D_W^+) \to (B\langle T/s\rangle, B_U^+) \mathbin{\widehat{\otimes}}_A (C\langle T'/s'\rangle, C_V^+)`
+as a morphism of Huber pairs. -/
 noncomputable def ofRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     Hom (rationalLocalizationPair Q (UB.completedTensor A UC) hQ _ _ S'' hden'')
@@ -377,19 +396,19 @@ noncomputable def ofRationalLocalization :
       (mem_completedTensor_plus_iff_completionLocEquiv P UB T s S hden P' UC T' s' S' hden'
         Q S'' hden'' hP hP' hQ _).mpr (by simpa using hy) }
 
-/-- The underlying ring homomorphism of `toRationalLocalization`. -/
+/-- The underlying ring homomorphism of {name}`toRationalLocalization`. -/
 @[simp] theorem toRingHom_toRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     (toRationalLocalization P UB T s S hden P' UC T' s' S' hden' Q S'' hden'' hP hP' hQ).toRingHom =
       (completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden'').toRingHom := (rfl)
 
-/-- The underlying ring homomorphism of `ofRationalLocalization`. -/
+/-- The underlying ring homomorphism of {name}`ofRationalLocalization`. -/
 @[simp] theorem toRingHom_ofRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     (ofRationalLocalization P UB T s S hden P' UC T' s' S' hden' Q S'' hden'' hP hP' hQ).toRingHom =
       (completionLocEquiv P T s S hden P' T' s' S' hden' Q S'' hden'').symm.toRingHom := (rfl)
 
-/-- `ofRationalLocalization` is a left inverse to `toRationalLocalization`. -/
+/-- {name}`ofRationalLocalization` is a left inverse to {name}`toRationalLocalization`. -/
 @[simp] theorem ofRationalLocalization_comp_toRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     (ofRationalLocalization P UB T s S hden P' UC T' s' S' hden' Q S'' hden'' hP hP' hQ).comp
@@ -398,7 +417,7 @@ noncomputable def ofRationalLocalization :
   withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in by
     ext x; simp
 
-/-- `toRationalLocalization` is a left inverse to `ofRationalLocalization`. -/
+/-- {name}`toRationalLocalization` is a left inverse to {name}`ofRationalLocalization`. -/
 @[simp] theorem toRationalLocalization_comp_ofRationalLocalization :
     withRationalTensorHuber A B C P T s S hden P' T' s' S' hden' Q S'' hden'' in
     (toRationalLocalization P UB T s S hden P' UC T' s' S' hden' Q S'' hden'' hP hP' hQ).comp

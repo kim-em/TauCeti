@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Associator
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 
+set_option doc.verso true
+
 /-!
 # Integral elements and completed tensor associativity
 
@@ -21,9 +23,9 @@ direction: each of the three original plus rings maps into the target plus ring.
 
 ## References
 
-* S. Morel, *Adic spaces*, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
+* S. Morel, _Adic spaces_, §II.3.2, Proposition II.3.2.1 (the completed tensor universal
   property).
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Lemma 3.9(i) (the integral-element subring of the completed tensor).
 -/
 
@@ -127,7 +129,9 @@ theorem assoc_plus :
     refine ⟨(CompletedTensor.assoc A B C D).symm x, ?_, by simp⟩
     exact assoc_symm_plus_le A S T U hx
 
-/-- The completed tensor associator `(B ⊗̂ C) ⊗̂ D → B ⊗̂ (C ⊗̂ D)` as a morphism of Huber pairs. -/
+/-- The completed tensor associator
+$`(B \mathbin{\hat{\otimes}} C) \mathbin{\hat{\otimes}} D \to B \mathbin{\hat{\otimes}} (C \mathbin{\hat{\otimes}} D)`
+as a morphism of Huber pairs. -/
 noncomputable def assocHom :
     Hom ((S.completedTensor A T).completedTensor A U)
       (S.completedTensor A (T.completedTensor A U)) where
@@ -135,8 +139,9 @@ noncomputable def assocHom :
   continuous_toRingHom := CompletedTensor.continuous_assoc A B C D
   map_mem_plus _ hx := (assoc_mem_plus_iff A S T U _).mpr hx
 
-/-- The inverse completed tensor associator `B ⊗̂ (C ⊗̂ D) → (B ⊗̂ C) ⊗̂ D` as a morphism of Huber
-pairs. -/
+/-- The inverse completed tensor associator
+$`B \mathbin{\hat{\otimes}} (C \mathbin{\hat{\otimes}} D) \to (B \mathbin{\hat{\otimes}} C) \mathbin{\hat{\otimes}} D`
+as a morphism of Huber pairs. -/
 noncomputable def assocSymmHom :
     Hom (S.completedTensor A (T.completedTensor A U))
       ((S.completedTensor A T).completedTensor A U) where
@@ -144,12 +149,12 @@ noncomputable def assocSymmHom :
   continuous_toRingHom := CompletedTensor.continuous_assoc_symm A B C D
   map_mem_plus _ hx := assoc_symm_plus_le A S T U hx
 
-/-- The underlying ring map of `assocHom` is the completed tensor associator. -/
+/-- The underlying ring map of {name}`assocHom` is the completed tensor associator. -/
 @[simp]
 theorem toRingHom_assocHom :
     (assocHom A S T U).toRingHom = (CompletedTensor.assoc A B C D).toRingHom := (rfl)
 
-/-- The underlying ring map of `assocSymmHom` is the inverse completed tensor associator. -/
+/-- The underlying ring map of {name}`assocSymmHom` is the inverse completed tensor associator. -/
 @[simp]
 theorem toRingHom_assocSymmHom :
     (assocSymmHom A S T U).toRingHom = (CompletedTensor.assoc A B C D).symm.toRingHom := (rfl)

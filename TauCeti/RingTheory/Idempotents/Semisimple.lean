@@ -10,30 +10,32 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 
 import TauCeti.RingTheory.Idempotents.Lifting.Basic
 
+set_option doc.verso true
+
 /-!
 # Semisimple rings from simple left ideals in corners
 
-Let `φ : R →+* S` be a surjective ring homomorphism whose kernel is nil, and suppose that `R`
-has no infinite family of nonzero orthogonal idempotents. If every nonzero idempotent `e` of `S`
-has a nonzero idempotent `f` in the corner `e S e` generating a simple left ideal `S f`, then
-`S` is a semisimple ring.
+Let $`\varphi : R \to S` be a surjective ring homomorphism whose kernel is nil, and suppose that
+$`R` has no infinite family of nonzero orthogonal idempotents. If every nonzero idempotent $`e` of
+$`S` has a nonzero idempotent $`f` in the corner $`e S e` generating a simple left ideal $`S f`,
+then $`S` is a semisimple ring.
 
-Indeed, starting from `e = 1`, peel off such an `f`, lift it along `φ` to an idempotent of `R`
-in the corresponding corner (`exists_isIdempotentElem_corner_of_ker_isNilpotent`), and
-continue with `e - f`. The left ideals peeled off so far, together with `S e`, span `S`. The
+Indeed, starting from $`e = 1`, peel off such an $`f`, lift it along $`\varphi` to an idempotent of
+$`R` in the corresponding corner ({name}`exists_isIdempotentElem_corner_of_ker_isNilpotent`), and
+continue with $`e - f`. The left ideals peeled off so far, together with $`S e`, span $`S`. The
 lifted idempotents are orthogonal, so the process stops, and then the finitely many simple left
-ideals span `S`. Taking `φ` to be the identity gives the statement for `S` alone. This is the
-argument of Bass, *Finitistic dimension and a homological generalization of semi-primary
-rings*, Trans. Amer. Math. Soc. 95 (1960), proof of Theorem P, (7) implies (1), p. 470, where
-`S = R ⧸ J(R)`, written with corner idempotents in place of minimal right ideals.
+ideals span $`S`. Taking $`\varphi` to be the identity gives the statement for $`S` alone. This is
+the argument of Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+Trans. Amer. Math. Soc. 95 (1960), proof of Theorem P, (7) implies (1), p. 470, where
+$`S = R / J(R)`, written with corner idempotents in place of minimal right ideals.
 -/
 
 public section
 
 variable {R S : Type*} [Ring R] [Ring S]
 
-/-- Let `f` be a sequence of idempotents and `s` a sequence with each `f n` in the corner
-`s n R s n` and `s (n + 1) = s n - f n`. Then the `f n` are orthogonal. -/
+/-- Let {lean}`f` be a sequence of idempotents and {lean}`s` a sequence with each $`f(n)` in the
+corner $`s(n) R s(n)` and {lean}`∀ n, s (n + 1) = s n - f n`. Then the $`f(n)` are orthogonal. -/
 theorem OrthogonalIdempotents.of_succ_eq_sub {s f : ℕ → R} (hf : ∀ n, IsIdempotentElem (f n))
     (hl : ∀ n, s n * f n = f n) (hr : ∀ n, f n * s n = f n)
     (hsucc : ∀ n, s (n + 1) = s n - f n) : OrthogonalIdempotents f := by
@@ -57,10 +59,10 @@ theorem OrthogonalIdempotents.of_succ_eq_sub {s f : ℕ → R} (hf : ∀ n, IsId
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hlt
     rw [← hr (m + k + 1), mul_assoc, (hlater m k).2, mul_zero]
 
-/-- Let `φ : R →+* S` be surjective with nil kernel, and suppose that `R` has no infinite family of
-nonzero orthogonal idempotents. If every nonzero idempotent `e` of `S` has a nonzero idempotent
-`f` with `e * f = f = f * e` such that the left ideal `S f` is simple, then `S` is a semisimple
-ring. -/
+/-- Let {lean}`φ : R →+* S` be surjective with nil kernel, and suppose that {lean}`R` has no
+infinite family of nonzero orthogonal idempotents. If every nonzero idempotent $`e` of {lean}`S` has
+a nonzero idempotent $`f` with $`e \cdot f = f = f \cdot e` such that the left ideal $`S f` is
+simple, then {lean}`S` is a semisimple ring. -/
 theorem IsSemisimpleRing.of_exists_isSimpleModule_span_corner (φ : R →+* S)
     (hφ : Function.Surjective φ) (hker : ∀ x ∈ RingHom.ker φ, IsNilpotent x)
     (hfin : ∀ e : ℕ → R, OrthogonalIdempotents e → ∃ n, e n = 0)

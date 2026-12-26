@@ -24,37 +24,41 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Roots
 import TauCeti.FieldTheory.PurelyInseparable.Embedding
 import TauCeti.FieldTheory.PurelyInseparable.Exponent
 import TauCeti.RingTheory.IntegralClosure.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral closure of a polynomial ring in a purely inseparable extension is finite
 
-Let `R` be a Noetherian Japanese domain, for instance a field, let `P = R[X_1, …, X_r]`, `K` its
-fraction field and `M / K` a finite purely inseparable extension of exponent `e`, `q = p ^ e`. The
-integral closure of `P` in `M` is a finite `P`-module. This is the purely inseparable half of
+Let $`R` be a Noetherian Japanese domain, for instance a field, let $`P = R[X_1, \ldots, X_r]`, $`K`
+its fraction field and $`M / K` a finite purely inseparable extension of exponent $`e`, $`q = p^e`.
+The integral closure of $`P` in $`M` is a finite $`P`-module. This is the purely inseparable half of
 normalization-finiteness, the only part that is genuinely absent from Mathlib (whose
-`IsIntegralClosure.finite` argues through the trace form and needs separability), and it is the
-second paragraph of the proof of Stacks, Lemma 10.161.13 (tag 032O), run once for `r` variables.
+{name}`IsIntegralClosure.finite` argues through the trace form and needs separability), and it is
+the second paragraph of the proof of Stacks, Lemma 10.161.13 (tag 032O), run once for $`r`
+variables.
 
-The argument. Pick a `K`-basis `m_j` of `M` and scale each vector by a denominator of `m_j ^ q`,
-an element of `K`, so that every `m_j ^ q` lies in `P`. Let `F` be the fraction field of `R`,
-let `F' / F` be a finite extension containing `q`-th roots of the finitely many coefficients of
-the `m_j ^ q`, and let `R'` be the integral closure of `R` in `F'`: it is finite over `R` because
-`R` is Japanese, it is integrally closed, and it contains those roots. Let
-`P' = R'[X_1, …, X_r]` be a `P`-algebra through `X_i ↦ X_i ^ q`. Then `P'` is a finite
-`P`-module, integrally closed with fraction field `K'`, and `M` embeds over `K` into `K'` because
-the `q`-th powers of the `m_j` become `q`-th powers there. So the integral closure of `P` in `M`
-maps injectively and `P`-linearly into the integral closure of `P` in `K'`, which is `P'`, and a
-submodule of a finite module over a Noetherian ring is finite.
+The argument. Pick a $`K`-basis $`m_j` of $`M` and scale each vector by a denominator of $`m_j^q`,
+an element of $`K`, so that every $`m_j^q` lies in $`P`. Let $`F` be the fraction field of $`R`, let
+$`F' / F` be a finite extension containing $`q`-th roots of the finitely many coefficients of the
+$`m_j^q`, and let $`R'` be the integral closure of $`R` in $`F'`: it is finite over $`R` because
+$`R` is Japanese, it is integrally closed, and it contains those roots. Let
+$`P' = R'[X_1, \ldots, X_r]` be a $`P`-algebra through $`X_i \mapsto X_i^q`. Then $`P'` is a finite
+$`P`-module, integrally closed with fraction field $`K'`, and $`M` embeds over $`K` into $`K'`
+because the $`q`-th powers of the $`m_j` become $`q`-th powers there. So the integral closure of
+$`P` in $`M` maps injectively and $`P`-linearly into the integral closure of $`P` in $`K'`, which is
+$`P'`, and a submodule of a finite module over a Noetherian ring is finite.
 
 ## Main results
 
-* `IsIntegral.exists_algebraMap_eq_iterateFrobenius`: the `q`-th power of an element
+* {forward}`IsIntegral.exists_algebraMap_eq_iterateFrobenius`: the $`q`-th power of an element
   integral over the (integrally closed) base ring lies in that ring.
-* `TauCeti.IsIntegralClosure.finite_of_forall_exists_pow_eq`: the abstract assembly — an
+* {forward}`TauCeti.IsIntegralClosure.finite_of_forall_exists_pow_eq`: the abstract assembly — an
   integral closure in a purely inseparable extension is finite as soon as some overring finite
-  over the base, and an integral closure of it in a larger field, absorbs the `q`-th powers of a
+  over the base, and an integral closure of it in a larger field, absorbs the $`q`-th powers of a
   generating set.
-* `TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`: the theorem for
+* {forward}`TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`: the theorem for
   polynomial rings over a Noetherian Japanese domain.
 
 ## Provenance
@@ -70,9 +74,10 @@ namespace TauCeti
 universe u
 
 /-- Source: Stacks, Lemma 10.161.13 (tag 032O), proof: "And this integral closure is equal to
-`R′[x^{1/q}]`" — the elementwise input: for `x` integral over an integrally closed domain `A`,
-lying in a purely inseparable extension `M` of its fraction field `K`, the `p ^ n`-th power
-`x ^ (p ^ n)` lies in `K` and is integral over `A`, hence comes from `A`. -/
+$`R'[x^{1/q}]`" — the elementwise input: for {lean}`x` integral over an integrally closed domain
+{lean}`A`, lying in a purely inseparable extension {lean}`M` of its fraction field {lean}`K`, the
+$`p^n`-th power $`x^{p^n}` lies in {lean}`K` and is integral over {lean}`A`, hence comes from
+{lean}`A`. -/
 theorem _root_.IsIntegral.exists_algebraMap_eq_iterateFrobenius {A K M : Type*} [CommRing A]
     [IsIntegrallyClosed A] [Field K] [Algebra A K] [IsFractionRing A K] [Field M] [Algebra K M]
     [Algebra A M] [IsScalarTower A K M] [IsPurelyInseparable.HasExponent K M]
@@ -85,16 +90,17 @@ theorem _root_.IsIntegral.exists_algebraMap_eq_iterateFrobenius {A K M : Type*} 
   rw [IsPurelyInseparable.algebraMap_iterateFrobenius]
   exact hx.pow _
 
-/-- Source: Stacks, Lemma 10.161.13 (tag 032O), proof: "As `R[x]` is Noetherian it suffices to
-show that the integral closure of `R[x]` in `L′(x^{1/q})` is finite over `R[x]`. And this
-integral closure is equal to `R′[x^{1/q}]` … finite over `R[x]`." The abstract assembly. Let `C`
-be the integral closure of a Noetherian ring `A` in a purely inseparable extension `M` of a field
-`K` over `A`, of exponent at most `n`. (In the application `K` is the fraction field of `A`; the
-argument only uses the tower `A → K → M`, so that is not assumed.) Let `A'` be an integral
-closure of `A` in a field `K'` over `K`, finite over `A`, such that for a generating set `s` of
-`M` over `K` the `p ^ n`-th power of each `x ∈ s` (an element of `K`) becomes a `p ^ n`-th power
-of an element of `A'` in `K'`. Then `M` embeds into `K'` over `K`, and `C` is a finite
-`A`-module. -/
+/-- Source: Stacks, Lemma 10.161.13 (tag 032O), proof: "As $`R[x]` is Noetherian it suffices to show
+that the integral closure of $`R[x]` in $`L'(x^{1/q})` is finite over $`R[x]`. And this integral
+closure is equal to $`R'[x^{1/q}]` … finite over $`R[x]`." The abstract assembly. Let {lean}`C` be
+the integral closure of a Noetherian ring {lean}`A` in a purely inseparable extension {lean}`M` of a
+field {lean}`K` over {lean}`A`, of exponent at most {lean}`n`. (In the application {lean}`K` is the
+fraction field of {lean}`A`; the argument only uses the tower $`A \to K \to M`, so that is not
+assumed.) Let {lean}`A'` be an integral closure of {lean}`A` in a field {lean}`K'` over {lean}`K`,
+finite over {lean}`A`, such that for a generating set {lean}`s` of {lean}`M` over {lean}`K` the
+$`p^n`-th power of each $`x \in s` (an element of {lean}`K`) becomes a $`p^n`-th power of an element
+of {lean}`A'` in {lean}`K'`. Then {lean}`M` embeds into {lean}`K'` over {lean}`K`, and {lean}`C` is
+a finite {lean}`A`-module. -/
 theorem IsIntegralClosure.finite_of_forall_exists_pow_eq (A K M C A' K' : Type*) [CommRing A]
     [IsNoetherianRing A] [Field K] [Field M] [Algebra A K] [Algebra K M]
     [Algebra A M] [IsScalarTower A K M] [CommRing C] [Algebra A C] [Algebra C M]
@@ -120,17 +126,18 @@ theorem IsIntegralClosure.finite_of_forall_exists_pow_eq (A K M C A' K' : Type*)
 /-! ### Steps of the polynomial-ring case
 
 The lemmas below are the instance-free steps of
-`IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`, split out to keep that proof
-readable. Its `Algebra`/`IsScalarTower` plumbing is deliberately *not* split out: building those
-instances away from their use site creates diamonds against
-`OreLocalization.instSMulOfIsScalarTower`. -/
+{forward}`IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`, split out to keep that
+proof readable. Its {name}`Algebra`/{name}`IsScalarTower` plumbing is deliberately _not_ split out:
+building those instances away from their use site creates diamonds against
+{name}`OreLocalization.instSMulOfIsScalarTower`. -/
 
-/-- A finite integrally closed extension `R'` of a Japanese domain `R` in which every coefficient
-of each of the finitely many polynomials `g j` has an `m`-th root. Take a finite extension `F'`
-of the fraction field `F` of `R` containing `m`-th roots of these coefficients
-(`exists_finiteDimensional_forall_exists_pow_eq`), and let `R'` be the integral closure of `R`
-in `F'`. It is finite over `R` because `R` is Japanese, and it contains the roots because they
-are integral over `R`. -/
+/-- A finite integrally closed extension $`R'` of a Japanese domain {lean}`R` in which every
+coefficient of each of the finitely many polynomials {lean}`g` has an
+{lean}`m`-th root. Take a finite
+extension $`F'` of the fraction field $`F` of {lean}`R` containing {lean}`m`-th roots of these
+coefficients ({name}`exists_finiteDimensional_forall_exists_pow_eq`), and let $`R'` be the integral
+closure of {lean}`R` in $`F'`. It is finite over {lean}`R` because {lean}`R` is Japanese, and it
+contains the roots because they are integral over {lean}`R`. -/
 private theorem exists_finite_forall_coeff_exists_pow_eq {R : Type u} [CommRing R] [IsDomain R]
     [Ring.IsJapanese R] {σ ι : Type*} [Finite ι] (g : ι → MvPolynomial σ R) {m : ℕ} (hm : 0 < m) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : Algebra R R'),
@@ -157,12 +164,12 @@ private theorem exists_finite_forall_coeff_exists_pow_eq {R : Type u} [CommRing 
   -- the root `y` is integral over `R`, since its `m`-th power comes from `R`
   exact ⟨⟨y, IsIntegral.of_pow hm (hy ▸ isIntegral_algebraMap)⟩, Subtype.ext (by simpa using hy)⟩
 
-/-- Source: Stacks, Lemma 10.161.13 (tag 032O): "If `R` is N-2 then `R[x]` is N-2", second
-paragraph of the proof, for `r` variables at once. **The purely inseparable core of
-normalization-finiteness.** Let `R` be a Noetherian Japanese domain, for instance a field. For
-`P = R[X_1, …, X_r]` with fraction field `K` and a finite purely inseparable extension `M / K`, any
-integral closure `C` of `P` in `M` is a finite `P`-module. No separability is assumed;
-characteristic zero is the case `q = 1`. -/
+/-- Source: Stacks, Lemma 10.161.13 (tag 032O): "If {lean}`R` is N-2 then $`R[x]` is N-2", second
+paragraph of the proof, for $`r` variables at once. *The purely inseparable core of
+normalization-finiteness.* Let {lean}`R` be a Noetherian Japanese domain, for instance a field. For
+$`P = R[X_1, \ldots, X_r]` with fraction field {lean}`K` and a finite purely inseparable extension
+$`M / K`, any integral closure {lean}`C` of $`P` in {lean}`M` is a finite $`P`-module. No
+separability is assumed; characteristic zero is the case $`q = 1`. -/
 theorem IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable (R : Type*) [CommRing R]
     [IsDomain R] [IsNoetherianRing R] [Ring.IsJapanese R]
     {σ : Type*} [Finite σ] (K M : Type*) [Field K] [Field M] [Algebra (MvPolynomial σ R) K]

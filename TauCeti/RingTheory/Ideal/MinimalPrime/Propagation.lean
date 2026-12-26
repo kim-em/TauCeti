@@ -10,36 +10,41 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Propagating a property along the minimal primes of an ideal
 
-Let `R` be a commutative ring, `𝔰` an ideal of `R` and `D₁` a natural number. Write
-`dim 𝔭 = dim (R ⧸ 𝔭)`. The minimal primes of `𝔰` are its *components*, and two components `P, Q`
-are *adjacent* when `dim (R ⧸ (P + Q)) ≥ D₁`. This file proves that a property of primes
-(membership in a set `Good ⊆ Spec R`) propagates from one prime of large dimension to every
-minimal prime of `R` in a set `TI`, provided the components are connected by chains of
-adjacencies, and that two local propagation statements hold at a supply of *nice* primes: one for
-nice primes in `TI` (in the application, primes of irreducible type), and one, along chains of
-*links*, for nice primes in a set `TE` (primes of reducible type). Two nice primes of `TE` are
-linked when some *thick* component lies in both.
+Let $`R` be a commutative ring, $`\mathfrak{s}` an ideal of $`R` and $`D_1` a natural number. Write
+$`\dim \mathfrak{p} = \dim (R / \mathfrak{p})`. The minimal primes of $`\mathfrak{s}` are its
+_components_, and two components $`P, Q` are _adjacent_ when $`\dim (R / (P + Q)) \ge D_1`. This
+file proves that a property of primes (membership in a set
+$`\mathrm{Good} \subseteq \operatorname{Spec} R`) propagates from one prime of large dimension to
+every minimal prime of $`R` in a set $`\mathrm{TI}`, provided the components are connected by chains
+of adjacencies, and that two local propagation statements hold at a supply of _nice_ primes: one for
+nice primes in $`\mathrm{TI}` (in the application, primes of irreducible type), and one, along
+chains of _links_, for nice primes in a set $`\mathrm{TE}` (primes of reducible type). Two nice
+primes of $`\mathrm{TE}` are linked when some _thick_ component lies in both.
 
 This is the combinatorial core of the propagation of modularity from one irreducible component of
 the spectrum of a deformation ring to all of them, along components that meet in large dimension
-(the key proposition of Skinner and Wiles in the residually reducible case): `Good` is the set of
-pro-modular primes, and the two local statements come from patching at the nice primes.
+(the key proposition of Skinner and Wiles in the residually reducible case): $`\mathrm{Good}` is the
+set of pro-modular primes, and the two local statements come from patching at the nice primes.
 
 ## Main results
 
-* `TauCeti.mem_of_mem_minimalPrimes_of_propagation`: if some good prime of `TI` has dimension at
-  least `D₁`, then every minimal prime of `R` lying in `TI` is good.
+* {forward}`TauCeti.mem_of_mem_minimalPrimes_of_propagation`: if some good prime of
+  $`\mathrm{TI}` has dimension at least $`D_1`, then every minimal prime of $`R`
+  lying in $`\mathrm{TI}` is good.
 
 ## References
 
-* C. Skinner and A. Wiles, *Residually reducible representations and modular forms*, Publ. Math.
+* C. Skinner and A. Wiles, _Residually reducible representations and modular forms_, Publ. Math.
   IHÉS 89 (1999).
-* The formal proof of the Riemann hypothesis by L. Alpöge (2026), whose propagation statement
-  `UpperTheory.V.Pr.locProp` has these hypotheses and whose invariant along the chains of
+* The formal proof of the Riemann hypothesis by L. Alpöge (2026), whose propagation statement (the
+  source's local propagation lemma) has these hypotheses and whose invariant along the chains of
   adjacent components is the one used here.
 -/
 
@@ -52,20 +57,20 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] {TI TE Good Nice Thick : Set (PrimeSpectrum R)} {𝔰 : Ideal R}
   {D₁ : ℕ} {L : PrimeSpectrum R → PrimeSpectrum R → Prop}
 
-/-- A nice prime of `TE` reached, along a chain for `L`, from a nice prime of `TE` that has a good
-generization in `TI`. -/
+/-- A nice prime of {lean}`TE` reached, along a chain for {lean}`L`, from a nice prime of {lean}`TE`
+that has a good generization in {lean}`TI`. -/
 private def Reached (TI TE Good Nice : Set (PrimeSpectrum R))
     (L : PrimeSpectrum R → PrimeSpectrum R → Prop) (n : PrimeSpectrum R) : Prop :=
   n ∈ Nice ∧ n ∈ TE ∧ ∃ n₀ ∈ Nice, n₀ ∈ TE ∧ (∃ 𝔭 ≤ n₀, 𝔭 ∈ TI ∧ 𝔭 ∈ Good) ∧
     Relation.ReflTransGen L n₀ n
 
 /-- The invariant carried along chains of adjacent components: the component is good and in
-`TI`, or it is thick and lies in a reached prime. -/
+{lean}`TI`, or it is thick and lies in a reached prime. -/
 private def PropagationInv (TI TE Good Nice Thick : Set (PrimeSpectrum R))
     (L : PrimeSpectrum R → PrimeSpectrum R → Prop) (Q : PrimeSpectrum R) : Prop :=
   Q ∈ Good ∧ Q ∈ TI ∨ Q ∈ Thick ∧ ∃ n, Reached TI TE Good Nice L n ∧ Q ≤ n
 
-/-- A prime in `TI` below a reached prime is good. -/
+/-- A prime in {lean}`TI` below a reached prime is good. -/
 private theorem mem_of_le_reached
     (hP23 : ∀ p q, p ∈ Nice → p ∈ TE → q ∈ Nice → q ∈ TE → Relation.ReflTransGen L p q →
       (∃ 𝔭 ≤ p, 𝔭 ∈ TI ∧ 𝔭 ∈ Good) → ∀ 𝔮 ≤ q, 𝔮 ∈ TI → 𝔮 ∈ Good)
@@ -74,7 +79,7 @@ private theorem mem_of_le_reached
   obtain ⟨hnN, hnE, n₀, hN₀, hE₀, hgen, hchain⟩ := hn
   exact hP23 n₀ n hN₀ hE₀ hnN hnE hchain hgen 𝔮 h𝔮n h𝔮
 
-/-- A component in `TI` or thick, below a reached prime, satisfies the invariant. -/
+/-- A component in {lean}`TI` or thick, below a reached prime, satisfies the invariant. -/
 private theorem propagationInv_of_le_reached
     (hP23 : ∀ p q, p ∈ Nice → p ∈ TE → q ∈ Nice → q ∈ TE → Relation.ReflTransGen L p q →
       (∃ 𝔭 ≤ p, 𝔭 ∈ TI ∧ 𝔭 ∈ Good) → ∀ 𝔮 ≤ q, 𝔮 ∈ TI → 𝔮 ∈ Good)
@@ -84,8 +89,8 @@ private theorem propagationInv_of_le_reached
   · exact .inl ⟨mem_of_le_reached hP23 hn hQn hQI, hQI⟩
   · exact .inr ⟨hQ.resolve_left hQI, n, hn, hQn⟩
 
-/-- A component below a good prime `𝔮` of dimension at least `D₁` which has a good generization
-in `TI` satisfies the invariant. -/
+/-- A component below a good prime {lean}`𝔮` of dimension at least {lean}`D₁` which has a good
+generization in {lean}`TI` satisfies the invariant. -/
 private theorem propagationInv_of_le_mem
     (hGood : ∀ ⦃𝔭 𝔮 : PrimeSpectrum R⦄, 𝔭 ∈ Good → 𝔭 ≤ 𝔮 → 𝔮 ∈ Good)
     (hTI : ∀ ⦃𝔭 𝔮 : PrimeSpectrum R⦄, 𝔮 ∈ TI → 𝔭 ≤ 𝔮 → 𝔭 ∈ TI)
@@ -112,25 +117,26 @@ private theorem propagationInv_of_le_mem
   · exact propagationInv_of_le_reached hP23 hQ
       ⟨hnN, hnE, n, hnN, hnE, ⟨𝔭, h𝔭𝔮.trans h𝔮n, h𝔭, h𝔭G⟩, .refl⟩ (hQ𝔮.trans h𝔮n)
 
-/-- **Propagation along components.** Let `R` be a commutative ring, `TI, TE, Good, Nice, Thick`
-sets of primes of `R`, `𝔰` an ideal of `R` and `D₁` a natural number. Call the minimal primes of
-`𝔰` *components*, two components `P, Q` *adjacent* when `dim (R ⧸ (P + Q)) ≥ D₁`, and two nice
-primes of `TE` *linked* when some thick component lies in both. Assume that
+/-- *Propagation along components.* Let {lean}`R` be a commutative ring, {lean}`TI`, {lean}`TE`,
+{lean}`Good`, {lean}`Nice`, {lean}`Thick` sets of primes of {lean}`R`, {lean}`𝔰` an ideal of
+{lean}`R` and {lean}`D₁` a natural number. Call the minimal primes of {lean}`𝔰` _components_, two
+components $`P, Q` _adjacent_ when $`\dim (R / (P + Q)) \ge D_1`, and two nice primes of {lean}`TE`
+_linked_ when some thick component lies in both. Assume that
 
-* `Good` is stable under specialization and `TI` under generization;
-* every nice prime lies in `TI` or in `TE`;
-* every good prime `𝔭` with `dim (R ⧸ 𝔭) ≥ D₁` lies in a nice prime;
-* every prime `𝔭` with `dim (R ⧸ 𝔭) ≥ D₁` containing a thick component lies in a nice prime of
-  `TE`;
-* the minimal primes of `R` lying in `TI` are components;
+* {lean}`Good` is stable under specialization and {lean}`TI` under generization;
+* every nice prime lies in {lean}`TI` or in {lean}`TE`;
+* every good prime {lean}`𝔭` with $`\dim (R / \mathfrak{p}) \ge D_1` lies in a nice prime;
+* every prime {lean}`𝔭` with $`\dim (R / \mathfrak{p}) \ge D_1` containing a thick component lies in
+  a nice prime of {lean}`TE`;
+* the minimal primes of {lean}`R` lying in {lean}`TI` are components;
 * any two components are joined by a chain of adjacent components;
-* every component lies in `TI` or is thick;
-* (P1) every generization of a good nice prime of `TI` is good;
-* (P23) if nice primes `p, q` of `TE` are joined by a chain of links and some generization of `p` in
-  `TI` is good, then every generization of `q` in `TI` is good.
+* every component lies in {lean}`TI` or is thick;
+* (P1) every generization of a good nice prime of {lean}`TI` is good;
+* (P23) if nice primes $`p, q` of {lean}`TE` are joined by a chain of links and some generization of
+  $`p` in {lean}`TI` is good, then every generization of $`q` in {lean}`TI` is good.
 
-If some good prime of `TI` has `dim (R ⧸ 𝔭) ≥ D₁`, then every minimal prime of `R` lying in `TI`
-is good. -/
+If some good prime of {lean}`TI` has $`\dim (R / \mathfrak{p}) \ge D_1`, then every minimal prime of
+{lean}`R` lying in {lean}`TI` is good. -/
 theorem mem_of_mem_minimalPrimes_of_propagation
     (hGood : ∀ ⦃𝔭 𝔮 : PrimeSpectrum R⦄, 𝔭 ∈ Good → 𝔭 ≤ 𝔮 → 𝔮 ∈ Good)
     (hTI : ∀ ⦃𝔭 𝔮 : PrimeSpectrum R⦄, 𝔮 ∈ TI → 𝔭 ≤ 𝔮 → 𝔭 ∈ TI)

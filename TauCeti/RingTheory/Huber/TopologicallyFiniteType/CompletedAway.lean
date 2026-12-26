@@ -11,48 +11,57 @@ public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Flat
 import TauCeti.RingTheory.AdicCompletion.AlgHom
 import TauCeti.RingTheory.Flat.LocalCriterion
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Saturated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed localisations of algebras topologically of finite presentation
 
-Let `O` be a complete valuation ring of rank one with pseudouniformiser `ϖ`
-(`TauCeti.Huber.IsCompleteRankOneBase O ϖ`), not necessarily noetherian, and let `A` be an
-`O`-algebra topologically of finite presentation. For `f ∈ A`, the *completed localisation*
-`A⟨f⁻¹⟩` is the `ϖ`-adic completion of the localisation `A_f`. It is the ring of functions on the
-open formal subscheme `D(f)` of `Spf A`, and the restriction maps of the structure sheaf of an
-admissible formal scheme are the maps `A → A⟨f⁻¹⟩`.
+Let $`O` be a complete valuation ring of rank one with pseudouniformiser $`\varpi`
+({name}`TauCeti.Huber.IsCompleteRankOneBase` of $`O` and $`\varpi`), not necessarily noetherian,
+and let $`A` be an
+$`O`-algebra topologically of finite presentation. For $`f \in A`, the _completed localisation_
+$`A\langle f^{-1}\rangle` is the $`\varpi`-adic completion of the localisation $`A_f`. It is the
+ring of functions on the open formal subscheme $`D(f)` of $`\operatorname{Spf} A`, and the
+restriction maps of the structure sheaf of an admissible formal scheme are the maps
+$`A \to A\langle f^{-1}\rangle`.
 
-This file shows that `A⟨f⁻¹⟩` is again topologically of finite presentation over `O`, and that it
-is flat over `A` (Bosch–Lütkebohmert I, §1, Lemma 1.6 and the description of `A⟨f⁻¹⟩` before
-Proposition 1.7). No noetherian hypothesis is made, and `A` may have `ϖ`-torsion.
+This file shows that $`A\langle f^{-1}\rangle` is again topologically of finite presentation over
+$`O`, and that it is flat over $`A` (Bosch–Lütkebohmert I, §1, Lemma 1.6 and the description of
+$`A\langle f^{-1}\rangle` before Proposition 1.7). No noetherian hypothesis is made, and $`A` may
+have $`\varpi`-torsion.
 
 ## Main results
 
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.adicCompletion_localizationAway`: the
-  `ϖ`-adic completion of `A_f` is topologically of finite presentation over `O`.
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.flat_adicCompletion_localizationAway`: it is
-  flat over `A`.
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.completedAway_flat`: when `A` carries its
-  `ϖ`-adic topology, the completed localisation `TauCeti.AdicRing.CompletedAway A f` is flat over
-  `A`.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.adicCompletion_localizationAway`: the
+  $`\varpi`-adic completion of $`A_f` is topologically of finite presentation over $`O`.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.flat_adicCompletion_localizationAway`:
+  it is flat over $`A`.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.completedAway_flat`: when $`A` carries
+  its $`\varpi`-adic topology, the completed localisation {name}`TauCeti.AdicRing.CompletedAway` of
+  $`A` and $`f` is flat over $`A`.
 
 ## Implementation notes
 
-Write `A` as a quotient of `O⟨X₁, …, Xₙ⟩ = lim_m (O ⧸ ϖ^m)[X₁, …, Xₙ]` by a finitely generated ideal
-`𝔞`, and choose `g ∈ O⟨X⟩` mapping to `f`. The algebra `C = O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)` is
-topologically of finite presentation, hence `ϖ`-adically complete. Sending `Xᵢ` to the image of
-`Xᵢ` and `Y` to `f⁻¹` gives a map `C → A⟨f⁻¹⟩`. Its inverse is the map out of the completion
-`A⟨f⁻¹⟩` into the complete ring `C` extending `A_f → C`, which exists because `f = g` is a unit in
-`C`. Both composites are identities because maps out of an adic completion into a separated ring
-are determined on the uncompleted ring.
+Write $`A` as a quotient of
+$`O\langle X_1, \ldots, X_n\rangle = \lim_m (O / \varpi^m)[X_1, \ldots, X_n]` by a finitely
+generated ideal $`\mathfrak{a}`, and choose $`g \in O\langle X\rangle` mapping to $`f`. The algebra
+$`C = O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)` is topologically of finite
+presentation, hence $`\varpi`-adically complete. Sending $`X_i` to the image of $`X_i` and $`Y` to
+$`f^{-1}` gives a map $`C \to A\langle f^{-1}\rangle`. Its inverse is the map out of the completion
+$`A\langle f^{-1}\rangle` into the complete ring $`C` extending $`A_f \to C`, which exists because
+$`f = g` is a unit in $`C`. Both composites are identities because maps out of an adic completion
+into a separated ring are determined on the uncompleted ring.
 
 Flatness then follows from Bosch–Lütkebohmert's criterion
-`TauCeti.Huber.IsTopologicallyFinitePresentation.flat_iff_forall_flat_quotient`: modulo `ϖ ^ m`,
-the completion `A⟨f⁻¹⟩` is the localisation `A_f ⧸ ϖ ^ m A_f`, which is flat over `A ⧸ ϖ ^ m A`.
+{name}`TauCeti.Huber.IsTopologicallyFinitePresentation.flat_iff_forall_flat_quotient`: modulo
+$`\varpi^m`, the completion $`A\langle f^{-1}\rangle` is the localisation $`A_f / \varpi^m A_f`,
+which is flat over $`A / \varpi^m A`.
 
 ## References
 
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*, Math. Ann. 295
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_, Math. Ann. 295
   (1993), §1, Lemma 1.6 and the paragraph before Proposition 1.7, pp. 295–296.
 -/
 
@@ -64,18 +73,18 @@ namespace TauCeti.Huber
 
 variable {O : Type*} [CommRing O] (ϖ : O)
 
-/-- The restricted power-series algebra `O⟨X₁, …, Xₙ⟩`, in its inverse-limit form
-`lim_m (O ⧸ ϖ ^ m)[X₁, …, Xₙ]`. -/
+/-- The restricted power-series algebra $`O\langle X_1, \ldots, X_n\rangle`, in its inverse-limit
+form $`\lim_m (O / \varpi^m)[X_1, \ldots, X_n]`. -/
 private abbrev PolyCompletion (n : ℕ) : Type _ :=
   AdicCompletion ((Ideal.span {ϖ}).map (MvPolynomial.C (σ := Fin n) (R := O)))
     (MvPolynomial (Fin n) O)
 
-/-- The variable `Xᵢ` of `O⟨X₁, …, Xₙ⟩`. -/
+/-- The variable $`X_i` of $`O\langle X_1, \ldots, X_n\rangle`. -/
 private noncomputable abbrev polyX {n : ℕ} (i : Fin n) : PolyCompletion ϖ n :=
   algebraMap (MvPolynomial (Fin n) O) (PolyCompletion ϖ n) (MvPolynomial.X i)
 
-/-- An `O`-algebra homomorphism out of `O⟨X₁, …, Xₙ⟩` into a `ϖ`-adically separated `O`-algebra
-is determined by its values on the variables. -/
+/-- An {lean}`O`-algebra homomorphism out of $`O\langle X_1, \ldots, X_n\rangle` into a
+{lean}`ϖ`-adically separated {lean}`O`-algebra is determined by its values on the variables. -/
 private theorem polyCompletion_algHom_ext {T : Type*} [CommRing T] [Algebra O T]
     [IsHausdorff (Ideal.span {algebraMap O T ϖ}) T] {n : ℕ} {φ₁ φ₂ : PolyCompletion ϖ n →ₐ[O] T}
     (h : ∀ i, φ₁ (polyX ϖ i) = φ₂ (polyX ϖ i)) :
@@ -89,13 +98,13 @@ section Presentation
 
 variable {n : ℕ}
 
-/-- The inclusion `O⟨X₁, …, Xₙ⟩ → O⟨X₁, …, Xₙ, Y⟩`. -/
+/-- The inclusion $`O\langle X_1, \ldots, X_n\rangle \to O\langle X_1, \ldots, X_n, Y\rangle`. -/
 private noncomputable def renameCastSucc (n : ℕ) :
     PolyCompletion ϖ n →ₐ[O] PolyCompletion ϖ (n + 1) :=
   mapₐ (MvPolynomial.rename (R := O) Fin.castSucc) <| by
     simp [Ideal.map_span]
 
-/-- The variable `Y` of `O⟨X₁, …, Xₙ, Y⟩`. -/
+/-- The variable $`Y` of $`O\langle X_1, \ldots, X_n, Y\rangle`. -/
 private noncomputable abbrev varY (n : ℕ) : PolyCompletion ϖ (n + 1) :=
   polyX ϖ (Fin.last n)
 
@@ -103,8 +112,8 @@ private theorem renameCastSucc_polyX (i : Fin n) :
     renameCastSucc ϖ n (polyX ϖ i) = polyX ϖ i.castSucc := by
   simp [renameCastSucc, AdicCompletion.algebraMap_apply]
 
-/-- The ideal `(𝔞, g Y - 1)` of `O⟨X₁, …, Xₙ, Y⟩` presenting the completed localisation, where
-`𝔞` is the kernel of `π`. -/
+/-- The ideal $`(\mathfrak{a}, g Y - 1)` of $`O\langle X_1, \ldots, X_n, Y\rangle` presenting the
+completed localisation, where $`\mathfrak{a}` is the kernel of {lean}`π`. -/
 private noncomputable def presentationIdeal (π : PolyCompletion ϖ n →ₐ[O] A)
     (g : PolyCompletion ϖ n) : Ideal (PolyCompletion ϖ (n + 1)) :=
   (RingHom.ker (π : PolyCompletion ϖ n →+* A)).map
@@ -116,7 +125,7 @@ private theorem fg_presentationIdeal {π : PolyCompletion ϖ n →ₐ[O] A}
     (g : PolyCompletion ϖ n) : (presentationIdeal ϖ π g).FG :=
   Submodule.FG.sup (Ideal.FG.map hker _) (Submodule.fg_span_singleton _)
 
-/-- The `ϖ`-adic completion `A⟨f⁻¹⟩` of `A_f`. -/
+/-- The {lean}`ϖ`-adic completion $`A\langle f^{-1}\rangle` of $`A_f`. -/
 private abbrev AwayCompletion (f : A) : Type _ :=
   AdicCompletion ((Ideal.span {algebraMap O A ϖ}).map (algebraMap A (Localization.Away f)))
     (Localization.Away f)
@@ -135,13 +144,14 @@ private instance isAdicComplete_awayCompletion (f : A) :
     IsAdicComplete (Ideal.span {algebraMap O (AwayCompletion ϖ f) ϖ}) (AwayCompletion ϖ f) :=
   map_algebraMap_eq ϖ f ▸ AdicCompletion.isAdicComplete_self _ (fg_map_algebraMap ϖ f)
 
-/-- The values `π(X₁), …, π(Xₙ), f⁻¹` in `A_f`. -/
+/-- The values $`\pi(X_1), \ldots, \pi(X_n), f^{-1}` in $`A_f`. -/
 private noncomputable def awayPoint (π : PolyCompletion ϖ n →ₐ[O] A) (f : A) :
     Fin (n + 1) → Localization.Away f :=
   Fin.snoc (α := fun _ ↦ Localization.Away f) (fun i ↦ algebraMap A _ (π (polyX ϖ i)))
     (IsLocalization.Away.invSelf f)
 
-/-- The map `O⟨X₁, …, Xₙ, Y⟩ → A⟨f⁻¹⟩` sending `Xᵢ` to `π(Xᵢ)` and `Y` to `f⁻¹`. -/
+/-- The map $`O\langle X_1, \ldots, X_n, Y\rangle \to A\langle f^{-1}\rangle` sending $`X_i` to
+$`\pi(X_i)` and $`Y` to $`f^{-1}`. -/
 private noncomputable def toAway (π : PolyCompletion ϖ n →ₐ[O] A) (f : A) :
     PolyCompletion ϖ (n + 1) →ₐ[O] AwayCompletion ϖ f :=
   mapₐ (MvPolynomial.aeval (awayPoint ϖ π f)) <| by
@@ -179,11 +189,12 @@ private theorem presentationIdeal_le_ker {π : PolyCompletion ϖ n →ₐ[O] A} 
     rw [IsScalarTower.algebraMap_apply A (Localization.Away f), ← map_mul]
     simp
 
-/-- The presented algebra `O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)`. -/
+/-- The presented algebra $`O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)`. -/
 private abbrev Presented (π : PolyCompletion ϖ n →ₐ[O] A) (g : PolyCompletion ϖ n) : Type _ :=
   PolyCompletion ϖ (n + 1) ⧸ presentationIdeal ϖ π g
 
-/-- The map `O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1) → A⟨f⁻¹⟩`. -/
+/-- The map
+$`O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1) \to A\langle f^{-1}\rangle`. -/
 private noncomputable def presentedToAway {π : PolyCompletion ϖ n →ₐ[O] A} {f : A}
     {g : PolyCompletion ϖ n} (hg : π g = f) : Presented ϖ π g →ₐ[O] AwayCompletion ϖ f :=
   Ideal.Quotient.liftₐ _ (toAway ϖ π f) fun _ hx ↦ presentationIdeal_le_ker ϖ hg hx
@@ -193,7 +204,9 @@ private theorem presentedToAway_mk {π : PolyCompletion ϖ n →ₐ[O] A} {f : A
     presentedToAway ϖ hg (Ideal.Quotient.mk _ x) = toAway ϖ π f x :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- The map `A = O⟨X₁, …, Xₙ⟩ ⧸ 𝔞 → O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)`. -/
+/-- The map
+$`A = O\langle X_1, \ldots, X_n\rangle / \mathfrak{a} \to O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)`.
+-/
 private noncomputable def ofPresented {π : PolyCompletion ϖ n →ₐ[O] A}
     (hπ : Function.Surjective π) (g : PolyCompletion ϖ n) : A →ₐ[O] Presented ϖ π g :=
   (Ideal.quotientMapₐ (presentationIdeal ϖ π g) (renameCastSucc ϖ n)
@@ -211,7 +224,8 @@ private theorem ofPresented_mul_varY {π : PolyCompletion ϖ n →ₐ[O] A}
   rw [← hg, ofPresented_apply, ← map_mul, Ideal.Quotient.mk_eq_one_iff_sub_mem]
   exact Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)
 
-/-- The map `A_f → O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)` extending `ofPresented`. -/
+/-- The map $`A_f \to O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)` extending
+{name}`ofPresented`. -/
 private noncomputable def awayToPresented {π : PolyCompletion ϖ n →ₐ[O] A}
     (hπ : Function.Surjective π) {f : A} {g : PolyCompletion ϖ n} (hg : π g = f) :
     Localization.Away f →ₐ[O] Presented ϖ π g :=
@@ -236,7 +250,8 @@ variable [IsDomain O] [ValuationRing O] [TopologicalSpace O] [NonarchimedeanRing
   [IsCompleteRankOneBase O ϖ]
 
 omit [IsDomain O] [ValuationRing O] in
-/-- `O⟨X₁, …, Xₙ⟩` is topologically of finite presentation, in its inverse-limit form. -/
+/-- $`O\langle X_1, \ldots, X_n\rangle` is topologically of finite presentation, in its
+inverse-limit form. -/
 private theorem isTopologicallyFinitePresentation_polyCompletion (n : ℕ) :
     IsTopologicallyFinitePresentation O (PolyCompletion ϖ n) :=
   isTopologicallyFinitePresentation_adicCompletion_mvPolynomial
@@ -249,8 +264,10 @@ private theorem isTopologicallyFinitePresentation_presented {π : PolyCompletion
   (isTopologicallyFinitePresentation_polyCompletion ϖ (n + 1)).quotient
     (fg_presentationIdeal ϖ hker g)
 
-/-- The inverse map `A⟨f⁻¹⟩ → O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)`, extending `awayToPresented` to the
-completion of `A_f`; it exists because the target is `ϖ`-adically complete. -/
+/-- The inverse map
+$`A\langle f^{-1}\rangle \to O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)`,
+extending {name}`awayToPresented` to the completion of $`A_f`; it exists because the target is
+{lean}`ϖ`-adically complete. -/
 private noncomputable def awayToPresented' {π : PolyCompletion ϖ n →ₐ[O] A}
     (hπ : Function.Surjective π) (hker : (RingHom.ker (π : PolyCompletion ϖ n →+* A)).FG) {f : A}
     {g : PolyCompletion ϖ n}
@@ -307,7 +324,8 @@ private theorem presentedToAway_comp_awayToPresented' {π : PolyCompletion ϖ n 
     toAway_renameCastSucc]
   exact IsScalarTower.algebraMap_apply A (Localization.Away f) _ _
 
-/-- The completed localisation is isomorphic to `O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)`. -/
+/-- The completed localisation is isomorphic to
+$`O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)`. -/
 private noncomputable def presentedEquiv {π : PolyCompletion ϖ n →ₐ[O] A}
     (hπ : Function.Surjective π) (hker : (RingHom.ker (π : PolyCompletion ϖ n →+* A)).FG) {f : A}
     {g : PolyCompletion ϖ n}
@@ -321,10 +339,11 @@ end Presentation
 variable [IsDomain O] [ValuationRing O] [TopologicalSpace O] [NonarchimedeanRing O]
   [IsCompleteRankOneBase O ϖ]
 
-/-- **Completed localisations of algebras topologically of finite presentation are topologically
-of finite presentation.** If `A` is topologically of finite presentation over `O` and `f ∈ A`,
-then so is the `ϖ`-adic completion `A⟨f⁻¹⟩` of `A_f`: it is
-`O⟨X₁, …, Xₙ, Y⟩ ⧸ (𝔞, g Y - 1)` for a presentation `A = O⟨X₁, …, Xₙ⟩ ⧸ 𝔞` and a lift `g` of `f`
+/-- *Completed localisations of algebras topologically of finite presentation are topologically of
+finite presentation.* If {lean}`A` is topologically of finite presentation over {lean}`O` and
+$`f \in A`, then so is the {lean}`ϖ`-adic completion $`A\langle f^{-1}\rangle` of $`A_f`: it is
+$`O\langle X_1, \ldots, X_n, Y\rangle / (\mathfrak{a}, g Y - 1)` for a presentation
+$`A = O\langle X_1, \ldots, X_n\rangle / \mathfrak{a}` and a lift $`g` of {lean}`f`
 (Bosch–Lütkebohmert I, §1, before Proposition 1.7). -/
 theorem IsTopologicallyFinitePresentation.adicCompletion_localizationAway
     (hA : IsTopologicallyFinitePresentation O A) (f : A) :
@@ -337,10 +356,11 @@ theorem IsTopologicallyFinitePresentation.adicCompletion_localizationAway
   exact (isTopologicallyFinitePresentation_presented ϖ hker g).of_algEquiv
     (presentedEquiv ϖ hπ hker hg)
 
-/-- **Completed localisations of algebras topologically of finite presentation are flat.** If `A`
-is topologically of finite presentation over `O` and `f ∈ A`, then the `ϖ`-adic completion
-`A⟨f⁻¹⟩` of `A_f` is flat over `A` (Bosch–Lütkebohmert I, §1, the consequence of Lemma 1.6 for
-`A → A⟨f⁻¹⟩`). Neither `O` nor `A` need be noetherian, and `A` may have `ϖ`-torsion. -/
+/-- *Completed localisations of algebras topologically of finite presentation are flat.* If
+{lean}`A` is topologically of finite presentation over {lean}`O` and $`f \in A`, then the
+{lean}`ϖ`-adic completion $`A\langle f^{-1}\rangle` of $`A_f` is flat over {lean}`A`
+(Bosch–Lütkebohmert I, §1, the consequence of Lemma 1.6 for $`A \to A\langle f^{-1}\rangle`).
+Neither {lean}`O` nor {lean}`A` need be noetherian, and {lean}`A` may have {lean}`ϖ`-torsion. -/
 theorem IsTopologicallyFinitePresentation.flat_adicCompletion_localizationAway
     (hA : IsTopologicallyFinitePresentation O A) (f : A) :
     Module.Flat A
@@ -352,10 +372,11 @@ theorem IsTopologicallyFinitePresentation.flat_adicCompletion_localizationAway
     ((AdicCompletion.quotientPowSMulTopEquiv (Submodule.fg_span_singleton _)
       m).extendScalarsOfSurjective Ideal.Quotient.mk_surjective)
 
-/-- **Completed localisations of algebras topologically of finite presentation are flat.** Let `A`
-be topologically of finite presentation over `O`, carrying its `ϖ`-adic topology. Then the
-completed localisation `A⟨f⁻¹⟩ = TauCeti.AdicRing.CompletedAway A f` is flat over `A`
-(Bosch–Lütkebohmert I, §1, Lemma 1.6 and the paragraph before Proposition 1.7, pp. 295–296). -/
+/-- *Completed localisations of algebras topologically of finite presentation are flat.* Let
+{lean}`A` be topologically of finite presentation over {lean}`O`, carrying its {lean}`ϖ`-adic
+topology. Then the completed localisation $`A\langle f^{-1}\rangle` =
+{lean}`TauCeti.AdicRing.CompletedAway A f` is flat over {lean}`A` (Bosch–Lütkebohmert I, §1, Lemma
+1.6 and the paragraph before Proposition 1.7, pp. 295–296). -/
 theorem IsTopologicallyFinitePresentation.completedAway_flat
     [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
     (hA : IsTopologicallyFinitePresentation O A)

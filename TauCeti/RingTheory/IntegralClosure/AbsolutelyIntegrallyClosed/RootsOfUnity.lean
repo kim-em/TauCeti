@@ -10,26 +10,34 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed.Unit
 
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.RootsOfUnity.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible systems of roots of unity in absolutely integrally closed rings
 
-In any absolutely integrally closed commutative ring `A`, every cyclotomic polynomial `Φ_n`
-(`n ≠ 0`) has a root, which is a unit; combining this with `ℕ`-rootability of `Aˣ` produces a
-compatible system of roots of unity `χ : Multiplicative ℚ →* Aˣ` with `χ (ofAdd 1) = 1` and
-`χ (ofAdd (n : ℚ)⁻¹)` a root of `Φ_n`.
+In any absolutely integrally closed commutative ring $`A`, every cyclotomic polynomial $`\Phi_n`
+($`n \ne 0`) has a root, which is a unit; combining this with $`\mathbb{N}`-rootability of $`A^x`
+produces a compatible system of roots of unity a monoid homomorphism $`\chi` from
+$`\operatorname{Multiplicative}(\mathbb{Q})` to $`A^\times` with
+$`\chi(\operatorname{ofAdd}(1)) = 1` and $`\chi(\operatorname{ofAdd}(n^{-1}))` a root of $`\Phi_n`.
 
 ## Main results
 
-* `TauCeti.IsAbsolutelyIntegrallyClosed.exists_monoidHom_rat_isRoot_cyclotomic`: in any absolutely
-  integrally closed commutative ring `A` and for any `n ≠ 0`, there exists a compatible system
-  `χ : Multiplicative ℚ →* Aˣ` with `χ (ofAdd 1) = 1` and `χ (ofAdd (n : ℚ)⁻¹)` a root of `Φ_n`.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.exists_monoidHom_rat_isRoot_cyclotomic`: in any
+  absolutely integrally closed commutative ring $`A` and for any $`n \ne 0`, there exists a
+  compatible system a monoid homomorphism $`\chi` from $`\operatorname{Multiplicative}(\mathbb{Q})`
+  to $`A^\times` with $`\chi(\operatorname{ofAdd}(1)) = 1` and $`\chi(\operatorname{ofAdd}(n^{-1}))`
+  a root of $`\Phi_n`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/ProjectiveLine/ChernClass.lean` (`New.Variety.compatibleRootsOfUnity`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/tree/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/ProjectiveLine/ChernClass.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/Cohomology/ProjectiveLine/ChernClass.lean)
+(the source's declaration New.Variety.compatibleRootsOfUnity).
 -/
 
 public section
@@ -38,8 +46,10 @@ open Multiplicative
 
 namespace TauCeti.IsAbsolutelyIntegrallyClosed
 
-/-- In an absolutely integrally closed ring `A`, for any `n ≠ 0` there is a compatible system
-`χ : Multiplicative ℚ →* Aˣ` with `χ (ofAdd 1) = 1` and `χ (ofAdd (n : ℚ)⁻¹)` a root of `Φ_n`. -/
+/-- In an absolutely integrally closed ring {lean}`A`, for any $`n \ne 0` there is a compatible
+system a monoid homomorphism $`\chi` from $`\operatorname{Multiplicative}(\mathbb{Q})` to
+$`A^\times` with $`\chi(\operatorname{ofAdd}(1)) = 1` and $`\chi(\operatorname{ofAdd}(n^{-1}))` a
+root of $`\Phi_n`. -/
 theorem exists_monoidHom_rat_isRoot_cyclotomic {A : Type*}
     [CommRing A] [TauCeti.IsAbsolutelyIntegrallyClosed A] {n : ℕ} (hn : n ≠ 0) :
     ∃ χ : Multiplicative ℚ →* Aˣ,

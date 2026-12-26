@@ -11,52 +11,59 @@ public import TauCeti.Topology.Algebra.Valued.Integer
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical reduction of a nonarchimedean topological ring
 
-The canonical reduction is `A° / A°°`, using the native power-bounded subring and its
-ideal of topologically nilpotent elements. It is always reduced, even when `A` is not:
-topological nilpotence of a positive power implies topological nilpotence of the element.
-No completeness, uniformity or noetherianity is required. A topological ring isomorphism
-induces a ring isomorphism of canonical reductions, and more generally a continuous ring
-homomorphism carrying `A°` into `B°` induces a ring homomorphism `A° / A°° → B° / B°°`,
-functorially; for a topological ring isomorphism it underlies the induced isomorphism
-(`TauCeti.Huber.CanonicalReduction.toRingHom_ringEquiv`).
+The canonical reduction is $`A^\circ / A^{\circ\circ}`, using the native power-bounded subring and
+its ideal of topologically nilpotent elements. It is always reduced, even when $`A` is not:
+topological nilpotence of a positive power implies topological nilpotence of the element. No
+completeness, uniformity or noetherianity is required. A topological ring isomorphism induces a ring
+isomorphism of canonical reductions, and more generally a continuous ring homomorphism carrying
+$`A^\circ` into $`B^\circ` induces a ring homomorphism
+$`A^\circ / A^{\circ\circ} \to B^\circ / B^{\circ\circ}`, functorially; for a topological ring
+isomorphism it underlies the induced isomorphism
+({forward}`TauCeti.Huber.CanonicalReduction.toRingHom_ringEquiv`).
 
-For an ultrametric normed field `K`, `K°` is a local ring with maximal ideal `K°°`, canonically
-isomorphic to the valuation ring `𝒪[K]`, so `CanonicalReduction K ≃+* 𝓀[K]`. When `K` is
-nontrivially normed, the canonical reduction of any nonarchimedean topological `K`-algebra with
-continuous scalar multiplication inherits a natural `𝓀[K]`-algebra structure, under which
-`CanonicalReduction K ≃ₐ[𝓀[K]] 𝓀[K]`.
+For an ultrametric normed field $`K`, $`K^\circ` is a local ring with maximal ideal
+$`K^{\circ\circ}`, canonically isomorphic to the valuation ring $`\mathcal{O}[K]`, so
+$`\operatorname{CanonicalReduction}(K) \simeq_{+*} \mathcal{k}[K]`. When $`K` is nontrivially
+normed, the canonical reduction of any nonarchimedean topological $`K`-algebra with continuous
+scalar multiplication inherits a natural $`\mathcal{k}[K]`-algebra structure, under which
+$`\operatorname{CanonicalReduction}(K) \simeq \mathcal{k}[K]` as $`\mathcal{k}[K]`-algebras.
 
-For an ultrametric seminormed ring with a power-multiplicative norm, `A°°` consists of the
-power-bounded elements of norm less than one. When `A°` is moreover the closed unit ball, as it is
-in the presence of a pseudouniformiser, `A°°` is the open-ball ideal `TauCeti.unitBallIdeal A`, so
-the canonical reduction is the residue ring of the norm.
+For an ultrametric seminormed ring with a power-multiplicative norm, $`A^{\circ\circ}` consists of
+the power-bounded elements of norm less than one. When $`A^\circ` is moreover the closed unit ball,
+as it is in the presence of a pseudouniformiser, $`A^{\circ\circ}` is the open-ball ideal
+{name}`TauCeti.unitBallIdeal` of $`A`, so the canonical reduction is the residue ring of the norm.
 
 ## Main definitions
 
-* `TauCeti.Huber.CanonicalReduction`: the quotient `A° / A°°`.
-* `TauCeti.Huber.CanonicalReduction.ringEquiv`: ring isomorphism on canonical reductions induced by
-  a topological ring isomorphism.
-* `TauCeti.Huber.CanonicalReduction.map`: ring homomorphism on canonical reductions induced by a
-  continuous ring homomorphism carrying power-bounded elements to power-bounded elements.
-* `TauCeti.Huber.canonicalReductionRingEquivResidueField`: `CanonicalReduction K ≃+* 𝓀[K]` for an
-  ultrametric normed field `K`.
-* `TauCeti.Huber.instAlgebraResidueFieldCanonicalReduction` and
-  `TauCeti.Huber.canonicalReductionAlgEquivResidueField`: the natural `𝓀[K]`-algebra structure on
-  `CanonicalReduction A` and `CanonicalReduction K ≃ₐ[𝓀[K]] 𝓀[K]`.
+* {forward}`TauCeti.Huber.CanonicalReduction`: the quotient $`A^\circ / A^{\circ\circ}`.
+* {forward}`TauCeti.Huber.CanonicalReduction.ringEquiv`: ring isomorphism on canonical reductions
+  induced by a topological ring isomorphism.
+* {forward}`TauCeti.Huber.CanonicalReduction.map`: ring homomorphism on canonical reductions induced
+  by a continuous ring homomorphism carrying power-bounded elements to power-bounded elements.
+* {forward}`TauCeti.Huber.canonicalReductionRingEquivResidueField`:
+  $`\operatorname{CanonicalReduction}(K) \simeq_{+*} \mathcal{k}[K]` for an ultrametric normed field
+  $`K`.
+* {forward}`TauCeti.Huber.instAlgebraResidueFieldCanonicalReduction` and
+  {forward}`TauCeti.Huber.canonicalReductionAlgEquivResidueField`: the natural
+  $`\mathcal{k}[K]`-algebra structure on {forward}`TauCeti.Huber.CanonicalReduction` of $`A` and
+  $`\operatorname{CanonicalReduction}(K) \simeq \mathcal{k}[K]` as $`\mathcal{k}[K]`-algebras.
 
 ## Main results
 
-* `TauCeti.Huber.mem_topologicallyNilpotentIdeal_iff_norm_lt_one_of_isPowMul` and
-  `TauCeti.Huber.map_topologicallyNilpotentIdeal_eq_unitBallIdeal_of_isPowMul`: for a
-  power-multiplicative norm, `A°°` is the ideal of elements of norm less than one.
+* {forward}`TauCeti.Huber.mem_topologicallyNilpotentIdeal_iff_norm_lt_one_of_isPowMul` and
+  {forward}`TauCeti.Huber.map_topologicallyNilpotentIdeal_eq_unitBallIdeal_of_isPowMul`: for a
+  power-multiplicative norm, $`A^{\circ\circ}` is the ideal of elements of norm less than one.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.3.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.3.1.
 -/
 
 public section
@@ -78,7 +85,7 @@ theorem isRadical_topologicallyNilpotentIdeal : (topologicallyNilpotentIdeal A).
   rw [mem_topologicallyNilpotentIdeal] at ha ⊢
   exact (isTopologicallyNilpotent_pow_iff two_ne_zero).mp ha
 
-/-- The canonical reduction `A° / A°°` of a nonarchimedean topological ring. -/
+/-- The canonical reduction $`A^\circ / A^{\circ\circ}` of a nonarchimedean topological ring. -/
 abbrev CanonicalReduction := powerBoundedSubring A ⧸ topologicallyNilpotentIdeal A
 
 instance : IsReduced (CanonicalReduction A) :=
@@ -132,10 +139,11 @@ variable {A B C : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanAddGro
     [ContinuousMul B] [CommRing C] [TopologicalSpace C] [NonarchimedeanAddGroup C]
     [ContinuousMul C]
 
-/-- The ring homomorphism `A° / A°° → B° / B°°` of canonical reductions induced by a continuous
-ring homomorphism `φ : A → B` carrying `A°` into `B°`: continuity makes `φ` carry topologically
-nilpotent elements to topologically nilpotent elements. A continuous ring homomorphism need not
-carry `A°` into `B°`, which is why this is a hypothesis. -/
+/-- The ring homomorphism $`A^\circ / A^{\circ\circ} \to B^\circ / B^{\circ\circ}` of canonical
+reductions induced by a continuous ring homomorphism $`\varphi : A \to B` carrying $`A^\circ` into
+$`B^\circ`: continuity makes {lean}`φ` carry topologically nilpotent elements to topologically
+nilpotent elements. A continuous ring homomorphism need not carry $`A^\circ` into $`B^\circ`, which
+is why this is a hypothesis. -/
 noncomputable def CanonicalReduction.map (φ : A →+* B) (hφ : Continuous φ)
     (hplus : ∀ a ∈ powerBoundedSubring A, φ a ∈ powerBoundedSubring B) :
     CanonicalReduction A →+* CanonicalReduction B :=
@@ -166,7 +174,7 @@ theorem CanonicalReduction.map_comp (ψ : B →+* C) (hψ : Continuous ψ)
   Ideal.Quotient.ringHom_ext (RingHom.ext fun _ ↦ rfl)
 
 /-- The ring homomorphism underlying the isomorphism of canonical reductions induced by a
-topological ring isomorphism `e` is the map of canonical reductions induced by `e`. -/
+topological ring isomorphism {lean}`e` is the map of canonical reductions induced by {lean}`e`. -/
 theorem CanonicalReduction.toRingHom_ringEquiv (e : A ≃+* B) (he : Continuous e)
     (he' : Continuous e.symm) :
     (CanonicalReduction.ringEquiv e he he').toRingHom =
@@ -184,8 +192,8 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- **The canonical reduction of an ultrametric normed field `K` is its valuation residue field
-`𝓀[K]`.** -/
+/-- *The canonical reduction of an ultrametric normed field {lean}`K` is its valuation residue field
+$`\mathcal{k}[K]`.* -/
 noncomputable def canonicalReductionRingEquivResidueField : CanonicalReduction K ≃+* 𝓀[K] :=
   Ideal.quotientEquiv (topologicallyNilpotentIdeal K) (maximalIdeal 𝒪[K])
     powerBoundedSubringEquivInteger
@@ -213,18 +221,20 @@ section PowMul
 
 variable {R : Type*} [SeminormedCommRing R]
 
-/-- **`R°°` for a power-multiplicative norm.** If `‖x ^ n‖ = ‖x‖ ^ n` for all `n ≥ 1`, a
-power-bounded element lies in `R°°` exactly when its norm is less than one. -/
+/-- *$`R^{\circ\circ}` for a power-multiplicative norm.* If $`\|x^n\| = \|x\|^n` for all $`n \ge 1`,
+a power-bounded element lies in $`R^{\circ\circ}` exactly when its norm is less than one. -/
 theorem mem_topologicallyNilpotentIdeal_iff_norm_lt_one_of_isPowMul [NonarchimedeanAddGroup R]
     (hR : IsPowMul (‖·‖ : R → ℝ)) {a : powerBoundedSubring R} :
     a ∈ topologicallyNilpotentIdeal R ↔ ‖(a : R)‖ < 1 :=
   mem_topologicallyNilpotentIdeal.trans (isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul hR)
 
-/-- **`R°°` is the open-ball ideal for a power-multiplicative norm.** If `‖1‖ = 1`, the norm is
-power-multiplicative and `R°` is the closed unit ball `R⁰` (for instance when `R` has a
-pseudouniformiser, `TauCeti.Huber.IsPseudoUniformizer.coe_powerBoundedSubring_eq_closedBall`),
-then transporting `R°°` to `R⁰` gives the ideal `TauCeti.unitBallIdeal R` of elements of norm
-less than one, so `Ideal.quotientEquiv` identifies `R° ⧸ R°°` with `R⁰ ⧸ R⁰⁰`. -/
+/-- *$`R^{\circ\circ}` is the open-ball ideal for a power-multiplicative norm.* If $`\|1\| = 1`, the
+norm is power-multiplicative and $`R^\circ` is the closed unit ball $`R^0` (for instance when
+{lean}`R` has a pseudouniformiser,
+{name}`TauCeti.Huber.IsPseudoUniformizer.coe_powerBoundedSubring_eq_closedBall`), then transporting
+$`R^{\circ\circ}` to $`R^0` gives the ideal {lean}`TauCeti.unitBallIdeal R` of elements of norm less
+than one, so {name}`Ideal.quotientEquiv` identifies $`R^\circ / R^{\circ\circ}` with
+$`R^0 / R^{00}`. -/
 theorem map_topologicallyNilpotentIdeal_eq_unitBallIdeal_of_isPowMul [IsUltrametricDist R]
     [NormOneClass R] (hR : IsPowMul (‖·‖ : R → ℝ))
     (h : powerBoundedSubring R = Subring.unitClosedBall R) :
@@ -244,11 +254,13 @@ section TopologicalAlgebra
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanAddGroup A]
   [ContinuousMul A] [Algebra K A] [ContinuousSMul K A]
 
-/-- **Natural `𝓀[K]`-algebra structure on `CanonicalReduction A`.** For a nontrivially normed
-ultrametric field `K` and any nonarchimedean topological `K`-algebra `A` with continuous scalar
-multiplication, `𝒪[K] → A°` sends `𝓂[K]` into `A°°`, inducing `𝓀[K] →+* CanonicalReduction A`.
-Nontriviality of the norm on `K` is needed: `ℚ` with the trivial norm is discrete (`𝓀[ℚ] = ℚ`)
-and acts continuously on `ℚ_[p]`, whose canonical reduction `𝔽_p` admits no ring map from `ℚ`. -/
+/-- *Natural $`\mathcal{k}[K]`-algebra structure on {lean}`CanonicalReduction A`.* For a
+nontrivially normed ultrametric field {lean}`K` and any nonarchimedean topological {lean}`K`-algebra
+{lean}`A` with continuous scalar multiplication, $`\mathcal{O}[K] \to A^\circ` sends
+$`\mathcal{m}[K]` into $`A^{\circ\circ}`, inducing {lean}`𝓀[K] →+* CanonicalReduction A`.
+Nontriviality of the norm on {lean}`K` is needed: $`\mathbb{Q}` with the trivial norm is discrete
+($`\mathcal{k}[\mathbb{Q}] = \mathbb{Q}`) and acts continuously on $`\mathbb{Q}_p`, whose canonical
+reduction $`\mathbb{F}_p` admits no ring map from $`\mathbb{Q}`. -/
 noncomputable instance instAlgebraResidueFieldCanonicalReduction :
     Algebra 𝓀[K] (CanonicalReduction A) :=
   RingHom.toAlgebra <|
@@ -267,8 +279,8 @@ theorem algebraMap_canonicalReduction_residue (c : 𝒪[K]) :
 
 end TopologicalAlgebra
 
-/-- For a nontrivially normed ultrametric field `K`, `CanonicalReduction K ≃ₐ[𝓀[K]] 𝓀[K]` as
-`𝓀[K]`-algebras. -/
+/-- For a nontrivially normed ultrametric field {lean}`K`,
+{lean}`CanonicalReduction K ≃ₐ[𝓀[K]] 𝓀[K]` as $`\mathcal{k}[K]`-algebras. -/
 noncomputable def canonicalReductionAlgEquivResidueField : CanonicalReduction K ≃ₐ[𝓀[K]] 𝓀[K] :=
   AlgEquiv.ofCommutes (e := canonicalReductionRingEquivResidueField (K := K)) fun x ↦ by
     obtain ⟨c, rfl⟩ := residue_surjective (R := 𝒪[K]) x

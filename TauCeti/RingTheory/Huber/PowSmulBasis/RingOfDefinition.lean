@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.Huber.PowSmulBasis.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.SubmodulesBasis
 
+set_option doc.verso true
+
 /-!
 # Independence of the ring of definition in a finite-module topology
 
-The neighbourhood basis `ϖⁿ • M₀` of a finite module over a Tate ring can be constructed
+The neighbourhood basis $`\varpi^n \cdot M_0` of a finite module over a Tate ring can be constructed
 using different rings of definition, different finite lattices, and different
 pseudouniformisers. All these choices yield the same topology. The comparison uses
-boundedness of a ring of definition: one fixed power of `ϖ` sends all its scalars into
+boundedness of a ring of definition: one fixed power of $`\varpi` sends all its scalars into
 the other ring of definition.
 
 This is the ring-of-definition comparison in Wedhorn's construction of the topology on
@@ -23,7 +25,7 @@ topologies.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Proposition 6.18 and Remark 6.19.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Proposition 6.18 and Remark 6.19.
 -/
 
 public section
@@ -36,9 +38,9 @@ namespace TauCeti.Huber.PairOfDefinition
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- A finitely generated `Q`-submodule can be scaled into a `P`-submodule when it lies in
-the ambient `A`-span of the latter. Boundedness of `Q` makes the exponent uniform over
-the coefficients of its generators. -/
+/-- A finitely generated {lean}`Q`-submodule can be scaled into a {lean}`P`-submodule when it lies
+in the ambient {lean}`A`-span of the latter. Boundedness of {lean}`Q` makes the exponent uniform
+over the coefficients of its generators. -/
 theorem exists_pow_smul_mem_of_fg (P Q : PairOfDefinition A) {s : A}
     (hs : IsTopologicallyNilpotent s) (hsP : s ∈ P.ringOfDefinition)
     (M₀ : Submodule P.ringOfDefinition M) (M₁ : Submodule Q.ringOfDefinition M)
@@ -88,8 +90,8 @@ theorem exists_pow_smul_mem_of_fg (P Q : PairOfDefinition A) {s : A}
   refine ⟨j + d, fun x hx ↦ ?_⟩
   simpa using key x hx 1
 
-/-- If a finitely generated `Q`-submodule lies in the `A`-span of a `P`-submodule, then
-every power scaling of the latter contains a power scaling of the former. -/
+/-- If a finitely generated {lean}`Q`-submodule lies in the {lean}`A`-span of a {lean}`P`-submodule,
+then every power scaling of the latter contains a power scaling of the former. -/
 theorem exists_pow_smul_subset_pow_smul (P Q : PairOfDefinition A) {s : A}
     (hs : IsTopologicallyNilpotent s) (hsP : s ∈ P.ringOfDefinition)
     (hsQ : s ∈ Q.ringOfDefinition)
@@ -108,11 +110,11 @@ theorem exists_pow_smul_subset_pow_smul (P Q : PairOfDefinition A) {s : A}
   simpa only [SetLike.mem_coe, Subring.smul_def, SubmonoidClass.coe_pow, pow_add,
     mul_smul] using hmem
 
-/-- The topology on a finite `A`-module defined by powers of a pseudouniformiser is independent
-of the ring of definition, the finite spanning lattice, and the pseudouniformiser.
+/-- The topology on a finite {lean}`A`-module defined by powers of a pseudouniformiser is
+independent of the ring of definition, the finite spanning lattice, and the pseudouniformiser.
 
-The pseudouniformisers `s ∈ P.ringOfDefinition` and `t ∈ Q.ringOfDefinition` need not lie in a
-common ring of definition. -/
+The pseudouniformisers {lean}`s ∈ P.ringOfDefinition` and {lean}`t ∈ Q.ringOfDefinition` need not
+lie in a common ring of definition. -/
 theorem submodulesBasis_pow_smul_topology_eq_of_ringOfDefinition
     (P Q : PairOfDefinition A) {s t : A} (hs : IsPseudoUniformizer s)
     (ht : IsPseudoUniformizer t) (hsP : s ∈ P.ringOfDefinition) (htQ : t ∈ Q.ringOfDefinition)

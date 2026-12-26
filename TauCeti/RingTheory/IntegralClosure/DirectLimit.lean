@@ -10,25 +10,29 @@ public import TauCeti.Algebra.Colimit.CommonStage
 import TauCeti.Algebra.Colimit.Ring.Basic
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closedness in a directed colimit of rings
 
-Let `(Aᵢ, tᵢⱼ)` be a directed system of commutative rings with compatible maps `φᵢ : Aᵢ → L`
-exhibiting `L` as its colimit, and let `Sᵢ ⊆ Aᵢ` be subrings carried into one another by the
-transition maps. If every `Sᵢ` is integrally closed in `Aᵢ`, then the union `S` of the images of
-the `Sᵢ` is integrally closed in `L`: an integral equation over `S` involves finitely many
-coefficients, so it comes from a monic polynomial over some `Sⱼ`, and it holds at a later stage.
+Let $`(A_i, t_{ij})` be a directed system of commutative rings with compatible maps
+$`\varphi_i : A_i \to L` exhibiting $`L` as its colimit, and let $`S_i \subseteq A_i` be subrings
+carried into one another by the transition maps. If every $`S_i` is integrally closed in $`A_i`,
+then the union $`S` of the images of the $`S_i` is integrally closed in $`L`: an integral equation
+over $`S` involves finitely many coefficients, so it comes from a monic polynomial over some $`S_j`,
+and it holds at a later stage.
 
 This is used to show that the colimit of the plus rings of a directed system of Huber pairs is
 integrally closed.
 
 ## Main results
 
-* `TauCeti.DirectLimit.isIntegrallyClosedIn`: the colimit of integrally closed subrings is
+* {forward}`TauCeti.DirectLimit.isIntegrallyClosedIn`: the colimit of integrally closed subrings is
   integrally closed in the colimit.
-* `TauCeti.isIntegrallyClosed_of_directed`: a directed colimit of integrally closed domains,
-  described elementwise, is integrally closed.
+* {forward}`TauCeti.isIntegrallyClosed_of_directed`: a directed colimit of integrally closed
+  domains, described elementwise, is integrally closed.
 -/
 
 public section
@@ -40,10 +44,10 @@ namespace TauCeti.DirectLimit
 variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {A : ι → Type*} [∀ i, CommRing (A i)]
   {t : ∀ i j, i ≤ j → A i →+* A j} {L : Type*} [CommRing L] {φ : ∀ i, A i →+* L}
 
-/-- **A directed colimit of integrally closed subrings is integrally closed.** Let `L` be the
-colimit of a directed system of rings `(Aᵢ, tᵢⱼ)`, let `Sᵢ ⊆ Aᵢ` be subrings integrally closed in
-`Aᵢ` and preserved by the transition maps, and let `S ⊆ L` be the union of the images of the
-`Sᵢ`. Then `S` is integrally closed in `L`. -/
+/-- *A directed colimit of integrally closed subrings is integrally closed.* Let {lean}`L` be the
+colimit of a directed system of rings $`(A_i, t_{ij})`, let $`S_i \subseteq A_i` be subrings
+integrally closed in $`A_i` and preserved by the transition maps, and let $`S \subseteq L` be the
+union of the images of the $`S_i`. Then {lean}`S` is integrally closed in {lean}`L`. -/
 theorem isIntegrallyClosedIn
     (hφt : ∀ i j (h : i ≤ j) a, φ j (t i j h a) = φ i a) (hcover : ∀ x : L, ∃ i a, φ i a = x)
     (hker : ∀ i (a b : A i), φ i a = φ i b → ∃ j, ∃ h : i ≤ j, t i j h a = t i j h b)
@@ -88,9 +92,9 @@ namespace TauCeti
 variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {G : ι → Type*} [∀ i, CommRing (G i)]
   {R : Type*} [CommRing R]
 
-/-- **A directed colimit of integrally closed domains is an integrally closed domain**
-(`TauCeti.isDomain_of_directed` gives the domain). Here `R` is the colimit of the `G i` along `φ`,
-as in `TauCeti.isDomain_of_directed`. -/
+/-- *A directed colimit of integrally closed domains is an integrally closed domain*
+({name}`TauCeti.isDomain_of_directed` gives the domain). Here {lean}`R` is the colimit of the
+$`G(i)` along {lean}`φ`, as in {name}`TauCeti.isDomain_of_directed`. -/
 theorem isIntegrallyClosed_of_directed (f : ∀ i j, i ≤ j → G i →+* G j)
     (φ : ∀ i, G i →+* R) (hf : ∀ i j h x, φ j (f i j h x) = φ i x)
     (hsurj : ∀ x : R, ∃ i y, φ i y = x) (hker : ∀ i y, φ i y = 0 → ∃ j h, f i j h y = 0)

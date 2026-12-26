@@ -10,18 +10,23 @@ public import Mathlib.RingTheory.Ideal.Lattice
 import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 import TauCeti.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of a ring that are linearly isomorphic to the ring
 
-For a left ideal `I` of a Dedekind-finite ring `R`, the quotient `R ⧸ I` is isomorphic to `R` as
-a left `R`-module exactly when `I = ⊥`: any linear isomorphism `R ⧸ I ≃ₗ[R] R` sends the class of
-`1` to a left-invertible element, hence a unit by Dedekind-finiteness, which forces every element of
-`I` to be `0`. For instance `R ⧸ 2R` is not isomorphic to `R` unless `2 = 0` in `R`.
+For a left ideal $`I` of a Dedekind-finite ring $`R`, the quotient $`R / I` is isomorphic to $`R` as
+a left $`R`-module exactly when $`I = \bot`: any linear isomorphism $`R / I \simeq_{R} R` sends the
+class of $`1` to a left-invertible element, hence a unit by Dedekind-finiteness, which forces every
+element of $`I` to be $`0`. For instance $`R / 2R` is not isomorphic to $`R` unless $`2 = 0` in
+$`R`.
 
 ## Main statements
 
-* `Ideal.nonempty_quotient_linearEquiv_self_iff`: `Nonempty ((R ⧸ I) ≃ₗ[R] R) ↔ I = ⊥`.
+* {forward}`Ideal.nonempty_quotient_linearEquiv_self_iff`:
+  $`\operatorname{Nonempty}((R / I) \simeq_{R} R) \iff I = \bot`.
 -/
 
 public section
@@ -30,8 +35,8 @@ namespace Ideal
 
 variable {R : Type*} [Ring R] [IsDedekindFiniteMonoid R] {I : Ideal R}
 
-/-- For a left ideal `I` of a Dedekind-finite ring `R`, the quotient `R ⧸ I` is isomorphic
-to `R` as a left `R`-module exactly when `I = ⊥`. -/
+/-- For a left ideal {lean}`I` of a Dedekind-finite ring {lean}`R`, the quotient $`R / I` is
+isomorphic to {lean}`R` as a left {lean}`R`-module exactly when $`I = \bot`. -/
 theorem nonempty_quotient_linearEquiv_self_iff : Nonempty ((R ⧸ I) ≃ₗ[R] R) ↔ I = ⊥ := by
   refine ⟨fun ⟨e⟩ ↦ ?_, fun hI ↦ ⟨Submodule.quotEquivOfEqBot I hI⟩⟩
   have hu : IsUnit (e (Submodule.Quotient.mk 1)) :=

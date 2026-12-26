@@ -11,49 +11,55 @@ public import TauCeti.RingTheory.Spectrum.Prime.FreeLocus
 import Mathlib.Algebra.Category.Ring.Colimits
 import Mathlib.RingTheory.Flat.Rank
 import Mathlib.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a finite locally free equivalence relation is constant on orbits
 
-Let `s = algebraMap A B` and `t : A →+* B` define an equivalence relation `Spec B ⇉ Spec A`
-(`RingHom.IsSpecEquivRel`) with `B` finite flat over `A` through `s`. This file proves that the
-rank of `B` over `A` is constant on the orbits of the relation: for every point `r` of `Spec B`,
-the rank of `B` at `s⁻¹ r` equals its rank at `t⁻¹ r`
-(`RingHom.IsSpecEquivRel.rankAtStalk_comap_eq`).
-Geometrically, if `r` relates `u` to `v`, composition with `r` identifies the pairs related to
-`u` with the pairs related to `v`, so the fibres of `s` over `u` and over `v` have the same degree.
+Let $`s = \operatorname{algebraMap}(A, B)` and $`t`, a ring homomorphism from $`A` to $`B`, define
+an equivalence relation $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+({name}`RingHom.IsSpecEquivRel`) with $`B` finite flat over $`A` through $`s`. This file proves that
+the rank of $`B` over $`A` is constant on the orbits of the relation: for every point $`r` of
+$`\operatorname{Spec} B`, the rank of $`B` at $`s^{-1} r` equals its rank at $`t^{-1} r`
+({forward}`RingHom.IsSpecEquivRel.rankAtStalk_comap_eq`). Geometrically, if $`r` relates $`u` to
+$`v`, composition with $`r` identifies the pairs related to $`u` with the pairs related to $`v`, so
+the fibres of $`s` over $`u` and over $`v` have the same degree.
 
 Algebraically, this identification is an isomorphism between the two base changes
-`B ⊗_{s, A, s} B` and `B ⊗_{t, A, s} B` of `s` to `Spec B`: the shear
-`((u, v), (u, w)) ↦ ((u, v), (v, w))`, built from transitivity and symmetry of the relation. Hence
-the square formed by `s`, `t`, the shear of the first factor and the inclusion of the second
-factor into `B ⊗_{s, A, s} B` is a pushout, and the rank of a base change of a finite flat
-algebra is computed at the image point (`CommRingCat.finrank_eq_of_isPushout`).
+$`B \otimes_{s, A, s} B` and $`B \otimes_{t, A, s} B` of $`s` to $`\operatorname{Spec} B`: the shear
+$`((u, v), (u, w)) \mapsto ((u, v), (v, w))`, built from transitivity and symmetry of the relation.
+Hence the square formed by $`s`, $`t`, the shear of the first factor and the inclusion of the second
+factor into $`B \otimes_{s, A, s} B` is a pushout, and the rank of a base change of a finite flat
+algebra is computed at the image point ({name}`CommRingCat.finrank_eq_of_isPushout`).
 
-When `B` is finite projective over `A`, the points of `Spec A` with the same image in the
-spectrum of the ring of invariants `C = {a : s a = t a}` are related
-(`RingHom.IsSpecEquivRel.comap_subtype_eqLocus_eq_iff`), so the rank is constant on the fibres of
-`Spec A ⟶ Spec C` (`RingHom.IsSpecEquivRel.rankAtStalk_eq_of_comap_eq`). If moreover `C` is
-local, then `A` is semilocal and all its maximal ideals lie over the closed point of `Spec C`, so
-`B` has the same rank at every maximal ideal of `A` and is therefore free over `A`
-(`RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`). This reduces the local case of the
-quotient of an affine scheme by a finite locally free equivalence relation (SGA 3, Exposé V,
-Théorème 4.1), in which `B` is finite projective over `A`, to the case in which `B` is finite
-free over `A`, treated in `TauCeti.RingTheory.Invariant.EquivalenceRelation.Local`.
+When $`B` is finite projective over $`A`, the points of $`\operatorname{Spec} A` with the same image
+in the spectrum of the ring of invariants $`C = \{a \mid s(a) = t(a)\}` are related
+({name}`RingHom.IsSpecEquivRel.comap_subtype_eqLocus_eq_iff`), so the rank is constant on the fibres
+of $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C`
+({forward}`RingHom.IsSpecEquivRel.rankAtStalk_eq_of_comap_eq`). If moreover $`C` is local, then $`A`
+is semilocal and all its maximal ideals lie over the closed point of $`\operatorname{Spec} C`, so
+$`B` has the same rank at every maximal ideal of $`A` and is therefore free over $`A`
+({forward}`RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`). This reduces the local case
+of the quotient of an affine scheme by a finite locally free equivalence relation (SGA 3, Exposé V,
+Théorème 4.1), in which $`B` is finite projective over $`A`, to the case in which $`B` is finite
+free over $`A`, treated in {module}`TauCeti.RingTheory.Invariant.EquivalenceRelation.Local`.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.rankAtStalk_comap_eq`: if `B` is finite flat over `A`, its rank at
-  `s⁻¹ r` equals its rank at `t⁻¹ r` for every point `r` of `Spec B`.
-* `RingHom.IsSpecEquivRel.rankAtStalk_eq_of_comap_eq`: if `B` is finite projective over `A`, its
-  rank is constant on the fibres of `Spec A ⟶ Spec C`.
-* `RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`: if `B` is finite projective over
-  `A` and `C` is local, then `B` is free over `A`.
+* {forward}`RingHom.IsSpecEquivRel.rankAtStalk_comap_eq`: if $`B` is finite flat over $`A`, its rank
+  at $`s^{-1} r` equals its rank at $`t^{-1} r` for every point $`r` of $`\operatorname{Spec} B`.
+* {forward}`RingHom.IsSpecEquivRel.rankAtStalk_eq_of_comap_eq`: if $`B` is finite projective over
+  $`A`, its rank is constant on the fibres of
+  $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C`.
+* {forward}`RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`: if $`B` is finite projective
+  over $`A` and $`C` is local, then $`B` is free over $`A`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 
 public section
@@ -70,12 +76,12 @@ include h
 
 /-! ### The shear isomorphism
 
-Write `P₁ = B ⊗_{s, A, s} B` and `P₂ = B ⊗_{t, A, s} B` for the pushouts in `CommRingCat`, with
-`i` the inclusion of the first factor and `j` that of the second factor. A point of `P₁` is a
-pair `((u, v), (u, w))` of related pairs with a common source, through `j` and `i`
-respectively, and a point of `P₂` is a pair `((u, v), (v, w))` of composable related pairs,
-through `j` and `i` respectively. The shear `((u, v), (u, w)) ↦ ((u, v), (v, w))` is an
-isomorphism `P₁ ≅ P₂` under the second factor. -/
+Write $`P_1 = B \otimes_{s, A, s} B` and $`P_2 = B \otimes_{t, A, s} B` for the pushouts in
+{name}`CommRingCat`, with $`i` the inclusion of the first factor and $`j` that of the second factor.
+A point of $`P_1` is a pair $`((u, v), (u, w))` of related pairs with a common source, through $`j`
+and $`i` respectively, and a point of $`P_2` is a pair $`((u, v), (v, w))` of composable related
+pairs, through $`j` and $`i` respectively. The shear $`((u, v), (u, w)) \mapsto ((u, v), (v, w))` is
+an isomorphism $`P_1 \cong P_2` under the second factor. -/
 
 -- the shear from `P₂` to `P₁` on the first factor: the related pair `(v, w)` given by
 -- composing `(v, u)`, the inverse of the second factor, with the first factor `(u, w)`
@@ -90,9 +96,10 @@ private theorem exists_comp_eq_of_comp_algebraMap_eq {P : Type u} [CommRing P] (
   ext a
   simp
 
-/-- The base changes `B ⊗_{s, A, s} B` and `B ⊗_{t, A, s} B` of `s` to `Spec B` agree: the square
-formed by `s`, `t`, the shear `z` of the first factor and the inclusion of the second factor into
-`B ⊗_{s, A, s} B` is a pushout in `CommRingCat`. -/
+/-- The base changes $`B \otimes_{s, A, s} B` and $`B \otimes_{t, A, s} B` of $`s` to
+$`\operatorname{Spec} B` agree: the square formed by $`s`, {lean}`t`, the shear $`z` of the first
+factor and the inclusion of the second factor into $`B \otimes_{s, A, s} B` is a pushout in
+{name}`CommRingCat`. -/
 private theorem exists_isPushout :
     ∃ z : CommRingCat.of B ⟶
         pushout (CommRingCat.ofHom (algebraMap A B)) (CommRingCat.ofHom (algebraMap A B)),
@@ -147,9 +154,11 @@ private theorem exists_isPushout :
 
 /-! ### Rank on orbits -/
 
-/-- **The rank is constant on orbits.** Let `Spec B ⇉ Spec A` be an equivalence relation with `B`
-finite flat over `A` through `s`. For every point `r` of `Spec B`, relating `s⁻¹ r` to `t⁻¹ r`,
-the rank of `B` over `A` at `s⁻¹ r` equals its rank at `t⁻¹ r`. -/
+/-- *The rank is constant on orbits.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` be an equivalence relation with
+{lean}`B` finite flat over {lean}`A` through $`s`. For every point {lean}`r` of
+$`\operatorname{Spec} B`, relating $`s^{-1} r` to $`t^{-1} r`, the rank of {lean}`B` over {lean}`A`
+at $`s^{-1} r` equals its rank at $`t^{-1} r`. -/
 theorem rankAtStalk_comap_eq [Module.Finite A B] [Module.Flat A B] (r : PrimeSpectrum B) :
     Module.rankAtStalk B (r.comap (algebraMap A B)) = Module.rankAtStalk B (r.comap t) := by
   obtain ⟨z, hz⟩ := h.exists_isPushout
@@ -162,10 +171,12 @@ theorem rankAtStalk_comap_eq [Module.Finite A B] [Module.Flat A B] (r : PrimeSpe
   have h₂ := CommRingCat.finrank_eq_of_isPushout hz hflat hfin r
   simpa using h₁.symm.trans h₂
 
-/-- **The rank is constant on the fibres of the quotient map.** Let `Spec B ⇉ Spec A` be an
-equivalence relation with `B` finite projective over `A` through `s`. If two points `q` and `q'`
-of `Spec A` have the same image in `Spec C`, for the ring of invariants `C = {a : s a = t a}`, then
-`B` has the same rank over `A` at `q` and at `q'`. -/
+/-- *The rank is constant on the fibres of the quotient map.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` be an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`. If two points {lean}`q` and {lean}`q'` of
+$`\operatorname{Spec} A` have the same image in $`\operatorname{Spec} C`, for the ring of invariants
+$`C = \{a \mid s(a) = t(a)\}`, then {lean}`B` has the same rank over {lean}`A` at {lean}`q` and at
+{lean}`q'`. -/
 theorem rankAtStalk_eq_of_comap_eq [Module.Finite A B] [Module.Projective A B]
     {q q' : PrimeSpectrum A}
     (hqq' : q.comap ((algebraMap A B).eqLocus t).subtype =
@@ -174,10 +185,12 @@ theorem rankAtStalk_eq_of_comap_eq [Module.Finite A B] [Module.Projective A B]
   obtain ⟨r, rfl, rfl⟩ := h.comap_subtype_eqLocus_eq_iff.mp hqq'
   exact h.rankAtStalk_comap_eq r
 
-/-- **Freeness over a local ring of invariants.** Let `Spec B ⇉ Spec A` be an equivalence relation
-with `B` finite projective over `A` through `s`, whose ring of invariants `C = {a : s a = t a}` is
-local. Then `B` is a free `A`-module: `A` is semilocal, and `B` has the same rank at all maximal
-ideals of `A`, since they all lie over the closed point of `Spec C`. -/
+/-- *Freeness over a local ring of invariants.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` be an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, whose ring of invariants
+$`C = \{a \mid s(a) = t(a)\}` is local. Then {lean}`B` is a free {lean}`A`-module: {lean}`A` is
+semilocal, and {lean}`B` has the same rank at all maximal ideals of {lean}`A`, since they all lie
+over the closed point of $`\operatorname{Spec} C`. -/
 theorem free_of_projective_of_isLocalRing [Module.Finite A B] [Module.Projective A B]
     [IsLocalRing ((algebraMap A B).eqLocus t)] : Module.Free A B := by
   set C := (algebraMap A B).eqLocus t

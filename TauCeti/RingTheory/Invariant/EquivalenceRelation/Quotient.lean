@@ -11,54 +11,65 @@ public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.Flat.Localization
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of an affine scheme by a finite locally free equivalence relation
 
-Let `s = algebraMap A B` and `t : A →+* B` define an equivalence relation `Spec B ⇉ Spec A`
-(`RingHom.IsSpecEquivRel`) with `B` finite projective over `A` through `s`, and let
-`C = {a : s a = t a}` be its ring of invariants. This file proves that `Spec A ⟶ Spec C` is the
-quotient of `Spec A` by the relation, as in SGA 3, Exposé V, Théorème 4.1, in the affine case:
+Let $`s = \operatorname{algebraMap}(A, B)` and a ring homomorphism $`t : A \to B` define an
+equivalence relation $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+({name}`RingHom.IsSpecEquivRel`) with $`B` finite projective over $`A` through $`s`, and let
+$`C = \{a : s(a) = t(a)\}` be its ring of invariants. This file proves that
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is the quotient of
+$`\operatorname{Spec} A` by the relation, as in SGA 3, Exposé V, Théorème 4.1, in the affine case:
 
-* `A` is a finite, finitely presented, projective and faithfully flat `C`-module
-  (`RingHom.IsSpecEquivRel.finite`, `RingHom.IsSpecEquivRel.finitePresentation`,
-  `RingHom.IsSpecEquivRel.projective`, `RingHom.IsSpecEquivRel.faithfullyFlat`), so that
-  `Spec A ⟶ Spec C` is finite locally free and surjective;
-* the map `A ⊗[C] A → B`, `x ⊗ y ↦ s x * t y`, is an isomorphism of `A`-algebras
-  (`RingHom.IsSpecEquivRel.bijective_tensorProductMap`), so that the relation is the kernel pair
-  `Spec A ×_{Spec C} Spec A` of the quotient map. Equivalently, the square formed by `C → A`
-  twice, `s` and `t` is a pushout of commutative rings (`RingHom.IsSpecEquivRel.isPushout`).
+* $`A` is a finite, finitely presented, projective and faithfully flat $`C`-module
+  ({forward}`RingHom.IsSpecEquivRel.finite`, {forward}`RingHom.IsSpecEquivRel.finitePresentation`,
+  {forward}`RingHom.IsSpecEquivRel.projective`, {forward}`RingHom.IsSpecEquivRel.faithfullyFlat`),
+  so that $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is finite locally free and
+  surjective;
+* the map $`A \otimes_{C} A \to B`, $`x \otimes y \mapsto s(x) \cdot t(y)`, is an isomorphism of
+  $`A`-algebras ({forward}`RingHom.IsSpecEquivRel.bijective_tensorProductMap`), so that the relation
+  is the kernel pair $`\operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} A`
+  of the quotient map. Equivalently, the square formed by $`C \to A` twice, $`s` and $`t` is a
+  pushout of commutative rings ({forward}`RingHom.IsSpecEquivRel.isPushout`).
 
-No hypothesis is made on `C`. The case of a local ring of invariants is
-`TauCeti.RingTheory.Invariant.EquivalenceRelation.Local`, and the general case reduces to it by
-localization at the maximal ideals `P` of `C`. Base change along the flat map `C → C_P` gives the
-relation `Spec (A' ⊗[A] B) ⇉ Spec A'` with `A' = C_P ⊗[C] A`, which is again finite projective,
-and whose ring of invariants is `C_P` because invariants commute with flat base change
-(`RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`). Since `C_P` is local, the rank of
-`A' ⊗[A] B` over `A'` is constant, so it is free over `A'`
-(`RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`). By the local case `A'` has a
-basis `aᵢ` over `C_P` whose images `t' aᵢ` form a basis of `A' ⊗[A] B` over `A'`. So `A'` is free
-over `C_P`, and the base change of `A ⊗[C] A → B` along `C → C_P`, which is
-`A' ⊗[C_P] A' → A' ⊗[A] B`, carries the basis `1 ⊗ aᵢ` to the basis `t' aᵢ` and is bijective
-(`Algebra.TensorProduct.lift_bijective_of_basis`). Flatness and bijectivity are local at the
-maximal ideals of `C`. Since the points of `Spec C` are the orbits of the relation
-(`RingHom.IsSpecEquivRel.comap_subtype_eqLocus_surjective`), `A` is faithfully flat over `C`, and
-finiteness and finite presentation descend from `A ⊗[C] A ≅ B` along `C → A`.
+No hypothesis is made on $`C`. The case of a local ring of invariants is
+{module}`TauCeti.RingTheory.Invariant.EquivalenceRelation.Local`, and the general case reduces to it
+by localization at the maximal ideals $`P` of $`C`. Base change along the flat map $`C \to C_P`
+gives the relation
+$`\operatorname{Spec} (A' \otimes_{A} B) \rightrightarrows \operatorname{Spec} A'` with
+$`A' = C_P \otimes_{C} A`, which is again finite projective, and whose ring of invariants is $`C_P`
+because invariants commute with flat base change
+({name}`RingHom.IsSpecEquivRel.exists_baseChange_ringEquiv_eqLocus`). Since $`C_P` is local, the
+rank of $`A' \otimes_{A} B` over $`A'` is constant, so it is free over $`A'`
+({name}`RingHom.IsSpecEquivRel.free_of_projective_of_isLocalRing`). By the local case $`A'` has a
+basis $`a_i` over $`C_P` whose images $`t' a_i` form a basis of $`A' \otimes_{A} B` over $`A'`. So
+$`A'` is free over $`C_P`, and the base change of $`A \otimes_{C} A \to B` along $`C \to C_P`, which
+is $`A' \otimes_{C_P} A' \to A' \otimes_{A} B`, carries the basis $`1 \otimes a_i` to the basis
+$`t' a_i` and is bijective ({name}`Algebra.TensorProduct.lift_bijective_of_basis`). Flatness and
+bijectivity are local at the maximal ideals of $`C`. Since the points of $`\operatorname{Spec} C`
+are the orbits of the relation ({name}`RingHom.IsSpecEquivRel.comap_subtype_eqLocus_surjective`),
+$`A` is faithfully flat over $`C`, and finiteness and finite presentation descend from
+$`A \otimes_{C} A \cong B` along $`C \to A`.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.bijective_tensorProductMap`: the map `A ⊗[C] A → B`,
-  `x ⊗ y ↦ s x * t y`, is bijective, so that `A ⊗[C] A ≃ₐ[A] B`.
-* `RingHom.IsSpecEquivRel.isPushout`: the relation is a pushout of commutative rings.
-* `RingHom.IsSpecEquivRel.flat` and `RingHom.IsSpecEquivRel.faithfullyFlat`: `A` is faithfully
-  flat over `C`.
-* `RingHom.IsSpecEquivRel.finite`, `RingHom.IsSpecEquivRel.finitePresentation` and
-  `RingHom.IsSpecEquivRel.projective`: `A` is a finite projective `C`-module.
+* {forward}`RingHom.IsSpecEquivRel.bijective_tensorProductMap`: the map $`A \otimes_{C} A \to B`,
+  $`x \otimes y \mapsto s(x) \cdot t(y)`, is bijective, so that $`A \otimes_{C} A \simeq_{A} B` as
+  $`A`-algebras.
+* {forward}`RingHom.IsSpecEquivRel.isPushout`: the relation is a pushout of commutative rings.
+* {forward}`RingHom.IsSpecEquivRel.flat` and {forward}`RingHom.IsSpecEquivRel.faithfullyFlat`: $`A`
+  is faithfully flat over $`C`.
+* {forward}`RingHom.IsSpecEquivRel.finite`, {forward}`RingHom.IsSpecEquivRel.finitePresentation` and
+  {forward}`RingHom.IsSpecEquivRel.projective`: $`A` is a finite projective $`C`-module.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, Théorème 4.1.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, Théorème 4.1.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 
 public section
@@ -144,9 +155,9 @@ private theorem free_and_bijective_baseChange (C' : Type u) [CommRing C']
   rw [show ⇑((tensorProductLinearMap (t := t)).baseChange C') = eB ∘ ψ ∘ eT from funext hcomp]
   exact eB.bijective.comp (hψ.comp eT.bijective)
 
-/-- **The quotient map is flat.** If `Spec B ⇉ Spec A` is an equivalence relation with `B` finite
-projective over `A` through `s`, then `A` is flat over the ring of invariants
-`C = {a : s a = t a}`. -/
+/-- *The quotient map is flat.* If $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+is an equivalence relation with {lean}`B` finite projective over {lean}`A` through $`s`, then
+{lean}`A` is flat over the ring of invariants $`C = \{a : s(a) = t(a)\}`. -/
 theorem flat : Module.Flat ((algebraMap A B).eqLocus t) A :=
   Module.flat_of_isLocalized_maximal _ A
     (fun P _ ↦ Localization.AtPrime P ⊗[(algebraMap A B).eqLocus t] A)
@@ -154,17 +165,21 @@ theorem flat : Module.Flat ((algebraMap A B).eqLocus t) A :=
       have := (h.free_and_bijective_baseChange (Localization.AtPrime P)).1
       .trans _ (Localization.AtPrime P) _
 
-/-- **The quotient map is faithfully flat.** If `Spec B ⇉ Spec A` is an equivalence relation with
-`B` finite projective over `A` through `s`, then `A` is faithfully flat over the ring of invariants
-`C = {a : s a = t a}`. -/
+/-- *The quotient map is faithfully flat.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then {lean}`A` is faithfully flat over the
+ring of invariants $`C = \{a : s(a) = t(a)\}`. -/
 theorem faithfullyFlat : Module.FaithfullyFlat ((algebraMap A B).eqLocus t) A :=
   have := h.flat
   .of_comap_surjective h.comap_subtype_eqLocus_surjective
 
-/-- **The relation is the kernel pair of the quotient map.** If `Spec B ⇉ Spec A` is an
-equivalence relation with `B` finite projective over `A` through `s`, and `C = {a : s a = t a}`
-is the ring of invariants, then the map `A ⊗[C] A → B`, `x ⊗ y ↦ s x * t y`, is bijective, so that
-it is an isomorphism of `A`-algebras `A ⊗[C] A ≃ₐ[A] B` (`AlgEquiv.ofBijective`). -/
+/-- *The relation is the kernel pair of the quotient map.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, and $`C = \{a : s(a) = t(a)\}` is the ring
+of invariants, then the map $`A \otimes_{C} A \to B`, $`x \otimes y \mapsto s(x) \cdot t(y)`, is
+bijective, so that it is an isomorphism of {lean}`A`-algebras an $`A`-algebra isomorphism
+$`A \otimes_{C} A \simeq B` ({name}`AlgEquiv.ofBijective`).
+-/
 theorem bijective_tensorProductMap : Function.Bijective (tensorProductMap t) := by
   -- bijectivity is local at the maximal ideals `P` of `C`, and the localization of the map at `P`
   -- is its base change along `C → C_P`
@@ -185,10 +200,12 @@ theorem bijective_tensorProductMap : Function.Bijective (tensorProductMap t) := 
   rw [hmap]
   exact (h.free_and_bijective_baseChange (Localization.AtPrime P)).2
 
-/-- **The relation is a pushout of rings.** If `Spec B ⇉ Spec A` is an equivalence relation with
-`B` finite projective over `A` through `s`, and `C = {a : s a = t a}` is the ring of invariants,
-then the square formed by the inclusion `C → A` (twice), `s` and `t` is a pushout of commutative
-rings: `B` is `A ⊗[C] A`, with `s` and `t` the two inclusions. -/
+/-- *The relation is a pushout of rings.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, and $`C = \{a : s(a) = t(a)\}` is the ring
+of invariants, then the square formed by the inclusion $`C \to A` (twice), $`s` and {lean}`t` is a
+pushout of commutative rings: {lean}`B` is $`A \otimes_{C} A`, with $`s` and {lean}`t` the two
+inclusions. -/
 theorem isPushout :
     IsPushout (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))
       (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))
@@ -197,18 +214,20 @@ theorem isPushout :
     (AlgEquiv.ofBijective _ h.bijective_tensorProductMap).toRingEquiv.toCommRingCatIso
     (by simp) (by simp) (by ext; simp) (by ext; simp)
 
-/-- **The quotient map is finite.** If `Spec B ⇉ Spec A` is an equivalence relation with `B`
-finite projective over `A` through `s`, then `A` is a finite module over the ring of invariants
-`C = {a : s a = t a}`. -/
+/-- *The quotient map is finite.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then {lean}`A` is a finite module over the
+ring of invariants $`C = \{a : s(a) = t(a)\}`. -/
 theorem finite : Module.Finite ((algebraMap A B).eqLocus t) A := by
   have := h.faithfullyFlat
   let e := AlgEquiv.ofBijective _ h.bijective_tensorProductMap
   have : Module.Finite A (A ⊗[(algebraMap A B).eqLocus t] A) := .equiv e.symm.toLinearEquiv
   exact .of_finite_tensorProduct_of_faithfullyFlat A
 
-/-- **The quotient map is finitely presented.** If `Spec B ⇉ Spec A` is an equivalence relation
-with `B` finite projective over `A` through `s`, then `A` is a finitely presented module over the
-ring of invariants `C = {a : s a = t a}`. -/
+/-- *The quotient map is finitely presented.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then {lean}`A` is a finitely presented
+module over the ring of invariants $`C = \{a : s(a) = t(a)\}`. -/
 theorem finitePresentation : Module.FinitePresentation ((algebraMap A B).eqLocus t) A := by
   have := h.faithfullyFlat
   have := h.finite
@@ -219,9 +238,11 @@ theorem finitePresentation : Module.FinitePresentation ((algebraMap A B).eqLocus
     .of_finitePresentation_tensorProduct_of_faithfullyFlat A
   exact .of_finite_of_finitePresentation _ _
 
-/-- **The quotient map is finite locally free.** If `Spec B ⇉ Spec A` is an equivalence relation
-with `B` finite projective over `A` through `s`, then `A` is a projective module over the ring of
-invariants `C = {a : s a = t a}`; it is also finite (`RingHom.IsSpecEquivRel.finite`). -/
+/-- *The quotient map is finite locally free.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then {lean}`A` is a projective module over
+the ring of invariants $`C = \{a : s(a) = t(a)\}`; it is also finite
+({name}`RingHom.IsSpecEquivRel.finite`). -/
 theorem projective : Module.Projective ((algebraMap A B).eqLocus t) A :=
   have := h.flat
   have := h.finitePresentation

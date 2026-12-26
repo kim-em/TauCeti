@@ -18,64 +18,67 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Polynomial.ScaleRoots
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely integrally closed rings
 
-A commutative ring `A` is *absolutely integrally closed* when every monic polynomial of positive
-degree over `A` has a root in `A`. No domain or nontriviality hypothesis is built in: the zero ring
-is absolutely integrally closed, and so is any product of algebraically closed fields. For a field
-the notion is algebraic closedness, and for a domain it means being integrally closed with
+A commutative ring $`A` is _absolutely integrally closed_ when every monic polynomial of positive
+degree over $`A` has a root in $`A`. No domain or nontriviality hypothesis is built in: the zero
+ring is absolutely integrally closed, and so is any product of algebraically closed fields. For a
+field the notion is algebraic closedness, and for a domain it means being integrally closed with
 algebraically closed fraction field. Absolutely integrally closed valuation domains are the test
 objects of the v- and arc-topologies, which is why the notion is needed for general rings: it must
 be stable under the quotients and localizations used to cut a valuation ring into prime intervals.
 
 ## Main definitions
 
-* `TauCeti.IsAbsolutelyIntegrallyClosed A`: every monic polynomial of positive degree over `A` has
-  a root in `A`.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed` $`A`: every monic polynomial of positive degree
+  over $`A` has a root in $`A`.
 
 ## Main results
 
-* `TauCeti.IsAbsolutelyIntegrallyClosed.splits` and
-  `TauCeti.isAbsolutelyIntegrallyClosed_iff_forall_splits`: `A` is absolutely integrally closed if
-  and only if every monic polynomial over `A` is a product of monic linear factors.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.exists_pow_nat_eq`: every element has `n`-th roots for
-  all `n > 0`.
-* `PerfectRing.of_isAbsolutelyIntegrallyClosed`: a reduced absolutely integrally closed ring of
-  prime characteristic `p` is perfect.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.natCard_frobeniusFixedSubring`: in an absolutely
-  integrally closed domain of characteristic `p`, the subring fixed by the `p ^ n`-power
-  Frobenius, `n ≠ 0`, has exactly `p ^ n` elements.
-* `TauCeti.isAbsolutelyIntegrallyClosed_iff_isAlgClosed`: for a field, the notion is
-  `IsAlgClosed`.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.of_surjective` and
-  `TauCeti.IsAbsolutelyIntegrallyClosed.of_isLocalization`: quotients and localizations of an
-  absolutely integrally closed ring are absolutely integrally closed.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.pi`: an arbitrary product of absolutely integrally closed
-  rings is absolutely integrally closed.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.iSup_of_directed`: a nonempty directed union of absolutely
-  integrally closed subrings of a commutative ring is absolutely integrally closed.
-* `TauCeti.isAbsolutelyIntegrallyClosed_iff_isIntegrallyClosed_and_isAlgClosed`: a domain is
-  absolutely integrally closed if and only if it is integrally closed and its fraction field is
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.splits` and
+  {forward}`TauCeti.isAbsolutelyIntegrallyClosed_iff_forall_splits`: $`A` is absolutely integrally
+  closed if and only if every monic polynomial over $`A` is a product of monic linear factors.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.exists_pow_nat_eq`: every element has $`n`-th roots
+  for all $`n > 0`.
+* {forward}`PerfectRing.of_isAbsolutelyIntegrallyClosed`: a reduced absolutely integrally closed
+  ring of prime characteristic $`p` is perfect.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.natCard_frobeniusFixedSubring`: in an absolutely
+  integrally closed domain of characteristic $`p`, the subring fixed by the $`p^n`-power
+  Frobenius, $`n \ne 0`, has exactly $`p^n` elements.
+* {forward}`TauCeti.isAbsolutelyIntegrallyClosed_iff_isAlgClosed`: for a field, the notion is
+  {name}`IsAlgClosed`.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.of_surjective` and
+  {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.of_isLocalization`: quotients and localizations of
+  an absolutely integrally closed ring are absolutely integrally closed.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.pi`: an arbitrary product of absolutely integrally
+  closed rings is absolutely integrally closed.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.iSup_of_directed`: a nonempty directed union of
+  absolutely integrally closed subrings of a commutative ring is absolutely integrally closed.
+* {forward}`TauCeti.isAbsolutelyIntegrallyClosed_iff_isIntegrallyClosed_and_isAlgClosed`: a domain
+  is absolutely integrally closed if and only if it is integrally closed and its fraction field is
   algebraically closed.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed_residueField`: the residue field of an
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed_residueField`: the residue field of an
   absolutely integrally closed local ring is algebraically closed.
-* `Subfield.isAbsolutelyIntegrallyClosed_comap`: the trace of an integrally closed domain on an
-  algebraically closed subfield of its fraction field is absolutely integrally closed.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.isIntegrallyClosedIn`: an absolutely integrally closed ring
-  is integrally closed in any integral domain into which it embeds faithfully.
-* `TauCeti.not_isAbsolutelyIntegrallyClosed_rat`: `ℚ` is not absolutely integrally closed, as
-  `X ^ 2 - 2` has no rational root.
-* `TauCeti.IsAbsolutelyIntegrallyClosed.exists_isRoot_of_eval₂_eq_zero`: over an absolutely
-  integrally closed ring `A`, if a monic polynomial `p : A[X]` satisfies `p.eval₂ f x = 0` along a
-  ring homomorphism `f : A →+* B` into an integral domain `B`, then `p` has a root `a : A` with
-  `f a = x`.
+* {forward}`Subfield.isAbsolutelyIntegrallyClosed_comap`: the trace of an integrally closed domain
+  on an algebraically closed subfield of its fraction field is absolutely integrally closed.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.isIntegrallyClosedIn`: an absolutely integrally
+  closed ring is integrally closed in any integral domain into which it embeds faithfully.
+* {forward}`TauCeti.not_isAbsolutelyIntegrallyClosed_rat`: $`\mathbb{Q}` is not absolutely
+  integrally closed, as $`X^2 - 2` has no rational root.
+* {forward}`TauCeti.IsAbsolutelyIntegrallyClosed.exists_isRoot_of_eval₂_eq_zero`: over an absolutely
+  integrally closed ring $`A`, if a monic polynomial $`p : A[X]` satisfies
+  $`\operatorname{eval_2}(f, x, p) = 0` along a ring homomorphism $`f` from $`A` to $`B` into an
+  integral domain $`B`, then $`p` has a root $`a : A` with $`f(a) = x`.
 
 ## References
 
-* B. Bhatt, A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), Definition 3.26.
-* The Stacks Project, *More on Algebra*, the section on absolutely integrally closed rings.
+* B. Bhatt, A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), Definition 3.26.
+* The Stacks Project, _More on Algebra_, the section on absolutely integrally closed rings.
 -/
 
 public section
@@ -84,11 +87,11 @@ open Polynomial
 
 namespace TauCeti
 
-/-- A commutative ring `A` is *absolutely integrally closed* if every monic polynomial of positive
-degree over `A` has a root in `A`. The positive-degree restriction excludes the constants, which
-have no root in a nontrivial ring; the zero ring qualifies vacuously, since no polynomial over it
-has positive degree. See `IsAbsolutelyIntegrallyClosed.splits` for the equivalent formulation
-that every monic polynomial is a product of linear factors. -/
+/-- A commutative ring {lean}`A` is _absolutely integrally closed_ if every monic polynomial of
+positive degree over {lean}`A` has a root in {lean}`A`. The positive-degree restriction excludes the
+constants, which have no root in a nontrivial ring; the zero ring qualifies vacuously, since no
+polynomial over it has positive degree. See {forward}`IsAbsolutelyIntegrallyClosed.splits` for the
+equivalent formulation that every monic polynomial is a product of linear factors. -/
 @[stacks 0DCL "in the equivalent form of 0DCM (2)"]
 class IsAbsolutelyIntegrallyClosed (A : Type*) [CommRing A] : Prop where
   /-- Every monic polynomial of positive degree has a root. -/
@@ -99,7 +102,7 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 namespace IsAbsolutelyIntegrallyClosed
 
 /-- Over an absolutely integrally closed ring every monic polynomial splits: it is a product of
-monic linear factors `X - C a`. -/
+monic linear factors $`X - C(a)`. -/
 theorem splits [IsAbsolutelyIntegrallyClosed A] {p : A[X]} (hp : p.Monic) : p.Splits := by
   induction h : p.natDegree generalizing p with
   | zero => simp [eq_one_of_monic_natDegree_zero hp h]
@@ -113,7 +116,8 @@ theorem splits [IsAbsolutelyIntegrallyClosed A] {p : A[X]} (hp : p.Monic) : p.Sp
     exact hq ▸ (Splits.X_sub_C a).mul
       (ih ((monic_X_sub_C a).of_mul_monic_left (hq.symm ▸ hp)) hqdeg)
 
-/-- In an absolutely integrally closed ring every element has an `n`-th root for every `n > 0`. -/
+/-- In an absolutely integrally closed ring every element has an {lean}`n`-th root for every
+$`n > 0`. -/
 theorem exists_pow_nat_eq [IsAbsolutelyIntegrallyClosed A] (x : A) {n : ℕ} (hn : 0 < n) :
     ∃ z, z ^ n = x := by
   obtain _ | _ := subsingleton_or_nontrivial A
@@ -122,16 +126,16 @@ theorem exists_pow_nat_eq [IsAbsolutelyIntegrallyClosed A] (x : A) {n : ℕ} (hn
     (by rwa [natDegree_X_pow_sub_C])
   exact ⟨z, by simpa [sub_eq_zero] using hz⟩
 
-/-- A reduced absolutely integrally closed ring of prime characteristic `p` is perfect. -/
+/-- A reduced absolutely integrally closed ring of prime characteristic {lean}`p` is perfect. -/
 theorem _root_.PerfectRing.of_isAbsolutelyIntegrallyClosed (A : Type*) (p : ℕ) [CommRing A]
     [IsAbsolutelyIntegrallyClosed A] [IsReduced A] [Fact p.Prime] [CharP A p] :
     PerfectRing A p :=
   PerfectRing.ofSurjective A p fun x ↦
     IsAbsolutelyIntegrallyClosed.exists_pow_nat_eq x (Fact.out : p.Prime).pos
 
-/-- **The field of `q` elements inside an absolutely integrally closed domain.** In an absolutely
-integrally closed domain of characteristic `p` and for `n ≠ 0`, the subring of elements fixed by the
-`p ^ n`-power Frobenius has exactly `p ^ n` elements, since `X ^ p ^ n - X` splits. -/
+/-- *The field of $`q` elements inside an absolutely integrally closed domain.* In an absolutely
+integrally closed domain of characteristic {lean}`p` and for $`n \ne 0`, the subring of elements
+fixed by the $`p^n`-power Frobenius has exactly $`p^n` elements, since $`X^{p^n} - X` splits. -/
 theorem natCard_frobeniusFixedSubring [IsAbsolutelyIntegrallyClosed A] [IsDomain A] (p : ℕ)
     [Fact p.Prime] [CharP A p] {n : ℕ} (hn : n ≠ 0) :
     Nat.card ↥(frobeniusFixedSubring A p n) = p ^ n :=
@@ -237,9 +241,9 @@ theorem isAbsolutelyIntegrallyClosed_iff_isAlgClosed {K : Type*} [Field K] :
   ⟨fun _ ↦ IsAlgClosed.of_exists_root K fun p hp hirr ↦
     IsAbsolutelyIntegrallyClosed.exists_root p hp hirr.natDegree_pos, fun _ ↦ inferInstance⟩
 
-/-- Over an absolutely integrally closed ring `A`, if a monic polynomial `p : A[X]` evaluates to
-`0` at `x : B` along a ring homomorphism `f : A →+* B` into an integral domain `B`, then `p` has a
-root `a : A` with `f a = x`. -/
+/-- Over an absolutely integrally closed ring {lean}`A`, if a monic polynomial $`p : A[X]` evaluates
+to $`0` at $`x : B` along a ring homomorphism {lean}`f : A →+* B` into an integral domain {lean}`B`,
+then {lean}`p` has a root $`a : A` with $`f(a) = x`. -/
 theorem IsAbsolutelyIntegrallyClosed.exists_isRoot_of_eval₂_eq_zero
     [IsAbsolutelyIntegrallyClosed A] [IsDomain B] (f : A →+* B) {p : A[X]} (hp : p.Monic) {x : B}
     (hx : p.eval₂ f x = 0) : ∃ a : A, p.IsRoot a ∧ f a = x := by
@@ -298,9 +302,10 @@ theorem isAbsolutelyIntegrallyClosed_iff_isIntegrallyClosed_and_isAlgClosed :
 
 end FractionRing
 
-/-- The integral closure of a commutative ring `R` in an absolutely integrally closed ring `K`, for
-instance an algebraically closed field, is absolutely integrally closed: a root in `K` of a monic
-polynomial over the integral closure is integral over it, hence over `R`. -/
+/-- The integral closure of a commutative ring {lean}`R` in an absolutely integrally closed ring
+{lean}`K`, for instance an algebraically closed field, is absolutely integrally closed: a root in
+{lean}`K` of a monic polynomial over the integral closure is integral over it, hence over {lean}`R`.
+-/
 instance IsAbsolutelyIntegrallyClosed.integralClosure {R K : Type*} [CommRing R] [CommRing K]
     [Algebra R K] [IsAbsolutelyIntegrallyClosed K] :
     IsAbsolutelyIntegrallyClosed (_root_.integralClosure R K) where
@@ -318,17 +323,18 @@ instance IsAbsolutelyIntegrallyClosed.isAlgClosed_fractionRing [IsDomain A]
     [IsAbsolutelyIntegrallyClosed A] : IsAlgClosed (FractionRing A) :=
   IsAbsolutelyIntegrallyClosed.isAlgClosed (A := A) _
 
-/-- The residue field of an absolutely integrally closed local ring is algebraically closed, being
-a quotient of the ring. With `IsAbsolutelyIntegrallyClosed.localization` this shows that the
-residue field `p.ResidueField` at a prime `p` of an absolutely integrally closed ring is
-algebraically closed. -/
+/-- The residue field of an absolutely integrally closed local ring is algebraically closed, being a
+quotient of the ring. With {name}`IsAbsolutelyIntegrallyClosed.localization` this shows that the
+residue field
+{name (scope := "Mathlib.RingTheory.LocalRing.ResidueField.Ideal")}`Ideal.ResidueField` of $`p` at a
+prime $`p` of an absolutely integrally closed ring is algebraically closed. -/
 instance IsAbsolutelyIntegrallyClosed.isAlgClosed_residueField [IsLocalRing A]
     [IsAbsolutelyIntegrallyClosed A] : IsAlgClosed (IsLocalRing.ResidueField A) :=
   isAbsolutelyIntegrallyClosed_iff_isAlgClosed.mp
     (.of_surjective _ IsLocalRing.residue_surjective)
 
-/-- `ℚ` is not absolutely integrally closed: the monic polynomial `X ^ 2 - 2` has no rational
-root. -/
+/-- $`\mathbb{Q}` is not absolutely integrally closed: the monic polynomial $`X^2 - 2` has no
+rational root. -/
 theorem not_isAbsolutelyIntegrallyClosed_rat : ¬ IsAbsolutelyIntegrallyClosed ℚ := by
   intro h
   obtain ⟨x, hx⟩ := h.exists_root (X ^ 2 - C 2) (monic_X_pow_sub_C 2 two_ne_zero)
@@ -344,8 +350,9 @@ namespace Subfield
 
 variable {V K : Type*} [CommRing V] [Field K] [Algebra V K] (L : Subfield K)
 
-/-- The trace `V ∩ L` of an integrally closed domain `V`, for instance a valuation ring, on an
-algebraically closed subfield `L` of its fraction field is absolutely integrally closed. -/
+/-- The trace $`V \cap L` of an integrally closed domain {lean}`V`, for instance a valuation ring,
+on an algebraically closed subfield {lean}`L` of its fraction field is absolutely integrally closed.
+-/
 instance isAbsolutelyIntegrallyClosed_comap [IsIntegrallyClosed V] [IsFractionRing V K]
     [IsAlgClosed L] :
     TauCeti.IsAbsolutelyIntegrallyClosed (L.toSubring.comap (algebraMap V K)) where

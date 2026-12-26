@@ -12,40 +12,48 @@ public import TauCeti.RingTheory.Huber.Restricted.Reduction
 public import TauCeti.RingTheory.Huber.WeightedEval.Completion
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Reduction
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniversalProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps, evaluation, and adic reductions under the Gauss comparison
 
 The unit-radius Gauss comparison identifies the Huber and normed restricted-series carriers:
 
-1. **Cross-carrier comparisons (`TauCeti.Huber`)**, before and after completion (completeness of the
-   source ring is needed only on the completed Huber side): continuous and bounded coefficient maps,
-   norm-bounded evaluations (in `TauCeti.RingTheory.Huber.Restricted.Comparison.Eval`) and
-   power-bounded evaluations, open-ideal reductions, and `(I·R[X])`-adic inverse-limit
-   presentations.
-2. **Gauss-normed carrier (`TauCeti.MvPowerSeries`)**: over an `I`-adic normed ring (`I.FG`),
-   `R⟨X₁, …, Xₖ⟩` has the `(I·R⟨X⟩)`-adic topology with quotients `(R ⧸ Iᵐ)[X]` (`m : ℕ`); when `R`
-   is complete, `R⟨X⟩ ≃ₐ[R] AdicCompletion (I.map C) R[X]` (homeomorphic) and `R⟨X⟩` is noetherian
-   if `R` is; over an `IsAdicRing`, `R⟨X⟩` is an `IsAdicRing` (completed-tensor base change is in
-   `TauCeti.RingTheory.AdicRing.CompletedTensorProduct.GaussNorm`).
+1. *Cross-carrier comparisons (namespace TauCeti.Huber)*, before and after completion (completeness
+   of the source ring is needed only on the completed Huber side): continuous and bounded
+   coefficient maps, norm-bounded evaluations (in
+   {module -checked}`TauCeti.RingTheory.Huber.Restricted.Comparison.Eval`) and power-bounded
+   evaluations, open-ideal reductions, and $`(I\cdot R[X])`-adic inverse-limit presentations.
+2. *Gauss-normed carrier (namespace TauCeti.MvPowerSeries)*: over an $`I`-adic normed ring
+   ({name}`Ideal.FG` for $`I`), $`R\langle X_1, \ldots, X_k\rangle` has the
+   $`(I\cdot R\langle X\rangle)`-adic topology with quotients $`(R / I^m)[X]` ($`m : \mathbb{N}`);
+   when $`R` is complete, an $`R`-algebra isomorphism
+   $`R\langle X\rangle \simeq \operatorname{AdicCompletion}(\operatorname{map}(C, I), R[X])`
+   (homeomorphic) and $`R\langle X\rangle` is noetherian if $`R` is; over an
+   {forward_lean (ns := TauCeti.MvPowerSeries)}`IsAdicRing`, $`R\langle X\rangle` is an
+   {forward_lean (ns := TauCeti.MvPowerSeries)}`IsAdicRing` (completed-tensor base change is in
+   {module -checked}`TauCeti.RingTheory.AdicRing.CompletedTensorProduct.GaussNorm`).
 
 ## Main definitions and results
 
-* `TauCeti.MvPowerSeries.quotientPowIsRestrictedEquivMvPolynomialQuotient`,
-  `TauCeti.MvPowerSeries.isRestrictedSubringEquivAdicCompletion`, and
-  `TauCeti.MvPowerSeries.isAdicRing_isRestricted_subring`.
-* `restrictedMvPowerSeriesGaussEquiv_weightedMap_of_continuous`,
-  `restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous`,
-  `weightedEvalHom_eq_restrictedLift`,
-  `restrictedReduction_eq_isRestrictedSubringReduction`,
-  `isAdic_map_algebraMap_isRestricted_subring`, and
-  `isNoetherianRing_isRestricted_subring_of_isAdic`.
+* {forward}`TauCeti.MvPowerSeries.quotientPowIsRestrictedEquivMvPolynomialQuotient`,
+  {forward}`TauCeti.MvPowerSeries.isRestrictedSubringEquivAdicCompletion`, and
+  {forward}`TauCeti.MvPowerSeries.isAdicRing_isRestricted_subring`.
+* {forward (full := TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv_weightedMap_of_continuous)}`restrictedMvPowerSeriesGaussEquiv_weightedMap_of_continuous`,
+  {forward (full := TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous)}`restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous`,
+  {forward (full := TauCeti.Huber.weightedEvalHom_eq_restrictedLift)}`weightedEvalHom_eq_restrictedLift`,
+  {forward (full := TauCeti.Huber.restrictedReduction_eq_isRestrictedSubringReduction)}`restrictedReduction_eq_isRestrictedSubringReduction`,
+  {forward (full := TauCeti.MvPowerSeries.isAdic_map_algebraMap_isRestricted_subring)}`isAdic_map_algebraMap_isRestricted_subring`,
+  and
+  {forward (full := TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_isAdic)}`isNoetherianRing_isRestricted_subring_of_isAdic`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §§7.5.1–7.5.4.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* T. Wedhorn, *Adic Spaces*, §5.6, Proposition 5.50.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §§7.5.1–7.5.4.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* T. Wedhorn, _Adic Spaces_, §5.6, Proposition 5.50.
 -/
 
 public section
@@ -82,7 +90,7 @@ theorem restrictedMvPowerSeriesGaussEquiv_weightedMap
 variable [CompleteSpace R] [CompleteSpace S]
 
 /-- The completed Gauss comparison commutes with the continuous coefficient map on completions,
-without requiring a Lipschitz norm bound on `φ`. -/
+without requiring a Lipschitz norm bound on {lean}`φ`. -/
 theorem restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous
     (hφc : Continuous φ) (f : restrictedMvPowerSeriesCompletion k R) :
     restrictedMvPowerSeriesCompletionGaussEquiv
@@ -136,7 +144,8 @@ theorem restrictedReduction_eq_isRestrictedSubringReduction {J : Ideal R} (hJ : 
     (f : WSub k R) : Ideal.restrictedReduction J hJ f =
       J.isRestrictedSubringReduction hJ (restrictedMvPowerSeriesGaussEquiv f) := by ext ν; simp
 
-/-- Over a complete ring, completed Huber reduction agrees with `isRestrictedSubringReduction`. -/
+/-- Over a complete ring, completed Huber reduction agrees with
+{name (full := Ideal.isRestrictedSubringReduction)}`isRestrictedSubringReduction`. -/
 @[simp ←]
 theorem restrictedCompletionReduction_eq_isRestrictedSubringReduction [CompleteSpace R]
     {J : Ideal R} (hJ : IsOpen (J : Set R)) (x : WComp k R) :
@@ -151,7 +160,7 @@ end Reduction
 
 section PowerBoundedEvaluation
 
-/-- Topological evaluation agrees with `restrictedLift` across the Gauss comparison. -/
+/-- Topological evaluation agrees with {name}`restrictedLift` across the Gauss comparison. -/
 theorem weightedEvalHom_eq_restrictedLift {B : Type*} [CommRing B] [UniformSpace B]
     [IsUniformAddGroup B] [NonarchimedeanRing B] [CompleteSpace B] [T3Space B]
     {ψ : R →+* B} (hψ : Continuous ψ) {b : Fin k → B} (hb : ∀ i, IsPowerBounded (b i))
@@ -160,7 +169,7 @@ theorem weightedEvalHom_eq_restrictedLift {B : Type*} [CommRing B] [UniformSpace
       restrictedLift hψ hb (restrictedMvPowerSeriesGaussEquiv f) := by
   rw [restrictedLift_apply, RingEquiv.symm_apply_apply]
 
-/-- Completed topological evaluation agrees with `restrictedLift` across the completed Gauss
+/-- Completed topological evaluation agrees with {name}`restrictedLift` across the completed Gauss
 comparison. -/
 theorem weightedEvalHomCompletion_eq_restrictedLift [CompleteSpace R] {B : Type*} [CommRing B]
     [UniformSpace B] [IsUniformAddGroup B] [NonarchimedeanRing B] [CompleteSpace B] [T3Space B]
@@ -201,7 +210,8 @@ private theorem map_gaussEquiv_symm_ideal_pow (I : Ideal R) (m : ℕ) :
   apply (restrictedMvPowerSeriesGaussEquiv (n := k) (R := R)).injective
   simp
 
-/-- **Adic topology of Gauss-normed restricted series** over an `I`-adic normed ring (`I.FG`). -/
+/-- *Adic topology of Gauss-normed restricted series* over an {lean}`I`-adic normed ring
+({lean}`I.FG`). -/
 theorem isAdic_map_algebraMap_isRestricted_subring (hI : IsAdic I) (hfg : I.FG) :
     IsAdic (I.map (algebraMap R (Tate k R))) := by
   let e := restrictedMvPowerSeriesGaussEquiv (n := k) (R := R)
@@ -213,7 +223,8 @@ theorem isAdic_map_algebraMap_isRestricted_subring (hI : IsAdic I) (hfg : I.FG) 
   exact congrArg (Ideal.map · I)
     (RingHom.ext fun _ ↦ by simp [e, algebraMap_weightedRestrictedSubring])
 
-/-- Membership in `I · R⟨X⟩` for a finitely generated ideal of definition `I` is coefficientwise. -/
+/-- Membership in $`I \cdot R\langle X\rangle` for a finitely generated ideal of definition
+{lean}`I` is coefficientwise. -/
 theorem mem_map_algebraMap_isRestricted_subring_iff_of_isAdic (hI : IsAdic I) (hfg : I.FG)
     (g : Tate k R) :
     g ∈ I.map (algebraMap R (Tate k R)) ↔ ∀ ν, coeff ν (g : MvPowerSeries (Fin k) R) ∈ I := by
@@ -224,8 +235,8 @@ theorem mem_map_algebraMap_isRestricted_subring_iff_of_isAdic (hI : IsAdic I) (h
     ← hmap, mem_map_weightedC_iff_of_isAdic hI hfg]
   simp
 
-/-- Reduction of `R⟨X₁, …, Xₖ⟩` modulo `I ^ m` (`I` adic and finitely generated) has kernel
-`(I · R⟨X⟩) ^ m`. -/
+/-- Reduction of $`R\langle X_1, \ldots, X_k\rangle` modulo $`I^m` ({lean}`I` adic and finitely
+generated) has kernel $`(I \cdot R\langle X\rangle)^m`. -/
 theorem ker_isRestrictedSubringReduction_pow (hI : IsAdic I) (hfg : I.FG) (m : ℕ) :
     RingHom.ker ((I ^ m).isRestrictedSubringReduction (σ := Fin k) (hI.isOpen_pow m)) =
       I.map (algebraMap R (Tate k R)) ^ m := by
@@ -236,8 +247,8 @@ theorem ker_isRestrictedSubringReduction_pow (hI : IsAdic I) (hfg : I.FG) (m : �
     RingHom.mem_ker, restrictedReduction_eq_isRestrictedSubringReduction]
   simp
 
-/-- Reduction of `R⟨X₁, …, Xₖ⟩` modulo a finitely generated ideal of definition `I` has kernel
-`I · R⟨X⟩`. -/
+/-- Reduction of $`R\langle X_1, \ldots, X_k\rangle` modulo a finitely generated ideal of definition
+{lean}`I` has kernel $`I \cdot R\langle X\rangle`. -/
 theorem ker_isRestrictedSubringReduction (hI : IsAdic I) (hfg : I.FG) :
     RingHom.ker (I.isRestrictedSubringReduction (σ := Fin k) (pow_one I ▸ hI.isOpen_pow 1)) =
       I.map (algebraMap R (Tate k R)) := by
@@ -245,9 +256,10 @@ theorem ker_isRestrictedSubringReduction (hI : IsAdic I) (hfg : I.FG) :
   rw [RingHom.mem_ker, Ideal.isRestrictedSubringReduction_eq_zero_iff,
     mem_map_algebraMap_isRestricted_subring_iff_of_isAdic hI hfg]
 
-/-- **Infinitesimal thickening on Gauss-normed restricted series** modulo `(I · R⟨X⟩) ^ m`,
-transported from `TauCeti.Huber.quotientPowRestrictedEquivMvPolynomialQuotient` along
-`TauCeti.Huber.restrictedMvPowerSeriesGaussAlgEquiv`. -/
+/-- *Infinitesimal thickening on Gauss-normed restricted series* modulo
+$`(I \cdot R\langle X\rangle)^m`, transported from
+{name}`TauCeti.Huber.quotientPowRestrictedEquivMvPolynomialQuotient` along
+{name}`TauCeti.Huber.restrictedMvPowerSeriesGaussAlgEquiv`. -/
 noncomputable def quotientPowIsRestrictedEquivMvPolynomialQuotient
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) :
     (Tate k R ⧸ I.map (algebraMap R (Tate k R)) ^ m) ≃ₐ[R] MvPolynomial (Fin k) (R ⧸ I ^ m) :=
@@ -257,7 +269,7 @@ noncomputable def quotientPowIsRestrictedEquivMvPolynomialQuotient
           (congrFun coe_restrictedMvPowerSeriesGaussAlgEquiv_symm x).symm)).trans
     (quotientPowRestrictedEquivMvPolynomialQuotient hI hfg m)
 
-/-- `quotientPowIsRestrictedEquivMvPolynomialQuotient` computes reduction modulo `I ^ m`. -/
+/-- {name}`quotientPowIsRestrictedEquivMvPolynomialQuotient` computes reduction modulo $`I^m`. -/
 @[simp] theorem quotientPowIsRestrictedEquivMvPolynomialQuotient_mk
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) (g : Tate k R) :
     quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m (Ideal.Quotient.mk _ g) =
@@ -267,7 +279,8 @@ noncomputable def quotientPowIsRestrictedEquivMvPolynomialQuotient
     restrictedReduction_eq_isRestrictedSubringReduction, ← coe_restrictedMvPowerSeriesGaussAlgEquiv]
   simp
 
-/-- `quotientPowIsRestrictedEquivMvPolynomialQuotient.symm` lifts `map (mk (I ^ m)) p`. -/
+/-- {lean}`(quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m).symm` lifts
+{lean}`MvPolynomial.map (Ideal.Quotient.mk (I ^ m)) p`. -/
 @[simp] theorem quotientPowIsRestrictedEquivMvPolynomialQuotient_symm_map_mk
     (hI : IsAdic I) (hfg : I.FG) (m : ℕ) (p : MvPolynomial (Fin k) R) :
     (quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m).symm
@@ -275,13 +288,15 @@ noncomputable def quotientPowIsRestrictedEquivMvPolynomialQuotient
       Ideal.Quotient.mk _ (polynomialToRestricted (fun _ : Fin k ↦ 1) p) := by
   rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- `quotientPowIsRestrictedEquivMvPolynomialQuotient.symm` sends `X i` to the class of `X i`. -/
+/-- {lean}`(quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m).symm` sends
+{lean}`MvPolynomial.X (R := R) i` to the class of {lean}`MvPolynomial.X (R := R) i`. -/
 @[simp] theorem quotientPowIsRestrictedEquivMvPolynomialQuotient_symm_X (hI : IsAdic I) (hfg : I.FG)
     (m : ℕ) (i : Fin k) :
     (quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m).symm (MvPolynomial.X i) =
       Ideal.Quotient.mk _ ⟨X i, isRestricted_X _ i⟩ := by rw [AlgEquiv.symm_apply_eq]; simp
 
-/-- `quotientPowIsRestrictedEquivMvPolynomialQuotient.symm` sends `C (mk (I ^ m) r)` to scalars. -/
+/-- {lean}`(quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg m).symm` sends $`C (mk (I^m) r)`
+to scalars. -/
 @[simp] theorem quotientPowIsRestrictedEquivMvPolynomialQuotient_symm_C_mk (hI : IsAdic I)
     (hfg : I.FG) (m : ℕ) (r : R) :
     (quotientPowIsRestrictedEquivMvPolynomialQuotient (k := k) hI hfg m).symm
@@ -292,14 +307,15 @@ section CompleteAdic
 
 variable [CompleteSpace R]
 
-/-- **Inverse-limit presentation of `R⟨X₁, …, Xₖ⟩` over a complete adic normed ring**
-(EGA I, Ch. 0, §7.5.1). -/
+/-- *Inverse-limit presentation of $`R\langle X_1, \ldots, X_k\rangle` over a complete adic normed
+ring* (EGA I, Ch. 0, §7.5.1). -/
 noncomputable def isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg : I.FG) :
     Tate k R ≃ₐ[R] AdicCompletion (I.map (MvPolynomial.C (σ := Fin k))) (MvPolynomial (Fin k) R) :=
   (restrictedMvPowerSeriesCompletionGaussAlgEquiv (n := k) (R := R)).symm.trans
     (restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg)
 
-/-- On embedded polynomials, `isRestrictedSubringEquivAdicCompletion` is `algebraMap`. -/
+/-- On embedded polynomials, {name}`isRestrictedSubringEquivAdicCompletion` is {name}`algebraMap`.
+-/
 @[simp] theorem isRestrictedSubringEquivAdicCompletion_polynomialToRestricted
     (hI : IsAdic I) (hfg : I.FG) (p : MvPolynomial (Fin k) R) :
     isRestrictedSubringEquivAdicCompletion hI hfg (polynomialToRestricted (fun _ : Fin k ↦ 1) p) =
@@ -310,22 +326,23 @@ noncomputable def isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg : 
     ← restrictedMvPowerSeriesGaussEquiv_weightedPolynomialHom, RingEquiv.symm_apply_apply,
     restrictedMvPowerSeriesCompletionEquivAdicCompletion_weightedPolynomialHom]
 
-/-- `isRestrictedSubringEquivAdicCompletion` sends `X i` to `algebraMap _ _ (X i)`. -/
+/-- {name}`isRestrictedSubringEquivAdicCompletion` sends {lean}`MvPolynomial.X (R := R) i` to
+$`\operatorname{algebraMap}(X_i)`. -/
 @[simp] theorem isRestrictedSubringEquivAdicCompletion_X (hI : IsAdic I) (hfg : I.FG) (i : Fin k) :
     isRestrictedSubringEquivAdicCompletion hI hfg ⟨X i, isRestricted_X _ i⟩ =
       algebraMap (MvPolynomial (Fin k) R) _ (MvPolynomial.X i) := by
   rw [← polynomialToRestricted_X, isRestrictedSubringEquivAdicCompletion_polynomialToRestricted]
 
-/-- `isRestrictedSubringEquivAdicCompletion.symm` sends embedded polynomials to
-`polynomialToRestricted`. -/
+/-- {lean}`(isRestrictedSubringEquivAdicCompletion hI hfg).symm` sends embedded polynomials to
+{name}`polynomialToRestricted`. -/
 @[simp] theorem isRestrictedSubringEquivAdicCompletion_symm_algebraMap
     (hI : IsAdic I) (hfg : I.FG) (p : MvPolynomial (Fin k) R) :
     (isRestrictedSubringEquivAdicCompletion hI hfg).symm (algebraMap (MvPolynomial (Fin k) R) _ p) =
       polynomialToRestricted (fun _ : Fin k ↦ 1) p := by
   rw [AlgEquiv.symm_apply_eq, isRestrictedSubringEquivAdicCompletion_polynomialToRestricted]
 
-/-- `isRestrictedSubringEquivAdicCompletion` is a homeomorphism for the adic topology on
-`AdicCompletion`. -/
+/-- {name}`isRestrictedSubringEquivAdicCompletion` is a homeomorphism for the adic topology on
+{name}`AdicCompletion`. -/
 theorem isHomeomorph_isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg : I.FG) :
     @IsHomeomorph _ _ _ ((I.map (MvPolynomial.C (σ := Fin k))).map (algebraMap _ _)).adicTopology
       (isRestrictedSubringEquivAdicCompletion (k := k) hI hfg) := by
@@ -338,8 +355,8 @@ theorem isHomeomorph_isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg
      by simpa [e1] using continuous_restrictedMvPowerSeriesCompletionGaussEquiv⟩
   exact (isHomeomorph_restrictedMvPowerSeriesCompletionEquivAdicCompletion (k := k) hI hfg).comp h1
 
-/-- Under `isRestrictedSubringEquivAdicCompletion`, `evalₐ _ m` computes polynomial reduction modulo
-`I ^ m`. -/
+/-- Under {name}`isRestrictedSubringEquivAdicCompletion`, {name}`AdicCompletion.evalₐ` at level
+$`m` computes polynomial reduction modulo $`I^m`. -/
 theorem evalₐ_isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg : I.FG) (m : ℕ)
     (g : Tate k R) :
     AdicCompletion.evalₐ _ m (isRestrictedSubringEquivAdicCompletion hI hfg g) =
@@ -351,7 +368,8 @@ theorem evalₐ_isRestrictedSubringEquivAdicCompletion (hI : IsAdic I) (hfg : I.
     coe_restrictedMvPowerSeriesCompletionGaussAlgEquiv_symm,
     restrictedCompletionReduction_eq_isRestrictedSubringReduction, RingEquiv.apply_symm_apply]
 
-/-- **Noetherianity of `R⟨X₁, …, Xₖ⟩`** over a complete noetherian `I`-adic normed ring `R`. -/
+/-- *Noetherianity of $`R\langle X_1, \ldots, X_k\rangle`* over a complete noetherian {lean}`I`-adic
+normed ring {lean}`R`. -/
 theorem isNoetherianRing_isRestricted_subring_of_isAdic [IsNoetherianRing R] (hI : IsAdic I) :
     IsNoetherianRing (Tate k R) :=
   have := isNoetherianRing_restrictedMvPowerSeriesCompletion_of_isAdic k hI
@@ -359,7 +377,8 @@ theorem isNoetherianRing_isRestricted_subring_of_isAdic [IsNoetherianRing R] (hI
 
 end CompleteAdic
 
-/-- Over an adic ultrametric normed commutative ring `R`, `R⟨X₁, …, Xₖ⟩` is an `IsAdicRing`. -/
+/-- Over an adic ultrametric normed commutative ring {lean}`R`, $`R\langle X_1, \ldots, X_k\rangle`
+is an {name}`IsAdicRing`. -/
 instance isAdicRing_isRestricted_subring [IsAdicRing R] : IsAdicRing (Tate k R) := by
   obtain ⟨hfg, hI, -⟩ := IsAdicRing.ideal_spec R
   have hJ := isAdic_map_algebraMap_isRestricted_subring (k := k) hI hfg
@@ -377,7 +396,7 @@ variable {k : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {I : Ide
 
 local notation:max "WComp" k:max R:max => restrictedMvPowerSeriesCompletion k R
 
-/-- `isRestrictedSubringEquivAdicCompletion` commutes with the completed Gauss comparison. -/
+/-- {name}`isRestrictedSubringEquivAdicCompletion` commutes with the completed Gauss comparison. -/
 @[simp]
 theorem isRestrictedSubringEquivAdicCompletion_restrictedMvPowerSeriesCompletionGaussEquiv
     [CompleteSpace R] (hI : IsAdic I) (hfg : I.FG) (x : WComp k R) :
@@ -385,8 +404,8 @@ theorem isRestrictedSubringEquivAdicCompletion_restrictedMvPowerSeriesCompletion
       restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg x := by
   simp [isRestrictedSubringEquivAdicCompletion]
 
-/-- Composing `restrictedMvPowerSeriesCompletionGaussAlgEquiv` with the normed adic-limit comparison
-recovers `restrictedMvPowerSeriesCompletionEquivAdicCompletion`. -/
+/-- Composing {name}`restrictedMvPowerSeriesCompletionGaussAlgEquiv` with the normed adic-limit
+comparison recovers {name}`restrictedMvPowerSeriesCompletionEquivAdicCompletion`. -/
 @[simp]
 theorem restrictedMvPowerSeriesCompletionGaussAlgEquiv_trans_isRestrictedSubringEquivAdicCompletion
     [CompleteSpace R] (hI : IsAdic I) (hfg : I.FG) :
@@ -395,8 +414,10 @@ theorem restrictedMvPowerSeriesCompletionGaussAlgEquiv_trans_isRestrictedSubring
       restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg :=
   AlgEquiv.ext fun x ↦ by simp [isRestrictedSubringEquivAdicCompletion]
 
-/-- Applying `restrictedReduction` after the inverse Gauss comparison agrees with
-`isRestrictedSubringReduction`. -/
+/-- Applying
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UnitBall")}`TauCeti.MvPowerSeries.restrictedReduction`
+after the inverse Gauss comparison agrees with
+{name (full := Ideal.isRestrictedSubringReduction)}`isRestrictedSubringReduction`. -/
 @[simp]
 theorem restrictedReduction_restrictedMvPowerSeriesGaussEquiv_symm {J : Ideal R}
     (hJ : IsOpen (J : Set R)) (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)) :
@@ -409,7 +430,7 @@ section LinearTopologyEvaluation
 variable {T : Type*} [CommRing T] [UniformSpace T] [IsUniformAddGroup T] [CompleteSpace T]
   [T2Space T]
 
-/-- **Comparison of linearly topologised evaluations** before completion. -/
+/-- *Comparison of linearly topologised evaluations* before completion. -/
 theorem weightedEvalAlgHomOfIsLinearTopology_eq_restrictedLiftAlgHomOfIsLinearTopology
     [IsLinearTopology T T] [Algebra R T] (hR : Continuous (algebraMap R T)) (b : Fin k → T)
     (f : weightedRestrictedSubring (fun _ : Fin k ↦ ({1} : Set R)) isWeightFamily_one_weight) :
@@ -425,8 +446,8 @@ theorem weightedEvalAlgHomOfIsLinearTopology_eq_restrictedLiftAlgHomOfIsLinearTo
   exact weightedEvalHom_eq_restrictedLift hR
     (fun _ ↦ isPowerBounded_iff.mpr (isBounded_of_isLinearTopology _)) _ f
 
-/-- **Completed linearly topologised evaluation agrees with
-`restrictedLiftAlgHomOfIsLinearTopology`** across the completed Gauss comparison. -/
+/-- *Completed linearly topologised evaluation agrees with
+{name}`restrictedLiftAlgHomOfIsLinearTopology`* across the completed Gauss comparison. -/
 theorem weightedEvalCompletionAlgHomOfIsLinearTopology_eq_restrictedLiftAlgHomOfIsLinearTopology
     [CompleteSpace R] [IsLinearTopology T T] [Algebra R T] (hR : Continuous (algebraMap R T))
     (b : Fin k → T)
@@ -456,7 +477,7 @@ section Adic
 
 variable {k : ℕ} {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {I : Ideal R}
 
-/-- **Polynomial quotient equivalence on Gauss-normed restricted series modulo `I`.** -/
+/-- *Polynomial quotient equivalence on Gauss-normed restricted series modulo {lean}`I`.* -/
 noncomputable def quotientIsRestrictedEquivMvPolynomialQuotient (hI : IsAdic I) (hfg : I.FG) :
     (IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1) ⧸
       I.map (algebraMap R (IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)))) ≃ₐ[R]
@@ -465,8 +486,8 @@ noncomputable def quotientIsRestrictedEquivMvPolynomialQuotient (hI : IsAdic I) 
     (quotientPowIsRestrictedEquivMvPolynomialQuotient hI hfg 1)).trans
     (MvPolynomial.mapAlgEquiv (Fin k) (Ideal.quotientEquivAlgOfEq R (pow_one I)))
 
-/-- On a represented series, `quotientIsRestrictedEquivMvPolynomialQuotient` computes its
-open-ideal polynomial reduction modulo `I`. -/
+/-- On a represented series, {name}`quotientIsRestrictedEquivMvPolynomialQuotient` computes its
+open-ideal polynomial reduction modulo {lean}`I`. -/
 @[simp]
 theorem quotientIsRestrictedEquivMvPolynomialQuotient_mk (hI : IsAdic I) (hfg : I.FG)
     (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)) :
@@ -477,7 +498,7 @@ theorem quotientIsRestrictedEquivMvPolynomialQuotient_mk (hI : IsAdic I) (hfg : 
     MvPolynomial.mapAlgEquiv_apply, Ideal.quotientEquivAlgOfEq_coe_eq_factor]
   exact map_isRestrictedSubringReduction _ _ _ _
 
-/-- **Compatibility of adic polynomial quotients with the uncompleted Gauss comparison.** -/
+/-- *Compatibility of adic polynomial quotients with the uncompleted Gauss comparison.* -/
 @[simp]
 theorem
     quotientPowIsRestrictedEquivMvPolynomialQuotient_restrictedMvPowerSeriesGaussAlgEquiv
@@ -491,8 +512,8 @@ theorem
       quotientPowRestrictedEquivMvPolynomialQuotient hI hfg m q := by
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective q; simp
 
-/-- **Compatibility of `quotientIsRestrictedEquivMvPolynomialQuotient` with the uncompleted Gauss
-comparison.** -/
+/-- *Compatibility of {name}`quotientIsRestrictedEquivMvPolynomialQuotient` with the uncompleted
+Gauss comparison.* -/
 @[simp]
 theorem
     quotientIsRestrictedEquivMvPolynomialQuotient_restrictedMvPowerSeriesGaussAlgEquiv
@@ -506,8 +527,8 @@ theorem
       quotientRestrictedEquivMvPolynomialQuotient hI hfg q := by
   obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective q; simp
 
-/-- Over an ultrametric normed ring whose norm topology is `I`-adic, a series in `R⟨X₁, …, Xₖ⟩`
-is uniquely determined by its reductions modulo `I ^ (m + 1)`. -/
+/-- Over an ultrametric normed ring whose norm topology is {lean}`I`-adic, a series in
+$`R\langle X_1, \ldots, X_k\rangle` is uniquely determined by its reductions modulo $`I^{m + 1}`. -/
 theorem isRestrictedSubringReduction_pow_succ_injective (hI : IsAdic I) :
     Function.Injective (fun (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)) (m : ℕ) ↦
       (I ^ (m + 1)).isRestrictedSubringReduction (hI.isOpen_pow (m + 1)) f) := by
@@ -515,9 +536,9 @@ theorem isRestrictedSubringReduction_pow_succ_injective (hI : IsAdic I) :
   exact fun _ _ hfg ↦ (restrictedMvPowerSeriesGaussEquiv (n := k) (R := R)).symm.injective <|
     restrictedReduction_pow_succ_injective hI (funext fun m ↦ by simpa using congrFun hfg m)
 
-/-- **Inverse-limit characterisation on the Gauss-normed carrier** (EGA I, Ch. 0, §7.5.1), over an
-`I`-adically complete ultrametric normed ring whose norm topology is `I`-adic (with no finite
-generation assumption on `I`). -/
+/-- *Inverse-limit characterisation on the Gauss-normed carrier* (EGA I, Ch. 0, §7.5.1), over an
+{lean}`I`-adically complete ultrametric normed ring whose norm topology is {lean}`I`-adic (with no
+finite generation assumption on {lean}`I`). -/
 theorem existsUnique_isRestrictedSubringReduction_pow_succ_eq (hI : IsAdic I) [IsAdicComplete I R]
     (p : ∀ m : ℕ, MvPolynomial (Fin k) (R ⧸ I ^ (m + 1)))
     (hp : ∀ m : ℕ, MvPolynomial.map
@@ -530,9 +551,9 @@ theorem existsUnique_isRestrictedSubringReduction_pow_succ_eq (hI : IsAdic I) [I
       congrArg restrictedMvPowerSeriesGaussEquiv <|
         huniq (restrictedMvPowerSeriesGaussEquiv.symm f) fun m ↦ by simp [hf m]⟩
 
-/-- **Universal property of `R⟨X₁, …, Xₖ⟩` as the inverse limit of polynomial reductions**, over an
-`I`-adically complete ultrametric normed ring whose norm topology is `I`-adic (with no finite
-generation assumption on `I`). -/
+/-- *Universal property of $`R\langle X_1, \ldots, X_k\rangle` as the inverse limit of polynomial
+reductions*, over an {lean}`I`-adically complete ultrametric normed ring whose norm topology is
+{lean}`I`-adic (with no finite generation assumption on {lean}`I`). -/
 noncomputable def liftIsRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S]
     (hI : IsAdic I) [IsAdicComplete I R]
     (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (R ⧸ I ^ (m + 1)))
@@ -542,7 +563,8 @@ noncomputable def liftIsRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring
   (restrictedMvPowerSeriesGaussEquiv (n := k) (R := R)).toRingHom.comp
     (liftRestrictedReductionPowSucc hI φ hφ)
 
-/-- Reducing `liftIsRestrictedReductionPowSucc hI φ hφ s` modulo `I ^ (m + 1)` recovers `φ m s`. -/
+/-- Reducing {lean}`liftIsRestrictedReductionPowSucc hI φ hφ s` modulo $`I^{m + 1}` recovers
+{lean}`φ m s`. -/
 @[simp]
 theorem isRestrictedSubringReduction_pow_succ_liftIsRestrictedReductionPowSucc {S : Type*}
     [NonAssocSemiring S] (hI : IsAdic I) [IsAdicComplete I R]
@@ -554,7 +576,7 @@ theorem isRestrictedSubringReduction_pow_succ_liftIsRestrictedReductionPowSucc {
         (liftIsRestrictedReductionPowSucc hI φ hφ s) = φ m s := by
   simp [liftIsRestrictedReductionPowSucc]
 
-/-- Uniqueness of `liftIsRestrictedReductionPowSucc`. -/
+/-- Uniqueness of {name}`liftIsRestrictedReductionPowSucc`. -/
 theorem eq_liftIsRestrictedReductionPowSucc {S : Type*} [NonAssocSemiring S] (hI : IsAdic I)
     [IsAdicComplete I R] (φ : ∀ m : ℕ, S →+* MvPolynomial (Fin k) (R ⧸ I ^ (m + 1)))
     (hφ : ∀ m : ℕ, (MvPolynomial.map
@@ -571,7 +593,7 @@ section CompleteAdic
 
 variable [CompleteSpace R]
 
-/-- **Compatibility of adic polynomial quotients with the completed Gauss comparison.** -/
+/-- *Compatibility of adic polynomial quotients with the completed Gauss comparison.* -/
 @[simp]
 theorem
     quotientPowIsRestrictedEquivMvPolynomialQuotient_restrictedMvPowerSeriesCompletionGaussAlgEquiv
@@ -584,8 +606,8 @@ theorem
       quotientPowRestrictedCompletionEquivMvPolynomialQuotient hI hfg m q := by
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q; simp
 
-/-- **Compatibility of `quotientIsRestrictedEquivMvPolynomialQuotient` with the completed Gauss
-comparison.** -/
+/-- *Compatibility of {name}`quotientIsRestrictedEquivMvPolynomialQuotient` with the completed Gauss
+comparison.* -/
 @[simp]
 theorem
     quotientIsRestrictedEquivMvPolynomialQuotient_restrictedMvPowerSeriesCompletionGaussAlgEquiv
@@ -600,8 +622,8 @@ theorem
 
 end CompleteAdic
 
-/-- Over a noetherian adic ultrametric normed ring, `R⟨X₁, …, Xₖ⟩` is noetherian (and hence
-strongly noetherian via `IsStronglyNoetherian.of_isAdicRing`). -/
+/-- Over a noetherian adic ultrametric normed ring, $`R\langle X_1, \ldots, X_k\rangle` is
+noetherian (and hence strongly noetherian via {name}`IsStronglyNoetherian.of_isAdicRing`). -/
 instance isNoetherianRing_isRestricted_subring_of_isAdicRing (k : ℕ) [IsAdicRing R]
     [IsNoetherianRing R] :
     IsNoetherianRing (IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)) :=

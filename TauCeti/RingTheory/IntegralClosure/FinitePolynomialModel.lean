@@ -22,13 +22,16 @@ import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.Adjoin.Tower
 import TauCeti.RingTheory.DedekindDomain.Overring
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite normalization from a separating polynomial model
 
-Let `A` be a polynomial algebra `F[X]` over a field, `K` its fraction field and `L` a finite
-separable extension of `K`. If every element of `A` is integral over a base ring `R` inside `L`,
-then any integral closure `C` of `R` in `L` is a **finite** `R`-module.
+Let $`A` be a polynomial algebra $`F[X]` over a field, $`K` its fraction field and $`L` a finite
+separable extension of $`K`. If every element of $`A` is integral over a base ring $`R` inside $`L`,
+then any integral closure $`C` of $`R` in $`L` is a *finite* $`R`-module.
 
 This is the finiteness a relative ideal norm needs: norms of ideals are defined by a determinant,
 so the extension has to be finite as a module, not merely algebraic. The polynomial-model form is
@@ -37,24 +40,26 @@ of the coordinates.
 
 ## Main results
 
-* `IsIntegralClosure.finite_of_fraction_model`: the finite-type Dedekind model, over the fraction
-  field itself.
-* `IsIntegralClosure.finite_of_separable_model`: a finite separable extension of that fraction
-  field.
-* `IsIntegralClosure.finite_of_polynomial_model`: the specialization to a polynomial model, which
-  is a Dedekind domain of finite type.
+* {forward}`IsIntegralClosure.finite_of_fraction_model`: the finite-type Dedekind model, over the
+  fraction field itself.
+* {forward}`IsIntegralClosure.finite_of_separable_model`: a finite separable extension of that
+  fraction field.
+* {forward}`IsIntegralClosure.finite_of_polynomial_model`: the specialization to a polynomial model,
+  which is a Dedekind domain of finite type.
 
-Companion results live in `NormalizationFinite.lean`, which proves Krull–Akizuki: the integral
-closure is *Noetherian* with no separability hypothesis, but need not be a finite module. Neither
-statement subsumes the other.
+Companion results live in {module -checked}`TauCeti.RingTheory.IntegralClosure.NormalizationFinite`,
+which proves Krull–Akizuki: the integral closure is _Noetherian_ with no separability hypothesis,
+but need not be a finite module. Neither statement subsumes the other.
 
 ## Provenance
 
-Adapted from D. K. Angdinata's `NormalizationFinite.lean`, Apache-2.0, supplied by the author on
-2026-09-07, declarations `Subalgebra.isIntegrallyClosed_overring`,
-`TauCeti.isIntegral_trans_common`, `Finset.algebraMap_mem_adjoin_image`,
-`IsIntegralClosure.finite_of_fraction_model`, `IsIntegralClosure.finite_of_separable_model` and
-`IsIntegralClosure.finite_of_polynomial_model`.
+Adapted from D. K. Angdinata's
+{module -checked}`TauCeti.RingTheory.IntegralClosure.NormalizationFinite`, Apache-2.0, supplied by
+the author on 2026-09-07, declarations {name}`Subalgebra.isIntegrallyClosed_overring`,
+{name}`TauCeti.isIntegral_trans_common`, {forward}`Finset.algebraMap_mem_adjoin_image`,
+{forward}`IsIntegralClosure.finite_of_fraction_model`,
+{forward}`IsIntegralClosure.finite_of_separable_model` and
+{forward}`IsIntegralClosure.finite_of_polynomial_model`.
 -/
 
 noncomputable section

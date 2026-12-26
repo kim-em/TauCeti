@@ -7,48 +7,55 @@ module
 
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Basic
 public import TauCeti.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence relations with a basis coming from the base
 
-Let `s = algebraMap A B` and `t : A →+* B` define an equivalence relation `Spec B ⇉ Spec A`
-(`RingHom.IsSpecEquivRel`), with ring of invariants `C = {a : s a = t a}`. Suppose that there are
-elements `aᵢ ∈ A` whose images `t aᵢ` form a basis of `B` as an `A`-module through `s`. This file
-proves that then
+Let $`s = \operatorname{algebraMap}(A, B)` and a ring homomorphism $`t` from $`A` to $`B` define an
+equivalence relation $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+({name}`RingHom.IsSpecEquivRel`), with ring of invariants $`C = \{a : s(a) = t(a)\}`. Suppose that
+there are elements $`a_i \in A` whose images $`t a_i` form a basis of $`B` as an $`A`-module through
+$`s`. This file proves that then
 
-* the `aᵢ` form a basis of `A` as a `C`-module (`RingHom.IsSpecEquivRel.basis`), and the
-  coordinates of `x ∈ A` in it are the coordinates of `t x` in the given basis of `B`;
-* the map `A ⊗[C] A → B`, `x ⊗ y ↦ s x * t y`, is an isomorphism of `A`-algebras
-  (`RingHom.IsSpecEquivRel.tensorProductEquiv`).
+* the $`a_i` form a basis of $`A` as a $`C`-module ({forward}`RingHom.IsSpecEquivRel.basis`), and
+  the coordinates of $`x \in A` in it are the coordinates of $`t(x)` in the given basis of $`B`;
+* the map $`A \otimes_{C} A \to B`, $`x \otimes y \mapsto s(x) \cdot t(y)`, is an isomorphism of
+  $`A`-algebras ({forward}`RingHom.IsSpecEquivRel.tensorProductEquiv`).
 
-Geometrically, `Spec A ⟶ Spec C` is then finite free (when the index set is finite), and the
-relation is its kernel pair: `Spec B ≅ Spec A ×_{Spec C} Spec A`. This is the local step of the
-construction of the quotient of an affine scheme by a finite locally free equivalence relation
-(SGA 3, Exposé V, Théorème 4.1): when `C` is local, such elements `aᵢ` exist, and the quotient is
-`Spec C`.
+Geometrically, $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is then finite free
+(when the index set is finite), and the relation is its kernel pair:
+$`\operatorname{Spec} B \cong \operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} A`.
+This is the local step of the construction of the quotient of an affine scheme by a finite locally
+free equivalence relation (SGA 3, Exposé V, Théorème 4.1): when $`C` is local, such elements $`a_i`
+exist, and the quotient is $`\operatorname{Spec} C`.
 
-The coordinates of `t x` are invariants by the following argument. Write `t x = ∑ s(cᵢ) t(aᵢ)`.
-On `B ⊗[A] B`, whose points are pairs of related pairs `((u, v), (u, w))`, there are two ring
-homomorphisms from `B`: the inclusion of the second factor, `(u, w)`, and the composite
-`(v, w) = (u, w) ∘ (u, v)⁻¹`, given by transitivity and the inversion of the relation. Applying
-both to the expansion of `t x` gives two expansions of `1 ⊗ t x` in the basis `1 ⊗ t aᵢ` of
-`B ⊗[A] B` over its first factor, with coefficients `s cᵢ ⊗ 1` and `t cᵢ ⊗ 1`. Comparing them
-gives `s cᵢ = t cᵢ`.
+The coordinates of $`t(x)` are invariants by the following argument. Write
+$`t(x) = \sum_i s(c_i) t(a_i)`. On $`B \otimes_{A} B`, whose points are pairs of related pairs
+$`((u, v), (u, w))`, there are two ring homomorphisms from $`B`: the inclusion of the second factor,
+$`(u, w)`, and the composite $`(v, w) = (u, w) \circ (u, v)^{-1}`, given by transitivity and the
+inversion of the relation. Applying both to the expansion of $`t(x)` gives two expansions of
+$`1 \otimes t x` in the basis $`1 \otimes t a_i` of $`B \otimes_{A} B` over its first factor, with
+coefficients $`s c_i \otimes 1` and $`t c_i \otimes 1`. Comparing them gives $`s c_i = t c_i`.
 
 ## Main definitions
 
-* `RingHom.IsSpecEquivRel.basis`: the basis of `A` over the ring of invariants.
-* `RingHom.IsSpecEquivRel.tensorProductEquiv`: the isomorphism `A ⊗[C] A ≃ₐ[A] B`.
+* {forward}`RingHom.IsSpecEquivRel.basis`: the basis of $`A` over the ring of invariants.
+* {forward}`RingHom.IsSpecEquivRel.tensorProductEquiv`: the isomorphism $`A \otimes_{C} A \to B` of
+  $`A`-algebras.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.repr_mem_eqLocus`: the coordinates of `t x` are invariants.
-* `RingHom.IsSpecEquivRel.coe_basis_repr_apply`: the coordinates in `basis` are those of `t x`.
+* {forward}`RingHom.IsSpecEquivRel.repr_mem_eqLocus`: the coordinates of $`t(x)` are invariants.
+* {forward}`RingHom.IsSpecEquivRel.coe_basis_repr_apply`: the coordinates in
+  {forward (full := RingHom.IsSpecEquivRel.basis)}`basis` are those of $`t(x)`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 
 public section
@@ -99,9 +106,9 @@ private theorem linearIndependent : LinearIndependent ((algebraMap A B).eqLocus 
 
 include h
 
-/-- **The coordinates of `t x` are invariants.** If the images `t aᵢ` of elements of `A` form a
-basis of `B` over `A`, then the coordinates of every `t x` in this basis lie in the ring of
-invariants `{a : s a = t a}`. -/
+/-- *The coordinates of {lean}`t x` are invariants.* If the images $`t a_i` of elements of {lean}`A`
+form a basis of {lean}`B` over {lean}`A`, then the coordinates of every {lean}`t x` in this basis
+lie in the ring of invariants $`\{a : s(a) = t(a)\}`. -/
 theorem repr_mem_eqLocus (x : A) (i : ι) :
     b.repr (t x) i ∈ (algebraMap A B).eqLocus t := by
   -- the composite `(v, w) = (u, w) ∘ (u, v)⁻¹` on points `((u, v), (u, w))` of `B ⊗[A] B`
@@ -136,19 +143,19 @@ private theorem top_le_span :
   exact Submodule.smul_mem _ (⟨_, h.repr_mem_eqLocus b hb x i⟩ : (algebraMap A B).eqLocus t)
     (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- **A basis of `A` over the invariants.** If the images `t aᵢ` of elements `aᵢ` of `A` form a
-basis of `B` over `A`, then the `aᵢ` form a basis of `A` over the ring of invariants
-`{a : s a = t a}`. -/
+/-- *A basis of {lean}`A` over the invariants.* If the images $`t a_i` of elements $`a_i` of
+{lean}`A` form a basis of {lean}`B` over {lean}`A`, then the $`a_i` form a basis of {lean}`A` over
+the ring of invariants $`\{a : s(a) = t(a)\}`. -/
 noncomputable def basis : Module.Basis ι ((algebraMap A B).eqLocus t) A :=
   .mk (linearIndependent b hb) (top_le_span h b hb)
 
-/-- The vectors of `RingHom.IsSpecEquivRel.basis` are the given elements `aᵢ`. -/
+/-- The vectors of {name}`RingHom.IsSpecEquivRel.basis` are the given elements $`a_i`. -/
 @[simp]
 theorem coe_basis : ⇑(h.basis b hb) = a :=
   Module.Basis.coe_mk _ _
 
-/-- The coordinates of `x` in `RingHom.IsSpecEquivRel.basis` are the coordinates of `t x` in the
-given basis of `B`. -/
+/-- The coordinates of {lean}`x` in {name}`RingHom.IsSpecEquivRel.basis` are the coordinates of
+{lean}`t x` in the given basis of {lean}`B`. -/
 @[simp]
 theorem coe_basis_repr_apply (x : A) (i : ι) : ((h.basis b hb).repr x i : A) = b.repr (t x) i := by
   have hx : Finsupp.linearCombination _ a ((h.basis b hb).repr x) = x := by
@@ -157,22 +164,24 @@ theorem coe_basis_repr_apply (x : A) (i : ι) : ((h.basis b hb).repr x i : A) = 
   rw [hx] at this
   simpa using this.symm
 
-/-- **The relation is the kernel pair of the quotient.** If the images `t aᵢ` of elements of `A`
-form a basis of `B` over `A`, then `x ⊗ y ↦ s x * t y` is an isomorphism of `A`-algebras
-`A ⊗[C] A ≃ₐ[A] B`, where `C = {a : s a = t a}` is the ring of invariants. -/
+/-- *The relation is the kernel pair of the quotient.* If the images $`t a_i` of elements of
+{lean}`A` form a basis of {lean}`B` over {lean}`A`, then $`x \otimes y \mapsto s(x) \cdot t(y)` is
+an isomorphism of {lean}`A`-algebras $`A \otimes_C A \simeq_A B`, where
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants. -/
 noncomputable def tensorProductEquiv : A ⊗[(algebraMap A B).eqLocus t] A ≃ₐ[A] B :=
   -- `tensorProductMap t` carries the basis `1 ⊗ aᵢ` of `A ⊗[C] A` over `A` to the basis `t aᵢ` of
   -- `B`
   .ofBijective (tensorProductMap t) <| tensorProductMap_def t ▸
     lift_bijective_of_basis _ (h.basis b hb) b (by simp [hb])
 
-/-- The isomorphism `RingHom.IsSpecEquivRel.tensorProductEquiv` is
-`RingHom.IsSpecEquivRel.tensorProductMap`. -/
+/-- The isomorphism {name}`RingHom.IsSpecEquivRel.tensorProductEquiv` is
+{name}`RingHom.IsSpecEquivRel.tensorProductMap`. -/
 theorem coe_tensorProductEquiv : ⇑(h.tensorProductEquiv b hb) = tensorProductMap t := by
   rw [tensorProductEquiv]
   exact AlgEquiv.coe_ofBijective _ _
 
-/-- The isomorphism `A ⊗[C] A ≃ₐ[A] B` sends `x ⊗ y` to `s x * t y`. -/
+/-- The isomorphism $`A \otimes_{C} A \to B` of $`A`-algebras sends $`x \otimes y` to
+$`s(x) \cdot t(y)`. -/
 @[simp]
 theorem tensorProductEquiv_tmul (x y : A) :
     h.tensorProductEquiv b hb (x ⊗ₜ y) = algebraMap A B x * t y := by

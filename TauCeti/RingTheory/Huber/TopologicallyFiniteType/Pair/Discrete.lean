@@ -7,33 +7,40 @@ module
 
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Discrete
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.PlusWeak
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair-level topological finite type over a discrete ring
 
-Over a discrete nonarchimedean ring `A`, ring-level topological finite type collapses to target
+Over a discrete nonarchimedean ring $`A`, ring-level topological finite type collapses to target
 discreteness and algebraic finite type
-(`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Discrete`). This module lifts that comparison
-to morphisms of Huber pairs `f : S → U`:
+({module}`TauCeti.RingTheory.Huber.TopologicallyFiniteType.Discrete`). This module lifts that
+comparison to morphisms of Huber pairs $`f : S \to U`:
 
-* Over a discrete base, `f.IsTopologicallyFiniteType ↔ f.IsPlusWeaklyFiniteType`.
-* When `S.plus = ⊤` and `U.plus = ⊤` (in particular for `Pair.discrete`), this reduces to
-  `DiscreteTopology B ∧ f.toRingHom.FiniteType`.
+* Over a discrete base, $`f` is {name}`TauCeti.Huber.Pair.Hom.IsTopologicallyFiniteType` if and only
+  if $`f` is {name}`TauCeti.Huber.Pair.Hom.IsPlusWeaklyFiniteType`
+  ({forward}`TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology`).
+* When $`S^{+} = \top` and $`U^{+} = \top` (in particular for
+  {name (full := TauCeti.Huber.Pair.discrete)}`Pair.discrete`), this reduces to
+  {name}`DiscreteTopology` on $`B` together with {name}`RingHom.FiniteType` for
+  {name}`TauCeti.Huber.Pair.Hom.toRingHom` of $`f`.
 
 ## Main results
 
-In `TauCeti.Huber.Pair.Hom`:
+In {name}`TauCeti.Huber.Pair.Hom`:
 
-* `isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology`
-* `isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq_top`
-* `isTopologicallyFiniteType_iff_finiteType_of_plus_eq_top`
-* `isTopologicallyFiniteType_iff_finiteType_discrete`
+* {forward (full := TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology)}`isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology`
+* {forward (full := TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq_top)}`isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq_top`
+* {forward (full := TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_finiteType_of_plus_eq_top)}`isTopologicallyFiniteType_iff_finiteType_of_plus_eq_top`
+* {forward (full := TauCeti.Huber.Pair.Hom.isTopologicallyFiniteType_iff_finiteType_discrete)}`isTopologicallyFiniteType_iff_finiteType_discrete`
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Remark and Definition 5.48,
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Remark and Definition 5.48,
   Proposition and Definition 6.29, Example 6.32(1), and Definition 8.42.
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces* (1996), §1.2.
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_ (1996), §1.2.
 -/
 
 public section
@@ -48,9 +55,10 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Di
   {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
   {S : Pair A} {U : Pair B}
 
-/-- Given a continuous ring homomorphism `π : Â⟨X⟩_T →+* B` sending constants to `f(a)` and the
-designated `1 * X_{k + j}` variables to the generators `E`, the integral closure of `π(Â⟨X⟩_T⁺)`
-coincides with `U.plus` when `U.plus` is the plus-closure of `f(S.plus) ∪ E`. -/
+/-- Given a continuous ring homomorphism $`\pi` from $`\hat{A}\langle X \rangle_T` to $`B` sending
+constants to $`f(a)` and the designated $`1 \cdot X_{k + j}` variables to the generators {lean}`E`,
+the integral closure of $`\pi(\hat{A}\langle X \rangle_T^{+})` coincides with {lean}`U.plus` when
+{lean}`U.plus` is the plus-closure of {lean}`f.toRingHom '' S.plus ∪ (E : Set B)`. -/
 private theorem integralClosure_map_weighted_plus_eq [DiscreteTopology B]
     {k : ℕ} {E : Finset B} (eE : Fin E.card ≃ E) {f : Hom S U}
     (hE : U.plus = plusClosure (f.toRingHom '' S.plus ∪ (E : Set B)))
@@ -86,8 +94,8 @@ private theorem integralClosure_map_weighted_plus_eq [DiscreteTopology B]
     · rw [hT_right, Set.mem_singleton_iff] at ht; subst ht; rw [hπ_right]
       exact hE ▸ subset_plusClosure _ (Or.inr (eE j).property)
 
-/-- **Over a discrete base, pair-level topological finite type coincides with `+`-weakly finite
-type**: over a discrete base, `f.IsTopologicallyFiniteType ↔ f.IsPlusWeaklyFiniteType`. -/
+/-- *Over a discrete base, pair-level topological finite type coincides with $`+`-weakly finite
+type*: over a discrete base, {lean}`f.IsTopologicallyFiniteType ↔ f.IsPlusWeaklyFiniteType`. -/
 theorem isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology {f : Hom S U} :
     f.IsTopologicallyFiniteType ↔ f.IsPlusWeaklyFiniteType := by
   refine ⟨IsTopologicallyFiniteType.isPlusWeaklyFiniteType, fun hf ↦ ?_⟩
@@ -124,9 +132,9 @@ theorem isTopologicallyFiniteType_iff_isPlusWeaklyFiniteType_of_discreteTopology
       RingHom.ext hπC, integralClosure_map_weighted_plus_eq eE hE hT (fun _ ↦ by simp [T])
         (fun _ ↦ by simp [T]) hπ.continuous hπC hπ_right⟩
 
-/-- Over a discrete base `A`, a morphism `f : S → U` of Huber pairs whose plus rings are both the
-entire ring (`S.plus = ⊤`, `U.plus = ⊤`) is topologically of finite type if and only if `B` is
-discrete and `f.toRingHom` is algebraically of finite type. -/
+/-- Over a discrete base {lean}`A`, a morphism $`f : S \to U` of Huber pairs whose plus rings are
+both the entire ring ({lean}`S.plus = ⊤`, {lean}`U.plus = ⊤`) is topologically of finite type if and
+only if {lean}`B` is discrete and {lean}`f.toRingHom` is algebraically of finite type. -/
 theorem isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq_top
     (hS : S.plus = ⊤) (hU : U.plus = ⊤) {f : Hom S U} :
     f.IsTopologicallyFiniteType ↔ DiscreteTopology B ∧ f.toRingHom.FiniteType := by
@@ -143,17 +151,18 @@ theorem isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq
   exact fun _ _ ↦ (hE ▸ Algebra.adjoin_le fun _ hx ↦ subset_plusClosure _ (Or.inr hx) :
     (⊤ : Subalgebra A B) ≤ P) Algebra.mem_top
 
-/-- Between discrete Huber rings `A` and `B`, a morphism `f : S → U` of Huber pairs with
-`S.plus = ⊤` and `U.plus = ⊤` is topologically of finite type if and only if `f.toRingHom` is
-algebraically of finite type. -/
+/-- Between discrete Huber rings {lean}`A` and {lean}`B`, a morphism $`f : S \to U` of Huber pairs
+with {lean}`S.plus = ⊤` and {lean}`U.plus = ⊤` is topologically of finite type if and only if
+{lean}`f.toRingHom` is algebraically of finite type. -/
 theorem isTopologicallyFiniteType_iff_finiteType_of_plus_eq_top [DiscreteTopology B]
     (hS : S.plus = ⊤) (hU : U.plus = ⊤) {f : Hom S U} :
     f.IsTopologicallyFiniteType ↔ f.toRingHom.FiniteType := by
   rw [isTopologicallyFiniteType_iff_discreteTopology_and_finiteType_of_plus_eq_top hS hU]
   exact and_iff_right inferInstance
 
-/-- A morphism `f : Pair.discrete A → Pair.discrete B` between discrete Huber pairs is topologically
-of finite type if and only if its underlying ring homomorphism is algebraically of finite type. -/
+/-- A morphism {lean}`f` from {lean}`Pair.discrete A` to {lean}`Pair.discrete B` between discrete
+Huber pairs is topologically of finite type if and only if its underlying ring homomorphism is
+algebraically of finite type. -/
 @[simp]
 theorem isTopologicallyFiniteType_iff_finiteType_discrete [DiscreteTopology B]
     {f : Hom (Pair.discrete A) (Pair.discrete B)} :

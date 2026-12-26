@@ -8,15 +8,16 @@ module
 public import TauCeti.Analysis.LocallyConvex.LatticeGauge.Discrete
 public import TauCeti.RingTheory.Huber.TateGauge.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar normalisation of the Tate gauge
 
-When the pseudo-uniformiser of an algebra is the image of a scalar `π`, the Tate gauge at
-base `‖π‖⁻¹` is the normalised discrete lattice gauge. When `A₀` is balanced and absorbent
-over `K` and `‖π‖ < 1`, it is bounded between the scalar lattice gauge and `‖π‖⁻¹` times
-that gauge. No discrete-valuation or completeness assumption is required.
-These estimates supply bounded equivalence of the two gauges,
-which is stronger than equality of their induced topologies.
+When the pseudo-uniformiser of an algebra is the image of a scalar $`\pi`, the Tate gauge at base
+$`\|\pi\|^{-1}` is the normalised discrete lattice gauge. When $`A_0` is balanced and absorbent over
+$`K` and $`\|\pi\| < 1`, it is bounded between the scalar lattice gauge and $`\|\pi\|^{-1}` times
+that gauge. No discrete-valuation or completeness assumption is required. These estimates supply
+bounded equivalence of the two gauges, which is stronger than equality of their induced topologies.
 -/
 
 public section

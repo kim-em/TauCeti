@@ -11,41 +11,49 @@ public import TauCeti.RingTheory.Huber.WeightedEval.Finite
 
 import Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
 import TauCeti.Analysis.Normed.Ring.MulUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation bounds for singleton and unit weights in normed rings
 
-For singleton weights `Tᵢ = {tᵢ}`,
-`TauCeti.Huber.isWeightBounded_singleton_iff_forall_isPowerBounded` reduces
-`TauCeti.Huber.IsWeightBounded` along a ring homomorphism `φ : R →+* S` to coordinatewise
-power-boundedness of `φ (t i) * a i`. Over seminormed commutative rings, this file converts between
-that topological boundedness condition and coordinatewise norm bounds `‖aᵢ‖ ≤ cᵢ`.
+For singleton weights $`T_i = \{t_i\}`,
+{name}`TauCeti.Huber.isWeightBounded_singleton_iff_forall_isPowerBounded` reduces
+{name}`TauCeti.Huber.IsWeightBounded` along a ring homomorphism $`\varphi \colon R \to_{+*} S`
+to coordinatewise power-boundedness of $`\varphi(t(i)) \cdot a(i)`. Over seminormed commutative
+rings, this file converts between that topological boundedness condition and coordinatewise
+norm bounds $`\|a_i\| \le c_i`.
 
-In the forward direction, norm bounds `‖tᵢ‖ * cᵢ ≤ 1` and `‖aᵢ‖ ≤ cᵢ` always imply
-`IsWeightBounded` along any bounded ring homomorphism `φ`, without requiring `tᵢ` to be a unit,
-`‖1‖ = 1`, or multiplicativity of the norms. In the converse direction, whenever `tᵢ` is a
-multiplicative unit (`TauCeti.IsNormMulUnit`) and the target seminorm is power-multiplicative and
-bounds power-bounded elements by `1`, `IsWeightBounded` yields `‖aᵢ‖ ≤ ‖tᵢ‖⁻¹` (and hence
-`‖aᵢ‖ ≤ c` whenever `1 ≤ ‖tᵢ‖ * c`). Specialising to targets with a pseudouniformiser or to normed
-fields identifies unit-weight boundedness with polydisc bounds `∀ i, ‖aᵢ‖ ≤ cᵢ`.
+In the forward direction, norm bounds $`\|t_i\| \cdot c_i \le 1` and $`\|a_i\| \le c_i` always imply
+{name}`TauCeti.Huber.IsWeightBounded` along any bounded ring homomorphism $`\varphi`, without
+requiring $`t_i` to be a unit, $`\|1\| = 1`, or multiplicativity of the norms. In the converse
+direction, whenever $`t_i` is a multiplicative unit ({name}`TauCeti.IsNormMulUnit`) and the target
+seminorm is power-multiplicative and bounds power-bounded elements by $`1`,
+{name}`TauCeti.Huber.IsWeightBounded` yields $`\|a_i\| \le \|t_i\|^{-1}` (and hence $`\|a_i\| \le c`
+whenever $`1 \le \|t_i\| \cdot c`). Specialising to targets with a pseudouniformiser or to normed
+fields identifies unit-weight boundedness with polydisc bounds $`\forall i,\ \|a_i\| \le c_i`.
 
 ## Main results
 
-* `TauCeti.Huber.isWeightBounded_singleton_of_norm_le`: norm bounds `‖tᵢ‖ * cᵢ ≤ 1` and
-  `‖aᵢ‖ ≤ cᵢ` imply `IsWeightBounded` for singleton weights `{tᵢ}`.
-* `TauCeti.Huber.norm_le_inv_norm_of_isWeightBounded_singleton` and
-  `TauCeti.Huber.norm_le_of_isWeightBounded_singleton`: general elimination from singleton
-  weight-boundedness to `‖aᵢ‖ ≤ ‖tᵢ‖⁻¹` and `‖aᵢ‖ ≤ c` at any multiplicative-unit coordinate.
-* `TauCeti.Huber.IsPseudoUniformizer.isWeightBounded_units_iff_norm_le` and
-  `TauCeti.Huber.isWeightBounded_units_iff_norm_le`: equivalence between `IsWeightBounded` for
-  multiplicative-unit weights and coordinatewise polydisc bounds `‖aᵢ‖ ≤ cᵢ`.
-* `TauCeti.Huber.radii_comp_eq_of_singleton_subset`: reindexing compatibility of reciprocal
+* {forward}`TauCeti.Huber.isWeightBounded_singleton_of_norm_le`: norm bounds
+  $`\|t_i\| \cdot c_i \le 1` and $`\|a_i\| \le c_i` imply {name}`TauCeti.Huber.IsWeightBounded` for
+  singleton weights $`\{t_i\}`.
+* {forward}`TauCeti.Huber.norm_le_inv_norm_of_isWeightBounded_singleton` and
+  {forward}`TauCeti.Huber.norm_le_of_isWeightBounded_singleton`: general elimination from singleton
+  weight-boundedness to $`\|a_i\| \le \|t_i\|^{-1}` and $`\|a_i\| \le c` at any multiplicative-unit
+  coordinate.
+* {forward}`TauCeti.Huber.IsPseudoUniformizer.isWeightBounded_units_iff_norm_le` and
+  {forward}`TauCeti.Huber.isWeightBounded_units_iff_norm_le`: equivalence between
+  {name}`TauCeti.Huber.IsWeightBounded` for multiplicative-unit weights and coordinatewise polydisc
+  bounds $`\|a_i\| \le c_i`.
+* {forward}`TauCeti.Huber.radii_comp_eq_of_singleton_subset`: reindexing compatibility of reciprocal
   polyradii under inclusion of singleton weights.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], §5.6, Proposition 5.50.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], §5.6, Proposition 5.50.
 -/
 
 public section
@@ -54,9 +62,9 @@ namespace TauCeti.Huber
 
 variable {k : ℕ}
 
-/-- Norm bounds `‖tᵢ‖ * cᵢ ≤ 1` and `‖aᵢ‖ ≤ cᵢ` imply `IsWeightBounded` for singleton weights
-`Tᵢ = {tᵢ}` along any bounded ring homomorphism `‖φ r‖ ≤ C * ‖r‖`, without assuming contractivity,
-multiplicativity of norms, or `‖1‖ = 1`. -/
+/-- Norm bounds $`\|t_i\| \cdot c_i \le 1` and $`\|a_i\| \le c_i` imply {name}`IsWeightBounded` for
+singleton weights $`T_i = \{t_i\}` along any bounded ring homomorphism {lean}`∀ r, ‖φ r‖ ≤ C * ‖r‖`,
+without assuming contractivity, multiplicativity of norms, or $`\|1\| = 1`. -/
 theorem isWeightBounded_singleton_of_norm_le {R S : Type*} [SeminormedCommRing R]
     [SeminormedCommRing S] {φ : R →+* S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
     {t : Fin k → R} {c : Fin k → ℝ} (htc : ∀ i, ‖t i‖ * c i ≤ 1)
@@ -65,9 +73,10 @@ theorem isWeightBounded_singleton_of_norm_le {R S : Type*} [SeminormedCommRing R
   rw [isWeightBounded_singleton_iff_forall_isPowerBounded]
   exact fun i ↦ isPowerBounded_map_mul_of_norm_le hφ (htc i) (ha i)
 
-/-- If `a` is weight-bounded for singleton weights `Tᵢ = {tᵢ}` along a bounded ring homomorphism
-into a seminormed commutative ring whose norm is power-multiplicative and bounds power-bounded
-elements by `1`, then `‖aᵢ‖ ≤ ‖tᵢ‖⁻¹` at every coordinate where `tᵢ` is a multiplicative unit. -/
+/-- If {lean}`a` is weight-bounded for singleton weights $`T_i = \{t_i\}` along a bounded ring
+homomorphism into a seminormed commutative ring whose norm is power-multiplicative and bounds
+power-bounded elements by $`1`, then $`\|a_i\| \le \|t_i\|^{-1}` at every coordinate where $`t_i` is
+a multiplicative unit. -/
 theorem norm_le_inv_norm_of_isWeightBounded_singleton {R S : Type*} [SeminormedCommRing R]
     [SeminormedCommRing S] {φ : R →+* S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
     {t : Fin k → R} {a : Fin k → S} (hb : IsWeightBounded φ (fun i ↦ ({t i} : Set R)) a)
@@ -90,9 +99,10 @@ theorem norm_le_inv_norm_of_isWeightBounded_singleton {R S : Type*} [SeminormedC
         (norm_nonneg _) (inv_nonneg.mpr (norm_nonneg _))
     _ = ‖t i‖⁻¹ := mul_one _
 
-/-- If `a` is weight-bounded for singleton weights `Tᵢ = {tᵢ}` along a bounded ring homomorphism
-into a seminormed commutative ring whose norm is power-multiplicative and bounds power-bounded
-elements by `1`, then `‖aᵢ‖ ≤ c` whenever `tᵢ` is a multiplicative unit with `1 ≤ ‖tᵢ‖ * c`. -/
+/-- If {lean}`a` is weight-bounded for singleton weights $`T_i = \{t_i\}` along a bounded ring
+homomorphism into a seminormed commutative ring whose norm is power-multiplicative and bounds
+power-bounded elements by $`1`, then $`\|a_i\| \le c` whenever $`t_i` is a multiplicative unit with
+$`1 \le \|t_i\| \cdot c`. -/
 theorem norm_le_of_isWeightBounded_singleton {R S : Type*} [SeminormedCommRing R]
     [SeminormedCommRing S] {φ : R →+* S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
     {t : Fin k → R} {a : Fin k → S} (hb : IsWeightBounded φ (fun i ↦ ({t i} : Set R)) a)
@@ -104,10 +114,11 @@ theorem norm_le_of_isWeightBounded_singleton {R S : Type*} [SeminormedCommRing R
   exact (norm_le_inv_norm_of_isWeightBounded_singleton hφ hb hS hpb ht).trans
     ((inv_le_iff_one_le_mul₀' hpos).mpr htc)
 
-/-- **Weight bounds equal polydisc bounds under a pseudouniformiser and a power-multiplicative
-norm.** Along any bounded ring homomorphism `φ : R →+* S` into a seminormed commutative ring with a
-pseudouniformiser and power-multiplicative norm, a tuple `a` is weight-bounded for multiplicative
-units `Tᵢ = {uᵢ}` (`‖uᵢ‖ * cᵢ = 1`) precisely when `‖aᵢ‖ ≤ cᵢ` for every `i`. -/
+/-- *Weight bounds equal polydisc bounds under a pseudouniformiser and a power-multiplicative norm.*
+Along any bounded ring homomorphism {lean}`φ : R →+* S` into a seminormed commutative ring with a
+pseudouniformiser and power-multiplicative norm, a tuple {lean}`a` is weight-bounded for
+multiplicative units $`T_i = \{u_i\}` ($`\|u_i\| \cdot c_i = 1`) precisely when $`\|a_i\| \le c_i`
+for every $`i`. -/
 theorem IsPseudoUniformizer.isWeightBounded_units_iff_norm_le {R S : Type*}
     [SeminormedCommRing R] [SeminormedCommRing S] {ϖ : S} (hϖ : IsPseudoUniformizer ϖ)
     (hS : IsPowMul (‖·‖ : S → ℝ)) {φ : R →+* S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
@@ -118,9 +129,9 @@ theorem IsPseudoUniformizer.isWeightBounded_units_iff_norm_le {R S : Type*}
       (fun _ hx ↦ (hϖ.isPowerBounded_iff_norm_le_one hS).mp hx) (hu i) (hc i).ge,
     isWeightBounded_singleton_of_norm_le hφ fun i ↦ (hc i).le⟩
 
-/-- **Weight bounds equal polydisc bounds over a normed field.** Along any bounded homomorphism
-into a normed field `K`, a tuple `a` is weight-bounded for multiplicative units `Tᵢ = {uᵢ}`
-(`‖uᵢ‖ * cᵢ = 1`) precisely when `‖aᵢ‖ ≤ cᵢ` for every `i`. -/
+/-- *Weight bounds equal polydisc bounds over a normed field.* Along any bounded homomorphism into a
+normed field {lean}`K`, a tuple {lean}`a` is weight-bounded for multiplicative units
+$`T_i = \{u_i\}` ($`\|u_i\| \cdot c_i = 1`) precisely when $`\|a_i\| \le c_i` for every $`i`. -/
 theorem isWeightBounded_units_iff_norm_le {R K : Type*} [SeminormedCommRing R] [NormedField K]
     {φ : R →+* K} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) (u : Fin k → Rˣ)
     (hu : ∀ i, IsNormMulUnit (u i : R)) {c : Fin k → ℝ} (hc : ∀ i, ‖(u i : R)‖ * c i = 1)
@@ -130,8 +141,8 @@ theorem isWeightBounded_units_iff_norm_le {R K : Type*} [SeminormedCommRing R] [
       (fun _ ↦ isPowerBounded_iff_norm_le_one.mp) (hu i) (hc i).ge,
     isWeightBounded_singleton_of_norm_le hφ fun i ↦ (hc i).le⟩
 
-/-- When singleton weights `{tᵢ}` map into `{s_{e i}}` and satisfy `‖tᵢ‖ * cᵢ = 1` and
-`‖sⱼ‖ * dⱼ = 1`, the target polyradii reindex to `c`. -/
+/-- When singleton weights $`\{t_i\}` map into $`\{s_{e(i)}\}` and satisfy $`\|t_i\| \cdot c_i = 1`
+and $`\|s_j\| \cdot d_j = 1`, the target polyradii reindex to {lean}`c`. -/
 theorem radii_comp_eq_of_singleton_subset {m : ℕ} {R : Type*} [Norm R]
     {t : Fin k → R} {c : Fin k → ℝ} (hc : ∀ i, ‖t i‖ * c i = 1)
     {s : Fin m → R} {d : Fin m → ℝ} (hd : ∀ j, ‖s j‖ * d j = 1)

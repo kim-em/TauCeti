@@ -8,28 +8,35 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic ratio descent for integral elements
 
-Unit reflection and constant-term proportionality for elements integral over a base field `K ⊆ R`
-inside a faithful `R`-algebra integral domain `L`.
+Unit reflection and constant-term proportionality for elements integral over a base field
+$`K \subseteq R` inside a faithful $`R`-algebra integral domain $`L`.
 
 ## Main results
 
-* `IsIntegral.isUnit_of_isIntegral_eq_mul`: unit reflection for a nonzero integral element
-  `x = z * v`.
-* `IsIntegral.mul_eq_of_isIntegral_of_mul_eq_add_mul`,
-  `IsIntegral.ne_zero_of_isIntegral_of_mul_eq_add_mul`: constant-term proportionality and
-  nonvanishing from `γ₀ = a * γ₁` and `p * γₗ = wₗ + z * uₗ`.
+* {forward}`IsIntegral.isUnit_of_isIntegral_eq_mul`: unit reflection for a nonzero integral element
+  $`x = z \cdot v`.
+* {forward}`IsIntegral.mul_eq_of_isIntegral_of_mul_eq_add_mul`,
+  {forward}`IsIntegral.ne_zero_of_isIntegral_of_mul_eq_add_mul`: constant-term proportionality and
+  nonvanishing from $`\gamma_0 = a \cdot \gamma_1` and $`p \cdot \gamma_l = w_l + z \cdot u_l`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Crystalline/FixedRatios.lean` (`isUnit_of_isIntegral_eq_mul`,
-`mul_wittFq_eq_of_pow_mul_eq`, and `exists_wittFq_mul_eq_of_eq_mul`), generalized to arbitrary
-commutative rings and integral domains.
+Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Crystalline/FixedRatios.lean][FixedRatios]
+({forward (full := IsIntegral.isUnit_of_isIntegral_eq_mul)}`isUnit_of_isIntegral_eq_mul`, the
+source's lemma deducing a ratio identity from an identity of powers, and the source's lemma on the
+existence of such a ratio), generalized to arbitrary commutative rings and integral domains.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FixedRatios]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/FixedRatios.lean
 -/
 
 public section
@@ -41,8 +48,9 @@ section IntegralRatio
 variable {K R L : Type*} [Field K] [CommRing R] [CommRing L] [IsDomain L]
   [Algebra K R] [Algebra R L] [Algebra K L] [IsScalarTower K R L] [FaithfulSMul R L]
 
-/-- If a nonzero element `x` integral over a field `K ⊆ R` factors as `algebraMap R L z * v`
-with `z : R` and `v : L` integral over `R`, then `z` is a unit of `R`. -/
+/-- If a nonzero element {lean}`x` integral over a field $`K \subseteq R` factors as
+{lean}`algebraMap R L z * v` with $`z : R` and $`v : L` integral over {lean}`R`, then {lean}`z` is a
+unit of {lean}`R`. -/
 theorem isUnit_of_isIntegral_eq_mul {x v : L} {z : R}
     (hx : IsIntegral K x) (hx₀ : x ≠ 0) (hv : IsIntegral R v)
     (hx_eq : x = algebraMap R L z * v) : IsUnit z := by
@@ -57,8 +65,9 @@ theorem isUnit_of_isIntegral_eq_mul {x v : L} {z : R}
   rw [mul_left_comm, ← hx_eq]
   simpa using congrArg Subtype.val hu
 
-/-- If `γ₀ = a * γ₁` in `L` and `p * γₗ = wₗ + z * uₗ` (`l = 0, 1`), with `a, w₀, w₁` integral
-over `K ⊆ R` and `z` not a unit of `R`, then `a * w₁ = w₀`. -/
+/-- If $`\gamma_0 = a \cdot \gamma_1` in {lean}`L` and $`p \cdot \gamma_l = w_l + z \cdot u_l`
+($`l = 0, 1`), with $`a, w_0, w_1` integral over $`K \subseteq R` and {lean}`z` not a unit of
+{lean}`R`, then $`a \cdot w_1 = w_0`. -/
 theorem mul_eq_of_isIntegral_of_mul_eq_add_mul {a w₀ w₁ : L} {p z γ₀ γ₁ u₀ u₁ : R}
     (ha : IsIntegral K a) (hw₀ : IsIntegral K w₀) (hw₁ : IsIntegral K w₁) (hz : ¬ IsUnit z)
     (hγ : algebraMap R L γ₀ = a * algebraMap R L γ₁)
@@ -74,8 +83,9 @@ theorem mul_eq_of_isIntegral_of_mul_eq_add_mul {a w₀ w₁ : L} {p z γ₀ γ�
   exact hz (isUnit_of_isIntegral_eq_mul ((ha.mul hw₁).sub hw₀) (sub_ne_zero.mpr h_ne)
     (isIntegral_algebraMap.sub (isIntegral_algebraMap.mul ha.tower_top)) h_eq)
 
-/-- Under the hypotheses of `mul_eq_of_isIntegral_of_mul_eq_add_mul` with `w₀, w₁ : R`, if `z`
-and `p` are coprime in `R` and `z` does not divide both `γ₀` and `γ₁`, then `w₁ ≠ 0`. -/
+/-- Under the hypotheses of {name}`mul_eq_of_isIntegral_of_mul_eq_add_mul` with $`w_0, w_1 : R`, if
+{lean}`z` and {lean}`p` are coprime in {lean}`R` and {lean}`z` does not divide both {lean}`γ₀` and
+{lean}`γ₁`, then $`w_1 \ne 0`. -/
 theorem ne_zero_of_isIntegral_of_mul_eq_add_mul {a : L} {w₀ w₁ p z γ₀ γ₁ u₀ u₁ : R}
     (ha : IsIntegral K a) (hw₀ : IsIntegral K (algebraMap R L w₀))
     (hp : IsCoprime z p) (h_not_dvd : ¬ (z ∣ γ₀ ∧ z ∣ γ₁))

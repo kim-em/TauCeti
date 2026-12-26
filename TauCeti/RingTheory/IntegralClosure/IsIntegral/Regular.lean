@@ -18,71 +18,76 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 import TauCeti.Algebra.Module.Torsion.Finite
 import TauCeti.Algebra.Module.Torsion.Localization
 import TauCeti.LinearAlgebra.Quotient.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular elements of algebras integral over a central domain
 
-Let `A` be an algebra, not necessarily commutative, over a commutative ring `D`; so `D` acts
-centrally on `A`. This file characterises the left and right regular elements of `A` that are
-integral over `D`, and relates them to the units of the generic fibre `K ⊗[D] A`, where `K` is the
-fraction field of `D`.
+Let $`A` be an algebra, not necessarily commutative, over a commutative ring $`D`; so $`D` acts
+centrally on $`A`. This file characterises the left and right regular elements of $`A` that are
+integral over $`D`, and relates them to the units of the generic fibre $`K \otimes_{D} A`, where
+$`K` is the fraction field of $`D`.
 
-If an integral element `x` is left or right regular, then it divides a nonzero element of `D` on
-both sides: there are `c ≠ 0` in `D` and `a ∈ A` commuting with `x` such that
-`a * x = x * a = c`. Indeed, a monic equation of `x` can be written `x ^ k * g(x) = 0` with
-`g(0) ≠ 0`; cancelling `x ^ k` gives `g(x) = 0`, which says `c = g(0)` is a multiple of `x` by a
-polynomial in `x`. When `D` is a domain and `A` is torsion-free over `D`, the converse holds, so
-for an integral element left and right regularity are equivalent
-(`IsIntegral.isLeftRegular_iff_isRightRegular`). Equivalently, the cyclic left module `A ⧸ A x`,
-or the cyclic right module `A ⧸ x A`, is a torsion `D`-module
-(`IsIntegral.isLeftRegular_iff_isTorsion_quotient`,
-`IsIntegral.isRightRegular_iff_isTorsion_quotient`).
+If an integral element $`x` is left or right regular, then it divides a nonzero element of $`D` on
+both sides: there are $`c \ne 0` in $`D` and $`a \in A` commuting with $`x` such that
+$`a \cdot x = x \cdot a = c`. Indeed, a monic equation of $`x` can be written $`x^k \cdot g(x) = 0`
+with $`g(0) \ne 0`; cancelling $`x^k` gives $`g(x) = 0`, which says $`c = g(0)` is a multiple of
+$`x` by a polynomial in $`x`. When $`D` is a domain and $`A` is torsion-free over $`D`, the converse
+holds, so for an integral element left and right regularity are equivalent
+({forward}`IsIntegral.isLeftRegular_iff_isRightRegular`). Equivalently, the cyclic left module
+$`A / A x`, or the cyclic right module $`A / x A`, is a torsion $`D`-module
+({forward}`IsIntegral.isLeftRegular_iff_isTorsion_quotient`,
+{forward}`IsIntegral.isRightRegular_iff_isTorsion_quotient`).
 
-Over the fraction field `K` of `D`, the algebra `A` embeds in `V = K ⊗[D] A`
-(`Module.IsTorsionFree.mk_one_injective_of_isFractionRing`), and an integral element of `A`
-becomes a unit of `V` exactly when it is regular in `A`
-(`IsIntegral.isUnit_includeRight_iff_isLeftRegular`,
-`IsIntegral.isUnit_includeRight_iff_isRightRegular`). When `A` is finite over `D`, `V` is a
-finite-dimensional `K`-algebra (`Module.Finite.base_change`), of dimension the rank of `A` when
-`A` is free (`Module.finrank_baseChange`).
+Over the fraction field $`K` of $`D`, the algebra $`A` embeds in $`V = K \otimes_{D} A`
+({name}`Module.IsTorsionFree.mk_one_injective_of_isFractionRing`), and an integral element of $`A`
+becomes a unit of $`V` exactly when it is regular in $`A`
+({forward}`IsIntegral.isUnit_includeRight_iff_isLeftRegular`,
+{forward}`IsIntegral.isUnit_includeRight_iff_isRightRegular`). When $`A` is finite over $`D`, $`V`
+is a finite-dimensional $`K`-algebra ({name}`Module.Finite.base_change`), of dimension the rank of
+$`A` when $`A` is free ({name}`Module.finrank_baseChange`).
 
-When moreover `A` is finite over an infinite domain `D` with finite quotients, such as the power
-series ring `𝔽_q⟦T⟧` over a finite field, a finitely generated `D`-module is torsion exactly when
-it is a finite set (`Module.isTorsion_iff_finite`). Then `x` is left regular exactly when the
-cyclic module `A ⧸ A x` is finite (`TauCeti.isLeftRegular_iff_finite_quotient`), and right regular
-exactly when `A ⧸ x A` is (`TauCeti.isRightRegular_iff_finite_quotient`).
+When moreover $`A` is finite over an infinite domain $`D` with finite quotients, such as the power
+series ring $`\mathbb{F}_q[[T]]` over a finite field, a finitely generated $`D`-module is torsion
+exactly when it is a finite set ({name}`Module.isTorsion_iff_finite`). Then $`x` is left regular
+exactly when the cyclic module $`A / A x` is finite
+({forward}`TauCeti.isLeftRegular_iff_finite_quotient`), and right regular exactly when $`A / x A` is
+({forward}`TauCeti.isRightRegular_iff_finite_quotient`).
 
-This is the linear algebra behind the algebra `V(G/J) = R(Π) ⊗ Ω(G/J)` of Coates, Fukaya, Kato,
-Sujatha and Venjakob: there `D = Ω(Π) ≅ 𝔽_p⟦T⟧` is the Iwasawa algebra of a central open copy `Π`
-of `ℤ_p` in a finite-by-`ℤ_p` profinite group `G/J`, and `A = Ω(G/J)` is free of finite rank over
-it. The equivalence of left and right regularity is the left-right symmetry of their membership
-criteria for the canonical Ore set.
+This is the linear algebra behind the algebra $`V(G/J) = R(\Pi) \otimes \Omega(G/J)` of Coates,
+Fukaya, Kato, Sujatha and Venjakob: there $`D = \Omega(\Pi) \cong \mathbb{F}_p[[T]]` is the Iwasawa
+algebra of a central open copy $`\Pi` of $`\mathbb{Z}_p` in a finite-by-$`\mathbb{Z}_p` profinite
+group $`G/J`, and $`A = \Omega(G/J)` is free of finite rank over it. The equivalence of left and
+right regularity is the left-right symmetry of their membership criteria for the canonical Ore set.
 
 ## Main results
 
-* `IsLeftRegular.exists_commute_mul_eq_algebraMap`,
-  `IsRightRegular.exists_commute_mul_eq_algebraMap`: a regular integral element divides a nonzero
-  element of `D`, by an element commuting with it.
-* `IsIntegral.isLeftRegular_iff_exists_mul_eq_algebraMap`,
-  `IsIntegral.isRightRegular_iff_exists_mul_eq_algebraMap`: over a domain, with `A` torsion-free,
-  these divisibilities characterise regularity.
-* `IsIntegral.isLeftRegular_iff_isRightRegular`: left and right regularity agree for integral
-  elements.
-* `IsIntegral.isLeftRegular_iff_isTorsion_quotient`,
-  `IsIntegral.isRightRegular_iff_isTorsion_quotient`: `x` is left regular exactly when `A ⧸ A x` is
-  a torsion `D`-module, and right regular exactly when `A ⧸ x A` is.
-* `IsIntegral.isUnit_includeRight_iff_isLeftRegular`,
-  `IsIntegral.isUnit_includeRight_iff_isRightRegular`: a regular integral element becomes a unit
-  of the generic fibre `K ⊗[D] A`, and only a regular one does.
-* `TauCeti.isLeftRegular_iff_finite_quotient`, `TauCeti.isRightRegular_iff_finite_quotient`: for
-  `A` finite and torsion-free over an infinite domain with finite quotients, `x` is left regular
-  exactly when `A ⧸ A x` is finite, and right regular exactly when `A ⧸ x A` is.
+* {forward}`IsLeftRegular.exists_commute_mul_eq_algebraMap`,
+  {forward}`IsRightRegular.exists_commute_mul_eq_algebraMap`: a regular integral element divides a
+  nonzero element of $`D`, by an element commuting with it.
+* {forward}`IsIntegral.isLeftRegular_iff_exists_mul_eq_algebraMap`,
+  {forward}`IsIntegral.isRightRegular_iff_exists_mul_eq_algebraMap`: over a domain, with $`A`
+  torsion-free, these divisibilities characterise regularity.
+* {forward}`IsIntegral.isLeftRegular_iff_isRightRegular`: left and right regularity agree for
+  integral elements.
+* {forward}`IsIntegral.isLeftRegular_iff_isTorsion_quotient`,
+  {forward}`IsIntegral.isRightRegular_iff_isTorsion_quotient`: $`x` is left regular exactly when
+  $`A / A x` is a torsion $`D`-module, and right regular exactly when $`A / x A` is.
+* {forward}`IsIntegral.isUnit_includeRight_iff_isLeftRegular`,
+  {forward}`IsIntegral.isUnit_includeRight_iff_isRightRegular`: a regular integral element becomes a
+  unit of the generic fibre $`K \otimes_{D} A`, and only a regular one does.
+* {forward}`TauCeti.isLeftRegular_iff_finite_quotient`,
+  {forward}`TauCeti.isRightRegular_iff_finite_quotient`: for $`A` finite and torsion-free over an
+  infinite domain with finite quotients, $`x` is left regular exactly when $`A / A x` is finite, and
+  right regular exactly when $`A / x A` is.
 
 ## References
 
-* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The `GL₂` main conjecture for elliptic
-  curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2, equation (6) and
-  Lemmas 2.1–2.2.
+* J. Coates, T. Fukaya, K. Kato, R. Sujatha, O. Venjakob, *The $`\operatorname{GL}_2` main
+  conjecture for elliptic curves without complex multiplication*, Publ. Math. IHÉS 101 (2005), §2,
+  equation (6) and Lemmas 2.1–2.2.
 -/
 
 public section
@@ -94,10 +99,10 @@ variable {D A : Type*} [CommRing D] [Ring A] [Algebra D A]
 
 namespace TauCeti
 
-/-- The common step of `IsLeftRegular.exists_commute_mul_eq_algebraMap` and
-`IsRightRegular.exists_commute_mul_eq_algebraMap`. Write a monic equation of the integral element
-`x` as `x ^ k * g(x) = 0` with `g(0) ≠ 0`. If `x ^ k` can be cancelled against the polynomial
-`g(x)` in `x`, then `g(x) = 0`, and `g(0) = -(g / X)(x) * x`. -/
+/-- The common step of {forward}`IsLeftRegular.exists_commute_mul_eq_algebraMap` and
+{forward}`IsRightRegular.exists_commute_mul_eq_algebraMap`. Write a monic equation of the integral
+element {lean}`x` as $`x^k \cdot g(x) = 0` with $`g(0) \ne 0`. If $`x^k` can be cancelled against
+the polynomial $`g(x)` in {lean}`x`, then $`g(x) = 0`, and $`g(0) = -(g / X)(x) \cdot x`. -/
 private theorem exists_commute_mul_eq_algebraMap_of_cancel [Nontrivial D] {x : A}
     (hx : IsIntegral D x) (hcancel : ∀ (k : ℕ) (y : A), Commute y x → x ^ k * y = 0 → y = 0) :
     ∃ c : D, c ≠ 0 ∧ ∃ a : A, Commute a x ∧ a * x = algebraMap D A c := by
@@ -120,18 +125,18 @@ private theorem exists_commute_mul_eq_algebraMap_of_cancel [Nontrivial D] {x : A
 
 end TauCeti
 
-/-- **A left regular integral element divides a nonzero scalar.** If `x ∈ A` is integral over a
-nontrivial commutative ring `D` and left regular, there are `c ≠ 0` in `D` and `a ∈ A`
-commuting with `x` such that `a * x = c`; hence also `x * a = c`. -/
+/-- *A left regular integral element divides a nonzero scalar.* If $`x \in A` is integral over a
+nontrivial commutative ring {lean}`D` and left regular, there are $`c \ne 0` in {lean}`D` and
+$`a \in A` commuting with {lean}`x` such that $`a \cdot x = c`; hence also $`x \cdot a = c`. -/
 theorem IsLeftRegular.exists_commute_mul_eq_algebraMap [Nontrivial D] {x : A}
     (hreg : IsLeftRegular x) (hx : IsIntegral D x) :
     ∃ c : D, c ≠ 0 ∧ ∃ a : A, Commute a x ∧ a * x = algebraMap D A c :=
   TauCeti.exists_commute_mul_eq_algebraMap_of_cancel hx fun k _ _ h ↦
     (hreg.pow k) (h.trans (mul_zero _).symm)
 
-/-- **A right regular integral element divides a nonzero scalar.** If `x ∈ A` is integral over a
-nontrivial commutative ring `D` and right regular, there are `c ≠ 0` in `D` and `a ∈ A`
-commuting with `x` such that `a * x = c`; hence also `x * a = c`. -/
+/-- *A right regular integral element divides a nonzero scalar.* If $`x \in A` is integral over a
+nontrivial commutative ring {lean}`D` and right regular, there are $`c \ne 0` in {lean}`D` and
+$`a \in A` commuting with {lean}`x` such that $`a \cdot x = c`; hence also $`x \cdot a = c`. -/
 theorem IsRightRegular.exists_commute_mul_eq_algebraMap [Nontrivial D] {x : A}
     (hreg : IsRightRegular x) (hx : IsIntegral D x) :
     ∃ c : D, c ≠ 0 ∧ ∃ a : A, Commute a x ∧ a * x = algebraMap D A c :=
@@ -142,9 +147,9 @@ namespace IsIntegral
 
 variable [IsDomain D] [Module.IsTorsionFree D A] {x : A}
 
-/-- **Left regularity of an integral element.** Over a domain `D`, with `A` torsion-free over `D`,
-an integral element `x` is left regular exactly when some nonzero `c ∈ D` is a left multiple
-`a * x` of `x`. -/
+/-- *Left regularity of an integral element.* Over a domain {lean}`D`, with {lean}`A` torsion-free
+over {lean}`D`, an integral element {lean}`x` is left regular exactly when some nonzero $`c \in D`
+is a left multiple $`a \cdot x` of {lean}`x`. -/
 theorem isLeftRegular_iff_exists_mul_eq_algebraMap (hx : IsIntegral D x) :
     IsLeftRegular x ↔ ∃ c : D, c ≠ 0 ∧ ∃ a : A, a * x = algebraMap D A c := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc, a, hax⟩ y z hyz ↦ ?_⟩
@@ -154,9 +159,9 @@ theorem isLeftRegular_iff_exists_mul_eq_algebraMap (hx : IsIntegral D x) :
     simp only [Algebra.smul_def, ← hax, mul_assoc]
     exact congrArg (a * ·) hyz
 
-/-- **Right regularity of an integral element.** Over a domain `D`, with `A` torsion-free over
-`D`, an integral element `x` is right regular exactly when some nonzero `c ∈ D` is a right
-multiple `x * a` of `x`. -/
+/-- *Right regularity of an integral element.* Over a domain {lean}`D`, with {lean}`A` torsion-free
+over {lean}`D`, an integral element {lean}`x` is right regular exactly when some nonzero $`c \in D`
+is a right multiple $`x \cdot a` of {lean}`x`. -/
 theorem isRightRegular_iff_exists_mul_eq_algebraMap (hx : IsIntegral D x) :
     IsRightRegular x ↔ ∃ c : D, c ≠ 0 ∧ ∃ a : A, x * a = algebraMap D A c := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc, a, hxa⟩ y z hyz ↦ ?_⟩
@@ -168,8 +173,8 @@ theorem isRightRegular_iff_exists_mul_eq_algebraMap (hx : IsIntegral D x) :
       _ = z * (x * a) := by rw [← mul_assoc, h, mul_assoc]
       _ = c • z := by rw [hxa, Algebra.smul_def, Algebra.commutes]
 
-/-- **Left and right regularity agree** for an element integral over a domain `D`, in an algebra
-torsion-free over `D`. -/
+/-- *Left and right regularity agree* for an element integral over a domain {lean}`D`, in an algebra
+torsion-free over {lean}`D`. -/
 theorem isLeftRegular_iff_isRightRegular (hx : IsIntegral D x) :
     IsLeftRegular x ↔ IsRightRegular x := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -178,9 +183,9 @@ theorem isLeftRegular_iff_isRightRegular (hx : IsIntegral D x) :
   · obtain ⟨c, hc, a, -, hax⟩ := h.exists_commute_mul_eq_algebraMap hx
     exact hx.isLeftRegular_iff_exists_mul_eq_algebraMap.mpr ⟨c, hc, a, hax⟩
 
-/-- **Regularity and torsion cyclic modules.** Over a domain `D`, with `A` torsion-free over `D`,
-an integral element `x` is left regular exactly when the cyclic left `A`-module `A ⧸ A x` is a
-torsion `D`-module. -/
+/-- *Regularity and torsion cyclic modules.* Over a domain {lean}`D`, with {lean}`A` torsion-free
+over {lean}`D`, an integral element {lean}`x` is left regular exactly when the cyclic left
+{lean}`A`-module $`A / A x` is a torsion {lean}`D`-module. -/
 theorem isLeftRegular_iff_isTorsion_quotient (hx : IsIntegral D x) :
     IsLeftRegular x ↔ Module.IsTorsion D (A ⧸ Submodule.span A {x}) := by
   rw [hx.isLeftRegular_iff_exists_mul_eq_algebraMap]
@@ -197,9 +202,9 @@ theorem isLeftRegular_iff_isTorsion_quotient (hx : IsIntegral D x) :
     exact ⟨c, nonZeroDivisors.ne_zero hc, a,
       by rw [← smul_eq_mul, hax, Submonoid.mk_smul, Algebra.algebraMap_eq_smul_one]⟩
 
-/-- **Right regularity and torsion cyclic modules.** Over a domain `D`, with `A` torsion-free over
-`D`, an integral element `x` is right regular exactly when the cyclic right `A`-module `A ⧸ x A`
-is a torsion `D`-module. -/
+/-- *Right regularity and torsion cyclic modules.* Over a domain {lean}`D`, with {lean}`A`
+torsion-free over {lean}`D`, an integral element {lean}`x` is right regular exactly when the cyclic
+right {lean}`A`-module $`A / x A` is a torsion {lean}`D`-module. -/
 theorem isRightRegular_iff_isTorsion_quotient (hx : IsIntegral D x) :
     IsRightRegular x ↔ Module.IsTorsion D (A ⧸ Submodule.span Aᵐᵒᵖ {x}) := by
   rw [hx.isRightRegular_iff_exists_mul_eq_algebraMap]
@@ -223,9 +228,10 @@ end IsIntegral
 namespace IsIntegral
 
 open Algebra.TensorProduct in
-/-- **Units of the generic fibre and left regularity.** Let `K` be a fraction field of `D`, which
-makes `D` a domain, and `A` a torsion-free `D`-algebra. An integral element `x` of `A` becomes a
-unit of `K ⊗[D] A` exactly when it is left regular in `A`. -/
+/-- *Units of the generic fibre and left regularity.* Let {lean}`K` be a fraction field of
+{lean}`D`, which makes {lean}`D` a domain, and {lean}`A` a torsion-free {lean}`D`-algebra. An
+integral element {lean}`x` of {lean}`A` becomes a unit of $`K \otimes_{D} A` exactly when it is left
+regular in {lean}`A`. -/
 theorem isUnit_includeRight_iff_isLeftRegular (K : Type*) [Field K] [Algebra D K]
     [IsFractionRing D K] [Module.IsTorsionFree D A] {x : A} (hx : IsIntegral D x) :
     IsUnit (includeRight x : K ⊗[D] A) ↔ IsLeftRegular x := by
@@ -245,9 +251,10 @@ theorem isUnit_includeRight_iff_isLeftRegular (K : Type*) [Field K] [Algebra D K
     exact ((hcomm.map includeRight).isUnit_mul_iff.mp hu).2
 
 open Algebra.TensorProduct in
-/-- **Units of the generic fibre and right regularity.** Let `K` be a fraction field of `D`, which
-makes `D` a domain, and `A` a torsion-free `D`-algebra. An integral element `x` of `A` becomes a
-unit of `K ⊗[D] A` exactly when it is right regular in `A`. -/
+/-- *Units of the generic fibre and right regularity.* Let {lean}`K` be a fraction field of
+{lean}`D`, which makes {lean}`D` a domain, and {lean}`A` a torsion-free {lean}`D`-algebra. An
+integral element {lean}`x` of {lean}`A` becomes a unit of $`K \otimes_{D} A` exactly when it is
+right regular in {lean}`A`. -/
 theorem isUnit_includeRight_iff_isRightRegular (K : Type*) [Field K] [Algebra D K]
     [IsFractionRing D K] [Module.IsTorsionFree D A] {x : A} (hx : IsIntegral D x) :
     IsUnit (includeRight x : K ⊗[D] A) ↔ IsRightRegular x := by
@@ -261,17 +268,18 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A]
 
-/-- **Left regularity and finite cyclic quotients.** Let `A` be finite and torsion-free over an
-infinite domain `D` with finite quotients, such as `𝔽_q⟦T⟧`. An element `x` of `A` is left regular
-exactly when the cyclic left `A`-module `A ⧸ A x` is finite. -/
+/-- *Left regularity and finite cyclic quotients.* Let {lean}`A` be finite and torsion-free over an
+infinite domain {lean}`D` with finite quotients, such as $`\mathbb{F}_q[[T]]`. An element {lean}`x`
+of {lean}`A` is left regular exactly when the cyclic left {lean}`A`-module $`A / A x` is finite. -/
 theorem isLeftRegular_iff_finite_quotient (D : Type*) [CommRing D] [IsDomain D] [Infinite D]
     [Ring.HasFiniteQuotients D] [Algebra D A] [Module.Finite D A] [Module.IsTorsionFree D A]
     (x : A) : IsLeftRegular x ↔ Finite (A ⧸ Submodule.span A {x}) := by
   rw [(IsIntegral.of_finite D x).isLeftRegular_iff_isTorsion_quotient, Module.isTorsion_iff_finite]
 
-/-- **Right regularity and finite cyclic quotients.** Let `A` be finite and torsion-free over an
-infinite domain `D` with finite quotients, such as `𝔽_q⟦T⟧`. An element `x` of `A` is right
-regular exactly when the cyclic right `A`-module `A ⧸ x A` is finite. -/
+/-- *Right regularity and finite cyclic quotients.* Let {lean}`A` be finite and torsion-free over an
+infinite domain {lean}`D` with finite quotients, such as $`\mathbb{F}_q[[T]]`. An element {lean}`x`
+of {lean}`A` is right regular exactly when the cyclic right {lean}`A`-module $`A / x A` is finite.
+-/
 theorem isRightRegular_iff_finite_quotient (D : Type*) [CommRing D] [IsDomain D] [Infinite D]
     [Ring.HasFiniteQuotients D] [Algebra D A] [Module.Finite D A] [Module.IsTorsionFree D A]
     (x : A) : IsRightRegular x ↔ Finite (A ⧸ Submodule.span Aᵐᵒᵖ {x}) := by

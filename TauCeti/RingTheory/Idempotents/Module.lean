@@ -15,90 +15,99 @@ public import TauCeti.LinearAlgebra.Dimension.DirectSum
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A complete family of orthogonal idempotents decomposes every module
 
-Let `R` be a semiring and let `e : ι → R` be a *complete orthogonal family of idempotents*:
-`eᵢ eⱼ = 0` for `i ≠ j` and `∑ᵢ eᵢ = 1`. Then every left `R`-module `M` splits as an internal
-direct sum of the `S`-submodules `eᵢ • M`,
+Let $`R` be a semiring and let $`e : \iota \to R` be a _complete orthogonal family of idempotents_:
+$`e_i e_j = 0` for $`i \ne j` and $`\sum_i e_i = 1`. Then every left $`R`-module $`M` splits as an
+internal direct sum of the $`S`-submodules $`e_i \cdot M`,
 
-`M = ⨁ᵢ eᵢ M`,
+$`M = \bigoplus_i e_i M`,
 
-the component of `x` in position `i` being `eᵢ • x`. This file proves that
-(`TauCeti.isInternal_smul_top`) and records the dimension count `dim M = ∑ᵢ dim (eᵢ M)` that
-follows over a division ring.
+the component of $`x` in position $`i` being $`e_i \cdot x`. This file proves that
+({forward}`TauCeti.isInternal_smul_top`) and records the dimension count
+$`\dim M = \sum_i \dim (e_i M)` that follows over a division ring.
 
-For families of module endomorphisms it also records `TauCeti.ProjectionFamilyNondegenerate` and
-`TauCeti.projectionFamilyOverlap_injective`: an orthogonal target family and a source family
-summing to the identity have injective overlap when every matched target map is injective on the
-source range. The source maps need not be idempotent or orthogonal.
+For families of module endomorphisms it also records
+{forward}`TauCeti.ProjectionFamilyNondegenerate` and
+{forward}`TauCeti.projectionFamilyOverlap_injective`: an orthogonal target family and a source
+family summing to the identity have injective overlap when every matched target map is injective on
+the source range. The source maps need not be idempotent or orthogonal.
 
-Mathlib has the family (`CompleteOrthogonalIdempotents`) and the converse direction — a
-decomposition of `R` itself into left ideals produces such a family
-(`DirectSum.completeOrthogonalIdempotents_idempotent`) — but not the decomposition of an arbitrary
-module that the family induces.
+Mathlib has the family ({name}`CompleteOrthogonalIdempotents`) and the converse direction — a
+decomposition of $`R` itself into left ideals produces such a family
+({name (scope := "Mathlib.Algebra.DirectSum.Idempotents")}`DirectSum.completeOrthogonalIdempotents_idempotent`)
+— but not the decomposition of an arbitrary module that the family induces.
 
 ## The pieces
 
-The piece `eᵢ M` is Mathlib's pointwise action `e i • (⊤ : Submodule S M)` (scoped in `Pointwise`),
-so no new definition is introduced for it and Mathlib's pointwise API —
-`Submodule.pointwise_smul_def`, `Submodule.mem_smul_pointwise_iff_exists`,
-`Submodule.smul_mem_pointwise_smul` — applies to the statements below as it stands.
+The piece $`e_i M` is Mathlib's pointwise action $`e_i \cdot \top` (scoped in the
+Pointwise namespace), so no new definition is introduced for it and Mathlib's pointwise API —
+{name}`Submodule.pointwise_smul_def`, {name}`Submodule.mem_smul_pointwise_iff_exists`,
+{name}`Submodule.smul_mem_pointwise_smul` — applies to the statements below as it stands.
 
 ## The two scalar rings
 
-The pieces `eᵢ • M` are *not* `R`-submodules: `R` is noncommutative in the intended applications,
-and `r • (eᵢ • x)` need not lie in `eᵢ • M`. They are submodules over any second ring `S` whose
-action on `M` commutes with that of `R`, that is, under `SMulCommClass R S M`, which is exactly
-what makes multiplication by `e` an `S`-linear map (`DistribSMul.toLinearMap`) and is exactly the
-hypothesis of Mathlib's pointwise action on `Submodule S M`; carrying that ambient `S` is what
-makes the dimension count below available. Taking `S = ℕ` recovers the decomposition as additive
-submonoids, and an `S`-algebra structure on `R` together with `IsScalarTower S R M` supplies the
-hypothesis in the intended applications.
+The pieces $`e_i \cdot M` are _not_ $`R`-submodules: $`R` is noncommutative in the intended
+applications, and $`r \cdot (e_i \cdot x)` need not lie in $`e_i \cdot M`. They are submodules over
+any second ring $`S` whose action on $`M` commutes with that of $`R`, that is, under
+{name}`SMulCommClass` for $`R`, $`S` and $`M`, which is exactly what makes multiplication by $`e`
+an $`S`-linear map ({name}`DistribSMul.toLinearMap`) and is exactly the hypothesis of Mathlib's
+pointwise action on $`S`-submodules of $`M`; carrying that ambient $`S` is what makes the
+dimension count below available. Taking $`S = \mathbb{N}` recovers the decomposition as additive
+submonoids, and an $`S`-algebra structure on $`R` together with {name}`IsScalarTower` for $`S`,
+$`R` and $`M` supplies the hypothesis in the intended
+applications.
 
 ## Main definitions
 
-* `TauCeti.smulTopMap S e f`: the restriction of an `R`-linear map `f : M →ₗ[R] N` to
-  `e • M →ₗ[S] e • N`.
-* `IsIdempotentElem.smulTopSubmoduleEquiv`: for an idempotent `e` of a ring `A`, the
-  corner of an `A`-submodule containing `eM` is `eM`.
-* `TauCeti.smulTopRetraction e`: multiplication by `e` as a map `M → e • M`; for an idempotent
-  `e` it retracts `M` onto the piece `e • M` (`IsIdempotentElem.smulTopRetraction_comp_subtype`).
+* {forward}`TauCeti.smulTopMap` applied to $`S`, $`e` and $`f`: the restriction of an $`R`-linear
+  map $`f : M \to N` to an $`S`-linear map $`e \cdot M \to e \cdot N`.
+* {forward}`IsIdempotentElem.smulTopSubmoduleEquiv`: for an idempotent $`e` of a ring $`A`, the
+  corner of an $`A`-submodule containing $`eM` is $`eM`.
+* {forward}`TauCeti.smulTopRetraction` of $`e`: multiplication by $`e` as a map $`M \to e \cdot M`;
+  for an idempotent $`e` it retracts $`M` onto the piece $`e \cdot M`
+  ({forward}`IsIdempotentElem.smulTopRetraction_comp_subtype`).
 
 ## Main results
 
-* `IsIdempotentElem.mem_smul_top_iff_smul_eq_self`: for an idempotent `e`, membership in
-  `e • M` is the fixed-point condition `e • x = x`. The scalar `e` needs only a distributive
-  monoid action on `M`.
-* `Module.End.smul_top_eq_range`: for an endomorphism `f`, the piece `f • M` is `range f`.
-* `TauCeti.isInternal_smul_top`: **the decomposition** `M = ⨁ᵢ eᵢ M`, with the component of `x` at
-  `i` being `eᵢ • x` (`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`).
-* `TauCeti.smul_coeLinearMap_smul_top`: multiplying by `eᵢ` reads off the `i`-th component of a
-  sum. This is what makes the sum direct.
-* `IsIdempotentElem.isCompl_smul_top_one_sub_smul_top`: a single idempotent splits `M` as
-  `e • M ⊕ (1 - e) • M`.
-* `IsIdempotentElem.projective_smul_top`, `IsIdempotentElem.flat_smul_top`,
-  `TauCeti.finite_smul_top`: the piece `e • M` is a direct summand, so it inherits projectivity,
-  flatness and finiteness from `M`.
-* `TauCeti.finrank_eq_sum_finrank_smul_top`: for a module finite-dimensional over a division
-  ring `S`, the dimensions of the pieces add up to the dimension of the module.
-* `IsIdempotentElem.instModuleCornerSmulTop`: for a single idempotent `e`, the piece `e • M` is a
-  module over the corner ring `eAe` (`IsIdempotentElem.Corner`), which acts by restricting the
-  action of `A`, as recorded by `IsIdempotentElem.Corner.coe_smul`. This is the module structure the
-  corner functor `M ↦ eM` of Morita theory is built on.
-* `TauCeti.isIdempotentElem_of_smul_eq_self`: an element `e ∈ A` that fixes `S` pointwise and
-  annihilates the kernel of `Algebra.lsmul` is automatically idempotent.
-* `TauCeti.IsIndecomposableModule.existsUnique_forall_smul_eq_self`: a central idempotent acts on
-  a module by an idempotent endomorphism, which is `0` or `1` on an indecomposable module, so an
-  indecomposable module is fixed by exactly one term of a complete orthogonal family of central
-  idempotents and killed by the others.
+* {forward}`IsIdempotentElem.mem_smul_top_iff_smul_eq_self`: for an idempotent $`e`, membership in
+  $`e \cdot M` is the fixed-point condition $`e \cdot x = x`. The scalar $`e` needs only a
+  distributive monoid action on $`M`.
+* {forward}`Module.End.smul_top_eq_range`: for an endomorphism $`f`, the piece $`f \cdot M` is
+  $`\operatorname{range} f`.
+* {forward}`TauCeti.isInternal_smul_top`: *the decomposition* $`M = \bigoplus_i e_i M`, with the
+  component of $`x` at $`i` being $`e_i \cdot x`
+  ({forward}`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`).
+* {forward}`TauCeti.smul_coeLinearMap_smul_top`: multiplying by $`e_i` reads off the $`i`-th
+  component of a sum. This is what makes the sum direct.
+* {forward}`IsIdempotentElem.isCompl_smul_top_one_sub_smul_top`: a single idempotent splits $`M` as
+  $`e \cdot M \oplus (1 - e) \cdot M`.
+* {forward}`IsIdempotentElem.projective_smul_top`, {forward}`IsIdempotentElem.flat_smul_top`,
+  {forward}`TauCeti.finite_smul_top`: the piece $`e \cdot M` is a direct summand, so it inherits
+  projectivity, flatness and finiteness from $`M`.
+* {forward}`TauCeti.finrank_eq_sum_finrank_smul_top`: for a module finite-dimensional over a
+  division ring $`S`, the dimensions of the pieces add up to the dimension of the module.
+* {forward}`IsIdempotentElem.instModuleCornerSmulTop`: for a single idempotent $`e`, the piece
+  $`e \cdot M` is a module over the corner ring $`eAe` ({name}`IsIdempotentElem.Corner`), which acts
+  by restricting the action of $`A`, as recorded by {forward}`IsIdempotentElem.Corner.coe_smul`.
+  This is the module structure the corner functor $`M \mapsto eM` of Morita theory is built on.
+* {forward}`TauCeti.isIdempotentElem_of_smul_eq_self`: an element $`e \in A` that fixes $`S`
+  pointwise and annihilates the kernel of {name}`Algebra.lsmul` is automatically idempotent.
+* {forward}`TauCeti.IsIndecomposableModule.existsUnique_forall_smul_eq_self`: a central idempotent
+  acts on a module by an idempotent endomorphism, which is $`0` or $`1` on an indecomposable module,
+  so an indecomposable module is fixed by exactly one term of a complete orthogonal family of
+  central idempotents and killed by the others.
 
 ## References
 
 The decomposition of a module along a complete orthogonal family of idempotents is the classical
-*Peirce decomposition*; see T. Y. Lam, *A First Course in Noncommutative Rings*, §21, or
-Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+_Peirce decomposition_; see T. Y. Lam, _A First Course in Noncommutative Rings_, §21, or
+Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Ch. I.4.
 -/
 
@@ -111,15 +120,15 @@ namespace IsIdempotentElem
 variable {S M R : Type*} [Semiring S] [Monoid R]
   [AddCommMonoid M] [Module S M] [DistribMulAction R M] [SMulCommClass R S M]
 
-/-- **Membership in `e • M` for an idempotent `e` is a fixed-point condition.** This is Mathlib's
-`LinearMap.IsIdempotentElem.mem_range_iff` for the idempotent endomorphism `x ↦ e • x`, whose range
-is the piece `e • M`. -/
+/-- *Membership in $`e \cdot M` for an idempotent {lean}`e` is a fixed-point condition.* This is
+Mathlib's {name}`LinearMap.IsIdempotentElem.mem_range_iff` for the idempotent endomorphism
+$`x \mapsto e \cdot x`, whose range is the piece $`e \cdot M`. -/
 theorem mem_smul_top_iff_smul_eq_self {e : R} (he : IsIdempotentElem e) {x : M} :
     x ∈ e • (⊤ : Submodule S M) ↔ e • x = x := by
   rw [Submodule.pointwise_smul_def, Submodule.map_top]
   exact LinearMap.IsIdempotentElem.mem_range_iff (he.map (DistribMulAction.toModuleEnd S M))
 
-/-- Multiplication by an idempotent `e` fixes `e • M` pointwise. -/
+/-- Multiplication by an idempotent {lean}`e` fixes $`e \cdot M` pointwise. -/
 theorem smul_eq_self_of_mem_smul_top {e : R} (he : IsIdempotentElem e) {x : M}
     (hx : x ∈ e • (⊤ : Submodule S M)) : e • x = x :=
   he.mem_smul_top_iff_smul_eq_self.1 hx
@@ -130,8 +139,9 @@ namespace Module.End
 
 variable {S M : Type*} [CommSemiring S] [AddCommMonoid M] [Module S M]
 
-/-- **An endomorphism acting on `⊤` gives its range**: the piece `f • M` cut out by an
-endomorphism `f : Module.End S M`, acting through Mathlib's pointwise action, is `range f`. -/
+/-- *An endomorphism acting on {lean}`(⊤ : Submodule S M)` gives its range*: the piece $`f \cdot M`
+cut out by an endomorphism {lean}`f : Module.End S M`, acting through Mathlib's pointwise action, is
+$`\operatorname{range} f`. -/
 theorem smul_top_eq_range (f : Module.End S M) :
     f • (⊤ : Submodule S M) = LinearMap.range f := by
   rw [Submodule.pointwise_smul_def, Submodule.map_top]
@@ -150,7 +160,8 @@ variable (S : Type*) {M N P R : Type*} [Semiring S] [Semiring R]
   [AddCommMonoid P] [Module S P] [Module R P] [SMulCommClass R S P]
   [LinearMap.CompatibleSMul M N S R]
 
-/-- **The pieces are natural in the module**: an `R`-linear map carries `e • M` into `e • N`. -/
+/-- *The pieces are natural in the module*: an {lean}`R`-linear map carries $`e \cdot M` into
+$`e \cdot N`. -/
 theorem smul_top_le_comap_smul_top (e : R) (f : M →ₗ[R] N) :
     e • (⊤ : Submodule S M) ≤ (e • (⊤ : Submodule S N)).comap (f.restrictScalars S) := by
   intro x hx
@@ -158,8 +169,9 @@ theorem smul_top_le_comap_smul_top (e : R) (f : M →ₗ[R] N) :
   rw [Submodule.mem_comap, LinearMap.restrictScalars_apply, map_smul]
   exact Submodule.smul_mem_pointwise_smul _ _ _ trivial
 
-/-- The restriction of an `R`-linear map `M → N` to the pieces cut out by `e`, an `S`-linear map
-`e • M → e • N`. This is `TauCeti.smul_top_le_comap_smul_top` promoted to the map it describes. -/
+/-- The restriction of an {lean}`R`-linear map $`M \to N` to the pieces cut out by {lean}`e`, an
+{lean}`S`-linear map $`e \cdot M \to e \cdot N`. This is {name}`TauCeti.smul_top_le_comap_smul_top`
+promoted to the map it describes. -/
 def smulTopMap (e : R) (f : M →ₗ[R] N) :
     ↥(e • (⊤ : Submodule S M)) →ₗ[S] ↥(e • (⊤ : Submodule S N)) :=
   (f.restrictScalars S).restrict (smul_top_le_comap_smul_top S e f)
@@ -171,14 +183,14 @@ theorem coe_smulTopMap_apply (e : R) (f : M →ₗ[R] N) (x : ↥(e • (⊤ : S
     (smulTopMap S e f x : N) = f (x : M) :=
   LinearMap.coe_restrict_apply _ x
 
-/-- **The restriction to the pieces is functorial**: the identity restricts to the identity. -/
+/-- *The restriction to the pieces is functorial*: the identity restricts to the identity. -/
 @[simp]
 theorem smulTopMap_id [LinearMap.CompatibleSMul M M S R] (e : R) :
     smulTopMap S e (LinearMap.id : M →ₗ[R] M) = LinearMap.id := by
   ext x
   simp
 
-/-- **The restriction to the pieces is functorial**: a composite restricts to the composite of the
+/-- *The restriction to the pieces is functorial*: a composite restricts to the composite of the
 restrictions. -/
 @[simp]
 theorem smulTopMap_comp [LinearMap.CompatibleSMul N P S R] [LinearMap.CompatibleSMul M P S R]
@@ -194,8 +206,8 @@ section Equiv
 variable {M N R : Type*} [Semiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- An `R`-linear equivalence restricts to an `S`-linear equivalence on the pieces cut out by a
-scalar `e`. -/
+/-- An {lean}`R`-linear equivalence restricts to an {lean}`S`-linear equivalence on the pieces cut
+out by a scalar {lean}`e`. -/
 def _root_.LinearEquiv.smulTopCongr (f : M ≃ₗ[R] N) (S : Type*) [Semiring S]
     [Module S M] [Module S N] [SMulCommClass R S M] [SMulCommClass R S N]
     [LinearMap.CompatibleSMul M N S R] [LinearMap.CompatibleSMul N M S R] (e : R) :
@@ -232,8 +244,8 @@ theorem smul_eq_zero_of_ne_of_mem_smul_top (he : OrthogonalIdempotents e)
     {i j : ι} (hij : i ≠ j) {x : M} (hx : x ∈ e j • (⊤ : Submodule S M)) : e i • x = 0 :=
   smul_eq_zero_of_mul_eq_zero_of_mem_smul_top (he.ortho hij) hx
 
-/-- The pieces cut out by an orthogonal family are independent: the piece at `i` meets the
-supremum of the others only in `0`, because `eᵢ` fixes the former and kills the latter. -/
+/-- The pieces cut out by an orthogonal family are independent: the piece at {lean}`i` meets the
+supremum of the others only in $`0`, because $`e_i` fixes the former and kills the latter. -/
 theorem iSupIndep_smul_top (he : OrthogonalIdempotents e) :
     iSupIndep fun i => e i • (⊤ : Submodule S M) := by
   intro i
@@ -248,8 +260,8 @@ theorem iSupIndep_smul_top (he : OrthogonalIdempotents e) :
 
 variable [Fintype ι]
 
-/-- **A decomposition of the unit decomposes every element**: if `∑ᵢ eᵢ = 1` then `x = ∑ᵢ eᵢ • x`.
-Neither idempotency nor orthogonality is needed. -/
+/-- *A decomposition of the unit decomposes every element*: if $`\sum_i e_i = 1` then
+$`x = \sum_i e_i \cdot x`. Neither idempotency nor orthogonality is needed. -/
 theorem sum_smul_eq_self_of_sum_eq_one (he : ∑ i, e i = 1) (x : M) :
     ∑ i, e i • x = x := by
   rw [← Finset.sum_smul, he, one_smul]
@@ -270,9 +282,9 @@ variable {S M R ι : Type*} [Semiring S] [Semiring R]
   [AddCommMonoid M] [Module S M] [Module R M] [SMulCommClass R S M] {e : ι → R}
   [DecidableEq ι]
 
-/-- **Multiplying by `eⱼ` reads off the `j`-th component of a sum**: in `∑ᵢ zᵢ` with `zᵢ ∈ eᵢ M`,
-the idempotent `eⱼ` fixes the term at `j` and annihilates all the others. This is what makes the
-sum direct. -/
+/-- *Multiplying by $`e_j` reads off the {lean}`j`-th component of a sum*: in $`\sum_i z_i` with
+$`z_i \in e_i M`, the idempotent $`e_j` fixes the term at {lean}`j` and annihilates all the others.
+This is what makes the sum direct. -/
 theorem smul_coeLinearMap_smul_top (he : OrthogonalIdempotents e)
     (z : ⨁ i, ↥(e i • (⊤ : Submodule S M))) (j : ι) :
     e j • DirectSum.coeLinearMap (fun i => e i • (⊤ : Submodule S M)) z = (z j : M) := by
@@ -289,9 +301,10 @@ theorem smul_coeLinearMap_smul_top (he : OrthogonalIdempotents e)
 
 variable [Fintype ι]
 
-/-- **A complete orthogonal family of idempotents decomposes every module**: `M = ⨁ᵢ eᵢ M`.
+/-- *A complete orthogonal family of idempotents decomposes every module*: $`M = \bigoplus_i e_i M`.
 
-The `S`-submodule at `i` is `eᵢ • M`, and the component of `x` there is `eᵢ • x`. -/
+The {lean}`S`-submodule at $`i` is $`e_i \cdot M`, and the component of $`x` there is
+$`e_i \cdot x`. -/
 theorem isInternal_smul_top (he : CompleteOrthogonalIdempotents e) :
     DirectSum.IsInternal fun i => e i • (⊤ : Submodule S M) := by
   -- `DirectSum.IsInternal` is bijectivity of `DirectSum.coeAddMonoidHom`, which is the underlying
@@ -311,10 +324,11 @@ theorem isInternal_smul_top (he : CompleteOrthogonalIdempotents e) :
       (f := DirectSum.coeLinearMap fun i => e i • (⊤ : Submodule S M))).1 (by
         rw [DirectSum.range_coeLinearMap, iSup_smul_top_eq_top_of_sum_eq_one he.complete])
 
-/-- **The component of `x` at `i` is `eᵢ • x`**: this is the inverse of the decomposition, read
-off one index at a time. The isomorphism `⨁ᵢ eᵢ M ≃ₗ[S] M` is the canonical
-`LinearEquiv.ofBijective (DirectSum.coeLinearMap _)` of an internal direct sum, so Mathlib's
-`DirectSum.IsInternal.ofBijective_coeLinearMap_same` and friends apply to it as well. -/
+/-- *The component of {lean}`x` at {lean}`i` is $`e_i \cdot x`*: this is the inverse of the
+decomposition, read off one index at a time. The $`S`-linear isomorphism
+$`\bigoplus_i e_i M \simeq M` is the canonical {name}`LinearEquiv.ofBijective` of
+{name}`DirectSum.coeLinearMap` for an internal direct sum, so Mathlib's
+{name}`DirectSum.IsInternal.ofBijective_coeLinearMap_same` and friends apply to it as well. -/
 @[simp]
 theorem coe_ofBijective_coeLinearMap_symm_apply_smul_top (he : CompleteOrthogonalIdempotents e)
     (x : M) (i : ι) :
@@ -335,7 +349,7 @@ section Finrank
 variable {S M R ι : Type*} [DivisionRing S] [Semiring R]
   [AddCommMonoid M] [Module S M] [Module R M] [SMulCommClass R S M] {e : ι → R} [Fintype ι]
 
-/-- **The dimension count**: for a module finite-dimensional over a division ring `S`, the
+/-- *The dimension count*: for a module finite-dimensional over a division ring {lean}`S`, the
 dimensions of the pieces add up to the dimension of the module. -/
 theorem finrank_eq_sum_finrank_smul_top [Module.Finite S M]
     (he : CompleteOrthogonalIdempotents e) :
@@ -379,10 +393,11 @@ theorem projectionFamilyOverlap_injective (hPsum : ∑ i, P i = 1)
 
 end ProjectionFamily
 
-/-! ### Idempotence from an algebra action -/
+/-! # Idempotence from an algebra action -/
 
-/-- An element `e ∈ A` that fixes `S` pointwise and kills the kernel of `lsmul` is automatically
-idempotent: `e` and `1` have the same image in `End_k S`, so `e * e = e * 1 = e`. -/
+/-- An element $`e \in A` that fixes {lean}`S` pointwise and kills the kernel of
+{name}`Algebra.lsmul` is automatically idempotent: {lean}`e` and $`1` have the same image in
+$`\operatorname{End}_k S`, so $`e \cdot e = e \cdot 1 = e`. -/
 theorem isIdempotentElem_of_smul_eq_self {k A S : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
     [AddCommMonoid S] [Module k S] [Module A S] [IsScalarTower k A S] {e : A}
     (heS : ∀ s : S, e • s = s)
@@ -397,11 +412,11 @@ section Indecomposable
 
 variable {A : Type*} [Ring A] {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- **An indecomposable module lies over exactly one central idempotent of a decomposition.**
-Each central idempotent `e i` acts on `M` by an idempotent module endomorphism, which is `0` or
-`1` because `M` is indecomposable. Not all of them act by `0`, because they sum to `1` and `M` is
-nonzero, and two of them cannot act by `1`, because their product is `0` (P. Webb, *A Course in
-Finite Group Representation Theory*, Corollary 12.1.3). -/
+/-- *An indecomposable module lies over exactly one central idempotent of a decomposition.* Each
+central idempotent $`e_i` acts on {lean}`M` by an idempotent module endomorphism, which is $`0` or
+$`1` because {lean}`M` is indecomposable. Not all of them act by $`0`, because they sum to $`1` and
+{lean}`M` is nonzero, and two of them cannot act by $`1`, because their product is $`0` (P. Webb, *A
+Course in Finite Group Representation Theory*, Corollary 12.1.3). -/
 theorem IsIndecomposableModule.existsUnique_forall_smul_eq_self (hM : IsIndecomposableModule A M)
     {ι : Type*} [Fintype ι] {e : ι → A} (he : CompleteOrthogonalIdempotents e)
     (hc : ∀ i, e i ∈ Set.center A) :
@@ -429,14 +444,14 @@ end Indecomposable
 
 end TauCeti
 
-/-! ### The pieces as modules over the corner ring -/
+/-! # The pieces as modules over the corner ring -/
 
 namespace IsIdempotentElem
 
 variable {S M A : Type*} [Semiring S] [Semiring A] [AddCommMonoid M] [Module S M] [Module A M]
   [SMulCommClass A S M] {e : A} (he : IsIdempotentElem e)
 
-/-- The corner ring `eAe` acts on the piece `e • M` by restricting the action of `A`. -/
+/-- The corner ring $`eAe` acts on the piece $`e \cdot M` by restricting the action of {lean}`A`. -/
 instance instSMulCornerSmulTop : SMul he.Corner ↥(e • (⊤ : Submodule S M)) where
   smul b x := ⟨b.val • x.val, TauCeti.smul_mem_smul_top_of_mul_eq_self (he.mul_corner_val b) _⟩
 
@@ -444,8 +459,8 @@ instance instSMulCornerSmulTop : SMul he.Corner ↥(e • (⊤ : Submodule S M))
 theorem Corner.coe_smul (b : he.Corner) (x : ↥(e • (⊤ : Submodule S M))) :
     ((b • x : ↥(e • (⊤ : Submodule S M))) : M) = b.val • (x : M) := (rfl)
 
-/-- **The piece `e • M` of an `A`-module is a module over the corner ring `eAe`.** Its unit `e`
-acts trivially because `e` fixes `e • M` pointwise. -/
+/-- *The piece $`e \cdot M` of an {lean}`A`-module is a module over the corner ring $`eAe`.* Its
+unit {lean}`e` acts trivially because {lean}`e` fixes $`e \cdot M` pointwise. -/
 instance instModuleCornerSmulTop : Module he.Corner ↥(e • (⊤ : Submodule S M)) where
   one_smul x := Subtype.ext (he.smul_eq_self_of_mem_smul_top x.property)
   mul_smul b c x := Subtype.ext (mul_smul b.val c.val x.val)
@@ -454,13 +469,14 @@ instance instModuleCornerSmulTop : Module he.Corner ↥(e • (⊤ : Submodule S
   add_smul b c x := Subtype.ext (add_smul b.val c.val x.val)
   zero_smul x := Subtype.ext (zero_smul A x.val)
 
-/-- Scalars compatible with the actions of `A` act compatibly with the corner ring on the piece
-`e • M`. -/
+/-- Scalars compatible with the actions of {lean}`A` act compatibly with the corner ring on the
+piece $`e \cdot M`. -/
 instance instIsScalarTowerCornerSmulTop [SMul S A] [SMulCommClass S A A] [IsScalarTower S A A]
     [IsScalarTower S A M] : IsScalarTower S he.Corner ↥(e • (⊤ : Submodule S M)) :=
   ⟨fun c b x ↦ Subtype.ext (smul_assoc c b.val (x : M))⟩
 
-/-- On the piece `e • M`, the scalar `r • e` of the corner ring acts as `r` does on `M`. -/
+/-- On the piece $`e \cdot M`, the scalar $`r \cdot e` of the corner ring acts as {lean}`r` does on
+{lean}`M`. -/
 theorem coe_algebraMap_corner_smul {R : Type*} [CommSemiring R] [Algebra R A] (r : R)
     (x : ↥(e • (⊤ : Submodule S M))) :
     ((algebraMap R he.Corner r • x : ↥(e • (⊤ : Submodule S M))) : M) =
@@ -472,8 +488,8 @@ section Semiring
 
 variable {R' : Type*} [Semiring R'] {e' f' : R'}
 
-/-- For orthogonal idempotents `e` and `f` in a semiring, the principal left ideal `R(e + f)`
-splits as the product `Re × Rf`. -/
+/-- For orthogonal idempotents $`e` and $`f` in a semiring, the principal left ideal $`R(e + f)`
+splits as the product $`Re \times Rf`. -/
 def spanSingletonAddEquivProd (he : IsIdempotentElem e') (hf : IsIdempotentElem f')
     (hef : e' * f' = 0) (hfe : f' * e' = 0) :
     (Ideal.span {e' + f'} : Ideal R') ≃ₗ[R']
@@ -555,7 +571,7 @@ noncomputable def spanSingletonSumEquivPi (he : OrthogonalIdempotents e) :
       rw [← hy, mul_assoc, he.ortho hij, mul_zero]
     · simp
 
-/-- The component of the finite ideal decomposition is right multiplication by `e i`. -/
+/-- The component of the finite ideal decomposition is right multiplication by {lean}`e i`. -/
 @[simp]
 theorem coe_spanSingletonSumEquivPi_apply (he : OrthogonalIdempotents e)
     (x : (Ideal.span {∑ i, e i} : Ideal A)) (i : ι) :
@@ -577,8 +593,9 @@ section Submodule
 
 variable {A M : Type*} [Ring A] [AddCommGroup M] [Module A M] {e : A} (he : IsIdempotentElem e)
 
-/-- **The corner of a submodule containing `eM` is `eM`.** If an `A`-submodule `X` of `M`
-contains every `e • m`, then the corner `eX` is identified with `eM` by the inclusion `X ⊆ M`. -/
+/-- *The corner of a submodule containing $`eM` is $`eM`.* If an {lean}`A`-submodule {lean}`X` of
+{lean}`M` contains every $`e \cdot m`, then the corner $`eX` is identified with $`eM` by the
+inclusion $`X \subseteq M`. -/
 def smulTopSubmoduleEquiv (X : Submodule A M) (hX : ∀ m : M, e • m ∈ X) :
     ↥(e • (⊤ : Submodule ℤ X)) ≃ₗ[he.Corner] ↥(e • (⊤ : Submodule ℤ M)) where
   toFun y := ⟨y.val.val, he.mem_smul_top_iff_smul_eq_self.2
@@ -606,22 +623,23 @@ end Submodule
 
 end IsIdempotentElem
 
-/-! ### The piece `e • M` as a direct summand -/
+/-! # The piece $`e \cdot M` as a direct summand -/
 
 namespace TauCeti
 
 variable {S M A : Type*} [Semiring S] [Monoid A] [AddCommMonoid M] [Module S M]
   [DistribMulAction A M] [SMulCommClass A S M]
 
-/-- The piece `e • M` of a finite module is finite: it is the image of `M` under multiplication
-by `e`. -/
+/-- The piece $`e \cdot M` of a finite module is finite: it is the image of {lean}`M` under
+multiplication by {lean}`e`. -/
 instance finite_smul_top [Module.Finite S M] (e : A) :
     Module.Finite S ↥(e • (⊤ : Submodule S M)) := by
   rw [Submodule.pointwise_smul_def, Submodule.map_top]
   infer_instance
 
-/-- Multiplication by `e`, as a map from `M` onto the piece `e • M`. For an idempotent `e` it
-retracts `M` onto `e • M` (`IsIdempotentElem.smulTopRetraction_comp_subtype`). -/
+/-- Multiplication by {lean}`e`, as a map from {lean}`M` onto the piece $`e \cdot M`. For an
+idempotent {lean}`e` it retracts {lean}`M` onto $`e \cdot M`
+({forward}`IsIdempotentElem.smulTopRetraction_comp_subtype`). -/
 def smulTopRetraction (e : A) : M →ₗ[S] ↥(e • (⊤ : Submodule S M)) :=
   (DistribSMul.toLinearMap S M e).codRestrict _
     fun x ↦ Submodule.smul_mem_pointwise_smul x e ⊤ trivial
@@ -640,13 +658,14 @@ section Summand
 variable {S M A : Type*} [Semiring S] [Monoid A] [AddCommMonoid M] [Module S M]
   [DistribMulAction A M] [SMulCommClass A S M] {e : A}
 
-/-- Multiplication by an idempotent `e` restricts to the identity of the piece `e • M`. -/
+/-- Multiplication by an idempotent {lean}`e` restricts to the identity of the piece $`e \cdot M`.
+-/
 theorem smulTopRetraction_comp_subtype (he : IsIdempotentElem e) :
     TauCeti.smulTopRetraction e ∘ₗ (e • (⊤ : Submodule S M)).subtype = LinearMap.id :=
   LinearMap.ext fun x ↦ Subtype.ext (he.smul_eq_self_of_mem_smul_top x.property)
 
-/-- **The piece `e • M` of a projective module is projective**: multiplication by the idempotent
-`e` retracts `M` onto it. -/
+/-- *The piece $`e \cdot M` of a projective module is projective*: multiplication by the idempotent
+{lean}`e` retracts {lean}`M` onto it. -/
 theorem projective_smul_top [Module.Projective S M] (he : IsIdempotentElem e) :
     Module.Projective S ↥(e • (⊤ : Submodule S M)) :=
   .of_split _ _ he.smulTopRetraction_comp_subtype
@@ -658,8 +677,8 @@ section Flat
 variable {S M A : Type*} [CommSemiring S] [Monoid A] [AddCommMonoid M] [Module S M]
   [DistribMulAction A M] [SMulCommClass A S M] {e : A}
 
-/-- **The piece `e • M` of a flat module is flat**: multiplication by the idempotent `e` retracts
-`M` onto it. -/
+/-- *The piece $`e \cdot M` of a flat module is flat*: multiplication by the idempotent {lean}`e`
+retracts {lean}`M` onto it. -/
 theorem flat_smul_top [Module.Flat S M] (he : IsIdempotentElem e) :
     Module.Flat S ↥(e • (⊤ : Submodule S M)) :=
   .of_retract _ _ he.smulTopRetraction_comp_subtype
@@ -671,7 +690,8 @@ section IsCompl
 variable {S M A : Type*} [Semiring S] [Ring A] [AddCommMonoid M] [Module S M] [Module A M]
   [SMulCommClass A S M] {e : A}
 
-/-- **An idempotent splits a module in two**: `M` is the direct sum of `e • M` and `(1 - e) • M`. -/
+/-- *An idempotent splits a module in two*: {lean}`M` is the direct sum of $`e \cdot M` and
+$`(1 - e) \cdot M`. -/
 theorem isCompl_smul_top_one_sub_smul_top (he : IsIdempotentElem e) :
     IsCompl (e • (⊤ : Submodule S M)) ((1 - e) • (⊤ : Submodule S M)) :=
   (TauCeti.isInternal_smul_top (CompleteOrthogonalIdempotents.of_isIdempotentElem he)).isCompl
@@ -685,8 +705,8 @@ section ProdEquiv
 variable {S M A : Type*} [Semiring S] [Ring A] [AddCommMonoid M] [Module S M] [Module A M]
   [SMulCommClass A S M] {e : A}
 
-/-- An idempotent `e` and its complement `f` give product coordinates on `M` by projection onto
-the two summands `e • M` and `f • M`. -/
+/-- An idempotent {lean}`e` and its complement {lean}`f` give product coordinates on {lean}`M` by
+projection onto the two summands $`e \cdot M` and $`f \cdot M`. -/
 def smulTopProdEquiv (he : IsIdempotentElem e) {f : A} (hsum : e + f = 1) :
     M ≃ₗ[S] ↥(e • (⊤ : Submodule S M)) × ↥(f • (⊤ : Submodule S M)) := by
   have hcompl : f = 1 - e := eq_sub_of_add_eq' hsum

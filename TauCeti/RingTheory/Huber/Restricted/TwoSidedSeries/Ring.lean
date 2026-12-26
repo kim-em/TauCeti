@@ -7,40 +7,44 @@ module
 
 public import TauCeti.RingTheory.Huber.Restricted.TwoSidedSeries.Convolution
 public import TauCeti.Topology.Algebra.InfiniteSum.ConvolutionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ring of two-sided restricted series `A⟨X, X⁻¹⟩`
+# The ring of two-sided restricted series $`A\langle X, X^{-1}\rangle`
 
-`TauCeti.Huber.twoSidedRestrictedSubmodule A A` is the `A`-module of coefficient families
-underlying Wedhorn's `A⟨X, X⁻¹⟩` (Example 6.39). Over a complete nonarchimedean ring it satisfies
-`TauCeti.IsConvolutionRing`, which equips it with the convolution product
-`(fg)ₙ = ∑_{i + j = n} aᵢ bⱼ`: when `A` is moreover `T0` it is a ring
-(`TauCeti.IsConvolutionRing.instRing`), and a commutative `A`-algebra when `A` is commutative
-(`TauCeti.IsConvolutionRing.instCommRing`, `TauCeti.IsConvolutionRing.instAlgebra`), in which the
-Laurent variable `X = TauCeti.IsConvolutionRing.monomial 1 1` is a unit
-(`TauCeti.IsConvolutionRing.isUnit_monomial`).
+{name}`TauCeti.Huber.twoSidedRestrictedSubmodule` applied to $`A` and $`A` is the $`A`-module of
+coefficient families underlying Wedhorn's $`A\langle X, X^{-1}\rangle` (Example 6.39). Over a
+complete nonarchimedean ring it satisfies {name}`TauCeti.IsConvolutionRing`, which equips it with
+the convolution product $`(fg)_n = \sum_{i + j = n} a_i b_j`: when $`A` is moreover $`T_0` it is a
+ring ({name}`TauCeti.IsConvolutionRing.instRing`), and a commutative $`A`-algebra when $`A` is
+commutative ({name}`TauCeti.IsConvolutionRing.instCommRing`,
+{name}`TauCeti.IsConvolutionRing.instAlgebra`), in which the Laurent variable $`X`, given by
+{name}`TauCeti.IsConvolutionRing.monomial` applied to $`1` and $`1`, is a unit
+({name}`TauCeti.IsConvolutionRing.isUnit_monomial`).
 
 ## Main definitions
 
-* `TauCeti.Huber.twoSidedRestrictedSubmodule.instIsConvolutionRing`: `A⟨X, X⁻¹⟩` is a convolution
-  ring.
+* {forward}`TauCeti.Huber.twoSidedRestrictedSubmodule.instIsConvolutionRing`:
+  $`A\langle X, X^{-1}\rangle` is a convolution ring.
 
 ## Main results
 
-* `TauCeti.Huber.twoSidedRestrictedMul_apply`: the bilinear map
-  `TauCeti.Huber.twoSidedRestrictedMul` is the ring multiplication.
+* {forward}`TauCeti.Huber.twoSidedRestrictedMul_apply`: the bilinear map
+  {name}`TauCeti.Huber.twoSidedRestrictedMul` is the ring multiplication.
 
 ## Implementation notes
 
-The product is not the pointwise product of `ℤ → A`, so `A⟨X, X⁻¹⟩` is not a subring of `ℤ → A`;
-the multiplication is installed directly on the submodule's coercion to a type. Each coefficient of
-a product is a `tsum`, so the ring structure assumes `A` complete, and `T0` for the ring axioms,
-so that these sums converge to unique limits; this is Wedhorn's convention, his "complete"
-including Hausdorff (Definition 5.31).
+The product is not the pointwise product of $`\mathbb{Z} \to A`, so $`A\langle X, X^{-1}\rangle` is
+not a subring of $`\mathbb{Z} \to A`; the multiplication is installed directly on the submodule's
+coercion to a type. Each coefficient of a product is a {name}`tsum`, so the ring structure assumes
+$`A` complete, and $`T_0` for the ring axioms, so that these sums converge to unique limits; this is
+Wedhorn's convention, his "complete" including Hausdorff (Definition 5.31).
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 6.39.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 6.39.
 -/
 
 public section
@@ -54,9 +58,9 @@ section IsConvolutionRing
 variable {A : Type*} [Ring A] [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanRing A]
   [CompleteSpace A]
 
-/-- **`A⟨X, X⁻¹⟩` is a convolution ring** (Wedhorn, Example 6.39): over a complete nonarchimedean
-ring the two-sided restricted families contain the monomials, are closed under convolution, and
-their convolution sums and triple products converge. -/
+/-- *$`A\langle X, X^{-1}\rangle` is a convolution ring* (Wedhorn, Example 6.39): over a complete
+nonarchimedean ring the two-sided restricted families contain the monomials, are closed under
+convolution, and their convolution sums and triple products converge. -/
 instance twoSidedRestrictedSubmodule.instIsConvolutionRing :
     IsConvolutionRing (twoSidedRestrictedSubmodule A A) where
   single_mem := single_mem_twoSidedRestrictedSubmodule
@@ -73,7 +77,8 @@ section CommRing
 variable {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [NonarchimedeanRing A]
   [CompleteSpace A] [T0Space A]
 
-/-- The bilinear convolution `twoSidedRestrictedMul` is the multiplication of `A⟨X, X⁻¹⟩`. -/
+/-- The bilinear convolution {name}`twoSidedRestrictedMul` is the multiplication of
+$`A\langle X, X^{-1}\rangle`. -/
 -- Not `@[simp]`: it would rewrite the left-hand side of `coe_twoSidedRestrictedMul`.
 theorem twoSidedRestrictedMul_apply (f g : twoSidedRestrictedSubmodule A A) :
     twoSidedRestrictedMul f g = f * g := Subtype.ext <| coe_twoSidedRestrictedMul f g

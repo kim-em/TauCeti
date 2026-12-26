@@ -8,10 +8,12 @@ module
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso true
+
 /-!
 # Detecting injectivity at associated primes
 
-An `R`-linear map between arbitrary modules over a Noetherian commutative ring is injective
+An $`R`-linear map between arbitrary modules over a Noetherian commutative ring is injective
 if its localization is injective at every associated prime of its domain.
 
 ## References

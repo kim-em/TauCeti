@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.Huber.Pair
 public import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient mappings of Huber pairs
@@ -15,18 +18,19 @@ A quotient mapping of Huber pairs is an open surjection on the underlying topolo
 with target plus ring the integral closure of the image of the source plus ring. These are the
 quotient maps used in presentations of affinoid algebras topologically of finite type.
 
-`Pair.Hom.IsQuotientMapping` records both conditions. Canonical quotient-pair maps are quotient
-mappings, quotient mappings compose, and a morphism with a right inverse morphism of Huber pairs is
-a quotient mapping. The first isomorphism theorem identifies the target
-with the quotient pair by the kernel: `IsQuotientMapping.quotientKerInverse` is inverse to the
-canonical factorisation, as a continuous morphism preserving the plus rings in both directions.
-No completeness or separation hypothesis is needed for these statements. The inverse uses
-Mathlib's `RingHom.quotientKerEquivOfSurjective` and the topological refinement
-`RingHom.isHomeomorph_kerLift`; the new content is preservation of the quotient plus ring.
+{forward (full := TauCeti.Huber.Pair.Hom.IsQuotientMapping)}`Pair.Hom.IsQuotientMapping` records
+both conditions. Canonical quotient-pair maps are quotient mappings, quotient mappings compose, and
+a morphism with a right inverse morphism of Huber pairs is a quotient mapping. The first isomorphism
+theorem identifies the target with the quotient pair by the kernel:
+{forward (full := TauCeti.Huber.Pair.Hom.IsQuotientMapping.quotientKerInverse)}`IsQuotientMapping.quotientKerInverse`
+is inverse to the canonical factorisation, as a continuous morphism preserving the plus rings in
+both directions. No completeness or separation hypothesis is needed for these statements. The
+inverse uses Mathlib's {name}`RingHom.quotientKerEquivOfSurjective` and the topological refinement
+{name}`RingHom.isHomeomorph_kerLift`; the new content is preservation of the quotient plus ring.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Definitions 7.22 and 8.42.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Definitions 7.22 and 8.42.
 -/
 
 public section

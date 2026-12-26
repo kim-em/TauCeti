@@ -7,55 +7,63 @@ module
 
 public import TauCeti.Analysis.Normed.Unbundled.SmoothingSeminorm
 public import TauCeti.RingTheory.Huber.TateGauge.NormDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral seminorm of a Tate ring
 
-Let `A` be a Tate ring with a norm datum `d = (A₀, ϖ, r)` and norm `α = tateNorm d`. The
-*spectral seminorm* of `(A, d)` is the smoothing
-`|x|_sp = lim_n α(x ^ n) ^ (1 / n) = inf_{n ≥ 1} α(x ^ n) ^ (1 / n)`
-of `α`, Mathlib's `smoothingSeminorm`. It is a power-multiplicative ultrametric ring seminorm
-bounded by `α`, and multiplication by `ϖ ^ k` scales it exactly by `r ^ k`.
+Let $`A` be a Tate ring with a norm datum $`d = (A_0, \varpi, r)` and norm
+$`\alpha = \operatorname{tateNorm}(d)`. The _spectral seminorm_ of $`(A, d)` is the smoothing
+$`|x|_{\mathrm{sp}} = \lim_{n} \alpha(x^n)^{1/n} = \inf_{n \ge 1} \alpha(x^n)^{1/n}` of $`\alpha`,
+Mathlib's {name}`smoothingSeminorm`. It is a power-multiplicative ultrametric ring seminorm bounded
+by $`\alpha`, and multiplication by $`\varpi^k` scales it exactly by $`r^k`.
 
-Unlike `α`, the spectral seminorm sees the ring of definition only through the topology: it is
-unchanged when `A₀` is replaced by another ring of definition containing `ϖ`, and changing the
-radius `r` to `r'` raises it to the power `log r' / log r`. Its intrinsic properties are:
+Unlike $`\alpha`, the spectral seminorm sees the ring of definition only through the topology: it is
+unchanged when $`A_0` is replaced by another ring of definition containing $`\varpi`, and changing
+the radius $`r` to $`r'` raises it to the power $`\log r' / \log r`. Its intrinsic properties are:
 
-* `|x|_sp < 1` exactly when `x` is topologically nilpotent;
-* `|x|_sp ≤ 1` when `x` is power-bounded;
-* `|x|_sp = 0` exactly when every `ϖ ^ (-n) x` is topologically nilpotent; the closure of zero
-  lies in this kernel;
-* `|1|_sp = 1` when `A` is Hausdorff and nonzero.
+* $`|x|_{\mathrm{sp}} < 1` exactly when $`x` is topologically nilpotent;
+* $`|x|_{\mathrm{sp}} \le 1` when $`x` is power-bounded;
+* $`|x|_{\mathrm{sp}} = 0` exactly when every $`\varpi^{-n} x` is topologically nilpotent; the
+  closure of zero lies in this kernel;
+* $`|1|_{\mathrm{sp}} = 1` when $`A` is Hausdorff and nonzero.
 
 Finally, a ring homomorphism compatible with norm data of the same radius does not increase the
-spectral seminorm. The spectral seminorm defines the spectral topology of `A`, used to build the
+spectral seminorm. The spectral seminorm defines the spectral topology of $`A`, used to build the
 uniformization of a Tate Huber pair.
 
 ## Main definitions
 
-* `TauCeti.Huber.spectralSeminorm d`: the spectral seminorm of a norm datum `d`.
+* {forward}`TauCeti.Huber.spectralSeminorm` applied to $`d`: the spectral seminorm of a norm datum
+  $`d`.
 
 ## Main results
 
-* `TauCeti.Huber.isPowMul_spectralSeminorm`, `TauCeti.Huber.spectralSeminorm_le_tateNorm`.
-* `TauCeti.Huber.spectralSeminorm_zpow_mul`: `|ϖ ^ k x|_sp = r ^ k |x|_sp` for `k ∈ ℤ`, and
-  `TauCeti.Huber.spectralSeminorm_pow_mul` for `k ∈ ℕ`.
-* `TauCeti.Huber.spectralSeminorm_eq_of_ringOfDefinition`: independence of the ring of
+* {forward}`TauCeti.Huber.isPowMul_spectralSeminorm`,
+  {forward}`TauCeti.Huber.spectralSeminorm_le_tateNorm`.
+* {forward}`TauCeti.Huber.spectralSeminorm_zpow_mul`:
+  $`|\varpi^k x|_{\mathrm{sp}} = r^k |x|_{\mathrm{sp}}` for $`k \in \mathbb{Z}`, and
+  {forward}`TauCeti.Huber.spectralSeminorm_pow_mul` for $`k \in \mathbb{N}`.
+* {forward}`TauCeti.Huber.spectralSeminorm_eq_of_ringOfDefinition`: independence of the ring of
   definition.
-* `TauCeti.Huber.spectralSeminorm_rpow`: change of radius.
-* `TauCeti.Huber.spectralSeminorm_lt_one_iff`: `|x|_sp < 1` iff `x` is topologically nilpotent.
-* `TauCeti.Huber.spectralSeminorm_lt_pow_iff`: `|x|_sp < r ^ n` iff `ϖ ^ (-n) x` is topologically
-  nilpotent.
-* `TauCeti.Huber.spectralSeminorm_le_one_of_isPowerBounded`.
-* `TauCeti.Huber.spectralSeminorm_eq_zero_iff`: the kernel of the spectral seminorm.
-* `TauCeti.Huber.spectralSeminorm_one`: `|1|_sp = 1` for a nonzero Hausdorff ring.
-* `TauCeti.Huber.spectralSeminorm_map_le`: functoriality.
+* {forward}`TauCeti.Huber.spectralSeminorm_rpow`: change of radius.
+* {forward}`TauCeti.Huber.spectralSeminorm_lt_one_iff`: $`|x|_{\mathrm{sp}} < 1` iff $`x` is
+  topologically nilpotent.
+* {forward}`TauCeti.Huber.spectralSeminorm_lt_pow_iff`: $`|x|_{\mathrm{sp}} < r^n` iff
+  $`\varpi^{-n} x` is topologically nilpotent.
+* {forward}`TauCeti.Huber.spectralSeminorm_le_one_of_isPowerBounded`.
+* {forward}`TauCeti.Huber.spectralSeminorm_eq_zero_iff`: the kernel of the spectral seminorm.
+* {forward}`TauCeti.Huber.spectralSeminorm_one`: $`|1|_{\mathrm{sp}} = 1` for a nonzero Hausdorff
+  ring.
+* {forward}`TauCeti.Huber.spectralSeminorm_map_le`: functoriality.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Definition 2.1.9.
-* D. Hansen and K. S. Kedlaya, *Sheafiness criteria for Huber rings*, §2, after Definition 2.10.
+* D. Hansen and K. S. Kedlaya, _Sheafiness criteria for Huber rings_, §2, after Definition 2.10.
 -/
 
 public section
@@ -67,8 +75,8 @@ namespace TauCeti.Huber
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (d : TateNormDatum A)
 
-/-- The *spectral seminorm* of a norm datum `d` of a Tate ring: the smoothing
-`x ↦ lim_n ‖x ^ n‖ ^ (1 / n)` of the norm `tateNorm d`. -/
+/-- The _spectral seminorm_ of a norm datum {lean}`d` of a Tate ring: the smoothing
+$`x \mapsto \lim_n \|x^n\|^{1 / n}` of the norm {lean}`tateNorm d`. -/
 noncomputable def spectralSeminorm : RingSeminorm A :=
   smoothingSeminorm (tateNorm d) (tateNorm_one_le d) (isNonarchimedean_tateNorm d)
 
@@ -77,7 +85,7 @@ theorem spectralSeminorm_apply (x : A) :
     spectralSeminorm d x = smoothingFun (tateNorm d) x :=
   (rfl)
 
-/-- The spectral seminorm at `x` is the limit of `‖x ^ n‖ ^ (1 / n)`. -/
+/-- The spectral seminorm at {lean}`x` is the limit of $`\|x^n\|^{1 / n}`. -/
 theorem tendsto_spectralSeminorm (x : A) :
     Tendsto (fun n : ℕ ↦ tateNorm d (x ^ n) ^ (1 / n : ℝ)) atTop (𝓝 (spectralSeminorm d x)) :=
   tendsto_smoothingFun_of_map_one_le_one _ (tateNorm_one_le d) x
@@ -94,14 +102,16 @@ theorem isPowMul_spectralSeminorm : IsPowMul (spectralSeminorm d) :=
 theorem isNonarchimedean_spectralSeminorm : IsNonarchimedean (spectralSeminorm d) :=
   isNonarchimedean_smoothingFun _ (tateNorm_one_le d) (isNonarchimedean_tateNorm d)
 
-/-- Multiplication by `ϖ ^ k`, `k ∈ ℤ`, scales the spectral seminorm exactly by `r ^ k`. -/
+/-- Multiplication by $`\varpi^k`, $`k \in \mathbb{Z}`, scales the spectral seminorm exactly by
+$`r^k`. -/
 theorem spectralSeminorm_zpow_mul (k : ℤ) (x : A) :
     spectralSeminorm d (((d.pseudoUniformizer ^ k : Aˣ) : A) * x) =
       d.radius ^ k * spectralSeminorm d x :=
   smoothingFun_mul_eq_mul_of_forall (zpow_nonneg d.radius_pos.le k)
     (tateNorm_zpow_mul d k) x
 
-/-- Multiplication by `ϖ ^ n`, `n ∈ ℕ`, scales the spectral seminorm exactly by `r ^ n`. -/
+/-- Multiplication by $`\varpi^n`, $`n \in \mathbb{N}`, scales the spectral seminorm exactly by
+$`r^n`. -/
 @[simp]
 theorem spectralSeminorm_pow_mul (n : ℕ) (x : A) :
     spectralSeminorm d ((d.pseudoUniformizer : A) ^ n * x) =
@@ -114,7 +124,7 @@ theorem spectralSeminorm_pseudoUniformizer_mul (x : A) :
     spectralSeminorm d (d.pseudoUniformizer * x) = d.radius * spectralSeminorm d x := by
   simpa using spectralSeminorm_zpow_mul d 1 x
 
-/-- **The spectral seminorm does not depend on the ring of definition.** Two norm data with the
+/-- *The spectral seminorm does not depend on the ring of definition.* Two norm data with the
 same pseudouniformiser and radius have the same spectral seminorm, although their norms are in
 general only bounded-equivalent. -/
 theorem spectralSeminorm_eq_of_ringOfDefinition (d' : TateNormDatum A)
@@ -130,9 +140,9 @@ theorem spectralSeminorm_eq_of_ringOfDefinition (d' : TateNormDatum A)
   exact le_antisymm ((RingHom.id A).smoothingFun_map_le_of_le_mul h₁ x)
     ((RingHom.id A).smoothingFun_map_le_of_le_mul h₂ x)
 
-/-- **Changing the radius.** For two norm data with the same pseudouniformiser and radii `r` and
-`r'`, the spectral seminorm for `r'` is the spectral seminorm for `r` raised to the power
-`log r' / log r`. -/
+/-- *Changing the radius.* For two norm data with the same pseudouniformiser and radii $`r` and
+$`r'`, the spectral seminorm for $`r'` is the spectral seminorm for $`r` raised to the power
+$`\log r' / \log r`. -/
 theorem spectralSeminorm_rpow (d' : TateNormDatum A)
     (hϖ : d.pseudoUniformizer = d'.pseudoUniformizer) (x : A) :
     spectralSeminorm d' x = spectralSeminorm d x ^ (Real.log d'.radius / Real.log d.radius) := by
@@ -146,8 +156,8 @@ theorem spectralSeminorm_rpow (d' : TateNormDatum A)
   rw [tateNorm_apply, tateNorm_apply, tateGauge_rpow d₁.one_lt_radius_inv d'.one_lt_radius_inv,
     Real.log_inv, Real.log_inv, neg_div_neg_eq]
 
-/-- **The spectral seminorm detects topological nilpotence**: `|x|_sp < 1` exactly when the powers
-of `x` tend to zero. -/
+/-- *The spectral seminorm detects topological nilpotence*: $`|x|_{\mathrm{sp}} < 1` exactly when
+the powers of {lean}`x` tend to zero. -/
 theorem spectralSeminorm_lt_one_iff {x : A} :
     spectralSeminorm d x < 1 ↔ IsTopologicallyNilpotent x := by
   have hb := (tateNorm_hasBasis_nhds_zero d).tendsto_right_iff (f := (x ^ · : ℕ → A))
@@ -172,15 +182,15 @@ theorem spectralSeminorm_lt_one_iff {x : A} :
       ← isPowMul_spectralSeminorm d x (Nat.one_le_iff_ne_zero.mpr hn0)]
     exact (spectralSeminorm_le_tateNorm d _).trans_lt hn
 
-/-- **The open balls of radius `r ^ n` are the sets `ϖ ^ n A°°`**: `|x|_sp < r ^ n` exactly when
-`ϖ ^ (-n) x` is topologically nilpotent. -/
+/-- *The open balls of radius $`r^n` are the sets $`\varpi^n A^{\circ\circ}`*:
+$`|x|_{\mathrm{sp}} < r^n` exactly when $`\varpi^{-n} x` is topologically nilpotent. -/
 theorem spectralSeminorm_lt_pow_iff (n : ℕ) {x : A} :
     spectralSeminorm d x < d.radius ^ n ↔
       IsTopologicallyNilpotent (((d.pseudoUniformizer ^ (-(n : ℤ)) : Aˣ) : A) * x) := by
   rw [← spectralSeminorm_lt_one_iff d, spectralSeminorm_zpow_mul, zpow_neg, zpow_natCast,
     inv_mul_lt_iff₀ (pow_pos d.radius_pos _), mul_one]
 
-/-- **Power-bounded elements have spectral seminorm at most one.** -/
+/-- *Power-bounded elements have spectral seminorm at most one.* -/
 theorem spectralSeminorm_le_one_of_isPowerBounded {x : A} (hx : IsPowerBounded x) :
     spectralSeminorm d x ≤ 1 := by
   -- A fixed power `ϖ ^ k` moves every power of `x` into `A₀`, so `‖x ^ m‖ ≤ r ^ (-k)`.
@@ -200,8 +210,8 @@ theorem spectralSeminorm_le_one_of_isPowerBounded {x : A} (hx : IsPowerBounded x
   rw [← isPowMul_spectralSeminorm d x (Nat.one_le_iff_ne_zero.mpr hm0)] at hm
   exact ((spectralSeminorm_le_tateNorm d _).trans (hbound m)).not_gt hm
 
-/-- **The kernel of the spectral seminorm.** `|x|_sp = 0` exactly when `ϖ ^ (-n) x` is
-topologically nilpotent for every `n ≥ 0`. -/
+/-- *The kernel of the spectral seminorm.* $`|x|_{\mathrm{sp}} = 0` exactly when $`\varpi^{-n} x` is
+topologically nilpotent for every $`n \ge 0`. -/
 theorem spectralSeminorm_eq_zero_iff {x : A} :
     spectralSeminorm d x = 0 ↔
       ∀ n : ℕ, IsTopologicallyNilpotent (((d.pseudoUniformizer ^ (-(n : ℤ)) : Aˣ) : A) * x) := by
@@ -223,10 +233,10 @@ theorem spectralSeminorm_one [T1Space A] [Nontrivial A] : spectralSeminorm d 1 =
   rw [spectralSeminorm_apply, smoothingFun_of_powMul _ (tateNorm_one_le d) fun n _ ↦ by simp,
     tateNorm_one]
 
-/-- **Functoriality of the spectral seminorm.** Let `φ : A →+* B` carry the ring of definition of
-a norm datum `d` of `A` into that of a norm datum `d'` of `B`, and the pseudouniformiser of `d` to
-that of `d'`, the two data having the same radius. Then `φ` does not increase the spectral
-seminorm. -/
+/-- *Functoriality of the spectral seminorm.* Let {lean}`φ : A →+* B` carry the ring of definition
+of a norm datum {lean}`d` of {lean}`A` into that of a norm datum {lean}`d'` of {lean}`B`, and the
+pseudouniformiser of {lean}`d` to that of {lean}`d'`, the two data having the same radius. Then
+{lean}`φ` does not increase the spectral seminorm. -/
 theorem spectralSeminorm_map_le {B : Type*} [CommRing B] [TopologicalSpace B]
     [IsTopologicalRing B] (d' : TateNormDatum B) (φ : A →+* B)
     (hA₀ : ∀ x ∈ d.ringOfDefinition, φ x ∈ d'.ringOfDefinition)

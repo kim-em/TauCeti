@@ -8,45 +8,53 @@ module
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import TauCeti.RingTheory.IntegralOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star-stable orders
 
-Let `R` be a domain with fraction field `F` and `E` an `F`-algebra carrying an involution
-`x ↦ star x`. A *star-order* is an `R`-order `O` in `E` (`TauCeti.IntegralOrder.IsOrder`) which is
-stable under the involution, `star O = O`; the involution of `E` then restricts to `O`. Star-orders
-in a finite-dimensional semisimple `ℚ`-algebra with positive involution are the coefficient rings of
-PEL data: the order `O` acts on a lattice `L`, and the symplectic pairing on `L` makes the action
-of `b ∈ O` adjoint to that of `star b`. Allowing a general `R` covers the `ℤ_(p)`-orders of
-`p`-integral data as well as the `ℤ`-orders of integral data.
+Let $`R` be a domain with fraction field $`F` and $`E` an $`F`-algebra carrying an involution
+$`x \mapsto \operatorname{star}(x)`. A _star-order_ is an $`R`-order $`O` in $`E`
+({name}`TauCeti.IntegralOrder.IsOrder`) which is stable under the involution,
+$`\operatorname{star}(O) = O`; the involution of $`E` then restricts to $`O`. Star-orders in a
+finite-dimensional semisimple $`\mathbb{Q}`-algebra with positive involution are the coefficient
+rings of PEL data: the order $`O` acts on a lattice $`L`, and the symplectic pairing on $`L` makes
+the action of $`b \in O` adjoint to that of $`\operatorname{star}(b)`. Allowing a general $`R`
+covers the $`\mathbb{Z}_p`-orders of $`p`-integral data as well as the $`\mathbb{Z}`-orders of
+integral data.
 
 A star-order is a bundled structure, but it carries no data beyond its underlying subalgebra:
-`TauCeti.IntegralOrder.StarOrder.orderEquiv` identifies star-orders, ordered by inclusion, with the
-`R`-subalgebras of `E` which are star-stable orders. Overorders and maximality are those of the
-underlying subalgebras (`TauCeti.IntegralOrder.IsMaximalOrder`), and are not required to respect
-the involution.
+{forward}`TauCeti.IntegralOrder.StarOrder.orderEquiv` identifies star-orders, ordered by inclusion,
+with the $`R`-subalgebras of $`E` which are star-stable orders. Overorders and maximality are those
+of the underlying subalgebras
+({name (scope := "TauCeti.RingTheory.IntegralOrder.Maximal")}`TauCeti.IntegralOrder.IsMaximalOrder`),
+and are not required to respect the involution.
 
 ## Main definitions
 
-* `TauCeti.IntegralOrder.StarOrder R F E`: the star-stable `R`-orders in `E`.
-* `TauCeti.IntegralOrder.StarOrder.toSubalgebra`, `TauCeti.IntegralOrder.StarOrder.toSubring`: the
-  underlying subalgebra and subring.
-* `TauCeti.IntegralOrder.StarOrder.orderEquiv`: star-orders are the star-stable orders among the
-  `R`-subalgebras of `E`.
-* `TauCeti.IntegralOrder.StarOrder.bot`: the image of `R` is a star-order in `F`.
-* `TauCeti.IntegralOrder.StarOrder.matrix`: if `O` is a star-order in `E`, then the matrices with
-  entries in `O` form a star-order in `Matrix n n E` with the conjugate-transpose involution.
+* {forward}`TauCeti.IntegralOrder.StarOrder` applied to $`R`, $`F`, $`E`: the star-stable
+  $`R`-orders in $`E`.
+* {forward}`TauCeti.IntegralOrder.StarOrder.toSubalgebra`,
+  {forward}`TauCeti.IntegralOrder.StarOrder.toSubring`: the underlying subalgebra and subring.
+* {forward}`TauCeti.IntegralOrder.StarOrder.orderEquiv`: star-orders are the star-stable orders
+  among the $`R`-subalgebras of $`E`.
+* {forward}`TauCeti.IntegralOrder.StarOrder.bot`: the image of $`R` is a star-order in $`F`.
+* {forward}`TauCeti.IntegralOrder.StarOrder.matrix`: if $`O` is a star-order in $`E`, then the
+  matrices with entries in $`O` form a star-order in {forward_lean}`Matrix n n E` with the
+  conjugate-transpose involution.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.StarOrder.star_toSubalgebra`: the pointwise star of the underlying
+* {forward}`TauCeti.IntegralOrder.StarOrder.star_toSubalgebra`: the pointwise star of the underlying
   subalgebra of a star-order is itself.
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Definitions 1.1.1.2 to
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, Definitions 1.1.1.2 to
   1.1.1.4 and §1.2.1.
-* R. E. Kottwitz, *Points on some Shimura varieties over finite fields*, §5.
+* R. E. Kottwitz, _Points on some Shimura varieties over finite fields_, §5.
 -/
 
 public section
@@ -56,12 +64,13 @@ namespace TauCeti.IntegralOrder
 variable (R F E : Type*) [CommRing R] [CommRing F] [Ring E] [StarRing E] [Algebra F E]
   [Algebra R E]
 
-/-- A *star-order* in an `F`-algebra `E` with involution: an `R`-order in `E`, in the sense of
-`TauCeti.IntegralOrder.IsOrder`, which is stable under the involution of `E`. -/
+/-- A _star-order_ in an {lean}`F`-algebra {lean}`E` with involution: an {lean}`R`-order in
+{lean}`E`, in the sense of {name}`TauCeti.IntegralOrder.IsOrder`, which is stable under the
+involution of {lean}`E`. -/
 structure StarOrder extends Subalgebra R E where
   /-- The involution maps the order into itself. -/
   star_mem' {x : E} : x ∈ carrier → star x ∈ carrier
-  /-- The underlying subalgebra is an `R`-order in `E`. -/
+  /-- The underlying subalgebra is an {lean}`R`-order in {lean}`E`. -/
   isOrder' : IsOrder F toSubalgebra
 
 /-- Forgetting that a star-order is star-stable and an order. -/
@@ -122,11 +131,11 @@ theorem toSubalgebra_le_toSubalgebra : O.toSubalgebra ≤ P.toSubalgebra ↔ O �
 theorem toSubalgebra_lt_toSubalgebra : O.toSubalgebra < P.toSubalgebra ↔ O < P :=
   Iff.rfl
 
-/-- The underlying subalgebra of a star-order is an `R`-order. -/
+/-- The underlying subalgebra of a star-order is an {lean}`R`-order. -/
 theorem isOrder (O : StarOrder R F E) : IsOrder F O.toSubalgebra :=
   O.isOrder'
 
-/-- Every element of a star-order is integral over `R`. -/
+/-- Every element of a star-order is integral over {lean}`R`. -/
 theorem isIntegral (hx : x ∈ O) : IsIntegral R x :=
   O.isOrder.isIntegral hx
 
@@ -165,9 +174,10 @@ theorem mem_ofSubalgebra {Λ : Subalgebra R E} {hΛ : IsOrder F Λ}
   Iff.rfl
 
 variable (R F E) in
-/-- **Star-orders as star-stable orders.** A star-order is the same as an `R`-subalgebra of `E`
-which is an `R`-order in `E` and is stable under the involution; the identification preserves the
-underlying subalgebras, so it is an isomorphism for the inclusion orders. -/
+/-- *Star-orders as star-stable orders.* A star-order is the same as an {lean}`R`-subalgebra of
+{lean}`E` which is an {lean}`R`-order in {lean}`E` and is stable under the involution; the
+identification preserves the underlying subalgebras, so it is an isomorphism for the inclusion
+orders. -/
 def orderEquiv :
     StarOrder R F E ≃o {Λ : Subalgebra R E // IsOrder F Λ ∧ ∀ x ∈ Λ, star x ∈ Λ} where
   toFun O := ⟨O.toSubalgebra, O.isOrder, fun _ => O.star_mem'⟩
@@ -192,7 +202,7 @@ variable [StarRing R] [StarModule R E]
 
 
 /-- The pointwise image of the underlying subalgebra of a star-order under the involution is the
-same subalgebra: `O* = O`. -/
+same subalgebra: $`O^* = O`. -/
 @[simp]
 theorem star_toSubalgebra (O : StarOrder R F E) : star O.toSubalgebra = O.toSubalgebra :=
   Subalgebra.ext fun x => ⟨fun hx => by simpa using star_mem (S := StarOrder R F E) hx,
@@ -219,7 +229,7 @@ section Bot
 variable [Algebra R F] [StarRing R] [StarRing F] [StarModule R F]
 
 variable (R F) in
-/-- The image of `R` is a star-order in `F`. -/
+/-- The image of {lean}`R` is a star-order in {lean}`F`. -/
 def bot : StarOrder R F F :=
   ofSubalgebra ⊥ isOrder_bot fun x hx => by
     obtain ⟨r, rfl⟩ := Algebra.mem_bot.1 hx
@@ -239,9 +249,10 @@ section Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Matrix star-orders.** The matrices with entries in a star-order `O` in `E` form a star-order
-in `Matrix n n E`, whose involution is the conjugate transpose. For `O = ℤ` in `ℚ` this is
-`M_n(ℤ)` in `M_n(ℚ)` with the transpose. -/
+/-- *Matrix star-orders.* The matrices with entries in a star-order {lean}`O` in {lean}`E` form a
+star-order in {lean}`Matrix n n E`, whose involution is the conjugate transpose. For
+$`O = \mathbb{Z}` in $`\mathbb{Q}` this is $`M_n(\mathbb{Z})` in $`M_n(\mathbb{Q})` with the
+transpose. -/
 def matrix (O : StarOrder R F E) : StarOrder R F (Matrix n n E) :=
   ofSubalgebra O.toSubalgebra.matrix O.isOrder.matrix fun M hM i j => by
     simpa [Matrix.star_apply] using star_mem (S := StarOrder R F E) (hM j i)

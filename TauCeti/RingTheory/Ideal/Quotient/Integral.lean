@@ -9,19 +9,21 @@ public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.IntegralClosure.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral elements modulo products and powers of ideals
 
-A monic relation modulo a two-sided ideal `I` gives a monic relation modulo every power `I^n`:
-raise the original polynomial to the `n`-th power. This works in noncommutative algebras because
-polynomials in a single element with central coefficients can be evaluated multiplicatively.
-In particular the quotient by `I^n` is integral whenever the quotient by `I` is
-(`Algebra.IsIntegral.quotient_pow`).
-Likewise, an element is integral modulo a product `I * J` of two-sided ideals exactly when it is
-integral modulo `I` and modulo `J`: two monic relations multiply to a monic relation modulo
-`I * J`. These allow finiteness arguments using integral generators to survive passage to smaller
-ideals.
+A monic relation modulo a two-sided ideal $`I` gives a monic relation modulo every power $`I^n`:
+raise the original polynomial to the $`n`-th power. This works in noncommutative algebras because
+polynomials in a single element with central coefficients can be evaluated multiplicatively. In
+particular the quotient by $`I^n` is integral whenever the quotient by $`I` is
+({forward}`Algebra.IsIntegral.quotient_pow`). Likewise, an element is integral modulo a product
+$`I \cdot J` of two-sided ideals exactly when it is integral modulo $`I` and modulo $`J`: two monic
+relations multiply to a monic relation modulo $`I \cdot J`. These allow finiteness arguments using
+integral generators to survive passage to smaller ideals.
 -/
 
 public section

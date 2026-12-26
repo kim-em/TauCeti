@@ -7,30 +7,35 @@ module
 
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of a relative norm
 
-For a finite torsion-free extension `A → B` of Dedekind domains whose extension of fraction
-fields is separable, and a prime ideal `p` of `A`, the coefficient of `Ideal.relNorm A I` at `p` is
-determined by the coefficients of `I` at the primes of `B` above `p`, each weighted by a residue
-degree:
+For a finite torsion-free extension $`A \to B` of Dedekind domains whose extension of fraction
+fields is separable, and a prime ideal $`p` of $`A`, the coefficient of {name}`Ideal.relNorm`
+applied to $`A` and $`I` at $`p` is determined by the coefficients of $`I` at the primes of $`B`
+above $`p`, each weighted by a residue degree:
 
-`mult_p(relNorm A I) = Σ_{P ∣ p} f(P / p) · mult_P(I)`.
+$`\operatorname{mult}_p(\operatorname{relNorm}(A, I)) = \sum_{P \mid p} f(P / p) \cdot \operatorname{mult}_P(I)`.
 
-The weights are Mathlib's: `Ideal.relNorm P = p ^ f(P / p)` for a maximal `P` above `p`.
+The weights are Mathlib's: $`\operatorname{relNorm}(P) = p^{f(P / p)}` for a maximal $`P` above
+$`p`.
 
-The coefficient `mult_p(I)` is Mathlib's `multiplicity`, the normalization in which
-`Ideal.finprod_heightOneSpectrum_pow_multiplicity` recovers an ideal from its coefficients.
+The coefficient $`\operatorname{mult}_p(I)` is Mathlib's {name}`multiplicity`, the normalization in
+which {name}`Ideal.finprod_heightOneSpectrum_pow_multiplicity` recovers an ideal from its
+coefficients.
 
 ## Main results
 
-* `TauCeti.multiplicity_relNorm`: the coefficient of a relative norm at `p` is the weighted sum
-  of the coefficients of the ideal at the primes above `p`.
+* {forward}`TauCeti.multiplicity_relNorm`: the coefficient of a relative norm at $`p` is the
+  weighted sum of the coefficients of the ideal at the primes above $`p`.
 
 ## References
 
-* [J. Neukirch, *Algebraic number theory*][Neukirch1992], Chapter III, §2.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic number theory_], Chapter III, §2.
 -/
 
 public section
@@ -47,16 +52,17 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekin
 
 section Prime
 
-/-- The coefficient of `relNorm A P` at a nonzero maximal ideal `p` below `P` is the residue
-degree of `P` over `p`, because the relative norm of `P` is `p ^ f(P / p)`. -/
+/-- The coefficient of {lean}`relNorm A P` at a nonzero maximal ideal {lean}`p` below {lean}`P` is
+the residue degree of {lean}`P` over {lean}`p`, because the relative norm of {lean}`P` is
+$`p^f(P / p)`. -/
 private theorem multiplicity_relNorm_of_liesOver (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥)
     (P : Ideal B) [P.IsMaximal] [P.LiesOver p] :
     multiplicity p (relNorm A P) = P.inertiaDeg A := by
   rw [Ideal.relNorm_eq_pow_of_isMaximal P p]
   exact multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hp inferInstance) _
 
-/-- A prime of `B` not lying over `p` contributes nothing at `p`: its relative norm is a power
-of a maximal ideal different from `p`. -/
+/-- A prime of {lean}`B` not lying over {lean}`p` contributes nothing at {lean}`p`: its relative
+norm is a power of a maximal ideal different from {lean}`p`. -/
 private theorem multiplicity_relNorm_of_not_liesOver (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥)
     (P : Ideal B) [P.IsMaximal] (h : ¬ P.LiesOver p) :
     multiplicity p (relNorm A P) = 0 := by
@@ -68,8 +74,8 @@ private theorem multiplicity_relNorm_of_not_liesOver (p : Ideal A) [p.IsMaximal]
   have hle : P.under A ≤ p := Ideal.dvd_iff_le.mp (hpp.dvd_of_dvd_pow hdvd)
   exact (Ideal.IsMaximal.eq_of_le inferInstance (Ideal.IsPrime.ne_top inferInstance) hle)
 
-/-- **The coefficients of the relative norm of a prime.** Only the prime itself contributes, and
-only when it lies over `p`, where it contributes its residue degree. -/
+/-- *The coefficients of the relative norm of a prime.* Only the prime itself contributes, and
+only when it lies over {lean}`p`, where it contributes its residue degree. -/
 private theorem multiplicity_relNorm_prime (p : Ideal A) [p.IsMaximal]
     [Fintype (p.primesOver B)] (hp : p ≠ ⊥) (P : Ideal B) (hP0 : P ≠ ⊥) [P.IsPrime] :
     multiplicity p (relNorm A P) =
@@ -95,8 +101,8 @@ private theorem multiplicity_relNorm_prime (p : Ideal A) [p.IsMaximal]
 
 end Prime
 
-/-- **The coefficients of a relative norm at a nonzero maximal ideal.** This is
-`multiplicity_relNorm` away from the zero ideal. -/
+/-- *The coefficients of a relative norm at a nonzero maximal ideal.* This is
+{forward}`multiplicity_relNorm` away from the zero ideal. -/
 private theorem multiplicity_relNorm_of_ne_bot (p : Ideal A) [p.IsMaximal]
     [Fintype (p.primesOver B)] (hp : p ≠ ⊥) {I : Ideal B} (hI : I ≠ ⊥) :
     multiplicity p (relNorm A I) =
@@ -136,10 +142,10 @@ private theorem multiplicity_relNorm_of_ne_bot (p : Ideal A) [p.IsMaximal]
         (mul_ne_zero hP0 hJ)), Nat.mul_add]
 
 variable (B) in
-/-- **The coefficients of a relative norm.** For an ideal `I` of `B` and a prime
-ideal `p` of `A`, the coefficient of `relNorm A I` at `p` is the sum, over the primes
-`P` of `B` above `p`, of the coefficient of `I` at `P` weighted by the residue degree of `P`
-over `p`. -/
+/-- *The coefficients of a relative norm.* For an ideal {lean}`I` of {lean}`B` and a prime ideal
+{lean}`p` of {lean}`A`, the coefficient of {lean}`relNorm A I` at {lean}`p` is the sum, over the
+primes $`P` of {lean}`B` above {lean}`p`, of the coefficient of {lean}`I` at $`P` weighted by the
+residue degree of $`P` over {lean}`p`. -/
 theorem multiplicity_relNorm (p : Ideal A) [p.IsPrime] [Fintype (p.primesOver B)]
     {I : Ideal B} :
     multiplicity p (relNorm A I) =

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
+set_option doc.verso true
+
 /-!
 # Cutting an algebra map by a commuting idempotent
 
@@ -25,7 +27,7 @@ variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
   (f : A →ₐ[R] B) (hc : ∀ a, Commute (f a) q)
 
 /-- Restrict an algebra map to a source corner, and cut its image by an idempotent commuting
-with the entire image. The target unit is `f e * q`. -/
+with the entire image. The target unit is {lean}`f e * q`. -/
 def cornerAlgHomMul : he.Corner →ₐ[R] ((he.map f).mul_of_commute (hc e) hq).Corner where
   toFun x := ⟨f x.val * q,
     (Subsemigroup.mem_corner_iff ((he.map f).mul_of_commute (hc e) hq)).mpr ⟨by

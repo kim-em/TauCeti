@@ -18,81 +18,98 @@ import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.RingTheory.IntegralClosure.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders in finite-dimensional algebras
 
-Let `R` be a domain with fraction field `F` and `E` a finite-dimensional `F`-algebra, not
-necessarily commutative. An `R`-order in `E` is an `R`-subalgebra `Λ` of `E` which is an `R`-lattice
-in `E`: it is finitely generated as an `R`-module and spans `E` over `F` (over a fraction field
-`F`, this is `Submodule.IsFullLattice`). Orders are the integral structures on which arithmetic of
-`E` is done: the ring of integers of a number field, group rings `R[G] ⊆ F[G]`, and
-`M_n(R) ⊆ M_n(F)` are orders.
+Let $`R` be a domain with fraction field $`F` and $`E` a finite-dimensional $`F`-algebra, not
+necessarily commutative. An $`R`-order in $`E` is an $`R`-subalgebra $`\Lambda` of $`E` which is an
+$`R`-lattice in $`E`: it is finitely generated as an $`R`-module and spans $`E` over $`F` (over a
+fraction field $`F`, this is {name}`Submodule.IsFullLattice`). Orders are the integral structures on
+which arithmetic of $`E` is done: the ring of integers of a number field, group rings
+$`R[G] \subseteq F[G]`, and $`M_n(R) \subseteq M_n(F)` are orders.
 
-Every element of an order is integral over `R`. Conversely, over an integrally closed noetherian
-`R`, a spanning subalgebra all of whose elements are integral is an order provided the regular trace
-form of `E` is nondegenerate: the regular traces of products of its elements lie in `R`, so the
-subalgebra lies in the `R`-span of the dual basis of an `F`-basis chosen inside it. Some hypothesis
-of this kind is needed: if `R` is not a field, then in `E = F[ε]/(ε²)` the subalgebra `R + F ε`
-spans `E` and consists of integral elements, but is not finitely generated over `R`. The
-regular-trace hypothesis is stronger than necessary: it excludes `M_p(F)` in characteristic `p`,
-whose regular trace form vanishes, although the conclusion holds there via the reduced trace.
+Every element of an order is integral over $`R`. Conversely, over an integrally closed noetherian
+$`R`, a spanning subalgebra all of whose elements are integral is an order provided the regular
+trace form of $`E` is nondegenerate: the regular traces of products of its elements lie in $`R`, so
+the subalgebra lies in the $`R`-span of the dual basis of an $`F`-basis chosen inside it. Some
+hypothesis of this kind is needed: if $`R` is not a field, then in
+$`E = F[\varepsilon]/(\varepsilon^2)` the subalgebra $`R + F \varepsilon` spans $`E` and consists of
+integral elements, but is not finitely generated over $`R`. The regular-trace hypothesis is stronger
+than necessary: it excludes $`M_p(F)` in characteristic $`p`, whose regular trace form vanishes,
+although the conclusion holds there via the reduced trace.
 
-The same dual-basis bound applies to the `R`-span of a submonoid `M` spanning `E` over `F` on which
-a nondegenerate bilinear form takes values in `R`, for instance the regular trace form when every
-element of `M` has regular trace in `R`. Since `M` is closed under multiplication, its `R`-span is
-the `R`-subalgebra it generates, and over a noetherian `R` it is an order. This is how a group of
-units with integral traces, such as a group of reduced-norm-one quaternions, spans an order.
+The same dual-basis bound applies to the $`R`-span of a submonoid $`M` spanning $`E` over $`F` on
+which a nondegenerate bilinear form takes values in $`R`, for instance the regular trace form when
+every element of $`M` has regular trace in $`R`. Since $`M` is closed under multiplication, its
+$`R`-span is the $`R`-subalgebra it generates, and over a noetherian $`R` it is an order. This is
+how a group of units with integral traces, such as a group of reduced-norm-one quaternions, spans an
+order.
 
 ## Main definitions
 
-* `TauCeti.IntegralOrder.IsOrder F Λ`: the `R`-subalgebra `Λ` of `E` is an `R`-order in `E`.
-* `TauCeti.IntegralOrder.groupRingSubalgebra R F G`: the group ring `R[G]` as an `R`-subalgebra of
-  `F[G]`.
+* {forward}`TauCeti.IntegralOrder.IsOrder` of $`F` and $`\Lambda`: the $`R`-subalgebra $`\Lambda`
+  of $`E` is an $`R`-order in $`E`.
+* {forward}`TauCeti.IntegralOrder.groupRingSubalgebra` applied to $`R`, $`F` and $`G`: the group
+  ring $`R[G]` as an $`R`-subalgebra of $`F[G]`.
 
 ## Main results
 
-* `TauCeti.IntegralOrder.isOrder_iff`: `Λ` is an order iff it is finite over `R` and spans `E`.
-* `TauCeti.IntegralOrder.isOrder_op_iff`: `Λᵒᵖ` is an order in `Eᵐᵒᵖ` iff `Λ` is an order in `E`.
-* `TauCeti.IntegralOrder.isOrder_map_iff`: an isomorphism of `F`-algebras carries orders to orders.
-* `TauCeti.IntegralOrder.IsOrder.inf`: over a noetherian ring with a fraction field, the
+* {forward}`TauCeti.IntegralOrder.isOrder_iff`: $`\Lambda` is an order iff it is finite over $`R`
+  and spans $`E`.
+* {forward}`TauCeti.IntegralOrder.isOrder_op_iff`: $`\Lambda^{\mathrm{op}}` is an order in
+  $`E^{mop}` iff $`\Lambda` is an order in $`E`.
+* {forward}`TauCeti.IntegralOrder.isOrder_map_iff`: an isomorphism of $`F`-algebras carries orders
+  to orders.
+* {forward}`TauCeti.IntegralOrder.IsOrder.inf`: over a noetherian ring with a fraction field, the
   intersection of two orders is an order.
-* `TauCeti.IntegralOrder.IsOrder.isIntegral`: every element of an order is integral over `R`.
-* `TauCeti.IntegralOrder.not_isOrder_top_rat`: `ℚ` is not a `ℤ`-order in itself.
-* `TauCeti.IntegralOrder.IsOrder.le_integralClosure`: in a commutative algebra, every order lies in
-  the integral closure of `R`.
-* `TauCeti.IntegralOrder.IsOrder.colon_integralClosure_ne_bot`: if the integral closure `𝒪_E` of
-  `R` is finitely generated, the conductor `(Λ : 𝒪_E)` of an order `Λ` is nonzero.
-* `TauCeti.IntegralOrder.toSubmodule_le_dualSubmodule_regularTraceForm`: over an integrally closed
-  `R`, a subalgebra of integral elements lies in its own dual for the regular trace form.
-* `TauCeti.IntegralOrder.toSubmodule_le_span_dualBasis`: such a subalgebra containing an `F`-basis
-  `b` of `E` lies in the `R`-span of the regular-trace dual basis of `b`.
-* `TauCeti.IntegralOrder.isOrder_of_isIntegral`: a spanning subalgebra of integral elements is an
-  order when `R` is integrally closed and noetherian and the regular trace form is nondegenerate.
-* `TauCeti.IntegralOrder.isOrder_adjoin_of_forall_mem_range` and
-  `TauCeti.IntegralOrder.isOrder_adjoin_of_trace_mem_range`: over a noetherian `R`, a spanning
-  submonoid on which a nondegenerate bilinear form takes values in `R`, for instance one whose
-  regular traces lie in `R`, generates an order; no element of the submonoid needs to be known
-  integral in advance.
-* `TauCeti.IntegralOrder.mem_groupRingSubalgebra`: `x ∈ F[G]` lies in `R[G]` iff all its
-  coefficients come from `R`.
-* `TauCeti.IntegralOrder.groupRing_isOrder`: `R[G]` is an order in `F[G]` for a finite monoid `G`.
-* `TauCeti.IntegralOrder.IsOrder.matrix`: if `Λ` is an order in `E`, the matrices with entries in
-  `Λ` form an order in `Matrix n n E`; in particular `M_n(R)` is an order in `M_n(F)`.
-* `TauCeti.IntegralOrder.isOrder_pi_iff`: a product of subalgebras of finitely many algebras
-  `E i` is an order in `∀ i, E i` exactly when each factor is an order. Not every order of a
-  product is a product of orders (`Subalgebra.eq_pi_map_evalAlgHom_iff` says which are).
+* {forward}`TauCeti.IntegralOrder.IsOrder.isIntegral`: every element of an order is integral over
+  $`R`.
+* {forward}`TauCeti.IntegralOrder.not_isOrder_top_rat`: $`\mathbb{Q}` is not a $`\mathbb{Z}`-order
+  in itself.
+* {forward}`TauCeti.IntegralOrder.IsOrder.le_integralClosure`: in a commutative algebra, every order
+  lies in the integral closure of $`R`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.colon_integralClosure_ne_bot`: if the integral closure
+  $`\mathcal{O}_E` of $`R` is finitely generated, the conductor $`(\Lambda : \mathcal{O}_E)` of an
+  order $`\Lambda` is nonzero.
+* {forward}`TauCeti.IntegralOrder.toSubmodule_le_dualSubmodule_regularTraceForm`: over an integrally
+  closed $`R`, a subalgebra of integral elements lies in its own dual for the regular trace form.
+* {forward}`TauCeti.IntegralOrder.toSubmodule_le_span_dualBasis`: such a subalgebra containing an
+  $`F`-basis $`b` of $`E` lies in the $`R`-span of the regular-trace dual basis of $`b`.
+* {forward}`TauCeti.IntegralOrder.isOrder_of_isIntegral`: a spanning subalgebra of integral elements
+  is an order when $`R` is integrally closed and noetherian and the regular trace form is
+  nondegenerate.
+* {forward}`TauCeti.IntegralOrder.isOrder_adjoin_of_forall_mem_range` and
+  {forward}`TauCeti.IntegralOrder.isOrder_adjoin_of_trace_mem_range`: over a noetherian $`R`, a
+  spanning submonoid on which a nondegenerate bilinear form takes values in $`R`, for instance one
+  whose regular traces lie in $`R`, generates an order; no element of the submonoid needs to be
+  known integral in advance.
+* {forward}`TauCeti.IntegralOrder.mem_groupRingSubalgebra`: $`x \in F[G]` lies in $`R[G]` iff all
+  its coefficients come from $`R`.
+* {forward}`TauCeti.IntegralOrder.groupRing_isOrder`: $`R[G]` is an order in $`F[G]` for a finite
+  monoid $`G`.
+* {forward}`TauCeti.IntegralOrder.IsOrder.matrix`: if $`\Lambda` is an order in $`E`, the matrices
+  with entries in $`\Lambda` form an order in {forward_lean}`Matrix n n E`; in particular $`M_n(R)`
+  is an order in $`M_n(F)`.
+* {forward}`TauCeti.IntegralOrder.isOrder_pi_iff`: a product of subalgebras of finitely many
+  algebras $`E_i` is an order in $`\prod_i E_i` exactly when each factor is an order. Not every
+  order of a product is a product of orders
+  ({name (scope := "TauCeti.Algebra.Algebra.Subalgebra.Pi")}`Subalgebra.eq_pi_map_evalAlgHom_iff`
+  says which are).
 
 ## References
 
-* H. Johnston, *Notes on Galois modules*, Definition 3.8 and Examples 3.10.
-* J. Voight, *Quaternion algebras*, Definition 10.2.1 and Lemma 10.3.7; the integrality criterion
+* H. Johnston, _Notes on Galois modules_, Definition 3.8 and Examples 3.10.
+* J. Voight, _Quaternion algebras_, Definition 10.2.1 and Lemma 10.3.7; the integrality criterion
   is proved there for separable algebras with the reduced trace, and here with the regular trace.
 
-`TauCeti.IntegralOrder.toSubmodule_le_span_dualBasis` and the proof of
-`TauCeti.IntegralOrder.isOrder_of_isIntegral` follow Mathlib's
-`IsIntegralClosure.range_le_span_dualBasis` and `IsIntegralClosure.isNoetherian`, which carry out
-the dual-basis bound for the integral closure in a finite separable field extension.
+{forward}`TauCeti.IntegralOrder.toSubmodule_le_span_dualBasis` and the proof of
+{forward}`TauCeti.IntegralOrder.isOrder_of_isIntegral` follow Mathlib's
+{name}`IsIntegralClosure.range_le_span_dualBasis` and {name}`IsIntegralClosure.isNoetherian`, which
+carry out the dual-basis bound for the integral closure in a finite separable field extension.
 -/
 
 public section
@@ -106,14 +123,16 @@ section Basic
 variable {R : Type*} (F : Type*) {E : Type*} [CommRing R] [CommRing F] [Ring E]
   [Algebra F E] [Algebra R E]
 
-/-- An `R`-subalgebra `Λ` of an `F`-algebra `E` is an `R`-order in `E` if it is an `R`-lattice in
-`E`: finitely generated as an `R`-module, with `F`-span all of `E`. -/
+/-- An {lean}`R`-subalgebra {lean}`Λ` of an {lean}`F`-algebra {lean}`E` is an {lean}`R`-order in
+{lean}`E` if it is an {lean}`R`-lattice in {lean}`E`: finitely generated as an {lean}`R`-module,
+with {lean}`F`-span all of {lean}`E`. -/
 def IsOrder (Λ : Subalgebra R E) : Prop :=
   (Subalgebra.toSubmodule Λ).FG ∧ span F (Λ : Set E) = ⊤
 
 variable {F}
 
-/-- An `R`-subalgebra is an order exactly when it is finite over `R` and spans `E` over `F`. -/
+/-- An {lean}`R`-subalgebra is an order exactly when it is finite over {lean}`R` and spans {lean}`E`
+over {lean}`F`. -/
 theorem isOrder_iff {Λ : Subalgebra R E} :
     IsOrder F Λ ↔ Module.Finite R Λ ∧ span F (Λ : Set E) = ⊤ :=
   ⟨fun h => ⟨.of_fg h.1, h.2⟩, fun h => ⟨Module.Finite.iff_fg.1 h.1, h.2⟩⟩
@@ -122,16 +141,16 @@ namespace IsOrder
 
 variable {Λ Γ : Subalgebra R E}
 
-/-- An order is finite as an `R`-module. -/
+/-- An order is finite as an {lean}`R`-module. -/
 theorem finite (h : IsOrder F Λ) : Module.Finite R Λ :=
   (isOrder_iff.1 h).1
 
-/-- An order spans its ambient algebra over `F`. -/
+/-- An order spans its ambient algebra over {lean}`F`. -/
 theorem span_eq_top (h : IsOrder F Λ) : span F (Λ : Set E) = ⊤ :=
   (isOrder_iff.1 h).2
 
-/-- **Elements of orders are integral.** Every element of an `R`-order is integral over `R`, since
-the order is a finitely generated `R`-module. -/
+/-- *Elements of orders are integral.* Every element of an {lean}`R`-order is integral over
+{lean}`R`, since the order is a finitely generated {lean}`R`-module. -/
 theorem isIntegral (h : IsOrder F Λ) {x : E} (hx : x ∈ Λ) : IsIntegral R x :=
   IsIntegral.of_mem_of_fg Λ (Module.Finite.iff_fg.1 h.finite) x hx
 
@@ -143,7 +162,8 @@ theorem of_le (h : IsOrder F Λ) (hle : Λ ≤ Γ) [Module.Finite R Γ] : IsOrde
 
 end IsOrder
 
-/-- **Opposite orders.** `Λᵒᵖ` is an `R`-order in `Eᵐᵒᵖ` exactly when `Λ` is an `R`-order in `E`. -/
+/-- *Opposite orders.* $`\Lambda^{\mathrm{op}}` is an {lean}`R`-order in $`E^{mop}` exactly when
+{lean}`Λ` is an {lean}`R`-order in {lean}`E`. -/
 theorem isOrder_op_iff {Λ : Subalgebra R E} : IsOrder F Λ.op ↔ IsOrder F Λ := by
   have hspan : span F (Λ.op : Set Eᵐᵒᵖ) =
       (span F (Λ : Set E)).map ((MulOpposite.opLinearEquiv F : E ≃ₗ[F] Eᵐᵒᵖ) : E →ₗ[F] Eᵐᵒᵖ) := by
@@ -154,9 +174,10 @@ theorem isOrder_op_iff {Λ : Subalgebra R E} : IsOrder F Λ.op ↔ IsOrder F Λ 
   rw [isOrder_iff, isOrder_iff, hspan, Submodule.map_eq_top_iff,
     Module.Finite.equiv_iff Λ.linearEquivOp]
 
-/-- **Orders are transported by isomorphisms.** For an isomorphism `e : E ≃ₐ[F] E'` of
-`F`-algebras, the image of `Λ` under `e` is an `R`-order in `E'` exactly when `Λ` is an `R`-order
-in `E`. Conjugation by an invertible element of `E` is the main example. -/
+/-- *Orders are transported by isomorphisms.* For an isomorphism {lean}`e : E ≃ₐ[F] E'` of
+{lean}`F`-algebras, the image of {lean}`Λ` under {lean}`e` is an {lean}`R`-order in {lean}`E'`
+exactly when {lean}`Λ` is an {lean}`R`-order in {lean}`E`. Conjugation by an invertible element of
+{lean}`E` is the main example. -/
 theorem isOrder_map_iff [Algebra R F] [IsScalarTower R F E] {E' : Type*} [Ring E'] [Algebra F E']
     [Algebra R E'] [IsScalarTower R F E'] (e : E ≃ₐ[F] E') {Λ : Subalgebra R E} :
     IsOrder F (Λ.map (e.restrictScalars R : E →ₐ[R] E')) ↔ IsOrder F Λ := by
@@ -168,7 +189,7 @@ theorem isOrder_map_iff [Algebra R F] [IsScalarTower R F E] {E' : Type*} [Ring E
       (Λ.equivMapOfInjective (e.restrictScalars R : E →ₐ[R] E') e.injective).toLinearEquiv]
 
 omit [Algebra F E] [Algebra R E] in
-/-- The image of `R` is an `R`-order in `F`. -/
+/-- The image of {lean}`R` is an {lean}`R`-order in {lean}`F`. -/
 theorem isOrder_bot [Algebra R F] : IsOrder F (⊥ : Subalgebra R F) := by
   refine isOrder_iff.2 ⟨inferInstance, eq_top_iff.2 fun x _ => ?_⟩
   simpa using smul_mem (span F ((⊥ : Subalgebra R F) : Set F)) x
@@ -180,7 +201,7 @@ section Commutative
 
 variable {R F E : Type*} [CommRing R] [CommRing F] [CommRing E] [Algebra F E] [Algebra R E]
 
-/-- In a commutative algebra, every `R`-order lies in the integral closure of `R`. -/
+/-- In a commutative algebra, every {lean}`R`-order lies in the integral closure of {lean}`R`. -/
 theorem IsOrder.le_integralClosure {Λ : Subalgebra R E} (h : IsOrder F Λ) :
     Λ ≤ integralClosure R E :=
   fun _ hx => h.isIntegral hx
@@ -192,9 +213,10 @@ section Conductor
 variable {R F E : Type*} [CommRing R] [Field F] [Algebra R F] [IsFractionRing R F] [CommRing E]
   [Algebra F E] [Algebra R E] [IsScalarTower R F E]
 
-/-- **The conductor of an order is nonzero.** Over a domain `R` with fraction field `F`, if the
-integral closure `𝒪_E` of `R` in `E` is a finitely generated `R`-module, then the conductor
-`(Λ : 𝒪_E)` of an `R`-order `Λ` in `E` is nonzero: some nonzero `r ∈ R` satisfies `r 𝒪_E ⊆ Λ`. -/
+/-- *The conductor of an order is nonzero.* Over a domain {lean}`R` with fraction field {lean}`F`,
+if the integral closure $`\mathcal{O}_E` of {lean}`R` in {lean}`E` is a finitely generated
+{lean}`R`-module, then the conductor $`(\Lambda : \mathcal{O}_E)` of an {lean}`R`-order {lean}`Λ` in
+{lean}`E` is nonzero: some nonzero $`r \in R` satisfies $`r \mathcal{O}_E \subseteq \Lambda`. -/
 theorem IsOrder.colon_integralClosure_ne_bot {Λ : Subalgebra R E} (h : IsOrder F Λ)
     [Module.Finite R (integralClosure R E)] :
     (Subalgebra.toSubmodule Λ).colon (integralClosure R E : Set E) ≠ ⊥ := by
@@ -214,13 +236,15 @@ section Lattice
 variable {R F E : Type*} [CommRing R] [Field F] [Ring E]
   [Algebra R F] [IsFractionRing R F] [Algebra F E] [Algebra R E] [IsScalarTower R F E]
 
-/-- Over a fraction field `F` of `R`, being an order is being a full `R`-lattice in `E`. -/
+/-- Over a fraction field {lean}`F` of {lean}`R`, being an order is being a full {lean}`R`-lattice
+in {lean}`E`. -/
 theorem isOrder_iff_isFullLattice {Λ : Subalgebra R E} :
     IsOrder F Λ ↔ (Subalgebra.toSubmodule Λ).IsFullLattice F :=
   ⟨fun h => { toIsLattice := IsLattice.of_fg F h.1, span_eq_top := h.2 },
     fun h => ⟨IsLattice.fg F _, h.span_eq_top⟩⟩
 
-/-- Over a noetherian ring with fraction field `F`, the intersection of two orders is an order. -/
+/-- Over a noetherian ring with fraction field {lean}`F`, the intersection of two orders is an
+order. -/
 theorem IsOrder.inf [IsNoetherianRing R] {Λ Γ : Subalgebra R E} (hΛ : IsOrder F Λ)
     (hΓ : IsOrder F Γ) : IsOrder F (Λ ⊓ Γ) := by
   have := IsDomain.of_faithfulSMul R F
@@ -231,8 +255,9 @@ theorem IsOrder.inf [IsNoetherianRing R] {Λ Γ : Subalgebra R E} (hΛ : IsOrder
 
 end Lattice
 
-/-- The subring `ℚ ⊆ ℚ` spans `ℚ`, but it is not finitely generated over `ℤ`, so it is not an
-order: `1 / 2` would be integral over `ℤ`, hence an integer. -/
+/-- The subring $`\mathbb{Q} \subseteq \mathbb{Q}` spans $`\mathbb{Q}`, but it is not finitely
+generated over $`\mathbb{Z}`, so it is not an order: $`1 / 2` would be integral over $`\mathbb{Z}`,
+hence an integer. -/
 theorem not_isOrder_top_rat : ¬IsOrder ℚ (⊤ : Subalgebra ℤ ℚ) := fun h => by
   obtain ⟨n, hn⟩ :=
     IsIntegrallyClosed.isIntegral_iff.1 (h.isIntegral (x := (1 / 2 : ℚ)) Algebra.mem_top)
@@ -246,9 +271,10 @@ variable {R F E : Type*} [CommRing R] [Field F] [Ring E]
   [Algebra R F] [IsFractionRing R F] [Algebra F E] [Algebra R E] [IsScalarTower R F E]
   [FiniteDimensional F E]
 
-/-- **Integral subalgebras lie in their own trace dual.** If every element of the `R`-subalgebra `Γ`
-is integral over the integrally closed domain `R`, then the regular trace `Tr_F (x * y)` of a
-product of two elements of `Γ` lies in `R`: `Γ` lies in its dual for the regular trace form. -/
+/-- *Integral subalgebras lie in their own trace dual.* If every element of the {lean}`R`-subalgebra
+{lean}`Γ` is integral over the integrally closed domain {lean}`R`, then the regular trace
+$`\operatorname{Tr}_F (x \cdot y)` of a product of two elements of {lean}`Γ` lies in {lean}`R`:
+{lean}`Γ` lies in its dual for the regular trace form. -/
 theorem toSubmodule_le_dualSubmodule_regularTraceForm [IsIntegrallyClosed R] {Γ : Subalgebra R E}
     (hint : ∀ x ∈ Γ, IsIntegral R x) :
     Subalgebra.toSubmodule Γ ≤
@@ -257,10 +283,11 @@ theorem toSubmodule_le_dualSubmodule_regularTraceForm [IsIntegrallyClosed R] {Γ
   exact IsIntegrallyClosed.isIntegral_iff.1 <|
     Algebra.isIntegral_trace_lmul (K := F) (hint _ (Γ.mul_mem hx hy))
 
-/-- **The trace-dual bound.** Let `R` be integrally closed and let `b` be an `F`-basis of `E` lying
-in an `R`-subalgebra `Γ` of integral elements. Then `Γ` lies in the `R`-span of the basis dual to
-`b` for the (nondegenerate) regular trace form. The bound depends only on `b`, so it holds
-simultaneously for every such `Γ` containing `b`. -/
+/-- *The trace-dual bound.* Let {lean}`R` be integrally closed and let {lean}`b` be an
+{lean}`F`-basis of {lean}`E` lying in an {lean}`R`-subalgebra {lean}`Γ` of integral elements. Then
+{lean}`Γ` lies in the {lean}`R`-span of the basis dual to {lean}`b` for the (nondegenerate) regular
+trace form. The bound depends only on {lean}`b`, so it holds simultaneously for every such {lean}`Γ`
+containing {lean}`b`. -/
 theorem toSubmodule_le_span_dualBasis [IsIntegrallyClosed R]
     (hB : (Algebra.regularTraceForm F E).Nondegenerate) {ι : Type*} [Finite ι] [DecidableEq ι]
     (b : Basis ι F E) {Γ : Subalgebra R E} (hb : ∀ i, b i ∈ Γ) (hint : ∀ x ∈ Γ, IsIntegral R x) :
@@ -270,10 +297,11 @@ theorem toSubmodule_le_span_dualBasis [IsIntegrallyClosed R]
   exact (toSubmodule_le_dualSubmodule_regularTraceForm hint).trans <|
     (Algebra.regularTraceForm F E).dualSubmodule_anti (span_le.2 <| Set.range_subset_iff.2 hb)
 
-/-- **Integral spanning subalgebras are orders.** Let `R` be an integrally closed noetherian domain
-with fraction field `F`, and `E` a finite-dimensional `F`-algebra whose regular trace form
-`(x, y) ↦ Tr_F (x * y)` is nondegenerate. An `R`-subalgebra of `E` spanning `E` over `F` and
-consisting of elements integral over `R` is an `R`-order in `E`. -/
+/-- *Integral spanning subalgebras are orders.* Let {lean}`R` be an integrally closed noetherian
+domain with fraction field {lean}`F`, and {lean}`E` a finite-dimensional {lean}`F`-algebra whose
+regular trace form $`(x, y) \mapsto \operatorname{Tr}_F (x \cdot y)` is nondegenerate. An
+{lean}`R`-subalgebra of {lean}`E` spanning {lean}`E` over {lean}`F` and consisting of elements
+integral over {lean}`R` is an {lean}`R`-order in {lean}`E`. -/
 theorem isOrder_of_isIntegral [IsIntegrallyClosed R] [IsNoetherianRing R]
     (hB : (Algebra.regularTraceForm F E).Nondegenerate) {Λ : Subalgebra R E}
     (hint : ∀ x ∈ Λ, IsIntegral R x) (hspan : span F (Λ : Set E) = ⊤) : IsOrder F Λ := by
@@ -290,10 +318,11 @@ section Adjoin
 variable {R F E : Type*} [CommRing R] [Field F] [Ring E]
   [Algebra R F] [Algebra F E] [Algebra R E] [IsScalarTower R F E] [FiniteDimensional F E]
 
-/-- **Orders generated by a monoid with integral pairings.** Let `R` be a noetherian ring, `B` a
-nondegenerate bilinear form on the finite-dimensional `F`-algebra `E`, and `M` a submonoid of `E`
-spanning `E` over `F` such that `B x y ∈ R` for all `x, y ∈ M`. Then the `R`-subalgebra generated
-by `M`, which is the `R`-span of `M`, is an `R`-order in `E`: it lies in its own dual for `B`. -/
+/-- *Orders generated by a monoid with integral pairings.* Let {lean}`R` be a noetherian ring,
+{lean}`B` a nondegenerate bilinear form on the finite-dimensional {lean}`F`-algebra {lean}`E`, and
+{lean}`M` a submonoid of {lean}`E` spanning {lean}`E` over {lean}`F` such that $`B x y \in R` for
+all $`x, y \in M`. Then the {lean}`R`-subalgebra generated by {lean}`M`, which is the {lean}`R`-span
+of {lean}`M`, is an {lean}`R`-order in {lean}`E`: it lies in its own dual for {lean}`B`. -/
 theorem isOrder_adjoin_of_forall_mem_range [IsNoetherianRing R] {B : LinearMap.BilinForm F E}
     (hB : B.Nondegenerate) {M : Submonoid E}
     (hM : ∀ x ∈ M, ∀ y ∈ M, B x y ∈ (algebraMap R F).range)
@@ -308,10 +337,11 @@ theorem isOrder_adjoin_of_forall_mem_range [IsNoetherianRing R] {B : LinearMap.B
   | add y z _ _ hy hz => simpa using add_mem hy hz
   | smul r y _ hy => simpa using smul_mem _ r hy
 
-/-- **Orders generated by a monoid with integral traces.** Let `R` be a noetherian ring and `E` a
-finite-dimensional `F`-algebra with nondegenerate regular trace form. If `M` is a submonoid of `E`
-spanning `E` over `F` whose elements all have regular trace `Tr_F (x)` in `R`, then the
-`R`-subalgebra generated by `M`, its `R`-span, is an `R`-order in `E`. -/
+/-- *Orders generated by a monoid with integral traces.* Let {lean}`R` be a noetherian ring and
+{lean}`E` a finite-dimensional {lean}`F`-algebra with nondegenerate regular trace form. If {lean}`M`
+is a submonoid of {lean}`E` spanning {lean}`E` over {lean}`F` whose elements all have regular trace
+$`\operatorname{Tr}_F (x)` in {lean}`R`, then the {lean}`R`-subalgebra generated by {lean}`M`, its
+{lean}`R`-span, is an {lean}`R`-order in {lean}`E`. -/
 theorem isOrder_adjoin_of_trace_mem_range [IsNoetherianRing R]
     (hB : (Algebra.regularTraceForm F E).Nondegenerate) {M : Submonoid E}
     (htr : ∀ x ∈ M, LinearMap.trace F E (Algebra.lmul F E x) ∈ (algebraMap R F).range)
@@ -327,14 +357,14 @@ open MonoidAlgebra
 
 variable (R F G : Type*) [CommRing R] [CommRing F] [Algebra R F] [Monoid G]
 
-/-- The group ring `R[G]` as an `R`-subalgebra of `F[G]`: the image of the map `R[G] → F[G]`
-applying `algebraMap R F` to every coefficient. -/
+/-- The group ring $`R[G]` as an {lean}`R`-subalgebra of $`F[G]`: the image of the map
+$`R[G] \to F[G]` applying {lean}`algebraMap R F` to every coefficient. -/
 noncomputable def groupRingSubalgebra : Subalgebra R (MonoidAlgebra F G) :=
   (mapAlgHom G (Algebra.ofId R F)).range
 
 variable {R F G}
 
-/-- An element of `F[G]` lies in `R[G]` exactly when all its coefficients come from `R`. -/
+/-- An element of $`F[G]` lies in $`R[G]` exactly when all its coefficients come from {lean}`R`. -/
 @[simp]
 theorem mem_groupRingSubalgebra {x : MonoidAlgebra F G} :
     x ∈ groupRingSubalgebra R F G ↔ ∀ g, x.coeff g ∈ (algebraMap R F).range := by
@@ -346,7 +376,7 @@ theorem mem_groupRingSubalgebra {x : MonoidAlgebra F G} :
     obtain ⟨r, hr⟩ := hx g
     exact ⟨single g r, by simp [hr]⟩
 
-/-- The basis element `g` of `F[G]` lies in `R[G]`. -/
+/-- The basis element {lean}`g` of $`F[G]` lies in $`R[G]`. -/
 theorem single_one_mem_groupRingSubalgebra (g : G) :
     single g (1 : F) ∈ groupRingSubalgebra R F G :=
   mem_groupRingSubalgebra.2 fun h => by
@@ -356,7 +386,7 @@ theorem single_one_mem_groupRingSubalgebra (g : G) :
     exacts [one_mem _, zero_mem _]
 
 variable (R F G) in
-/-- As an `R`-module, `R[G]` is spanned by the basis elements `g` of `F[G]`. -/
+/-- As an {lean}`R`-module, $`R[G]` is spanned by the basis elements $`g` of $`F[G]`. -/
 theorem toSubmodule_groupRingSubalgebra :
     Subalgebra.toSubmodule (groupRingSubalgebra R F G) =
       span R (Set.range fun g : G => single g (1 : F)) := by
@@ -370,8 +400,8 @@ theorem toSubmodule_groupRingSubalgebra :
   exact smul_mem _ r (subset_span ⟨g, rfl⟩)
 
 variable (R F G) in
-/-- **Group rings are orders.** For a finite monoid `G`, the group ring `R[G]` is an `R`-order in
-`F[G]`. -/
+/-- *Group rings are orders.* For a finite monoid {lean}`G`, the group ring $`R[G]` is an
+{lean}`R`-order in $`F[G]`. -/
 theorem groupRing_isOrder [Finite G] : IsOrder F (groupRingSubalgebra R F G) := by
   refine ⟨?_, eq_top_iff.2 ?_⟩
   · rw [toSubmodule_groupRingSubalgebra]
@@ -384,8 +414,8 @@ end GroupRing
 
 section Matrix
 
-/-- The matrices with entries in a subalgebra `S` are the image of the matrices over `S` under
-`S.val.mapMatrix`. -/
+/-- The matrices with entries in a subalgebra {lean}`S` are the image of the matrices over {lean}`S`
+under {name}`AlgHom.mapMatrix` of {lean}`S.val`. -/
 theorem _root_.Subalgebra.toSubmodule_matrix_eq_range_mapMatrix {R A n : Type*} [CommSemiring R]
     [Semiring A] [Algebra R A] [Fintype n] [DecidableEq n] (S : Subalgebra R A) :
     Subalgebra.toSubmodule (S.matrix : Subalgebra R (Matrix n n A)) =
@@ -397,9 +427,9 @@ theorem _root_.Subalgebra.toSubmodule_matrix_eq_range_mapMatrix {R A n : Type*} 
 variable {R F E : Type*} [CommRing R] [CommRing F] [Ring E] [Algebra F E] [Algebra R E]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Matrix orders.** If `Λ` is an `R`-order in `E`, then the matrices with entries in `Λ` form an
-`R`-order in the matrix algebra `Matrix n n E`. For `Λ = R` in `E = F` this is the order `M_n(R)`
-in `M_n(F)`. -/
+/-- *Matrix orders.* If {lean}`Λ` is an {lean}`R`-order in {lean}`E`, then the matrices with entries
+in {lean}`Λ` form an {lean}`R`-order in the matrix algebra {lean}`Matrix n n E`. For $`\Lambda = R`
+in $`E = F` this is the order $`M_n(R)` in $`M_n(F)`. -/
 theorem IsOrder.matrix {Λ : Subalgebra R E} (h : IsOrder F Λ) :
     IsOrder F (Λ.matrix : Subalgebra R (Matrix n n E)) := by
   have := h.finite
@@ -426,8 +456,10 @@ section Pi
 variable {R F ι : Type*} [CommRing R] [CommRing F] [Finite ι] {E : ι → Type*} [∀ i, Ring (E i)]
   [∀ i, Algebra F (E i)] [∀ i, Algebra R (E i)]
 
-/-- **Product orders.** A product `∏ i, Λ i` of subalgebras of finitely many algebras `E i` is an
-`R`-order in `∀ i, E i` exactly when every `Λ i` is an `R`-order in `E i`. -/
+/-- *Product orders.* A product $`\prod_i \Lambda_i` of subalgebras of finitely many algebras $`E_i`
+is an {lean}`R`-order in {lean}`∀ i, E i` exactly when every $`\Lambda i` is an {lean}`R`-order in
+$`E_i`.
+-/
 theorem isOrder_pi_iff {Λ : ∀ i, Subalgebra R (E i)} :
     IsOrder F (Subalgebra.pi Set.univ Λ) ↔ ∀ i, IsOrder F (Λ i) := by
   classical

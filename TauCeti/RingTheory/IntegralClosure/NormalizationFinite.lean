@@ -11,79 +11,90 @@ import Mathlib.RingTheory.FractionalIdeal.Operations
 public import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Endomorphism
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull–Akizuki: an integral closure that is Noetherian without separability
 
-Let `A` be a Noetherian domain of Krull dimension at most one, let `K` be its fraction field and
-let `L` be a domain containing `A` that is a finite-dimensional `K`-vector space, compatibly
-with the action of `A` — for example a finite extension of `K`. This file proves that any
-integral closure of `A` in `L` is a Noetherian ring. No separability over `K` is assumed, and
-the integral closure is *not* claimed to be a finite `A`-module — it need not be.
+Let $`A` be a Noetherian domain of Krull dimension at most one, let $`K` be its fraction field and
+let $`L` be a domain containing $`A` that is a finite-dimensional $`K`-vector space, compatibly
+with the action of $`A` — for example a finite extension of $`K`. This file proves that any
+integral closure of $`A` in $`L` is a Noetherian ring. No separability over $`K` is assumed, and
+the integral closure is _not_ claimed to be a finite $`A`-module — it need not be.
 
-The engine is a length bound. Write `aM` for the image of multiplication by `a` on a module `M`,
-which is `LinearMap.range (LinearMap.lsmul A M a)`. For a finite-dimensional `K`-vector space `V`,
-an arbitrary `A`-submodule `M ≤ V` and a nonzero `a : A`,
+The engine is a length bound. Write $`aM` for the image of multiplication by $`a` on a module $`M`,
+which is {name}`LinearMap.range` of {name}`LinearMap.lsmul` applied to $`A`, $`M` and $`a`. For a
+finite-dimensional $`K`-vector space $`V`, an arbitrary $`A`-submodule $`M \le V` and a nonzero
+$`a : A`,
 
-```text
+```
 length_A (M ⧸ aM) ≤ dim_K V * ord_A a,
 ```
 
-where `ord_A a = length_A (A ⧸ aA)` is Mathlib's `Ring.ord`. The right-hand side is finite because
-the quotient by a nonzero principal ideal of a one-dimensional Noetherian domain has finite length.
-Applied to `M` the integral closure sitting inside `V = L`, this makes `C ⧸ aC` a Noetherian
-`A`-module, which is enough to finitely generate every ideal of `C`.
+where $`\operatorname{ord}_A a = \operatorname{length}_A (A / aA)` is Mathlib's {name}`Ring.ord`.
+The right-hand side is finite because the quotient by a nonzero principal ideal of a one-dimensional
+Noetherian domain has finite length. Applied to $`M` the integral closure sitting inside $`V = L`,
+this makes $`C / aC` a Noetherian $`A`-module, which is enough to finitely generate every ideal of
+$`C`.
 
 ## Main results
 
-* `TauCeti.length_quotient_lsmul_le_finrank_mul_ord`: the Krull–Akizuki length bound displayed
-  above.
-* `TauCeti.isFiniteLength_quotient_lsmul`: the finiteness that bound delivers.
-* `TauCeti.IsIntegralClosure.isNoetherianRing`: **Krull–Akizuki**, for any integral closure `C` of
-  `A` in `L`.
-* `TauCeti.integralClosure.isNoetherianRing`: the same for Mathlib's `integralClosure A L`.
+* {forward}`TauCeti.length_quotient_lsmul_le_finrank_mul_ord`: the Krull–Akizuki length bound
+  displayed above.
+* {forward}`TauCeti.isFiniteLength_quotient_lsmul`: the finiteness that bound delivers.
+* {forward}`TauCeti.IsIntegralClosure.isNoetherianRing`: *Krull–Akizuki*, for any integral closure
+  $`C` of $`A` in $`L`.
+* {forward}`TauCeti.integralClosure.isNoetherianRing`: the same for Mathlib's
+  $`\operatorname{integralClosure}(A, L)`.
 
-The general facts about `Module.length` that the bound rests on — additivity along a filtration,
-the reduction of a length bound to finitely generated submodules — are in
-`TauCeti/RingTheory/Length.lean`, and the rank-one computation `length (I ⧸ aI) = ord_A a` for an
-ideal `I` is in `TauCeti/RingTheory/Length/Endomorphism.lean`.
+The general facts about {name}`Module.length` that the bound rests on — additivity along a
+filtration, the reduction of a length bound to finitely generated submodules — are in
+{module}`TauCeti.RingTheory.Length`, and the rank-one computation
+$`\operatorname{length}(I / aI) = \operatorname{ord}_A a` for an ideal $`I` is in
+{module}`TauCeti.RingTheory.Length.Endomorphism`.
 
 ## Proof outline
 
-The bound is proved by induction on `n ≥ dim_K U` for a `K`-subspace `U` containing `M`, with `M`
-finitely generated (`length_quotient_lsmul_le_mul_ord_of_finrank_le`);
-`TauCeti.length_quotient_lsmul_le_of_forall_fg` then removes the finite generation. The inductive
-step runs on the projection `e = id - φ(·) • x` for a functional `φ` with `φ x = 1`, supplied
-by Mathlib's `Module.Projective.exists_dual_eq_one`; `Module.Dual.ker_id_sub_smulRight` and
-`Module.Dual.finrank_ker_inf_add_one` compute its kernel and the dimension it removes.
-Filtration additivity splits `length (M ⧸ aM)` into the part supported on `N = M ⊓ K ∙ x` and the
-part seen by the projection `e`. The first is bounded by
-`length_quotient_lsmul_le_ord_of_le_span_singleton`, which clears denominators to reach the
-rank-one case `TauCeti.length_quotient_lsmul_ideal_eq_ord`; the second is `length (e M ⧸ a e M)`,
-and `e M` lies one dimension lower.
+The bound is proved by induction on $`n \ge \dim_K U` for a $`K`-subspace $`U` containing $`M`, with
+$`M` finitely generated ({forward}`TauCeti.length_quotient_lsmul_le_mul_ord_of_finrank_le`);
+{name}`TauCeti.length_quotient_lsmul_le_of_forall_fg` then removes the finite generation. The
+inductive step runs on the projection $`e = id - \varphi(\cdot) \cdot x` for a functional $`\varphi`
+with $`\varphi x = 1`, supplied by Mathlib's {name}`Module.Projective.exists_dual_eq_one`;
+{name}`Module.Dual.ker_id_sub_smulRight` and {name}`Module.Dual.finrank_ker_inf_add_one` compute its
+kernel and the dimension it removes. Filtration additivity splits $`\operatorname{length}(M / aM)`
+into the part supported on $`N = M \sqcap K \cdot x` and the part seen by the projection $`e`. The
+first is bounded by {forward}`TauCeti.length_quotient_lsmul_le_ord_of_le_span_singleton`, which
+clears denominators to reach the rank-one case {name}`TauCeti.length_quotient_lsmul_ideal_eq_ord`;
+the second is $`\operatorname{length}(e(M) / a\, e(M))`, and $`e(M)` lies one dimension lower.
 
 ## Design
 
-`Ring.KrullDimLE 1` is used rather than `Ring.DimensionLEOne`. Over a domain
-`Ring.krullDimLE_one_iff_of_noZeroDivisors` converts one into the other, so a caller holding either
-can supply the hypothesis.
+{lean}`Ring.KrullDimLE 1` is used rather than
+{name (scope := "Mathlib.RingTheory.DedekindDomain.Basic")}`Ring.DimensionLEOne`. Over a domain
+{name}`Ring.krullDimLE_one_iff_of_noZeroDivisors` converts one into the other, so a caller holding
+either can supply the hypothesis.
 
-Multiplication by `a` is written as `LinearMap.range (LinearMap.lsmul A M a)` throughout rather
-than as a pointwise scalar action on submodules. That keeps every statement inside the plain
-`Submodule` API, and the compatibility of the two readings is confined to `Length.lean`, where
-`TauCeti.map_lsmul_eq_smul` is the single bridge.
+Multiplication by $`a` is written as {name}`LinearMap.range` of {name}`LinearMap.lsmul` applied to
+$`A`, $`M` and $`a` throughout rather than as a pointwise scalar action on submodules. That keeps
+every statement inside the plain {name}`Submodule` API, and the compatibility of the two readings is
+confined to {module}`TauCeti.RingTheory.Length`, where {name}`TauCeti.map_lsmul_eq_smul` is the
+single bridge.
 
-Krull–Akizuki is stated for an abstract `C` with `[IsIntegralClosure C A L]`, following Mathlib's
-convention for `IsIntegralClosure.isNoetherianRing`, with the `integralClosure A L` form derived
-from it. The abstract form applies to rings known only to be an integral closure, such as a
-`Subring` of a function field, which are not literally Mathlib's `integralClosure` subalgebra.
-The ambient `L` is only asked to be a domain with a `K`-module structure compatible with `A`,
-rather than a field with `[Algebra K L]`, since the length bound sees `L` only as a `K`-vector
+Krull–Akizuki is stated for an abstract $`C` with an instance {name}`IsIntegralClosure` of $`C` over
+$`A` in $`L`, following Mathlib's convention for
+{forward (full := TauCeti.IsIntegralClosure.isNoetherianRing)}`IsIntegralClosure.isNoetherianRing`,
+with the $`\operatorname{integralClosure}(A, L)` form derived from it. The abstract form applies to
+rings known only to be an integral closure, such as a {name}`Subring` of a function field, which are
+not literally Mathlib's {name}`integralClosure` subalgebra. The ambient $`L` is only asked to be a
+domain with a $`K`-module structure compatible with $`A`, rather than a field with an
+{name}`Algebra` structure over $`K` on $`L`, since the length bound sees $`L` only as a $`K`-vector
 space.
 
 ## References
 
-The argument is the classical one: H. Matsumura, *Commutative Ring Theory*, Theorem 11.7.
+The argument is the classical one: H. Matsumura, _Commutative Ring Theory_, Theorem 11.7.
 -/
 
 public section
@@ -99,8 +110,9 @@ section Domain
 variable {A : Type*} [CommRing A] [IsDomain A]
 variable {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
 
-/-- **The rank-one case for a finitely generated `A`-submodule of the fraction field.** For
-`J ≤ K` finitely generated over `A` and `a ≠ 0`, `length (J ⧸ aJ) ≤ ord_A a`. -/
+/-- *The rank-one case for a finitely generated {lean}`A`-submodule of the fraction field.* For
+$`J \le K` finitely generated over {lean}`A` and $`a \ne 0`,
+$`\operatorname{length}(J / aJ) \le \operatorname{ord}_A a`. -/
 private theorem length_quotient_lsmul_fractionRing_le_ord [IsNoetherianRing A]
     [Ring.KrullDimLE 1 A] (J : Submodule A K) (hJ : J.FG) (a : A) (ha : a ≠ 0) :
     Module.length A (↥J ⧸ LinearMap.range (LinearMap.lsmul A ↥J a)) ≤ Ring.ord A a := by
@@ -126,8 +138,8 @@ private theorem length_quotient_lsmul_fractionRing_le_ord [IsNoetherianRing A]
 
 variable {V : Type*} [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower A K V]
 
-/-- A finitely generated `A`-submodule `N` of a `K`-line satisfies the rank-one bound
-`length (N ⧸ aN) ≤ ord_A a`. -/
+/-- A finitely generated {lean}`A`-submodule {lean}`N` of a {lean}`K`-line satisfies the rank-one
+bound $`\operatorname{length}(N / aN) \le \operatorname{ord}_A a`. -/
 private theorem length_quotient_lsmul_le_ord_of_le_span_singleton [IsNoetherianRing A]
     [Ring.KrullDimLE 1 A] (a : A) (ha : a ≠ 0) {x : V} (N : Submodule A V)
     (hN : N ≤ (K ∙ x).restrictScalars A) (hfg : N.FG) :
@@ -157,7 +169,8 @@ private theorem length_quotient_lsmul_le_ord_of_le_span_singleton [IsNoetherianR
   rw [length_quotient_lsmul_congr (LinearEquiv.ofInjective ι hιinj) a]
   exact length_quotient_lsmul_fractionRing_le_ord _ hJfg a ha
 
-/-- The part of `M ⧸ aM` lying over the `K`-line through `x` has length at most `ord_A a`. -/
+/-- The part of $`M / aM` lying over the {lean}`K`-line through {lean}`x` has length at most
+$`\operatorname{ord}_A a`. -/
 private theorem length_map_mkQ_comap_le_ord [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     (a : A) (ha : a ≠ 0) (x : V) (M : Submodule A V) (hfg : M.FG) :
     Module.length A ((Submodule.comap M.subtype ((K ∙ x).restrictScalars A)).map
@@ -179,8 +192,8 @@ private theorem length_map_mkQ_comap_le_ord [IsNoetherianRing A] [Ring.KrullDimL
         length_quotient_lsmul_le_ord_of_le_span_singleton a ha _
           (by rw [hNdef]; exact Submodule.map_comap_le _ _) (hNfg.map _)
 
-/-- **The Krull–Akizuki length bound for a finitely generated submodule**, relative to any bound
-`n` on the dimension of a `K`-subspace containing it. -/
+/-- *The Krull–Akizuki length bound for a finitely generated submodule*, relative to any bound
+{lean}`n` on the dimension of a {lean}`K`-subspace containing it. -/
 private theorem length_quotient_lsmul_le_mul_ord_of_finrank_le [IsNoetherianRing A]
     [Ring.KrullDimLE 1 A] [Module.Finite K V] (a : A) (ha : a ≠ 0) (n : ℕ) (U : Submodule K V)
     (hU : Module.finrank K U ≤ n) (M : Submodule A V) (hM : M ≤ U.restrictScalars A) (hfg : M.FG) :
@@ -224,9 +237,9 @@ private theorem length_quotient_lsmul_le_mul_ord_of_finrank_le [IsNoetherianRing
           ≤ Ring.ord A a + n * Ring.ord A a := add_le_add hterm1 hterm2
         _ = (n + 1 : ℕ) * Ring.ord A a := by push_cast; ring
 
-/-- **Krull–Akizuki's length bound.** For any `A`-submodule `M` of a finite-dimensional
-`K`-vector space `V` — finitely generated or not — and any nonzero `a : A`,
-`length (M ⧸ aM) ≤ dim_K V * ord_A a`. -/
+/-- *Krull–Akizuki's length bound.* For any {lean}`A`-submodule {lean}`M` of a finite-dimensional
+{lean}`K`-vector space {lean}`V` — finitely generated or not — and any nonzero $`a : A`,
+$`\operatorname{length}(M / aM) \le \dim_K V \cdot \operatorname{ord}_A a`. -/
 theorem length_quotient_lsmul_le_finrank_mul_ord [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Module.Finite K V] (M : Submodule A V) (a : A) (ha : a ≠ 0) :
     Module.length A (↥M ⧸ LinearMap.range (LinearMap.lsmul A ↥M a))
@@ -238,8 +251,8 @@ theorem length_quotient_lsmul_le_finrank_mul_ord [IsNoetherianRing A] [Ring.Krul
     (⊤ : Submodule K V) (le_of_eq (finrank_top K V)) (N.map M.subtype)
     (fun _ _ => Submodule.mem_top) (hN.map _)
 
-/-- **Krull–Akizuki's finiteness.** Under the hypotheses of the length bound, `M ⧸ aM` has finite
-length; equivalently it is both Noetherian and Artinian over `A`. -/
+/-- *Krull–Akizuki's finiteness.* Under the hypotheses of the length bound, $`M / aM` has finite
+length; equivalently it is both Noetherian and Artinian over {lean}`A`. -/
 theorem isFiniteLength_quotient_lsmul [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Module.Finite K V] (M : Submodule A V) (a : A) (ha : a ≠ 0) :
     IsFiniteLength A (↥M ⧸ LinearMap.range (LinearMap.lsmul A ↥M a)) :=
@@ -256,8 +269,9 @@ section Lifting
 
 variable {A : Type*} [CommRing A]
 
-/-- If the image of `a` lies in the ideal `𝔟` of an `A`-algebra `B` and `B ⧸ aB` is Noetherian as
-an `A`-module, then `𝔟` is finitely generated as a `B`-ideal. -/
+/-- If the image of {lean}`a` lies in the ideal {lean}`𝔟` of an {lean}`A`-algebra {lean}`B` and
+$`B / aB` is Noetherian as an {lean}`A`-module, then {lean}`𝔟` is finitely generated as a
+{lean}`B`-ideal. -/
 private theorem fg_of_isNoetherian_quotient_lsmul {B : Type*} [CommRing B] [Algebra A B] (a : A)
     (𝔟 : Ideal B) (ha : algebraMap A B a ∈ 𝔟)
     (h : IsNoetherian A (B ⧸ LinearMap.range (LinearMap.lsmul A B a))) : 𝔟.FG := by
@@ -280,11 +294,11 @@ section IntegralClosure
 variable {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
 variable {L : Type*} [CommRing L] [IsDomain L] [Algebra A L]
 
-/-- **Krull–Akizuki.** Let `A` be a Noetherian domain of Krull dimension at most one with fraction
-field `K`, and let `L` be a domain containing `A` that is a finite-dimensional `K`-vector space
-compatibly with `A`, such as a finite extension of `K`. Then an integral closure `C` of `A` in `L`
-is a Noetherian ring. No separability over `K` is assumed, and `C` need not be a finite
-`A`-module. -/
+/-- *Krull–Akizuki.* Let {lean}`A` be a Noetherian domain of Krull dimension at most one with
+fraction field {lean}`K`, and let {lean}`L` be a domain containing {lean}`A` that is a
+finite-dimensional {lean}`K`-vector space compatibly with {lean}`A`, such as a finite extension of
+{lean}`K`. Then an integral closure {lean}`C` of {lean}`A` in {lean}`L` is a Noetherian ring. No
+separability over {lean}`K` is assumed, and {lean}`C` need not be a finite {lean}`A`-module. -/
 theorem IsIntegralClosure.isNoetherianRing (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     [Module K L] [IsScalarTower A K L] [Module.Finite K L] (C : Type*) [CommRing C] [Algebra A C]
     [Algebra C L] [IsScalarTower A C L] [IsIntegralClosure C A L] :
@@ -308,9 +322,9 @@ theorem IsIntegralClosure.isNoetherianRing (K : Type*) [Field K] [Algebra A K] [
   exact fg_of_isNoetherian_quotient_lsmul a 𝔟 ha𝔟
     (isFiniteLength_iff_isNoetherian_isArtinian.mp (Module.length_ne_top_iff.mp hlen)).1
 
-/-- **Krull–Akizuki for Mathlib's `integralClosure`.** The specialisation of
-`TauCeti.IsIntegralClosure.isNoetherianRing` to the integral closure of `A` in `L` as a
-subalgebra. -/
+/-- *Krull–Akizuki for Mathlib's {name}`integralClosure`.* The specialisation of
+{name}`TauCeti.IsIntegralClosure.isNoetherianRing` to the integral closure of {lean}`A` in {lean}`L`
+as a subalgebra. -/
 theorem integralClosure.isNoetherianRing (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     [Module K L] [IsScalarTower A K L] [Module.Finite K L] :
     IsNoetherianRing (integralClosure A L) :=

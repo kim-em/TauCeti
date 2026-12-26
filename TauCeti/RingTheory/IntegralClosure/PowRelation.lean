@@ -7,28 +7,30 @@ module
 
 public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality as an explicit monic relation of positive degree
 
-`IsIntegral S x` says a monic polynomial over `S` kills `x`. For arguments that adjust the
-coefficients one at a time it is more convenient to have the relation written out, and written
-so that its degree is visibly positive:
+{name}`IsIntegral` applied to $`S` and $`x` says a monic polynomial over $`S` kills $`x`. For
+arguments that adjust the coefficients one at a time it is more convenient to have the relation
+written out, and written so that its degree is visibly positive:
 
-```text
-x ^ (n + 1) + ∑ i ∈ Finset.range (n + 1), c i • x ^ i = 0.
-```
+$$`x^{n+1} + \sum_{i=0}^{n} c_i \cdot x^i = 0.`
 
-Writing the degree as `n + 1` rather than carrying a separate `0 < p.natDegree` hypothesis is
-what lets a caller perturb the constant coefficient without disturbing the leading one, which is
-the shape Huber's approximation arguments need.
+Writing the degree as $`n + 1` rather than carrying a separate $`0 < \operatorname{natDegree}(p)`
+hypothesis is what lets a caller perturb the constant coefficient without disturbing the leading
+one, which is the shape Huber's approximation arguments need.
 
 ## Main results
 
-* `TauCeti.isIntegral_iff_exists_pow_add_sum_smul_eq_zero`: over any commutative ring `S`, an
-  element of an `S`-algebra is integral iff it satisfies such a relation with coefficients in `S`.
-* `TauCeti.isIntegral_iff_exists_pow_add_sum_mul_eq_zero`: the same for a subring `S` of a
-  commutative ring, with the coefficients taken in the ambient ring and asserted to lie in `S`
+* {forward}`TauCeti.isIntegral_iff_exists_pow_add_sum_smul_eq_zero`: over any commutative ring $`S`,
+  an element of an $`S`-algebra is integral iff it satisfies such a relation with coefficients in
+  $`S`.
+* {forward}`TauCeti.isIntegral_iff_exists_pow_add_sum_mul_eq_zero`: the same for a subring $`S` of a
+  commutative ring, with the coefficients taken in the ambient ring and asserted to lie in $`S`
   only where the relation uses them.
 -/
 
@@ -38,9 +40,9 @@ namespace TauCeti
 
 open Polynomial
 
-/-- An element `x` of an `S`-algebra is integral over `S` iff it satisfies a monic relation
-`x ^ (n + 1) + ∑ i ∈ Finset.range (n + 1), c i • x ^ i = 0` of positive degree `n + 1` with
-coefficients `c i` in `S`. -/
+/-- An element {lean}`x` of an {lean}`S`-algebra is integral over {lean}`S` iff it satisfies a monic
+relation $`x^{n + 1} + \sum_{i \in \operatorname{range}(n + 1)} c(i) \cdot x^i = 0` of positive
+degree $`n + 1` with coefficients $`c(i)` in {lean}`S`. -/
 theorem isIntegral_iff_exists_pow_add_sum_smul_eq_zero {S A : Type*} [CommRing S] [Ring A]
     [Algebra S A] {x : A} :
     IsIntegral S x ↔
@@ -60,10 +62,11 @@ theorem isIntegral_iff_exists_pow_add_sum_smul_eq_zero {S A : Type*} [CommRing S
         simpa [eval₂_finsetSum, C_mul_X_pow_eq_monomial, Finset.sum_range, Algebra.smul_def]
           using h⟩
 
-/-- An element `x` of a commutative ring is integral over a subring `S` iff it satisfies a monic
-relation `x ^ (n + 1) + ∑ i ∈ Finset.range (n + 1), c i * x ^ i = 0` of positive degree `n + 1`
-whose coefficients `c i` lie in `S` for `i < n + 1`. Membership is asserted only on the range
-the relation sums over, so neither direction makes or needs a promise about the tail. -/
+/-- An element {lean}`x` of a commutative ring is integral over a subring {lean}`S` iff it satisfies
+a monic relation $`x^{n + 1} + \sum_{i \in \operatorname{range}(n + 1)} c(i) x^i = 0` of positive
+degree $`n + 1` whose coefficients $`c(i)` lie in {lean}`S` for $`i < n + 1`. Membership is asserted
+only on the range the relation sums over, so neither direction makes or needs a promise about the
+tail. -/
 theorem isIntegral_iff_exists_pow_add_sum_mul_eq_zero {R : Type*} [CommRing R] {S : Subring R}
     {x : R} :
     IsIntegral S x ↔ ∃ (n : ℕ) (c : ℕ → R), (∀ i < n + 1, c i ∈ S) ∧

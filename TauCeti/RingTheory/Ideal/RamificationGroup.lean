@@ -9,41 +9,50 @@ public import Mathlib.RingTheory.Filtration
 public import Mathlib.RingTheory.Ideal.Pointwise
 public import TauCeti.Algebra.Group.Subgroup.FiniteFiltration
 public import TauCeti.Algebra.Ring.Action.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification groups of an ideal
 
-Let a group `G` act by ring automorphisms on a commutative ring `B`, and let `Q` be an ideal of
-`B`. The **ramification groups** of `Q` are the inertia subgroups of the powers of `Q`:
+Let a group $`G` act by ring automorphisms on a commutative ring $`B`, and let $`Q` be an ideal of
+$`B`. The *ramification groups* of $`Q` are the inertia subgroups of the powers of $`Q`:
 
-`Q.ramificationGroup G i = {σ | ∀ x : B, σ • x - x ∈ Q ^ (i + 1)}`, for `i : ℕ`.
+$`\operatorname{ramificationGroup}(G, Q, i) = \{\sigma \mid \forall x \in B,\ \sigma \cdot x - x \in Q^{i+1}\}`,
+for $`i : \mathbb{N}`.
 
-For a Galois extension of number fields `L/K`, with `G = Gal(L/K)` acting on `𝓞 L` and `Q` a
-nonzero prime of `𝓞 L`, these are Hilbert's ramification groups `G_i` of `Q`, the global form of
-the lower-numbering filtration of Serre's *Corps Locaux*. They are indexed by `ℕ`, so that `G_0`
-is the inertia group of `Q`; the decomposition group, the stabilizer of `Q`, contains every `G_i`
-but is not itself a member of the family.
+For a Galois extension of number fields $`L/K`, with $`G = \operatorname{Gal}(L/K)` acting on
+$`\mathcal{O} L` and $`Q` a nonzero prime of $`\mathcal{O} L`, these are Hilbert's ramification
+groups $`G_i` of $`Q`, the global form of the lower-numbering filtration of Serre's _Corps Locaux_.
+They are indexed by $`\mathbb{N}`, so that $`G_0` is the inertia group of $`Q`; the decomposition
+group, the stabilizer of $`Q`, contains every $`G_i` but is not itself a member of the family.
 
 ## Main definitions
 
-* `Ideal.ramificationGroup G Q i`: the `i`-th ramification group of `Q`.
+* {forward}`Ideal.ramificationGroup` applied to $`G`, $`Q` and $`i`: the $`i`-th ramification group
+  of $`Q`.
 
 ## Main results
 
-* `Ideal.mem_ramificationGroup_iff`: the defining congruence `σ • x ≡ x mod Q ^ (i + 1)`.
-* `Ideal.ramificationGroup_zero`: `G_0` is the inertia group `Q.inertia G`.
-* `Ideal.ramificationGroup_antitone` and `Ideal.ramificationGroup_le_stabilizer`: the groups
-  decrease and lie in the decomposition group.
-* `Ideal.ramificationGroup_smul`: moving `Q` by `g` conjugates its ramification groups by `g`, and
-  `Ideal.instNormalRamificationGroupStabilizer` makes each `G_i` normal in the decomposition group.
-* `Ideal.iInf_ramificationGroup_eq_ker` and `Ideal.exists_forall_ramificationGroup_eq_bot`: for a
-  proper ideal `Q` of a Noetherian domain the filtration cuts out the kernel of the action, and a
-  faithful action with finite inertia group has `G_i = 1` for all large `i`.
+* {forward}`Ideal.mem_ramificationGroup_iff`: the defining congruence
+  $`\sigma \cdot x \equiv x \bmod Q^{i+1}`.
+* {forward}`Ideal.ramificationGroup_zero`: $`G_0` is the inertia group {name}`Ideal.inertia` of $`Q`
+  with respect to $`G`.
+* {forward}`Ideal.ramificationGroup_antitone` and {forward}`Ideal.ramificationGroup_le_stabilizer`:
+  the groups decrease and lie in the decomposition group.
+* {forward}`Ideal.ramificationGroup_smul`: moving $`Q` by $`g` conjugates its ramification groups by
+  $`g`, and {forward}`Ideal.instNormalRamificationGroupStabilizer` makes each $`G_i` normal in the
+  decomposition group.
+* {forward}`Ideal.iInf_ramificationGroup_eq_ker` and
+  {forward}`Ideal.exists_forall_ramificationGroup_eq_bot`: for a proper ideal $`Q` of a Noetherian
+  domain the filtration cuts out the kernel of the action, and a faithful action with finite inertia
+  group has $`G_i = 1` for all large $`i`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1.
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9.
 -/
 
 public section
@@ -54,15 +63,15 @@ namespace Ideal
 
 variable (G : Type*) [Group G] {B : Type*} [CommRing B] [MulSemiringAction G B]
 
-/-- The `i`-th **ramification group** of an ideal `Q` for a group `G` acting on the ring: the
-elements of `G` acting trivially on `B ⧸ Q ^ (i + 1)`, that is, the inertia subgroup of
-`Q ^ (i + 1)`. -/
+/-- The {lean}`i`-th *ramification group* of an ideal {lean}`Q` for a group {lean}`G` acting on the
+ring: the elements of {lean}`G` acting trivially on $`B / Q^{i + 1}`, that is, the inertia subgroup
+of $`Q^{i + 1}`. -/
 def ramificationGroup (Q : Ideal B) (i : ℕ) : Subgroup G :=
   (Q ^ (i + 1)).inertia G
 
 variable {G}
 
-/-- The ramification groups are the inertia subgroups of the powers of `Q`. -/
+/-- The ramification groups are the inertia subgroups of the powers of {lean}`Q`. -/
 theorem ramificationGroup_def (Q : Ideal B) (i : ℕ) :
     Q.ramificationGroup G i = (Q ^ (i + 1)).inertia G :=
   -- `(rfl)`, not `rfl`: the body of `ramificationGroup` is not exposed.
@@ -74,8 +83,8 @@ theorem mem_ramificationGroup_iff {Q : Ideal B} {i : ℕ} {σ : G} :
     σ ∈ Q.ramificationGroup G i ↔ ∀ x : B, σ • x - x ∈ Q ^ (i + 1) := by
   rw [ramificationGroup_def, mem_inertia]
 
-/-- Restricting a ramification group to a subgroup `H` gives the ramification group for the action
-of `H`. -/
+/-- Restricting a ramification group to a subgroup {lean}`H` gives the ramification group for the
+action of {lean}`H`. -/
 @[simp]
 theorem ramificationGroup_subgroupOf (Q : Ideal B) (i : ℕ) (H : Subgroup G) :
     (Q.ramificationGroup G i).subgroupOf H = Q.ramificationGroup H i := by
@@ -98,12 +107,12 @@ theorem ramificationGroup_le_inertia (Q : Ideal B) (i : ℕ) :
     Q.ramificationGroup G i ≤ Q.inertia G :=
   ramificationGroup_zero (G := G) Q ▸ ramificationGroup_antitone G Q (Nat.zero_le i)
 
-/-- Every ramification group lies in the decomposition group, the stabilizer of `Q`. -/
+/-- Every ramification group lies in the decomposition group, the stabilizer of {lean}`Q`. -/
 theorem ramificationGroup_le_stabilizer (Q : Ideal B) (i : ℕ) :
     Q.ramificationGroup G i ≤ MulAction.stabilizer G Q :=
   (ramificationGroup_le_inertia Q i).trans (inertia_le_stabilizer Q)
 
-/-- Moving the ideal by `g` conjugates its ramification groups by `g`. -/
+/-- Moving the ideal by {lean}`g` conjugates its ramification groups by {lean}`g`. -/
 theorem ramificationGroup_smul (g : G) (Q : Ideal B) (i : ℕ) :
     (g • Q).ramificationGroup G i = (Q.ramificationGroup G i).map (MulAut.conj g) := by
   rw [ramificationGroup_def, ramificationGroup_def, ← smul_pow', inertia_smul]
@@ -118,8 +127,8 @@ section Noetherian
 
 variable [IsNoetherianRing B] [IsDomain B]
 
-/-- Over a Noetherian domain, the ramification groups of a proper ideal intersect in the kernel
-of the action: an element acting trivially modulo every power of `Q` acts trivially, by the Krull
+/-- Over a Noetherian domain, the ramification groups of a proper ideal intersect in the kernel of
+the action: an element acting trivially modulo every power of {lean}`Q` acts trivially, by the Krull
 intersection theorem. -/
 theorem iInf_ramificationGroup_eq_ker {Q : Ideal B} (hQ : Q ≠ ⊤) :
     ⨅ i : ℕ, Q.ramificationGroup G i = MonoidHom.ker (MulSemiringAction.toRingAut G B) := by

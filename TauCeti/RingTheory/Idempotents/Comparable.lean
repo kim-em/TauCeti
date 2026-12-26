@@ -7,20 +7,27 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Ideal.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent divisibility-comparability in commutative rings
 
-In a commutative ring `O` where any two elements `a, b` become comparable for divisibility after
-partitioning by an idempotent (`∃ e, IsIdempotentElem e ∧ a ∣ e * b ∧ b ∣ (1 - e) * a`), every
-element outside a maximal ideal `m` divides an idempotent outside `m`
-(`TauCeti.exists_dvd_idempotent_of_notMem`).
+In a commutative ring $`O` where any two elements $`a, b` become comparable for divisibility after
+partitioning by an idempotent
+({forward_lean}`∃ e, IsIdempotentElem e ∧ a ∣ e * b ∧ b ∣ (1 - e) * a`), every element outside a
+maximal ideal $`m` divides an idempotent outside $`m`
+({forward}`TauCeti.exists_dvd_idempotent_of_notMem`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Geometry/PointsOfProperSchemes.lean`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/General/Geometry/PointsOfProperSchemes.lean][PointsOfProperSchemes].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PointsOfProperSchemes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/PointsOfProperSchemes.lean
 -/
 
 public section
@@ -29,9 +36,9 @@ open Ideal
 
 namespace TauCeti
 
-/-- In a commutative ring `O` where any two elements `a, b` admit an idempotent `e` with
-`a ∣ e * b` and `b ∣ (1 - e) * a`, every element `g` outside a maximal ideal `m` divides an
-idempotent `e ∉ m`. -/
+/-- In a commutative ring {lean}`O` where any two elements $`a, b` admit an idempotent $`e` with
+$`a \mid e \cdot b` and $`b \mid (1 - e) \cdot a`, every element {lean}`g` outside a maximal ideal
+{lean}`m` divides an idempotent $`e \notin m`. -/
 theorem exists_dvd_idempotent_of_notMem {O : Type*} [CommRing O]
     (hcomp : ∀ a b : O, ∃ e : O, IsIdempotentElem e ∧ a ∣ e * b ∧ b ∣ (1 - e) * a)
     {m : Ideal O} (hm : m.IsMaximal) {g : O} (hg : g ∉ m) :

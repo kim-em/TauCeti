@@ -14,6 +14,9 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.KrullDimension.Zero
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting units and coprime pairs between ideal quotients of a Dedekind domain
@@ -22,25 +25,28 @@ Reduction between quotients by nonzero ideals is surjective on units. This is st
 surjectivity on ring elements: a representative must also avoid the extra prime divisors of the
 larger modulus.
 
-`Ideal.krullDimLE_zero_quotient_of_ne_bot` shows that if every nonzero prime of `R` is maximal,
-then `R ⧸ J` is zero-dimensional for every nonzero ideal `J`. For a Dedekind domain this
-makes `R ⧸ J` Artinian and in particular semilocal. The statement is then the special case of
-`RingHom.surjective_units_map_of_surjective`, which lifts units along any surjective map out of
-a semilocal ring. This lifting statement supplies the residue-unit transition maps for ray class
+{forward}`Ideal.krullDimLE_zero_quotient_of_ne_bot` shows that if every nonzero prime of $`R` is
+maximal, then $`R / J` is zero-dimensional for every nonzero ideal $`J`. For a Dedekind domain this
+makes $`R / J` Artinian and in particular semilocal. The statement is then the special case of
+{name}`RingHom.surjective_units_map_of_surjective`, which lifts units along any surjective map out
+of a semilocal ring. This lifting statement supplies the residue-unit transition maps for ray class
 groups.
 
-It also lifts coprime pairs: if `a` and `c` are coprime in `R ⧸ I`, they are the residues of
-coprime elements of `R` (`IsCoprime.exists_quotientMk_lifts`). Lift `c` to a nonzero `y`; then a
-lift of `a` is a unit modulo `(y) + I`, and lifting that unit to `R ⧸ (y)` changes it only by an
-element of `I`. So every unimodular row of `(R ⧸ I)²` is the bottom row of a matrix of `SL₂(R)`.
+It also lifts coprime pairs: if $`a` and $`c` are coprime in $`R / I`, they are the residues of
+coprime elements of $`R` ({forward}`IsCoprime.exists_quotientMk_lifts`). Lift $`c` to a nonzero
+$`y`; then a lift of $`a` is a unit modulo $`(y) + I`, and lifting that unit to $`R / (y)` changes
+it only by an element of $`I`. So every unimodular row of $`(R / I)^2` is the bottom row of a matrix
+of $`\operatorname{SL}_2(R)`.
 
 ## Main results
 
-* `TauCeti.units_map_quotient_factor_surjective`: reduction `R ⧸ J → R ⧸ I` is surjective on units
-  for `J ≤ I` and `J ≠ ⊥`.
-* `TauCeti.exists_units_map_quotient_factor_eq`: the Chinese remainder theorem for units, lifting
-  a family of units modulo pairwise coprime ideals `I i ⊇ J` to one unit modulo `J`.
-* `IsCoprime.exists_quotientMk_lifts`: coprime residues modulo any ideal lift to coprime elements.
+* {forward}`TauCeti.units_map_quotient_factor_surjective`: reduction $`R / J \to R / I` is
+  surjective on units for $`J \le I` and $`J \ne \bot`.
+* {forward}`TauCeti.exists_units_map_quotient_factor_eq`: the Chinese remainder theorem for units,
+  lifting a family of units modulo pairwise coprime ideals $`I i \supseteq J` to one unit modulo
+  $`J`.
+* {forward}`IsCoprime.exists_quotientMk_lifts`: coprime residues modulo any ideal lift to coprime
+  elements.
 -/
 
 public section
@@ -67,9 +73,9 @@ theorem units_map_quotient_factor_surjective {I J : Ideal R} (h : J ≤ I) (hJ :
   have : IsArtinianRing (R ⧸ J) := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   exact (factor h).surjective_units_map_of_surjective (factor_surjective h)
 
-/-- **The Chinese remainder theorem for units**: if a nonzero ideal `J` of a Dedekind domain is
-contained in each of the pairwise coprime ideals `I i`, then every family of units modulo the
-`I i` is the reduction of a single unit modulo `J`. -/
+/-- *The Chinese remainder theorem for units*: if a nonzero ideal {lean}`J` of a Dedekind domain is
+contained in each of the pairwise coprime ideals $`I_i`, then every family of units modulo the
+$`I_i` is the reduction of a single unit modulo {lean}`J`. -/
 theorem exists_units_map_quotient_factor_eq {ι : Type*} [Finite ι] {I : ι → Ideal R}
     {J : Ideal R} (hI : Pairwise fun i j ↦ IsCoprime (I i) (I j)) (h : ∀ i, J ≤ I i) (hJ : J ≠ ⊥)
     (u : ∀ i, (R ⧸ I i)ˣ) :
@@ -87,9 +93,10 @@ theorem exists_units_map_quotient_factor_eq {ι : Type*} [Finite ι] {I : ι →
   refine ⟨v, fun i ↦ Units.ext ?_⟩
   simpa [f] using congrFun (congrArg Units.val hv) i
 
-/-- **Coprime pairs lift along reduction modulo an ideal of a Dedekind domain**: if `a` and `c`
-are coprime in `R ⧸ I`, they are the residues of coprime elements of `R`. Over `ℤ` this is the
-classical fact that a primitive vector modulo `N` lifts to a primitive vector of `ℤ²`. -/
+/-- *Coprime pairs lift along reduction modulo an ideal of a Dedekind domain*: if {lean}`a` and
+{lean}`c` are coprime in $`R / I`, they are the residues of coprime elements of {lean}`R`. Over
+$`\mathbb{Z}` this is the classical fact that a primitive vector modulo $`N` lifts to a primitive
+vector of $`\mathbb{Z}^2`. -/
 theorem _root_.IsCoprime.exists_quotientMk_lifts {I : Ideal R} {a c : R ⧸ I}
     (hac : IsCoprime a c) :
     ∃ x y : R, mk I x = a ∧ mk I y = c ∧ IsCoprime x y := by

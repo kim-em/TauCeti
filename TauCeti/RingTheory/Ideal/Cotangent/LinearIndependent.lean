@@ -8,29 +8,35 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence in the conormal module
 
-For an ideal `I` of a commutative ring `R`, elements `x₁, …, xₙ ∈ I` have linearly independent
-images in the conormal module `I/I²` over `R/I` exactly when a relation `∑ rᵢ xᵢ ∈ I²` forces
-every coefficient `rᵢ` into `I`. In a free `R`-module `F` the same elements then detect `I² F`
-coordinatewise: `∑ xᵢ fᵢ ∈ I² F` forces every `fᵢ ∈ I F`.
+For an ideal $`I` of a commutative ring $`R`, elements $`x_1, \ldots, x_n \in I` have linearly
+independent images in the conormal module $`I/I^2` over $`R/I` exactly when a relation
+$`\sum_i r_i x_i \in I^2` forces every coefficient $`r_i` into $`I`. In a free $`R`-module $`F` the
+same elements then detect $`I^2 F` coordinatewise: $`\sum_i x_i f_i \in I^2 F` forces every
+$`f_i \in I F`.
 
-For the maximal ideal `𝔪` of a local ring, such `xᵢ` are lifts of linearly independent vectors of
-the cotangent space `𝔪/𝔪²`, for instance part of a minimal system of generators of `𝔪`. This is
-the form in which minimal generators enter the comparison between a Koszul complex and a minimal
-free resolution of the residue field (Stacks, Lemma 10.110.3).
+For the maximal ideal $`\mathfrak{m}` of a local ring, such $`x_i` are lifts of linearly independent
+vectors of the cotangent space $`\mathfrak{m}/\mathfrak{m}^2`, for instance part of a minimal system
+of generators of $`\mathfrak{m}`. This is the form in which minimal generators enter the comparison
+between a Koszul complex and a minimal free resolution of the residue field (Stacks, Lemma
+10.110.3).
 
 ## Main results
 
-* `Ideal.linearIndependent_toCotangent_iff`: linear independence in `I/I²` in terms of
-  relations modulo `I²`.
-* `Ideal.linearIndependent_toCotangent_quotient_span_singleton`: if `x₀, …, x_d` are linearly
-  independent in `I/I²`, then the images of `x₁, …, x_d` in `R/(x₀)` are linearly independent in
-  the conormal module of the image of `I`.
-* `Ideal.mem_smul_top_of_sum_smul_mem_sq_smul_top`: in a free module, `∑ xᵢ fᵢ ∈ I² F` forces
-  `fᵢ ∈ I F` when the `xᵢ` are linearly independent in `I/I²`.
+* {forward}`Ideal.linearIndependent_toCotangent_iff`: linear independence in $`I/I^2` in terms of
+  relations modulo $`I^2`.
+* {forward}`Ideal.linearIndependent_toCotangent_quotient_span_singleton`: if $`x_0, \ldots, x_d` are
+  linearly independent in $`I/I^2`, then the images of $`x_1, \ldots, x_d` in $`R/(x_0)` are
+  linearly independent in the conormal module of the image of $`I`.
+* {forward}`Ideal.mem_smul_top_of_sum_smul_mem_sq_smul_top`: in a free module,
+  $`\sum_i x_i f_i \in I^2 F` forces $`f_i \in I F` when the $`x_i` are linearly independent in
+  $`I/I^2`.
 
 ## References
 
@@ -43,8 +49,8 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] (I : Ideal R) {ι : Type*} [Fintype ι]
 
-/-- Elements `xᵢ ∈ I` have linearly independent images in `I/I²` over `R/I` exactly when
-`∑ rᵢ xᵢ ∈ I²` forces every coefficient `rᵢ` into `I`. -/
+/-- Elements $`x_i \in I` have linearly independent images in $`I/I^2` over $`R/I` exactly when
+$`\sum_i r_i x_i \in I^2` forces every coefficient $`r_i` into {lean}`I`. -/
 theorem linearIndependent_toCotangent_iff (x : ι → I) :
     LinearIndependent (R ⧸ I) (fun i ↦ I.toCotangent (x i)) ↔
       ∀ r : ι → R, ∑ i, r i * x i ∈ I ^ 2 → ∀ i, r i ∈ I := by
@@ -66,8 +72,9 @@ theorem linearIndependent_toCotangent_iff (x : ι → I) :
     rw [key, toCotangent_eq_zero, hcoe] at hg
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (h r hg i)
 
-/-- Let `x₀, …, x_d ∈ I` have linearly independent images in `I/I²`, and let `J` be the image of `I`
-in `R/(x₀)`. Then the images `y₁, …, y_d` of `x₁, …, x_d` are linearly independent in `J/J²`. -/
+/-- Let $`x_0, \ldots, x_d \in I` have linearly independent images in $`I/I^2`, and let {lean}`J` be
+the image of {lean}`I` in $`R/(x_0)`. Then the images $`y_1, \ldots, y_d` of $`x_1, \ldots, x_d` are
+linearly independent in $`J/J^2`. -/
 theorem linearIndependent_toCotangent_quotient_span_singleton {d : ℕ}
     {x : Fin (d + 1) → I}
     (hx : LinearIndependent (R ⧸ I) (fun i ↦ I.toCotangent (x i)))
@@ -91,8 +98,8 @@ theorem linearIndependent_toCotangent_quotient_span_singleton {d : ℕ}
   rw [← hJ]
   exact mem_map_of_mem _ (by simpa using hmem)
 
-/-- Let `xᵢ ∈ I` have linearly independent images in `I/I²`. In a free module `F`, if
-`∑ xᵢ fᵢ ∈ I² F` then every `fᵢ` lies in `I F`. -/
+/-- Let $`x_i \in I` have linearly independent images in $`I/I^2`. In a free module {lean}`F`, if
+$`\sum_i x_i f_i \in I^2 F` then every $`f_i` lies in $`I F`. -/
 theorem mem_smul_top_of_sum_smul_mem_sq_smul_top {x : ι → I}
     (hx : LinearIndependent (R ⧸ I) (fun i ↦ I.toCotangent (x i)))
     {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F] {f : ι → F}

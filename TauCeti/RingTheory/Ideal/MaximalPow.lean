@@ -7,20 +7,25 @@ module
 
 public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading-term congruences modulo powers of a maximal ideal
 
-Let `P` be a maximal ideal and `π ∈ P`. A congruence `a y ≡ π ^ n (mod P ^ (n + 1))` records the
-leading term of `y` up to the factor `a`. This file shows that such leading terms multiply and can
-be renormalised through a relation `x y = u z` in which `u` is a unit modulo `P`. This is the
-inductive step in computing the leading terms of Gauss sums (Stickelberger's congruence).
+Let $`P` be a maximal ideal and $`\pi \in P`. A congruence $`a y \equiv \pi^n \pmod{P^{n+1}}`
+records the leading term of $`y` up to the factor $`a`. This file shows that such leading terms
+multiply and can be renormalised through a relation $`x y = u z` in which $`u` is a unit modulo
+$`P`. This is the inductive step in computing the leading terms of Gauss sums (Stickelberger's
+congruence).
 
 ## Main results
 
-* `Ideal.IsMaximal.mul_sub_pow_succ_mem_of_mul_eq_mul`: if `x ≡ π (mod P ^ 2)`,
-  `a y ≡ π ^ n (mod P ^ (n + 1))` and `x y = u z` with `u ≡ c (mod P)`, then
-  `a' z ≡ π ^ (n + 1) (mod P ^ (n + 2))` for every `a' ∉ P` with `a' ≡ a c (mod P)`.
+* {forward}`Ideal.IsMaximal.mul_sub_pow_succ_mem_of_mul_eq_mul`: if
+  $`x \equiv \pi(\operatorname{mod}(P)^2)`, $`a y \equiv \pi^n \pmod{P^{n+1}}` and $`x y = u z` with
+  $`u \equiv c(\operatorname{mod}(P))`, then $`a' z \equiv \pi^{n+1} \pmod{P^{n+2}}` for every
+  $`a' \notin P` with $`a' \equiv a(c, \operatorname{mod}(P))`.
 -/
 
 public section
@@ -29,9 +34,10 @@ namespace Ideal.IsMaximal
 
 variable {R : Type*} [CommRing R] {P : Ideal R} [P.IsMaximal]
 
-/-- Leading terms modulo powers of a maximal ideal `P`: if `x ≡ π (mod P ^ 2)` with `π ∈ P`,
-`a y ≡ π ^ n (mod P ^ (n + 1))` and `x y = u z` with `u ≡ c (mod P)`, then
-`a' z ≡ π ^ (n + 1) (mod P ^ (n + 2))` for every `a' ∉ P` with `a' ≡ a c (mod P)`. -/
+/-- Leading terms modulo powers of a maximal ideal {lean}`P`: if
+$`x \equiv \pi(\operatorname{mod}(P)^2)` with $`\pi \in P`, $`a y \equiv \pi^n \pmod{P^{n+1}}` and
+$`x y = u z` with $`u \equiv c(\operatorname{mod}(P))`, then $`a' z \equiv \pi^{n+1} \pmod{P^{n+2}}`
+for every $`a' \notin P` with $`a' \equiv a(c, \operatorname{mod}(P))`. -/
 theorem mul_sub_pow_succ_mem_of_mul_eq_mul {π x y z u c a a' : R} {n : ℕ} (hπ : π ∈ P)
     (hx : x - π ∈ P ^ 2) (hy : a * y - π ^ n ∈ P ^ (n + 1)) (hxyz : x * y = u * z)
     (hu : u - c ∈ P) (ha' : a' - a * c ∈ P) (ha'P : a' ∉ P) :

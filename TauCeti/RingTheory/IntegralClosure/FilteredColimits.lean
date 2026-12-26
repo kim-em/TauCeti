@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # Integrality at a stage of a directed system
 

@@ -7,20 +7,23 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quotients pass to quotient rings
 
-A commutative ring `R` has finite quotients (`Ring.HasFiniteQuotients R`) when `R ⧸ I` is finite
-for every nonzero ideal `I`. This property passes along surjective ring homomorphisms `R → S`: a
-nonzero ideal `I` of `S` pulls back to an ideal of `R` strictly containing the kernel, hence
-nonzero, and `S ⧸ I` is a quotient of `R` by that pullback. In particular it is invariant under
-ring isomorphisms, which transports it, for instance, from the power series ring `𝔽_q⟦X⟧` to the
-completed group algebra `𝔽_q[[ℤ_p]]`.
+A commutative ring $`R` has finite quotients ({name}`Ring.HasFiniteQuotients` $`R`) when $`R / I` is
+finite for every nonzero ideal $`I`. This property passes along surjective ring homomorphisms
+$`R \to S`: a nonzero ideal $`I` of $`S` pulls back to an ideal of $`R` strictly containing the
+kernel, hence nonzero, and $`S / I` is a quotient of $`R` by that pullback. In particular it is
+invariant under ring isomorphisms, which transports it, for instance, from the power series ring
+$`\mathbb{F}_q[[X]]` to the completed group algebra $`\mathbb{F}_q[[\mathbb{Z}_p]]`.
 
 ## Main results
 
-* `Ring.HasFiniteQuotients.of_surjective`: finite quotients pass along a surjective ring
+* {forward}`Ring.HasFiniteQuotients.of_surjective`: finite quotients pass along a surjective ring
   homomorphism.
 -/
 
@@ -28,8 +31,8 @@ public section
 
 namespace Ring.HasFiniteQuotients
 
-/-- **Finite quotients pass to quotient rings.** If `R` has finite quotients and `f : R →+* S` is
-surjective, then `S` has finite quotients. -/
+/-- *Finite quotients pass to quotient rings.* If {lean}`R` has finite quotients and
+{lean}`f : R →+* S` is surjective, then {lean}`S` has finite quotients. -/
 theorem of_surjective {R S : Type*} [CommRing R] [CommRing S] [Ring.HasFiniteQuotients R]
     (f : R →+* S) (hf : Function.Surjective f) : Ring.HasFiniteQuotients S where
   finiteQuotient {I} hI := by

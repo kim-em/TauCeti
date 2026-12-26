@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RingTheory.Huber.Pair
 import TauCeti.RingTheory.Huber.OpenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of power-bounded Huber pairs out of Tate rings
 
-A continuous ring homomorphism `φ : A → B` out of a Tate ring carries power-bounded elements to
-power-bounded elements (`TauCeti.Huber.IsPowerBounded.map_of_isTateRing`), so it is a morphism
-`(A, A°) → (B, B°)` of the Huber pairs `TauCeti.Huber.Pair.powerBounded`.
+A continuous ring homomorphism $`\varphi : A \to B` out of a Tate ring carries power-bounded
+elements to power-bounded elements ({name}`TauCeti.Huber.IsPowerBounded.map_of_isTateRing`), so it
+is a morphism $`(A, A^\circ) \to (B, B^\circ)` of the Huber pairs
+{name}`TauCeti.Huber.Pair.powerBounded`.
 
 ## Main definitions
 
-* `TauCeti.Huber.Pair.powerBoundedHom`: a continuous ring homomorphism out of a Tate ring, as a
-  morphism of the Huber pairs of power-bounded elements.
+* {forward}`TauCeti.Huber.Pair.powerBoundedHom`: a continuous ring homomorphism out of a Tate ring,
+  as a morphism of the Huber pairs of power-bounded elements.
 -/
 
 public section
@@ -28,8 +32,9 @@ namespace TauCeti.Huber.Pair
 variable {A B : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsHuberRing B]
 
-/-- A continuous ring homomorphism `φ : A → B` out of a Tate ring preserves power-boundedness, so
-it is a morphism `(A, A°) → (B, B°)` of the Huber pairs of power-bounded elements. -/
+/-- A continuous ring homomorphism $`\varphi : A \to B` out of a Tate ring preserves
+power-boundedness, so it is a morphism $`(A, A^\circ) \to (B, B^\circ)` of the Huber pairs of
+power-bounded elements. -/
 noncomputable def powerBoundedHom (φ : A →+* B) (hφ : Continuous φ) :
     (powerBounded A).Hom (powerBounded B) where
   toRingHom := φ
@@ -39,7 +44,7 @@ noncomputable def powerBoundedHom (φ : A →+* B) (hφ : Continuous φ) :
     exact mem_powerBoundedSubring.mpr <| (mem_powerBoundedSubring.mp ha).map_of_isTateRing
       hφ.continuousAt
 
-/-- The underlying ring homomorphism of `powerBoundedHom φ hφ` is `φ`. -/
+/-- The underlying ring homomorphism of {lean}`powerBoundedHom φ hφ` is {lean}`φ`. -/
 @[simp]
 theorem Hom.toRingHom_powerBoundedHom (φ : A →+* B) (hφ : Continuous φ) :
     (powerBoundedHom φ hφ).toRingHom = φ := (rfl)

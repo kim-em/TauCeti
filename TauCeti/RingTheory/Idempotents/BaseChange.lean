@@ -9,26 +9,30 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Pi
 public import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change along a decomposition by idempotents
 
-A complete orthogonal family of idempotents `f i` of a commutative ring `T` decomposes `T` into
-the product of its components `T ⧸ (1 - f i)` (`CompleteOrthogonalIdempotents.bijective_pi`).
-Tensoring with a `T`-algebra `X` splits `X` accordingly into the product of its base changes to
-the components (`CompleteOrthogonalIdempotents.tensorProductEquiv`). Hence properties of `X` that
-are compatible with finite products and with restriction of scalars along `T → T ⧸ (1 - f i)` can
-be checked on each component; this file records it for module finiteness
-(`CompleteOrthogonalIdempotents.module_finite_iff`).
+A complete orthogonal family of idempotents $`f(i)` of a commutative ring $`T` decomposes $`T` into
+the product of its components $`T / (1 - f i)` ({name}`CompleteOrthogonalIdempotents.bijective_pi`).
+Tensoring with a $`T`-algebra $`X` splits $`X` accordingly into the product of its base changes to
+the components ({forward}`CompleteOrthogonalIdempotents.tensorProductEquiv`). Hence properties of
+$`X` that are compatible with finite products and with restriction of scalars along
+$`T \to T / (1 - f i)` can be checked on each component; this file records it for module finiteness
+({forward}`CompleteOrthogonalIdempotents.module_finite_iff`).
 
 ## Main declarations
 
-* `CompleteOrthogonalIdempotents.tensorProductEquiv`: the splitting
-  `X ≃ₐ[T] Π i, (T ⧸ (1 - f i)) ⊗[T] X`.
-* `CompleteOrthogonalIdempotents.moduleTensorProductEquiv`: the module splitting
-  `M ≃ₗ[T] Π i, (T ⧸ (1 - f i)) ⊗[T] M`, an instance of `TensorProduct.equivPiOfBijective`.
-* `CompleteOrthogonalIdempotents.module_finite_iff`: a module is finite if and only if its base
-  change to every component is.
+* {forward}`CompleteOrthogonalIdempotents.tensorProductEquiv`: the splitting
+  $`X \simeq_{T\text{-alg}} \prod_i (T / (1 - f(i))) \otimes_T X`.
+* {forward}`CompleteOrthogonalIdempotents.moduleTensorProductEquiv`: the module splitting
+  $`M \simeq_{T\text{-lin}} \prod_i (T / (1 - f(i))) \otimes_T M`, an instance of
+  {name}`TensorProduct.equivPiOfBijective`.
+* {forward}`CompleteOrthogonalIdempotents.module_finite_iff`: a module is finite if and only if its
+  base change to every component is.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace CompleteOrthogonalIdempotents
 
 variable {ι : Type*} [Fintype ι] {f : ι → T}
 
-/-- A complete orthogonal family of idempotents `f i` of `T` splits every `T`-algebra `X` into
-the product of its base changes to the components `T ⧸ (1 - f i)`. -/
+/-- A complete orthogonal family of idempotents $`f(i)` of {lean}`T` splits every {lean}`T`-algebra
+{lean}`X` into the product of its base changes to the components $`T / (1 - f i)`. -/
 noncomputable def tensorProductEquiv (hf : CompleteOrthogonalIdempotents f) (X : Type*)
     [Semiring X] [Algebra T X] :
     X ≃ₐ[T] Π i, (T ⧸ Ideal.span {1 - f i}) ⊗[T] X :=
@@ -55,15 +59,16 @@ noncomputable def tensorProductEquiv (hf : CompleteOrthogonalIdempotents f) (X :
     (Algebra.TensorProduct.piRight T T X fun i ↦ T ⧸ Ideal.span {1 - f i}).trans <|
     AlgEquiv.piCongrRight fun _ ↦ Algebra.TensorProduct.comm T X _
 
-/-- Each component of the splitting sends `x` to `1 ⊗ₜ x`. -/
+/-- Each component of the splitting sends {lean}`x` to
+{lean}`(1 : T ⧸ Ideal.span {1 - f i}) ⊗ₜ[T] x`. -/
 @[simp]
 theorem tensorProductEquiv_apply (hf : CompleteOrthogonalIdempotents f) {X : Type*}
     [Semiring X] [Algebra T X] (x : X) (i : ι) :
     hf.tensorProductEquiv X x i = 1 ⊗ₜ x := by
   simp [tensorProductEquiv]
 
-/-- A complete orthogonal family of idempotents `f i` of `T` splits every `T`-module `M` into
-the product of its base changes to the components `T ⧸ (1 - f i)`. -/
+/-- A complete orthogonal family of idempotents $`f(i)` of {lean}`T` splits every {lean}`T`-module
+{lean}`M` into the product of its base changes to the components $`T / (1 - f i)`. -/
 noncomputable def moduleTensorProductEquiv (hf : CompleteOrthogonalIdempotents f) (M : Type*)
     [AddCommMonoid M] [Module T M] :
     M ≃ₗ[T] Π i, (T ⧸ Ideal.span {1 - f i}) ⊗[T] M :=
@@ -75,7 +80,8 @@ noncomputable def moduleTensorProductEquiv (hf : CompleteOrthogonalIdempotents f
         rw [RingHom.pi_apply, ← Ideal.Quotient.algebraMap_eq, Algebra.algebraMap_eq_smul_one]
     exact h ▸ hf.bijective_pi
 
-/-- Each component of the module splitting sends `m` to `1 ⊗ₜ m`. -/
+/-- Each component of the module splitting sends {lean}`m` to
+{lean}`(1 : T ⧸ Ideal.span {1 - f i}) ⊗ₜ[T] m`. -/
 @[simp]
 theorem moduleTensorProductEquiv_apply (hf : CompleteOrthogonalIdempotents f) {M : Type*}
     [AddCommMonoid M] [Module T M] (m : M) (i : ι) :
@@ -83,8 +89,8 @@ theorem moduleTensorProductEquiv_apply (hf : CompleteOrthogonalIdempotents f) {M
   simp [moduleTensorProductEquiv]
 
 /-- Module finiteness is local for a decomposition of the base by complete orthogonal
-idempotents: `M` is finite over `T` if and only if its base change to every component
-`T ⧸ (1 - f i)` is finite. -/
+idempotents: {lean}`M` is finite over {lean}`T` if and only if its base change to every component
+$`T / (1 - f i)` is finite. -/
 theorem module_finite_iff (hf : CompleteOrthogonalIdempotents f) {M : Type*} [AddCommMonoid M]
     [Module T M] : Module.Finite T M ↔
       ∀ i, Module.Finite (T ⧸ Ideal.span {1 - f i}) ((T ⧸ Ideal.span {1 - f i}) ⊗[T] M) := by

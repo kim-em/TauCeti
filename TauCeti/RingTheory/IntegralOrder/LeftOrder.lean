@@ -9,47 +9,57 @@ public import Mathlib.Algebra.Ring.Action.ConjAct
 public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 public import TauCeti.Algebra.Ring.Subgroup
 public import TauCeti.RingTheory.IntegralOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left order of a lattice
 
-Let `R` be a commutative ring and `E` an `R`-algebra, not necessarily commutative. The left order of
-an `R`-submodule `M` of `E` is the `R`-subalgebra `O_l(M) = {x ∈ E | x * M ⊆ M}`, the largest
-subalgebra of `E` over which `M` is a left module. When `R` is a noetherian ring with fraction field
-`F`, `E` is an `F`-algebra and `M` is an `R`-lattice in `E`, the left order is an `R`-order in `E`.
-This is the standard way of producing orders from lattices: for instance the associated order of a
-Galois extension is the left order of the lattice corresponding to its ring of integers.
+Let $`R` be a commutative ring and $`E` an $`R`-algebra, not necessarily commutative. The left order
+of an $`R`-submodule $`M` of $`E` is the $`R`-subalgebra
+$`O_l(M) = \{x \in E \mid x \cdot M \subseteq M\}`, the largest subalgebra of $`E` over which $`M`
+is a left module. When $`R` is a noetherian ring with fraction field $`F`, $`E` is an $`F`-algebra
+and $`M` is an $`R`-lattice in $`E`, the left order is an $`R`-order in $`E`. This is the standard
+way of producing orders from lattices: for instance the associated order of a Galois extension is
+the left order of the lattice corresponding to its ring of integers.
 
-The lattice statement rests on clearing denominators, `Submodule.FG.exists_smul_mem_of_le_span` in
-`TauCeti.Algebra.Module.LocalizedModule.Submodule`, the uniform version of Mathlib's
-`multiple_mem_span_of_mem_localization_span`.
+The lattice statement rests on clearing denominators,
+{name}`Submodule.FG.exists_smul_mem_of_le_span` in
+{module}`TauCeti.Algebra.Module.LocalizedModule.Submodule`, the uniform version of Mathlib's
+{name}`multiple_mem_span_of_mem_localization_span`.
 
 ## Main definitions
 
-* `Submodule.leftOrder M`: the left order `{x ∈ E | x * M ⊆ M}` of an `R`-submodule `M` of `E`.
+* {forward}`Submodule.leftOrder` $`M`: the left order $`\{x \in E \mid x \cdot M \subseteq M\}` of
+  an $`R`-submodule $`M` of $`E`.
 
 ## Main results
 
-* `Submodule.mem_leftOrder_iff`: `x ∈ O_l(M)` exactly when `x * m ∈ M` for all `m ∈ M`.
-* `Submodule.le_leftOrder_iff`: `O_l(M)` is the largest subalgebra `Λ` with `Λ * M ≤ M`.
-* `Subalgebra.leftOrder_toSubmodule`: the left order of a subalgebra, and in particular of an order,
-  is itself.
-* `Submodule.leftOrder_smul`: rescaling `M` by a central left-regular element, for instance a
-  nonzero element of a field, does not change its left order.
-* `Submodule.leftOrder_le_leftOrder_mul`: `O_l(M) ⊆ O_l(M N)`.
-* `Submodule.leftOrder_mul_span_singleton` and `Submodule.leftOrder_span_singleton_mul`:
-  `O_l(M u) = O_l(M)` and `O_l(u M) = u O_l(M) u⁻¹` for a unit `u`, the latter also in membership
-  form `Submodule.mem_leftOrder_span_singleton_mul_iff`.
-* `Submodule.leftOrder_map`: an isomorphism of algebras carries left orders to left orders.
-* `Submodule.toSubring_leftOrder`: over a ring, the left order has the same underlying subring as
-  the multiplier ring `AddSubgroup.multiplierRing` of `M`, so results about either apply to both.
-* `Submodule.leftOrder_isOrder`: over a noetherian `R`, the left order of an `R`-lattice is an
-  `R`-order.
+* {forward}`Submodule.mem_leftOrder_iff`: $`x \in O_l(M)` exactly when $`x \cdot m \in M` for all
+  $`m \in M`.
+* {forward}`Submodule.le_leftOrder_iff`: $`O_l(M)` is the largest subalgebra $`\Lambda` with
+  $`\Lambda \cdot M \le M`.
+* {forward}`Subalgebra.leftOrder_toSubmodule`: the left order of a subalgebra, and in particular of
+  an order, is itself.
+* {forward}`Submodule.leftOrder_smul`: rescaling $`M` by a central left-regular element, for
+  instance a nonzero element of a field, does not change its left order.
+* {forward}`Submodule.leftOrder_le_leftOrder_mul`: $`O_l(M) \subseteq O_l(M N)`.
+* {forward}`Submodule.leftOrder_mul_span_singleton` and
+  {forward}`Submodule.leftOrder_span_singleton_mul`: $`O_l(M u) = O_l(M)` and
+  $`O_l(u M) = u O_l(M) u^{-1}` for a unit $`u`, the latter also in membership form
+  {forward}`Submodule.mem_leftOrder_span_singleton_mul_iff`.
+* {forward}`Submodule.leftOrder_map`: an isomorphism of algebras carries left orders to left orders.
+* {forward}`Submodule.toSubring_leftOrder`: over a ring, the left order has the same underlying
+  subring as the multiplier ring {name}`AddSubgroup.multiplierRing` of $`M`, so results about either
+  apply to both.
+* {forward}`Submodule.leftOrder_isOrder`: over a noetherian $`R`, the left order of an $`R`-lattice
+  is an $`R`-order.
 
 ## References
 
-* H. Johnston, *Notes on Galois modules*, Definition 3.11 and Proposition 3.12.
-* J. Voight, *Quaternion algebras*, Lemma 10.2.7.
+* H. Johnston, _Notes on Galois modules_, Definition 3.11 and Proposition 3.12.
+* J. Voight, _Quaternion algebras_, Lemma 10.2.7.
 -/
 
 public section
@@ -62,8 +72,9 @@ section Basic
 
 variable {R E : Type*} [CommSemiring R] [Semiring E] [Algebra R E]
 
-/-- The **left order** `O_l(M) = {x ∈ E | x * M ⊆ M}` of an `R`-submodule `M` of an `R`-algebra
-`E`: the largest `R`-subalgebra of `E` over which `M` is a left module. -/
+/-- The *left order* $`O_l(M) = \{x \in E \mid x \cdot M \subseteq M\}` of an {lean}`R`-submodule
+{lean}`M` of an {lean}`R`-algebra {lean}`E`: the largest {lean}`R`-subalgebra of {lean}`E` over
+which {lean}`M` is a left module. -/
 def leftOrder (M : Submodule R E) : Subalgebra R E where
   carrier := {x | ∀ m ∈ M, x * m ∈ M}
   mul_mem' {x y} hx hy m hm := by
@@ -78,21 +89,22 @@ def leftOrder (M : Submodule R E) : Subalgebra R E where
 
 variable {M : Submodule R E}
 
-/-- An element lies in the left order of `M` exactly when left multiplication by it preserves
-`M`. -/
+/-- An element lies in the left order of {lean}`M` exactly when left multiplication by it preserves
+{lean}`M`. -/
 @[simp]
 theorem mem_leftOrder_iff {x : E} : x ∈ M.leftOrder ↔ ∀ m ∈ M, x * m ∈ M :=
   Iff.rfl
 
-/-- **Universal property of the left order.** A subalgebra `Λ` lies in the left order of `M` exactly
-when `Λ * M ≤ M`, so `O_l(M)` is the largest subalgebra over which `M` is a left module. -/
+/-- *Universal property of the left order.* A subalgebra {lean}`Λ` lies in the left order of
+{lean}`M` exactly when $`\Lambda \cdot M \le M`, so $`O_l(M)` is the largest subalgebra over which
+{lean}`M` is a left module. -/
 theorem le_leftOrder_iff {Λ : Subalgebra R E} :
     Λ ≤ M.leftOrder ↔ Subalgebra.toSubmodule Λ * M ≤ M := by
   rw [mul_le]
   exact ⟨fun h x hx m hm => mem_leftOrder_iff.1 (h hx) m hm, fun h x hx => h x hx⟩
 
-/-- **Rescaling does not change the left order.** For a central left-regular element `a` of `E`,
-for instance a nonzero element when `E` is a field, `O_l(a • M) = O_l(M)`. -/
+/-- *Rescaling does not change the left order.* For a central left-regular element {lean}`a` of
+{lean}`E`, for instance a nonzero element when {lean}`E` is a field, $`O_l(a \cdot M) = O_l(M)`. -/
 theorem leftOrder_smul (M : Submodule R E) {a : E} (ha : IsLeftRegular a)
     (hc : a ∈ Set.center E) : (a • M).leftOrder = M.leftOrder := by
   -- `x * (a * m) = a * (x * m)` by centrality, and `a * y ∈ a • M ↔ y ∈ M` by regularity
@@ -111,19 +123,20 @@ theorem leftOrder_smul (M : Submodule R E) {a : E} (ha : IsLeftRegular a)
     rw [hcomm]
     exact smul_mem_pointwise_smul _ a M (h m hm)
 
-/-- The left order of `M` acts on `M` with image `M`: `O_l(M) M = M`. -/
+/-- The left order of {lean}`M` acts on {lean}`M` with image {lean}`M`: $`O_l(M) M = M`. -/
 @[simp]
 theorem toSubmodule_leftOrder_mul_self (M : Submodule R E) :
     Subalgebra.toSubmodule M.leftOrder * M = M :=
   le_antisymm (le_leftOrder_iff.1 le_rfl) fun m hm => by
     simpa using mul_mem_mul ((Subalgebra.mem_toSubmodule _).2 M.leftOrder.one_mem) hm
 
-/-- **Left orders of products.** `O_l(M) ⊆ O_l(M N)`. -/
+/-- *Left orders of products.* $`O_l(M) \subseteq O_l(M N)`. -/
 theorem leftOrder_le_leftOrder_mul (M N : Submodule R E) : M.leftOrder ≤ (M * N).leftOrder := by
   rw [le_leftOrder_iff, ← mul_assoc]
   exact mul_le_mul' (le_leftOrder_iff.1 le_rfl) le_rfl
 
-/-- Right multiplication by a unit `u` does not change the left order: `O_l(M u) = O_l(M)`. -/
+/-- Right multiplication by a unit {lean}`u` does not change the left order: $`O_l(M u) = O_l(M)`.
+-/
 @[simp]
 theorem leftOrder_mul_span_singleton (M : Submodule R E) (u : Eˣ) :
     (M * span R {(u : E)}).leftOrder = M.leftOrder := by
@@ -135,8 +148,8 @@ theorem leftOrder_mul_span_singleton (M : Submodule R E) (u : Eˣ) :
   rw [← mul_assoc, Units.mul_left_inj] at hzu
   exact hzu ▸ hz
 
-/-- **Left orders are transported by algebra isomorphisms.** For an isomorphism `e` of
-`R`-algebras, `O_l(e M) = e O_l(M)`. -/
+/-- *Left orders are transported by algebra isomorphisms.* For an isomorphism {lean}`e` of
+{lean}`R`-algebras, $`O_l(e M) = e O_l(M)`. -/
 @[simp]
 theorem leftOrder_map {E' : Type*} [Semiring E'] [Algebra R E'] (M : Submodule R E)
     (e : E ≃ₐ[R] E') : (M.map e.toLinearMap).leftOrder = M.leftOrder.map (e : E →ₐ[R] E') := by
@@ -144,8 +157,8 @@ theorem leftOrder_map {E' : Type*} [Semiring E'] [Algebra R E'] (M : Submodule R
   obtain ⟨x, rfl⟩ := e.surjective x
   simp [Subalgebra.mem_map, e.injective.eq_iff, e.surjective.forall, ← map_mul]
 
-/-- **Left orders under left multiplication by a unit.** `O_l(u M) = u O_l(M) u⁻¹`: an element `x`
-lies in `O_l(u M)` exactly when `u⁻¹ x u` lies in `O_l(M)`. -/
+/-- *Left orders under left multiplication by a unit.* $`O_l(u M) = u O_l(M) u^{-1}`: an element
+{lean}`x` lies in $`O_l(u M)` exactly when $`u^{-1} x u` lies in $`O_l(M)`. -/
 theorem mem_leftOrder_span_singleton_mul_iff (M : Submodule R E) (u : Eˣ) {x : E} :
     x ∈ (span R {(u : E)} * M).leftOrder ↔ ↑u⁻¹ * x * u ∈ M.leftOrder := by
   simp only [mem_leftOrder_iff, mem_span_singleton_mul, forall_exists_index, and_imp,
@@ -156,8 +169,8 @@ theorem mem_leftOrder_span_singleton_mul_iff (M : Submodule R E) (u : Eˣ) {x : 
     exact hzu ▸ hz
   · simp [mul_assoc]
 
-/-- **Left orders under left multiplication by a unit, as an equation.** `O_l(u M) = u O_l(M) u⁻¹`
-is the image of `O_l(M)` under conjugation by `u`. -/
+/-- *Left orders under left multiplication by a unit, as an equation.* $`O_l(u M) = u O_l(M) u^{-1}`
+is the image of $`O_l(M)` under conjugation by {lean}`u`. -/
 theorem leftOrder_span_singleton_mul (M : Submodule R E) (u : Eˣ) :
     (span R {(u : E)} * M).leftOrder =
       M.leftOrder.map (MulSemiringAction.toAlgHom R E (ConjAct.toConjAct u)) := by
@@ -172,8 +185,8 @@ section Ring
 
 variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
 
-/-- Over a ring, the left order of `M` is the multiplier ring of the underlying additive subgroup
-of `M` with the `R`-algebra structure added. -/
+/-- Over a ring, the left order of {lean}`M` is the multiplier ring of the underlying additive
+subgroup of {lean}`M` with the {lean}`R`-algebra structure added. -/
 @[simp]
 theorem toSubring_leftOrder (M : Submodule R E) :
     M.leftOrder.toSubring = M.toAddSubgroup.multiplierRing E :=
@@ -188,8 +201,9 @@ section IsOrder
 variable {R F E : Type*} [CommRing R] [IsNoetherianRing R] [Field F] [Ring E] [Algebra R F]
   [IsFractionRing R F] [Algebra F E] [Algebra R E] [IsScalarTower R F E]
 
-/-- **The left order of a lattice is an order.** Over a noetherian ring `R` with fraction field `F`,
-the left order of an `R`-lattice in an `F`-algebra `E` is an `R`-order in `E`. -/
+/-- *The left order of a lattice is an order.* Over a noetherian ring {lean}`R` with fraction field
+{lean}`F`, the left order of an {lean}`R`-lattice in an {lean}`F`-algebra {lean}`E` is an
+{lean}`R`-order in {lean}`E`. -/
 theorem leftOrder_isOrder (M : Submodule R E) [M.IsFullLattice F] :
     TauCeti.IntegralOrder.IsOrder F M.leftOrder := by
   have : IsDomain R := (IsFractionRing.isDomain_iff_isField (K := F)).2 (Field.toIsField F)
@@ -228,8 +242,8 @@ namespace Subalgebra
 
 variable {R E : Type*} [CommSemiring R] [Semiring E] [Algebra R E]
 
-/-- **The left order of an order is itself.** The left order of a subalgebra `Λ`, viewed as an
-`R`-submodule, is `Λ`: products stay in `Λ`, and `x = x * 1`. -/
+/-- *The left order of an order is itself.* The left order of a subalgebra {lean}`Λ`, viewed as an
+{lean}`R`-submodule, is {lean}`Λ`: products stay in {lean}`Λ`, and $`x = x \cdot 1`. -/
 @[simp]
 theorem leftOrder_toSubmodule (Λ : Subalgebra R E) : (toSubmodule Λ).leftOrder = Λ :=
   le_antisymm (fun x hx => by simpa using Submodule.mem_leftOrder_iff.1 hx 1 Λ.one_mem)

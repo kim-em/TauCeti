@@ -18,17 +18,19 @@ set_option doc.verso true
 
 The ring $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` of restricted power series over
 $`\mathbb{Z}_p` — realised either as {name}`MvPowerSeries.IsRestricted.subring` at unit polyradius
-or as `TauCeti.Huber.restrictedMvPowerSeriesCompletion n ℤ_[p]` — is the coordinate ring of formal
-affine $`n`-space over `Spf ℤ_[p]`. Unlike $`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle`, neither
-carrier is a Tate ring: their topology is $`(p)`-adic, so both are complete noetherian adic rings of
-finite ideal type, and reducing modulo $`p^m` gives `(ZMod (p ^ m))[T₁, …, Tₙ]` compatibly across
-the Gauss comparison.
+or as {name}`TauCeti.Huber.restrictedMvPowerSeriesCompletion` of $`n` and $`\mathbb{Z}_p` — is
+the coordinate ring of formal affine $`n`-space over $`\operatorname{Spf} \mathbb{Z}_p`. Unlike
+$`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle`, neither carrier is a Tate ring: their topology is
+$`(p)`-adic, so both are complete noetherian adic rings of finite ideal type, and reducing modulo
+$`p^m` gives $`(\operatorname{ZMod}(p^m))[T_1, \ldots, T_n]` compatibly across the Gauss comparison.
 
 ## Main definitions and results
 
 * {forward}`TauCeti.Huber.PadicInt.quotientSpanPowIsRestrictedEquivMvPolynomialZMod` and
   {forward}`TauCeti.Huber.PadicInt.quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod`: the
-  ring isomorphisms `ℤ_[p]⟨T₁, …, Tₙ⟩ ⧸ (p ^ m) ≃+* (ZMod (p ^ m))[T₁, …, Tₙ]` on both carriers.
+  ring isomorphisms
+  $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle / (p^m) \simeq_{+*} (\operatorname{ZMod}(p^m))[T_1, \ldots, T_n]`
+  on both carriers.
 * {forward (full := TauCeti.Huber.PadicInt.isAdic_span_p_isRestricted_subring)}`isAdic_span_p_isRestricted_subring`,
   {forward (full := TauCeti.Huber.PadicInt.isAdic_span_p_restrictedMvPowerSeriesCompletion)}`isAdic_span_p_restrictedMvPowerSeriesCompletion`,
   {forward (full := TauCeti.Huber.PadicInt.not_isTateRing_isRestricted_subring)}`not_isTateRing_isRestricted_subring`,
@@ -89,7 +91,7 @@ private noncomputable def quotientMaximalIdealPowEquivZMod (m : ℕ) :
     (_root_.PadicInt.quotientSpanPowEquivZMod m)
 
 /-- *Reduction of $`\mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` modulo $`p^m` is
-`(ZMod (p ^ m))[T₁, …, Tₙ]`* on the Gauss-normed carrier. -/
+$`(\operatorname{ZMod}(p^m))[T_1, \ldots, T_n]`* on the Gauss-normed carrier. -/
 noncomputable def quotientSpanPowIsRestrictedEquivMvPolynomialZMod (n m : ℕ) :
     (MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin n ↦ 1) ⧸
       Ideal.span {(p : MvPowerSeries.IsRestricted.subring (R := ℤ_[p])
@@ -101,7 +103,7 @@ noncomputable def quotientSpanPowIsRestrictedEquivMvPolynomialZMod (n m : ℕ) :
     (MvPolynomial.mapEquiv (Fin n) (quotientMaximalIdealPowEquivZMod m))
 
 /-- Reducing $`f \in \mathbb{Z}_p\langle T_1, \ldots, T_n\rangle` modulo $`p^m` applies
-`PadicInt.toZModPow m` to each coefficient. -/
+{name (full := _root_.PadicInt.toZModPow)}`PadicInt.toZModPow` at $`m` to each coefficient. -/
 @[simp]
 theorem coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk (n m : ℕ)
     (f : MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin n ↦ 1))
@@ -112,7 +114,7 @@ theorem coeff_quotientSpanPowIsRestrictedEquivMvPolynomialZMod_mk (n m : ℕ)
     MvPolynomial.coeff_map]
 
 /-- *Reduction of {lean}`restrictedMvPowerSeriesCompletion n ℤ_[p]` modulo $`p^m` is
-`(ZMod (p ^ m))[T₁, …, Tₙ]`.* -/
+$`(\operatorname{ZMod}(p^m))[T_1, \ldots, T_n]`.* -/
 noncomputable def quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod (n m : ℕ) :
     (restrictedMvPowerSeriesCompletion n ℤ_[p] ⧸
       Ideal.span {(p : restrictedMvPowerSeriesCompletion n ℤ_[p]) ^ m}) ≃+*
@@ -124,8 +126,8 @@ noncomputable def quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod (n m 
     (MvPolynomial.mapEquiv (Fin n) (quotientMaximalIdealPowEquivZMod m))
 
 /-- Reducing $`x \in \operatorname{restrictedMvPowerSeriesCompletion}(n, \mathbb{Z}_p)` modulo
-$`p^m` applies `restrictedCompletionReduction` modulo $`(p^m)` followed by
-$`\operatorname{quotientSpanPowEquivZMod}(m)`. -/
+$`p^m` applies {name (full := Ideal.restrictedCompletionReduction)}`restrictedCompletionReduction`
+modulo $`(p^m)` followed by $`\operatorname{quotientSpanPowEquivZMod}(m)`. -/
 @[simp]
 theorem quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod_mk (n m : ℕ)
     (x : restrictedMvPowerSeriesCompletion n ℤ_[p]) :

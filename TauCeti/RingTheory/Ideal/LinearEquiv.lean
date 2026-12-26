@@ -7,19 +7,25 @@ module
 
 public import Mathlib.RingTheory.Ideal.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split sum map of two comaximal ideals
 
-For ideals `I` and `J` of a commutative ring with `i + j = 1`, `i ∈ I`, `j ∈ J`, the sum map
-`I × J → R`, `(x, y) ↦ x + y` is onto with kernel the antidiagonal copy of `I ⊓ J`, and
-`r ↦ (i r, j r)` splits it. This gives an isomorphism `I × J ≃ R × (I ⊓ J)`, a submodule
-counterpart of the Chinese remainder isomorphism `Ideal.quotientInfEquivQuotientProd`.
+For ideals $`I` and $`J` of a commutative ring with $`i + j = 1`, $`i \in I`, $`j \in J`, the sum
+map $`I \times J \to R`, $`(x, y) \mapsto x + y` is onto with kernel the antidiagonal copy of
+$`I \sqcap J`, and $`r \mapsto (i r, j r)` splits it. This gives an isomorphism
+$`I \times J \simeq R \times (I \sqcap J)`, a submodule counterpart of the Chinese remainder
+isomorphism
+{name (scope := "Mathlib.RingTheory.Ideal.Quotient.Operations")}`Ideal.quotientInfEquivQuotientProd`.
 
 ## Main definitions
 
-* `Ideal.prodEquivProdInf`: for ideals `I`, `J` and `i ∈ I`, `j ∈ J` with `i + j = 1`, the
-  isomorphism `I × J ≃ R × (I ⊓ J)`, `(x, y) ↦ (x + y, j x - i y)`.
+* {forward}`Ideal.prodEquivProdInf`: for ideals $`I`, $`J` and $`i \in I`, $`j \in J` with
+  $`i + j = 1`, the isomorphism $`I \times J \simeq R \times (I \sqcap J)`,
+  $`(x, y) \mapsto (x + y, j x - i y)`.
 -/
 
 public section
@@ -28,9 +34,10 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] {I J : Ideal R} {i j : R}
 
-/-- For ideals `I` and `J` with `i ∈ I`, `j ∈ J` and `i + j = 1`, the sum map `I × J → R` splits
-with kernel `I ⊓ J`: the map `(x, y) ↦ (x + y, j x - i y)` is an isomorphism
-`I × J ≃ R × (I ⊓ J)`, with inverse `(r, z) ↦ (i r + z, j r - z)`. -/
+/-- For ideals {lean}`I` and {lean}`J` with $`i \in I`, $`j \in J` and $`i + j = 1`, the sum map
+$`I \times J \to R` splits with kernel $`I \sqcap J`: the map $`(x, y) \mapsto (x + y, j x - i y)`
+is an isomorphism $`I \times J \simeq R \times (I \sqcap J)`, with inverse
+$`(r, z) \mapsto (i r + z, j r - z)`. -/
 def prodEquivProdInf (hi : i ∈ I) (hj : j ∈ J) (hij : i + j = 1) :
     (I × J) ≃ₗ[R] R × ↥(I ⊓ J) where
   toFun x := (x.1 + x.2, ⟨j * x.1 - i * x.2,

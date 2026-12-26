@@ -10,6 +10,9 @@ public import Mathlib.Topology.Connected.Clopen
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import TauCeti.Algebra.Group.Idempotent
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected prime spectra and idempotents
@@ -21,21 +24,21 @@ coordinate rings of geometrically connected affine schemes.
 
 ## Main declarations
 
-* `IsIdempotentElem.eq_zero_or_eq_one_of_preconnectedSpace`: an idempotent is zero or one when
-  `Spec R` is preconnected.
-* `Ideal.eq_bot_of_isIdempotentElem_of_ne_top`: a finitely generated idempotent proper ideal is
-  zero when `Spec R` is preconnected.
-* `TauCeti.eq_zero_or_isUnit_of_pow_eq_self`: if `y ^ n = y` with `n ≥ 2` and `Spec R` is
-  preconnected, then `y` is zero or a unit.
-* `TauCeti.nontrivial_of_connectedSpace_primeSpectrum`: a ring with connected prime spectrum is
-  nontrivial.
-* `TauCeti.connectedSpace_primeSpectrum_iff_idempotent_eq_zero_or_one`: `Spec R` is connected
-  if and only if every idempotent of `R` is zero or one.
-* `TauCeti.connectedSpace_primeSpectrum_of_isLocalRing`: the prime spectrum of a local ring is
-  connected.
+* {forward}`IsIdempotentElem.eq_zero_or_eq_one_of_preconnectedSpace`: an idempotent is zero or one
+  when $`\operatorname{Spec} R` is preconnected.
+* {forward}`Ideal.eq_bot_of_isIdempotentElem_of_ne_top`: a finitely generated idempotent proper
+  ideal is zero when $`\operatorname{Spec} R` is preconnected.
+* {forward}`TauCeti.eq_zero_or_isUnit_of_pow_eq_self`: if $`y^n = y` with $`n \ge 2` and
+  $`\operatorname{Spec} R` is preconnected, then $`y` is zero or a unit.
+* {forward}`TauCeti.nontrivial_of_connectedSpace_primeSpectrum`: a ring with connected prime
+  spectrum is nontrivial.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_iff_idempotent_eq_zero_or_one`:
+  $`\operatorname{Spec} R` is connected if and only if every idempotent of $`R` is zero or one.
+* {forward}`TauCeti.connectedSpace_primeSpectrum_of_isLocalRing`: the prime spectrum of a local ring
+  is connected.
 
 Descent of connectedness along ring homomorphisms with nil kernel is general spectral topology and
-lives in `TauCeti.RingTheory.Spectrum.Prime.Topology`.
+lives in {module -checked}`TauCeti.RingTheory.Spectrum.Prime.Topology`.
 -/
 
 public section
@@ -55,7 +58,7 @@ theorem IsIdempotentElem.eq_zero_or_eq_one_of_preconnectedSpace
       simp [← SetLike.coe_set_eq, h]
 
 /-- A finitely generated idempotent proper ideal of a commutative ring with preconnected prime
-spectrum is zero: its generator is an idempotent, hence `0` or `1`, and `1` would make the ideal
+spectrum is zero: its generator is an idempotent, hence $`0` or $`1`, and $`1` would make the ideal
 the whole ring. -/
 theorem Ideal.eq_bot_of_isIdempotentElem_of_ne_top [PreconnectedSpace (PrimeSpectrum R)]
     {I : Ideal R} (hfg : I.FG) (hI : IsIdempotentElem I) (hne : I ≠ ⊤) : I = ⊥ := by
@@ -66,8 +69,8 @@ theorem Ideal.eq_bot_of_isIdempotentElem_of_ne_top [PreconnectedSpace (PrimeSpec
 
 namespace TauCeti
 
-/-- In a commutative ring with preconnected prime spectrum, an element `y` with `y ^ n = y` for some
-`n ≥ 2` is zero or a unit: the power `y ^ (n - 1)` is idempotent. -/
+/-- In a commutative ring with preconnected prime spectrum, an element {lean}`y` with $`y^n = y` for
+some $`n \ge 2` is zero or a unit: the power $`y^{n - 1}` is idempotent. -/
 theorem eq_zero_or_isUnit_of_pow_eq_self [PreconnectedSpace (PrimeSpectrum R)] {y : R} {n : ℕ}
     (hn : 2 ≤ n) (h : y ^ n = y) : y = 0 ∨ IsUnit y := by
   rcases (isIdempotentElem_pow_sub_one_of_pow_eq_self h).eq_zero_or_eq_one_of_preconnectedSpace
@@ -81,8 +84,8 @@ theorem nontrivial_of_connectedSpace_primeSpectrum [ConnectedSpace (PrimeSpectru
     Nontrivial R :=
   PrimeSpectrum.nonempty_iff_nontrivial.mp inferInstance
 
-/-- **The prime spectrum of a nontrivial commutative ring is connected exactly when its only
-idempotents are zero and one.** -/
+/-- *The prime spectrum of a nontrivial commutative ring is connected exactly when its only
+idempotents are zero and one.* -/
 theorem connectedSpace_primeSpectrum_iff_idempotent_eq_zero_or_one [Nontrivial R] :
     ConnectedSpace (PrimeSpectrum R) ↔
       ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1 := by
@@ -91,7 +94,7 @@ theorem connectedSpace_primeSpectrum_iff_idempotent_eq_zero_or_one [Nontrivial R
   obtain ⟨e, he, rfl⟩ := PrimeSpectrum.isClopen_iff.mp hs
   rcases h e he with rfl | rfl <;> simp
 
-/-- **The prime spectrum of a local ring is connected**: the only idempotents of a local ring are
+/-- *The prime spectrum of a local ring is connected*: the only idempotents of a local ring are
 zero and one. -/
 instance connectedSpace_primeSpectrum_of_isLocalRing [IsLocalRing R] :
     ConnectedSpace (PrimeSpectrum R) :=

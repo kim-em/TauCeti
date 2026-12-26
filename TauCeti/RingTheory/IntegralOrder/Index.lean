@@ -7,33 +7,41 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The index of a subalgebra in the integral closure of `ℤ`
+# The index of a subalgebra in the integral closure of $`\mathbb{Z}`
 
-Let `E` be a commutative ring and `𝓞_E` the integral closure of `ℤ` in `E`. The index `[𝓞_E : Λ]`
-of a `ℤ`-subalgebra `Λ` of `E` is the relative index of `Λ` in `𝓞_E` as additive subgroups of `E`,
-that is, the cardinality of `𝓞_E / (Λ ∩ 𝓞_E)`, or `0` when this quotient is infinite. It multiplies
-`𝓞_E` into `Λ`, a larger subalgebra has an index dividing it, and a subalgebra contained in `𝓞_E`
-has index `1` exactly when it is `𝓞_E`. For an order in an étale `ℚ`-algebra the index is finite
-(`TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`); for a number field it is the
-familiar index of an order in the ring of integers.
+Let $`E` be a commutative ring and $`\mathcal{O}_E` the integral closure of $`\mathbb{Z}` in $`E`.
+The index $`[\mathcal{O}_E : \Lambda]` of a $`\mathbb{Z}`-subalgebra $`\Lambda` of $`E` is the
+relative index of $`\Lambda` in $`\mathcal{O}_E` as additive subgroups of $`E`, that is, the
+cardinality of $`\mathcal{O}_E / (\Lambda \cap \mathcal{O}_E)`, or $`0` when this quotient is
+infinite. It multiplies $`\mathcal{O}_E` into $`\Lambda`, a larger subalgebra has an index dividing
+it, and a subalgebra contained in $`\mathcal{O}_E` has index $`1` exactly when it is
+$`\mathcal{O}_E`. For an order in an étale $`\mathbb{Q}`-algebra the index is finite
+({name (scope := "TauCeti.RingTheory.IntegralOrder.Etale")}`TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`);
+for a number field it is the familiar index of an order in the ring of integers.
 
 ## Main definitions
 
-* `Subalgebra.integralClosureIndex Λ`: the index `[𝓞_E : Λ]` of a `ℤ`-subalgebra `Λ` of a
-  commutative ring `E` in the integral closure `𝓞_E` of `ℤ` in `E`, as a relative index of additive
-  subgroups (`0` when it is infinite).
+* {forward}`Subalgebra.integralClosureIndex` of $`\Lambda`: the index
+  $`[\mathcal{O}_E : \Lambda]` of a $`\mathbb{Z}`-subalgebra $`\Lambda` of a commutative ring
+  $`E` in the integral closure $`\mathcal{O}_E` of $`\mathbb{Z}` in $`E`, as a relative index of
+  additive subgroups ($`0` when it is infinite).
 
 ## Main results
 
-* `Subalgebra.integralClosureIndex_eq_card`: the index is the cardinality of `𝓞_E / Λ`.
-* `Subalgebra.nsmul_integralClosureIndex_mem`: `[𝓞_E : Λ] • x ∈ Λ` for every `x ∈ 𝓞_E`.
-* `Subalgebra.integralClosureIndex_dvd_of_le`: a larger subalgebra has an index dividing that of a
-  smaller one.
-* `Subalgebra.integralClosureIndex_integralClosure`: the integral closure has index `1`.
-* `Subalgebra.integralClosureIndex_eq_one_iff`: a subalgebra contained in the integral closure has
-  index `1` exactly when it is the integral closure.
+* {forward}`Subalgebra.integralClosureIndex_eq_card`: the index is the cardinality of
+  $`\mathcal{O}_E / \Lambda`.
+* {forward}`Subalgebra.nsmul_integralClosureIndex_mem`:
+  $`[\mathcal{O}_E : \Lambda] \cdot x \in \Lambda` for every $`x \in \mathcal{O}_E`.
+* {forward}`Subalgebra.integralClosureIndex_dvd_of_le`: a larger subalgebra has an index dividing
+  that of a smaller one.
+* {forward}`Subalgebra.integralClosureIndex_integralClosure`: the integral closure has index $`1`.
+* {forward}`Subalgebra.integralClosureIndex_eq_one_iff`: a subalgebra contained in the integral
+  closure has index $`1` exactly when it is the integral closure.
 -/
 public section
 
@@ -41,22 +49,25 @@ namespace Subalgebra
 
 variable {E : Type*} [CommRing E]
 
-/-- The index `[𝓞_E : Λ]` of a `ℤ`-subalgebra `Λ` of a commutative ring `E` in the integral
-closure `𝓞_E` of `ℤ` in `E`: the relative index of `Λ` in `𝓞_E` as additive subgroups of `E`. It
-is `0` when `Λ ∩ 𝓞_E` has infinite index in `𝓞_E`; for an order in an étale `ℚ`-algebra it is
-finite (`TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`). -/
+/-- The index $`[\mathcal{O}_E : \Lambda]` of a $`\mathbb{Z}`-subalgebra {lean}`Λ` of a commutative
+ring {lean}`E` in the integral closure $`\mathcal{O}_E` of $`\mathbb{Z}` in {lean}`E`: the relative
+index of {lean}`Λ` in $`\mathcal{O}_E` as additive subgroups of {lean}`E`. It is $`0` when
+$`\Lambda \cap \mathcal{O}_E` has infinite index in $`\mathcal{O}_E`; for an order in an étale
+$`\mathbb{Q}`-algebra it is finite
+({name (scope := "TauCeti.RingTheory.IntegralOrder.Etale")}`TauCeti.IntegralOrder.IsOrder.integralClosureIndex_ne_zero`).
+-/
 noncomputable def integralClosureIndex (Λ : Subalgebra ℤ E) : ℕ :=
   (Subalgebra.toSubmodule Λ).toAddSubgroup.relIndex
     (Subalgebra.toSubmodule (integralClosure ℤ E)).toAddSubgroup
 
-/-- The index of `Λ` is its relative index in the integral closure. -/
+/-- The index of {lean}`Λ` is its relative index in the integral closure. -/
 theorem integralClosureIndex_def (Λ : Subalgebra ℤ E) :
     integralClosureIndex Λ = (Subalgebra.toSubmodule Λ).toAddSubgroup.relIndex
       (Subalgebra.toSubmodule (integralClosure ℤ E)).toAddSubgroup :=
   (rfl)
 
-/-- The index of `Λ` is the cardinality of the quotient of `𝓞_E` by the elements lying in `Λ`,
-that is, of `𝓞_E / Λ` when `Λ ≤ 𝓞_E`. -/
+/-- The index of {lean}`Λ` is the cardinality of the quotient of $`\mathcal{O}_E` by the elements
+lying in {lean}`Λ`, that is, of $`\mathcal{O}_E / \Lambda` when $`\Lambda \le \mathcal{O}_E`. -/
 theorem integralClosureIndex_eq_card (Λ : Subalgebra ℤ E) :
     integralClosureIndex Λ = Nat.card (integralClosure ℤ E ⧸
       (Subalgebra.toSubmodule Λ).comap (integralClosure ℤ E).val.toLinearMap) := by
@@ -66,7 +77,8 @@ theorem integralClosureIndex_eq_card (Λ : Subalgebra ℤ E) :
   -- (Mathlib's `Submodule.cardQuot_apply` is also proved by `rfl` for this reason)
   rfl
 
-/-- The index multiplies the integral closure into `Λ`: `[𝓞_E : Λ] • x ∈ Λ` for `x ∈ 𝓞_E`. -/
+/-- The index multiplies the integral closure into {lean}`Λ`:
+$`[\mathcal{O}_E : \Lambda] \cdot x \in \Lambda` for $`x \in \mathcal{O}_E`. -/
 theorem nsmul_integralClosureIndex_mem {Λ : Subalgebra ℤ E} {x : E}
     (hx : x ∈ integralClosure ℤ E) :
     integralClosureIndex Λ • x ∈ Λ := by

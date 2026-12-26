@@ -14,44 +14,48 @@ import TauCeti.RingTheory.Ideal.MinimalPrime.Polynomial
 import TauCeti.RingTheory.Localization.Finiteness
 import TauCeti.RingTheory.Localization.Integral
 import TauCeti.RingTheory.Unramified.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite normalization in a generic fibre smooth of dimension one
 
-Let `R` be an integrally closed Noetherian domain with fraction field `K`, for instance a possibly
-non-excellent discrete valuation ring, let `A` be a finite type `R`-algebra, and let
-`B = A[1/π]` for some `π : R`, viewed as a `K`-algebra. Suppose that `B` is reduced, that
-the residue field of every minimal prime of `B` is a transcendental extension of `K` with
-one-dimensional Kähler differentials, and that the special fibre `A ⧸ πA` has dimension at most
+Let $`R` be an integrally closed Noetherian domain with fraction field $`K`, for instance a possibly
+non-excellent discrete valuation ring, let $`A` be a finite type $`R`-algebra, and let
+$`B = A[1/\pi]` for some $`\pi : R`, viewed as a $`K`-algebra. Suppose that $`B` is reduced, that
+the residue field of every minimal prime of $`B` is a transcendental extension of $`K` with
+one-dimensional Kähler differentials, and that the special fibre $`A / \pi A` has dimension at most
 one. This is the situation of an affine chart of a model of a smooth curve over a discrete
-valuation ring. Then the integral closure of `A` in `B` is a finite `A`-module, without any
-excellence or Japanese hypothesis on `R`.
+valuation ring. Then the integral closure of $`A` in $`B` is a finite $`A`-module, without any
+excellence or Japanese hypothesis on $`R`.
 
-The proof is local on `Spec A`. Away from `π` the integral closure is `B` itself. At a maximal
-ideal `q` containing `π`, `TauCeti.exists_quasiFiniteAt_and_forall_isSeparable_adjoin` gives a
-coordinate `x : A` which is quasi-finite at `q` and separating on every component of `B`. Through
-`x`, the ring `B` becomes an `R[X]`-algebra which is torsion-free with finite étale generic fibre
-(`TauCeti.isTorsionFree_polynomial_of_forall_transcendental` and
-`TauCeti.etale_tensorProduct_polynomial_of_forall_isSeparable`). Since `R[X]` is an integrally
-closed Noetherian domain, the integral closure of `R[X]` in `B` is finite
-(`TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`), and Zariski's main theorem
-(`Algebra.QuasiFiniteAt.exists_notMem_finite_localizedModule_integralClosure`) makes the integral
-closure of `A` in `B` finite near `q`. This local step, for any coordinate quasi-finite at `q`
-and separating on every component of `B`, is
-`TauCeti.exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparable`.
+The proof is local on $`\operatorname{Spec} A`. Away from $`\pi` the integral closure is $`B`
+itself. At a maximal ideal $`q` containing $`\pi`,
+{name}`TauCeti.exists_quasiFiniteAt_and_forall_isSeparable_adjoin` gives a coordinate $`x : A` which
+is quasi-finite at $`q` and separating on every component of $`B`. Through $`x`, the ring $`B`
+becomes an $`R[X]`-algebra which is torsion-free with finite étale generic fibre
+({name}`TauCeti.isTorsionFree_polynomial_of_forall_transcendental` and
+{name}`TauCeti.etale_tensorProduct_polynomial_of_forall_isSeparable`). Since $`R[X]` is an
+integrally closed Noetherian domain, the integral closure of $`R[X]` in $`B` is finite
+({name}`TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`), and Zariski's main theorem
+({name}`Algebra.QuasiFiniteAt.exists_notMem_finite_localizedModule_integralClosure`) makes the
+integral closure of $`A` in $`B` finite near $`q`. This local step, for any coordinate quasi-finite
+at $`q` and separating on every component of $`B`, is
+{forward}`TauCeti.exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparable`.
 
 ## Main results
 
-* `TauCeti.exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparable`: a
-  coordinate quasi-finite at `q` and separating on every component of `B` makes the integral
-  closure of `A` in `B` finite near `q`.
-* `TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`:
-  the integral closure of `A` in `B = A[1/π]` is a finite `A`-module.
+* {forward}`TauCeti.exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparable`: a
+  coordinate quasi-finite at $`q` and separating on every component of $`B` makes the integral
+  closure of $`A` in $`B` finite near $`q`.
+* {forward}`TauCeti.finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one`:
+  the integral closure of $`A` in $`B = A[1/\pi]` is a finite $`A`-module.
 
 ## References
 
 * The Stacks Project, Lemma 55.8.2, https://stacks.math.columbia.edu/tag/0C2T.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 4.1.2 (normalization).
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 4.1.2 (normalization).
 -/
 
 public section
@@ -65,16 +69,17 @@ variable {R K A B : Type*} [CommRing R] [Field K] [Algebra R K] [CommRing A] [Al
   [CommRing B] [Algebra A B] [Algebra R B] [IsScalarTower R A B] [Algebra K B]
   [IsScalarTower R K B]
 
-/-- **A separating coordinate makes the integral closure finite near a point.** Let `R` be an
-integrally closed Noetherian domain with fraction field `K`, let `A` be a finite type
-`R`-algebra and `B` a reduced `A`-algebra which is also a `K`-algebra essentially of finite type.
-Let `x : A` be a coordinate whose image in the residue field of every minimal prime of `B` is a
-separating transcendental element over `K`, and such that `A` is quasi-finite over `R[X]` at a
-prime `q` through `x`. Then the integral closure of `A` in `B` is finite after inverting some
-`r ∉ q`.
+/-- *A separating coordinate makes the integral closure finite near a point.* Let {lean}`R` be an
+integrally closed Noetherian domain with fraction field {lean}`K`, let {lean}`A` be a finite type
+{lean}`R`-algebra and {lean}`B` a reduced {lean}`A`-algebra which is also a {lean}`K`-algebra
+essentially of finite type. Let $`x : A` be a coordinate whose image in the residue field of every
+minimal prime of {lean}`B` is a separating transcendental element over {lean}`K`, and such that
+{lean}`A` is quasi-finite over $`R[X]` at a prime {lean}`q` through {lean}`x`. Then the integral
+closure of {lean}`A` in {lean}`B` is finite after inverting some $`r \notin q`.
 
-Through `x`, the ring `B` is a torsion-free `R[X]`-algebra with finite étale generic fibre, so the
-integral closure of `R[X]` in `B` is finite, and Zariski's main theorem concludes. -/
+Through {lean}`x`, the ring {lean}`B` is a torsion-free $`R[X]`-algebra with finite étale generic
+fibre, so the integral closure of $`R[X]` in {lean}`B` is finite, and Zariski's main theorem
+concludes. -/
 theorem exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparable
     [IsNoetherianRing R] [IsIntegrallyClosed R] [IsFractionRing R K] [Algebra.FiniteType R A]
     [Algebra.EssFiniteType K B] [IsReduced B] (x : A) (q : Ideal A) [q.IsPrime]
@@ -118,13 +123,14 @@ theorem exists_notMem_finite_localizedModule_integralClosure_of_forall_isSeparab
   have := hx
   exact Algebra.QuasiFiniteAt.exists_notMem_finite_localizedModule_integralClosure (P := R[X]) q
 
-/-- **Finite normalization in a generically smooth curve.** Let `R` be an integrally closed
-Noetherian domain with fraction field `K`, for instance a discrete valuation ring, let `A` be a
-finite type `R`-algebra, and let `B = A[1/π]` for some `π : R`, carrying a compatible
-`K`-algebra structure. Suppose that `A ⧸ πA` has dimension at most one, that `B` is reduced, and
-that the residue field of every minimal prime of `B` is a transcendental extension of `K` with
-one-dimensional Kähler differentials. Then the integral closure of `A` in `B` is a finite
-`A`-module. No excellence or Japanese hypothesis on `R` is needed. -/
+/-- *Finite normalization in a generically smooth curve.* Let {lean}`R` be an integrally closed
+Noetherian domain with fraction field {lean}`K`, for instance a discrete valuation ring, let
+{lean}`A` be a finite type {lean}`R`-algebra, and let $`B = A[1/\pi]` for some $`\pi : R`, carrying
+a compatible {lean}`K`-algebra structure. Suppose that $`A / \pi A` has dimension at most one, that
+{lean}`B` is reduced, and that the residue field of every minimal prime of {lean}`B` is a
+transcendental extension of {lean}`K` with one-dimensional Kähler differentials. Then the integral
+closure of {lean}`A` in {lean}`B` is a finite {lean}`A`-module. No excellence or Japanese hypothesis
+on {lean}`R` is needed. -/
 theorem finite_integralClosure_of_forall_transcendental_and_finrank_kaehlerDifferential_eq_one
     [IsNoetherianRing R]
     [IsIntegrallyClosed R] [IsFractionRing R K] [Algebra.FiniteType R A]

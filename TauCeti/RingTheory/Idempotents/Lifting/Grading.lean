@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Idempotents.Lifting.Integral
 public import Mathlib.Algebra.DirectSum.Internal
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting idempotents in degree zero
 
@@ -21,10 +23,10 @@ public section
 variable {K A B F : Type*} [CommRing K] [IsArtinianRing K] [Ring A] [Algebra K A]
   [Mul B] [FunLike F A B] [MulHomClass F A B]
 
-/-- **Idempotents lift in degree zero.** Let `𝒜` grade a `K`-algebra `A` whose degree-zero part
-is integral over the Artinian commutative ring `K`. If `x` has degree zero and `f x` is
-idempotent for a multiplicative map `f`, then `f x = f e` for an idempotent `e` of degree
-zero. -/
+/-- *Idempotents lift in degree zero.* Let {lean}`𝒜` grade a {lean}`K`-algebra {lean}`A` whose
+degree-zero part is integral over the Artinian commutative ring {lean}`K`. If {lean}`x` has degree
+zero and {lean}`f x` is idempotent for a multiplicative map {lean}`f`, then $`f(x) = f(e)` for an
+idempotent $`e` of degree zero. -/
 theorem SetLike.GradeZero.exists_isIdempotentElem_map_eq {ι : Type*} [AddMonoid ι]
     (𝒜 : ι → Submodule K A) [SetLike.GradedMonoid 𝒜] [Algebra.IsIntegral K (𝒜 0)] (f : F)
     {x : A} (hx : x ∈ 𝒜 0) (hfx : IsIdempotentElem (f x)) :

@@ -14,6 +14,8 @@ import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Spectrum.Prime.Basic
 
+set_option doc.verso true
+
 /-!
 # Connecting minimal primes through prescribed points
 
@@ -38,7 +40,7 @@ namespace TauCeti.minimalPrimes
 
 variable {R : Type*} [CommSemiring R] {W W' : Set (PrimeSpectrum R)}
 
-/-- The graph on minimal primes joining distinct components that meet at a point of `W`. -/
+/-- The graph on minimal primes joining distinct components that meet at a point of {lean}`W`. -/
 def witnessGraph (W : Set (PrimeSpectrum R)) : SimpleGraph (minimalPrimes R) :=
   SimpleGraph.intersectionGraph fun P : minimalPrimes R ↦ {x : W | P.val ≤ x.val.asIdeal}
 
@@ -70,7 +72,7 @@ theorem exists_finite_witnessGraph_eq (hM : (minimalPrimes R).Finite)
   exact witnessGraph_adj.mpr ⟨e.fst_ne_snd, f e, Set.mem_range_self e, hle e⟩
 
 /-- For a nonempty finite family of components, the graph is connected precisely when the
-unions on the two sides of each nontrivial partition meet at some point of `W`. -/
+unions on the two sides of each nontrivial partition meet at some point of {lean}`W`. -/
 theorem connected_witnessGraph_iff [Nontrivial R] (hM : (minimalPrimes R).Finite) :
     (witnessGraph W).Connected ↔ ∀ C ⊆ minimalPrimes R, C.Nonempty →
       (minimalPrimes R \ C).Nonempty →
@@ -103,9 +105,9 @@ theorem connected_witnessGraph_iff [Nontrivial R] (hM : (minimalPrimes R).Finite
     refine witnessGraph_adj.mpr ⟨?_, x, hx, sup_le hA hB⟩
     exact fun he ↦ hbc ⟨A, ha, congrArg Subtype.val he⟩
 
-/-- If `R` has finitely many minimal primes and every irreducible closed subset of dimension
-at least `d` meets `W`, a connectedness dimension of at least `d` connects the components
-through `W`. The points of `W` themselves may have much smaller dimension. -/
+/-- If {lean}`R` has finitely many minimal primes and every irreducible closed subset of dimension
+at least {lean}`d` meets {lean}`W`, a connectedness dimension of at least {lean}`d` connects the
+components through {lean}`W`. The points of {lean}`W` themselves may have much smaller dimension. -/
 theorem connected_witnessGraph_of_le_ringConnectednessDim
     {R : Type*} [CommRing R] {W : Set (PrimeSpectrum R)}
     (hM : (minimalPrimes R).Finite) {d : ℕ} (hd : (d : WithBot ℕ∞) ≤ ringConnectednessDim R)
@@ -119,9 +121,9 @@ theorem connected_witnessGraph_of_le_ringConnectednessDim
   obtain ⟨x, hx, hpx⟩ := hw p hdim
   exact ⟨x, hx, hp.trans ((asIdeal_le_asIdeal p x).mpr hpx)⟩
 
-/-- Suppose every component through a witness in `V(J)` lies in `V(J)`.
-If one component lies in `V(J)` and the graph is connected, then the whole spectrum lies
-in `V(J)`. This requires no finiteness assumption once connectedness is known. -/
+/-- Suppose every component through a witness in $`V(J)` lies in $`V(J)`.
+If one component lies in $`V(J)` and the graph is connected, then the whole spectrum lies
+in $`V(J)`. This requires no finiteness assumption once connectedness is known. -/
 theorem _root_.SimpleGraph.Connected.le_nilradical_of_witnessGraph (hc : (witnessGraph W).Connected)
     {J : Ideal R} (hseed : ∃ P ∈ minimalPrimes R, J ≤ P)
     (hgen : ∀ x ∈ W, J ≤ x.asIdeal → ∀ P ∈ minimalPrimes R, P ≤ x.asIdeal → J ≤ P) :

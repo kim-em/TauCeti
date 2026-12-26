@@ -8,22 +8,26 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
+set_option doc.verso true
+
 /-!
 # Principal left ideals in a quotient ring
 
-For a two-sided ideal `I` of a ring `A`, the quotient map restricts to a surjection from `Ae`
-to `(A/I) ē`. Its kernel is `I ∩ Ae`. If `e` is idempotent, this intersection is exactly `Ie`,
-so the vertex projectives of a bound quiver are obtained from the path-algebra projectives by
-imposing the relations on them. The comparison is `A`-linear, with the target acted on through
-the quotient map.
+For a two-sided ideal $`I` of a ring $`A`, the quotient map restricts to a surjection from $`Ae` to
+$`(A/I)\bar{e}`. Its kernel is $`I \cap Ae`. If $`e` is idempotent, this intersection is exactly
+$`Ie`, so the vertex projectives of a bound quiver are obtained from the path-algebra projectives by
+imposing the relations on them. The comparison is $`A`-linear, with the target acted on through the
+quotient map.
 
-The generator `e` is the first argument, as in `TauCeti.spanSingletonGenerator e`.
-Use `TauCeti.spanSingletonQuotientMap e I` for the restriction and
-`TauCeti.spanSingletonRelationMap e I` for right multiplication of the relations by `e`.
-The kernel is characterized by `TauCeti.ker_spanSingletonQuotientMap e I`; when `e` is
-idempotent, `TauCeti.range_spanSingletonRelationMap e I` identifies it with the relation-map range.
+The generator $`e` is the first argument, as in {name}`TauCeti.spanSingletonGenerator` applied to
+$`e`. Use {forward}`TauCeti.spanSingletonQuotientMap` applied to $`e` and $`I` for the restriction
+and {forward}`TauCeti.spanSingletonRelationMap` applied to $`e` and $`I` for right multiplication
+of the relations by $`e`. The kernel is characterized by
+{forward}`TauCeti.ker_spanSingletonQuotientMap` applied to $`e` and $`I`;
+when $`e` is idempotent, {forward}`TauCeti.range_spanSingletonRelationMap` applied to $`e` and $`I`
+identifies it with the relation-map range.
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Chapter III, Section 2, for vertex projectives of bound quivers.
 -/
 
@@ -33,8 +37,8 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A] (e : A) (I : Ideal A) [I.IsTwoSided]
 
-/-- The restriction of the quotient map to the principal left ideal `Ae`. The target is an
-`A`-module through the quotient map `A → A/I`. -/
+/-- The restriction of the quotient map to the principal left ideal $`Ae`. The target is an
+{lean}`A`-module through the quotient map $`A \to A/I`. -/
 noncomputable def spanSingletonQuotientMap :
     (Ideal.span {e} : Ideal A) →ₗ[A] (Ideal.span {Ideal.Quotient.mk I e} : Ideal (A ⧸ I)) :=
   LinearMap.codRestrict
@@ -56,7 +60,7 @@ theorem spanSingletonQuotientMap_surjective :
   refine ⟨⟨a * e, Ideal.mem_span_singleton'.mpr ⟨a, rfl⟩⟩, Subtype.ext ?_⟩
   simpa only [coe_spanSingletonQuotientMap, map_mul] using hb
 
-/-- The restricted quotient map kills exactly the elements of `Ae` lying in `I`. -/
+/-- The restricted quotient map kills exactly the elements of $`Ae` lying in {lean}`I`. -/
 theorem ker_spanSingletonQuotientMap :
     LinearMap.ker (spanSingletonQuotientMap e I) = Submodule.comap (Ideal.span {e}).subtype I := by
   ext x
@@ -64,7 +68,7 @@ theorem ker_spanSingletonQuotientMap :
   rw [← Subtype.val_inj, coe_spanSingletonQuotientMap, Submodule.coe_zero,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The relation map `I → Ae`, given by right multiplication by `e`. Its range is `Ie`. -/
+/-- The relation map $`I \to Ae`, given by right multiplication by {lean}`e`. Its range is $`Ie`. -/
 def spanSingletonRelationMap : I →ₗ[A] (Ideal.span {e} : Ideal A) :=
   LinearMap.codRestrict (Ideal.span {e}) ((LinearMap.mulRight A e).domRestrict I)
     fun x => Ideal.mem_span_singleton'.mpr ⟨x, rfl⟩
@@ -74,7 +78,7 @@ omit [I.IsTwoSided] in
 theorem coe_spanSingletonRelationMap (x : I) :
     (spanSingletonRelationMap e I x : A) = (x : A) * e := (rfl)
 
-/-- For an idempotent, the kernel is precisely `Ie`, rather than just `I ∩ Ae`. -/
+/-- For an idempotent, the kernel is precisely $`Ie`, rather than just $`I \cap Ae`. -/
 theorem range_spanSingletonRelationMap (he : IsIdempotentElem e) :
     LinearMap.range (spanSingletonRelationMap e I) =
       Submodule.comap (Ideal.span {e}).subtype I := by

@@ -8,34 +8,40 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import TauCeti.RingTheory.LocalRing.ResidueField.Map
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent spaces of local rings under local homomorphisms
 
-A local ring homomorphism `f : R →+* S` induces a semilinear map between cotangent spaces
-`IsLocalRing.cotangentSpaceMap f : CotangentSpace R →ₛₗ[ResidueField.map f] CotangentSpace S`
-over the induced map of residue fields (`IsLocalRing.mapCotangent_residue_smul`). In particular, a
-ring isomorphism `σ : R ≃+* S` between local rings induces a semilinear equivalence
-`IsLocalRing.cotangentSpaceEquiv σ : CotangentSpace R ≃ₛₗ[ResidueField.mapEquiv σ] CotangentSpace S`
-between their cotangent spaces over the induced isomorphism of residue fields; this semilinear
-equivalence preserves cardinal-valued dimension (`Module.rank`) and yields equality of
-`Module.finrank` over the residue field (which agrees with dimension in the finite-dimensional
+A local ring homomorphism $`f : R \to_{+*} S` induces a semilinear map
+{forward}`IsLocalRing.cotangentSpaceMap` of $`f` between the cotangent spaces
+({name}`IsLocalRing.CotangentSpace`) of $`R` and $`S`, over the induced map of residue fields
+{name}`IsLocalRing.ResidueField.map` of $`f` ({forward}`IsLocalRing.mapCotangent_residue_smul`). In
+particular, a ring isomorphism $`\sigma : R \simeq_{+*} S` between local rings induces a semilinear
+equivalence {forward}`IsLocalRing.cotangentSpaceEquiv` of $`\sigma` between their cotangent spaces
+over the induced isomorphism of residue fields {name}`IsLocalRing.ResidueField.mapEquiv` of
+$`\sigma`; this semilinear
+equivalence preserves cardinal-valued dimension ({name}`Module.rank`) and yields equality of
+{name}`Module.finrank` over the residue field (which agrees with dimension in the finite-dimensional
 case).
 
 ## Main declarations
 
-* `IsLocalRing.mapCotangent_residue_smul`: `Ideal.mapCotangent` is compatible with scalar
-  multiplication by `IsLocalRing.residue`.
-* `IsLocalRing.cotangentSpaceMap`: a local ring homomorphism induces a semilinear map between
-  cotangent spaces over `IsLocalRing.ResidueField.map`, respecting identity and composition.
-* `IsLocalRing.cotangentSpaceMap_surjective`: a surjective local ring homomorphism induces a
-  surjective map of cotangent spaces.
-* `IsLocalRing.cotangentSpaceEquiv`: a ring isomorphism between local rings induces a semilinear
-  equivalence between their cotangent spaces over `IsLocalRing.ResidueField.mapEquiv`, respecting
-  identity, composition, and inversion.
-* `IsLocalRing.finrank_cotangentSpace_eq_of_ringEquiv`: a ring isomorphism between local rings
-  preserves `Module.finrank` of the cotangent space over the residue field (which equals dimension
-  in the finite-dimensional case).
+* {forward}`IsLocalRing.mapCotangent_residue_smul`: {name}`Ideal.mapCotangent` is compatible with
+  scalar multiplication by {name}`IsLocalRing.residue`.
+* {forward}`IsLocalRing.cotangentSpaceMap`: a local ring homomorphism induces a semilinear map
+  between cotangent spaces over {name}`IsLocalRing.ResidueField.map`, respecting identity and
+  composition.
+* {forward}`IsLocalRing.cotangentSpaceMap_surjective`: a surjective local ring homomorphism induces
+  a surjective map of cotangent spaces.
+* {forward}`IsLocalRing.cotangentSpaceEquiv`: a ring isomorphism between local rings induces a
+  semilinear equivalence between their cotangent spaces over
+  {name}`IsLocalRing.ResidueField.mapEquiv`, respecting identity, composition, and inversion.
+* {forward}`IsLocalRing.finrank_cotangentSpace_eq_of_ringEquiv`: a ring isomorphism between local
+  rings preserves {name}`Module.finrank` of the cotangent space over the residue field (which equals
+  dimension in the finite-dimensional case).
 -/
 
 public section
@@ -58,7 +64,7 @@ theorem mapCotangent_residue_smul {R S : Type*} [CommRing R] [CommRing S]
   exact congrArg (Ideal.toCotangent _) (Subtype.ext (map_mul f r m))
 
 /-- A local ring homomorphism between local rings induces a semilinear map between their
-cotangent spaces over `ResidueField.map f`. -/
+cotangent spaces over {lean}`ResidueField.map f`. -/
 def cotangentSpaceMap {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (f : R →+* S) [IsLocalHom f] :
     CotangentSpace R →ₛₗ[ResidueField.map f] CotangentSpace S where
@@ -69,7 +75,8 @@ def cotangentSpaceMap {R S : Type*} [CommRing R] [CommRing S]
     obtain ⟨r, rfl⟩ := residue_surjective r
     exact mapCotangent_residue_smul f _ r v
 
-/-- On `Ideal.toCotangent` representatives, `cotangentSpaceMap` acts by applying `f`. -/
+/-- On {name}`Ideal.toCotangent` representatives, {name}`cotangentSpaceMap` acts by applying
+{lean}`f`. -/
 @[simp]
 theorem cotangentSpaceMap_toCotangent {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (f : R →+* S) [IsLocalHom f] (x : maximalIdeal R) :
@@ -77,7 +84,8 @@ theorem cotangentSpaceMap_toCotangent {R S : Type*} [CommRing R] [CommRing S]
       Ideal.toCotangent (maximalIdeal S) ⟨f x, map_nonunit f x x.property⟩ :=
   Ideal.mapCotangent_toCotangent (maximalIdeal R) (maximalIdeal S) f.toIntAlgHom _ x
 
-/-- `cotangentSpaceMap f` agrees with `Ideal.mapCotangent` on arbitrary cotangent vectors. -/
+/-- {lean}`cotangentSpaceMap f` agrees with {name}`Ideal.mapCotangent` on arbitrary cotangent
+vectors. -/
 theorem cotangentSpaceMap_apply {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (f : R →+* S) [IsLocalHom f] (v : CotangentSpace R) :
     cotangentSpaceMap f v =
@@ -87,8 +95,8 @@ theorem cotangentSpaceMap_apply {R S : Type*} [CommRing R] [CommRing S]
   exact (cotangentSpaceMap_toCotangent f x).trans
     (Ideal.mapCotangent_toCotangent (maximalIdeal R) (maximalIdeal S) f.toIntAlgHom _ x).symm
 
-/-- A surjective local ring homomorphism induces a surjective map of cotangent spaces: every
-element of the maximal ideal of `S` is the image of an element of the maximal ideal of `R`. -/
+/-- A surjective local ring homomorphism induces a surjective map of cotangent spaces: every element
+of the maximal ideal of {lean}`S` is the image of an element of the maximal ideal of {lean}`R`. -/
 theorem cotangentSpaceMap_surjective {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] {f : R →+* S} [IsLocalHom f] (hf : Function.Surjective f) :
     Function.Surjective (cotangentSpaceMap f) := by
@@ -98,7 +106,7 @@ theorem cotangentSpaceMap_surjective {R S : Type*} [CommRing R] [CommRing S]
   have hx : x ∈ maximalIdeal R := fun hu ↦ hy (hu.map f)
   exact ⟨Ideal.toCotangent _ ⟨x, hx⟩, cotangentSpaceMap_toCotangent f ⟨x, hx⟩⟩
 
-/-- The cotangent map induced by the identity ring homomorphism is `LinearMap.id'`. -/
+/-- The cotangent map induced by the identity ring homomorphism is {name}`LinearMap.id'`. -/
 theorem cotangentSpaceMap_id {R : Type*} [CommRing R] [IsLocalRing R] :
     cotangentSpaceMap (RingHom.id R) =
       (LinearMap.id' : CotangentSpace R →ₛₗ[ResidueField.map (RingHom.id R)] CotangentSpace R) := by
@@ -106,7 +114,8 @@ theorem cotangentSpaceMap_id {R : Type*} [CommRing R] [IsLocalRing R] :
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ v
   simp
 
-/-- Equal local ring homomorphisms have the same pointwise action under `cotangentSpaceMap`. -/
+/-- Equal local ring homomorphisms have the same pointwise action under {name}`cotangentSpaceMap`.
+-/
 theorem cotangentSpaceMap_congr_apply {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] {f g : R →+* S} [IsLocalHom f] [IsLocalHom g]
     (h : f = g) (m : CotangentSpace R) :
@@ -114,7 +123,7 @@ theorem cotangentSpaceMap_congr_apply {R S : Type*} [CommRing R] [CommRing S]
   subst g
   rfl
 
-/-- Applying `cotangentSpaceMap` to the identity ring homomorphism is the identity on the
+/-- Applying {name}`cotangentSpaceMap` to the identity ring homomorphism is the identity on the
 cotangent space. -/
 @[simp]
 theorem cotangentSpaceMap_id_apply {R : Type*} [CommRing R] [IsLocalRing R]
@@ -123,7 +132,7 @@ theorem cotangentSpaceMap_id_apply {R : Type*} [CommRing R] [IsLocalRing R]
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ v
   simp
 
-/-- `cotangentSpaceMap` respects composition of local ring homomorphisms. -/
+/-- {name}`cotangentSpaceMap` respects composition of local ring homomorphisms. -/
 theorem cotangentSpaceMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing T] (g : S →+* T) (f : R →+* S)
     [IsLocalHom g] [IsLocalHom f] :
@@ -132,7 +141,7 @@ theorem cotangentSpaceMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRi
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ v
   simp
 
-/-- Pointwise, `cotangentSpaceMap` respects composition of local ring homomorphisms. -/
+/-- Pointwise, {name}`cotangentSpaceMap` respects composition of local ring homomorphisms. -/
 @[simp]
 theorem cotangentSpaceMap_comp_apply {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing T] (g : S →+* T) (f : R →+* S)
@@ -141,7 +150,7 @@ theorem cotangentSpaceMap_comp_apply {R S T : Type*} [CommRing R] [CommRing S] [
   DFunLike.congr_fun (cotangentSpaceMap_comp g f) v
 
 /-- A ring isomorphism between local rings induces a semilinear equivalence between their
-cotangent spaces over `ResidueField.mapEquiv σ`. -/
+cotangent spaces over {lean}`ResidueField.mapEquiv σ`. -/
 noncomputable def cotangentSpaceEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) :
     CotangentSpace R ≃ₛₗ[(ResidueField.mapEquiv σ : ResidueField R →+* ResidueField S)]
@@ -162,14 +171,16 @@ noncomputable def cotangentSpaceEquiv {R S : Type*} [CommRing R] [CommRing S]
         ((cotangentSpaceMap_comp_apply (σ.symm : S →+* R) (σ : R →+* S) _).symm.trans
           (by simp)))
 
-/-- The underlying semilinear map of `cotangentSpaceEquiv σ` is `cotangentSpaceMap σ`. -/
+/-- The underlying semilinear map of {lean}`cotangentSpaceEquiv σ` is
+{lean}`cotangentSpaceMap (σ : R →+* S)`. -/
 @[simp]
 theorem cotangentSpaceEquiv_toLinearMap {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) :
     (cotangentSpaceEquiv σ).toLinearMap = cotangentSpaceMap (σ : R →+* S) :=
   LinearEquiv.toLinearMap_ofLinearMap _ _ _ _
 
-/-- On `Ideal.toCotangent` representatives, `cotangentSpaceEquiv` acts by applying `σ`. -/
+/-- On {name}`Ideal.toCotangent` representatives, {name}`cotangentSpaceEquiv` acts by applying
+{lean}`σ`. -/
 @[simp]
 theorem cotangentSpaceEquiv_toCotangent {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) (x : maximalIdeal R) :
@@ -177,8 +188,8 @@ theorem cotangentSpaceEquiv_toCotangent {R S : Type*} [CommRing R] [CommRing S]
       Ideal.toCotangent (maximalIdeal S) ⟨σ x, map_nonunit (σ : R →+* S) x x.property⟩ :=
   cotangentSpaceMap_toCotangent (σ : R →+* S) x
 
-/-- On `Ideal.toCotangent` representatives, `(cotangentSpaceEquiv σ).symm` acts by applying
-`σ.symm`. -/
+/-- On {name}`Ideal.toCotangent` representatives, {lean}`(cotangentSpaceEquiv σ).symm` acts by
+applying {lean}`σ.symm`. -/
 @[simp]
 theorem cotangentSpaceEquiv_symm_toCotangent {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) (y : maximalIdeal S) :
@@ -187,7 +198,7 @@ theorem cotangentSpaceEquiv_symm_toCotangent {R S : Type*} [CommRing R] [CommRin
         ⟨σ.symm y, map_nonunit (σ.symm : S →+* R) y y.property⟩ :=
   cotangentSpaceMap_toCotangent (σ.symm : S →+* R) y
 
-/-- The inverse of `cotangentSpaceEquiv σ` is `cotangentSpaceEquiv σ.symm`. -/
+/-- The inverse of {lean}`cotangentSpaceEquiv σ` is {lean}`cotangentSpaceEquiv σ.symm`. -/
 theorem cotangentSpaceEquiv_symm {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) :
     (cotangentSpaceEquiv σ).symm = cotangentSpaceEquiv σ.symm := by
@@ -196,7 +207,7 @@ theorem cotangentSpaceEquiv_symm {R S : Type*} [CommRing R] [CommRing S]
   exact (cotangentSpaceEquiv_symm_toCotangent σ y).trans
     (cotangentSpaceEquiv_toCotangent σ.symm y).symm
 
-/-- Applying `cotangentSpaceEquiv` to the identity ring equivalence is the identity on the
+/-- Applying {name}`cotangentSpaceEquiv` to the identity ring equivalence is the identity on the
 cotangent space. -/
 @[simp]
 theorem cotangentSpaceEquiv_refl_apply {R : Type*} [CommRing R] [IsLocalRing R]
@@ -206,13 +217,13 @@ theorem cotangentSpaceEquiv_refl_apply {R : Type*} [CommRing R] [IsLocalRing R]
   simp only [cotangentSpaceEquiv_toCotangent]
   simp
 
-/-- As a semilinear map, `cotangentSpaceEquiv (RingEquiv.refl R)` is `LinearMap.id'`. -/
+/-- As a semilinear map, {lean}`cotangentSpaceEquiv (RingEquiv.refl R)` is {name}`LinearMap.id'`. -/
 theorem cotangentSpaceEquiv_refl_toLinearMap {R : Type*} [CommRing R] [IsLocalRing R] :
     (cotangentSpaceEquiv (RingEquiv.refl R)).toLinearMap = LinearMap.id' := by
   ext v
   simp only [LinearEquiv.coe_toLinearMap, LinearMap.id'_apply, cotangentSpaceEquiv_refl_apply]
 
-/-- Pointwise, `cotangentSpaceEquiv` respects composition of ring equivalences. -/
+/-- Pointwise, {name}`cotangentSpaceEquiv` respects composition of ring equivalences. -/
 @[simp]
 theorem cotangentSpaceEquiv_trans_apply {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing T] (σ : R ≃+* S) (τ : S ≃+* T)
@@ -221,7 +232,7 @@ theorem cotangentSpaceEquiv_trans_apply {R S T : Type*} [CommRing R] [CommRing S
   obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ v
   simp
 
-/-- `cotangentSpaceEquiv` respects composition of ring equivalences. -/
+/-- {name}`cotangentSpaceEquiv` respects composition of ring equivalences. -/
 theorem cotangentSpaceEquiv_trans {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing T] (σ : R ≃+* S) (τ : S ≃+* T) :
     cotangentSpaceEquiv (σ.trans τ) =
@@ -229,9 +240,9 @@ theorem cotangentSpaceEquiv_trans {R S T : Type*} [CommRing R] [CommRing S] [Com
   ext v
   exact (cotangentSpaceEquiv_trans_apply σ τ v).trans (LinearEquiv.trans_apply v).symm
 
-/-- A ring isomorphism between local rings preserves `Module.finrank` of the cotangent space over
-the residue field (which equals dimension in the finite-dimensional case); cardinal-valued
-dimension is preserved by the semilinear equivalence `IsLocalRing.cotangentSpaceEquiv`. -/
+/-- A ring isomorphism between local rings preserves {name}`Module.finrank` of the cotangent space
+over the residue field (which equals dimension in the finite-dimensional case); cardinal-valued
+dimension is preserved by the semilinear equivalence {name}`IsLocalRing.cotangentSpaceEquiv`. -/
 theorem finrank_cotangentSpace_eq_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (σ : R ≃+* S) :
     Module.finrank (ResidueField R) (CotangentSpace R) =

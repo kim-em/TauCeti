@@ -10,49 +10,55 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.RingTheory.IntegralOrder.RightOrder
 import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of lattices, and principal and invertible lattices
 
-Let `R` be a domain with fraction field `F` and `E` an `F`-algebra, not necessarily commutative,
-for instance a quaternion algebra. The product `I J` of two `R`-lattices in `E` is the `R`-span of
-the products of their elements (Mathlib's `Submodule.mul`); it is again a lattice
-(`Submodule.IsFullLattice.mul`), and its left and right orders contain `O_l(I)` and `O_r(J)`.
+Let $`R` be a domain with fraction field $`F` and $`E` an $`F`-algebra, not necessarily commutative,
+for instance a quaternion algebra. The product $`I J` of two $`R`-lattices in $`E` is the $`R`-span
+of the products of their elements (Mathlib's {name}`Submodule.mul`); it is again a lattice
+({name}`Submodule.IsFullLattice.mul`), and its left and right orders contain $`O_l(I)` and
+$`O_r(J)`.
 
-A lattice `I` is *principal* when `I = O_l(I) u` for a unit `u` of `E`; then also `I = u O_r(I)`,
-since `O_r(O_l(I) u) = u⁻¹ O_l(I) u`. A lattice `I` is *invertible* when some lattice `I'`
-satisfies `I I' = O_l(I)` and `I' I = O_r(I)`. A principal lattice `I = O_l(I) u` is invertible,
-with inverse `u⁻¹ O_l(I)`. Invertibility is transported by isomorphisms of `F`-algebras and by
-passage to the opposite algebra, which exchanges left and right orders; together these give
-invariance under anti-automorphisms such as quaternion conjugation.
+A lattice $`I` is _principal_ when $`I = O_l(I) u` for a unit $`u` of $`E`; then also
+$`I = u O_r(I)`, since $`O_r(O_l(I) u) = u^{-1} O_l(I) u`. A lattice $`I` is _invertible_ when some
+lattice $`I'` satisfies $`I I' = O_l(I)` and $`I' I = O_r(I)`. A principal lattice $`I = O_l(I) u`
+is invertible, with inverse $`u^{-1} O_l(I)`. Invertibility is transported by isomorphisms of
+$`F`-algebras and by passage to the opposite algebra, which exchanges left and right orders;
+together these give invariance under anti-automorphisms such as quaternion conjugation.
 
-These lattices are the fractional ideals of the arithmetic of a noncommutative order `O`: the
-right fractional `O`-ideals are the lattices `I` with `O ≤ O_r(I)`, and the invertible ones with
-`O_r(I) = O` represent the right ideal classes of `O`.
+These lattices are the fractional ideals of the arithmetic of a noncommutative order $`O`: the right
+fractional $`O`-ideals are the lattices $`I` with $`O \le O_r(I)`, and the invertible ones with
+$`O_r(I) = O` represent the right ideal classes of $`O`.
 
 ## Main definitions
 
-* `Submodule.IsPrincipalLattice F I`: `I` is a full `R`-lattice with `I = O_l(I) u` for a unit `u`.
-* `Submodule.IsInvertibleLattice F I`: `I` is a full `R`-lattice and some full `R`-lattice `I'`
-  satisfies `I I' = O_l(I)` and `I' I = O_r(I)`.
+* {forward}`Submodule.IsPrincipalLattice` applied to $`F` and $`I`: $`I` is a full $`R`-lattice with
+  $`I = O_l(I) u` for a unit $`u`.
+* {forward}`Submodule.IsInvertibleLattice` applied to $`F` and $`I`: $`I` is a full $`R`-lattice and
+  some full $`R`-lattice $`I'` satisfies $`I I' = O_l(I)` and $`I' I = O_r(I)`.
 
 ## Main results
 
-* `Submodule.eq_span_singleton_mul_rightOrder`: if `I = O_l(I) u` then `I = u O_r(I)`, and
-  `Submodule.isPrincipalLattice_iff_right` is the resulting right-handed characterisation.
-* `Subalgebra.isPrincipalLattice_toSubmodule`: an order is a principal lattice.
-* `Submodule.IsPrincipalLattice.isInvertibleLattice`: a principal lattice is invertible, the
-  inverse of `I = O_l(I) u` being `u⁻¹ O_l(I)`
-  (`Submodule.mul_span_singleton_inv_mul_leftOrder` and
-  `Submodule.span_singleton_inv_mul_leftOrder_mul`).
-* `Submodule.isInvertibleLattice_map_iff`: invertibility is invariant under isomorphisms of
-  `F`-algebras.
-* `Submodule.isInvertibleLattice_map_op_iff`: invertibility is invariant under passage to the
-  opposite algebra.
+* {forward}`Submodule.eq_span_singleton_mul_rightOrder`: if $`I = O_l(I) u` then $`I = u O_r(I)`,
+  and {forward}`Submodule.isPrincipalLattice_iff_right` is the resulting right-handed
+  characterisation.
+* {forward}`Subalgebra.isPrincipalLattice_toSubmodule`: an order is a principal lattice.
+* {forward}`Submodule.IsPrincipalLattice.isInvertibleLattice`: a principal lattice is invertible,
+  the inverse of $`I = O_l(I) u` being $`u^{-1} O_l(I)`
+  ({forward}`Submodule.mul_span_singleton_inv_mul_leftOrder` and
+  {forward}`Submodule.span_singleton_inv_mul_leftOrder_mul`).
+* {forward}`Submodule.isInvertibleLattice_map_iff`: invertibility is invariant under isomorphisms of
+  $`F`-algebras.
+* {forward}`Submodule.isInvertibleLattice_map_op_iff`: invertibility is invariant under passage to
+  the opposite algebra.
 
 ## References
 
-* J. Voight, *Quaternion algebras*, Definitions 16.2.1 and 16.5.1, Lemma 16.2.4 and
+* J. Voight, _Quaternion algebras_, Definitions 16.2.1 and 16.5.1, Lemma 16.2.4 and
   Paragraph 16.2.5.
 -/
 
@@ -66,8 +72,8 @@ section Principal
 
 variable {R E : Type*} [CommSemiring R] [Semiring E] [Algebra R E]
 
-/-- If `I = O_l(I) u` for a unit `u`, then `I = u O_r(I)`: indeed `O_r(O u) = u⁻¹ O u` for a
-subalgebra `O`. -/
+/-- If $`I = O_l(I) u` for a unit {lean}`u`, then $`I = u O_r(I)`: indeed $`O_r(O u) = u^{-1} O u`
+for a subalgebra $`O`. -/
 theorem eq_span_singleton_mul_rightOrder {I : Submodule R E} {u : Eˣ}
     (h : I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)}) :
     I = span R {(u : E)} * Subalgebra.toSubmodule I.rightOrder := by
@@ -81,8 +87,8 @@ theorem eq_span_singleton_mul_rightOrder {I : Submodule R E} {u : Eˣ}
   · simp [← hwy, mul_assoc]
   · simp [← hzy, mul_assoc]
 
-/-- If `I = u O_r(I)` for a unit `u`, then `I = O_l(I) u`: indeed `O_l(u O) = u O u⁻¹` for a
-subalgebra `O`. -/
+/-- If $`I = u O_r(I)` for a unit {lean}`u`, then $`I = O_l(I) u`: indeed $`O_l(u O) = u O u^{-1}`
+for a subalgebra $`O`. -/
 theorem eq_leftOrder_mul_span_singleton {I : Submodule R E} {u : Eˣ}
     (h : I = span R {(u : E)} * Subalgebra.toSubmodule I.rightOrder) :
     I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)} := by
@@ -96,7 +102,8 @@ theorem eq_leftOrder_mul_span_singleton {I : Submodule R E} {u : Eˣ}
   · simp [← hwy, mul_assoc]
   · simp [← hzy, mul_assoc]
 
-/-- If `I = O_l(I) u`, then `u⁻¹ O_l(I)` is a right inverse of `I`: `I (u⁻¹ O_l(I)) = O_l(I)`. -/
+/-- If $`I = O_l(I) u`, then $`u^{-1} O_l(I)` is a right inverse of {lean}`I`:
+$`I (u^{-1} O_l(I)) = O_l(I)`. -/
 theorem mul_span_singleton_inv_mul_leftOrder {I : Submodule R E} {u : Eˣ}
     (h : I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)}) :
     I * (span R {((u⁻¹ : Eˣ) : E)} * Subalgebra.toSubmodule I.leftOrder) =
@@ -105,7 +112,8 @@ theorem mul_span_singleton_inv_mul_leftOrder {I : Submodule R E} {u : Eˣ}
   rw [← mul_assoc, mul_assoc _ (span R {(u : E)}), span_singleton_mul_span_singleton_inv, mul_one]
   exact (Subalgebra.isIdempotentElem_toSubmodule _).eq
 
-/-- If `I = O_l(I) u`, then `u⁻¹ O_l(I)` is a left inverse of `I`: `(u⁻¹ O_l(I)) I = O_r(I)`. -/
+/-- If $`I = O_l(I) u`, then $`u^{-1} O_l(I)` is a left inverse of {lean}`I`:
+$`(u^{-1} O_l(I)) I = O_r(I)`. -/
 theorem span_singleton_inv_mul_leftOrder_mul {I : Submodule R E} {u : Eˣ}
     (h : I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)}) :
     span R {((u⁻¹ : Eˣ) : E)} * Subalgebra.toSubmodule I.leftOrder * I =
@@ -121,33 +129,34 @@ section Definitions
 variable {R : Type*} (F : Type*) {E : Type*} [CommRing R] [CommRing F] [Ring E] [Algebra R F]
   [Algebra F E] [Algebra R E] [IsScalarTower R F E]
 
-/-- A full `R`-lattice `I` in `E` is **principal** if `I = O_l(I) u` for a unit `u` of `E`; then
-also `I = u O_r(I)` (`Submodule.isPrincipalLattice_iff_right`). -/
+/-- A full {lean}`R`-lattice {lean}`I` in {lean}`E` is *principal* if $`I = O_l(I) u` for a unit
+$`u` of {lean}`E`; then also $`I = u O_r(I)` ({forward}`Submodule.isPrincipalLattice_iff_right`). -/
 def IsPrincipalLattice (I : Submodule R E) : Prop :=
   I.IsFullLattice F ∧ ∃ u : Eˣ, I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)}
 
-/-- A full `R`-lattice `I` in `E` is **invertible** if some full `R`-lattice `I'` satisfies
-`I I' = O_l(I)` and `I' I = O_r(I)`. -/
+/-- A full {lean}`R`-lattice {lean}`I` in {lean}`E` is *invertible* if some full {lean}`R`-lattice
+$`I'` satisfies $`I I' = O_l(I)` and $`I' I = O_r(I)`. -/
 def IsInvertibleLattice (I : Submodule R E) : Prop :=
   I.IsFullLattice F ∧ ∃ I' : Submodule R E, I'.IsFullLattice F ∧
     I * I' = Subalgebra.toSubmodule I.leftOrder ∧ I' * I = Subalgebra.toSubmodule I.rightOrder
 
 variable {F} {I : Submodule R E}
 
-/-- A full lattice `I` is principal exactly when `I = O_l(I) u` for a unit `u` of `E`. -/
+/-- A full lattice {lean}`I` is principal exactly when $`I = O_l(I) u` for a unit $`u` of {lean}`E`.
+-/
 theorem isPrincipalLattice_iff : I.IsPrincipalLattice F ↔
     I.IsFullLattice F ∧ ∃ u : Eˣ, I = Subalgebra.toSubmodule I.leftOrder * span R {(u : E)} :=
   Iff.rfl
 
-/-- **Principal lattices, right-handed.** A full lattice `I` is principal exactly when
-`I = u O_r(I)` for a unit `u` of `E`. -/
+/-- *Principal lattices, right-handed.* A full lattice {lean}`I` is principal exactly when
+$`I = u O_r(I)` for a unit $`u` of {lean}`E`. -/
 theorem isPrincipalLattice_iff_right : I.IsPrincipalLattice F ↔
     I.IsFullLattice F ∧ ∃ u : Eˣ, I = span R {(u : E)} * Subalgebra.toSubmodule I.rightOrder :=
   and_congr_right fun _ => ⟨fun ⟨u, h⟩ => ⟨u, eq_span_singleton_mul_rightOrder h⟩,
     fun ⟨u, h⟩ => ⟨u, eq_leftOrder_mul_span_singleton h⟩⟩
 
-/-- A full lattice `I` is invertible exactly when some full lattice `I'` satisfies `I I' = O_l(I)`
-and `I' I = O_r(I)`. -/
+/-- A full lattice {lean}`I` is invertible exactly when some full lattice $`I'` satisfies
+$`I I' = O_l(I)` and $`I' I = O_r(I)`. -/
 theorem isInvertibleLattice_iff : I.IsInvertibleLattice F ↔
     I.IsFullLattice F ∧ ∃ I' : Submodule R E, I'.IsFullLattice F ∧
       I * I' = Subalgebra.toSubmodule I.leftOrder ∧ I' * I = Subalgebra.toSubmodule I.rightOrder :=
@@ -161,8 +170,8 @@ theorem IsPrincipalLattice.isFullLattice (h : I.IsPrincipalLattice F) : I.IsFull
 theorem IsInvertibleLattice.isFullLattice (h : I.IsInvertibleLattice F) : I.IsFullLattice F :=
   h.1
 
-/-- **Principal lattices are invertible.** If `I = O_l(I) u`, then `u⁻¹ O_l(I)` is a full lattice
-with `I (u⁻¹ O_l(I)) = O_l(I)` and `(u⁻¹ O_l(I)) I = O_r(I)`. -/
+/-- *Principal lattices are invertible.* If $`I = O_l(I) u`, then $`u^{-1} O_l(I)` is a full lattice
+with $`I (u^{-1} O_l(I)) = O_l(I)` and $`(u^{-1} O_l(I)) I = O_r(I)`. -/
 theorem IsPrincipalLattice.isInvertibleLattice (h : I.IsPrincipalLattice F) :
     I.IsInvertibleLattice F := by
   obtain ⟨hI, u, hu⟩ := h
@@ -198,7 +207,7 @@ variable {R F E E' : Type*} [CommRing R] [CommRing F] [Ring E] [Ring E'] [Algebr
   [Algebra F E] [Algebra R E] [IsScalarTower R F E] [Algebra F E'] [Algebra R E']
   [IsScalarTower R F E'] {I : Submodule R E}
 
-/-- **Invertibility is transported by algebra isomorphisms.** -/
+/-- *Invertibility is transported by algebra isomorphisms.* -/
 theorem IsInvertibleLattice.map (h : I.IsInvertibleLattice F) (e : E ≃ₐ[F] E') :
     (I.map (e.restrictScalars R).toLinearMap).IsInvertibleLattice F := by
   obtain ⟨hI, I', hI', hl, hr⟩ := h
@@ -211,8 +220,9 @@ theorem IsInvertibleLattice.map (h : I.IsInvertibleLattice F) (e : E ≃ₐ[F] E
   · rw [rightOrder_map, Subalgebra.map_toSubmodule, AlgEquiv.toAlgHom_toLinearMap, ← hr]
     exact (Submodule.map_mul I' I (e.restrictScalars R : E →ₐ[R] E')).symm
 
-/-- **Invertibility is invariant under algebra isomorphisms.** For an isomorphism `e : E ≃ₐ[F] E'`
-of `F`-algebras, the image of `I` under `e` is an invertible lattice exactly when `I` is. -/
+/-- *Invertibility is invariant under algebra isomorphisms.* For an isomorphism
+{lean}`e : E ≃ₐ[F] E'` of {lean}`F`-algebras, the image of {lean}`I` under {lean}`e` is an
+invertible lattice exactly when {lean}`I` is. -/
 theorem isInvertibleLattice_map_iff (e : E ≃ₐ[F] E') :
     (I.map (e.restrictScalars R).toLinearMap).IsInvertibleLattice F ↔ I.IsInvertibleLattice F := by
   refine ⟨fun h => ?_, fun h => h.map e⟩
@@ -222,7 +232,7 @@ theorem isInvertibleLattice_map_iff (e : E ≃ₐ[F] E') :
   ext
   simp
 
-/-- **Invertibility is transported to the opposite algebra.** -/
+/-- *Invertibility is transported to the opposite algebra.* -/
 theorem IsInvertibleLattice.map_op (h : I.IsInvertibleLattice F) :
     (I.map (MulOpposite.opLinearEquiv R : E ≃ₗ[R] Eᵐᵒᵖ).toLinearMap).IsInvertibleLattice F := by
   obtain ⟨hI, I', hI', hl, hr⟩ := h
@@ -237,10 +247,11 @@ theorem IsInvertibleLattice.map_op (h : I.IsInvertibleLattice F) :
   · rw [leftOrder_map_op, hop, ← hr, map_op_mul]
   · rw [rightOrder_map_op, hop, ← hl, map_op_mul]
 
-/-- **Invertibility is invariant under passage to the opposite algebra.** The image of `I` in
-`Eᵐᵒᵖ`, whose left and right orders are the opposites of the right and left orders of `I`, is an
-invertible lattice exactly when `I` is. Combined with `Submodule.isInvertibleLattice_map_iff`, this
-gives invariance under anti-isomorphisms `E ≃ₐ[F] E'ᵐᵒᵖ`, such as quaternion conjugation. -/
+/-- *Invertibility is invariant under passage to the opposite algebra.* The image of {lean}`I` in
+$`E^{mop}`, whose left and right orders are the opposites of the right and left orders of {lean}`I`,
+is an invertible lattice exactly when {lean}`I` is. Combined with
+{name}`Submodule.isInvertibleLattice_map_iff`, this gives invariance under anti-isomorphisms
+{lean}`∀ {E' : Type} [Ring E'] [Algebra F E'], E ≃ₐ[F] E'ᵐᵒᵖ`, such as quaternion conjugation. -/
 theorem isInvertibleLattice_map_op_iff :
     (I.map (MulOpposite.opLinearEquiv R : E ≃ₗ[R] Eᵐᵒᵖ).toLinearMap).IsInvertibleLattice F ↔
       I.IsInvertibleLattice F := by
@@ -259,8 +270,8 @@ namespace Subalgebra
 variable {R F E : Type*} [CommRing R] [CommRing F] [Ring E] [Algebra R F] [Algebra F E]
   [Algebra R E] [IsScalarTower R F E]
 
-/-- **Orders are principal lattices.** A subalgebra which is a full lattice, for instance an
-order, is a principal lattice: `Λ = O_l(Λ) 1`. -/
+/-- *Orders are principal lattices.* A subalgebra which is a full lattice, for instance an
+order, is a principal lattice: $`\Lambda = O_l(\Lambda) 1`. -/
 theorem isPrincipalLattice_toSubmodule (Λ : Subalgebra R E) [(toSubmodule Λ).IsFullLattice F] :
     (toSubmodule Λ).IsPrincipalLattice F :=
   ⟨inferInstance, 1, by rw [leftOrder_toSubmodule, Units.val_one, ← Submodule.one_eq_span,

@@ -8,24 +8,27 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Extension and contraction away from an ideal contained in a subring
 
-Let `S` be a subring of a commutative ring `R`, and let `C` be an ideal of `R` contained
-in `S`. Extension and contraction are inverse for ideals coprime to `C`, and the inclusion
+Let $`S` be a subring of a commutative ring $`R`, and let $`C` be an ideal of $`R` contained
+in $`S`. Extension and contraction are inverse for ideals coprime to $`C`, and the inclusion
 induces isomorphisms of their quotient rings. In particular, extension preserves primality
-on this restricted family. Taking `C` to be the conductor compares ideals and residue rings
-of an order with those of its normalization. That an ideal is coprime to `C` exactly when its
-contraction is coprime to the contraction of `C` holds more generally in any ring.
+on this restricted family. Taking $`C` to be the conductor compares ideals and residue rings
+of an order with those of its normalization. That an ideal is coprime to $`C` exactly when its
+contraction is coprime to the contraction of $`C` holds more generally in any ring.
 
 The argument generalizes the monogenic conductor calculation in Mathlib's
-`comap_map_eq_map_adjoin_of_coprime_conductor` and `quotAdjoinEquivQuotMap` to arbitrary
-subrings. No integrality or finiteness assumption is needed.
+{name (scope := "Mathlib.RingTheory.Conductor")}`comap_map_eq_map_adjoin_of_coprime_conductor` and
+{name (scope := "Mathlib.RingTheory.Conductor")}`quotAdjoinEquivQuotMap` to arbitrary subrings. No
+integrality or finiteness assumption is needed.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §12.
-* G. S. Kopp and J. C. Lagarias, *Class Field Theory for Orders of Number Fields*, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §12.
+* G. S. Kopp and J. C. Lagarias, _Class Field Theory for Orders of Number Fields_, §2.
 -/
 
 public section

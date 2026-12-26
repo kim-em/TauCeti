@@ -14,70 +14,79 @@ public import TauCeti.RingTheory.Valuation.AdicSeparated
 import TauCeti.RingTheory.Huber.Restricted.Adic
 import TauCeti.RingTheory.Huber.Restricted.Reduction
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebras topologically of finite presentation
 
-Let `O` be a nonarchimedean ring, typically the valuation ring of a complete nonarchimedean field
-with a nontrivial rank-one absolute value, carrying the `ϖ`-adic topology for a pseudouniformiser
-`ϖ`. An `O`-algebra `A` is *topologically of finite presentation* if it is isomorphic to a
-quotient `O⟨ξ₁, …, ξₙ⟩ ⧸ (f₁, …, fₘ)` of a restricted power-series algebra by a finitely
-generated ideal, and *admissible* if moreover it has no `ϖ`-torsion. These are the rings of
-functions on the affine pieces of the admissible formal schemes of Raynaud and
-Bosch–Lütkebohmert, whose generic fibres are the affinoid rigid spaces.
+Let $`O` be a nonarchimedean ring, typically the valuation ring of a complete nonarchimedean field
+with a nontrivial rank-one absolute value, carrying the $`\varpi`-adic topology for a
+pseudouniformiser $`\varpi`. An $`O`-algebra $`A` is _topologically of finite presentation_ if it is
+isomorphic to a quotient $`O\langle\xi_1, \ldots, \xi_n\rangle / (f_1, \ldots, f_m)` of a restricted
+power-series algebra by a finitely generated ideal, and _admissible_ if moreover it has no
+$`\varpi`-torsion. These are the rings of functions on the affine pieces of the admissible formal
+schemes of Raynaud and Bosch–Lütkebohmert, whose generic fibres are the affinoid rigid spaces.
 
-The predicate is purely algebraic: `A` carries no topology, and the presentation map is only
-required to be a surjective `O`-algebra homomorphism. When `A` does carry the `ϖ`-adic topology,
-every presentation is automatically an open quotient map, so that `A` is strictly topologically
-of finite type over `O` in the sense of `TauCeti.Huber.IsStrictlyTopologicallyFiniteType`
-(`TauCeti.Huber.IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType`).
+The predicate is purely algebraic: $`A` carries no topology, and the presentation map is only
+required to be a surjective $`O`-algebra homomorphism. When $`A` does carry the $`\varpi`-adic
+topology, every presentation is automatically an open quotient map, so that $`A` is strictly
+topologically of finite type over $`O` in the sense of
+{name}`TauCeti.Huber.IsStrictlyTopologicallyFiniteType`
+({forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType`).
 
-The word *admissible* is Bosch–Lütkebohmert's and is unrelated to EGA's admissible topological
-rings. Over a valuation ring that is `ϖ`-adically separated, a module without `ϖ`-torsion has no
-torsion at all, so that admissible algebras are exactly the flat algebras topologically of finite
-presentation (`TauCeti.Huber.isAdmissibleAlgebra_iff_flat`).
+The word _admissible_ is Bosch–Lütkebohmert's and is unrelated to EGA's admissible topological
+rings. Over a valuation ring that is $`\varpi`-adically separated, a module without
+$`\varpi`-torsion has no torsion at all, so that admissible algebras are exactly the flat algebras
+topologically of finite presentation ({forward}`TauCeti.Huber.isAdmissibleAlgebra_iff_flat`).
 
 ## Main definitions
 
-* `TauCeti.Huber.IsTopologicallyFinitePresentation`: `A` is a quotient of some `O⟨ξ₁, …, ξₙ⟩` by
-  a finitely generated ideal.
-* `TauCeti.Huber.IsAdmissibleAlgebra`: `A` is topologically of finite presentation and has no
-  `ϖ`-torsion.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation`: $`A` is a quotient of some
+  $`O\langle\xi_1, \ldots, \xi_n\rangle` by a finitely generated ideal.
+* {forward}`TauCeti.Huber.IsAdmissibleAlgebra`: $`A` is topologically of finite presentation and has
+  no $`\varpi`-torsion.
 
 ## Main results
 
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.of_surjective`: a quotient of an algebra
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.of_surjective`: a quotient of an algebra
   topologically of finite presentation by a finitely generated ideal is again topologically of
-  finite presentation; `TauCeti.Huber.IsTopologicallyFinitePresentation.quotient` and
-  `TauCeti.Huber.IsTopologicallyFinitePresentation.of_algEquiv` are the two special cases.
-* `TauCeti.Huber.isTopologicallyFinitePresentation_restrictedMvPowerSeriesCompletion`:
-  `O⟨ξ₁, …, ξₙ⟩` itself is topologically of finite presentation, hence so is every
-  `O⟨ξ⟩ ⧸ (f₁, …, fₘ)`; `TauCeti.Huber.isTopologicallyFinitePresentation_self` is the case of
-  no variables over a complete adic ring.
-* `TauCeti.Huber.isTopologicallyFinitePresentation_iff_adicCompletion_mvPolynomial`: the same
-  notion with `O⟨ξ₁, …, ξₙ⟩` in its inverse-limit form `lim_m (O ⧸ I ^ m)[ξ₁, …, ξₙ]`, which is
-  itself topologically of finite presentation
-  (`TauCeti.Huber.isTopologicallyFinitePresentation_adicCompletion_mvPolynomial`).
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType`: for the
-  adic topology on `A` of an ideal of definition of `O`, every presentation is an open quotient
-  map (`TauCeti.Huber.isOpenQuotientMap_of_surjective_restrictedMvPowerSeriesCompletion`), so `A`
-  is strictly topologically of finite type over `O`.
-* `TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_quotient`: for a finitely
-  generated ideal of definition `I` of `O`, the reduction `A ⧸ I·A` is a
-  finitely presented `O ⧸ I`-algebra; in particular every `A ⧸ ϖᵐA` is finitely presented over
-  `O ⧸ ϖᵐ` (`TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_quotient_pow`).
-* `TauCeti.Huber.isAdmissibleAlgebra_iff_flat`: over a `ϖ`-adically separated valuation ring, an
-  algebra is admissible exactly when it is topologically of finite presentation and flat.
-* `TauCeti.Huber.isAdmissibleAlgebra_restrictedMvPowerSeriesCompletion`: over a complete adic
-  ring, `O⟨ξ₁, …, ξₙ⟩` is admissible for every `ϖ` acting injectively on `O`.
+  finite presentation; {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.quotient` and
+  {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.of_algEquiv` are the two special cases.
+* {forward}`TauCeti.Huber.isTopologicallyFinitePresentation_restrictedMvPowerSeriesCompletion`:
+  $`O\langle\xi_1, \ldots, \xi_n\rangle` itself is topologically of finite presentation, hence so is
+  every $`O\langle\xi\rangle / (f_1, \ldots, f_m)`;
+  {forward}`TauCeti.Huber.isTopologicallyFinitePresentation_self` is the case of no variables over a
+  complete adic ring.
+* {forward}`TauCeti.Huber.isTopologicallyFinitePresentation_iff_adicCompletion_mvPolynomial`: the
+  same notion with $`O\langle\xi_1, \ldots, \xi_n\rangle` in its inverse-limit form
+  $`\lim_m (O / I^m)[\xi_1, \ldots, \xi_n]`, which is itself topologically of finite presentation
+  ({forward}`TauCeti.Huber.isTopologicallyFinitePresentation_adicCompletion_mvPolynomial`).
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType`: for
+  the adic topology on $`A` of an ideal of definition of $`O`, every presentation is an open
+  quotient map
+  ({name}`TauCeti.Huber.isOpenQuotientMap_of_surjective_restrictedMvPowerSeriesCompletion`), so $`A`
+  is strictly topologically of finite type over $`O`.
+* {forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_quotient`: for a
+  finitely generated ideal of definition $`I` of $`O`, the reduction $`A / I\cdot A` is a finitely
+  presented $`O / I`-algebra; in particular every $`A / \varpi^mA` is finitely presented over
+  $`O / \varpi^m`
+  ({forward}`TauCeti.Huber.IsTopologicallyFinitePresentation.finitePresentation_quotient_pow`).
+* {forward}`TauCeti.Huber.isAdmissibleAlgebra_iff_flat`: over a $`\varpi`-adically separated
+  valuation ring, an algebra is admissible exactly when it is topologically of finite presentation
+  and flat.
+* {forward}`TauCeti.Huber.isAdmissibleAlgebra_restrictedMvPowerSeriesCompletion`: over a complete
+  adic ring, $`O\langle\xi_1, \ldots, \xi_n\rangle` is admissible for every $`\varpi` acting
+  injectively on $`O`.
 
 ## References
 
-* S. Bosch and W. Lütkebohmert, *Formal and rigid geometry. I. Rigid spaces*, Math. Ann. 295
+* S. Bosch and W. Lütkebohmert, _Formal and rigid geometry. I. Rigid spaces_, Math. Ann. 295
   (1993), §1, the definitions preceding Proposition 1.1, p. 293.
-* B. Conrad, *Several approaches to non-archimedean geometry*, in *p-adic Geometry* (Arizona
+* B. Conrad, _Several approaches to non-archimedean geometry_, in _p-adic Geometry_ (Arizona
   Winter School 2007), §3.3, p. 30.
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. 0, §8.4, Definition 8.4.1.
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. 0, §8.4, Definition 8.4.1.
 -/
 
 public section
@@ -89,16 +98,18 @@ section Definitions
 variable (O : Type*) [CommRing O] [TopologicalSpace O] [NonarchimedeanRing O]
   (A : Type*) [CommRing A] [Algebra O A]
 
-/-- An `O`-algebra `A` is **topologically of finite presentation** if it is a quotient of a
-restricted power-series algebra `O⟨ξ₁, …, ξₙ⟩` in finitely many variables by a finitely generated
-ideal: there is a surjective `O`-algebra homomorphism `O⟨ξ₁, …, ξₙ⟩ → A` with finitely generated
-kernel. No topology on `A` is involved (Bosch–Lütkebohmert I, §1). -/
+/-- An {lean}`O`-algebra {lean}`A` is *topologically of finite presentation* if it is a quotient of
+a restricted power-series algebra $`O\langle\xi_1, \ldots, \xi_n\rangle` in finitely many variables
+by a finitely generated ideal: there is a surjective {lean}`O`-algebra homomorphism
+$`O\langle\xi_1, \ldots, \xi_n\rangle \to A` with finitely generated kernel. No topology on
+{lean}`A` is involved (Bosch–Lütkebohmert I, §1). -/
 def IsTopologicallyFinitePresentation : Prop :=
   ∃ (n : ℕ) (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A),
     Function.Surjective π ∧
       (RingHom.ker (π : restrictedMvPowerSeriesCompletion n O →+* A)).FG
 
-/-- Unfolding lemma for the sealed definition `TauCeti.Huber.IsTopologicallyFinitePresentation`. -/
+/-- Unfolding lemma for the sealed definition
+{name}`TauCeti.Huber.IsTopologicallyFinitePresentation`. -/
 theorem isTopologicallyFinitePresentation_iff :
     IsTopologicallyFinitePresentation O A ↔
       ∃ (n : ℕ) (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A),
@@ -108,8 +119,9 @@ theorem isTopologicallyFinitePresentation_iff :
 
 end Definitions
 
-/-- An `O`-algebra `A` is **admissible** (in the sense of Bosch–Lütkebohmert, for the element
-`ϖ` of `O`) if it is topologically of finite presentation and has no `ϖ`-torsion. -/
+/-- An {lean}`O`-algebra {lean}`A` is *admissible* (in the sense of Bosch–Lütkebohmert, for the
+element {lean}`ϖ` of {lean}`O`) if it is topologically of finite presentation and has no
+{lean}`ϖ`-torsion. -/
 structure IsAdmissibleAlgebra {O : Type*} [CommRing O] [TopologicalSpace O] [NonarchimedeanRing O]
     (ϖ : O) (A : Type*) [CommRing A] [Algebra O A] : Prop where
   isTopologicallyFinitePresentation : IsTopologicallyFinitePresentation O A
@@ -129,7 +141,8 @@ theorem IsTopologicallyFinitePresentation.of_surjective (hA : IsTopologicallyFin
   exact ⟨n, f.comp π, hf.comp hπ,
     Ideal.fg_ker_comp π.toRingHom f.toRingHom hπker hker hπ⟩
 
-/-- Being topologically of finite presentation is invariant under isomorphism of `O`-algebras. -/
+/-- Being topologically of finite presentation is invariant under isomorphism of {lean}`O`-algebras.
+-/
 theorem IsTopologicallyFinitePresentation.of_algEquiv (hA : IsTopologicallyFinitePresentation O A)
     (e : A ≃ₐ[O] B) : IsTopologicallyFinitePresentation O B :=
   hA.of_surjective e e.surjective <| by
@@ -144,10 +157,11 @@ theorem IsTopologicallyFinitePresentation.quotient (hA : IsTopologicallyFinitePr
     rwa [Ideal.Quotient.mkₐ_ker]
 
 variable (O) in
-/-- The restricted power-series algebra `O⟨ξ₁, …, ξₙ⟩` is topologically of finite presentation,
-presented by the identity. Together with
-`TauCeti.Huber.IsTopologicallyFinitePresentation.quotient`, every quotient
-`O⟨ξ₁, …, ξₙ⟩ ⧸ (f₁, …, fₘ)` is topologically of finite presentation. -/
+/-- The restricted power-series algebra $`O\langle\xi_1, \ldots, \xi_n\rangle` is topologically of
+finite presentation, presented by the identity. Together with
+{name}`TauCeti.Huber.IsTopologicallyFinitePresentation.quotient`, every quotient
+$`O\langle\xi_1, \ldots, \xi_n\rangle / (f_1, \ldots, f_m)` is topologically of finite presentation.
+-/
 theorem isTopologicallyFinitePresentation_restrictedMvPowerSeriesCompletion (n : ℕ) :
     IsTopologicallyFinitePresentation O (restrictedMvPowerSeriesCompletion n O) :=
   ⟨n, AlgHom.id O _, Function.surjective_id, by
@@ -155,8 +169,8 @@ theorem isTopologicallyFinitePresentation_restrictedMvPowerSeriesCompletion (n :
     exact Submodule.fg_bot⟩
 
 /-- The restricted power-series algebra in its inverse-limit form
-`lim_m (O ⧸ I ^ m)[ξ₁, …, ξₙ]`, for a finitely generated ideal of definition `I` of `O`, is
-topologically of finite presentation. -/
+$`\lim_m (O / I^m)[\xi_1, \ldots, \xi_n]`, for a finitely generated ideal of definition {lean}`I` of
+{lean}`O`, is topologically of finite presentation. -/
 theorem isTopologicallyFinitePresentation_adicCompletion_mvPolynomial {I : Ideal O}
     (hI : IsAdic I) (hfg : I.FG) (n : ℕ) :
     IsTopologicallyFinitePresentation O
@@ -164,9 +178,9 @@ theorem isTopologicallyFinitePresentation_adicCompletion_mvPolynomial {I : Ideal
   (isTopologicallyFinitePresentation_restrictedMvPowerSeriesCompletion O n).of_algEquiv
     (restrictedMvPowerSeriesCompletionEquivAdicCompletion hI hfg)
 
-/-- An algebra is topologically of finite presentation exactly when it is a quotient of the
-inverse limit `lim_m (O ⧸ I ^ m)[ξ₁, …, ξₙ]` by a finitely generated ideal, for any finitely
-generated ideal of definition `I` of `O`. -/
+/-- An algebra is topologically of finite presentation exactly when it is a quotient of the inverse
+limit $`\lim_m (O / I^m)[\xi_1, \ldots, \xi_n]` by a finitely generated ideal, for any finitely
+generated ideal of definition {lean}`I` of {lean}`O`. -/
 theorem isTopologicallyFinitePresentation_iff_adicCompletion_mvPolynomial {I : Ideal O}
     (hI : IsAdic I) (hfg : I.FG) :
     IsTopologicallyFinitePresentation O A ↔
@@ -188,7 +202,7 @@ theorem isTopologicallyFinitePresentation_iff_adicCompletion_mvPolynomial {I : I
 
 variable (O) in
 /-- A complete adic ring of finite ideal type is topologically of finite presentation over itself,
-presented with no variables: `O⟨⟩ ≅ O`. -/
+presented with no variables: $`O\langle\rangle \cong O`. -/
 theorem isTopologicallyFinitePresentation_self [IsAdicRing O] :
     IsTopologicallyFinitePresentation O O := by
   let _ : UniformSpace O := IsTopologicalAddGroup.rightUniformSpace O
@@ -201,10 +215,11 @@ theorem isTopologicallyFinitePresentation_self [IsAdicRing O] :
 
 /-! ### The adic topology of a presentation -/
 
-/-- **An algebra topologically of finite presentation is strictly topologically of finite type.**
-If `A` is topologically of finite presentation over `O` and carries the adic topology of `I·A`
-for a finitely generated ideal of definition `I` of `O`, then any presentation exhibits `A` as an
-open quotient of `O⟨ξ₁, …, ξₙ⟩` (Bosch–Lütkebohmert I, §1). -/
+/-- *An algebra topologically of finite presentation is strictly topologically of finite type.* If
+{lean}`A` is topologically of finite presentation over {lean}`O` and carries the adic topology of
+$`I\cdot A` for a finitely generated ideal of definition {lean}`I` of {lean}`O`, then any
+presentation exhibits {lean}`A` as an open quotient of $`O\langle\xi_1, \ldots, \xi_n\rangle`
+(Bosch–Lütkebohmert I, §1). -/
 theorem IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType [TopologicalSpace A]
     (h : IsTopologicallyFinitePresentation O A) {I : Ideal O} (hI : IsAdic I) (hfg : I.FG)
     (hA : IsAdic (I.map (algebraMap O A))) :
@@ -218,11 +233,12 @@ theorem IsTopologicallyFinitePresentation.isStrictlyTopologicallyFiniteType [Top
 
 section Reduction
 
-/-- **Reductions of algebras topologically of finite presentation are finitely presented.** If
-`I` is a finitely generated ideal of definition of `O` and `A` is topologically of finite
-presentation over `O`, then `A ⧸ I·A` is a finitely presented `O ⧸ I`-algebra: a presentation
-`O⟨ξ⟩ ⧸ 𝔞 ≅ A` reduces to an isomorphism of `A ⧸ I·A` with the quotient of `(O ⧸ I)[ξ]` by the
-image of `𝔞` (Bosch–Lütkebohmert I, §1). -/
+/-- *Reductions of algebras topologically of finite presentation are finitely presented.* If
+{lean}`I` is a finitely generated ideal of definition of {lean}`O` and {lean}`A` is topologically of
+finite presentation over {lean}`O`, then $`A / I\cdot A` is a finitely presented $`O / I`-algebra: a
+presentation $`O\langle\xi\rangle / \mathfrak{a} \cong A` reduces to an isomorphism of
+$`A / I\cdot A` with the quotient of $`(O / I)[\xi]` by the image of $`\mathfrak{a}`
+(Bosch–Lütkebohmert I, §1). -/
 theorem IsTopologicallyFinitePresentation.finitePresentation_quotient
     (h : IsTopologicallyFinitePresentation O A) {I : Ideal O} (hI : IsAdic I) (hfg : I.FG) :
     Algebra.FinitePresentation (O ⧸ I) (A ⧸ I.map (algebraMap O A)) := by
@@ -260,10 +276,10 @@ theorem IsTopologicallyFinitePresentation.finitePresentation_quotient
       ((Ideal.Quotient.liftₐ IP gₐ hle).comp e.symm.toAlgHom)
   exact Algebra.FinitePresentation.of_surjective (f := ψₐ) hψ hψker
 
-/-- **Reductions modulo powers of a principal ideal of definition.** If the topology of `O` is the
-`ϖ`-adic one, for instance a complete rank-one valuation base with pseudouniformiser `ϖ`, and `A`
-is topologically of finite presentation over `O`, then each `A ⧸ ϖᵐA` is a finitely presented
-`O ⧸ ϖᵐ`-algebra (Bosch–Lütkebohmert I, §1). -/
+/-- *Reductions modulo powers of a principal ideal of definition.* If the topology of {lean}`O` is
+the {lean}`ϖ`-adic one, for instance a complete rank-one valuation base with pseudouniformiser
+{lean}`ϖ`, and {lean}`A` is topologically of finite presentation over {lean}`O`, then each
+$`A / \varpi^mA` is a finitely presented $`O / \varpi^m`-algebra (Bosch–Lütkebohmert I, §1). -/
 theorem IsTopologicallyFinitePresentation.finitePresentation_quotient_pow
     (h : IsTopologicallyFinitePresentation O A) {ϖ : O} (hϖ : IsAdic (Ideal.span {ϖ})) (m : ℕ) :
     Algebra.FinitePresentation (O ⧸ Ideal.span {ϖ ^ m})
@@ -285,11 +301,11 @@ end Reduction
 
 /-! ### Admissible algebras -/
 
-/-- **Admissible means topologically of finite presentation and flat.** Over a valuation ring `O`
-that is separated for the `ϖ`-adic topology, with `ϖ ≠ 0`, an `O`-algebra is admissible exactly
-when it is topologically of finite presentation and flat over `O`: having no `ϖ`-torsion means
-having no torsion at all, and torsion-free modules over the Bézout domain `O` are flat
-(Bosch–Lütkebohmert I, §1, p. 293). -/
+/-- *Admissible means topologically of finite presentation and flat.* Over a valuation ring
+{lean}`O` that is separated for the {lean}`ϖ`-adic topology, with $`\varpi \ne 0`, an
+{lean}`O`-algebra is admissible exactly when it is topologically of finite presentation and flat
+over {lean}`O`: having no {lean}`ϖ`-torsion means having no torsion at all, and torsion-free modules
+over the Bézout domain {lean}`O` are flat (Bosch–Lütkebohmert I, §1, p. 293). -/
 theorem isAdmissibleAlgebra_iff_flat [IsDomain O] [ValuationRing O] {ϖ : O} (hϖ : ϖ ≠ 0)
     [IsHausdorff (Ideal.span {ϖ}) O] :
     IsAdmissibleAlgebra ϖ A ↔ IsTopologicallyFinitePresentation O A ∧ Module.Flat O A := by
@@ -308,8 +324,9 @@ section Restricted
 variable [IsAdicRing O]
 
 variable (O) in
-/-- Over a complete adic ring, the restricted power-series algebra `O⟨ξ₁, …, ξₙ⟩` is admissible
-for every `ϖ` acting injectively on `O`. -/
+/-- Over a complete adic ring, the restricted power-series algebra
+$`O\langle\xi_1, \ldots, \xi_n\rangle` is admissible for every {lean}`ϖ` acting injectively on
+{lean}`O`. -/
 theorem isAdmissibleAlgebra_restrictedMvPowerSeriesCompletion {ϖ : O} (hϖ : IsSMulRegular O ϖ)
     (n : ℕ) :
     IsAdmissibleAlgebra ϖ (restrictedMvPowerSeriesCompletion n O) := by

@@ -8,37 +8,42 @@ module
 public import Mathlib.RingTheory.Ideal.Pointwise
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wild inertia subgroup of an ideal
 
-Let a group `G` act by ring automorphisms on a commutative ring `R`, and let `Q` be an ideal of `R`.
-The **wild inertia subgroup** `Q.wildInertia G` consists of the `σ ∈ G` such that every `x ∈ R`
-admits `s ∈ 1 + Q` and `q ∈ Q` with `s (σ x - x) = q x`. For a maximal ideal `Q` of a domain `R`
-this says that for every nonzero `x ∈ R` the ratio `σ(x)/x` lies in the localization `R_Q` and is
-`≡ 1` modulo its maximal ideal; the condition on the `x ∈ Q` is what separates wild inertia from
-inertia. This is Serre's characterization of the first lower ramification group `G_1`
-(*Corps locaux*, IV §2, Proposition 6 and its corollaries); unlike the definition through `G_1`, it
-does not need the maximal ideal of `R_Q` to be finitely generated or its powers to separate points.
-For a prime `Q` of a domain that is not maximal, membership still implies the ratio condition, but
-the converse can fail, since a denominator outside `Q` need not be invertible modulo `Q`.
+Let a group $`G` act by ring automorphisms on a commutative ring $`R`, and let $`Q` be an ideal of
+$`R`. The *wild inertia subgroup* {forward}`Ideal.wildInertia` applied to $`G` and $`Q` consists of
+the $`\sigma \in G` such that every $`x \in R` admits $`s \in 1 + Q` and $`q \in Q` with
+$`s(\sigma(x) - x) = q x`. For a maximal ideal $`Q` of a domain $`R` this says that for every
+nonzero $`x \in R` the ratio $`\sigma(x)/x` lies in the localization $`R_Q` and is $`\equiv 1`
+modulo its maximal ideal; the condition on the $`x \in Q` is what separates wild inertia from
+inertia. This is Serre's characterization of the first lower ramification group $`G_1` (_Corps
+locaux_, IV §2, Proposition 6 and its corollaries); unlike the definition through $`G_1`, it does
+not need the maximal ideal of $`R_Q` to be finitely generated or its powers to separate points. For
+a prime $`Q` of a domain that is not maximal, membership still implies the ratio condition, but the
+converse can fail, since a denominator outside $`Q` need not be invertible modulo $`Q`.
 
 ## Main definitions
 
-* `Ideal.wildInertia G Q`: the wild inertia subgroup of `Q`.
+* {forward}`Ideal.wildInertia` $`G` $`Q`: the wild inertia subgroup of $`Q`.
 
 ## Main results
 
-* `Ideal.wildInertia_le_inertia`: the wild inertia subgroup lies in Mathlib's inertia subgroup.
-* `Ideal.wildInertia_smul`: `P_{τQ} = τ P_Q τ⁻¹`.
-* `Ideal.subgroupOf_wildInertia`: the wild inertia subgroup of a subgroup `H` is the trace of the
-  wild inertia subgroup of `G` on `H`.
-* `Ideal.normal_wildInertia_stabilizer`: the wild inertia subgroup of `Q` for the action of the
-  stabilizer of `Q` is normal, like Mathlib's instance for `Ideal.inertia`.
+* {forward}`Ideal.wildInertia_le_inertia`: the wild inertia subgroup lies in Mathlib's inertia
+  subgroup.
+* {forward}`Ideal.wildInertia_smul`: $`P_{\tau Q} = \tau P_Q \tau^{-1}`.
+* {forward}`Ideal.subgroupOf_wildInertia`: the wild inertia subgroup of a subgroup $`H` is the trace
+  of the wild inertia subgroup of $`G` on $`H`.
+* {forward}`Ideal.normal_wildInertia_stabilizer`: the wild inertia subgroup of $`Q` for the action
+  of the stabilizer of $`Q` is normal, like Mathlib's instance for {name}`Ideal.inertia`.
 
 ## References
 
-* J.-P. Serre, *Corps locaux*, Chapter IV, §2.
+* J.-P. Serre, _Corps locaux_, Chapter IV, §2.
 -/
 
 public section
@@ -49,10 +54,10 @@ namespace Ideal
 
 variable (G : Type*) [Group G] {R : Type*} [CommRing R] [MulSemiringAction G R] (Q : Ideal R)
 
-/-- The **wild inertia subgroup** of an ideal `Q`: the `σ ∈ G` such that every `x` has `s ∈ 1 + Q`
-and `q ∈ Q` with `s (σ x - x) = q x`. For a maximal ideal `Q` of a domain, these are the `σ` such
-that for every nonzero `x` the ratio `σ(x)/x` lies in the localization at `Q` and is `≡ 1` modulo
-its maximal ideal. -/
+/-- The *wild inertia subgroup* of an ideal {lean}`Q`: the $`\sigma \in G` such that every $`x` has
+$`s \in 1 + Q` and $`q \in Q` with $`s(\sigma(x) - x) = q x`. For a maximal ideal {lean}`Q` of a
+domain, these are the $`\sigma` such that for every nonzero $`x` the ratio $`\sigma(x)/x` lies in
+the localization at {lean}`Q` and is $`\equiv 1` modulo its maximal ideal. -/
 def wildInertia : Subgroup G where
   carrier := {σ | ∀ x, ∃ s q, s - 1 ∈ Q ∧ q ∈ Q ∧ s * (σ • x - x) = q * x}
   one_mem' x := ⟨1, 0, by simp, Q.zero_mem, by simp⟩
@@ -76,8 +81,8 @@ def wildInertia : Subgroup G where
 
 variable {G Q}
 
-/-- `σ` lies in the wild inertia subgroup of `Q` exactly when every `x` has `s ∈ 1 + Q` and
-`q ∈ Q` with `s (σ x - x) = q x`. -/
+/-- {lean}`σ` lies in the wild inertia subgroup of {lean}`Q` exactly when every $`x` has
+$`s \in 1 + Q` and $`q \in Q` with $`s(\sigma(x) - x) = q x`. -/
 theorem mem_wildInertia {σ : G} :
     σ ∈ Q.wildInertia G ↔ ∀ x, ∃ s q, s - 1 ∈ Q ∧ q ∈ Q ∧ s * (σ • x - x) = q * x :=
   Iff.rfl
@@ -92,7 +97,8 @@ theorem wildInertia_le_inertia : Q.wildInertia G ≤ Q.inertia G := by
   rw [this]
   exact Q.sub_mem (Q.mul_mem_right _ hq) (Q.mul_mem_right _ hs)
 
-/-- If `τ⁻¹ σ τ` lies in the wild inertia subgroup of `Q`, then `σ` lies in that of `τ • Q`. -/
+/-- If $`\tau^{-1} \sigma \tau` lies in the wild inertia subgroup of {lean}`Q`, then {lean}`σ` lies
+in that of $`\tau \cdot Q`. -/
 private theorem mem_wildInertia_smul_of_inv_mul_mul_mem {σ τ : G}
     (h : τ⁻¹ * σ * τ ∈ Q.wildInertia G) : σ ∈ (τ • Q).wildInertia G := by
   intro x
@@ -104,7 +110,8 @@ private theorem mem_wildInertia_smul_of_inv_mul_mul_mem {σ τ : G}
     simp only [smul_mul', smul_sub, mul_smul, smul_inv_smul] at this
     exact this
 
-/-- **Conjugating the ideal conjugates the wild inertia subgroup**: `P_{τQ} = τ P_Q τ⁻¹`. -/
+/-- *Conjugating the ideal conjugates the wild inertia subgroup*:
+$`P_{\tau Q} = \tau P_Q \tau^{-1}`. -/
 theorem wildInertia_smul (τ : G) :
     (τ • Q).wildInertia G = (Q.wildInertia G).map (MulAut.conj τ) := by
   ext σ
@@ -115,16 +122,16 @@ theorem wildInertia_smul (τ : G) :
     (by simpa [mul_assoc] using h)
   simpa [smul_smul] using this
 
-/-- The wild inertia subgroup of `Q` for the action of a subgroup `H` is the trace on `H` of the
-wild inertia subgroup for `G`. -/
+/-- The wild inertia subgroup of {lean}`Q` for the action of a subgroup {lean}`H` is the trace on
+{lean}`H` of the wild inertia subgroup for {lean}`G`. -/
 @[simp]
 theorem subgroupOf_wildInertia (H : Subgroup G) :
     (Q.wildInertia G).subgroupOf H = Q.wildInertia H := by
   ext σ
   exact Iff.rfl
 
-/-- The wild inertia subgroup of `Q` is normal in the stabilizer of `Q`, stated like Mathlib's
-instance for `Ideal.inertia`. -/
+/-- The wild inertia subgroup of {lean}`Q` is normal in the stabilizer of {lean}`Q`, stated like
+Mathlib's instance for {name}`Ideal.inertia`. -/
 instance normal_wildInertia_stabilizer :
     (Q.wildInertia (MulAction.stabilizer G Q)).Normal := by
   simp_rw [Subgroup.normal_iff_map_conj_eq, ← wildInertia_smul]

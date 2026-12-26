@@ -8,14 +8,17 @@ module
 public import TauCeti.RingTheory.Huber.TateGauge.Basic
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 
+set_option doc.verso true
+
 /-!
 # The unit-ball Tate gauge and discrete rounding
 
-For a multiplicative pseudo-uniformiser `ϖ` of an ultrametric seminormed commutative ring,
-put `c = ‖ϖ‖`. The Tate gauge of the closed unit ball with base `c⁻¹` is exactly
-`zpowCeil c ‖x‖`, the norm rounded upwards to `c ^ ℤ ∪ {0}`. Consequently it is bounded-equivalent
-to the original norm, but agrees with it only on elements whose norms lie in that discrete set.
-Changing the base gives the corresponding power of this rounded norm.
+For a multiplicative pseudo-uniformiser $`\varpi` of an ultrametric seminormed commutative ring, put
+$`c = \|\varpi\|`. The Tate gauge of the closed unit ball with base $`c^{-1}` is exactly
+$`\operatorname{zpowCeil}(c, \|x\|)`, the norm rounded upwards to $`c^{\mathbb{Z}} \cup \{0\}`.
+Consequently it is bounded-equivalent to the original norm, but agrees with it only on elements
+whose norms lie in that discrete set. Changing the base gives the corresponding power of this
+rounded norm.
 
 This comparison relates a specified Tate norm to the gauge of its unit ball without assuming
 that every element has multiplicative norm. It also explains why replacing a pseudo-uniformiser
@@ -24,9 +27,9 @@ completeness nor separation of the seminorm is required.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.4 and Remark 2.4.4.
 -/
 

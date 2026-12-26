@@ -7,43 +7,49 @@ module
 
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.RingTheory.Ideal.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colon ideals and quotient annihilators
 
-For an `R`-algebra `S`, the ideal `(N : x)` of a submodule `N` of an `S`-module commutes with
-restricting scalars to `R`.
+For an $`R`-algebra $`S`, the ideal $`(N : x)` of a submodule $`N` of an $`S`-module commutes with
+restricting scalars to $`R`.
 
-For an ideal `I` and an element `f` of a commutative ring, `I ∩ (f) = f · (I : f)`. When `f` is
-regular this determines `(I : f)`: generators of `I ∩ (f)`, which an intersection computation
-supplies, divided by `f` generate `(I : f)`.
+For an ideal $`I` and an element $`f` of a commutative ring, $`I \cap (f) = f \cdot (I : f)`. When
+$`f` is regular this determines $`(I : f)`: generators of $`I \cap (f)`, which an intersection
+computation supplies, divided by $`f` generate $`(I : f)`.
 
-The colon conditions `r I ⊆ J` compose under multiplication of the scalars, and a power
-`x ^ (j - i)` of an element of `I` carries `I ^ i` into `I ^ j`. These conditions say when
-multiplication by a scalar induces a map between the quotients `M ⧸ I M` and `M ⧸ J M`.
+The colon conditions $`r I \subseteq J` compose under multiplication of the scalars, and a power
+$`x^{j - i}` of an element of $`I` carries $`I^i` into $`I^j`. These conditions say when
+multiplication by a scalar induces a map between the quotients $`M / I M` and $`M / J M`.
 Pullback along a surjective ring homomorphism commutes with colon of ideals.
 
 ## Main results
 
-* `Submodule.le_annihilator_quotient_iff`: an ideal annihilates a quotient exactly when its
+* {forward}`Submodule.le_annihilator_quotient_iff`: an ideal annihilates a quotient exactly when its
   multiples of the ambient module lie in the submodule.
-* `Submodule.mem_annihilator_quotient_iff`: the same for an element.
-* `Submodule.comap_colon_singleton`: the ideal `(N : x)` of `R` is the preimage of the ideal
-  `(N : x)` of `S`.
-* `Ideal.comap_colon_of_surjective`: pullback along a surjective ring homomorphism commutes with
-  colon of ideals.
-* `Ideal.inf_span_singleton_eq_span_singleton_mul_colon`: `I ∩ (f) = f · (I : f)`.
-* `Ideal.colon_singleton_eq_of_inf_span_singleton_eq`: for regular `f`, if `I ∩ (f) = f · J`
-  then `(I : f) = J`.
-* `Ideal.span_singleton_mul_colon_singleton`: a regular principal factor cancels from colon.
-* `Ideal.exists_eq_span_pow_mul_colon_not_le`: an ideal not contained in every power of `(f)` is
-  `(f ^ k) · (I : f ^ k)` with `(I : f ^ k)` not contained in `(f)`.
-* `Ideal.le_colon_singleton_mul`: the conditions `r I ⊆ J` and `s J ⊆ K` give `(s r) I ⊆ K`.
-* `Ideal.pow_le_colon_singleton_pow`: for `x ∈ I` and `i ≤ j`, `x ^ (j - i) I ^ i ⊆ I ^ j`.
+* {forward}`Submodule.mem_annihilator_quotient_iff`: the same for an element.
+* {forward}`Submodule.comap_colon_singleton`: the ideal $`(N : x)` of $`R` is the preimage of the
+  ideal $`(N : x)` of $`S`.
+* {forward}`Ideal.comap_colon_of_surjective`: pullback along a surjective ring homomorphism commutes
+  with colon of ideals.
+* {forward}`Ideal.inf_span_singleton_eq_span_singleton_mul_colon`: $`I \cap (f) = f \cdot (I : f)`.
+* {forward}`Ideal.colon_singleton_eq_of_inf_span_singleton_eq`: for regular $`f`, if
+  $`I \cap (f) = f \cdot J` then $`(I : f) = J`.
+* {forward}`Ideal.span_singleton_mul_colon_singleton`: a regular principal factor cancels from
+  colon.
+* {forward}`Ideal.exists_eq_span_pow_mul_colon_not_le`: an ideal not contained in every power of
+  $`(f)` is $`(f^k) \cdot (I : f^k)` with $`(I : f^k)` not contained in $`(f)`.
+* {forward}`Ideal.le_colon_singleton_mul`: the conditions $`r I \subseteq J` and $`s J \subseteq K`
+  give $`(s r) I \subseteq K`.
+* {forward}`Ideal.pow_le_colon_singleton_pow`: for $`x \in I` and $`i \le j`,
+  $`x^{j - i} I^i \subseteq I^j`.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, Chapter 4, §4,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, Chapter 4, §4,
   computing ideal quotients from intersections.
 -/
 
@@ -70,8 +76,8 @@ theorem Submodule.mem_annihilator_quotient_iff {R M : Type*} [Ring R] [AddCommGr
 variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] [AddCommMonoid M]
   [Module R M] [Module S M] [IsScalarTower R S M]
 
-/-- For a submodule `N` of an `S`-module `M` and `x ∈ M`, the ideal `(N : x)` of `R` is the
-preimage of the ideal `(N : x)` of `S`. -/
+/-- For a submodule {lean}`N` of an {lean}`S`-module {lean}`M` and $`x \in M`, the ideal $`(N : x)`
+of {lean}`R` is the preimage of the ideal $`(N : x)` of {lean}`S`. -/
 theorem Submodule.comap_colon_singleton (N : Submodule S M) (x : M) :
     (N.colon {x}).comap (algebraMap R S) = (N.restrictScalars R).colon {x} := by
   ext r
@@ -103,8 +109,8 @@ theorem le_colon_iff {I J K : Ideal R} : I ≤ J.colon (K : Set R) ↔ I * K ≤
   · intro h a ha
     exact Submodule.mem_colon.mpr fun b hb ↦ h (Ideal.mul_mem_mul ha hb)
 
-/-- The intersection of an ideal `I` with the principal ideal `(f)` is `f` times the colon ideal
-`(I : f)`. -/
+/-- The intersection of an ideal {lean}`I` with the principal ideal $`(f)` is {lean}`f` times the
+colon ideal $`(I : f)`. -/
 theorem inf_span_singleton_eq_span_singleton_mul_colon (I : Ideal R) (f : R) :
     I ⊓ span {f} = span {f} * I.colon {f} := by
   ext x
@@ -116,8 +122,8 @@ theorem inf_span_singleton_eq_span_singleton_mul_colon (I : Ideal R) (f : R) :
   · rintro ⟨a, ha, rfl⟩
     exact ⟨mul_comm f a ▸ ha, a, mul_comm a f⟩
 
-/-- **Colon ideals from intersections.** If `f` is regular and `I ∩ (f) = f · J`, then the colon
-ideal `(I : f)` is `J`. -/
+/-- *Colon ideals from intersections.* If {lean}`f` is regular and $`I \cap (f) = f \cdot J`, then
+the colon ideal $`(I : f)` is {lean}`J`. -/
 theorem colon_singleton_eq_of_inf_span_singleton_eq (hf : IsLeftRegular f)
     (h : I ⊓ span {f} = span {f} * J) : I.colon {f} = J := by
   rw [inf_span_singleton_eq_span_singleton_mul_colon, span_singleton_mul_eq_span_singleton_mul]
@@ -139,9 +145,9 @@ theorem span_mul_colon_singleton (hf : IsLeftRegular f) (g : R) :
   rw [← span_singleton_mul_span_singleton]
   exact span_singleton_mul_colon_singleton hf _
 
-/-- **Extracting a power of a principal ideal.** If an ideal `I` does not lie in every power of
-`(f)`, then `I = (f ^ k) · (I : f ^ k)` for some `k`, where the colon ideal `(I : f ^ k)` does not
-lie in `(f)`. -/
+/-- *Extracting a power of a principal ideal.* If an ideal {lean}`I` does not lie in every power of
+$`(f)`, then $`I = (f^k) \cdot (I : f^k)` for some $`k`, where the colon ideal $`(I : f^k)` does not
+lie in $`(f)`. -/
 theorem exists_eq_span_pow_mul_colon_not_le (h : ∃ n, ¬ I ≤ span {f ^ n}) :
     ∃ k, I = span {f ^ k} * I.colon {f ^ k} ∧ ¬ I.colon {f ^ k} ≤ span {f} := by
   classical
@@ -159,13 +165,14 @@ theorem exists_eq_span_pow_mul_colon_not_le (h : ∃ n, ¬ I ≤ span {f ^ n}) :
     obtain ⟨d, rfl⟩ := mem_span_singleton'.1 (hle (Submodule.mem_colon_singleton.2 hx))
     exact mem_span_singleton'.2 ⟨d, by ring⟩
 
-/-- Colon conditions compose: if `r I ⊆ J` and `s J ⊆ K`, then `(s r) I ⊆ K`. -/
+/-- Colon conditions compose: if $`r I \subseteq J` and $`s J \subseteq K`, then
+$`(s r) I \subseteq K`. -/
 theorem le_colon_singleton_mul {I J K : Ideal R} {r s : R} (hIJ : I ≤ J.colon {r})
     (hJK : J ≤ K.colon {s}) : I ≤ K.colon {s * r} := fun a ha ↦ by
   have h : a * r * s ∈ K := by simpa using hJK (by simpa using hIJ ha : a * r ∈ J)
   simpa [mul_comm s r, ← mul_assoc] using h
 
-/-- For `x ∈ I` and `i ≤ j`, multiplication by `x ^ (j - i)` carries `I ^ i` into `I ^ j`. -/
+/-- For $`x \in I` and $`i \le j`, multiplication by $`x^{j - i}` carries $`I^i` into $`I^j`. -/
 theorem pow_le_colon_singleton_pow {x : R} (hx : x ∈ I) {i j : ℕ} (hij : i ≤ j) :
     I ^ i ≤ (I ^ j).colon {x ^ (j - i)} := fun a ha ↦ by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij

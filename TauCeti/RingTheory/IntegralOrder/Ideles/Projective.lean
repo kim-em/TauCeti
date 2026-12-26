@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.IntegralOrder.Ideles.PicardGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite ideles modulo scalars
 
-For a commutative order `Λ` in an `F`-algebra `E`, pass from finite ideles to their quotient
-by the finite ideles of the base field. For a quadratic field this is the finite idelic
-version of the covering `Eˣ → Eˣ / Fˣ`. The base ideles are expressed in the same completion
-model using the order `⊥ : Subalgebra A F`.
+For a commutative order $`\Lambda` in an $`F`-algebra $`E`, pass from finite ideles to their
+quotient by the finite ideles of the base field. For a quadratic field this is the finite idelic
+version of the covering $`E^x \to E^x / F^x`. The base ideles are expressed in the same completion
+model using the order $`\bot`, the smallest $`A`-subalgebra of $`F`.
 
-If `Pic A` is trivial (in particular for `A = ℤ`), scalar ideles are products of principal
-ideles and units of the completed order. Thus the Picard class descends through this
-covering. `TauCeti.OrderIdeles.projectiveQuotientEquivPic` identifies the quotient by the
-images of the principal and unit subgroups with the Picard group of the original order.
+If $`\operatorname{Pic} A` is trivial (in particular for $`A = \mathbb{Z}`), scalar ideles are
+products of principal ideles and units of the completed order. Thus the Picard class descends
+through this covering. {forward}`TauCeti.OrderIdeles.projectiveQuotientEquivPic` identifies the
+quotient by the images of the principal and unit subgroups with the Picard group of the original
+order.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019),
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019),
   §§2.4.3–2.4.4.
 -/
 

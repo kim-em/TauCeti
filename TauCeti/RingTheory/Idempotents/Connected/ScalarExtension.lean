@@ -16,6 +16,9 @@ import TauCeti.Algebra.Group.Idempotent
 import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
 import TauCeti.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness over an algebraically closed field
@@ -29,7 +32,7 @@ geometric connectedness. In particular, this applies to identity components of a
 
 ## References
 
-* The Stacks Project, Section 10.48, *Geometrically connected algebras*,
+* The Stacks Project, Section 10.48, _Geometrically connected algebras_,
   https://stacks.math.columbia.edu/tag/05DV.
 -/
 
@@ -64,7 +67,7 @@ private theorem exists_eq_tmul_one_of_isIdempotentElem_of_isReduced
         one_smul]
     exact h.trans (by simp [hc, Algebra.TensorProduct.one_def])
 
-/-- The finite-type case of `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one`. -/
+/-- The finite-type case of {forward}`IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one`. -/
 private theorem exists_eq_tmul_one_of_isIdempotentElem_of_finiteType
     {k A B : Type*} [Field k] [IsAlgClosed k]
     [CommRing A] [Algebra k A] [ConnectedSpace (PrimeSpectrum A)]
@@ -97,9 +100,9 @@ private theorem exists_eq_tmul_one_of_isIdempotentElem_of_finiteType
   · rw [RingHom.mem_ker, map_sub, RingHom.coe_coe, hcb, sub_eq_zero]
     simp [G, ← hcq]
 
-/-- In the tensor product `B ⊗[k] A` of commutative algebras over an algebraically closed field `k`
-with `PrimeSpectrum A` preconnected, every idempotent has the form `c ⊗ₜ 1` for an idempotent
-`c : B`. -/
+/-- In the tensor product $`B \otimes_{k} A` of commutative algebras over an algebraically closed
+field {lean}`k` with {lean}`PrimeSpectrum A` preconnected, every idempotent has the form
+$`c \otimes 1` for an idempotent $`c : B`. -/
 theorem _root_.IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one
     {k A B : Type*} [Field k] [IsAlgClosed k]
     [CommRing A] [Algebra k A] [PreconnectedSpace (PrimeSpectrum A)]

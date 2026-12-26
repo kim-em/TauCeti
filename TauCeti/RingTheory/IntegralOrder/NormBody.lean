@@ -17,6 +17,9 @@ import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.MeasureTheory.Group.GeometryOfNumbers
 import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular norm body of a rational algebra
@@ -28,13 +31,14 @@ becomes independent of the rational basis after multiplication by the square roo
 absolute regular discriminant. This normalization is used in estimates for the class
 index of orders in division algebras.
 
-Minkowski's theorem in the norm region, `Module.Basis.exists_mem_span_abs_norm_mul_volume_le`,
-produces nonzero lattice vectors whose absolute regular norm is bounded by `2 ^ m` divided by the
-volume of an admissible body, where `m` is the dimension.
+Minkowski's theorem in the norm region,
+{forward}`Module.Basis.exists_mem_span_abs_norm_mul_volume_le`, produces nonzero lattice vectors
+whose absolute regular norm is bounded by $`2^m` divided by the volume of an admissible body, where
+$`m` is the dimension.
 
 ## References
 
-* D. Masser and G. Wüstholz, *Factorization estimates for abelian varieties*, §2, pp. 8–10, and
+* D. Masser and G. Wüstholz, _Factorization estimates for abelian varieties_, §2, pp. 8–10, and
   §3, pp. 13–14, for Minkowski's theorem in the norm region.
 -/
 
@@ -162,9 +166,9 @@ private theorem exists_int_abs_norm_mul_volume_le [Nontrivial D] (b : Basis ι �
   rw [inv_mul_le_iff₀ (pow_pos ht n), mul_one, htn, le_div_iff₀ hv] at hle
   exact ⟨z, hz, hle⟩
 
-/-- **Minkowski's theorem in the norm region.** A bounded symmetric convex body `s` with nonempty
-interior in the norm region of `b` yields a nonzero element of the `ℤ`-span of `b` whose absolute
-regular norm is at most `2 ^ Fintype.card ι / volume s`. -/
+/-- *Minkowski's theorem in the norm region.* A bounded symmetric convex body {lean}`s` with
+nonempty interior in the norm region of {lean}`b` yields a nonzero element of the $`\mathbb{Z}`-span
+of {lean}`b` whose absolute regular norm is at most {lean}`2 ^ Fintype.card ι / volume s`. -/
 theorem exists_mem_span_abs_norm_mul_volume_le [Nontrivial D] (b : Basis ι ℚ D)
     {s : Set (ι → ℝ)} (hb : Bornology.IsBounded s) (hc : Convex ℝ s) (hi : (interior s).Nonempty)
     (hs : ∀ x ∈ s, -x ∈ s) (hn : s ⊆ b.regularNormRegion) :
@@ -217,8 +221,9 @@ private theorem det_mul_regularNormBodyVolume_le [DecidableEq ι] (b c : Basis �
   · intro s
     rw [Measure.addHaar_image_continuousLinearEquiv, he]
 
-/-- The volume in coordinates `b` equals the volume in coordinates `c` multiplied by the absolute
-determinant of `b.toMatrix c`, whose columns are the vectors of `c` in coordinates `b`. -/
+/-- The volume in coordinates {lean}`b` equals the volume in coordinates {lean}`c` multiplied by the
+absolute determinant of {lean}`b.toMatrix c`, whose columns are the vectors of {lean}`c` in
+coordinates {lean}`b`. -/
 theorem regularNormBodyVolume_eq_det_mul [DecidableEq ι] (b c : Basis ι ℚ D) :
     b.regularNormBodyVolume = ENNReal.ofReal |((b.toMatrix c).det : ℝ)| *
       c.regularNormBodyVolume := by
@@ -314,8 +319,8 @@ namespace Module.Basis
 
 variable {ι D : Type*} [DivisionRing D] [Algebra ℚ D]
 
-/-- If every structure constant of `b` is an integer, the coordinate volume supremum is at most
-`2 ^ Fintype.card ι`. -/
+/-- If every structure constant of {lean}`b` is an integer, the coordinate volume supremum is at
+most {lean}`2 ^ Fintype.card ι`. -/
 theorem regularNormBodyVolume_le_two_pow [Fintype ι] (b : Basis ι ℚ D)
     (h : ∀ i j k, ∃ z : ℤ, (z : ℚ) = b.repr (b k * b j) i) :
     b.regularNormBodyVolume ≤ 2 ^ Fintype.card ι := by

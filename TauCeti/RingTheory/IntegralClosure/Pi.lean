@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Pi
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closure in a finite product
@@ -21,10 +24,11 @@ coordinates need not have a common degree or common coefficients.
 
 ## Main results
 
-* `TauCeti.isIntegral_pi_iff`: a tuple is integral exactly when each coordinate is.
-* `TauCeti.integralClosure_pi`: the integral closure in `∀ i, B i` is the product subalgebra of
-  the integral closures in the factors.
-* `TauCeti.integralClosurePiAlgEquiv`: the same comparison as an isomorphism of `R`-algebras.
+* {forward}`TauCeti.isIntegral_pi_iff`: a tuple is integral exactly when each coordinate is.
+* {forward}`TauCeti.integralClosure_pi`: the integral closure in $`\prod_{i} B(i)` is the product
+  subalgebra of the integral closures in the factors.
+* {forward}`TauCeti.integralClosurePiAlgEquiv`: the same comparison as an isomorphism of
+  $`R`-algebras.
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem isIntegral_pi_iff {B : ι → Type*} [∀ i, Ring (B i)] [∀ i, Algebra
 
 variable (R) (B : ι → Type*) [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)]
 
-/-- Integral closure commutes with finite products: the integral closure of `R` in `∀ i, B i` is
-the product of the integral closures of `R` in the factors `B i`. -/
+/-- Integral closure commutes with finite products: the integral closure of {lean}`R` in
+{lean}`∀ i, B i` is the product of the integral closures of {lean}`R` in the factors $`B(i)`. -/
 theorem integralClosure_pi :
     integralClosure R (∀ i, B i) = Subalgebra.pi Set.univ fun i ↦ integralClosure R (B i) := by
   ext x

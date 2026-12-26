@@ -10,43 +10,49 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Nilpotent.Defs
 public import TauCeti.Order.Preorder.Finite
 import Mathlib.RingTheory.Nilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly triangular elements relative to orthogonal idempotents
 
-Let `e : I → R` be a complete family of orthogonal idempotents of a semiring `R`, indexed by a
-finite preordered set `I`. It splits every `a : R` into components `e j * a * e i`, the part of
-`a` that sends the summand of `i` to the summand of `j`. We call `a` *strictly triangular* when
-its component from `i` to `j` vanishes unless `i < j`, so that `a` only moves strictly up in `I`
-(`TauCeti.IsStrictlyTriangular`).
+Let $`e : I \to R` be a complete family of orthogonal idempotents of a semiring $`R`, indexed by a
+finite preordered set $`I`. It splits every $`a : R` into components $`e(j) \cdot a \cdot e(i)`, the
+part of $`a` that sends the summand of $`i` to the summand of $`j`. We call $`a` _strictly
+triangular_ when its component from $`i` to $`j` vanishes unless $`i < j`, so that $`a` only moves
+strictly up in $`I` ({forward}`TauCeti.IsStrictlyTriangular`).
 
-The typical example is a cube of chain complexes, indexed by the subsets `I = Finset (Fin n)`
-ordered by inclusion: the arrows of the cube between distinct vertices strictly increase the vertex,
-while the internal differentials of the vertices are diagonal. Iterating such an element moves
-along strictly increasing chains of `I`, which are shorter than the cardinality of `I`. Hence
-strictly triangular elements are nilpotent, with `a ^ Fintype.card I = 0`
-(`TauCeti.IsStrictlyTriangular.pow_card_eq_zero`), and over a ring `1 + a` is a unit. This is what
-makes homological perturbation along the arrows of a cube a finite computation.
+The typical example is a cube of chain complexes, indexed by the subsets
+{forward_lean}`I = Finset (Fin n)` ordered by inclusion: the arrows of the cube between distinct
+vertices strictly increase the vertex, while the internal differentials of the vertices are
+diagonal. Iterating such an element moves along strictly increasing chains of $`I`, which are
+shorter than the cardinality of $`I`. Hence strictly triangular elements are nilpotent, with
+$`a^{\operatorname{card}(I)} = 0` ({forward}`TauCeti.IsStrictlyTriangular.pow_card_eq_zero`), and
+over a ring $`1 + a` is a unit. This is what makes homological perturbation along the arrows of a
+cube a finite computation.
 
-The proof of nilpotence uses the strict rank `strictRank id i = #{k | k < i}`, which strictly
-increases along `<` (`TauCeti.strictRank_lt_strictRank_of_lt`): by induction, the component of
-`a ^ n` from `i` to `j` vanishes unless the strict rank of `j` exceeds the strict rank of `i` by at
-least `n`.
+The proof of nilpotence uses the strict rank
+$`\operatorname{strictRank}(\operatorname{id}, i) = \#\{k \mid k < i\}`, which strictly increases
+along $`<` ({name}`TauCeti.strictRank_lt_strictRank_of_lt`): by induction, the component of $`a^n`
+from $`i` to $`j` vanishes unless the strict rank of $`j` exceeds the strict rank of $`i` by at
+least $`n`.
 
 ## Main definitions
 
-* `TauCeti.IsStrictlyTriangular`: the components of `a` vanish except from `i` to `j > i`.
+* {forward}`TauCeti.IsStrictlyTriangular`: the components of $`a` vanish except from $`i` to
+  $`j > i`.
 
 ## Main results
 
-* `CompleteOrthogonalIdempotents.mul_mul_mul_eq_sum`: the component of a product is the sum over
-  intermediate indices of the products of components.
-* `TauCeti.IsStrictlyTriangular.mul`: strictly triangular elements are closed under products, and
-  `TauCeti.IsStrictlyTriangular.mul_mul_mul_eq_sum_Ioo` restricts the intermediate indices of such
-  a product to the open interval `Finset.Ioo i j`.
-* `TauCeti.IsStrictlyTriangular.pow_card_eq_zero`: a strictly triangular element `a` has
-  `a ^ Fintype.card I = 0`; in particular, over a ring, `1 + a` is a unit
-  (`TauCeti.IsStrictlyTriangular.isUnit_one_add`).
+* {forward}`CompleteOrthogonalIdempotents.mul_mul_mul_eq_sum`: the component of a product is the sum
+  over intermediate indices of the products of components.
+* {forward}`TauCeti.IsStrictlyTriangular.mul`: strictly triangular elements are closed under
+  products, and {forward}`TauCeti.IsStrictlyTriangular.mul_mul_mul_eq_sum_Ioo` restricts the
+  intermediate indices of such a product to the open interval {name}`Finset.Ioo` of $`i` and $`j`.
+* {forward}`TauCeti.IsStrictlyTriangular.pow_card_eq_zero`: a strictly triangular element $`a` has
+  $`a^{\operatorname{card}(I)} = 0` (with {name}`Fintype.card`); in particular, over a ring,
+  $`1 + a` is a unit ({forward}`TauCeti.IsStrictlyTriangular.isUnit_one_add`).
 -/
 
 public section
@@ -78,10 +84,10 @@ section Semiring
 
 variable [Semiring R] {e : I → R} {a b : R}
 
-/-- An element `a` of a semiring is **strictly triangular** with respect to a family `e` indexed
-by a preordered set when its component `e j * a * e i`, from the summand of `i` to the summand of
-`j`, vanishes unless `i < j`. For a complete family of orthogonal idempotents this says that `a`
-maps each summand into the sum of the strictly larger summands. -/
+/-- An element {lean}`a` of a semiring is *strictly triangular* with respect to a family {lean}`e`
+indexed by a preordered set when its component $`e(j) \cdot a \cdot e(i)`, from the summand of $`i`
+to the summand of $`j`, vanishes unless $`i < j`. For a complete family of orthogonal idempotents
+this says that {lean}`a` maps each summand into the sum of the strictly larger summands. -/
 def IsStrictlyTriangular (e : I → R) (a : R) : Prop :=
   ∀ ⦃i j : I⦄, ¬i < j → e j * a * e i = 0
 
@@ -91,7 +97,8 @@ theorem isStrictlyTriangular_iff :
 
 namespace IsStrictlyTriangular
 
-/-- The component of a strictly triangular element from `i` to `j` vanishes unless `i < j`. -/
+/-- The component of a strictly triangular element from {lean}`i` to {lean}`j` vanishes unless
+$`i < j`. -/
 @[simp]
 theorem mul_mul_eq_zero (ha : IsStrictlyTriangular e a) {i j : I} (h : ¬i < j) :
     e j * a * e i = 0 :=
@@ -137,8 +144,8 @@ theorem mul (he : CompleteOrthogonalIdempotents e) (ha : IsStrictlyTriangular e 
   · rw [hb fun hik ↦ h (hik.trans hkj), mul_zero]
   · rw [ha hkj, zero_mul]
 
-/-- The component of a product of two strictly triangular elements from `i` to `j` only involves
-the intermediate indices strictly between `i` and `j`. -/
+/-- The component of a product of two strictly triangular elements from {lean}`i` to {lean}`j` only
+involves the intermediate indices strictly between {lean}`i` and {lean}`j`. -/
 theorem mul_mul_mul_eq_sum_Ioo [LocallyFiniteOrder I] (he : CompleteOrthogonalIdempotents e)
     (ha : IsStrictlyTriangular e a) (hb : IsStrictlyTriangular e b) (i j : I) :
     e j * (a * b) * e i = ∑ k ∈ Ioo i j, e j * a * e k * (e k * b * e i) := by
@@ -149,8 +156,8 @@ theorem mul_mul_mul_eq_sum_Ioo [LocallyFiniteOrder I] (he : CompleteOrthogonalId
   · rw [hb hik, mul_zero]
   · rw [ha hkj, zero_mul]
 
-/-- The component of `a ^ n` from `i` to `j` vanishes unless the strict rank of `j` exceeds the
-strict rank of `i` by at least `n`. -/
+/-- The component of $`a^n` from {lean}`i` to {lean}`j` vanishes unless the strict rank of {lean}`j`
+exceeds the strict rank of {lean}`i` by at least {lean}`n`. -/
 private theorem mul_pow_mul_eq_zero [DecidableRel ((· < ·) : I → I → Prop)]
     (he : CompleteOrthogonalIdempotents e) (ha : IsStrictlyTriangular e a) (n : ℕ) {i j : I}
     (h : strictRank id j < strictRank id i + n) : e j * a ^ n * e i = 0 := by
@@ -169,9 +176,9 @@ private theorem mul_pow_mul_eq_zero [DecidableRel ((· < ·) : I → I → Prop)
       rw [ih (by omega), zero_mul]
     · rw [ha hik, mul_zero]
 
-/-- **Strictly triangular elements are nilpotent.** An element which is strictly triangular
-relative to a complete family of orthogonal idempotents indexed by a finite preordered set `I`
-satisfies `a ^ Fintype.card I = 0`. -/
+/-- *Strictly triangular elements are nilpotent.* An element which is strictly triangular
+relative to a complete family of orthogonal idempotents indexed by a finite preordered set {lean}`I`
+satisfies {lean}`a ^ Fintype.card I = 0`. -/
 theorem pow_card_eq_zero (he : CompleteOrthogonalIdempotents e) (ha : IsStrictlyTriangular e a) :
     a ^ Fintype.card I = 0 := by
   classical
@@ -205,7 +212,7 @@ theorem sub (ha : IsStrictlyTriangular e a) (hb : IsStrictlyTriangular e b) :
   rw [sub_eq_add_neg]
   exact ha.add hb.neg
 
-/-- For a strictly triangular `a`, the element `1 + a` is a unit. -/
+/-- For a strictly triangular {lean}`a`, the element $`1 + a` is a unit. -/
 theorem isUnit_one_add [Fintype I] (he : CompleteOrthogonalIdempotents e)
     (ha : IsStrictlyTriangular e a) : IsUnit (1 + a) :=
   (ha.isNilpotent he).isUnit_one_add

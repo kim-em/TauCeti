@@ -8,23 +8,27 @@ module
 public import Mathlib.Data.Set.Card
 public import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.Ideal.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on the number of primes in towers
 
-A finite set of primes above a base ideal, together with a bound on the sizes of the fibres
-of contraction, bounds the number of primes at the top (`Ideal.ncard_primesOver_le_mul_of_tower`).
-Conversely, along an integral faithful extension, going-up gives a surjection from primes at the
-top onto primes in the middle (`Ideal.ncard_primesOver_le_ncard_primesOver_of_tower`).
+A finite set of primes above a base ideal, together with a bound on the sizes of the fibres of
+contraction, bounds the number of primes at the top
+({forward}`Ideal.ncard_primesOver_le_mul_of_tower`). Conversely, along an integral faithful
+extension, going-up gives a surjection from primes at the top onto primes in the middle
+({forward}`Ideal.ncard_primesOver_le_ncard_primesOver_of_tower`).
 -/
 
 public section
 
 namespace Ideal
 
-/-- In a tower, if `p` has finitely many primes above it in `S` and each has at most `d`
-primes above it in `T`, then there are at most `p.primesOver S`'s cardinality times `d`
-primes above `p` in `T`, in the sense of `Set.ncard`. -/
+/-- In a tower, if {lean}`p` has finitely many primes above it in {lean}`S` and each has at most
+{lean}`d` primes above it in {lean}`T`, then there are at most {lean}`p.primesOver S`'s cardinality
+times {lean}`d` primes above {lean}`p` in {lean}`T`, in the sense of {name}`Set.ncard`. -/
 theorem ncard_primesOver_le_mul_of_tower {R S T : Type*} [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     (p : Ideal R) {d : ℕ} (hS : (p.primesOver S).Finite)
@@ -50,9 +54,10 @@ theorem ncard_primesOver_le_mul_of_tower {R S T : Type*} [CommRing R] [CommRing 
   · rw [Set.Infinite.ncard hfin]
     exact Nat.zero_le _
 
-/-- In a tower `R → S → T` where `T` is integral and faithful over `S`, if `p` has finitely many
-primes above it in `T`, then `p` has at most as many primes above it in `S` as in `T`: every prime
-of `S` over `p` extends to a prime of `T` over `p` by going-up. -/
+/-- In a tower $`R \to S \to T` where {lean}`T` is integral and faithful over {lean}`S`, if
+{lean}`p` has finitely many primes above it in {lean}`T`, then {lean}`p` has at most as many primes
+above it in {lean}`S` as in {lean}`T`: every prime of {lean}`S` over {lean}`p` extends to a prime of
+{lean}`T` over {lean}`p` by going-up. -/
 theorem ncard_primesOver_le_ncard_primesOver_of_tower {R S T : Type*} [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [Algebra.IsIntegral S T] [FaithfulSMul S T]

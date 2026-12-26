@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero representatives of residue classes
 
-`Ideal.Quotient.mk_surjective` produces *some* representative of a class in `R ⧸ I`, with no
+{name}`Ideal.Quotient.mk_surjective` produces _some_ representative of a class in $`R / I`, with no
 control over it.  Modulo a nonzero two-sided ideal the representative can be chosen nonzero: a
 representative that happens to vanish is corrected by a nonzero element of the ideal, which does
 not change its class.  This is what a residue class needs before its representative can be
@@ -19,8 +22,8 @@ inverted in an appropriate fraction field.
 
 ## Main results
 
-* `Ideal.Quotient.exists_ne_zero_mk_eq`: every residue class modulo a nonzero ideal is the class of
-  a nonzero element.
+* {forward}`Ideal.Quotient.exists_ne_zero_mk_eq`: every residue class modulo a nonzero ideal is the
+  class of a nonzero element.
 -/
 
 public section

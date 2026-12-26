@@ -4462,3 +4462,5 @@
 2026-12-26 06:41:13 chunk 19: 500 files from TauCeti/RingTheory/DiscreteValuationRing/Norm.lean to TauCeti/RingTheory/FormalGroup/Typical/Expansion.lean
 2026-12-26 07:10:21 chunk 19 done in 1749s: 500 files, chunk cost $34.96, escalated 111, errors 0; total 69973 files, $4580.53
 2026-12-26 07:10:22 chunk 20: 500 files from TauCeti/RingTheory/FormalGroup/Typical/Lazard.lean to TauCeti/RingTheory/Huber/TensorProduct/Symmetry.lean
+2026-12-26 07:41:44 chunk 20 done in 1882s: 500 files, chunk cost $38.94, escalated 124, errors 0; total 70473 files, $4619.46
+2026-12-26 07:41:46 chunk 21: 500 files from TauCeti/RingTheory/Huber/TensorProduct/TopologicallyFiniteType.lean to TauCeti/RingTheory/Jacobson/Semilocal.lean

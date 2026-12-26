@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime avoidance for a coset of an ideal
 
-Mathlib's `Ideal.subset_union_prime` is prime avoidance for an ideal: an ideal contained in a
+Mathlib's {name}`Ideal.subset_union_prime` is prime avoidance for an ideal: an ideal contained in a
 finite union of primes is contained in one of them. This file proves the version for a coset
-`a + I` of an ideal, due to Davis: if no prime `p` of a finite family contains both `a` and `I`,
-then some element of `a + I` lies outside every `p`.
+$`a + I` of an ideal, due to Davis: if no prime $`p` of a finite family contains both $`a` and $`I`,
+then some element of $`a + I` lies outside every $`p`.
 
 It is the step used to move an element of a unimodular row outside every minimal prime of a
 noetherian ring by elementary operations, which drives Bass's bound on the stable range of a
@@ -21,11 +24,11 @@ commutative noetherian ring by its Krull dimension.
 
 ## Main results
 
-* `Ideal.exists_mem_forall_add_notMem`: coset prime avoidance.
+* {forward}`Ideal.exists_mem_forall_add_notMem`: coset prime avoidance.
 
 ## References
 
-* I. Kaplansky, *Commutative Rings*, revised edition, University of Chicago Press (1974),
+* I. Kaplansky, _Commutative Rings_, revised edition, University of Chicago Press (1974),
   Theorem 124.
 -/
 
@@ -35,9 +38,10 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R]
 
-/-- **Prime avoidance for a coset** (Davis). Let `S` be a finite set of prime ideals of a
-commutative ring, `I` an ideal and `a` an element such that no `p ∈ S` contains both `a` and `I`.
-Then some element `a + y` of the coset `a + I` lies outside every `p ∈ S`. -/
+/-- *Prime avoidance for a coset* (Davis). Let {lean}`S` be a finite set of prime ideals of a
+commutative ring, {lean}`I` an ideal and {lean}`a` an element such that no $`p \in S` contains both
+{lean}`a` and {lean}`I`. Then some element $`a + y` of the coset $`a + I` lies outside every
+$`p \in S`. -/
 theorem exists_mem_forall_add_notMem {S : Set (Ideal R)} (hS : S.Finite)
     (hSp : ∀ p ∈ S, p.IsPrime) {I : Ideal R} {a : R} (h : ∀ p ∈ S, a ∈ p → ¬I ≤ p) :
     ∃ y ∈ I, ∀ p ∈ S, a + y ∉ p := by

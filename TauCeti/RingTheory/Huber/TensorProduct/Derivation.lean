@@ -10,20 +10,26 @@ public import Mathlib.RingTheory.Derivation.Basic
 
 import Mathlib.Topology.Instances.TrivSqZeroExt
 import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous derivations on the completed tensor ring
 
-Continuous `A`-derivations out of `B ⊗̂_A C` into a Hausdorff space are determined by their values
-on `inl` and `inr` (`derivation_ext`). Any compatible pair of continuous `A`-derivations on `B` and
-`C` valued in a complete Hausdorff nonarchimedean module extends uniquely to `B ⊗̂_A C`
-(`liftDerivation`), lifting both coprojections into `TrivSqZeroExt` via
-`Derivation.liftTrivSqZeroExt` and recovering the derivation via
-`TauCeti.derivationToTrivSqZeroExtEquivLift`.
+Continuous $`A`-derivations out of $`B \widehat{\otimes}_A C` into a Hausdorff space are determined
+by their values on {forward_lean (ns := TauCeti.Huber.CompletedTensor)}`inl` and
+{forward_lean (ns := TauCeti.Huber.CompletedTensor)}`inr`
+({forward (full := TauCeti.Huber.CompletedTensor.derivation_ext)}`derivation_ext`). Any compatible
+pair of continuous $`A`-derivations on $`B` and $`C` valued in a complete Hausdorff nonarchimedean
+module extends uniquely to $`B \widehat{\otimes}_A C`
+({forward (full := TauCeti.Huber.CompletedTensor.liftDerivation)}`liftDerivation`), lifting both
+coprojections into {name}`TrivSqZeroExt` via {name}`Derivation.liftTrivSqZeroExt` and recovering the
+derivation via {name}`TauCeti.derivationToTrivSqZeroExtEquivLift`.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, Definition 1.6.1 and (1.6.2).
 -/
 
@@ -38,7 +44,7 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [A
   [IsTopologicalRing A] [IsTopologicalRing B] [IsTopologicalRing C]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
 
-/-- Continuous `A`-derivations out of the completed tensor ring into a Hausdorff space are
+/-- Continuous {lean}`A`-derivations out of the completed tensor ring into a Hausdorff space are
 determined by their values on the two coprojections. -/
 theorem derivation_ext {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [T2Space M]
     [Module A M] [Module (CompletedTensor A B C) M]
@@ -119,29 +125,30 @@ variable {M : Type*} [AddCommGroup M] [UniformSpace M] [IsUniformAddGroup M]
   (dB : Derivation A B M) (dC : Derivation A C M)
   (hdB : Continuous dB) (hdC : Continuous dC)
 
-/-- Extend a pair of continuous `A`-derivations on `B` and `C`, valued in a complete Hausdorff
-nonarchimedean module `M` with a continuous `B ⊗̂_A C`-action compatible with `inl` and `inr`,
-to a continuous `A`-derivation on `B ⊗̂_A C`. -/
+/-- Extend a pair of continuous {lean}`A`-derivations on {lean}`B` and {lean}`C`, valued in a
+complete Hausdorff nonarchimedean module {lean}`M` with a continuous
+$`B \widehat{\otimes}_A C`-action compatible with {name}`inl` and {name}`inr`, to a continuous
+{lean}`A`-derivation on $`B \widehat{\otimes}_A C`. -/
 noncomputable def liftDerivation : Derivation A (CompletedTensor A B C) M :=
   (liftDerivationAux hBM hCM dB dC hdB hdC).val
 
-/-- The derivation extended to `B ⊗̂_A C` is continuous. -/
+/-- The derivation extended to $`B \widehat{\otimes}_A C` is continuous. -/
 @[fun_prop] theorem continuous_liftDerivation :
     Continuous (liftDerivation hBM hCM dB dC hdB hdC) :=
   (liftDerivationAux hBM hCM dB dC hdB hdC).property.1
 
-/-- The extended derivation agrees with `dB` on the left coprojection. -/
+/-- The extended derivation agrees with {lean}`dB` on the left coprojection. -/
 @[simp] theorem liftDerivation_inl (b : B) :
     liftDerivation hBM hCM dB dC hdB hdC (inl A B C b) = dB b :=
   (liftDerivationAux hBM hCM dB dC hdB hdC).property.2.1 b
 
-/-- The extended derivation agrees with `dC` on the right coprojection. -/
+/-- The extended derivation agrees with {lean}`dC` on the right coprojection. -/
 @[simp] theorem liftDerivation_inr (c : C) :
     liftDerivation hBM hCM dB dC hdB hdC (inr A B C c) = dC c :=
   (liftDerivationAux hBM hCM dB dC hdB hdC).property.2.2 c
 
-/-- A continuous `A`-derivation on `B ⊗̂_A C` agreeing with `dB` on `inl` and with `dC` on `inr`
-equals `liftDerivation`. -/
+/-- A continuous {lean}`A`-derivation on $`B \widehat{\otimes}_A C` agreeing with {lean}`dB` on
+{name}`inl` and with {lean}`dC` on {name}`inr` equals {name}`liftDerivation`. -/
 theorem eq_liftDerivation {d : Derivation A (CompletedTensor A B C) M} (hd : Continuous d)
     (hB : ∀ b, d (inl A B C b) = dB b) (hC : ∀ c, d (inr A B C c) = dC c) :
     d = liftDerivation hBM hCM dB dC hdB hdC :=
@@ -152,8 +159,8 @@ theorem eq_liftDerivation {d : Derivation A (CompletedTensor A B C) M} (hd : Con
 section
 include hBM hCM hdB hdC
 
-/-- There is a unique continuous `A`-derivation on `B ⊗̂_A C` extending a pair of continuous
-`A`-derivations on `B` and `C`. -/
+/-- There is a unique continuous {lean}`A`-derivation on $`B \widehat{\otimes}_A C` extending a pair
+of continuous {lean}`A`-derivations on {lean}`B` and {lean}`C`. -/
 theorem existsUnique_liftDerivation :
     ∃! d : Derivation A (CompletedTensor A B C) M,
       Continuous d ∧ (∀ b, d (inl A B C b) = dB b) ∧ (∀ c, d (inr A B C c) = dC c) :=
@@ -195,23 +202,24 @@ private noncomputable def liftDerivationOfAlgebraMapAux :
   ⟨liftDerivation hBM hCM dB dC hdB hdC, continuous_liftDerivation ..,
     fun _ ↦ liftDerivation_inl .., fun _ ↦ liftDerivation_inr ..⟩
 
-/-- Extend a pair of continuous `A`-derivations on `B` and `C`, valued in a complete Hausdorff
-nonarchimedean module `M` over a topological ring `R`, to a continuous `A`-derivation on
-`B ⊗̂_A C` along a continuous algebra map `B ⊗̂_A C → R` compatible with `inl` and `inr`. -/
+/-- Extend a pair of continuous {lean}`A`-derivations on {lean}`B` and {lean}`C`, valued in a
+complete Hausdorff nonarchimedean module {lean}`M` over a topological ring {lean}`R`, to a
+continuous {lean}`A`-derivation on $`B \widehat{\otimes}_A C` along a continuous algebra map
+$`B \widehat{\otimes}_A C \to R` compatible with {name}`inl` and {name}`inr`. -/
 noncomputable def liftDerivationOfAlgebraMap : Derivation A (CompletedTensor A B C) M :=
   (liftDerivationOfAlgebraMapAux dB dC hdB hdC hcont hinl hinr).val
 
-/-- The scalar-restricted derivation extended to `B ⊗̂_A C` is continuous. -/
+/-- The scalar-restricted derivation extended to $`B \widehat{\otimes}_A C` is continuous. -/
 @[fun_prop] theorem continuous_liftDerivationOfAlgebraMap :
     Continuous (liftDerivationOfAlgebraMap dB dC hdB hdC hcont hinl hinr) :=
   (liftDerivationOfAlgebraMapAux dB dC hdB hdC hcont hinl hinr).property.1
 
-/-- The scalar-restricted extended derivation agrees with `dB` on the left coprojection. -/
+/-- The scalar-restricted extended derivation agrees with {lean}`dB` on the left coprojection. -/
 @[simp] theorem liftDerivationOfAlgebraMap_inl (b : B) :
     liftDerivationOfAlgebraMap dB dC hdB hdC hcont hinl hinr (inl A B C b) = dB b :=
   (liftDerivationOfAlgebraMapAux dB dC hdB hdC hcont hinl hinr).property.2.1 b
 
-/-- The scalar-restricted extended derivation agrees with `dC` on the right coprojection. -/
+/-- The scalar-restricted extended derivation agrees with {lean}`dC` on the right coprojection. -/
 @[simp] theorem liftDerivationOfAlgebraMap_inr (c : C) :
     liftDerivationOfAlgebraMap dB dC hdB hdC hcont hinl hinr (inr A B C c) = dC c :=
   (liftDerivationOfAlgebraMapAux dB dC hdB hdC hcont hinl hinr).property.2.2 c

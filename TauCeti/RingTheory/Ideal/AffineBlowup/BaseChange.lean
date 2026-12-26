@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 public import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # Base change of an affine blowup chart
 
@@ -18,10 +20,11 @@ product. Flat base change preserves this regularity.
 
 ## References
 
-* AxiomMath/MMP, revision `53e5ba1a99cff54a19cae10b910942ef991710e2`,
-  `MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean`, lines 144–200,
-  for the base-change argument. Here the comparison uses the universal property of the
-  affine blowup algebra.
+* AxiomMath/MMP, revision
+  [53e5ba1a99cff54a19cae10b910942ef991710e2](https://github.com/AxiomMath/MMP/tree/53e5ba1a99cff54a19cae10b910942ef991710e2),
+  [MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Resolution/BlowupChartCoordinates.lean#L144-L200),
+  lines 144–200, for the base-change argument. Here the comparison uses the universal property of
+  the affine blowup algebra.
 -/
 
 public noncomputable section
