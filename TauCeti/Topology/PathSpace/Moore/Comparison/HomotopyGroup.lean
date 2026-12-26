@@ -10,40 +10,43 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.FundamentalGroup
 public import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
 import TauCeti.Topology.PathSpace.Moore.Between.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy-group shift for Moore loops
 
-Normalizing a Moore loop to the unit interval induces the usual loop-space shift on higher
-homotopy groups. This identifies `πₖ(ΩᴹX, 1)` with `πₖ₊₁(X, x)` for positive `k`, identifies
-the path components of the double Moore loop space with the elements of `π₂(X, x)`
-(`TauCeti.MooreLoopSpace.zerothHomotopyDoubleEquiv`), and shows that the double Moore loop space
-is path connected when `π₂(X, x)` vanishes. The Moore loop space of a simply connected space is
-path connected (`TauCeti.MooreLoopSpace.instPathConnectedSpace`).
+Normalizing a Moore loop to the unit interval induces the usual loop-space shift on higher homotopy
+groups. This identifies `πₖ(ΩᴹX, 1)` with $`\pi_{k+1}(X, x)` for positive $`k`, identifies the path
+components of the double Moore loop space with the elements of $`\pi_2(X, x)`
+({forward}`TauCeti.MooreLoopSpace.zerothHomotopyDoubleEquiv`), and shows that the double Moore loop
+space is path connected when $`\pi_2(X, x)` vanishes. The Moore loop space of a simply connected
+space is path connected ({forward}`TauCeti.MooreLoopSpace.instPathConnectedSpace`).
 
 In cube coordinates, with the loop coordinate as the last cube direction, the shift sends the
 image `j_* ⟦a⟧` under a based map `j : Y → ΩᴹX` to the class of `t ↦ (j (a t')).toPath (t none)`
-(`TauCeti.MooreLoopSpace.exists_congrEquiv_homotopyGroupMulEquiv_map_mk`).
+({forward}`TauCeti.MooreLoopSpace.exists_congrEquiv_homotopyGroupMulEquiv_map_mk`).
 
-The shift is natural in based maps (`TauCeti.MooreLoopSpace.homotopyGroupMulEquiv_map`), so the
-Moore loop map of `f` is bijective on `πₖ(ΩᴹX, 1)` for positive `k` exactly when `f` is bijective
-on `πₖ₊₁(X, x)` (`TauCeti.MooreLoopSpace.bijective_homotopyGroup_map_iff`).
+The shift is natural in based maps ({forward}`TauCeti.MooreLoopSpace.homotopyGroupMulEquiv_map`), so
+the Moore loop map of $`f` is bijective on `πₖ(ΩᴹX, 1)` for positive $`k` exactly when $`f` is
+bijective on $`\pi_{k+1}(X, x)` ({forward}`TauCeti.MooreLoopSpace.bijective_homotopyGroup_map_iff`).
 
 Reversing Moore loops inverts the positive homotopy groups of the Moore loop space
-(`TauCeti.MooreLoopSpace.homotopyGroup_map_symm`): under the shift it reverses the loop coordinate
-of a cube.
+({forward}`TauCeti.MooreLoopSpace.homotopyGroup_map_symm`): under the shift it reverses the loop
+coordinate of a cube.
 
-The unit is not special: concatenation in front with a Moore loop `γ` is a homotopy equivalence
-of the Moore loop space carrying the unit to `γ`, so the positive homotopy groups of `ΩᴹX` at
-`γ` vanish exactly when the corresponding higher homotopy groups of `X` do
-(`TauCeti.MooreLoopSpace.subsingleton_homotopyGroup_succ_iff`). In particular every path component
-of the Moore loop space of an aspherical space is weakly contractible.
+The unit is not special: concatenation in front with a Moore loop $`\gamma` is a homotopy
+equivalence of the Moore loop space carrying the unit to $`\gamma`, so the positive homotopy groups
+of `ΩᴹX` at $`\gamma` vanish exactly when the corresponding higher homotopy groups of $`X` do
+({forward}`TauCeti.MooreLoopSpace.subsingleton_homotopyGroup_succ_iff`). In particular every path
+component of the Moore loop space of an aspherical space is weakly contractible.
 
 The comparison uses the specified Moore/fixed-interval homotopy equivalence. The basepoint
 is the Moore loop of duration zero, which normalizes to the constant fixed-interval loop.
 
-* A. Hatcher, *Algebraic Topology*, §4.1.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.
+* A. Hatcher, _Algebraic Topology_, §4.1.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.
 -/
 
 public section
@@ -80,7 +83,7 @@ theorem homotopyGroupMulEquiv_apply (x : X) (n : ℕ)
   congr 1
 
 /-- The Moore loop-space shift is natural: the map induced on `πₖ(ΩᴹX, 1)` by the Moore loop map
-of `f` corresponds to the map induced by `f` on `πₖ₊₁(X, x)`. -/
+of {lean}`f` corresponds to the map induced by {lean}`f` on $`\pi_{k+1}(X, x)`. -/
 theorem homotopyGroupMulEquiv_map {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) {x : X} {y : Y}
     (hf : f x = y) (n : ℕ) (a : π_ (n + 1) (MooreLoopSpace X x) 1) :
     homotopyGroupMulEquiv y n
@@ -97,10 +100,10 @@ theorem homotopyGroupMulEquiv_map {Y : Type*} [TopologicalSpace Y] (f : C(X, Y))
   refine congrArg _ (HomotopyGroup.map_congr (ContinuousMap.ext fun γ ↦ ?_) _ _ a)
   simp [F, homotopyEquivPath_apply]
 
-/-- **The Moore loop-space shift in cube coordinates.** For a based map `j : Y → ΩᴹX` and a cube
-loop `a` of `Y`, the shift of `j_* ⟦a⟧`, with the loop coordinate as the last cube direction, is the
-class of the cube loop `t ↦ (j (a t')).toPath (t none)`, where `t'` is the restriction of `t` to the
-other directions. -/
+/-- *The Moore loop-space shift in cube coordinates.* For a based map `j : Y → ΩᴹX` and a cube loop
+{lean}`a` of {lean}`Y`, the shift of `j_* ⟦a⟧`, with the loop coordinate as the last cube direction,
+is the class of the cube loop `t ↦ (j (a t')).toPath (t none)`, where $`t'` is the restriction of
+$`t` to the other directions. -/
 theorem exists_congrEquiv_homotopyGroupMulEquiv_map_mk {Y : Type*} [TopologicalSpace Y] {y : Y}
     (j : C(Y, MooreLoopSpace X x)) (hj : j y = 1) {k : ℕ} (a : Ω^ (Fin (k + 1)) Y y) :
     ∃ γ : Ω^ (Option (Fin (k + 1))) X x,
@@ -122,7 +125,7 @@ theorem exists_congrEquiv_homotopyGroupMulEquiv_map_mk {Y : Type*} [TopologicalS
   -- The shift applies the forward map of `homotopyEquivPath`, which is its coercion.
   exact congrArg (· (t none)) (homotopyEquivPath_apply (j (a fun m ↦ t (some m))))
 
-/-- **Reversal of Moore loops inverts the positive homotopy groups of the Moore loop space.**
+/-- *Reversal of Moore loops inverts the positive homotopy groups of the Moore loop space.*
 Under the loop-space shift, reversing every loop of a family reverses the loop coordinate of the
 corresponding cube, which inverts its class. -/
 @[simp]
@@ -149,8 +152,8 @@ theorem homotopyGroup_map_symm (x : X) (n : ℕ) (a : π_ (n + 1) (MooreLoopSpac
   rw [MulEquiv.map_inv, MulEquiv.map_inv, HomotopyGroup.congrMulEquiv_apply,
     HomotopyGroup.congrMulEquiv_apply, hγeq, hγ₀eq, hsymm, HomotopyGroup.inv_spec]
 
-/-- The Moore loop map of `f` is bijective on `πₖ(ΩᴹX, 1)` for positive `k` exactly when `f` is
-bijective on `πₖ₊₁(X, x)`. -/
+/-- The Moore loop map of {lean}`f` is bijective on `πₖ(ΩᴹX, 1)` for positive $`k` exactly when
+{lean}`f` is bijective on $`\pi_{k+1}(X, x)`. -/
 theorem bijective_homotopyGroup_map_iff {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) {x : X}
     {y : Y} (hf : f x = y) (n : ℕ) :
     Function.Bijective (HomotopyGroup.map (N := Fin (n + 1)) (map f hf).toContinuousMap
@@ -164,14 +167,14 @@ theorem bijective_homotopyGroup_map_iff {Y : Type*} [TopologicalSpace Y] (f : C(
     exact homotopyGroupMulEquiv_map f hf n a
   rw [h, EquivLike.comp_bijective, EquivLike.bijective_comp]
 
-/-- **The path components of the double Moore loop space are the second homotopy group.** -/
+/-- *The path components of the double Moore loop space are the second homotopy group.* -/
 def zerothHomotopyDoubleEquiv (x : X) :
     ZerothHomotopy (MooreLoopSpace (MooreLoopSpace X x) 1) ≃ π_ 2 X x :=
   (zerothHomotopyEquivFundamentalGroup (1 : MooreLoopSpace X x)).trans
     (pi1MulEquivFundamentalGroup.symm.trans (homotopyGroupMulEquiv x 0)).toEquiv
 
-/-- The component of a double Moore loop `γ` is the image of its class in the fundamental group
-of `ΩᴹX` under the Moore loop-space shift. -/
+/-- The component of a double Moore loop {lean}`γ` is the image of its class in the fundamental
+group of `ΩᴹX` under the Moore loop-space shift. -/
 @[simp]
 theorem zerothHomotopyDoubleEquiv_mk (x : X) (γ : MooreLoopSpace (MooreLoopSpace X x) 1) :
     zerothHomotopyDoubleEquiv x (.mk γ) =
@@ -179,14 +182,14 @@ theorem zerothHomotopyDoubleEquiv_mk (x : X) (γ : MooreLoopSpace (MooreLoopSpac
   congrArg (pi1MulEquivFundamentalGroup.symm.trans (homotopyGroupMulEquiv x 0))
     (zerothHomotopyEquivFundamentalGroup_mk γ)
 
-/-- The component of the constant double Moore loop is the identity of `π₂(X, x)`. -/
+/-- The component of the constant double Moore loop is the identity of $`\pi_2(X, x)`. -/
 theorem zerothHomotopyDoubleEquiv_mk_one (x : X) :
     zerothHomotopyDoubleEquiv x (.mk 1) = 1 := by
   rw [zerothHomotopyDoubleEquiv_mk, (fundamentalGroupHom (1 : MooreLoopSpace X x)).map_one]
   exact (pi1MulEquivFundamentalGroup.symm.trans (homotopyGroupMulEquiv x 0)).map_one
 
-/-- The Moore loop space `MooreLoopSpace X x` is path connected if and only if `π_ 1 X x` is
-trivial. -/
+/-- The Moore loop space {lean}`MooreLoopSpace X x` is path connected if and only if
+{lean}`π_ 1 X x` is trivial. -/
 theorem pathConnectedSpace_iff_subsingleton_pi1 (x : X) :
     PathConnectedSpace (MooreLoopSpace X x) ↔ Subsingleton (π_ 1 X x) :=
   (pathConnectedSpace_iff x).trans pi1MulEquivFundamentalGroup.symm.toEquiv.subsingleton_congr
@@ -197,8 +200,8 @@ instance instPathConnectedSpace [SimplyConnectedSpace X] (x : X) :
   (pathConnectedSpace_iff_subsingleton_pi1 x).2
     (pi1MulEquivFundamentalGroup.toEquiv.subsingleton_congr.2 inferInstance)
 
-/-- The double Moore loop space `MooreLoopSpace (MooreLoopSpace X x) 1` is path connected if and
-only if `π_ 2 X x` is trivial. -/
+/-- The double Moore loop space {lean}`MooreLoopSpace (MooreLoopSpace X x) 1` is path connected if
+and only if {lean}`π_ 2 X x` is trivial. -/
 theorem pathConnectedSpace_double_iff (x : X) :
     PathConnectedSpace (MooreLoopSpace (MooreLoopSpace X x) 1) ↔ Subsingleton (π_ 2 X x) :=
   (pathConnectedSpace_iff_subsingleton_pi1 (1 : MooreLoopSpace X x)).trans
@@ -210,8 +213,8 @@ theorem pathConnectedSpace_double (x : X) [Subsingleton (π_ 2 X x)] :
     PathConnectedSpace (MooreLoopSpace (MooreLoopSpace X x) 1) :=
   (pathConnectedSpace_double_iff x).mpr inferInstance
 
-/-- The homotopy group `π_ k (MooreLoopSpace X x) 1` (including `k = 0`) is trivial if and only if
-`π_ (k + 1) X x` is trivial. -/
+/-- The homotopy group {lean}`π_ k (MooreLoopSpace X x) 1` (including $`k = 0`) is trivial if and
+only if {lean}`π_ (k + 1) X x` is trivial. -/
 theorem subsingleton_homotopyGroup_iff (x : X) (k : ℕ) :
     Subsingleton (π_ k (MooreLoopSpace X x) 1) ↔ Subsingleton (π_ (k + 1) X x) := by
   cases k with
@@ -221,25 +224,26 @@ theorem subsingleton_homotopyGroup_iff (x : X) (k : ℕ) :
         (pathConnectedSpace_iff_subsingleton_pi1 x)
   | succ m => exact (homotopyGroupMulEquiv x m).toEquiv.subsingleton_congr
 
-/-- All homotopy groups `π_ k (MooreLoopSpace X x) 1` (including `k = 0`) are trivial if and only
-if `π_ (n + 1) X x` is trivial for every `n : ℕ`. -/
+/-- All homotopy groups `π_ k (MooreLoopSpace X x) 1` (including $`k = 0`) are trivial if and only
+if $`\pi_{n + 1} X x` is trivial for every $`n : \mathbb{N}`. -/
 theorem forall_subsingleton_homotopyGroup_iff (x : X) :
     (∀ k : ℕ, Subsingleton (π_ k (MooreLoopSpace X x) 1)) ↔
       ∀ n : ℕ, Subsingleton (π_ (n + 1) X x) :=
   forall_congr' (subsingleton_homotopyGroup_iff x)
 
-/-- All homotopy groups of the double Moore loop space `MooreLoopSpace (MooreLoopSpace X x) 1`
-(including `k = 0`) are trivial if and only if `π_ (n + 2) X x` is trivial for every `n : ℕ`. -/
+/-- All homotopy groups of the double Moore loop space {lean}`MooreLoopSpace (MooreLoopSpace X x) 1`
+(including $`k = 0`) are trivial if and only if $`\pi_{n + 2} X x` is trivial for every
+$`n : \mathbb{N}`. -/
 theorem forall_subsingleton_homotopyGroup_double_iff (x : X) :
     (∀ k : ℕ, Subsingleton (π_ k (MooreLoopSpace (MooreLoopSpace X x) 1) 1)) ↔
       ∀ n : ℕ, Subsingleton (π_ (n + 2) X x) :=
   (forall_subsingleton_homotopyGroup_iff (1 : MooreLoopSpace X x)).trans
     (forall_congr' fun n ↦ (homotopyGroupMulEquiv x n).toEquiv.subsingleton_congr)
 
-/-- At every Moore loop `γ`, not only at the unit, the homotopy group `π_ (n + 1)` of the Moore
-loop space is trivial exactly when `π_ (n + 2) X x` is. Concatenation in front with `γ` is a
-homotopy equivalence of the Moore loop space, with homotopy inverse concatenation in front with the
-reversal of `γ`, and it carries the unit to `γ`. -/
+/-- At every Moore loop {lean}`γ`, not only at the unit, the homotopy group {lean}`π_ (n + 1)` of
+the Moore loop space is trivial exactly when {lean}`π_ (n + 2) X x` is. Concatenation in front with
+{lean}`γ` is a homotopy equivalence of the Moore loop space, with homotopy inverse concatenation in
+front with the reversal of {lean}`γ`, and it carries the unit to {lean}`γ`. -/
 theorem subsingleton_homotopyGroup_succ_iff {x : X} (γ : MooreLoopSpace X x) (n : ℕ) :
     Subsingleton (π_ (n + 1) (MooreLoopSpace X x) γ) ↔ Subsingleton (π_ (n + 2) X x) := by
   let E : MooreLoopSpace X x ≃ₕ MooreLoopSpace X x :=

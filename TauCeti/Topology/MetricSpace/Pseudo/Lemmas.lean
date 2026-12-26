@@ -8,36 +8,40 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls, annuli, and convergence in pseudo-metric spaces
 
 Open balls in locally compact pseudometric spaces are locally compact. Every neighbourhood of a
 point contains a closed ball about it of arbitrarily small positive radius
-(`TauCeti.exists_pos_lt_closedBall_subset`); for a map continuous at a point, some such ball is
-mapped into a given neighbourhood of the image and meets the preimage of a given finite set only
-in points with the same image (`TauCeti.exists_pos_image_closedBall_subset`). Every punctured
-neighbourhood contains the spheres about it of all small enough positive radii
-(`TauCeti.eventually_sphere_subset`).
+({forward}`TauCeti.exists_pos_lt_closedBall_subset`); for a map continuous at a point, some such
+ball is mapped into a given neighbourhood of the image and meets the preimage of a given finite set
+only in points with the same image ({forward}`TauCeti.exists_pos_image_closedBall_subset`). Every
+punctured neighbourhood contains the spheres about it of all small enough positive radii
+({forward}`TauCeti.eventually_sphere_subset`).
 
 Every positive-radius ball about a point in the closure of the interior of a set contains
-a positive-radius ball lying in that set (`TauCeti.exists_ball_subset_inter_ball`).
+a positive-radius ball lying in that set ({forward}`TauCeti.exists_ball_subset_inter_ball`).
 
-For finitely many points with prescribed neighbourhoods, a single radius works for all the
-points. When the radius tends to zero along a filter, the parameter can be chosen from any set
-that meets every member of the filter (`Filter.Tendsto.exists_mem_forall_closedBall_subset`).
+For finitely many points with prescribed neighbourhoods, a single radius works for all the points.
+When the radius tends to zero along a filter, the parameter can be chosen from any set that meets
+every member of the filter ({forward}`Filter.Tendsto.exists_mem_forall_closedBall_subset`).
 
-The frontier of the closed annulus `closedBall y R \ ball y r` lies on its two boundary spheres
-(`TauCeti.frontier_closedBall_sdiff_ball_subset`), and so does that of the open annulus
-`ball y R ∩ (closedBall y r)ᶜ` (`TauCeti.frontier_ball_inter_compl_closedBall_subset`). A point
-outside a closed ball containing the support of a function lies outside its closed support
-(`TauCeti.notMem_tsupport_of_support_subset_closedBall`).
+The frontier of the closed annulus $`\overline{B}(y, R) \setminus B(y, r)` lies on its two
+boundary spheres ({forward}`TauCeti.frontier_closedBall_sdiff_ball_subset`), and so does that of
+the open annulus $`B(y, R) \cap \overline{B}(y, r)^c`
+({forward}`TauCeti.frontier_ball_inter_compl_closedBall_subset`). A
+point outside a closed ball containing the support of a function lies outside its closed support
+({forward}`TauCeti.notMem_tsupport_of_support_subset_closedBall`).
 
 Of pairwise disjoint balls, a point of one of them lying in the union of their shrunk concentric
-balls lies in its own shrunk ball (`Metric.mem_ball_mul_of_mem_iUnion`).
+balls lies in its own shrunk ball ({forward}`Metric.mem_ball_mul_of_mem_iUnion`).
 
-If `dist (x i) u ^ n ≤ g i` eventually along a filter `l` with `g → 0`, then `x → u` along `l`
-(`TauCeti.tendsto_of_dist_pow_le_of_tendsto_zero`).
+If $`\operatorname{dist}(x(i), u)^n \le g(i)` eventually along a filter $`l` with $`g \to 0`,
+then $`x \to u` along $`l` ({forward}`TauCeti.tendsto_of_dist_pow_le_of_tendsto_zero`).
 -/
 
 public section
@@ -52,24 +56,24 @@ variable {X : Type*} [PseudoMetricSpace X]
 instance instLocallyCompactSpaceBall [LocallyCompactSpace X] (c : X) (r : ℝ) :
     LocallyCompactSpace (Metric.ball c r) := Metric.isOpen_ball.locallyCompactSpace
 
-/-- Near a point in the closure of the interior of `s`, every ball of positive radius
-contains a ball of positive radius lying in `s`. -/
+/-- Near a point in the closure of the interior of {lean}`s`, every ball of positive radius
+contains a ball of positive radius lying in {lean}`s`. -/
 theorem exists_ball_subset_inter_ball {s : Set X} {x : X} (hx : x ∈ closure (interior s))
     {ρ : ℝ} (hρ : 0 < ρ) : ∃ b : X, ∃ r > 0, ball b r ⊆ s ∩ ball x ρ := by
   obtain ⟨b, hb, hbs⟩ := mem_closure_iff.1 hx _ isOpen_ball (mem_ball_self hρ)
   exact ⟨b, Metric.mem_nhds_iff.1
     (inter_mem (mem_interior_iff_mem_nhds.1 hbs) (isOpen_ball.mem_nhds hb))⟩
 
-/-- Every neighbourhood of `x` contains a closed ball about `x` of positive radius less than any
-given `ε > 0`. -/
+/-- Every neighbourhood of {lean}`x` contains a closed ball about {lean}`x` of positive radius less
+than any given $`\varepsilon > 0`. -/
 theorem exists_pos_lt_closedBall_subset {U : Set X} {x : X} (hU : U ∈ 𝓝 x) {ε : ℝ}
     (hε : 0 < ε) : ∃ r, 0 < r ∧ r < ε ∧ closedBall x r ⊆ U := by
   obtain ⟨δ, hδ, hδU⟩ := nhds_basis_closedBall.mem_iff.1 hU
   exact ⟨min δ (ε / 2), lt_min hδ (half_pos hε), (min_le_right _ _).trans_lt (half_lt_self hε),
     (closedBall_subset_closedBall (min_le_left _ _)).trans hδU⟩
 
-/-- If the radius tends to zero along a filter and the parameter frequently lies in `s`, some
-parameter in `s` gives closed balls that fit inside the prescribed neighbourhoods of all the
+/-- If the radius tends to zero along a filter and the parameter frequently lies in {lean}`s`, some
+parameter in {lean}`s` gives closed balls that fit inside the prescribed neighbourhoods of all the
 points in a finite family. -/
 theorem _root_.Filter.Tendsto.exists_mem_forall_closedBall_subset {α ι : Type*} [Finite ι]
     {l : Filter α} {r : α → ℝ} (hr : Tendsto r l (𝓝 0)) {s : Set α} (hs : ∃ᶠ a in l, a ∈ s)
@@ -79,9 +83,9 @@ theorem _root_.Filter.Tendsto.exists_mem_forall_closedBall_subset {α ι : Type*
     eventually_all.mpr fun i ↦ hr.eventually (eventually_closedBall_subset (hU i))
   exact (hs.and_eventually h).exists
 
-/-- If `g` is continuous at `x`, then for a neighbourhood `W` of `g x` and a finite set `Z`, some
-closed ball about `x` of positive radius is mapped into `W`, and meets `g ⁻¹' Z` only in points
-mapped to `g x`. -/
+/-- If {lean}`g` is continuous at {lean}`x`, then for a neighbourhood {lean}`W` of {lean}`g x` and a
+finite set {lean}`Z`, some closed ball about {lean}`x` of positive radius is mapped into {lean}`W`,
+and meets {lean}`g ⁻¹' Z` only in points mapped to {lean}`g x`. -/
 theorem exists_pos_image_closedBall_subset {Y : Type*} [TopologicalSpace Y] [T1Space Y]
     {g : X → Y} {x : X} (hg : ContinuousAt g x) {W : Set Y} (hW : W ∈ 𝓝 (g x)) {Z : Set Y}
     (hZ : Z.Finite) :
@@ -93,8 +97,8 @@ theorem exists_pos_image_closedBall_subset {Y : Type*} [TopologicalSpace Y] [T1S
   rintro _ ⟨y, hy, rfl⟩
   exact (hsub hy).1
 
-/-- Every punctured neighbourhood of `x` contains the sphere of radius `r` about `x` for every small
-enough `r > 0`. -/
+/-- Every punctured neighbourhood of {lean}`x` contains the sphere of radius $`r` about {lean}`x`
+for every small enough $`r > 0`. -/
 theorem eventually_sphere_subset {U : Set X} {x : X} (hU : U ∈ 𝓝[≠] x) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), sphere x r ⊆ U := by
   obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhdsWithin_iff.1 hU
@@ -102,7 +106,7 @@ theorem eventually_sphere_subset {U : Set X} {x : X} (hU : U ∈ 𝓝[≠] x) :
   refine hεU ⟨(mem_sphere.1 hy).trans_lt hr.2, fun h ↦ hr.1.ne' ?_⟩
   rw [← mem_sphere.1 hy, mem_singleton_iff.1 h, dist_self]
 
-/-- The frontier of the closed annulus `closedBall y R \ ball y r` lies on its two boundary
+/-- The frontier of the closed annulus {lean}`closedBall y R \ ball y r` lies on its two boundary
 spheres. -/
 theorem frontier_closedBall_sdiff_ball_subset (y : X) (r R : ℝ) :
     frontier (closedBall y R \ ball y r) ⊆ sphere y R ∪ sphere y r := by
@@ -112,7 +116,7 @@ theorem frontier_closedBall_sdiff_ball_subset (y : X) (r R : ℝ) :
   · rw [frontier_compl]
     exact inter_subset_right.trans frontier_ball_subset_sphere
 
-/-- The frontier of the open annulus `ball y R ∩ (closedBall y r)ᶜ` lies on its two bounding
+/-- The frontier of the open annulus {lean}`ball y R ∩ (closedBall y r)ᶜ` lies on its two bounding
 spheres. -/
 theorem frontier_ball_inter_compl_closedBall_subset (y : X) (r R : ℝ) :
     frontier (ball y R ∩ (closedBall y r)ᶜ) ⊆ sphere y R ∪ sphere y r :=
@@ -120,15 +124,15 @@ theorem frontier_ball_inter_compl_closedBall_subset (y : X) (r R : ℝ) :
     (inter_subset_left.trans frontier_ball_subset_sphere)
     (inter_subset_right.trans ((frontier_compl _).subset.trans frontier_closedBall_subset_sphere)))
 
-/-- A point outside a closed ball containing the support of `f` lies outside its closed
+/-- A point outside a closed ball containing the support of {lean}`f` lies outside its closed
 support. -/
 theorem notMem_tsupport_of_support_subset_closedBall {β : Type*} [Zero β] {f : X → β} {c w : X}
     {r : ℝ} (hsupp : Function.support f ⊆ closedBall c r) (hw : r < dist w c) :
     w ∉ tsupport f := fun h ↦
   (mem_closedBall.mp (closure_minimal hsupp isClosed_closedBall h)).not_gt hw
 
-/-- Of pairwise disjoint balls `B(cᵢ, rᵢ)`, a point of `B(cᵢ, rᵢ)` lying in the union of the
-smaller concentric balls `B(cⱼ, rⱼ tⱼ)`, `tⱼ ≤ 1`, lies in `B(cᵢ, rᵢ tᵢ)`. -/
+/-- Of pairwise disjoint balls $`B(c_i, r_i)`, a point of $`B(c_i, r_i)` lying in the union of the
+smaller concentric balls $`B(c_j, r_j t_j)`, $`t_j \le 1`, lies in $`B(c_i, r_i t_i)`. -/
 theorem _root_.Metric.mem_ball_mul_of_mem_iUnion {ι : Type*} {c : ι → X} {r : ι → ℝ}
     (hr : ∀ i, 0 ≤ r i)
     (hdisj : Pairwise fun i j ↦ Disjoint (ball (c i) (r i)) (ball (c j) (r j))) {t : ι → ℝ}
@@ -140,8 +144,8 @@ theorem _root_.Metric.mem_ball_mul_of_mem_iUnion {ι : Type*} {c : ι → X} {r 
   · exact absurd hwi (Set.disjoint_left.1 (hdisj hij)
       (ball_subset_ball (mul_le_of_le_one_right (hr j) (ht j)) hj))
 
-/-- If `dist (x i) u ^ n ≤ g i` eventually along `l` and `g` tends to `0`, then `x` tends to `u`
-along `l`. -/
+/-- If $`\operatorname{dist}(x(i), u)^n \le g(i)` eventually along {lean}`l` and {lean}`g` tends
+to $`0`, then {lean}`x` tends to {lean}`u` along {lean}`l`. -/
 theorem tendsto_of_dist_pow_le_of_tendsto_zero {ι : Type*} {l : Filter ι} {x : ι → X} {u : X}
     {n : ℕ} {g : ι → ℝ} (hle : ∀ᶠ i in l, dist (x i) u ^ n ≤ g i) (hg : Tendsto g l (𝓝 0)) :
     Tendsto x l (𝓝 u) := by

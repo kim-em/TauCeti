@@ -9,25 +9,29 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting Čech cocycles with a partition of unity
 
-Let `ρ` be a partition of unity of `s` subordinate to `U`, and let `ξ i j` satisfy the twisted
-cocycle relation `ξ i j + ψ i j • ξ j k = ξ i k` on `U i ∩ U j ∩ U k`, for arbitrary overlap
-scalars `ψ i j` (the untwisted case is `ψ = 1`). Then `g i = -∑ᶠ k, ρ k • ξ i k` splits it:
-`ξ i j = ψ i j • g j - g i` on `s ∩ U i ∩ U j`
-(`PartitionOfUnity.IsSubordinate.eq_finsum_smul_sub_smul_finsum_smul`). Being a convex
-combination, `∑ᶠ k, ρ k • ξ i k` is bounded by any common bound of the `ξ i k`
-(`PartitionOfUnity.IsSubordinate.norm_finsum_smul_le`), whatever the size of `ψ`.
+Let $`\rho` be a partition of unity of $`s` subordinate to $`U`, and let $`\xi i j` satisfy the
+twisted cocycle relation $`\xi i j + \psi i j \cdot \xi j k = \xi i k` on $`U i \cap U j \cap U k`,
+for arbitrary overlap scalars $`\psi i j` (the untwisted case is $`\psi = 1`). Then
+$`g i = -\sum_k \rho k \cdot \xi i k` splits it: $`\xi i j = \psi i j \cdot g j - g i` on
+$`s \cap U i \cap U j`
+({forward}`PartitionOfUnity.IsSubordinate.eq_finsum_smul_sub_smul_finsum_smul`). Being a convex
+combination, $`\sum_k \rho k \cdot \xi i k` is bounded by any common bound of the $`\xi i k`
+({forward}`PartitionOfUnity.IsSubordinate.norm_finsum_smul_le`), whatever the size of $`\psi`.
 
 This is the pointwise algebra behind the vanishing of degree one Čech cohomology of fine
 sheaves, used for sheaves of smooth sections of line bundles on a Riemann surface in Forster,
-*Lectures on Riemann Surfaces*, §14.7.
+_Lectures on Riemann Surfaces_, §14.7.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §14.
+* O. Forster, _Lectures on Riemann Surfaces_, §14.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace PartitionOfUnity.IsSubordinate
 variable {ι X : Type*} [TopologicalSpace X] {s : Set X} {ρ : PartitionOfUnity ι X s}
   {U : ι → Set X}
 
-/-- For a partition of unity `ρ` of `s` subordinate to `U` and a point `x ∈ s`, if `‖g i x‖ ≤ C`
-whenever `x ∈ U i`, then `‖∑ᶠ i, ρ i x • g i x‖ ≤ C`. -/
+/-- For a partition of unity {lean}`ρ` of {lean}`s` subordinate to {lean}`U` and a point $`x \in s`,
+if $`\|g i x\| \le C` whenever $`x \in U i`, then {lean}`‖∑ᶠ i, ρ i x • g i x‖ ≤ C`. -/
 theorem norm_finsum_smul_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     (hρ : ρ.IsSubordinate U) {g : ι → X → F} {C : ℝ} {x : X}
     (hxs : x ∈ s) (hC : ∀ i, x ∈ U i → ‖g i x‖ ≤ C) : ‖∑ᶠ i, ρ i x • g i x‖ ≤ C :=
@@ -48,10 +52,11 @@ theorem norm_finsum_smul_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace 
     (fun i hi ↦ mem_closedBall_zero_iff.2 (hC i (hρ i (subset_tsupport _ hi))))
     (convex_closedBall 0 C)
 
-/-- For a partition of unity `ρ` of `s` subordinate to `U` and a family `ξ i j` satisfying the
-twisted cocycle relation `ξ i j + ψ i j • ξ j k = ξ i k` on triple intersections, the functions
-`g i = -∑ᶠ k, ρ k • ξ i k` satisfy `ξ i j = ψ i j • g j - g i` on `s ∩ U i ∩ U j`. No condition
-on the overlap scalars `ψ` is needed. -/
+/-- For a partition of unity {lean}`ρ` of {lean}`s` subordinate to {lean}`U` and a family
+{lean}`ξ i j` satisfying the twisted cocycle relation $`\xi i j + \psi i j \cdot \xi j k = \xi i k`
+on triple intersections, the functions $`g i = -\sum_k \rho k \cdot \xi i k` satisfy
+$`\xi i j = \psi i j \cdot g j - g i` on {lean}`s ∩ U i ∩ U j`. No condition on the overlap scalars
+{lean}`ψ` is needed. -/
 theorem eq_finsum_smul_sub_smul_finsum_smul {R F : Type*} [AddCommGroup F] [Module ℝ F]
     [DistribSMul R F] [SMulCommClass ℝ R F] (hρ : ρ.IsSubordinate U) {ψ : ι → ι → X → R}
     {ξ : ι → ι → X → F}

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.NoetherianSpace
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of Noetherian spaces
@@ -19,18 +22,18 @@ components is a finite discrete space, and every connected component is open as 
 
 ## Main declarations
 
-* `TauCeti.finite_connectedComponents_of_noetherianSpace`: a Noetherian space has finitely
+* {forward}`TauCeti.finite_connectedComponents_of_noetherianSpace`: a Noetherian space has finitely
   many connected components.
-* `TauCeti.instLocallyConnectedSpaceOfNoetherianSpace`: a Noetherian space is locally
+* {forward}`TauCeti.instLocallyConnectedSpaceOfNoetherianSpace`: a Noetherian space is locally
   connected.
 
 ## References
 
-* The Stacks Project, Tag 0052, *Noetherian topological spaces*.
+* The Stacks Project, Tag 0052, _Noetherian topological spaces_.
 
-The finite-component conclusion is the finiteness input for the component group `π₀` of an affine
-algebraic group: applied to the spectrum of a finite-type coordinate algebra, it gives
-`TauCeti.FiniteTypeCommHopfAlgCat.instFiniteConnectedComponents`.
+The finite-component conclusion is the finiteness input for the component group $`\pi_0` of an
+affine algebraic group: applied to the spectrum of a finite-type coordinate algebra, it gives
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.FiniteType.ConnectedComponents")}`TauCeti.FiniteTypeCommHopfAlgCat.instFiniteConnectedComponents`.
 -/
 
 public section

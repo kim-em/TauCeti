@@ -10,32 +10,37 @@ public import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.Dim
 import Mathlib.Data.Set.Finite.List
 import TauCeti.Data.List.OfFn
 import TauCeti.Analysis.SpecialFunctions.Pow.MoranEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopping words of an iterated function system
 
-For an iterated function system `F : TauCeti.IFS ι X` and a scale `ρ`, the *stopping words*
-`F.stoppingWords ρ` are the words `w` whose ratio `F.wordRatio w` is at most `ρ` while the ratio of
-the longest proper prefix `w.dropLast` is greater than `ρ`. There are none unless `0 < ρ < 1`, and
-finitely many when there are finitely many maps (`TauCeti.IFS.finite_stoppingWords`). Their ratios
-are comparable: each lies in the interval `(ρ · min rᵢ, ρ]`
-(`TauCeti.IFS.mul_iInf_ratio_lt_wordRatio`). No stopping word is a proper prefix of another
-(`TauCeti.IFS.eq_of_prefix_of_mem_stoppingWords`), and for `0 < ρ < 1` and finitely many maps every
-sequence of indices has exactly one of them as a prefix
-(`TauCeti.IFS.existsUnique_ofFn_mem_stoppingWords`). So the images of an attractor under the
-stopping words cover it (`TauCeti.IFS.IsAttractor.iUnion_stoppingWords_image_eq`) by sets of
-diameter at most `ρ` times its diameter.
+For an iterated function system $`F` of type {forward_lean (ns := TauCeti)}`TauCeti.IFS ι X` and a
+scale $`\rho`, the _stopping words_ $`\operatorname{stoppingWords}(F, \rho)` are the words $`w`
+whose ratio {name}`TauCeti.IFS.wordRatio` of $`F` at $`w` is at most $`\rho` while the ratio of the
+longest proper prefix {forward_lean}`List.dropLast w` is greater than $`\rho`. There are none unless
+$`0 < \rho < 1`, and finitely many when there are finitely many maps
+({forward}`TauCeti.IFS.finite_stoppingWords`). Their ratios are comparable: each lies in the
+interval $`(\rho \cdot \min r_i, \rho]` ({forward}`TauCeti.IFS.mul_iInf_ratio_lt_wordRatio`). No
+stopping word is a proper prefix of another
+({forward}`TauCeti.IFS.eq_of_prefix_of_mem_stoppingWords`), and for $`0 < \rho < 1` and finitely
+many maps every sequence of indices has exactly one of them as a prefix
+({forward}`TauCeti.IFS.existsUnique_ofFn_mem_stoppingWords`). So the images of an attractor under
+the stopping words cover it ({forward}`TauCeti.IFS.IsAttractor.iUnion_stoppingWords_image_eq`) by
+sets of diameter at most $`\rho` times its diameter.
 
-For a real `s` with `∑ i, F.ratio i ^ s = 1`, the `s`-th powers of the ratios of the stopping
-words sum to `1` (`TauCeti.IFS.sum_wordRatio_rpow_stoppingWords`), so there are at most
-`(ρ · min rᵢ)^(-s)` of them (`TauCeti.IFS.encard_stoppingWords_le`). This is the count behind the
-upper bounds for the box-counting dimension of an attractor.
+For a real $`s` with $`\sum_i \operatorname{ratio}(F, i)^s = 1`, the $`s`-th powers of the ratios of
+the stopping words sum to $`1` ({forward}`TauCeti.IFS.sum_wordRatio_rpow_stoppingWords`), so there
+are at most $`(\rho \cdot \min r_i)^{-s}` of them ({forward}`TauCeti.IFS.encard_stoppingWords_le`).
+This is the count behind the upper bounds for the box-counting dimension of an attractor.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, proof of Theorem 2.2.2 and
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, proof of Theorem 2.2.2 and
   Lemma 2.2.4.
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   section 5.1.
 -/
 
@@ -48,8 +53,8 @@ namespace TauCeti.IFS
 
 variable {ι X : Type*} [MetricSpace X] (F : IFS ι X) {ρ : ℝ≥0} {v w : List ι}
 
-/-- The *stopping words* of `F` at scale `ρ`: the words whose ratio is at most `ρ` and whose
-longest proper prefix `w.dropLast` has ratio greater than `ρ`. -/
+/-- The _stopping words_ of {lean}`F` at scale {lean}`ρ`: the words whose ratio is at most {lean}`ρ`
+and whose longest proper prefix {forward_lean}`List.dropLast w` has ratio greater than {lean}`ρ`. -/
 def stoppingWords (ρ : ℝ≥0) : Set (List ι) :=
   {w | F.wordRatio w ≤ ρ ∧ ρ < F.wordRatio w.dropLast}
 
@@ -60,7 +65,7 @@ theorem mem_stoppingWords :
     w ∈ F.stoppingWords ρ ↔ F.wordRatio w ≤ ρ ∧ ρ < F.wordRatio w.dropLast :=
   Iff.rfl
 
-/-- Outside the interval `(0, 1)` there are no stopping words. -/
+/-- Outside the interval $`(0, 1)` there are no stopping words. -/
 theorem stoppingWords_eq_empty_of_notMem_Ioo (hρ : ρ ∉ Ioo 0 1) : F.stoppingWords ρ = ∅ :=
   -- No word has ratio at most `0`, and no word has ratio greater than `1`.
   eq_empty_of_forall_notMem fun w hw ↦ hρ
@@ -73,7 +78,8 @@ theorem ne_nil_of_mem_stoppingWords (hw : w ∈ F.stoppingWords ρ) : w ≠ [] :
   simp only [mem_stoppingWords, List.dropLast_nil, wordRatio_nil] at hw
   exact hw.1.not_gt hw.2
 
-/-- A stopping word at scale `ρ` has ratio greater than `ρ` times the least ratio of the system. -/
+/-- A stopping word at scale {lean}`ρ` has ratio greater than {lean}`ρ` times the least ratio of the
+system. -/
 theorem mul_iInf_ratio_lt_wordRatio (hw : w ∈ F.stoppingWords ρ) :
     ρ * ⨅ i, F.ratio i < F.wordRatio w := by
   have hne := ne_nil_of_mem_stoppingWords hw
@@ -94,7 +100,8 @@ theorem eq_of_prefix_of_mem_stoppingWords (hv : v ∈ F.stoppingWords ρ)
   exact absurd ((F.wordRatio_le_of_prefix (List.prefix_append v u.dropLast)).trans hv.1)
     hw.2.not_ge
 
-/-- Every word whose ratio is at most `ρ < 1` has a stopping word at scale `ρ` as a prefix. -/
+/-- Every word whose ratio is at most $`\rho < 1` has a stopping word at scale {lean}`ρ` as a
+prefix. -/
 theorem exists_mem_stoppingWords_prefix (hρ : ρ < 1) (hv : F.wordRatio v ≤ ρ) :
     ∃ w ∈ F.stoppingWords ρ, w <+: v := by
   induction v using List.reverseRecOn with
@@ -120,8 +127,8 @@ theorem finite_stoppingWords [Finite ι] (ρ : ℝ≥0) : (F.stoppingWords ρ).F
   exact hN.not_gt (hw.2.trans_le ((F.wordRatio_le_maxRatio_pow _).trans
     (pow_le_pow_of_le_one zero_le F.maxRatio_le_one hdrop)))
 
-/-- For `0 < ρ < 1` and finitely many maps, every sequence of indices `ω` has exactly one stopping
-word at scale `ρ` as a prefix. -/
+/-- For $`0 < \rho < 1` and finitely many maps, every sequence of indices {lean}`ω` has exactly one
+stopping word at scale {lean}`ρ` as a prefix. -/
 theorem existsUnique_ofFn_mem_stoppingWords [Finite ι] (hρ₀ : 0 < ρ) (hρ₁ : ρ < 1)
     (ω : ℕ → ι) :
     ∃! w, w ∈ F.stoppingWords ρ ∧ List.ofFn (fun k : Fin w.length ↦ ω k) = w := by
@@ -139,16 +146,17 @@ theorem existsUnique_ofFn_mem_stoppingWords [Finite ι] (hρ₀ : 0 < ρ) (hρ�
   · exact (eq_of_prefix_of_mem_stoppingWords hw hw' (List.prefix_of_prefix_length_le h₁ h₂ h)).symm
   · exact eq_of_prefix_of_mem_stoppingWords hw' hw (List.prefix_of_prefix_length_le h₂ h₁ h)
 
-/-- Let `s` satisfy `∑ i, F.ratio i ^ s = 1`. For `0 < ρ < 1` the `s`-th powers of the ratios of
-the stopping words at scale `ρ` sum to `1` (Bishop and Peres, Lemma 2.2.4(i)). -/
+/-- Let {lean}`s` satisfy {lean}`∑ i, F.ratio i ^ s = 1`. For $`0 < \rho < 1` the {lean}`s`-th
+powers of the ratios of the stopping words at scale {lean}`ρ` sum to $`1` (Bishop and Peres, Lemma
+2.2.4(i)). -/
 theorem sum_wordRatio_rpow_stoppingWords [Fintype ι] (hρ₀ : 0 < ρ) (hρ₁ : ρ < 1) {s : ℝ}
     (hs : ∑ i, F.ratio i ^ s = 1) :
     ∑ w ∈ (F.finite_stoppingWords ρ).toFinset, F.wordRatio w ^ s = 1 :=
   F.sum_wordRatio_rpow_eq_one hs fun ω ↦ by
     simpa using existsUnique_ofFn_mem_stoppingWords hρ₀ hρ₁ ω
 
-/-- Let `s` satisfy `∑ i, F.ratio i ^ s = 1`. There are at most `(ρ · min rᵢ)^(-s)` stopping words
-at scale `ρ`. -/
+/-- Let {lean}`s` satisfy {lean}`∑ i, F.ratio i ^ s = 1`. There are at most
+$`(\rho \cdot \min r_i)^{-s}` stopping words at scale {lean}`ρ`. -/
 theorem encard_stoppingWords_le [Fintype ι] {s : ℝ} (hs : ∑ i, F.ratio i ^ s = 1) :
     ((F.stoppingWords ρ).encard : ℝ≥0∞) ≤ (((ρ * ⨅ i, F.ratio i)⁻¹ ^ s : ℝ≥0) : ℝ≥0∞) := by
   by_cases hρ : ρ ∈ Ioo 0 1
@@ -177,8 +185,8 @@ namespace TauCeti.IFS.IsAttractor
 
 variable {ι X : Type*} [MetricSpace X] {F : IFS ι X} {K : Set X} {ρ : ℝ≥0}
 
-/-- For `0 < ρ < 1` and finitely many maps, an attractor is the union of its images under the
-stopping words at scale `ρ`. -/
+/-- For $`0 < \rho < 1` and finitely many maps, an attractor is the union of its images under the
+stopping words at scale {lean}`ρ`. -/
 theorem iUnion_stoppingWords_image_eq [Finite ι] (hK : F.IsAttractor K) (hρ₀ : 0 < ρ)
     (hρ₁ : ρ < 1) : ⋃ w ∈ F.stoppingWords ρ, F.wordMap w '' K = K := by
   refine (iUnion₂_subset fun w _ ↦ hK.wordMap_image_subset w).antisymm fun x hx ↦ ?_

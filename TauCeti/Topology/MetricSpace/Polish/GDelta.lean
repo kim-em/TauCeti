@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gδ subspaces of Polish spaces
@@ -14,33 +17,34 @@ public import Mathlib.Topology.MetricSpace.Polish
 A subset of a completely metrizable space is completely metrizable in the subspace topology if
 and only if it is a Gδ set (Alexandrov's theorem together with its converse). In particular a
 subset of a Polish space is Polish exactly when it is Gδ. Open and closed subsets are the
-special cases `IsOpen.isGδ` and `IsClosed.isGδ`.
+special cases {name}`IsOpen.isGδ` and {name}`IsClosed.isGδ`.
 
 This is how Polish structures are found on the subspaces arising in descriptive set theory, such
 as comeagre Gδ sets and model classes cut out by countably many open conditions.
 
 ## Main results
 
-* `TauCeti.isGδ_of_isCompletelyMetrizableSpace`: in a Hausdorff space, a completely metrizable
-  subspace whose closure is Gδ is itself Gδ. The closure of every set is Gδ in a perfectly normal
-  space, for example in a metrizable space.
-* `TauCeti.isGδ_iff_isCompletelyMetrizableSpace`, `TauCeti.isGδ_iff_polishSpace`: the resulting
-  characterizations of Gδ subsets of completely metrizable and of Polish spaces.
+* {forward}`TauCeti.isGδ_of_isCompletelyMetrizableSpace`: in a Hausdorff space, a completely
+  metrizable subspace whose closure is Gδ is itself Gδ. The closure of every set is Gδ in a
+  perfectly normal space, for example in a metrizable space.
+* {forward}`TauCeti.isGδ_iff_isCompletelyMetrizableSpace`, {forward}`TauCeti.isGδ_iff_polishSpace`:
+  the resulting characterizations of Gδ subsets of completely metrizable and of Polish spaces.
 
 ## Implementation notes
 
-The forward direction uses Mathlib's `IsGδ.isCompletelyMetrizableSpace` and
-`IsGδ.polishSpace`. This file supplies the converse and combines it with those
+The forward direction uses Mathlib's {name}`IsGδ.isCompletelyMetrizableSpace` and
+{name}`IsGδ.polishSpace`. This file supplies the converse and combines it with those
 upstream results to obtain the iff characterizations.
 
-For the converse, the sets `U n` of points having a neighbourhood any two of whose points in `s`
-are at distance less than `1 / (n + 1)` for a complete metric on `s` are open and contain `s`, and
-`s = closure s ∩ ⋂ n, U n`: at a point of the right-hand side, the trace on `s` of its
-neighbourhood filter is a Cauchy filter, whose limit in `s` must be the point itself.
+For the converse, the sets $`U(n)` of points having a neighbourhood any two of whose points in $`s`
+are at distance less than $`1 / (n + 1)` for a complete metric on $`s` are open and contain $`s`,
+and $`s = \operatorname{closure}(s) \cap \bigcap_{n} U(n)`: at a point of the right-hand side, the
+trace on $`s` of its neighbourhood filter is a Cauchy filter, whose limit in $`s` must be the point
+itself.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, Theorem 3.11.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, Theorem 3.11.
 -/
 
 public section
@@ -51,10 +55,10 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A subset of a Hausdorff space which is completely metrizable in the subspace topology and
-whose closure is a Gδ set is itself a Gδ set. The closure is Gδ for every subset of a perfectly
-normal space, for example of a metrizable space, where `isClosed_closure.isGδ` supplies the
-hypothesis. -/
+/-- A subset of a Hausdorff space which is completely metrizable in the subspace topology and whose
+closure is a Gδ set is itself a Gδ set. The closure is Gδ for every subset of a perfectly normal
+space, for example of a metrizable space, where {name}`IsClosed.isGδ` applied to
+{name}`isClosed_closure` supplies the hypothesis. -/
 theorem isGδ_of_isCompletelyMetrizableSpace [T2Space X] {s : Set X}
     [IsCompletelyMetrizableSpace s] (hclosure : IsGδ (closure s)) : IsGδ s := by
   let := upgradeIsCompletelyMetrizable s
@@ -87,7 +91,7 @@ theorem isGδ_of_isCompletelyMetrizableSpace [T2Space X] {s : Set X}
     ((continuous_subtypeVal.tendsto y).mono_left hy)
   exact y.property
 
-/-- **Alexandrov's theorem and its converse**: a subset of a completely metrizable space is
+/-- *Alexandrov's theorem and its converse*: a subset of a completely metrizable space is
 completely metrizable in the subspace topology if and only if it is a Gδ set. -/
 theorem isGδ_iff_isCompletelyMetrizableSpace [IsCompletelyMetrizableSpace X] {s : Set X} :
     IsGδ s ↔ IsCompletelyMetrizableSpace s :=

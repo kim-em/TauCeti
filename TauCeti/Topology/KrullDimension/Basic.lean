@@ -9,6 +9,9 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.KrullDimension
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of topological spaces: open covers and closed points
@@ -16,70 +19,73 @@ import TauCeti.Topology.Homeomorph.SetCongr
 This file records facts about the topological Krull dimension and the codimension of points.
 
 The Krull dimension of a space is the supremum of the Krull dimensions of the members of an open
-cover: an irreducible closed subset meeting an open subset `U` is the closure of its trace on `U`,
+cover: an irreducible closed subset meeting an open subset $`U` is the closure of its trace on $`U`,
 so every chain of irreducible closed subsets of the whole space restricts to a chain of the same
 length in any open subset containing a point of its smallest member. For schemes this is what
 reduces dimension computations to affine opens. Similarly, the preimage of a set under an
 embedding has the Krull dimension of the part of the set lying in the range.
 
 For the specialization preorder, defined on any topological space, the codimension
-`Order.coheight x` of a point is the supremum of the lengths of the chains of proper
-generalizations of `x`. On a T₀ space the specialization preorder is a partial order; there, on a
+$`\operatorname{coheight}(x)` of a point is the supremum of the lengths of the chains of proper
+generalizations of $`x`. On a T₀ space the specialization preorder is a partial order; there, on a
 space all of whose points have codimension at most one, a point of codimension exactly one is
 closed, since a proper specialization of such a point would have codimension at least two.
 
 ## Main declarations
 
-* `TauCeti.topologicalKrullDim_eq_iSup_of_isOpenEmbedding`: the Krull dimension of a space
+* {forward}`TauCeti.topologicalKrullDim_eq_iSup_of_isOpenEmbedding`: the Krull dimension of a space
   covered by the ranges of open embeddings is the supremum of the Krull dimensions of their
   domains.
-* `Topology.IsEmbedding.topologicalKrullDim_preimage`: the preimage of a set under an embedding
-  has the Krull dimension of the part of the set in the range.
-* `TauCeti.isClosed_singleton_of_forall_coheight_le_one_of_coheight_eq_one`: on a T₀ space all
-  of whose points have codimension at most one for the specialization order, a point of
+* {forward}`Topology.IsEmbedding.topologicalKrullDim_preimage`: the preimage of a set under an
+  embedding has the Krull dimension of the part of the set in the range.
+* {forward}`TauCeti.isClosed_singleton_of_forall_coheight_le_one_of_coheight_eq_one`: on a T₀ space
+  all of whose points have codimension at most one for the specialization order, a point of
   codimension one is closed.
-* `TauCeti.height_pos_of_not_isClosed_singleton`: on a T₀ space, a point that is not closed has
-  positive height for the specialization order.
-* `TauCeti.krullDim_le_topologicalKrullDim`: the Krull dimension of the specialization preorder
-  is at most the topological Krull dimension.
-* `TauCeti.coheight_le_topologicalKrullDim` and `TauCeti.height_le_topologicalKrullDim`: the
-  codimension and the height of a point for the specialization preorder are at most the Krull
-  dimension of the space.
-* `TauCeti.topologicalKrullDim_eq_bot_iff` and `TauCeti.topologicalKrullDim_nonneg_iff`: the
-  Krull dimension is `⊥` exactly on the empty space, and nonnegative exactly on nonempty spaces.
-* `TauCeti.topologicalKrullDim_eq_zero_of_subsingleton`: a one-point space has Krull dimension
-  zero.
-* `TauCeti.topologicalKrullDim_fiber_eq`: the fibre `f ⁻¹' {y}` of a map has the Krull dimension
-  of the subtype `{x // f x = y}`, empty fibres included.
-* `TauCeti.nontrivial_of_topologicalKrullDim_pos`: a space of positive Krull dimension has at
-  least two points.
-* `Specializes.one_le_topologicalKrullDim_of_ne`: a T₀ space with a proper specialization has
-  Krull dimension at least one.
-* `TauCeti.topologicalKrullDim_eq_iSup_coheight`: on a quasi-sober space, the Krull dimension is
-  the supremum of the codimensions of the points for the specialization preorder.
-* `TauCeti.topologicalKrullDim_eq_iSup_height`: the same dimension is the supremum of point heights.
-* `TauCeti.topologicalKrullDim_le_of_forall_coheight_le`: on a quasi-sober space all of whose
-  points have codimension at most `n`, the Krull dimension is at most `n`.
-* `TauCeti.height_eq_topologicalKrullDim_closure_singleton`: on a quasi-sober space, the height
-  of a point for the specialization preorder is the Krull dimension of its closure.
-* `IsGenericPoint.height_eq_topologicalKrullDim`: on a quasi-sober space, the height of a generic
-  point of the whole space is the Krull dimension of the space.
-* `TauCeti.topologicalKrullDim_closure_singleton_le_of_not_isMax`: on a quasi-sober space all
-  of whose points have codimension at most `d + 1`, the closure of a point that is not a generic
-  point of an irreducible component has dimension at most `d`.
-* `SpecializingMap.height_apply_le_height`: a specializing map from a T₀ space cannot
+* {forward}`TauCeti.height_pos_of_not_isClosed_singleton`: on a T₀ space, a point that is not closed
+  has positive height for the specialization order.
+* {forward}`TauCeti.krullDim_le_topologicalKrullDim`: the Krull dimension of the specialization
+  preorder is at most the topological Krull dimension.
+* {forward}`TauCeti.coheight_le_topologicalKrullDim` and
+  {forward}`TauCeti.height_le_topologicalKrullDim`: the codimension and the height of a point for
+  the specialization preorder are at most the Krull dimension of the space.
+* {forward}`TauCeti.topologicalKrullDim_eq_bot_iff` and
+  {forward}`TauCeti.topologicalKrullDim_nonneg_iff`: the Krull dimension is $`\bot` exactly on the
+  empty space, and nonnegative exactly on nonempty spaces.
+* {forward}`TauCeti.topologicalKrullDim_eq_zero_of_subsingleton`: a one-point space has Krull
+  dimension zero.
+* {forward}`TauCeti.topologicalKrullDim_fiber_eq`: the fibre {forward_lean}`f ⁻¹' {y}` of a map has
+  the Krull dimension of the subtype $`\{x \mid f(x) = y\}`, empty fibres included.
+* {forward}`TauCeti.nontrivial_of_topologicalKrullDim_pos`: a space of positive Krull dimension has
+  at least two points.
+* {forward}`Specializes.one_le_topologicalKrullDim_of_ne`: a T₀ space with a proper specialization
+  has Krull dimension at least one.
+* {forward}`TauCeti.topologicalKrullDim_eq_iSup_coheight`: on a quasi-sober space, the Krull
+  dimension is the supremum of the codimensions of the points for the specialization preorder.
+* {forward}`TauCeti.topologicalKrullDim_eq_iSup_height`: the same dimension is the supremum of point
+  heights.
+* {forward}`TauCeti.topologicalKrullDim_le_of_forall_coheight_le`: on a quasi-sober space all of
+  whose points have codimension at most $`n`, the Krull dimension is at most $`n`.
+* {forward}`TauCeti.height_eq_topologicalKrullDim_closure_singleton`: on a quasi-sober space, the
+  height of a point for the specialization preorder is the Krull dimension of its closure.
+* {forward}`IsGenericPoint.height_eq_topologicalKrullDim`: on a quasi-sober space, the height of a
+  generic point of the whole space is the Krull dimension of the space.
+* {forward}`TauCeti.topologicalKrullDim_closure_singleton_le_of_not_isMax`: on a quasi-sober space
+  all of whose points have codimension at most $`d + 1`, the closure of a point that is not a
+  generic point of an irreducible component has dimension at most $`d`.
+* {forward}`SpecializingMap.height_apply_le_height`: a specializing map from a T₀ space cannot
   increase point height.
-* `Topology.IsInducing.height_apply_eq_height`: an inducing specializing map preserves point
-  height; `Topology.IsClosedEmbedding.height_apply_eq_height` is the case of a closed embedding.
-* `Topology.IsInducing.coheight_apply_eq_coheight`: dually, an inducing generalizing map
+* {forward}`Topology.IsInducing.height_apply_eq_height`: an inducing specializing map preserves
+  point height; {forward}`Topology.IsClosedEmbedding.height_apply_eq_height` is the case of a closed
+  embedding.
+* {forward}`Topology.IsInducing.coheight_apply_eq_coheight`: dually, an inducing generalizing map
   preserves the codimension of a point, with no sobriety or separation axiom;
-  `Topology.IsInducing.coheight_subtype_eq` is its version for subsets matched by the map.
-* `SpecializingMap.topologicalKrullDim_le_of_surjective`: a surjective specializing map from
-  a T₀ space to a quasi-sober space cannot increase dimension; source sobriety is unnecessary.
-* `GeneralizingMap.coheight_apply_le_coheight`: a continuous generalizing map cannot increase
-  the codimension of a point.
-* `GeneralizingMap.topologicalKrullDim_le_of_surjective`: the target of a continuous, surjective,
-  generalizing map to a quasi-sober space has dimension at most its source.
+  {forward}`Topology.IsInducing.coheight_subtype_eq` is its version for subsets matched by the map.
+* {forward}`SpecializingMap.topologicalKrullDim_le_of_surjective`: a surjective specializing map
+  from a T₀ space to a quasi-sober space cannot increase dimension; source sobriety is unnecessary.
+* {forward}`GeneralizingMap.coheight_apply_le_coheight`: a continuous generalizing map cannot
+  increase the codimension of a point.
+* {forward}`GeneralizingMap.topologicalKrullDim_le_of_surjective`: the target of a continuous,
+  surjective, generalizing map to a quasi-sober space has dimension at most its source.
 -/
 
 public section
@@ -117,8 +123,8 @@ theorem topologicalKrullDim_eq_iSup_preimage_of_isOpenEmbedding {X ι : Type*}
   simpa only [Set.range_restrictPreimage, Set.mem_preimage] using hcover x x.property
 
 attribute [local instance] specializationOrder in
-/-- On a T₀ topological space all of whose points have codimension at most `n` for the
-specialization order, a point of codimension `n` is closed. -/
+/-- On a T₀ topological space all of whose points have codimension at most {lean}`n` for the
+specialization order, a point of codimension {lean}`n` is closed. -/
 theorem isClosed_singleton_of_forall_coheight_le_of_coheight_eq {α : Type*}
     [TopologicalSpace α] [T0Space α] {n : ℕ}
     (hdim : ∀ y : α, coheight y ≤ n) {x : α} (hx : coheight x = n) :
@@ -177,7 +183,8 @@ theorem coheight_le_topologicalKrullDim {α : Type*} [TopologicalSpace α] (x : 
   (coheight_le_krullDim x).trans (krullDim_le_topologicalKrullDim α)
 
 attribute [local instance] specializationOrder in
-/-- In a T₀ space of dimension at most `n`, a point of codimension at least `n` is closed. -/
+/-- In a T₀ space of dimension at most {lean}`n`, a point of codimension at least {lean}`n` is
+closed. -/
 theorem isClosed_singleton_of_topologicalKrullDim_le_of_le_coheight {α : Type*}
     [TopologicalSpace α] [T0Space α] {n : ℕ}
     (hdim : topologicalKrullDim α ≤ n) {x : α} (hx : n ≤ coheight x) :
@@ -193,8 +200,9 @@ theorem height_le_topologicalKrullDim {α : Type*} [TopologicalSpace α] (x : α
     (height x : WithBot ℕ∞) ≤ topologicalKrullDim α :=
   (height_le_krullDim x).trans (krullDim_le_topologicalKrullDim α)
 
-/-- The Krull dimension of a topological space is `⊥` exactly when the space is empty: a point
-`x` gives the irreducible closed subset `closure {x}`, and irreducible sets are nonempty. -/
+/-- The Krull dimension of a topological space is $`\bot` exactly when the space is empty: a point
+$`x` gives the irreducible closed subset $`\operatorname{closure}(\{x\})`, and irreducible sets are
+nonempty. -/
 @[simp]
 theorem topologicalKrullDim_eq_bot_iff {α : Type*} [TopologicalSpace α] :
     topologicalKrullDim α = ⊥ ↔ IsEmpty α := by
@@ -217,8 +225,8 @@ theorem topologicalKrullDim_eq_zero_of_subsingleton {α : Type*} [TopologicalSpa
   le_antisymm (topologicalKrullDim_zero_of_discreteTopology α)
     (topologicalKrullDim_nonneg_iff.2 ‹_›)
 
-/-- The subtype `{x // f x = y}` has the Krull dimension of the fibre `f ⁻¹' {y}`: the two are
-homeomorphic by `Homeomorph.Set.preimageSingleton`, empty fibres included. -/
+/-- The subtype {lean}`{x // f x = y}` has the Krull dimension of the fibre {lean}`f ⁻¹' {y}`: the
+two are homeomorphic by {name}`Homeomorph.Set.preimageSingleton`, empty fibres included. -/
 theorem topologicalKrullDim_fiber_eq {X Y : Type*} [TopologicalSpace X] (f : X → Y) (y : Y) :
     topologicalKrullDim {x // f x = y} = topologicalKrullDim (f ⁻¹' {y}) :=
   ((Homeomorph.Set.preimageSingleton f y).isHomeomorph.topologicalKrullDim_eq).symm
@@ -231,8 +239,8 @@ theorem nontrivial_of_topologicalKrullDim_pos {α : Type*} [TopologicalSpace α]
   exact (topologicalKrullDim_zero_of_discreteTopology α).not_gt h
 
 attribute [local instance] specializationOrder in
-/-- In a T₀ space, a proper specialization `x ⤳ y` makes `y` a point of positive codimension, so
-the Krull dimension is at least one. -/
+/-- In a T₀ space, a proper specialization {lean}`x ⤳ y` makes {lean}`y` a point of positive
+codimension, so the Krull dimension is at least one. -/
 theorem _root_.Specializes.one_le_topologicalKrullDim_of_ne {α : Type*} [TopologicalSpace α]
     [T0Space α] {x y : α} (h : x ⤳ y) (hne : x ≠ y) : 1 ≤ topologicalKrullDim α := by
   have hpos : 1 ≤ coheight y :=
@@ -265,8 +273,8 @@ theorem topologicalKrullDim_eq_iSup_height (α : Type*) [TopologicalSpace α] [Q
   rw [topologicalKrullDim_eq_iSup_coheight, ← krullDim_eq_iSup_coheight, krullDim_eq_iSup_height]
 
 attribute [local instance] specializationPreorder in
-/-- On a quasi-sober topological space all of whose points have codimension at most `n` for the
-specialization preorder, the Krull dimension is at most `n`. -/
+/-- On a quasi-sober topological space all of whose points have codimension at most {lean}`n` for
+the specialization preorder, the Krull dimension is at most {lean}`n`. -/
 theorem topologicalKrullDim_le_of_forall_coheight_le {α : Type*} [TopologicalSpace α]
     [QuasiSober α] {n : ℕ∞} (h : ∀ x : α, coheight x ≤ n) : topologicalKrullDim α ≤ n := by
   rw [topologicalKrullDim_eq_iSup_coheight]
@@ -274,8 +282,9 @@ theorem topologicalKrullDim_le_of_forall_coheight_le {α : Type*} [TopologicalSp
 
 attribute [local instance] specializationPreorder in
 /-- On a quasi-sober topological space, the height of a point for the specialization preorder
-(`x ≤ y ↔ y ⤳ x`) is the Krull dimension of its closure: the points below `x` are the points of
-`closure {x}`, whose Krull dimension for the specialization preorder is the topological one. -/
+($`x \le y \iff y \rightsquigarrow x`) is the Krull dimension of its closure: the points below
+{lean}`x` are the points of {lean}`closure {x}`, whose Krull dimension for the specialization
+preorder is the topological one. -/
 theorem height_eq_topologicalKrullDim_closure_singleton {α : Type*} [TopologicalSpace α]
     [QuasiSober α] (x : α) :
     (height x : WithBot ℕ∞) = topologicalKrullDim (closure ({x} : Set α)) := by
@@ -292,11 +301,11 @@ theorem height_eq_topologicalKrullDim_closure_singleton {α : Type*} [Topologica
     ← @krullDim_eq_iSup_coheight _ P, @krullDim_eq_of_orderIso _ _ P _ e]
 
 attribute [local instance] specializationPreorder in
-/-- On a quasi-sober topological space all of whose points have codimension at most `d + 1`
-for the specialization preorder, the closure of a point `x` which is not maximal, that is, not
-a generic point of an irreducible component, has Krull dimension at most `d`: a chain of
-specializations of `x` extends by a proper generalization of `x`. For instance, a prime divisor on
-a scheme of dimension at most two is a curve. -/
+/-- On a quasi-sober topological space all of whose points have codimension at most $`d + 1` for the
+specialization preorder, the closure of a point {lean}`x` which is not maximal, that is, not a
+generic point of an irreducible component, has Krull dimension at most {lean}`d`: a chain of
+specializations of {lean}`x` extends by a proper generalization of {lean}`x`. For instance, a prime
+divisor on a scheme of dimension at most two is a curve. -/
 theorem topologicalKrullDim_closure_singleton_le_of_not_isMax {α : Type*} [TopologicalSpace α]
     [QuasiSober α] {d : ℕ} (hdim : ∀ y : α, coheight y ≤ d + 1) {x : α}
     (hx : ¬IsMax x) : topologicalKrullDim (closure ({x} : Set α)) ≤ d := by
@@ -311,8 +320,8 @@ theorem topologicalKrullDim_closure_singleton_le_of_not_isMax {α : Type*} [Topo
 end TauCeti
 
 attribute [local instance] specializationPreorder in
-/-- On a quasi-sober topological space, the height of a generic point `x` of the whole space for the
-specialization preorder is the Krull dimension of the space, the closure of `x`. -/
+/-- On a quasi-sober topological space, the height of a generic point {lean}`x` of the whole space
+for the specialization preorder is the Krull dimension of the space, the closure of {lean}`x`. -/
 theorem IsGenericPoint.height_eq_topologicalKrullDim {α : Type*} [TopologicalSpace α]
     [QuasiSober α] {x : α} (hx : IsGenericPoint x ⊤) :
     (height x : WithBot ℕ∞) = topologicalKrullDim α := by
@@ -353,8 +362,8 @@ theorem GeneralizingMap.topologicalKrullDim_le_of_surjective {X Y : Type*}
 
 namespace Topology.IsEmbedding
 
-/-- The preimage of a set `Z` under an embedding `e` is homeomorphic to the part of `Z` in the
-range of `e`, so the two have the same Krull dimension. -/
+/-- The preimage of a set {lean}`Z` under an embedding {lean}`e` is homeomorphic to the part of
+{lean}`Z` in the range of {lean}`e`, so the two have the same Krull dimension. -/
 theorem topologicalKrullDim_preimage {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {e : Y → X} (he : IsEmbedding e) (Z : Set X) :
     topologicalKrullDim ↥(e ⁻¹' Z) = topologicalKrullDim ↥(Z ∩ Set.range e) := by
@@ -382,9 +391,9 @@ theorem SpecializingMap.height_apply_le_height {X Y : Type*}
     exact height_add_one_le hx'x
 
 attribute [local instance] specializationPreorder in
-/-- An inducing specializing map preserves the height of a point in the specialization preorders:
-it reflects specializations, and every specialization of `f x` lifts to one of `x`. No continuity
-or separation axiom is needed. -/
+/-- An inducing specializing map preserves the height of a point in the specialization preorders: it
+reflects specializations, and every specialization of {lean}`f x` lifts to one of {lean}`x`. No
+continuity or separation axiom is needed. -/
 theorem Topology.IsInducing.height_apply_eq_height {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
     (hf : IsInducing f) (hs : SpecializingMap f) (x : X) : height (f x) = height x := by
@@ -396,8 +405,9 @@ theorem Topology.IsInducing.height_apply_eq_height {X Y : Type*}
 
 attribute [local instance] specializationPreorder in
 /-- An inducing generalizing map preserves the codimension of a point in the specialization
-preorders: it reflects specializations, and every generalization of `f x` lifts to one of `x`.
-Unlike `Topology.IsOpenEmbedding.coheight_eq`, no sobriety or separation axiom is needed. -/
+preorders: it reflects specializations, and every generalization of {lean}`f x` lifts to one of
+{lean}`x`. Unlike {name}`Topology.IsOpenEmbedding.coheight_eq`, no sobriety or separation axiom is
+needed. -/
 theorem Topology.IsInducing.coheight_apply_eq_coheight {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
     (hf : IsInducing f) (hg : GeneralizingMap f) (x : X) : coheight (f x) = coheight x := by
@@ -408,11 +418,11 @@ theorem Topology.IsInducing.coheight_apply_eq_coheight {X Y : Type*}
   exact ⟨a', hlt.mp hb, rfl⟩
 
 attribute [local instance] specializationPreorder in
-/-- Along an inducing generalizing map `f`, the coheight of a point `x` of a subset `T` of the
-source, in the specialization order of `T`, is the coheight of `f x` in a subset `F` of the target
-with `v ∈ T ↔ f v ∈ F`: the restriction `T → F` of `f` is again inducing and generalizing. For
-`T = f ⁻¹' F` and an open embedding `f` this is the subset version of
-`Topology.IsOpenEmbedding.coheight_eq`. -/
+/-- Along an inducing generalizing map {lean}`f`, the coheight of a point {lean}`x` of a subset
+{lean}`T` of the source, in the specialization order of {lean}`T`, is the coheight of {lean}`f x` in
+a subset {lean}`F` of the target with $`v \in T \leftrightarrow f v \in F`: the restriction
+$`T \to F` of {lean}`f` is again inducing and generalizing. For {lean}`T = f ⁻¹' F` and an open
+embedding {lean}`f` this is the subset version of {name}`Topology.IsOpenEmbedding.coheight_eq`. -/
 theorem Topology.IsInducing.coheight_subtype_eq {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsInducing f) (hg : GeneralizingMap f) {T : Set X}
     {F : Set Y} (hTF : ∀ v, v ∈ T ↔ f v ∈ F) {x : X} (hx : x ∈ T) :
@@ -423,8 +433,9 @@ theorem Topology.IsInducing.coheight_subtype_eq {X Y : Type*} [TopologicalSpace 
 
 attribute [local instance] specializationPreorder in
 /-- A closed embedding preserves the height of a point in the specialization preorders: the
-specializations of `f x` lie in the closed range of `f`. On quasi-sober spaces this height is the
-dimension of the closure of the point (`TauCeti.height_eq_topologicalKrullDim_closure_singleton`).
+specializations of {lean}`f x` lie in the closed range of {lean}`f`. On quasi-sober spaces this
+height is the dimension of the closure of the point
+({name}`TauCeti.height_eq_topologicalKrullDim_closure_singleton`).
 -/
 theorem Topology.IsClosedEmbedding.height_apply_eq_height {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}

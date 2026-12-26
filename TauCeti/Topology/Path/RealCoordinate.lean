@@ -10,24 +10,27 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.Compact
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths read linearly in a real coordinate
 
-Let `g : X → ℝ` restrict to an embedding of a set `W` into `ℝ`, as a local coordinate of a
-one-dimensional space does on its domain. Then every closed interval `[a, b]` in the image
-`g '' W` is crossed by a path in `W` along which `g` is affine in the parameter
-(`Topology.IsEmbedding.exists_path_apply_eq`): the inverse of `g` on `[a, b]`. When the embedding
-is open, so that `g '' W` is open, a nonempty compact preconnected subset of `W` is crossed by
-such a path running from below to above it in the coordinate
-(`Topology.IsOpenEmbedding.exists_path_forall_lt_and_lt`).
+Let $`g : X \to \mathbb{R}` restrict to an embedding of a set $`W` into $`\mathbb{R}`, as a local
+coordinate of a one-dimensional space does on its domain. Then every closed interval $`[a, b]` in
+the image $`g '' W` is crossed by a path in $`W` along which $`g` is affine in the parameter
+({forward}`Topology.IsEmbedding.exists_path_apply_eq`): the inverse of $`g` on $`[a, b]`. When the
+embedding is open, so that $`g '' W` is open, a nonempty compact preconnected subset of $`W` is
+crossed by such a path running from below to above it in the coordinate
+({forward}`Topology.IsOpenEmbedding.exists_path_forall_lt_and_lt`).
 
 ## Main results
 
-* `Topology.IsEmbedding.exists_path_apply_eq`: a path in `W` along which the coordinate runs
-  linearly across `[a, b]`.
-* `Topology.IsOpenEmbedding.exists_path_forall_lt_and_lt`: a path in `W` crossing a compact
-  preconnected subset of `W` upwards in the coordinate.
+* {forward}`Topology.IsEmbedding.exists_path_apply_eq`: a path in $`W` along which the coordinate
+  runs linearly across $`[a, b]`.
+* {forward}`Topology.IsOpenEmbedding.exists_path_forall_lt_and_lt`: a path in $`W` crossing a
+  compact preconnected subset of $`W` upwards in the coordinate.
 -/
 
 public section
@@ -38,8 +41,9 @@ namespace Topology
 
 variable {X : Type*} [TopologicalSpace X] {W : Set X} {g : X → ℝ}
 
-/-- If `g` restricts to an embedding of `W` into `ℝ` whose image contains `[a, b]`, then `[a, b]`
-is crossed by a path in `W` read linearly in `g`: `g (γ t) = a + t * (b - a)`. -/
+/-- If {lean}`g` restricts to an embedding of {lean}`W` into $`\mathbb{R}` whose image contains
+$`[a, b]`, then $`[a, b]` is crossed by a path in {lean}`W` read linearly in {lean}`g`:
+$`g(\gamma(t)) = a + t \cdot (b - a)`. -/
 theorem IsEmbedding.exists_path_apply_eq (hj : IsEmbedding (W.domRestrict g)) {a b : ℝ}
     (hab : a ≤ b) (hsub : Icc a b ⊆ g '' W) :
     ∃ γ : C(I, X), (∀ t, γ t ∈ W) ∧ ∀ t : I, g (γ t) = a + t * (b - a) := by
@@ -51,8 +55,9 @@ theorem IsEmbedding.exists_path_apply_eq (hj : IsEmbedding (W.domRestrict g)) {a
   have h := congrArg Subtype.val (hj.toHomeomorph.apply_symm_apply ⟨_, hmem t⟩)
   rwa [IsEmbedding.toHomeomorph_apply_coe, domRestrict_apply] at h
 
-/-- If `g` restricts to an open embedding of `W` into `ℝ`, a nonempty compact preconnected subset
-`K` of `W` is crossed by a path in `W` running from below to above all of `K` in `g`. -/
+/-- If {lean}`g` restricts to an open embedding of {lean}`W` into $`\mathbb{R}`, a nonempty compact
+preconnected subset {lean}`K` of {lean}`W` is crossed by a path in {lean}`W` running from below to
+above all of {lean}`K` in {lean}`g`. -/
 theorem IsOpenEmbedding.exists_path_forall_lt_and_lt (hj : IsOpenEmbedding (W.domRestrict g))
     {K : Set X} (hK : IsCompact K) (hKp : IsPreconnected K) (hKne : K.Nonempty) (hKW : K ⊆ W) :
     ∃ γ : C(I, X), (∀ t, γ t ∈ W) ∧ ∀ y ∈ K, g (γ 0) < g y ∧ g y < g (γ 1) := by

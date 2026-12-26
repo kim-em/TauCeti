@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Infsep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform separation of the images of finite sets
 
-If `f` is injective on a finite set `S`, then the points `f x`, `x ∈ S`, are uniformly apart:
-there is `ρ > 0` such that two points of `S` whose images are within `ρ` of each other are equal
-(`Set.Finite.exists_pos_forall_eq_of_dist_lt`). When the image has at least two points, `ρ` is
-its minimal separation `Set.infsep`.
+If $`f` is injective on a finite set $`S`, then the points $`f(x)`, $`x \in S`, are uniformly apart:
+there is $`\rho > 0` such that two points of $`S` whose images are within $`\rho` of each other are
+equal ({forward}`Set.Finite.exists_pos_forall_eq_of_dist_lt`). When the image has at least two
+points, $`\rho` is its minimal separation {name}`Set.infsep`.
 -/
 
 public section
 
 open Set
 
-/-- **The images of finitely many points are uniformly apart.** If `f` is injective on a finite
-set `S`, then there is `ρ > 0` such that any two points of `S` whose images under `f` are within
-`ρ` of each other are equal. -/
+/-- *The images of finitely many points are uniformly apart.* If {lean}`f` is injective on a finite
+set {lean}`S`, then there is $`\rho > 0` such that any two points of {lean}`S` whose images under
+{lean}`f` are within $`\rho` of each other are equal. -/
 theorem Set.Finite.exists_pos_forall_eq_of_dist_lt {α F : Type*} [MetricSpace F] {S : Set α}
     (hS : S.Finite) {f : α → F} (hf : S.InjOn f) :
     ∃ ρ > 0, ∀ x ∈ S, ∀ y ∈ S, dist (f x) (f y) < ρ → x = y := by

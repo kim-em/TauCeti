@@ -8,19 +8,23 @@ module
 public import Mathlib.Topology.MetricSpace.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of shrinking compact sublevels
 
-Let `p : α → B` be a continuous map to a metric space, `b₀ : B`, and suppose that the closed
-sublevel `{a | dist (p a) b₀ ≤ ε}` is compact for some `ε > 0`. If a continuous map `f : α → β` to
-a T1 space sends the zeros `p⁻¹(b₀)` into a set `s`, then every point `x` outside `s` avoids the
-image under `f` of some small sublevel `{a | dist (p a) b₀ ≤ δ}`
-(`TauCeti.exists_notMem_image_preimage_closedBall`): on the compact set of points of the
-`ε`-sublevel over `x`, which misses `p⁻¹(b₀)`, the distance `dist (p a) b₀` has a positive minimum.
-Applied to the radius function of a family of tori over a disc, this keeps the points of a manifold
-away from the image of a small neighbourhood of the central fibre, which is what the Hausdorffness
-of a regluing needs.
+Let $`p : \alpha \to B` be a continuous map to a metric space, $`b_0 : B`, and suppose that the
+closed sublevel $`\{a \mid \operatorname{dist}(p(a), b_0) \le \varepsilon\}` is compact for some
+$`\varepsilon > 0`. If a continuous map $`f : \alpha \to \beta` to a T1 space sends the zeros
+$`p^{-1}(b_0)` into a set $`s`, then every point $`x` outside $`s` avoids the image under $`f` of
+some small sublevel $`\{a \mid \operatorname{dist}(p(a), b_0) \le \delta\}`
+({forward}`TauCeti.exists_notMem_image_preimage_closedBall`): on the compact set of points of the
+$`\varepsilon`-sublevel over $`x`, which misses $`p^{-1}(b_0)`, the distance
+$`\operatorname{dist}(p(a), b_0)` has a positive minimum. Applied to the radius function of a family
+of tori over a disc, this keeps the points of a manifold away from the image of a small
+neighbourhood of the central fibre, which is what the Hausdorffness of a regluing needs.
 -/
 
 public section
@@ -32,9 +36,10 @@ namespace TauCeti
 variable {α β B : Type*} [TopologicalSpace α] [TopologicalSpace β] [MetricSpace B] {b₀ : B}
   {p : α → B} {f : α → β}
 
-/-- If `p` and `f` are continuous, the closed sublevel `{dist (p a) b₀ ≤ ε}`, `ε > 0`, is compact,
-and `f` sends the zeros of `p` into `s`, then every `x ∉ s` has some `0 < δ ≤ ε` with
-`x ∉ f {dist (p a) b₀ ≤ δ}`. -/
+/-- If {lean}`p` and {lean}`f` are continuous, the closed sublevel {lean}`{a | dist (p a) b₀ ≤ ε}`,
+$`\varepsilon > 0`, is compact, and {lean}`f` sends the zeros of {lean}`p` into {lean}`s`, then
+every $`x \notin s` has some $`0 < \delta \le \varepsilon` with
+$`x \notin f(\{\operatorname{dist}(p(a), b_0) \le \delta\})`. -/
 theorem exists_notMem_image_preimage_closedBall [T1Space β] (hp : Continuous p)
     (hf : Continuous f) {s : Set β} (hs : ∀ a, p a = b₀ → f a ∈ s) {ε : ℝ} (hε : 0 < ε)
     (hK : IsCompact (p ⁻¹' closedBall b₀ ε)) {x : β} (hx : x ∉ s) :

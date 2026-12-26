@@ -11,100 +11,108 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.
 public import TauCeti.LinearAlgebra.Pi.Sum
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Prod
 public import TauCeti.Topology.ImplicitAtlas.PartialComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle product of the invariant chains of the deformation pairs of a product atlas
 
-Let `𝒜₁` and `𝒜₂` be the cores of implicit atlases on `X₁` and `X₂`, indexed by `A₁` and `A₂`,
-and let `𝒜₁.prod 𝒜₂` be the core of their product on `X₁ × X₂`, indexed by `A₁ ⊕ A₂`. For finite
-`I`, `J ⊆ B` in `A₁ ⊕ A₂`, with left parts `I₁`, `J₁`, `B₁` and right parts `I₂`, `J₂`, `B₂`, and
-for `K₁ ⊆ X₁` and `K₂ ⊆ X₂`, Pardon's partial virtual complexes are invariant relative chains on
-the deformation pairs
+Let $`\mathcal{A}_1` and $`\mathcal{A}_2` be the cores of implicit atlases on $`X_1` and $`X_2`,
+indexed by $`A_1` and $`A_2`, and let $`\mathcal{A}_1 \times \mathcal{A}_2` be the core of their
+product on $`X_1 \times X_2`, indexed by $`A_1 \oplus A_2`. For finite $`I`, $`J \subseteq B` in
+$`A_1 \oplus A_2`, with left parts $`I_1`, $`J_1`, $`B_1` and right parts $`I_2`, $`J_2`, $`B_2`,
+and for $`K_1 \subseteq X_1` and $`K_2 \subseteq X_2`, Pardon's partial virtual complexes are
+invariant relative chains on the deformation pairs
 
-`(D¹, D¹ ∖ Z_(K₁))`, `(D², D² ∖ Z_(K₂))` and `(D, D ∖ Z_(K₁ × K₂))`
+$`(D^1, D^1 \setminus Z_{K_1})`, $`(D^2, D^2 \setminus Z_{K_2})` and
+$`(D, D \setminus Z_{K_1 \times K_2})`
 
-of `D¹ = D¹_(I₁,J₁,B₁)`, `D² = D²_(I₂,J₂,B₂)` and `D = D_(I,J,B)`
-(`TauCeti.ImplicitAtlas.Core.deformationPairFunctor`), with the actions of the isotropy groups
-`Γ₁_(B₁)`, `Γ₂_(B₂)` and `Γ_B`. Splitting a point of `D` into its two parts is a homeomorphism
-`D ≃ D¹ × D²` (`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`) which carries the
-support `Z_(K₁ × K₂)` to `Z_(K₁) × Z_(K₂)`, so its inverse is a map of pairs
+of $`D^1 = D^1_{I_1,J_1,B_1}`, $`D^2 = D^2_{I_2,J_2,B_2}` and $`D = D_{I,J,B}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationPairFunctor`), with the actions of the isotropy groups
+$`{\Gamma_1}_{B_1}`, $`{\Gamma_2}_{B_2}` and $`\Gamma_B`. Splitting a point of $`D` into its two
+parts is a homeomorphism $`D \simeq D^1 \times D^2`
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`) which carries the support
+$`Z_{K_1 \times K_2}` to $`Z_{K_1} \times Z_{K_2}`, so its inverse is a map of pairs
 
-`(D¹ × D², (D¹ ∖ Z_(K₁)) × D² ∪ D¹ × (D² ∖ Z_(K₂))) ⟶ (D, D ∖ Z_(K₁ × K₂))`
+$`(D^1 \times D^2, (D^1 \setminus Z_{K_1}) \times D^2 \cup D^1 \times (D^2 \setminus Z_{K_2})) \longrightarrow (D, D \setminus Z_{K_1 \times K_2})`
 
-(`TauCeti.ImplicitAtlas.Core.deformationPairProd`). Splitting an element of `Γ_B` into its two
-parts is an isomorphism `Γ_B ≃ Γ₁_(B₁) × Γ₂_(B₂)` (`MulEquiv.piFinsetSum`), and the map of pairs
-intertwines the action of `g ∈ Γ_B` on `D` with the product of the actions of its two parts on `D¹`
-and `D²` (`TauCeti.ImplicitAtlas.Core.deformationPairProd_smul`).
+({forward}`TauCeti.ImplicitAtlas.Core.deformationPairProd`). Splitting an element of $`\Gamma_B`
+into its two parts is an isomorphism $`\Gamma_B \simeq {\Gamma_1}_{B_1} \times {\Gamma_2}_{B_2}`
+({name}`MulEquiv.piFinsetSum`), and the map of pairs intertwines the action of $`g \in \Gamma_B` on
+$`D` with the product of the actions of its two parts on $`D^1` and $`D^2`
+({forward}`TauCeti.ImplicitAtlas.Core.deformationPairProd_smul`).
 
-So for actions `L₁`, `L₂` and `L` of `Γ₁_(B₁)`, `Γ₂_(B₂)` and `Γ_B` on coefficient objects, and a
-coefficient map `c : L₁ ⊗ L₂ ⟶ L` equivariant along the two projections, the shuffle map of the
-product of the deformation pairs, followed by `c` and by this map of pairs, induces a chain map of
-invariant chains (`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`)
+So for actions $`L_1`, $`L_2` and $`L` of $`{\Gamma_1}_{B_1}`, $`{\Gamma_2}_{B_2}` and $`\Gamma_B`
+on coefficient objects, and a coefficient map $`c : L_1 \otimes L_2 \longrightarrow L` equivariant
+along the two projections, the shuffle map of the product of the deformation pairs, followed by $`c`
+and by this map of pairs, induces a chain map of invariant chains
+({forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`)
 
-`C(D¹, D¹ ∖ Z_(K₁); L₁)^(Γ₁_(B₁)) ⊗ C(D², D² ∖ Z_(K₂); L₂)^(Γ₂_(B₂)) ⟶
-  C(D, D ∖ Z_(K₁ × K₂); L)^(Γ_B)`,
+$`C(D^1, D^1 \setminus Z_{K_1}; L_1)^{{\Gamma_1}_{B_1}} \otimes C(D^2, D^2 \setminus Z_{K_2}; L_2)^{{\Gamma_2}_{B_2}} \longrightarrow C(D, D \setminus Z_{K_1 \times K_2}; L)^{\Gamma_B}`,
 
-an instance of the shuffle product of invariant chains `TopPair.invariantShufflePair`.
+an instance of the shuffle product of invariant chains {name}`TopPair.invariantShufflePair`.
 
 The coefficients of the partial virtual complexes are the dual orientation lines
-`(k ⊗ o(E_B))^∨` of the obstruction spaces (`TauCeti.ImplicitAtlas.partialVirtualCoefficients`),
-on which an element of the isotropy group acts by the sign of its determinant. For them the
-coefficient map is the **cross product of the dual orientation lines**
-(`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`)
+$`(k \otimes o(E_B))^\vee` of the obstruction spaces
+({name}`TauCeti.ImplicitAtlas.partialVirtualCoefficients`), on which an element of the isotropy
+group acts by the sign of its determinant. For them the coefficient map is the *cross product of the
+dual orientation lines* ({forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`)
 
-`(k ⊗ o(E₁_(B₁)))^∨ ⊗ (k ⊗ o(E₂_(B₂)))^∨ ⟶ (k ⊗ o(E_B))^∨`:
+$`(k \otimes o({E_1}_{B_1}))^\vee \otimes (k \otimes o({E_2}_{B_2}))^\vee \longrightarrow (k \otimes o(E_B))^\vee`:
 
 the identification of dual orientation lines induced by the cross product of local homology
-(`TauCeti.dualOrientationModuleCross`), for `E₁_(B₁) × E₂_(B₂)`, followed by the identification
-of dual orientation lines (`LinearEquiv.dualOrientationModuleIso`) along the splitting
-`E_B ≃ E₁_(B₁) × E₂_(B₂)` of the obstruction space of the product atlas into its two parts
-(`LinearEquiv.piFinsetSum`). It is equivariant along the two projections
-(`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`): every element acts by the sign of
-its determinant, and the determinant of `g ∈ Γ_B` on `E_B` is the product of the determinants of
-its two parts (`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`). With it, the shuffle product
-of the invariant chains with coefficients in the dual orientation lines
-(`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle`) is the chain map of Pardon's product of
-partial virtual complexes, before the chains are placed in cochain degrees.
+({name}`TauCeti.dualOrientationModuleCross`), for $`{E_1}_{B_1} \times {E_2}_{B_2}`, followed by the
+identification of dual orientation lines ({name}`LinearEquiv.dualOrientationModuleIso`) along the
+splitting $`E_B \simeq {E_1}_{B_1} \times {E_2}_{B_2}` of the obstruction space of the product atlas
+into its two parts ({name}`LinearEquiv.piFinsetSum`). It is equivariant along the two projections
+({forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`): every element acts by the
+sign of its determinant, and the determinant of $`g \in \Gamma_B` on $`E_B` is the product of the
+determinants of its two parts ({name}`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`). With it,
+the shuffle product of the invariant chains with coefficients in the dual orientation lines
+({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle`) is the chain map of Pardon's product
+of partial virtual complexes, before the chains are placed in cochain degrees.
 
 The shuffle product is natural in the structure maps of the partial virtual complexes. For
-`K₁ ⊆ L₁` and `K₂ ⊆ L₂` it commutes with the restrictions from `L₁`, `L₂` and `L₁ × L₂` to `K₁`,
-`K₂` and `K₁ × K₂` (`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_restriction`),
-all induced by identities of deformation spaces. For `I ⊆ I' ⊆ J' ⊆ J ⊆ B` it commutes with the
-comparisons `R_IJ ⟶ R_I'J'` of the factors and of the product atlas
-(`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_arrow`), because the comparison maps
-of the deformation spaces of the product atlas are the products of those of the factors
-(`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`). Both are cases of
-the naturality of the shuffle product of invariant chains, for any coefficients, in equivariant
-maps of the deformation pairs compatible with the identifications
-(`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_naturality`), which follows from the
-naturality of the shuffle map in maps of pairs (`TopPair.shufflePairMap_naturality`).
+$`K_1 \subseteq L_1` and $`K_2 \subseteq L_2` it commutes with the restrictions from $`L_1`, $`L_2`
+and $`L_1 \times L_2` to $`K_1`, $`K_2` and $`K_1 \times K_2`
+({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_restriction`), all induced by
+identities of deformation spaces. For $`I \subseteq I' \subseteq J' \subseteq J \subseteq B` it
+commutes with the comparisons $`R_{IJ} \longrightarrow R_{I'J'}` of the factors and of the product
+atlas ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_arrow`), because the
+comparison maps of the deformation spaces of the product atlas are the products of those of the
+factors ({name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`). Both are
+cases of the naturality of the shuffle product of invariant chains, for any coefficients, in
+equivariant maps of the deformation pairs compatible with the identifications
+({forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_naturality`), which follows from
+the naturality of the shuffle map in maps of pairs ({name}`TopPair.shufflePairMap_naturality`).
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.Core.deformationPairProd`: the identification of the product of the
-  deformation pairs of the factors with the deformation pair of the product atlas.
-* `TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`: the shuffle product of the invariant
-  chains of the deformation pairs.
-* `TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`: the cross product of the dual
+* {forward}`TauCeti.ImplicitAtlas.Core.deformationPairProd`: the identification of the product of
+  the deformation pairs of the factors with the deformation pair of the product atlas.
+* {forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`: the shuffle product of the
+  invariant chains of the deformation pairs.
+* {forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`: the cross product of the dual
   orientation lines of the obstruction spaces.
-* `TauCeti.ImplicitAtlas.Core.partialVirtualShuffle`: the shuffle product of the invariant chains
-  with coefficients in the dual orientation lines.
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle`: the shuffle product of the invariant
+  chains with coefficients in the dual orientation lines.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.Core.deformationPairProd_smul`: the identification is equivariant.
-* `TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_π`: the shuffle product of the invariant
-  chains, read in the relative chain complexes.
-* `TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`: the cross product of the dual
-  orientation lines is equivariant.
-* `TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_π`: the shuffle product with coefficients in
-  the dual orientation lines, read in the relative chain complexes.
-* `TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_naturality`: the shuffle product of
-  invariant chains is natural in equivariant maps of the deformation pairs.
-* `TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_restriction`: the shuffle product
-  commutes with restriction to smaller compact sets.
-* `TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_arrow`: the shuffle product commutes
-  with the comparisons of the partial virtual complexes along intervals.
+* {forward}`TauCeti.ImplicitAtlas.Core.deformationPairProd_smul`: the identification is equivariant.
+* {forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_π`: the shuffle product of the
+  invariant chains, read in the relative chain complexes.
+* {forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`: the cross product of the
+  dual orientation lines is equivariant.
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_π`: the shuffle product with
+  coefficients in the dual orientation lines, read in the relative chain complexes.
+* {forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle_naturality`: the shuffle product
+  of invariant chains is natural in equivariant maps of the deformation pairs.
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_restriction`: the shuffle
+  product commutes with restriction to smaller compact sets.
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle_naturality_arrow`: the shuffle product
+  commutes with the comparisons of the partial virtual complexes along intervals.
 
 ## References
 
@@ -140,20 +148,21 @@ variable {A₁ A₂ : Type u}
   [∀ b, FiniteDimensional ℝ (E₂ b)] (ρ₂ : ∀ b, Representation ℝ (Γ₂ b) (E₂ b))
   (k : Type u) [CommRing k] (B : Finset (A₁ ⊕ A₂))
 
-/-- **The cross product of the dual orientation lines of a product atlas** (Pardon, Definitions
+/-- *The cross product of the dual orientation lines of a product atlas* (Pardon, Definitions
 4.2.5 and 6.3.2): the coefficient map
 
-`(k ⊗ o(E₁_(B₁)))^∨ ⊗ (k ⊗ o(E₂_(B₂)))^∨ ⟶ (k ⊗ o(E_B))^∨`
+$`(k \otimes o({E_1}_{B_1}))^\vee \otimes (k \otimes o({E_2}_{B_2}))^\vee \longrightarrow (k \otimes o(E_B))^\vee`
 
-of the partial virtual complexes (`TauCeti.ImplicitAtlas.partialVirtualCoefficients`), for a
-finite `B ⊆ A₁ ⊕ A₂` with left part `B₁` and right part `B₂`. It is the identification of dual
-orientation lines induced by the cross product of local homology,
-`(k ⊗ o(E₁_(B₁)))^∨ ⊗ (k ⊗ o(E₂_(B₂)))^∨ ⟶ (k ⊗ o(E₁_(B₁) × E₂_(B₂)))^∨`
-(`TauCeti.dualOrientationModuleCross`), followed by the identification of dual orientation lines
-(`LinearEquiv.dualOrientationModuleIso`) along the splitting `E_B ≃ E₁_(B₁) × E₂_(B₂)` of the
-obstruction space of the product atlas into its two parts (`LinearEquiv.piFinsetSum`). It is
-equivariant along the splitting `Γ_B ≃ Γ₁_(B₁) × Γ₂_(B₂)`
-(`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`). -/
+of the partial virtual complexes ({name}`TauCeti.ImplicitAtlas.partialVirtualCoefficients`), for a
+finite $`B \subseteq A_1 \oplus A_2` with left part $`B_1` and right part $`B_2`. It is the
+identification of dual orientation lines induced by the cross product of local homology,
+$`(k \otimes o({E_1}_{B_1}))^\vee \otimes (k \otimes o({E_2}_{B_2}))^\vee \longrightarrow (k \otimes o({E_1}_{B_1} \times {E_2}_{B_2}))^\vee`
+({name}`TauCeti.dualOrientationModuleCross`), followed by the identification of dual orientation
+lines ({name}`LinearEquiv.dualOrientationModuleIso`) along the splitting
+$`E_B \simeq {E_1}_{B_1} \times {E_2}_{B_2}` of the obstruction space of the product atlas into its
+two parts ({name}`LinearEquiv.piFinsetSum`). It is equivariant along the splitting
+$`\Gamma_B \simeq {\Gamma_1}_{B_1} \times {\Gamma_2}_{B_2}`
+({forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross_comm`). -/
 def partialVirtualCoefficientsCross :
     (partialVirtualCoefficients ρ₁ k B.toLeft).obj (SingleObj.star _) ⊗
         (partialVirtualCoefficients ρ₂ k B.toRight).obj (SingleObj.star _) ⟶
@@ -162,10 +171,10 @@ def partialVirtualCoefficientsCross :
     ((LinearEquiv.piFinsetSum ℝ (Sum.elim E₁ E₂) B B.toLeft B.toRight).dualOrientationModuleIso
       k).inv
 
-/-- The cross product of the dual orientation lines of a product atlas sends `φ ⊗ ψ` to the
-functional whose value at `y ∈ k ⊗ o(E_B)` is the value of the cross product
-`TauCeti.dualOrientationModuleCross` of `φ` and `ψ` at the image of `y` under the splitting
-`E_B ≃ E₁_(B₁) × E₂_(B₂)`. -/
+/-- The cross product of the dual orientation lines of a product atlas sends $`\varphi \otimes \psi`
+to the functional whose value at $`y \in k \otimes o(E_B)` is the value of the cross product
+{name}`TauCeti.dualOrientationModuleCross` of {lean}`φ` and {lean}`ψ` at the image of {lean}`y`
+under the splitting $`E_B \simeq {E_1}_{B_1} \times {E_2}_{B_2}`. -/
 @[simp]
 theorem partialVirtualCoefficientsCross_apply
     (φ : (partialVirtualCoefficients ρ₁ k B.toLeft).obj (SingleObj.star _))
@@ -182,14 +191,15 @@ theorem partialVirtualCoefficientsCross_apply
   -- `(f ≫ g).hom x` to `g.hom (f.hom x)` instead.
   exact LinearEquiv.dualOrientationModuleIso_inv_apply k _ _ y
 
-/-- **The cross product of the dual orientation lines of a product atlas is equivariant**: an
-element `g` of `Γ_B` acts on the dual orientation line of `E_B` as its two parts
-`g₁ ∈ Γ₁_(B₁)` and `g₂ ∈ Γ₂_(B₂)` (the components of `MulEquiv.piFinsetSum`) act on the tensor
-product of the dual orientation lines of `E₁_(B₁)` and `E₂_(B₂)`. Each acts by the sign of its
-determinant, and the determinant of `g` on `E_B` is the product of the determinants of `g₁` and
-`g₂` (`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`). This is the equivariance hypothesis of
+/-- *The cross product of the dual orientation lines of a product atlas is equivariant*: an element
+{lean}`g` of $`\Gamma_B` acts on the dual orientation line of $`E_B` as its two parts
+$`g_1 \in {\Gamma_1}_{B_1}` and $`g_2 \in {\Gamma_2}_{B_2}` (the components of
+{name}`MulEquiv.piFinsetSum`) act on the tensor product of the dual orientation lines of
+$`{E_1}_{B_1}` and $`{E_2}_{B_2}`. Each acts by the sign of its determinant, and the determinant of
+{lean}`g` on $`E_B` is the product of the determinants of $`g_1` and $`g_2`
+({name}`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`). This is the equivariance hypothesis of
 the shuffle product of invariant chains of a product atlas
-(`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`). -/
+({forward}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`). -/
 theorem partialVirtualCoefficientsCross_comm (g : (α : B) → Sum.elim Γ₁ Γ₂ α) :
     ((partialVirtualCoefficients ρ₁ k B.toLeft).map (X := SingleObj.star _)
           (Y := SingleObj.star _)
@@ -250,13 +260,13 @@ variable {A₁ A₂ : Type u} [DecidableEq A₁] [DecidableEq A₂]
   (𝒜₁ : ImplicitAtlas.Core Γ₁ E₁ ρ₁ T₁ act₁ X₁) (𝒜₂ : ImplicitAtlas.Core Γ₂ E₂ ρ₂ T₂ act₂ X₂)
   (I : Finset (A₁ ⊕ A₂)) {J B : Finset (A₁ ⊕ A₂)} (hJB : J ⊆ B) (K₁ : Set X₁) (K₂ : Set X₂)
 
-/-- **The deformation pair of a product atlas is the product of the deformation pairs** (Pardon,
+/-- *The deformation pair of a product atlas is the product of the deformation pairs* (Pardon,
 Definitions 4.2.1 and 6.3.1): gluing the two parts of a point, the inverse of the splitting
-`D_(I,J,B) ≃ D¹_(I₁,J₁,B₁) × D²_(I₂,J₂,B₂)`
-(`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`), is a map of pairs
-`(D¹ × D², (D¹ ∖ Z_(K₁)) × D² ∪ D¹ × (D² ∖ Z_(K₂))) ⟶ (D, D ∖ Z_(K₁ × K₂))`, since a point lies in
-the support `Z_(K₁ × K₂)` exactly when both of its parts lie in the supports of the factors
-(`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_prod_iff`). -/
+$`D_{I,J,B} \simeq D^1_{I_1,J_1,B_1} \times D^2_{I_2,J_2,B_2}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`), is a map of pairs
+$`(D^1 \times D^2, (D^1 \setminus Z_{K_1}) \times D^2 \cup D^1 \times (D^2 \setminus Z_{K_2})) \longrightarrow (D, D \setminus Z_{K_1 \times K_2})`,
+since a point lies in the support $`Z_{K_1 \times K_2}` exactly when both of its parts lie in the
+supports of the factors ({name}`TauCeti.ImplicitAtlas.Core.mem_deformationSupport_prod_iff`). -/
 def deformationPairProd :
     TopPair.ofSubset (X := TopCat.of (𝒜₁.deformationSpace I.toLeft (toLeft_subset_toLeft hJB)) ⊗
         TopCat.of (𝒜₂.deformationSpace I.toRight (toRight_subset_toRight hJB)))
@@ -280,8 +290,8 @@ def deformationPairProd :
       rw [mem_deformationSupport_prod_iff, Homeomorph.apply_symm_apply] at hZ'
       exact hp.elim (· hZ'.1) (· hZ'.2)
 
-/-- The underlying map of `TauCeti.ImplicitAtlas.Core.deformationPairProd` glues the two parts of a
-point, by the inverse of `TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`. -/
+/-- The underlying map of {name}`TauCeti.ImplicitAtlas.Core.deformationPairProd` glues the two parts
+of a point, by the inverse of {name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph`. -/
 theorem deformationPairProd_fst_apply
     (p : ↑(TopCat.of (𝒜₁.deformationSpace I.toLeft (toLeft_subset_toLeft hJB)) ⊗
       TopCat.of (𝒜₂.deformationSpace I.toRight (toRight_subset_toRight hJB)))) :
@@ -289,10 +299,11 @@ theorem deformationPairProd_fst_apply
       (𝒜₁.deformationSpaceProdHomeomorph 𝒜₂ I hJB).symm p :=
   TopPair.ofSubsetMap_fst_apply _ _ p
 
-/-- **The identification of the deformation pairs is equivariant**: elements `g₁ ∈ Γ₁_(B₁)` and
-`g₂ ∈ Γ₂_(B₂)` act on the product of the deformation spaces of the factors as the element of `Γ_B`
-glued from them (`MulEquiv.piFinsetSum`) acts on the deformation space `D_(I,J,B)` of the product
-atlas (`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationAction`). -/
+/-- *The identification of the deformation pairs is equivariant*: elements
+$`g_1 \in {\Gamma_1}_{B_1}` and $`g_2 \in {\Gamma_2}_{B_2}` act on the product of the deformation
+spaces of the factors as the element of $`\Gamma_B` glued from them ({name}`MulEquiv.piFinsetSum`)
+acts on the deformation space $`D_{I,J,B}` of the product atlas
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationAction`). -/
 theorem deformationPairProd_smul (g₁ : (a : B.toLeft) → Γ₁ a) (g₂ : (b : B.toRight) → Γ₂ b)
     (x : 𝒜₁.deformationSpace I.toLeft (toLeft_subset_toLeft hJB))
     (y : 𝒜₂.deformationSpace I.toRight (toRight_subset_toRight hJB)) :
@@ -312,9 +323,9 @@ theorem deformationPairProd_smul (g₁ : (a : B.toLeft) → Γ₁ a) (g₂ : (b 
     deformationSpaceProdHomeomorph_deformationAction, Homeomorph.apply_symm_apply,
     deformationSpace_smul_def, deformationSpace_smul_def]
 
-/-- The deformation pair functor is `TopPair.ofSubsetActionFunctor`
-(`TauCeti.ImplicitAtlas.Core.deformationPairFunctor_def`), which is how
-`TopPair.invariantShufflePair` takes its factors, so the limit of the invariant chains of a
+/-- The deformation pair functor is {name}`TopPair.ofSubsetActionFunctor`
+({name}`TauCeti.ImplicitAtlas.Core.deformationPairFunctor_def`), which is how
+{name}`TopPair.invariantShufflePair` takes its factors, so the limit of the invariant chains of a
 deformation pair also exists in that form. -/
 private theorem hasLimit_diagonalChainAction_ofSubsetActionFunctor {C : Type*} [Category* C]
     [Preadditive C] [HasCoproducts.{u} C] (I' : Finset A₁) {J' B' : Finset A₁} (h : J' ⊆ B')
@@ -348,17 +359,18 @@ variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [MonoidalPre
   [HasLimit (TopPair.diagonalChainAction L
     ((𝒜₁.prod 𝒜₂).deformationPairFunctor I hJB (K₁ ×ˢ K₂)))]
 
-/-- **The shuffle product of the invariant chains of the deformation pairs** of a product atlas
-(Pardon, Definition 6.3.2): for actions `L₁`, `L₂` and `L` of `Γ₁_(B₁)`, `Γ₂_(B₂)` and `Γ_B` on
-coefficient objects and a coefficient map `c : L₁ ⊗ L₂ ⟶ L` equivariant along the projections
-`Γ_B → Γ₁_(B₁)` and `Γ_B → Γ₂_(B₂)` (the components of `MulEquiv.piFinsetSum`), the chain map
+/-- *The shuffle product of the invariant chains of the deformation pairs* of a product atlas
+(Pardon, Definition 6.3.2): for actions {lean}`L₁`, {lean}`L₂` and {lean}`L` of $`{\Gamma_1}_{B_1}`,
+$`{\Gamma_2}_{B_2}` and $`\Gamma_B` on coefficient objects and a coefficient map
+$`c : L_1 \otimes L_2 \longrightarrow L` equivariant along the projections
+$`\Gamma_B \to {\Gamma_1}_{B_1}` and $`\Gamma_B \to {\Gamma_2}_{B_2}` (the components of
+{name}`MulEquiv.piFinsetSum`), the chain map
 
-`C(D¹, D¹ ∖ Z_(K₁); L₁)^(Γ₁_(B₁)) ⊗ C(D², D² ∖ Z_(K₂); L₂)^(Γ₂_(B₂)) ⟶
-  C(D, D ∖ Z_(K₁ × K₂); L)^(Γ_B)`
+$`C(D^1, D^1 \setminus Z_{K_1}; L_1)^{{\Gamma_1}_{B_1}} \otimes C(D^2, D^2 \setminus Z_{K_2}; L_2)^{{\Gamma_2}_{B_2}} \longrightarrow C(D, D \setminus Z_{K_1 \times K_2}; L)^{\Gamma_B}`
 
-induced by the shuffle map of the product of the deformation pairs, followed by `c` and by the
-identification `TauCeti.ImplicitAtlas.Core.deformationPairProd` of that product with the
-deformation pair of the product atlas (`TopPair.invariantShufflePair`). -/
+induced by the shuffle map of the product of the deformation pairs, followed by {lean}`c` and by the
+identification {name}`TauCeti.ImplicitAtlas.Core.deformationPairProd` of that product with the
+deformation pair of the product atlas ({name}`TopPair.invariantShufflePair`). -/
 def deformationInvariantShuffle :
     limit (TopPair.diagonalChainAction L₁
         (𝒜₁.deformationPairFunctor I.toLeft (toLeft_subset_toLeft hJB) K₁)) ⊗
@@ -388,12 +400,12 @@ def deformationInvariantShuffle :
         (TopPair.Hom.fst (𝒜₁.deformationPairProd 𝒜₂ I hJB K₁ K₂) (x, y)))
         ((MulEquiv.piFinsetSum (Sum.elim Γ₁ Γ₂) B B.toLeft B.toRight).symm_apply_apply g))
 
-/-- **The shuffle product of the invariant chains of the deformation pairs, read in the relative
-chain complexes**: the inclusion of the `Γ_B`-invariant chains after
-`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle` is the tensor product of the inclusions of
-the `Γ₁_(B₁)`- and `Γ₂_(B₂)`-invariant chains, followed by the shuffle map of the product of the
-deformation pairs, the coefficient map of `c` and the chain map of
-`TauCeti.ImplicitAtlas.Core.deformationPairProd`. -/
+/-- *The shuffle product of the invariant chains of the deformation pairs, read in the relative
+chain complexes*: the inclusion of the $`\Gamma_B`-invariant chains after
+{name}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle` is the tensor product of the
+inclusions of the $`{\Gamma_1}_{B_1}`- and $`{\Gamma_2}_{B_2}`-invariant chains, followed by the
+shuffle map of the product of the deformation pairs, the coefficient map of {lean}`c` and the chain
+map of {name}`TauCeti.ImplicitAtlas.Core.deformationPairProd`. -/
 @[reassoc]
 theorem deformationInvariantShuffle_π :
     𝒜₁.deformationInvariantShuffle 𝒜₂ I hJB K₁ K₂ L hc ≫
@@ -418,14 +430,14 @@ section PartialVirtual
 
 variable (k : Type u) [CommRing k]
 
-/-- **The shuffle product of the chains of the partial virtual complexes of a product atlas**
-(Pardon, Definition 6.3.2): the shuffle product of the invariant chains of the deformation pairs
-(`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`) with coefficients in the dual
-orientation lines of the obstruction spaces (`TauCeti.ImplicitAtlas.partialVirtualCoefficients`),
-paired by their cross product (`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`),
+/-- *The shuffle product of the chains of the partial virtual complexes of a product atlas* (Pardon,
+Definition 6.3.2): the shuffle product of the invariant chains of the deformation pairs
+({name}`TauCeti.ImplicitAtlas.Core.deformationInvariantShuffle`) with coefficients in the dual
+orientation lines of the obstruction spaces
+({name}`TauCeti.ImplicitAtlas.partialVirtualCoefficients`), paired by their cross product
+({name}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`),
 
-`C(D¹, D¹ ∖ Z_(K₁); o(E₁_(B₁))^∨)^(Γ₁_(B₁)) ⊗ C(D², D² ∖ Z_(K₂); o(E₂_(B₂))^∨)^(Γ₂_(B₂)) ⟶
-  C(D, D ∖ Z_(K₁ × K₂); o(E_B)^∨)^(Γ_B)`.
+$`C(D^1, D^1 \setminus Z_{K_1}; o({E_1}_{B_1})^\vee)^{{\Gamma_1}_{B_1}} \otimes C(D^2, D^2 \setminus Z_{K_2}; o({E_2}_{B_2})^\vee)^{{\Gamma_2}_{B_2}} \longrightarrow C(D, D \setminus Z_{K_1 \times K_2}; o(E_B)^\vee)^{\Gamma_B}`.
 
 These are the invariant chains of which the partial virtual complexes of the factors and of the
 product atlas consist, in their homological grading, before they are placed in cochain
@@ -439,13 +451,13 @@ def partialVirtualShuffle :
         ((𝒜₁.prod 𝒜₂).deformationPairFunctor I hJB (K₁ ×ˢ K₂))) :=
   𝒜₁.deformationInvariantShuffle 𝒜₂ I hJB K₁ K₂ _ (partialVirtualCoefficientsCross_comm ρ₁ ρ₂ k B)
 
-/-- **The shuffle product of the chains of the partial virtual complexes, read in the relative
-chain complexes**: the inclusion of the `Γ_B`-invariant chains after
-`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` is the tensor product of the inclusions of the
-`Γ₁_(B₁)`- and `Γ₂_(B₂)`-invariant chains, followed by the shuffle map of the product of the
-deformation pairs, the coefficient map of the cross product of the dual orientation lines
-(`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`) and the chain map of
-`TauCeti.ImplicitAtlas.Core.deformationPairProd`. -/
+/-- *The shuffle product of the chains of the partial virtual complexes, read in the relative chain
+complexes*: the inclusion of the $`\Gamma_B`-invariant chains after
+{name}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` is the tensor product of the inclusions of
+the $`{\Gamma_1}_{B_1}`- and $`{\Gamma_2}_{B_2}`-invariant chains, followed by the shuffle map of
+the product of the deformation pairs, the coefficient map of the cross product of the dual
+orientation lines ({name}`TauCeti.ImplicitAtlas.partialVirtualCoefficientsCross`) and the chain map
+of {name}`TauCeti.ImplicitAtlas.Core.deformationPairProd`. -/
 @[reassoc]
 theorem partialVirtualShuffle_π :
     𝒜₁.partialVirtualShuffle 𝒜₂ I hJB K₁ K₂ k ≫
@@ -475,10 +487,11 @@ variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [MonoidalPre
   [∀ (T : C) (J : Type u), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type u), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
 
-/-- **Naturality of the shuffle product of invariant chains** in equivariant maps of the deformation
-pairs: maps `τ₁`, `τ₂` and `τ` of the deformation pairs of the factors and of the product atlas,
-induced by continuous maps `f₁` and `f₂` of the factors and compatible with the identifications
-`TauCeti.ImplicitAtlas.Core.deformationPairProd`, intertwine the shuffle products. -/
+/-- *Naturality of the shuffle product of invariant chains* in equivariant maps of the deformation
+pairs: maps {lean}`τ₁`, {lean}`τ₂` and {lean}`τ` of the deformation pairs of the factors and of the
+product atlas, induced by continuous maps {lean}`f₁` and {lean}`f₂` of the factors and compatible
+with the identifications {name}`TauCeti.ImplicitAtlas.Core.deformationPairProd`, intertwine the
+shuffle products. -/
 @[reassoc]
 theorem deformationInvariantShuffle_naturality {I' J' : Finset (A₁ ⊕ A₂)} (hJ'B : J' ⊆ B)
     {K₁' : Set X₁} {K₂' : Set X₂}
@@ -559,12 +572,13 @@ section PartialVirtualNaturality
 variable (k : Type u) [CommRing k]
 
 variable {K₁ K₂} in
-/-- **The shuffle product of the chains of the partial virtual complexes commutes with
-restriction**: for `K₁ ⊆ L₁` and `K₂ ⊆ L₂`, the restrictions of the invariant chains of the
-deformation pairs of `L₁` and `L₂` to those of `K₁` and `K₂`, followed by the shuffle product
-`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` for `K₁` and `K₂`, are the shuffle product for
-`L₁` and `L₂` followed by the restriction of the invariant chains of the product atlas from
-`L₁ × L₂` to `K₁ × K₂`. All three restrictions are induced by identities of deformation spaces. -/
+/-- *The shuffle product of the chains of the partial virtual complexes commutes with restriction*:
+for $`K_1 \subseteq L_1` and $`K_2 \subseteq L_2`, the restrictions of the invariant chains of the
+deformation pairs of {lean}`L₁` and {lean}`L₂` to those of {lean}`K₁` and {lean}`K₂`, followed by
+the shuffle product {name}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` for {lean}`K₁` and
+{lean}`K₂`, are the shuffle product for {lean}`L₁` and {lean}`L₂` followed by the restriction of the
+invariant chains of the product atlas from $`L_1 \times L_2` to $`K_1 \times K_2`. All three
+restrictions are induced by identities of deformation spaces. -/
 @[reassoc]
 theorem partialVirtualShuffle_naturality_restriction {L₁ : Set X₁} {L₂ : Set X₂} (h₁ : K₁ ⊆ L₁)
     (h₂ : K₂ ⊆ L₂) :
@@ -589,17 +603,20 @@ theorem partialVirtualShuffle_naturality_restriction {L₁ : Set X₁} {L₂ : S
       rw [MonoidalCategory.id_tensorHom_id, Category.comp_id]
       exact (Category.id_comp _).symm) ..
 
-/-- **The shuffle product of the chains of the partial virtual complexes commutes with the
-comparison maps** (Pardon, Definitions 4.2.6 and 6.3.2): for `I ⊆ I' ⊆ J' ⊆ J ⊆ B`, the
-comparisons of the invariant chains of the deformation pairs of the factors, along the left parts
-`I₁ ⊆ I'₁ ⊆ J'₁ ⊆ J₁` and the right parts `I₂ ⊆ I'₂ ⊆ J'₂ ⊆ J₂`, followed by the shuffle product
-`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` for `(I', J')`, are the shuffle product for
-`(I, J)` followed by the comparison of the invariant chains of the product atlas. The comparison
-maps of the product atlas are the products of those of the factors
-(`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`). The interval arrows
-of the partial virtual complexes are these comparisons multiplied by `|Γ_(J ∖ J')|⁻¹`, and for the
-product atlas this weight is the product of the weights of the factors, since `J ∖ J'` is the
-disjoint union of its left and right parts. -/
+/-- *The shuffle product of the chains of the partial virtual complexes commutes with the comparison
+maps* (Pardon, Definitions 4.2.6 and 6.3.2): for
+$`I \subseteq I' \subseteq J' \subseteq J \subseteq B`, the comparisons of the invariant chains of
+the deformation pairs of the factors, along the left parts
+$`I_1 \subseteq I'_1 \subseteq J'_1 \subseteq J_1` and the right parts
+$`I_2 \subseteq I'_2 \subseteq J'_2 \subseteq J_2`, followed by the shuffle product
+{name}`TauCeti.ImplicitAtlas.Core.partialVirtualShuffle` for $`(I', J')`, are the shuffle product
+for $`(I, J)` followed by the comparison of the invariant chains of the product atlas. The
+comparison maps of the product atlas are the products of those of the factors
+({name}`TauCeti.ImplicitAtlas.Core.deformationSpaceProdHomeomorph_deformationMap`). The interval
+arrows of the partial virtual complexes are these comparisons multiplied by
+$`|\Gamma_{J \setminus J'}|^{-1}`, and for the product atlas this weight is the product of the
+weights of the factors, since $`J \setminus J'` is the disjoint union of its left and right parts.
+-/
 @[reassoc]
 theorem partialVirtualShuffle_naturality_arrow {I' J J' : Finset (A₁ ⊕ A₂)} (hII' : I ⊆ I')
     (hI'J' : I' ⊆ J') (hJ'J : J' ⊆ J) (hJB : J ⊆ B) :

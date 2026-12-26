@@ -8,14 +8,17 @@ module
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
+set_option doc.verso true
+
 /-!
 # Ultrametric structure on bounded continuous functions
 
-The sup distance on bounded continuous functions `α →ᵇ β` into an ultrametric space `β` is
-ultrametric, and so is the induced distance on the space `C₀(α, β)` of continuous functions
-vanishing at infinity. This complements Mathlib's instance for `C(X, Y)` with `X` compact. In
-particular, for a nonarchimedean normed ring `R` and a discrete index `I`, the model space
-`C₀(I, R)` of nonarchimedean functional analysis has an ultrametric norm.
+The sup distance on bounded continuous functions from $`\alpha` to $`\beta`
+({name}`BoundedContinuousFunction`) into an ultrametric space $`\beta` is ultrametric, and so is the
+induced distance on the space $`C_0(\alpha, \beta)` of continuous functions vanishing at infinity.
+This complements Mathlib's instance for $`C(X, Y)` with $`X` compact. In particular, for a
+nonarchimedean normed ring $`R` and a discrete index $`I`, the model space $`C_0(I, R)` of
+nonarchimedean functional analysis has an ultrametric norm.
 -/
 
 public section

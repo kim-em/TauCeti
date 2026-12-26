@@ -13,52 +13,60 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.CompactConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometry group of a compact metric space
 
-This file puts the compact-open topology on the isometric equivalences `α ≃ᵢ β` between two
-pseudo-emetric spaces. Isometries are `1`-Lipschitz, hence form an equicontinuous family, so on
-them compact convergence is the same as pointwise convergence (`IsometryEquiv.isInducing_coe`):
-this is the equicontinuity half of the Arzelà–Ascoli theorem. In this topology evaluation is
-jointly continuous, inversion is continuous, and the isometry group `α ≃ᵢ α` is a topological
-group.
+This file puts the compact-open topology on the isometric equivalences $`\alpha \simeq_{i} \beta`
+between two pseudo-emetric spaces. Isometries are $`1`-Lipschitz, hence form an equicontinuous
+family, so on them compact convergence is the same as pointwise convergence
+({forward}`IsometryEquiv.isInducing_coe`): this is the equicontinuity half of the Arzelà–Ascoli
+theorem. In this topology evaluation is jointly continuous, inversion is continuous, and the
+isometry group $`\alpha \simeq_{i} \alpha` is a topological group.
 
-For a compact metric space `α` every isometric self-map is surjective
-(`Isometry.surjective_of_compactSpace`): if `x` were not in the closed range of `f`, the orbit
-`x, f x, f (f x), …` would be uniformly separated. Hence the isometric equivalences of `α` are
-exactly the isometric maps `α → α`, a closed subset of the compact space `α → α`, and the
-isometry group of `α` is a compact Hausdorff topological group acting continuously on `α`. This is
-the theorem of van Dantzig and van der Waerden; applied to the Riemannian distance of a compact
-Riemannian manifold it is the compactness part of the Myers–Steenrod theorem.
+For a compact metric space $`\alpha` every isometric self-map is surjective
+({forward}`Isometry.surjective_of_compactSpace`): if $`x` were not in the closed range of $`f`, the
+orbit $`x, f(x), f(f(x)), \dots` would be uniformly separated. Hence the isometric equivalences of
+$`\alpha` are exactly the isometric maps $`\alpha \to \alpha`, a closed subset of the compact space
+$`\alpha \to \alpha`, and the isometry group of $`\alpha` is a compact Hausdorff topological group
+acting continuously on $`\alpha`. This is the theorem of van Dantzig and van der Waerden; applied to
+the Riemannian distance of a compact Riemannian manifold it is the compactness part of the
+Myers–Steenrod theorem.
 
 ## Main definitions
 
-* `Isometry.isometryEquivOfCompactSpace`: an isometric self-map of a compact metric space, as an
-  isometric equivalence.
-* `IsometryEquiv.instTopologicalSpace`: the compact-open topology on `α ≃ᵢ β`.
+* {forward}`Isometry.isometryEquivOfCompactSpace`: an isometric self-map of a compact metric space,
+  as an isometric equivalence.
+* {forward}`IsometryEquiv.instTopologicalSpace`: the compact-open topology on
+  $`\alpha \simeq_{i} \beta`.
 
 ## Main results
 
-* `Isometry.iterate`, `Isometry.zpow`: the iterates of an isometric self-map, and the integer
-  powers of an isometric permutation, are isometries.
-* `Isometry.surjective_of_compactSpace`: an isometric self-map of a compact metric space is
+* {forward}`Isometry.iterate`, {forward}`Isometry.zpow`: the iterates of an isometric self-map, and
+  the integer powers of an isometric permutation, are isometries.
+* {forward}`Isometry.surjective_of_compactSpace`: an isometric self-map of a compact metric space is
   surjective.
-* `IsometryEquiv.isInducing_coe`, `IsometryEquiv.tendsto_nhds_iff`, `IsometryEquiv.continuous_iff`:
-  the topology on `α ≃ᵢ β` is that of pointwise convergence.
-* `IsometryEquiv.instContinuousEval`: evaluation `(α ≃ᵢ β) × α → β` is continuous.
-* `IsometryEquiv.continuous_symm`, `IsometryEquiv.instIsTopologicalGroup`: the isometry group is a
-  topological group.
-* `IsometryEquiv.instCompactSpace`: `α ≃ᵢ β` is compact when `α` is compact, and in particular the
-  isometry group `α ≃ᵢ α` of a compact metric space is compact.
+* {forward}`IsometryEquiv.isInducing_coe`, {forward}`IsometryEquiv.tendsto_nhds_iff`,
+  {forward}`IsometryEquiv.continuous_iff`: the topology on $`\alpha \simeq_{i} \beta` is that of
+  pointwise convergence.
+* {forward}`IsometryEquiv.instContinuousEval`: evaluation
+  $`(\alpha \simeq_{i} \beta) \times \alpha \to \beta` is continuous.
+* {forward}`IsometryEquiv.continuous_symm`, {forward}`IsometryEquiv.instIsTopologicalGroup`: the
+  isometry group is a topological group.
+* {forward}`IsometryEquiv.instCompactSpace`: $`\alpha \simeq_{i} \beta` is compact when $`\alpha` is
+  compact, and in particular the isometry group $`\alpha \simeq_{i} \alpha` of a compact metric
+  space is compact.
 
 ## References
 
-* D. van Dantzig, B. L. van der Waerden, *Über metrisch homogene Räume*, Abh. Math. Sem. Univ.
+* D. van Dantzig, B. L. van der Waerden, _Über metrisch homogene Räume_, Abh. Math. Sem. Univ.
   Hamburg 6 (1928), 367–376.
-* S. B. Myers, N. E. Steenrod, *The group of isometries of a Riemannian manifold*, Ann. of Math.
+* S. B. Myers, N. E. Steenrod, _The group of isometries of a Riemannian manifold_, Ann. of Math.
   40 (1939), 400–416.
-* D. Burago, Yu. Burago, S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in Mathematics
+* D. Burago, Yu. Burago, S. Ivanov, _A Course in Metric Geometry_, Graduate Studies in Mathematics
   33, AMS (2001), Section 1.6, for the surjectivity of isometric self-maps of compact spaces.
 -/
 
@@ -131,16 +139,17 @@ section PseudoEMetricSpace
 
 variable {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 
-/-- The compact-open topology on isometric equivalences, induced from `C(α, β)`. By
-`IsometryEquiv.isInducing_coe` it is also the topology of pointwise convergence. -/
+/-- The compact-open topology on isometric equivalences, induced from $`C(\alpha, \beta)`. By
+{forward}`IsometryEquiv.isInducing_coe` it is also the topology of pointwise convergence. -/
 instance instTopologicalSpace : TopologicalSpace (α ≃ᵢ β) :=
   .induced (fun e ↦ ContinuousMap.ofClass e) ContinuousMap.compactOpen
 
-/-- The topology on `α ≃ᵢ β` is induced from the compact-open topology on `C(α, β)`. -/
+/-- The topology on {lean}`α ≃ᵢ β` is induced from the compact-open topology on $`C(\alpha, \beta)`.
+-/
 theorem isInducing_toContinuousMap : IsInducing fun e : α ≃ᵢ β ↦ ContinuousMap.ofClass e :=
   ⟨rfl⟩
 
-/-- Forgetting to `C(α, β)` is a topological embedding. -/
+/-- Forgetting to $`C(\alpha, \beta)` is a topological embedding. -/
 theorem isEmbedding_toContinuousMap : IsEmbedding fun e : α ≃ᵢ β ↦ ContinuousMap.ofClass e :=
   ⟨isInducing_toContinuousMap, fun _ _ h ↦ ext fun x ↦ congr($h x)⟩
 
@@ -154,7 +163,7 @@ theorem isInducing_coe : IsInducing ((⇑) : (α ≃ᵢ β) → α → β) := by
   exact ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.isInducing.comp
     isInducing_toContinuousMap
 
-/-- Forgetting to `α → β` with the product topology is a topological embedding. -/
+/-- Forgetting to $`\alpha \to \beta` with the product topology is a topological embedding. -/
 theorem isEmbedding_coe : IsEmbedding ((⇑) : (α ≃ᵢ β) → α → β) :=
   ⟨isInducing_coe, DFunLike.coe_injective⟩
 
@@ -163,7 +172,7 @@ theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {e : ι → α ≃ᵢ β} 
     Tendsto e l (𝓝 e₀) ↔ ∀ x, Tendsto (fun i ↦ e i x) l (𝓝 (e₀ x)) := by
   simp only [isInducing_coe.tendsto_nhds_iff, tendsto_pi_nhds, comp_apply]
 
-/-- A map into `α ≃ᵢ β` is continuous exactly when each of its evaluations is. -/
+/-- A map into {lean}`α ≃ᵢ β` is continuous exactly when each of its evaluations is. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → α ≃ᵢ β} :
     Continuous f ↔ ∀ x, Continuous fun y ↦ f y x := by
   simp only [isInducing_coe.continuous_iff, continuous_pi_iff, comp_apply]
@@ -215,7 +224,7 @@ theorem range_coe_of_compactSpace : range ((⇑) : (α ≃ᵢ α) → α → α)
   Subset.antisymm (range_subset_iff.2 fun e ↦ e.isometry) fun _ hf ↦
     ⟨hf.isometryEquivOfCompactSpace, hf.coe_isometryEquivOfCompactSpace⟩
 
-/-- **van Dantzig–van der Waerden** for self-isometries. -/
+/-- *van Dantzig–van der Waerden* for self-isometries. -/
 private theorem compactSpace_self : CompactSpace (α ≃ᵢ α) := by
   refine ⟨isInducing_coe.isCompact_iff.2 ?_⟩
   rw [image_univ, range_coe_of_compactSpace]
@@ -224,8 +233,9 @@ private theorem compactSpace_self : CompactSpace (α ≃ᵢ α) := by
   exact isClosed_iInter fun x ↦ isClosed_iInter fun y ↦ isClosed_eq
     ((continuous_apply x).edist (continuous_apply y)) continuous_const
 
-/-- **van Dantzig–van der Waerden.** Isometric equivalences from a compact metric space into a
-pseudo-emetric space form a compact space; in particular the isometry group `α ≃ᵢ α` is compact. -/
+/-- *van Dantzig–van der Waerden.* Isometric equivalences from a compact metric space into a
+pseudo-emetric space form a compact space; in particular the isometry group {lean}`α ≃ᵢ α` is
+compact. -/
 instance instCompactSpace {β : Type*} [PseudoEMetricSpace β] : CompactSpace (α ≃ᵢ β) := by
   have := compactSpace_self (α := α)
   rcases isEmpty_or_nonempty (α ≃ᵢ β) with _ | ⟨⟨e₀⟩⟩

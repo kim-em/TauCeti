@@ -7,22 +7,30 @@ module
 
 public import TauCeti.Topology.MappingSpace.Group
 public import TauCeti.Topology.MappingSpace.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from a sphere into a topological group
 
-Evaluation at the basepoint `Map(S^k, G) → G` has the constant spheres `ContinuousMap.const` as a
-section, and its fibre over the identity is the based mapping space `Map_*(S^k, G)`. For a
-topological group `G` the fibration is trivial, `G × Map_*(S^k, G) ≃ₜ Map(S^k, G)`
-(`TauCeti.mappingSpaceGroupHomeomorph`), and by the identification of based maps out of the sphere
-with the iterated loop space, `G × Ω^[k] G ≃ₜ Map(S^k, G)`, in particular
-`G × Ω²G ≃ₜ Map(S², G)`.
+Evaluation at the basepoint $`\operatorname{Map}(S^k, G) \to G` has the constant spheres
+{name}`ContinuousMap.const` as a section, and its fibre over the identity is the based mapping space
+$`\operatorname{Map}_*(S^k, G)`. For a topological group $`G` the fibration is trivial,
+$`G \times \operatorname{Map}_*(S^k, G) \simeq_t \operatorname{Map}(S^k, G)`
+({name}`TauCeti.mappingSpaceGroupHomeomorph`), and by the identification of based maps out of the
+sphere with the iterated loop space, $`G \times \Omega^{[k]} G \simeq_t \operatorname{Map}(S^k, G)`,
+in particular $`G \times \Omega^2 G \simeq_t \operatorname{Map}(S^2, G)`.
 
 ## Main declarations
 
-* `TauCeti.sphereGroupHomeomorphIteratedLoopSpace`: `G × Ω^[k] G ≃ₜ Map(S^k, G)` for `k ≥ 1`,
-  sending `(g, γ)` to the product of the constant sphere `g` and the based sphere map of `γ`, with
-  the characteristic lemmas `_apply`, `_symm_fst` and `_symm_snd`.
+* {forward}`TauCeti.sphereGroupHomeomorphIteratedLoopSpace`:
+  $`G \times \Omega^{[k]} G \simeq_t \operatorname{Map}(S^k, G)` for $`k \ge 1`, sending
+  $`(g, \gamma)` to the product of the constant sphere $`g` and the based sphere map of $`\gamma`,
+  with the characteristic lemmas
+  {forward}`TauCeti.sphereGroupHomeomorphIteratedLoopSpace_apply`,
+  {forward}`TauCeti.sphereGroupHomeomorphIteratedLoopSpace_symm_fst` and
+  {forward}`TauCeti.sphereGroupHomeomorphIteratedLoopSpace_symm_snd`.
 
 ## References
 
@@ -41,8 +49,10 @@ namespace TauCeti
 variable (k : ℕ) [NeZero k] (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
   (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1)
 
-/-- **`G × Ω^[k] G ≃ₜ Map(S^k, G)` for a topological group `G` and `k ≥ 1`**, through the
-identification of based maps out of `S^k`, based at `s₀`, with the `k`-fold loop space. -/
+/-- *$`G \times \Omega^{[k]} G \simeq_t \operatorname{Map}(S^k, G)` for a topological group
+{lean}`G` and $`k \ge 1`*, through the identification of based maps out of $`S^k`, based at
+{lean}`s₀`, with the {lean}`k`-fold loop space.
+-/
 def sphereGroupHomeomorphIteratedLoopSpace :
     G × (BasedTopologicalSpace.iteratedLoopSpace ⟨G, 1⟩ k).carrier ≃ₜ
       C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, G) :=
@@ -52,8 +62,8 @@ def sphereGroupHomeomorphIteratedLoopSpace :
 
 variable {k G s₀}
 
-/-- The decomposition sends `(g, γ)` to the product of the constant sphere map `g` and the based
-sphere map of the loop `γ`. -/
+/-- The decomposition sends $`(g, \gamma)` to the product of the constant sphere map {lean}`g` and
+the based sphere map of the loop {lean}`γ`. -/
 @[simp]
 theorem sphereGroupHomeomorphIteratedLoopSpace_apply (g : G)
     (γ : (BasedTopologicalSpace.iteratedLoopSpace ⟨G, 1⟩ k).carrier) :
@@ -74,8 +84,8 @@ theorem sphereGroupHomeomorphIteratedLoopSpace_symm_fst
   rw [sphereGroupHomeomorphIteratedLoopSpace, Homeomorph.symm_trans_apply]
   exact mappingSpaceGroupHomeomorph_symm_fst s₀ f
 
-/-- The loop coordinate of the decomposition of a sphere map `f` is the loop corresponding to the
-based sphere map `(f s₀)⁻¹ * f`. -/
+/-- The loop coordinate of the decomposition of a sphere map {lean}`f` is the loop corresponding to
+the based sphere map $`f(s_0)^{-1} \cdot f`. -/
 @[simp]
 theorem sphereGroupHomeomorphIteratedLoopSpace_symm_snd
     (f : C(sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1, G)) :

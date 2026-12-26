@@ -8,36 +8,42 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest points and the reach of a set
 
-For a subset `K` of a pseudometric space and a point `x`, the nearest points of `K` to `x` are the
-points of `K` at distance `Metric.infDist x K` from `x`. The reach of `K` is the supremum, in
-`ℝ≥0∞`, of the radii `r` such that every point `x` with `Metric.infDist x K < r` has exactly one
-nearest point (H. Federer, *Curvature measures*, Trans. Amer. Math. Soc. 93, 1959, Definition 4.1;
-S. Y. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS Mathematical
-Surveys and Monographs 209, 2015, Chapter 4, p. 72).
+For a subset $`K` of a pseudometric space and a point $`x`, the nearest points of $`K` to $`x` are
+the points of $`K` at distance $`\operatorname{infDist}(x, K)` from $`x`. The reach of $`K` is the
+supremum, in $`\mathbb{R}\ge0\infty`, of the radii $`r` such that every point $`x` with
+$`\operatorname{infDist}(x, K) < r` has exactly one nearest point (H. Federer, _Curvature measures_,
+Trans. Amer. Math. Soc. 93, 1959, Definition 4.1; S. Y. Oudot, _Persistence Theory: From Quiver
+Representations to Data Analysis_, AMS Mathematical Surveys and Monographs 209, 2015, Chapter 4, p.
+72).
 
 ## Main definitions
 
-* `TauCeti.nearestPoints K x`: the set of nearest points of `K` to `x`.
-* `TauCeti.reach K`: the reach of `K`, in `ℝ≥0∞`.
+* {forward}`TauCeti.nearestPoints` $`K` $`x`: the set of nearest points of $`K` to $`x`.
+* {forward}`TauCeti.reach` $`K`: the reach of $`K`, in $`\mathbb{R}\ge0\infty`.
 
 ## Main results
 
-* `TauCeti.mem_nearestPoints_iff_forall_dist_le`: a point of `K` is nearest to `x` if and only if
-  no point of `K` is closer to `x`.
-* `IsCompact.nearestPoints_nonempty`: a nonempty compact set has a nearest point to every point.
-* `TauCeti.existsUnique_mem_nearestPoints_of_lt_reach`: a point at distance less than the reach
-  has exactly one nearest point.
-* `Set.Nontrivial.reach_le_ofReal_infDist`: a point with two distinct nearest points lies
+* {forward}`TauCeti.mem_nearestPoints_iff_forall_dist_le`: a point of $`K` is nearest to $`x` if and
+  only if no point of $`K` is closer to $`x`.
+* {forward}`IsCompact.nearestPoints_nonempty`: a nonempty compact set has a nearest point to every
+  point.
+* {forward}`TauCeti.existsUnique_mem_nearestPoints_of_lt_reach`: a point at distance less than the
+  reach has exactly one nearest point.
+* {forward}`Set.Nontrivial.reach_le_ofReal_infDist`: a point with two distinct nearest points lies
   at distance at least the reach.
-* `TauCeti.reach_empty`, `TauCeti.reach_singleton`: the reach of the empty set of a nonempty space
-  is `0`, and the reach of a singleton is `⊤`.
+* {forward}`TauCeti.reach_empty`, {forward}`TauCeti.reach_singleton`: the reach of the empty set of
+  a nonempty space is $`0`, and the reach of a singleton is {lean}`(⊤ : ENNReal)`.
 
-The definition of the reach is adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Geometry/Reach.lean`.
+The definition of the reach is adapted from B. Braams,
+[lean-CKSD](https://github.com/bjbraams/lean-CKSD) ({url}`https://github.com/bjbraams/lean-CKSD`),
+file CKSD/Geometry/Reach.lean.
 -/
 
 public section
@@ -51,44 +57,45 @@ namespace TauCeti
 
 variable {E : Type*} [PseudoMetricSpace E] {K : Set E} {x y : E}
 
-/-- The nearest points of `K` to `x`: the points of `K` at distance `Metric.infDist x K` from
-`x`. -/
+/-- The nearest points of {lean}`K` to {lean}`x`: the points of {lean}`K` at distance
+{lean}`Metric.infDist x K` from {lean}`x`. -/
 def nearestPoints (K : Set E) (x : E) : Set E :=
   {y | y ∈ K ∧ dist x y = infDist x K}
 
-/-- Unfolding `nearestPoints`. -/
+/-- Unfolding {name}`nearestPoints`. -/
 theorem nearestPoints_def (K : Set E) (x : E) :
     nearestPoints K x = {y | y ∈ K ∧ dist x y = infDist x K} :=
   (rfl)
 
-/-- A point is nearest to `x` in `K` if and only if it lies in `K` at distance
-`Metric.infDist x K` from `x`. -/
+/-- A point is nearest to {lean}`x` in {lean}`K` if and only if it lies in {lean}`K` at distance
+{lean}`Metric.infDist x K` from {lean}`x`. -/
 @[simp]
 theorem mem_nearestPoints_iff : y ∈ nearestPoints K x ↔ y ∈ K ∧ dist x y = infDist x K := by
   rw [nearestPoints_def, mem_ofPred_eq]
 
-/-- The nearest points of `K` lie in `K`. -/
+/-- The nearest points of {lean}`K` lie in {lean}`K`. -/
 theorem nearestPoints_subset (K : Set E) (x : E) : nearestPoints K x ⊆ K :=
   fun _ hy ↦ (mem_nearestPoints_iff.1 hy).1
 
-/-- A nearest point realizes the extended distance from `x` to `K`. -/
+/-- A nearest point realizes the extended distance from {lean}`x` to {lean}`K`. -/
 theorem infEDist_eq_ofReal_dist_of_mem_nearestPoints (hy : y ∈ nearestPoints K x) :
     infEDist x K = ENNReal.ofReal (dist x y) := by
   obtain ⟨hyK, hdist⟩ := mem_nearestPoints_iff.1 hy
   exact (infEDist_eq_ofReal_iff ⟨y, hyK⟩ dist_nonneg).2 hdist.symm
 
-/-- A point of `K` is nearest to `x` if and only if no point of `K` is closer to `x`. -/
+/-- A point of {lean}`K` is nearest to {lean}`x` if and only if no point of {lean}`K` is closer to
+{lean}`x`. -/
 theorem mem_nearestPoints_iff_forall_dist_le :
     y ∈ nearestPoints K x ↔ y ∈ K ∧ ∀ z ∈ K, dist x y ≤ dist x z := by
   rw [mem_nearestPoints_iff]
   refine and_congr_right fun hy ↦ ⟨fun h z hz ↦ h ▸ infDist_le_dist_of_mem hz, fun h ↦ ?_⟩
   exact le_antisymm (infDist_le_dist_of_mem hy) ((le_infDist ⟨y, hy⟩).2 h) |>.symm
 
-/-- A point of `K` is a nearest point of `K` to itself. -/
+/-- A point of {lean}`K` is a nearest point of {lean}`K` to itself. -/
 theorem self_mem_nearestPoints (hx : x ∈ K) : x ∈ nearestPoints K x :=
   mem_nearestPoints_iff.2 ⟨hx, by rw [dist_self, infDist_zero_of_mem hx]⟩
 
-/-- In a metric space, the only nearest point to a point of `K` is itself. -/
+/-- In a metric space, the only nearest point to a point of {lean}`K` is itself. -/
 @[simp]
 theorem nearestPoints_of_mem {E : Type*} [MetricSpace E] {K : Set E} {x : E} (hx : x ∈ K) :
     nearestPoints K x = {x} := by
@@ -113,12 +120,13 @@ theorem _root_.IsCompact.nearestPoints_nonempty (hK : IsCompact K) (hne : K.None
   let ⟨y, hy, hxy⟩ := hK.exists_infDist_eq_dist hne x
   ⟨y, mem_nearestPoints_iff.2 ⟨hy, hxy.symm⟩⟩
 
-/-- The reach of `K`: the supremum, in `ℝ≥0∞`, of the radii `r` such that every point `x` with
-`Metric.infDist x K < r` has exactly one nearest point in `K`. -/
+/-- The reach of {lean}`K`: the supremum, in $`\mathbb{R}\ge0\infty`, of the radii $`r` such that
+every point $`x` with $`\operatorname{infDist}(x, K) < r` has exactly one nearest point in
+{lean}`K`. -/
 def reach (K : Set E) : ℝ≥0∞ :=
   ⨆ (r : ℝ≥0) (_ : ∀ x, infDist x K < r → ∃! y, y ∈ nearestPoints K x), (r : ℝ≥0∞)
 
-/-- Unfolding `reach`. -/
+/-- Unfolding {name}`reach`. -/
 theorem reach_def (K : Set E) :
     reach K = ⨆ (r : ℝ≥0) (_ : ∀ x, infDist x K < r → ∃! y, y ∈ nearestPoints K x), (r : ℝ≥0∞) :=
   (rfl)
@@ -129,14 +137,15 @@ theorem le_reach {r : ℝ≥0} (h : ∀ x, infDist x K < r → ∃! y, y ∈ nea
   rw [reach_def]
   exact le_iSup₂ (f := fun (r : ℝ≥0) _ ↦ (r : ℝ≥0∞)) r h
 
-/-- The reach is at most `c` if and only if every radius below which nearest points are unique is
-at most `c`. -/
+/-- The reach is at most {lean}`c` if and only if every radius below which nearest points are unique
+is at most {lean}`c`. -/
 theorem reach_le_iff {c : ℝ≥0∞} :
     reach K ≤ c ↔
       ∀ r : ℝ≥0, (∀ x, infDist x K < r → ∃! y, y ∈ nearestPoints K x) → (r : ℝ≥0∞) ≤ c := by
   rw [reach_def, iSup₂_le_iff]
 
-/-- A point at distance less than the reach of `K` has exactly one nearest point in `K`. -/
+/-- A point at distance less than the reach of {lean}`K` has exactly one nearest point in {lean}`K`.
+-/
 theorem existsUnique_mem_nearestPoints_of_lt_reach (h : ENNReal.ofReal (infDist x K) < reach K) :
     ∃! y, y ∈ nearestPoints K x := by
   rw [reach_def, lt_iSup_iff] at h
@@ -144,14 +153,15 @@ theorem existsUnique_mem_nearestPoints_of_lt_reach (h : ENNReal.ofReal (infDist 
   obtain ⟨hr, hxr⟩ := lt_iSup_iff.1 hr
   exact hr x ((ENNReal.ofReal_lt_coe_iff infDist_nonneg).1 hxr)
 
-/-- A point with two distinct nearest points in `K` lies at distance at least the reach of `K`. -/
+/-- A point with two distinct nearest points in {lean}`K` lies at distance at least the reach of
+{lean}`K`. -/
 theorem _root_.Set.Nontrivial.reach_le_ofReal_infDist (h : (nearestPoints K x).Nontrivial) :
     reach K ≤ ENNReal.ofReal (infDist x K) := by
   refine le_of_not_gt fun hlt ↦ ?_
   obtain ⟨y, hy, z, hz, hyz⟩ := h
   exact hyz ((existsUnique_mem_nearestPoints_of_lt_reach hlt).unique hy hz)
 
-/-- The reach of the empty subset of a nonempty space is `0`: no point has a nearest point. -/
+/-- The reach of the empty subset of a nonempty space is $`0`: no point has a nearest point. -/
 @[simp]
 theorem reach_empty [Nonempty E] : reach (∅ : Set E) = 0 := by
   refine nonpos_iff_eq_zero.1 (reach_le_iff.2 fun r hr ↦ ?_)
@@ -161,7 +171,7 @@ theorem reach_empty [Nonempty E] : reach (∅ : Set E) = 0 := by
   rw [nearestPoints_empty] at hy
   exact hy
 
-/-- The reach of a singleton is `⊤`. -/
+/-- The reach of a singleton is {lean}`(⊤ : ENNReal)`. -/
 @[simp]
 theorem reach_singleton (a : E) : reach ({a} : Set E) = ⊤ :=
   ENNReal.eq_top_of_forall_nnreal_le fun _ ↦ le_reach fun x _ ↦

@@ -13,37 +13,44 @@ import TauCeti.MeasureTheory.Covering.HausdorffDensity
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.DimensionUpperBound
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.SelfSimilarMeasure
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attractors of similarity systems with disjoint images
 
-Let `F : TauCeti.IFS ι X` be a similarity system with finitely many maps on a metric space, `K` an
-attractor of `F` whose images `F i '' K` are pairwise disjoint (the strong separation condition),
-and `s` the real number with `∑ i, F.ratio i ^ s = 1`. Then `K` has positive `s`-dimensional
-Hausdorff measure, in every metric space, and its Hausdorff dimension is `s`.
+Let $`F`, a term of {name}`TauCeti.IFS` over the index type $`\iota` and the space $`X`, be a
+similarity system with finitely many maps on a metric space, $`K` an attractor of $`F` whose images
+$`F_i(K)` are pairwise disjoint (the strong separation condition), and $`s` the real number with
+$`\sum_i \operatorname{ratio}(F, i)^s = 1`. Then $`K` has positive $`s`-dimensional Hausdorff
+measure, in every metric space, and its Hausdorff dimension is $`s`.
 
 ## Main statements
 
-* `TauCeti.IFS.IsAttractor.hausdorffMeasure_pos_of_disjoint`: `0 < μH[s] K`.
-* `TauCeti.IFS.IsAttractor.dimH_eq_of_disjoint`: `dimH K = s`.
+* {forward}`TauCeti.IFS.IsAttractor.hausdorffMeasure_pos_of_disjoint`: $`0 < \mu_H[s](K)`.
+* {forward}`TauCeti.IFS.IsAttractor.dimH_eq_of_disjoint`: $`\operatorname{dimH}(K) = s`.
 
 ## Implementation notes
 
-Let `δ > 0` be a radius at which the thickenings of the images are pairwise disjoint, and `μ` the
-self-similar probability measure with weights `F.ratio i ^ s`. The closure of a set `t` with
-`ediam t < δ` meets `K` inside one image `F i '' K`
-(`TauCeti.IFS.IsAttractor.exists_inter_subset_image`), so
-`μ (closure t) = F.ratio i ^ s * μ (F i ⁻¹' closure t)` and
-`F.ratio i * ediam (F i ⁻¹' closure t) ≤ ediam t`. Induction on `n` gives
-`δ ^ s * μ t ≤ ediam t ^ s + δ ^ s * (F.maxRatio ^ s) ^ n` for every set `t`, hence
-`μ t ≤ δ ^ (-s) * ediam t ^ s`. The mass distribution principle
-`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow` then gives
-`1 = μ K ≤ δ ^ (-s) * μH[s] K`.
+Let $`\delta > 0` be a radius at which the thickenings of the images are pairwise disjoint, and
+$`\mu` the self-similar probability measure with weights $`\operatorname{ratio}(F, i)^s`. The
+closure of a set $`t` with $`\operatorname{ediam}(t) < \delta` meets $`K` inside one image $`F_i(K)`
+({name}`TauCeti.IFS.IsAttractor.exists_inter_subset_image`), so
+$`\mu(\operatorname{closure}(t)) = \operatorname{ratio}(F, i)^s \cdot \mu(F(i)^{-1}(\operatorname{closure}(t)))`
+and
+$`\operatorname{ratio}(F, i) \cdot \operatorname{ediam}(F(i)^{-1}(\operatorname{closure}(t))) \le \operatorname{ediam}(t)`.
+Induction on $`n` gives
+$`\delta^s \cdot \mu(t) \le \operatorname{ediam}(t)^s + \delta^s \cdot (\operatorname{maxRatio}(F)^s)^n`
+for every set $`t`, hence $`\mu(t) \le \delta^{-s} \cdot \operatorname{ediam}(t)^s`. The mass
+distribution principle
+{name}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure_of_le_mul_ediam_rpow` then gives
+$`1 = \mu(K) \le \delta^{-s} \cdot \mu_H[s](K)`.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713-747.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*.
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713-747.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_.
 -/
 
 public section
@@ -61,10 +68,11 @@ section Measure
 
 variable [MeasurableSpace X] [BorelSpace X]
 
-/-- Let `F` be a similarity system, `K` an attractor of `F` whose images `F i '' K` have pairwise
-disjoint `δ`-thickenings, and `μ` a self-similar probability measure with weights
-`F.ratio i ^ s`. Then `δ ^ s * μ t ≤ ediam t ^ s + δ ^ s * (F.maxRatio ^ s) ^ n` for every set `t`
-and every `n`. -/
+/-- Let {lean}`F` be a similarity system, {lean}`K` an attractor of {lean}`F` whose images $`F_i(K)`
+have pairwise disjoint {lean}`δ`-thickenings, and {lean}`μ` a self-similar probability measure with
+weights $`\operatorname{ratio}(F, i)^s`. Then
+$`\delta^s \cdot \mu(t) \le \operatorname{ediam}(t)^s + \delta^s \cdot (\operatorname{maxRatio}(F)^s)^n`
+for every set {lean}`t` and every {lean}`n`. -/
 private theorem rpow_mul_measure_le_add (hK : F.IsAttractor K) (hF : F.IsSimilarity) {s : ℝ}
     {μ : Measure X} [IsProbabilityMeasure μ]
     (hμ : F.IsSelfSimilarMeasure (fun i ↦ (F.ratio i : ℝ≥0∞) ^ s) μ) {δ : ℝ}
@@ -113,9 +121,10 @@ private theorem rpow_mul_measure_le_add (hK : F.IsAttractor K) (hF : F.IsSimilar
           add_le_add (ENNReal.rpow_le_rpow hdiam hs) (mul_le_mul_of_nonneg_right hp zero_le)
       _ = ediam t ^ s + ENNReal.ofReal δ ^ s * ((F.maxRatio : ℝ≥0∞) ^ s) ^ (n + 1) := by ring
 
-/-- **Positive Hausdorff measure under strong separation.** Let `F` be a similarity system with
-finitely many maps, `K` an attractor of `F` whose images `F i '' K` are pairwise disjoint, and `s`
-the real number with `∑ i, F.ratio i ^ s = 1`. Then `0 < μH[s] K`, in every metric space. -/
+/-- *Positive Hausdorff measure under strong separation.* Let {lean}`F` be a similarity system with
+finitely many maps, {lean}`K` an attractor of {lean}`F` whose images $`F_i(K)` are pairwise
+disjoint, and {lean}`s` the real number with {lean}`∑ i, F.ratio i ^ s = 1`. Then
+{lean}`0 < μH[s] K`, in every metric space. -/
 theorem hausdorffMeasure_pos_of_disjoint (hK : F.IsAttractor K) (hF : F.IsSimilarity)
     (hd : Pairwise fun i j ↦ Disjoint (F i '' K) (F j '' K)) {s : ℝ}
     (hs : ∑ i, F.ratio i ^ s = 1) : 0 < μH[s] K := by
@@ -154,9 +163,10 @@ theorem hausdorffMeasure_pos_of_disjoint (hK : F.IsAttractor K) (hF : F.IsSimila
 
 end Measure
 
-/-- **Hausdorff dimension under strong separation.** Let `F` be a similarity system with finitely
-many maps, `K` an attractor of `F` whose images `F i '' K` are pairwise disjoint, and `s` the real
-number with `∑ i, F.ratio i ^ s = 1`. Then the Hausdorff dimension of `K` is `s`. -/
+/-- *Hausdorff dimension under strong separation.* Let {lean}`F` be a similarity system with
+finitely many maps, {lean}`K` an attractor of {lean}`F` whose images $`F_i(K)` are pairwise
+disjoint, and {lean}`s` the real number with {lean}`∑ i, F.ratio i ^ s = 1`. Then the Hausdorff
+dimension of {lean}`K` is {lean}`s`. -/
 theorem dimH_eq_of_disjoint (hK : F.IsAttractor K) (hF : F.IsSimilarity)
     (hd : Pairwise fun i j ↦ Disjoint (F i '' K) (F j '' K)) {s : ℝ}
     (hs : ∑ i, F.ratio i ^ s = 1) : dimH K = ENNReal.ofReal s := by

@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Algebra.Order.Archimedean
 import Mathlib.Topology.Instances.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indicator of the rationals is continuous nowhere
 
-The indicator function of `ℚ` in `ℝ` (the Dirichlet function) is continuous at no point
-(`Real.not_continuousAt_indicator_rat`): every neighbourhood of a point contains both rational
-and irrational numbers.
+The indicator function of $`\mathbb{Q}` in $`\mathbb{R}` (the Dirichlet function) is continuous at
+no point ({forward}`Real.not_continuousAt_indicator_rat`): every neighbourhood of a point contains
+both rational and irrational numbers.
 -/
 
 public section
@@ -23,7 +26,7 @@ open Set Filter Topology
 
 namespace Real
 
-/-- The indicator of `ℚ` on `ℝ` is continuous at no point. -/
+/-- The indicator of $`\mathbb{Q}` on $`\mathbb{R}` is continuous at no point. -/
 theorem not_continuousAt_indicator_rat (x : ℝ) :
     ¬ ContinuousAt (Set.indicator (Set.range ((↑) : ℚ → ℝ)) fun _ ↦ (1 : ℝ)) x := by
   intro h

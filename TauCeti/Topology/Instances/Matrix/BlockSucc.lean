@@ -9,6 +9,8 @@ public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.BlockSucc
 import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+
 /-!
 # Topology of matrix stabilization
 

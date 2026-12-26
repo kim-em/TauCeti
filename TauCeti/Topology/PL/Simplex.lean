@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.Convex.CoordinateSimplex
 public import TauCeti.Topology.PL.Orthant.Basic
 
+set_option doc.verso true
+
 /-!
 # PL coordinates at a vertex of a simplex boundary
 
-The part of the coordinate simplex boundary below its opposite facet is an open
-neighbourhood of the vertex at the origin. Subtracting one coordinate from all the
-others flattens this neighbourhood onto an open subset of a vector space one dimension
-lower. The inverse adjoins zero and subtracts the minimum coordinate, using
-`orthantLift`. Both maps have ambient piecewise-affine formulas, including at the vertex.
+The part of the coordinate simplex boundary below its opposite facet is an open neighbourhood of the
+vertex at the origin. Subtracting one coordinate from all the others flattens this neighbourhood
+onto an open subset of a vector space one dimension lower. The inverse adjoins zero and subtracts
+the minimum coordinate, using {name}`TauCeti.orthantLift`. Both maps have ambient piecewise-affine
+formulas, including at the vertex.
 
 These polyhedral sphere charts provide PL coordinate maps for triangulated manifolds.
 The model includes the
 zero-dimensional boundary of a segment, whose vertex neighbourhood is a singleton.
 
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
 Springer (1972), Chapters 1–2 (polyhedral local models).
 -/
 
@@ -50,7 +52,7 @@ omit [Fintype ι] in
 def coordinateSimplexBoundaryLift (y : ι → ℝ) : Option ι → ℝ :=
   Option.elim' (orthantLift y).2 (orthantLift y).1
 
-/-- The lift uses the minimum-subtraction formula of `orthantLift`. -/
+/-- The lift uses the minimum-subtraction formula of {name}`orthantLift`. -/
 theorem coordinateSimplexBoundaryLift_def (y : ι → ℝ) :
     coordinateSimplexBoundaryLift y =
       let m := Finset.univ.inf' Finset.univ_nonempty (Option.elim' 0 y)

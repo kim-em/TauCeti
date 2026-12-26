@@ -11,6 +11,9 @@ public import Mathlib.Data.Set.Card.Arithmetic
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Pseudo.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting points of a discrete additive subgroup
@@ -25,16 +28,17 @@ minimum.
 
 ## Main results
 
-* `AddSubgroup.finite_inter`: a discrete additive subgroup meets a bounded set in a finite set.
-* `AddSubgroup.finite_setOf_add_mem`: so does each of its translates.
-* `AddSubgroup.ncard_inter_le_ncard_closedBall_inter`: a set of diameter at most `r`
-  carries at most as many points of a discrete additive subgroup as the closed ball of radius `r`
+* {forward}`AddSubgroup.finite_inter`: a discrete additive subgroup meets a bounded set in a finite
+  set.
+* {forward}`AddSubgroup.finite_setOf_add_mem`: so does each of its translates.
+* {forward}`AddSubgroup.ncard_inter_le_ncard_closedBall_inter`: a set of diameter at most $`r`
+  carries at most as many points of a discrete additive subgroup as the closed ball of radius $`r`
   centred at the origin.
-* `AddSubgroup.ncard_inter_le_card_mul_ncard_closedBall_inter`: a set covered by finitely many sets
-  of diameter at most `ρ` carries at most that many times the number of points of a discrete
-  additive subgroup in the closed ball of radius `ρ`.
-* `Submodule.exists_norm_le_of_ne_bot`: a nonzero discrete additive subgroup, viewed as a
-  `ℤ`-submodule, has a shortest nonzero vector.
+* {forward}`AddSubgroup.ncard_inter_le_card_mul_ncard_closedBall_inter`: a set covered by finitely
+  many sets of diameter at most $`\rho` carries at most that many times the number of points of a
+  discrete additive subgroup in the closed ball of radius $`\rho`.
+* {forward}`Submodule.exists_norm_le_of_ne_bot`: a nonzero discrete additive subgroup, viewed as a
+  $`\mathbb{Z}`-submodule, has a shortest nonzero vector.
 -/
 
 public section
@@ -55,8 +59,8 @@ theorem finite_inter (L : AddSubgroup E) [DiscreteTopology L] {s : Set E} (hs : 
     (SetLike.isDiscrete_iff_discreteTopology.2 ‹DiscreteTopology L›) hs
     AddSubgroup.isClosed_of_discreteTopology
 
-/-- A translate `t + L` of a discrete additive subgroup meets a bounded set in finitely many
-points: only finitely many `ℓ ∈ L` have `t + ℓ ∈ s`. -/
+/-- A translate $`t + L` of a discrete additive subgroup meets a bounded set in finitely many
+points: only finitely many $`\mathcal{l} \in L` have $`t + \mathcal{l} \in s`. -/
 theorem finite_setOf_add_mem (L : AddSubgroup E) [DiscreteTopology L] {s : Set E}
     (hs : IsBounded s) (t : E) : {ℓ : L | t + (ℓ : E) ∈ s}.Finite :=
   ((L.finite_inter ((hs.isCompact_closure.image (continuous_const_add (-t))).isBounded)).preimage
@@ -67,8 +71,8 @@ end MetricSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
 
-/-- A set whose points are pairwise at distance at most `r` carries at most as many points of a
-discrete additive subgroup as the closed ball of radius `r` centred at the origin does. -/
+/-- A set whose points are pairwise at distance at most {lean}`r` carries at most as many points of
+a discrete additive subgroup as the closed ball of radius {lean}`r` centred at the origin does. -/
 theorem ncard_inter_le_ncard_closedBall_inter (L : AddSubgroup E) [DiscreteTopology L]
     {s : Set E} {r : ℝ} (hs : ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ r) :
     (s ∩ (L : Set E)).ncard ≤ (closedBall (0 : E) r ∩ (L : Set E)).ncard := by
@@ -78,9 +82,9 @@ theorem ncard_inter_le_ncard_closedBall_inter (L : AddSubgroup E) [DiscreteTopol
     sub_left_injective.injOn (L.finite_inter isBounded_closedBall)
   simpa [dist_eq_norm] using hs x hxs z hzs
 
-/-- A cover of `X` by finitely many sets of diameter at most `ρ` bounds the number of points of a
-discrete subgroup in `X` by the number of sets times the number of points of the subgroup in the
-closed ball of radius `ρ`. -/
+/-- A cover of {lean}`X` by finitely many sets of diameter at most {lean}`ρ` bounds the number of
+points of a discrete subgroup in {lean}`X` by the number of sets times the number of points of the
+subgroup in the closed ball of radius {lean}`ρ`. -/
 theorem ncard_inter_le_card_mul_ncard_closedBall_inter {ι : Type*} [Fintype ι] (L : AddSubgroup E)
     [DiscreteTopology L] {X : Set E} (P : ι → Set E) {ρ : ℝ} (hcov : X ⊆ ⋃ p, P p)
     (hdist : ∀ p, ∀ u ∈ P p, ∀ v ∈ P p, dist u v ≤ ρ) :

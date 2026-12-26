@@ -10,29 +10,34 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Topology.PL.Inverse
 import TauCeti.Topology.PL.Simplicial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local inverses of piecewise-linear maps
 
-A local inverse of a piecewise-linear map is piecewise linear. Let `f : E → F` be piecewise
-linear within a convex polyhedron `P` at a point `g a`, and let `g` be continuous within `t` at
-`a`, mapping `t` into `P` near `a`, with `f ∘ g = id` near `a` in `t` and `g ∘ f = id` near `g a`
-in `P`. Then `g` is piecewise linear within `t` at `a`
-(`TauCeti.IsPLWithinAt.of_local_left_inverse`). The polyhedron `P` is typically the range of a
-model with corners: the whole space, or a half-space.
+A local inverse of a piecewise-linear map is piecewise linear. Let $`f : E \to F` be piecewise
+linear within a convex polyhedron $`P` at a point $`g(a)`, and let $`g` be continuous within $`t` at
+$`a`, mapping $`t` into $`P` near $`a`, with $`f \circ g = id` near $`a` in $`t` and
+$`g \circ f = id` near $`g(a)` in $`P`. Then $`g` is piecewise linear within $`t` at $`a`
+({forward}`TauCeti.IsPLWithinAt.of_local_left_inverse`). The polyhedron $`P` is typically the range
+of a model with corners: the whole space, or a half-space.
 
 This is the local statement behind the fact that a PL homeomorphism of PL manifolds has a PL
-inverse, `TauCeti.IsPLMap.symm` in `TauCeti.Geometry.Manifold.PLGroupoid.Inverse`.
+inverse, {name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Inverse")}`TauCeti.IsPLMap.symm` in
+{module -checked}`TauCeti.Geometry.Manifold.PLGroupoid.Inverse`.
 
-The local inverse theorem rests on a local triangulation of PL maps. Near a point, a map PL
-within `P` agrees with an affine map on each of finitely many simplices contained in `P`, which
-cover `P` near the point (`TauCeti.IsPLWithinAt.exists_simplex_cover` in
-`TauCeti.Topology.PL.Simplicial`). For a local inverse, the map is moreover injective on each
-simplex, so it keeps their vertices affinely independent, and the inverse criterion for
-simplexwise affine maps, `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`, makes `g`
-piecewise affine on the image of the cover, a neighbourhood of `a` in `t` by continuity of `g`.
+The local inverse theorem rests on a local triangulation of PL maps. Near a point, a map PL within
+$`P` agrees with an affine map on each of finitely many simplices contained in $`P`, which cover
+$`P` near the point ({name}`TauCeti.IsPLWithinAt.exists_simplex_cover` in
+{module}`TauCeti.Topology.PL.Simplicial`). For a local inverse, the map is moreover injective on
+each simplex, so it keeps their vertices affinely independent, and the inverse criterion for
+simplexwise affine maps, {name}`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`, makes
+$`g` piecewise affine on the image of the cover, a neighbourhood of $`a` in $`t` by continuity of
+$`g`.
 
-Reference: C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer
+Reference: C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer
 (1972), Chapter 1 (PL maps and their inverses) and Chapter 2 (triangulating PL maps).
 -/
 
@@ -46,10 +51,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {P : Set E} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {f : E → F} {g : F → E} {t : Set F} {a : F}
 
-/-- **A local inverse of a PL map is PL.** Let `f` be piecewise linear within a convex
-polyhedron `P` at `g a`, and let `g` be continuous within `t` at `a ∈ t`. If near `a` in `t` the
-map `g` takes values in `P` and is a right inverse of `f`, and near `g a` in `P` it is a left
-inverse of `f`, then `g` is piecewise linear within `t` at `a`. -/
+/-- *A local inverse of a PL map is PL.* Let {lean}`f` be piecewise linear within a convex
+polyhedron {lean}`P` at {lean}`g a`, and let {lean}`g` be continuous within {lean}`t` at $`a \in t`.
+If near {lean}`a` in {lean}`t` the map {lean}`g` takes values in {lean}`P` and is a right inverse of
+{lean}`f`, and near {lean}`g a` in {lean}`P` it is a left inverse of {lean}`f`, then {lean}`g` is
+piecewise linear within {lean}`t` at {lean}`a`. -/
 theorem IsPLWithinAt.of_local_left_inverse (hP : IsConvexPolyhedron P)
     (hf : IsPLWithinAt f P (g a)) (hg : ContinuousWithinAt g t a) (ha : a ∈ t)
     (hfg : ∀ᶠ y in 𝓝[t] a, g y ∈ P ∧ f (g y) = y) (hgf : ∀ᶠ z in 𝓝[P] (g a), g (f z) = z) :

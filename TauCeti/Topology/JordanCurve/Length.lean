@@ -9,42 +9,46 @@ public import TauCeti.Topology.EMetricSpace.CurveLength
 public import TauCeti.Topology.JordanCurve.Interval
 import TauCeti.Topology.JordanCurve.Separation
 import TauCeti.Topology.MetricSpace.Arclength.SimpleClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length of a Jordan curve
 
-The length of a Jordan curve `C` in an extended metric space is its one-dimensional Hausdorff
-measure `μH[1] C`, and `C` is rectifiable when this is finite. This file relates that geometric
-notion to parametrizations. A subset is a rectifiable Jordan curve exactly when it is the trace
-`γ '' [a, b]` of a curve `γ : ℝ → X` that is continuous on `[a, b]`, closed (`γ a = γ b`),
-injective on `[a, b)` and of bounded variation on `[a, b]`
-(`TauCeti.isJordanCurve_and_hausdorffMeasure_lt_top_iff`). For every such parametrization the
-total variation `eVariationOn γ (Icc a b)` equals `μH[1] C`
-(`ContinuousOn.eVariationOn_eq_hausdorffMeasure_image`), so the parametric and geometric lengths
-agree. The parametrization need not be absolutely continuous, Lipschitz or differentiable. In a
-metric space, reparametrizing by arclength yields a unit-speed simple closed parametrization on
-`[0, L]` with `0 < L` (`TauCeti.IsJordanCurve.exists_unitSpeed_simpleClosed`).
+The length of a Jordan curve $`C` in an extended metric space is its one-dimensional Hausdorff
+measure $`\mu_H[1](C)`, and $`C` is rectifiable when this is finite. This file relates that
+geometric notion to parametrizations. A subset is a rectifiable Jordan curve exactly when it is the
+trace $`\gamma '' [a, b]` of a curve $`\gamma : \mathbb{R} \to X` that is continuous on $`[a, b]`,
+closed ($`\gamma a = \gamma b`), injective on $`[a, b)` and of bounded variation on $`[a, b]`
+({forward}`TauCeti.isJordanCurve_and_hausdorffMeasure_lt_top_iff`). For every such parametrization
+the total variation $`\operatorname{eVariationOn}(\gamma, \operatorname{Icc}(a, b))` equals
+$`\mu_H[1](C)` ({name}`ContinuousOn.eVariationOn_eq_hausdorffMeasure_image`), so the parametric and
+geometric lengths agree. The parametrization need not be absolutely continuous, Lipschitz or
+differentiable. In a metric space, reparametrizing by arclength yields a unit-speed simple closed
+parametrization on $`[0, L]` with $`0 < L`
+({forward}`TauCeti.IsJordanCurve.exists_unitSpeed_simpleClosed`).
 
 The length of a Jordan curve is at least twice its diameter
-(`TauCeti.IsJordanCurve.two_mul_ediam_le_hausdorffMeasure`): two distinct points `p` and `q` cut
-the curve into two connected arcs meeting only at `p` and `q`, and each arc has length at least
-the distance from `p` to `q`. In particular every Jordan curve has positive length
-(`TauCeti.IsJordanCurve.hausdorffMeasure_pos`). The constant is sharp: the boundaries of thin
-rectangles have length arbitrarily close to twice their diameter.
+({forward}`TauCeti.IsJordanCurve.two_mul_ediam_le_hausdorffMeasure`): two distinct points $`p` and
+$`q` cut the curve into two connected arcs meeting only at $`p` and $`q`, and each arc has length at
+least the distance from $`p` to $`q`. In particular every Jordan curve has positive length
+({forward}`TauCeti.IsJordanCurve.hausdorffMeasure_pos`). The constant is sharp: the boundaries of
+thin rectangles have length arbitrarily close to twice their diameter.
 
-The Euclidean-normalized measure `μHE[1]` coincides with `μH[1]`
-(`MeasureTheory.Measure.euclideanHausdorffMeasure_one`), so these statements apply to either
+The Euclidean-normalized measure $`\mu_{HE}[1]` coincides with $`\mu_H[1]`
+({name}`MeasureTheory.Measure.euclideanHausdorffMeasure_one`), so these statements apply to either
 normalization.
 
 ## Main results
 
-* `TauCeti.isJordanCurve_and_hausdorffMeasure_lt_top_iff`: rectifiable Jordan curves are the
-  traces of simple closed curves of bounded variation.
-* `TauCeti.IsJordanCurve.exists_unitSpeed_simpleClosed`: every rectifiable Jordan curve in a
-  metric space admits a unit-speed simple closed parametrization on `[0, L]` with `0 < L`.
-* `TauCeti.IsJordanCurve.two_mul_ediam_le_hausdorffMeasure`: a Jordan curve has length at least
-  twice its diameter.
-* `TauCeti.IsJordanCurve.hausdorffMeasure_pos`: a Jordan curve has positive length.
+* {forward}`TauCeti.isJordanCurve_and_hausdorffMeasure_lt_top_iff`: rectifiable Jordan curves are
+  the traces of simple closed curves of bounded variation.
+* {forward}`TauCeti.IsJordanCurve.exists_unitSpeed_simpleClosed`: every rectifiable Jordan curve in
+  a metric space admits a unit-speed simple closed parametrization on $`[0, L]` with $`0 < L`.
+* {forward}`TauCeti.IsJordanCurve.two_mul_ediam_le_hausdorffMeasure`: a Jordan curve has length at
+  least twice its diameter.
+* {forward}`TauCeti.IsJordanCurve.hausdorffMeasure_pos`: a Jordan curve has positive length.
 -/
 
 public section
@@ -56,10 +60,11 @@ open scoped ENNReal
 
 variable {X : Type*} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] {C : Set X} {a b : ℝ}
 
-/-- **Rectifiable Jordan curves are the traces of simple closed curves of bounded variation.**
-For `a < b`, a subset `C` is a Jordan curve of finite one-dimensional Hausdorff measure exactly
-when it is `γ '' [a, b]` for some `γ : ℝ → X` that is continuous on `[a, b]`, satisfies
-`γ a = γ b`, is injective on `[a, b)` and has bounded variation on `[a, b]`. -/
+/-- *Rectifiable Jordan curves are the traces of simple closed curves of bounded variation.* For
+$`a < b`, a subset {lean}`C` is a Jordan curve of finite one-dimensional Hausdorff measure exactly
+when it is $`\gamma '' [a, b]` for some $`\gamma : \mathbb{R} \to X` that is continuous on
+$`[a, b]`, satisfies $`\gamma a = \gamma b`, is injective on $`[a, b)` and has bounded variation on
+$`[a, b]`. -/
 theorem isJordanCurve_and_hausdorffMeasure_lt_top_iff (hab : a < b) :
     IsJordanCurve C ∧ μH[1] C < ∞ ↔ ∃ γ : ℝ → X, ContinuousOn γ (Icc a b) ∧ γ a = γ b ∧
       InjOn γ (Ico a b) ∧ BoundedVariationOn γ (Icc a b) ∧ γ '' Icc a b = C := by
@@ -73,8 +78,8 @@ theorem isJordanCurve_and_hausdorffMeasure_lt_top_iff (hab : a < b) :
       (hγ.boundedVariationOn_iff_hausdorffMeasure_image_lt_top
         (hinj.mono Ioo_subset_Ico_self)).1 hbv⟩
 
-/-- **A Jordan curve has length at least twice its diameter.** For a Jordan curve `C` in an
-extended metric space, `2 * ediam C ≤ μH[1] C`. -/
+/-- *A Jordan curve has length at least twice its diameter.* For a Jordan curve {lean}`C` in an
+extended metric space, $`2 \cdot \operatorname{ediam}(C) \le \mu_H[1](C)`. -/
 theorem IsJordanCurve.two_mul_ediam_le_hausdorffMeasure (h : IsJordanCurve C) :
     2 * ediam C ≤ μH[1] C := by
   have := Measure.nullSingletonClass_hausdorff X (show (0 : ℝ) < 1 by norm_num)
@@ -97,14 +102,14 @@ theorem IsJordanCurve.two_mul_ediam_le_hausdorffMeasure (h : IsJordanCurve C) :
   rw [mul_comm, ← h2]
   exact ediam_le fun p hp q hq => h2.2 (hpair p hp q hq)
 
-/-- **A Jordan curve has positive length.** -/
+/-- *A Jordan curve has positive length.* -/
 theorem IsJordanCurve.hausdorffMeasure_pos (h : IsJordanCurve C) : 0 < μH[1] C := by
   have hdiam : 0 < ediam C := ediam_pos_iff.2 (not_subsingleton_iff.1 h.not_subsingleton)
   exact (ENNReal.mul_pos two_ne_zero hdiam.ne').trans_le h.two_mul_ediam_le_hausdorffMeasure
 
-/-- **Unit-speed arclength parametrization of a rectifiable Jordan curve.** Every rectifiable
-Jordan curve `C` in a metric space admits a unit-speed simple closed parametrization `α` on
-`[0, L]` with `0 < L`. -/
+/-- *Unit-speed arclength parametrization of a rectifiable Jordan curve.* Every rectifiable Jordan
+curve {lean}`C` in a metric space admits a unit-speed simple closed parametrization $`\alpha` on
+$`[0, L]` with $`0 < L`. -/
 theorem IsJordanCurve.exists_unitSpeed_simpleClosed {X : Type*} [MetricSpace X]
     [MeasurableSpace X] [BorelSpace X] {C : Set X} (hC : IsJordanCurve C)
     (hfin : μH[1] C < ∞) :

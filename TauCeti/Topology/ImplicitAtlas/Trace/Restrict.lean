@@ -7,33 +7,42 @@ module
 
 public import TauCeti.Topology.ImplicitAtlas.Trace.Basic
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The traces of a restricted implicit atlas
 
-Let `𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` be the restriction of an implicit
-atlas `𝒜` on a compact space `X` to a subthickening `C_I ⊆ X_I` over a compact `Y ⊆ X`, with
-regular loci `R_I ⊆ C_I`, such as a transverse cut or the fiber product of two implicit atlases
-inside their product. The inclusion of deformation spaces
-(`TauCeti.ImplicitAtlas.Core.deformationInclusion`) keeps the obstruction coordinate `e`. So on
-the deformation pairs of the whole spaces `Y` and `X` it commutes with the projections
-`(e, t, x) ↦ e` to the obstruction pair `(E_B, E_B ∖ 0)`
-(`TauCeti.ImplicitAtlas.Core.deformationPairInclusion_comp_deformationPairToObstructionPair`), and
-the inclusion of the partial virtual complexes of the whole spaces
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`) commutes with the partial traces
-`|Γ_J|⁻¹ · pr_e*` (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_
-partialVirtualTrace`), which have the same weights and the same target for `𝒞` and for `𝒜`.
+Let $`\mathcal{C}`, the {name}`TauCeti.ImplicitAtlas.Core.restrictRegLocus` (along $`hR`) of the
+{name}`TauCeti.ImplicitAtlas.Core.restrictThickening` of $`\mathcal{A}` (along $`hC`, $`Y`, $`hY`),
+be the restriction of an implicit atlas $`\mathcal{A}` on a compact space $`X` to a subthickening
+$`C_I \subseteq X_I` over a compact $`Y \subseteq X`, with regular loci $`R_I \subseteq C_I`, such
+as a transverse cut or the fiber product of two implicit atlases inside their product. The inclusion
+of deformation spaces ({name}`TauCeti.ImplicitAtlas.Core.deformationInclusion`) keeps the
+obstruction coordinate $`e`. So on the deformation pairs of the whole spaces $`Y` and $`X` it
+commutes with the projections $`(e, t, x) \mapsto e` to the obstruction pair
+$`(E_B, E_B \setminus 0)`
+({forward}`TauCeti.ImplicitAtlas.Core.deformationPairInclusion_comp_deformationPairToObstructionPair`),
+and the inclusion of the partial virtual complexes of the whole spaces
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`) commutes with the partial
+traces $`|\Gamma_J|^{-1} \cdot \operatorname{pr}_e^*`
+({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_partialVirtualTrace`),
+which
+have the same weights and the same target for $`\mathcal{C}` and for $`\mathcal{A}`.
 
 Assembled over the flags, the inclusion of the virtual cochain complexes of the whole spaces
-`C_vir^𝒞(Y; B) ⟶ C_vir^𝒜(X; B)` (`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop`)
-commutes with the global traces `C_vir(−; B) ⟶ T_B`
-(`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_globalTrace`): the cocone of traces of
-`𝒜`, precomposed with the inclusion of the diagrams of partial complexes, is the cocone of traces
-of `𝒞`. In cohomology in degree `d`, the map induced by the inclusion followed by the trace
-`τ_B : H_vir^d(X; B) ⟶ H^0(B_B)` of `𝒜` is the trace of `𝒞`
-(`TauCeti.ImplicitAtlas.Core.homologyMap_virtualComplexInclusionTop_comp_globalTraceHomology`).
+$`C_{\mathrm{vir}}^{\mathcal{C}}(Y; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)`
+({name}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop`) commutes with the global traces
+$`C_{\mathrm{vir}}(-; B) \longrightarrow T_B`
+({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_globalTrace`): the cocone of
+traces of $`\mathcal{A}`, precomposed with the inclusion of the diagrams of partial complexes, is
+the cocone of traces of $`\mathcal{C}`. In cohomology in degree $`d`, the map induced by the
+inclusion followed by the trace $`\tau_B : H_{\mathrm{vir}}^d(X; B) \longrightarrow H^0(B_B)` of
+$`\mathcal{A}` is the trace of $`\mathcal{C}`
+({forward}`TauCeti.ImplicitAtlas.Core.homologyMap_virtualComplexInclusionTop_comp_globalTraceHomology`).
 This is the trace square behind the fiber-product property of virtual classes, here with both
-virtual complexes formed in the same virtual dimension `d`.
+virtual complexes formed in the same virtual dimension $`d`.
 
 ## References
 
@@ -66,10 +75,10 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {C : ∀ I : Finset A, Set 
   {hC : 𝒜.IsSubthickening C} {Y : Set X} {hY : C ∅ = 𝒜.baseHomeomorph ⁻¹' Y} [CompactSpace Y]
   {R : ∀ I : Finset A, Set (C I)} (hR : (𝒜.restrictThickening hC Y hY).IsRegLocusShrinking R)
 
-/-- **The inclusion of deformation pairs commutes with the projections to the obstruction pair**
-`(e, t, x) ↦ e` (`TauCeti.ImplicitAtlas.Core.deformationPairToObstructionPair`), on the deformation
-pairs of the whole spaces `Y` and `X`: the inclusion does not change the obstruction
-coordinate. -/
+/-- *The inclusion of deformation pairs commutes with the projections to the obstruction pair*
+$`(e, t, x) \mapsto e` ({name}`TauCeti.ImplicitAtlas.Core.deformationPairToObstructionPair`), on the
+deformation pairs of the whole spaces {lean}`Y` and {lean}`X`: the inclusion does not change the
+obstruction coordinate. -/
 @[reassoc]
 theorem deformationPairInclusion_comp_deformationPairToObstructionPair (I : Finset A)
     {J B : Finset A} (hJB : J ⊆ B) :
@@ -91,11 +100,12 @@ theorem deformationPairInclusion_comp_deformationPairToObstructionPair (I : Fins
 
 variable (k : Type u) [CommRing k] (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k)) (d : ℤ)
 
-/-- **The inclusion of partial virtual complexes commutes with the traces**
-(`TauCeti.ImplicitAtlas.Core.partialVirtualTrace`): on the partial virtual complexes of the whole
-spaces, the trace `|Γ_J|⁻¹ · pr_e*` of `𝒜` after the inclusion is the trace of the restriction.
-Both land in the invariant chains of the same obstruction pair `(E_B, E_B ∖ 0)`, with the same
-weight, since the groups and obstruction spaces of the restriction are those of `𝒜`. -/
+/-- *The inclusion of partial virtual complexes commutes with the traces*
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualTrace`): on the partial virtual complexes of the
+whole spaces, the trace $`|\Gamma_J|^{-1} \cdot \operatorname{pr}_e^*` of {lean}`𝒜` after the
+inclusion is the trace of the restriction. Both land in the invariant chains of the same obstruction
+pair $`(E_B, E_B \setminus 0)`, with the same weight, since the groups and obstruction spaces of the
+restriction are those of {lean}`𝒜`. -/
 @[reassoc]
 theorem partialVirtualComplexInclusionTop_comp_partialVirtualTrace (I : Finset A)
     {J B : Finset A} (hJB : J ⊆ B) :
@@ -107,10 +117,10 @@ theorem partialVirtualComplexInclusionTop_comp_partialVirtualTrace (I : Finset A
   rw [partialVirtualComplexInclusionTop_def, partialVirtualTrace_def, partialVirtualTrace_def, ← h]
   exact Linear.comp_smul _ _ _ _ _ _
 
-/-- **The cocone of traces of `𝒜`, precomposed with the inclusion of the diagrams of partial
-virtual complexes of the whole spaces, is the cocone of traces of the restriction**: both have the
-point `T_B` in chain degrees, and their legs agree by
-`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_partialVirtualTrace`. -/
+/-- *The cocone of traces of {lean}`𝒜`, precomposed with the inclusion of the diagrams of partial
+virtual complexes of the whole spaces, is the cocone of traces of the restriction*: both have the
+point $`T_B` in chain degrees, and their legs agree by
+{name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_partialVirtualTrace`. -/
 theorem precompose_obj_partialVirtualTraceCocone (B : Finset A) :
     (Cocone.precompose (partialVirtualChainDiagramInclusionTop hR k hΓ d B)).obj
         (𝒜.partialVirtualTraceCocone k hΓ d B) =
@@ -123,10 +133,12 @@ theorem precompose_obj_partialVirtualTraceCocone (B : Finset A) :
     exact congrArg (HomologicalComplex.restrictionMap · _)
       (partialVirtualComplexInclusionTop_comp_partialVirtualTrace hR k hΓ d _ _)))
 
-/-- **The inclusion of virtual cochain complexes commutes with the global traces**: the inclusion
-`C_vir^𝒞(Y; B) ⟶ C_vir^𝒜(X; B)` of the virtual complexes of the whole spaces, followed by the
-global trace `C_vir^𝒜(X; B) ⟶ T_B` of `𝒜`, is the global trace of the restriction. Both traces land
-in the invariant chains `T_B` of the same obstruction pair `(E_B, E_B ∖ 0)`. -/
+/-- *The inclusion of virtual cochain complexes commutes with the global traces*: the inclusion
+$`C_{\mathrm{vir}}^{\mathcal{C}}(Y; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)` of the
+virtual complexes of the whole spaces, followed by the global trace
+$`C_{\mathrm{vir}}^{\mathcal{A}}(X; B) \longrightarrow T_B` of {lean}`𝒜`, is the global trace of the
+restriction. Both traces land in the invariant chains $`T_B` of the same obstruction pair
+$`(E_B, E_B \setminus 0)`. -/
 @[reassoc]
 theorem virtualComplexInclusionTop_comp_globalTrace (B : Finset A) :
     virtualComplexInclusionTop hR k hΓ d B ≫ 𝒜.globalTrace k hΓ d B =
@@ -139,9 +151,12 @@ theorem virtualComplexInclusionTop_comp_globalTrace (B : Finset A) :
       ((IntervalDiagram.totalMap_totalDesc _ _).trans
         (by congr 1; exact precompose_obj_partialVirtualTraceCocone hR k hΓ d B)))
 
-/-- **The inclusion of virtual cochain complexes commutes with the traces in the virtual
-dimension**: the map `H^d(C_vir^𝒞(Y; B)) ⟶ H^d(C_vir^𝒜(X; B))` induced by the inclusion, followed by
-the trace `τ_B : H_vir^d(X; B) ⟶ H^0(B_B)` of `𝒜`, is the trace of the restriction. -/
+/-- *The inclusion of virtual cochain complexes commutes with the traces in the virtual dimension*:
+the map
+$`H^d(C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)) \longrightarrow H^d(C_{\mathrm{vir}}^{\mathcal{A}}(X; B))`
+induced by the inclusion, followed by the trace
+$`\tau_B : H_{\mathrm{vir}}^d(X; B) \longrightarrow H^0(B_B)` of {lean}`𝒜`, is the trace of the
+restriction. -/
 @[reassoc]
 theorem homologyMap_virtualComplexInclusionTop_comp_globalTraceHomology (B : Finset A) :
     HomologicalComplex.homologyMap (virtualComplexInclusionTop hR k hΓ d B) d ≫

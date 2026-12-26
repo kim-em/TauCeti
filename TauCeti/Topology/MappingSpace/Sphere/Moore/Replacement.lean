@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Topology.MappingSpace.Sphere.Moore.Basic
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The based path fibration of the contractible loops along the constant loops
 
-Let `Q` be a space, `x` a point of `Q`, `𝓛₀Q` its contractible free loops, `i_Q : Q → 𝓛₀Q` the
-inclusion of the constant loops (`TauCeti.constContractibleLoop`) and `⋆` the constant loop at `x`.
-The Moore-path replacement of the inclusion of `⋆` into `𝓛₀Q` is the based path fibration of
-`𝓛₀Q`, the Moore paths in `𝓛₀Q` from `⋆` over their end points. Its base change along `i_Q`, the
-pairs of a point `y` of `Q` and a Moore path in `𝓛₀Q` from `⋆` to `i_Q y`, is homeomorphic to the
-space `P_{⋆→Q} 𝓛₀Q` of Moore paths in `𝓛₀Q` from `⋆` to a constant loop
-(`TauCeti.BasedConstContractibleMoorePaths`), by forgetting `y`, which the constant loop at the
-end determines (`TauCeti.constContractibleLoopPullbackHomeomorph`). So `P_{⋆→Q} 𝓛₀Q` is a homotopy
-pullback of `i_Q` and the inclusion of `⋆`, the form in which Barraud, Damian, Humilière and Oancea
-use it in the proof of their Proposition 5.11.
+Let $`Q` be a space, $`x` a point of $`Q`, $`\mathcal{L}_0Q` its contractible free loops,
+$`i_Q : Q \to \mathcal{L}_0Q` the inclusion of the constant loops
+({name}`TauCeti.constContractibleLoop`) and $`\star` the constant loop at $`x`. The Moore-path
+replacement of the inclusion of $`\star` into $`\mathcal{L}_0Q` is the based path fibration of
+$`\mathcal{L}_0Q`, the Moore paths in $`\mathcal{L}_0Q` from $`\star` over their end points. Its
+base change along $`i_Q`, the pairs of a point $`y` of $`Q` and a Moore path in $`\mathcal{L}_0Q`
+from $`\star` to $`i_Q y`, is homeomorphic to the space $`P_{\star\to Q}\mathcal{L}_0Q` of Moore
+paths in $`\mathcal{L}_0Q` from $`\star` to a constant loop
+({name}`TauCeti.BasedConstContractibleMoorePaths`), by forgetting $`y`, which the constant loop at
+the end determines ({forward}`TauCeti.constContractibleLoopPullbackHomeomorph`). So
+$`P_{\star\to Q}\mathcal{L}_0Q` is a homotopy pullback of $`i_Q` and the inclusion of $`\star`, the
+form in which Barraud, Damian, Humilière and Oancea use it in the proof of their Proposition 5.11.
 
 ## Main definitions
 
-* `TauCeti.constContractibleLoopPullbackHomeomorph`: the base change of the based path fibration of
-  `𝓛₀Q` along `i_Q` is `P_{⋆→Q} 𝓛₀Q`.
+* {forward}`TauCeti.constContractibleLoopPullbackHomeomorph`: the base change of the based path
+  fibration of $`\mathcal{L}_0Q` along $`i_Q` is $`P_{\star\to Q}\mathcal{L}_0Q`.
 
 ## References
 
@@ -43,11 +48,12 @@ open MooreReplacement
 
 variable (Q : Type) [TopologicalSpace Q] (x : Q)
 
-/-- **`P_{⋆→Q} 𝓛₀Q` is the base change of the based path fibration of `𝓛₀Q` along the constant
-loops.** The base change along `i_Q : Q → 𝓛₀Q` of the Moore-path replacement of the inclusion of
-the constant loop `⋆` at `x`, the pairs of a point `y` of `Q` and a Moore path in `𝓛₀Q` from `⋆` to
-`i_Q y`, is homeomorphic to the space `P_{⋆→Q} 𝓛₀Q` of Moore paths in `𝓛₀Q` from `⋆` to a constant
-loop, by forgetting `y`, which the constant loop at the end determines. -/
+/-- *$`P_{\star\to Q}\mathcal{L}_0Q` is the base change of the based path fibration of
+$`\mathcal{L}_0Q` along the constant loops.* The base change along $`i_Q : Q \to \mathcal{L}_0Q` of
+the Moore-path replacement of the inclusion of the constant loop $`\star` at {lean}`x`, the pairs of
+a point $`y` of {lean}`Q` and a Moore path in $`\mathcal{L}_0Q` from $`\star` to $`i_Q y`, is
+homeomorphic to the space $`P_{\star\to Q}\mathcal{L}_0Q` of Moore paths in $`\mathcal{L}_0Q` from
+$`\star` to a constant loop, by forgetting $`y`, which the constant loop at the end determines. -/
 def constContractibleLoopPullbackHomeomorph :
     {y : Q × MooreReplacement (ContinuousMap.const Unit (constContractibleLoop x)) //
         constContractibleLoop y.1 =

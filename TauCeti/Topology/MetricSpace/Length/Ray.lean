@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Based minimizing rays
 

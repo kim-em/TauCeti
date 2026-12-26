@@ -6,50 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.NoetherianSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite covers by irreducible closed sets and irredundant decompositions
 
-Let `s = s₁ ∪ ⋯ ∪ sₘ` be a finite union of irreducible closed sets. An irreducible set contained
-in a finite union of closed sets lies in one of them, so the maximal irreducible subsets of `s`
-are exactly the inclusion-maximal members `sᵢ`, whether or not the cover contains redundant or
-repeated members. Since `s` is closed, these are also the maximal irreducible closed subsets of
-`s`. In particular two finite covers of the same set by irreducible closed sets have the same
-maximal members.
+Let $`s = s_1 \cup \cdots \cup s_m` be a finite union of irreducible closed sets. An irreducible set
+contained in a finite union of closed sets lies in one of them, so the maximal irreducible subsets
+of $`s` are exactly the inclusion-maximal members $`s_i`, whether or not the cover contains
+redundant or repeated members. Since $`s` is closed, these are also the maximal irreducible closed
+subsets of $`s`. In particular two finite covers of the same set by irreducible closed sets have the
+same maximal members.
 
-The union is *irredundant* when no `sᵢ` is contained in another `sⱼ`, that is, when
-`{s₁, …, sₘ}` is an antichain for inclusion. Then every member is maximal, so an irredundant
-decomposition is unique, also as an indexed family up to a bijection of the indices. In a
-Noetherian space every closed set has an irredundant decomposition, obtained by discarding the
+The union is _irredundant_ when no $`s_i` is contained in another $`s_j`, that is, when
+$`\{s_1, \ldots, s_m\}` is an antichain for inclusion. Then every member is maximal, so an
+irredundant decomposition is unique, also as an indexed family up to a bijection of the indices. In
+a Noetherian space every closed set has an irredundant decomposition, obtained by discarding the
 nonmaximal members of Mathlib's finite decomposition
-`TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible`.
-The type of irreducible components of a Noetherian space is finite.
+{name}`TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible`. The type of
+irreducible components of a Noetherian space is finite.
 
 ## Main results
 
-* `IsIrreducible.exists_mem_subset_of_subset_sUnion`,
-  `IsIrreducible.exists_subset_of_subset_iUnion`: an irreducible subset of a finite union of
-  closed sets lies in one of them.
-* `TauCeti.maximal_isIrreducible_subset_sUnion_iff`,
-  `TauCeti.maximal_isIrreducible_subset_iUnion_iff`: the maximal irreducible subsets of a finite
-  union of irreducible closed sets are its inclusion-maximal members.
-* `TauCeti.maximal_isClosed_and_isIrreducible_subset_iUnion_iff`: the same for the maximal
+* {forward}`IsIrreducible.exists_mem_subset_of_subset_sUnion`,
+  {forward}`IsIrreducible.exists_subset_of_subset_iUnion`: an irreducible subset of a finite union
+  of closed sets lies in one of them.
+* {forward}`TauCeti.maximal_isIrreducible_subset_sUnion_iff`,
+  {forward}`TauCeti.maximal_isIrreducible_subset_iUnion_iff`: the maximal irreducible subsets of a
+  finite union of irreducible closed sets are its inclusion-maximal members.
+* {forward}`TauCeti.maximal_isClosed_and_isIrreducible_subset_iUnion_iff`: the same for the maximal
   irreducible closed subsets.
-* `TauCeti.setOf_maximal_mem_eq_of_sUnion_eq`: two finite covers of the same set by irreducible
-  closed sets have the same maximal members.
-* `TauCeti.exists_eq_of_iUnion_eq`: an irreducible member of a finite closed cover that is
+* {forward}`TauCeti.setOf_maximal_mem_eq_of_sUnion_eq`: two finite covers of the same set by
+  irreducible closed sets have the same maximal members.
+* {forward}`TauCeti.exists_eq_of_iUnion_eq`: an irreducible member of a finite closed cover that is
   inclusion-maximal among its members is a member of every finite cover of the same set by
   irreducible closed sets.
-* `TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain`: the members of an irredundant finite
-  decomposition into irreducible closed sets are the maximal irreducible subsets of the union.
-* `TauCeti.exists_equiv_eq_of_iUnion_eq`: two irredundant finite decompositions of the same set
-  agree up to a bijection of their indices.
-* `TauCeti.exists_finite_isAntichain_irreducible_of_noetherianSpace`: in a Noetherian space every
-  closed set has an irredundant finite decomposition into irreducible closed sets.
+* {forward}`TauCeti.eq_setOf_maximal_isIrreducible_of_isAntichain`: the members of an irredundant
+  finite decomposition into irreducible closed sets are the maximal irreducible subsets of the
+  union.
+* {forward}`TauCeti.exists_equiv_eq_of_iUnion_eq`: two irredundant finite decompositions of the same
+  set agree up to a bijection of their indices.
+* {forward}`TauCeti.exists_finite_isAntichain_irreducible_of_noetherianSpace`: in a Noetherian space
+  every closed set has an irredundant finite decomposition into irreducible closed sets.
 
 ## References
 
-* The Stacks Project, Tag 0052, *Noetherian topological spaces*.
+* The Stacks Project, Tag 0052, _Noetherian topological spaces_.
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §3.6, Proposition 11.
 -/
@@ -107,8 +111,8 @@ theorem maximal_isClosed_and_isIrreducible_subset_iff {Y : Set X} (hY : IsClosed
       hZ.2 ⟨hZ.1.1.closure, closure_minimal hZ.1.2 hY⟩ subset_closure
     exact ⟨⟨hc, hZ.1⟩, fun W hW hZW ↦ hZ.2 hW.2 hZW⟩
 
-/-- If finitely many irreducible closed sets `C i` cover a set, then its maximal irreducible
-subsets are exactly the inclusion-maximal `C i`. The family may contain repeated members and
+/-- If finitely many irreducible closed sets $`C(i)` cover a set, then its maximal irreducible
+subsets are exactly the inclusion-maximal $`C(i)`. The family may contain repeated members and
 members contained in other members. -/
 theorem maximal_isIrreducible_subset_iUnion_iff {ι : Type*} [Finite ι] {C : ι → Set X}
     (hc : ∀ i, IsClosed (C i)) (hi : ∀ i, IsIrreducible (C i)) {Z : Set X} :
@@ -122,8 +126,8 @@ theorem maximal_isIrreducible_subset_iUnion_iff {ι : Type*} [Finite ι] {C : ι
   · rintro ⟨i, rfl, h⟩
     exact ⟨⟨i, rfl⟩, by rintro _ ⟨j, rfl⟩ hj; exact h j hj⟩
 
-/-- If finitely many irreducible closed sets `C i` cover a set, then its maximal irreducible
-closed subsets are exactly the inclusion-maximal `C i`. The family may contain repeated members
+/-- If finitely many irreducible closed sets $`C(i)` cover a set, then its maximal irreducible
+closed subsets are exactly the inclusion-maximal $`C(i)`. The family may contain repeated members
 and members contained in other members. -/
 theorem maximal_isClosed_and_isIrreducible_subset_iUnion_iff {ι : Type*} [Finite ι]
     {C : ι → Set X} (hc : ∀ i, IsClosed (C i)) (hi : ∀ i, IsIrreducible (C i)) {Z : Set X} :
@@ -151,10 +155,10 @@ theorem irreducibleComponents_eq_setOf_maximal_mem {S : Set (Set X)} (hSf : S.Fi
   refine Set.ext fun Z ↦ Iff.trans ?_ (maximal_isIrreducible_subset_sUnion_iff hSf hSc hSi)
   simp [irreducibleComponents, hS]
 
-/-- If finitely many closed sets `C i` have the same union as finitely many irreducible closed
-sets `D k`, then every irreducible `C i` that is inclusion-maximal among the `C j` is one of the
-`D k`. The other `C j` need not be irreducible, and the `C j` may be repeated or contained in one
-another. -/
+/-- If finitely many closed sets {lean}`C i` have the same union as finitely many irreducible closed
+sets $`D(k)`, then every irreducible {lean}`C i` that is inclusion-maximal among the $`C(j)` is one
+of the $`D(k)`. The other $`C(j)` need not be irreducible, and the $`C(j)` may be repeated or
+contained in one another. -/
 theorem exists_eq_of_iUnion_eq {ι κ : Type*} [Finite ι] [Finite κ] {C : ι → Set X} {D : κ → Set X}
     (hCc : ∀ i, IsClosed (C i)) (hDc : ∀ k, IsClosed (D k)) (hDi : ∀ k, IsIrreducible (D k))
     (h : ⋃ i, C i = ⋃ k, D k) {i : ι} (hCi : IsIrreducible (C i))

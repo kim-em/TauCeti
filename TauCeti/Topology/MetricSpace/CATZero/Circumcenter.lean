@@ -9,41 +9,47 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import TauCeti.Topology.MetricSpace.Bounded
 public import TauCeti.Topology.MetricSpace.CATZero
 public import TauCeti.Topology.MetricSpace.Length.Minimizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circumcentres and the Bruhat–Tits fixed point theorem
 
-For a set `S` of a pseudometric space, the *circumradius* of `S` at a point `x` is
-`r_S(x) = ⨆ a ∈ S, d(x, a)`, written here as the indexed supremum `⨆ a : S, dist x a` over the
-subtype. A *circumcentre* of `S` is a point minimizing `r_S`, that is, the centre of a smallest
-closed ball containing `S`. It is not Mathlib's `Affine.Simplex.circumcenter`, the point
-equidistant from the vertices of a simplex. Since the real supremum is `0` over an empty or
-unbounded family, every statement below assumes `S` nonempty and bounded.
+For a set $`S` of a pseudometric space, the _circumradius_ of $`S` at a point $`x` is
+$`r_S(x) = \sup_{a \in S} d(x, a)`, written here as the indexed supremum
+$`\sup_{a : S} \operatorname{dist}(x, a)` over the subtype. A _circumcentre_ of $`S` is a point
+minimizing $`r_S`, that is, the centre of a smallest closed ball containing $`S`. It is not
+Mathlib's {name (scope := "Mathlib.Geometry.Euclidean.Circumcenter")}`Affine.Simplex.circumcenter`,
+the point equidistant from the vertices of a simplex. Since the real supremum is $`0` over an empty
+or unbounded family, every statement below assumes $`S` nonempty and bounded.
 
-In a CAT(0) space the CN inequality makes `r_S²` midpoint `1`-strongly convex, so circumcentres
+In a CAT(0) space the CN inequality makes $`r_S^2` midpoint $`1`-strongly convex, so circumcentres
 satisfy a variance inequality, exist in complete spaces and are unique in metric spaces. A group
-acting by isometries and preserving `S` permutes the circumcentres of `S`, so it fixes the unique
+acting by isometries and preserving $`S` permutes the circumcentres of $`S`, so it fixes the unique
 one. Applied to an orbit, this is the fixed point theorem of Bruhat and Tits: a group acting by
 isometries on a complete CAT(0) metric space with a bounded orbit has a fixed point.
 
 ## Main results
 
-* `IsMinOn.iSup_dist_sq_add_dist_sq_le`: the variance inequality `r_S(c)² + d(y, c)² ≤ r_S(y)²`
-  at a circumcentre `c` of `S`, in a CAT(0) pseudometric space.
-* `IsMinOn.eq_of_iSup_dist_le`: in a CAT(0) metric space, a point whose circumradius is at most
-  that of a circumcentre is that circumcentre.
-* `TauCeti.exists_circumcenter`: a nonempty bounded set of a complete CAT(0) pseudometric space has
-  a circumcentre.
-* `TauCeti.existsUnique_circumcenter`: in a complete CAT(0) metric space the circumcentre is unique.
-* `IsMinOn.smul_eq_of_forall_smul_mem`: a group acting by isometries on a CAT(0) metric space and
-  preserving `S` fixes every circumcentre of `S`.
-* `TauCeti.exists_forall_smul_eq_of_isBounded_orbit`: the Bruhat–Tits fixed point theorem.
+* {forward}`IsMinOn.iSup_dist_sq_add_dist_sq_le`: the variance inequality
+  $`r_S(c)^2 + d(y, c)^2 \le r_S(y)^2` at a circumcentre $`c` of $`S`, in a CAT(0) pseudometric
+  space.
+* {forward}`IsMinOn.eq_of_iSup_dist_le`: in a CAT(0) metric space, a point whose circumradius is at
+  most that of a circumcentre is that circumcentre.
+* {forward}`TauCeti.exists_circumcenter`: a nonempty bounded set of a complete CAT(0) pseudometric
+  space has a circumcentre.
+* {forward}`TauCeti.existsUnique_circumcenter`: in a complete CAT(0) metric space the circumcentre
+  is unique.
+* {forward}`IsMinOn.smul_eq_of_forall_smul_mem`: a group acting by isometries on a CAT(0) metric
+  space and preserving $`S` fixes every circumcentre of $`S`.
+* {forward}`TauCeti.exists_forall_smul_eq_of_isBounded_orbit`: the Bruhat–Tits fixed point theorem.
 
 ## References
 
-* F. Bruhat and J. Tits, *Groupes réductifs sur un corps local. I. Données radicielles valuées*,
+* F. Bruhat and J. Tits, _Groupes réductifs sur un corps local. I. Données radicielles valuées_,
   Publ. Math. IHÉS 41 (1972), 5--251; §3.2, Lemme 3.2.3.
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat Kernels
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat Kernels
   and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003), 357--390;
   Prop 1.7.
 -/
@@ -57,7 +63,7 @@ variable {X : Type*} [PseudoMetricSpace X] {S : Set X}
 namespace TauCeti
 
 /-- In a CAT(0) space the square of the circumradius of a nonempty bounded set is midpoint
-`1`-strongly convex: this is the CN inequality, taken at each point of the set. -/
+$`1`-strongly convex: this is the CN inequality, taken at each point of the set. -/
 private theorem iSup_dist_sq_le_of_dist_eq_half [IsCATZeroSpace X] (hne : S.Nonempty)
     (hS : IsBounded S) {q q' m : X} (h₁ : dist q m = dist q q' / 2)
     (h₂ : dist m q' = dist q q' / 2) :
@@ -85,9 +91,9 @@ end TauCeti
 
 open TauCeti
 
-/-- **The variance inequality for circumcentres.** In a CAT(0) pseudometric space, if `c`
-minimizes the circumradius `x ↦ ⨆ a : S, dist x a` of a nonempty bounded set `S`, then
-`r_S(c)² + d(y, c)² ≤ r_S(y)²` for every `y`. No completeness is assumed. -/
+/-- *The variance inequality for circumcentres.* In a CAT(0) pseudometric space, if {lean}`c`
+minimizes the circumradius {lean}`fun x ↦ ⨆ a : S, dist x a` of a nonempty bounded set {lean}`S`,
+then $`r_S(c)^2 + d(y, c)^2 \le r_S(y)^2` for every {lean}`y`. No completeness is assumed. -/
 theorem IsMinOn.iSup_dist_sq_add_dist_sq_le [IsCATZeroSpace X] {c : X}
     (hc : IsMinOn (fun x : X ↦ ⨆ a : S, dist x a) univ c) (hne : S.Nonempty) (hS : IsBounded S)
     (y : X) : (⨆ a : S, dist c a) ^ 2 + dist y c ^ 2 ≤ (⨆ a : S, dist y a) ^ 2 := by
@@ -99,8 +105,8 @@ theorem IsMinOn.iSup_dist_sq_add_dist_sq_le [IsCATZeroSpace X] {c : X}
     (mem_univ y)
 
 /-- In a CAT(0) metric space, a point whose circumradius with respect to a nonempty bounded set
-`S` is at most that of a minimizer `c` of the circumradius is `c` itself. No completeness is
-assumed. -/
+{lean}`S` is at most that of a minimizer {lean}`c` of the circumradius is {lean}`c` itself. No
+completeness is assumed. -/
 theorem IsMinOn.eq_of_iSup_dist_le {X : Type*} [MetricSpace X] [IsCATZeroSpace X] {S : Set X}
     {c : X} (hc : IsMinOn (fun x : X ↦ ⨆ a : S, dist x a) univ c) (hne : S.Nonempty)
     (hS : IsBounded S) {y : X} (hy : ⨆ a : S, dist y a ≤ ⨆ a : S, dist c a) :
@@ -112,8 +118,8 @@ theorem IsMinOn.eq_of_iSup_dist_le {X : Type*} [MetricSpace X] [IsCATZeroSpace X
 
 namespace TauCeti
 
-/-- **Existence of circumcentres.** In a complete CAT(0) pseudometric space, the circumradius
-`x ↦ ⨆ a : S, dist x a` of a nonempty bounded set `S` attains its minimum. -/
+/-- *Existence of circumcentres.* In a complete CAT(0) pseudometric space, the circumradius
+{lean}`fun x ↦ ⨆ a : S, dist x a` of a nonempty bounded set {lean}`S` attains its minimum. -/
 theorem exists_circumcenter [IsCATZeroSpace X] [CompleteSpace X] (hne : S.Nonempty)
     (hS : IsBounded S) : ∃ c, IsMinOn (fun x : X ↦ ⨆ a : S, dist x a) univ c := by
   have hcont := (hS.lipschitzWith_iSup_dist hne).continuous
@@ -125,9 +131,9 @@ theorem exists_circumcenter [IsCATZeroSpace X] [CompleteSpace X] (hne : S.Nonemp
   exact (pow_le_pow_iff_left₀ (Real.iSup_nonneg fun _ ↦ dist_nonneg)
     (Real.iSup_nonneg fun _ ↦ dist_nonneg) two_ne_zero).1 (isMinOn_univ_iff.1 hc x)
 
-/-- **Existence and uniqueness of circumcentres.** In a complete CAT(0) metric space, a nonempty
-bounded set `S` has exactly one point minimizing its circumradius `x ↦ ⨆ a : S, dist x a`,
-the centre of the smallest closed ball containing `S`. -/
+/-- *Existence and uniqueness of circumcentres.* In a complete CAT(0) metric space, a nonempty
+bounded set {lean}`S` has exactly one point minimizing its circumradius
+{lean}`fun x ↦ ⨆ a : S, dist x a`, the centre of the smallest closed ball containing {lean}`S`. -/
 theorem existsUnique_circumcenter {X : Type*} [MetricSpace X] [IsCATZeroSpace X] [CompleteSpace X]
     {S : Set X} (hne : S.Nonempty) (hS : IsBounded S) :
     ∃! c, IsMinOn (fun x : X ↦ ⨆ a : S, dist x a) univ c := by
@@ -137,8 +143,8 @@ theorem existsUnique_circumcenter {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
 end TauCeti
 
 /-- A group acting by isometries on a CAT(0) metric space and preserving a nonempty bounded set
-`S` fixes every point minimizing the circumradius `x ↦ ⨆ a : S, dist x a` of `S`. No
-completeness is assumed. -/
+{lean}`S` fixes every point minimizing the circumradius {lean}`fun x ↦ ⨆ a : S, dist x a` of
+{lean}`S`. No completeness is assumed. -/
 theorem IsMinOn.smul_eq_of_forall_smul_mem {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
     {G : Type*} [Group G] [MulAction G X] [IsIsometricSMul G X] {S : Set X} {c : X}
     (hc : IsMinOn (fun x : X ↦ ⨆ a : S, dist x a) univ c) (hne : S.Nonempty)
@@ -153,7 +159,7 @@ theorem IsMinOn.smul_eq_of_forall_smul_mem {X : Type*} [MetricSpace X] [IsCATZer
 
 namespace TauCeti
 
-/-- **The Bruhat–Tits fixed point theorem.** A group acting by isometries on a complete CAT(0)
+/-- *The Bruhat–Tits fixed point theorem.* A group acting by isometries on a complete CAT(0)
 metric space with a bounded orbit has a fixed point: the circumcentre of that orbit. -/
 theorem exists_forall_smul_eq_of_isBounded_orbit {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
     [CompleteSpace X] {G : Type*} [Group G] [MulAction G X] [IsIsometricSMul G X] {x₀ : X}

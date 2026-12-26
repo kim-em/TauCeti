@@ -10,75 +10,88 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances to sets
 
-For a nonempty set in a pseudometric space, the extended distance `Metric.infEDist x S` equals
-`ENNReal.ofReal t` for some `t ≥ 0` exactly when the real distance `Metric.infDist x S` equals `t`
-(`Metric.infEDist_eq_ofReal_iff`). For any two sets `S` and `T` in a pseudometric space, the real
-infimum `sInf ((fun z ↦ infDist z T) '' S)` agrees with `(⨅ z ∈ S, ⨅ ζ ∈ T, edist z ζ).toReal`
-(`Metric.sInf_image_infDist_eq_toReal_biInf`), including when `S` or `T` is empty.
-In a seminormed group, `Metric.infDist x s` is the infimum of the norms `‖x - y‖` over `y ∈ s`
-(`Metric.infDist_eq_iInf_norm_sub`); for a set containing `0`, such as a pointed cone, it is at
-most the norm, `infDist x s ≤ ‖x‖` (`Metric.infDist_le_norm_of_zero_mem`). A bound
-`r ≤ C * dist x y` at every point `y` of a nonempty set passes to `r ≤ C * infDist x s`
-(`Metric.le_mul_infDist`, and `Metric.le_mul_infDist_add_mul_infDist` for a bound involving two
-sets); this is how quasi-optimality estimates against every element of a
-subspace become estimates against the distance to it. If the points of two nonempty sets are at
-mutual distance at least `δ`, the distances from any point to the two sets add up to at least `δ`
-(`Metric.le_infDist_add_infDist`). On a bounded set the distance to the
-complement is bounded (`Bornology.IsBounded.exists_forall_infDist_compl_le`), and at a point of an
-open set with nonempty complement it is positive (`IsOpen.infDist_compl_pos`).
+For a nonempty set in a pseudometric space, the extended distance $`\operatorname{infEDist}(x, S)`
+equals {forward_lean}`ENNReal.ofReal t` for some $`t \ge 0` exactly when the real distance
+$`\operatorname{infDist}(x, S)` equals $`t` ({forward}`Metric.infEDist_eq_ofReal_iff`). For any two
+sets $`S` and $`T` in a pseudometric space, the real infimum
+$`\inf \{\operatorname{infDist}(z, T) \mid z \in S\}` agrees with
+$`\operatorname{toReal}\left(\inf_{z \in S} \inf_{\zeta \in T} \operatorname{edist}(z, \zeta)\right)`
+({forward}`Metric.sInf_image_infDist_eq_toReal_biInf`), including when $`S` or $`T` is empty. In a
+seminormed group, $`\operatorname{infDist}(x, s)` is the infimum of the norms $`\|x - y\|` over
+$`y \in s` ({forward}`Metric.infDist_eq_iInf_norm_sub`); for a set containing $`0`, such as a
+pointed cone, it is at most the norm, $`\operatorname{infDist}(x, s) \le \|x\|`
+({forward}`Metric.infDist_le_norm_of_zero_mem`). A bound $`r \le C \cdot \operatorname{dist}(x, y)`
+at every point $`y` of a nonempty set passes to $`r \le C \cdot \operatorname{infDist}(x, s)`
+({forward}`Metric.le_mul_infDist`, and {forward}`Metric.le_mul_infDist_add_mul_infDist` for a bound
+involving two sets); this is how quasi-optimality estimates against every element of a subspace
+become estimates against the distance to it. If the points of two nonempty sets are at mutual
+distance at least $`\delta`, the distances from any point to the two sets add up to at least
+$`\delta` ({forward}`Metric.le_infDist_add_infDist`). On a bounded set the distance to the
+complement is bounded ({forward}`Bornology.IsBounded.exists_forall_infDist_compl_le`), and at a
+point of an open set with nonempty complement it is positive ({forward}`IsOpen.infDist_compl_pos`).
 The distance from the center to a nonempty sphere is its radius
-(`Metric.infDist_center_sphere`).
+({forward}`Metric.infDist_center_sphere`).
 
-Hausdorff convergence to zero passes along chains of sets: if `A i` approaches `B i` and `B i`
-approaches `Z` in the Hausdorff extended distance, then `A i` approaches `Z`
-(`Metric.tendsto_hausdorffEDist_of_tendsto_of_tendsto`). If sets `A i` approach a closed set `Z`,
-every limit of points `y i ∈ A i` lies in `Z` (`Metric.mem_of_tendsto_hausdorffEDist`). If they
-approach a compact set `Z`, points `y i ∈ A i` have a cluster point in `Z`
-(`Metric.exists_mem_mapClusterPt_of_tendsto_hausdorffEDist`), so a closed condition holding at the
-points `y i` holds at some point of `Z`. If the `A i` eventually lie in a closed set `F`, then so
-does `Z` (`Metric.subset_of_tendsto_hausdorffEDist`).
-The Hausdorff extended distance between `range T` and `range S` is
-`max (⨆ x, ⨅ y, edist (T x) (S y)) (⨆ y, ⨅ x, edist (T x) (S y))`
-(`Metric.hausdorffEDist_range_eq_max`).
+Hausdorff convergence to zero passes along chains of sets: if $`A(i)` approaches $`B(i)` and $`B(i)`
+approaches $`Z` in the Hausdorff extended distance, then $`A(i)` approaches $`Z`
+({forward}`Metric.tendsto_hausdorffEDist_of_tendsto_of_tendsto`). If sets $`A(i)` approach a closed
+set $`Z`, every limit of points $`y i \in A i` lies in $`Z`
+({forward}`Metric.mem_of_tendsto_hausdorffEDist`). If they approach a compact set $`Z`, points
+$`y i \in A i` have a cluster point in $`Z`
+({forward}`Metric.exists_mem_mapClusterPt_of_tendsto_hausdorffEDist`), so a closed condition holding
+at the points $`y(i)` holds at some point of $`Z`. If the $`A(i)` eventually lie in a closed set
+$`F`, then so does $`Z` ({forward}`Metric.subset_of_tendsto_hausdorffEDist`). The Hausdorff extended
+distance between $`\operatorname{range}(T)` and $`\operatorname{range}(S)` is
+$`\max\left(\sup_x \inf_y \operatorname{edist}(T(x), S(y)), \sup_y \inf_x \operatorname{edist}(T(x), S(y))\right)`
+({forward}`Metric.hausdorffEDist_range_eq_max`).
 
 The distance functions to two sets with finite Hausdorff extended distance differ pointwise by at
-most their Hausdorff distance (`Metric.abs_infDist_sub_infDist_le_hausdorffDist`). For nonempty
-sets `A` and `B`, `⨆ x, |infDist x A - infDist x B| = hausdorffDist A B`
-(`Metric.iSup_abs_infDist_sub_eq_hausdorffDist`). When `hausdorffEDist A B` is finite, the bound
-is therefore sharp and the Hausdorff distance is the uniform distance between the distance
-functions. When it is infinite, the difference is unbounded and both sides are `0`, by the
-conventions for `hausdorffDist` and for the real supremum of an unbounded family.
+most their Hausdorff distance ({forward}`Metric.abs_infDist_sub_infDist_le_hausdorffDist`). For
+nonempty sets $`A` and $`B`,
+$`\sup_x |\operatorname{infDist}(x, A) - \operatorname{infDist}(x, B)| = \operatorname{hausdorffDist}(A, B)`
+({forward}`Metric.iSup_abs_infDist_sub_eq_hausdorffDist`). When
+$`\operatorname{hausdorffEDist}(A, B)` is finite, the bound is therefore sharp and the Hausdorff
+distance is the uniform distance between the distance functions. When it is infinite, the difference
+is unbounded and both sides are $`0`, by the conventions for
+{name (full := Metric.hausdorffDist)}`hausdorffDist` and for the real supremum of an unbounded
+family.
 
-A `K`-Lipschitz map with `K ≠ 0` multiplies the extended distance from a point to a set, and the
-Hausdorff extended distance between two sets, by at most `K`
-(`LipschitzWith.infEDist_image_le`, `LipschitzWith.hausdorffEDist_image_le`). This is what makes
-the union-of-images operator of an iterated function system a contraction. For nonempty sets the
-bound on the Hausdorff extended distance holds for every `K`, also `K = 0`
-(`LipschitzWith.hausdorffEDist_image_le_of_nonempty`). Between pseudometric
-spaces, a `K`-Lipschitz map sending a nonempty set `s` into `t` satisfies
-`infDist (f x) t ≤ K * infDist x s` (`LipschitzWith.infDist_le_mul_infDist_of_mapsTo`).
+A $`K`-Lipschitz map with $`K \ne 0` multiplies the extended distance from a point to a set, and the
+Hausdorff extended distance between two sets, by at most $`K`
+({forward}`LipschitzWith.infEDist_image_le`, {forward}`LipschitzWith.hausdorffEDist_image_le`). This
+is what makes the union-of-images operator of an iterated function system a contraction. For
+nonempty sets the bound on the Hausdorff extended distance holds for every $`K`, also $`K = 0`
+({forward}`LipschitzWith.hausdorffEDist_image_le_of_nonempty`). Between pseudometric spaces, a
+$`K`-Lipschitz map sending a nonempty set $`s` into $`t` satisfies
+$`\operatorname{infDist}(f(x), t) \le K \cdot \operatorname{infDist}(x, s)`
+({forward}`LipschitzWith.infDist_le_mul_infDist_of_mapsTo`).
 
 A continuous map from a nonempty compact space into a pseudometric space has a nearest point to
 every point: some value of the map minimises the distance to it
-(`Continuous.exists_isMinOn_dist`).
+({forward}`Continuous.exists_isMinOn_dist`).
 
-Membership in an open set at the zeros of a map `d` is uniform on a compact set: if `A x` lies in
-an open set `O` wherever `d x = 0` on a compact `K`, with `d` and `A` continuous on `K`, then every
-point close to `A x` at a point `x ∈ K` where `d x` is small lies in `O`
-(`IsCompact.exists_pos_forall_mem_of_norm_le`). The proof bounds `‖d x‖ + infDist (A x) Oᶜ` below
-on `K`.
+Membership in an open set at the zeros of a map $`d` is uniform on a compact set: if $`A(x)` lies in
+an open set $`O` wherever $`d(x) = 0` on a compact $`K`, with $`d` and $`A` continuous on $`K`, then
+every point close to $`A(x)` at a point $`x \in K` where $`d(x)` is small lies in $`O`
+({forward}`IsCompact.exists_pos_forall_mem_of_norm_le`). The proof bounds
+$`\|d(x)\| + \operatorname{infDist}(A(x), O^c)` below on $`K`.
 
-On a compact set disjoint from a closed set `s`, the inverse extended distance
-`(infEDist x s)⁻¹` is bounded (`IsCompact.exists_forall_inv_infEDist_le`).
+On a compact set disjoint from a closed set $`s`, the inverse extended distance
+$`\operatorname{infEDist}(x, s)^{-1}` is bounded
+({forward}`IsCompact.exists_forall_inv_infEDist_le`).
 
-For an isometry `ι : Z → E` and a dense set `D ⊆ Z`, every point `y : E` has a point `z ∈ D`
-whose distance to each `s : Z` is at most `2 * dist (ι s) y` plus any prescribed positive slack
-(`Isometry.exists_mem_dist_le_two_mul_dist_add`). This brings an approximation made in the ambient
-space `E` back to `D`.
+For an isometry $`\iota : Z \to E` and a dense set $`D \subseteq Z`, every point $`y : E` has a
+point $`z \in D` whose distance to each $`s : Z` is at most
+$`2 \cdot \operatorname{dist}(\iota(s), y)` plus any prescribed positive slack
+({forward}`Isometry.exists_mem_dist_le_two_mul_dist_add`). This brings an approximation made in the
+ambient space $`E` back to $`D`.
 -/
 
 public section
@@ -108,9 +121,10 @@ theorem infEDist_eq_ofReal_iff {X : Type*} [PseudoMetricSpace X] {x : X} {S : Se
   · intro h
     rw [← h, infDist, ENNReal.ofReal_toReal (infEDist_ne_top hS)]
 
-/-- For any subsets `S` and `T` of a pseudometric space, the infimum over `z ∈ S` of the ordinary
-distance `infDist z T` equals `(⨅ z ∈ S, ⨅ ζ ∈ T, edist z ζ).toReal` (evaluating to `0` on both
-sides when `S` or `T` is empty). -/
+/-- For any subsets {lean}`S` and {lean}`T` of a pseudometric space, the infimum over $`z \in S` of
+the ordinary distance $`\operatorname{infDist}(z, T)` equals
+{lean}`(⨅ z ∈ S, ⨅ ζ ∈ T, edist z ζ).toReal` (evaluating to $`0` on both sides when {lean}`S` or
+{lean}`T` is empty). -/
 theorem sInf_image_infDist_eq_toReal_biInf {X : Type*} [PseudoMetricSpace X] (S T : Set X) :
     sInf ((fun z ↦ infDist z T) '' S) = (⨅ z ∈ S, ⨅ ζ ∈ T, edist z ζ).toReal := by
   rcases S.eq_empty_or_nonempty with rfl | hS
@@ -120,20 +134,21 @@ theorem sInf_image_infDist_eq_toReal_biInf {X : Type*} [PseudoMetricSpace X] (S 
   · simp_rw [sInf_image', infDist, iInf_subtype',
       ← ENNReal.toReal_iInf (fun _ : S ↦ infEDist_ne_top hT), infEDist, iInf_subtype']
 
-/-- `Metric.infDist x s` as an infimum of norms: the norm form of `Metric.infDist_eq_iInf`. -/
+/-- {lean}`Metric.infDist x s` as an infimum of norms: the norm form of
+{name}`Metric.infDist_eq_iInf`. -/
 theorem infDist_eq_iInf_norm_sub {E : Type*} [SeminormedAddCommGroup E] {s : Set E} {x : E} :
     infDist x s = ⨅ y : s, ‖x - y‖ := by
   simp [infDist_eq_iInf, dist_eq_norm]
 
-/-- **The distance to a set containing `0` is at most the norm**: `dist(x, s) ≤ ‖x‖`. This applies
-to pointed cones. -/
+/-- *The distance to a set containing $`0` is at most the norm*:
+$`\operatorname{dist}(x, s) \le \|x\|`. This applies to pointed cones. -/
 theorem infDist_le_norm_of_zero_mem {E : Type*} [SeminormedAddCommGroup E] {s : Set E}
     (hs : (0 : E) ∈ s) (x : E) : infDist x s ≤ ‖x‖ := by
   simpa using infDist_le_dist_of_mem hs (x := x)
 
-/-- A bound `r ≤ C * dist x y` holding for every point `y` of a nonempty set `s`
-passes to the distance from `x` to `s`: `r ≤ C * infDist x s`. For `C = 1` this is one direction
-of Mathlib's `Metric.le_infDist`. -/
+/-- A bound $`r \le C \cdot \operatorname{dist}(x, y)` holding for every point $`y` of a nonempty
+set {lean}`s` passes to the distance from {lean}`x` to {lean}`s`: {lean}`r ≤ C * infDist x s`. For
+$`C = 1` this is one direction of Mathlib's {name}`Metric.le_infDist`. -/
 theorem le_mul_infDist {X : Type*} [PseudoMetricSpace X] {x : X} {s : Set X} {r C : ℝ}
     (hs : s.Nonempty) (h : ∀ y ∈ s, r ≤ C * dist x y) : r ≤ C * infDist x s := by
   rcases le_or_gt 0 C with hC | hC
@@ -143,9 +158,10 @@ theorem le_mul_infDist {X : Type*} [PseudoMetricSpace X] {x : X} {s : Set X} {r 
   · obtain ⟨y, hy⟩ := hs
     exact (h y hy).trans (mul_le_mul_of_nonpos_left (infDist_le_dist_of_mem hy) hC.le)
 
-/-- The two-set form of `Metric.le_mul_infDist`: a bound `r ≤ C * dist x y + D * dist x' y'`
-holding for all points `y ∈ s` and `y' ∈ t` of nonempty sets passes to
-`r ≤ C * infDist x s + D * infDist x' t`. -/
+/-- The two-set form of {name}`Metric.le_mul_infDist`: a bound
+$`r \le C \cdot \operatorname{dist}(x, y) + D \cdot \operatorname{dist}(x', y')` holding for all
+points $`y \in s` and $`y' \in t` of nonempty sets passes to
+{lean}`r ≤ C * infDist x s + D * infDist x' t`. -/
 theorem le_mul_infDist_add_mul_infDist {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] {x : X} {x' : Y} {s : Set X} {t : Set Y} {r C D : ℝ} (hs : s.Nonempty)
     (ht : t.Nonempty) (h : ∀ y ∈ s, ∀ y' ∈ t, r ≤ C * dist x y + D * dist x' y') :
@@ -155,9 +171,9 @@ theorem le_mul_infDist_add_mul_infDist {X Y : Type*} [PseudoMetricSpace X]
     linarith
   linarith [le_mul_infDist ht h']
 
-/-- If every point of a nonempty set `s` is at distance at least `δ` from every point of a nonempty
-set `t`, then every point `x` is at total distance at least `δ` from the two sets:
-`δ ≤ infDist x s + infDist x t`. -/
+/-- If every point of a nonempty set {lean}`s` is at distance at least {lean}`δ` from every point of
+a nonempty set {lean}`t`, then every point {lean}`x` is at total distance at least {lean}`δ` from
+the two sets: {lean}`δ ≤ infDist x s + infDist x t`. -/
 theorem le_infDist_add_infDist {X : Type*} [PseudoMetricSpace X] {x : X} {s t : Set X} {δ : ℝ}
     (hs : s.Nonempty) (ht : t.Nonempty) (h : ∀ y ∈ s, ∀ y' ∈ t, δ ≤ dist y y') :
     δ ≤ infDist x s + infDist x t := by
@@ -165,7 +181,7 @@ theorem le_infDist_add_infDist {X : Type*} [PseudoMetricSpace X] {x : X} {s t : 
     fun y hy y' hy' ↦ by simpa using (h y hy y' hy').trans (dist_triangle_left y y' x)
 
 /-- On a bounded set the distance to the complement is bounded. If the complement is empty the
-distance is `0`; otherwise it is at most the distance to any point of the complement. -/
+distance is $`0`; otherwise it is at most the distance to any point of the complement. -/
 theorem _root_.Bornology.IsBounded.exists_forall_infDist_compl_le {X : Type*} [PseudoMetricSpace X]
     {s : Set X} (hs : Bornology.IsBounded s) : ∃ D : ℝ, ∀ x ∈ s, infDist x sᶜ ≤ D := by
   rcases sᶜ.eq_empty_or_nonempty with h | ⟨y, hy⟩
@@ -180,8 +196,8 @@ theorem _root_.IsOpen.infDist_compl_pos {X : Type*} [PseudoMetricSpace X] {s : S
 
 variable {X ι : Type*} [PseudoEMetricSpace X] {l : Filter ι}
 
-/-- If sets `A i` approach `B i` and `B i` approach `Z` in the Hausdorff extended distance, then
-`A i` approach `Z`. -/
+/-- If sets $`A(i)` approach $`B(i)` and $`B(i)` approach {lean}`Z` in the Hausdorff extended
+distance, then $`A(i)` approach {lean}`Z`. -/
 theorem tendsto_hausdorffEDist_of_tendsto_of_tendsto {A B : ι → Set X} {Z : Set X}
     (hAB : Tendsto (fun i ↦ hausdorffEDist (A i) (B i)) l (𝓝 0))
     (hBZ : Tendsto (fun i ↦ hausdorffEDist (B i) Z) l (𝓝 0)) :
@@ -189,8 +205,8 @@ theorem tendsto_hausdorffEDist_of_tendsto_of_tendsto {A B : ι → Set X} {Z : S
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (by simpa using hAB.add hBZ)
     (fun _ ↦ zero_le) fun _ ↦ hausdorffEDist_triangle
 
-/-- If sets `A i` approach a closed set `Z` in the Hausdorff extended distance, then every limit
-of points `y i ∈ A i` lies in `Z`. -/
+/-- If sets $`A(i)` approach a closed set {lean}`Z` in the Hausdorff extended distance, then every
+limit of points $`y i \in A i` lies in {lean}`Z`. -/
 theorem mem_of_tendsto_hausdorffEDist [l.NeBot] {A : ι → Set X} {Z : Set X} (hZ : IsClosed Z)
     (hA : Tendsto (fun i ↦ hausdorffEDist (A i) Z) l (𝓝 0)) {y : ι → X}
     (hy : ∀ᶠ i in l, y i ∈ A i) {y₀ : X} (hy₀ : Tendsto y l (𝓝 y₀)) : y₀ ∈ Z := by
@@ -203,8 +219,8 @@ theorem mem_of_tendsto_hausdorffEDist [l.NeBot] {A : ι → Set X} {Z : Set X} (
   exact infEDist_le_edist_add_infEDist.trans
     (add_le_add le_rfl (infEDist_le_hausdorffEDist_of_mem hi))
 
-/-- If sets `A i` approach a compact set `Z` in the Hausdorff extended distance, then points
-`y i ∈ A i` have a cluster point in `Z`. -/
+/-- If sets $`A(i)` approach a compact set {lean}`Z` in the Hausdorff extended distance, then points
+$`y i \in A i` have a cluster point in {lean}`Z`. -/
 theorem exists_mem_mapClusterPt_of_tendsto_hausdorffEDist [l.NeBot] {A : ι → Set X} {Z : Set X}
     (hZ : IsCompact Z) (hA : Tendsto (fun i ↦ hausdorffEDist (A i) Z) l (𝓝 0)) {y : ι → X}
     (hy : ∀ᶠ i in l, y i ∈ A i) : ∃ z ∈ Z, MapClusterPt z l y := by
@@ -226,8 +242,8 @@ theorem exists_mem_mapClusterPt_of_tendsto_hausdorffEDist [l.NeBot] {A : ι → 
     _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hi hzi
     _ = ε := ENNReal.add_halves ε
 
-/-- If sets `A i` approach `Z` in the Hausdorff extended distance and eventually lie in a closed
-set `F`, then `Z ⊆ F`. -/
+/-- If sets $`A(i)` approach {lean}`Z` in the Hausdorff extended distance and eventually lie in a
+closed set {lean}`F`, then $`Z \subseteq F`. -/
 theorem subset_of_tendsto_hausdorffEDist [l.NeBot] {A : ι → Set X} {Z F : Set X}
     (hF : IsClosed F) (hA : Tendsto (fun i ↦ hausdorffEDist (A i) Z) l (𝓝 0))
     (hAF : ∀ᶠ i in l, A i ⊆ F) : Z ⊆ F := by
@@ -257,10 +273,11 @@ theorem abs_infDist_sub_infDist_le_hausdorffDist {X : Type*} [PseudoMetricSpace 
   rw [hausdorffDist_comm] at h₂
   exact abs_sub_le_iff.2 ⟨by linarith, by linarith⟩
 
-/-- **Distance functions and the Hausdorff distance.** For nonempty sets `A` and `B` in a
-pseudometric space, the supremum over all points `x` of `|infDist x A - infDist x B|` is the
-Hausdorff distance between `A` and `B`. If the Hausdorff extended distance is infinite, both sides
-are `0`: the real supremum of an unbounded family is `0` by convention. -/
+/-- *Distance functions and the Hausdorff distance.* For nonempty sets {lean}`A` and {lean}`B` in a
+pseudometric space, the supremum over all points $`x` of
+$`|\operatorname{infDist}(x, A) - \operatorname{infDist}(x, B)|` is the Hausdorff distance between
+{lean}`A` and {lean}`B`. If the Hausdorff extended distance is infinite, both sides are $`0`: the
+real supremum of an unbounded family is $`0` by convention. -/
 theorem iSup_abs_infDist_sub_eq_hausdorffDist {X : Type*} [PseudoMetricSpace X] {A B : Set X}
     (hA : A.Nonempty) (hB : B.Nonempty) :
     ⨆ x, |infDist x A - infDist x B| = hausdorffDist A B := by
@@ -296,8 +313,9 @@ open Metric
 
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] {K : ℝ≥0} {f : X → Y}
 
-/-- A `K`-Lipschitz map with `K ≠ 0` multiplies the extended distance from a point to a set by at
-most `K`. (For `K = 0` and the empty set the right side would be `0 * ∞ = 0`.) -/
+/-- A {lean}`K`-Lipschitz map with $`K \ne 0` multiplies the extended distance from a point to a set
+by at most {lean}`K`. (For $`K = 0` and the empty set the right side would be
+$`0 \cdot \infty = 0`.) -/
 theorem infEDist_image_le (hf : LipschitzWith K f) (hK : K ≠ 0) (x : X) (s : Set X) :
     infEDist (f x) (f '' s) ≤ K * infEDist x s := by
   have hK' : (K : ℝ≥0∞) ≠ 0 := by exact_mod_cast hK
@@ -307,8 +325,8 @@ theorem infEDist_image_le (hf : LipschitzWith K f) (hK : K ≠ 0) (x : X) (s : S
   rw [ENNReal.mul_iInf_of_ne hK' ENNReal.coe_ne_top]
   exact iInf_mono fun _ ↦ hf x y
 
-/-- A `K`-Lipschitz map with `K ≠ 0` multiplies the Hausdorff extended distance between two sets
-by at most `K`. -/
+/-- A {lean}`K`-Lipschitz map with $`K \ne 0` multiplies the Hausdorff extended distance between two
+sets by at most {lean}`K`. -/
 theorem hausdorffEDist_image_le (hf : LipschitzWith K f) (hK : K ≠ 0) (s t : Set X) :
     hausdorffEDist (f '' s) (f '' t) ≤ K * hausdorffEDist s t := by
   refine hausdorffEDist_le_of_infEDist ?_ ?_ <;> rintro _ ⟨x, hx, rfl⟩
@@ -318,9 +336,9 @@ theorem hausdorffEDist_image_le (hf : LipschitzWith K f) (hK : K ≠ 0) (s t : S
     exact (hf.infEDist_image_le hK x s).trans
       (mul_le_mul_right (infEDist_le_hausdorffEDist_of_mem hx) _)
 
-/-- A `K`-Lipschitz map multiplies the Hausdorff extended distance between two nonempty sets by at
-most `K`, for every `K`, including `K = 0`, where the points of the image of each set are within
-distance `0` of every point of the image of the other. -/
+/-- A {lean}`K`-Lipschitz map multiplies the Hausdorff extended distance between two nonempty sets
+by at most {lean}`K`, for every {lean}`K`, including $`K = 0`, where the points of the image of each
+set are within distance $`0` of every point of the image of the other. -/
 theorem hausdorffEDist_image_le_of_nonempty (hf : LipschitzWith K f) {s t : Set X}
     (hs : s.Nonempty) (ht : t.Nonempty) :
     hausdorffEDist (f '' s) (f '' t) ≤ K * hausdorffEDist s t := by
@@ -337,9 +355,9 @@ namespace LipschitzWith
 
 open Metric
 
-/-- A `K`-Lipschitz map sending a nonempty set `s` into `t` multiplies the distance to the set by
-at most `K`: `infDist (f x) t ≤ K * infDist x s`. Nonemptiness of `s` is needed, since
-`infDist x ∅ = 0`. -/
+/-- A {lean}`K`-Lipschitz map sending a nonempty set {lean}`s` into {lean}`t` multiplies the
+distance to the set by at most {lean}`K`: {lean}`infDist (f x) t ≤ K * infDist x s`. Nonemptiness of
+{lean}`s` is needed, since {lean}`infDist x ∅ = 0`. -/
 theorem infDist_le_mul_infDist_of_mapsTo {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] {K : ℝ≥0} {f : X → Y} (hf : LipschitzWith K f) {s : Set X} {t : Set Y}
     (hst : MapsTo f s t) (hs : s.Nonempty) (x : X) : infDist (f x) t ≤ K * infDist x s :=
@@ -347,8 +365,9 @@ theorem infDist_le_mul_infDist_of_mapsTo {X Y : Type*} [PseudoMetricSpace X]
 
 end LipschitzWith
 
-/-- A continuous map `g` from a nonempty compact space into a pseudometric space has a nearest point
-to every `y`: some value `g x` minimises the distance from `y` to the values of `g`. -/
+/-- A continuous map {lean}`g` from a nonempty compact space into a pseudometric space has a nearest
+point to every {lean}`y`: some value $`g(x)` minimises the distance from {lean}`y` to the values of
+{lean}`g`. -/
 theorem Continuous.exists_isMinOn_dist {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
     [Nonempty X] [PseudoMetricSpace Y] {g : X → Y} (hg : Continuous g) (y : Y) :
     ∃ x, IsMinOn (fun z => dist y (g z)) univ x := by
@@ -357,11 +376,12 @@ theorem Continuous.exists_isMinOn_dist {X Y : Type*} [TopologicalSpace X] [Compa
   exact ⟨x, hx⟩
 
 open Metric in
-/-- **Membership in an open set near the zeros of a map is uniform on a compact set.**
+/-- *Membership in an open set near the zeros of a map is uniform on a compact set.*
 
-Let `d` and `A` be continuous on a compact set `K`, where `A` takes values in a pseudometric space,
-and let `A x` lie in an open set `O` at every zero `x ∈ K` of `d`. Then there is `δ > 0` such that,
-at every point `x ∈ K` with `‖d x‖ ≤ δ`, every point within `δ` of `A x` lies in `O`. -/
+Let {lean}`d` and {lean}`A` be continuous on a compact set {lean}`K`, where {lean}`A` takes values
+in a pseudometric space, and let $`A(x)` lie in an open set {lean}`O` at every zero $`x \in K` of
+{lean}`d`. Then there is $`\delta > 0` such that, at every point $`x \in K` with
+$`\|d x\| \le \delta`, every point within $`\delta` of $`A(x)` lies in {lean}`O`. -/
 theorem IsCompact.exists_pos_forall_mem_of_norm_le {X F Y : Type*} [TopologicalSpace X]
     [NormedAddCommGroup F] [PseudoMetricSpace Y] {K : Set X} (hK : IsCompact K) {d : X → F}
     {A : X → Y} (hd : ContinuousOn d K) (hA : ContinuousOn A K) {O : Set Y} (hO : IsOpen O)
@@ -401,8 +421,9 @@ theorem IsCompact.exists_forall_inv_infEDist_le {X : Type*} [PseudoEMetricSpace 
   rw [ENNReal.coe_inv hr.ne']
   exact ENNReal.inv_le_inv.2 hle
 
-/-- For an isometry `ι : Z → E` of a nonempty space, a dense set `D ⊆ Z`, every `y : E` and every
-`r > 0`, there is `z ∈ D` with `dist s z ≤ 2 * dist (ι s) y + r` for every `s : Z`. -/
+/-- For an isometry $`\iota : Z \to E` of a nonempty space, a dense set $`D \subseteq Z`, every
+$`y : E` and every $`r > 0`, there is $`z \in D` with
+$`\operatorname{dist}(s, z) \le 2 \cdot \operatorname{dist}(\iota(s), y) + r` for every $`s : Z`. -/
 theorem Isometry.exists_mem_dist_le_two_mul_dist_add {Z E : Type*} [PseudoMetricSpace Z]
     [PseudoMetricSpace E] [Nonempty Z] {ι : Z → E} (hι : Isometry ι) {D : Set Z} (hD : Dense D)
     (y : E) {r : ℝ} (hr : 0 < r) :

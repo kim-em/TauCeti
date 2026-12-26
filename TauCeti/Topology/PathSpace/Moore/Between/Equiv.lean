@@ -9,23 +9,25 @@ public import TauCeti.Topology.PathSpace.Moore.Between.Basic
 public import TauCeti.Topology.PathSpace.Moore.Truncate
 public import Mathlib.Topology.Homotopy.Equiv
 
+set_option doc.verso true
+
 /-!
 # Concatenation equivalences of Moore path spaces
 
-Prepending a chosen Moore path from `a` to `b` gives a homotopy equivalence from the paths
-from `b` to `c` to the paths from `a` to `c`. Its inverse prepends the reversed path.
+Prepending a chosen Moore path from $`a` to $`b` gives a homotopy equivalence from the paths
+from $`b` to $`c` to the paths from $`a` to $`c`. Its inverse prepends the reversed path.
 The inverse homotopies shrink a path followed by its reversal by truncating the outward leg.
 Both concatenation maps and the inverse homotopies commute strictly with the right action of
-loops at `c`.
+loops at $`c`.
 
-In particular, the space of paths from `a` to `b` is right-equivariantly homotopy equivalent
-to the Moore loops at `b`, after choosing a path from `a` to `b`. This is the topological input
+In particular, the space of paths from $`a` to $`b` is right-equivariantly homotopy equivalent
+to the Moore loops at $`b`, after choosing a path from $`a` to $`b`. This is the topological input
 for the chain bimodules used to change basepoints in DG local systems. No concatenation with
 a reversed path is asserted to equal a constant path: its duration is generally nonzero.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/

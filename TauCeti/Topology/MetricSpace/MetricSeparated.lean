@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Topology.MetricSpace.MetricSeparated
 public import Mathlib.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable separated sets are countable
 
-A set `s` in a pseudo-extended-metric space is `ε`-separated (`Metric.IsSeparated ε s`) if any two
-of its distinct points are at extended distance greater than `ε`. For `ε ≠ 0` such a set is
-countable as soon as it is separable (`Metric.IsSeparated.countable_of_isSeparable`): each of its
-points has a point of a fixed countable dense set within `ε / 2`, and two points of `s` sharing
-that point are within `ε` of each other, hence equal.
+A set $`s` in a pseudo-extended-metric space is $`\varepsilon`-separated
+({name}`Metric.IsSeparated` of $`\varepsilon` and $`s`) if any two of its distinct points are at
+extended distance greater than $`\varepsilon`. For
+$`\varepsilon \ne 0` such a set is countable as soon as it is separable
+({forward}`Metric.IsSeparated.countable_of_isSeparable`): each of its points has a point of a fixed
+countable dense set within $`\varepsilon / 2`, and two points of $`s` sharing that point are within
+$`\varepsilon` of each other, hence equal.
 
-Without separability this fails: in `ℓ^∞(ℕ)` the indicator functions of the subsets of `ℕ` form an
-uncountable `1 / 2`-separated set. This is why a function with uncountably many values that are
-pairwise far apart cannot be strongly measurable.
+Without separability this fails: in $`\mathcal{l}^{\infty}(\mathbb{N})` the indicator functions of
+the subsets of $`\mathbb{N}` form an uncountable $`1 / 2`-separated set. This is why a function with
+uncountably many values that are pairwise far apart cannot be strongly measurable.
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace Metric
 
 variable {X : Type*} [PseudoEMetricSpace X] {ε : ℝ≥0∞} {s : Set X}
 
-/-- **A separable `ε`-separated set is countable**, for `ε ≠ 0`. -/
+/-- *A separable {lean}`ε`-separated set is countable*, for $`\varepsilon \ne 0`. -/
 theorem IsSeparated.countable_of_isSeparable (hs : IsSeparated ε s) (hε : ε ≠ 0)
     (hsep : IsSeparable s) : s.Countable := by
   obtain ⟨c, hc, hsc⟩ := hsep

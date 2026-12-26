@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Topology and continuous homomorphisms in `ℝ≥0`
+# Topology and continuous homomorphisms in $`\mathbb{R}\ge0`
 
-The real half-line `[0, ∞)` is isometric to `ℝ≥0`
-(`NNReal.isometryEquivFromIciZero`).
+The real half-line $`[0, \infty)` is isometric to $`\mathbb{R}\ge0`
+({forward}`NNReal.isometryEquivFromIciZero`).
 
-For `0 < c`, the maps `t ↦ (c + t)⁻¹` and `t ↦ t * (c + t)⁻¹` are continuous on `ℝ≥0`
-(`NNReal.continuous_inv_add`, `NNReal.continuous_mul_inv_add`).
+For $`0 < c`, the maps $`t \mapsto (c + t)^{-1}` and $`t \mapsto t \cdot (c + t)^{-1}` are
+continuous on $`\mathbb{R}\ge0` ({forward}`NNReal.continuous_inv_add`,
+{forward}`NNReal.continuous_mul_inv_add`).
 
-The truncation `Real.toNNReal` maps `𝓝[>] 0` into `𝓝[≠] 0`
-(`Real.tendsto_toNNReal_nhdsGT_zero_nhdsNE`), so a limit as a nonnegative scale `γ → 0` with
-`γ ≠ 0` can be read off along a real parameter `y → 0⁺`.
+The truncation {name}`Real.toNNReal` maps $`\mathcal{N}[>] 0` into $`\mathcal{N}[\ne] 0`
+({forward}`Real.tendsto_toNNReal_nhdsGT_zero_nhdsNE`), so a limit as a nonnegative scale
+$`\gamma \to 0` with $`\gamma \ne 0` can be read off along a real parameter $`y \to 0^+`.
 
-A homomorphism from a group to `ℝ≥0` that is bounded on a subgroup is trivial there
-(`MonoidHom.eq_one_of_mem_of_forall_le`); in particular a continuous homomorphism from a
-topological group to `ℝ≥0` is trivial on every compact subgroup
-(`MonoidHom.eq_one_of_mem_of_isCompact`).
+A homomorphism from a group to $`\mathbb{R}\ge0` that is bounded on a subgroup is trivial there
+({forward}`MonoidHom.eq_one_of_mem_of_forall_le`); in particular a continuous homomorphism from a
+topological group to $`\mathbb{R}\ge0` is trivial on every compact subgroup
+({forward}`MonoidHom.eq_one_of_mem_of_isCompact`).
 
 ## References
 
@@ -39,7 +43,7 @@ open scoped NNReal Topology
 
 namespace NNReal
 
-/-- The isometry from the nonnegative real half-line to `ℝ≥0`. -/
+/-- The isometry from the nonnegative real half-line to $`\mathbb{R}\ge0`. -/
 def isometryEquivFromIciZero : Set.Ici (0 : ℝ) ≃ᵢ ℝ≥0 where
   toFun s := ⟨s.val, s.property⟩
   invFun t := ⟨(t : ℝ), t.coe_nonneg⟩
@@ -58,14 +62,15 @@ def isometryEquivFromIciZero : Set.Ici (0 : ℝ) ≃ᵢ ℝ≥0 where
     (isometryEquivFromIciZero.symm t : ℝ) = (t : ℝ) :=
   (rfl)
 
-/-- For a positive `c : ℝ≥0`, the shifted reciprocal `t ↦ (c + t)⁻¹` is continuous on `ℝ≥0`. -/
+/-- For a positive $`c : \mathbb{R}\ge0`, the shifted reciprocal $`t \mapsto (c + t)^{-1}` is
+continuous on $`\mathbb{R}\ge0`. -/
 @[fun_prop]
 theorem continuous_inv_add {c : ℝ≥0} (hc : 0 < c) :
     Continuous (fun t : ℝ≥0 ↦ (c + t)⁻¹) :=
   (continuous_const.add continuous_id).inv₀ fun t ↦ (add_pos_of_pos_of_nonneg hc t.val_nonneg).ne'
 
-/-- For a positive `c : ℝ≥0`, the bounded rational map `t ↦ t * (c + t)⁻¹` is continuous on
-`ℝ≥0`. -/
+/-- For a positive $`c : \mathbb{R}\ge0`, the bounded rational map $`t \mapsto t \cdot (c + t)^{-1}`
+is continuous on $`\mathbb{R}\ge0`. -/
 @[fun_prop]
 theorem continuous_mul_inv_add {c : ℝ≥0} (hc : 0 < c) :
     Continuous (fun t : ℝ≥0 ↦ t * (c + t)⁻¹) :=
@@ -73,14 +78,16 @@ theorem continuous_mul_inv_add {c : ℝ≥0} (hc : 0 < c) :
 
 end NNReal
 
-/-- As `y → 0⁺` in `ℝ`, `y.toNNReal` tends to `0` in `ℝ≥0` while staying nonzero. -/
+/-- As $`y \to 0^+` in $`\mathbb{R}`, {name}`Real.toNNReal` of $`y` tends to $`0` in
+$`\mathbb{R}\ge0` while staying nonzero. -/
 theorem Real.tendsto_toNNReal_nhdsGT_zero_nhdsNE :
     Tendsto Real.toNNReal (𝓝[>] 0) (𝓝[≠] 0) :=
   tendsto_nhdsWithin_iff.2 ⟨(continuous_real_toNNReal.tendsto' 0 0 (by simp)).mono_left
     nhdsWithin_le_nhds, eventually_nhdsWithin_of_forall fun _ hy ↦ (Real.toNNReal_pos.2 hy).ne'⟩
 
-/-- A homomorphism `f : H →* ℝ≥0` that is bounded on a subgroup `K` is `1` on `K`: a value
-`f k > 1` would have the unbounded powers `f (k ^ n)`, and `f k * f k⁻¹ = 1`. -/
+/-- A homomorphism {lean}`f : H →* ℝ≥0` that is bounded on a subgroup {lean}`K` is $`1` on
+{lean}`K`: a value {lean}`f k > 1` would have the unbounded powers $`f (k^n)`, and
+{lean}`f k * f k⁻¹ = 1`. -/
 theorem MonoidHom.eq_one_of_mem_of_forall_le {H : Type*} [Group H] (f : H →* ℝ≥0)
     {K : Subgroup H} {M : ℝ≥0} (hM : ∀ k ∈ K, f k ≤ M) {k : H} (hk : k ∈ K) : f k = 1 := by
   have h_le (x : H) (hx : x ∈ K) : f x ≤ 1 := by
@@ -92,8 +99,8 @@ theorem MonoidHom.eq_one_of_mem_of_forall_le {H : Type*} [Group H] (f : H →* �
     _ ≤ f k * 1 := by gcongr; exact h_le _ (inv_mem hk)
     _ = f k := mul_one _
 
-/-- A continuous homomorphism `f : H →* ℝ≥0` is trivial on every compact subgroup: its image is
-compact, hence bounded (`MonoidHom.eq_one_of_mem_of_forall_le`). -/
+/-- A continuous homomorphism {lean}`f : H →* ℝ≥0` is trivial on every compact subgroup: its image
+is compact, hence bounded ({name}`MonoidHom.eq_one_of_mem_of_forall_le`). -/
 theorem MonoidHom.eq_one_of_mem_of_isCompact {H : Type*} [Group H] [TopologicalSpace H]
     (f : H →* ℝ≥0) (hf : Continuous f) {K : Subgroup H} (hK : IsCompact (K : Set H)) {k : H}
     (hk : k ∈ K) : f k = 1 := by

@@ -13,40 +13,46 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.DimensionUpperBound
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Hutchinson
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimensions of Cantor sets
 
-For `0 < c ≤ 1/2`, the symmetric Cantor set of ratio `c` is the nonempty compact set `K ⊆ ℝ` with
-`K = c • K ∪ (c • K + (1 - c))`: it is obtained from `[0, 1]` by keeping, at each step, the
-two outer intervals of proportion `c` of each interval. This file proves that its Hausdorff
-dimension and both of its box-counting dimensions equal `log 2 / log (1 / c)`, and deduces the
-values `log 2 / log 3` for Mathlib's middle-thirds `cantorSet`, which is the case `c = 1/3`.
+For $`0 < c \le 1/2`, the symmetric Cantor set of ratio $`c` is the nonempty compact set
+$`K \subseteq \mathbb{R}` with $`K = c \cdot K \cup (c \cdot K + (1 - c))`: it is obtained from
+$`[0, 1]` by keeping, at each step, the two outer intervals of proportion $`c` of each interval.
+This file proves that its Hausdorff dimension and both of its box-counting dimensions equal
+$`\log 2 / \log (1 / c)`, and deduces the values $`\log 2 / \log 3` for Mathlib's middle-thirds
+{name}`cantorSet`, which is the case $`c = 1/3`.
 
 ## Main statements
 
-* `TauCeti.dimH_symmetricCantor`, `TauCeti.lowerBoxDim_symmetricCantor`,
-  `TauCeti.upperBoxDim_symmetricCantor`: the three dimensions of the symmetric Cantor set of ratio
-  `c` are `log 2 / log c⁻¹`.
-* `TauCeti.dimH_cantorSet`, `TauCeti.lowerBoxDim_cantorSet`, `TauCeti.upperBoxDim_cantorSet`: the
-  three dimensions of `cantorSet` are `log 2 / log 3`.
+* {forward}`TauCeti.dimH_symmetricCantor`, {forward}`TauCeti.lowerBoxDim_symmetricCantor`,
+  {forward}`TauCeti.upperBoxDim_symmetricCantor`: the three dimensions of the symmetric Cantor set
+  of ratio $`c` are $`\log 2 / \log c^{-1}`.
+* {forward}`TauCeti.dimH_cantorSet`, {forward}`TauCeti.lowerBoxDim_cantorSet`,
+  {forward}`TauCeti.upperBoxDim_cantorSet`: the three dimensions of {name}`cantorSet` are
+  $`\log 2 / \log 3`.
 
 ## Implementation notes
 
-The set `K` is the attractor of the similarity system `x ↦ c x`, `x ↦ c x + (1 - c)` on `ℝ`, both
-of ratio `c`, and `s = log 2 / log c⁻¹` is the solution of `2 c ^ s = 1`. The set `K` lies in
-`[0, 1]`, by comparing its least and greatest elements with their images. For `c < 1/2` the two
-images of `K` lie in the disjoint intervals `[0, c]` and `[1 - c, 1]`, so the theorem on
-attractors with disjoint images (`TauCeti.IFS.IsAttractor.dimH_eq_of_disjoint`) gives
-`dimH K = s`. For `c = 1/2` the images touch; then `K = [0, 1]` by uniqueness of the attractor,
-and `s = 1`. In both cases the upper box-counting dimension is at most `s`
-(`TauCeti.IFS.IsAttractor.upperBoxDim_le`) and at least `dimH K`, which pins both box-counting
-dimensions.
+The set $`K` is the attractor of the similarity system $`x \mapsto c x`, $`x \mapsto c x + (1 - c)`
+on $`\mathbb{R}`, both of ratio $`c`, and $`s = \log 2 / \log c^{-1}` is the solution of
+$`2 c^s = 1`. The set $`K` lies in $`[0, 1]`, by comparing its least and greatest elements with
+their images. For $`c < 1/2` the two images of $`K` lie in the disjoint intervals $`[0, c]` and
+$`[1 - c, 1]`, so the theorem on attractors with disjoint images
+({name}`TauCeti.IFS.IsAttractor.dimH_eq_of_disjoint`) gives $`\operatorname{dimH}(K) = s`. For
+$`c = 1/2` the images touch; then $`K = [0, 1]` by uniqueness of the attractor, and $`s = 1`. In
+both cases the upper box-counting dimension is at most $`s`
+({name}`TauCeti.IFS.IsAttractor.upperBoxDim_le`) and at least $`\operatorname{dimH}(K)`, which pins
+both box-counting dimensions.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Example 1.1.3.
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Example 1.1.3.
 -/
 
 public section
@@ -58,8 +64,9 @@ namespace TauCeti
 
 variable {c : ℝ} {K : Set ℝ}
 
-/-- The similarity system `x ↦ c x`, `x ↦ c x + (1 - c)` on `ℝ`, with both ratios equal to `c`.
-For `c ≤ 1/2` its attractor is the symmetric Cantor set of ratio `c`. -/
+/-- The similarity system $`x \mapsto c x`, $`x \mapsto c x + (1 - c)` on $`\mathbb{R}`, with both
+ratios equal to {lean}`c`. For $`c \le 1/2` its attractor is the symmetric Cantor set of ratio
+{lean}`c`. -/
 private noncomputable def cantorIFS (c : ℝ) (hc₀ : 0 < c) (hc₁ : c < 1) : IFS Bool ℝ where
   toFun b := cond b (fun x ↦ c * x + (1 - c)) (fun x ↦ c * x)
   ratio _ := c.toNNReal
@@ -95,15 +102,15 @@ private theorem iUnion_cantorIFS_image (hc₀ : 0 < c) (hc₁ : c < 1) (A : Set 
     cases b <;> simp only [cantorIFS_apply_false, cantorIFS_apply_true, Bool.cond_false,
       Bool.cond_true]
 
-/-- A nonempty compact set equal to the union of its images under `x ↦ c x` and
-`x ↦ c x + (1 - c)` is an attractor of `cantorIFS c`. -/
+/-- A nonempty compact set equal to the union of its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` is an attractor of {lean}`cantorIFS c`. -/
 private theorem isAttractor_cantorIFS (hc₀ : 0 < c) (hc₁ : c < 1) (hK : IsCompact K)
     (hne : K.Nonempty) (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
     (cantorIFS c hc₀ hc₁).IsAttractor K :=
   ⟨hK, hne, (iUnion_cantorIFS_image hc₀ hc₁ K).trans heq⟩
 
-/-- The exponent `log 2 / log c⁻¹` solves the Moran equation `c ^ s + c ^ s = 1` of
-`cantorIFS c`. -/
+/-- The exponent $`\log 2 / \log c^{-1}` solves the Moran equation $`c^s + c^s = 1` of
+{lean}`cantorIFS c`. -/
 private theorem sum_cantorIFS_ratio_rpow (hc₀ : 0 < c) (hc₁ : c < 1) :
     ∑ b, (cantorIFS c hc₀ hc₁).ratio b ^ (Real.log 2 / Real.log c⁻¹) = 1 := by
   have hlog : Real.log c ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one hc₀ hc₁.ne
@@ -117,8 +124,8 @@ private theorem sum_cantorIFS_ratio_rpow (hc₀ : 0 < c) (hc₁ : c < 1) :
   rw [Real.coe_toNNReal _ hc₀.le, hpow]
   norm_num
 
-/-- A nonempty compact set equal to the union of its images under `x ↦ c x` and
-`x ↦ c x + (1 - c)`, for `0 < c < 1`, lies in `[0, 1]`. -/
+/-- A nonempty compact set equal to the union of its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)`, for $`0 < c < 1`, lies in $`[0, 1]`. -/
 private theorem subset_Icc_of_eq_union_image (hc₀ : 0 < c) (hc₁ : c < 1) (hK : IsCompact K)
     (hne : K.Nonempty) (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
     K ⊆ Icc 0 1 := by
@@ -133,8 +140,8 @@ private theorem subset_Icc_of_eq_union_image (hc₀ : 0 < c) (hc₁ : c < 1) (hK
       nlinarith
   exact fun x hx ↦ ⟨hm.trans (csInf_le hK.bddBelow hx), (le_csSup hK.bddAbove hx).trans hM⟩
 
-/-- The symmetric Cantor set of ratio `c < 1/2`: its images under `x ↦ c x` and
-`x ↦ c x + (1 - c)` are disjoint. -/
+/-- The symmetric Cantor set of ratio $`c < 1/2`: its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` are disjoint. -/
 private theorem pairwise_disjoint_cantorIFS_image (hc₀ : 0 < c) (hc : c < 1 / 2)
     (hK : IsCompact K) (hne : K.Nonempty)
     (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
@@ -152,9 +159,10 @@ private theorem pairwise_disjoint_cantorIFS_image (hc₀ : 0 < c) (hc : c < 1 / 
   cases i <;> cases j
   exacts [absurd rfl hij, hd.symm, hd, absurd rfl hij]
 
-/-- *The Hausdorff dimension of a symmetric Cantor set.* For `0 < c ≤ 1/2`, a nonempty compact set
-`K ⊆ ℝ` equal to the union of its images under `x ↦ c x` and `x ↦ c x + (1 - c)` has Hausdorff
-dimension `log 2 / log c⁻¹`. For `c = 1/2` the set is `[0, 1]`. -/
+/-- _The Hausdorff dimension of a symmetric Cantor set._ For $`0 < c \le 1/2`, a nonempty compact
+set $`K \subseteq \mathbb{R}` equal to the union of its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` has Hausdorff dimension $`\log 2 / \log c^{-1}`. For $`c = 1/2` the set
+is $`[0, 1]`. -/
 theorem dimH_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsCompact K)
     (hne : K.Nonempty) (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
     dimH K = ENNReal.ofReal (Real.log 2 / Real.log c⁻¹) := by
@@ -171,9 +179,9 @@ theorem dimH_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsCompact 
       Real.dimH_of_nonempty_interior (by simp [interior_Icc]), Module.finrank_self]
     norm_num
 
-/-- *The upper box-counting dimension of a symmetric Cantor set.* For `0 < c ≤ 1/2`, a nonempty
-compact set `K ⊆ ℝ` equal to the union of its images under `x ↦ c x` and `x ↦ c x + (1 - c)` has
-upper box-counting dimension `log 2 / log c⁻¹`. -/
+/-- _The upper box-counting dimension of a symmetric Cantor set._ For $`0 < c \le 1/2`, a nonempty
+compact set $`K \subseteq \mathbb{R}` equal to the union of its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` has upper box-counting dimension $`\log 2 / \log c^{-1}`. -/
 theorem upperBoxDim_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsCompact K)
     (hne : K.Nonempty) (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
     upperBoxDim K = ENNReal.ofReal (Real.log 2 / Real.log c⁻¹) :=
@@ -182,9 +190,9 @@ theorem upperBoxDim_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsC
       (sum_cantorIFS_ratio_rpow hc₀ _))
     ((dimH_symmetricCantor hc₀ hc hK hne heq).symm.trans_le (dimH_le_upperBoxDim K))
 
-/-- *The lower box-counting dimension of a symmetric Cantor set.* For `0 < c ≤ 1/2`, a nonempty
-compact set `K ⊆ ℝ` equal to the union of its images under `x ↦ c x` and `x ↦ c x + (1 - c)` has
-lower box-counting dimension `log 2 / log c⁻¹`. -/
+/-- _The lower box-counting dimension of a symmetric Cantor set._ For $`0 < c \le 1/2`, a nonempty
+compact set $`K \subseteq \mathbb{R}` equal to the union of its images under $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` has lower box-counting dimension $`\log 2 / \log c^{-1}`. -/
 theorem lowerBoxDim_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsCompact K)
     (hne : K.Nonempty) (heq : (fun x ↦ c * x) '' K ∪ (fun x ↦ c * x + (1 - c)) '' K = K) :
     lowerBoxDim K = ENNReal.ofReal (Real.log 2 / Real.log c⁻¹) :=
@@ -192,29 +200,29 @@ theorem lowerBoxDim_symmetricCantor (hc₀ : 0 < c) (hc : c ≤ 1 / 2) (hK : IsC
     (lowerBoxDim_le_upperBoxDim.trans_eq (upperBoxDim_symmetricCantor hc₀ hc hK hne heq))
     ((dimH_symmetricCantor hc₀ hc hK hne heq).symm.trans_le (dimH_le_lowerBoxDim K))
 
-/-- Mathlib's `cantorSet_eq_union_halves`, with the maps written as `x ↦ c x` and
-`x ↦ c x + (1 - c)` for `c = 1/3`. -/
+/-- Mathlib's {name}`cantorSet_eq_union_halves`, with the maps written as $`x \mapsto c x` and
+$`x \mapsto c x + (1 - c)` for $`c = 1/3`. -/
 private theorem cantorSet_eq_union_image :
     (fun x ↦ 1 / 3 * x) '' cantorSet ∪ (fun x ↦ 1 / 3 * x + (1 - 1 / 3)) '' cantorSet =
       cantorSet := by
   conv_rhs => rw [cantorSet_eq_union_halves]
   congr 1 <;> exact image_congr fun x _ ↦ by ring
 
-/-- *The Hausdorff dimension of the Cantor set.* The middle-thirds Cantor set has Hausdorff
-dimension `log 2 / log 3`. -/
+/-- _The Hausdorff dimension of the Cantor set._ The middle-thirds Cantor set has Hausdorff
+dimension $`\log 2 / \log 3`. -/
 theorem dimH_cantorSet : dimH cantorSet = ENNReal.ofReal (Real.log 2 / Real.log 3) := by
   simpa using dimH_symmetricCantor (by norm_num) (by norm_num) isCompact_cantorSet
     ⟨0, zero_mem_cantorSet⟩ cantorSet_eq_union_image
 
-/-- *The upper box-counting dimension of the Cantor set.* The middle-thirds Cantor set has upper
-box-counting dimension `log 2 / log 3`. -/
+/-- _The upper box-counting dimension of the Cantor set._ The middle-thirds Cantor set has upper
+box-counting dimension $`\log 2 / \log 3`. -/
 theorem upperBoxDim_cantorSet :
     upperBoxDim cantorSet = ENNReal.ofReal (Real.log 2 / Real.log 3) := by
   simpa using upperBoxDim_symmetricCantor (by norm_num) (by norm_num) isCompact_cantorSet
     ⟨0, zero_mem_cantorSet⟩ cantorSet_eq_union_image
 
-/-- *The lower box-counting dimension of the Cantor set.* The middle-thirds Cantor set has lower
-box-counting dimension `log 2 / log 3`. -/
+/-- _The lower box-counting dimension of the Cantor set._ The middle-thirds Cantor set has lower
+box-counting dimension $`\log 2 / \log 3`. -/
 theorem lowerBoxDim_cantorSet :
     lowerBoxDim cantorSet = ENNReal.ofReal (Real.log 2 / Real.log 3) := by
   simpa using lowerBoxDim_symmetricCantor (by norm_num) (by norm_num) isCompact_cantorSet

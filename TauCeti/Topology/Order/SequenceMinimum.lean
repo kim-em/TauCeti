@@ -11,11 +11,13 @@ import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Attainment of a sequence minimum from a lower barrier
 
-A sequence bounded below by a sequence converging to `c` attains its minimum if it
-has values at most `c` arbitrarily far out. This allows a converging lower barrier
+A sequence bounded below by a sequence converging to $`c` attains its minimum if it
+has values at most $`c` arbitrarily far out. This allows a converging lower barrier
 to certify attainment without requiring convergence of the sequence itself.
 A real sequence tending to zero with a value greater than one has a last maximizing
 index; this is useful in dominant-term arguments for ultrametric sums.

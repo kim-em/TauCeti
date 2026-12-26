@@ -12,6 +12,8 @@ public import TauCeti.Dynamics.BirkhoffSum.Cyclic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Centers of finite orbit energies
 
@@ -21,7 +23,7 @@ the distance of a minimizer. For a periodic motion, orbit-sum invariance gives a
 minimizer; the same energy bound keeps both points inside the ball.
 
 These are the compact minimization and periodicity steps in the finite-orbit argument for
-injectivity estimates in Morgan--Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+injectivity estimates in Morgan--Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 Strict convexity along geodesics is a separate geometric input.
 
 Public formalization references:
@@ -61,7 +63,7 @@ theorem exists_isMinOn_sum_dist_sq {p : X} {r : ℝ}
       Finset.single_le_sum (fun i _ ↦ sq_nonneg (dist (A i y) p)) (Finset.mem_univ i₀)
 
 /-- A fixed-point-free periodic motion has two distinct minimizers of its orbit energy.
-An energy bound at the center places both minimizers within `ρ` of the center, so both remain
+An energy bound at the center places both minimizers within {lean}`ρ` of the center, so both remain
 in the original minimizing ball. No displacement estimate is required. -/
 theorem exists_ne_isMinOn_birkhoffSum_dist_sq {p : X} {m : ℕ} {r ρ : ℝ}
     (hcompact : IsCompact (Metric.closedBall p r)) (hm : 0 < m)

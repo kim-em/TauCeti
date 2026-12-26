@@ -8,21 +8,26 @@ module
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection of a closed real interval
 
-The reflection `y ↦ a + b - y` of `[a, b]` is a strictly decreasing involutive homeomorphism.
-For `[0, 1]` it is Mathlib's `unitInterval.symmHomeomorph`.
+The reflection $`y \mapsto a + b - y` of $`[a, b]` is a strictly decreasing involutive
+homeomorphism. For $`[0, 1]` it is Mathlib's
+{name (scope := "Mathlib.Topology.UnitInterval")}`unitInterval.symmHomeomorph`.
 
 ## Main definitions
 
-* `TauCeti.iccReflect a b`: the reflection `y ↦ a + b - y` of `[a, b]`.
+* {forward_lean}`TauCeti.iccReflect a b`: the reflection $`y \mapsto a + b - y` of $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.iccReflect_iccReflect`, `TauCeti.iccReflect_symm`: the reflection is an involution.
-* `TauCeti.strictAnti_iccReflect`: the reflection is strictly decreasing.
+* {forward}`TauCeti.iccReflect_iccReflect`, {forward}`TauCeti.iccReflect_symm`: the reflection is an
+  involution.
+* {forward}`TauCeti.strictAnti_iccReflect`: the reflection is strictly decreasing.
 -/
 
 public section
@@ -33,7 +38,8 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- The reflection `y ↦ a + b - y` of `[a, b]`, a strictly decreasing involutive homeomorphism. -/
+/-- The reflection $`y \mapsto a + b - y` of $`[a, b]`, a strictly decreasing involutive
+homeomorphism. -/
 def iccReflect (a b : ℝ) : Icc a b ≃ₜ Icc a b where
   toFun y := ⟨a + b - y, by constructor <;> linarith [y.property.1, y.property.2]⟩
   invFun y := ⟨a + b - y, by constructor <;> linarith [y.property.1, y.property.2]⟩

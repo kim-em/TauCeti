@@ -9,6 +9,9 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable ranges and locally constant maps
@@ -19,16 +22,16 @@ when their domain is locally connected.
 
 ## Main results
 
-* `IsLocallyConstant.range_countable`: countability of a locally constant range.
-* `Continuous.isLocallyConstant_of_countable_range`: local constancy of continuous maps with
-  countable range.
-* `Continuous.isLocallyConstant_of_range_subset`: the same conclusion when the range is contained
-  in that of a locally constant map on a Lindelof space.
+* {forward}`IsLocallyConstant.range_countable`: countability of a locally constant range.
+* {forward}`Continuous.isLocallyConstant_of_countable_range`: local constancy of continuous maps
+  with countable range.
+* {forward}`Continuous.isLocallyConstant_of_range_subset`: the same conclusion when the range is
+  contained in that of a locally constant map on a Lindelof space.
 
 ## References
 
-* `Mathlib.Topology.Compactness.Lindelof`, for countability of discrete Lindelof spaces.
-* `Set.Countable.isTotallyDisconnected`, for countable subsets of completely regular spaces.
+* {module}`Mathlib.Topology.Compactness.Lindelof`, for countability of discrete Lindelof spaces.
+* {name}`Set.Countable.isTotallyDisconnected`, for countable subsets of completely regular spaces.
 -/
 
 public section

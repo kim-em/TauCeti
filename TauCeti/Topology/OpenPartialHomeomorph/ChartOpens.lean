@@ -10,29 +10,39 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import Mathlib.Topology.Sets.Opens
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of opens and preimages of balls under an open partial homeomorphism
 
-When `e : X → Y` is a chart of a manifold, open sets of `X` inside the chart source are read as
-open sets of the model space `Y`, where function spaces such as Bergman spaces live; balls of a
-metric model space pull back to coordinate balls of `X`. This file records both operations as
-`Opens` and shows that they carry relatively compact inclusions, so that model-space function
-spaces can be indexed by them and nested covers by coordinate balls can be built.
+When $`e : X \to Y` is a chart of a manifold, open sets of $`X` inside the chart source are read as
+open sets of the model space $`Y`, where function spaces such as Bergman spaces live; balls of a
+metric model space pull back to coordinate balls of $`X`. This file records both operations as
+{name}`TopologicalSpace.Opens` and shows that they carry relatively compact inclusions, so that
+model-space function spaces can be indexed by them and nested covers by coordinate balls can be
+built.
 
-* `OpenPartialHomeomorph.imageOpens`: the open `e '' (e.source ∩ V)` of `Y` for an open `V` of
-  `X`, written as `e.target ∩ e.symm ⁻¹' V`. When `Y` is R₁ and `closure V'` is compact and
-  lies in `e.source`, `e.imageOpens V'` has compact closure
-  (`OpenPartialHomeomorph.isCompact_closure_imageOpens`), contained in `e.imageOpens V` whenever
-  `closure V' ⊆ V` (`OpenPartialHomeomorph.closure_imageOpens_subset`). For every measure finite
-  on compact sets, if `closure V'` is compact and inside `e.source`, the image has finite
-  measure without any separation or Borel hypothesis on `Y`
-  (`OpenPartialHomeomorph.isFiniteMeasure_restrict_imageOpens`).
-* `OpenPartialHomeomorph.preimageBall`: for a pseudometric codomain, the coordinate ball
-  `e.source ∩ e ⁻¹' ball c r`, which is `e.symm.imageOpens (ball c r)`. When `X` is R₁,
-  `Y` is proper and `closedBall c r ⊆ e.target`, its closure is compact
-  (`OpenPartialHomeomorph.isCompact_closure_preimageBall`) and lies in the coordinate ball of any
-  larger radius (`OpenPartialHomeomorph.closure_preimageBall_subset`).
+* {forward}`OpenPartialHomeomorph.imageOpens`: the open $`e(\operatorname{source}(e) \cap V)` of
+  $`Y` for an open $`V` of $`X`, written as
+  $`\operatorname{target}(e) \cap \operatorname{symm}(e)^{-1}(V)`. When $`Y` is R₁ and
+  $`\operatorname{closure}(V')` is compact and lies in {name}`PartialEquiv.source` of $`e`,
+  {forward}`OpenPartialHomeomorph.imageOpens` of $`e` and $`V'` has compact closure
+  ({forward}`OpenPartialHomeomorph.isCompact_closure_imageOpens`), contained in
+  {forward}`OpenPartialHomeomorph.imageOpens` of $`e` and $`V` whenever
+  $`\operatorname{closure}(V') \subseteq V`
+  ({forward}`OpenPartialHomeomorph.closure_imageOpens_subset`). For every measure finite on compact
+  sets, if $`\operatorname{closure}(V')` is compact and inside {name}`PartialEquiv.source` of $`e`,
+  the image has finite measure without any separation or Borel hypothesis on $`Y`
+  ({forward}`OpenPartialHomeomorph.isFiniteMeasure_restrict_imageOpens`).
+* {forward}`OpenPartialHomeomorph.preimageBall`: for a pseudometric codomain, the coordinate ball
+  $`\operatorname{source}(e) \cap e^{-1}(\operatorname{ball}(c, r))`, which is
+  $`\operatorname{imageOpens}(\operatorname{symm}(e), \operatorname{ball}(c, r))`. When $`X` is R₁,
+  $`Y` is proper and $`\operatorname{closedBall}(c, r) \subseteq \operatorname{target}(e)`, its
+  closure is compact ({forward}`OpenPartialHomeomorph.isCompact_closure_preimageBall`) and lies in
+  the coordinate ball of any larger radius
+  ({forward}`OpenPartialHomeomorph.closure_preimageBall_subset`).
 -/
 
 public noncomputable section
@@ -43,13 +53,14 @@ namespace OpenPartialHomeomorph
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-! ### Images of opens -/
+/-! ## Images of opens -/
 
 section Image
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- The open `e '' (e.source ∩ V)` of the codomain, written as `e.target ∩ e.symm ⁻¹' V`. -/
+/-- The open {lean}`e '' (e.source ∩ V)` of the codomain, written as
+{lean}`e.target ∩ e.symm ⁻¹' V`. -/
 def imageOpens (e : OpenPartialHomeomorph X Y) (V : Opens X) : Opens Y :=
   ⟨e.target ∩ e.symm ⁻¹' V, e.isOpen_inter_preimage_symm V.isOpen⟩
 
@@ -67,13 +78,13 @@ theorem imageOpens_mono (h : V ≤ V') : e.imageOpens V ≤ e.imageOpens V' :=
 theorem imageOpens_subset_target : (e.imageOpens V : Set Y) ⊆ e.target :=
   inter_subset_left
 
-/-- A point of `V` in the source of `e` maps to a point of `e.imageOpens V`. -/
+/-- A point of {lean}`V` in the source of {lean}`e` maps to a point of {lean}`e.imageOpens V`. -/
 theorem map_mem_imageOpens {x : X} (hxe : x ∈ e.source) (hx : x ∈ V) :
     e x ∈ e.imageOpens V :=
   mem_imageOpens.2 ⟨e.map_source hxe, by rwa [e.left_inv hxe]⟩
 
-/-- If `closure V'` is compact and lies in `e.source`, the closure of `e.imageOpens V'` lies in the
-image of `closure V'`. -/
+/-- If $`\operatorname{closure}(V')` is compact and lies in {lean}`e.source`, the closure of
+{lean}`e.imageOpens V'` lies in the image of $`\operatorname{closure}(V')`. -/
 theorem closure_imageOpens_subset_image [R1Space Y] (hK : IsCompact (closure (V' : Set X)))
     (hKe : closure (V' : Set X) ⊆ e.source) :
     closure (e.imageOpens V' : Set Y) ⊆ e '' closure (V' : Set X) :=
@@ -82,7 +93,8 @@ theorem closure_imageOpens_subset_image [R1Space Y] (hK : IsCompact (closure (V'
       ((hK.image_of_continuousOn (e.continuousOn.mono hKe)).closure_subset_of_isOpen
         e.open_target (e.mapsTo.mono_left hKe).image_subset))
 
-/-- If `closure V'` is compact and lies in `e.source`, `e.imageOpens V'` has compact closure. -/
+/-- If $`\operatorname{closure}(V')` is compact and lies in {lean}`e.source`,
+{lean}`e.imageOpens V'` has compact closure. -/
 theorem isCompact_closure_imageOpens [R1Space Y] (hK : IsCompact (closure (V' : Set X)))
     (hKe : closure (V' : Set X) ⊆ e.source) :
     IsCompact (closure (e.imageOpens V' : Set Y)) :=
@@ -102,8 +114,8 @@ theorem isFiniteMeasure_restrict_imageOpens [MeasurableSpace Y]
       (fun y hy ↦ ⟨e.symm y, subset_closure hy.2, e.right_inv hy.1⟩)
       (hK.image_of_continuousOn (e.continuousOn.mono hKe)).measure_ne_top
 
-/-- If `closure V'` is compact and lies in `V` and in `e.source`, the closure of `e.imageOpens V'`
-lies in `e.imageOpens V`. -/
+/-- If $`\operatorname{closure}(V')` is compact and lies in {lean}`V` and in {lean}`e.source`, the
+closure of {lean}`e.imageOpens V'` lies in {lean}`e.imageOpens V`. -/
 theorem closure_imageOpens_subset [R1Space Y] (hK : IsCompact (closure (V' : Set X)))
     (hKe : closure (V' : Set X) ⊆ e.source) (hKV : closure (V' : Set X) ⊆ V) :
     closure (e.imageOpens V' : Set Y) ⊆ e.imageOpens V := by
@@ -119,8 +131,8 @@ section Ball
 
 variable {Y : Type*} [PseudoMetricSpace Y] {e : OpenPartialHomeomorph X Y}
 
-/-- The coordinate ball `e.source ∩ e ⁻¹' ball c r`, the image of `e.target ∩ ball c r` under
-`e.symm`. -/
+/-- The coordinate ball $`\operatorname{source}(e) \cap e^{-1}(\operatorname{ball}(c, r))`, the
+image of {lean}`e.target ∩ Metric.ball c r` under {lean}`e.symm`. -/
 def preimageBall (e : OpenPartialHomeomorph X Y) (c : Y) (r : ℝ) : Opens X :=
   e.symm.imageOpens ⟨Metric.ball c r, Metric.isOpen_ball⟩
 
@@ -140,8 +152,8 @@ theorem preimageBall_mono (e : OpenPartialHomeomorph X Y) {c : Y} {r s : ℝ} (h
     e.preimageBall c r ≤ e.preimageBall c s :=
   imageOpens_mono (e := e.symm) (Metric.ball_subset_ball h)
 
-/-- If `closedBall c r` lies in the chart target, the coordinate ball of radius `r` has compact
-closure. -/
+/-- If $`\operatorname{closedBall}(c, r)` lies in the chart target, the coordinate ball of radius
+{lean}`r` has compact closure. -/
 theorem isCompact_closure_preimageBall [R1Space X] [ProperSpace Y] {c : Y} {r : ℝ}
     (hr : Metric.closedBall c r ⊆ e.target) :
     IsCompact (closure (e.preimageBall c r : Set X)) :=
@@ -150,8 +162,8 @@ theorem isCompact_closure_preimageBall [R1Space X] [ProperSpace Y] {c : Y} {r : 
       Metric.closure_ball_subset_closedBall)
     (Metric.closure_ball_subset_closedBall.trans hr)
 
-/-- If `closedBall c r` lies in the chart target, the closure of the coordinate ball of radius `r`
-lies in the coordinate ball of any larger radius. -/
+/-- If $`\operatorname{closedBall}(c, r)` lies in the chart target, the closure of the coordinate
+ball of radius {lean}`r` lies in the coordinate ball of any larger radius. -/
 theorem closure_preimageBall_subset [R1Space X] [ProperSpace Y] {c : Y} {r s : ℝ}
     (hr : Metric.closedBall c r ⊆ e.target) (hrs : r < s) :
     closure (e.preimageBall c r : Set X) ⊆ e.preimageBall c s :=

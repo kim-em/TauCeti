@@ -13,10 +13,12 @@ public import TauCeti.Topology.ConnectedComponents
 
 import TauCeti.Topology.NoetherianSpace.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Irreducible components of spaces homogeneous on closed points
 
-Let `X` be a Noetherian Jacobson space with a family of homeomorphisms transitive on closed
+Let $`X` be a Noetherian Jacobson space with a family of homeomorphisms transitive on closed
 points. Its irreducible components are pairwise disjoint and clopen, and any two components
 are carried to one another by a member of the specified family. In particular they have equal
 Krull dimension. No transitivity on nonclosed points, connectedness or finite dimension is assumed.
@@ -31,7 +33,7 @@ closed-point existence in Jacobson spaces.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.c.
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c.
 -/
 
 public section

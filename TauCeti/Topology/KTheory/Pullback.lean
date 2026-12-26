@@ -8,44 +8,51 @@ module
 public import TauCeti.Topology.KTheory.Basic
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.HomotopyInvariance
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pullback on topological `K⁰` and homotopy invariance
+# Pullback on topological $`K^0` and homotopy invariance
 
-A continuous map `f : C(X, Y)` pulls finite-rank bundles over `Y` back to bundles over `X`, and
+A continuous map $`f : C(X, Y)` pulls finite-rank bundles over $`Y` back to bundles over $`X`, and
 pullback preserves Whitney sums. It therefore induces an additive homomorphism
-`TauCeti.TopologicalKZero.pullback 𝕜 f : K⁰(Y) →+ K⁰(X)`, `[E] ↦ [f* E]`, with no hypothesis on the
-spaces. Pullback along the identity is the identity, pullback along a composite is the composite
-of the pullbacks in the opposite order, and pullback is compatible with the rank homomorphism and
-with its splitting by trivial bundles.
+$`\operatorname{pullback}(\Bbbk, f)`, from $`K^0(Y)` to $`K^0(X)`, $`[E] \mapsto [f^* E]`, with no
+hypothesis on the spaces. Pullback along the identity is the identity, pullback along a composite is
+the composite of the pullbacks in the opposite order, and pullback is compatible with the rank
+homomorphism and with its splitting by trivial bundles.
 
-Over a paracompact R₁ base `X`, for instance a paracompact Hausdorff space, and for real or complex
+Over a paracompact R₁ base $`X`, for instance a paracompact Hausdorff space, and for real or complex
 scalars, pullbacks of bundles along homotopic maps are isomorphic
-(`TauCeti.FiniteRankAtlas.nonempty_pullback_iso_pullback_of_homotopic`), so homotopic maps induce
-the same homomorphism on `K⁰`. Consequently a homotopy equivalence between paracompact R₁ spaces
-induces an isomorphism of their `K⁰` groups, and the `K⁰` of a contractible paracompact R₁ space is
-`ℤ`, by the rank. This applies for instance to `ℝ`, although `ℝ` is not compact.
+({name}`TauCeti.FiniteRankAtlas.nonempty_pullback_iso_pullback_of_homotopic`), so homotopic maps
+induce the same homomorphism on $`K^0`. Consequently a homotopy equivalence between paracompact R₁
+spaces induces an isomorphism of their $`K^0` groups, and the $`K^0` of a contractible paracompact
+R₁ space is $`\mathbb{Z}`, by the rank. This applies for instance to $`\mathbb{R}`, although
+$`\mathbb{R}` is not compact.
 
 ## Main definitions
 
-* `TauCeti.TopologicalKZero.pullback`: the homomorphism `f* : K⁰(Y) →+ K⁰(X)`.
-* `TauCeti.TopologicalKZero.pullbackAddEquiv`: the isomorphism `K⁰(Y) ≃+ K⁰(X)` induced by a
-  homotopy equivalence `X ≃ₕ Y` of paracompact R₁ spaces.
-* `TauCeti.TopologicalKZero.addEquivIntOfContractibleSpace`: `K⁰(X) ≃+ ℤ` for a contractible
-  paracompact R₁ space `X`.
+* {forward}`TauCeti.TopologicalKZero.pullback`: the homomorphism $`f^*`, from $`K^0(Y)` to
+  $`K^0(X)`,.
+* {forward}`TauCeti.TopologicalKZero.pullbackAddEquiv`: the isomorphism $`K^0(Y) \simeq_{+} K^0(X)`
+  induced by a homotopy equivalence $`X \simeq_{h} Y` of paracompact R₁ spaces.
+* {forward}`TauCeti.TopologicalKZero.addEquivIntOfContractibleSpace`:
+  $`K^0(X) \simeq_{+} \mathbb{Z}` for a contractible paracompact R₁ space $`X`.
 
 ## Main results
 
-* `TauCeti.TopologicalKZero.pullback_id`, `TauCeti.TopologicalKZero.pullback_comp`: functoriality.
-* `TauCeti.TopologicalKZero.rankHom_pullback`, `TauCeti.TopologicalKZero.pullback_trivialHom`:
-  compatibility with the rank and with trivial bundles.
-* `TauCeti.TopologicalKZero.pullback_eq_of_homotopic`: homotopic maps out of a paracompact R₁
-  space induce the same homomorphism on `K⁰`.
+* {forward}`TauCeti.TopologicalKZero.pullback_id`,
+  {forward}`TauCeti.TopologicalKZero.pullback_comp`: functoriality.
+* {forward}`TauCeti.TopologicalKZero.rankHom_pullback`,
+  {forward}`TauCeti.TopologicalKZero.pullback_trivialHom`: compatibility with the rank and with
+  trivial bundles.
+* {forward}`TauCeti.TopologicalKZero.pullback_eq_of_homotopic`: homotopic maps out of a paracompact
+  R₁ space induce the same homomorphism on $`K^0`.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, version 2.2 (2017), §2.1, p. 40, for the induced
-  homomorphisms `f*` and their homotopy invariance over a compact Hausdorff base.
+* A. Hatcher, _Vector Bundles and K-Theory_, version 2.2 (2017), §2.1, p. 40, for the induced
+  homomorphisms $`f^*` and their homotopy invariance over a compact Hausdorff base.
 -/
 
 public section
@@ -62,8 +69,9 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
   [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 variable (𝕜) in
-/-- The pullback homomorphism `f* : K⁰(Y) →+ K⁰(X)` induced by a continuous map `f : C(X, Y)`,
-sending the class of a bundle `E` over `Y` to the class of its pullback `f* E` over `X`. -/
+/-- The pullback homomorphism $`f^*`, from $`K^0(Y)` to $`K^0(X)`, induced by a continuous map
+$`f : C(X, Y)`, sending the class of a bundle $`E` over {lean}`Y` to the class of its pullback
+$`f^* E` over {lean}`X`. -/
 noncomputable def pullback (f : C(X, Y)) : TopologicalKZero 𝕜 Y →+ TopologicalKZero 𝕜 X :=
   SplitK0.map (pullbackFunctor 𝕜 f)
 
@@ -79,7 +87,7 @@ theorem pullback_of (f : C(X, Y)) (A : FiniteRankAtlas 𝕜 Y) :
   SplitK0.map_of _ A
 
 variable (𝕜 X) in
-/-- Pullback along the identity is the identity of `K⁰`. -/
+/-- Pullback along the identity is the identity of $`K^0`. -/
 @[simp]
 theorem pullback_id : pullback 𝕜 (ContinuousMap.id X) = AddMonoidHom.id _ := by
   exact (SplitK0.map_congr fun A => ⟨(pullbackFunctorIdIso 𝕜 X).app A⟩).trans SplitK0.map_id
@@ -126,8 +134,8 @@ section Homotopy
 
 variable [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜]
 
-/-- **Homotopy invariance of `K⁰`.** Homotopic maps out of a paracompact R₁ space induce the same
-homomorphism on `K⁰`. -/
+/-- *Homotopy invariance of $`K^0`.* Homotopic maps out of a paracompact R₁ space induce the same
+homomorphism on $`K^0`. -/
 theorem pullback_eq_of_homotopic [R1Space X] [ParacompactSpace X] {f₀ f₁ : C(X, Y)}
     (h : f₀.Homotopic f₁) : pullback 𝕜 f₀ = pullback 𝕜 f₁ :=
   SplitK0.map_congr fun A => A.nonempty_pullback_iso_pullback_of_homotopic h
@@ -135,8 +143,8 @@ theorem pullback_eq_of_homotopic [R1Space X] [ParacompactSpace X] {f₀ f₁ : C
 variable [R1Space X] [ParacompactSpace X] [R1Space Y] [ParacompactSpace Y]
 
 variable (𝕜) in
-/-- A homotopy equivalence `X ≃ₕ Y` of paracompact R₁ spaces induces an isomorphism
-`K⁰(Y) ≃+ K⁰(X)`, by pullback along either of its maps. -/
+/-- A homotopy equivalence {lean}`X ≃ₕ Y` of paracompact R₁ spaces induces an isomorphism
+$`K^0(Y) \simeq_{+} K^0(X)`, by pullback along either of its maps. -/
 noncomputable def pullbackAddEquiv (e : X ≃ₕ Y) : TopologicalKZero 𝕜 Y ≃+ TopologicalKZero 𝕜 X :=
   AddMonoidHom.toAddEquiv (pullback 𝕜 e.toFun) (pullback 𝕜 e.invFun)
     (by rw [← pullback_comp, pullback_eq_of_homotopic e.right_inv, pullback_id])
@@ -163,27 +171,28 @@ variable [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜] [R1Space X] [ParacompactS
   [ContractibleSpace X]
 
 variable (𝕜 X) in
-/-- The `K⁰` of a contractible paracompact R₁ space is `ℤ`, by the rank of a bundle at any point
-(`TauCeti.TopologicalKZero.addEquivIntOfContractibleSpace_apply`). -/
+/-- The $`K^0` of a contractible paracompact R₁ space is $`\mathbb{Z}`, by the rank of a bundle at
+any point ({forward}`TauCeti.TopologicalKZero.addEquivIntOfContractibleSpace_apply`). -/
 noncomputable def addEquivIntOfContractibleSpace : TopologicalKZero 𝕜 X ≃+ ℤ :=
   (pullbackAddEquiv 𝕜 (ContractibleSpace.hequiv_unit X).some).symm.trans
     (rankAddEquivInt 𝕜 Unit)
 
-/-- The isomorphism `K⁰(X) ≃+ ℤ` of a contractible space evaluates the rank at any point. -/
+/-- The isomorphism $`K^0(X) \simeq_{+} \mathbb{Z}` of a contractible space evaluates the rank at
+any point. -/
 theorem addEquivIntOfContractibleSpace_apply (a : TopologicalKZero 𝕜 X) (x : X) :
     addEquivIntOfContractibleSpace 𝕜 X a = rankHom 𝕜 X a x := by
   rw [addEquivIntOfContractibleSpace, AddEquiv.trans_apply, pullbackAddEquiv_symm_apply,
     rankAddEquivInt_apply, rankHom_pullback, LocallyConstant.coe_comap, Function.comp_apply]
   exact (rankHom 𝕜 X a).apply_eq_of_preconnectedSpace _ _
 
-/-- The isomorphism `K⁰(X) ≃+ ℤ` of a contractible space sends the class of a bundle to its rank,
-which is the same at every point. -/
+/-- The isomorphism $`K^0(X) \simeq_{+} \mathbb{Z}` of a contractible space sends the class of a
+bundle to its rank, which is the same at every point. -/
 theorem addEquivIntOfContractibleSpace_of (A : FiniteRankAtlas 𝕜 X) (x : X) :
     addEquivIntOfContractibleSpace 𝕜 X (SplitK0.of A) = A.rank x := by
   rw [addEquivIntOfContractibleSpace_apply _ x, rankHom_of_apply]
 
-/-- The inverse of the isomorphism `K⁰(X) ≃+ ℤ` of a contractible space sends `n` to the class of
-the trivial bundle of rank `n`. -/
+/-- The inverse of the isomorphism $`K^0(X) \simeq_{+} \mathbb{Z}` of a contractible space sends
+{lean}`n` to the class of the trivial bundle of rank {lean}`n`. -/
 @[simp]
 theorem addEquivIntOfContractibleSpace_symm_apply (n : ℤ) :
     (addEquivIntOfContractibleSpace 𝕜 X).symm n = trivialHom 𝕜 X (LocallyConstant.const X n) := by

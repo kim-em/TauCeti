@@ -6,17 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions of finite-radius balls, spheres, and annuli into extended-radius balls
 
-In a pseudometric space, open balls `Metric.eball c R` with extended radius `R : ℝ≥0∞` unify
-finite-radius open balls (`R = ENNReal.ofReal R₀`) with the whole space (`R = ⊤`). This file
-records set inclusions of finite-radius closed balls, spheres, and closed concentric annuli
-`Metric.closedBall c R' \ Metric.ball c r'` into `Metric.eball c R` and open concentric annuli
-`Metric.eball c R \ Metric.closedBall c r` when `ENNReal.ofReal R' < R`. It also records the
-finite-radius counterpart: a sphere of radius `t ∈ [r, R]` lies in the closed concentric annulus
-`Metric.closedBall c R \ Metric.ball c r`.
+In a pseudometric space, open balls $`\operatorname{eball}(c, R)` with extended radius
+$`R : \mathbb{R}\ge0\infty` unify finite-radius open balls ({forward_lean}`R = ENNReal.ofReal R₀`)
+with the whole space ($`R = \top`). This file records set inclusions of finite-radius closed balls,
+spheres, and closed concentric annuli
+$`\operatorname{closedBall}(c, R') \setminus \operatorname{ball}(c, r')` into
+$`\operatorname{eball}(c, R)` and open concentric annuli
+$`\operatorname{eball}(c, R) \setminus \operatorname{closedBall}(c, r)` when
+{forward_lean}`ENNReal.ofReal R' < R`. It also records the finite-radius counterpart: a sphere of
+radius $`t \in [r, R]` lies in the closed concentric annulus
+$`\operatorname{closedBall}(c, R) \setminus \operatorname{ball}(c, r)`.
 -/
 
 public section
@@ -28,36 +34,36 @@ namespace TauCeti
 
 variable {α : Type*} [PseudoMetricSpace α] {c : α}
 
-/-- If `ENNReal.ofReal r < R`, the closed ball `Metric.closedBall c r` is contained in the open
-extended-radius ball `Metric.eball c R`. -/
+/-- If {lean}`ENNReal.ofReal r < R`, the closed ball {lean}`Metric.closedBall c r` is contained in
+the open extended-radius ball {lean}`Metric.eball c R`. -/
 theorem closedBall_subset_eball {r : ℝ} {R : ℝ≥0∞} (h : ENNReal.ofReal r < R) :
     closedBall c r ⊆ eball c R :=
   fun z hz => (edist_dist z c ▸ ENNReal.ofReal_le_ofReal hz).trans_lt h
 
-/-- If `ENNReal.ofReal r < R`, the sphere `Metric.sphere c r` is contained in the open
-extended-radius ball `Metric.eball c R`. -/
+/-- If {lean}`ENNReal.ofReal r < R`, the sphere {lean}`Metric.sphere c r` is contained in the open
+extended-radius ball {lean}`Metric.eball c R`. -/
 theorem sphere_subset_eball {r : ℝ} {R : ℝ≥0∞} (h : ENNReal.ofReal r < R) :
     sphere c r ⊆ eball c R :=
   sphere_subset_closedBall.trans (closedBall_subset_eball h)
 
-/-- If `r < r'` and `ENNReal.ofReal R' < R`, the closed concentric annulus
-`Metric.closedBall c R' \ Metric.ball c r'` is contained in the open concentric annulus
-`Metric.eball c R \ Metric.closedBall c r`. -/
+/-- If $`r < r'` and {lean}`ENNReal.ofReal R' < R`, the closed concentric annulus
+{lean}`Metric.closedBall c R' \ Metric.ball c r'` is contained in the open concentric annulus
+{lean}`Metric.eball c R \ Metric.closedBall c r`. -/
 theorem closedBall_sdiff_ball_subset_eball_sdiff_closedBall {r r' R' : ℝ} {R : ℝ≥0∞}
     (hrr' : r < r') (hR'R : ENNReal.ofReal R' < R) :
     closedBall c R' \ ball c r' ⊆ eball c R \ closedBall c r :=
   sdiff_subset_sdiff (closedBall_subset_eball hR'R) (closedBall_subset_ball hrr')
 
-/-- Any sphere of radius `ρ` with `r < ρ` and `ENNReal.ofReal ρ < R` lies inside the open
-concentric annulus `Metric.eball c R \ Metric.closedBall c r`. -/
+/-- Any sphere of radius {lean}`ρ` with $`r < \rho` and {lean}`ENNReal.ofReal ρ < R` lies inside the
+open concentric annulus {lean}`Metric.eball c R \ Metric.closedBall c r`. -/
 theorem sphere_subset_eball_sdiff_closedBall {r ρ : ℝ} {R : ℝ≥0∞}
     (hrρ : r < ρ) (hρR : ENNReal.ofReal ρ < R) :
     sphere c ρ ⊆ eball c R \ closedBall c r :=
   closedBall_sdiff_ball.symm.trans_subset
     (closedBall_sdiff_ball_subset_eball_sdiff_closedBall hrρ hρR)
 
-/-- Any sphere of radius `t` with `r ≤ t ≤ R` lies inside the closed concentric annulus
-`Metric.closedBall c R \ Metric.ball c r`. -/
+/-- Any sphere of radius {lean}`t` with $`r \le t \le R` lies inside the closed concentric annulus
+{lean}`Metric.closedBall c R \ Metric.ball c r`. -/
 theorem sphere_subset_closedBall_sdiff_ball {r t R : ℝ} (hrt : r ≤ t) (htR : t ≤ R) :
     sphere c t ⊆ closedBall c R \ ball c r :=
   closedBall_sdiff_ball.symm.trans_subset

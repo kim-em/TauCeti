@@ -11,45 +11,54 @@ public import TauCeti.Topology.Sets.OuterInnerLimit
 
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Painlevé–Kuratowski convergence through distance functions
 
-In a metric space, the outer and inner limits of a family of sets `C i`, and its convergence in
+In a metric space, the outer and inner limits of a family of sets $`C(i)`, and its convergence in
 the sense of Painlevé and Kuratowski, are described by the extended distance functions
-`Metric.infEDist x (C i)`. The extended distance is used throughout, so that the empty set is at
-distance `⊤` from every point and empty sets and empty limits need no separate treatment.
+$`\operatorname{infEDist}(x, C(i))` ({name}`Metric.infEDist`). The extended distance is used
+throughout, so that the empty set is at distance $`\top` from every point and empty sets and empty
+limits need no separate treatment.
 
-* A point `x` lies in the inner limit exactly when `infEDist x (C i)` tends to `0`, and in the
-  outer limit exactly when its lower limit is `0`
-  (`TauCeti.mem_innerLimit_iff_tendsto_infEDist`,
-  `TauCeti.mem_outerLimit_iff_liminf_infEDist_eq_zero`).
-  The upper limit of `infEDist x (C i)` is at most the distance from `x` to the inner limit
-  (`TauCeti.limsup_infEDist_le_infEDist_innerLimit`).
-* **Distance functions.** In a proper metric space, the sets `C i` converge to a closed set `D`
-  exactly when `infEDist x (C i)` tends to `infEDist x D` for every `x`
-  (`TauCeti.isKuratowskiLimit_iff_tendsto_infEDist`). The converse half holds in every extended
-  metric space (`TauCeti.isKuratowskiLimit_of_tendsto_infEDist`); the direct half uses that closed
-  balls are compact.
-* **Nearest points.** In a proper pseudometric space, if the limit has a unique nearest point
-  to `x`, every choice of nearest points to `x` converges to it
-  (`TauCeti.IsKuratowskiLimit.tendsto_of_mem_nearestPoints`). In the other direction, one
-  converging choice for each `x` suffices (`TauCeti.isKuratowskiLimit_of_tendsto_nearestPoints`).
-* **Pompeiu–Hausdorff distance.** If `hausdorffEDist (C i) D` tends to `0` and `D` is closed, then
-  `C i` converges to `D` (`TauCeti.isKuratowskiLimit_of_tendsto_hausdorffEDist`). Conversely, if
-  the sets `C i` eventually lie in a compact set (in a proper metric space: in a bounded set), then
-  convergence to `D` forces the Hausdorff distance to `0`
-  (`TauCeti.IsKuratowskiLimit.tendsto_hausdorffEDist`). Without that hypothesis the converse
-  fails: the sets `{0, n}` of `ℝ` converge to `{0}` at Hausdorff distance `n` from it.
+* A point $`x` lies in the inner limit exactly when $`\operatorname{infEDist}(x, C(i))` tends to
+  $`0`, and in the outer limit exactly when its lower limit is $`0`
+  ({forward}`TauCeti.mem_innerLimit_iff_tendsto_infEDist`,
+  {forward}`TauCeti.mem_outerLimit_iff_liminf_infEDist_eq_zero`). The upper limit of
+  $`\operatorname{infEDist}(x, C(i))` is at most the distance from $`x` to the inner limit
+  ({forward}`TauCeti.limsup_infEDist_le_infEDist_innerLimit`).
+* *Distance functions.* In a proper metric space, the sets $`C(i)` converge to a closed set $`D`
+  exactly when $`\operatorname{infEDist}(x, C(i))` tends to $`\operatorname{infEDist}(x, D)` for
+  every $`x` ({forward}`TauCeti.isKuratowskiLimit_iff_tendsto_infEDist`). The converse half holds in
+  every extended metric space ({forward}`TauCeti.isKuratowskiLimit_of_tendsto_infEDist`); the direct
+  half uses that closed balls are compact.
+* *Nearest points.* In a proper pseudometric space, if the limit has a unique nearest point to $`x`,
+  every choice of nearest points to $`x` converges to it
+  ({forward}`TauCeti.IsKuratowskiLimit.tendsto_of_mem_nearestPoints`). In the other direction, one
+  converging choice for each $`x` suffices
+  ({forward}`TauCeti.isKuratowskiLimit_of_tendsto_nearestPoints`).
+* *Pompeiu–Hausdorff distance.* If $`\operatorname{hausdorffEDist}(C(i), D)` tends to $`0` and $`D`
+  is closed, then $`C(i)` converges to $`D`
+  ({forward}`TauCeti.isKuratowskiLimit_of_tendsto_hausdorffEDist`). Conversely, if the sets $`C(i)`
+  eventually lie in a compact set (in a proper metric space: in a bounded set), then convergence to
+  $`D` forces the Hausdorff distance to $`0`
+  ({forward}`TauCeti.IsKuratowskiLimit.tendsto_hausdorffEDist`). Without that hypothesis the
+  converse fails: the sets $`\{0, n\}` of $`\mathbb{R}` converge to $`\{0\}` at Hausdorff distance
+  $`n` from it.
 
 The criterion for closed subsets of a compact space, stated for the type
-`TopologicalSpace.Closeds X` with its Hausdorff extended distance, is
-`TauCeti.isKuratowskiLimit_iff_tendsto` in `TauCeti.Topology.MetricSpace.Closeds`.
+$`\operatorname{Closeds}(X)` with its Hausdorff extended distance, is
+{name (scope := "TauCeti.Topology.MetricSpace.Closeds")}`TauCeti.isKuratowskiLimit_iff_tendsto` in
+{module -checked}`TauCeti.Topology.MetricSpace.Closeds`.
 
 ## References
 
-* R. T. Rockafellar and R. J.-B. Wets, *Variational Analysis*, Grundlehren 317, Springer, 1998,
-  Chapter 4: Corollary 4.7 (p. 113), Proposition 4.9 (p. 114) and Example 4.13 (p. 117), in `ℝⁿ`.
+* R. T. Rockafellar and R. J.-B. Wets, _Variational Analysis_, Grundlehren 317, Springer, 1998,
+  Chapter 4: Corollary 4.7 (p. 113), Proposition 4.9 (p. 114) and Example 4.13 (p. 117), in
+  $`\mathbb{R}^n`.
 -/
 
 public section
@@ -65,22 +74,23 @@ section PseudoEMetricSpace
 
 variable [PseudoEMetricSpace X]
 
-/-- A point lies in the inner limit of `C` exactly when its distance to `C i` tends to `0`. -/
+/-- A point lies in the inner limit of {lean}`C` exactly when its distance to $`C(i)` tends to $`0`.
+-/
 theorem mem_innerLimit_iff_tendsto_infEDist {x : X} :
     x ∈ innerLimit l C ↔ Tendsto (fun i => infEDist x (C i)) l (𝓝 0) := by
   simp only [nhds_basis_eball.mem_innerLimit_iff, ENNReal.nhds_zero_basis.tendsto_right_iff,
     mem_Iio, infEDist_lt_iff, Set.Nonempty, mem_inter_iff, mem_eball']
 
-/-- A point lies in the outer limit of `C` exactly when the lower limit of its distance to `C i`
-is `0`. -/
+/-- A point lies in the outer limit of {lean}`C` exactly when the lower limit of its distance to
+$`C(i)` is $`0`. -/
 theorem mem_outerLimit_iff_liminf_infEDist_eq_zero {x : X} :
     x ∈ outerLimit l C ↔ liminf (fun i => infEDist x (C i)) l = 0 := by
   rw [← nonpos_iff_eq_zero, liminf_le_iff]
   simp only [nhds_basis_eball.mem_outerLimit_iff, infEDist_lt_iff, Set.Nonempty, mem_inter_iff,
     mem_eball']
 
-/-- The upper limit of the distance from `x` to `C i` is at most the distance from `x` to the
-inner limit of `C`. -/
+/-- The upper limit of the distance from {lean}`x` to $`C(i)` is at most the distance from {lean}`x`
+to the inner limit of {lean}`C`. -/
 theorem limsup_infEDist_le_infEDist_innerLimit (x : X) :
     limsup (fun i => infEDist x (C i)) l ≤ infEDist x (innerLimit l C) := by
   refine le_infEDist.2 fun y hy => (limsup_le_iff).2 fun r hr => ?_
@@ -90,9 +100,9 @@ theorem limsup_infEDist_le_infEDist_innerLimit (x : X) :
   filter_upwards [hy'.eventually (gt_mem_nhds hr)] with i hi
   exact infEDist_le_infEDist_add_edist.trans_lt hi
 
-/-- **Converging distance functions give a Kuratowski limit.** If `D` is closed and, for every
-`x`, the distance from `x` to `C i` tends to the distance from `x` to `D`, then `C i` converges to
-`D` in the sense of Kuratowski. -/
+/-- *Converging distance functions give a Kuratowski limit.* If {lean}`D` is closed and, for every
+$`x`, the distance from $`x` to $`C(i)` tends to the distance from $`x` to {lean}`D`, then $`C(i)`
+converges to {lean}`D` in the sense of Kuratowski. -/
 theorem isKuratowskiLimit_of_tendsto_infEDist (hD : IsClosed D)
     (h : ∀ x, Tendsto (fun i => infEDist x (C i)) l (𝓝 (infEDist x D))) :
     IsKuratowskiLimit l C D := by
@@ -109,9 +119,9 @@ theorem isKuratowskiLimit_of_tendsto_infEDist (hD : IsClosed D)
   · rw [mem_innerLimit_iff_tendsto_infEDist, ← infEDist_zero_of_mem hx]
     exact h x
 
-/-- **Hausdorff convergence gives a Kuratowski limit.** If `D` is closed and the Hausdorff
-extended distance from `C i` to `D` tends to `0`, then `C i` converges to `D` in the sense of
-Kuratowski. -/
+/-- *Hausdorff convergence gives a Kuratowski limit.* If {lean}`D` is closed and the Hausdorff
+extended distance from $`C(i)` to {lean}`D` tends to $`0`, then $`C(i)` converges to {lean}`D` in
+the sense of Kuratowski. -/
 theorem isKuratowskiLimit_of_tendsto_hausdorffEDist (hD : IsClosed D)
     (h : Tendsto (fun i => hausdorffEDist (C i) D) l (𝓝 0)) : IsKuratowskiLimit l C D := by
   refine isKuratowskiLimit_iff_outerLimit_subset_and_subset_innerLimit.2
@@ -136,10 +146,10 @@ theorem isKuratowskiLimit_of_tendsto_hausdorffEDist (hD : IsClosed D)
           infEDist_le_infEDist_add_hausdorffEDist
       _ = hausdorffEDist (C i) D := by rw [infEDist_zero_of_mem hx, zero_add, hausdorffEDist_comm]
 
-/-- **Kuratowski limits of eventually relatively compact families are Hausdorff limits.** If the
-sets `C i` eventually lie in a compact set `K`, for instance in a bounded set of a proper metric
-space, and `C i` converges to `D` in the sense of Kuratowski, then the Hausdorff extended distance
-from `C i` to `D` tends to `0`. -/
+/-- *Kuratowski limits of eventually relatively compact families are Hausdorff limits.* If the sets
+$`C(i)` eventually lie in a compact set {lean}`K`, for instance in a bounded set of a proper metric
+space, and $`C(i)` converges to {lean}`D` in the sense of Kuratowski, then the Hausdorff extended
+distance from $`C(i)` to {lean}`D` tends to $`0`. -/
 theorem IsKuratowskiLimit.tendsto_hausdorffEDist (h : IsKuratowskiLimit l C D) {K : Set X}
     (hK : IsCompact K) (hCK : ∀ᶠ i in l, C i ⊆ K) :
     Tendsto (fun i => hausdorffEDist (C i) D) l (𝓝 0) := by
@@ -175,10 +185,10 @@ theorem IsKuratowskiLimit.tendsto_hausdorffEDist (h : IsKuratowskiLimit l C D) {
     refine ⟨z, hzC, ((edist_triangle x y z).trans ?_).trans_eq (ENNReal.add_halves δ)⟩
     exact add_le_add (mem_eball.1 hxy).le (mem_eball'.1 hzy).le
 
-/-- **Pompeiu–Hausdorff criterion.** If the sets `C i` eventually lie in a compact set `K`, for
-instance in a bounded set of a proper metric space, then `C i` converges to a closed set `D` in
-the sense of Kuratowski exactly when the Hausdorff extended distance from `C i` to `D` tends to
-`0`. -/
+/-- *Pompeiu–Hausdorff criterion.* If the sets $`C(i)` eventually lie in a compact set {lean}`K`,
+for instance in a bounded set of a proper metric space, then $`C(i)` converges to a closed set
+{lean}`D` in the sense of Kuratowski exactly when the Hausdorff extended distance from $`C(i)` to
+{lean}`D` tends to $`0`. -/
 theorem isKuratowskiLimit_iff_tendsto_hausdorffEDist {K : Set X} (hK : IsCompact K)
     (hCK : ∀ᶠ i in l, C i ⊆ K) (hD : IsClosed D) :
     IsKuratowskiLimit l C D ↔ Tendsto (fun i => hausdorffEDist (C i) D) l (𝓝 0) :=
@@ -186,8 +196,8 @@ theorem isKuratowskiLimit_iff_tendsto_hausdorffEDist {K : Set X} (hK : IsCompact
 
 end PseudoEMetricSpace
 
-/-- If for each `x` some choice of nearest points in `C i` converges to a nearest point in the
-closed set `D`, then the sets converge to `D` in the sense of Kuratowski. -/
+/-- If for each $`x` some choice of nearest points in $`C(i)` converges to a nearest point in the
+closed set {lean}`D`, then the sets converge to {lean}`D` in the sense of Kuratowski. -/
 theorem isKuratowskiLimit_of_tendsto_nearestPoints [PseudoMetricSpace X] (hD : IsClosed D)
     (h : ∀ x, ∃ (p : ι → X) (q : X), (∀ᶠ i in l, p i ∈ nearestPoints (C i) x) ∧
       q ∈ nearestPoints D x ∧ Tendsto p l (𝓝 q)) :
@@ -202,9 +212,9 @@ section ProperSpace
 
 variable [PseudoMetricSpace X] [ProperSpace X]
 
-/-- **Kuratowski limits have converging distance functions.** In a proper metric space, if `C i`
-converges to `D` in the sense of Kuratowski, then the distance from every point `x` to `C i` tends
-to the distance from `x` to `D`. -/
+/-- *Kuratowski limits have converging distance functions.* In a proper metric space, if $`C(i)`
+converges to {lean}`D` in the sense of Kuratowski, then the distance from every point {lean}`x` to
+$`C(i)` tends to the distance from {lean}`x` to {lean}`D`. -/
 theorem IsKuratowskiLimit.tendsto_infEDist (h : IsKuratowskiLimit l C D) (x : X) :
     Tendsto (fun i => infEDist x (C i)) l (𝓝 (infEDist x D)) := by
   refine tendsto_of_le_liminf_of_limsup_le ((le_liminf_iff).2 fun r hr => ?_)
@@ -223,16 +233,17 @@ theorem IsKuratowskiLimit.tendsto_infEDist (h : IsKuratowskiLimit l C D) (x : X)
   rw [edist_dist]
   exact ENNReal.ofReal_le_ofReal hyρ.le
 
-/-- **Distance-function criterion.** In a proper metric space, a family of sets `C i` converges in
-the sense of Kuratowski to a closed set `D` exactly when, for every point `x`, the distance from `x`
-to `C i` tends to the distance from `x` to `D`. The distance to the empty set is `⊤`, so the
-convergence to `∅` is the statement that the sets eventually leave every ball. -/
+/-- *Distance-function criterion.* In a proper metric space, a family of sets $`C(i)` converges in
+the sense of Kuratowski to a closed set {lean}`D` exactly when, for every point $`x`, the distance
+from $`x` to $`C(i)` tends to the distance from $`x` to {lean}`D`. The distance to the empty set is
+$`\top`, so the convergence to {lean}`(∅ : Set X)` is the statement that the sets eventually leave
+every ball. -/
 theorem isKuratowskiLimit_iff_tendsto_infEDist (hD : IsClosed D) :
     IsKuratowskiLimit l C D ↔ ∀ x, Tendsto (fun i => infEDist x (C i)) l (𝓝 (infEDist x D)) :=
   ⟨IsKuratowskiLimit.tendsto_infEDist, isKuratowskiLimit_of_tendsto_infEDist hD⟩
 
-/-- If `q` is the unique point of the Kuratowski limit nearest to `x`, any choice of nearest
-points to `x` in the approximating sets converges to `q`. -/
+/-- If {lean}`q` is the unique point of the Kuratowski limit nearest to {lean}`x`, any choice of
+nearest points to {lean}`x` in the approximating sets converges to {lean}`q`. -/
 theorem IsKuratowskiLimit.tendsto_of_mem_nearestPoints (h : IsKuratowskiLimit l C D)
     {x q : X} {p : ι → X} (hp : ∀ᶠ i in l, p i ∈ nearestPoints (C i) x)
     (hq : nearestPoints D x = {q}) : Tendsto p l (𝓝 q) := by

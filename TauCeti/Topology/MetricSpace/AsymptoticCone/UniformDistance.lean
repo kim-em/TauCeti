@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Basic
 public import Mathlib.Topology.UniformSpace.Dini
 
+set_option doc.verso true
+
 /-!
 # Uniform source-distance convergence on bounded cone regions
 
@@ -161,7 +163,7 @@ theorem asymptoticConeSourceRayProjection_apply (hcomparison : RayComparison p)
   rw [hb, dist_self, zero_div] at hdist
   exact hdist
 
-/-- At a positive scale the source projection is `1 / L`-Lipschitz. At nonpositive scales
+/-- At a positive scale the source projection is $`1 / L`-Lipschitz. At nonpositive scales
 its domain is empty or a singleton, so the Lipschitz constant is zero. -/
 theorem lipschitzWith_asymptoticConeSourceRayProjection (hcomparison : RayComparison p)
     (L : ℝ) :

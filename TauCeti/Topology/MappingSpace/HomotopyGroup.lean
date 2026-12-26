@@ -9,39 +9,43 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 public import TauCeti.Topology.Homotopy.SerreFibration.Section
 public import TauCeti.Topology.MappingSpace.Based
 public import TauCeti.Topology.MappingSpace.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of mapping spaces with fibrant evaluation
 
-Let `B` be a space with a point `b`, and suppose that evaluation `Map(B, Q) → Q` at `b` is a Serre
-fibration, as it is when `b` is a cofibrant point of a locally compact space
-(`TauCeti.HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval`). Its fibre over `x` is
-the space `Map_*(B, Q)` of based maps sending `b` to `x`, and the constant maps are a section. So
-the boundary maps of its exact homotopy sequence vanish
-(`TauCeti.TopCat.fibrationBoundary_eq_of_section`), and at the constant map at `x`:
+Let $`B` be a space with a point $`b`, and suppose that evaluation $`\operatorname{Map}(B, Q) \to Q`
+at $`b` is a Serre fibration, as it is when $`b` is a cofibrant point of a locally compact space
+({name (scope := "TauCeti.Topology.MappingSpace.Fibration")}`TauCeti.HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval`).
+Its fibre over $`x` is the space $`\operatorname{Map}_*(B, Q)` of based maps sending $`b` to $`x`,
+and the constant maps are a section. So the boundary maps of its exact homotopy sequence vanish
+({name}`TauCeti.TopCat.fibrationBoundary_eq_of_section`), and at the constant map at $`x`:
 
 * the based maps inject into all maps on positive-dimensional homotopy groups
-  (`TauCeti.injective_homotopyGroupMap_basedMap_val`);
+  ({forward}`TauCeti.injective_homotopyGroupMap_basedMap_val`);
 * the image is the kernel of evaluation
-  (`TauCeti.mem_range_homotopyGroupMap_basedMap_val_iff`);
+  ({forward}`TauCeti.mem_range_homotopyGroupMap_basedMap_val_iff`);
 * evaluation is split by the constant maps
-  (`TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`), with no fibration hypothesis.
+  ({forward}`TauCeti.mapHom_mappingSpaceEval_comp_mapHom_const`), with no fibration hypothesis.
 
-Composed with any identification `e` of the homotopy groups of the based maps with a group `G`, the
-inclusion gives `TauCeti.basedMapHomotopyGroupHom e : G →* π_N(Map(B, Q))`, injective with image
-the kernel of evaluation (`TauCeti.injective_basedMapHomotopyGroupHom`,
-`TauCeti.range_basedMapHomotopyGroupHom`).
+Composed with any identification $`e` of the homotopy groups of the based maps with a group $`G`,
+the inclusion gives the homomorphism $`G \to \pi_N(\operatorname{Map}(B, Q))`
+({forward}`TauCeti.basedMapHomotopyGroupHom` of $`e`), injective with image the kernel of evaluation
+({forward}`TauCeti.injective_basedMapHomotopyGroupHom`,
+{forward}`TauCeti.range_basedMapHomotopyGroupHom`).
 
-For maps out of a circle or a sphere, the based maps are an iterated loop space, and taking `e` to
+For maps out of a circle or a sphere, the based maps are an iterated loop space, and taking $`e` to
 be the loop-space shift gives the split short exact sequences
-`1 → π_{m+1+k}(Q) → π_{m+1}(Map(Sᵏ, Q)) → π_{m+1}(Q) → 1` of
-`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.FreeLoop` and
-`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Map`.
+$`1 \to \pi_{m+1+k}(Q) \to \pi_{m+1}(\operatorname{Map}(S^k, Q)) \to \pi_{m+1}(Q) \to 1` of
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.FreeLoop` and
+{module -checked}`TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Map`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I and IV.8.
-* A. Hatcher, *Algebraic Topology*, Section 4.2, the long exact sequence of a fibration.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I and IV.8.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, the long exact sequence of a fibration.
 -/
 
 public section
@@ -57,13 +61,13 @@ namespace TauCeti
 variable {B : Type v} [TopologicalSpace B] (b : B) {Q : Type max v u} [TopologicalSpace Q]
   (x : Q) {N : Type*}
 
-/-! ### The evaluation fibration as a morphism of `TopCat` -/
+/-! ### The evaluation fibration as a morphism of {name}`TopCat` -/
 
-/-- Evaluation at `b`, as a morphism of topological spaces. -/
+/-- Evaluation at {lean}`b`, as a morphism of topological spaces. -/
 private abbrev mappingSpaceEvalHom : _root_.TopCat.of C(B, Q) ⟶ _root_.TopCat.of Q :=
   _root_.TopCat.ofHom (mappingSpaceEval b)
 
-/-- The constant map at `x`, as a point of the fibre of evaluation over `x`. -/
+/-- The constant map at {lean}`x`, as a point of the fibre of evaluation over {lean}`x`. -/
 private def mappingSpaceEvalFiberConst : (mappingSpaceEvalHom b (Q := Q)).fiber x :=
   ⟨ContinuousMap.const B x, by simp⟩
 
@@ -73,7 +77,8 @@ private theorem const_comp_mappingSpaceEvalHom :
   ext q
   simp
 
-/-- The fibre of evaluation over `x` is the space of based maps sending `b` to `x`. -/
+/-- The fibre of evaluation over {lean}`x` is the space of based maps sending {lean}`b` to
+{lean}`x`. -/
 private def mappingSpaceEvalFiberHomeomorph :
     (mappingSpaceEvalHom b (Q := Q)).fiber x ≃ₜ BasedMap B Q b x :=
   (basedMapHomeomorphPreimage b x).symm
@@ -112,10 +117,11 @@ private theorem homotopyGroupMap_basedMap_val_eq :
 
 variable {b}
 
-/-- **The based maps inject into all maps on homotopy groups.** If evaluation `Map(B, Q) → Q` at
-`b` is a Serre fibration then, in positive dimension, the inclusion `Map_*(B, Q) → Map(B, Q)` of
-the maps sending `b` to `x` induces an injection on homotopy groups at the constant map: evaluation
-has the constant maps as a section, so the boundary maps of its exact homotopy sequence vanish. -/
+/-- *The based maps inject into all maps on homotopy groups.* If evaluation
+$`\operatorname{Map}(B, Q) \to Q` at {lean}`b` is a Serre fibration then, in positive dimension, the
+inclusion $`\operatorname{Map}_*(B, Q) \to \operatorname{Map}(B, Q)` of the maps sending {lean}`b`
+to {lean}`x` induces an injection on homotopy groups at the constant map: evaluation has the
+constant maps as a section, so the boundary maps of its exact homotopy sequence vanish. -/
 theorem injective_homotopyGroupMap_basedMap_val
     (hev : TopCat.serreFibrations (_root_.TopCat.ofHom (mappingSpaceEval (X := Q) b)))
     [Finite N] [Nonempty N] :
@@ -127,9 +133,9 @@ theorem injective_homotopyGroupMap_basedMap_val
     (e := mappingSpaceEvalFiberConst b x) hev (const_comp_mappingSpaceEvalHom b) rfl).comp
       (Equiv.injective _)
 
-/-- **Exactness at all maps.** If evaluation `Map(B, Q) → Q` at `b` is a Serre fibration then, in
-every dimension, a class of `π_N(Map(B, Q))` at the constant map at `x` comes from the based maps
-exactly when its evaluation at `b` is trivial. -/
+/-- *Exactness at all maps.* If evaluation $`\operatorname{Map}(B, Q) \to Q` at {lean}`b` is a Serre
+fibration then, in every dimension, a class of $`\pi_N(\operatorname{Map}(B, Q))` at the constant
+map at {lean}`x` comes from the based maps exactly when its evaluation at {lean}`b` is trivial. -/
 theorem mem_range_homotopyGroupMap_basedMap_val_iff
     (hev : TopCat.serreFibrations (_root_.TopCat.ofHom (mappingSpaceEval (X := Q) b)))
     [Finite N] {a : HomotopyGroup N C(B, Q) (ContinuousMap.const B x)} :
@@ -153,18 +159,19 @@ section Shift
 
 variable {x} [DecidableEq N] [Nonempty N] {G : Type*} [Group G]
 
-/-- The homomorphism `G → π_N(Map(B, Q), x)` at the constant map, for a group `G` identified with
-the homotopy group of the based maps by `e`: the inverse of `e`, followed by the inclusion of the
-based maps. For maps out of a circle or a sphere, `e` is the shift of the based maps, an iterated
-loop space, to the homotopy groups of `Q`. -/
+/-- The homomorphism $`G \to \pi_N(\operatorname{Map}(B, Q), x)` at the constant map, for a group
+{lean}`G` identified with the homotopy group of the based maps by {lean}`e`: the inverse of
+{lean}`e`, followed by the inclusion of the based maps. For maps out of a circle or a sphere,
+{lean}`e` is the shift of the based maps, an iterated loop space, to the homotopy groups of
+{lean}`Q`. -/
 def basedMapHomotopyGroupHom
     (e : HomotopyGroup N (BasedMap B Q b x)
       ⟨ContinuousMap.const B x, ContinuousMap.const_apply x b⟩ ≃* G) :
     G →* HomotopyGroup N C(B, Q) (ContinuousMap.const B x) :=
   (HomotopyGroup.mapHom ⟨Subtype.val, continuous_subtypeVal⟩ rfl).comp e.symm.toMonoidHom
 
-/-- On the image under `e` of a class of based maps, `TauCeti.basedMapHomotopyGroupHom` is the map
-induced by the inclusion of the based maps. -/
+/-- On the image under {lean}`e` of a class of based maps, {name}`TauCeti.basedMapHomotopyGroupHom`
+is the map induced by the inclusion of the based maps. -/
 theorem basedMapHomotopyGroupHom_apply_mulEquiv
     (e : HomotopyGroup N (BasedMap B Q b x)
       ⟨ContinuousMap.const B x, ContinuousMap.const_apply x b⟩ ≃* G)
@@ -175,8 +182,8 @@ theorem basedMapHomotopyGroupHom_apply_mulEquiv
   rw [basedMapHomotopyGroupHom, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     MulEquiv.symm_apply_apply, HomotopyGroup.mapHom_apply]
 
-/-- If evaluation `Map(B, Q) → Q` at `b` is a Serre fibration then
-`TauCeti.basedMapHomotopyGroupHom` is injective. -/
+/-- If evaluation $`\operatorname{Map}(B, Q) \to Q` at {lean}`b` is a Serre fibration then
+{name}`TauCeti.basedMapHomotopyGroupHom` is injective. -/
 theorem injective_basedMapHomotopyGroupHom
     (hev : TopCat.serreFibrations (_root_.TopCat.ofHom (mappingSpaceEval (X := Q) b)))
     [Finite N]
@@ -186,8 +193,9 @@ theorem injective_basedMapHomotopyGroupHom
   rw [basedMapHomotopyGroupHom, MonoidHom.coe_comp]
   exact (injective_homotopyGroupMap_basedMap_val x hev).comp (MulEquiv.injective _)
 
-/-- **Exactness at all maps.** If evaluation `Map(B, Q) → Q` at `b` is a Serre fibration then the
-image of `TauCeti.basedMapHomotopyGroupHom` is the kernel of evaluation on homotopy groups. -/
+/-- *Exactness at all maps.* If evaluation $`\operatorname{Map}(B, Q) \to Q` at {lean}`b` is a Serre
+fibration then the image of {name}`TauCeti.basedMapHomotopyGroupHom` is the kernel of evaluation on
+homotopy groups. -/
 theorem range_basedMapHomotopyGroupHom
     (hev : TopCat.serreFibrations (_root_.TopCat.ofHom (mappingSpaceEval (X := Q) b)))
     [Finite N]
@@ -209,8 +217,8 @@ end Shift
 
 variable (b)
 
-/-- **The constant maps split evaluation on homotopy groups.** Evaluation `Map(B, Q) → Q` at `b`
-undoes the constant maps on homotopy groups. -/
+/-- *The constant maps split evaluation on homotopy groups.* Evaluation
+$`\operatorname{Map}(B, Q) \to Q` at {lean}`b` undoes the constant maps on homotopy groups. -/
 theorem mapHom_mappingSpaceEval_comp_mapHom_const [DecidableEq N] [Nonempty N] :
     (HomotopyGroup.mapHom (mappingSpaceEval (X := Q) b)
         (leftInverse_mappingSpaceEval_const b x)).comp

@@ -7,24 +7,26 @@ module
 
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 public import Mathlib.Topology.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation by partitions of unity adapted to a dense set
 
-A compactly supported continuous function `f` with values in a pseudometric space with a
-distinguished zero (for instance a normed space) admits, for every
-`δ > 0` and every dense set `S` of the target, a finite partition of unity over the support of
-`f` whose members have compact support, lie inside a prescribed neighbourhood of the support, and
-are supported where `f` is `δ`-close to the corresponding point of `S`. When the target is a real
-normed space, `f` is consequently uniformly within `δ` of the corresponding combination of those
-points.
+A compactly supported continuous function $`f` with values in a pseudometric space with a
+distinguished zero (for instance a normed space) admits, for every $`\delta > 0` and every dense set
+$`S` of the target, a finite partition of unity over the support of $`f` whose members have compact
+support, lie inside a prescribed neighbourhood of the support, and are supported where $`f` is
+$`\delta`-close to the corresponding point of $`S`. When the target is a real normed space, $`f` is
+consequently uniformly within $`\delta` of the corresponding combination of those points.
 
 ## Main results
 
-* `CompactlySupportedContinuousMap.exists_partitionOfUnity_dist_lt`: the adapted finite
+* {forward}`CompactlySupportedContinuousMap.exists_partitionOfUnity_dist_lt`: the adapted finite
   partition of unity.
-* `PartitionOfUnity.norm_sub_sum_smul_le`: the uniform estimate for a partition of unity whose
-  members are supported where `f` is `δ`-close to the corresponding vector.
+* {forward}`PartitionOfUnity.norm_sub_sum_smul_le`: the uniform estimate for a partition of unity
+  whose members are supported where $`f` is $`\delta`-close to the corresponding vector.
 -/
 
 public section
@@ -34,9 +36,9 @@ open scoped CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A partition of unity over the support of `f`, all of whose members are supported where `f`
-is within `δ` of the corresponding vector, gives a sum of scalar multiples of those vectors
-within `δ` of `f` everywhere. -/
+/-- A partition of unity over the support of {lean}`f`, all of whose members are supported where
+{lean}`f` is within {lean}`δ` of the corresponding vector, gives a sum of scalar multiples of those
+vectors within {lean}`δ` of {lean}`f` everywhere. -/
 theorem PartitionOfUnity.norm_sub_sum_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {ι : Type*} [Fintype ι] (f : X → E)
     (ρ : PartitionOfUnity ι X (tsupport f)) (c : ι → E) {δ : ℝ} (hδ : 0 ≤ δ)
@@ -69,9 +71,9 @@ namespace CompactlySupportedContinuousMap
 
 variable [LocallyCompactSpace X] [T2Space X] {E : Type*} [PseudoMetricSpace E] [Zero E]
 
-/-- A compactly supported continuous function admits a partition of unity over its support,
-finitely indexed by a subset of a dense set, whose members have compact support inside a given
-neighbourhood of the support and are supported where `f` is `δ`-close to the index. Only a
+/-- A compactly supported continuous function admits a partition of unity over its support, finitely
+indexed by a subset of a dense set, whose members have compact support inside a given neighbourhood
+of the support and are supported where {lean}`f` is {lean}`δ`-close to the index. Only a
 pseudometric and a distinguished zero on the target are needed. -/
 theorem exists_partitionOfUnity_dist_lt (f : C_c(X, E)) {S : Set E} (hS : Dense S)
     {K : Set X} (hfK : tsupport f ⊆ interior K) {δ : ℝ} (hδ : 0 < δ) :

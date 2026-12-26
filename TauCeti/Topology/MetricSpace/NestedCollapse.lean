@@ -8,22 +8,25 @@ module
 public import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Algebra.Order.Archimedean.Basic
 import TauCeti.Data.Set.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of maps squeezing a nested sequence of compact sets
 
-Let `K₀ ⊇ K₁ ⊇ ⋯` be sets in a topological space and `G k` maps into a metric space which
-stabilize outside `K (k + 1)` from `k` on and squeeze `K (k + 1)` to diameter less than
-`1 / (k + 1)`. These results show that the images `G k '' K (k + 1)` shrink to a point `q`, and that
-a map equal to `q` on `⋂ i, K i` and to `G k` outside `K (k + 1)` is continuous when the `K i` are
-closed and sandwiched between open sets.
+Let $`K_0 \supseteq K_1 \supseteq \cdots` be sets in a topological space and $`G(k)` maps into a
+metric space which stabilize outside $`K(k + 1)` from $`k` on and squeeze $`K(k + 1)` to diameter
+less than $`1 / (k + 1)`. These results show that the images $`G(k)(K(k + 1))` shrink to a point
+$`q`, and that a map equal to $`q` on $`\bigcap i, K i` and to $`G(k)` outside $`K(k + 1)` is
+continuous when the $`K(i)` are closed and sandwiched between open sets.
 
 ## Main results
 
-* `TauCeti.exists_mem_image_and_dist_lt`: the nested images `G k '' K (k + 1)` of compact sets
-  with diameters tending to `0` shrink to a point `q`.
-* `TauCeti.continuous_of_eq_of_notMem`: continuity of a map which is constant `q` on the
-  intersection and agrees with `G k` outside `K (k + 1)`.
+* {forward}`TauCeti.exists_mem_image_and_dist_lt`: the nested images $`G(k)(K(k + 1))` of compact
+  sets with diameters tending to $`0` shrink to a point $`q`.
+* {forward}`TauCeti.continuous_of_eq_of_notMem`: continuity of a map which is constant $`q` on the
+  intersection and agrees with $`G(k)` outside $`K(k + 1)`.
 -/
 
 public section
@@ -35,8 +38,9 @@ variable {α β : Type*} [TopologicalSpace α] [PseudoMetricSpace β]
 namespace TauCeti
 
 variable [T2Space β] in
-/-- The nested images `G k '' K (k + 1)` of compact sets with diameters tending to `0` shrink to a
-point `q`, and every `G m x` with `m ≥ k` and `x ∈ K (k + 1)` lies within `1 / (k + 1)` of `q`. -/
+/-- The nested images $`G(k)(K(k + 1))` of compact sets with diameters tending to $`0` shrink to a
+point $`q`, and every $`G(m)(x)` with $`m \ge k` and $`x \in K (k + 1)` lies within $`1 / (k + 1)`
+of $`q`. -/
 theorem exists_mem_image_and_dist_lt {K : ℕ → Set α} (hK : ∀ i, IsCompact (K i))
     (hKsucc : ∀ i, K (i + 1) ⊆ K i) (hKne : ∀ i, (K i).Nonempty) {G : ℕ → α → β}
     (hG : ∀ k, Continuous (G k))
@@ -55,10 +59,11 @@ theorem exists_mem_image_and_dist_lt {K : ℕ → Set α} (hK : ∀ i, IsCompact
   have hmem : G m x ∈ G k '' K (k + 1) := hGimg k m hkm ▸ mem_image_of_mem _ hx
   exact (dist_le_diam_of_mem (hScpt k).isBounded hmem (mem_iInter.1 hq k)).trans_lt (hGdiam k)
 
-/-- **Continuity of a collapse.** Let `K₀ ⊇ K₁ ⊇ ⋯` be closed sets with open sets `U i` satisfying
-`K (i + 1) ⊆ U i ⊆ K i`, and let `G k` be continuous maps such that all `G m` with `m ≥ k` lie
-within `1 / (k + 1)` of `q` on `K (k + 1)`. A map `g` which is constant `q` on `⋂ i, K i` and
-agrees with `G k` outside `K (k + 1)`, for every `k`, is continuous. -/
+/-- *Continuity of a collapse.* Let $`K_0 \supseteq K_1 \supseteq \cdots` be closed sets with open
+sets $`U(i)` satisfying $`K (i + 1) \subseteq U i \subseteq K i`, and let $`G(k)` be continuous maps
+such that all $`G(m)` with $`m \ge k` lie within $`1 / (k + 1)` of {lean}`q` on $`K(k + 1)`. A map
+{lean}`g` which is constant {lean}`q` on {lean}`⋂ i, K i` and agrees with $`G(k)` outside
+$`K(k + 1)`, for every $`k`, is continuous. -/
 theorem continuous_of_eq_of_notMem {U K : ℕ → Set α} (hU : ∀ i, IsOpen (U i))
     (hK : ∀ i, IsClosed (K i)) (hKU : ∀ i, K (i + 1) ⊆ U i) (hUK : ∀ i, U i ⊆ K i)
     {G : ℕ → α → β} (hG : ∀ k, Continuous (G k)) {q : β} {g : α → β}

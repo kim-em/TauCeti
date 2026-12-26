@@ -10,14 +10,16 @@ public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.MetricSpace.ProperSpace
 
+set_option doc.verso true
+
 /-!
 # Discrete energy of finite metric paths
 
-The discrete energy of vertices `x₀, …, xₙ` at times `t₀, …, tₙ` is
-`½ ∑ dist(xᵢ,xᵢ₊₁)² / (tᵢ₊₁ - tᵢ)`. It is defined before choosing any
-interpolating curves. For increasing times, Cauchy–Schwarz bounds the total
-edge length and every vertex's distance from the initial vertex by the energy.
-A sufficiently fine time mesh therefore forces every edge to be short.
+The discrete energy of vertices $`x_0, \ldots, x_n` at times $`t_0, \ldots, t_n` is
+$`\frac{1}{2} \sum_i \frac{\operatorname{dist}(x_i, x_{i+1})^2}{t_{i+1} - t_i}`. It is defined
+before choosing any interpolating curves. For increasing times, Cauchy–Schwarz bounds the total edge
+length and every vertex's distance from the initial vertex by the energy. A sufficiently fine time
+mesh therefore forces every edge to be short.
 
 For fixed endpoints, strict energy sublevels are open subsets of the product
 of the interior vertex spaces. In a proper metric space their closed energy
@@ -26,8 +28,8 @@ For finite-dimensional manifolds these are the finite-dimensional carriers used
 for broken minimizing paths.
 
 The broken-geodesic finite-dimensional approximation is described in J. Milnor,
-*Morse Theory*, §16. Here energy is defined on arbitrary vertex tuples before
-interpolation, with a factor of `½`: it is half Milnor's energy on broken
+_Morse Theory_, §16. Here energy is defined on arbitrary vertex tuples before
+interpolation, with a factor of $`\frac{1}{2}`: it is half Milnor's energy on broken
 minimizing geodesics. The estimates use Mathlib's finite Cauchy–Schwarz inequality.
 -/
 
@@ -199,8 +201,9 @@ theorem dist_le_sqrt_discreteEnergy_cons_snoc {t : Fin (n + 2) → ℝ}
   simpa only [Fin.cons_zero, Fin.cons_succ, Fin.snoc_castSucc] using
     dist_le_sqrt_discreteEnergy ht (Fin.cons p (Fin.snoc x q)) j.castSucc.succ
 
-/-- The set of interior vertex tuples `x` with fixed endpoints `p,q` whose energy
-`discreteEnergy t (Fin.cons p (Fin.snoc x q))` is strictly less than `c`. -/
+/-- The set of interior vertex tuples $`x` with fixed endpoints $`p,q` whose energy the value at
+$`x` of {lean}`fun x : Fin n → M => discreteEnergy t (Fin.cons p (Fin.snoc x q))` is strictly less
+than {lean}`c`. -/
 def discreteEnergyStrictSublevel (t : Fin (n + 2) → ℝ) (p q : M) (c : ℝ) :
     Set (Fin n → M) :=
   {x | discreteEnergy t (Fin.cons p (Fin.snoc x q)) < c}
@@ -256,8 +259,8 @@ theorem isCompact_discreteEnergy_le [ProperSpace M] {t : Fin (n + 2) → ℝ}
   exact Metric.mem_closedBall.mpr ((dist_comm _ _).trans_le
     (dist_le_sqrt_of_discreteEnergy_le ht hx j))
 
-/-- For `a < c`, the closed energy sublevel `{E ≤ a}` is compact as a subset of
-the subtype `discreteEnergyStrictSublevel t p q c`. -/
+/-- For $`a < c`, the closed energy sublevel $`\{E \le a\}` is compact as a subset of
+the subtype {lean}`discreteEnergyStrictSublevel t p q c`. -/
 theorem isCompact_discreteEnergyStrictSublevel_le [ProperSpace M] {t : Fin (n + 2) → ℝ}
     (ht : StrictMono t) (p q : M) {a c : ℝ} (hac : a < c) :
     IsCompact {x : discreteEnergyStrictSublevel t p q c |

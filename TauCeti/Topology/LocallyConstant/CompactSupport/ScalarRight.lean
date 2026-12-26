@@ -7,43 +7,49 @@ module
 
 public import TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed
 public import TauCeti.Topology.LocallyConstant.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of locally constant functions with compact support
 
-Let `X` be a Hausdorff space, `R` a commutative semiring and `N` an `R`-module. The natural map
+Let $`X` be a Hausdorff space, $`R` a commutative semiring and $`N` an $`R`-module. The natural map
 
-`N ⊗[R] C_c^∞(X, R) → C_c^∞(X, N)`, `n ⊗ f ↦ (x ↦ f x • n)`
+$`N \otimes_{R} C_c^{\infty}(X, R) \to C_c^{\infty}(X, N)`,
+$`n \otimes f \mapsto (x \mapsto f x \cdot n)`
 
-(`LocallyConstant.compactlySupported.scalarRightHom`) is a linear equivalence
-(`LocallyConstant.compactlySupported.scalarRight`). For compact `X` this is
-`TauCeti.locallyConstantScalarRight`. In general, every element of `N ⊗[R] C_c^∞(X, R)` is pulled
-back from `N ⊗[R] C_c^∞(K, R)` along extension by zero, for a compact open `K ⊆ X` containing the
-supports of the functions involved, and extension by zero is compatible with the two maps and
-injective. No hypothesis on `X` beyond Hausdorffness is needed: the supports of compactly supported
-locally constant functions are themselves compact open.
+({forward}`LocallyConstant.compactlySupported.scalarRightHom`) is a linear equivalence
+({forward}`LocallyConstant.compactlySupported.scalarRight`). For compact $`X` this is
+{name}`TauCeti.locallyConstantScalarRight`. In general, every element of
+$`N \otimes_{R} C_c^{\infty}(X, R)` is pulled back from $`N \otimes_{R} C_c^{\infty}(K, R)` along
+extension by zero, for a compact open $`K \subseteq X` containing the supports of the functions
+involved, and extension by zero is compatible with the two maps and injective. No hypothesis on $`X`
+beyond Hausdorffness is needed: the supports of compactly supported locally constant functions are
+themselves compact open.
 
-Taking `N = S` a commutative `R`-algebra gives the base change `S ⊗[R] C_c^∞(X, R) ≅ C_c^∞(X, S)`
-of test functions, the module part of `H(G, A) ⊗_A B ≅ H(G, B)` for Hecke algebras.
+Taking $`N = S` a commutative $`R`-algebra gives the base change
+$`S \otimes_{R} C_c^{\infty}(X, R) \cong C_c^{\infty}(X, S)` of test functions, the module part of
+$`H(G, A) \otimes_A B \cong H(G, B)` for Hecke algebras.
 
 ## Main definitions and results
 
-* `LocallyConstant.compactlySupported.scalarRightHom`: the natural map
-  `N ⊗[R] C_c^∞(X, R) →ₗ[S] C_c^∞(X, N)`.
-* `LocallyConstant.compactlySupported.scalarRightHom_bijective`: it is bijective on a Hausdorff
-  space.
-* `LocallyConstant.compactlySupported.scalarRight`: the resulting linear equivalence.
-* `LocallyConstant.compactlySupported.coe_scalarRightHom_eq_locallyConstantScalarRightHom`,
-  `LocallyConstant.compactlySupported.coe_scalarRight_eq_locallyConstantScalarRight`: after
-  forgetting compact supports, they agree with `TauCeti.locallyConstantScalarRightHom` and, on a
-  compact space, with `TauCeti.locallyConstantScalarRight`.
-* `LocallyConstant.compactlySupported.scalarRightHom_lTensor_extendByZero`,
-  `LocallyConstant.compactlySupported.scalarRight_lTensor_extendByZero`: both commute with extension
-  by zero from an open subset.
+* {forward}`LocallyConstant.compactlySupported.scalarRightHom`: the natural map
+  $`N \otimes_{R} C_c^{\infty}(X, R) \to C_c^{\infty}(X, N)`, which is $`S`-linear.
+* {forward}`LocallyConstant.compactlySupported.scalarRightHom_bijective`: it is bijective on a
+  Hausdorff space.
+* {forward}`LocallyConstant.compactlySupported.scalarRight`: the resulting linear equivalence.
+* {forward}`LocallyConstant.compactlySupported.coe_scalarRightHom_eq_locallyConstantScalarRightHom`,
+  {forward}`LocallyConstant.compactlySupported.coe_scalarRight_eq_locallyConstantScalarRight`: after
+  forgetting compact supports, they agree with {name}`TauCeti.locallyConstantScalarRightHom` and, on
+  a compact space, with {name}`TauCeti.locallyConstantScalarRight`.
+* {forward}`LocallyConstant.compactlySupported.scalarRightHom_lTensor_extendByZero`,
+  {forward}`LocallyConstant.compactlySupported.scalarRight_lTensor_extendByZero`: both commute with
+  extension by zero from an open subset.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, pp. 11–12.
 -/
 
@@ -59,9 +65,10 @@ variable (R : Type*) [CommSemiring R] (S : Type*) [CommSemiring S] [Algebra R S]
   (N : Type*) [AddCommMonoid N] [Module R N] [Module S N] [IsScalarTower R S N]
   (X : Type*) [TopologicalSpace X]
 
-/-- The natural map `N ⊗[R] C_c^∞(X, R) → C_c^∞(X, N)`, `n ⊗ f ↦ (x ↦ f x • n)`: the restriction
-of `TauCeti.locallyConstantScalarRightHom` to compactly supported functions. On a Hausdorff space it
-is a linear equivalence, `scalarRight`. -/
+/-- The natural map $`N \otimes_{R} C_c^{\infty}(X, R) \to C_c^{\infty}(X, N)`,
+$`n \otimes f \mapsto (x \mapsto f x \cdot n)`: the restriction of
+{name}`TauCeti.locallyConstantScalarRightHom` to compactly supported functions. On a Hausdorff space
+it is a linear equivalence, {forward}`scalarRight`. -/
 def scalarRightHom : N ⊗[R] compactlySupported R X R →ₗ[S] compactlySupported S X N :=
   (TauCeti.locallyConstantScalarRightHom R S N X ∘ₗ
       AlgebraTensorModule.lTensor S N (compactlySupported R X R).subtype).codRestrict
@@ -81,17 +88,17 @@ theorem scalarRightHom_tmul_apply (n : N) (f : compactlySupported R X R) (x : X)
       (f : LocallyConstant X R) x • n := by
   simp [scalarRightHom]
 
-/-- After forgetting compact supports, `scalarRightHom` is
-`TauCeti.locallyConstantScalarRightHom` precomposed with the inclusion
-`C_c^∞(X, R) → C^∞(X, R)`. -/
+/-- After forgetting compact supports, {name}`scalarRightHom` is
+{name}`TauCeti.locallyConstantScalarRightHom` precomposed with the inclusion
+$`C_c^{\infty}(X, R) \to C^{\infty}(X, R)`. -/
 theorem coe_scalarRightHom_eq_locallyConstantScalarRightHom (t : N ⊗[R] compactlySupported R X R) :
     (scalarRightHom R S N X t : LocallyConstant X N) =
       TauCeti.locallyConstantScalarRightHom R S N X
         ((compactlySupported R X R).subtype.lTensor N t) := by
   simp [scalarRightHom]
 
-/-- **On a compact space `scalarRightHom` is bijective**, by
-`TauCeti.locallyConstantScalarRightHom_bijective`. -/
+/-- *On a compact space {name}`scalarRightHom` is bijective*, by
+{name}`TauCeti.locallyConstantScalarRightHom_bijective`. -/
 private theorem scalarRightHom_bijective_of_compactSpace [CompactSpace X] :
     Bijective (scalarRightHom R S N X) := by
   let e := LinearEquiv.ofTop (compactlySupported R X R) (compactlySupported_eq_top ..)
@@ -108,7 +115,7 @@ private theorem scalarRightHom_bijective_of_compactSpace [CompactSpace X] :
 
 variable [T2Space X]
 
-/-- Extension by zero from an open subset `K` is compatible with `scalarRightHom`. -/
+/-- Extension by zero from an open subset {lean}`K` is compatible with {name}`scalarRightHom`. -/
 theorem scalarRightHom_lTensor_extendByZero {K : Set X} (hK : IsOpen K)
     (t : N ⊗[R] compactlySupported R K R) :
     scalarRightHom R S N X ((extendByZero R R hK).lTensor N t) =
@@ -121,8 +128,8 @@ theorem scalarRightHom_lTensor_extendByZero {K : Set X} (hK : IsOpen K)
     · simp [extendByZero_apply_of_notMem hK _ hx]
   | add t₁ t₂ h₁ h₂ => simp only [map_add, h₁, h₂]
 
-/-- If restricting to a compact open `L` and extending by zero fixes a tensor, so does restricting
-to any larger compact open `K` and extending by zero. -/
+/-- If restricting to a compact open {lean}`L` and extending by zero fixes a tensor, so does
+restricting to any larger compact open {lean}`K` and extending by zero. -/
 private theorem lTensor_extendByZero_restrict_of_subset {K L : Set X} (hKo : IsOpen K)
     (hKc : IsCompact K) (hLo : IsOpen L) (hLc : IsCompact L) (hL : L ⊆ K)
     {s : N ⊗[R] compactlySupported R X R}
@@ -141,7 +148,7 @@ private theorem lTensor_extendByZero_restrict_of_subset {K L : Set X} (hKo : IsO
   conv_lhs => rw [← hs']
   rw [← LinearMap.lTensor_comp_apply, hcomp, hs']
 
-/-- Every tensor is fixed by restricting to some compact open `K` and extending by zero. -/
+/-- Every tensor is fixed by restricting to some compact open $`K` and extending by zero. -/
 private theorem exists_lTensor_extendByZero_restrict (t : N ⊗[R] compactlySupported R X R) :
     ∃ (K : Set X) (hKo : IsOpen K) (hKc : IsCompact K),
       ((extendByZero R R hKo).lTensor N ((restrict R R hKc.isClosed).lTensor N t)) = t := by
@@ -164,8 +171,9 @@ private theorem exists_lTensor_extendByZero_restrict (t : N ⊗[R] compactlySupp
 
 variable (R S N X)
 
-/-- **Base change of test functions.** On a Hausdorff space, `n ⊗ f ↦ (x ↦ f x • n)` is a
-bijection `N ⊗[R] C_c^∞(X, R) → C_c^∞(X, N)`. -/
+/-- *Base change of test functions.* On a Hausdorff space,
+$`n \otimes f \mapsto (x \mapsto f x \cdot n)` is a bijection
+$`N \otimes_{R} C_c^{\infty}(X, R) \to C_c^{\infty}(X, N)`. -/
 theorem scalarRightHom_bijective : Bijective (scalarRightHom R S N X) := by
   refine ⟨?_, fun g ↦ ?_⟩
   · intro t₁ t₂ h
@@ -190,8 +198,9 @@ theorem scalarRightHom_bijective : Bijective (scalarRightHom R S N X) := by
     rw [scalarRightHom_lTensor_extendByZero, hs,
       extendByZero_restrict_of_support_subset hg subset_rfl]
 
-/-- **Base change of test functions**: on a Hausdorff space `X`,
-`N ⊗[R] C_c^∞(X, R) ≃ C_c^∞(X, N)` by `n ⊗ f ↦ (x ↦ f x • n)`. -/
+/-- *Base change of test functions*: on a Hausdorff space {lean}`X`,
+$`N \otimes_{R} C_c^{\infty}(X, R) \simeq C_c^{\infty}(X, N)` by
+$`n \otimes f \mapsto (x \mapsto f x \cdot n)`. -/
 noncomputable def scalarRight : N ⊗[R] compactlySupported R X R ≃ₗ[S] compactlySupported S X N :=
   .ofBijective _ (scalarRightHom_bijective R S N X)
 
@@ -201,8 +210,9 @@ theorem scalarRight_apply (t : N ⊗[R] compactlySupported R X R) :
   (rfl)
 
 variable {R S N X} in
-/-- On a compact space, `scalarRight` is `TauCeti.locallyConstantScalarRight` precomposed with the
-inclusion `C_c^∞(X, R) → C^∞(X, R)`, after forgetting compact supports. -/
+/-- On a compact space, {name}`scalarRight` is {name}`TauCeti.locallyConstantScalarRight`
+precomposed with the inclusion $`C_c^{\infty}(X, R) \to C^{\infty}(X, R)`, after forgetting compact
+supports. -/
 theorem coe_scalarRight_eq_locallyConstantScalarRight [CompactSpace X]
     (t : N ⊗[R] compactlySupported R X R) :
     (scalarRight R S N X t : LocallyConstant X N) =
@@ -212,7 +222,7 @@ theorem coe_scalarRight_eq_locallyConstantScalarRight [CompactSpace X]
     coe_scalarRightHom_eq_locallyConstantScalarRightHom]
 
 variable {R S N X} in
-/-- Extension by zero from an open subset `K` is compatible with `scalarRight`. -/
+/-- Extension by zero from an open subset {lean}`K` is compatible with {name}`scalarRight`. -/
 theorem scalarRight_lTensor_extendByZero {K : Set X} (hK : IsOpen K)
     (t : N ⊗[R] compactlySupported R K R) :
     scalarRight R S N X ((extendByZero R R hK).lTensor N t) =

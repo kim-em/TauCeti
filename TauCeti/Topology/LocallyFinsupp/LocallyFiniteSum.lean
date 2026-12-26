@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.LocallyFinsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite sums of functions with locally finite support
 
-If `c : ι → Function.locallyFinsupp X Y` is a family of functions with locally finite support
-whose supports form a locally finite family of subsets of `X`, then near every point only finitely
-many `c j` are nonzero, so the pointwise sum `x ↦ ∑ᶠ j, c j x` is a genuine sum and again has
-locally finite support. This is `Function.locallyFinsupp.locallyFiniteSum`.
+If $`c` is a family, indexed by $`\iota`, of elements of {name}`Function.locallyFinsupp` (functions
+$`X \to Y` with locally finite support) whose supports form a locally finite family of subsets of
+$`X`, then near every point only finitely many
+$`c(j)` are nonzero, so the pointwise sum $`x \mapsto \sum\nolimits^{\mathrm{f}}_{j} c(j)(x)` is a
+genuine sum and again has locally finite support. This is
+{forward}`Function.locallyFinsupp.locallyFiniteSum`.
 
 Such sums are how algebraic cycles are added up over infinite families, for instance in the
 definition of rational equivalence on a scheme that is not quasi-compact
@@ -21,12 +26,13 @@ definition of rational equivalence on a scheme that is not quasi-compact
 formula and compatibility with negation, with sums over a disjoint union of index types and with
 empty families.
 
-A family `c : X → Function.locallyFinsupp X Y` indexed by the points of `X`, with the support of
-each `c x` in the closure of `x`, extends linearly to functions with locally finite support:
-`Function.locallyFinsupp.linearCombination c hc D = Σ_x D x • c x`. The supports of the summands
-are locally finite because a point of `closure {x}` in an open set forces `x` into it. For
-algebraic cycles this extends an operation defined on the cycles `[closure {x}]` of integral
-closed subschemes to all cycles.
+A family $`c` in {name}`Function.locallyFinsupp` indexed by the points of $`X`, with the support of
+each $`c(x)` in the closure of $`x`, extends linearly to functions with locally finite support:
+{forward}`Function.locallyFinsupp.linearCombination` sends $`D` to $`\sum_x D(x) \cdot c(x)`.
+The supports of the summands are
+locally finite because a point of $`\operatorname{closure}\{x\}` in an open set forces $`x` into it.
+For algebraic cycles this extends an operation defined on the cycles
+$`[\operatorname{closure}\{x\}]` of integral closed subschemes to all cycles.
 -/
 
 public section
@@ -42,8 +48,8 @@ section AddCommMonoid
 variable [AddCommMonoid Y]
 
 /-- The sum of a family of functions with locally finite support whose supports form a locally
-finite family. Near each point only finitely many members are nonzero, so the pointwise `finsum`
-is a genuine finite sum. -/
+finite family. Near each point only finitely many members are nonzero, so the pointwise
+{name}`finsum` is a genuine finite sum. -/
 noncomputable def locallyFiniteSum (c : ι → locallyFinsupp X Y)
     (hc : LocallyFinite fun j ↦ (c j).support) : locallyFinsupp X Y where
   toFun x := ∑ᶠ j, c j x
@@ -61,7 +67,7 @@ noncomputable def locallyFiniteSum (c : ι → locallyFinsupp X Y)
     have hjJ : ((c j).support ∩ t).Nonempty := ⟨x, hj, hxt⟩
     exact mem_biUnion hjJ ⟨mem_iInter₂.mp hxu j hjJ, hj⟩
 
-/-- A locally finite sum is evaluated pointwise as a `finsum`. -/
+/-- A locally finite sum is evaluated pointwise as a {name}`finsum`. -/
 @[simp]
 lemma locallyFiniteSum_apply (c : ι → locallyFinsupp X Y)
     (hc : LocallyFinite fun j ↦ (c j).support) (x : X) :
@@ -112,9 +118,9 @@ section LinearCombination
 
 variable [AddCommGroup Y]
 
-/-- If the support of each `c x` lies in the closure of `x`, the summands `D x • c x` have
-locally finite supports: an open neighbourhood of a point meeting finitely many points of the
-support of `D` meets `closure {x}` only for those `x`. -/
+/-- If the support of each {lean}`c x` lies in the closure of {lean}`x`, the summands
+{lean}`D x • c x` have locally finite supports: an open neighbourhood of a point meeting finitely
+many points of the support of {lean}`D` meets {lean}`closure {x}` only for those {lean}`x`. -/
 lemma locallyFinite_support_zsmul (c : X → locallyFinsupp X Y)
     (hc : ∀ x, (c x).support ⊆ closure {x}) (D : locallyFinsupp X ℤ) :
     LocallyFinite fun x ↦ (D x • c x).support := by
@@ -127,8 +133,9 @@ lemma locallyFinite_support_zsmul (c : X → locallyFinsupp X Y)
     (hc x (Function.mem_support.mpr fun h ↦ hw (by simp [h])))
   exact ⟨interior_subset (hxw.mem_open isOpen_interior hwt), hDx⟩
 
-/-- The linear extension `D ↦ Σ_x D x • c x` of a family `c` of functions with locally finite
-support indexed by the points of `X`, with the support of each `c x` in the closure of `x`. -/
+/-- The linear extension $`D \mapsto \Sigma_x D x \cdot c x` of a family {lean}`c` of functions with
+locally finite support indexed by the points of {lean}`X`, with the support of each $`c(x)` in the
+closure of $`x`. -/
 noncomputable def linearCombination (c : X → locallyFinsupp X Y)
     (hc : ∀ x, (c x).support ⊆ closure {x}) : locallyFinsupp X ℤ →+ locallyFinsupp X Y where
   toFun D := locallyFiniteSum (fun x ↦ D x • c x) (locallyFinite_support_zsmul c hc D)
@@ -143,13 +150,13 @@ noncomputable def linearCombination (c : X → locallyFinsupp X Y)
       Function.locallyFinsuppWithin.coe_zsmul, Pi.smul_apply, add_smul]
     exact finsum_add_distrib hD hD'
 
-/-- The linear extension is evaluated pointwise as a `finsum`. -/
+/-- The linear extension is evaluated pointwise as a {name}`finsum`. -/
 lemma linearCombination_apply (c : X → locallyFinsupp X Y)
     (hc : ∀ x, (c x).support ⊆ closure {x}) (D : locallyFinsupp X ℤ) (y : X) :
     linearCombination c hc D y = ∑ᶠ x, D x • c x y :=
   (rfl)
 
-/-- The linear extension sends `n [x]` to `n • c x`. -/
+/-- The linear extension sends $`n[x]` to {lean}`n • c x`. -/
 @[simp]
 lemma linearCombination_single [DecidableEq X] (c : X → locallyFinsupp X Y)
     (hc : ∀ x, (c x).support ⊆ closure {x}) (x : X) (n : ℤ) :
@@ -158,8 +165,8 @@ lemma linearCombination_single [DecidableEq X] (c : X → locallyFinsupp X Y)
   rw [linearCombination_apply, finsum_eq_single _ x fun x' hx' ↦ by simp [hx']]
   simp
 
-/-- The support of the linear extension lies in the union of the supports of the `c x` over the
-support of `D`. -/
+/-- The support of the linear extension lies in the union of the supports of the $`c(x)` over the
+support of {lean}`D`. -/
 lemma support_linearCombination_subset (c : X → locallyFinsupp X Y)
     (hc : ∀ x, (c x).support ⊆ closure {x}) (D : locallyFinsupp X ℤ) :
     (linearCombination c hc D).support ⊆ ⋃ x ∈ D.support, (c x).support := by

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Data.Set.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact preimages under maps continuous up to the frontier
 
-Let `Ω` be an open set with compact closure, and let `u` be continuous on `closure Ω` away from a
-set `C` of exceptional frontier points, sending the rest of the frontier outside a set `S`, and
-tending to infinity (along the cocompact filter) at the points of `C`. Then the points of `Ω` that
-`u` sends into a compact subset `K` of `S` form a compact set
-(`TauCeti.isCompact_inter_preimage_of_mapsTo_frontier`): they cannot accumulate at a frontier point
-outside `C`, which `u` sends outside `S`, nor at a point of `C`, near which `u` leaves `K`. So the
-restriction of `u` to a map from `Ω` to `S` is proper
-(`TauCeti.isProperMap_restrict_of_mapsTo_frontier`). Without the condition on the frontier, the
-points of `closure Ω \ C` sent into any compact `K` still form a compact set
-(`TauCeti.isCompact_closure_sdiff_inter_preimage`); this is the properness of `u` up to the
-boundary of the strip.
+Let $`\Omega` be an open set with compact closure, and let $`u` be continuous on
+$`\operatorname{closure}(\Omega)` away from a set $`C` of exceptional frontier points, sending the
+rest of the frontier outside a set $`S`, and tending to infinity (along the cocompact filter) at the
+points of $`C`. Then the points of $`\Omega` that $`u` sends into a compact subset $`K` of $`S` form
+a compact set ({forward}`TauCeti.isCompact_inter_preimage_of_mapsTo_frontier`): they cannot
+accumulate at a frontier point outside $`C`, which $`u` sends outside $`S`, nor at a point of $`C`,
+near which $`u` leaves $`K`. So the restriction of $`u` to a map from $`\Omega` to $`S` is proper
+({forward}`TauCeti.isProperMap_restrict_of_mapsTo_frontier`). Without the condition on the frontier,
+the points of $`\operatorname{closure}(\Omega) \setminus C` sent into any compact $`K` still form a
+compact set ({forward}`TauCeti.isCompact_closure_sdiff_inter_preimage`); this is the properness of
+$`u` up to the boundary of the strip.
 
 This is how a holomorphic map from a Jordan domain onto a strip, which sends the frontier to the
 two boundary lines and the corners to the two ends, becomes a proper map of the open sets: the
@@ -37,10 +40,11 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Compact preimages in the closure.** Let `Ω` have compact closure, and let `u` be continuous
-on `closure Ω \ C` and tend to infinity at every point of `C` within `closure Ω \ C`. Then for
-every compact `K`, the set of points of `closure Ω \ C` sent into `K` is compact: it cannot
-accumulate at a point of `C`, near which `u` leaves `K`. -/
+/-- *Compact preimages in the closure.* Let {lean}`Ω` have compact closure, and let {lean}`u` be
+continuous on {lean}`closure Ω \ C` and tend to infinity at every point of {lean}`C` within
+{lean}`closure Ω \ C`. Then for every compact {lean}`K`, the set of points of {lean}`closure Ω \ C`
+sent into {lean}`K` is compact: it cannot accumulate at a point of {lean}`C`, near which {lean}`u`
+leaves {lean}`K`. -/
 theorem isCompact_closure_sdiff_inter_preimage [T2Space Y] {Ω C : Set X} {K : Set Y} {u : X → Y}
     (hΩc : IsCompact (closure Ω)) (hu : ContinuousOn u (closure Ω \ C))
     (hC : ∀ p ∈ C, Tendsto u (𝓝[closure Ω \ C] p) (cocompact Y)) (hK : IsCompact K) :
@@ -61,11 +65,11 @@ theorem isCompact_closure_sdiff_inter_preimage [T2Space Y] {Ω C : Set X} {K : S
   · exact ⟨⟨hwΩ, hwC⟩, hK.isClosed.mem_of_tendsto
       (((hu w ⟨hwΩ, hwC⟩).mono inter_subset_left).tendsto) (tendsto_principal.1 hAK)⟩
 
-/-- **Compact preimages under a map continuous up to the frontier.** Let `Ω` be an open set with
-compact closure, disjoint from a set `C`, and let `u` be continuous on `closure Ω \ C`, send
-`frontier Ω \ C` outside `S`, and tend to infinity at every point of `C` within
-`closure Ω \ C`. Then for every compact `K ⊆ S`, the set of points of `Ω` sent into `K` is
-compact. -/
+/-- *Compact preimages under a map continuous up to the frontier.* Let {lean}`Ω` be an open set with
+compact closure, disjoint from a set {lean}`C`, and let {lean}`u` be continuous on
+{lean}`closure Ω \ C`, send {lean}`frontier Ω \ C` outside {lean}`S`, and tend to infinity at every
+point of {lean}`C` within {lean}`closure Ω \ C`. Then for every compact $`K \subseteq S`, the set of
+points of {lean}`Ω` sent into {lean}`K` is compact. -/
 theorem isCompact_inter_preimage_of_mapsTo_frontier [T2Space Y] {Ω C : Set X} {S K : Set Y}
     {u : X → Y} (hΩo : IsOpen Ω) (hΩc : IsCompact (closure Ω)) (hΩC : Disjoint Ω C)
     (hu : ContinuousOn u (closure Ω \ C)) (hfr : MapsTo u (frontier Ω \ C) Sᶜ)
@@ -79,10 +83,11 @@ theorem isCompact_inter_preimage_of_mapsTo_frontier [T2Space Y] {Ω C : Set X} {
     exact hfr ⟨⟨hw, by rwa [hΩo.interior_eq]⟩, hwC⟩ (hKS hwK)
   exact hA ▸ isCompact_closure_sdiff_inter_preimage hΩc hu hC hK
 
-/-- **A map continuous up to the frontier restricts to a proper map.** Let `Ω` be an open set
-with compact closure, disjoint from a set `C`, and let `u` be continuous on `closure Ω \ C`, map
-`Ω` into `S` and `frontier Ω \ C` outside `S`, and tend to infinity at every point of `C` within
-`closure Ω \ C`. Then `u` is a proper map from `Ω` to `S`. -/
+/-- *A map continuous up to the frontier restricts to a proper map.* Let {lean}`Ω` be an open set
+with compact closure, disjoint from a set {lean}`C`, and let {lean}`u` be continuous on
+{lean}`closure Ω \ C`, map {lean}`Ω` into {lean}`S` and {lean}`frontier Ω \ C` outside {lean}`S`,
+and tend to infinity at every point of {lean}`C` within {lean}`closure Ω \ C`. Then {lean}`u` is a
+proper map from {lean}`Ω` to {lean}`S`. -/
 theorem isProperMap_restrict_of_mapsTo_frontier [T2Space Y] {Ω C : Set X} {S : Set Y}
     [CompactlyCoherentSpace S] {u : X → Y} (hΩo : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩC : Disjoint Ω C) (hu : ContinuousOn u (closure Ω \ C)) (hΩS : MapsTo u Ω S)

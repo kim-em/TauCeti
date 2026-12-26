@@ -9,37 +9,44 @@ public import Mathlib.Data.List.Rotate
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lengths of closed tours
 
-The tour length of a list `l` of points is the length of the closed route that visits the
-entries of `l` in order and returns from the last entry to the first. The main result is the
-shortcutting bound: a sublist of `l` is a tour that is not longer than `l` in a pseudometric
+The tour length of a list $`l` of points is the length of the closed route that visits the
+entries of $`l` in order and returns from the last entry to the first. The main result is the
+shortcutting bound: a sublist of $`l` is a tour that is not longer than $`l` in a pseudometric
 space, because by the triangle inequality the omission of an entry replaces two consecutive
 steps by one step that is not longer.
 
 ## Main definitions
 
-* `List.tourLength l`: the sum `(List.zipWith dist l (l.rotate 1)).sum` of the distances from
-  each entry of `l` to the next one and from the last entry to the first.
+* {forward}`List.tourLength` of $`l`: the sum
+  $`\sum_{i} \operatorname{dist}(l_i, l_{(i+1) \bmod n})` of the distances from each entry
+  of $`l` to the next one and from the last entry to the first.
 
 ## Main statements
 
-* `List.tourLength_def`: the defining formula.
-* `List.tourLength_nil`, `List.tourLength_singleton`, `List.tourLength_pair`: a list with at
-  most one entry has length `0`, and `[a, b]` has length `2 * dist a b`.
-* `List.tourLength_cons`: the length of `a :: l` as a sum along the route from `a` back to `a`.
-* `List.tourLength_rotate`, `List.IsRotated.tourLength_eq`, `List.tourLength_reverse`: the length
-  does not change under rotation and reversal of the list.
-* `List.Sublist.sum_zipWith_dist_le`: the omission of interior points does not make a route
-  from `s` to `e` longer.
-* `List.tourLength_le_of_sublist`: a sublist of `l` has tour length at most that of `l`.
-* `List.tourLength_nonneg`: the tour length is nonnegative.
+* {forward}`List.tourLength_def`: the defining formula.
+* {forward}`List.tourLength_nil`, {forward}`List.tourLength_singleton`,
+  {forward}`List.tourLength_pair`: a list with at most one entry has length $`0`, and $`[a, b]` has
+  length $`2 \cdot \operatorname{dist}(a, b)`.
+* {forward}`List.tourLength_cons`: the length of $`a :: l` as a sum along the route from $`a` back
+  to $`a`.
+* {forward}`List.tourLength_rotate`, {forward}`List.IsRotated.tourLength_eq`,
+  {forward}`List.tourLength_reverse`: the length does not change under rotation and reversal of the
+  list.
+* {forward}`List.Sublist.sum_zipWith_dist_le`: the omission of interior points does not make a route
+  from $`s` to $`e` longer.
+* {forward}`List.tourLength_le_of_sublist`: a sublist of $`l` has tour length at most that of $`l`.
+* {forward}`List.tourLength_nonneg`: the tour length is nonnegative.
 
 ## References
 
-* David P. Williamson and David B. Shmoys, *The Design of Approximation Algorithms*, Cambridge
+* David P. Williamson and David B. Shmoys, _The Design of Approximation Algorithms_, Cambridge
   University Press, 2011 (electronic web edition), Section 2.4, the argument before Theorem 2.12,
   pp. 45-46.
 -/
@@ -54,20 +61,20 @@ section Dist
 
 variable [Dist V]
 
-/-- The length of the closed route through the entries of `l` in order: the sum of the distances
-from each entry to the next one and from the last entry to the first. -/
+/-- The length of the closed route through the entries of {lean}`l` in order: the sum of the
+distances from each entry to the next one and from the last entry to the first. -/
 noncomputable def tourLength (l : List V) : ℝ :=
   (zipWith dist l (l.rotate 1)).sum
 
-/-- The defining formula of `tourLength`. -/
+/-- The defining formula of {name}`tourLength`. -/
 theorem tourLength_def (l : List V) : l.tourLength = (zipWith dist l (l.rotate 1)).sum := (rfl)
 
-/-- The empty list has tour length `0`. -/
+/-- The empty list has tour length $`0`. -/
 @[simp]
 theorem tourLength_nil : ([] : List V).tourLength = 0 := by
   simp [tourLength_def]
 
-/-- The length of `a :: l` is the sum of the distances along the route `a :: (l ++ [a])`. -/
+/-- The length of $`a :: l` is the sum of the distances along the route $`a :: (l ++ [a])`. -/
 theorem tourLength_cons (a : V) (l : List V) :
     (a :: l).tourLength = ((a :: l).zipWith dist (l ++ [a])).sum := by
   rw [tourLength_def, rotate_cons_succ, rotate_zero]
@@ -90,12 +97,12 @@ section PseudoMetricSpace
 
 variable [PseudoMetricSpace V]
 
-/-- A list with one entry has tour length `0`. -/
+/-- A list with one entry has tour length $`0`. -/
 @[simp]
 theorem tourLength_singleton (a : V) : [a].tourLength = 0 := by
   simp [tourLength_cons]
 
-/-- The tour through two points goes from `a` to `b` and back. -/
+/-- The tour through two points goes from {lean}`a` to {lean}`b` and back. -/
 @[simp]
 theorem tourLength_pair (a b : V) : [a, b].tourLength = 2 * dist a b := by
   simp [tourLength_cons, dist_comm b a, two_mul]
@@ -112,8 +119,9 @@ theorem tourLength_reverse (l : List V) : l.reverse.tourLength = l.tourLength :=
     conv_rhs => rw [← sum_reverse, reverse_zipWith hlen, zipWith_comm_of_comm dist_comm]
     simp
 
-/-- Omitting interior points does not make a route from `s` to `e` longer: if `m'` is a sublist
-of `m`, the route `s :: (m' ++ [e])` is not longer than the route `s :: (m ++ [e])`. -/
+/-- Omitting interior points does not make a route from {lean}`s` to {lean}`e` longer: if {lean}`m'`
+is a sublist of {lean}`m`, the route $`s :: (m' ++ [e])` is not longer than the route
+$`s :: (m ++ [e])`. -/
 theorem Sublist.sum_zipWith_dist_le {m' m : List V} (h : m' <+ m) (s e : V) :
     ((s :: m').zipWith dist (m' ++ [e])).sum ≤ ((s :: m).zipWith dist (m ++ [e])).sum := by
   induction h generalizing s with
@@ -130,7 +138,7 @@ theorem Sublist.sum_zipWith_dist_le {m' m : List V} (h : m' <+ m) (s e : V) :
     gcongr
     exact ih a
 
-/-- **Shortcutting.** A sublist of `l` has tour length at most that of `l`. -/
+/-- *Shortcutting.* A sublist of {lean}`l` has tour length at most that of {lean}`l`. -/
 theorem tourLength_le_of_sublist {l l' : List V} (h : l' <+ l) :
     l'.tourLength ≤ l.tourLength := by
   induction h with

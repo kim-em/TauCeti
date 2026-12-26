@@ -10,32 +10,36 @@ public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.DiscreteSubset
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive interval functions as sums of jumps
 
-Let `F s t` be a function of the subintervals `[s, t]` of `[a, b]` in a densely ordered order
-topology, which adds over adjacent subintervals, `F s t = F s m + F m t`, and vanishes over every
-subinterval avoiding a set of exceptional points. If at each exceptional point `s` the value
-`F t₁ t₂` equals a fixed jump `g s` for all `t₁` just below and `t₂` just above `s`, then `F a b` is
-the sum of the jumps, provided the exceptional points are finitely many and lie in `(a, b)`.
+Let $`F(s, t)` be a function of the subintervals $`[s, t]` of $`[a, b]` in a densely ordered order
+topology, which adds over adjacent subintervals, $`F(s, t) = F(s, m) + F(m, t)`, and vanishes over
+every subinterval avoiding a set of exceptional points. If at each exceptional point $`s` the value
+$`F t_1 t_2` equals a fixed jump $`g(s)` for all $`t_1` just below and $`t_2` just above $`s`, then
+$`F(a, b)` is the sum of the jumps, provided the exceptional points are finitely many and lie in
+$`(a, b)`.
 
-The exceptional points are indeed finitely many when the property `p` defining the ordinary
-points holds at `a` and `b`, holds near each point of `[a, b]` where it holds, and holds on a
-punctured neighbourhood of each point of `(a, b)` where it fails.
+The exceptional points are indeed finitely many when the property $`p` defining the ordinary
+points holds at $`a` and $`b`, holds near each point of $`[a, b]` where it holds, and holds on a
+punctured neighbourhood of each point of $`(a, b)` where it fails.
 
-This is the combinatorial step of the regular-crossing formula for the spectral flow, where `F` is
+This is the combinatorial step of the regular-crossing formula for the spectral flow, where $`F` is
 the spectral flow, the exceptional points are the crossings and the jumps are the signatures of the
 crossing forms.
 
 ## Main results
 
-* `TauCeti.finite_setOf_not_of_eventually`: the points of `[a, b]` at which a property fails are
-  finitely many if they are isolated and the property is open in `[a, b]` where it holds.
-* `TauCeti.eq_sum_of_eventually_eq_of_add`: `F a b` is the sum of the jumps over a finite set of
-  exceptional points in `(a, b)`.
-* `TauCeti.eq_finsum_of_eventually_eq_of_add`: `F a b` is the sum of the jumps over `(a, b)`, for
-  jumps vanishing off the finitely many points at which a property fails.
+* {forward}`TauCeti.finite_setOf_not_of_eventually`: the points of $`[a, b]` at which a property
+  fails are finitely many if they are isolated and the property is open in $`[a, b]` where it holds.
+* {forward}`TauCeti.eq_sum_of_eventually_eq_of_add`: $`F(a, b)` is the sum of the jumps over a
+  finite set of exceptional points in $`(a, b)`.
+* {forward}`TauCeti.eq_finsum_of_eventually_eq_of_add`: $`F(a, b)` is the sum of the jumps over
+  $`(a, b)`, for jumps vanishing off the finitely many points at which a property fails.
 -/
 
 public section
@@ -44,10 +48,10 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- **Isolated failures of an open property in `[a, b]` are finitely many.** Let `p` hold at `a`
-and `b`, hold near each point of `[a, b]` (within `[a, b]`) at which it holds, and hold on a
-punctured neighbourhood of each point of `(a, b)` at which it fails. Then `p` fails at only
-finitely many points of `[a, b]`. -/
+/-- *Isolated failures of an open property in $`[a, b]` are finitely many.* Let {lean}`p` hold at
+{lean}`a` and {lean}`b`, hold near each point of $`[a, b]` (within $`[a, b]`) at which it holds, and
+hold on a punctured neighbourhood of each point of $`(a, b)` at which it fails. Then {lean}`p` fails
+at only finitely many points of $`[a, b]`. -/
 theorem finite_setOf_not_of_eventually {α : Type*} [PartialOrder α] [TopologicalSpace α]
     [CompactIccSpace α] {p : α → Prop} {a b : α} (ha : p a) (hb : p b)
     (hopen : ∀ z ∈ Icc a b, p z → ∀ᶠ t in 𝓝[Icc a b] z, p t)
@@ -66,10 +70,10 @@ theorem finite_setOf_not_of_eventually {α : Type*} [PartialOrder α] [Topologic
 variable {α M : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
   [AddCommMonoid M] {F : α → α → M} {g : α → M} {a b : α}
 
-/-- **An additive interval function is the sum of its jumps.** Let `F s t` add over adjacent
-subintervals of `[a, b]` and vanish over every subinterval of `[a, b]` avoiding a finite set
-`S ⊆ (a, b)`. If at each `s ∈ S`, `F t₁ t₂ = g s` for all `t₁` just below and `t₂` just above `s`,
-then `F a b` is the sum of the jumps `g s` over `s ∈ S`. -/
+/-- *An additive interval function is the sum of its jumps.* Let $`F(s, t)` add over adjacent
+subintervals of $`[a, b]` and vanish over every subinterval of $`[a, b]` avoiding a finite set
+$`S \subseteq (a, b)`. If at each $`s \in S`, $`F t_1 t_2 = g s` for all $`t_1` just below and
+$`t_2` just above $`s`, then {lean}`F a b` is the sum of the jumps $`g(s)` over $`s \in S`. -/
 theorem eq_sum_of_eventually_eq_of_add (S : Finset α) (hab : a ≤ b) (hS : ∀ s ∈ S, s ∈ Ioo a b)
     (hadd : ∀ ⦃s m t⦄, a ≤ s → s ≤ m → m ≤ t → t ≤ b → F s t = F s m + F m t)
     (hzero : ∀ ⦃s t⦄, a ≤ s → s ≤ t → t ≤ b → (∀ u ∈ S, u ∉ Icc s t) → F s t = 0)
@@ -110,11 +114,12 @@ theorem eq_sum_of_eventually_eq_of_add (S : Finset α) (hab : a ≤ b) (hS : ∀
     rw [hadd le_rfl (hat₁.le.trans ht₁t₂) ht₂b.le le_rfl, hadd le_rfl hat₁.le ht₁t₂ ht₂b.le, hinit,
       hjump₂, hright, add_zero, Finset.sum_insert fun h ↦ (hlt s h).false, add_comm]
 
-/-- **An additive interval function is the sum of its jumps over `(a, b)`.** Let `p` hold at `a`
-and `b` and fail at only finitely many points of `[a, b]`. Let `F s t` add over adjacent
-subintervals of `[a, b]` and vanish over every subinterval of `[a, b]` on which `p` holds. If at
-each `s ∈ (a, b)` at which `p` fails, `F t₁ t₂ = g s` for all `t₁` just below and `t₂` just above
-`s`, and `g` vanishes where `p` holds, then `F a b = ∑ᶠ t ∈ (a, b), g t`. -/
+/-- *An additive interval function is the sum of its jumps over $`(a, b)`.* Let {lean}`p` hold at
+{lean}`a` and {lean}`b` and fail at only finitely many points of $`[a, b]`. Let $`F(s, t)` add over
+adjacent subintervals of $`[a, b]` and vanish over every subinterval of $`[a, b]` on which {lean}`p`
+holds. If at each $`s \in (a, b)` at which {lean}`p` fails, $`F t_1 t_2 = g s` for all $`t_1` just
+below and $`t_2` just above $`s`, and {lean}`g` vanishes where {lean}`p` holds, then
+{lean}`F a b = ∑ᶠ t ∈ Ioo a b, g t`. -/
 theorem eq_finsum_of_eventually_eq_of_add {p : α → Prop} (hab : a ≤ b)
     (hfin : {t ∈ Icc a b | ¬p t}.Finite) (ha : p a) (hb : p b)
     (hadd : ∀ ⦃s m t⦄, a ≤ s → s ≤ m → m ≤ t → t ≤ b → F s t = F s m + F m t)

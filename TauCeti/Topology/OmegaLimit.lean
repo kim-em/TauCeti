@@ -11,36 +11,42 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import TauCeti.Topology.MapClusterPt
 import Mathlib.Dynamics.OmegaLimit
 import TauCeti.Topology.Connected.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ω-limit set of a curve
 
-For a curve `u : ℝ → X`, the ω-limit set is the cluster set along `atTop`, equivalently the nested
-intersection of the closed tails `closure (u '' Ici T)` for `T ≥ a`. We use `MapClusterPt` because
-a curve supplies only a time parameter, whereas Mathlib’s `omegaLimit` also takes a set of initial
-points. In a Hausdorff space the ω-limit set is preconnected if `u` is continuous on `Ici a` and
-maps that half-line into a compact set.
+For a curve $`u : \mathbb{R} \to X`, the ω-limit set is the cluster set along
+{name (full := Filter.atTop)}`atTop`, equivalently the nested intersection of the closed tails
+$`\overline{u([T, \infty))}` for $`T \ge a`. We use {name}`MapClusterPt` because a curve supplies
+only a time parameter, whereas Mathlib’s {name}`omegaLimit` also takes a set of initial points. In a
+Hausdorff space the ω-limit set is preconnected if $`u` is continuous on $`[a, \infty)` and maps
+that half-line into a compact set.
 
 This file is written for the Morse-theoretic
-`TauCeti/Analysis/Calculus/Morse/Convergence.lean`, where the ω-limit set of a negative gradient
-trajectory is shown to consist of critical points and, being preconnected inside a finite critical
-locus, to be a single point.
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Convergence`, where the ω-limit set of a negative
+gradient trajectory is shown to consist of critical points and, being preconnected inside a finite
+critical locus, to be a single point.
 
 ## Main results
 
-* `TauCeti.setOf_mapClusterPt_atTop_eq_iInter` — the ω-limit set of a curve is the intersection of
-  the closures of its tails.
-* `TauCeti.isPreconnected_setOf_mapClusterPt_atTop` — the ω-limit set of a curve in a Hausdorff
-  space is preconnected if it is continuous on `Ici a` and maps `Ici a` into a compact set `K`.
-* `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset_of_isTotallyDisconnected` — such a
-  curve whose ω-limit set lies in a totally disconnected set converges to a point of that set.
-* `TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset` — the case of a finite set.
-* `Flow.mapClusterPt_atTop_flow` — the ω-limit set of an orbit of a flow of `ℝ` is invariant
-  under the flow.
+* {forward}`TauCeti.setOf_mapClusterPt_atTop_eq_iInter` — the ω-limit set of a curve is the
+  intersection of the closures of its tails.
+* {forward}`TauCeti.isPreconnected_setOf_mapClusterPt_atTop` — the ω-limit set of a curve in a
+  Hausdorff space is preconnected if it is continuous on $`[a, \infty)` and maps $`[a, \infty)` into
+  a compact set $`K`.
+* {forward}`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset_of_isTotallyDisconnected` —
+  such a curve whose ω-limit set lies in a totally disconnected set converges to a point of that
+  set.
+* {forward}`TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset` — the case of a finite set.
+* {forward}`Flow.mapClusterPt_atTop_flow` — the ω-limit set of an orbit of a flow of $`\mathbb{R}`
+  is invariant under the flow.
 
 ## References
 
-* M. Audin, M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014, Chapter 2.
+* M. Audin, M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 2.
 -/
 
 public section
@@ -51,9 +57,9 @@ open Filter Set Topology
 
 variable {X : Type*} [TopologicalSpace X] {u : ℝ → X} {K : Set X} {a : ℝ}
 
-/-- **The ω-limit set of a curve is the intersection of the closures of its tails.** The
-intersection may be taken over the tails starting at any time `T ≥ a`, since those still form a
-basis of `atTop`; the half-line `Set.Ici a` is the domain on which the curve is later assumed
+/-- *The ω-limit set of a curve is the intersection of the closures of its tails.* The intersection
+may be taken over the tails starting at any time $`T \ge a`, since those still form a basis of
+{name}`atTop`; the half-line {lean}`Set.Ici a` is the domain on which the curve is later assumed
 continuous. -/
 theorem setOf_mapClusterPt_atTop_eq_iInter (u : ℝ → X) (a : ℝ) :
     {x | MapClusterPt x atTop u} = ⋂ T : ↥(Ici a), closure (u '' Ici (T : ℝ)) := by
@@ -75,12 +81,12 @@ theorem isPreconnected_setOf_mapClusterPt_atTop [T2Space X] (hK : IsCompact K)
     (fun _ _ ↦ isPreconnected_Ici) (fun _ ht ↦ hu.mono (Ici_subset_Ici.mpr ht))
     hK hev).isPreconnected
 
-/-- **A curve whose ω-limit points lie in a totally disconnected set converges.** If a curve,
-continuous on a half-line `[a, ∞)`, maps it into a compact set and its ω-limit set lies in a totally
-disconnected set `C`, then it converges to a point of `C`: its ω-limit set is nonempty and
-preconnected, hence a single point. This applies for instance when the points of `C` are isolated
-in `C` (`IsDiscrete C`), as for the nondegenerate periodic orbits of a time-periodic vector field
-in the space of loops. -/
+/-- *A curve whose ω-limit points lie in a totally disconnected set converges.* If a curve,
+continuous on a half-line $`[a, \infty)`, maps it into a compact set and its ω-limit set lies in a
+totally disconnected set {lean}`C`, then it converges to a point of {lean}`C`: its ω-limit set is
+nonempty and preconnected, hence a single point. This applies for instance when the points of
+{lean}`C` are isolated in {lean}`C` ({lean}`IsDiscrete C`), as for the nondegenerate periodic orbits
+of a time-periodic vector field in the space of loops. -/
 theorem exists_tendsto_atTop_of_setOf_mapClusterPt_subset_of_isTotallyDisconnected [T2Space X]
     (hK : IsCompact K) (hu : ContinuousOn u (Ici a)) (hmaps : MapsTo u (Ici a) K) {C : Set X}
     (hC : IsTotallyDisconnected C) (hsub : {x | MapClusterPt x atTop u} ⊆ C) :
@@ -92,9 +98,10 @@ theorem exists_tendsto_atTop_of_setOf_mapClusterPt_subset_of_isTotallyDisconnect
     hC _ hsub (isPreconnected_setOf_mapClusterPt_atTop hK hu hmaps) hx hp
   exact ⟨p, hsub hp, hK.tendsto_nhds_of_unique_mapClusterPt hev hone⟩
 
-/-- **A curve with finitely many ω-limit points converges.** If a curve, continuous on a half-line
-`[a, ∞)`, maps it into a compact set and its ω-limit set lies in a finite set `C`, then it
-converges to a point of `C`: its ω-limit set is nonempty and preconnected, hence a single point. -/
+/-- *A curve with finitely many ω-limit points converges.* If a curve, continuous on a half-line
+$`[a, \infty)`, maps it into a compact set and its ω-limit set lies in a finite set {lean}`C`, then
+it converges to a point of {lean}`C`: its ω-limit set is nonempty and preconnected, hence a single
+point. -/
 theorem exists_tendsto_atTop_of_setOf_mapClusterPt_subset [T2Space X] (hK : IsCompact K)
     (hu : ContinuousOn u (Ici a)) (hmaps : MapsTo u (Ici a) K) {C : Set X} (hC : C.Finite)
     (hsub : {x | MapClusterPt x atTop u} ⊆ C) : ∃ x ∈ C, Tendsto u atTop (𝓝 x) :=
@@ -107,9 +114,10 @@ namespace Flow
 
 open Filter Topology
 
-/-- **The ω-limit set of an orbit of a flow is invariant.** If `z` is a cluster point at `+∞` of
-the orbit `t ↦ φ t y` of a flow of `ℝ`, so is `φ s z` for every time `s`. This is Mathlib's
-`Flow.isInvariant_omegaLimit` for the ω-limit set of the single point `y`. -/
+/-- *The ω-limit set of an orbit of a flow is invariant.* If {lean}`z` is a cluster point at
+$`+\infty` of the orbit $`t \mapsto \varphi t y` of a flow of $`\mathbb{R}`, so is {lean}`φ s z` for
+every time {lean}`s`. This is Mathlib's {name}`Flow.isInvariant_omegaLimit` for the ω-limit set of
+the single point {lean}`y`. -/
 theorem mapClusterPt_atTop_flow {α : Type*} [TopologicalSpace α] {φ : Flow ℝ α} {y z : α}
     (hz : MapClusterPt z atTop fun t ↦ φ t y) (s : ℝ) :
     MapClusterPt (φ s z) atTop fun t ↦ φ t y := by

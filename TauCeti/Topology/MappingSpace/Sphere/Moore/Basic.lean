@@ -11,6 +11,9 @@ public import TauCeti.Topology.MappingSpace.Sphere.Group
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Between
 public import TauCeti.Topology.PathSpace.Moore.From
 public import TauCeti.Topology.Sphere.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sphere mapping spaces and Moore path and loop spaces
@@ -18,44 +21,54 @@ public import TauCeti.Topology.Sphere.Suspension
 Composing the fixed-interval sphere mapping-space homeomorphisms with the Moore path and loop
 comparisons gives homotopy and fibre homotopy equivalences with Moore models:
 
-* For a topological group `G`, `TauCeti.sphere2GroupHomotopyEquivMoore` identifies
-  `G × Ω^M(ΩG) ≃ₕ Map(S², G)` compatibly with evaluation at the north pole.
-* For a based space `(X, x)`, `TauCeti.mooreLoopSpaceHomotopyEquivBasedMapSphere1` and
-  `TauCeti.mooreLoopSpaceHomotopyEquivBasedMapCircleOne` identify `MooreLoopSpace X x` with
-  `BasedMap Sphere1 X Sphere1.east x` and `BasedMap Circle X 1 x`, sending `1` to the constant
-  based map.
-* For any space `Q`, `TauCeti.sphere2FiberHomotopyEquivMoorePaths` is a fibre homotopy equivalence
-  over `Q × Q` between the Moore path space `ConstContractibleMoorePaths Q` (paths in `𝓛₀Q`
-  between constant loops) and `C(Sphere2, Q)` over evaluation at the north and south poles,
-  compatible with constant sections
-  (`sphere2FiberHomotopyEquivMoorePaths_toFun_comp_constContractibleMooreSection`,
-  `sphere2ConstMooreSectionHomotopy`).
-* For a based space `(Q, x)`, `TauCeti.basedMapSphere2FiberHomotopyEquivMoorePaths` is a fibre
-  homotopy equivalence over `Q` between `BasedConstContractibleMoorePaths Q x` (Moore paths in
-  `𝓛₀Q` from `constContractibleLoop x` to constant loops) and `BasedMap Sphere2 Q Sphere2.north x`
-  over south-pole evaluation, sending the duration-zero constant path at `x` to the constant based
+* For a topological group $`G`, {forward}`TauCeti.sphere2GroupHomotopyEquivMoore` identifies
+  $`G \times \Omega^M(\Omega G) \simeq_h \operatorname{Map}(S^2, G)` compatibly with evaluation at
+  the north pole.
+* For a based space $`(X, x)`, {forward}`TauCeti.mooreLoopSpaceHomotopyEquivBasedMapSphere1` and
+  {forward}`TauCeti.mooreLoopSpaceHomotopyEquivBasedMapCircleOne` identify
+  $`\operatorname{MooreLoopSpace}(X, x)` with
+  $`\operatorname{BasedMap}(\operatorname{Sphere1}, X, \mathrm{east}, x)` and
+  $`\operatorname{BasedMap}(\operatorname{Circle}, X, 1, x)`, sending $`1` to the constant based
   map.
-* `TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` composes this with the homeomorphism
-  `Map_*(S², Q) ≃ₜ Ω²Q`, so `P_{⋆→Q} 𝓛₀Q` is homotopy equivalent to the double loop space; and
-  `TauCeti.basedConstContractibleMoorePathsInclusion` includes `P_{⋆→Q} 𝓛₀Q` into the Moore paths
-  in `𝓛₀Q` starting at the constant loop at `x`.
+* For any space $`Q`, {forward}`TauCeti.sphere2FiberHomotopyEquivMoorePaths` is a fibre homotopy
+  equivalence over $`Q \times Q` between the Moore path space
+  $`\operatorname{ConstContractibleMoorePaths}(Q)` (paths in $`\mathcal{L}_0Q` between constant
+  loops) and $`C(\operatorname{Sphere2}, Q)` over evaluation at the north and south poles,
+  compatible with constant sections
+  ({forward (full := TauCeti.sphere2FiberHomotopyEquivMoorePaths_toFun_comp_constContractibleMooreSection)}`sphere2FiberHomotopyEquivMoorePaths_toFun_comp_constContractibleMooreSection`,
+  {forward (full := TauCeti.sphere2ConstMooreSectionHomotopy)}`sphere2ConstMooreSectionHomotopy`).
+* For a based space $`(Q, x)`, {forward}`TauCeti.basedMapSphere2FiberHomotopyEquivMoorePaths` is a
+  fibre homotopy equivalence over $`Q` between
+  $`\operatorname{BasedConstContractibleMoorePaths}(Q, x)` (Moore paths in $`\mathcal{L}_0Q` from
+  $`\operatorname{constContractibleLoop}(x)` to constant loops) and
+  $`\operatorname{BasedMap}(\operatorname{Sphere2}, Q, \mathrm{north}, x)` over south-pole
+  evaluation, sending the duration-zero constant path at $`x` to the constant based map.
+* {forward}`TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` composes this with the
+  homeomorphism $`\operatorname{Map}_*(S^2, Q) \simeq_{\mathrm{t}} \Omega^2 Q`, so
+  $`P_{\star\to Q} \mathcal{L}_0Q` is homotopy equivalent to the double loop space; and
+  {forward}`TauCeti.basedConstContractibleMoorePathsInclusion` includes
+  $`P_{\star\to Q} \mathcal{L}_0Q` into the Moore paths in $`\mathcal{L}_0Q` starting at the
+  constant loop at $`x`.
 
 ## Main declarations
 
-* `TauCeti.sphere2GroupHomotopyEquivMoore`: `G × Ω^M(ΩG) ≃ₕ Map(S², G)`.
-* `TauCeti.mooreLoopSpaceHomotopyEquivBasedMapSphere1`,
-  `TauCeti.mooreLoopSpaceHomotopyEquivBasedMapCircleOne`:
-  `MooreLoopSpace X x ≃ₕ Map_*(S¹, X)`.
-* `TauCeti.contractibleConstLoopPathHomeomorphUnitPathsBetween`,
-  `TauCeti.sphere2FiberHomotopyEquivMoorePaths`, `TauCeti.sphere2HomotopyEquivMoorePaths`:
-  `P_{Q→Q} 𝓛₀Q ≃ₕ Map(S², Q)` over `Q × Q`.
-* `TauCeti.constContractibleMoorePathsInclusion`: the inclusion
-  `P_{Q→Q} 𝓛₀Q ↪ P_{Q→𝓛₀Q} 𝓛₀Q`.
-* `TauCeti.basedContractibleConstLoopPathHomeomorphUnitPathsBetween`,
-  `TauCeti.basedMapSphere2FiberHomotopyEquivMoorePaths`,
-  `TauCeti.basedMapSphere2HomotopyEquivMoorePaths`:
-  `P_{⋆→Q} 𝓛₀Q ≃ₕ Map_*(S², Q)` over `Q`.
-* `TauCeti.basedConstContractibleMoorePathsHomotopyEquiv`: `P_{⋆→Q} 𝓛₀Q ≃ₕ Ω²Q`.
+* {forward}`TauCeti.sphere2GroupHomotopyEquivMoore`:
+  $`G \times \Omega^M(\Omega G) \simeq_h \operatorname{Map}(S^2, G)`.
+* {forward}`TauCeti.mooreLoopSpaceHomotopyEquivBasedMapSphere1`,
+  {forward}`TauCeti.mooreLoopSpaceHomotopyEquivBasedMapCircleOne`:
+  $`\operatorname{MooreLoopSpace}(X, x) \simeq_h \operatorname{Map}_*(S^1, X)`.
+* {forward}`TauCeti.contractibleConstLoopPathHomeomorphUnitPathsBetween`,
+  {forward}`TauCeti.sphere2FiberHomotopyEquivMoorePaths`,
+  {forward}`TauCeti.sphere2HomotopyEquivMoorePaths`:
+  $`P_{Q\to Q} \mathcal{L}_0Q \simeq_h \operatorname{Map}(S^2, Q)` over $`Q \times Q`.
+* {forward}`TauCeti.constContractibleMoorePathsInclusion`: the inclusion
+  $`P_{Q\to Q} \mathcal{L}_0Q \hookrightarrow P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q`.
+* {forward}`TauCeti.basedContractibleConstLoopPathHomeomorphUnitPathsBetween`,
+  {forward}`TauCeti.basedMapSphere2FiberHomotopyEquivMoorePaths`,
+  {forward}`TauCeti.basedMapSphere2HomotopyEquivMoorePaths`:
+  $`P_{\star\to Q} \mathcal{L}_0Q \simeq_h \operatorname{Map}_*(S^2, Q)` over $`Q`.
+* {forward}`TauCeti.basedConstContractibleMoorePathsHomotopyEquiv`:
+  $`P_{\star\to Q} \mathcal{L}_0Q \simeq_h \Omega^2 Q`.
 
 ## References
 
@@ -78,8 +91,9 @@ variable (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
 
 -- `Ω² G = (iteratedLoopSpace ⟨G, 1⟩ 2).carrier` is `Path (refl 1) (refl 1)` by the definition of
 -- the iterated loop space, so the Moore comparison for the loops at `refl 1` in `ΩG` lands in it.
-/-- **`Map(S², G)` is homotopy equivalent to `G × Ω^M(ΩG)`**, with `Ω^M(ΩG)` the Moore loops in
-the fixed-interval loop space of `G`, based at the constant loop. -/
+/-- *$`\operatorname{Map}(S^2, G)` is homotopy equivalent to $`G \times \Omega^M(\Omega G)`*, with
+$`\Omega^M(\Omega G)` the Moore loops in the fixed-interval loop space of {lean}`G`, based at the
+constant loop. -/
 def sphere2GroupHomotopyEquivMoore :
     ContinuousMap.HomotopyEquiv (G × MooreLoopSpace (Path (1 : G) 1) (Path.refl 1)) C(Sphere2, G) :=
   (ContinuousMap.HomotopyEquiv.prodCongr (ContinuousMap.HomotopyEquiv.refl G)
@@ -88,8 +102,9 @@ def sphere2GroupHomotopyEquivMoore :
 
 variable {G}
 
-/-- The forward map of `sphere2GroupHomotopyEquivMoore` reparametrizes the Moore loop to the unit
-interval and applies the decomposition `G × Ω²G ≃ₜ Map(S², G)`. -/
+/-- The forward map of {name}`sphere2GroupHomotopyEquivMoore` reparametrizes the Moore loop to the
+unit interval and applies the decomposition
+$`G \times \Omega^2 G \simeq_{\mathrm{t}} \operatorname{Map}(S^2, G)`. -/
 theorem sphere2GroupHomotopyEquivMoore_apply (g : G)
     (γ : MooreLoopSpace (Path (1 : G) 1) (Path.refl 1)) :
     sphere2GroupHomotopyEquivMoore G (g, γ) =
@@ -99,7 +114,7 @@ theorem sphere2GroupHomotopyEquivMoore_apply (g : G)
   -- unfolding the composite of homotopy equivalences gives the displayed composite of maps
   rfl
 
-/-- The value at the north pole of the image of `(g, γ)` is `g`. -/
+/-- The value at the north pole of the image of $`(g, \gamma)` is {lean}`g`. -/
 @[simp]
 theorem sphere2GroupHomotopyEquivMoore_apply_north (g : G)
     (γ : MooreLoopSpace (Path (1 : G) 1) (Path.refl 1)) :
@@ -110,8 +125,8 @@ theorem sphere2GroupHomotopyEquivMoore_apply_north (g : G)
   rw [Homeomorph.symm_apply_apply] at h
   exact h.symm
 
-/-- The group coordinate of the image under the homotopy inverse of `sphere2GroupHomotopyEquivMoore`
-is the value at the north pole. -/
+/-- The group coordinate of the image under the homotopy inverse of
+{name}`sphere2GroupHomotopyEquivMoore` is the value at the north pole. -/
 @[simp]
 theorem sphere2GroupHomotopyEquivMoore_symm_apply_fst (f : C(Sphere2, G)) :
     ((sphere2GroupHomotopyEquivMoore G).symm f).1 = f Sphere2.north := by
@@ -119,9 +134,9 @@ theorem sphere2GroupHomotopyEquivMoore_symm_apply_fst (f : C(Sphere2, G)) :
   exact sphereGroupHomeomorphIteratedLoopSpace_symm_fst (s₀ := Sphere2.north) f
 
 /-- The Moore-loop coordinate of the image under the homotopy inverse of
-`sphere2GroupHomotopyEquivMoore` is the corresponding fixed-interval double loop, reparametrized to
-a Moore loop of length one: the homotopy inverse of `MooreLoopSpace.homotopyEquivPath` is
-`Path.toMooreLoop`. -/
+{name}`sphere2GroupHomotopyEquivMoore` is the corresponding fixed-interval double loop,
+reparametrized to a Moore loop of length one: the homotopy inverse of
+{name}`MooreLoopSpace.homotopyEquivPath` is {name}`Path.toMooreLoop`. -/
 @[simp]
 theorem sphere2GroupHomotopyEquivMoore_symm_apply_snd (f : C(Sphere2, G)) :
     ((sphere2GroupHomotopyEquivMoore G).symm f).2 =
@@ -138,8 +153,9 @@ section Circle
 
 variable (X : Type*) [TopologicalSpace X] (x : X)
 
-/-- **Based maps `(Sphere1, east) → (X, x)` are homotopy equivalent to `MooreLoopSpace X x`**,
-composing `MooreLoopSpace.homotopyEquivPath` with `basedMapCircleHomeomorph.symm`. -/
+/-- *Based maps $`(\operatorname{Sphere1}, \mathrm{east}) \to (X, x)` are homotopy equivalent to
+{lean}`MooreLoopSpace X x`*, composing {name}`MooreLoopSpace.homotopyEquivPath` with
+{lean}`(BasedTopologicalSpace.basedMapCircleHomeomorph ⟨X, x⟩).symm`. -/
 def mooreLoopSpaceHomotopyEquivBasedMapSphere1 :
     MooreLoopSpace X x ≃ₕ BasedMap Sphere1 X Sphere1.east x :=
   (MooreLoopSpace.homotopyEquivPath x).trans
@@ -181,8 +197,9 @@ theorem mooreLoopSpaceHomotopyEquivBasedMapSphere1_one :
     BasedTopologicalSpace.basedMapCircleHomeomorph_symm_refl ⟨X, x⟩]
 
 variable (X x) in
-/-- **Based maps `(Circle, 1) → (X, x)` are homotopy equivalent to `MooreLoopSpace X x`**,
-composing `MooreLoopSpace.homotopyEquivPath` with `(basedMapCircleOneHomeomorphPath x).symm`. -/
+/-- *Based maps $`(\operatorname{Circle}, 1) \to (X, x)` are homotopy equivalent to
+{lean}`MooreLoopSpace X x`*, composing {name}`MooreLoopSpace.homotopyEquivPath` with
+{lean}`(basedMapCircleOneHomeomorphPath x).symm`. -/
 def mooreLoopSpaceHomotopyEquivBasedMapCircleOne :
     MooreLoopSpace X x ≃ₕ BasedMap Circle X 1 x :=
   (MooreLoopSpace.homotopyEquivPath x).trans
@@ -224,12 +241,13 @@ section Sphere2
 
 variable (Q : Type*) [TopologicalSpace Q]
 
-/-- Moore paths in `𝓛₀Q` starting and ending at constant loops (`P_{Q→Q} 𝓛₀Q`). -/
+/-- Moore paths in $`\mathcal{L}_0Q` starting and ending at constant loops
+($`P_{Q\to Q} \mathcal{L}_0Q`). -/
 abbrev ConstContractibleMoorePaths : Type _ :=
   MoorePath.pathsBetween (Set.range (constContractibleLoop (Q := Q)))
     (Set.range (constContractibleLoop (Q := Q)))
 
-/-- Retract pairs of constant contractible loops to `Q × Q` via basepoint evaluation. -/
+/-- Retract pairs of constant contractible loops to $`Q \times Q` via basepoint evaluation. -/
 def constContractibleRangeToProd :
     C(↥(Set.range (constContractibleLoop (Q := Q))) ×
       ↥(Set.range (constContractibleLoop (Q := Q))), Q × Q) :=
@@ -245,7 +263,8 @@ theorem constContractibleRangeToProd_apply
   cases p
   simp [constContractibleRangeToProd]
 
-/-- Endpoint evaluation `P_{Q→Q} 𝓛₀Q → Q × Q` reading the start and end constant loops in `Q`. -/
+/-- Endpoint evaluation $`P_{Q\to Q} \mathcal{L}_0Q \to Q \times Q` reading the start and end
+constant loops in {lean}`Q`. -/
 def constContractibleMooreEndpoints : C(ConstContractibleMoorePaths Q, Q × Q) :=
   (constContractibleRangeToProd Q).comp
     (MoorePath.endpointsBetween (Set.range (constContractibleLoop (Q := Q)))
@@ -257,8 +276,9 @@ theorem constContractibleMooreEndpoints_apply (γ : ConstContractibleMoorePaths 
       (basepointContractibleLoop γ.val.source, basepointContractibleLoop γ.val.target) := by
   simp [constContractibleMooreEndpoints, MoorePath.endpointsBetween_apply]
 
-/-- The inclusion `P_{Q→Q} 𝓛₀Q ↪ P_{Q→𝓛₀Q} 𝓛₀Q` of the Moore paths in the contractible loops
-between constant loops into the Moore paths starting at a constant loop. -/
+/-- The inclusion $`P_{Q\to Q} \mathcal{L}_0Q \hookrightarrow P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q`
+of the Moore paths in the contractible loops between constant loops into the Moore paths starting at
+a constant loop. -/
 def constContractibleMoorePathsInclusion :
     C(ConstContractibleMoorePaths Q,
       MoorePath.pathsBetween (Set.range (constContractibleLoop (Q := Q))) Set.univ) :=
@@ -271,7 +291,8 @@ theorem coe_constContractibleMoorePathsInclusion (γ : ConstContractibleMoorePat
     (constContractibleMoorePathsInclusion Q γ : MoorePath (contractibleLoops Q)) = γ :=
   (rfl)
 
-/-- Evaluation of a two-sphere map at `(north, south) : Sphere2 × Sphere2`. -/
+/-- Evaluation of a two-sphere map at {lean}`((Sphere2.north, Sphere2.south) : Sphere2 × Sphere2)`.
+-/
 def sphere2Poles : C(C(Sphere2, Q), Q × Q) :=
   (mappingSpaceEval Sphere2.north).prodMk (mappingSpaceEval Sphere2.south)
 
@@ -282,8 +303,9 @@ theorem sphere2Poles_apply (f : C(Sphere2, Q)) :
 
 variable {Q}
 
-/-- `ContractibleConstLoopPath Q` is canonically homeomorphic to `unitPathsBetween` from
-`range constContractibleLoop` to `range constContractibleLoop` in `𝓛₀Q`. -/
+/-- {lean}`ContractibleConstLoopPath Q` is canonically homeomorphic to {name}`unitPathsBetween` from
+{lean}`Set.range (constContractibleLoop (Q := Q))` to
+{lean}`Set.range (constContractibleLoop (Q := Q))` in $`\mathcal{L}_0Q`. -/
 def contractibleConstLoopPathHomeomorphUnitPathsBetween :
     ContractibleConstLoopPath Q ≃ₜ
       unitPathsBetween (Set.range (constContractibleLoop (Q := Q)))
@@ -311,9 +333,9 @@ theorem coe_contractibleConstLoopPathHomeomorphUnitPathsBetween_symm
   (rfl)
 
 variable (Q) in
-/-- Homeomorphism `C(Sphere2, Q) ≃ₜ unitPathsBetween (range constContractibleLoop)
-(range constContractibleLoop)` composing suspension currying with the `unitPathsBetween`
-identification. -/
+/-- Homeomorphism
+{lean}`C(Sphere2, Q) ≃ₜ unitPathsBetween (Set.range (constContractibleLoop (Q := Q))) (Set.range (constContractibleLoop (Q := Q)))`
+composing suspension currying with the {name}`unitPathsBetween` identification. -/
 def sphere2HomeomorphUnitPathsBetween :
     C(Sphere2, Q) ≃ₜ
       unitPathsBetween (Set.range (constContractibleLoop (Q := Q)))
@@ -352,7 +374,8 @@ theorem sphere2Poles_sphere2HomeomorphUnitPathsBetween_symm
   simp [MoorePath.unitEndpointsBetween_apply]
 
 variable (Q) in
-/-- **`P_{Q→Q} 𝓛₀Q` is fibre homotopy equivalent to `Map(S², Q)` over `Q × Q`.** -/
+/-- *$`P_{Q\to Q} \mathcal{L}_0Q` is fibre homotopy equivalent to $`\operatorname{Map}(S^2, Q)` over
+$`Q \times Q`.* -/
 def sphere2FiberHomotopyEquivMoorePaths :
     FiberHomotopyEquiv (constContractibleMooreEndpoints Q) (sphere2Poles Q) :=
   ((MoorePath.fiberHomotopyEquivPathsBetween
@@ -379,7 +402,7 @@ theorem sphere2FiberHomotopyEquivMoorePaths_invFun :
   simp [sphere2FiberHomotopyEquivMoorePaths]
 
 variable (Q) in
-/-- **`P_{Q→Q} 𝓛₀Q` is homotopy equivalent to `Map(S², Q)`.** -/
+/-- *$`P_{Q\to Q} \mathcal{L}_0Q` is homotopy equivalent to $`\operatorname{Map}(S^2, Q)`.* -/
 def sphere2HomotopyEquivMoorePaths :
     ConstContractibleMoorePaths Q ≃ₕ C(Sphere2, Q) :=
   (sphere2FiberHomotopyEquivMoorePaths Q).toHomotopyEquiv
@@ -420,11 +443,11 @@ theorem sphere2HomotopyEquivMoorePaths_symm_apply (f : C(Sphere2, Q)) :
   simp
 
 variable (Q) in
-/-- **`P_{Q→Q} 𝓛₀Q` is fibre homotopy equivalent to `Map(S², Q)` over `Q`**, projecting a Moore
-path to the point of its target constant loop and a sphere map to its value at the south pole.
-Over a subset `Y ⊆ Q` this compares the Moore paths ending at a constant loop at a point of `Y`,
-`P_{Q→Y} 𝓛₀Q`, with the maps sending the south pole into `Y`
-(`TauCeti.FiberHomotopyEquiv.restrictPreimage`). -/
+/-- *$`P_{Q\to Q} \mathcal{L}_0Q` is fibre homotopy equivalent to $`\operatorname{Map}(S^2, Q)` over
+{lean}`Q`*, projecting a Moore path to the point of its target constant loop and a sphere map to its
+value at the south pole. Over a subset $`Y \subseteq Q` this compares the Moore paths ending at a
+constant loop at a point of $`Y`, $`P_{Q\to Y} \mathcal{L}_0Q`, with the maps sending the south pole
+into $`Y` ({name}`TauCeti.FiberHomotopyEquiv.restrictPreimage`). -/
 def sphere2SouthFiberHomotopyEquivMoorePaths :
     FiberHomotopyEquiv (ContinuousMap.snd.comp (constContractibleMooreEndpoints Q))
       (mappingSpaceEval (X := Q) Sphere2.south) :=
@@ -444,7 +467,8 @@ theorem sphere2SouthFiberHomotopyEquivMoorePaths_invFun :
   simp [sphere2SouthFiberHomotopyEquivMoorePaths]
 
 variable (Q) in
-/-- Constant duration-zero Moore paths of constant contractible loops, `Q → P_{Q→Q} 𝓛₀Q`. -/
+/-- Constant duration-zero Moore paths of constant contractible loops,
+$`Q \to P_{Q\to Q} \mathcal{L}_0Q`. -/
 def constContractibleMooreSection : C(Q, ConstContractibleMoorePaths Q) :=
   (MoorePath.constantBetween (Set.range (constContractibleLoop (Q := Q)))
       (Set.range (constContractibleLoop (Q := Q)))).comp
@@ -457,7 +481,7 @@ theorem coe_constContractibleMooreSection (q : Q) :
       MoorePath.refl (constContractibleLoop q) := by
   simp [constContractibleMooreSection]
 
-/-- Forward comparison sends `constContractibleMooreSection Q` to constant sphere maps. -/
+/-- Forward comparison sends {lean}`constContractibleMooreSection Q` to constant sphere maps. -/
 theorem sphere2FiberHomotopyEquivMoorePaths_toFun_comp_constContractibleMooreSection :
     (sphere2FiberHomotopyEquivMoorePaths Q).toFun.comp (constContractibleMooreSection Q) =
       ContinuousMap.const' := by
@@ -465,8 +489,8 @@ theorem sphere2FiberHomotopyEquivMoorePaths_toFun_comp_constContractibleMooreSec
   obtain ⟨⟨t, z⟩, rfl⟩ := suspensionToSphere_surjective s
   simp
 
-/-- Reverse image of constant sphere maps shrinks to `constContractibleMooreSection Q` through
-sections over the diagonal of `Q × Q`. -/
+/-- Reverse image of constant sphere maps shrinks to {lean}`constContractibleMooreSection Q` through
+sections over the diagonal of $`Q \times Q`. -/
 def sphere2ConstMooreSectionHomotopy :
     ContinuousMap.HomotopyWith
       ((sphere2FiberHomotopyEquivMoorePaths Q).invFun.comp ContinuousMap.const')
@@ -490,24 +514,27 @@ def sphere2ConstMooreSectionHomotopy :
 
 end Sphere2
 
-/-! ### Based two-sphere maps and Moore paths from `⋆` to `Q` in `𝓛₀Q` -/
+/-! ### Based two-sphere maps and Moore paths from $`\star` to $`Q` in $`\mathcal{L}_0Q` -/
 
 section BasedSphere2
 
 variable (Q : Type*) [TopologicalSpace Q] (x : Q)
 
-/-- Moore paths in `𝓛₀Q` from `constContractibleLoop x` to a constant loop (`P_{⋆→Q} 𝓛₀Q`). -/
+/-- Moore paths in $`\mathcal{L}_0Q` from {lean}`constContractibleLoop x` to a constant loop
+($`P_{\star\to Q} \mathcal{L}_0Q`). -/
 abbrev BasedConstContractibleMoorePaths : Type _ :=
   MoorePath.pathsBetween {constContractibleLoop x}
     (Set.range (constContractibleLoop (Q := Q)))
 
-/-- Project `{constContractibleLoop x} × range constContractibleLoop → Q` via the target loop. -/
+/-- Project
+{lean}`↥({constContractibleLoop x} : Set (contractibleLoops Q)) × ↥(Set.range (constContractibleLoop (Q := Q))) → Q`
+via the target loop. -/
 def basedConstContractibleRangeToTarget :
     C(↥({constContractibleLoop x} : Set (contractibleLoops Q)) ×
       ↥(Set.range (constContractibleLoop (Q := Q))), Q) :=
   (basepointContractibleLoop.comp (ContinuousMap.subtypeVal _)).comp ContinuousMap.snd
 
-/-- Target evaluation `P_{⋆→Q} 𝓛₀Q → Q`. -/
+/-- Target evaluation $`P_{\star\to Q} \mathcal{L}_0Q \to Q`. -/
 def basedConstContractibleMooreTarget : C(BasedConstContractibleMoorePaths Q x, Q) :=
   (basedConstContractibleRangeToTarget Q x).comp
     (MoorePath.endpointsBetween {constContractibleLoop x}
@@ -519,7 +546,7 @@ theorem basedConstContractibleMooreTarget_apply (γ : BasedConstContractibleMoor
   simp [basedConstContractibleMooreTarget, basedConstContractibleRangeToTarget,
     MoorePath.endpointsBetween_apply]
 
-/-- South-pole evaluation `Map_*(S², Q) → Q`. -/
+/-- South-pole evaluation $`\operatorname{Map}_*(S^2, Q) \to Q`. -/
 def basedMapSphere2South : C(BasedMap Sphere2 Q Sphere2.north x, Q) :=
   ⟨fun f ↦ f.val Sphere2.south,
     (continuous_eval_const Sphere2.south).comp continuous_subtypeVal⟩
@@ -531,8 +558,9 @@ theorem basedMapSphere2South_apply (f : BasedMap Sphere2 Q Sphere2.north x) :
 
 variable {Q x}
 
-/-- `BasedContractibleConstLoopPath Q x` is canonically homeomorphic to `unitPathsBetween` from
-`{constContractibleLoop x}` to `range constContractibleLoop` in `𝓛₀Q`. -/
+/-- {lean}`BasedContractibleConstLoopPath Q x` is canonically homeomorphic to
+{name}`unitPathsBetween` from {lean}`({constContractibleLoop x} : Set (contractibleLoops Q))` to
+{lean}`Set.range (constContractibleLoop (Q := Q))` in $`\mathcal{L}_0Q`. -/
 def basedContractibleConstLoopPathHomeomorphUnitPathsBetween (x : Q) :
     BasedContractibleConstLoopPath Q x ≃ₜ
       unitPathsBetween {constContractibleLoop x}
@@ -562,8 +590,9 @@ theorem coe_basedContractibleConstLoopPathHomeomorphUnitPathsBetween_symm (x : Q
   (rfl)
 
 variable (Q x) in
-/-- Homeomorphism `BasedMap Sphere2 Q Sphere2.north x ≃ₜ unitPathsBetween {constContractibleLoop x}
-(range constContractibleLoop)`. -/
+/-- Homeomorphism
+{lean}`BasedMap Sphere2 Q Sphere2.north x ≃ₜ unitPathsBetween {constContractibleLoop x} (Set.range (constContractibleLoop (Q := Q)))`.
+-/
 def basedMapSphere2HomeomorphUnitPathsBetween :
     BasedMap Sphere2 Q Sphere2.north x ≃ₜ
       unitPathsBetween {constContractibleLoop x}
@@ -600,7 +629,8 @@ theorem basedMapSphere2South_basedMapSphere2HomeomorphUnitPathsBetween_symm
   simp [basedConstContractibleRangeToTarget, MoorePath.unitEndpointsBetween_apply]
 
 variable (Q x) in
-/-- **`P_{⋆→Q} 𝓛₀Q` is fibre homotopy equivalent to `Map_*(S², Q)` over south-pole evaluation.** -/
+/-- *$`P_{\star\to Q} \mathcal{L}_0Q` is fibre homotopy equivalent to
+$`\operatorname{Map}_*(S^2, Q)` over south-pole evaluation.* -/
 def basedMapSphere2FiberHomotopyEquivMoorePaths :
     FiberHomotopyEquiv (basedConstContractibleMooreTarget Q x) (basedMapSphere2South Q x) :=
   ((MoorePath.fiberHomotopyEquivPathsBetween
@@ -627,7 +657,7 @@ theorem basedMapSphere2FiberHomotopyEquivMoorePaths_invFun :
   simp [basedMapSphere2FiberHomotopyEquivMoorePaths]
 
 variable (Q x) in
-/-- **`P_{⋆→Q} 𝓛₀Q` is homotopy equivalent to `Map_*(S², Q)`.** -/
+/-- *$`P_{\star\to Q} \mathcal{L}_0Q` is homotopy equivalent to $`\operatorname{Map}_*(S^2, Q)`.* -/
 def basedMapSphere2HomotopyEquivMoorePaths :
     BasedConstContractibleMoorePaths Q x ≃ₕ BasedMap Sphere2 Q Sphere2.north x :=
   (basedMapSphere2FiberHomotopyEquivMoorePaths Q x).toHomotopyEquiv
@@ -660,7 +690,8 @@ theorem basedMapSphere2HomotopyEquivMoorePaths_symm_apply
   simp
 
 variable (Q x) in
-/-- The duration-zero constant Moore path at `constContractibleLoop x` in `P_{⋆→Q} 𝓛₀Q`. -/
+/-- The duration-zero constant Moore path at {lean}`constContractibleLoop x` in
+$`P_{\star\to Q} \mathcal{L}_0Q`. -/
 def basedConstContractibleMooreRefl : BasedConstContractibleMoorePaths Q x :=
   MoorePath.constantBetween {constContractibleLoop x}
     (Set.range (constContractibleLoop (Q := Q)))
@@ -676,9 +707,10 @@ theorem basedMapSphere2HomotopyEquivMoorePaths_refl :
   simp [basedConstContractibleMooreRefl]
 
 variable (Q x) in
-/-- The inclusion `P_{⋆→Q} 𝓛₀Q → P_{⋆→𝓛₀Q} 𝓛₀Q` of the Moore paths in the contractible free loops
-from the constant loop at `x` to a constant loop into all Moore paths starting at the constant loop
-at `x`: the map of total spaces of path fibrations over the inclusion of the constant loops. -/
+/-- The inclusion $`P_{\star\to Q} \mathcal{L}_0Q \to P_{\star\to\mathcal{L}_0Q} \mathcal{L}_0Q` of
+the Moore paths in the contractible free loops from the constant loop at {lean}`x` to a constant
+loop into all Moore paths starting at the constant loop at {lean}`x`: the map of total spaces of
+path fibrations over the inclusion of the constant loops. -/
 def basedConstContractibleMoorePathsInclusion :
     C(BasedConstContractibleMoorePaths Q x,
       MoorePathFrom (contractibleLoops Q) (constContractibleLoop x)) :=
@@ -692,18 +724,18 @@ theorem coe_basedConstContractibleMoorePathsInclusion_apply
   (rfl)
 
 variable (Q x) in
-/-- **`P_{⋆→Q} 𝓛₀Q` is a double loop space.** The Moore paths in `𝓛₀Q` from the constant loop at
-`x` to a constant loop are homotopy equivalent to `Ω²Q = Ω (Ω Q x) (Path.refl x)`, through the
-based maps `Map_*(S², Q)`. -/
+/-- *$`P_{\star\to Q} \mathcal{L}_0Q` is a double loop space.* The Moore paths in $`\mathcal{L}_0Q`
+from the constant loop at {lean}`x` to a constant loop are homotopy equivalent to $`\Omega^2 Q`,
+i.e. {lean}`Ω (Ω Q x) (Path.refl x)`, through the based maps $`\operatorname{Map}_*(S^2, Q)`. -/
 def basedConstContractibleMoorePathsHomotopyEquiv :
     BasedConstContractibleMoorePaths Q x ≃ₕ Ω (Ω Q x) (Path.refl x) :=
   (basedMapSphere2HomotopyEquivMoorePaths Q x).trans
     (BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace 2 ⟨Q, x⟩
       Sphere2.north).toHomotopyEquiv
 
-/-- `TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` is
-`TauCeti.basedMapSphere2HomotopyEquivMoorePaths` followed by the homeomorphism
-`Map_*(S², Q) ≃ₜ Ω²Q`. -/
+/-- {name}`TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` is
+{name}`TauCeti.basedMapSphere2HomotopyEquivMoorePaths` followed by the homeomorphism
+$`\operatorname{Map}_*(S^2, Q) \simeq_{\mathrm{t}} \Omega^2 Q`. -/
 theorem basedConstContractibleMoorePathsHomotopyEquiv_apply
     (γ : BasedConstContractibleMoorePaths Q x) :
     basedConstContractibleMoorePathsHomotopyEquiv Q x γ =
@@ -711,9 +743,9 @@ theorem basedConstContractibleMoorePathsHomotopyEquiv_apply
         (basedMapSphere2HomotopyEquivMoorePaths Q x γ) :=
   (rfl)
 
-/-- The homotopy inverse of `TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` is the inverse
-homeomorphism `Ω²Q ≃ₜ Map_*(S², Q)` followed by the homotopy inverse of
-`TauCeti.basedMapSphere2HomotopyEquivMoorePaths`. -/
+/-- The homotopy inverse of {name}`TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` is the
+inverse homeomorphism $`\Omega^2 Q \simeq_{\mathrm{t}} \operatorname{Map}_*(S^2, Q)` followed by the
+homotopy inverse of {name}`TauCeti.basedMapSphere2HomotopyEquivMoorePaths`. -/
 theorem basedConstContractibleMoorePathsHomotopyEquiv_symm_apply
     (γ : Ω (Ω Q x) (Path.refl x)) :
     (basedConstContractibleMoorePathsHomotopyEquiv Q x).symm γ =
@@ -722,7 +754,7 @@ theorem basedConstContractibleMoorePathsHomotopyEquiv_symm_apply
           Sphere2.north).symm γ) :=
   (rfl)
 
-/-- The homotopy equivalence `TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` sends the
+/-- The homotopy equivalence {name}`TauCeti.basedConstContractibleMoorePathsHomotopyEquiv` sends the
 constant path of duration zero at the constant loop to the constant double loop. -/
 @[simp]
 theorem basedConstContractibleMoorePathsHomotopyEquiv_refl :

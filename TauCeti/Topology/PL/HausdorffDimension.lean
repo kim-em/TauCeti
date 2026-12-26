@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Affine
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Topology.Metrizable.Basic
 
+set_option doc.verso true
+
 /-!
 # Hausdorff dimension of piecewise-linear images
 

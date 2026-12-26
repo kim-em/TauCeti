@@ -10,37 +10,42 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lebesgue number lemma for neighbourhood covers
 
-Mathlib's `lebesgue_number_lemma_of_metric` is stated for a cover of a compact set by open sets.
-This file records the variant for a family of sets such that every point of the compact set has
-some member of the family as a neighbourhood, as happens for the preimages of such a cover under
-a continuous map. It also records the consequence for an injective continuous map `f` from a
-compact space to a metric space: points with close images lie in a common member of any open
-cover of the domain, and so a map continuous near a closed set is uniformly continuous on it with
-respect to the distances of the images. Finally, a neighbourhood of a compact set and the
-Heine–Cantor modulus of a map continuous at its points admit a common positive radius.
+Mathlib's {name}`lebesgue_number_lemma_of_metric` is stated for a cover of a compact set by open
+sets. This file records the variant for a family of sets such that every point of the compact set
+has some member of the family as a neighbourhood, as happens for the preimages of such a cover under
+a continuous map. It also records the consequence for an injective continuous map $`f` from a
+compact space to a metric space: points with close images lie in a common member of any open cover
+of the domain, and so a map continuous near a closed set is uniformly continuous on it with respect
+to the distances of the images. Finally, a neighbourhood of a compact set and the Heine–Cantor
+modulus of a map continuous at its points admit a common positive radius.
 
 ## Main declarations
 
-* `TauCeti.lebesgue_number_lemma_of_metric_of_mem_nhds`: a Lebesgue number for a family of sets
-  one of which is a neighbourhood of each point of a compact set.
-* `TauCeti.exists_pos_forall_exists_forall_dist_lt_mem`: for an injective continuous map `f` from a
-  compact space to a metric space and an open cover of the domain, a positive `m` such that the
-  points whose images are at distance less than `m` from any given image `f z` lie in a common
-  member of the cover.
-* `TauCeti.exists_pos_forall_dist_lt_exists_mem`: the same for two points at a time.
-* `TauCeti.exists_pos_forall_dist_lt_mem_of_subset`: for such a map, a closed set `S` and an open
-  set `O ⊇ S`, a positive `m` such that the points whose images are at distance less than `m` from
-  the image of a point of `S` lie in `O`.
-* `TauCeti.exists_pos_forall_dist_lt_dist_lt_of_subset`: for such a map, a closed set `S`, an
-  open set `O ⊇ S` and a map `g` continuous on `O`, a positive `m` such that two points of `S`
-  whose images are at distance less than `m` have images under `g` less than `ε` apart.
-* `IsCompact.exists_pos_forall_mem_and_dist_lt`: for a compact set `L`, a neighbourhood `U` of
-  `L`, a map `h` continuous at the points of `L` and `ε > 0`, a positive `η` such that the points
-  within `η` of a point `y ∈ L` lie in `U` and are mapped within `ε` of `h y`.
+* {forward}`TauCeti.lebesgue_number_lemma_of_metric_of_mem_nhds`: a Lebesgue number for a family of
+  sets one of which is a neighbourhood of each point of a compact set.
+* {forward}`TauCeti.exists_pos_forall_exists_forall_dist_lt_mem`: for an injective continuous map
+  $`f` from a compact space to a metric space and an open cover of the domain, a positive $`m` such
+  that the points whose images are at distance less than $`m` from any given image $`f(z)` lie in a
+  common member of the cover.
+* {forward}`TauCeti.exists_pos_forall_dist_lt_exists_mem`: the same for two points at a time.
+* {forward}`TauCeti.exists_pos_forall_dist_lt_mem_of_subset`: for such a map, a closed set $`S` and
+  an open set $`O \supseteq S`, a positive $`m` such that the points whose images are at distance
+  less than $`m` from the image of a point of $`S` lie in $`O`.
+* {forward}`TauCeti.exists_pos_forall_dist_lt_dist_lt_of_subset`: for such a map, a closed set $`S`,
+  an open set $`O \supseteq S` and a map $`g` continuous on $`O`, a positive $`m` such that two
+  points of $`S` whose images are at distance less than $`m` have images under $`g` less than
+  $`\varepsilon` apart.
+* {forward}`IsCompact.exists_pos_forall_mem_and_dist_lt`: for a compact set $`L`, a neighbourhood
+  $`U` of $`L`, a map $`h` continuous at the points of $`L` and $`\varepsilon > 0`, a positive
+  $`\eta` such that the points within $`\eta` of a point $`y \in L` lie in $`U` and are mapped
+  within $`\varepsilon` of $`h(y)`.
 -/
 
 public section
@@ -49,9 +54,9 @@ open Function Set Metric Topology
 
 namespace TauCeti
 
-/-- A Lebesgue number for a family of sets `c` such that every point of the compact set `s` has
-some `c i` as a neighbourhood: there is `δ > 0` such that the ball of radius `δ` around any point
-of `s` is contained in some `c i`. -/
+/-- A Lebesgue number for a family of sets {lean}`c` such that every point of the compact set
+{lean}`s` has some $`c(i)` as a neighbourhood: there is $`\delta > 0` such that the ball of radius
+$`\delta` around any point of {lean}`s` is contained in some $`c(i)`. -/
 theorem lebesgue_number_lemma_of_metric_of_mem_nhds {α : Type*} {ι : Sort*} [PseudoMetricSpace α]
     {s : Set α} {c : ι → Set α} (hs : IsCompact s) (hc : ∀ x ∈ s, ∃ i, c i ∈ 𝓝 x) :
     ∃ δ > 0, ∀ x ∈ s, ∃ i, ball x δ ⊆ c i := by
@@ -60,9 +65,9 @@ theorem lebesgue_number_lemma_of_metric_of_mem_nhds {α : Type*} {ι : Sort*} [P
       mem_iUnion.2 <| (hc x hx).imp fun _ ↦ mem_interior_iff_mem_nhds.2
   exact ⟨δ, hδ, fun x hx ↦ (h x hx).imp fun _ hi ↦ hi.trans interior_subset⟩
 
-/-- For an injective continuous map `f` from a compact space to a metric space, and an open cover
-`W` of the domain, there is `m > 0` such that for every point `z` some member of the cover contains
-every point whose image is at distance less than `m` from `f z`. -/
+/-- For an injective continuous map {lean}`f` from a compact space to a metric space, and an open
+cover {lean}`W` of the domain, there is $`m > 0` such that for every point $`z` some member of the
+cover contains every point whose image is at distance less than $`m` from $`f(z)`. -/
 theorem exists_pos_forall_exists_forall_dist_lt_mem {X Y : Type*} [TopologicalSpace X]
     [CompactSpace X] [MetricSpace Y] {f : X → Y} (hf : Continuous f) (hinj : Injective f)
     {ι : Sort*} {W : ι → Set X} (hWo : ∀ i, IsOpen (W i)) (ht : univ ⊆ ⋃ i, W i) :
@@ -78,9 +83,9 @@ theorem exists_pos_forall_exists_forall_dist_lt_mem {X Y : Type*} [TopologicalSp
   rw [← hU i]
   exact hi hyz
 
-/-- For an injective continuous map `f` from a compact space to a metric space, and an open cover
-`W` of the domain, there is `m > 0` such that any two points whose images are at distance less
-than `m` lie in a common member of the cover. -/
+/-- For an injective continuous map {lean}`f` from a compact space to a metric space, and an open
+cover {lean}`W` of the domain, there is $`m > 0` such that any two points whose images are at
+distance less than $`m` lie in a common member of the cover. -/
 theorem exists_pos_forall_dist_lt_exists_mem {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetricSpace Y] {f : X → Y} (hf : Continuous f) (hinj : Injective f) {ι : Sort*}
     {W : ι → Set X} (hWo : ∀ i, IsOpen (W i)) (ht : univ ⊆ ⋃ i, W i) :
@@ -88,10 +93,10 @@ theorem exists_pos_forall_dist_lt_exists_mem {X Y : Type*} [TopologicalSpace X] 
   obtain ⟨m, hm, h⟩ := exists_pos_forall_exists_forall_dist_lt_mem hf hinj hWo ht
   exact ⟨m, hm, fun y z hyz => (h z).imp fun i hi => ⟨hi y hyz, hi z (by rwa [dist_self])⟩⟩
 
-/-- **Separation through an injective map.** For an injective continuous map `f` from a compact
-space to a metric space, a closed set `S` and an open set `O` containing `S`, there is `m > 0` such
-that every point whose image is at distance less than `m` from the image of a point of `S` lies
-in `O`. -/
+/-- *Separation through an injective map.* For an injective continuous map {lean}`f` from a compact
+space to a metric space, a closed set {lean}`S` and an open set {lean}`O` containing {lean}`S`,
+there is $`m > 0` such that every point whose image is at distance less than $`m` from the image of
+a point of {lean}`S` lies in {lean}`O`. -/
 theorem exists_pos_forall_dist_lt_mem_of_subset {X Y : Type*} [TopologicalSpace X]
     [CompactSpace X] [MetricSpace Y] {f : X → Y} (hf : Continuous f) (hinj : Injective f)
     {S O : Set X} (hS : IsClosed S) (hO : IsOpen O) (hSO : S ⊆ O) :
@@ -109,11 +114,11 @@ theorem exists_pos_forall_dist_lt_mem_of_subset {X Y : Type*} [TopologicalSpace 
   · exact absurd hz hzb
   · exact hyb
 
-/-- **Uniform continuity through an injective map.** For an injective continuous map `f` from a
-compact space to a metric space, a closed set `S`, an open set `O ⊇ S` and a map `g` into a
-pseudometric space continuous on `O`, for every `ε > 0` there is `m > 0` such that any two points
-of `S` whose images under `f` are at distance less than `m` have images under `g` at distance less
-than `ε`. -/
+/-- *Uniform continuity through an injective map.* For an injective continuous map {lean}`f` from a
+compact space to a metric space, a closed set {lean}`S`, an open set $`O \supseteq S` and a map
+{lean}`g` into a pseudometric space continuous on {lean}`O`, for every $`\varepsilon > 0` there is
+$`m > 0` such that any two points of {lean}`S` whose images under {lean}`f` are at distance less
+than $`m` have images under {lean}`g` at distance less than {lean}`ε`. -/
 theorem exists_pos_forall_dist_lt_dist_lt_of_subset {X Y Z : Type*} [TopologicalSpace X]
     [CompactSpace X] [MetricSpace Y] [PseudoMetricSpace Z] {f : X → Y} (hf : Continuous f)
     (hinj : Injective f) {S O : Set X} (hS : IsClosed S) (hO : IsOpen O) (hSO : S ⊆ O)
@@ -138,9 +143,10 @@ theorem exists_pos_forall_dist_lt_dist_lt_of_subset {X Y Z : Type*} [Topological
 
 end TauCeti
 
-/-- **A uniform radius at a compact set.** Let `L` be compact, `U` a neighbourhood of `L` and `h`
-a map continuous at the points of `L`. For every `ε > 0` there is `η > 0` such that every point
-`z` within `η` of a point `y ∈ L` lies in `U` and satisfies `dist (h z) (h y) < ε`. -/
+/-- *A uniform radius at a compact set.* Let {lean}`L` be compact, {lean}`U` a neighbourhood of
+{lean}`L` and {lean}`h` a map continuous at the points of {lean}`L`. For every $`\varepsilon > 0`
+there is $`\eta > 0` such that every point $`z` within $`\eta` of a point $`y \in L` lies in
+{lean}`U` and satisfies $`\operatorname{dist}(h(z), h(y)) < \varepsilon`. -/
 theorem IsCompact.exists_pos_forall_mem_and_dist_lt {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] {L U : Set X} (hL : IsCompact L) (hU : U ∈ 𝓝ˢ L) {h : X → Y}
     (hh : ∀ y ∈ L, ContinuousAt h y) {ε : ℝ} (hε : 0 < ε) :

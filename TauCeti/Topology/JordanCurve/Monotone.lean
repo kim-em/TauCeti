@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.JordanCurve.Subcontinuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone maps from a Jordan curve
 
-A continuous map from a Jordan curve is called *monotone* when each of its point fibres is
+A continuous map from a Jordan curve is called _monotone_ when each of its point fibres is
 connected. This file records the rigidity consequence needed by the Carathéodory boundary
 correspondence: a monotone map whose fibres have empty interior is injective.
 
 The argument is intrinsic to the curve. A point fibre is compact by continuity and compactness of
 the Jordan curve, and it is preconnected by monotonicity. If it had two points, the classification
-of subcontinua of a Jordan curve in `TauCeti/Topology/JordanCurve/Subcontinuum.lean` would force it
-to contain a relative open arc. Equivalently, the nowhere-dense criterion
-`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` makes every fibre a subsingleton.
+of subcontinua of a Jordan curve in {module}`TauCeti.Topology.JordanCurve.Subcontinuum` would force
+it to contain a relative open arc. Equivalently, the nowhere-dense criterion
+{name}`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` makes every fibre a subsingleton.
 
-The theorem is phrased for a map whose domain is the subtype `C`. Thus its fibres and their
+The theorem is phrased for a map whose domain is the subtype $`C`. Thus its fibres and their
 interiors are taken in the topology of the curve itself, which is the natural form for boundary
 maps and avoids an ambient-space side condition.
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty` — a
+* {forward}`TauCeti.IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty` — a
   preconnected, interiorless point fibre of a continuous map from a Jordan curve is a subsingleton.
-* `TauCeti.IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_empty` — a
+* {forward}`TauCeti.IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_empty` — a
   continuous map from a Jordan curve with preconnected, interiorless point fibres is injective.
-* `TauCeti.IsJordanCurve.injective_iff_isPreconnected_fiber_of_interior_fiber_eq_empty` — under
-  the same interior condition, monotonicity is equivalent to injectivity.
+* {forward}`TauCeti.IsJordanCurve.injective_iff_isPreconnected_fiber_of_interior_fiber_eq_empty` —
+  under the same interior condition, monotonicity is equivalent to injectivity.
 
 ## References
 
-* G. T. Whyburn, *Analytic Topology*, Ch. VII.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+* G. T. Whyburn, _Analytic Topology_, Ch. VII.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
 -/
 
 public section
@@ -48,9 +51,10 @@ open Set Topology
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [T1Space Y] {C : Set X} {g : C → Y}
 
-/-- **A preconnected interiorless fibre of a map from a Jordan curve is a subsingleton.** Let `C`
-be a Jordan curve and `g : C → Y` a continuous map to a `T₁` space. If the fibre of `g` over `y` is
-preconnected and has empty interior in `C`, then it has at most one point. -/
+/-- *A preconnected interiorless fibre of a map from a Jordan curve is a subsingleton.* Let
+{lean}`C` be a Jordan curve and $`g : C \to Y` a continuous map to a $`T_1` space. If the fibre of
+{lean}`g` over {lean}`y` is preconnected and has empty interior in {lean}`C`, then it has at most
+one point. -/
 theorem IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty
     (hC : IsJordanCurve C) (hg : Continuous g) {y : Y}
     (hpre : IsPreconnected {x | g x = y}) (hinterior : interior {x | g x = y} = ∅) :
@@ -67,10 +71,10 @@ theorem IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty
   rw [← compl_eq_univ_sdiff, hdense.closure_eq]
   exact subset_univ _
 
-/-- **A monotone map from a Jordan curve with interiorless fibres is injective.** Let `C` be a
-Jordan curve and `g : C → Y` a continuous map to a `T₁` space. If every point fibre of `g` is
-preconnected and has empty interior in `C`, then `g` is injective, by
-`TauCeti.IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty`. -/
+/-- *A monotone map from a Jordan curve with interiorless fibres is injective.* Let {lean}`C` be a
+Jordan curve and $`g : C \to Y` a continuous map to a $`T_1` space. If every point fibre of
+{lean}`g` is preconnected and has empty interior in {lean}`C`, then {lean}`g` is injective, by
+{name}`TauCeti.IsJordanCurve.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty`. -/
 theorem IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_empty
     (hC : IsJordanCurve C) (hg : Continuous g)
     (hpre : ∀ y, IsPreconnected {x | g x = y})
@@ -78,11 +82,11 @@ theorem IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_emp
   hC.subsingleton_fiber_of_isPreconnected_of_interior_eq_empty hg (hpre (g x)) (hinterior (g x))
     rfl hxy.symm
 
-/-- **For an interiorless-fibre map from a Jordan curve, monotonicity is equivalent to
-injectivity.** The forward implication is
-`TauCeti.IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_empty`. Conversely,
-an injective map has empty or singleton point fibres, hence preconnected fibres; this direction
-needs neither continuity nor the Jordan-curve hypothesis. -/
+/-- *For an interiorless-fibre map from a Jordan curve, monotonicity is equivalent to injectivity.*
+The forward implication is
+{name}`TauCeti.IsJordanCurve.injective_of_isPreconnected_fiber_of_interior_fiber_eq_empty`.
+Conversely, an injective map has empty or singleton point fibres, hence preconnected fibres; this
+direction needs neither continuity nor the Jordan-curve hypothesis. -/
 theorem IsJordanCurve.injective_iff_isPreconnected_fiber_of_interior_fiber_eq_empty
     (hC : IsJordanCurve C) (hg : Continuous g)
     (hinterior : ∀ y, interior {x | g x = y} = ∅) :

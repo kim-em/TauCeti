@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+
 /-!
 # Countable families realizing a pointwise supremum
 
@@ -15,7 +17,7 @@ For second-countable domain and codomain, a pointwise supremum of continuous fun
 complete linear order is already the supremum of a countable subfamily. The same subfamily works
 at every point. This allows variational suprema to be used in measurability arguments.
 
-The countable-subcover theorem `TopologicalSpace.isOpen_iUnion_countable` is applied to strict
+The countable-subcover theorem {name}`TopologicalSpace.isOpen_iUnion_countable` is applied to strict
 subgraphs in the product of the domain and codomain.
 -/
 

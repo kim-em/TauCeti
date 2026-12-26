@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting distance-preserving maps to subtypes
 
-If a distance-preserving map `f : X → Y` maps `s` into `t`, then its restriction
-`Set.MapsTo.restrict f s t : s → t` preserves distances (`Isometry.mapsToRestrict`). Together with
-`Isometry.mapsTo_eball`, this restricts a distance-preserving map to finite-distance components.
+If a distance-preserving map $`f : X \to Y` maps $`s` into $`t`, then its restriction
+{name}`Set.MapsTo.restrict` of $`f`, $`s` and $`t`, a map $`s \to t`, preserves distances
+({forward}`Isometry.mapsToRestrict`). Together with {name}`Isometry.mapsTo_eball`, this restricts a
+distance-preserving map to finite-distance components.
 -/
 
 public section

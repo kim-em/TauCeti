@@ -11,6 +11,9 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse-Lipschitz restrictions and global lower distance bounds
@@ -19,50 +22,52 @@ For a continuous injection on a compact set, a uniform lower distance bound for 
 extends to all pairs. Away from the diagonal, compactness and injectivity supply the missing
 positive lower bound. This lets local differential estimates give quantitative embeddings.
 
-We also show that a map `x ↦ (f x, g x)` is antilipschitz, and uniformly inducing when `f` and
-`g` are uniformly continuous, on a set where `dist x y` is bounded by a combination of
-`dist (f x) (f y)` and `dist (g x) (g y)`.
+We also show that a map $`x \mapsto (f x, g x)` is antilipschitz, and uniformly inducing when $`f`
+and $`g` are uniformly continuous, on a set where $`\operatorname{dist}(x, y)` is bounded by a
+combination of $`\operatorname{dist}(f(x), f(y))` and $`\operatorname{dist}(g(x), g(y))`.
 
-`AntilipschitzWith.domRestrict_mono` restricts inverse-Lipschitz control on a set to any subset,
-and `AntilipschitzWith.dist_le_add_one_mul_of_domRestrict` gives the strictly-positive-constant
-distance bound `dist x y ≤ (L + 1) * dist (f x) (f y)` on `s`.
+{forward}`AntilipschitzWith.domRestrict_mono` restricts inverse-Lipschitz control on a set to any
+subset, and {forward}`AntilipschitzWith.dist_le_add_one_mul_of_domRestrict` gives the
+strictly-positive-constant distance bound
+$`\operatorname{dist}(x, y) \le (L + 1) \cdot \operatorname{dist}(f(x), f(y))` on $`s`.
 
-`TauCeti.antilipschitzWith_domRestrict_of_sub_le_mul_sub` turns signed increment bounds
+{forward}`TauCeti.antilipschitzWith_domRestrict_of_sub_le_mul_sub` turns signed increment bounds
 on a real subset into an antilipschitz estimate for the restriction.
 
 ## Inverse-Lipschitz bounds at a point
 
-The same local-to-global principle holds with one point held fixed. A map `f` is antilipschitz
-from `x` with constant `K` (`TauCeti.AntilipschitzWithFrom`) when
-`edist x y ≤ K * edist (f x) (f y)` for every `y` of the source: the ratio
-`dist (f x) (f y) / dist x y` is at least `K⁻¹` for all `y ≠ x`
-(`TauCeti.antilipschitzWithFrom_iff_inv_le_div`), the whole source included, and not only near
-`x`. Such a bound makes `x` the only point with image `f x`
-(`TauCeti.AntilipschitzWithFrom.eq_of_apply_eq`). In the transversality theory of
+The same local-to-global principle holds with one point held fixed. A map $`f` is antilipschitz from
+$`x` with constant $`K` ({forward}`TauCeti.AntilipschitzWithFrom`) when
+$`\operatorname{edist}(x, y) \le K \cdot \operatorname{edist}(f(x), f(y))` for every $`y` of the
+source: the ratio $`\operatorname{dist}(f(x), f(y)) / \operatorname{dist}(x, y)` is at least
+$`K^{-1}` for all $`y \ne x` ({forward}`TauCeti.antilipschitzWithFrom_iff_inv_le_div`), the whole
+source included, and not only near $`x`. Such a bound makes $`x` the only point with image $`f(x)`
+({forward}`TauCeti.AntilipschitzWithFrom.eq_of_apply_eq`). In the transversality theory of
 pseudoholomorphic curves this is the global self-point floor at an anchor point: it separates a
-simple curve, whose anchor has no other preimage, from a multiple cover such as `z ↦ z²`, which is
-an injective immersion near every anchor `z ≠ 0` but identifies `z` with `-z`.
+simple curve, whose anchor has no other preimage, from a multiple cover such as $`z \mapsto z^2`,
+which is an injective immersion near every anchor $`z \ne 0` but identifies $`z` with $`-z`.
 
-* If the target is a metric space and `f` is continuous on a compact set `s`, a bound for the
-  points `y ∈ s` near `x` extends to all `y ∈ s` as soon as `x` is the only point of `s` with
-  image `f x`
-  (`IsCompact.exists_forall_dist_le_mul_dist_of_eventually`,
-  `Continuous.exists_antilipschitzWithFrom_of_eventually`): away from `x` compactness and the
-  injectivity at `x` bound `dist (f x) (f y)` below, while `dist x y` stays bounded.
+* If the target is a metric space and $`f` is continuous on a compact set $`s`, a bound for the
+  points $`y \in s` near $`x` extends to all $`y \in s` as soon as $`x` is the only point of $`s`
+  with image $`f(x)` ({forward}`IsCompact.exists_forall_dist_le_mul_dist_of_eventually`,
+  {forward}`Continuous.exists_antilipschitzWithFrom_of_eventually`): away from $`x` compactness and
+  the injectivity at $`x` bound $`\operatorname{dist}(f(x), f(y))` below, while
+  $`\operatorname{dist}(x, y)` stays bounded.
 * The bound with a fixed constant passes to limits of maps and anchor points
-  (`TauCeti.AntilipschitzWithFrom.of_tendsto`), so it defines a closed set of pairs of a map and an
-  anchor (`TauCeti.isClosed_setOfPred_antilipschitzWithFrom`), and a limit anchor is still the only
-  point of its fibre. A lower bound on the extended distance from the image of the anchor to a fixed
-  set is also closed, so it can be added to the pieces
-  (`TauCeti.isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist`). With the Arzelà–Ascoli
-  theorem this gives compact sets of Lipschitz maps with such an anchor
-  (`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom` and
-  `TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`, in
-  `TauCeti.Topology.ContinuousMap.Ascoli`).
+  ({forward}`TauCeti.AntilipschitzWithFrom.of_tendsto`), so it defines a closed set of pairs of a
+  map and an anchor ({forward}`TauCeti.isClosed_setOfPred_antilipschitzWithFrom`), and a limit
+  anchor is still the only point of its fibre. A lower bound on the extended distance from the image
+  of the anchor to a fixed set is also closed, so it can be added to the pieces
+  ({forward}`TauCeti.isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist`). With the
+  Arzelà–Ascoli theorem this gives compact sets of Lipschitz maps with such an anchor
+  ({name (scope := "TauCeti.Topology.ContinuousMap.Ascoli")}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom`
+  and
+  {name (scope := "TauCeti.Topology.ContinuousMap.Ascoli")}`TauCeti.isCompact_setOfPred_lipschitzWith_antilipschitzWithFrom_le_infEDist`,
+  in {module -checked}`TauCeti.Topology.ContinuousMap.Ascoli`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, §2.5 (simple curves and injective
   points) and §3.2 (transversality over simple curves).
 -/
@@ -127,8 +132,8 @@ theorem domRestrict_mono {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpac
   simpa only [Set.domRestrict_apply, Subtype.edist_eq, Subtype.edist_mk_mk] using
     hi ⟨x, ht x.property⟩ ⟨y, ht y.property⟩
 
-/-- An `L`-antilipschitz restriction `s.domRestrict f` bounds source distances on `s` with the
-strictly positive factor `(L : ℝ) + 1`. -/
+/-- An {lean}`L`-antilipschitz restriction {lean}`s.domRestrict f` bounds source distances on
+{lean}`s` with the strictly positive factor $`(L : \mathbb{R}) + 1`. -/
 theorem dist_le_add_one_mul_of_domRestrict {X Y : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace Y] {L : ℝ≥0} {f : X → Y} {s : Set X}
     (hi : AntilipschitzWith L (s.domRestrict f)) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
@@ -136,8 +141,8 @@ theorem dist_le_add_one_mul_of_domRestrict {X Y : Type*} [PseudoMetricSpace X]
   (hi.le_mul_dist ⟨x, hx⟩ ⟨y, hy⟩).trans
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) dist_nonneg)
 
-/-- If distances in `X` are controlled by the distances of the images under `f` and `g`, then
-`x ↦ (f x, g x)` is antilipschitz, with constant `A + B`. -/
+/-- If distances in {lean}`X` are controlled by the distances of the images under {lean}`f` and
+{lean}`g`, then $`x \mapsto (f x, g x)` is antilipschitz, with constant $`A + B`. -/
 theorem prodMk_of_dist_le {X Y Z : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     [PseudoMetricSpace Z] {f : X → Y} {g : X → Z} {A B : ℝ≥0}
     (h : ∀ x y, dist x y ≤ A * dist (f x) (f y) + B * dist (g x) (g y)) :
@@ -153,9 +158,10 @@ end AntilipschitzWith
 
 namespace IsCompact
 
-/-- Let `f` be continuous on a compact set `s`, with values in a metric space, and let `x` be the
-only point of `s` with image `f x`. If `dist x y ≤ K * dist (f x) (f y)` for the points `y ∈ s`
-near `x`, then the same bound holds for every `y ∈ s` with some constant `L`. -/
+/-- Let {lean}`f` be continuous on a compact set {lean}`s`, with values in a metric space, and let
+{lean}`x` be the only point of {lean}`s` with image {lean}`f x`. If
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for the points $`y \in s`
+near {lean}`x`, then the same bound holds for every $`y \in s` with some constant $`L`. -/
 theorem exists_forall_dist_le_mul_dist_of_eventually {X Y : Type*} [PseudoMetricSpace X]
     [MetricSpace Y] {s : Set X} (hs : IsCompact s) {f : X → Y} (hf : ContinuousOn f s) {x : X}
     (hinj : ∀ y ∈ s, f y = f x → y = x) {K : ℝ≥0}
@@ -211,12 +217,13 @@ section PseudoEMetricSpace
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] [PseudoEMetricSpace γ] {K L : ℝ≥0}
   {f : α → β} {x : α}
 
-/-- A map `f` is **antilipschitz from** `x` with constant `K` if
-`edist x y ≤ K * edist (f x) (f y)` for every point `y` of the source. Over the whole source, not
-only near `x`, the ratio `dist (f x) (f y) / dist x y` is then at least `K⁻¹`
-(`TauCeti.antilipschitzWithFrom_iff_inv_le_div`).
-A map is antilipschitz with constant `K` exactly when it is antilipschitz from every point with
-constant `K` (`TauCeti.antilipschitzWith_iff_forall_antilipschitzWithFrom`). -/
+/-- A map {lean}`f` is *antilipschitz from* {lean}`x` with constant {lean}`K` if
+$`\operatorname{edist}(x, y) \le K \cdot \operatorname{edist}(f(x), f(y))` for every point $`y` of
+the source. Over the whole source, not only near {lean}`x`, the ratio
+$`\operatorname{dist}(f(x), f(y)) / \operatorname{dist}(x, y)` is then at least $`K^{-1}`
+({forward}`TauCeti.antilipschitzWithFrom_iff_inv_le_div`). A map is antilipschitz with constant
+{lean}`K` exactly when it is antilipschitz from every point with constant {lean}`K`
+({forward}`TauCeti.antilipschitzWith_iff_forall_antilipschitzWithFrom`). -/
 def AntilipschitzWithFrom (K : ℝ≥0) (f : α → β) (x : α) : Prop :=
   ∀ y, edist x y ≤ K * edist (f x) (f y)
 
@@ -252,10 +259,11 @@ theorem AntilipschitzWithFrom.eq_of_apply_eq {α : Type*} [EMetricSpace α] {f :
     (h : AntilipschitzWithFrom K f x) {y : α} (hy : f y = f x) : y = x := by
   simpa [hy, eq_comm] using h y
 
-/-- The bound at a point with a fixed constant passes to the limit: if maps `F i` are
-antilipschitz from points `xs i` with constant `K`, the points `xs i` tend to `x`, and `F i` tends
-to `f` pointwise and along the points `xs i`, then `f` is antilipschitz from `x` with constant
-`K`. -/
+/-- The bound at a point with a fixed constant passes to the limit: if maps $`F(i)` are
+antilipschitz from points $`\operatorname{xs}(i)` with constant {lean}`K`, the points
+$`\operatorname{xs}(i)` tend to {lean}`x`, and $`F(i)` tends to {lean}`f` pointwise and along the
+points $`\operatorname{xs}(i)`, then {lean}`f` is antilipschitz from {lean}`x` with constant
+{lean}`K`. -/
 theorem AntilipschitzWithFrom.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → α → β}
     {xs : ι → α} (hx : Tendsto xs l (𝓝 x)) (hFx : Tendsto (fun i ↦ F i (xs i)) l (𝓝 (f x)))
     (hF : ∀ y, Tendsto (fun i ↦ F i y) l (𝓝 (f y)))
@@ -266,7 +274,7 @@ theorem AntilipschitzWithFrom.of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] 
 
 /-- For maps with continuous evaluation, such as continuous maps out of a locally compact space
 with the compact-open topology, the pairs of a map and a point at which it is antilipschitz with
-constant `K` form a closed set. -/
+constant {lean}`K` form a closed set. -/
 theorem isClosed_setOfPred_antilipschitzWithFrom {F : Type*} [FunLike F α β] [TopologicalSpace F]
     [ContinuousEval F α β] (K : ℝ≥0) : IsClosed {p : F × α | AntilipschitzWithFrom K p.1 p.2} := by
   refine isClosed_iff_clusterPt.2 fun p hp ↦ ?_
@@ -278,10 +286,11 @@ theorem isClosed_setOfPred_antilipschitzWithFrom {F : Type*} [FunLike F α β] [
     (eventually_inf_principal (s := {p : F × α | AntilipschitzWithFrom K p.1 p.2}).2
       (.of_forall fun _ ↦ id))
 
-/-- For maps with continuous evaluation, the pairs of a map `f` and a point `x` at which `f` is
-antilipschitz with constant `K` and whose image `f x` lies at extended distance at least `δ` from a
-set `s` form a closed set. With `s` a region on which perturbations are not allowed, these are the
-pieces of the exhaustion of the curves with an injective point away from `s`. -/
+/-- For maps with continuous evaluation, the pairs of a map $`f` and a point $`x` at which $`f` is
+antilipschitz with constant {lean}`K` and whose image $`f(x)` lies at extended distance at least
+{lean}`δ` from a set {lean}`s` form a closed set. With {lean}`s` a region on which perturbations are
+not allowed, these are the pieces of the exhaustion of the curves with an injective point away from
+{lean}`s`. -/
 theorem isClosed_setOfPred_antilipschitzWithFrom_and_le_infEDist {F : Type*} [FunLike F α β]
     [TopologicalSpace F] [ContinuousEval F α β] (K : ℝ≥0) (δ : ℝ≥0∞) (s : Set β) :
     IsClosed {p : F × α | AntilipschitzWithFrom K p.1 p.2 ∧ δ ≤ infEDist (p.1 p.2) s} :=
@@ -302,8 +311,9 @@ theorem antilipschitzWithFrom_iff_le_mul_dist :
 alias ⟨AntilipschitzWithFrom.le_mul_dist, AntilipschitzWithFrom.of_le_mul_dist⟩ :=
   antilipschitzWithFrom_iff_le_mul_dist
 
-/-- For a positive constant `K`, a map is antilipschitz from `x` with constant `K` exactly when the
-ratio `dist (f x) (f y) / dist x y` is at least `K⁻¹` for every `y ≠ x`. -/
+/-- For a positive constant {lean}`K`, a map is antilipschitz from {lean}`x` with constant {lean}`K`
+exactly when the ratio $`\operatorname{dist}(f(x), f(y)) / \operatorname{dist}(x, y)` is at least
+$`K^{-1}` for every $`y \ne x`. -/
 theorem antilipschitzWithFrom_iff_inv_le_div {α : Type*} [MetricSpace α] {f : α → β} {x : α}
     (hK : 0 < K) :
     AntilipschitzWithFrom K f x ↔ ∀ y ≠ x, (K : ℝ)⁻¹ ≤ dist (f x) (f y) / dist x y := by
@@ -316,9 +326,10 @@ theorem antilipschitzWithFrom_iff_inv_le_div {α : Type*} [MetricSpace α] {f : 
     rw [inv_le_iff_one_le_mul₀' hK', mul_div_assoc', one_le_div hxy]
     simp [hy]
 
-/-- Let `f` be a continuous map from a compact space to a metric space, and `x` the only point with
-image `f x`. If `f` is antilipschitz near `x`, that is `dist x y ≤ K * dist (f x) (f y)` for `y`
-near `x`, then it is antilipschitz from `x` over the whole source, with some constant `L`. -/
+/-- Let {lean}`f` be a continuous map from a compact space to a metric space, and {lean}`x` the only
+point with image {lean}`f x`. If {lean}`f` is antilipschitz near {lean}`x`, that is
+$`\operatorname{dist}(x, y) \le K \cdot \operatorname{dist}(f(x), f(y))` for $`y` near {lean}`x`,
+then it is antilipschitz from {lean}`x` over the whole source, with some constant $`L`. -/
 theorem _root_.Continuous.exists_antilipschitzWithFrom_of_eventually {β : Type*} [MetricSpace β]
     [CompactSpace α] {f : α → β} (hf : Continuous f) (hinj : ∀ y, f y = f x → y = x)
     (hK : ∀ᶠ y in 𝓝 x, dist x y ≤ K * dist (f x) (f y)) : ∃ L, AntilipschitzWithFrom L f x := by

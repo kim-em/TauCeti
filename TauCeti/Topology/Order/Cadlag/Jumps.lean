@@ -10,36 +10,44 @@ public import TauCeti.Topology.Order.Cadlag.OscillationExit
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.OrderIsoNat
 import TauCeti.Topology.EMetricSpace.Truncated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions, jumps and relative compactness of càdlàg paths
 
-This file proves the basic finiteness and compactness properties of a càdlàg function `f`, the
+This file proves the basic finiteness and compactness properties of a càdlàg function $`f`, the
 facts that make the Skorokhod space of càdlàg paths workable.
 
-* `IsCadlag.exists_partition_dist_lt`: for every `ε > 0` and horizon `T`, there is a partition
-  `⊥ = t₀ < t₁ < ⋯ < tᵥ = T` such that any two values of `f` on each half-open interval
-  `[tᵢ, tᵢ₊₁)` lie at distance less than `ε` (Billingsley's Lemma 1 of §12).
-* `IsCadlag.exists_partition_edist_lt`: the same partition lemma for paths valued in a
-  pseudo-emetric space, with `edist (f s) (f r) < ε` on every cell.
-* `IsCadlag.finite_setOf_dist_leftLim_gt`: before any horizon `T`, only finitely many times
-  carry a jump `dist (f.leftLim t) (f t)` larger than a given `ε > 0`;
-  `IsCadlag.countable_setOf_dist_leftLim_pos`: the jump times form a countable set.
-* `IsCadlag.tendsto_subseq`: along any sequence of times in a compact set, the values of `f`
-  have a subsequence converging to a value `f σ` or a left limit `f.leftLim σ` at a time `σ` of
-  that set. Consequently the closure of the image of a compact set consists of values and left
-  limits (`IsCadlag.closure_image_subset`) and is compact (`IsCadlag.isCompact_closure_image`).
+* {forward}`IsCadlag.exists_partition_dist_lt`: for every $`\varepsilon > 0` and horizon $`T`, there
+  is a partition $`\bot = t_0 < t_1 < \cdots < t_v = T` such that any two values of $`f` on each
+  half-open interval $`[t_i, t_{i+1})` lie at distance less than $`\varepsilon` (Billingsley's Lemma
+  1 of §12).
+* {forward}`IsCadlag.exists_partition_edist_lt`: the same partition lemma for paths valued in a
+  pseudo-emetric space, with $`\operatorname{edist}(f(s), f(r)) < \varepsilon` on every cell.
+* {forward}`IsCadlag.finite_setOf_dist_leftLim_gt`: before any horizon $`T`, only finitely many
+  times carry a jump $`\operatorname{dist}(\operatorname{leftLim}(f, t), f(t))` larger than a given
+  $`\varepsilon > 0`; {forward}`IsCadlag.countable_setOf_dist_leftLim_pos`: the jump times form a
+  countable set.
+* {forward}`IsCadlag.tendsto_subseq`: along any sequence of times in a compact set, the values of
+  $`f` have a subsequence converging to a value $`f \sigma` or a left limit
+  $`\operatorname{leftLim}(f, \sigma)` at a time $`\sigma` of that set. Consequently the closure of
+  the image of a compact set consists of values and left limits
+  ({forward}`IsCadlag.closure_image_subset`) and is compact
+  ({forward}`IsCadlag.isCompact_closure_image`).
 
-The jump statements take the time domain to be a conditionally complete linear order with a
-bottom element, such as `ℝ≥0`, and read off the jumps from the iterated oscillation exit times
-`TauCeti.oscillationExit`: a jump of size at least `2ε` can only occur at an `ε`-oscillation
-exit time (`IsCadlag.exists_oscillationExit_eq_of_two_mul_le_dist_leftLim`).
+The jump statements take the time domain to be a conditionally complete linear order with a bottom
+element, such as $`\mathbb{R}\ge0`, and read off the jumps from the iterated oscillation exit times
+{name}`TauCeti.oscillationExit`: a jump of size at least $`2\varepsilon` can only occur at an
+$`\varepsilon`-oscillation exit time
+({forward}`IsCadlag.exists_oscillationExit_eq_of_two_mul_le_dist_leftLim`).
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999, §12,
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999, §12,
   Lemma 1 and the discussion following it, p. 122.
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, Lemma 5.1.
 -/
 
@@ -55,8 +63,8 @@ section Jumps
 variable {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [TopologicalSpace X]
   [OrderTopology X] [PseudoMetricSpace E] {f : X → E}
 
-/-- A time at which a càdlàg path jumps by at least `2ε` (`ε > 0`) is one of its iterated
-`ε`-oscillation exit times. -/
+/-- A time at which a càdlàg path jumps by at least $`2\varepsilon` ($`\varepsilon > 0`) is one of
+its iterated {lean}`ε`-oscillation exit times. -/
 theorem exists_oscillationExit_eq_of_two_mul_le_dist_leftLim (hf : IsCadlag f) {ε : ℝ}
     (hε : 0 < ε) {t : X} (ht : 2 * ε ≤ dist (f.leftLim t) (f t)) :
     ∃ n, TauCeti.oscillationExit f ε n = t := by
@@ -68,9 +76,9 @@ theorem exists_oscillationExit_eq_of_two_mul_le_dist_leftLim (hf : IsCadlag f) {
   have := dist_triangle_right (f.leftLim t) (f t) (f (TauCeti.oscillationExit f ε n).untopA)
   linarith
 
-/-- **Billingsley's partition lemma.** For `ε > 0` and every horizon `T`, a càdlàg path admits a
-partition `⊥ = p 0 < p 1 < ⋯ < p v = T` such that on each half-open interval `[p i, p (i + 1))`
-any two values of the path lie at distance less than `ε`. -/
+/-- *Billingsley's partition lemma.* For $`\varepsilon > 0` and every horizon {lean}`T`, a càdlàg
+path admits a partition $`\bot = p 0 < p 1 < \cdots < p v = T` such that on each half-open interval
+$`[p(i), p(i + 1))` any two values of the path lie at distance less than {lean}`ε`. -/
 theorem exists_partition_dist_lt (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε) (T : X) :
     ∃ (v : ℕ) (p : Fin (v + 1) → X), p 0 = ⊥ ∧ p (Fin.last v) = T ∧ StrictMono p ∧
       ∀ i : Fin v, ∀ s ∈ Ico (p i.castSucc) (p i.succ), ∀ r ∈ Ico (p i.castSucc) (p i.succ),
@@ -119,9 +127,10 @@ section EMetricJumps
 variable {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [TopologicalSpace X]
   [OrderTopology X] [PseudoEMetricSpace E] {f : X → E}
 
-/-- **Billingsley's partition lemma, extended-distance form.** For `ε > 0` and every horizon `T`,
-a càdlàg path admits a partition `⊥ = p 0 < p 1 < ⋯ < p v = T` such that on each half-open
-interval `[p i, p (i + 1))` any two values of the path lie at extended distance less than `ε`. -/
+/-- *Billingsley's partition lemma, extended-distance form.* For $`\varepsilon > 0` and every
+horizon {lean}`T`, a càdlàg path admits a partition $`\bot = p 0 < p 1 < \cdots < p v = T` such that
+on each half-open interval $`[p(i), p(i + 1))` any two values of the path lie at extended distance
+less than {lean}`ε`. -/
 theorem exists_partition_edist_lt (hf : IsCadlag f) {ε : ℝ≥0∞} (hε : 0 < ε) (T : X) :
     ∃ (v : ℕ) (p : Fin (v + 1) → X), p 0 = ⊥ ∧ p (Fin.last v) = T ∧ StrictMono p ∧
       ∀ i : Fin v, ∀ s ∈ Ico (p i.castSucc) (p i.succ), ∀ r ∈ Ico (p i.castSucc) (p i.succ),
@@ -142,7 +151,8 @@ section Jumps
 variable {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [TopologicalSpace X]
   [OrderTopology X] [PseudoMetricSpace E] {f : X → E}
 
-/-- Before any horizon `T`, a càdlàg path has only finitely many jumps larger than `ε > 0`. -/
+/-- Before any horizon {lean}`T`, a càdlàg path has only finitely many jumps larger than
+$`\varepsilon > 0`. -/
 theorem finite_setOf_dist_leftLim_gt (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε) (T : X) :
     {t | t ≤ T ∧ ε < dist (f.leftLim t) (f t)}.Finite := by
   obtain ⟨N, hN⟩ := (hf.eventually_lt_oscillationExit (half_pos hε) T).exists_forall_of_atTop
@@ -193,9 +203,9 @@ section Compact
 variable {X E : Type*} [ConditionallyCompleteLinearOrder X] [TopologicalSpace X]
   [OrderTopology X] {f : X → E} {s : Set X}
 
-/-- **Bolzano–Weierstrass for càdlàg functions.** Along any sequence of times in a compact set
-`s`, the values of a càdlàg function have a subsequence converging either to the left limit
-`f.leftLim σ` or to the value `f σ` at some time `σ ∈ s`. -/
+/-- *Bolzano–Weierstrass for càdlàg functions.* Along any sequence of times in a compact set
+{lean}`s`, the values of a càdlàg function have a subsequence converging either to the left limit
+$`\operatorname{leftLim}(f, \sigma)` or to the value $`f \sigma` at some time $`\sigma \in s`. -/
 theorem tendsto_subseq [TopologicalSpace E] (hf : IsCadlag f) (hs : IsCompact s) {t : ℕ → X}
     (ht : ∀ n, t n ∈ s) :
     ∃ σ ∈ s, ∃ φ : ℕ → ℕ, StrictMono φ ∧
@@ -222,8 +232,9 @@ theorem tendsto_subseq [TopologicalSpace E] (hf : IsCadlag f) (hs : IsCompact s)
       tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hlim
         (Eventually.of_forall fun n ↦ mem_Ici.2 (ciInf_le hbdd n))⟩
 
-/-- Every point in the closure of the image of a compact set `s` under a càdlàg function is a
-value `f σ` or a left limit `f.leftLim σ` at some time `σ ∈ s`. -/
+/-- Every point in the closure of the image of a compact set {lean}`s` under a càdlàg function is a
+value $`f \sigma` or a left limit $`\operatorname{leftLim}(f, \sigma)` at some time $`\sigma \in s`.
+-/
 theorem closure_image_subset [TopologicalSpace E] [T2Space E] [FrechetUrysohnSpace E]
     (hf : IsCadlag f) (hs : IsCompact s) : closure (f '' s) ⊆ f '' s ∪ f.leftLim '' s := by
   intro a ha

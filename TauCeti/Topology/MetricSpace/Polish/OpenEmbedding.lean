@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open embeddings into completely metrizable and Polish spaces
 
-An open embedding `f : X → Y` identifies `X` homeomorphically with the open range `Set.range f`, so
-complete metrizability and Polishness pull back along `f` via Mathlib's
-`IsOpen.isCompletelyMetrizableSpace` and `IsOpen.polishSpace`.
+An open embedding $`f : X \to Y` identifies $`X` homeomorphically with the open range
+{forward_lean}`Set.range f`, so complete metrizability and Polishness pull back along $`f` via
+Mathlib's {name}`IsOpen.isCompletelyMetrizableSpace` and {name}`IsOpen.polishSpace`.
 
 ## Main results
 
-* `Topology.IsOpenEmbedding.isCompletelyMetrizableSpace`: open embeddings pull back complete
-  metrizability.
-* `Topology.IsOpenEmbedding.polishSpace`: open embeddings pull back Polishness.
+* {forward}`Topology.IsOpenEmbedding.isCompletelyMetrizableSpace`: open embeddings pull back
+  complete metrizability.
+* {forward}`Topology.IsOpenEmbedding.polishSpace`: open embeddings pull back Polishness.
 -/
 
 public section

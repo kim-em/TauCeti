@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous extension from a closed interval
 
-A closed interval `[a, b]` with `a ≤ b` is a retract of the whole space: clamp each point to it
-with `Set.projIcc`.
+A closed interval $`[a, b]` with $`a \le b` is a retract of the whole space: clamp each point to it
+with {name}`Set.projIcc`.
 
-A function continuous on a closed interval `[a, b]` of a linear order with the order
-topology agrees on `[a, b]` with a continuous function on the whole space: extend it by its
-endpoint values with `Set.IccExtend`. This extension also preserves right continuity within
-the interval, without requiring continuity beyond the right endpoint. Likewise a function on a
-product continuous on `univ ×ˢ [a, b]` agrees there with a continuous function: clamp the second
-coordinate to `[a, b]` with `Set.projIcc`.
+A function continuous on a closed interval $`[a, b]` of a linear order with the order topology
+agrees on $`[a, b]` with a continuous function on the whole space: extend it by its endpoint values
+with {name}`Set.IccExtend`. This extension also preserves right continuity within the interval,
+without requiring continuity beyond the right endpoint. Likewise a function on a product continuous
+on $`\operatorname{univ} \times^{s} [a, b]` agrees there with a continuous function: clamp the
+second coordinate to $`[a, b]` with {name}`Set.projIcc`.
 
 ## Main results
 
-* `TauCeti.exists_continuous_retraction_Icc`, `TauCeti.exists_continuous_retraction_uIcc`: there is
-  a continuous retraction of the whole space onto `[a, b]`, if `a ≤ b`, and onto `[[a, b]]`.
-* `ContinuousOn.exists_continuous_eqOn_Icc`: a function continuous on `[a, b]`
-  agrees on `[a, b]` with a continuous function.
-* `ContinuousOn.exists_continuous_eqOn_univ_prod_Icc`: a function continuous on
-  `univ ×ˢ [a, b]` agrees there with a continuous function.
-* `ContinuousOn.comp_projIcc`: that extension, written as `f ∘ projIcc a b`, is continuous.
-* `TauCeti.continuousWithinAt_IccExtend_Ici`: constant extension preserves right continuity
-  within the interval and is right-continuous outside `[a, b)` without further assumptions.
-* `Filter.Tendsto.comp_min_atBot`, `TauCeti.tendsto_comp_min_atTop`,
-  `TauCeti.tendsto_comp_max_atBot` and `Filter.Tendsto.comp_max_atTop`: the limits at `±∞` of
-  the clamped functions `s ↦ f (min s t)` and `s ↦ f (max s t)`.
+* {forward}`TauCeti.exists_continuous_retraction_Icc`,
+  {forward}`TauCeti.exists_continuous_retraction_uIcc`: there is a continuous retraction of the
+  whole space onto $`[a, b]`, if $`a \le b`, and onto $`[[a, b]]`.
+* {forward}`ContinuousOn.exists_continuous_eqOn_Icc`: a function continuous on $`[a, b]`
+  agrees on $`[a, b]` with a continuous function.
+* {forward}`ContinuousOn.exists_continuous_eqOn_univ_prod_Icc`: a function continuous on
+  $`\operatorname{univ} \times^{s} [a, b]` agrees there with a continuous function.
+* {forward}`ContinuousOn.comp_projIcc`: that extension, written as
+  $`f \circ \operatorname{projIcc}(a, b)`, is continuous.
+* {forward}`TauCeti.continuousWithinAt_IccExtend_Ici`: constant extension preserves right continuity
+  within the interval and is right-continuous outside $`[a, b)` without further assumptions.
+* {forward}`Filter.Tendsto.comp_min_atBot`, {forward}`TauCeti.tendsto_comp_min_atTop`,
+  {forward}`TauCeti.tendsto_comp_max_atBot` and {forward}`Filter.Tendsto.comp_max_atTop`: the limits
+  at $`\pm\infty` of the clamped functions $`s \mapsto f(\min(s, t))` and
+  $`s \mapsto f(\max(s, t))`.
 -/
 
 public section
@@ -45,15 +51,15 @@ namespace TauCeti
 
 variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X]
 
-/-- If `a ≤ b`, there is a continuous retraction of the whole space onto the closed interval
-`[a, b]`. -/
+/-- If $`a \le b`, there is a continuous retraction of the whole space onto the closed interval
+$`[a, b]`. -/
 theorem exists_continuous_retraction_Icc {a b : X} (hab : a ≤ b) :
     ∃ r : X → X, Continuous r ∧ (∀ x, r x ∈ Icc a b) ∧ ∀ ⦃x⦄, x ∈ Icc a b → r x = x :=
   ⟨fun x ↦ projIcc a b hab x, by simp only [coe_projIcc]; fun_prop,
     fun x ↦ (projIcc a b hab x).property, fun _ hx ↦ by simp only [projIcc_of_mem hab hx]⟩
 
-/-- There is a continuous retraction of the whole space onto the closed interval between `a` and
-`b`, in either order. -/
+/-- There is a continuous retraction of the whole space onto the closed interval between {lean}`a`
+and {lean}`b`, in either order. -/
 theorem exists_continuous_retraction_uIcc (a b : X) :
     ∃ r : X → X, Continuous r ∧ (∀ x, r x ∈ uIcc a b) ∧ ∀ ⦃x⦄, x ∈ uIcc a b → r x = x := by
   rw [← Icc_min_max]
@@ -64,8 +70,8 @@ end TauCeti
 variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
   [TopologicalSpace β] {a b : α} {f : α → β}
 
-/-- A function continuous on a closed interval `[a, b]` agrees there with a continuous
-function, namely its extension `Set.IccExtend` by the endpoint values (a constant when the
+/-- A function continuous on a closed interval $`[a, b]` agrees there with a continuous
+function, namely its extension {name}`Set.IccExtend` by the endpoint values (a constant when the
 interval is empty). -/
 theorem ContinuousOn.exists_continuous_eqOn_Icc (hf : ContinuousOn f (Icc a b)) :
     ∃ g : α → β, Continuous g ∧ EqOn g f (Icc a b) := by
@@ -74,8 +80,9 @@ theorem ContinuousOn.exists_continuous_eqOn_Icc (hf : ContinuousOn f (Icc a b)) 
       fun _ hx ↦ IccExtend_of_mem _ _ hx⟩
   · exact ⟨fun _ ↦ f a, continuous_const, by simp [Icc_eq_empty hab]⟩
 
-/-- A function on a product continuous on `univ ×ˢ [a, b]` agrees there with a continuous
-function, obtained by clamping the second coordinate to `[a, b]` with `Set.projIcc`. -/
+/-- A function on a product continuous on $`\operatorname{univ} \times^{s} [a, b]` agrees there with
+a continuous function, obtained by clamping the second coordinate to $`[a, b]` with
+{name}`Set.projIcc`. -/
 theorem ContinuousOn.exists_continuous_eqOn_univ_prod_Icc {γ : Type*} [TopologicalSpace γ]
     {f : γ × α → β} (hab : a ≤ b) (hf : ContinuousOn f (univ ×ˢ Icc a b)) :
     ∃ g : γ × α → β, Continuous g ∧ EqOn g f (univ ×ˢ Icc a b) :=
@@ -84,14 +91,14 @@ theorem ContinuousOn.exists_continuous_eqOn_univ_prod_Icc {γ : Type*} [Topologi
       (continuous_projIcc.comp continuous_snd))) fun _ ↦ ⟨mem_univ _, Subtype.coe_prop _⟩,
     fun _ hp ↦ by simp [projIcc_of_mem _ hp.2]⟩
 
-/-- A function continuous on a closed interval `[a, b]` with `a ≤ b`, composed with the
-projection `projIcc a b` onto it, is continuous on the whole space. -/
+/-- A function continuous on a closed interval $`[a, b]` with $`a \le b`, composed with the
+projection {lean}`projIcc a b` onto it, is continuous on the whole space. -/
 theorem ContinuousOn.comp_projIcc (hf : ContinuousOn f (Icc a b)) (hab : a ≤ b) :
     Continuous fun x => f (projIcc a b hab x) :=
   hf.comp_continuous continuous_projIcc.subtypeVal fun x => (projIcc a b hab x).property
 
 /-- Constant extension is right-continuous wherever the original function is right-continuous
-within the interval. Outside `[a,b)` no continuity assumption is needed. -/
+within the interval. Outside $`[a,b)` no continuity assumption is needed. -/
 theorem TauCeti.continuousWithinAt_IccExtend_Ici (hab : a ≤ b) {x : α}
     (hfr : x ∈ Ico a b → ContinuousWithinAt f (Icc x b) x) :
     ContinuousWithinAt (IccExtend hab (f ∘ Subtype.val)) (Ici x) x := by
@@ -116,22 +123,27 @@ theorem TauCeti.continuousWithinAt_IccExtend_Ici (hab : a ≤ b) {x : α}
           (le_max_of_le_right (le_min hxb.le hy) : x ≤ max a (min b y)),
           (projIcc a b hab y).property.2⟩) hproj
 
-/-- A function stopped at time `t`, `s ↦ g (min s t)`, has the same limit at `-∞` as `g`. -/
+/-- A function stopped at time {lean}`t`, {lean}`fun s ↦ g (min s t)`, has the same limit at
+$`-\infty` as {lean}`g`. -/
 theorem Filter.Tendsto.comp_min_atBot {ι X : Type*} [LinearOrder ι] {g : ι → X} {l : Filter X}
     (h : Tendsto g atBot l) (t : ι) : Tendsto (fun s ↦ g (min s t)) atBot l :=
   h.congr' ((eventually_le_atBot t).mono fun s hs ↦ by simp only [min_eq_left hs])
 
-/-- A function started at time `t`, `s ↦ g (max s t)`, has the same limit at `∞` as `g`. -/
+/-- A function started at time {lean}`t`, {lean}`fun s ↦ g (max s t)`, has the same limit at
+$`\infty` as {lean}`g`. -/
 theorem Filter.Tendsto.comp_max_atTop {ι X : Type*} [LinearOrder ι] {g : ι → X} {l : Filter X}
     (h : Tendsto g atTop l) (t : ι) : Tendsto (fun s ↦ g (max s t)) atTop l :=
   h.congr' ((eventually_ge_atTop t).mono fun s hs ↦ by simp only [max_eq_left hs])
 
-/-- A function stopped at time `t`, `s ↦ g (min s t)`, is eventually `g t` at `∞`. -/
+/-- A function stopped at time {lean}`t`, {lean}`fun s ↦ g (min s t)`, is eventually {lean}`g t` at
+$`\infty`.
+-/
 theorem TauCeti.tendsto_comp_min_atTop {ι X : Type*} [LinearOrder ι] [TopologicalSpace X]
     {g : ι → X} (t : ι) : Tendsto (fun s ↦ g (min s t)) atTop (𝓝 (g t)) :=
   tendsto_const_nhds.congr' ((eventually_ge_atTop t).mono fun s hs ↦ by simp only [min_eq_right hs])
 
-/-- A function started at time `t`, `s ↦ g (max s t)`, is `g t` near `-∞`. -/
+/-- A function started at time {lean}`t`, {lean}`fun s ↦ g (max s t)`, is {lean}`g t` near
+$`-\infty`. -/
 theorem TauCeti.tendsto_comp_max_atBot {ι X : Type*} [LinearOrder ι] [TopologicalSpace X]
     {g : ι → X} (t : ι) : Tendsto (fun s ↦ g (max s t)) atBot (𝓝 (g t)) :=
   tendsto_const_nhds.congr' ((eventually_le_atBot t).mono fun s hs ↦ by simp only [max_eq_right hs])

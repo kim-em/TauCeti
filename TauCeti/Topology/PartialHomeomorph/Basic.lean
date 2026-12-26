@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Topology.PartialHomeomorph.Defs
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed images under partial homeomorphisms
 
 This file collects elementary criteria for the image of a set under a partial homeomorphism
-`e : X → Y`, or under its inverse, to be closed in the whole ambient space, and not merely
-relatively closed in `e.target` or `e.source`. Neither the source nor the target of `e` is assumed
-to be open.
+$`e : X \to Y`, or under its inverse, to be closed in the whole ambient space, and not merely
+relatively closed in {name}`PartialEquiv.target` of $`e` or {name}`PartialEquiv.source` of $`e`.
+Neither the source nor the target of $`e` is assumed to be open.
 
 ## Main statements
 
-* `PartialHomeomorph.isClosed_image_symm_of_isCompact`: the inverse of a partial homeomorphism
-  from a Hausdorff space maps compact subsets of its target to closed sets.
-* `PartialHomeomorph.isClosed_image_of_closure_subset_target`: the image of a closed subset of
-  the source is closed if its closure stays inside the target, without a compactness assumption.
+* {forward}`PartialHomeomorph.isClosed_image_symm_of_isCompact`: the inverse of a partial
+  homeomorphism from a Hausdorff space maps compact subsets of its target to closed sets.
+* {forward}`PartialHomeomorph.isClosed_image_of_closure_subset_target`: the image of a closed subset
+  of the source is closed if its closure stays inside the target, without a compactness assumption.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace PartialHomeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (e : PartialHomeomorph X Y)
 
-/-- The image under `e.symm` of a compact subset of `e.target` is closed when the source space
-is Hausdorff. -/
+/-- The image under {lean}`e.symm` of a compact subset of {lean}`e.target` is closed when the source
+space is Hausdorff. -/
 theorem isClosed_image_symm_of_isCompact [T2Space X] {t : Set Y} (ht : IsCompact t)
     (hte : t ⊆ e.target) : IsClosed (e.symm '' t) :=
   (ht.image_of_continuousOn (e.continuousOn_symm.mono hte)).isClosed

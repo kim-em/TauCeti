@@ -9,30 +9,36 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.MetricSpace.Kuratowski
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fréchet–Kuratowski embedding of a pseudometric space
 
-Every pseudometric space `X` embeds isometrically into the bounded continuous real functions on
-`X`, by the Fréchet–Kuratowski embedding `x ↦ (y ↦ dist x y - dist x₀ y)` based at a point `x₀`.
-Unlike Mathlib's `KuratowskiEmbedding.embeddingOfSubset`, which lands in `ℓ^∞(ℕ)` and needs a
-separable space, this embedding exists for every pseudometric space. It transfers metric
-statements proved for normed targets to arbitrary pseudometric targets.
+Every pseudometric space $`X` embeds isometrically into the bounded continuous real functions on
+$`X`, by the Fréchet–Kuratowski embedding
+$`x \mapsto (y \mapsto \operatorname{dist} x y - \operatorname{dist} x_0 y)` based at a point
+$`x_0`. Unlike Mathlib's {name}`KuratowskiEmbedding.embeddingOfSubset`, which lands in
+$`\mathcal{l}^{\infty}(\mathbb{N})` and needs a separable space, this embedding exists for every
+pseudometric space. It transfers metric statements proved for normed targets to arbitrary
+pseudometric targets.
 
-A separable pseudometric space moreover maps isometrically into a *separable* Banach space: the
+A separable pseudometric space moreover maps isometrically into a _separable_ Banach space: the
 closed linear span of the image of Mathlib's Kuratowski embedding of its metric quotient into
-`ℓ^∞(ℕ)`. This transfers statements proved for separable Banach spaces, such as those resting on
-Polish path spaces, to separable pseudometric spaces.
+$`\mathcal{l}^{\infty}(\mathbb{N})`. This transfers statements proved for separable Banach spaces,
+such as those resting on Polish path spaces, to separable pseudometric spaces.
 
 ## Main definitions
 
-* `TauCeti.kuratowskiEmbedding x₀`: the Fréchet–Kuratowski embedding `X → X →ᵇ ℝ` based at `x₀`.
+* {forward}`TauCeti.kuratowskiEmbedding` applied to $`x_0`: the Fréchet–Kuratowski embedding
+  from $`X` into {name}`BoundedContinuousFunction` $`X \to \mathbb{R}`, based at $`x_0`.
 
 ## Main results
 
-* `TauCeti.isometry_kuratowskiEmbedding`: the Fréchet–Kuratowski embedding is an isometry.
-* `TauCeti.exists_isometry_separableSpace_completeSpace`: a separable pseudometric space maps
-  isometrically into a separable Banach space.
+* {forward}`TauCeti.isometry_kuratowskiEmbedding`: the Fréchet–Kuratowski embedding is an isometry.
+* {forward}`TauCeti.exists_isometry_separableSpace_completeSpace`: a separable pseudometric space
+  maps isometrically into a separable Banach space.
 -/
 
 public section
@@ -45,12 +51,13 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- The Fréchet–Kuratowski embedding of a pseudometric space into the bounded continuous real
-functions on it, based at `x₀`: it sends `x` to `y ↦ dist x y - dist x₀ y`. -/
+functions on it, based at {lean}`x₀`: it sends {lean}`x` to
+$`y \mapsto \operatorname{dist} x y - \operatorname{dist} x_0 y`. -/
 noncomputable def kuratowskiEmbedding (x₀ x : X) : X →ᵇ ℝ :=
   .ofNormedAddCommGroup (fun y ↦ dist x y - dist x₀ y) (by fun_prop) (dist x x₀)
     fun y ↦ abs_dist_sub_le x x₀ y
 
-/-- The Fréchet–Kuratowski embedding of `x` evaluated at `y`. -/
+/-- The Fréchet–Kuratowski embedding of {lean}`x` evaluated at {lean}`y`. -/
 @[simp]
 theorem kuratowskiEmbedding_apply (x₀ x y : X) :
     kuratowskiEmbedding x₀ x y = dist x y - dist x₀ y := by

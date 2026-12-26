@@ -7,52 +7,65 @@ module
 
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The topological `K⁰` group of a space
+# The topological $`K^0` group of a space
 
-For a topological space `X` and a nontrivially normed field `𝕜`, `TauCeti.TopologicalKZero 𝕜 X`
-is the Grothendieck group of finite-rank `𝕜`-vector bundles over `X` under Whitney sum: the split
-Grothendieck group `TauCeti.SplitK0` of the category `TauCeti.FiniteRankAtlas 𝕜 X` of
-variable-rank bundle atlases, whose binary biproduct is the Whitney sum. For a compact Hausdorff
-`X` this is the usual complex `K⁰(X)` when `𝕜 = ℂ` and the real `KO⁰(X)` when `𝕜 = ℝ`. Here `X` is
-an arbitrary topological space, with no compactness or separation hypothesis; over such a base
-the Grothendieck group of bundles need not agree with other descriptions of `K⁰(X)`. The rank of a
+For a topological space $`X` and a nontrivially normed field $`\mathbb{k}`,
+{forward}`TauCeti.TopologicalKZero` of $`\mathbb{k}` and $`X` is the Grothendieck group of
+finite-rank $`\mathbb{k}`-vector bundles over $`X` under Whitney sum: the split Grothendieck group
+{name}`TauCeti.SplitK0` of the category {name}`TauCeti.FiniteRankAtlas` of $`\mathbb{k}` and $`X`
+of variable-rank bundle atlases, whose binary biproduct is the Whitney sum.
+For a compact Hausdorff $`X` this is the usual complex $`K^0(X)` when
+$`\mathbb{k} = \mathbb{C}` and the real $`KO^0(X)` when $`\mathbb{k} = \mathbb{R}`. Here $`X` is an
+arbitrary topological space, with no compactness or separation hypothesis; over such a base the
+Grothendieck group of bundles need not agree with other descriptions of $`K^0(X)`. The rank of a
 bundle is only required to be locally constant, so it may be unbounded on a noncompact or
-disconnected base. Over real or complex scalars the group lives in the universe of `X`.
+disconnected base. Over real or complex scalars the group lives in the universe of $`X`.
 
-The general theory of split `K₀` applies verbatim: every class is a difference `[E] - [F]`
-(`TauCeti.SplitK0.exists_eq_sub`), additive homomorphisms out of `K⁰` are the isomorphism-invariant
-Whitney-additive invariants of bundles (`TauCeti.SplitK0.lift`), and `K⁰` is the group
-completion of the monoid of isomorphism classes of bundles
-(`TauCeti.SplitK0.grothendieckAddGroupEquiv`). This file adds the statements specific to bundles.
+The general theory of split $`K_0` applies verbatim: every class is a difference $`[E] - [F]`
+({name}`TauCeti.SplitK0.exists_eq_sub`), additive homomorphisms out of $`K^0` are the
+isomorphism-invariant Whitney-additive invariants of bundles ({name}`TauCeti.SplitK0.lift`), and
+$`K^0` is the group completion of the monoid of isomorphism classes of bundles
+({name}`TauCeti.SplitK0.grothendieckAddGroupEquiv`). This file adds the statements specific to
+bundles.
 
 ## Main definitions
 
-* `TauCeti.TopologicalKZero 𝕜 X`: the topological `K⁰` of `X` with scalars `𝕜`.
-* `TauCeti.TopologicalKZero.rankHom`: the rank homomorphism to locally constant integer-valued
-  functions, `[E] ↦ rank E`.
-* `TauCeti.TopologicalKZero.trivialHom`: its splitting, sending a locally constant `r` to the
-  difference of the classes of the trivial bundles of ranks `max r 0` and `max (-r) 0`.
-* `TauCeti.TopologicalKZero.rankAddEquiv`: over a base with at most one point, `K⁰` is the group
-  of locally constant integer-valued functions, and `TauCeti.TopologicalKZero.rankAddEquivInt`:
-  over a point it is `ℤ`.
+* {forward}`TauCeti.TopologicalKZero` of $`\mathbb{k}` and $`X`: the topological $`K^0` of
+  $`X` with scalars $`\mathbb{k}`.
+* {forward}`TauCeti.TopologicalKZero.rankHom`: the rank homomorphism to locally constant
+  integer-valued functions, $`[E] \mapsto \operatorname{rank} E`.
+* {forward}`TauCeti.TopologicalKZero.trivialHom`: its splitting, sending a locally constant $`r` to
+  the difference of the classes of the trivial bundles of ranks {forward_lean}`max r 0` and
+  {forward_lean}`max (-r) 0`.
+* {forward}`TauCeti.TopologicalKZero.rankAddEquiv`: over a base with at most one point, $`K^0` is
+  the group of locally constant integer-valued functions, and
+  {forward}`TauCeti.TopologicalKZero.rankAddEquivInt`: over a point it is $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.TopologicalKZero.of_eq_of_iff`: `[E] = [F]` exactly when `E ⊕ G ≅ F ⊕ G` for some
-  bundle `G`, and `TauCeti.TopologicalKZero.of_sub_of_eq_of_sub_of_iff`: the pair relation,
-  `[E] - [F] = [E'] - [F']` exactly when `E ⊕ F' ⊕ G ≅ E' ⊕ F ⊕ G` for some bundle `G`.
-* `TauCeti.TopologicalKZero.rankHom_trivialHom`: `trivialHom` is a section of `rankHom`, so the
-  rank homomorphism is surjective, with no bounded-rank hypothesis.
-* `TauCeti.TopologicalKZero.instSubsingletonOfIsEmpty`: over the empty space `K⁰` is trivial.
+* {forward}`TauCeti.TopologicalKZero.of_eq_of_iff`: $`[E] = [F]` exactly when
+  $`E \oplus G \cong F \oplus G` for some bundle $`G`, and
+  {forward}`TauCeti.TopologicalKZero.of_sub_of_eq_of_sub_of_iff`: the pair relation,
+  $`[E] - [F] = [E'] - [F']` exactly when $`E \oplus F' \oplus G \cong E' \oplus F \oplus G` for
+  some bundle $`G`.
+* {forward}`TauCeti.TopologicalKZero.rankHom_trivialHom`:
+  {forward (full := TauCeti.TopologicalKZero.trivialHom)}`trivialHom` is a section of
+  {forward (full := TauCeti.TopologicalKZero.rankHom)}`rankHom`, so the rank homomorphism is
+  surjective, with no bounded-rank hypothesis.
+* {forward}`TauCeti.TopologicalKZero.instSubsingletonOfIsEmpty`: over the empty space $`K^0` is
+  trivial.
 
 ## References
 
-* A. Hatcher, *Vector Bundles and K-Theory*, version 2.2 (2017), §2.1, pp. 39–40, for the pair
-  description of `K(X)` over a compact Hausdorff base and its equality criterion by a common
+* A. Hatcher, _Vector Bundles and K-Theory_, version 2.2 (2017), §2.1, pp. 39–40, for the pair
+  description of $`K(X)` over a compact Hausdorff base and its equality criterion by a common
   trivial summand; over an arbitrary base the criterion here uses an arbitrary common summand.
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §2.1, for `K(X)` as the group completion of the
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §2.1, for $`K(X)` as the group completion of the
   monoid of isomorphism classes of bundles under Whitney sum.
 -/
 
@@ -66,10 +79,11 @@ universe u v
 
 variable (𝕜 : Type v) [NontriviallyNormedField 𝕜] (X : Type u) [TopologicalSpace X]
 
-/-- The topological `K⁰` of `X` with scalars `𝕜`: the split Grothendieck group of finite-rank
-`𝕜`-vector bundles over `X`, presented by the variable-rank atlases `FiniteRankAtlas 𝕜 X`, with
-`[E ⊕ F] = [E] + [F]` for the Whitney sum. For a compact Hausdorff `X` it is the usual `K⁰(X)`
-when `𝕜 = ℂ` and `KO⁰(X)` when `𝕜 = ℝ`. -/
+/-- The topological $`K^0` of {lean}`X` with scalars {lean}`𝕜`: the split Grothendieck group of
+finite-rank {lean}`𝕜`-vector bundles over {lean}`X`, presented by the variable-rank atlases
+{lean}`FiniteRankAtlas 𝕜 X`, with $`[E \oplus F] = [E] + [F]` for the Whitney sum. For a compact
+Hausdorff {lean}`X` it is the usual $`K^0(X)` when $`\mathbb{k} = \mathbb{C}` and $`KO^0(X)` when
+$`\mathbb{k} = \mathbb{R}`. -/
 abbrev TopologicalKZero : Type (max u v) :=
   SplitK0.{max u v} (FiniteRankAtlas 𝕜 X)
 
@@ -85,8 +99,8 @@ theorem of_whitneySum (A D : FiniteRankAtlas 𝕜 X) :
     (SplitK0.of (whitneySum A D) : TopologicalKZero 𝕜 X) = SplitK0.of A + SplitK0.of D := by
   rw [← SplitK0.of_congr (biprodIsoWhitneySum A D), SplitK0.of_biprod]
 
-/-- Two bundles have the same class in `K⁰` exactly when they become isomorphic after adding a
-common bundle `G`, which need not be trivial. -/
+/-- Two bundles have the same class in $`K^0` exactly when they become isomorphic after adding a
+common bundle $`G`, which need not be trivial. -/
 theorem of_eq_of_iff {A D : FiniteRankAtlas 𝕜 X} :
     (SplitK0.of A : TopologicalKZero 𝕜 X) = SplitK0.of D ↔
       ∃ G, Nonempty (whitneySum A G ≅ whitneySum D G) := by
@@ -94,8 +108,9 @@ theorem of_eq_of_iff {A D : FiniteRankAtlas 𝕜 X} :
   exact exists_congr fun G =>
     ((biprodIsoWhitneySum A G).isoCongr (biprodIsoWhitneySum D G)).nonempty_congr
 
-/-- The pair relation: two formal differences of bundles agree in `K⁰`,
-`[E] - [F] = [E'] - [F']`, exactly when `E ⊕ F' ⊕ G ≅ E' ⊕ F ⊕ G` for some bundle `G`. -/
+/-- The pair relation: two formal differences of bundles agree in $`K^0`,
+$`[E] - [F] = [E'] - [F']`, exactly when $`E \oplus F' \oplus G \cong E' \oplus F \oplus G` for some
+bundle $`G`. -/
 theorem of_sub_of_eq_of_sub_of_iff {E F E' F' : FiniteRankAtlas 𝕜 X} :
     (SplitK0.of E - SplitK0.of F : TopologicalKZero 𝕜 X) = SplitK0.of E' - SplitK0.of F' ↔
       ∃ G, Nonempty (whitneySum (whitneySum E F') G ≅ whitneySum (whitneySum E' F) G) := by
@@ -118,8 +133,8 @@ private noncomputable def rankInvariant :
       FunLike.coe_add, Pi.add_apply, Nat.cast_add]
 
 variable (𝕜 X) in
-/-- The rank homomorphism `K⁰(X) → LocallyConstant X ℤ`, sending the class of a bundle to its
-locally constant rank. No bound on the rank is imposed. -/
+/-- The rank homomorphism $`K^0(X) \to \operatorname{LocallyConstant}(X, \mathbb{Z})`, sending the
+class of a bundle to its locally constant rank. No bound on the rank is imposed. -/
 noncomputable def rankHom : TopologicalKZero 𝕜 X →+ LocallyConstant X ℤ :=
   SplitK0.lift rankInvariant
 
@@ -129,7 +144,7 @@ theorem rankHom_of (A : FiniteRankAtlas 𝕜 X) :
     rankHom 𝕜 X (SplitK0.of A) = A.rank.map (↑) :=
   SplitK0.lift_of _ A
 
-/-- Pointwise form of `TauCeti.TopologicalKZero.rankHom_of`. -/
+/-- Pointwise form of {name}`TauCeti.TopologicalKZero.rankHom_of`. -/
 theorem rankHom_of_apply (A : FiniteRankAtlas 𝕜 X) (x : X) :
     rankHom 𝕜 X (SplitK0.of A) x = A.rank x := by
   rw [rankHom_of, LocallyConstant.map_apply, Function.comp_apply]
@@ -142,9 +157,9 @@ private noncomputable def trivialNatHom : LocallyConstant X ℕ →+ Topological
   map_add' r s := by rw [← of_whitneySum, SplitK0.of_congr (trivialAddIso r s)]
 
 variable (𝕜 X) in
-/-- The splitting of the rank homomorphism by trivial bundles: a locally constant `r` goes to
-`[trivial (max r 0)] - [trivial (max (-r) 0)]`, the difference of the trivial bundles of the
-positive and negative parts of `r`. -/
+/-- The splitting of the rank homomorphism by trivial bundles: a locally constant $`r` goes to
+$`[\operatorname{trivial}(\max(r, 0))] - [\operatorname{trivial}(\max(-r, 0))]`, the difference of
+the trivial bundles of the positive and negative parts of $`r`. -/
 noncomputable def trivialHom : LocallyConstant X ℤ →+ TopologicalKZero 𝕜 X where
   toFun r := trivialNatHom (r.map Int.toNat) - trivialNatHom ((-r).map Int.toNat)
   map_zero' := by
@@ -158,12 +173,12 @@ noncomputable def trivialHom : LocallyConstant X ℤ →+ TopologicalKZero 𝕜 
       Function.comp_apply, FunLike.coe_neg, Pi.neg_apply]
     omega
 
-/-- The defining formula of `TauCeti.TopologicalKZero.trivialHom`. -/
+/-- The defining formula of {name}`TauCeti.TopologicalKZero.trivialHom`. -/
 theorem trivialHom_apply (r : LocallyConstant X ℤ) :
     trivialHom 𝕜 X r = SplitK0.of (trivial 𝕜 X (r.map Int.toNat)) -
       SplitK0.of (trivial 𝕜 X ((-r).map Int.toNat)) := (rfl)
 
-/-- On a natural-number rank, `trivialHom` is the class of the trivial bundle of that rank. -/
+/-- On a natural-number rank, {name}`trivialHom` is the class of the trivial bundle of that rank. -/
 @[simp]
 theorem trivialHom_map_natCast (r : LocallyConstant X ℕ) :
     trivialHom 𝕜 X (r.map (↑)) = SplitK0.of (trivial 𝕜 X r) := by
@@ -178,7 +193,7 @@ theorem trivialHom_map_natCast (r : LocallyConstant X ℕ) :
   rw [trivialHom_apply, h₁, h₂]
   exact sub_eq_self.2 (SplitK0.of_eq_zero_of_isZero isZero_trivial_zero)
 
-/-- `trivialHom` is a section of the rank homomorphism. -/
+/-- {name}`trivialHom` is a section of the rank homomorphism. -/
 @[simp]
 theorem rankHom_trivialHom (r : LocallyConstant X ℤ) :
     rankHom 𝕜 X (trivialHom 𝕜 X r) = r := by
@@ -204,12 +219,13 @@ section Subsingleton
 
 variable [Subsingleton X]
 
-/-- Over a base with at most one point every bundle is trivial, so `trivialHom` is surjective. -/
+/-- Over a base with at most one point every bundle is trivial, so {name}`trivialHom` is surjective.
+-/
 theorem trivialHom_surjective : Function.Surjective (trivialHom 𝕜 X) :=
   SplitK0.surjective_of_forall_of_mem_range fun A =>
     ⟨A.rank.map (↑), by rw [trivialHom_map_natCast, SplitK0.of_congr (isoTrivialOfSubsingleton A)]⟩
 
-/-- Over a base with at most one point, a class in `K⁰` is determined by its rank. -/
+/-- Over a base with at most one point, a class in $`K^0` is determined by its rank. -/
 theorem rankHom_injective : Function.Injective (rankHom 𝕜 X) := by
   intro a b h
   obtain ⟨a, rfl⟩ := trivialHom_surjective (𝕜 := 𝕜) a
@@ -218,7 +234,7 @@ theorem rankHom_injective : Function.Injective (rankHom 𝕜 X) := by
   rw [h]
 
 variable (𝕜 X) in
-/-- Over a base with at most one point, the rank identifies `K⁰` with the locally constant
+/-- Over a base with at most one point, the rank identifies $`K^0` with the locally constant
 integer-valued functions. -/
 noncomputable def rankAddEquiv : TopologicalKZero 𝕜 X ≃+ LocallyConstant X ℤ :=
   AddEquiv.ofBijective (rankHom 𝕜 X) ⟨rankHom_injective, rankHom_surjective⟩
@@ -234,7 +250,7 @@ theorem rankAddEquiv_symm_apply (r : LocallyConstant X ℤ) :
 
 end Subsingleton
 
-/-- Over the empty space every bundle is zero, so `K⁰` is trivial. -/
+/-- Over the empty space every bundle is zero, so $`K^0` is trivial. -/
 instance instSubsingletonOfIsEmpty [IsEmpty X] : Subsingleton (TopologicalKZero 𝕜 X) :=
   have : Subsingleton (LocallyConstant X ℤ) := ⟨fun _ _ => LocallyConstant.ext isEmptyElim⟩
   (rankAddEquiv 𝕜 X).toEquiv.subsingleton
@@ -244,7 +260,7 @@ section Unique
 variable [Unique X]
 
 variable (𝕜 X) in
-/-- Over a point, `K⁰` is `ℤ`, by the rank of a bundle. -/
+/-- Over a point, $`K^0` is $`\mathbb{Z}`, by the rank of a bundle. -/
 noncomputable def rankAddEquivInt : TopologicalKZero 𝕜 X ≃+ ℤ :=
   (rankAddEquiv 𝕜 X).trans
     { toFun r := r default

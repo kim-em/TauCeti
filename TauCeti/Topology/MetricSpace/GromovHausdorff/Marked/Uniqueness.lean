@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.Marked.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of marked compact Gromov–Hausdorff limits
 
@@ -16,7 +18,7 @@ compact GH limits unique up to an isometry preserving the distinguished points.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 5.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

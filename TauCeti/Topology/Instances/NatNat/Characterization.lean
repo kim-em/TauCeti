@@ -12,43 +12,46 @@ import Mathlib.Topology.MetricSpace.PiNat
 import TauCeti.Topology.Constructions.Pi
 import TauCeti.Topology.InductiveDimension.Pi
 import TauCeti.Topology.MetricSpace.Polish.ZeroDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexandrov–Urysohn characterization of Baire space
 
-The Alexandrov–Urysohn theorem says that Baire space `ℕ → ℕ` is, up to homeomorphism, the only
-nonempty zero-dimensional Polish space in which every compact set has empty interior
-(`TauCeti.nonempty_homeomorph_baire_iff`). The direction producing a homeomorphism
-(`TauCeti.nonempty_homeomorph_baire`) is the tool for recognizing concrete spaces, such as the
-irrational numbers, as copies of Baire space.
+The Alexandrov–Urysohn theorem says that Baire space $`\mathbb{N} \to \mathbb{N}` is, up to
+homeomorphism, the only nonempty zero-dimensional Polish space in which every compact set has empty
+interior ({forward}`TauCeti.nonempty_homeomorph_baire_iff`). The direction producing a homeomorphism
+({forward}`TauCeti.nonempty_homeomorph_baire`) is the tool for recognizing concrete spaces, such as
+the irrational numbers, as copies of Baire space.
 
-The proof codes each point by a sequence of natural numbers. Fix a complete metric. In such a
-space a nonempty clopen set is not compact, so it is the union of pairwise disjoint nonempty clopen
-pieces `P 0, P 1, …` of mesh less than any given `ε > 0`
-(`IsClopen.exists_nat_partition_of_not_isCompact`). Choosing such a partition of every nonempty
-clopen set at every depth `n`, with `ε = 1 / (n + 1)`, the whole space is split, the piece number
-`m 0` of it is split again, and so on: every sequence `m` determines a decreasing sequence of
-nonempty clopen nodes whose diameters tend to `0`, and every point `x` lies in the nodes of exactly
-one sequence, its code. By completeness every sequence is the code of a point, distinct points are
-eventually separated by the shrinking nodes, and the code is locally constant in each coordinate.
-Its inverse is continuous because the node of depth `n + 1` along `m` depends only on
-`m 0, …, m n`.
+The proof codes each point by a sequence of natural numbers. Fix a complete metric. In such a space
+a nonempty clopen set is not compact, so it is the union of pairwise disjoint nonempty clopen pieces
+$`P 0, P 1, \ldots` of mesh less than any given $`\varepsilon > 0`
+({name}`IsClopen.exists_nat_partition_of_not_isCompact`). Choosing such a partition of every
+nonempty clopen set at every depth $`n`, with $`\varepsilon = 1 / (n + 1)`, the whole space is
+split, the piece number $`m(0)` of it is split again, and so on: every sequence $`m` determines a
+decreasing sequence of nonempty clopen nodes whose diameters tend to $`0`, and every point $`x` lies
+in the nodes of exactly one sequence, its code. By completeness every sequence is the code of a
+point, distinct points are eventually separated by the shrinking nodes, and the code is locally
+constant in each coordinate. Its inverse is continuous because the node of depth $`n + 1` along $`m`
+depends only on $`m 0, \ldots, m n`.
 
 ## Main results
 
-* `TauCeti.nonempty_homeomorph_baire`: a nonempty zero-dimensional Polish space in which every
-  compact set has empty interior is homeomorphic to `ℕ → ℕ`.
-* `TauCeti.nonempty_homeomorph_baire_iff`: the Alexandrov–Urysohn theorem, a space is homeomorphic
-  to `ℕ → ℕ` if and only if it is a nonempty zero-dimensional Polish space in which every compact
-  set has empty interior.
+* {forward}`TauCeti.nonempty_homeomorph_baire`: a nonempty zero-dimensional Polish space in which
+  every compact set has empty interior is homeomorphic to $`\mathbb{N} \to \mathbb{N}`.
+* {forward}`TauCeti.nonempty_homeomorph_baire_iff`: the Alexandrov–Urysohn theorem, a space is
+  homeomorphic to $`\mathbb{N} \to \mathbb{N}` if and only if it is a nonempty zero-dimensional
+  Polish space in which every compact set has empty interior.
 
 ## References
 
-* P. Alexandroff and P. Urysohn, *Über nulldimensionale Punktmengen*, Math. Ann. 98 (1928),
+* P. Alexandroff and P. Urysohn, _Über nulldimensionale Punktmengen_, Math. Ann. 98 (1928),
   89–106.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 7.7.
-* A. Tserunyan, *Introduction to descriptive set theory*, lecture notes, Theorem 5.4.
+* A. Tserunyan, _Introduction to descriptive set theory_, lecture notes, Theorem 5.4.
 -/
 
 public section
@@ -61,23 +64,23 @@ section Coding
 
 variable {X : Type*} (p : Set X → ℕ → ℕ → Set X)
 
-/-- The index of the piece of `P` at depth `n` containing `x` (`0` if there is none, a value that
-is never used). -/
+/-- The index of the piece of {lean}`P` at depth {lean}`n` containing {lean}`x` ($`0` if there is
+none, a value that is never used). -/
 private noncomputable def pieceIndex (P : Set X) (n : ℕ) (x : X) : ℕ :=
   sInf {i | x ∈ p P n i}
 
-/-- The nodes along the sequence `m`: the node of depth `n + 1` is the piece number `m n` of the
-node of depth `n`. -/
+/-- The nodes along the sequence {lean}`m`: the node of depth $`n + 1` is the piece number $`m(n)`
+of the node of depth $`n`. -/
 private def node (m : ℕ → ℕ) : ℕ → Set X
   | 0 => univ
   | n + 1 => p (node m n) n (m n)
 
-/-- The nodes containing the point `x`. -/
+/-- The nodes containing the point {lean}`x`. -/
 private noncomputable def pointNode (x : X) : ℕ → Set X
   | 0 => univ
   | n + 1 => p (pointNode x n) n (pieceIndex p (pointNode x n) n x)
 
-/-- The code of the point `x`: the indices of the pieces containing it. -/
+/-- The code of the point {lean}`x`: the indices of the pieces containing it. -/
 private noncomputable def code (x : X) (n : ℕ) : ℕ :=
   pieceIndex p (pointNode p x n) n x
 
@@ -94,7 +97,7 @@ private theorem node_code (x : X) : node p (code p x) = pointNode p x := by
   | zero => rfl
   | succ n ih => rw [node_succ, pointNode_succ, ih, code]
 
-/-- The node of depth `n` along `m` depends only on `m 0, …, m (n - 1)`. -/
+/-- The node of depth {lean}`n` along {lean}`m` depends only on $`m 0, \ldots, m (n - 1)`. -/
 private theorem node_congr {m m' : ℕ → ℕ} {n : ℕ} (h : ∀ k < n, m k = m' k) :
     node p m n = node p m' n := by
   induction n with
@@ -104,9 +107,9 @@ private theorem node_congr {m m' : ℕ → ℕ} {n : ℕ} (h : ∀ k < n, m k = 
 
 variable [MetricSpace X]
 
-/-- `p` splits every nonempty clopen set `P` at every depth `n` into pairwise disjoint nonempty
-clopen pieces `p P n i` covering `P`, any two points of each of which are at distance less than
-`1 / (n + 1)`. -/
+/-- {lean}`p` splits every nonempty clopen set $`P` at every depth $`n` into pairwise disjoint
+nonempty clopen pieces $`p(P, n, i)` covering $`P`, any two points of each of which are at distance
+less than $`1 / (n + 1)`. -/
 private structure IsSplitting : Prop where
   isClopen {P : Set X} : IsClopen P → P.Nonempty → ∀ n i, IsClopen (p P n i)
   nonempty {P : Set X} : IsClopen P → P.Nonempty → ∀ n i, (p P n i).Nonempty
@@ -170,7 +173,8 @@ private theorem IsSplitting.mem_node_code (hp : IsSplitting p) (x : X) (n : ℕ)
     x ∈ node p (code p x) n :=
   node_code p x ▸ hp.mem_pointNode x n
 
-/-- A point lying in the node of `x` at depth `n` has the same node at depth `n`. -/
+/-- A point lying in the node of {lean}`x` at depth {lean}`n` has the same node at depth {lean}`n`.
+-/
 private theorem IsSplitting.pointNode_eq_of_mem (hp : IsSplitting p) {x y : X} {n : ℕ}
     (h : y ∈ pointNode p x n) : pointNode p y n = pointNode p x n := by
   induction n with
@@ -227,7 +231,7 @@ private theorem IsSplitting.code_surjective [CompleteSpace X] [Nonempty X] (hp :
     | succ n ih => rw [pointNode_succ, ih, hidx, node_succ]
   exact ⟨z, funext fun n => by rw [code, hpn, hidx]⟩
 
-/-- A nonempty complete metric space with a splitting rule `p` is homeomorphic to Baire space,
+/-- A nonempty complete metric space with a splitting rule {lean}`p` is homeomorphic to Baire space,
 through the coding map. -/
 private theorem IsSplitting.nonempty_homeomorph [CompleteSpace X] [Nonempty X]
     (hp : IsSplitting p) : Nonempty (X ≃ₜ (ℕ → ℕ)) := by
@@ -252,7 +256,7 @@ end Coding
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A nonempty zero-dimensional Polish space in which every compact set has empty interior is
-homeomorphic to Baire space `ℕ → ℕ`. -/
+homeomorphic to Baire space $`\mathbb{N} \to \mathbb{N}`. -/
 theorem nonempty_homeomorph_baire [Nonempty X] [PolishSpace X] [ZeroDimensionalSpace X]
     (h : ∀ K : Set X, IsCompact K → interior K = ∅) : Nonempty (X ≃ₜ (ℕ → ℕ)) := by
   let := upgradeIsCompletelyMetrizable X
@@ -268,9 +272,9 @@ theorem nonempty_homeomorph_baire [Nonempty X] [PolishSpace X] [ZeroDimensionalS
       iUnion_eq := fun {P} hP hne n => (hq P n ⟨hP, hne⟩).2.2.2.1
       dist_lt := fun {P} hP hne n => (hq P n ⟨hP, hne⟩).2.2.2.2 }
 
-/-- **The Alexandrov–Urysohn theorem**: a topological space is homeomorphic to Baire space
-`ℕ → ℕ` if and only if it is a nonempty zero-dimensional Polish space in which every compact set
-has empty interior. -/
+/-- *The Alexandrov–Urysohn theorem*: a topological space is homeomorphic to Baire space
+$`\mathbb{N} \to \mathbb{N}` if and only if it is a nonempty zero-dimensional Polish space in which
+every compact set has empty interior. -/
 theorem nonempty_homeomorph_baire_iff (X : Type*) [TopologicalSpace X] :
     Nonempty (X ≃ₜ (ℕ → ℕ)) ↔
       Nonempty X ∧ PolishSpace X ∧ ZeroDimensionalSpace X ∧

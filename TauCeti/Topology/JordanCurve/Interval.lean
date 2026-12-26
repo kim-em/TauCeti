@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Topology.JordanCurve.Basic
 import TauCeti.Topology.Instances.AddCircle.LiftIco
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan curves parametrized by compact intervals
 
-A closed curve is classically given by a map `γ : ℝ → X`, continuous on a parameter interval
-`[a, b]` with `a < b`, which returns to its starting point, `γ a = γ b`, and has no other
-repetition: it is injective on `[a, b)`. This file shows that the traces `γ '' [a, b]` of such
-curves are exactly the Jordan curves of `X`, the subsets homeomorphic to the circle
-(`TauCeti.isJordanCurve_iff_exists_injOn_Ico`). The parametrization is not required to be
-differentiable, absolutely continuous or of bounded variation, and every Jordan curve admits such a
-parametrization on any prescribed interval, even one continuous on the whole line.
+A closed curve is classically given by a map $`\gamma : \mathbb{R} \to X`, continuous on a parameter
+interval $`[a, b]` with $`a < b`, which returns to its starting point, $`\gamma a = \gamma b`, and
+has no other repetition: it is injective on $`[a, b)`. This file shows that the traces
+$`\gamma '' [a, b]` of such curves are exactly the Jordan curves of $`X`, the subsets homeomorphic
+to the circle ({forward}`TauCeti.isJordanCurve_iff_exists_injOn_Ico`). The parametrization is not
+required to be differentiable, absolutely continuous or of bounded variation, and every Jordan curve
+admits such a parametrization on any prescribed interval, even one continuous on the whole line.
 
-Both directions pass through the additive circle `AddCircle (b - a)`, the parameter interval with
-its two endpoints identified. A closed curve injective on `[a, b)` factors through it as a
-continuous injection, `AddCircle.liftIco`, which carries the circle onto the trace; conversely a
-homeomorphism of a Jordan curve with the circle, composed with the quotient map `ℝ → AddCircle
-(b - a)`, is a parametrization. The first direction specializes to closed paths parametrized by
-the unit interval as `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`.
+Both directions pass through the additive circle {forward_lean}`AddCircle ((b : ℝ) - a)`, the
+parameter interval with its two endpoints identified. A closed curve injective on $`[a, b)` factors
+through it as a continuous injection, {name}`AddCircle.liftIco`, which carries the circle onto the
+trace; conversely a homeomorphism of a Jordan curve with the circle, composed with the quotient map
+{forward_lean}`ℝ → AddCircle ((b : ℝ) - a)`, is a parametrization. The first direction specializes
+to closed paths parametrized by the unit interval as
+{name (scope := "TauCeti.Topology.JordanCurve.Path")}`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`.
 
 ## Main results
 
-* `TauCeti.isJordanCurve_image_Icc`: the trace of a closed curve injective on `[a, b)` is a
-  Jordan curve.
-* `TauCeti.IsJordanCurve.exists_continuous_injOn_Ico`: every Jordan curve is the trace of a
-  continuous closed curve injective on `[a, b)`.
-* `TauCeti.isJordanCurve_iff_exists_injOn_Ico`: the two descriptions of Jordan curves agree.
+* {forward}`TauCeti.isJordanCurve_image_Icc`: the trace of a closed curve injective on $`[a, b)` is
+  a Jordan curve.
+* {forward}`TauCeti.IsJordanCurve.exists_continuous_injOn_Ico`: every Jordan curve is the trace of a
+  continuous closed curve injective on $`[a, b)`.
+* {forward}`TauCeti.isJordanCurve_iff_exists_injOn_Ico`: the two descriptions of Jordan curves
+  agree.
 -/
 
 public section
@@ -43,9 +48,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {C : Set X} {γ : ℝ → X} {a b : ℝ}
 
-/-- **The trace of a simple closed curve is a Jordan curve.** If `γ` is continuous on `[a, b]`
-with `a < b`, satisfies `γ a = γ b`, and is injective on `[a, b)`, then `γ '' [a, b]` is
-homeomorphic to the circle. No regularity of `γ` beyond continuity is needed. -/
+/-- *The trace of a simple closed curve is a Jordan curve.* If {lean}`γ` is continuous on $`[a, b]`
+with $`a < b`, satisfies {lean}`γ a = γ b`, and is injective on $`[a, b)`, then $`\gamma '' [a, b]`
+is homeomorphic to the circle. No regularity of {lean}`γ` beyond continuity is needed. -/
 theorem isJordanCurve_image_Icc [T2Space X] (hab : a < b) (hγ : ContinuousOn γ (Icc a b))
     (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) : IsJordanCurve (γ '' Icc a b) := by
   have : Fact (0 < b - a) := ⟨sub_pos.2 hab⟩
@@ -62,9 +67,10 @@ theorem isJordanCurve_image_Icc [T2Space X] (hab : a < b) (hγ : ContinuousOn γ
       (AddCircle.homeomorphCircle (sub_pos.2 hab).ne')⟩
   exact hrange ▸ huniv.image hfc.continuousOn hfi.injOn
 
-/-- **Every Jordan curve has a simple closed parametrization on any interval.** For a Jordan curve
-`C` and `a < b` there is a map `γ : ℝ → X`, continuous on the whole line, with `γ a = γ b`,
-injective on `[a, b)`, whose trace `γ '' [a, b]` is `C`. -/
+/-- *Every Jordan curve has a simple closed parametrization on any interval.* For a Jordan curve
+{lean}`C` and $`a < b` there is a map $`\gamma : \mathbb{R} \to X`, continuous on the whole line,
+with $`\gamma a = \gamma b`, injective on $`[a, b)`, whose trace $`\gamma '' [a, b]` is {lean}`C`.
+-/
 theorem IsJordanCurve.exists_continuous_injOn_Ico (h : IsJordanCurve C) (hab : a < b) :
     ∃ γ : ℝ → X, Continuous γ ∧ γ a = γ b ∧ InjOn γ (Ico a b) ∧ γ '' Icc a b = C := by
   have : Fact (0 < b - a) := ⟨sub_pos.2 hab⟩
@@ -85,9 +91,10 @@ theorem IsJordanCurve.exists_continuous_injOn_Ico (h : IsJordanCurve C) (hab : a
     rw [← image_image g, hIcc, image_univ,
       (AddCircle.homeomorphCircle _).surjective.range_comp, range_jordanParam]
 
-/-- **Jordan curves are the traces of simple closed curves.** For `a < b`, a subset `C` of a
-Hausdorff space is a Jordan curve exactly when it is `γ '' [a, b]` for some `γ : ℝ → X` that is
-continuous on `[a, b]`, satisfies `γ a = γ b`, and is injective on `[a, b)`. -/
+/-- *Jordan curves are the traces of simple closed curves.* For $`a < b`, a subset {lean}`C` of a
+Hausdorff space is a Jordan curve exactly when it is $`\gamma '' [a, b]` for some
+$`\gamma : \mathbb{R} \to X` that is continuous on $`[a, b]`, satisfies $`\gamma a = \gamma b`, and
+is injective on $`[a, b)`. -/
 theorem isJordanCurve_iff_exists_injOn_Ico [T2Space X] (hab : a < b) :
     IsJordanCurve C ↔ ∃ γ : ℝ → X, ContinuousOn γ (Icc a b) ∧ γ a = γ b ∧ InjOn γ (Ico a b) ∧
       γ '' Icc a b = C := by

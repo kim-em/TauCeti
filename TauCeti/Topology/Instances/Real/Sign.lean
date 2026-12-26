@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the real sign
 
 Away from the origin the real sign function is locally constant
-(`Real.eventually_sign_eq_nhds`): near a negative point it is `-1`, near a positive point `1`.
-Mathlib's `continuousAt_sign_of_ne_zero` is the corresponding fact for `SignType.sign`.
+({forward}`Real.eventually_sign_eq_nhds`): near a negative point it is $`-1`, near a positive point
+$`1`. Mathlib's {name (scope := "Mathlib.Topology.Instances.Sign")}`continuousAt_sign_of_ne_zero` is
+the corresponding fact for {name (scope := "Mathlib.Basic.Sign.Defs")}`SignType.sign`.
 -/
 
 public section

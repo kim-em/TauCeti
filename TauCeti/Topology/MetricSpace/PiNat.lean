@@ -7,50 +7,55 @@ module
 
 public import Mathlib.Order.PiLex
 public import Mathlib.Topology.MetricSpace.PiNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lexicographic order on sequence spaces
 
-Every nonempty closed subset `F` of the Baire space `ℕ → ℕ`, and more generally of a product
-`∀ n, E n` of well-ordered spaces, has a least element for the lexicographic order. Its
-coordinates are chosen one at a time: the `n`-th coordinate is the least value of the `n`-th
-coordinate among the points of `F` that share its first `n` coordinates. The points chosen at the
-successive stages converge to it, so it lies in `F` because `F` is closed.
+Every nonempty closed subset $`F` of the Baire space $`\mathbb{N} \to \mathbb{N}`, and more
+generally of a product $`\prod_{n} E(n)` of well-ordered spaces, has a least element for the
+lexicographic order. Its coordinates are chosen one at a time: the $`n`-th coordinate is the least
+value of the $`n`-th coordinate among the points of $`F` that share its first $`n` coordinates. The
+points chosen at the successive stages converge to it, so it lies in $`F` because $`F` is closed.
 
 This "leftmost branch" is the canonical choice of a point in a closed subset of Baire space, and it
 is the choice behind the Jankov–von Neumann uniformization theorem: a set whose points are
-parametrised continuously by Baire space has a section selecting, over each point of its
-projection, the image of the lexicographically least parameter. The coordinatewise
-characterisation `TauCeti.isLeast_image_toLex_iff` is the form in which that proof consumes it.
+parametrised continuously by Baire space has a section selecting, over each point of its projection,
+the image of the lexicographically least parameter. The coordinatewise characterisation
+{forward}`TauCeti.isLeast_image_toLex_iff` is the form in which that proof consumes it.
 
 The lexicographic order is also related to the topology of products of discrete spaces: its open
-rays are open, since whether `x < y` is decided by the coordinates up to the first one where they
+rays are open, since whether $`x < y` is decided by the coordinates up to the first one where they
 differ, and cylinders are order-convex. Together these let the lexicographic order on a subspace
 of Cantor space recover its topology, as in the proof of Sierpiński's characterization of the
 rationals.
 
 The file also records that distinct points of a sequence space eventually have distinct initial
-segments, uniformly over an injective finite family (`PiNat.eventually_injective_res`), and that an
-initial segment is the reversed range mapped by the sequence (`PiNat.res_eq_map_reverse_range`).
+segments, uniformly over an injective finite family ({forward}`PiNat.eventually_injective_res`), and
+that an initial segment is the reversed range mapped by the sequence
+({forward}`PiNat.res_eq_map_reverse_range`).
 
 ## Main results
 
-* `TauCeti.isLeast_image_toLex_iff`: a point `β ∈ F` is lexicographically least in `F` exactly
-  when, for every `n`, its `n`-th coordinate is the least `n`-th coordinate among the points of
-  `F` in the cylinder of its first `n` coordinates.
-* `IsClosed.exists_isLeast_image_toLex`: a nonempty closed subset of `∀ n, E n`, with each
-  `E n` well-ordered, has a lexicographically least element.
-* `PiNat.isOpen_setOf_toLex_lt`, `PiNat.isOpen_setOf_lt_toLex`: in a product of discrete
-  spaces, the open rays of the lexicographic order are open.
-* `PiNat.mem_cylinder_of_toLex_lt_of_toLex_lt`: a point lexicographically between two points of a
-  cylinder lies in that cylinder.
-* `PiNat.eventually_injective_res`: the initial segments of an injective finite family of
+* {forward}`TauCeti.isLeast_image_toLex_iff`: a point $`\beta \in F` is lexicographically least in
+  $`F` exactly when, for every $`n`, its $`n`-th coordinate is the least $`n`-th coordinate among
+  the points of $`F` in the cylinder of its first $`n` coordinates.
+* {forward}`IsClosed.exists_isLeast_image_toLex`: a nonempty closed subset of $`\prod_{n} E(n)`,
+  with each $`E(n)` well-ordered, has a lexicographically least element.
+* {forward}`PiNat.isOpen_setOf_toLex_lt`, {forward}`PiNat.isOpen_setOf_lt_toLex`: in a product of
+  discrete spaces, the open rays of the lexicographic order are open.
+* {forward}`PiNat.mem_cylinder_of_toLex_lt_of_toLex_lt`: a point lexicographically between two
+  points of a cylinder lies in that cylinder.
+* {forward}`PiNat.eventually_injective_res`: the initial segments of an injective finite family of
   sequences are pairwise distinct from some length on.
-* `PiNat.res_eq_map_reverse_range`: `PiNat.res f m` is the reversed range below `m` mapped by `f`.
+* {forward}`PiNat.res_eq_map_reverse_range`: {forward_lean}`PiNat.res f m` is the reversed range
+  below $`m` mapped by $`f`.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer-Verlag, 1995, the proof of
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer-Verlag, 1995, the proof of
   Theorem 18.1, for the leftmost branch of a closed subset of Baire space.
 -/
 
@@ -62,9 +67,9 @@ namespace TauCeti
 
 variable {E : ℕ → Type*}
 
-/-- A point `β` of `F ⊆ ∀ n, E n` is the lexicographically least element of `F` exactly when, for
-every `n`, its `n`-th coordinate is the least `n`-th coordinate among the points of `F` whose first
-`n` coordinates agree with those of `β`. -/
+/-- A point {lean}`β` of $`F \subseteq \prod_{n} E(n)` is the lexicographically least element of
+{lean}`F` exactly when, for every $`n`, its $`n`-th coordinate is the least $`n`-th coordinate among
+the points of {lean}`F` whose first $`n` coordinates agree with those of {lean}`β`. -/
 theorem isLeast_image_toLex_iff [∀ n, LinearOrder (E n)] {F : Set (∀ n, E n)} {β : ∀ n, E n}
     (hβ : β ∈ F) :
     IsLeast (toLex '' F) (toLex β) ↔ ∀ n, IsLeast ((· n) '' (F ∩ cylinder β n)) (β n) := by
@@ -81,7 +86,8 @@ theorem isLeast_image_toLex_iff [∀ n, LinearOrder (E n)] {F : Set (∀ n, E n)
       hle.lt_of_ne (apply_firstDiff_ne hne)⟩
 
 /-- The sets cut out at the successive stages of the construction of the lexicographically least
-point of `F`: stage `n + 1` keeps the points of stage `n` whose `n`-th coordinate is least. -/
+point of {lean}`F`: stage $`n + 1` keeps the points of stage $`n` whose $`n`-th coordinate is least.
+-/
 private def lexLeastStage [∀ n, LE (E n)] (F : Set (∀ n, E n)) : ℕ → Set (∀ n, E n)
   | 0 => F
   | n + 1 => {γ ∈ lexLeastStage F n | ∀ δ ∈ lexLeastStage F n, γ n ≤ δ n}
@@ -99,8 +105,9 @@ private theorem lexLeastStage_nonempty [∀ n, LinearOrder (E n)] [∀ n, WellFo
     obtain ⟨_, ⟨γ, hγ, rfl⟩, hmin⟩ := wellFounded_lt.has_min _ (ih.image (· n))
     exact ⟨γ, mem_lexLeastStage_succ.2 ⟨hγ, fun δ hδ => not_lt.1 (hmin _ ⟨δ, hδ, rfl⟩)⟩⟩
 
-/-- If `γ n` lies in stage `n` for every `n`, then stage `n` consists of the points of `F` whose
-first `n` coordinates are those of the diagonal point `i ↦ γ (i + 1) i`. -/
+/-- If {lean}`γ n` lies in stage {lean}`n` for every {lean}`n`, then stage {lean}`n` consists of the
+points of {lean}`F` whose first {lean}`n` coordinates are those of the diagonal point
+$`i \mapsto \gamma (i + 1) i`. -/
 private theorem lexLeastStage_eq [∀ n, LinearOrder (E n)] {F : Set (∀ n, E n)}
     {γ : ℕ → ∀ n, E n} (hγ : ∀ n, γ n ∈ lexLeastStage F n) (n : ℕ) :
     lexLeastStage F n = F ∩ cylinder (fun i => γ (i + 1) i) n := by
@@ -115,8 +122,8 @@ private theorem lexLeastStage_eq [∀ n, LinearOrder (E n)] {F : Set (∀ n, E n
     exact and_congr_right fun hδ =>
       ⟨fun h => le_antisymm (h _ hγS) (hγmin δ hδ), fun h δ' hδ' => h ▸ hγmin δ' hδ'⟩
 
-/-- A nonempty closed subset of a product `∀ n, E n` of well-ordered spaces, such as the Baire
-space `ℕ → ℕ`, has a lexicographically least element. -/
+/-- A nonempty closed subset of a product {lean}`∀ n, E n` of well-ordered spaces, such as the Baire
+space $`\mathbb{N} \to \mathbb{N}`, has a lexicographically least element. -/
 theorem _root_.IsClosed.exists_isLeast_image_toLex [∀ n, LinearOrder (E n)]
     [∀ n, WellFoundedLT (E n)] [∀ n, TopologicalSpace (E n)] {F : Set (∀ n, E n)}
     (hF : IsClosed F) (hne : F.Nonempty) : ∃ β ∈ F, IsLeast (toLex '' F) (toLex β) := by
@@ -158,8 +165,8 @@ theorem mem_cylinder_of_toLex_lt_of_toLex_lt [∀ n, Preorder (E n)] {x y z : �
 
 variable [∀ n, TopologicalSpace (E n)] [∀ n, DiscreteTopology (E n)] [∀ n, LT (E n)]
 
-/-- In a product of discrete spaces indexed by `ℕ`, the points lexicographically above a given
-point form an open set. -/
+/-- In a product of discrete spaces indexed by $`\mathbb{N}`, the points lexicographically above a
+given point form an open set. -/
 theorem isOpen_setOf_toLex_lt (x : ∀ n, E n) : IsOpen {y : ∀ n, E n | toLex x < toLex y} := by
   refine isOpen_iff_forall_mem_open.2 fun y ⟨i, hi, hxy⟩ => ⟨cylinder y (i + 1),
     fun z hz => ⟨i, fun j hj => ?_, ?_⟩, isOpen_cylinder (E := E) y _, self_mem_cylinder y _⟩
@@ -168,8 +175,8 @@ theorem isOpen_setOf_toLex_lt (x : ∀ n, E n) : IsOpen {y : ∀ n, E n | toLex 
   · rw [mem_cylinder_iff] at hz
     simpa [hz i (by omega)] using hxy
 
-/-- In a product of discrete spaces indexed by `ℕ`, the points lexicographically below a given
-point form an open set. -/
+/-- In a product of discrete spaces indexed by $`\mathbb{N}`, the points lexicographically below a
+given point form an open set. -/
 theorem isOpen_setOf_lt_toLex (x : ∀ n, E n) : IsOpen {y : ∀ n, E n | toLex y < toLex x} := by
   refine isOpen_iff_forall_mem_open.2 fun y ⟨i, hi, hyx⟩ => ⟨cylinder y (i + 1),
     fun z hz => ⟨i, fun j hj => ?_, ?_⟩, isOpen_cylinder (E := E) y _, self_mem_cylinder y _⟩
@@ -180,9 +187,9 @@ theorem isOpen_setOf_lt_toLex (x : ∀ n, E n) : IsOpen {y : ∀ n, E n | toLex 
 
 end Lex
 
-/-- Distinct branches of a tree eventually separate: for an injective finite family `a` of
-sequences, the initial segments `PiNat.res (a i) j` of length `j` are pairwise distinct for all
-large `j`. -/
+/-- Distinct branches of a tree eventually separate: for an injective finite family {lean}`a` of
+sequences, the initial segments {lean}`fun (i : ι) (j : ℕ) => PiNat.res (a i) j` of length $`j` are
+pairwise distinct for all large $`j`. -/
 theorem eventually_injective_res {ι β : Type*} [Finite ι] {a : ι → ℕ → β}
     (ha : Function.Injective a) :
     ∀ᶠ j in atTop, Function.Injective fun i => PiNat.res (a i) j := by
@@ -195,8 +202,8 @@ theorem eventually_injective_res {ι β : Type*} [Finite ι] {a : ι → ℕ →
   filter_upwards [eventually_all.2 this] with j hj i i' hii'
   exact hj (i, i') hii'
 
-/-- The initial segment `PiNat.res f m`, newest first, is the reversed range below `m` mapped by
-`f`. -/
+/-- The initial segment {lean}`PiNat.res f m`, newest first, is the reversed range below {lean}`m`
+mapped by {lean}`f`. -/
 theorem res_eq_map_reverse_range {α : Type*} (f : ℕ → α) :
     ∀ m, PiNat.res f m = (List.range m).reverse.map f
   | 0 => rfl

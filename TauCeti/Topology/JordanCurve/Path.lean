@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.JordanCurve.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan curves traced by paths
@@ -14,12 +17,13 @@ A path whose two endpoints agree is a parametrised closed curve, but its range n
 Jordan curve: the path may pause, retrace an arc, or cross itself. This file supplies the exact
 criterion needed to exclude those degeneracies. If a closed path has no repeated values except
 for its two endpoint parameters, its range is a Jordan curve
-(`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`).
+({forward}`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints`).
 
-The proof is the unit-interval case of `TauCeti.isJordanCurve_image_Icc`. The extension
-`γ.extend : ℝ → X` of a path `γ : Path x x` is continuous, has equal values at `0` and `1`, and its
-image of `[0, 1]` is the range of `γ`. The hypothesis on repetitions says precisely that it is
-injective on `[0, 1)`, since representatives in `[0, 1)` cannot form the exceptional endpoint pair.
+The proof is the unit-interval case of {name}`TauCeti.isJordanCurve_image_Icc`. The extension
+$`\operatorname{extend}(\gamma) : \mathbb{R} \to X` of a path $`\gamma`, a {name}`Path` from $`x` to
+$`x`, is continuous, has equal values at $`0` and $`1`, and its image of $`[0, 1]` is the range of
+$`\gamma`. The hypothesis on repetitions says precisely that it is injective on $`[0, 1)`, since
+representatives in $`[0, 1)` cannot form the exceptional endpoint pair.
 
 The condition is stated directly rather than bundled as a new notion of simple closed path. This
 is the only operation needed here, and keeping it as a theorem hypothesis avoids introducing a
@@ -31,33 +35,36 @@ parametrization and Mathlib's complementary circle paths.
 
 ## Gluing two arcs
 
-The criterion has one immediate use that is worth naming on its own: two *arcs* — ranges of
+The criterion has one immediate use that is worth naming on its own: two _arcs_ — ranges of
 injective paths — that share their two endpoints and meet nowhere else glue to a Jordan curve
-(`TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`). The closed path traversed is
-`γ.trans δ.symm`, whose range is `range γ ∪ range δ`; the meeting hypothesis is what turns a
-coincidence between a value of `γ` and a value of `δ` into a coincidence of endpoints, and
-injectivity of each of the two paths handles the coincidences internal to one of them. The
-endpoints are not asked to be distinct: injectivity of `δ` already forces that, since a path with
-equal endpoints repeats the value at the two distinct parameters `0` and `1`.
+({forward}`TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`). The closed path traversed is
+the concatenation ({name}`Path.trans`) of $`\gamma` with the reversal ({name}`Path.symm`) of
+$`\delta`, whose range is $`\operatorname{range}(\gamma) \cup \operatorname{range}(\delta)`; the
+meeting hypothesis is what turns a coincidence between a value of $`\gamma` and a value of $`\delta`
+into a coincidence of endpoints, and injectivity of each of the two paths handles the coincidences
+internal to one of them. The endpoints are not asked to be distinct: injectivity of $`\delta`
+already forces that, since a path with equal endpoints repeats the value at the two distinct
+parameters $`0` and $`1`.
 
 ## Main results
 
-* `TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints` — the range of a closed path whose only
-  possible repetition is its pair of endpoints is a Jordan curve.
-* `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair` — two arcs with the same two
+* {forward}`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints` — the range of a closed path whose
+  only possible repetition is its pair of endpoints is a Jordan curve.
+* {forward}`TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair` — two arcs with the same two
   endpoints, meeting exactly there, glue to a Jordan curve.
-* `TauCeti.IsJordanCurve.exists_injective_path_range_union_eq_and_inter_eq_pair` — split a
+* {forward}`TauCeti.IsJordanCurve.exists_injective_path_range_union_eq_and_inter_eq_pair` — split a
   Jordan curve into two injective paths between given distinct points.
 
 ## Use in the Carathéodory boundary correspondence
 
 This is the topological gluing step of the Carathéodory boundary correspondence. A finite-length
 image crosscut is packaged as a path with exactly this simplicity property in
-`TauCeti/Analysis/Complex/Conformal/Crosscut/Path.lean`; when its two boundary ends coincide, the
-first result below identifies the closure of that crosscut as a Jordan curve, and when they are
-distinct the second closes that crosscut up with an arc of the boundary of the image domain. The
-coincident-end specialization is in `TauCeti/Analysis/Complex/Conformal/Crosscut/Jordan.lean` and
-the distinct-end one in `TauCeti/Analysis/Complex/Conformal/Crosscut/Arc.lean`.
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Path`; when its two boundary ends
+coincide, the first result below identifies the closure of that crosscut as a Jordan curve, and when
+they are distinct the second closes that crosscut up with an arc of the boundary of the image
+domain. The coincident-end specialization is in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Jordan` and the distinct-end one in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Arc`.
 -/
 
 public section
@@ -68,13 +75,13 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {x : X}
 
-/-- **The range of a simple closed path is a Jordan curve.** Let `γ : Path x x` be a closed path.
-If equality `γ s = γ t` forces either `s = t` or the unordered pair of parameters to be `{0, 1}`,
-then `range γ` is homeomorphic to the circle.
+/-- *The range of a simple closed path is a Jordan curve.* Let {lean}`γ : Path x x` be a closed
+path. If equality $`\gamma s = \gamma t` forces either $`s = t` or the unordered pair of parameters
+to be {lean}`({0, 1} : Set unitInterval)`, then {lean}`range γ` is homeomorphic to the circle.
 
 The disjunction records both orientations of the exceptional endpoint pair explicitly. No local
 injectivity or embedding hypothesis is needed, and no separation assumption on the ambient space
-beyond the Hausdorffness that `TauCeti.isJordanCurve_image_Icc` asks for. -/
+beyond the Hausdorffness that {name}`TauCeti.isJordanCurve_image_Icc` asks for. -/
 theorem isJordanCurve_range_of_eq_or_eq_endpoints (γ : Path x x)
     (hγ : ∀ ⦃s t : unitInterval⦄, γ s = γ t →
       s = t ∨ (s = 0 ∧ t = 1) ∨ (s = 1 ∧ t = 0)) :
@@ -93,12 +100,13 @@ theorem isJordanCurve_range_of_eq_or_eq_endpoints (γ : Path x x)
 /-! ### Gluing two arcs along their endpoints -/
 
 omit [T2Space X] in
-/-- **A value shared by two arcs with the same endpoints is attained at a shared parameter.** If
-the ranges of `γ δ : Path x y` meet exactly in `{x, y}`, then `γ a = δ b` forces both parameters to
-be `0` or both to be `1`.
+/-- *A value shared by two arcs with the same endpoints is attained at a shared parameter.* If the
+ranges of $`\gamma` and $`\delta`, paths from $`x` to $`y`, meet exactly in
+{lean}`({x, y} : Set X)`, then {lean}`γ a = δ b` forces both parameters to be $`0` or both to be
+$`1`.
 
-The shared value lies in `range γ ∩ range δ = {x, y}`, and injectivity of each path identifies the
-parameter at which it takes the endpoint value. -/
+The shared value lies in {lean}`range γ ∩ range δ = {x, y}`, and injectivity of each path identifies
+the parameter at which it takes the endpoint value. -/
 private theorem eq_zero_and_eq_zero_or_eq_one_and_eq_one_of_apply_eq {y : X} {γ δ : Path x y}
     (hγ : Function.Injective γ) (hδ : Function.Injective δ)
     (hmeet : range γ ∩ range δ = {x, y}) {a b : unitInterval} (hab : γ a = δ b) :
@@ -109,19 +117,20 @@ private theorem eq_zero_and_eq_zero_or_eq_one_and_eq_one_of_apply_eq {y : X} {γ
   · exact Or.inl ⟨hγ (h.trans γ.source.symm), hδ (hab.symm.trans (h.trans δ.source.symm))⟩
   · exact Or.inr ⟨hγ (h.trans γ.target.symm), hδ (hab.symm.trans (h.trans δ.target.symm))⟩
 
-/-- **Two arcs meeting exactly at their common endpoints glue to a Jordan curve.** Let
-`γ δ : Path x y` be injective and let their ranges meet in exactly the two endpoints,
-`range γ ∩ range δ = {x, y}`. Then `range γ ∪ range δ` is a Jordan curve.
+/-- *Two arcs meeting exactly at their common endpoints glue to a Jordan curve.* Let {lean}`γ` and
+{lean}`δ` of type {lean}`Path x y` be injective and let their ranges meet in exactly the two
+endpoints, {lean}`range γ ∩ range δ = {x, y}`. Then {lean}`range γ ∪ range δ` is a Jordan curve.
 
-The curve traversed is `γ.trans δ.symm`, a closed path at `x` whose range is `range γ ∪ range δ`
-by `Path.trans_range` and `Path.symm_range`. Its only repetitions are the ones
-`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints` allows: a coincidence between two parameters on
-the same half is excluded by injectivity of that half, and one between the two halves lands in
-`{x, y}`, so it is either the pair `{0, 1}` of endpoint parameters or the single parameter `1 / 2`
-at which the two halves are joined.
+The curve traversed is {lean}`γ.trans δ.symm`, a closed path at {lean}`x` whose range is
+{lean}`range γ ∪ range δ` by {name}`Path.trans_range` and {name}`Path.symm_range`. Its only
+repetitions are the ones {name}`TauCeti.isJordanCurve_range_of_eq_or_eq_endpoints` allows: a
+coincidence between two parameters on the same half is excluded by injectivity of that half, and one
+between the two halves lands in {lean}`({x, y} : Set X)`, so it is either the pair
+{lean}`({0, 1} : Set unitInterval)` of endpoint parameters or the single parameter $`1 / 2` at which
+the two halves are joined.
 
-Distinctness of `x` and `y` is a consequence rather than a hypothesis: `δ 0 = δ 1` would contradict
-injectivity of `δ`. -/
+Distinctness of {lean}`x` and {lean}`y` is a consequence rather than a hypothesis: {lean}`δ 0 = δ 1`
+would contradict injectivity of {lean}`δ`. -/
 theorem isJordanCurve_range_union_range_of_inter_eq_pair {y : X} {γ δ : Path x y}
     (hγ : Function.Injective γ) (hδ : Function.Injective δ)
     (hmeet : range γ ∩ range δ = {x, y}) :
@@ -162,8 +171,9 @@ theorem isJordanCurve_range_union_range_of_inter_eq_pair {y : X} {γ δ : Path x
     exact Or.inl (Subtype.ext (show (s : ℝ) = (t : ℝ) by linarith))
 
 omit [T2Space X] in
-/-- For distinct points `x, y ∈ C` on a Jordan curve `C`, there exist two injective paths
-from `x` to `y` whose ranges cover `C` and meet exactly in `{x, y}`. -/
+/-- For distinct points $`x, y \in C` on a Jordan curve {lean}`C`, there exist two injective paths
+from {lean}`x` to {lean}`y` whose ranges cover {lean}`C` and meet exactly in
+{lean}`({x, y} : Set X)`. -/
 theorem IsJordanCurve.exists_injective_path_range_union_eq_and_inter_eq_pair {C : Set X}
     (hC : IsJordanCurve C) {y : X} (hx : x ∈ C) (hy : y ∈ C) (hxy : x ≠ y) :
     ∃ α β : Path x y, Function.Injective α ∧ Function.Injective β ∧

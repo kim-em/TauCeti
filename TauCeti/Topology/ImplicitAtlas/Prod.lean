@@ -15,67 +15,80 @@ public import TauCeti.Topology.ImplicitAtlas.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of implicit atlases
 
-Let `𝒜₁` be an implicit atlas of virtual dimension `d₁` on `X₁`, indexed by `A₁`, and `𝒜₂` one of
-virtual dimension `d₂` on `X₂`, indexed by `A₂`. Their *product* `𝒜₁.prod 𝒜₂` is an implicit atlas
-of virtual dimension `d₁ + d₂` on `X₁ × X₂`, indexed by `A₁ ⊕ A₂` (Pardon, Definition 6.3.1). A
-finite set `I ⊆ A₁ ⊕ A₂` is the pair of its left and right parts `I₁ = I.toLeft ⊆ A₁` and
-`I₂ = I.toRight ⊆ A₂`, and at `I` the product atlas has:
+Let $`\mathcal{A}_1` be an implicit atlas of virtual dimension $`d_1` on $`X_1`, indexed by $`A_1`,
+and $`\mathcal{A}_2` one of virtual dimension $`d_2` on $`X_2`, indexed by $`A_2`. Their _product_
+$`\mathcal{A}_1 \times \mathcal{A}_2` ({forward}`TauCeti.ImplicitAtlas.prod`) is an implicit atlas
+of virtual dimension $`d_1 + d_2` on $`X_1 \times X_2`, indexed by $`A_1 \oplus A_2` (Pardon,
+Definition 6.3.1). A finite set $`I \subseteq A_1 \oplus A_2` is the pair of its left and right
+parts $`I_1 \subseteq A_1` ({name}`Finset.toLeft` of $`I`) and $`I_2 \subseteq A_2`
+({name}`Finset.toRight` of $`I`), and at $`I` the product atlas has:
 
-* the groups `Γ_α` and obstruction representations `E_α` of the factor that `α` comes from
-  (`Sum.elim Γ₁ Γ₂` and `Sum.elim E₁ E₂`, with representations `TauCeti.ImplicitAtlas.sumElimRep`),
-  so that `Γ_I = Γ₁_(I₁) × Γ₂_(I₂)` as groups (`MulEquiv.piFinsetSum`) and
-  `E_I = E₁_(I₁) × E₂_(I₂)` as topological spaces (`Homeomorph.piFinsetSum`, whose underlying
-  equivalence is `Equiv.piFinsetSum`); these split groups and spaces, not representations or
-  linear spaces;
-* the thickening `X₁_(I₁) × X₂_(I₂)`, with `Γ_I` acting factorwise
-  (`TauCeti.ImplicitAtlas.prodAct`);
-* the Kuranishi map `s_α` of the factor of `α`, on the corresponding coordinate
-  (`TauCeti.ImplicitAtlas.prodKuranishi`), so that the zero set `Z_IJ` is `Z₁_(I₁J₁) × Z₂_(I₂J₂)`
-  (`TauCeti.ImplicitAtlas.kuranishiZeroSet_prodKuranishi`);
-* the regular locus `X₁_(I₁)^reg × X₂_(I₂)^reg` and the footprint map `ψ₁_(I₁J₁) × ψ₂_(I₂J₂)`.
+* the groups $`\Gamma_{\alpha}` and obstruction representations $`E_{\alpha}` of the factor that
+  $`\alpha` comes from ({forward_lean}`Sum.elim Γ₁ Γ₂` and {forward_lean}`Sum.elim E₁ E₂`, with
+  representations {forward}`TauCeti.ImplicitAtlas.sumElimRep`), so that
+  $`\Gamma_I = {\Gamma_1}_{I_1} \times {\Gamma_2}_{I_2}` as groups ({name}`MulEquiv.piFinsetSum`)
+  and $`E_I = {E_1}_{I_1} \times {E_2}_{I_2}` as topological spaces ({name}`Homeomorph.piFinsetSum`,
+  whose underlying equivalence is {name}`Equiv.piFinsetSum`); these split groups and spaces, not
+  representations or linear spaces;
+* the thickening $`{X_1}_{I_1} \times {X_2}_{I_2}`, with $`\Gamma_I` acting factorwise
+  ({forward}`TauCeti.ImplicitAtlas.prodAct`);
+* the Kuranishi map $`s_{\alpha}` of the factor of $`\alpha`, on the corresponding coordinate
+  ({forward}`TauCeti.ImplicitAtlas.prodKuranishi`), so that the zero set $`Z_{IJ}` is
+  $`{Z_1}_{I_1J_1} \times {Z_2}_{I_2J_2}`
+  ({forward}`TauCeti.ImplicitAtlas.kuranishiZeroSet_prodKuranishi`);
+* the regular locus $`{X_1}_{I_1}^{\mathrm{reg}} \times {X_2}_{I_2}^{\mathrm{reg}}` and the
+  footprint map $`{\psi_1}_{I_1J_1} \times {\psi_2}_{I_2J_2}`.
 
-Every axiom of `TauCeti.ImplicitAtlas.Core` holds factorwise (`TauCeti.ImplicitAtlas.Core.prod`).
-The quotient axiom is the one that needs an argument: a product of quotient maps need not be a
-quotient map, but the footprint maps are open quotient maps onto their images
-(`TauCeti.ImplicitAtlas.Core.isOpenQuotientMap_footprintMap`), and products of open quotient maps
-are open quotient maps. The regular footprints are products,
-`V_I = V₁_(I₁) × V₂_(I₂)` (`TauCeti.ImplicitAtlas.Core.footprint_prod`), so they cover
-`X₁ × X₂`: a point `(y₁, y₂)` with `y₁ ∈ V₁_(I₁)` and `y₂ ∈ V₂_(I₂)` lies in the footprint of
-`I₁ ⊔ I₂`. Finally, the local product models multiply (`TauCeti.ImplicitAtlas.prod`): models
-`ℝ^(n₁) × E₁_(J₁ \ I₁)` and `ℝ^(n₂) × E₂_(J₂ \ I₂)` of the extra obstructions of the two factors,
-with `n₁ = d₁ + m₁_(I₁)` and `n₂ = d₂ + m₂_(I₂)`, give the model
-`ℝ^(n₁ + n₂) × E_(J \ I)` of the product, of dimension `n₁ + n₂ = (d₁ + d₂) + m_I`.
+Every axiom of {name}`TauCeti.ImplicitAtlas.Core` holds factorwise
+({forward}`TauCeti.ImplicitAtlas.Core.prod`). The quotient axiom is the one that needs an argument:
+a product of quotient maps need not be a quotient map, but the footprint maps are open quotient maps
+onto their images ({name}`TauCeti.ImplicitAtlas.Core.isOpenQuotientMap_footprintMap`), and products
+of open quotient maps are open quotient maps. The regular footprints are products,
+$`V_I = {V_1}_{I_1} \times {V_2}_{I_2}` ({forward}`TauCeti.ImplicitAtlas.Core.footprint_prod`), so
+they cover $`X_1 \times X_2`: a point $`(y_1, y_2)` with $`y_1 \in {V_1}_{I_1}` and
+$`y_2 \in {V_2}_{I_2}` lies in the footprint of $`I_1 \sqcup I_2`. Finally, the local product models
+multiply ({forward}`TauCeti.ImplicitAtlas.prod`): models
+$`\mathbb{R}^{n_1} \times {E_1}_{J_1 \setminus I_1}` and
+$`\mathbb{R}^{n_2} \times {E_2}_{J_2 \setminus I_2}` of the extra obstructions of the two factors,
+with $`n_1 = d_1 + {m_1}_{I_1}` and $`n_2 = d_2 + {m_2}_{I_2}`, give the model
+$`\mathbb{R}^{n_1 + n_2} \times E_{J \setminus I}` of the product, of dimension
+$`n_1 + n_2 = (d_1 + d_2) + m_I`.
 
 The local product models of the product are assembled from those of the factors by
-`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`, for any homeomorphism of the product of
-the two first factors with a model space; here it is `ℝ^(n₁) × ℝ^(n₂) ≅ ℝ^(n₁ + n₂)`. This is the
-boundaryless, unstratified product. The product of atlases with boundary is
-`TauCeti.ImplicitAtlasWithBoundary.prod`, and its corners are stratified by
-`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification.prod`; the product of virtual classes is
-not treated here.
+{forward}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`, for any homeomorphism of the
+product of the two first factors with a model space; here it is
+$`\mathbb{R}^{n_1} \times \mathbb{R}^{n_2} \cong \mathbb{R}^{n_1 + n_2}`. This is the boundaryless,
+unstratified product. The product of atlases with boundary is
+{name (scope := "TauCeti.Topology.ImplicitAtlas.Boundary.Prod")}`TauCeti.ImplicitAtlasWithBoundary.prod`,
+and its corners are stratified by
+{name (scope := "TauCeti.Topology.ImplicitAtlas.CellLike.Prod")}`TauCeti.ImplicitAtlasWithBoundary.CellLikeStratification.prod`;
+the product of virtual classes is not treated here.
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.Core.prod`: the product of the data and axioms of two implicit atlases
-  other than their local product models.
-* `TauCeti.ImplicitAtlas.prod`: the product of two implicit atlases, of virtual dimension
-  `d₁ + d₂`.
+* {forward}`TauCeti.ImplicitAtlas.Core.prod`: the product of the data and axioms of two implicit
+  atlases other than their local product models.
+* {forward}`TauCeti.ImplicitAtlas.prod`: the product of two implicit atlases, of virtual dimension
+  $`d_1 + d_2`.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`: charts of the factors whose second
-  coordinates are the extra obstructions combine into such a chart of the product.
-* `TauCeti.ImplicitAtlas.Core.footprintMap_prod` and
-  `TauCeti.ImplicitAtlas.Core.range_footprintMap_prod`: the footprint maps of the product and their
-  images are the products of those of the factors.
-* `TauCeti.ImplicitAtlas.Core.footprint_prod`: the regular footprints of the product are the
-  products of the regular footprints of the factors.
-* `TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`: the determinant of an element of `Γ_I` on
-  `E_I` is the product of the determinants of its left and right parts.
+* {forward}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_prod`: charts of the factors whose
+  second coordinates are the extra obstructions combine into such a chart of the product.
+* {forward}`TauCeti.ImplicitAtlas.Core.footprintMap_prod` and
+  {forward}`TauCeti.ImplicitAtlas.Core.range_footprintMap_prod`: the footprint maps of the product
+  and their images are the products of those of the factors.
+* {forward}`TauCeti.ImplicitAtlas.Core.footprint_prod`: the regular footprints of the product are
+  the products of the regular footprints of the factors.
+* {forward}`TauCeti.ImplicitAtlas.det_externalPi_sumElimRep`: the determinant of an element of
+  $`\Gamma_I` on $`E_I` is the product of the determinants of its left and right parts.
 
 ## References
 
@@ -102,25 +115,26 @@ variable {Γ₁ : A₁ → Type u} {Γ₂ : A₂ → Type u} {E₁ : A₁ → Ty
   [∀ b, NormedAddCommGroup (E₂ b)] [∀ a, NormedSpace ℝ (E₁ a)] [∀ b, NormedSpace ℝ (E₂ b)]
   (ρ₁ : ∀ a, Representation ℝ (Γ₁ a) (E₁ a)) (ρ₂ : ∀ b, Representation ℝ (Γ₂ b) (E₂ b))
 
-/-- The obstruction representations of a product atlas: `Γ_α` acts on `E_α` as in the factor
-that `α ∈ A₁ ⊕ A₂` comes from. -/
+/-- The obstruction representations of a product atlas: $`\Gamma_{\alpha}` acts on $`E_{\alpha}` as
+in the factor that $`\alpha \in A_1 \oplus A_2` comes from. -/
 def sumElimRep : ∀ α : A₁ ⊕ A₂, Representation ℝ (Sum.elim Γ₁ Γ₂ α) (Sum.elim E₁ E₂ α)
   | .inl a => ρ₁ a
   | .inr b => ρ₂ b
 
-/-- At a left index `a`, the representation `sumElimRep ρ₁ ρ₂` is `ρ₁ a`. -/
+/-- At a left index {lean}`a`, the representation {lean}`sumElimRep ρ₁ ρ₂` is {lean}`ρ₁ a`. -/
 @[simp]
 theorem sumElimRep_inl (a : A₁) : sumElimRep ρ₁ ρ₂ (.inl a) = ρ₁ a :=
   (rfl)
 
-/-- At a right index `b`, the representation `sumElimRep ρ₁ ρ₂` is `ρ₂ b`. -/
+/-- At a right index {lean}`b`, the representation {lean}`sumElimRep ρ₁ ρ₂` is {lean}`ρ₂ b`. -/
 @[simp]
 theorem sumElimRep_inr (b : A₂) : sumElimRep ρ₁ ρ₂ (.inr b) = ρ₂ b :=
   (rfl)
 
 omit [∀ a, Group (Γ₁ a)] [∀ b, Group (Γ₂ b)] in
-/-- The total obstruction dimension of `I ⊆ A₁ ⊕ A₂` for the obstruction spaces `Sum.elim E₁ E₂`
-is the sum of those of its left part `I.toLeft` and its right part `I.toRight`. -/
+/-- The total obstruction dimension of $`I \subseteq A_1 \oplus A_2` for the obstruction spaces
+{lean}`Sum.elim E₁ E₂` is the sum of those of its left part {lean}`I.toLeft` and its right part
+{lean}`I.toRight`. -/
 theorem sum_finrank_sumElim (I : Finset (A₁ ⊕ A₂)) :
     ∑ α ∈ I, (Module.finrank ℝ (Sum.elim E₁ E₂ α) : ℤ) =
       ∑ a ∈ I.toLeft, (Module.finrank ℝ (E₁ a) : ℤ) +
@@ -128,9 +142,10 @@ theorem sum_finrank_sumElim (I : Finset (A₁ ⊕ A₂)) :
   Finset.sum_sum_eq_sum_toLeft_add_sum_toRight _ _
 
 variable {ρ₁ ρ₂} [∀ a, FiniteDimensional ℝ (E₁ a)] [∀ b, FiniteDimensional ℝ (E₂ b)] in
-/-- **Determinants on the obstruction space of a product atlas.** An element `g` of
-`Γ_I = ∏_(α ∈ I) Γ_α`, for a finite `I ⊆ A₁ ⊕ A₂`, acts on `E_I` with determinant the product of
-the determinants of its left part on `E₁_(I.toLeft)` and of its right part on `E₂_(I.toRight)`. -/
+/-- *Determinants on the obstruction space of a product atlas.* An element {lean}`g` of
+$`\Gamma_I = \prod_{\alpha \in I} \Gamma_{\alpha}`, for a finite $`I \subseteq A_1 \oplus A_2`, acts
+on $`E_I` with determinant the product of the determinants of its left part on $`E_1` at
+{lean}`I.toLeft` and of its right part on $`E_2` at {lean}`I.toRight`. -/
 theorem det_externalPi_sumElimRep (I : Finset (A₁ ⊕ A₂)) (g : (α : I) → Sum.elim Γ₁ Γ₂ α) :
     LinearMap.det (Representation.externalPi (fun α : I ↦ sumElimRep ρ₁ ρ₂ α) g) =
       LinearMap.det (Representation.externalPi (fun a : I.toLeft ↦ ρ₁ a)
@@ -162,8 +177,10 @@ variable {Γ₁ : A₁ → Type u} {Γ₂ : A₂ → Type u} [∀ a, Group (Γ�
   {T₁ : Finset A₁ → Type*} {T₂ : Finset A₂ → Type*} [∀ I, TopologicalSpace (T₁ I)]
   [∀ I, TopologicalSpace (T₂ I)]
 
-/-- The action of `Γ_I = Γ₁_(I.toLeft) × Γ₂_(I.toRight)` on the product thickening
-`X₁_(I.toLeft) × X₂_(I.toRight)`, factor by factor. -/
+/-- The action of
+$`\Gamma_I = {\Gamma_1}_{\operatorname{toLeft}(I)} \times {\Gamma_2}_{\operatorname{toRight}(I)}` on
+the product thickening $`{X_1}_{\operatorname{toLeft}(I)} \times {X_2}_{\operatorname{toRight}(I)}`,
+factor by factor. -/
 def prodAct (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T₁ I ≃ₜ T₁ I))
     (act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)) (I : Finset (A₁ ⊕ A₂)) :
     ((α : I) → Sum.elim Γ₁ Γ₂ α) →* (T₁ I.toLeft × T₂ I.toRight ≃ₜ T₁ I.toLeft × T₂ I.toRight)
@@ -199,8 +216,9 @@ section Kuranishi
 
 variable {T₁ : Finset A₁ → Type*} {T₂ : Finset A₂ → Type*} {E₁ : A₁ → Type v} {E₂ : A₂ → Type v}
 
-/-- The Kuranishi maps of a product atlas: for `α ∈ J`, the Kuranishi map `s_α` of the factor that
-`α` comes from, on the corresponding coordinate of `X₁_(J.toLeft) × X₂_(J.toRight)`. -/
+/-- The Kuranishi maps of a product atlas: for $`\alpha \in J`, the Kuranishi map $`s_{\alpha}` of
+the factor that {lean}`α` comes from, on the corresponding coordinate of
+$`{X_1}_{\operatorname{toLeft}(J)} \times {X_2}_{\operatorname{toRight}(J)}`. -/
 def prodKuranishi (s₁ : ∀ (J : Finset A₁) (a : J), T₁ J → E₁ a)
     (s₂ : ∀ (J : Finset A₂) (b : J), T₂ J → E₂ b) :
     ∀ (J : Finset (A₁ ⊕ A₂)) (α : J), T₁ J.toLeft × T₂ J.toRight → Sum.elim E₁ E₂ α
@@ -224,8 +242,8 @@ theorem prodKuranishi_inr (J : Finset (A₁ ⊕ A₂)) (b : A₂) (h : .inr b �
 
 variable [∀ a, NormedAddCommGroup (E₁ a)] [∀ b, NormedAddCommGroup (E₂ b)]
 
-/-- The zero set `Z_IJ` of the product Kuranishi maps is the product `Z₁_(I₁J₁) × Z₂_(I₂J₂)` of the
-zero sets of the left and right parts. -/
+/-- The zero set $`Z_{IJ}` of the product Kuranishi maps is the product
+$`{Z_1}_{I_1J_1} \times {Z_2}_{I_2J_2}` of the zero sets of the left and right parts. -/
 @[simp]
 theorem kuranishiZeroSet_prodKuranishi (I J : Finset (A₁ ⊕ A₂)) :
     kuranishiZeroSet (prodKuranishi s₁ s₂) I J =
@@ -238,8 +256,8 @@ theorem kuranishiZeroSet_prodKuranishi (I J : Finset (A₁ ⊕ A₂)) :
   · exact hx₁ ⟨α, mem_toLeft.2 hα⟩ (by simpa using hαI)
   · exact hx₂ ⟨α, mem_toRight.2 hα⟩ (by simpa using hαI)
 
-/-- The identification of the zero set `Z_IJ` of the product Kuranishi maps with
-`Z₁_(I₁J₁) × Z₂_(I₂J₂)`. -/
+/-- The identification of the zero set $`Z_{IJ}` of the product Kuranishi maps with
+$`{Z_1}_{I_1J_1} \times {Z_2}_{I_2J_2}`. -/
 private def zeroSetHomeomorph [∀ I, TopologicalSpace (T₁ I)] [∀ I, TopologicalSpace (T₂ I)]
     (I J : Finset (A₁ ⊕ A₂)) :
     kuranishiZeroSet (prodKuranishi s₁ s₂) I J ≃ₜ
@@ -268,15 +286,16 @@ namespace Core
 
 variable (𝒜₁ : ImplicitAtlas.Core Γ₁ E₁ ρ₁ T₁ act₁ X₁) (𝒜₂ : ImplicitAtlas.Core Γ₂ E₂ ρ₂ T₂ act₂ X₂)
 
-/-- The footprint map `ψ_IJ = ψ₁_(I₁J₁) × ψ₂_(I₂J₂)` of a product atlas. -/
+/-- The footprint map $`\psi_{IJ} = {\psi_1}_{I_1J_1} \times {\psi_2}_{I_2J_2}` of a product atlas.
+-/
 private def prodFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J) :
     kuranishiZeroSet (prodKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J → T₁ I.toLeft × T₂ I.toRight :=
   Prod.map (𝒜₁.footprintMap (toLeft_subset_toLeft h))
       (𝒜₂.footprintMap (toRight_subset_toRight h)) ∘
     zeroSetHomeomorph 𝒜₁.kuranishi 𝒜₂.kuranishi I J
 
-/-- The footprint map `ψ_IJ` of a product atlas evaluates factorwise, on the two coordinates of a
-point of `Z_IJ = Z₁_(I₁J₁) × Z₂_(I₂J₂)`. -/
+/-- The footprint map $`\psi_{IJ}` of a product atlas evaluates factorwise, on the two coordinates
+of a point of $`Z_{IJ} = {Z_1}_{I_1J_1} \times {Z_2}_{I_2J_2}`. -/
 private theorem prodFootprintMap_apply {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : kuranishiZeroSet (prodKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J) :
     prodFootprintMap 𝒜₁ 𝒜₂ h x =
@@ -294,9 +313,9 @@ private theorem range_prodFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆
         range (𝒜₂.footprintMap (toRight_subset_toRight h)) := by
   rw [prodFootprintMap, (zeroSetHomeomorph _ _ I J).surjective.range_comp, range_prodMap]
 
-/-- The footprint map `ψ_IJ` of a product atlas, corestricted to its image, is a quotient map: up to
-the identifications of the zero sets and of the images with products, it is the product of the
-corestrictions of `ψ₁_(I₁J₁)` and `ψ₂_(I₂J₂)`, which are open quotient maps. -/
+/-- The footprint map $`\psi_{IJ}` of a product atlas, corestricted to its image, is a quotient map:
+up to the identifications of the zero sets and of the images with products, it is the product of the
+corestrictions of $`{\psi_1}_{I_1J_1}` and $`{\psi_2}_{I_2J_2}`, which are open quotient maps. -/
 private theorem isQuotientMap_rangeFactorization_prodFootprintMap {I J : Finset (A₁ ⊕ A₂)}
     (h : I ⊆ J) : IsQuotientMap (rangeFactorization (prodFootprintMap 𝒜₁ 𝒜₂ h)) := by
   have key : rangeFactorization (prodFootprintMap 𝒜₁ 𝒜₂ h) =
@@ -316,8 +335,9 @@ private theorem isQuotientMap_rangeFactorization_prodFootprintMap {I J : Finset 
         (𝒜₂.isOpenQuotientMap_footprintMap _)).isQuotientMap.comp
           (zeroSetHomeomorph _ _ _ _).isQuotientMap
 
-/-- The fibres of the footprint map `ψ_IJ` of a product atlas are the orbits of `Γ_(J \ I)`: those
-of `ψ₁_(I₁J₁)` and `ψ₂_(I₂J₂)` are the orbits of `Γ₁_(J₁ \ I₁)` and `Γ₂_(J₂ \ I₂)`. -/
+/-- The fibres of the footprint map $`\psi_{IJ}` of a product atlas are the orbits of
+$`\Gamma_{J \setminus I}`: those of $`{\psi_1}_{I_1J_1}` and $`{\psi_2}_{I_2J_2}` are the orbits of
+$`{\Gamma_1}_{J_1 \setminus I_1}` and $`{\Gamma_2}_{J_2 \setminus I_2}`. -/
 private theorem prodFootprintMap_eq_prodFootprintMap_iff {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x y : kuranishiZeroSet (prodKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J) :
     prodFootprintMap 𝒜₁ 𝒜₂ h x = prodFootprintMap 𝒜₁ 𝒜₂ h y ↔
@@ -338,10 +358,11 @@ private theorem prodFootprintMap_eq_prodFootprintMap_iff {I J : Finset (A₁ ⊕
     obtain ⟨hg₁, hg₂⟩ := (restrict₂_eq_one_iff_piFinsetSum h g).1 hg
     exact ⟨⟨(e g).1, hg₁, hgx.1⟩, (e g).2, hg₂, hgx.2⟩
 
-/-- The **product** of the data and axioms, other than the local product models, of implicit
-atlases `𝒜₁` on `X₁` and `𝒜₂` on `X₂`, indexed by `A₁ ⊕ A₂`. At a finite `I ⊆ A₁ ⊕ A₂` its
-thickening is `X₁_(I.toLeft) × X₂_(I.toRight)`, its regular locus is the product of the regular
-loci and its footprint map is the product of the footprint maps. -/
+/-- The *product* of the data and axioms, other than the local product models, of implicit atlases
+{lean}`𝒜₁` on {lean}`X₁` and {lean}`𝒜₂` on {lean}`X₂`, indexed by $`A_1 \oplus A_2`. At a finite
+$`I \subseteq A_1 \oplus A_2` its thickening is
+$`{X_1}_{\operatorname{toLeft}(I)} \times {X_2}_{\operatorname{toRight}(I)}`, its regular locus is
+the product of the regular loci and its footprint map is the product of the footprint maps. -/
 def prod : ImplicitAtlas.Core (Sum.elim Γ₁ Γ₂) (Sum.elim E₁ E₂) (sumElimRep ρ₁ ρ₂)
     (fun I ↦ T₁ I.toLeft × T₂ I.toRight) (prodAct act₁ act₂) (X₁ × X₂) where
   -- `T₁ (∅.toLeft)` is `T₁ ∅` by definition, since `Finset.toLeft ∅` is `∅` by `rfl`.
@@ -441,7 +462,7 @@ theorem regLocus_prod (I : Finset (A₁ ⊕ A₂)) :
     (𝒜₁.prod 𝒜₂).regLocus I = 𝒜₁.regLocus I.toLeft ×ˢ 𝒜₂.regLocus I.toRight :=
   (rfl)
 
-/-- The zero set `Z_IJ` of the product atlas is `Z₁_(I₁J₁) × Z₂_(I₂J₂)`. -/
+/-- The zero set $`Z_{IJ}` of the product atlas is $`{Z_1}_{I_1J_1} \times {Z_2}_{I_2J_2}`. -/
 theorem kuranishiZeroSet_prod (I J : Finset (A₁ ⊕ A₂)) :
     kuranishiZeroSet (𝒜₁.prod 𝒜₂).kuranishi I J =
       kuranishiZeroSet 𝒜₁.kuranishi I.toLeft J.toLeft ×ˢ
@@ -449,7 +470,9 @@ theorem kuranishiZeroSet_prod (I J : Finset (A₁ ⊕ A₂)) :
   rw [kuranishi_prod]
   exact kuranishiZeroSet_prodKuranishi _ _ I J
 
-/-- The footprint map `ψ_IJ` of the product atlas is `ψ₁_(I₁J₁) × ψ₂_(I₂J₂)`. -/
+/-- The footprint map $`\psi_{IJ}` of the product atlas is
+$`{\psi_1}_{I_1J_1} \times {\psi_2}_{I_2J_2}`.
+-/
 @[simp]
 theorem footprintMap_prod {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : kuranishiZeroSet (𝒜₁.prod 𝒜₂).kuranishi I J) :
@@ -460,7 +483,8 @@ theorem footprintMap_prod {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
           ⟨x.val.2, ((𝒜₁.kuranishiZeroSet_prod 𝒜₂ I J).subset x.property).2⟩) :=
   prodFootprintMap_apply 𝒜₁ 𝒜₂ h x
 
-/-- The image `U_IJ` of the footprint map of the product atlas is `U₁_(I₁J₁) × U₂_(I₂J₂)`. -/
+/-- The image $`U_{IJ}` of the footprint map of the product atlas is
+$`{U_1}_{I_1J_1} \times {U_2}_{I_2J_2}`. -/
 @[simp]
 theorem range_footprintMap_prod {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J) :
     range ((𝒜₁.prod 𝒜₂).footprintMap h) =
@@ -469,7 +493,7 @@ theorem range_footprintMap_prod {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J) :
   range_prodFootprintMap 𝒜₁ 𝒜₂ h
 
 /-- The regular footprints of the product atlas are the products of those of the factors:
-`V_I = V₁_(I.toLeft) × V₂_(I.toRight)`. -/
+$`V_I = {V_1}_{\operatorname{toLeft}(I)} \times {V_2}_{\operatorname{toRight}(I)}`. -/
 @[simp]
 theorem footprint_prod (I : Finset (A₁ ⊕ A₂)) :
     (𝒜₁.prod 𝒜₂).footprint I = 𝒜₁.footprint I.toLeft ×ˢ 𝒜₂.footprint I.toRight := by
@@ -491,13 +515,15 @@ end Core
 
 omit [∀ a, NormedSpace ℝ (E₁ a)] [∀ a, FiniteDimensional ℝ (E₁ a)] [∀ I, T2Space (T₁ I)]
   [∀ b, NormedSpace ℝ (E₂ b)] [∀ b, FiniteDimensional ℝ (E₂ b)] [∀ I, T2Space (T₂ I)] in
-/-- **Product charts.** Charts `e₁` of `X₁_(J₁)` and `e₂` of `X₂_(J₂)` with values in
-`M₁ × E₁_(J₁ \ I₁)` and `M₂ × E₂_(J₂ \ I₂)`, whose second coordinates are the extra obstructions,
-combine with a homeomorphism `Φ : M₁ × M₂ ≃ₜ M` into a chart of `X₁_(J₁) × X₂_(J₂)` with values in
-`M × E_(J \ I)`, defined on `e₁.source ×ˢ e₂.source`. Its first coordinate is `Φ` of the first
-coordinates of `e₁` and `e₂`, and its second coordinate is the extra obstruction of the product
-Kuranishi maps. For the boundaryless product atlas `Φ` identifies `ℝ^(n₁) × ℝ^(n₂)` with
-`ℝ^(n₁ + n₂)`; for products of atlases with boundary it is a homeomorphism onto a half-space. -/
+/-- *Product charts.* Charts {lean}`e₁` of $`{X_1}_{J_1}` and {lean}`e₂` of $`{X_2}_{J_2}` with
+values in $`M_1 \times {E_1}_{J_1 \setminus I_1}` and $`M_2 \times {E_2}_{J_2 \setminus I_2}`, whose
+second coordinates are the extra obstructions, combine with a homeomorphism {lean}`Φ : M₁ × M₂ ≃ₜ M`
+into a chart of $`{X_1}_{J_1} \times {X_2}_{J_2}` with values in $`M \times E_{J \setminus I}`,
+defined on {lean}`e₁.source ×ˢ e₂.source`. Its first coordinate is {lean}`Φ` of the first
+coordinates of {lean}`e₁` and {lean}`e₂`, and its second coordinate is the extra obstruction of the
+product Kuranishi maps. For the boundaryless product atlas {lean}`Φ` identifies
+$`\mathbb{R}^{n_1} \times \mathbb{R}^{n_2}` with $`\mathbb{R}^{n_1 + n_2}`; for products of atlases
+with boundary it is a homeomorphism onto a half-space. -/
 theorem exists_openPartialHomeomorph_prod {I J : Finset (A₁ ⊕ A₂)}
     {s₁ : ∀ (J : Finset A₁) (a : J), T₁ J → E₁ a} {s₂ : ∀ (J : Finset A₂) (b : J), T₂ J → E₂ b}
     {M₁ M₂ M : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂] [TopologicalSpace M]
@@ -546,11 +572,12 @@ theorem exists_openPartialHomeomorph_prod {I J : Finset (A₁ ⊕ A₂)}
 
 variable {d₁ d₂ : ℤ}
 
-/-- The **product** of implicit atlases `𝒜₁` of virtual dimension `d₁` on `X₁`, indexed by `A₁`,
-and `𝒜₂` of virtual dimension `d₂` on `X₂`, indexed by `A₂`: an implicit atlas of virtual
-dimension `d₁ + d₂` on `X₁ × X₂`, indexed by `A₁ ⊕ A₂` (Pardon, Definition 6.3.1). Its data and
-all axioms but the local product models are `TauCeti.ImplicitAtlas.Core.prod`; the local product
-model of the product is the product of the local product models of the factors. -/
+/-- The *product* of implicit atlases {lean}`𝒜₁` of virtual dimension {lean}`d₁` on {lean}`X₁`,
+indexed by {lean}`A₁`, and {lean}`𝒜₂` of virtual dimension {lean}`d₂` on {lean}`X₂`, indexed by
+{lean}`A₂`: an implicit atlas of virtual dimension $`d_1 + d_2` on $`X_1 \times X_2`, indexed by
+$`A_1 \oplus A_2` (Pardon, Definition 6.3.1). Its data and all axioms but the local product models
+are {name}`TauCeti.ImplicitAtlas.Core.prod`; the local product model of the product is the product
+of the local product models of the factors. -/
 noncomputable def prod (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d₁)
     (𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d₂) :
     ImplicitAtlas (Sum.elim Γ₁ Γ₂) (Sum.elim E₁ E₂) (sumElimRep ρ₁ ρ₂)

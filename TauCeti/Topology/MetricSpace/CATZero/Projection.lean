@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Topology.MetricSpace.CATZero.Geodesic
 public import TauCeti.Topology.MetricSpace.Length.Minimizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest points on convex sets of CAT(0) spaces
 
-Let `C` be a geodesically convex set of a CAT(0) space and `y` a point. A point `p ∈ C` is a
-*nearest point* of `C` to `y` when `d(y, p) ≤ d(y, q)` for every `q ∈ C`, written
-`IsMinOn (dist y) C p`. This file is the metric form of the projection theorem for closed convex
-sets of Hilbert spaces (`exists_norm_eq_iInf_of_complete_convex`,
-`norm_eq_iInf_iff_real_inner_le_zero`): nearest points satisfy the Pythagoras inequality, they
-exist on complete sets, they are unique in a metric space, and they move by at most the distance
-between the points projected. None of these statements needs local compactness.
+Let $`C` be a geodesically convex set of a CAT(0) space and $`y` a point. A point $`p \in C` is a
+_nearest point_ of $`C` to $`y` when $`d(y, p) \le d(y, q)` for every $`q \in C`, written
+$`\operatorname{IsMinOn}(\operatorname{dist}(y), C, p)`. This file is the metric form of the
+projection theorem for closed convex sets of Hilbert spaces
+({name}`exists_norm_eq_iInf_of_complete_convex`, {name}`norm_eq_iInf_iff_real_inner_le_zero`):
+nearest points satisfy the Pythagoras inequality, they exist on complete sets, they are unique in a
+metric space, and they move by at most the distance between the points projected. None of these
+statements needs local compactness.
 
-The CN inequality says that `z ↦ d(y, z)²` is midpoint `1`-strongly convex, so the results on
-minimizers of midpoint strongly convex functions in
-`TauCeti.Topology.MetricSpace.Length.Minimizer` apply to it.
+The CN inequality says that $`z \mapsto d(y, z)^2` is midpoint $`1`-strongly convex, so the results
+on minimizers of midpoint strongly convex functions in
+{module}`TauCeti.Topology.MetricSpace.Length.Minimizer` apply to it.
 
 ## Main results
 
-* `IsMinOn.dist_sq_add_dist_sq_le`: the Pythagoras inequality `d(y, p)² + d(p, q)² ≤ d(y, q)²` for
-  a nearest point `p ∈ C` to `y` and every `q ∈ C`.
-* `TauCeti.isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le`: a point of `C` is a nearest point to
-  `y` exactly when it satisfies the Pythagoras inequality against every point of `C`.
-* `IsMinOn.dist_le_dist_of_isMinOn`: nearest points `p, p'` to `y, y'` satisfy
-  `d(p, p') ≤ d(y, y')`.
-* `Isometry.dist_sq_add_sq_le_of_isMinOn`: the Pythagoras inequality
-  `d(y, c t)² + (s - t)² ≤ d(y, c s)²` for a nearest point `c t` to `y` on a geodesic line `c`,
-  in a pseudometric space, where the range of `c` need not be geodesically convex.
-* `TauCeti.exists_isMinOn_dist`: a nonempty complete geodesically convex set has a nearest point
-  to every point.
-* `TauCeti.existsUnique_isMinOn_dist`: in a CAT(0) metric space this nearest point is unique.
+* {forward}`IsMinOn.dist_sq_add_dist_sq_le`: the Pythagoras inequality
+  $`d(y, p)^2 + d(p, q)^2 \le d(y, q)^2` for a nearest point $`p \in C` to $`y` and every
+  $`q \in C`.
+* {forward}`TauCeti.isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le`: a point of $`C` is a nearest
+  point to $`y` exactly when it satisfies the Pythagoras inequality against every point of $`C`.
+* {forward}`IsMinOn.dist_le_dist_of_isMinOn`: nearest points $`p, p'` to $`y, y'` satisfy
+  $`d(p, p') \le d(y, y')`.
+* {forward}`Isometry.dist_sq_add_sq_le_of_isMinOn`: the Pythagoras inequality
+  $`d(y, c t)^2 + (s - t)^2 \le d(y, c s)^2` for a nearest point $`c(t)` to $`y` on a geodesic line
+  $`c`, in a pseudometric space, where the range of $`c` need not be geodesically convex.
+* {forward}`TauCeti.exists_isMinOn_dist`: a nonempty complete geodesically convex set has a nearest
+  point to every point.
+* {forward}`TauCeti.existsUnique_isMinOn_dist`: in a CAT(0) metric space this nearest point is
+  unique.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat Kernels
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat Kernels
   and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003), 357--390;
   Prop 2.6, p. 8 (page numbers of the author's preprint on his web page).
 -/
@@ -51,8 +57,8 @@ variable {X : Type*} [PseudoMetricSpace X] [TauCeti.IsCATZeroSpace X] {C : Set X
 
 namespace TauCeti
 
-/-- The CN inequality, read as midpoint `1`-strong convexity of `z ↦ d(y, z)²` in the form taken
-by the results of `TauCeti.Topology.MetricSpace.Length.Minimizer`. -/
+/-- The CN inequality, read as midpoint $`1`-strong convexity of $`z \mapsto d(y, z)^2` in the form
+taken by the results of {module}`TauCeti.Topology.MetricSpace.Length.Minimizer`. -/
 private theorem dist_sq_le_of_dist_eq_half_left (y : X) {q q' m : X}
     (h₁ : dist q m = dist q q' / 2) (h₂ : dist m q' = dist q q' / 2) :
     dist y m ^ 2 ≤ dist y q ^ 2 / 2 + dist y q' ^ 2 / 2 - 1 / 4 * dist q q' ^ 2 := by
@@ -62,9 +68,10 @@ end TauCeti
 
 open Set TauCeti
 
-/-- **The Pythagoras inequality for nearest points.** Let `C` be a geodesically convex set of a
-CAT(0) space and `p ∈ C` a nearest point of `C` to `y`. Then `d(y, p)² + d(p, q)² ≤ d(y, q)²` for
-every `q ∈ C` (Sturm, Prop 2.6 (ii)). No completeness is assumed. -/
+/-- *The Pythagoras inequality for nearest points.* Let {lean}`C` be a geodesically convex set of a
+CAT(0) space and $`p \in C` a nearest point of {lean}`C` to {lean}`y`. Then
+$`d(y, p)^2 + d(p, q)^2 \le d(y, q)^2` for every $`q \in C` (Sturm, Prop 2.6 (ii)). No completeness
+is assumed. -/
 theorem IsMinOn.dist_sq_add_dist_sq_le (hp : IsMinOn (dist y) C p)
     (hconv : IsGeodesicallyConvexSet C) (hpC : p ∈ C) (hq : q ∈ C) :
     dist y p ^ 2 + dist p q ^ 2 ≤ dist y q ^ 2 := by
@@ -74,10 +81,10 @@ theorem IsMinOn.dist_sq_add_dist_sq_le (hp : IsMinOn (dist y) C p)
     (fun _ _ _ _ _ _ h₁ h₂ ↦ dist_sq_le_of_dist_eq_half_left y h₁ h₂) hpC hq
   rwa [one_mul, dist_comm q p] at h
 
-/-- **Nearest points move by at most the distance between the points projected.** Let `C` be a
-geodesically convex set of a CAT(0) space. If `p ∈ C` is a nearest point of `C` to `y` and
-`p' ∈ C` one to `y'`, then `d(p, p') ≤ d(y, y')` (Sturm, Prop 2.6 (iii)). No completeness is
-assumed. -/
+/-- *Nearest points move by at most the distance between the points projected.* Let {lean}`C` be a
+geodesically convex set of a CAT(0) space. If $`p \in C` is a nearest point of {lean}`C` to
+{lean}`y` and $`p' \in C` one to {lean}`y'`, then $`d(p, p') \le d(y, y')` (Sturm, Prop 2.6 (iii)).
+No completeness is assumed. -/
 theorem IsMinOn.dist_le_dist_of_isMinOn (hp : IsMinOn (dist y) C p)
     (hp' : IsMinOn (dist y') C p') (hconv : IsGeodesicallyConvexSet C) (hpC : p ∈ C)
     (hp'C : p' ∈ C) : dist p p' ≤ dist y y' := by
@@ -91,10 +98,10 @@ theorem IsMinOn.dist_le_dist_of_isMinOn (hp : IsMinOn (dist y) C p)
   rw [dist_comm p y] at h₃
   nlinarith [dist_nonneg (x := p) (y := p'), dist_nonneg (x := y) (y := y')]
 
-/-- **The Pythagoras inequality for nearest points of a geodesic line.** Let `c : ℝ → X` be a
-geodesic line (an isometry) in a CAT(0) space and `c t` a nearest point of its range to `y`. Then
-`d(y, c t)² + (s - t)² ≤ d(y, c s)²` for every `s`. The space may be pseudometric, so the range
-of `c` need not be geodesically convex. -/
+/-- *The Pythagoras inequality for nearest points of a geodesic line.* Let $`c : \mathbb{R} \to X`
+be a geodesic line (an isometry) in a CAT(0) space and {lean}`c t` a nearest point of its range to
+{lean}`y`. Then $`d(y, c t)^2 + (s - t)^2 \le d(y, c s)^2` for every {lean}`s`. The space may be
+pseudometric, so the range of {lean}`c` need not be geodesically convex. -/
 theorem Isometry.dist_sq_add_sq_le_of_isMinOn {c : ℝ → X} (hc : Isometry c) {t : ℝ}
     (hmin : IsMinOn (dist y) (range c) (c t)) (s : ℝ) :
     dist y (c t) ^ 2 + (s - t) ^ 2 ≤ dist y (c s) ^ 2 := by
@@ -117,9 +124,9 @@ theorem Isometry.dist_sq_add_sq_le_of_isMinOn {c : ℝ → X} (hc : Isometry c) 
 
 namespace TauCeti
 
-/-- **Nearest points are characterized by the Pythagoras inequality.** In a CAT(0) space, a point
-`p` of a geodesically convex set `C` is a nearest point of `C` to `y` if and only if
-`d(y, p)² + d(p, q)² ≤ d(y, q)²` for every `q ∈ C`. -/
+/-- *Nearest points are characterized by the Pythagoras inequality.* In a CAT(0) space, a point
+{lean}`p` of a geodesically convex set {lean}`C` is a nearest point of {lean}`C` to {lean}`y` if and
+only if $`d(y, p)^2 + d(p, q)^2 \le d(y, q)^2` for every $`q \in C`. -/
 theorem isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le (hconv : IsGeodesicallyConvexSet C)
     (hpC : p ∈ C) :
     IsMinOn (dist y) C p ↔ ∀ q ∈ C, dist y p ^ 2 + dist p q ^ 2 ≤ dist y q ^ 2 := by
@@ -127,8 +134,8 @@ theorem isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le (hconv : IsGeodesicallyCo
   refine isMinOn_iff.2 fun q hq ↦ (pow_le_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero).1 ?_
   linarith [h q hq, sq_nonneg (dist p q)]
 
-/-- **Existence of nearest points** (Sturm, Prop 2.6 (i)). In a CAT(0) space, a nonempty
-complete geodesically convex set `C` has a nearest point to every point `y`. The space itself
+/-- *Existence of nearest points* (Sturm, Prop 2.6 (i)). In a CAT(0) space, a nonempty complete
+geodesically convex set {lean}`C` has a nearest point to every point {lean}`y`. The space itself
 need not be complete or proper. -/
 theorem exists_isMinOn_dist (hC : IsComplete C) (hne : C.Nonempty)
     (hconv : IsGeodesicallyConvexSet C) (y : X) : ∃ p ∈ C, IsMinOn (dist y) C p := by
@@ -139,9 +146,9 @@ theorem exists_isMinOn_dist (hC : IsComplete C) (hne : C.Nonempty)
   exact ⟨p, hpC, isMinOn_iff.2 fun q hq ↦
     (pow_le_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero).1 (isMinOn_iff.1 hp q hq)⟩
 
-/-- **Existence and uniqueness of nearest points** (Sturm, Prop 2.6 (i)). In a CAT(0) metric
-space, a nonempty complete geodesically convex set `C` has exactly one nearest point to every
-point `y`. -/
+/-- *Existence and uniqueness of nearest points* (Sturm, Prop 2.6 (i)). In a CAT(0) metric
+space, a nonempty complete geodesically convex set {lean}`C` has exactly one nearest point to every
+point {lean}`y`. -/
 theorem existsUnique_isMinOn_dist {X : Type*} [MetricSpace X] [IsCATZeroSpace X] {C : Set X}
     (hC : IsComplete C) (hne : C.Nonempty) (hconv : IsGeodesicallyConvexSet C) (y : X) :
     ∃! p, p ∈ C ∧ IsMinOn (dist y) C p := by

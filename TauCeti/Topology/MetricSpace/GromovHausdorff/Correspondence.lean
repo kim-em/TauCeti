@@ -9,57 +9,62 @@ public import Mathlib.Basic.Rel
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.Basic
 import TauCeti.Topology.MetricSpace.Gluing.Approximate
 import TauCeti.Topology.MetricSpace.Isometry.CompactLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Correspondences and the Gromov–Hausdorff distance
 
-A *correspondence* between two types `X` and `Y` is a relation `C ⊆ X × Y` that projects onto
-both factors: every `x` is related to some `y` and every `y` to some `x`. The *distortion* of a
-relation between pseudometric spaces is the supremum of `|d(x, x') - d(y, y')|` over pairs
-`(x, y), (x', y')` in the relation, taken in `ℝ≥0∞`.
+A _correspondence_ between two types $`X` and $`Y` is a relation $`C \subseteq X \times Y` that
+projects onto both factors: every $`x` is related to some $`y` and every $`y` to some $`x`. The
+_distortion_ of a relation between pseudometric spaces is the supremum of $`|d(x, x') - d(y, y')|`
+over pairs $`(x, y), (x', y')` in the relation, taken in $`\mathbb{R}\ge0\infty`.
 
 For compact nonempty metric spaces, the Gromov–Hausdorff distance is half the infimum of the
-distortions of the correspondences. One inequality glues `X` and `Y` along a correspondence `C`
-of distortion `D`: for `δ > 0`, the gluing metric on `X ⊕ Y` puts every pair of `C` at distance
-`D / 2 + δ` while keeping both embeddings isometric, so the Hausdorff distance of the two images
-is at most `D / 2 + δ`. The other inequality takes isometric embeddings of `X` and `Y` into a
-common space whose images are at Hausdorff distance `r = d_GH(X, Y)`; the pairs of points at
-distance at most `r` form a correspondence, of distortion at most `2 r` by the triangle
-inequality.
+distortions of the correspondences. One inequality glues $`X` and $`Y` along a correspondence $`C`
+of distortion $`D`: for $`\delta > 0`, the gluing metric on $`X \oplus Y` puts every pair of $`C` at
+distance $`D / 2 + \delta` while keeping both embeddings isometric, so the Hausdorff distance of the
+two images is at most $`D / 2 + \delta`. The other inequality takes isometric embeddings of $`X` and
+$`Y` into a common space whose images are at Hausdorff distance $`r = d_{\mathrm{GH}}(X, Y)`; the
+pairs of points at distance at most $`r` form a correspondence, of distortion at most $`2 r` by the
+triangle inequality.
 
-The surjectivity clauses of a correspondence are needed: the empty relation has distortion `0`.
+The surjectivity clauses of a correspondence are needed: the empty relation has distortion $`0`.
 
-Correspondences of vanishing distortion between compact metric spaces have selections that
-converge uniformly along an ultrafilter to an isometry of one whole carrier onto the other.
-The marked uniqueness theorem
-`TauCeti.exists_isometryEquiv_of_forall_marked_distortion_lt` is a corollary.
+Correspondences of vanishing distortion between compact metric spaces have selections that converge
+uniformly along an ultrafilter to an isometry of one whole carrier onto the other. The marked
+uniqueness theorem
+{name (scope := "TauCeti.Topology.MetricSpace.GromovHausdorff.Marked.Uniqueness")}`TauCeti.exists_isometryEquiv_of_forall_marked_distortion_lt`
+is a corollary.
 
 ## Main definitions
 
-* `TauCeti.IsCorrespondence C`: `C` projects onto both factors.
-* `TauCeti.distortion C`: the distortion of a relation, in `ℝ≥0∞`.
+* {forward_lean}`TauCeti.IsCorrespondence C`: $`C` projects onto both factors.
+* {forward}`TauCeti.distortion` of $`C`: the distortion of a relation, in $`\mathbb{R}\ge0\infty`.
 
 ## Main results
 
 * Correspondences are closed under composition and inversion. The distortion of a composition
   is at most the sum of the distortions, and inversion preserves distortion.
-* `TauCeti.ghDist_le_toReal_distortion_div_two`: a correspondence of distortion `D`
-  bounds the Gromov–Hausdorff distance by `D / 2`.
-* `TauCeti.isCorrespondence_and_distortion_le_ofReal_two_mul_hausdorffDist`: for isometric
-  images at Hausdorff distance `r`, the pairs at distance at most `r` form a correspondence of
-  distortion at most `2 r`.
-* `TauCeti.ghDist_eq_iInf_distortion`: `d_GH(X, Y) = (inf_C distortion C) / 2`.
-* `TauCeti.exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion`: selections of
+* {forward}`TauCeti.ghDist_le_toReal_distortion_div_two`: a correspondence of distortion $`D`
+  bounds the Gromov–Hausdorff distance by $`D / 2`.
+* {forward}`TauCeti.isCorrespondence_and_distortion_le_ofReal_two_mul_hausdorffDist`: for isometric
+  images at Hausdorff distance $`r`, the pairs at distance at most $`r` form a correspondence of
+  distortion at most $`2 r`.
+* {forward}`TauCeti.ghDist_eq_iInf_distortion`:
+  $`d_{\mathrm{GH}}(X, Y) = (\inf_C \operatorname{distortion}(C)) / 2`.
+* {forward}`TauCeti.exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion`: selections of
   correspondences of vanishing distortion converge uniformly along an ultrafilter to an
   isometry of one compact carrier onto the other.
 
 ## References
 
-* T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press,
+* T. K. Dey, Y. Wang, _Computational Topology for Data Analysis_, Cambridge University Press,
   2022, Definition 6.3, p. 182.
-* D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, AMS, 2001, Theorem 7.3.25.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 5.
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, corrected 2013 version, Theorem 41.2,
+* D. Burago, Y. Burago, S. Ivanov, _A Course in Metric Geometry_, AMS, 2001, Theorem 7.3.25.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 5.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, corrected 2013 version, Theorem 41.2,
   Case 2, cited for the compact-limit lemmas.
 * The frenzymath formalizations
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
@@ -76,8 +81,9 @@ namespace TauCeti
 
 variable {X Y : Type*}
 
-/-- A **correspondence** between `X` and `Y`: a relation `C ⊆ X × Y` such that every `x` is
-related to some `y` and every `y` to some `x`, that is, `Relator.BiTotal` for the relation `C`. -/
+/-- A *correspondence* between {lean}`X` and {lean}`Y`: a relation $`C \subseteq X \times Y` such
+that every $`x` is related to some $`y` and every $`y` to some $`x`, that is,
+{name}`Relator.BiTotal` for the relation {lean}`C`. -/
 def IsCorrespondence (C : Set (X × Y)) : Prop :=
   Relator.BiTotal fun x y ↦ (x, y) ∈ C
 
@@ -86,7 +92,7 @@ theorem isCorrespondence_iff {C : Set (X × Y)} :
     IsCorrespondence C ↔ (∀ x, ∃ y, (x, y) ∈ C) ∧ ∀ y, ∃ x, (x, y) ∈ C :=
   Iff.rfl
 
-/-- The full product `X × Y` is a correspondence between nonempty types. -/
+/-- The full product $`X \times Y` is a correspondence between nonempty types. -/
 @[simp]
 theorem isCorrespondence_univ [Nonempty X] [Nonempty Y] :
     IsCorrespondence (univ : Set (X × Y)) :=
@@ -127,8 +133,8 @@ section Distortion
 
 variable [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- The **distortion** of a relation `C ⊆ X × Y`: the supremum of `|d(x, x') - d(y, y')|` over
-pairs `(x, y), (x', y')` in `C`, in `ℝ≥0∞`. -/
+/-- The *distortion* of a relation $`C \subseteq X \times Y`: the supremum of
+$`|d(x, x') - d(y, y')|` over pairs $`(x, y), (x', y')` in {lean}`C`, in $`\mathbb{R}\ge0\infty`. -/
 noncomputable def distortion (C : Set (X × Y)) : ℝ≥0∞ :=
   ⨆ (u : X × Y) (_ : u ∈ C) (v : X × Y) (_ : v ∈ C),
     ENNReal.ofReal |dist u.1 v.1 - dist u.2 v.2|
@@ -207,8 +213,8 @@ private theorem ofReal_abs_dist_sub_dist_le_distortion_add_edist
       rw [ENNReal.ofReal_add (abs_nonneg _) dist_nonneg, ← edist_dist]
       exact add_le_add_left (ofReal_abs_dist_sub_dist_le_distortion hxy' hq) _
 
-/-- Inserting `(x, y)` into a relation containing `(x, y')` increases its distortion by at most
-`edist y y'`. -/
+/-- Inserting $`(x, y)` into a relation containing $`(x, y')` increases its distortion by at most
+{lean}`edist y y'`. -/
 theorem distortion_insert_le_of_mem
     {C : Set (X × Y)}
     (x : X) (y y' : Y) (hxy' : (x, y') ∈ C) :
@@ -235,19 +241,19 @@ theorem distortion_ne_top [BoundedSpace X] [BoundedSpace Y] (C : Set (X × Y)) :
     distortion C ≠ ∞ :=
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top (distortion_le_ofReal_max_diam C)
 
-/-- The empty relation has distortion `0`. -/
+/-- The empty relation has distortion $`0`. -/
 @[simp]
 theorem distortion_empty : distortion (∅ : Set (X × Y)) = 0 := by
   simp [distortion_def]
 
-/-- The diagonal of `X × X` has distortion `0`. -/
+/-- The diagonal of $`X \times X` has distortion $`0`. -/
 @[simp]
 theorem distortion_diagonal : distortion (diagonal X) = 0 :=
   le_antisymm (distortion_le_iff.2 fun u hu v hv ↦ by
     rw [mem_diagonal_iff] at hu hv
     simp [hu, hv]) zero_le
 
-/-- The graph of a map has distortion `0` exactly when the map is an isometry. -/
+/-- The graph of a map has distortion $`0` exactly when the map is an isometry. -/
 @[simp]
 theorem distortion_graph_eq_zero_iff {f : X → Y} :
     distortion (Function.graph f) = 0 ↔ Isometry f := by
@@ -264,10 +270,10 @@ end Distortion
 
 section IsometricImages
 
-/-- **Isometric images give a correspondence.** If `Φ` and `Ψ` embed compact nonempty
-pseudometric spaces `X` and `Y` isometrically into a pseudometric space, the pairs `(x, y)` with
-`d(Φ x, Ψ y) ≤ hausdorffDist (range Φ) (range Ψ)` form a correspondence of distortion at most
-twice that Hausdorff distance. -/
+/-- *Isometric images give a correspondence.* If {lean}`Φ` and {lean}`Ψ` embed compact nonempty
+pseudometric spaces {lean}`X` and {lean}`Y` isometrically into a pseudometric space, the pairs
+$`(x, y)` with $`d(\Phi(x), \Psi(y)) \le` {lean}`hausdorffDist (range Φ) (range Ψ)` form a
+correspondence of distortion at most twice that Hausdorff distance. -/
 theorem isCorrespondence_and_distortion_le_ofReal_two_mul_hausdorffDist
     [PseudoMetricSpace X] [CompactSpace X] [Nonempty X] [PseudoMetricSpace Y] [CompactSpace Y]
     [Nonempty Y] {Z : Type*} [PseudoMetricSpace Z] {Φ : X → Z} {Ψ : Y → Z} (hΦ : Isometry Φ)
@@ -317,11 +323,11 @@ theorem exists_isCorrespondence_and_distortion_le_ofReal_two_mul_ghDist
 variable [MetricSpace X] [CompactSpace X] [Nonempty X] [MetricSpace Y] [CompactSpace Y]
   [Nonempty Y]
 
-/-- **A correspondence bounds the Gromov–Hausdorff distance.** For compact nonempty metric
-spaces and a correspondence `C`, `d_GH(X, Y) ≤ distortion C / 2` (the distortion is finite,
-by `distortion_ne_top`). The gluing argument follows Mathlib's
-`GromovHausdorff.ghDist_le_of_approx_subsets`: the two projections of the correspondence, as maps
-on `C`, are the gluing maps of `glueMetricApprox`. -/
+/-- *A correspondence bounds the Gromov–Hausdorff distance.* For compact nonempty metric spaces and
+a correspondence {lean}`C`, $`d_{\mathrm{GH}}(X, Y) \le \operatorname{distortion}(C) / 2` (the
+distortion is finite, by {name}`distortion_ne_top`). The gluing argument follows Mathlib's
+{name}`GromovHausdorff.ghDist_le_of_approx_subsets`: the two projections of the correspondence, as
+maps on {lean}`C`, are the gluing maps of {name}`glueMetricApprox`. -/
 theorem ghDist_le_toReal_distortion_div_two {C : Set (X × Y)} (hC : IsCorrespondence C) :
     ghDist X Y ≤ (distortion C).toReal / 2 := by
   refine le_of_forall_pos_le_add fun δ hδ ↦ ?_
@@ -346,9 +352,9 @@ theorem ghDist_le_toReal_distortion_div_two {C : Set (X × Y)} (hC : IsCorrespon
     exact ⟨Sum.inl x, mem_range_self x, (dist_comm (Sum.inr y : X ⊕ Y) _ ▸ hglue ⟨(x, y), hx⟩).le⟩
 
 variable (X Y) in
-/-- **Correspondences compute the Gromov–Hausdorff distance.** For compact nonempty metric
-spaces, `d_GH(X, Y)` is half the infimum of the distortions of the correspondences between
-`X` and `Y`. -/
+/-- *Correspondences compute the Gromov–Hausdorff distance.* For compact nonempty metric spaces,
+$`d_{\mathrm{GH}}(X, Y)` is half the infimum of the distortions of the correspondences between
+{lean}`X` and {lean}`Y`. -/
 theorem ghDist_eq_iInf_distortion :
     ENNReal.ofReal (ghDist X Y) =
       (⨅ (C : Set (X × Y)) (_ : IsCorrespondence C), distortion C) / 2 := by
@@ -371,13 +377,13 @@ open Filter
 open scoped Topology
 
 /-- Selections of correspondences whose distortion tends to zero between compact metric spaces
-converge uniformly, along an ultrafilter finer than the given nontrivial filter, to an isometry
-of one whole carrier onto the other. The selections are arbitrary functions whose graphs lie in the
+converge uniformly, along an ultrafilter finer than the given nontrivial filter, to an isometry of
+one whole carrier onto the other. The selections are arbitrary functions whose graphs lie in the
 correspondences; both graph membership and the correspondence property hold eventually along the
 given filter. The marked uniqueness theorem
-`TauCeti.exists_isometryEquiv_of_forall_marked_distortion_lt` is a corollary. Adapted from the
-frenzymath formalization by Axel Delaval, Zhiyuan Zhang and Leheng Chen; see Morgan–Tian, Section 5,
-and Kleiner–Lott, Theorem 41.2. -/
+{name (scope := "TauCeti.Topology.MetricSpace.GromovHausdorff.Marked.Uniqueness")}`TauCeti.exists_isometryEquiv_of_forall_marked_distortion_lt`
+is a corollary. Adapted from the frenzymath formalization by Axel Delaval, Zhiyuan Zhang and Leheng
+Chen; see Morgan–Tian, Section 5, and Kleiner–Lott, Theorem 41.2. -/
 theorem exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion
     {ι : Type*} [MetricSpace X] [CompactSpace X]
     [MetricSpace Y] [CompactSpace Y] {l : Filter ι} [l.NeBot]

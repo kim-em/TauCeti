@@ -11,26 +11,35 @@ public import Mathlib.Topology.Order.Compact
 
 import Mathlib.Topology.Sequences
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sigma-compactness of ordered pseudo-metrizable spaces
 
 In a pseudo-metrizable setting, σ-compactness gives second countability, which Mathlib's
-measurability of countable suprema (`Measurable.iSup`, `Measurable.sSup`) requires. Such state
-spaces therefore need no separate countability hypothesis for those measurability arguments.
+measurability of countable suprema
+({name (scope := "Mathlib.MeasureTheory.Constructions.BorelSpace.Order")}`Measurable.iSup`,
+{name (scope := "Mathlib.MeasureTheory.Constructions.BorelSpace.Order")}`Measurable.sSup`) requires.
+Such state spaces therefore need no separate countability hypothesis for those measurability
+arguments.
 
-The main results are `TauCeti.isSigmaCompact_Ici_of_compactIccSpace`, giving σ-compactness of a
-closed upper ray, and `TauCeti.sigmaCompactSpace_of_compactIccSpace`, giving σ-compactness of the
-whole space. Both apply to pseudo-metrizable linearly ordered spaces with compact closed intervals.
+The main results are {forward}`TauCeti.isSigmaCompact_Ici_of_compactIccSpace`, giving σ-compactness
+of a closed upper ray, and {forward}`TauCeti.sigmaCompactSpace_of_compactIccSpace`, giving
+σ-compactness of the whole space. Both apply to pseudo-metrizable linearly ordered spaces with
+compact closed intervals.
 
 ## Implementation notes
 
-If a sequence is cofinal above a point `a`, its compact intervals `Icc a (u n)` cover `Ici a`.
-Otherwise every sequence has a strict upper bound, so every sequence in `Ici a` lies in a compact
-closed interval. Mathlib's `IsCompact.tendsto_subseq` then makes the ray sequentially compact, and
-`IsSeqCompact.isCompact` makes it compact. Order duality gives the same result for `Iic a`, whose
-union with `Ici a` is the whole space; the two rays are combined by Tau Ceti's
-`IsSigmaCompact.union`. The empty space is compact and needs no covering argument.
+If a sequence is cofinal above a point $`a`, its compact intervals $`\operatorname{Icc}(a, u(n))`
+cover $`\operatorname{Ici}(a)`. Otherwise every sequence has a strict upper bound, so every sequence
+in $`\operatorname{Ici}(a)` lies in a compact closed interval. Mathlib's
+{name}`IsCompact.tendsto_subseq` then makes the ray sequentially compact, and
+{name}`IsSeqCompact.isCompact` makes it compact. Order duality gives the same result for
+$`\operatorname{Iic}(a)`, whose union with $`\operatorname{Ici}(a)` is the whole space; the two rays
+are combined by Tau Ceti's {name}`IsSigmaCompact.union`. The empty space is compact and needs no
+covering argument.
 -/
 
 public section

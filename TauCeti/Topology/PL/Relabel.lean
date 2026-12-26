@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Module.ExtendByZero
 public import TauCeti.Topology.PL.Map
 
+set_option doc.verso true
+
 /-!
 # Piecewise-linear coordinate formulas under injective relabeling
 
@@ -20,7 +22,7 @@ maps for their product topologies.
 This is the coordinate transport needed to compare PL maps of polyhedra described on
 different ambient vertex sets, including a common enlarged set used for stellar moves.
 
-Reference: Rourke–Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 1–2.
+Reference: Rourke–Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 1–2.
 -/
 
 public section

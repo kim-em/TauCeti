@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Analysis.Convex.PathConnected
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic segments as points of path space
 
-The path space of a topological space `X` is `C(I, X)`, the continuous maps from the unit interval
-with the compact-open topology; when `X` is a pseudometric space, as below, this is the topology of
-uniform convergence since the domain is compact.
-This file singles out the geodesic segments inside it: `TauCeti.geodesicPaths X` is the set of
-paths `γ` with `dist (γ s) (γ t) = |s - t| * dist (γ 0) (γ 1)`. These are exactly the restrictions
-to `[0, 1]` of the curves `TauCeti.IsGeodesicSegment` describes, so a pseudometric space is a
-geodesic space exactly when every pair of points is the pair of endpoints of a geodesic path.
+The path space of a topological space $`X` is $`C(I, X)`, the continuous maps from the unit interval
+with the compact-open topology; when $`X` is a pseudometric space, as below, this is the topology of
+uniform convergence since the domain is compact. This file singles out the geodesic segments inside
+it: {forward}`TauCeti.geodesicPaths` of $`X` is the set of paths $`\gamma` with
+$`\operatorname{dist}(\gamma(s), \gamma(t)) = |s - t| \cdot \operatorname{dist}(\gamma(0), \gamma(1))`.
+These are exactly the restrictions to $`[0, 1]` of the curves {name}`TauCeti.IsGeodesicSegment`
+describes, so a pseudometric space is a geodesic space exactly when every pair of points is the pair
+of endpoints of a geodesic path.
 
 The defining identity only involves finitely many evaluations at a time, so the set of geodesic
 paths is closed in path space, and on a metric space so is the relation between a pair of points
@@ -28,32 +32,34 @@ in optimal transport.
 
 ## Main definitions
 
-* `TauCeti.geodesicPaths X`: the geodesic segments of `X`, as a subset of `C(I, X)`.
-* `TauCeti.segmentPath`: the affine segments of a real normed space, as a continuous map from
-  pairs of endpoints to path space.
+* {forward}`TauCeti.geodesicPaths` of $`X`: the geodesic segments of $`X`, as a subset of
+  $`C(I, X)`.
+* {forward}`TauCeti.segmentPath`: the affine segments of a real normed space, as a continuous map
+  from pairs of endpoints to path space.
 
 ## Main results
 
-* `TauCeti.mem_geodesicPaths_iff_isGeodesicSegment`: a path is a geodesic path exactly when its
-  extension to `ℝ` is a geodesic segment between its endpoints.
-* `TauCeti.mem_geodesicPaths_of_lipschitzWith`: a path whose Lipschitz constant is the distance
-  between its endpoints is a geodesic path.
-* `TauCeti.exists_mem_geodesicPaths_iff`: two points are the endpoints of a geodesic path exactly
-  when they are joined by a geodesic segment; `TauCeti.isGeodesicSpace_iff_exists_mem_geodesicPaths`
-  restates the geodesic-space condition this way.
-* `TauCeti.isClosed_geodesicPaths`: the geodesic paths form a closed subset of path space.
-* `TauCeti.isClosed_setOf_mem_geodesicPaths_endpoints`: on a metric space, the relation between a
-  pair of points and the geodesic paths joining them is closed.
-* `TauCeti.segmentPath_mem_geodesicPaths`: the affine segments of a real normed space are geodesic
-  paths.
-* `TauCeti.eq_segmentPath_of_mem_geodesicPaths`: conversely, in a strictly convex real normed
-  space every geodesic path is the affine segment between its endpoints.
+* {forward}`TauCeti.mem_geodesicPaths_iff_isGeodesicSegment`: a path is a geodesic path exactly when
+  its extension to $`\mathbb{R}` is a geodesic segment between its endpoints.
+* {forward}`TauCeti.mem_geodesicPaths_of_lipschitzWith`: a path whose Lipschitz constant is the
+  distance between its endpoints is a geodesic path.
+* {forward}`TauCeti.exists_mem_geodesicPaths_iff`: two points are the endpoints of a geodesic path
+  exactly when they are joined by a geodesic segment;
+  {forward}`TauCeti.isGeodesicSpace_iff_exists_mem_geodesicPaths` restates the geodesic-space
+  condition this way.
+* {forward}`TauCeti.isClosed_geodesicPaths`: the geodesic paths form a closed subset of path space.
+* {forward}`TauCeti.isClosed_setOf_mem_geodesicPaths_endpoints`: on a metric space, the relation
+  between a pair of points and the geodesic paths joining them is closed.
+* {forward}`TauCeti.segmentPath_mem_geodesicPaths`: the affine segments of a real normed space are
+  geodesic paths.
+* {forward}`TauCeti.eq_segmentPath_of_mem_geodesicPaths`: conversely, in a strictly convex real
+  normed space every geodesic path is the affine segment between its endpoints.
 
 ## References
 
 * L. Ambrosio, N. Gigli and G. Savaré, *Gradient Flows in Metric Spaces and in the Space of
   Probability Measures*, Birkhäuser, 2nd ed. 2008, §2.1 and §7.2.
-* C. Villani, *Optimal Transport: Old and New*, Springer 2009, Chapter 7.
+* C. Villani, _Optimal Transport: Old and New_, Springer 2009, Chapter 7.
 -/
 
 public section
@@ -68,10 +74,10 @@ section PseudoMetric
 variable {X : Type*} [PseudoMetricSpace X] {γ : C(I, X)} {x y : X}
 
 variable (X) in
-/-- The *geodesic paths* of `X`: the continuous paths `γ : C(I, X)` with
-`dist (γ s) (γ t) = |s - t| * dist (γ 0) (γ 1)` for all times `s` and `t`. These are the geodesic
-segments from `γ 0` to `γ 1`, parametrised proportionally to arclength, viewed as points of path
-space. -/
+/-- The _geodesic paths_ of {lean}`X`: the continuous paths $`\gamma : C(I, X)` with
+$`\operatorname{dist}(\gamma(s), \gamma(t)) = |s - t| \cdot \operatorname{dist}(\gamma(0), \gamma(1))`
+for all times $`s` and $`t`. These are the geodesic segments from $`\gamma 0` to $`\gamma 1`,
+parametrised proportionally to arclength, viewed as points of path space. -/
 def geodesicPaths : Set C(I, X) :=
   {γ | ∀ s t : I, dist (γ s) (γ t) = |(s : ℝ) - t| * dist (γ 0) (γ 1)}
 
@@ -81,15 +87,15 @@ theorem mem_geodesicPaths_iff :
     γ ∈ geodesicPaths X ↔ ∀ s t : I, dist (γ s) (γ t) = |(s : ℝ) - t| * dist (γ 0) (γ 1) :=
   Iff.rfl
 
-/-- A path is a geodesic path exactly when its extension to `ℝ`, constant outside `[0, 1]`, is a
-geodesic segment between its endpoints. -/
+/-- A path is a geodesic path exactly when its extension to $`\mathbb{R}`, constant outside
+$`[0, 1]`, is a geodesic segment between its endpoints. -/
 theorem mem_geodesicPaths_iff_isGeodesicSegment :
     γ ∈ geodesicPaths X ↔ IsGeodesicSegment (IccExtend zero_le_one γ) (γ 0) (γ 1) := by
   refine ⟨fun h ↦ ⟨IccExtend_left .., IccExtend_right .., fun s hs t ht ↦ ?_⟩, fun h s t ↦ ?_⟩
   · simpa only [IccExtend_of_mem _ _ hs, IccExtend_of_mem _ _ ht] using h ⟨s, hs⟩ ⟨t, ht⟩
   · simpa only [IccExtend_val] using h.dist_eq s s.property t t.property
 
-/-- The restriction to `[0, 1]` of a geodesic segment is a geodesic path. -/
+/-- The restriction to $`[0, 1]` of a geodesic segment is a geodesic path. -/
 theorem IsGeodesicSegment.restrict_mem_geodesicPaths {γ : ℝ → X} (h : IsGeodesicSegment γ x y) :
     (⟨(Icc 0 1).domRestrict γ, h.continuousOn.domRestrict⟩ : C(I, X)) ∈ geodesicPaths X := by
   intro s t
@@ -139,7 +145,7 @@ section Metric
 variable {X : Type*} [MetricSpace X]
 
 /-- The relation between a pair of points of a metric space and the geodesic paths joining them is
-closed in `(X × X) × C(I, X)`. -/
+closed in $`(X \times X) \times C(I, X)`. -/
 theorem isClosed_setOf_mem_geodesicPaths_endpoints :
     IsClosed {q : (X × X) × C(I, X) | q.2 ∈ geodesicPaths X ∧ (q.2 0, q.2 1) = q.1} :=
   (isClosed_geodesicPaths.preimage continuous_snd).inter (isClosed_eq (by fun_prop) (by fun_prop))
@@ -151,16 +157,18 @@ section Normed
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The affine segments of a real normed space, as a continuous map from pairs of endpoints to path
-space: `segmentPath z` is Mathlib's `Path.segment z.1 z.2`, the path
-`t ↦ AffineMap.lineMap z.1 z.2 t` from `z.1` to `z.2`, depending continuously on both endpoints. -/
+space: {name}`segmentPath` applied to $`z` is Mathlib's {name}`Path.segment` from $`z_1` to $`z_2`,
+the path sending $`t` to {name}`AffineMap.lineMap` applied to $`z_1`, $`z_2` and $`t`, depending
+continuously on both endpoints.
+-/
 def segmentPath : C(E × E, C(I, E)) :=
   ContinuousMap.curry
     ⟨fun p : (E × E) × I ↦ Path.segment p.1.1 p.1.2 p.2, by
       simp only [Path.segment_apply, AffineMap.lineMap_apply_module]
       fun_prop⟩
 
-/-- `segmentPath z` is Mathlib's straight-line path `Path.segment z.1 z.2`, so the `Path.segment`
-API applies to it. -/
+/-- {lean}`segmentPath z` is Mathlib's straight-line path {lean}`Path.segment z.1 z.2`, so the
+{name}`Path.segment` API applies to it. -/
 theorem segmentPath_eq_segment (z : E × E) :
     segmentPath z = (Path.segment z.1 z.2).toContinuousMap :=
   (rfl)

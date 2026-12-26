@@ -9,6 +9,8 @@ public import TauCeti.Topology.LocallyConstant.CharFn
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Filtration
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Eval
 
+set_option doc.verso true
+
 /-!
 # Distributions on locally profinite spaces
 
@@ -18,7 +20,7 @@ Locally constant functions act on distributions by
 multiplication on test functions. A distribution is fixed by the characteristic
 function of a clopen set exactly when it vanishes on test functions vanishing there. The smooth
 part and its compact-support characterization are developed in
-`TauCeti.Topology.LocallyConstant.Distribution.Smooth`.
+{module -checked}`TauCeti.Topology.LocallyConstant.Distribution.Smooth`.
 
 Evaluation on test functions supplies the Dirac distributions. No topology on the coefficient
 semiring, and no continuity condition on the linear functionals, is imposed.
@@ -35,9 +37,9 @@ open TopologicalSpace LocallyConstant
 
 namespace TauCeti
 
-/-- The module of `M`-valued distributions on `X` over `R`: linear maps from the compactly
-supported locally constant scalar functions. The synonym separates the action on test functions
-from any action already present on `M`. -/
+/-- The module of {lean}`M`-valued distributions on {lean}`X` over {lean}`R`: linear maps from the
+compactly supported locally constant scalar functions. The synonym separates the action on test
+functions from any action already present on {lean}`M`. -/
 -- The module compiler needs the synonym exposed to compile its inherited operations.
 @[expose] def LocallyConstantDistribution (R X M : Type*) [CommSemiring R] [TopologicalSpace X]
     [AddCommMonoid M] [Module R M] :=
@@ -124,14 +126,14 @@ instance : IsScalarTower R (LocallyConstant X R) (LocallyConstantDistribution R 
     exact congrArg μ (compactlySupported.ext fun x => by simp [mul_left_comm, mul_comm])
 
 variable (R M) in
-/-- The submodule of distributions vanishing on all test functions that vanish on `K`.
-It is the kernel of restriction to the submodule of test functions supported in `Kᶜ`. -/
+/-- The submodule of distributions vanishing on all test functions that vanish on {lean}`K`.
+It is the kernel of restriction to the submodule of test functions supported in $`K^c`. -/
 def supportedOn (K : Set X) : Submodule R (LocallyConstantDistribution R X M) :=
   (LinearMap.ker (LinearMap.domRestrict' ((compactlySupportedIn R R Kᶜ).comap
     (compactlySupported R X R).subtype))).comap (equivLinearMap R X M).toLinearMap
 
-/-- A distribution is supported on `K` when it vanishes on every test function that vanishes
-on `K`. For closed `K` this is the usual support condition. -/
+/-- A distribution is supported on {lean}`K` when it vanishes on every test function that vanishes
+on {lean}`K`. For closed {lean}`K` this is the usual support condition. -/
 def IsSupportedOn (μ : LocallyConstantDistribution R X M) (K : Set X) : Prop :=
   μ ∈ supportedOn R M K
 
@@ -177,7 +179,7 @@ theorem IsSupportedOn.smul {μ : LocallyConstantDistribution R X M} {K : Set X}
   exact hμ _ fun x hx => by simp [hf x hx]
 
 variable (R) in
-/-- The Dirac distribution at `x`, given by evaluation of test functions at `x`. -/
+/-- The Dirac distribution at {lean}`x`, given by evaluation of test functions at {lean}`x`. -/
 def dirac (x : X) : LocallyConstantDistribution R X R :=
   (equivLinearMap R X R).symm (compactlySupported.evalₗ R R x)
 
@@ -257,7 +259,7 @@ theorem charFn_smul_eq_iff (μ : LocallyConstantDistribution R X M) {K : Set X}
       _ = μ (g + g') := (map_add μ g g').symm
       _ = μ f := congrArg μ hsum
 
-/-- Multiplication by `1_U` fixes a distribution exactly when it is supported on `U`. -/
+/-- Multiplication by $`1_U` fixes a distribution exactly when it is supported on {lean}`U`. -/
 @[simp]
 theorem compactOpen_charFn_smul_eq_iff [T2Space X]
     (μ : LocallyConstantDistribution R X M) (U : CompactOpens X) :

@@ -7,17 +7,22 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense families of vectors under invertible matrices
 
-If `g : E → A` has dense range in a topological semiring `A`, then the coordinate vectors `g ∘ γ`,
-`γ : ι → E`, are dense in `ι → A`, and so are their images `P *ᵥ (g ∘ γ)` under any invertible
-matrix `P`, since `v ↦ P *ᵥ v` is a continuous surjection.
+If $`g : E \to A` has dense range in a topological semiring $`A`, then the coordinate vectors
+$`g \circ \gamma`, $`\gamma : \iota \to E`, are dense in $`\iota \to A`, and so are their images
+$`P *_v (g \circ \gamma)` under any invertible matrix $`P`, since $`v \mapsto P *_v v` is a
+continuous surjection.
 
 ## Main results
 
-* `DenseRange.mulVec_comp`: `γ ↦ P *ᵥ (g ∘ γ)` has dense range for `P : GL ι A`.
+* {forward}`DenseRange.mulVec_comp`: $`\gamma \mapsto P *_v (g \circ \gamma)` has dense range for
+  $`P : \operatorname{GL} \iota A`.
 -/
 
 public section

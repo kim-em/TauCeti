@@ -8,38 +8,46 @@ module
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Instances.AddCircle.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on an additive circle read on the underlying group
 
-A function `g` on `AddCircle p` gives the function `t ↦ g t` on `𝕜` by composing with the quotient
-map `𝕜 → AddCircle p`. This file records that this function is `p`-periodic, and continuous when
-`g` is, and that continuous maps on `AddCircle p` agreeing at every element of `𝕜` are equal;
-a continuous family of such maps is jointly continuous on the parameter space times `𝕜`.
-Conversely, a bijection of `𝕜 × Y` commuting with the translation by `p` in the first coordinate
-descends to a bijection of `AddCircle p × Y`, a map of `AddCircle p × Y` with a continuous
-lift to `𝕜 × Y` is continuous, and a jointly continuous family on `𝕜 × Y`, `p`-periodic in the
-first variable, descends to a continuous map on `AddCircle p × Y`, or, curried, to a continuous
-path of continuous maps on `AddCircle p`.
+A function $`g` on $`\operatorname{AddCircle}(p)` gives the function $`t \mapsto g t` on
+$`\mathbb{k}` by composing with the quotient map $`\mathbb{k} \to \operatorname{AddCircle}(p)`. This
+file records that this function is $`p`-periodic, and continuous when $`g` is, and that continuous
+maps on $`\operatorname{AddCircle}(p)` agreeing at every element of $`\mathbb{k}` are equal; a
+continuous family of such maps is jointly continuous on the parameter space times $`\mathbb{k}`.
+Conversely, a bijection of $`\mathbb{k} \times Y` commuting with the translation by $`p` in the
+first coordinate descends to a bijection of $`\operatorname{AddCircle}(p) \times Y`, a map of
+$`\operatorname{AddCircle}(p) \times Y` with a continuous lift to $`\mathbb{k} \times Y` is
+continuous, and a jointly continuous family on $`\mathbb{k} \times Y`, $`p`-periodic in the first
+variable, descends to a continuous map on $`\operatorname{AddCircle}(p) \times Y`, or, curried, to a
+continuous path of continuous maps on $`\operatorname{AddCircle}(p)`.
 
 ## Main results
 
-* `TauCeti.AddCircle.periodic_comp_coe`: `t ↦ g t` is `p`-periodic.
-* `TauCeti.AddCircle.continuous_comp_coe`: `t ↦ g t` is continuous for a continuous `g`.
-* `TauCeti.AddCircle.continuousMap_ext_coe`: continuous maps on `AddCircle p` are determined by
-  their values at elements of `𝕜`.
-* `TauCeti.AddCircle.continuous_uncurry_apply_coe`: a continuous family of continuous maps on
-  `AddCircle p`, read on `𝕜`, is jointly continuous.
-* `AddCircle.prodEquivOfLift`: the bijection of `AddCircle p × Y` induced by a bijection of
-  `𝕜 × Y` that commutes with the translation by `p`.
-* `AddCircle.continuous_of_lift`: a map between additive circles with a continuous lift
+* {forward}`TauCeti.AddCircle.periodic_comp_coe`: $`t \mapsto g t` is $`p`-periodic.
+* {forward}`TauCeti.AddCircle.continuous_comp_coe`: $`t \mapsto g t` is continuous for a continuous
+  $`g`.
+* {forward}`TauCeti.AddCircle.continuousMap_ext_coe`: continuous maps on
+  $`\operatorname{AddCircle}(p)` are determined by their values at elements of $`\mathbb{k}`.
+* {forward}`TauCeti.AddCircle.continuous_uncurry_apply_coe`: a continuous family of continuous maps
+  on $`\operatorname{AddCircle}(p)`, read on $`\mathbb{k}`, is jointly continuous.
+* {forward}`AddCircle.prodEquivOfLift`: the bijection of $`\operatorname{AddCircle}(p) \times Y`
+  induced by a bijection of $`\mathbb{k} \times Y` that commutes with the translation by $`p`.
+* {forward}`AddCircle.continuous_of_lift`: a map between additive circles with a continuous lift
   between the underlying groups is continuous.
-* `AddCircle.continuous_prod_of_lift`: a map `AddCircle p × Y → AddCircle p × Y'` with a
-  continuous lift `𝕜 × Y → 𝕜 × Y'` is continuous.
-* `AddCircle.liftProd`: a jointly continuous family on `𝕜 × Y`, `p`-periodic in the first
-  variable, as a continuous map on `AddCircle p × Y`.
-* `AddCircle.liftCurry`: a jointly continuous map on `Y × 𝕜`, `p`-periodic in the second
-  variable, as a continuous path `Y → C(AddCircle p, Z)` of loops.
+* {forward}`AddCircle.continuous_prod_of_lift`: a map
+  $`\operatorname{AddCircle}(p) \times Y \to \operatorname{AddCircle}(p) \times Y'` with a
+  continuous lift $`\mathbb{k} \times Y \to \mathbb{k} \times Y'` is continuous.
+* {forward}`AddCircle.liftProd`: a jointly continuous family on $`\mathbb{k} \times Y`,
+  $`p`-periodic in the first variable, as a continuous map on
+  $`\operatorname{AddCircle}(p) \times Y`.
+* {forward}`AddCircle.liftCurry`: a jointly continuous map on $`Y \times \mathbb{k}`, $`p`-periodic
+  in the second variable, as a continuous path $`Y \to C(\operatorname{AddCircle}(p), Z)` of loops.
 -/
 
 public section
@@ -48,22 +56,23 @@ namespace TauCeti.AddCircle
 
 variable {𝕜 : Type*} [AddCommGroup 𝕜] {p : 𝕜} {Y : Type*}
 
-/-- A map on `AddCircle p`, regarded as a map on `𝕜`, is `p`-periodic. -/
+/-- A map on {lean}`AddCircle p`, regarded as a map on {lean}`𝕜`, is {lean}`p`-periodic. -/
 theorem periodic_comp_coe (g : AddCircle p → Y) : Function.Periodic (fun t : 𝕜 => g t) p :=
   fun t => by simp only [AddCircle.coe_add_period]
 
 variable [TopologicalSpace 𝕜] [TopologicalSpace Y]
 
-/-- A continuous map on `AddCircle p`, regarded as a map on `𝕜`, is continuous. -/
+/-- A continuous map on {lean}`AddCircle p`, regarded as a map on {lean}`𝕜`, is continuous. -/
 theorem continuous_comp_coe (g : C(AddCircle p, Y)) : Continuous fun t : 𝕜 => g t :=
   g.continuous.comp (AddCircle.continuous_mk' p)
 
-/-- Two continuous maps on `AddCircle p` are equal if they agree at every element of `𝕜`. -/
+/-- Two continuous maps on {lean}`AddCircle p` are equal if they agree at every element of
+{lean}`𝕜`. -/
 theorem continuousMap_ext_coe {g g' : C(AddCircle p, Y)} (h : ∀ t : 𝕜, g t = g' t) : g = g' :=
   ContinuousMap.ext <| QuotientAddGroup.mk_surjective.forall.2 h
 
-/-- A continuous family `M` of continuous maps on a locally compact `AddCircle p`, read on `𝕜`, is
-jointly continuous in the parameter and the point of `𝕜`. -/
+/-- A continuous family {lean}`M` of continuous maps on a locally compact {lean}`AddCircle p`, read
+on {lean}`𝕜`, is jointly continuous in the parameter and the point of {lean}`𝕜`. -/
 theorem continuous_uncurry_apply_coe [LocallyCompactSpace (AddCircle p)] {X : Type*}
     [TopologicalSpace X] {M : X → C(AddCircle p, Y)} (hM : Continuous M) :
     Continuous (Function.uncurry fun (x : X) (t : 𝕜) ↦ M x t) :=
@@ -76,22 +85,24 @@ namespace AddCircle
 
 variable {𝕜 : Type*} [AddCommGroup 𝕜] {p : 𝕜} {Y : Type*}
 
-/-- The inverse of a bijection `e` of `𝕜 × Y` that commutes with the translation by `p` in the
-first coordinate commutes with it as well. -/
+/-- The inverse of a bijection {lean}`e` of $`\mathbb{k} \times Y` that commutes with the
+translation by {lean}`p` in the first coordinate commutes with it as well. -/
 private theorem symm_add_period_of_lift (e : 𝕜 × Y ≃ 𝕜 × Y)
     (he : ∀ (x : 𝕜) y, e (x + p, y) = ((e (x, y)).1 + p, (e (x, y)).2)) (x : 𝕜) (y : Y) :
     e.symm (x + p, y) = ((e.symm (x, y)).1 + p, (e.symm (x, y)).2) :=
   e.symm_apply_eq.2 (by rw [he, Prod.mk.eta, e.apply_symm_apply])
 
-/-- If a map `g` of `𝕜 × Y` commutes with the translation by `p` in the first coordinate, then for
-each `y` the class of `g (x, y)` in `AddCircle p × Y` is `p`-periodic in `x`. -/
+/-- If a map {lean}`g` of $`\mathbb{k} \times Y` commutes with the translation by {lean}`p` in the
+first coordinate, then for each {lean}`y` the class of {lean}`g (x, y)` in {lean}`AddCircle p × Y`
+is {lean}`p`-periodic in {lean}`x`. -/
 private theorem periodic_prod_of_lift {g : 𝕜 × Y → 𝕜 × Y}
     (hg : ∀ (x : 𝕜) y, g (x + p, y) = ((g (x, y)).1 + p, (g (x, y)).2)) (y : Y) :
     Function.Periodic (fun x : 𝕜 ↦ (((g (x, y)).1 : AddCircle p), (g (x, y)).2)) p := fun x ↦ by
   simp [hg]
 
-/-- A bijection `e` of `𝕜 × Y` that commutes with the translation by `p` in the first coordinate
-descends to a bijection of `AddCircle p × Y` (`AddCircle.prodEquivOfLift_coe`). -/
+/-- A bijection {lean}`e` of $`\mathbb{k} \times Y` that commutes with the translation by {lean}`p`
+in the first coordinate descends to a bijection of {lean}`AddCircle p × Y`
+({forward}`AddCircle.prodEquivOfLift_coe`). -/
 def prodEquivOfLift (e : 𝕜 × Y ≃ 𝕜 × Y)
     (he : ∀ (x : 𝕜) y, e (x + p, y) = ((e (x, y)).1 + p, (e (x, y)).2)) :
     AddCircle p × Y ≃ AddCircle p × Y where
@@ -106,15 +117,16 @@ def prodEquivOfLift (e : 𝕜 × Y ≃ 𝕜 × Y)
     induction θ using QuotientAddGroup.induction_on with | H s => ?_
     simp
 
-/-- The bijection `prodEquivOfLift e` sends the class of `(x, y)` to the class of `e (x, y)`. -/
+/-- The bijection {lean}`prodEquivOfLift e` sends the class of $`(x, y)` to the class of
+{lean}`e (x, y)`. -/
 @[simp]
 theorem prodEquivOfLift_coe (e : 𝕜 × Y ≃ 𝕜 × Y)
     (he : ∀ (x : 𝕜) y, e (x + p, y) = ((e (x, y)).1 + p, (e (x, y)).2)) (x : 𝕜) (y : Y) :
     prodEquivOfLift e he ((x : AddCircle p), y) = (((e (x, y)).1 : AddCircle p), (e (x, y)).2) := by
   simp [prodEquivOfLift]
 
-/-- The inverse of `prodEquivOfLift e` sends the class of `(x, y)` to the class of
-`e.symm (x, y)`. -/
+/-- The inverse of {lean}`prodEquivOfLift e` sends the class of $`(x, y)` to the class of
+{lean}`e.symm (x, y)`. -/
 @[simp]
 theorem prodEquivOfLift_symm_coe (e : 𝕜 × Y ≃ 𝕜 × Y)
     (he : ∀ (x : 𝕜) y, e (x + p, y) = ((e (x, y)).1 + p, (e (x, y)).2)) (x : 𝕜) (y : Y) :
@@ -131,8 +143,9 @@ theorem continuous_of_lift [TopologicalSpace 𝕜] {𝕜' : Type*} [AddCommGroup
   rw [(QuotientAddGroup.isQuotientMap_mk _).continuous_iff, hcomp]
   exact continuous_quotient_mk'.comp hF
 
-/-- A map `AddCircle p × Y → AddCircle p × Y'` is continuous when it lifts along the projections
-from `𝕜 × Y` and `𝕜 × Y'` to a continuous map `𝕜 × Y → 𝕜 × Y'`. -/
+/-- A map {lean}`AddCircle p × Y → AddCircle p × Y'` is continuous when it lifts along the
+projections from $`\mathbb{k} \times Y` and $`\mathbb{k} \times Y'` to a continuous map
+$`\mathbb{k} \times Y \to \mathbb{k} \times Y'`. -/
 theorem continuous_prod_of_lift [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] {Y' : Type*}
     [TopologicalSpace Y] [TopologicalSpace Y'] {ψ : AddCircle p × Y → AddCircle p × Y'}
     {G : 𝕜 × Y → 𝕜 × Y'} (hG : Continuous G)
@@ -145,8 +158,9 @@ theorem continuous_prod_of_lift [TopologicalSpace 𝕜] [SeparatelyContinuousAdd
   funext ⟨x, y⟩
   exact hψ x y
 
-/-- **A periodic family on the circle.** A jointly continuous family `f x y`, `p`-periodic in `x`,
-descends to a continuous map on `AddCircle p × Y` (`AddCircle.liftProd_coe`). -/
+/-- *A periodic family on the circle.* A jointly continuous family $`f(x, y)`, {lean}`p`-periodic in
+$`x`, descends to a continuous map on {lean}`AddCircle p × Y` ({forward}`AddCircle.liftProd_coe`).
+-/
 def liftProd [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [TopologicalSpace Y] {Z : Type*}
     [TopologicalSpace Z] (f : 𝕜 → Y → Z) (hf : Continuous (Function.uncurry f))
     (hper : ∀ y, Function.Periodic (f · y) p) : C(AddCircle p × Y, Z) where
@@ -156,7 +170,7 @@ def liftProd [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [Topological
       QuotientAddGroup.isOpenQuotientMap_mk.prodMap IsOpenQuotientMap.id
     exact hq.continuous_comp_iff.1 hf
 
-/-- The descended family `liftProd f` sends the class of `(x, y)` to `f x y`. -/
+/-- The descended family {lean}`liftProd f` sends the class of $`(x, y)` to {lean}`f x y`. -/
 @[simp]
 theorem liftProd_coe [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [TopologicalSpace Y]
     {Z : Type*} [TopologicalSpace Z] (f : 𝕜 → Y → Z) (hf : Continuous (Function.uncurry f))
@@ -164,9 +178,10 @@ theorem liftProd_coe [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [Top
     liftProd f hf hper ((x : AddCircle p), y) = f x y :=
   (hper y).lift_coe x
 
-/-- **A periodic family as a path of loops.** A jointly continuous map `g` on `Y × 𝕜`, `p`-periodic
-in the second variable, gives the continuous path `y ↦ (x ↦ g (y, x))` of continuous maps on
-`AddCircle p` (`AddCircle.liftCurry_apply_coe`). It is `AddCircle.liftProd` with the factors
+/-- *A periodic family as a path of loops.* A jointly continuous map {lean}`g` on
+$`Y \times \mathbb{k}`, {lean}`p`-periodic in the second variable, gives the continuous path
+$`y \mapsto (x \mapsto g (y, x))` of continuous maps on {lean}`AddCircle p`
+({forward}`AddCircle.liftCurry_apply_coe`). It is {name}`AddCircle.liftProd` with the factors
 swapped, curried. -/
 def liftCurry [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [TopologicalSpace Y] {Z : Type*}
     [TopologicalSpace Z] (g : Y × 𝕜 → Z) (hg : Continuous g)
@@ -174,7 +189,7 @@ def liftCurry [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [Topologica
   ((liftProd (fun x y ↦ g (y, x)) (hg.comp continuous_swap) hper).comp
     ContinuousMap.prodSwap).curry
 
-/-- The loop `liftCurry g y` sends the class of `x` to `g (y, x)`. -/
+/-- The loop {lean}`liftCurry g hg hper y` sends the class of {lean}`x` to {lean}`g (y, x)`. -/
 @[simp]
 theorem liftCurry_apply_coe [TopologicalSpace 𝕜] [SeparatelyContinuousAdd 𝕜] [TopologicalSpace Y]
     {Z : Type*} [TopologicalSpace Z] (g : Y × 𝕜 → Z) (hg : Continuous g)

@@ -11,38 +11,44 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Constructions
 import Mathlib.Topology.Algebra.GroupWithZero
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed and rescaled annuli
 
-In any metric space, `rescaledClosedAnnulus` selects points whose distance from the center,
-divided by a positive scale `L`, lies between the given radii. The metric on
-`RescaledClosedAnnulus` also divides the original distance by `L`
-(`dist_rescaledClosedAnnulus`). This is the source space in
-`TauCeti.Topology.MetricSpace.AsymptoticCone.Annulus`.
+In any metric space, {forward (full := TauCeti.rescaledClosedAnnulus)}`rescaledClosedAnnulus`
+selects points whose distance from the center, divided by a positive scale $`L`, lies between the
+given radii. The metric on {forward (full := TauCeti.RescaledClosedAnnulus)}`RescaledClosedAnnulus`
+also divides the original distance by $`L`
+({forward (full := TauCeti.dist_rescaledClosedAnnulus)}`dist_rescaledClosedAnnulus`). This is the
+source space in {module -checked}`TauCeti.Topology.MetricSpace.AsymptoticCone.Annulus`.
 
-The closed annulus `{z | a ≤ dist z c ∧ dist z c ≤ b}` about `c` is compact in a proper space
-(`Metric.isCompact_annulus`), and likewise when it is written with the norm; in a proper normed
-division ring the units in a closed annulus `a ≤ ‖x‖ ≤ b` about `0` with `0 < a` are compact
-(`TauCeti.isCompact_setOf_le_norm_val_le`). Shrinking the radii
-gives a smaller annulus (`TauCeti.setOf_le_norm_sub_le_subset`); in particular
-`a ≤ ‖z - c‖ ≤ b` lies in `a / 2 ≤ ‖z - c‖ ≤ 3b / 2` for radii of any sign
-(`TauCeti.setOf_le_norm_sub_le_subset_half_three_halves`). An annulus of inner radius `a > 0`
-and outer radius `b < R` about `c` lies in the punctured ball of radius `R`
-(`TauCeti.setOf_le_norm_sub_le_subset_ball_sdiff_singleton`), and a closed ball about `z` of
-radius `ρ` lies in the annulus about `c` with radii `‖z - c‖ ∓ ρ`
-(`TauCeti.closedBall_subset_setOf_le_norm_sub_le`).
+The closed annulus
+$`\{z \mid a \le \operatorname{dist}(z, c) \land \operatorname{dist}(z, c) \le b\}` about $`c` is
+compact in a proper space ({forward}`Metric.isCompact_annulus`), and likewise when it is written
+with the norm; in a proper normed division ring the units in a closed annulus $`a \le \|x\| \le b`
+about $`0` with $`0 < a` are compact ({forward}`TauCeti.isCompact_setOf_le_norm_val_le`). Shrinking
+the radii gives a smaller annulus ({forward}`TauCeti.setOf_le_norm_sub_le_subset`); in particular
+$`a \le \|z - c\| \le b` lies in $`a / 2 \le \|z - c\| \le 3b / 2` for radii of any sign
+({forward}`TauCeti.setOf_le_norm_sub_le_subset_half_three_halves`). An annulus of inner radius
+$`a > 0` and outer radius $`b < R` about $`c` lies in the punctured ball of radius $`R`
+({forward}`TauCeti.setOf_le_norm_sub_le_subset_ball_sdiff_singleton`), and a closed ball about $`z`
+of radius $`\rho` lies in the annulus about $`c` with radii $`\|z - c\| \mp \rho`
+({forward}`TauCeti.closedBall_subset_setOf_le_norm_sub_le`).
 
-A map continuous on a closed annulus `a ≤ ‖z - c‖ ≤ b` of a proper real normed space maps it into
-a closed set `S` as soon as its inner sphere goes into an open set `O ⊇ S` and, for each outer
-radius `ρ ≤ b`, mapping the annulus `a ≤ ‖z - c‖ ≤ ρ` into `O` forces mapping it into `S`
-(`TauCeti.mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo`). This is an induction on the outer
-radius: at the smallest radius of a point mapped outside `O`, every point inside is mapped into
-`S`, and so is that point, as a limit along its ray. A variant keeps an annulus inside a chart,
-measuring closeness through a map `ψ` continuous on an open set `s`: if the inner sphere goes near
-`y₀`, and every annulus mapped into the piece of `s` over `closedBall y₀ r` has image within
-`r / 4` of a point `p` mapped near `y₀`, then the whole annulus is mapped into the piece over
-`closedBall y₀ (3 r / 8)` (`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`).
+A map continuous on a closed annulus $`a \le \|z - c\| \le b` of a proper real normed space maps it
+into a closed set $`S` as soon as its inner sphere goes into an open set $`O \supseteq S` and, for
+each outer radius $`\rho \le b`, mapping the annulus $`a \le \|z - c\| \le \rho` into $`O` forces
+mapping it into $`S` ({forward}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo`). This is an
+induction on the outer radius: at the smallest radius of a point mapped outside $`O`, every point
+inside is mapped into $`S`, and so is that point, as a limit along its ray. A variant keeps an
+annulus inside a chart, measuring closeness through a map $`\psi` continuous on an open set $`s`: if
+the inner sphere goes near $`y_0`, and every annulus mapped into the piece of $`s` over
+$`\operatorname{closedBall}(y_0, r)` has image within $`r / 4` of a point $`p` mapped near $`y_0`,
+then the whole annulus is mapped into the piece over $`\operatorname{closedBall}(y_0, 3 r / 8)`
+({forward}`TauCeti.mapsTo_setOf_le_norm_sub_le_of_norm_sub_le`).
 -/
 
 public section
@@ -67,8 +73,8 @@ section Rescaled
 
 variable {X : Type*} [MetricSpace X] {p : X}
 
-/-- The closed source annulus with radii `a, b` after rescaling distances by `1 / L`.
-For positive `L`, its radii in the original metric are `a * L` and `b * L`. -/
+/-- The closed source annulus with radii $`a, b` after rescaling distances by $`1 / L`.
+For positive {lean}`L`, its radii in the original metric are $`a \cdot L` and $`b \cdot L`. -/
 def rescaledClosedAnnulus (p : X) (L a b : ℝ) : Set X :=
   {x | a ≤ dist p x / L ∧ dist p x / L ≤ b}
 
@@ -77,14 +83,14 @@ def rescaledClosedAnnulus (p : X) (L a b : ℝ) : Set X :=
     x ∈ rescaledClosedAnnulus p L a b ↔ a ≤ dist p x / L ∧ dist p x / L ≤ b := Iff.rfl
 
 /-- At positive scale, the zero-inner-radius annulus has the carrier of the source closed ball
-with radius `b * L`. -/
+with radius $`b \cdot L`. -/
 theorem rescaledClosedAnnulus_zero_eq_closedBall {L : ℝ} (hL : 0 < L) (b : ℝ) :
     rescaledClosedAnnulus p L 0 b = closedBall p (b * L) := by
   ext x
   rw [mem_rescaledClosedAnnulus, mem_closedBall, dist_comm x p,
     and_iff_right (div_nonneg dist_nonneg hL.le), div_le_iff₀ hL]
 
-/-- The closed source annulus equipped with distances divided by the positive scale `L`. -/
+/-- The closed source annulus equipped with distances divided by the positive scale {lean}`L`. -/
 @[ext] structure RescaledClosedAnnulus (p : X) (L : ℝ) (_ : 0 < L) (a b : ℝ) where
   /-- The underlying source point. -/
   val : X
@@ -114,8 +120,8 @@ theorem isCompact_setOf_le_norm_sub_le {E : Type*} [SeminormedAddCommGroup E] [P
     (c : E) (a b : ℝ) : IsCompact {z : E | a ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b} := by
   simpa only [dist_eq_norm] using Metric.isCompact_annulus c a b
 
-/-- In a proper normed division ring, the units in a closed annulus `a ≤ ‖x‖ ≤ b` with `0 < a`
-form a compact set: the annulus is compact in `K` and avoids `0`. -/
+/-- In a proper normed division ring, the units in a closed annulus $`a \le \|x\| \le b` with
+$`0 < a` form a compact set: the annulus is compact in {lean}`K` and avoids $`0`. -/
 theorem isCompact_setOf_le_norm_val_le {K : Type*} [NormedDivisionRing K] [ProperSpace K] {a : ℝ}
     (ha : 0 < a) (b : ℝ) :
     IsCompact {x : Kˣ | a ≤ ‖(x : K)‖ ∧ ‖(x : K)‖ ≤ b} := by
@@ -127,22 +133,22 @@ theorem isCompact_setOf_le_norm_val_le {K : Type*} [NormedDivisionRing K] [Prope
   rw [Units.isEmbedding_val₀.isCompact_iff, h]
   simpa only [sub_zero] using isCompact_setOf_le_norm_sub_le (0 : K) a b
 
-/-- The closed annulus `r₁ ≤ ‖z - c‖ ≤ r₂` lies in `a ≤ ‖z - c‖ ≤ b` when `a ≤ r₁` and
-`r₂ ≤ b`. -/
+/-- The closed annulus $`r_1 \le \|z - c\| \le r_2` lies in $`a \le \|z - c\| \le b` when
+$`a \le r_1` and $`r_2 \le b`. -/
 theorem setOf_le_norm_sub_le_subset {E : Type*} [SeminormedAddCommGroup E] {c : E}
     {a b r₁ r₂ : ℝ} (h₁ : a ≤ r₁) (h₂ : r₂ ≤ b) :
     {z : E | r₁ ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ r₂} ⊆ {z : E | a ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b} :=
   fun _ hz ↦ ⟨h₁.trans hz.1, hz.2.trans h₂⟩
 
-/-- The closed annulus `a ≤ ‖z - c‖ ≤ b` lies in the annulus `a / 2 ≤ ‖z - c‖ ≤ 3b / 2`, whatever
-the signs of `a` and `b`. -/
+/-- The closed annulus $`a \le \|z - c\| \le b` lies in the annulus
+$`a / 2 \le \|z - c\| \le 3b / 2`, whatever the signs of {lean}`a` and {lean}`b`. -/
 theorem setOf_le_norm_sub_le_subset_half_three_halves {E : Type*} [SeminormedAddCommGroup E]
     (c : E) (a b : ℝ) :
     {z : E | a ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b} ⊆ {z : E | a / 2 ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ 3 * b / 2} :=
   fun z hz ↦ ⟨by linarith [hz.1, norm_nonneg (z - c)], by linarith [hz.2, norm_nonneg (z - c)]⟩
 
-/-- The closed annulus `a ≤ ‖z - c‖ ≤ b` with `0 < a` and `b < R` lies in the punctured ball
-`ball c R \ {c}`. -/
+/-- The closed annulus $`a \le \|z - c\| \le b` with $`0 < a` and $`b < R` lies in the punctured
+ball {lean}`ball c R \ {c}`. -/
 theorem setOf_le_norm_sub_le_subset_ball_sdiff_singleton {E : Type*} [SeminormedAddCommGroup E]
     {c : E} {a b R : ℝ} (ha : 0 < a) (hbR : b < R) :
     {z : E | a ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ b} ⊆ ball c R \ {c} := by
@@ -152,8 +158,8 @@ theorem setOf_le_norm_sub_le_subset_ball_sdiff_singleton {E : Type*} [Seminormed
   rw [sub_self, norm_zero] at haz
   linarith
 
-/-- The closed ball of radius `ρ` about `z` lies in the closed annulus about `c` with radii
-`‖z - c‖ - ρ` and `‖z - c‖ + ρ`. -/
+/-- The closed ball of radius {lean}`ρ` about {lean}`z` lies in the closed annulus about {lean}`c`
+with radii $`\|z - c\| - \rho` and $`\|z - c\| + \rho`. -/
 theorem closedBall_subset_setOf_le_norm_sub_le {E : Type*} [SeminormedAddCommGroup E] (c z : E)
     (ρ : ℝ) : closedBall z ρ ⊆ {w : E | ‖z - c‖ - ρ ≤ ‖w - c‖ ∧ ‖w - c‖ ≤ ‖z - c‖ + ρ} := by
   intro w hw
@@ -163,11 +169,12 @@ theorem closedBall_subset_setOf_le_norm_sub_le {E : Type*} [SeminormedAddCommGro
   rw [norm_sub_rev z w] at h₁
   exact ⟨by linarith, by linarith⟩
 
-/-- **Induction on the outer radius of an annulus.** Let `f` be continuous on the closed annulus
-`a ≤ ‖z - c‖ ≤ b`, `0 ≤ a`, of a proper real normed space, let `S ⊆ O` with `S` closed and `O`
-open, and let `f` map the inner sphere `‖z - c‖ = a` into `O`. Suppose that for every `ρ ≤ b`,
-whenever `f` maps the annulus `a ≤ ‖z - c‖ ≤ ρ` into `O`, it maps it into `S`. Then `f` maps the
-whole annulus into `S`. -/
+/-- *Induction on the outer radius of an annulus.* Let {lean}`f` be continuous on the closed annulus
+$`a \le \|z - c\| \le b`, $`0 \le a`, of a proper real normed space, let $`S \subseteq O` with
+{lean}`S` closed and {lean}`O` open, and let {lean}`f` map the inner sphere $`\|z - c\| = a` into
+{lean}`O`. Suppose that for every $`\rho \le b`, whenever {lean}`f` maps the annulus
+$`a \le \|z - c\| \le \rho` into {lean}`O`, it maps it into {lean}`S`. Then {lean}`f` maps the whole
+annulus into {lean}`S`. -/
 theorem mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo {E X : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] [TopologicalSpace X] {f : E → X} {c : E} {a b : ℝ}
     {O S : Set X} (ha : 0 ≤ a) (hO : IsOpen O) (hS : IsClosed S) (hSO : S ⊆ O)
@@ -213,13 +220,16 @@ theorem mapsTo_setOf_le_norm_sub_le_of_forall_mapsTo {E X : Type*} [NormedAddCom
     exact hlow _ ht.1 ht.2
   exact hz₁.2 (hSO hfz₁)
 
-/-- **Localization of an annulus.** Let `s ⊆ X` be open and `ψ : X → W` continuous on `s`, with the
-piece `s ∩ ψ⁻¹ (closedBall y₀ (3 r / 8))` closed, `r > 0`, and let `f` be continuous on the closed
-annulus `a ≤ ‖z - c‖ ≤ b`, `a ≥ 0`. Suppose that `f` maps a point `p` into
-`s ∩ ψ⁻¹ (ball y₀ (r / 8))` and the inner sphere `‖z - c‖ = a` into `s ∩ ψ⁻¹ (ball y₀ (r / 4))`,
-and that whenever an annulus `a ≤ ‖z - c‖ ≤ ρ`, `ρ ≤ b`, is mapped into `s ∩ ψ⁻¹ (closedBall y₀ r)`,
-its points have images under `ψ ∘ f` within `r / 4` of that of `p`. Then `f` maps the whole annulus
-into `s ∩ ψ⁻¹ (closedBall y₀ (3 r / 8))`. -/
+/-- *Localization of an annulus.* Let $`s \subseteq X` be open and $`\psi : X \to W` continuous on
+{lean}`s`, with the piece $`s \cap \psi^{-1}(\operatorname{closedBall}(y_0, 3 r / 8))` closed,
+$`r > 0`, and let {lean}`f` be continuous on the closed annulus $`a \le \|z - c\| \le b`,
+$`a \ge 0`. Suppose that {lean}`f` maps a point {lean}`p` into
+$`s \cap \psi^{-1}(\operatorname{ball}(y_0, r / 8))` and the inner sphere $`\|z - c\| = a` into
+$`s \cap \psi^{-1}(\operatorname{ball}(y_0, r / 4))`, and that whenever an annulus
+$`a \le \|z - c\| \le \rho`, $`\rho \le b`, is mapped into
+$`s \cap \psi^{-1}(\operatorname{closedBall}(y_0, r))`, its points have images under $`\psi \circ f`
+within $`r / 4` of that of {lean}`p`. Then {lean}`f` maps the whole annulus into
+$`s \cap \psi^{-1}(\operatorname{closedBall}(y_0, 3 r / 8))`. -/
 theorem mapsTo_setOf_le_norm_sub_le_of_norm_sub_le {E X W : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [ProperSpace E] [TopologicalSpace X] [SeminormedAddCommGroup W] {s : Set X}
     (hs : IsOpen s) {ψ : X → W} (hψ : ContinuousOn ψ s) {y₀ : W} {r : ℝ} (hr : 0 < r)

@@ -9,78 +9,88 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.ContinuousOn
 public import TauCeti.Analysis.Convex.Between
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear maps between real topological vector spaces
 
-A map is *piecewise linear* — PL, and piecewise *affine* would be the more honest word — when it
-is affine on each cell of a polyhedral decomposition of its domain. This file builds that
-predicate in the shape the PL structure groupoid needs, and proves the closure properties which
-make it a `Pregroupoid` property: restriction to a subset, locality, invariance under changing the
-map off the set, and closure under composition.
+A map is _piecewise linear_ — PL, and piecewise _affine_ would be the more honest word — when it is
+affine on each cell of a polyhedral decomposition of its domain. This file builds that predicate in
+the shape the PL structure groupoid needs, and proves the closure properties which make it a
+{name (scope := "Mathlib.Geometry.Manifold.StructureGroupoid")}`Pregroupoid` property: restriction
+to a subset, locality, invariance under changing the map off the set, and closure under composition.
 
 ## The shape of the definition
 
 Two predicates are defined, one on top of the other.
 
-* `TauCeti.IsPiecewiseAffineOn f V` says that `V` is covered by *finitely many* convex polyhedra
-  (`TauCeti.IsConvexPolyhedron`) on each of which `f` agrees with a continuous affine map. This is
-  the concrete, cell-by-cell notion.
-* `TauCeti.IsPLOn f s` says that every point of `s` has a neighbourhood *in* `s` on which `f` is
-  piecewise affine in the previous sense. This is the predicate the groupoid uses.
+* {forward}`TauCeti.IsPiecewiseAffineOn` applied to $`f` and $`V` says that $`V` is covered by
+  _finitely many_ convex polyhedra ({name}`TauCeti.IsConvexPolyhedron`) on each of which $`f` agrees
+  with a continuous affine map. This is the concrete, cell-by-cell notion.
+* {forward}`TauCeti.IsPLOn` applied to $`f` and $`s` says that every point of $`s` has a
+  neighbourhood _in_ $`s` on which $`f` is piecewise affine in the previous sense. This is the
+  predicate the groupoid uses.
 
-Both weakenings of the textbook notion of a polyhedral *subdivision* are deliberate, and are what
-make the predicate usable as a `Pregroupoid` property on open subsets of a model space.
+Both weakenings of the textbook notion of a polyhedral _subdivision_ are deliberate, and are what
+make the predicate usable as a
+{name (scope := "Mathlib.Geometry.Manifold.StructureGroupoid")}`Pregroupoid` property on open
+subsets of a model space.
 
-The cells are asked only to *cover* the set, not to be contained in it. A non-closed open subset of
+The cells are asked only to _cover_ the set, not to be contained in it. A non-closed open subset of
 a model space cannot be a locally finite union of the closed polyhedra used here, so a locally
-finite subdivision *of* the set would not exist for the sets the groupoid quantifies over. The
-covering form restricts to subsets for free (`TauCeti.IsPiecewiseAffineOn.mono`).
+finite subdivision _of_ the set would not exist for the sets the groupoid quantifies over. The
+covering form restricts to subsets for free ({forward}`TauCeti.IsPiecewiseAffineOn.mono`).
 
 Finiteness is asked for only near each point. A piecewise-linear map may genuinely have infinitely
-many pieces — a breakpoint at every integer, say — so a globally finite decomposition is not a
-local condition, and `Pregroupoid.locality` demands one. Local finiteness is the textbook remedy,
-and it implies the present predicate: a family that is locally finite along the set is, by
-definition, finite on a small enough neighbourhood of each of the set's points.
-`TauCeti.isPLOn_of_locallyFinite` records that implication, in this direction only — no converse
-is proved, and none is claimed — and it is the bridge from a triangulation, which supplies exactly
-such a family of affine pieces.
+many pieces — a breakpoint at every integer, say — so a globally finite decomposition is not a local
+condition, and {name (scope := "Mathlib.Geometry.Manifold.StructureGroupoid")}`Pregroupoid.locality`
+demands one. Local finiteness is the textbook remedy, and it implies the present predicate: a family
+that is locally finite along the set is, by definition, finite on a small enough neighbourhood of
+each of the set's points. {forward}`TauCeti.isPLOn_of_locallyFinite` records that implication, in
+this direction only — no converse is proved, and none is claimed — and it is the bridge from a
+triangulation, which supplies exactly such a family of affine pieces.
 
 ## Main definitions
 
-* `TauCeti.IsPiecewiseAffineOn`: a finite polyhedral decomposition on whose cells the map is
-  affine.
-* `TauCeti.IsPLOn`: the localisation of the previous predicate, the piecewise-linear property.
-* `TauCeti.IsPLWithinAt`: its germ at a point, the property lifted to charted spaces in
-  `TauCeti.Geometry.Manifold.PLGroupoid.Map` to define PL maps between PL manifolds.
+* {forward}`TauCeti.IsPiecewiseAffineOn`: a finite polyhedral decomposition on whose cells the map
+  is affine.
+* {forward}`TauCeti.IsPLOn`: the localisation of the previous predicate, the piecewise-linear
+  property.
+* {forward}`TauCeti.IsPLWithinAt`: its germ at a point, the property lifted to charted spaces in
+  {module -checked}`TauCeti.Geometry.Manifold.PLGroupoid.Map` to define PL maps between PL
+  manifolds.
 
 ## Main results
 
-* `TauCeti.isPiecewiseAffineOn_of_finite` and `TauCeti.isPLOn_of_locallyFinite`: the two
-  constructors, from a cover indexed by an arbitrary finite type and from one that is locally
-  finite along the set.
-* `TauCeti.IsPLOn.continuousOn`: a piecewise-linear map is continuous. This is the "PL implies
-  Top" content; the cells are closed and locally finite in number, so continuity is a pasting
-  argument.
-* `TauCeti.IsPLOn.mono`, `TauCeti.IsPLOn.congr`, `TauCeti.isPLOn_of_locally`,
-  `TauCeti.IsPLOn.comp`: the four closure properties a `Pregroupoid` property must have.
-* `TauCeti.isPiecewiseAffineOn_of_inter_of_inter`, `TauCeti.isPLOn_of_inter_of_inter`: a map
-  piecewise affine, or piecewise linear, on the two parts of a set cut by two convex polyhedra
-  covering it is so on the whole set.
-* `TauCeti.isPLOn_iff_forall_isPLWithinAt`, `TauCeti.isPLWithinAt_inter`,
-  `TauCeti.IsPLWithinAt.congr`, `TauCeti.IsPLWithinAt.comp`: the germ form and the closure
-  properties which make it a local invariant property of charted spaces.
-* `ContinuousAffineMap.isPLOn_affineGraph`: the graph of a continuous affine map is piecewise
-  affine on every subset of its domain.
-* `TauCeti.IsPLOn.exists_eqOn_Icc`: a piecewise-linear map of the line is affine on each side of
-  every point of the interior of its domain.
-* `TauCeti.IsPLOn.exists_image_Icc_eq_affineSegment`: near each point, an injective
+* {forward}`TauCeti.isPiecewiseAffineOn_of_finite` and {forward}`TauCeti.isPLOn_of_locallyFinite`:
+  the two constructors, from a cover indexed by an arbitrary finite type and from one that is
+  locally finite along the set.
+* {forward}`TauCeti.IsPLOn.continuousOn`: a piecewise-linear map is continuous. This is the "PL
+  implies Top" content; the cells are closed and locally finite in number, so continuity is a
+  pasting argument.
+* {forward}`TauCeti.IsPLOn.mono`, {forward}`TauCeti.IsPLOn.congr`,
+  {forward}`TauCeti.isPLOn_of_locally`, {forward}`TauCeti.IsPLOn.comp`: the four closure properties
+  a {name (scope := "Mathlib.Geometry.Manifold.StructureGroupoid")}`Pregroupoid` property must have.
+* {forward}`TauCeti.isPiecewiseAffineOn_of_inter_of_inter`,
+  {forward}`TauCeti.isPLOn_of_inter_of_inter`: a map piecewise affine, or piecewise linear, on the
+  two parts of a set cut by two convex polyhedra covering it is so on the whole set.
+* {forward}`TauCeti.isPLOn_iff_forall_isPLWithinAt`, {forward}`TauCeti.isPLWithinAt_inter`,
+  {forward}`TauCeti.IsPLWithinAt.congr`, {forward}`TauCeti.IsPLWithinAt.comp`: the germ form and the
+  closure properties which make it a local invariant property of charted spaces.
+* {forward}`ContinuousAffineMap.isPLOn_affineGraph`: the graph of a continuous affine map is
+  piecewise affine on every subset of its domain.
+* {forward}`TauCeti.IsPLOn.exists_eqOn_Icc`: a piecewise-linear map of the line is affine on each
+  side of every point of the interior of its domain.
+* {forward}`TauCeti.IsPLOn.exists_image_Icc_eq_affineSegment`: near each point, an injective
   piecewise-linear curve is two segments from the image of the point, meeting only there.
-* `TauCeti.isPLOn_abs` and `TauCeti.not_exists_continuousAffineMap_eq_abs`: the absolute value is
-  piecewise linear and is not affine, so the predicate is strictly weaker than affineness.
+* {forward}`TauCeti.isPLOn_abs` and {forward}`TauCeti.not_exists_continuousAffineMap_eq_abs`: the
+  absolute value is piecewise linear and is not affine, so the predicate is strictly weaker than
+  affineness.
 
 The piecewise-linear groupoid built from it lives in
-`TauCeti/Geometry/Manifold/PLGroupoid/Basic.lean`.
+{module -checked}`TauCeti.Geometry.Manifold.PLGroupoid.Basic`.
 -/
 
 public section
@@ -94,8 +104,8 @@ variable {E F G : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
   {f f' : E → F} {g : F → G} {s t V W : Set E}
 
-/-- `IsPiecewiseAffineOn f V` says that the set `V` is covered by finitely many convex polyhedra
-on each of which the map `f` agrees with a continuous affine map. -/
+/-- {lean}`IsPiecewiseAffineOn f V` says that the set {lean}`V` is covered by finitely many convex
+polyhedra on each of which the map {lean}`f` agrees with a continuous affine map. -/
 def IsPiecewiseAffineOn (f : E → F) (V : Set E) : Prop :=
   ∃ (n : ℕ) (C : Fin n → Set E) (A : Fin n → (E →ᴬ[ℝ] F)),
     (∀ i, IsConvexPolyhedron (C i)) ∧ V ⊆ ⋃ i, C i ∧ ∀ i, EqOn f (A i) (V ∩ C i)
@@ -107,8 +117,8 @@ theorem isPiecewiseAffineOn_iff :
         (∀ i, IsConvexPolyhedron (C i)) ∧ V ⊆ ⋃ i, C i ∧
           ∀ i, EqOn f (A i) (V ∩ C i) := Iff.rfl
 
-/-- The constructor of `TauCeti.IsPiecewiseAffineOn` for a cover indexed by an arbitrary finite
-type, rather than by `Fin n`. -/
+/-- The constructor of {name}`TauCeti.IsPiecewiseAffineOn` for a cover indexed by an arbitrary
+finite type, rather than by {forward_lean}`Fin n`. -/
 theorem isPiecewiseAffineOn_of_finite {ι : Type*} [Finite ι] {C : ι → Set E}
     {A : ι → (E →ᴬ[ℝ] F)} (hC : ∀ i, IsConvexPolyhedron (C i)) (hcov : V ⊆ ⋃ i, C i)
     (heq : ∀ i, EqOn f (A i) (V ∩ C i)) : IsPiecewiseAffineOn f V := by
@@ -129,9 +139,10 @@ theorem IsPiecewiseAffineOn.mono (h : IsPiecewiseAffineOn f V) (hWV : W ⊆ V) :
   obtain ⟨n, C, A, hC, hcov, heq⟩ := h
   exact ⟨n, C, A, hC, hWV.trans hcov, fun i => (heq i).mono (inter_subset_inter_left _ hWV)⟩
 
-/-- **Gluing along a polyhedral split.** If the convex polyhedra `P` and `Q` cover `V` and `f` is
-piecewise affine on the two parts `V ∩ P` and `V ∩ Q`, then it is piecewise affine on `V`: the
-cells of the two decompositions, cut down by `P` and by `Q`, decompose `V`. -/
+/-- *Gluing along a polyhedral split.* If the convex polyhedra {lean}`P` and {lean}`Q` cover
+{lean}`V` and {lean}`f` is piecewise affine on the two parts $`V \cap P` and $`V \cap Q`, then it is
+piecewise affine on {lean}`V`: the cells of the two decompositions, cut down by {lean}`P` and by
+{lean}`Q`, decompose {lean}`V`. -/
 theorem isPiecewiseAffineOn_of_inter_of_inter {P Q : Set E} (hP : IsConvexPolyhedron P)
     (hQ : IsConvexPolyhedron Q) (hV : V ⊆ P ∪ Q) (hfP : IsPiecewiseAffineOn f (V ∩ P))
     (hfQ : IsPiecewiseAffineOn f (V ∩ Q)) : IsPiecewiseAffineOn f V := by
@@ -182,8 +193,9 @@ theorem IsPiecewiseAffineOn.continuousOn (h : IsPiecewiseAffineOn f V) : Continu
 /-- Piecewise affine maps compose: refine the cells of the source decomposition by pulling the
 cells of the target decomposition back along the affine pieces.
 
-No continuity is needed here, because the refined cover is honest: the affine piece of `f` on a
-source cell agrees with `f` there, so it lands in the same target cell that `f` does. -/
+No continuity is needed here, because the refined cover is honest: the affine piece of {lean}`f` on
+a source cell agrees with {lean}`f` there, so it lands in the same target cell that {lean}`f` does.
+-/
 theorem IsPiecewiseAffineOn.comp {W : Set F} (hg : IsPiecewiseAffineOn g W)
     (hf : IsPiecewiseAffineOn f V) (hmap : MapsTo f V W) : IsPiecewiseAffineOn (g ∘ f) V := by
   obtain ⟨n, C, A, hC, hcov, heq⟩ := hf
@@ -202,9 +214,9 @@ theorem IsPiecewiseAffineOn.comp {W : Set F} (hg : IsPiecewiseAffineOn g W)
     rw [Function.comp_apply, hfy, ContinuousAffineMap.comp_apply]
     exact hDeq j hmem
 
-/-- `IsPLOn f s` says that the map `f` is *piecewise linear* on the set `s`: every point of `s`
-has a neighbourhood in `s` covered by finitely many convex polyhedra on each of which `f` agrees
-with a continuous affine map. -/
+/-- {lean}`IsPLOn f s` says that the map {lean}`f` is _piecewise linear_ on the set {lean}`s`: every
+point of {lean}`s` has a neighbourhood in {lean}`s` covered by finitely many convex polyhedra on
+each of which {lean}`f` agrees with a continuous affine map. -/
 def IsPLOn (f : E → F) (s : Set E) : Prop :=
   ∀ x ∈ s, ∃ V ∈ 𝓝[s] x, IsPiecewiseAffineOn f V
 
@@ -212,8 +224,9 @@ def IsPLOn (f : E → F) (s : Set E) : Prop :=
 theorem isPLOn_iff :
     IsPLOn f s ↔ ∀ x ∈ s, ∃ V ∈ 𝓝[s] x, IsPiecewiseAffineOn f V := Iff.rfl
 
-/-- **Gluing along a polyhedral split.** If the convex polyhedra `P` and `Q` cover `s` and `f` is
-piecewise linear on the two parts `s ∩ P` and `s ∩ Q`, then it is piecewise linear on `s`. -/
+/-- *Gluing along a polyhedral split.* If the convex polyhedra {lean}`P` and {lean}`Q` cover
+{lean}`s` and {lean}`f` is piecewise linear on the two parts $`s \cap P` and $`s \cap Q`, then it is
+piecewise linear on {lean}`s`. -/
 theorem isPLOn_of_inter_of_inter {P Q : Set E} (hP : IsConvexPolyhedron P)
     (hQ : IsConvexPolyhedron Q) (hs : s ⊆ P ∪ Q) (hfP : IsPLOn f (s ∩ P))
     (hfQ : IsPLOn f (s ∩ Q)) : IsPLOn f s := by
@@ -278,8 +291,8 @@ theorem IsPLOn.continuousOn (h : IsPLOn f s) : ContinuousOn f s := fun x hx => b
   rw [← continuousWithinAt_inter' hV]
   exact (hPA.continuousOn x (mem_of_mem_nhdsWithin hx hV)).mono inter_subset_right
 
-/-- The piecewise-linear property is local: it suffices to have it on a neighbourhood in `s` of
-each point of `s`. -/
+/-- The piecewise-linear property is local: it suffices to have it on a neighbourhood in {lean}`s`
+of each point of {lean}`s`. -/
 theorem isPLOn_of_forall_mem_nhdsWithin (h : ∀ x ∈ s, ∃ V ∈ 𝓝[s] x, IsPLOn f (s ∩ V)) :
     IsPLOn f s := fun x hx => by
   obtain ⟨V, hV, hPL⟩ := h x hx
@@ -287,8 +300,9 @@ theorem isPLOn_of_forall_mem_nhdsWithin (h : ∀ x ∈ s, ∃ V ∈ 𝓝[s] x, I
   rw [nhdsWithin_inter_of_mem' hV] at hW
   exact ⟨W, hW, hPA⟩
 
-/-- The piecewise-linear property is local, in the form the `Pregroupoid` locality axiom asks
-for: it suffices to have it on the trace of an open neighbourhood of each point of `s`. -/
+/-- The piecewise-linear property is local, in the form the
+{name (scope := "Mathlib.Geometry.Manifold.StructureGroupoid")}`Pregroupoid` locality axiom asks
+for: it suffices to have it on the trace of an open neighbourhood of each point of {lean}`s`. -/
 theorem isPLOn_of_locally (h : ∀ x ∈ s, ∃ V, IsOpen V ∧ x ∈ V ∧ IsPLOn f (s ∩ V)) : IsPLOn f s :=
   isPLOn_of_forall_mem_nhdsWithin fun x hx => by
     obtain ⟨V, hVo, hxV, hPL⟩ := h x hx
@@ -296,9 +310,9 @@ theorem isPLOn_of_locally (h : ∀ x ∈ s, ∃ V, IsOpen V ∧ x ∈ V ∧ IsPL
 
 /-- Piecewise-linear maps compose.
 
-Continuity of `f` (`TauCeti.IsPLOn.continuousOn`) enters here, and only here: it is what shrinks
-the neighbourhood of `x` on which `f` is piecewise affine to one that `f` carries into the
-neighbourhood of `f x` on which `g` is piecewise affine. -/
+Continuity of {lean}`f` ({name}`TauCeti.IsPLOn.continuousOn`) enters here, and only here: it is what
+shrinks the neighbourhood of {lean}`x` on which {lean}`f` is piecewise affine to one that {lean}`f`
+carries into the neighbourhood of {lean}`f x` on which {lean}`g` is piecewise affine. -/
 theorem IsPLOn.comp {t : Set F} (hg : IsPLOn g t) (hf : IsPLOn f s) (hst : s ⊆ f ⁻¹' t) :
     IsPLOn (g ∘ f) s := fun x hx => by
   obtain ⟨V, hV, hPAf⟩ := hf x hx
@@ -309,18 +323,21 @@ theorem IsPLOn.comp {t : Set F} (hg : IsPLOn g t) (hf : IsPLOn f s) (hst : s ⊆
 
 /-! ### Piecewise linearity at a point
 
-The germ form of `TauCeti.IsPLOn`, as `ContDiffWithinAt` is to `ContDiffOn`: `f` is piecewise
-affine on a neighbourhood of `x` within `insert x s`. Asking for `insert x s` rather than `s` pins
-down the value of `f` at `x` even when `x ∉ s`, which is what the lift of the property to charted
-spaces needs (`TauCeti.PLWithinAtProp`). -/
+The germ form of {forward}`TauCeti.IsPLOn`, as
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.Defs")}`ContDiffWithinAt` is to
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.Defs")}`ContDiffOn`: $`f` is piecewise affine on
+a neighbourhood of $`x` within $`\operatorname{insert}(x, s)`. Asking for
+$`\operatorname{insert}(x, s)` rather than $`s` pins down the value of $`f` at $`x` even when
+$`x \notin s`, which is what the lift of the property to charted spaces needs
+({name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Map")}`TauCeti.PLWithinAtProp`). -/
 
-/-- `IsPLWithinAt f s x` says that `f` is piecewise affine on a neighbourhood of `x` within
-`insert x s`. -/
+/-- {lean}`IsPLWithinAt f s x` says that {lean}`f` is piecewise affine on a neighbourhood of
+{lean}`x` within {lean}`insert x s`. -/
 def IsPLWithinAt (f : E → F) (s : Set E) (x : E) : Prop :=
   ∃ V ∈ 𝓝[insert x s] x, IsPiecewiseAffineOn f V
 
-/-- Piecewise linearity at a point, unfolded: a piecewise affine neighbourhood of `x` within `s`
-which contains `x`. -/
+/-- Piecewise linearity at a point, unfolded: a piecewise affine neighbourhood of {lean}`x` within
+{lean}`s` which contains {lean}`x`. -/
 theorem isPLWithinAt_iff {x : E} :
     IsPLWithinAt f s x ↔ ∃ V, x ∈ V ∧ V ∈ 𝓝[s] x ∧ IsPiecewiseAffineOn f V := by
   simp only [IsPLWithinAt, mem_nhdsWithin_insert]
@@ -331,7 +348,8 @@ theorem isPLWithinAt_univ {x : E} :
     IsPLWithinAt f univ x ↔ ∃ V ∈ 𝓝 x, IsPiecewiseAffineOn f V := by
   rw [IsPLWithinAt, insert_eq_of_mem (mem_univ x), nhdsWithin_univ]
 
-/-- A map piecewise linear on `s` is piecewise linear within `s` at each point of `s`. -/
+/-- A map piecewise linear on {lean}`s` is piecewise linear within {lean}`s` at each point of
+{lean}`s`. -/
 theorem IsPLOn.isPLWithinAt {x : E} (h : IsPLOn f s) (hx : x ∈ s) : IsPLWithinAt f s x := by
   rw [IsPLWithinAt, insert_eq_of_mem hx]
   exact h x hx
@@ -346,19 +364,21 @@ theorem _root_.ContinuousAffineMap.isPLWithinAt (A : E →ᴬ[ℝ] F) (s : Set E
     IsPLWithinAt (⇑A) s x :=
   ⟨univ, univ_mem, isPiecewiseAffineOn_continuousAffineMap A univ⟩
 
-/-- A map piecewise linear within `s` at `x` is continuous within `insert x s` at `x`. -/
+/-- A map piecewise linear within {lean}`s` at {lean}`x` is continuous within {lean}`insert x s` at
+{lean}`x`. -/
 theorem IsPLWithinAt.continuousWithinAt_insert {x : E} (h : IsPLWithinAt f s x) :
     ContinuousWithinAt f (insert x s) x := by
   obtain ⟨V, hV, hPA⟩ := h
   exact (hPA.continuousOn x (mem_of_mem_nhdsWithin (mem_insert x s) hV)).mono_of_mem_nhdsWithin hV
 
-/-- A map piecewise linear within `s` at `x` is continuous within `s` at `x`. -/
+/-- A map piecewise linear within {lean}`s` at {lean}`x` is continuous within {lean}`s` at
+{lean}`x`. -/
 theorem IsPLWithinAt.continuousWithinAt {x : E} (h : IsPLWithinAt f s x) :
     ContinuousWithinAt f s x :=
   continuousWithinAt_insert_self.1 h.continuousWithinAt_insert
 
-/-- Piecewise linearity within `s` at `x` passes to any set `t` of which `s` is a neighbourhood
-within at `x`. -/
+/-- Piecewise linearity within {lean}`s` at {lean}`x` passes to any set {lean}`t` of which {lean}`s`
+is a neighbourhood within at {lean}`x`. -/
 theorem IsPLWithinAt.mono_of_mem_nhdsWithin {x : E} (h : IsPLWithinAt f s x)
     (hst : s ∈ 𝓝[t] x) : IsPLWithinAt f t x := by
   obtain ⟨V, hV, hPA⟩ := h
@@ -370,15 +390,15 @@ theorem IsPLWithinAt.mono_of_mem_nhdsWithin {x : E} (h : IsPLWithinAt f s x)
 theorem IsPLWithinAt.mono {x : E} (h : IsPLWithinAt f s x) (hts : t ⊆ s) : IsPLWithinAt f t x :=
   h.mono_of_mem_nhdsWithin (mem_of_superset self_mem_nhdsWithin hts)
 
-/-- Piecewise linearity within `s` at `x` is unchanged by intersecting `s` with a neighbourhood
-of `x`. -/
+/-- Piecewise linearity within {lean}`s` at {lean}`x` is unchanged by intersecting {lean}`s` with a
+neighbourhood of {lean}`x`. -/
 theorem isPLWithinAt_inter {x : E} {u : Set E} (hu : u ∈ 𝓝 x) :
     IsPLWithinAt f (s ∩ u) x ↔ IsPLWithinAt f s x :=
   ⟨fun h => h.mono_of_mem_nhdsWithin (inter_mem self_mem_nhdsWithin (nhdsWithin_le_nhds hu)),
     fun h => h.mono inter_subset_left⟩
 
-/-- Piecewise linearity within `s` at `x` only depends on the values of the map on `s` and at
-`x`. -/
+/-- Piecewise linearity within {lean}`s` at {lean}`x` only depends on the values of the map on
+{lean}`s` and at {lean}`x`. -/
 theorem IsPLWithinAt.congr {x : E} (h : IsPLWithinAt f s x) (h₁ : EqOn f' f s) (hx : f' x = f x) :
     IsPLWithinAt f' s x := by
   obtain ⟨V, hV, hPA⟩ := h
@@ -431,10 +451,11 @@ theorem isPLOn_affine_transport_iff
 
 end AffineTransport
 
-/-- A polyhedral cover of `s` on whose cells `f` is affine and which is *locally finite along `s`*
-— every point of `s` has a neighbourhood meeting only finitely many cells — makes `f` piecewise
-linear on `s`. This is the bridge from a triangulation, which supplies exactly such a cover; the
-implication runs in this direction only, and no converse is proved here. -/
+/-- A polyhedral cover of {lean}`s` on whose cells {lean}`f` is affine and which is _locally finite
+along {lean}`s`_ — every point of {lean}`s` has a neighbourhood meeting only finitely many cells —
+makes {lean}`f` piecewise linear on {lean}`s`. This is the bridge from a triangulation, which
+supplies exactly such a cover; the implication runs in this direction only, and no converse is
+proved here. -/
 theorem isPLOn_of_locallyFinite {ι : Type*} {C : ι → Set E} {A : ι → (E →ᴬ[ℝ] F)}
     (hlf : ∀ x ∈ s, ∃ U ∈ 𝓝 x, {i | (C i ∩ U).Nonempty}.Finite)
     (hC : ∀ i, IsConvexPolyhedron (C i)) (hcov : s ⊆ ⋃ i, C i)
@@ -451,15 +472,15 @@ theorem isPLOn_of_locallyFinite {ι : Type*} {C : ι → Set E} {A : ι → (E �
 
 /-! ### Piecewise-linear maps of the line
 
-The two-piece criterion on `ℝ`, its local converse, and the absolute value as a piecewise-linear
-map that is not affine. The criterion is what the concrete examples of the PL groupoid are built
-from; the converse, that a piecewise-linear map of the line has two affine pieces at each point, is
-the local picture of a piecewise-linear curve, which for an injective curve is two segments meeting
-only at the point; and the absolute value pins down that `TauCeti.IsPLOn` is strictly weaker than
-affineness rather than a roundabout way of saying it. -/
+The two-piece criterion on $`\mathbb{R}`, its local converse, and the absolute value as a
+piecewise-linear map that is not affine. The criterion is what the concrete examples of the PL
+groupoid are built from; the converse, that a piecewise-linear map of the line has two affine pieces
+at each point, is the local picture of a piecewise-linear curve, which for an injective curve is two
+segments meeting only at the point; and the absolute value pins down that {forward}`TauCeti.IsPLOn`
+is strictly weaker than affineness rather than a roundabout way of saying it. -/
 
-/-- A map of `ℝ` that agrees with a continuous affine map on each of the two closed half-lines is
-piecewise linear. -/
+/-- A map of $`\mathbb{R}` that agrees with a continuous affine map on each of the two closed
+half-lines is piecewise linear. -/
 theorem isPLOn_of_eqOn_Iic_of_eqOn_Ici {h : ℝ → ℝ} {A B : ℝ →ᴬ[ℝ] ℝ} (hA : EqOn h A (Iic 0))
     (hB : EqOn h B (Ici 0)) (s : Set ℝ) : IsPLOn h s := by
   have hIic : IsConvexPolyhedron (Iic (0 : ℝ)) := by
@@ -488,9 +509,9 @@ theorem isPLOn_of_eqOn_Iic_of_eqOn_Ici {h : ℝ → ℝ} {A B : ℝ →ᴬ[ℝ] 
     · exact hB hx
     · exact hA hx
 
-/-- **A piecewise-linear map of the line is affine on each side of a point.** If `g` is piecewise
-linear on a neighbourhood of `t`, then for some `ε > 0` it agrees with a continuous affine map on
-`[t - ε, t]` and with another on `[t, t + ε]`. -/
+/-- *A piecewise-linear map of the line is affine on each side of a point.* If {lean}`g` is
+piecewise linear on a neighbourhood of {lean}`t`, then for some $`\varepsilon > 0` it agrees with a
+continuous affine map on $`[t - \varepsilon, t]` and with another on $`[t, t + \varepsilon]`. -/
 theorem IsPLOn.exists_eqOn_Icc {g : ℝ → F} {s : Set ℝ} {t : ℝ} (hg : IsPLOn g s)
     (hs : s ∈ 𝓝 t) :
     ∃ ε > 0, ∃ A B : ℝ →ᴬ[ℝ] F, EqOn g A (Icc (t - ε) t) ∧ EqOn g B (Icc t (t + ε)) := by
@@ -525,9 +546,10 @@ theorem IsPLOn.exists_eqOn_Icc {g : ℝ → F} {s : Set ℝ} {t : ℝ} (hg : IsP
     rw [uIcc_of_le (le_of_lt htb)]
     exact ⟨hy.1, by linarith [hy.2, min_le_right (t - a) (b - t)]⟩
 
-/-- **An injective piecewise-linear curve is two segments near each point.** If `g` is piecewise
-linear and injective near `t`, then for some `ε > 0` it maps `[t - ε, t]` and `[t, t + ε]` onto
-two nondegenerate segments from `g t` meeting only at `g t`. -/
+/-- *An injective piecewise-linear curve is two segments near each point.* If {lean}`g` is piecewise
+linear and injective near {lean}`t`, then for some $`\varepsilon > 0` it maps
+$`[t - \varepsilon, t]` and $`[t, t + \varepsilon]` onto two nondegenerate segments from {lean}`g t`
+meeting only at {lean}`g t`. -/
 theorem IsPLOn.exists_image_Icc_eq_affineSegment {g : ℝ → F} {s D : Set ℝ} {t : ℝ}
     (hg : IsPLOn g s) (hs : s ∈ 𝓝 t) (hD : D ∈ 𝓝 t) (hinj : InjOn g D) :
     ∃ ε > 0, Icc (t - ε) (t + ε) ⊆ D ∧
@@ -569,15 +591,15 @@ theorem not_exists_continuousAffineMap_eq {h : E → F} {x y : E}
   rw [hA, hA, hA]
   exact Convex.combo_affine_apply (f := (A : E →ᵃ[ℝ] F)) (by norm_num)
 
-/-- The absolute value on `ℝ` is piecewise linear: the two half-lines are its cells. -/
+/-- The absolute value on $`\mathbb{R}` is piecewise linear: the two half-lines are its cells. -/
 theorem isPLOn_abs (s : Set ℝ) : IsPLOn (fun x : ℝ => |x|) s := by
   exact isPLOn_of_eqOn_Iic_of_eqOn_Ici (A := -(ContinuousAffineMap.id ℝ ℝ))
     (B := ContinuousAffineMap.id ℝ ℝ)
     (fun x hx => by simp [abs_of_nonpos (mem_Iic.1 hx)])
     (fun x hx => by simp [abs_of_nonneg (mem_Ici.1 hx)]) s
 
-/-- The absolute value on `ℝ` is not affine, so the piecewise-linear maps are strictly more than
-the affine ones. -/
+/-- The absolute value on $`\mathbb{R}` is not affine, so the piecewise-linear maps are strictly
+more than the affine ones. -/
 theorem not_exists_continuousAffineMap_eq_abs : ¬∃ A : ℝ →ᴬ[ℝ] ℝ, ∀ x : ℝ, |x| = A x :=
   not_exists_continuousAffineMap_eq (x := 1) (y := -1) (by norm_num)
 

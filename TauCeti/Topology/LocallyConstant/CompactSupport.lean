@@ -14,68 +14,79 @@ public import TauCeti.Topology.LocallyConstant.Fiber
 public import TauCeti.Topology.Sets.CompactOpens
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Module.Submodule.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions with compact support
 
-For a topological space `X` and an additive monoid `M` (an `R`-module), this file defines the
-`R`-module `C_c^∞(X, M)` of locally constant functions `X → M` with compact support,
-`LocallyConstant.compactlySupported R X M`, as a submodule of `LocallyConstant X M`. No topology on
-`M` is used. When `X` is an *l-space* (Hausdorff, locally compact and totally disconnected), and
-in particular when `X` is a locally profinite group, these are the test functions of the smooth
-representation theory of `X`: the Hecke algebra of a locally profinite group is `C_c^∞(G, A)`
-under convolution, and integration against an `A`-valued Haar measure is a finite sum over a
-compact-open expansion of a test function.
+For a topological space $`X` and an additive monoid $`M` (an $`R`-module), this file defines the
+$`R`-module $`C_c^{\infty}(X, M)` of locally constant functions $`X \to M` with compact support,
+{forward}`LocallyConstant.compactlySupported` applied to $`R`, $`X` and $`M`, as a submodule of
+{name}`LocallyConstant` $`X` $`M`. No topology on $`M` is used. When $`X` is an _l-space_
+(Hausdorff, locally compact and totally disconnected), and in particular when $`X` is a locally
+profinite group, these are the test functions of the smooth representation theory of $`X`: the
+Hecke algebra of a locally profinite group is $`C_c^{\infty}(G, A)` under convolution, and
+integration against an $`A`-valued Haar measure is a finite sum over a compact-open expansion of a
+test function.
 
 The expansions come from the fibres. The support of a locally constant function is clopen, so it
 equals the topological support, and a compactly supported locally constant function takes finitely
 many values. Its nonzero fibres are therefore finitely many pairwise disjoint compact open sets, and
-`f = ∑ m • 1_{f⁻¹(m)}` over the nonzero range
-(`LocallyConstant.eq_sum_indicator_fiberClopens_of_finite_range`). In a Hausdorff space compact
-open sets are clopen, so their indicators `1_K • m` are locally constant, every test function is a
-finite sum of them (`LocallyConstant.exists_eq_sum_compactOpenIndicator`), and they
-span `C_c^∞(X, M)` (`LocallyConstant.compactlySupported_eq_span`). Two such expansions have a common
-refinement by `Finpartition.exists_forall_le_or_disjoint`, applied in the generalized Boolean
-algebra `CompactOpens X` of compact open sets of a Hausdorff space `X`.
+$`f = \sum m \cdot 1_{f^{-1}(m)}` over the nonzero range
+({forward}`LocallyConstant.eq_sum_indicator_fiberClopens_of_finite_range`). In a Hausdorff space
+compact open sets are clopen, so their indicators $`1_K \cdot m` are locally constant, every test
+function is a finite sum of them ({forward}`LocallyConstant.exists_eq_sum_compactOpenIndicator`),
+and they span $`C_c^{\infty}(X, M)` ({forward}`LocallyConstant.compactlySupported_eq_span`). Two
+such expansions have a common refinement by
+{name (scope := "TauCeti.Order.Partition.Finpartition")}`Finpartition.exists_forall_le_or_disjoint`,
+applied in the generalized Boolean algebra
+{name (full := TopologicalSpace.CompactOpens)}`CompactOpens` $`X` of compact open sets of a
+Hausdorff space $`X`.
 
 The test functions on a topological group, and their invariance under compact open subgroups,
-are treated in `TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport`.
+are treated in {module -checked}`TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport`.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupported R X M`: the `R`-module `C_c^∞(X, M)`.
-* `LocallyConstant.compactOpenIndicator K m`: in a Hausdorff space, the indicator `1_K • m` of a
-  compact open set `K`, a locally constant function with compact support.
-* `LocallyConstant.compactlySupported.smulLocallyConstant F w`: the test function `x ↦ F(x) • w(x)`
-  of a scalar test function `F` and a locally constant function `w`.
-* `LocallyConstant.compactlySupported.congrLeftₗ h`: composition with the inverse of a
-  homeomorphism `h`, as a linear equivalence of spaces of test functions.
+* {forward}`LocallyConstant.compactlySupported` applied to $`R`, $`X` and $`M`: the $`R`-module
+  $`C_c^{\infty}(X, M)`.
+* {forward}`LocallyConstant.compactOpenIndicator` $`K` $`m`: in a Hausdorff space, the indicator
+  $`1_K \cdot m` of a compact open set $`K`, a locally constant function with compact support.
+* {forward}`LocallyConstant.compactlySupported.smulLocallyConstant` $`F` $`w`: the test function
+  $`x \mapsto F(x) \cdot w(x)` of a scalar test function $`F` and a locally constant function $`w`.
+* {forward_lean}`LocallyConstant.compactlySupported.congrLeftₗ h`: composition with the inverse of a
+  homeomorphism $`h`, as a linear equivalence of spaces of test functions.
 
 ## Main results
 
-* `LocallyConstant.exists_pairwiseDisjoint_sum_indicator`: a test function is a finite sum of
-  indicators of pairwise disjoint compact open sets.
-* `LocallyConstant.exists_pairwiseDisjoint_compactOpens_cover`: a test function takes the value
-  `m` on the compact open set `K m`, for finitely many pairwise disjoint `K m` covering its support.
-* `LocallyConstant.exists_eq_sum_compactOpenIndicator`: in a Hausdorff space, a test function is a
-  finite sum of indicators `1_K • m` of compact open sets.
-* `LocallyConstant.compactlySupported_eq_span`: in a Hausdorff space, `C_c^∞(X, M)` is spanned by
-  the indicators `1_K • m` of compact open sets.
-* `LocallyConstant.compactlySupported.surjective_of_forall_compactOpenIndicator`: consequently, a
-  linear map into `C_c^∞(X, M)` whose range contains every `1_K • m` is surjective.
-* `LocallyConstant.comap_subtypeVal_compactOpenIndicator`: restricting `1_W • m` to a subspace
-  gives the indicator of the compact open set that `W` cuts out of it.
-* `LocallyConstant.map_compactOpenIndicator`: composing `1_K • m` with a map preserving `0` gives
-  the indicator `1_K • f m`.
-* `LocallyConstant.compactlySupported_eq_top`, `LocallyConstant.compactlySupported_eq_bot`: every
-  locally constant function on a compact space is a test function, and on a preconnected
-  noncompact space, such as `ℝ`, the only test function is `0`.
+* {forward}`LocallyConstant.exists_pairwiseDisjoint_sum_indicator`: a test function is a finite sum
+  of indicators of pairwise disjoint compact open sets.
+* {forward}`LocallyConstant.exists_pairwiseDisjoint_compactOpens_cover`: a test function takes the
+  value $`m` on the compact open set $`K(m)`, for finitely many pairwise disjoint $`K(m)` covering
+  its support.
+* {forward}`LocallyConstant.exists_eq_sum_compactOpenIndicator`: in a Hausdorff space, a test
+  function is a finite sum of indicators $`1_K \cdot m` of compact open sets.
+* {forward}`LocallyConstant.compactlySupported_eq_span`: in a Hausdorff space, $`C_c^{\infty}(X, M)`
+  is spanned by the indicators $`1_K \cdot m` of compact open sets.
+* {forward}`LocallyConstant.compactlySupported.surjective_of_forall_compactOpenIndicator`:
+  consequently, a linear map into $`C_c^{\infty}(X, M)` whose range contains every $`1_K \cdot m` is
+  surjective.
+* {forward}`LocallyConstant.comap_subtypeVal_compactOpenIndicator`: restricting $`1_W \cdot m` to a
+  subspace gives the indicator of the compact open set that $`W` cuts out of it.
+* {forward}`LocallyConstant.map_compactOpenIndicator`: composing $`1_K \cdot m` with a map
+  preserving $`0` gives the indicator $`1_K \cdot f m`.
+* {forward}`LocallyConstant.compactlySupported_eq_top`,
+  {forward}`LocallyConstant.compactlySupported_eq_bot`: every locally constant function on a compact
+  space is a test function, and on a preconnected noncompact space, such as $`\mathbb{R}`, the only
+  test function is $`0`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1, Lemma 1, and §1.2, pp. 7–8.
-* C. J. Bushnell, G. Henniart, *The local Langlands conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell, G. Henniart, _The local Langlands conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §3.1, p. 25.
 -/
 
@@ -126,8 +137,8 @@ theorem finite_range_of_hasCompactSupport {f : LocallyConstant X M} (hf : HasCom
   · exact mem_insert_of_mem _ ⟨x, hx, rfl⟩
   · exact .inl (image_eq_zero_of_notMem_tsupport hx)
 
-/-- A compactly supported locally constant function on `X` whose support lies in a set `U`
-restricts to a compactly supported function on `U`. -/
+/-- A compactly supported locally constant function on {lean}`X` whose support lies in a set
+{lean}`U` restricts to a compactly supported function on {lean}`U`. -/
 theorem hasCompactSupport_comap_subtypeVal_of_support_subset {U : Set X}
     {f : LocallyConstant X M} (hf : HasCompactSupport f) (hsupp : support f ⊆ U) :
     HasCompactSupport (f.comap ⟨Subtype.val, continuous_subtypeVal⟩ : LocallyConstant U M) := by
@@ -149,13 +160,14 @@ section Indicator
 
 variable [T2Space X]
 
-/-- The indicator `1_K • m` of a compact open set `K` of a Hausdorff space, which is clopen: the
-locally constant function taking the value `m` on `K` and `0` off `K`. -/
+/-- The indicator $`1_K \cdot m` of a compact open set {lean}`K` of a Hausdorff space, which is
+clopen: the locally constant function taking the value {lean}`m` on {lean}`K` and $`0` off
+{lean}`K`. -/
 noncomputable def compactOpenIndicator (K : CompactOpens X) (m : M) : LocallyConstant X M :=
   (const X m).indicator K.toClopens.isClopen
 
-/-- The underlying function of `compactOpenIndicator K m` is the set indicator of `K` with value
-`m`. -/
+/-- The underlying function of {lean}`compactOpenIndicator K m` is the set indicator of {lean}`K`
+with value {lean}`m`. -/
 @[simp]
 theorem coe_compactOpenIndicator (K : CompactOpens X) (m : M) :
     ⇑(compactOpenIndicator K m) = (K : Set X).indicator fun _ => m :=
@@ -180,8 +192,9 @@ theorem compactOpenIndicator_zero (K : CompactOpens X) :
 theorem compactOpenIndicator_bot (m : M) : compactOpenIndicator (⊥ : CompactOpens X) m = 0 :=
   ext fun x => compactOpenIndicator_of_notMem (by simp [← SetLike.mem_coe]) m
 
-/-- The restriction of the indicator `1_W • m` to a subspace `Z` is the indicator `1_K • m` of the
-compact open subset `K` of `Z` that `W` cuts out of `Z`. -/
+/-- The restriction of the indicator $`1_W \cdot m` to a subspace {lean}`Z` is the indicator
+$`1_K \cdot m` of the compact open subset {lean}`K` of {lean}`Z` that {lean}`W` cuts out of
+{lean}`Z`. -/
 theorem comap_subtypeVal_compactOpenIndicator {Z : Set X} {W : CompactOpens X}
     {K : CompactOpens Z} (h : Subtype.val ⁻¹' (W : Set X) = (K : Set Z)) (m : M) :
     (compactOpenIndicator W m).comap ⟨Subtype.val, continuous_subtypeVal⟩ =
@@ -190,8 +203,8 @@ theorem comap_subtypeVal_compactOpenIndicator {Z : Set X} {W : CompactOpens X}
   have hzK : (z : X) ∈ (W : Set X) ↔ z ∈ (K : Set Z) := by rw [← h, mem_preimage]
   by_cases hz : z ∈ (K : Set Z) <;> simp [hz, hzK]
 
-/-- Composing the indicator `1_K • m` of a compact open set with a map `f` preserving `0` gives the
-indicator `1_K • f m`. -/
+/-- Composing the indicator $`1_K \cdot m` of a compact open set with a map {lean}`f` preserving
+$`0` gives the indicator $`1_K \cdot f m`. -/
 @[simp]
 theorem map_compactOpenIndicator {N : Type*} [Zero N] {f : M → N} (hf : f 0 = 0)
     (K : CompactOpens X) (m : M) :
@@ -206,12 +219,13 @@ section Indicator
 
 variable [T2Space X]
 
-/-- The indicator `1_K • m` is additive in the coefficient `m`. -/
+/-- The indicator $`1_K \cdot m` is additive in the coefficient {lean}`m`. -/
 theorem compactOpenIndicator_add [AddZeroClass M] (K : CompactOpens X) (m n : M) :
     compactOpenIndicator K (m + n) = compactOpenIndicator K m + compactOpenIndicator K n :=
   ext fun x => by by_cases hx : x ∈ K <;> simp [hx]
 
-/-- The indicator `1_K • m` commutes with scalar multiplication of the coefficient `m`. -/
+/-- The indicator $`1_K \cdot m` commutes with scalar multiplication of the coefficient {lean}`m`.
+-/
 theorem compactOpenIndicator_smul [Zero M] [SMulZeroClass R M] (K : CompactOpens X) (c : R)
     (m : M) : compactOpenIndicator K (c • m) = c • compactOpenIndicator K m :=
   ext fun x => by by_cases hx : x ∈ K <;> simp [hx]
@@ -254,8 +268,8 @@ section Module
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R X M) in
-/-- The `R`-module `C_c^∞(X, M)` of locally constant functions `X → M` with compact support, as a
-submodule of `LocallyConstant X M`. No topology on `M` is involved. -/
+/-- The {lean}`R`-module $`C_c^{\infty}(X, M)` of locally constant functions $`X \to M` with compact
+support, as a submodule of {lean}`LocallyConstant X M`. No topology on {lean}`M` is involved. -/
 def compactlySupported : Submodule R (LocallyConstant X M) where
   carrier := {f | HasCompactSupport f}
   add_mem' hf hg := hf.add hg
@@ -267,26 +281,26 @@ theorem mem_compactlySupported {f : LocallyConstant X M} :
     f ∈ compactlySupported R X M ↔ HasCompactSupport f :=
   Iff.rfl
 
-/-- Elements of `C_c^∞(X, M)` are determined by their values. -/
+/-- Elements of $`C_c^{\infty}(X, M)` are determined by their values. -/
 theorem compactlySupported.coeFn_injective :
     Injective fun f : compactlySupported R X M => ((f : LocallyConstant X M) : X → M) :=
   coe_injective.comp Subtype.val_injective
 
-/-- Two elements of `C_c^∞(X, M)` are equal when they agree at every point. -/
+/-- Two elements of $`C_c^{\infty}(X, M)` are equal when they agree at every point. -/
 @[ext]
 theorem compactlySupported.ext {f g : compactlySupported R X M}
     (h : ∀ x, (f : LocallyConstant X M) x = (g : LocallyConstant X M) x) : f = g :=
   compactlySupported.coeFn_injective (funext h)
 
-/-- Composing a test function with a map `g` preserving `0` gives a test function, with values
-in any module over any semiring. -/
+/-- Composing a test function with a map {lean}`g` preserving $`0` gives a test function, with
+values in any module over any semiring. -/
 theorem map_mem_compactlySupported {S N : Type*} [Semiring S] [AddCommMonoid N] [Module S N]
     {f : LocallyConstant X M} (hf : f ∈ compactlySupported R X M) {g : M → N} (hg : g 0 = 0) :
     f.map g ∈ compactlySupported S X N :=
   mem_compactlySupported.2 ((mem_compactlySupported.1 hf).comp_left hg)
 
-/-- The product `x ↦ F(x) • w(x)` of a scalar test function and a locally constant function is a
-test function. -/
+/-- The product $`x \mapsto F(x) \cdot w(x)` of a scalar test function and a locally constant
+function is a test function. -/
 def compactlySupported.smulLocallyConstant (F : compactlySupported R X R)
     (w : LocallyConstant X M) : compactlySupported R X M :=
   ⟨⟨fun x => (F : LocallyConstant X R) x • w x,
@@ -301,8 +315,9 @@ theorem compactlySupported.smulLocallyConstant_apply (F : compactlySupported R X
   (rfl)
 
 variable (R M) in
-/-- A homeomorphism `h : X ≃ₜ Y` identifies `C_c^∞(X, M)` with `C_c^∞(Y, M)`, by `f ↦ f ∘ h⁻¹`:
-`LocallyConstant.congrLeftₗ` restricted to compactly supported functions. -/
+/-- A homeomorphism {lean}`h : X ≃ₜ Y` identifies $`C_c^{\infty}(X, M)` with $`C_c^{\infty}(Y, M)`,
+by $`f \mapsto f \circ h^{-1}`: {name}`LocallyConstant.congrLeftₗ` restricted to compactly supported
+functions. -/
 def compactlySupported.congrLeftₗ {Y : Type*} [TopologicalSpace Y] (h : X ≃ₜ Y) :
     compactlySupported R X M ≃ₗ[R] compactlySupported R Y M where
   toFun f := ⟨(f : LocallyConstant X M).comap h.symm.toContinuousMap,
@@ -326,13 +341,13 @@ theorem compactlySupported.congrLeftₗ_symm {Y : Type*} [TopologicalSpace Y] (h
     (compactlySupported.congrLeftₗ R M h).symm = compactlySupported.congrLeftₗ R M h.symm :=
   (rfl)
 
-/-- The indicator of a compact clopen set `K`, for instance `1_K • m` when `f = const X m`, has
-compact support. -/
+/-- The indicator of a compact clopen set {lean}`K`, for instance $`1_K \cdot m` when
+$`f = \operatorname{const}(X, m)`, has compact support. -/
 theorem indicator_mem_compactlySupported (f : LocallyConstant X M) {K : Set X} (hK : IsClopen K)
     (hKc : IsCompact K) : f.indicator hK ∈ compactlySupported R X M :=
   HasCompactSupport.intro' hKc hK.isClosed fun _ hx => indicator_of_notMem f hK hx
 
-/-- Cutting a test function off along any clopen set `K`, compact or not, gives a test
+/-- Cutting a test function off along any clopen set {lean}`K`, compact or not, gives a test
 function. -/
 theorem indicator_mem_compactlySupported_of_mem {f : LocallyConstant X M}
     (hf : f ∈ compactlySupported R X M) {K : Set X} (hK : IsClopen K) :
@@ -341,14 +356,14 @@ theorem indicator_mem_compactlySupported_of_mem {f : LocallyConstant X M}
     rw [mem_support, indicator_apply] at hx
     exact (Set.indicator_apply_ne_zero.1 hx).2
 
-/-- The indicator `1_K • m` of a compact open set has compact support. -/
+/-- The indicator $`1_K \cdot m` of a compact open set has compact support. -/
 theorem compactOpenIndicator_mem_compactlySupported [T2Space X] (K : CompactOpens X) (m : M) :
     compactOpenIndicator K m ∈ compactlySupported R X M :=
   indicator_mem_compactlySupported _ _ K.isCompact
 
-/-- **Disjoint compact-open expansion.** A locally constant function `f` with compact support is
-the finite sum `∑ m ∈ s, 1_{K m} • m` over finitely many nonzero values `m`, where the sets
-`K m = f⁻¹(m)` are pairwise disjoint compact open sets. -/
+/-- *Disjoint compact-open expansion.* A locally constant function {lean}`f` with compact support is
+the finite sum $`\sum_{m \in s} 1_{K(m)} \cdot m` over finitely many nonzero values $`m`, where the
+sets $`K m = f^{-1}(m)` are pairwise disjoint compact open sets. -/
 theorem exists_pairwiseDisjoint_sum_indicator {f : LocallyConstant X M}
     (hf : HasCompactSupport f) :
     ∃ (s : Finset M) (K : M → CompactOpens X), 0 ∉ s ∧ (∀ m ∈ s, (K m : Set X) = f ⁻¹' {m}) ∧
@@ -371,9 +386,9 @@ theorem exists_pairwiseDisjoint_sum_indicator {f : LocallyConstant X M}
   refine hsum.trans (Finset.sum_congr rfl fun m hm => ?_)
   rw [indicator_apply, coe_fiberClopens, hK m hm, coe_const, ← Function.const_def]
 
-/-- The nonzero fibres in an expansion `f = ∑ 1_{K m} • m` of a locally constant function are
-adapted to `f`: `f` takes the value `m` on `K m`, and every point where `f` is nonzero lies in some
-`K m`. -/
+/-- The nonzero fibres in an expansion $`f = \sum 1_{K(m)} \cdot m` of a locally constant function
+are adapted to {lean}`f`: {lean}`f` takes the value $`m` on $`K(m)`, and every point where {lean}`f`
+is nonzero lies in some $`K(m)`. -/
 private theorem adapted_of_sum_indicator {f : LocallyConstant X M} {s : Finset M}
     {K : M → CompactOpens X} (hfib : ∀ m ∈ s, (K m : Set X) = f ⁻¹' {m})
     (hsum : ⇑f = ∑ m ∈ s, (K m : Set X).indicator fun _ ↦ m) :
@@ -386,9 +401,10 @@ private theorem adapted_of_sum_indicator {f : LocallyConstant X M} {s : Finset M
     rw [hsum, Finset.sum_apply]
     exact Finset.sum_eq_zero fun m hm ↦ Set.indicator_of_notMem (h m hm) _
 
-/-- **Disjoint compact-open cover by fibres.** A locally constant function `f` with compact support
-has finitely many pairwise disjoint compact open sets `K m`, its nonzero fibres, such that `f` takes
-the value `m` on `K m` and every point where `f` is nonzero lies in some `K m`. -/
+/-- *Disjoint compact-open cover by fibres.* A locally constant function {lean}`f` with compact
+support has finitely many pairwise disjoint compact open sets $`K(m)`, its nonzero fibres, such that
+{lean}`f` takes the value $`m` on $`K(m)` and every point where {lean}`f` is nonzero lies in some
+$`K(m)`. -/
 theorem exists_pairwiseDisjoint_compactOpens_cover {f : LocallyConstant X M}
     (hf : HasCompactSupport f) :
     ∃ (s : Finset M) (K : M → CompactOpens X),
@@ -397,8 +413,9 @@ theorem exists_pairwiseDisjoint_compactOpens_cover {f : LocallyConstant X M}
   obtain ⟨s, K, -, hfib, hd, hsum⟩ := exists_pairwiseDisjoint_sum_indicator hf
   exact ⟨s, K, hd, adapted_of_sum_indicator hfib hsum⟩
 
-/-- **Compact-open expansion.** In a Hausdorff space, a locally constant function `f` with
-compact support is a finite sum `∑ m ∈ s, 1_{K m} • m` of indicators of compact open sets. -/
+/-- *Compact-open expansion.* In a Hausdorff space, a locally constant function {lean}`f` with
+compact support is a finite sum $`\sum_{m \in s} 1_{K(m)} \cdot m` of indicators of compact open
+sets. -/
 theorem exists_eq_sum_compactOpenIndicator [T2Space X] {f : LocallyConstant X M}
     (hf : HasCompactSupport f) :
     ∃ (s : Finset M) (K : M → CompactOpens X), f = ∑ m ∈ s, compactOpenIndicator (K m) m := by
@@ -409,8 +426,8 @@ theorem exists_eq_sum_compactOpenIndicator [T2Space X] {f : LocallyConstant X M}
   exact (map_sum (FunLike.coeAddMonoidHom (LocallyConstant X M) X fun _ => M)
     (fun m => compactOpenIndicator (K m) m) s).symm
 
-/-- In a Hausdorff space, `C_c^∞(X, M)` is spanned by the indicators `1_K • m` of compact open
-sets `K`, which are clopen. -/
+/-- In a Hausdorff space, $`C_c^{\infty}(X, M)` is spanned by the indicators $`1_K \cdot m` of
+compact open sets $`K`, which are clopen. -/
 theorem compactlySupported_eq_span [T2Space X] :
     compactlySupported R X M = Submodule.span R
       (range fun p : CompactOpens X × M => compactOpenIndicator p.1 p.2) := by
@@ -420,8 +437,9 @@ theorem compactlySupported_eq_span [T2Space X] :
   · rintro _ ⟨⟨K, m⟩, rfl⟩
     exact compactOpenIndicator_mem_compactlySupported K m
 
-/-- In a Hausdorff space, a linear map into `C_c^∞(X, M)` is surjective as soon as every indicator
-`1_K • m` of a compact open set lies in its range, since these indicators span `C_c^∞(X, M)`. -/
+/-- In a Hausdorff space, a linear map into $`C_c^{\infty}(X, M)` is surjective as soon as every
+indicator $`1_K \cdot m` of a compact open set lies in its range, since these indicators span
+$`C_c^{\infty}(X, M)`. -/
 theorem compactlySupported.surjective_of_forall_compactOpenIndicator [T2Space X] {N : Type*}
     [AddCommMonoid N] [Module R N] (L : N →ₗ[R] compactlySupported R X M)
     (h : ∀ (K : CompactOpens X) (m : M),
@@ -445,8 +463,8 @@ theorem compactlySupported_eq_top [CompactSpace X] : compactlySupported R X M = 
   eq_top_iff.2 fun f _ => HasCompactSupport.of_compactSpace f
 
 variable (R X M) in
-/-- On a preconnected noncompact space, such as `ℝ`, the only locally constant function with
-compact support is `0`: it is constant, and a nonzero constant has noncompact support. -/
+/-- On a preconnected noncompact space, such as $`\mathbb{R}`, the only locally constant function
+with compact support is $`0`: it is constant, and a nonzero constant has noncompact support. -/
 theorem compactlySupported_eq_bot [PreconnectedSpace X] [NoncompactSpace X] :
     compactlySupported R X M = ⊥ := by
   refine eq_bot_iff.2 fun f hf => (Submodule.mem_bot R).2 (ext fun x => ?_)

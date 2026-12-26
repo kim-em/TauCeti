@@ -8,30 +8,33 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First self-intersections and first crossings of curves
 
 Two compactness arguments extract simple closed curves from curves parametrized by compact
-intervals of `ℝ`.
+intervals of $`\mathbb{R}`.
 
-* A curve `σ`, continuous on `[c, d]` and injective near each parameter of `[c, d]` (on the
-  trace on `[c, d]` of a neighbourhood), which is not injective on `[c, d]`, has a first return:
-  there are `a < b` in `[c, d]` with `σ a = σ b` and `σ` injective on `[c, b)`. Then `σ` on
-  `[a, b]` is a simple closed curve. Local injectivity, made uniform by the Lebesgue number
-  lemma, keeps the pairs of parameters with the same image away from the diagonal, so the set of
-  such pairs is compact and its second coordinate attains its minimum.
-* Two injective arcs `α, β` on `[0, 1]` with common endpoints that do not meet for small
-  positive parameters have a first crossing: a pair `(a, b)` with `a, b > 0` and `α a = β b`,
-  such that `α` on `(0, a)` does not meet `β` on `[0, 1]`. Then `α` on `[0, a]` followed by `β`
-  on `[0, b]` backwards is a simple closed curve. The first coordinate is minimized on the
-  compact set of crossings away from `(0, 0)`.
+* A curve $`\sigma`, continuous on $`[c, d]` and injective near each parameter of $`[c, d]` (on the
+  trace on $`[c, d]` of a neighbourhood), which is not injective on $`[c, d]`, has a first return:
+  there are $`a < b` in $`[c, d]` with $`\sigma a = \sigma b` and $`\sigma` injective on $`[c, b)`.
+  Then $`\sigma` on $`[a, b]` is a simple closed curve. Local injectivity, made uniform by the
+  Lebesgue number lemma, keeps the pairs of parameters with the same image away from the diagonal,
+  so the set of such pairs is compact and its second coordinate attains its minimum.
+* Two injective arcs $`\alpha, \beta` on $`[0, 1]` with common endpoints that do not meet for small
+  positive parameters have a first crossing: a pair $`(a, b)` with $`a, b > 0` and
+  $`\alpha a = \beta b`, such that $`\alpha` on $`(0, a)` does not meet $`\beta` on $`[0, 1]`. Then
+  $`\alpha` on $`[0, a]` followed by $`\beta` on $`[0, b]` backwards is a simple closed curve. The
+  first coordinate is minimized on the compact set of crossings away from $`(0, 0)`.
 
 ## Main results
 
-* `TauCeti.exists_eq_injOn_Ico_of_not_injOn`: the first self-intersection of a locally injective
-  curve on a compact interval.
-* `TauCeti.exists_first_crossing`: the first crossing of two arcs with common endpoints.
+* {forward}`TauCeti.exists_eq_injOn_Ico_of_not_injOn`: the first self-intersection of a locally
+  injective curve on a compact interval.
+* {forward}`TauCeti.exists_first_crossing`: the first crossing of two arcs with common endpoints.
 -/
 
 public section
@@ -43,10 +46,10 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **First self-intersection of a locally injective curve.** A curve continuous on `[c, d]`,
-injective on the trace on `[c, d]` of a neighbourhood of each parameter of `[c, d]` but not
-injective on `[c, d]`, returns to an earlier point at a first time `b`: there is `a < b` with
-`σ a = σ b`, and `σ` is injective on `[c, b)`. -/
+/-- *First self-intersection of a locally injective curve.* A curve continuous on $`[c, d]`,
+injective on the trace on $`[c, d]` of a neighbourhood of each parameter of $`[c, d]` but not
+injective on $`[c, d]`, returns to an earlier point at a first time $`b`: there is $`a < b` with
+$`\sigma a = \sigma b`, and {lean}`σ` is injective on $`[c, b)`. -/
 theorem exists_eq_injOn_Ico_of_not_injOn [T2Space X] {σ : ℝ → X} {c d : ℝ}
     (hσ : ContinuousOn σ (Icc c d)) (hloc : ∀ t ∈ Icc c d, ∃ U ∈ 𝓝 t, InjOn σ (U ∩ Icc c d))
     (hnot : ¬ InjOn σ (Icc c d)) :
@@ -87,10 +90,10 @@ theorem exists_eq_injOn_Ico_of_not_injOn [T2Space X] {σ : ℝ → X} {c d : ℝ
   · exact hkey hs ht h' h
   · exact hkey ht hs h' h.symm
 
-/-- **First crossing of two arcs.** Let `α` and `β` be continuous injective arcs on `[0, 1]`
-with the same initial point and the same final point, which do not meet for small positive
-parameters. Then there are `a, b ∈ (0, 1]` with `α a = β b` such that `α` on `(0, a)` does not
-meet `β` on `[0, 1]`. -/
+/-- *First crossing of two arcs.* Let {lean}`α` and {lean}`β` be continuous injective arcs on
+$`[0, 1]` with the same initial point and the same final point, which do not meet for small positive
+parameters. Then there are $`a, b \in (0, 1]` with $`\alpha a = \beta b` such that {lean}`α` on
+$`(0, a)` does not meet {lean}`β` on $`[0, 1]`. -/
 theorem exists_first_crossing [T2Space X] {α β : ℝ → X}
     (hα : ContinuousOn α (Icc 0 1)) (hβ : ContinuousOn β (Icc 0 1))
     (hαi : InjOn α (Icc 0 1)) (hβi : InjOn β (Icc 0 1)) (h0 : α 0 = β 0) (h1 : α 1 = β 1)

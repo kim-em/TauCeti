@@ -6,13 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Order.WithTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighborhood bases with optional order bounds
 
-`nhds_basis_Ioo_imp` presents the interval basis of an order topology using endpoints
-in the original order, by applying `nhds_basis_Ioo'` in the order with endpoints adjoined.
-`mem_closure_iff_forall_box_meets` uses that basis to characterize closure in finite products.
+{forward (full := TauCeti.nhds_basis_Ioo_imp)}`nhds_basis_Ioo_imp` presents the interval basis of an
+order topology using endpoints in the original order, by applying {name}`nhds_basis_Ioo'` in the
+order with endpoints adjoined.
+{forward (full := TauCeti.mem_closure_iff_forall_box_meets)}`mem_closure_iff_forall_box_meets` uses
+that basis to characterize closure in finite products.
 -/
 
 open Filter Set
@@ -68,19 +73,19 @@ public theorem nhds_basis_Ioo_imp {R : Type*} [LinearOrder R] [TopologicalSpace 
     rw [Set.ofPred_and]
     exact inter_mem hlo hhi
 
-/-- The box around `x` that uses only the bounds in `p` strictly below or above `x`
-on their specified side. -/
+/-- The box around {lean}`x` that uses only the bounds in {lean}`p` strictly below or above
+{lean}`x` on their specified side. -/
 public def orderBox {ι R : Type*} [LT R] (x : ι → R) (p : ι → R × R) : Set (ι → R) :=
   {y | ∀ i, ((p i).1 < x i → (p i).1 < y i) ∧ (x i < (p i).2 → y i < (p i).2)}
 
-/-- Membership in `orderBox` tests the active lower and upper bounds in each coordinate. -/
+/-- Membership in {name}`orderBox` tests the active lower and upper bounds in each coordinate. -/
 @[simp] public theorem mem_orderBox {ι R : Type*} [LT R] {x y : ι → R} {p : ι → R × R} :
     y ∈ orderBox x p ↔
       ∀ i, ((p i).1 < x i → (p i).1 < y i) ∧ (x i < (p i).2 → y i < (p i).2) := Iff.rfl
 
-/-- In a finite product of order topologies, a point belongs to the closure of `s`
-exactly when every optional-bound box around it meets `s`.
-This is not tagged `@[simp]`: it expands closure membership into quantification over boxes. -/
+/-- In a finite product of order topologies, a point belongs to the closure of {lean}`s`
+exactly when every optional-bound box around it meets {lean}`s`.
+This is not tagged {attr}`@[simp]`: it expands closure membership into quantification over boxes. -/
 public theorem mem_closure_iff_forall_box_meets {ι R : Type*} [Finite ι] [LinearOrder R]
     [TopologicalSpace R] [OrderTopology R] {s : Set (ι → R)} {x : ι → R} :
     x ∈ closure s ↔ ∀ p : ι → R × R, ∃ y ∈ s, y ∈ orderBox x p := by

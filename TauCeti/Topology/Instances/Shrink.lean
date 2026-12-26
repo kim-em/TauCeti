@@ -8,15 +8,20 @@ module
 public import Mathlib.Topology.Instances.Shrink
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactness and the Hausdorff property of `Shrink X`
+# Compactness and the Hausdorff property of {forward_lean}`Shrink X`
 
-`Shrink X` carries the topology transported along `equivShrink X`, so it is homeomorphic to `X`
-(`Shrink.homeomorph`). It is therefore compact, respectively Hausdorff, when `X` is. With these
-instances a `v`-small compact Hausdorff space `X` gives an object `CompHaus.of (Shrink.{v} X)` of
-the category of compact Hausdorff spaces in universe `v`, through which a construction in that
-category can reach spaces of other universes.
+{forward_lean}`Shrink X` carries the topology transported along {forward_lean}`equivShrink X`, so it
+is homeomorphic to $`X` ({name}`Shrink.homeomorph`). It is therefore compact, respectively
+Hausdorff, when $`X` is. With these instances a $`v`-small compact Hausdorff space $`X` gives an
+object of the category of compact Hausdorff spaces in universe $`v`, through which a construction
+in that category can reach spaces of other universes: {forward_lean}`Shrink X` (at universe $`v`)
+bundled by
+{name (scope := "Mathlib.Topology.Category.CompHaus.Basic")}`CompHaus.of`
 -/
 
 public section

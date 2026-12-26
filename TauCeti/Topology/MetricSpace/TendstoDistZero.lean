@@ -8,14 +8,17 @@ module
 public import Mathlib.Order.Filter.Ultrafilter.Defs
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families whose distances tend to zero
 
-`TauCeti.TendstoDistZero` relates families of points in varying pseudometric spaces when their
-distances tend to zero along a filter. This equivalence relation is used to identify families
-in metric limit constructions. Along an ultrafilter, unrelated families are eventually separated
-by a positive distance.
+{forward}`TauCeti.TendstoDistZero` relates families of points in varying pseudometric spaces when
+their distances tend to zero along a filter. This equivalence relation is used to identify families
+in metric limit constructions. Along an ultrafilter, unrelated families are eventually separated by
+a positive distance.
 -/
 
 public section

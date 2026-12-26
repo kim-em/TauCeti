@@ -8,49 +8,55 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.LeftRightNhds
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right-continuous functions on dense subsets
 
-A function `g` that is right-continuous at every point before `T` exceeds a level `a` at some
-time `t ≤ T` only if it already exceeds `a` at `T`, at some point of a given dense set `D` below
-`T`, or at some point below `T` isolated on the right. So the supremum of `g` over `(-∞, T]` is
-its supremum over `{T} ∪ ((D ∪ C) ∩ (-∞, T])`, where `C` is the set of points isolated on the
-right. In a second countable space `D` may be taken countable and `C` is countable, so this
-replaces a supremum over uncountably many times by a countable one. Likewise, for a function into
-a regular space that is eventually right-continuous along `𝓝[>] a`, convergence along `𝓝[>] a` is
-equivalent to convergence along `𝓝[(D ∪ C) ∩ (a, ∞)] a`.
+A function $`g` that is right-continuous at every point before $`T` exceeds a level $`a` at some
+time $`t \le T` only if it already exceeds $`a` at $`T`, at some point of a given dense set $`D`
+below $`T`, or at some point below $`T` isolated on the right. So the supremum of $`g` over
+$`(-\infty, T]` is its supremum over $`\{T\} \cup ((D \cup C) \cap (-\infty, T])`, where $`C` is the
+set of points isolated on the right. In a second countable space $`D` may be taken countable and
+$`C` is countable, so this replaces a supremum over uncountably many times by a countable one.
+Likewise, for a function into a regular space that is eventually right-continuous along
+$`\mathcal{N}[>] a`, convergence along $`\mathcal{N}[>] a` is equivalent to convergence along
+$`\mathcal{N}[(D \cup C) \cap (a, \infty)] a`.
 
-For an arbitrary topological codomain, right-continuity at `u` into a neighbourhood `U` of `f u`
-together with nontriviality of `𝓝[>] u` puts `f x ∈ U` at a dense point `x ∈ D ∩ (u, v)`. On a
-densely ordered linear order with the order topology, this implies that a function right-continuous
-on `[a, t)` visits an open set `U` somewhere in `[a, t]` if and only if either `f t ∈ U` or `f`
-visits `U` at some point of `D ∩ [a, t]`.
+For an arbitrary topological codomain, right-continuity at $`u` into a neighbourhood $`U` of $`f(u)`
+together with nontriviality of $`\mathcal{N}[>] u` puts $`f x \in U` at a dense point
+$`x \in D \cap (u, v)`. On a densely ordered linear order with the order topology, this implies that
+a function right-continuous on $`[a, t)` visits an open set $`U` somewhere in $`[a, t]` if and only
+if either $`f t \in U` or $`f` visits $`U` at some point of $`D \cap [a, t]`.
 
 ## Main declarations
 
-* `Dense.exists_mem_insert_inter_Iic_lt`: a value of `g` above `a` at a time `t ≤ T` is matched
-  by a value above `a` at `T` or at a point of `(D ∪ C) ∩ (-∞, T]`.
-* `TopologicalSpace.exists_countable_subset_Iic_exists_mem_lt`: in a second countable space,
-  one countable set of times `≤ T` serves for every function right-continuous before `T`.
-* `TopologicalSpace.exists_countable_subset_Iic_biSup_eq`: in a second countable space, the
-  supremum over `(-∞, T]` of any function into a complete linear order with closed lower rays that
-  is right-continuous before `T` equals its supremum over that countable set.
-* `Dense.tendsto_nhdsGT_iff`: for `g` eventually right-continuous along `𝓝[>] a` into a regular
-  space, convergence to `c` along `𝓝[>] a` is equivalent to convergence along
-  `𝓝[(D ∪ C) ∩ Ioi a] a`.
-* `TopologicalSpace.exists_countable_subset_tendsto_nhdsGT_iff`: in a second countable space,
-  every `s ∈ 𝓝[>] a` contains a countable `S ⊆ s ∩ Ioi a` with `(𝓝[S] a).NeBot ↔ (𝓝[>] a).NeBot`
-  along which convergence of any eventually right-continuous function is equivalent to convergence
-  along `𝓝[>] a`.
-* `Dense.exists_mem_Ioo_apply_mem`: right-continuity at `u` pushes membership in a neighbourhood of
-  `f u` onto a point of a dense set `D` in `(u, v)`.
-* `Dense.exists_mem_Icc_apply_mem_iff_of_isOpen`: on a densely ordered space, visiting an open set
-  `U` on `[a, t]` is equivalent to visiting `U` at `t` or at a point of `D ∩ [a, t]`.
-* `TopologicalSpace.exists_denseRange_isCofinal`: every nonempty separable linear order with closed
-  lower rays admits a sequence with dense, cofinal range.
-* `TauCeti.le_of_forall_rat_add_le`: a function right-continuous at `t + h` that does not
-  increase along rational increments from `t` does not increase along the real increment `h`.
+* {forward}`Dense.exists_mem_insert_inter_Iic_lt`: a value of $`g` above $`a` at a time $`t \le T`
+  is matched by a value above $`a` at $`T` or at a point of $`(D \cup C) \cap (-\infty, T]`.
+* {forward}`TopologicalSpace.exists_countable_subset_Iic_exists_mem_lt`: in a second countable
+  space, one countable set of times $`\le T` serves for every function right-continuous before $`T`.
+* {forward}`TopologicalSpace.exists_countable_subset_Iic_biSup_eq`: in a second countable space, the
+  supremum over $`(-\infty, T]` of any function into a complete linear order with closed lower rays
+  that is right-continuous before $`T` equals its supremum over that countable set.
+* {forward}`Dense.tendsto_nhdsGT_iff`: for $`g` eventually right-continuous along
+  $`\mathcal{N}[>] a` into a regular space, convergence to $`c` along $`\mathcal{N}[>] a` is
+  equivalent to convergence along $`\mathcal{N}[(D \cup C) \cap \operatorname{Ioi}(a)]\, a`.
+* {forward}`TopologicalSpace.exists_countable_subset_tendsto_nhdsGT_iff`: in a second countable
+  space, every $`s \in \mathcal{N}[>] a` contains a countable
+  $`S \subseteq s \cap \operatorname{Ioi}(a)` with $`\mathcal{N}[S] a` is {name}`Filter.NeBot` if
+  and only if $`\mathcal{N}[>] a` is {name}`Filter.NeBot` along which convergence of any eventually
+  right-continuous function is equivalent to convergence along $`\mathcal{N}[>] a`.
+* {forward}`Dense.exists_mem_Ioo_apply_mem`: right-continuity at $`u` pushes membership in a
+  neighbourhood of $`f(u)` onto a point of a dense set $`D` in $`(u, v)`.
+* {forward}`Dense.exists_mem_Icc_apply_mem_iff_of_isOpen`: on a densely ordered space, visiting an
+  open set $`U` on $`[a, t]` is equivalent to visiting $`U` at $`t` or at a point of
+  $`D \cap [a, t]`.
+* {forward}`TopologicalSpace.exists_denseRange_isCofinal`: every nonempty separable linear order
+  with closed lower rays admits a sequence with dense, cofinal range.
+* {forward}`TauCeti.le_of_forall_rat_add_le`: a function right-continuous at $`t + h` that does not
+  increase along rational increments from $`t` does not increase along the real increment $`h`.
 -/
 
 public section
@@ -65,9 +71,10 @@ section LinearOrder
 
 variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [ClosedIicTopology α]
 
-/-- If `g` is right-continuous at every time before `T` and `a < g t` for some `t ≤ T`, then
-`a < g s` for some `s` in `{T} ∪ ((D ∪ C) ∩ (-∞, T])`, for any dense set `D`, where `C` is the
-set of points isolated on the right, that is, covered by some point. -/
+/-- If {lean}`g` is right-continuous at every time before {lean}`T` and {lean}`a < g t` for some
+$`t \le T`, then $`a < g(s)` for some $`s` in $`\{T\} \cup ((D \cup C) \cap (-\infty, T])`, for any
+dense set {lean}`D`, where $`C` is the set of points isolated on the right, that is, covered by some
+point. -/
 theorem Dense.exists_mem_insert_inter_Iic_lt {D : Set ι} (hD : Dense D) {g : ι → α} {T t : ι}
     (hg : ∀ t < T, ContinuousWithinAt g (Ioi t) t) (htT : t ≤ T) {a : α} (ha : a < g t) :
     ∃ s ∈ insert T ((D ∪ {x | ∃ y, x ⋖ y}) ∩ Iic T), a < g s := by
@@ -82,10 +89,11 @@ theorem Dense.exists_mem_insert_inter_Iic_lt {D : Set ι} (hD : Dense D) {g : ι
         ⟨lt_min hu htT, not_nonempty_iff_eq_empty.1 hne⟩⟩, htT.le⟩, ha⟩
   · exact ⟨t, mem_insert _ _, ha⟩
 
-/-- In a second countable space, every `T` has a countable set `S` of points `≤ T` such that
-whenever `g` is right-continuous at every point before `T` and `a < g t` for some `t ≤ T`, also
-`a < g s` for some `s ∈ S`. One may take `S = {T} ∪ ((D ∪ C) ∩ (-∞, T])` for a countable dense
-set `D` and the countable set `C` of points isolated on the right. -/
+/-- In a second countable space, every {lean}`T` has a countable set $`S` of points $`\le T` such
+that whenever $`g` is right-continuous at every point before {lean}`T` and $`a < g(t)` for some
+$`t \le T`, also $`a < g(s)` for some $`s \in S`. One may take
+$`S = \{T\} \cup ((D \cup C) \cap (-\infty, T])` for a countable dense set $`D` and the countable
+set $`C` of points isolated on the right. -/
 theorem TopologicalSpace.exists_countable_subset_Iic_exists_mem_lt [SecondCountableTopology ι]
     (T : ι) :
     ∃ S : Set ι, S.Countable ∧ S ⊆ Iic T ∧ ∀ ⦃g : ι → α⦄,
@@ -103,9 +111,10 @@ section CompleteLinearOrder
 
 variable {α : Type*} [CompleteLinearOrder α] [TopologicalSpace α] [ClosedIicTopology α]
 
-/-- In a second countable space, every `T` has a countable set `S` of points `≤ T` such that
-for every function `g` into a complete linear order with closed lower rays that is right-continuous
-at every point before `T`, its supremum over `(-∞, T]` equals its supremum over `S`. -/
+/-- In a second countable space, every {lean}`T` has a countable set $`S` of points $`\le T` such
+that for every function $`g` into a complete linear order with closed lower rays that is
+right-continuous at every point before {lean}`T`, its supremum over $`(-\infty, T]` equals its
+supremum over $`S`. -/
 theorem TopologicalSpace.exists_countable_subset_Iic_biSup_eq [SecondCountableTopology ι]
     (T : ι) :
     ∃ S : Set ι, S.Countable ∧ S ⊆ Iic T ∧ ∀ ⦃g : ι → α⦄,
@@ -124,10 +133,11 @@ section RegularSpace
 open Filter
 open scoped Topology
 
-/-- If `g : ι → E` into a regular space is eventually right-continuous along `𝓝[>] a` and `D` is
-dense in `ι`, then `g` tends to `c` along `𝓝[>] a` if and only if it tends to `c` along
-`𝓝[(D ∪ C) ∩ Ioi a] a`, where `C = {x | ∃ y, x ⋖ y}` is the set of points isolated on the
-right. -/
+/-- If $`g : \iota \to E` into a regular space is eventually right-continuous along
+$`\mathcal{N}[>] a` and {lean}`D` is dense in {lean}`ι`, then {lean}`g` tends to {lean}`c` along
+$`\mathcal{N}[>] a` if and only if it tends to {lean}`c` along
+$`\mathcal{N}[(D \cup C) \cap \operatorname{Ioi}(a)]\, a`, where
+$`C = \{x \mid \exists y,\ x \lessdot y\}` is the set of points isolated on the right. -/
 theorem Dense.tendsto_nhdsGT_iff {E : Type*} [TopologicalSpace E] [RegularSpace E]
     {D : Set ι} (hD : Dense D) {a : ι} {g : ι → E} {c : E}
     (hg : ∀ᶠ r in 𝓝[>] a, ContinuousWithinAt g (Ioi r) r) :
@@ -159,10 +169,12 @@ theorem Dense.tendsto_nhdsGT_iff {E : Type*} [TopologicalSpace E] [RegularSpace 
     have hr_u : r ∈ Ioo a u := ⟨hr.1, hr.2.trans_le (min_le_left u b)⟩
     exact hrV (hWV ⟨huW hr_u, Or.inr ⟨_, hcov⟩, hr.1⟩)
 
-/-- In a second countable linear order with the order topology, every set `s ∈ 𝓝[>] a` contains a
-countable subset `S ⊆ s ∩ Ioi a` such that `(𝓝[S] a).NeBot ↔ (𝓝[>] a).NeBot` and, for every
-function `g : ι → E` into a regular space that is eventually right-continuous along `𝓝[>] a`,
-convergence to `c` along `𝓝[>] a` is equivalent to convergence along `𝓝[S] a`. -/
+/-- In a second countable linear order with the order topology, every set $`s \in \mathcal{N}[>] a`
+contains a countable subset $`S \subseteq s \cap \operatorname{Ioi}(a)` such that
+$`\mathcal{N}[S] a` is {name}`Filter.NeBot` exactly when $`\mathcal{N}[>] a` is, and, for every
+function $`g : \iota \to E` into a regular space that is eventually
+right-continuous along $`\mathcal{N}[>] a`, convergence to $`c` along $`\mathcal{N}[>] a` is
+equivalent to convergence along $`\mathcal{N}[S] a`. -/
 theorem TopologicalSpace.exists_countable_subset_tendsto_nhdsGT_iff [SecondCountableTopology ι]
     {E : Type*} [TopologicalSpace E] [RegularSpace E] {a : ι} {s : Set ι} (hs : s ∈ 𝓝[>] a) :
     ∃ S : Set ι, S.Countable ∧ S ⊆ s ∩ Ioi a ∧ ((𝓝[S] a).NeBot ↔ (𝓝[>] a).NeBot) ∧
@@ -197,8 +209,9 @@ section OpenTarget
 
 open scoped Topology
 
-/-- If `D` is dense, `𝓝[>] u` is nontrivial, `u < v`, and `f` is right-continuous at `u`, then
-every neighbourhood `U` of `f u` contains `f x` for some `x ∈ D` with `x ∈ Ioo u v`. -/
+/-- If {lean}`D` is dense, $`\mathcal{N}[>] u` is nontrivial, $`u < v`, and {lean}`f` is
+right-continuous at {lean}`u`, then every neighbourhood {lean}`U` of {lean}`f u` contains $`f(x)`
+for some $`x \in D` with $`x \in \operatorname{Ioo}(u, v)`. -/
 theorem Dense.exists_mem_Ioo_apply_mem {ι α : Type*} [LinearOrder ι] [TopologicalSpace ι]
     [ClosedIicTopology ι] [ClosedIciTopology ι] [TopologicalSpace α] {D : Set ι} (hD : Dense D)
     {f : ι → α} {u v : ι} [(𝓝[>] u).NeBot] (huv : u < v)
@@ -208,8 +221,8 @@ theorem Dense.exists_mem_Ioo_apply_mem {ι α : Type*} [LinearOrder ι] [Topolog
     (Filter.inter_mem (Ioo_mem_nhdsGT huv) (hf hU))).exists
 
 /-- On a densely ordered linear order with the order topology, a function right-continuous on
-`[a, t)` visits an open set `U` somewhere in `[a, t]` if and only if either `f t ∈ U` or `f x ∈ U`
-at some point `x ∈ D` with `x ∈ [a, t]`, for any dense set `D`. -/
+$`[a, t)` visits an open set {lean}`U` somewhere in $`[a, t]` if and only if either {lean}`f t ∈ U`
+or $`f x \in U` at some point $`x \in D` with $`x \in [a, t]`, for any dense set {lean}`D`. -/
 theorem Dense.exists_mem_Icc_apply_mem_iff_of_isOpen {ι α : Type*} [LinearOrder ι]
     [TopologicalSpace ι] [OrderTopology ι] [DenselyOrdered ι] [TopologicalSpace α]
     {D : Set ι} (hD : Dense D) {f : ι → α} {a t : ι} (hat : a ≤ t)
@@ -249,8 +262,8 @@ section Rational
 open Filter
 open scoped Topology
 
-/-- A function that is right-continuous at `t + h` and does not increase along rational
-increments from `t` does not increase along the real increment `h ≥ 0`. -/
+/-- A function that is right-continuous at $`t + h` and does not increase along rational
+increments from {lean}`t` does not increase along the real increment $`h \ge 0`. -/
 theorem TauCeti.le_of_forall_rat_add_le {β : Type*} [Preorder β] [TopologicalSpace β]
     [ClosedIicTopology β] {G : ℝ → β} {t h : ℝ} (hh : 0 ≤ h)
     (hG : Tendsto G (𝓝[>] (t + h)) (𝓝 (G (t + h))))

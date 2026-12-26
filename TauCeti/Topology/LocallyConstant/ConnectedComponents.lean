@@ -13,45 +13,49 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Topology.LocallyConstant.Algebra
 import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
 import TauCeti.Algebra.Group.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions given by their values on the connected components of a set
 
-A function `φ` on the connected components of a set `s` defines a function on the ambient space,
-`TauCeti.componentFun φ`, equal to `φ c` on the component `c` of `s` and to `0` off `s`. It is
-additive and homogeneous in `φ`. When `s` is open in a locally connected space, every component
-of `s` is open, so `componentFun φ` is locally constant on `s`.
+A function $`\varphi` on the connected components of a set $`s` defines a function on the ambient
+space, $`\operatorname{componentFun}(\varphi)`, equal to $`\varphi c` on the component $`c` of $`s`
+and to $`0` off $`s`. It is additive and homogeneous in $`\varphi`. When $`s` is open in a locally
+connected space, every component of $`s` is open, so $`\operatorname{componentFun}(\varphi)` is
+locally constant on $`s`.
 
-The same holds for a splitting of `s` into two disjoint open pieces `U` and `V`, without passing
-through the components: the function equal to `c` on `U` and to `d` on `V` is locally constant on
-`s = U ∪ V`.
+The same holds for a splitting of $`s` into two disjoint open pieces $`U` and $`V`, without passing
+through the components: the function equal to $`c` on $`U` and to $`d` on $`V` is locally constant
+on $`s = U \cup V`.
 
-On the whole of a locally connected space `X` this is an equivalence: a locally constant function
-is constant on each connected component, so precomposition with `ConnectedComponents.mk`
-identifies the functions on `ConnectedComponents X` with the locally constant functions on `X`
-(`LocallyConstant.connectedComponentsLinearEquiv`). Over a division ring `K`, the locally constant
-`K`-valued functions therefore form a space whose dimension is the number of connected components
-(`LocallyConstant.finrank_eq_natCard_connectedComponents`); both sides are `0` when there are
-infinitely many components.
+On the whole of a locally connected space $`X` this is an equivalence: a locally constant function
+is constant on each connected component, so precomposition with {name}`ConnectedComponents.mk`
+identifies the functions on {name}`ConnectedComponents` of $`X` with the locally constant functions
+on $`X` ({forward}`LocallyConstant.connectedComponentsLinearEquiv`). Over a division ring $`K`, the
+locally constant $`K`-valued functions therefore form a space whose dimension is the number of
+connected components ({forward}`LocallyConstant.finrank_eq_natCard_connectedComponents`); both sides
+are $`0` when there are infinitely many components.
 
 ## Main declarations
 
-* `TauCeti.componentFun`: the function equal to `φ c` on the component `c` of `s` and to `0` off
-  `s`.
-* `TauCeti.isLocallyConstant_componentFun`: on an open set of a locally connected space,
-  `componentFun φ` is locally constant.
-* `IsLocallyConstant.apply_eq_of_isPreconnected_of_subset`: a function that is locally constant
-  on `s` is constant on every preconnected subset of `s`.
-* `TauCeti.isLocallyConstant_domRestrict_indicator_add_indicator`: if `s` is the union of disjoint
-  open sets `U` and `V`, the function equal to `c` on `U` and to `d` on `V` is locally constant on
-  `s`.
-* `LocallyConstant.exists_eq_comp_connectedComponentsMk`: a locally constant function factors
-  through the connected components.
-* `LocallyConstant.connectedComponentsLinearEquiv`: on a locally connected space, the functions on
-  the connected components are the locally constant functions.
-* `LocallyConstant.finrank_eq_natCard_connectedComponents`: on a locally connected space, the
-  locally constant `K`-valued functions have dimension the number of connected components.
-* `LocallyConstant.instFiniteDimensional`: on a locally connected space with finitely many
+* {forward}`TauCeti.componentFun`: the function equal to $`\varphi c` on the component $`c` of $`s`
+  and to $`0` off $`s`.
+* {forward}`TauCeti.isLocallyConstant_componentFun`: on an open set of a locally connected space,
+  $`\operatorname{componentFun}(\varphi)` is locally constant.
+* {forward}`IsLocallyConstant.apply_eq_of_isPreconnected_of_subset`: a function that is locally
+  constant on $`s` is constant on every preconnected subset of $`s`.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_indicator_add_indicator`: if $`s` is the union of
+  disjoint open sets $`U` and $`V`, the function equal to $`c` on $`U` and to $`d` on $`V` is
+  locally constant on $`s`.
+* {forward}`LocallyConstant.exists_eq_comp_connectedComponentsMk`: a locally constant function
+  factors through the connected components.
+* {forward}`LocallyConstant.connectedComponentsLinearEquiv`: on a locally connected space, the
+  functions on the connected components are the locally constant functions.
+* {forward}`LocallyConstant.finrank_eq_natCard_connectedComponents`: on a locally connected space,
+  the locally constant $`K`-valued functions have dimension the number of connected components.
+* {forward}`LocallyConstant.instFiniteDimensional`: on a locally connected space with finitely many
   connected components, for instance a compact one, they form a finite-dimensional space.
 -/
 
@@ -64,7 +68,8 @@ open Set
 variable {X β : Type*} [TopologicalSpace X] {s : Set X}
 
 open scoped Classical in
-/-- The function equal to `φ c` on the connected component `c` of `s`, and to `0` off `s`. -/
+/-- The function equal to $`\varphi c` on the connected component $`c` of {lean}`s`, and to $`0` off
+{lean}`s`. -/
 noncomputable def componentFun [Zero β] (φ : ConnectedComponents s → β) (x : X) : β :=
   if hx : x ∈ s then φ (ConnectedComponents.mk ⟨x, hx⟩) else 0
 
@@ -96,8 +101,8 @@ theorem componentFun_smul {R : Type*} [Zero β] [SMulZeroClass R β] (c : R)
   funext x
   by_cases hx : x ∈ s <;> simp [componentFun, hx]
 
-/-- On an open set `s` of a locally connected space, whose components are open,
-`componentFun φ` is locally constant on `s`. -/
+/-- On an open set {lean}`s` of a locally connected space, whose components are open,
+{lean}`componentFun φ` is locally constant on {lean}`s`. -/
 theorem isLocallyConstant_componentFun [LocallyConnectedSpace X] [Zero β] (hs : IsOpen s)
     (φ : ConnectedComponents s → β) : IsLocallyConstant (s.domRestrict (componentFun φ)) := by
   have := hs.locallyConnectedSpace
@@ -105,8 +110,9 @@ theorem isLocallyConstant_componentFun [LocallyConnectedSpace X] [Zero β] (hs :
   simp only [domRestrict_apply, componentFun_of_mem φ x.property, componentFun_of_mem φ y.property]
   exact congrArg φ (ConnectedComponents.coe_eq_coe'.2 hy)
 
-/-- A function `g` that is locally constant on `s`, in the sense that `s.domRestrict g` is locally
-constant, is constant on every preconnected subset `t` of `s`. -/
+/-- A function {lean}`g` that is locally constant on {lean}`s`, in the sense that
+{lean}`s.domRestrict g` is locally constant, is constant on every preconnected subset {lean}`t` of
+{lean}`s`. -/
 theorem _root_.IsLocallyConstant.apply_eq_of_isPreconnected_of_subset {g : X → β}
     (hg : IsLocallyConstant (s.domRestrict g)) {t : Set X} (ht : IsPreconnected t) (hts : t ⊆ s)
     {y z : X} (hy : y ∈ t) (hz : z ∈ t) : g y = g z := by
@@ -115,8 +121,8 @@ theorem _root_.IsLocallyConstant.apply_eq_of_isPreconnected_of_subset {g : X →
     rwa [image_preimage_eq_of_subset (Subtype.range_coe.symm ▸ hts)]
   exact hg.apply_eq_of_isPreconnected hpre (x := ⟨y, hts hy⟩) (y := ⟨z, hts hz⟩) hy hz
 
-/-- If `s` is the union of disjoint open sets `U` and `V`, the function equal to `c` on `U` and to
-`d` on `V` is locally constant on `s`. -/
+/-- If {lean}`s` is the union of disjoint open sets {lean}`U` and {lean}`V`, the function equal to
+{lean}`c` on {lean}`U` and to {lean}`d` on {lean}`V` is locally constant on {lean}`s`. -/
 theorem isLocallyConstant_domRestrict_indicator_add_indicator [AddZeroClass β] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hd : Disjoint U V) (hUV : s = U ∪ V) (c d : β) :
     IsLocallyConstant (s.domRestrict (U.indicator (fun _ => c) + V.indicator (fun _ => d))) := by
@@ -149,7 +155,7 @@ theorem exists_eq_comp_connectedComponentsMk (f : LocallyConstant X Y) :
 variable [LocallyConnectedSpace X] (A M : Type*) [Semiring A] [AddCommMonoid M] [Module A M]
 
 /-- On a locally connected space, whose connected components are open, precomposition with
-`ConnectedComponents.mk` identifies the functions on the connected components with the locally
+{name}`ConnectedComponents.mk` identifies the functions on the connected components with the locally
 constant functions. -/
 noncomputable def connectedComponentsLinearEquiv :
     (ConnectedComponents X → M) ≃ₗ[A] LocallyConstant X M :=
@@ -173,9 +179,9 @@ theorem connectedComponentsLinearEquiv_symm_apply_mk (f : LocallyConstant X M) (
   rwa [coe_connectedComponentsLinearEquiv] at h
 
 variable (X) in
-/-- **Locally constant functions count connected components.** On a locally connected space, the
-locally constant `K`-valued functions form a space whose dimension is the number of connected
-components. When there are infinitely many components both sides are `0`. -/
+/-- *Locally constant functions count connected components.* On a locally connected space, the
+locally constant {lean}`K`-valued functions form a space whose dimension is the number of connected
+components. When there are infinitely many components both sides are $`0`. -/
 theorem finrank_eq_natCard_connectedComponents (K : Type*) [DivisionRing K] :
     Module.finrank K (LocallyConstant X K) = Nat.card (ConnectedComponents X) := by
   rw [← (connectedComponentsLinearEquiv K K).finrank_eq]
@@ -185,8 +191,8 @@ theorem finrank_eq_natCard_connectedComponents (K : Type*) [DivisionRing K] :
   · rw [Nat.card_eq_zero_of_infinite, Module.finrank, rank_fun_infinite]
     exact Cardinal.toNat_apply_of_aleph0_le (Cardinal.infinite_iff.mp inferInstance)
 
-/-- **Locally constant functions on a locally connected space with finitely many connected
-components form a finite-dimensional space**, for instance on a compact locally connected space. -/
+/-- *Locally constant functions on a locally connected space with finitely many connected
+components form a finite-dimensional space*, for instance on a compact locally connected space. -/
 instance instFiniteDimensional [Finite (ConnectedComponents X)] (K : Type*) [DivisionRing K] :
     FiniteDimensional K (LocallyConstant X K) :=
   (connectedComponentsLinearEquiv K K).finiteDimensional

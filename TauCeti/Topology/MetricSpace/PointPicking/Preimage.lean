@@ -12,17 +12,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Order.PointSelection
 
+set_option doc.verso true
+
 /-!
 # Point picking on preimages of balls
 
 A large value on the preimage of the half-radius ball yields a blow-up scale inside the full
-ball when `g` is upper semicontinuous on compact preimages of smaller closed balls.
-More generally, a positive interior seed with a two-scale margin suffices when `g` is bounded
+ball when $`g` is upper semicontinuous on compact preimages of smaller closed balls.
+More generally, a positive interior seed with a two-scale margin suffices when $`g` is bounded
 above on these preimages; no topology on the source is needed for this seed-based result.
 
 ## References
 
-* Adapted from Giada Franz's `ForTauCeti/Topology/MetricSpace/PointPicking/Preimage.lean` in
+* Adapted from Giada Franz's ForTauCeti/Topology/MetricSpace/PointPicking/Preimage.lean in
   [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/4af4377ea55be863d7ce419f7bfae37192046e95/ForTauCeti/Topology/MetricSpace/PointPicking/Preimage.lean).
 * T. H. Colding and W. P. Minicozzi II, *The space of embedded minimal surfaces of fixed genus
   in a 3-manifold II; Multi-valued graphs in disks*, Ann. of Math. 160 (2004), Lemma 5.1.
@@ -75,10 +77,11 @@ private theorem exists_pointPicking_of_strict_margin
     (Real.lt_sqrt (by positivity)).2 (by nlinarith [Real.sq_sqrt hypos.le])
   linarith
 
-/-- A positive seed `x` with `dist (f x) o + 2 * (|C| / √(g x)) ≤ R`, for `C ≠ 0`,
-admits a point `y` and a positive scale `s < R - dist (f y) o` with
-`g y = C ^ 2 / s ^ 2` and `g ≤ 4 * g y` on the preimage of `ball (f y) s`.
-Only boundedness above of `g` on preimages of closed balls of radii less than `R` is needed. -/
+/-- A positive seed {lean}`x` with {lean}`dist (f x) o + 2 * (|C| / √(g x)) ≤ R`, for $`C \ne 0`,
+admits a point $`y` and a positive scale $`s < R - \operatorname{dist}(f(y), o)` with
+$`g y = C^2 / s^2` and $`g \le 4 \cdot g(y)` on the preimage of $`\operatorname{ball}(f(y), s)`.
+Only boundedness above of {lean}`g` on preimages of closed balls of radii less than {lean}`R` is
+needed. -/
 theorem exists_pointPicking_of_bddAbove_preimage (hC : C ≠ 0)
     (hB : ∀ r < R, BddAbove (g '' (f ⁻¹' closedBall o r))) {x : X}
     (hxpos : 0 < g x) (hxR : dist (f x) o + 2 * (|C| / √(g x)) ≤ R) :
@@ -112,13 +115,12 @@ theorem exists_pointPicking_of_bddAbove_preimage (hC : C ≠ 0)
 
 variable [TopologicalSpace X]
 
-/-- For `0 < R` and `C ≠ 0`, suppose every preimage of a closed ball of radius less than
-`R` is compact and `g` is upper semicontinuous on each such preimage. If the supremum of `g`
-on the preimage of the half-radius ball is at least
-`16 * C ^ 2 / R ^ 2`, there is a point `y` where `g y = C ^ 2 / s ^ 2` for a positive
-scale `s` inside the full ball, and `g ≤ 4 * g y` on the preimage of the ball of radius
-`s` about `f y`. Only preimages of closed balls of radii strictly less than `R` are
-assumed compact. -/
+/-- For $`0 < R` and $`C \ne 0`, suppose every preimage of a closed ball of radius less than
+{lean}`R` is compact and {lean}`g` is upper semicontinuous on each such preimage. If the supremum of
+{lean}`g` on the preimage of the half-radius ball is at least $`16 \cdot C^2 / R^2`, there is a
+point $`y` where $`g y = C^2 / s^2` for a positive scale $`s` inside the full ball, and
+$`g \le 4 \cdot g(y)` on the preimage of the ball of radius $`s` about $`f(y)`. Only preimages of
+closed balls of radii strictly less than {lean}`R` are assumed compact. -/
 theorem exists_pointPicking_of_isCompact_preimage (hR : 0 < R) (hC : C ≠ 0)
     (hK : ∀ r < R, IsCompact (f ⁻¹' closedBall o r))
     (hg : ∀ r < R, UpperSemicontinuousOn g (f ⁻¹' closedBall o r))

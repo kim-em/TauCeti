@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.Topology.MetricSpace.RayCutTime
 
+set_option doc.verso true
+
 /-!
 # The inward radial cut radius of a normed sphere
 
 An inward unit radial ray from a positive-radius sphere minimizes distance to that sphere
 through its center, and ceases to minimize immediately afterwards. Its cut time
-`TauCeti.rayCutTime`, with any time domain containing the times up to the center and any cap
+{name}`TauCeti.rayCutTime`, with any time domain containing the times up to the center and any cap
 beyond the center, is exactly the sphere radius. In particular, the time domain can be the
 times spent in the closed ball. This is a check of the cut time on a model example.
 -/

@@ -15,21 +15,23 @@ set_option doc.verso true
 # Transport of orientation lines between the lifts of a point of a footprint
 
 Let $`\mathcal{A}` be an implicit atlas of virtual dimension $`d`. A point $`y` of the regular
-footprint $`V_I \subseteq X` is the image `ψ_∅I(x)` of regular zeros `x ∈ X_I^reg ∩ s_I⁻¹(0)`, and
-any two of these lifts differ by an element of the isotropy group $`\Gamma_I`, the fibres of `ψ_∅I`
-being the orbits of $`\Gamma_I`
+footprint $`V_I \subseteq X` is the image $`\psi_{\emptyset I}(x)` of regular zeros
+$`x \in X_I^{\mathrm{reg}} \cap s_I^{-1}(0)`, and any two of these lifts differ by an element of the
+isotropy group $`\Gamma_I`, the fibres of $`\psi_{\emptyset I}` being the orbits of $`\Gamma_I`
 ({name}`TauCeti.ImplicitAtlas.Core.footprintMap_eq_footprintMap_iff`). The virtual orientation sheaf
-$`o_X` is to have at $`y` the line `o_x ⊗ o(E_I)^∨`, where `o_x = Hₙ(X_I, X_I ∖ {x}; ℤ)`,
-$`n = d + \dim E_I`, is the local orientation line of the regular locus at a lift $`x` (Pardon,
-Definition 4.1.3). For this line not to depend on the lift, the lines at two lifts must be
-identified canonically. This file constructs that identification.
+$`o_X` is to have at $`y` the line $`o_x \otimes o(E_I)^\vee`, where
+$`o_x = H_n(X_I, X_I \setminus \{x\}; \mathbb{Z})`, $`n = d + \dim E_I`, is the local orientation
+line of the regular locus at a lift $`x` (Pardon, Definition 4.1.3). For this line not to depend on
+the lift, the lines at two lifts must be identified canonically. This file constructs that
+identification.
 
-An element $`g \in \Gamma_I` with `g x = x'` acts on `o_x ⊗ o(E_I)^∨` by the map it induces on local
-homology, tensored with its action on the dual orientation line of $`E_I`, which is multiplication
-by the sign of $`\det \rho_I(g)`. As in {name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, the
-second factor is recorded by that sign, so the _orientation transport_ along $`g` is
+An element $`g \in \Gamma_I` with $`g x = x'` acts on $`o_x \otimes o(E_I)^\vee` by the map it
+induces on local homology, tensored with its action on the dual orientation line of $`E_I`, which is
+multiplication by the sign of $`\det \rho_I(g)`. As in
+{name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`, the second factor is recorded by that sign, so
+the _orientation transport_ along $`g` is
 
-`sign (det ρ_I(g)) • g_* : Hₖ(X_I, X_I ∖ {x}) ⟶ Hₖ(X_I, X_I ∖ {x'})`
+$`\operatorname{sign}(\det \rho_I(g)) \cdot g_* : H_k(X_I, X_I \setminus \{x\}) \to H_k(X_I, X_I \setminus \{x'\})`
 
 ({forward}`TauCeti.ImplicitAtlas.orientationTransport`). It is the identity for $`g = 1`
 ({forward}`TauCeti.ImplicitAtlas.orientationTransport_one`), multiplicative
@@ -41,12 +43,12 @@ second factor is recorded by that sign, so the _orientation transport_ along $`g
   the identity
   ({forward}`TauCeti.ImplicitAtlas.isLocallyOrientable_iff_orientationTransport_eq_id`).
 * *Independence of the group element.* Hence, in a locally orientable atlas, the transport from a
-  regular zero $`x` to $`x'` does not depend on the element $`g` with `g x = x'` along which it is
+  regular zero $`x` to $`x'` does not depend on the element $`g` with $`g x = x'` along which it is
   taken ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.orientationTransport_eq`): two such
   elements differ by an element of the stabilizer of $`x`.
 * *Transport between lifts.* For two lifts $`x`, $`x'` of the same point of $`V_I`, the *lift
   transport* ({forward}`TauCeti.ImplicitAtlas.liftTransport`) is the orientation transport along
-  some $`g \in \Gamma_I` with `g x = x'`. In a locally orientable atlas it is the transport along
+  some $`g \in \Gamma_I` with $`g x = x'`. In a locally orientable atlas it is the transport along
   every such $`g`
   ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.liftTransport_eq_orientationTransport`), it
   is the identity from a lift to itself
@@ -58,9 +60,10 @@ by a coherent family of isomorphisms, the identifications from which the line of
 point is formed; the line itself and the sheaf $`o_X` are not constructed here. In an atlas that is
 not locally orientable the transport depends on $`g`: in the reflection atlas $`s(x) = x^2`, with
 $`\mathbb{Z}/2` acting on $`X_{\alpha} = \mathbb{R}` by $`x \mapsto -x` and trivially on
-$`E_{\alpha}` (`TauCeti.ImplicitAtlas.not_isLocallyOrientable_reflectionAtlas`), the reflection
-fixes $`0` and acts by $`-1` on `H₁(ℝ, ℝ ∖ {0})` and by $`+1` on $`E_{\alpha}`, so its transport at
-$`0` is $`-1`, while that of the identity is $`1`.
+$`E_{\alpha}`
+({name (scope := "TauCeti.Topology.ImplicitAtlas.LocallyOrientable.Examples")}`TauCeti.ImplicitAtlas.not_isLocallyOrientable_reflectionAtlas`),
+the reflection fixes $`0` and acts by $`-1` on $`H_1(\mathbb{R}, \mathbb{R} \setminus \{0\})` and by
+$`+1` on $`E_{\alpha}`, so its transport at $`0` is $`-1`, while that of the identity is $`1`.
 
 ## References
 
@@ -88,10 +91,11 @@ section Transport
 variable [∀ α, AddCommGroup (E α)] [∀ α, Module ℝ (E α)]
   (ρ : ∀ α, Representation ℝ (Γ α) (E α)) {I : Finset A}
 
-/-- The *orientation transport* along $`g \in \Gamma_I` from {lean}`x` to `x' = g x`: the map
-`sign (det ρ_I(g)) • g_* : Hₖ(X_I, X_I ∖ {x}; ℤ) ⟶ Hₖ(X_I, X_I ∖ {x'}; ℤ)`. In degree
-$`n = d + \dim E_I` this is the action of {lean}`g` on the orientation lines `o_x ⊗ o(E_I)^∨`, the
-factor `o(E_I)^∨` being recorded by the sign by which {lean}`g` acts on it. -/
+/-- The *orientation transport* along $`g \in \Gamma_I` from {lean}`x` to $`x' = g x`: the map
+$`\operatorname{sign}(\det \rho_I(g)) \cdot g_* : H_k(X_I, X_I \setminus \{x\}; \mathbb{Z}) \to H_k(X_I, X_I \setminus \{x'\}; \mathbb{Z})`.
+In degree $`n = d + \dim E_I` this is the action of {lean}`g` on the orientation lines
+$`o_x \otimes o(E_I)^\vee`, the factor $`o(E_I)^\vee` being recorded by the sign by which {lean}`g`
+acts on it. -/
 noncomputable def orientationTransport (g : (α : I) → Γ α) {x x' : T I} (hg : act I g x = x')
     (k : ℕ) :
     localHomology (ModuleCat.of ℤ (ULift.{w} ℤ)) {x} k ⟶
@@ -127,7 +131,7 @@ theorem orientationTransport_one {x : T I} (h : act I 1 x = x) (k : ℕ) :
   exact localHomologyMap_eq_id _ (ContinuousMap.ext fun z ↦ by simp) _ k
 
 /-- *Orientation transports compose*: transporting along {lean}`g` and then along {lean}`g'` is
-transporting along `g' g`. -/
+transporting along {lean}`g' * g`. -/
 @[reassoc (attr := simp)]
 theorem orientationTransport_comp {g g' : (α : I) → Γ α} {x x' x'' : T I}
     (hg : act I g x = x') (hg' : act I g' x' = x'') (k : ℕ) :
@@ -141,7 +145,7 @@ theorem orientationTransport_comp {g g' : (α : I) → Γ α} {x x' x'' : T I}
     ContinuousMap.ext fun z ↦ (DFunLike.congr_fun (map_mul (act I) g' g) z).symm
   rw [← Representation.sign_det_mul, localHomologyMap_congr _ hcomp]
 
-/-- The orientation transport along {lean}`g` from {lean}`x` to `x' = g x` is an isomorphism, with
+/-- The orientation transport along {lean}`g` from {lean}`x` to $`x' = g x` is an isomorphism, with
 inverse the transport along $`g^{-1}`. -/
 noncomputable def orientationTransportIso (g : (α : I) → Γ α) {x x' : T I}
     (hg : act I g x = x') (k : ℕ) :
@@ -195,9 +199,9 @@ variable [∀ α, NormedAddCommGroup (E α)] [∀ α, NormedSpace ℝ (E α)]
 /-! ### Local orientability through the orientation transport -/
 
 /-- *Local orientability through the orientation transport.* An implicit atlas is locally orientable
-exactly when, at every regular zero `x ∈ X_I^reg ∩ s_I⁻¹(0)`, the orientation transport along every
-element of $`\Gamma_I` fixing $`x` is the identity on the local homology in the degree
-$`n = d + \dim E_I`. -/
+exactly when, at every regular zero $`x \in X_I^{\mathrm{reg}} \cap s_I^{-1}(0)`, the orientation
+transport along every element of $`\Gamma_I` fixing $`x` is the identity on the local homology in
+the degree $`n = d + \dim E_I`. -/
 theorem isLocallyOrientable_iff_orientationTransport_eq_id {𝒜 : ImplicitAtlas Γ E ρ T act X d} :
     𝒜.IsLocallyOrientable ↔
       ∀ (I : Finset A) (x : T I), x ∈ 𝒜.regLocus I → x ∈ kuranishiZeroSet 𝒜.kuranishi ∅ I →
@@ -240,8 +244,8 @@ end IsLocallyOrientable
 variable (𝒜 : ImplicitAtlas Γ E ρ T act X d) {I : Finset A}
 
 /-- The *lift transport* between two lifts {lean}`x`, {lean}`x'` of the same point of the footprint
-$`V_I`: the orientation transport along some element $`g \in \Gamma_I` with `g x = x'`, which exists
-because the fibres of `ψ_∅I` are the orbits of $`\Gamma_I`
+$`V_I`: the orientation transport along some element $`g \in \Gamma_I` with $`g x = x'`, which
+exists because the fibres of $`\psi_{\emptyset I}` are the orbits of $`\Gamma_I`
 ({name}`TauCeti.ImplicitAtlas.Core.footprintMap_eq_footprintMap_iff`). In a locally orientable atlas
 it does not depend on the choice of $`g` in the degree $`n = d + \dim E_I`
 ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.liftTransport_eq_orientationTransport`). -/
@@ -254,7 +258,7 @@ noncomputable def liftTransport {x x' : kuranishiZeroSet 𝒜.kuranishi ∅ I}
     ((𝒜.footprintMap_eq_footprintMap_iff _ x x').1 h).choose_spec.2 k
 
 /-- The lift transport from {lean}`x` to {lean}`x'` is the orientation transport along some element
-$`g \in \Gamma_I` with `g x = x'`, in every degree. -/
+$`g \in \Gamma_I` with $`g x = x'`, in every degree. -/
 theorem exists_liftTransport_eq {x x' : kuranishiZeroSet 𝒜.kuranishi ∅ I}
     (h : 𝒜.footprintMap (Finset.empty_subset I) x = 𝒜.footprintMap (Finset.empty_subset I) x')
     (k : ℕ) : ∃ (g : (α : I) → Γ α) (hg : act I g x = x'),

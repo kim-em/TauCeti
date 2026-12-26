@@ -9,49 +9,54 @@ public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper spaces and compact exhaustions with diverging distance
 
 A pseudometric space is proper, that is, its closed balls are compact, exactly when it admits an
-increasing sequence of compact sets `K n` covering it such that the distance from a fixed point
-`p` tends to infinity along every sequence `q` with `q n ∉ K n`.
+increasing sequence of compact sets $`K(n)` covering it such that the distance from a fixed point
+$`p` tends to infinity along every sequence $`q` with $`q n \notin K n`.
 
-In a proper space the closed balls `closedBall p n` form such an exhaustion. Conversely, the
-divergence condition alone makes every bounded set lie in some `K n`, so monotonicity and covering
-are unnecessary for this direction. The base point `p` is arbitrary on both sides.
+In a proper space the closed balls {name (full := Metric.closedBall)}`closedBall` $`p` $`n` form
+such an exhaustion. Conversely, the divergence condition alone makes every bounded set lie in some
+$`K(n)`, so monotonicity and covering are unnecessary for this direction. The base point $`p` is
+arbitrary on both sides.
 
 This is the equivalence of assertions (b) and (e) in do Carmo's statement of the Hopf–Rinow
 theorem.  It holds in every pseudometric space; the Riemannian structure plays no role.
 
 ## Main results
 
-* `TauCeti.exists_subset_of_isBounded_of_tendsto_dist`: under the divergence condition, every
-  bounded set lies in some `K n`.
-* `TauCeti.properSpace_of_isCompact_of_tendsto_dist`: compact `K n` with the divergence condition
-  make the space proper.
-* `TauCeti.exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist`: a proper space has an
-  exhaustion by compact sets with the divergence condition, namely by the closed balls about `p`.
-* `TauCeti.properSpace_iff_exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist`: the
+* {forward}`TauCeti.exists_subset_of_isBounded_of_tendsto_dist`: under the divergence condition,
+  every bounded set lies in some $`K(n)`.
+* {forward}`TauCeti.properSpace_of_isCompact_of_tendsto_dist`: compact $`K(n)` with the divergence
+  condition make the space proper.
+* {forward}`TauCeti.exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist`: a proper space has an
+  exhaustion by compact sets with the divergence condition, namely by the closed balls about $`p`.
+* {forward}`TauCeti.properSpace_iff_exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist`: the
   equivalence.
-* `CompactExhaustion.closedBall`: the closed balls of natural radius about a point, as a
-  `CompactExhaustion` of a proper space; a point `x` first enters it at the index `⌈dist x p⌉₊`
-  (`CompactExhaustion.find_closedBall`).
-* `TauCeti.isBounded_iff_isCompact_closure`: in a proper pseudometric space, a set is bounded
-  exactly when its closure is compact.
-* `IsClosed.exists_le_dist_of_not_isCompact`: a closed noncompact set in a proper
+* {forward}`CompactExhaustion.closedBall`: the closed balls of natural radius about a point, as a
+  {name}`CompactExhaustion` of a proper space; a point $`x` first enters it at the index
+  $`\lceil\operatorname{dist} x p\rceil_+` ({forward}`CompactExhaustion.find_closedBall`).
+* {forward}`TauCeti.isBounded_iff_isCompact_closure`: in a proper pseudometric space, a set is
+  bounded exactly when its closure is compact.
+* {forward}`IsClosed.exists_le_dist_of_not_isCompact`: a closed noncompact set in a proper
   pseudometric space has points arbitrarily far from any fixed point.
-* `TauCeti.exists_seq_tendsto_limsup_cocompact`: a cocompact limit superior is realized along
-  a sequence escaping to infinity under the usual limit superior boundedness conditions.
-* `Homeomorph.isBounded_image_iff`: a homeomorphism between proper pseudometric spaces preserves
-  and reflects boundedness of subsets.
-* `ContinuousOn.exists_closedBall_subset_and_le_dist`: inside a neighbourhood of an isolated point
-  of a fibre in a proper pseudometric space on which `f` is continuous, a closed ball isolating the
-  point with a positive lower bound on `dist (f z) (f x)` on its boundary sphere.
+* {forward}`TauCeti.exists_seq_tendsto_limsup_cocompact`: a cocompact limit superior is realized
+  along a sequence escaping to infinity under the usual limit superior boundedness conditions.
+* {forward}`Homeomorph.isBounded_image_iff`: a homeomorphism between proper pseudometric spaces
+  preserves and reflects boundedness of subsets.
+* {forward}`ContinuousOn.exists_closedBall_subset_and_le_dist`: inside a neighbourhood of an
+  isolated point of a fibre in a proper pseudometric space on which $`f` is continuous, a closed
+  ball isolating the point with a positive lower bound on $`\operatorname{dist}(f(z), f(x))` on its
+  boundary sphere.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the equivalence
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8, the equivalence
   of assertions (b) and (e).
 -/
 
@@ -64,7 +69,7 @@ namespace TauCeti
 variable {α : Type*} [PseudoMetricSpace α]
 
 /-- A closed noncompact set in a proper pseudometric space has a point at distance at least
-`R` from any given point `p`. -/
+{lean}`R` from any given point {lean}`p`. -/
 theorem _root_.IsClosed.exists_le_dist_of_not_isCompact [ProperSpace α]
     {K : Set α} (hK : IsClosed K) (hnc : ¬ IsCompact K) (p : α) (R : ℝ) :
     ∃ q ∈ K, R ≤ dist p q := by
@@ -73,8 +78,8 @@ theorem _root_.IsClosed.exists_le_dist_of_not_isCompact [ProperSpace α]
     (fun q hq ↦ mem_closedBall'.2 (h q hq).le))
 
 /-- An eventually upper bounded and frequently lower bounded function on a proper noncompact
-pseudometric space realizes its cocompact limit superior along a sequence whose distance from `p`
-tends to infinity. -/
+pseudometric space realizes its cocompact limit superior along a sequence whose distance from
+{lean}`p` tends to infinity. -/
 theorem exists_seq_tendsto_limsup_cocompact [ProperSpace α] [NoncompactSpace α]
     {β : Type*} [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [FirstCountableTopology β] (p : α) {f : α → β}
@@ -88,8 +93,8 @@ theorem exists_seq_tendsto_limsup_cocompact [ProperSpace α] [NoncompactSpace α
   obtain ⟨q, hq, hescape⟩ := exists_seq_tendsto_limsup hc hb
   exact ⟨q, (tendsto_dist_left_cocompact_atTop p).comp hescape, hq⟩
 
-/-- If the distance from `p` tends to infinity along every sequence `q` with `q n ∉ K n`, then every
-bounded set is contained in some `K n`. -/
+/-- If the distance from {lean}`p` tends to infinity along every sequence $`q` with
+$`q n \notin K n`, then every bounded set is contained in some $`K(n)`. -/
 theorem exists_subset_of_isBounded_of_tendsto_dist {p : α} {K : ℕ → Set α}
     (hK : ∀ q : ℕ → α, (∀ n, q n ∉ K n) → Tendsto (fun n ↦ dist p (q n)) atTop atTop)
     {s : Set α} (hs : Bornology.IsBounded s) : ∃ n, s ⊆ K n := by
@@ -99,11 +104,12 @@ theorem exists_subset_of_isBounded_of_tendsto_dist {p : α} {K : ℕ → Set α}
   obtain ⟨n, hn⟩ := ((hK q hqK).eventually_gt_atTop R).exists
   exact (hn.trans_le (mem_closedBall'.1 (hR (hqs n)))).false
 
-/-- A pseudometric space is proper if it has a sequence of compact sets `K n` such that the distance
-from some point `p` tends to infinity along every sequence `q` with `q n ∉ K n`.
+/-- A pseudometric space is proper if it has a sequence of compact sets $`K(n)` such that the
+distance from some point {lean}`p` tends to infinity along every sequence $`q` with
+$`q n \notin K n`.
 
 This is the implication from assertion (e) to assertion (b) in do Carmo's Hopf–Rinow theorem.
-Neither monotonicity of `K` nor `⋃ n, K n = univ` is needed. -/
+Neither monotonicity of {lean}`K` nor {lean}`⋃ n, K n = univ` is needed. -/
 theorem properSpace_of_isCompact_of_tendsto_dist {p : α} {K : ℕ → Set α}
     (hKc : ∀ n, IsCompact (K n))
     (hK : ∀ q : ℕ → α, (∀ n, q n ∉ K n) → Tendsto (fun n ↦ dist p (q n)) atTop atTop) :
@@ -112,9 +118,10 @@ theorem properSpace_of_isCompact_of_tendsto_dist {p : α} {K : ℕ → Set α}
     obtain ⟨n, hn⟩ := exists_subset_of_isBounded_of_tendsto_dist hK (isBounded_closedBall (x := x))
     exact (hKc n).of_isClosed_subset isClosed_closedBall hn
 
-/-- In a proper pseudometric space, the closed balls `closedBall p n` form an increasing sequence of
-compact sets covering the space along which the distance from `p` diverges: if `q n ∉ K n` for
-every `n`, then `dist p (q n)` tends to infinity.
+/-- In a proper pseudometric space, the closed balls {name (full := Metric.closedBall)}`closedBall`
+$`p` $`n` form an increasing sequence of compact sets covering the space along which the distance
+from {lean}`p` diverges: if $`q n \notin K n` for every $`n`, then $`\operatorname{dist}(p, q(n))`
+tends to infinity.
 
 This is the implication from assertion (b) to assertion (e) in do Carmo's Hopf–Rinow theorem. -/
 theorem exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist [ProperSpace α] (p : α) :
@@ -125,9 +132,9 @@ theorem exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist [ProperSpace α] (
     fun q hq ↦ tendsto_atTop_mono (fun n ↦ ?_) tendsto_natCast_atTop_atTop⟩
   exact (not_le.1 (mt mem_closedBall'.2 (hq n))).le
 
-/-- **Properness via a compact exhaustion.** A pseudometric space is proper if and only if, for a
-given point `p`, it is the union of an increasing sequence of compact sets `K n` such that the
-distance from `p` tends to infinity along every sequence `q` with `q n ∉ K n`.
+/-- *Properness via a compact exhaustion.* A pseudometric space is proper if and only if, for a
+given point {lean}`p`, it is the union of an increasing sequence of compact sets $`K(n)` such that
+the distance from {lean}`p` tends to infinity along every sequence $`q` with $`q n \notin K n`.
 
 This is the equivalence of assertions (b) and (e) in do Carmo's Hopf–Rinow theorem. -/
 theorem properSpace_iff_exists_isCompact_monotone_iUnion_eq_univ_tendsto_dist (p : α) :
@@ -149,9 +156,10 @@ theorem _root_.Homeomorph.isBounded_image_iff {β : Type*} [PseudoMetricSpace β
   rw [isBounded_iff_isCompact_closure, isBounded_iff_isCompact_closure,
     ← e.image_closure, e.isCompact_image]
 
-/-- Inside any neighbourhood `U` of an isolated point `x` of `f⁻¹(f x)` on which `f` is
-continuous, there is a closed ball about `x` contained in `U` whose only solution of `f z = f x`
-is `x`, and a positive lower bound for `dist (f z) (f x)` on its boundary sphere. -/
+/-- Inside any neighbourhood {lean}`U` of an isolated point {lean}`x` of $`f^{-1}(f x)` on which
+{lean}`f` is continuous, there is a closed ball about {lean}`x` contained in {lean}`U` whose only
+solution of $`f(z) = f(x)` is {lean}`x`, and a positive lower bound for
+$`\operatorname{dist}(f(z), f(x))` on its boundary sphere. -/
 theorem _root_.ContinuousOn.exists_closedBall_subset_and_le_dist [ProperSpace α] {β : Type*}
     [MetricSpace β] {f : α → β} {x : α} {U : Set α} (hf : ContinuousOn f U) (hU : U ∈ 𝓝 x)
     (hiso : ∀ᶠ z in 𝓝[≠] x, f z ≠ f x) :
@@ -179,8 +187,9 @@ namespace CompactExhaustion
 variable {α : Type*} [PseudoMetricSpace α] [ProperSpace α]
 
 /-- The compact exhaustion of a proper pseudometric space by the closed balls of natural radius
-about a point `p`. Its `n`th set is `Metric.closedBall p n`, and a point `x` first enters it at the
-index `⌈dist x p⌉₊` (`CompactExhaustion.find_closedBall`). -/
+about a point {lean}`p`. Its $`n`th set is {name}`Metric.closedBall` $`p` $`n`, and a point $`x`
+first enters it at the index $`\lceil\operatorname{dist} x p\rceil_+`
+({forward}`CompactExhaustion.find_closedBall`). -/
 def closedBall (p : α) : CompactExhaustion α where
   toFun n := Metric.closedBall p n
   isCompact' n := isCompact_closedBall p n
@@ -192,8 +201,8 @@ def closedBall (p : α) : CompactExhaustion α where
 theorem closedBall_apply (p : α) (n : ℕ) : closedBall p n = Metric.closedBall p n :=
   (rfl)
 
-/-- A point `x` first enters the closed balls of natural radius about `p` at the index
-`⌈dist x p⌉₊`. -/
+/-- A point {lean}`x` first enters the closed balls of natural radius about {lean}`p` at the index
+{lean}`⌈dist x p⌉₊`. -/
 @[simp]
 theorem find_closedBall (p x : α) : (closedBall p).find x = ⌈dist x p⌉₊ :=
   le_antisymm ((closedBall p).mem_iff_find_le.1 (mem_closedBall.2 (Nat.le_ceil _)))

@@ -6,12 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Covering.FundamentalGroupCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise form of the winding loops of an additive circle
 
-Mathlib's `AddCircle.zsmulLoop p 0 n` is the loop winding `n` times around `AddCircle p`. This file
-gives its value at a time `t` as the image of the real number `n * p * t`.
+Mathlib's {forward_lean}`AddCircle.zsmulLoop p 0 n` is the loop winding $`n` times around
+{name}`AddCircle` $`p`. This file gives its value at a time $`t` as the image of the real number
+$`n \cdot p \cdot t`.
 -/
 
 public noncomputable section
@@ -20,8 +24,8 @@ namespace AddCircle
 
 variable (p : ℝ)
 
-/-- The loop winding `n` times around `AddCircle p` at time `t` is the image of the real number
-`n * p * t`. -/
+/-- The loop winding {lean}`n` times around {lean}`AddCircle p` at time {lean}`t` is the image of
+the real number $`n \cdot p \cdot t`. -/
 theorem zsmulLoop_zero_apply_eq_coe (n : ℤ) (t : unitInterval) :
     zsmulLoop p 0 n t = (((n : ℝ) * p * t : ℝ) : AddCircle p) := by
   rw [zsmulLoop_apply, ← coe_zsmul, coe_zero, add_zero, zsmul_eq_mul]

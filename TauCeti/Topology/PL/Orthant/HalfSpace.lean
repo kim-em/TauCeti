@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.PL.Orthant.Basic
 public import TauCeti.Topology.PL.Product
 
+set_option doc.verso true
+
 /-!
 # Flattening a solid orthant to a half-space
 
@@ -20,8 +22,8 @@ This gives boundary charts for polyhedral balls: near a vertex a simplex is an o
 and flattening the solid orthant provides coordinates in a manifold with boundary.
 The construction includes the one-dimensional orthant, with no tangential coordinates.
 
-The inverse reuses `orthantLift` and its finite affine decomposition.
-Reference: C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+The inverse reuses {name}`TauCeti.orthantLift` and its finite affine decomposition.
+Reference: C. P. Rourke and B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
 Springer (1972), Chapters 1–2 (polyhedral local models).
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι]
 
 /-- An ambient PL homeomorphism flattening the nonnegative orthant to a half-space.
-Its tangential coordinate is `orthantProjection`; its normal coordinate is the minimum
+Its tangential coordinate is {name}`orthantProjection`; its normal coordinate is the minimum
 of all orthant coordinates. -/
 def orthantFlattening : ((ι → ℝ) × ℝ) ≃ₜ ((ι → ℝ) × ℝ) := by
   have hc := continuousOn_univ.mp

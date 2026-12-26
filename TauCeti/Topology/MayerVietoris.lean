@@ -10,6 +10,9 @@ public import TauCeti.Topology.Sets.Opens
 
 import TauCeti.Order.CompleteLattice.Basic
 import TauCeti.Order.SupClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris induction on open sets
@@ -25,29 +28,30 @@ members in each of three residue classes. It comes from finite basis covers of t
 shells of an exhaustion. Intersections of disjoint families remain disjoint families after
 reindexing, so no continuity assumption for increasing unions is needed.
 
-The same principle holds for the opens contained in a fixed open set `W` that is itself
-second-countable, locally compact and Hausdorff, with a basis of `W` and the remaining hypotheses
-required only below `W` (`TauCeti.mayerVietoris_induction_le`). It is proved by applying the
-principle to the subspace `W`.
+The same principle holds for the opens contained in a fixed open set $`W` that is itself
+second-countable, locally compact and Hausdorff, with a basis of $`W` and the remaining hypotheses
+required only below $`W` ({forward}`TauCeti.mayerVietoris_induction_le`). It is proved by applying
+the principle to the subspace $`W`.
 
-For closed sets, a graded variant underlies the computation of local homology `Hₖ(X, X ∖ S)` of
-compact sets of a manifold. If a property `P S k` of sets `S` and degrees `k` holds along the empty
-set above a degree and passes to `S ∪ T` from `S`, `T` and, one degree up, `S ∩ T`, for closed `S`
-and `T`, then it holds above that degree along finite unions of members of a family of closed sets
-closed under intersections along which it holds (`TauCeti.mayerVietoris_induction_biUnion`). In a
-Hausdorff space it then holds along every compact set once it holds along the compact subsets of
-small enough neighbourhoods of each point (`TauCeti.mayerVietoris_induction_isCompact`).
+For closed sets, a graded variant underlies the computation of local homology
+$`H_k(X, X \setminus S)` of compact sets of a manifold. If a property $`P(S, k)` of sets $`S` and
+degrees $`k` holds along the empty set above a degree and passes to $`S \cup T` from $`S`, $`T` and,
+one degree up, $`S \cap T`, for closed $`S` and $`T`, then it holds above that degree along finite
+unions of members of a family of closed sets closed under intersections along which it holds
+({forward}`TauCeti.mayerVietoris_induction_biUnion`). In a Hausdorff space it then holds along every
+compact set once it holds along the compact subsets of small enough neighbourhoods of each point
+({forward}`TauCeti.mayerVietoris_induction_isCompact`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 18,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 18,
   proof of the de Rham theorem (Theorem 18.14).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, §5,
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, §5,
   the Mayer–Vietoris argument for Poincaré duality.
-* A. Hatcher, *Algebraic Topology*, Section 3.3, proof of Lemma 3.27, for the variant along
+* A. Hatcher, _Algebraic Topology_, Section 3.3, proof of Lemma 3.27, for the variant along
   compact sets.
 
-The construction uses Mathlib's `CompactExhaustion` and finite subcover API.
+The construction uses Mathlib's {name}`CompactExhaustion` and finite subcover API.
 -/
 
 public section
@@ -114,10 +118,10 @@ end TopologicalSpace.Opens.IsBasis
 
 namespace TauCeti
 
-/-- **Mayer–Vietoris induction.** A property of opens in a second-countable locally compact
-Hausdorff space holds on every open if it holds on the empty set and on the nonempty members of a
-basis `B` whose nonempty binary intersections lie in `B`, is preserved by binary unions when it
-holds on the intersection, and is preserved by countable disjoint unions. No hypothesis about
+/-- *Mayer–Vietoris induction.* A property of opens in a second-countable locally compact Hausdorff
+space holds on every open if it holds on the empty set and on the nonempty members of a basis
+{lean}`B` whose nonempty binary intersections lie in {lean}`B`, is preserved by binary unions when
+it holds on the intersection, and is preserved by countable disjoint unions. No hypothesis about
 increasing unions is required. -/
 theorem mayerVietoris_induction {X : Type*} [TopologicalSpace X] [T2Space X]
     [LocallyCompactSpace X] [SecondCountableTopology X] (P : Opens X → Prop)
@@ -179,13 +183,13 @@ theorem mayerVietoris_induction {X : Type*} [TopologicalSpace X] [T2Space X]
     (hDP (hD_inf (hDA 1) (hDA 2)))
     (hDP (hD_inf (hD_inf (hDA 0) (hDA 2)) (hD_inf (hDA 1) (hDA 2))))
 
-/-- **Mayer–Vietoris induction below an open set.** Let `W` be an open set that is
-second-countable, locally compact and Hausdorff as a subspace. A property of the opens contained
-in `W` holds on all of them if it holds on the empty set and on the nonempty members contained in
-`W` of a family `B` of opens that is a basis of the topology of `W` and contains the nonempty
-binary intersections of its members contained in `W`, is preserved by binary unions of opens
-contained in `W` when it holds on their intersection, and is preserved by countable disjoint
-unions of opens contained in `W`. -/
+/-- *Mayer–Vietoris induction below an open set.* Let {lean}`W` be an open set that is
+second-countable, locally compact and Hausdorff as a subspace. A property of the opens contained in
+{lean}`W` holds on all of them if it holds on the empty set and on the nonempty members contained in
+{lean}`W` of a family {lean}`B` of opens that is a basis of the topology of {lean}`W` and contains
+the nonempty binary intersections of its members contained in {lean}`W`, is preserved by binary
+unions of opens contained in {lean}`W` when it holds on their intersection, and is preserved by
+countable disjoint unions of opens contained in {lean}`W`. -/
 theorem mayerVietoris_induction_le {X : Type*} [TopologicalSpace X] (W : Opens X) [T2Space W]
     [LocallyCompactSpace W] [SecondCountableTopology W] (P : Opens X → Prop)
     (B : Set (Opens X)) (hB : ∀ U ≤ W, ∀ x ∈ U, ∃ V ∈ B, x ∈ V ∧ V ≤ U)
@@ -252,12 +256,13 @@ section Closed
 
 variable {X : Type*} [TopologicalSpace X] {P : Set X → ℕ → Prop} {n : ℕ}
 
-/-- **Mayer–Vietoris induction over finite unions of closed sets.** Let `P S k` be a property of
-sets `S` and degrees `k`, such as the vanishing of the local homology `Hₖ(X, X ∖ S)`. Suppose that
-above degree `n` it holds along the empty set and passes to `S ∪ T` in degree `k` from `S` and `T`
-in degree `k` and `S ∩ T` in degree `k + 1`, for closed `S` and `T`. If `𝒢` is a family of closed
-sets which is closed under binary intersections and along each of which `P` holds above degree
-`n`, then `P` holds above degree `n` along every finite union of members of `𝒢`. -/
+/-- *Mayer–Vietoris induction over finite unions of closed sets.* Let $`P(S, k)` be a property of
+sets $`S` and degrees {lean}`k`, such as the vanishing of the local homology
+$`H_k(X, X \setminus S)`. Suppose that above degree {lean}`n` it holds along the empty set and
+passes to $`S \cup T` in degree {lean}`k` from $`S` and $`T` in degree {lean}`k` and $`S \cap T` in
+degree $`k + 1`, for closed $`S` and $`T`. If {lean}`𝒢` is a family of closed sets which is closed
+under binary intersections and along each of which {lean}`P` holds above degree {lean}`n`, then
+{lean}`P` holds above degree {lean}`n` along every finite union of members of {lean}`𝒢`. -/
 theorem mayerVietoris_induction_biUnion (hempty : ∀ k, n < k → P ∅ k)
     (hunion : ∀ S T : Set X, IsClosed S → IsClosed T → ∀ k, n < k → P S k → P T k →
       P (S ∩ T) (k + 1) → P (S ∪ T) k)
@@ -278,11 +283,12 @@ theorem mayerVietoris_induction_biUnion (hempty : ∀ k, n < k → P ∅ k)
     rw [inter_iUnion₂]
     exact ih (G := fun i ↦ G b ∩ G i) (fun i hi' ↦ hi _ hb _ (hs i hi')) (by lia)
 
-/-- **Mayer–Vietoris induction along compact sets is local.** Let `P` be a property of sets and
-degrees as in `TauCeti.mayerVietoris_induction_biUnion`, in a Hausdorff space. Suppose every point
-has a neighbourhood `U` such that `P` holds above degree `n` along every compact subset of `U`.
-Then `P` holds above degree `n` along every compact set: a compact set is a finite union of compact
-pieces, each in such a neighbourhood, and the intersection of two pieces again lies in one. -/
+/-- *Mayer–Vietoris induction along compact sets is local.* Let {lean}`P` be a property of sets and
+degrees as in {name}`TauCeti.mayerVietoris_induction_biUnion`, in a Hausdorff space. Suppose every
+point has a neighbourhood $`U` such that {lean}`P` holds above degree {lean}`n` along every compact
+subset of $`U`. Then {lean}`P` holds above degree {lean}`n` along every compact set: a compact set
+is a finite union of compact pieces, each in such a neighbourhood, and the intersection of two
+pieces again lies in one. -/
 theorem mayerVietoris_induction_isCompact [T2Space X] (hempty : ∀ k, n < k → P ∅ k)
     (hunion : ∀ S T : Set X, IsClosed S → IsClosed T → ∀ k, n < k → P S k → P T k →
       P (S ∩ T) (k + 1) → P (S ∪ T) k)

@@ -20,97 +20,108 @@ import TauCeti.Dynamics.Flow.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Topology.Coherent
 import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevels of real functions
 
-If a real function has a unique global minimum and one compact sublevel strictly above it,
-then sufficiently small sublevels lie in any prescribed neighbourhood of the minimum
-(`TauCeti.exists_pos_sublevel_subset_of_unique_min`). More generally, if `f` is strictly positive
-outside a set `A` and one positive sublevel `{f ≤ a}` is compact with `f` continuous on it, every
-neighbourhood of `A` contains a positive sublevel `{f ≤ δ}`
-(`TauCeti.exists_pos_sublevel_subset_of_isCompact_of_mem_nhdsSet`, and on a compact space
-`TauCeti.exists_pos_sublevel_subset_of_mem_nhdsSet`). This allows local descriptions near `A` to
-describe whole sublevels; continuity is needed only on the one compact sublevel, not on the entire
-space. Similarly, if a superlevel `{w ≥ -δ}` of a continuous `w` is compact, a closed set avoiding
-the zero level of `w` avoids a whole band `{|w| ≤ η}` around it
-(`TauCeti.exists_forall_abs_le_notMem`).
+If a real function has a unique global minimum and one compact sublevel strictly above it, then
+sufficiently small sublevels lie in any prescribed neighbourhood of the minimum
+({forward}`TauCeti.exists_pos_sublevel_subset_of_unique_min`). More generally, if $`f` is strictly
+positive outside a set $`A` and one positive sublevel $`\{f \le a\}` is compact with $`f` continuous
+on it, every neighbourhood of $`A` contains a positive sublevel $`\{f \le \delta\}`
+({forward}`TauCeti.exists_pos_sublevel_subset_of_isCompact_of_mem_nhdsSet`, and on a compact space
+{forward}`TauCeti.exists_pos_sublevel_subset_of_mem_nhdsSet`). This allows local descriptions near
+$`A` to describe whole sublevels; continuity is needed only on the one compact sublevel, not on the
+entire space. Similarly, if a superlevel $`\{w \ge -\delta\}` of a continuous $`w` is compact, a
+closed set avoiding the zero level of $`w` avoids a whole band $`\{|w| \le \eta\}` around it
+({forward}`TauCeti.exists_forall_abs_le_notMem`).
 
-The local counterpart concerns a strict local minimum `x` of a function `f` continuous near `x`
-on a locally compact Hausdorff space: for every neighbourhood `U` of `x`, a preconnected set
-through a point `y` close to `x`, on which `f` stays at most `f y`, lies in `U`
-(`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`). The trajectories of a
-dynamical system along which `f` does not increase are such sets, so this is the topological core
+The local counterpart concerns a strict local minimum $`x` of a function $`f` continuous near $`x`
+on a locally compact Hausdorff space: for every neighbourhood $`U` of $`x`, a preconnected set
+through a point $`y` close to $`x`, on which $`f` stays at most $`f(y)`, lies in $`U`
+({forward}`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`). The trajectories of
+a dynamical system along which $`f` does not increase are such sets, so this is the topological core
 of Lyapunov stability.
 
-Conversely, restricting a function to a set `S` which is not closed can destroy compactness of
-sublevels: if `S` accumulates at a point `p ∉ S` with `f p < r`, then `{x ∈ S | f x ≤ r}` is not
-compact (`TauCeti.not_isCompact_inter_preimage_Iic`). A compact sublevel `{f ≤ b}`, on which `f`
-is lower semicontinuous, lies strictly above some value `a < b`, whose sublevel is then empty
-(`IsCompact.exists_lt_forall_lt_of_sublevel`).
+Conversely, restricting a function to a set $`S` which is not closed can destroy compactness of
+sublevels: if $`S` accumulates at a point $`p \notin S` with $`f(p) < r`, then
+$`\{x \in S \mid f(x) \le r\}` is not compact ({forward}`TauCeti.not_isCompact_inter_preimage_Iic`).
+A compact sublevel $`\{f \le b\}`, on which $`f` is lower semicontinuous, lies strictly above some
+value $`a < b`, whose sublevel is then empty ({forward}`IsCompact.exists_lt_forall_lt_of_sublevel`).
 
-Along levels `a i` unbounded above, the sublevels `{f ≤ a i}` cover the space
-(`TauCeti.iUnion_sublevel_eq_univ`), and when `f` is continuous each point lies in the open
-sublevel `{f < a i}` for some `i`, so the space carries the topology coherent with the sublevels
-(`TauCeti.isCoherentWith_range_sublevel`). This is what lets maps and homotopies defined on an
-exhausting sequence of sublevels, such as the regular sublevels of a proper function, be glued
-into maps and homotopies of the whole space.
+Along levels $`a(i)` unbounded above, the sublevels $`\{f \le a(i)\}` cover the space
+({forward}`TauCeti.iUnion_sublevel_eq_univ`), and when $`f` is continuous each point lies in the
+open sublevel $`\{f < a(i)\}` for some $`i`, so the space carries the topology coherent with the
+sublevels ({forward}`TauCeti.isCoherentWith_range_sublevel`). This is what lets maps and homotopies
+defined on an exhausting sequence of sublevels, such as the regular sublevels of a proper function,
+be glued into maps and homotopies of the whole space.
 
-If a continuous motion of the space lowers `f` at unit speed through the band `a ≤ f ≤ b`, then
-following it until the level `a` is reached retracts the sublevel `{f ≤ b}` onto `{f ≤ a}`, by a
-homotopy fixing `{f ≤ a}` pointwise (`TauCeti.exists_sublevelDeformation_of_apply_eq_sub`); here
-`TauCeti.sublevelInclusion` is the inclusion of `{f ≤ a}` into `{f ≤ b}`, a closed embedding when
-`f` is continuous (`TauCeti.isClosedEmbedding_sublevelInclusion`), and when `f ≤ b` everywhere the
-sublevel `{f ≤ b}` is homeomorphic to the whole space (`TauCeti.sublevelHomeomorphUniv`), so
-`TauCeti.sublevelInclusion` composed with `TauCeti.sublevelHomeomorphUniv` is the subtype inclusion
-(`TauCeti.coe_sublevelHomeomorphUniv_comp_sublevelInclusion`,
-`TauCeti.sublevelInclusion_comp_sublevelHomeomorphUniv`). This is the topological half
-of the deformation of sublevels across a band without critical points, where the motion is the
-flow of a vector field `X` with `df(X) = -1` on the band. With its codomain restricted to the
-points of `{f ≤ b}` at which `f ≤ a`, `TauCeti.sublevelInclusion` is
-`TauCeti.sublevelInclusionHomeomorph`, a homeomorphism. The level `f⁻¹(c)` includes into the
-sublevel `{f ≤ c}` by `TauCeti.levelInclusion`, and an open sublevel `{f < c}` includes onto the
-complement of its range (`TauCeti.range_inclusion_eq_compl_range_levelInclusion`). The sublevels
-form the topological pair
-`TauCeti.sublevelPair f : ({f ≤ b}, {f ≤ a})`, whose relative homology measures the change in
-topology across the band; for `a ≤ a'` and `b ≤ b'` it includes into `({f ≤ b'}, {f ≤ a'})` by
-`TauCeti.sublevelPairInclusion`. The band itself, relative to its lower level, is the pair
-`TauCeti.bandPair f : (f⁻¹[a, b], f⁻¹(a))`, which includes into the sublevel pair by
-`TauCeti.bandPairInclusion`; when `f⁻¹[a, b]` is a cobordism between regular levels, this is the
-cobordism relative to its incoming boundary. Relative to its upper level, the band is the pair
-`TauCeti.upperBandPair f : (f⁻¹[a, b], f⁻¹(b))`, the cobordism relative to its outgoing boundary;
-negating `f` exchanges the two (`TauCeti.bandPair_neg`). All sublevels together form the functor
-`TauCeti.sublevelFunctor f` from the levels to spaces, with the cocone `TauCeti.sublevelCocone f`
-of their inclusions into `X`. Along levels tending to infinity the sublevels cover `X`
-(`TauCeti.iUnion_sublevel_eq_univ_of_tendsto`), and for continuous `f` the topology of `X` is
-coherent with them (`TauCeti.isCoherentWith_range_sublevel_of_tendsto`).
+If a continuous motion of the space lowers $`f` at unit speed through the band $`a \le f \le b`,
+then following it until the level $`a` is reached retracts the sublevel $`\{f \le b\}` onto
+$`\{f \le a\}`, by a homotopy fixing $`\{f \le a\}` pointwise
+({forward}`TauCeti.exists_sublevelDeformation_of_apply_eq_sub`); here
+{forward}`TauCeti.sublevelInclusion` is the inclusion of $`\{f \le a\}` into $`\{f \le b\}`, a
+closed embedding when $`f` is continuous ({forward}`TauCeti.isClosedEmbedding_sublevelInclusion`),
+and when $`f \le b` everywhere the sublevel $`\{f \le b\}` is homeomorphic to the whole space
+({forward}`TauCeti.sublevelHomeomorphUniv`), so {forward}`TauCeti.sublevelInclusion` composed with
+{forward}`TauCeti.sublevelHomeomorphUniv` is the subtype inclusion
+({forward}`TauCeti.coe_sublevelHomeomorphUniv_comp_sublevelInclusion`,
+{forward}`TauCeti.sublevelInclusion_comp_sublevelHomeomorphUniv`). This is the topological half of
+the deformation of sublevels across a band without critical points, where the motion is the flow of
+a vector field $`X` with $`\operatorname{df}(X) = -1` on the band. With its codomain restricted to
+the points of $`\{f \le b\}` at which $`f \le a`, {forward}`TauCeti.sublevelInclusion` is
+{forward}`TauCeti.sublevelInclusionHomeomorph`, a homeomorphism. The level $`f^{-1}(c)` includes
+into the sublevel $`\{f \le c\}` by {forward}`TauCeti.levelInclusion`, and an open sublevel
+$`\{f < c\}` includes onto the complement of its range
+({forward}`TauCeti.range_inclusion_eq_compl_range_levelInclusion`). The sublevels form the
+topological pair {forward}`TauCeti.sublevelPair` of $`f`, namely $`(\{f \le b\}, \{f \le a\})`,
+whose relative homology measures the change in topology across the band; for $`a \le a'` and
+$`b \le b'` it includes into $`(\{f \le b'\}, \{f \le a'\})` by
+{forward}`TauCeti.sublevelPairInclusion`. The band itself, relative to its lower level, is the pair
+{forward}`TauCeti.bandPair` of $`f`, namely $`(f^{-1}[a, b], f^{-1}(a))`, which includes into the
+sublevel pair by {forward}`TauCeti.bandPairInclusion`; when $`f^{-1}[a, b]` is a cobordism between
+regular levels, this is the cobordism relative to its incoming boundary. Relative to its upper
+level, the band is the pair {forward}`TauCeti.upperBandPair` of $`f`, namely
+$`(f^{-1}[a, b], f^{-1}(b))`, the cobordism relative to its outgoing boundary; negating $`f`
+exchanges the two ({forward}`TauCeti.bandPair_neg`). All sublevels together form the functor
+{forward}`TauCeti.sublevelFunctor` of $`f` from the levels to spaces, with the cocone
+{forward}`TauCeti.sublevelCocone` of $`f` of their inclusions into $`X`. Along levels tending to
+infinity the sublevels cover $`X` ({forward}`TauCeti.iUnion_sublevel_eq_univ_of_tendsto`), and for
+continuous $`f` the topology of $`X` is coherent with them
+({forward}`TauCeti.isCoherentWith_range_sublevel_of_tendsto`).
 
-A continuous map `g : X → X'` with `f' ∘ g ≤ f`, such as a homeomorphism with `f = f' ∘ g`,
-carries sublevels into sublevels, so it induces maps of sublevel pairs
-`TauCeti.sublevelPairMap g : ({f ≤ b}, {f ≤ a}) ⟶ ({f' ≤ b}, {f' ≤ a})`. These are functorial
-(`TauCeti.sublevelPairMap_id`, `TauCeti.sublevelPairMap_comp`) and commute with the inclusions of
-sublevel pairs (`TauCeti.sublevelPairInclusion_comp_sublevelPairMap`). So a homeomorphism
-`σ : X ≃ₜ X'` induces an isomorphism of sublevel pairs
-`({f' ∘ σ ≤ b}, {f' ∘ σ ≤ a}) ≅ ({f' ≤ b}, {f' ≤ a})` (`TauCeti.sublevelPairIsoOfHomeomorph`).
+A continuous map $`g : X \to X'` with $`f' \circ g \le f`, such as a homeomorphism with
+$`f = f' \circ g`, carries sublevels into sublevels, so it induces maps of sublevel pairs
+{forward}`TauCeti.sublevelPairMap`
+$`g : (\{f \le b\}, \{f \le a\}) \longrightarrow (\{f' \le b\}, \{f' \le a\})`. These are functorial
+({forward}`TauCeti.sublevelPairMap_id`, {forward}`TauCeti.sublevelPairMap_comp`) and commute with
+the inclusions of sublevel pairs ({forward}`TauCeti.sublevelPairInclusion_comp_sublevelPairMap`). So
+a homeomorphism $`\sigma : X \simeq_t X'` induces an isomorphism of sublevel pairs
+$`(\{f' \circ \sigma \le b\}, \{f' \circ \sigma \le a\}) \cong (\{f' \le b\}, \{f' \le a\})`
+({forward}`TauCeti.sublevelPairIsoOfHomeomorph`).
 
-If the motion is a flow along whose lines `f` never increases, then its time-`(b - a)` map carries
-`{f ≤ b}` exactly onto `{f ≤ a}` (`Flow.apply_le_iff_of_apply_eq_sub`), and, when `f`
-strictly decreases along flow lines starting on the level `a`, the level `f⁻¹(b)` exactly onto
-`f⁻¹(a)` (`Flow.apply_eq_iff_of_apply_eq_sub`). This is the topological half of the
-homeomorphism between the sublevels on either side of a band without critical points.
+If the motion is a flow along whose lines $`f` never increases, then its time-$`(b - a)` map carries
+$`\{f \le b\}` exactly onto $`\{f \le a\}` ({forward}`Flow.apply_le_iff_of_apply_eq_sub`), and, when
+$`f` strictly decreases along flow lines starting on the level $`a`, the level $`f^{-1}(b)` exactly
+onto $`f^{-1}(a)` ({forward}`Flow.apply_eq_iff_of_apply_eq_sub`). This is the topological half of
+the homeomorphism between the sublevels on either side of a band without critical points.
 
-Under the same hypotheses the band `f⁻¹[a, b]` is homeomorphic to `f⁻¹(a) × [a, b]` by a
-homeomorphism preserving the value of `f` (`Flow.bandHomeomorph`): a point of the band is sent to
-the point where its flow line meets the level `a`, together with its value. Inside the band the
-flow moves `f` at unit speed backwards in time as well (`Flow.apply_eq_sub_of_mem_Icc`). On the
-open superlevel `V = {a < f}`, pushing the level `f⁻¹(a)` up into a collar `f⁻¹[a, s]` along the
-flow is a homotopy equivalence to the sublevel `f⁻¹(a, s]` of `V`
-(`Flow.exists_homotopyEquiv_level_sublevel`), and pushing the bottom of the collar back down is a
-homotopy equivalence from the sublevel `f⁻¹(a, b]` of `V` to the band `f⁻¹[a, b]`
-(`Flow.exists_homotopyEquiv_sublevel_band`).
+Under the same hypotheses the band $`f^{-1}[a, b]` is homeomorphic to $`f^{-1}(a) \times [a, b]` by
+a homeomorphism preserving the value of $`f` ({forward}`Flow.bandHomeomorph`): a point of the band
+is sent to the point where its flow line meets the level $`a`, together with its value. Inside the
+band the flow moves $`f` at unit speed backwards in time as well
+({forward}`Flow.apply_eq_sub_of_mem_Icc`). On the open superlevel $`V = \{a < f\}`, pushing the
+level $`f^{-1}(a)` up into a collar $`f^{-1}[a, s]` along the flow is a homotopy equivalence to the
+sublevel $`f^{-1}(a, s]` of $`V` ({forward}`Flow.exists_homotopyEquiv_level_sublevel`), and pushing
+the bottom of the collar back down is a homotopy equivalence from the sublevel $`f^{-1}(a, b]` of
+$`V` to the band $`f^{-1}[a, b]` ({forward}`Flow.exists_homotopyEquiv_sublevel_band`).
 
-Along an inducing map `j : M → X` whose range contains a band `F⁻¹[a, b]`, compactness of the
-band pulls back to the band of `F ∘ j` (`Topology.IsInducing.isCompact_comp_preimage_Icc`).
+Along an inducing map $`j : M \to X` whose range contains a band $`F^{-1}[a, b]`, compactness of the
+band pulls back to the band of $`F \circ j`
+({forward}`Topology.IsInducing.isCompact_comp_preimage_Icc`).
 -/
 
 public section
@@ -121,9 +132,9 @@ universe u
 
 namespace TauCeti
 
-/-- If `f` is strictly positive outside a set `A` and one positive sublevel `{f ≤ a}` (`a > 0`) is
-compact with `f` continuous on it, then every neighbourhood `W` of `A` contains a positive sublevel
-`{f ≤ δ}` (`δ > 0`). -/
+/-- If {lean}`f` is strictly positive outside a set {lean}`A` and one positive sublevel
+$`\{f \le a\}` ($`a > 0`) is compact with {lean}`f` continuous on it, then every neighbourhood
+{lean}`W` of {lean}`A` contains a positive sublevel $`\{f \le \delta\}` ($`\delta > 0`). -/
 theorem exists_pos_sublevel_subset_of_isCompact_of_mem_nhdsSet {X : Type*} [TopologicalSpace X]
     {f : X → ℝ} {a : ℝ} (ha : 0 < a) (hcompact : IsCompact {x | f x ≤ a})
     (hf : ContinuousOn f {x | f x ≤ a}) {A W : Set X} (hpos : ∀ x ∉ A, 0 < f x)
@@ -138,7 +149,7 @@ theorem exists_pos_sublevel_subset_of_isCompact_of_mem_nhdsSet {X : Type*} [Topo
   linarith [hcf y ⟨hy'.trans (min_le_left a _), hyW⟩, min_le_right a (c / 2)]
 
 /-- Small sublevels of a function with a unique global minimum lie in any neighbourhood of that
-minimum, provided one sublevel strictly above the minimum is compact and `f` is continuous on
+minimum, provided one sublevel strictly above the minimum is compact and {lean}`f` is continuous on
 it. -/
 theorem exists_pos_sublevel_subset_of_unique_min {X : Type*} [TopologicalSpace X]
     {f : X → ℝ} {x : X} {a : ℝ}
@@ -157,8 +168,9 @@ theorem exists_pos_sublevel_subset_of_unique_min {X : Type*} [TopologicalSpace X
     (by rwa [nhdsSet_singleton])
   exact ⟨ε, hε, hset ε ▸ hεU⟩
 
-/-- On a compact space `X`, if `f : X → ℝ` is continuous and strictly positive outside `A`, then
-every neighbourhood `W` of `A` contains a positive sublevel `{f ≤ δ}` (`δ > 0`). -/
+/-- On a compact space {lean}`X`, if $`f : X \to \mathbb{R}` is continuous and strictly positive
+outside {lean}`A`, then every neighbourhood {lean}`W` of {lean}`A` contains a positive sublevel
+$`\{f \le \delta\}` ($`\delta > 0`). -/
 theorem exists_pos_sublevel_subset_of_mem_nhdsSet {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {f : X → ℝ} (hf : Continuous f) {A W : Set X} (hpos : ∀ x ∉ A, 0 < f x) (hW : W ∈ 𝓝ˢ A) :
     ∃ δ > 0, {x | f x ≤ δ} ⊆ W :=
@@ -166,13 +178,14 @@ theorem exists_pos_sublevel_subset_of_mem_nhdsSet {X : Type*} [TopologicalSpace 
     (isClosed_Iic.preimage hf).isCompact hf.continuousOn hpos hW
 
 open Filter Topology in
-/-- **Stability of a strict local minimum.** Let `x` be a strict local minimum of a real function
-`f` on a locally compact Hausdorff space, with `f` continuous on a neighbourhood of `x`. For every
-neighbourhood `U` of `x`, every point `y` close enough to `x` has the following property: every
-preconnected set containing `y` on which `f` stays at most `f y` lies in `U`.
+/-- *Stability of a strict local minimum.* Let {lean}`x` be a strict local minimum of a real
+function {lean}`f` on a locally compact Hausdorff space, with {lean}`f` continuous on a
+neighbourhood of {lean}`x`. For every neighbourhood {lean}`U` of {lean}`x`, every point $`y` close
+enough to {lean}`x` has the following property: every preconnected set containing $`y` on which
+{lean}`f` stays at most $`f(y)` lies in {lean}`U`.
 
-Applied to the trajectories of a dynamical system along which `f` does not increase, such as the
-energy of a Hamiltonian system, this is the Lyapunov stability of `x`. -/
+Applied to the trajectories of a dynamical system along which {lean}`f` does not increase, such as
+the energy of a Hamiltonian system, this is the Lyapunov stability of {lean}`x`. -/
 theorem eventually_forall_isPreconnected_subset_of_strictLocalMin {X : Type*}
     [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] {f : X → ℝ} {x : X} {s : Set X}
     (hs : s ∈ 𝓝 x) (hf : ContinuousOn f s) (hmin : ∀ᶠ y in 𝓝[≠] x, f x < f y) {U : Set X}
@@ -198,8 +211,9 @@ theorem eventually_forall_isPreconnected_subset_of_strictLocalMin {X : Type*}
     (disjoint_compl_right.mono_left interior_subset) hrim ⟨y, hyS, hyK⟩).trans
       (interior_subset.trans fun z hz ↦ (hKsub' hz).1.2)
 
-/-- If the superlevel `{w ≥ -δ}` of a continuous real function `w` is compact, then a closed set
-avoiding the zero level of `w` also avoids the band `{|w| ≤ η}` for some `0 < η ≤ δ`. -/
+/-- If the superlevel $`\{w \ge -\delta\}` of a continuous real function {lean}`w` is compact, then
+a closed set avoiding the zero level of {lean}`w` also avoids the band $`\{|w| \le \eta\}` for some
+$`0 < \eta \le \delta`. -/
 theorem exists_forall_abs_le_notMem {X : Type*} [TopologicalSpace X] {w : X → ℝ}
     (hw : Continuous w) {δ : ℝ} (hδ : 0 < δ) (hK : IsCompact {x | -δ ≤ w x}) {C : Set X}
     (hC : IsClosed C) (hCw : ∀ x ∈ C, w x ≠ 0) :
@@ -210,9 +224,9 @@ theorem exists_forall_abs_le_notMem {X : Type*} [TopologicalSpace X] {w : X → 
   refine ⟨min δ (c / 2), lt_min hδ (half_pos hc), min_le_left _ _, fun x hx hxC ↦ ?_⟩
   linarith [hcw x ⟨neg_le_of_abs_le (hx.trans (min_le_left _ _)), hxC⟩, min_le_right δ (c / 2)]
 
-/-- A sublevel of a function restricted to a set `S` of a Hausdorff space is not compact if `S`
-accumulates at a point `p ∉ S` where the function is continuous and strictly below the level.
-Then the sublevel accumulates at `p` as well, so it is not closed. -/
+/-- A sublevel of a function restricted to a set {lean}`S` of a Hausdorff space is not compact if
+{lean}`S` accumulates at a point $`p \notin S` where the function is continuous and strictly below
+the level. Then the sublevel accumulates at {lean}`p` as well, so it is not closed. -/
 theorem not_isCompact_inter_preimage_Iic {X β : Type*} [TopologicalSpace X] [T2Space X]
     [TopologicalSpace β] [LinearOrder β] [ClosedIciTopology β] {f : X → β} {S : Set X} {p : X}
     {r : β} (hpS : p ∈ closure S) (hp : p ∉ S) (hf : ContinuousAt f p) (hr : f p < r) :
@@ -224,21 +238,22 @@ theorem not_isCompact_inter_preimage_Iic {X β : Type*} [TopologicalSpace X] [T2
       fun x hx ↦ ⟨hx.1, hx.2.le⟩
   exact hp (hK.isClosed.closure_eq ▸ hmem).1
 
-/-- The sublevels `{f ≤ a}` of `f` increase with `a`. -/
+/-- The sublevels $`\{f \le a\}` of {lean}`f` increase with {lean}`a`. -/
 theorem sublevel_mono {X β : Type*} [Preorder β] (f : X → β) :
     Monotone fun a : β ↦ {x | f x ≤ a} :=
   fun _ _ hab ↦ ofPred_subset_ofPred.2 fun _ hx ↦ hx.trans hab
 
-/-- Along a family of levels `a` that is unbounded above, the sublevels `{f ≤ a i}` cover `X`. -/
+/-- Along a family of levels {lean}`a` that is unbounded above, the sublevels $`\{f \le a(i)\}`
+cover {lean}`X`. -/
 theorem iUnion_sublevel_eq_univ {X β ι : Type*} [LinearOrder β] (f : X → β) {a : ι → β}
     (ha : ¬BddAbove (range a)) : ⋃ i, {x | f x ≤ a i} = univ :=
   preimage_iUnion.symm.trans <|
     (congrArg (f ⁻¹' ·) (iUnion_Iic_of_not_bddAbove_range ha)).trans preimage_univ
 
-/-- Along a family of levels `a` that is unbounded above, every point has a neighbourhood which is
-one of the sublevels `{f ≤ a i}` of a continuous function `f`, namely one with `f x < a i`. So `X`
-carries the topology coherent with these sublevels: a set is open as soon as it meets each of them
-in a relatively open set. -/
+/-- Along a family of levels {lean}`a` that is unbounded above, every point has a neighbourhood
+which is one of the sublevels $`\{f \le a(i)\}` of a continuous function {lean}`f`, namely one with
+$`f(x) < a(i)`. So {lean}`X` carries the topology coherent with these sublevels: a set is open as
+soon as it meets each of them in a relatively open set. -/
 theorem isCoherentWith_range_sublevel {X β ι : Type*} [TopologicalSpace X] [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] {f : X → β} (hf : Continuous f) {a : ι → β}
     (ha : ¬BddAbove (range a)) : Topology.IsCoherentWith (range fun i ↦ {x | f x ≤ a i}) := by
@@ -248,15 +263,16 @@ theorem isCoherentWith_range_sublevel {X β ι : Type*} [TopologicalSpace X] [Li
     fun _ hy ↦ le_of_lt hy⟩
 
 open Filter in
-/-- The sublevels `{f ≤ a k}` along levels `a k` tending to infinity cover `X`. -/
+/-- The sublevels $`\{f \le a(k)\}` along levels $`a(k)` tending to infinity cover {lean}`X`. -/
 theorem iUnion_sublevel_eq_univ_of_tendsto {X ι β : Type*} [Preorder β] (f : X → β)
     {l : Filter ι} [l.NeBot] {a : ι → β} (ha : Tendsto a l atTop) :
     ⋃ k, {x | f x ≤ a k} = univ :=
   eq_univ_of_forall fun x ↦ mem_iUnion.2 (ha.eventually_ge_atTop (f x)).exists
 
 open Filter Topology in
-/-- For continuous `f`, the space carries the topology coherent with the sublevels `{f ≤ a k}`
-along levels `a k` tending to infinity: every point has one of them as a neighbourhood. -/
+/-- For continuous {lean}`f`, the space carries the topology coherent with the sublevels
+$`\{f \le a(k)\}` along levels $`a(k)` tending to infinity: every point has one of them as a
+neighbourhood. -/
 theorem isCoherentWith_range_sublevel_of_tendsto {X ι β : Type*} [TopologicalSpace X]
     [LinearOrder β] [TopologicalSpace β] [ClosedIciTopology β] {f : X → β}
     (hf : Continuous f) {l : Filter ι} [l.NeBot] {a : ι → β} (ha : Tendsto a l atTop) :
@@ -273,7 +289,7 @@ theorem isCoherentWith_range_sublevel_of_tendsto {X ι β : Type*} [TopologicalS
   obtain ⟨j, hj⟩ := (ha.eventually_ge_atTop (f y)).exists
   exact hj.trans ((not_lt.1 fun h ↦ hx ⟨j, h⟩).trans hk)
 
-/-- The inclusion `{f ≤ a} → {f ≤ b}` of sublevels of `f`, for `a ≤ b`. -/
+/-- The inclusion $`\{f \le a\} \to \{f \le b\}` of sublevels of {lean}`f`, for $`a \le b`. -/
 def sublevelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β] (f : X → β) (a b : β)
     (hab : a ≤ b) : C({x | f x ≤ a}, {x | f x ≤ b}) :=
   ContinuousMap.inclusion (sublevel_mono f hab)
@@ -283,8 +299,8 @@ theorem coe_sublevelInclusion_apply {X β : Type*} [TopologicalSpace X] [Preorde
     {a b : β} (hab : a ≤ b) (x : {x | f x ≤ a}) : (sublevelInclusion f a b hab x : X) = x :=
   (rfl)
 
-/-- Including `{f ≤ a}` into `{f ≤ b}` and then into `{f ≤ c}` is the inclusion of `{f ≤ a}` into
-`{f ≤ c}`. -/
+/-- Including $`\{f \le a\}` into $`\{f \le b\}` and then into $`\{f \le c\}` is the inclusion of
+$`\{f \le a\}` into $`\{f \le c\}`. -/
 @[simp]
 theorem sublevelInclusion_sublevelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β]
     (f : X → β) {a b c : β} (hab : a ≤ b) (hbc : b ≤ c) (x : {x | f x ≤ a}) :
@@ -292,36 +308,37 @@ theorem sublevelInclusion_sublevelInclusion {X β : Type*} [TopologicalSpace X] 
       sublevelInclusion f a c (hab.trans hbc) x :=
   Subtype.ext (rfl)
 
-/-- A retraction `r` of `{f ≤ b}` onto `{f ≤ a}`, one with
-`r ∘ TauCeti.sublevelInclusion f a b = id`, fixes the points of `{f ≤ b}` at which `f ≤ a`. -/
+/-- A retraction {lean}`r` of $`\{f \le b\}` onto $`\{f \le a\}`, one with
+{lean}`r ∘ TauCeti.sublevelInclusion f a b hab = id`, fixes the points of $`\{f \le b\}` at which
+$`f \le a`. -/
 theorem coe_apply_of_leftInverse_sublevelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β]
     {f : X → β} {a b : β} {hab : a ≤ b} {r : {x | f x ≤ b} → {x | f x ≤ a}}
     (hr : ∀ x, r (sublevelInclusion f a b hab x) = x) (x : {x | f x ≤ b}) (hx : f x ≤ a) :
     (r x : X) = x :=
   congrArg Subtype.val (hr ⟨x, hx⟩)
 
-/-- A map `r : {f ≤ b} → {f ≤ a}` which fixes the points of `{f ≤ b}` at which `f ≤ a` sends such
-a point `x` to the same point `y = x` of `{f ≤ a}`. -/
+/-- A map $`r : \{f \le b\} \to \{f \le a\}` which fixes the points of $`\{f \le b\}` at which
+$`f \le a` sends such a point {lean}`x` to the same point $`y = x` of $`\{f \le a\}`. -/
 theorem apply_eq_mk_of_coe_apply_eq {X β : Type*} [Preorder β] {f : X → β} {a b : β}
     {r : {x | f x ≤ b} → {x | f x ≤ a}} (hr : ∀ x : {x | f x ≤ b}, f x ≤ a → (r x : X) = x)
     (x : {x | f x ≤ b}) {y : X} (hy : f y ≤ a) (hxy : (x : X) = y) : r x = ⟨y, hy⟩ :=
   Subtype.ext ((hr x (hxy ▸ hy)).trans hxy)
 
-/-- The inclusion `{f ≤ a} → {f ≤ b}` of sublevels is the inclusion of sets. -/
+/-- The inclusion $`\{f \le a\} \to \{f \le b\}` of sublevels is the inclusion of sets. -/
 theorem sublevelInclusion_eq_inclusion {X β : Type*} [TopologicalSpace X] [Preorder β]
     (f : X → β) {a b : β} (hab : a ≤ b) :
     sublevelInclusion f a b hab =
       ContinuousMap.inclusion (ofPred_subset_ofPred.2 fun _ hx ↦ hx.trans hab) :=
   (rfl)
 
-/-- The range of the inclusion `{f ≤ a} → {f ≤ b}` consists of the points of `{f ≤ b}` at which
-`f ≤ a`. -/
+/-- The range of the inclusion $`\{f \le a\} \to \{f \le b\}` consists of the points of
+$`\{f \le b\}` at which $`f \le a`. -/
 theorem range_sublevelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β] (f : X → β)
     {a b : β} (hab : a ≤ b) :
     range (sublevelInclusion f a b hab) = ((↑) ⁻¹' {x | f x ≤ a} : Set {x | f x ≤ b}) :=
   range_inclusion (sublevel_mono f hab)
 
-/-- The inclusion `f⁻¹(c) → {f ≤ c}` of a level of `f` into its sublevel. -/
+/-- The inclusion $`f^{-1}(c) \to \{f \le c\}` of a level of {lean}`f` into its sublevel. -/
 def levelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β] (f : X → β) (c : β) :
     C({x // f x = c}, {x | f x ≤ c}) :=
   ⟨fun y ↦ ⟨y, y.property.le⟩, continuous_subtypeVal.subtype_mk _⟩
@@ -331,16 +348,16 @@ theorem coe_levelInclusion_apply {X β : Type*} [TopologicalSpace X] [Preorder �
     (c : β) (y : {x // f x = c}) : (levelInclusion f c y : X) = y :=
   (rfl)
 
-/-- The range of the inclusion `f⁻¹(c) → {f ≤ c}` consists of the points of `{f ≤ c}` at which
-`f = c`. -/
+/-- The range of the inclusion $`f^{-1}(c) \to \{f \le c\}` consists of the points of $`\{f \le c\}`
+at which $`f = c`. -/
 theorem range_levelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β] (f : X → β)
     (c : β) : range (levelInclusion f c) = {y : {x | f x ≤ c} | f y = c} := by
   ext y
   exact ⟨fun ⟨z, hz⟩ ↦ hz ▸ z.property, fun hy ↦ ⟨⟨y, hy⟩, rfl⟩⟩
 
-/-- **The open sublevel is the complement of the level in the closed sublevel.** If `U` is the
-open sublevel `{f < c}`, its inclusion into the sublevel `{f ≤ c}` has range the complement of
-the range of the level `f⁻¹(c)`. -/
+/-- *The open sublevel is the complement of the level in the closed sublevel.* If {lean}`U` is the
+open sublevel $`\{f < c\}`, its inclusion into the sublevel $`\{f \le c\}` has range the complement
+of the range of the level $`f^{-1}(c)`. -/
 theorem range_inclusion_eq_compl_range_levelInclusion {X β : Type*} [TopologicalSpace X]
     [PartialOrder β] {f : X → β} {c : β} {U : Set X} (hU : ∀ x, x ∈ U ↔ f x < c)
     (h : U ⊆ {x | f x ≤ c}) :
@@ -349,9 +366,9 @@ theorem range_inclusion_eq_compl_range_levelInclusion {X β : Type*} [Topologica
   rw [range_inclusion, range_levelInclusion, mem_compl_iff]
   exact (hU y).trans y.property.lt_iff_ne
 
-/-- The inclusion of the sublevel `{f ≤ a}` onto the points of the sublevel `{f ≤ b}` at which
-`f ≤ a`, for `a ≤ b`, as a homeomorphism: `TauCeti.sublevelInclusion f a b hab` with its codomain
-restricted to its range. -/
+/-- The inclusion of the sublevel $`\{f \le a\}` onto the points of the sublevel $`\{f \le b\}` at
+which $`f \le a`, for $`a \le b`, as a homeomorphism: {lean}`TauCeti.sublevelInclusion f a b hab`
+with its codomain restricted to its range. -/
 def sublevelInclusionHomeomorph {X β : Type*} [TopologicalSpace X] [Preorder β] (f : X → β)
     (a b : β) (hab : a ≤ b) : {x | f x ≤ a} ≃ₜ {y : {x | f x ≤ b} | f y ≤ a} where
   toFun x := ⟨sublevelInclusion f a b hab x, x.property⟩
@@ -378,8 +395,8 @@ theorem coe_sublevelInclusionHomeomorph_symm_apply {X β : Type*} [TopologicalSp
     ((sublevelInclusionHomeomorph f a b hab).symm y : X) = y :=
   (rfl)
 
-/-- When `f` is bounded above by `b` everywhere on `X`, the sublevel `{f ≤ b}` is homeomorphic to
-`X` via `Subtype.val`. -/
+/-- When {lean}`f` is bounded above by {lean}`b` everywhere on {lean}`X`, the sublevel
+$`\{f \le b\}` is homeomorphic to {lean}`X` via {name}`Subtype.val`. -/
 def sublevelHomeomorphUniv {X β : Type*} [TopologicalSpace X] [LE β] {f : X → β} {b : β}
     (hfb : ∀ x, f x ≤ b) : {x | f x ≤ b} ≃ₜ X :=
   (Homeomorph.setCongr (eq_univ_of_forall hfb)).trans (Homeomorph.Set.univ X)
@@ -395,8 +412,9 @@ theorem sublevelHomeomorphUniv_symm_apply {X β : Type*} [TopologicalSpace X] [L
     (sublevelHomeomorphUniv hfb).symm x = ⟨x, hfb x⟩ :=
   (rfl)
 
-/-- When `f ≤ b` everywhere on `X`, composing `TauCeti.sublevelInclusion f a b hab` with
-`TauCeti.sublevelHomeomorphUniv hfb` gives the subtype inclusion `{f ≤ a} ↪ X`. -/
+/-- When $`f \le b` everywhere on {lean}`X`, composing {lean}`TauCeti.sublevelInclusion f a b hab`
+with {lean}`TauCeti.sublevelHomeomorphUniv hfb` gives the subtype inclusion
+$`\{f \le a\} \hookrightarrow X`. -/
 @[simp]
 theorem coe_sublevelHomeomorphUniv_comp_sublevelInclusion {X β : Type*} [TopologicalSpace X]
     [Preorder β] {f : X → β} {a b : β} (hab : a ≤ b) (hfb : ∀ x, f x ≤ b) :
@@ -406,7 +424,8 @@ theorem coe_sublevelHomeomorphUniv_comp_sublevelInclusion {X β : Type*} [Topolo
   (rfl)
 
 open CategoryTheory in
-/-- Categorical form of `TauCeti.coe_sublevelHomeomorphUniv_comp_sublevelInclusion` in `TopCat`. -/
+/-- Categorical form of {name}`TauCeti.coe_sublevelHomeomorphUniv_comp_sublevelInclusion` in
+{name}`TopCat`. -/
 theorem sublevelInclusion_comp_sublevelHomeomorphUniv {X : Type u} [TopologicalSpace X]
     {β : Type*} [Preorder β] {f : X → β} {a b : β} (hab : a ≤ b) (hfb : ∀ x, f x ≤ b) :
     TopCat.ofHom (sublevelInclusion f a b hab) ≫
@@ -416,42 +435,44 @@ theorem sublevelInclusion_comp_sublevelHomeomorphUniv {X : Type u} [TopologicalS
   ext x
   simp
 
-/-- For continuous `f`, the inclusion `{f ≤ a} → {f ≤ b}` of sublevels is a closed embedding. -/
+/-- For continuous {lean}`f`, the inclusion $`\{f \le a\} \to \{f \le b\}` of sublevels is a closed
+embedding.
+-/
 theorem isClosedEmbedding_sublevelInclusion {X β : Type*} [TopologicalSpace X] [Preorder β]
     [TopologicalSpace β] [ClosedIicTopology β] {f : X → β} (hf : Continuous f) {a b : β}
     (hab : a ≤ b) : Topology.IsClosedEmbedding (sublevelInclusion f a b hab) :=
   .inclusion (sublevel_mono f hab)
     ((isClosed_Iic.preimage hf).preimage continuous_subtypeVal)
 
-/-- The sublevel pair `({f ≤ b}, {f ≤ a})` of a function `f` for `a ≤ b`, as a pair of subspaces
-of `X`. -/
+/-- The sublevel pair $`(\{f \le b\}, \{f \le a\})` of a function {lean}`f` for $`a \le b`, as a
+pair of subspaces of {lean}`X`. -/
 abbrev sublevelPair {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β] (f : X → β)
     {a b : β} (hab : a ≤ b) : TopPair :=
   TopPair.ofInclusion (X := TopCat.of X) (sublevel_mono f hab)
 
-/-- The band pair `(f⁻¹[a, b], f⁻¹(a))` of a function `f` for `a ≤ b`: the band of values between
-`a` and `b`, relative to its lower level. -/
+/-- The band pair $`(f^{-1}[a, b], f^{-1}(a))` of a function {lean}`f` for $`a \le b`: the band of
+values between {lean}`a` and {lean}`b`, relative to its lower level. -/
 abbrev bandPair {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β] (f : X → β) {a b : β}
     (hab : a ≤ b) : TopPair :=
   TopPair.ofInclusion (X := TopCat.of X) (preimage_mono (singleton_subset_iff.2 ⟨le_rfl, hab⟩) :
     f ⁻¹' {a} ⊆ f ⁻¹' Icc a b)
 
-/-- The upper band pair `(f⁻¹[a, b], f⁻¹(b))` of a function `f` for `a ≤ b`: the band of values
-between `a` and `b`, relative to its upper level. -/
+/-- The upper band pair $`(f^{-1}[a, b], f^{-1}(b))` of a function {lean}`f` for $`a \le b`: the
+band of values between {lean}`a` and {lean}`b`, relative to its upper level. -/
 abbrev upperBandPair {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β] (f : X → β)
     {a b : β} (hab : a ≤ b) : TopPair :=
   TopPair.ofInclusion (X := TopCat.of X) (preimage_mono (singleton_subset_iff.2 ⟨hab, le_rfl⟩) :
     f ⁻¹' {b} ⊆ f ⁻¹' Icc a b)
 
-/-- The inclusion `(f⁻¹[a, b], f⁻¹(a)) ⟶ ({f ≤ b}, {f ≤ a})` of the band pair into the sublevel
-pair. -/
+/-- The inclusion $`(f^{-1}[a, b], f^{-1}(a)) \longrightarrow (\{f \le b\}, \{f \le a\})` of the
+band pair into the sublevel pair. -/
 def bandPairInclusion {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β] (f : X → β)
     {a b : β} (hab : a ≤ b) : bandPair f hab ⟶ sublevelPair f hab :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion fun _ hx ↦ (hx : f _ ∈ Icc a b).2)
     fun _ hx ↦ (hx : f _ = a).le
 
 /-- On ambient spaces, the inclusion of the band pair into the sublevel pair is the inclusion of
-the band `f⁻¹[a, b]` into the sublevel `{f ≤ b}`. -/
+the band $`f^{-1}[a, b]` into the sublevel $`\{f \le b\}`. -/
 @[simp]
 theorem bandPairInclusion_fst {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β]
     (f : X → β) {a b : β} (hab : a ≤ b) :
@@ -460,8 +481,8 @@ theorem bandPairInclusion_fst {X : Type*} [TopologicalSpace X] {β : Type*} [Pre
   ext x
   exact TopPair.ofInclusionMap_fst_apply _ _ x
 
-/-- The inclusion `({f ≤ b}, {f ≤ a}) ⟶ ({f ≤ b'}, {f ≤ a'})` of sublevel pairs of a function `f`,
-for `a ≤ a'` and `b ≤ b'`. -/
+/-- The inclusion $`(\{f \le b\}, \{f \le a\}) \longrightarrow (\{f \le b'\}, \{f \le a'\})` of
+sublevel pairs of a function {lean}`f`, for $`a \le a'` and $`b \le b'`. -/
 def sublevelPairInclusion {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β]
     (f : X → β) {a b a' b' : β} (hab : a ≤ b) (ha'b' : a' ≤ b') (haa' : a ≤ a') (hbb' : b ≤ b') :
     sublevelPair f hab ⟶ sublevelPair f ha'b' :=
@@ -469,7 +490,7 @@ def sublevelPairInclusion {X : Type*} [TopologicalSpace X] {β : Type*} [Preorde
     fun _ hx ↦ sublevel_mono f haa' hx
 
 /-- The inclusion of sublevel pairs is the map of pairs induced by the inclusion of the sublevel
-`{f ≤ b}` into the sublevel `{f ≤ b'}`. -/
+$`\{f \le b\}` into the sublevel $`\{f \le b'\}`. -/
 theorem sublevelPairInclusion_eq_ofInclusionMap {X : Type*} [TopologicalSpace X] {β : Type*}
     [Preorder β] (f : X → β) {a b a' b' : β} (hab : a ≤ b) (ha'b' : a' ≤ b') (haa' : a ≤ a')
     (hbb' : b ≤ b') :
@@ -478,8 +499,8 @@ theorem sublevelPairInclusion_eq_ofInclusionMap {X : Type*} [TopologicalSpace X]
         fun _ hx ↦ sublevel_mono f haa' hx :=
   (rfl)
 
-/-- On ambient spaces, the inclusion of sublevel pairs is the inclusion of the sublevel `{f ≤ b}`
-into the sublevel `{f ≤ b'}`. -/
+/-- On ambient spaces, the inclusion of sublevel pairs is the inclusion of the sublevel
+$`\{f \le b\}` into the sublevel $`\{f \le b'\}`. -/
 @[simp]
 theorem sublevelPairInclusion_fst {X : Type*} [TopologicalSpace X] {β : Type*} [Preorder β]
     (f : X → β) {a b a' b' : β} (hab : a ≤ b) (ha'b' : a' ≤ b') (haa' : a ≤ a') (hbb' : b ≤ b') :
@@ -514,9 +535,10 @@ open CategoryTheory
 variable {X X' : Type u} [TopologicalSpace X] [TopologicalSpace X'] {β : Type*} [Preorder β]
   {f : X → β} {f' : X' → β}
 
-/-- The map of sublevel pairs `({f ≤ b}, {f ≤ a}) ⟶ ({f' ≤ b}, {f' ≤ a})` induced by a continuous
-map `g : X → X'` which does not raise values, `f' (g x) ≤ f x`. For instance a homeomorphism
-`σ : X ≃ₜ X'` induces it for `f = f' ∘ σ`. -/
+/-- The map of sublevel pairs
+$`(\{f \le b\}, \{f \le a\}) \longrightarrow (\{f' \le b\}, \{f' \le a\})` induced by a continuous
+map $`g : X \to X'` which does not raise values, {lean}`∀ x, f' (g x) ≤ f x`. For instance a
+homeomorphism $`\sigma : X \simeq_t X'` induces it for $`f = f' \circ \sigma`. -/
 def sublevelPairMap (g : C(X, X')) (hg : ∀ x, f' (g x) ≤ f x) {a b : β} (hab : a ≤ b) :
     sublevelPair f hab ⟶ sublevelPair f' hab :=
   have hmaps : MapsTo g {x | f x ≤ b} {y | f' y ≤ b} := fun x hx ↦ (hg x).trans hx
@@ -558,8 +580,9 @@ theorem sublevelPairMap_comp {X'' : Type u} [TopologicalSpace X''] {f'' : X'' �
   apply Subtype.ext
   simp
 
-/-- The isomorphism of sublevel pairs `({f' ∘ σ ≤ b}, {f' ∘ σ ≤ a}) ≅ ({f' ≤ b}, {f' ≤ a})`
-induced by a homeomorphism `σ : X ≃ₜ X'`, with inverse induced by `σ.symm`. -/
+/-- The isomorphism of sublevel pairs
+$`(\{f' \circ \sigma \le b\}, \{f' \circ \sigma \le a\}) \cong (\{f' \le b\}, \{f' \le a\})` induced
+by a homeomorphism {lean}`σ : X ≃ₜ X'`, with inverse induced by {lean}`σ.symm`. -/
 @[expose, simps]
 def sublevelPairIsoOfHomeomorph (σ : X ≃ₜ X') (f' : X' → β) {a b : β} (hab : a ≤ b) :
     sublevelPair (f' ∘ σ) hab ≅ sublevelPair f' hab where
@@ -577,9 +600,9 @@ def sublevelPairIsoOfHomeomorph (σ : X ≃ₜ X') (f' : X' → β) {a b : β} (
     congr 1
     exact σ.toContinuousMap_comp_symm
 
-/-- The inclusions `({f ≤ b₁}, {f ≤ a₁}) ⟶ ({f ≤ b₂}, {f ≤ a₂})` of sublevel pairs, for `a₁ ≤ a₂`
-and `b₁ ≤ b₂`, commute with the maps of sublevel pairs induced by a continuous map `g` with
-`f' ∘ g ≤ f`. -/
+/-- The inclusions $`(\{f \le b_1\}, \{f \le a_1\}) \longrightarrow (\{f \le b_2\}, \{f \le a_2\})`
+of sublevel pairs, for $`a_1 \le a_2` and $`b_1 \le b_2`, commute with the maps of sublevel pairs
+induced by a continuous map {lean}`g` with $`f' \circ g \le f`. -/
 @[reassoc]
 theorem sublevelPairInclusion_comp_sublevelPairMap (g : C(X, X')) (hg : ∀ x, f' (g x) ≤ f x)
     {a₁ b₁ a₂ b₂ : β} (h₁ : a₁ ≤ b₁) (h₂ : a₂ ≤ b₂) (ha : a₁ ≤ a₂) (hb : b₁ ≤ b₂) :
@@ -595,14 +618,15 @@ variable {X : Type*} [TopologicalSpace X] {β : Type*} [AddCommGroup β] [Partia
   [IsOrderedAddMonoid β] (f : X → β)
 
 omit [TopologicalSpace X] in
-/-- The band `(-f)⁻¹[-b, -a]` of `-f` is the band `f⁻¹[a, b]` of `f`. -/
+/-- The band $`(-f)^{-1}[-b, -a]` of $`-f` is the band $`f^{-1}[a, b]` of {lean}`f`. -/
 @[simp]
 theorem preimage_neg_Icc_neg (a b : β) : (-f) ⁻¹' Icc (-b) (-a) = f ⁻¹' Icc a b := by
   ext x
   simp [and_comm]
 
 /-- Negating a function exchanges the two levels of a band: the band pair
-`((-f)⁻¹[-b, -a], (-f)⁻¹(-b))` of `-f` is the upper band pair `(f⁻¹[a, b], f⁻¹(b))` of `f`. -/
+$`((-f)^{-1}[-b, -a], (-f)^{-1}(-b))` of $`-f` is the upper band pair $`(f^{-1}[a, b], f^{-1}(b))`
+of {lean}`f`. -/
 theorem bandPair_neg {a b : β} (hab : a ≤ b) :
     bandPair (-f) (neg_le_neg hab) = upperBandPair f hab := by
   have hlevel : (-f) ⁻¹' {-b} = f ⁻¹' {b} := by ext; simp
@@ -616,15 +640,17 @@ open CategoryTheory Limits
 
 variable {X : Type u} [TopologicalSpace X] {β : Type*} [Preorder β] (f : X → β)
 
-/-- The sublevels `{f ≤ b}` of `f` as a functor from the levels to topological spaces. The map
-for `a ≤ b` is the embedding of the sublevel pair `TauCeti.sublevelPair f : ({f ≤ b}, {f ≤ a})`. -/
+/-- The sublevels $`\{f \le b\}` of {lean}`f` as a functor from the levels to topological spaces.
+The map for $`a \le b` is the embedding of the sublevel pair {name}`TauCeti.sublevelPair` of
+{lean}`f`, namely $`(\{f \le b\}, \{f \le a\})`.
+-/
 @[expose, simps]
 def sublevelFunctor : β ⥤ TopCat.{u} where
   obj b := TopCat.of {x | f x ≤ b}
   map h := (sublevelPair f (leOfHom h)).map
 
-/-- The cocone over `TauCeti.sublevelFunctor f` with apex `X`, whose legs are the inclusions of
-the sublevels into `X`. -/
+/-- The cocone over {lean}`TauCeti.sublevelFunctor f` with apex {lean}`X`, whose legs are the
+inclusions of the sublevels into {lean}`X`. -/
 @[expose, simps]
 def sublevelCocone : Cocone (sublevelFunctor f) where
   pt := TopCat.of X
@@ -632,12 +658,13 @@ def sublevelCocone : Cocone (sublevelFunctor f) where
 
 end Functor
 
-/-- **Deformation of sublevels along a unit-speed descent.** Let `φ t` be a continuous motion of
-`X`, with `φ 0` the identity, which lowers `f` at unit speed through the band `a ≤ f ≤ b`: if
-`f x ≤ b` and `f x - t ≥ a` with `t ≥ 0`, then `f (φ t x) = f x - t`. Moving each point of
-`{f ≤ b}` for the time `max (f x - a) 0`, which brings it to the level `a` if `a ≤ f x` and leaves
-it fixed if `f x ≤ a`, is a retraction `r` of `{f ≤ b}` onto `{f ≤ a}`, and moving it only part of
-the way is a homotopy from the inclusion of `r` to the identity fixing `{f ≤ a}` pointwise. -/
+/-- *Deformation of sublevels along a unit-speed descent.* Let $`\varphi t` be a continuous motion
+of {lean}`X`, with {lean}`φ 0` the identity, which lowers {lean}`f` at unit speed through the band
+$`a \le f \le b`: if $`f x \le b` and $`f x - t \ge a` with $`t \ge 0`, then
+$`f(\varphi(t, x)) = f(x) - t`. Moving each point of $`\{f \le b\}` for the time
+$`\max(f(x) - a, 0)`, which brings it to the level {lean}`a` if $`a \le f x` and leaves it fixed if
+$`f x \le a`, is a retraction $`r` of $`\{f \le b\}` onto $`\{f \le a\}`, and moving it only part of
+the way is a homotopy from the inclusion of $`r` to the identity fixing $`\{f \le a\}` pointwise. -/
 theorem exists_sublevelDeformation_of_apply_eq_sub {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) {a b : ℝ} (hab : a ≤ b) (φ : ℝ → X → X)
     (hφ : Continuous (Function.uncurry φ)) (hφ0 : ∀ x, φ 0 x = x)
@@ -694,8 +721,9 @@ end TauCeti
 
 namespace IsCompact
 
-/-- If a sublevel `{f ≤ b}` is compact and `f` is lower semicontinuous on it, then `f` is bounded
-below by a value `a < b` which it never attains, so the sublevel `{f ≤ a}` is empty. -/
+/-- If a sublevel $`\{f \le b\}` is compact and {lean}`f` is lower semicontinuous on it, then
+{lean}`f` is bounded below by a value $`a < b` which it never attains, so the sublevel
+$`\{f \le a\}` is empty. -/
 theorem exists_lt_forall_lt_of_sublevel {X β : Type*} [TopologicalSpace X]
     [LinearOrder β] [NoMinOrder β] {f : X → β} {b : β} (hcompact : IsCompact {x | f x ≤ b})
     (hf : LowerSemicontinuousOn f {x | f x ≤ b}) : ∃ a < b, ∀ x, a < f x := by
@@ -712,9 +740,9 @@ end IsCompact
 
 namespace Topology.IsInducing
 
-/-- Let `j : M → X` be an inducing map and `F : X → β`. A compact band `F⁻¹[a, b]` of `F` has
-compact preimage band `(F ∘ j)⁻¹[a, b]` as soon as `F < a` off the range of `j`, so that the band
-lies in the range of `j`. -/
+/-- Let $`j : M \to X` be an inducing map and $`F : X \to \beta`. A compact band $`F^{-1}[a, b]` of
+{lean}`F` has compact preimage band $`(F \circ j)^{-1}[a, b]` as soon as $`F < a` off the range of
+{lean}`j`, so that the band lies in the range of {lean}`j`. -/
 theorem isCompact_comp_preimage_Icc {M X β : Type*} [TopologicalSpace M] [TopologicalSpace X]
     [Preorder β] {j : M → X} {F : X → β} (hj : IsInducing j) {a b : β}
     (hA : ∀ x ∉ range j, F x < a) (hcompact : IsCompact (F ⁻¹' Icc a b)) :
@@ -729,10 +757,10 @@ namespace Flow
 
 variable {X : Type*} [TopologicalSpace X] {f : X → ℝ} {a b : ℝ} (φ : Flow ℝ X)
 
-/-- **Sublevels along a unit-speed descent.** Let `φ` be a flow along whose lines `f` never
-increases in positive time, and which lowers `f` at unit speed through the band `a ≤ f ≤ b`. Then
-the time-`(b - a)` map of `φ` carries a point into `{f ≤ a}` exactly when the point lies in
-`{f ≤ b}`. -/
+/-- *Sublevels along a unit-speed descent.* Let {lean}`φ` be a flow along whose lines {lean}`f`
+never increases in positive time, and which lowers {lean}`f` at unit speed through the band
+$`a \le f \le b`. Then the time-$`(b - a)` map of {lean}`φ` carries a point into $`\{f \le a\}`
+exactly when the point lies in $`\{f \le b\}`. -/
 theorem apply_le_iff_of_apply_eq_sub (hf : Continuous f) (hab : a ≤ b)
     (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t) (x : X) :
@@ -764,10 +792,10 @@ theorem apply_le_iff_of_apply_eq_sub (hf : Continuous f) (hab : a ≤ b)
             hanti x (mem_Ici.2 (by linarith)) (mem_Ici.2 hba) (by linarith)
         _ = a := by rw [h1]; ring
 
-/-- **Levels along a unit-speed descent.** Under the hypotheses of
-`Flow.apply_le_iff_of_apply_eq_sub`, suppose moreover that `f` drops strictly below `a`
-along the flow line of every point of the level `f⁻¹(a)`. Then the time-`(b - a)` map of `φ`
-carries a point into `f⁻¹(a)` exactly when the point lies in `f⁻¹(b)`. -/
+/-- *Levels along a unit-speed descent.* Under the hypotheses of
+{name}`Flow.apply_le_iff_of_apply_eq_sub`, suppose moreover that {lean}`f` drops strictly below
+{lean}`a` along the flow line of every point of the level $`f^{-1}(a)`. Then the time-$`(b - a)` map
+of {lean}`φ` carries a point into $`f^{-1}(a)` exactly when the point lies in $`f^{-1}(b)`. -/
 theorem apply_eq_iff_of_apply_eq_sub (hf : Continuous f) (hab : a ≤ b)
     (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t)
@@ -791,9 +819,10 @@ theorem apply_eq_iff_of_apply_eq_sub (hf : Continuous f) (hab : a ≤ b)
     rw [hφf x (b - a) (sub_nonneg.2 hab) (by rw [h]; linarith) h.le, h]
     ring
 
-/-- **Ascent from the lower level.** Under the hypotheses of `Flow.apply_eq_iff_of_apply_eq_sub`,
-running the flow backwards for a time `t` from a point of the level `f⁻¹(a)` raises `f` at unit
-speed through the band: if `f y = a`, `0 ≤ t` and `a + t ≤ b`, then `f (φ (-t) y) = a + t`. -/
+/-- *Ascent from the lower level.* Under the hypotheses of
+{name}`Flow.apply_eq_iff_of_apply_eq_sub`, running the flow backwards for a time {lean}`t` from a
+point of the level $`f^{-1}(a)` raises {lean}`f` at unit speed through the band: if {lean}`f y = a`,
+$`0 \le t` and $`a + t \le b`, then {lean}`f (φ (-t) y) = a + t`. -/
 theorem apply_neg_eq_add_of_apply_eq_sub (hf : Continuous f)
     (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t)
@@ -826,10 +855,10 @@ theorem apply_neg_eq_add_of_apply_eq_sub (hf : Continuous f)
     rw [← Flow.map_add, ← sub_eq_add_neg, hfu, add_sub_cancel_right] at h1
     exact lt_irrefl a (h1 ▸ h2)
 
-/-- **Unit speed through the band in both directions of time.** Under the hypotheses of
-`Flow.apply_eq_iff_of_apply_eq_sub`, the flow moves `f` at unit speed between any two values in
-`[a, b]`, forwards or backwards in time: if `f y` and `f y - t` lie in `[a, b]`, then
-`f (φ t y) = f y - t`. -/
+/-- *Unit speed through the band in both directions of time.* Under the hypotheses of
+{name}`Flow.apply_eq_iff_of_apply_eq_sub`, the flow moves {lean}`f` at unit speed between any two
+values in $`[a, b]`, forwards or backwards in time: if {lean}`f y` and {lean}`f y - t` lie in
+$`[a, b]`, then {lean}`f (φ t y) = f y - t`. -/
 theorem apply_eq_sub_of_mem_Icc (hf : Continuous f)
     (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t)
@@ -849,10 +878,10 @@ theorem apply_eq_sub_of_mem_Icc (hf : Continuous f)
 
 open Topology in
 open scoped ContinuousMap in
-/-- **A collar of a level as a sublevel of the open superlevel.** Let `φ` be a flow
-moving `f` at unit speed through a collar `f⁻¹[a, s]`, `a < s`, and let `V` be the open set
-`{a < f}`. Pushing the level `f⁻¹(a)` up to the middle level `(a + s) / 2` of the collar is a
-homotopy equivalence to the sublevel `f⁻¹(a, s]` of `V`. -/
+/-- *A collar of a level as a sublevel of the open superlevel.* Let {lean}`φ` be a flow moving
+{lean}`f` at unit speed through a collar $`f^{-1}[a, s]`, $`a < s`, and let {lean}`V` be the open
+set $`\{a < f\}`. Pushing the level $`f^{-1}(a)` up to the middle level $`(a + s) / 2` of the collar
+is a homotopy equivalence to the sublevel $`f^{-1}(a, s]` of {lean}`V`. -/
 theorem exists_homotopyEquiv_level_sublevel (hf : Continuous f) {s : ℝ} (has : a < s)
     (hφ : ∀ y t, f y ∈ Icc a s → f y - t ∈ Icc a s → f (φ t y) = f y - t)
     (V : TopologicalSpace.Opens X) (hV : ∀ x, x ∈ V ↔ a < f x) :
@@ -899,10 +928,11 @@ theorem exists_homotopyEquiv_level_sublevel (hf : Continuous f) {s : ℝ} (has :
 
 open Topology in
 open scoped ContinuousMap in
-/-- **Removing the bottom level of a band.** Let `φ` be a flow moving `f` at unit speed through a
-collar `f⁻¹[a, s]`, `a < s ≤ b`, and let `V` be the open set `{a < f}`. Then the sublevel
-`f⁻¹(a, b]` of `V` is homotopy equivalent to the band `f⁻¹[a, b]` by a map which pushes the bottom
-of the collar down along `φ`, carrying the middle level `(a + s) / 2` to `f⁻¹(a)`. -/
+/-- *Removing the bottom level of a band.* Let {lean}`φ` be a flow moving {lean}`f` at unit speed
+through a collar $`f^{-1}[a, s]`, $`a < s \le b`, and let {lean}`V` be the open set $`\{a < f\}`.
+Then the sublevel $`f^{-1}(a, b]` of {lean}`V` is homotopy equivalent to the band $`f^{-1}[a, b]` by
+a map which pushes the bottom of the collar down along {lean}`φ`, carrying the middle level
+$`(a + s) / 2` to $`f^{-1}(a)`. -/
 theorem exists_homotopyEquiv_sublevel_band (hf : Continuous f) {s : ℝ} (has : a < s)
     (hsb : s ≤ b)
     (hφ : ∀ y t, f y ∈ Icc a s → f y - t ∈ Icc a s → f (φ t y) = f y - t)
@@ -997,11 +1027,11 @@ theorem exists_homotopyEquiv_sublevel_band (hf : Continuous f) {s : ℝ} (has : 
     rw [hmid, min_self, max_eq_right (by linarith)]
   simp only [k, p₁, ContinuousMap.coe_mk, hσy]
 
-/-- **A band traversed at unit speed is a product.** Under the hypotheses of
-`Flow.apply_eq_iff_of_apply_eq_sub`, following the flow line of a point `x` of the band
-`f⁻¹[a, b]` down to the level `a` is a homeomorphism `x ↦ (φ (f x - a) x, f x)` from the band onto
-`f⁻¹(a) × [a, b]`, with inverse `(y, s) ↦ φ (a - s) y`. It preserves the value of `f`, and it is
-the identity on the level `f⁻¹(a)`. -/
+/-- *A band traversed at unit speed is a product.* Under the hypotheses of
+{name}`Flow.apply_eq_iff_of_apply_eq_sub`, following the flow line of a point $`x` of the band
+$`f^{-1}[a, b]` down to the level {lean}`a` is a homeomorphism {lean}`fun x ↦ (φ (f x - a) x, f x)`
+from the band onto $`f^{-1}(a) \times [a, b]`, with inverse $`(y, s) \mapsto \varphi (a - s) y`. It
+preserves the value of {lean}`f`, and it is the identity on the level $`f^{-1}(a)`. -/
 def bandHomeomorph (hf : Continuous f) (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t)
     (hφa : ∀ x t, f x = a → 0 < t → f (φ t x) < a) :
@@ -1052,7 +1082,7 @@ theorem coe_bandHomeomorph_symm_apply (p : (f ⁻¹' {a}) × Icc a b) :
     ((φ.bandHomeomorph hf hanti hφf hφa).symm p : X) = φ (a - p.2) p.1 :=
   (rfl)
 
-/-- `Flow.bandHomeomorph` is the identity on the level `f⁻¹(a)`. -/
+/-- {name}`Flow.bandHomeomorph` is the identity on the level $`f^{-1}(a)`. -/
 theorem coe_bandHomeomorph_apply_fst_of_apply_eq {x : f ⁻¹' Icc a b} (hx : f x = a) :
     ((φ.bandHomeomorph hf hanti hφf hφa x).1 : X) = x := by
   simp [hx]

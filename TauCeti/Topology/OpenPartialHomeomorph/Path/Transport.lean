@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.PresentedGroup
 public import TauCeti.Algebra.Group.Action.TransportSquare
 public import TauCeti.GroupTheory.FreeGroup.Abelianization.Finsupp
 public import TauCeti.Topology.OpenPartialHomeomorph.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along partial homeomorphism paths
@@ -71,7 +74,8 @@ section DivisionMonoid
 
 variable [DivisionMonoid H]
 
-/-- Transport along `FreeGroup.invRev w` at the image of `x ∈ source` inverts `w`-transport. -/
+/-- Transport along {lean}`FreeGroup.invRev w` at the image of
+{lean}`x ∈ (pathOpenPartialHomeomorph T w).source` inverts {lean}`w`-transport. -/
 theorem partialWordTransport_invRev_comp (T : ι → OpenPartialHomeomorph X X) (B : ι → X → H)
     (w : List (ι × Bool)) {x : X} (hx : x ∈ (pathOpenPartialHomeomorph T w).source) :
     partialWordTransport T B (FreeGroup.invRev w) (pathOpenPartialHomeomorph T w x) =
@@ -219,8 +223,8 @@ private theorem partialWordGerm_invRev_mul (T : ι → OpenPartialHomeomorph X X
   rw [← partialWordGerm_append, ← partialWordGerm_nil T hT B, partialWordGerm_eq_iff]
   exact partialWordRel_invRev_append T hT B w
 
-/-- Signed words act on germs through units: the generator `i` maps to the germ of `[(i, true)]`,
-with inverse the germ of its formal inverse. -/
+/-- Signed words act on germs through units: the generator $`i` maps to the germ of
+{forward_lean}`[(i, true)]`, with inverse the germ of its formal inverse. -/
 private def partialWordGermHom (T : ι → OpenPartialHomeomorph X X)
     (hT : ∀ i, (T i).source.Nonempty) (B : ι → X → H) :
     FreeGroup ι →* (partialWordCon T hT B).Quotientˣ :=
@@ -293,8 +297,8 @@ private theorem partialWordRel_of_ker_le (T : ι → OpenPartialHomeomorph X X)
     (MonoidHom.eq_iff _).mpr (hker hmem)
   rw [← partialWordGerm_eq_iff T hT, ← partialWordGermHom_mk, ← partialWordGermHom_mk, hφ]
 
-/-- Two path words representing the same element of `PresentedGroup` agree on a nonempty open
-common domain when each relator is locally trivial for `(T, B)`. -/
+/-- Two path words representing the same element of {name}`PresentedGroup` agree on a nonempty open
+common domain when each relator is locally trivial for $`(T, B)`. -/
 theorem exists_partialWordTransport_eq_of_presentedGroup (T : ι → OpenPartialHomeomorph X X)
     (hT : ∀ i, (T i).source.Nonempty) (B : ι → X → H) {rels : Set (List (ι × Bool))}
     (hrels : ∀ r ∈ rels, ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧
@@ -344,8 +348,9 @@ private theorem partialWordGermHom_commute (T : ι → OpenPartialHomeomorph X X
     exact ⟨(hUeq x hx).1.symm, (transportSquare_iff.mp (hUeq x hx).2).symm⟩
 
 /-- On an irreducible space, commutation and the cocycle square on the whole overlap
-`((T i).trans (T j)).source ∩ ((T j).trans (T i)).source` hold in particular on a nonempty open
-subset of it, which is the local hypothesis of `exists_partialWordTransport_eq_of_expSumFinsupp`. -/
+{lean}`((T i).trans (T j)).source ∩ ((T j).trans (T i)).source` hold in particular on a nonempty
+open subset of it, which is the local hypothesis of
+{forward}`exists_partialWordTransport_eq_of_expSumFinsupp`. -/
 theorem exists_isOpen_subset_overlap_transportSquare (T : ι → OpenPartialHomeomorph X X)
     (hT : ∀ i, (T i).source.Nonempty) (B : ι → X → H)
     (hcomm : ∀ i j, ∀ x ∈ ((T i).trans (T j)).source ∩ ((T j).trans (T i)).source,
@@ -377,8 +382,8 @@ private theorem source_nonempty_of_local_square (T : ι → OpenPartialHomeomorp
   exact ⟨x, (hsub hx).1.1⟩
 
 /-- Under local pairwise commutation and the cocycle square on a nonempty open subset of each
-overlap `((T i).trans (T j)).source ∩ ((T j).trans (T i)).source`, words with the same
-displacement agree on a nonempty open domain. -/
+overlap $`\operatorname{source}(T_i \gg T_j) \cap \operatorname{source}(T_j \gg T_i)`, words with
+the same displacement agree on a nonempty open domain. -/
 theorem exists_partialWordTransport_eq_of_expSumFinsupp (T : ι → OpenPartialHomeomorph X X)
     (B : ι → X → H)
     (hloc : ∀ i j, ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧

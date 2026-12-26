@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.PL.Map
 public import TauCeti.Analysis.Convex.Polyhedron.Pi.Neighborhood
 
+set_option doc.verso true
+
 /-!
 # Compact polyhedral inverse images under PL maps
 
@@ -19,10 +21,10 @@ transitions, whose values away from their domains have no geometric meaning.
 This result allows compact polyhedral chart patches to be cut along their overlaps before
 their triangulations are fitted together.
 
-The finite-subcover argument follows `TauCeti/Topology/PL/Compact.lean`, with the cells
+The finite-subcover argument follows {module -checked}`TauCeti.Topology.PL.Compact`, with the cells
 additionally cut by the source polyhedron and affine inverse images of the target polyhedron.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Corollary 2.3
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Corollary 2.3
 (decomposition of PL maps), and Chapter 2, pp. 13--14 (convex cells).
 -/
 

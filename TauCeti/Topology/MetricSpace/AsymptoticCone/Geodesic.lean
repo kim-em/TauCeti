@@ -10,6 +10,8 @@ public import TauCeti.Topology.MetricSpace.Length
 import TauCeti.Topology.MetricSpace.Length.Dyadic
 import TauCeti.Topology.MetricSpace.Length.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Geodesic segments in the asymptotic cone
 
@@ -19,9 +21,9 @@ source, and a compact ball chosen for each endpoint pair contains an exact midpo
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 and Lemma 41.4.
-* `asymptoticCone_exists_distance_split` and `exists_asymptoticCone_metric_segment`
-  from `Geodesics.lean` in the Poincaré formalization.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 and Lemma 41.4.
+* The lemma on exact distance splits in asymptotic cones and its lemma on the existence of metric
+  segments in asymptotic cones from the file Geodesics.lean in the Poincaré formalization.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -35,9 +37,9 @@ namespace TauCeti
 
 variable {X : Type*} [MetricSpace X] {p : X} {hc : RayComparison p}
 
-/-- For a length-space source with uniform relative ray coverage, any two cone points
-`x` and `y` and any `ε > 0` admit a point `z` for which both `dist x z` and `dist z y`
-are less than `dist x y / 2 + ε`. -/
+/-- For a length-space source with uniform relative ray coverage, any two cone points {lean}`x` and
+{lean}`y` and any $`\varepsilon > 0` admit a point $`z` for which both $`\operatorname{dist}(x, z)`
+and $`\operatorname{dist}(z, y)` are less than {lean}`dist x y / 2 + ε`. -/
 theorem exists_approximate_asymptoticCone_midpoint
     [IsLengthSpace X] (hcoverage : HasAsymptoticRayCoverage p)
     (x y : AsymptoticCone p hc) {ε : ℝ} (hε : 0 < ε) :

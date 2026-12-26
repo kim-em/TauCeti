@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Completeness of homogeneous locally compact spaces
 
@@ -18,11 +20,11 @@ these compact balls, and therefore converges. This proves completeness without a
 the action depends continuously on the group parameter, or that distances are finite.
 
 This metric argument is the completeness mechanism for homogeneous Riemannian model spaces.
-Compare W. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Proposition 3.4.15,
+Compare W. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Proposition 3.4.15,
 conditions (b) and (e).
 
-The Cauchy-filter argument follows Mathlib's `complete_of_proper` in
-`Mathlib/Topology/MetricSpace/ProperSpace.lean`, using compact balls of one uniform radius
+The Cauchy-filter argument follows Mathlib's {name}`complete_of_proper` in
+{module}`Mathlib.Topology.MetricSpace.ProperSpace`, using compact balls of one uniform radius
 in place of properness.
 -/
 

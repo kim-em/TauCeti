@@ -10,40 +10,48 @@ public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.Topology.PathSpace.Prepend
 public import TauCeti.Topology.UnitInterval.SmoothTransition
 import TauCeti.Geometry.Manifold.ContMDiff.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collared concatenation of paths
 
-The concatenation `γ₁.trans γ₂` of two paths runs through each of them at double speed, so even
-when `γ₁` and `γ₂` are smooth it is in general not smooth where they meet, nor, for loops, where it
-closes up. The **collared concatenation** `Path.collaredTrans γ₁ γ₂` reparametrizes it by the map
-`Path.collaredTransReparam` of the unit interval: it runs through `γ₁` as `t ↦ γ₁ (β (6 t - 1))` on
-`[0, 1/2]` and through `γ₂` as `t ↦ γ₂ (β (6 t - 4))` on `[1/2, 1]`, with
-`β = Real.smoothTransition` (`Path.collaredTrans_apply_of_le`, `Path.collaredTrans_apply_of_lt`).
-So it rests at its start, at the junction and at its end on the collars `[0, 1/6]`, `[1/3, 2/3]`
-and `[5/6, 1]`, and the collared concatenation of two smooth loops based at a point is smooth as a
-periodic map. The collared concatenation of two constant paths is constant
-(`Path.collaredTrans_refl`). On the two halves `t ↦ t / 2` and `t ↦ (1 + t) / 2` of the unit
-interval it runs through `γ₁` and `γ₂` along `t ↦ β (3 t - 1)`
-(`Path.collaredTrans_apply_half_left`, `Path.collaredTrans_apply_half_right`); the same holds for
-every map of the unit interval shaped like it, such as a frame along it
-(`TauCeti.apply_half_left_of_collaredTrans_shape`,
-`TauCeti.apply_half_right_of_collaredTrans_shape`).
+The concatenation {name}`Path.trans` of two paths $`\gamma_1` and $`\gamma_2` runs through each of
+them at double speed, so even when $`\gamma_1` and $`\gamma_2` are smooth it is in general not
+smooth where they meet, nor, for loops, where it closes up. The *collared concatenation*
+{forward}`Path.collaredTrans` of $`\gamma_1` and $`\gamma_2` reparametrizes it by the
+map {forward}`Path.collaredTransReparam` of the unit interval: it runs through $`\gamma_1` as
+$`t \mapsto \gamma_1 (\beta (6 t - 1))` on $`[0, 1/2]` and through $`\gamma_2` as
+$`t \mapsto \gamma_2 (\beta (6 t - 4))` on $`[1/2, 1]`, with
+{forward_lean}`β = Real.smoothTransition` ({forward}`Path.collaredTrans_apply_of_le`,
+{forward}`Path.collaredTrans_apply_of_lt`). So it rests at its start, at the junction and at its end
+on the collars $`[0, 1/6]`, $`[1/3, 2/3]` and $`[5/6, 1]`, and the collared concatenation of two
+smooth loops based at a point is smooth as a periodic map. The collared concatenation of two
+constant paths is constant ({forward}`Path.collaredTrans_refl`). On the two halves
+$`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the unit interval it runs through $`\gamma_1` and
+$`\gamma_2` along $`t \mapsto \beta (3 t - 1)` ({forward}`Path.collaredTrans_apply_half_left`,
+{forward}`Path.collaredTrans_apply_half_right`); the same holds for every map of the unit interval
+shaped like it, such as a frame along it ({forward}`TauCeti.apply_half_left_of_collaredTrans_shape`,
+{forward}`TauCeti.apply_half_right_of_collaredTrans_shape`).
 
 Being a reparametrization, the collared concatenation is joined to the concatenation by the
-straight-line reparametrization homotopy `Path.reparamHomotopy`, which is continuous on the whole
-path space. Its trace at `γ₁.trans γ₂` gives the isomorphism
-`Path.collaredTransHom γ₁ γ₂ : γ₁.trans γ₂ ⟶ γ₁.collaredTrans γ₂` in the fundamental groupoid of
-the path space, an identity for constant paths (`Path.collaredTransHom_refl`).
+straight-line reparametrization homotopy {name}`Path.reparamHomotopy`, which is continuous on the
+whole path space. Its trace at the concatenation {name}`Path.trans` of $`\gamma_1` and
+$`\gamma_2` gives the isomorphism {forward}`Path.collaredTransHom` of $`\gamma_1` and
+$`\gamma_2`, a morphism from {name}`Path.trans` of $`\gamma_1` and $`\gamma_2` to
+{forward}`Path.collaredTrans` of $`\gamma_1` and $`\gamma_2` in the fundamental groupoid of the
+path space, an identity for constant paths ({forward}`Path.collaredTransHom_refl`).
 
 ## Main definitions
 
-* `Path.transReparam f g`: a reparametrization of the unit interval under which the
-  concatenation of two paths runs through them along `Real.smoothTransition ∘ f` and
-  `Real.smoothTransition ∘ g`.
-* `Path.collaredTransReparam`: the reparametrization of the unit interval.
-* `Path.collaredTrans γ₁ γ₂`: the collared concatenation of two paths.
-* `Path.collaredTransHom γ₁ γ₂`: the class joining the concatenation to the collared
+* {forward_lean}`Path.transReparam f g`: a reparametrization of the unit interval under which the
+  concatenation of two paths runs through them along {forward_lean}`Real.smoothTransition ∘ f` and
+  {forward_lean}`Real.smoothTransition ∘ g`.
+* {forward}`Path.collaredTransReparam`: the reparametrization of the unit interval.
+* {forward}`Path.collaredTrans` of $`\gamma_1` and $`\gamma_2`: the collared concatenation of two
+  paths.
+* {forward}`Path.collaredTransHom` of $`\gamma_1` and $`\gamma_2`: the class joining the concatenation to the collared
   concatenation in the fundamental groupoid of the path space.
 -/
 
@@ -58,14 +66,17 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
-/-- The reparametrization of the unit interval that is `t ↦ β (f (3 t)) / 2` on `[0, 1/2]` and
-`t ↦ (1 + β (g (3 t - 2))) / 2` on `(1/2, 1]`, where `β = Real.smoothTransition`
-(`Path.coe_transReparam_of_le`, `Path.coe_transReparam_of_lt`): the curve concatenation
-`TauCeti.curveConcat` of `r ↦ β (f r) / 2` and `r ↦ (1 + β (g r)) / 2`. Under it the
-concatenation `γ₁.trans γ₂` of two paths runs through `γ₁` along `β ∘ f` and then through `γ₂`
-along `β ∘ g`, each at triple speed. It is continuous and fixes `0` and `1` when `β ∘ f` rests at
-`1` from time `1` on, `β ∘ g` rests at `0` up to time `0`, `β (f 0) = 0` and `β (g 1) = 1`
-(`Path.continuous_transReparam`, `Path.transReparam_zero`, `Path.transReparam_one`). -/
+/-- The reparametrization of the unit interval that is $`t \mapsto \beta (f (3 t)) / 2` on
+$`[0, 1/2]` and $`t \mapsto (1 + \beta (g (3 t - 2))) / 2` on $`(1/2, 1]`, where
+{forward_lean}`β = Real.smoothTransition` ({forward}`Path.coe_transReparam_of_le`,
+{forward}`Path.coe_transReparam_of_lt`): the curve concatenation {name}`TauCeti.curveConcat` of
+{lean}`fun r ↦ Real.smoothTransition (f r) / 2` and
+{lean}`fun r ↦ (1 + Real.smoothTransition (g r)) / 2`. Under it the concatenation
+{name}`Path.trans` of two paths $`\gamma_1` and $`\gamma_2` runs through $`\gamma_1` along $`\beta \circ f` and then through $`\gamma_2` along $`\beta \circ g`,
+each at triple speed. It is continuous and fixes $`0` and $`1` when $`\beta \circ f` rests at $`1`
+from time $`1` on, $`\beta \circ g` rests at $`0` up to time $`0`, $`\beta (f 0) = 0` and
+$`\beta (g 1) = 1` ({forward}`Path.continuous_transReparam`, {forward}`Path.transReparam_zero`,
+{forward}`Path.transReparam_one`). -/
 def transReparam (f g : ℝ → ℝ) (t : unitInterval) : unitInterval :=
   ⟨TauCeti.curveConcat (fun r ↦ Real.smoothTransition (f r) / 2)
     (fun r ↦ (1 + Real.smoothTransition (g r)) / 2) t, by
@@ -86,19 +97,20 @@ private theorem coe_transReparam (t : unitInterval) :
       (fun r ↦ (1 + Real.smoothTransition (g r)) / 2) t :=
   (rfl)
 
-/-- On `[0, 1/2]` the reparametrization `Path.transReparam f g` is `t ↦ β (f (3 t)) / 2`. -/
+/-- On $`[0, 1/2]` the reparametrization {lean}`Path.transReparam f g` is
+$`t \mapsto \beta (f (3 t)) / 2`. -/
 theorem coe_transReparam_of_le {t : unitInterval} (ht : (t : ℝ) ≤ 1 / 2) :
     (transReparam f g t : ℝ) = Real.smoothTransition (f (3 * t)) / 2 := by
   rw [coe_transReparam, TauCeti.curveConcat_of_le (by linarith)]
 
-/-- On `(1/2, 1]` the reparametrization `Path.transReparam f g` is
-`t ↦ (1 + β (g (3 t - 2))) / 2`. -/
+/-- On $`(1/2, 1]` the reparametrization {lean}`Path.transReparam f g` is
+$`t \mapsto (1 + \beta (g (3 t - 2))) / 2`. -/
 theorem coe_transReparam_of_lt {t : unitInterval} (ht : 1 / 2 < (t : ℝ)) :
     (transReparam f g t : ℝ) = (1 + Real.smoothTransition (g (3 * t - 2))) / 2 := by
   rw [coe_transReparam, TauCeti.curveConcat_of_lt (by linarith)]
 
-/-- The reparametrization `Path.transReparam f g` is continuous when `f` and `g` are, `f` is at
-least `1` from time `1` on and `g` is at most `0` up to time `0`. -/
+/-- The reparametrization {lean}`Path.transReparam f g` is continuous when {lean}`f` and {lean}`g`
+are, {lean}`f` is at least $`1` from time $`1` on and {lean}`g` is at most $`0` up to time $`0`. -/
 theorem continuous_transReparam (hf : Continuous f) (hg : Continuous g)
     (hf₁ : ∀ r, 1 ≤ r → 1 ≤ f r) (hg₀ : ∀ r ≤ 0, g r ≤ 0) : Continuous (transReparam f g) :=
   ((ContMDiff.curveConcat (I := 𝓘(ℝ, ℝ)) (n := 0) (y := 1 / 2)
@@ -112,38 +124,40 @@ theorem continuous_transReparam (hf : Continuous f) (hg : Continuous g)
       rw [Real.smoothTransition.zero_of_nonpos (hg₀ r hr)]
       norm_num)).continuous.comp continuous_subtypeVal).subtype_mk _
 
-/-- The reparametrization `Path.transReparam f g` fixes `0` when `f 0 ≤ 0`. -/
+/-- The reparametrization {lean}`Path.transReparam f g` fixes $`0` when {lean}`f 0 ≤ 0`. -/
 theorem transReparam_zero (hf : f 0 ≤ 0) : transReparam f g 0 = 0 :=
   Subtype.ext <| by
     rw [coe_transReparam_of_le (by norm_num), Icc.coe_zero, mul_zero,
       Real.smoothTransition.zero_of_nonpos hf, zero_div]
 
-/-- The reparametrization `Path.transReparam f g` fixes `1` when `1 ≤ g 1`. -/
+/-- The reparametrization {lean}`Path.transReparam f g` fixes $`1` when {lean}`1 ≤ g 1`. -/
 theorem transReparam_one (hg : 1 ≤ g 1) : transReparam f g 1 = 1 :=
   Subtype.ext <| by
     rw [coe_transReparam_of_lt (by norm_num), Icc.coe_one]
     norm_num [Real.smoothTransition.one_of_one_le hg]
 
-/-- The reparametrization `Path.transReparam id id`, under which the concatenation of two paths runs
-through them along `Real.smoothTransition` at triple speed, is continuous. -/
+/-- The reparametrization {lean}`Path.transReparam id id`, under which the concatenation of two
+paths runs through them along {name}`Real.smoothTransition` at triple speed, is continuous. -/
 theorem continuous_transReparam_id_id : Continuous (transReparam id id) :=
   continuous_transReparam continuous_id continuous_id (fun _ h ↦ h) fun _ h ↦ h
 
 /-- The reparametrization of the unit interval under which the concatenation of two paths becomes
-their collared concatenation `Path.collaredTrans`: `t ↦ β (6 t - 1) / 2` on `[0, 1/2]` and
-`t ↦ (1 + β (6 t - 4)) / 2` on `(1/2, 1]`, where `β = Real.smoothTransition`. It is
-`Path.transReparam` for `r ↦ 2 r - 1` and `r ↦ 2 r`. -/
+their collared concatenation {forward}`Path.collaredTrans`: $`t \mapsto \beta (6 t - 1) / 2` on
+$`[0, 1/2]` and $`t \mapsto (1 + \beta (6 t - 4)) / 2` on $`(1/2, 1]`, where
+{forward_lean}`β = Real.smoothTransition`. It is {name}`Path.transReparam` for $`r \mapsto 2 r - 1`
+and $`r \mapsto 2 r`. -/
 def collaredTransReparam : unitInterval → unitInterval :=
   transReparam (fun r ↦ 2 * r - 1) (fun r ↦ 2 * r)
 
-/-- On `[0, 1/2]` the reparametrization of the collared concatenation is `t ↦ β (6 t - 1) / 2`. -/
+/-- On $`[0, 1/2]` the reparametrization of the collared concatenation is
+$`t \mapsto \beta (6 t - 1) / 2`. -/
 theorem coe_collaredTransReparam_of_le {t : unitInterval} (ht : (t : ℝ) ≤ 1 / 2) :
     (collaredTransReparam t : ℝ) = Real.smoothTransition (6 * t - 1) / 2 := by
   rw [collaredTransReparam, coe_transReparam_of_le ht, ← mul_assoc]
   norm_num
 
-/-- On `(1/2, 1]` the reparametrization of the collared concatenation is
-`t ↦ (1 + β (6 t - 4)) / 2`. -/
+/-- On $`(1/2, 1]` the reparametrization of the collared concatenation is
+$`t \mapsto (1 + \beta (6 t - 4)) / 2`. -/
 theorem coe_collaredTransReparam_of_lt {t : unitInterval} (ht : 1 / 2 < (t : ℝ)) :
     (collaredTransReparam t : ℝ) = (1 + Real.smoothTransition (6 * t - 4)) / 2 := by
   rw [collaredTransReparam, coe_transReparam_of_lt ht, mul_sub, ← mul_assoc]
@@ -154,22 +168,23 @@ theorem continuous_collaredTransReparam : Continuous collaredTransReparam :=
   continuous_transReparam (by fun_prop) (by fun_prop) (fun _ hr ↦ by linarith)
     fun _ hr ↦ by linarith
 
-/-- The reparametrization of the collared concatenation fixes `0`. -/
+/-- The reparametrization of the collared concatenation fixes $`0`. -/
 @[simp]
 theorem collaredTransReparam_zero : collaredTransReparam 0 = 0 :=
   transReparam_zero (by norm_num)
 
-/-- The reparametrization of the collared concatenation fixes `1`. -/
+/-- The reparametrization of the collared concatenation fixes $`1`. -/
 @[simp]
 theorem collaredTransReparam_one : collaredTransReparam 1 = 1 :=
   transReparam_one (by norm_num)
 
-/-- The **collared concatenation** of two paths: their concatenation `γ₁.trans γ₂`,
-reparametrized so that it runs through `γ₁` as `t ↦ γ₁ (β (6 t - 1))` on `[0, 1/2]` and through
-`γ₂` as `t ↦ γ₂ (β (6 t - 4))` on `[1/2, 1]`, with `β = Real.smoothTransition`. It rests at its
-start, at the junction and at its end on the collars `[0, 1/6]`, `[1/3, 2/3]` and `[5/6, 1]`, so
-that the collared concatenation of two smooth loops based at a point is smooth, unlike their
-concatenation. It is joined to the concatenation by `Path.collaredTransHom`. -/
+/-- The *collared concatenation* of two paths: their concatenation {lean}`γ₁.trans γ₂`,
+reparametrized so that it runs through {lean}`γ₁` as $`t \mapsto \gamma_1 (\beta (6 t - 1))` on
+$`[0, 1/2]` and through {lean}`γ₂` as $`t \mapsto \gamma_2 (\beta (6 t - 4))` on $`[1/2, 1]`, with
+{forward_lean}`β = Real.smoothTransition`. It rests at its start, at the junction and at its end on
+the collars $`[0, 1/6]`, $`[1/3, 2/3]` and $`[5/6, 1]`, so that the collared concatenation of two
+smooth loops based at a point is smooth, unlike their concatenation. It is joined to the
+concatenation by {forward}`Path.collaredTransHom`. -/
 @[expose]
 def collaredTrans (γ₁ : Path a b) (γ₂ : Path b c) : Path a c :=
   (γ₁.trans γ₂).reparam collaredTransReparam continuous_collaredTransReparam
@@ -180,7 +195,7 @@ theorem collaredTrans_def (γ₁ : Path a b) (γ₂ : Path b c) :
       continuous_collaredTransReparam collaredTransReparam_zero collaredTransReparam_one :=
   (rfl)
 
-/-- On `[0, 1/2]` the collared concatenation runs through the first path. -/
+/-- On $`[0, 1/2]` the collared concatenation runs through the first path. -/
 theorem collaredTrans_apply_of_le (γ₁ : Path a b) (γ₂ : Path b c) {t : unitInterval}
     (ht : (t : ℝ) ≤ 1 / 2) :
     γ₁.collaredTrans γ₂ t = γ₁.extend (Real.smoothTransition (6 * t - 1)) := by
@@ -196,7 +211,7 @@ theorem collaredTrans_apply_of_le (γ₁ : Path a b) (γ₂ : Path b c) {t : uni
   simp only [coe_collaredTransReparam_of_le ht]
   ring
 
-/-- On `(1/2, 1]` the collared concatenation runs through the second path. -/
+/-- On $`(1/2, 1]` the collared concatenation runs through the second path. -/
 theorem collaredTrans_apply_of_lt (γ₁ : Path a b) (γ₂ : Path b c) {t : unitInterval}
     (ht : 1 / 2 < (t : ℝ)) :
     γ₁.collaredTrans γ₂ t = γ₂.extend (Real.smoothTransition (6 * t - 4)) := by
@@ -218,8 +233,8 @@ theorem collaredTrans_apply_of_lt (γ₁ : Path a b) (γ₂ : Path b c) {t : uni
     simp only [coe_collaredTransReparam_of_lt ht]
     ring
 
-/-- On `[0, 1/2]` the collared concatenation runs through the first path along
-`t ↦ β (6 t - 1)`, with `β = unitInterval.smoothTransition`. -/
+/-- On $`[0, 1/2]` the collared concatenation runs through the first path along
+$`t \mapsto \beta (6 t - 1)`, with {forward_lean}`β = unitInterval.smoothTransition`. -/
 theorem collaredTrans_apply_of_le' (γ₁ : Path a b) (γ₂ : Path b c) {t : unitInterval}
     (ht : (t : ℝ) ≤ 1 / 2) :
     γ₁.collaredTrans γ₂ t = γ₁ (unitInterval.smoothTransition (6 * t - 1)) := by
@@ -227,8 +242,8 @@ theorem collaredTrans_apply_of_le' (γ₁ : Path a b) (γ₂ : Path b c) {t : un
     extend_apply _ ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩]
   exact congrArg γ₁ (Subtype.ext (unitInterval.coe_smoothTransition _).symm)
 
-/-- On `(1/2, 1]` the collared concatenation runs through the second path along
-`t ↦ β (6 t - 4)`, with `β = unitInterval.smoothTransition`. -/
+/-- On $`(1/2, 1]` the collared concatenation runs through the second path along
+$`t \mapsto \beta (6 t - 4)`, with {forward_lean}`β = unitInterval.smoothTransition`. -/
 theorem collaredTrans_apply_of_lt' (γ₁ : Path a b) (γ₂ : Path b c) {t : unitInterval}
     (ht : 1 / 2 < (t : ℝ)) :
     γ₁.collaredTrans γ₂ t = γ₂ (unitInterval.smoothTransition (6 * t - 4)) := by
@@ -240,31 +255,34 @@ end Path
 
 namespace TauCeti
 
-/-! ### Maps shaped like the collared concatenation
+/-! # Maps shaped like the collared concatenation
 
-The following lemmas are about a map `g` of the unit interval which runs through `g₁` along
-`t ↦ β (6 t - 1)` on `[0, 1/2]`, or through `g₂` along `t ↦ β (6 t - 4)` on `(1/2, 1]`, as the
-collared concatenation does (`Path.collaredTrans_apply_of_le'`, `Path.collaredTrans_apply_of_lt'`).
-Besides the collared concatenation itself, such maps are for instance frames along it built from
-frames along the two paths. On the two halves `t ↦ t / 2` and `t ↦ (1 + t) / 2` of the unit
-interval, `g` runs through `g₁` and `g₂` along the same reparametrization `t ↦ β (3 t - 1)`. -/
+The following lemmas are about a map $`g` of the unit interval which runs through $`g_1` along
+$`t \mapsto \beta (6 t - 1)` on $`[0, 1/2]`, or through $`g_2` along $`t \mapsto \beta (6 t - 4)` on
+$`(1/2, 1]`, as the collared concatenation does ({forward}`Path.collaredTrans_apply_of_le'`,
+{forward}`Path.collaredTrans_apply_of_lt'`). Besides the collared concatenation itself, such maps
+are for instance frames along it built from frames along the two paths. On the two halves
+$`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the unit interval, $`g` runs through $`g_1` and
+$`g_2` along the same reparametrization $`t \mapsto \beta (3 t - 1)`. -/
 
 variable {Y : Type*} {g g₁ g₂ : unitInterval → Y}
 
-/-- A map which runs through `g₁` as the collared concatenation does starts where `g₁` starts. -/
+/-- A map which runs through {lean}`g₁` as the collared concatenation does starts where {lean}`g₁`
+starts. -/
 theorem apply_zero_of_collaredTrans_shape
     (hg₁ : ∀ t : unitInterval, (t : ℝ) ≤ 1 / 2 →
       g t = g₁ (unitInterval.smoothTransition (6 * t - 1))) : g 0 = g₁ 0 := by
   rw [hg₁ 0 (by norm_num), unitInterval.smoothTransition_of_nonpos (by norm_num)]
 
-/-- A map which runs through `g₂` as the collared concatenation does ends where `g₂` ends. -/
+/-- A map which runs through {lean}`g₂` as the collared concatenation does ends where {lean}`g₂`
+ends. -/
 theorem apply_one_of_collaredTrans_shape
     (hg₂ : ∀ t : unitInterval, 1 / 2 < (t : ℝ) →
       g t = g₂ (unitInterval.smoothTransition (6 * t - 4))) : g 1 = g₂ 1 := by
   rw [hg₂ 1 (by norm_num), unitInterval.smoothTransition_of_one_le (by norm_num)]
 
-/-- At the point `s = t / 2` of the first half, a map which runs through `g₁` as the collared
-concatenation does is `g₁ (β (3 t - 1))`. -/
+/-- At the point $`s = t / 2` of the first half, a map which runs through {lean}`g₁` as the collared
+concatenation does is $`g_1 (\beta (3 t - 1))`. -/
 theorem apply_half_left_of_collaredTrans_shape
     (hg₁ : ∀ t : unitInterval, (t : ℝ) ≤ 1 / 2 →
       g t = g₁ (unitInterval.smoothTransition (6 * t - 1)))
@@ -273,8 +291,9 @@ theorem apply_half_left_of_collaredTrans_shape
   rw [hg₁ _ (by rw [hs]; linarith [t.property.2]), hs,
     show 6 * ((t : ℝ) / 2) - 1 = 3 * t - 1 by ring]
 
-/-- At the point `s = (1 + t) / 2` of the second half, a map which runs through `g₁` and then `g₂`
-as the collared concatenation does, with `g₁ 1 = g₂ 0`, is `g₂ (β (3 t - 1))`. -/
+/-- At the point $`s = (1 + t) / 2` of the second half, a map which runs through {lean}`g₁` and then
+{lean}`g₂` as the collared concatenation does, with {lean}`g₁ 1 = g₂ 0`, is
+$`g_2 (\beta (3 t - 1))`. -/
 theorem apply_half_right_of_collaredTrans_shape
     (hg₁ : ∀ t : unitInterval, (t : ℝ) ≤ 1 / 2 →
       g t = g₁ (unitInterval.smoothTransition (6 * t - 1)))
@@ -295,15 +314,15 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
-/-- At the point `s = t / 2` of the first half, the collared concatenation is `γ₁ (β (3 t - 1))`,
-with `β = unitInterval.smoothTransition`. -/
+/-- At the point $`s = t / 2` of the first half, the collared concatenation is
+$`\gamma_1 (\beta (3 t - 1))`, with {forward_lean}`β = unitInterval.smoothTransition`. -/
 theorem collaredTrans_apply_half_left (γ₁ : Path a b) (γ₂ : Path b c) {s t : unitInterval}
     (hs : (s : ℝ) = t / 2) :
     γ₁.collaredTrans γ₂ s = γ₁ (unitInterval.smoothTransition (3 * t - 1)) :=
   TauCeti.apply_half_left_of_collaredTrans_shape (fun _ ↦ collaredTrans_apply_of_le' γ₁ γ₂) hs
 
-/-- At the point `s = (1 + t) / 2` of the second half, the collared concatenation is
-`γ₂ (β (3 t - 1))`, with `β = unitInterval.smoothTransition`. -/
+/-- At the point $`s = (1 + t) / 2` of the second half, the collared concatenation is
+$`\gamma_2 (\beta (3 t - 1))`, with {forward_lean}`β = unitInterval.smoothTransition`. -/
 theorem collaredTrans_apply_half_right (γ₁ : Path a b) (γ₂ : Path b c) {s t : unitInterval}
     (hs : (s : ℝ) = (1 + t) / 2) :
     γ₁.collaredTrans γ₂ s = γ₂ (unitInterval.smoothTransition (3 * t - 1)) :=
@@ -315,10 +334,10 @@ theorem collaredTrans_apply_half_right (γ₁ : Path a b) (γ₂ : Path b c) {s 
 theorem collaredTrans_refl (a : X) : (refl a).collaredTrans (refl a) = refl a :=
   Path.ext <| funext fun t ↦ by simp [collaredTrans_def]
 
-/-- The class of the straight-line path, in the space of paths from `a` to `c`, from the
+/-- The class of the straight-line path, in the space of paths from {lean}`a` to {lean}`c`, from the
 concatenation of two paths to their collared concatenation, through the paths
-`t ↦ (γ₁.trans γ₂) ((1 - r) t + r f(t))` for the reparametrization `f` of `Path.collaredTrans`. It
-is an isomorphism in the fundamental groupoid of the path space. -/
+$`t \mapsto \gamma((1 - r) t + r f(t))`, where $`\gamma` is the concatenation {lean}`γ₁.trans γ₂`
+and $`f` is the reparametrization of {name}`Path.collaredTrans`. It is an isomorphism in the fundamental groupoid of the path space. -/
 def collaredTransHom (γ₁ : Path a b) (γ₂ : Path b c) :
     (⟨γ₁.trans γ₂⟩ : FundamentalGroupoid (Path a c)) ⟶ ⟨γ₁.collaredTrans γ₂⟩ :=
   Homotopic.Quotient.mk <| (reparamHomotopy collaredTransReparam continuous_collaredTransReparam

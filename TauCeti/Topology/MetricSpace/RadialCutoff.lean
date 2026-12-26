@@ -11,6 +11,8 @@ import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Radial localization of real functions on metric spaces
 
@@ -29,7 +31,8 @@ open Metric Set
 
 namespace TauCeti
 
-/-- Multiply a real function by a squared cutoff of its normalized squared distance from `p`. -/
+/-- Multiply a real function by a squared cutoff of its normalized squared distance from {lean}`p`.
+-/
 def sqRadialCutoffMul {M : Type*} [PseudoMetricSpace M] (χ : ℝ → ℝ)
     (p : M) (A : ℝ) (R : M → ℝ) (x : M) : ℝ :=
   χ (dist p x ^ 2 / A ^ 2) ^ 2 * R x
@@ -65,7 +68,7 @@ theorem sqRadialCutoffMul_eq_self {M : Type*} [PseudoMetricSpace M] {χ : ℝ �
     sqRadialCutoffMul χ p A R y = R y := by
   simp [sqRadialCutoffMul_apply, hχ]
 
-/-- A normalized continuous cutoff vanishing on `[2, ∞)` yields a negative global minimum
+/-- A normalized continuous cutoff vanishing on $`[2, \infty)` yields a negative global minimum
 on a proper metric space when the function is negative at the center. -/
 theorem exists_isMinOn_sqRadialCutoffMul {M : Type*} [PseudoMetricSpace M] [ProperSpace M]
     {p : M} {A : ℝ} (hA : 0 < A) {χ : ℝ → ℝ} (hχ : Continuous χ)

@@ -8,66 +8,73 @@ module
 public import TauCeti.Topology.UnitInterval
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken paths and the straightening of arcs
 
-Subdivide the unit interval into `r` equal arcs `[i/r, (i+1)/r]` (`unitInterval.arcPoint`). A
-path `f : C(I, X)` can be compared with the *broken path* through its vertices `f (i/r)`, which
-runs on the `i`-th arc along a chosen interpolating path from `f (i/r)` to `f ((i+1)/r)`. In a
-Riemannian manifold the interpolating path is the minimizing geodesic between two close points; in
-a real topological vector space it is the segment. This file constructs, for an abstract choice of
-interpolating paths, the canonical homotopy from `f` to its broken path.
+Subdivide the unit interval into $`r` equal arcs $`[i/r, (i+1)/r]` ({name}`unitInterval.arcPoint`).
+A path $`f : C(I, X)` can be compared with the _broken path_ through its vertices $`f(i/r)`, which
+runs on the $`i`-th arc along a chosen interpolating path from $`f(i/r)` to $`f((i+1)/r)`. In a
+Riemannian manifold the interpolating path is the minimizing geodesic between two close points; in a
+real topological vector space it is the segment. This file constructs, for an abstract choice of
+interpolating paths, the canonical homotopy from $`f` to its broken path.
 
-The interpolation is a map `ρ : X × X → C(I, X)` which, on a set `U` of pairs of points, is
-continuous and runs from the first point to the second, and which is constant on the diagonal
-(`TauCeti.IsPathInterpolation`). A path has *arcs within `U`* (`TauCeti.ArcsWithin`) if every
-point of every arc forms with the initial vertex of its arc a pair in `U`.
+The interpolation is a map $`\rho : X \times X \to C(I, X)` which, on a set $`U` of pairs of points,
+is continuous and runs from the first point to the second, and which is constant on the diagonal
+({forward}`TauCeti.IsPathInterpolation`). A path has _arcs within $`U`_
+({forward}`TauCeti.ArcsWithin`) if every point of every arc forms with the initial vertex of its arc
+a pair in $`U`.
 
-On one arc, with initial vertex `x = f (i/r)`, consider the map of the square
-`(a, b) ↦ ρ (x, f ((i + a)/r)) b`. Its left edge `a = 0` and its bottom edge `b = 0` are constant
-at `x`, its top edge `b = 1` is the arc of `f`, and its right edge `a = 1` is the interpolating
-path from `x` to `f ((i+1)/r)`. Sweeping a path through the square, from the left edge followed
-by the top edge to the bottom edge followed by the right edge, deforms the arc into the
-interpolating path while fixing both of its end points. Doing this on every arc at once gives
-`TauCeti.straightenArcs ρ r f t s`: at `t = 0` it is `f`, at `t = 1` the broken path
-`TauCeti.brokenPath ρ r f`, and every vertex `f (i/r)` stays fixed throughout. It is continuous
-in the path, the time and the parameter for every continuous family of paths whose arcs lie in
-`U` (`TauCeti.continuous_straightenArcs`), so the broken path is continuous
-(`TauCeti.continuous_brokenPath`). On each arc the broken path is the interpolating path between
-its vertices (`TauCeti.brokenPath_arcPoint`), so it only depends on the vertices of `f`
-(`TauCeti.brokenPath_congr`).
+On one arc, with initial vertex $`x = f(i/r)`, consider the map of the square
+$`(a, b) \mapsto \rho (x, f ((i + a)/r)) b`. Its left edge $`a = 0` and its bottom edge $`b = 0` are
+constant at $`x`, its top edge $`b = 1` is the arc of $`f`, and its right edge $`a = 1` is the
+interpolating path from $`x` to $`f((i+1)/r)`. Sweeping a path through the square, from the left
+edge followed by the top edge to the bottom edge followed by the right edge, deforms the arc into
+the interpolating path while fixing both of its end points. Doing this on every arc at once gives
+the homotopy {forward}`TauCeti.straightenArcs` of $`\rho`, $`r` and $`f` at time $`t` and parameter
+$`s`: at $`t = 0` it is $`f`, at $`t = 1` the broken path {forward}`TauCeti.brokenPath` of $`\rho`,
+$`r` and $`f`, and every vertex $`f(i/r)` stays fixed throughout. It is continuous in
+the path, the time and the parameter for every continuous family of paths whose arcs lie in $`U`
+({forward}`TauCeti.continuous_straightenArcs`), so the broken path is continuous
+({forward}`TauCeti.continuous_brokenPath`). On each arc the broken path is the interpolating path
+between its vertices ({forward}`TauCeti.brokenPath_arcPoint`), so it only depends on the vertices of
+$`f` ({forward}`TauCeti.brokenPath_congr`).
 
 The Moore path version of the construction is in
-`TauCeti.Topology.PathSpace.Moore.ArcStraightening`.
+{module -checked}`TauCeti.Topology.PathSpace.Moore.ArcStraightening`.
 
 ## Main definitions
 
-* `TauCeti.IsPathInterpolation ρ U`: `ρ` is a continuous choice of paths between the pairs of
-  points in `U`, constant on the diagonal.
-* `TauCeti.ArcsWithin U r f`: every arc of the subdivision of `f` into `r` arcs lies in `U` as
-  seen from its initial vertex.
-* `TauCeti.straightenArcs ρ r f`: the homotopy from `f` to its broken path.
-* `TauCeti.brokenPath ρ r f`: the broken path through the vertices of `f`.
+* {forward}`TauCeti.IsPathInterpolation` of $`\rho` and $`U`: $`\rho` is a continuous choice
+  of paths between the pairs of points in $`U`, constant on the diagonal.
+* {forward}`TauCeti.ArcsWithin` of $`U`, $`r` and $`f`: every arc of the subdivision of $`f` into
+  $`r` arcs lies in $`U` as seen from its initial vertex.
+* {forward}`TauCeti.straightenArcs` of $`\rho`, $`r` and $`f`: the homotopy from $`f` to its broken
+  path.
+* {forward}`TauCeti.brokenPath` of $`\rho`, $`r` and $`f`: the broken path through the vertices
+  of $`f`.
 
 ## Main results
 
-* `TauCeti.continuous_straightenArcs`: the homotopy is continuous in families.
-* `TauCeti.straightenArcs_zero`, `TauCeti.straightenArcs_one`: its two ends.
-* `TauCeti.straightenArcs_arcPoint_zero`: it fixes the vertices.
-* `TauCeti.continuous_brokenPath`: the broken path is continuous.
-* `TauCeti.brokenPath_arcPoint`, `TauCeti.brokenPath_arcPoint_of_arcsWithin`: the broken path on
-  an arc.
-* `TauCeti.isPathInterpolation_segment`: segments interpolate in a real topological vector
+* {forward}`TauCeti.continuous_straightenArcs`: the homotopy is continuous in families.
+* {forward}`TauCeti.straightenArcs_zero`, {forward}`TauCeti.straightenArcs_one`: its two ends.
+* {forward}`TauCeti.straightenArcs_arcPoint_zero`: it fixes the vertices.
+* {forward}`TauCeti.continuous_brokenPath`: the broken path is continuous.
+* {forward}`TauCeti.brokenPath_arcPoint`, {forward}`TauCeti.brokenPath_arcPoint_of_arcsWithin`: the
+  broken path on an arc.
+* {forward}`TauCeti.isPathInterpolation_segment`: segments interpolate in a real topological vector
   space.
-* `TauCeti.straightenArcs_comp`: a map carrying interpolating paths to interpolating paths carries
-  the straightening homotopy along.
+* {forward}`TauCeti.straightenArcs_comp`: a map carrying interpolating paths to interpolating paths
+  carries the straightening homotopy along.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
 -/
@@ -85,9 +92,10 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 section Sweep
 
-/-- A path, depending on `t ∈ I`, through the unit square `(a, b)`. At `t = 0` it is the top
-edge `θ ↦ (θ, 1)`, at `t = 1` the right edge `θ ↦ (1, θ)`. It always ends at the corner `(1, 1)`,
-and it starts on the left edge `a = 0` or on the bottom edge `b = 0`. -/
+/-- A path, depending on $`t \in I`, through the unit square $`(a, b)`. At $`t = 0` it is the top
+edge $`\theta \mapsto (\theta, 1)`, at $`t = 1` the right edge $`\theta \mapsto (1, \theta)`. It
+always ends at the corner $`(1, 1)`, and it starts on the left edge $`a = 0` or on the bottom edge
+$`b = 0`. -/
 private def sweep (t θ : I) : I × I :=
   (projIcc 0 1 zero_le_one ((θ : ℝ) + (1 - θ) * max 0 (2 * (t : ℝ) - 1)),
     projIcc 0 1 zero_le_one ((θ : ℝ) + (1 - θ) * max 0 (1 - 2 * (t : ℝ))))
@@ -121,18 +129,18 @@ end Sweep
 
 /-! ### Interpolating paths -/
 
-/-- `ρ` is a **path interpolation** on a set `U` of pairs of points: on `U` the path `ρ (x, y)`
-runs from `x` to `y` and depends continuously on `(x, y)`, and it is the constant path at `x`
-when `(x, x) ∈ U`. Minimizing geodesics between close points of a Riemannian manifold, and
-segments in a real topological vector space (`TauCeti.isPathInterpolation_segment`), are
-examples. -/
+/-- {lean}`ρ` is a *path interpolation* on a set {lean}`U` of pairs of points: on {lean}`U` the path
+$`\rho (x, y)` runs from $`x` to $`y` and depends continuously on $`(x, y)`, and it is the constant
+path at $`x` when $`(x, x) \in U`. Minimizing geodesics between close points of a Riemannian
+manifold, and segments in a real topological vector space
+({forward}`TauCeti.isPathInterpolation_segment`), are examples. -/
 structure IsPathInterpolation (ρ : X × X → C(I, X)) (U : Set (X × X)) : Prop where
   continuousOn : ContinuousOn ρ U
   apply_zero : ∀ p ∈ U, ρ p 0 = p.1
   apply_one : ∀ p ∈ U, ρ p 1 = p.2
   apply_diag : ∀ x, (x, x) ∈ U → ρ (x, x) = ContinuousMap.const I x
 
-/-- **Segments interpolate** between all pairs of points of a real topological vector space. -/
+/-- *Segments interpolate* between all pairs of points of a real topological vector space. -/
 theorem isPathInterpolation_segment {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [ContinuousAdd E] [ContinuousSMul ℝ E] :
     IsPathInterpolation (fun p : E × E ↦ (Path.segment p.1 p.2).toContinuousMap) univ where
@@ -150,29 +158,31 @@ section Straighten
 
 variable (ρ : X × X → C(I, X)) (r : ℕ) (f : C(I, X))
 
-/-- The map of the square attached to the `i`-th arc of `f`: `(a, b) ↦ ρ (x, f ((i + a)/r)) b`,
-with `x = f (i/r)` the initial vertex of the arc. -/
+/-- The map of the square attached to the {lean}`i`-th arc of {lean}`f`:
+$`(a, b) \mapsto \rho (x, f ((i + a)/r)) b`, with $`x = f(i/r)` the initial vertex of the arc. -/
 private def arcSquare (i : ℕ) (p : I × I) : X :=
   ρ (f (arcPoint r i 0), f (arcPoint r i p.1)) p.2
 
-/-- Every arc of the subdivision of `f` into `r` equal arcs lies in `U` as seen from its initial
-vertex: every point of the `i`-th arc forms with `f (i/r)` a pair in `U`. -/
+/-- Every arc of the subdivision of {lean}`f` into {lean}`r` equal arcs lies in {lean}`U` as seen
+from its initial vertex: every point of the $`i`-th arc forms with $`f(i/r)` a pair in {lean}`U`. -/
 @[expose] def ArcsWithin (U : Set (X × X)) (r : ℕ) (f : C(I, X)) : Prop :=
   ∀ i < r, ∀ a : I, (f (arcPoint r i 0), f (arcPoint r i a)) ∈ U
 
-/-- The straightening of the arcs of a path `f`, `t` being the time and `s` the parameter of the
-path. On the `i`-th arc, with initial vertex `x = f (i/r)`, it follows the map
-`(a, b) ↦ ρ (x, f ((i + a)/r)) b` of the unit square along a path through the square that runs
-along the top edge `b = 1` at `t = 0` and along the right edge `a = 1` at `t = 1`. At `t = 1` it is
-the broken path `TauCeti.brokenPath ρ r f` (`TauCeti.straightenArcs_one`). If
-`IsPathInterpolation ρ U`, `ArcsWithin U r f` and `0 < r`, it is `f` at `t = 0`
-(`TauCeti.straightenArcs_zero`) and it is continuous (`TauCeti.continuous_straightenArcs`), so it
-is a homotopy from `f` to its broken path. -/
+/-- The straightening of the arcs of a path {lean}`f`, {lean}`t` being the time and {lean}`s` the
+parameter of the path. On the $`i`-th arc, with initial vertex $`x = f(i/r)`, it follows the map
+$`(a, b) \mapsto \rho (x, f ((i + a)/r)) b` of the unit square along a path through the square that
+runs along the top edge $`b = 1` at $`t = 0` and along the right edge $`a = 1` at $`t = 1`. At
+$`t = 1` it is the broken path {lean}`TauCeti.brokenPath ρ r f`
+({forward}`TauCeti.straightenArcs_one`). If {name}`IsPathInterpolation` holds of {lean}`ρ` and a
+set $`U`, {name}`ArcsWithin` holds of $`U`, {lean}`r` and {lean}`f`, and $`0 < r`, it is {lean}`f`
+at $`t = 0` ({forward}`TauCeti.straightenArcs_zero`) and it is continuous
+({forward}`TauCeti.continuous_straightenArcs`), so it is a homotopy from {lean}`f` to its broken
+path. -/
 def straightenArcs (t s : I) : X :=
   arcSquare ρ r f (arcIndex r s) (sweep t (arcParam r s))
 
-/-- The broken path through the vertices `f (i/r)`: on the `i`-th arc it runs along the
-interpolating path `ρ (f (i/r), f ((i+1)/r))`. -/
+/-- The broken path through the vertices $`f(i/r)`: on the $`i`-th arc it runs along the
+interpolating path $`\rho (f (i/r), f ((i+1)/r))`. -/
 def brokenPath (s : I) : X :=
   ρ (f (arcPoint r (arcIndex r s) 0), f (arcPoint r (arcIndex r s) 1)) (arcParam r s)
 
@@ -181,7 +191,7 @@ def brokenPath (s : I) : X :=
 theorem straightenArcs_one (s : I) : straightenArcs ρ r f 1 s = brokenPath ρ r f s := by
   rw [straightenArcs, arcSquare, sweep_one, brokenPath]
 
-/-- The broken path only depends on the vertices `f (i/r)`, `0 ≤ i ≤ r`. -/
+/-- The broken path only depends on the vertices $`f(i/r)`, $`0 \le i \le r`. -/
 theorem brokenPath_congr {g : C(I, X)} (h : ∀ i ≤ r, f (arcPoint r i 0) = g (arcPoint r i 0)) :
     brokenPath ρ r f = brokenPath ρ r g := by
   funext s
@@ -192,36 +202,37 @@ theorem brokenPath_congr {g : C(I, X)} (h : ∀ i ≤ r, f (arcPoint r i 0) = g 
   · have hi := arcIndex_lt hr s
     rw [brokenPath, brokenPath, arcPoint_one, h _ hi.le, h _ hi]
 
-/-- On the `i`-th arc, away from its end point, the broken path runs along the interpolating
-path `ρ (f (i/r), f ((i+1)/r))`. -/
+/-- On the {lean}`i`-th arc, away from its end point, the broken path runs along the interpolating
+path $`\rho (f (i/r), f ((i+1)/r))`. -/
 theorem brokenPath_arcPoint {i : ℕ} (hi : i < r) {a : I} (ha : a < 1) :
     brokenPath ρ r f (arcPoint r i a) = ρ (f (arcPoint r i 0), f (arcPoint r (i + 1) 0)) a := by
   rw [brokenPath, arcIndex_arcPoint hi ha, arcParam_arcPoint hi ha, arcPoint_one]
 
 variable {ρ r f} {U : Set (X × X)}
 
-/-- The square of an arc within `U` is constant at the initial vertex on the left edge. -/
+/-- The square of an arc within {lean}`U` is constant at the initial vertex on the left edge. -/
 private theorem arcSquare_of_fst_eq_zero (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f)
     {i : ℕ} (hi : i < r) {p : I × I} (hp : p.1 = 0) : arcSquare ρ r f i p = f (arcPoint r i 0) := by
   rw [arcSquare, hp, hρ.apply_diag _ (hp ▸ hf i hi 0), ContinuousMap.const_apply]
 
-/-- The square of an arc within `U` is constant at the initial vertex on the bottom edge. -/
+/-- The square of an arc within {lean}`U` is constant at the initial vertex on the bottom edge. -/
 private theorem arcSquare_of_snd_eq_zero (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f)
     {i : ℕ} (hi : i < r) {p : I × I} (hp : p.2 = 0) : arcSquare ρ r f i p = f (arcPoint r i 0) := by
   rw [arcSquare, hp, hρ.apply_zero _ (hf i hi p.1)]
 
-/-- The top edge of the square of an arc within `U` is the arc of `f`. -/
+/-- The top edge of the square of an arc within {lean}`U` is the arc of {lean}`f`. -/
 private theorem arcSquare_top (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f) {i : ℕ}
     (hi : i < r) (a : I) : arcSquare ρ r f i (a, 1) = f (arcPoint r i a) := by
   rw [arcSquare, hρ.apply_one _ (hf i hi a)]
 
-/-- At the start of the sweeping path the square of an arc within `U` is the initial vertex. -/
+/-- At the start of the sweeping path the square of an arc within {lean}`U` is the initial vertex.
+-/
 private theorem arcSquare_sweep_zero (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f) {i : ℕ}
     (hi : i < r) (t : I) : arcSquare ρ r f i (sweep t 0) = f (arcPoint r i 0) :=
   (sweep_left t).elim (arcSquare_of_fst_eq_zero hρ hf hi) (arcSquare_of_snd_eq_zero hρ hf hi)
 
-/-- On the `i`-th arc, the homotopy is the map of the `i`-th square along the sweeping path, also
-at the common end point with the next arc. -/
+/-- On the {lean}`i`-th arc, the homotopy is the map of the {lean}`i`-th square along the sweeping
+path, also at the common end point with the next arc. -/
 private theorem straightenArcs_eq_arcSquare (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f)
     {i : ℕ} (hi : i < r) (t : I) {s : I} (h₀ : (i : ℝ) ≤ r * s) (h₁ : (r : ℝ) * s ≤ i + 1) :
     straightenArcs ρ r f t s =
@@ -241,8 +252,8 @@ private theorem straightenArcs_eq_arcSquare (hρ : IsPathInterpolation ρ U) (hf
     rw [straightenArcs, h, hθ, hθ', arcSquare_sweep_zero hρ hf hi', sweep_right,
       arcSquare_top hρ hf hi, arcPoint_one]
 
-/-- On the whole `i`-th arc of a path whose arcs lie in `U`, end point included, the broken path
-runs along the interpolating path `ρ (f (i/r), f ((i+1)/r))`. -/
+/-- On the whole {lean}`i`-th arc of a path whose arcs lie in {lean}`U`, end point included, the
+broken path runs along the interpolating path $`\rho (f (i/r), f ((i+1)/r))`. -/
 theorem brokenPath_arcPoint_of_arcsWithin (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f)
     {i : ℕ} (hi : i < r) (a : I) :
     brokenPath ρ r f (arcPoint r i a) = ρ (f (arcPoint r i 0), f (arcPoint r (i + 1) 0)) a := by
@@ -253,8 +264,8 @@ theorem brokenPath_arcPoint_of_arcsWithin (hρ : IsPathInterpolation ρ U) (hf :
     (by rw [hs]; simp [a.property.2]), hs, add_sub_cancel_left, projIcc_val, sweep_one, arcSquare,
     arcPoint_one]
 
-/-- **The straightening homotopy is continuous** in the time, the parameter and the path, for
-every continuous family of paths whose arcs lie in `U`. -/
+/-- *The straightening homotopy is continuous* in the time, the parameter and the path, for
+every continuous family of paths whose arcs lie in {lean}`U`. -/
 theorem continuous_straightenArcs (hρ : IsPathInterpolation ρ U) (hr : 0 < r)
     {F : Y → C(I, X)} (hF : Continuous F) (hU : ∀ y, ArcsWithin U r (F y)) :
     Continuous fun p : Y × I × I ↦ straightenArcs ρ r (F p.1) p.2.1 p.2.2 := by
@@ -277,7 +288,7 @@ theorem continuous_straightenArcs (hρ : IsPathInterpolation ρ U) (hr : 0 < r)
         (p.2.1, projIcc 0 1 zero_le_one ((r : ℝ) * p.2.2 - i)) := by fun_prop
     exact continuous_snd.comp (continuous_sweep.comp hθ)
 
-/-- The broken path through the vertices of a path whose arcs lie in `U` is continuous. -/
+/-- The broken path through the vertices of a path whose arcs lie in {lean}`U` is continuous. -/
 theorem continuous_brokenPath (hρ : IsPathInterpolation ρ U) (hr : 0 < r) (hf : ArcsWithin U r f) :
     Continuous (brokenPath ρ r f) := by
   simpa [Function.comp_def] using
@@ -290,7 +301,7 @@ theorem straightenArcs_zero (hρ : IsPathInterpolation ρ U) (hr : 0 < r) (hf : 
   rw [straightenArcs, sweep_zero, arcSquare_top hρ hf (arcIndex_lt hr s),
     arcPoint_arcIndex_arcParam hr]
 
-/-- The homotopy fixes the vertices `f (j/r)`, `j < r`. -/
+/-- The homotopy fixes the vertices $`f(j/r)`, $`j < r`. -/
 theorem straightenArcs_arcPoint_zero (hρ : IsPathInterpolation ρ U) (hf : ArcsWithin U r f)
     {j : ℕ} (hj : j < r) (t : I) :
     straightenArcs ρ r f t (arcPoint r j 0) = f (arcPoint r j 0) := by
@@ -314,10 +325,10 @@ theorem straightenArcs_const (hρ : IsPathInterpolation ρ U) {x : X} (hx : (x, 
     (t s : I) : straightenArcs ρ r (ContinuousMap.const I x) t s = x := by
   simp [straightenArcs, arcSquare, hρ.apply_diag x hx]
 
-/-- **Naturality of the straightening homotopy.** If a continuous map `F` carries the
-interpolating path of `ρ` from each vertex `f (i/r)` to each point of its arc to the interpolating
-path of `ρ'` between their images, then it carries the straightening homotopy of `f` to that of
-`F ∘ f`. -/
+/-- *Naturality of the straightening homotopy.* If a continuous map {lean}`F` carries the
+interpolating path of {lean}`ρ` from each vertex $`f(i/r)` to each point of its arc to the
+interpolating path of {lean}`ρ'` between their images, then it carries the straightening homotopy of
+{lean}`f` to that of $`F \circ f`. -/
 theorem straightenArcs_comp {ρ' : Y × Y → C(I, Y)} (F : C(X, Y)) (hr : 0 < r)
     (hF : ∀ i < r, ∀ a : I, ρ' (F (f (arcPoint r i 0)), F (f (arcPoint r i a))) =
       F.comp (ρ (f (arcPoint r i 0), f (arcPoint r i a))))

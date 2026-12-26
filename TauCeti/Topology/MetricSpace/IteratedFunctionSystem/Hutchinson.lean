@@ -11,40 +11,46 @@ public import Mathlib.Topology.UniformSpace.Closeds
 
 import TauCeti.Topology.MetricSpace.Closeds
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hutchinson operator and Hutchinson's theorem
 
-For an iterated function system `F : TauCeti.IFS ι X` with a finite nonempty index type, the
-Hutchinson operator `F.hutchinson` sends a nonempty compact set `A` to `⋃ i, F i '' A`. It is
-Lipschitz for the Hausdorff distance on `TopologicalSpace.NonemptyCompacts X`, with constant the
-largest ratio `F.maxRatio` (`TauCeti.IFS.lipschitzWith_hutchinson`), so it is a contraction
-(`TauCeti.IFS.contractingWith_hutchinson`). Its fixed points are exactly the attractors
-(`TauCeti.IFS.isAttractor_iff_isFixedPt_hutchinson`).
+For an iterated function system $`F` in {name}`TauCeti.IFS` (indexed by $`\iota`, acting on $`X`)
+with a finite nonempty index type, the Hutchinson operator {forward}`TauCeti.IFS.hutchinson` of $`F`
+sends a nonempty compact set $`A` to $`\bigcup i, F i '' A`. It is Lipschitz for the Hausdorff
+distance on {name}`TopologicalSpace.NonemptyCompacts` of $`X`, with constant the largest ratio
+{name}`TauCeti.IFS.maxRatio` of $`F` ({forward}`TauCeti.IFS.lipschitzWith_hutchinson`), so it is a
+contraction ({forward}`TauCeti.IFS.contractingWith_hutchinson`). Its fixed points are exactly the
+attractors ({forward}`TauCeti.IFS.isAttractor_iff_isFixedPt_hutchinson`).
 
 Consequently, with no completeness assumption:
 
-* two attractors of the same system are equal (`TauCeti.IFS.IsAttractor.unique`);
+* two attractors of the same system are equal ({forward}`TauCeti.IFS.IsAttractor.unique`);
 * the iterates of the operator approach an attractor geometrically,
-  `d_H(Sⁿ A, K) ≤ rⁿ · d_H(A, K)` (`TauCeti.IFS.IsAttractor.hausdorffDist_hutchinson_iterate_le`);
-* the collage estimate `d_H(A, K) ≤ d_H(A, S A) / (1 - r)` holds
-  (`TauCeti.IFS.IsAttractor.hausdorffDist_le_hausdorffDist_hutchinson_div`), and with it
-  `d_H(Sⁿ A, K) ≤ d_H(A, S A) · rⁿ / (1 - r)`
-  (`TauCeti.IFS.IsAttractor.hausdorffDist_hutchinson_iterate_le_mul_div`);
-* a nonempty bounded set `A` with `closure (⋃ i, F i '' A) = A` is the attractor
-  (`TauCeti.IFS.IsAttractor.eq_of_closure_iUnion_image_eq`).
+  $`d_H(S^n A, K) \le r^n \cdot d_H(A, K)`
+  ({forward}`TauCeti.IFS.IsAttractor.hausdorffDist_hutchinson_iterate_le`);
+* the collage estimate $`d_H(A, K) \le d_H(A, S A) / (1 - r)` holds
+  ({forward}`TauCeti.IFS.IsAttractor.hausdorffDist_le_hausdorffDist_hutchinson_div`), and with it
+  $`d_H(S^n A, K) \le d_H(A, S A) \cdot r^n / (1 - r)`
+  ({forward}`TauCeti.IFS.IsAttractor.hausdorffDist_hutchinson_iterate_le_mul_div`);
+* a nonempty bounded set $`A` with $`\operatorname{closure}\left(\bigcup_i F(i)(A)\right) = A` is
+  the attractor ({forward}`TauCeti.IFS.IsAttractor.eq_of_closure_iUnion_image_eq`).
 
 On a nonempty complete metric space the contraction mapping theorem, applied on the complete space
-`NonemptyCompacts X`, produces the attractor `F.attractor`, and this is *Hutchinson's theorem*: a
-finite nonempty iterated function system on a nonempty complete metric space has exactly one
-attractor (`TauCeti.IFS.existsUnique_isAttractor`), to which the iterates of the Hutchinson
-operator converge from every nonempty compact set (`TauCeti.IFS.tendsto_hutchinson_iterate`).
+{name}`TopologicalSpace.NonemptyCompacts` of $`X`, produces the attractor
+{forward}`TauCeti.IFS.attractor` of $`F`, and this is _Hutchinson's theorem_: a finite nonempty
+iterated function system on a nonempty complete metric space has exactly one attractor
+({forward}`TauCeti.IFS.existsUnique_isAttractor`), to which the iterates of the Hutchinson operator
+converge from every nonempty compact set ({forward}`TauCeti.IFS.tendsto_hutchinson_iterate`).
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   sections 3.1 and 3.2.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Theorem 2.1.1.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Theorem 2.1.1.
 -/
 
 public section
@@ -71,7 +77,7 @@ section Hutchinson
 variable [Finite ι] [Nonempty ι]
 
 /-- The Hutchinson operator of an iterated function system with a finite nonempty index type:
-the map `A ↦ ⋃ i, F i '' A` on nonempty compact sets. -/
+the map $`A \mapsto \bigcup i, F i '' A` on nonempty compact sets. -/
 def hutchinson (A : NonemptyCompacts X) : NonemptyCompacts X where
   carrier := ⋃ i, F i '' A
   isCompact' := isCompact_iUnion fun i ↦ A.isCompact.image (F.continuous i)
@@ -138,8 +144,9 @@ theorem unique [Finite ι] {K' : Set X} (hK : F.IsAttractor K) (hK' : F.IsAttrac
 
 variable [Finite ι] [Nonempty ι]
 
-/-- *Rate of convergence.* The `n`-th iterate of the Hutchinson operator moves a nonempty compact
-set `A` to within `F.maxRatio ^ n` times its Hausdorff distance to the attractor. -/
+/-- _Rate of convergence._ The {lean}`n`-th iterate of the Hutchinson operator moves a nonempty
+compact set {lean}`A` to within {lean}`F.maxRatio ^ n` times its Hausdorff distance to the
+attractor. -/
 theorem hausdorffDist_hutchinson_iterate_le (hK : F.IsAttractor K) (A : NonemptyCompacts X)
     (n : ℕ) :
     hausdorffDist (F.hutchinson^[n] A : Set X) K ≤
@@ -148,8 +155,9 @@ theorem hausdorffDist_hutchinson_iterate_le (hK : F.IsAttractor K) (A : Nonempty
   rw [hK.isFixedPt_hutchinson.iterate n] at h
   simpa [TopologicalSpace.NonemptyCompacts.dist_eq] using h
 
-/-- *Collage estimate.* The Hausdorff distance from a nonempty compact set `A` to the attractor is
-at most `d_H(A, S A) / (1 - r)`, where `S` is the Hutchinson operator and `r` the largest ratio. -/
+/-- _Collage estimate._ The Hausdorff distance from a nonempty compact set {lean}`A` to the
+attractor is at most $`d_H(A, S A) / (1 - r)`, where $`S` is the Hutchinson operator and $`r` the
+largest ratio. -/
 theorem hausdorffDist_le_hausdorffDist_hutchinson_div (hK : F.IsAttractor K)
     (A : NonemptyCompacts X) :
     hausdorffDist (A : Set X) K ≤
@@ -158,7 +166,7 @@ theorem hausdorffDist_le_hausdorffDist_hutchinson_div (hK : F.IsAttractor K)
     F.contractingWith_hutchinson.dist_le_of_fixedPoint A hK.isFixedPt_hutchinson
 
 /-- The iterates of the Hutchinson operator approach the attractor geometrically, with the rate
-controlled by the first step: `d_H(Sⁿ A, K) ≤ d_H(A, S A) · rⁿ / (1 - r)`. -/
+controlled by the first step: $`d_H(S^n A, K) \le d_H(A, S A) \cdot r^n / (1 - r)`. -/
 theorem hausdorffDist_hutchinson_iterate_le_mul_div (hK : F.IsAttractor K)
     (A : NonemptyCompacts X) (n : ℕ) :
     hausdorffDist (F.hutchinson^[n] A : Set X) K ≤
@@ -171,9 +179,10 @@ theorem hausdorffDist_hutchinson_iterate_le_mul_div (hK : F.IsAttractor K)
 end IsAttractor
 
 variable {F} in
-/-- *Uniqueness among bounded sets.* If `K` is an attractor, every nonempty bounded set `A` with
-`closure (⋃ i, F i '' A) = A` equals `K`: such an `A` is closed, and the Hausdorff distance between
-`A` and `K` is finite and at most the largest ratio times itself. -/
+/-- _Uniqueness among bounded sets._ If {lean}`K` is an attractor, every nonempty bounded set
+{lean}`A` with {lean}`closure (⋃ i, F i '' A) = A` equals {lean}`K`: such an {lean}`A` is closed,
+and the Hausdorff distance between {lean}`A` and {lean}`K` is finite and at most the largest ratio
+times itself. -/
 theorem IsAttractor.eq_of_closure_iUnion_image_eq [Finite ι] {K A : Set X} (hK : F.IsAttractor K)
     (hne : A.Nonempty) (hb : Bornology.IsBounded A)
     (h : closure (⋃ i, F i '' A) = A) : A = K := by
@@ -217,7 +226,7 @@ theorem IsAttractor.eq_attractor {K : Set X} (hK : F.IsAttractor K) : K = F.attr
 theorem isAttractor_iff_eq_attractor {K : Set X} : F.IsAttractor K ↔ K = F.attractor :=
   ⟨IsAttractor.eq_attractor, fun h ↦ h ▸ F.isAttractor_attractor⟩
 
-/-- **Hutchinson's theorem.** A finite nonempty iterated function system on a nonempty complete
+/-- *Hutchinson's theorem.* A finite nonempty iterated function system on a nonempty complete
 metric space has exactly one attractor (Hutchinson 1981, 3.1(3)(i) with 3.2(1); Bishop and Peres,
 Theorem 2.1.1(i)). -/
 theorem existsUnique_isAttractor : ∃! K : Set X, F.IsAttractor K :=

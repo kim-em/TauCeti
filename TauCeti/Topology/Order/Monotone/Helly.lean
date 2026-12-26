@@ -14,34 +14,38 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Mathlib.Topology.Order.LeftRightNhds
 import TauCeti.Topology.Sequences.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Helly's selection theorem for monotone functions
 
-Let `s` be a subset of a linear order `α`. A sequence of real functions `g n`, each monotone on
-`s`, with a common bound `|g n x| ≤ C` on `s`, has a subsequence that converges at every point of
-`s` (`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`).
+Let $`s` be a subset of a linear order $`\alpha`. A sequence of real functions $`g(n)`, each
+monotone on $`s`, with a common bound $`|g n x| \le C` on $`s`, has a subsequence that converges at
+every point of $`s` ({forward}`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`).
 
-For `s ⊆ ℝ` the proof is the classical one (Leoni, Lemma 2.45 in the proof of Theorem 2.44).
-There is a countable set `D ⊆ s` such that every point of `s` is a limit of points of `D` below it
-and of points of `D` above it (Mathlib's `exists_countable_subset_mem_closure_inter_Ici` and its
-dual); these include the points isolated on one side. A diagonal subsequence converges on `D`
-(`Set.Countable.exists_strictMono_forall_tendsto`). Its `limsup` `H` is monotone on `s`, so it is
-continuous within `s` off a countable set; at a point of continuity the subsequence is squeezed
-between its values at nearby points of `D` below and above, and converges to `H`. A second
-diagonal subsequence converges on the countable set of discontinuities.
+For $`s \subseteq \mathbb{R}` the proof is the classical one (Leoni, Lemma 2.45 in the proof of
+Theorem 2.44). There is a countable set $`D \subseteq s` such that every point of $`s` is a limit of
+points of $`D` below it and of points of $`D` above it (Mathlib's
+{name}`exists_countable_subset_mem_closure_inter_Ici` and its dual); these include the points
+isolated on one side. A diagonal subsequence converges on $`D`
+({name}`Set.Countable.exists_strictMono_forall_tendsto`). Its $`\limsup` $`H` is monotone on $`s`,
+so it is continuous within $`s` off a countable set; at a point of continuity the subsequence is
+squeezed between its values at nearby points of $`D` below and above, and converges to $`H`. A
+second diagonal subsequence converges on the countable set of discontinuities.
 
-A general linear order reduces to this case through the map `ψ x = ∑ 2⁻ⁿ g n x`, which is monotone
-on `s` and identifies only points at which every `g n` takes the same value.
+A general linear order reduces to this case through the map $`\psi(x) = \sum 2^{-n} g(n, x)`, which
+is monotone on $`s` and identifies only points at which every $`g(n)` takes the same value.
 
 ## Main results
 
-* `TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`: Helly's selection theorem for
+* {forward}`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn`: Helly's selection theorem for
   uniformly bounded monotone functions.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, 2nd ed., Graduate Studies in Mathematics 181,
+* G. Leoni, _A First Course in Sobolev Spaces_, 2nd ed., Graduate Studies in Mathematics 181,
   American Mathematical Society, 2017, Theorem 2.44, p. 49.
 -/
 
@@ -51,9 +55,9 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- At a point `x` of `s` at which `H y = limsup_n g n y` is continuous within `s`, the monotone
-functions `g n` converge to `H x`, provided they converge at the points of a set `D ⊆ s` that
-approximates `x` from below and from above. -/
+/-- At a point {lean}`x` of {lean}`s` at which $`H y = \limsup_n g n y` is continuous within
+{lean}`s`, the monotone functions $`g(n)` converge to $`H(x)`, provided they converge at the points
+of a set $`D \subseteq s` that approximates {lean}`x` from below and from above. -/
 private theorem tendsto_limsup_of_continuousWithinAt {s D : Set ℝ} {g : ℕ → ℝ → ℝ}
     (hmono : ∀ n, MonotoneOn (g n) s) (hDs : D ⊆ s)
     (hD : ∀ d ∈ D, ∃ l, Tendsto (fun n ↦ g n d) atTop (𝓝 l)) {x : ℝ} (hx : x ∈ s)
@@ -76,8 +80,8 @@ private theorem tendsto_limsup_of_continuousWithinAt {s D : Set ℝ} {g : ℕ �
     filter_upwards [hl.eventually (Iio_mem_nhds hlb)] with n hn
     exact (hmono n hx (hDs hdD) hdx).trans_lt hn
 
-/-- Helly's selection theorem for monotone functions on a subset of `ℝ`; the general case
-`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn` reduces to it. -/
+/-- Helly's selection theorem for monotone functions on a subset of $`\mathbb{R}`; the general case
+{forward}`TauCeti.exists_strictMono_forall_tendsto_of_monotoneOn` reduces to it. -/
 private theorem exists_strictMono_forall_tendsto_of_monotoneOn_real {s : Set ℝ} {g : ℕ → ℝ → ℝ}
     {C : ℝ} (hmono : ∀ n, MonotoneOn (g n) s) (hC : ∀ n, ∀ x ∈ s, |g n x| ≤ C) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℝ → ℝ,
@@ -113,9 +117,9 @@ private theorem exists_strictMono_forall_tendsto_of_monotoneOn_real {s : Set ℝ
   · exact (hgood x hx hc).comp hφ₂.tendsto_atTop
   · exact hl x ⟨hx, hc⟩
 
-/-- **Helly's selection theorem for monotone functions.** On a subset `s` of a linear order, a
-sequence of real functions, each monotone on `s`, with a common bound `|g n x| ≤ C` on `s`, has a
-subsequence that converges at every point of `s`. -/
+/-- *Helly's selection theorem for monotone functions.* On a subset {lean}`s` of a linear order, a
+sequence of real functions, each monotone on {lean}`s`, with a common bound $`|g n x| \le C` on
+{lean}`s`, has a subsequence that converges at every point of {lean}`s`. -/
 theorem exists_strictMono_forall_tendsto_of_monotoneOn {α : Type*} [LinearOrder α] {s : Set α}
     {g : ℕ → α → ℝ} {C : ℝ} (hmono : ∀ n, MonotoneOn (g n) s) (hC : ∀ n, ∀ x ∈ s, |g n x| ≤ C) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : α → ℝ,

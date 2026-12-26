@@ -9,42 +9,46 @@ public import TauCeti.Algebra.Homology.Embedding.Restriction.Shift
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Basic
 import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing the virtual cochain complex along the virtual dimension
 
-Let `𝒜` be an implicit atlas on `X`, through its core `TauCeti.ImplicitAtlas.Core`, let `B` be a
-finite set of indices and `m_B = dim E_B`. The virtual cochain complex `C_vir(−; B)` is built with
-the virtual dimension `d` as a parameter, and `d` enters only through the grading: the partial
-complex `R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)` is the complex of
-invariant chains of the deformation pair of `K`, placed in the cochain degrees `d + m_B - •`. For
-`d + n = d'`, the complex formed in the dimension `d'` therefore has in degree `q` the term that
-the complex formed in the dimension `d` has in degree `q - n`, and the two are compared through
-the native shift of cochain complexes:
+Let $`\mathcal{A}` be an implicit atlas on $`X`, through its core
+{name}`TauCeti.ImplicitAtlas.Core`, let $`B` be a finite set of indices and $`m_B = \dim E_B`. The
+virtual cochain complex $`C_{\mathrm{vir}}(-; B)` is built with the virtual dimension $`d` as a
+parameter, and $`d` enters only through the grading: the partial complex
+$`R_{IJ}(K)^q = C_{d + m_B - q}(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}` is the
+complex of invariant chains of the deformation pair of $`K`, placed in the cochain degrees
+$`d + m_B - \cdot`. For $`d + n = d'`, the complex formed in the dimension $`d'` therefore has in
+degree $`q` the term that the complex formed in the dimension $`d` has in degree $`q - n`, and the
+two are compared through the native shift of cochain complexes:
 
-`C_vir^(d')(−; B) ≅ C_vir^d(−; B)[-n]`.
+$`C_{\mathrm{vir}}^{d'}(-; B) \cong C_{\mathrm{vir}}^{d}(-; B)[-n]`.
 
-This is how one atlas is read in two dimensions. The fiber product `Z = X ×_M Y` of two atlases
-over a manifold `M` of dimension `n` has virtual dimension `d_Z = d_X + d_Y - n`, and its virtual
-complexes map to those of the product atlas formed in the same dimension `d_Z`; this file compares
-the latter with the complexes of the product atlas in its own dimension `d_Z + n`.
+This is how one atlas is read in two dimensions. The fiber product $`Z = X \times_M Y` of two
+atlases over a manifold $`M` of dimension $`n` has virtual dimension $`d_Z = d_X + d_Y - n`, and its
+virtual complexes map to those of the product atlas formed in the same dimension $`d_Z`; this file
+compares the latter with the complexes of the product atlas in its own dimension $`d_Z + n`.
 
-* `TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagramIso`: the diagrams of partial virtual
-  complexes in chain degrees formed in any two dimensions are isomorphic. On each interval both
-  are the invariant chains of the deformation pair in their homological grading, read back from
-  the cochain degrees through `ComplexShape.Embedding.extendFunctorCompRestrictionFunctorIso`.
-* `TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso`: the isomorphism of K-presheaves
-  `C_vir^(d')(−; B) ≅ C_vir^d(−; B)[-n]`, induced on the flag totals by this isomorphism of
-  diagrams. In degree `q` it is `(-1)^(n (q - d'))` times the identification of both terms with
-  the same summand of the flag total
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_hom_app_f`), and so is its inverse
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_inv_app_f`). The sign is `+1` in the
-  virtual dimension `q = d'`, which is where the virtual class is read off; for `d = 0` it is the
-  sign `(-1)^(n (q - n))` of the reindexing of invariant chains
-  (`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). On the top partial complex `R_BB`
-  the reindexing is that of the invariant chains of the deformation pair, up to the sign
-  `(-1)^(n d)` between the two normalizations
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexTopι_app_comp_virtualComplexReindexIso_hom_app`).
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagramIso`: the diagrams of partial
+  virtual complexes in chain degrees formed in any two dimensions are isomorphic. On each interval
+  both are the invariant chains of the deformation pair in their homological grading, read back from
+  the cochain degrees through {name}`ComplexShape.Embedding.extendFunctorCompRestrictionFunctorIso`.
+* {forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso`: the isomorphism of K-presheaves
+  $`C_{\mathrm{vir}}^{d'}(-; B) \cong C_{\mathrm{vir}}^{d}(-; B)[-n]`, induced on the flag totals by
+  this isomorphism of diagrams. In degree $`q` it is $`(-1)^{n (q - d')}` times the identification
+  of both terms with the same summand of the flag total
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_hom_app_f`), and so is its inverse
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_inv_app_f`). The sign is $`+1` in
+  the virtual dimension $`q = d'`, which is where the virtual class is read off; for $`d = 0` it is
+  the sign $`(-1)^{n (q - n)}` of the reindexing of invariant chains
+  ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). On the top partial complex
+  $`R_{BB}` the reindexing is that of the invariant chains of the deformation pair, up to the sign
+  $`(-1)^{n d}` between the two normalizations
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexTopι_app_comp_virtualComplexReindexIso_hom_app`).
 
 ## References
 
@@ -75,12 +79,13 @@ namespace Core
 variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X) (k : Type u) [CommRing k]
   (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k))
 
-/-- **The diagrams of partial virtual complexes in two dimensions.** For any integers `d` and `d'`
-and a finite set `B` of indices, the interval diagrams of partial virtual complexes in chain
-degrees formed in the virtual dimensions `d` and `d'` are isomorphic, naturally in the compact set:
-on each interval `I ⊆ J ⊆ B` both are the invariant chains of the deformation pair
-`C_•(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, read back from the cochain degrees
-`d + m_B - •` and `d' + m_B - •` respectively, with the same weighted interval arrows. -/
+/-- *The diagrams of partial virtual complexes in two dimensions.* For any integers {lean}`d` and
+{lean}`d'` and a finite set {lean}`B` of indices, the interval diagrams of partial virtual complexes
+in chain degrees formed in the virtual dimensions {lean}`d` and {lean}`d'` are isomorphic, naturally
+in the compact set: on each interval $`I \subseteq J \subseteq B` both are the invariant chains of
+the deformation pair $`C_\bullet(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}`, read
+back from the cochain degrees $`d + m_B - \cdot` and $`d' + m_B - \cdot` respectively, with the same
+weighted interval arrows. -/
 def partialVirtualChainDiagramIso (d d' : ℤ) (B : Finset A) :
     𝒜.partialVirtualChainDiagram k hΓ d B ≅ 𝒜.partialVirtualChainDiagram k hΓ d' B :=
   let eN := ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))
@@ -98,9 +103,10 @@ def partialVirtualChainDiagramIso (d d' : ℤ) (B : Finset A) :
         ((congrArg _ (ε.hom.naturality _)).trans (Linear.comp_smul (R := k) ..).symm))
     fun _ ↦ NatTrans.ext (funext fun _ ↦ ε.hom.naturality _)
 
-/-- The component of the isomorphism of diagrams at a compact set `K` and an interval `I ⊆ J`
-reads the partial virtual complex `R_IJ(K)` of dimension `d`, in chain degrees, as the invariant
-chains of the deformation pair, and these as the partial virtual complex of dimension `d'`. -/
+/-- The component of the isomorphism of diagrams at a compact set {lean}`K` and an interval
+$`I \subseteq J` reads the partial virtual complex $`R_{IJ}(K)` of dimension {lean}`d`, in chain
+degrees, as the invariant chains of the deformation pair, and these as the partial virtual complex
+of dimension {lean}`d'`. -/
 @[simp]
 theorem partialVirtualChainDiagramIso_hom_app_app (d d' : ℤ) (B : Finset A)
     (K : (Compacts (TopCat.of X))ᵒᵖ) (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
@@ -113,14 +119,14 @@ theorem partialVirtualChainDiagramIso_hom_app_app (d d' : ℤ) (B : Finset A)
           (ComplexShape.embeddingUpIntLE (d' + ∑ α ∈ B, (finrank ℝ (E α) : ℤ)))).inv.app _ :=
   (rfl)
 
-/-- **Reindexing the virtual cochain complex along the virtual dimension.** For `d + n = d'`, the
-virtual cochain complex `C_vir(−; B)` formed in the virtual dimension `d'` is the native shift
-`C_vir(−; B)[-n]` of the one formed in the dimension `d`, as K-presheaves: both have in the degree
-`q` the term of chain degree `d' + m_B - q` of the flag total of the invariant chains of the
-deformation pairs.
-The comparison is induced on the flag totals by `partialVirtualChainDiagramIso` and multiplies the
-degree `q` by `(-1)^(n (q - d'))` (`virtualComplexReindexIso_hom_app_f`), which is `+1` in the
-virtual dimension `q = d'`. -/
+/-- *Reindexing the virtual cochain complex along the virtual dimension.* For $`d + n = d'`, the
+virtual cochain complex $`C_{\mathrm{vir}}(-; B)` formed in the virtual dimension {lean}`d'` is the
+native shift $`C_{\mathrm{vir}}(-; B)[-n]` of the one formed in the dimension {lean}`d`, as
+K-presheaves: both have in the degree $`q` the term of chain degree $`d' + m_B - q` of the flag
+total of the invariant chains of the deformation pairs. The comparison is induced on the flag totals
+by {name}`partialVirtualChainDiagramIso` and multiplies the degree $`q` by $`(-1)^{n (q - d')}`
+({forward}`virtualComplexReindexIso_hom_app_f`), which is $`+1` in the virtual dimension $`q = d'`.
+-/
 def virtualComplexReindexIso (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = d') :
     𝒜.virtualComplex k hΓ d' B ≅
       𝒜.virtualComplex k hΓ d B ⋙ shiftFunctor (CochainComplex (ModuleCat.{u} k) ℤ) (-n) :=
@@ -132,10 +138,11 @@ def virtualComplexReindexIso (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = 
       (CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift (ModuleCat.{u} k) (-n)
         (by rw [← h]; ring)))
 
-/-- The component of the reindexing at a compact set `K` is `(-1)^(n d')` times the extension to
-cochain degrees of the map of flag totals induced by `partialVirtualChainDiagramIso`, followed by
-the comparison of the readings of the flag total in the cochain degrees `d' + m_B - •` and
-`d + m_B - •` (`CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift`). -/
+/-- The component of the reindexing at a compact set {lean}`K` is $`(-1)^{n d'}` times the extension
+to cochain degrees of the map of flag totals induced by {name}`partialVirtualChainDiagramIso`,
+followed by the comparison of the readings of the flag total in the cochain degrees
+$`d' + m_B - \cdot` and $`d + m_B - \cdot`
+({name}`CochainComplex.extendFunctorEmbeddingUpIntLEIsoShift`). -/
 theorem virtualComplexReindexIso_hom_app (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = d')
     (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplexReindexIso k hΓ B n h).hom.app K =
@@ -146,11 +153,12 @@ theorem virtualComplexReindexIso_hom_app (B : Finset A) {d d' : ℤ} (n : ℤ) (
           (by rw [← h]; ring)).hom.app ((𝒜.partialVirtualChainDiagram k hΓ d B).obj K).total) :=
   (rfl)
 
-/-- **The reindexing in each degree.** In the degree `q = d' + m_B - i`, the reindexing of the
-virtual cochain complex of `K` is `(-1)^(n (q - d'))` times the composite of the identification of
-the term of degree `q` of `C_vir^(d')(K; B)` with the term of chain degree `i` of its flag total,
-the map of flag totals induced by `partialVirtualChainDiagramIso` in chain degree `i`, and the
-identification with the term of degree `q - n` of `C_vir^d(K; B)`. -/
+/-- *The reindexing in each degree.* In the degree $`q = d' + m_B - i`, the reindexing of the
+virtual cochain complex of {lean}`K` is $`(-1)^{n (q - d')}` times the composite of the
+identification of the term of degree {lean}`q` of $`C_{\mathrm{vir}}^{d'}(K; B)` with the term of
+chain degree {lean}`i` of its flag total, the map of flag totals induced by
+{name}`partialVirtualChainDiagramIso` in chain degree {lean}`i`, and the identification with the
+term of degree $`q - n` of $`C_{\mathrm{vir}}^{d}(K; B)`. -/
 theorem virtualComplexReindexIso_hom_app_f (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = d')
     (K : (Compacts (TopCat.of X))ᵒᵖ) {i : ℕ} {q : ℤ}
     (hq : (ComplexShape.embeddingUpIntLE (d' + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))).f i = q)
@@ -171,11 +179,13 @@ theorem virtualComplexReindexIso_hom_app_f (B : Finset A) {d d' : ℤ} (n : ℤ)
   -- definition the term of degree `q + -n` of the right side.
   rfl
 
-/-- **The inverse reindexing in each degree.** In the degree `q = d' + m_B - i`, the inverse of the
-reindexing `C_vir^(d')(K; B) ≅ C_vir^d(K; B)[-n]` is `(-1)^(n (q - d'))` times the composite of the
-identification of the term of degree `q - n` of `C_vir^d(K; B)` with the term of chain degree `i` of
-its flag total, the map of flag totals induced by the inverse of `partialVirtualChainDiagramIso` in
-chain degree `i`, and the identification with the term of degree `q` of `C_vir^(d')(K; B)`. -/
+/-- *The inverse reindexing in each degree.* In the degree $`q = d' + m_B - i`, the inverse of the
+reindexing $`C_{\mathrm{vir}}^{d'}(K; B) \cong C_{\mathrm{vir}}^{d}(K; B)[-n]` is
+$`(-1)^{n (q - d')}` times the composite of the identification of the term of degree $`q - n` of
+$`C_{\mathrm{vir}}^{d}(K; B)` with the term of chain degree {lean}`i` of its flag total, the map of
+flag totals induced by the inverse of {name}`partialVirtualChainDiagramIso` in chain degree
+{lean}`i`, and the identification with the term of degree {lean}`q` of
+$`C_{\mathrm{vir}}^{d'}(K; B)`. -/
 theorem virtualComplexReindexIso_inv_app_f (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = d')
     (K : (Compacts (TopCat.of X))ᵒᵖ) {i : ℕ} {q : ℤ}
     (hq : (ComplexShape.embeddingUpIntLE (d' + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))).f i = q)
@@ -208,9 +218,10 @@ theorem virtualComplexReindexIso_inv_app_f (B : Finset A) {d d' : ℤ} (n : ℤ)
   -- by congruence instead.
   exact (congrArg (· ≫ _) (virtualComplexReindexIso_hom_app_f 𝒜 k hΓ B n h K hq hq')).trans key
 
-/-- The inclusion of the top partial complex `R_BB(K)` of dimension `e` is the extension to cochain
-degrees of the identification of the invariant chains of the deformation pair of `K` with
-`R_BB(K)` in chain degrees, followed by the inclusion of the value at `(B, B)` in the flag total. -/
+/-- The inclusion of the top partial complex $`R_{BB}(K)` of dimension {lean}`e` is the extension to
+cochain degrees of the identification of the invariant chains of the deformation pair of {lean}`K`
+with $`R_{BB}(K)` in chain degrees, followed by the inclusion of the value at $`(B, B)` in the flag
+total. -/
 private lemma virtualComplexTopι_app_eq_extendMap (e : ℤ) (B : Finset A)
     (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplexTopι k hΓ e B).app K = HomologicalComplex.extendMap
@@ -227,11 +238,11 @@ private lemma virtualComplexTopι_app_eq_extendMap (e : ℤ) (B : Finset A)
   erw [HomologicalComplex.πStupidTrunc_extend, HomologicalComplex.extendMap_comp]
   rfl
 
-/-- **The reindexing on the top partial complex.** On the summand `R_BB(K)` of the one-vertex flag
-`(B)` (`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`), the reindexing of the virtual cochain
-complex is the reindexing of the invariant chains of the deformation pair of `K`
-(`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign `(-1)^(n d)` between the
-normalizations of the two signs, at the virtual dimension and at `0`. -/
+/-- *The reindexing on the top partial complex.* On the summand $`R_{BB}(K)` of the one-vertex flag
+$`(B)` ({name}`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`), the reindexing of the virtual
+cochain complex is the reindexing of the invariant chains of the deformation pair of {lean}`K`
+({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign $`(-1)^{n d}`
+between the normalizations of the two signs, at the virtual dimension and at $`0`. -/
 theorem virtualComplexTopι_app_comp_virtualComplexReindexIso_hom_app (B : Finset A) {d d' : ℤ}
     (n : ℤ) (h : d + n = d') (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplexTopι k hΓ d' B).app K ≫ (𝒜.virtualComplexReindexIso k hΓ B n h).hom.app K =

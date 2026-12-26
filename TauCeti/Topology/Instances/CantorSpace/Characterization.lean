@@ -15,54 +15,60 @@ import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Topology.Separation.Regular
 import TauCeti.Topology.Order.IntermediateValue
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brouwer's characterization of Cantor space
 
-Brouwer's theorem says that Cantor space `ℕ → Bool` is, up to homeomorphism, the only nonempty,
-compact, metrizable, totally disconnected space without isolated points
-(`TauCeti.nonempty_homeomorph_cantor_iff`). The direction producing a homeomorphism is stated
-for nonempty compact Hausdorff second countable totally disconnected perfect spaces
-(`TauCeti.nonempty_homeomorph_cantor`), all of whose hypotheses are type classes. It is the tool
-for recognizing concrete spaces as copies of Cantor space.
+Brouwer's theorem says that Cantor space {lean}`ℕ → Bool` is, up to homeomorphism, the only
+nonempty, compact, metrizable, totally disconnected space without isolated points
+({forward}`TauCeti.nonempty_homeomorph_cantor_iff`). The direction producing a homeomorphism is
+stated for nonempty compact Hausdorff second countable totally disconnected perfect spaces
+({forward}`TauCeti.nonempty_homeomorph_cantor`), all of whose hypotheses are type classes. It is the
+tool for recognizing concrete spaces as copies of Cantor space.
 
 In the real line, and more generally in a nontrivial densely ordered conditionally complete linear
 order, a set is totally disconnected exactly when its interior is empty
-(`TauCeti.isTotallyDisconnected_iff_interior_eq_empty`). So a set `K ⊆ ℝ` is homeomorphic to Cantor
-space if and only if it is nonempty, compact and perfect and has empty interior
-(`TauCeti.nonempty_homeomorph_cantor_iff_of_real`, a special case of
-`TauCeti.nonempty_homeomorph_cantor_iff_of_orderTopology` for second countable such orders).
+({name}`TauCeti.isTotallyDisconnected_iff_interior_eq_empty`). So a set $`K \subseteq \mathbb{R}` is
+homeomorphic to Cantor space if and only if it is nonempty, compact and perfect and has empty
+interior ({forward}`TauCeti.nonempty_homeomorph_cantor_iff_of_real`, a special case of
+{forward}`TauCeti.nonempty_homeomorph_cantor_iff_of_orderTopology` for second countable such
+orders).
 
-The proof codes each point by a sequence of bits. Fix clopen sets `U 0, U 1, …` such that any two
-distinct points `x ≠ y` are separated by sets `U j`, with `x ∈ U j` and `y ∉ U j`, of arbitrarily
-large index `j`; these come from a countable clopen basis. A state is a set `P` with a search
-index `k`. From it, let `j` be the least index `j ≥ k` for which `U j` cuts `P` into two nonempty
-parts; the bit `true` passes to `(P ∩ U j, j + 1)` and the bit `false` to `(P \ U j, j + 1)`.
-Starting from `(univ, 0)`, every point follows the bits recording on which side of the chosen set
-it lies. Since the space is perfect, every nonempty clopen set contains two distinct points, so it
-can always be cut; by compactness, every sequence of bits is followed by some point; and the search
-indices grow, so two distinct points are eventually told apart by the set `U j` separating them.
-The coding map is locally constant in each coordinate, hence continuous, and a continuous bijection
-from a compact space to Cantor space is a homeomorphism.
+The proof codes each point by a sequence of bits. Fix clopen sets $`U 0, U 1, \ldots` such that any
+two distinct points $`x \ne y` are separated by sets $`U j`, with $`x \in U j` and $`y \notin U j`,
+of arbitrarily large index $`j`; these come from a countable clopen basis. A state is a set $`P`
+with a search index $`k`. From it, let $`j` be the least index $`j \ge k` for which $`U j` cuts $`P`
+into two nonempty parts; the bit {name}`true` passes to $`(P \cap U j, j + 1)` and the bit
+{name}`false` to $`(P \setminus U j, j + 1)`. Starting from $`(\operatorname{univ}, 0)`, every point
+follows the bits recording on which side of the chosen set it lies. Since the space is perfect,
+every nonempty clopen set contains two distinct points, so it can always be cut; by compactness,
+every sequence of bits is followed by some point; and the search indices grow, so two distinct
+points are eventually told apart by the set $`U j` separating them. The coding map is locally
+constant in each coordinate, hence continuous, and a continuous bijection from a compact space to
+Cantor space is a homeomorphism.
 
 ## Main results
 
-* `TauCeti.nonempty_homeomorph_cantor`: a nonempty compact Hausdorff second countable totally
-  disconnected perfect space is homeomorphic to `ℕ → Bool`.
-* `TauCeti.nonempty_homeomorph_cantor_iff`: Brouwer's theorem, a space is homeomorphic to
-  `ℕ → Bool` if and only if it is nonempty, compact, metrizable, totally disconnected and perfect.
-* `TauCeti.nonempty_homeomorph_cantor_iff_of_orderTopology`,
-  `TauCeti.nonempty_homeomorph_cantor_iff_of_real`: a subset of `ℝ`, or of a second countable
-  densely ordered conditionally complete linear order, is homeomorphic to `ℕ → Bool` if and only if
-  it is nonempty, compact and perfect and has empty interior.
+* {forward}`TauCeti.nonempty_homeomorph_cantor`: a nonempty compact Hausdorff second countable
+  totally disconnected perfect space is homeomorphic to {lean}`ℕ → Bool`.
+* {forward}`TauCeti.nonempty_homeomorph_cantor_iff`: Brouwer's theorem, a space is homeomorphic to
+  {lean}`ℕ → Bool` if and only if it is nonempty, compact, metrizable, totally disconnected and
+  perfect.
+* {forward}`TauCeti.nonempty_homeomorph_cantor_iff_of_orderTopology`,
+  {forward}`TauCeti.nonempty_homeomorph_cantor_iff_of_real`: a subset of $`\mathbb{R}`, or of a
+  second countable densely ordered conditionally complete linear order, is homeomorphic to
+  {lean}`ℕ → Bool` if and only if it is nonempty, compact and perfect and has empty interior.
 
 ## References
 
-* L. E. J. Brouwer, *On the structure of perfect sets of points*, Proc. Akad. Amsterdam 12
+* L. E. J. Brouwer, _On the structure of perfect sets of points_, Proc. Akad. Amsterdam 12
   (1910), 785–794.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 7.4.
-* M. Francis, *Two topological uniqueness theorems for spaces of real numbers*,
+* M. Francis, _Two topological uniqueness theorems for spaces of real numbers_,
   arXiv:1210.1008 (2012), Example 1(b).
 -/
 
@@ -76,8 +82,8 @@ section Coding
 
 variable {X : Type*} (U : ℕ → Set X)
 
-/-- The least index `j ≥ k` such that `U j` cuts `P` into two nonempty parts (`0` if there is
-none, a value that is never used). -/
+/-- The least index $`j \ge k` such that $`U j` cuts {lean}`P` into two nonempty parts ($`0` if
+there is none, a value that is never used). -/
 private noncomputable def splitIndex (P : Set X) (k : ℕ) : ℕ :=
   sInf {j | k ≤ j ∧ (P ∩ U j).Nonempty ∧ (P \ U j).Nonempty}
 
@@ -92,13 +98,13 @@ private theorem splitIndex_le {P : Set X} {k j : ℕ} (hkj : k ≤ j) (h₁ : (P
   Nat.sInf_le ⟨hkj, h₁, h₂⟩
 
 open Classical in
-/-- The bit of `x` at the state `s = (P, k)`: whether `x` lies in the set `U j` chosen to cut
-`P`. -/
+/-- The bit of {lean}`x` at the state $`s = (P, k)`: whether {lean}`x` lies in the set $`U j` chosen
+to cut $`P`. -/
 private noncomputable def bit (s : Set X × ℕ) (x : X) : Bool :=
   decide (x ∈ U (splitIndex U s.1 s.2))
 
-/-- The state reached from `s = (P, k)` by the bit `b`: the points of `P` with bit `b`, with the
-search restarting after the index of the set used to cut `P`. -/
+/-- The state reached from $`s = (P, k)` by the bit {lean}`b`: the points of $`P` with bit
+{lean}`b`, with the search restarting after the index of the set used to cut $`P`. -/
 private noncomputable def step (s : Set X × ℕ) (b : Bool) : Set X × ℕ :=
   ({x ∈ s.1 | bit U s x = b}, splitIndex U s.1 s.2 + 1)
 
@@ -140,17 +146,17 @@ private theorem step_nonempty {s : Set X × ℕ}
   · rw [step_fst_true]
     exact (splitIndex_spec U h).2.1
 
-/-- The states along the sequence of bits `c`. -/
+/-- The states along the sequence of bits {lean}`c`. -/
 private noncomputable def branch (c : ℕ → Bool) : ℕ → Set X × ℕ
   | 0 => (univ, 0)
   | n + 1 => step U (branch c n) (c n)
 
-/-- The states followed by the point `x`. -/
+/-- The states followed by the point {lean}`x`. -/
 private noncomputable def pointState (x : X) : ℕ → Set X × ℕ
   | 0 => (univ, 0)
   | n + 1 => step U (pointState x n) (bit U (pointState x n) x)
 
-/-- The sequence of bits followed by the point `x`. -/
+/-- The sequence of bits followed by the point {lean}`x`. -/
 private noncomputable def code (x : X) (n : ℕ) : Bool :=
   bit U (pointState U x n) x
 
@@ -165,7 +171,7 @@ private theorem mem_pointState (x : X) (n : ℕ) : x ∈ (pointState U x n).1 :=
   | zero => exact mem_univ x
   | succ n ih => exact (mem_step U).2 ⟨ih, rfl⟩
 
-/-- A point lying in the state of `x` at stage `n` has reached that same state. -/
+/-- A point lying in the state of {lean}`x` at stage {lean}`n` has reached that same state. -/
 private theorem pointState_eq_of_mem {x y : X} {n : ℕ} (h : y ∈ (pointState U x n).1) :
     pointState U y n = pointState U x n := by
   induction n with
@@ -198,7 +204,7 @@ private theorem continuous_code [TopologicalSpace X] (hU : ∀ j, IsClopen (U j)
   filter_upwards [(isClopen_pointState U hU x (n + 1)).isOpen.mem_nhds (mem_pointState U x _)]
     with y hy using code_eq_of_mem U hy
 
-/-- If the sets `U j` separate points, then distinct points have distinct codes. -/
+/-- If the sets $`U j` separate points, then distinct points have distinct codes. -/
 private theorem code_injective (hsep : ∀ x y, x ≠ y → ∃ j, x ∈ U j ∧ y ∉ U j) :
     Injective (code U) := by
   intro x y hxy
@@ -225,7 +231,7 @@ private theorem code_injective (hsep : ∀ x y, x ≠ y → ∃ j, x ∈ U j ∧
   have := key (j + 1)
   omega
 
-/-- In a compact space, if every nonempty open set can be cut by sets `U j` of arbitrarily large
+/-- In a compact space, if every nonempty open set can be cut by sets $`U j` of arbitrarily large
 index, then every sequence of bits is the code of a point. -/
 private theorem code_surjective [TopologicalSpace X] [CompactSpace X] [Nonempty X]
     (hU : ∀ j, IsClopen (U j))
@@ -275,7 +281,7 @@ end Coding
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A nonempty compact Hausdorff second countable totally disconnected space without isolated
-points is homeomorphic to Cantor space `ℕ → Bool`. -/
+points is homeomorphic to Cantor space {lean}`ℕ → Bool`. -/
 theorem nonempty_homeomorph_cantor [Nonempty X] [CompactSpace X] [T2Space X]
     [SecondCountableTopology X] [TotallyDisconnectedSpace X] [PerfectSpace X] :
     Nonempty (X ≃ₜ (ℕ → Bool)) := by
@@ -291,7 +297,7 @@ theorem nonempty_homeomorph_cantor [Nonempty X] [CompactSpace X] [T2Space X]
   exact ⟨Nat.pair i k, Nat.right_le_pair i k, by simpa using hxi,
     by simpa using fun hy => mem_compl_singleton_iff.1 (hiy hy) rfl⟩
 
-/-- **Brouwer's theorem**: a topological space is homeomorphic to Cantor space `ℕ → Bool` if and
+/-- *Brouwer's theorem*: a topological space is homeomorphic to Cantor space {lean}`ℕ → Bool` if and
 only if it is nonempty, compact, metrizable, totally disconnected and has no isolated points. -/
 theorem nonempty_homeomorph_cantor_iff (X : Type*) [TopologicalSpace X] :
     Nonempty (X ≃ₜ (ℕ → Bool)) ↔
@@ -309,9 +315,9 @@ section Order
 variable {α : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
   [DenselyOrdered α] [SecondCountableTopology α]
 
-/-- In a second countable densely ordered conditionally complete linear order, a set is
-homeomorphic to Cantor space `ℕ → Bool` if and only if it is nonempty, compact and perfect and has
-empty interior. -/
+/-- In a second countable densely ordered conditionally complete linear order, a set is homeomorphic
+to Cantor space {lean}`ℕ → Bool` if and only if it is nonempty, compact and perfect and has empty
+interior. -/
 theorem nonempty_homeomorph_cantor_iff_of_orderTopology (K : Set α) :
     Nonempty (K ≃ₜ (ℕ → Bool)) ↔ K.Nonempty ∧ IsCompact K ∧ Perfect K ∧ interior K = ∅ := by
   refine ⟨fun h ↦ ?_, fun ⟨hne, hK, hperf, hint⟩ ↦ ?_⟩
@@ -333,7 +339,7 @@ theorem nonempty_homeomorph_cantor_iff_of_orderTopology (K : Set α) :
 
 end Order
 
-/-- A set of real numbers is homeomorphic to Cantor space `ℕ → Bool` if and only if it is
+/-- A set of real numbers is homeomorphic to Cantor space {lean}`ℕ → Bool` if and only if it is
 nonempty, compact and perfect and has empty interior. -/
 theorem nonempty_homeomorph_cantor_iff_of_real (K : Set ℝ) :
     Nonempty (K ≃ₜ (ℕ → Bool)) ↔ K.Nonempty ∧ IsCompact K ∧ Perfect K ∧ interior K = ∅ :=

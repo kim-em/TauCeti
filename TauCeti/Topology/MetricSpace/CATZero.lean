@@ -11,15 +11,18 @@ public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import Mathlib.Geometry.Euclidean.Triangle
 public import TauCeti.Analysis.Convex.Midpoint.Basic
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CAT(0) spaces
 
 A geodesic space is CAT(0) when its geodesic triangles are no fatter than their Euclidean
 comparison triangles. This file uses the equivalent two-point form of Bruhat and Tits: a geodesic
-space is CAT(0) exactly when every midpoint `m` of two points `x, y` satisfies the *CN inequality*
+space is CAT(0) exactly when every midpoint $`m` of two points $`x, y` satisfies the _CN inequality_
 
-`d(z, m)² ≤ (d(z, x)² + d(z, y)²) / 2 - d(x, y)² / 4` for every `z`.
+$`d(z, m)^2 \le (d(z, x)^2 + d(z, y)^2) / 2 - d(x, y)^2 / 4` for every $`z`.
 
 In a Euclidean space this is an equality, Apollonius's theorem, so the inequality says that
 distances to a midpoint are at most their Euclidean values. Completeness is not assumed; a complete
@@ -31,29 +34,30 @@ that makes barycenters of probability measures unique in CAT(0) spaces.
 
 ## Main definitions
 
-* `TauCeti.IsCATZeroSpace X` — `X` is a geodesic space satisfying the CN inequality at every
-  midpoint.
+* {forward}`TauCeti.IsCATZeroSpace` $`X` — $`X` is a geodesic space satisfying the CN inequality at
+  every midpoint.
 
 ## Main results
 
-* `TauCeti.IsGeodesicSegment.strongConvexOn_dist_sq` — along a geodesic segment `γ` from `x` to
-  `y` in a CAT(0) space, `t ↦ d(z, γ t)²` is `2 d(x, y)²`-strongly convex on `[0, 1]`.
-* `TauCeti.IsGeodesicSegment.dist_sq_le` — the resulting comparison inequality
-  `d(z, γ t)² ≤ (1 - t) d(z, x)² + t d(z, y)² - t (1 - t) d(x, y)²`.
-* `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`: Reshetnyak's quadruple inequality
-  `d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2 d(x₁, x₂) d(x₃, x₄)`.
-* `TauCeti.IsCATZeroSpace.of_isometry` — a geodesic space embedding isometrically in a CAT(0)
-  space is CAT(0).
-* `TauCeti.IsCATZeroSpace.of_normedAddTorsor` and `TauCeti.instIsCATZeroSpace` — real inner
-  product spaces, and Euclidean affine spaces over them, are CAT(0).
+* {forward}`TauCeti.IsGeodesicSegment.strongConvexOn_dist_sq` — along a geodesic segment $`\gamma`
+  from $`x` to $`y` in a CAT(0) space, $`t \mapsto d(z, \gamma t)^2` is $`2 d(x, y)^2`-strongly
+  convex on $`[0, 1]`.
+* {forward}`TauCeti.IsGeodesicSegment.dist_sq_le` — the resulting comparison inequality
+  $`d(z, \gamma t)^2 \le (1 - t) d(z, x)^2 + t d(z, y)^2 - t (1 - t) d(x, y)^2`.
+* {forward}`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`: Reshetnyak's quadruple inequality
+  $`d(x_1, x_3)^2 + d(x_2, x_4)^2 \le d(x_2, x_3)^2 + d(x_4, x_1)^2 + 2 d(x_1, x_2) d(x_3, x_4)`.
+* {forward}`TauCeti.IsCATZeroSpace.of_isometry` — a geodesic space embedding isometrically in a
+  CAT(0) space is CAT(0).
+* {forward}`TauCeti.IsCATZeroSpace.of_normedAddTorsor` and {forward}`TauCeti.instIsCATZeroSpace` —
+  real inner product spaces, and Euclidean affine spaces over them, are CAT(0).
 
 ## References
 
-* M. R. Bridson and A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Grundlehren der
+* M. R. Bridson and A. Haefliger, _Metric Spaces of Non-Positive Curvature_, Grundlehren der
   mathematischen Wissenschaften 319, Springer, 1999, Chapter II.1, Exercise 1.9(1).
-* F. Bruhat and J. Tits, *Groupes réductifs sur un corps local*, Publ. Math. IHÉS 41 (1972),
+* F. Bruhat and J. Tits, _Groupes réductifs sur un corps local_, Publ. Math. IHÉS 41 (1972),
   5--251, §3.2.
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390.
 -/
@@ -64,20 +68,21 @@ namespace TauCeti
 
 open Set
 
-/-- A *CAT(0) space*, in the Bruhat--Tits form: a geodesic space in which every midpoint `m` of two
-points `x, y` satisfies the CN inequality `d(z, m)² ≤ (d(z, x)² + d(z, y)²) / 2 - d(x, y)² / 4`
-for every `z`. For geodesic spaces this is equivalent to the comparison-triangle definition. -/
+/-- A _CAT(0) space_, in the Bruhat--Tits form: a geodesic space in which every midpoint $`m` of two
+points $`x, y` satisfies the CN inequality
+$`d(z, m)^2 \le (d(z, x)^2 + d(z, y)^2) / 2 - d(x, y)^2 / 4` for every $`z`. For geodesic spaces
+this is equivalent to the comparison-triangle definition. -/
 class IsCATZeroSpace (X : Type*) [PseudoMetricSpace X] : Prop extends IsGeodesicSpace X where
-  /-- The CN inequality of Bruhat and Tits at a midpoint `m` of `x` and `y`. -/
+  /-- The CN inequality of Bruhat and Tits at a midpoint {lean}`m` of {lean}`x` and {lean}`y`. -/
   dist_sq_le_of_dist_eq_half {x y m : X} (hx : dist x m = dist x y / 2)
     (hy : dist m y = dist x y / 2) (z : X) :
     dist z m ^ 2 ≤ (dist z x ^ 2 + dist z y ^ 2) / 2 - dist x y ^ 2 / 4
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X] {γ : ℝ → X} {x y : X}
 
-/-- **Strong convexity of the squared distance in a CAT(0) space.** Along a geodesic segment `γ`
-from `x` to `y`, the squared distance `t ↦ d(z, γ t)²` from any point `z` is
-`2 d(x, y)²`-strongly convex on `[0, 1]`. -/
+/-- *Strong convexity of the squared distance in a CAT(0) space.* Along a geodesic segment {lean}`γ`
+from {lean}`x` to {lean}`y`, the squared distance $`t \mapsto d(z, \gamma t)^2` from any point
+{lean}`z` is $`2 d(x, y)^2`-strongly convex on $`[0, 1]`. -/
 theorem IsGeodesicSegment.strongConvexOn_dist_sq (hγ : IsGeodesicSegment γ x y) (z : X) :
     StrongConvexOn (Icc 0 1) (2 * dist x y ^ 2) fun t => dist z (γ t) ^ 2 := by
   rw [strongConvexOn_iff_convex]
@@ -94,9 +99,9 @@ theorem IsGeodesicSegment.strongConvexOn_dist_sq (hγ : IsGeodesicSegment γ x y
   simp only [Real.norm_eq_abs, sq_abs, hm] at hcn ⊢
   linarith
 
-/-- **The CAT(0) comparison inequality along a geodesic segment.** If `γ` is a geodesic segment
-from `x` to `y` in a CAT(0) space, then for every `z` and `t ∈ [0, 1]`,
-`d(z, γ t)² ≤ (1 - t) d(z, x)² + t d(z, y)² - t (1 - t) d(x, y)²`. -/
+/-- *The CAT(0) comparison inequality along a geodesic segment.* If {lean}`γ` is a geodesic segment
+from {lean}`x` to {lean}`y` in a CAT(0) space, then for every {lean}`z` and $`t \in [0, 1]`,
+$`d(z, \gamma t)^2 \le (1 - t) d(z, x)^2 + t d(z, y)^2 - t (1 - t) d(x, y)^2`. -/
 theorem IsGeodesicSegment.dist_sq_le (hγ : IsGeodesicSegment γ x y) (z : X) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     dist z (γ t) ^ 2 ≤
@@ -108,8 +113,9 @@ theorem IsGeodesicSegment.dist_sq_le (hγ : IsGeodesicSegment γ x y) (z : X) {t
   linarith
 
 /-- The weighted form of Reshetnyak's inequality. In a CAT(0) space, any four points and any
-`t ∈ [0, 1]` satisfy `t (1 - t) (d(x₁, x₃)² + d(x₂, x₄)²) ≤
-t (1 - t) (d(x₂, x₃)² + d(x₄, x₁)²) + (1 - t)² d(x₁, x₂)² + t² d(x₃, x₄)²`. -/
+$`t \in [0, 1]` satisfy
+$`t (1 - t) (d(x_1, x_3)^2 + d(x_2, x_4)^2) \le t (1 - t) (d(x_2, x_3)^2 + d(x_4, x_1)^2) + (1 - t)^2 d(x_1, x_2)^2 + t^2 d(x_3, x_4)^2`.
+-/
 private theorem IsCATZeroSpace.mul_dist_sq_add_dist_sq_le (x₁ x₂ x₃ x₄ : X) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     t * (1 - t) * (dist x₁ x₃ ^ 2 + dist x₂ x₄ ^ 2) ≤
@@ -127,8 +133,8 @@ private theorem IsCATZeroSpace.mul_dist_sq_add_dist_sq_le (x₁ x₂ x₃ x₄ :
     (mul_nonneg ht.1 (sub_nonneg.2 ht.2))
   nlinarith [sq_nonneg ((1 - t) * dist x₁ (σ t) - t * dist x₃ (σ t))]
 
-/-- **Reshetnyak's quadruple inequality.** In a CAT(0) space, any four points satisfy
-`d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2 d(x₁, x₂) d(x₃, x₄)`
+/-- *Reshetnyak's quadruple inequality.* In a CAT(0) space, any four points satisfy
+$`d(x_1, x_3)^2 + d(x_2, x_4)^2 \le d(x_2, x_3)^2 + d(x_4, x_1)^2 + 2 d(x_1, x_2) d(x_3, x_4)`
 (Sturm, Prop 2.4). -/
 theorem IsCATZeroSpace.dist_sq_add_dist_sq_le (x₁ x₂ x₃ x₄ : X) :
     dist x₁ x₃ ^ 2 + dist x₂ x₄ ^ 2 ≤
@@ -171,7 +177,8 @@ theorem IsCATZeroSpace.dist_sq_add_dist_sq_le (x₁ x₂ x₃ x₄ : X) :
 
 /-- A geodesic space that embeds isometrically in a CAT(0) space is CAT(0): the CN inequality only
 involves distances, and an isometry sends midpoints to midpoints. The embedding need not be onto,
-and its image need not be a geodesically convex subset of `X`; the geodesics of `Y` are assumed. -/
+and its image need not be a geodesically convex subset of {lean}`X`; the geodesics of {lean}`Y` are
+assumed. -/
 theorem IsCATZeroSpace.of_isometry {Y : Type*} [PseudoMetricSpace Y] [IsGeodesicSpace Y]
     {f : Y → X} (hf : Isometry f) : IsCATZeroSpace Y where
   toIsGeodesicSpace := ‹_›
@@ -182,8 +189,8 @@ theorem IsCATZeroSpace.of_isometry {Y : Type*} [PseudoMetricSpace Y] [IsGeodesic
 
 /-- A Euclidean affine space, a metric torsor over a real inner product space, is CAT(0): the CN
 inequality is Apollonius's theorem. This is a theorem rather than an instance because the acting
-space `V` cannot be found from the torsor; see `TauCeti.instIsCATZeroSpace` for the case of an
-inner product space acting on itself. -/
+space {lean}`V` cannot be found from the torsor; see {forward}`TauCeti.instIsCATZeroSpace` for the
+case of an inner product space acting on itself. -/
 theorem IsCATZeroSpace.of_normedAddTorsor {V P : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] : IsCATZeroSpace P where
   toIsGeodesicSpace := IsGeodesicSpace.of_normedAddTorsor (V := V)

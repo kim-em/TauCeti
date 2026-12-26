@@ -8,24 +8,27 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncating powers of distances by tails about a basepoint
 
-In a pseudometric space a displacement larger than `2 R` forces one of its two endpoints to lie at
-distance at least `R` from a basepoint `x`, and then the displacement is at most twice that
-distance. Consequently the `q`-th power of a displacement is at most its truncation at `2 R` plus
-`2 ^ q` times the parts, beyond distance `R` from `x`, of the `q`-th powers of the distances of the
-two endpoints from `x`. This is the pointwise estimate through which the tails of the moments of
-two laws control the transport cost of an unbounded power of the distance.
+In a pseudometric space a displacement larger than $`2 R` forces one of its two endpoints to lie at
+distance at least $`R` from a basepoint $`x`, and then the displacement is at most twice that
+distance. Consequently the $`q`-th power of a displacement is at most its truncation at $`2 R` plus
+$`2^q` times the parts, beyond distance $`R` from $`x`, of the $`q`-th powers of the distances of
+the two endpoints from $`x`. This is the pointwise estimate through which the tails of the moments
+of two laws control the transport cost of an unbounded power of the distance.
 
 ## Main statements
 
-* `TauCeti.coe_nndist_rpow` — the nonnegative and extended powers of a distance agree;
-* `TauCeti.continuous_nndist_rpow_const` — a nonnegative power of distance from a fixed point is
-  continuous;
-* `TauCeti.edist_rpow_le_min_add_indicator` — the pointwise truncation estimate, for every real
-  exponent.
+* {forward}`TauCeti.coe_nndist_rpow` — the nonnegative and extended powers of a distance agree;
+* {forward}`TauCeti.continuous_nndist_rpow_const` — a nonnegative power of distance from a fixed
+  point is continuous;
+* {forward}`TauCeti.edist_rpow_le_min_add_indicator` — the pointwise truncation estimate, for every
+  real exponent.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The `q`-th power of the nonnegative distance, coerced to `ℝ≥0∞`, is the `q`-th power of the
-extended distance. -/
+/-- The {lean}`q`-th power of the nonnegative distance, coerced to $`\mathbb{R}\ge0\infty`, is the
+{lean}`q`-th power of the extended distance. -/
 theorem coe_nndist_rpow {q : ℝ} (hq : 0 ≤ q) (x y : X) :
     ((nnDist x y ^ q : ℝ≥0) : ℝ≥0∞) = edist x y ^ q := by
   rw [ENNReal.coe_rpow_of_nonneg _ hq, eDist_nnDist]
@@ -48,11 +51,11 @@ theorem continuous_nndist_rpow_const {q : ℝ} (hq : 0 ≤ q) (x : X) :
     Continuous fun y ↦ nnDist x y ^ q :=
   (NNReal.continuous_rpow_const hq).comp (continuous_const.nnDist continuous_id)
 
-/-- A displacement larger than `2 R` is at most twice the distance from the basepoint `x` of an
-endpoint lying at distance at least `R` from it. Hence the `q`-th power of the displacement is at
-most its truncation at `2 R` plus `2 ^ q` times the tail parts, beyond `R`, of the `q`-th powers of
-the distances of the two endpoints from `x`. For a negative exponent the truncation alone already
-bounds the power. -/
+/-- A displacement larger than $`2 R` is at most twice the distance from the basepoint {lean}`x` of
+an endpoint lying at distance at least {lean}`R` from it. Hence the {lean}`q`-th power of the
+displacement is at most its truncation at $`2 R` plus $`2^q` times the tail parts, beyond {lean}`R`,
+of the {lean}`q`-th powers of the distances of the two endpoints from {lean}`x`. For a negative
+exponent the truncation alone already bounds the power. -/
 theorem edist_rpow_le_min_add_indicator {q : ℝ} (x : X) (R : ℝ≥0) (y z : X) :
     edist y z ^ q ≤ min (edist y z) (2 * R) ^ q +
       2 ^ q * {w | R ≤ nnDist x w}.indicator (fun w ↦ edist x w ^ q) y +

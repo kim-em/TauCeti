@@ -10,63 +10,79 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TauCeti.Logic.Equiv.BitFlip
 import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word cylinders and coordinate flips in Cantor space
 
-A *word* is a finite list `w : List α`, read left to right. The point `prependWord w x` of
-`ℕ → α` starts with the letters of `w` and continues with `x`, and the *word cylinder*
-`wordCylinder w` is the set of points that start with `w`, the range of `prependWord w`.
-These are the basic open sets of Cantor space `ℕ → Bool` and of Baire space `ℕ → ℕ` indexed by
-the word they begin with. Constructions on Cantor space indexed by words, such as the graphs
-`G_S` of Kechris, Solecki and Todorcevic, whose edges join `prependWord (s ++ [false]) x` and
-`prependWord (s ++ [true]) x`, are phrased in this language.
+A _word_ is a finite list {forward_lean}`(w : List α)`, read left to right. The point
+{forward_lean (ns := PiNat)}`prependWord w x` of $`\mathbb{N} \to \alpha` starts with the letters of
+$`w` and continues with $`x`, and the _word cylinder_ {forward_lean (ns := PiNat)}`wordCylinder w`
+is the set of points that start with $`w`, the range of {forward_lean (ns := PiNat)}`prependWord w`.
+These are the basic open sets of Cantor space {lean}`ℕ → Bool` and of Baire space
+$`\mathbb{N} \to \mathbb{N}` indexed by the word they begin with. Constructions on Cantor space
+indexed by words, such as the graphs $`G_S` of Kechris, Solecki and Todorcevic, whose edges join
+{forward_lean (ns := PiNat)}`prependWord (s ++ [false]) x` and
+{forward_lean (ns := PiNat)}`prependWord (s ++ [true]) x`, are phrased in this language.
 
-Mathlib's cylinders `PiNat.cylinder x n` are indexed instead by a point and a length, and
-`PiNat.res x n` lists the first `n` values of `x` newest first. The two conventions are related
-by `PiNat.wordCylinder_reverse_res`, which says that `wordCylinder (res x n).reverse` is
-`cylinder x n`. The point `prependWord w x` is Mathlib's `Stream'.appendStream' w x`, and its
-basic API is derived from Mathlib's lemmas about `Stream'.appendStream'`. It is typed as a point
-of `ℕ → α` because the type synonym `Stream' α` carries no topology or measurable structure, and
-Mathlib's lemmas, phrased through `Stream'.get`, do not apply to evaluation `y n` by `simp` or
-`rw`.
+Mathlib's cylinders {forward_lean}`PiNat.cylinder x n` are indexed instead by a point and a length,
+and {forward_lean}`PiNat.res x n` lists the first $`n` values of $`x` newest first. The two
+conventions are related by {forward}`PiNat.wordCylinder_reverse_res`, which says that
+{forward_lean (ns := PiNat)}`wordCylinder (res x n).reverse` is
+{forward_lean (ns := PiNat)}`cylinder x n`. The point {forward_lean (ns := PiNat)}`prependWord w x`
+is Mathlib's {forward_lean}`Stream'.appendStream' w x`, and its basic API is derived from Mathlib's
+lemmas about {name}`Stream'.appendStream'`. It is typed as a point of $`\mathbb{N} \to \alpha`
+because the type synonym {forward_lean}`Stream' α` carries no topology or measurable structure, and
+Mathlib's lemmas, phrased through {name}`Stream'.get`, do not apply to evaluation $`y(n)` by
+{tactic}`simp` or {tactic}`rw`.
 
-The coordinate flip `PiNat.flipAt n` negates the `n`-th coordinate of a point of Cantor space.
-It is an involutive homeomorphism, and it maps the cylinder of a word `w` onto the cylinder of
-the word obtained by negating the `n`-th letter of `w` (`PiNat.image_flipAt_wordCylinder`). In
-particular it exchanges the two halves `wordCylinder (s ++ [false])` and
-`wordCylinder (s ++ [true])` of `wordCylinder s` when `s` has length `n`: this is the symmetry
-used in Miller's proof that the graphs `G_S` have no countable Baire-measurable coloring, and in
-the proof that eventual equality `E₀` is generically ergodic.
+The coordinate flip {forward_lean}`PiNat.flipAt n` negates the $`n`-th coordinate of a point of
+Cantor space. It is an involutive homeomorphism, and it maps the cylinder of a word $`w` onto the
+cylinder of the word obtained by negating the $`n`-th letter of $`w`
+({forward}`PiNat.image_flipAt_wordCylinder`). In particular it exchanges the two halves
+{forward_lean (ns := PiNat)}`wordCylinder (s ++ [false])` and
+{forward_lean (ns := PiNat)}`wordCylinder (s ++ [true])` of
+{forward_lean (ns := PiNat)}`wordCylinder s` when $`s` has length $`n`: this is the symmetry used in
+Miller's proof that the graphs $`G_S` have no countable Baire-measurable coloring, and in the proof
+that eventual equality $`E_0` is generically ergodic.
 
 ## Main definitions
 
-* `PiNat.prependWord w x`: the point that starts with the word `w` and continues with `x`.
-* `PiNat.wordCylinder w`: the set of points that start with `w`.
-* `PiNat.flipAt n`: the homeomorphism of `ℕ → Bool` negating the `n`-th coordinate.
+* {forward_lean}`PiNat.prependWord w x`: the point that starts with the word $`w` and continues with
+  $`x`.
+* {forward_lean}`PiNat.wordCylinder w`: the set of points that start with $`w`.
+* {forward_lean}`PiNat.flipAt n`: the homeomorphism of {lean}`ℕ → Bool` negating the $`n`-th
+  coordinate.
 
 ## Main results
 
-* `PiNat.mem_wordCylinder_iff`: a point lies in `wordCylinder w` iff it agrees with `w` on the
-  first `w.length` coordinates.
-* `PiNat.wordCylinder_subset_wordCylinder_iff`: over a nontrivial alphabet, inclusion of word
-  cylinders is the reverse of the prefix order on words.
-* `PiNat.disjoint_wordCylinder_iff`: two word cylinders are disjoint iff neither word is a prefix
-  of the other.
-* `PiNat.isOpenEmbedding_prependWord`: over a discrete alphabet, `prependWord w` is an open
-  embedding onto the clopen set `wordCylinder w`.
-* `PiNat.wordCylinder_reverse_res`: `wordCylinder (res x n).reverse = cylinder x n`.
-* `PiNat.exists_res_eq`: over a nonempty alphabet, every list is `res x L.length` for some `x`.
-* `TauCeti.continuous_bitFlip`: flipping one bit is continuous on `ι → Bool`.
-* `PiNat.image_flipAt_wordCylinder`: `flipAt n` maps `wordCylinder w` onto the cylinder of `w`
-  with its `n`-th letter negated.
+* {forward}`PiNat.mem_wordCylinder_iff`: a point lies in
+  {forward_lean (ns := PiNat)}`wordCylinder w` iff it agrees with $`w` on the first
+  {forward_lean}`(w : List α).length` coordinates.
+* {forward}`PiNat.wordCylinder_subset_wordCylinder_iff`: over a nontrivial alphabet, inclusion of
+  word cylinders is the reverse of the prefix order on words.
+* {forward}`PiNat.disjoint_wordCylinder_iff`: two word cylinders are disjoint iff neither word is a
+  prefix of the other.
+* {forward}`PiNat.isOpenEmbedding_prependWord`: over a discrete alphabet,
+  {forward_lean (ns := PiNat)}`prependWord w` is an open embedding onto the clopen set
+  {forward_lean (ns := PiNat)}`wordCylinder w`.
+* {forward}`PiNat.wordCylinder_reverse_res`:
+  {forward_lean (ns := PiNat)}`wordCylinder (res x n).reverse = cylinder x n`.
+* {forward}`PiNat.exists_res_eq`: over a nonempty alphabet, every list is
+  {forward_lean}`PiNat.res x (L : List α).length` for some $`x`.
+* {forward}`TauCeti.continuous_bitFlip`: flipping one bit is continuous on {forward_lean}`ι → Bool`.
+* {forward}`PiNat.image_flipAt_wordCylinder`: {forward_lean (ns := PiNat)}`flipAt n` maps
+  {forward_lean (ns := PiNat)}`wordCylinder w` onto the cylinder of $`w` with its $`n`-th letter
+  negated.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer-Verlag, 1995, Section 2.D, for
-  cylinders indexed by finite sequences in `ℕ → α`.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer-Verlag, 1995, Section 2.D, for
+  cylinders indexed by finite sequences in $`\mathbb{N} \to \alpha`.
 * B. D. Miller, "The graph-theoretic approach to descriptive set theory", *Bulletin of Symbolic
-  Logic* 18 (2012), 554–575, for the graphs `G_S` and the coordinate flip.
+  Logic* 18 (2012), 554–575, for the graphs $`G_S` and the coordinate flip.
 -/
 
 public section
@@ -79,15 +95,16 @@ variable {α : Type*}
 
 /-! ### Prepending a word -/
 
-/-- `prependWord w x` is the point of `ℕ → α` that starts with the letters of the word `w`, read
-left to right, and continues with the point `x`: Mathlib's `Stream'.appendStream' w x`, typed as a
-point of `ℕ → α`. -/
+/-- {lean}`prependWord w x` is the point of $`\mathbb{N} \to \alpha` that starts with the letters of
+the word {lean}`w`, read left to right, and continues with the point {lean}`x`: Mathlib's
+{lean}`Stream'.appendStream' w x`, typed as a point of $`\mathbb{N} \to \alpha`. -/
 def prependWord (w : List α) (x : ℕ → α) : ℕ → α :=
   w ++ₛ x
 
 variable {w v : List α} {x y : ℕ → α} {n : ℕ}
 
-/-- Below `w.length`, the coordinates of `prependWord w x` are the letters of `w`. -/
+/-- Below {lean}`w.length`, the coordinates of {lean}`prependWord w x` are the letters of {lean}`w`.
+-/
 theorem prependWord_apply_of_lt (h : n < w.length) : prependWord w x n = w[n] :=
   Stream'.get_append_left n w x h
 
@@ -96,8 +113,8 @@ theorem prependWord_apply_length_add (w : List α) (x : ℕ → α) (n : ℕ) :
     prependWord w x (w.length + n) = x n :=
   Stream'.get_append_right n w x
 
-/-- From `w.length` on, the coordinates of `prependWord w x` are those of `x`, shifted by
-`w.length`. -/
+/-- From {lean}`w.length` on, the coordinates of {lean}`prependWord w x` are those of {lean}`x`,
+shifted by {lean}`w.length`. -/
 theorem prependWord_apply_of_le (h : w.length ≤ n) : prependWord w x n = x (n - w.length) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   simp
@@ -110,14 +127,14 @@ theorem prependWord_apply_length (w : List α) (x : ℕ → α) : prependWord w 
 theorem prependWord_nil (x : ℕ → α) : prependWord [] x = x :=
   Stream'.nil_append_stream x
 
-/-- Prepending `v ++ w` is prepending `w` and then `v`. -/
+/-- Prepending $`v ++ w` is prepending {lean}`w` and then {lean}`v`. -/
 @[simp]
 theorem prependWord_append (v w : List α) (x : ℕ → α) :
     prependWord (v ++ w) x = prependWord v (prependWord w x) :=
   Stream'.append_append_stream v w x
 
-/-- A point is recovered from its first `w.length` coordinates, here given by the word `w`, and
-its remaining coordinates. -/
+/-- A point is recovered from its first {lean}`w.length` coordinates, here given by the word
+{lean}`w`, and its remaining coordinates. -/
 theorem prependWord_eq_self (hy : ∀ i (h : i < w.length), y i = w[i]) :
     prependWord w (fun n => y (w.length + n)) = y := by
   ext n
@@ -134,7 +151,7 @@ theorem prependWord_inj : prependWord w x = prependWord w y ↔ x = y :=
   (prependWord_injective w).eq_iff
 
 /-- For any topology on the alphabet, prepending a word is continuous for the product topology on
-`ℕ → α`. -/
+$`\mathbb{N} \to \alpha`. -/
 @[fun_prop]
 theorem continuous_prependWord [TopologicalSpace α] (w : List α) :
     Continuous (prependWord w) := by
@@ -144,7 +161,7 @@ theorem continuous_prependWord [TopologicalSpace α] (w : List α) :
   · simpa only [prependWord_apply_of_le h] using continuous_apply _
 
 /-- For any measurable structure on the alphabet, prepending a word is measurable for the product
-σ-algebra on `ℕ → α`. -/
+σ-algebra on $`\mathbb{N} \to \alpha`. -/
 @[fun_prop]
 theorem measurable_prependWord [MeasurableSpace α] (w : List α) :
     Measurable (prependWord w) := by
@@ -155,8 +172,8 @@ theorem measurable_prependWord [MeasurableSpace α] (w : List α) :
 
 /-! ### Word cylinders -/
 
-/-- The cylinder of the word `w`: the set of points of `ℕ → α` that start with the letters of `w`,
-as the range of `prependWord w`. -/
+/-- The cylinder of the word {lean}`w`: the set of points of $`\mathbb{N} \to \alpha` that start
+with the letters of {lean}`w`, as the range of {lean}`prependWord w`. -/
 def wordCylinder (w : List α) : Set (ℕ → α) :=
   range (prependWord w)
 
@@ -168,8 +185,8 @@ theorem prependWord_mem_wordCylinder (w : List α) (x : ℕ → α) :
     prependWord w x ∈ wordCylinder w :=
   mem_range_self x
 
-/-- A point lies in the cylinder of `w` iff its first `w.length` coordinates are the letters of
-`w`, in order. -/
+/-- A point lies in the cylinder of {lean}`w` iff its first {lean}`w.length` coordinates are the
+letters of {lean}`w`, in order. -/
 theorem mem_wordCylinder_iff : y ∈ wordCylinder w ↔ ∀ i (h : i < w.length), y i = w[i] := by
   refine ⟨?_, fun hy => ⟨_, prependWord_eq_self hy⟩⟩
   rintro ⟨x, rfl⟩ i hi
@@ -191,7 +208,8 @@ theorem _root_.List.IsPrefix.wordCylinder_subset (h : v <+: w) :
   rw [prependWord_append]
   exact prependWord_mem_wordCylinder v _
 
-/-- If `y` starts with both words `v` and `w`, then one of them is a prefix of the other. -/
+/-- If {lean}`y` starts with both words {lean}`v` and {lean}`w`, then one of them is a prefix of the
+other. -/
 theorem prefix_or_prefix_of_mem_wordCylinder (hv : y ∈ wordCylinder v)
     (hw : y ∈ wordCylinder w) : v <+: w ∨ w <+: v := by
   rw [mem_wordCylinder_iff] at hv hw
@@ -223,7 +241,7 @@ theorem disjoint_wordCylinder_iff [Nonempty α] :
   · exact (wordCylinder_nonempty w).ne_empty (hd.eq_bot_of_ge h.wordCylinder_subset)
   · exact (wordCylinder_nonempty v).ne_empty (hd.eq_bot_of_le h.wordCylinder_subset)
 
-/-- The cylinder of `w` is the union of the cylinders of its one-letter extensions. -/
+/-- The cylinder of {lean}`w` is the union of the cylinders of its one-letter extensions. -/
 theorem iUnion_wordCylinder_append_singleton (w : List α) :
     ⋃ a, wordCylinder (w ++ [a]) = wordCylinder w := by
   refine Subset.antisymm (iUnion_subset fun a => (List.prefix_append w [a]).wordCylinder_subset)
@@ -235,8 +253,8 @@ theorem iUnion_wordCylinder_append_singleton (w : List α) :
   · obtain rfl : i = w.length := by simp at hi; omega
     simp
 
-/-- The points that start with `w` are those of the Mathlib cylinder of length `w.length` around
-any one of them. -/
+/-- The points that start with {lean}`w` are those of the Mathlib cylinder of length
+{lean}`w.length` around any one of them. -/
 theorem cylinder_eq_wordCylinder (hy : y ∈ wordCylinder w) : cylinder y w.length = wordCylinder w :=
   by
   ext z
@@ -249,8 +267,8 @@ theorem cylinder_prependWord_length (w : List α) (x : ℕ → α) :
     cylinder (prependWord w x) w.length = wordCylinder w :=
   cylinder_eq_wordCylinder (prependWord_mem_wordCylinder w x)
 
-/-- Mathlib's `res x n` lists the first `n` coordinates of `x` newest first, so its reverse is the
-word of the first `n` coordinates of `x`, read left to right. -/
+/-- Mathlib's {lean}`res x n` lists the first {lean}`n` coordinates of {lean}`x` newest first, so
+its reverse is the word of the first {lean}`n` coordinates of {lean}`x`, read left to right. -/
 theorem reverse_res (x : ℕ → α) (n : ℕ) : (res x n).reverse = List.ofFn fun i : Fin n => x i := by
   induction n with
   | zero => simp
@@ -258,8 +276,8 @@ theorem reverse_res (x : ℕ → α) (n : ℕ) : (res x n).reverse = List.ofFn f
     rw [List.ofFn_succ']
     simp [res_succ, ih]
 
-/-- The cylinder of the first `n` letters of `x`, read left to right, is Mathlib's cylinder of
-length `n` around `x`. -/
+/-- The cylinder of the first {lean}`n` letters of {lean}`x`, read left to right, is Mathlib's
+cylinder of length {lean}`n` around {lean}`x`. -/
 @[simp]
 theorem wordCylinder_reverse_res (x : ℕ → α) (n : ℕ) :
     wordCylinder (res x n).reverse = cylinder x n := by
@@ -267,20 +285,21 @@ theorem wordCylinder_reverse_res (x : ℕ → α) (n : ℕ) :
     mem_wordCylinder_iff.2 fun i hi => by simp [reverse_res]
   rw [← cylinder_eq_wordCylinder hx, List.length_reverse, res_length]
 
-/-- Points in the same cylinder of length `n` have the same word of their first `n` coordinates. -/
+/-- Points in the same cylinder of length {lean}`n` have the same word of their first {lean}`n`
+coordinates. -/
 theorem ofFn_eq_of_mem_cylinder (h : y ∈ cylinder x n) :
     (List.ofFn fun i : Fin n => y i) = List.ofFn fun i : Fin n => x i :=
   congrArg List.ofFn (funext fun i => h i i.isLt)
 
-/-- The word of the first `n` coordinates of `x`, followed by any point `y`, lies in the cylinder of
-length `n` around `x`. -/
+/-- The word of the first {lean}`n` coordinates of {lean}`x`, followed by any point {lean}`y`, lies
+in the cylinder of length {lean}`n` around {lean}`x`. -/
 theorem prependWord_ofFn_mem_cylinder (x y : ℕ → α) (n : ℕ) :
     prependWord (List.ofFn fun i : Fin n => x i) y ∈ cylinder x n := by
   rw [← wordCylinder_reverse_res, reverse_res]
   exact prependWord_mem_wordCylinder _ _
 
-/-- The first `w.length + n` coordinates of `prependWord w x`, newest first, are the first `n`
-coordinates of `x`, newest first, followed by the reversed word `w`. -/
+/-- The first {lean}`w.length + n` coordinates of {lean}`prependWord w x`, newest first, are the
+first {lean}`n` coordinates of {lean}`x`, newest first, followed by the reversed word {lean}`w`. -/
 @[simp]
 theorem res_prependWord_length_add (w : List α) (x : ℕ → α) (n : ℕ) :
     res (prependWord w x) (w.length + n) = res x n ++ w.reverse := by
@@ -292,19 +311,19 @@ theorem res_prependWord_length_add (w : List α) (x : ℕ → α) (n : ℕ) :
   | succ n ih => rw [← Nat.add_assoc, res_succ, ih, prependWord_apply_length_add, res_succ,
       List.cons_append]
 
-/-- Every list over a nonempty alphabet is the list `res x L.length` of the first coordinates,
-newest first, of some point `x`. -/
+/-- Every list over a nonempty alphabet is the list {forward_lean}`PiNat.res x (L : List α).length`
+of the first coordinates, newest first, of some point $`x`. -/
 theorem exists_res_eq [Nonempty α] (L : List α) : ∃ x : ℕ → α, res x L.length = L :=
   ⟨prependWord L.reverse fun _ => Classical.arbitrary α, by
     simpa using res_prependWord_length_add L.reverse (fun _ => Classical.arbitrary α) 0⟩
 
-/-- The cylinder of `w` as the intersection of the coordinate conditions it imposes. -/
+/-- The cylinder of {lean}`w` as the intersection of the coordinate conditions it imposes. -/
 theorem wordCylinder_eq_iInter (w : List α) :
     wordCylinder w = ⋂ i, ⋂ (h : i < w.length), (fun y : ℕ → α => y i) ⁻¹' {w[i]} := by
   ext y
   simp [mem_wordCylinder_iff]
 
-/-- Over a `T₁` alphabet, every word cylinder is closed in the product topology. -/
+/-- Over a $`T_1` alphabet, every word cylinder is closed in the product topology. -/
 theorem isClosed_wordCylinder [TopologicalSpace α] [T1Space α] (w : List α) :
     IsClosed (wordCylinder w) := by
   rw [wordCylinder_eq_iInter]
@@ -332,28 +351,29 @@ theorem measurableSet_wordCylinder [MeasurableSpace α] [MeasurableSingletonClas
   exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
     measurableSet_singleton _ |>.preimage (measurable_pi_apply i)
 
-/-- `prependWord w` is a topological embedding: its inverse on `wordCylinder w` forgets the first
-`w.length` coordinates. -/
+/-- {lean}`prependWord w` is a topological embedding: its inverse on {lean}`wordCylinder w` forgets
+the first {lean}`w.length` coordinates. -/
 theorem isEmbedding_prependWord [TopologicalSpace α] (w : List α) :
     IsEmbedding (prependWord w) :=
   IsEmbedding.of_leftInverse (f := fun y n => y (w.length + n))
     (fun x => funext fun n => prependWord_apply_length_add w x n)
     (continuous_pi fun _ => continuous_apply _) (continuous_prependWord w)
 
-/-- Over a discrete alphabet, `prependWord w` is an open embedding onto the clopen set
-`wordCylinder w`. -/
+/-- Over a discrete alphabet, {lean}`prependWord w` is an open embedding onto the clopen set
+{lean}`wordCylinder w`. -/
 theorem isOpenEmbedding_prependWord [TopologicalSpace α] [DiscreteTopology α] (w : List α) :
     IsOpenEmbedding (prependWord w) :=
   ⟨isEmbedding_prependWord w, isOpen_wordCylinder w⟩
 
-/-- Over a `T₁` alphabet, `prependWord w` is a closed embedding onto `wordCylinder w`. -/
+/-- Over a $`T_1` alphabet, {lean}`prependWord w` is a closed embedding onto {lean}`wordCylinder w`.
+-/
 theorem isClosedEmbedding_prependWord [TopologicalSpace α] [T1Space α] (w : List α) :
     IsClosedEmbedding (prependWord w) :=
   ⟨isEmbedding_prependWord w, isClosed_wordCylinder w⟩
 
-/-- Let the words `c m` increase in the prefix order, with lengths tending to infinity. Then any
-points `γ m ∈ wordCylinder (c m)` converge: eventually every coordinate of `γ m` is the letter
-that the words spell out at that position. -/
+/-- Let the words $`c(m)` increase in the prefix order, with lengths tending to infinity. Then any
+points $`\gamma(m) \in \operatorname{wordCylinder}(c(m))` converge: eventually every coordinate of
+$`\gamma m` is the letter that the words spell out at that position. -/
 theorem exists_tendsto_of_mem_wordCylinder [TopologicalSpace α] {c : ℕ → List α}
     (hc : ∀ m, c m <+: c (m + 1)) (hlen : Filter.Tendsto (fun m ↦ (c m).length) .atTop .atTop)
     {γ : ℕ → ℕ → α} (hγ : ∀ m, γ m ∈ wordCylinder (c m)) :
@@ -368,10 +388,10 @@ theorem exists_tendsto_of_mem_wordCylinder [TopologicalSpace α] {c : ℕ → Li
   rw [mem_wordCylinder_iff.1 (hγ m) j hm]
   exact (hmono hNm).getElem (hN j)
 
-/-- Over a discrete alphabet, a map `φ` of `ℕ → α` into a pseudometric space is continuous if it
-is the uniform limit of approximations `F n` such that `F n x` depends only on the first `n`
-coordinates `res x n` of `x`: `F n x` lies within `ε n` of `φ x` for every `x`, and `ε n` tends
-to `0`. -/
+/-- Over a discrete alphabet, a map {lean}`φ` of $`\mathbb{N} \to \alpha` into a pseudometric space
+is continuous if it is the uniform limit of approximations $`F(n)` such that $`F(n, x)` depends only
+on the first $`n` coordinates {forward_lean}`res x n` of $`x`: $`F(n, x)` lies within
+$`\varepsilon n` of $`\varphi x` for every $`x`, and $`\varepsilon n` tends to $`0`. -/
 theorem continuous_of_res_eq_of_dist_le [TopologicalSpace α] [DiscreteTopology α] {X : Type*}
     [PseudoMetricSpace X] {F : ℕ → (ℕ → α) → X} {φ : (ℕ → α) → X} {ε : ℕ → ℝ}
     (hF : ∀ n x y, res x n = res y n → F n x = F n y) (h : ∀ n x, dist (F n x) (φ x) ≤ ε n)
@@ -387,14 +407,15 @@ theorem continuous_of_res_eq_of_dist_le [TopologicalSpace α] [DiscreteTopology 
 
 /-! ### The coordinate flip of Cantor space -/
 
-/-- The bit flip `TauCeti.bitFlip i` is continuous for the product topology on `ι → Bool`. -/
+/-- The bit flip {lean}`TauCeti.bitFlip i` is continuous for the product topology on
+{lean}`ι → Bool`. -/
 theorem _root_.TauCeti.continuous_bitFlip {ι : Type*} [DecidableEq ι] (i : ι) :
     Continuous (TauCeti.bitFlip i) := by
   rw [show ⇑(TauCeti.bitFlip i) = fun x ↦ update x i (!x i) from funext (TauCeti.bitFlip_apply i)]
   exact continuous_id.update i (continuous_of_discreteTopology.comp (continuous_apply i))
 
-/-- The homeomorphism of Cantor space `ℕ → Bool` negating the `n`-th coordinate: the bit flip
-`TauCeti.bitFlip n`, which is continuous in both directions. -/
+/-- The homeomorphism of Cantor space {lean}`ℕ → Bool` negating the {lean}`n`-th coordinate: the bit
+flip {lean}`TauCeti.bitFlip n`, which is continuous in both directions. -/
 def flipAt (n : ℕ) : (ℕ → Bool) ≃ₜ (ℕ → Bool) where
   toEquiv := TauCeti.bitFlip n
   continuous_toFun := TauCeti.continuous_bitFlip n
@@ -413,8 +434,9 @@ theorem symm_flipAt (n : ℕ) : (flipAt n).symm = flipAt n :=
 theorem flipAt_involutive (n : ℕ) : Involutive (flipAt n) :=
   TauCeti.bitFlip_bitFlip n
 
-/-- The coordinate flip at `n` pulls the cylinder of `w` back to the cylinder of `w` with its
-`n`-th letter negated; when `w.length ≤ n` the cylinder is unchanged. -/
+/-- The coordinate flip at {lean}`n` pulls the cylinder of {lean}`w` back to the cylinder of
+{lean}`w` with its {lean}`n`-th letter negated; when {lean}`w.length ≤ n` the cylinder is unchanged.
+-/
 theorem preimage_flipAt_wordCylinder (n : ℕ) (w : List Bool) :
     flipAt n ⁻¹' wordCylinder w = wordCylinder (w.modify n not) := by
   ext y
@@ -424,14 +446,14 @@ theorem preimage_flipAt_wordCylinder (n : ℕ) (w : List Bool) :
   · simp [Bool.not_eq_eq_eq_not]
   · simp [h, Ne.symm h]
 
-/-- The coordinate flip at `n` maps the cylinder of `w` onto the cylinder of `w` with its `n`-th
-letter negated; when `w.length ≤ n` the cylinder is unchanged. -/
+/-- The coordinate flip at {lean}`n` maps the cylinder of {lean}`w` onto the cylinder of {lean}`w`
+with its {lean}`n`-th letter negated; when {lean}`w.length ≤ n` the cylinder is unchanged. -/
 theorem image_flipAt_wordCylinder (n : ℕ) (w : List Bool) :
     flipAt n '' wordCylinder w = wordCylinder (w.modify n not) := by
   rw [Homeomorph.image_eq_preimage_symm, symm_flipAt, preimage_flipAt_wordCylinder]
 
-/-- The coordinate flip at `s.length` exchanges `prependWord (s ++ [b]) x` and
-`prependWord (s ++ [!b]) x`. -/
+/-- The coordinate flip at {lean}`s.length` exchanges {lean}`prependWord (s ++ [b]) x` and
+{lean}`prependWord (s ++ [!b]) x`. -/
 theorem flipAt_prependWord_append_singleton (s : List Bool) (b : Bool) (x : ℕ → Bool) :
     flipAt s.length (prependWord (s ++ [b]) x) = prependWord (s ++ [!b]) x := by
   ext m
@@ -444,8 +466,8 @@ theorem flipAt_prependWord_append_singleton (s : List Bool) (b : Bool) (x : ℕ 
       obtain ⟨k, rfl⟩ : ∃ j, k = j + 1 := Nat.exists_eq_add_one.2 (by omega)
       simp [prependWord_apply_of_le]
 
-/-- The coordinate flip at `s.length` maps the cylinder of `s ++ [b]` onto the cylinder of
-`s ++ [!b]`, exchanging the two halves of the cylinder of `s`. -/
+/-- The coordinate flip at {lean}`s.length` maps the cylinder of $`s ++ [b]` onto the cylinder of
+{lean}`s ++ [!b]`, exchanging the two halves of the cylinder of {lean}`s`. -/
 theorem image_flipAt_wordCylinder_append_singleton (s : List Bool) (b : Bool) :
     flipAt s.length '' wordCylinder (s ++ [b]) = wordCylinder (s ++ [!b]) := by
   rw [← range_prependWord, ← range_comp]

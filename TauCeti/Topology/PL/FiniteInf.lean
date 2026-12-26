@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.PL.Map
 
+set_option doc.verso true
+
 /-!
 # Finite minima of affine functionals
 
@@ -16,7 +18,7 @@ This is the chart calculation used by the inverse of a barycentric stellar ident
 amount transferred from a starred face is its least barycentric coordinate.
 
 The construction is the standard polyhedral decomposition from Rourke--Sanderson,
-*Introduction to Piecewise-Linear Topology*, Chapter 1.  It supplies the affine charts needed
+_Introduction to Piecewise-Linear Topology_, Chapter 1.  It supplies the affine charts needed
 for PL compatibility of barycentric stellar identifications.
 -/
 
@@ -28,7 +30,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
 namespace Finset
 
-/-- The cell on which the affine functional indexed by `i` is a minimum on `s`. -/
+/-- The cell on which the affine functional indexed by {lean}`i` is a minimum on {lean}`s`. -/
 def infCell {ι : Type*} (s : Finset ι) (f : ι → (E →ᴬ[ℝ] ℝ)) (i : s) : Set E :=
   {x | ∀ j ∈ s, f i x ≤ f j x}
 

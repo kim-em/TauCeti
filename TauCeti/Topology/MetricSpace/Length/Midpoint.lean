@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic segments through a midpoint
 
-A point `m` with `d(x, m) = d(m, y) = d(x, y) / 2` is a midpoint of `x` and `y`. Running a geodesic
-segment from `x` to `m` and then one from `m` to `y`, each at double speed, gives a geodesic segment
-from `x` to `y`. So in a geodesic space every midpoint of two points is the point at time `1 / 2` of
-a geodesic segment joining them, even when, as in a circle, the two points have several midpoints.
-This is how a condition on all geodesic segments, such as the comparison inequality of a CAT(0)
-space, reaches every midpoint.
+A point $`m` with $`d(x, m) = d(m, y) = d(x, y) / 2` is a midpoint of $`x` and $`y`. Running a
+geodesic segment from $`x` to $`m` and then one from $`m` to $`y`, each at double speed, gives a
+geodesic segment from $`x` to $`y`. So in a geodesic space every midpoint of two points is the point
+at time $`1 / 2` of a geodesic segment joining them, even when, as in a circle, the two points have
+several midpoints. This is how a condition on all geodesic segments, such as the comparison
+inequality of a CAT(0) space, reaches every midpoint.
 
 ## Main statements
 
-* `TauCeti.IsGeodesicSegment.trans`: two geodesic segments meeting at a midpoint concatenate to a
-  geodesic segment.
-* `TauCeti.IsGeodesicSpace.exists_isGeodesicSegment_apply_half_eq`: in a geodesic space every
-  midpoint of `x` and `y` is the point at time `1 / 2` of a geodesic segment from `x` to `y`.
+* {forward}`TauCeti.IsGeodesicSegment.trans`: two geodesic segments meeting at a midpoint
+  concatenate to a geodesic segment.
+* {forward}`TauCeti.IsGeodesicSpace.exists_isGeodesicSegment_apply_half_eq`: in a geodesic space
+  every midpoint of $`x` and $`y` is the point at time $`1 / 2` of a geodesic segment from $`x` to
+  $`y`.
 -/
 
 public section
@@ -33,9 +37,10 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] {α β : ℝ → X} {x y m : X}
 
-/-- **Concatenation of geodesic segments at a midpoint.** If `m` is a midpoint of `x` and `y`,
-running a geodesic segment `α` from `x` to `m` and then a geodesic segment `β` from `m` to `y`, each
-at double speed as in `Path.trans`, gives a geodesic segment from `x` to `y`. -/
+/-- *Concatenation of geodesic segments at a midpoint.* If {lean}`m` is a midpoint of {lean}`x` and
+{lean}`y`, running a geodesic segment {lean}`α` from {lean}`x` to {lean}`m` and then a geodesic
+segment {lean}`β` from {lean}`m` to {lean}`y`, each at double speed as in {name}`Path.trans`, gives
+a geodesic segment from {lean}`x` to {lean}`y`. -/
 theorem IsGeodesicSegment.trans (hα : IsGeodesicSegment α x m) (hβ : IsGeodesicSegment β m y)
     (hx : dist x m = dist x y / 2) (hy : dist m y = dist x y / 2) :
     IsGeodesicSegment (fun t => if t ≤ 1 / 2 then α (2 * t) else β (2 * t - 1)) x y := by
@@ -61,9 +66,9 @@ theorem IsGeodesicSegment.trans (hα : IsGeodesicSegment α x m) (hβ : IsGeodes
       abs_of_nonpos (by linarith)]
     linarith
 
-/-- In a geodesic space every midpoint `m` of `x` and `y`, a point with
-`d(x, m) = d(m, y) = d(x, y) / 2`, is the point at time `1 / 2` of a geodesic segment from `x` to
-`y`. -/
+/-- In a geodesic space every midpoint {lean}`m` of {lean}`x` and {lean}`y`, a point with
+$`d(x, m) = d(m, y) = d(x, y) / 2`, is the point at time $`1 / 2` of a geodesic segment from
+{lean}`x` to {lean}`y`. -/
 theorem IsGeodesicSpace.exists_isGeodesicSegment_apply_half_eq [IsGeodesicSpace X]
     (hx : dist x m = dist x y / 2) (hy : dist m y = dist x y / 2) :
     ∃ γ : ℝ → X, IsGeodesicSegment γ x y ∧ γ (1 / 2) = m := by

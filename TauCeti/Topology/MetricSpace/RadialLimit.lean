@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A radial limit and shrinking sphere images determine a puncture limit
@@ -17,14 +20,14 @@ those images is explicit: the real-valued diameter of an unbounded set has junk 
 
 This is the metric step in continuous removal of isolated singularities, separating radial
 convergence from the estimates controlling angular oscillation. The general form,
-`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_comp_of_tendsto_diam_image_inter_sphere`, works in any
-metric source and any pseudo-metric target, for approach within any set `s`, along any path in `s`
-meeting every small sphere; only the parts of the spheres inside `s` enter. Its radial form
-`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_radial_of_tendsto_diam_image_inter_sphere` specialises
-it to a ray in `s` in a real normed space. Taking `s` to be the whole space gives
-`TauCeti.tendsto_nhdsNE_of_tendsto_comp_of_tendsto_diam_image_sphere` and
-`TauCeti.tendsto_nhdsNE_of_tendsto_radial_of_tendsto_diam_image_sphere`. Approach within a closed
-half-plane is the case needed at a boundary puncture, where the spheres are replaced by
+{forward}`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_comp_of_tendsto_diam_image_inter_sphere`, works
+in any metric source and any pseudo-metric target, for approach within any set $`s`, along any path
+in $`s` meeting every small sphere; only the parts of the spheres inside $`s` enter. Its radial form
+{forward}`TauCeti.tendsto_nhdsWithin_diff_of_tendsto_radial_of_tendsto_diam_image_inter_sphere`
+specialises it to a ray in $`s` in a real normed space. Taking $`s` to be the whole space gives
+{forward}`TauCeti.tendsto_nhdsNE_of_tendsto_comp_of_tendsto_diam_image_sphere` and
+{forward}`TauCeti.tendsto_nhdsNE_of_tendsto_radial_of_tendsto_diam_image_sphere`. Approach within a
+closed half-plane is the case needed at a boundary puncture, where the spheres are replaced by
 half-circles.
 -/
 
@@ -36,9 +39,10 @@ open Bornology Filter Metric Set Topology
 
 variable {E F : Type*} [PseudoMetricSpace F]
 
-/-- Convergence along any path in `s` meeting every small sphere about a point, and vanishing
-diameters of the bounded images of the parts of those spheres inside `s`, imply convergence at the
-point within `s`. No continuity of the map, the path, or value at the point is required. -/
+/-- Convergence along any path in {lean}`s` meeting every small sphere about a point, and vanishing
+diameters of the bounded images of the parts of those spheres inside {lean}`s`, imply convergence at
+the point within {lean}`s`. No continuity of the map, the path, or value at the point is required.
+-/
 theorem tendsto_nhdsWithin_diff_of_tendsto_comp_of_tendsto_diam_image_inter_sphere
     [MetricSpace E] {u : E → F} {s : Set E} {a : E} {c : ℝ → E} {q : F}
     (hc : ∀ᶠ t in 𝓝[>] (0 : ℝ), c t ∈ s ∩ sphere a t)
@@ -70,9 +74,9 @@ theorem tendsto_nhdsNE_of_tendsto_comp_of_tendsto_diam_image_sphere [MetricSpace
     tendsto_nhdsWithin_diff_of_tendsto_comp_of_tendsto_diam_image_inter_sphere (s := univ)
       (by simpa using hc) hr (by simpa using hb) (by simpa using hd)
 
-/-- Convergence along one radius lying in `s` near the point, and vanishing diameters of the
-bounded images of the parts of small spheres inside `s`, imply convergence at the point within
-`s`. No continuity of the map or value at the point is required. -/
+/-- Convergence along one radius lying in {lean}`s` near the point, and vanishing diameters of the
+bounded images of the parts of small spheres inside {lean}`s`, imply convergence at the point within
+{lean}`s`. No continuity of the map or value at the point is required. -/
 theorem tendsto_nhdsWithin_diff_of_tendsto_radial_of_tendsto_diam_image_inter_sphere
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : E → F} {s : Set E} {a v : E} {q : F} (hv : v ≠ 0)

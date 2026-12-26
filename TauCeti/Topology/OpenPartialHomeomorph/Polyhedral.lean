@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.PL.Preimage
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
+set_option doc.verso true
+
 /-!
 # Polyhedral overlaps of compact chart patches
 
@@ -18,7 +20,7 @@ may be different, and no manifold structure on the underlying Hausdorff space is
 This is the local intersection calculation needed to fit polyhedral chart triangulations
 together. In particular, the transition is used only on its actual source.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Corollary 2.3
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Corollary 2.3
 and Chapter 2, pp. 13--14 (convex cells).
 -/
 

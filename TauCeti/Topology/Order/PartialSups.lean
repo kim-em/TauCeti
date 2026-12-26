@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Order.PartialSups
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Running maxima of sublinear sequences
 
-If a real sequence `f` grows sublinearly, `f n / n → 0`, then so do its running maxima
-`partialSups f n = max (f 0) … (f n)`. This lets a sublinear bound valid at each index be used
-uniformly over all indices up to `n`, as in binomial expansions.
+If a real sequence $`f` grows sublinearly, $`f n / n \to 0`, then so do its running maxima
+$`\operatorname{partialSups}(f, n) = \max(f(0)) \ldots (f(n))`. This lets a sublinear bound valid at
+each index be used uniformly over all indices up to $`n`, as in binomial expansions.
 
 ## Main results
 
-* `Filter.Tendsto.partialSups_div`: `f n / n → 0` implies `partialSups f n / n → 0`.
+* {forward}`Filter.Tendsto.partialSups_div`: $`f n / n \to 0` implies
+  $`\operatorname{partialSups}(f, n) / n \to 0`.
 -/
 
 public section
@@ -26,8 +30,8 @@ open Filter Topology
 
 namespace Filter.Tendsto
 
-/-- The running maxima of a sublinear real sequence are sublinear: if `f n / n → 0`, then
-`partialSups f n / n → 0`. -/
+/-- The running maxima of a sublinear real sequence are sublinear: if $`f n / n \to 0`, then
+$`\operatorname{partialSups}(f, n) / n \to 0`. -/
 theorem partialSups_div {f : ℕ → ℝ} (hf : Tendsto (fun n => f n / n) atTop (𝓝 0)) :
     Tendsto (fun n => partialSups f n / n) atTop (𝓝 0) := by
   rw [Metric.tendsto_atTop] at hf ⊢

@@ -11,6 +11,8 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.MetricSpace.Kuratowski
 
+set_option doc.verso true
+
 /-!
 # Metrizability from weighted coordinates
 

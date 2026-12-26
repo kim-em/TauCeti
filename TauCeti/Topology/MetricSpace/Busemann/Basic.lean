@@ -9,17 +9,19 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.UniformSpace.Dini
 public import TauCeti.Topology.MetricSpace.Length
 
+set_option doc.verso true
+
 /-!
 # Busemann functions of geodesic rays
 
-For an isometric ray, the distance approximants `t - dist (γ t) x` converge monotonically to
-a 1-Lipschitz function, uniformly on compact sets. In a proper geodesic space, the function
-increases by exactly the radius at some point of each sphere. The sum for the two orientations
-of an isometric line is nonpositive and vanishes on the line.
+For an isometric ray, the distance approximants $`t - \operatorname{dist}(\gamma(t), x)` converge
+monotonically to a 1-Lipschitz function, uniformly on compact sets. In a proper geodesic space, the
+function increases by exactly the radius at some point of each sphere. The sum for the two
+orientations of an isometric line is nonpositive and vanishes on the line.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 2.3 and Lemma 2.14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 2.3 and Lemma 2.14.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -33,7 +35,7 @@ namespace TauCeti
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- The positive-sign distance approximant for the ray `γ`. -/
+/-- The positive-sign distance approximant for the ray {lean}`γ`. -/
 def busemannApprox (γ : Ici (0 : ℝ) → X) (t : Ici (0 : ℝ)) (x : X) : ℝ :=
   (t : ℝ) - dist (γ t) x
 

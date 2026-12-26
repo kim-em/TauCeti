@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.MetricSpace.DiscreteEnergy.Basic
 import TauCeti.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting vertices of discrete paths
@@ -16,13 +19,15 @@ its discrete energy, when the retained vertices keep their original times. This 
 energy estimate for the vertex-forgetting maps between finite-dimensional approximations
 of fixed-endpoint path spaces. No geodesic interpolation or mesh condition is needed.
 
-`discreteEnergy_comp_le` covers arbitrary increasing subsequences, including those
-that discard endpoints. `discreteEnergyForgetMap` restricts endpoint-preserving selections
-to continuous maps of the existing open energy carriers. These maps preserve identities
-and composition, so different subdivisions are related by maps rather than identified.
+{forward (full := TauCeti.discreteEnergy_comp_le)}`discreteEnergy_comp_le` covers arbitrary
+increasing subsequences, including those that discard endpoints.
+{forward (full := TauCeti.discreteEnergyForgetMap)}`discreteEnergyForgetMap` restricts
+endpoint-preserving selections to continuous maps of the existing open energy carriers. These maps
+preserve identities and composition, so different subdivisions are related by maps rather than
+identified.
 
-The estimate is the discrete Cauchy–Schwarz argument in J. Milnor, *Morse Theory*, §16,
-with energy normalized by a factor of `½`. We use Mathlib's interval triangle inequality
+The estimate is the discrete Cauchy–Schwarz argument in J. Milnor, _Morse Theory_, §16,
+with energy normalized by a factor of $`\frac{1}{2}`. We use Mathlib's interval triangle inequality
 and Engel form of Cauchy–Schwarz, and sum the estimates over the disjoint coarse edges.
 -/
 
@@ -39,7 +44,7 @@ section Metric
 variable [PseudoMetricSpace M]
 
 /-- The energy of the single edge joining the ends of a finite metric chain is no
-larger than the sum of its edge energies. The sum here omits the normalization `½`. -/
+larger than the sum of its edge energies. The sum here omits the normalization $`\frac{1}{2}`. -/
 theorem dist_sq_div_le_sum_Ico (t : ℕ → ℝ) (x : ℕ → M) {a b : ℕ} (hab : a ≤ b)
     (ht : StrictMonoOn t (Set.Icc a b)) :
     dist (x a) (x b) ^ 2 / (t b - t a) ≤
@@ -226,7 +231,7 @@ theorem discreteEnergyForgetMap_apply {t : Fin (n + 2) → ℝ} (ht : StrictMono
 
 /-- The identity selection induces the identity on the strict energy sublevel.
 
-The time tuple `t ∘ RelEmbedding.refl _` is definitionally `t`, so the source and
+The time tuple {lean}`t ∘ RelEmbedding.refl (· ≤ ·)` is definitionally {lean}`t`, so the source and
 target sublevels coincide. -/
 @[simp]
 theorem discreteEnergyForgetMap_refl {t : Fin (n + 2) → ℝ} (ht : StrictMono t)
@@ -241,7 +246,7 @@ theorem discreteEnergyForgetMap_refl {t : Fin (n + 2) → ℝ} (ht : StrictMono 
 
 /-- The continuous sublevel maps commute with further vertex-forgetting.
 
-The time tuples `(t ∘ r) ∘ s` and `t ∘ (s.trans r)` are definitionally equal, so
+The time tuples $`(t \circ r) \circ s` and {lean}`t ∘ (s.trans r)` are definitionally equal, so
 both sides have the same target sublevel. -/
 @[simp]
 theorem discreteEnergyForgetMap_trans {t : Fin (n + 2) → ℝ} (ht : StrictMono t)

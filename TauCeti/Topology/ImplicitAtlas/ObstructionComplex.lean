@@ -19,45 +19,47 @@ set_option doc.verso true
 Let $`\Gamma_{\alpha}` be finite groups acting on finite-dimensional real vector spaces
 $`E_{\alpha}`, the isotropy groups and obstruction spaces of an implicit atlas, and let $`B` be a
 finite set of indices, with $`\Gamma_B = \prod_{\alpha \in B} \Gamma_{\alpha}` acting on
-`E_B = ⊕_(α ∈ B) E_α` ({name}`Representation.externalPi`) of dimension $`m_B`. Pardon's *obstruction
-complex* is the complex of invariant relative chains
+$`E_B = \bigoplus_{\alpha \in B} E_{\alpha}` ({name}`Representation.externalPi`) of dimension
+$`m_B`. Pardon's *obstruction complex* is the complex of invariant relative chains
 
-`B_B^q = C_(m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)`
+$`B_B^q = C_{m_B - q}(E_B, E_B \setminus 0; o_{E_B}^\vee)^{\Gamma_B}`
 
-with coefficients in the dual `o_(E_B)^∨` of the orientation line of $`E_B`
+with coefficients in the dual $`o_{E_B}^\vee` of the orientation line of $`E_B`
 ({forward}`TauCeti.ImplicitAtlas.obstructionComplex`). The global obstruction trace of the virtual
 cochain complex of an atlas of virtual dimension $`d` lands in the same invariant chains in the
 cochain degrees $`d + m_B - \cdot`, and the virtual fundamental class is read off from it through
 $`H^0(B_B)`. The invariant chains in the cochain degrees $`n - \cdot`, for any integer $`n`, are the
-value of `TauCeti.ImplicitAtlas.invariantChainsFunctor ρ k B n` on the obstruction pair
-`TauCeti.ImplicitAtlas.obstructionPair ρ B`, and the results below are stated for every $`n`.
+value of {name}`TauCeti.ImplicitAtlas.invariantChainsFunctor` at $`\rho`, $`k`, $`B` and $`n` on the
+obstruction pair {forward}`TauCeti.ImplicitAtlas.obstructionPair` of $`\rho` and $`B`, and the
+results below are stated for every $`n`.
 
 When the orders of the $`\Gamma_{\alpha}` are units of the coefficient ring $`k`, the invariant
 chains of $`(E_B, E_B \setminus 0)` have homology only in the degree $`m_B`, where it is the top
-local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)`: $`\Gamma_B` acts trivially on it, because an
-element reversing the orientation of $`E_B` acts by $`-1` on both the pair and the dual coefficients
+local homology $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)`: $`\Gamma_B` acts trivially on it,
+because an element reversing the orientation of $`E_B` acts by $`-1` on both the pair and the dual
+coefficients
 ({module}`TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.InvariantChains`). Placed in
 cochain degrees, this says:
 
 * $`B_B` has cohomology only in degree $`0`
   ({forward}`TauCeti.ImplicitAtlas.isZero_homology_obstructionComplex`),
-* where it is `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)`
+* where it is $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)`
   ({forward}`TauCeti.ImplicitAtlas.obstructionComplexHomologyZeroIso`), a copy of the dual
-  orientation line `o_(E_B)^∨`
+  orientation line $`o_{E_B}^\vee`
   ({forward}`TauCeti.ImplicitAtlas.obstructionComplexHomologyZeroIsoCoefficients`), so an invertible
   $`k`-module ({forward}`TauCeti.ImplicitAtlas.invertible_homology_zero_obstructionComplex`).
 
 The invariant chains in the cochain degrees $`n + d - \cdot` are the native shift by $`-d` of those
 in the degrees $`n - \cdot`, naturally in the pair, through the sign $`(-1)^{d (q - d)}` in degree
 $`q` ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). For $`n = m_B` this compares
-the target `T_B^q = C_(d + m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)` of the global obstruction trace
-with the shift $`B_B[-d]`. The sign is $`+1` in degree $`q = d`, and there the comparison is the
-identity of the top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)` through the identifications of
-$`H^d(T_B)` and $`H^0(B_B)` with it
+the target $`T_B^q = C_{d + m_B - q}(E_B, E_B \setminus 0; o_{E_B}^\vee)^{\Gamma_B}` of the global
+obstruction trace with the shift $`B_B[-d]`. The sign is $`+1` in degree $`q = d`, and there the
+comparison is the identity of the top local homology $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)`
+through the identifications of $`H^d(T_B)` and $`H^0(B_B)` with it
 ({forward (full := TauCeti.ImplicitAtlas.homologyMap_invariantChainsFunctorReindexIso_hom_app_obstructionPair_comp_shiftIso_hom_app)}`homologyMap_invariantChainsFunctorReindexIso_hom_app_obstructionPair_comp_shiftIso_hom_app`).
 
-*The generator $`[E_B]`.* The top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)` has the
-canonical class `z ⊗ z^∨` of a local orientation $`z` of $`E_B` paired with its dual
+*The generator $`[E_B]`.* The top local homology $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)` has
+the canonical class $`z \otimes z^\vee` of a local orientation $`z` of $`E_B` paired with its dual
 ({name}`TauCeti.dualOrientationClass`), which does not depend on $`z`: reversing $`z` reverses both
 factors. Its preimage is the generator $`[E_B]` of $`H^0(B_B)`
 ({forward}`TauCeti.ImplicitAtlas.obstructionComplexGenerator`), and $`H^0(B_B)` is canonically a
@@ -71,7 +73,8 @@ $`\varepsilon_B(x) \cdot [E_B]`
 $`H^0(B_B)` ({forward}`TauCeti.ImplicitAtlas.obstructionComplexHomologyZeroBasis`). In terms of an
 orientation $`\omega` of $`E_B`, the class $`[E_B]` is the preimage, under the local homology
 isomorphism selected by $`\omega`, of the trivialization
-`Orientation.baseChangeOrientationModuleEquiv k ω` of $`k \otimes o_{E_B}`, for every $`\omega`
+{name}`Orientation.baseChangeOrientationModuleEquiv` of $`k \otimes o_{E_B}` at $`k` and $`\omega`,
+for every $`\omega`
 ({forward}`TauCeti.ImplicitAtlas.obstructionComplexHomologyZeroIso_hom_obstructionComplexGenerator`).
 When $`m_B > 0` this trivialization is the dual of the local orientation selected by $`\omega`
 ({name}`Orientation.localHomologyIso_inv_one`). It is not an average: $`\Gamma_B` acts trivially on
@@ -82,14 +85,15 @@ All of this holds for the empty set $`B = \emptyset` too, where $`E_B = 0`. Then
 $`B_B^0 = C_0(0, \emptyset)` is $`k`, and $`[E_B]` is the class of the point with coefficient the
 dual of the point class of $`o_0`. For vector spaces, the cross product of the canonical classes,
 with coefficients carried by the identification of dual orientation lines induced by the cross
-product itself (`TauCeti.dualOrientationModuleCross`), is the canonical class of the product, and
-the identifications with $`k` multiply
-(`TauCeti.singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOrientationClass`,
-`dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross`). The
-comparison of that identification with the product of orientations
-(`TauCeti.LocalOrientation.tensorIso`) is not treated, nor is the compatibility of $`[E_B]` with the
-product by $`[E_{B' \setminus B}]` for $`B \subseteq B'`, through the identification
-$`E_B \times E_{B' \setminus B} \simeq E_{B'}`.
+product itself
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.DualLine")}`TauCeti.dualOrientationModuleCross`),
+is the canonical class of the product, and the identifications with $`k` multiply
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.DualLine")}`TauCeti.singularHomologyCoefficientMap_singularHomologyComplZeroPairCross_dualOrientationClass`,
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.DualLine")}`TauCeti.dualOrientationEquivSelf_singularHomologyCoefficientMap_singularHomologyComplZeroPairCross`).
+The comparison of that identification with the product of orientations
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Tensor")}`TauCeti.LocalOrientation.tensorIso`)
+is not treated, nor is the compatibility of $`[E_B]` with the product by $`[E_{B' \setminus B}]` for
+$`B \subseteq B'`, through the identification $`E_B \times E_{B' \setminus B} \simeq E_{B'}`.
 
 ## References
 
@@ -116,7 +120,7 @@ variable {A : Type u} {Γ : A → Type u} [∀ α, Group (Γ α)]
 
 /-- *The obstruction pair* $`(E_B, E_B \setminus 0)` of a finite set {lean}`B` of indices, with the
 action of $`\Gamma_B = \prod_{\alpha \in B} \Gamma_{\alpha}` through the external direct sum
-`E_B = ⊕_(α ∈ B) E_α` of the obstruction representations. -/
+$`E_B = \bigoplus_{\alpha \in B} E_{\alpha}` of the obstruction representations. -/
 abbrev obstructionPair (B : Finset A) : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u} :=
   (Representation.externalPi fun α : B ↦ ρ α).complZeroPairAction
 
@@ -124,8 +128,9 @@ variable (k : Type u) [CommRing k]
 
 /-- *The obstruction complex* $`B_B` of a finite set {lean}`B` of indices (Pardon, Definition
 4.2.4): the complex of invariant relative chains
-`B_B^q = C_(m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)`, $`m_B = \dim E_B`, with coefficients in the
-dual orientation line of $`E_B`, as a cochain complex with the singular boundary as differential.
+$`B_B^q = C_{m_B - q}(E_B, E_B \setminus 0; o_{E_B}^\vee)^{\Gamma_B}`, $`m_B = \dim E_B`, with
+coefficients in the dual orientation line of $`E_B`, as a cochain complex with the singular boundary
+as differential.
 -/
 def obstructionComplex (B : Finset A) : CochainComplex (ModuleCat.{u} k) ℤ :=
   (invariantChainsFunctor ρ k B (finrank ℝ ((α : B) → E α))).obj (obstructionPair ρ B)
@@ -156,8 +161,8 @@ theorem isZero_homology_invariantChainsFunctor_obj_obstructionPair (B : Finset A
   · exact (HomologicalComplex.extend_exactAt _ _ q fun i hi ↦ h ⟨i, hi⟩).isZero_homology
 
 include hΓ in
-/-- *The cohomology of the invariant chains of the obstruction pair in degree $`n - m_B`* is the
-top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)` of $`E_B` at the origin, through the
+/-- *The cohomology of the invariant chains of the obstruction pair in degree $`n - m_B`* is the top
+local homology $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)` of $`E_B` at the origin, through the
 inclusion of the invariant chains. -/
 def invariantChainsFunctorObstructionPairHomologyIso (B : Finset A) (n : ℤ) {q : ℤ}
     (hq : n - finrank ℝ ((α : B) → E α) = q) :
@@ -207,8 +212,8 @@ theorem isZero_homology_obstructionComplex (B : Finset A) {q : ℤ} (hq : q ≠ 
 
 include hΓ in
 /-- *The cohomology of the obstruction complex in degree $`0`* is the top local homology
-`H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)` of $`E_B` at the origin, with coefficients in the dual
-orientation line, through the inclusion of the invariant chains. -/
+$`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)` of $`E_B` at the origin, with coefficients in the
+dual orientation line, through the inclusion of the invariant chains. -/
 def obstructionComplexHomologyZeroIso (B : Finset A) :
     (obstructionComplex ρ k B).homology 0 ≅
       (TopPair.ofSubset (X := TopCat.of ((α : B) → E α))
@@ -227,8 +232,9 @@ theorem obstructionComplexHomologyZeroIso_hom (B : Finset A) :
 
 include hΓ in
 /-- *The cohomology of the obstruction complex in degree $`0` is a copy of the dual orientation
-line* `o_(E_B)^∨`: the top local homology of $`E_B` at the origin with coefficients in `o_(E_B)^∨`
-is one copy of the coefficients ({name}`TauCeti.singularHomologyComplSingletonFinrankIso`). -/
+line* $`o_{E_B}^\vee`: the top local homology of $`E_B` at the origin with coefficients in
+$`o_{E_B}^\vee` is one copy of the coefficients
+({name}`TauCeti.singularHomologyComplSingletonFinrankIso`). -/
 def obstructionComplexHomologyZeroIsoCoefficients (B : Finset A) :
     (obstructionComplex ρ k B).homology 0 ≅
       (partialVirtualCoefficients ρ k B).obj (SingleObj.star _) :=
@@ -248,7 +254,7 @@ theorem obstructionComplexHomologyZeroIsoCoefficients_hom (B : Finset A) :
 
 include hΓ in
 /-- *The cohomology of the obstruction complex in degree $`0` is an invertible module*, a line
-over {lean}`k`, as the dual orientation line `o_(E_B)^∨` is. -/
+over {lean}`k`, as the dual orientation line $`o_{E_B}^\vee` is. -/
 theorem invertible_homology_zero_obstructionComplex (B : Finset A) :
     Module.Invertible k ((obstructionComplex ρ k B).homology 0) :=
   -- The coefficients are the dual of the scalar extension of the integral orientation line.
@@ -260,8 +266,8 @@ include hΓ in
 /-- *The cohomology of the obstruction complex in degree $`0` is canonically {lean}`k`* (Pardon,
 Section 4.2): the evaluation $`\varepsilon_B : H^0(B_B) \cong k`, the identification of $`H^0(B_B)`
 with the top local homology of $`E_B` followed by the identification of the latter with {lean}`k`
-that sends the canonical class `z ⊗ z^∨` to $`1` ({name}`TauCeti.dualOrientationEquivSelf`). It
-sends the generator $`[E_B]` to $`1`
+that sends the canonical class $`z \otimes z^\vee` to $`1`
+({name}`TauCeti.dualOrientationEquivSelf`). It sends the generator $`[E_B]` to $`1`
 ({forward}`TauCeti.ImplicitAtlas.obstructionComplexHomologyZeroEquiv_obstructionComplexGenerator`).
 -/
 def obstructionComplexHomologyZeroEquiv (B : Finset A) :
@@ -287,11 +293,12 @@ theorem obstructionComplexHomologyZeroEquiv_apply (B : Finset A)
 
 include hΓ in
 /-- *The generator $`[E_B]` of the cohomology of the obstruction complex* (Pardon, Section 4.2): the
-class in $`H^0(B_B)` of the canonical class `z ⊗ z^∨` of a local orientation $`z` of $`E_B` paired
-with its dual ({name}`TauCeti.dualOrientationClass`), through the identification of $`H^0(B_B)` with
-the top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)`. It does not depend on $`z`, and it is a
-class of invariant chains, so it is invariant under $`\Gamma_B` also when elements of $`\Gamma_B`
-reverse the orientation of $`E_B`: the dual coefficients `o_(E_B)^∨` compensate the sign. -/
+class in $`H^0(B_B)` of the canonical class $`z \otimes z^\vee` of a local orientation $`z` of
+$`E_B` paired with its dual ({name}`TauCeti.dualOrientationClass`), through the identification of
+$`H^0(B_B)` with the top local homology $`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)`. It does not
+depend on $`z`, and it is a class of invariant chains, so it is invariant under $`\Gamma_B` also
+when elements of $`\Gamma_B` reverse the orientation of $`E_B`: the dual coefficients
+$`o_{E_B}^\vee` compensate the sign. -/
 def obstructionComplexGenerator (B : Finset A) : (obstructionComplex ρ k B).homology 0 :=
   -- The coefficients `(partialVirtualCoefficients ρ k B).obj (SingleObj.star _)` of the top local
   -- homology are by definition the dual orientation line `dualOrientationModule k E_B`
@@ -344,9 +351,9 @@ theorem obstructionComplexHomologyZeroBasis_apply (B : Finset A) (i : Unit) :
     obstructionComplexHomologyZeroEquiv_symm_one]
 
 /-- *The generator $`[E_B]` through any orientation of $`E_B`.* For every orientation {lean}`ω` of
-$`E_B`, the image of $`[E_B]` in the top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)` is the
-preimage, under the local homology isomorphism selected by {lean}`ω`, of the trivialization of
-$`k \otimes o_{E_B}` selected by {lean}`ω`. -/
+$`E_B`, the image of $`[E_B]` in the top local homology
+$`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)` is the preimage, under the local homology isomorphism
+selected by {lean}`ω`, of the trivialization of $`k \otimes o_{E_B}` selected by {lean}`ω`. -/
 theorem obstructionComplexHomologyZeroIso_hom_obstructionComplexGenerator (B : Finset A)
     (ω : Orientation ℝ ((α : B) → E α) (Fin (finrank ℝ ((α : B) → E α)))) :
     (obstructionComplexHomologyZeroIso ρ hΓ B).hom (obstructionComplexGenerator ρ hΓ B) =
@@ -361,11 +368,13 @@ theorem obstructionComplexHomologyZeroIso_hom_obstructionComplexGenerator (B : F
 /-- *The reindexing of the invariant chains of the obstruction pair in cohomology.* In the degree
 $`q = n' - m_B`, where the invariant chains of the obstruction pair in the cochain degrees
 $`n' - \cdot` have their only cohomology, the reindexing followed by the identification of the
-cohomology of the shift (`(homologyFunctor _ (up ℤ) 0).shiftIso`) is $`(-1)^{d q'}`,
-$`q' = n - m_B`, times the identity of the top local homology `H_(m_B)(E_B, E_B ∖ 0; o_(E_B)^∨)`,
-through the identifications of both cohomologies with it. For $`n = m_B`, the obstruction complex
-$`B_B` ({name}`obstructionComplex_def`), the sign is $`+1`: the comparison $`T_B \cong B_B[-d]`
-induces the identity of the top local homology from $`H^d(T_B)` to $`H^0(B_B)`. -/
+cohomology of the shift, the isomorphism
+{lean}`(HomologicalComplex.homologyFunctor (ModuleCat.{u} k) (ComplexShape.up ℤ) 0).shiftIso`
+is $`(-1)^{d q'}`, $`q' = n - m_B`, times the identity of the top local homology
+$`H_{m_B}(E_B, E_B \setminus 0; o_{E_B}^\vee)`, through the identifications of both cohomologies
+with it. For $`n = m_B`, the obstruction complex $`B_B` ({name}`obstructionComplex_def`), the sign
+is $`+1`: the comparison $`T_B \cong B_B[-d]` induces the identity of the top local homology from
+$`H^d(T_B)` to $`H^0(B_B)`. -/
 theorem homologyMap_invariantChainsFunctorReindexIso_hom_app_obstructionPair_comp_shiftIso_hom_app
     (B : Finset A) {n n' : ℤ} (d : ℤ) (h : n + d = n') {q q' : ℤ}
     (hq : n' - finrank ℝ ((α : B) → E α) = q)

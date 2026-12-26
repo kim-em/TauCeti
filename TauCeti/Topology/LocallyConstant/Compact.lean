@@ -8,35 +8,43 @@ module
 public import Mathlib.Logic.Function.DependsOn
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform local constancy on compact sets
 
-A locally constant family `f : X × P → A` is locally constant in its parameter `p : P`,
-uniformly over any compact set `K ⊆ X`. The neighbourhood of a parameter can therefore be
-chosen independently of the point of `K`. This is the compactness input for uniform local
+A locally constant family $`f : X \times P \to A` is locally constant in its parameter $`p : P`,
+uniformly over any compact set $`K \subseteq X`. The neighbourhood of a parameter can therefore be
+chosen independently of the point of $`K`. This is the compactness input for uniform local
 constancy of translations on compact groups.
 
-Applied to `K` the whole of a compact space `X`, it shows that a family `f : P → X → A` of
-functions on `X` is locally constant as soon as `Function.uncurry f` is
-(`IsLocallyConstant.of_uncurry`); `IsLocallyConstant.of_uncurry_coe` is the same statement for a
-family of bundled functions, valued in any `FunLike` type. For functions with values in a discrete
-space, local constancy is continuity, so such a family `F : P → C` is continuous, for any topology
-on `C`, as soon as `(p, x) ↦ F p x` is continuous (`Continuous.of_uncurry_coe`).
+Applied to $`K` the whole of a compact space $`X`, it shows that a family $`f : P \to X \to A` of
+functions on $`X` is locally constant as soon as {forward_lean}`Function.uncurry f` is
+({forward}`IsLocallyConstant.of_uncurry`); {forward}`IsLocallyConstant.of_uncurry_coe` is the same
+statement for a family of bundled functions, valued in any {name}`FunLike` type. For functions with
+values in a discrete space, local constancy is continuity, so such a family $`F : P \to C` is
+continuous, for any topology on $`C`, as soon as $`(p, x) \mapsto F p x` is continuous
+({forward}`Continuous.of_uncurry_coe`).
 
-If `φ` is locally constant and constant off a compact set, then composing it with a jointly
-continuous family of maps `f p` that have jointly continuous left inverses gives a locally constant
-family `p ↦ φ ∘ f p` (`IsLocallyConstant.comp_of_leftInverse`). This is
-`New.schwartzBruhat.isLocallyConstant_curry` of `lsernau/grh-lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
+If $`\varphi` is locally constant and constant off a compact set, then composing it with a jointly
+continuous family of maps $`f(p)` that have jointly continuous left inverses gives a locally
+constant family $`p \mapsto \varphi \circ f p` ({forward}`IsLocallyConstant.comp_of_leftInverse`).
+This is the source's lemma on locally constant curried Schwartz–Bruhat functions of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
 [grh/src/Lib/Adelic/Adeles/LocalFactors.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/LocalFactors.lean)
-(Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from compactly supported complex functions to functions constant off a compact set.
+(Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from compactly supported complex functions
+to functions constant off a compact set.
 
 A locally constant function takes only finitely many values on a compact set
-(`IsLocallyConstant.finite_image_of_isCompact`), extending Mathlib's
-`IsLocallyConstant.range_finite` for compact spaces. On a compact product, a locally constant
-function depends on only finitely many coordinates (`IsLocallyConstant.exists_finset_dependsOn`).
+({forward}`IsLocallyConstant.finite_image_of_isCompact`), extending Mathlib's
+{name}`IsLocallyConstant.range_finite` for compact spaces. On a compact product, a locally constant
+function depends on only finitely many coordinates
+({forward}`IsLocallyConstant.exists_finset_dependsOn`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -79,8 +87,8 @@ theorem exists_isOpen_forall_mem_eq {f : X × P → A} (hf : IsLocallyConstant f
     generalized_tube_lemma hK isCompact_singleton hopen fun q hq ↦ congrArg f (Prod.ext rfl hq.2)
   exact ⟨v, hvopen, hv rfl, fun p hp x hx ↦ huv (Set.mk_mem_prod (hKu hx) hp)⟩
 
-/-- A family `f : P → X → A` of functions on a compact space `X` is locally constant if
-`Function.uncurry f` is locally constant on `P × X`. -/
+/-- A family $`f : P \to X \to A` of functions on a compact space {lean}`X` is locally constant if
+{lean}`Function.uncurry f` is locally constant on $`P \times X`. -/
 theorem of_uncurry [CompactSpace X] {f : P → X → A} (hf : IsLocallyConstant (Function.uncurry f)) :
     IsLocallyConstant f := by
   refine (IsLocallyConstant.iff_exists_open _).2 fun p₀ ↦ ?_
@@ -88,16 +96,17 @@ theorem of_uncurry [CompactSpace X] {f : P → X → A} (hf : IsLocallyConstant 
     (hf.comp_continuous continuous_swap).exists_isOpen_forall_mem_eq isCompact_univ p₀
   exact ⟨V, hVopen, hp₀, fun p hp ↦ funext fun x ↦ hV p hp x (Set.mem_univ x)⟩
 
-/-- A family `F : P → C` of bundled functions on a compact space `X`, valued in any `FunLike` type
-`C`, is locally constant if `(p, x) ↦ F p x` is locally constant on `P × X`. This is
-`IsLocallyConstant.of_uncurry` for the family of coercions `p ↦ ⇑(F p)`. -/
+/-- A family $`F : P \to C` of bundled functions on a compact space {lean}`X`, valued in any
+{name}`FunLike` type {lean}`C`, is locally constant if $`(p, x) \mapsto F p x` is locally constant
+on $`P \times X`. This is {name}`IsLocallyConstant.of_uncurry` for the family of coercions
+{lean}`fun p ↦ ⇑(F p)`. -/
 theorem of_uncurry_coe [CompactSpace X] {C : Type*} [FunLike C X A] {F : P → C}
     (hF : IsLocallyConstant (Function.uncurry fun p x ↦ F p x)) : IsLocallyConstant F :=
   desc F DFunLike.coe (of_uncurry hF) DFunLike.coe_injective
 
-/-- Let `f p : Y → X` be maps with left inverses `g p`, both jointly continuous in the parameter
-`p` and the point. If `φ` is locally constant and equal to a constant `a` off a compact set, then
-the family `p ↦ φ ∘ f p` is locally constant in `p`. -/
+/-- Let $`f p : Y \to X` be maps with left inverses $`g(p)`, both jointly continuous in the
+parameter $`p` and the point. If {lean}`φ` is locally constant and equal to a constant {lean}`a` off
+a compact set, then the family $`p \mapsto \varphi \circ f p` is locally constant in $`p`. -/
 theorem comp_of_leftInverse {Y : Type*} [TopologicalSpace Y] {φ : X → A}
     (hφ : IsLocallyConstant φ) {K : Set X} (hK : IsCompact K) {a : A} (hφK : ∀ x ∉ K, φ x = a)
     {f : P → Y → X} {g : P → X → Y} (hgf : ∀ p, Function.LeftInverse (g p) (f p))
@@ -132,9 +141,10 @@ namespace Continuous
 variable {X P A C : Type*} [TopologicalSpace X] [TopologicalSpace P] [TopologicalSpace A]
   [DiscreteTopology A] [TopologicalSpace C] [FunLike C X A]
 
-/-- A family `F : P → C` of bundled functions on a compact space `X`, with values in a discrete
-space `A`, is continuous for any topology on `C` if `(p, x) ↦ F p x` is continuous on `P × X`.
-This is the continuity form of `IsLocallyConstant.of_uncurry_coe`. -/
+/-- A family $`F : P \to C` of bundled functions on a compact space {lean}`X`, with values in a
+discrete space {lean}`A`, is continuous for any topology on {lean}`C` if $`(p, x) \mapsto F p x` is
+continuous on $`P \times X`. This is the continuity form of
+{name}`IsLocallyConstant.of_uncurry_coe`. -/
 theorem of_uncurry_coe [CompactSpace X] {F : P → C}
     (hF : Continuous (Function.uncurry fun p x ↦ F p x)) : Continuous F :=
   (IsLocallyConstant.of_uncurry_coe ((IsLocallyConstant.iff_continuous _).2 hF)).continuous

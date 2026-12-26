@@ -14,88 +14,99 @@ public import Mathlib.Topology.Algebra.MulAction
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Order.Cofinal
 import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds in ordered topological spaces
 
 An estimate proved by a limiting argument typically arrives with an error term attached: one shows
-`v ≤ K + e i` for every `i` far enough along a filter, where `e i` vanishes in the limit.  The
+$`v \le K + e i` for every $`i` far enough along a filter, where $`e(i)` vanishes in the limit.  The
 result below discharges that error term in one step, turning the eventual approximate bound into
-the exact bound `v ≤ K`, so that a proof need not repeat the limit argument at each estimate it
+the exact bound $`v \le K`, so that a proof need not repeat the limit argument at each estimate it
 establishes.
 
-In a linearly ordered space with closed lower (or upper) rays, clamping a convergent family `g → a`
-against a family escaping to `atBot` via `max` (or to `atTop` via `min`) leaves the limit
-unchanged, since the escaping branch is eventually dominated by the convergent one.
+In a linearly ordered space with closed lower (or upper) rays, clamping a convergent family
+$`g \to a` against a family escaping to {name (full := Filter.atBot)}`atBot` via {name}`max` (or to
+{name (full := Filter.atTop)}`atTop` via {name}`min`) leaves the limit unchanged, since the escaping
+branch is eventually dominated by the convergent one.
 
 The upper closure of a compact set is closed when the order relation is closed.
 
 ## Main results
 
-* `IsCompact.isClosed_upperClosure`: the upper closure of a compact set is closed when the
+* {forward}`IsCompact.isClosed_upperClosure`: the upper closure of a compact set is closed when the
   order relation is closed.
-* `Filter.Tendsto.le_of_eventually_le_add`: if `v ≤ K + e i` eventually along `l` and `e` tends to
-  `0` along `l`, then `v ≤ K`.
-* `TauCeti.le_of_forall_pos_le_add_smul`: `a ≤ u + δ • z` for every scalar `δ > 0` forces
-  `a ≤ u`, when scalar multiplication is continuous and `0` is approached from the right.
-* `ContinuousWithinAt.le_of_forall_gt_le`: a lower bound `X ≤ g ζ` holding for every `ζ > a`
-  passes to `ζ = a` when `g` is continuous from the right at `a`.
-* `Filter.Tendsto.exists_forall_le_of_le`: a function tending to `b` along `cofinite` that is at
-  least `b` somewhere attains its supremum.
-* `Filter.Tendsto.atBot_max` and `Filter.Tendsto.max_atBot`: if one branch tends to `atBot` and the
-  other tends to `𝓝 a`, their pointwise `max` tends to `𝓝 a` (with dual versions
-  `Filter.Tendsto.atTop_min` and `Filter.Tendsto.min_atTop`).
-* `MapClusterPt.ge_of_monotone_atTop` and `MapClusterPt.le_of_monotone_atBot`: a monotone family
-  is bounded above by its cluster points at `atTop` and below by its cluster points at `atBot`.
-* `ContinuousAt.mem_interior_strict_epigraph`: above a point where `g` is continuous, the strict
-  epigraph `{p | g p.1 < p.2}` is a neighbourhood.
-* `TauCeti.eq_of_tendsto_section`, `TauCeti.monotone_of_tendsto_section`: uniqueness and
-  monotonicity of an index map matching boundary limits of sections on `C` along a set `B`
-  meeting `closure C` to pointwise distinct or strictly monotone boundary sections on `B`.
-* `TauCeti.exists_mem_Ioo_of_Ioo_subset_closure_range`: a family whose values are dense in a
-  nonempty open interval of a densely ordered space takes a value in it.
-* `TauCeti.not_tendsto_nhds_of_forall_exists_le`: an unbounded-above sequence `ℕ → α` converges to
-  no limit in `α`.
-* `TauCeti.not_tendsto_nhds_of_continuousAt_comp_eq`: a sequence `ℕ → β` whose image under a
-  continuous map `β → α` is unbounded above converges to no limit in `β`.
-* `TauCeti.isOpen_setOf_mem_Ioo_add`: the window `{(a, b) | a < b < a + c}` is open.
-* `TauCeti.inter_closure_subset_setOf_le`: if, inside an open set `U`, a set `Ω` is the strict
-  sublevel set `{z | f z < g z}` of two functions continuous on `U`, then inside `U` the closure of
-  `Ω` lies in `{z | f z ≤ g z}`. This is the local form of Mathlib's `closure_lt_subset_le`.
-* `TauCeti.frontier_iInter_lt_subset_iUnion_eq`: the frontier of a finite intersection of strict
-  sublevel sets `{x | f j x < g j x}` of continuous functions lies in the union of the level sets
-  `{x | f j x = g j x}`. This is the finite-intersection form of Mathlib's
-  `frontier_lt_subset_eq`.
-* `TauCeti.isOpen_lt_add_const`, `TauCeti.isClosed_le_add_const`: in a linearly ordered additive
-  group with an order-closed topology, `{p | p.1 < p.2 + d}` is open and `{p | p.1 ≤ p.2 + d}` is
-  closed, without continuity of translation.
+* {forward}`Filter.Tendsto.le_of_eventually_le_add`: if $`v \le K + e i` eventually along $`l` and
+  $`e` tends to $`0` along $`l`, then $`v \le K`.
+* {forward}`TauCeti.le_of_forall_pos_le_add_smul`: $`a \le u + \delta \cdot z` for every scalar
+  $`\delta > 0` forces $`a \le u`, when scalar multiplication is continuous and $`0` is approached
+  from the right.
+* {forward}`ContinuousWithinAt.le_of_forall_gt_le`: a lower bound $`X \le g \zeta` holding for every
+  $`\zeta > a` passes to $`\zeta = a` when $`g` is continuous from the right at $`a`.
+* {forward}`Filter.Tendsto.exists_forall_le_of_le`: a function tending to $`b` along
+  {forward_lean (ns := Filter.Tendsto)}`cofinite` that is at least $`b` somewhere attains its
+  supremum.
+* {forward}`Filter.Tendsto.atBot_max` and {forward}`Filter.Tendsto.max_atBot`: if one branch tends
+  to {name (full := Filter.atBot)}`atBot` and the other tends to $`\mathcal{N} a`, their pointwise
+  {name}`max` tends to $`\mathcal{N} a` (with dual versions {forward}`Filter.Tendsto.atTop_min` and
+  {forward}`Filter.Tendsto.min_atTop`).
+* {forward}`MapClusterPt.ge_of_monotone_atTop` and {forward}`MapClusterPt.le_of_monotone_atBot`: a
+  monotone family is bounded above by its cluster points at {name (full := Filter.atTop)}`atTop` and
+  below by its cluster points at {name (full := Filter.atBot)}`atBot`.
+* {forward}`ContinuousAt.mem_interior_strict_epigraph`: above a point where $`g` is continuous, the
+  strict epigraph $`\{p \mid g(p_1) < p_2\}` is a neighbourhood.
+* {forward}`TauCeti.eq_of_tendsto_section`, {forward}`TauCeti.monotone_of_tendsto_section`:
+  uniqueness and monotonicity of an index map matching boundary limits of sections on $`C` along a
+  set $`B` meeting $`\operatorname{closure}(C)` to pointwise distinct or strictly monotone boundary
+  sections on $`B`.
+* {forward}`TauCeti.exists_mem_Ioo_of_Ioo_subset_closure_range`: a family whose values are dense in
+  a nonempty open interval of a densely ordered space takes a value in it.
+* {forward}`TauCeti.not_tendsto_nhds_of_forall_exists_le`: an unbounded-above sequence
+  $`\mathbb{N} \to \alpha` converges to no limit in $`\alpha`.
+* {forward}`TauCeti.not_tendsto_nhds_of_continuousAt_comp_eq`: a sequence $`\mathbb{N} \to \beta`
+  whose image under a continuous map $`\beta \to \alpha` is unbounded above converges to no limit in
+  $`\beta`.
+* {forward}`TauCeti.isOpen_setOf_mem_Ioo_add`: the window $`\{(a, b) \mid a < b < a + c\}` is open.
+* {forward}`TauCeti.inter_closure_subset_setOf_le`: if, inside an open set $`U`, a set $`\Omega` is
+  the strict sublevel set $`\{z \mid f(z) < g(z)\}` of two functions continuous on $`U`, then inside
+  $`U` the closure of $`\Omega` lies in $`\{z \mid f(z) \le g(z)\}`. This is the local form of
+  Mathlib's {name}`closure_lt_subset_le`.
+* {forward}`TauCeti.frontier_iInter_lt_subset_iUnion_eq`: the frontier of a finite intersection of
+  strict sublevel sets $`\{x \mid f(j, x) < g(j, x)\}` of continuous functions lies in the union of
+  the level sets $`\{x \mid f(j, x) = g(j, x)\}`. This is the finite-intersection form of Mathlib's
+  {name}`frontier_lt_subset_eq`.
+* {forward}`TauCeti.isOpen_lt_add_const`, {forward}`TauCeti.isClosed_le_add_const`: in a linearly
+  ordered additive group with an order-closed topology, $`\{p \mid p_1 < p_2 + d\}` is open and
+  $`\{p \mid p_1 \le p_2 + d\}` is closed, without continuity of translation.
 -/
 
 public section
 
 open Filter Topology
 
-/-- **A bound holding up to a vanishing correction holds outright.**  If `v ≤ K + e i` for all `i`
-in some set of the filter `l`, and `e` tends to `0` along `l`, then `v ≤ K`.
+/-- *A bound holding up to a vanishing correction holds outright.*  If $`v \le K + e i` for all $`i`
+in some set of the filter {lean}`l`, and {lean}`e` tends to $`0` along {lean}`l`, then $`v \le K`.
 
-No sign condition on `v`, `K` or `e` is required, and addition need only be continuous in each
-argument separately. -/
+No sign condition on {lean}`v`, {lean}`K` or {lean}`e` is required, and addition need only be
+continuous in each argument separately. -/
 theorem Filter.Tendsto.le_of_eventually_le_add {ι α : Type*} [TopologicalSpace α] [Preorder α]
     [ClosedIciTopology α] [AddZeroClass α] [SeparatelyContinuousAdd α] {l : Filter ι} [l.NeBot]
     {e : ι → α}
     (he : Tendsto e l (𝓝 0)) {v K : α} (h : ∀ᶠ i in l, v ≤ K + e i) : v ≤ K :=
   ge_of_tendsto (by simpa using he.const_add K) h
 
-/-- A lower bound `X ≤ g ζ` holding for every `ζ > a` passes to `ζ = a` when `g` is continuous
-from the right at `a` and `a` is approached from the right. -/
+/-- A lower bound $`X \le g \zeta` holding for every $`\zeta > a` passes to $`\zeta = a` when
+{lean}`g` is continuous from the right at {lean}`a` and {lean}`a` is approached from the right. -/
 theorem ContinuousWithinAt.le_of_forall_gt_le {α β : Type*} [TopologicalSpace α] [Preorder α]
     [ClosedIciTopology α] [TopologicalSpace β] [Preorder β] {a : β} [(𝓝[>] a).NeBot] {X : α}
     {g : β → α} (hg : ContinuousWithinAt g (Set.Ioi a) a) (h : ∀ ζ, a < ζ → X ≤ g ζ) :
     X ≤ g a :=
   ge_of_tendsto hg (eventually_nhdsWithin_of_forall h)
 
-/-- A function to a linearly ordered topological space that tends to `b` along `cofinite` and
-is at least `b` somewhere attains its supremum. -/
+/-- A function to a linearly ordered topological space that tends to {lean}`b` along
+{name}`cofinite` and is at least {lean}`b` somewhere attains its supremum. -/
 theorem Filter.Tendsto.exists_forall_le_of_le {α β : Type*} [LinearOrder β] [TopologicalSpace β]
     [ClosedIciTopology β] {v : α → β} {b : β} (hv : Tendsto v cofinite (𝓝 b)) {a : α}
     (ha : b ≤ v a) : ∃ t, ∀ s, v s ≤ v t := by
@@ -111,10 +122,10 @@ theorem Filter.Tendsto.exists_forall_le_of_le {α β : Type*} [LinearOrder β] [
   · exact htmax s (by simpa using hs)
   · exact (not_le.mp hs).le.trans (by simpa using ht)
 
-/-- If `f` tends to `atBot` and `g` tends to `𝓝 a`, then `fun i ↦ max (f i) (g i)` tends to
-`𝓝 a`. -/
-@[to_dual /-- If `f` tends to `atTop` and `g` tends to `𝓝 a`, then `fun i ↦ min (f i) (g i)` tends
-to `𝓝 a`. -/]
+/-- If {lean}`f` tends to {name}`atBot` and {lean}`g` tends to {lean}`𝓝 a`, then
+{lean}`fun i ↦ max (f i) (g i)` tends to {lean}`𝓝 a`. -/
+@[to_dual /-- If {lean}`f` tends to {name}`atTop` and {lean}`g` tends to {lean}`𝓝 a`, then
+{lean}`fun i ↦ min (f i) (g i)` tends to {lean}`𝓝 a`. -/]
 theorem Filter.Tendsto.atBot_max {ι β : Type*} [LinearOrder β] [TopologicalSpace β]
     [ClosedIicTopology β] {l : Filter ι} {f g : ι → β} {a : β} (hf : Tendsto f l atBot)
     (hg : Tendsto g l (𝓝 a)) : Tendsto (fun i ↦ max (f i) (g i)) l (𝓝 a) := by
@@ -126,34 +137,39 @@ theorem Filter.Tendsto.atBot_max {ι β : Type*} [LinearOrder β] [TopologicalSp
   · filter_upwards [hf.eventually_le_atBot a] with i hfi
     exact (max_eq_right (hfi.trans (not_lt.1 fun hgi ↦ hbot ⟨g i, hgi⟩))).symm
 
-/-- If `f` tends to `𝓝 a` and `g` tends to `atBot`, then `fun i ↦ max (f i) (g i)` tends to
-`𝓝 a`. -/
-@[to_dual /-- If `f` tends to `𝓝 a` and `g` tends to `atTop`, then `fun i ↦ min (f i) (g i)` tends
-to `𝓝 a`. -/]
+/-- If {lean}`f` tends to {lean}`𝓝 a` and {lean}`g` tends to {name}`atBot`, then
+{lean}`fun i ↦ max (f i) (g i)` tends to {lean}`𝓝 a`. -/
+@[to_dual /-- If {lean}`f` tends to {lean}`𝓝 a` and {lean}`g` tends to {name}`atTop`, then
+{lean}`fun i ↦ min (f i) (g i)` tends to {lean}`𝓝 a`. -/]
 theorem Filter.Tendsto.max_atBot {ι β : Type*} [LinearOrder β] [TopologicalSpace β]
     [ClosedIicTopology β] {l : Filter ι} {f g : ι → β} {a : β} (hf : Tendsto f l (𝓝 a))
     (hg : Tendsto g l atBot) : Tendsto (fun i ↦ max (f i) (g i)) l (𝓝 a) := by
   simp_rw [max_comm (f _) (g _)]
   exact hg.atBot_max hf
 
-/-- **A monotone family lies below its cluster points at `atTop`.** If `f` is monotone and `a` is a
-cluster point of `f` along `atTop`, then `f i ≤ a` for every `i`. This is `Monotone.ge_of_tendsto`
-for a cluster point instead of a limit. -/
+/-- *A monotone family lies below its cluster points at {name}`atTop`.* If {lean}`f` is monotone and
+{lean}`a` is a cluster point of {lean}`f` along {name}`atTop`, then {lean}`f i ≤ a` for every
+{lean}`i`. This is
+{name (scope := "Mathlib.Topology.Order.MonotoneConvergence")}`Monotone.ge_of_tendsto` for a cluster
+point instead of a limit. -/
 theorem MapClusterPt.ge_of_monotone_atTop {ι α : Type*} [Preorder ι] [TopologicalSpace α]
     [Preorder α] [ClosedIciTopology α] {f : ι → α} {a : α} (ha : MapClusterPt a atTop f)
     (hf : Monotone f) (i : ι) : f i ≤ a :=
   isClosed_Ici.mem_of_mapClusterPt ha <| (eventually_ge_atTop i).mono fun _ hj ↦ hf hj
 
-/-- **A monotone family lies above its cluster points at `atBot`.** If `f` is monotone and `a` is a
-cluster point of `f` along `atBot`, then `a ≤ f i` for every `i`. This is `Monotone.le_of_tendsto`
-for a cluster point instead of a limit. -/
+/-- *A monotone family lies above its cluster points at {name}`atBot`.* If {lean}`f` is monotone and
+{lean}`a` is a cluster point of {lean}`f` along {name}`atBot`, then {lean}`a ≤ f i` for every
+{lean}`i`. This is
+{name (scope := "Mathlib.Topology.Order.MonotoneConvergence")}`Monotone.le_of_tendsto` for a cluster
+point instead of a limit. -/
 theorem MapClusterPt.le_of_monotone_atBot {ι α : Type*} [Preorder ι] [TopologicalSpace α]
     [Preorder α] [ClosedIicTopology α] {f : ι → α} {a : α} (ha : MapClusterPt a atBot f)
     (hf : Monotone f) (i : ι) : a ≤ f i :=
   isClosed_Iic.mem_of_mapClusterPt ha <| (eventually_le_atBot i).mono fun _ hj ↦ hf hj
 
-/-- **The strict epigraph is open above a point of continuity.** If `g` is continuous at `x₀` and
-`g x₀ < t`, then `(x₀, t)` is an interior point of the strict epigraph `{p | g p.1 < p.2}`. -/
+/-- *The strict epigraph is open above a point of continuity.* If {lean}`g` is continuous at
+{lean}`x₀` and {lean}`g x₀ < t`, then $`(x_0, t)` is an interior point of the strict epigraph
+$`\{p \mid g(p_1) < p_2\}`. -/
 theorem ContinuousAt.mem_interior_strict_epigraph {X α : Type*} [TopologicalSpace X]
     [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α] {g : X → α} {x₀ : X}
     (hg : ContinuousAt g x₀) {t : α} (ht : g x₀ < t) :
@@ -168,8 +184,9 @@ section BoundarySection
 variable {X α ι κ : Type*} [TopologicalSpace X] [TopologicalSpace α]
   {C B : Set X} {θ : ι → C → α} {η : κ → B → α} {σ σ' : ι → κ}
 
-/-- Over a boundary set `B` meeting `closure C` on which the sections `η` are pointwise distinct,
-at most one index map `σ` can match the limits of `θ` along `C` to `η`. -/
+/-- Over a boundary set {lean}`B` meeting {lean}`closure C` on which the sections {lean}`η` are
+pointwise distinct, at most one index map {lean}`σ` can match the limits of {lean}`θ` along
+{lean}`C` to {lean}`η`. -/
 theorem eq_of_tendsto_section [T2Space α] (hBC : (B ∩ closure C).Nonempty)
     (hη : ∀ x : B, Function.Injective fun l ↦ η l x)
     (hσ : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -181,9 +198,9 @@ theorem eq_of_tendsto_section [T2Space α] (hBC : (B ∩ closure C).Nonempty)
   funext i
   exact hη ⟨x₀, hx₀B⟩ (tendsto_nhds_unique (hσ i ⟨x₀, hx₀B⟩) (hσ' i ⟨x₀, hx₀B⟩))
 
-/-- If pointwise monotone sections `θ` on `C` converge along `C` at a set `B` meeting
-`closure C` to pointwise strictly monotone sections `η` on `B`, the matching index map `σ` is
-monotone. -/
+/-- If pointwise monotone sections {lean}`θ` on {lean}`C` converge along {lean}`C` at a set
+{lean}`B` meeting {lean}`closure C` to pointwise strictly monotone sections {lean}`η` on {lean}`B`,
+the matching index map {lean}`σ` is monotone. -/
 theorem monotone_of_tendsto_section [Preorder ι] [LinearOrder κ] [Preorder α]
     [OrderClosedTopology α] (hBC : (B ∩ closure C).Nonempty)
     (hθ : ∀ y : C, Monotone fun i ↦ θ i y) (hη : ∀ x : B, StrictMono fun l ↦ η l x)
@@ -199,8 +216,9 @@ theorem monotone_of_tendsto_section [Preorder ι] [LinearOrder κ] [Preorder α]
 
 end BoundarySection
 
-/-- **The archimedean form of closedness.** If scalar multiplication is continuous and the scalar
-`0` is approached from the right, then `a ≤ u + δ • z` for every scalar `δ > 0` forces `a ≤ u`. -/
+/-- *The archimedean form of closedness.* If scalar multiplication is continuous and the scalar $`0`
+is approached from the right, then $`a \le u + \delta \cdot z` for every scalar $`\delta > 0` forces
+$`a \le u`. -/
 theorem le_of_forall_pos_le_add_smul {𝕜 E : Type*} [Zero 𝕜] [Preorder 𝕜] [TopologicalSpace 𝕜]
     [(𝓝[>] (0 : 𝕜)).NeBot] [AddZeroClass E] [SMulWithZero 𝕜 E] [TopologicalSpace E]
     [SeparatelyContinuousAdd E] [ContinuousSMul 𝕜 E] [Preorder E] [ClosedIciTopology E]
@@ -219,7 +237,7 @@ theorem exists_mem_Ioo_of_Ioo_subset_closure_range {α ι : Type*} [LinearOrder 
   obtain ⟨_, hy', i, rfl⟩ := mem_closure_iff.1 (h hy) _ isOpen_Ioo hy
   exact ⟨i, hy'⟩
 
-/-- An unbounded-above sequence `ℕ → α` converges to no limit in `α`. -/
+/-- An unbounded-above sequence $`\mathbb{N} \to \alpha` converges to no limit in {lean}`α`. -/
 theorem not_tendsto_nhds_of_forall_exists_le {α : Type*} [LinearOrder α] [NoMaxOrder α]
     [TopologicalSpace α] [ClosedIciTopology α] {u : ℕ → α}
     (hu : ∀ B : α, ∃ n : ℕ, B ≤ u n) (a : α) : ¬ Tendsto u atTop (𝓝 a) := by
@@ -229,8 +247,8 @@ theorem not_tendsto_nhds_of_forall_exists_le {α : Type*} [LinearOrder α] [NoMa
     exact ⟨u n, ⟨n, rfl⟩, hn⟩
   exact hc.not_bddAbove h.bddAbove_range
 
-/-- If `g : β → α` is continuous at `b` and `g (v n) = u n` is unbounded above in `α`, then `v`
-converges to no limit `b` in `β`. -/
+/-- If $`g : \beta \to \alpha` is continuous at {lean}`b` and {lean}`∀ n, g (v n) = u n` is
+unbounded above in {lean}`α`, then {lean}`v` converges to no limit {lean}`b` in {lean}`β`. -/
 theorem not_tendsto_nhds_of_continuousAt_comp_eq {α β : Type*}
     [LinearOrder α] [NoMaxOrder α] [TopologicalSpace α] [ClosedIciTopology α]
     [TopologicalSpace β] {g : β → α} {b : β} (hg : ContinuousAt g b) {v : ℕ → β} {u : ℕ → α}
@@ -238,18 +256,18 @@ theorem not_tendsto_nhds_of_continuousAt_comp_eq {α β : Type*}
     ¬ Tendsto v atTop (𝓝 b) :=
   fun h ↦ not_tendsto_nhds_of_forall_exists_le hu (g b) ((hg.tendsto.comp h).congr huv)
 
-/-- The window `{(a, b) | a < b < a + c}` of pairs whose second entry lies in the open interval
-of length `c` above the first is open. -/
+/-- The window $`\{(a, b) \mid a < b < a + c\}` of pairs whose second entry lies in the open
+interval of length {lean}`c` above the first is open. -/
 theorem isOpen_setOf_mem_Ioo_add {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] [Add α] [ContinuousAdd α] (c : α) :
     IsOpen {p : α × α | p.2 ∈ Set.Ioo p.1 (p.1 + c)} :=
   (isOpen_lt continuous_fst continuous_snd).inter
     (isOpen_lt continuous_snd (continuous_fst.add continuous_const))
 
-/-- If `Ω` agrees with `{z | f z < g z}` on an open set `U` where `f` and `g` are continuous, then
-the points of `U` in the closure of `Ω` satisfy `f z ≤ g z`. This is the local form of Mathlib's
-`closure_lt_subset_le`, as used for a domain described near a boundary point by a defining
-inequality. -/
+/-- If {lean}`Ω` agrees with {lean}`{z | f z < g z}` on an open set {lean}`U` where {lean}`f` and
+{lean}`g` are continuous, then the points of {lean}`U` in the closure of {lean}`Ω` satisfy
+$`f z \le g z`. This is the local form of Mathlib's {name}`closure_lt_subset_le`, as used for a
+domain described near a boundary point by a defining inequality. -/
 theorem inter_closure_subset_setOf_le {X α : Type*} [TopologicalSpace X] [TopologicalSpace α]
     [Preorder α] [OrderClosedTopology α] {U Ω : Set X} {f g : X → α} (hU : IsOpen U)
     (hf : ContinuousOn f U) (hg : ContinuousOn g U) (hΩ : U ∩ Ω = U ∩ {z | f z < g z}) :
@@ -258,9 +276,9 @@ theorem inter_closure_subset_setOf_le {X α : Type*} [TopologicalSpace X] [Topol
   exact ((hf y hy.1).mono Set.inter_subset_left).closure_le hcl
     ((hg y hy.1).mono Set.inter_subset_left) fun z hz => le_of_lt hz.2
 
-/-- The frontier of a finite intersection of strict sublevel sets `{x | f j x < g j x}` of
-continuous functions lies in the union of the level sets `{x | f j x = g j x}`. This is the
-finite-intersection form of Mathlib's `frontier_lt_subset_eq`. -/
+/-- The frontier of a finite intersection of strict sublevel sets $`\{x \mid f(j, x) < g(j, x)\}` of
+continuous functions lies in the union of the level sets $`\{x \mid f(j, x) = g(j, x)\}`. This is
+the finite-intersection form of Mathlib's {name}`frontier_lt_subset_eq`. -/
 theorem frontier_iInter_lt_subset_iUnion_eq {X α ι : Type*} [TopologicalSpace X]
     [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [Finite ι] {f g : ι → X → α}
     (hf : ∀ j, Continuous (f j)) (hg : ∀ j, Continuous (g j)) :
@@ -279,9 +297,9 @@ section OrderedAddGroup
 variable {α : Type*} [AddGroup α] [LinearOrder α] [AddRightStrictMono α] [TopologicalSpace α]
   [OrderClosedTopology α]
 
-/-- In a linearly ordered additive group with an order-closed topology, `a < b + d` is an open
-condition on `(a, b)`. Translation by `d` need not be continuous, so this is not a case of
-Mathlib's `isOpen_lt`. -/
+/-- In a linearly ordered additive group with an order-closed topology, $`a < b + d` is an open
+condition on $`(a, b)`. Translation by {lean}`d` need not be continuous, so this is not a case of
+Mathlib's {name}`isOpen_lt`. -/
 theorem isOpen_lt_add_const (d : α) : IsOpen {p : α × α | p.1 < p.2 + d} := by
   refine isOpen_iff_mem_nhds.2 fun p hp ↦ ?_
   by_cases hm : ∃ m, p.1 < m ∧ m < p.2 + d
@@ -293,8 +311,8 @@ theorem isOpen_lt_add_const (d : α) : IsOpen {p : α × α | p.1 < p.2 + d} := 
       with q ⟨hq₁, hq₂⟩
     exact (not_lt.1 fun h ↦ hm ⟨q.1, h, hq₁⟩).trans_lt (sub_lt_iff_lt_add.1 hq₂)
 
-/-- In a linearly ordered additive group with an order-closed topology, `a ≤ b + d` is a closed
-condition on `(a, b)`, even when translation by `d` is not continuous. -/
+/-- In a linearly ordered additive group with an order-closed topology, $`a \le b + d` is a closed
+condition on $`(a, b)`, even when translation by {lean}`d` is not continuous. -/
 theorem isClosed_le_add_const (d : α) : IsClosed {p : α × α | p.1 ≤ p.2 + d} := by
   have hcompl : {p : α × α | p.1 ≤ p.2 + d}ᶜ = Prod.swap ⁻¹' {p | p.1 < p.2 + -d} := by
     ext p

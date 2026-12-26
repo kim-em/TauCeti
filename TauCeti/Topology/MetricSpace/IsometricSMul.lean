@@ -11,34 +11,38 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Algebra.UniformMulAction
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric actions: subgroups, completions, continuity and displacement estimates
 
-A subobject of a type `M` acting by isometries (a submonoid, subgroup, subsemigroup, subring, ...)
+A subobject of a type $`M` acting by isometries (a submonoid, subgroup, subsemigroup, subring, ...)
 acts by isometries through the restricted action. Mathlib registers the restricted action itself,
-for any `SetLike` subobject, but not this property of it; this instance lets theorems about
+for any {name}`SetLike` subobject, but not this property of it; this instance lets theorems about
 isometric actions apply directly to a subgroup, for example to a discrete subgroup of
-`PSL(2, ℝ)` acting on the upper half-plane.
+$`\operatorname{PSL}(2, \mathbb{R})` acting on the upper half-plane.
 
-An isometric action fixing `0` of a seminormed group preserves the norm. An isometric action is
+An isometric action fixing $`0` of a seminormed group preserves the norm. An isometric action is
 uniformly continuous in the point, so it extends to the completion
-(`UniformSpace.Completion`), where it is again isometric. If the action of a topological monoid
-on the original space is jointly continuous, so is the extended action: the orbit maps
-`c ↦ c • x` of the dense set of points of the original space are continuous, and each `c • ·` is
-`1`-Lipschitz, which is the criterion `continuous_prod_of_dense_continuous_lipschitzWith'`. This
-is how a Galois group acting isometrically on a valued field acts continuously on its completion,
-as for `ℂ_p`.
+({name}`UniformSpace.Completion`), where it is again isometric. If the action of a topological
+monoid on the original space is jointly continuous, so is the extended action: the orbit maps
+$`c \mapsto c \cdot x` of the dense set of points of the original space are continuous, and each
+$`c \cdot \cdot` is $`1`-Lipschitz, which is the criterion
+{name}`continuous_prod_of_dense_continuous_lipschitzWith'`. This is how a Galois group acting
+isometrically on a valued field acts continuously on its completion, as for $`\mathbb{C}_p`.
 
-For a group acting by isometries, `TauCeti.dist_conj_smul` computes the displacement of a point
-`y` by a conjugate `σ g σ⁻¹`: it is the displacement of `σ⁻¹ • y` by `g`.
-The product and commutator displacement bounds control short elements of isometric actions.
-`Metric.injOn_eball_of_forall_add_le_edist_smul` gives ball injectivity for maps whose fibers
-are contained in the orbits when every nonidentity displacement bounds the doubled radius.
+For a group acting by isometries, {forward}`TauCeti.dist_conj_smul` computes the displacement of a
+point $`y` by a conjugate $`\sigma g \sigma^{-1}`: it is the displacement of $`\sigma^{-1} \cdot y`
+by $`g`. The product and commutator displacement bounds control short elements of isometric actions.
+{forward}`Metric.injOn_eball_of_forall_add_le_edist_smul` gives ball injectivity for maps whose
+fibers are contained in the orbits when every nonidentity displacement bounds the doubled radius.
 
-A group acting by isometries maps to the isometry group `X ≃ᵢ X` by the monoid homomorphism
-`IsometryEquiv.constSMulHom`, sending `c` to `IsometryEquiv.constSMul c`; it is injective when
-the action is faithful (`IsometryEquiv.constSMulHom_injective`).
+A group acting by isometries maps to the isometry group
+{lean}`∀ (X : Type) [PseudoEMetricSpace X], Nonempty (X ≃ᵢ X)` by the monoid homomorphism
+{forward}`IsometryEquiv.constSMulHom`, sending $`c` to {name}`IsometryEquiv.constSMul` $`c`; it is
+injective when the action is faithful ({forward}`IsometryEquiv.constSMulHom_injective`).
 -/
 
 public section
@@ -71,15 +75,16 @@ instance (priority := 100) IsIsometricSMul.to_uniformContinuousConstSMul [SMul M
     [IsIsometricSMul M X] : UniformContinuousConstSMul M X :=
   ⟨fun c ↦ (isometry_smul X c).uniformContinuous⟩
 
-/-- A subobject `s` of `M` (a submonoid, subgroup, subsemigroup, subring, ...) acts by isometries
-through the restricted action `(m : s) • x = (m : M) • x` when `M` does. -/
-@[to_additive /-- A subobject `s` of `M` acts by isometries through the restricted additive action
-`(m : s) +ᵥ x = (m : M) +ᵥ x` when `M` does. -/]
+/-- A subobject {lean}`s` of {lean}`M` (a submonoid, subgroup, subsemigroup, subring, ...) acts by
+isometries through the restricted action $`(m : s) \cdot x = (m : M) \cdot x` when {lean}`M` does.
+-/
+@[to_additive /-- A subobject {lean}`s` of {lean}`M` acts by isometries through the restricted
+additive action $`(m : s) +_{\mathrm{v}} x = (m : M) +_{\mathrm{v}} x` when {lean}`M` does. -/]
 instance SetLike.isIsometricSMul {S : Type*} [SetLike S M] [SMul M X] [IsIsometricSMul M X]
     (s : S) : IsIsometricSMul s X :=
   ⟨fun m ↦ isometry_smul X (m : M)⟩
 
-/-- An isometric action fixing `0` preserves the norm. -/
+/-- An isometric action fixing $`0` preserves the norm. -/
 @[simp]
 theorem IsIsometricSMul.norm_smul {E : Type*} [SeminormedAddGroup E] [SMulZeroClass M E]
     [IsIsometricSMul M E] (c : M) (x : E) : ‖c • x‖ = ‖x‖ := by
@@ -94,9 +99,9 @@ instance instIsIsometricSMul {X : Type*} [PseudoMetricSpace X] [SMul M X] [IsIso
     IsIsometricSMul M (Completion X) :=
   ⟨fun c ↦ (isometry_smul X c).completion_map⟩
 
-/-- **The completion of a jointly continuous isometric action is jointly continuous.** -/
-@[to_additive /-- **The completion of a jointly continuous isometric additive action is jointly
-continuous.** -/]
+/-- *The completion of a jointly continuous isometric action is jointly continuous.* -/
+@[to_additive /-- *The completion of a jointly continuous isometric additive action is jointly
+continuous.* -/]
 instance continuousSMul_of_isIsometricSMul {X : Type*} [TopologicalSpace M] [PseudoMetricSpace X]
     [SMul M X] [IsIsometricSMul M X] [ContinuousSMul M X] : ContinuousSMul M (Completion X) := by
   -- the orbit maps of the dense set of points of `X` are continuous, and each `c • ·` is
@@ -113,20 +118,22 @@ namespace IsometryEquiv
 
 variable (G Y : Type*) [PseudoEMetricSpace Y] [Group G] [MulAction G Y] [IsIsometricSMul G Y]
 
-/-- A group acting on `Y` by isometries acts through the monoid homomorphism `G →* (Y ≃ᵢ Y)`
-sending `c` to the isometry `IsometryEquiv.constSMul c : y ↦ c • y`. -/
+/-- A group acting on {lean}`Y` by isometries acts through the monoid homomorphism
+{lean}`G →* (Y ≃ᵢ Y)` sending $`c` to the isometry {name}`IsometryEquiv.constSMul` $`c`,
+$`y \mapsto c \cdot y`. -/
 def constSMulHom : G →* (Y ≃ᵢ Y) where
   toFun := constSMul
   map_one' := ext (one_smul G)
   map_mul' c c' := ext (mul_smul c c')
 
-/-- `IsometryEquiv.constSMulHom G Y c` is the isometry `IsometryEquiv.constSMul c`. -/
+/-- {lean}`IsometryEquiv.constSMulHom G Y c` is the isometry {name}`IsometryEquiv.constSMul` $`c`.
+-/
 @[simp]
 theorem constSMulHom_apply (c : G) : constSMulHom G Y c = constSMul c :=
   (rfl)
 
-/-- For a faithful action, `IsometryEquiv.constSMulHom` is injective: distinct elements of `G`
-act by distinct isometries. -/
+/-- For a faithful action, {name}`IsometryEquiv.constSMulHom` is injective: distinct elements of
+{lean}`G` act by distinct isometries. -/
 theorem constSMulHom_injective [FaithfulSMul G Y] : Function.Injective (constSMulHom G Y) :=
   fun _ _ h ↦ eq_of_smul_eq_smul fun y ↦ DFunLike.congr_fun h y
 
@@ -136,8 +143,8 @@ namespace TauCeti
 
 open scoped commutatorElement
 
-/-- In a group acting by isometries, a conjugate `σ g σ⁻¹` moves `y` as far as `g` moves
-`σ⁻¹ • y`. -/
+/-- In a group acting by isometries, a conjugate $`\sigma g \sigma^{-1}` moves {lean}`y` as far as
+{lean}`g` moves $`\sigma^{-1} \cdot y`. -/
 theorem dist_conj_smul {G Y : Type*} [Group G] [PseudoMetricSpace Y] [MulAction G Y]
     [IsIsometricSMul G Y] (σ g : G) (y : Y) :
     dist ((σ * g * σ⁻¹) • y) y = dist (g • σ⁻¹ • y) (σ⁻¹ • y) := by

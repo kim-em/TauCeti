@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # Second countability under proper surjections
 
@@ -20,7 +22,7 @@ No separation hypothesis is required on either space.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter I, §10 (proper mappings).
+* N. Bourbaki, _General Topology_, Chapter I, §10 (proper mappings).
 -/
 
 public section

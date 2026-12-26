@@ -9,26 +9,31 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Neighborhoods
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbourhoods of finite sets and finite intersections of neighbourhoods
 
-Let `ν : Set α → ℕ∞` be monotone, zero on `∅` and subadditive, `ν (A ∪ B) ≤ ν A + ν B`, such as
-an index in the sense of Lusternik and Schnirelmann. If every point of a set `K` has a
-neighbourhood of index at most `1`, then `K` has an open neighbourhood whose index is at most the
-number of points of `K` (`Set.exists_isOpen_superset_le_encard`): for finite `K`, take the union
-of the interiors of those neighbourhoods; for infinite `K`, take `univ`.
+Let {forward_lean (ns := Set)}`(ν : Set α → ℕ∞)` be monotone, zero on $`\emptyset` and subadditive,
+$`\nu (A \cup B) \le \nu A + \nu B`, such as an index in the sense of Lusternik and Schnirelmann. If
+every point of a set $`K` has a neighbourhood of index at most $`1`, then $`K` has an open
+neighbourhood whose index is at most the number of points of $`K`
+({forward}`Set.exists_isOpen_superset_le_encard`): for finite $`K`, take the union of the interiors
+of those neighbourhoods; for infinite $`K`, take {forward_lean (ns := Set)}`univ`.
 
-Points close enough to `w` lie in a neighbourhood `U` of `w` and are carried by finitely many maps
-continuous at `w` into given neighbourhoods of the images of `w`
-(`TauCeti.inter_iInter_preimage_mem_nhds`).
+Points close enough to $`w` lie in a neighbourhood $`U` of $`w` and are carried by finitely many
+maps continuous at $`w` into given neighbourhoods of the images of $`w`
+({forward}`TauCeti.inter_iInter_preimage_mem_nhds`).
 
 ## Main results
 
-* `Set.exists_isOpen_superset_le_encard`: a set whose points have neighbourhoods of index at most
-  `1` has an open neighbourhood of index at most its cardinality.
-* `TauCeti.inter_iInter_preimage_mem_nhds`: a neighbourhood of `w` intersected with the preimages
-  of neighbourhoods under finitely many maps continuous at `w` is a neighbourhood of `w`.
+* {forward}`Set.exists_isOpen_superset_le_encard`: a set whose points have neighbourhoods of index
+  at most $`1` has an open neighbourhood of index at most its cardinality.
+* {forward}`TauCeti.inter_iInter_preimage_mem_nhds`: a neighbourhood of $`w` intersected with the
+  preimages of neighbourhoods under finitely many maps continuous at $`w` is a neighbourhood of
+  $`w`.
 -/
 
 public section
@@ -37,9 +42,9 @@ open Set Topology
 
 variable {α : Type*} [TopologicalSpace α]
 
-/-- Let `ν : Set α → ℕ∞` be monotone, zero on `∅` and subadditive. A set `K` whose points each
-have a neighbourhood of index at most `1` has an open neighbourhood whose index is at most the
-cardinality of `K`. -/
+/-- Let {lean}`ν : Set α → ℕ∞` be monotone, zero on $`\emptyset` and subadditive. A set {lean}`K`
+whose points each have a neighbourhood of index at most $`1` has an open neighbourhood whose index
+is at most the cardinality of {lean}`K`. -/
 theorem Set.exists_isOpen_superset_le_encard (K : Set α)
     {ν : Set α → ℕ∞} (hmono : Monotone ν) (hempty : ν ∅ = 0)
     (hunion : ∀ A B, ν (A ∪ B) ≤ ν A + ν B) (hloc : ∀ x ∈ K, ∃ V ∈ 𝓝 x, ν V ≤ 1) :
@@ -59,8 +64,9 @@ theorem Set.exists_isOpen_superset_le_encard (K : Set α)
 
 namespace TauCeti
 
-/-- Points close enough to `w` lie in the neighbourhood `U` of `w` and are carried by each of
-finitely many maps `g j`, continuous at `w`, into the neighbourhood `N j` of `g j w`. -/
+/-- Points close enough to {lean}`w` lie in the neighbourhood {lean}`U` of {lean}`w` and are carried
+by each of finitely many maps $`g(j)`, continuous at {lean}`w`, into the neighbourhood $`N(j)` of
+$`g(j, w)`. -/
 theorem inter_iInter_preimage_mem_nhds {α ι : Type*} {β : ι → Type*} [TopologicalSpace α]
     [∀ j, TopologicalSpace (β j)] [Finite ι] {g : ∀ j, α → β j} {w : α}
     (hg : ∀ j, ContinuousAt (g j) w) {U : Set α} {N : ∀ j, Set (β j)} (hU : U ∈ 𝓝 w)

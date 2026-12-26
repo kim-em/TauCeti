@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions with discrete codomain
 
 For a discrete codomain, locally constant functions are exactly continuous maps:
-`LocallyConstant.equivContinuousMap`. More generally a continuous map to a `T₁` space whose range
-is finite is locally constant (`IsLocallyConstant.of_continuous_of_finite_range`), since its range
-is then a finite, hence discrete, subspace. A function on a subset that near each of its points
-agrees with its value there is locally constant (`IsLocallyConstant.of_eventually_subtype`).
-Extension by one (or by zero) along an open embedding with closed range preserves local constancy
-(`IsLocallyConstant.extend_one`, `IsLocallyConstant.extend_zero`).
+{forward}`LocallyConstant.equivContinuousMap`. More generally a continuous map to a $`T_1` space
+whose range is finite is locally constant
+({forward}`IsLocallyConstant.of_continuous_of_finite_range`), since its range is then a finite,
+hence discrete, subspace. A function on a subset that near each of its points agrees with its value
+there is locally constant ({forward}`IsLocallyConstant.of_eventually_subtype`). Extension by one (or
+by zero) along an open embedding with closed range preserves local constancy
+({forward}`IsLocallyConstant.extend_one`, {forward}`IsLocallyConstant.extend_zero`).
 -/
 
 public section
@@ -76,7 +80,7 @@ theorem of_factorsThrough {X Y Z : Type*} [TopologicalSpace X] {f : X → Y} {g 
   filter_upwards [hf.eventually_eq x] with y hy
   exact h hy
 
-/-- A continuous map to a `T₁` space with finite range is locally constant. -/
+/-- A continuous map to a $`T_1` space with finite range is locally constant. -/
 theorem of_continuous_of_finite_range {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T1Space Y] {f : X → Y} (hf : Continuous f) (hfin : (Set.range f).Finite) :
     IsLocallyConstant f := by
@@ -90,8 +94,8 @@ theorem of_continuous_of_finite_range {X Y : Type*} [TopologicalSpace X] [Topolo
   exact (hfin.sdiff.isClosed.preimage hf).isOpen_compl
 
 open scoped Topology in
-/-- A function on a subset `s` is locally constant when, near each point `x` of `s` in the ambient
-space, it takes the value it has at `x` at every point of `s`. -/
+/-- A function on a subset {lean}`s` is locally constant when, near each point $`x` of {lean}`s` in
+the ambient space, it takes the value it has at $`x` at every point of {lean}`s`. -/
 theorem of_eventually_subtype {X Y : Type*} [TopologicalSpace X] {s : Set X} {g : s → Y}
     (h : ∀ x : s, ∀ᶠ y in 𝓝 (x : X), ∀ hy : y ∈ s, g ⟨y, hy⟩ = g x) : IsLocallyConstant g :=
   (iff_eventually_eq g).2 fun x ↦ by

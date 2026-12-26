@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.PathSpace.Moore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore paths between two points
 
-Moore paths from `a` to `b` form a space with a left action of the Moore loops at `a` and a
-right action of the Moore loops at `b`, both given by concatenation. The actions are continuous,
+Moore paths from $`a` to $`b` form a space with a left action of the Moore loops at $`a` and a
+right action of the Moore loops at $`b`, both given by concatenation. The actions are continuous,
 strictly associative and unital, and commute. This topological bimodule is the input for the
 chain bimodule that transports DG local systems between basepoints.
 
-Reversal exchanges the endpoints, and concatenation joins paths with matching endpoints.
-Paths with equal specified endpoints are homeomorphic to the Moore loop space. A continuous map
-`f` sends paths from `a` to `b` to paths from `f a` to `f b` (`TauCeti.MoorePathBetween.map`),
+Reversal exchanges the endpoints, and concatenation joins paths with matching endpoints. Paths with
+equal specified endpoints are homeomorphic to the Moore loop space. A continuous map $`f` sends
+paths from $`a` to $`b` to paths from $`f(a)` to $`f(b)` ({forward}`TauCeti.MoorePathBetween.map`),
 compatibly with the two loop actions through the induced map of Moore loop spaces.
 
 The right action is represented by an action of the opposite monoid, following the convention for
@@ -37,7 +40,8 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] (a b : X)
 
-/-- The space of Moore paths from `a` to `b`, with the subspace topology of all Moore paths. -/
+/-- The space of Moore paths from {lean}`a` to {lean}`b`, with the subspace topology of all Moore
+paths. -/
 abbrev MoorePathBetween (X : Type*) [TopologicalSpace X] (a b : X) :=
   {γ : MoorePath X // γ.source = a ∧ γ.target = b}
 
@@ -67,7 +71,8 @@ theorem continuous_toMoorePath :
     Continuous (toMoorePath : MoorePathBetween X a b → MoorePath X) :=
   continuous_subtypeVal
 
-/-- Change the specified endpoints of a Moore path along equalities, as `Path.cast`. -/
+/-- Change the specified endpoints of a Moore path along equalities, as
+{name (scope := "Mathlib.Topology.Path")}`Path.cast` does for paths. -/
 def cast (γ : MoorePathBetween X a b) {a' b' : X} (ha : a' = a) (hb : b' = b) :
     MoorePathBetween X a' b' :=
   ⟨γ.toMoorePath, by simp [ha], by simp [hb]⟩
@@ -145,12 +150,12 @@ theorem toMoorePath_loopHomeomorph (ω : MooreLoopSpace X b) :
 theorem toMoorePath_loopHomeomorph_symm (γ : MoorePathBetween X b b) :
     ((loopHomeomorph b).symm γ).toMoorePath = γ.toMoorePath := (rfl)
 
-/-- Concatenate a loop at `a` in front of a path from `a` to `b`. -/
+/-- Concatenate a loop at {lean}`a` in front of a path from {lean}`a` to {lean}`b`. -/
 def leftAct (ω : MooreLoopSpace X a) (γ : MoorePathBetween X a b) :
     MoorePathBetween X a b :=
   ⟨ω.toMoorePath.trans γ.toMoorePath (by simp), by simp⟩
 
-/-- Concatenate a loop at `b` after a path from `a` to `b`. -/
+/-- Concatenate a loop at {lean}`b` after a path from {lean}`a` to {lean}`b`. -/
 def rightAct (γ : MoorePathBetween X a b) (ω : MooreLoopSpace X b) :
     MoorePathBetween X a b :=
   ⟨γ.toMoorePath.trans ω.toMoorePath (by simp), by simp⟩
@@ -232,7 +237,7 @@ instance : ContinuousSMul (MooreLoopSpace X a) (MoorePathBetween X a b) :=
 instance : ContinuousSMul (MooreLoopSpace X b)ᵐᵒᵖ (MoorePathBetween X a b) :=
   ⟨continuous_rightAct.comp (continuous_snd.prodMk (continuous_unop.comp continuous_fst))⟩
 
-/-- Reading a Moore path from `b` to itself as a loop turns the right action of loops into
+/-- Reading a Moore path from {lean}`b` to itself as a loop turns the right action of loops into
 multiplication. -/
 theorem loopHomeomorph_symm_op_smul (γ : MoorePathBetween X b b) (ω : MooreLoopSpace X b) :
     (loopHomeomorph b).symm (op ω • γ) = (loopHomeomorph b).symm γ * ω :=
@@ -242,8 +247,8 @@ section Map
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- The image of a Moore path from `a` to `b` under a continuous map `f`: a Moore path from `f a`
-to `f b` of the same length. -/
+/-- The image of a Moore path from {lean}`a` to {lean}`b` under a continuous map {lean}`f`: a Moore
+path from {lean}`f a` to {lean}`f b` of the same length. -/
 def map (f : C(X, Y)) : C(MoorePathBetween X a b, MoorePathBetween Y (f a) (f b)) where
   toFun γ := ⟨γ.toMoorePath.map f, by simp, by simp⟩
   continuous_toFun := ((MoorePath.continuous_map f).comp continuous_toMoorePath).subtype_mk _
@@ -253,8 +258,9 @@ theorem toMoorePath_map (f : C(X, Y)) (γ : MoorePathBetween X a b) :
     (map f γ).toMoorePath = γ.toMoorePath.map f :=
   (rfl)
 
-/-- The image of a path under the identity is the path. It is not a `simp` lemma: `simp` would
-first rewrite the endpoints `ContinuousMap.id X a` in the type of the left-hand side. -/
+/-- The image of a path under the identity is the path. It is not a {tactic}`simp` lemma:
+{tactic}`simp` would first rewrite the endpoints {lean}`ContinuousMap.id X a` in the type of the
+left-hand side. -/
 theorem map_id (γ : MoorePathBetween X a b) : map (.id X) γ = γ :=
   ext ((toMoorePath_map _ γ).trans (MoorePath.map_id _))
 

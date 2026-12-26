@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+set_option doc.verso true
+
 /-!
 # Local images of neighborhoods under inducing maps
 

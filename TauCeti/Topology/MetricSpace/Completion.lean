@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Topology.UniformSpace.Completion
 
+set_option doc.verso true
+
 /-!
 # Complete balls below the distance to the ideal boundary
 
@@ -17,13 +19,13 @@ distance from its center to the complement of the space's image in its completio
 closed ball then lies in the image and is complete, and completeness pulls back along the
 uniform inducing map into the completion.
 
-For a complete space the ideal boundary is empty, by `TauCeti.range_coe_completion_eq_univ`;
-`simp` therefore reduces its extended distance to `⊤`.
+For a complete space the ideal boundary is empty, by {name}`TauCeti.range_coe_completion_eq_univ`;
+{tactic}`simp` therefore reduces its extended distance to {lean}`(⊤ : ENNReal)`.
 
 ## References
 
-* Riccardo Brasca, *ColdingMinicozziTheory*,
-  [extended-distance formulation](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cec8d447).
+* Riccardo Brasca, _ColdingMinicozziTheory_, [extended-distance
+  formulation](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cec8d447).
 -/
 
 public section
@@ -33,8 +35,9 @@ open Metric Set
 namespace TauCeti
 
 /-- A closed ball whose radius is less than the extended distance, in the completion, from its
-center to the points of the completion outside the space, is complete. When the space is
-complete this set is empty, its extended distance is `⊤`, and every closed ball is complete. -/
+center to the points of the completion outside the space, is complete. When the space is complete
+this set is empty, its extended distance is {lean}`(⊤ : ENNReal)`, and every closed ball is
+complete. -/
 theorem isComplete_closedBall_of_ofReal_lt_infEDist_compl_range_coe {X : Type*}
     [PseudoMetricSpace X] {p : X} {R : ℝ}
     (hR : ENNReal.ofReal R < infEDist (p : UniformSpace.Completion X)

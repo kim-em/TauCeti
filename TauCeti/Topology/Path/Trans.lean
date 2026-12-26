@@ -7,49 +7,59 @@ module
 
 public import Mathlib.Topology.Connected.PathConnected
 import TauCeti.Topology.UnitInterval.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When concatenation of paths on the unit interval is strictly associative or unital
 
-Concatenation of paths on the unit interval, `Path.trans`, runs through each factor at double
-speed. It is associative and unital only up to homotopy (`Path.Homotopic.trans_assoc`,
-`Path.Homotopic.trans_refl`), not on the nose: the two bracketings of `γ · ℓ · δ` traverse the three
-factors on different subintervals, and `γ · refl` runs through `γ` on `[0, 1/2]` only.
+Concatenation of paths on the unit interval, {name}`Path.trans`, runs through each factor at double
+speed. It is associative and unital only up to homotopy
+({name (scope := "Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic")}`Path.Homotopic.trans_assoc`,
+{name (scope := "Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic")}`Path.Homotopic.trans_refl`),
+not on the nose: the two bracketings of $`\gamma \cdot \mathcal{l} \cdot \delta` traverse the three
+factors on different subintervals, and $`\gamma \cdot \operatorname{refl}` runs through $`\gamma` on
+$`[0, 1/2]` only.
 
 This file shows that the strict laws fail as soon as there is room for a nonconstant loop. For a
-path `γ` ending at `y`:
+path $`\gamma` ending at $`y`:
 
-* `γ · refl = γ` exactly when `γ` is constant at `y` away from time `0`
-  (`Path.trans_refl_eq_self_iff`). The value at time `0` is the source of `γ`, and it need not be
-  `y` in a space that is not `T₁`.
-* `(γ · ℓ) · refl = γ · ℓ` for every loop `ℓ` at `y` exactly when `y` is the only point of its path
-  component (`Path.forall_trans_trans_refl_eq_iff`).
-* `(γ · ℓ) · δ = γ · (ℓ · δ)` for all loops `ℓ`, `δ` at `y` exactly when `y` is the only point of
-  its path component (`Path.forall_trans_trans_eq_iff`).
+* $`\gamma \cdot \operatorname{refl} = \gamma` exactly when $`\gamma` is constant at $`y` away from
+  time $`0` ({forward}`Path.trans_refl_eq_self_iff`). The value at time $`0` is the source of
+  $`\gamma`, and it need not be $`y` in a space that is not $`T_1`.
+* $`(\gamma \cdot \mathcal{l}) \cdot \operatorname{refl} = \gamma \cdot \mathcal{l}` for every loop
+  $`\mathcal{l}` at $`y` exactly when $`y` is the only point of its path component
+  ({forward}`Path.forall_trans_trans_refl_eq_iff`).
+* $`(\gamma \cdot \mathcal{l}) \cdot \delta = \gamma \cdot (\mathcal{l} \cdot \delta)` for all loops
+  $`\mathcal{l}`, $`\delta` at $`y` exactly when $`y` is the only point of its path component
+  ({forward}`Path.forall_trans_trans_eq_iff`).
 
-If `z ≠ y` lies in the path component of `y`, a path `P` from `y` to `z` gives the loop `P · P⁻¹`,
-which passes through `z` at time `1/2`. At time `5/8` the bracketing `(γ · (P · P⁻¹)) · refl` is
-at `y`, while `γ · ((P · P⁻¹) · refl)` is at `z`; at time `3/4` the path `γ · (P · P⁻¹)` is at `z`,
-so it is not constant at `y` away from `0`. Conversely, if `y` is alone in its path component,
-every path ending at `y` is constant at `y` (`Path.apply_eq_of_pathComponent_eq_singleton`), and all
-bracketings agree.
+If $`z \ne y` lies in the path component of $`y`, a path $`P` from $`y` to $`z` gives the loop
+$`P \cdot P^{-1}`, which passes through $`z` at time $`1/2`. At time $`5/8` the bracketing
+$`(\gamma \cdot (P \cdot P^{-1})) \cdot \operatorname{refl}` is at $`y`, while
+$`\gamma \cdot ((P \cdot P^{-1}) \cdot \operatorname{refl})` is at $`z`; at time $`3/4` the path
+$`\gamma \cdot (P \cdot P^{-1})` is at $`z`, so it is not constant at $`y` away from $`0`.
+Conversely, if $`y` is alone in its path component, every path ending at $`y` is constant at $`y`
+({forward}`Path.apply_eq_of_pathComponent_eq_singleton`), and all bracketings agree.
 
-This is why loops on the unit interval act on a space of paths ending at `y` by concatenation only
+This is why loops on the unit interval act on a space of paths ending at $`y` by concatenation only
 up to homotopy, whereas concatenation of Moore paths, which adds durations, is strictly associative
 and unital.
 
 ## Main results
 
-* `Path.apply_eq_of_pathComponent_eq_singleton`: a path ending at a point alone in its path
+* {forward}`Path.apply_eq_of_pathComponent_eq_singleton`: a path ending at a point alone in its path
   component is constant.
-* `Path.trans_refl_eq_self_iff`: `γ · refl = γ` exactly when `γ` is constant away from `0`.
-* `Path.forall_trans_trans_refl_eq_iff`, `Path.forall_trans_trans_eq_iff`: concatenation of the
-  loops at `y` onto a path ending at `y` is unital, or associative, exactly when `y` is alone in
-  its path component.
+* {forward}`Path.trans_refl_eq_self_iff`: $`\gamma \cdot \operatorname{refl} = \gamma` exactly when
+  $`\gamma` is constant away from $`0`.
+* {forward}`Path.forall_trans_trans_refl_eq_iff`, {forward}`Path.forall_trans_trans_eq_iff`:
+  concatenation of the loops at $`y` onto a path ending at $`y` is unital, or associative, exactly
+  when $`y` is alone in its path component.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.2 (the
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.2 (the
   loop space is an H-space, associative and unital up to homotopy).
 -/
 
@@ -61,7 +71,7 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {x y z : X}
 
-/-- **A path ending at a point alone in its path component is constant.** -/
+/-- *A path ending at a point alone in its path component is constant.* -/
 theorem apply_eq_of_pathComponent_eq_singleton (hy : pathComponent y = {y}) (γ : Path x y)
     (t : I) : γ t = y := by
   have h : γ 1 ∈ pathComponent (γ t) :=
@@ -69,8 +79,8 @@ theorem apply_eq_of_pathComponent_eq_singleton (hy : pathComponent y = {y}) (γ 
   rw [γ.target] at h
   simpa [hy] using mem_pathComponent_of_mem h
 
-/-- A point of the path component of `y` is the value at time `1/2` of a loop at `y`: go to it
-and come back. -/
+/-- A point of the path component of {lean}`y` is the value at time $`1/2` of a loop at {lean}`y`:
+go to it and come back. -/
 private theorem exists_apply_half_eq (hz : z ∈ pathComponent y) :
     ∃ ℓ : Path y y, ℓ ⟨1 / 2, by norm_num, by norm_num⟩ = z := by
   obtain ⟨P⟩ := hz
@@ -80,7 +90,8 @@ private theorem exists_apply_half_eq (hz : z ∈ pathComponent y) :
   ext
   norm_num
 
-/-- At time `3/4`, the concatenation `γ · ℓ` is at the midpoint of `ℓ`. -/
+/-- At time $`3/4`, the concatenation $`\gamma \cdot \mathcal{l}` is at the midpoint of {lean}`ℓ`.
+-/
 private theorem trans_apply_threeQuarters (γ : Path x y) (ℓ : Path y z) :
     γ.trans ℓ ⟨3 / 4, by norm_num, by norm_num⟩ = ℓ ⟨1 / 2, by norm_num, by norm_num⟩ := by
   rw [trans_apply, dite_eq_right (by norm_num)]
@@ -88,7 +99,8 @@ private theorem trans_apply_threeQuarters (γ : Path x y) (ℓ : Path y z) :
   ext
   norm_num
 
-/-- At time `5/8`, the bracketing `(γ · ℓ) · δ` is at time `1/4` of `δ`. -/
+/-- At time $`5/8`, the bracketing $`(\gamma \cdot \mathcal{l}) \cdot \delta` is at time $`1/4` of
+{lean}`δ`. -/
 private theorem trans_trans_apply_fiveEighths (γ : Path x y) (ℓ δ : Path y y) :
     (γ.trans ℓ).trans δ ⟨5 / 8, by norm_num, by norm_num⟩ =
       δ ⟨1 / 4, by norm_num, by norm_num⟩ := by
@@ -97,7 +109,8 @@ private theorem trans_trans_apply_fiveEighths (γ : Path x y) (ℓ δ : Path y y
   ext
   norm_num
 
-/-- At time `5/8`, the bracketing `γ · (ℓ · δ)` is at the midpoint of `ℓ`. -/
+/-- At time $`5/8`, the bracketing $`\gamma \cdot (\mathcal{l} \cdot \delta)` is at the midpoint of
+{lean}`ℓ`. -/
 private theorem trans_trans_apply_fiveEighths' (γ : Path x y) (ℓ δ : Path y y) :
     γ.trans (ℓ.trans δ) ⟨5 / 8, by norm_num, by norm_num⟩ =
       ℓ ⟨1 / 2, by norm_num, by norm_num⟩ := by
@@ -106,10 +119,11 @@ private theorem trans_trans_apply_fiveEighths' (γ : Path x y) (ℓ δ : Path y 
   ext
   norm_num
 
-/-- **Concatenating the constant path returns the path only for a path constant away from `0`.**
-On `[0, 1/2]` the concatenation `γ · refl` runs through `γ` at double speed, and on `[1/2, 1]` it
-stays at `y`. The value at `0` is unconstrained: it is the source of `γ`, which is not `y` for the
-path in the Sierpiński space that jumps from the closed point to the open one at time `0`. -/
+/-- *Concatenating the constant path returns the path only for a path constant away from $`0`.* On
+$`[0, 1/2]` the concatenation $`\gamma \cdot \operatorname{refl}` runs through {lean}`γ` at double
+speed, and on $`[1/2, 1]` it stays at {lean}`y`. The value at $`0` is unconstrained: it is the
+source of {lean}`γ`, which is not {lean}`y` for the path in the Sierpiński space that jumps from the
+closed point to the open one at time $`0`. -/
 theorem trans_refl_eq_self_iff (γ : Path x y) :
     γ.trans (Path.refl y) = γ ↔ ∀ t : I, 0 < t → γ t = y := by
   constructor
@@ -148,9 +162,10 @@ theorem trans_refl_eq_self_iff (γ : Path x y) :
       · exact (h _ (coe_pos.1 (by dsimp only; linarith))).trans (h t (coe_pos.1 h0)).symm
     · exact (h t (coe_pos.1 (by linarith))).symm
 
-/-- **Concatenating the constant path onto `γ · ℓ` returns it for every loop `ℓ` exactly when `y`
-is alone in its path component.** For a point `z ≠ y` joined to `y`, the loop `ℓ` from `y` to `z`
-and back makes `γ · ℓ` pass through `z` at time `3/4`. -/
+/-- *Concatenating the constant path onto $`\gamma \cdot \mathcal{l}` returns it for every loop
+$`\mathcal{l}` exactly when {lean}`y` is alone in its path component.* For a point $`z \ne y` joined
+to {lean}`y`, the loop $`\mathcal{l}` from {lean}`y` to $`z` and back makes
+$`\gamma \cdot \mathcal{l}` pass through $`z` at time $`3/4`. -/
 theorem forall_trans_trans_refl_eq_iff (γ : Path x y) :
     (∀ ℓ : Path y y, (γ.trans ℓ).trans (Path.refl y) = γ.trans ℓ) ↔ pathComponent y = {y} := by
   refine ⟨fun h ↦ eq_singleton_iff_unique_mem.2 ⟨mem_pathComponent_self y, fun z hz ↦ ?_⟩,
@@ -159,10 +174,11 @@ theorem forall_trans_trans_refl_eq_iff (γ : Path x y) :
   rw [← hℓ, ← trans_apply_threeQuarters γ ℓ]
   exact (trans_refl_eq_self_iff _).1 (h ℓ) _ (coe_pos.1 (by norm_num))
 
-/-- **Concatenation of the loops at `y` onto a path ending at `y` is associative exactly when `y`
-is alone in its path component.** For a point `z ≠ y` joined to `y`, take `ℓ` the loop from `y` to
-`z` and back and `δ` the constant loop: at time `5/8`, `(γ · ℓ) · δ` is at `y` and `γ · (ℓ · δ)` is
-at `z`. -/
+/-- *Concatenation of the loops at {lean}`y` onto a path ending at {lean}`y` is associative exactly
+when {lean}`y` is alone in its path component.* For a point $`z \ne y` joined to {lean}`y`, take
+$`\mathcal{l}` the loop from {lean}`y` to $`z` and back and $`\delta` the constant loop: at time
+$`5/8`, $`(\gamma \cdot \mathcal{l}) \cdot \delta` is at {lean}`y` and
+$`\gamma \cdot (\mathcal{l} \cdot \delta)` is at $`z`. -/
 theorem forall_trans_trans_eq_iff (γ : Path x y) :
     (∀ ℓ δ : Path y y, (γ.trans ℓ).trans δ = γ.trans (ℓ.trans δ)) ↔ pathComponent y = {y} := by
   refine ⟨fun h ↦ eq_singleton_iff_unique_mem.2 ⟨mem_pathComponent_self y, fun z hz ↦ ?_⟩,

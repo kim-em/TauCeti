@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Link
 
+set_option doc.verso true
+
 /-!
 # The metric cone obtained from source rays
 
@@ -328,7 +330,7 @@ theorem dist_asymptoticConeDilation_le (hcomparison : RayComparison p) (c d : �
       (asymptoticConeDilation hcomparison c b) (asymptoticConeDilation hcomparison d b)
 
 /-- A weighted difference of squared distances to a point and its dilation gives the squared
-radius of the test point times `r - 1`, with a correction depending on the reference radius. -/
+radius of the test point times $`r - 1`, with a correction depending on the reference radius. -/
 theorem sub_one_mul_asymptoticConeRadius_sq (hcomparison : RayComparison p)
     (z : AsymptoticCone p hcomparison) (r : ℝ≥0) (y : AsymptoticCone p hcomparison) :
     ((r : ℝ) - 1) * (asymptoticConeRadius hcomparison y : ℝ) ^ 2 =
@@ -350,7 +352,7 @@ theorem sub_one_mul_asymptoticConeRadius_sq (hcomparison : RayComparison p)
 /-- The squared distance to a dilated cone point is quadratic in the dilation factor, with
 coefficients determined by the two radii and the original distance.
 
-Adapted from `dist_sq_asymptoticConeDilation` in `AngularPaths.lean` in the
+Adapted from {name}`dist_sq_asymptoticConeDilation` in the file AngularPaths.lean in the
 [Poincaré formalization](https://github.com/frenzymath/PoincareConjecture). -/
 theorem dist_sq_asymptoticConeDilation (hcomparison : RayComparison p)
     (x z : AsymptoticCone p hcomparison) (a : ℝ≥0) :

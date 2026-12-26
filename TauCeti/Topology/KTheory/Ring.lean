@@ -8,59 +8,68 @@ module
 public import TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic
 public import TauCeti.Topology.KTheory.Pullback
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ring structure on topological `K⁰`
+# The ring structure on topological $`K^0`
 
-The tensor product of bundles makes `TauCeti.TopologicalKZero 𝕜 X` a commutative ring, with the
-class of the trivial line bundle as unit. The symmetric monoidal preadditive structure of
-`FiniteRankAtlas 𝕜 X` is exactly what the ring structure `TauCeti.SplitK0.instCommRing` on split
-Grothendieck groups consumes, so the ring laws are the actual associativity, unit, symmetry and
-distributivity isomorphisms of bundles: `[E] * [F] = [E ⊗ F]`
-(`TauCeti.TopologicalKZero.of_tensor`) and `1 = [trivial 𝕜 X 1]`
-(`TauCeti.TopologicalKZero.one_def`). Over the empty space this ring is zero
-(`TauCeti.TopologicalKZero.instSubsingletonOfIsEmpty`).
+The tensor product of bundles makes {name}`TauCeti.TopologicalKZero` 𝕜 X a commutative ring, with
+the class of the trivial line bundle as unit. The symmetric monoidal preadditive structure of
+{name}`TauCeti.FiniteRankAtlas` 𝕜 X is exactly what the ring structure
+{name}`TauCeti.SplitK0.instCommRing` on split Grothendieck groups consumes, so the ring laws are the
+actual associativity, unit, symmetry and distributivity isomorphisms of bundles:
+$`[E] \cdot [F] = [E \otimes F]` ({forward}`TauCeti.TopologicalKZero.of_tensor`) and
+$`1 = [\operatorname{trivial}(\Bbbk, X, 1)]` ({forward}`TauCeti.TopologicalKZero.one_def`). Over the
+empty space this ring is zero ({name}`TauCeti.TopologicalKZero.instSubsingletonOfIsEmpty`).
 
 The rank of a tensor product is the product of the ranks, so the rank homomorphism is a ring
-homomorphism `TauCeti.TopologicalKZero.rankRingHom` onto the locally constant integer-valued
-functions, with no bound on the ranks. Since `trivial r ⊗ trivial s ≅ trivial (r * s)`
-(`TauCeti.FiniteRankAtlas.tensorTrivialIso`), its splitting by differences of trivial bundles is a
-ring homomorphism `TauCeti.TopologicalKZero.trivialRingHom` as well. Pullback along a continuous
-map is a monoidal additive functor (`FiniteRankAtlas.instMonoidalPullbackFunctor`), so
-`TauCeti.SplitK0.mapRingHom` makes it a unital ring homomorphism
-`TauCeti.TopologicalKZero.pullbackRingHom`. It is functorial and, over a paracompact R₁ base and
-for real or complex scalars, homotopy invariant; a homotopy equivalence therefore induces a ring
-isomorphism. As for the additive pullback, no hypothesis on the map, such as properness, is needed.
+homomorphism {forward}`TauCeti.TopologicalKZero.rankRingHom` onto the locally constant
+integer-valued functions, with no bound on the ranks. Since
+$`\operatorname{trivial}(r) \otimes \operatorname{trivial}(s) \cong \operatorname{trivial}(r \cdot s)`
+({name}`TauCeti.FiniteRankAtlas.tensorTrivialIso`), its splitting by differences of trivial bundles
+is a ring homomorphism {forward}`TauCeti.TopologicalKZero.trivialRingHom` as well. Pullback along a
+continuous map is a monoidal additive functor
+({name (full := TauCeti.FiniteRankAtlas.instMonoidalPullbackFunctor)}`FiniteRankAtlas.instMonoidalPullbackFunctor`),
+so {name}`TauCeti.SplitK0.mapRingHom` makes it a unital ring homomorphism
+{forward}`TauCeti.TopologicalKZero.pullbackRingHom`. It is functorial and, over a paracompact R₁
+base and for real or complex scalars, homotopy invariant; a homotopy equivalence therefore induces a
+ring isomorphism. As for the additive pullback, no hypothesis on the map, such as properness, is
+needed.
 
 ## Main definitions
 
-* `TauCeti.TopologicalKZero.rankRingHom`: the rank, as a ring homomorphism
-  `K⁰(X) →+* LocallyConstant X ℤ`.
-* `TauCeti.TopologicalKZero.trivialRingHom`: its splitting by trivial bundles, as a ring
-  homomorphism `LocallyConstant X ℤ →+* K⁰(X)`.
-* `TauCeti.TopologicalKZero.pullbackRingHom`: the ring homomorphism `f* : K⁰(Y) →+* K⁰(X)`.
-* `TauCeti.TopologicalKZero.pullbackRingEquiv`: the ring isomorphism `K⁰(Y) ≃+* K⁰(X)` induced by a
-  homotopy equivalence `X ≃ₕ Y` of paracompact R₁ spaces.
+* {forward}`TauCeti.TopologicalKZero.rankRingHom`: the rank, as a ring homomorphism
+  from $`K^0(X)` to $`\operatorname{LocallyConstant}(X, \mathbb{Z})`.
+* {forward}`TauCeti.TopologicalKZero.trivialRingHom`: its splitting by trivial bundles, as a ring
+  homomorphism from $`\operatorname{LocallyConstant}(X, \mathbb{Z})` to $`K^0(X)`.
+* {forward}`TauCeti.TopologicalKZero.pullbackRingHom`: the ring homomorphism $`f^*` from $`K^0(Y)`
+  to $`K^0(X)`.
+* {forward}`TauCeti.TopologicalKZero.pullbackRingEquiv`: the ring isomorphism
+  $`K^0(Y) \simeq_{+*} K^0(X)` induced by a homotopy equivalence $`X \simeq_{h} Y` of paracompact R₁
+  spaces.
 
 ## Main results
 
-* `TauCeti.TopologicalKZero.of_tensor` and `TauCeti.TopologicalKZero.one_def`: the product and the
-  unit on classes of bundles.
-* `TauCeti.TopologicalKZero.pullbackRingHom_id`, `TauCeti.TopologicalKZero.pullbackRingHom_comp`:
-  functoriality.
-* `TauCeti.TopologicalKZero.pullbackRingHom_eq_of_homotopic`: homotopic maps out of a paracompact
-  R₁ space induce the same ring homomorphism.
-* `TauCeti.TopologicalKZero.rankRingHom_comp_trivialRingHom`: `trivialRingHom` is a section of
-  `rankRingHom`.
-* `TauCeti.TopologicalKZero.rankRingHom_comp_pullbackRingHom` and
-  `TauCeti.TopologicalKZero.pullbackRingHom_comp_trivialRingHom`: rank and trivial bundles commute
-  with pullback.
+* {forward}`TauCeti.TopologicalKZero.of_tensor` and {forward}`TauCeti.TopologicalKZero.one_def`: the
+  product and the unit on classes of bundles.
+* {forward}`TauCeti.TopologicalKZero.pullbackRingHom_id`,
+  {forward}`TauCeti.TopologicalKZero.pullbackRingHom_comp`: functoriality.
+* {forward}`TauCeti.TopologicalKZero.pullbackRingHom_eq_of_homotopic`: homotopic maps out of a
+  paracompact R₁ space induce the same ring homomorphism.
+* {forward}`TauCeti.TopologicalKZero.rankRingHom_comp_trivialRingHom`:
+  {forward (full := TauCeti.TopologicalKZero.trivialRingHom)}`trivialRingHom` is a section of
+  {forward (full := TauCeti.TopologicalKZero.rankRingHom)}`rankRingHom`.
+* {forward}`TauCeti.TopologicalKZero.rankRingHom_comp_pullbackRingHom` and
+  {forward}`TauCeti.TopologicalKZero.pullbackRingHom_comp_trivialRingHom`: rank and trivial bundles
+  commute with pullback.
 
 ## References
 
-* M. F. Atiyah, *K-Theory*, W. A. Benjamin (1967), §2.1, for the ring `K(X)` under the tensor
+* M. F. Atiyah, _K-Theory_, W. A. Benjamin (1967), §2.1, for the ring $`K(X)` under the tensor
   product and the ring homomorphisms induced by continuous maps.
-* A. Hatcher, *Vector Bundles and K-Theory*, version 2.2 (2017), §2.1, pp. 40–41, for the same over
+* A. Hatcher, _Vector Bundles and K-Theory_, version 2.2 (2017), §2.1, pp. 40–41, for the same over
   a compact Hausdorff base.
 -/
 
@@ -84,16 +93,16 @@ theorem of_tensor (A D : FiniteRankAtlas 𝕜 X) :
     (SplitK0.of (tensor A D) : TopologicalKZero 𝕜 X) = SplitK0.of A * SplitK0.of D := by
   rw [SplitK0.of_mul_of, tensorObj_def]
 
-/-- The unit of `K⁰` is the class of the trivial line bundle. -/
+/-- The unit of $`K^0` is the class of the trivial line bundle. -/
 theorem one_def : (1 : TopologicalKZero 𝕜 X) = SplitK0.of (trivial 𝕜 X 1) := by
   rw [SplitK0.one_def, tensorUnit_def]
 
 section Rank
 
 variable (𝕜 X) in
-/-- The rank homomorphism `K⁰(X) →+* LocallyConstant X ℤ` as a ring homomorphism: the rank of a
-tensor product is the product of the ranks, and the trivial line bundle has rank one. No bound on
-the rank is imposed. -/
+/-- The rank homomorphism from $`K^0(X)` to $`\operatorname{LocallyConstant}(X, \mathbb{Z})` as a
+ring homomorphism: the rank of a tensor product is the product of the ranks, and the trivial line
+bundle has rank one. No bound on the rank is imposed. -/
 noncomputable def rankRingHom : TopologicalKZero 𝕜 X →+* LocallyConstant X ℤ :=
   SplitK0.liftRingHom (SplitK0.lift.symm (rankHom 𝕜 X))
     (LocallyConstant.ext fun x ↦ by
@@ -103,8 +112,8 @@ noncomputable def rankRingHom : TopologicalKZero 𝕜 X →+* LocallyConstant X 
       simp only [SplitK0.lift_symm_apply_obj, rankHom_of_apply, FunLike.coe_mul,
         Pi.mul_apply, rank_tensorObj, Nat.cast_mul]
 
-/-- The additive homomorphism underlying `TauCeti.TopologicalKZero.rankRingHom` is
-`TauCeti.TopologicalKZero.rankHom`. -/
+/-- The additive homomorphism underlying {name}`TauCeti.TopologicalKZero.rankRingHom` is
+{name}`TauCeti.TopologicalKZero.rankHom`. -/
 @[simp]
 theorem rankRingHom_toAddMonoidHom :
     (rankRingHom 𝕜 X : TopologicalKZero 𝕜 X →+ LocallyConstant X ℤ) = rankHom 𝕜 X :=
@@ -131,15 +140,15 @@ end Rank
 
 section Trivial
 
-/-- The product of the classes of the trivial bundles of ranks `r` and `s` is the class of the
-trivial bundle of rank `r * s`. -/
+/-- The product of the classes of the trivial bundles of ranks {lean}`r` and {lean}`s` is the class
+of the trivial bundle of rank $`r \cdot s`. -/
 theorem of_trivial_mul_of_trivial (r s : LocallyConstant X ℕ) :
     (SplitK0.of (trivial 𝕜 X r) * SplitK0.of (trivial 𝕜 X s) : TopologicalKZero 𝕜 X) =
       SplitK0.of (trivial 𝕜 X (r * s)) := by
   rw [← of_tensor]
   exact SplitK0.of_congr (tensorTrivialIso r s)
 
-/-- The splitting of the rank by trivial bundles sends `1` to the unit, the trivial line. -/
+/-- The splitting of the rank by trivial bundles sends $`1` to the unit, the trivial line. -/
 @[simp]
 theorem trivialHom_one : trivialHom 𝕜 X 1 = 1 := by
   have h : (1 : LocallyConstant X ℤ) = (1 : LocallyConstant X ℕ).map (↑) :=
@@ -149,7 +158,8 @@ theorem trivialHom_one : trivialHom 𝕜 X 1 = 1 := by
   rw [h, trivialHom_map_natCast, one_def]
 
 /-- The splitting of the rank by trivial bundles is multiplicative: on natural-number ranks this is
-`trivial r ⊗ trivial s ≅ trivial (r * s)`, and integer ranks are differences of natural ones. -/
+$`\operatorname{trivial}(r) \otimes \operatorname{trivial}(s) \cong \operatorname{trivial}(r \cdot s)`,
+and integer ranks are differences of natural ones. -/
 @[simp]
 theorem trivialHom_mul (r s : LocallyConstant X ℤ) :
     trivialHom 𝕜 X (r * s) = trivialHom 𝕜 X r * trivialHom 𝕜 X s := by
@@ -172,18 +182,19 @@ theorem trivialHom_mul (r s : LocallyConstant X ℤ) :
   simp only [sub_mul, mul_sub, map_sub, hnat]
 
 variable (𝕜 X) in
-/-- The splitting of the rank by trivial bundles as a ring homomorphism
-`LocallyConstant X ℤ →+* K⁰(X)`: a locally constant `r` goes to the difference of the classes of
-the trivial bundles of the positive and negative parts of `r`. It is a section of
-`TauCeti.TopologicalKZero.rankRingHom` (`TauCeti.TopologicalKZero.rankRingHom_comp_trivialRingHom`).
+/-- The splitting of the rank by trivial bundles as a ring homomorphism from
+$`\operatorname{LocallyConstant}(X, \mathbb{Z})` to $`K^0(X)`: a locally constant $`r` goes to the
+difference of the classes of the trivial bundles of the positive and negative parts of $`r`. It is a
+section of {name}`TauCeti.TopologicalKZero.rankRingHom`
+({forward}`TauCeti.TopologicalKZero.rankRingHom_comp_trivialRingHom`).
 -/
 noncomputable def trivialRingHom : LocallyConstant X ℤ →+* TopologicalKZero 𝕜 X where
   __ := trivialHom 𝕜 X
   map_one' := trivialHom_one
   map_mul' := trivialHom_mul
 
-/-- The additive homomorphism underlying `TauCeti.TopologicalKZero.trivialRingHom` is
-`TauCeti.TopologicalKZero.trivialHom`. -/
+/-- The additive homomorphism underlying {name}`TauCeti.TopologicalKZero.trivialRingHom` is
+{name}`TauCeti.TopologicalKZero.trivialHom`. -/
 @[simp]
 theorem trivialRingHom_toAddMonoidHom :
     (trivialRingHom 𝕜 X : LocallyConstant X ℤ →+ TopologicalKZero 𝕜 X) = trivialHom 𝕜 X :=
@@ -196,7 +207,7 @@ theorem trivialRingHom_apply (r : LocallyConstant X ℤ) :
   (rfl)
 
 variable (𝕜 X) in
-/-- `trivialRingHom` is a ring-homomorphism section of the rank. -/
+/-- {name}`trivialRingHom` is a ring-homomorphism section of the rank. -/
 @[simp]
 theorem rankRingHom_comp_trivialRingHom :
     (rankRingHom 𝕜 X).comp (trivialRingHom 𝕜 X) = RingHom.id _ :=
@@ -205,7 +216,7 @@ theorem rankRingHom_comp_trivialRingHom :
       RingHom.id_apply]
 
 /-- The splitting of the rank by trivial bundles sends an integer, viewed as a constant function, to
-the corresponding integer multiple of the unit of `K⁰`. -/
+the corresponding integer multiple of the unit of $`K^0`. -/
 @[simp]
 theorem trivialHom_intCast (n : ℤ) : trivialHom 𝕜 X n = n := by
   rw [← trivialRingHom_apply, map_intCast]
@@ -215,16 +226,16 @@ end Trivial
 section Pullback
 
 variable (𝕜) in
-/-- The pullback `f* : K⁰(Y) →+* K⁰(X)` along a continuous map, as a unital ring homomorphism:
-the ring homomorphism of split Grothendieck groups induced by the monoidal pullback functor
-(`FiniteRankAtlas.instMonoidalPullbackFunctor`). -/
+/-- The pullback $`f^*` from $`K^0(Y)` to $`K^0(X)` along a continuous map, as a unital ring
+homomorphism: the ring homomorphism of split Grothendieck groups induced by the monoidal pullback
+functor ({name}`FiniteRankAtlas.instMonoidalPullbackFunctor`). -/
 noncomputable def pullbackRingHom (f : C(X, Y)) :
     TopologicalKZero 𝕜 Y →+* TopologicalKZero 𝕜 X :=
   SplitK0.mapRingHom (pullbackFunctor 𝕜 f)
 
 variable (𝕜) in
-/-- The additive homomorphism underlying `TauCeti.TopologicalKZero.pullbackRingHom` is
-`TauCeti.TopologicalKZero.pullback`. -/
+/-- The additive homomorphism underlying {name}`TauCeti.TopologicalKZero.pullbackRingHom` is
+{name}`TauCeti.TopologicalKZero.pullback`. -/
 @[simp]
 theorem pullbackRingHom_toAddMonoidHom (f : C(X, Y)) :
     (pullbackRingHom 𝕜 f : TopologicalKZero 𝕜 Y →+ TopologicalKZero 𝕜 X) = pullback 𝕜 f :=
@@ -285,8 +296,8 @@ section Homotopy
 
 variable [NormedAlgebra ℝ 𝕜] [CompleteSpace 𝕜]
 
-/-- **Homotopy invariance of the ring `K⁰`.** Homotopic maps out of a paracompact R₁ space induce
-the same ring homomorphism on `K⁰`. -/
+/-- *Homotopy invariance of the ring $`K^0`.* Homotopic maps out of a paracompact R₁ space induce
+the same ring homomorphism on $`K^0`. -/
 theorem pullbackRingHom_eq_of_homotopic [R1Space X] [ParacompactSpace X] {f₀ f₁ : C(X, Y)}
     (h : f₀.Homotopic f₁) : pullbackRingHom 𝕜 f₀ = pullbackRingHom 𝕜 f₁ :=
   RingHom.toAddMonoidHom_injective <| (pullbackRingHom_toAddMonoidHom 𝕜 f₀).trans <|
@@ -295,16 +306,16 @@ theorem pullbackRingHom_eq_of_homotopic [R1Space X] [ParacompactSpace X] {f₀ f
 variable [R1Space X] [ParacompactSpace X] [R1Space Y] [ParacompactSpace Y]
 
 variable (𝕜) in
-/-- A homotopy equivalence `X ≃ₕ Y` of paracompact R₁ spaces induces a ring isomorphism
-`K⁰(Y) ≃+* K⁰(X)`, by pullback along either of its maps: the additive isomorphism
-`TauCeti.TopologicalKZero.pullbackAddEquiv` is multiplicative. -/
+/-- A homotopy equivalence {lean}`X ≃ₕ Y` of paracompact R₁ spaces induces a ring isomorphism
+$`K^0(Y) \simeq_{+*} K^0(X)`, by pullback along either of its maps: the additive isomorphism
+{name}`TauCeti.TopologicalKZero.pullbackAddEquiv` is multiplicative. -/
 noncomputable def pullbackRingEquiv (e : X ≃ₕ Y) :
     TopologicalKZero 𝕜 Y ≃+* TopologicalKZero 𝕜 X :=
   AddEquiv.toRingEquiv (pullbackAddEquiv 𝕜 e) fun a b ↦ by
     rw [pullbackAddEquiv_apply, pullbackAddEquiv_apply, pullbackAddEquiv_apply, pullback_mul]
 
-/-- The additive isomorphism underlying `TauCeti.TopologicalKZero.pullbackRingEquiv` is
-`TauCeti.TopologicalKZero.pullbackAddEquiv`. -/
+/-- The additive isomorphism underlying {name}`TauCeti.TopologicalKZero.pullbackRingEquiv` is
+{name}`TauCeti.TopologicalKZero.pullbackAddEquiv`. -/
 @[simp]
 theorem pullbackRingEquiv_toAddEquiv (e : X ≃ₕ Y) :
     (pullbackRingEquiv 𝕜 e : TopologicalKZero 𝕜 Y ≃+ TopologicalKZero 𝕜 X) = pullbackAddEquiv 𝕜 e :=

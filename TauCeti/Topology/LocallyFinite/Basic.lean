@@ -9,28 +9,33 @@ public import Mathlib.Analysis.Convex.PartitionOfUnity
 public import Mathlib.Topology.LocallyFinite
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.ShrinkingLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite families
 
-A locally finite family of sets stays locally finite when it is reindexed along the first
-projection `ι × κ → ι` with `κ` finite (`LocallyFinite.comp_fst`), and more generally along
-`(Σ i, κ i) → ι` with every `κ i` finite (`LocallyFinite.comp_sigma_fst`). Together with
-`LocallyFinite.subset`, this makes a family indexed by `ι × κ` whose `(i, k)`-th member lies in
-the `i`-th member of a locally finite family locally finite. Dually, the pointwise union of
-finitely many locally finite families is locally finite (`LocallyFinite.iUnion`), as is the family
-of all pairwise intersections of two locally finite families (`LocallyFinite.inter`). If each
-index is related to only finitely many others on either side, the unions of the members over the
-related pairs form a locally finite family (`LocallyFinite.setOf_mem_union_and`). A compact set
-has a neighbourhood meeting only finitely many members of a locally finite family
-(`LocallyFinite.exists_mem_nhdsSet_finite`), so the images of the members under a closed map with
-compact fibres, such as a proper map, again form a locally finite family
-(`LocallyFinite.image_of_isClosedMap`). The topological support of a locally finite sum of
-functions lies in the union of their topological supports (`LocallyFinite.tsupport_finsum_subset`).
+A locally finite family of sets stays locally finite when it is reindexed along the first projection
+$`\iota \times \kappa \to \iota` with $`\kappa` finite ({forward}`LocallyFinite.comp_fst`), and more
+generally along $`(\Sigma i, \kappa i) \to \iota` with every $`\kappa i` finite
+({forward}`LocallyFinite.comp_sigma_fst`). Together with {name}`LocallyFinite.subset`, this makes a
+family indexed by $`\iota \times \kappa` whose $`(i, k)`-th member lies in the $`i`-th member of a
+locally finite family locally finite. Dually, the pointwise union of finitely many locally finite
+families is locally finite ({forward}`LocallyFinite.iUnion`), as is the family of all pairwise
+intersections of two locally finite families ({forward}`LocallyFinite.inter`). If each index is
+related to only finitely many others on either side, the unions of the members over the related
+pairs form a locally finite family ({forward}`LocallyFinite.setOf_mem_union_and`). A compact set has
+a neighbourhood meeting only finitely many members of a locally finite family
+({forward}`LocallyFinite.exists_mem_nhdsSet_finite`), so the images of the members under a closed
+map with compact fibres, such as a proper map, again form a locally finite family
+({forward}`LocallyFinite.image_of_isClosedMap`). The topological support of a locally finite sum of
+functions lies in the union of their topological supports
+({forward}`LocallyFinite.tsupport_finsum_subset`).
 
 An open cover of a paracompact normal space has a locally finite refinement by closed sets with
-the same index set (`TauCeti.precise_closed_refinement`), obtained by shrinking Mathlib's
-`precise_refinement`.
+the same index set ({forward}`TauCeti.precise_closed_refinement`), obtained by shrinking Mathlib's
+{name}`precise_refinement`.
 
 In a pseudometric space, a locally finite family of closed sets has the following useful local
 description: around each point there is a ball such that every member of the family meeting the
@@ -39,7 +44,7 @@ ball contains the centre.
 On a normal paracompact space, positive continuous functions on the members of a locally finite
 closed family admit a single positive continuous strict minorant. This allows local error
 tolerances to be assembled without a uniform lower bound on a noncompact space. The minorant is
-constructed with Mathlib's `exists_continuous_forall_mem_convex_of_local_const`.
+constructed with Mathlib's {name}`exists_continuous_forall_mem_convex_of_local_const`.
 -/
 
 public section
@@ -51,7 +56,7 @@ namespace LocallyFinite
 variable {ι κ X : Type*} [TopologicalSpace X] {f : ι → Set X}
 
 /-- A locally finite family stays locally finite when reindexed along the first projection
-`(Σ i, κ i) → ι`, for finite fibres `κ i`. -/
+{lean}`(Σ i, κ i) → ι`, for finite fibres $`\kappa i`. -/
 theorem comp_sigma_fst {κ : ι → Type*} [∀ i, Finite (κ i)] (hf : LocallyFinite f) :
     LocallyFinite fun p : (Σ i, κ i) ↦ f p.1 :=
   fun x ↦
@@ -60,7 +65,7 @@ theorem comp_sigma_fst {κ : ι → Type*} [∀ i, Finite (κ i)] (hf : LocallyF
       fun ⟨_, k⟩ hp ↦ mem_biUnion hp ⟨k, rfl⟩⟩
 
 /-- A locally finite family stays locally finite when reindexed along the first projection
-`ι × κ → ι`, for `κ` finite. -/
+$`\iota \times \kappa \to \iota`, for {lean}`κ` finite. -/
 theorem comp_fst [Finite κ] (hf : LocallyFinite f) : LocallyFinite fun p : ι × κ ↦ f p.1 :=
   (Equiv.locallyFinite_comp_iff (Equiv.sigmaEquivProd ι κ).symm).mpr
     (hf.comp_sigma_fst (κ := fun _ ↦ κ))
@@ -77,8 +82,8 @@ protected theorem inter {s : ι → Set X} {t : κ → Set X}
   rintro ⟨i, j⟩ ⟨y, ⟨hys, hyt⟩, hyU, hyV⟩
   exact ⟨⟨y, hys, hyU⟩, ⟨y, hyt, hyV⟩⟩
 
-/-- If each index is related by `T` to only finitely many indices on either side, the unions
-`f i ∪ f j` over the related pairs `(i, j)` form a locally finite family. -/
+/-- If each index is related by {lean}`T` to only finitely many indices on either side, the unions
+$`f i \cup f j` over the related pairs $`(i, j)` form a locally finite family. -/
 theorem setOf_mem_union_and {T : ι → ι → Prop} (hf : LocallyFinite f)
     (hl : ∀ i, {j | T i j}.Finite) (hr : ∀ j, {i | T i j}.Finite) :
     LocallyFinite fun p : ι × ι ↦ {x | x ∈ f p.1 ∪ f p.2 ∧ T p.1 p.2} := by
@@ -181,8 +186,8 @@ namespace TauCeti
 
 open Metric Set
 
-/-- **Closed precise refinement.** An open cover of a paracompact normal space has a locally finite
-refinement by closed sets, indexed by the same type, whose `i`-th member lies in the `i`-th open
+/-- *Closed precise refinement.* An open cover of a paracompact normal space has a locally finite
+refinement by closed sets, indexed by the same type, whose $`i`-th member lies in the $`i`-th open
 set. -/
 theorem precise_closed_refinement {X ι : Type*} [TopologicalSpace X] [ParacompactSpace X]
     [NormalSpace X] (u : ι → Set X) (uo : ∀ i, IsOpen (u i)) (uc : ⋃ i, u i = univ) :

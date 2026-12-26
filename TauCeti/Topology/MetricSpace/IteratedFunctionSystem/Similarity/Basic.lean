@@ -10,32 +10,38 @@ public import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Basic
 
 import TauCeti.MeasureTheory.Measure.Hausdorff
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similarity iterated function systems
 
-A `TauCeti.IFS` is a similarity system (`TauCeti.IFS.IsSimilarity`) if each map
-scales distances by its prescribed contraction ratio (`TauCeti.IFS.IsSimilarity.dist_image`).
-On a nontrivial metric space, `TauCeti.IFS.IsSimilarity.lipschitzWith_iff` identifies that
-ratio as the least Lipschitz constant, refining the upper bound `TauCeti.IFS.lipschitz` and
-specializing `TauCeti.lipschitzWith_iff_of_dist_eq_mul`.
+A {name}`TauCeti.IFS` is a similarity system ({forward}`TauCeti.IFS.IsSimilarity`) if each map
+scales distances by its prescribed contraction ratio
+({forward}`TauCeti.IFS.IsSimilarity.dist_image`). On a nontrivial metric space,
+{forward}`TauCeti.IFS.IsSimilarity.lipschitzWith_iff` identifies that ratio as the least Lipschitz
+constant, refining the upper bound {name}`TauCeti.IFS.lipschitz` and specializing
+{name}`TauCeti.lipschitzWith_iff_of_dist_eq_mul`.
 
-Each map `F i` multiplies the extended diameter of every set by `F.ratio i`
-(`TauCeti.IFS.IsSimilarity.ediam_image`).
-The composite `F.wordMap w` of a word multiplies distances by the ratio `F.wordRatio w` of the word
-(`TauCeti.IFS.IsSimilarity.dist_wordMap`), and the `d`-dimensional Hausdorff measure of every set
-by `F.wordRatio w ^ d`, for `d ≥ 0` (`TauCeti.IFS.IsSimilarity.hausdorffMeasure_wordMap_image`).
-The maps of a similarity system and their composites along words are injective, and restricting
-the system to an invariant set gives a similarity system.
+Each map $`F(i)` multiplies the extended diameter of every set by {name}`TauCeti.IFS.ratio` of $`F`
+at $`i` ({forward}`TauCeti.IFS.IsSimilarity.ediam_image`). The composite
+$`\operatorname{wordMap}(F, w)` of a word multiplies distances by the ratio
+$`\operatorname{wordRatio}(F, w)` of the word ({forward}`TauCeti.IFS.IsSimilarity.dist_wordMap`),
+and the $`d`-dimensional Hausdorff measure of every set by {name}`TauCeti.IFS.wordRatio` of $`F` at
+$`w`, raised to the power $`d`, for $`d \ge 0`
+({forward}`TauCeti.IFS.IsSimilarity.hausdorffMeasure_wordMap_image`). The maps of a similarity
+system and their composites along words are injective, and restricting the system to an invariant
+set gives a similarity system.
 
 The similarity dimension of a system, which equals the Hausdorff dimension of the attractor of a
 similarity system under the open set condition, is treated in
-`TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.Dimension`.
+{module -checked}`TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.Dimension`.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Definition 2.1.2.
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Definition 2.1.2.
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   sections 2.3 and 5.1.
 -/
 
@@ -47,18 +53,20 @@ open scoped NNReal ENNReal MeasureTheory
 namespace TauCeti.IFS
 variable {ι X : Type*} [MetricSpace X]
 
-/-- An iterated function system `F` is a similarity system if each map scales every distance
-by its prescribed contraction ratio `F.ratio i` (Bishop and Peres, Definition 2.1.2). -/
+/-- An iterated function system {lean}`F` is a similarity system if each map scales every distance
+by its prescribed contraction ratio {name}`TauCeti.IFS.ratio` of $`F` at $`i` (Bishop and Peres,
+Definition 2.1.2). -/
 structure IsSimilarity (F : IFS ι X) : Prop where
-  /-- The distance between the images under `F i` is the original distance scaled by `F.ratio i`. -/
+  /-- The distance between the images under {lean}`F i` is the original distance scaled by
+  {lean}`F.ratio i`. -/
   dist_image (i : ι) (x y : X) : dist (F i x) (F i y) = (F.ratio i : ℝ) * dist x y
 
 attribute [simp] IsSimilarity.dist_image
 
 variable {F : IFS ι X}
 
-/-- On a nontrivial metric space, a Lipschitz constant `K` for a map of a similarity system
-must be at least its prescribed ratio `F.ratio i`, and every such constant works. -/
+/-- On a nontrivial metric space, a Lipschitz constant {lean}`K` for a map of a similarity system
+must be at least its prescribed ratio {lean}`F.ratio i`, and every such constant works. -/
 @[simp]
 theorem IsSimilarity.lipschitzWith_iff [Nontrivial X] (hF : F.IsSimilarity) (i : ι) {K : ℝ≥0} :
     LipschitzWith K (F i) ↔ F.ratio i ≤ K :=
@@ -120,14 +128,15 @@ protected theorem restrict (s : Set X) (hs : ∀ i, MapsTo (F i) s s) :
 
 variable [MeasurableSpace X] [BorelSpace X] {d : ℝ}
 
-/-- A map of a similarity system multiplies the `d`-dimensional Hausdorff measure of every set by
-the `d`-th power of its ratio, for `d ≥ 0`. -/
+/-- A map of a similarity system multiplies the {lean}`d`-dimensional Hausdorff measure of every set
+by the {lean}`d`-th power of its ratio, for $`d \ge 0`. -/
 theorem hausdorffMeasure_image (hd : 0 ≤ d) (i : ι) (s : Set X) :
     μH[d] (F i '' s) = (F.ratio i : ℝ≥0∞) ^ d * μH[d] s :=
   hausdorffMeasure_image_of_edist_eq (F.ratio_ne_zero i) (hF.edist_image i) hd s
 
-/-- The composite of the maps of a similarity system along a word multiplies the `d`-dimensional
-Hausdorff measure of every set by the `d`-th power of the ratio of the word, for `d ≥ 0`. -/
+/-- The composite of the maps of a similarity system along a word multiplies the
+{lean}`d`-dimensional Hausdorff measure of every set by the {lean}`d`-th power of the ratio of the
+word, for $`d \ge 0`. -/
 theorem hausdorffMeasure_wordMap_image (hd : 0 ≤ d) (w : List ι) (s : Set X) :
     μH[d] (F.wordMap w '' s) = (F.wordRatio w : ℝ≥0∞) ^ d * μH[d] s :=
   hausdorffMeasure_image_of_edist_eq (F.wordRatio_pos w).ne' (hF.edist_wordMap w) hd s

@@ -9,6 +9,8 @@ public import TauCeti.Topology.MetricSpace.GromovHausdorff.Basic
 public import TauCeti.Topology.MetricSpace.Length.Proper
 import TauCeti.Topology.MetricSpace.Length.CompactLimit
 
+set_option doc.verso true
+
 /-!
 # Length structure of Gromov–Hausdorff limits
 
@@ -18,7 +20,7 @@ compactness gives a distance-preserving limit and hence a native geodesic segmen
 
 ## References
 
-* D. Burago, Y. Burago and S. Ivanov, *A Course in Metric Geometry*, §7.5.
+* D. Burago, Y. Burago and S. Ivanov, _A Course in Metric Geometry_, §7.5.
 * Public formalization references:
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).

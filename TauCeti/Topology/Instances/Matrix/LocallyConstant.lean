@@ -10,16 +10,19 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.Algebra.Support.Extend
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero from a compact open matrix slice
 
 For finite row and column index types, extending a locally constant function by zero from the
 matrices over a coefficient space, along an entrywise open embedding with closed range, gives a
-locally constant function (`Topology.IsOpenEmbedding.isLocallyConstant_extend_matrix_map`). For
-finite index types, a locally constant coefficient reduction gives locally constant, compactly
-supported matrix data after extending by zero from the compact open slice of matrices over a
-compact open coefficient subspace of an `R1Space`, which is closed there.
+locally constant function ({forward}`Topology.IsOpenEmbedding.isLocallyConstant_extend_matrix_map`).
+For finite index types, a locally constant coefficient reduction gives locally constant, compactly
+supported matrix data after extending by zero from the compact open slice of matrices over a compact
+open coefficient subspace of an {name}`R1Space`, which is closed there.
 -/
 
 public section
@@ -45,7 +48,7 @@ open Matrix Set Topology
 
 /-- For finite row and column index types, pull a function on matrices back along an entrywise
 locally constant map, then extend by zero along an open embedding of a compact coefficient space
-into an `R1Space`. The result is locally constant and compactly supported. -/
+into an {name}`R1Space`. The result is locally constant and compactly supported. -/
 theorem isLocallyConstant_hasCompactSupport_extend_matrix_map
     {m n R K S E : Type*} [Finite m] [Finite n] [Zero E]
     [TopologicalSpace R] [CompactSpace R] [TopologicalSpace K] [R1Space K]

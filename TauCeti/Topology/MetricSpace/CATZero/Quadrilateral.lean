@@ -8,42 +8,46 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.Topology.MetricSpace.CATZero
 public import TauCeti.Topology.MetricSpace.Length.GeodesicallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadrilateral characterization of CAT(0) spaces
 
-Four points `w, x, y, z` of a metric space satisfy the *quadrilateral inequality* when
+Four points $`w, x, y, z` of a metric space satisfy the _quadrilateral inequality_ when
 
-`d(w, y)² + d(x, z)² ≤ d(w, x)² + d(x, y)² + d(y, z)² + d(z, w)²`,
+$`d(w, y)^2 + d(x, z)^2 \le d(w, x)^2 + d(x, y)^2 + d(y, z)^2 + d(z, w)^2`,
 
-that is, the sum of the squared diagonals of the quadrilateral `w x y z` is at most the sum of its
+that is, the sum of the squared diagonals of the quadrilateral $`w x y z` is at most the sum of its
 squared sides. In a real inner product space the difference of the two sides is
-`‖w - x + y - z‖²`. Berg and Nikolaev proved that a geodesic space is CAT(0) exactly when any four
-of its points satisfy the quadrilateral inequality. Unlike the CN inequality or the comparison
+$`\|w - x + y - z\|^2`. Berg and Nikolaev proved that a geodesic space is CAT(0) exactly when any
+four of its points satisfy the quadrilateral inequality. Unlike the CN inequality or the comparison
 inequality, the condition involves no midpoints or geodesics, so it makes sense in any metric space.
 
 A CAT(0) space satisfies the quadrilateral inequality by Reshetnyak's quadruple inequality
-`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` and `2 a b ≤ a² + b²`. For the converse this file
-follows Sato. Fix a metric midpoint `w` of `y, z` and write
-`Δ(p) = 2 d(p, y)² + 2 d(p, z)² - d(y, z)² - 4 d(p, w)²`; the CN inequality at `w` says `Δ ≥ 0`.
-The quadrilateral inequality gives `2 Δ(p') ≤ Δ(p)` for a midpoint `p'` of `p` and `y`, and the
-lower bound `-4 d(p, y)² ≤ Δ(p)`. Halving the distance to `y` `n` times gives
-`-4 d(p, y)² / 2ⁿ ≤ Δ(p)`, and `n → ∞` gives `Δ(p) ≥ 0`. Only the distances from the midpoints to
-the points they join are used, so the argument reaches every metric midpoint `w`.
+{name}`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` and $`2 a b \le a^2 + b^2`. For the converse
+this file follows Sato. Fix a metric midpoint $`w` of $`y, z` and write
+$`\Delta(p) = 2 d(p, y)^2 + 2 d(p, z)^2 - d(y, z)^2 - 4 d(p, w)^2`; the CN inequality at $`w` says
+$`\Delta \ge 0`. The quadrilateral inequality gives $`2 \Delta(p') \le \Delta(p)` for a midpoint
+$`p'` of $`p` and $`y`, and the lower bound $`-4 d(p, y)^2 \le \Delta(p)`. Halving the distance to
+$`y` $`n` times gives $`-4 d(p, y)^2 / 2^n \le \Delta(p)`, and $`n \to \infty` gives
+$`\Delta(p) \ge 0`. Only the distances from the midpoints to the points they join are used, so the
+argument reaches every metric midpoint $`w`.
 
 The geodesic hypothesis is needed for the converse: every ultrametric space satisfies the
-quadrilateral inequality, and the three-point space with all distances `1` is not geodesic.
+quadrilateral inequality, and the three-point space with all distances $`1` is not geodesic.
 
 ## Main results
 
-* `TauCeti.IsCATZeroSpace.dist_sq_quadrilateral`: any four points of a CAT(0) space satisfy the
-  quadrilateral inequality.
-* `TauCeti.isCATZeroSpace_iff_quadrilateral`: a geodesic space is CAT(0) if and only if any four of
-  its points satisfy the quadrilateral inequality.
+* {forward}`TauCeti.IsCATZeroSpace.dist_sq_quadrilateral`: any four points of a CAT(0) space satisfy
+  the quadrilateral inequality.
+* {forward}`TauCeti.isCATZeroSpace_iff_quadrilateral`: a geodesic space is CAT(0) if and only if any
+  four of its points satisfy the quadrilateral inequality.
 
 ## References
 
-* I. D. Berg and I. G. Nikolaev, *Quasilinearization and curvature of Aleksandrov spaces*, Geom.
+* I. D. Berg and I. G. Nikolaev, _Quasilinearization and curvature of Aleksandrov spaces_, Geom.
   Dedicata 133 (2008), 195--218, Theorem 6.
 * T. Sato, *An alternative proof of Berg and Nikolaev's characterization of CAT(0)-spaces via
   quadrilateral inequality*, Arch. Math. 93 (2009), 487--490; Lemmas 2.1 and 2.2 and the proof of
@@ -58,9 +62,9 @@ open Set Filter Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- **The quadrilateral inequality in a CAT(0) space.** Any four points `w, x, y, z` of a CAT(0)
-space satisfy `d(w, y)² + d(x, z)² ≤ d(w, x)² + d(x, y)² + d(y, z)² + d(z, w)²`: the squared
-diagonals of a quadrilateral sum to at most the sum of its squared sides. -/
+/-- *The quadrilateral inequality in a CAT(0) space.* Any four points $`w, x, y, z` of a CAT(0)
+space satisfy $`d(w, y)^2 + d(x, z)^2 \le d(w, x)^2 + d(x, y)^2 + d(y, z)^2 + d(z, w)^2`: the
+squared diagonals of a quadrilateral sum to at most the sum of its squared sides. -/
 theorem IsCATZeroSpace.dist_sq_quadrilateral [IsCATZeroSpace X] (w x y z : X) :
     dist w y ^ 2 + dist x z ^ 2 ≤
       dist w x ^ 2 + dist x y ^ 2 + dist y z ^ 2 + dist z w ^ 2 := by
@@ -68,7 +72,7 @@ theorem IsCATZeroSpace.dist_sq_quadrilateral [IsCATZeroSpace X] (w x y z : X) :
 
 /-! ### Sato's argument
 
-Throughout, `hq` is the quadrilateral inequality for all quadruples of points. -/
+Throughout, hq is the quadrilateral inequality for all quadruples of points. -/
 
 section Quadrilateral
 
@@ -76,9 +80,9 @@ variable (hq : ∀ w x y z : X,
   dist w y ^ 2 + dist x z ^ 2 ≤ dist w x ^ 2 + dist x y ^ 2 + dist y z ^ 2 + dist z w ^ 2)
 include hq
 
-/-- Sato, Lemma 2.2 (i): the quadrilateral inequality for `(w, x, y, v)` and `(w, x, v, z)`, with
-`v` a midpoint of `y, z`, gives
-`d(w, y)² + d(x, z)² ≤ 2 d(w, x)² + d(x, y)² + d(y, z)² / 2 + d(z, w)²`. -/
+/-- Sato, Lemma 2.2 (i): the quadrilateral inequality for $`(w, x, y, v)` and $`(w, x, v, z)`, with
+{lean}`v` a midpoint of $`y, z`, gives
+$`d(w, y)^2 + d(x, z)^2 \le 2 d(w, x)^2 + d(x, y)^2 + d(y, z)^2 / 2 + d(z, w)^2`. -/
 private theorem dist_sq_add_dist_sq_le_of_quadrilateral {w x y z v : X}
     (hy : dist y v = dist y z / 2) (hz : dist v z = dist y z / 2) :
     dist w y ^ 2 + dist x z ^ 2 ≤
@@ -89,8 +93,8 @@ private theorem dist_sq_add_dist_sq_le_of_quadrilateral {w x y z v : X}
   rw [hz] at h₂
   linarith
 
-/-- Sato, Lemma 2.1: if `y'` is a midpoint of `x, y` and `z'` one of `x, z`, then
-`d(y', z') ≤ d(y, z)`. -/
+/-- Sato, Lemma 2.1: if {lean}`y'` is a midpoint of $`x, y` and {lean}`z'` one of $`x, z`, then
+$`d(y', z') \le d(y, z)`. -/
 private theorem dist_le_of_quadrilateral {x y z y' z' : X}
     (hy₁ : dist x y' = dist x y / 2) (hy₂ : dist y' y = dist x y / 2)
     (hz₁ : dist x z' = dist x z / 2) (hz₂ : dist z' z = dist x z / 2) :
@@ -105,9 +109,9 @@ private theorem dist_le_of_quadrilateral {x y z y' z' : X}
 
 variable [IsGeodesicSpace X]
 
-/-- Sato, Lemma 2.2 (ii): for a midpoint `w` of `y, z` put
-`Δ(p) = 2 d(p, y)² + 2 d(p, z)² - d(y, z)² - 4 d(p, w)²`. If `p'` is a midpoint of `p` and `y`,
-then `2 Δ(p') ≤ Δ(p)`. -/
+/-- Sato, Lemma 2.2 (ii): for a midpoint {lean}`w` of $`y, z` put
+$`\Delta(p) = 2 d(p, y)^2 + 2 d(p, z)^2 - d(y, z)^2 - 4 d(p, w)^2`. If {lean}`p'` is a midpoint of
+{lean}`p` and {lean}`y`, then $`2 \Delta(p') \le \Delta(p)`. -/
 private theorem two_mul_le_of_quadrilateral {y z w p p' : X} (hw : dist w z = dist y z / 2)
     (hp₁ : dist p p' = dist p y / 2) (hp₂ : dist p' y = dist p y / 2) :
     2 * (2 * dist p' y ^ 2 + 2 * dist p' z ^ 2 - dist y z ^ 2 - 4 * dist p' w ^ 2) ≤
@@ -119,8 +123,8 @@ private theorem two_mul_le_of_quadrilateral {y z w p p' : X} (hw : dist w z = di
   rw [hp₂]
   linarith
 
-/-- For a midpoint `w` of `y, z`, the quantity `Δ(p) = 2 d(p, y)² + 2 d(p, z)² - d(y, z)² -
-4 d(p, w)²` is at least `-4 d(p, y)²`. -/
+/-- For a midpoint {lean}`w` of $`y, z`, the quantity
+$`\Delta(p) = 2 d(p, y)^2 + 2 d(p, z)^2 - d(y, z)^2 - 4 d(p, w)^2` is at least $`-4 d(p, y)^2`. -/
 private theorem neg_four_mul_le_of_quadrilateral {y z w : X} (hy : dist y w = dist y z / 2)
     (hz : dist w z = dist y z / 2) (p : X) :
     -(4 * dist p y ^ 2) ≤
@@ -140,8 +144,8 @@ private theorem neg_four_mul_le_of_quadrilateral {y z w : X} (hy : dist y w = di
   rw [hy, hz, dist_comm z v] at h₂
   linarith
 
-/-- Halving the distance to `y` `n` times: for a midpoint `w` of `y, z`,
-`-4 d(p, y)² / 2ⁿ ≤ 2 d(p, y)² + 2 d(p, z)² - d(y, z)² - 4 d(p, w)²`. -/
+/-- Halving the distance to {lean}`y` {lean}`n` times: for a midpoint {lean}`w` of $`y, z`,
+$`-4 d(p, y)^2 / 2^n \le 2 d(p, y)^2 + 2 d(p, z)^2 - d(y, z)^2 - 4 d(p, w)^2`. -/
 private theorem neg_four_mul_mul_le_of_quadrilateral {y z w : X} (hy : dist y w = dist y z / 2)
     (hz : dist w z = dist y z / 2) (n : ℕ) (p : X) :
     -(4 * dist p y ^ 2) * (1 / 2) ^ n ≤
@@ -159,9 +163,9 @@ private theorem neg_four_mul_mul_le_of_quadrilateral {y z w : X} (hy : dist y w 
 
 end Quadrilateral
 
-/-- **The Berg–Nikolaev characterization of CAT(0) spaces.** A geodesic space is CAT(0) if and only
-if any four points `w, x, y, z` satisfy the quadrilateral inequality
-`d(w, y)² + d(x, z)² ≤ d(w, x)² + d(x, y)² + d(y, z)² + d(z, w)²`. -/
+/-- *The Berg–Nikolaev characterization of CAT(0) spaces.* A geodesic space is CAT(0) if and only
+if any four points $`w, x, y, z` satisfy the quadrilateral inequality
+$`d(w, y)^2 + d(x, z)^2 \le d(w, x)^2 + d(x, y)^2 + d(y, z)^2 + d(z, w)^2`. -/
 theorem isCATZeroSpace_iff_quadrilateral [IsGeodesicSpace X] :
     IsCATZeroSpace X ↔ ∀ w x y z : X,
       dist w y ^ 2 + dist x z ^ 2 ≤ dist w x ^ 2 + dist x y ^ 2 + dist y z ^ 2 + dist z w ^ 2 := by

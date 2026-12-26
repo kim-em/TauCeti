@@ -11,60 +11,71 @@ public import TauCeti.Topology.Homeomorph.Cast
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling, subatlases and finite subatlases of implicit atlases
 
-An implicit atlas `𝒜` indexed by `A` can be pulled back along an injective map `f : A' ↪ A` of
-index types: the relabelled atlas `𝒜.relabel f h` has isotropy group `Γ_(f α)`, obstruction space
-`E_(f α)` and Kuranishi map `s_(f α)` at the index `α ∈ A'`, and thickening `X_(f I)` at a finite
-`I ⊆ A'`. It is an implicit atlas exactly when the regular footprints `V_(f I)` still cover `X`,
-which is the hypothesis `h`; every other axiom transfers from `𝒜`. Its footprints are those of
-`𝒜` (`TauCeti.ImplicitAtlas.footprint_relabel`).
+An implicit atlas $`\mathcal{A}` indexed by $`A` can be pulled back along an injective map
+$`f : A' \hookrightarrow A` of index types: the relabelled atlas
+$`\operatorname{relabel}(\mathcal{A}, f, h)` ({forward}`TauCeti.ImplicitAtlas.relabel`) has isotropy
+group $`\Gamma_{f \alpha}`, obstruction space $`E_{f \alpha}` and Kuranishi map $`s_{f \alpha}` at
+the index $`\alpha \in A'`, and thickening $`X_{f I}` at a finite $`I \subseteq A'`. It is an
+implicit atlas exactly when the regular footprints $`V_{f I}` still cover $`X`, which is the
+hypothesis $`h`; every other axiom transfers from $`\mathcal{A}`. Its footprints are those of
+$`\mathcal{A}` ({forward}`TauCeti.ImplicitAtlas.footprint_relabel`).
 
-Relabelling is compatible with isomorphisms of atlases (`TauCeti.ImplicitAtlas.Core.Iso`). An
-isomorphism `𝒜 ≅ 𝒜'` induces an isomorphism of the relabellings along `f`
-(`TauCeti.ImplicitAtlas.Core.Iso.relabel`). Relabelling along the identity gives an atlas
-isomorphic to `𝒜` (`TauCeti.ImplicitAtlas.relabelReflIso`), and relabelling along `f` and then
-along `g : A'' ↪ A'` gives an atlas isomorphic to the relabelling along the composite `g.trans f`
-(`TauCeti.ImplicitAtlas.relabelRelabelIso`). Neither is an equality of atlases: the thickening
-`X_((I.map g).map f)` of the first is a thickening at a finite set of indices equal to, but not
-definitionally equal to, the index set `I.map (g.trans f)` of the second. The two are identified
-by the cast homeomorphism `Homeomorph.cast` (`TauCeti.Topology.Homeomorph.Cast`), which carries
-all the data of one atlas to the data of the other.
+Relabelling is compatible with isomorphisms of atlases ({name}`TauCeti.ImplicitAtlas.Core.Iso`). An
+isomorphism $`\mathcal{A} \cong \mathcal{A}'` induces an isomorphism of the relabellings along $`f`
+({forward}`TauCeti.ImplicitAtlas.Core.Iso.relabel`). Relabelling along the identity gives an atlas
+isomorphic to $`\mathcal{A}` ({forward}`TauCeti.ImplicitAtlas.relabelReflIso`), and relabelling
+along $`f` and then along $`g : A'' \hookrightarrow A'` gives an atlas isomorphic to the relabelling
+along the composite {name}`Function.Embedding.trans` of $`g` and $`f`
+({forward}`TauCeti.ImplicitAtlas.relabelRelabelIso`). Neither is an equality of atlases: the
+thickening $`X_{\operatorname{map}(f, \operatorname{map}(g, I))}` of the first is a thickening at a
+finite set of indices equal to, but not definitionally equal to, the index set
+$`\operatorname{map}(f \circ g, I)` of the second. The two are identified by the cast homeomorphism
+{name}`Homeomorph.cast` ({module}`TauCeti.Topology.Homeomorph.Cast`), which carries all the data of
+one atlas to the data of the other.
 
-The *subatlas* `𝒜.restrict S h` on a set `S ⊆ A` of indices is the relabelling along the inclusion
-`S ↪ A`, defined when the footprints `V_I` with `I ⊆ S` cover `X`. A compact `X` is covered by
-finitely many footprints, and the union of their index sets is finite
-(`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`), so every implicit atlas on a
-compact space has a finite subatlas. The covering hypothesis cannot be dropped: the atlas
-`s(x) = xᵐ` on a point has `V_∅ = ∅` (`TauCeti.ImplicitAtlas.footprint_powAtlas_empty`), so it does
-not restrict to the empty set of indices.
+The _subatlas_ $`\operatorname{restrict}(\mathcal{A}, S, h)` on a set $`S \subseteq A` of indices is
+the relabelling along the inclusion $`S \hookrightarrow A`, defined when the footprints $`V_I` with
+$`I \subseteq S` cover $`X`. A compact $`X` is covered by finitely many footprints, and the union of
+their index sets is finite
+({forward}`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`), so every implicit atlas
+on a compact space has a finite subatlas. The covering hypothesis cannot be dropped: the atlas
+$`s(x) = x^m` on a point has $`V_\emptyset = \emptyset`
+({name (scope := "TauCeti.Topology.ImplicitAtlas.Examples")}`TauCeti.ImplicitAtlas.footprint_powAtlas_empty`),
+so it does not restrict to the empty set of indices.
 
 The virtual cochain complexes built from an implicit atlas use only a finite subatlas, so the
 finite subatlases are the input of that construction.
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.relabelAct`: the actions on `X_(f I)` of the relabelled groups
-  `∏_(α ∈ I) Γ_(f α)`, through the relabelling isomorphism `MulEquiv.piFinsetMap`.
-* `TauCeti.ImplicitAtlas.relabelKuranishi`: the relabelled Kuranishi maps.
-* `TauCeti.ImplicitAtlas.relabel`: the relabelling of an implicit atlas along an embedding of
-  index types.
-* `TauCeti.ImplicitAtlas.restrict`: the subatlas on a set of indices.
-* `TauCeti.ImplicitAtlas.Core.Iso.relabel`: the isomorphism of relabellings induced by an
+* {forward}`TauCeti.ImplicitAtlas.relabelAct`: the actions on $`X_{f I}` of the relabelled groups
+  $`\prod_{\alpha \in I} \Gamma_{f \alpha}`, through the relabelling isomorphism
+  {name}`MulEquiv.piFinsetMap`.
+* {forward}`TauCeti.ImplicitAtlas.relabelKuranishi`: the relabelled Kuranishi maps.
+* {forward}`TauCeti.ImplicitAtlas.relabel`: the relabelling of an implicit atlas along an embedding
+  of index types.
+* {forward}`TauCeti.ImplicitAtlas.restrict`: the subatlas on a set of indices.
+* {forward}`TauCeti.ImplicitAtlas.Core.Iso.relabel`: the isomorphism of relabellings induced by an
   isomorphism of atlases.
-* `TauCeti.ImplicitAtlas.relabelReflIso`: the isomorphism between the relabelling of `𝒜` along
-  the identity and `𝒜`.
-* `TauCeti.ImplicitAtlas.relabelRelabelIso`: relabellings compose up to isomorphism.
+* {forward}`TauCeti.ImplicitAtlas.relabelReflIso`: the isomorphism between the relabelling of
+  $`\mathcal{A}` along the identity and $`\mathcal{A}`.
+* {forward}`TauCeti.ImplicitAtlas.relabelRelabelIso`: relabellings compose up to isomorphism.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.kuranishiZeroSet_relabelKuranishi`: the zero sets of the relabelled
-  Kuranishi maps are those of the original ones.
-* `TauCeti.ImplicitAtlas.footprint_relabel`, `TauCeti.ImplicitAtlas.footprint_restrict`: the
-  footprints of a relabelled atlas and of a subatlas.
-* `TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`: on a compact space, the
+* {forward}`TauCeti.ImplicitAtlas.kuranishiZeroSet_relabelKuranishi`: the zero sets of the
+  relabelled Kuranishi maps are those of the original ones.
+* {forward}`TauCeti.ImplicitAtlas.footprint_relabel`,
+  {forward}`TauCeti.ImplicitAtlas.footprint_restrict`: the footprints of a relabelled atlas and of a
+  subatlas.
+* {forward}`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`: on a compact space, the
   footprints of the subsets of some finite set of indices cover.
 
 ## References
@@ -85,8 +96,9 @@ variable {A A' : Type*} (f : A' ↪ A)
 
 section Relabel
 
-/-- The actions of the relabelled groups `∏_(α ∈ I) Γ_(f α)` on the thickenings `X_(f I)`: the
-action of `Γ_(f I)` composed with the relabelling isomorphism `∏_(α ∈ I) Γ_(f α) ≃* Γ_(f I)`. -/
+/-- The actions of the relabelled groups $`\prod_{\alpha \in I} \Gamma_{f \alpha}` on the
+thickenings $`X_{f I}`: the action of $`\Gamma_{f I}` composed with the relabelling isomorphism
+$`\prod_{\alpha \in I} \Gamma_{f \alpha} \simeq_{*} \Gamma_{f I}`. -/
 noncomputable def relabelAct {Γ : A → Type*} [∀ α, MulOneClass (Γ α)] {T : Finset A → Type*}
     [∀ I, TopologicalSpace (T I)] (act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I))
     (I : Finset A') : ((α : I) → Γ (f α)) →* (T (I.map f) ≃ₜ T (I.map f)) :=
@@ -100,7 +112,8 @@ theorem relabelAct_apply {Γ : A → Type*} [∀ α, MulOneClass (Γ α)] {T : F
       act (I.map f) (MulEquiv.piFinsetMap Γ f I g) :=
   (rfl)
 
-/-- The relabelled Kuranishi maps `s_(f α) : X_(f J) → E_(f α)`, for `α ∈ J`. -/
+/-- The relabelled Kuranishi maps $`s_{f \alpha} : X_{f J} \to E_{f \alpha}`, for $`\alpha \in J`.
+-/
 def relabelKuranishi {T : Finset A → Type*} {E : A → Type*}
     (s : ∀ (J : Finset A) (α : J), T J → E α) (J : Finset A') (α : J) : T (J.map f) → E (f α) :=
   s (J.map f) ⟨f α, mem_map_of_mem f α.property⟩
@@ -112,7 +125,7 @@ theorem relabelKuranishi_apply {T : Finset A → Type*} {E : A → Type*}
   (rfl)
 
 /-- The zero sets of the relabelled Kuranishi maps are those of the original ones:
-`Z_IJ = Z_(f I)(f J)`. -/
+$`Z_{IJ} = Z_{f I}(f J)`. -/
 @[simp]
 theorem kuranishiZeroSet_relabelKuranishi {T : Finset A → Type*} {E : A → Type*}
     [∀ α, Zero (E α)] (s : ∀ (J : Finset A) (α : J), T J → E α) (I J : Finset A') :
@@ -131,8 +144,8 @@ variable [DecidableEq A] [DecidableEq A'] {Γ : A → Type*} [∀ α, Group (Γ 
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ} (𝒜 : ImplicitAtlas Γ E ρ T act X d)
 
-/-- The footprint map `ψ_IJ` of the relabelled atlas: the footprint map `ψ_(f I)(f J)` of `𝒜`,
-on the zero set `Z_IJ = Z_(f I)(f J)`. -/
+/-- The footprint map $`\psi_{IJ}` of the relabelled atlas: the footprint map $`\psi_{f I}(f J)` of
+{lean}`𝒜`, on the zero set $`Z_{IJ} = Z_{f I}(f J)`. -/
 private noncomputable def relabelFootprintMap {I J : Finset A'} (h : I ⊆ J) :
     kuranishiZeroSet (T := fun J ↦ T (J.map f)) (E := fun α ↦ E (f α))
       (relabelKuranishi f 𝒜.kuranishi) I J → T (I.map f) :=
@@ -144,10 +157,11 @@ private theorem range_relabelFootprintMap {I J : Finset A'} (h : I ⊆ J) :
     range (relabelFootprintMap f 𝒜 h) = range (𝒜.footprintMap (map_subset_map.2 h)) :=
   (Homeomorph.setCongr _).surjective.range_comp _
 
-/-- The **relabelling** of an implicit atlas along an embedding `f : A' ↪ A` of index types, when
-the regular footprints `V_(f I)` cover `X`. At `α ∈ A'` and finite `I ⊆ J ⊆ A'` its group,
-obstruction space and Kuranishi map are `Γ_(f α)`, `E_(f α)` and `s_(f α)`, and its thickening,
-regular locus and footprint map are `X_(f I)`, `X_(f I)^reg` and `ψ_(f I)(f J)`. -/
+/-- The *relabelling* of an implicit atlas along an embedding $`f : A' \hookrightarrow A` of index
+types, when the regular footprints $`V_{f I}` cover {lean}`X`. At $`\alpha \in A'` and finite
+$`I \subseteq J \subseteq A'` its group, obstruction space and Kuranishi map are
+$`\Gamma_{f \alpha}`, $`E_{f \alpha}` and $`s_{f \alpha}`, and its thickening, regular locus and
+footprint map are $`X_{f I}`, $`X_{f I}^{\mathrm{reg}}` and $`\psi_{f I}(f J)`. -/
 noncomputable def relabel (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = univ) :
     ImplicitAtlas (fun α ↦ Γ (f α)) (fun α ↦ E (f α)) (fun α ↦ ρ (f α)) (fun I ↦ T (I.map f))
       (relabelAct f act) X d where
@@ -228,23 +242,24 @@ noncomputable def relabel (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = un
 
 variable (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = univ)
 
-/-- The base identification of the relabelled atlas is that of `𝒜`; its source `X_(f ∅)` is
-`X_∅` by definition, since `Finset.map_empty` holds by `rfl`. -/
+/-- The base identification of the relabelled atlas is that of {lean}`𝒜`; its source
+$`X_{f \emptyset}` is $`X_\emptyset` by definition, since {name}`Finset.map_empty` holds by
+{name}`rfl`. -/
 @[simp]
 theorem baseHomeomorph_relabel : (𝒜.relabel f hf).baseHomeomorph = 𝒜.baseHomeomorph :=
   (rfl)
 
-/-- The Kuranishi maps of the relabelled atlas are `s_(f α) : X_(f J) → E_(f α)`. -/
+/-- The Kuranishi maps of the relabelled atlas are $`s_{f \alpha} : X_{f J} \to E_{f \alpha}`. -/
 @[simp]
 theorem kuranishi_relabel : (𝒜.relabel f hf).kuranishi = relabelKuranishi f 𝒜.kuranishi :=
   (rfl)
 
-/-- The regular loci of the relabelled atlas are `X_(f I)^reg`. -/
+/-- The regular loci of the relabelled atlas are $`X_{f I}^{\mathrm{reg}}`. -/
 @[simp]
 theorem regLocus_relabel (I : Finset A') : (𝒜.relabel f hf).regLocus I = 𝒜.regLocus (I.map f) :=
   (rfl)
 
-/-- The zero sets of the relabelled atlas are those of `𝒜`: `Z_IJ = Z_(f I)(f J)`. -/
+/-- The zero sets of the relabelled atlas are those of {lean}`𝒜`: $`Z_{IJ} = Z_{f I}(f J)`. -/
 theorem kuranishiZeroSet_relabel (I J : Finset A') :
     kuranishiZeroSet (T := fun J ↦ T (J.map f)) (E := fun α ↦ E (f α))
         (𝒜.relabel f hf).kuranishi I J =
@@ -252,7 +267,8 @@ theorem kuranishiZeroSet_relabel (I J : Finset A') :
   rw [kuranishi_relabel]
   exact kuranishiZeroSet_relabelKuranishi f 𝒜.kuranishi I J
 
-/-- The footprint maps of the relabelled atlas are those of `𝒜`: `ψ_IJ = ψ_(f I)(f J)`. -/
+/-- The footprint maps of the relabelled atlas are those of {lean}`𝒜`:
+$`\psi_{IJ} = \psi_{f I}(f J)`. -/
 theorem footprintMap_relabel {I J : Finset A'} (h : I ⊆ J)
     (x : kuranishiZeroSet (T := fun J ↦ T (J.map f)) (E := fun α ↦ E (f α))
       (𝒜.relabel f hf).kuranishi I J) :
@@ -261,7 +277,7 @@ theorem footprintMap_relabel {I J : Finset A'} (h : I ⊆ J)
           :=
   (rfl)
 
-/-- The footprints of the relabelled atlas are those of `𝒜`: `V_I = V_(f I)`. -/
+/-- The footprints of the relabelled atlas are those of {lean}`𝒜`: $`V_I = V_{f I}`. -/
 @[simp]
 theorem footprint_relabel (I : Finset A') :
     (𝒜.relabel f hf).footprint I = 𝒜.footprint (I.map f) := by
@@ -282,8 +298,9 @@ section RelabelIso
 
 Relabelling is functorial in isomorphisms of atlases, relabelling along the identity changes
 nothing, and relabelling twice is relabelling along the composite, up to isomorphism. The
-thickenings `X_((I.map g).map f)` and `X_(I.map (g.trans f))` are thickenings at equal, but not
-definitionally equal, finite sets of indices, and they are identified by `Homeomorph.cast`. -/
+thickenings $`X_{\operatorname{map}(f, \operatorname{map}(g, I))}` and
+$`X_{\operatorname{map}(f \circ g, I)}` are thickenings at equal, but not definitionally equal,
+finite sets of indices, and they are identified by {name}`Homeomorph.cast`. -/
 
 variable [DecidableEq A] [DecidableEq A'] {Γ : A → Type*} [∀ α, Group (Γ α)] [∀ α, Finite (Γ α)]
   {E : A → Type*} [∀ α, NormedAddCommGroup (E α)] [∀ α, NormedSpace ℝ (E α)]
@@ -293,7 +310,8 @@ variable [DecidableEq A] [DecidableEq A'] {Γ : A → Type*} [∀ α, Group (Γ 
   {X : Type*} [TopologicalSpace X] {d : ℤ} (𝒜 : ImplicitAtlas Γ E ρ T act X d)
 
 omit [DecidableEq A] [∀ α, Finite (Γ α)] [∀ I, T2Space (T I)] in
-/-- `X_I ≃ₜ X_I'` is equivariant for families of group elements with the same coordinates. -/
+/-- the homeomorphism $`X_I \simeq_{t} X_{I'}` is equivariant for families of group elements with
+the same coordinates. -/
 private theorem cast_act {I I' : Finset A} (h : I = I') (g : (α : I) → Γ α)
     (g' : (α : I') → Γ α) (hg : ∀ a (ha : a ∈ I) (ha' : a ∈ I'), g ⟨a, ha⟩ = g' ⟨a, ha'⟩)
     (x : T I) : Homeomorph.cast T h (act I g x) = act I' g' (Homeomorph.cast T h x) := by
@@ -301,20 +319,24 @@ private theorem cast_act {I I' : Finset A} (h : I = I') (g : (α : I) → Γ α)
   obtain rfl : g = g' := funext fun α ↦ hg α α.property α.property
   simp only [Homeomorph.cast_refl, Homeomorph.refl_apply, id_eq]
 
-/-- `X_I ≃ₜ X_I'` carries the Kuranishi maps of `𝒜` at `I` to those at `I'`. -/
+/-- the homeomorphism $`X_I \simeq_{t} X_{I'}` carries the Kuranishi maps of {lean}`𝒜` at {lean}`I`
+to those at {lean}`I'`. -/
 private theorem kuranishi_cast {I I' : Finset A} (h : I = I') (a : A) (ha : a ∈ I)
     (ha' : a ∈ I') (x : T I) :
     𝒜.kuranishi I' ⟨a, ha'⟩ (Homeomorph.cast T h x) = 𝒜.kuranishi I ⟨a, ha⟩ x := by
   subst h
   simp only [Homeomorph.cast_refl, Homeomorph.refl_apply, id_eq]
 
-/-- `X_I ≃ₜ X_I'` carries the regular locus of `𝒜` at `I` onto that at `I'`. -/
+/-- the homeomorphism $`X_I \simeq_{t} X_{I'}` carries the regular locus of {lean}`𝒜` at {lean}`I`
+onto that at {lean}`I'`. -/
 private theorem cast_mem_regLocus_iff {I I' : Finset A} (h : I = I') (x : T I) :
     Homeomorph.cast T h x ∈ 𝒜.regLocus I' ↔ x ∈ 𝒜.regLocus I := by
   subst h
   simp only [Homeomorph.cast_refl, Homeomorph.refl_apply, id_eq]
 
-/-- The identifications `X_I ≃ₜ X_I'` and `X_J ≃ₜ X_J'` intertwine the footprint maps of `𝒜`. -/
+/-- The identifications the homeomorphism $`X_I \simeq_{t} X_{I'}` and $`X_J \simeq_{t} X_{J'}`
+intertwine the footprint maps of {lean}`𝒜`.
+-/
 private theorem footprintMap_cast {I I' J J' : Finset A} (hI : I = I') (hJ : J = J')
     (h : I ⊆ J) (h' : I' ⊆ J') (x : kuranishiZeroSet 𝒜.kuranishi I J)
     (hx : Homeomorph.cast T hJ x ∈ kuranishiZeroSet 𝒜.kuranishi I' J') :
@@ -331,9 +353,9 @@ variable {Γ' : A → Type*} [∀ α, Group (Γ' α)] [∀ α, Finite (Γ' α)]
   {𝒜' : ImplicitAtlas Γ' E' ρ' T' act' X d'}
 
 variable {𝒜} in
-/-- **Relabelling is functorial in isomorphisms**: an isomorphism `𝒜 ≅ 𝒜'` induces an
-isomorphism of the relabellings along `f`, with the pieces `σ_(f α)`, `L_(f α)` and
-`Φ_(f I)`. -/
+/-- *Relabelling is functorial in isomorphisms*: an isomorphism $`\mathcal{A} \cong \mathcal{A}'`
+induces an isomorphism of the relabellings along {lean}`f`, with the pieces $`\sigma_{f \alpha}`,
+$`L_{f \alpha}` and $`\Phi_{f I}`. -/
 noncomputable def Core.Iso.relabel (Φ : 𝒜.toCore.Iso 𝒜'.toCore)
     (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = univ) :
     (𝒜.relabel f hf).toCore.Iso (𝒜'.relabel f (Φ.iUnion_footprint_eq_univ hf)).toCore
@@ -416,8 +438,8 @@ theorem Core.Iso.relabel_trans (Φ : 𝒜.toCore.Iso 𝒜'.toCore) (Ψ : 𝒜'.t
       (Φ.relabel f hf).trans (Ψ.relabel f (Φ.iUnion_footprint_eq_univ hf)) := by
   ext <;> simp
 
-/-- **Relabelling along the identity** changes an atlas only up to isomorphism: the thickening
-`X_(I.map id)` is identified with `X_I`. -/
+/-- *Relabelling along the identity* changes an atlas only up to isomorphism: the thickening
+$`X_{\operatorname{map}(\operatorname{id}, I)}` is identified with $`X_I`. -/
 noncomputable def relabelReflIso :
     (𝒜.relabel (.refl A) (by simpa only [map_refl] using 𝒜.iUnion_footprint)).toCore.Iso 𝒜.toCore
     where
@@ -463,9 +485,11 @@ theorem relabelReflIso_thickeningHomeomorph (I : Finset A) :
 
 variable {A'' : Type*} [DecidableEq A''] (g : A'' ↪ A')
 
-/-- **Relabellings compose**: relabelling along `f` and then along `g` is relabelling along the
-composite `g.trans f`, up to the identifications `X_((I.map g).map f) ≃ₜ X_(I.map (g.trans f))`
-of the thickenings at equal finite sets of indices. -/
+/-- *Relabellings compose*: relabelling along {lean}`f` and then along {lean}`g` is relabelling
+along the composite {lean}`g.trans f`, up to the identifications
+$`X_{\operatorname{map}(f, \operatorname{map}(g, I))} \simeq_{t} X_{\operatorname{map}(f \circ g, I)}`
+of the thickenings at equal finite sets of indices.
+-/
 noncomputable def relabelRelabelIso (hf : ⋃ I : Finset A', 𝒜.footprint (I.map f) = univ)
     (hg : ⋃ I : Finset A'', (𝒜.relabel f hf).footprint (I.map g) = univ) :
     ((𝒜.relabel f hf).relabel g hg).toCore.Iso
@@ -531,8 +555,9 @@ variable [DecidableEq A] {Γ : A → Type*} [∀ α, Group (Γ α)] [∀ α, Fin
   {act : ∀ I : Finset A, ((α : I) → Γ α) →* (T I ≃ₜ T I)}
   {X : Type*} [TopologicalSpace X] {d : ℤ} (𝒜 : ImplicitAtlas Γ E ρ T act X d)
 
-/-- The **subatlas** of an implicit atlas on a set `S` of indices, when the regular footprints
-`V_I` with `I ⊆ S` cover `X`: the relabelling along the inclusion `S ↪ A`. -/
+/-- The *subatlas* of an implicit atlas on a set {lean}`S` of indices, when the regular footprints
+$`V_I` with $`I \subseteq S` cover {lean}`X`: the relabelling along the inclusion
+$`S \hookrightarrow A`. -/
 noncomputable def restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) :
     ImplicitAtlas (fun α : S ↦ Γ α) (fun α : S ↦ E α) (fun α : S ↦ ρ α)
@@ -542,42 +567,44 @@ noncomputable def restrict (S : Set A)
     obtain ⟨I, hIS, hy⟩ := mem_iUnion₂.1 (hS.ge (mem_univ y))
     exact mem_iUnion.2 ⟨I.subtype (· ∈ S), by rwa [subtype_map_of_mem fun α hα ↦ hIS hα]⟩
 
-/-- The subatlas on `S` is the relabelling of `𝒜` along the inclusion `S ↪ A`. -/
+/-- The subatlas on {lean}`S` is the relabelling of {lean}`𝒜` along the inclusion
+$`S \hookrightarrow A`. -/
 theorem restrict_eq_relabel (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ)
     (hS' : ⋃ I : Finset S, 𝒜.footprint (I.map (.subtype (· ∈ S))) = univ) :
     𝒜.restrict S hS = 𝒜.relabel (.subtype (· ∈ S)) hS' :=
   (rfl)
 
-/-- The footprints of the subatlas on `S` are those of `𝒜`. -/
+/-- The footprints of the subatlas on {lean}`S` are those of {lean}`𝒜`. -/
 @[simp]
 theorem footprint_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) (I : Finset S) :
     (𝒜.restrict S hS).footprint I = 𝒜.footprint (I.map (.subtype (· ∈ S))) :=
   footprint_relabel ..
 
-/-- The base identification of the subatlas on `S` is that of `𝒜`. -/
+/-- The base identification of the subatlas on {lean}`S` is that of {lean}`𝒜`. -/
 @[simp]
 theorem baseHomeomorph_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) :
     (𝒜.restrict S hS).baseHomeomorph = 𝒜.baseHomeomorph :=
   (rfl)
 
-/-- The Kuranishi maps of the subatlas on `S` are those of `𝒜` at the indices in `S`. -/
+/-- The Kuranishi maps of the subatlas on {lean}`S` are those of {lean}`𝒜` at the indices in
+{lean}`S`. -/
 @[simp]
 theorem kuranishi_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) :
     (𝒜.restrict S hS).kuranishi = relabelKuranishi (.subtype (· ∈ S)) 𝒜.kuranishi :=
   (rfl)
 
-/-- The regular loci of the subatlas on `S` are those of `𝒜`. -/
+/-- The regular loci of the subatlas on {lean}`S` are those of {lean}`𝒜`. -/
 @[simp]
 theorem regLocus_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) (I : Finset S) :
     (𝒜.restrict S hS).regLocus I = 𝒜.regLocus (I.map (.subtype (· ∈ S))) :=
   (rfl)
 
-/-- The zero sets of the subatlas on `S` are those of `𝒜`. -/
+/-- The zero sets of the subatlas on {lean}`S` are those of {lean}`𝒜`. -/
 theorem kuranishiZeroSet_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) (I J : Finset S) :
     kuranishiZeroSet (T := fun J ↦ T (J.map (.subtype (· ∈ S)))) (E := fun α : S ↦ E α)
@@ -585,7 +612,7 @@ theorem kuranishiZeroSet_restrict (S : Set A)
       kuranishiZeroSet 𝒜.kuranishi (I.map (.subtype (· ∈ S))) (J.map (.subtype (· ∈ S))) :=
   kuranishiZeroSet_relabel ..
 
-/-- The footprint maps of the subatlas on `S` are those of `𝒜`. -/
+/-- The footprint maps of the subatlas on {lean}`S` are those of {lean}`𝒜`. -/
 theorem footprintMap_restrict (S : Set A)
     (hS : ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ) {I J : Finset S}
     (h : I ⊆ J)
@@ -596,8 +623,9 @@ theorem footprintMap_restrict (S : Set A)
           :=
   (rfl)
 
-/-- **Finite subatlases.** On a compact space, the regular footprints `V_I` with `I` contained
-in some finite set `S` of indices cover, so that `𝒜.restrict S` is a finite subatlas. -/
+/-- *Finite subatlases.* On a compact space, the regular footprints $`V_I` with $`I` contained in
+some finite set $`S` of indices cover, so that $`\operatorname{restrict}(\mathcal{A}, S)` is a
+finite subatlas. -/
 theorem exists_finset_iUnion_footprint_eq_univ [CompactSpace X] :
     ∃ S : Finset A, ⋃ (I : Finset A) (_ : (I : Set A) ⊆ S), 𝒜.footprint I = univ := by
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover 𝒜.footprint 𝒜.isOpen_footprint

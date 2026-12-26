@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Compact
 import TauCeti.Topology.Connected.Basic
 
+set_option doc.verso true
+
 /-!
 # A maximum principle on sets compact away from a point
 
@@ -23,7 +25,7 @@ public section
 open Filter Function Metric Set
 open scoped Topology
 
-/-- On a connected set compact away from `p`, a function satisfying the strong maximum
+/-- On a connected set compact away from {lean}`p`, a function satisfying the strong maximum
 principle in the interior is bounded by the boundary and puncture values. -/
 theorem IsOpen.le_max_of_isPreconnected_of_isCompact_sdiff_ball {X Y R : Type*}
     [TopologicalSpace X] [PseudoMetricSpace Y] [LinearOrder R] [TopologicalSpace R]

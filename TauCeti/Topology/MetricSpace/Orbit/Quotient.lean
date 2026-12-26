@@ -6,56 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-space metric of an isometric group action
 
-Let a group `G` act by isometries on a pseudometric space `X`. The orbit space
-`MulAction.orbitRel.Quotient G X` carries the pseudometric
+Let a group $`G` act by isometries on a pseudometric space $`X`. The orbit space
+{name}`MulAction.orbitRel.Quotient` of $`G` acting on $`X` carries the pseudometric
 
-`dist ⟦x⟧ ⟦y⟧ = ⨅ g : G, dist x (g • y)`,
+$`\operatorname{dist}([x], [y]) = \inf_{g \in G} \operatorname{dist}(x, g \cdot y)`,
 
-the distance from `x` to the orbit of `y` (`MulAction.orbitRel.Quotient.dist_mk_mk`). Since `G`
-acts by isometries this does not depend on the chosen representatives, it is symmetric, and it
-satisfies the triangle inequality. The quotient map is `1`-Lipschitz, and the ball of radius `ε`
-about `⟦x⟧` is the image of the ball of radius `ε` about `x`
-(`MulAction.orbitRel.Quotient.ball_mk`). As the quotient map is also open, the pseudometric
-induces exactly the quotient topology; the instance is built so that its topology is the existing
-quotient topology `instTopologicalSpaceQuotient`. Keeping the quotient topology definitionally,
-and proving that the metric induces it rather than letting the metric define a new topology,
-follows Mathlib's quotient seminorm on normed groups, `QuotientGroup.instSeminormedCommGroup`.
+the distance from $`x` to the orbit of $`y` ({forward}`MulAction.orbitRel.Quotient.dist_mk_mk`).
+Since $`G` acts by isometries this does not depend on the chosen representatives, it is symmetric,
+and it satisfies the triangle inequality. The quotient map is $`1`-Lipschitz, and the ball of radius
+$`\varepsilon` about {forward_lean}`⟦x⟧` is the image of the ball of radius $`\varepsilon` about
+$`x` ({forward}`MulAction.orbitRel.Quotient.ball_mk`). As the quotient map is also open, the
+pseudometric induces exactly the quotient topology; the instance is built so that its topology is
+the existing quotient topology {name}`instTopologicalSpaceQuotient`. Keeping the quotient topology
+definitionally, and proving that the metric induces it rather than letting the metric define a new
+topology, follows Mathlib's quotient seminorm on normed groups,
+{name (scope := "Mathlib.Analysis.Normed.Group.Quotient")}`QuotientGroup.instSeminormedCommGroup`.
 
-If an orbit is closed, the distance of `⟦x⟧` to its class vanishes only when `x` lies in it
-(`MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`). This applies when `G` is a compact
-topological group acting continuously on a metric space: the orbits are then compact, the
-infimum is a minimum, `dist ⟦x⟧ ⟦y⟧ = dist x (g • y)` for some `g`
-(`MulAction.orbitRel.Quotient.exists_dist_mk_mk_eq`), and the orbit space is a metric space.
-Its Hausdorff, paracompactness and, for separable `X`, second-countability properties then follow
-from this metric through the general metric-space instances, with no appeal to a metrization
+If an orbit is closed, the distance of {forward_lean}`⟦x⟧` to its class vanishes only when $`x` lies
+in it ({forward}`MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`). This applies when $`G` is a
+compact topological group acting continuously on a metric space: the orbits are then compact, the
+infimum is a minimum, $`\operatorname{dist}([x], [y]) = \operatorname{dist}(x, g \cdot y)` for some
+$`g` ({forward}`MulAction.orbitRel.Quotient.exists_dist_mk_mk_eq`), and the orbit space is a metric
+space. Its Hausdorff, paracompactness and, for separable $`X`, second-countability properties then
+follow from this metric through the general metric-space instances, with no appeal to a metrization
 theorem for proper actions.
 
 This is the construction used for configuration spaces in gauge theory, where the gauge group or
 its residual circle acts isometrically on a metric space of configurations: the circle orbit
-space then carries the metric `min_{c ∈ S¹} d(v, c w)`.
+space then carries the metric $`\min_{c \in S^1} d(v, c w)`.
 
 ## Main results
 
-* `MulAction.orbitRel.Quotient.instPseudoMetricSpace`: the orbit-space pseudometric of an
+* {forward}`MulAction.orbitRel.Quotient.instPseudoMetricSpace`: the orbit-space pseudometric of an
   isometric action, inducing the quotient topology.
-* `MulAction.orbitRel.Quotient.dist_mk_mk`: `dist ⟦x⟧ ⟦y⟧ = ⨅ g : G, dist x (g • y)`.
-* `MulAction.orbitRel.Quotient.dist_mk_mk_le`: the quotient map is `1`-Lipschitz.
-* `MulAction.orbitRel.Quotient.ball_mk`: balls in the orbit space are images of balls.
-* `MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`: definiteness at a closed orbit.
-* `MulAction.orbitRel.Quotient.exists_dist_mk_mk_eq`: for a compact group the infimum is
+* {forward}`MulAction.orbitRel.Quotient.dist_mk_mk`:
+  $`\operatorname{dist}([x], [y]) = \inf_{g \in G} \operatorname{dist}(x, g \cdot y)`.
+* {forward}`MulAction.orbitRel.Quotient.dist_mk_mk_le`: the quotient map is $`1`-Lipschitz.
+* {forward}`MulAction.orbitRel.Quotient.ball_mk`: balls in the orbit space are images of balls.
+* {forward}`MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`: definiteness at a closed orbit.
+* {forward}`MulAction.orbitRel.Quotient.exists_dist_mk_mk_eq`: for a compact group the infimum is
   attained.
-* `MulAction.orbitRel.Quotient.instMetricSpace`: for a compact group acting continuously on a
-  metric space, the orbit space is a metric space.
+* {forward}`MulAction.orbitRel.Quotient.instMetricSpace`: for a compact group acting continuously on
+  a metric space, the orbit space is a metric space.
 
-Each of these has an additive version for additive actions, in `AddAction.orbitRel.Quotient`.
+Each of these has an additive version for additive actions, in {name}`AddAction.orbitRel.Quotient`.
 
 ## References
 
-* D. Burago, Yu. Burago and S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in
+* D. Burago, Yu. Burago and S. Ivanov, _A Course in Metric Geometry_, Graduate Studies in
   Mathematics 33, American Mathematical Society (2001), Section 3.3 (quotients by groups of
   isometries).
 -/
@@ -71,15 +76,15 @@ namespace MulAction.orbitRel.Quotient
 
 variable {G X : Type*} [Group G] [PseudoMetricSpace X] [MulAction G X] [IsIsometricSMul G X]
 
-/-- The distance from a point to an orbit does not change when the point is moved by `g`. -/
+/-- The distance from a point to an orbit does not change when the point is moved by {lean}`g`. -/
 @[to_additive]
 private theorem infDist_smul_orbit (g : G) (x y : X) :
     infDist (g • x) (MulAction.orbit G y) = infDist x (MulAction.orbit G y) := by
   have h := infDist_image (x := x) (t := MulAction.orbit G y) (isometry_smul X g)
   rwa [image_smul, MulAction.smul_orbit] at h
 
-/-- The distance from `x` to the orbit of `y` is at most the distance from `y` to the orbit
-of `x`. -/
+/-- The distance from {lean}`x` to the orbit of {lean}`y` is at most the distance from {lean}`y` to
+the orbit of {lean}`x`. -/
 @[to_additive]
 private theorem infDist_orbit_le_comm (x y : X) :
     infDist x (MulAction.orbit G y) ≤ infDist y (MulAction.orbit G x) := by
@@ -150,12 +155,14 @@ private theorem instTopologicalSpaceQuotient_eq_aux :
 
 end Aux
 
-/-- **The orbit-space pseudometric of an isometric action**:
-`dist ⟦x⟧ ⟦y⟧ = ⨅ g : G, dist x (g • y)` (`MulAction.orbitRel.Quotient.dist_mk_mk`). Its topology
-is the quotient topology of the orbit space. -/
-@[to_additive /-- **The orbit-space pseudometric of an isometric additive action**:
-`dist ⟦x⟧ ⟦y⟧ = ⨅ g : G, dist x (g +ᵥ y)` (`AddAction.orbitRel.Quotient.dist_mk_mk`). Its topology
-is the quotient topology of the orbit space. -/]
+/-- *The orbit-space pseudometric of an isometric action*:
+$`\operatorname{dist}([x], [y]) = \inf_{g \in G} \operatorname{dist}(x, g \cdot y)`
+({forward}`MulAction.orbitRel.Quotient.dist_mk_mk`). Its topology is the quotient topology of the
+orbit space. -/
+@[to_additive /-- *The orbit-space pseudometric of an isometric additive action*:
+$`\operatorname{dist}([x], [y]) = \inf_{g \in G} \operatorname{dist}(x, g +_v y)`
+({forward}`AddAction.orbitRel.Quotient.dist_mk_mk`). Its topology is the quotient topology of the
+orbit space. -/]
 instance instPseudoMetricSpace : PseudoMetricSpace (orbitRel.Quotient G X) :=
   PseudoMetricSpace.replaceTopology
     { dist p q := Quotient.liftOn₂' p q (fun x y ↦ infDist x (MulAction.orbit G y))
@@ -181,8 +188,8 @@ theorem dist_mk_mk_eq_infDist (x y : X) :
     dist (⟦x⟧ : orbitRel.Quotient G X) ⟦y⟧ = infDist x (MulAction.orbit G y) :=
   (rfl)
 
-/-- The distance between two orbits is `⨅ g : G, dist x (g • y)`. -/
-@[to_additive /-- The distance between two orbits is `⨅ g : G, dist x (g +ᵥ y)`. -/]
+/-- The distance between two orbits is {lean}`⨅ g : G, dist x (g • y)`. -/
+@[to_additive /-- The distance between two orbits is {lean}`⨅ g : G, dist x (g +ᵥ y)`. -/]
 theorem dist_mk_mk (x y : X) :
     dist (⟦x⟧ : orbitRel.Quotient G X) ⟦y⟧ = ⨅ g : G, dist x (g • y) := by
   rw [dist_mk_mk_eq_infDist]
@@ -196,10 +203,10 @@ theorem dist_mk_mk (x y : X) :
 theorem dist_mk_mk_le (x y : X) : dist (⟦x⟧ : orbitRel.Quotient G X) ⟦y⟧ ≤ dist x y :=
   infDist_le_dist_of_mem (MulAction.mem_orbit_self y)
 
-/-- The ball of radius `ε` about the orbit of `x` is the image of the ball of radius `ε`
-about `x`. -/
-@[to_additive /-- The ball of radius `ε` about the orbit of `x` is the image of the ball of
-radius `ε` about `x`. -/]
+/-- The ball of radius {lean}`ε` about the orbit of {lean}`x` is the image of the ball of radius
+{lean}`ε` about {lean}`x`. -/
+@[to_additive /-- The ball of radius {lean}`ε` about the orbit of {lean}`x` is the image of the ball
+of radius {lean}`ε` about {lean}`x`. -/]
 theorem ball_mk (x : X) (ε : ℝ) :
     ball (⟦x⟧ : orbitRel.Quotient G X) ε = Quotient.mk _ '' ball x ε :=
   ball_mk_aux _ (fun _ _ ↦ rfl) x ε
@@ -231,10 +238,10 @@ namespace MulAction.orbitRel.Quotient
 
 variable {G X : Type*} [Group G] [PseudoMetricSpace X] [MulAction G X] [IsIsometricSMul G X]
 
-/-- At a closed orbit the orbit-space pseudometric is definite: the distance from `⟦x⟧` to
-`⟦y⟧` vanishes exactly when `x` and `y` lie in the same orbit. -/
+/-- At a closed orbit the orbit-space pseudometric is definite: the distance from {lean}`⟦x⟧` to
+{lean}`⟦y⟧` vanishes exactly when {lean}`x` and {lean}`y` lie in the same orbit. -/
 @[to_additive /-- At a closed orbit the orbit-space pseudometric is definite: the distance from
-`⟦x⟧` to `⟦y⟧` vanishes exactly when `x` and `y` lie in the same orbit. -/]
+{lean}`⟦x⟧` to {lean}`⟦y⟧` vanishes exactly when {lean}`x` and {lean}`y` lie in the same orbit. -/]
 theorem dist_mk_mk_eq_zero_iff {x y : X} (hy : IsClosed (MulAction.orbit G y)) :
     dist (⟦x⟧ : orbitRel.Quotient G X) ⟦y⟧ = 0 ↔ (⟦x⟧ : orbitRel.Quotient G X) = ⟦y⟧ := by
   rw [dist_mk_mk_eq_infDist, ← hy.mem_iff_infDist_zero (MulAction.nonempty_orbit y), Quotient.eq,
@@ -245,9 +252,9 @@ section Compact
 variable [TopologicalSpace G] [CompactSpace G] [ContinuousSMul G X]
 
 /-- For a compact group acting continuously, the distance between two orbits is attained:
-`dist ⟦x⟧ ⟦y⟧ = dist x (g • y)` for some `g`. -/
-@[to_additive /-- For a compact additive group acting continuously, the distance between two
-orbits is attained: `dist ⟦x⟧ ⟦y⟧ = dist x (g +ᵥ y)` for some `g`. -/]
+$`\operatorname{dist}([x], [y]) = \operatorname{dist}(x, g \cdot y)` for some $`g`. -/
+@[to_additive /-- For a compact additive group acting continuously, the distance between two orbits
+is attained: $`\operatorname{dist}([x], [y]) = \operatorname{dist}(x, g +_v y)` for some $`g`. -/]
 theorem exists_dist_mk_mk_eq (x y : X) :
     ∃ g : G, dist (⟦x⟧ : orbitRel.Quotient G X) ⟦y⟧ = dist x (g • y) := by
   obtain ⟨_, ⟨g, rfl⟩, hg⟩ := IsCompact.exists_infDist_eq_dist
@@ -256,10 +263,12 @@ theorem exists_dist_mk_mk_eq (x y : X) :
 
 end Compact
 
-/-- **The orbit space of a compact group acting continuously by isometries on a metric space is a
-metric space**, with the distance `dist ⟦x⟧ ⟦y⟧ = min_g dist x (g • y)`. -/
-@[to_additive /-- **The orbit space of a compact additive group acting continuously by isometries
-on a metric space is a metric space**, with the distance `dist ⟦x⟧ ⟦y⟧ = min_g dist x (g +ᵥ y)`.
+/-- *The orbit space of a compact group acting continuously by isometries on a metric space is a
+metric space*, with the distance
+$`\operatorname{dist}([x], [y]) = \min_{g} \operatorname{dist}(x, g \cdot y)`. -/
+@[to_additive /-- *The orbit space of a compact additive group acting continuously by isometries on
+a metric space is a metric space*, with the distance
+$`\operatorname{dist}([x], [y]) = \min_{g} \operatorname{dist}(x, g +_v y)`.
 -/]
 instance instMetricSpace {G X : Type*} [Group G] [TopologicalSpace G] [CompactSpace G]
     [MetricSpace X] [MulAction G X] [IsIsometricSMul G X] [ContinuousSMul G X] :

@@ -12,36 +12,39 @@ public import TauCeti.Topology.Order.Sublevel
 
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Group.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded perturbations of proper maps
 
-A continuous map at uniformly bounded distance from a proper map into a proper metric space
-is proper. For example, a uniformly small smooth perturbation of a proper real-valued
-exhaustion function remains proper. The source needs no metric or separation assumptions.
-Conversely, a proper map into a proper metric space has bounded range exactly when its source is
-compact (`IsProperMap.isBounded_range_iff_compactSpace`), so on a noncompact space a bounded
+A continuous map at uniformly bounded distance from a proper map into a proper metric space is
+proper. For example, a uniformly small smooth perturbation of a proper real-valued exhaustion
+function remains proper. The source needs no metric or separation assumptions. Conversely, a proper
+map into a proper metric space has bounded range exactly when its source is compact
+({forward}`IsProperMap.isBounded_range_iff_compactSpace`), so on a noncompact space a bounded
 function is never an exhaustion.
 
 The proof uses Mathlib's compactness of closed thickenings in proper metric spaces: the
 inverse image of a compact set under the perturbed map is a closed subset of the original
 map's inverse image of a compact thickening. Likewise, a family whose images under a proper map
 into a proper metric space frequently lie in a bounded set has a cluster point
-(`IsProperMap.exists_mapClusterPt_of_frequently_mem`).
+({forward}`IsProperMap.exists_mapClusterPt_of_frequently_mem`).
 
 In a proper seminormed group with continuous right translations, such as any proper seminormed
-commutative group, the squared distance `v ↦ ‖v - a‖ ^ 2` from a point tends to infinity along the
-cocompact filter, so it is proper (`TauCeti.isProperMap_norm_sq_sub`), and so is its composition
-with any proper map, such as a closed embedding (`IsProperMap.comp`). These are the
-squared-distance exhaustions of closed subsets of Euclidean space used in Morse theory.
-Conversely, along a continuous map into such a group that is moreover normed, the squared
-distance is proper only if the map is proper, so along the inclusion of a subset only if the
-subset is closed
-(`TauCeti.isProperMap_norm_sq_sub_comp_iff`, `TauCeti.isProperMap_norm_sq_sub_subtypeVal_iff`).
-For example, in a normed group punctured at a non-isolated point `y`, the bounded sublevel
-`{v | ‖v - a‖² ≤ r}` accumulates at the puncture and is not compact when `‖y - a‖² < r`
-(`TauCeti.not_isCompact_compl_singleton_inter_preimage_Iic`), so the squared distance is not
-proper (`TauCeti.not_isProperMap_norm_sq_sub_compl_singleton`).
+commutative group, the squared distance $`v \mapsto \|v - a\|^2` from a point tends to infinity
+along the cocompact filter, so it is proper ({forward}`TauCeti.isProperMap_norm_sq_sub`), and so is
+its composition with any proper map, such as a closed embedding ({name}`IsProperMap.comp`). These
+are the squared-distance exhaustions of closed subsets of Euclidean space used in Morse theory.
+Conversely, along a continuous map into such a group that is moreover normed, the squared distance
+is proper only if the map is proper, so along the inclusion of a subset only if the subset is closed
+({forward}`TauCeti.isProperMap_norm_sq_sub_comp_iff`,
+{forward}`TauCeti.isProperMap_norm_sq_sub_subtypeVal_iff`). For example, in a normed group punctured
+at a non-isolated point $`y`, the bounded sublevel $`\{v \mid \|v - a\|^2 \le r\}` accumulates at
+the puncture and is not compact when $`\|y - a\|^2 < r`
+({forward}`TauCeti.not_isCompact_compl_singleton_inter_preimage_Iic`), so the squared distance is
+not proper ({forward}`TauCeti.not_isProperMap_norm_sq_sub_compl_singleton`).
 -/
 
 public section
@@ -65,7 +68,9 @@ theorem _root_.IsProperMap.of_dist_le {X Y : Type*} [TopologicalSpace X] [Metric
 /-- A proper map into a proper pseudometric space has bounded range exactly when its source is
 compact: a bounded range has compact closure, whose inverse image is the whole source, and the
 continuous image of a compact space is compact, hence bounded. For example, a bounded continuous
-real function on a noncompact space, such as `Real.arctan`, is not proper. -/
+real function on a noncompact space, such as
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan")}`Real.arctan`, is not
+proper. -/
 theorem _root_.IsProperMap.isBounded_range_iff_compactSpace {X Y : Type*} [TopologicalSpace X]
     [PseudoMetricSpace Y] [ProperSpace Y] {f : X → Y} (hf : IsProperMap f) :
     Bornology.IsBounded (range f) ↔ CompactSpace X :=
@@ -73,9 +78,9 @@ theorem _root_.IsProperMap.isBounded_range_iff_compactSpace {X Y : Type*} [Topol
       fun x _ ↦ subset_closure (mem_range_self x)⟩,
     fun _ ↦ (isCompact_range hf.continuous).isBounded⟩
 
-/-- **Cluster points along proper maps.** If `f` is a proper map into a proper metric space and
-`f (u i)` frequently lies in a bounded set `s` along `l`, then `u` has a cluster point along `l`,
-which `f` maps into the closure of `s`. -/
+/-- *Cluster points along proper maps.* If {lean}`f` is a proper map into a proper metric space and
+$`f(u(i))` frequently lies in a bounded set {lean}`s` along {lean}`l`, then {lean}`u` has a cluster
+point along {lean}`l`, which {lean}`f` maps into the closure of {lean}`s`. -/
 theorem _root_.IsProperMap.exists_mapClusterPt_of_frequently_mem {X Y ι : Type*}
     [TopologicalSpace X] [PseudoMetricSpace Y] [ProperSpace Y] {f : X → Y} (hf : IsProperMap f)
     {s : Set Y} (hs : Bornology.IsBounded s) {l : Filter ι} {u : ι → X}
@@ -84,9 +89,10 @@ theorem _root_.IsProperMap.exists_mapClusterPt_of_frequently_mem {X Y ι : Type*
     (hu.mono fun _ h ↦ subset_closure h)
 
 /-- In a proper seminormed group whose right translations are continuous, the squared distance
-`v ↦ ‖v - a‖ ^ 2` from a point is a proper map. The norm need not come from a commutative group:
-since `‖v‖ ≤ ‖a‖ + ‖v - a‖`, the squared distance tends to infinity with the norm. Along a proper
-map `i`, the squared distance `x ↦ ‖i x - a‖ ^ 2` is then proper by `IsProperMap.comp`. -/
+$`v \mapsto \|v - a\|^2` from a point is a proper map. The norm need not come from a commutative
+group: since $`\|v\| \le \|a\| + \|v - a\|`, the squared distance tends to infinity with the norm.
+Along a proper map $`i`, the squared distance $`x \mapsto \|i x - a\|^2` is then proper by
+{name}`IsProperMap.comp`. -/
 theorem isProperMap_norm_sq_sub {E : Type*} [SeminormedAddGroup E] [SeparatelyContinuousAdd E]
     [ProperSpace E] (a : E) : IsProperMap fun v : E ↦ ‖v - a‖ ^ 2 := by
   refine isProperMap_iff_tendsto_cocompact.2 ⟨?_, ?_⟩
@@ -117,17 +123,17 @@ section Punctured
 
 variable {F : Type*} [NormedAddGroup F] [SeparatelyContinuousAdd F]
 
-/-- In a normed group with continuous right translations, punctured at a non-isolated point `y`,
-the bounded sublevel `{ρ_a ≤ r}` of the squared distance from `a` is not compact when
-`‖y - a‖² < r`: it accumulates at the puncture. -/
+/-- In a normed group with continuous right translations, punctured at a non-isolated point
+{lean}`y`, the bounded sublevel $`\{\rho_a \le r\}` of the squared distance from {lean}`a` is not
+compact when $`\|y - a\|^2 < r`: it accumulates at the puncture. -/
 theorem not_isCompact_compl_singleton_inter_preimage_Iic {y a : F} [(𝓝[≠] y).NeBot] {r : ℝ}
     (hr : ‖y - a‖ ^ 2 < r) :
     ¬IsCompact (({y}ᶜ : Set F) ∩ (fun v ↦ ‖v - a‖ ^ 2) ⁻¹' Iic r) :=
   not_isCompact_inter_preimage_Iic (by simp) (by simp) (by
     simpa only [sub_eq_add_neg] using ((continuous_add_const (-a)).norm.fun_pow 2).continuousAt) hr
 
-/-- On a normed group with continuous right translations, punctured at a non-isolated point `y`,
-the squared distance from any point is not a proper map. -/
+/-- On a normed group with continuous right translations, punctured at a non-isolated point
+{lean}`y`, the squared distance from any point is not a proper map. -/
 theorem not_isProperMap_norm_sq_sub_compl_singleton (y a : F) [(𝓝[≠] y).NeBot] :
     ¬IsProperMap fun x : ({y}ᶜ : Set F) ↦ ‖(x : F) - a‖ ^ 2 := by
   intro h

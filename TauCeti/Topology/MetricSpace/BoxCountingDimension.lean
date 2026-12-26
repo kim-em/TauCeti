@@ -11,56 +11,63 @@ import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper and lower box-counting dimensions
 
-For a subset `A` of a pseudo-emetric space, write `N(ε, A)` for Mathlib's covering number
-`Metric.coveringNumber ε A`: the least cardinality, in `ℕ∞`, of a subset of `A` such that every
-point of `A` lies at distance at most `ε` from one of its points. The *upper box-counting
-dimension* of `A` is the infimum of the exponents `d ≥ 0` such that `N(ε, A) ≤ ε ^ (-d)` for all
-sufficiently small `ε > 0`, and the *lower box-counting dimension* is the infimum of the exponents
-`d ≥ 0` such that `N(ε, A) ≤ ε ^ (-d)` for arbitrarily small `ε > 0`. Both take values in `ℝ≥0∞`,
-an infimum over no exponent being `∞`. These are the upper and lower Minkowski dimensions.
+For a subset $`A` of a pseudo-emetric space, write $`N(\varepsilon, A)` for Mathlib's covering
+number {name}`Metric.coveringNumber`: the least cardinality, in {lean}`ℕ∞`, of a subset of $`A` such
+that every point of $`A` lies at distance at most $`\varepsilon` from one of its points. The *upper
+box-counting dimension* of $`A` is the infimum of the exponents $`d \ge 0` such that
+$`N(\varepsilon, A) \le \varepsilon^{-d}` for all sufficiently small $`\varepsilon > 0`, and the
+_lower box-counting dimension_ is the infimum of the exponents $`d \ge 0` such that
+$`N(\varepsilon, A) \le \varepsilon^{-d}` for arbitrarily small $`\varepsilon > 0`. Both take values
+in $`\mathbb{R}\ge0\infty`, an infimum over no exponent being $`\infty`. These are the upper and
+lower Minkowski dimensions.
 
-The box-counting dimensions measure a set by covers at a single scale, so they bound the
-Hausdorff dimension from above: a cover of `A` by `N(ε, A)` closed balls of radius `ε` has
-`∑ (diam)^t ≤ 2 ^ t ε ^ (t - d)` when `N(ε, A) ≤ ε ^ (-d)`, which tends to `0` for `t > d`.
+The box-counting dimensions measure a set by covers at a single scale, so they bound the Hausdorff
+dimension from above: a cover of $`A` by $`N(\varepsilon, A)` closed balls of radius $`\varepsilon`
+has $`\sum (\operatorname{diam})^t \le 2^t \varepsilon^{t - d}` when
+$`N(\varepsilon, A) \le \varepsilon^{-d}`, which tends to $`0` for $`t > d`.
 
 ## Main definitions
 
-* `TauCeti.upperBoxDim A`: the upper box-counting dimension of `A`.
-* `TauCeti.lowerBoxDim A`: the lower box-counting dimension of `A`.
+* {forward}`TauCeti.upperBoxDim` $`A`: the upper box-counting dimension of $`A`.
+* {forward}`TauCeti.lowerBoxDim` $`A`: the lower box-counting dimension of $`A`.
 
 ## Main results
 
-* `TauCeti.upperBoxDim_le_iff` and `TauCeti.lowerBoxDim_le_iff`: the dimension is at most `D`
-  exactly when, for every exponent `d > D`, the covering numbers are eventually (respectively
-  frequently) at most `ε ^ (-d)`.
-* `TauCeti.upperBoxDim_le_of_eventually_le_mul`: a bound `N(ε, A) ≤ C ε ^ (-d)` for all small
-  `ε > 0`, with a finite constant `C`, gives `upperBoxDim A ≤ d`.
-* `TauCeti.lowerBoxDim_le_upperBoxDim`.
-* `Set.Finite.upperBoxDim_eq_zero` and `Set.Finite.lowerBoxDim_eq_zero`: finite sets have both
-  dimensions zero, although for two points at positive distance the exponent `0` itself does not
-  satisfy the defining inequality.
-* `TauCeti.upperBoxDim_eq_top_of_not_totallyBounded` and
-  `TauCeti.lowerBoxDim_eq_top_of_not_totallyBounded`: a set that is not totally bounded has both
-  dimensions infinite.
-* `TauCeti.upperBoxDim_mono` and `TauCeti.lowerBoxDim_mono`: both dimensions are monotone in the
-  set, although the covering number itself is not.
-* `TauCeti.upperBoxDim_union`: the upper dimension of a union is the maximum of the two dimensions,
-  using `Metric.coveringNumber_union_le`.
-* `TauCeti.max_lowerBoxDim_le_lowerBoxDim_union`: the lower dimension of a union is at least the
-  maximum of the two
-  lower dimensions, by monotonicity.
-* `TauCeti.hausdorffMeasure_eq_zero_of_frequently_coveringNumber_le`: if `N(ε, A) ≤ ε ^ (-d)` for
-  arbitrarily small `ε`, then `μH[t] A = 0` for every `t > d`.
-* `TauCeti.dimH_le_lowerBoxDim`: the Hausdorff dimension is at most the lower box-counting
+* {forward}`TauCeti.upperBoxDim_le_iff` and {forward}`TauCeti.lowerBoxDim_le_iff`: the dimension is
+  at most $`D` exactly when, for every exponent $`d > D`, the covering numbers are eventually
+  (respectively frequently) at most $`\varepsilon^{-d}`.
+* {forward}`TauCeti.upperBoxDim_le_of_eventually_le_mul`: a bound
+  $`N(\varepsilon, A) \le C \varepsilon^{-d}` for all small $`\varepsilon > 0`, with a finite
+  constant $`C`, gives $`\operatorname{upperBoxDim}(A) \le d`.
+* {forward}`TauCeti.lowerBoxDim_le_upperBoxDim`.
+* {forward}`Set.Finite.upperBoxDim_eq_zero` and {forward}`Set.Finite.lowerBoxDim_eq_zero`: finite
+  sets have both dimensions zero, although for two points at positive distance the exponent $`0`
+  itself does not satisfy the defining inequality.
+* {forward}`TauCeti.upperBoxDim_eq_top_of_not_totallyBounded` and
+  {forward}`TauCeti.lowerBoxDim_eq_top_of_not_totallyBounded`: a set that is not totally bounded has
+  both dimensions infinite.
+* {forward}`TauCeti.upperBoxDim_mono` and {forward}`TauCeti.lowerBoxDim_mono`: both dimensions are
+  monotone in the set, although the covering number itself is not.
+* {forward}`TauCeti.upperBoxDim_union`: the upper dimension of a union is the maximum of the two
+  dimensions, using {name}`Metric.coveringNumber_union_le`.
+* {forward}`TauCeti.max_lowerBoxDim_le_lowerBoxDim_union`: the lower dimension of a union is at
+  least the maximum of the two lower dimensions, by monotonicity.
+* {forward}`TauCeti.hausdorffMeasure_eq_zero_of_frequently_coveringNumber_le`: if
+  $`N(\varepsilon, A) \le \varepsilon^{-d}` for arbitrarily small $`\varepsilon`, then
+  $`\mu_H^t(A) = 0` for every $`t > d`.
+* {forward}`TauCeti.dimH_le_lowerBoxDim`: the Hausdorff dimension is at most the lower box-counting
   dimension, in every extended metric space.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Section 1.1 (the
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Section 1.1 (the
   definitions) and inequality (1.2.3) (the comparison with the Hausdorff dimension).
 -/
 
@@ -75,16 +82,18 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] {A B : Set X}
 
-/-- The **upper box-counting dimension** (upper Minkowski dimension) of a set `A`: the infimum of
-the exponents `d ≥ 0` such that the covering number of `A` at radius `ε` is at most `ε ^ (-d)` for
-all sufficiently small `ε > 0`. It is `∞` when no exponent qualifies. -/
+/-- The *upper box-counting dimension* (upper Minkowski dimension) of a set {lean}`A`: the infimum
+of the exponents $`d \ge 0` such that the covering number of {lean}`A` at radius $`\varepsilon` is
+at most $`\varepsilon^{-d}` for all sufficiently small $`\varepsilon > 0`. It is $`\infty` when no
+exponent qualifies. -/
 noncomputable def upperBoxDim (A : Set X) : ℝ≥0∞ :=
   ⨅ (d : ℝ≥0) (_ : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0,
     (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
 
-/-- The **lower box-counting dimension** (lower Minkowski dimension) of a set `A`: the infimum of
-the exponents `d ≥ 0` such that the covering number of `A` at radius `ε` is at most `ε ^ (-d)` for
-arbitrarily small `ε > 0`. It is `∞` when no exponent qualifies. -/
+/-- The *lower box-counting dimension* (lower Minkowski dimension) of a set {lean}`A`: the infimum
+of the exponents $`d \ge 0` such that the covering number of {lean}`A` at radius $`\varepsilon` is
+at most $`\varepsilon^{-d}` for arbitrarily small $`\varepsilon > 0`. It is $`\infty` when no
+exponent qualifies. -/
 noncomputable def lowerBoxDim (A : Set X) : ℝ≥0∞ :=
   ⨅ (d : ℝ≥0) (_ : ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0,
     (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
@@ -103,8 +112,9 @@ theorem lowerBoxDim_le_of_frequently {d : ℝ≥0}
     lowerBoxDim A ≤ d :=
   iInf₂_le d h
 
-/-- Above the upper box-counting dimension, the covering numbers are eventually bounded:
-if `upperBoxDim A < d`, then `N(ε, A) ≤ ε ^ (-d)` for all small `ε > 0`. -/
+/-- Above the upper box-counting dimension, the covering numbers are eventually bounded: if
+{lean}`upperBoxDim A < d`, then $`N(\varepsilon, A) \le \varepsilon^{-d}` for all small
+$`\varepsilon > 0`. -/
 theorem eventually_coveringNumber_le_of_upperBoxDim_lt {d : ℝ≥0} (h : upperBoxDim A < d) :
     ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ) := by
   simp only [upperBoxDim, iInf_lt_iff, exists_prop] at h
@@ -113,8 +123,9 @@ theorem eventually_coveringNumber_le_of_upperBoxDim_lt {d : ℝ≥0} (h : upperB
     (NNReal.coe_lt_coe.2 (ENNReal.coe_lt_coe.1 hlt))] with ε h₁ h₂
   exact h₁.trans (by simpa using h₂)
 
-/-- Above the lower box-counting dimension, the covering numbers are frequently bounded:
-if `lowerBoxDim A < d`, then `N(ε, A) ≤ ε ^ (-d)` for arbitrarily small `ε > 0`. -/
+/-- Above the lower box-counting dimension, the covering numbers are frequently bounded: if
+{lean}`lowerBoxDim A < d`, then $`N(\varepsilon, A) \le \varepsilon^{-d}` for arbitrarily small
+$`\varepsilon > 0`. -/
 theorem frequently_coveringNumber_le_of_lowerBoxDim_lt {d : ℝ≥0} (h : lowerBoxDim A < d) :
     ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ) := by
   simp only [lowerBoxDim, iInf_lt_iff, exists_prop] at h
@@ -124,25 +135,26 @@ theorem frequently_coveringNumber_le_of_lowerBoxDim_lt {d : ℝ≥0} (h : lowerB
     (NNReal.coe_lt_coe.2 (ENNReal.coe_lt_coe.1 hlt))] with ε h₂ h₁
   exact h₁.trans (by simpa using h₂)
 
-/-- The upper box-counting dimension of `A` is at most `D` exactly when, for every exponent
-`d > D`, the covering number of `A` at radius `ε` is at most `ε ^ (-d)` for all small `ε > 0`. -/
+/-- The upper box-counting dimension of {lean}`A` is at most {lean}`D` exactly when, for every
+exponent $`d > D`, the covering number of {lean}`A` at radius $`\varepsilon` is at most
+$`\varepsilon^{-d}` for all small $`\varepsilon > 0`. -/
 theorem upperBoxDim_le_iff {D : ℝ≥0∞} :
     upperBoxDim A ≤ D ↔ ∀ d : ℝ≥0, D < d →
       ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ) :=
   ⟨fun h _ hd => eventually_coveringNumber_le_of_upperBoxDim_lt (h.trans_lt hd),
     fun h => ENNReal.le_of_forall_nnreal_gt fun d hd => upperBoxDim_le_of_eventually (h d hd)⟩
 
-/-- The lower box-counting dimension of `A` is at most `D` exactly when, for every exponent
-`d > D`, the covering number of `A` at radius `ε` is at most `ε ^ (-d)` for arbitrarily small
-`ε > 0`. -/
+/-- The lower box-counting dimension of {lean}`A` is at most {lean}`D` exactly when, for every
+exponent $`d > D`, the covering number of {lean}`A` at radius $`\varepsilon` is at most
+$`\varepsilon^{-d}` for arbitrarily small $`\varepsilon > 0`. -/
 theorem lowerBoxDim_le_iff {D : ℝ≥0∞} :
     lowerBoxDim A ≤ D ↔ ∀ d : ℝ≥0, D < d →
       ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ) :=
   ⟨fun h _ hd => frequently_coveringNumber_le_of_lowerBoxDim_lt (h.trans_lt hd),
     fun h => ENNReal.le_of_forall_nnreal_gt fun d hd => lowerBoxDim_le_of_frequently (h d hd)⟩
 
-/-- A bound `N(ε, A) ≤ C ε ^ (-d)` for all small `ε > 0`, with a finite constant `C`, bounds the
-upper box-counting dimension by `d`. -/
+/-- A bound $`N(\varepsilon, A) \le C \varepsilon^{-d}` for all small $`\varepsilon > 0`, with a
+finite constant {lean}`C`, bounds the upper box-counting dimension by {lean}`d`. -/
 theorem upperBoxDim_le_of_eventually_le_mul {C : ℝ≥0∞} (hC : C ≠ ∞) {d : ℝ≥0}
     (h : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ C * (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)) :
     upperBoxDim A ≤ d :=
@@ -156,8 +168,9 @@ theorem lowerBoxDim_le_upperBoxDim : lowerBoxDim A ≤ upperBoxDim A :=
   le_iInf₂ fun _ hd => lowerBoxDim_le_of_frequently hd.frequently
 
 /-- A finite set has upper box-counting dimension zero: its covering numbers are bounded, by its
-cardinality, so every positive exponent qualifies. The infimum is not attained when `A` consists
-of two points at positive distance, since then `N(ε, A) = 2 > ε ^ 0` for small `ε`. -/
+cardinality, so every positive exponent qualifies. The infimum is not attained when {lean}`A`
+consists of two points at positive distance, since then $`N(\varepsilon, A) = 2 > \varepsilon^0` for
+small $`\varepsilon`. -/
 theorem _root_.Set.Finite.upperBoxDim_eq_zero (hA : A.Finite) : upperBoxDim A = 0 := by
   refine le_antisymm
     (ENNReal.le_of_forall_nnreal_gt fun d hd => upperBoxDim_le_of_eventually ?_) bot_le
@@ -188,7 +201,8 @@ theorem upperBoxDim_singleton (x : X) : upperBoxDim ({x} : Set X) = 0 :=
 theorem lowerBoxDim_singleton (x : X) : lowerBoxDim ({x} : Set X) = 0 :=
   (finite_singleton x).lowerBoxDim_eq_zero
 
-/-- A bound `N(ε, A) ≤ ε ^ (-d)` at a radius `ε > 0` forces the covering number to be finite. -/
+/-- A bound $`N(\varepsilon, A) \le \varepsilon^{-d}` at a radius $`\varepsilon > 0` forces the
+covering number to be finite. -/
 private theorem coveringNumber_ne_top_of_le_inv_rpow {ε d : ℝ≥0} (hε : 0 < ε)
     (h : (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)) : coveringNumber ε A ≠ ⊤ :=
   fun hN => by
@@ -222,8 +236,9 @@ theorem upperBoxDim_eq_top_of_not_totallyBounded (hA : ¬TotallyBounded A) :
   top_unique ((lowerBoxDim_eq_top_of_not_totallyBounded hA).symm.trans_le
     lowerBoxDim_le_upperBoxDim)
 
-/-- For `A ⊆ B` and `d₀ < d`, a bound `N(ε / 2, B) ≤ (ε / 2) ^ (-d₀)` gives
-`N(ε, A) ≤ ε ^ (-d)` for all small `ε > 0`. -/
+/-- For $`A \subseteq B` and $`d_0 < d`, a bound
+$`N(\varepsilon / 2, B) \le (\varepsilon / 2)^{-d_0}` gives
+$`N(\varepsilon, A) \le \varepsilon^{-d}` for all small $`\varepsilon > 0`. -/
 private theorem eventually_coveringNumber_le_of_subset (hAB : A ⊆ B) {d₀ d : ℝ≥0} (hd : d₀ < d) :
     ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0,
       (coveringNumber (ε / 2) B : ℝ≥0∞) ≤ ((ε / 2 : ℝ≥0) : ℝ≥0∞)⁻¹ ^ (d₀ : ℝ) →
@@ -251,8 +266,8 @@ theorem upperBoxDim_mono (hAB : A ⊆ B) : upperBoxDim A ≤ upperBoxDim B := by
     (eventually_coveringNumber_le_of_upperBoxDim_lt hBd₀)).mp
     (eventually_coveringNumber_le_of_subset hAB (ENNReal.coe_lt_coe.1 hd₀d))
 
-/-- The upper box-counting dimension of `A ∪ B` is the maximum of the upper box-counting
-dimensions of `A` and `B`. -/
+/-- The upper box-counting dimension of $`A \cup B` is the maximum of the upper box-counting
+dimensions of {lean}`A` and {lean}`B`. -/
 @[simp]
 theorem upperBoxDim_union (A B : Set X) :
     upperBoxDim (A ∪ B) = max (upperBoxDim A) (upperBoxDim B) := by
@@ -288,8 +303,8 @@ theorem lowerBoxDim_mono (hAB : A ⊆ B) : lowerBoxDim A ≤ lowerBoxDim B := by
       (by simpa using frequently_coveringNumber_le_of_lowerBoxDim_lt hBd₀)
   exact hB.mp (eventually_coveringNumber_le_of_subset hAB (ENNReal.coe_lt_coe.1 hd₀d))
 
-/-- The lower box-counting dimension of `A ∪ B` is at least the maximum of the lower dimensions
-of `A` and `B`. -/
+/-- The lower box-counting dimension of $`A \cup B` is at least the maximum of the lower dimensions
+of {lean}`A` and {lean}`B`. -/
 theorem max_lowerBoxDim_le_lowerBoxDim_union :
     max (lowerBoxDim A) (lowerBoxDim B) ≤ lowerBoxDim (A ∪ B) :=
   max_le (lowerBoxDim_mono Set.subset_union_left) (lowerBoxDim_mono Set.subset_union_right)
@@ -300,8 +315,9 @@ section EMetricSpace
 
 variable {X : Type*} [EMetricSpace X]
 
-/-- If `N(ε, A) ≤ ε ^ (-d)` at a radius `ε > 0`, then the closed balls of radius `ε` around the
-points of a minimal cover of `A` have `∑ (diam)^t ≤ 2 ^ t ε ^ (t - d)` for every `t ≥ 0`. -/
+/-- If $`N(\varepsilon, A) \le \varepsilon^{-d}` at a radius $`\varepsilon > 0`, then the closed
+balls of radius {lean}`ε` around the points of a minimal cover of {lean}`A` have
+$`\sum (\operatorname{diam})^t \le 2^t \varepsilon^{t - d}` for every $`t \ge 0`. -/
 private theorem tsum_ediam_closedEBall_minimalCover_le {A : Set X} {ε d : ℝ≥0} {t : ℝ}
     (ht : 0 ≤ t) (hε : 0 < ε) (h : (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)) :
     ∑' i : minimalCover ε A, ediam (closedEBall (i : X) ε) ^ t ≤
@@ -320,7 +336,8 @@ private theorem tsum_ediam_closedEBall_minimalCover_le {A : Set X} {ε d : ℝ�
         ring
 
 /-- The covers behind the box-counting dimensions control the Hausdorff measure: if
-`N(ε, A) ≤ ε ^ (-d)` for arbitrarily small `ε > 0`, then `μH[t] A = 0` for every `t > d`. -/
+$`N(\varepsilon, A) \le \varepsilon^{-d}` for arbitrarily small $`\varepsilon > 0`, then
+{lean}`μH[t] A = 0` for every $`t > d`. -/
 theorem hausdorffMeasure_eq_zero_of_frequently_coveringNumber_le [MeasurableSpace X]
     [BorelSpace X] {A : Set X} {d : ℝ≥0} {t : ℝ}
     (h : ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0, (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ))
@@ -358,7 +375,7 @@ theorem hausdorffMeasure_eq_zero_of_frequently_coveringNumber_le [MeasurableSpac
           tsum_ediam_closedEBall_minimalCover_le ht.le hε.1 hε.2)
     _ = 0 := hlim.liminf_eq
 
-/-- **The Hausdorff dimension is at most the lower box-counting dimension**, in every extended
+/-- *The Hausdorff dimension is at most the lower box-counting dimension*, in every extended
 metric space (Bishop and Peres, inequality (1.2.3)). -/
 theorem dimH_le_lowerBoxDim (A : Set X) : dimH A ≤ lowerBoxDim A := by
   borelize X

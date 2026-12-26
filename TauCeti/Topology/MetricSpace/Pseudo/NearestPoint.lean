@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A unique nearest point is isolated by a ball
 
-Let `Z` be a subset of a pseudometric space meeting a closed ball `closedBall z R` in finitely many
-points, and let `ρ ∈ Z`, with `dist z ρ < R`, be the unique point of `Z` in that closed ball nearest
-to `z`. Then some ball about `z` of radius `r`, with `dist z ρ < r ≤ R`, meets `Z` in `ρ` alone
-(`TauCeti.exists_ball_inter_eq_singleton_of_finite`): the finitely many other points of `Z` in
-the closed ball are all strictly farther from `z` than `ρ`.
+Let $`Z` be a subset of a pseudometric space meeting a closed ball
+$`\operatorname{closedBall}(z, R)` in finitely many points, and let $`\rho \in Z`, with
+$`\operatorname{dist} z \rho < R`, be the unique point of $`Z` in that closed ball nearest to $`z`.
+Then some ball about $`z` of radius $`r`, with $`\operatorname{dist} z \rho < r \le R`, meets $`Z`
+in $`\rho` alone ({forward}`TauCeti.exists_ball_inter_eq_singleton_of_finite`): the finitely many
+other points of $`Z` in the closed ball are all strictly farther from $`z` than $`\rho`.
 
 ## Main results
 
-* `TauCeti.exists_ball_inter_eq_singleton_of_finite`: the ball about `z` isolating a unique nearest
-  point.
+* {forward}`TauCeti.exists_ball_inter_eq_singleton_of_finite`: the ball about $`z` isolating a
+  unique nearest point.
 -/
 
 public section
@@ -31,9 +35,10 @@ open Filter Metric Set Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- If `Z` meets `closedBall z R` in finitely many points and `ρ ∈ Z`, with `dist z ρ < R`, is the
-only point of `Z` in that closed ball at distance at most `dist z ρ` from `z`, then a ball about
-`z` of radius `r`, with `dist z ρ < r ≤ R`, meets `Z` in `ρ` alone. -/
+/-- If {lean}`Z` meets {lean}`closedBall z R` in finitely many points and $`\rho \in Z`, with
+{lean}`dist z ρ < R`, is the only point of {lean}`Z` in that closed ball at distance at most
+{lean}`dist z ρ` from {lean}`z`, then a ball about {lean}`z` of radius $`r`, with
+$`\operatorname{dist} z \rho < r \le R`, meets {lean}`Z` in {lean}`ρ` alone. -/
 theorem exists_ball_inter_eq_singleton_of_finite {Z : Set X} {z ρ : X} {R : ℝ}
     (hZ : (closedBall z R ∩ Z).Finite) (hρ : ρ ∈ Z) (hR : dist z ρ < R)
     (huniq : ∀ w ∈ closedBall z R ∩ Z, dist z w ≤ dist z ρ → w = ρ) :

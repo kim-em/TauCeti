@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending interval lifts through local homeomorphisms
 
-A lift of an ordered curve on `[a, T]`, with `a ≤ T < b`, extends to a strictly longer closed
-interval when the curve is continuous on `[T, b]`. When the map is locally homeomorphic at the
-lifted endpoint and the old lift lies in an open set `U`, the extended lift also stays in `U`.
+A lift of an ordered curve on $`[a, T]`, with $`a \le T < b`, extends to a strictly longer closed
+interval when the curve is continuous on $`[T, b]`. When the map is locally homeomorphic at the
+lifted endpoint and the old lift lies in an open set $`U`, the extended lift also stays in $`U`.
 The pasting step records agreement with the inverse branch on the added interval and uses an
 ambient map agreeing with the chart on its source.
 
@@ -22,7 +25,7 @@ These are the right-continuation steps in compact confinement arguments for part
 The same chart restriction separates the points of a finite set at which a map is a local
 homeomorphism: around each of them there is an open set meeting the set only in that point on
 which the map is an open embedding
-(`IsLocalHomeomorphOn.exists_isOpen_isOpenEmbedding_domRestrict`).
+({forward}`IsLocalHomeomorphOn.exists_isOpen_isOpenEmbedding_domRestrict`).
 
 ## References
 
@@ -34,11 +37,11 @@ public section
 
 open Set Filter Function Topology
 
-/-- A lift of an ambient map `f` on `[a, b]` extends across `[b, d]` using a partial
-homeomorphism agreeing with `f` on its source. Assume `a ≤ b`, that the old endpoint is in the
-chart source, and that the curve is continuous on `[b, d]` and stays in the chart target there.
-The extended lift stays in `U` when both the old lift and the added inverse branch lie in `U`.
-It agrees with both branches on their respective closed intervals, including their common
+/-- A lift of an ambient map {lean}`f` on $`[a, b]` extends across $`[b, d]` using a partial
+homeomorphism agreeing with {lean}`f` on its source. Assume $`a \le b`, that the old endpoint is in
+the chart source, and that the curve is continuous on $`[b, d]` and stays in the chart target there.
+The extended lift stays in {lean}`U` when both the old lift and the added inverse branch lie in
+{lean}`U`. It agrees with both branches on their respective closed intervals, including their common
 endpoint. -/
 theorem PartialHomeomorph.exists_extend_lift_Icc
     {α X Y : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
@@ -92,8 +95,8 @@ theorem IsLocalHomeomorphOn.exists_openPartialHomeomorph_source_subset
   · rw [OpenPartialHomeomorph.coe_restrOpen, he]
     exact eqOn_refl _ _
 
-/-- Around a point `x` of a finite set `Z` at which `f` is a local homeomorphism there is an open
-set meeting `Z` only in `x` on which `f` is an open embedding. -/
+/-- Around a point {lean}`x` of a finite set {lean}`Z` at which {lean}`f` is a local homeomorphism
+there is an open set meeting {lean}`Z` only in {lean}`x` on which {lean}`f` is an open embedding. -/
 theorem IsLocalHomeomorphOn.exists_isOpen_isOpenEmbedding_domRestrict
     {X Y : Type*} [TopologicalSpace X] [T1Space X] [TopologicalSpace Y] {f : X → Y} {Z : Set X}
     (hZ : Z.Finite) (hf : IsLocalHomeomorphOn f Z) {x : X} (hx : x ∈ Z) :
@@ -106,9 +109,9 @@ theorem IsLocalHomeomorphOn.exists_isOpen_isOpenEmbedding_domRestrict
   rw [show e.source.domRestrict f = e.source.domRestrict e from funext fun z ↦ hfe z.property]
   exact e.isOpenEmbedding_restrict
 
-/-- A lift in an open set `U` on `[a, T]`, with `a ≤ T < b`, extends to `[a, u]` for some
-`T < u ≤ b` when the curve is continuous on `[T, b]` and the ambient map is locally homeomorphic
-at its endpoint. The extension agrees with the old lift and stays in `U`. -/
+/-- A lift in an open set {lean}`U` on $`[a, T]`, with $`a \le T < b`, extends to $`[a, u]` for some
+$`T < u \le b` when the curve is continuous on $`[T, b]` and the ambient map is locally homeomorphic
+at its endpoint. The extension agrees with the old lift and stays in {lean}`U`. -/
 theorem IsLocalHomeomorphOn.exists_extend_lift_Icc
     {α X Y : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {S U : Set X}

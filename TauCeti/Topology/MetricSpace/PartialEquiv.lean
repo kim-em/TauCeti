@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Logic.Equiv.PartialEquiv
 
+set_option doc.verso true
+
 /-!
 # Ball control for radial partial equivalences
 

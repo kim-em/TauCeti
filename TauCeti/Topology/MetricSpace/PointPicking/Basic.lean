@@ -11,30 +11,35 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point picking in a metric space
 
-Point picking selects a centre for blow-up rescaling. Let `X` be a pseudometric space,
-`x₀ : X` a centre, `R : ℝ` a radius, and `f : X → ℝ` continuous on a compact subset `S` of
-`closedBall x₀ R`. The weight `TauCeti.pointPickingWeight x₀ R f x` is
-`(R - dist x x₀) * f x`, the function value multiplied by the radial margin.
-If this weight is positive at some point of `S`,
-`IsCompact.exists_mem_ball_isMaxOn_pointPickingWeight` gives a positive maximum at
-`q ∈ S ∩ ball x₀ R`. For `ρ = (R - dist q x₀) / 2`, the ball `ball q ρ` lies inside the
-original ball, and `f y ≤ 2 * f q` for `y ∈ S ∩ ball q ρ`.
-More generally, `IsCompact.exists_point_picking` works along a map `g : Y → X` on a compact
-subset `S` of `g ⁻¹' closedBall x₀ R`, assuming continuity only of the weighted quantity.
-The comparison point must belong to `S` and have strictly positive weight. Taking
-`S = g ⁻¹' closedBall x₀ R` gives the compact-preimage version used for the smooth Allard
-estimate, with the local bound on the whole preimage of the ball about `g q`.
+Point picking selects a centre for blow-up rescaling. Let $`X` be a pseudometric space, $`x_0 : X` a
+centre, $`R : \mathbb{R}` a radius, and $`f : X \to \mathbb{R}` continuous on a compact subset $`S`
+of $`\operatorname{closedBall}(x_0, R)`. The weight
+$`\operatorname{pointPickingWeight}(x_0, R, f, x)` is
+$`(R - \operatorname{dist}(x, x_0)) \cdot f(x)`, the function value multiplied by the radial margin.
+If this weight is positive at some point of $`S`,
+{forward}`IsCompact.exists_mem_ball_isMaxOn_pointPickingWeight` gives a positive maximum at
+$`q \in S \cap \operatorname{ball}(x_0, R)`. For $`\rho = (R - \operatorname{dist} q x_0) / 2`, the
+ball $`\operatorname{ball}(q, \rho)` lies inside the original ball, and $`f(y) \le 2 \cdot f(q)` for
+$`y \in S \cap \operatorname{ball}(q, \rho)`. More generally,
+{forward}`IsCompact.exists_point_picking` works along a map $`g : Y \to X` on a compact subset $`S`
+of $`g^{-1}(\operatorname{closedBall}(x_0, R))`, assuming continuity only of the weighted quantity.
+The comparison point must belong to $`S` and have strictly positive weight. Taking
+$`S = g^{-1}(\operatorname{closedBall}(x_0, R))` gives the compact-preimage version used for the
+smooth Allard estimate, with the local bound on the whole preimage of the ball about $`g(q)`.
 
-Scaling distances by `f q` gives the normalized estimate in
-`IsCompact.exists_pointPickingWeight_div_two_le_and_div_le_two`.
+Scaling distances by $`f(q)` gives the normalized estimate in
+{forward}`IsCompact.exists_pointPickingWeight_div_two_le_and_div_le_two`.
 
 ## References
 
-* O. Chodosh, *Introduction to Minimal Surfaces*, proof of Lemma 29.1.
+* O. Chodosh, _Introduction to Minimal Surfaces_, proof of Lemma 29.1.
 -/
 
 public noncomputable section
@@ -45,8 +50,8 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The point-picking weight `pointPickingWeight x₀ R f x = (R - dist x x₀) * f x`
-multiplies `f x` by the radial margin to radius `R` around the centre `x₀`. -/
+/-- The point-picking weight {lean}`pointPickingWeight x₀ R f x = (R - dist x x₀) * f x`
+multiplies {lean}`f x` by the radial margin to radius {lean}`R` around the centre {lean}`x₀`. -/
 def pointPickingWeight (x₀ : X) (R : ℝ) (f : X → ℝ) (x : X) : ℝ :=
   (R - dist x x₀) * f x
 
@@ -133,12 +138,12 @@ theorem _root_.Continuous.pointPickingWeight {f : X → ℝ}
     (hf : Continuous f) (x₀ : X) (R : ℝ) : Continuous (pointPickingWeight x₀ R f) := by
   exact (continuous_const.sub (continuous_id.dist continuous_const)).mul hf
 
-/-- **Point picking along a map.** On a compact subset `S` of the preimage of a closed ball,
-assume the weighted quantity is continuous and strictly positive at `q ∈ S`. It attains a
-positive maximum at `p ∈ S` over the open ball, with `A p > 0` and `A y ≤ 2 * A p` for
-`y ∈ S` whose image lies within half the radial margin of `g p`.
-In particular, taking `S` to be the whole closed-ball preimage bounds `A` on the whole preimage
-of that smaller open ball. No sign assumption on `A` is needed. -/
+/-- *Point picking along a map.* On a compact subset {lean}`S` of the preimage of a closed ball,
+assume the weighted quantity is continuous and strictly positive at $`q \in S`. It attains a
+positive maximum at $`p \in S` over the open ball, with $`A(p) > 0` and $`A(y) \le 2 \cdot A(p)` for
+$`y \in S` whose image lies within half the radial margin of $`g(p)`. In particular, taking
+{lean}`S` to be the whole closed-ball preimage bounds {lean}`A` on the whole preimage of that
+smaller open ball. No sign assumption on {lean}`A` is needed. -/
 theorem _root_.IsCompact.exists_point_picking
     {Y Z : Type*} [TopologicalSpace Y] [PseudoMetricSpace Z]
     {g : Y → Z} {A : Y → ℝ} {x : Z} {r₀ : ℝ} {S : Set Y}
@@ -164,11 +169,12 @@ theorem _root_.IsCompact.exists_point_picking
     nlinarith
   · linarith
 
-/-- Let `S ⊆ closedBall x₀ R` be compact and `f` continuous on `S`. If `x ∈ S` satisfies
-`0 < pointPickingWeight x₀ R f x`, the weight attains a positive maximum at
-`q ∈ S ∩ ball x₀ R`, with `0 < f q`. For `ρ = (R - dist q x₀) / 2`, the ball `ball q ρ`
-lies in `ball x₀ R`, its scaled radius is at least `pointPickingWeight x₀ R f x / 2`, and
-`f y ≤ 2 * f q` for `y ∈ S ∩ ball q ρ`. -/
+/-- Let {lean}`S ⊆ closedBall x₀ R` be compact and {lean}`f` continuous on {lean}`S`. If $`x \in S`
+satisfies {lean}`0 < pointPickingWeight x₀ R f x`, the weight attains a positive maximum at
+$`q \in S \cap \operatorname{ball}(x_0, R)`, with $`0 < f(q)`. For
+$`\rho = (R - \operatorname{dist} q x_0) / 2`, the ball $`\operatorname{ball}(q, \rho)` lies in
+{lean}`ball x₀ R`, its scaled radius is at least {lean}`pointPickingWeight x₀ R f x / 2`, and
+$`f(y) \le 2 \cdot f(q)` for $`y \in S \cap \operatorname{ball}(q, \rho)`. -/
 theorem _root_.IsCompact.exists_mem_ball_isMaxOn_pointPickingWeight
     {x₀ : X} {R : ℝ} {S : Set X} {f : X → ℝ}
     (hS : IsCompact S) (hSball : S ⊆ closedBall x₀ R)
@@ -199,12 +205,13 @@ theorem _root_.IsCompact.exists_mem_ball_isMaxOn_pointPickingWeight
   · intro y hyS hyball
     exact hlocal y hyS (mem_ball.mp hyball)
 
-/-- Let `S ⊆ closedBall x₀ R` be compact and `f` continuous on `S`. If `x ∈ S` satisfies
-`0 < pointPickingWeight x₀ R f x`, there are `q ∈ S ∩ ball x₀ R` and
-`ρ = (R - dist q x₀) / 2 > 0` with `0 < f q`, `ball q ρ ⊆ ball x₀ R`, and scaled radius
-`f q * ρ` at least `pointPickingWeight x₀ R f x / 2`.
-The normalized value `f y / f q` is at most two for `y ∈ S` whose distance from `q`,
-scaled by `f q`, is less than this scaled radius. -/
+/-- Let {lean}`S ⊆ closedBall x₀ R` be compact and {lean}`f` continuous on {lean}`S`. If $`x \in S`
+satisfies {lean}`0 < pointPickingWeight x₀ R f x`, there are
+$`q \in S \cap \operatorname{ball}(x_0, R)` and $`\rho = (R - \operatorname{dist} q x_0) / 2 > 0`
+with $`0 < f(q)`, $`\operatorname{ball}(q, \rho) \subseteq \operatorname{ball}(x_0, R)`, and scaled
+radius $`f(q) \cdot \rho` at least {lean}`pointPickingWeight x₀ R f x / 2`. The normalized value
+$`f(y) / f(q)` is at most two for $`y \in S` whose distance from $`q`, scaled by $`f(q)`, is less
+than this scaled radius. -/
 theorem _root_.IsCompact.exists_pointPickingWeight_div_two_le_and_div_le_two
     {x₀ : X} {R : ℝ} {S : Set X} {f : X → ℝ}
     (hS : IsCompact S) (hSball : S ⊆ closedBall x₀ R)

@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking a neighbourhood across finitely many sheets
 
-For a map `q : Y → X` and finitely many open sets `S i` of `Y` (sheets), each mapped injectively
-onto a common open set `U` of `X` and with the subspace topology from `q`, choose a point `y i`
-of each sheet over `x` and an open neighbourhood `V i` of it. Then `U` shrinks to an open
-`W ∋ x` such that every point of `W` lifts into each `S i ∩ V i`, and every point of a sheet
-`S i` over `W` lies in `V i`. No covering-space hypothesis is needed.
+For a map $`q : Y \to X` and finitely many open sets $`S(i)` of $`Y` (sheets), each mapped
+injectively onto a common open set $`U` of $`X` and with the subspace topology from $`q`, choose a
+point $`y(i)` of each sheet over $`x` and an open neighbourhood $`V(i)` of it. Then $`U` shrinks to
+an open $`W \ni x` such that every point of $`W` lifts into each $`S i \cap V i`, and every point of
+a sheet $`S(i)` over $`W` lies in $`V(i)`. No covering-space hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.exists_isOpen_lift_mem_of_finite_sheets`: the finite shrinking of a base neighbourhood
-  across sheets.
+* {forward}`TauCeti.exists_isOpen_lift_mem_of_finite_sheets`: the finite shrinking of a base
+  neighbourhood across sheets.
 -/
 
 public section
@@ -30,9 +33,10 @@ open Set
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Finitely many sheets `S i` of `q` over `U ∋ x`, each containing a point `y i` over `x` and
-an open neighbourhood `V i` of it: `U` shrinks to an open `W ∋ x` such that every point of
-`S i` over `W` lies in `V i`, and every point of `W` is lifted into `S i ∩ V i`. -/
+/-- Finitely many sheets $`S(i)` of {lean}`q` over $`U \ni x`, each containing a point $`y(i)` over
+{lean}`x` and an open neighbourhood $`V(i)` of it: {lean}`U` shrinks to an open $`W \ni x` such that
+every point of $`S(i)` over $`W` lies in $`V(i)`, and every point of $`W` is lifted into
+$`S i \cap V i`. -/
 theorem exists_isOpen_lift_mem_of_finite_sheets {q : Y → X} {x : X} {U : Set X} {I : Type*}
     [Finite I] (hxU : x ∈ U) (hU : IsOpen U) {S V : I → Set Y} {y : I → Y}
     (hSo : ∀ i, IsOpen (S i)) (hSi : ∀ i, (S i).InjOn q) (hSim : ∀ i, q '' S i = U)

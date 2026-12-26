@@ -10,32 +10,38 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.LocallyConstant.Algebra
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact interpolation by a point-separating algebra of locally constant functions
 
-Let `A` be a subalgebra of the locally constant functions `X → k`, with values in a field `k`, that
-separates the points of `X`. Then on every compact set `S`, `A` interpolates the indicator of every
-clopen set exactly: some `f ∈ A` equals `1` on `S ∩ C` and `0` on `S \ C`
-(`LocallyConstant.exists_mem_subalgebra_eqOn_indicator_of_separatesPoints`). This is the locally
-constant analogue of the Stone–Weierstrass theorem, with equality in place of uniform
-approximation; no topology on `k` and no separation axiom on `X` are used. For a finite discrete
-`X` it recovers the algebraic statement `Subalgebra.eq_top_of_separatesPoints` that a
-point-separating subalgebra of `X → k` is everything.
+Let $`A` be a subalgebra of the locally constant functions $`X \to k`, with values in a field $`k`,
+that separates the points of $`X`. Then on every compact set $`S`, $`A` interpolates the indicator
+of every clopen set exactly: some $`f \in A` equals $`1` on $`S \cap C` and $`0` on $`S \setminus C`
+({forward}`LocallyConstant.exists_mem_subalgebra_eqOn_indicator_of_separatesPoints`). This is the
+locally constant analogue of the Stone–Weierstrass theorem, with equality in place of uniform
+approximation; no topology on $`k` and no separation axiom on $`X` are used. For a finite discrete
+$`X` it recovers the algebraic statement
+{name (scope := "TauCeti.Algebra.Algebra.Subalgebra.Pi")}`Subalgebra.eq_top_of_separatesPoints` that
+a point-separating subalgebra of $`X \to k` is everything.
 
-The proof normalizes a separating function `g` with `g p ≠ g q` to `h = (g - g q) / (g p - g q)`,
-which is `1` at `p` and vanishes on the open set where it takes the value `0`, a neighbourhood
-of `q`. Finitely many of these cover a compact set `T` avoiding `p`, and their product is `1` at
-`p` and `0` on `T`. For disjoint compact sets `P` and `T`, finitely many such functions `f_p`,
-each equal to `1` near a point `p` of `P`, give `1 - ∏ (1 - f_p)`, which is `1` on `P` and `0`
-on `T` (`LocallyConstant.exists_mem_subalgebra_eqOn_one_eqOn_zero_of_separatesPoints`).
+The proof normalizes a separating function $`g` with $`g p \ne g q` to
+$`h = (g - g(q)) / (g(p) - g(q))`, which is $`1` at $`p` and vanishes on the open set where it takes
+the value $`0`, a neighbourhood of $`q`. Finitely many of these cover a compact set $`T` avoiding
+$`p`, and their product is $`1` at $`p` and $`0` on $`T`. For disjoint compact sets $`P` and $`T`,
+finitely many such functions $`f_p`, each equal to $`1` near a point $`p` of $`P`, give
+$`1 - \prod (1 - f_p)`, which is $`1` on $`P` and $`0` on $`T`
+({forward}`LocallyConstant.exists_mem_subalgebra_eqOn_one_eqOn_zero_of_separatesPoints`).
 
 A space whose points are separated by locally constant functions, with values in any type, is
-totally separated, hence Hausdorff (`LocallyConstant.totallySeparatedSpace_of_separatesPoints`).
+totally separated, hence Hausdorff
+({forward}`LocallyConstant.totallySeparatedSpace_of_separatesPoints`).
 
-For instance, the characters `u ↦ ψ (B u y)` of a separating pairing generate such an algebra;
-this is how the irreducibility of the Schrödinger model on locally constant compactly supported
-functions reduces to translations and modulations.
+For instance, the characters $`u \mapsto \psi(B(u, y))` of a separating pairing generate such an
+algebra; this is how the irreducibility of the Schrödinger model on locally constant compactly
+supported functions reduces to translations and modulations.
 -/
 
 public section
@@ -56,8 +62,8 @@ theorem totallySeparatedSpace_of_separatesPoints {Y : Type*} {S : Set (LocallyCo
 
 variable [Field k] {A : Subalgebra k (LocallyConstant X k)}
 
-/-- A point-separating algebra of locally constant functions contains, for a point `p` outside a
-compact set `T`, a function equal to `1` at `p` and to `0` on `T`. -/
+/-- A point-separating algebra of locally constant functions contains, for a point {lean}`p` outside
+a compact set {lean}`T`, a function equal to $`1` at {lean}`p` and to $`0` on {lean}`T`. -/
 theorem exists_mem_subalgebra_eq_one_eqOn_zero_of_separatesPoints
     (hA : ((⇑) '' (A : Set (LocallyConstant X k))).SeparatesPoints) {p : X} {T : Set X}
     (hT : IsCompact T) (hpT : p ∉ T) : ∃ f ∈ A, f p = 1 ∧ EqOn f 0 T := by
@@ -80,7 +86,7 @@ theorem exists_mem_subalgebra_eq_one_eqOn_zero_of_separatesPoints
     exact Finset.prod_eq_zero hq' hxq
 
 /-- A point-separating algebra of locally constant functions contains, for two disjoint compact
-sets `P` and `T`, a function equal to `1` on `P` and to `0` on `T`. -/
+sets {lean}`P` and {lean}`T`, a function equal to $`1` on {lean}`P` and to $`0` on {lean}`T`. -/
 theorem exists_mem_subalgebra_eqOn_one_eqOn_zero_of_separatesPoints
     (hA : ((⇑) '' (A : Set (LocallyConstant X k))).SeparatesPoints) {P T : Set X}
     (hP : IsCompact P) (hT : IsCompact T) (hPT : Disjoint P T) :
@@ -103,8 +109,8 @@ theorem exists_mem_subalgebra_eqOn_one_eqOn_zero_of_separatesPoints
       Finset.prod_eq_one fun p hp ↦ by simp [hfT p (htP p hp) hx]
     simp [sub_apply, hone]
 
-/-- **Exact interpolation of indicators.** A point-separating algebra of locally constant
-functions agrees on any compact set `S` with the indicator of any clopen set `C`. -/
+/-- *Exact interpolation of indicators.* A point-separating algebra of locally constant
+functions agrees on any compact set {lean}`S` with the indicator of any clopen set {lean}`C`. -/
 theorem exists_mem_subalgebra_eqOn_indicator_of_separatesPoints
     (hA : ((⇑) '' (A : Set (LocallyConstant X k))).SeparatesPoints) {S C : Set X}
     (hS : IsCompact S) (hC : IsClopen C) : ∃ f ∈ A, EqOn f (C.indicator 1) S := by

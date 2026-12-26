@@ -10,16 +10,18 @@ public import TauCeti.Topology.MetricSpace.IsometricSMul
 public import TauCeti.Topology.MetricSpace.Orbit.Quotient
 import TauCeti.GroupTheory.GroupAction.Orbit.Normalizer
 
+set_option doc.verso true
+
 /-!
 # Isometries induced by the normalizer quotient
 
-If the normalizer of a subgroup `H ≤ G` acts by isometries on a pseudometric space `X`,
-the native action of `N(H) / H` on the orbit space `X / H` is isometric. No freeness,
+If the normalizer of a subgroup $`H \le G` acts by isometries on a pseudometric space $`X`,
+the native action of $`N(H) / H` on the orbit space $`X / H` is isometric. No freeness,
 discreteness or closedness of the orbits is required. The isometric-action property is
 provided as a theorem, to be installed locally with the corresponding native action.
 
-The distance argument adapts the fiber-image proof of
-`distance_eq_of_halfPlane_isometry_lift` in the Apache-2.0 public formalization
+The distance argument adapts the fiber-image proof of the source's lemma on distances under
+half-plane isometry lifts in the Apache-2.0 public formalization
 [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/GeodesicRigidity/Chapter07/SurfaceDescent.lean).
 Here the fibers are subgroup orbits, and conjugation by a normalizer element identifies them.
 -/

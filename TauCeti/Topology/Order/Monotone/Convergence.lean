@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Topology.Order.MonotoneConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone convergence on a closed half-line
 
-A function that is monotone and bounded above on a closed half-line `[a, ∞)` tends at infinity to
-its supremum over that half-line, and dually for antitone functions bounded below. These are the
-half-line forms of Mathlib's `tendsto_atTop_ciSup` and `tendsto_atTop_ciInf`, which ask for
-monotonicity on the whole domain. They apply, for instance, to a quantity monotone along a
+A function that is monotone and bounded above on a closed half-line $`[a, \infty)` tends at infinity
+to its supremum over that half-line, and dually for antitone functions bounded below. These are the
+half-line forms of Mathlib's {name}`tendsto_atTop_ciSup` and {name}`tendsto_atTop_ciInf`, which ask
+for monotonicity on the whole domain. They apply, for instance, to a quantity monotone along a
 trajectory that is only defined, or only monotone, in forward time.
 
 ## Main results
 
-* `TauCeti.tendsto_atTop_ciSup_of_monotoneOn_Ici` — a function monotone and bounded above on
-  `[a, ∞)` tends to its supremum there.
-* `TauCeti.tendsto_atTop_ciInf_of_antitoneOn_Ici` — a function antitone and bounded below on
-  `[a, ∞)` tends to its infimum there.
-* `TauCeti.exists_tendsto_of_monotoneOn_Ici_of_sum_le` — each member of a finite family of
-  functions monotone on `[a, ∞)` whose sum is bounded above there converges.
+* {forward}`TauCeti.tendsto_atTop_ciSup_of_monotoneOn_Ici` — a function monotone and bounded above
+  on $`[a, \infty)` tends to its supremum there.
+* {forward}`TauCeti.tendsto_atTop_ciInf_of_antitoneOn_Ici` — a function antitone and bounded below
+  on $`[a, \infty)` tends to its infimum there.
+* {forward}`TauCeti.exists_tendsto_of_monotoneOn_Ici_of_sum_le` — each member of a finite family of
+  functions monotone on $`[a, \infty)` whose sum is bounded above there converges.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace TauCeti
 
 variable {ι α : Type*} [Preorder ι] [TopologicalSpace α] {f : ι → α} {a : ι}
 
-/-- **Monotone convergence on a half-line.** A function monotone and bounded above on `[a, ∞)`
-tends at infinity to its supremum over `[a, ∞)`. -/
+/-- *Monotone convergence on a half-line.* A function monotone and bounded above on $`[a, \infty)`
+tends at infinity to its supremum over $`[a, \infty)`. -/
 theorem tendsto_atTop_ciSup_of_monotoneOn_Ici [ConditionallyCompletePartialOrderSup α]
     [SupConvergenceClass α] (hf : MonotoneOn f (Ici a)) (hbdd : BddAbove (f '' Ici a)) :
     Tendsto f atTop (𝓝 (⨆ t : Ici a, f t)) := by
@@ -47,8 +50,8 @@ theorem tendsto_atTop_ciSup_of_monotoneOn_Ici [ConditionallyCompletePartialOrder
   · rw [not_neBot.1 h]
     exact tendsto_bot
 
-/-- **Antitone convergence on a half-line.** A function antitone and bounded below on `[a, ∞)`
-tends at infinity to its infimum over `[a, ∞)`. -/
+/-- *Antitone convergence on a half-line.* A function antitone and bounded below on $`[a, \infty)`
+tends at infinity to its infimum over $`[a, \infty)`. -/
 theorem tendsto_atTop_ciInf_of_antitoneOn_Ici [ConditionallyCompletePartialOrderInf α]
     [InfConvergenceClass α] (hf : AntitoneOn f (Ici a)) (hbdd : BddBelow (f '' Ici a)) :
     Tendsto f atTop (𝓝 (⨅ t : Ici a, f t)) := by
@@ -59,10 +62,10 @@ theorem tendsto_atTop_ciInf_of_antitoneOn_Ici [ConditionallyCompletePartialOrder
   · rw [not_neBot.1 h]
     exact tendsto_bot
 
-/-- **A monotone summand of a bounded sum converges.** If finitely many functions are monotone on
-`[a, ∞)` and their sum is bounded above there, then each of them converges at infinity: it is
-bounded above by its value at `a` plus the slack `c` of the bound at `a`, where
-`M = ∑ i ∈ s, f i a + c`. -/
+/-- *A monotone summand of a bounded sum converges.* If finitely many functions are monotone on
+$`[a, \infty)` and their sum is bounded above there, then each of them converges at infinity: it is
+bounded above by its value at {lean}`a` plus the slack $`c` of the bound at {lean}`a`, where
+$`M = \sum_{i \in s} f(i, a) + c`. -/
 theorem exists_tendsto_of_monotoneOn_Ici_of_sum_le {κ : Type*} [AddCommMonoid α]
     [ConditionallyCompletePartialOrderSup α] [IsOrderedCancelAddMonoid α] [ExistsAddOfLE α]
     [SupConvergenceClass α] {s : Finset κ} {f : κ → ι → α} {M : α}

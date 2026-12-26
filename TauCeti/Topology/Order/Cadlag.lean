@@ -8,34 +8,40 @@ module
 public import Mathlib.Topology.Order.Cadlag
 import Mathlib.Topology.Instances.Nat
 import TauCeti.Topology.Order.LeftRightLim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path properties of càdlàg and monotone functions
 
 A step function taking its right-hand value at its jump time is càdlàg
-(`TauCeti.isCadlag_ite_le`), and stopping any càdlàg path at a deterministic horizon preserves the
-càdlàg property (`IsCadlag.comp_min_const`), as does precomposition with a continuous strictly
-increasing map (`IsCadlag.comp_strictMono`). Precomposition with a right-continuous monotone map
-also preserves right continuity (`IsRightContinuous.comp_monotone`). Every monotone right-continuous
-function into a conditionally complete linear order with the order topology is càdlàg
-(`Monotone.isCadlag`), right-continuity at a bottom element of a partial order is full continuity
-there (`ContinuousWithinAt.continuousAt_of_isBot`), and at any discontinuity where a natural-valued
-monotone path is right-continuous and exceeds some strictly earlier value by at most one, its left
-limit is one less than its current value (`Monotone.leftLim_add_one_eq_of_not_continuousAt`).
-Conversely, a function into a discrete space is right-continuous exactly when it is constant on a
-right neighbourhood of each point (`TauCeti.isRightContinuous_iff_eventually_eq`,
-`IsRightContinuous.eventually_eq`), as for counting paths.
+({forward}`TauCeti.isCadlag_ite_le`), and stopping any càdlàg path at a deterministic horizon
+preserves the càdlàg property ({forward}`IsCadlag.comp_min_const`), as does precomposition with a
+continuous strictly increasing map ({forward}`IsCadlag.comp_strictMono`). Precomposition with a
+right-continuous monotone map also preserves right continuity
+({forward}`IsRightContinuous.comp_monotone`). Every monotone right-continuous function into a
+conditionally complete linear order with the order topology is càdlàg
+({forward}`Monotone.isCadlag`), right-continuity at a bottom element of a partial order is full
+continuity there ({forward}`ContinuousWithinAt.continuousAt_of_isBot`), and at any discontinuity
+where a natural-valued monotone path is right-continuous and exceeds some strictly earlier value by
+at most one, its left limit is one less than its current value
+({forward}`Monotone.leftLim_add_one_eq_of_not_continuousAt`). Conversely, a function into a discrete
+space is right-continuous exactly when it is constant on a right neighbourhood of each point
+({forward}`TauCeti.isRightContinuous_iff_eventually_eq`,
+{forward}`IsRightContinuous.eventually_eq`), as for counting paths.
 
-For a càdlàg path into a regular space, its strict left limit converges from the right to `f x`
-(`IsCadlag.tendsto_nhdsGT_leftLim`). Consequently, the first time at which a path or its left
-limit enters a closed set is attained whenever the path is right-continuous at that infimum and the
-entry set is nonempty and bounded below
-(`IsClosed.csInf_mem_or_leftLim_mem_of_continuousWithinAt`). On a compact lower ray `(-∞, T]`, no
-value or left limit of a càdlàg function into a linear order with closed upper and lower rays
-reaches `ε` if and only if its values on `(-∞, T]` admit a uniform upper bound strictly below `ε`
-(`IsCadlag.forall_lt_and_leftLim_lt_iff_exists_le`), yielding the conditionally complete supremum
-criterion `IsCadlag.exists_le_or_le_leftLim_iff_le_sSup` and its complete-order form
-`IsCadlag.exists_le_or_le_leftLim_iff_le_biSup`.
+For a càdlàg path into a regular space, its strict left limit converges from the right to $`f(x)`
+({forward}`IsCadlag.tendsto_nhdsGT_leftLim`). Consequently, the first time at which a path or its
+left limit enters a closed set is attained whenever the path is right-continuous at that infimum and
+the entry set is nonempty and bounded below
+({forward}`IsClosed.csInf_mem_or_leftLim_mem_of_continuousWithinAt`). On a compact lower ray
+$`(-\infty, T]`, no value or left limit of a càdlàg function into a linear order with closed upper
+and lower rays reaches $`\varepsilon` if and only if its values on $`(-\infty, T]` admit a uniform
+upper bound strictly below $`\varepsilon`
+({forward}`IsCadlag.forall_lt_and_leftLim_lt_iff_exists_le`), yielding the conditionally complete
+supremum criterion {forward}`IsCadlag.exists_le_or_le_leftLim_iff_le_sSup` and its complete-order
+form {forward}`IsCadlag.exists_le_or_le_leftLim_iff_le_biSup`.
 -/
 
 public section
@@ -58,8 +64,9 @@ theorem isCadlag {α β : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTo
     {f : α → β} (hf : Monotone f) (hrc : IsRightContinuous f) : IsCadlag f :=
   ⟨hrc, fun x ↦ ⟨_, hf.tendsto_nhdsLT x⟩⟩
 
-/-- At a discontinuity `x` where a monotone natural-valued function is right-continuous and exceeds
-some strictly earlier value by at most one, its left limit is one below its value at `x`. -/
+/-- At a discontinuity {lean}`x` where a monotone natural-valued function is right-continuous and
+exceeds some strictly earlier value by at most one, its left limit is one below its value at
+{lean}`x`. -/
 theorem leftLim_add_one_eq_of_not_continuousAt {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] {f : α → ℕ} (hf : Monotone f)
     {x : α} (hrc : ContinuousWithinAt f (Ioi x) x) (hx : ¬ ContinuousAt f x)
@@ -126,8 +133,8 @@ theorem IsRightContinuous.comp_monotone {α β Y : Type*} [Preorder α] [Topolog
 
 namespace IsCadlag
 
-/-- Along times approaching `x` strictly from the right, the strict left limit of a càdlàg
-function into a regular space converges to `f x`. -/
+/-- Along times approaching {lean}`x` strictly from the right, the strict left limit of a càdlàg
+function into a regular space converges to {lean}`f x`. -/
 theorem tendsto_nhdsGT_leftLim {X Y : Type*} [LinearOrder X] [TopologicalSpace X]
     [OrderTopology X] [TopologicalSpace Y] [RegularSpace Y] {f : X → Y} (hf : IsCadlag f)
     (x : X) : Tendsto f.leftLim (𝓝[>] x) (𝓝 (f x)) :=
@@ -156,7 +163,7 @@ theorem comp_min_const {X Y : Type*} [LinearOrder X] [TopologicalSpace X] [Order
       simp [min_eq_right hs.1.le]
 
 /-- Precomposing a càdlàg function with a continuous strictly increasing map gives a càdlàg
-function. The proof is adapted from `BGW.Skorokhod.isCadlag_comp_timeChange` of
+function. The proof is adapted from the source's time-change lemma of
 random-trees-lean. -/
 theorem comp_strictMono {α β Y : Type*} [Preorder α] [TopologicalSpace α]
     [Preorder β] [TopologicalSpace β] [TopologicalSpace Y]
@@ -168,9 +175,9 @@ theorem comp_strictMono {α β Y : Type*} [Preorder α] [TopologicalSpace α]
     obtain ⟨a, ha⟩ := hf.tendsto_nhdsLT (g t)
     exact ⟨a, ha.comp (hgc.continuousWithinAt.tendsto_nhdsWithin hg.mapsTo_Iio)⟩
 
-/-- On a compact lower ray `(-∞, T]`, no value or strict left limit of a càdlàg function into a
-linear order with closed upper and lower rays reaches `ε` if and only if its values on `(-∞, T]`
-admit a uniform upper bound strictly below `ε`. -/
+/-- On a compact lower ray $`(-\infty, T]`, no value or strict left limit of a càdlàg function into
+a linear order with closed upper and lower rays reaches {lean}`ε` if and only if its values on
+$`(-\infty, T]` admit a uniform upper bound strictly below {lean}`ε`. -/
 theorem forall_lt_and_leftLim_lt_iff_exists_le {X α : Type*}
     [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
     [LinearOrder α] [TopologicalSpace α] [ClosedIciTopology α] [ClosedIicTopology α]
@@ -212,10 +219,10 @@ theorem forall_lt_and_leftLim_lt_iff_exists_le {X α : Type*}
     exact ⟨(hg_le t ht).trans_lt hc_lt,
       (TauCeti.leftLim_le_of_forall_le fun s hs => hg_le s (hs.trans ht)).trans_lt hc_lt⟩
 
-/-- On a compact lower ray `(-∞, T]`, a càdlàg function into a conditionally complete linear order
-with closed upper and lower rays whose values on `(-∞, T]` are bounded above reaches `ε` in value
-or left limit at some time `t ≤ T` if and only if the supremum of its values up to `T` is at
-least `ε`. -/
+/-- On a compact lower ray $`(-\infty, T]`, a càdlàg function into a conditionally complete linear
+order with closed upper and lower rays whose values on $`(-\infty, T]` are bounded above reaches
+{lean}`ε` in value or left limit at some time $`t \le T` if and only if the supremum of its values
+up to {lean}`T` is at least {lean}`ε`. -/
 theorem exists_le_or_le_leftLim_iff_le_sSup {X α : Type*}
     [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
@@ -231,9 +238,9 @@ theorem exists_le_or_le_leftLim_iff_le_sSup {X α : Type*}
   rintro _ ⟨t, ht, rfl⟩
   exact hle t ht
 
-/-- On a compact lower ray `(-∞, T]`, a càdlàg function into a complete linear order with closed
-upper and lower rays reaches `ε` in value or left limit at some time `t ≤ T` if and only if the
-supremum of its values up to `T` is at least `ε`. -/
+/-- On a compact lower ray $`(-\infty, T]`, a càdlàg function into a complete linear order with
+closed upper and lower rays reaches {lean}`ε` in value or left limit at some time $`t \le T` if and
+only if the supremum of its values up to {lean}`T` is at least {lean}`ε`. -/
 theorem exists_le_or_le_leftLim_iff_le_biSup {X α : Type*}
     [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
     [CompleteLinearOrder α] [TopologicalSpace α] [ClosedIciTopology α] [ClosedIicTopology α]
@@ -244,9 +251,9 @@ theorem exists_le_or_le_leftLim_iff_le_biSup {X α : Type*}
 
 end IsCadlag
 
-/-- For a path into a regular space that is right-continuous at the infimum `s` of times at which
-either the path or its strict left limit lies in a closed set `C`, `s` itself belongs to that entry
-set whenever it is nonempty and bounded below. -/
+/-- For a path into a regular space that is right-continuous at the infimum $`s` of times at which
+either the path or its strict left limit lies in a closed set {lean}`C`, $`s` itself belongs to that
+entry set whenever it is nonempty and bounded below. -/
 theorem IsClosed.csInf_mem_or_leftLim_mem_of_continuousWithinAt {X Y : Type*}
     [ConditionallyCompleteLinearOrder X] [TopologicalSpace X] [OrderTopology X]
     [TopologicalSpace Y] [RegularSpace Y] {C : Set Y} (hC : IsClosed C) {f : X → Y}

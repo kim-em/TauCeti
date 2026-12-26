@@ -8,20 +8,24 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Order.IsLUB
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suprema under closure and sequences approaching an infimum
 
-If `S ⊆ T ⊆ closure S`, both sets have the same supremum, including when they are empty or
-unbounded above (`TauCeti.csSup_eq_of_subset_of_subset_closure`).
+If $`S \subseteq T \subseteq \operatorname{closure}(S)`, both sets have the same supremum, including
+when they are empty or unbounded above ({forward}`TauCeti.csSup_eq_of_subset_of_subset_closure`).
 
-For a function `f : X → β` into a first-countable conditionally complete linear order that is
-bounded below on a nonempty set `s`, `Mathlib.Topology.Order.IsLUB.exists_seq_tendsto_sInf`
-constructs an antitone sequence in `f '' s` converging to `sInf (f '' s)`. Lifting its terms back
-to `s` yields a sequence `u : ℕ → X` in `s` with antitone values converging to `sInf (f '' s)`
-(`TauCeti.exists_seq_forall_mem_and_tendsto_sInf`). For real-valued functions, one can also obtain
-the quantitative bound `f (u n) < sInf (f '' s) + 1 / (n + 1)`
-(`TauCeti.exists_seq_forall_mem_and_lt_sInf_add_one_div`).
+For a function $`f : X \to \beta` into a first-countable conditionally complete linear order that is
+bounded below on a nonempty set $`s`, {name}`exists_seq_tendsto_sInf` (in
+{module}`Mathlib.Topology.Order.IsLUB`) constructs an antitone sequence in $`f '' s` converging to
+$`\operatorname{sInf}(f '' s)`. Lifting its terms back to $`s` yields a sequence
+$`u : \mathbb{N} \to X` in $`s` with antitone values converging to $`\operatorname{sInf}(f '' s)`
+({forward}`TauCeti.exists_seq_forall_mem_and_tendsto_sInf`). For real-valued functions, one can also
+obtain the quantitative bound $`f(u(n)) < \operatorname{sInf}(f '' s) + 1 / (n + 1)`
+({forward}`TauCeti.exists_seq_forall_mem_and_lt_sInf_add_one_div`).
 -/
 
 public section
@@ -45,9 +49,9 @@ theorem csSup_eq_of_subset_of_subset_closure {α : Type*} [ConditionallyComplete
     have hTe : T = ∅ := by simpa [hSe] using hTS
     rw [hSe, hTe]
 
-/-- On a nonempty set where `f` is bounded below in a first-countable conditionally complete
-linear order, there exists a sequence in `s` with antitone values converging to
-`sInf (f '' s)`. -/
+/-- On a nonempty set where {lean}`f` is bounded below in a first-countable conditionally complete
+linear order, there exists a sequence in {lean}`s` with antitone values converging to
+{lean}`sInf (f '' s)`. -/
 theorem exists_seq_forall_mem_and_tendsto_sInf {X β : Type*}
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [FirstCountableTopology β] {f : X → β} {s : Set X}
@@ -59,9 +63,10 @@ theorem exists_seq_forall_mem_and_tendsto_sInf {X β : Type*}
   refine ⟨u, hu, fun i j hij ↦ ?_, by simpa only [hfu] using hy_lim⟩
   simpa only [Function.comp_apply, hfu] using hy_anti hij
 
-/-- On a nonempty set where a real-valued function `f` is bounded below, there exists a sequence
-`u` in `s` satisfying the quantitative bound `f (u n) < sInf (f '' s) + 1 / (n + 1)` and
-converging in value to `sInf (f '' s)`. -/
+/-- On a nonempty set where a real-valued function {lean}`f` is bounded below, there exists a
+sequence $`u` in {lean}`s` satisfying the quantitative bound
+$`f(u(n)) < \operatorname{sInf}(f '' s) + 1 / (n + 1)` and converging in value to
+{lean}`sInf (f '' s)`. -/
 theorem exists_seq_forall_mem_and_lt_sInf_add_one_div {X : Type*} {f : X → ℝ} {s : Set X}
     (hne : s.Nonempty) (hbdd : BddBelow (f '' s)) :
     ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ (∀ n, f (u n) < sInf (f '' s) + 1 / ((n : ℝ) + 1)) ∧

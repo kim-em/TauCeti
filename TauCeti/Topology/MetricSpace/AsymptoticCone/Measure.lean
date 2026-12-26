@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Basic
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 
+set_option doc.verso true
+
 /-!
 # Borel structure of the asymptotic metric cone
 

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Topology.Order.RegionBetween
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs and consecutive bands over a connected base
 
-Let `f : ι → X → ℝ` be a family of functions, continuous on a set `s ⊆ X`, any two of which
-either agree on `s` or take different values at every point of `s`. Over a preconnected base the
-members of the family are then strictly ordered: two members which do not agree on `s` satisfy
-`f i < f j` on all of `s` or `f j < f i` on all of `s`.
+Let $`f : \iota \to X \to \mathbb{R}` be a family of functions, continuous on a set
+$`s \subseteq X`, any two of which either agree on $`s` or take different values at every point of
+$`s`. Over a preconnected base the members of the family are then strictly ordered: two members
+which do not agree on $`s` satisfy $`f(i) < f(j)` on all of $`s` or $`f(j) < f(i)` on all of $`s`.
 
-Two members are *consecutive over `s`* (`TauCeti.IsConsecutiveOn`) when `f i < f j` on `s` and no
-member of the family lies strictly between them at a point of `s`. The open bands
-`regionBetween (f i) (f j) s` between consecutive members form `TauCeti.consecutiveBands f s`, and
-together with the graphs of the members over `s` they are the strata of the family over `s`,
-`TauCeti.bandStrata f s`. These strata
+Two members are _consecutive over $`s`_ ({forward}`TauCeti.IsConsecutiveOn`) when $`f(i) < f(j)` on
+$`s` and no member of the family lies strictly between them at a point of $`s`. The open bands
+$`\operatorname{regionBetween}(f(i), f(j), s)` between consecutive members form
+{forward_lean}`TauCeti.consecutiveBands f s`, and together with the graphs of the members over $`s`
+they are the strata of the family over $`s`, {forward_lean}`TauCeti.bandStrata f s`. These strata
 
-* cover the cylinder `s ×ˢ univ` when `s` is preconnected and, over each point of `s`, the values
-  of the family are unbounded above and below with only finitely many distinct values in each
-  compact interval (`TauCeti.sUnion_bandStrata`);
-* are pairwise disjoint (`TauCeti.pairwiseDisjoint_bandStrata`);
-* form a locally finite family when the graphs do and `s` meets arbitrarily small neighbourhoods
-  of every point in a preconnected set (`TauCeti.locallyFinite_bandStrata`). This holds, for
+* cover the cylinder {forward_lean (ns := TauCeti)}`s ×ˢ (Set.univ : Set ℝ)` when $`s` is
+  preconnected and, over each point of $`s`, the values of the family are unbounded above and below
+  with only finitely many distinct values in each compact interval
+  ({forward}`TauCeti.sUnion_bandStrata`);
+* are pairwise disjoint ({forward}`TauCeti.pairwiseDisjoint_bandStrata`);
+* form a locally finite family when the graphs do and $`s` meets arbitrarily small neighbourhoods of
+  every point in a preconnected set ({forward}`TauCeti.locallyFinite_bandStrata`). This holds, for
   instance, for a convex subset of a real normed space.
 
-On a face `s₀ ⊆ closure s` of the base carrying its own family of sections `g`, two consecutive
-members of `f` which extend continuously to `s₀` restrict to equal or consecutive members of `g`
-(`TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`), so that the closure of a band over `s` meets
-the cylinder over `s₀` in a union of strata of `g`
-(`TauCeti.IsConsecutiveOn.exists_closure_regionBetween_inter_eq_sUnion`). This requires every graph
-of `g` to lie in the closure of the union of the graphs of `f`.
+On a face $`s_0 \subseteq \operatorname{closure}(s)` of the base carrying its own family of sections
+$`g`, two consecutive members of $`f` which extend continuously to $`s_0` restrict to equal or
+consecutive members of $`g` ({forward}`TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`), so that
+the closure of a band over $`s` meets the cylinder over $`s_0` in a union of strata of $`g`
+({forward}`TauCeti.IsConsecutiveOn.exists_closure_regionBetween_inter_eq_sUnion`). This requires
+every graph of $`g` to lie in the closure of the union of the graphs of $`f`.
 
 In Łojasiewicz's triangulation of semianalytic sets, the base is an open simplex of a
 triangulation compatible with the projections of the pairwise intersections of a locally finite
@@ -45,21 +49,23 @@ over that simplex.
 
 ## Main declarations
 
-* `TauCeti.IsConsecutiveOn f s i j`: `f i` and `f j` are consecutive over `s`.
-* `TauCeti.consecutiveBands f s`: the open bands between consecutive members of `f` over `s`.
-* `TauCeti.bandStrata f s`: the graphs over `s` and the consecutive bands.
-* `TauCeti.exists_isConsecutiveOn_mem_regionBetween`: a point of the cylinder which lies on no
-  graph lies in the band between two consecutive members.
-* `TauCeti.sUnion_bandStrata`, `TauCeti.pairwiseDisjoint_bandStrata`,
-  `TauCeti.locallyFinite_bandStrata`: the strata form a locally finite partition of the cylinder.
-* `TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`: consecutive members restrict to equal or
-  consecutive members on a face.
-* `TauCeti.IsConsecutiveOn.exists_closure_regionBetween_inter_eq_sUnion`: the closure of a band
-  meets the cylinder over a face in a union of strata.
+* {forward_lean}`TauCeti.IsConsecutiveOn f s i j`: $`f(i)` and $`f(j)` are consecutive over $`s`.
+* {forward_lean}`TauCeti.consecutiveBands f s`: the open bands between consecutive members of $`f`
+  over $`s`.
+* {forward_lean}`TauCeti.bandStrata f s`: the graphs over $`s` and the consecutive bands.
+* {forward}`TauCeti.exists_isConsecutiveOn_mem_regionBetween`: a point of the cylinder which lies on
+  no graph lies in the band between two consecutive members.
+* {forward}`TauCeti.sUnion_bandStrata`, {forward}`TauCeti.pairwiseDisjoint_bandStrata`,
+  {forward}`TauCeti.locallyFinite_bandStrata`: the strata form a locally finite partition of the
+  cylinder.
+* {forward}`TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`: consecutive members restrict to equal
+  or consecutive members on a face.
+* {forward}`TauCeti.IsConsecutiveOn.exists_closure_regionBetween_inter_eq_sUnion`: the closure of a
+  band meets the cylinder over a face in a union of strata.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) **18**
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) *18*
   (1964), 449–474, §4, steps II and III.
 -/
 
@@ -71,20 +77,21 @@ namespace TauCeti
 
 variable {X ι : Type*} {f : ι → X → ℝ} {s : Set X} {i j i' j' : ι}
 
-/-- Two members `f i` and `f j` of a family of real functions are *consecutive over `s`*:
-`f i < f j` on `s`, and no member of the family lies strictly between them at a point of `s`. -/
+/-- Two members {lean}`f i` and {lean}`f j` of a family of real functions are _consecutive over
+{lean}`s`_: {lean}`f i < f j` on {lean}`s`, and no member of the family lies strictly between them
+at a point of {lean}`s`. -/
 structure IsConsecutiveOn (f : ι → X → ℝ) (s : Set X) (i j : ι) : Prop where
-  /-- The lower member lies strictly below the upper one on `s`. -/
+  /-- The lower member lies strictly below the upper one on {lean}`s`. -/
   lt : ∀ x ∈ s, f i x < f j x
-  /-- No member of the family lies strictly between the two at a point of `s`. -/
+  /-- No member of the family lies strictly between the two at a point of {lean}`s`. -/
   notMem_Ioo : ∀ k, ∀ x ∈ s, f k x ∉ Ioo (f i x) (f j x)
 
-/-- The open bands over `s` between consecutive members of the family `f`. -/
+/-- The open bands over {lean}`s` between consecutive members of the family {lean}`f`. -/
 def consecutiveBands (f : ι → X → ℝ) (s : Set X) : Set (Set (X × ℝ)) :=
   {B | ∃ i j, IsConsecutiveOn f s i j ∧ regionBetween (f i) (f j) s = B}
 
-/-- The strata of the family `f` over `s`: the graphs of its members over `s` and the open bands
-between consecutive members. -/
+/-- The strata of the family {lean}`f` over {lean}`s`: the graphs of its members over {lean}`s` and
+the open bands between consecutive members. -/
 def bandStrata (f : ι → X → ℝ) (s : Set X) : Set (Set (X × ℝ)) :=
   range (fun i ↦ s.graphOn (f i)) ∪ consecutiveBands f s
 
@@ -98,7 +105,7 @@ theorem mem_bandStrata {B : Set (X × ℝ)} :
     B ∈ bandStrata f s ↔ (∃ i, s.graphOn (f i) = B) ∨ B ∈ consecutiveBands f s :=
   Iff.rfl
 
-/-- The graph of each member of the family over `s` is a stratum. -/
+/-- The graph of each member of the family over {lean}`s` is a stratum. -/
 theorem graphOn_mem_bandStrata (f : ι → X → ℝ) (s : Set X) (i : ι) :
     s.graphOn (f i) ∈ bandStrata f s :=
   .inl ⟨i, rfl⟩
@@ -115,13 +122,13 @@ theorem IsConsecutiveOn.regionBetween_mem_consecutiveBands (h : IsConsecutiveOn 
 
 namespace IsConsecutiveOn
 
-/-- The lower member of a consecutive pair determines the upper one on `s`. -/
+/-- The lower member of a consecutive pair determines the upper one on {lean}`s`. -/
 theorem eqOn_upper (h : IsConsecutiveOn f s i j) (h' : IsConsecutiveOn f s i j') :
     EqOn (f j) (f j') s := fun x hx ↦
   le_antisymm (not_lt.1 fun hlt ↦ h.notMem_Ioo j' x hx ⟨h'.lt x hx, hlt⟩)
     (not_lt.1 fun hlt ↦ h'.notMem_Ioo j x hx ⟨h.lt x hx, hlt⟩)
 
-/-- The upper member of a consecutive pair determines the lower one on `s`. -/
+/-- The upper member of a consecutive pair determines the lower one on {lean}`s`. -/
 theorem eqOn_lower (h : IsConsecutiveOn f s i j) (h' : IsConsecutiveOn f s i' j) :
     EqOn (f i) (f i') s := fun x hx ↦
   le_antisymm (not_lt.1 fun hlt ↦ h'.notMem_Ioo i x hx ⟨hlt, h.lt x hx⟩)
@@ -132,9 +139,9 @@ theorem disjoint_graphOn (h : IsConsecutiveOn f s i j) (k : ι) :
     Disjoint (s.graphOn (f k)) (regionBetween (f i) (f j) s) :=
   Set.disjoint_left.2 fun p hk hp ↦ h.notMem_Ioo k p.1 hp.1 ((mem_graphOn.1 hk).2 ▸ hp.2)
 
-/-- Suppose that any two members of the family which agree at a point of `s` agree on all of `s`.
-If the bands between two consecutive pairs meet, then the pairs have the same lower and the same
-upper members on `s`. -/
+/-- Suppose that any two members of the family which agree at a point of {lean}`s` agree on all of
+{lean}`s`. If the bands between two consecutive pairs meet, then the pairs have the same lower and
+the same upper members on {lean}`s`. -/
 theorem eqOn_of_mem_regionBetween (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x ∈ s, f i x ≠ f j x)
     (h : IsConsecutiveOn f s i j) (h' : IsConsecutiveOn f s i' j') {p : X × ℝ}
     (hp : p ∈ regionBetween (f i) (f j) s) (hp' : p ∈ regionBetween (f i') (f j') s) :
@@ -152,8 +159,8 @@ theorem eqOn_of_mem_regionBetween (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x 
 
 end IsConsecutiveOn
 
-/-- The strata of a family whose members agree on `s` as soon as they agree at one point of `s`
-are pairwise disjoint. -/
+/-- The strata of a family whose members agree on {lean}`s` as soon as they agree at one point of
+{lean}`s` are pairwise disjoint. -/
 theorem pairwiseDisjoint_bandStrata
     (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x ∈ s, f i x ≠ f j x) :
     (bandStrata f s).PairwiseDisjoint id := by
@@ -172,10 +179,10 @@ section Cover
 
 variable [TopologicalSpace X]
 
-/-- Over a preconnected base, a point `(x, t)` of the cylinder `s ×ˢ univ` which lies on no
-graph of the family lies in the open band between two consecutive members, provided that some
-values of the family at `x` lie below `t` and some lie above `t`, and that only finitely many
-distinct values lie in each compact interval. -/
+/-- Over a preconnected base, a point $`(x, t)` of the cylinder {lean}`s ×ˢ univ` which lies on no
+graph of the family lies in the open band between two consecutive members, provided that some values
+of the family at {lean}`x` lie below {lean}`t` and some lie above {lean}`t`, and that only finitely
+many distinct values lie in each compact interval. -/
 theorem exists_isConsecutiveOn_mem_regionBetween (hs : IsPreconnected s)
     (hf : ∀ i, ContinuousOn (f i) s)
     (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x ∈ s, f i x ≠ f j x) {x : X} {t : ℝ} (hx : x ∈ s)
@@ -201,11 +208,12 @@ theorem exists_isConsecutiveOn_mem_regionBetween (hs : IsPreconnected s)
   · exact ht k hkt
   · exact (hjmin _ ⟨⟨k, rfl⟩, hkt.le, h₂.le.trans hj₂⟩).not_gt h₂
 
-/-- The strata of a family over a preconnected base cover the cylinder over the base, provided
-that at every point of the base the values of the family are unbounded above and below, with only
+/-- The strata of a family over a preconnected base cover the cylinder over the base, provided that
+at every point of the base the values of the family are unbounded above and below, with only
 finitely many distinct values in each compact interval. The finiteness condition follows from
-`LocallyFinite.finite_range_apply_inter` (in `TauCeti.Topology.LocallyFinite.Projection`) when the
-graphs form a locally finite family. -/
+{name (scope := "TauCeti.Topology.LocallyFinite.Projection")}`TauCeti.LocallyFinite.finite_range_apply_inter`
+(in {module -checked}`TauCeti.Topology.LocallyFinite.Projection`) when the graphs form a locally
+finite family. -/
 theorem sUnion_bandStrata (hs : IsPreconnected s) (hf : ∀ i, ContinuousOn (f i) s)
     (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x ∈ s, f i x ≠ f j x)
     (hfin : ∀ x ∈ s, ∀ a b, (range (fun i ↦ f i x) ∩ Icc a b).Finite)
@@ -229,9 +237,9 @@ section LocallyFinite
 
 variable [TopologicalSpace X]
 
-/-- Given a neighbourhood `V` of a point meeting `s` in a preconnected set, and an interval
-`Ioo a b`, at most one band between consecutive members meets the box `V ×ˢ Ioo a b` without
-either of its boundary graphs meeting the box. -/
+/-- Given a neighbourhood {lean}`V` of a point meeting {lean}`s` in a preconnected set, and an
+interval {lean}`Ioo a b`, at most one band between consecutive members meets the box
+{lean}`V ×ˢ Ioo a b` without either of its boundary graphs meeting the box. -/
 private theorem subsingleton_consecutiveBands_inter {V : Set X} (hV : IsPreconnected (V ∩ s))
     (hf : ∀ i, ContinuousOn (f i) s)
     (hsep : ∀ i j, EqOn (f i) (f j) s ∨ ∀ x ∈ s, f i x ≠ f j x) {a b : ℝ} (hab : a < b) :
@@ -261,7 +269,7 @@ private theorem subsingleton_consecutiveBands_inter {V : Set X} (hV : IsPreconne
   exact regionBetween_congr hlo hhi
 
 /-- The strata of a family form a locally finite family as soon as the graphs do, provided that
-every point has arbitrarily small neighbourhoods meeting `s` in a preconnected set. -/
+every point has arbitrarily small neighbourhoods meeting {lean}`s` in a preconnected set. -/
 theorem locallyFinite_bandStrata
     (hs : ∀ x, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsPreconnected (V ∩ s))
     (hf : ∀ i, ContinuousOn (f i) s)
@@ -306,19 +314,20 @@ section Face
 
 /-! ### Restriction to a face
 
-Let `s₀ ⊆ closure s` be a face of the base, carrying its own family of sections `g`, such that
-every graph of `g` over `s₀` lies in the closure of the union of the graphs of `f` over `s`.
-Two consecutive members of `f` over `s` which extend continuously to `s₀` and restrict on `s₀` to
-members of `g` restrict to equal or consecutive members of `g`, so the closure of the band between
-them meets the cylinder over `s₀` in strata of `g`. -/
+Let $`s_0 \subseteq \operatorname{closure}(s)` be a face of the base, carrying its own family of
+sections $`g`, such that every graph of $`g` over $`s_0` lies in the closure of the union of the
+graphs of $`f` over $`s`. Two consecutive members of $`f` over $`s` which extend continuously to
+$`s_0` and restrict on $`s_0` to members of $`g` restrict to equal or consecutive members of $`g`,
+so the closure of the band between them meets the cylinder over $`s_0` in strata of $`g`. -/
 
 variable [TopologicalSpace X] {κ : Type*} {g : κ → X → ℝ} {s₀ : Set X} {k₁ k₂ : κ}
 
-/-- **Consecutive sections restrict to equal or consecutive sections on a face.** Let
-`s₀ ⊆ closure s` and let every graph of the family `g` over `s₀` lie in the closure of the union
-of the graphs of `f` over `s`. If `f i` and `f j` are consecutive over `s`, continuous on
-`s ∪ s₀`, and agree on `s₀` with `g k₁` and `g k₂`, then `g k₁` and `g k₂` agree on `s₀` or are
-consecutive over `s₀`. -/
+/-- *Consecutive sections restrict to equal or consecutive sections on a face.* Let
+{lean}`s₀ ⊆ closure s` and let every graph of the family {lean}`g` over {lean}`s₀` lie in the
+closure of the union of the graphs of {lean}`f` over {lean}`s`. If {lean}`f i` and {lean}`f j` are
+consecutive over {lean}`s`, continuous on $`s \cup s_0`, and agree on {lean}`s₀` with {lean}`g k₁`
+and {lean}`g k₂`, then {lean}`g k₁` and {lean}`g k₂` agree on {lean}`s₀` or are consecutive over
+{lean}`s₀`. -/
 theorem IsConsecutiveOn.eqOn_or_isConsecutiveOn (h : IsConsecutiveOn f s i j)
     (hs₀ : s₀ ⊆ closure s) (hfi : ContinuousOn (f i) (s ∪ s₀))
     (hfj : ContinuousOn (f j) (s ∪ s₀))
@@ -347,10 +356,11 @@ theorem IsConsecutiveOn.eqOn_or_isConsecutiveOn (h : IsConsecutiveOn f s i j)
   obtain ⟨h₁, h₂⟩ := hUs ⟨hpU, hps⟩
   exact h.notMem_Ioo i' p.1 hps ⟨h₁.trans (hpi' ▸ hpa), (hpi' ▸ hpb).trans h₂⟩
 
-/-- **The closure of a band meets the cylinder over a face in strata.** Under the hypotheses of
-`TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`, with `f i` and `f j` continuous on all of
-`closure s`, the closure of the band between the consecutive members `f i` and `f j` over `s`
-meets `s₀ ×ˢ univ` in a union of strata of `g` over `s₀`. -/
+/-- *The closure of a band meets the cylinder over a face in strata.* Under the hypotheses of
+{name}`TauCeti.IsConsecutiveOn.eqOn_or_isConsecutiveOn`, with {lean}`f i` and {lean}`f j` continuous
+on all of {lean}`closure s`, the closure of the band between the consecutive members {lean}`f i` and
+{lean}`f j` over {lean}`s` meets {lean}`s₀ ×ˢ univ` in a union of strata of {lean}`g` over
+{lean}`s₀`. -/
 theorem IsConsecutiveOn.exists_closure_regionBetween_inter_eq_sUnion
     (h : IsConsecutiveOn f s i j) (hs₀ : s₀ ⊆ closure s)
     (hfi : ContinuousOn (f i) (closure s)) (hfj : ContinuousOn (f j) (closure s))

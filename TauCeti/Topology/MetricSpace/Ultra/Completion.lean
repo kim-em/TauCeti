@@ -8,12 +8,15 @@ module
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
+set_option doc.verso true
+
 /-!
 # Completions of ultrametric spaces
 
 The distance on the completion of a pseudometric space extends the distance on the space by
-continuity, and the strong triangle inequality `dist x z ≤ max (dist x y) (dist y z)` is a closed
-condition, so the completion of an ultrametric space is ultrametric. In particular the
+continuity, and the strong triangle inequality
+$`\operatorname{dist}(x, z) \le \max(\operatorname{dist}(x, y), \operatorname{dist}(y, z))` is a
+closed condition, so the completion of an ultrametric space is ultrametric. In particular the
 completion of a nonarchimedean normed ring has an ultrametric norm.
 -/
 
@@ -21,7 +24,7 @@ public section
 
 namespace UniformSpace.Completion
 
-/-- **The completion of an ultrametric space is ultrametric.** -/
+/-- *The completion of an ultrametric space is ultrametric.* -/
 instance {X : Type*} [PseudoMetricSpace X] [IsUltrametricDist X] :
     IsUltrametricDist (Completion X) where
   dist_triangle_max x y z := by

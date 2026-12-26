@@ -6,55 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.PathSpace.Moore.ArcStraightening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken Moore paths with prescribed arc durations
 
-Let `ρ` be a path interpolation on a set `U` of pairs of points (`TauCeti.IsPathInterpolation`),
-for instance the minimizing geodesics between close points of a Riemannian manifold. Given points
-`q 0, …, q n` with consecutive pairs in `U` and durations `ℓ 0, …, ℓ (n - 1)`, the **broken Moore
-path** `TauCeti.brokenMoorePath hρ n q ℓ` concatenates, for each `i`, the interpolating path
-`ρ (q i, q (i + 1))` run in time `ℓ i`. An arc of duration zero is the constant path of length
-zero, so it is only allowed between equal points. The broken Moore path has length `∑ i, ℓ i`
-(`TauCeti.length_brokenMoorePath`) and depends continuously on the points and on the durations,
-also where durations vanish (`TauCeti.continuous_brokenMoorePath`).
+Let $`\rho` be a path interpolation on a set $`U` of pairs of points
+({name}`TauCeti.IsPathInterpolation`), for instance the minimizing geodesics between close points of
+a Riemannian manifold. Given points $`q 0, \ldots, q n` with consecutive pairs in $`U` and durations
+$`\mathcal{l} 0, \ldots, \mathcal{l} (n - 1)`, the *broken Moore path*
+$`\operatorname{brokenMoorePath}(h\rho, n, q, \ell)` concatenates, for each $`i`, the interpolating
+path $`\rho (q i, q (i + 1))` run in time $`\mathcal{l} i`. An arc of duration zero is the constant
+path of length zero, so it is only allowed between equal points. The broken Moore path has length
+$`\sum_i \ell(i)` ({forward}`TauCeti.length_brokenMoorePath`) and depends continuously on the points
+and on the durations, also where durations vanish ({forward}`TauCeti.continuous_brokenMoorePath`).
 
 Changing the durations continuously therefore gives a homotopy of broken Moore paths with the same
-vertices, which deforms a broken path run with equal arc durations into one run at another speed
-on each arc. The arc-straightening homotopy `TauCeti.MoorePath.arcStraightening`
-ends at the broken path `TauCeti.MoorePath.brokenPathMap` through the sampled vertices, with the
-duration of the original path split equally among the arcs. It is the broken Moore path through
-the same vertices with all `n + 1` durations equal to `γ.length / (n + 1)`
-(`TauCeti.MoorePath.brokenPathMap_eq_brokenMoorePath`).
+vertices, which deforms a broken path run with equal arc durations into one run at another speed on
+each arc. The arc-straightening homotopy {name}`TauCeti.MoorePath.arcStraightening` ends at the
+broken path {name}`TauCeti.MoorePath.brokenPathMap` through the sampled vertices, with the duration
+of the original path split equally among the arcs. It is the broken Moore path through the same
+vertices with all $`n + 1` durations equal to $`\operatorname{length}(\gamma) / (n + 1)`
+({forward}`TauCeti.MoorePath.brokenPathMap_eq_brokenMoorePath`).
 
 ## Main definitions
 
-* `TauCeti.brokenMoorePath hρ n q ℓ h`: the concatenation of the interpolating paths
-  `ρ (q i, q (i + 1))`, run in times `ℓ i`.
+* $`\operatorname{brokenMoorePath}(h\rho, n, q, \ell, h)`: the concatenation of the interpolating
+  paths $`\rho (q i, q (i + 1))`, run in times $`\mathcal{l} i`.
 
 ## Main results
 
-* `TauCeti.continuous_rescale_ofUnitPath`: interpolating arcs depend continuously on their end
-  points and durations.
-* `TauCeti.brokenMoorePath_succ`: a broken Moore path is its first arc followed by the broken
-  Moore path through the remaining points.
-* `TauCeti.length_brokenMoorePath`: its length is the sum of the durations.
-* `TauCeti.brokenMoorePath_const`: through a constant tuple it is a constant path.
-* `TauCeti.continuous_brokenMoorePath`: it depends continuously on the points and the durations.
-* `TauCeti.brokenMoorePath_apply_mul_add`: with all durations equal to `c`, at time `i * c + τ`
-  the broken Moore path is on its `i`-th arc, at time `τ` of that arc.
-* `TauCeti.map_brokenMoorePath`: a map carrying interpolating paths to interpolating paths carries
-  broken Moore paths to broken Moore paths.
-* `TauCeti.brokenMoorePath_segment_apply`: in `ℝ`, broken segments whose durations are their steps
-  run at unit speed.
-* `TauCeti.MoorePath.brokenPathMap_eq_brokenMoorePath`: the end of the arc-straightening homotopy
-  is the broken Moore path through the sampled vertices with equal durations.
+* {forward}`TauCeti.continuous_rescale_ofUnitPath`: interpolating arcs depend continuously on their
+  end points and durations.
+* {forward}`TauCeti.brokenMoorePath_succ`: a broken Moore path is its first arc followed by the
+  broken Moore path through the remaining points.
+* {forward}`TauCeti.length_brokenMoorePath`: its length is the sum of the durations.
+* {forward}`TauCeti.brokenMoorePath_const`: through a constant tuple it is a constant path.
+* {forward}`TauCeti.continuous_brokenMoorePath`: it depends continuously on the points and the
+  durations.
+* {forward}`TauCeti.brokenMoorePath_apply_mul_add`: with all durations equal to $`c`, at time
+  $`i \cdot c + \tau` the broken Moore path is on its $`i`-th arc, at time $`\tau` of that arc.
+* {forward}`TauCeti.map_brokenMoorePath`: a map carrying interpolating paths to interpolating paths
+  carries broken Moore paths to broken Moore paths.
+* {forward}`TauCeti.brokenMoorePath_segment_apply`: in $`\mathbb{R}`, broken segments whose
+  durations are their steps run at unit speed.
+* {forward}`TauCeti.MoorePath.brokenPathMap_eq_brokenMoorePath`: the end of the arc-straightening
+  homotopy is the broken Moore path through the sampled vertices with equal durations.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
 -/
 
 public noncomputable section
@@ -71,13 +76,14 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 section Arc
 
-/-- The interpolating path from `x` to `y`, run in time `ℓ`, starts at `x`. -/
+/-- The interpolating path from {lean}`x` to {lean}`y`, run in time {lean}`ℓ`, starts at {lean}`x`.
+-/
 theorem source_rescale_ofUnitPath (hρ : IsPathInterpolation ρ U) {x y : X}
     (hxy : (x, y) ∈ U) (ℓ : ℝ≥0) : ((MoorePath.ofUnitPath (ρ (x, y))).rescale ℓ).source = x := by
   rw [MoorePath.source_rescale, MoorePath.source_ofUnitPath, hρ.apply_zero _ hxy]
 
-/-- The interpolating path from `x` to `y`, run in time `ℓ`, ends at `y`, provided `x = y` when
-`ℓ = 0`. -/
+/-- The interpolating path from {lean}`x` to {lean}`y`, run in time {lean}`ℓ`, ends at {lean}`y`,
+provided $`x = y` when $`\mathcal{l} = 0`. -/
 theorem target_rescale_ofUnitPath (hρ : IsPathInterpolation ρ U) {x y : X}
     (hxy : (x, y) ∈ U) {ℓ : ℝ≥0} (hℓ : ℓ = 0 → x = y) :
     ((MoorePath.ofUnitPath (ρ (x, y))).rescale ℓ).target = y := by
@@ -86,7 +92,7 @@ theorem target_rescale_ofUnitPath (hρ : IsPathInterpolation ρ U) {x y : X}
       hρ.apply_zero _ hxy, hℓ rfl]
   · rw [MoorePath.target_rescale _ hℓ0, MoorePath.target_ofUnitPath, hρ.apply_one _ hxy]
 
-/-- **Interpolating arcs depend continuously on their end points and durations**, also where
+/-- *Interpolating arcs depend continuously on their end points and durations*, also where
 durations vanish, provided that an arc of duration zero joins equal points. -/
 theorem continuous_rescale_ofUnitPath (hρ : IsPathInterpolation ρ U) {F : Y → X × X}
     {L : Y → ℝ≥0} (hF : Continuous F) (hL : Continuous L) (hFU : ∀ y, F y ∈ U)
@@ -109,8 +115,8 @@ end Arc
 section Broken
 
 omit [TopologicalSpace X] in
-/-- If the consecutive points of `q 0, …, q (n + 1)` form pairs in `U`, with equal points where
-the duration vanishes, so do those of `q 1, …, q (n + 1)`. -/
+/-- If the consecutive points of $`q 0, \ldots, q (n + 1)` form pairs in {lean}`U`, with equal
+points where the duration vanishes, so do those of $`q 1, \ldots, q (n + 1)`. -/
 private theorem forall_tail_mem {n : ℕ} {q : Fin (n + 2) → X} {ℓ : Fin (n + 1) → ℝ≥0}
     (h : ∀ i : Fin (n + 1), (q i.castSucc, q i.succ) ∈ U ∧ (ℓ i = 0 → q i.castSucc = q i.succ))
     (i : Fin n) :
@@ -118,7 +124,7 @@ private theorem forall_tail_mem {n : ℕ} {q : Fin (n + 2) → X} {ℓ : Fin (n 
       (Fin.tail ℓ i = 0 → Fin.tail q i.castSucc = Fin.tail q i.succ) := by
   simpa only [Fin.tail, Fin.succ_castSucc] using h i.succ
 
-/-- The broken Moore path through `q 0, …, q n`, together with its end points. -/
+/-- The broken Moore path through $`q 0, \ldots, q n`, together with its end points. -/
 private def brokenMoorePathAux (hρ : IsPathInterpolation ρ U) : (n : ℕ) → (q : Fin (n + 1) → X) →
     (ℓ : Fin n → ℝ≥0) →
     (∀ i : Fin n, (q i.castSucc, q i.succ) ∈ U ∧ (ℓ i = 0 → q i.castSucc = q i.succ)) →
@@ -133,9 +139,10 @@ private def brokenMoorePathAux (hρ : IsPathInterpolation ρ U) : (n : ℕ) → 
         exact congrArg q Fin.castSucc_zero,
       by rw [MoorePath.target_trans, γ.property.2, Fin.tail, Fin.succ_last]⟩
 
-/-- **The broken Moore path** through points `q 0, …, q n` with durations `ℓ 0, …, ℓ (n - 1)`:
-the concatenation of the interpolating paths `ρ (q i, q (i + 1))`, each run in time `ℓ i`. The
-consecutive points must form pairs in `U`, and be equal where the duration vanishes. -/
+/-- *The broken Moore path* through points $`q 0, \ldots, q n` with durations
+$`\mathcal{l} 0, \ldots, \mathcal{l} (n - 1)`: the concatenation of the interpolating paths
+$`\rho (q i, q (i + 1))`, each run in time $`\mathcal{l} i`. The consecutive points must form pairs
+in {lean}`U`, and be equal where the duration vanishes. -/
 def brokenMoorePath (hρ : IsPathInterpolation ρ U) (n : ℕ) (q : Fin (n + 1) → X)
     (ℓ : Fin n → ℝ≥0)
     (h : ∀ i : Fin n, (q i.castSucc, q i.succ) ∈ U ∧ (ℓ i = 0 → q i.castSucc = q i.succ)) :
@@ -162,8 +169,9 @@ theorem target_brokenMoorePath (n : ℕ) (q : Fin (n + 1) → X) (ℓ : Fin n �
     (brokenMoorePath hρ n q ℓ h).target = q (Fin.last n) :=
   (brokenMoorePathAux hρ n q ℓ h).property.2
 
-/-- The broken Moore path through `q 0, …, q (n + 1)` is the interpolating path from `q 0` to
-`q 1`, run in time `ℓ 0`, followed by the broken Moore path through `q 1, …, q (n + 1)`. -/
+/-- The broken Moore path through $`q 0, \ldots, q (n + 1)` is the interpolating path from
+{lean}`q 0` to {lean}`q 1`, run in time {lean}`ℓ 0`, followed by the broken Moore path through
+$`q 1, \ldots, q (n + 1)`. -/
 theorem brokenMoorePath_succ (n : ℕ) (q : Fin (n + 2) → X) (ℓ : Fin (n + 1) → ℝ≥0)
     (h : ∀ i : Fin (n + 1), (q i.castSucc, q i.succ) ∈ U ∧ (ℓ i = 0 → q i.castSucc = q i.succ))
     (h' : ∀ i : Fin n, (Fin.tail q i.castSucc, Fin.tail q i.succ) ∈ U ∧
@@ -196,8 +204,8 @@ theorem length_brokenMoorePath (n : ℕ) (q : Fin (n + 1) → X) (ℓ : Fin n �
     rw [brokenMoorePath_succ hρ n q ℓ h (forall_tail_mem h), MoorePath.length_trans,
       MoorePath.length_rescale, ih, Fin.sum_univ_succ, Fin.tail_def]
 
-/-- **The broken Moore path through a constant tuple** at `x` is the constant path at `x` of length
-the sum of the durations: the interpolating path from `x` to itself is constant. -/
+/-- *The broken Moore path through a constant tuple* at {lean}`x` is the constant path at {lean}`x`
+of length the sum of the durations: the interpolating path from {lean}`x` to itself is constant. -/
 theorem brokenMoorePath_const (n : ℕ) {x : X} (hx : (x, x) ∈ U) (ℓ : Fin n → ℝ≥0) :
     brokenMoorePath hρ n (fun _ ↦ x) ℓ (fun _ ↦ ⟨hx, fun _ ↦ rfl⟩) =
       MoorePath.constOfLength x (∑ i, ℓ i) := by
@@ -216,7 +224,7 @@ theorem brokenMoorePath_const (n : ℕ) {x : X} (hx : (x, x) ∈ U) (ℓ : Fin n
     · rw [MoorePath.trans_apply_of_length_le _ _ _ (by rwa [MoorePath.length_rescale])]
       exact ih (Fin.tail ℓ) _
 
-/-- **Broken Moore paths depend continuously on their points and durations**, also where
+/-- *Broken Moore paths depend continuously on their points and durations*, also where
 durations vanish. -/
 theorem continuous_brokenMoorePath (n : ℕ) {F : Y → Fin (n + 1) → X} {L : Y → Fin n → ℝ≥0}
     (hF : Continuous F) (hL : Continuous L)
@@ -233,9 +241,9 @@ theorem continuous_brokenMoorePath (n : ℕ) {F : Y → Fin (n + 1) → X} {L : 
       (fun y ↦ (h y 0).1) fun y ↦ (h y 0).2).moorePath_trans
         (ih hF.finTail hL.finTail fun y ↦ forall_tail_mem (h y)) _
 
-/-- **A broken Moore path with equal durations, on its `i`-th arc.** If every arc is run in time
-`c`, then at time `i * c + τ`, for `τ ≤ c`, the broken Moore path is at time `τ` of the
-interpolating path from `q i` to `q (i + 1)` run in time `c`. -/
+/-- *A broken Moore path with equal durations, on its {lean}`i`-th arc.* If every arc is run in time
+{lean}`c`, then at time $`i \cdot c + \tau`, for $`\tau \le c`, the broken Moore path is at time
+{lean}`τ` of the interpolating path from $`q(i)` to $`q(i + 1)` run in time {lean}`c`. -/
 theorem brokenMoorePath_apply_mul_add {n : ℕ} (q : Fin (n + 1) → X) (c : ℝ≥0)
     (h : ∀ i : Fin n, (q i.castSucc, q i.succ) ∈ U ∧ (c = 0 → q i.castSucc = q i.succ))
     (i : Fin n) {τ : ℝ≥0} (hτ : τ ≤ c) :
@@ -259,10 +267,10 @@ theorem brokenMoorePath_apply_mul_add {n : ℕ} (q : Fin (n + 1) → X) (c : ℝ
       exact (ih (Fin.tail q) (forall_tail_mem h) j).trans (by rw [Fin.tail, Fin.tail,
         Fin.succ_castSucc])
 
-/-- **Naturality of broken Moore paths.** A continuous map `F` carrying the interpolating path of
-`ρ` between consecutive points `q i`, `q (i + 1)` to the interpolating path of `ρ'` between their
-images carries the broken Moore path through the `q i` to the broken Moore path through their
-images, with the same durations. -/
+/-- *Naturality of broken Moore paths.* A continuous map {lean}`F` carrying the interpolating path
+of {lean}`ρ` between consecutive points $`q(i)`, $`q(i + 1)` to the interpolating path of {lean}`ρ'`
+between their images carries the broken Moore path through the $`q(i)` to the broken Moore path
+through their images, with the same durations. -/
 theorem map_brokenMoorePath {ρ' : Y × Y → C(I, Y)} {U' : Set (Y × Y)}
     (hρ' : IsPathInterpolation ρ' U') (F : C(X, Y)) (n : ℕ) (q : Fin (n + 1) → X)
     (ℓ : Fin n → ℝ≥0)
@@ -283,9 +291,9 @@ theorem map_brokenMoorePath {ρ' : Y × Y → C(I, Y)} {U' : Set (Y × Y)}
         (fun i ↦ by simpa only [Fin.tail, Fin.succ_castSucc] using h' i.succ) fun i ↦ by
         simpa only [Fin.tail, Fin.succ_castSucc] using hF i.succ
 
-/-- **Broken segments run at unit speed.** In `ℝ`, with the segments as interpolating paths, the
-broken Moore path through points `v 0, …, v n` whose durations are the steps
-`ℓ i = v (i + 1) - v i` is at `v 0 + min t (∑ i, ℓ i)` at time `t`. -/
+/-- *Broken segments run at unit speed.* In $`\mathbb{R}`, with the segments as interpolating paths,
+the broken Moore path through points $`v 0, \ldots, v n` whose durations are the steps
+$`\mathcal{l} i = v (i + 1) - v i` is at {lean}`v 0 + min t (∑ i, ℓ i)` at time {lean}`t`. -/
 theorem brokenMoorePath_segment_apply {n : ℕ} (v : Fin (n + 1) → ℝ) (ℓ : Fin n → ℝ≥0)
     (h : ∀ i : Fin n, (v i.castSucc, v i.succ) ∈ (univ : Set (ℝ × ℝ)) ∧
       (ℓ i = 0 → v i.castSucc = v i.succ))
@@ -332,8 +340,8 @@ namespace MoorePath
 variable (hρ : IsPathInterpolation ρ U)
 
 /-- Before the end of the arc-straightening homotopy of a Moore path of positive length, at time
-`t = L s` with `s = (i + a) / (n + 1)`, both its final broken path and the broken Moore path with
-equal durations are at time `a` of the interpolating path from the `i`-th to the `(i + 1)`-st
+$`t = L s` with $`s = (i + a) / (n + 1)`, both its final broken path and the broken Moore path with
+equal durations are at time $`a` of the interpolating path from the $`i`-th to the $`(i + 1)`-st
 vertex. -/
 private theorem brokenPathMap_apply_of_lt {n : ℕ} (γ : arcsWithin U (n + 1))
     {q : Fin (n + 2) → X}
@@ -368,9 +376,10 @@ private theorem brokenPathMap_apply_of_lt {n : ℕ} (γ : arcsWithin U (n + 1))
   simp [hq, rescale_apply, mul_div_cancel_right₀ _ (div_ne_zero hL (by positivity) :
     L / (n + 1) ≠ 0)]
 
-/-- The broken path at the end of the arc-straightening homotopy of a Moore path `γ` whose arcs
-lie in `U` is the broken Moore path through the vertices `γ.toUnitPath (i / (n + 1))`, `i ≤ n + 1`,
-with all durations equal to `γ.length / (n + 1)`. -/
+/-- The broken path at the end of the arc-straightening homotopy of a Moore path {lean}`γ` whose
+arcs lie in {lean}`U` is the broken Moore path through the vertices
+$`\operatorname{toUnitPath}(\gamma)(i / (n + 1))`, $`i \le n + 1`, with all durations equal to
+$`\operatorname{length}(\gamma) / (n + 1)`. -/
 theorem brokenPathMap_eq_brokenMoorePath {n : ℕ} (γ : arcsWithin U (n + 1))
     {q : Fin (n + 2) → X}
     (hq : ∀ i : Fin (n + 2), q i = (γ : MoorePath X).toUnitPath (arcPoint (n + 1) i 0))

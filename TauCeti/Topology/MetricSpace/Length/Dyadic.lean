@@ -9,30 +9,34 @@ public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.Topology.MetricSpace.Length
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic segments from midpoints
 
 A complete pseudometric space in which any two points have a metric midpoint is a geodesic space.
-Given a choice of midpoints, a geodesic segment from `x` to `y` is first built on the dyadic
-times: the point at time `(2k + 1) / 2ⁿ⁺¹` is the chosen midpoint of the points at the neighbouring
-times `k / 2ⁿ` and `(k + 1) / 2ⁿ`. Consecutive points of level `n` are then at distance at most
-`d(x, y) / 2ⁿ`, and for every `t ∈ [0, 1]` the points at the dyadic truncations `⌊t 2ⁿ⌋ / 2ⁿ`
-form a Cauchy sequence, whose limit is the point at time `t`.
+Given a choice of midpoints, a geodesic segment from $`x` to $`y` is first built on the dyadic
+times: the point at time $`(2k + 1) / 2^{n+1}` is the chosen midpoint of the points at the
+neighbouring times $`k / 2^n` and $`(k + 1) / 2^n`. Consecutive points of level $`n` are then at
+distance at most $`d(x, y) / 2^n`, and for every $`t \in [0, 1]` the points at the dyadic
+truncations $`\lfloor t 2^n\rfloor / 2^n` form a Cauchy sequence, whose limit is the point at time
+$`t`.
 
-Completeness cannot be dropped: in `ℚ` the point `(x + y) / 2` is a midpoint of `x` and `y`, but
-no geodesic segment joins `0` and `1`.
+Completeness cannot be dropped: in $`\mathbb{Q}` the point $`(x + y) / 2` is a midpoint of $`x` and
+$`y`, but no geodesic segment joins $`0` and $`1`.
 
 ## Main results
 
-* `IsCompact.exists_midpoint_of_approximation`: a compact set with arbitrarily good
+* {forward}`IsCompact.exists_midpoint_of_approximation`: a compact set with arbitrarily good
   approximate midpoints of two points contains an exact midpoint.
-* `TauCeti.IsGeodesicSpace.of_exists_midpoint`: a complete pseudometric space in which any two
-  points have a metric midpoint is a geodesic space.
+* {forward}`TauCeti.IsGeodesicSpace.of_exists_midpoint`: a complete pseudometric space in which any
+  two points have a metric midpoint is a geodesic space.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390; Prop 1.2 and its proof, p. 2 (page numbers of the author's preprint on his web page).
 -/
@@ -45,10 +49,11 @@ open Filter Set Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The dyadic points of a curve from `x` to `y` built from a midpoint map `mid`:
-`dyadicPoint mid x y n k` is the point at time `k / 2 ^ n`. Level `0` has `x` at index `0` and
-`y` at every other index; level `n + 1` keeps the points of level `n` at the even indices and
-inserts `mid` of two consecutive points of level `n` at the odd ones. -/
+/-- The dyadic points of a curve from {lean}`x` to {lean}`y` built from a midpoint map {lean}`mid`:
+{lean}`dyadicPoint mid x y` at level $`n` and index $`k` is the point at time $`k / 2^n`. Level $`0`
+has {lean}`x` at index $`0` and {lean}`y` at every other index; level $`n + 1` keeps the points of
+level $`n` at the even indices and inserts {lean}`mid` of two consecutive points of level $`n` at
+the odd ones. -/
 private def dyadicPoint (mid : X → X → X) (x y : X) : ℕ → ℕ → X
   | 0, k => if k = 0 then x else y
   | n + 1, k =>
@@ -74,7 +79,7 @@ private theorem dyadicPoint_two_pow (n : ℕ) : dyadicPoint mid x y n (2 ^ n) = 
 variable (hmid : ∀ a b, dist a (mid a b) ≤ dist a b / 2 ∧ dist (mid a b) b ≤ dist a b / 2)
 include hmid
 
-/-- Consecutive dyadic points of level `n` are at distance at most `d(x, y) / 2 ^ n`. -/
+/-- Consecutive dyadic points of level {lean}`n` are at distance at most $`d(x, y) / 2^n`. -/
 private theorem dist_dyadicPoint_succ_le (n k : ℕ) :
     dist (dyadicPoint mid x y n k) (dyadicPoint mid x y n (k + 1)) ≤ dist x y / 2 ^ n := by
   induction n generalizing k with
@@ -96,8 +101,8 @@ private theorem dist_dyadicPoint_succ_le (n k : ℕ) :
       simp only [dyadicPoint, h₁, h₂, h₃, h₄, ↓reduceIte]
       exact (hmid _ _).2.trans (div_le_div_of_nonneg_right (ih j) zero_le_two)
 
-/-- Dyadic points of level `n` that are `i` indices apart are at distance at most
-`i d(x, y) / 2 ^ n`. -/
+/-- Dyadic points of level {lean}`n` that are {lean}`i` indices apart are at distance at most
+$`i d(x, y) / 2^n`. -/
 private theorem dist_dyadicPoint_add_le (n j i : ℕ) :
     dist (dyadicPoint mid x y n j) (dyadicPoint mid x y n (j + i)) ≤ i * (dist x y / 2 ^ n) := by
   induction i with
@@ -106,8 +111,8 @@ private theorem dist_dyadicPoint_add_le (n j i : ℕ) :
     rw [← add_assoc, Nat.cast_succ, add_one_mul]
     exact (dist_triangle _ _ _).trans (add_le_add ih (dist_dyadicPoint_succ_le hmid n _))
 
-/-- A dyadic point of level `n + 1` is within `d(x, y) / 2 ^ (n + 1)` of the point of level `n`
-at the parent index. -/
+/-- A dyadic point of level $`n + 1` is within $`d(x, y) / 2^{n + 1}` of the point of level
+{lean}`n` at the parent index. -/
 private theorem dist_dyadicPoint_div_two_le (n k : ℕ) :
     dist (dyadicPoint mid x y n (k / 2)) (dyadicPoint mid x y (n + 1) k) ≤
       dist x y / 2 ^ (n + 1) := by
@@ -120,7 +125,7 @@ private theorem dist_dyadicPoint_div_two_le (n k : ℕ) :
   · simp only [dyadicPoint, hk, ↓reduceIte]
     exact (hmid _ _).1.trans h
 
-/-- The dyadic truncations of a time `t` give a Cauchy sequence of dyadic points. -/
+/-- The dyadic truncations of a time {lean}`t` give a Cauchy sequence of dyadic points. -/
 private theorem cauchySeq_dyadicPoint_floor (t : ℝ) :
     CauchySeq fun n => dyadicPoint mid x y n ⌊t * 2 ^ n⌋₊ := by
   refine cauchySeq_of_le_geometric_two (C := dist x y) fun n => ?_
@@ -129,8 +134,8 @@ private theorem cauchySeq_dyadicPoint_floor (t : ℝ) :
   rw [← Nat.floor_div_ofNat, e] at h
   rwa [div_div, ← pow_succ']
 
-/-- For `0 ≤ s ≤ t`, the dyadic points at the truncations of `s` and `t` at level `n` are at
-distance at most `(t - s) d(x, y) + d(x, y) / 2 ^ n`. -/
+/-- For $`0 \le s \le t`, the dyadic points at the truncations of {lean}`s` and {lean}`t` at level
+{lean}`n` are at distance at most $`(t - s) d(x, y) + d(x, y) / 2^n`. -/
 private theorem dist_dyadicPoint_floor_le {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (n : ℕ) :
     dist (dyadicPoint mid x y n ⌊s * 2 ^ n⌋₊) (dyadicPoint mid x y n ⌊t * 2 ^ n⌋₊) ≤
       (t - s) * dist x y + dist x y / 2 ^ n := by
@@ -183,9 +188,10 @@ end dyadicPoint
 /-- If a compact set contains arbitrarily good approximate midpoints of two points, it contains
 an exact midpoint.
 
-Adapted from `exact_split_of_compact_approximation` in `Geodesics.lean` in the
+Adapted from the source's auxiliary lemma on exact splits from compact approximation in the file
+Geodesics.lean in the
 [Poincaré formalization](https://github.com/frenzymath/PoincareConjecture), which credits
-`GromovHausdorff/LengthLimit.lean`. See also the
+the file GromovHausdorff/LengthLimit.lean. See also the
 [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions). -/
 theorem _root_.IsCompact.exists_midpoint_of_approximation {x y : X} {K : Set X} (hK : IsCompact K)
     (happrox : ∀ ε > (0 : ℝ), ∃ z ∈ K,
@@ -205,8 +211,8 @@ theorem _root_.IsCompact.exists_midpoint_of_approximation {x y : X} {K : Set X} 
   have hzy := (le_max_right (dist x z) (dist z y)).trans hmin
   exact ⟨z, hzK, by linarith [dist_triangle x z y], by linarith [dist_triangle x z y]⟩
 
-/-- **Geodesics from midpoints.** A complete pseudometric space in which any two points `x, y`
-have a metric midpoint, a point `m` with `d(x, m) = d(m, y) = d(x, y) / 2`, is a geodesic
+/-- *Geodesics from midpoints.* A complete pseudometric space in which any two points $`x, y`
+have a metric midpoint, a point $`m` with $`d(x, m) = d(m, y) = d(x, y) / 2`, is a geodesic
 space. -/
 theorem IsGeodesicSpace.of_exists_midpoint [CompleteSpace X]
     (h : ∀ x y : X, ∃ m, dist x m = dist x y / 2 ∧ dist m y = dist x y / 2) :

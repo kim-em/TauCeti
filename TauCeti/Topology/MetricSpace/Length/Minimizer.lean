@@ -13,39 +13,43 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Cauchy
 import TauCeti.Topology.Order.IsLUB
 import TauCeti.Topology.Semicontinuity.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizers of midpoint strongly convex functions on geodesic spaces
 
-Let `F` be a geodesically convex set of a geodesic pseudometric space and `c` a real number. A
-function `G : X → ℝ` is *midpoint `c`-strongly convex on `F`* when every metric midpoint `m ∈ F` of
-two points `q, q' ∈ F` satisfies
+Let $`F` be a geodesically convex set of a geodesic pseudometric space and $`c` a real number. A
+function $`G : X \to \mathbb{R}` is _midpoint $`c`-strongly convex on $`F`_ when every metric
+midpoint $`m \in F` of two points $`q, q' \in F` satisfies
 
-`G m ≤ G q / 2 + G q' / 2 - (c / 4) d(q, q')²`.
+$`G m \le G q / 2 + G q' / 2 - (c / 4) d(q, q')^2`.
 
-In a CAT(0) space the squared distance from a point is midpoint `1`-strongly convex on the whole
+In a CAT(0) space the squared distance from a point is midpoint $`1`-strongly convex on the whole
 space; this is the CN inequality of Bruhat and Tits. Weighted sums of squared distances, the
 quadratic Fréchet functional of a measure and the square of the circumradius of a bounded set are
 midpoint strongly convex too. For such functions the results below give minimizers, and hence
 nearest points, barycenters and circumcenters, in complete CAT(0) spaces without any local
 compactness.
 
-The condition is stated in this file as an explicit hypothesis on `G`, quantified over the
-metric midpoints in `F`, rather than through a named predicate.
+The condition is stated in this file as an explicit hypothesis on $`G`, quantified over the
+metric midpoints in $`F`, rather than through a named predicate.
 
 ## Main results
 
-* `IsMinOn.add_mul_dist_sq_le`: the variance inequality `G b + c d(y, b)² ≤ G y` at a minimizer
-  `b` of `G` on `F`, for every `y ∈ F`.
-* `TauCeti.bddBelow_image_of_midpoint`: for `c > 0`, a midpoint `c`-strongly convex function is
-  bounded below on `F` as soon as it is lower semicontinuous within `F` at one point of `F`.
-* `TauCeti.exists_isMinOn_of_midpoint`: for `c > 0`, a lower semicontinuous midpoint
-  `c`-strongly convex function attains its infimum on a nonempty complete `F`.
-* `TauCeti.existsUnique_isMinOn_of_midpoint`: in a metric space this minimizer is unique.
+* {forward}`IsMinOn.add_mul_dist_sq_le`: the variance inequality $`G b + c d(y, b)^2 \le G y` at a
+  minimizer $`b` of $`G` on $`F`, for every $`y \in F`.
+* {forward}`TauCeti.bddBelow_image_of_midpoint`: for $`c > 0`, a midpoint $`c`-strongly convex
+  function is bounded below on $`F` as soon as it is lower semicontinuous within $`F` at one point
+  of $`F`.
+* {forward}`TauCeti.exists_isMinOn_of_midpoint`: for $`c > 0`, a lower semicontinuous midpoint
+  $`c`-strongly convex function attains its infimum on a nonempty complete $`F`.
+* {forward}`TauCeti.existsUnique_isMinOn_of_midpoint`: in a metric space this minimizer is unique.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat Kernels
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat Kernels
   and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003), 357--390;
   Prop 1.7.
 -/
@@ -57,9 +61,9 @@ open Filter Set Topology
 variable {X : Type*} [PseudoMetricSpace X] [TauCeti.IsGeodesicSpace X] {F : Set X} {G : X → ℝ}
   {c : ℝ}
 
-/-- **The variance inequality.** Let `G` be midpoint `c`-strongly convex on a geodesically convex
-set `F` of a geodesic space, for some real `c`. If `b ∈ F` minimizes `G` on `F`, then
-`G b + c d(y, b)² ≤ G y` for every `y ∈ F`. -/
+/-- *The variance inequality.* Let {lean}`G` be midpoint {lean}`c`-strongly convex on a geodesically
+convex set {lean}`F` of a geodesic space, for some real {lean}`c`. If $`b \in F` minimizes {lean}`G`
+on {lean}`F`, then $`G b + c d(y, b)^2 \le G y` for every $`y \in F`. -/
 theorem IsMinOn.add_mul_dist_sq_le {b : X} (hmin : IsMinOn G F b)
     (hconv : TauCeti.IsGeodesicallyConvexSet F)
     (hmid : ∀ ⦃q⦄, q ∈ F → ∀ ⦃q'⦄, q' ∈ F → ∀ ⦃m⦄, m ∈ F → dist q m = dist q q' / 2 →
@@ -89,10 +93,11 @@ theorem IsMinOn.add_mul_dist_sq_le {b : X} (hmin : IsMinOn G F b)
 namespace TauCeti
 
 omit [IsGeodesicSpace X] in
-/-- Along a geodesic segment `γ` from `q₀` to `y` inside `F`, a midpoint `c`-strongly convex
-function satisfies the convexity bound `G (γ t) ≤ (1 - t) G q₀ + t G y - c t (1 - t) d(q₀, y)²` at
-the dyadic times `t = 2⁻ᵏ`: `γ (2⁻ᵏ⁻¹)` is a midpoint of `q₀` and `γ (2⁻ᵏ)`, and the right side
-satisfies the midpoint relation with equality. -/
+/-- Along a geodesic segment {lean}`γ` from {lean}`q₀` to {lean}`y` inside {lean}`F`, a midpoint
+{lean}`c`-strongly convex function satisfies the convexity bound
+$`G (\gamma t) \le (1 - t) G q_0 + t G y - c t (1 - t) d(q_0, y)^2` at the dyadic times
+$`t = 2^{-k}`: $`\gamma (2^{-k-1})` is a midpoint of {lean}`q₀` and $`\gamma (2^{-k})`, and the
+right side satisfies the midpoint relation with equality. -/
 private theorem apply_inv_two_pow_le (hconv : IsGeodesicallyConvexSet F)
     (hmid : ∀ ⦃q⦄, q ∈ F → ∀ ⦃q'⦄, q' ∈ F → ∀ ⦃m⦄, m ∈ F → dist q m = dist q q' / 2 →
       dist m q' = dist q q' / 2 → G m ≤ G q / 2 + G q' / 2 - c / 4 * dist q q' ^ 2)
@@ -120,9 +125,9 @@ private theorem apply_inv_two_pow_le (hconv : IsGeodesicallyConvexSet F)
     rw [ht']
     linear_combination h + ih / 2
 
-/-- A midpoint `c`-strongly convex function with `c > 0` on a geodesically convex set `F` of a
-geodesic space is bounded below on `F` as soon as it is lower semicontinuous within `F` at some
-point of `F`. -/
+/-- A midpoint {lean}`c`-strongly convex function with $`c > 0` on a geodesically convex set
+{lean}`F` of a geodesic space is bounded below on {lean}`F` as soon as it is lower semicontinuous
+within {lean}`F` at some point of {lean}`F`. -/
 theorem bddBelow_image_of_midpoint (hconv : IsGeodesicallyConvexSet F) {q₀ : X} (hq₀ : q₀ ∈ F)
     (hG : LowerSemicontinuousWithinAt G F q₀) (hc : 0 < c)
     (hmid : ∀ ⦃q⦄, q ∈ F → ∀ ⦃q'⦄, q' ∈ F → ∀ ⦃m⦄, m ∈ F → dist q m = dist q q' / 2 →
@@ -170,10 +175,11 @@ theorem bddBelow_image_of_midpoint (hconv : IsGeodesicallyConvexSet F) {q₀ : X
     field_simp
   linarith [e ▸ div_nonneg main (mul_pos hcr ht0).le]
 
-/-- **Existence of minimizers** (Sturm, Prop 1.7). Let `F` be a nonempty complete geodesically
-convex set of a geodesic space and `G` a function that is lower semicontinuous on `F` and
-midpoint `c`-strongly convex on `F` with `c > 0`. Then `G` attains its infimum on `F`. No lower
-bound on `G` is assumed (see `TauCeti.bddBelow_image_of_midpoint`). -/
+/-- *Existence of minimizers* (Sturm, Prop 1.7). Let {lean}`F` be a nonempty complete geodesically
+convex set of a geodesic space and {lean}`G` a function that is lower semicontinuous on {lean}`F`
+and midpoint {lean}`c`-strongly convex on {lean}`F` with $`c > 0`. Then {lean}`G` attains its
+infimum on {lean}`F`. No lower bound on {lean}`G` is assumed (see
+{name}`TauCeti.bddBelow_image_of_midpoint`). -/
 theorem exists_isMinOn_of_midpoint (hF : IsComplete F) (hne : F.Nonempty)
     (hconv : IsGeodesicallyConvexSet F) (hG : LowerSemicontinuousOn G F) (hc : 0 < c)
     (hmid : ∀ ⦃q⦄, q ∈ F → ∀ ⦃q'⦄, q' ∈ F → ∀ ⦃m⦄, m ∈ F → dist q m = dist q q' / 2 →
@@ -196,9 +202,9 @@ theorem exists_isMinOn_of_midpoint (hF : IsComplete F) (hne : F.Nonempty)
   exact ⟨b, hb, hG.seqLowerSemicontinuousOn.isMinOn_of_tendsto hb hu hub
     fun v hv a ha ↦ hulim.eventually (gt_mem_nhds ((hlower v hv).trans_lt ha))⟩
 
-/-- **Existence and uniqueness of minimizers.** In a geodesic metric space, a function that is
-lower semicontinuous and midpoint `c`-strongly convex with `c > 0` on a nonempty complete
-geodesically convex set `F` has exactly one minimizer on `F`. -/
+/-- *Existence and uniqueness of minimizers.* In a geodesic metric space, a function that is
+lower semicontinuous and midpoint {lean}`c`-strongly convex with $`c > 0` on a nonempty complete
+geodesically convex set {lean}`F` has exactly one minimizer on {lean}`F`. -/
 theorem existsUnique_isMinOn_of_midpoint {X : Type*} [MetricSpace X] [IsGeodesicSpace X]
     {F : Set X} {G : X → ℝ} {c : ℝ} (hF : IsComplete F) (hne : F.Nonempty)
     (hconv : IsGeodesicallyConvexSet F) (hG : LowerSemicontinuousOn G F) (hc : 0 < c)

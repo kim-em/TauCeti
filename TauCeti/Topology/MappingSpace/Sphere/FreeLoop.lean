@@ -8,43 +8,52 @@ module
 public import TauCeti.Topology.MappingSpace.Based
 public import TauCeti.Topology.MappingSpace.FreeLoop
 public import TauCeti.Topology.Sphere.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping spaces of the two-sphere as spaces of paths of free loops
 
-Let `𝓛Q = C(S¹, Q)` be the free loop space of `Q`, with the compact-open topology. The sphere `S²`
-is the unreduced suspension of `S¹`, so, by currying `I × S¹ → Q` to a path of loops `I → 𝓛Q`:
+Let $`\mathcal{L}Q = C(S^1, Q)` be the free loop space of $`Q`, with the compact-open topology. The
+sphere $`S^2` is the unreduced suspension of $`S^1`, so, by currying $`I \times S^1 \to Q` to a path
+of loops $`I \to \mathcal{L}Q`:
 
-* `Map(S², Q)` is homeomorphic to the space of paths in `𝓛Q` from a constant loop to a constant
-  loop;
-* `Map_*(S², Q)`, the maps sending the north pole to `⋆`, is homeomorphic to the space of such
-  paths starting at the constant loop at `⋆`.
+* $`\operatorname{Map}(S^2, Q)` is homeomorphic to the space of paths in $`\mathcal{L}Q` from a
+  constant loop to a constant loop;
+* $`\operatorname{Map}_*(S^2, Q)`, the maps sending the north pole to $`\star`, is homeomorphic to
+  the space of such paths starting at the constant loop at $`\star`.
 
-A path in `𝓛Q` that starts at a constant loop stays in the subspace `𝓛₀Q` of contractible loops,
-the loops joined by a path in `𝓛Q` to a constant loop (a union of path components of `𝓛Q`, one for
-each path component of `Q`), which is why these are the spaces of paths in `𝓛₀Q` from a constant
-loop to a constant loop; the statements here are about paths in `𝓛Q`.
+A path in $`\mathcal{L}Q` that starts at a constant loop stays in the subspace $`\mathcal{L}_0Q` of
+contractible loops, the loops joined by a path in $`\mathcal{L}Q` to a constant loop (a union of
+path components of $`\mathcal{L}Q`, one for each path component of $`Q`), which is why these are the
+spaces of paths in $`\mathcal{L}_0Q` from a constant loop to a constant loop; the statements here
+are about paths in $`\mathcal{L}Q`.
 
-The paths of free loops are taken on the fixed interval `I`.
+The paths of free loops are taken on the fixed interval $`I`.
 
 ## Main declarations
 
-* `TauCeti.ConstLoopPath Q`: the space of paths `I → C(S¹, Q)` from a constant loop to a constant
-  loop; `TauCeti.constLoopPath_mem_contractibleLoops` says each such path lies in the contractible
-  free loops `TauCeti.contractibleLoops Q`, the space `𝓛₀Q`, in which the constant loops embed
-  (`TauCeti.isEmbedding_constContractibleLoop`).
-* `TauCeti.sphere2HomeomorphConstLoopPath`: `Map(S², Q) ≃ₜ ConstLoopPath Q`, and
-  `TauCeti.sphere2HomeomorphContractibleConstLoopPath`: `Map(S², Q) ≃ₜ` the paths in `𝓛₀Q` from a
-  constant loop to a constant loop.
-* `TauCeti.basedMapSphere2HomeomorphBasedConstLoopPath`: `Map_*(S², Q) ≃ₜ` the subspace of
-  `ConstLoopPath Q` of paths starting at the constant loop at `⋆`, and
-  `TauCeti.basedMapSphere2HomeomorphBasedContractibleConstLoopPath` the same in `𝓛₀Q`.
+* {forward}`TauCeti.ConstLoopPath` of $`Q`: the space of paths $`I \to C(S^1, Q)` from a constant
+  loop to a constant loop; {name}`TauCeti.constLoopPath_mem_contractibleLoops` says each such path
+  lies in the contractible free loops {name}`TauCeti.contractibleLoops` of $`Q`, the space
+  $`\mathcal{L}_0Q`, in which the constant loops embed
+  ({name}`TauCeti.isEmbedding_constContractibleLoop`).
+* {forward}`TauCeti.sphere2HomeomorphConstLoopPath`: $`\operatorname{Map}(S^2, Q)` is homeomorphic
+  to {forward_lean (ns := TauCeti)}`ConstLoopPath Q`, and
+  {forward}`TauCeti.sphere2HomeomorphContractibleConstLoopPath`: $`\operatorname{Map}(S^2, Q)` is
+  homeomorphic to the paths in $`\mathcal{L}_0Q` from a constant loop to a constant loop.
+* {forward}`TauCeti.basedMapSphere2HomeomorphBasedConstLoopPath`: $`\operatorname{Map}_*(S^2, Q)` is
+  homeomorphic to the subspace of $`\operatorname{ConstLoopPath}(Q)` of paths starting at the
+  constant loop at $`\star`, and
+  {forward}`TauCeti.basedMapSphere2HomeomorphBasedContractibleConstLoopPath` the same in
+  $`\mathcal{L}_0Q`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.2, the identification of the space of
-  paths in `𝓛₀Q` with the double loop space.
+  paths in $`\mathcal{L}_0Q` with the double loop space.
 -/
 
 public section
@@ -85,15 +94,16 @@ private theorem factorsThrough_suspensionToSphere_iff (g : C(I × Circle, Q)) :
     · rw [e₀ _ h, e₀ _ h']
     · rw [e₁ _ h, e₁ _ h']
 
-/-- **`Map(S², Q)` is the space of paths of free loops from a constant loop to a constant
-loop.** Precomposition with the suspension map `I × S¹ → S²`, followed by currying. -/
+/-- *$`\operatorname{Map}(S^2, Q)` is the space of paths of free loops from a constant loop to a
+constant loop.* Precomposition with the suspension map $`I \times S^1 \to S^2`, followed by
+currying. -/
 def sphere2HomeomorphConstLoopPath : C(Sphere2, Q) ≃ₜ ConstLoopPath Q :=
   (ContinuousMap.homeomorphFactorsThrough suspensionToSphere
       suspensionToSphere.continuous.isProperMap suspensionToSphere_surjective).trans
     (Homeomorph.subtype Homeomorph.curry factorsThrough_suspensionToSphere_iff)
 
-/-- The path of loops attached to `f : C(S², Q)` evaluates at `(t, z)` to the value of `f` at
-the image of `(t, z)` under the collapse of the suspension. -/
+/-- The path of loops attached to $`f : C(S^2, Q)` evaluates at $`(t, z)` to the value of {lean}`f`
+at the image of $`(t, z)` under the collapse of the suspension. -/
 @[simp]
 theorem sphere2HomeomorphConstLoopPath_apply (f : C(Sphere2, Q)) (t : I) (z : Circle) :
     (sphere2HomeomorphConstLoopPath f).val t z = f (suspensionToSphere (t, z)) := by
@@ -101,8 +111,8 @@ theorem sphere2HomeomorphConstLoopPath_apply (f : C(Sphere2, Q)) (t : I) (z : Ci
   rw [Homeomorph.subtype_apply_coe, ContinuousMap.homeomorphFactorsThrough_apply]
   exact ContinuousMap.curry_apply (f.comp suspensionToSphere) t z
 
-/-- The inverse of `sphere2HomeomorphConstLoopPath` evaluates, at the image of `(t, z)` under the
-suspension map, to the value of the path of loops at `t` and `z`. -/
+/-- The inverse of {name}`sphere2HomeomorphConstLoopPath` evaluates, at the image of $`(t, z)` under
+the suspension map, to the value of the path of loops at {lean}`t` and {lean}`z`. -/
 @[simp]
 theorem sphere2HomeomorphConstLoopPath_symm_apply (p : ConstLoopPath Q) (t : I) (z : Circle) :
     sphere2HomeomorphConstLoopPath.symm p (suspensionToSphere (t, z)) = p.val t z := by
@@ -111,8 +121,9 @@ theorem sphere2HomeomorphConstLoopPath_symm_apply (p : ConstLoopPath Q) (t : I) 
   rw [Homeomorph.apply_symm_apply] at h
   exact h.symm
 
-/-- **`Map_*(S², Q)` is the space of paths of free loops from the constant loop at `x` to a
-constant loop.** The north pole of `S²` goes to `x`; the south pole is free. -/
+/-- *$`\operatorname{Map}_*(S^2, Q)` is the space of paths of free loops from the constant loop at
+{lean}`x` to a constant loop.* The north pole of $`S^2` goes to {lean}`x`; the south pole is free.
+-/
 def basedMapSphere2HomeomorphBasedConstLoopPath (x : Q) :
     BasedMap Sphere2 Q Sphere2.north x ≃ₜ BasedConstLoopPath Q x :=
   Homeomorph.subtype sphere2HomeomorphConstLoopPath fun f => by
@@ -126,8 +137,8 @@ def basedMapSphere2HomeomorphBasedConstLoopPath (x : Q) :
       rwa [sphere2HomeomorphConstLoopPath_apply, ContinuousMap.const_apply,
         (suspensionToSphere_eq_north_iff (0, 1)).2 rfl] at this
 
-/-- The path of loops attached to a based map out of `S²` evaluates at `(t, z)` to the value of
-the map at the image of `(t, z)` under the collapse of the suspension. -/
+/-- The path of loops attached to a based map out of $`S^2` evaluates at $`(t, z)` to the value of
+the map at the image of $`(t, z)` under the collapse of the suspension. -/
 @[simp]
 theorem basedMapSphere2HomeomorphBasedConstLoopPath_apply (x : Q)
     (f : BasedMap Sphere2 Q Sphere2.north x) (t : I) (z : Circle) :
@@ -135,8 +146,8 @@ theorem basedMapSphere2HomeomorphBasedConstLoopPath_apply (x : Q)
       f.val (suspensionToSphere (t, z)) :=
   sphere2HomeomorphConstLoopPath_apply f.val t z
 
-/-- The inverse of `basedMapSphere2HomeomorphBasedConstLoopPath` evaluates, at the image of
-`(t, z)` under the suspension map, to the value of the path of loops at `t` and `z`. -/
+/-- The inverse of {name}`basedMapSphere2HomeomorphBasedConstLoopPath` evaluates, at the image of
+$`(t, z)` under the suspension map, to the value of the path of loops at {lean}`t` and {lean}`z`. -/
 @[simp]
 theorem basedMapSphere2HomeomorphBasedConstLoopPath_symm_apply (x : Q)
     (p : BasedConstLoopPath Q x) (t : I) (z : Circle) :
@@ -147,13 +158,13 @@ theorem basedMapSphere2HomeomorphBasedConstLoopPath_symm_apply (x : Q)
   rw [Homeomorph.apply_symm_apply] at h
   exact h.symm
 
-/-- **`Map(S², Q)` is the space of paths in the contractible free loops `𝓛₀Q` from a constant loop
-to a constant loop.** -/
+/-- *$`\operatorname{Map}(S^2, Q)` is the space of paths in the contractible free loops
+$`\mathcal{L}_0Q` from a constant loop to a constant loop.* -/
 def sphere2HomeomorphContractibleConstLoopPath : C(Sphere2, Q) ≃ₜ ContractibleConstLoopPath Q :=
   sphere2HomeomorphConstLoopPath.trans constLoopPathHomeomorph
 
-/-- The loop of the path of contractible loops at `(t, z)` is the value of the sphere map at the
-image of `(t, z)` under the suspension map. -/
+/-- The loop of the path of contractible loops at $`(t, z)` is the value of the sphere map at the
+image of $`(t, z)` under the suspension map. -/
 @[simp]
 theorem sphere2HomeomorphContractibleConstLoopPath_apply (f : C(Sphere2, Q)) (t : I)
     (z : Circle) :
@@ -163,8 +174,8 @@ theorem sphere2HomeomorphContractibleConstLoopPath_apply (f : C(Sphere2, Q)) (t 
     coe_constLoopPathHomeomorph]
   exact sphere2HomeomorphConstLoopPath_apply f t z
 
-/-- **`Map_*(S², Q)` is the space of paths in the contractible free loops from the constant loop at
-`x` to a constant loop.** -/
+/-- *$`\operatorname{Map}_*(S^2, Q)` is the space of paths in the contractible free loops from the
+constant loop at {lean}`x` to a constant loop.* -/
 def basedMapSphere2HomeomorphBasedContractibleConstLoopPath (x : Q) :
     BasedMap Sphere2 Q Sphere2.north x ≃ₜ BasedContractibleConstLoopPath Q x :=
   (basedMapSphere2HomeomorphBasedConstLoopPath x).trans
@@ -177,8 +188,9 @@ def basedMapSphere2HomeomorphBasedContractibleConstLoopPath (x : Q) :
         exact (coe_constLoopPathHomeomorph p 0).symm.trans
           ((congrArg Subtype.val h).trans (coe_constContractibleLoop x)))
 
-/-- The inverse of `sphere2HomeomorphContractibleConstLoopPath` evaluates, at the image of `(t, z)`
-under the suspension map, to the value of the path of contractible loops at `t` and `z`. -/
+/-- The inverse of {name}`sphere2HomeomorphContractibleConstLoopPath` evaluates, at the image of
+$`(t, z)` under the suspension map, to the value of the path of contractible loops at {lean}`t` and
+{lean}`z`. -/
 @[simp]
 theorem sphere2HomeomorphContractibleConstLoopPath_symm_apply
     (r : ContractibleConstLoopPath Q) (t : I) (z : Circle) :
@@ -189,8 +201,8 @@ theorem sphere2HomeomorphContractibleConstLoopPath_symm_apply
   rw [Homeomorph.apply_symm_apply] at h
   exact h.symm
 
-/-- The loop of the path of contractible loops at `(t, z)` is the value of the based sphere map at
-the image of `(t, z)` under the suspension map. -/
+/-- The loop of the path of contractible loops at $`(t, z)` is the value of the based sphere map at
+the image of $`(t, z)` under the suspension map. -/
 @[simp]
 theorem basedMapSphere2HomeomorphBasedContractibleConstLoopPath_apply (x : Q)
     (f : BasedMap Sphere2 Q Sphere2.north x) (t : I) (z : Circle) :
@@ -200,9 +212,9 @@ theorem basedMapSphere2HomeomorphBasedContractibleConstLoopPath_apply (x : Q)
     Homeomorph.subtype_apply_coe, coe_constLoopPathHomeomorph]
   exact basedMapSphere2HomeomorphBasedConstLoopPath_apply x f t z
 
-/-- The inverse of `basedMapSphere2HomeomorphBasedContractibleConstLoopPath` evaluates, at the
-image of `(t, z)` under the suspension map, to the value of the path of contractible loops at `t`
-and `z`. -/
+/-- The inverse of {name}`basedMapSphere2HomeomorphBasedContractibleConstLoopPath` evaluates, at the
+image of $`(t, z)` under the suspension map, to the value of the path of contractible loops at
+{lean}`t` and {lean}`z`. -/
 @[simp]
 theorem basedMapSphere2HomeomorphBasedContractibleConstLoopPath_symm_apply (x : Q)
     (p : BasedContractibleConstLoopPath Q x) (t : I) (z : Circle) :

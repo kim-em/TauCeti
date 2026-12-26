@@ -10,6 +10,9 @@ public import Mathlib.Basic.NNReal.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite grids in nonnegative real intervals
@@ -18,12 +21,12 @@ Every compact nonnegative real interval admits a monotone grid with prescribed p
 cell count and mesh at most the interval length divided by that count. These grids allow
 pathwise variation estimates to be applied on intervals with arbitrary endpoints.
 
-Rounding times up to the grid of mesh `1 / (m + 1)` with `NNReal.ceilGrid` gives maps that
+Rounding times up to the grid of mesh $`1 / (m + 1)` with {forward}`NNReal.ceilGrid` gives maps that
 lie above their argument, are zero at zero and compare with rounding down by
-`NNReal.ceilGrid_le_iff`. They are at most `m + 1` when their argument is, converge pointwise
-to the identity and are eventually strictly increasing on every finite set of times, so time
-changes can be interpolated through grid points.
-The floor-grid index is below `(m + 1)²` exactly before the same horizon.
+{forward}`NNReal.ceilGrid_le_iff`. They are at most $`m + 1` when their argument is, converge
+pointwise to the identity and are eventually strictly increasing on every finite set of times, so
+time changes can be interpolated through grid points. The floor-grid index is below $`(m + 1)^2`
+exactly before the same horizon.
 -/
 
 public section
@@ -33,8 +36,8 @@ open scoped Topology
 
 namespace NNReal
 
-/-- A compact nonnegative real interval has a monotone grid with `n` cells, the prescribed
-endpoints, and mesh at most its length divided by `n`. Degenerate intervals are allowed. -/
+/-- A compact nonnegative real interval has a monotone grid with {lean}`n` cells, the prescribed
+endpoints, and mesh at most its length divided by {lean}`n`. Degenerate intervals are allowed. -/
 theorem exists_monotone_grid (S T : ℝ≥0) (hST : S ≤ T) (n : ℕ) (hn : 0 < n) :
     ∃ u : ℕ → ℝ≥0, Monotone u ∧ u 0 = S ∧ u n = T ∧
       ∀ i, dist (u (i + 1)) (u i) ≤ ((T - S : ℝ≥0) : ℝ) / n := by
@@ -55,36 +58,37 @@ theorem exists_monotone_grid (S T : ℝ≥0) (hST : S ≤ T) (n : ℕ) (hn : 0 <
         (S + i * (T - S : ℝ≥0) / n) = (T - S : ℝ≥0) / n := by ring
     rw [he, abs_of_nonneg (by positivity)]
 
-/-- `ceilGrid m t` is the least point of the grid of mesh `1 / (m + 1)` at or above `t`. -/
+/-- {lean}`ceilGrid m t` is the least point of the grid of mesh $`1 / (m + 1)` at or above
+{lean}`t`. -/
 noncomputable def ceilGrid (m : ℕ) (t : ℝ≥0) : ℝ≥0 :=
   (⌈((m + 1 : ℕ) : ℝ≥0) * t⌉₊ : ℝ≥0) / ((m + 1 : ℕ) : ℝ≥0)
 
-/-- The defining formula for `ceilGrid`. -/
+/-- The defining formula for {name}`ceilGrid`. -/
 theorem ceilGrid_def (m : ℕ) (t : ℝ≥0) :
     ceilGrid m t = (⌈((m + 1 : ℕ) : ℝ≥0) * t⌉₊ : ℝ≥0) / ((m + 1 : ℕ) : ℝ≥0) := ceilGrid.eq_1 m t
 
 /-- Rounding zero up to any grid gives zero. -/
 @[simp] theorem ceilGrid_zero (m : ℕ) : ceilGrid m 0 = 0 := by simp [ceilGrid_def]
 
-/-- Multiplying `ceilGrid m t` by the grid count gives its ceiling numerator. -/
+/-- Multiplying {lean}`ceilGrid m t` by the grid count gives its ceiling numerator. -/
 theorem mul_ceilGrid (m : ℕ) (t : ℝ≥0) :
     ((m + 1 : ℕ) : ℝ≥0) * ceilGrid m t = (⌈((m + 1 : ℕ) : ℝ≥0) * t⌉₊ : ℝ≥0) := by
   rw [ceilGrid_def, mul_div_cancel₀ _ (by positivity : 0 < ((m + 1 : ℕ) : ℝ≥0)).ne']
 
-/-- Rounding a nonnegative real up to the grid of mesh `1 / (m + 1)` gives a grid point
+/-- Rounding a nonnegative real up to the grid of mesh $`1 / (m + 1)` gives a grid point
 at or after the original time. -/
 theorem le_ceilGrid (m : ℕ) (t : ℝ≥0) : t ≤ ceilGrid m t := by
   rw [ceilGrid_def, le_div_iff₀' (by positivity)]
   exact Nat.le_ceil _
 
-/-- Rounding up to the grid lands at or below `w` exactly when `u` is at most `w` rounded
-down to the grid. -/
+/-- Rounding up to the grid lands at or below {lean}`w` exactly when {lean}`u` is at most {lean}`w`
+rounded down to the grid. -/
 theorem ceilGrid_le_iff (m : ℕ) {u w : ℝ≥0} :
     ceilGrid m u ≤ w ↔ u ≤ (⌊((m + 1 : ℕ) : ℝ≥0) * w⌋₊ : ℝ≥0) / ((m + 1 : ℕ) : ℝ≥0) := by
   rw [le_div_iff₀' (by positivity), ← Nat.ceil_le, Nat.le_floor_iff (by positivity),
     ← mul_ceilGrid, mul_le_mul_iff_right₀ (by positivity)]
 
-/-- Rounding a time up to the grid of mesh `1 / (m + 1)` is at most `m + 1` when the
+/-- Rounding a time up to the grid of mesh $`1 / (m + 1)` is at most $`m + 1` when the
 original time is. -/
 theorem ceilGrid_le_of_le {m : ℕ} {t : ℝ≥0} (ht : t ≤ ((m + 1 : ℕ) : ℝ≥0)) :
     ceilGrid m t ≤ ((m + 1 : ℕ) : ℝ≥0) := by
@@ -96,16 +100,17 @@ theorem ceilGrid_le_of_le {m : ℕ} {t : ℝ≥0} (ht : t ≤ ((m + 1 : ℕ) : �
         gcongr)
     _ = ((m + 1 : ℕ) : ℝ≥0) * ((m + 1 : ℕ) : ℝ≥0) := by rw [Nat.cast_pow, pow_two]
 
-/-- The floor-grid index is below `(m + 1)²` exactly when the time is below `m + 1`. -/
+/-- The floor-grid index is below $`(m + 1)^2` exactly when the time is below $`m + 1`. -/
 theorem natFloor_mul_lt_sq_iff (m : ℕ) (t : ℝ≥0) :
     ⌊((m + 1 : ℕ) : ℝ≥0) * t⌋₊ < (m + 1) ^ 2 ↔
       t < ((m + 1 : ℕ) : ℝ≥0) := by
   rw [Nat.floor_lt (by positivity), Nat.cast_pow, pow_two,
     mul_lt_mul_iff_right₀ (by positivity)]
 
-/-- For `t : ℝ≥0`, rounding `t` up to the grid of mesh `1 / (m + 1)`,
-`⌈(m + 1) t⌉₊ / (m + 1)`, tends to `t` as `m → ∞`. This is the `ℝ≥0` counterpart, along the grid
-sizes `m + 1`, of Mathlib's `tendsto_nat_ceil_mul_div_atTop`, which is stated for fields. -/
+/-- For $`t : \mathbb{R}\ge0`, rounding {lean}`t` up to the grid of mesh $`1 / (m + 1)`,
+$`\lceil(m + 1) t\rceil_+ / (m + 1)`, tends to {lean}`t` as $`m \to \infty`. This is the
+$`\mathbb{R}\ge0` counterpart, along the grid sizes $`m + 1`, of Mathlib's
+{name}`tendsto_nat_ceil_mul_div_atTop`, which is stated for fields. -/
 theorem tendsto_ceilGrid_atTop (t : ℝ≥0) :
     Tendsto (fun m : ℕ ↦ ceilGrid m t) atTop (𝓝 t) := by
   -- `ℝ≥0` is `Nonneg ℝ` and `NNReal.toReal` is `Nonneg.val`, so `Nonneg.nat_ceil_coe` applies.
@@ -121,8 +126,8 @@ theorem tendsto_ceilGrid_atTop (t : ℝ≥0) :
   filter_upwards with m
   rw [Nat.cast_add, Nat.cast_one, mul_comm (t : ℝ) ((m : ℝ) + 1)]
 
-/-- On every finite set `I`, rounding times up to the grid of mesh `1 / (m + 1)` is eventually
-strictly increasing, allowing time changes to be interpolated through grid points. -/
+/-- On every finite set {lean}`I`, rounding times up to the grid of mesh $`1 / (m + 1)` is
+eventually strictly increasing, allowing time changes to be interpolated through grid points. -/
 theorem _root_.Finset.eventually_strictMonoOn_ceilGrid (I : Finset ℝ≥0) :
     ∀ᶠ m : ℕ in atTop, StrictMonoOn (ceilGrid m) I := by
   filter_upwards [(eventually_all_finset I).2 fun a _ ↦ (eventually_all_finset I).2 fun b _ ↦

@@ -14,6 +14,8 @@ import TauCeti.Topology.MetricSpace.Length.CompactLimit
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+
 /-!
 # Busemann exhaustion and intersections of ray sublevels
 
@@ -31,8 +33,8 @@ noncompact ancient solutions.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1, Eq. (C).
-* E. Mäder-Baumdicker and J. Seidel, *The Injectivity Radius of Souls of Alexandrov Spaces*,
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1, Eq. (C).
+* E. Mäder-Baumdicker and J. Seidel, _The Injectivity Radius of Souls of Alexandrov Spaces_,
   Lemma 3.13, https://arxiv.org/abs/2310.03369
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -111,7 +113,7 @@ theorem isClosed_busemannSublevelInter (p : X) (r : ℝ) :
     isClosed_le (lipschitzWith_basedRayBusemann γ).continuous
       continuous_const
 
-/-- The closed ball of radius `r` is contained in the corresponding intersection. -/
+/-- The closed ball of radius {lean}`r` is contained in the corresponding intersection. -/
 theorem closedBall_subset_busemannSublevelInter (p : X) (r : ℝ) :
     closedBall p r ⊆ busemannSublevelInter p r := by
   intro x hx
@@ -215,7 +217,7 @@ theorem le_infDist_compl_busemannSublevelInter {p x : X} {c r : ℝ}
   linarith
 
 /-- For a level with nonempty complement, its inner parallel set at nonnegative
-depth `r` is the level `c - r`. Both levels can be arbitrary real numbers. -/
+depth {lean}`r` is the level $`c - r`. Both levels can be arbitrary real numbers. -/
 theorem sep_le_infDist_compl_busemannSublevelInter [IsGeodesicSpace X] (p : X) (c : ℝ)
     (hne : (busemannSublevelInter p c)ᶜ.Nonempty) {r : ℝ} (hr : 0 ≤ r) :
     {x ∈ busemannSublevelInter p c | r ≤ infDist x (busemannSublevelInter p c)ᶜ} =

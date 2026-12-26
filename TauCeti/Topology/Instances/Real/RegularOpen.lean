@@ -8,21 +8,25 @@ module
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Algebra.Module.LocallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular open subsets of the line
 
-An open set `W ⊆ ℝ` is a disjoint union of open intervals, its connected components. Two of these
-intervals may share an endpoint, as for `ℝ \ {0}`. This cannot happen when `W` is regular open,
-`interior (closure W) = W`: a regular open set containing punctured intervals on both sides of a
-point contains the point.
+An open set $`W \subseteq \mathbb{R}` is a disjoint union of open intervals, its connected
+components. Two of these intervals may share an endpoint, as for {lean}`(Set.univ \ {0} : Set ℝ)`.
+This cannot happen when $`W` is regular open,
+$`\operatorname{interior}(\operatorname{closure}(W)) = W`: a regular open set containing punctured
+intervals on both sides of a point contains the point.
 
 ## Main results
 
-* `TauCeti.Real.mem_of_Ioo_subset`: a regular open subset of `ℝ` containing `(a, b)` and `(b, c)`
-  contains `b`.
-* `TauCeti.Real.disjoint_closure_connectedComponentIn`: distinct connected components of a regular
-  open subset of `ℝ` have disjoint closures.
+* {forward}`TauCeti.Real.mem_of_Ioo_subset`: a regular open subset of $`\mathbb{R}` containing
+  $`(a, b)` and $`(b, c)` contains $`b`.
+* {forward}`TauCeti.Real.disjoint_closure_connectedComponentIn`: distinct connected components of a
+  regular open subset of $`\mathbb{R}` have disjoint closures.
 -/
 
 public section
@@ -31,8 +35,8 @@ open Set
 
 namespace TauCeti.Real
 
-/-- A regular open subset of `ℝ` containing punctured intervals on both sides of `b` contains
-`b`. -/
+/-- A regular open subset of $`\mathbb{R}` containing punctured intervals on both sides of {lean}`b`
+contains {lean}`b`. -/
 theorem mem_of_Ioo_subset {W : Set ℝ} (hW : interior (closure W) = W) {a b c : ℝ}
     (hab : a < b) (hbc : b < c) (ha : Ioo a b ⊆ W) (hc : Ioo b c ⊆ W) : b ∈ W := by
   rw [← hW]
@@ -42,9 +46,9 @@ theorem mem_of_Ioo_subset {W : Set ℝ} (hW : interior (closure W) = W) {a b c :
   · exact closure_mono hc (by rw [closure_Ioo hbc.ne]; exact left_mem_Icc.2 hbc.le)
   · exact subset_closure (hc ⟨hwb, hw.2⟩)
 
-/-- **Components of a regular open subset of the line.** Distinct connected components of a
-regular open set `W ⊆ ℝ` (`interior (closure W) = W`) have disjoint closures: the intervals making
-up `W` do not share endpoints. -/
+/-- *Components of a regular open subset of the line.* Distinct connected components of a regular
+open set $`W \subseteq \mathbb{R}` ({lean}`interior (closure W) = W`) have disjoint closures: the
+intervals making up {lean}`W` do not share endpoints. -/
 theorem disjoint_closure_connectedComponentIn {W : Set ℝ} (hW : interior (closure W) = W)
     {x y : ℝ} (hxy : connectedComponentIn W x ≠ connectedComponentIn W y) :
     Disjoint (closure (connectedComponentIn W x)) (closure (connectedComponentIn W y)) := by

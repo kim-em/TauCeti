@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy criteria from objective values
 
 A sequence is Cauchy if its objective values converge to a reference value and, for every
-`ε > 0`, a single positive gap above it works for all pairs at distance at least `ε`. A sequence
-is also Cauchy if `dist (u n) (u m) ^ 2 ≤ f n - f m` for `m < n` and a bounded sequence `f`.
+$`\varepsilon > 0`, a single positive gap above it works for all pairs at distance at least
+$`\varepsilon`. A sequence is also Cauchy if $`\operatorname{dist} (u n) (u m)^2 \le f n - f m` for
+$`m < n` and a bounded sequence $`f`.
 
 ## Main results
 
-* `TauCeti.cauchySeq_of_le_max_sub`: the Cauchy criterion for separated pairs.
-* `TauCeti.cauchySeq_of_dist_sq_le_sub`: a sequence whose squared distances are bounded by the
-  increments of a bounded sequence of reals is Cauchy.
+* {forward}`TauCeti.cauchySeq_of_le_max_sub`: the Cauchy criterion for separated pairs.
+* {forward}`TauCeti.cauchySeq_of_dist_sq_le_sub`: a sequence whose squared distances are bounded by
+  the increments of a bounded sequence of reals is Cauchy.
 -/
 
 public section
@@ -30,9 +34,9 @@ namespace TauCeti
 
 variable {X ι : Type*} [PseudoMetricSpace X] [Nonempty ι] [SemilatticeSup ι]
 
-/-- Suppose the objective values converge to `a`. If, for each `ε > 0`, one positive gap
-above `a` bounds the maximum objective from below for every pair at distance at least `ε`,
-then the sequence is Cauchy. -/
+/-- Suppose the objective values converge to {lean}`a`. If, for each $`\varepsilon > 0`, one
+positive gap above {lean}`a` bounds the maximum objective from below for every pair at distance at
+least $`\varepsilon`, then the sequence is Cauchy. -/
 theorem cauchySeq_of_le_max_sub {u : ι → X} {g : ι → ℝ} {a : ℝ}
     (hgap : ∀ ε > 0, ∃ c > 0, ∀ n k, ε ≤ dist (u n) (u k) → c ≤ max (g n) (g k) - a)
     (hlim : Tendsto g atTop (𝓝 a)) : CauchySeq u := by
@@ -43,8 +47,8 @@ theorem cauchySeq_of_le_max_sub {u : ι → X} {g : ι → ℝ} {a : ℝ}
   have hmax : max (g n) (g k) < a + c := max_lt (hN n hn) (hN k hk)
   linarith [hgapc n k hd]
 
-/-- A sequence with `dist (u n) (u m) ^ 2 ≤ f n - f m` for `m < n`, where the real sequence `f`
-is bounded above, is Cauchy. -/
+/-- A sequence with $`\operatorname{dist} (u n) (u m)^2 \le f n - f m` for $`m < n`, where the real
+sequence {lean}`f` is bounded above, is Cauchy. -/
 theorem cauchySeq_of_dist_sq_le_sub {u : ℕ → X} {f : ℕ → ℝ}
     (h : ∀ m n, m < n → dist (u n) (u m) ^ 2 ≤ f n - f m) (hf : BddAbove (Set.range f)) :
     CauchySeq u := by

@@ -8,44 +8,55 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Topology.MetricSpace.TendstoDistZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of metric spaces with uniform charts along an ultrafilter
 
-Let `M i` be metric spaces and `𝒰` an ultrafilter on the index type. Two families of points
-`x i, z i ∈ M i` are *asymptotic* along `𝒰` if `dist (x i) (z i)` tends to zero; this is the
-relation `TauCeti.TendstoDistZero`, imported from `TauCeti.Topology.MetricSpace.TendstoDistZero`.
-The construction identifies admissible families of points under this asymptotic equivalence.
+Let $`M(i)` be metric spaces and $`\mathcal{U}` an ultrafilter on the index type. Two families of
+points $`x i, z i \in M i` are _asymptotic_ along $`\mathcal{U}` if
+$`\operatorname{dist}(x(i), z(i))` tends to zero; this is the relation
+{name}`TauCeti.TendstoDistZero`, imported from
+{module}`TauCeti.Topology.MetricSpace.TendstoDistZero`. The construction identifies admissible
+families of points under this asymptotic equivalence.
 
-A *bi-Lipschitz chart on a ball* of radius `ρ` and constant `C` in a metric space is a map `σ` from
-a normed group which is bi-Lipschitz with constant `C` on the ball `B_ρ(0)`. The image of
-`B_ρ(0)` under `σ` contains the ball of radius `δ` about `σ y` whenever `‖y‖ + C δ ≤ ρ`.
-An `UltralimitAtlas` is a set of admissible families of points, each of which is, for
-`𝒰`-almost every index, the centre of a bi-Lipschitz chart with radius and constant independent
-of the index. The admissible families include the families of chart points with a common
-parameter in the chart ball.
+A _bi-Lipschitz chart on a ball_ of radius $`\rho` and constant $`C` in a metric space is a map
+$`\sigma` from a normed group which is bi-Lipschitz with constant $`C` on the ball $`B_{\rho}(0)`.
+The image of $`B_{\rho}(0)` under $`\sigma` contains the ball of radius $`\delta` about $`\sigma y`
+whenever $`\|y\| + C \delta \le \rho`. An
+{forward (full := TauCeti.UltralimitAtlas)}`UltralimitAtlas` is a set of admissible families of
+points, each of which is, for $`\mathcal{U}`-almost every index, the centre of a bi-Lipschitz chart
+with radius and constant independent of the index. The admissible families include the families of
+chart points with a common parameter in the chart ball.
 
-When the parameter space `V` is proper, the classes of admissible families form a Hausdorff
-charted space modelled on `V`. The parametrization `limitParam x` sends `y` to the class of the
-family `i ↦ σ i y`, and the chart about `x` is its inverse on the ball. Compactness of closed
-parameter balls supplies the ultrafilter limits used to compare charts on their overlaps.
+When the parameter space $`V` is proper, the classes of admissible families form a Hausdorff charted
+space modelled on $`V`. The parametrization {forward}`TauCeti.UltralimitAtlas.limitParam` at $`x`
+sends $`y` to the class of the family $`i \mapsto \sigma i y`, and the chart about $`x` is its
+inverse on the ball. Compactness of closed parameter balls supplies the ultrafilter limits used to
+compare charts on their overlaps.
 
 ## Main definitions
 
-* `TauCeti.IsBiLipschitzChartOnBall`: bi-Lipschitz charts of a metric space.
-* `TauCeti.UltralimitAtlas`: admissible families of points with uniform bi-Lipschitz charts.
-* `TauCeti.UltralimitAtlas.ofParam`: the atlas given by charts defined on the whole normed group.
-* `TauCeti.UltralimitAtlas.Limit`: the classes of admissible families, with a Hausdorff charted
-  space structure when the parameter space is proper.
-* `TauCeti.UltralimitAtlas.limitParam`: the parametrization of the limit about an admissible family.
+* {forward}`TauCeti.IsBiLipschitzChartOnBall`: bi-Lipschitz charts of a metric space.
+* {forward}`TauCeti.UltralimitAtlas`: admissible families of points with uniform bi-Lipschitz
+  charts.
+* {forward}`TauCeti.UltralimitAtlas.ofParam`: the atlas given by charts defined on the whole normed
+  group.
+* {forward}`TauCeti.UltralimitAtlas.Limit`: the classes of admissible families, with a Hausdorff
+  charted space structure when the parameter space is proper.
+* {forward}`TauCeti.UltralimitAtlas.limitParam`: the parametrization of the limit about an
+  admissible family.
 
 ## Main statements
 
-* `TauCeti.UltralimitAtlas.exists_proj_eq_limitParam`: a family eventually within a small distance
-  of a point of a chart lies in that chart.
-* `TauCeti.UltralimitAtlas.instT2Space`: the limit is Hausdorff for a proper parameter space.
-* `TauCeti.UltralimitAtlas.isManifold_of_contDiffOn`: for a proper parameter space, the limit
-  is a `C^n` manifold when the changes of parameters are `C^n`.
+* {forward}`TauCeti.UltralimitAtlas.exists_proj_eq_limitParam`: a family eventually within a small
+  distance of a point of a chart lies in that chart.
+* {forward}`TauCeti.UltralimitAtlas.instT2Space`: the limit is Hausdorff for a proper parameter
+  space.
+* {forward}`TauCeti.UltralimitAtlas.isManifold_of_contDiffOn`: for a proper parameter space, the
+  limit is a $`C^n` manifold when the changes of parameters are $`C^n`.
 -/
 
 public noncomputable section
@@ -57,9 +68,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V]
 
-/-- A map `σ` from a normed group to a metric space is a bi-Lipschitz chart of radius `ρ` and
-constant `C` if it is bi-Lipschitz with constant `C` on `B_ρ(0)` and the image of `B_ρ(0)` under
-`σ` contains the ball of radius `δ` about `σ y` whenever `‖y‖ + C δ ≤ ρ`. -/
+/-- A map {lean}`σ` from a normed group to a metric space is a bi-Lipschitz chart of radius
+{lean}`ρ` and constant {lean}`C` if it is bi-Lipschitz with constant {lean}`C` on $`B_{\rho}(0)` and
+the image of $`B_{\rho}(0)` under {lean}`σ` contains the ball of radius $`\delta` about $`\sigma y`
+whenever $`\|y\| + C \delta \le \rho`. -/
 structure IsBiLipschitzChartOnBall {M : Type*} [PseudoMetricSpace M] (σ : V → M)
     (ρ C : ℝ) : Prop where
   /-- The parameters are controlled by the distance of the image points. -/
@@ -72,10 +84,10 @@ structure IsBiLipschitzChartOnBall {M : Type*} [PseudoMetricSpace M] (σ : V →
   ball_subset : ∀ ⦃y : V⦄ ⦃δ : ℝ⦄, ‖y‖ + C * δ ≤ ρ → ball (σ y) δ ⊆ σ '' ball 0 ρ
 
 /-- A set of admissible families of points in a family of metric spaces, each of which is, for
-almost every index of an ultrafilter, the centre of a bi-Lipschitz chart whose radius and
-constant do not depend on the index. The admissible families must include the families of chart
-points with a common parameter in the chart ball. The charts are only given on their parameter
-balls; see `UltralimitAtlas.ofParam` to construct an atlas from charts defined on the whole normed
+almost every index of an ultrafilter, the centre of a bi-Lipschitz chart whose radius and constant
+do not depend on the index. The admissible families must include the families of chart points with a
+common parameter in the chart ball. The charts are only given on their parameter balls; see
+{forward}`UltralimitAtlas.ofParam` to construct an atlas from charts defined on the whole normed
 group. -/
 structure UltralimitAtlas {ι : Type*} (𝒰 : Ultrafilter ι) (M : ι → Type*)
     [∀ i, PseudoMetricSpace (M i)] (V : Type*) [NormedAddCommGroup V] where
@@ -169,9 +181,9 @@ variable (carrier : Set (∀ i, M i)) (radius : carrier → ℝ) (radius_pos : �
     IsBiLipschitzChartOnBall (σ x i) (radius x) (const x))
   (mem : ∀ x : carrier, ∀ y ∈ ball (0 : V) (radius x), (fun i ↦ σ x i y) ∈ carrier)
 
-/-- The atlas given by charts `σ x i` defined on the whole normed group, which are eventually
-centred at the family `x` and bi-Lipschitz charts on the ball of radius `radius x`. Only their
-values on this ball are used. -/
+/-- The atlas given by charts $`\sigma x i` defined on the whole normed group, which are eventually
+centred at the family $`x` and bi-Lipschitz charts on the ball of radius
+$`\operatorname{radius}(x)`. Only their values on this ball are used. -/
 @[expose, simps]
 def ofParam : UltralimitAtlas 𝒰 M V where
   carrier := carrier
@@ -189,7 +201,8 @@ def ofParam : UltralimitAtlas 𝒰 M V where
     simpa only [image_eq_range] using h.ball_subset hδ
   paramWithin_mem x y := mem x y y.property
 
-/-- The charts of `UltralimitAtlas.ofParam` agree with the given maps on the parameter ball. -/
+/-- The charts of {name}`UltralimitAtlas.ofParam` agree with the given maps on the parameter ball.
+-/
 theorem param_ofParam (x : carrier) (i : ι) {y : V} (hy : y ∈ ball (0 : V) (radius x)) :
     (ofParam carrier radius radius_pos const const_pos σ eventually_zero eventually_chart
       mem).param x i y = σ x i y :=
@@ -249,8 +262,8 @@ theorem lift_proj {α : Sort*} (f : A.carrier → α)
     A.lift f h (A.proj x) = f x :=
   Quotient.lift_mk (s := A.setoid) f h x
 
-/-- The admissible family of the points with parameter `y` in the charts about `x`; outside the
-ball of the chart it is `x` itself. -/
+/-- The admissible family of the points with parameter {lean}`y` in the charts about {lean}`x`;
+outside the ball of the chart it is {lean}`x` itself. -/
 def point (x : A.carrier) (y : V) : A.carrier :=
   open Classical in
   if h : y ∈ ball (0 : V) (A.radius x) then ⟨fun i ↦ A.param x i y, A.param_mem x y h⟩ else x
@@ -384,10 +397,11 @@ private theorem exists_eventually_param_eq (x : A.carrier) {y₀ : V} {δ δ' : 
   rw [heq]
   exact hzi.le
 
-/-- **A family of points eventually close to a point of a chart lies in the chart.** If the
-points of an admissible family `z` are, for almost every index, within `δ'` of the points with
-parameter `y₀` of the charts about `x`, and `δ' < δ` with `‖y₀‖ + C δ` at most the radius, then
-the class of `z` is the point of the limit chart with a parameter within `C δ'` of `y₀`. -/
+/-- *A family of points eventually close to a point of a chart lies in the chart.* If the points of
+an admissible family {lean}`z` are, for almost every index, within {lean}`δ'` of the points with
+parameter {lean}`y₀` of the charts about {lean}`x`, and $`\delta' < \delta` with
+$`\|y_0\| + C \delta` at most the radius, then the class of {lean}`z` is the point of the limit
+chart with a parameter within $`C \delta'` of {lean}`y₀`. -/
 theorem exists_proj_eq_limitParam (x : A.carrier) {y₀ : V} {δ δ' : ℝ}
     (hδ : ‖y₀‖ + A.const x * δ ≤ A.radius x) (hδ' : δ' < δ) (z : A.carrier)
     (hz : ∀ᶠ i in 𝒰, dist (z.val i) (A.param x i y₀) < δ') :
@@ -495,7 +509,7 @@ def core (A : UltralimitAtlas 𝒰 M V) : ChartedSpaceCore V A.Limit where
     rw [chart_symm_trans_chart_source]
     exact continuousOn_chart_symm_trans_chart x x'
 
-/-- The limit carries the topology generated by the charts `A.chart x` about the admissible
+/-- The limit carries the topology generated by the charts {lean}`A.chart` $`x` about the admissible
 families, in which the sources of the charts are open. It is not defined as a quotient topology. -/
 instance instTopologicalSpace (A : UltralimitAtlas 𝒰 M V) : TopologicalSpace A.Limit :=
   A.core.toTopologicalSpace
@@ -596,9 +610,9 @@ instance instT2Space (A : UltralimitAtlas 𝒰 M V) : T2Space A.Limit := by
   rw [dist_comm (x.val i) ((A.point x y).val i)] at htri
   linarith
 
-/-- The limit of an atlas whose changes of parameters are `C^n` is a `C^n` manifold. The
-change of parameters between the charts about `x` and `x'` sends the parameter `y` to the
-parameter `z` when the corresponding points of the limit coincide. -/
+/-- The limit of an atlas whose changes of parameters are $`C^n` is a $`C^n` manifold. The
+change of parameters between the charts about $`x` and $`x'` sends the parameter $`y` to the
+parameter $`z` when the corresponding points of the limit coincide. -/
 theorem isManifold_of_contDiffOn {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 V]
     (n : ℕ∞ω)
     (h : ∀ x x' : A.carrier, ∃ τ : V → V,

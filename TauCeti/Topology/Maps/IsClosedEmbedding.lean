@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Maps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open thickenings along a closed embedding
 
-Let `φ : A → Z` be a closed embedding such that a subset `X` of `Z` together with the image of `φ`
-is all of `Z`, and let `O` be an open subset of `A` containing every point which `φ` sends into
-`X`. Then `X ∪ φ(O)` is open in `Z` (`Topology.IsClosedEmbedding.isOpen_union_image`): its
-complement is the image of the closed set `A ∖ O`. When `Z` is obtained from `X` by attaching `A`
-along the points sent into `X`, this thickens `X` to an open neighbourhood.
+Let $`\varphi : A \to Z` be a closed embedding such that a subset $`X` of $`Z` together with the
+image of $`\varphi` is all of $`Z`, and let $`O` be an open subset of $`A` containing every point
+which $`\varphi` sends into $`X`. Then $`X \cup \varphi(O)` is open in $`Z`
+({forward}`Topology.IsClosedEmbedding.isOpen_union_image`): its complement is the image of the
+closed set $`A \setminus O`. When $`Z` is obtained from $`X` by attaching $`A` along the points sent
+into $`X`, this thickens $`X` to an open neighbourhood.
 -/
 
 public section
@@ -26,10 +30,11 @@ namespace Topology.IsClosedEmbedding
 variable {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z] {O : Set A} {X : Set Z}
   {φ : A → Z}
 
-/-- **The thickening of a subset along a closed embedding is open.** Let `φ : A → Z` be a closed
-embedding such that `X` together with the image of `φ` is all of `Z`, and let `O` be an open subset
-of `A` containing every point which `φ` sends into `X`. Then `X ∪ φ(O)` is open in `Z`: its
-complement is the image of the closed set `A ∖ O`. -/
+/-- *The thickening of a subset along a closed embedding is open.* Let $`\varphi : A \to Z` be a
+closed embedding such that {lean}`X` together with the image of {lean}`φ` is all of {lean}`Z`, and
+let {lean}`O` be an open subset of {lean}`A` containing every point which {lean}`φ` sends into
+{lean}`X`. Then $`X \cup \varphi(O)` is open in {lean}`Z`: its complement is the image of the closed
+set $`A \setminus O`. -/
 theorem isOpen_union_image (hφ : IsClosedEmbedding φ) (hO : IsOpen O)
     (hφX : ∀ a, φ a ∈ X → a ∈ O) (hcover : X ∪ range φ = univ) : IsOpen (X ∪ φ '' O) := by
   have hc : (X ∪ φ '' O)ᶜ = φ '' Oᶜ := by

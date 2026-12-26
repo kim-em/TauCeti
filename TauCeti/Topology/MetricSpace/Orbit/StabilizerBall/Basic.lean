@@ -8,16 +8,20 @@ module
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
+set_option doc.verso true
+
 /-!
 # Stabilizer-invariant metric balls
 
-For an isometric action of `G` on a pseudometric space `X`, the stabilizer of a point
+For an isometric action of $`G` on a pseudometric space $`X`, the stabilizer of a point
 preserves the open ball about it, with the inherited action and metric.
 
 The stabilizer-invariance argument is adapted from
-[`mappingClass_stabilizer_mapsTo_ball`](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/OriginalModuliStabilizerBall.lean#L118)
-in `shuxuezhuyi/lean-low-dimensional-topology`, released under the
-[Apache License, Version 2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
+[mappingClass\_stabilizer\_mapsTo\_ball](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/OriginalModuliStabilizerBall.lean#L118)
+in
+[shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology),
+released under the [Apache License, Version
+2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace MulAction
 variable (G : Type u) {X : Type v} [Group G] [PseudoMetricSpace X] [MulAction G X]
   [IsIsometricSMul G X]
 
-/-- The open ball about `x`, invariant under the stabilizer of `x`. -/
+/-- The open ball about {lean}`x`, invariant under the stabilizer of {lean}`x`. -/
 def stabilizerBall (x : X) (r : ℝ) : SubMulAction (stabilizer G x) X where
   carrier := ball x r
   smul_mem' g y hy := by

@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loop maps of fixed-interval loop spaces
 
-A based map `f : X → Y`, `f x = y`, induces the continuous map of fixed-interval loop spaces
-`Ω f : Path x x → Path y y`, `γ ↦ f ∘ γ` (`ContinuousMap.loopMap`). It sends the constant loop to
-the constant loop, commutes with concatenation of loops, and is functorial in `f`. A loop that is
-pointwise the image under `f` of a loop is its image under `Ω f`
-(`ContinuousMap.eq_loopMap_of_apply`). The constructions here do not involve homotopy groups.
+A based map $`f : X \to Y`, $`f(x) = y`, induces the continuous map of fixed-interval loop spaces
+$`\Omega f : \operatorname{Path}(x, x) \to \operatorname{Path}(y, y)`,
+$`\gamma \mapsto f \circ \gamma` ({forward}`ContinuousMap.loopMap`). It sends the constant loop to
+the constant loop, commutes with concatenation of loops, and is functorial in $`f`. A loop that is
+pointwise the image under $`f` of a loop is its image under $`\Omega f`
+({forward}`ContinuousMap.eq_loopMap_of_apply`). The constructions here do not involve homotopy
+groups.
 
 ## Main definitions
 
-* `ContinuousMap.loopMap`: the map `Path x x → Path y y` of loop spaces induced by a based map.
+* {forward}`ContinuousMap.loopMap`: the map
+  $`\operatorname{Path}(x, x) \to \operatorname{Path}(y, y)` of loop spaces induced by a based map.
 -/
 
 public section
@@ -27,8 +33,8 @@ namespace ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
 
-/-- The map `Path x x → Path y y` of fixed-interval loop spaces induced by a based map `f`,
-`f x = y`: a loop `γ` is sent to `f ∘ γ`. -/
+/-- The map {lean}`Path x x → Path y y` of fixed-interval loop spaces induced by a based map
+{lean}`f`, {lean}`f x = y`: a loop $`\gamma` is sent to $`f \circ \gamma`. -/
 def loopMap (f : C(X, Y)) (hf : f x = y) : C(Path x x, Path y y) where
   toFun γ := (γ.map f.continuous).cast hf.symm hf.symm
   continuous_toFun := continuous_induced_rng.2 <|
@@ -39,8 +45,8 @@ theorem loopMap_apply (f : C(X, Y)) (hf : f x = y) (γ : Path x x) (t : unitInte
     f.loopMap hf γ t = f (γ t) :=
   (rfl)
 
-/-- A loop at `y` that is pointwise the image under `f` of a loop at `x` is its image under the
-loop map. -/
+/-- A loop at {lean}`y` that is pointwise the image under {lean}`f` of a loop at {lean}`x` is its
+image under the loop map. -/
 theorem eq_loopMap_of_apply (f : C(X, Y)) (hf : f x = y) {ℓ : Path y y} {γ : Path x x}
     (h : ∀ t, ℓ t = f (γ t)) : ℓ = f.loopMap hf γ :=
   Path.ext (funext fun t ↦ (h t).trans (loopMap_apply f hf γ t).symm)

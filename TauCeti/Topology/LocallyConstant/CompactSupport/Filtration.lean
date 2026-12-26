@@ -9,52 +9,61 @@ public import TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed
 public import TauCeti.Topology.Sets.CompactOpens
 public import Mathlib.LinearAlgebra.Isomorphisms
 import TauCeti.Topology.Spectral.Prespectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filtration of compactly supported locally constant functions by open subsets
 
-Let `X` be a topological space and `M` an `R`-module. For a subset `U ⊆ X`, the locally constant
-functions `X → M` with compact support that vanish off `U` form a submodule
-`LocallyConstant.compactlySupportedIn R M U` of `LocallyConstant X M`, contained in `C_c^∞(X, M)`
-(`LocallyConstant.compactlySupportedIn_le_compactlySupported`); for `U` open in a Hausdorff space
-it is the image of extension by zero `C_c^∞(U, M) → C_c^∞(X, M)`
-(`LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`).
-A filtration of `X` by open subsets `∅ = U₀ ⊆ U₁ ⊆ ⋯ ⊆ Uₙ = X` therefore gives a filtration of
-`C_c^∞(X, M)` running from `0` to the whole module.
+Let $`X` be a topological space and $`M` an $`R`-module. For a subset $`U \subseteq X`, the locally
+constant functions $`X \to M` with compact support that vanish off $`U` form a submodule
+{forward}`LocallyConstant.compactlySupportedIn` applied to $`R`, $`M` and $`U` of
+{name}`LocallyConstant` from $`X` to $`M`, contained in $`C_c^{\infty}(X, M)`
+({forward}`LocallyConstant.compactlySupportedIn_le_compactlySupported`); for $`U` open in a
+Hausdorff space it is the image of extension by zero $`C_c^{\infty}(U, M) \to C_c^{\infty}(X, M)`
+({forward}`LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`). A filtration of
+$`X` by open subsets $`\emptyset = U_0 \subseteq U_1 \subseteq \cdots \subseteq U_n = X` therefore
+gives a filtration of $`C_c^{\infty}(X, M)` running from $`0` to the whole module.
 
-For open subsets `V` and `W` of an l-space `X` (Hausdorff, locally compact and totally
-disconnected), restriction to the locally closed stratum `W \ V` identifies the successive quotient
-with compact sections on the stratum:
+For open subsets $`V` and $`W` of an l-space $`X` (Hausdorff, locally compact and totally
+disconnected), restriction to the locally closed stratum $`W \setminus V` identifies the successive
+quotient with compact sections on the stratum:
 
-`C_c^∞(X, M)_W / C_c^∞(X, M)_V ≃ C_c^∞(W \ V, M)`.
+$`C_c^{\infty}(X, M)_W / C_c^{\infty}(X, M)_V \simeq C_c^{\infty}(W \setminus V, M)`.
 
-The restriction of a function vanishing off `W` has compact support on `W \ V`, because its support
-meets `W \ V` in its intersection with the closed set `Vᶜ`. The kernel is `C_c^∞(X, M)_V` (inside
-`C_c^∞(X, M)_W`), and restriction is surjective because a compact open subset of the stratum is cut
-out by a compact open subset of `X` contained in `W`
-(`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
+The restriction of a function vanishing off $`W` has compact support on $`W \setminus V`, because
+its support meets $`W \setminus V` in its intersection with the closed set $`V^c`. The kernel is
+$`C_c^{\infty}(X, M)_V` (inside $`C_c^{\infty}(X, M)_W`), and restriction is surjective because a
+compact open subset of the stratum is cut out by a compact open subset of $`X` contained in $`W`
+({name}`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`).
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupportedIn R M U`: compactly supported functions vanishing off `U`.
-* `LocallyConstant.restrictStratum R M hV W`: restriction from `C_c^∞(X, M)_W` to
-  `C_c^∞(W \ V, M)`, for `V` open.
-* `LocallyConstant.stratumEquiv R M hV hW`: the successive quotient
-  `C_c^∞(X, M)_W / C_c^∞(X, M)_V` is `C_c^∞(W \ V, M)`, for `V` and `W` open in an l-space.
+* {forward}`LocallyConstant.compactlySupportedIn` applied to $`R`, $`M` and $`U`: compactly
+  supported functions vanishing off $`U`.
+* {forward}`LocallyConstant.restrictStratum` applied to $`R`, $`M`, hV and $`W`: restriction from
+  $`C_c^{\infty}(X, M)_W` to $`C_c^{\infty}(W \setminus V, M)`, for $`V` open.
+* {forward}`LocallyConstant.stratumEquiv` applied to $`R`, $`M`, hV and hW: the successive quotient
+  $`C_c^{\infty}(X, M)_W / C_c^{\infty}(X, M)_V` is $`C_c^{\infty}(W \setminus V, M)`, for $`V` and
+  $`W` open in an l-space.
 
 ## Main results
 
-* `LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`: `C_c^∞(X, M)_U` is the
-  image of extension by zero from an open `U`.
-* `LocallyConstant.compactlySupportedIn_empty`, `LocallyConstant.compactlySupportedIn_univ`,
-  `LocallyConstant.compactlySupportedIn_monotone`: the filtration starts at `0`, ends at
-  `C_c^∞(X, M)` and is monotone.
-* `LocallyConstant.ker_restrictStratum`, `LocallyConstant.restrictStratum_surjective`: the exact
-  sequence `0 → C_c^∞(X, M)_V → C_c^∞(X, M)_W → C_c^∞(W \ V, M) → 0` for `V ⊆ W`.
+* {forward}`LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`:
+  $`C_c^{\infty}(X, M)_U` is the image of extension by zero from an open $`U`.
+* {forward}`LocallyConstant.compactlySupportedIn_empty`,
+  {forward}`LocallyConstant.compactlySupportedIn_univ`,
+  {forward}`LocallyConstant.compactlySupportedIn_monotone`: the filtration starts at $`0`, ends at
+  $`C_c^{\infty}(X, M)` and is monotone.
+* {forward}`LocallyConstant.ker_restrictStratum`,
+  {forward}`LocallyConstant.restrictStratum_surjective`: the exact sequence
+  $`0 \to C_c^{\infty}(X, M)_V \to C_c^{\infty}(X, M)_W \to C_c^{\infty}(W \setminus V, M) \to 0`
+  for $`V \subseteq W`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.2, Proposition 2, p. 8.
 -/
 
@@ -71,9 +80,10 @@ section Semiring
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R M) in
-/-- The submodule `C_c^∞(X, M)_U` of locally constant functions `X → M` with compact support that
-vanish off `U`. For `U` open in a Hausdorff space it is the image of `C_c^∞(U, M)` under extension
-by zero (`LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`). -/
+/-- The submodule $`C_c^{\infty}(X, M)_U` of locally constant functions $`X \to M` with compact
+support that vanish off {lean}`U`. For {lean}`U` open in a Hausdorff space it is the image of
+$`C_c^{\infty}(U, M)` under extension by zero
+({forward}`LocallyConstant.compactlySupported.range_subtype_comp_extendByZero`). -/
 def compactlySupportedIn (U : Set X) : Submodule R (LocallyConstant X M) where
   carrier := {f | HasCompactSupport f ∧ ∀ x, x ∉ U → f x = 0}
   add_mem' hf hg := ⟨hf.1.add hg.1, fun x hx => by simp [hf.2 x hx, hg.2 x hx]⟩
@@ -85,7 +95,8 @@ theorem mem_compactlySupportedIn {U : Set X} {f : LocallyConstant X M} :
     f ∈ compactlySupportedIn R M U ↔ HasCompactSupport f ∧ ∀ x, x ∉ U → f x = 0 :=
   Iff.rfl
 
-/-- A function lies in `C_c^∞(X, M)_U` exactly when it has compact support contained in `U`. -/
+/-- A function lies in $`C_c^{\infty}(X, M)_U` exactly when it has compact support contained in
+{lean}`U`. -/
 theorem mem_compactlySupportedIn_iff_support_subset {U : Set X} {f : LocallyConstant X M} :
     f ∈ compactlySupportedIn R M U ↔ HasCompactSupport f ∧ support f ⊆ U := by
   rw [mem_compactlySupportedIn, support_subset_iff']
@@ -123,14 +134,15 @@ theorem compactlySupportedIn_inter (U V : Set X) :
   · exact hV.2 x fun hxV => hx ⟨hxU, hxV⟩
   · exact hU.2 x hxU
 
-/-- The indicator `1_K • m` of a compact open set `K ⊆ U` lies in `C_c^∞(X, M)_U`. -/
+/-- The indicator $`1_K \cdot m` of a compact open set $`K \subseteq U` lies in
+$`C_c^{\infty}(X, M)_U`. -/
 theorem compactOpenIndicator_mem_compactlySupportedIn [T2Space X] {U : Set X} {K : CompactOpens X}
     (hKU : (K : Set X) ⊆ U) (m : M) : compactOpenIndicator K m ∈ compactlySupportedIn R M U :=
   ⟨mem_compactlySupported.1 (compactOpenIndicator_mem_compactlySupported (R := R) K m),
     fun _ hx => compactOpenIndicator_of_notMem (fun h => hx (hKU h)) m⟩
 
-/-- For an open subset `U` of a Hausdorff space, `C_c^∞(X, M)_U` is the image of extension by zero
-`C_c^∞(U, M) → C_c^∞(X, M)`. -/
+/-- For an open subset {lean}`U` of a Hausdorff space, $`C_c^{\infty}(X, M)_U` is the image of
+extension by zero $`C_c^{\infty}(U, M) \to C_c^{\infty}(X, M)`. -/
 theorem compactlySupported.range_subtype_comp_extendByZero [T2Space X] {U : Set X} (hU : IsOpen U) :
     LinearMap.range ((compactlySupported R X M).subtype ∘ₗ
       compactlySupported.extendByZero R M hU) = compactlySupportedIn R M U := by
@@ -150,8 +162,9 @@ section Stratum
 
 variable {V S : Set X}
 
-/-- The restriction of a function in `C_c^∞(X, M)_W` to the stratum `W \ V` has compact support,
-as the support meets `W \ V` in its intersection with the closed set `Vᶜ`. -/
+/-- The restriction of a function in $`C_c^{\infty}(X, M)_W` to the stratum {lean}`W \ V` has
+compact support, as the support meets {lean}`W \ V` in its intersection with the closed set $`V^c`.
+-/
 theorem hasCompactSupport_comap_stratum (hV : IsOpen V) {W : Set X} (hS : S = W \ V)
     (f : compactlySupportedIn R M W) :
     HasCompactSupport ((f : LocallyConstant X M).comap
@@ -170,7 +183,7 @@ theorem hasCompactSupport_comap_stratum (hV : IsOpen V) {W : Set X} (hS : S = W 
   exact (hasCompactSupport_iff_isCompact_support.1 f.property.1).inter_right hV.isClosed_compl
 
 variable (R M) in
-/-- Restriction from `C_c^∞(X, M)_W` to the stratum `W \ V`, for `V` open. -/
+/-- Restriction from $`C_c^{\infty}(X, M)_W` to the stratum {lean}`W \ V`, for {lean}`V` open. -/
 def restrictStratum (hV : IsOpen V) (W : Set X) (hS : S = W \ V) :
     compactlySupportedIn R M W →ₗ[R] compactlySupported R S M where
   toFun f := ⟨(f : LocallyConstant X M).comap ⟨Subtype.val, continuous_subtypeVal⟩,
@@ -185,7 +198,8 @@ theorem restrictStratum_apply (hV : IsOpen V) {W : Set X} (hS : S = W \ V)
       (f : LocallyConstant X M) x := by
   simp [restrictStratum]
 
-/-- The kernel of restriction from `C_c^∞(X, M)_W` to the stratum `W \ V` is `C_c^∞(X, M)_V`. -/
+/-- The kernel of restriction from $`C_c^{\infty}(X, M)_W` to the stratum {lean}`W \ V` is
+$`C_c^{\infty}(X, M)_V`. -/
 theorem ker_restrictStratum (hV : IsOpen V) (W : Set X) (hS : S = W \ V) :
     LinearMap.ker (restrictStratum R M hV W hS) =
       (compactlySupportedIn R M V).comap (compactlySupportedIn R M W).subtype := by
@@ -203,9 +217,10 @@ theorem ker_restrictStratum (hV : IsOpen V) (W : Set X) (hS : S = W \ V) :
   · intro hf
     exact compactlySupported.ext fun x => by simpa using hf.2 x x.property.2
 
-/-- In an l-space, restriction from `C_c^∞(X, M)_W` to the stratum `W \ V` is surjective for `W`
-open. A compact open subset of the stratum is cut out by a compact open subset of `X` contained in
-`W`, so the spanning indicators `1_K • m` of `C_c^∞(W \ V, M)` are restrictions. -/
+/-- In an l-space, restriction from $`C_c^{\infty}(X, M)_W` to the stratum {lean}`W \ V` is
+surjective for {lean}`W` open. A compact open subset of the stratum is cut out by a compact open
+subset of {lean}`X` contained in {lean}`W`, so the spanning indicators $`1_K \cdot m` of
+$`C_c^{\infty}(W \setminus V, M)` are restrictions. -/
 theorem restrictStratum_surjective [T2Space X] [WeaklyLocallyCompactSpace X]
     [TotallyDisconnectedSpace X] (hV : IsOpen V) {W : Set X} (hW : IsOpen W)
     (hS : S = W \ V) : Surjective (restrictStratum R M hV W hS) := by
@@ -226,8 +241,9 @@ variable [Ring R] [AddCommGroup M] [Module R M] [T2Space X] [WeaklyLocallyCompac
   [TotallyDisconnectedSpace X] {V W S : Set X}
 
 variable (R M) in
-/-- **The successive quotients of the support filtration**: for open subsets `V` and `W` of an
-l-space, restriction identifies `C_c^∞(X, M)_W / C_c^∞(X, M)_V` with `C_c^∞(W \ V, M)`. -/
+/-- *The successive quotients of the support filtration*: for open subsets {lean}`V` and {lean}`W`
+of an l-space, restriction identifies $`C_c^{\infty}(X, M)_W / C_c^{\infty}(X, M)_V` with
+$`C_c^{\infty}(W \setminus V, M)`. -/
 noncomputable def stratumEquiv (hV : IsOpen V) (hW : IsOpen W) (hS : S = W \ V) :
     (compactlySupportedIn R M W ⧸
         (compactlySupportedIn R M V).comap (compactlySupportedIn R M W).subtype) ≃ₗ[R]

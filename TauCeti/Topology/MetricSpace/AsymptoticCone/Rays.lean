@@ -12,6 +12,8 @@ public import TauCeti.Topology.MetricSpace.Length.Ray
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Compactness of based minimizing rays
 
@@ -109,8 +111,8 @@ theorem dist_rayExtension_base (γ : basedMinimizingRays p) {t : ℝ} (ht : 0 �
   rw [dist_comm, rayExtension_def, dist_apply_of_mem_basedMinimizingRays γ.property,
     Real.coe_toNNReal t ht]
 
-/-- At radius `r` on a ray rescaled by `L`, the distance from the basepoint divided by `L`
-equals `r`. -/
+/-- At radius {lean}`r` on a ray rescaled by {lean}`L`, the distance from the basepoint divided by
+{lean}`L` equals {lean}`r`. -/
 theorem dist_rayExtension_base_mul_div (γ : basedMinimizingRays p)
     (r : ℝ≥0) {L : ℝ} (hL : 0 < L) :
     dist p (rayExtension γ (r * L)) / L = r := by
@@ -129,7 +131,7 @@ theorem dist_rayExtension_mul_zero_div (γ η : basedMinimizingRays p)
   rw [dist_comm]
   exact dist_rayExtension_zero_mul_div η γ r hL
 
-/-- Source points reached at nonnegative radii on based rays at scale `L`. -/
+/-- Source points reached at nonnegative radii on based rays at scale {lean}`L`. -/
 def asymptoticConeSourceRayRange (p : X) (L : ℝ) : Set X :=
   range (fun a : ℝ≥0 × basedMinimizingRays p ↦ rayExtension a.2 (a.1 * L))
 

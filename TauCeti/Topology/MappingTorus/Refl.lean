@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Topology.MappingTorus.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mapping torus of the identity
 
-The mapping torus of the identity of a space `F` is the product `F × S¹`: the cylinder `F × ℝ`
-modulo the translations `(x, t) ↦ (x, t + n)` is `F × (ℝ / ℤ)`. The homeomorphism
-`TauCeti.MappingTorus.reflHomeomorph` sends the class of `(x, t)` to `(x, t mod 1)`. Its second
-coordinate is the projection `TauCeti.MappingTorus.proj` to the circle, and it sends the fibre
-inclusion `TauCeti.MappingTorus.incl` to the inclusion `x ↦ (x, 0)` of `F` at `0`. Reading the
-circle as the unit circle `Circle` of `ℂ`, `TauCeti.MappingTorus.reflCircleHomeomorph` identifies
-the mapping torus with `S¹ × F`, and the fibre inclusion with the inclusion `y ↦ (1, y)`.
+The mapping torus of the identity of a space $`F` is the product $`F \times S^1`: the cylinder
+$`F \times \mathbb{R}` modulo the translations $`(x, t) \mapsto (x, t + n)` is
+$`F \times (\mathbb{R} / \mathbb{Z})`. The homeomorphism
+{forward}`TauCeti.MappingTorus.reflHomeomorph` sends the class of $`(x, t)` to $`(x, t \bmod 1)`.
+Its second coordinate is the projection {name}`TauCeti.MappingTorus.proj` to the circle, and it
+sends the fibre inclusion {name}`TauCeti.MappingTorus.incl` to the inclusion $`x \mapsto (x, 0)` of
+$`F` at $`0`. Reading the circle as the unit circle {name}`Circle` of $`\mathbb{C}`,
+{forward}`TauCeti.MappingTorus.reflCircleHomeomorph` identifies the mapping torus with
+$`S^1 \times F`, and the fibre inclusion with the inclusion $`y \mapsto (1, y)`.
 
 Through it, the theory of mapping tori, in particular the Wang sequence, applies to products with
 a circle.
 
 ## Main definitions
 
-* `TauCeti.MappingTorus.reflHomeomorph`: the homeomorphism
-  `MappingTorus (Homeomorph.refl F) ≃ₜ F × UnitAddCircle`.
-* `TauCeti.MappingTorus.reflFiberProj`: the projection onto `F`, the first coordinate of
-  `reflHomeomorph`.
-* `TauCeti.MappingTorus.reflCircleHomeomorph`: the homeomorphism
-  `MappingTorus (Homeomorph.refl F) ≃ₜ Circle × F`.
+* {forward}`TauCeti.MappingTorus.reflHomeomorph`: the homeomorphism from the mapping torus
+  of {name}`Homeomorph.refl` on $`F` to $`F` times {name}`UnitAddCircle`.
+* {forward}`TauCeti.MappingTorus.reflFiberProj`: the projection onto $`F`, the first coordinate of
+  {forward (full := TauCeti.MappingTorus.reflHomeomorph)}`reflHomeomorph`.
+* {forward}`TauCeti.MappingTorus.reflCircleHomeomorph`: the homeomorphism from the mapping
+  torus of {name}`Homeomorph.refl` on $`F` to {name}`Circle` times $`F`.
 -/
 
 public section
@@ -45,7 +50,8 @@ private theorem refl_zpow_apply (n : ℤ) (x : F) : (Homeomorph.refl F ^ n) x = 
   -- The identity homeomorphism is the unit of the group `F ≃ₜ F`.
   rw [show Homeomorph.refl F = 1 from rfl, one_zpow, Homeomorph.one_apply]
 
-/-- The projection `[x, t] ↦ x` of the mapping torus of the identity onto its fibre `F`. -/
+/-- The projection $`[x, t] \mapsto x` of the mapping torus of the identity onto its fibre
+{lean}`F`. -/
 def reflFiberProj : C(MappingTorus (Homeomorph.refl F), F) :=
   ⟨lift (Homeomorph.refl F) Prod.fst fun n x _ ↦ refl_zpow_apply n x,
     continuous_lift _ _ continuous_fst⟩
@@ -54,7 +60,9 @@ def reflFiberProj : C(MappingTorus (Homeomorph.refl F), F) :=
 theorem reflFiberProj_mk (x : F) (t : ℝ) : reflFiberProj (mk (Homeomorph.refl F) x t) = x :=
   lift_mk _ _ _ x t
 
-/-- The map `MappingTorus (Homeomorph.refl F) → F × UnitAddCircle`, `[x, t] ↦ (x, t mod 1)`. -/
+/-- The map {lean}`MappingTorus (Homeomorph.refl F) → F × UnitAddCircle`,
+$`[x, t] \mapsto (x, t \bmod 1)`.
+-/
 private def reflToProd (z : MappingTorus (Homeomorph.refl F)) : F × UnitAddCircle :=
   (reflFiberProj z, proj _ z)
 
@@ -89,9 +97,9 @@ private theorem isOpenMap_reflToProd : IsOpenMap (reflToProd (F := F)) := by
   exact (IsOpenMap.id.prodMap QuotientAddGroup.isOpenMap_coe) _
     (hU.preimage (continuous_mk (Homeomorph.refl F)))
 
-/-- **The mapping torus of the identity is the product with the circle**: the homeomorphism
-`MappingTorus (Homeomorph.refl F) ≃ₜ F × UnitAddCircle` sending the class of `(x, t)` to
-`(x, t mod 1)`. -/
+/-- *The mapping torus of the identity is the product with the circle*: the homeomorphism
+{lean}`MappingTorus (Homeomorph.refl F) ≃ₜ F × UnitAddCircle` sending the class of $`(x, t)` to
+$`(x, t \bmod 1)`. -/
 def reflHomeomorph : MappingTorus (Homeomorph.refl F) ≃ₜ F × UnitAddCircle :=
   (Equiv.ofBijective reflToProd bijective_reflToProd).toHomeomorphOfContinuousOpen
     (reflFiberProj.continuous.prodMk (continuous_proj _)) isOpenMap_reflToProd
@@ -106,7 +114,7 @@ theorem reflHomeomorph_symm_apply (x : F) (t : ℝ) :
     reflHomeomorph.symm (x, (t : UnitAddCircle)) = mk (Homeomorph.refl F) x t := by
   rw [Homeomorph.symm_apply_eq, reflHomeomorph_mk]
 
-/-- The second coordinate of `reflHomeomorph` is the projection of the mapping torus to the
+/-- The second coordinate of {name}`reflHomeomorph` is the projection of the mapping torus to the
 circle. -/
 @[simp]
 theorem snd_reflHomeomorph (z : MappingTorus (Homeomorph.refl F)) :
@@ -114,7 +122,7 @@ theorem snd_reflHomeomorph (z : MappingTorus (Homeomorph.refl F)) :
   obtain ⟨⟨x, t⟩, rfl⟩ := mk_surjective _ z
   simp
 
-/-- The first coordinate of `reflHomeomorph` is the projection of the mapping torus onto its
+/-- The first coordinate of {name}`reflHomeomorph` is the projection of the mapping torus onto its
 fibre. -/
 @[simp]
 theorem fst_reflHomeomorph (z : MappingTorus (Homeomorph.refl F)) :
@@ -122,12 +130,12 @@ theorem fst_reflHomeomorph (z : MappingTorus (Homeomorph.refl F)) :
   obtain ⟨⟨x, t⟩, rfl⟩ := mk_surjective _ z
   simp
 
-/-- `reflHomeomorph` sends the fibre inclusion to the inclusion of `F` at `0`. -/
+/-- {name}`reflHomeomorph` sends the fibre inclusion to the inclusion of {lean}`F` at $`0`. -/
 theorem reflHomeomorph_incl (x : F) : reflHomeomorph (incl (Homeomorph.refl F) x) = (x, 0) := by
   simp
 
-/-- The mapping torus of the identity of `F` is `S¹ × F`, with the circle the unit circle `Circle`
-of `ℂ` and the fibre at `1`. -/
+/-- The mapping torus of the identity of {lean}`F` is $`S^1 \times F`, with the circle the unit
+circle {name}`Circle` of $`\mathbb{C}` and the fibre at $`1`. -/
 def reflCircleHomeomorph : MappingTorus (Homeomorph.refl F) ≃ₜ Circle × F :=
   reflHomeomorph.trans ((Homeomorph.prodComm F UnitAddCircle).trans
     ((AddCircle.homeomorphCircle one_ne_zero).prodCongr (Homeomorph.refl F)))
@@ -144,13 +152,13 @@ theorem reflCircleHomeomorph_symm_apply (x : F) (t : ℝ) :
       mk (Homeomorph.refl F) x t := by
   rw [Homeomorph.symm_apply_eq, reflCircleHomeomorph_mk]
 
-/-- `reflCircleHomeomorph` sends the fibre inclusion to the inclusion of `F` at `1`. -/
+/-- {name}`reflCircleHomeomorph` sends the fibre inclusion to the inclusion of {lean}`F` at $`1`. -/
 theorem reflCircleHomeomorph_incl (x : F) :
     reflCircleHomeomorph (incl (Homeomorph.refl F) x) = (1, x) := by
   simp
 
-/-- The fibre inclusion of the mapping torus of the identity is, through `reflCircleHomeomorph`,
-the inclusion `y ↦ (1, y)` of `F` in `S¹ × F`. -/
+/-- The fibre inclusion of the mapping torus of the identity is, through
+{name}`reflCircleHomeomorph`, the inclusion $`y \mapsto (1, y)` of {lean}`F` in $`S^1 \times F`. -/
 theorem reflCircleHomeomorph_comp_incl :
     (reflCircleHomeomorph (F := F)).toContinuousMap.comp
         (incl (Homeomorph.refl F)) =

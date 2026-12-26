@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions on a connected space
 
-On a connected topological space `X`, every locally constant function `X → Y` is constant, and
-since `X` is nonempty the constant value is uniquely determined. Thus `LocallyConstant.const X`
-is a bijection `Y ≃ LocallyConstant X Y`, and upgrades to multiplicative, additive, and ring
-equivalences whenever `Y` carries the corresponding algebraic structure.
+On a connected topological space $`X`, every locally constant function $`X \to Y` is constant, and
+since $`X` is nonempty the constant value is uniquely determined. Thus {name}`LocallyConstant.const`
+applied to $`X` is a bijection $`Y \simeq \operatorname{LocallyConstant}(X, Y)`, and upgrades to
+multiplicative, additive, and ring equivalences whenever $`Y` carries the corresponding algebraic
+structure.
 
 ## Main definitions
 
-* `LocallyConstant.constEquiv`: `Y ≃ LocallyConstant X Y` on a connected space `X`.
-* `LocallyConstant.constMulEquiv` and `LocallyConstant.constAddEquiv`: the multiplicative and
-  additive equivalences.
-* `LocallyConstant.constLinearEquiv`: `Y ≃ₗ[R] LocallyConstant X Y` for an `R`-module `Y`.
-* `LocallyConstant.constRingEquiv`: `Y ≃+* LocallyConstant X Y` for a type `Y` with addition
-  and multiplication.
+* {forward}`LocallyConstant.constEquiv`: $`Y \simeq \operatorname{LocallyConstant}(X, Y)` on a
+  connected space $`X`.
+* {forward}`LocallyConstant.constMulEquiv` and {forward}`LocallyConstant.constAddEquiv`: the
+  multiplicative and additive equivalences.
+* {forward}`LocallyConstant.constLinearEquiv`: an $`R`-linear equivalence
+  $`Y \simeq_{R} \operatorname{LocallyConstant}(X, Y)` for an $`R`-module $`Y`.
+* {forward}`LocallyConstant.constRingEquiv`: $`Y \simeq_{+*} \operatorname{LocallyConstant}(X, Y)`
+  for a type $`Y` with addition and multiplication.
 
 ## Main results
 
-* `LocallyConstant.comap_bijective_of_connectedSpace`: pulling back along a continuous map between
-  connected spaces is a bijection on locally constant functions.
+* {forward}`LocallyConstant.comap_bijective_of_connectedSpace`: pulling back along a continuous map
+  between connected spaces is a bijection on locally constant functions.
 -/
 
 public section
@@ -37,7 +43,7 @@ namespace LocallyConstant
 variable (X Y : Type*) [TopologicalSpace X] [ConnectedSpace X]
 
 /-- On a connected space, every locally constant function is constant, giving an equivalence
-between `Y` and `LocallyConstant X Y`. -/
+between {lean}`Y` and {lean}`LocallyConstant X Y`. -/
 noncomputable def constEquiv : Y ≃ LocallyConstant X Y where
   toFun := const X
   invFun f := f (Classical.arbitrary X)
@@ -52,8 +58,8 @@ theorem constEquiv_symm_apply (f : LocallyConstant X Y) (x : X) :
     (constEquiv X Y).symm f = f x :=
   f.apply_eq_of_preconnectedSpace _ x
 
-/-- On a connected space, constant functions identify `Y` multiplicatively with
-`LocallyConstant X Y`. -/
+/-- On a connected space, constant functions identify {lean}`Y` multiplicatively with
+{lean}`LocallyConstant X Y`. -/
 @[to_additive
 /-- On a connected space, constant functions identify `Y` additively with
 `LocallyConstant X Y`. -/]
@@ -70,8 +76,8 @@ theorem constMulEquiv_symm_apply [Mul Y] (f : LocallyConstant X Y) (x : X) :
     (constMulEquiv X Y).symm f = f x :=
   constEquiv_symm_apply X Y f x
 
-/-- On a connected space, constant functions identify an `R`-module `Y` linearly with
-`LocallyConstant X Y`. -/
+/-- On a connected space, constant functions identify an {lean}`R`-module {lean}`Y` linearly with
+{lean}`LocallyConstant X Y`. -/
 noncomputable def constLinearEquiv (R : Type*) [Semiring R] [AddCommMonoid Y] [Module R Y] :
     Y ≃ₗ[R] LocallyConstant X Y where
   toAddEquiv := constAddEquiv X Y
@@ -86,7 +92,8 @@ theorem constLinearEquiv_symm_apply (R : Type*) [Semiring R] [AddCommMonoid Y] [
     (f : LocallyConstant X Y) (x : X) : (constLinearEquiv X Y R).symm f = f x :=
   constEquiv_symm_apply X Y f x
 
-/-- On a connected space, constant functions give a ring equivalence `Y ≃+* LocallyConstant X Y`. -/
+/-- On a connected space, constant functions give a ring equivalence
+{lean}`Y ≃+* LocallyConstant X Y`. -/
 noncomputable def constRingEquiv [Add Y] [Mul Y] : Y ≃+* LocallyConstant X Y where
   toEquiv := constEquiv X Y
   map_mul' _ _ := rfl

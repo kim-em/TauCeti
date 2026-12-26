@@ -9,49 +9,55 @@ public import TauCeti.Topology.MappingTorus.Interval
 public import TauCeti.Topology.MappingTorus.Section
 public import TauCeti.Topology.PathSpace.Seamed.Isotopy
 import TauCeti.Topology.Instances.AddCircle.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping tori along an ambient isotopy
 
-Let `Φ` be an ambient isotopy of `F` (`TauCeti.AmbientIsotopy`), with time-`t` homeomorphisms
-`Φ_t` and `Φ_0 = id`, and let `φ, ψ : F ≃ₜ F` with `ψ = Φ_1 ∘ φ`. Then the mapping tori of `φ` and
-of `ψ` are homeomorphic over the circle, by
+Let $`\Phi` be an ambient isotopy of $`F` ({name}`TauCeti.AmbientIsotopy`), with time-$`t`
+homeomorphisms $`\Phi_t` and $`\Phi_0 = id`, and let $`\varphi, \psi : F \simeq_{t} F` with
+$`\psi = \Phi_1 \circ \varphi`. Then the mapping tori of $`\varphi` and of $`\psi` are homeomorphic
+over the circle, by
 
-`[x, t] ↦ [Φ_t x, t]`,  `t ∈ [0, 1]`
+$`[x, t] \mapsto [\Phi_t x, t]`,  $`t \in [0, 1]`
 
-(`TauCeti.MappingTorus.isotopyHomeomorph`). On the closed-interval model
-`(F × [0, 1]) / ((x, 0) ∼ (φ x, 1))` (`TauCeti.IntervalMappingTorus`) this is well defined because
-the glued pair `(x, 0) ∼ (φ x, 1)` goes to `(x, 0)` and `(Φ_1 (φ x), 1) = (ψ x, 1)`, which are glued
-in the mapping torus of `ψ`. The inverse moves `[y, t]` by the inverse isotopy.
+({forward}`TauCeti.MappingTorus.isotopyHomeomorph`). On the closed-interval model
+$`(F \times [0, 1]) / ((x, 0) \sim (\varphi x, 1))` ({name}`TauCeti.IntervalMappingTorus`) this is
+well defined because the glued pair $`(x, 0) \sim (\varphi x, 1)` goes to $`(x, 0)` and
+$`(\Phi_1 (\varphi x), 1) = (\psi x, 1)`, which are glued in the mapping torus of $`\psi`. The
+inverse moves $`[y, t]` by the inverse isotopy.
 
-The homeomorphism is the identity on the fibre over `0` and lies over the identity of the circle
-(`TauCeti.MappingTorus.proj_isotopyHomeomorph`). It is the map of mapping tori under which the
-section of a `φ`-seamed path `γ` goes to the section of the `ψ`-seamed path `t ↦ Φ_t (γ t)`
-(`TauCeti.SeamedPath.isotopyHomeomorph`):
-`TauCeti.SeamedPath.sectionHomeomorph_isotopyHomeomorph_apply`, and on free loops
-`TauCeti.SeamedPath.sectionLoop_isotopyHomeomorph`. So a loop of `φ`-seamed paths and its
-transport along the isotopy sweep out tori that correspond under this homeomorphism.
+The homeomorphism is the identity on the fibre over $`0` and lies over the identity of the circle
+({forward}`TauCeti.MappingTorus.proj_isotopyHomeomorph`). It is the map of mapping tori under which
+the section of a $`\varphi`-seamed path $`\gamma` goes to the section of the $`\psi`-seamed path
+$`t \mapsto \Phi_t(\gamma(t))` ({name}`TauCeti.SeamedPath.isotopyHomeomorph`):
+{forward}`TauCeti.SeamedPath.sectionHomeomorph_isotopyHomeomorph_apply`, and on free loops
+{forward}`TauCeti.SeamedPath.sectionLoop_isotopyHomeomorph`. So a loop of $`\varphi`-seamed paths
+and its transport along the isotopy sweep out tori that correspond under this homeomorphism.
 
 ## Main definitions
 
-* `TauCeti.MappingTorus.isotopyHomeomorph Φ h`: the homeomorphism `[x, t] ↦ [Φ_t x, t]` from the
-  mapping torus of `φ` to that of `ψ`, for `h : ∀ x, Φ_1 (φ x) = ψ x`.
+* {forward}`TauCeti.MappingTorus.isotopyHomeomorph` applied to $`\Phi` and $`h`: the homeomorphism
+  $`[x, t] \mapsto [\Phi_t x, t]` from the mapping torus of $`\varphi` to that of $`\psi`, for
+  $`h : \forall x,\ \Phi_1(\varphi(x)) = \psi(x)`.
 
 ## Main results
 
-* `TauCeti.MappingTorus.isotopyHomeomorph_mk`, `TauCeti.MappingTorus.isotopyHomeomorph_symm_mk`:
-  the homeomorphism moves `[x, t]`, `t ∈ [0, 1]`, by the isotopy at time `t`, and its inverse by
-  the inverse isotopy.
-* `TauCeti.MappingTorus.proj_isotopyHomeomorph`: it lies over the identity of the circle.
-* `TauCeti.SeamedPath.sectionHomeomorph_isotopyHomeomorph_apply`,
-  `TauCeti.SeamedPath.sectionLoop_isotopyHomeomorph`: it carries the section of a seamed path to
-  the section of its transport along the isotopy.
+* {forward}`TauCeti.MappingTorus.isotopyHomeomorph_mk`,
+  {forward}`TauCeti.MappingTorus.isotopyHomeomorph_symm_mk`: the homeomorphism moves $`[x, t]`,
+  $`t \in [0, 1]`, by the isotopy at time $`t`, and its inverse by the inverse isotopy.
+* {forward}`TauCeti.MappingTorus.proj_isotopyHomeomorph`: it lies over the identity of the circle.
+* {forward}`TauCeti.SeamedPath.sectionHomeomorph_isotopyHomeomorph_apply`,
+  {forward}`TauCeti.SeamedPath.sectionLoop_isotopyHomeomorph`: it carries the section of a seamed
+  path to the section of its transport along the isotopy.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2, for the mapping
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2, for the mapping
   torus.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8, for isotopies.
 -/
 
@@ -67,8 +73,8 @@ variable {F : Type*} [TopologicalSpace F] (Φ : AmbientIsotopy F) {φ ψ : F ≃
 
 namespace MappingTorus
 
-/-- The map `[x, t] ↦ [Φ_t x, t]` of closed-interval models of mapping tori, when
-`Φ_1 ∘ φ = ψ`. -/
+/-- The map $`[x, t] \mapsto [\Phi_t x, t]` of closed-interval models of mapping tori, when
+$`\Phi_1 \circ \varphi = \psi`. -/
 private def intervalIsotopyMap (h : ∀ x, Φ.final (φ x) = ψ x) :
     C(IntervalMappingTorus φ, IntervalMappingTorus ψ) where
   toFun := IntervalMappingTorus.lift φ
@@ -84,10 +90,11 @@ private theorem intervalIsotopyMap_mk (h : ∀ x, Φ.final (φ x) = ψ x) (x : F
       IntervalMappingTorus.mk ψ (Φ.toContinuousMap (t, x)) t :=
   IntervalMappingTorus.lift_mk φ _ _ x t
 
-/-- **Mapping tori along an ambient isotopy.** For an ambient isotopy `Φ` of `F` and homeomorphisms
-`φ, ψ` of `F` with `Φ_1 ∘ φ = ψ`, moving the point `[x, t]`, `t ∈ [0, 1]`, of the mapping torus of
-`φ` by the isotopy at time `t`, `[x, t] ↦ [Φ_t x, t]`, is a homeomorphism onto the mapping torus of
-`ψ`. Its inverse moves `[y, t]` by the inverse isotopy. -/
+/-- *Mapping tori along an ambient isotopy.* For an ambient isotopy {lean}`Φ` of {lean}`F` and
+homeomorphisms $`\varphi, \psi` of {lean}`F` with $`\Phi_1 \circ \varphi = \psi`, moving the point
+$`[x, t]`, $`t \in [0, 1]`, of the mapping torus of {lean}`φ` by the isotopy at time $`t`,
+$`[x, t] \mapsto [\Phi_t x, t]`, is a homeomorphism onto the mapping torus of {lean}`ψ`. Its inverse
+moves $`[y, t]` by the inverse isotopy. -/
 def isotopyHomeomorph (h : ∀ x, Φ.final (φ x) = ψ x) : MappingTorus φ ≃ₜ MappingTorus ψ :=
   (IntervalMappingTorus.homeomorphMappingTorus φ).symm.trans <|
     (Homeomorph.mk
@@ -103,8 +110,8 @@ def isotopyHomeomorph (h : ∀ x, Φ.final (φ x) = ψ x) : MappingTorus φ ≃�
       (intervalIsotopyMap Φ.symm (Φ.symm_final_of_final h)).continuous).trans
     (IntervalMappingTorus.homeomorphMappingTorus ψ)
 
-/-- The homeomorphism `Y_φ ≃ₜ Y_ψ` along the isotopy sends `[x, t]`, for a time `t` in `[0, 1]`, to
-`[Φ_t x, t]`. -/
+/-- The homeomorphism $`Y_\varphi \simeq_{t} Y_\psi` along the isotopy sends $`[x, t]`, for a time
+{lean}`t` in $`[0, 1]`, to $`[\Phi_t x, t]`. -/
 @[simp]
 theorem isotopyHomeomorph_mk (h : ∀ x, Φ.final (φ x) = ψ x) (x : F) (t : I) :
     isotopyHomeomorph Φ h (mk φ x t) = mk ψ (Φ.toContinuousMap (t, x)) t := by
@@ -112,14 +119,14 @@ theorem isotopyHomeomorph_mk (h : ∀ x, Φ.final (φ x) = ψ x) (x : F) (t : I)
     IntervalMappingTorus.homeomorphMappingTorus_symm_mk, Homeomorph.homeomorph_mk_coe,
     Equiv.coe_fn_mk, intervalIsotopyMap_mk, IntervalMappingTorus.homeomorphMappingTorus_mk]
 
-/-- The inverse of the homeomorphism `Y_φ ≃ₜ Y_ψ` along the isotopy sends `[y, t]`, for a time `t`
-in `[0, 1]`, to `[Φ_t⁻¹ y, t]`. -/
+/-- The inverse of the homeomorphism $`Y_\varphi \simeq_{t} Y_\psi` along the isotopy sends
+$`[y, t]`, for a time {lean}`t` in $`[0, 1]`, to $`[\Phi_t^{-1} y, t]`. -/
 @[simp]
 theorem isotopyHomeomorph_symm_mk (h : ∀ x, Φ.final (φ x) = ψ x) (y : F) (t : I) :
     (isotopyHomeomorph Φ h).symm (mk ψ y t) = mk φ (Φ.symm.toContinuousMap (t, y)) t := by
   rw [Homeomorph.symm_apply_eq, isotopyHomeomorph_mk, AmbientIsotopy.apply_symm_apply_slice]
 
-/-- **The homeomorphism along the isotopy lies over the circle**: it keeps the circle coordinate. -/
+/-- *The homeomorphism along the isotopy lies over the circle*: it keeps the circle coordinate. -/
 @[simp]
 theorem proj_isotopyHomeomorph (h : ∀ x, Φ.final (φ x) = ψ x) (z : MappingTorus φ) :
     proj ψ (isotopyHomeomorph Φ h z) = proj φ z := by
@@ -134,9 +141,9 @@ namespace SeamedPath
 
 open MappingTorus
 
-/-- **The section of a seamed path transported along an isotopy.** The section of the `ψ`-seamed
-path `t ↦ Φ_t (γ t)` passes at `θ` through the image under `Y_φ ≃ₜ Y_ψ` of the point of the
-section of `γ` at `θ`. -/
+/-- *The section of a seamed path transported along an isotopy.* The section of the {lean}`ψ`-seamed
+path $`t \mapsto \Phi_t(\gamma(t))` passes at {lean}`θ` through the image under
+$`Y_\varphi \simeq_{t} Y_\psi` of the point of the section of {lean}`γ` at {lean}`θ`. -/
 theorem sectionHomeomorph_isotopyHomeomorph_apply (h : ∀ x, Φ.final (φ x) = ψ x)
     (γ : SeamedPath φ) (θ : UnitAddCircle) :
     (sectionHomeomorph ψ (SeamedPath.isotopyHomeomorph Φ h γ)).val θ =
@@ -147,8 +154,8 @@ theorem sectionHomeomorph_isotopyHomeomorph_apply (h : ∀ x, Φ.final (φ x) = 
   rw [ht, sectionHomeomorph_apply, sectionHomeomorph_apply, isotopyHomeomorph_apply,
     MappingTorus.isotopyHomeomorph_mk]
 
-/-- **The free loop of a seamed path transported along an isotopy** is the image under
-`Y_φ ≃ₜ Y_ψ` of the free loop of the seamed path. -/
+/-- *The free loop of a seamed path transported along an isotopy* is the image under
+$`Y_\varphi \simeq_{t} Y_\psi` of the free loop of the seamed path. -/
 theorem sectionLoop_isotopyHomeomorph (h : ∀ x, Φ.final (φ x) = ψ x) (γ : SeamedPath φ) :
     sectionLoop ψ (SeamedPath.isotopyHomeomorph Φ h γ) =
       (MappingTorus.isotopyHomeomorph Φ h).toContinuousMap.comp (sectionLoop φ γ) := by

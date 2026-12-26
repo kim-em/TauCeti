@@ -8,36 +8,45 @@ module
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of pseudometric spaces: neighborhoods and nested balls
 
 In a product of pseudometric spaces, a property holds eventually for the product filter
-`𝓝 x ×ˢ 𝓝[s] t` exactly when it holds on a box of points `(y, τ)` with `dist y x < δ`, `τ ∈ s`
-and `dist τ t < δ` (`Metric.eventually_nhds_prod_nhdsWithin_iff`). This is the form of
-`Metric.eventually_nhds_prod_iff` in which the second filter is also given by a distance bound,
-as used for functions of a space variable and a time variable restricted to an interval.
+$`\mathcal{N}(x) \times^{s} \mathcal{N}_{s}(t)` exactly when it holds on a box of points
+$`(y, \tau)` with $`\operatorname{dist} y x < \delta`, $`\tau \in s` and
+$`\operatorname{dist} \tau t < \delta` ({forward}`Metric.eventually_nhds_prod_nhdsWithin_iff`). This
+is the form of {name}`Metric.eventually_nhds_prod_iff` in which the second filter is also given by a
+distance bound, as used for functions of a space variable and a time variable restricted to an
+interval.
 
-A map of `X × F` preserving the first coordinate, injective on each product `V i ×ˢ ball c (r i)`
-of a set with a ball about a common centre, is injective on their union, since over each point of
-`X` these balls are nested (`TauCeti.injOn_biUnion_prod_ball`).
+A map of $`X \times F` preserving the first coordinate, injective on each product
+$`V(i) \times \operatorname{ball}(c, r(i))` of a set with a ball about a common centre, is injective
+on their union, since over each point of $`X` these balls are nested
+({forward}`TauCeti.injOn_biUnion_prod_ball`).
 
-In `ℝ × ℝ` with the sup distance, every point is within `1 / 2` of the integer point obtained by
-rounding its coordinates (`Prod.dist_round_le`), so the open unit balls about the integer points
-cover the plane. A ball of radius `r` about `w` lies in the half-space `s ≥ σ` once
-`σ ≤ w.1 - r` (`Prod.ball_subset_Ici_prod`), which is how balls are kept inside half-cylinders
-that exhaust a cylinder: if `σₙ → -∞`, every ball eventually lies in the half-spaces `s ≥ σₙ`
-(`Filter.Tendsto.eventually_ball_subset_Ici_prod`). In the same way balls are kept inside bands
-`σ ≤ s ≤ τ` (`Prod.ball_subset_Icc_prod`), and if moreover `τₙ → ∞`, every ball eventually lies in
-the bands `σₙ ≤ s ≤ τₙ` (`Filter.Tendsto.eventually_ball_subset_Icc_prod`), as for long necks.
+In $`\mathbb{R} \times \mathbb{R}` with the sup distance, every point is within $`1 / 2` of the
+integer point obtained by rounding its coordinates ({forward}`Prod.dist_round_le`), so the open unit
+balls about the integer points cover the plane. A ball of radius $`r` about $`w` lies in the
+half-space $`s \ge \sigma` once $`\sigma \le w_1 - r` ({forward}`Prod.ball_subset_Ici_prod`), which
+is how balls are kept inside half-cylinders that exhaust a cylinder: if $`\sigma_n \to -\infty`,
+every ball eventually lies in the half-spaces $`s \ge \sigma_n`
+({forward}`Filter.Tendsto.eventually_ball_subset_Ici_prod`). In the same way balls are kept inside
+bands $`\sigma \le s \le \tau` ({forward}`Prod.ball_subset_Icc_prod`), and if moreover
+$`\tau_n \to \infty`, every ball eventually lies in the bands $`\sigma_n \le s \le \tau_n`
+({forward}`Filter.Tendsto.eventually_ball_subset_Icc_prod`), as for long necks.
 
-A neighbourhood of `(t, x)` in a product contains every point `(s, y)` with `dist s t < r` and
-`y ∈ ball x r` for small `r > 0`, and `r` can be chosen so that a function continuous at `x` also
-moves by less than a given `δ` on that ball (`TauCeti.exists_pos_forall_mem_of_mem_nhds`).
+A neighbourhood of $`(t, x)` in a product contains every point $`(s, y)` with
+$`\operatorname{dist}(s, t) < r` and $`y \in \operatorname{ball}(x, r)` for small $`r > 0`, and $`r`
+can be chosen so that a function continuous at $`x` also moves by less than a given $`\delta` on
+that ball ({forward}`TauCeti.exists_pos_forall_mem_of_mem_nhds`).
 
-Over a compact space `S`, a property holds near the zero section `{q | q.2 = 0}` of `S × V`, for a
-seminormed group `V`, exactly when it holds on `S × {‖v‖ < δ}` for some uniform radius `δ > 0`
-(`TauCeti.eventually_nhdsSet_snd_eq_zero_iff`).
+Over a compact space $`S`, a property holds near the zero section $`\{q \mid q_2 = 0\}` of
+$`S \times V`, for a seminormed group $`V`, exactly when it holds on $`S \times \{\|v\| < \delta\}`
+for some uniform radius $`\delta > 0` ({forward}`TauCeti.eventually_nhdsSet_snd_eq_zero_iff`).
 -/
 
 public section
@@ -49,8 +58,9 @@ namespace Metric
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- A property holds eventually near `x` and near `t` within `s` if and only if it holds on a box
-`dist y x < δ`, `τ ∈ s`, `dist τ t < δ`. -/
+/-- A property holds eventually near {lean}`x` and near {lean}`t` within {lean}`s` if and only if it
+holds on a box $`\operatorname{dist} y x < \delta`, $`\tau \in s`,
+$`\operatorname{dist} \tau t < \delta`. -/
 theorem eventually_nhds_prod_nhdsWithin_iff {P : X × Y → Prop} {x : X} {s : Set Y} {t : Y} :
     (∀ᶠ p in 𝓝 x ×ˢ 𝓝[s] t, P p) ↔
       ∃ δ > 0, ∀ y, dist y x < δ → ∀ τ ∈ s, dist τ t < δ → P (y, τ) := by
@@ -61,29 +71,31 @@ theorem eventually_nhds_prod_nhdsWithin_iff {P : X × Y → Prop} {x : X} {s : S
 
 end Metric
 
-/-- Every point `y` of `ℝ × ℝ` is within `1 / 2` of the integer point `(round y.1, round y.2)`,
-for the sup distance. -/
+/-- Every point {lean}`y` of $`\mathbb{R} \times \mathbb{R}` is within $`1 / 2` of the integer point
+{lean}`(round y.1, round y.2)`, for the sup distance. -/
 theorem Prod.dist_round_le (y : ℝ × ℝ) : dist y ((round y.1 : ℝ), (round y.2 : ℝ)) ≤ 1 / 2 := by
   rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq]
   exact max_le (abs_sub_round _) (abs_sub_round _)
 
-/-- In `ℝ × Y`, with the sup distance, the ball of radius `r` about `w` lies in the half-space
-`[σ, ∞) × Y` as soon as `σ ≤ w.1 - r`. -/
+/-- In $`\mathbb{R} \times Y`, with the sup distance, the ball of radius {lean}`r` about {lean}`w`
+lies in the half-space $`[\sigma, \infty) \times Y` as soon as {lean}`σ ≤ w.1 - r`. -/
 theorem Prod.ball_subset_Ici_prod {Y : Type*} [PseudoMetricSpace Y] {σ r : ℝ} {w : ℝ × Y}
     (h : σ ≤ w.1 - r) : Metric.ball w r ⊆ Ici σ ×ˢ univ := by
   intro y hy
   rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq] at hy
   exact ⟨mem_Ici.2 (h.trans (sub_lt_comm.1 (abs_sub_lt_iff.1 hy.1).2).le), mem_univ _⟩
 
-/-- If `σ` tends to `-∞` along `l`, then eventually along `l` the ball of radius `r` about `w` in
-`ℝ × Y`, with the sup distance, lies in the half-space `[σ n, ∞) × Y`. -/
+/-- If {lean}`σ` tends to $`-\infty` along {lean}`l`, then eventually along {lean}`l` the ball of
+radius {lean}`r` about {lean}`w` in $`\mathbb{R} \times Y`, with the sup distance, lies in the
+half-space $`[\sigma n, \infty) \times Y`. -/
 theorem Filter.Tendsto.eventually_ball_subset_Ici_prod {α Y : Type*} [PseudoMetricSpace Y]
     {l : Filter α} {σ : α → ℝ} (hσ : Tendsto σ l atBot) (w : ℝ × Y) (r : ℝ) :
     ∀ᶠ n in l, Metric.ball w r ⊆ Ici (σ n) ×ˢ univ :=
   (hσ.eventually_le_atBot (w.1 - r)).mono fun _ ↦ Prod.ball_subset_Ici_prod
 
-/-- In `ℝ × Y`, with the sup distance, the ball of radius `r` about `w` lies in the band
-`[σ, τ] × Y` as soon as `σ ≤ w.1 - r` and `w.1 + r ≤ τ`. -/
+/-- In $`\mathbb{R} \times Y`, with the sup distance, the ball of radius {lean}`r` about {lean}`w`
+lies in the band $`[\sigma, \tau] \times Y` as soon as {lean}`σ ≤ w.1 - r` and {lean}`w.1 + r ≤ τ`.
+-/
 theorem Prod.ball_subset_Icc_prod {Y : Type*} [PseudoMetricSpace Y] {σ τ r : ℝ} {w : ℝ × Y}
     (hσ : σ ≤ w.1 - r) (hτ : w.1 + r ≤ τ) : Metric.ball w r ⊆ Icc σ τ ×ˢ univ := by
   intro y hy
@@ -91,8 +103,9 @@ theorem Prod.ball_subset_Icc_prod {Y : Type*} [PseudoMetricSpace Y] {σ τ r : �
   obtain ⟨h₁, h₂⟩ := abs_sub_lt_iff.1 hy.1
   exact ⟨⟨by linarith, by linarith⟩, mem_univ _⟩
 
-/-- If `σ` tends to `-∞` and `τ` to `∞` along `l`, then eventually along `l` the ball of radius `r`
-about `w` in `ℝ × Y`, with the sup distance, lies in the band `[σ n, τ n] × Y`. -/
+/-- If {lean}`σ` tends to $`-\infty` and {lean}`τ` to $`\infty` along {lean}`l`, then eventually
+along {lean}`l` the ball of radius {lean}`r` about {lean}`w` in $`\mathbb{R} \times Y`, with the sup
+distance, lies in the band $`[\sigma n, \tau n] \times Y`. -/
 theorem Filter.Tendsto.eventually_ball_subset_Icc_prod {α Y : Type*} [PseudoMetricSpace Y]
     {l : Filter α} {σ τ : α → ℝ} (hσ : Tendsto σ l atBot) (hτ : Tendsto τ l atTop) (w : ℝ × Y)
     (r : ℝ) : ∀ᶠ n in l, Metric.ball w r ⊆ Icc (σ n) (τ n) ×ˢ univ :=
@@ -105,9 +118,10 @@ section Neighbourhood
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- **Small product balls in a neighbourhood.** If `N` is a neighbourhood of `(t, x)` in `X × Y`
-and `g : Y → ℝ` is continuous at `x`, then for some `r > 0` every `(s, y)` with `dist s t < r` and
-`y ∈ ball x r` lies in `N` and has `g y - g x ∈ (-δ, δ)`. -/
+/-- *Small product balls in a neighbourhood.* If {lean}`N` is a neighbourhood of $`(t, x)` in
+$`X \times Y` and $`g : Y \to \mathbb{R}` is continuous at {lean}`x`, then for some $`r > 0` every
+$`(s, y)` with $`\operatorname{dist}(s, t) < r` and $`y \in \operatorname{ball}(x, r)` lies in
+{lean}`N` and has $`g y - g x \in (-\delta, \delta)`. -/
 theorem exists_pos_forall_mem_of_mem_nhds {N : Set (X × Y)} {t : X} {x : Y} (hN : N ∈ 𝓝 (t, x))
     {g : Y → ℝ} (hg : ContinuousAt g x) {δ : ℝ} (hδ : 0 < δ) :
     ∃ r > 0, ∀ s y, dist s t < r → y ∈ Metric.ball x r → (s, y) ∈ N ∧ g y - g x ∈ Ioo (-δ) δ := by
@@ -122,8 +136,9 @@ theorem exists_pos_forall_mem_of_mem_nhds {N : Set (X × Y)} {t : X} {x : Y} (hN
 
 end Neighbourhood
 
-/-- **A uniform normal radius around the zero section.** Over a compact space `S`, a property holds
-near the zero section of `S × V` exactly when it holds on `S × {‖v‖ < δ}` for some `δ > 0`. -/
+/-- *A uniform normal radius around the zero section.* Over a compact space {lean}`S`, a property
+holds near the zero section of $`S \times V` exactly when it holds on $`S \times \{\|v\| < \delta\}`
+for some $`\delta > 0`. -/
 theorem eventually_nhdsSet_snd_eq_zero_iff {S V : Type*} [TopologicalSpace S] [CompactSpace S]
     [SeminormedAddCommGroup V] {P : S × V → Prop} :
     (∀ᶠ q in 𝓝ˢ {q : S × V | q.2 = 0}, P q) ↔ ∃ δ > 0, ∀ x v, ‖v‖ < δ → P (x, v) := by
@@ -139,10 +154,10 @@ theorem eventually_nhdsSet_snd_eq_zero_iff {S V : Type*} [TopologicalSpace S] [C
 variable {ι X F F' : Type*} [PseudoMetricSpace F] {Φ : X × F → X × F'} {U : Set ι}
   {V : ι → Set X} {c : F} {r : ι → ℝ}
 
-/-- A map of `X × F` preserving the first coordinate on the union of the products
-`V i ×ˢ ball c (r i)`, `i ∈ U`, and injective on each of them, is injective on their union: over
-each point of `X` the balls are nested, so two points with the same image lie in the product with
-the larger ball. -/
+/-- A map of $`X \times F` preserving the first coordinate on the union of the products
+$`V(i) \times \operatorname{ball}(c, r(i))`, $`i \in U`, and injective on each of them, is injective
+on their union: over each point of {lean}`X` the balls are nested, so two points with the same image
+lie in the product with the larger ball. -/
 theorem injOn_biUnion_prod_ball
     (hΦ : ∀ z ∈ ⋃ i ∈ U, V i ×ˢ Metric.ball c (r i), (Φ z).1 = z.1)
     (hinj : ∀ i ∈ U, InjOn Φ (V i ×ˢ Metric.ball c (r i))) :

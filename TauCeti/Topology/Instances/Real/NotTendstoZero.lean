@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Tactic.Push
 
+set_option doc.verso true
+
 /-!
 # Subsequences separated from zero
 

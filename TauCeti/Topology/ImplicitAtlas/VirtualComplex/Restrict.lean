@@ -7,41 +7,51 @@ module
 
 public import TauCeti.Topology.ImplicitAtlas.PartialComplex.Restrict
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The virtual cochain complex of a restricted implicit atlas
 
-Let `𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` be the restriction of an implicit
-atlas `𝒜` on `X` to a subthickening `C_I ⊆ X_I` over `Y ⊆ X`, with regular loci `R_I ⊆ C_I`, such
-as a transverse cut (`TauCeti.ImplicitAtlas.Core.transverseCut`) or the fiber product
-`Z = X₁ ×_M X₂` of two implicit atlases inside their product (`TauCeti.ImplicitAtlas.fiberProd`).
-The inclusion of deformation pairs `ι : D^𝒞_(I,J,B) → D^𝒜_(I,J,B)` induces maps of the partial
-virtual complexes `R^𝒞_IJ ⟶ R^𝒜_IJ` that commute with the weighted interval arrows
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`). This file assembles them into a map
-of the virtual cochain complexes, the flag totals of the partial complexes
-(`TauCeti.ImplicitAtlas.Core.virtualComplex`).
+Let $`\mathcal{C}`, obtained by {name}`TauCeti.ImplicitAtlas.Core.restrictRegLocus` with $`hR` from
+{name}`TauCeti.ImplicitAtlas.Core.restrictThickening` of $`\mathcal{A}` with $`hC`, $`Y`, $`hY`, be
+the restriction of an implicit atlas $`\mathcal{A}` on $`X` to a subthickening $`C_I \subseteq X_I`
+over $`Y \subseteq X`, with regular loci $`R_I \subseteq C_I`, such as a transverse cut
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.Core.transverseCut`)
+or the fiber product $`Z = X_1 \times_M X_2` of two implicit atlases inside their product
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.fiberProd`).
+The inclusion of deformation pairs $`\iota : D^{\mathcal{C}}_{I,J,B} \to D^{\mathcal{A}}_{I,J,B}`
+induces maps of the partial virtual complexes
+$`R^{\mathcal{C}}_{IJ} \longrightarrow R^{\mathcal{A}}_{IJ}` that commute with the weighted interval
+arrows ({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`). This file assembles them
+into a map of the virtual cochain complexes, the flag totals of the partial complexes
+({name}`TauCeti.ImplicitAtlas.Core.virtualComplex`).
 
-* **The diagrams.** For each compact `K ⊆ Y`, the maps of partial complexes form a map of interval
-  diagrams from the partial virtual complexes of `K` for `𝒞` to those of `K`, read in `X`, for `𝒜`,
-  in chain degrees, naturally in `K`
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagramInclusion`).
-* **The virtual complexes.** Taking flag totals gives a map of K-presheaves on `Y`
-  `C_vir^𝒞(−; B) ⟶ C_vir^𝒜(−; B)`, from the virtual complex of `𝒞` to the pullback along `Y → X`
-  of that of `𝒜` (`TauCeti.ImplicitAtlas.Core.virtualComplexInclusion`). It restricts on the top
-  partial complexes `R_BB` to their inclusion
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexTopι_comp_virtualComplexInclusion`).
-* **The whole spaces.** For compact `X` and `Y`, the maps of the partial complexes of the whole
-  spaces give a map `C_vir^𝒞(Y; B) ⟶ C_vir^𝒜(X; B)`
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop`). Followed by the restriction of
-  `C_vir^𝒜(−; B)` from `X` to `Y`, it is the component at `Y` of the map of K-presheaves
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_map`). Its commutation with the
-  global traces, the input of the fiber-product property of virtual classes, is in
-  `TauCeti.Topology.ImplicitAtlas.Trace.Restrict`.
+* *The diagrams.* For each compact $`K \subseteq Y`, the maps of partial complexes form a map of
+  interval diagrams from the partial virtual complexes of $`K` for $`\mathcal{C}` to those of $`K`,
+  read in $`X`, for $`\mathcal{A}`, in chain degrees, naturally in $`K`
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagramInclusion`).
+* *The virtual complexes.* Taking flag totals gives a map of K-presheaves on $`Y`
+  $`C_{\mathrm{vir}}^{\mathcal{C}}(-; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(-; B)`, from
+  the virtual complex of $`\mathcal{C}` to the pullback along $`Y \to X` of that of $`\mathcal{A}`
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusion`). It restricts on the top partial
+  complexes $`R_{BB}` to their inclusion
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexTopι_comp_virtualComplexInclusion`).
+* *The whole spaces.* For compact $`X` and $`Y`, the maps of the partial complexes of the whole
+  spaces give a map
+  $`C_{\mathrm{vir}}^{\mathcal{C}}(Y; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)`
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop`). Followed by the restriction of
+  $`C_{\mathrm{vir}}^{\mathcal{A}}(-; B)` from $`X` to $`Y`, it is the component at $`Y` of the map
+  of K-presheaves ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_map`). Its
+  commutation with the global traces, the input of the fiber-product property of virtual classes, is
+  in {module -checked}`TauCeti.Topology.ImplicitAtlas.Trace.Restrict`.
 
-Both virtual complexes are formed with the same virtual dimension `d`: this is Pardon's raw
+Both virtual complexes are formed with the same virtual dimension $`d`: this is Pardon's raw
 reindexing, a chain map with the unshifted boundary. The comparison with the virtual complex of the
-product in its own virtual dimension `d₁ + d₂`, which raises the cochain degree by the codimension
-`n` of the diagonal, is in `TauCeti.Topology.ImplicitAtlas.VirtualComplex.Codimension`.
+product in its own virtual dimension $`d_1 + d_2`, which raises the cochain degree by the
+codimension $`n` of the diagonal, is in
+{module -checked}`TauCeti.Topology.ImplicitAtlas.VirtualComplex.Codimension`.
 
 ## References
 
@@ -77,13 +87,14 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {C : ∀ I : Finset A, Set 
 
 /-! ### The diagrams of partial virtual complexes -/
 
-/-- **The inclusion of the diagrams of partial virtual complexes** of the restriction `𝒞` of `𝒜`
-to a subthickening with regular loci `R_I`, for a finite set `B` of indices: for each compact
-`K ⊆ Y`, the map of interval diagrams in chain degrees from the partial virtual complexes
-`R^𝒞_IJ(K)` to the `R^𝒜_IJ(K)`, with `K` read as a compact set of `X`
-(`TopCat.KPresheaf.pullback`), given on each interval `I ⊆ J ⊆ B` by the inclusion of partial
-virtual complexes (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`). It commutes with
-the interval arrows because the inclusion does, with the same weights. -/
+/-- *The inclusion of the diagrams of partial virtual complexes* of the restriction $`\mathcal{C}`
+of {lean}`𝒜` to a subthickening with regular loci $`R_I`, for a finite set {lean}`B` of indices: for
+each compact $`K \subseteq Y`, the map of interval diagrams in chain degrees from the partial
+virtual complexes $`R^{\mathcal{C}}_{IJ}(K)` to the $`R^{\mathcal{A}}_{IJ}(K)`, with $`K` read as a
+compact set of {lean}`X` ({name}`TopCat.KPresheaf.pullback`), given on each interval
+$`I \subseteq J \subseteq B` by the inclusion of partial virtual complexes
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`). It commutes with the interval
+arrows because the inclusion does, with the same weights. -/
 def partialVirtualChainDiagramInclusion (B : Finset A) :
     ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).partialVirtualChainDiagram k hΓ d B ⟶
       (TopCat.KPresheaf.pullback (TopCat.ofHom (ContinuousMap.subtypeVal Y))).obj
@@ -108,8 +119,9 @@ def partialVirtualChainDiagramInclusion (B : Finset A) :
 
 variable {k hΓ d}
 
-/-- The component of the inclusion of diagrams at a compact `K ⊆ Y` and an interval `I ⊆ J` is the
-inclusion of partial virtual complexes `R^𝒞_IJ(K) ⟶ R^𝒜_IJ(K)` in chain degrees. -/
+/-- The component of the inclusion of diagrams at a compact $`K \subseteq Y` and an interval
+$`I \subseteq J` is the inclusion of partial virtual complexes
+$`R^{\mathcal{C}}_{IJ}(K) \longrightarrow R^{\mathcal{A}}_{IJ}(K)` in chain degrees. -/
 @[simp]
 theorem partialVirtualChainDiagramInclusion_app_app (B : Finset A)
     (K : (Compacts (TopCat.of Y))ᵒᵖ) (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
@@ -123,12 +135,14 @@ theorem partialVirtualChainDiagramInclusion_app_app (B : Finset A)
 
 variable (k hΓ d)
 
-/-- **The inclusion of virtual cochain complexes** `C_vir^𝒞(K; B) ⟶ C_vir^𝒜(K; B)` of the
-restriction `𝒞` of `𝒜` to a subthickening with regular loci `R_I`, for a finite set `B` of indices
-and compact sets `K ⊆ Y`, read as compact sets of `X` through the pullback of K-presheaves along
-`Y → X` (`TopCat.KPresheaf.pullback`): the map of flag totals induced by the inclusions of the
-partial virtual complexes `R^𝒞_IJ(K) ⟶ R^𝒜_IJ(K)`, extended to cochain degrees. Both complexes are
-formed with the same virtual dimension `d`. -/
+/-- *The inclusion of virtual cochain complexes*
+$`C_{\mathrm{vir}}^{\mathcal{C}}(K; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(K; B)` of the
+restriction $`\mathcal{C}` of {lean}`𝒜` to a subthickening with regular loci $`R_I`, for a finite
+set {lean}`B` of indices and compact sets $`K \subseteq Y`, read as compact sets of {lean}`X`
+through the pullback of K-presheaves along $`Y \to X` ({name}`TopCat.KPresheaf.pullback`): the map
+of flag totals induced by the inclusions of the partial virtual complexes
+$`R^{\mathcal{C}}_{IJ}(K) \longrightarrow R^{\mathcal{A}}_{IJ}(K)`, extended to cochain degrees.
+Both complexes are formed with the same virtual dimension {lean}`d`. -/
 def virtualComplexInclusion (B : Finset A) :
     ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).virtualComplex k hΓ d B ⟶
       (TopCat.KPresheaf.pullback (TopCat.ofHom (ContinuousMap.subtypeVal Y))).obj
@@ -141,9 +155,9 @@ def virtualComplexInclusion (B : Finset A) :
 
 variable {k hΓ d}
 
-/-- The component at `K` of the inclusion of virtual cochain complexes is the extension to cochain
-degrees of the map of flag totals induced by the inclusion of the diagrams of partial virtual
-complexes of `K`. -/
+/-- The component at {lean}`K` of the inclusion of virtual cochain complexes is the extension to
+cochain degrees of the map of flag totals induced by the inclusion of the diagrams of partial
+virtual complexes of {lean}`K`. -/
 theorem virtualComplexInclusion_app (B : Finset A) (K : (Compacts (TopCat.of Y))ᵒᵖ) :
     (virtualComplexInclusion hR k hΓ d B).app K =
       HomologicalComplex.extendMap
@@ -151,10 +165,11 @@ theorem virtualComplexInclusion_app (B : Finset A) (K : (Compacts (TopCat.of Y))
         (ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))) :=
   (rfl)
 
-/-- **The inclusion of virtual cochain complexes restricts to the inclusion of the top partial
-complexes**: on the summand `R^𝒞_BB` of the one-vertex flag `(B)`
-(`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`), it is the inclusion of partial virtual
-complexes `R^𝒞_BB ⟶ R^𝒜_BB` followed by the summand `R^𝒜_BB` of `C_vir^𝒜(−; B)`. -/
+/-- *The inclusion of virtual cochain complexes restricts to the inclusion of the top partial
+complexes*: on the summand $`R^{\mathcal{C}}_{BB}` of the one-vertex flag $`(B)`
+({name}`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`), it is the inclusion of partial virtual
+complexes $`R^{\mathcal{C}}_{BB} \longrightarrow R^{\mathcal{A}}_{BB}` followed by the summand
+$`R^{\mathcal{A}}_{BB}` of $`C_{\mathrm{vir}}^{\mathcal{A}}(-; B)`. -/
 @[reassoc]
 theorem virtualComplexTopι_comp_virtualComplexInclusion (B : Finset A) :
     ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).virtualComplexTopι k hΓ d B ≫
@@ -185,11 +200,11 @@ theorem virtualComplexTopι_comp_virtualComplexInclusion (B : Finset A) :
 variable [CompactSpace X] [CompactSpace Y]
 
 variable (k hΓ d) in
-/-- **The inclusion of the diagrams of partial virtual complexes of the whole spaces**: the map of
-interval diagrams in chain degrees from the partial virtual complexes `R^𝒞_IJ(Y)` to the
-`R^𝒜_IJ(X)`, for compact `X` and `Y`, given on each interval by the inclusion of the partial
-virtual complexes of the whole spaces
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`). -/
+/-- *The inclusion of the diagrams of partial virtual complexes of the whole spaces*: the map of
+interval diagrams in chain degrees from the partial virtual complexes $`R^{\mathcal{C}}_{IJ}(Y)` to
+the $`R^{\mathcal{A}}_{IJ}(X)`, for compact {lean}`X` and {lean}`Y`, given on each interval by the
+inclusion of the partial virtual complexes of the whole spaces
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`). -/
 def partialVirtualChainDiagramInclusionTop (B : Finset A) :
     (((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).partialVirtualChainDiagram k hΓ d B).obj
         (op ⊤) ⟶
@@ -204,8 +219,9 @@ def partialVirtualChainDiagramInclusionTop (B : Finset A) :
       (partialVirtualComplexInclusionTop_comp_partialVirtualComplexArrow_app hR hΓ _ _ _
         _).symm).trans (HomologicalComplex.restrictionMap_comp ..)
 
-/-- The component of the inclusion of the diagrams of the whole spaces at an interval `I ⊆ J` is the
-inclusion `R^𝒞_IJ(Y) ⟶ R^𝒜_IJ(X)` in chain degrees. -/
+/-- The component of the inclusion of the diagrams of the whole spaces at an interval
+$`I \subseteq J` is the inclusion $`R^{\mathcal{C}}_{IJ}(Y) \longrightarrow R^{\mathcal{A}}_{IJ}(X)`
+in chain degrees. -/
 @[simp]
 theorem partialVirtualChainDiagramInclusionTop_app (B : Finset A)
     (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
@@ -216,12 +232,13 @@ theorem partialVirtualChainDiagramInclusionTop_app (B : Finset A)
   (rfl)
 
 variable (k hΓ d) in
-/-- **The inclusion of the virtual cochain complexes of the whole spaces**
-`C_vir^𝒞(Y; B) ⟶ C_vir^𝒜(X; B)`, for compact `X` and `Y`: the map of flag totals induced by the
-inclusions of the partial virtual complexes of the whole spaces, extended to cochain degrees.
-Followed by the restriction of `C_vir^𝒜(−; B)` from `X` to `Y`, it is the component at `Y` of the
-inclusion of virtual cochain complexes
-(`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_map`). -/
+/-- *The inclusion of the virtual cochain complexes of the whole spaces*
+$`C_{\mathrm{vir}}^{\mathcal{C}}(Y; B) \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)`, for
+compact {lean}`X` and {lean}`Y`: the map of flag totals induced by the inclusions of the partial
+virtual complexes of the whole spaces, extended to cochain degrees. Followed by the restriction of
+$`C_{\mathrm{vir}}^{\mathcal{A}}(-; B)` from {lean}`X` to {lean}`Y`, it is the component at
+{lean}`Y` of the inclusion of virtual cochain complexes
+({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexInclusionTop_comp_map`). -/
 def virtualComplexInclusionTop (B : Finset A) :
     (((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).virtualComplex k hΓ d B).obj (op ⊤) ⟶
       (𝒜.virtualComplex k hΓ d B).obj (op ⊤) :=
@@ -239,9 +256,10 @@ theorem virtualComplexInclusionTop_def (B : Finset A) :
   (rfl)
 
 /-- The inclusion of the virtual cochain complexes of the whole spaces, followed by the restriction
-of `C_vir^𝒜(−; B)` from `X` to the image of `Y`, is the component at `Y` of the inclusion of
-virtual cochain complexes: on every partial complex both are induced by the inclusion of
-deformation spaces (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`). -/
+of $`C_{\mathrm{vir}}^{\mathcal{A}}(-; B)` from {lean}`X` to the image of {lean}`Y`, is the
+component at {lean}`Y` of the inclusion of virtual cochain complexes: on every partial complex both
+are induced by the inclusion of deformation spaces
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`). -/
 theorem virtualComplexInclusionTop_comp_map (B : Finset A) :
     virtualComplexInclusionTop hR k hΓ d B ≫ (𝒜.virtualComplex k hΓ d B).map (opHomOfLE le_top) =
       (virtualComplexInclusion hR k hΓ d B).app (op ⊤) := by

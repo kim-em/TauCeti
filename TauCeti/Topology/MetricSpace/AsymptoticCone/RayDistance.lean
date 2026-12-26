@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Rays
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic distance between minimizing rays
@@ -32,9 +35,9 @@ namespace TauCeti
 
 variable {X : Type*} [MetricSpace X] {p : X}
 
-/-- The distance between points at radii `s ≤ a` and `t ≤ b` on two based rays
+/-- The distance between points at radii $`s \le a` and $`t \le b` on two based rays
 is at least the corresponding distance in the Euclidean triangle with endpoint
-radii `a, b`. This is the corresponding-side Toponogov inequality for
+radii $`a, b`. This is the corresponding-side Toponogov inequality for
 nonnegative curvature restricted to based rays. -/
 def RayComparison (p : X) : Prop :=
   ∀ γ η : basedMinimizingRays p, ∀ a b : ℝ, 0 < a → 0 < b →
@@ -67,8 +70,8 @@ theorem exists_homogeneous_basedRay_distance_limit (hcomparison : RayComparison 
     (fun s hs ↦ by rw [rayExtension_zero, dist_comm, dist_rayExtension_base η hs])
     ((rayComparison_iff.mp hcomparison) γ η)
 
-/-- The `limUnder` of normalized unit-radius ray distances. Under `RayComparison`,
-`tendsto_asymptoticRayDistance` shows that the rescaled distances converge to it. -/
+/-- The {name}`limUnder` of normalized unit-radius ray distances. Under {name}`RayComparison`,
+{forward}`tendsto_asymptoticRayDistance` shows that the rescaled distances converge to it. -/
 def asymptoticRayDistance (γ η : basedMinimizingRays p) : ℝ :=
   limUnder atTop (fun L : ℝ => dist (rayExtension γ L) (rayExtension η L) / L)
 

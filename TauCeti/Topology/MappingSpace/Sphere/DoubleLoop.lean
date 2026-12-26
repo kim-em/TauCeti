@@ -7,32 +7,40 @@ module
 
 public import TauCeti.Topology.MappingSpace.Sphere.Circle
 public import TauCeti.Topology.MappingSpace.Sphere.LoopFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double loop space inside the free loop space of the loop space
 
-A double loop is a loop in the loop space `ΩX`, that is, a based map from the circle to `ΩX`,
-the circle being parametrized by the standard loop `t ↦ (cos 2πt, sin 2πt)` (`TauCeti.circleLoop`),
-based at `(1, 0)`. So the double loop space `Ω²X` embeds in the space `Map(S¹, ΩX)` of all maps
-from the circle to `ΩX`, and evaluation `S¹ × Map(S¹, ΩX) → ΩX` restricts to a continuous map
-`S¹ × Ω²X → ΩX`. On singular homology, composing the cross product with the fundamental class of
-`S¹` with the map induced by this evaluation gives the degree-raising map
-`H_*(Ω²X) → H_{*+1}(ΩX)`.
+A double loop is a loop in the loop space $`\Omega X`, that is, a based map from the circle to
+$`\Omega X`, the circle being parametrized by the standard loop
+$`t \mapsto (\cos 2\pi t, \sin 2\pi t)` ({name}`TauCeti.circleLoop`), based at $`(1, 0)`. So the
+double loop space $`\Omega^2X` embeds in the space $`\operatorname{Map}(S^1, \Omega X)` of all maps
+from the circle to $`\Omega X`, and evaluation
+$`S^1 \times \operatorname{Map}(S^1, \Omega X) \to \Omega X` restricts to a continuous map
+$`S^1 \times \Omega^2 X \to \Omega X`. On singular homology, composing the cross product with the
+fundamental class of $`S^1` with the map induced by this evaluation gives the degree-raising map
+$`H_*(\Omega^2 X) \to H_{*+1}(\Omega X)`.
 
-All maps are natural in the based space `X`.
+All maps are natural in the based space $`X`.
 
 ## Main declarations
 
-* `TauCeti.BasedTopologicalSpace.loopSpace2Homeomorph`: `Ω²X ≃ₜ Map_*(S¹, ΩX)`, natural in `X`
-  by `TauCeti.BasedTopologicalSpace.loopSpace2Homeomorph_map`.
-* `TauCeti.BasedTopologicalSpace.loopSpace2ToMapCircle`: the embedding `Ω²X → Map(S¹, ΩX)`, with
-  `TauCeti.BasedTopologicalSpace.isEmbedding_loopSpace2ToMapCircle` its embedding property and
-  `TauCeti.BasedTopologicalSpace.loopSpace2ToMapCircle_map` its naturality.
-* `TauCeti.BasedTopologicalSpace.evalCircle`: the evaluation `S¹ × Ω²X → ΩX`, with
-  `TauCeti.BasedTopologicalSpace.evalCircle_map` its naturality.
-* `TauCeti.BasedTopologicalSpace.evalCircle_comp_prodMap`: on a continuous family of double loops,
-  the evaluation is the map `A × S¹ → ΩX` of the family of loops of loops
-  (`TauCeti.loopFamilyCircleMap`), with the factors exchanged.
+* {forward}`TauCeti.BasedTopologicalSpace.loopSpace2Homeomorph`:
+  $`\Omega^2 X \simeq_t \operatorname{Map}_*(S^1, \Omega X)`, natural in $`X` by
+  {forward}`TauCeti.BasedTopologicalSpace.loopSpace2Homeomorph_map`.
+* {forward}`TauCeti.BasedTopologicalSpace.loopSpace2ToMapCircle`: the embedding
+  $`\Omega^2 X \to \operatorname{Map}(S^1, \Omega X)`, with
+  {forward}`TauCeti.BasedTopologicalSpace.isEmbedding_loopSpace2ToMapCircle` its embedding property
+  and {forward}`TauCeti.BasedTopologicalSpace.loopSpace2ToMapCircle_map` its naturality.
+* {forward}`TauCeti.BasedTopologicalSpace.evalCircle`: the evaluation
+  $`S^1 \times \Omega^2 X \to \Omega X`, with
+  {forward}`TauCeti.BasedTopologicalSpace.evalCircle_map` its naturality.
+* {forward}`TauCeti.BasedTopologicalSpace.evalCircle_comp_prodMap`: on a continuous family of double
+  loops, the evaluation is the map $`A \times S^1 \to \Omega X` of the family of loops of loops
+  ({name}`TauCeti.loopFamilyCircleMap`), with the factors exchanged.
 
 ## References
 
@@ -56,21 +64,22 @@ variable (X : BasedTopologicalSpace.{u})
 
 -- `Ω^[2] X` is `Ω^[1] (Ω X)` by the definition of the iterate, so the inverse of
 -- `basedMapCircleHomeomorph (Ω X)` is defined on the double loop space.
-/-- **Double loops are based maps from the circle to the loop space**: `Ω²X ≃ₜ Map_*(S¹, ΩX)`,
-for the standard parametrization of the circle. -/
+/-- *Double loops are based maps from the circle to the loop space*:
+$`\Omega^2 X \simeq_t \operatorname{Map}_*(S^1, \Omega X)`, for the standard parametrization of the
+circle. -/
 def loopSpace2Homeomorph :
     (X.iteratedLoopSpace 2).carrier ≃ₜ
       BasedMap Sphere1 X.loopSpace.carrier Sphere1.east X.loopSpace.basepoint :=
   (basedMapCircleHomeomorph X.loopSpace).symm
 
-/-- The double-loop homeomorphism is the inverse of `basedMapCircleHomeomorph` of the loop space.
-The definition body is not unfolded outside this module. -/
+/-- The double-loop homeomorphism is the inverse of {name}`basedMapCircleHomeomorph` of the loop
+space. The definition body is not unfolded outside this module. -/
 theorem loopSpace2Homeomorph_def :
     loopSpace2Homeomorph X = (basedMapCircleHomeomorph X.loopSpace).symm := by
   rw [loopSpace2Homeomorph]
 
 /-- A double loop as a map from the circle to the loop space: the underlying map of the based map
-that corresponds to it under `loopSpace2Homeomorph`. -/
+that corresponds to it under {name}`loopSpace2Homeomorph`. -/
 def loopSpace2ToMapCircle :
     C((X.iteratedLoopSpace 2).carrier, C(Sphere1, Path X.basepoint X.basepoint)) :=
   (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -78,8 +87,8 @@ def loopSpace2ToMapCircle :
       C(Sphere1, Path X.basepoint X.basepoint))).comp (loopSpace2Homeomorph X).toContinuousMap
 
 /-- Along the standard parametrization of the circle, the map of a double loop is the loop of the
-loop space that it is: its value at `circleLoop t` is the value of the double loop, read as a
-cube loop in `Ω X`, at `t`. -/
+loop space that it is: its value at {lean}`circleLoop t` is the value of the double loop, read as a
+cube loop in $`\Omega X`, at {lean}`t`. -/
 @[simp]
 theorem loopSpace2ToMapCircle_circleLoop (γ : (X.iteratedLoopSpace 2).carrier)
     (t : Fin 1 → unitInterval) :
@@ -92,7 +101,7 @@ theorem loopSpace2ToMapCircle_circleLoop (γ : (X.iteratedLoopSpace 2).carrier)
   -- the map of a double loop is the underlying map of its based map, by definition
   exact this.symm
 
-/-- The map of a double loop is based: it sends the basepoint `(1, 0)` of the circle to the
+/-- The map of a double loop is based: it sends the basepoint $`(1, 0)` of the circle to the
 constant loop. -/
 @[simp]
 theorem loopSpace2ToMapCircle_east (γ : (X.iteratedLoopSpace 2).carrier) :
@@ -107,7 +116,7 @@ theorem isEmbedding_loopSpace2ToMapCircle : IsEmbedding (loopSpace2ToMapCircle X
   (IsEmbedding.subtypeVal (X := C(Sphere1, Path X.basepoint X.basepoint))).comp
     (loopSpace2Homeomorph X).isEmbedding
 
-/-- Evaluation of a double loop on the circle: `S¹ × Ω²X → ΩX`. -/
+/-- Evaluation of a double loop on the circle: $`S^1 \times \Omega^2 X \to \Omega X`. -/
 def evalCircle :
     C(Sphere1 × (X.iteratedLoopSpace 2).carrier, Path X.basepoint X.basepoint) :=
   ⟨fun p => loopSpace2ToMapCircle X p.2 p.1,
@@ -133,10 +142,11 @@ theorem evalCircle_east (γ : (X.iteratedLoopSpace 2).carrier) :
     evalCircle X (Sphere1.east, γ) = Path.refl X.basepoint := by
   rw [evalCircle_apply, loopSpace2ToMapCircle_east]
 
-/-- **Evaluation of a family of double loops on the circle.** For a continuous family `ℓ` of
-double loops of `X` parametrized by `A`, the map `S¹ × A → ΩX`, `(z, a) ↦ ℓ a (z)`, is the map
-`A × S¹ → ΩX` of the family of loops `ℓ a` of `ΩX` (`TauCeti.loopFamilyCircleMap`), with the two
-factors exchanged. -/
+/-- *Evaluation of a family of double loops on the circle.* For a continuous family {lean}`ℓ` of
+double loops of {lean}`X` parametrized by {lean}`A`, the map $`S^1 \times A \to \Omega X`,
+$`(z, a) \mapsto \mathcal{l} a (z)`, is the map $`A \times S^1 \to \Omega X` of the family of loops
+$`\mathcal{l} a` of $`\Omega X` ({name}`TauCeti.loopFamilyCircleMap`), with the two factors
+exchanged. -/
 theorem evalCircle_comp_prodMap {A : Type*} [TopologicalSpace A]
     (ℓ : A → Path (Path.refl X.basepoint) (Path.refl X.basepoint)) (hℓ : Continuous ℓ) :
     (evalCircle X).comp ((ContinuousMap.id Sphere1).prodMap ⟨ℓ, hℓ⟩) =
@@ -151,7 +161,8 @@ theorem evalCircle_comp_prodMap {A : Type*} [TopologicalSpace A]
 
 variable {X} {Y : BasedTopologicalSpace.{u}}
 
-/-- **Naturality of `Ω²X ≃ₜ Map_*(S¹, ΩX)`** in the based space `X`. -/
+/-- *Naturality of $`\Omega^2 X \simeq_t \operatorname{Map}_*(S^1, \Omega X)`* in the based space
+{lean}`X`. -/
 theorem loopSpace2Homeomorph_map (f : Hom X Y) (γ : (X.iteratedLoopSpace 2).carrier) :
     loopSpace2Homeomorph Y (f.iteratedLoopSpace 2 γ) =
       BasedMap.map f.loopSpace.toContinuousMap f.loopSpace.map_basepoint
@@ -169,7 +180,8 @@ theorem loopSpace2Homeomorph_map (f : Hom X Y) (γ : (X.iteratedLoopSpace 2).car
     (basedMapCircleHomeomorph X.loopSpace).apply_symm_apply _
   rw [h1, basedMapCircleHomeomorph_map f.loopSpace, h2, e]
 
-/-- **Naturality of the embedding `Ω²X → Map(S¹, ΩX)`** in the based space `X`. -/
+/-- *Naturality of the embedding $`\Omega^2 X \to \operatorname{Map}(S^1, \Omega X)`* in the based
+space {lean}`X`. -/
 theorem loopSpace2ToMapCircle_map (f : Hom X Y) (γ : (X.iteratedLoopSpace 2).carrier) :
     loopSpace2ToMapCircle Y (f.iteratedLoopSpace 2 γ) =
       f.loopSpace.toContinuousMap.comp (loopSpace2ToMapCircle X γ) := by
@@ -181,7 +193,8 @@ theorem loopSpace2ToMapCircle_map (f : Hom X Y) (γ : (X.iteratedLoopSpace 2).ca
   rw [loopSpace2Homeomorph_map]
   exact BasedMap.map_apply _ _ _ b
 
-/-- **Naturality of the evaluation `S¹ × Ω²X → ΩX`** in the based space `X`. -/
+/-- *Naturality of the evaluation $`S^1 \times \Omega^2 X \to \Omega X`* in the based space
+{lean}`X`. -/
 theorem evalCircle_map (f : Hom X Y) (z : Sphere1) (γ : (X.iteratedLoopSpace 2).carrier) :
     evalCircle Y (z, f.iteratedLoopSpace 2 γ) = f.loopSpace (evalCircle X (z, γ)) := by
   rw [evalCircle_apply, evalCircle_apply, loopSpace2ToMapCircle_map]

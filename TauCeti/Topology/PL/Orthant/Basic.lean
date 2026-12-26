@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Topology.PL.FiniteInf
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening the boundary of an orthant
 
-The boundary of the nonnegative orthant in `(ι → ℝ) × ℝ` is PL homeomorphic to `ι → ℝ`.
-The forward map subtracts the last coordinate from every other coordinate. Its inverse
-adjoins a zero coordinate and subtracts the minimum of all the coordinates. The minimum
-includes the adjoined zero, so the construction also works when `ι` is empty.
+The boundary of the nonnegative orthant in $`(\iota \to \mathbb{R}) \times \mathbb{R}` is PL
+homeomorphic to $`\iota \to \mathbb{R}`. The forward map subtracts the last coordinate from every
+other coordinate. Its inverse adjoins a zero coordinate and subtracts the minimum of all the
+coordinates. The minimum includes the adjoined zero, so the construction also works when $`\iota` is
+empty.
 
 This is the local polyhedral model at a vertex of a simplex boundary: below the opposite
 facet, the simplex boundary is a neighbourhood of the apex in the orthant boundary.
 Both coordinate maps have explicit affine formulas on polyhedral cells.
 
-The finite-minimum decomposition reuses `Finset.infCell` and
-`Finset.infAffine_eq_of_mem_infCell`.
+The finite-minimum decomposition reuses {name}`Finset.infCell` and
+{name}`Finset.infAffine_eq_of_mem_infCell`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
   Springer (1972), Chapters 1--2 (polyhedral local models and vertex stars).
 -/
 
@@ -201,8 +205,9 @@ theorem orthantLift_orthantProjection {p : (ι → ℝ) × ℝ}
     orthantLift (orthantProjection p) = p := by
   simp [orthantLift, orthantMin_orthantProjection hp]
 
-/-- A PL homeomorphism flattening the boundary of the nonnegative orthant. With `ι = Fin n`,
-this identifies an `(n + 1)`-orthant boundary with `ℝⁿ`, including `n = 0`. -/
+/-- A PL homeomorphism flattening the boundary of the nonnegative orthant. With
+{forward_lean}`ι = Fin n`, this identifies an $`(n + 1)`-orthant boundary with $`\mathbb{R}^n`,
+including $`n = 0`. -/
 def orthantBoundaryHomeomorph :
     frontier (Ici (0 : (ι → ℝ) × ℝ)) ≃ₜ (ι → ℝ) where
   toFun p := orthantProjection p.val

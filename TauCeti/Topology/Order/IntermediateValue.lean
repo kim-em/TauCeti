@@ -16,94 +16,100 @@ import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Topology.Order.ProjIcc
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order consequences of the intermediate value theorem
 
-Consequences of the intermediate value theorem on a preconnected set `s`, phrased as
+Consequences of the intermediate value theorem on a preconnected set $`s`, phrased as
 uniform order statements:
 
-* `IsPreconnected.forall_lt_or_forall_lt`: two continuous functions which never agree on `s` are
-  strictly ordered on all of `s`, one way or the other.
-* `IsPreconnected.forall_le_or_forall_lt`, `IsPreconnected.forall_lt_of_lt`: the same for two
-  continuous functions which either agree on all of `s` or never agree there.
-* `IsPreconnected.forall_mem_Ioo_of_mem_Icc`: a continuous function on `s` which takes neither
-  the value `a` nor the value `b`, and lies in `Icc a b` at one point, lies in `Ioo a b` on all
-  of `s`.
-* `IsPreconnected.forall_le_or_forall_ge`: a continuous function on `s` which never takes a value
-  in the open interval `Ioo a b`, with `a < b`, lies below `a` on all of `s` or above `b` on all
-  of `s`.
-* `IsPreconnected.forall_le_neg_or_forall_le_of_le_abs`: a continuous function on `s` whose
-  absolute value is at least `μ > 0` lies below `-μ` on all of `s` or above `μ` on all of `s`.
-* `ContinuousOn.nonneg_or_nonpos_of_monotoneOn_abs` and its antitone counterpart: a continuous
-  function whose absolute value is monotone on a preconnected subset of a linearly ordered space
-  has constant weak sign.
-* `ContinuousOn.forall_eq_mul_or_forall_eq_neg_mul_of_abs_eq_mul`: a continuous function with
-  `|g x| = k * x` on a preconnected set is `x ↦ k * x` on the whole set or `x ↦ -k * x` on the
-  whole set.
-* `IsPreconnected.subsingleton_of_interior_eq_empty`: a preconnected subset of a linearly ordered
-  space with empty interior has at most one point.
-* `IsPreconnected.subsingleton_image_of_interior_eq_empty`: a continuous function on `s` with values
-  in a set with empty interior, for instance a null set of `ℝ`, is constant on `s`.
-* `TauCeti.isTotallyDisconnected_of_interior_eq_empty`: a subset of a linearly ordered space with
-  empty interior is totally disconnected; `TauCeti.isTotallyDisconnected_iff_interior_eq_empty`:
-  in a nontrivial densely ordered conditionally complete linear order, such as `ℝ`, the converse
-  holds as well.
+* {forward}`IsPreconnected.forall_lt_or_forall_lt`: two continuous functions which never agree on
+  $`s` are strictly ordered on all of $`s`, one way or the other.
+* {forward}`IsPreconnected.forall_le_or_forall_lt`, {forward}`IsPreconnected.forall_lt_of_lt`: the
+  same for two continuous functions which either agree on all of $`s` or never agree there.
+* {forward}`IsPreconnected.forall_mem_Ioo_of_mem_Icc`: a continuous function on $`s` which takes
+  neither the value $`a` nor the value $`b`, and lies in $`[a, b]` at one point, lies in $`(a, b)`
+  on all of $`s`.
+* {forward}`IsPreconnected.forall_le_or_forall_ge`: a continuous function on $`s` which never takes
+  a value in the open interval $`(a, b)`, with $`a < b`, lies below $`a` on all of $`s` or above
+  $`b` on all of $`s`.
+* {forward}`IsPreconnected.forall_le_neg_or_forall_le_of_le_abs`: a continuous function on $`s`
+  whose absolute value is at least $`\mu > 0` lies below $`-\mu` on all of $`s` or above $`\mu` on
+  all of $`s`.
+* {forward}`ContinuousOn.nonneg_or_nonpos_of_monotoneOn_abs` and its antitone counterpart: a
+  continuous function whose absolute value is monotone on a preconnected subset of a linearly
+  ordered space has constant weak sign.
+* {forward}`ContinuousOn.forall_eq_mul_or_forall_eq_neg_mul_of_abs_eq_mul`: a continuous function
+  with $`|g(x)| = k \cdot x` on a preconnected set is $`x \mapsto k \cdot x` on the whole set or
+  $`x \mapsto -k \cdot x` on the whole set.
+* {forward}`IsPreconnected.subsingleton_of_interior_eq_empty`: a preconnected subset of a linearly
+  ordered space with empty interior has at most one point.
+* {forward}`IsPreconnected.subsingleton_image_of_interior_eq_empty`: a continuous function on $`s`
+  with values in a set with empty interior, for instance a null set of $`\mathbb{R}`, is constant on
+  $`s`.
+* {forward}`TauCeti.isTotallyDisconnected_of_interior_eq_empty`: a subset of a linearly ordered
+  space with empty interior is totally disconnected;
+  {forward}`TauCeti.isTotallyDisconnected_iff_interior_eq_empty`: in a nontrivial densely ordered
+  conditionally complete linear order, such as $`\mathbb{R}`, the converse holds as well.
 
-A continuous function on `Ioo a b` which lies above `c` just to the right of `a` and is at most
-`c` somewhere in `Ioo a b` has a least such point, `ContinuousOn.exists_mem_Ioo_le_and_forall_gt`;
-over a densely ordered domain it takes the value `c` there,
-`ContinuousOn.exists_mem_Ioo_eq_and_forall_gt`.
+A continuous function on $`(a, b)` which lies above $`c` just to the right of $`a` and is at most
+$`c` somewhere in $`(a, b)` has a least such point,
+{forward}`ContinuousOn.exists_mem_Ioo_le_and_forall_gt`; over a densely ordered domain it takes the
+value $`c` there, {forward}`ContinuousOn.exists_mem_Ioo_eq_and_forall_gt`.
 
-A continuous function on `[a, b]` which starts at or below a level and finishes at or above it
-has a last crossing, `ContinuousOn.exists_last_eq_of_le_of_le`. One which starts at or above a
-level and finishes at or below it has a first crossing, `ContinuousOn.exists_first_eq_of_le_of_le`,
-the mirror image on the order dual.
-A continuous function, antitone on `(a, ∞)`, tending to `∞` at `a⁺` and to `b` at `∞`, attains
-an antitone family of values above `b` along a monotone family of points of `(a, ∞)`,
-`ContinuousOn.exists_monotone_eq_of_antitoneOn`.
+A continuous function on $`[a, b]` which starts at or below a level and finishes at or above it has
+a last crossing, {forward}`ContinuousOn.exists_last_eq_of_le_of_le`. One which starts at or above a
+level and finishes at or below it has a first crossing,
+{forward}`ContinuousOn.exists_first_eq_of_le_of_le`, the mirror image on the order dual. A
+continuous function, antitone on $`(a, \infty)`, tending to $`\infty` at $`a^+` and to $`b` at
+$`\infty`, attains an antitone family of values above $`b` along a monotone family of points of
+$`(a, \infty)`, {forward}`ContinuousOn.exists_monotone_eq_of_antitoneOn`.
 
-If `[a, b]` is covered by `P ∪ N`, `a` is adherent to `P` and `b` is not, then some point of
-`[a, b)` adherent to both `P` and `N` is followed by a segment contained in `N`,
-`TauCeti.exists_mem_closure_inter_closure_Ioc_subset`; the mirror image is
-`TauCeti.exists_mem_closure_inter_closure_Ico_subset`.
+If $`[a, b]` is covered by $`P \cup N`, $`a` is adherent to $`P` and $`b` is not, then some point of
+$`[a, b)` adherent to both $`P` and $`N` is followed by a segment contained in $`N`,
+{forward}`TauCeti.exists_mem_closure_inter_closure_Ioc_subset`; the mirror image is
+{forward}`TauCeti.exists_mem_closure_inter_closure_Ico_subset`.
 
-A continuous function with values in `Icc l u` near `a⁺` that tends neither to `l` nor to `u` at
-`a⁺` takes values in a fixed subinterval `Icc c d`, with `l < c` and `d < u`, arbitrarily close to
-`a`, `ContinuousOn.exists_frequently_mem_Icc_of_not_tendsto`. For instance, the proportion of a set
-in small balls takes intermediate values at arbitrarily small radii unless it tends to `0` or `1`.
+A continuous function with values in $`[l, u]` near $`a^+` that tends neither to $`l` nor to $`u` at
+$`a^+` takes values in a fixed subinterval $`[c, d]`, with $`l < c` and $`d < u`, arbitrarily close
+to $`a`, {forward}`ContinuousOn.exists_frequently_mem_Icc_of_not_tendsto`. For instance, the
+proportion of a set in small balls takes intermediate values at arbitrarily small radii unless it
+tends to $`0` or $`1`.
 
 A continuous strictly monotone function on a preconnected linearly ordered space without end
-points, with limits `a` and `b` at its two ends, has range the open interval between them,
-`StrictMono.range_eq_Ioo_of_tendsto` and `StrictAnti.range_eq_Ioo_of_tendsto`.
+points, with limits $`a` and $`b` at its two ends, has range the open interval between them,
+{forward}`StrictMono.range_eq_Ioo_of_tendsto` and {forward}`StrictAnti.range_eq_Ioo_of_tendsto`.
 
-The inverse of a continuous bijection from a conditionally complete densely ordered linear order
-to a linearly ordered space with closed order relation is continuous,
-`Continuous.continuous_symm_of_orderTopology`. For a family of strictly increasing surjections,
-continuity in the parameter at each fixed input gives joint continuity of the inverses,
-`TauCeti.continuous_parametric_invFun_of_strictMono`.
+The inverse of a continuous bijection from a conditionally complete densely ordered linear order to
+a linearly ordered space with closed order relation is continuous,
+{forward}`Continuous.continuous_symm_of_orderTopology`. For a family of strictly increasing
+surjections, continuity in the parameter at each fixed input gives joint continuity of the inverses,
+{forward}`TauCeti.continuous_parametric_invFun_of_strictMono`.
 
-A function continuous and strictly monotone on a neighbourhood `s` of `x` maps it onto a
-neighbourhood of `f x`, `StrictMonoOn.image_mem_nhds`. On `[a, b]`, the inverse
-`invFunOn f (Icc a b)` of a continuous, strictly increasing `f` is continuous on `[f a, f b]`,
-`StrictMonoOn.continuousOn_invFunOn_Icc`. A left inverse `g` of such an `f` on `[a, b]` is also a
-right inverse just to the right of `f a`, and tends to `a` there,
-`StrictMonoOn.eventually_apply_and_tendsto_of_leftInvOn`. If `γ = Γ ∘ θ` on `[[a, b]]` with `θ`
-continuous there, then `Γ` maps `[[θ a, θ b]]` into `γ '' [[a, b]]`,
-`Set.EqOn.image_uIcc_subset_image`.
+A function continuous and strictly monotone on a neighbourhood $`s` of $`x` maps it onto a
+neighbourhood of $`f(x)`, {forward}`StrictMonoOn.image_mem_nhds`. On $`[a, b]`, the inverse
+$`\operatorname{invFunOn}(f, [a, b])` of a continuous, strictly increasing $`f` is continuous on
+$`[f(a), f(b)]`, {forward}`StrictMonoOn.continuousOn_invFunOn_Icc`. A left inverse $`g` of such an
+$`f` on $`[a, b]` is also a right inverse just to the right of $`f(a)`, and tends to $`a` there,
+{forward}`StrictMonoOn.eventually_apply_and_tendsto_of_leftInvOn`. If
+$`\gamma = \Gamma \circ \theta` on $`[[a, b]]` with $`\theta` continuous there, then $`\Gamma` maps
+$`[[\theta a, \theta b]]` into $`\gamma '' [[a, b]]`, {forward}`Set.EqOn.image_uIcc_subset_image`.
 
-A continuous antiperiodic function, `f (x + c) = -f x`, vanishes somewhere on `[[a, a + c]]` for
-every `a`, `Function.Antiperiodic.exists_mem_uIcc_eq_zero`. A continuous function on the subtype
-`[a, b]` whose values at `p ≤ q` have a nonpositive product vanishes somewhere in `[p, q]`,
-`Continuous.exists_mem_Icc_eq_zero_of_mul_nonpos`.
+A continuous antiperiodic function, $`f(x + c) = -f(x)`, vanishes somewhere on $`[[a, a + c]]` for
+every $`a`, {forward}`Function.Antiperiodic.exists_mem_uIcc_eq_zero`. A continuous function on the
+subtype $`[a, b]` whose values at $`p \le q` have a nonpositive product vanishes somewhere in
+$`[p, q]`, {forward}`Continuous.exists_mem_Icc_eq_zero_of_mul_nonpos`.
 
 A continuous map from a preconnected additive group to an Archimedean linearly ordered additive
 group that shifts by a nonzero constant over a fixed step is surjective,
-`Continuous.surjective_of_forall_add_eq_add`.
+{forward}`Continuous.surjective_of_forall_add_eq_add`.
 
-A function `G : ℝ → ℝ` whose difference quotients lie between two positive constants `μ ≤ P`
-takes every integer value `n` at a point `s n`, and consecutive points are at least `1 / P` apart,
-`TauCeti.exists_eq_intCast_of_slope_mem_Icc`.
+A function $`G : \mathbb{R} \to \mathbb{R}` whose difference quotients lie between two positive
+constants $`\mu \le P` takes every integer value $`n` at a point $`s(n)`, and consecutive points are
+at least $`1 / P` apart, {forward}`TauCeti.exists_eq_intCast_of_slope_mem_Icc`.
 -/
 
 public section
@@ -119,8 +125,8 @@ theorem Continuous.strictMono_of_inj_of_lt {α δ : Type*}
     StrictMono f :=
   (hf.strictMono_of_inj hinj).resolve_right fun h ↦ (not_lt_of_ge (h hab).le) hfab
 
-/-- If a continuous function starts at or below `c` and ends at or above it, there is a point
-where it equals `c` and stays at or above `c` for the rest of the interval. -/
+/-- If a continuous function starts at or below {lean}`c` and ends at or above it, there is a point
+where it equals {lean}`c` and stays at or above {lean}`c` for the rest of the interval. -/
 theorem ContinuousOn.exists_last_eq_of_le_of_le {α β : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [LinearOrder β] [TopologicalSpace β] [OrderClosedTopology β] {f : α → β} {a b : α} {c : β}
@@ -140,8 +146,8 @@ theorem ContinuousOn.exists_last_eq_of_le_of_le {α β : Type*}
   rw [hst, htc] at hsc
   exact lt_irrefl _ hsc
 
-/-- If a continuous function starts at or above `c` and ends at or below it, there is a point
-where it equals `c` and stays at or above `c` before it on the interval. -/
+/-- If a continuous function starts at or above {lean}`c` and ends at or below it, there is a point
+where it equals {lean}`c` and stays at or above {lean}`c` before it on the interval. -/
 theorem ContinuousOn.exists_first_eq_of_le_of_le {α β : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [LinearOrder β] [TopologicalSpace β] [OrderClosedTopology β] {f : α → β} {a b : α} {c : β}
@@ -154,9 +160,10 @@ theorem ContinuousOn.exists_first_eq_of_le_of_le {α β : Type*}
   exact ⟨OrderDual.ofDual t, ⟨ht.2, ht.1⟩, htc,
     fun s hs ↦ hle (OrderDual.toDual s) ⟨hs.2, hs.1⟩⟩
 
-/-- **Level points.** Let `F` be continuous and antitone on `(a, ∞)`, tending to `∞` at `a⁺`
-and to `b` at `∞`. Then every antitone family `y` of values above `b` is attained along a monotone
-family of points of `(a, ∞)`: `F (t i) = y i` with `a < t i` and `t` monotone. -/
+/-- *Level points.* Let {lean}`F` be continuous and antitone on $`(a, \infty)`, tending to $`\infty`
+at $`a^+` and to {lean}`b` at $`\infty`. Then every antitone family {lean}`y` of values above
+{lean}`b` is attained along a monotone family of points of $`(a, \infty)`: $`F(t(i)) = y(i)` with
+$`a < t(i)` and $`t` monotone. -/
 theorem ContinuousOn.exists_monotone_eq_of_antitoneOn {α β ι : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [NoMaxOrder α] [LinearOrder β] [TopologicalSpace β] [OrderClosedTopology β] [Preorder ι]
@@ -191,7 +198,7 @@ theorem IsPreconnected.forall_lt_or_forall_lt (hs : IsPreconnected s) {f g : X �
   exact hfg x hx hfgx
 
 /-- Two continuous functions on a preconnected set which either agree on the whole set or never
-agree there satisfy `f ≤ g` on the whole set or `g < f` on the whole set. -/
+agree there satisfy $`f \le g` on the whole set or $`g < f` on the whole set. -/
 theorem IsPreconnected.forall_le_or_forall_lt (hs : IsPreconnected s) {f g : X → α}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hfg : EqOn f g s ∨ ∀ x ∈ s, f x ≠ g x) :
     (∀ x ∈ s, f x ≤ g x) ∨ ∀ x ∈ s, g x < f x := by
@@ -200,15 +207,16 @@ theorem IsPreconnected.forall_le_or_forall_lt (hs : IsPreconnected s) {f g : X �
   · exact (hs.forall_lt_or_forall_lt hf hg hne).imp (fun h x hx ↦ (h x hx).le) id
 
 /-- Two continuous functions on a preconnected set which either agree on the whole set or never
-agree there, and satisfy `f < g` at one point of the set, satisfy `f < g` on the whole set. -/
+agree there, and satisfy $`f < g` at one point of the set, satisfy $`f < g` on the whole set. -/
 theorem IsPreconnected.forall_lt_of_lt (hs : IsPreconnected s) {f g : X → α}
     (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hfg : EqOn f g s ∨ ∀ x ∈ s, f x ≠ g x)
     {x : X} (hx : x ∈ s) (hlt : f x < g x) : ∀ y ∈ s, f y < g y :=
   (hs.forall_le_or_forall_lt hg hf (hfg.imp EqOn.symm fun h y hy ↦ (h y hy).symm)).resolve_left
     fun h ↦ (h x hx).not_gt hlt
 
-/-- A continuous function on a preconnected set which takes neither the value `a` nor the value
-`b` there, and lies in `Icc a b` at one point of the set, lies in `Ioo a b` on the whole set. -/
+/-- A continuous function on a preconnected set which takes neither the value {lean}`a` nor the
+value {lean}`b` there, and lies in {lean}`Icc a b` at one point of the set, lies in {lean}`Ioo a b`
+on the whole set. -/
 theorem IsPreconnected.forall_mem_Ioo_of_mem_Icc (hs : IsPreconnected s) {f : X → α}
     (hf : ContinuousOn f s) {a b : α} (hne : ∀ x ∈ s, f x ≠ a ∧ f x ≠ b) {x : X} (hx : x ∈ s)
     (hfx : f x ∈ Icc a b) : ∀ y ∈ s, f y ∈ Ioo a b := by
@@ -218,8 +226,8 @@ theorem IsPreconnected.forall_mem_Ioo_of_mem_Icc (hs : IsPreconnected s) {f : X 
     (hfx.2.lt_of_ne (hne x hx).2)
   exact fun y hy ↦ ⟨ha y hy, hb y hy⟩
 
-/-- A continuous function on a preconnected set which never takes a value in `Ioo a b`, where
-`a < b`, lies below `a` on the whole set or above `b` on the whole set. -/
+/-- A continuous function on a preconnected set which never takes a value in {lean}`Ioo a b`, where
+$`a < b`, lies below {lean}`a` on the whole set or above {lean}`b` on the whole set. -/
 theorem IsPreconnected.forall_le_or_forall_ge (hs : IsPreconnected s)
     {f : X → α} (hf : ContinuousOn f s) {a b : α} (hab : a < b) (h : ∀ x ∈ s, f x ∉ Ioo a b) :
     (∀ x ∈ s, f x ≤ a) ∨ ∀ x ∈ s, b ≤ f x := by
@@ -234,8 +242,8 @@ theorem IsPreconnected.forall_le_or_forall_ge (hs : IsPreconnected s)
     isClosed_Ici hcover hdisj).imp (fun h x hx ↦ h (mem_image_of_mem f hx))
     fun h x hx ↦ h (mem_image_of_mem f hx)
 
-/-- A continuous function on a preconnected set whose absolute value is at least `μ > 0` there lies
-below `-μ` on the whole set or above `μ` on the whole set. -/
+/-- A continuous function on a preconnected set whose absolute value is at least $`\mu > 0` there
+lies below $`-\mu` on the whole set or above {lean}`μ` on the whole set. -/
 theorem IsPreconnected.forall_le_neg_or_forall_le_of_le_abs [AddCommGroup α]
     [IsOrderedAddMonoid α] (hs : IsPreconnected s) {f : X → α} (hf : ContinuousOn f s) {μ : α}
     (hμ : 0 < μ) (h : ∀ x ∈ s, μ ≤ |f x|) : (∀ x ∈ s, f x ≤ -μ) ∨ ∀ x ∈ s, μ ≤ f x :=
@@ -290,8 +298,9 @@ theorem ContinuousOn.nonneg_or_nonpos_of_antitoneOn_abs
     (∀ x ∈ s, 0 ≤ g x) ∨ (∀ x ∈ s, g x ≤ 0) :=
   ContinuousOn.nonneg_or_nonpos_of_monotoneOn_abs (X := Xᵒᵈ) hg hs hm.dual_left
 
-/-- A continuous function `g` on a preconnected set `s` with `|g x| = k * x` for `x ∈ s` is the
-linear function `x ↦ k * x` on all of `s` or `x ↦ -k * x` on all of `s`. -/
+/-- A continuous function {lean}`g` on a preconnected set {lean}`s` with $`|g(x)| = k \cdot x` for
+$`x \in s` is the linear function $`x \mapsto k \cdot x` on all of {lean}`s` or
+$`x \mapsto -k \cdot x` on all of {lean}`s`. -/
 theorem ContinuousOn.forall_eq_mul_or_forall_eq_neg_mul_of_abs_eq_mul
     {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] [TopologicalSpace R]
     [OrderClosedTopology R] {s : Set R} {g : R → R} {k : R} (hg : ContinuousOn g s)
@@ -324,8 +333,8 @@ theorem IsPreconnected.subsingleton_of_interior_eq_empty {t : Set α} (ht : IsPr
   rw [h] at hsub
   exact hsub ⟨hac, hcb⟩
 
-/-- A continuous function on a preconnected set, with values in a subset `t` of a linearly ordered
-space whose interior is empty, is constant on the set. -/
+/-- A continuous function on a preconnected set, with values in a subset {lean}`t` of a linearly
+ordered space whose interior is empty, is constant on the set. -/
 theorem IsPreconnected.subsingleton_image_of_interior_eq_empty (hs : IsPreconnected s) {f : X → α}
     (hf : ContinuousOn f s) {t : Set α} (hft : MapsTo f s t) (ht : interior t = ∅) :
     (f '' s).Subsingleton :=
@@ -339,9 +348,9 @@ theorem isTotallyDisconnected_of_interior_eq_empty {t : Set α} (ht : interior t
     IsTotallyDisconnected t := fun _u hut hu ↦
   hu.subsingleton_of_interior_eq_empty (subset_empty_iff.1 (ht ▸ interior_mono hut))
 
-/-- In a nontrivial densely ordered conditionally complete linear order, such as `ℝ`, a set is
-totally disconnected if and only if its interior is empty, that is, if and only if it contains no
-nonempty open interval. -/
+/-- In a nontrivial densely ordered conditionally complete linear order, such as $`\mathbb{R}`, a
+set is totally disconnected if and only if its interior is empty, that is, if and only if it
+contains no nonempty open interval. -/
 theorem isTotallyDisconnected_iff_interior_eq_empty {β : Type*}
     [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β] [DenselyOrdered β]
     [Nontrivial β] {t : Set β} : IsTotallyDisconnected t ↔ interior t = ∅ := by
@@ -356,9 +365,9 @@ theorem isTotallyDisconnected_iff_interior_eq_empty {β : Type*}
 
 end TauCeti
 
-/-- A function continuous on `Ioo a b`, eventually above `c` to the right of `a` and at most `c`
-somewhere in `Ioo a b`, has a least such point `t₁ ∈ Ioo a b`: `f t₁ ≤ c` and `c < f` on
-`Ioo a t₁`. -/
+/-- A function continuous on {lean}`Ioo a b`, eventually above {lean}`c` to the right of {lean}`a`
+and at most {lean}`c` somewhere in {lean}`Ioo a b`, has a least such point $`t_1 \in (a, b)`:
+$`f t_1 \le c` and $`c < f` on $`(a, t_1)`. -/
 theorem ContinuousOn.exists_mem_Ioo_le_and_forall_gt
     [ConditionallyCompleteLinearOrder X] [OrderTopology X] {f : X → α} {a b : X} {c : α}
     (hf : ContinuousOn f (Ioo a b)) (hpos : ∀ᶠ r in 𝓝[>] a, c < f r)
@@ -377,9 +386,9 @@ theorem ContinuousOn.exists_mem_Ioo_le_and_forall_gt
   exact ContinuousWithinAt.closure_le (csInf_mem_closure hZ hbdd)
     ((hf _ ht₁).mono inter_subset_left) continuousWithinAt_const fun _ hz ↦ hz.2
 
-/-- A continuous function on `Ioo a b` which lies above `c` just to the right of `a` and is at most
-`c` somewhere in `Ioo a b` takes the value `c` at a first point: there is `t₁ ∈ Ioo a b` with
-`f t₁ = c` and `c < f` on `Ioo a t₁`. -/
+/-- A continuous function on {lean}`Ioo a b` which lies above {lean}`c` just to the right of
+{lean}`a` and is at most {lean}`c` somewhere in {lean}`Ioo a b` takes the value {lean}`c` at a first
+point: there is $`t_1 \in (a, b)` with $`f t_1 = c` and $`c < f` on $`(a, t_1)`. -/
 theorem ContinuousOn.exists_mem_Ioo_eq_and_forall_gt
     [ConditionallyCompleteLinearOrder X] [OrderTopology X] [DenselyOrdered X] {f : X → α}
     {a b : X} {c : α} (hf : ContinuousOn f (Ioo a b)) (hpos : ∀ᶠ r in 𝓝[>] a, c < f r)
@@ -391,9 +400,10 @@ theorem ContinuousOn.exists_mem_Ioo_eq_and_forall_gt
   rw [closure_Ioo ht₁.1.ne]
   exact right_mem_Icc.2 ht₁.1.le
 
-/-- A function continuous on `Ioi a`, with values eventually in `Icc l u` to the right of `a`,
-which tends neither to `l` nor to `u` at `a⁺`, takes values in a fixed interval `Icc c d` with
-`l < c` and `d < u` at points arbitrarily close to `a` from the right. -/
+/-- A function continuous on {lean}`Ioi a`, with values eventually in {lean}`Icc l u` to the right
+of {lean}`a`, which tends neither to {lean}`l` nor to {lean}`u` at $`a^+`, takes values in a fixed
+interval $`[c, d]` with $`l < c` and $`d < u` at points arbitrarily close to {lean}`a` from the
+right. -/
 theorem ContinuousOn.exists_frequently_mem_Icc_of_not_tendsto [OrderTopology α]
     [DenselyOrdered α] [ConditionallyCompleteLinearOrder X] [OrderTopology X] [DenselyOrdered X]
     [NoMaxOrder X] {f : X → α} {a : X} {l u : α} (hf : ContinuousOn f (Ioi a))
@@ -419,8 +429,8 @@ theorem ContinuousOn.exists_frequently_mem_Icc_of_not_tendsto [OrderTopology α]
     filter_upwards [H p (max b q) hlp (max_lt hb hqu), Ioo_mem_nhdsGT hε] with x hx hxε
     exact lt_of_not_ge fun hxb => hx ⟨hpq.le.trans (hge x hxε), hxb.trans (le_max_left _ _)⟩
 
-/-- A function continuous and strictly monotone on a neighbourhood `s` of `x` maps `s` onto a
-neighbourhood of `f x`. -/
+/-- A function continuous and strictly monotone on a neighbourhood {lean}`s` of {lean}`x` maps
+{lean}`s` onto a neighbourhood of {lean}`f x`. -/
 theorem StrictMonoOn.image_mem_nhds [ConditionallyCompleteLinearOrder X] [OrderTopology X]
     [DenselyOrdered X] [NoMinOrder X] [NoMaxOrder X] {f : X → α} (hf : StrictMonoOn f s)
     (hcont : ContinuousOn f s) {x : X} (hs : s ∈ 𝓝 x) : f '' s ∈ 𝓝 (f x) := by
@@ -433,8 +443,9 @@ theorem StrictMonoOn.image_mem_nhds [ConditionallyCompleteLinearOrder X] [OrderT
     (hf hx (hab ⟨(hax.trans hxb).le, le_rfl⟩) hxb))
     ((intermediate_value_Icc (hax.trans hxb).le (hcont.mono hab)).trans (image_mono hab))
 
-/-- A continuous strictly increasing function on a preconnected linearly ordered space without
-end points, with limits `a` at `-∞` and `b` at `+∞`, has range the open interval `(a, b)`. -/
+/-- A continuous strictly increasing function on a preconnected linearly ordered space without end
+points, with limits {lean}`a` at $`-\infty` and {lean}`b` at $`+\infty`, has range the open interval
+$`(a, b)`. -/
 theorem StrictMono.range_eq_Ioo_of_tendsto [LinearOrder X] [PreconnectedSpace X] [Nonempty X]
     [NoMinOrder X] [NoMaxOrder X] {f : X → α} (hf : StrictMono f) (hfc : Continuous f) {a b : α}
     (ha : Tendsto f atBot (𝓝 a)) (hb : Tendsto f atTop (𝓝 b)) : range f = Ioo a b := by
@@ -443,8 +454,9 @@ theorem StrictMono.range_eq_Ioo_of_tendsto [LinearOrder X] [PreconnectedSpace X]
   · exact (ha.eventually (Iio_mem_nhds hc.1)).exists.imp fun _ h ↦ le_of_lt h
   · exact (hb.eventually (Ioi_mem_nhds hc.2)).exists.imp fun _ h ↦ le_of_lt h
 
-/-- A continuous strictly decreasing function on a preconnected linearly ordered space without
-end points, with limits `a` at `-∞` and `b` at `+∞`, has range the open interval `(b, a)`. -/
+/-- A continuous strictly decreasing function on a preconnected linearly ordered space without end
+points, with limits {lean}`a` at $`-\infty` and {lean}`b` at $`+\infty`, has range the open interval
+$`(b, a)`. -/
 theorem StrictAnti.range_eq_Ioo_of_tendsto [LinearOrder X] [PreconnectedSpace X] [Nonempty X]
     [NoMinOrder X] [NoMaxOrder X] {f : X → α} (hf : StrictAnti f) (hfc : Continuous f) {a b : α}
     (ha : Tendsto f atBot (𝓝 a)) (hb : Tendsto f atTop (𝓝 b)) : range f = Ioo b a := by
@@ -453,8 +465,8 @@ theorem StrictAnti.range_eq_Ioo_of_tendsto [LinearOrder X] [PreconnectedSpace X]
   · exact (hb.eventually (Iio_mem_nhds hc.1)).exists.imp fun _ h ↦ le_of_lt h
   · exact (ha.eventually (Ioi_mem_nhds hc.2)).exists.imp fun _ h ↦ le_of_lt h
 
-/-- A function `f` with `f (x + c) = -f x` for all `x`, with values in an ordered additive group,
-vanishes somewhere on `[[a, a + c]]` if it is continuous there. -/
+/-- A function {lean}`f` with $`f(x + c) = -f(x)` for all $`x`, with values in an ordered additive
+group, vanishes somewhere on $`[[a, a + c]]` if it is continuous there. -/
 theorem Function.Antiperiodic.exists_mem_uIcc_eq_zero [ConditionallyCompleteLinearOrder X]
     [OrderTopology X] [DenselyOrdered X] [Add X] [AddGroup α] [AddLeftMono α] {f : X → α} {c : X}
     (h : Function.Antiperiodic f c) (a : X) (hf : ContinuousOn f (uIcc a (a + c))) :
@@ -467,8 +479,8 @@ theorem Function.Antiperiodic.exists_mem_uIcc_eq_zero [ConditionallyCompleteLine
     · exact .inl ⟨h', Left.nonneg_neg_iff.2 h'⟩
   exact intermediate_value_uIcc hf h0
 
-/-- The intermediate value theorem on the subtype `[a, b]`: a continuous function on `[a, b]`
-whose values at `p ≤ q` have a nonpositive product vanishes somewhere in `[p, q]`. -/
+/-- The intermediate value theorem on the subtype $`[a, b]`: a continuous function on $`[a, b]`
+whose values at $`p \le q` have a nonpositive product vanishes somewhere in $`[p, q]`. -/
 theorem Continuous.exists_mem_Icc_eq_zero_of_mul_nonpos [ConditionallyCompleteLinearOrder X]
     [OrderTopology X] [DenselyOrdered X] [Ring α] [IsStrictOrderedRing α] {a b : X}
     {g : Icc a b → α} (hg : Continuous g) {p q : Icc a b} (hpq : p ≤ q) (h : g p * g q ≤ 0) :
@@ -487,7 +499,7 @@ theorem Continuous.exists_mem_Icc_eq_zero_of_mul_nonpos [ConditionallyCompleteLi
   exact ⟨⟨t, htab⟩, ht, ht0⟩
 
 /-- A continuous function from a preconnected additive group to an Archimedean linearly ordered
-additive group satisfying `f (x + T) = f x + a` with `a ≠ 0` is surjective. -/
+additive group satisfying {lean}`∀ x, f (x + T) = f x + a` with $`a \ne 0` is surjective. -/
 theorem Continuous.surjective_of_forall_add_eq_add [AddGroup X] [PreconnectedSpace X]
     [AddCommGroup α] [IsOrderedAddMonoid α] [Archimedean α] {f : X → α} {T : X} {a : α}
     (hf : Continuous f) (ha : a ≠ 0) (hper : ∀ x, f (x + T) = f x + a) :
@@ -503,8 +515,9 @@ theorem Continuous.surjective_of_forall_add_eq_add [AddGroup X] [PreconnectedSpa
 
 namespace TauCeti
 
-/-- If `[a, b]` is covered by `P ∪ N`, `a` is adherent to `P` and `b` is not, then some point
-`c ∈ [a, b)` is adherent to both `P` and `N`, and `(c, b]` lies in `N`. -/
+/-- If $`[a, b]` is covered by $`P \cup N`, {lean}`a` is adherent to {lean}`P` and {lean}`b` is not,
+then some point $`c \in [a, b)` is adherent to both {lean}`P` and {lean}`N`, and $`(c, b]` lies in
+{lean}`N`. -/
 theorem exists_mem_closure_inter_closure_Ioc_subset [ConditionallyCompleteLinearOrder X]
     [OrderTopology X] [DenselyOrdered X] {P N : Set X} {a b : X} (hab : a < b)
     (ha : a ∈ closure P) (hb : b ∉ closure P) (hcover : Icc a b ⊆ P ∪ N) :
@@ -524,9 +537,9 @@ theorem exists_mem_closure_inter_closure_Ioc_subset [ConditionallyCompleteLinear
     exact left_mem_Icc.2 hcb.le
   exact ⟨sSup K, ⟨hcK.2.1, hcb⟩, ⟨hcK.1, closure_mono (Ioo_subset_Ioc_self.trans hN) hcl⟩, hN⟩
 
-/-- If `[a, b]` is covered by `P ∪ N`, `b` is adherent to `P` and `a` is not, then some point
-`c ∈ (a, b]` is adherent to both `P` and `N`, and `[a, c)` lies in `N`. This is the mirror image
-of `exists_mem_closure_inter_closure_Ioc_subset`. -/
+/-- If $`[a, b]` is covered by $`P \cup N`, {lean}`b` is adherent to {lean}`P` and {lean}`a` is not,
+then some point $`c \in (a, b]` is adherent to both {lean}`P` and {lean}`N`, and $`[a, c)` lies in
+{lean}`N`. This is the mirror image of {name}`exists_mem_closure_inter_closure_Ioc_subset`. -/
 theorem exists_mem_closure_inter_closure_Ico_subset [ConditionallyCompleteLinearOrder X]
     [OrderTopology X] [DenselyOrdered X] {P N : Set X} {a b : X} (hab : a < b)
     (hb : b ∈ closure P) (ha : a ∉ closure P) (hcover : Icc a b ⊆ P ∪ N) :
@@ -559,8 +572,8 @@ theorem Continuous.continuous_symm_of_orderTopology.{u, v} {α : Type u} {β : T
 namespace TauCeti
 
 /-- The inverses of a family of strictly increasing surjections are jointly continuous in
-the parameter and the target value. For each fixed input `x`, only continuity of
-`s ↦ f s x` is required. -/
+the parameter and the target value. For each fixed input $`x`, only continuity of
+$`s \mapsto f s x` is required. -/
 theorem continuous_parametric_invFun_of_strictMono {P α β : Type*} [TopologicalSpace P]
     [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [Nonempty α]
     [LinearOrder β] [TopologicalSpace β] [OrderClosedTopology β] {f : P → α → β}
@@ -581,8 +594,8 @@ theorem continuous_parametric_invFun_of_strictMono {P α β : Type*} [Topologica
 
 end TauCeti
 
-/-- The inverse `invFunOn f (Icc a b)` of a function continuous and strictly increasing on `[a, b]`
-is continuous on `[f a, f b]`. -/
+/-- The inverse $`\operatorname{invFunOn}(f, [a, b])` of a function continuous and strictly
+increasing on $`[a, b]` is continuous on {lean}`[f a, f b]`. -/
 theorem StrictMonoOn.continuousOn_invFunOn_Icc {α β : Type*} [ConditionallyCompleteLinearOrder α]
     [DenselyOrdered α] [TopologicalSpace α] [OrderTopology α] [LinearOrder β] [TopologicalSpace β]
     [OrderTopology β] {f : α → β} {a b : α} (hf : StrictMonoOn f (Icc a b))
@@ -597,9 +610,10 @@ theorem StrictMonoOn.continuousOn_invFunOn_Icc {α β : Type*} [ConditionallyCom
     refine continuousOn_const.congr fun y _ ↦ Function.invFunOn_neg ?_
     simp [Icc_eq_empty hba.not_ge]
 
-/-- If `f` is continuous and strictly increasing on `[a, b]`, with `a < b`, and `g` is a left
-inverse of `f` there, then `g` is also a right inverse of `f` just to the right of `f a`, and
-`g y` tends to `a` from the right as `y` tends to `f a` from the right. -/
+/-- If {lean}`f` is continuous and strictly increasing on $`[a, b]`, with $`a < b`, and {lean}`g` is
+a left inverse of {lean}`f` there, then {lean}`g` is also a right inverse of {lean}`f` just to the
+right of {lean}`f a`, and $`g(y)` tends to {lean}`a` from the right as $`y` tends to {lean}`f a`
+from the right. -/
 theorem StrictMonoOn.eventually_apply_and_tendsto_of_leftInvOn {α β : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [LinearOrder β] [TopologicalSpace β] [OrderTopology β] {f : α → β} {g : β → α} {a b : α}
@@ -623,9 +637,9 @@ theorem StrictMonoOn.eventually_apply_and_tendsto_of_leftInvOn {α β : Type*}
   · filter_upwards [key b ⟨hab, le_rfl⟩] with y hy
     exact hy.1.1
 
-/-- If `γ = Γ ∘ θ` on `[[a, b]]` with `θ` continuous there, then `Γ` maps `[[θ a, θ b]]` into the
-image `γ '' [[a, b]]`: by the intermediate value theorem, every point of `[[θ a, θ b]]` is a value
-of `θ` on `[[a, b]]`. -/
+/-- If $`\gamma = \Gamma \circ \theta` on $`[[a, b]]` with {lean}`θ` continuous there, then
+{lean}`Γ` maps $`[[\theta a, \theta b]]` into the image $`\gamma '' [[a, b]]`: by the intermediate
+value theorem, every point of $`[[\theta a, \theta b]]` is a value of {lean}`θ` on $`[[a, b]]`. -/
 theorem Set.EqOn.image_uIcc_subset_image {α δ X : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [LinearOrder δ] [TopologicalSpace δ]
     [OrderClosedTopology δ] {γ : α → X} {Γ : δ → X} {θ : α → δ} {a b : α}
@@ -636,9 +650,9 @@ theorem Set.EqOn.image_uIcc_subset_image {α δ X : Type*} [ConditionallyComplet
 
 namespace TauCeti
 
-/-- A function `G : ℝ → ℝ` whose difference quotients lie in `[μ, P]`, `0 < μ`, takes every
-integer value `n` at a point `s n`, and consecutive points are at least `1 / P` apart. Such a `G`
-is `P`-Lipschitz, hence continuous. -/
+/-- A function $`G : \mathbb{R} \to \mathbb{R}` whose difference quotients lie in $`[\mu, P]`,
+$`0 < \mu`, takes every integer value $`n` at a point $`s(n)`, and consecutive points are at least
+$`1 / P` apart. Such a {lean}`G` is {lean}`P`-Lipschitz, hence continuous. -/
 theorem exists_eq_intCast_of_slope_mem_Icc {G : ℝ → ℝ} {μ P : ℝ} (hμ : 0 < μ)
     (hslope : ∀ s s', s ≤ s' → μ * (s' - s) ≤ G s' - G s ∧ G s' - G s ≤ P * (s' - s)) :
     ∃ s : ℤ → ℝ, (∀ n : ℤ, G (s n) = n) ∧ ∀ n : ℤ, s n + P⁻¹ ≤ s (n + 1) := by

@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small closed balls around finitely many points are separated
@@ -21,52 +24,54 @@ ball lies on the boundary sphere of another. This is the geometric input for spl
 points near the centres as a sum over the balls, as in the contour-integral computation of sums
 over the roots of a polynomial.
 
-In a proper pseudometric space, a finite family of pairwise disjoint closed balls of radius `r`
-lying in prescribed open sets can likewise be enlarged to a strictly larger common radius `r' > r`
+In a proper pseudometric space, a finite family of pairwise disjoint closed balls of radius $`r`
+lying in prescribed open sets can likewise be enlarged to a strictly larger common radius $`r' > r`
 preserving both containment and pairwise disjointness.
 
 ## Main declarations
 
-* `TauCeti.eventually_closedBall_subset_and_lt_dist`: every small enough common radius works for
-  every centre at once.
-* `TauCeti.exists_pos_closedBall_subset_and_lt_dist`: a positive common radius that is small
-  enough for every centre at once.
-* `TauCeti.exists_pos_pairwise_le_dist`: finitely many distinct points are at mutual distances
-  at least some `δ > 0`.
-* `TauCeti.eq_of_dist_lt_of_dist_lt`: two such centres within the radius of a common point
+* {forward}`TauCeti.eventually_closedBall_subset_and_lt_dist`: every small enough common radius
+  works for every centre at once.
+* {forward}`TauCeti.exists_pos_closedBall_subset_and_lt_dist`: a positive common radius that is
+  small enough for every centre at once.
+* {forward}`TauCeti.exists_pos_pairwise_le_dist`: finitely many distinct points are at mutual
+  distances at least some $`\delta > 0`.
+* {forward}`TauCeti.eq_of_dist_lt_of_dist_lt`: two such centres within the radius of a common point
   coincide.
-* `TauCeti.eq_of_mem_closedBall_of_lt_dist`: a centre within the radius of another coincides
-  with it.
-* `TauCeti.exists_pos_ball_subset_and_ball_sdiff_singleton_subset_sdiff`: small punctured balls
-  about a point of an open set lie in it and avoid a given finite set.
-* `TauCeti.mem_and_apply_eq_of_surjOn_of_dist_lt`: a map moving the points of a separated set
-  by less than the radius and onto a target is determined by the points of the target near the
+* {forward}`TauCeti.eq_of_mem_closedBall_of_lt_dist`: a centre within the radius of another
+  coincides with it.
+* {forward}`TauCeti.exists_pos_ball_subset_and_ball_sdiff_singleton_subset_sdiff`: small punctured
+  balls about a point of an open set lie in it and avoid a given finite set.
+* {forward}`TauCeti.mem_and_apply_eq_of_surjOn_of_dist_lt`: a map moving the points of a separated
+  set by less than the radius and onto a target is determined by the points of the target near the
   source points.
-* `IsOpen.exists_gt_closedBall_subset`: in a proper pseudometric space, a closed ball contained in
-  an open set remains inside it for a strictly larger radius.
-* `Disjoint.exists_gt_closedBall`: in a proper pseudometric space, two disjoint closed balls of
-  equal radius remain disjoint for a strictly larger radius.
-* `TauCeti.exists_gt_closedBall_subset_and_pairwiseDisjoint`: in a proper pseudometric space, a
-  finite pairwise-disjoint family of closed balls of common radius inside open sets admits a
-  strictly larger common radius with the same properties.
-* `TauCeti.sphere_subset_sdiff_of_closedBall_subset` and
-  `TauCeti.continuousOn_sphere_of_closedBall_subset`: a sphere inside a family of pairwise disjoint
-  closed balls contained in `U` avoids the centres and inherits continuity from `U \ T`.
+* {forward}`IsOpen.exists_gt_closedBall_subset`: in a proper pseudometric space, a closed ball
+  contained in an open set remains inside it for a strictly larger radius.
+* {forward}`Disjoint.exists_gt_closedBall`: in a proper pseudometric space, two disjoint closed
+  balls of equal radius remain disjoint for a strictly larger radius.
+* {forward}`TauCeti.exists_gt_closedBall_subset_and_pairwiseDisjoint`: in a proper pseudometric
+  space, a finite pairwise-disjoint family of closed balls of common radius inside open sets admits
+  a strictly larger common radius with the same properties.
+* {forward}`TauCeti.sphere_subset_sdiff_of_closedBall_subset` and
+  {forward}`TauCeti.continuousOn_sphere_of_closedBall_subset`: a sphere inside a family of pairwise
+  disjoint closed balls contained in $`U` avoids the centres and inherits continuity from
+  $`U \setminus T`.
 
-For a family `θ : ι → Y` of points of a pseudometric space whose open balls of radius `s` are
-pairwise disjoint (for example when `2 s ≤ dist (θ i) (θ j)` for `i ≠ j`), a point of `Y` has a
-well-defined ball index: `TauCeti.ballIndex θ s i₀ y` is the index of the ball containing `y`, and
-the default `i₀` when `y` lies in no ball.
+For a family $`\theta : \iota \to Y` of points of a pseudometric space whose open balls of radius
+$`s` are pairwise disjoint (for example when $`2 s \le \operatorname{dist}(\theta(i), \theta(j))`
+for $`i \ne j`), a point of $`Y` has a well-defined ball index:
+$`\operatorname{ballIndex}(\theta, s, i_0, y)` is the index of the ball containing $`y`, and the
+default $`i_0` when $`y` lies in no ball.
 
-* `TauCeti.pairwise_disjoint_ball_of_two_mul_le_dist`: for `2 s`-separated points the balls are
-  pairwise disjoint.
-* `TauCeti.mem_ball_ballIndex`: with no separation hypothesis, a point lying in some ball lies in
-  the ball of its index.
-* `TauCeti.ballIndex_eq_iff`: `ballIndex θ s i₀ y = i` exactly when `y` lies in the ball around
-  `θ i`, or `i = i₀` and `y` lies in no ball.
-* `TauCeti.le_dist_of_ballIndex_ne`: a point whose ball index is not `i` is at distance at least
-  `s` from `θ i`.
-* `TauCeti.ballIndex_preimage`: the preimage of a set of indices.
+* {forward}`TauCeti.pairwise_disjoint_ball_of_two_mul_le_dist`: for $`2 s`-separated points the
+  balls are pairwise disjoint.
+* {forward}`TauCeti.mem_ball_ballIndex`: with no separation hypothesis, a point lying in some ball
+  lies in the ball of its index.
+* {forward}`TauCeti.ballIndex_eq_iff`: $`\operatorname{ballIndex}(\theta, s, i_0, y) = i` exactly
+  when $`y` lies in the ball around $`\theta i`, or $`i = i_0` and $`y` lies in no ball.
+* {forward}`TauCeti.le_dist_of_ballIndex_ne`: a point whose ball index is not $`i` is at distance at
+  least $`s` from $`\theta i`.
+* {forward}`TauCeti.ballIndex_preimage`: the preimage of a set of indices.
 -/
 
 public section
@@ -102,7 +107,7 @@ theorem exists_pos_closedBall_subset_and_lt_dist {T : Finset X} {U : X → Set X
     (nhdsWithin_le_nhds (eventually_closedBall_subset_and_lt_dist T.finite_toSet hU))).exists
     (f := 𝓝[>] 0)
 
-/-- Finitely many distinct points are at mutual distances at least some `δ > 0`. -/
+/-- Finitely many distinct points are at mutual distances at least some $`\delta > 0`. -/
 theorem exists_pos_pairwise_le_dist {ι : Type*} [Finite ι] {c : ι → X}
     (hc : Function.Injective c) : ∃ δ > 0, Pairwise fun i j ↦ δ ≤ dist (c i) (c j) := by
   obtain ⟨r, hr, -, hsep⟩ := (eventually_mem_nhdsWithin.and (nhdsWithin_le_nhds
@@ -111,22 +116,22 @@ theorem exists_pos_pairwise_le_dist {ι : Type*} [Finite ι] {c : ι → X}
   exact ⟨2 * r, mul_pos two_pos hr, fun i j hij ↦
     (hsep _ (mem_range_self i) _ (mem_range_self j) (hc.ne hij)).le⟩
 
-/-- Two points that are either equal or more than `2 * r` apart are equal if both lie within `r`
-of a common point. -/
+/-- Two points that are either equal or more than $`2 \cdot r` apart are equal if both lie within
+{lean}`r` of a common point. -/
 theorem eq_of_dist_lt_of_dist_lt {Y : Type*} [PseudoMetricSpace Y] {w w' y : Y} {r : ℝ}
     (hsep : w ≠ w' → 2 * r < dist w w') (h : dist y w < r) (h' : dist y w' < r) : w = w' := by
   by_contra hne
   linarith [hsep hne, dist_triangle_left w w' y]
 
-/-- A point within `r` of `z` is `z` itself if it is either equal to `z` or more than `2 * r` away
-from it. -/
+/-- A point within {lean}`r` of {lean}`z` is {lean}`z` itself if it is either equal to {lean}`z` or
+more than $`2 \cdot r` away from it. -/
 theorem eq_of_mem_closedBall_of_lt_dist {Y : Type*} [PseudoMetricSpace Y] {w z : Y} {r : ℝ}
     (hsep : w ≠ z → 2 * r < dist w z) (h : w ∈ closedBall z r) : w = z := by
   by_contra hne
   linarith [hsep hne, mem_closedBall.1 h, dist_nonneg (x := w) (y := z)]
 
-/-- About a point `z` of an open set `Ω`, small balls lie in `Ω` and, punctured at `z`, avoid a
-finite set `Z`. -/
+/-- About a point {lean}`z` of an open set {lean}`Ω`, small balls lie in {lean}`Ω` and, punctured at
+{lean}`z`, avoid a finite set {lean}`Z`. -/
 theorem exists_pos_ball_subset_and_ball_sdiff_singleton_subset_sdiff {Ω Z : Set X} {z : X}
     (hΩ : IsOpen Ω) (hZ : Z.Finite) (hz : z ∈ Ω) :
     ∃ r > 0, ball z r ⊆ Ω ∧ ball z r \ {z} ⊆ Ω \ Z := by
@@ -136,9 +141,10 @@ theorem exists_pos_ball_subset_and_ball_sdiff_singleton_subset_sdiff {Ω Z : Set
     fun y hy ↦ ⟨(hrsub hy.1).1, fun hyZ ↦ (hrsub hy.1).2 ⟨hyZ, hy.2⟩⟩⟩
 
 omit [MetricSpace X] in
-/-- A map `e` from `A` onto `B` that moves each point of `A` by less than `r`, with `A` inside
-a set `T` whose distinct points are more than `2 * r` apart, matches a point `w` of `B` lying
-within `r` of a point `z` of `T` with `z`: then `z ∈ A` and `e z = w`. -/
+/-- A map {lean}`e` from {lean}`A` onto {lean}`B` that moves each point of {lean}`A` by less than
+{lean}`r`, with {lean}`A` inside a set {lean}`T` whose distinct points are more than $`2 \cdot r`
+apart, matches a point {lean}`w` of {lean}`B` lying within {lean}`r` of a point {lean}`z` of
+{lean}`T` with {lean}`z`: then $`z \in A` and {lean}`e z = w`. -/
 theorem mem_and_apply_eq_of_surjOn_of_dist_lt [PseudoMetricSpace X] {A B T : Set X} {e : X → X}
     {r : ℝ} (hA : A ⊆ T) (he : Set.SurjOn e A B) (hsep : ∀ z ∈ T, ∀ w ∈ T, z ≠ w → 2 * r < dist z w)
     (hclose : ∀ z ∈ A, dist (e z) z < r) {z w : X} (hz : z ∈ T) (hw : w ∈ B) (hwz : dist w z < r) :
@@ -149,8 +155,8 @@ theorem mem_and_apply_eq_of_surjOn_of_dist_lt [PseudoMetricSpace X] {A B T : Set
   exact ⟨hz', rfl⟩
 
 open Function in
-/-- For `2 s`-separated points `θ i`, the open balls of radius `s` around them are pairwise
-disjoint. -/
+/-- For $`2 s`-separated points {lean}`θ i`, the open balls of radius {lean}`s` around them are
+pairwise disjoint. -/
 theorem pairwise_disjoint_ball_of_two_mul_le_dist {ι Y : Type*} [PseudoMetricSpace Y]
     {θ : ι → Y} {s : ℝ} (hθ : ∀ i j, i ≠ j → 2 * s ≤ dist (θ i) (θ j)) :
     Pairwise (Disjoint on fun i ↦ ball (θ i) s) :=
@@ -162,13 +168,14 @@ open Function
 
 variable {ι Y : Type*} [PseudoMetricSpace Y]
 
-/-- The index of the open ball of radius `s` around a point `θ i` that contains `y`, and `i₀`
-when `y` lies in no such ball: the extension (`Function.extend`) of the index projection
-`Σ i, ball (θ i) s → ι` along the point projection `Σ i, ball (θ i) s → Y`, with the constant
-default `i₀`. When the balls are pairwise disjoint (for example for `2 s`-separated points,
-`TauCeti.pairwise_disjoint_ball_of_two_mul_le_dist`) the index is unique
-(`TauCeti.ballIndex_eq_of_mem_ball`); in general it is the index of some ball containing `y`
-(`TauCeti.mem_ball_ballIndex`). -/
+/-- The index of the open ball of radius {lean}`s` around a point $`\theta i` that contains
+{lean}`y`, and {lean}`i₀` when {lean}`y` lies in no such ball: the extension
+({name}`Function.extend`) of the index projection {lean}`Σ i, ball (θ i) s → ι` along the point
+projection {lean}`Σ i, ball (θ i) s → Y`, with the constant default {lean}`i₀`. When the balls are
+pairwise disjoint (for example for $`2 s`-separated points,
+{name}`TauCeti.pairwise_disjoint_ball_of_two_mul_le_dist`) the index is unique
+({forward}`TauCeti.ballIndex_eq_of_mem_ball`); in general it is the index of some ball containing
+{lean}`y` ({forward}`TauCeti.mem_ball_ballIndex`). -/
 noncomputable def ballIndex (θ : ι → Y) (s : ℝ) (i₀ : ι) (y : Y) : ι :=
   Function.extend (fun p : Σ i, ball (θ i) s ↦ (p.2 : Y)) Sigma.fst (fun _ ↦ i₀) y
 
@@ -182,7 +189,8 @@ theorem mem_ball_ballIndex {θ : ι → Y} {s : ℝ} (i₀ : ι) {y : Y} (h : �
   have := (Classical.choose h').2.property
   rwa [Classical.choose_spec h'] at this
 
-/-- When the balls are pairwise disjoint, a point in the ball around `θ i` has index `i`. -/
+/-- When the balls are pairwise disjoint, a point in the ball around {lean}`θ i` has index
+{lean}`i`. -/
 theorem ballIndex_eq_of_mem_ball {θ : ι → Y} {s : ℝ}
     (hθ : Pairwise (Disjoint on fun i ↦ ball (θ i) s)) (i₀ : ι) {y : Y} {i : ι}
     (hy : y ∈ ball (θ i) s) : ballIndex θ s i₀ y = i :=
@@ -194,8 +202,9 @@ theorem ballIndex_eq_of_forall_notMem {θ : ι → Y} {s : ℝ} (i₀ : ι) {y :
     (hy : ∀ i, y ∉ ball (θ i) s) : ballIndex θ s i₀ y = i₀ :=
   Function.extend_apply' _ _ _ fun ⟨⟨i, _, hi⟩, h⟩ ↦ hy i (h ▸ hi)
 
-/-- When the balls are pairwise disjoint, `ballIndex θ s i₀ y = i` exactly when `y` lies in the
-ball of radius `s` around `θ i`, or `i` is the default index `i₀` and `y` lies in no ball. -/
+/-- When the balls are pairwise disjoint, {lean}`ballIndex θ s i₀ y = i` exactly when {lean}`y` lies
+in the ball of radius {lean}`s` around {lean}`θ i`, or {lean}`i` is the default index {lean}`i₀` and
+{lean}`y` lies in no ball. -/
 @[simp]
 theorem ballIndex_eq_iff {θ : ι → Y} {s : ℝ}
     (hθ : Pairwise (Disjoint on fun i ↦ ball (θ i) s)) {i₀ : ι} {y : Y} {i : ι} :
@@ -210,16 +219,16 @@ theorem ballIndex_eq_iff {θ : ι → Y} {s : ℝ}
   · push Not at hy
     simp [hy, eq_comm]
 
-/-- When the balls are pairwise disjoint, a point whose index is not `i` is at distance at least
-`s` from `θ i`. -/
+/-- When the balls are pairwise disjoint, a point whose index is not {lean}`i` is at distance at
+least {lean}`s` from {lean}`θ i`. -/
 theorem le_dist_of_ballIndex_ne {θ : ι → Y} {s : ℝ}
     (hθ : Pairwise (Disjoint on fun i ↦ ball (θ i) s)) {i₀ : ι} {y : Y} {i : ι}
     (h : ballIndex θ s i₀ y ≠ i) : s ≤ dist y (θ i) :=
   not_lt.1 fun hy ↦ h (ballIndex_eq_of_mem_ball hθ i₀ (mem_ball.2 hy))
 
-/-- When the balls are pairwise disjoint, the preimage of a set `A` of indices under `ballIndex` is
-the union of the balls with index in `A`, together with the complement of all balls when
-`i₀ ∈ A`. -/
+/-- When the balls are pairwise disjoint, the preimage of a set {lean}`A` of indices under
+{name}`ballIndex` is the union of the balls with index in {lean}`A`, together with the complement of
+all balls when $`i_0 \in A`. -/
 theorem ballIndex_preimage {θ : ι → Y} {s : ℝ}
     (hθ : Pairwise (Disjoint on fun i ↦ ball (θ i) s)) (i₀ : ι) (A : Set ι) :
     ballIndex θ s i₀ ⁻¹' A =
@@ -236,8 +245,9 @@ section ProperSpace
 
 variable {Y : Type*} [PseudoMetricSpace Y] [ProperSpace Y]
 
-/-- In a proper pseudometric space, if a closed ball `closedBall x r` is contained in an open set
-`U`, then `closedBall x r' ⊆ U` for some strictly larger radius `r' > r`. -/
+/-- In a proper pseudometric space, if a closed ball {lean}`closedBall x r` is contained in an open
+set {lean}`U`, then $`\operatorname{closedBall}(x, r') \subseteq U` for some strictly larger radius
+$`r' > r`. -/
 theorem _root_.IsOpen.exists_gt_closedBall_subset {x : Y} {r : ℝ} {U : Set Y} (hU : IsOpen U)
     (hsub : closedBall x r ⊆ U) : ∃ r' > r, closedBall x r' ⊆ U := by
   let K : Set Y := closedBall x (r + 1) \ U
@@ -254,8 +264,8 @@ theorem _root_.IsOpen.exists_gt_closedBall_subset {x : Y} {r : ℝ} {U : Set Y} 
   have hzr : dist z x ≤ (r + dist y x) / 2 := (mem_closedBall.1 hz).trans (min_le_right _ _)
   linarith
 
-/-- In a proper pseudometric space, two disjoint closed balls of the same radius `r` remain
-disjoint for some strictly larger radius `r' > r`. -/
+/-- In a proper pseudometric space, two disjoint closed balls of the same radius {lean}`r` remain
+disjoint for some strictly larger radius $`r' > r`. -/
 theorem _root_.Disjoint.exists_gt_closedBall {x y : Y} {r : ℝ}
     (hdisj : Disjoint (closedBall x r) (closedBall y r)) :
     ∃ r' > r, Disjoint (closedBall x r') (closedBall y r') := by
@@ -281,8 +291,8 @@ theorem _root_.Disjoint.exists_gt_closedBall {x y : Y} {r : ℝ}
   linarith
 
 /-- In a proper pseudometric space, a finite pairwise-disjoint family of closed balls of common
-radius `r` lying in prescribed open sets can be enlarged to a strictly larger common radius
-`r' > r` preserving both containment and pairwise disjointness. -/
+radius {lean}`r` lying in prescribed open sets can be enlarged to a strictly larger common radius
+$`r' > r` preserving both containment and pairwise disjointness. -/
 theorem exists_gt_closedBall_subset_and_pairwiseDisjoint {T : Finset Y} {U : Y → Set Y} {r : ℝ}
     (hU : ∀ w ∈ T, IsOpen (U w)) (hsub : ∀ w ∈ T, closedBall w r ⊆ U w)
     (hdisj : (T : Set Y).Pairwise fun w w' ↦ Disjoint (closedBall w r) (closedBall w' r)) :
@@ -307,8 +317,9 @@ theorem exists_gt_closedBall_subset_and_pairwiseDisjoint {T : Finset Y} {U : Y �
 
 end ProperSpace
 
-/-- If pairwise disjoint closed balls `closedBall w r'` around the points of `T` lie in `U`,
-then for any `0 < s ≤ r'` and `w ∈ T`, the sphere `sphere w s` avoids `T` and lies in `U \ T`. -/
+/-- If pairwise disjoint closed balls {lean}`closedBall w r'` around the points of {lean}`T` lie in
+{lean}`U`, then for any $`0 < s \le r'` and $`w \in T`, the sphere {lean}`sphere w s` avoids
+{lean}`T` and lies in {lean}`U \ T`. -/
 theorem sphere_subset_sdiff_of_closedBall_subset {Y : Type*} [PseudoMetricSpace Y]
     {U : Set Y} {T : Finset Y} {s r' : ℝ} (hs : 0 < s) (hsr : s ≤ r')
     (hT : ∀ w ∈ T, closedBall w r' ⊆ U)
@@ -323,8 +334,9 @@ theorem sphere_subset_sdiff_of_closedBall_subset {Y : Type*} [PseudoMetricSpace 
           (closedBall_subset_closedBall hsr (sphere_subset_closedBall hx))
           (mem_closedBall_self (hs.le.trans hsr))⟩
 
-/-- If pairwise disjoint closed balls `closedBall w r'` around the points of `T` lie in `U`,
-then any function continuous on `U \ T` is continuous on `sphere w s` for `0 < s ≤ r'`. -/
+/-- If pairwise disjoint closed balls {lean}`closedBall w r'` around the points of {lean}`T` lie in
+{lean}`U`, then any function continuous on $`U \setminus T` is continuous on {lean}`sphere w s` for
+$`0 < s \le r'`. -/
 theorem continuousOn_sphere_of_closedBall_subset {Y E : Type*} [PseudoMetricSpace Y]
     [TopologicalSpace E] {U : Set Y} {T : Finset Y} {s r' : ℝ} (hs : 0 < s) (hsr : s ≤ r')
     (hT : ∀ w ∈ T, closedBall w r' ⊆ U)

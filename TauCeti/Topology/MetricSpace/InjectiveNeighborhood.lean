@@ -8,28 +8,31 @@ module
 public import TauCeti.Topology.MetricSpace.ContinuousRadius
 public import Mathlib.Topology.IsLocalHomeomorph
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective neighbourhoods of a retraction section
 
-Let `s : B → X` be a continuous section of a continuous projection `π : X → B`.
-If a continuous map `f : X → Y` induces the topology on the section and is locally
+Let $`s : B \to X` be a continuous section of a continuous projection $`\pi : X \to B`.
+If a continuous map $`f : X \to Y` induces the topology on the section and is locally
 injective there, then it is injective on an open neighbourhood of the entire section.
-The section need not be compact or closed. The spaces `X` and `Y` are pseudometrizable.
+The section need not be compact or closed. The spaces $`X` and $`Y` are pseudometrizable.
 
-`Topology.IsInducing.exists_injOn_neighborhood_section` supplies the injective
-neighbourhood. `IsLocalHomeomorphOn.exists_isOpenEmbedding_near_section` gives an open
+{forward}`Topology.IsInducing.exists_injOn_neighborhood_section` supplies the injective
+neighbourhood. {forward}`IsLocalHomeomorphOn.exists_isOpenEmbedding_near_section` gives an open
 embedding when the map is a local homeomorphism near the section. Applied on the open
 local-invertibility locus of a normal exponential, with the bundle projection and zero section,
 this is the
 passage from local normal coordinates to globally injective tubular coordinates.
 
 The proof uses the continuous subordinate radii of
-`Topology.IsInducing.exists_continuous_radius_subordinate`. Comparing the larger of two
+{name}`Topology.IsInducing.exists_continuous_radius_subordinate`. Comparing the larger of two
 radii places both points in one injectivity patch. In addition to their distance from
 the section, control the distance of their images from the image of the section.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Theorem 6.24 (shrinking in the tubular-neighbourhood theorem).
 -/
 

@@ -8,56 +8,61 @@ module
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extended-real limits, `limsup`, local bounds, and lower semicontinuity lemmas
+# Extended-real limits, $`\limsup`, local bounds, and lower semicontinuity lemmas
 
-Complements `Mathlib.Topology.Instances.EReal.Lemmas` with limit, `limsup`, local bound, and lower
-semicontinuity lemmas for `EReal`-valued families:
+Complements {module}`Mathlib.Topology.Instances.EReal.Lemmas` with limit, $`\limsup`, local bound,
+and lower semicontinuity lemmas for {name}`EReal`-valued families:
 
-* `ContinuousAt.exists_eventually_le_real_of_ne_top`: an `EReal`-valued function continuous at a
-  point where it is not `⊤` is bounded above by a real constant near that point.
-* `EReal.tendsto_coe_mul_add_coe_mul_sub`: weighted sums `s a + t b - r` with nonnegative real
-  weights and a real correction preserve limits when both endpoint limits are different from `⊤`
-  (allowing endpoint limits equal to `⊥`).
-* `EReal.limsup_mul_eq_of_tendsto_one`: multiplying an `EReal`-valued family by factors converging
-  to `1` preserves its `limsup`.
-* `EReal.limsup_coe_add`, `EReal.liminf_coe_add`: adding a real constant commutes with `limsup`
-  and `liminf`.
-* `EReal.liminf_mul_eq_of_tendsto_one`: multiplying an `EReal`-valued family by factors converging
-  to `1` preserves its `liminf`.
-* `EReal.limsup_add_of_right_tendsto` and `EReal.liminf_add_of_right_tendsto`: adding an
-  `EReal`-valued family converging to `c` shifts `limsup` and `liminf` by `c` whenever the sum is
-  not indeterminate.
-* `EReal.limsup_add_div_natCast_add` and `EReal.liminf_add_div_natCast_add`: adding a real
-  constant `c` to the numerator and shifting the denominator from `n` to `n + k` preserves the
-  extended-real `limsup` and `liminf` of `t n / n`.
-* `EReal.tendsto_natCeil_mul_div_atTop`: `⌈a * n⌉₊ / n → a` in `EReal` for real `a ≥ 0`, the
-  `EReal` form of Mathlib's `tendsto_nat_ceil_mul_div_atTop`.
-* `EReal.isBoundedUnder_abs_of_limsup_ne_top_of_liminf_ne_bot`: a real function whose lower and
-  upper limits in `EReal` are finite is eventually bounded in absolute value.
-* `EReal.Tendsto.add`: limits of sums of `EReal`-valued families add, whenever the sum of the
-  limits is defined.
-* `LowerSemicontinuous.ereal_add`: sums of lower semicontinuous extended-real functions are lower
-  semicontinuous.
-* `LowerSemicontinuousOn.ereal_sub_coe`: subtracting an upper semicontinuous real function from a
-  lower semicontinuous extended-real function preserves lower semicontinuity on a set.
-* `LowerSemicontinuousOn.exists_forall_coe_le`: an extended-real function lower semicontinuous on
-  a compact set and never `⊥` there has a real lower bound there.
-* `IsCompact.isClosed_setOf_exists_le`: real vectors majorizing a family of lower
+* {forward}`ContinuousAt.exists_eventually_le_real_of_ne_top`: an {name}`EReal`-valued function
+  continuous at a point where it is not {lean}`(⊤ : EReal)` is bounded above by a real constant near
+  that point.
+* {forward}`EReal.tendsto_coe_mul_add_coe_mul_sub`: weighted sums $`s a + t b - r` with nonnegative
+  real weights and a real correction preserve limits when both endpoint limits are different from
+  {lean}`(⊤ : EReal)` (allowing endpoint limits equal to {lean}`(⊥ : EReal)`).
+* {forward}`EReal.limsup_mul_eq_of_tendsto_one`: multiplying an {name}`EReal`-valued family by
+  factors converging to $`1` preserves its $`\limsup`.
+* {forward}`EReal.limsup_coe_add`, {forward}`EReal.liminf_coe_add`: adding a real constant commutes
+  with $`\limsup` and $`\liminf`.
+* {forward}`EReal.liminf_mul_eq_of_tendsto_one`: multiplying an {name}`EReal`-valued family by
+  factors converging to $`1` preserves its $`\liminf`.
+* {forward}`EReal.limsup_add_of_right_tendsto` and {forward}`EReal.liminf_add_of_right_tendsto`:
+  adding an {name}`EReal`-valued family converging to $`c` shifts $`\limsup` and $`\liminf` by $`c`
+  whenever the sum is not indeterminate.
+* {forward}`EReal.limsup_add_div_natCast_add` and {forward}`EReal.liminf_add_div_natCast_add`:
+  adding a real constant $`c` to the numerator and shifting the denominator from $`n` to $`n + k`
+  preserves the extended-real $`\limsup` and $`\liminf` of $`t(n) / n`.
+* {forward}`EReal.tendsto_natCeil_mul_div_atTop`: $`\lceil a \cdot n\rceil_+ / n \to a` in
+  {name}`EReal` for real $`a \ge 0`, the {name}`EReal` form of Mathlib's
+  {name}`tendsto_nat_ceil_mul_div_atTop`.
+* {forward}`EReal.isBoundedUnder_abs_of_limsup_ne_top_of_liminf_ne_bot`: a real function whose lower
+  and upper limits in {name}`EReal` are finite is eventually bounded in absolute value.
+* {forward}`EReal.Tendsto.add`: limits of sums of {name}`EReal`-valued families add, whenever the
+  sum of the limits is defined.
+* {forward}`LowerSemicontinuous.ereal_add`: sums of lower semicontinuous extended-real functions are
+  lower semicontinuous.
+* {forward}`LowerSemicontinuousOn.ereal_sub_coe`: subtracting an upper semicontinuous real function
+  from a lower semicontinuous extended-real function preserves lower semicontinuity on a set.
+* {forward}`LowerSemicontinuousOn.exists_forall_coe_le`: an extended-real function lower
+  semicontinuous on a compact set and never {lean}`(⊥ : EReal)` there has a real lower bound there.
+* {forward}`IsCompact.isClosed_setOf_exists_le`: real vectors majorizing a family of lower
   semicontinuous extended-real functions at a common point of a compact set form a closed set.
-* `UpperSemicontinuousOn.ereal_sub_coe`: subtracting a continuous real function from an upper
-  semicontinuous extended-real function keeps it upper semicontinuous.
-* `UpperSemicontinuousOn.ereal_neg`: the negative of an upper semicontinuous extended-real function
-  is lower semicontinuous.
+* {forward}`UpperSemicontinuousOn.ereal_sub_coe`: subtracting a continuous real function from an
+  upper semicontinuous extended-real function keeps it upper semicontinuous.
+* {forward}`UpperSemicontinuousOn.ereal_neg`: the negative of an upper semicontinuous extended-real
+  function is lower semicontinuous.
 -/
 
 public section
 
 open Filter Topology
 
-/-- An extended-real function continuous at a point where its value is not `⊤` is bounded
-above by a real constant near that point. -/
+/-- An extended-real function continuous at a point where its value is not {lean}`(⊤ : EReal)` is
+bounded above by a real constant near that point. -/
 theorem ContinuousAt.exists_eventually_le_real_of_ne_top {E : Type*} [TopologicalSpace E]
     {f : E → EReal} {x : E} (hc : ContinuousAt f x) (hx : f x ≠ ⊤) :
     ∃ M : ℝ, ∀ᶠ y in 𝓝 x, f y ≤ M := by
@@ -66,14 +71,15 @@ theorem ContinuousAt.exists_eventually_le_real_of_ne_top {E : Type*} [Topologica
 
 namespace EReal
 
-/-- **Limits of sums add** in `EReal`, whenever the sum of the limits is defined. -/
+/-- *Limits of sums add* in {name}`EReal`, whenever the sum of the limits is defined. -/
 protected theorem Tendsto.add {α : Type*} {l : Filter α} {u v : α → EReal} {a b : EReal}
     (hu : Tendsto u l (𝓝 a)) (hv : Tendsto v l (𝓝 b)) (h : a ≠ ⊤ ∨ b ≠ ⊥) (h' : a ≠ ⊥ ∨ b ≠ ⊤) :
     Tendsto (fun x ↦ u x + v x) l (𝓝 (a + b)) :=
   (continuousAt_add (p := (a, b)) h h').tendsto.comp (hu.prodMk_nhds hv)
 
-/-- Weighted sums with nonnegative real weights and a real subtrahend preserve limits when
-both endpoint limits are different from `⊤`. Endpoint limits equal to `⊥` are allowed. -/
+/-- Weighted sums with nonnegative real weights and a real subtrahend preserve limits when both
+endpoint limits are different from {lean}`(⊤ : EReal)`. Endpoint limits equal to {lean}`(⊥ : EReal)`
+are allowed. -/
 theorem tendsto_coe_mul_add_coe_mul_sub {ι : Type*} {l : Filter ι}
     {u v : ι → EReal} {a b : EReal} (hu : Tendsto u l (𝓝 a))
     (hv : Tendsto v l (𝓝 b)) (ha : a ≠ ⊤) (hb : b ≠ ⊤)
@@ -95,14 +101,16 @@ theorem tendsto_coe_mul_add_coe_mul_sub {ι : Type*} {l : Filter ι}
     (EReal.add_ne_top hsa htb) (EReal.coe_ne_top _)
   simpa only [EReal.coe_neg, ← sub_eq_add_neg] using hR
 
-/-- For real `a ≥ 0`, the ratios `⌈a * n⌉₊ / n` tend to `a` in `EReal`. -/
+/-- For real $`a \ge 0`, the ratios $`\lceil a \cdot n\rceil_+ / n` tend to {lean}`a` in
+{name}`EReal`. -/
 theorem tendsto_natCeil_mul_div_atTop {a : ℝ} (ha : 0 ≤ a) :
     Tendsto (fun n : ℕ ↦ ((⌈a * n⌉₊ : ℕ) : EReal) / n) atTop (𝓝 (a : EReal)) := by
   refine ((continuous_coe_real_ereal.tendsto a).comp
     ((tendsto_nat_ceil_mul_div_atTop ha).comp tendsto_natCast_atTop_atTop)).congr fun n ↦ ?_
   simp [Function.comp_def, EReal.coe_div]
 
-/-- Multiplying an `EReal`-valued family by factors converging to `1` preserves its `limsup`. -/
+/-- Multiplying an {name}`EReal`-valued family by factors converging to $`1` preserves its
+{name}`limsup`. -/
 theorem limsup_mul_eq_of_tendsto_one {ι : Type*} {l : Filter ι} {u b : ι → EReal}
     (hb : Tendsto b l (𝓝 1)) :
     limsup (u * b) l = limsup u l := by
@@ -129,7 +137,7 @@ theorem limsup_mul_eq_of_tendsto_one {ι : Type*} {l : Filter ι} {u b : ι → 
       rwa [hb.limsup_eq, one_mul, hneg, EReal.liminf_neg, EReal.liminf_neg,
         EReal.neg_le_neg_iff] at h2
 
-/-- Adding a real constant commutes with `limsup` in `EReal`. -/
+/-- Adding a real constant commutes with {name}`limsup` in {name}`EReal`. -/
 theorem limsup_coe_add {ι : Type*} {l : Filter ι} (c : ℝ) (u : ι → EReal) :
     limsup (fun i ↦ (c : EReal) + u i) l = (c : EReal) + limsup u l := by
   rcases l.eq_or_neBot with rfl | _
@@ -138,7 +146,7 @@ theorem limsup_coe_add {ι : Type*} {l : Filter ι} (c : ℝ) (u : ι → EReal)
     ((EReal.continuousAt_add (.inl (coe_ne_top c)) (.inl (coe_ne_bot c))).comp
       (continuousAt_const.prodMk continuousAt_id))).symm
 
-/-- Adding a real constant commutes with `liminf` in `EReal`. -/
+/-- Adding a real constant commutes with {name}`liminf` in {name}`EReal`. -/
 theorem liminf_coe_add {ι : Type*} {l : Filter ι} (c : ℝ) (u : ι → EReal) :
     liminf (fun i ↦ (c : EReal) + u i) l = (c : EReal) + liminf u l := by
   rcases l.eq_or_neBot with rfl | _
@@ -147,9 +155,9 @@ theorem liminf_coe_add {ι : Type*} {l : Filter ι} (c : ℝ) (u : ι → EReal)
     ((EReal.continuousAt_add (.inl (coe_ne_top c)) (.inl (coe_ne_bot c))).comp
       (continuousAt_const.prodMk continuousAt_id))).symm
 
-/-- **Finite lower and upper limits bound a real function.** If the upper limit of a real function
-`u` along a filter, taken in `EReal`, is not `⊤` and its lower limit is not `⊥`, then `|u|` is
-eventually bounded along that filter. -/
+/-- *Finite lower and upper limits bound a real function.* If the upper limit of a real function
+{lean}`u` along a filter, taken in {name}`EReal`, is not {lean}`(⊤ : EReal)` and its lower limit is
+not {lean}`(⊥ : EReal)`, then $`|u|` is eventually bounded along that filter. -/
 theorem isBoundedUnder_abs_of_limsup_ne_top_of_liminf_ne_bot {α : Type*} {f : Filter α}
     {u : α → ℝ} (hsup : limsup (fun x ↦ (u x : EReal)) f ≠ ⊤)
     (hinf : liminf (fun x ↦ (u x : EReal)) f ≠ ⊥) :
@@ -162,7 +170,8 @@ theorem isBoundedUnder_abs_of_limsup_ne_top_of_liminf_ne_bot {α : Type*} {f : F
   exact abs_le.2 ⟨by linarith [neg_abs_le y, le_max_right |x| |y|],
     by linarith [le_abs_self x, le_max_left |x| |y|]⟩
 
-/-- Multiplying an `EReal`-valued family by factors converging to `1` preserves its `liminf`. -/
+/-- Multiplying an {name}`EReal`-valued family by factors converging to $`1` preserves its
+{name}`liminf`. -/
 theorem liminf_mul_eq_of_tendsto_one {ι : Type*} {l : Filter ι} {u b : ι → EReal}
     (hb : Tendsto b l (𝓝 1)) :
     liminf (u * b) l = liminf u l := by
@@ -170,8 +179,8 @@ theorem liminf_mul_eq_of_tendsto_one {ι : Type*} {l : Filter ι} {u b : ι → 
   exact neg_injective (by simpa only [← hneg, EReal.limsup_neg] using
     limsup_mul_eq_of_tendsto_one (u := -u) hb)
 
-/-- Adding an `EReal`-valued family converging to `c` shifts `limsup` by `c` whenever the sum
-`limsup u l + c` is not indeterminate. -/
+/-- Adding an {name}`EReal`-valued family converging to {lean}`c` shifts {name}`limsup` by {lean}`c`
+whenever the sum {lean}`limsup u l + c` is not indeterminate. -/
 theorem limsup_add_of_right_tendsto {ι : Type*} {l : Filter ι} {u a : ι → EReal} {c : EReal}
     (ha : Tendsto a l (𝓝 c)) (h₁ : limsup u l ≠ ⊥ ∨ c ≠ ⊤) (h₂ : limsup u l ≠ ⊤ ∨ c ≠ ⊥) :
     limsup (u + a) l = limsup u l + c := by
@@ -182,8 +191,8 @@ theorem limsup_add_of_right_tendsto {ι : Type*} {l : Filter ι} {u a : ι → E
       (by rw [ha.limsup_eq]))
     (by simpa only [ha.liminf_eq] using EReal.le_limsup_add (u := u) (v := a) (f := l))
 
-/-- Adding an `EReal`-valued family converging to `c` shifts `liminf` by `c` whenever the sum
-`liminf u l + c` is not indeterminate. -/
+/-- Adding an {name}`EReal`-valued family converging to {lean}`c` shifts {name}`liminf` by {lean}`c`
+whenever the sum {lean}`liminf u l + c` is not indeterminate. -/
 theorem liminf_add_of_right_tendsto {ι : Type*} {l : Filter ι} {u a : ι → EReal} {c : EReal}
     (ha : Tendsto a l (𝓝 c)) (h₁ : liminf u l ≠ ⊥ ∨ c ≠ ⊤) (h₂ : liminf u l ≠ ⊤ ∨ c ≠ ⊥) :
     liminf (u + a) l = liminf u l + c := by
@@ -212,8 +221,8 @@ private theorem tendsto_div_natCast_add_and_eventuallyEq (t : ℕ → ℝ) (c k 
   simp only [Pi.add_apply, Pi.mul_apply, ← EReal.coe_mul, ← EReal.coe_add, EReal.coe_eq_coe_iff]
   field_simp [hn', hnk]
 
-/-- Adding a real constant `c` to the numerator and shifting the denominator from `n` to `n + k`
-preserves the extended-real `limsup` of `t n / n`. -/
+/-- Adding a real constant {lean}`c` to the numerator and shifting the denominator from $`n` to
+$`n + k` preserves the extended-real {name}`limsup` of $`t(n) / n`. -/
 theorem limsup_add_div_natCast_add (t : ℕ → ℝ) (c k : ℝ) :
     limsup (fun n : ℕ ↦ (((t n + c) / ((n : ℝ) + k) : ℝ) : EReal)) atTop =
       limsup (fun n : ℕ ↦ ((t n / n : ℝ) : EReal)) atTop := by
@@ -221,8 +230,8 @@ theorem limsup_add_div_natCast_add (t : ℕ → ℝ) (c k : ℝ) :
   rw [limsup_congr heq, limsup_add_of_right_tendsto ha (.inr (EReal.coe_ne_top 0))
     (.inr (EReal.coe_ne_bot 0)), EReal.coe_zero, add_zero, limsup_mul_eq_of_tendsto_one hb]
 
-/-- Adding a real constant `c` to the numerator and shifting the denominator from `n` to `n + k`
-preserves the extended-real `liminf` of `t n / n`. -/
+/-- Adding a real constant {lean}`c` to the numerator and shifting the denominator from $`n` to
+$`n + k` preserves the extended-real {name}`liminf` of $`t(n) / n`. -/
 theorem liminf_add_div_natCast_add (t : ℕ → ℝ) (c k : ℝ) :
     liminf (fun n : ℕ ↦ (((t n + c) / ((n : ℝ) + k) : ℝ) : EReal)) atTop =
       liminf (fun n : ℕ ↦ ((t n / n : ℝ) : EReal)) atTop := by
@@ -256,8 +265,8 @@ theorem LowerSemicontinuousOn.ereal_sub_coe {X : Type*} [TopologicalSpace X] {f 
     (continuous_coe_real_ereal.comp_lowerSemicontinuousOn hg.neg EReal.coe_strictMono.monotone)
     (fun _ _ ↦ EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _)))
 
-/-- An extended-real function lower semicontinuous on a compact set and never `⊥` there is
-bounded below there by a real constant. -/
+/-- An extended-real function lower semicontinuous on a compact set and never {lean}`(⊥ : EReal)`
+there is bounded below there by a real constant. -/
 theorem LowerSemicontinuousOn.exists_forall_coe_le {X : Type*} [TopologicalSpace X]
     {f : X → EReal} {K : Set X} (hK : IsCompact K) (hf : LowerSemicontinuousOn f K)
     (hbot : ∀ x ∈ K, f x ≠ ⊥) : ∃ c : ℝ, ∀ x ∈ K, (c : EReal) ≤ f x := by

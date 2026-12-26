@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Instances.AddCircle.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on the additive circle lifted from a fundamental interval
 
-For a function `f : 𝕜 → B`, Mathlib's `AddCircle.liftIco p a f` is the function on
-`AddCircle p` which agrees with `f` on the fundamental interval `[a, a + p)`. This file records
-its range, its injectivity, and its values on the closed interval `[a, a + p]` when
-`f a = f (a + p)`. Together with `AddCircle.liftIco_continuous`, a closed curve `γ`, continuous
-on `[a, b]` with `γ a = γ b`, thus factors through the circle `AddCircle (b - a)` as a continuous
-map with the same trace, injective exactly when `γ` is injective on `[a, b)`.
+For a function $`f : \mathbb{k} \to B`, Mathlib's {name}`AddCircle.liftIco` applied to $`p`, $`a`
+and $`f` is the function on {name}`AddCircle` of period $`p` which agrees with $`f` on the
+fundamental interval $`[a, a + p)`. This file records its range, its injectivity, and its values on
+the closed interval $`[a, a + p]` when $`f(a) = f(a + p)`. Together with
+{name}`AddCircle.liftIco_continuous`, a closed curve $`\gamma`, continuous on $`[a, b]` with
+$`\gamma a = \gamma b`, thus factors through the circle {name}`AddCircle` of period $`b - a` as a
+continuous map with the same trace, injective exactly when $`\gamma` is injective on $`[a, b)`.
 
 ## Main results
 
-* `AddCircle.liftIco_coe_apply_of_mem_Icc`: if `f a = f (a + p)`, the lift agrees with `f` on
-  `[a, a + p]`.
-* `AddCircle.range_liftIco`: the range of the lift is the image of `[a, a + p)` under `f`.
-* `AddCircle.injective_liftIco_iff`: the lift is injective exactly when `f` is injective on
-  `[a, a + p)`.
+* {forward}`AddCircle.liftIco_coe_apply_of_mem_Icc`: if $`f(a) = f(a + p)`, the lift agrees with
+  $`f` on $`[a, a + p]`.
+* {forward}`AddCircle.range_liftIco`: the range of the lift is the image of $`[a, a + p)` under
+  $`f`.
+* {forward}`AddCircle.injective_liftIco_iff`: the lift is injective exactly when $`f` is injective
+  on $`[a, a + p)`.
 -/
 
 public section
@@ -35,8 +40,8 @@ namespace AddCircle
 variable {𝕜 B : Type*} [AddCommGroup 𝕜] [LinearOrder 𝕜] [IsOrderedAddMonoid 𝕜] [Archimedean 𝕜]
   {p a : 𝕜} [hp : Fact (0 < p)] {f : 𝕜 → B}
 
-/-- If `f a = f (a + p)`, the lift of `f` to `AddCircle p` agrees with `f` on the closed interval
-`[a, a + p]`. -/
+/-- If {lean}`f a = f (a + p)`, the lift of {lean}`f` to {lean}`AddCircle p` agrees with {lean}`f`
+on the closed interval $`[a, a + p]`. -/
 theorem liftIco_coe_apply_of_mem_Icc (hf : f a = f (a + p)) {x : 𝕜} (hx : x ∈ Icc a (a + p)) :
     liftIco p a f x = f x := by
   rcases hx.2.lt_or_eq with h | rfl
@@ -44,13 +49,14 @@ theorem liftIco_coe_apply_of_mem_Icc (hf : f a = f (a + p)) {x : 𝕜} (hx : x �
   · rw [← liftIoc_eq_liftIco hf]
     exact liftIoc_coe_apply ⟨lt_add_of_pos_right a hp.out, le_rfl⟩
 
-/-- The range of the lift of `f` to `AddCircle p` is the image of `[a, a + p)` under `f`. -/
+/-- The range of the lift of {lean}`f` to {lean}`AddCircle p` is the image of $`[a, a + p)` under
+{lean}`f`. -/
 @[simp] theorem range_liftIco : range (liftIco p a f) = f '' Ico a (a + p) := by
   rw [← image_univ, ← coe_image_Ico_eq p a, image_image]
   exact image_congr fun _ hx ↦ liftIco_coe_apply hx
 
-/-- The lift of `f` to `AddCircle p` is injective exactly when `f` is injective on the
-fundamental interval `[a, a + p)`. -/
+/-- The lift of {lean}`f` to {lean}`AddCircle p` is injective exactly when {lean}`f` is injective on
+the fundamental interval $`[a, a + p)`. -/
 @[simp] theorem injective_liftIco_iff : Injective (liftIco p a f) ↔ InjOn f (Ico a (a + p)) := by
   exact ((equivIco p a).injective_comp _).trans Set.injOn_iff_injective.symm
 

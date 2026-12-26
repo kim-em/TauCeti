@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls in metric spaces
 
-A closed ball of nonpositive radius has at most one point (`Metric.subsingleton_closedBall`), so a
-closed ball containing two distinct points has positive radius
-(`Metric.pos_of_mem_closedBall_of_ne`).
+A closed ball of nonpositive radius has at most one point ({name}`Metric.subsingleton_closedBall`),
+so a closed ball containing two distinct points has positive radius
+({forward}`Metric.pos_of_mem_closedBall_of_ne`).
 -/
 
 public section

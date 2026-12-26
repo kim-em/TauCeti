@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diameter bounds from Hausdorff distance
@@ -20,18 +23,18 @@ convergence of their real diameters.
 
 ## Main results
 
-* `Metric.ediam_le_ediam_add_two_mul_hausdorffEDist`: the one-sided extended bound.
-* `Metric.diam_le_diam_add_two_mul_hausdorffDist`: the one-sided real bound.
-* `Metric.abs_diam_sub_diam_le_two_mul_hausdorffDist`: the two-sided real bound.
-* `Metric.tendsto_diam_of_tendsto_hausdorffEDist`: Hausdorff edistance convergence to zero implies
-  convergence of real diameters.
+* {forward}`Metric.ediam_le_ediam_add_two_mul_hausdorffEDist`: the one-sided extended bound.
+* {forward}`Metric.diam_le_diam_add_two_mul_hausdorffDist`: the one-sided real bound.
+* {forward}`Metric.abs_diam_sub_diam_le_two_mul_hausdorffDist`: the two-sided real bound.
+* {forward}`Metric.tendsto_diam_of_tendsto_hausdorffEDist`: Hausdorff edistance convergence to zero
+  implies convergence of real diameters.
 
 ## References
 
 * R. Abraham, J.-F. Delmas and P. Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance
   between (locally) compact metric measure spaces*, Electron. J. Probab. 18 (2013), paper no. 14,
-  arXiv:1202.5464v1, (14), p. 9. The bound there appears without the factor `2`; that factor is
-  needed, as the sharp example of `{0}` and `[-1, 1]` in the real line shows.
+  arXiv:1202.5464v1, (14), p. 9. The bound there appears without the factor $`2`; that factor is
+  needed, as the sharp example of $`\{0\}` and $`[-1, 1]` in the real line shows.
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace Metric
 
 variable {X : Type*} {s t : Set X}
 
-/-- The extended diameter of `s` is at most that of `t` plus twice their Hausdorff edistance.
-Neither boundedness nor nonemptiness is needed. -/
+/-- The extended diameter of {lean}`s` is at most that of {lean}`t` plus twice their Hausdorff
+edistance. Neither boundedness nor nonemptiness is needed. -/
 theorem ediam_le_ediam_add_two_mul_hausdorffEDist [PseudoEMetricSpace X] :
     ediam s ≤ ediam t + 2 * hausdorffEDist s t := by
   by_cases h : hausdorffEDist s t = ∞
@@ -60,9 +63,9 @@ theorem ediam_le_ediam_add_two_mul_hausdorffEDist [PseudoEMetricSpace X] :
     _ ≤ ediam t + 2 * η := ediam_cthickening_le η
     _ = ediam t + 2 * hausdorffEDist s t := by rw [hη]
 
-/-- The real diameter of `s` is at most that of `t` plus twice their Hausdorff distance when the
-Hausdorff edistance is finite. The passage to real diameters follows Mathlib's
-`Metric.diam_cthickening_le`. -/
+/-- The real diameter of {lean}`s` is at most that of {lean}`t` plus twice their Hausdorff distance
+when the Hausdorff edistance is finite. The passage to real diameters follows Mathlib's
+{name}`Metric.diam_cthickening_le`. -/
 theorem diam_le_diam_add_two_mul_hausdorffDist [PseudoMetricSpace X]
     (fin : hausdorffEDist s t ≠ ∞) :
     diam s ≤ diam t + 2 * hausdorffDist s t := by
@@ -91,8 +94,9 @@ theorem abs_diam_sub_diam_le_two_mul_hausdorffDist [PseudoMetricSpace X]
   rw [hausdorffDist_comm]
   exact diam_le_diam_add_two_mul_hausdorffDist (by rwa [hausdorffEDist_comm])
 
-/-- If sets `s i` converge to `t` in Hausdorff edistance, their real diameters `Metric.diam`
-converge to the real diameter of `t`. The real diameter is `0` on unbounded sets. -/
+/-- If sets $`s(i)` converge to {lean}`t` in Hausdorff edistance, their real diameters
+{name}`Metric.diam` converge to the real diameter of {lean}`t`. The real diameter is $`0` on
+unbounded sets. -/
 theorem tendsto_diam_of_tendsto_hausdorffEDist {X ι : Type*} [PseudoMetricSpace X] {l : Filter ι}
     {s : ι → Set X} {t : Set X} (h : Tendsto (fun i ↦ hausdorffEDist (s i) t) l (𝓝 0)) :
     Tendsto (fun i ↦ diam (s i)) l (𝓝 (diam t)) := by

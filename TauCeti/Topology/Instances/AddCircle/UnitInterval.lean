@@ -8,26 +8,32 @@ module
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Mathlib.Topology.UnitInterval
 import TauCeti.Topology.UnitInterval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit interval wound once around the additive circle
 
-For a real period `p`, the continuous map `AddCircle.ofUnitInterval p : C(I, AddCircle p)` sends
-`t` to the class of `t * p`. For `0 < p` it winds the unit interval once around the circle: it is
-surjective, and it identifies exactly the two endpoints `0` and `1`, both of which go to `0`. It
-is therefore the quotient map through which loops on the unit interval are read as maps out of
-the circle, and maps out of the circle as loops.
+For a real period $`p`, the continuous map
+{forward_lean}`AddCircle.ofUnitInterval p : C(unitInterval, AddCircle p)`
+sends $`t` to the class of $`t \cdot p`. For $`0 < p` it winds the unit interval once around the
+circle: it is surjective, and it identifies exactly the two endpoints $`0` and $`1`, both of which
+go to $`0`. It is therefore the quotient map through which loops on the unit interval are read as
+maps out of the circle, and maps out of the circle as loops.
 
 ## Main definitions
 
-* `AddCircle.ofUnitInterval p`: the map `t ↦ t * p` from the unit interval to `AddCircle p`.
+* {forward_lean}`AddCircle.ofUnitInterval p`: the map $`t \mapsto t \cdot p` from the unit interval
+  to {name}`AddCircle` of period $`p`.
 
 ## Main results
 
-* `AddCircle.ofUnitInterval_zero`, `AddCircle.ofUnitInterval_one`: both endpoints go to `0`.
-* `AddCircle.surjective_ofUnitInterval`: for `0 < p` the map is surjective.
-* `AddCircle.ofUnitInterval_eq_ofUnitInterval_iff`: for `0 < p` two points have the same image
-  exactly when they are equal or are the two endpoints.
+* {forward}`AddCircle.ofUnitInterval_zero`, {forward}`AddCircle.ofUnitInterval_one`: both endpoints
+  go to $`0`.
+* {forward}`AddCircle.surjective_ofUnitInterval`: for $`0 < p` the map is surjective.
+* {forward}`AddCircle.ofUnitInterval_eq_ofUnitInterval_iff`: for $`0 < p` two points have the same
+  image exactly when they are equal or are the two endpoints.
 -/
 
 public section
@@ -41,8 +47,8 @@ namespace AddCircle
 
 variable {p : ℝ}
 
-/-- The map `t ↦ t * p` from the unit interval to `AddCircle p`. For `0 < p` it is onto and
-winds once around the circle. -/
+/-- The map $`t \mapsto t \cdot p` from the unit interval to {lean}`AddCircle p`. For $`0 < p` it is
+onto and winds once around the circle. -/
 def ofUnitInterval (p : ℝ) : C(I, AddCircle p) :=
   ⟨fun t => ((t * p : ℝ) : AddCircle p), by fun_prop⟩
 

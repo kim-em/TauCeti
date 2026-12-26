@@ -10,25 +10,32 @@ public import TauCeti.Topology.Instances.NNReal.Dyadic.Grid
 
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Deterministic dyadic chaining and Hölder extension on `[0, N]`
+# Deterministic dyadic chaining and Hölder extension on $`[0, N]`
 
-If a function `f : ℚ≥0 → E` into a complete extended metric space satisfies an adjacent dyadic
-increment bound `edist (f (k / 2ˡ)) (f ((k + 1) / 2ˡ)) ≤ K * (2⁻ˡ) ^ γ` at all dyadic levels `l`
-and grid indices `k < N * 2ˡ` for some positive exponent `γ : ℝ≥0`, then binary dyadic chaining
-upgrades this to a `γ`-Hölder estimate on all dyadic rationals in `[0, N]`. Since dyadic rationals
-are dense in `Iic (N : ℝ≥0)`, `HolderOnWith.extend_of_dense` extends `f` from those dyadic
-rationals to a `γ`-Hölder map on `Iic (N : ℝ≥0)`.
+If a function $`f : \mathbb{Q}\ge0 \to E` into a complete extended metric space satisfies an
+adjacent dyadic increment bound
+$`\operatorname{edist}(f(k / 2^l), f((k + 1) / 2^l)) \le K \cdot (2^{-l})^\gamma` at all dyadic
+levels $`l` and grid indices $`k < N \cdot 2^l` for some positive exponent
+$`\gamma : \mathbb{R}\ge0`, then binary dyadic chaining upgrades this to a $`\gamma`-Hölder estimate
+on all dyadic rationals in $`[0, N]`. Since dyadic rationals are dense in
+$`\operatorname{Iic}(N : \mathbb{R}_{\ge 0})`, {name}`HolderOnWith.extend_of_dense` extends $`f`
+from those dyadic rationals to a $`\gamma`-Hölder map on
+$`\operatorname{Iic}(N : \mathbb{R}_{\ge 0})`.
 
 This deterministic step is independent of probability theory and serves as the metric-space input
 to the one-dimensional Kolmogorov–Chentsov theorem.
 
 ## Main results
 
-* `TauCeti.exists_holderWith_Iic_of_edist_dyadicNNRat_succ_le`: extends a function on `ℚ≥0`
-  satisfying adjacent dyadic increment bounds of order `γ > 0` on `[0, N]` to a `γ`-Hölder map on
-  `Iic (N : ℝ≥0)` agreeing with `f` on all dyadic rationals in `[0, N]`.
+* {forward}`TauCeti.exists_holderWith_Iic_of_edist_dyadicNNRat_succ_le`: extends a function on
+  $`\mathbb{Q}\ge0` satisfying adjacent dyadic increment bounds of order $`\gamma > 0` on $`[0, N]`
+  to a $`\gamma`-Hölder map on $`\operatorname{Iic}(N : \mathbb{R}_{\ge 0})` agreeing with $`f` on
+  all dyadic rationals in $`[0, N]`.
 -/
 
 public section
@@ -38,7 +45,7 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- Single parity-rounding step at dyadic level `j` (`b = a` or `b = a + 1`). -/
+/-- Single parity-rounding step at dyadic level {lean}`j` ($`b = a` or $`b = a + 1`). -/
 private lemma edist_dyadicNNRat_step {E : Type*} [PseudoEMetricSpace E] {f : ℚ≥0 → E}
     {N j : ℕ} {K γ : ℝ≥0}
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,
@@ -52,8 +59,9 @@ private lemma edist_dyadicNNRat_step {E : Type*} [PseudoEMetricSpace E] {f : ℚ
   · exact hadj j a (by omega)
 
 /-- Binary inward-rounding chaining on dyadic rationals in an extended pseudometric space: if
-adjacent increments at all levels `l` are bounded by `K * (2⁻ˡ) ^ γ`, then any two level-`(r + d)`
-grid points within `2 * 2 ^ d` steps have values within `2 * K * ∑_{i ≤ d} (2^{-(r + i)}) ^ γ`. -/
+adjacent increments at all levels $`l` are bounded by $`K \cdot (2^{-l})^{\gamma}`, then any two
+level-$`(r + d)` grid points within $`2 \cdot 2^d` steps have values within
+$`2 \cdot K \cdot \sum_{i \le d} (2^{-(r + i)})^{\gamma}`. -/
 private lemma edist_dyadicNNRat_le_sum {E : Type*} [PseudoEMetricSpace E] {f : ℚ≥0 → E}
     {N r : ℕ} {K γ : ℝ≥0}
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,
@@ -109,7 +117,7 @@ private lemma edist_dyadicNNRat_le_sum {E : Type*} [PseudoEMetricSpace E] {f : �
         _ ≤ _ := add_le_add (add_le_add hleft (ih a' b' (by omega) (by omega) (by omega))) hright
         _ = _ := by ring
 
-/-- Geometric series bound for the dyadic chaining tail in `ℝ≥0∞`. -/
+/-- Geometric series bound for the dyadic chaining tail in $`\mathbb{R}\ge0\infty`. -/
 private lemma two_mul_sum_edist_dyadic_le {r d : ℕ} {K γ : ℝ≥0} (hγ : 0 < γ) :
     2 * (K : ℝ≥0∞) * ∑ i ∈ Finset.range (d + 1), ((2⁻¹ : ℝ≥0∞) ^ (r + i)) ^ (γ : ℝ) ≤
       ((2 * K * (1 - (2⁻¹ : ℝ≥0) ^ (γ : ℝ))⁻¹ : ℝ≥0) : ℝ≥0∞) *
@@ -134,7 +142,7 @@ private lemma two_mul_sum_edist_dyadic_le {r d : ℕ} {K γ : ℝ≥0} (hγ : 0 
     _ = ((2 * K * (1 - ρ)⁻¹ : ℝ≥0) : ℝ≥0∞) * ((2⁻¹ : ℝ≥0∞) ^ r) ^ (γ : ℝ) := by
         push_cast; ring
 
-/-- Symmetric form of binary dyadic chaining at common level `r + d`. -/
+/-- Symmetric form of binary dyadic chaining at common level $`r + d`. -/
 private lemma edist_dyadicNNRat_le_of_abs_sub_le {E : Type*} [PseudoEMetricSpace E]
     {f : ℚ≥0 → E} {N r d : ℕ} {K γ : ℝ≥0} (hγ : 0 < γ)
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,
@@ -156,7 +164,7 @@ private lemma edist_dyadicNNRat_le_of_abs_sub_le {E : Type*} [PseudoEMetricSpace
   exact (edist_dyadicNNRat_le_sum hadj d b₁ b₂ hle hb₂ hba).trans
     (two_mul_sum_edist_dyadic_le hγ)
 
-/-- Short-range Hölder estimate on dyadic rationals in `[0, N]` at distance `< 1`. -/
+/-- Short-range Hölder estimate on dyadic rationals in $`[0, N]` at distance $`< 1`. -/
 private lemma edist_dyadicNNRat_le_of_dist_lt_one {E : Type*} [PseudoEMetricSpace E]
     {f : ℚ≥0 → E} {N : ℕ} {K γ : ℝ≥0} (hγ : 0 < γ)
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,
@@ -215,7 +223,7 @@ private lemma edist_dyadicNNRat_le_of_dist_lt_one {E : Type*} [PseudoEMetricSpac
         _ ≤ ENNReal.ofReal δ := ENNReal.ofReal_le_ofReal hm_lo.le
     gcongr
 
-/-- Uniform extended-distance bound from `f 0` to any dyadic grid point in `[0, N]`. -/
+/-- Uniform extended-distance bound from {lean}`f 0` to any dyadic grid point in $`[0, N]`. -/
 private lemma edist_dyadicNNRat_zero_le {E : Type*} [PseudoEMetricSpace E]
     {f : ℚ≥0 → E} {N : ℕ} {K γ : ℝ≥0} (hγ : 0 < γ)
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,
@@ -259,11 +267,11 @@ private lemma edist_dyadicNNRat_zero_le {E : Type*} [PseudoEMetricSpace E]
     _ ≤ ((N * K + 2 * K * (1 - (2⁻¹ : ℝ≥0) ^ (γ : ℝ))⁻¹ : ℝ≥0) : ℝ≥0∞) := by
         push_cast; gcongr
 
-/-- **Deterministic dyadic Hölder extension on `[0, N]`.** If `f : ℚ≥0 → E` into a complete
-extended metric space satisfies adjacent level-`l` dyadic increment bounds
-`edist (f (dyadicNNRat l k)) (f (dyadicNNRat l (k + 1))) ≤ K * (2⁻ˡ) ^ γ` for all `k < N * 2 ^ l`
-with `0 < γ`, then `f` extends from dyadic rationals in `[0, N]` to a `γ`-Hölder map on
-`Iic (N : ℝ≥0)`. -/
+/-- *Deterministic dyadic Hölder extension on $`[0, N]`.* If $`f : \mathbb{Q}\ge0 \to E` into a
+complete extended metric space satisfies adjacent level-$`l` dyadic increment bounds
+$`\operatorname{edist}(f(\operatorname{dyadicNNRat}(l, k)), f(\operatorname{dyadicNNRat}(l, k + 1))) \le K \cdot (2^{-l})^\gamma`
+for all $`k < N \cdot 2^l` with $`0 < \gamma`, then {lean}`f` extends from dyadic rationals in
+$`[0, N]` to a {lean}`γ`-Hölder map on {lean}`Iic (N : ℝ≥0)`. -/
 theorem exists_holderWith_Iic_of_edist_dyadicNNRat_succ_le {E : Type*} [EMetricSpace E]
     [CompleteSpace E] {f : ℚ≥0 → E} {N : ℕ} {K γ : ℝ≥0} (hγ : 0 < γ)
     (hadj : ∀ l : ℕ, ∀ k < N * 2 ^ l,

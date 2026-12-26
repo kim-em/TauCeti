@@ -13,33 +13,38 @@ import Mathlib.Order.SuccPred.IntervalSucc
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Topology.Order.LeftRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation exit times and step approximations for càdlàg paths
 
-For any path `f` into a pseudometric space and threshold `ε : ℝ`,
-`TauCeti.oscillationExitAfter f ε u` takes the infimum of times strictly after `u` at which `f` or
-its strict left limit deviates by at least `ε` from `f u.untopA` (or `⊤` when no such time
-exists), and `TauCeti.oscillationExit f ε` iterates this operation from `⊥`. For a càdlàg path in
-an order topology and `ε > 0`, each finite exit time lies strictly after the previous one and
-attains the `ε`-deviation threshold; between consecutive times the path stays strictly within `ε` of
-the left-endpoint value, and existence of left limits prevents infinitely many `ε`-exits from
-accumulating below any finite horizon (`IsCadlag.tendsto_oscillationExit_top`). In a
-second-countable order topology with a conditionally complete linear order with bottom, each
-horizon `T` admits a single countable subset characterizing `{oscillationExitAfter ≤ ↑T}` via an
-extended-distance supremum (`TauCeti.exists_countable_subset_Iic_oscillationExitAfter_le_coe_iff`).
+For any path $`f` into a pseudometric space and threshold $`\varepsilon : \mathbb{R}`,
+$`\operatorname{oscillationExitAfter}(f, \varepsilon, u)` takes the infimum of times strictly after
+$`u` at which $`f` or its strict left limit deviates by at least $`\varepsilon` from
+$`f(\operatorname{untopA}(u))` (or $`\top` when no such time exists), and
+$`\operatorname{oscillationExit}(f, \varepsilon)` iterates this operation from $`\bot`. For a càdlàg
+path in an order topology and $`\varepsilon > 0`, each finite exit time lies strictly after the
+previous one and attains the $`\varepsilon`-deviation threshold; between consecutive times the path
+stays strictly within $`\varepsilon` of the left-endpoint value, and existence of left limits
+prevents infinitely many $`\varepsilon`-exits from accumulating below any finite horizon
+({forward}`IsCadlag.tendsto_oscillationExit_top`). In a second-countable order topology with a
+conditionally complete linear order with bottom, each horizon $`T` admits a single countable subset
+characterizing $`\{\operatorname{oscillationExitAfter} \le {\uparrow}T\}` via an extended-distance
+supremum ({forward}`TauCeti.exists_countable_subset_Iic_oscillationExitAfter_le_coe_iff`).
 
-Freezing `f` at each exit time `τ_n` on `[τ_n, τ_{n+1})` defines the deterministic step
-approximation `TauCeti.oscillationApprox f ε` (falling back to `f t` outside their union), which
-stays strictly within distance `ε` of `f` at every time for `ε > 0`
-(`TauCeti.dist_oscillationApprox_lt`), converges uniformly to `f` as `ε → 0⁺`
-(`TauCeti.tendstoUniformly_oscillationApprox`), and preserves the càdlàg property
-(`IsCadlag.oscillationApprox`).
+Freezing $`f` at each exit time $`\tau_n` on $`[\tau_n, \tau_{n+1})` defines the deterministic step
+approximation $`\operatorname{oscillationApprox}(f, \varepsilon)` (falling back to $`f(t)` outside
+their union), which stays strictly within distance $`\varepsilon` of $`f` at every time for
+$`\varepsilon > 0` ({forward}`TauCeti.dist_oscillationApprox_lt`), converges uniformly to $`f` as
+$`\varepsilon \to 0^+` ({forward}`TauCeti.tendstoUniformly_oscillationApprox`), and preserves the
+càdlàg property ({forward}`IsCadlag.oscillationApprox`).
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999, §12, Lemma 1.
-* C. Dellacherie and P.-A. Meyer, *Probabilities and Potential*, Chapter IV, §64.
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999, §12, Lemma 1.
+* C. Dellacherie and P.-A. Meyer, _Probabilities and Potential_, Chapter IV, §64.
 -/
 
 public section
@@ -55,13 +60,14 @@ section OneStep
 
 variable {X E : Type*} [ConditionallyCompleteLinearOrder X] [Nonempty X] [PseudoMetricSpace E]
 
-/-- The infimum of times `t` strictly after `u` at which `f t` or its strict left limit
-`f.leftLim t` lies at distance at least `ε` from `f u.untopA`, or `⊤` when no such time exists
-(in particular when `u = ⊤`). For arbitrary `f` and `ε`, this infimum need neither lie strictly
-after `u` nor attain the threshold; for a càdlàg path in an order topology with `ε > 0`, it
-advances strictly whenever `u ≠ ⊤` (`IsCadlag.lt_oscillationExitAfter`), and any finite value
-attains the `ε`-deviation threshold in value or strict left limit
-(`IsCadlag.lt_and_le_dist_of_oscillationExitAfter_eq_coe`). -/
+/-- The infimum of times $`t` strictly after {lean}`u` at which $`f(t)` or its strict left limit
+{name}`Function.leftLim` of $`f` at $`t` lies at distance at least {lean}`ε` from
+{lean}`f u.untopA`, or $`\top` when no such time exists (in particular when $`u = \top`). For
+arbitrary {lean}`f` and {lean}`ε`, this infimum need neither lie strictly after {lean}`u` nor attain
+the threshold; for a càdlàg path in an order topology with $`\varepsilon > 0`, it advances strictly
+whenever $`u \ne \top` ({forward}`IsCadlag.lt_oscillationExitAfter`), and any finite value attains
+the {lean}`ε`-deviation threshold in value or strict left limit
+({forward}`IsCadlag.lt_and_le_dist_of_oscillationExitAfter_eq_coe`). -/
 noncomputable def oscillationExitAfter (f : X → E) (ε : ℝ) (u : WithTop X) : WithTop X :=
   open Classical in
   let A := {t : X | u < (t : WithTop X) ∧
@@ -73,8 +79,8 @@ theorem oscillationExitAfter_top (f : X → E) (ε : ℝ) :
     oscillationExitAfter f ε ⊤ = ⊤ := by
   simp [oscillationExitAfter]
 
-/-- `oscillationExitAfter f ε u` equals `⊤` if and only if no strictly later time reaches
-distance `ε` from `f u.untopA` in value or strict left limit. -/
+/-- {lean}`oscillationExitAfter f ε u` equals $`\top` if and only if no strictly later time reaches
+distance {lean}`ε` from {lean}`f u.untopA` in value or strict left limit. -/
 theorem oscillationExitAfter_eq_top_iff {f : X → E} {ε : ℝ} {u : WithTop X} :
     oscillationExitAfter f ε u = ⊤ ↔
       ∀ t : X, u < (t : WithTop X) →
@@ -89,8 +95,8 @@ theorem oscillationExitAfter_eq_top_iff {f : X → E} {ε : ℝ} {u : WithTop X}
       Set.mem_ofPred_eq, not_and, not_or, not_le] at hne
     exact ⟨fun _ => hne, fun _ => rfl⟩
 
-/-- When some time strictly after `u` attains the `ε`-deviation threshold in value or strict left
-limit, `oscillationExitAfter f ε u` is the infimum of all such times. -/
+/-- When some time strictly after {lean}`u` attains the {lean}`ε`-deviation threshold in value or
+strict left limit, {lean}`oscillationExitAfter f ε u` is the infimum of all such times. -/
 theorem oscillationExitAfter_eq_coe_csInf {f : X → E} {ε : ℝ} {u : WithTop X}
     (hne : {t : X | u < (t : WithTop X) ∧
       (ε ≤ dist (f t) (f u.untopA) ∨ ε ≤ dist (f.leftLim t) (f u.untopA))}.Nonempty) :
@@ -100,8 +106,8 @@ theorem oscillationExitAfter_eq_coe_csInf {f : X → E} {ε : ℝ} {u : WithTop 
   classical
   simp [oscillationExitAfter, hne]
 
-/-- Any time strictly after `u` at which `f` or its strict left limit deviates by at least `ε` from
-`f u.untopA` is an upper bound for `oscillationExitAfter f ε u`. -/
+/-- Any time strictly after {lean}`u` at which {lean}`f` or its strict left limit deviates by at
+least {lean}`ε` from {lean}`f u.untopA` is an upper bound for {lean}`oscillationExitAfter f ε u`. -/
 theorem oscillationExitAfter_le_coe_of_le_dist {f : X → E} {ε : ℝ} {u : WithTop X} {t : X}
     (hut : u < (t : WithTop X))
     (hdev : ε ≤ dist (f t) (f u.untopA) ∨ ε ≤ dist (f.leftLim t) (f u.untopA)) :
@@ -127,8 +133,9 @@ theorem le_oscillationExitAfter (f : X → E) (ε : ℝ) (u : WithTop X) :
     rw [oscillationExitAfter_eq_top_iff.mpr hne]
     exact le_top
 
-/-- For `ε > 0`, at any time `t` with `u ≤ t` strictly before `oscillationExitAfter f ε u`,
-the path remains within strict distance `ε` of `f u.untopA`. -/
+/-- For $`\varepsilon > 0`, at any time {lean}`t` with $`u \le t` strictly before
+{lean}`oscillationExitAfter f ε u`, the path remains within strict distance {lean}`ε` of
+{lean}`f u.untopA`. -/
 theorem dist_lt_of_lt_oscillationExitAfter {f : X → E} {ε : ℝ} (hε : 0 < ε)
     {u : WithTop X} {t : X} (hut : u ≤ (t : WithTop X))
     (hlt : (t : WithTop X) < oscillationExitAfter f ε u) :
@@ -138,8 +145,8 @@ theorem dist_lt_of_lt_oscillationExitAfter {f : X → E} {ε : ℝ} (hε : 0 < �
   · by_contra! hge
     exact not_le_of_gt hlt (oscillationExitAfter_le_coe_of_le_dist hut' (Or.inl hge))
 
-/-- At any time `t` strictly between `u` and `oscillationExitAfter f ε u`, the strict left limit of
-the path remains within strict distance `ε` of `f u.untopA`. -/
+/-- At any time {lean}`t` strictly between {lean}`u` and {lean}`oscillationExitAfter f ε u`, the
+strict left limit of the path remains within strict distance {lean}`ε` of {lean}`f u.untopA`. -/
 theorem dist_leftLim_lt_of_lt_oscillationExitAfter {f : X → E} {ε : ℝ} {u : WithTop X} {t : X}
     (hut : u < (t : WithTop X)) (hlt : (t : WithTop X) < oscillationExitAfter f ε u) :
     dist (f.leftLim t) (f u.untopA) < ε := by
@@ -220,8 +227,8 @@ section Iterated
 
 variable {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [PseudoMetricSpace E]
 
-/-- Iterated `ε`-oscillation exit times of a path `f`, obtained by iterating
-`oscillationExitAfter f ε` starting from `⊥`. -/
+/-- Iterated {lean}`ε`-oscillation exit times of a path {lean}`f`, obtained by iterating
+{lean}`oscillationExitAfter f ε` starting from $`\bot`. -/
 noncomputable def oscillationExit (f : X → E) (ε : ℝ) : ℕ → WithTop X
   | 0 => (⊥ : X)
   | n + 1 => oscillationExitAfter f ε (oscillationExit f ε n)
@@ -255,8 +262,9 @@ section OneStep
 variable {X E : Type*} [ConditionallyCompleteLinearOrder X] [Nonempty X]
   [TopologicalSpace X] [OrderTopology X] [PseudoMetricSpace E]
 
-/-- When a càdlàg path has a finite `ε`-oscillation exit time `s` after `u` (`ε > 0`), `s` lies
-strictly after `u` and attains the `ε`-deviation threshold in value or strict left limit. -/
+/-- When a càdlàg path has a finite {lean}`ε`-oscillation exit time {lean}`s` after {lean}`u`
+($`\varepsilon > 0`), {lean}`s` lies strictly after {lean}`u` and attains the {lean}`ε`-deviation
+threshold in value or strict left limit. -/
 theorem lt_and_le_dist_of_oscillationExitAfter_eq_coe {f : X → E} (hf : IsCadlag f) {ε : ℝ}
     (hε : 0 < ε) {u : WithTop X} {s : X} (hs : TauCeti.oscillationExitAfter f ε u = s) :
     u < (s : WithTop X) ∧
@@ -285,16 +293,17 @@ theorem lt_and_le_dist_of_oscillationExitAfter_eq_coe {f : X → E} (hf : IsCadl
       ((TauCeti.isCadlag_stoppedEdist hf u).isRightContinuous _) (hA_eq ▸ hne) (hA_eq ▸ hbdd)
   exact hs_eq ▸ hmem
 
-/-- After any finite time `u`, the next `ε`-oscillation exit (`ε > 0`) of a càdlàg path occurs
-strictly later, including when it is `⊤`. -/
+/-- After any finite time {lean}`u`, the next {lean}`ε`-oscillation exit ($`\varepsilon > 0`) of a
+càdlàg path occurs strictly later, including when it is $`\top`. -/
 theorem lt_oscillationExitAfter {f : X → E} (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε)
     {u : WithTop X} (hu : u ≠ ⊤) : u < TauCeti.oscillationExitAfter f ε u := by
   cases h : TauCeti.oscillationExitAfter f ε u with
   | top => exact lt_top_iff_ne_top.mpr hu
   | coe s => exact (hf.lt_and_le_dist_of_oscillationExitAfter_eq_coe hε h).1
 
-/-- For a càdlàg path and `ε > 0`, the next `ε`-oscillation exit occurs by `T` if and only if an
-actual `ε`-deviation in value or left limit occurs at some time in `(u, T]`. -/
+/-- For a càdlàg path and $`\varepsilon > 0`, the next {lean}`ε`-oscillation exit occurs by
+{lean}`T` if and only if an actual {lean}`ε`-deviation in value or left limit occurs at some time in
+$`(u, T]`. -/
 theorem oscillationExitAfter_le_coe_iff {f : X → E} (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε)
     (u : WithTop X) (T : X) :
     TauCeti.oscillationExitAfter f ε u ≤ (T : WithTop X) ↔
@@ -318,9 +327,11 @@ end IsCadlag
 namespace TauCeti
 
 /-- In a second-countable order topology with a conditionally complete linear order with bottom,
-each horizon `T` admits a single countable subset `S ⊆ (-∞, T]` that characterizes the sublevel
-event `oscillationExitAfter f ε u ≤ T` for every càdlàg path `f`, threshold `ε > 0`, and starting
-time `u` via a countable supremum of extended distances. -/
+each horizon {lean}`T` admits a single countable subset $`S \subseteq (-\infty, T]` that
+characterizes the sublevel event $`\operatorname{oscillationExitAfter}(f, \varepsilon, u) \le T` for
+every càdlàg path $`f`, threshold $`\varepsilon > 0`, and starting time $`u` via a countable
+supremum of extended distances.
+-/
 theorem exists_countable_subset_Iic_oscillationExitAfter_le_coe_iff
     {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [TopologicalSpace X]
     [OrderTopology X] [SecondCountableTopology X] [PseudoMetricSpace E] (T : X) :
@@ -352,8 +363,8 @@ section Iterated
 variable {X E : Type*} [ConditionallyCompleteLinearOrderBot X] [TopologicalSpace X]
   [OrderTopology X] [PseudoMetricSpace E]
 
-/-- A càdlàg path has only finitely many `ε`-oscillation exits (`ε > 0`) on `[⊥, T]`: its iterated
-exit times eventually lie strictly beyond `T`. -/
+/-- A càdlàg path has only finitely many {lean}`ε`-oscillation exits ($`\varepsilon > 0`) on
+$`[\bot, T]`: its iterated exit times eventually lie strictly beyond {lean}`T`. -/
 theorem eventually_lt_oscillationExit {f : X → E} (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε)
     (T : X) : ∀ᶠ n in atTop, (T : WithTop X) < TauCeti.oscillationExit f ε n := by
   suffices ∃ N, (T : WithTop X) < TauCeti.oscillationExit f ε N by
@@ -407,7 +418,8 @@ theorem eventually_lt_oscillationExit {f : X → E} (hf : IsCadlag f) {ε : ℝ}
     have htri := dist_triangle_right (f.leftLim (t (N + 1))) (f (t N)) (f.leftLim s)
     linarith
 
-/-- Iterated `ε`-oscillation exit times (`ε > 0`) of a càdlàg path tend to `⊤`. -/
+/-- Iterated {lean}`ε`-oscillation exit times ($`\varepsilon > 0`) of a càdlàg path tend to $`\top`.
+-/
 theorem tendsto_oscillationExit_top {f : X → E} (hf : IsCadlag f) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (TauCeti.oscillationExit f ε) atTop (𝓝 ⊤) :=
   (WithTop.tendsto_nhds_top_iff _).mpr (hf.eventually_lt_oscillationExit hε)
@@ -423,10 +435,10 @@ section Approx
 variable {ι E : Type*} [ConditionallyCompleteLinearOrderBot ι] [PseudoMetricSpace E]
 
 open scoped Classical in
-/-- Piecewise-constant step approximation of `f` frozen at each iterated `ε`-oscillation exit
-time `τ_n` on the half-open interval `[τ_n, τ_{n+1})`, and falling back to `f t` outside their
-union. On càdlàg paths in an order topology for `ε > 0`, these intervals partition `ι`, so the
-fallback value `f t` is never used. -/
+/-- Piecewise-constant step approximation of {lean}`f` frozen at each iterated {lean}`ε`-oscillation
+exit time $`\tau_n` on the half-open interval $`[\tau_n, \tau_{n+1})`, and falling back to
+{lean}`f t` outside their union. On càdlàg paths in an order topology for $`\varepsilon > 0`, these
+intervals partition {lean}`ι`, so the fallback value {lean}`f t` is never used. -/
 noncomputable def oscillationApprox (f : ι → E) (ε : ℝ) (t : ι) : E :=
   if h : ∃ n, oscillationExit f ε n ≤ (t : WithTop ι) ∧
       (t : WithTop ι) < oscillationExit f ε (n + 1) then
@@ -434,8 +446,8 @@ noncomputable def oscillationApprox (f : ι → E) (ε : ℝ) (t : ι) : E :=
   else
     f t
 
-/-- On the `n`-th half-open oscillation interval `[τ_n, τ_{n+1})`, `oscillationApprox f ε`
-equals `f` evaluated at `τ_n`. -/
+/-- On the {lean}`n`-th half-open oscillation interval $`[\tau_n, \tau_{n+1})`,
+{lean}`oscillationApprox f ε` equals {lean}`f` evaluated at $`\tau_n`. -/
 theorem oscillationApprox_eq_of_mem_Ico {f : ι → E} {ε : ℝ} {t : ι} {n : ℕ}
     (hle : oscillationExit f ε n ≤ (t : WithTop ι))
     (hlt : (t : WithTop ι) < oscillationExit f ε (n + 1)) :
@@ -449,15 +461,15 @@ theorem oscillationApprox_eq_of_mem_Ico {f : ι → E} {ε : ℝ} {t : ι} {n : 
       hex.choose_spec ⟨hle, hlt⟩
   simp only [oscillationApprox, hex, ↓reduceDIte, hchoose]
 
-/-- Outside the half-open oscillation intervals `[τ_n, τ_{n+1})`, `oscillationApprox f ε` falls
-back to `f`. -/
+/-- Outside the half-open oscillation intervals $`[\tau_n, \tau_{n+1})`,
+{lean}`oscillationApprox f ε` falls back to {lean}`f`. -/
 theorem oscillationApprox_eq_of_not_exists {f : ι → E} {ε : ℝ} {t : ι}
     (h : ¬ ∃ n, oscillationExit f ε n ≤ (t : WithTop ι) ∧
       (t : WithTop ι) < oscillationExit f ε (n + 1)) :
     oscillationApprox f ε t = f t := by
   simp only [oscillationApprox, h, ↓reduceDIte]
 
-/-- At the initial time `⊥`, the oscillation step approximation agrees with `f`. -/
+/-- At the initial time $`\bot`, the oscillation step approximation agrees with {lean}`f`. -/
 @[simp]
 theorem oscillationApprox_bot (f : ι → E) (ε : ℝ) :
     oscillationApprox f ε ⊥ = f ⊥ := by
@@ -471,8 +483,8 @@ theorem oscillationApprox_bot (f : ι → E) (ε : ℝ) :
     simp only [WithTop.untopA, WithTop.untopD_coe]
   · exact oscillationApprox_eq_of_not_exists hex
 
-/-- For any path `f` and `ε > 0`, `oscillationApprox f ε` stays within strict distance `ε` of `f`
-at every time. -/
+/-- For any path {lean}`f` and $`\varepsilon > 0`, {lean}`oscillationApprox f ε` stays within strict
+distance {lean}`ε` of {lean}`f` at every time. -/
 theorem dist_oscillationApprox_lt (f : ι → E) {ε : ℝ} (hε : 0 < ε) (t : ι) :
     dist (f t) (oscillationApprox f ε t) < ε := by
   by_cases hex : ∃ n, oscillationExit f ε n ≤ (t : WithTop ι) ∧
@@ -484,8 +496,8 @@ theorem dist_oscillationApprox_lt (f : ι → E) {ε : ℝ} (hε : 0 < ε) (t : 
   · rw [oscillationApprox_eq_of_not_exists hex, dist_self]
     exact hε
 
-/-- Along any filter of thresholds that are eventually positive and converge to `0`, the
-oscillation step approximations converge uniformly to `f`. -/
+/-- Along any filter of thresholds that are eventually positive and converge to $`0`, the
+oscillation step approximations converge uniformly to {lean}`f`. -/
 theorem tendstoUniformly_oscillationApprox {κ : Type*} (f : ι → E) {p : Filter κ}
     {δ : κ → ℝ} (hpos : ∀ᶠ k in p, 0 < δ k) (hδ : Tendsto δ p (𝓝 0)) :
     TendstoUniformly (fun k ↦ oscillationApprox f (δ k)) f p := by
@@ -494,8 +506,8 @@ theorem tendstoUniformly_oscillationApprox {κ : Type*} (f : ι → E) {p : Filt
   filter_upwards [hpos, hδ.eventually (Iio_mem_nhds hε)] with k hk_pos hk_lt t
   exact (dist_oscillationApprox_lt f hk_pos t).trans hk_lt
 
-/-- If `τ_n < t ≤ τ_{n+1}`, then just left of `t` the oscillation step approximation is constant,
-equal to `f` at `τ_n`. -/
+/-- If $`\tau_n < t \le \tau_{n+1}`, then just left of {lean}`t` the oscillation step approximation
+is constant, equal to {lean}`f` at $`\tau_n`. -/
 theorem oscillationApprox_eventuallyEq_nhdsLT [TopologicalSpace ι] [OrderTopology ι] {f : ι → E}
     {ε : ℝ} {n : ℕ} {t : ι} (hlt : oscillationExit f ε n < (t : WithTop ι))
     (hle : (t : WithTop ι) ≤ oscillationExit f ε (n + 1)) :
@@ -516,8 +528,8 @@ section Approx
 variable {ι E : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
   [OrderTopology ι] [PseudoMetricSpace E] {f : ι → E}
 
-/-- Every time `t` lies in the half-open interval `[τ_n, τ_{n+1})` for some index `n` of the
-iterated `ε`-oscillation exit times (`ε > 0`) of a càdlàg path. -/
+/-- Every time {lean}`t` lies in the half-open interval $`[\tau_n, \tau_{n+1})` for some index $`n`
+of the iterated {lean}`ε`-oscillation exit times ($`\varepsilon > 0`) of a càdlàg path. -/
 theorem exists_mem_Ico_oscillationExit (hc : IsCadlag f) {ε : ℝ} (hε : 0 < ε) (t : ι) :
     ∃ n, TauCeti.oscillationExit f ε n ≤ (t : WithTop ι) ∧
       (t : WithTop ι) < TauCeti.oscillationExit f ε (n + 1) := by
@@ -526,7 +538,7 @@ theorem exists_mem_Ico_oscillationExit (hc : IsCadlag f) {ε : ℝ} (hε : 0 < �
     (TauCeti.oscillationExit f ε) ⟨TauCeti.oscillationExit_zero f ε ▸ bot_le, hN⟩)
   exact ⟨n, hle, hlt⟩
 
-/-- For `ε > 0`, the oscillation step approximation of a càdlàg path is itself càdlàg. -/
+/-- For $`\varepsilon > 0`, the oscillation step approximation of a càdlàg path is itself càdlàg. -/
 theorem oscillationApprox (hc : IsCadlag f) {ε : ℝ} (hε : 0 < ε) :
     IsCadlag (TauCeti.oscillationApprox f ε) where
   isRightContinuous t := by

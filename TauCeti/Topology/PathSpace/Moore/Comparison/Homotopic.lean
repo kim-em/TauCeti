@@ -8,23 +8,28 @@ module
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Between
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy classes of reparametrized Moore paths between two points
 
-A Moore path from `a` to `b` is reparametrized to a path on the unit interval from `a` to `b`
-(`TauCeti.MoorePathBetween.toPath`, in `TauCeti.Topology.PathSpace.Moore.Comparison.Between`),
-continuously in the Moore path. This file records how the homotopy class of the reparametrized
-path depends on the Moore path, which is what the fundamental groupoid sees of the Moore paths:
+A Moore path from $`a` to $`b` is reparametrized to a path on the unit interval from $`a` to $`b`
+({name}`TauCeti.MoorePathBetween.toPath`, in
+{module}`TauCeti.Topology.PathSpace.Moore.Comparison.Between`), continuously in the Moore path. This
+file records how the homotopy class of the reparametrized path depends on the Moore path, which is
+what the fundamental groupoid sees of the Moore paths:
 
 * reparametrization commutes with concatenation up to homotopy
-  (`TauCeti.MoorePathBetween.homotopic_toPath_trans`), hence also with the actions of the Moore
-  loops at both ends by concatenation (`TauCeti.MoorePathBetween.homotopic_toPath_leftAct`,
-  `TauCeti.MoorePathBetween.homotopic_toPath_rightAct`);
-* Moore paths joined by a path in the space of Moore paths from `a` to `b` have homotopic
-  reparametrizations (`TauCeti.MoorePathBetween.homotopic_toPath_of_joined`). Closing both up with
-  the reversal of one of them reduces this to loops, where joined loops are homotopic
-  (`Path.joined_iff_homotopic`).
+  ({forward}`TauCeti.MoorePathBetween.homotopic_toPath_trans`), hence also with the actions of the
+  Moore loops at both ends by concatenation
+  ({forward}`TauCeti.MoorePathBetween.homotopic_toPath_leftAct`,
+  {forward}`TauCeti.MoorePathBetween.homotopic_toPath_rightAct`);
+* Moore paths joined by a path in the space of Moore paths from $`a` to $`b` have homotopic
+  reparametrizations ({forward}`TauCeti.MoorePathBetween.homotopic_toPath_of_joined`). Closing both
+  up with the reversal of one of them reduces this to loops, where joined loops are homotopic
+  ({name}`Path.joined_iff_homotopic`).
 
 ## References
 
@@ -40,10 +45,10 @@ namespace TauCeti.MoorePathBetween
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
-/-- **Reparametrization commutes with concatenation up to homotopy**: the reparametrization of
-`γ.trans δ` is homotopic to the concatenation on the unit interval of those of `γ` and `δ`. The
-homotopy reads `γ.trans δ` along reparametrizations of the unit interval fixing both ends
-(`TauCeti.MoorePath.toUnitPathTransHomotopy`). -/
+/-- *Reparametrization commutes with concatenation up to homotopy*: the reparametrization of
+{lean}`γ.trans δ` is homotopic to the concatenation on the unit interval of those of {lean}`γ` and
+{lean}`δ`. The homotopy reads {lean}`γ.trans δ` along reparametrizations of the unit interval fixing
+both ends ({name}`TauCeti.MoorePath.toUnitPathTransHomotopy`). -/
 theorem homotopic_toPath_trans (γ : MoorePathBetween X a b) (δ : MoorePathBetween X b c) :
     (γ.trans δ).toPath.Homotopic (γ.toPath.trans δ.toPath) := by
   let q : {q : MoorePath X × MoorePath X // q.1.target = q.2.source} :=
@@ -80,8 +85,9 @@ theorem homotopic_toPath_rightAct (γ : MoorePathBetween X a b) (ω : MooreLoopS
   have h : rightAct γ ω = γ.trans (loopHomeomorph b ω) := ext (by simp)
   simpa [h] using homotopic_toPath_trans γ (loopHomeomorph b ω)
 
-/-- **Moore paths in one path component have homotopic reparametrizations**: Moore paths from `a`
-to `b` joined by a path in the space of such Moore paths reparametrize to homotopic paths. -/
+/-- *Moore paths in one path component have homotopic reparametrizations*: Moore paths from
+{lean}`a` to {lean}`b` joined by a path in the space of such Moore paths reparametrize to homotopic
+paths. -/
 theorem homotopic_toPath_of_joined {γ δ : MoorePathBetween X a b} (h : Joined γ δ) :
     γ.toPath.Homotopic δ.toPath := by
   -- Close both paths up with the reversal of `δ`: the resulting loops at `a` are joined in the

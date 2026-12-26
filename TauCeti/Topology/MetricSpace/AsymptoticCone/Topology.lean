@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Basic
 
+set_option doc.verso true
+
 /-!
 # Topology of the asymptotic metric cone
 

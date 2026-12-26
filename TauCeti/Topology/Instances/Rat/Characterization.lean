@@ -21,49 +21,54 @@ import TauCeti.Topology.Embedding.Cantor
 import TauCeti.Topology.Instances.CantorSpace.Characterization
 import TauCeti.Topology.MetricSpace.PiNat
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sierpiński's characterization of the rationals
 
-Sierpiński's theorem says that `ℚ` is, up to homeomorphism, the only nonempty, countable,
-metrizable space without isolated points (`TauCeti.nonempty_homeomorph_rat_iff`).
+Sierpiński's theorem says that $`\mathbb{Q}` is, up to homeomorphism, the only nonempty, countable,
+metrizable space without isolated points ({forward}`TauCeti.nonempty_homeomorph_rat_iff`).
 
-The proof equips such a space `X` with a linear order whose order topology is the topology of `X`,
+The proof equips such a space $`X` with a linear order whose order topology is the topology of $`X`,
 and which is dense and has no least or greatest element; Cantor's back-and-forth theorem
-`Order.iso_of_countable_dense` then gives an order isomorphism `X ≃o ℚ`, which is a homeomorphism
-of order topologies. The order comes from Cantor space `ℕ → Bool`.
+{name}`Order.iso_of_countable_dense` then gives an order isomorphism $`X \simeq o \mathbb{Q}`, which
+is a homeomorphism of order topologies. The order comes from Cantor space {lean}`ℕ → Bool`.
 
 * A countable metrizable space is second countable and zero-dimensional, so it embeds in Cantor
-  space. The closure of the image of a space without isolated points is a nonempty compact
-  perfect subset of Cantor space, hence homeomorphic to Cantor space by Brouwer's theorem, and so
-  `X` embeds in Cantor space with dense range (`TauCeti.exists_isEmbedding_denseRange_nat_bool`).
-* The eventually constant sequences are countable, and so are their translates by the countably
-  many points of the image under coordinatewise addition modulo `2`. Cantor space is uncountable,
-  so a translation avoids them all: `X` embeds in Cantor space with dense range and with
-  infinitely many values `true` and infinitely many values `false` in every point of the image
-  (`TauCeti.exists_isEmbedding_denseRange_nat_bool_frequently`).
+  space. The closure of the image of a space without isolated points is a nonempty compact perfect
+  subset of Cantor space, hence homeomorphic to Cantor space by Brouwer's theorem, and so $`X`
+  embeds in Cantor space with dense range
+  ({forward}`TauCeti.exists_isEmbedding_denseRange_nat_bool`).
+* The eventually constant sequences are countable, and so are their translates by the countably many
+  points of the image under coordinatewise addition modulo $`2`. Cantor space is uncountable, so a
+  translation avoids them all: $`X` embeds in Cantor space with dense range and with infinitely many
+  values {name}`true` and infinitely many values {name}`false` in every point of the image
+  ({forward}`TauCeti.exists_isEmbedding_denseRange_nat_bool_frequently`).
 * Pulling back the lexicographic order along such an embedding gives the required order
-  (`TauCeti.orderTopology_of_isInducing_nat_bool` and its companions). A point `f x` has a `true`
-  at arbitrarily late positions, and changing one of them to `false` and the later bits at will
-  gives, by density, points of the image below `f x` and arbitrarily close to it; symmetrically
-  above. So every cylinder around `f x` contains an interval around `x`, while the lexicographic
-  rays are open.
+  ({forward}`TauCeti.orderTopology_of_isInducing_nat_bool` and its companions). A point $`f(x)` has
+  a {name}`true` at arbitrarily late positions, and changing one of them to {name}`false` and the
+  later bits at will gives, by density, points of the image below $`f(x)` and arbitrarily close to
+  it; symmetrically above. So every cylinder around $`f(x)` contains an interval around $`x`, while
+  the lexicographic rays are open.
 
 ## Main results
 
-* `TauCeti.exists_isEmbedding_denseRange_nat_bool`: a nonempty second countable T0
+* {forward}`TauCeti.exists_isEmbedding_denseRange_nat_bool`: a nonempty second countable T0
   zero-dimensional space without isolated points embeds in Cantor space with dense range.
-* `TauCeti.exists_isEmbedding_denseRange_nat_bool_frequently`: if moreover the space is countable,
-  the embedding can be chosen so that no point of its image is eventually constant.
-* `TauCeti.orderTopology_of_isInducing_nat_bool`: the lexicographic order pulled back along such
-  an embedding induces the topology of the space.
-* `TauCeti.nonempty_homeomorph_rat`, `TauCeti.nonempty_homeomorph_rat_iff`: Sierpiński's theorem.
+* {forward}`TauCeti.exists_isEmbedding_denseRange_nat_bool_frequently`: if moreover the space is
+  countable, the embedding can be chosen so that no point of its image is eventually constant.
+* {forward}`TauCeti.orderTopology_of_isInducing_nat_bool`: the lexicographic order pulled back along
+  such an embedding induces the topology of the space.
+* {forward}`TauCeti.nonempty_homeomorph_rat`, {forward}`TauCeti.nonempty_homeomorph_rat_iff`:
+  Sierpiński's theorem.
 
 ## References
 
-* W. Sierpiński, *Sur une propriété topologique des ensembles dénombrables denses en soi*,
+* W. Sierpiński, _Sur une propriété topologique des ensembles dénombrables denses en soi_,
   Fund. Math. 1 (1920), 11–16.
-* M. Francis, *Two topological uniqueness theorems for spaces of real numbers*,
+* M. Francis, _Two topological uniqueness theorems for spaces of real numbers_,
   arXiv:1210.1008 (2012), Theorem 2.
 -/
 
@@ -80,7 +85,7 @@ section Embedding
 variable [TopologicalSpace X]
 
 /-- A nonempty second countable T0 zero-dimensional space without isolated points embeds in Cantor
-space `ℕ → Bool` with dense range. -/
+space {lean}`ℕ → Bool` with dense range. -/
 theorem exists_isEmbedding_denseRange_nat_bool [Nonempty X] [T0Space X]
     [SecondCountableTopology X] [ZeroDimensionalSpace X] [PerfectSpace X] :
     ∃ f : X → ℕ → Bool, IsEmbedding f ∧ DenseRange f := by
@@ -101,8 +106,8 @@ theorem exists_isEmbedding_denseRange_nat_bool [Nonempty X] [T0Space X]
     e.surjective.denseRange.comp hd e.continuous⟩
 
 /-- A nonempty countable second countable T0 zero-dimensional space without isolated points embeds
-in Cantor space `ℕ → Bool` with dense range, so that every point of the image takes each value
-`true` and `false` infinitely often. -/
+in Cantor space {lean}`ℕ → Bool` with dense range, so that every point of the image takes each value
+{name}`true` and {name}`false` infinitely often. -/
 theorem exists_isEmbedding_denseRange_nat_bool_frequently [Nonempty X] [Countable X] [T0Space X]
     [SecondCountableTopology X] [ZeroDimensionalSpace X] [PerfectSpace X] :
     ∃ f : X → ℕ → Bool, IsEmbedding f ∧ DenseRange f ∧ ∀ x b, ∃ᶠ n in atTop, f x n = b := by
@@ -132,8 +137,8 @@ section LexOrder
 
 variable {f : X → ℕ → Bool}
 
-/-- If `f` has dense range, every point `x` has points `y` of the domain whose images agree with
-`f x` before a given index `k` and differ from it at `k`. -/
+/-- If {lean}`f` has dense range, every point {lean}`x` has points $`y` of the domain whose images
+agree with {lean}`f x` before a given index {lean}`k` and differ from it at {lean}`k`. -/
 private theorem exists_apply_eq_not (hd : DenseRange f) (x : X) (k : ℕ) :
     ∃ y, (∀ j < k, f y j = f x j) ∧ f y k = !f x k := by
   obtain ⟨y, hy⟩ := hd.exists_mem_open
@@ -146,9 +151,9 @@ private theorem exists_apply_eq_not (hd : DenseRange f) (x : X) (k : ℕ) :
 
 variable [LinearOrder X]
 
-/-- If the order of `X` is pulled back from the lexicographic order along `f` and `f` has dense
-range, then below every point `x` with `f x k = true` there is a point whose image agrees with
-`f x` before `k`. -/
+/-- If the order of {lean}`X` is pulled back from the lexicographic order along {lean}`f` and
+{lean}`f` has dense range, then below every point {lean}`x` with {lean}`f x k = true` there is a
+point whose image agrees with {lean}`f x` before {lean}`k`. -/
 private theorem exists_lt_forall_lt_apply_eq (hd : DenseRange f)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) {x : X} {k : ℕ} (hk : f x k = true) :
     ∃ y < x, ∀ j < k, f y j = f x j := by
@@ -156,9 +161,9 @@ private theorem exists_lt_forall_lt_apply_eq (hd : DenseRange f)
   refine ⟨y, (hlt y x).2 ⟨k, fun j hj => hyj j hj, ?_⟩, hyj⟩
   simp [hk, hyk]
 
-/-- If the order of `X` is pulled back from the lexicographic order along `f` and `f` has dense
-range, then above every point `x` with `f x k = false` there is a point whose image agrees with
-`f x` before `k`. -/
+/-- If the order of {lean}`X` is pulled back from the lexicographic order along {lean}`f` and
+{lean}`f` has dense range, then above every point {lean}`x` with {lean}`f x k = false` there is a
+point whose image agrees with {lean}`f x` before {lean}`k`. -/
 private theorem exists_gt_forall_lt_apply_eq (hd : DenseRange f)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) {x : X} {k : ℕ} (hk : f x k = false) :
     ∃ y > x, ∀ j < k, f y j = f x j := by
@@ -166,9 +171,10 @@ private theorem exists_gt_forall_lt_apply_eq (hd : DenseRange f)
   refine ⟨y, (hlt x y).2 ⟨k, fun j hj => (hyj j hj).symm, ?_⟩, hyj⟩
   simp [hk, hyk]
 
-/-- Let `f : X → ℕ → Bool` be an inducing map with dense range, every value of which takes each
-value `true` and `false` infinitely often. If the order of `X` is pulled back from the
-lexicographic order along `f`, then the topology of `X` is its order topology. -/
+/-- Let {lean}`f : X → ℕ → Bool` be an inducing map with dense range, every value of which takes
+each value {name}`true` and {name}`false` infinitely often. If the order of {lean}`X` is pulled back
+from the lexicographic order along {lean}`f`, then the topology of {lean}`X` is its order topology.
+-/
 theorem orderTopology_of_isInducing_nat_bool [TopologicalSpace X] (hf : IsInducing f)
     (hd : DenseRange f) (hfreq : ∀ x b, ∃ᶠ n in atTop, f x n = b)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) : OrderTopology X := by
@@ -200,8 +206,9 @@ theorem orderTopology_of_isInducing_nat_bool [TopologicalSpace X] (hf : IsInduci
   · exact @IsOpen.inter _ (Preorder.topology X) _ _
       (isOpen_generateFrom_of_mem ⟨a, Or.inl rfl⟩) (isOpen_generateFrom_of_mem ⟨b, Or.inr rfl⟩)
 
-/-- If the order of `X` is pulled back from the lexicographic order along a map `f` with dense
-range, every value of which takes the value `false` infinitely often, then the order is dense. -/
+/-- If the order of {lean}`X` is pulled back from the lexicographic order along a map {lean}`f` with
+dense range, every value of which takes the value {name}`false` infinitely often, then the order is
+dense. -/
 theorem denselyOrdered_of_denseRange_nat_bool (hd : DenseRange f)
     (hfalse : ∀ x, ∃ᶠ n in atTop, f x n = false)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) : DenselyOrdered X := by
@@ -213,16 +220,18 @@ theorem denselyOrdered_of_denseRange_nat_bool (hd : DenseRange f)
   · simpa [hy j (by omega)] using hi j hj
   · simpa [hy i (by omega)] using hxzi
 
-/-- If the order of `X` is pulled back from the lexicographic order along a map `f` with dense
-range, every value of which takes the value `false` somewhere, then `X` has no greatest element. -/
+/-- If the order of {lean}`X` is pulled back from the lexicographic order along a map {lean}`f` with
+dense range, every value of which takes the value {name}`false` somewhere, then {lean}`X` has no
+greatest element. -/
 theorem noMaxOrder_of_denseRange_nat_bool (hd : DenseRange f)
     (hfalse : ∀ x, ∃ n, f x n = false)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) : NoMaxOrder X :=
   ⟨fun x => (hfalse x).elim fun _ hk => (exists_gt_forall_lt_apply_eq hd hlt hk).imp
     fun _ h => h.1⟩
 
-/-- If the order of `X` is pulled back from the lexicographic order along a map `f` with dense
-range, every value of which takes the value `true` somewhere, then `X` has no least element. -/
+/-- If the order of {lean}`X` is pulled back from the lexicographic order along a map {lean}`f` with
+dense range, every value of which takes the value {name}`true` somewhere, then {lean}`X` has no
+least element. -/
 theorem noMinOrder_of_denseRange_nat_bool (hd : DenseRange f)
     (htrue : ∀ x, ∃ n, f x n = true)
     (hlt : ∀ x y, x < y ↔ toLex (f x) < toLex (f y)) : NoMinOrder X :=
@@ -231,8 +240,8 @@ theorem noMinOrder_of_denseRange_nat_bool (hd : DenseRange f)
 
 end LexOrder
 
-/-- **Sierpiński's theorem**, the direction producing a homeomorphism: a nonempty countable
-metrizable space without isolated points is homeomorphic to `ℚ`. -/
+/-- *Sierpiński's theorem*, the direction producing a homeomorphism: a nonempty countable
+metrizable space without isolated points is homeomorphic to $`\mathbb{Q}`. -/
 theorem nonempty_homeomorph_rat [TopologicalSpace X] [Nonempty X] [Countable X]
     [MetrizableSpace X] [PerfectSpace X] : Nonempty (X ≃ₜ ℚ) := by
   obtain ⟨f, hf, hd, hfreq⟩ := exists_isEmbedding_denseRange_nat_bool_frequently (X := X)
@@ -245,8 +254,8 @@ theorem nonempty_homeomorph_rat [TopologicalSpace X] [Nonempty X] [Countable X]
   obtain ⟨e⟩ := Order.iso_of_countable_dense X ℚ
   exact ⟨e.toHomeomorph⟩
 
-/-- **Sierpiński's theorem**: a topological space is homeomorphic to `ℚ` if and only if it is
-nonempty, countable, metrizable and has no isolated points. -/
+/-- *Sierpiński's theorem*: a topological space is homeomorphic to $`\mathbb{Q}` if and only if it
+is nonempty, countable, metrizable and has no isolated points. -/
 theorem nonempty_homeomorph_rat_iff (X : Type*) [TopologicalSpace X] :
     Nonempty (X ≃ₜ ℚ) ↔ Nonempty X ∧ Countable X ∧ MetrizableSpace X ∧ PerfectSpace X := by
   constructor

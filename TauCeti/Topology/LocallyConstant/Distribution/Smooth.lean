@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.LocallyConstant.Distribution.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Smooth.LocallyConstant
 
+set_option doc.verso true
+
 /-!
 # Smooth locally constant distributions
 

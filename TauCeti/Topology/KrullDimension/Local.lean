@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Krull dimension of topological spaces
@@ -20,12 +23,12 @@ the transcendence degree of the residue field.
 
 ## Main declarations
 
-* `TauCeti.topologicalKrullDimAt`: the local Krull dimension at a point.
-* `TauCeti.iSup_topologicalKrullDimAt`: the global dimension is the supremum of the local
+* {forward}`TauCeti.topologicalKrullDimAt`: the local Krull dimension at a point.
+* {forward}`TauCeti.iSup_topologicalKrullDimAt`: the global dimension is the supremum of the local
   dimensions.
-* `Topology.IsOpenEmbedding.topologicalKrullDimAt_eq`: local dimension is invariant under open
-  embeddings.
-* `TauCeti.topologicalKrullDimAt_of_isHomeomorph`: local dimension is invariant under
+* {forward}`Topology.IsOpenEmbedding.topologicalKrullDimAt_eq`: local dimension is invariant under
+  open embeddings.
+* {forward}`TauCeti.topologicalKrullDimAt_of_isHomeomorph`: local dimension is invariant under
   homeomorphisms.
 
 ## References
@@ -41,8 +44,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The local Krull dimension of `X` at `x` is the infimum of the dimensions of the open
-neighbourhoods of `x`. -/
+/-- The local Krull dimension of {lean}`X` at {lean}`x` is the infimum of the dimensions of the open
+neighbourhoods of {lean}`x`. -/
 noncomputable def topologicalKrullDimAt (X : Type*) [TopologicalSpace X] (x : X) : WithBot ℕ∞ :=
   ⨅ U : {U : Set X // IsOpen U ∧ x ∈ U}, topologicalKrullDim U.val
 

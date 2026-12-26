@@ -15,69 +15,79 @@ import Mathlib.Topology.Covering.AddCircle
 import TauCeti.Algebra.AddCircle
 import TauCeti.Topology.Instances.AddCircle.Coe
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of the circle given by a lift
 
-A map `φ : AddCircle p → AddCircle q` between additive circles is studied through a lift
-`F : ℝ → ℝ` with `φ x = F x` for every real `x`. This file records the basic topological and
-algebraic properties of such lifts.
+A map $`\varphi : \operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` between additive
+circles is studied through a lift $`F : \mathbb{R} \to \mathbb{R}` with $`\varphi x = F x` for every
+real $`x`. This file records the basic topological and algebraic properties of such lifts.
 
-A continuous lift makes `φ` continuous (`AddCircle.continuous_of_lift`, for commutative
-additive groups with topologies). For real circles with `q ≠ 0`, a continuous lift `F`
-with `F (x + p) = F x + d * q` and `d ≠ 0` is surjective
-(`Continuous.surjective_of_forall_add_eq_add`) and makes `φ` a quotient map
-(`AddCircle.isQuotientMap_of_lift`). For `d = ±1`, if `F` is also injective, then
-`φ` is a homeomorphism (`AddCircle.homeomorphOfLiftOfDegree`, or `AddCircle.homeomorphOfLift`
-for degree one). Any right inverse of `F` lifts the inverse homeomorphism
-(`AddCircle.homeomorphOfLiftOfDegree_symm_apply_coe`).
+A continuous lift makes $`\varphi` continuous ({name}`AddCircle.continuous_of_lift`, for commutative
+additive groups with topologies). For real circles with $`q \ne 0`, a continuous lift $`F` with
+$`F(x + p) = F(x) + d \cdot q` and $`d \ne 0` is surjective
+({name}`Continuous.surjective_of_forall_add_eq_add`) and makes $`\varphi` a quotient map
+({forward}`AddCircle.isQuotientMap_of_lift`). For $`d = \pm1`, if $`F` is also injective, then
+$`\varphi` is a homeomorphism ({forward}`AddCircle.homeomorphOfLiftOfDegree`, or
+{forward}`AddCircle.homeomorphOfLift` for degree one). Any right inverse of $`F` lifts the inverse
+homeomorphism ({forward}`AddCircle.homeomorphOfLiftOfDegree_symm_apply_coe`).
 
-Conversely, every continuous map `AddCircle p → AddCircle q` has a continuous lift, by the lifting
-property of the universal covering `ℝ → AddCircle q` (`AddCircle.exists_continuous_lift`), and two
+Conversely, every continuous map $`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` has
+a continuous lift, by the lifting property of the universal covering
+$`\mathbb{R} \to \operatorname{AddCircle}(q)` ({forward}`AddCircle.exists_continuous_lift`), and two
 continuous lifts on a preconnected space differ by an integer multiple of the period
-(`AddCircle.exists_int_forall_eq_add_mul_of_lift`). Hence a continuous lift `F` has an integer
-degree `d` with `F (x + p) = F x + d * q` (`AddCircle.exists_int_forall_add_period_eq_of_lift`),
-unique when `q ≠ 0` (`AddCircle.eq_of_lift_add_period_eq`). For a homeomorphism `φ`, a continuous
-lift `F` of `φ` has a two-sided inverse `G` lifting `φ.symm`
-(`Homeomorph.exists_addCircle_lift_symm_leftInverse_rightInverse`). A continuous injective map of
-`ℝ` is strictly monotone or strictly antitone, so every continuous lift of a self-homeomorphism of
-`AddCircle T` is either strictly monotone with `F (x + T) = F x + T` or strictly antitone with
-`F (x + T) = F x - T` (`AddCircle.strictMono_or_strictAnti_of_lift`). Derivatives of lifts are
-treated in `TauCeti.Analysis.Calculus.Deriv.AddCircle`.
+({forward}`AddCircle.exists_int_forall_eq_add_mul_of_lift`). Hence a continuous lift $`F` has an
+integer degree $`d` with $`F(x + p) = F(x) + d \cdot q`
+({forward}`AddCircle.exists_int_forall_add_period_eq_of_lift`), unique when $`q \ne 0`
+({forward}`AddCircle.eq_of_lift_add_period_eq`). For a homeomorphism $`\varphi`, a continuous lift
+$`F` of $`\varphi` has a two-sided inverse $`G` lifting the inverse of $`\varphi`
+({forward}`Homeomorph.exists_addCircle_lift_symm_leftInverse_rightInverse`). A continuous injective
+map of $`\mathbb{R}` is strictly monotone or strictly antitone, so every continuous lift of a
+self-homeomorphism of $`\operatorname{AddCircle}(T)` is either strictly monotone with
+$`F(x + T) = F(x) + T` or strictly antitone with $`F(x + T) = F(x) - T`
+({forward}`AddCircle.strictMono_or_strictAnti_of_lift`). Derivatives of lifts are treated in
+{module -checked}`TauCeti.Analysis.Calculus.Deriv.AddCircle`.
 
 ## Main declarations
 
-* `AddCircle.lift_add_int_mul`: a map with `F (x + T) = F x + a` satisfies
-  `F (x + k * T) = F x + k * a` for every integer `k`.
-* `AddCircle.add_mul_sub_add_period`: for any weight `c`, the interpolation
-  `x ↦ x + c * (F x - x)` has the same shift law as the degree-one self-lift `F`.
-* `AddCircle.periodic_sub_mul_of_lift`, `AddCircle.periodic_sub_of_lift`: the displacement
-  `x ↦ F x - c * x` of a map with `F (x + T) = F x + c * T` is `T`-periodic.
-* `AddCircle.isQuotientMap_of_lift`: a continuous lift with a nonzero increment over the source
-  period induces a quotient map, even when the lift is not injective.
-* `AddCircle.exists_continuousMap_lift`: every continuous map from a simply connected, locally
-  path connected space to the circle has a continuous lift.
-* `AddCircle.exists_continuous_lift`: every continuous map `AddCircle p → AddCircle q` has a
-  continuous lift.
-* `AddCircle.exists_int_forall_eq_add_mul_of_lift`: two continuous lifts on a preconnected space
-  of the same circle-valued map differ by an integer multiple of the period.
-* `AddCircle.exists_int_forall_add_period_eq_of_lift`,
-  `AddCircle.exists_continuous_lift_add_period_eq`, `AddCircle.eq_of_lift_add_period_eq`:
-  existence of an integer degree for a continuous lift, and uniqueness when `q ≠ 0`.
-* `Homeomorph.exists_addCircle_lift_symm_leftInverse_rightInverse`: for a homeomorphism
-  `φ : AddCircle p ≃ₜ AddCircle q`, any continuous lift `F` of `φ` has a continuous two-sided
-  inverse `G` lifting `φ.symm`.
-* `AddCircle.injective_of_lift_of_degree`: an injective lift of degree `±1` induces an injective
-  map without a continuity assumption.
-* `AddCircle.homeomorphOfLiftOfDegree`, `AddCircle.homeomorphOfLift`: a continuous injective lift
-  of degree `±1` (in particular degree one) induces a homeomorphism when `q ≠ 0`.
-* `AddCircle.strictMono_or_strictAnti_of_lift`: a continuous lift of a homeomorphism of
-  `AddCircle T` is strictly monotone of degree one or strictly antitone of degree `-1`.
+* {forward}`AddCircle.lift_add_int_mul`: a map with $`F(x + T) = F(x) + a` satisfies
+  $`F(x + k \cdot T) = F(x) + k \cdot a` for every integer $`k`.
+* {forward}`AddCircle.add_mul_sub_add_period`: for any weight $`c`, the interpolation
+  $`x \mapsto x + c \cdot (F(x) - x)` has the same shift law as the degree-one self-lift $`F`.
+* {forward}`AddCircle.periodic_sub_mul_of_lift`, {forward}`AddCircle.periodic_sub_of_lift`: the
+  displacement $`x \mapsto F(x) - c \cdot x` of a map with $`F(x + T) = F(x) + c \cdot T` is
+  $`T`-periodic.
+* {forward}`AddCircle.isQuotientMap_of_lift`: a continuous lift with a nonzero increment over the
+  source period induces a quotient map, even when the lift is not injective.
+* {forward}`AddCircle.exists_continuousMap_lift`: every continuous map from a simply connected,
+  locally path connected space to the circle has a continuous lift.
+* {forward}`AddCircle.exists_continuous_lift`: every continuous map
+  $`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` has a continuous lift.
+* {forward}`AddCircle.exists_int_forall_eq_add_mul_of_lift`: two continuous lifts on a preconnected
+  space of the same circle-valued map differ by an integer multiple of the period.
+* {forward}`AddCircle.exists_int_forall_add_period_eq_of_lift`,
+  {forward}`AddCircle.exists_continuous_lift_add_period_eq`,
+  {forward}`AddCircle.eq_of_lift_add_period_eq`: existence of an integer degree for a continuous
+  lift, and uniqueness when $`q \ne 0`.
+* {forward}`Homeomorph.exists_addCircle_lift_symm_leftInverse_rightInverse`: for a homeomorphism
+  $`\varphi : \operatorname{AddCircle}(p) \simeq_t \operatorname{AddCircle}(q)`, any continuous lift
+  $`F` of $`\varphi` has a continuous two-sided inverse $`G` lifting the inverse of $`\varphi`.
+* {forward}`AddCircle.injective_of_lift_of_degree`: an injective lift of degree $`\pm1` induces an
+  injective map without a continuity assumption.
+* {forward}`AddCircle.homeomorphOfLiftOfDegree`, {forward}`AddCircle.homeomorphOfLift`: a continuous
+  injective lift of degree $`\pm1` (in particular degree one) induces a homeomorphism when
+  $`q \ne 0`.
+* {forward}`AddCircle.strictMono_or_strictAnti_of_lift`: a continuous lift of a homeomorphism of
+  $`\operatorname{AddCircle}(T)` is strictly monotone of degree one or strictly antitone of degree
+  $`-1`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 1.33 (the lifting criterion).
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Section 2.1 (homeomorphisms of the
+* A. Hatcher, _Algebraic Topology_, Proposition 1.33 (the lifting criterion).
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Section 2.1 (homeomorphisms of the
   circle and their lifts).
 -/
 
@@ -95,31 +105,31 @@ section Periodic
 
 variable {T : ℝ} {F : ℝ → ℝ}
 
-/-- A map `F` that increases by `a` over each period, `F (x + T) = F x + a`, increases by `k * a`
-over `k` periods: `F (x + k * T) = F x + k * a`. For a lift of degree `d` with target period
-`q`, the increment is `a = d * q`. -/
+/-- A map {lean}`F` that increases by {lean}`a` over each period, {lean}`F (x + T) = F x + a`,
+increases by $`k \cdot a` over {lean}`k` periods: {lean}`F (x + k * T) = F x + k * a`. For a lift of
+degree $`d` with target period $`q`, the increment is $`a = d \cdot q`. -/
 theorem lift_add_int_mul {a : ℝ} (hper : ∀ x, F (x + T) = F x + a) (x : ℝ) (k : ℤ) :
     F (x + k * T) = F x + k * a := by
   simpa only [zsmul_eq_mul, AddConstMap.coe_mk] using
     AddConstMapClass.map_add_zsmul (⟨F, hper⟩ : AddConstMap ℝ ℝ T a) x k
 
-/-- For a degree-one self-lift `F` with `F (x + T) = F x + T`, the interpolation
-`x ↦ x + c * (F x - x)` satisfies the same shift law for every weight `c`. -/
+/-- For a degree-one self-lift {lean}`F` with {lean}`F (x + T) = F x + T`, the interpolation
+$`x \mapsto x + c \cdot (F(x) - x)` satisfies the same shift law for every weight {lean}`c`. -/
 theorem add_mul_sub_add_period (hper : ∀ x, F (x + T) = F x + T) (c x : ℝ) :
     x + T + c * (F (x + T) - (x + T)) = x + c * (F x - x) + T := by
   rw [hper]
   ring
 
-/-- For a map `F` satisfying `F (x + T) = F x + c * T`, the displacement `x ↦ F x - c * x` from
-the linear map of slope `c` is `T`-periodic. For `c = 1` this is
-`AddCircle.periodic_sub_of_lift`. -/
+/-- For a map {lean}`F` satisfying {lean}`F (x + T) = F x + c * T`, the displacement
+$`x \mapsto F(x) - c \cdot x` from the linear map of slope {lean}`c` is {lean}`T`-periodic. For
+$`c = 1` this is {forward}`AddCircle.periodic_sub_of_lift`. -/
 theorem periodic_sub_mul_of_lift {c : ℝ} (hc : ∀ x, F (x + T) = F x + c * T) :
     Function.Periodic (fun x ↦ F x - c * x) T := fun x ↦ by
   simp only [hc]
   ring
 
-/-- The displacement `x ↦ F x - x` of a degree-one self-lift with `F (x + T) = F x + T`
-is `T`-periodic. -/
+/-- The displacement $`x \mapsto F x - x` of a degree-one self-lift with {lean}`F (x + T) = F x + T`
+is {lean}`T`-periodic. -/
 theorem periodic_sub_of_lift (hper : ∀ x, F (x + T) = F x + T) :
     Function.Periodic (fun x ↦ F x - x) T := by
   simpa only [one_mul] using periodic_sub_mul_of_lift (c := 1) (by simpa using hper)
@@ -128,9 +138,9 @@ end Periodic
 
 /-! ### Existence, uniqueness, and degree of continuous lifts -/
 
-/-- **Lifting maps to the circle.** Every continuous map `f` from a simply connected, locally path
-connected space to the circle `AddCircle T` has a continuous lift `g` through the covering
-`ℝ → AddCircle T`. -/
+/-- *Lifting maps to the circle.* Every continuous map {lean}`f` from a simply connected, locally
+path connected space to the circle {lean}`AddCircle T` has a continuous lift $`g` through the
+covering {lean}`ℝ → AddCircle T`. -/
 theorem exists_continuousMap_lift {T : ℝ} {X : Type*} [TopologicalSpace X] [SimplyConnectedSpace X]
     [LocallyPathConnectedSpace X] (f : C(X, AddCircle T)) :
     ∃ g : C(X, ℝ), ∀ x, (g x : AddCircle T) = f x := by
@@ -140,8 +150,8 @@ theorem exists_continuousMap_lift {T : ℝ} {X : Type*} [TopologicalSpace X] [Si
   exact ⟨g, fun x ↦ congr_fun hg x⟩
 
 /-- Two continuous lifts on a preconnected space of the same circle-valued map differ by an integer
-multiple of the period: if `(F₁ x : AddCircle T) = F₂ x` for every `x`, then `F₁ x = F₂ x + k * T`
-for some integer `k`. -/
+multiple of the period: if {lean}`∀ x, (F₁ x : AddCircle T) = F₂ x` for every $`x`, then
+$`F_1(x) = F_2(x) + k \cdot T` for some integer $`k`. -/
 theorem exists_int_forall_eq_add_mul_of_lift {T : ℝ} {X : Type*} [TopologicalSpace X]
     [PreconnectedSpace X] {F₁ F₂ : X → ℝ} (h₁ : Continuous F₁) (h₂ : Continuous F₂)
     (h : ∀ x, (F₁ x : AddCircle T) = F₂ x) : ∃ k : ℤ, ∀ x, F₁ x = F₂ x + k * T := by
@@ -158,26 +168,26 @@ section Lifting
 
 variable {p q : ℝ} {φ : AddCircle p → AddCircle q} {F : ℝ → ℝ}
 
-/-- **Lifting circle maps.** Every continuous map `φ : AddCircle p → AddCircle q` has a continuous
-lift: a continuous `F : ℝ → ℝ` with `φ x = F x` for every real `x`. This is the lifting property
-of the universal covering `ℝ → AddCircle q`. -/
+/-- *Lifting circle maps.* Every continuous map {lean}`φ : AddCircle p → AddCircle q` has a
+continuous lift: a continuous $`F : \mathbb{R} \to \mathbb{R}` with $`\varphi x = F x` for every
+real $`x`. This is the lifting property of the universal covering {lean}`ℝ → AddCircle q`. -/
 theorem exists_continuous_lift (hφ : Continuous φ) :
     ∃ F : ℝ → ℝ, Continuous F ∧ ∀ x : ℝ, φ x = F x := by
   obtain ⟨G, hG⟩ := exists_continuousMap_lift (T := q)
     ⟨fun x : ℝ ↦ φ x, hφ.comp continuous_quotient_mk'⟩
   exact ⟨G, G.continuous, fun x ↦ (hG x).symm⟩
 
-/-- **The degree of a circle map.** A continuous lift `F` of a circle map
-`φ : AddCircle p → AddCircle q` changes by an integer multiple of `q` over each period `p`:
-`F (x + p) = F x + d * q` for some integer `d`. -/
+/-- *The degree of a circle map.* A continuous lift {lean}`F` of a circle map
+{lean}`φ : AddCircle p → AddCircle q` changes by an integer multiple of {lean}`q` over each period
+{lean}`p`: $`F(x + p) = F(x) + d \cdot q` for some integer $`d`. -/
 theorem exists_int_forall_add_period_eq_of_lift (hF : Continuous F) (hφ : ∀ x : ℝ, φ x = F x) :
     ∃ d : ℤ, ∀ x, F (x + p) = F x + d * q :=
   exists_int_forall_eq_add_mul_of_lift (by fun_prop) hF fun x ↦ by
     rw [← hφ, ← hφ, AddCircle.coe_add_period]
 
-/-- **Lifting circle maps, with their degree.** Every continuous map `φ : AddCircle p → AddCircle q`
-has a continuous lift `F`, `φ x = F x`, together with its integer degree `d`:
-`F (x + p) = F x + d * q`. -/
+/-- *Lifting circle maps, with their degree.* Every continuous map
+{lean}`φ : AddCircle p → AddCircle q` has a continuous lift $`F`, $`\varphi x = F x`, together with
+its integer degree $`d`: $`F(x + p) = F(x) + d \cdot q`. -/
 theorem exists_continuous_lift_add_period_eq (hφ : Continuous φ) :
     ∃ F : ℝ → ℝ, ∃ d : ℤ, Continuous F ∧ (∀ x : ℝ, φ x = F x) ∧
       ∀ x, F (x + p) = F x + d * q := by
@@ -185,9 +195,9 @@ theorem exists_continuous_lift_add_period_eq (hφ : Continuous φ) :
   obtain ⟨d, hd⟩ := exists_int_forall_add_period_eq_of_lift hF hf
   exact ⟨F, d, hF, hf, hd⟩
 
-/-- **Uniqueness of the degree of a lift.** If two continuous lifts `F₁` and `F₂` of the same
-circle map satisfy `F₁ (x + p) = F₁ x + d₁ * q` and `F₂ (x + p) = F₂ x + d₂ * q` at some point `x`
-with `q ≠ 0`, then `d₁ = d₂`. -/
+/-- *Uniqueness of the degree of a lift.* If two continuous lifts {lean}`F₁` and {lean}`F₂` of the
+same circle map satisfy {lean}`F₁ (x + p) = F₁ x + d₁ * q` and {lean}`F₂ (x + p) = F₂ x + d₂ * q` at
+some point {lean}`x` with $`q \ne 0`, then $`d_1 = d_2`. -/
 theorem eq_of_lift_add_period_eq (hq : q ≠ 0) {F₁ F₂ : ℝ → ℝ} {d₁ d₂ : ℤ} {x : ℝ}
     (h₁ : Continuous F₁) (h₂ : Continuous F₂) (h : ∀ y, (F₁ y : AddCircle q) = F₂ y)
     (hd₁ : F₁ (x + p) = F₁ x + d₁ * q) (hd₂ : F₂ (x + p) = F₂ x + d₂ * q) : d₁ = d₂ := by
@@ -195,9 +205,9 @@ theorem eq_of_lift_add_period_eq (hq : q ≠ 0) {F₁ F₂ : ℝ → ℝ} {d₁ 
   rw [hk, hk, hd₂] at hd₁
   exact_mod_cast mul_right_cancel₀ hq (by linarith : (d₁ : ℝ) * q = d₂ * q)
 
-/-- **Inverting the lift of a circle homeomorphism.** For a homeomorphism
-`φ : AddCircle p ≃ₜ AddCircle q` and a continuous lift `F` of `φ`, there is a continuous lift `G`
-of `φ.symm` which is a two-sided inverse of `F`. -/
+/-- *Inverting the lift of a circle homeomorphism.* For a homeomorphism
+{lean}`φ : AddCircle p ≃ₜ AddCircle q` and a continuous lift {lean}`F` of {lean}`φ`, there is a
+continuous lift $`G` of {lean}`φ.symm` which is a two-sided inverse of {lean}`F`. -/
 theorem _root_.Homeomorph.exists_addCircle_lift_symm_leftInverse_rightInverse
     (φ : AddCircle p ≃ₜ AddCircle q) (hF : Continuous F) (hφ : ∀ x : ℝ, φ x = F x) :
     ∃ G : ℝ → ℝ, Continuous G ∧ (∀ y : ℝ, φ.symm y = G y) ∧
@@ -240,7 +250,7 @@ theorem isQuotientMap_of_lift {a : ℝ} (ha : a ≠ 0) (hFc : Continuous F)
   obtain ⟨x, rfl⟩ := hFc.surjective_of_forall_add_eq_add ha hper y
   exact ⟨x, hφ x⟩
 
-/-- An injective lift satisfying the shift law for degree `±1` induces an injective map.
+/-- An injective lift satisfying the shift law for degree $`\pm1` induces an injective map.
 This uses only the shift law, even for discontinuous lifts or zero periods. -/
 theorem injective_of_lift_of_degree {d : ℤ} (hd : d * d = 1)
     (hF : Function.Injective F) (hper : ∀ x, F (x + p) = F x + d * q)
@@ -258,8 +268,8 @@ theorem injective_of_lift_of_degree {d : ℤ} (hd : d * d = 1)
     linear_combination -hk - (k : ℝ) * q * hdd
   rw [hF hk', coe_add_int_mul_period]
 
-/-- The homeomorphism `AddCircle p ≃ₜ AddCircle q` (`q ≠ 0`) given by a continuous injective lift
-`F` of degree `±1` (`d * d = 1`, `F (x + p) = F x + d * q`). -/
+/-- The homeomorphism {lean}`AddCircle p ≃ₜ AddCircle q` ($`q \ne 0`) given by a continuous
+injective lift {lean}`F` of degree $`\pm1` ($`d \cdot d = 1`, $`F(x + p) = F(x) + d \cdot q`). -/
 def homeomorphOfLiftOfDegree (φ : AddCircle p → AddCircle q) (hq : q ≠ 0) {d : ℤ} (hd : d * d = 1)
     (hF : Function.Injective F) (hFc : Continuous F) (hper : ∀ x, F (x + p) = F x + d * q)
     (hφ : ∀ x : ℝ, φ x = F x) : AddCircle p ≃ₜ AddCircle q :=
@@ -274,7 +284,7 @@ theorem coe_homeomorphOfLiftOfDegree (hq : q ≠ 0) {d : ℤ} (hd : d * d = 1)
     ⇑(homeomorphOfLiftOfDegree φ hq hd hF hFc hper hφ) = φ :=
   (rfl)
 
-/-- For a lift of degree `±1`, compute the inverse homeomorphism on a real representative
+/-- For a lift of degree $`\pm1`, compute the inverse homeomorphism on a real representative
 by applying a right inverse of the lift. -/
 theorem homeomorphOfLiftOfDegree_symm_apply_coe (hq : q ≠ 0) {d : ℤ} (hd : d * d = 1)
     (hF : Function.Injective F) (hFc : Continuous F) (hper : ∀ x, F (x + p) = F x + d * q)
@@ -282,9 +292,9 @@ theorem homeomorphOfLiftOfDegree_symm_apply_coe (hq : q ≠ 0) {d : ℤ} (hd : d
     (homeomorphOfLiftOfDegree φ hq hd hF hFc hper hφ).symm y = G y := by
   rw [Homeomorph.symm_apply_eq, coe_homeomorphOfLiftOfDegree, hφ, hG y]
 
-/-- The homeomorphism `AddCircle p ≃ₜ AddCircle q` (`q ≠ 0`) given by a continuous injective lift
-`F` with `F (x + p) = F x + q` (the degree-one specialization of
-`AddCircle.homeomorphOfLiftOfDegree`). -/
+/-- The homeomorphism {lean}`AddCircle p ≃ₜ AddCircle q` ($`q \ne 0`) given by a continuous
+injective lift {lean}`F` with {lean}`∀ x, F (x + p) = F x + q` (the degree-one specialization of
+{name}`AddCircle.homeomorphOfLiftOfDegree`). -/
 def homeomorphOfLift (φ : AddCircle p → AddCircle q) (hq : q ≠ 0) (hF : Function.Injective F)
     (hFc : Continuous F) (hper : ∀ x, F (x + p) = F x + q) (hφ : ∀ x : ℝ, φ x = F x) :
     AddCircle p ≃ₜ AddCircle q :=
@@ -296,9 +306,10 @@ theorem coe_homeomorphOfLift (hq : q ≠ 0) (hF : Function.Injective F) (hFc : C
     ⇑(homeomorphOfLift φ hq hF hFc hper hφ) = φ :=
   (rfl)
 
-/-- **Lifts of homeomorphisms of the circle.** A continuous lift `F` of a homeomorphism `φ` of
-`AddCircle T` is either strictly monotone with `F (x + T) = F x + T` (the orientation-preserving
-case) or strictly antitone with `F (x + T) = F x - T` (the orientation-reversing case). -/
+/-- *Lifts of homeomorphisms of the circle.* A continuous lift {lean}`F` of a homeomorphism
+{lean}`φ` of {lean}`AddCircle T` is either strictly monotone with $`F(x + T) = F(x) + T` (the
+orientation-preserving case) or strictly antitone with $`F(x + T) = F(x) - T` (the
+orientation-reversing case). -/
 theorem strictMono_or_strictAnti_of_lift {T : ℝ} {φ : AddCircle T ≃ₜ AddCircle T}
     (hF : Continuous F) (hφ : ∀ x : ℝ, φ x = F x) :
     (StrictMono F ∧ ∀ x, F (x + T) = F x + T) ∨ (StrictAnti F ∧ ∀ x, F (x + T) = F x - T) := by

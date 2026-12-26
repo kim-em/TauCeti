@@ -11,13 +11,15 @@ import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Simultaneous limits of distances between charts
 
 For countably many locally compact, σ-compact parameter spaces, uniformly Lipschitz
 parametrizations with pointwise bounded cross distances admit a common subsequence on which every
 cross distance converges locally uniformly. The extraction follows the compact product argument in
-`TauCeti/Analysis/Calculus/ContDiff/Compactness.lean`.
+{module -checked}`TauCeti.Analysis.Calculus.ContDiff.Compactness`.
 
 Along any nontrivial filter, the pointwise limits of the cross distances give a pseudometric on
 the disjoint union of the parameter spaces. Its separation quotient realizes the limit distances.

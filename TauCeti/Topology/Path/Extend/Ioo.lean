@@ -11,48 +11,58 @@ public import TauCeti.Topology.Order.ExtendIoo
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path traced by a function on an open interval
 
-A curve is often produced not as a `Path` but as a function `g : ℝ → X` defined on an *open*
-interval `Ioo a b`, continuous there, and converging at each of the two ends. This file turns such
-a function into an honest `Path` between its two limits, `Path.ofContinuousOnIoo`, and
-records what its values are on the interior of the unit interval and what its range is.
+A curve is often produced not as a {name}`Path` but as a function $`g : \mathbb{R} \to X` defined on
+an _open_ interval {forward_lean}`Set.Ioo (a : ℝ) b`, continuous there, and converging at each of
+the two ends. This file turns such a function into an honest {name}`Path` between its two limits,
+{forward}`Path.ofContinuousOnIoo`, and records what its values are on the interior of the unit
+interval and what its range is.
 
-The construction is the extension `TauCeti.extendIoo a b u v g` of `g` across the two ends of the
-interval by the prescribed values `u` and `v` (`TauCeti/Topology/Order/ExtendIoo.lean`), composed
-with the affine reparametrisation `AffineMap.lineMap a b : [0, 1] → [a, b]`. Because those two
-values are *given* rather than recovered as limits, the continuity of the extension on `Icc a b`
-(`TauCeti.continuousOn_Icc_extendIoo`) needs no separation assumption on `X`. Nothing else is
-needed: the two endpoint limits are exactly the data that a `Path` between them requires.
+The construction is the extension {forward_lean}`TauCeti.extendIoo (a : ℝ) b u v g` of $`g` across
+the two ends of the interval by the prescribed values $`u` and $`v`
+({module}`TauCeti.Topology.Order.ExtendIoo`), composed with the affine reparametrisation
+{name}`AffineMap.lineMap` $`a` $`b` $`: [0, 1] \to [a, b]`. Because those two values are _given_
+rather than recovered as limits, the continuity of the extension on
+{forward_lean}`Set.Icc (a : ℝ) b` ({name}`TauCeti.continuousOn_Icc_extendIoo`) needs no separation
+assumption on $`X`. Nothing else is needed: the two endpoint limits are exactly the data that a
+{name}`Path` between them requires.
 
-When `X` is Hausdorff, the range is `closure (g '' Ioo a b)` rather than `g '' Ioo a b`: the path
-traverses the closed interval, and the image of a compact set under a map continuous on it is the
-closure of the image of the dense open part. So the closure of a curve given on an open interval
-in a Hausdorff space is automatically path-connected, with the curve itself as the interior of the
-traversal — which is what makes this construction useful, since the endpoints are in general *not*
-values of `g`.
+When $`X` is Hausdorff, the range is the {name}`closure`
+$`\operatorname{closure}(g(\operatorname{Ioo}(a, b)))` rather than $`g(\operatorname{Ioo}(a, b))`:
+the path traverses the closed interval, and the image of a compact set under a map continuous on it
+is the closure of the image of the dense open part. So the closure of a curve given on an open
+interval in a Hausdorff space is automatically path-connected, with the curve itself as the
+interior of the traversal — which is what makes this construction useful, since the endpoints are
+in general _not_ values of $`g`.
 
-Whether the path is simple is not a matter of the extension but of `g` and of the endpoints. The
+Whether the path is simple is not a matter of the extension but of $`g` and of the endpoints. The
 one step of that argument which is not a plain composition is order-theoretic and lives in
-`TauCeti/Order/Interval/Set/Injective.lean`:
-`TauCeti.eq_or_eq_endpoints_of_notMem_of_forall_mem_Ioo`, which a `Path` specializes through its
-coercion, every point of `unitInterval` lying in `Icc 0 1`.
+{module -checked}`TauCeti.Order.Interval.Set.Injective`:
+{name (scope := "TauCeti.Order.Interval.Set.Injective")}`TauCeti.eq_or_eq_endpoints_of_notMem_of_forall_mem_Ioo`
+which a {name}`Path` specializes through its coercion, every point of {name}`unitInterval` lying
+in $`\operatorname{Icc}(0, 1)`.
 
 ## Main declarations
 
-* `Path.ofContinuousOnIoo` — the path traced by a function continuous on `Ioo a b` with a
-  limit at each end, from the limit at `a` to the limit at `b`.
-* `Path.ofContinuousOnIoo_apply` and
-  `Path.ofContinuousOnIoo_apply_of_mem_Ioo` — its values, in general and on the interior.
-* `Path.range_ofContinuousOnIoo` — its range in a Hausdorff space is `closure (g '' Ioo a b)`.
+* {forward}`Path.ofContinuousOnIoo` — the path traced by a function continuous on
+  {forward_lean (ns := Set)}`Ioo (a : ℝ) b` with a limit at each end, from the limit at $`a` to
+  the limit at $`b`.
+* {forward}`Path.ofContinuousOnIoo_apply` and
+  {forward}`Path.ofContinuousOnIoo_apply_of_mem_Ioo` — its values, in general and on the interior.
+* {forward}`Path.range_ofContinuousOnIoo` — its range in a Hausdorff space is
+  $`\operatorname{closure}(g(\operatorname{Ioo}(a, b)))`.
 
 ## Generality
 
-The path is real, `AffineMap.lineMap` and `unitInterval` being so. The path and its values ask
-nothing of `X` beyond a topology; only the range computation is Hausdorff, the image of a compact
-set having to be closed there.
+The path is real, {name}`AffineMap.lineMap` and {name}`unitInterval` being so. The path and its
+values ask nothing of $`X` beyond a topology; only the range computation is Hausdorff, the image of
+a compact set having to be closed there.
 -/
 
 public section
@@ -66,16 +76,18 @@ open TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {a b : ℝ} {u v : X} {g : ℝ → X}
 
-/-- **The path traced by a function on an open interval.** If `g` is continuous on `Ioo a b`, tends
-to `u` at `a` from the right and to `v` at `b` from the left, then `g` traverses a path from `u` to
-`v`: the extension `TauCeti.extendIoo a b u v g` of `g` across the two ends, read along the affine
-parametrisation `AffineMap.lineMap a b` of `Icc a b` by the unit interval.
+/-- *The path traced by a function on an open interval.* If {lean}`g` is continuous on
+{lean}`Ioo a b`, tends to {lean}`u` at {lean}`a` from the right and to {lean}`v` at {lean}`b` from
+the left, then {lean}`g` traverses a path from {lean}`u` to {lean}`v`: the extension
+{lean}`TauCeti.extendIoo a b u v g` of {lean}`g` across the two ends, read along the affine
+parametrisation {name}`AffineMap.lineMap` {lean}`a` {lean}`b` of {lean}`Icc a b` by the unit
+interval.
 
-Its values on the interior of the unit interval are those of `g`
-(`Path.ofContinuousOnIoo_apply_of_mem_Ioo`) and, when `X` is Hausdorff, its range is
-`closure (g '' Ioo a b)` (`Path.range_ofContinuousOnIoo`); the endpoints `u` and `v` need not
-themselves be values of `g`. Compute with it through `Path.ofContinuousOnIoo_apply` rather than
-through the definition. -/
+Its values on the interior of the unit interval are those of {lean}`g`
+({forward}`Path.ofContinuousOnIoo_apply_of_mem_Ioo`) and, when {lean}`X` is Hausdorff, its range is
+{lean}`closure (g '' Ioo a b)` ({forward}`Path.range_ofContinuousOnIoo`); the endpoints {lean}`u`
+and {lean}`v` need not themselves be values of {lean}`g`. Compute with it through
+{forward}`Path.ofContinuousOnIoo_apply` rather than through the definition. -/
 noncomputable def ofContinuousOnIoo (hab : a < b) (hg : ContinuousOn g (Ioo a b))
     (hu : Tendsto g (𝓝[>] a) (𝓝 u)) (hv : Tendsto g (𝓝[<] b) (𝓝 v)) : Path u v where
   toFun t := extendIoo a b u v g (AffineMap.lineMap a b (t : ℝ))
@@ -86,8 +98,8 @@ noncomputable def ofContinuousOnIoo (hab : a < b) (hg : ContinuousOn g (Ioo a b)
   source' := by simp
   target' := by simp [hab]
 
-/-- The path traced by `g` is the extension of `g` across the two ends of `Ioo a b`, read along the
-affine parametrisation of `Icc a b` by the unit interval. -/
+/-- The path traced by {lean}`g` is the extension of {lean}`g` across the two ends of
+{lean}`Ioo a b`, read along the affine parametrisation of {lean}`Icc a b` by the unit interval. -/
 @[grind =]
 theorem ofContinuousOnIoo_apply (hab : a < b) (hg : ContinuousOn g (Ioo a b))
     (hu : Tendsto g (𝓝[>] a) (𝓝 u)) (hv : Tendsto g (𝓝[<] b) (𝓝 v)) (t : I) :
@@ -95,10 +107,10 @@ theorem ofContinuousOnIoo_apply (hab : a < b) (hg : ContinuousOn g (Ioo a b))
   -- Parenthesised: a bare `rfl` would demand that the body of `ofContinuousOnIoo` be exposed.
   (rfl)
 
-/-- **On the interior of the unit interval the path traced by `g` is `g` itself**, along the affine
-parametrisation. The endpoints are excluded because there the values of `g` are unconstrained: they
-need not be the limits `u` and `v`, which is what makes the construction more than a
-reparametrisation. -/
+/-- *On the interior of the unit interval the path traced by {lean}`g` is {lean}`g` itself*, along
+the affine parametrisation. The endpoints are excluded because there the values of {lean}`g` are
+unconstrained: they need not be the limits {lean}`u` and {lean}`v`, which is what makes the
+construction more than a reparametrisation. -/
 @[simp, grind =]
 theorem ofContinuousOnIoo_apply_of_mem_Ioo (hab : a < b) (hg : ContinuousOn g (Ioo a b))
     (hu : Tendsto g (𝓝[>] a) (𝓝 u)) (hv : Tendsto g (𝓝[<] b) (𝓝 v)) {t : I}
@@ -107,7 +119,7 @@ theorem ofContinuousOnIoo_apply_of_mem_Ioo (hab : a < b) (hg : ContinuousOn g (I
   rw [ofContinuousOnIoo_apply, extendIoo_apply_of_mem_Ioo]
   exact openSegment_eq_Ioo hab ▸ lineMap_mem_openSegment ℝ a b (by simpa using ht)
 
-/-- **The range of the path traced by `g` in a Hausdorff space is the closure of the curve.** In
+/-- *The range of the path traced by {lean}`g` in a Hausdorff space is the closure of the curve.* In
 particular the closure of a curve in a Hausdorff space, defined on an open interval and converging
 at both ends, is path-connected. -/
 theorem range_ofContinuousOnIoo [T2Space X] (hab : a < b) (hg : ContinuousOn g (Ioo a b))

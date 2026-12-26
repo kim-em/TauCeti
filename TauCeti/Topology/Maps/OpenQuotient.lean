@@ -14,34 +14,39 @@ public import Mathlib.Topology.Maps.OpenQuotient
 public import TauCeti.Data.Setoid.Basic
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open quotient maps
 
-An open quotient map `π : X → Y` commutes with taking frontiers of saturated sets: if `A` is the
-full preimage of its image, the frontier of `π '' A` is the image of the frontier of `A`. This is
-what lets a decomposition of `X` into pieces meeting along their frontiers descend to a quotient.
-Likewise, preimages under an open quotient map commute with `coborder`, so local closedness
-descends along open quotient maps (`IsOpenQuotientMap.isLocallyClosed_preimage_iff`), and so does
-continuity on a set (`IsOpenQuotientMap.continuousOn_comp_iff`).
+An open quotient map $`\pi : X \to Y` commutes with taking frontiers of saturated sets: if $`A` is
+the full preimage of its image, the frontier of $`\pi '' A` is the image of the frontier of $`A`.
+This is what lets a decomposition of $`X` into pieces meeting along their frontiers descend to a
+quotient. Likewise, preimages under an open quotient map commute with {name}`coborder`, so local
+closedness descends along open quotient maps
+({forward}`IsOpenQuotientMap.isLocallyClosed_preimage_iff`), and so does continuity on a set
+({forward}`IsOpenQuotientMap.continuousOn_comp_iff`).
 
-Every homeomorphism is an open quotient map (`IsHomeomorph.isOpenQuotientMap`), and discrete
-topologies descend along coinducing, quotient, and open quotient maps
-(`Topology.IsCoinducing.discreteTopology`, `Topology.IsQuotientMap.discreteTopology`,
-`IsOpenQuotientMap.discreteTopology`).
+Every homeomorphism is an open quotient map ({forward}`IsHomeomorph.isOpenQuotientMap`), and
+discrete topologies descend along coinducing, quotient, and open quotient maps
+({forward}`Topology.IsCoinducing.discreteTopology`,
+{forward}`Topology.IsQuotientMap.discreteTopology`, {forward}`IsOpenQuotientMap.discreteTopology`).
 
-For a `Setoid X`, coordinate swap gives an involutive homeomorphism `Setoid.swapHomeomorph` of its
-graph `{q : X × X // r q.1 q.2}`, making openness and the generalizing property symmetric between
-the two projections (`Setoid.isOpenMap_snd_iff_fst`, `Setoid.generalizingMap_snd_iff_fst`). When a
+For a {forward_lean}`Setoid X`, coordinate swap gives an involutive homeomorphism
+{forward}`Setoid.swapHomeomorph` of its graph $`\{q : X \times X \mid r(q_1, q_2)\}`, making
+openness and the generalizing property symmetric between the two projections
+({forward}`Setoid.isOpenMap_snd_iff_fst`, {forward}`Setoid.generalizingMap_snd_iff_fst`). When a
 projection is generalizing, saturations of subsets stable under generalization, such as open
 subsets, are again stable under generalization
-(`StableUnderGeneralization.preimage_image_quotientMk`). A projection is open exactly when
-`Quotient.mk r` is an open (quotient) map (`Setoid.isOpenMap_quotientMk_iff`,
-`Setoid.isOpenQuotientMap_quotientMk_iff`). In that case, restricting `r` to any open subset
-`W ⊆ X` preserves openness of the first projection (`IsOpen.isOpenMap_fst_comap`), and the
-quotient of `W` by the restricted equivalence relation is homeomorphic to its image
-`Quotient.mk r '' W` (`IsOpen.quotientComapHomeomorphImage`), without requiring `W` to be
-saturated.
+({forward}`StableUnderGeneralization.preimage_image_quotientMk`). A projection is open exactly when
+{forward_lean}`Quotient.mk r` is an open (quotient) map ({forward}`Setoid.isOpenMap_quotientMk_iff`,
+{forward}`Setoid.isOpenQuotientMap_quotientMk_iff`). In that case, restricting $`r` to any open
+subset $`W \subseteq X` preserves openness of the first projection
+({forward}`IsOpen.isOpenMap_fst_comap`), and the quotient of $`W` by the restricted equivalence
+relation is homeomorphic to its image {forward_lean}`Quotient.mk r '' W`
+({forward}`IsOpen.quotientComapHomeomorphImage`), without requiring $`W` to be saturated.
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem IsOpenQuotientMap.discreteTopology [DiscreteTopology X]
 
 namespace Setoid
 
-/-- Swapping coordinates is an involutive homeomorphism on `{q : X × X // r q.1 q.2}`. -/
+/-- Swapping coordinates is an involutive homeomorphism on {lean}`{q : X × X // r q.1 q.2}`. -/
 def swapHomeomorph (r : Setoid X) :
     {q : X × X // r q.1 q.2} ≃ₜ {q : X × X // r q.1 q.2} :=
   (Homeomorph.prodComm X X).subtype fun _ ↦ ⟨r.symm, r.symm⟩
@@ -110,12 +115,12 @@ theorem coe_swapHomeomorph (r : Setoid X) (q : {q : X × X // r q.1 q.2}) :
 theorem swapHomeomorph_symm (r : Setoid X) : r.swapHomeomorph.symm = r.swapHomeomorph :=
   (rfl)
 
-/-- The first coordinate after `Setoid.swapHomeomorph` is the second coordinate. -/
+/-- The first coordinate after {name}`Setoid.swapHomeomorph` is the second coordinate. -/
 theorem fst_swapHomeomorph (r : Setoid X) (q : {q : X × X // r q.1 q.2}) :
     (r.swapHomeomorph q).val.1 = q.val.2 :=
   (rfl)
 
-/-- The second coordinate after `Setoid.swapHomeomorph` is the first coordinate. -/
+/-- The second coordinate after {name}`Setoid.swapHomeomorph` is the first coordinate. -/
 theorem snd_swapHomeomorph (r : Setoid X) (q : {q : X × X // r q.1 q.2}) :
     (r.swapHomeomorph q).val.2 = q.val.1 :=
   (rfl)
@@ -144,8 +149,8 @@ theorem generalizingMap_snd_iff_fst (r : Setoid X) :
       r.swapHomeomorph.isOpenEmbedding.generalizingMap.comp h,
     fun h ↦ r.swapHomeomorph.isOpenEmbedding.generalizingMap.comp h⟩
 
-/-- `Quotient.mk r` is an open map if and only if the first projection from
-`{q : X × X // r q.1 q.2}` is an open map. -/
+/-- {lean}`Quotient.mk r` is an open map if and only if the first projection from
+{lean}`{q : X × X // r q.1 q.2}` is an open map. -/
 theorem isOpenMap_quotientMk_iff (r : Setoid X) :
     IsOpenMap (Quotient.mk r) ↔ IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1 := by
   refine ⟨fun hq O hO ↦ ?_, fun hs U hU ↦ isQuotientMap_quot_mk.isOpen_preimage.mp <|
@@ -160,8 +165,8 @@ theorem isOpenMap_quotientMk_iff (r : Setoid X) :
   rintro z ⟨hzU, v, hvV, hvz⟩
   exact ⟨⟨(z, v), r.symm (Quotient.exact hvz)⟩, hUV ⟨hzU, hvV⟩, rfl⟩
 
-/-- `Quotient.mk r` is an open quotient map if and only if the first projection from
-`{q : X × X // r q.1 q.2}` is an open map. -/
+/-- {lean}`Quotient.mk r` is an open quotient map if and only if the first projection from
+{lean}`{q : X × X // r q.1 q.2}` is an open map. -/
 theorem isOpenQuotientMap_quotientMk_iff (r : Setoid X) :
     IsOpenQuotientMap (Quotient.mk r) ↔
       IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1 :=
@@ -170,9 +175,9 @@ theorem isOpenQuotientMap_quotientMk_iff (r : Setoid X) :
 
 end Setoid
 
-/-- When the first projection from `{q : X × X // r q.1 q.2}` is generalizing, the saturation of
-every subset `W ⊆ X` that is stable under generalization (for instance, every open subset) is again
-stable under generalization. -/
+/-- When the first projection from {lean}`{q : X × X // r q.1 q.2}` is generalizing, the saturation
+of every subset $`W \subseteq X` that is stable under generalization (for instance, every open
+subset) is again stable under generalization. -/
 theorem StableUnderGeneralization.preimage_image_quotientMk {r : Setoid X} {W : Set X}
     (hW : StableUnderGeneralization W)
     (hs_gen : GeneralizingMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
@@ -181,8 +186,9 @@ theorem StableUnderGeneralization.preimage_image_quotientMk {r : Setoid X} {W : 
   exact (hW.preimage (continuous_fst.comp continuous_subtypeVal)).image
     (r.generalizingMap_snd_iff_fst.mpr hs_gen)
 
-/-- Restricting an equivalence relation with open first projection to an open subset `W ⊆ X`
-yields an equivalence relation on `W` whose first projection is again an open map. -/
+/-- Restricting an equivalence relation with open first projection to an open subset
+$`W \subseteq X` yields an equivalence relation on {lean}`W` whose first projection is again an open
+map. -/
 theorem IsOpen.isOpenMap_fst_comap {r : Setoid X} {W : Set X} (hWo : IsOpen W)
     (hs_open : IsOpenMap fun q : {q : X × X // r q.1 q.2} ↦ q.val.1) :
     IsOpenMap (fun q : {q : W × W // (r.comap (Subtype.val : W → X)) q.1 q.2} ↦ q.val.1) := by
@@ -198,9 +204,9 @@ theorem IsOpen.isOpenMap_fst_comap {r : Setoid X} {W : Set X} (hWo : IsOpen W)
       (continuous_quot_mk.comp continuous_subtypeVal)
   exact isQuotientMap_quot_mk.isOpen_preimage.mp hopen
 
-/-- When `Quotient.mk r` is an open map and `W ⊆ X` is open, the quotient of `W` by the induced
-equivalence relation `r.comap Subtype.val` is homeomorphic to its image `Quotient.mk r '' W`,
-even when `W` is not saturated for `r`. -/
+/-- When {lean}`Quotient.mk r` is an open map and $`W \subseteq X` is open, the quotient of
+{lean}`W` by the induced equivalence relation {lean}`r.comap Subtype.val` is homeomorphic to its
+image {lean}`Quotient.mk r '' W`, even when {lean}`W` is not saturated for {lean}`r`. -/
 noncomputable def IsOpen.quotientComapHomeomorphImage {r : Setoid X} {W : Set X} (hW : IsOpen W)
     (hq : IsOpenMap (Quotient.mk r)) :
     Quotient (r.comap (Subtype.val : W → X)) ≃ₜ Quotient.mk r '' W := by

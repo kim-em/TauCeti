@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Order.Filter.Cofinite.Lift
 public import Mathlib.Topology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a convergent family along a map
 
-A family `g : ι → N` converges to `n₀` along the cofinite filter when all but finitely many of its
-members lie in any given neighbourhood of `n₀`. This file shows that a map which carries the
-neighbourhood filter of `m₀` into that of `n₀` lifts such a family, when it is valued in the range
-of the map, to one converging to `m₀`: the lift can be chosen convergent, not merely made to
+A family $`g : \iota \to N` converges to $`n_0` along the cofinite filter when all but finitely many
+of its members lie in any given neighbourhood of $`n_0`. This file shows that a map which carries
+the neighbourhood filter of $`m_0` into that of $`n_0` lifts such a family, when it is valued in the
+range of the map, to one converging to $`m_0`: the lift can be chosen convergent, not merely made to
 exist.
 
-**Openness is not the hypothesis, and would not suffice on its own.** `IsOpenMap φ` puts the image
-of a neighbourhood of `m₀` around `φ m₀`, which is a neighbourhood of `n₀` only when `φ m₀ = n₀`.
-The hypothesis used here is `𝓝 n₀ ≤ Filter.map φ (𝓝 m₀)`, which is exactly what the proof consumes;
-a zero-preserving open surjection — an `A`-linear map, say — is one way to supply it, and that is
-the form `TauCeti.Huber` uses it in.
+*Openness is not the hypothesis, and would not suffice on its own.* $`\varphi` is an open map puts
+the image of a neighbourhood of $`m_0` around $`\varphi m_0`, which is a neighbourhood of $`n_0`
+only when $`\varphi m_0 = n_0`. The hypothesis used here is
+$`\mathcal{N}(n_0) \le \operatorname{map}(\varphi, \mathcal{N}(m_0))`, which is exactly what the
+proof consumes; a zero-preserving open surjection — an $`A`-linear map, say — is one way to supply
+it, and that is the form the Huber part of TauCeti uses it in.
 
 That the lifts exist pointwise is only the range hypothesis. The content is that they can be chosen
-*uniformly enough to still converge*, and this genuinely needs a construction: choosing a preimage
-of `g α` for each `α` independently can leave the lifts spread out even when the `g α` collapse to
-`n₀`. The fix is to choose the preimage of `g α` from a neighbourhood whose index grows with `α`,
-so that convergence is forced by the choice rather than hoped for.
+_uniformly enough to still converge_, and this genuinely needs a construction: choosing a preimage
+of $`g \alpha` for each $`\alpha` independently can leave the lifts spread out even when the
+$`g \alpha` collapse to $`n_0`. The fix is to choose the preimage of $`g \alpha` from a
+neighbourhood whose index grows with $`\alpha`, so that convergence is forced by the choice rather
+than hoped for.
 
 ## Main results
 
-* `exists_lift_tendsto_cofinite_nhds`: the lifting statement.
+* {forward (full := TauCeti.exists_lift_tendsto_cofinite_nhds)}`exists_lift_tendsto_cofinite_nhds`:
+  the lifting statement.
 
 ## Implementation notes
 
-The proof applies `TauCeti.exists_lift_eventually_mem_cofinite` to an antitone basis of `𝓝 m₀`,
-supplied by `Filter.exists_antitone_basis`. The filter inequality gives the required image
-condition for each basis member. No algebraic structure is used.
+The proof applies {name}`TauCeti.exists_lift_eventually_mem_cofinite` to an antitone basis of
+$`\mathcal{N} m_0`, supplied by {name}`Filter.exists_antitone_basis`. The filter inequality gives
+the required image condition for each basis member. No algebraic structure is used.
 -/
 
 namespace TauCeti
@@ -48,19 +54,21 @@ public section
 
 variable {ι : Type*} [Countable ι] {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
-/-- **A convergent family lifts to a convergent family.** If `φ` carries the neighbourhood filter
-of `m₀` into that of `n₀`, then any family valued in the range of `φ` and tending to `n₀`
-cofinitely has a `φ`-preimage family tending to `m₀` cofinitely.
+/-- *A convergent family lifts to a convergent family.* If {lean}`φ` carries the neighbourhood
+filter of {lean}`m₀` into that of {lean}`n₀`, then any family valued in the range of {lean}`φ` and
+tending to {lean}`n₀` cofinitely has a {lean}`φ`-preimage family tending to {lean}`m₀` cofinitely.
 
-Pointwise lifting is the range hypothesis alone; the statement is that a *single* choice of lifts
-can be made to converge. Note that `IsOpenMap φ` supplies the filter hypothesis only together with
-`φ m₀ = n₀`; openness by itself places the images around `φ m₀`, not around `n₀`.
+Pointwise lifting is the range hypothesis alone; the statement is that a _single_ choice of lifts
+can be made to converge. Note that {lean}`IsOpenMap φ` supplies the filter hypothesis only together
+with {lean}`φ m₀ = n₀`; openness by itself places the images around {lean}`φ m₀`, not around
+{lean}`n₀`.
 
-**Two countability hypotheses are essential**, and both are instance arguments rather than
-explicit ones. `[(𝓝 m₀).IsCountablyGenerated]` is what produces the antitone basis the lifts are
-drawn from, and `[Countable ι]` — from the variable block — is what supplies the injection
-`ι ↪ ℕ` that caps the construction. Neither is bookkeeping: without the first there is no
-sequence of neighbourhoods to index, and without the second the cap has nothing to grow along. -/
+*Two countability hypotheses are essential*, and both are instance arguments rather than explicit
+ones. {lean}`[(𝓝 m₀).IsCountablyGenerated]` is what produces the antitone basis the lifts are drawn
+from, and {lean}`[Countable ι]` — from the variable block — is what supplies the injection
+$`\iota \hookrightarrow \mathbb{N}` that caps the construction. Neither is bookkeeping: without the
+first there is no sequence of neighbourhoods to index, and without the second the cap has nothing to
+grow along. -/
 theorem exists_lift_tendsto_cofinite_nhds {m₀ : M} {n₀ : N} [(𝓝 m₀).IsCountablyGenerated]
     (φ : M → N) (hmap : 𝓝 n₀ ≤ Filter.map φ (𝓝 m₀)) (g : ι → N) (hrange : ∀ α, g α ∈ range φ)
     (hg : Tendsto g (Filter.cofinite : Filter ι) (𝓝 n₀)) :

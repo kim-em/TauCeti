@@ -12,48 +12,53 @@ import Mathlib.Data.Nat.Nth
 import Mathlib.Topology.InductiveDimension.Functions
 import TauCeti.Topology.InductiveDimension.Pi
 import TauCeti.Topology.Separation.DisjointCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-dimensional Polish spaces are the closed subspaces of Baire space
 
-A topological space admits a closed embedding into Baire space `ℕ → ℕ` if and only if it is a
-zero-dimensional Polish space (`TauCeti.exists_isClosedEmbedding_baire_iff`). Up to homeomorphism,
-the zero-dimensional Polish spaces are thus exactly the closed subsets of Baire space, and
-statements about closed subsets of `ℕ → ℕ` transfer to every zero-dimensional Polish space along
-such an embedding.
+A topological space admits a closed embedding into Baire space $`\mathbb{N} \to \mathbb{N}` if and
+only if it is a zero-dimensional Polish space
+({forward}`TauCeti.exists_isClosedEmbedding_baire_iff`). Up to homeomorphism, the zero-dimensional
+Polish spaces are thus exactly the closed subsets of Baire space, and statements about closed
+subsets of $`\mathbb{N} \to \mathbb{N}` transfer to every zero-dimensional Polish space along such
+an embedding.
 
 The embedding is assembled from countable clopen partitions of small mesh. In a second countable
-pseudometric zero-dimensional space, the cover by balls of radius `ε / 2` is refined by a partition
-into countably many clopen pieces
-(`TopologicalSpace.IsOpenCover.exists_continuous_nat_subordinate`). Recording the index of the piece
-containing a point is a continuous map to `ℕ` such that any two points in the same fibre are at
-distance less than `ε` (`TauCeti.exists_continuous_nat_dist_lt`).
-For a complete metric, the maps for `ε = 1 / (n + 1)` are the coordinates of a closed embedding into
-`ℕ → ℕ` (`TauCeti.exists_isClosedEmbedding_nat_nat`): points with the same `n`-th coordinate are
-`1 / (n + 1)`-close, so a sequence whose images converge is Cauchy. No refinement between the
-partitions at different scales is needed.
+pseudometric zero-dimensional space, the cover by balls of radius $`\varepsilon / 2` is refined by a
+partition into countably many clopen pieces
+({name}`TopologicalSpace.IsOpenCover.exists_continuous_nat_subordinate`). Recording the index of the
+piece containing a point is a continuous map to $`\mathbb{N}` such that any two points in the same
+fibre are at distance less than $`\varepsilon` ({forward}`TauCeti.exists_continuous_nat_dist_lt`).
+For a complete metric, the maps for $`\varepsilon = 1 / (n + 1)` are the coordinates of a closed
+embedding into $`\mathbb{N} \to \mathbb{N}` ({forward}`TauCeti.exists_isClosedEmbedding_nat_nat`):
+points with the same $`n`-th coordinate are $`1 / (n + 1)`-close, so a sequence whose images
+converge is Cauchy. No refinement between the partitions at different scales is needed.
 
 A clopen set that is not compact can moreover be partitioned into infinitely many nonempty clopen
-pieces of small mesh (`IsClopen.exists_nat_partition_of_not_isCompact`): refine an open cover of it
-without finite subcover, and note that the pieces meeting it cannot be finitely many. This is the
-splitting step of the characterization of Baire space among zero-dimensional Polish spaces.
+pieces of small mesh ({forward}`IsClopen.exists_nat_partition_of_not_isCompact`): refine an open
+cover of it without finite subcover, and note that the pieces meeting it cannot be finitely many.
+This is the splitting step of the characterization of Baire space among zero-dimensional Polish
+spaces.
 
 ## Main results
 
-* `TauCeti.exists_continuous_nat_dist_lt`: a second countable zero-dimensional pseudometric space
-  has, for each `ε > 0`, a continuous map to `ℕ` such that any two points in the same fibre are at
-  distance less than `ε`.
-* `IsClopen.exists_nat_partition_of_not_isCompact`: in a second countable zero-dimensional
-  pseudometric space, a clopen set that is not compact is, for each `ε > 0`, a disjoint union of
-  infinitely many nonempty clopen sets of mesh less than `ε`.
-* `TauCeti.exists_isClosedEmbedding_nat_nat`: a zero-dimensional Polish space admits a closed
-  embedding into `ℕ → ℕ`.
-* `TauCeti.exists_isClosedEmbedding_baire_iff`: a space admits a closed embedding into `ℕ → ℕ` if
-  and only if it is a zero-dimensional Polish space.
+* {forward}`TauCeti.exists_continuous_nat_dist_lt`: a second countable zero-dimensional pseudometric
+  space has, for each $`\varepsilon > 0`, a continuous map to $`\mathbb{N}` such that any two points
+  in the same fibre are at distance less than $`\varepsilon`.
+* {forward}`IsClopen.exists_nat_partition_of_not_isCompact`: in a second countable zero-dimensional
+  pseudometric space, a clopen set that is not compact is, for each $`\varepsilon > 0`, a disjoint
+  union of infinitely many nonempty clopen sets of mesh less than $`\varepsilon`.
+* {forward}`TauCeti.exists_isClosedEmbedding_nat_nat`: a zero-dimensional Polish space admits a
+  closed embedding into $`\mathbb{N} \to \mathbb{N}`.
+* {forward}`TauCeti.exists_isClosedEmbedding_baire_iff`: a space admits a closed embedding into
+  $`\mathbb{N} \to \mathbb{N}` if and only if it is a zero-dimensional Polish space.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 7.8.
 -/
 
@@ -65,10 +70,10 @@ universe u
 
 namespace TauCeti
 
-/-- **Countable clopen partitions of small mesh.** In a second countable zero-dimensional
-pseudometric space, for every `ε > 0` there is a continuous map `c` to `ℕ`, that is a partition into
-countably many clopen sets `c ⁻¹' {i}`, such that any two points in the same fibre are at distance
-less than `ε`. -/
+/-- *Countable clopen partitions of small mesh.* In a second countable zero-dimensional pseudometric
+space, for every $`\varepsilon > 0` there is a continuous map $`c` to $`\mathbb{N}`, that is a
+partition into countably many clopen sets {forward_lean}`c ⁻¹' {i}`, such that any two points in the
+same fibre are at distance less than {lean}`ε`. -/
 theorem exists_continuous_nat_dist_lt {X : Type*} [PseudoMetricSpace X]
     [SecondCountableTopology X] [ZeroDimensionalSpace X] {ε : ℝ} (hε : 0 < ε) :
     ∃ c : X → ℕ, Continuous c ∧ ∀ x y, c x = c y → dist x y < ε := by
@@ -82,9 +87,9 @@ theorem exists_continuous_nat_dist_lt {X : Type*} [PseudoMetricSpace X]
     _ < ε / 2 + ε / 2 := add_lt_add (Metric.mem_ball.1 (hz rfl)) (Metric.mem_ball'.1 (hz h.symm))
     _ = ε := add_halves ε
 
-/-- A clopen set `U` that is not compact, in a second countable zero-dimensional pseudometric space,
-meets infinitely many fibres of some continuous map `c` to `ℕ` whose fibres through points of `U`
-have mesh less than `ε`. -/
+/-- A clopen set {lean}`U` that is not compact, in a second countable zero-dimensional pseudometric
+space, meets infinitely many fibres of some continuous map $`c` to $`\mathbb{N}` whose fibres
+through points of {lean}`U` have mesh less than {lean}`ε`. -/
 private theorem exists_continuous_nat_infinite_image {X : Type u} [PseudoMetricSpace X]
     [SecondCountableTopology X] [ZeroDimensionalSpace X] {U : Set X} (hU : IsClopen U)
     (hUc : ¬IsCompact U) {ε : ℝ} (hε : 0 < ε) :
@@ -130,10 +135,10 @@ private theorem exists_continuous_nat_infinite_image {X : Type u} [PseudoMetricS
       _ < ε / 2 + ε / 2 := add_lt_add (hrz x hx rfl).2 (hrz x hx hy).2
       _ = ε := add_halves ε
 
-/-- **Infinite clopen partitions of small mesh.** In a second countable zero-dimensional
-pseudometric space, a clopen set `U` that is not compact is, for every `ε > 0`, the union of
-pairwise disjoint nonempty clopen sets `P 0, P 1, …`, any two points of each of which are at
-distance less than `ε`. -/
+/-- *Infinite clopen partitions of small mesh.* In a second countable zero-dimensional pseudometric
+space, a clopen set {lean}`U` that is not compact is, for every $`\varepsilon > 0`, the union of
+pairwise disjoint nonempty clopen sets $`P 0, P 1, \ldots`, any two points of each of which are at
+distance less than {lean}`ε`. -/
 theorem _root_.IsClopen.exists_nat_partition_of_not_isCompact {X : Type u} [PseudoMetricSpace X]
     [SecondCountableTopology X] [ZeroDimensionalSpace X] {U : Set X} (hU : IsClopen U)
     (hUc : ¬IsCompact U) {ε : ℝ} (hε : 0 < ε) :
@@ -154,8 +159,8 @@ theorem _root_.IsClopen.exists_nat_partition_of_not_isCompact {X : Type u} [Pseu
       exact mem_image_of_mem c hx
     exact mem_iUnion.2 ⟨k, hk.symm, hx⟩
 
-/-- **Zero-dimensional Polish spaces embed as closed subsets of Baire space.** Every
-zero-dimensional Polish space admits a closed embedding into `ℕ → ℕ`. -/
+/-- *Zero-dimensional Polish spaces embed as closed subsets of Baire space.* Every
+zero-dimensional Polish space admits a closed embedding into $`\mathbb{N} \to \mathbb{N}`. -/
 theorem exists_isClosedEmbedding_nat_nat {X : Type*} [TopologicalSpace X] [PolishSpace X]
     [ZeroDimensionalSpace X] :
     ∃ f : X → ℕ → ℕ, IsClosedEmbedding f := by
@@ -189,8 +194,8 @@ theorem exists_isClosedEmbedding_nat_nat {X : Type*} [TopologicalSpace X] [Polis
     refine ⟨z, tendsto_nhds_unique ((hcont.tendsto z).comp hz) ?_⟩
     simpa [Function.comp_def] using hy
 
-/-- **Closed subspaces of Baire space.** A topological space admits a closed embedding into
-Baire space `ℕ → ℕ` if and only if it is a zero-dimensional Polish space. -/
+/-- *Closed subspaces of Baire space.* A topological space admits a closed embedding into
+Baire space $`\mathbb{N} \to \mathbb{N}` if and only if it is a zero-dimensional Polish space. -/
 theorem exists_isClosedEmbedding_baire_iff (X : Type*) [TopologicalSpace X] :
     (∃ f : X → ℕ → ℕ, IsClosedEmbedding f) ↔ PolishSpace X ∧ ZeroDimensionalSpace X := by
   refine ⟨fun ⟨f, hf⟩ => ⟨hf.polishSpace, ?_⟩, fun ⟨_, _⟩ => exists_isClosedEmbedding_nat_nat⟩

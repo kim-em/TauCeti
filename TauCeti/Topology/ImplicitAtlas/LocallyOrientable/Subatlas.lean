@@ -17,16 +17,16 @@ set_option doc.verso true
 Local orientability of an implicit atlas ({name}`TauCeti.ImplicitAtlas.IsLocallyOrientable`) is a
 condition at the regular zeros of each thickening $`X_I` separately: every element of $`\Gamma_I`
 fixing such a point $`x` acts on the local orientation line $`o_x` by the sign of its determinant on
-the obstruction space $`E_I`. The relabelling $`\operatorname{relabel}(\mathcal{A}, f, h)` of an atlas along an embedding
-$`f : A' \hookrightarrow A` of index sets has, at a finite $`I \subseteq A'`, the thickening
-$`X_{f I}`, the regular locus $`X_{f I}^{\mathrm{reg}}`, the same zero set, and the group
-$`\prod_{\alpha \in I} \Gamma_{f \alpha}` acting through the relabelling isomorphism onto
-$`\Gamma_{f I}`; its obstruction space $`\prod_{\alpha \in I} E_{f \alpha}` is $`E_{f I}`
-relabelled, on which an element acts with the same determinant. So the condition for the relabelled
-atlas at $`I` is the condition for $`\mathcal{A}` at $`f I`, and local orientability passes to
-relabellings ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`) and in particular to
-subatlases ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`), such as the finite
-subatlases of an atlas on a compact space
+the obstruction space $`E_I`. The relabelling $`\operatorname{relabel}(\mathcal{A}, f, h)` of an
+atlas along an embedding $`f : A' \hookrightarrow A` of index sets has, at a finite
+$`I \subseteq A'`, the thickening $`X_{f I}`, the regular locus $`X_{f I}^{\mathrm{reg}}`, the same
+zero set, and the group $`\prod_{\alpha \in I} \Gamma_{f \alpha}` acting through the relabelling
+isomorphism onto $`\Gamma_{f I}`; its obstruction space $`\prod_{\alpha \in I} E_{f \alpha}` is
+$`E_{f I}` relabelled, on which an element acts with the same determinant. So the condition for the
+relabelled atlas at $`I` is the condition for $`\mathcal{A}` at $`f I`, and local orientability
+passes to relabellings ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.relabel`) and in
+particular to subatlases ({forward}`TauCeti.ImplicitAtlas.IsLocallyOrientable.restrict`), such as
+the finite subatlases of an atlas on a compact space
 ({name}`TauCeti.ImplicitAtlas.exists_finset_iUnion_footprint_eq_univ`). The virtual cochain complex
 and the virtual fundamental class of a compact locally orientable atlas are built from a finite
 subatlas (Pardon, Definition 5.1.1), and comparing two finite subatlases compares two locally

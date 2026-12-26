@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.MetricSpace.Bounded
 public import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Locally Lipschitz functions with compact support
 

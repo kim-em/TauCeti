@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.CATZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic segments in CAT(0) spaces
 
 This file derives Busemann convexity from the CAT(0) comparison inequality
-`TauCeti.IsGeodesicSegment.dist_sq_le`: for two geodesic segments and `t ∈ [0, 1]`, the distance
-between their points at time `t` is at most the convex combination `(1 - t) d(x, x') + t d(y, y')`
-of the distances between their endpoints. Consequently two geodesic segments with the same
-endpoints are at distance `0` at each time `t ∈ [0, 1]`, so in a CAT(0) metric space they agree
-on `[0, 1]`. For two geodesic lines, that is isometries `c, c' : ℝ → X`, Busemann convexity says
-that `t ↦ d(c t, c' t)` is a convex function on `ℝ`.
+{name}`TauCeti.IsGeodesicSegment.dist_sq_le`: for two geodesic segments and $`t \in [0, 1]`, the
+distance between their points at time $`t` is at most the convex combination
+$`(1 - t)\, d(x, x') + t\, d(y, y')` of the distances between their endpoints. Consequently two
+geodesic segments with the same endpoints are at distance $`0` at each time $`t \in [0, 1]`, so in a
+CAT(0) metric space they agree on $`[0, 1]`. For two geodesic lines, that is isometries
+$`c, c' : \mathbb{R} \to X`, Busemann convexity says that $`t \mapsto d(c t, c' t)` is a convex
+function on $`\mathbb{R}`.
 
 ## Main statements
 
-* `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace`: Busemann convexity, for `t ∈ [0, 1]`.
-* `TauCeti.IsGeodesicSegment.dist_eq_zero_of_isCATZeroSpace`: two geodesic segments with the same
-  endpoints are at distance `0` at each time `t ∈ [0, 1]`.
-* `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`: two geodesic segments with the same
-  endpoints in a CAT(0) metric space agree on `[0, 1]`.
-* `Isometry.convexOn_dist_of_isCATZeroSpace`: the distance `t ↦ d(c t, c' t)` between two
-  geodesic lines `c, c' : ℝ → X` is a convex function on `ℝ`.
+* {forward}`TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace`: Busemann convexity, for
+  $`t \in [0, 1]`.
+* {forward}`TauCeti.IsGeodesicSegment.dist_eq_zero_of_isCATZeroSpace`: two geodesic segments with
+  the same endpoints are at distance $`0` at each time $`t \in [0, 1]`.
+* {forward}`TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`: two geodesic segments with the same
+  endpoints in a CAT(0) metric space agree on $`[0, 1]`.
+* {forward}`Isometry.convexOn_dist_of_isCATZeroSpace`: the distance $`t \mapsto d(c t, c' t)`
+  between two geodesic lines $`c, c' : \mathbb{R} \to X` is a convex function on $`\mathbb{R}`.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390; Cor 2.5 and (2.6), p. 7 (page numbers of the author's preprint on his web page).
 -/
@@ -43,8 +48,9 @@ open Set
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X]
 
-/-- Busemann convexity for two geodesic segments `γ` from `x` to `y` and `σ` from `x` to `y'`
-with a common start: `dist (γ t) (σ t) ≤ t * dist y y'` for `t ∈ [0, 1]`. -/
+/-- Busemann convexity for two geodesic segments {lean}`γ` from {lean}`x` to {lean}`y` and {lean}`σ`
+from {lean}`x` to {lean}`y'` with a common start: {lean}`dist (γ t) (σ t) ≤ t * dist y y'` for
+$`t \in [0, 1]`. -/
 private theorem IsGeodesicSegment.dist_le_mul_of_isCATZeroSpace {γ σ : ℝ → X} {x y y' : X}
     (hγ : IsGeodesicSegment γ x y) (hσ : IsGeodesicSegment σ x y') {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : dist (γ t) (σ t) ≤ t * dist y y' := by
@@ -59,9 +65,9 @@ private theorem IsGeodesicSegment.dist_le_mul_of_isCATZeroSpace {γ σ : ℝ →
     nlinarith
   exact (pow_le_pow_iff_left₀ dist_nonneg (mul_nonneg ht.1 dist_nonneg) two_ne_zero).1 hsq
 
-/-- **Busemann convexity of a CAT(0) space.** For geodesic segments `γ` from `x` to `y` and `σ`
-from `x'` to `y'` and `t ∈ [0, 1]`, `d(γ t, σ t) ≤ (1 - t) d(x, x') + t d(y, y')`
-(Sturm, Cor 2.5, (2.6), p. 7). -/
+/-- *Busemann convexity of a CAT(0) space.* For geodesic segments {lean}`γ` from {lean}`x` to
+{lean}`y` and {lean}`σ` from {lean}`x'` to {lean}`y'` and $`t \in [0, 1]`,
+$`d(\gamma t, \sigma t) \le (1 - t) d(x, x') + t d(y, y')` (Sturm, Cor 2.5, (2.6), p. 7). -/
 theorem IsGeodesicSegment.dist_le_of_isCATZeroSpace {γ σ : ℝ → X} {x y x' y' : X}
     (hγ : IsGeodesicSegment γ x y) (hσ : IsGeodesicSegment σ x' y') {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : dist (γ t) (σ t) ≤ (1 - t) * dist x x' + t * dist y y' := by
@@ -72,15 +78,15 @@ theorem IsGeodesicSegment.dist_le_of_isCATZeroSpace {γ σ : ℝ → X} {x y x' 
   simp only [sub_sub_cancel] at h2
   linarith [dist_triangle (γ t) (ρ t) (σ t)]
 
-/-- Two geodesic segments with the same endpoints in a CAT(0) space are at distance `0` at each
-time `t ∈ [0, 1]`. -/
+/-- Two geodesic segments with the same endpoints in a CAT(0) space are at distance $`0` at each
+time $`t \in [0, 1]`. -/
 theorem IsGeodesicSegment.dist_eq_zero_of_isCATZeroSpace {γ γ' : ℝ → X} {x y : X}
     (h : IsGeodesicSegment γ x y) (h' : IsGeodesicSegment γ' x y) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : dist (γ t) (γ' t) = 0 :=
   le_antisymm (by simpa using h.dist_le_of_isCATZeroSpace h' ht) dist_nonneg
 
-/-- **Uniqueness of geodesic segments in a CAT(0) space.** Two geodesic segments with the same
-endpoints in a CAT(0) metric space agree on `[0, 1]`. -/
+/-- *Uniqueness of geodesic segments in a CAT(0) space.* Two geodesic segments with the same
+endpoints in a CAT(0) metric space agree on $`[0, 1]`. -/
 theorem IsGeodesicSegment.eqOn_of_isCATZeroSpace {X : Type*} [MetricSpace X] [IsCATZeroSpace X]
     {γ γ' : ℝ → X} {x y : X} (h : IsGeodesicSegment γ x y) (h' : IsGeodesicSegment γ' x y) :
     EqOn γ γ' (Icc 0 1) := fun _ ht ↦
@@ -92,8 +98,9 @@ open Set TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X]
 
-/-- **The distance between two geodesic lines is convex.** In a CAT(0) space, for geodesic lines
-`c, c' : ℝ → X` (isometries), the function `t ↦ d(c t, c' t)` is convex on `ℝ`. -/
+/-- *The distance between two geodesic lines is convex.* In a CAT(0) space, for geodesic lines
+$`c, c' : \mathbb{R} \to X` (isometries), the function $`t \mapsto d(c t, c' t)` is convex on
+$`\mathbb{R}`. -/
 theorem Isometry.convexOn_dist_of_isCATZeroSpace {c c' : ℝ → X} (hc : Isometry c)
     (hc' : Isometry c') : ConvexOn ℝ univ fun t ↦ dist (c t) (c' t) := by
   refine ⟨convex_univ, fun x _ y _ a b ha hb hab ↦ ?_⟩

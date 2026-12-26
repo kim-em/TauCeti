@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Gluing
 public import Mathlib.Topology.MetricSpace.ProperSpace
 import TauCeti.Data.Nat.Recursion
 
+set_option doc.verso true
+
 /-!
 # Metric inductive limits
 
@@ -23,7 +25,7 @@ this gives the unique isometric equivalence that agrees with the given embedding
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 5.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -99,7 +101,7 @@ theorem toInductiveLimit_basepoint (p : ∀ n, X n) (hp : ∀ n, f n (p n) = p (
     exact (toInductiveLimit_apply_succ I n (p n)).trans ih
 
 /-- The distance from a stage point to the inductive-limit basepoint equals its distance to
-the basepoint `p n` in its own stage. -/
+the basepoint {lean}`p n` in its own stage. -/
 theorem dist_toInductiveLimit_basepoint
     (p : ∀ n, X n) (hp : ∀ n, f n (p n) = p (n + 1)) (n : ℕ) (x : X n) :
     dist (toInductiveLimit I n x) (toInductiveLimit I 0 (p 0)) = dist x (p n) := by

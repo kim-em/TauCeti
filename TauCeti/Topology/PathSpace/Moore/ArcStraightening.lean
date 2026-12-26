@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Topology.PathSpace.BrokenPath
 public import TauCeti.Topology.PathSpace.Moore.Sampling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening the arcs of sampled Moore paths
 
-The straightening homotopy `TauCeti.straightenArcs ρ r f` from a path `f : C(I, X)` to its broken
-path `TauCeti.brokenPath ρ r f` through the vertices `f (i/r)`, for a path interpolation `ρ` on a
-set `U` of pairs of points, is constructed in `TauCeti.Topology.PathSpace.BrokenPath`. This file
-applies it to Moore paths.
+The straightening homotopy $`\operatorname{straightenArcs}(\rho, r, f)` from a path $`f : C(I, X)`
+to its broken path $`\operatorname{brokenPath}(\rho, r, f)` through the vertices $`f(i/r)`, for a
+path interpolation $`\rho` on a set $`U` of pairs of points, is constructed in
+{module}`TauCeti.Topology.PathSpace.BrokenPath`. This file applies it to Moore paths.
 
-For Moore paths the construction is applied to the reparametrization `γ.toUnitPath` to the unit
-interval and the duration is kept: `TauCeti.MoorePath.arcStraightening` is a homotopy, on the
-Moore paths whose arcs lie in `U`, from the inclusion to the broken paths of the same duration,
-through Moore paths with the same end points, duration and sampled vertices. It restricts to free
-Moore loops (`TauCeti.MooreFreeLoopSpace.arcStraightening`). For a compact family of Moore paths
-in a pseudometric space and an entourage `U`, every sufficiently fine subdivision has arcs within
-`U` (`TauCeti.MoorePath.exists_subset_arcsWithin`).
+For Moore paths the construction is applied to the reparametrization
+{name}`TauCeti.MoorePath.toUnitPath` of $`\gamma` to the unit interval and the duration is kept:
+{forward}`TauCeti.MoorePath.arcStraightening` is a homotopy, on the Moore paths whose arcs lie in
+$`U`, from the inclusion to the broken paths of the same duration, through Moore paths with the same
+end points, duration and sampled vertices. It restricts to free
+Moore loops ({forward}`TauCeti.MooreFreeLoopSpace.arcStraightening`). For a compact family of Moore
+paths in a pseudometric space and an entourage $`U`, every sufficiently fine subdivision has arcs
+within $`U` ({forward}`TauCeti.MoorePath.exists_subset_arcsWithin`).
 
 In the finite-dimensional approximation of the free loop space of a Riemannian manifold by broken
 geodesics, the interpolating paths are the minimizing geodesics between points closer than the
@@ -32,27 +36,28 @@ reparametrization at unit speed is a separate step.
 
 ## Main definitions
 
-* `TauCeti.MoorePath.arcsWithin U r`: the Moore paths whose `r` arcs lie in `U`.
-* `TauCeti.MoorePath.arcStraightening`, `TauCeti.MooreFreeLoopSpace.arcStraightening`: the
-  homotopies of Moore paths and of free Moore loops from the inclusion to the broken paths.
+* {forward}`TauCeti.MoorePath.arcsWithin` $`U` $`r`: the Moore paths whose $`r` arcs lie in $`U`.
+* {forward}`TauCeti.MoorePath.arcStraightening`,
+  {forward}`TauCeti.MooreFreeLoopSpace.arcStraightening`: the homotopies of Moore paths and of free
+  Moore loops from the inclusion to the broken paths.
 
 ## Main results
 
-* `TauCeti.MoorePath.sample_arcStraighteningMap`: the homotopy fixes the sampled vertices.
-* `TauCeti.MoorePath.arcStraighteningMap_constOfLength`,
-  `TauCeti.MooreFreeLoopSpace.arcStraighteningMap_constOfLength`: the homotopy is stationary at a
-  constant path or loop.
-* `TauCeti.MoorePath.exists_subset_arcsWithin`: compact families are finely subdivided into arcs
-  within an entourage.
-* `TauCeti.MooreFreeLoopSpace.exists_subset_arcsWithin_mapsTo_sample_cyclicDistanceCut`: compact
-  families of free loops are finely subdivided into arcs of small radius and sampled into the
-  distance cuts.
+* {forward}`TauCeti.MoorePath.sample_arcStraighteningMap`: the homotopy fixes the sampled vertices.
+* {forward}`TauCeti.MoorePath.arcStraighteningMap_constOfLength`,
+  {forward}`TauCeti.MooreFreeLoopSpace.arcStraighteningMap_constOfLength`: the homotopy is
+  stationary at a constant path or loop.
+* {forward}`TauCeti.MoorePath.exists_subset_arcsWithin`: compact families are finely subdivided into
+  arcs within an entourage.
+* {forward}`TauCeti.MooreFreeLoopSpace.exists_subset_arcsWithin_mapsTo_sample_cyclicDistanceCut`:
+  compact families of free loops are finely subdivided into arcs of small radius and sampled into
+  the distance cuts.
 
 ## References
 
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.3.
 -/
@@ -73,7 +78,8 @@ namespace MoorePath
 variable {ρ : X × X → C(I, X)} {U : Set (X × X)} {r : ℕ}
 
 variable (U r) in
-/-- The Moore paths whose reparametrization to the unit interval has its `r` arcs within `U`. -/
+/-- The Moore paths whose reparametrization to the unit interval has its {lean}`r` arcs within
+{lean}`U`. -/
 def arcsWithin : Set (MoorePath X) :=
   {γ | ArcsWithin U r γ.toUnitPath}
 
@@ -81,13 +87,13 @@ def arcsWithin : Set (MoorePath X) :=
 theorem mem_arcsWithin {γ : MoorePath X} : γ ∈ arcsWithin U r ↔ ArcsWithin U r γ.toUnitPath :=
   Iff.rfl
 
-/-- A constant Moore path has its `r` arcs within `U` as soon as `U` contains the diagonal pair of
-its point. -/
+/-- A constant Moore path has its {lean}`r` arcs within {lean}`U` as soon as {lean}`U` contains the
+diagonal pair of its point. -/
 theorem constOfLength_mem_arcsWithin {x : X} (hx : (x, x) ∈ U) (L : ℝ≥0) :
     constOfLength x L ∈ arcsWithin U r :=
   mem_arcsWithin.2 fun _ _ _ ↦ by simpa using hx
 
-/-- The straightening of a Moore path of length zero whose arcs lie in `U` is constant at its
+/-- The straightening of a Moore path of length zero whose arcs lie in {lean}`U` is constant at its
 start point. -/
 private theorem straightenArcs_toUnitPath_of_length_eq_zero (hρ : IsPathInterpolation ρ U)
     {γ : MoorePath X} (hγ : ArcsWithin U r γ.toUnitPath) (hr : 0 < r) (h : γ.length = 0)
@@ -111,8 +117,9 @@ private theorem straightenArcsUnit_apply (hρ : IsPathInterpolation ρ U) (hr : 
     straightenArcsUnit hρ hr ((t, γ), s) = straightenArcs ρ r (γ : MoorePath X).toUnitPath t s :=
   (rfl)
 
-/-- The straightening homotopy of Moore paths whose arcs lie in `U`: at time `t` the Moore path
-of the same length as `γ` running along `straightenArcs ρ r γ.toUnitPath t`. -/
+/-- The straightening homotopy of Moore paths whose arcs lie in {lean}`U`: at time $`t` the Moore
+path of the same length as $`\gamma` running along
+$`\operatorname{straightenArcs}(\rho, r, \operatorname{toUnitPath}(\gamma), t)`. -/
 def arcStraighteningMap (hρ : IsPathInterpolation ρ U) (hr : 0 < r) :
     C(I × arcsWithin U r, MoorePath X) where
   toFun p := (ofUnitPath ((straightenArcsUnit hρ hr).curry p)).rescale (p.2 : MoorePath X).length
@@ -177,7 +184,7 @@ theorem sample_arcStraighteningMap (t : I) (γ : arcsWithin U r) :
   rw [sample_eq_toUnitPath_arcPoint, sample_eq_toUnitPath_arcPoint, toUnitPath_arcStraighteningMap,
     straightenArcs_arcPoint_zero hρ γ.property i.isLt]
 
-/-- The broken path through the sampled vertices of a Moore path whose arcs lie in `U`, of the
+/-- The broken path through the sampled vertices of a Moore path whose arcs lie in {lean}`U`, of the
 same length. -/
 def brokenPathMap : C(arcsWithin U r, MoorePath X) :=
   (arcStraighteningMap hρ hr).comp ⟨fun γ ↦ (1, γ), by fun_prop⟩
@@ -198,7 +205,7 @@ theorem toUnitPath_brokenPathMap (γ : arcsWithin U r) (s : I) :
     (brokenPathMap hρ hr γ).toUnitPath s = brokenPath ρ r (γ : MoorePath X).toUnitPath s := by
   rw [brokenPathMap_apply, toUnitPath_arcStraighteningMap, straightenArcs_one]
 
-/-- **Straightening the arcs of Moore paths**: on the Moore paths whose arcs lie in `U`, a
+/-- *Straightening the arcs of Moore paths*: on the Moore paths whose arcs lie in {lean}`U`, a
 homotopy from the inclusion to the broken paths through the sampled vertices, through Moore paths
 of the same length, end points and sampled vertices. -/
 def arcStraightening :
@@ -212,7 +219,7 @@ theorem arcStraightening_apply (t : I) (γ : arcsWithin U r) :
     arcStraightening hρ hr (t, γ) = arcStraighteningMap hρ hr (t, γ) :=
   (rfl)
 
-/-- **The straightening homotopy is stationary at a constant Moore path**: the interpolating path
+/-- *The straightening homotopy is stationary at a constant Moore path*: the interpolating path
 from a point to itself is constant, so straightening the arcs of a constant path changes nothing. -/
 @[simp]
 theorem arcStraighteningMap_constOfLength {x : X} (hx : (x, x) ∈ U) (L : ℝ≥0) (t : I) :
@@ -230,8 +237,8 @@ namespace MooreFreeLoopSpace
 variable {ρ : X × X → C(I, X)} {U : Set (X × X)} {r : ℕ}
 
 variable (U r) in
-/-- The free Moore loops whose reparametrization to the unit interval has its `r` arcs within
-`U`. -/
+/-- The free Moore loops whose reparametrization to the unit interval has its {lean}`r` arcs within
+{lean}`U`. -/
 def arcsWithin : Set (MooreFreeLoopSpace X) :=
   toMoorePath ⁻¹' MoorePath.arcsWithin U r
 
@@ -240,29 +247,29 @@ theorem mem_arcsWithin {γ : MooreFreeLoopSpace X} :
     γ ∈ arcsWithin U r ↔ ArcsWithin U r γ.toMoorePath.toUnitPath :=
   Iff.rfl
 
-/-- A constant free loop has its `r` arcs within `U` as soon as `U` contains the diagonal pair of
-its point. -/
+/-- A constant free loop has its {lean}`r` arcs within {lean}`U` as soon as {lean}`U` contains the
+diagonal pair of its point. -/
 theorem constOfLength_toFreeLoop_mem_arcsWithin {x : X} (hx : (x, x) ∈ U) (L : ℝ≥0) :
     (MooreLoopSpace.constOfLength x L).toFreeLoop ∈ arcsWithin U r :=
   mem_arcsWithin.2 fun _ _ _ ↦ by simpa using hx
 
-/-- The consecutive closed sampled vertices of a free Moore loop whose `r` arcs lie in `U` form
-pairs in `U`. -/
+/-- The consecutive closed sampled vertices of a free Moore loop whose {lean}`r` arcs lie in
+{lean}`U` form pairs in {lean}`U`. -/
 theorem closedSample_mem_of_mem_arcsWithin {γ : MooreFreeLoopSpace X} (hγ : γ ∈ arcsWithin U r)
     (i : Fin r) : (γ.closedSample r i.castSucc, γ.closedSample r i.succ) ∈ U := by
   rw [closedSample_eq_toUnitPath γ i.pos, closedSample_eq_toUnitPath γ i.pos, Fin.val_castSucc,
     Fin.val_succ, ← unitInterval.arcPoint_one]
   exact mem_arcsWithin.1 hγ i i.isLt 1
 
-/-- Each sampled vertex of a free Moore loop whose `n + 1` arcs lie in `U` forms a pair in `U`
-with the preceding one, the last vertex preceding the first. -/
+/-- Each sampled vertex of a free Moore loop whose $`n + 1` arcs lie in {lean}`U` forms a pair in
+{lean}`U` with the preceding one, the last vertex preceding the first. -/
 theorem sample_sub_one_mem_of_mem_arcsWithin {n : ℕ} {γ : MooreFreeLoopSpace X}
     (hγ : γ ∈ arcsWithin U (n + 1)) (i : Fin (n + 1)) :
     (γ.toMoorePath.sample (n + 1) (i - 1), γ.toMoorePath.sample (n + 1) i) ∈ U := by
   have h := closedSample_mem_of_mem_arcsWithin hγ (i - 1)
   rwa [closedSample_castSucc, closedSample_succ, sub_add_cancel] at h
 
-/-- A free Moore loop whose arcs lie in `U`, as a Moore path whose arcs lie in `U`. -/
+/-- A free Moore loop whose arcs lie in {lean}`U`, as a Moore path whose arcs lie in {lean}`U`. -/
 def toArcsWithin (γ : arcsWithin U r) : MoorePath.arcsWithin U r :=
   ⟨(γ : MooreFreeLoopSpace X).toMoorePath, MoorePath.mem_arcsWithin.2 (mem_arcsWithin.1 γ.property)⟩
 
@@ -277,7 +284,7 @@ theorem continuous_toArcsWithin : Continuous (toArcsWithin : arcsWithin U r → 
 
 variable (hρ : IsPathInterpolation ρ U) (hr : 0 < r)
 
-/-- The straightening homotopy of free Moore loops whose arcs lie in `U`; it keeps the loops
+/-- The straightening homotopy of free Moore loops whose arcs lie in {lean}`U`; it keeps the loops
 closed because it fixes the end points. -/
 def arcStraighteningMap : C(I × arcsWithin U r, MooreFreeLoopSpace X) where
   toFun p := ⟨MoorePath.arcStraighteningMap hρ hr (p.1, toArcsWithin p.2), by
@@ -300,7 +307,8 @@ theorem basepoint_arcStraighteningMap (t : I) (γ : arcsWithin U r) :
   rw [← source_toMoorePath]
   simp
 
-/-- The broken loop through the sampled vertices of a free Moore loop whose arcs lie in `U`. -/
+/-- The broken loop through the sampled vertices of a free Moore loop whose arcs lie in {lean}`U`.
+-/
 def brokenPathMap : C(arcsWithin U r, MooreFreeLoopSpace X) :=
   (arcStraighteningMap hρ hr).comp ⟨fun γ ↦ (1, γ), by fun_prop⟩
 
@@ -310,8 +318,8 @@ theorem toMoorePath_brokenPathMap (γ : arcsWithin U r) :
       MoorePath.brokenPathMap hρ hr (toArcsWithin γ) :=
   (rfl)
 
-/-- **Straightening the arcs of free Moore loops**: on the free Moore loops whose arcs lie in
-`U`, a homotopy from the inclusion to the broken loops through the sampled vertices. -/
+/-- *Straightening the arcs of free Moore loops*: on the free Moore loops whose arcs lie in
+{lean}`U`, a homotopy from the inclusion to the broken loops through the sampled vertices. -/
 def arcStraightening :
     ContinuousMap.Homotopy (ContinuousMap.subtypeVal _) (brokenPathMap hρ hr) where
   toContinuousMap := arcStraighteningMap hρ hr
@@ -343,9 +351,10 @@ namespace MoorePath
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- **Compact families have fine subdivisions with arcs within an entourage.** For a compact
-family `K` of Moore paths and a neighbourhood `U` of the diagonal in the uniformity, there is
-`N > 0` such that every Moore path of `K` has its `r` arcs within `U`, for every `r ≥ N`. -/
+/-- *Compact families have fine subdivisions with arcs within an entourage.* For a compact family
+{lean}`K` of Moore paths and a neighbourhood {lean}`U` of the diagonal in the uniformity, there is
+$`N > 0` such that every Moore path of {lean}`K` has its $`r` arcs within {lean}`U`, for every
+$`r \ge N`. -/
 theorem exists_subset_arcsWithin {K : Set (MoorePath X)} (hK : IsCompact K) {U : Set (X × X)}
     (hU : U ∈ uniformity X) : ∃ N : ℕ, 0 < N ∧ ∀ r ≥ N, K ⊆ arcsWithin U r := by
   obtain ⟨ε, hε, hεU⟩ := Metric.mem_uniformity_dist.1 hU
@@ -363,18 +372,19 @@ namespace MooreFreeLoopSpace
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The samples of a free Moore loop whose `n + 1` arcs are shorter than `r` are at distance less
-than `r` from the preceding ones, the last one preceding the first one. -/
+/-- The samples of a free Moore loop whose $`n + 1` arcs are shorter than {lean}`r` are at distance
+less than {lean}`r` from the preceding ones, the last one preceding the first one. -/
 theorem dist_sample_sub_one_lt_of_mem_arcsWithin {n : ℕ} {r : ℝ} {γ : MooreFreeLoopSpace X}
     (hγ : γ ∈ arcsWithin {p : X × X | dist p.1 p.2 < r} (n + 1)) (i : Fin (n + 1)) :
     dist (γ.toMoorePath.sample (n + 1) i) (γ.toMoorePath.sample (n + 1) (i - 1)) < r := by
   rw [dist_comm]
   exact sample_sub_one_mem_of_mem_arcsWithin hγ i
 
-/-- **Fine samplings of compact families of free loops.** For a compact family `K` of free Moore
-loops, `r > 0` and `ε > 0` there is `N` such that for every `n ≥ N` the `n + 1` arcs of every loop
-of `K` lie within distance `r` of their initial vertices, and the sampling at `n + 1` times maps `K`
-into the distance cut with any cut-offs `δ i ≥ ε`. -/
+/-- *Fine samplings of compact families of free loops.* For a compact family {lean}`K` of free Moore
+loops, $`r > 0` and $`\varepsilon > 0` there is $`N` such that for every $`n \ge N` the $`n + 1`
+arcs of every loop of {lean}`K` lie within distance {lean}`r` of their initial vertices, and the
+sampling at $`n + 1` times maps {lean}`K` into the distance cut with any cut-offs
+$`\delta i \ge \varepsilon`. -/
 theorem exists_subset_arcsWithin_mapsTo_sample_cyclicDistanceCut {K : Set (MooreFreeLoopSpace X)}
     (hK : IsCompact K) {r : ℝ} (hr : 0 < r) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, K ⊆ arcsWithin {p : X × X | dist p.1 p.2 < r} (n + 1) ∧

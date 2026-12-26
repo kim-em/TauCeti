@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions on `ℝ` injective modulo a period
+# Functions on $`\mathbb{R}` injective modulo a period
 
-A function `γ : ℝ → α` is injective modulo `T` when `γ s = γ t` only if `s - t` is an integer
-multiple of `T`, as for a closed curve without self-intersections parametrized with period `T`.
-Such a function separates parameters less than `T` apart, and, when continuous into a metric
-space, separates them by a uniform distance on compact sets of starting parameters.
+A function $`\gamma : \mathbb{R} \to \alpha` is injective modulo $`T` when $`\gamma s = \gamma t`
+only if $`s - t` is an integer multiple of $`T`, as for a closed curve without self-intersections
+parametrized with period $`T`. Such a function separates parameters less than $`T` apart, and, when
+continuous into a metric space, separates them by a uniform distance on compact sets of starting
+parameters.
 
 ## Main results
 
-* `TauCeti.apply_ne_apply_add`: a function injective modulo `T` takes different values at
-  parameters strictly between `0` and `T` apart.
-* `TauCeti.exists_pos_le_dist_apply_add`: a continuous function injective modulo `T` moves a
-  definite distance over parameter differences in `[δ, T - δ]`, uniformly over starting parameters
-  in a compact set.
-* `TauCeti.exists_pos_le_dist_apply_add_uncurry`: the same uniformly along a continuous family of
-  such functions, over a compact set of times.
+* {forward}`TauCeti.apply_ne_apply_add`: a function injective modulo $`T` takes different values at
+  parameters strictly between $`0` and $`T` apart.
+* {forward}`TauCeti.exists_pos_le_dist_apply_add`: a continuous function injective modulo $`T` moves
+  a definite distance over parameter differences in $`[\delta, T - \delta]`, uniformly over starting
+  parameters in a compact set.
+* {forward}`TauCeti.exists_pos_le_dist_apply_add_uncurry`: the same uniformly along a continuous
+  family of such functions, over a compact set of times.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TauCeti
 
 variable {α : Type*} {γ : ℝ → α} {T : ℝ}
 
-/-- A function injective modulo `T` takes different values at parameters strictly between `0` and
-`T` apart. -/
+/-- A function injective modulo {lean}`T` takes different values at parameters strictly between $`0`
+and {lean}`T` apart. -/
 theorem apply_ne_apply_add (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T) {t h : ℝ}
     (hh : 0 < h) (hhT : h < T) : γ t ≠ γ (t + h) := fun heq ↦ by
   obtain ⟨k, hk⟩ := hinj _ _ heq
@@ -46,9 +50,10 @@ theorem apply_ne_apply_add (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t +
   · have : (k : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hk0
     nlinarith
 
-/-- A continuous family `Γ t` of functions into a metric space, each injective modulo `T` for `t`
-in a compact set `k`, moves a definite distance over parameter differences in `[δ, T - δ]`,
-uniformly over the times `t ∈ k` and over starting parameters in a compact set. -/
+/-- A continuous family $`\Gamma t` of functions into a metric space, each injective modulo
+{lean}`T` for $`t` in a compact set {lean}`k`, moves a definite distance over parameter differences
+in $`[\delta, T - \delta]`, uniformly over the times $`t \in k` and over starting parameters in a
+compact set. -/
 theorem exists_pos_le_dist_apply_add_uncurry [MetricSpace α] {β : Type*} [TopologicalSpace β]
     {Γ : β → ℝ → α} (hΓ : Continuous (uncurry Γ)) {k : Set β} (hk : IsCompact k)
     (hinj : ∀ t ∈ k, ∀ s s', Γ t s = Γ t s' → ∃ n : ℤ, s = s' + n * T) {s : Set ℝ}
@@ -68,9 +73,9 @@ theorem exists_pos_le_dist_apply_add_uncurry [MetricSpace α] {β : Type*} [Topo
   have hd₂ : p.2.2 ≤ T - δ := hp.2.2.2
   exact apply_ne_apply_add (hinj p.1 hp.1) (by linarith) (by linarith) heq.symm
 
-/-- A continuous function into a metric space, injective modulo `T`, moves a definite distance
-over parameter differences in `[δ, T - δ]`, uniformly over starting parameters in a compact
-set. -/
+/-- A continuous function into a metric space, injective modulo {lean}`T`, moves a definite distance
+over parameter differences in $`[\delta, T - \delta]`, uniformly over starting parameters in a
+compact set. -/
 theorem exists_pos_le_dist_apply_add [MetricSpace α] (hγ : Continuous γ)
     (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T) {s : Set ℝ} (hs : IsCompact s) {δ : ℝ}
     (hδ : 0 < δ) : ∃ η > 0, ∀ a ∈ s, ∀ d ∈ Icc δ (T - δ), η ≤ dist (γ (a + d)) (γ a) := by

@@ -9,30 +9,35 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import TauCeti.Topology.Compactification.OnePoint.Map
 public import TauCeti.Topology.JordanCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-point compactification of the real line as a Jordan curve
 
-The real projective line, topologically the one-point compactification `OnePoint ℝ`, is a
+The real projective line, topologically the one-point compactification {lean}`OnePoint ℝ`, is a
 circle.  This file records the resulting homeomorphism and the corresponding Jordan-curve fact.
 They let maps on the extended real boundary be treated using the Jordan-curve API. In particular,
 a proper injective parametrization by the real line extends to a continuous injection of
-`OnePoint ℝ`, so its image together with infinity is a Jordan curve in the one-point
+{lean}`OnePoint ℝ`, so its image together with infinity is a Jordan curve in the one-point
 compactification of the ambient space.
 
 The construction uses Mathlib's stereographic homeomorphism from the one-point compactification
 of a finite-dimensional real vector space to a sphere.  The standard orthonormal basis
-`![1, Complex.I]` then identifies the resulting two-dimensional Euclidean sphere with
-`Circle`.
+{lean}`![1, Complex.I]` then identifies the resulting two-dimensional Euclidean sphere with
+{name}`Circle`.
 
 ## Main definitions
 
-* `TauCeti.onePointRealHomeomorphCircle` -- a homeomorphism from `OnePoint ℝ` to `Circle`.
+* {forward}`TauCeti.onePointRealHomeomorphCircle` -- a homeomorphism from {lean}`OnePoint ℝ` to
+  {name}`Circle`.
 
 ## Main results
 
-* `TauCeti.isJordanCurve_univ_onePoint_real` -- the whole real projective line is a Jordan curve.
-* `TauCeti.isJordanCurve_insert_infty_range_of_isProperMap` -- a proper simple real curve
+* {forward}`TauCeti.isJordanCurve_univ_onePoint_real` -- the whole real projective line is a Jordan
+  curve.
+* {forward}`TauCeti.isJordanCurve_insert_infty_range_of_isProperMap` -- a proper simple real curve
   becomes a Jordan curve after adding the point at infinity.
 -/
 
@@ -46,9 +51,9 @@ namespace TauCeti
 
 /-- The one-point compactification of the real line is homeomorphic to the circle.
 
-Mathlib's `onePointEquivSphereOfFinrankEq` realizes it as the unit sphere in two-dimensional
-Euclidean space.  The standard orthonormal basis of `ℂ` carries that sphere isometrically onto
-the unit sphere in `ℂ`, which is definitionally `Circle`. -/
+Mathlib's {name}`onePointEquivSphereOfFinrankEq` realizes it as the unit sphere in two-dimensional
+Euclidean space. The standard orthonormal basis of $`\mathbb{C}` carries that sphere isometrically
+onto the unit sphere in $`\mathbb{C}`, which is definitionally {name}`Circle`. -/
 noncomputable def onePointRealHomeomorphCircle : OnePoint ℝ ≃ₜ Circle := by
   let eL : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ :=
     Complex.orthonormalBasisOneI.repr.symm

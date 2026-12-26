@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Algebra.Group.ContinuousDiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted extension of a function from one period
 
-For `d > 0` and a homeomorphism `e` of a space `V`, a function continuous on `[0, d]` with
-`f d = e (f 0)` extends to a continuous function `g` on `ℝ` twisted by `e` along `d`, that is, with
-`g (t + d) = e (g t)`: on `[k d, k d + d]` the extension is `t ↦ e ^ k (f (t - k d))`, the power
-taken in the group of homeomorphisms of `V`. For the monodromy `e` of a flat bundle over the
-circle `ℝ / dℤ`, these are the continuous sections of the bundle, read on the universal cover.
+For $`d > 0` and a homeomorphism $`e` of a space $`V`, a function continuous on $`[0, d]` with
+$`f(d) = e(f(0))` extends to a continuous function $`g` on $`\mathbb{R}` twisted by $`e` along $`d`,
+that is, with $`g(t + d) = e(g(t))`: on $`[k d, k d + d]` the extension is
+$`t \mapsto e^k(f(t - k d))`, the power taken in the group of homeomorphisms of $`V`. For the
+monodromy $`e` of a flat bundle over the circle $`\mathbb{R} / d\mathbb{Z}`, these are the
+continuous sections of the bundle, read on the universal cover.
 
-For `c ≠ 0` and the homeomorphism `v ↦ c • v` (`Homeomorph.smulOfNeZero`) this is the extension
-twisted by the scalar `c`, with `g (t + d) = c • g t`: for `c = 1` the periodic extension, for
-`c = -1` the antiperiodic one.
+For $`c \ne 0` and the homeomorphism $`v \mapsto c \cdot v` ({name}`Homeomorph.smulOfNeZero`) this
+is the extension twisted by the scalar $`c`, with $`g (t + d) = c \cdot g t`: for $`c = 1` the
+periodic extension, for $`c = -1` the antiperiodic one.
 
 ## Main results
 
-* `TauCeti.exists_continuous_add_eq_apply_eqOn`: the extension twisted by a homeomorphism.
+* {forward}`TauCeti.exists_continuous_add_eq_apply_eqOn`: the extension twisted by a homeomorphism.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace TauCeti
 
 variable {V : Type*} [TopologicalSpace V]
 
-/-- A function continuous on `[0, d]` with `f d = e (f 0)`, where `d > 0` and `e` is a
-homeomorphism, agrees on `[0, d]` with a continuous function `g` on `ℝ` satisfying
-`g (t + d) = e (g t)`. -/
+/-- A function continuous on $`[0, d]` with {lean}`f d = e (f 0)`, where $`d > 0` and {lean}`e` is a
+homeomorphism, agrees on $`[0, d]` with a continuous function $`g` on $`\mathbb{R}` satisfying
+$`g(t + d) = e(g(t))`. -/
 theorem exists_continuous_add_eq_apply_eqOn {d : ℝ} (hd : 0 < d) (e : V ≃ₜ V) {f : ℝ → V}
     (hf : ContinuousOn f (Icc 0 d)) (hfd : f d = e (f 0)) :
     ∃ g : ℝ → V, Continuous g ∧ (∀ t, g (t + d) = e (g t)) ∧ EqOn g f (Icc 0 d) := by

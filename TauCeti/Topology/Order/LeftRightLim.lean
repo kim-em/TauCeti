@@ -8,32 +8,35 @@ module
 public import Mathlib.Topology.Algebra.Group.Order
 public import Mathlib.Topology.Order.LeftRightLim
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided limits under homeomorphisms, reflection, and right convergence
 
-Mathlib's `Function.leftLim f a` is the limit of `f` strictly to the left of `a`, with the
-fallback value `f a` when `a` is isolated on the left or no such limit exists, and
-`Function.rightLim` is its mirror image. This file records how both behave under post-composition
-with a homeomorphism, under the reflection `t ↦ -t` of an ordered additive group, along a right
-limit in a regular space, and under upper bounds on `(-∞, t]` or `(-∞, T]`. All identities hold
-unconditionally: the fallback cases match and no càdlàg hypothesis is required. Precomposition by an
-order isomorphism also preserves both one-sided limits, without any separation hypothesis on the
-target.
+Mathlib's {name}`Function.leftLim` applied to $`f` and $`a` is the limit of $`f` strictly to the
+left of $`a`, with the fallback value $`f(a)` when $`a` is isolated on the left or no such limit
+exists, and {name}`Function.rightLim` is its mirror image. This file records how both behave under
+post-composition with a homeomorphism, under the reflection $`t \mapsto -t` of an ordered additive
+group, along a right limit in a regular space, and under upper bounds on $`(-\infty, t]` or
+$`(-\infty, T]`. All identities hold unconditionally: the fallback cases match and no càdlàg
+hypothesis is required. Precomposition by an order isomorphism also preserves both one-sided limits,
+without any separation hypothesis on the target.
 
 ## Main results
 
-* `OrderIso.leftLim_comp` and `OrderIso.rightLim_comp`: one-sided limits commute with
-  precomposition by an order isomorphism.
-* `Homeomorph.leftLim_comp` and `Homeomorph.rightLim_comp`: one-sided limits commute with
-  post-composition by a homeomorphism.
-* `TauCeti.leftLim_comp_neg` and `TauCeti.rightLim_comp_neg`: reflecting the variable exchanges
-  the left and right limits.
-* `Filter.Tendsto.leftLim_nhdsGT`: if `f` converges from the right at `x` in a regular space, its
-  strict left limit also converges from the right to the same limit.
-* `TauCeti.leftLim_le_of_forall_le` and `TauCeti.upperBounds_image_Iic_subset_leftLim`: upper bounds
-  on `(-∞, t]` or `(-∞, T]` are preserved by `Function.leftLim` in any preorder with closed lower
-  rays.
+* {forward}`OrderIso.leftLim_comp` and {forward}`OrderIso.rightLim_comp`: one-sided limits commute
+  with precomposition by an order isomorphism.
+* {forward}`Homeomorph.leftLim_comp` and {forward}`Homeomorph.rightLim_comp`: one-sided limits
+  commute with post-composition by a homeomorphism.
+* {forward}`TauCeti.leftLim_comp_neg` and {forward}`TauCeti.rightLim_comp_neg`: reflecting the
+  variable exchanges the left and right limits.
+* {forward}`Filter.Tendsto.leftLim_nhdsGT`: if $`f` converges from the right at $`x` in a regular
+  space, its strict left limit also converges from the right to the same limit.
+* {forward}`TauCeti.leftLim_le_of_forall_le` and
+  {forward}`TauCeti.upperBounds_image_Iic_subset_leftLim`: upper bounds on $`(-\infty, t]` or
+  $`(-\infty, T]` are preserved by {name}`Function.leftLim` in any preorder with closed lower rays.
 -/
 
 public section
@@ -46,10 +49,10 @@ namespace OrderIso
 
 variable [LinearOrder α] [LinearOrder β] [TopologicalSpace γ]
 
-/-- **The left limit commutes with precomposition by an order isomorphism**:
-`leftLim (f ∘ e) a = leftLim f (e a)`. -/
-@[to_dual /-- **The right limit commutes with precomposition by an order isomorphism**:
-`rightLim (f ∘ e) a = rightLim f (e a)`. -/]
+/-- *The left limit commutes with precomposition by an order isomorphism*:
+{lean}`leftLim (f ∘ e) a = leftLim f (e a)`. -/
+@[to_dual /-- *The right limit commutes with precomposition by an order isomorphism*:
+{lean}`rightLim (f ∘ e) a = rightLim f (e a)`. -/]
 theorem leftLim_comp (e : α ≃o β) (f : β → γ) (a : α) :
     leftLim (f ∘ e) a = leftLim f (e a) := by
   classical
@@ -75,8 +78,8 @@ namespace Homeomorph
 
 variable [T2Space γ]
 
-/-- **The left limit commutes with a homeomorphism**: `leftLim (e ∘ f) a = e (leftLim f a)`,
-including when the left limit of `f` does not exist and both sides take the fallback value. -/
+/-- *The left limit commutes with a homeomorphism*: {lean}`leftLim (e ∘ f) a = e (leftLim f a)`,
+including when the left limit of {lean}`f` does not exist and both sides take the fallback value. -/
 theorem leftLim_comp (e : β ≃ₜ γ) (f : α → β) (a : α) :
     leftLim (fun x => e (f x)) a = e (leftLim f a) := by
   have : T2Space β := e.isEmbedding.t2Space
@@ -91,8 +94,9 @@ theorem leftLim_comp (e : β ≃ₜ γ) (f : α → β) (a : α) :
     exact hex ⟨e.symm z, by
       simpa [Function.comp_def] using (e.symm.continuous.tendsto z).comp hz⟩
 
-/-- **The right limit commutes with a homeomorphism**: `rightLim (e ∘ f) a = e (rightLim f a)`,
-including when the right limit of `f` does not exist and both sides take the fallback value. -/
+/-- *The right limit commutes with a homeomorphism*: {lean}`rightLim (e ∘ f) a = e (rightLim f a)`,
+including when the right limit of {lean}`f` does not exist and both sides take the fallback value.
+-/
 theorem rightLim_comp (e : β ≃ₜ γ) (f : α → β) (a : α) :
     rightLim (fun x => e (f x)) a = e (rightLim f a) := by
   have : T2Space β := e.isEmbedding.t2Space
@@ -114,8 +118,8 @@ namespace TauCeti
 variable {H : Type*} [AddCommGroup H] [LinearOrder H] [IsOrderedAddMonoid H] [TopologicalSpace H]
   [OrderTopology H] [ContinuousNeg H] [T2Space β]
 
-/-- **Reflection exchanges the one-sided limits**: the left limit of `t ↦ f (-t)` at `a` is the
-right limit of `f` at `-a`, including in the fallback cases. -/
+/-- *Reflection exchanges the one-sided limits*: the left limit of $`t \mapsto f (-t)` at {lean}`a`
+is the right limit of {lean}`f` at $`-a`, including in the fallback cases. -/
 theorem leftLim_comp_neg (f : H → β) (a : H) :
     leftLim (fun t => f (-t)) a = rightLim f (-a) := by
   have hmap : map Neg.neg (𝓝[<] a) = 𝓝[>] (-a) := Filter.neg_nhdsLT
@@ -133,8 +137,8 @@ theorem leftLim_comp_neg (f : H → β) (a : H) :
   · rw [rightLim_eq_of_not_tendsto _ hex, leftLim_eq_of_not_tendsto]
     exact fun ⟨y, hy⟩ => hex ⟨y, (htend y).mp hy⟩
 
-/-- **Reflection exchanges the one-sided limits**: the right limit of `t ↦ f (-t)` at `a` is the
-left limit of `f` at `-a`, including in the fallback cases. -/
+/-- *Reflection exchanges the one-sided limits*: the right limit of $`t \mapsto f (-t)` at {lean}`a`
+is the left limit of {lean}`f` at $`-a`, including in the fallback cases. -/
 theorem rightLim_comp_neg (f : H → β) (a : H) :
     rightLim (fun t => f (-t)) a = leftLim f (-a) := by
   simpa only [neg_neg] using (leftLim_comp_neg (fun t => f (-t)) (-a)).symm
@@ -145,8 +149,8 @@ section RightConvergence
 
 open Set
 
-/-- Along times approaching `x` strictly from the right, if `f` converges to `y` in a regular
-space, then its strict left limit `f.leftLim` also converges to `y`. -/
+/-- Along times approaching {lean}`x` strictly from the right, if {lean}`f` converges to {lean}`y`
+in a regular space, then its strict left limit {lean}`f.leftLim` also converges to {lean}`y`. -/
 theorem Filter.Tendsto.leftLim_nhdsGT {X Y : Type*} [LinearOrder X] [TopologicalSpace X]
     [OrderTopology X] [TopologicalSpace Y] [RegularSpace Y] {f : X → Y} {x : X} {y : Y}
     (h : Tendsto f (𝓝[>] x) (𝓝 y)) :
@@ -170,8 +174,8 @@ theorem Filter.Tendsto.leftLim_nhdsGT {X Y : Type*} [LinearOrder X] [Topological
 
 namespace TauCeti
 
-/-- An upper bound on `g` over `(-∞, t]` is preserved by its strict left limit at `t`, in any
-preorder with closed lower rays. No càdlàg hypothesis is required. -/
+/-- An upper bound on {lean}`g` over $`(-\infty, t]` is preserved by its strict left limit at
+{lean}`t`, in any preorder with closed lower rays. No càdlàg hypothesis is required. -/
 theorem leftLim_le_of_forall_le {X α : Type*} [LinearOrder X] [TopologicalSpace X]
     [OrderTopology X] [Preorder α] [TopologicalSpace α] [ClosedIicTopology α]
     {g : X → α} {t : X} {c : α} (hg : ∀ s ≤ t, g s ≤ c) :
@@ -179,8 +183,8 @@ theorem leftLim_le_of_forall_le {X α : Type*} [LinearOrder X] [TopologicalSpace
   isClosed_Iic.mem_of_mapClusterPt (mapClusterPt_leftLim g t) <|
     eventually_nhdsWithin_of_forall hg
 
-/-- Every upper bound of `g` on `(-∞, T]` is also an upper bound of `g.leftLim` on `(-∞, T]`, in
-any preorder with closed lower rays. No càdlàg hypothesis is required. -/
+/-- Every upper bound of {lean}`g` on $`(-\infty, T]` is also an upper bound of {lean}`g.leftLim` on
+$`(-\infty, T]`, in any preorder with closed lower rays. No càdlàg hypothesis is required. -/
 theorem upperBounds_image_Iic_subset_leftLim {X α : Type*} [LinearOrder X] [TopologicalSpace X]
     [OrderTopology X] [Preorder α] [TopologicalSpace α] [ClosedIicTopology α]
     (g : X → α) (T : X) :

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls form a basis of an ultrametric space
@@ -15,8 +18,8 @@ positive radius form a basis of the topology.
 
 ## Main results
 
-* `IsUltrametricDist.isTopologicalBasis_closedBall`: the closed balls of positive radius form a
-  basis of the topology.
+* {forward}`IsUltrametricDist.isTopologicalBasis_closedBall`: the closed balls of positive radius
+  form a basis of the topology.
 -/
 
 public section

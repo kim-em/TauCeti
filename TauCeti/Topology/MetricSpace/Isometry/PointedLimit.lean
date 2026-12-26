@@ -10,6 +10,8 @@ public import TauCeti.Topology.MetricSpace.Isometry.CompactLimit
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Topology.MetricSpace.PartialEquiv
 
+set_option doc.verso true
+
 /-!
 # Chart limits in pointed Hausdorff approximations
 
@@ -18,7 +20,7 @@ Hausdorff proximity constructs comparison maps from compact source charts, rathe
 assuming a relation or its surjectivity. A limiting isometric chart covers the corresponding
 ball when the source charts cover those balls. The ambient spaces and source spaces may vary.
 
-Reference: Kleiner–Lott, *Notes on Perelman's papers*, corrected 2013 version,
+Reference: Kleiner–Lott, _Notes on Perelman's papers_, corrected 2013 version,
 Theorem 41.2, Case 2.
 
 Public formalization references:

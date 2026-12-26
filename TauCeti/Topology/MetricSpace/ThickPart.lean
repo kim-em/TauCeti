@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The thick part of a group action on a metric space
 
-For a group `G` acting on a metric space `X` and a real number `ε`, the `ε`-thick part
-`TauCeti.thickPart G ε` is the set of points moved a distance at least `ε` by every nonidentity
-element of `G`. Its complement, the thin part, consists of the points moved less than `ε` by some
+For a group $`G` acting on a metric space $`X` and a real number $`\varepsilon`, the
+$`\varepsilon`-thick part {forward}`TauCeti.thickPart` of $`G` at $`\varepsilon` is the set of
+points moved a distance at least $`\varepsilon` by every nonidentity element of $`G`. Its
+complement, the thin part, consists of the points moved less than $`\varepsilon` by some
 nonidentity element. For a discrete group of isometries of a hyperbolic manifold this is the
-thick-thin decomposition, whose thick part has compact image in the quotient when the quotient
-has finite volume.
+thick-thin decomposition, whose thick part has compact image in the quotient when the quotient has
+finite volume.
 
 ## Main declarations
 
-* `TauCeti.thickPart G ε`: the points moved at least `ε` by every nonidentity element.
-* `TauCeti.isClosed_thickPart`: the thick part of an action by continuous maps is closed.
-* `TauCeti.smul_mem_thickPart_iff`: the thick part of an isometric action is invariant.
+* {forward}`TauCeti.thickPart` of $`G` at $`\varepsilon`: the points moved at least $`\varepsilon`
+  by every nonidentity element.
+* {forward}`TauCeti.isClosed_thickPart`: the thick part of an action by continuous maps is closed.
+* {forward}`TauCeti.smul_mem_thickPart_iff`: the thick part of an isometric action is invariant.
 
 ## References
 
-* Riccardo Benedetti and Carlo Petronio, *Lectures on Hyperbolic Geometry*, Universitext,
+* Riccardo Benedetti and Carlo Petronio, _Lectures on Hyperbolic Geometry_, Universitext,
   Springer, 1992, Chapter D (the thick-thin decomposition).
 -/
 
@@ -37,9 +42,9 @@ namespace TauCeti
 
 variable (G : Type*) {X : Type*} [Group G] [PseudoMetricSpace X] [MulAction G X]
 
-/-- The **`ε`-thick part** of an action on a metric space: the points moved a distance at least
-`ε` by every nonidentity element. For `0 < ε` it excludes every point with nontrivial
-stabilizer. -/
+/-- The *{lean}`ε`-thick part* of an action on a metric space: the points moved a distance at least
+{lean}`ε` by every nonidentity element. For $`0 < \varepsilon` it excludes every point with
+nontrivial stabilizer. -/
 def thickPart (ε : ℝ) : Set X :=
   {x | ∀ g : G, g ≠ 1 → ε ≤ dist (g • x) x}
 

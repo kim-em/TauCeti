@@ -8,44 +8,49 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.MetricSpace.CBBZero
 public import TauCeti.Topology.MetricSpace.Length.Midpoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison-triangle characterization of CAT(0) spaces
 
-Tau Ceti defines a CAT(0) space (`TauCeti.IsCATZeroSpace`) by the CN inequality of Bruhat and Tits
-at midpoints. The classical definition instead compares geodesic triangles with triangles in the
-Euclidean plane: a *comparison triangle* of three points `x, y, z` is a triple of points
-`x', y', z'` of `EuclideanSpace ℝ (Fin 2)` with the same three pairwise distances, and the space is
-CAT(0) when every two points on two sides of a geodesic triangle are no further apart than the
-corresponding points of the comparison triangle. This file proves that the two definitions agree on
-a geodesic space.
+Tau Ceti defines a CAT(0) space ({name}`TauCeti.IsCATZeroSpace`) by the CN inequality of Bruhat and
+Tits at midpoints. The classical definition instead compares geodesic triangles with triangles in
+the Euclidean plane: a _comparison triangle_ of three points $`x, y, z` is a triple of points
+$`x', y', z'` of {lean}`EuclideanSpace ℝ (Fin 2)` with the same three pairwise distances, and the
+space is CAT(0) when every two points on two sides of a geodesic triangle are no further apart than
+the corresponding points of the comparison triangle. This file proves that the two definitions agree
+on a geodesic space.
 
 Two points on two sides of a triangle share a vertex of the triangle, so the comparison is stated
-for two geodesic segments `γ` from `x` to `y` and `σ` from `x` to `z`: for `s, t ∈ [0, 1]`,
-`d(γ s, σ t) ≤ |lineMap x' y' s - lineMap x' z' t|`. After relabelling the vertices and reversing
-the segments, this is the comparison inequality for every pair of points of a geodesic triangle.
+for two geodesic segments $`\gamma` from $`x` to $`y` and $`\sigma` from $`x` to $`z`: for
+$`s, t \in [0, 1]`,
+$`d(\gamma(s), \sigma(t)) \le |\operatorname{lineMap}(x', y', s) - \operatorname{lineMap}(x', z', t)|`.
+After relabelling the vertices and reversing the segments, this is the comparison inequality for
+every pair of points of a geodesic triangle.
 
 The forward direction holds for comparison points in any Euclidean affine space: it applies the
-CAT(0) inequality `TauCeti.IsGeodesicSegment.dist_sq_le` twice and identifies each bound with a
-distance in the Euclidean space, where the same inequality is an equality (Stewart's theorem,
-`TauCeti.IsGeodesicSegment.dist_sq_eq`). The reverse direction runs a geodesic segment through a
-given midpoint (`TauCeti.IsGeodesicSpace.exists_isGeodesicSegment_apply_half_eq`) and compares the
-midpoint with the midpoint of a side of a comparison triangle.
+CAT(0) inequality {name}`TauCeti.IsGeodesicSegment.dist_sq_le` twice and identifies each bound with
+a distance in the Euclidean space, where the same inequality is an equality (Stewart's theorem,
+{name}`TauCeti.IsGeodesicSegment.dist_sq_eq`). The reverse direction runs a geodesic segment through
+a given midpoint ({name}`TauCeti.IsGeodesicSpace.exists_isGeodesicSegment_apply_half_eq`) and
+compares the midpoint with the midpoint of a side of a comparison triangle.
 
 ## Main statements
 
-* `TauCeti.exists_comparison_triangle`: three points of a pseudometric space have a comparison
-  triangle in the Euclidean plane.
-* `TauCeti.IsGeodesicSegment.dist_le_dist_lineMap`: the comparison inequality in a CAT(0) space,
-  for comparison points in any Euclidean affine space.
-* `TauCeti.isCATZeroSpace_iff_comparison`: a geodesic space is CAT(0) if and only if it satisfies
-  the comparison inequality against comparison triangles in the Euclidean plane.
+* {forward}`TauCeti.exists_comparison_triangle`: three points of a pseudometric space have a
+  comparison triangle in the Euclidean plane.
+* {forward}`TauCeti.IsGeodesicSegment.dist_le_dist_lineMap`: the comparison inequality in a CAT(0)
+  space, for comparison points in any Euclidean affine space.
+* {forward}`TauCeti.isCATZeroSpace_iff_comparison`: a geodesic space is CAT(0) if and only if it
+  satisfies the comparison inequality against comparison triangles in the Euclidean plane.
 
 ## References
 
-* M. R. Bridson and A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Grundlehren der
+* M. R. Bridson and A. Haefliger, _Metric Spaces of Non-Positive Curvature_, Grundlehren der
   mathematischen Wissenschaften 319, Springer, 1999, Chapter II.1, Definition 1.1.
-* S. R. B. Poulsen, *A gentle introduction to CAT(0) spaces*, arXiv:2406.09883v2, Definition 3.1.1
+* S. R. B. Poulsen, _A gentle introduction to CAT(0) spaces_, arXiv:2406.09883v2, Definition 3.1.1
   and Proposition 3.2.1.
 -/
 
@@ -57,8 +62,8 @@ open Set AffineMap
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- **Comparison triangles exist.** Any three points `x, y, z` of a pseudometric space have a
-*comparison triangle*: points `x', y', z'` of the Euclidean plane with the same three pairwise
+/-- *Comparison triangles exist.* Any three points $`x, y, z` of a pseudometric space have a
+_comparison triangle_: points $`x', y', z'` of the Euclidean plane with the same three pairwise
 distances. -/
 theorem exists_comparison_triangle (x y z : X) :
     ∃ x' y' z' : EuclideanSpace ℝ (Fin 2), dist x' y' = dist x y ∧ dist x' z' = dist x z ∧
@@ -107,11 +112,11 @@ theorem exists_comparison_triangle (x y z : X) :
     · linear_combination hq
     · linear_combination hq - hpc
 
-/-- **The CAT(0) comparison inequality.** In a CAT(0) space, let `γ` be a geodesic segment from
-`x` to `y` and `σ` one from `x` to `z`, and let `x', y', z'` be points of a Euclidean affine space
-(a metric torsor over a real inner product space) with the same pairwise distances as `x, y, z`.
-Then for `s, t ∈ [0, 1]` the points `γ s` and `σ t` are no further apart than the corresponding
-points of the sides of the triangle `x' y' z'`. -/
+/-- *The CAT(0) comparison inequality.* In a CAT(0) space, let {lean}`γ` be a geodesic segment from
+{lean}`x` to {lean}`y` and {lean}`σ` one from {lean}`x` to {lean}`z`, and let $`x', y', z'` be
+points of a Euclidean affine space (a metric torsor over a real inner product space) with the same
+pairwise distances as $`x, y, z`. Then for $`s, t \in [0, 1]` the points {lean}`γ s` and {lean}`σ t`
+are no further apart than the corresponding points of the sides of the triangle $`x' y' z'`. -/
 theorem IsGeodesicSegment.dist_le_dist_lineMap [IsCATZeroSpace X] {V P : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
     {γ σ : ℝ → X} {x y z : X} (hγ : IsGeodesicSegment γ x y) (hσ : IsGeodesicSegment σ x z)
@@ -142,10 +147,12 @@ theorem IsGeodesicSegment.dist_le_dist_lineMap [IsCATZeroSpace X] {V P : Type*}
   rw [dist_comm (γ s), dist_comm (lineMap x' y' s)]
   exact (pow_le_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero).1 h₃
 
-/-- **The comparison-triangle characterization of CAT(0) spaces.** A geodesic pseudometric space is
-CAT(0) if and only if, for every geodesic segment `γ` from `x` to `y`, every geodesic segment `σ`
-from `x` to `z` and every comparison triangle `x', y', z'` of `x, y, z` in the Euclidean plane,
-`d(γ s, σ t) ≤ |lineMap x' y' s - lineMap x' z' t|` for all `s, t ∈ [0, 1]`. -/
+/-- *The comparison-triangle characterization of CAT(0) spaces.* A geodesic pseudometric space is
+CAT(0) if and only if, for every geodesic segment $`\gamma` from $`x` to $`y`, every geodesic
+segment $`\sigma` from $`x` to $`z` and every comparison triangle $`x', y', z'` of $`x, y, z` in the
+Euclidean plane,
+$`d(\gamma(s), \sigma(t)) \le |\operatorname{lineMap}(x', y', s) - \operatorname{lineMap}(x', z', t)|`
+for all $`s, t \in [0, 1]`. -/
 theorem isCATZeroSpace_iff_comparison [IsGeodesicSpace X] :
     IsCATZeroSpace X ↔ ∀ ⦃γ σ : ℝ → X⦄ ⦃x y z : X⦄, IsGeodesicSegment γ x y →
       IsGeodesicSegment σ x z → ∀ ⦃x' y' z' : EuclideanSpace ℝ (Fin 2)⦄,

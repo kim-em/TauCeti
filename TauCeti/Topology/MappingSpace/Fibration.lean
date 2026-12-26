@@ -11,40 +11,44 @@ public import TauCeti.Topology.Homotopy.HurewiczFibration.Basic
 public import TauCeti.Topology.MappingSpace.Evaluation
 public import TauCeti.Topology.MappingSpace.FreeLoop
 import TauCeti.Topology.Homotopy.Extension.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction fibrations of mapping spaces
 
-For a closed cofibration `A ⊆ K`, restriction `C(K, X) → C(A, X)` is a Hurewicz fibration
-when `K` is locally compact. Its closed subspace `A` is then locally compact as well.
-In particular this applies to closed cofibrations of compact Hausdorff spaces. The mapping
-spaces have the compact-open topology.
+For a closed cofibration $`A \subseteq K`, restriction $`C(K, X) \to C(A, X)` is a Hurewicz
+fibration when $`K` is locally compact. Its closed subspace $`A` is then locally compact as well. In
+particular this applies to closed cofibrations of compact Hausdorff spaces. The mapping spaces have
+the compact-open topology.
 
-A homotopy of restricted maps is extended over `K` while retaining an arbitrary parameter
+A homotopy of restricted maps is extended over $`K` while retaining an arbitrary parameter
 space. Local compactness is needed only to evaluate the original families continuously;
-there is no compactness or separation assumption on the parameter space or the target `X`.
+there is no compactness or separation assumption on the parameter space or the target $`X`.
 
-Evaluation of free loops `C(S¹, Q) → Q` at `1 ∈ S¹` is such a fibration
-(`TauCeti.isHurewiczFibration_mappingSpaceEval_one`): a free loop is a path `I → Q` whose
-restriction to `{0, 1}` is constant, so evaluation is the base change of restriction to
-`{0, 1} ⊆ I` along the constant maps. Its restriction to the contractible free loops `𝓛₀Q`, a
-union of path components, is a Hurewicz fibration as well
-(`TauCeti.isHurewiczFibration_basepointContractibleLoop`). Both have the constant loops as a
-section.
+Evaluation of free loops $`C(S^1, Q) \to Q` at $`1 \in S^1` is such a fibration
+({forward}`TauCeti.isHurewiczFibration_mappingSpaceEval_one`): a free loop is a path $`I \to Q`
+whose restriction to {lean}`({0, 1} : Set unitInterval)` is constant, so evaluation is the base
+change of restriction to $`\{0, 1\} \subseteq I` along the constant maps. Its restriction to the
+contractible free loops $`\mathcal{L}_0Q`, a union of path components, is a Hurewicz fibration as
+well ({forward}`TauCeti.isHurewiczFibration_basepointContractibleLoop`). Both have the constant
+loops as a section.
 
-Restriction to a single point is evaluation, so evaluation `C(K, X) → X` at a point `b` whose
+Restriction to a single point is evaluation, so evaluation $`C(K, X) \to X` at a point $`b` whose
 inclusion is a closed cofibration is a Hurewicz fibration
-(`TauCeti.HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval`). Every point of a
-sphere is one, so evaluation `Map(Sᵏ, X) → X` at any point of the unit sphere `Sᵏ ⊆ ℝᵏ⁺¹` is a
-Hurewicz fibration for every space `X` (`TauCeti.isHurewiczFibration_mappingSpaceEval_sphere`). Its
-fibre over `x` is the based mapping space `Map_*(Sᵏ, X)`, a copy of the `k`-fold loop space of `X`
-at `x`, and the constant maps are a section. Restricted to the maps sending the base point into
-a subset `Y ⊆ X`, evaluation is a Serre fibration over `Y`
-(`TauCeti.mem_serreFibrations_restrictPreimage_mappingSpaceEval_sphere`).
+({forward}`TauCeti.HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval`). Every point
+of a sphere is one, so evaluation $`\operatorname{Map}(S^k, X) \to X` at any point of the unit
+sphere $`S^k \subseteq \mathbb{R}^{k+1}` is a Hurewicz fibration for every space $`X`
+({forward}`TauCeti.isHurewiczFibration_mappingSpaceEval_sphere`). Its fibre over $`x` is the based
+mapping space $`\operatorname{Map}_*(S^k, X)`, a copy of the $`k`-fold loop space of $`X` at $`x`,
+and the constant maps are a section. Restricted to the maps sending the base point into a subset
+$`Y \subseteq X`, evaluation is a Serre fibration over $`Y`
+({forward}`TauCeti.mem_serreFibrations_restrictPreimage_mappingSpaceEval_sphere`).
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I, cofibrations and mapping spaces.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I, cofibrations and mapping spaces.
 -/
 
 public section
@@ -88,10 +92,10 @@ theorem HasHomotopyExtensionProperty.isHurewiczFibration_restrict
 
 /-! ### Evaluation at a cofibrant point -/
 
-/-- **Evaluation at a cofibrant point is a Hurewicz fibration.** If the point `b` of a locally
-compact space `K` is closed and has the homotopy extension property, evaluation
-`C(K, X) → X` at `b` is a Hurewicz fibration: it is restriction to `{b}`, followed by the
-identification of `C({b}, X)` with `X`. -/
+/-- *Evaluation at a cofibrant point is a Hurewicz fibration.* If the point {lean}`b` of a locally
+compact space {lean}`K` is closed and has the homotopy extension property, evaluation
+$`C(K, X) \to X` at {lean}`b` is a Hurewicz fibration: it is restriction to {lean}`({b} : Set K)`,
+followed by the identification of {lean}`C(({b} : Set K), X)` with {lean}`X`. -/
 theorem HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval {b : K}
     (h : HasHomotopyExtensionProperty ({b} : Set K)) (hb : IsClosed ({b} : Set K)) :
     IsHurewiczFibration.{w} (mappingSpaceEval (X := X) b) := by
@@ -102,17 +106,18 @@ theorem HasHomotopyExtensionProperty.isHurewiczFibration_mappingSpaceEval {b : K
     Homeomorph.continuousMapOfUnique_symm_apply, default_coe_singleton,
     ContinuousMap.restrict_apply]
 
-/-- **Evaluation of maps out of a sphere is a Hurewicz fibration.** For every space `X` and every
-point `s₀` of the unit sphere `Sᵏ ⊆ ℝᵏ⁺¹`, evaluation `Map(Sᵏ, X) → X` at `s₀` is a Hurewicz
-fibration. -/
+/-- *Evaluation of maps out of a sphere is a Hurewicz fibration.* For every space {lean}`X` and
+every point {lean}`s₀` of the unit sphere $`S^k \subseteq \mathbb{R}^{k+1}`, evaluation
+$`\operatorname{Map}(S^k, X) \to X` at {lean}`s₀` is a Hurewicz fibration. -/
 theorem isHurewiczFibration_mappingSpaceEval_sphere (k : ℕ)
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) :
     IsHurewiczFibration.{w} (mappingSpaceEval (X := X) s₀) :=
   (hasHomotopyExtensionProperty_singleton_sphere k s₀).isHurewiczFibration_mappingSpaceEval
     isClosed_singleton
 
-/-- Evaluation `Map(Sᵏ, X) → X` at a point `s₀` of the unit sphere, restricted to the maps sending
-`s₀` into a subset `Y ⊆ X`, is a Serre fibration over `Y`. -/
+/-- Evaluation $`\operatorname{Map}(S^k, X) \to X` at a point {lean}`s₀` of the unit sphere,
+restricted to the maps sending {lean}`s₀` into a subset $`Y \subseteq X`, is a Serre fibration over
+{lean}`Y`. -/
 theorem mem_serreFibrations_restrictPreimage_mappingSpaceEval_sphere {k : ℕ}
     (s₀ : sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1) (Y : Set X) :
     TopCat.serreFibrations
@@ -127,8 +132,9 @@ section FreeLoop
 
 variable {Q : Type v} [TopologicalSpace Q]
 
-/-- The closed unit-interval paths are the pullback of restriction to `{0, 1} ⊆ I` along the
-constant maps: a path is closed exactly when its restriction to `{0, 1}` is constant. -/
+/-- The closed unit-interval paths are the pullback of restriction to {lean}`{0, 1} ⊆ I` along the
+constant maps: a path is closed exactly when its restriction to {lean}`({0, 1} : Set unitInterval)`
+is constant. -/
 private def closedUnitPathHomeomorphPullback :
     ClosedUnitPath Q ≃ₜ
       {x : Q × C(I, Q) // ContinuousMap.const' (X := ({0, 1} : Set I)) x.1 =
@@ -152,8 +158,8 @@ private theorem coe_closedUnitPathHomeomorphPullback (γ : ClosedUnitPath Q) :
     (closedUnitPathHomeomorphPullback γ : Q × C(I, Q)) = (γ.val 0, γ.val) :=
   rfl
 
-/-- **Evaluation of free loops is a Hurewicz fibration.** Evaluation `C(S¹, Q) → Q` at
-`1 ∈ S¹` is a Hurewicz fibration. -/
+/-- *Evaluation of free loops is a Hurewicz fibration.* Evaluation $`C(S^1, Q) \to Q` at
+$`1 \in S^1` is a Hurewicz fibration. -/
 theorem isHurewiczFibration_mappingSpaceEval_one :
     IsHurewiczFibration.{w} (mappingSpaceEval (X := Q) (1 : Circle)) := by
   have hρ : IsHurewiczFibration.{w} fun f : C(I, Q) ↦ f.restrict ({0, 1} : Set I) :=
@@ -164,8 +170,9 @@ theorem isHurewiczFibration_mappingSpaceEval_one :
   rw [Function.comp_apply, Homeomorph.trans_apply, coe_closedUnitPathHomeomorphPullback,
     circleMapHomeomorphClosedUnitPath_apply, unitToCircle_zero, mappingSpaceEval_apply]
 
-/-- **Evaluation of contractible free loops is a Hurewicz fibration.** Evaluation `𝓛₀Q → Q` at
-`1 ∈ S¹` is a Hurewicz fibration, since `𝓛₀Q` is a union of path components of `C(S¹, Q)`. -/
+/-- *Evaluation of contractible free loops is a Hurewicz fibration.* Evaluation
+$`\mathcal{L}_0Q \to Q` at $`1 \in S^1` is a Hurewicz fibration, since $`\mathcal{L}_0Q` is a union
+of path components of $`C(S^1, Q)`. -/
 theorem isHurewiczFibration_basepointContractibleLoop :
     IsHurewiczFibration.{w} (basepointContractibleLoop (Q := Q)) := by
   have h := (isHurewiczFibration_mappingSpaceEval_one.{w} (Q := Q)).comp_subtypeVal

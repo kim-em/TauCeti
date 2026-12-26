@@ -7,26 +7,32 @@ module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cluster points of real sequences with vanishing increments
 
-The cluster points of a real sequence `u` along `atTop` lie between its lower and upper limits,
-taken in `EReal`, and the finite lower and upper limits are themselves cluster points. When the
-increments `u (n + 1) - u n` tend to `0`, every real number in between is a cluster point too: the
-sequence cannot pass from below `c` to above `c` without landing near `c`. So the set of real
-cluster points of such a sequence is the whole interval between its lower and upper limits.
+The cluster points of a real sequence $`u` along {name}`Filter.atTop` lie between its lower and
+upper limits, taken in {name}`EReal`, and the finite lower and upper limits are themselves cluster
+points. When the increments $`u(n + 1) - u(n)` tend to $`0`, every real number in between is a
+cluster point too: the sequence cannot pass from below $`c` to above $`c` without landing near $`c`.
+So the set of real cluster points of such a sequence is the whole interval between its lower and
+upper limits.
 
 For instance, in the law of the iterated logarithm the normalised partial sums of independent,
-identically distributed square-integrable variables have increments tending to `0` almost surely,
+identically distributed square-integrable variables have increments tending to $`0` almost surely,
 so their cluster set is the full interval between their lower and upper limits.
 
 ## Main results
 
-* `TauCeti.mapClusterPt_atTop_of_frequently_le_of_frequently_ge`: a real sequence with vanishing
-  increments that is frequently at most `c` and frequently at least `c` clusters at `c`.
-* `TauCeti.mapClusterPt_atTop_iff_of_tendsto_sub`: for a real sequence with vanishing increments,
-  `c` is a cluster point if and only if it lies between the lower and upper limits in `EReal`.
+* {forward}`TauCeti.mapClusterPt_atTop_of_frequently_le_of_frequently_ge`: a real sequence with
+  vanishing increments that is frequently at most $`c` and frequently at least $`c` clusters at
+  $`c`.
+* {forward}`TauCeti.mapClusterPt_atTop_iff_of_tendsto_sub`: for a real sequence with vanishing
+  increments, $`c` is a cluster point if and only if it lies between the lower and upper limits in
+  {name}`EReal`.
 -/
 
 public section
@@ -35,9 +41,9 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- **A sequence with vanishing increments clusters at every value it crosses infinitely often.**
-If the increments of a real sequence `u` tend to `0`, and `u n ≤ c` and `c ≤ u n` each hold for
-infinitely many `n`, then `c` is a cluster point of `u`. -/
+/-- *A sequence with vanishing increments clusters at every value it crosses infinitely often.* If
+the increments of a real sequence {lean}`u` tend to $`0`, and $`u n \le c` and $`c \le u n` each
+hold for infinitely many $`n`, then {lean}`c` is a cluster point of {lean}`u`. -/
 theorem mapClusterPt_atTop_of_frequently_le_of_frequently_ge {u : ℕ → ℝ} {c : ℝ}
     (hu : Tendsto (fun n ↦ u (n + 1) - u n) atTop (𝓝 0))
     (hle : ∃ᶠ n in atTop, u n ≤ c) (hge : ∃ᶠ n in atTop, c ≤ u n) :
@@ -65,9 +71,10 @@ theorem mapClusterPt_atTop_of_frequently_le_of_frequently_ge {u : ℕ → ℝ} {
         constructor <;> linarith
   exact key m hm hum
 
-/-- **The cluster points of a sequence with vanishing increments form an interval.** If the
-increments of a real sequence `u` tend to `0`, then `c` is a cluster point of `u` along `atTop` if
-and only if `c` lies between the lower and upper limits of `u`, taken in `EReal`. -/
+/-- *The cluster points of a sequence with vanishing increments form an interval.* If the increments
+of a real sequence {lean}`u` tend to $`0`, then {lean}`c` is a cluster point of {lean}`u` along
+{name}`atTop` if and only if {lean}`c` lies between the lower and upper limits of {lean}`u`, taken
+in {name}`EReal`. -/
 theorem mapClusterPt_atTop_iff_of_tendsto_sub {u : ℕ → ℝ}
     (hu : Tendsto (fun n ↦ u (n + 1) - u n) atTop (𝓝 0)) {c : ℝ} :
     MapClusterPt c atTop u ↔

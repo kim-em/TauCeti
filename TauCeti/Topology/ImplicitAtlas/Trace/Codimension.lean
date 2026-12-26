@@ -8,32 +8,40 @@ module
 public import TauCeti.Topology.ImplicitAtlas.Trace.Reindex
 public import TauCeti.Topology.ImplicitAtlas.Trace.Restrict
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Codimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The traces along a cut of codimension `n`
+# The traces along a cut of codimension $`n`
 
-Let `𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` be the restriction of an implicit
-atlas `𝒜` on a compact space `X` to a subthickening `C_I ⊆ X_I` over a compact `Y ⊆ X`, with
-regular loci `R_I ⊆ C_I`, such as the fiber product `Z = X₁ ×_M X₂` of two implicit atlases over an
-`n`-manifold `M` inside their product, of virtual dimension `d` while the product has virtual
-dimension `d' = d + n`. The inclusion of virtual cochain complexes along the cut,
-`ι : C_vir^𝒞(Y; B)[-n] ⟶ C_vir^𝒜(X; B)`
-(`TauCeti.ImplicitAtlas.Core.virtualComplexReindexInclusionTop`), compares the virtual complex of
-`𝒞` in its dimension `d` with that of `𝒜` in its own dimension `d'`. This file proves that it
-commutes with the global traces `C_vir(−; B) ⟶ T_B`, which both land in the invariant chains of the
-same obstruction pair `(E_B, E_B ∖ 0)`.
+Let $`\mathcal{C}`, the restriction {name}`TauCeti.ImplicitAtlas.Core.restrictRegLocus` (along
+$`h_R`) of {name}`TauCeti.ImplicitAtlas.Core.restrictThickening` of $`\mathcal{A}` (along $`h_C`,
+$`Y`, $`h_Y`) be the restriction of an implicit atlas $`\mathcal{A}` on a compact space $`X` to a
+subthickening $`C_I \subseteq X_I` over a compact $`Y \subseteq X`, with regular loci
+$`R_I \subseteq C_I`, such as the fiber product $`Z = X_1 \times_M X_2` of two implicit atlases over
+an $`n`-manifold $`M` inside their product, of virtual dimension $`d` while the product has virtual
+dimension $`d' = d + n`. The inclusion of virtual cochain complexes along the cut,
+$`\iota : C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)[-n] \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)`
+({name}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexInclusionTop`), compares the virtual complex
+of $`\mathcal{C}` in its dimension $`d` with that of $`\mathcal{A}` in its own dimension $`d'`. This
+file proves that it commutes with the global traces $`C_{\mathrm{vir}}(-; B) \longrightarrow T_B`,
+which both land in the invariant chains of the same obstruction pair $`(E_B, E_B \setminus 0)`.
 
-* **On chains.** `ι` followed by the global trace of `𝒜` in the dimension `d'` is the shifted global
-  trace of `𝒞` in the dimension `d`, followed by the reindexing `T_B^d[-n] ≅ T_B^(d')` of the
-  invariant chains of the obstruction pair, up to the sign `(-1)^(n d)`
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexReindexInclusionTop_comp_globalTrace`).
-* **On cohomology in the virtual dimension.** The map
-  `H_vir^d(Y; B) ≅ H^(d')(C_vir^𝒞(Y; B)[-n]) ⟶ H_vir^(d')(X; B)` induced by `ι`, followed by the
-  trace `τ_B : H_vir^(d')(X; B) ⟶ H^0(B_B)` of `𝒜`, is the trace `τ_B` of `𝒞`, with no sign
-  (`homologyMap_virtualComplexReindexInclusionTop_comp_globalTraceHomology`, in the namespace
-  `TauCeti.ImplicitAtlas.Core`). This is the trace square behind the fiber-product property of
-  virtual classes: the virtual class of the fiber product at a class `a` is that of the product at
-  the image of `a`.
+* *On chains.* $`\iota` followed by the global trace of $`\mathcal{A}` in the dimension $`d'` is the
+  shifted global trace of $`\mathcal{C}` in the dimension $`d`, followed by the reindexing
+  $`T_B^d[-n] \cong T_B^{d'}` of the invariant chains of the obstruction pair, up to the sign
+  $`(-1)^{n d}`
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexInclusionTop_comp_globalTrace`).
+* *On cohomology in the virtual dimension.* The map
+  $`H_{\mathrm{vir}}^d(Y; B) \cong H^{d'}(C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)[-n]) \longrightarrow H_{\mathrm{vir}}^{d'}(X; B)`
+  induced by $`\iota`, followed by the trace
+  $`\tau_B : H_{\mathrm{vir}}^{d'}(X; B) \longrightarrow H^0(B_B)` of $`\mathcal{A}`, is the trace
+  $`\tau_B` of $`\mathcal{C}`, with no sign
+  ({forward (full := TauCeti.ImplicitAtlas.Core.homologyMap_virtualComplexReindexInclusionTop_comp_globalTraceHomology)}`homologyMap_virtualComplexReindexInclusionTop_comp_globalTraceHomology`,
+  in the namespace {name}`TauCeti.ImplicitAtlas.Core`). This is the trace square behind the
+  fiber-product property of virtual classes: the virtual class of the fiber product at a class $`a`
+  is that of the product at the image of $`a`.
 
 ## References
 
@@ -67,12 +75,14 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {C : ∀ I : Finset A, Set 
   {R : ∀ I : Finset A, Set (C I)} (hR : (𝒜.restrictThickening hC Y hY).IsRegLocusShrinking R)
   (k : Type u) [CommRing k] (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k))
 
-/-- **The inclusion along a cut of codimension `n` commutes with the global traces.** For
-`d + n = d'`, the inclusion `C_vir^𝒞(Y; B)[-n] ⟶ C_vir^𝒜(X; B)` of the virtual complexes of the
-whole spaces, followed by the global trace of `𝒜` in the dimension `d'`, is the shifted global
-trace of the restriction in the dimension `d`, followed by the reindexing `T_B^d[-n] ≅ T_B^(d')` of
-the invariant chains of the obstruction pair
-(`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign `(-1)^(n d)`. -/
+/-- *The inclusion along a cut of codimension {lean}`n` commutes with the global traces.* For
+$`d + n = d'`, the inclusion
+$`C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)[-n] \longrightarrow C_{\mathrm{vir}}^{\mathcal{A}}(X; B)` of
+the virtual complexes of the whole spaces, followed by the global trace of {lean}`𝒜` in the
+dimension {lean}`d'`, is the shifted global trace of the restriction in the dimension {lean}`d`,
+followed by the reindexing $`T_B^d[-n] \cong T_B^{d'}` of the invariant chains of the obstruction
+pair ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign $`(-1)^{n d}`.
+-/
 @[reassoc]
 theorem virtualComplexReindexInclusionTop_comp_globalTrace (B : Finset A) {d d' : ℤ} (n : ℤ)
     (h : d + n = d') :
@@ -86,12 +96,14 @@ theorem virtualComplexReindexInclusionTop_comp_globalTrace (B : Finset A) {d d' 
     virtualComplexReindexIso_inv_app_comp_globalTrace, Linear.comp_units_smul,
     ← Functor.map_comp_assoc, virtualComplexInclusionTop_comp_globalTrace]
 
-/-- **The inclusion along a cut of codimension `n` preserves the trace on cohomology in the virtual
-dimension.** For `d + n = d'`, the map `H^(d')(C_vir^𝒞(Y; B)[-n]) ⟶ H_vir^(d')(X; B)` induced by
-the inclusion of the virtual complexes of the whole spaces, followed by the trace
-`τ_B : H_vir^(d')(X; B) ⟶ H^0(B_B)` of `𝒜`, is the identification
-`H^(d')(C_vir^𝒞(Y; B)[-n]) ≅ H_vir^d(Y; B)` of the cohomology of a shift followed by the trace
-`τ_B` of the restriction in its dimension `d`. No sign remains. -/
+/-- *The inclusion along a cut of codimension {lean}`n` preserves the trace on cohomology in the
+virtual dimension.* For $`d + n = d'`, the map
+$`H^{d'}(C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)[-n]) \longrightarrow H_{\mathrm{vir}}^{d'}(X; B)`
+induced by the inclusion of the virtual complexes of the whole spaces, followed by the trace
+$`\tau_B : H_{\mathrm{vir}}^{d'}(X; B) \longrightarrow H^0(B_B)` of {lean}`𝒜`, is the identification
+$`H^{d'}(C_{\mathrm{vir}}^{\mathcal{C}}(Y; B)[-n]) \cong H_{\mathrm{vir}}^d(Y; B)` of the cohomology
+of a shift followed by the trace $`\tau_B` of the restriction in its dimension {lean}`d`. No sign
+remains. -/
 @[reassoc]
 theorem homologyMap_virtualComplexReindexInclusionTop_comp_globalTraceHomology (B : Finset A)
     {d d' : ℤ} (n : ℤ) (h : d + n = d') :

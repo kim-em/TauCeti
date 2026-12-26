@@ -12,18 +12,21 @@ public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.UniformSpace.Compact
 
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous radii for covers and diagonal neighbourhoods
 
 A map inducing the topology from a pseudometric space admits a positive continuous radius.
-For each source point `x`, the preimage of the ball around `f x` with twice the chosen
+For each source point $`x`, the preimage of the ball around $`f(x)` with twice the chosen
 radius lies in one member of a prescribed open cover of the source. The radius can also
 be bounded by a positive constant assigned to that member. No local finiteness of the
 given cover or compactness of the source space is required.
 
 This combines Mathlib's convex-valued partition-of-unity selection theorem
-`exists_continuous_forall_mem_convex_of_local_const` with metric balls. In tubular
+{name}`exists_continuous_forall_mem_convex_of_local_const` with metric balls. In tubular
 neighbourhood arguments, comparing the larger of two radii puts both base points
 in a single local injectivity neighbourhood.
 
@@ -33,25 +36,27 @@ of that parameter space. This uses Mathlib's generalized tube lemma, its compact
 diagonal/uniformity comparison, and the same convex selection theorem. The radii control
 individual steps of local transports, without averaging invertible operators.
 
-Similarly, an open subset of `X × Y` containing the graph of a continuous map `F : X → Y` into a
-pseudometric space contains `{(x, y) | dist y (F x) < δ x}` for a positive continuous function `δ`
-on a normal paracompact space `X` (`IsOpen.exists_continuous_pos_forall_dist_lt`). This is the
-variable radius of a relative approximation whose straight-line homotopy must stay in a prescribed
-open set. For the zero map into `ℝ` it says that an open subset of `ℝ × X` containing `{0} × X`
-contains a tube `{(t, x) | |t| < ε x}` of positive continuous width
-(`IsOpen.exists_continuous_pos_forall_abs_lt`), the shape of a collar of variable width around a
-noncompact hypersurface.
+Similarly, an open subset of $`X \times Y` containing the graph of a continuous map $`F : X \to Y`
+into a pseudometric space contains $`\{(x, y) \mid \operatorname{dist}(y, F(x)) < \delta(x)\}` for a
+positive continuous function $`\delta` on a normal paracompact space $`X`
+({forward}`IsOpen.exists_continuous_pos_forall_dist_lt`). This is the variable radius of a relative
+approximation whose straight-line homotopy must stay in a prescribed open set. For the zero map into
+$`\mathbb{R}` it says that an open subset of $`\mathbb{R} \times X` containing $`\{0\} \times X`
+contains a tube $`\{(t, x) \mid |t| < \varepsilon(x)\}` of positive continuous width
+({forward}`IsOpen.exists_continuous_pos_forall_abs_lt`), the shape of a collar of variable width
+around a noncompact hypersurface.
 
-Along a continuous map `G` into a pseudometric space, an open set `U` has a continuous margin
-`ε ≥ 0`, positive wherever `G z ∈ U`, such that every point within `ε z` of `G z` lies in `U`
-(`IsOpen.exists_continuous_forall_dist_lt`, and `IsOpen.exists_continuousOn_forall_dist_lt` for
-a map continuous on a set). It is the distance to the complement of `U`; for
-the open set of invertible operators it is a margin of invertibility. Applied along
-`x ↦ (F x, F x)` to the pairs of points of `W` whose images under a retraction `r` are close, it
-gives a radius around a lift `F` of `f` through `r` that stays in `W` and keeps `r y` close to
-`f x`, over any topological space (`IsOpen.exists_continuous_pos_forall_dist_lt_retraction`).
+Along a continuous map $`G` into a pseudometric space, an open set $`U` has a continuous margin
+$`\varepsilon \ge 0`, positive wherever $`G z \in U`, such that every point within $`\varepsilon z`
+of $`G(z)` lies in $`U` ({forward}`IsOpen.exists_continuous_forall_dist_lt`, and
+{forward}`IsOpen.exists_continuousOn_forall_dist_lt` for a map continuous on a set). It is the
+distance to the complement of $`U`; for the open set of invertible operators it is a margin of
+invertibility. Applied along $`x \mapsto (F x, F x)` to the pairs of points of $`W` whose images
+under a retraction $`r` are close, it gives a radius around a lift $`F` of $`f` through $`r` that
+stays in $`W` and keeps $`r(y)` close to $`f(x)`, over any topological space
+({forward}`IsOpen.exists_continuous_pos_forall_dist_lt_retraction`).
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Theorem 6.24, the variable-radius shrinking argument.
 -/
 
@@ -143,10 +148,10 @@ theorem exists_continuous_pos_forall_dist_le [NormalSpace X] [ParacompactSpace X
   obtain ⟨δ, hδ⟩ := exists_continuous_forall_mem_convex_of_local_const hconv hlocal
   exact ⟨δ, fun x ↦ (hδ x).1, fun x ↦ (hδ x).2⟩
 
-/-- **A neighbourhood of positive continuous width around a graph.** Over a normal paracompact
-space `X`, an open subset of `X × Y` containing the graph of a continuous map `F` into a
-pseudometric space `Y` contains `{(x, y) | dist y (F x) < δ x}` for some positive continuous
-function `δ`. No compactness of `X` is needed. -/
+/-- *A neighbourhood of positive continuous width around a graph.* Over a normal paracompact space
+{lean}`X`, an open subset of $`X \times Y` containing the graph of a continuous map {lean}`F` into a
+pseudometric space {lean}`Y` contains $`\{(x, y) \mid \operatorname{dist}(y, F(x)) < \delta(x)\}`
+for some positive continuous function $`\delta`. No compactness of {lean}`X` is needed. -/
 theorem exists_continuous_pos_forall_dist_lt [NormalSpace X] [ParacompactSpace X]
     {Y : Type*} [PseudoMetricSpace Y] {U : Set (X × Y)} (hU : IsOpen U) {F : X → Y}
     (hF : Continuous F) (hFU : ∀ x, (x, F x) ∈ U) :
@@ -166,9 +171,10 @@ theorem exists_continuous_pos_forall_dist_lt [NormalSpace X] [ParacompactSpace X
   obtain ⟨δ, hδ⟩ := exists_continuous_forall_mem_convex_of_local_const hconv hlocal
   exact ⟨δ, fun x ↦ (hδ x).1, fun x ↦ (hδ x).2⟩
 
-/-- **A tube of positive continuous width.** Over a normal paracompact space `X`, an open subset
-of `ℝ × X` containing `{0} × X` contains the tube `{(t, x) | |t| < ε x}` of some positive
-continuous function `ε`. No compactness of `X` is needed. -/
+/-- *A tube of positive continuous width.* Over a normal paracompact space {lean}`X`, an open subset
+of $`\mathbb{R} \times X` containing $`\{0\} \times X` contains the tube
+$`\{(t, x) \mid |t| < \varepsilon(x)\}` of some positive continuous function $`\varepsilon`. No
+compactness of {lean}`X` is needed. -/
 theorem exists_continuous_pos_forall_abs_lt [NormalSpace X] [ParacompactSpace X]
     {U : Set (ℝ × X)} (hU : IsOpen U) (h0 : ∀ x, (0, x) ∈ U) :
     ∃ ε : C(X, ℝ), (∀ x, 0 < ε x) ∧ ∀ (x : X) (t : ℝ), |t| < ε x → (t, x) ∈ U := by
@@ -176,9 +182,10 @@ theorem exists_continuous_pos_forall_abs_lt [NormalSpace X] [ParacompactSpace X]
     continuous_const h0
   exact ⟨ε, hε, fun x t ht ↦ hεU x t (by rwa [Real.dist_eq, sub_zero])⟩
 
-/-- **A continuous margin inside an open set.** Along a map `G` into a pseudometric space that is
-continuous on `s`, an open set `U` has a margin `ε ≥ 0`, continuous on `s` and positive wherever
-`G z ∈ U`, such that every point within `ε z` of `G z` lies in `U`. -/
+/-- *A continuous margin inside an open set.* Along a map {lean}`G` into a pseudometric space that
+is continuous on {lean}`s`, an open set {lean}`U` has a margin $`\varepsilon \ge 0`, continuous on
+{lean}`s` and positive wherever $`G z \in U`, such that every point within $`\varepsilon z` of
+$`G(z)` lies in {lean}`U`. -/
 theorem exists_continuousOn_forall_dist_lt {M : Type*} [PseudoMetricSpace M] {U : Set M}
     (hU : IsOpen U) {G : X → M} {s : Set X} (hG : ContinuousOn G s) :
     ∃ ε : X → ℝ, ContinuousOn ε s ∧ (∀ x, 0 ≤ ε x) ∧ (∀ x, G x ∈ U → 0 < ε x) ∧
@@ -201,9 +208,9 @@ theorem exists_continuousOn_forall_dist_lt {M : Type*} [PseudoMetricSpace M] {U 
     · by_contra hyU
       exact hne ⟨y, hyU⟩
 
-/-- **A continuous margin inside an open set.** Along a continuous map `G` into a pseudometric
-space, an open set `U` has a continuous margin `ε ≥ 0`, positive wherever `G z ∈ U`, such that
-every point within `ε z` of `G z` lies in `U`. -/
+/-- *A continuous margin inside an open set.* Along a continuous map {lean}`G` into a pseudometric
+space, an open set {lean}`U` has a continuous margin $`\varepsilon \ge 0`, positive wherever
+$`G z \in U`, such that every point within $`\varepsilon z` of $`G(z)` lies in {lean}`U`. -/
 theorem exists_continuous_forall_dist_lt {M : Type*} [PseudoMetricSpace M] {U : Set M}
     (hU : IsOpen U) {G : X → M} (hG : Continuous G) :
     ∃ ε : X → ℝ, Continuous ε ∧ (∀ x, 0 ≤ ε x) ∧ (∀ x, G x ∈ U → 0 < ε x) ∧
@@ -211,10 +218,11 @@ theorem exists_continuous_forall_dist_lt {M : Type*} [PseudoMetricSpace M] {U : 
   obtain ⟨ε, hε, h⟩ := hU.exists_continuousOn_forall_dist_lt hG.continuousOn
   exact ⟨ε, continuousOn_univ.mp hε, h⟩
 
-/-- **A radius of positive continuous width around a retracted map.** Let `r : Y → M` be continuous
-on an open subset `W` of a pseudometric space, and let `F : X → Y` be a continuous map into `W`,
-with `r (F x) = f x`. For a neighbourhood `D` of the diagonal of `M`, there is a positive
-continuous `δ` such that every `y` within `δ x` of `F x` lies in `W`, with `(r y, f x) ∈ D`. -/
+/-- *A radius of positive continuous width around a retracted map.* Let $`r : Y \to M` be continuous
+on an open subset {lean}`W` of a pseudometric space, and let $`F : X \to Y` be a continuous map into
+{lean}`W`, with {lean}`∀ x, r (F x) = f x`. For a neighbourhood {lean}`D` of the diagonal of
+{lean}`M`, there is a positive continuous $`\delta` such that every $`y` within $`\delta x` of
+$`F(x)` lies in {lean}`W`, with $`(r y, f x) \in D`. -/
 theorem exists_continuous_pos_forall_dist_lt_retraction {Y M : Type*} [PseudoMetricSpace Y]
     [TopologicalSpace M] {W : Set Y} (hW : IsOpen W) {r : Y → M} (hr : ContinuousOn r W)
     {F : X → Y} (hF : Continuous F) {f : X → M} (hFW : ∀ x, F x ∈ W) (hrF : ∀ x, r (F x) = f x)

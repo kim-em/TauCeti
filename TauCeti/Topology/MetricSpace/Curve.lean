@@ -10,13 +10,15 @@ public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Local constant-speed metric curves
 
-A real-parameter curve satisfying `dist (γ s) (γ t) = |s - t| * c` locally can be
-normalized by its speed. At zero speed it is locally constant; at positive speed an affine
-change of parameter makes it distance preserving. These metric facts let regularity and
-speed arguments reduce to the unit-speed case without additional geometric assumptions.
+A real-parameter curve satisfying $`\operatorname{dist}(\gamma(s), \gamma(t)) = |s - t| \cdot c`
+locally can be normalized by its speed. At zero speed it is locally constant; at positive speed an
+affine change of parameter makes it distance preserving. These metric facts let regularity and speed
+arguments reduce to the unit-speed case without additional geometric assumptions.
 -/
 
 public section
@@ -26,8 +28,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- A curve realizing the zero-speed distance identity on a neighbourhood of `t₀` agrees
-locally with its value at `t₀`. -/
+/-- A curve realizing the zero-speed distance identity on a neighbourhood of {lean}`t₀` agrees
+locally with its value at {lean}`t₀`. -/
 theorem eventuallyEq_const_of_dist_eq_mul_zero {M : Type*} [MetricSpace M] {γ : ℝ → M} {ε t₀ : ℝ}
     (hε : 0 < ε)
     (hdist : ∀ s ∈ Icc (t₀ - ε) (t₀ + ε), ∀ t ∈ Icc (t₀ - ε) (t₀ + ε),
@@ -37,8 +39,9 @@ theorem eventuallyEq_const_of_dist_eq_mul_zero {M : Type*} [MetricSpace M] {γ :
     (by linarith : t₀ < t₀ + ε)] with t ht
   rw [← dist_eq_zero, hdist t ht t₀ ht₀, mul_zero]
 
-/-- Rescaling time by a positive speed `c` and translating the centre `t₀` to zero turns
-the local constant-speed distance identity into distance preservation on `[-ε * c, ε * c]`. -/
+/-- Rescaling time by a positive speed {lean}`c` and translating the centre {lean}`t₀` to zero turns
+the local constant-speed distance identity into distance preservation on
+$`[-\varepsilon \cdot c, \varepsilon \cdot c]`. -/
 theorem dist_reparam_eq_abs_of_dist_eq_mul_abs {M : Type*} [PseudoMetricSpace M]
     {γ : ℝ → M} {ε c t₀ : ℝ}
     (hc : 0 < c)

@@ -8,44 +8,47 @@ module
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import TauCeti.Topology.ContinuousMap.CodRestrict
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point-set topology of path components
 
-Paths and path homotopies based in `pathComponent x₀` remain in that component, without any
-local path-connectedness assumption. This gives path connectedness of the component as a
+Paths and path homotopies based in $`\operatorname{pathComponent}(x_0)` remain in that component,
+without any local path-connectedness assumption. This gives path connectedness of the component as a
 subspace; under local path connectedness of the ambient space, openness of path components also
 gives local path connectedness of the subspace.
 
 ## Main declarations
 
-* `TauCeti.homotopic_pathComponent_of_map_subtypeVal_homotopic`: path homotopies reflect along
-  the inclusion of a path component.
-* Instances making `↥(pathComponent x₀)` and `↥Set.univ` path connected, and `↥(pathComponent x₀)`
-  locally path connected.
-* `TauCeti.pathComponentSelf`: a point viewed in its own path component.
-* `Homeomorph.pathComponentOfPathConnectedSpace`: a path-connected space is homeomorphic to the
-  path component of any of its points.
-* `ZerothHomotopy.mk_eq_mk_iff`: two points have the same path component exactly when they are
-  joined by a path.
-* `Joined.eq_of_totallyDisconnectedSpace` and
-  `ZerothHomotopy.mk_injective_of_totallyDisconnectedSpace`: in a totally disconnected space,
-  the path components are the points, and every path is constant
-  (`Path.subsingleton_of_totallyDisconnectedSpace`).
-* `Homeomorph.joined_iff` and `Homeomorph.zerothHomotopyCongr`: a homeomorphism preserves and
-  reflects being joined by a path, so it induces a bijection of path components.
-* `Homeomorph.pathComponent`: a homeomorphism sending `a` to `b` restricts to a homeomorphism of
-  the path component of `a` onto the path component of `b`.
-* `TauCeti.PathComponentBasepoints`: a choice of a basepoint in each path component, with
-  `TauCeti.PathComponentBasepoints.choose` giving one. Each chosen basepoint is joined to the
-  points of its component (`TauCeti.PathComponentBasepoints.joined_point_mk`).
-* `Continuous.pathComponent_subset_preimage`: the preimage of a union of path components under a
-  continuous map is a union of path components.
-* `IsClopen.pathComponent_subset`: a clopen set is a union of path components.
-* `Path.subtypeHomeomorphOfPathComponentSubset`: paths in a subspace containing the path component
-  of their source are the paths in the ambient space. In particular the loop space of a path
-  component, at any of its points, is the loop space of the ambient space at that point.
-* `ContinuousMap.codRestrictPathComponent`: corestriction of a continuous map out of a
+* {forward}`TauCeti.homotopic_pathComponent_of_map_subtypeVal_homotopic`: path homotopies reflect
+  along the inclusion of a path component.
+* Instances making the subspace {name}`pathComponent` of $`x_0` and {lean}`↥Set.univ` path
+  connected, and the subspace {name}`pathComponent` of $`x_0` locally path connected.
+* {forward}`TauCeti.pathComponentSelf`: a point viewed in its own path component.
+* {forward}`Homeomorph.pathComponentOfPathConnectedSpace`: a path-connected space is homeomorphic to
+  the path component of any of its points.
+* {forward}`ZerothHomotopy.mk_eq_mk_iff`: two points have the same path component exactly when they
+  are joined by a path.
+* {forward}`Joined.eq_of_totallyDisconnectedSpace` and
+  {forward}`ZerothHomotopy.mk_injective_of_totallyDisconnectedSpace`: in a totally disconnected
+  space, the path components are the points, and every path is constant
+  ({forward}`Path.subsingleton_of_totallyDisconnectedSpace`).
+* {forward}`Homeomorph.joined_iff` and {forward}`Homeomorph.zerothHomotopyCongr`: a homeomorphism
+  preserves and reflects being joined by a path, so it induces a bijection of path components.
+* {forward}`Homeomorph.pathComponent`: a homeomorphism sending $`a` to $`b` restricts to a
+  homeomorphism of the path component of $`a` onto the path component of $`b`.
+* {forward}`TauCeti.PathComponentBasepoints`: a choice of a basepoint in each path component, with
+  {forward}`TauCeti.PathComponentBasepoints.choose` giving one. Each chosen basepoint is joined to
+  the points of its component ({forward}`TauCeti.PathComponentBasepoints.joined_point_mk`).
+* {forward}`Continuous.pathComponent_subset_preimage`: the preimage of a union of path components
+  under a continuous map is a union of path components.
+* {forward}`IsClopen.pathComponent_subset`: a clopen set is a union of path components.
+* {forward}`Path.subtypeHomeomorphOfPathComponentSubset`: paths in a subspace containing the path
+  component of their source are the paths in the ambient space. In particular the loop space of a
+  path component, at any of its points, is the loop space of the ambient space at that point.
+* {forward}`ContinuousMap.codRestrictPathComponent`: corestriction of a continuous map out of a
   path-connected space to the path component of the image of a basepoint.
 -/
 
@@ -58,8 +61,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] (x₀ : X)
 
-/-- Two paths in a subspace `S` containing the path component of their source, which are homotopic
-in the ambient space, are already homotopic in `S`: the homotopy never leaves the path component. -/
+/-- Two paths in a subspace {lean}`S` containing the path component of their source, which are
+homotopic in the ambient space, are already homotopic in {lean}`S`: the homotopy never leaves the
+path component. -/
 theorem homotopic_of_map_subtypeVal_homotopic_of_pathComponent_subset {S : Set X} {a b : S}
     (hS : pathComponent (a : X) ⊆ S) {γ δ : Path a b}
     (h : (γ.map continuous_subtypeVal).Homotopic (δ.map continuous_subtypeVal)) :
@@ -101,8 +105,8 @@ instance instLocallyPathConnectedSpaceSubtypePathComponent [LocallyPathConnected
     LocallyPathConnectedSpace (pathComponent x₀) :=
   (IsOpen.pathComponent x₀).locallyPathConnectedSpace
 
-/-- In a path-connected space, the path component of any point is the whole space: the
-inclusion of the path component of `x₀` is a homeomorphism onto `X`, and this is its inverse. -/
+/-- In a path-connected space, the path component of any point is the whole space: the inclusion of
+the path component of {lean}`x₀` is a homeomorphism onto {lean}`X`, and this is its inverse. -/
 def _root_.Homeomorph.pathComponentOfPathConnectedSpace [PathConnectedSpace X] :
     X ≃ₜ pathComponent x₀ :=
   (Homeomorph.Set.univ X).symm.trans <|
@@ -118,7 +122,7 @@ theorem _root_.Homeomorph.coe_pathComponentOfPathConnectedSpace_symm_apply [Path
     (y : pathComponent x₀) : ((Homeomorph.pathComponentOfPathConnectedSpace x₀).symm y : X) = y :=
   (rfl)
 
-/-- The basepoint of `X`, viewed as a point of its own path component. -/
+/-- The basepoint of {lean}`X`, viewed as a point of its own path component. -/
 abbrev pathComponentSelf : (pathComponent x₀ : Set X) :=
   ⟨x₀, mem_pathComponent_self x₀⟩
 
@@ -173,8 +177,8 @@ theorem _root_.Homeomorph.zerothHomotopyCongr_symm_mk (b : Y) :
     e.zerothHomotopyCongr.symm (.mk b) = .mk (e.symm b) := by
   rw [Equiv.symm_apply_eq, Homeomorph.zerothHomotopyCongr_mk, Homeomorph.apply_symm_apply]
 
-/-- A homeomorphism `e` with `e a = b` restricts to a homeomorphism from the path component of `a`
-to the path component of `b`. -/
+/-- A homeomorphism {lean}`e` with {lean}`e a = b` restricts to a homeomorphism from the path
+component of {lean}`a` to the path component of {lean}`b`. -/
 def _root_.Homeomorph.pathComponent {a : X} {b : Y} (h : e a = b) :
     pathComponent a ≃ₜ pathComponent b :=
   e.sets <| ((e.preimage_pathComponent b).trans <|
@@ -190,13 +194,13 @@ theorem _root_.Homeomorph.coe_pathComponent_symm_apply {a : X} {b : Y} (h : e a 
     (y : pathComponent b) : ((e.pathComponent h).symm y : X) = e.symm y :=
   (rfl)
 
-/-- The restriction of `e` to path components sends `a` to `b`. -/
+/-- The restriction of {lean}`e` to path components sends {lean}`a` to {lean}`b`. -/
 @[simp]
 theorem _root_.Homeomorph.pathComponent_apply_self {a : X} {b : Y} (h : e a = b) :
     e.pathComponent h (pathComponentSelf a) = pathComponentSelf b :=
   Subtype.ext h
 
-/-- The inverse of the restriction of `e` to path components sends `b` to `a`. -/
+/-- The inverse of the restriction of {lean}`e` to path components sends {lean}`b` to {lean}`a`. -/
 @[simp]
 theorem _root_.Homeomorph.pathComponent_symm_apply_self {a : X} {b : Y} (h : e a = b) :
     (e.pathComponent h).symm (pathComponentSelf b) = pathComponentSelf a :=
@@ -205,7 +209,7 @@ theorem _root_.Homeomorph.pathComponent_symm_apply_self {a : X} {b : Y} (h : e a
 end Homeomorph
 
 /-- A choice of a basepoint in each path component of a space: a section of the projection
-`ZerothHomotopy.mk` to the set of path components. -/
+{name}`ZerothHomotopy.mk` to the set of path components. -/
 @[ext]
 structure PathComponentBasepoints (X : Type*) [TopologicalSpace X] where
   /-- The chosen basepoint of a path component. -/
@@ -216,7 +220,7 @@ structure PathComponentBasepoints (X : Type*) [TopologicalSpace X] where
 attribute [simp] PathComponentBasepoints.mk_point
 
 /-- Some choice of a basepoint in each path component, through a right inverse of the surjection
-`ZerothHomotopy.mk`. -/
+{name}`ZerothHomotopy.mk`. -/
 noncomputable def PathComponentBasepoints.choose (X : Type*) [TopologicalSpace X] :
     PathComponentBasepoints X :=
   ⟨Function.surjInv ZerothHomotopy.mk_surjective, Function.surjInv_eq _⟩
@@ -224,13 +228,13 @@ noncomputable def PathComponentBasepoints.choose (X : Type*) [TopologicalSpace X
 instance (X : Type*) [TopologicalSpace X] : Nonempty (PathComponentBasepoints X) :=
   ⟨PathComponentBasepoints.choose X⟩
 
-/-- The chosen basepoint of the path component of `x` is joined to `x`. -/
+/-- The chosen basepoint of the path component of {lean}`x` is joined to {lean}`x`. -/
 theorem PathComponentBasepoints.joined_point_mk (β : PathComponentBasepoints X) (x : X) :
     Joined (β.point (ZerothHomotopy.mk x)) x :=
   Quotient.exact (β.mk_point (ZerothHomotopy.mk x))
 
-/-- A continuous map `f` sends the chosen basepoint of the path component of `y` into the path
-component of `f y`. -/
+/-- A continuous map {lean}`f` sends the chosen basepoint of the path component of {lean}`y` into
+the path component of {lean}`f y`. -/
 theorem PathComponentBasepoints.mk_apply_point_mk {Y : Type*} [TopologicalSpace Y]
     (β : PathComponentBasepoints Y) {f : Y → X} (hf : Continuous f) (y : Y) :
     ZerothHomotopy.mk (f (β.point (ZerothHomotopy.mk y))) = ZerothHomotopy.mk (f y) :=
@@ -238,15 +242,15 @@ theorem PathComponentBasepoints.mk_apply_point_mk {Y : Type*} [TopologicalSpace 
 
 end TauCeti
 
-/-- **The preimage of a union of path components is a union of path components.** A continuous map
-sends the path component of `x` into the path component of its image. -/
+/-- *The preimage of a union of path components is a union of path components.* A continuous map
+sends the path component of {lean}`x` into the path component of its image. -/
 theorem Continuous.pathComponent_subset_preimage {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {t : Set Y} {f : X → Y} (hf : Continuous f)
     (ht : ∀ y ∈ t, pathComponent y ⊆ t) {x : X} (hx : x ∈ f ⁻¹' t) :
     pathComponent x ⊆ f ⁻¹' t :=
   fun _ hz ↦ ht _ hx (hf.mapsTo_pathComponent x hz)
 
-/-- **A clopen set is a union of path components.** A clopen set contains the connected component,
+/-- *A clopen set is a union of path components.* A clopen set contains the connected component,
 hence the path component, of each of its points. -/
 theorem IsClopen.pathComponent_subset {Y : Type*} [TopologicalSpace Y] {S : Set Y}
     (hS : IsClopen S) : ∀ y ∈ S, pathComponent y ⊆ S := fun _ hy ↦
@@ -256,10 +260,10 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Paths in a subspace containing a path component.** If a subspace `S` contains the path
-component of `a ∈ S`, mapping along the inclusion identifies the paths in `S` from `a` to `b` with
-the paths in the ambient space with the same endpoints. The inverse corestricts a path to `S`,
-which it never leaves (`Path.mem_pathComponent`). -/
+/-- *Paths in a subspace containing a path component.* If a subspace {lean}`S` contains the path
+component of $`a \in S`, mapping along the inclusion identifies the paths in {lean}`S` from
+{lean}`a` to {lean}`b` with the paths in the ambient space with the same endpoints. The inverse
+corestricts a path to {lean}`S`, which it never leaves ({name}`Path.mem_pathComponent`). -/
 def subtypeHomeomorphOfPathComponentSubset {S : Set X} {a b : S}
     (hS : pathComponent (a : X) ⊆ S) : Path a b ≃ₜ Path (a : X) (b : X) where
   toFun γ := γ.map continuous_subtypeVal
@@ -303,28 +307,29 @@ namespace ContinuousMap
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [PathConnectedSpace X]
 
-/-- Corestrict a continuous map `f : C(X, Y)` out of a path-connected space, sending `x₀` to `y₀`,
-to `pathComponent y₀`. -/
+/-- Corestrict a continuous map $`f : C(X, Y)` out of a path-connected space, sending {lean}`x₀` to
+{lean}`y₀`, to {lean}`pathComponent y₀`. -/
 def codRestrictPathComponent (f : C(X, Y)) {x₀ : X} {y₀ : Y} (hf : f x₀ = y₀) :
     C(X, pathComponent y₀) :=
   f.codRestrict (pathComponent y₀) fun x ↦
     hf ▸ (PathConnectedSpace.joined x₀ x).map f.continuous
 
-/-- The values of `f.codRestrictPathComponent hf` in `Y` are those of `f`. -/
+/-- The values of {lean}`f.codRestrictPathComponent hf` in {lean}`Y` are those of {lean}`f`. -/
 @[simp]
 theorem coe_codRestrictPathComponent_apply (f : C(X, Y)) {x₀ : X} {y₀ : Y} (hf : f x₀ = y₀)
     (x : X) : (f.codRestrictPathComponent hf x : Y) = f x :=
   f.coe_codRestrict_apply _ _ x
 
-/-- Composing `f.codRestrictPathComponent hf` with the inclusion of `pathComponent y₀` recovers
-`f`. -/
+/-- Composing {lean}`f.codRestrictPathComponent hf` with the inclusion of {lean}`pathComponent y₀`
+recovers {lean}`f`. -/
 @[simp]
 theorem subtypeVal_comp_codRestrictPathComponent (f : C(X, Y)) {x₀ : X} {y₀ : Y}
     (hf : f x₀ = y₀) :
     (subtypeVal (pathComponent y₀)).comp (f.codRestrictPathComponent hf) = f :=
   f.subtypeVal_comp_codRestrict _ _
 
-/-- `f.codRestrictPathComponent hf` sends `x₀` to `TauCeti.pathComponentSelf y₀`. -/
+/-- {lean}`f.codRestrictPathComponent hf` sends {lean}`x₀` to {lean}`TauCeti.pathComponentSelf y₀`.
+-/
 @[simp]
 theorem codRestrictPathComponent_apply_self (f : C(X, Y)) {x₀ : X} {y₀ : Y} (hf : f x₀ = y₀) :
     f.codRestrictPathComponent hf x₀ = TauCeti.pathComponentSelf y₀ :=

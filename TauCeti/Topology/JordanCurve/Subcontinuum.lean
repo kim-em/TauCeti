@@ -11,70 +11,81 @@ public import TauCeti.Topology.JordanCurve.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper subcontinuum of a Jordan curve is an arc
 
-`TauCeti/Topology/JordanCurve/Separation.lean` cuts a Jordan curve at one or two *given* points.
-This file describes the pieces from the other side: it classifies the compact connected subsets of
-a Jordan curve. Every one of them other than the curve itself is a point or an **arc** — the range
-of an injective path — and its complement in the curve is again path connected. In particular a
-compact connected subset that is *nowhere dense in the curve* is a subsingleton, hence a single
-point as soon as it is nonempty, which is the form in which the classification is spent.
+{module -checked}`TauCeti.Topology.JordanCurve.Separation` cuts a Jordan curve at one or two _given_
+points. This file describes the pieces from the other side: it classifies the compact connected
+subsets of a Jordan curve. Every one of them other than the curve itself is a point or an *arc* —
+the range of an injective path — and its complement in the curve is again path connected. In
+particular a compact connected subset that is _nowhere dense in the curve_ is a subsingleton, hence
+a single point as soon as it is nonempty, which is the form in which the classification is spent.
 
 ## The argument
 
-Everything is transported from the model curve `Circle`, so the work is on the circle, and the
-transport is the parametrization `TauCeti.jordanParam` of `TauCeti/Topology/JordanCurve/Basic.lean`.
+Everything is transported from the model curve {name}`Circle`, so the work is on the circle, and the
+transport is the parametrization {name}`TauCeti.jordanParam` of
+{module}`TauCeti.Topology.JordanCurve.Basic`.
 
-The circle half is `TauCeti/Topology/Circle/Arc.lean`: a nonempty closed preconnected proper subset
-of the circle is a closed arc `Circle.exp '' Icc a b` with `b - a < 2 * π`
-(`TauCeti.exists_eq_circleExp_image_Icc`), the two degenerate cases `a = b` and the empty set being
-the point and the empty set, and its complement is the open arc `Circle.exp '' Ioo b (a + 2 * π)`
-(`TauCeti.compl_circleExp_image_Icc`), path connected as the continuous image of an interval. So a
-proper subcontinuum `S` of the curve is the image of such a closed arc of angles under the
-parametrization, and `C \ S` the image of the complementary open arc.
+The circle half is {module}`TauCeti.Topology.Circle.Arc`: a nonempty closed preconnected proper
+subset of the circle is a closed arc {forward_lean}`Circle.exp '' Set.Icc (a : ℝ) b` with
+$`b - a < 2 \cdot \pi` ({name}`TauCeti.exists_eq_circleExp_image_Icc`), the two degenerate cases
+$`a = b` and the empty set being the point and the empty set, and its complement is the open arc
+{forward_lean}`Circle.exp '' Set.Ioo (b : ℝ) (a + 2 * Real.pi)`
+({name}`TauCeti.compl_circleExp_image_Icc`), path connected as the continuous image of an
+interval. So a proper subcontinuum $`S` of the curve is the image of such a closed arc of angles
+under the parametrization, and $`C \setminus S` the image of the complementary open arc.
 
-Nowhere density is the same computation once more. If `a < b` then the midpoint `(a + b) / 2` names
-a point of `S` whose angle lies outside `Icc b (a + 2 * π)`. The image of that interval is a closed
-arc of the circle that contains the angles of the whole of `C \ S`. The parametrization is
-inducing, so adherence of the point to `C \ S` in the ambient space would transport to adherence of
-its angle to the angles of `C \ S` on the circle, hence to that closed arc, which it is not. So
-that point of `S` is not adherent to `C \ S`, and `S` is not nowhere dense; no Hausdorff hypothesis
-on the ambient space is used. Contrapositively, a nowhere dense compact connected subset is a
-subsingleton: it is empty, or it has `a = b` and is a point.
+Nowhere density is the same computation once more. If $`a < b` then the midpoint $`(a + b) / 2`
+names a point of $`S` whose angle lies outside $`\operatorname{Icc}(b, a + 2 \cdot \pi)`. The image
+of that interval is a closed arc of the circle that contains the angles of the whole of
+$`C \setminus S`. The parametrization is inducing, so adherence of the point to $`C \setminus S` in
+the ambient space would transport to adherence of its angle to the angles of $`C \setminus S` on the
+circle, hence to that closed arc, which it is not. So that point of $`S` is not adherent to
+$`C \setminus S`, and $`S` is not nowhere dense; no Hausdorff hypothesis on the ambient space is
+used. Contrapositively, a nowhere dense compact connected subset is a subsingleton: it is empty,
+or it has $`a = b` and is a point.
 
 ## Use in the Carathéodory boundary correspondence
 
-The classification is one of the topological facts about Jordan curves that the forward direction
-of Carathéodory's boundary correspondence for a Jordan domain classically leans on. It is
-established here with no conformal input, as `TauCeti/Topology/JordanCurve/Separation.lean`
-settles the cutting of a curve at given points and `TauCeti/Topology/JordanCurve/SmallArc.lean` the
-size of the pieces that cutting leaves. Of the statements below,
-`TauCeti.IsJordanCurve.isPathConnected_sdiff` is a strict generalisation of the `Separation.lean`
-statement for a removed point.
+The classification is one of the topological facts about Jordan curves that the forward direction of
+Carathéodory's boundary correspondence for a Jordan domain classically leans on. It is established
+here with no conformal input, as {module -checked}`TauCeti.Topology.JordanCurve.Separation` settles
+the cutting of a curve at given points and {module -checked}`TauCeti.Topology.JordanCurve.SmallArc`
+the size of the pieces that cutting leaves. Of the statements below,
+{forward}`TauCeti.IsJordanCurve.isPathConnected_sdiff` is a strict generalisation of the
+{module -checked}`TauCeti.Topology.JordanCurve.Separation` statement for a removed point.
 
-A boundary cluster set of a conformal map is a *continuum contained in the image boundary*
-(`Convex.isConnected_clusterSetOn_of_isBounded` together with
-`TauCeti.clusterSetOn_subset_frontier_image`), so for a Jordan domain it is a compact connected
-subset of a Jordan curve. The results here say what such a set can be: a point, an arc, or the
-whole curve — `TauCeti.subsingleton_or_exists_injective_path_clusterSetOn`, in
-`TauCeti/Analysis/Complex/Conformal/ClusterSet.lean`. The forward direction of the correspondence
-is the assertion that for a Riemann map the first case always holds, so what remains of it on the
-Jordan-curve side is exactly the exclusion of the other two.
+A boundary cluster set of a conformal map is a _continuum contained in the image boundary_
+({name (scope := "TauCeti.Analysis.Convex.ClusterSet")}`Convex.isConnected_clusterSetOn_of_isBounded`
+together with
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ClusterSet")}`TauCeti.clusterSetOn_subset_frontier_image`),
+so for a Jordan domain it is a compact connected subset of a Jordan curve. The results here say what
+such a set can be: a point, an arc, or the whole curve —
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ClusterSet")}`TauCeti.subsingleton_or_exists_injective_path_clusterSetOn`,
+in {module -checked}`TauCeti.Analysis.Complex.Conformal.ClusterSet`. The forward direction of the
+correspondence is the assertion that for a Riemann map the first case always holds, so what remains
+of it on the Jordan-curve side is exactly the exclusion of the other two.
 
-`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` excludes both at once from a single
-condition on the subcontinuum — that it be nowhere dense in the curve. Fed to
-`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` — the criterion that turns singleton
-boundary cluster sets into a continuous extension on the closure of the domain, and the companion of
-the diameter form `TauCeti.exists_continuousOn_closure_eqOn_of_forall_exists_diam_union_le` — it
-gives `TauCeti.exists_continuousOn_closure_eqOn_of_forall_subset_closure_sdiff`, a conformal map of
-a convex domain onto a bounded Jordan-bounded region none of whose boundary cluster sets has
-interior in the boundary curve extends continuously to `closure U`. That is the conclusion of
-Carathéodory's continuity theorem; the hypothesis separating them is relative nowhere density of
-each boundary cluster set in the curve. That is a condition on the cluster sets, which depend on the
-map, its domain and the boundary point, and not one on the curve by itself: what it drops is the
-analytic content of the theorem, not the map.
+{forward}`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` excludes both at once from a
+single condition on the subcontinuum — that it be nowhere dense in the curve. Fed to
+{name (scope := "TauCeti.Topology.ClusterSet")}`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded`
+— the criterion that turns singleton boundary cluster sets into a continuous extension on the
+closure of the domain, and the companion of the diameter form
+{name (scope := "TauCeti.Analysis.Complex.Conformal.CutDiameter")}`TauCeti.exists_continuousOn_closure_eqOn_of_forall_exists_diam_union_le`
+— it gives
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ClusterSet")}`TauCeti.exists_continuousOn_closure_eqOn_of_forall_subset_closure_sdiff`,
+a conformal map of a convex domain onto a bounded Jordan-bounded region none of whose boundary
+cluster sets has interior in the boundary curve extends continuously to
+$`\operatorname{closure}(U)`. That is the conclusion of Carathéodory's continuity theorem; the
+hypothesis separating them is relative nowhere density of each boundary cluster set in the curve.
+That is a condition on the cluster sets, which depend on the map, its domain and the boundary point,
+and not one on the curve by itself: what it drops is the analytic content of the theorem, not the
+map.
 
 Verifying that hypothesis for a Riemann map is not attempted here. The classical alternative,
 showing that the boundary piece a small crosscut cuts off is itself small by the length–area
@@ -83,36 +94,38 @@ estimate, proves singletonness directly and does not pass through this file.
 ## Generality
 
 The statements are for a subset of an arbitrary topological space, as in
-`TauCeti/Topology/JordanCurve/Separation.lean`; the subcontinuum is asked to be *compact* rather
-than closed, which is what transports along the parametrization without a separation axiom. Only the
-two nowhere-density statements `TauCeti.IsJordanCurve.exists_notMem_closure_sdiff` and
-`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` speak of a closure taken in the ambient
-space; since the parametrization is inducing, that closure is read on the circle, so they need no
-separation axiom either. The corollary
-`TauCeti.IsJordanCurve.interior_eq_empty` is for a real normed space of dimension at least two,
-where a ball contains a sphere, which is a subcontinuum with more than one point.
+{module -checked}`TauCeti.Topology.JordanCurve.Separation`; the subcontinuum is asked to be
+_compact_ rather than closed, which is what transports along the parametrization without a
+separation axiom. Only the two nowhere-density statements
+{forward}`TauCeti.IsJordanCurve.exists_notMem_closure_sdiff` and
+{forward}`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` speak of a closure taken in
+the ambient space; since the parametrization is inducing, that closure is read on the circle, so
+they need no separation axiom either. The corollary
+{forward}`TauCeti.IsJordanCurve.interior_eq_empty` is for a real normed space of dimension at least
+two, where a ball contains a sphere, which is a subcontinuum with more than one point.
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.subsingleton_or_exists_injective_path` — **a proper subcontinuum of a
-  Jordan curve is a point or an arc**: it is either a subsingleton or the range of an injective
+* {forward}`TauCeti.IsJordanCurve.subsingleton_or_exists_injective_path` — *a proper subcontinuum of
+  a Jordan curve is a point or an arc*: it is either a subsingleton or the range of an injective
   path.
-* `TauCeti.IsJordanCurve.isPathConnected_sdiff` — the complement of a proper subcontinuum in the
-  curve is path connected; for a singleton this is
-  `TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton`.
-* `TauCeti.IsJordanCurve.exists_notMem_closure_sdiff` — a subcontinuum with more than one point is
-  not nowhere dense: one of its points is not adherent to the rest of the curve.
-* `TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` — the contrapositive, and the form
-  the boundary correspondence consumes: a compact connected subset of a Jordan curve every point of
-  which is adherent to the complement is a subsingleton, so a single point once it is nonempty.
-* `TauCeti.IsJordanCurve.interior_eq_empty` — a Jordan curve in a real normed space of dimension at
-  least two has empty interior.
+* {forward}`TauCeti.IsJordanCurve.isPathConnected_sdiff` — the complement of a proper subcontinuum
+  in the curve is path connected; for a singleton this is
+  {name (scope := "TauCeti.Topology.JordanCurve.Separation")}`TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton`.
+* {forward}`TauCeti.IsJordanCurve.exists_notMem_closure_sdiff` — a subcontinuum with more than one
+  point is not nowhere dense: one of its points is not adherent to the rest of the curve.
+* {forward}`TauCeti.IsJordanCurve.subsingleton_of_subset_closure_sdiff` — the contrapositive, and
+  the form the boundary correspondence consumes: a compact connected subset of a Jordan curve every
+  point of which is adherent to the complement is a subsingleton, so a single point once it is
+  nonempty.
+* {forward}`TauCeti.IsJordanCurve.interior_eq_empty` — a Jordan curve in a real normed space of
+  dimension at least two has empty interior.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
 -/
 
 public section
@@ -123,15 +136,15 @@ open Real Set Topology
 
 variable {X : Type*} [TopologicalSpace X] {C S : Set X}
 
-/-! ## Subcontinua of a Jordan curve
+/-! # Subcontinua of a Jordan curve
 
 Each statement below transports its circle counterpart along the parametrization
-`TauCeti.jordanParam e`, which is a continuous injection with range the curve. The two private
-lemmas carry the closed arc and its complement across it once and for all; the theorems then read
-off the consequences. -/
+{name}`TauCeti.jordanParam` of $`e`, which is a continuous injection with range the curve. The two
+private lemmas carry the closed arc and its complement across it once and for all; the theorems then
+read off the consequences. -/
 
-/-- The transport of `TauCeti.exists_eq_circleExp_image_Icc` to a Jordan curve: a nonempty compact
-preconnected proper subset of the curve is the image of a closed arc of angles under the
+/-- The transport of {name}`TauCeti.exists_eq_circleExp_image_Icc` to a Jordan curve: a nonempty
+compact preconnected proper subset of the curve is the image of a closed arc of angles under the
 parametrization. -/
 private lemma exists_eq_jordanParam_image (e : C ≃ₜ Circle) (hSC : S ⊆ C) (hS : IsCompact S)
     (hpre : IsPreconnected S) (hne : S.Nonempty) (hSne : S ≠ C) :
@@ -151,14 +164,14 @@ private lemma exists_eq_jordanParam_image (e : C ≃ₜ Circle) (hSC : S ⊆ C) 
     exists_eq_circleExp_image_Icc hTcompact.isClosed hTpre hTne hTuniv
   exact ⟨a, b, hab, hlt, by rw [← himg, hTeq]⟩
 
-/-- **A proper subcontinuum of a Jordan curve is a point or an arc.** A compact preconnected subset
+/-- *A proper subcontinuum of a Jordan curve is a point or an arc.* A compact preconnected subset
 of a Jordan curve other than the curve itself is either a subsingleton — the empty set or a single
 point — or the range of an injective path, which is what it means for it to be an arc.
 
-The path is the closed arc of angles produced by `TauCeti.exists_eq_circleExp_image_Icc`, carried to
-the curve; it is injective because `Circle.exp` is injective on an interval shorter than a full turn
-and the parametrization of the curve is injective outright. Its endpoints, `γ 0` and `γ 1`, are the
-two endpoints of the arc. -/
+The path is the closed arc of angles produced by {name}`TauCeti.exists_eq_circleExp_image_Icc`,
+carried to the curve; it is injective because {name}`Circle.exp` is injective on an interval shorter
+than a full turn and the parametrization of the curve is injective outright. Its endpoints,
+$`\gamma 0` and $`\gamma 1`, are the two endpoints of the arc. -/
 theorem IsJordanCurve.subsingleton_or_exists_injective_path (h : IsJordanCurve C) (hSC : S ⊆ C)
     (hS : IsCompact S) (hpre : IsPreconnected S) (hSne : S ≠ C) :
     S.Subsingleton ∨ ∃ (p q : X) (γ : Path p q), Function.Injective γ ∧ range γ = S := by
@@ -185,7 +198,7 @@ theorem IsJordanCurve.subsingleton_or_exists_injective_path (h : IsJordanCurve C
       segment_eq_Icc hab, hSeq]
 
 /-- The complement in the curve of the image of a closed arc of angles is the image of the
-complementary open arc, by `TauCeti.compl_circleExp_image_Icc` and injectivity of the
+complementary open arc, by {name}`TauCeti.compl_circleExp_image_Icc` and injectivity of the
 parametrization. -/
 private lemma sdiff_eq_jordanParam_image (e : C ≃ₜ Circle) {a b : ℝ}
     (hSeq : S = jordanParam e '' (Circle.exp '' Icc a b)) :
@@ -194,10 +207,11 @@ private lemma sdiff_eq_jordanParam_image (e : C ≃ₜ Circle) {a b : ℝ}
     (jordanParam_injective e).injOn.image_sdiff_subset (subset_univ _), image_univ,
     range_jordanParam]
 
-/-- **The complement of a proper subcontinuum in a Jordan curve is path connected.** Removing a
+/-- *The complement of a proper subcontinuum in a Jordan curve is path connected.* Removing a
 compact connected piece other than the whole curve leaves an open arc, in particular a nonempty path
 connected set. The case of a single point is
-`TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton`. -/
+{name (scope := "TauCeti.Topology.JordanCurve.Separation")}`TauCeti.IsJordanCurve.isPathConnected_sdiff_singleton`.
+-/
 theorem IsJordanCurve.isPathConnected_sdiff (h : IsJordanCurve C) (hSC : S ⊆ C) (hS : IsCompact S)
     (hpre : IsPreconnected S) (hSne : S ≠ C) : IsPathConnected (C \ S) := by
   rcases S.eq_empty_or_nonempty with rfl | hne
@@ -210,7 +224,7 @@ theorem IsJordanCurve.isPathConnected_sdiff (h : IsJordanCurve C) (hSC : S ⊆ C
   exact ((convex_Ioo b (a + 2 * π)).isPathConnected
     (nonempty_Ioo.mpr (by linarith))).image' Circle.exp.continuous.continuousOn
 
-/-! ## Nowhere density
+/-! # Nowhere density
 
 A subcontinuum with more than one point occupies a relatively open piece of the curve, so it is not
 nowhere dense there. Stated in the contrapositive this is what identifies a nowhere dense
@@ -220,13 +234,13 @@ a boundary cluster set of a conformal map is a continuum on the image boundary, 
 degenerates it. Both statements are about a closure taken in the ambient space, which is read on the
 circle along the inducing parametrization. -/
 
-/-- **A subcontinuum of a Jordan curve with more than one point is not nowhere dense in it**: one of
+/-- *A subcontinuum of a Jordan curve with more than one point is not nowhere dense in it*: one of
 its points is not adherent to the rest of the curve.
 
 The witness is the midpoint of the arc of angles carrying the subcontinuum. The complement of the
-subcontinuum in the curve is the open arc of `TauCeti.compl_circleExp_image_Icc`, whose closure
-(read on the circle, the parametrization being inducing) is contained in the compact — hence
-closed — corresponding closed arc, and the midpoint misses that arc because `Circle.exp` is
+subcontinuum in the curve is the open arc of {name}`TauCeti.compl_circleExp_image_Icc`, whose
+closure (read on the circle, the parametrization being inducing) is contained in the compact — hence
+closed — corresponding closed arc, and the midpoint misses that arc because {name}`Circle.exp` is
 injective on a period. The subcontinuum is not asked to be proper: for the whole curve the
 complement is empty and any of its points will do. -/
 theorem IsJordanCurve.exists_notMem_closure_sdiff (h : IsJordanCurve C) (hSC : S ⊆ C)
@@ -262,11 +276,11 @@ theorem IsJordanCurve.exists_notMem_closure_sdiff (h : IsJordanCurve C) (hSC : S
     exact hsu
   linarith [hs.1, hsm ▸ hs.1]
 
-/-- **A nowhere dense subcontinuum of a Jordan curve is a subsingleton**, so a single point when it
+/-- *A nowhere dense subcontinuum of a Jordan curve is a subsingleton*, so a single point when it
 is nonempty. If every point of a compact preconnected subset of a Jordan curve is adherent to the
 complement of that subset in the curve, then the subset has at most one point.
 
-This is the contrapositive of `TauCeti.IsJordanCurve.exists_notMem_closure_sdiff`. -/
+This is the contrapositive of {name}`TauCeti.IsJordanCurve.exists_notMem_closure_sdiff`. -/
 theorem IsJordanCurve.subsingleton_of_subset_closure_sdiff (h : IsJordanCurve C)
     (hSC : S ⊆ C) (hS : IsCompact S) (hpre : IsPreconnected S) (hdense : S ⊆ closure (C \ S)) :
     S.Subsingleton := by
@@ -274,7 +288,7 @@ theorem IsJordanCurve.subsingleton_of_subset_closure_sdiff (h : IsJordanCurve C)
   obtain ⟨p, hp, hpn⟩ := h.exists_notMem_closure_sdiff hSC hS hpre hnsub
   exact hpn (hdense hp)
 
-/-- **A Jordan curve in a real normed space of dimension at least two has empty interior.** -/
+/-- *A Jordan curve in a real normed space of dimension at least two has empty interior.* -/
 @[simp]
 theorem IsJordanCurve.interior_eq_empty {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hE : 1 < Module.rank ℝ E) {C : Set E} (h : IsJordanCurve C) : interior C = ∅ := by

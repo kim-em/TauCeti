@@ -10,33 +10,36 @@ public import TauCeti.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Order.Compact
 import TauCeti.Topology.Maps.IsOpenMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top sheet of a proper local homeomorphism with a separating height
 
-Let `g : X → Y` be a proper local homeomorphism and `h : X → H` a continuous height in a
-linearly ordered space with closed order relation. Suppose `(g, h)` is injective, so height
-separates points in each fiber. The *top sheet* consists of points highest in their fiber.
+Let $`g : X \to Y` be a proper local homeomorphism and $`h : X \to H` a continuous height in a
+linearly ordered space with closed order relation. Suppose $`(g, h)` is injective, so height
+separates points in each fiber. The _top sheet_ consists of points highest in their fiber.
 It is open and closed. A preconnected subset meeting it lies in it and projects injectively.
 If all fibers over a region are nonempty and lie in one preconnected core, the projection
 over that region is bijective. A proper local homeomorphism from a nonempty domain into a
 preconnected base supplies the coverage hypothesis via its clopen range.
 
-These results apply to a projection defined only on a region `S` over a base region `B` by
-using the subtype spaces `X := S` and `Y := B`. Openness of the top sheet in `S` gives
-ambient openness when `S` is open, by the open embedding of the subtype.
+These results apply to a projection defined only on a region $`S` over a base region $`B` by
+using the subtype spaces $`X := S` and $`Y := B`. Openness of the top sheet in $`S` gives
+ambient openness when $`S` is open, by the open embedding of the subtype.
 For an embedded surface in ℝ³ whose orthogonal projection onto a plane satisfies these
 hypotheses, the height in a fixed unit normal direction separates points in each fiber.
-A connected piece containing a point highest in its fiber within `S` is then a graph over
+A connected piece containing a point highest in its fiber within $`S` is then a graph over
 its projected image.
 
 ## Main results
 
-* `IsLocalHomeomorph.injOn_of_isPreconnected_of_isMaxOn_fiber`: injectivity on a preconnected
-  set containing a point highest in its fiber.
-* `IsLocalHomeomorph.bijOn_preimage_of_isPreconnected_of_preimage_subset`: bijectivity over a
-  covered region whose fibers lie in one preconnected core.
-* `IsLocalHomeomorph.bijOn_preimage_of_isConnected_of_preimage_subset`: the corollary for a
+* {forward}`IsLocalHomeomorph.injOn_of_isPreconnected_of_isMaxOn_fiber`: injectivity on a
+  preconnected set containing a point highest in its fiber.
+* {forward}`IsLocalHomeomorph.bijOn_preimage_of_isPreconnected_of_preimage_subset`: bijectivity over
+  a covered region whose fibers lie in one preconnected core.
+* {forward}`IsLocalHomeomorph.bijOn_preimage_of_isConnected_of_preimage_subset`: the corollary for a
   preconnected base.
 -/
 
@@ -68,8 +71,8 @@ theorem IsLocalHomeomorph.injOn_of_isPreconnected_of_isMaxOn_fiber
       simpa only [mem_preimage, mem_singleton_iff] using hxy.symm)
 
 /-- A proper local homeomorphism with a continuous height separating points in each fiber
-projects bijectively over a covered region `B₀` whose full preimage lies in one preconnected
-core `D`. -/
+projects bijectively over a covered region {lean}`B₀` whose full preimage lies in one preconnected
+core {lean}`D`. -/
 theorem IsLocalHomeomorph.bijOn_preimage_of_isPreconnected_of_preimage_subset
     (hg : IsLocalHomeomorph g) (hproper : IsProperMap g) (hh : Continuous h)
     (hgh : Function.Injective (fun x ↦ (g x, h x))) {B₀ : Set Y} {D : Set X}

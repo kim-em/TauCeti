@@ -9,51 +9,58 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cut times of `1`-Lipschitz rays
+# Cut times of $`1`-Lipschitz rays
 
-Let `γ : ℝ → X` be a curve in a pseudo-emetric space that starts on a set `S`. If `γ` is
-`1`-Lipschitz on `[0, R]`, then `infEDist (γ t) S ≤ t` for `t ∈ [0, R]`. A time `t` is
-*minimizing* when equality holds, that is, when the ray realizes the distance from `γ t` back to
-`S`. Equality at some time forces equality at every earlier time, and makes the ray an isometric
-segment up to that time.
+Let $`\gamma : \mathbb{R} \to X` be a curve in a pseudo-emetric space that starts on a set $`S`. If
+$`\gamma` is $`1`-Lipschitz on $`[0, R]`, then $`\operatorname{infEDist}(\gamma(t), S) \le t` for
+$`t \in [0, R]`. A time $`t` is _minimizing_ when equality holds, that is, when the ray realizes the
+distance from $`\gamma t` back to $`S`. Equality at some time forces equality at every earlier time,
+and makes the ray an isometric segment up to that time.
 
-The ray may only be relevant on a time domain `T`, for instance the times at which a geodesic is
-defined and stays in a given region. `TauCeti.rayMinimizingTimes γ S T R` is the set of minimizing
-times `t ∈ [0, R]` whose whole prefix `[0, t]` lies in `T`, and the cut time
-`TauCeti.rayCutTime γ S T R` is its supremum. The cap `R` keeps the cut time finite without
-any boundedness assumption on `X`, and the extended metric allows intrinsic metrics with infinite
-distances. For a general time domain, the `1`-Lipschitz condition is only needed on the prefixes
-`[0, u] ⊆ T` with `u ≤ R`; the results for the times spent in a closed set assume it on all of
-`[0, R]`.
+The ray may only be relevant on a time domain $`T`, for instance the times at which a geodesic is
+defined and stays in a given region. The set {forward}`TauCeti.rayMinimizingTimes` of $`\gamma`,
+$`S`, $`T` and $`R` is the set of minimizing times $`t \in [0, R]` whose whole prefix $`[0, t]`
+lies in $`T`, and the cut time {forward}`TauCeti.rayCutTime` of $`\gamma`, $`S`, $`T` and $`R` is
+its supremum. The cap $`R` keeps the cut time finite without any
+boundedness assumption on $`X`, and the extended metric allows intrinsic metrics with infinite
+distances. For a general time domain, the $`1`-Lipschitz condition is only needed on the prefixes
+$`[0, u] \subseteq T` with $`u \le R`; the results for the times spent in a closed set assume it on
+all of $`[0, R]`.
 
-Every nonnegative time before the cut time is minimizing, and so is the cut time itself as
-soon as it lies in `T`. Past the cut time, either the prefix leaves `T` or the distance to `S` is
+Every nonnegative time before the cut time is minimizing, and so is the cut time itself as soon as
+it lies in $`T`. Past the cut time, either the prefix leaves $`T` or the distance to $`S` is
 strictly smaller than the elapsed time. When the rays and their time domains depend on a parameter,
-the cut time is upper semicontinuous in it as soon as the prefix conditions `[0, t] ⊆ T` are closed
-in the parameter and the positions are continuous where they hold; this covers the times spent in a
-closed set by a continuous family of rays.
-Measurability of the cut time is in `TauCeti.MeasureTheory.MeasurableSpace.RayCutTime`.
+the cut time is upper semicontinuous in it as soon as the prefix conditions $`[0, t] \subseteq T`
+are closed in the parameter and the positions are continuous where they hold; this covers the times
+spent in a closed set by a continuous family of rays. Measurability of the cut time is in
+{module -checked}`TauCeti.MeasureTheory.MeasurableSpace.RayCutTime`.
 
 ## Main definitions
 
-* `TauCeti.rayMinimizingTimes γ S T R`: the minimizing times in `[0, R]` with prefix in `T`.
-* `TauCeti.rayCutTime γ S T R`: the supremum of these times.
+* {forward}`TauCeti.rayMinimizingTimes` of $`\gamma`, $`S`, $`T`, $`R`: the minimizing times in
+  $`[0, R]` with prefix in $`T`.
+* {forward}`TauCeti.rayCutTime` of $`\gamma`, $`S`, $`T`, $`R`: the supremum of these times.
 
 ## Main results
 
-* `LipschitzOnWith.infEDist_ray_eq_of_le`: the minimizing times of a ray form an initial interval.
-* `LipschitzOnWith.edist_ray_eq_of_infEDist_eq`: a ray that is minimizing at time `R` is an
-  isometric segment on `[0, R]`.
-* `TauCeti.mem_rayMinimizingTimes_of_lt_rayCutTime` and
-  `TauCeti.rayCutTime_mem_rayMinimizingTimes`: the nonnegative times before the cut time are
-  minimizing, and so is the cut time when it lies in `T`.
-* `TauCeti.not_subset_or_infEDist_lt_of_rayCutTime_lt`: the alternative past the cut time.
-* `TauCeti.upperSemicontinuous_rayCutTime`: upper semicontinuity of the cut time of a family of
-  rays whose prefix conditions are closed in the parameter and whose positions are continuous.
-* `TauCeti.upperSemicontinuous_rayCutTime_preimage`: upper semicontinuity of the cut time of
-  a continuous family of rays, with time domain the times spent in a closed set `D`.
+* {forward}`LipschitzOnWith.infEDist_ray_eq_of_le`: the minimizing times of a ray form an initial
+  interval.
+* {forward}`LipschitzOnWith.edist_ray_eq_of_infEDist_eq`: a ray that is minimizing at time $`R` is
+  an isometric segment on $`[0, R]`.
+* {forward}`TauCeti.mem_rayMinimizingTimes_of_lt_rayCutTime` and
+  {forward}`TauCeti.rayCutTime_mem_rayMinimizingTimes`: the nonnegative times before the cut time
+  are minimizing, and so is the cut time when it lies in $`T`.
+* {forward}`TauCeti.not_subset_or_infEDist_lt_of_rayCutTime_lt`: the alternative past the cut time.
+* {forward}`TauCeti.upperSemicontinuous_rayCutTime`: upper semicontinuity of the cut time of a
+  family of rays whose prefix conditions are closed in the parameter and whose positions are
+  continuous.
+* {forward}`TauCeti.upperSemicontinuous_rayCutTime_preimage`: upper semicontinuity of the cut time
+  of a continuous family of rays, with time domain the times spent in a closed set $`D`.
 -/
 
 public section
@@ -68,16 +75,16 @@ section Ray
 
 variable {X : Type*} [PseudoEMetricSpace X] {γ : ℝ → X} {S : Set X} {R t u : ℝ}
 
-/-- Along a ray that starts on `S` and is `1`-Lipschitz on `[0, R]`, the extended distance to `S`
-at a time `t ∈ [0, R]` is at most `t`. -/
+/-- Along a ray that starts on {lean}`S` and is $`1`-Lipschitz on $`[0, R]`, the extended distance
+to {lean}`S` at a time $`t \in [0, R]` is at most {lean}`t`. -/
 theorem infEDist_ray_le (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (ht : t ∈ Icc 0 R) : infEDist (γ t) S ≤ ENNReal.ofReal t := by
   have hd := hγ ht (left_mem_Icc.mpr (ht.1.trans ht.2))
   simpa only [ENNReal.coe_one, one_mul, Real.edist_eq_ofReal_sub_of_le ht.1, sub_zero] using
     (infEDist_le_edist_of_mem h0).trans hd
 
-/-- If a ray that starts on `S` and is `1`-Lipschitz on `[0, R]` realizes the extended distance to
-`S` at a time `u`, then it realizes it at every time `t ∈ [0, u]`. -/
+/-- If a ray that starts on {lean}`S` and is $`1`-Lipschitz on $`[0, R]` realizes the extended
+distance to {lean}`S` at a time {lean}`u`, then it realizes it at every time $`t \in [0, u]`. -/
 theorem infEDist_ray_eq_of_le (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (ht : t ∈ Icc 0 R) (hu : u ∈ Icc 0 R) (htu : t ≤ u)
     (hu_eq : infEDist (γ u) S = ENNReal.ofReal u) : infEDist (γ t) S = ENNReal.ofReal t := by
@@ -93,8 +100,8 @@ theorem infEDist_ray_eq_of_le (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 
   rw [hsum] at hstrict
   exact hstrict.not_ge (hi.trans (add_le_add le_rfl hd))
 
-/-- A ray that starts on `S`, is `1`-Lipschitz on `[0, R]` and realizes the extended distance to
-`S` at time `R` is an isometric segment on `[0, R]`. -/
+/-- A ray that starts on {lean}`S`, is $`1`-Lipschitz on $`[0, R]` and realizes the extended
+distance to {lean}`S` at time {lean}`R` is an isometric segment on $`[0, R]`. -/
 theorem edist_ray_eq_of_infEDist_eq (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (hR : infEDist (γ R) S = ENNReal.ofReal R) (ht : t ∈ Icc 0 R) (hu : u ∈ Icc 0 R) :
     edist (γ t) (γ u) = ENNReal.ofReal |t - u| := by
@@ -120,22 +127,22 @@ section MetricRay
 
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {S : Set X} {R t u : ℝ}
 
-/-- Along a ray that starts on `S` and is `1`-Lipschitz on `[0, R]`, the distance to `S` at a time
-`t ∈ [0, R]` is at most `t`. -/
+/-- Along a ray that starts on {lean}`S` and is $`1`-Lipschitz on $`[0, R]`, the distance to
+{lean}`S` at a time $`t \in [0, R]` is at most {lean}`t`. -/
 theorem infDist_ray_le (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (ht : t ∈ Icc 0 R) : infDist (γ t) S ≤ t :=
   ENNReal.toReal_le_of_le_ofReal ht.1 (hγ.infEDist_ray_le h0 ht)
 
-/-- If a ray that starts on `S` and is `1`-Lipschitz on `[0, R]` realizes the distance to `S` at a
-time `u`, then it realizes it at every time `t ∈ [0, u]`. -/
+/-- If a ray that starts on {lean}`S` and is $`1`-Lipschitz on $`[0, R]` realizes the distance to
+{lean}`S` at a time {lean}`u`, then it realizes it at every time $`t \in [0, u]`. -/
 theorem infDist_ray_eq_of_le (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (ht : t ∈ Icc 0 R) (hu : u ∈ Icc 0 R) (htu : t ≤ u) (hu_eq : infDist (γ u) S = u) :
     infDist (γ t) S = t :=
   (infEDist_eq_ofReal_iff ⟨_, h0⟩ ht.1).1 (hγ.infEDist_ray_eq_of_le h0 ht hu htu
     ((infEDist_eq_ofReal_iff ⟨_, h0⟩ hu.1).2 hu_eq))
 
-/-- A ray that starts on `S`, is `1`-Lipschitz on `[0, R]` and realizes the distance to `S` at
-time `R` is an isometric segment on `[0, R]`. -/
+/-- A ray that starts on {lean}`S`, is $`1`-Lipschitz on $`[0, R]` and realizes the distance to
+{lean}`S` at time {lean}`R` is an isometric segment on $`[0, R]`. -/
 theorem dist_ray_eq_of_infDist_eq (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0 : γ 0 ∈ S)
     (hR : infDist (γ R) S = R) (ht : t ∈ Icc 0 R) (hu : u ∈ Icc 0 R) :
     dist (γ t) (γ u) = |t - u| := by
@@ -153,14 +160,14 @@ section CutTime
 
 variable {X : Type*} [PseudoEMetricSpace X] {γ : ℝ → X} {S : Set X} {T : Set ℝ} {R t u : ℝ}
 
-/-- The minimizing times of the ray `γ` from `S` within the time domain `T`, capped at `R`: the
-times `t ∈ [0, R]` such that `[0, t] ⊆ T` and `γ` realizes the extended distance from `γ t` to `S`
-at time `t`. -/
+/-- The minimizing times of the ray {lean}`γ` from {lean}`S` within the time domain {lean}`T`,
+capped at {lean}`R`: the times $`t \in [0, R]` such that $`[0, t] \subseteq T` and {lean}`γ`
+realizes the extended distance from $`\gamma t` to {lean}`S` at time $`t`. -/
 def rayMinimizingTimes (γ : ℝ → X) (S : Set X) (T : Set ℝ) (R : ℝ) : Set ℝ :=
   {t | t ∈ Icc 0 R ∧ Icc 0 t ⊆ T ∧ infEDist (γ t) S = ENNReal.ofReal t}
 
-/-- The cut time of the ray `γ` from `S` within the time domain `T`, capped at `R`: the supremum
-of its minimizing times `TauCeti.rayMinimizingTimes γ S T R`. -/
+/-- The cut time of the ray {lean}`γ` from {lean}`S` within the time domain {lean}`T`, capped at
+{lean}`R`: the supremum of its minimizing times {lean}`TauCeti.rayMinimizingTimes γ S T R`. -/
 def rayCutTime (γ : ℝ → X) (S : Set X) (T : Set ℝ) (R : ℝ) : ℝ :=
   sSup (rayMinimizingTimes γ S T R)
 
@@ -198,7 +205,7 @@ theorem rayCutTime_mono {T' : Set ℝ} {R' : ℝ} (hR : 0 ≤ R) (h0T : 0 ∈ T)
   csSup_le_csSup bddAbove_rayMinimizingTimes ⟨0, zero_mem_rayMinimizingTimes hR h0T h0S⟩
     (rayMinimizingTimes_mono hT hRR)
 
-/-- The cut time lies between `0` and the cap. -/
+/-- The cut time lies between $`0` and the cap. -/
 theorem rayCutTime_mem_Icc (hR : 0 ≤ R) (h0T : 0 ∈ T) (h0S : γ 0 ∈ S) :
     rayCutTime γ S T R ∈ Icc 0 R :=
   ⟨le_rayCutTime (zero_mem_rayMinimizingTimes hR h0T h0S),
@@ -261,7 +268,7 @@ theorem le_rayCutTime_iff
     ht, le_rayCutTime⟩
 
 /-- Past the cut time and before the cap, either the prefix leaves the time domain or the
-extended distance to `S` is strictly smaller than the elapsed time. -/
+extended distance to {lean}`S` is strictly smaller than the elapsed time. -/
 theorem not_subset_or_infEDist_lt_of_rayCutTime_lt
     (hγ : ∀ u ≤ R, Icc 0 u ⊆ T → LipschitzOnWith 1 γ (Icc 0 u)) (h0S : γ 0 ∈ S)
     (ht : t ∈ Icc 0 R) (hcut : rayCutTime γ S T R < t) :
@@ -271,11 +278,11 @@ theorem not_subset_or_infEDist_lt_of_rayCutTime_lt
     exact fun he ↦ hcut.not_ge (le_rayCutTime ⟨ht, hprefix, he⟩)
   · exact Or.inl hprefix
 
-/-- **Upper semicontinuity of the cut time of a family of rays.** Let `Γ` be a family of rays from
-`S` with time domains `T`, each `1`-Lipschitz on the prefixes `[0, u] ⊆ T p` with `u ≤ R`.
-Suppose that for every `t ∈ (0, R)` the parameters whose time
-domain contains `[0, t]` form a closed set, on which the position at time `t` is continuous. Then
-the cut time is upper semicontinuous in the parameter. -/
+/-- *Upper semicontinuity of the cut time of a family of rays.* Let {lean}`Γ` be a family of rays
+from {lean}`S` with time domains {lean}`T`, each $`1`-Lipschitz on the prefixes
+$`[0, u] \subseteq T p` with $`u \le R`. Suppose that for every $`t \in (0, R)` the parameters whose
+time domain contains $`[0, t]` form a closed set, on which the position at time $`t` is continuous.
+Then the cut time is upper semicontinuous in the parameter. -/
 theorem upperSemicontinuous_rayCutTime {P : Type*} [TopologicalSpace P] {Γ : P → ℝ → X}
     {T : P → Set ℝ} (hΓ : ∀ p, ∀ u ≤ R, Icc 0 u ⊆ T p → LipschitzOnWith 1 (Γ p) (Icc 0 u))
     (hR : 0 ≤ R) (h0T : ∀ p, 0 ∈ T p) (h0S : ∀ p, Γ p 0 ∈ S)
@@ -317,8 +324,8 @@ section ClosedSet
 
 variable {X : Type*} [PseudoEMetricSpace X] {γ : ℝ → X} {S D : Set X} {R : ℝ}
 
-/-- Let `γ` start on `S ∩ D` and be `1`-Lipschitz on `[0, R]`, and take as time domain the times
-spent in a closed set `D`. Then the cut time is a minimizing time. -/
+/-- Let {lean}`γ` start on $`S \cap D` and be $`1`-Lipschitz on $`[0, R]`, and take as time domain
+the times spent in a closed set {lean}`D`. Then the cut time is a minimizing time. -/
 theorem rayCutTime_preimage_mem_rayMinimizingTimes (hD : IsClosed D) (hR : 0 ≤ R)
     (hγ : LipschitzOnWith 1 γ (Icc 0 R)) (h0S : γ 0 ∈ S) (h0D : γ 0 ∈ D) :
     rayCutTime γ S (γ ⁻¹' D) R ∈ rayMinimizingTimes γ S (γ ⁻¹' D) R := by
@@ -342,7 +349,7 @@ theorem rayCutTime_preimage_mem_rayMinimizingTimes (hD : IsClosed D) (hR : 0 ≤
   exact hD.closure_subset_iff.mpr hsub (hcont.mem_closure_image hmem)
 
 /-- The cut time of a continuous family of rays, with time domain the times spent in a closed set
-`D`, is upper semicontinuous in the parameter. -/
+{lean}`D`, is upper semicontinuous in the parameter. -/
 theorem upperSemicontinuous_rayCutTime_preimage {P : Type*} [TopologicalSpace P]
     {Γ : P → ℝ → X} (hD : IsClosed D) (hR : 0 ≤ R) (hΓ : ∀ p, LipschitzOnWith 1 (Γ p) (Icc 0 R))
     (h0S : ∀ p, Γ p 0 ∈ S) (h0D : ∀ p, Γ p 0 ∈ D)

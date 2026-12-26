@@ -10,15 +10,18 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grids separating a finite set of reals
 
-A finite set `C` of real numbers can be separated by a bi-infinite arithmetic progression
-`a q = t + q h`, `q ∈ ℤ`: choose the step `h` smaller than the distance between any two points
-of `C`, so that each closed interval `[a q, a (q + 1)]` contains at most one point of `C`, and
-choose the offset `t` outside the countable set `C - hℤ`, so that no grid point lies in `C`
-(`Set.Finite.exists_strictMono_notMem_subsingleton_inter_Icc`).
+A finite set $`C` of real numbers can be separated by a bi-infinite arithmetic progression
+$`a(q) = t + q h`, $`q \in \mathbb{Z}`: choose the step $`h` smaller than the distance between any
+two points of $`C`, so that each closed interval $`[a(q), a(q + 1)]` contains at most one point of
+$`C`, and choose the offset $`t` outside the countable set $`C - h\mathbb{Z}`, so that no grid point
+lies in $`C` ({forward}`Set.Finite.exists_strictMono_notMem_subsingleton_inter_Icc`).
 
 For the critical values of a function this is a sequence of regular values whose consecutive
 bands each contain at most one critical value; the sublevels at these values filter the space by
@@ -29,9 +32,10 @@ public section
 
 open Filter Set
 
-/-- **A grid separating a finite set of reals.** For a finite set `C ⊆ ℝ` there is a strictly
-increasing sequence `a : ℤ → ℝ`, tending to `-∞` and to `∞`, which avoids `C` and whose
-consecutive closed intervals `[a q, a (q + 1)]` each contain at most one point of `C`. -/
+/-- *A grid separating a finite set of reals.* For a finite set $`C \subseteq \mathbb{R}` there is a
+strictly increasing sequence $`a : \mathbb{Z} \to \mathbb{R}`, tending to $`-\infty` and to
+$`\infty`, which avoids {lean}`C` and whose consecutive closed intervals $`[a(q), a(q + 1)]` each
+contain at most one point of {lean}`C`. -/
 theorem Set.Finite.exists_strictMono_notMem_subsingleton_inter_Icc {C : Set ℝ} (hC : C.Finite) :
     ∃ a : ℤ → ℝ, StrictMono a ∧ Tendsto a atBot atBot ∧ Tendsto a atTop atTop ∧
       (∀ q, a q ∉ C) ∧ ∀ q, (C ∩ Icc (a q) (a (q + 1))).Subsingleton := by

@@ -9,11 +9,14 @@ public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Topology.MetricSpace.CoveringNumbers
 -- Private: `ENat.toENNReal_iSup` is used only in a proof.
 import Mathlib.Algebra.Order.Floor.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Packing and covering numbers via finite subsets
 
-Facts relating `ℕ∞`-valued packing and external covering numbers to finite separated sets and
+Facts relating {lean}`ℕ∞`-valued packing and external covering numbers to finite separated sets and
 finite covers, and a criterion for sequences controlled by finite covers to tend to zero.
 The internal covering number is subadditive under union, and is bounded by the number of sets
 of diameter at most the radius needed to cover the set. Finally, vectors whose coordinates lie
@@ -23,38 +26,43 @@ theorem into a bound on the size of a net.
 
 ## Main results
 
-* `Metric.coveringNumber_union_le`: the covering number is subadditive under union.
-* `Metric.coveringNumber_le_encard_of_subset_biUnion`: a cover of a set by an indexed family of
-  sets of diameter at most `ε` bounds its covering number at radius `ε` by the size of the index
-  set.
-* `Metric.externalCoveringNumber_ne_top_iff`: finiteness of the external covering number
+* {forward}`Metric.coveringNumber_union_le`: the covering number is subadditive under union.
+* {forward}`Metric.coveringNumber_le_encard_of_subset_biUnion`: a cover of a set by an indexed
+  family of sets of diameter at most $`\varepsilon` bounds its covering number at radius
+  $`\varepsilon` by the size of the index set.
+* {forward}`Metric.externalCoveringNumber_ne_top_iff`: finiteness of the external covering number
   is equivalent to existence of a finite cover.
-* `TauCeti.packingNumber_le_of_forall_finset_card_le`: a finite bound on the sizes of the finite
-  `ε`-separated subsets of a set bounds its packing number.
-* `TauCeti.exists_finset_isCover_isSeparated_card_eq_packingNumber`: a set of finite packing number
-  at scale `ε` contains a finite `ε`-separated `ε`-net whose cardinality is the packing number.
-* `Metric.IsSeparated.pairwiseDisjoint_closedBall`: the closed balls of radius `ε / 2` around
-  the points of an `ε`-separated set are pairwise disjoint.
-* `Metric.externalCoveringNumber_le_natCast_iff`: `externalCoveringNumber ε A ≤ k` if and only if
-  `A` admits a finite `ε`-cover of cardinality at most `k`.
-* `Metric.div_two_le_of_externalCoveringNumber_lt_card` and `Metric.IsCover.div_two_le_of_card_lt`:
-  if `A` contains a finite subset of mutual distance at least `δ` strictly larger than an
-  `ε`-cover, then `δ / 2 ≤ ε`.
-* `Antitone.tendsto_atTop_nhds_zero_of_isCover`: an antitone sequence bounded by a multiple of `ε`
-  at the size of every finite `ε`-cover of a totally bounded set tends to zero.
-* `Metric.IsCover.exists_finset_subset_isCover_two_mul`: a finite `ε`-cover of `A` by arbitrary
-  points gives a `2ε`-cover by points of `A` of no larger cardinality.
-* `TauCeti.exists_finset_isCover_pi_card_le_sum_choose`: in the sup metric on `ι → E`, with
-  `n = card ι`, if every vector of `S` lies within `ε` of `A θ` for some `θ ∈ Θ` in all but at
-  most `m` coordinates, and within `ε` of `G` in those exceptional coordinates, then `S` has an
-  `ε`-cover by at most `#Θ * ∑_{i ≤ m} (n choose i) g^i a^(n - i)` vectors, where `#G ≤ g` and
-  `#(A θ) ≤ a`.
+* {forward}`TauCeti.packingNumber_le_of_forall_finset_card_le`: a finite bound on the sizes of the
+  finite $`\varepsilon`-separated subsets of a set bounds its packing number.
+* {forward}`TauCeti.exists_finset_isCover_isSeparated_card_eq_packingNumber`: a set of finite
+  packing number at scale $`\varepsilon` contains a finite $`\varepsilon`-separated
+  $`\varepsilon`-net whose cardinality is the packing number.
+* {forward}`Metric.IsSeparated.pairwiseDisjoint_closedBall`: the closed balls of radius
+  $`\varepsilon / 2` around the points of an $`\varepsilon`-separated set are pairwise disjoint.
+* {forward}`Metric.externalCoveringNumber_le_natCast_iff`:
+  $`\operatorname{externalCoveringNumber}(\varepsilon, A) \le k` if and only if $`A` admits a finite
+  $`\varepsilon`-cover of cardinality at most $`k`.
+* {forward}`Metric.div_two_le_of_externalCoveringNumber_lt_card` and
+  {forward}`Metric.IsCover.div_two_le_of_card_lt`: if $`A` contains a finite subset of mutual
+  distance at least $`\delta` strictly larger than an $`\varepsilon`-cover, then
+  $`\delta / 2 \le \varepsilon`.
+* {forward}`Antitone.tendsto_atTop_nhds_zero_of_isCover`: an antitone sequence bounded by a multiple
+  of $`\varepsilon` at the size of every finite $`\varepsilon`-cover of a totally bounded set tends
+  to zero.
+* {forward}`Metric.IsCover.exists_finset_subset_isCover_two_mul`: a finite $`\varepsilon`-cover of
+  $`A` by arbitrary points gives a $`2\varepsilon`-cover by points of $`A` of no larger cardinality.
+* {forward}`TauCeti.exists_finset_isCover_pi_card_le_sum_choose`: in the sup metric on
+  $`\iota \to E`, with $`n = \operatorname{card} \iota`, if every vector of $`S` lies within
+  $`\varepsilon` of $`A \theta` for some $`\theta \in \Theta` in all but at most $`m` coordinates,
+  and within $`\varepsilon` of $`G` in those exceptional coordinates, then $`S` has an
+  $`\varepsilon`-cover by at most $`\#\Theta \cdot \sum_{i \le m} \binom{n}{i} g^i a^{n - i}`
+  vectors, where $`\#G \le g` and $`\#(A \theta) \le a`.
 
 ## References
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Adv. Math. 218 (2008), Lemma 5.7.
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   §10 (proof of Theorem 3.2).
 -/
 
@@ -65,8 +73,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- If every finite `ε`-separated subset of `A` has at most `B ≠ ∞` elements, then the packing
-number of `A` at scale `ε` is at most `B`. -/
+/-- If every finite {lean}`ε`-separated subset of {lean}`A` has at most $`B \ne \infty` elements,
+then the packing number of {lean}`A` at scale {lean}`ε` is at most {lean}`B`. -/
 theorem packingNumber_le_of_forall_finset_card_le {X : Type*} [PseudoEMetricSpace X] {ε : ℝ≥0}
     {A : Set X} {B : ℝ≥0∞} (hB : B ≠ ∞)
     (h : ∀ s : Finset X, (s : Set X) ⊆ A → IsSeparated ε (s : Set X) → (s.card : ℝ≥0∞) ≤ B) :
@@ -83,9 +91,9 @@ theorem packingNumber_le_of_forall_finset_card_le {X : Type*} [PseudoEMetricSpac
     obtain ⟨s, hsC, rfl⟩ := hCi.exists_subset_card_eq n
     exact (h s (hsC.trans hCA) (hC.subset hsC)).not_gt hn
 
-/-- If the packing number of `A` at scale `ε` is finite, then `A` contains a finite `ε`-separated
-`ε`-net whose cardinality is the packing number. Such a net is `Metric.maximalSeparatedSet ε A`,
-viewed as a `Finset`. -/
+/-- If the packing number of {lean}`A` at scale {lean}`ε` is finite, then {lean}`A` contains a
+finite {lean}`ε`-separated {lean}`ε`-net whose cardinality is the packing number. Such a net is
+{lean}`Metric.maximalSeparatedSet ε A`, viewed as a {name}`Finset`. -/
 theorem exists_finset_isCover_isSeparated_card_eq_packingNumber {X : Type*}
     [PseudoEMetricSpace X] {ε : ℝ≥0} {A : Set X} (h : packingNumber ε A ≠ ⊤) :
     ∃ C : Finset X, (C : Set X) ⊆ A ∧ IsCover ε A C ∧ IsSeparated ε (C : Set X) ∧
@@ -102,8 +110,8 @@ end TauCeti
 
 namespace Metric
 
-/-- The covering number of `A ∪ B` at radius `ε` is at most the sum of the covering numbers
-of `A` and `B` at the same radius. -/
+/-- The covering number of $`A \cup B` at radius {lean}`ε` is at most the sum of the covering
+numbers of {lean}`A` and {lean}`B` at the same radius. -/
 theorem coveringNumber_union_le {X : Type*} [PseudoEMetricSpace X] (ε : ℝ≥0) (A B : Set X) :
     coveringNumber ε (A ∪ B) ≤ coveringNumber ε A + coveringNumber ε B := by
   by_cases hA : coveringNumber ε A = ⊤
@@ -121,8 +129,9 @@ theorem coveringNumber_union_le {X : Type*} [PseudoEMetricSpace X] (ε : ℝ≥0
     _ = coveringNumber ε A + coveringNumber ε B := by
       rw [encard_minimalCover hA, encard_minimalCover hB]
 
-/-- If `A` is covered by the sets `t i`, `i ∈ I`, each of extended diameter at most `ε`, then the
-covering number of `A` at radius `ε` is at most the cardinality of `I`. -/
+/-- If {lean}`A` is covered by the sets $`t(i)`, $`i \in I`, each of extended diameter at most
+{lean}`ε`, then the covering number of {lean}`A` at radius {lean}`ε` is at most the cardinality of
+{lean}`I`. -/
 theorem coveringNumber_le_encard_of_subset_biUnion {X ι : Type*} [PseudoEMetricSpace X]
     {ε : ℝ≥0} {A : Set X} {I : Set ι} {t : ι → Set X} (hA : A ⊆ ⋃ i ∈ I, t i)
     (ht : ∀ i ∈ I, ediam (t i) ≤ ε) : coveringNumber ε A ≤ I.encard := by
@@ -144,8 +153,8 @@ theorem coveringNumber_le_encard_of_subset_biUnion {X ι : Type*} [PseudoEMetric
     exact ⟨c i, ⟨i, ⟨hi, hne⟩, rfl⟩,
       (edist_le_ediam_of_mem hxi (hc i hne).2).trans (ht i hi)⟩
 
-/-- The closed balls of radius `ε / 2` around the points of an `ε`-separated set are pairwise
-disjoint. -/
+/-- The closed balls of radius $`\varepsilon / 2` around the points of an {lean}`ε`-separated set
+are pairwise disjoint. -/
 theorem IsSeparated.pairwiseDisjoint_closedBall {X : Type*} [PseudoMetricSpace X] {ε : ℝ≥0}
     {C : Set X} (hC : IsSeparated ε C) : C.PairwiseDisjoint fun x ↦ closedBall x (ε / 2) := by
   intro x hx y hy hxy
@@ -154,8 +163,9 @@ theorem IsSeparated.pairwiseDisjoint_closedBall {X : Type*} [PseudoMetricSpace X
   rw [eDist_nnDist, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnDist] at h
   linarith
 
-/-- The external covering number of `A` at radius `ε` is at most a natural number `k` if and only
-if `A` admits a finite `ε`-cover of cardinality at most `k`. -/
+/-- The external covering number of {lean}`A` at radius {lean}`ε` is at most a natural number
+{lean}`k` if and only if {lean}`A` admits a finite {lean}`ε`-cover of cardinality at most {lean}`k`.
+-/
 theorem externalCoveringNumber_le_natCast_iff {X : Type*} [PseudoEMetricSpace X] {ε : ℝ≥0}
     {A : Set X} {k : ℕ} :
     externalCoveringNumber ε A ≤ k ↔ ∃ N : Finset X, N.card ≤ k ∧ IsCover ε A N := by
@@ -184,8 +194,9 @@ theorem externalCoveringNumber_ne_top_iff {X : Type*} [PseudoEMetricSpace X]
   · rintro ⟨N, hN, hc⟩
     exact ne_top_of_le_ne_top (encard_ne_top_iff.mpr hN) hc.externalCoveringNumber_le_encard
 
-/-- If `A` contains a finite subset `s` of points at mutual distance at least `δ` and the external
-covering number of `A` at radius `ε` is strictly less than `s.card`, then `δ / 2 ≤ ε`. -/
+/-- If {lean}`A` contains a finite subset {lean}`s` of points at mutual distance at least {lean}`δ`
+and the external covering number of {lean}`A` at radius {lean}`ε` is strictly less than
+{lean}`s.card`, then $`\delta / 2 \le \varepsilon`. -/
 theorem div_two_le_of_externalCoveringNumber_lt_card {X : Type*} [PseudoMetricSpace X] {ε : ℝ≥0}
     {A : Set X} {s : Finset X} {δ : ℝ} (hsA : (s : Set X) ⊆ A)
     (hsep : (s : Set X).Pairwise (δ ≤ dist · ·)) (hlt : externalCoveringNumber ε A < s.card) :
@@ -201,8 +212,9 @@ theorem div_two_le_of_externalCoveringNumber_lt_card {X : Type*} [PseudoMetricSp
       (packingNumber_two_mul_le_externalCoveringNumber ε A)
   exact hlt.not_ge hle
 
-/-- Pigeonhole principle for metric covers: if `N` is an `ε`-cover of `A` and `s ⊆ A` has
-strictly more points than `N` at mutual distance at least `δ`, then `δ / 2 ≤ ε`. -/
+/-- Pigeonhole principle for metric covers: if {lean}`N` is an {lean}`ε`-cover of {lean}`A` and
+$`s \subseteq A` has strictly more points than {lean}`N` at mutual distance at least {lean}`δ`, then
+$`\delta / 2 \le \varepsilon`. -/
 theorem IsCover.div_two_le_of_card_lt {X : Type*} [PseudoMetricSpace X] {ε : ℝ≥0}
     {A : Set X} {s N : Finset X} {δ : ℝ} (hcov : IsCover ε A N) (hsA : (s : Set X) ⊆ A)
     (hsep : (s : Set X).Pairwise (δ ≤ dist · ·)) (hcard : N.card < s.card) :
@@ -210,8 +222,8 @@ theorem IsCover.div_two_le_of_card_lt {X : Type*} [PseudoMetricSpace X] {ε : �
   div_two_le_of_externalCoveringNumber_lt_card hsA hsep <|
     hcov.externalCoveringNumber_le_encard.trans_lt (by simpa using hcard)
 
-/-- A finite `ε`-cover `N` of `A`, whose points need not lie in `A`, yields a `2ε`-cover by points
-of `A` with no more points than `N`. -/
+/-- A finite {lean}`ε`-cover {lean}`N` of {lean}`A`, whose points need not lie in {lean}`A`, yields
+a $`2\varepsilon`-cover by points of {lean}`A` with no more points than {lean}`N`. -/
 theorem IsCover.exists_finset_subset_isCover_two_mul {X : Type*} [PseudoEMetricSpace X]
     {ε : ℝ≥0} {A : Set X} {N : Finset X} (hN : IsCover ε A N) :
     ∃ N' : Finset X, (N' : Set X) ⊆ A ∧ IsCover (2 * ε) A N' ∧ N'.card ≤ N.card := by
@@ -228,8 +240,9 @@ end Metric
 
 open Filter in
 open scoped Topology in
-/-- If `S` is totally bounded and the antitone sequence `s` satisfies `s |N| ≤ C ε` for every
-finite `ε`-cover `N` of `S`, then `s` tends to zero. -/
+/-- If {lean}`S` is totally bounded and the antitone sequence {lean}`s` satisfies
+$`s |N| \le C \varepsilon` for every finite $`\varepsilon`-cover $`N` of {lean}`S`, then {lean}`s`
+tends to zero. -/
 theorem Antitone.tendsto_atTop_nhds_zero_of_isCover {X : Type*} [PseudoEMetricSpace X]
     {S : Set X} {s : ℕ → ℝ≥0} (hs : Antitone s) (hS : TotallyBounded S) {C : ℝ≥0}
     (h : ∀ (ε : ℝ≥0) (N : Finset X), IsCover ε S N → s N.card ≤ C * ε) :
@@ -247,12 +260,13 @@ theorem Antitone.tendsto_atTop_nhds_zero_of_isCover {X : Type*} [PseudoEMetricSp
 
 namespace TauCeti
 
-/-- **Nets for vectors with few exceptional coordinates.** Give `ι → E` the sup metric, and let
-`n` be the cardinality of `ι`. Suppose every vector `V ∈ S` admits a parameter `θ ∈ Θ` and a
-set `J` of at most `m` exceptional coordinates such that `V j` lies within `ε` of `G` for every
-`j ∈ J`, and within `ε` of `A θ` for every other coordinate `j`. If `#G ≤ g` and `#(A θ) ≤ a`
-for every `θ ∈ Θ`, then `S` has a finite `ε`-cover by at most
-`#Θ * ∑_{i ≤ m} (n choose i) g^i a^(n - i)` vectors. -/
+/-- *Nets for vectors with few exceptional coordinates.* Give $`\iota \to E` the sup metric, and let
+$`n` be the cardinality of {lean}`ι`. Suppose every vector $`V \in S` admits a parameter
+$`\theta \in \Theta` and a set $`J` of at most {lean}`m` exceptional coordinates such that $`V(j)`
+lies within {lean}`ε` of {lean}`G` for every $`j \in J`, and within {lean}`ε` of $`A \theta` for
+every other coordinate $`j`. If $`\#G \le g` and $`\#(A \theta) \le a` for every
+$`\theta \in \Theta`, then {lean}`S` has a finite {lean}`ε`-cover by at most
+$`\#\Theta \cdot \sum_{i \le m} \binom{n}{i} g^i a^{n - i}` vectors. -/
 theorem exists_finset_isCover_pi_card_le_sum_choose {ι E τ : Type*} [Fintype ι]
     [PseudoEMetricSpace E] {Θ : Finset τ} {G : Finset E} {A : τ → Finset E} {ε : ℝ≥0}
     {m g a : ℕ} {S : Set (ι → E)} (hG : G.card ≤ g) (hA : ∀ θ ∈ Θ, (A θ).card ≤ a)

@@ -8,30 +8,36 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.Monoid.Defs
 public import Mathlib.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous ring actions on real topological vector spaces
 
-Let a ring `R` that is a real topological vector space act continuously on a Hausdorff real
-topological vector space `F`. The action is biadditive and continuous, hence real-bilinear, since
-a continuous additive map between real topological vector spaces is real-linear
-(`map_real_smul`). Being jointly continuous, it is also continuous as a curried map for the
-topology of bounded convergence (`ContinuousLinearMap.continuous_of_continuous_uncurry`). Scalar
-multiplication is therefore a continuous real-bilinear map
-`ContinuousLinearMap.lsmulReal R F : R →L[ℝ] F →L[ℝ] F`. This is the bilinear counterpart of
-`AddMonoidHom.toRealLinearMap`.
+Let a ring $`R` that is a real topological vector space act continuously on a Hausdorff real
+topological vector space $`F`. The action is biadditive and continuous, hence real-bilinear, since a
+continuous additive map between real topological vector spaces is real-linear
+({name}`map_real_smul`). Being jointly continuous, it is also continuous as a curried map for the
+topology of bounded convergence ({name}`ContinuousLinearMap.continuous_of_continuous_uncurry`).
+Scalar multiplication is therefore a continuous real-bilinear map
+{forward}`ContinuousLinearMap.lsmulReal` of $`R` and $`F`, of type
+$`R \to_L[\mathbb{R}] F \to_L[\mathbb{R}] F`. This is the bilinear counterpart of
+{name}`AddMonoidHom.toRealLinearMap`.
 
-Unlike `ContinuousLinearMap.lsmul ℝ R`, no real algebra structure on `R`, no scalar tower
-`IsScalarTower ℝ R F`, and no bound `IsBoundedSMul R F` on the action is assumed. On normed spaces
-the resulting continuous bilinear map is bounded, so a continuous action of a normed ring that is
-a real normed space satisfies `‖r • x‖ ≤ C * ‖r‖ * ‖x‖` for some `C`.
+Unlike the map over ℝ for $`R` given by
+{name (scope := "Mathlib.Analysis.Normed.Operator.Mul")}`ContinuousLinearMap.lsmul`
+no real algebra structure on $`R`, no scalar tower {name}`IsScalarTower` ℝ $`R` $`F`, and no
+bound {name}`IsBoundedSMul` $`R` $`F` on the action is assumed. On normed spaces the resulting
+continuous bilinear map is bounded, so a continuous action of a normed ring that is
+a real normed space satisfies $`\|r \cdot x\| \le C \cdot \|r\| \cdot \|x\|` for some $`C`.
 
 For a Hausdorff real topological vector space with separately continuous ring multiplication,
-`map_real_smul` gives scalar compatibility in both slots:
-`NonUnitalNonAssocRing.isScalarTower_real` and `NonUnitalNonAssocRing.smulCommClass_real`.
-Likewise, a monoid acting on a Hausdorff real topological vector space by continuous additive maps
-acts by real-linear maps, so its action commutes with real scalars
-(`ContinuousConstSMul.smulCommClass_real`).
+{name}`map_real_smul` gives scalar compatibility in both slots:
+{forward}`NonUnitalNonAssocRing.isScalarTower_real` and
+{forward}`NonUnitalNonAssocRing.smulCommClass_real`. Likewise, a monoid acting on a Hausdorff real
+topological vector space by continuous additive maps acts by real-linear maps, so its action
+commutes with real scalars ({forward}`ContinuousConstSMul.smulCommClass_real`).
 -/
 
 public section
@@ -42,9 +48,10 @@ variable (R F : Type*) [Ring R] [TopologicalSpace R] [IsTopologicalAddGroup R] [
   [ContinuousSMul ℝ R] [AddCommGroup F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [Module ℝ F] [ContinuousSMul ℝ F] [T2Space F] [Module R F] [ContinuousSMul R F]
 
-/-- Scalar multiplication `(r, x) ↦ r • x` of a continuous action of a ring `R` that is a real
-topological vector space, on a Hausdorff real topological vector space `F`, as a continuous
-real-bilinear map. No compatibility between the real structures and the action is assumed. -/
+/-- Scalar multiplication $`(r, x) \mapsto r \cdot x` of a continuous action of a ring {lean}`R`
+that is a real topological vector space, on a Hausdorff real topological vector space {lean}`F`, as
+a continuous real-bilinear map. No compatibility between the real structures and the action is
+assumed. -/
 def lsmulReal : R →L[ℝ] F →L[ℝ] F :=
   let B : R →ₗ[ℝ] F →L[ℝ] F :=
     { toFun r := (smulAddHom R F r).toRealLinearMap (continuous_const_smul r)

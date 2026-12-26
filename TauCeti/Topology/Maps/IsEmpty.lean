@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Topology.Maps.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed embeddings out of an empty space
 
 Every map out of an empty space is a closed embedding. Mathlib proves the open version
-(`Topology.IsOpenEmbedding.of_isEmpty`); this file supplies the closed one.
+({name}`Topology.IsOpenEmbedding.of_isEmpty`); this file supplies the closed one.
 -/
 
 public section

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls of a chart covering a compact set
 
-An open partial homeomorphism `φ : M → E` into a pseudometric space pulls closed balls of `E`
-back to `M` through `φ.symm`. This file proves that a compact subset `A` of the source of `φ` is
-covered by finitely many such balls centred at points of `A`, all lying in the target of `φ` and
-pulling back into a given neighbourhood of `A`
-(`OpenPartialHomeomorph.exists_finset_closedBall_cover`). The images under `φ.symm` of closed
-balls about `φ b` inside the target form a basis of neighbourhoods of a point `b` of the source
-(`OpenPartialHomeomorph.exists_symm_image_closedBall_subset`).
+An open partial homeomorphism $`\varphi : M \to E` into a pseudometric space pulls closed balls of
+$`E` back to $`M` through $`\varphi^{-1}`. This file proves that a compact subset $`A` of the source
+of $`\varphi` is covered by finitely many such balls centred at points of $`A`, all lying in the
+target of $`\varphi` and pulling back into a given neighbourhood of $`A`
+({forward}`OpenPartialHomeomorph.exists_finset_closedBall_cover`). The images under $`\varphi^{-1}`
+of closed balls about $`\varphi b` inside the target form a basis of neighbourhoods of a point $`b`
+of the source ({forward}`OpenPartialHomeomorph.exists_symm_image_closedBall_subset`).
 -/
 
 public section
@@ -28,9 +31,10 @@ namespace OpenPartialHomeomorph
 
 variable {M E : Type*} [TopologicalSpace M] [PseudoMetricSpace E]
 
-/-- **Closed chart balls form a neighbourhood basis.** Every neighbourhood `B` of a point `b` of
-the source of `φ` contains the image under `φ.symm` of a closed ball about `φ b` of positive radius
-lying in the target of `φ`, and that image is a neighbourhood of `b`. -/
+/-- *Closed chart balls form a neighbourhood basis.* Every neighbourhood {lean}`B` of a point
+{lean}`b` of the source of {lean}`φ` contains the image under {lean}`φ.symm` of a closed ball about
+{lean}`φ b` of positive radius lying in the target of {lean}`φ`, and that image is a neighbourhood
+of {lean}`b`. -/
 theorem exists_symm_image_closedBall_subset (φ : OpenPartialHomeomorph M E) {b : M}
     (hb : b ∈ φ.source) {B : Set M} (hB : B ∈ 𝓝 b) :
     ∃ r > 0, closedBall (φ b) r ⊆ φ.target ∧ φ.symm '' closedBall (φ b) r ⊆ B ∧
@@ -42,8 +46,9 @@ theorem exists_symm_image_closedBall_subset (φ : OpenPartialHomeomorph M E) {b 
   refine ⟨r, hr, fun z hz ↦ (hrB hz).1, image_subset_iff.2 fun z hz ↦ (hrB hz).2, ?_⟩
   simpa only [φ.left_inv hb] using φ.symm.image_mem_nhds hb' (closedBall_mem_nhds _ hr)
 
-/-- A compact subset `A` of the source of a chart `φ` is covered by finitely many closed balls of
-`φ`, centred at points of `A`, whose images lie in a given neighbourhood `U` of `A`. -/
+/-- A compact subset {lean}`A` of the source of a chart {lean}`φ` is covered by finitely many closed
+balls of {lean}`φ`, centred at points of {lean}`A`, whose images lie in a given neighbourhood
+{lean}`U` of {lean}`A`. -/
 theorem exists_finset_closedBall_cover (φ : OpenPartialHomeomorph M E) {A U : Set M}
     (hA : IsCompact A) (hAφ : A ⊆ φ.source) (hU : U ∈ 𝓝ˢ A) :
     ∃ (t : Finset M) (r : M → ℝ), (∀ a ∈ t, a ∈ A ∧ 0 < r a ∧

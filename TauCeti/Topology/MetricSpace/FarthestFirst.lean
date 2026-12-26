@@ -9,38 +9,44 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Farthest-first sequences
 
-A list `l` of points of a space with a distance `dist` is farthest-first when each entry after
-the first is a point whose distance to the set of earlier entries is the largest possible. A
-farthest-first list of length `k` is a choice of centres by the farthest-first traversal of
-Gonzalez for the `k`-centre problem. The main result is the approximation guarantee of this
-method: if at most `l.length` points cover the space with radius `r`, then the entries of a
-farthest-first list `l` cover it with radius `2 * r`.
+A list $`l` of points of a space with a distance {name}`dist` is farthest-first when each entry
+after the first is a point whose distance to the set of earlier entries is the largest possible. A
+farthest-first list of length $`k` is a choice of centres by the farthest-first traversal of
+Gonzalez for the $`k`-centre problem. The main result is the approximation guarantee of this method:
+if at most the length {name}`List.length` of $`l` points cover the space with radius $`r`, then the
+entries of a farthest-first list $`l` cover it with radius $`2 \cdot r`.
 
 ## Main definitions
 
-* `List.IsFarthestFirst l`: for each position `i ≥ 1` of `l` and each point `x`, the distance
-  from `x` to the entries before position `i` is at most the distance from `l[i]` to them.
+* {forward}`List.IsFarthestFirst` $`l`: for each position $`i \ge 1` of $`l` and each point $`x`,
+  the distance from $`x` to the entries before position $`i` is at most the distance from $`l[i]` to
+  them.
 
 ## Main results
 
-* `List.isFarthestFirst_iff`: the defining property.
-* `List.isFarthestFirst_nil`, `List.isFarthestFirst_singleton`: the empty list and every list of
-  one entry are farthest-first.
-* `List.isFarthestFirst_append_singleton_iff`: `l ++ [z]` is farthest-first exactly when `l` is
-  and, if `l` is nonempty, `z` is a point farthest from the entries of `l`.
-* `List.IsFarthestFirst.take`: an initial segment of a farthest-first list is farthest-first.
-* `List.IsFarthestFirst.exists_dist_le_two_mul`: if at most `l.length` points cover the space
-  with radius `r`, the entries of a farthest-first list `l` cover it with radius `2 * r`.
+* {forward}`List.isFarthestFirst_iff`: the defining property.
+* {forward}`List.isFarthestFirst_nil`, {forward}`List.isFarthestFirst_singleton`: the empty list and
+  every list of one entry are farthest-first.
+* {forward}`List.isFarthestFirst_append_singleton_iff`: $`l ++ [z]` is farthest-first exactly when
+  $`l` is and, if $`l` is nonempty, $`z` is a point farthest from the entries of $`l`.
+* {forward}`List.IsFarthestFirst.take`: an initial segment of a farthest-first list is
+  farthest-first.
+* {forward}`List.IsFarthestFirst.exists_dist_le_two_mul`: if at most the length {name}`List.length`
+  of $`l` points cover the space with radius $`r`, the entries of a farthest-first list $`l` cover
+  it with radius $`2 \cdot r`.
 
 ## References
 
-* T. F. Gonzalez, *Clustering to minimize the maximum intercluster distance*, Theoret. Comput.
+* T. F. Gonzalez, _Clustering to minimize the maximum intercluster distance_, Theoret. Comput.
   Sci. 38 (1985), 293-306.
-* D. P. Williamson and D. B. Shmoys, *The Design of Approximation Algorithms*, Cambridge
+* D. P. Williamson and D. B. Shmoys, _The Design of Approximation Algorithms_, Cambridge
   University Press, 2011, Theorem 2.3.
 -/
 
@@ -54,10 +60,10 @@ section Dist
 
 variable [Dist V]
 
-/-- A list `l` is farthest-first when, for each position `i ≥ 1`, every point `x` has an entry
-`c` before position `i` with `dist x c ≤ dist l[i] c'` for every entry `c'` before position `i`:
-the distance from `l[i]` to the set of earlier entries is the largest possible. The first entry
-is arbitrary. -/
+/-- A list {lean}`l` is farthest-first when, for each position $`i \ge 1`, every point $`x` has an
+entry $`c` before position $`i` with $`\operatorname{dist} x c \le \operatorname{dist} l[i] c'` for
+every entry $`c'` before position $`i`: the distance from $`l[i]` to the set of earlier entries is
+the largest possible. The first entry is arbitrary. -/
 def IsFarthestFirst (l : List V) : Prop :=
   ∀ (i : ℕ) (hi : i < l.length), 0 < i →
     ∀ x, ∃ c ∈ l.take i, ∀ c' ∈ l.take i, dist x c ≤ dist l[i] c'
@@ -80,9 +86,9 @@ theorem isFarthestFirst_singleton (a : V) : [a].IsFarthestFirst := by
   simp only [length_singleton] at hi
   omega
 
-/-- `l ++ [z]` is farthest-first exactly when `l` is farthest-first and, if `l` is nonempty,
-every point `x` has an entry `c` of `l` with `dist x c ≤ dist z c'` for every entry `c'` of
-`l`. -/
+/-- $`l ++ [z]` is farthest-first exactly when {lean}`l` is farthest-first and, if {lean}`l` is
+nonempty, every point $`x` has an entry $`c` of {lean}`l` with
+$`\operatorname{dist} x c \le \operatorname{dist} z c'` for every entry $`c'` of {lean}`l`. -/
 theorem isFarthestFirst_append_singleton_iff {l : List V} {z : V} :
     (l ++ [z]).IsFarthestFirst ↔ l.IsFarthestFirst ∧
       (l ≠ [] → ∀ x, ∃ c ∈ l, ∀ c' ∈ l, dist x c ≤ dist z c') := by
@@ -114,8 +120,8 @@ theorem IsFarthestFirst.take {l : List V} (hl : l.IsFarthestFirst) (n : ℕ) :
   simp only [List.take_take, min_eq_left hi.1.le, List.getElem_take]
   exact ⟨c, hc, hc'⟩
 
-/-- If every entry of a farthest-first list `l` is at distance more than `s` from a point `x`,
-then any two entries at different positions are at distance more than `s`. -/
+/-- If every entry of a farthest-first list {lean}`l` is at distance more than {lean}`s` from a
+point {lean}`x`, then any two entries at different positions are at distance more than {lean}`s`. -/
 private theorem IsFarthestFirst.lt_dist_getElem {l : List V} (hl : l.IsFarthestFirst) {x : V}
     {s : ℝ} (hx : ∀ c ∈ l, s < dist x c) {i j : ℕ} (hij : i < j) (hj : j < l.length) :
     s < dist l[j] l[i] := by
@@ -128,8 +134,8 @@ end Dist
 variable [PseudoMetricSpace V]
 
 /-- The approximation guarantee of the farthest-first traversal (Gonzalez): if at most
-`l.length` points `C` cover the space with radius `r`, then the entries of a farthest-first
-list `l` cover it with radius `2 * r`. -/
+{lean}`l.length` points {lean}`C` cover the space with radius {lean}`r`, then the entries of a
+farthest-first list {lean}`l` cover it with radius $`2 \cdot r`. -/
 theorem IsFarthestFirst.exists_dist_le_two_mul {l : List V} (hl : l.IsFarthestFirst)
     {C : Finset V} (hC : C.card ≤ l.length) {r : ℝ} (hr : ∀ x, ∃ c ∈ C, dist x c ≤ r) (x : V) :
     ∃ c ∈ l, dist x c ≤ 2 * r := by

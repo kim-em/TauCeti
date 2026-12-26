@@ -8,55 +8,69 @@ module
 public import TauCeti.Topology.ImplicitAtlas.DeformationSpace.Restrict
 public import TauCeti.Topology.ImplicitAtlas.PartialComplex.Basic
 public import TauCeti.Topology.Sheaves.KSheaf.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial virtual complexes of a restricted implicit atlas
 
-Let `𝒞 = (𝒜.restrictThickening hC Y hY).restrictRegLocus hR` be the restriction of an implicit
-atlas `𝒜` on `X` to a subthickening `C_I ⊆ X_I` over `Y ⊆ X`, with regular loci `R_I ⊆ C_I`, such
-as a transverse cut (`TauCeti.ImplicitAtlas.Core.transverseCut`) or the fiber product
-`Z = X₁ ×_M X₂` of two implicit atlases inside their product (`TauCeti.ImplicitAtlas.fiberProd`,
-whose data are such a restriction of `𝒜₁.prod 𝒜₂` by `TauCeti.ImplicitAtlas.toCore_fiberProd`).
-The inclusion of deformation spaces `ι : D^𝒞_(I,J,B) → D^𝒜_(I,J,B)`
-(`TauCeti.ImplicitAtlas.Core.deformationInclusion`) is an equivariant map of pairs. This file
+Let
+$`\mathcal{C} = \operatorname{restrictRegLocus}(\operatorname{restrictThickening}(\mathcal{A}, h_C, Y, h_Y), h_R)`
+be the restriction of an implicit atlas $`\mathcal{A}` on $`X` to a subthickening
+$`C_I \subseteq X_I` over $`Y \subseteq X`, with regular loci $`R_I \subseteq C_I`, such as a
+transverse cut
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.Core.transverseCut`)
+or the fiber product $`Z = X_1 \times_M X_2` of two implicit atlases inside their product
+({name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.fiberProd`,
+whose data are such a restriction of $`\mathcal{A}_1 \times \mathcal{A}_2` by
+{name (scope := "TauCeti.Topology.ImplicitAtlas.FiberProduct")}`TauCeti.ImplicitAtlas.toCore_fiberProd`).
+The inclusion of deformation spaces $`\iota : D^{\mathcal{C}}_{I,J,B} \to D^{\mathcal{A}}_{I,J,B}`
+({name}`TauCeti.ImplicitAtlas.Core.deformationInclusion`) is an equivariant map of pairs. This file
 passes it to the deformation pairs and to the partial virtual complexes
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`).
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`).
 
-* **The deformation pairs.** For subsets `K' ⊆ Y` and `K ⊆ X` with `K ∩ Y ⊆ K'`, `ι` maps the pair
-  `(D^𝒞, D^𝒞 ∖ Z_K')` to `(D^𝒜, D^𝒜 ∖ Z_K)`, equivariantly for `Γ_B`
-  (`TauCeti.ImplicitAtlas.Core.deformationPairInclusion`). It commutes with the restrictions of the
-  deformation pairs along inclusions of supports
-  (`TauCeti.ImplicitAtlas.Core.deformationPairRestriction_comp_deformationPairInclusion`) and with
-  the comparisons `D_(I,J,B) → D_(I',J',B)` behind the interval arrows
-  (`TauCeti.ImplicitAtlas.Core.deformationPairInclusion_comp_deformationPairArrow`).
-* **The partial virtual complexes.** Taking invariant relative chains, the inclusion induces, for
-  every `d`, a map of K-presheaves on `Y` from the partial virtual complex `R^𝒞_IJ` of `𝒞` to the
-  pullback along `Y → X` (`TopCat.KPresheaf.pullback`) of that of `𝒜`, whose value on a compact
-  `K ⊆ Y` is `R^𝒜_IJ(K)` (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`): in each
-  degree `q` it is the map of invariant chains
-  `C_(d + m_B - q)(D^𝒞, D^𝒞 ∖ Z_K) → C_(d + m_B - q)(D^𝒜, D^𝒜 ∖ Z_K)` of the inclusion.
-  It commutes with the comparisons of partial virtual complexes and with the weighted interval
-  arrows (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion_comp_pullback_map_
-  partialVirtualComplexMap`, `TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion_comp_
-  pullback_map_partialVirtualComplexArrow`), with the same weights `|Γ_(J ∖ J')|⁻¹`, since the
-  groups of `𝒞` are those of `𝒜`.
-* **The whole spaces.** For compact `X` and `Y`, the inclusion of deformation pairs of the whole
-  spaces induces a map `R^𝒞_IJ(Y) ⟶ R^𝒜_IJ(X)`
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`), the map at which the traces are
-  compared. Followed by the restriction of `R^𝒜_IJ` from `X` to `Y`, it is the component at `Y` of
-  the inclusion of partial virtual complexes
-  (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`), and it commutes with
-  the interval arrows at the whole spaces (`TauCeti.ImplicitAtlas.Core.
-  partialVirtualComplexInclusionTop_comp_partialVirtualComplexArrow_app`). Its commutation with the
-  traces is in `TauCeti.Topology.ImplicitAtlas.Trace.Restrict`.
+* *The deformation pairs.* For subsets $`K' \subseteq Y` and $`K \subseteq X` with
+  $`K \cap Y \subseteq K'`, $`\iota` maps the pair
+  $`(D^{\mathcal{C}}, D^{\mathcal{C}} \setminus Z_K')` to
+  $`(D^{\mathcal{A}}, D^{\mathcal{A}} \setminus Z_K)`, equivariantly for $`\Gamma_B`
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairInclusion`). It commutes with the
+  restrictions of the deformation pairs along inclusions of supports
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairRestriction_comp_deformationPairInclusion`)
+  and with the comparisons $`D_{I,J,B} \to D_{I',J',B}` behind the interval arrows
+  ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairInclusion_comp_deformationPairArrow`).
+* *The partial virtual complexes.* Taking invariant relative chains, the inclusion induces, for
+  every $`d`, a map of K-presheaves on $`Y` from the partial virtual complex $`R^{\mathcal{C}}_{IJ}`
+  of $`\mathcal{C}` to the pullback along $`Y \to X` ({name}`TopCat.KPresheaf.pullback`) of that of
+  $`\mathcal{A}`, whose value on a compact $`K \subseteq Y` is $`R^{\mathcal{A}}_{IJ}(K)`
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion`): in each degree $`q` it is
+  the map of invariant chains
+  $`C_{d + m_B - q}(D^{\mathcal{C}}, D^{\mathcal{C}} \setminus Z_K) \to C_{d + m_B - q}(D^{\mathcal{A}}, D^{\mathcal{A}} \setminus Z_K)`
+  of the inclusion. It commutes with the comparisons of partial virtual complexes and with the
+  weighted interval arrows (see
+  {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexMap`
+  and
+  {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexArrow`),
+  with the same weights $`|\Gamma_{J \setminus J'}|^{-1}`, since the groups of $`\mathcal{C}` are
+  those of $`\mathcal{A}`.
+* *The whole spaces.* For compact $`X` and $`Y`, the inclusion of deformation pairs of the whole
+  spaces induces a map $`R^{\mathcal{C}}_{IJ}(Y) \longrightarrow R^{\mathcal{A}}_{IJ}(X)`
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop`), the map at which the
+  traces are compared. Followed by the restriction of $`R^{\mathcal{A}}_{IJ}` from $`X` to $`Y`, it
+  is the component at $`Y` of the inclusion of partial virtual complexes
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`), and it
+  commutes with the interval arrows at the whole spaces
+  ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_partialVirtualComplexArrow_app`).
+  Its commutation with the traces is in
+  {module -checked}`TauCeti.Topology.ImplicitAtlas.Trace.Restrict`.
 
-Both partial complexes are formed with the same virtual dimension `d`: this is Pardon's raw
+Both partial complexes are formed with the same virtual dimension $`d`: this is Pardon's raw
 reindexing, a chain map with the unshifted boundary. For a fiber product of virtual dimension
-`d_Z = d₁ + d₂ - n` inside the product of virtual dimension `d₁ + d₂`, the partial complexes of the
-product formed with `d₁ + d₂` are those formed with `d_Z` shifted by `-n`, with the sign
-`(-1)^(n (q - n))` in degree `q` (`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`); so in
-the native grading of the product the inclusion raises the cochain degree by `n`, the codimension
-of the diagonal of `M`.
+$`d_Z = d_1 + d_2 - n` inside the product of virtual dimension $`d_1 + d_2`, the partial complexes
+of the product formed with $`d_1 + d_2` are those formed with $`d_Z` shifted by $`-n`, with the sign
+$`(-1)^{n (q - n)}` in degree $`q` ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`);
+so in the native grading of the product the inclusion raises the cochain degree by $`n`, the
+codimension of the diagonal of $`M`.
 
 ## References
 
@@ -91,13 +105,14 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {C : ∀ I : Finset A, Set 
 
 /-! ### The deformation pairs -/
 
-/-- **The inclusion of deformation pairs** `(D^𝒞_(I,J,B), D^𝒞_(I,J,B) ∖ Z_K') ⟶
-(D^𝒜_(I,J,B), D^𝒜_(I,J,B) ∖ Z_K)` of the restriction `𝒞` of `𝒜` to a subthickening with regular
-loci `R_I`, for subsets `K' ⊆ Y` and `K ⊆ X` with `K ∩ Y ⊆ K'`, induced by the inclusion of
-deformation spaces. It is equivariant for `Γ_B`
-(`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationAction`), and a point outside `Z_K'`
-goes to a point outside `Z_K`
-(`TauCeti.ImplicitAtlas.Core.deformationInclusion_mem_deformationSupport_iff`). -/
+/-- *The inclusion of deformation pairs*
+$`(D^{\mathcal{C}}_{I,J,B}, D^{\mathcal{C}}_{I,J,B} \setminus Z_{K'}) \longrightarrow (D^{\mathcal{A}}_{I,J,B}, D^{\mathcal{A}}_{I,J,B} \setminus Z_K)`
+of the restriction $`\mathcal{C}` of {lean}`𝒜` to a subthickening with regular loci $`R_I`, for
+subsets $`K' \subseteq Y` and $`K \subseteq X` with $`K \cap Y \subseteq K'`, induced by the
+inclusion of deformation spaces. It is equivariant for $`\Gamma_B`
+({name}`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationAction`), and a point outside
+$`Z_K'` goes to a point outside $`Z_K`
+({name}`TauCeti.ImplicitAtlas.Core.deformationInclusion_mem_deformationSupport_iff`). -/
 def deformationPairInclusion (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) {K' : Set Y}
     {K : Set X} (hK : Subtype.val ⁻¹' K ⊆ K') :
     ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationPairFunctor I hJB K' ⟶
@@ -124,9 +139,9 @@ theorem deformationPairInclusion_app_fst_apply (I : Finset A) {J B : Finset A} (
     (X := TopCat.of (((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).deformationSpace I hJB))
     _ _ p
 
-/-- **The inclusion of deformation pairs commutes with the restrictions** of the deformation pairs
-along inclusions of supports `K'₁ ⊆ K'₂` in `Y` and `K₁ ⊆ K₂` in `X`: both composites are induced
-by the inclusion of deformation spaces. -/
+/-- *The inclusion of deformation pairs commutes with the restrictions* of the deformation pairs
+along inclusions of supports $`K'_1 \subseteq K'_2` in {lean}`Y` and $`K_1 \subseteq K_2` in
+{lean}`X`: both composites are induced by the inclusion of deformation spaces. -/
 @[reassoc]
 theorem deformationPairRestriction_comp_deformationPairInclusion (I : Finset A) {J B : Finset A}
     (hJB : J ⊆ B) {K'₁ K'₂ : Set Y} {K₁ K₂ : Set X} (h' : K'₁ ⊆ K'₂) (h : K₁ ⊆ K₂)
@@ -140,9 +155,10 @@ theorem deformationPairRestriction_comp_deformationPairInclusion (I : Finset A) 
   -- Both composites have ambient map `deformationInclusion`, since the restrictions are identities.
   exact TopPair.ofSubsetMap_comp_ofSubsetMap_eq _ _ _ _ (ConcreteCategory.hom_ext _ _ fun _ ↦ rfl)
 
-/-- **The inclusion of deformation pairs commutes with the comparisons** of deformation pairs
-`D_(I,J,B) → D_(I',J',B)` (`TauCeti.ImplicitAtlas.Core.deformationPairArrow`), for
-`I ⊆ I' ⊆ J' ⊆ J ⊆ B` (`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationMap`). -/
+/-- *The inclusion of deformation pairs commutes with the comparisons* of deformation pairs
+$`D_{I,J,B} \to D_{I',J',B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationPairArrow`), for
+$`I \subseteq I' \subseteq J' \subseteq J \subseteq B`
+({name}`TauCeti.ImplicitAtlas.Core.deformationInclusion_deformationMap`). -/
 @[reassoc]
 theorem deformationPairInclusion_comp_deformationPairArrow {I I' J J' B : Finset A}
     (hII' : I ⊆ I') (hI'J' : I' ⊆ J') (hJ'J : J' ⊆ J) (hJB : J ⊆ B) {K' : Set Y} {K : Set X}
@@ -161,13 +177,14 @@ section Complexes
 
 variable (k : Type u) [CommRing k] (d : ℤ)
 
-/-- **The inclusion of partial virtual complexes** `R^𝒞_IJ(K) ⟶ R^𝒜_IJ(K)` of the restriction `𝒞`
-of `𝒜` to a subthickening with regular loci `R_I`, for compact sets `K` of `Y`, read as compact
-sets of `X` through the pullback of K-presheaves along `Y → X` (`TopCat.KPresheaf.pullback`): the
-map of invariant relative chains
-`C_(d + m_B - q)(D^𝒞, D^𝒞 ∖ Z_K; o_(E_B)^∨)^(Γ_B) → C_(d + m_B - q)(D^𝒜, D^𝒜 ∖ Z_K;
-o_(E_B)^∨)^(Γ_B)` induced by the inclusion of deformation pairs, a map of K-presheaves. Both
-complexes are formed with the same virtual dimension `d`. -/
+/-- *The inclusion of partial virtual complexes*
+$`R^{\mathcal{C}}_{IJ}(K) \longrightarrow R^{\mathcal{A}}_{IJ}(K)` of the restriction $`\mathcal{C}`
+of {lean}`𝒜` to a subthickening with regular loci $`R_I`, for compact sets $`K` of {lean}`Y`, read
+as compact sets of {lean}`X` through the pullback of K-presheaves along $`Y \to X`
+({name}`TopCat.KPresheaf.pullback`): the map of invariant relative chains
+$`C_{d + m_B - q}(D^{\mathcal{C}}, D^{\mathcal{C}} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B} \to C_{d + m_B - q}(D^{\mathcal{A}}, D^{\mathcal{A}} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}`
+induced by the inclusion of deformation pairs, a map of K-presheaves. Both complexes are formed with
+the same virtual dimension {lean}`d`. -/
 def partialVirtualComplexInclusion (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     ((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).partialVirtualComplex k d I hJB ⟶
       (TopCat.KPresheaf.pullback (TopCat.ofHom (ContinuousMap.subtypeVal Y))).obj
@@ -185,8 +202,8 @@ def partialVirtualComplexInclusion (I : Finset A) {J B : Finset A} (hJB : J ⊆ 
 
 variable {k d}
 
-/-- The component at `K` of the inclusion of partial virtual complexes is the map of invariant
-relative chains induced by the inclusion of the deformation pairs of `K`. -/
+/-- The component at {lean}`K` of the inclusion of partial virtual complexes is the map of invariant
+relative chains induced by the inclusion of the deformation pairs of {lean}`K`. -/
 theorem partialVirtualComplexInclusion_app (I : Finset A) {J B : Finset A} (hJB : J ⊆ B)
     (K : (Compacts (TopCat.of Y))ᵒᵖ) :
     (partialVirtualComplexInclusion hR k d I hJB).app K =
@@ -194,9 +211,9 @@ theorem partialVirtualComplexInclusion_app (I : Finset A) {J B : Finset A} (hJB 
         (Set.preimage_image_eq _ Subtype.val_injective).subset) :=
   (rfl)
 
-/-- **The inclusion of partial virtual complexes commutes with their comparisons**
-`R_IJ ⟶ R_I'J'` (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexMap`), for
-`I ⊆ I' ⊆ J' ⊆ J ⊆ B`. -/
+/-- *The inclusion of partial virtual complexes commutes with their comparisons*
+$`R_{IJ} \longrightarrow R_{I'J'}` ({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexMap`),
+for $`I \subseteq I' \subseteq J' \subseteq J \subseteq B`. -/
 @[reassoc]
 theorem partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexMap
     {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J') (hJ'J : J' ⊆ J) (hJB : J ⊆ B) :
@@ -214,9 +231,10 @@ theorem partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexMa
   exact F.congr_map
     (deformationPairInclusion_comp_deformationPairArrow hR hII' hI'J' hJ'J hJB _)
 
-/-- **The inclusion of partial virtual complexes commutes with the interval arrows**
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`): the comparisons commute with it, and the
-weights `|Γ_(J ∖ J')|⁻¹` are the same, since the groups of the restriction are those of `𝒜`. -/
+/-- *The inclusion of partial virtual complexes commutes with the interval arrows*
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`): the comparisons commute with it,
+and the weights $`|\Gamma_{J \setminus J'}|^{-1}` are the same, since the groups of the restriction
+are those of {lean}`𝒜`. -/
 @[reassoc]
 theorem partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexArrow
     (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k)) {I I' J J' B : Finset A} (hII' : I ⊆ I')
@@ -234,11 +252,12 @@ theorem partialVirtualComplexInclusion_comp_pullback_map_partialVirtualComplexAr
 
 variable [CompactSpace X] [CompactSpace Y] (k d)
 
-/-- **The inclusion of the partial virtual complexes of the whole spaces** `R^𝒞_IJ(Y) ⟶ R^𝒜_IJ(X)`,
-for compact `X` and `Y`: the map of invariant relative chains induced by the inclusion of the
-deformation pairs of the whole spaces. Followed by the restriction of `R^𝒜_IJ` from `X` to `Y`, it
-is the component at `Y` of the inclusion of partial virtual complexes
-(`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`). -/
+/-- *The inclusion of the partial virtual complexes of the whole spaces*
+$`R^{\mathcal{C}}_{IJ}(Y) \longrightarrow R^{\mathcal{A}}_{IJ}(X)`, for compact {lean}`X` and
+{lean}`Y`: the map of invariant relative chains induced by the inclusion of the deformation pairs of
+the whole spaces. Followed by the restriction of $`R^{\mathcal{A}}_{IJ}` from {lean}`X` to
+{lean}`Y`, it is the component at {lean}`Y` of the inclusion of partial virtual complexes
+({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexInclusionTop_comp_map`). -/
 def partialVirtualComplexInclusionTop (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     (((𝒜.restrictThickening hC Y hY).restrictRegLocus hR).partialVirtualComplex k d I hJB).obj
         (Opposite.op ⊤) ⟶
@@ -255,8 +274,9 @@ theorem partialVirtualComplexInclusionTop_def (I : Finset A) {J B : Finset A} (h
   (rfl)
 
 /-- The inclusion of the partial virtual complexes of the whole spaces, followed by the restriction
-of `R^𝒜_IJ` from `X` to the image of `Y`, is the component at `Y` of the inclusion of partial
-virtual complexes: both are induced by the inclusion of deformation spaces. -/
+of $`R^{\mathcal{A}}_{IJ}` from {lean}`X` to the image of {lean}`Y`, is the component at {lean}`Y`
+of the inclusion of partial virtual complexes: both are induced by the inclusion of deformation
+spaces. -/
 theorem partialVirtualComplexInclusionTop_comp_map (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     partialVirtualComplexInclusionTop hR k d I hJB ≫
         (𝒜.partialVirtualComplex k d I hJB).map (opHomOfLE le_top) =
@@ -269,8 +289,8 @@ theorem partialVirtualComplexInclusionTop_comp_map (I : Finset A) {J B : Finset 
   exact TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _
     (ConcreteCategory.hom_ext _ _ fun _ ↦ rfl)
 
-/-- **The inclusion of the partial virtual complexes of the whole spaces commutes with the interval
-arrows** (`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`) at the whole spaces. -/
+/-- *The inclusion of the partial virtual complexes of the whole spaces commutes with the interval
+arrows* ({name}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`) at the whole spaces. -/
 @[reassoc]
 theorem partialVirtualComplexInclusionTop_comp_partialVirtualComplexArrow_app
     (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k)) {I I' J J' B : Finset A} (hII' : I ⊆ I')

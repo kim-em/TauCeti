@@ -11,6 +11,8 @@ import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.MetricSpace.ProperSpace
 import TauCeti.Topology.MetricSpace.Isometry.CompactLimit
 
+set_option doc.verso true
+
 /-!
 # Compactness limits of geodesics
 
@@ -20,7 +22,7 @@ In a proper space, arbitrarily long minimizing segments from a fixed point give 
 
 ## References
 
-* D. Burago, Y. Burago and S. Ivanov, *A Course in Metric Geometry*, §7.5.
+* D. Burago, Y. Burago and S. Ivanov, _A Course in Metric Geometry_, §7.5.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

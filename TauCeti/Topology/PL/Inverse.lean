@@ -9,6 +9,8 @@ public import TauCeti.Topology.PL.Map
 public import TauCeti.Analysis.Convex.Polyhedron.Simplex
 public import TauCeti.Analysis.Normed.Affine.Interpolation
 
+set_option doc.verso true
+
 /-!
 # Inverses of simplicial piecewise-affine maps
 
@@ -18,20 +20,22 @@ supplied as a function with the left inverse law; continuity and PL regularity f
 the simplex formulas. This is the inverse regularity criterion used when identifying
 polyhedra by subdivisions.
 
-The finite-cover conclusion gives `TauCeti.IsPLOn` by
-`TauCeti.IsPiecewiseAffineOn.isPLOn` and restricts to chart domains by `TauCeti.IsPLOn.mono`.
-This is the local map predicate used by `TauCeti.PLPregroupoid` and `TauCeti.PLGroupoid`
-in `TauCeti.Geometry.Manifold.PLGroupoid`.
+The finite-cover conclusion gives {name}`TauCeti.IsPLOn` by
+{name}`TauCeti.IsPiecewiseAffineOn.isPLOn` and restricts to chart domains by
+{name}`TauCeti.IsPLOn.mono`. This is the local map predicate used by
+{name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Basic")}`TauCeti.PLPregroupoid` and
+{name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Basic")}`TauCeti.PLGroupoid` in
+{module -checked}`TauCeti.Geometry.Manifold.PLGroupoid.Basic`.
 
 The image simplices give the polyhedral cover, and affine interpolation on their vertices
-gives the inverse formulas. The hypothesis on the image vertices holds whenever `f` is injective
+gives the inverse formulas. The hypothesis on the image vertices holds whenever $`f` is injective
 (for instance, has a left inverse) on an affinely independent simplex
-(`AffineIndependent.image_of_injOn`). The
+({name (scope := "TauCeti.Analysis.Convex.Combination")}`AffineIndependent.image_of_injOn`). The
 ambient target is finite dimensional; the source may be any topological real vector space. The
 simplices and their images may have positive codimension or be empty. No intersection condition
 between the simplices is needed.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 1--2.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 1--2.
 -/
 
 public section

@@ -34,15 +34,16 @@ obstruction representations $`E_{\alpha}`, and let $`B` be a finite set of indic
 $`I \subseteq J \subseteq B` and a subset $`K \subseteq X`, Pardon's *partial virtual complex* is
 the complex of invariant relative chains
 
-`R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`
+$`R_{IJ}(K)^q = C_{d + m_B - q}(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}`
 
 on the deformation space $`D_{I,J,B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationSpace`) relative
 to the complement of the support $`Z_K` of $`K`
 ({name}`TauCeti.ImplicitAtlas.Core.deformationSupport`), where $`m_B = \dim E_B`, with coefficients
-in the dual `o_(E_B)^∨` of the orientation line of `E_B = ⊕_(α ∈ B) E_α`, and invariant under
-$`\Gamma_B = \prod_{\alpha \in B} \Gamma_{\alpha}`, which acts diagonally on the deformation space
-and on the coefficients. These complexes, glued over the finite poset of subsets of $`B`, make up
-the virtual cochain complex of the atlas, from which its virtual fundamental class is defined.
+in the dual $`o_{E_B}^\vee` of the orientation line of $`E_B = \bigoplus_{\alpha \in B} E_{\alpha}`,
+and invariant under $`\Gamma_B = \prod_{\alpha \in B} \Gamma_{\alpha}`, which acts diagonally on the
+deformation space and on the coefficients. These complexes, glued over the finite poset of subsets
+of $`B`, make up the virtual cochain complex of the atlas, from which its virtual fundamental class
+is defined.
 
 This file constructs them, for coefficients in a commutative ring $`k`.
 
@@ -52,18 +53,19 @@ This file constructs them, for coefficients in a commutative ring $`k`.
   ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairFunctor`). For $`K \subseteq L` the identity
   of $`D_{I,J,B}` restricts the pair of $`L` to the pair of $`K`, since $`Z_K \subseteq Z_L`, so the
   pairs form a K-presheaf ({forward}`TauCeti.ImplicitAtlas.Core.deformationPairPresheaf`).
-* *The coefficients.* The dual orientation line `o_(E_B)^∨`, on which $`g \in \Gamma_B` acts by the
-  sign of the determinant of $`g` on $`E_B`, is {name}`Representation.dualOrientationLine` of the
-  external direct sum $`E_B` ({name}`Representation.externalPi`), named
+* *The coefficients.* The dual orientation line $`o_{E_B}^\vee`, on which $`g \in \Gamma_B` acts by
+  the sign of the determinant of $`g` on $`E_B`, is {name}`Representation.dualOrientationLine` of
+  the external direct sum $`E_B` ({name}`Representation.externalPi`), named
   {forward}`TauCeti.ImplicitAtlas.partialVirtualCoefficients`.
 * *The complexes.* The complex of invariant relative chains
-  `C(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, in its homological grading, is the limit of the
-  diagonal action {name}`TopPair.diagonalChainAction`. Placing the chains of degree $`n` in cochain
-  degree $`d + m_B - n`, invariant chains become a functor of the pair with its action
-  ({forward}`TauCeti.ImplicitAtlas.invariantChainsFunctor`), and the complexes form a K-presheaf of
-  cochain complexes on $`X`, {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`, the
-  invariant chains of the K-presheaf of deformation pairs: for $`K \subseteq L` the restriction
-  `R_IJ(L) ⟶ R_IJ(K)` is induced by the identity of $`D_{I,J,B}`.
+  $`C(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}`, in its homological grading, is
+  the limit of the diagonal action {name}`TopPair.diagonalChainAction`. Placing the chains of degree
+  $`n` in cochain degree $`d + m_B - n`, invariant chains become a functor of the pair with its
+  action ({forward}`TauCeti.ImplicitAtlas.invariantChainsFunctor`), and the complexes form a
+  K-presheaf of cochain complexes on $`X`,
+  {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplex`, the invariant chains of the
+  K-presheaf of deformation pairs: for $`K \subseteq L` the restriction
+  $`R_{IJ}(L) \longrightarrow R_{IJ}(K)` is induced by the identity of $`D_{I,J,B}`.
 * *Reindexing.* For $`n + d = n'`, the invariant chains in the cochain degrees $`n' - \cdot` are the
   native shift by $`-d` of those in the degrees $`n - \cdot`, naturally in the pair, through the
   sign $`(-1)^{d (q - d)}` in degree $`q`
@@ -75,7 +77,7 @@ This file constructs them, for coefficients in a commutative ring $`k`.
   map $`D_{I,J,B} \longrightarrow D_{I',J',B}` ({name}`TauCeti.ImplicitAtlas.Core.deformationMap`)
   is an equivariant map of pairs, so it induces a map of K-presheaves
   ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexMap`). The interval arrow
-  `R_IJ ⟶ R_I'J'` is this map multiplied by `|Γ_(J ∖ J')|⁻¹`
+  $`R_{IJ} \longrightarrow R_{I'J'}` is this map multiplied by $`|\Gamma_{J \setminus J'}|^{-1}`
   ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualComplexArrow`), for coefficients in a
   commutative ring in which the orders of the isotropy groups are units, such as a field of
   characteristic zero. The arrows are strictly functorial: the arrow of an interval to itself is the
@@ -88,14 +90,16 @@ This file constructs them, for coefficients in a commutative ring $`k`.
   $`w^2`. So the partial virtual complexes form an interval diagram on the subsets of $`B`
   ({forward}`TauCeti.ImplicitAtlas.Core.partialVirtualDiagram`), the input of the flag total
   {name}`TauCeti.IntervalDiagram.total`.
-* *The empty set.* The support of `∅` is empty, so the partial virtual complexes of `∅` are zero
+* *The empty set.* The support of $`\emptyset` is empty, so the partial virtual complexes of
+  $`\emptyset` are zero
   ({forward}`TauCeti.ImplicitAtlas.Core.isZero_partialVirtualComplex_obj_of_coe_eq_empty`).
 
 The complexes are built from the core of an atlas ({name}`TauCeti.ImplicitAtlas.Core`), with the
 virtual dimension $`d` as a parameter. For an implicit atlas without boundary the relative and
 absolute partial complexes of Pardon coincide. For an atlas with boundary
-(`TauCeti.ImplicitAtlasWithBoundary`) these are the relative partial complexes; the absolute ones,
-cones over the physical boundary pieces of the deformation spaces, are in
+({name (scope := "TauCeti.Topology.ImplicitAtlas.Boundary.Basic")}`TauCeti.ImplicitAtlasWithBoundary`)
+these are the relative partial complexes; the absolute ones, cones over the physical boundary pieces
+of the deformation spaces, are in
 {module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Absolute`.
 
 ## References
@@ -167,7 +171,8 @@ variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X)
 /-! ### The action of $`\Gamma_B` on the deformation pairs -/
 
 /-- *The deformation pair* $`(D_{I,J,B}, D_{I,J,B} \setminus Z_K)` of a subset $`K \subseteq X`,
-with the action of $`\Gamma_B`, as a functor `SingleObj Γ_B ⥤ TopPair`. The action preserves the
+with the action of $`\Gamma_B`, as a functor
+$`\operatorname{SingleObj}(\Gamma_B) \to \operatorname{TopPair}`. The action preserves the
 complement of the support $`Z_K`, since $`Z_K` is invariant
 ({name}`deformationAction_mem_deformationSupport_iff`). -/
 -- The body is exposed so that the values are definitionally the pairs `(D, D ∖ Z_K)`: the maps of
@@ -413,7 +418,7 @@ section Complexes
 variable (k : Type u) [CommRing k]
 
 variable (ρ) in
-/-- The dual orientation line `o_(E_B)^∨` of the obstruction space $`E_B`, as an action of
+/-- The dual orientation line $`o_{E_B}^\vee` of the obstruction space $`E_B`, as an action of
 $`\Gamma_B` on a {lean}`k`-module: the coefficients of the partial virtual complexes. -/
 abbrev partialVirtualCoefficients (B : Finset A) : SingleObj ((α : B) → Γ α) ⥤ ModuleCat.{u} k :=
   (Representation.externalPi fun α : B ↦ ρ α).dualOrientationLine k
@@ -421,8 +426,9 @@ abbrev partialVirtualCoefficients (B : Finset A) : SingleObj ((α : B) → Γ α
 variable (ρ) in
 /-- *The invariant relative chains with coefficients in the dual orientation line, in cochain
 degrees $`n - \cdot`*, as a functor of a pair with an action of $`\Gamma_B`: a pair $`P` goes to the
-complex `C(P; o_(E_B)^∨)^(Γ_B)` of the chains invariant under the diagonal action, placed in cochain
-degrees $`n - \cdot`, and an equivariant map of pairs to the induced map of invariant chains. -/
+complex $`C(P; o_{E_B}^\vee)^{\Gamma_B}` of the chains invariant under the diagonal action, placed
+in cochain degrees $`n - \cdot`, and an equivariant map of pairs to the induced map of invariant
+chains. -/
 -- The body is exposed so that the values are definitionally the extended limits: the statement of
 -- `invariantChainsFunctor_map`, a map between values, typechecks only then.
 @[expose]
@@ -493,8 +499,9 @@ cochain degrees $`n' - \cdot` are the native shift by $`-d` of the invariant cha
 $`n - \cdot`, when $`n + d = n'`, naturally in the pair: both have the invariant chains of dimension
 $`n' - q` in degree $`q`, and the comparison multiplies degree $`q` by $`(-1)^{d (q - d)}`, which is
 $`+1` in degree {lean}`d`. For the obstruction pair and $`n = m_B` this is the comparison
-$`T_B \cong B_B[-d]` of the target `T_B^q = C_(d + m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)` of the
-global obstruction trace with the shifted obstruction complex. -/
+$`T_B \cong B_B[-d]` of the target
+$`T_B^q = C_{d + m_B - q}(E_B, E_B \setminus 0; o_{E_B}^\vee)^{\Gamma_B}` of the global obstruction
+trace with the shifted obstruction complex. -/
 def invariantChainsFunctorReindexIso (B : Finset A) {n n' : ℤ} (d : ℤ) (h : n + d = n') :
     invariantChainsFunctor ρ k B n' ≅
       invariantChainsFunctor ρ k B n ⋙ CategoryTheory.shiftFunctor (CochainComplex _ ℤ) (-d) :=
@@ -538,9 +545,10 @@ theorem invariantChainsFunctorReindexIso_hom_app_f (B : Finset A) {n n' : ℤ} (
 
 /-- *The reindexing of the invariant chains in cohomology.* In the degree $`q = n' - i`, the
 reindexing of the invariant chains of a pair {lean}`P`, followed by the identification of the
-cohomology of the shift (`(homologyFunctor _ (up ℤ) 0).shiftIso`), is $`(-1)^{d q'}`, $`q' = n - i`,
-times the composite of the identifications of both cohomologies with the homology of the invariant
-chains in dimension {lean}`i`. -/
+cohomology of the shift (the isomorphism {name}`Functor.shiftIso` of
+{lean}`HomologicalComplex.homologyFunctor (ModuleCat k) (ComplexShape.up ℤ) 0`), is $`(-1)^{d q'}`,
+$`q' = n - i`, times the composite of the identifications of both cohomologies with the homology
+of the invariant chains in dimension {lean}`i`. -/
 theorem homologyMap_invariantChainsFunctorReindexIso_hom_app_comp_shiftIso_hom_app
     (B : Finset A) {n n' : ℤ} (d : ℤ) (h : n + d = n') (P : SingleObj ((α : B) → Γ α) ⥤ TopPair.{u})
     {i : ℕ} {q q' : ℤ} (hq : (ComplexShape.embeddingUpIntLE n').f i = q)
@@ -578,11 +586,11 @@ variable (k : Type u) [CommRing k] (d : ℤ)
 
 -- The body is exposed so that the values are definitionally the extended chain complexes: the
 -- statement of `partialVirtualComplexMap_app`, a map between values, typechecks only then.
-/-- *The partial virtual complex* `R_IJ` of an implicit atlas of virtual dimension {lean}`d`, for
+/-- *The partial virtual complex* $`R_{IJ}` of an implicit atlas of virtual dimension {lean}`d`, for
 $`I \subseteq J \subseteq B` (Pardon, Definition 4.2.5): the K-presheaf of cochain complexes on
 {lean}`X` whose value on a compact set $`K` is
-`R_IJ(K)^q = C_(d + m_B - q)(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)`, $`m_B = \dim E_B`, with
-the restrictions induced by the identity of the deformation space. -/
+$`R_{IJ}(K)^q = C_{d + m_B - q}(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}`,
+$`m_B = \dim E_B`, with the restrictions induced by the identity of the deformation space. -/
 @[expose]
 def partialVirtualComplex (I : Finset A) {J B : Finset A} (hJB : J ⊆ B) :
     TopCat.KPresheaf (CochainComplex (ModuleCat.{u} k) ℤ) (TopCat.of X) :=
@@ -610,7 +618,7 @@ theorem partialVirtualComplex_map (I : Finset A) {J B : Finset A} (hJB : J ⊆ B
       (𝒜.deformationPairRestriction I hJB (SetLike.coe_subset_coe.2 (leOfHom h.unop))) :=
   (rfl)
 
-/-- *The comparison of partial virtual complexes* `R_IJ ⟶ R_I'J'`, for
+/-- *The comparison of partial virtual complexes* $`R_{IJ} \longrightarrow R_{I'J'}`, for
 $`I \subseteq I' \subseteq J' \subseteq J \subseteq B`, induced by the comparison maps of the
 deformation pairs ({name}`deformationPairArrow`), without weight. -/
 def partialVirtualComplexMap {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
@@ -655,8 +663,9 @@ theorem partialVirtualComplexMap_comp_partialVirtualComplexMap (hII' : I ⊆ I')
     (deformationPairArrow_comp_deformationPairArrow hII' hI'J' hJ'J hI'I'' hI''J'' hJ''J' hJB
       (K.unop : Set X))
 
-/-- *The partial virtual complex of the empty set is zero.* The support `Z_∅` is empty, so the
-deformation pair of `∅` is $`(D_{I,J,B}, D_{I,J,B})`, whose relative chains vanish. -/
+/-- *The partial virtual complex of the empty set is zero.* The support $`Z_{\emptyset}` is empty,
+so the deformation pair of $`\emptyset` is $`(D_{I,J,B}, D_{I,J,B})`, whose relative chains vanish.
+-/
 theorem isZero_partialVirtualComplex_obj_of_coe_eq_empty (hJB : J ⊆ B)
     {K : (Compacts (TopCat.of X))ᵒᵖ} (hK : (K.unop : Set X) = ∅) :
     IsZero ((𝒜.partialVirtualComplex k d I hJB).obj K) := by
@@ -678,12 +687,12 @@ section Arrows
 
 variable (k : Type u) [CommRing k] (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k)) (d : ℤ)
 
-/-- *The interval arrow* `R_IJ ⟶ R_I'J'` of the partial virtual complexes, for
+/-- *The interval arrow* $`R_{IJ} \longrightarrow R_{I'J'}` of the partial virtual complexes, for
 $`I \subseteq I' \subseteq J' \subseteq J \subseteq B` (Pardon, Definition 4.2.6): the comparison
 induced by the comparison maps of the deformation pairs, multiplied by
-`|Γ_(J ∖ J')|⁻¹ = ∏_(α ∈ J ∖ J') |Γ_α|⁻¹`, for coefficients in a commutative ring {lean}`k` in which
-the orders $`|\Gamma_{\alpha}|` of the isotropy groups are units ({lean}`hΓ`), as in a field of
-characteristic zero. -/
+$`|\Gamma_{J \setminus J'}|^{-1} = \prod_{\alpha \in J \setminus J'} |\Gamma_{\alpha}|^{-1}`, for
+coefficients in a commutative ring {lean}`k` in which the orders $`|\Gamma_{\alpha}|` of the
+isotropy groups are units ({lean}`hΓ`), as in a field of characteristic zero. -/
 def partialVirtualComplexArrow {I I' J J' B : Finset A} (hII' : I ⊆ I') (hI'J' : I' ⊆ J')
     (hJ'J : J' ⊆ J) (hJB : J ⊆ B) :
     𝒜.partialVirtualComplex k d I hJB ⟶ 𝒜.partialVirtualComplex k d I' (hJ'J.trans hJB) :=
@@ -699,7 +708,7 @@ theorem partialVirtualComplexArrow_def (hII' : I ⊆ I') (hI'J' : I' ⊆ J') (hJ
   (rfl)
 
 /-- *The interval arrow of an interval to itself is the identity*: its weight is
-`|Γ_∅|⁻¹ = 1`. -/
+$`|\Gamma_{\emptyset}|^{-1} = 1`. -/
 @[simp]
 theorem partialVirtualComplexArrow_self (hIJ : I ⊆ J) (hJB : J ⊆ B) :
     𝒜.partialVirtualComplexArrow k hΓ d subset_rfl hIJ subset_rfl hJB = 𝟙 _ := by
@@ -722,10 +731,10 @@ theorem partialVirtualComplexArrow_comp_partialVirtualComplexArrow (hII' : I ⊆
 
 variable (𝒜 k d) in
 /-- *The interval diagram of partial virtual complexes* of a finite set {lean}`B` of indices
-(Pardon, Definition 4.2.6): the partial virtual complex `R_IJ` on each interval $`I \subseteq J` of
-subsets of {lean}`B`, and the weighted interval arrow `R_IJ ⟶ R_I'J'` on each inclusion of intervals
-$`I \subseteq I' \subseteq J' \subseteq J`. Its flag total ({name}`TauCeti.IntervalDiagram.total`)
-is the virtual cochain complex of the atlas. -/
+(Pardon, Definition 4.2.6): the partial virtual complex $`R_{IJ}` on each interval $`I \subseteq J`
+of subsets of {lean}`B`, and the weighted interval arrow $`R_{IJ} \longrightarrow R_{I'J'}` on each
+inclusion of intervals $`I \subseteq I' \subseteq J' \subseteq J`. Its flag total
+({name}`TauCeti.IntervalDiagram.total`) is the virtual cochain complex of the atlas. -/
 -- The body is exposed so that the values are definitionally the partial virtual complexes: the
 -- statement of `partialVirtualDiagram_map`, a map between values, typechecks only then.
 @[expose]
@@ -740,7 +749,7 @@ def partialVirtualDiagram (B : Finset A) :
     (partialVirtualComplexArrow_comp_partialVirtualComplexArrow hΓ _ _ _ _ _ _ _).symm
 
 /-- The value of the interval diagram on an interval $`I \subseteq J` of subsets of {lean}`B` is the
-partial virtual complex `R_IJ`. -/
+partial virtual complex $`R_{IJ}`. -/
 @[simp]
 theorem partialVirtualDiagram_obj (B : Finset A) (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
     (𝒜.partialVirtualDiagram k hΓ d B).obj x =

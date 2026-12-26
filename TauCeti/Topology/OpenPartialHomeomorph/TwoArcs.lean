@@ -8,19 +8,22 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # A chart from two arcs meeting at a point
 
-Let `α` and `β` be continuous paths in a Hausdorff space `Y` starting at the same point
-`p = α 0 = β 0`, injective on `[0, 1/2]` and meeting nowhere else on that interval. Running along
-`β` backwards and then along `α` is a continuous injection of `[-1/2, 1/2]` into `Y`, hence an
-embedding, since the interval is compact. Suppose that the images of `(0, 1/2)` are open and that
-the images of `[0, 1/2)` together form a neighbourhood of `p`. Then the image of `(-1/2, 1/2)` is
-open, so `p` has an open neighbourhood homeomorphic to an open interval: it lies in the source of
-an open partial homeomorphism from `Y` to `ℝ`
-(`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
+Let $`\alpha` and $`\beta` be continuous paths in a Hausdorff space $`Y` starting at the same point
+$`p = \alpha 0 = \beta 0`, injective on $`[0, 1/2]` and meeting nowhere else on that interval.
+Running along $`\beta` backwards and then along $`\alpha` is a continuous injection of
+$`[-1/2, 1/2]` into $`Y`, hence an embedding, since the interval is compact. Suppose that the images
+of $`(0, 1/2)` are open and that the images of $`[0, 1/2)` together form a neighbourhood of $`p`.
+Then the image of $`(-1/2, 1/2)` is open, so $`p` has an open neighbourhood homeomorphic to an open
+interval: it lies in the source of an open partial homeomorphism from $`Y` to $`\mathbb{R}`
+({forward}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
 
 This is how a point at which two one-dimensional pieces of a space end is recognised as an
 interior point of a one-dimensional manifold, as at the corners of the boundary of a compactified
@@ -33,9 +36,9 @@ open Set Topology
 
 namespace TauCeti
 
-/-- A path running along `β` backwards on `t ≤ 0` and along `α` on `t > 0` is injective on
-`[-1/2, 1/2]` when `α` and `β` are injective on `[0, 1/2]`, start at the same point and meet
-nowhere else there. -/
+/-- A path running along {lean}`β` backwards on $`t \le 0` and along {lean}`α` on $`t > 0` is
+injective on $`[-1/2, 1/2]` when {lean}`α` and {lean}`β` are injective on $`[0, 1/2]`, start at the
+same point and meet nowhere else there. -/
 private theorem injOn_Icc_of_arcs {Y : Type*} {α β g : ℝ → Y} (hgn : ∀ t ≤ 0, g t = β (-t))
     (hgp : ∀ t, 0 < t → g t = α t) (h0 : β 0 = α 0) (hαi : InjOn α (Icc 0 (1 / 2)))
     (hβi : InjOn β (Icc 0 (1 / 2)))
@@ -61,12 +64,12 @@ private theorem injOn_Icc_of_arcs {Y : Type*} {α β g : ℝ → Y} (hgn : ∀ t
   · rw [hgp s hs₀, hgp t ht₀] at hst
     exact hαi ⟨hs₀.le, hs.2⟩ ⟨ht₀.le, ht.2⟩ hst
 
-/-- **Two arcs meeting at an endpoint form a chart.** Let `α` and `β` be continuous paths in a
-Hausdorff space `Y` with `β 0 = α 0`, injective on `[0, 1/2]`, such that `α s ≠ β t` for
-`s, t ∈ (0, 1/2]`. If the images of `(0, 1/2)` under `α` and `β` are open, and the images of
-`[0, 1/2)` together form a neighbourhood of `α 0`, then `α 0` lies in the source of an open partial
-homeomorphism from `Y` to `ℝ`. Its inverse runs along `β` backwards on `(-1/2, 0]` and along `α` on
-`[0, 1/2)`. -/
+/-- *Two arcs meeting at an endpoint form a chart.* Let {lean}`α` and {lean}`β` be continuous paths
+in a Hausdorff space {lean}`Y` with {lean}`β 0 = α 0`, injective on $`[0, 1/2]`, such that
+$`\alpha s \ne \beta t` for $`s, t \in (0, 1/2]`. If the images of $`(0, 1/2)` under {lean}`α` and
+{lean}`β` are open, and the images of $`[0, 1/2)` together form a neighbourhood of {lean}`α 0`, then
+{lean}`α 0` lies in the source of an open partial homeomorphism from {lean}`Y` to $`\mathbb{R}`. Its
+inverse runs along {lean}`β` backwards on $`(-1/2, 0]` and along {lean}`α` on $`[0, 1/2)`. -/
 theorem exists_openPartialHomeomorph_real_mem_source_of_arcs {Y : Type*} [TopologicalSpace Y]
     [T2Space Y] {α β : ℝ → Y} (hα : Continuous α) (hβ : Continuous β) (h0 : β 0 = α 0)
     (hαi : InjOn α (Icc 0 (1 / 2))) (hβi : InjOn β (Icc 0 (1 / 2)))

@@ -7,53 +7,59 @@ module
 
 public import Mathlib.Topology.Sets.Opens
 public import TauCeti.Topology.JordanCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sides of a Jordan curve and spaces with Jordan separation
 
-A pair of *sides* of a set `J` of a topological space is a pair of disjoint open sets `A`, `B`
-covering the complement of `J`, each of which has the whole of `J` in its closure
-(`TauCeti.IsSidePair J A B`). A space *has Jordan separation*
-(`TauCeti.HasJordanSeparation X`) when every Jordan curve in it has a pair of sides. The plane and
-the sphere have Jordan separation, by the Jordan curve theorem, while the torus, the projective
-plane and `ℝ³` do not: there some Jordan curve has a connected complement.
+A pair of _sides_ of a set $`J` of a topological space is a pair of disjoint open sets $`A`, $`B`
+covering the complement of $`J`, each of which has the whole of $`J` in its closure
+({forward}`TauCeti.IsSidePair` applied to $`J`, $`A`, $`B`). A space _has Jordan separation_
+({forward}`TauCeti.HasJordanSeparation` applied to $`X`) when every Jordan curve in it has a pair of
+sides. The plane and the sphere have Jordan separation, by the Jordan curve theorem, while the
+torus, the projective plane and $`\mathbb{R}^3` do not: there some Jordan curve has a connected
+complement.
 
 The definition asks neither that the sides be connected nor that the pair be unique. This is what
-lets the property pass to open subsets (`TauCeti.HasJordanSeparation.of_isOpenEmbedding`): the
-preimages of the sides of the image of a Jordan curve are sides of the curve. In an open subset
-of the plane the sides of a Jordan curve need not be connected, and in a disconnected one they
-need not be unique. The requirement that each side have the whole curve in its closure is what
-excludes spaces with boundary such as the closed half plane, where a Jordan curve can touch the
-boundary and be approached from only one side there.
+lets the property pass to open subsets ({forward}`TauCeti.HasJordanSeparation.of_isOpenEmbedding`):
+the preimages of the sides of the image of a Jordan curve are sides of the curve. In an open subset
+of the plane the sides of a Jordan curve need not be connected, and in a disconnected one they need
+not be unique. The requirement that each side have the whole curve in its closure is what excludes
+spaces with boundary such as the closed half plane, where a Jordan curve can touch the boundary and
+be approached from only one side there.
 
-Jordan separation is the topological input of the Poincaré–Bendixson theory of flows on
-surfaces: an orbit arc closed up by an arc of a transversal is a Jordan curve, and one of its sides
-traps the rest of the orbit. The basic facts used there are recorded for side pairs: each side
-has frontier `J` and closure `A ∪ J`, every neighbourhood of a point of `J` meets both sides, and a
-preconnected set off `J` lies in one side.
+Jordan separation is the topological input of the Poincaré–Bendixson theory of flows on surfaces: an
+orbit arc closed up by an arc of a transversal is a Jordan curve, and one of its sides traps the
+rest of the orbit. The basic facts used there are recorded for side pairs: each side has frontier
+$`J` and closure $`A \cup J`, every neighbourhood of a point of $`J` meets both sides, and a
+preconnected set off $`J` lies in one side.
 
 ## Main definitions
 
-* `TauCeti.IsSidePair J A B`: `A` and `B` are a pair of sides of `J`.
-* `TauCeti.HasJordanSeparation X`: every Jordan curve in `X` has a pair of sides.
+* {forward}`TauCeti.IsSidePair` applied to $`J`, $`A`, $`B`: $`A` and $`B` are a pair of sides of
+  $`J`.
+* {forward}`TauCeti.HasJordanSeparation` applied to $`X`: every Jordan curve in $`X` has a pair of
+  sides.
 
 ## Main results
 
-* `TauCeti.IsSidePair.closure_left`, `TauCeti.IsSidePair.frontier_left`: the closure of a side is
-  the side together with `J`, and its frontier is `J`.
-* `TauCeti.IsSidePair.inter_left_nonempty_of_mem_nhds`: every neighbourhood of a point of `J`
-  meets each side.
-* `TauCeti.IsSidePair.subset_or_subset`, `TauCeti.IsSidePair.subset_left`: a preconnected set
-  disjoint from `J` lies in one side, namely in any side that it meets.
-* `TauCeti.IsSidePair.preimage`: sides pull back along open embeddings.
-* `TauCeti.HasJordanSeparation.of_isOpenEmbedding`: a space with an open embedding into a space
-  with Jordan separation has Jordan separation; in particular so has every open subset
-  (`IsOpen.hasJordanSeparation`, `TauCeti.instHasJordanSeparationOpens`), and the property is
-  invariant under homeomorphisms (`Homeomorph.hasJordanSeparation_iff`).
+* {forward}`TauCeti.IsSidePair.closure_left`, {forward}`TauCeti.IsSidePair.frontier_left`: the
+  closure of a side is the side together with $`J`, and its frontier is $`J`.
+* {forward}`TauCeti.IsSidePair.inter_left_nonempty_of_mem_nhds`: every neighbourhood of a point of
+  $`J` meets each side.
+* {forward}`TauCeti.IsSidePair.subset_or_subset`, {forward}`TauCeti.IsSidePair.subset_left`: a
+  preconnected set disjoint from $`J` lies in one side, namely in any side that it meets.
+* {forward}`TauCeti.IsSidePair.preimage`: sides pull back along open embeddings.
+* {forward}`TauCeti.HasJordanSeparation.of_isOpenEmbedding`: a space with an open embedding into a
+  space with Jordan separation has Jordan separation; in particular so has every open subset
+  ({forward}`IsOpen.hasJordanSeparation`, {forward}`TauCeti.instHasJordanSeparationOpens`), and the
+  property is invariant under homeomorphisms ({forward}`Homeomorph.hasJordanSeparation_iff`).
 
 ## References
 
-* K. Ciesielski, *The Poincaré–Bendixson theorem: from Poincaré to the XXIst century*, Cent. Eur.
+* K. Ciesielski, _The Poincaré–Bendixson theorem: from Poincaré to the XXIst century_, Cent. Eur.
   J. Math. 10 (2012), 2110–2128, Theorems 7.2 and 7.3 (dichotomic 2-manifolds).
 -/
 
@@ -65,8 +71,8 @@ namespace TauCeti
 
 variable {X W : Type*} [TopologicalSpace X] [TopologicalSpace W] {J A B s : Set X} {p : X}
 
-/-- `A` and `B` are a *pair of sides* of `J`: disjoint open sets covering the complement of `J`,
-each of which has the whole of `J` in its closure. -/
+/-- {lean}`A` and {lean}`B` are a _pair of sides_ of {lean}`J`: disjoint open sets covering the
+complement of {lean}`J`, each of which has the whole of {lean}`J` in its closure. -/
 structure IsSidePair (J A B : Set X) : Prop where
   /-- The first side is open. -/
   isOpen_left : IsOpen A
@@ -74,11 +80,11 @@ structure IsSidePair (J A B : Set X) : Prop where
   isOpen_right : IsOpen B
   /-- The two sides are disjoint. -/
   disjoint : Disjoint A B
-  /-- The two sides cover the complement of `J`. -/
+  /-- The two sides cover the complement of {lean}`J`. -/
   union_eq : A ∪ B = Jᶜ
-  /-- Every point of `J` is in the closure of the first side. -/
+  /-- Every point of {lean}`J` is in the closure of the first side. -/
   subset_closure_left : J ⊆ closure A
-  /-- Every point of `J` is in the closure of the second side. -/
+  /-- Every point of {lean}`J` is in the closure of the second side. -/
   subset_closure_right : J ⊆ closure B
 
 namespace IsSidePair
@@ -92,15 +98,15 @@ theorem symm (h : IsSidePair J A B) : IsSidePair J B A where
   subset_closure_left := h.subset_closure_right
   subset_closure_right := h.subset_closure_left
 
-/-- The first side does not meet `J`. -/
+/-- The first side does not meet {lean}`J`. -/
 theorem disjoint_left (h : IsSidePair J A B) : Disjoint A J :=
   subset_compl_iff_disjoint_right.mp (h.union_eq ▸ subset_union_left)
 
-/-- The second side does not meet `J`. -/
+/-- The second side does not meet {lean}`J`. -/
 theorem disjoint_right (h : IsSidePair J A B) : Disjoint B J :=
   h.symm.disjoint_left
 
-/-- The complement of the second side is the first side together with `J`. -/
+/-- The complement of the second side is the first side together with {lean}`J`. -/
 theorem compl_right (h : IsSidePair J A B) : Bᶜ = A ∪ J := by
   ext x
   by_cases hx : x ∈ J
@@ -112,26 +118,26 @@ theorem compl_right (h : IsSidePair J A B) : Bᶜ = A ∪ J := by
       · exact Set.disjoint_left.mp h.disjoint hxA
       · exact absurd hxJ hx
 
-/-- The complement of the first side is the second side together with `J`. -/
+/-- The complement of the first side is the second side together with {lean}`J`. -/
 theorem compl_left (h : IsSidePair J A B) : Aᶜ = B ∪ J :=
   h.symm.compl_right
 
-/-- The closure of the first side is the side together with `J`. -/
+/-- The closure of the first side is the side together with {lean}`J`. -/
 theorem closure_left (h : IsSidePair J A B) : closure A = A ∪ J := by
   refine Subset.antisymm ?_ (union_subset subset_closure h.subset_closure_left)
   rw [← h.compl_right]
   exact closure_minimal h.disjoint.subset_compl_right h.isOpen_right.isClosed_compl
 
-/-- The closure of the second side is the side together with `J`. -/
+/-- The closure of the second side is the side together with {lean}`J`. -/
 theorem closure_right (h : IsSidePair J A B) : closure B = B ∪ J :=
   h.symm.closure_left
 
-/-- The frontier of the first side is `J`. -/
+/-- The frontier of the first side is {lean}`J`. -/
 theorem frontier_left (h : IsSidePair J A B) : frontier A = J := by
   rw [frontier, h.closure_left, h.isOpen_left.interior_eq, union_sdiff_left,
     h.disjoint_left.symm.sdiff_eq_left]
 
-/-- The frontier of the second side is `J`. -/
+/-- The frontier of the second side is {lean}`J`. -/
 theorem frontier_right (h : IsSidePair J A B) : frontier B = J :=
   h.symm.frontier_left
 
@@ -139,43 +145,44 @@ theorem frontier_right (h : IsSidePair J A B) : frontier B = J :=
 theorem isClosed (h : IsSidePair J A B) : IsClosed J :=
   h.frontier_left ▸ isClosed_frontier
 
-/-- If `J` is nonempty, so is each of its sides. -/
+/-- If {lean}`J` is nonempty, so is each of its sides. -/
 theorem nonempty_left (h : IsSidePair J A B) (hJ : J.Nonempty) : A.Nonempty :=
   closure_nonempty_iff.mp (hJ.mono h.subset_closure_left)
 
-/-- If `J` is nonempty, so is each of its sides. -/
+/-- If {lean}`J` is nonempty, so is each of its sides. -/
 theorem nonempty_right (h : IsSidePair J A B) (hJ : J.Nonempty) : B.Nonempty :=
   h.symm.nonempty_left hJ
 
-/-- Every neighbourhood of a point of `J` meets the first side. -/
+/-- Every neighbourhood of a point of {lean}`J` meets the first side. -/
 theorem inter_left_nonempty_of_mem_nhds (h : IsSidePair J A B) (hp : p ∈ J) (hs : s ∈ 𝓝 p) :
     (s ∩ A).Nonempty :=
   mem_closure_iff_nhds.mp (h.subset_closure_left hp) s hs
 
-/-- Every neighbourhood of a point of `J` meets the second side. -/
+/-- Every neighbourhood of a point of {lean}`J` meets the second side. -/
 theorem inter_right_nonempty_of_mem_nhds (h : IsSidePair J A B) (hp : p ∈ J) (hs : s ∈ 𝓝 p) :
     (s ∩ B).Nonempty :=
   h.symm.inter_left_nonempty_of_mem_nhds hp hs
 
-/-- A preconnected set disjoint from `J` lies in one of its sides. -/
+/-- A preconnected set disjoint from {lean}`J` lies in one of its sides. -/
 theorem subset_or_subset (h : IsSidePair J A B) (hs : IsPreconnected s) (hsJ : Disjoint s J) :
     s ⊆ A ∨ s ⊆ B :=
   hs.subset_or_subset h.isOpen_left h.isOpen_right h.disjoint
     (h.union_eq ▸ hsJ.subset_compl_right)
 
-/-- A preconnected set disjoint from `J` that meets the first side lies in it. -/
+/-- A preconnected set disjoint from {lean}`J` that meets the first side lies in it. -/
 theorem subset_left (h : IsSidePair J A B) (hs : IsPreconnected s) (hsJ : Disjoint s J)
     (hsA : (s ∩ A).Nonempty) : s ⊆ A :=
   hs.subset_left_of_subset_union h.isOpen_left h.isOpen_right h.disjoint
     (h.union_eq ▸ hsJ.subset_compl_right) hsA
 
-/-- A preconnected set disjoint from `J` that meets the second side lies in it. -/
+/-- A preconnected set disjoint from {lean}`J` that meets the second side lies in it. -/
 theorem subset_right (h : IsSidePair J A B) (hs : IsPreconnected s) (hsJ : Disjoint s J)
     (hsB : (s ∩ B).Nonempty) : s ⊆ B :=
   h.symm.subset_left hs hsJ hsB
 
-/-- **Sides pull back along open embeddings.** If `e : W → X` is an open embedding and `A`, `B`
-are sides of the image `e '' J` of a set `J ⊆ W`, then their preimages are sides of `J`. -/
+/-- *Sides pull back along open embeddings.* If $`e : W \to X` is an open embedding and {lean}`A`,
+{lean}`B` are sides of the image $`e '' J` of a set $`J \subseteq W`, then their preimages are sides
+of {lean}`J`. -/
 theorem preimage {J : Set W} {e : W → X} (he : IsOpenEmbedding e) (h : IsSidePair (e '' J) A B) :
     IsSidePair J (e ⁻¹' A) (e ⁻¹' B) where
   isOpen_left := h.isOpen_left.preimage he.continuous
@@ -196,8 +203,8 @@ theorem isSidePair_comm : IsSidePair J A B ↔ IsSidePair J B A :=
   ⟨IsSidePair.symm, IsSidePair.symm⟩
 
 variable (X) in
-/-- A topological space *has Jordan separation* when every Jordan curve `J` in it has a pair of
-sides: disjoint open sets covering `Jᶜ`, each with the whole of `J` in its closure. The sides
+/-- A topological space _has Jordan separation_ when every Jordan curve $`J` in it has a pair of
+sides: disjoint open sets covering $`J^c`, each with the whole of $`J` in its closure. The sides
 need be neither connected nor unique. -/
 class HasJordanSeparation : Prop where
   /-- Every Jordan curve has a pair of sides. -/
@@ -208,8 +215,9 @@ theorem IsJordanCurve.exists_isSidePair [HasJordanSeparation X] {J : Set X}
     (hJ : IsJordanCurve J) : ∃ A B, IsSidePair J A B :=
   HasJordanSeparation.exists_isSidePair hJ
 
-/-- **Jordan separation passes along open embeddings.** If `e : W → X` is an open embedding and
-`X` has Jordan separation, so has `W`: the preimages of the sides of `e '' J` are sides of `J`. -/
+/-- *Jordan separation passes along open embeddings.* If $`e : W \to X` is an open embedding and
+{lean}`X` has Jordan separation, so has {lean}`W`: the preimages of the sides of $`e '' J` are sides
+of $`J`. -/
 theorem HasJordanSeparation.of_isOpenEmbedding [HasJordanSeparation X] {e : W → X}
     (he : IsOpenEmbedding e) : HasJordanSeparation W where
   exists_isSidePair {J} hJ := by
@@ -222,13 +230,13 @@ theorem _root_.Homeomorph.hasJordanSeparation_iff (e : W ≃ₜ X) :
   ⟨fun _ ↦ .of_isOpenEmbedding e.symm.isOpenEmbedding,
     fun _ ↦ .of_isOpenEmbedding e.isOpenEmbedding⟩
 
-/-- **An open subset of a space with Jordan separation has Jordan separation.** -/
+/-- *An open subset of a space with Jordan separation has Jordan separation.* -/
 theorem _root_.IsOpen.hasJordanSeparation [HasJordanSeparation X] {U : Set X} (hU : IsOpen U) :
     HasJordanSeparation U :=
   .of_isOpenEmbedding hU.isOpenEmbedding_subtypeVal
 
-/-- An open subset of a space with Jordan separation, as a bundled `TopologicalSpace.Opens`, has
-Jordan separation. -/
+/-- An open subset of a space with Jordan separation, as a bundled {name}`TopologicalSpace.Opens`,
+has Jordan separation. -/
 instance instHasJordanSeparationOpens [HasJordanSeparation X] (U : TopologicalSpace.Opens X) :
     HasJordanSeparation U :=
   U.isOpen.hasJordanSeparation

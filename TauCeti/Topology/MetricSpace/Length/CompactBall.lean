@@ -9,6 +9,9 @@ public import TauCeti.Topology.MetricSpace.Length.Lipschitz
 public import TauCeti.Topology.MetricSpace.Completion
 public import TauCeti.Topology.UniformSpace.Complete
 public import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact closed balls in incomplete length spaces
@@ -24,29 +27,31 @@ No completeness of the whole space is assumed. In particular, a closed ball whos
 less than the distance, in the completion, from its center to the ideal boundary (the points of
 the completion which are not in the space) is compact.
 
-The distance to the ideal boundary is the extended distance `Metric.infEDist`, with values in
-`ℝ≥0∞`. When the space is complete the ideal boundary is empty and its extended distance is `⊤`,
-so the condition on the radius is empty and every closed ball is compact. The real-valued
-`Metric.infDist` is `0` on the empty set and would allow no positive radius in that case.
+The distance to the ideal boundary is the extended distance {name}`Metric.infEDist`, with values in
+$`\mathbb{R}\ge0\infty`. When the space is complete the ideal boundary is empty and its extended
+distance is {lean}`(⊤ : ENNReal)`, so the condition on the radius is empty and every closed ball is
+compact. The real-valued {name}`Metric.infDist` is $`0` on the empty set and would allow no positive
+radius in that case.
 
 ## Main results
 
-* `TauCeti.IsLengthSpace.isCompact_closedBall_of_isComplete`: a complete closed ball in a
+* {forward}`TauCeti.IsLengthSpace.isCompact_closedBall_of_isComplete`: a complete closed ball in a
   locally compact length space is compact.
-* `TauCeti.IsLengthSpace.properSpace_of_completeSpace`: the Hopf–Rinow–Cohn-Vossen theorem, a
-  complete locally compact length space is proper.
-* `TauCeti.IsLengthSpace.isCompact_closedBall_of_ofReal_lt_infEDist_compl_range_coe`: a closed
-  ball whose radius is less than the extended distance from its center to the ideal boundary
+* {forward}`TauCeti.IsLengthSpace.properSpace_of_completeSpace`: the Hopf–Rinow–Cohn-Vossen theorem,
+  a complete locally compact length space is proper.
+* {forward}`TauCeti.IsLengthSpace.isCompact_closedBall_of_ofReal_lt_infEDist_compl_range_coe`: a
+  closed ball whose radius is less than the extended distance from its center to the ideal boundary
   of the completion is compact.
 
 ## References
 
-* D. Burago, Y. Burago, and S. Ivanov, *A Course in Metric Geometry*, AMS, 2001,
+* D. Burago, Y. Burago, and S. Ivanov, _A Course in Metric Geometry_, AMS, 2001,
   Proposition 2.5.22.
-* Riccardo Brasca, *ColdingMinicozziTheory*: the
-  [complete-ball proof](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/afd6c6c8),
-  [properness corollary](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/4b2f398b),
-  and [extended-distance formulation](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cec8d447).
+* Riccardo Brasca, _ColdingMinicozziTheory_: the [complete-ball
+  proof](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/afd6c6c8), [properness
+  corollary](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/4b2f398b), and
+  [extended-distance
+  formulation](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cec8d447).
 -/
 
 public section
@@ -78,8 +83,8 @@ theorem IsLengthSpace.exists_isCompact_closedBall_add [LocallyCompactSpace X] {p
   exact mem_cthickening_of_dist_le x y δ _ (by rwa [mem_closedBall, dist_comm])
     (by rw [dist_comm]; linarith)
 
-/-- In a length space, if every closed ball of radius less than `t` about `p` is compact, then
-the closed ball of radius `t` is totally bounded. -/
+/-- In a length space, if every closed ball of radius less than {lean}`t` about {lean}`p` is
+compact, then the closed ball of radius {lean}`t` is totally bounded. -/
 theorem IsLengthSpace.totallyBounded_closedBall_of_forall_lt {p : X} {t : ℝ}
     (hK : ∀ s < t, IsCompact (closedBall p s)) : TotallyBounded (closedBall p t) := by
   rcases lt_or_ge t 0 with ht | ht
@@ -105,7 +110,7 @@ theorem IsLengthSpace.totallyBounded_closedBall_of_forall_lt {p : X} {t : ℝ}
   calc dist x z ≤ dist x y + dist y z := dist_triangle _ _ _
     _ < ε := by rw [dist_comm] at hyx; linarith
 
-/-- **Hopf–Rinow–Cohn-Vossen, local form.** In a locally compact length space, a closed ball
+/-- *Hopf–Rinow–Cohn-Vossen, local form.* In a locally compact length space, a closed ball
 which is complete is compact. -/
 theorem IsLengthSpace.isCompact_closedBall_of_isComplete [LocallyCompactSpace X] {p : X}
     {R : ℝ} (hR : IsComplete (closedBall p R)) : IsCompact (closedBall p R) := by
@@ -133,7 +138,7 @@ theorem IsLengthSpace.isCompact_closedBall_of_isComplete [LocallyCompactSpace X]
   have := le_csSup hAbdd hmem
   rcases min_cases (S + δ) R with h | h <;> linarith [h.1]
 
-/-- **Hopf–Rinow–Cohn-Vossen.** A complete locally compact length space is proper. -/
+/-- *Hopf–Rinow–Cohn-Vossen.* A complete locally compact length space is proper. -/
 theorem IsLengthSpace.properSpace_of_completeSpace [CompleteSpace X] [LocallyCompactSpace X] :
     ProperSpace X :=
   ⟨fun _ _ ↦ isCompact_closedBall_of_isComplete isClosed_closedBall.isComplete⟩

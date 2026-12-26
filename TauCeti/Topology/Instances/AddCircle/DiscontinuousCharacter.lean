@@ -10,21 +10,25 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.Algebra.Order.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discontinuous characters of the circle group
 
-As an abstract group the circle `AddCircle T = ℝ / Tℤ`, `T > 0`, has characters that are not
-continuous. This file constructs one: since `ℝ` is uncountable, some real `a` lies outside the
-countable `ℚ`-line `ℚ T`, and a `ℚ`-linear form `f : ℝ → ℚ` vanishes on `ℚ T` but not at `a`.
-The character `x ↦ exp (π i f x / f a)` of `ℝ` is trivial on `ℤ T`, so it descends to
-`AddCircle T`. It equals `1` on the dense subgroup `ℚ T` but `-1` at `a`, so it is not
-continuous.
+As an abstract group the circle $`\operatorname{AddCircle}(T) = \mathbb{R} / T\mathbb{Z}`, $`T > 0`,
+has characters that are not continuous. This file constructs one: since $`\mathbb{R}` is
+uncountable, some real $`a` lies outside the countable $`\mathbb{Q}`-line $`\mathbb{Q} T`, and a
+$`\mathbb{Q}`-linear form $`f : \mathbb{R} \to \mathbb{Q}` vanishes on $`\mathbb{Q} T` but not at
+$`a`. The character $`x \mapsto \exp(\pi i f(x) / f(a))` of $`\mathbb{R}` is trivial on
+$`\mathbb{Z} T`, so it descends to {name}`AddCircle` $`T`. It equals $`1` on the dense subgroup
+$`\mathbb{Q} T` but $`-1` at $`a`, so it is not continuous.
 
 ## Main results
 
-* `AddCircle.exists_monoidHom_circle_not_continuous`: the circle group has a character with values
-  in `Circle` that is not continuous.
+* {forward}`AddCircle.exists_monoidHom_circle_not_continuous`: the circle group has a character with
+  values in {name}`Circle` that is not continuous.
 -/
 
 public section
@@ -33,8 +37,9 @@ namespace AddCircle
 
 variable (T : ℝ) [hT : Fact (0 < T)]
 
-/-- **The circle group has discontinuous characters.** There is a group homomorphism from the
-circle group `AddCircle T` to the unit circle `Circle` of `ℂ` that is not continuous. -/
+/-- *The circle group has discontinuous characters.* There is a group homomorphism from the circle
+group {lean}`AddCircle T` to the unit circle {name}`Circle` of $`\mathbb{C}` that is not continuous.
+-/
 theorem exists_monoidHom_circle_not_continuous :
     ∃ χ : Multiplicative (AddCircle T) →* Circle, ¬Continuous χ := by
   -- A real number `a` outside the countable line `ℚ T`.

@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Topology.ContinuousMap.Precomp
 public import TauCeti.Topology.Homotopy.GenLoop.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based mapping spaces out of a quotient of the cube
 
-For a topological space `B` with a basepoint `b₀`, the based mapping space `Map_*(B, X)` is the
-space of continuous maps `B → X` sending `b₀` to a prescribed point `x`, with the compact-open
-topology. If `B` is a Hausdorff quotient of the cube `I^N` (with `N` nonempty, so that the quotient
-map is surjective) in which exactly the boundary `Cube.boundary N` is collapsed to the basepoint
-— for instance a sphere `S^n = I^n / ∂I^n` with `n ≥ 1` —
-then `Map_*(B, X)` is homeomorphic to the space `Ω^ N X x` of generalized loops, by precomposition
-with the quotient map.
+For a topological space $`B` with a basepoint $`b_0`, the based mapping space
+$`\operatorname{Map}_*(B, X)` is the space of continuous maps $`B \to X` sending $`b_0` to a
+prescribed point $`x`, with the compact-open topology. If $`B` is a Hausdorff quotient of the cube
+$`I^N` (with $`N` nonempty, so that the quotient map is surjective) in which exactly the boundary
+{forward_lean}`Cube.boundary N` is collapsed to the basepoint — for instance a sphere
+$`S^n = I^n / \partial I^n` with $`n \ge 1` — then $`\operatorname{Map}_*(B, X)` is homeomorphic to
+the space $`\Omega^N X x` of generalized loops, by precomposition with the quotient map.
 
 ## Main declarations
 
-* `TauCeti.BasedMap`: the based mapping space `Map_*(B, X)`.
-* `TauCeti.BasedMap.map`: the map `Map_*(B, X) → Map_*(B, Y)` induced by a based map `X → Y`,
-  continuous by `TauCeti.BasedMap.continuous_map`; `TauCeti.BasedMap.mapContinuousMap` bundles it
-  as a continuous map.
-* `TauCeti.BasedMap.lift`: the universal lift of a family of maps whose value at the basepoint is
-  fixed, with `TauCeti.BasedMap.lift_unique` its uniqueness.
-* `TauCeti.BasedMap.homeomorphGenLoop`: `Map_*(B, X) ≃ₜ Ω^ N X x` for a Hausdorff quotient `B` of
-  the cube collapsing exactly the boundary to the basepoint, with
-  `TauCeti.BasedMap.homeomorphGenLoop_apply` its action: precomposition with the quotient map.
-  It is natural in `X` by `TauCeti.BasedMap.homeomorphGenLoop_map`.
+* {forward}`TauCeti.BasedMap`: the based mapping space $`\operatorname{Map}_*(B, X)`.
+* {forward}`TauCeti.BasedMap.map`: the map
+  $`\operatorname{Map}_*(B, X) \to \operatorname{Map}_*(B, Y)` induced by a based map $`X \to Y`,
+  continuous by {forward}`TauCeti.BasedMap.continuous_map`;
+  {forward}`TauCeti.BasedMap.mapContinuousMap` bundles it as a continuous map.
+* {forward}`TauCeti.BasedMap.lift`: the universal lift of a family of maps whose value at the
+  basepoint is fixed, with {forward}`TauCeti.BasedMap.lift_unique` its uniqueness.
+* {forward}`TauCeti.BasedMap.homeomorphGenLoop`: $`\operatorname{Map}_*(B, X) \simeq_t \Omega^N X x`
+  for a Hausdorff quotient $`B` of the cube collapsing exactly the boundary to the basepoint, with
+  {forward}`TauCeti.BasedMap.homeomorphGenLoop_apply` its action: precomposition with the quotient
+  map. It is natural in $`X` by {forward}`TauCeti.BasedMap.homeomorphGenLoop_map`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter I.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter I.
 -/
 
 public section
@@ -44,8 +48,8 @@ open scoped unitInterval
 
 namespace TauCeti
 
-/-- The based mapping space `Map_*(B, X)`: continuous maps `B → X` sending the basepoint `b₀` to
-the point `x`, with the compact-open topology. -/
+/-- The based mapping space $`\operatorname{Map}_*(B, X)`: continuous maps $`B \to X` sending the
+basepoint {lean}`b₀` to the point {lean}`x`, with the compact-open topology. -/
 abbrev BasedMap (B X : Type*) [TopologicalSpace B] [TopologicalSpace X] (b₀ : B) (x : X) :=
   {f : C(B, X) // f b₀ = x}
 
@@ -56,11 +60,11 @@ section Map
 variable {B X Y : Type*} [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
   {b₀ : B} {x : X} {y : Y}
 
-/-- A based map `g : X → Y` induces a map of based mapping spaces by postcomposition. -/
+/-- A based map $`g : X \to Y` induces a map of based mapping spaces by postcomposition. -/
 def map (g : C(X, Y)) (hg : g x = y) (f : BasedMap B X b₀ x) : BasedMap B Y b₀ y :=
   ⟨g.comp f.val, by rw [ContinuousMap.comp_apply, f.property, hg]⟩
 
-/-- The map induced on based mapping spaces postcomposes with `g`. -/
+/-- The map induced on based mapping spaces postcomposes with {lean}`g`. -/
 @[simp]
 theorem map_apply (g : C(X, Y)) (hg : g x = y) (f : BasedMap B X b₀ x) (b : B) :
     (map g hg f).val b = g (f.val b) := by
@@ -85,13 +89,13 @@ theorem continuous_map (g : C(X, Y)) (hg : g x = y) :
     Continuous (map (B := B) (b₀ := b₀) g hg) :=
   continuous_induced_rng.2 ((ContinuousMap.continuous_postcomp g).comp continuous_subtypeVal)
 
-/-- The continuous map `Map_*(B, X) → Map_*(B, Y)` induced by a based map `g : X → Y`: the map
-`TauCeti.BasedMap.map` bundled with its continuity. -/
+/-- The continuous map $`\operatorname{Map}_*(B, X) \to \operatorname{Map}_*(B, Y)` induced by a
+based map $`g : X \to Y`: the map {name}`TauCeti.BasedMap.map` bundled with its continuity. -/
 def mapContinuousMap (g : C(X, Y)) (hg : g x = y) :
     C(BasedMap B X b₀ x, BasedMap B Y b₀ y) :=
   ⟨map g hg, continuous_map g hg⟩
 
-/-- The bundled map `TauCeti.BasedMap.mapContinuousMap` is `TauCeti.BasedMap.map`. -/
+/-- The bundled map {name}`TauCeti.BasedMap.mapContinuousMap` is {name}`TauCeti.BasedMap.map`. -/
 @[simp]
 theorem coe_mapContinuousMap (g : C(X, Y)) (hg : g x = y) :
     ⇑(mapContinuousMap (B := B) (b₀ := b₀) g hg) = map g hg :=
@@ -104,8 +108,8 @@ section Lift
 variable {B X Y : Type*} [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
   {b₀ : B} {x : X}
 
-/-- A continuous family of maps with fixed value `x` at `b₀` lifts continuously to the based
-mapping space. -/
+/-- A continuous family of maps with fixed value {lean}`x` at {lean}`b₀` lifts continuously to the
+based mapping space. -/
 def lift (f : C(Y, C(B, X))) (hf : ∀ y, f y b₀ = x) : C(Y, BasedMap B X b₀ x) :=
   ⟨fun y ↦ ⟨f y, hf y⟩, f.continuous.subtype_mk fun y ↦ hf y⟩
 
@@ -135,12 +139,13 @@ end Lift
 variable {N B X : Type*} [TopologicalSpace B] [TopologicalSpace X] {x : X}
   (q : C(N → I, B)) (b₀ : B) (hb : ∀ z ∈ Cube.boundary N, q z = b₀)
 
-/-- Precomposition with a map `q : I^N → B` sending the cube boundary to `b₀` sends based maps
-out of `B` to generalized loops. -/
+/-- Precomposition with a map $`q : I^N \to B` sending the cube boundary to {lean}`b₀` sends based
+maps out of {lean}`B` to generalized loops. -/
 def precompGenLoop (f : BasedMap B X b₀ x) : Ω^ N X x :=
   ⟨f.val.comp q, fun z hz => by simpa [hb z hz] using f.property⟩
 
-/-- The generalized loop of a based map `f` takes the value `f (q z)` at `z`. -/
+/-- The generalized loop of a based map {lean}`f` takes the value {lean}`f.val (q z)` at {lean}`z`.
+-/
 @[simp]
 theorem precompGenLoop_apply (f : BasedMap B X b₀ x) (z : N → I) :
     precompGenLoop q b₀ hb f z = f.val (q z) := by
@@ -154,8 +159,8 @@ variable [T2Space B] (hq : Surjective q)
   (hinj : ∀ z z', q z = q z' → z = z' ∨ (z ∈ Cube.boundary N ∧ z' ∈ Cube.boundary N))
 
 include hq in
-/-- Precomposition with a continuous surjection `q` from a compact space to a Hausdorff space is
-a topological embedding of the based mapping space in the generalized loops. -/
+/-- Precomposition with a continuous surjection {lean}`q` from a compact space to a Hausdorff space
+is a topological embedding of the based mapping space in the generalized loops. -/
 theorem isEmbedding_precompGenLoop : IsEmbedding (precompGenLoop (X := X) (x := x) q b₀ hb) := by
   have hcont : Continuous (precompGenLoop (X := X) (x := x) q b₀ hb) :=
     continuous_induced_rng.2
@@ -168,8 +173,9 @@ theorem isEmbedding_precompGenLoop : IsEmbedding (precompGenLoop (X := X) (x := 
 variable (hb' : ∀ z, q z = b₀ → z ∈ Cube.boundary N)
 
 include hq hb hb' hinj in
-/-- If `q` is injective off the cube boundary and collapses exactly the boundary to `b₀`, every
-generalized loop is the precomposition of a based map out of `B` with `q`. -/
+/-- If {lean}`q` is injective off the cube boundary and collapses exactly the boundary to
+{lean}`b₀`, every generalized loop is the precomposition of a based map out of {lean}`B` with
+{lean}`q`. -/
 theorem precompGenLoop_surjective : Surjective (precompGenLoop (X := X) (x := x) q b₀ hb) := by
   have hqm : IsQuotientMap q :=
     (q.continuous.isClosedMap).isQuotientMap q.continuous hq
@@ -185,17 +191,17 @@ theorem precompGenLoop_surjective : Surjective (precompGenLoop (X := X) (x := x)
   exact (congrFun (congrArg DFunLike.coe (hqm.lift_comp p.val hfac)) z).trans this
 
 include hq hbi hinj in
-/-- **Based maps out of a quotient of the cube are generalized loops.** If a continuous surjection
-`q : I^N → B` onto a Hausdorff space collapses exactly the cube boundary to the point `b₀` and is
-injective elsewhere, then precomposition with `q` is a homeomorphism from the based mapping space
-`Map_*(B, X)` onto the space `Ω^ N X x` of generalized loops. -/
+/-- *Based maps out of a quotient of the cube are generalized loops.* If a continuous surjection
+$`q : I^N \to B` onto a Hausdorff space collapses exactly the cube boundary to the point {lean}`b₀`
+and is injective elsewhere, then precomposition with {lean}`q` is a homeomorphism from the based
+mapping space $`\operatorname{Map}_*(B, X)` onto the space {lean}`Ω^ N X x` of generalized loops. -/
 noncomputable def homeomorphGenLoop : BasedMap B X b₀ x ≃ₜ Ω^ N X x :=
   (isEmbedding_precompGenLoop q b₀ (fun z hz => (hbi z).2 hz) hq).toHomeomorphOfSurjective
     (precompGenLoop_surjective q b₀ (fun z hz => (hbi z).2 hz) hq hinj
       (fun z hz => (hbi z).1 hz))
 
-/-- The homeomorphism `homeomorphGenLoop` takes a based map `f` to the generalized loop
-`z ↦ f (q z)`. -/
+/-- The homeomorphism {name}`homeomorphGenLoop` takes a based map {lean}`f` to the generalized loop
+{lean}`fun z ↦ f.val (q z)`. -/
 @[simp]
 theorem homeomorphGenLoop_apply (f : BasedMap B X b₀ x) (z : N → I) :
     homeomorphGenLoop q b₀ hbi hq hinj f z = f.val (q z) := by
@@ -203,8 +209,8 @@ theorem homeomorphGenLoop_apply (f : BasedMap B X b₀ x) (z : N → I) :
   exact precompGenLoop_apply q b₀ (fun z hz => (hbi z).2 hz) f z
 
 include hq hbi hinj in
-/-- The inverse of `homeomorphGenLoop` evaluates at `q z` to the value of the generalized loop
-at `z`. -/
+/-- The inverse of {name}`homeomorphGenLoop` evaluates at {lean}`q z` to the value of the
+generalized loop at {lean}`z`. -/
 @[simp]
 theorem homeomorphGenLoop_symm_apply_comp (p : Ω^ N X x) (z : N → I) :
     ((homeomorphGenLoop q b₀ hbi hq hinj).symm p).val (q z) = p z := by
@@ -213,8 +219,8 @@ theorem homeomorphGenLoop_symm_apply_comp (p : Ω^ N X x) (z : N → I) :
   rwa [homeomorphGenLoop_apply] at h
 
 include hq hbi hinj in
-/-- The homeomorphism `homeomorphGenLoop` is natural in `X`: it commutes with postcomposition by
-a based map `g : X → Y`. -/
+/-- The homeomorphism {name}`homeomorphGenLoop` is natural in {lean}`X`: it commutes with
+postcomposition by a based map $`g : X \to Y`. -/
 theorem homeomorphGenLoop_map {Y : Type*} [TopologicalSpace Y] {y : Y} (g : C(X, Y)) (hg : g x = y)
     (f : BasedMap B X b₀ x) :
     homeomorphGenLoop q b₀ hbi hq hinj (map g hg f) =

@@ -11,53 +11,63 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import TauCeti.Topology.Instances.AddCircle.Coe
 import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of the strip commuting with the deck translation
 
-The product `AddCircle ℓ × Y` is the quotient of the strip `ℝ × Y` by the deck translation
-`(x, y) ↦ (x + ℓ, y)`; we call it the strip quotient. It is a closed annulus when `ℓ ≠ 0` and `Y`
-is a nondegenerate closed interval, but nothing here assumes this. This file studies maps `F` of
-the strip that commute with the deck translation, `F (x + ℓ, y) = (F₁(x, y) + ℓ, F₂(x, y))`. They
-commute with every integer power of the deck translation, and a homeomorphism of the strip
-commuting with it induces a homeomorphism of the strip quotient. For a nonzero period, a
-continuous such map takes every real value in the first coordinate along every horizontal line, so
-a homeomorphism mapping a horizontal line into itself maps it onto itself, increasingly.
+The product $`\operatorname{AddCircle}(\mathcal{l}) \times Y` is the quotient of the strip
+$`\mathbb{R} \times Y` by the deck translation $`(x, y) \mapsto (x + \mathcal{l}, y)`; we call it
+the strip quotient. It is a closed annulus when $`\mathcal{l} \ne 0` and $`Y` is a nondegenerate
+closed interval, but nothing here assumes this. This file studies maps $`F` of the strip that
+commute with the deck translation, $`F (x + \mathcal{l}, y) = (F_1(x, y) + \mathcal{l}, F_2(x, y))`.
+They commute with every integer power of the deck translation, and a homeomorphism of the strip
+commuting with it induces a homeomorphism of the strip quotient. For a nonzero period, a continuous
+such map takes every real value in the first coordinate along every horizontal line, so a
+homeomorphism mapping a horizontal line into itself maps it onto itself, increasingly.
 
 ## Main definitions
 
-* `TauCeti.stripDeck ℓ m Y`: the deck translation `(x, y) ↦ (x + m ℓ, y)` of the strip.
-* `Homeomorph.annulusHomeomorphOfLift F hF`: the homeomorphism of the strip quotient
-  `AddCircle ℓ × Y` induced by a homeomorphism `F` of the strip commuting with the deck translation.
+* {forward}`TauCeti.stripDeck` applied to ℓ, $`m` and $`Y`: the deck translation
+  $`(x, y) \mapsto (x + m \mathcal{l}, y)` of the strip.
+* {forward}`Homeomorph.annulusHomeomorphOfLift` applied to $`F` and hF: the homeomorphism of the
+  strip quotient $`\operatorname{AddCircle}(\mathcal{l}) \times Y` induced by a homeomorphism $`F`
+  of the strip commuting with the deck translation.
 
 ## Main results
 
-* `TauCeti.apply_add_int_mul_of_apply_add`: a map commuting with the deck translation commutes
-  with all of its integer powers; `TauCeti.apply_add_int_mul_of_apply_add_on_line` is the version
-  along a single horizontal line, and `TauCeti.apply_add_intCast_of_apply_add_on_band` and
-  `TauCeti.symm_apply_add_intCast_of_apply_add_on_band` the versions on a band `ℝ × J` of the
-  plane, for a map and for the inverse of a homeomorphism.
-* `TauCeti.exists_fst_mem_Ico_apply_eq_self_of_apply_add_on_band`: a fixed point of such a map on
-  a band translates by an integer into `[0, 1) × J`, keeping its image in the annulus.
-* `TauCeti.trans_apply_add_of_apply_add`, `Homeomorph.annulusHomeomorphOfLift_trans`,
-  `Homeomorph.annulusHomeomorphOfLift_symm`, `Homeomorph.annulusHomeomorphOfLift_refl`: the
-  induced homeomorphism respects composition, inverses and the identity.
-* `Homeomorph.eq_annulusHomeomorphOfLift`: the induced homeomorphism is the only homeomorphism of
-  the strip quotient sending the class of `(x, y)` to the class of `F (x, y)`.
-* `TauCeti.trans_stripDeck_apply_add_of_apply_add`,
-  `Homeomorph.annulusHomeomorphOfLift_trans_stripDeck`: composing with a deck translation preserves
-  commuting with the deck translation and does not change the induced homeomorphism.
-* `TauCeti.eventually_forall_snd_apply_mem_of_apply_add`: for `ℓ > 0` and a continuous such map,
-  a tube lemma uniform in `x`.
-* `TauCeti.image_setOf_snd_eq_of_apply_add`: for `ℓ ≠ 0`, a map of the strip commuting with the
-  deck translation, continuous along a horizontal line and mapping it into itself, maps it onto
-  itself.
-* `TauCeti.surjective_fst_apply_of_apply_add`, `TauCeti.strictMono_fst_of_mapsTo_line`,
-  `TauCeti.snd_symm_apply_of_mapsTo_line`: for `ℓ ≠ 0`, a homeomorphism of the strip commuting
-  with the deck translation and mapping a horizontal line into itself restricts to an increasing
-  homeomorphism of that line.
-* `Homeomorph.image_annulusHomeomorphOfLift_of_mapsTo_line`: the induced homeomorphism of the
-  strip quotient then maps the image `{z | z.2 = y}` of that line onto itself.
+* {forward}`TauCeti.apply_add_int_mul_of_apply_add`: a map commuting with the deck translation
+  commutes with all of its integer powers; {forward}`TauCeti.apply_add_int_mul_of_apply_add_on_line`
+  is the version along a single horizontal line, and
+  {forward}`TauCeti.apply_add_intCast_of_apply_add_on_band` and
+  {forward}`TauCeti.symm_apply_add_intCast_of_apply_add_on_band` the versions on a band
+  $`\mathbb{R} \times J` of the plane, for a map and for the inverse of a homeomorphism.
+* {forward}`TauCeti.exists_fst_mem_Ico_apply_eq_self_of_apply_add_on_band`: a fixed point of such a
+  map on a band translates by an integer into $`[0, 1) \times J`, keeping its image in the annulus.
+* {forward}`TauCeti.trans_apply_add_of_apply_add`,
+  {forward}`Homeomorph.annulusHomeomorphOfLift_trans`,
+  {forward}`Homeomorph.annulusHomeomorphOfLift_symm`,
+  {forward}`Homeomorph.annulusHomeomorphOfLift_refl`: the induced homeomorphism respects
+  composition, inverses and the identity.
+* {forward}`Homeomorph.eq_annulusHomeomorphOfLift`: the induced homeomorphism is the only
+  homeomorphism of the strip quotient sending the class of $`(x, y)` to the class of $`F(x, y)`.
+* {forward}`TauCeti.trans_stripDeck_apply_add_of_apply_add`,
+  {forward}`Homeomorph.annulusHomeomorphOfLift_trans_stripDeck`: composing with a deck translation
+  preserves commuting with the deck translation and does not change the induced homeomorphism.
+* {forward}`TauCeti.eventually_forall_snd_apply_mem_of_apply_add`: for $`\mathcal{l} > 0` and a
+  continuous such map, a tube lemma uniform in $`x`.
+* {forward}`TauCeti.image_setOf_snd_eq_of_apply_add`: for $`\mathcal{l} \ne 0`, a map of the strip
+  commuting with the deck translation, continuous along a horizontal line and mapping it into
+  itself, maps it onto itself.
+* {forward}`TauCeti.surjective_fst_apply_of_apply_add`,
+  {forward}`TauCeti.strictMono_fst_of_mapsTo_line`,
+  {forward}`TauCeti.snd_symm_apply_of_mapsTo_line`: for $`\mathcal{l} \ne 0`, a homeomorphism of the
+  strip commuting with the deck translation and mapping a horizontal line into itself restricts to
+  an increasing homeomorphism of that line.
+* {forward}`Homeomorph.image_annulusHomeomorphOfLift_of_mapsTo_line`: the induced homeomorphism of
+  the strip quotient then maps the image $`\{z \mid z_2 = y\}` of that line onto itself.
 -/
 
 public section
@@ -68,8 +78,9 @@ namespace TauCeti
 
 variable {Y : Type*} {ℓ : ℝ}
 
-/-- A map of the strip commuting with the deck translation `(x, y) ↦ (x + ℓ, y)` along the
-horizontal line at height `y` commutes along that line with all of its integer powers. -/
+/-- A map of the strip commuting with the deck translation $`(x, y) \mapsto (x + \mathcal{l}, y)`
+along the horizontal line at height {lean}`y` commutes along that line with all of its integer
+powers. -/
 theorem apply_add_int_mul_of_apply_add_on_line {F : ℝ × Y → ℝ × Y} {y : Y}
     (hF : ∀ x : ℝ, F (x + ℓ, y) = ((F (x, y)).1 + ℓ, (F (x, y)).2)) (n : ℤ) (x : ℝ) :
     F (x + n * ℓ, y) = ((F (x, y)).1 + n * ℓ, (F (x, y)).2) :=
@@ -79,15 +90,16 @@ theorem apply_add_int_mul_of_apply_add_on_line {F : ℝ × Y → ℝ × Y} {y : 
     (Periodic.int_mul (f := fun x ↦ (F (x, y)).2)
       (fun x ↦ by simpa using congrArg Prod.snd (hF x)) n x)
 
-/-- A map of the strip commuting with the deck translation `(x, y) ↦ (x + ℓ, y)` commutes with all
-of its integer powers. -/
+/-- A map of the strip commuting with the deck translation $`(x, y) \mapsto (x + \mathcal{l}, y)`
+commutes with all of its integer powers. -/
 theorem apply_add_int_mul_of_apply_add {F : ℝ × Y → ℝ × Y}
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) (n : ℤ) (x : ℝ) (y : Y) :
     F (x + n * ℓ, y) = ((F (x, y)).1 + n * ℓ, (F (x, y)).2) :=
   apply_add_int_mul_of_apply_add_on_line (fun x ↦ hF (x, y)) n x
 
-/-- A map of the plane commuting with the deck translation `(x, y) ↦ (x + 1, y)` on a band `ℝ × J`
-commutes with every integer translation `(x, y) ↦ (x + k, y)` there. -/
+/-- A map of the plane commuting with the deck translation $`(x, y) \mapsto (x + 1, y)` on a band
+$`\mathbb{R} \times J` commutes with every integer translation $`(x, y) \mapsto (x + k, y)` there.
+-/
 theorem apply_add_intCast_of_apply_add_on_band {J : Set ℝ} {f : ℝ × ℝ → ℝ × ℝ}
     (hf : ∀ q ∈ Prod.snd ⁻¹' J, f (q + (1, 0)) = f q + (1, 0)) (k : ℤ) {q : ℝ × ℝ}
     (hq : q ∈ Prod.snd ⁻¹' J) : f (q + ((k : ℝ), 0)) = f q + ((k : ℝ), 0) := by
@@ -97,9 +109,10 @@ theorem apply_add_intCast_of_apply_add_on_band {J : Set ℝ} {f : ℝ × ℝ →
   rw [show q + ((k : ℝ), 0) = (q.1 + k, q.2) by ext <;> simp, h]
   ext <;> simp
 
-/-- A fixed point `p` in a band `ℝ × J` of a map of the plane commuting with the deck translation
-`(x, y) ↦ (x + 1, y)` there translates by an integer to a fixed point `p'` with `p'.1 ∈ [0, 1)` and
-the same second coordinate, which has the same image as `p` in the annulus `(ℝ / ℤ) × ℝ`. -/
+/-- A fixed point {lean}`p` in a band $`\mathbb{R} \times J` of a map of the plane commuting with
+the deck translation $`(x, y) \mapsto (x + 1, y)` there translates by an integer to a fixed point
+$`p'` with $`p'_1 \in [0, 1)` and the same second coordinate, which has the same image as {lean}`p`
+in the annulus $`(\mathbb{R} / \mathbb{Z}) \times \mathbb{R}`. -/
 theorem exists_fst_mem_Ico_apply_eq_self_of_apply_add_on_band {J : Set ℝ} {f : ℝ × ℝ → ℝ × ℝ}
     (hf : ∀ q ∈ Prod.snd ⁻¹' J, f (q + (1, 0)) = f q + (1, 0)) {p : ℝ × ℝ}
     (hp : p ∈ Prod.snd ⁻¹' J) (hfix : f p = p) :
@@ -121,7 +134,7 @@ theorem surjective_fst_apply_of_apply_add {F : ℝ × Y → ℝ × Y} (hℓ : �
   hc.surjective_of_forall_add_eq_add hℓ fun x ↦ congrArg Prod.fst (hF (x, y))
 
 /-- For a nonzero period, a map of the strip commuting with the deck translation, continuous along
-the horizontal line at height `y` and mapping that line into itself, maps it onto itself. -/
+the horizontal line at height {lean}`y` and mapping that line into itself, maps it onto itself. -/
 theorem image_setOf_snd_eq_of_apply_add {F : ℝ × Y → ℝ × Y} (hℓ : ℓ ≠ 0)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {y : Y}
     (hc : Continuous fun x : ℝ => (F (x, y)).1) (hy : ∀ x : ℝ, (F (x, y)).2 = y) :
@@ -133,9 +146,9 @@ theorem image_setOf_snd_eq_of_apply_add {F : ℝ × Y → ℝ × Y} (hℓ : ℓ 
   · obtain ⟨x, hx⟩ := surjective_fst_apply_of_apply_add hℓ hF hc q.1
     exact ⟨(x, y), rfl, Prod.ext hx ((hy x).trans hq.symm)⟩
 
-/-- For a map `F` of the strip commuting with the deck translation and a fixed height `y`, the
-function of `x : ℝ` sending `x` to `F (x, y)` with its first coordinate reduced modulo `ℓ` is
-`ℓ`-periodic. -/
+/-- For a map {lean}`F` of the strip commuting with the deck translation and a fixed height
+{lean}`y`, the function of $`x : \mathbb{R}` sending {lean}`x` to {lean}`F (x, y)` with its first
+coordinate reduced modulo {lean}`ℓ` is {lean}`ℓ`-periodic. -/
 theorem periodic_coe_apply_of_apply_add {F : ℝ × Y → ℝ × Y}
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) (y : Y) :
     Periodic (fun x : ℝ => Prod.map ((↑) : ℝ → AddCircle ℓ) id (F (x, y))) ℓ := by
@@ -153,7 +166,8 @@ theorem symm_apply_add_of_apply_add {F : ℝ × Y ≃ₜ ℝ × Y}
   rw [F.apply_symm_apply, hF, F.apply_symm_apply]
 
 /-- The inverse of a homeomorphism of the plane commuting with the deck translation on a band
-`ℝ × J` commutes with every integer translation at the points it sends into `ℝ × J`. -/
+$`\mathbb{R} \times J` commutes with every integer translation at the points it sends into
+$`\mathbb{R} \times J`. -/
 theorem symm_apply_add_intCast_of_apply_add_on_band {J : Set ℝ} {e : ℝ × ℝ ≃ₜ ℝ × ℝ}
     (he : ∀ q ∈ Prod.snd ⁻¹' J, e (q + (1, 0)) = e q + (1, 0)) (k : ℤ) {q : ℝ × ℝ}
     (hq : e.symm q ∈ Prod.snd ⁻¹' J) : e.symm (q + ((k : ℝ), 0)) = e.symm q + ((k : ℝ), 0) := by
@@ -161,32 +175,34 @@ theorem symm_apply_add_intCast_of_apply_add_on_band {J : Set ℝ} {e : ℝ × �
     Homeomorph.apply_symm_apply]
 
 variable (ℓ) in
-/-- The deck translation `(x, y) ↦ (x + m ℓ, y)` of the strip `ℝ × Y`. -/
+/-- The deck translation $`(x, y) \mapsto (x + m \mathcal{l}, y)` of the strip
+$`\mathbb{R} \times Y`. -/
 def stripDeck (m : ℤ) (Y : Type*) [TopologicalSpace Y] : ℝ × Y ≃ₜ ℝ × Y :=
   (Homeomorph.addRight ((m : ℝ) * ℓ)).prodCongr (Homeomorph.refl Y)
 
-/-- The deck translation shifts the first coordinate by `m ℓ`. -/
+/-- The deck translation shifts the first coordinate by $`m \mathcal{l}`. -/
 @[simp]
 theorem stripDeck_apply (m : ℤ) (p : ℝ × Y) : stripDeck ℓ m Y p = (p.1 + m * ℓ, p.2) :=
   (rfl)
 
-/-- The inverse deck translation shifts the first coordinate by `-m ℓ`. -/
+/-- The inverse deck translation shifts the first coordinate by $`-m \mathcal{l}`. -/
 @[simp]
 theorem stripDeck_symm_apply (m : ℤ) (p : ℝ × Y) :
     (stripDeck ℓ m Y).symm p = (p.1 - m * ℓ, p.2) := by
   rw [Homeomorph.symm_apply_eq, stripDeck_apply, sub_add_cancel]
 
 variable (ℓ Y) in
-/-- The deck translation by `0` is the identity. -/
+/-- The deck translation by $`0` is the identity. -/
 @[simp]
 theorem stripDeck_zero : stripDeck ℓ 0 Y = Homeomorph.refl (ℝ × Y) :=
   Homeomorph.ext fun p ↦ by simp
 
-/-- The inverse of the deck translation by `m` is the deck translation by `-m`. -/
+/-- The inverse of the deck translation by {lean}`m` is the deck translation by $`-m`. -/
 theorem stripDeck_symm (m : ℤ) : (stripDeck ℓ m Y).symm = stripDeck ℓ (-m) Y :=
   Homeomorph.ext fun p ↦ by simp [sub_eq_add_neg]
 
-/-- Successive deck translations by `m` and `m'` are the deck translation by `m + m'`. -/
+/-- Successive deck translations by {lean}`m` and {lean}`m'` are the deck translation by $`m + m'`.
+-/
 @[simp]
 theorem stripDeck_trans_stripDeck (m m' : ℤ) :
     (stripDeck ℓ m Y).trans (stripDeck ℓ m' Y) = stripDeck ℓ (m + m') Y :=
@@ -209,7 +225,8 @@ theorem trans_stripDeck_apply_add_of_apply_add {F : ℝ × Y ≃ₜ ℝ × Y}
   simp [hF p, add_right_comm]
 
 /-- For a nonzero period, a homeomorphism of the strip commuting with the deck translation and
-mapping the horizontal line at height `y` into itself is strictly increasing along that line. -/
+mapping the horizontal line at height {lean}`y` into itself is strictly increasing along that line.
+-/
 theorem strictMono_fst_of_mapsTo_line {F : ℝ × Y ≃ₜ ℝ × Y} (hℓ : ℓ ≠ 0)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {y : Y}
     (hy : ∀ x : ℝ, (F (x, y)).2 = y) : StrictMono fun x : ℝ => (F (x, y)).1 := by
@@ -231,7 +248,8 @@ theorem strictMono_fst_of_mapsTo_line {F : ℝ × Y ≃ₜ ℝ × Y} (hℓ : ℓ
     linarith
 
 /-- For a nonzero period, the inverse of a homeomorphism of the strip commuting with the deck
-translation and mapping the horizontal line at height `y` into itself maps that line into itself. -/
+translation and mapping the horizontal line at height {lean}`y` into itself maps that line into
+itself. -/
 theorem snd_symm_apply_of_mapsTo_line {F : ℝ × Y ≃ₜ ℝ × Y} (hℓ : ℓ ≠ 0)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {y : Y}
     (hy : ∀ x : ℝ, (F (x, y)).2 = y) (x : ℝ) : (F.symm (x, y)).2 = y := by
@@ -239,11 +257,12 @@ theorem snd_symm_apply_of_mapsTo_line {F : ℝ × Y ≃ₜ ℝ × Y} (hℓ : ℓ
   rw [show (x, y) = F (x', y) from Prod.ext hx'.symm (hy x').symm, F.symm_apply_apply]
 
 open Filter Topology in
-/-- **Tube lemma for maps commuting with the deck translation.** For a positive period and a
-continuous map `F` of the strip commuting with the deck translation, if the image of the horizontal
-line at height `y₀` has all its heights in an open set `U`, then so does the image of every
-horizontal line at a height close enough to `y₀`, uniformly in `x`. By periodicity
-(`Function.Periodic.exists_mem_Ico₀`) it suffices to treat `x` in the compact period `[0, ℓ]`. -/
+/-- *Tube lemma for maps commuting with the deck translation.* For a positive period and a
+continuous map {lean}`F` of the strip commuting with the deck translation, if the image of the
+horizontal line at height {lean}`y₀` has all its heights in an open set {lean}`U`, then so does the
+image of every horizontal line at a height close enough to {lean}`y₀`, uniformly in $`x`. By
+periodicity ({name}`Function.Periodic.exists_mem_Ico₀`) it suffices to treat $`x` in the compact
+period $`[0, \mathcal{l}]`. -/
 theorem eventually_forall_snd_apply_mem_of_apply_add {F : ℝ × Y → ℝ × Y} (hFc : Continuous F)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) (hℓ : 0 < ℓ) {y₀ : Y}
     {U : Set Y} (hU : IsOpen U) (h : ∀ x, (F (x, y₀)).2 ∈ U) :
@@ -265,9 +284,10 @@ open TauCeti
 
 variable {Y : Type*} [TopologicalSpace Y] {ℓ : ℝ}
 
-/-- The homeomorphism of the strip quotient `AddCircle ℓ × Y` induced by a homeomorphism `F` of
-the strip `ℝ × Y` commuting with the deck translation `(x, y) ↦ (x + ℓ, y)`: it sends the class
-of `(x, y)` to the class of `F (x, y)` (`Homeomorph.annulusHomeomorphOfLift_coe`). -/
+/-- The homeomorphism of the strip quotient {lean}`AddCircle ℓ × Y` induced by a homeomorphism
+{lean}`F` of the strip $`\mathbb{R} \times Y` commuting with the deck translation
+$`(x, y) \mapsto (x + \mathcal{l}, y)`: it sends the class of $`(x, y)` to the class of $`F(x, y)`
+({forward}`Homeomorph.annulusHomeomorphOfLift_coe`). -/
 def annulusHomeomorphOfLift (F : ℝ × Y ≃ₜ ℝ × Y)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) :
     AddCircle ℓ × Y ≃ₜ AddCircle ℓ × Y where
@@ -289,8 +309,8 @@ def annulusHomeomorphOfLift (F : ℝ × Y ≃ₜ ℝ × Y)
 
 variable {F : ℝ × Y ≃ₜ ℝ × Y}
 
-/-- The induced homeomorphism of the strip quotient sends the class of `(x, y)` to the class of
-`F (x, y)`. -/
+/-- The induced homeomorphism of the strip quotient sends the class of $`(x, y)` to the class of
+{lean}`F (x, y)`. -/
 @[simp]
 theorem annulusHomeomorphOfLift_coe
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) (x : ℝ) (y : Y) :
@@ -299,15 +319,16 @@ theorem annulusHomeomorphOfLift_coe
   AddCircle.liftProd_coe _ _ _ x y
 
 /-- The inverse of the induced homeomorphism of the strip quotient is induced by the inverse of
-`F`. Simp normalizes the inverse with `Homeomorph.annulusHomeomorphOfLift_symm` instead. -/
+{lean}`F`. Simp normalizes the inverse with {forward}`Homeomorph.annulusHomeomorphOfLift_symm`
+instead. -/
 theorem annulusHomeomorphOfLift_symm_coe
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) (x : ℝ) (y : Y) :
     (F.annulusHomeomorphOfLift hF).symm ((x : AddCircle ℓ), y) =
       (((F.symm (x, y)).1 : AddCircle ℓ), (F.symm (x, y)).2) :=
   AddCircle.liftProd_coe _ _ _ x y
 
-/-- The induced homeomorphism of the strip quotient is the only homeomorphism `H` of the strip
-quotient sending the class of `(x, y)` to the class of `F (x, y)`. -/
+/-- The induced homeomorphism of the strip quotient is the only homeomorphism {lean}`H` of the strip
+quotient sending the class of $`(x, y)` to the class of $`F(x, y)`. -/
 theorem eq_annulusHomeomorphOfLift
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2))
     {H : AddCircle ℓ × Y ≃ₜ AddCircle ℓ × Y}
@@ -320,7 +341,7 @@ theorem eq_annulusHomeomorphOfLift
     simp [hHF]
 
 /-- The inverse of the induced homeomorphism of the strip quotient is induced by the inverse of
-`F`. -/
+{lean}`F`. -/
 @[simp]
 theorem annulusHomeomorphOfLift_symm
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) :
@@ -336,8 +357,8 @@ theorem annulusHomeomorphOfLift_refl
     (Homeomorph.refl (ℝ × Y)).annulusHomeomorphOfLift hF = Homeomorph.refl _ :=
   (eq_annulusHomeomorphOfLift hF fun _ _ ↦ rfl).symm
 
-/-- The homeomorphism of the strip quotient induced by `F.trans G` is the composition of those
-induced by `F` and `G`. -/
+/-- The homeomorphism of the strip quotient induced by {lean}`F.trans G` is the composition of those
+induced by {lean}`F` and {lean}`G`. -/
 @[simp]
 theorem annulusHomeomorphOfLift_trans {G : ℝ × Y ≃ₜ ℝ × Y}
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2))
@@ -346,9 +367,10 @@ theorem annulusHomeomorphOfLift_trans {G : ℝ × Y ≃ₜ ℝ × Y}
       (F.annulusHomeomorphOfLift hF).trans (G.annulusHomeomorphOfLift hG) :=
   (eq_annulusHomeomorphOfLift _ fun _ _ ↦ by simp).symm
 
-/-- Composing `F` with a deck translation does not change the induced homeomorphism of the strip
-quotient. The proof that `F` commutes with the deck translation is recovered from `h` by composing
-with the inverse deck translation, so simp fixes every argument by matching the left-hand side. -/
+/-- Composing {lean}`F` with a deck translation does not change the induced homeomorphism of the
+strip quotient. The proof that {lean}`F` commutes with the deck translation is recovered from
+{lean}`h` by composing with the inverse deck translation, so simp fixes every argument by matching
+the left-hand side. -/
 @[simp]
 theorem annulusHomeomorphOfLift_trans_stripDeck (m : ℤ)
     (h : ∀ p : ℝ × Y, F.trans (stripDeck ℓ m Y) (p.1 + ℓ, p.2) =
@@ -361,8 +383,10 @@ theorem annulusHomeomorphOfLift_trans_stripDeck (m : ℤ)
     induction θ using QuotientAddGroup.induction_on with | H x => ?_
     simp
 
-/-- For a nonzero period, if `F` maps the horizontal line at height `y` into itself, the induced
-homeomorphism of the strip quotient maps the image `{z | z.2 = y}` of that line onto itself. -/
+/-- For a nonzero period, if {lean}`F` maps the horizontal line at height {lean}`y` into itself, the
+induced homeomorphism of the strip quotient maps the image $`\{z \mid z_2 = y\}` of that line onto
+itself.
+-/
 theorem image_annulusHomeomorphOfLift_of_mapsTo_line (hℓ : ℓ ≠ 0)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {y : Y}
     (hy : ∀ x : ℝ, (F (x, y)).2 = y) :
@@ -381,9 +405,9 @@ theorem image_annulusHomeomorphOfLift_of_mapsTo_line (hℓ : ℓ ≠ 0)
     rw [annulusHomeomorphOfLift_symm_coe]
     exact snd_symm_apply_of_mapsTo_line hℓ hF hy x
 
-/-- For a nonzero period, if at most one height `y` satisfies `p y` and `F` maps the horizontal
-lines at such heights into themselves, the induced homeomorphism of the strip quotient maps the
-set of points at such heights onto itself. -/
+/-- For a nonzero period, if at most one height $`y` satisfies $`p(y)` and {lean}`F` maps the
+horizontal lines at such heights into themselves, the induced homeomorphism of the strip quotient
+maps the set of points at such heights onto itself. -/
 theorem image_annulusHomeomorphOfLift_setOf_of_subsingleton (hℓ : ℓ ≠ 0)
     (hF : ∀ p : ℝ × Y, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {p : Y → Prop}
     (hp : ∀ y y', p y → p y' → y = y') (hy : ∀ x y, p y → p (F (x, y)).2) :

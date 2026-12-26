@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 public import Mathlib.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real thickened indicators
 
-A thickened indicator, read as a real function, is `δ⁻¹`-Lipschitz with values in `[0, 1]`, so it
-serves as a Lipschitz cutoff equal to one on a set and vanishing off its `δ`-neighbourhood; in a
-pseudometric space it moves by at most `dist x y / δ`. In a seminormed group, multiplying a
-function by it keeps translation increments under control, up to `‖h‖ / δ` times the function.
-Multiplying it by its radius gives a `1`-Lipschitz real function whose norm is bounded by that
-radius. These functions let bounded Lipschitz test functions determine finite Borel measures by
-approximation of closed-set indicators.
+A thickened indicator, read as a real function, is $`\delta^{-1}`-Lipschitz with values in
+$`[0, 1]`, so it serves as a Lipschitz cutoff equal to one on a set and vanishing off its
+$`\delta`-neighbourhood; in a pseudometric space it moves by at most
+$`\operatorname{dist} x y / \delta`. In a seminormed group, multiplying a function by it keeps
+translation increments under control, up to $`\|h\| / \delta` times the function. Multiplying it by
+its radius gives a $`1`-Lipschitz real function whose norm is bounded by that radius. These
+functions let bounded Lipschitz test functions determine finite Borel measures by approximation of
+closed-set indicators.
 
-In a proper space, the thickened indicator of a compact set `K` at radius `η` is an
-`η⁻¹`-Lipschitz cutoff for `K`: equal to one on `K`, with values in `[0, 1]` and compact support
-in the closed `η`-neighbourhood of `K` (`IsCompact.exists_lipschitzWith_cutoff`).
+In a proper space, the thickened indicator of a compact set $`K` at radius $`\eta` is an
+$`\eta^{-1}`-Lipschitz cutoff for $`K`: equal to one on $`K`, with values in $`[0, 1]` and compact
+support in the closed $`\eta`-neighbourhood of $`K`
+({forward}`IsCompact.exists_lipschitzWith_cutoff`).
 -/
 
 public section
@@ -30,7 +35,7 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoEMetricSpace X] {δ : ℝ}
 
-/-- A thickened indicator of radius `δ` is `δ⁻¹`-Lipschitz as a real function. -/
+/-- A thickened indicator of radius {lean}`δ` is $`\delta^{-1}`-Lipschitz as a real function. -/
 theorem lipschitzWith_coe_thickenedIndicator (hδ : 0 < δ) (F : Set X) :
     LipschitzWith δ.toNNReal⁻¹ fun x ↦ (thickenedIndicator hδ F x : ℝ) := by
   have h := NNReal.isometry_coe.lipschitzWith.comp (lipschitzWith_thickenedIndicator hδ F)
@@ -54,12 +59,12 @@ theorem coe_thickenedIndicator_eq_one (hδ : 0 < δ) (F : Set X) {x : X} (hx : x
     (thickenedIndicator hδ F x : ℝ) = 1 := by
   rw [thickenedIndicator_one hδ F hx, NNReal.coe_one]
 
-/-- A thickened indicator vanishes off the `δ`-thickening of its set, as a real function. -/
+/-- A thickened indicator vanishes off the {lean}`δ`-thickening of its set, as a real function. -/
 theorem coe_thickenedIndicator_eq_zero (hδ : 0 < δ) (F : Set X) {x : X}
     (hx : x ∉ Metric.thickening δ F) : (thickenedIndicator hδ F x : ℝ) = 0 := by
   rw [thickenedIndicator_zero hδ F hx, NNReal.coe_zero]
 
-/-- A thickened indicator multiplied by its radius is `1`-Lipschitz as a real function. -/
+/-- A thickened indicator multiplied by its radius is $`1`-Lipschitz as a real function. -/
 theorem lipschitzWith_one_mul_thickenedIndicator (hδ : 0 < δ) (F : Set X) :
     LipschitzWith 1 fun x ↦ δ * (thickenedIndicator hδ F x : ℝ) := by
   have h := (lipschitzWith_smul (β := ℝ) δ).comp (lipschitzWith_coe_thickenedIndicator hδ F)
@@ -75,17 +80,19 @@ theorem norm_mul_thickenedIndicator_le (hδ : 0 < δ) (F : Set X) (x : X) :
   rw [norm_mul, Real.norm_of_nonneg hδ.le]
   exact mul_le_of_le_one_right hδ.le (norm_coe_thickenedIndicator_le hδ F x)
 
-/-- A thickened indicator of radius `δ` moves by at most `dist x y / δ` as a real function. -/
+/-- A thickened indicator of radius {lean}`δ` moves by at most {lean}`dist x y / δ` as a real
+function. -/
 theorem dist_coe_thickenedIndicator_le {Y : Type*} [PseudoMetricSpace Y] (hδ : 0 < δ)
     (F : Set Y) (x y : Y) :
     dist (thickenedIndicator hδ F x : ℝ) (thickenedIndicator hδ F y) ≤ dist x y / δ := by
   have h := (lipschitzWith_coe_thickenedIndicator hδ F).dist_le_mul x y
   rwa [NNReal.coe_inv, Real.coe_toNNReal _ hδ.le, ← div_eq_inv_mul] at h
 
-/-- **Translation increments of a cut-off function.** For the thickened indicator `χ` of radius
-`δ` about `K`, read as a real function, and a translation `h` with `‖h‖ < δ`, the increment
-`χ (x + h) f (x + h) - χ x f x` is at most the increment of `f`, counted only on the
-`2 δ`-thickening of `K`, plus `‖h‖ / δ` times `|f x|`. -/
+/-- *Translation increments of a cut-off function.* For the thickened indicator $`\chi` of radius
+{lean}`δ` about {lean}`K`, read as a real function, and a translation {lean}`h` with
+$`\|h\| < \delta`, the increment $`\chi (x + h) f (x + h) - \chi x f x` is at most the increment of
+{lean}`f`, counted only on the $`2 \delta`-thickening of {lean}`K`, plus $`\|h\| / \delta` times
+{lean}`|f x|`. -/
 theorem enorm_coe_thickenedIndicator_mul_comp_add_sub_le {E : Type*} [SeminormedAddCommGroup E]
     (hδ : 0 < δ) (K : Set E) (f : E → ℝ) {h : E} (hh : ‖h‖ < δ) (x : E) :
     ‖(thickenedIndicator hδ K (x + h) : ℝ) * f (x + h) -
@@ -117,8 +124,9 @@ theorem enorm_coe_thickenedIndicator_mul_comp_add_sub_le {E : Type*} [Seminormed
 end TauCeti
 
 open Metric Set in
-/-- **A Lipschitz cutoff for a compact set**: an `η⁻¹`-Lipschitz function equal to one on `K`,
-with values in `[0, 1]`, compactly supported in the closed `η`-neighbourhood of `K`. -/
+/-- *A Lipschitz cutoff for a compact set*: an $`\eta^{-1}`-Lipschitz function equal to one on
+{lean}`K`, with values in $`[0, 1]`, compactly supported in the closed {lean}`η`-neighbourhood of
+{lean}`K`. -/
 theorem IsCompact.exists_lipschitzWith_cutoff {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
     {K : Set X} (hK : IsCompact K) {η : ℝ} (hη : 0 < η) :
     ∃ χ : X → ℝ, LipschitzWith η.toNNReal⁻¹ χ ∧ HasCompactSupport χ ∧

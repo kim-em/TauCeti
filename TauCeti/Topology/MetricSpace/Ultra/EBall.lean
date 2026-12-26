@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
+set_option doc.verso true
+
 /-!
 # Balls of extended radius in ultrametric spaces
 
-In an ultrametric pseudometric space the extended distance satisfies the strong triangle
-inequality `edist x z ≤ max (edist x y) (edist y z)`. Consequently every point of an open ball
-`Metric.eball x r` of extended radius `r : ℝ≥0∞` is a centre of it, and the ball of any radius
-`r' ≤ r` about such a point lies inside it. These are the extended-radius forms of Mathlib's
-`IsUltrametricDist.ball_eq_of_mem`. They allow radius `⊤`, as needed for entire functions.
+In an ultrametric pseudometric space the extended distance satisfies the strong triangle inequality
+$`\operatorname{edist}(x, z) \le \max(\operatorname{edist}(x, y), \operatorname{edist}(y, z))`.
+Consequently every point of an open ball {name}`Metric.eball` $`x` $`r` of extended radius
+$`r : \mathbb{R}\ge0\infty` is a centre of it, and the ball of any radius $`r' \le r` about such a
+point lies inside it. These are the extended-radius forms of Mathlib's
+{name}`IsUltrametricDist.ball_eq_of_mem`. They allow radius {lean}`(⊤ : ENNReal)`, as needed for
+entire functions.
 -/
 
 public section
@@ -31,8 +35,8 @@ lemma edist_triangle_max (x y z : X) : edist x z ≤ max (edist x y) (edist y z)
   simp only [edist_dist, ← ENNReal.ofReal_max]
   exact ENNReal.ofReal_le_ofReal (dist_triangle_max x y z)
 
-/-- In an ultrametric space, the open ball of radius `r' ≤ r` about a point of the open ball
-`Metric.eball x r` lies inside `Metric.eball x r`. -/
+/-- In an ultrametric space, the open ball of radius $`r' \le r` about a point of the open ball
+{lean}`Metric.eball x r` lies inside {lean}`Metric.eball x r`. -/
 lemma eball_subset_eball_of_mem {x y : X} {r r' : ℝ≥0∞} (h : y ∈ eball x r) (hr : r' ≤ r) :
     eball y r' ⊆ eball x r :=
   fun _ hz ↦ (edist_triangle_max _ y x).trans_lt (max_lt (lt_of_lt_of_le hz hr) h)

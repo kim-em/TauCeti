@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import Mathlib.Topology.Order.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse radii at a minimal collision
@@ -23,12 +26,13 @@ topological steps before applying Gauss' identity to inverse exponential branche
 
 ## Main results
 
-* `TauCeti.norm_eq_of_minimal_collision`: the preimages have equal norms.
-* `TauCeti.isLocalMin_max_inverse_norm_of_minimal_collision`: inverse radii have a local minimum.
+* {forward}`TauCeti.norm_eq_of_minimal_collision`: the preimages have equal norms.
+* {forward}`TauCeti.isLocalMin_max_inverse_norm_of_minimal_collision`: inverse radii have a local
+  minimum.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Theorem 1.36.
 * Related public formalizations:
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).

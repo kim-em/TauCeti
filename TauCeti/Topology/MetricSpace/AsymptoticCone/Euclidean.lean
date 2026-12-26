@@ -10,6 +10,8 @@ public import TauCeti.Topology.MetricSpace.AsymptoticCone.Measure
 import Mathlib.Analysis.Normed.Module.Normalize
 import TauCeti.Analysis.InnerProductSpace.Sphere.Chord
 
+set_option doc.verso true
+
 /-!
 # A Euclidean cone from a chordally round link
 

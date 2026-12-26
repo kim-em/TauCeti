@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.Correspondence
 
+set_option doc.verso true
+
 /-!
 # Diameter and the Gromov–Hausdorff distance
 

@@ -6,34 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting tuples of coordinates is an isometry
 
-For a pseudo-emetric space `α`, the identification `Fin.initLastIsometry α n` of
-`Fin (n + 1) → α` with `(Fin n → α) × α`, sending `x` to `(Fin.init x, x (Fin.last n))`, is an
-isometry for the sup distances. It is `Fin.appendIsometry n 1` read backwards, with the second
-factor `Fin 1 → α` identified with `α`.
+For a pseudo-emetric space $`\alpha`, the identification of {forward_lean}`Fin (n + 1) → α` with
+{forward_lean}`(Fin n → α) × α` sending $`x` to
+$`(\operatorname{Fin.init}(x), x(\operatorname{Fin.last}(n)))`, which is
+{forward}`Fin.initLastIsometry` applied to $`\alpha` and $`n`, is an isometry for the sup distances.
+It is {name}`Fin.appendIsometry` applied to $`n` and $`1` read backwards, with the second factor
+{forward_lean}`Fin 1 → α` identified with $`\alpha`.
 
 So it carries balls, closed balls and spheres around the origin onto the corresponding products: a
-ball onto the product of balls, and a sphere onto the union of `sphere ×ˢ closedBall` and
-`closedBall ×ˢ sphere`. This is how the characteristic map of a cell of a product with an interval
-splits off the interval coordinate.
+ball onto the product of balls, and a sphere onto the union of {name}`Metric.sphere` ×ˢ
+{name}`Metric.closedBall` and {name}`Metric.closedBall` ×ˢ {name}`Metric.sphere`. This is how the
+characteristic map of a cell of a product with an interval splits off the interval coordinate.
 
-The same holds for Mathlib's splitting `(Fin.appendIsometryOfEq h).symm` of `Fin n → α` into
-`(Fin m → α) × (Fin l → α)` when `m + l = n`, which splits the coordinates of a product cell.
+The same holds for Mathlib's splitting of {forward_lean}`Fin n → α` into
+{forward_lean}`(Fin m → α) × (Fin l → α)` when $`m + l = n` (the inverse of
+{name}`Fin.appendIsometryOfEq` applied to a proof $`h` of $`m + l = n`), which splits the
+coordinates of a product cell.
 
 ## Main declarations
 
-* `Fin.initLastIsometry`: the isometry `(Fin (n + 1) → α) ≃ᵢ (Fin n → α) × α`.
-* `Fin.image_ball_initLastIsometry`, `Fin.image_closedBall_initLastIsometry`,
-  `Fin.image_sphere_initLastIsometry`, `Fin.preimage_ball_prod_initLastIsometry`: its images of
-  balls, closed balls and spheres around the origin, and its preimage of a product of balls.
-* `Fin.image_ball_appendIsometryOfEq_symm`, `Fin.image_closedBall_appendIsometryOfEq_symm`,
-  `Fin.image_sphere_appendIsometryOfEq_symm`: the same images for the splitting of `Fin n → α`
-  into `(Fin m → α) × (Fin l → α)`, with the membership forms
-  `Fin.mem_ball_iff_appendIsometryOfEq_symm`, `Fin.mem_closedBall_iff_appendIsometryOfEq_symm` and
-  `Fin.mem_sphere_iff_appendIsometryOfEq_symm`.
+* {forward}`Fin.initLastIsometry`: the isometry an isometric equivalence between
+  $`\operatorname{Fin}(n + 1) \to \alpha` and $`(\operatorname{Fin}(n) \to \alpha) \times \alpha`.
+* {forward}`Fin.image_ball_initLastIsometry`, {forward}`Fin.image_closedBall_initLastIsometry`,
+  {forward}`Fin.image_sphere_initLastIsometry`, {forward}`Fin.preimage_ball_prod_initLastIsometry`:
+  its images of balls, closed balls and spheres around the origin, and its preimage of a product of
+  balls.
+* {forward}`Fin.image_ball_appendIsometryOfEq_symm`,
+  {forward}`Fin.image_closedBall_appendIsometryOfEq_symm`,
+  {forward}`Fin.image_sphere_appendIsometryOfEq_symm`: the same images for the splitting of
+  {forward_lean}`Fin n → α` into {forward_lean}`(Fin m → α) × (Fin l → α)`, with the membership
+  forms {forward}`Fin.mem_ball_iff_appendIsometryOfEq_symm`,
+  {forward}`Fin.mem_closedBall_iff_appendIsometryOfEq_symm` and
+  {forward}`Fin.mem_sphere_iff_appendIsometryOfEq_symm`.
 -/
 
 public section
@@ -48,8 +59,8 @@ section PseudoEMetricSpace
 
 variable (α : Type*) [PseudoEMetricSpace α]
 
-/-- The identification of `Fin (n + 1) → α` with `(Fin n → α) × α`, splitting off the last
-coordinate; it is an isometry for the sup distances. -/
+/-- The identification of {lean}`Fin (n + 1) → α` with {lean}`(Fin n → α) × α`, splitting off the
+last coordinate; it is an isometry for the sup distances. -/
 def initLastIsometry (n : ℕ) : (Fin (n + 1) → α) ≃ᵢ (Fin n → α) × α :=
   (Fin.appendIsometry n 1).symm.trans
     { toEquiv := (Equiv.refl _).prodCongr (Equiv.funUnique (Fin 1) α)
@@ -57,7 +68,7 @@ def initLastIsometry (n : ℕ) : (Fin (n + 1) → α) ≃ᵢ (Fin n → α) × �
 
 variable {α}
 
-/-- Splitting off the last coordinate sends `x` to `(Fin.init x, x (Fin.last n))`. -/
+/-- Splitting off the last coordinate sends {lean}`x` to {lean}`(Fin.init x, x (Fin.last n))`. -/
 @[simp]
 theorem initLastIsometry_apply {n : ℕ} (x : Fin (n + 1) → α) :
     initLastIsometry α n x = (Fin.init x, x (Fin.last n)) := by
@@ -68,7 +79,7 @@ theorem initLastIsometry_apply {n : ℕ} (x : Fin (n + 1) → α) :
   ext i <;> simp [initLastIsometry, ← IsometryEquiv.coe_toEquiv, Fin.init, hinit, hlast]
 
 /-- The inverse of splitting off the last coordinate appends the second component with
-`Fin.snoc`. -/
+{name}`Fin.snoc`. -/
 @[simp]
 theorem initLastIsometry_symm_apply {n : ℕ} (p : (Fin n → α) × α) :
     (initLastIsometry α n).symm p = Fin.snoc p.1 p.2 := by
@@ -78,7 +89,8 @@ theorem initLastIsometry_symm_apply {n : ℕ} (p : (Fin n → α) × α) :
 theorem initLastIsometry_zero [Zero α] (n : ℕ) : initLastIsometry α n 0 = 0 := by
   ext <;> simp [Fin.init]
 
-/-- Splitting `Fin n → α` into `(Fin m → α) × (Fin l → α)` sends the origin to the origin. -/
+/-- Splitting {lean}`Fin n → α` into {lean}`(Fin m → α) × (Fin l → α)` sends the origin to the
+origin. -/
 theorem appendIsometryOfEq_symm_zero [Zero α] {m l n : ℕ} (h : m + l = n) :
     (appendIsometryOfEq (α := α) h).symm 0 = 0 := by
   ext <;> simp
@@ -89,27 +101,28 @@ section PseudoMetricSpace
 
 variable {α : Type*} [PseudoMetricSpace α] [Zero α]
 
-/-- Splitting off the last coordinate carries the ball of radius `r` around the origin onto the
-product of the balls of radius `r` around the origin. -/
+/-- Splitting off the last coordinate carries the ball of radius {lean}`r` around the origin onto
+the product of the balls of radius {lean}`r` around the origin. -/
 theorem image_ball_initLastIsometry (n : ℕ) (r : ℝ) :
     initLastIsometry α n '' ball 0 r = ball 0 r ×ˢ ball 0 r := by
   rw [IsometryEquiv.image_ball, initLastIsometry_zero, ball_prod_same, Prod.zero_eq_mk]
 
-/-- Splitting off the last coordinate carries the closed ball of radius `r` around the origin onto
-the product of the closed balls of radius `r` around the origin. -/
+/-- Splitting off the last coordinate carries the closed ball of radius {lean}`r` around the origin
+onto the product of the closed balls of radius {lean}`r` around the origin. -/
 theorem image_closedBall_initLastIsometry (n : ℕ) (r : ℝ) :
     initLastIsometry α n '' closedBall 0 r = closedBall 0 r ×ˢ closedBall 0 r := by
   rw [IsometryEquiv.image_closedBall, initLastIsometry_zero, closedBall_prod_same, Prod.zero_eq_mk]
 
-/-- Splitting off the last coordinate carries the sphere of radius `r` around the origin onto the
-union of `sphere ×ˢ closedBall` and `closedBall ×ˢ sphere` of radius `r` around the origin. -/
+/-- Splitting off the last coordinate carries the sphere of radius {lean}`r` around the origin onto
+the union of {name}`Metric.sphere` ×ˢ {name}`Metric.closedBall` and {name}`Metric.closedBall` ×ˢ
+{name}`Metric.sphere` of radius {lean}`r` around the origin. -/
 theorem image_sphere_initLastIsometry (n : ℕ) (r : ℝ) :
     initLastIsometry α n '' sphere 0 r =
       sphere 0 r ×ˢ closedBall 0 r ∪ closedBall 0 r ×ˢ sphere 0 r := by
   rw [IsometryEquiv.image_sphere, initLastIsometry_zero, sphere_prod, Prod.fst_zero, Prod.snd_zero]
 
-/-- The preimage under splitting off the last coordinate of the product of the balls of radius `r`
-around the origin is the ball of radius `r` around the origin. -/
+/-- The preimage under splitting off the last coordinate of the product of the balls of radius
+{lean}`r` around the origin is the ball of radius {lean}`r` around the origin. -/
 theorem preimage_ball_prod_initLastIsometry (n : ℕ) (r : ℝ) :
     initLastIsometry α n ⁻¹' (ball 0 r ×ˢ ball 0 r) = ball 0 r :=
   ((initLastIsometry α n).toEquiv.preimage_eq_iff_eq_image _ _).2
@@ -117,22 +130,23 @@ theorem preimage_ball_prod_initLastIsometry (n : ℕ) (r : ℝ) :
 
 variable {m l n : ℕ} (h : m + l = n) (r : ℝ)
 
-/-- Splitting `Fin n → α` into `(Fin m → α) × (Fin l → α)` carries the ball of radius `r` around the
-origin onto the product of the balls of radius `r` around the origin. -/
+/-- Splitting {lean}`Fin n → α` into {lean}`(Fin m → α) × (Fin l → α)` carries the ball of radius
+{lean}`r` around the origin onto the product of the balls of radius {lean}`r` around the origin. -/
 theorem image_ball_appendIsometryOfEq_symm :
     (appendIsometryOfEq (α := α) h).symm '' ball 0 r = ball 0 r ×ˢ ball 0 r := by
   rw [IsometryEquiv.image_ball, appendIsometryOfEq_symm_zero, ball_prod_same, Prod.zero_eq_mk]
 
-/-- Splitting `Fin n → α` into `(Fin m → α) × (Fin l → α)` carries the closed ball of radius `r`
-around the origin onto the product of the closed balls of radius `r` around the origin. -/
+/-- Splitting {lean}`Fin n → α` into {lean}`(Fin m → α) × (Fin l → α)` carries the closed ball of
+radius {lean}`r` around the origin onto the product of the closed balls of radius {lean}`r` around
+the origin. -/
 theorem image_closedBall_appendIsometryOfEq_symm :
     (appendIsometryOfEq (α := α) h).symm '' closedBall 0 r = closedBall 0 r ×ˢ closedBall 0 r := by
   rw [IsometryEquiv.image_closedBall, appendIsometryOfEq_symm_zero, closedBall_prod_same,
     Prod.zero_eq_mk]
 
-/-- Splitting `Fin n → α` into `(Fin m → α) × (Fin l → α)` carries the sphere of radius `r` around
-the origin onto the union of `sphere ×ˢ closedBall` and `closedBall ×ˢ sphere` of radius `r` around
-the origin. -/
+/-- Splitting {lean}`Fin n → α` into {lean}`(Fin m → α) × (Fin l → α)` carries the sphere of radius
+{lean}`r` around the origin onto the union of {name}`Metric.sphere` ×ˢ {name}`Metric.closedBall` and
+{name}`Metric.closedBall` ×ˢ {name}`Metric.sphere` of radius {lean}`r` around the origin. -/
 theorem image_sphere_appendIsometryOfEq_symm :
     (appendIsometryOfEq (α := α) h).symm '' sphere 0 r =
       sphere 0 r ×ˢ closedBall 0 r ∪ closedBall 0 r ×ˢ sphere 0 r := by
@@ -141,8 +155,8 @@ theorem image_sphere_appendIsometryOfEq_symm :
 
 variable {r}
 
-/-- A point lies in the ball of radius `r` around the origin if and only if both parts of its
-splitting into `(Fin m → α) × (Fin l → α)` do. -/
+/-- A point lies in the ball of radius {lean}`r` around the origin if and only if both parts of its
+splitting into {lean}`(Fin m → α) × (Fin l → α)` do. -/
 theorem mem_ball_iff_appendIsometryOfEq_symm {x : Fin n → α} :
     x ∈ ball 0 r ↔
       ((appendIsometryOfEq h).symm x).1 ∈ ball 0 r ∧
@@ -150,8 +164,8 @@ theorem mem_ball_iff_appendIsometryOfEq_symm {x : Fin n → α} :
   rw [← mem_prod, ← image_ball_appendIsometryOfEq_symm h,
     (appendIsometryOfEq h).symm.injective.mem_set_image]
 
-/-- A point lies in the closed ball of radius `r` around the origin if and only if both parts of
-its splitting into `(Fin m → α) × (Fin l → α)` do. -/
+/-- A point lies in the closed ball of radius {lean}`r` around the origin if and only if both parts
+of its splitting into {lean}`(Fin m → α) × (Fin l → α)` do. -/
 theorem mem_closedBall_iff_appendIsometryOfEq_symm {x : Fin n → α} :
     x ∈ closedBall 0 r ↔
       ((appendIsometryOfEq h).symm x).1 ∈ closedBall 0 r ∧
@@ -159,8 +173,9 @@ theorem mem_closedBall_iff_appendIsometryOfEq_symm {x : Fin n → α} :
   rw [← mem_prod, ← image_closedBall_appendIsometryOfEq_symm h,
     (appendIsometryOfEq h).symm.injective.mem_set_image]
 
-/-- A point lies on the sphere of radius `r` around the origin if and only if one part of its
-splitting into `(Fin m → α) × (Fin l → α)` lies on that sphere and the other in the closed ball. -/
+/-- A point lies on the sphere of radius {lean}`r` around the origin if and only if one part of its
+splitting into {lean}`(Fin m → α) × (Fin l → α)` lies on that sphere and the other in the closed
+ball. -/
 theorem mem_sphere_iff_appendIsometryOfEq_symm {x : Fin n → α} :
     x ∈ sphere 0 r ↔
       ((appendIsometryOfEq h).symm x).1 ∈ sphere 0 r ∧

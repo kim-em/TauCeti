@@ -9,27 +9,30 @@ public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.KrullDimension.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness in Noetherian spaces of small Krull dimension
 
-A Noetherian `T₀` space of Krull dimension at most zero is finite
-(`TauCeti.finite_of_topologicalKrullDim_le_zero`). It has finitely many irreducible components,
-and each of them is an irreducible `T₀` space of dimension zero, hence a single point.
+A Noetherian $`T_0` space of Krull dimension at most zero is finite
+({forward}`TauCeti.finite_of_topologicalKrullDim_le_zero`). It has finitely many irreducible
+components, and each of them is an irreducible $`T_0` space of dimension zero, hence a single point.
 
-Consequently, in a Noetherian `T₀` space of Krull dimension at most one, two distinct irreducible
+Consequently, in a Noetherian $`T_0` space of Krull dimension at most one, two distinct irreducible
 components meet in finitely many points
-(`TauCeti.finite_inter_of_mem_irreducibleComponents`): their intersection is a closed subset
-strictly contained in an irreducible component, so its dimension is at most zero. For the
+({forward}`TauCeti.finite_inter_of_mem_irreducibleComponents`): their intersection is a closed
+subset strictly contained in an irreducible component, so its dimension is at most zero. For the
 underlying space of a curve over a field, this says that distinct irreducible components meet in
 finitely many points, which makes degrees of line bundles additive over the components.
 
 ## Main results
 
-* `TauCeti.finite_of_topologicalKrullDim_le_zero`: a Noetherian `T₀` space of Krull dimension at
-  most zero is finite.
-* `TauCeti.finite_inter_of_mem_irreducibleComponents`: in a Noetherian `T₀` space of Krull
-  dimension at most one, two distinct irreducible components meet in a finite set.
+* {forward}`TauCeti.finite_of_topologicalKrullDim_le_zero`: a Noetherian $`T_0` space of Krull
+  dimension at most zero is finite.
+* {forward}`TauCeti.finite_inter_of_mem_irreducibleComponents`: in a Noetherian $`T_0` space of
+  Krull dimension at most one, two distinct irreducible components meet in a finite set.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [NoetherianSpace X] [T0Space X]
 
-/-- A Noetherian `T₀` space of Krull dimension at most zero is finite: each of its finitely many
-irreducible components is an irreducible `T₀` space of dimension zero, hence a single point. -/
+/-- A Noetherian $`T_0` space of Krull dimension at most zero is finite: each of its finitely many
+irreducible components is an irreducible $`T_0` space of dimension zero, hence a single point. -/
 theorem finite_of_topologicalKrullDim_le_zero (h : topologicalKrullDim X ≤ 0) : Finite X := by
   have hC (C : Set X) (hC : C ∈ irreducibleComponents X) : C.Subsingleton := by
     have : IrreducibleSpace C := Subtype.irreducibleSpace hC.1
@@ -53,7 +56,7 @@ theorem finite_of_topologicalKrullDim_le_zero (h : topologicalKrullDim X ≤ 0) 
   rw [← finite_univ_iff, ← sUnion_irreducibleComponents]
   exact NoetherianSpace.finite_irreducibleComponents.sUnion fun C hC' ↦ (hC C hC').finite
 
-/-- In a Noetherian `T₀` space of Krull dimension at most one, two distinct irreducible
+/-- In a Noetherian $`T_0` space of Krull dimension at most one, two distinct irreducible
 components meet in finitely many points. -/
 theorem finite_inter_of_mem_irreducibleComponents (hX : topologicalKrullDim X ≤ 1) {Z W : Set X}
     (hZ : Z ∈ irreducibleComponents X) (hW : W ∈ irreducibleComponents X) (hZW : Z ≠ W) :

@@ -8,54 +8,73 @@ module
 public import Mathlib.Analysis.Fourier.AddCircle
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.Topology.Instances.AddCircle.MobiusModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complexified Möbius module is free of rank one
 
-The Möbius module `M = TauCeti.mobiusSections ℝ` over `R = C(ℝ / ℤ, ℝ)`, the fixed module of the
-reflection `ρ([t]) = [[cos 2πt, sin 2πt], [sin 2πt, −cos 2πt]]` acting on `R²`, is finitely
-generated projective but not free (`TauCeti.not_free_mobiusSections`): it is the module of
-continuous sections of the Möbius line bundle, which is nontrivial. Over the complex numbers every
-line bundle on the circle is trivial. This file proves the instance of that fact for the Möbius
-bundle: extending scalars along the pointwise inclusion `R → R_ℂ = C(ℝ / ℤ, ℂ)` makes `M` free of
-rank one.
+The Möbius module {forward_lean}`M = TauCeti.mobiusSections ℝ` over
+$`R = C(\mathbb{R} / \mathbb{Z}, \mathbb{R})`, the fixed module of the reflection
+$`\rho([t]) = [[\cos 2\pi t, \sin 2\pi t], [\sin 2\pi t, -\cos 2\pi t]]` acting on $`R^2`, is
+finitely generated projective but not free ({name}`TauCeti.not_free_mobiusSections`): it is the
+module of continuous sections of the Möbius line bundle, which is nontrivial. Over the complex
+numbers every line bundle on the circle is trivial. This file proves the instance of that fact for
+the Möbius bundle: extending scalars along the pointwise inclusion
+$`R \to R_{\mathbb{C}} = C(\mathbb{R} / \mathbb{Z}, \mathbb{C})` makes $`M` free of rank one.
 
-1. **Extension of scalars.** Since `M` is the image of the symmetric idempotent `p = (1 + ρ) / 2`
-   (`TauCeti.range_vecMulLinear_mobiusProjection`), for a continuous `ℝ`-algebra homomorphism
-   `A → B` the balanced extension of scalars of `mobiusSections A` is the image of `p` acting on
-   `C(ℝ / ℤ, B)²`, which is `mobiusSections B` (`TauCeti.mobiusSectionsExtendEquiv`, through
-   `c ⊗ w ↦ c w`). For `ℝ → ℂ` this identifies `R_ℂ ⊗_R M` with the complex Möbius module
-   `M_ℂ = TauCeti.mobiusSections ℂ` (`TauCeti.mobiusSectionsComplexifyEquiv`).
-2. **A complex frame.** With `z = fourier 1`, the function `[t] ↦ exp (2πit)`, the pair
-   `s = ((1 + z) / 2, i (1 − z) / 2)` (`TauCeti.mobiusComplexFrame`) is a continuous section of
-   `M_ℂ` with `s* s = 1` and `s s* = p`. At `[t]` it is `exp (πit) (cos πt, sin πt)`: the twist of
-   the real line `ℝ (cos πt, sin πt)` is undone by the complex phase `exp (πit)`, which also
-   changes sign over one turn. Hence `g ↦ g s` is an isomorphism `R_ℂ ≃ M_ℂ` with inverse
-   `w ↦ s* w` (`TauCeti.mobiusSectionsComplexEquiv`), and `R_ℂ ⊗_R M ≃ R_ℂ`
-   (`TauCeti.mobiusSectionsComplexTrivializationEquiv`).
+1. *Extension of scalars.* Since $`M` is the image of the symmetric idempotent $`p = (1 + \rho) / 2`
+   ({name}`TauCeti.range_vecMulLinear_mobiusProjection`), for a continuous $`\mathbb{R}`-algebra
+   homomorphism $`A \to B` the balanced extension of scalars of $`\operatorname{mobiusSections}(A)`
+   is the image of $`p` acting on $`C(\mathbb{R} / \mathbb{Z}, B)^2`, which is
+   $`\operatorname{mobiusSections}(B)` ({forward}`TauCeti.mobiusSectionsExtendEquiv`, through
+   $`c \otimes w \mapsto c w`). For $`\mathbb{R} \to \mathbb{C}` this identifies
+   $`R_{\mathbb{C}} \otimes_R M` with the complex Möbius module
+   $`M_{\mathbb{C}} = \operatorname{mobiusSections}(\mathbb{C})`
+   ({forward}`TauCeti.mobiusSectionsComplexifyEquiv`).
+2. *A complex frame.* With {forward_lean}`z = fourier 1`, the function
+   $`[t] \mapsto \exp(2\pi i t)`, the pair $`s = ((1 + z) / 2, i (1 - z) / 2)`
+   ({forward}`TauCeti.mobiusComplexFrame`) is a continuous section of $`M_{\mathbb{C}}` with
+   {forward_lean}`s* s = 1` and $`s s^* = p`. At $`[t]` it is
+   $`\exp(\pi i t) (\cos \pi t, \sin \pi t)`: the twist of the real line
+   $`\mathbb{R} (\cos \pi t, \sin \pi t)` is undone by the complex phase $`\exp(\pi i t)`, which
+   also changes sign over one turn. Hence $`g \mapsto g s` is an isomorphism
+   $`R_{\mathbb{C}} \simeq M_{\mathbb{C}}` with inverse $`w \mapsto s^* w`
+   ({forward}`TauCeti.mobiusSectionsComplexEquiv`), and
+   $`R_{\mathbb{C}} \otimes_R M \simeq R_{\mathbb{C}}`
+   ({forward}`TauCeti.mobiusSectionsComplexTrivializationEquiv`).
 
-Read in `K₀`, this is the vanishing of the image in `K₀(R_ℂ)` of the class `[M] − [R]`, which has
-order two in `K₀(R)`: extension of scalars sends `[M]` to `[R_ℂ ⊗_R M] = [R_ℂ]`.
+Read in $`K_0`, this is the vanishing of the image in $`K_0(R_{\mathbb{C}})` of the class
+$`[M] - [R]`, which has order two in $`K_0(R)`: extension of scalars sends $`[M]` to
+$`[R_{\mathbb{C}} \otimes_R M] = [R_{\mathbb{C}}]`.
 
 ## Main definitions
 
-* `TauCeti.mobiusSectionsExtendEquiv`: `C(ℝ / ℤ, B) ⊗ mobiusSections A ≃ mobiusSections B`.
-* `TauCeti.mobiusSectionsComplexifyEquiv`: `C(ℝ / ℤ, ℂ) ⊗_R M ≃ M_ℂ`, `c ⊗ w ↦ c w`.
-* `TauCeti.mobiusComplexFrame`: the unit section `s = ((1 + z) / 2, i (1 − z) / 2)` of `M_ℂ`.
-* `TauCeti.mobiusSectionsComplexEquiv`: `C(ℝ / ℤ, ℂ) ≃ M_ℂ`, `g ↦ g s`.
-* `TauCeti.mobiusSectionsComplexTrivializationEquiv`: `C(ℝ / ℤ, ℂ) ⊗_R M ≃ C(ℝ / ℤ, ℂ)`.
+* {forward}`TauCeti.mobiusSectionsExtendEquiv`:
+  $`C(\mathbb{R} / \mathbb{Z}, B) \otimes \operatorname{mobiusSections}(A) \simeq \operatorname{mobiusSections}(B)`.
+* {forward}`TauCeti.mobiusSectionsComplexifyEquiv`:
+  $`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \otimes_R M \simeq M_{\mathbb{C}}`,
+  $`c \otimes w \mapsto c w`.
+* {forward}`TauCeti.mobiusComplexFrame`: the unit section $`s = ((1 + z) / 2, i (1 - z) / 2)` of
+  $`M_{\mathbb{C}}`.
+* {forward}`TauCeti.mobiusSectionsComplexEquiv`:
+  $`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \simeq M_{\mathbb{C}}`, $`g \mapsto g s`.
+* {forward}`TauCeti.mobiusSectionsComplexTrivializationEquiv`:
+  $`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \otimes_R M \simeq C(\mathbb{R} / \mathbb{Z}, \mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.mobiusComplexFrame_apply_mk`: `s([t]) = exp (πit) (cos πt, sin πt)`.
-* `TauCeti.vecMulVec_mobiusComplexFrame_star`: `s s* = p`.
-* `TauCeti.star_mobiusComplexFrame_dotProduct_self`: `s* s = 1`.
+* {forward}`TauCeti.mobiusComplexFrame_apply_mk`:
+  $`s([t]) = \exp(\pi i t) (\cos \pi t, \sin \pi t)`.
+* {forward}`TauCeti.vecMulVec_mobiusComplexFrame_star`: $`s s^* = p`.
+* {forward}`TauCeti.star_mobiusComplexFrame_dotProduct_self`: {forward_lean}`s* s = 1`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, (4.9.1), for the Möbius bundle and the triviality of complex
-  line bundles on the circle; the frame `s` above is a direct elementary construction.
+  line bundles on the circle; the frame $`s` above is a direct elementary construction.
 -/
 
 public section
@@ -75,11 +94,13 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   {B : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [Algebra ℝ B] [ContinuousSMul ℝ B]
 
-/-- **Balanced scalar extension of the Möbius module.** For a continuous `ℝ`-algebra homomorphism
-`φ : A →ₐ[ℝ] B` with induced ring homomorphism
-`f = (φ : A →+* B).compLeftContinuous _ hφ : C(ℝ / ℤ, A) →+* C(ℝ / ℤ, B)`, the balanced tensor
-product `BalancedExtension f (mobiusSections A)` is isomorphic as a `C(ℝ / ℤ, B)`-module to
-`mobiusSections B`, sending `c ⊗ w` to `i ↦ c * f (w i)`. -/
+/-- *Balanced scalar extension of the Möbius module.* For a continuous $`\mathbb{R}`-algebra
+homomorphism {lean}`φ : A →ₐ[ℝ] B` with induced ring homomorphism
+$`f` = {lean}`(φ : A →+* B).compLeftContinuous (AddCircle (1 : ℝ)) hφ`
+from $`C(\mathbb{R} / \mathbb{Z}, A)` to $`C(\mathbb{R} / \mathbb{Z}, B)`, the balanced tensor
+product {name}`BalancedExtension` of $`f` and {lean}`mobiusSections A` is isomorphic as a
+$`C(\mathbb{R} / \mathbb{Z}, B)`-module to {lean}`mobiusSections B`, sending $`c \otimes w` to
+$`i \mapsto c * f(w(i))`. -/
 def mobiusSectionsExtendEquiv (φ : A →ₐ[ℝ] B) (hφ : Continuous φ) :
     BalancedExtension ((φ : A →+* B).compLeftContinuous (AddCircle (1 : ℝ)) hφ)
       (mobiusSections A) ≃ₗ[C(AddCircle (1 : ℝ), B)] mobiusSections B :=
@@ -99,8 +120,9 @@ theorem coe_mobiusSectionsExtendEquiv_tmul (φ : A →ₐ[ℝ] B) (hφ : Continu
   simp only [mobiusSectionsExtendEquiv, LinearEquiv.trans_apply, BalancedExtension.congr_tmul,
     LinearEquiv.coe_ofEq_apply, BalancedExtension.coe_rangeVecMulLinearEquiv_tmul]
 
-/-- Explicit formula for the inverse of `mobiusSectionsExtendEquiv` through the rows of the
-projection `p = (1 + ρ) / 2`: a section `w` of `mobiusSections B` maps to `∑ i, wᵢ ⊗ pᵢ`. -/
+/-- Explicit formula for the inverse of {name}`mobiusSectionsExtendEquiv` through the rows of the
+projection $`p = (1 + \rho) / 2`: a section {lean}`w` of {lean}`mobiusSections B` maps to
+$`\sum_i w_i \otimes p_i`. -/
 theorem mobiusSectionsExtendEquiv_symm_apply (φ : A →ₐ[ℝ] B) (hφ : Continuous φ)
     (w : mobiusSections B) :
     (mobiusSectionsExtendEquiv φ hφ).symm w =
@@ -125,9 +147,11 @@ local notation "𝓒ℂ" => C(AddCircle (1 : ℝ), ℂ)
 local notation "ofRealCM" =>
   RingHom.compLeftContinuous (AddCircle (1 : ℝ)) (algebraMap ℝ ℂ) Complex.continuous_ofReal
 
-/-- **Complexification of the Möbius module.** Extending scalars along the pointwise inclusion
-`C(ℝ / ℤ, ℝ) →+* C(ℝ / ℤ, ℂ)` identifies the balanced tensor product
-`C(ℝ / ℤ, ℂ) ⊗_{C(ℝ / ℤ, ℝ)} M` with the complex Möbius module, sending `c ⊗ w` to `c w`. -/
+/-- *Complexification of the Möbius module.* Extending scalars along the pointwise inclusion (a ring
+homomorphism from $`C(\mathbb{R} / \mathbb{Z}, \mathbb{R})` to
+$`C(\mathbb{R} / \mathbb{Z}, \mathbb{C})`) identifies the balanced tensor product
+$`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \otimes_{C(\mathbb{R} / \mathbb{Z}, \mathbb{R})} M` with
+the complex Möbius module, sending $`c \otimes w` to $`c w`. -/
 def mobiusSectionsComplexifyEquiv :
     BalancedExtension ofRealCM (mobiusSections ℝ) ≃ₗ[𝓒ℂ] mobiusSections ℂ :=
   mobiusSectionsExtendEquiv (Algebra.ofId ℝ ℂ) Complex.continuous_ofReal
@@ -138,9 +162,9 @@ theorem coe_mobiusSectionsComplexifyEquiv_tmul (c : 𝓒ℂ) (w : mobiusSections
       fun i ↦ c * ofRealCM ((w : Fin 2 → 𝓒) i) :=
   coe_mobiusSectionsExtendEquiv_tmul (Algebra.ofId ℝ ℂ) Complex.continuous_ofReal c w
 
-/-- Explicit formula for the inverse of `mobiusSectionsComplexifyEquiv`: a section `w` of the
-complex Möbius module maps to `∑ i, wᵢ ⊗ pᵢ`, through the rows `pᵢ` of the real projection
-`p = (1 + ρ) / 2`. -/
+/-- Explicit formula for the inverse of {name}`mobiusSectionsComplexifyEquiv`: a section {lean}`w`
+of the complex Möbius module maps to $`\sum_i w_i \otimes p_i`, through the rows $`p_i` of the real
+projection $`p = (1 + \rho) / 2`. -/
 theorem mobiusSectionsComplexifyEquiv_symm_apply (w : mobiusSections ℂ) :
     mobiusSectionsComplexifyEquiv.symm w =
       ∑ i : Fin 2, BalancedExtension.tmul ofRealCM ((w : Fin 2 → 𝓒ℂ) i)
@@ -149,9 +173,10 @@ theorem mobiusSectionsComplexifyEquiv_symm_apply (w : mobiusSections ℂ) :
 
 /-! ### The complex frame -/
 
-/-- The continuous section `s = ((1 + z) / 2, i (1 − z) / 2)` of the complex Möbius module, where
-`z = fourier 1` is the function `[t] ↦ exp (2πit)`. At `[t]` it is `exp (πit) (cos πt, sin πt)`
-(`mobiusComplexFrame_apply_mk`), a unit vector on the line of the Möbius bundle at `[t]`. -/
+/-- The continuous section $`s = ((1 + z) / 2, i (1 - z) / 2)` of the complex Möbius module, where
+{forward_lean}`z = fourier 1` is the function $`[t] \mapsto \exp(2\pi i t)`. At $`[t]` it is
+$`\exp(\pi i t) (\cos \pi t, \sin \pi t)` ({forward}`mobiusComplexFrame_apply_mk`), a unit vector on
+the line of the Möbius bundle at $`[t]`. -/
 def mobiusComplexFrame : Fin 2 → 𝓒ℂ :=
   ![(2⁻¹ : ℂ) • (1 + AddCircle.fourier 1), (2⁻¹ * Complex.I) • (1 - AddCircle.fourier 1)]
 
@@ -165,9 +190,9 @@ theorem mobiusComplexFrame_one_apply (x : AddCircle (1 : ℝ)) :
     mobiusComplexFrame 1 x = Complex.I * (1 - AddCircle.toCircle x) / 2 := by
   simp [mobiusComplexFrame, div_eq_inv_mul, mul_assoc]
 
-/-- At `[t]`, the frame is `s([t]) = exp (πit) (cos πt, sin πt)`: the real unit vector
-`(cos πt, sin πt)` spanning the line of the Möbius bundle, which changes sign over one turn,
-times the phase `exp (πit)`, which changes sign too. -/
+/-- At $`[t]`, the frame is $`s([t]) = \exp(\pi i t) (\cos \pi t, \sin \pi t)`: the real unit vector
+$`(\cos \pi t, \sin \pi t)` spanning the line of the Möbius bundle, which changes sign over one
+turn, times the phase $`\exp(\pi i t)`, which changes sign too. -/
 theorem mobiusComplexFrame_apply_mk (i : Fin 2) (t : ℝ) :
     mobiusComplexFrame i t =
       Complex.exp ((π * t : ℝ) * Complex.I) * (![cos (π * t), sin (π * t)] i : ℝ) := by
@@ -186,8 +211,9 @@ theorem mobiusComplexFrame_apply_mk (i : Fin 2) (t : ℝ) :
     linear_combination (-Complex.I / 2) * hsq -
       (Complex.I * (sin (π * t) : ℂ) ^ 2 / 2 + (cos (π * t) : ℂ) * sin (π * t)) * Complex.I_sq
 
-/-- The frame `s` spans the image of `p`: `s s* = p` pointwise, with `s*` the conjugate transpose.
-Equivalently `ρ = 2 s s* − 1`, so `ρ` is the reflection in the complex line spanned by `s`. -/
+/-- The frame $`s` spans the image of $`p`: $`s s^* = p` pointwise, with $`s^*` the conjugate
+transpose. Equivalently $`\rho = 2 s s^* - 1`, so $`\rho` is the reflection in the complex line
+spanned by $`s`. -/
 @[simp]
 theorem vecMulVec_mobiusComplexFrame_star :
     vecMulVec mobiusComplexFrame (star mobiusComplexFrame) = mobiusProjection ℂ := by
@@ -202,7 +228,7 @@ theorem vecMulVec_mobiusComplexFrame_star :
     Complex.conj_ofReal, Complex.coe_algebraMap, Complex.ofReal_mul] at h ⊢
   linear_combination (↑(![cos (π * t), sin (π * t)] i) * ↑(![cos (π * t), sin (π * t)] j) : ℂ) * h
 
-/-- The frame `s` is a unit vector at every point: `s* s = 1`. -/
+/-- The frame $`s` is a unit vector at every point: {forward_lean}`s* s = 1`. -/
 theorem star_mobiusComplexFrame_dotProduct_self :
     star mobiusComplexFrame ⬝ᵥ mobiusComplexFrame = 1 := by
   ext x
@@ -215,7 +241,8 @@ theorem star_mobiusComplexFrame_dotProduct_self :
   norm_cast
   rw [sq_abs, sq_abs, cos_sq_add_sin_sq]
 
-/-- The reflection `ρ` acts on `C(ℝ / ℤ, ℂ)²` as `w ↦ 2 (s* w) s − w`. -/
+/-- The reflection $`\rho` acts on $`C(\mathbb{R} / \mathbb{Z}, \mathbb{C})^2` as
+$`w \mapsto 2 (s^* w) s - w`. -/
 private theorem mobiusReflection_complex_mulVec (w : Fin 2 → 𝓒ℂ) :
     mobiusReflection ℂ *ᵥ w =
       (2 : ℝ) • ((star mobiusComplexFrame ⬝ᵥ w) • mobiusComplexFrame) - w := by
@@ -223,13 +250,13 @@ private theorem mobiusReflection_complex_mulVec (w : Fin 2 → 𝓒ℂ) :
   rw [← vecMulVec_mobiusComplexFrame_star, vecMulVec_mulVec, op_smul_eq_smul] at h
   rw [h, smul_inv_smul₀ (two_ne_zero' ℝ), add_sub_cancel_left]
 
-/-- The frame `s` is a section of the complex Möbius module. -/
+/-- The frame $`s` is a section of the complex Möbius module. -/
 theorem mobiusComplexFrame_mem_mobiusSections : mobiusComplexFrame ∈ mobiusSections ℂ := by
   rw [mem_mobiusSections_iff_mulVec, mobiusReflection_complex_mulVec,
     star_mobiusComplexFrame_dotProduct_self, one_smul]
   module
 
-/-- Every section `w` of the complex Möbius module is `(s* w) s`. -/
+/-- Every section {lean}`w` of the complex Möbius module is $`(s^* w) s`. -/
 theorem star_mobiusComplexFrame_dotProduct_smul {w : Fin 2 → 𝓒ℂ} (hw : w ∈ mobiusSections ℂ) :
     (star mobiusComplexFrame ⬝ᵥ w) • mobiusComplexFrame = w := by
   rw [mem_mobiusSections_iff_mulVec, mobiusReflection_complex_mulVec, sub_eq_iff_eq_add,
@@ -238,10 +265,11 @@ theorem star_mobiusComplexFrame_dotProduct_smul {w : Fin 2 → 𝓒ℂ} (hw : w 
 
 /-! ### The complex Möbius module is free of rank one -/
 
-/-- The complex Möbius module is free of rank one: `g ↦ g s` is an isomorphism
-`C(ℝ / ℤ, ℂ) ≃ M_ℂ`, with inverse `w ↦ s* w`. Since `s([t]) = exp (πit) (cos πt, sin πt)`, the
-section `g s` has coefficient `t ↦ exp (πit) g([t])` along `(cos πt, sin πt)`, an antiperiodic
-function of `t`. -/
+/-- The complex Möbius module is free of rank one: $`g \mapsto g s` is an isomorphism
+$`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \simeq M_{\mathbb{C}}`, with inverse $`w \mapsto s^* w`.
+Since $`s([t]) = \exp(\pi i t) (\cos \pi t, \sin \pi t)`, the section $`g s` has coefficient
+$`t \mapsto \exp(\pi i t) g([t])` along $`(\cos \pi t, \sin \pi t)`, an antiperiodic function of
+$`t`. -/
 def mobiusSectionsComplexEquiv : 𝓒ℂ ≃ₗ[𝓒ℂ] mobiusSections ℂ where
   toFun g := ⟨g • mobiusComplexFrame,
     Submodule.smul_mem _ g mobiusComplexFrame_mem_mobiusSections⟩
@@ -270,8 +298,9 @@ instance : Module.Free 𝓒ℂ (mobiusSections ℂ) :=
   .of_equiv mobiusSectionsComplexEquiv
 
 /-- The complexified Möbius module is free of rank one:
-`C(ℝ / ℤ, ℂ) ⊗_{C(ℝ / ℤ, ℝ)} M ≃ C(ℝ / ℤ, ℂ)`, sending `c ⊗ w` to `s* (c w)`, although `M`
-itself is not free (`not_free_mobiusSections`). -/
+$`C(\mathbb{R} / \mathbb{Z}, \mathbb{C}) \otimes_{C(\mathbb{R} / \mathbb{Z}, \mathbb{R})} M \simeq C(\mathbb{R} / \mathbb{Z}, \mathbb{C})`,
+sending $`c \otimes w` to $`s^* (c w)`, although $`M` itself is not free
+({name}`not_free_mobiusSections`). -/
 def mobiusSectionsComplexTrivializationEquiv :
     BalancedExtension ofRealCM (mobiusSections ℝ) ≃ₗ[𝓒ℂ] 𝓒ℂ :=
   mobiusSectionsComplexifyEquiv.trans mobiusSectionsComplexEquiv.symm

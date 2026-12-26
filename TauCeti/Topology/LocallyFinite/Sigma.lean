@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.LocallyFinite
 
+set_option doc.verso true
+
 /-!
 # Locally finite families on disjoint unions
 

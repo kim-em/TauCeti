@@ -9,21 +9,25 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls of a chart
 
-An open partial homeomorphism `e : M → V` into a pseudometric space pulls the ball of radius `ε`
-about `e b` back to the open set `OpenPartialHomeomorph.chartBall e b ε` of `M`, a neighbourhood
-of `b` when `b ∈ e.source` and `0 < ε`. When `V` is a seminormed group and the ball lies in the
-target of `e`, the map `x ↦ e x - e b` is a homeomorphism of this set with the ball of radius `ε`
-about `0` (`OpenPartialHomeomorph.chartBallHomeomorph`). When moreover `V` is a real normed
-space and `b ∈ e.source`, straight lines to `e b` contract every map into this set onto the
-constant map at `b` (`OpenPartialHomeomorph.chartBallHomotopy`, an instance of
-`OpenPartialHomeomorph.starConvexHomotopy` for any star-convex subset of the target), and
-scaling `e x - e b` down to `0` contracts the chart ball itself onto `b`
-(`OpenPartialHomeomorph.chartBallContraction`), so that, for instance, a local coefficient system
-on the chart ball is constant.
+An open partial homeomorphism $`e : M \to V` into a pseudometric space pulls the ball of radius
+$`\varepsilon` about $`e(b)` back to the open set $`\operatorname{chartBall}(e, b, \varepsilon)` of
+$`M`, a neighbourhood of $`b` when $`b` lies in the source of $`e` and $`0 < \varepsilon`. When $`V`
+is a seminormed group and the ball lies in the target of $`e`, the map $`x \mapsto e x - e b` is a
+homeomorphism of this set with the ball of radius $`\varepsilon` about $`0`
+({forward}`OpenPartialHomeomorph.chartBallHomeomorph`). When moreover $`V` is a real normed space
+and $`b` lies in the source of $`e`, straight lines to $`e(b)` contract every map into this set onto
+the constant map at $`b` ({forward}`OpenPartialHomeomorph.chartBallHomotopy`, an instance of
+{forward}`OpenPartialHomeomorph.starConvexHomotopy` for any star-convex subset of the target), and
+scaling $`e(x) - e(b)` down to $`0` contracts the chart ball itself onto $`b`
+({forward}`OpenPartialHomeomorph.chartBallContraction`), so that, for instance, a local coefficient
+system on the chart ball is constant.
 -/
 
 public section
@@ -36,8 +40,9 @@ section PseudoMetricSpace
 
 variable {M V : Type*} [TopologicalSpace M] [PseudoMetricSpace V] (e : OpenPartialHomeomorph M V)
 
-/-- The open set `e.source ∩ e⁻¹(D)`, for the ball `D` about `e b` of radius `ε`. It is a
-neighbourhood of `b` when `b ∈ e.source` and `0 < ε` (`OpenPartialHomeomorph.mem_chartBall_self`).
+/-- The open set the intersection of {lean}`e.source` with $`e^{-1}(D)`, for the ball $`D` about
+{lean}`e b` of radius {lean}`ε`. It is a neighbourhood of {lean}`b` when {lean}`b ∈ e.source` and
+$`0 < \varepsilon` ({forward}`OpenPartialHomeomorph.mem_chartBall_self`).
 -/
 def chartBall (b : M) (ε : ℝ) : Set M :=
   e.source ∩ e ⁻¹' ball (e b) ε
@@ -58,7 +63,8 @@ lemma mem_chartBall_self {b : M} (hb : b ∈ e.source) {ε : ℝ} (hε₀ : 0 < 
     b ∈ chartBall e b ε :=
   ⟨hb, mem_ball_self hε₀⟩
 
-/-- A ball about `e b` inside the target of `e` is the image of the corresponding chart ball. -/
+/-- A ball about {lean}`e b` inside the target of {lean}`e` is the image of the corresponding chart
+ball. -/
 lemma image_chartBall {b : M} {ε : ℝ} (hε : ball (e b) ε ⊆ e.target) :
     e '' chartBall e b ε = ball (e b) ε := by
   rw [chartBall, ← e.symm_image_eq_source_inter_preimage hε]
@@ -72,8 +78,9 @@ variable {M V : Type*} [TopologicalSpace M] [SeminormedAddCommGroup V]
   (e : OpenPartialHomeomorph M V) {b : M} {ε : ℝ} (hε : ball (e b) ε ⊆ e.target)
 
 include hε in
-/-- The chart ball `chartBall e b ε` is homeomorphic to the ball of radius `ε` about `0` through
-`x ↦ e x - e b`, when the ball about `e b` lies in the target of `e`. -/
+/-- The chart ball {lean}`chartBall e b ε` is homeomorphic to the ball of radius {lean}`ε` about
+$`0` through $`x \mapsto e x - e b`, when the ball about {lean}`e b` lies in the target of
+{lean}`e`. -/
 def chartBallHomeomorph : chartBall e b ε ≃ₜ ball (0 : V) ε :=
   (e.transHomeomorph (IsometryEquiv.subRight (e b)).toHomeomorph).homeomorphOfImageSubsetSource
     (e.chartBall_subset_source b ε) <| by
@@ -90,7 +97,8 @@ lemma coe_chartBallHomeomorph_symm_apply (v : ball (0 : V) ε) :
     ((chartBallHomeomorph e hε).symm v : M) = e.symm (v + e b) :=
   (rfl)
 
-/-- The coordinate `x ↦ e x - e b` on `chartBall e b ε` vanishes exactly at `b`. -/
+/-- The coordinate $`x \mapsto e x - e b` on {lean}`chartBall e b ε` vanishes exactly at {lean}`b`.
+-/
 lemma chartBallHomeomorph_eq_zero_iff (hb : b ∈ e.source) (x : chartBall e b ε) :
     (chartBallHomeomorph e hε x : V) = 0 ↔ (x : M) = b := by
   rw [coe_chartBallHomeomorph_apply, sub_eq_zero]
@@ -105,10 +113,11 @@ variable {X M V : Type*} [TopologicalSpace X] [TopologicalSpace M] [SeminormedAd
   (hε : ball (e b) ε ⊆ e.target) (hε₀ : 0 < ε)
 
 include hb in
-/-- **Maps into a star-convex set of a chart are nullhomotopic.** Let `s ⊆ e.target` be
-star-convex about `e b`. A continuous map `g` into the part of the source of `e` lying over `s` is
-homotopic to the constant map at `b`, through `(t, x) ↦ e.symm (e b + (1 - t) • (e (g x) - e b))`:
-straight lines to `e b` in the chart. -/
+/-- *Maps into a star-convex set of a chart are nullhomotopic.* Let {lean}`s ⊆ e.target` be
+star-convex about {lean}`e b`. A continuous map {lean}`g` into the part of the source of {lean}`e`
+lying over {lean}`s` is homotopic to the constant map at {lean}`b`, through
+{lean}`fun (t : ℝ) (x : X) ↦ e.symm (e b + (1 - t) • (e (g x) - e b))`: straight lines to
+{lean}`e b` in the chart. -/
 def starConvexHomotopy {s : Set V} (hs : StarConvex ℝ (e b) s) (hse : s ⊆ e.target)
     {g : C(X, M)} (hg : ∀ x, g x ∈ e.source ∧ e (g x) ∈ s) :
     g.Homotopy (ContinuousMap.const X b) where
@@ -131,10 +140,11 @@ lemma starConvexHomotopy_apply {s : Set V} (hs : StarConvex ℝ (e b) s) (hse : 
   (rfl)
 
 include hb hε in
-/-- **Maps into a chart ball are nullhomotopic.** A continuous map `g` into the chart ball
-`chartBall e b ε`, for a ball about `e b` inside the target of `e`, is homotopic to the constant
-map at `b`, through `(t, x) ↦ e.symm (e b + (1 - t) • (e (g x) - e b))`: straight lines to `e b`
-in the chart. This is `OpenPartialHomeomorph.starConvexHomotopy` for the ball. -/
+/-- *Maps into a chart ball are nullhomotopic.* A continuous map {lean}`g` into the chart ball
+{lean}`chartBall e b ε`, for a ball about {lean}`e b` inside the target of {lean}`e`, is homotopic
+to the constant map at {lean}`b`, through
+{lean}`fun (t : ℝ) (x : X) ↦ e.symm (e b + (1 - t) • (e (g x) - e b))`: straight lines to
+{lean}`e b` in the chart. This is {name}`OpenPartialHomeomorph.starConvexHomotopy` for the ball. -/
 def chartBallHomotopy {g : C(X, M)} (hg : ∀ x, g x ∈ chartBall e b ε) :
     g.Homotopy (ContinuousMap.const X b) :=
   starConvexHomotopy e hb (s := ball (e b) ε) (by
@@ -150,10 +160,10 @@ lemma chartBallHomotopy_apply {g : C(X, M)} (hg : ∀ x, g x ∈ chartBall e b �
   (rfl)
 
 include hb in
-/-- **The straight-line contraction of a chart ball onto its centre.** At time `t` it sends `x` to
-the point of the chart ball read as `(1 - t) • (e x - e b)` through
-`OpenPartialHomeomorph.chartBallHomeomorph`, so it starts at the identity and ends at the constant
-map at `b`. -/
+/-- *The straight-line contraction of a chart ball onto its centre.* At time $`t` it sends $`x` to
+the point of the chart ball read as $`(1 - t) \cdot (e x - e b)` through
+{name}`OpenPartialHomeomorph.chartBallHomeomorph`, so it starts at the identity and ends at the
+constant map at {lean}`b`. -/
 def chartBallContraction :
     (ContinuousMap.id (chartBall e b ε)).Homotopy
       (ContinuousMap.const (chartBall e b ε) ⟨b, e.mem_chartBall_self hb hε₀⟩) where

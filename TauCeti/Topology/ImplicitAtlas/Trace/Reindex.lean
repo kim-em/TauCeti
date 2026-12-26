@@ -8,35 +8,39 @@ module
 public import TauCeti.Topology.ImplicitAtlas.Trace.Basic
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Reindex
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global trace under reindexing of the virtual dimension
 
-Let `𝒜` be an implicit atlas on a compact space `X`, through its core
-`TauCeti.ImplicitAtlas.Core`, let `B` be a finite set of indices and `d + n = d'`. The virtual
-cochain complex formed in the virtual dimension `d'` is the native shift by `-n` of the one formed
-in the dimension `d` (`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso`), and likewise for the
-target `T_B^q = C_(d + m_B - q)(E_B, E_B ∖ 0; o_(E_B)^∨)^(Γ_B)` of the global trace
-(`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). This file proves that the global
-traces of the two dimensions correspond under these reindexings.
+Let $`\mathcal{A}` be an implicit atlas on a compact space $`X`, through its core
+{name}`TauCeti.ImplicitAtlas.Core`, let $`B` be a finite set of indices and $`d + n = d'`. The
+virtual cochain complex formed in the virtual dimension $`d'` is the native shift by $`-n` of the
+one formed in the dimension $`d` ({name}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso`), and
+likewise for the target $`T_B^q = C_{d + m_B - q}(E_B, E_B \setminus 0; o_{E_B}^\vee)^{\Gamma_B}` of
+the global trace ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`). This file proves
+that the global traces of the two dimensions correspond under these reindexings.
 
-* `TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_hom_app_comp_globalTrace`: the square of
-  chain maps formed by the two reindexings and the global traces commutes up to the sign
-  `(-1)^(n d)`, the quotient of the sign `(-1)^(n (q - d'))` of the virtual complexes, normalized
-  at the virtual dimension, by the sign `(-1)^(n (q - n))` of the invariant chains.
+* {forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_hom_app_comp_globalTrace`: the
+  square of chain maps formed by the two reindexings and the global traces commutes up to the sign
+  $`(-1)^{n d}`, the quotient of the sign $`(-1)^{n (q - d')}` of the virtual complexes, normalized
+  at the virtual dimension, by the sign $`(-1)^{n (q - n)}` of the invariant chains.
 * In cohomology in the virtual dimension the signs cancel, and the reindexing
-  `H_vir^(d')(X; B) ≅ H_vir^d(X; B)` intertwines the traces `τ_B : H_vir(X; B) ⟶ H^0(B_B)` of the
-  two dimensions exactly
-  (`homologyMap_virtualComplexReindexIso_hom_app_comp_shiftIso_hom_app_comp_globalTraceHomology`).
+  $`H_{\mathrm{vir}}^{d'}(X; B) \cong H_{\mathrm{vir}}^d(X; B)` intertwines the traces
+  $`\tau_B : H_{\mathrm{vir}}(X; B) \to H^0(B_B)` of the two dimensions exactly
+  ({forward (full := TauCeti.ImplicitAtlas.Core.homologyMap_virtualComplexReindexIso_hom_app_comp_shiftIso_hom_app_comp_globalTraceHomology)}`homologyMap_virtualComplexReindexIso_hom_app_comp_shiftIso_hom_app_comp_globalTraceHomology`).
 * The same squares read with the inverse reindexings
-  (`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_inv_app_comp_globalTrace`, and
-  `homologyMap_virtualComplexReindexIso_inv_app_comp_globalTraceHomology` in the namespace
-  `TauCeti.ImplicitAtlas.Core`), in the form used to compose the reindexing with the inclusion of a
-  restricted atlas (`TauCeti.Topology.ImplicitAtlas.Trace.Codimension`).
+  ({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexReindexIso_inv_app_comp_globalTrace`, and
+  {forward (full := TauCeti.ImplicitAtlas.Core.homologyMap_virtualComplexReindexIso_inv_app_comp_globalTraceHomology)}`homologyMap_virtualComplexReindexIso_inv_app_comp_globalTraceHomology`
+  in the namespace {name}`TauCeti.ImplicitAtlas.Core`), in the form used to compose the reindexing
+  with the inclusion of a restricted atlas
+  ({module -checked}`TauCeti.Topology.ImplicitAtlas.Trace.Codimension`).
 
 These are the trace squares needed to compare the virtual complexes of a fiber product
-`Z = X ×_M Y` of virtual dimension `d_Z`, mapped into those of the product atlas formed in the
-dimension `d_Z`, with the complexes of the product atlas in its own dimension `d_Z + dim M`.
+$`Z = X \times_M Y` of virtual dimension $`d_Z`, mapped into those of the product atlas formed in
+the dimension $`d_Z`, with the complexes of the product atlas in its own dimension $`d_Z + \dim M`.
 
 ## References
 
@@ -68,8 +72,8 @@ variable {𝒜 : ImplicitAtlas.Core Γ E ρ T act X} {k : Type u} [CommRing k]
   (hΓ : ∀ α, IsUnit (Nat.card (Γ α) : k))
 
 /-- Read in chain degrees and then in the invariant chains of the obstruction pair, the trace of
-`R_IJ(X)` is the weighted pushforward along the projection to the obstruction pair, after the
-identification of the chains of `R_IJ(X)` with the invariant chains of the deformation pair. -/
+$`R_{IJ}(X)` is the weighted pushforward along the projection to the obstruction pair, after the
+identification of the chains of $`R_{IJ}(X)` with the invariant chains of the deformation pair. -/
 private lemma restrictionMap_partialVirtualTrace_comp (e : ℤ) (B : Finset A)
     (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
     HomologicalComplex.restrictionMap
@@ -92,9 +96,10 @@ private lemma restrictionMap_partialVirtualTrace_comp (e : ℤ) (B : Finset A)
     (congrArg _ ((ComplexShape.Embedding.extendFunctorCompRestrictionFunctorIso
       (ModuleCat.{u} k) _).hom.naturality _))
 
-/-- In chain degrees, the map of flag totals induced by `partialVirtualChainDiagramIso`, followed by
-the trace of the dimension `d` read in the invariant chains of the obstruction pair, is the trace of
-the dimension `d'` read there: the two cocones of traces agree after precomposition. -/
+/-- In chain degrees, the map of flag totals induced by {name}`partialVirtualChainDiagramIso`,
+followed by the trace of the dimension {lean}`d` read in the invariant chains of the obstruction
+pair, is the trace of the dimension {lean}`d'` read there: the two cocones of traces agree after
+precomposition. -/
 private lemma totalMap_partialVirtualChainDiagramIso_hom_app_comp_totalDesc (B : Finset A)
     (d d' : ℤ) :
     IntervalDiagram.totalMap
@@ -140,13 +145,14 @@ private lemma totalMap_partialVirtualChainDiagramIso_hom_app_comp_totalDesc (B :
       limit (TopPair.diagonalChainAction (partialVirtualCoefficients ρ k B) (obstructionPair ρ B)))
     (fun ι ↦ IntervalDiagram.totalDesc (Cocone.mk _ ι)) hc
 
-/-- **The reindexing commutes with the global traces.** For `d + n = d'` and a compact space `X`,
-the reindexing `C_vir^(d')(X; B) ≅ C_vir^d(X; B)[-n]` followed by the shifted global trace of the
-dimension `d` is the global trace of the dimension `d'` followed by the reindexing
-`T_B^(d') ≅ T_B^d[-n]` of the invariant chains of the obstruction pair
-(`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign `(-1)^(n d)`: the
-reindexing of the virtual complex carries the sign `(-1)^(n (q - d'))` in degree `q`, normalized
-at the virtual dimension, and that of the invariant chains the sign `(-1)^(n (q - n))`. -/
+/-- *The reindexing commutes with the global traces.* For $`d + n = d'` and a compact space
+{lean}`X`, the reindexing $`C_{\mathrm{vir}}^{d'}(X; B) \cong C_{\mathrm{vir}}^d(X; B)[-n]` followed
+by the shifted global trace of the dimension {lean}`d` is the global trace of the dimension
+{lean}`d'` followed by the reindexing $`T_B^{d'} \cong T_B^d[-n]` of the invariant chains of the
+obstruction pair ({name}`TauCeti.ImplicitAtlas.invariantChainsFunctorReindexIso`), up to the sign
+$`(-1)^{n d}`: the reindexing of the virtual complex carries the sign $`(-1)^{n (q - d')}` in degree
+$`q`, normalized at the virtual dimension, and that of the invariant chains the sign
+$`(-1)^{n (q - n)}`. -/
 theorem virtualComplexReindexIso_hom_app_comp_globalTrace (B : Finset A) {d d' : ℤ} (n : ℤ)
     (h : d + n = d') :
     (𝒜.virtualComplexReindexIso k hΓ B n h).hom.app (op ⊤) ≫
@@ -171,11 +177,12 @@ theorem virtualComplexReindexIso_hom_app_comp_globalTrace (B : Finset A) {d d' :
     totalMap_partialVirtualChainDiagramIso_hom_app_comp_totalDesc]
   rfl
 
-/-- **The inverse reindexing commutes with the global traces.** For `d + n = d'` and a compact space
-`X`, the inverse reindexing `C_vir^d(X; B)[-n] ≅ C_vir^(d')(X; B)` followed by the global trace of
-the dimension `d'` is the shifted global trace of the dimension `d` followed by the inverse
-reindexing `T_B^d[-n] ≅ T_B^(d')` of the invariant chains of the obstruction pair, up to the sign
-`(-1)^(n d)` of `virtualComplexReindexIso_hom_app_comp_globalTrace`. -/
+/-- *The inverse reindexing commutes with the global traces.* For $`d + n = d'` and a compact space
+{lean}`X`, the inverse reindexing $`C_{\mathrm{vir}}^d(X; B)[-n] \cong C_{\mathrm{vir}}^{d'}(X; B)`
+followed by the global trace of the dimension {lean}`d'` is the shifted global trace of the
+dimension {lean}`d` followed by the inverse reindexing $`T_B^d[-n] \cong T_B^{d'}` of the invariant
+chains of the obstruction pair, up to the sign $`(-1)^{n d}` of
+{name}`virtualComplexReindexIso_hom_app_comp_globalTrace`. -/
 theorem virtualComplexReindexIso_inv_app_comp_globalTrace (B : Finset A) {d d' : ℤ} (n : ℤ)
     (h : d + n = d') :
     (𝒜.virtualComplexReindexIso k hΓ B n h).inv.app (op ⊤) ≫ 𝒜.globalTrace k hΓ d' B =
@@ -197,11 +204,13 @@ theorem virtualComplexReindexIso_inv_app_comp_globalTrace (B : Finset A) {d d' :
     (obstructionPair ρ B))).2 ?_
   rw [Iso.app_hom, Category.assoc, hT, Linear.comp_units_smul, Iso.inv_hom_id_app_assoc]
 
-/-- **The reindexing preserves the trace on cohomology in the virtual dimension.** For `d + n = d'`
-and a compact space `X`, the map `H_vir^(d')(X; B) ⟶ H_vir^d(X; B)` induced by the reindexing
-`C_vir^(d')(X; B) ≅ C_vir^d(X; B)[-n]` and the identification of the cohomology of a shift, followed
-by `τ_B : H_vir^d(X; B) ⟶ H^0(B_B)` in the dimension `d`, is `τ_B` in the dimension `d'`. The signs
-of the two reindexings agree in the virtual dimension, so no sign remains. -/
+/-- *The reindexing preserves the trace on cohomology in the virtual dimension.* For $`d + n = d'`
+and a compact space {lean}`X`, the map $`H_{\mathrm{vir}}^{d'}(X; B) \to H_{\mathrm{vir}}^d(X; B)`
+induced by the reindexing $`C_{\mathrm{vir}}^{d'}(X; B) \cong C_{\mathrm{vir}}^d(X; B)[-n]` and the
+identification of the cohomology of a shift, followed by
+$`\tau_B : H_{\mathrm{vir}}^d(X; B) \to H^0(B_B)` in the dimension {lean}`d`, is $`\tau_B` in the
+dimension {lean}`d'`. The signs of the two reindexings agree in the virtual dimension, so no sign
+remains. -/
 theorem homologyMap_virtualComplexReindexIso_hom_app_comp_shiftIso_hom_app_comp_globalTraceHomology
     (B : Finset A) {d d' : ℤ} (n : ℤ) (h : d + n = d') :
     HomologicalComplex.homologyMap ((𝒜.virtualComplexReindexIso k hΓ B n h).hom.app (op ⊤)) d' ≫
@@ -243,10 +252,11 @@ theorem homologyMap_virtualComplexReindexIso_hom_app_comp_shiftIso_hom_app_comp_
     Linear.comp_units_smul, smul_smul, Int.units_mul_self, one_smul, Category.assoc,
     Iso.inv_hom_id_assoc]
 
-/-- **The inverse reindexing preserves the trace on cohomology in the virtual dimension.** For
-`d + n = d'` and a compact space `X`, the map `H^(d')(C_vir^d(X; B)[-n]) ⟶ H_vir^(d')(X; B)` induced
-by the inverse reindexing, followed by `τ_B` in the dimension `d'`, is the identification of the
-cohomology of a shift followed by `τ_B` in the dimension `d`. -/
+/-- *The inverse reindexing preserves the trace on cohomology in the virtual dimension.* For
+$`d + n = d'` and a compact space {lean}`X`, the map
+$`H^{d'}(C_{\mathrm{vir}}^d(X; B)[-n]) \to H_{\mathrm{vir}}^{d'}(X; B)` induced by the inverse
+reindexing, followed by $`\tau_B` in the dimension {lean}`d'`, is the identification of the
+cohomology of a shift followed by $`\tau_B` in the dimension {lean}`d`. -/
 theorem homologyMap_virtualComplexReindexIso_inv_app_comp_globalTraceHomology (B : Finset A)
     {d d' : ℤ} (n : ℤ) (h : d + n = d') :
     HomologicalComplex.homologyMap ((𝒜.virtualComplexReindexIso k hΓ B n h).inv.app (op ⊤)) d' ≫

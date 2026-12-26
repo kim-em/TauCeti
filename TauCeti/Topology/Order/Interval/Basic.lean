@@ -15,113 +15,123 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Topology.Order.Rolle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intervals in order topologies
 
-An unordered closed interval is a neighbourhood of each of its points other than its endpoints.
-A point of a closed interval at which a property fails, while it holds at both endpoints, is an
-interior point; at an interior point, continuity on the closed interval and properties holding on
-it hold nearby.
-The inclusions `Ioc a b → Icc a b` and `Ioo a b → Ioc a b` are open embeddings when the relevant
-open ray is open.
-The frontier of a closed or half-open interval avoids every set that misses both endpoints.
-In `ℝ`, an interval with endpoints near a point lies in the ball about that point, and the
-interval from a point of an order-connected set to a nearby point of that set stays in the ball
-about the first point.
-Two points of an order-connected set lie in a closed interval inside the set that is a
-neighbourhood of the second point within the set, and an order-connected set is a neighbourhood of
-every point strictly between two of its points.
-Each point of the open interval between two endpoints that avoids a closed set lies in an open
-interval `Ioo c d` avoiding that set, with `Icc c d` contained in the original closed interval.
-A nonempty compact subset of an open interval lies in the interior of a smaller closed interval.
-An open set containing a closed interval contains an open interval around it.
-Every closed unbounded order-connected set in a conditionally complete linear order is
-a left half-line, a right half-line, or the whole space.
+An unordered closed interval is a neighbourhood of each of its points other than its endpoints. A
+point of a closed interval at which a property fails, while it holds at both endpoints, is an
+interior point; at an interior point, continuity on the closed interval and properties holding on it
+hold nearby. The inclusions $`\operatorname{Ioc}(a, b) \to \operatorname{Icc}(a, b)` and
+$`\operatorname{Ioo}(a, b) \to \operatorname{Ioc}(a, b)` are open embeddings when the relevant open
+ray is open. The frontier of a closed or half-open interval avoids every set that misses both
+endpoints. In $`\mathbb{R}`, an interval with endpoints near a point lies in the ball about that
+point, and the interval from a point of an order-connected set to a nearby point of that set stays
+in the ball about the first point. Two points of an order-connected set lie in a closed interval
+inside the set that is a neighbourhood of the second point within the set, and an order-connected
+set is a neighbourhood of every point strictly between two of its points. Each point of the open
+interval between two endpoints that avoids a closed set lies in an open interval
+$`\operatorname{Ioo}(c, d)` avoiding that set, with $`\operatorname{Icc}(c, d)` contained in the
+original closed interval. A nonempty compact subset of an open interval lies in the interior of a
+smaller closed interval. An open set containing a closed interval contains an open interval around
+it. Every closed unbounded order-connected set in a conditionally complete linear order is a left
+half-line, a right half-line, or the whole space.
 
-A continuous function on a half-infinite interval, above `v`, tending to `v` at infinity and to `+∞`
-at the finite endpoint, has image `Ioi v`.
-The image of a half-infinite interval under a continuous strictly monotone map is determined
-by its value at the finite endpoint and its limit at infinity.  The endpoint at infinity is omitted
-when the limit is finite.
-A continuous strictly increasing function on a compact interval has a continuous inverse on
-its range, extended to the whole codomain by clamping.
-A function continuous on every closed interval `[a, b]` with `b ≥ a` is continuous on `[a, ∞)`.
-A path that starts in an open set and leaves it has a first exit time.
-A function continuous on `[a, b]` and strictly monotone or antitone on `(a, b)` is so on `[a, b]`.
+A continuous function on a half-infinite interval, above $`v`, tending to $`v` at infinity and to
+$`+\infty` at the finite endpoint, has image $`\operatorname{Ioi}(v)`. The image of a half-infinite
+interval under a continuous strictly monotone map is determined by its value at the finite endpoint
+and its limit at infinity. The endpoint at infinity is omitted when the limit is finite. A
+continuous strictly increasing function on a compact interval has a continuous inverse on its range,
+extended to the whole codomain by clamping. A function continuous on every closed interval $`[a, b]`
+with $`b \ge a` is continuous on $`[a, \infty)`. A path that starts in an open set and leaves it has
+a first exit time. A function continuous on $`[a, b]` and strictly monotone or antitone on $`(a, b)`
+is so on $`[a, b]`.
 
 ## Main results
 
-* `ContinuousOn.piecewise_Iic` — paste continuous maps across a closed cut on any set.
-* `ContinuousOn.piecewise_Iic_Icc` — the adjacent-interval version, with a conditional join.
+* {forward}`ContinuousOn.piecewise_Iic` — paste continuous maps across a closed cut on any set.
+* {forward}`ContinuousOn.piecewise_Iic_Icc` — the adjacent-interval version, with a conditional
+  join.
 
-* `TauCeti.uIcc_mem_nhds_of_ne` — `uIcc a b` is a neighbourhood of each of its points other than
-  `a` and `b`.
-* `TauCeti.Icc_eventuallyEq_Ici`, `TauCeti.Icc_eventuallyEq_Iic` — `Icc a b` eventually agrees
-  with `Ici a` around any `t < b`, and dually with `Iic b` around any `a < t`.
-* `TauCeti.mem_Ioo_of_mem_Icc_of_not` — a point of `[a, b]` at which a property holding at `a`
-  and `b` fails lies in `(a, b)`.
-* `TauCeti.isOpenEmbedding_inclusion_Ioc_Icc`, `TauCeti.isOpenEmbedding_inclusion_Ioo_Ioc` — the
-  inclusions `Ioc a b → Icc a b` and `Ioo a b → Ioc a b` are open embeddings when `Ioi a`,
-  respectively `Iio b`, is open.
-* `ContinuousOn.eventually_continuousAt_and_eventually_of_mem_Ioo` — near a point of `(a, b)`, a
-  function continuous on `[a, b]` is continuous and a property holding on `[a, b]` holds.
-* `TauCeti.disjoint_frontier_Icc`, `TauCeti.disjoint_frontier_Ioc` — the frontier of `[a, b]` or
-  `(a, b]` avoids a set containing neither `a` nor `b`.
-* `Real.Icc_subset_ball` — in `ℝ`, an interval whose endpoints lie within `ε` of `x` is
-  contained in `ball x ε`.
-* `Set.OrdConnected.uIcc_subset_ball_inter` — in `ℝ`, the interval between a point `x` of an
-  order-connected set `s` and a point of `ball x ε ∩ s` lies in `ball x ε ∩ s`.
-* `Set.OrdConnected.exists_Icc_mem_nhdsWithin` — for points `a` and `b` of an order-connected
-  set `I`, a closed interval in `I` contains both and is a neighbourhood of `b` within `I`.
-* `Set.OrdConnected.mem_nhds` — an order-connected set is a neighbourhood of every point strictly
-  between two of its points.
-* `TauCeti.continuousOn_Ici_of_forall_Icc` — continuity on `Ici a` from continuity on `Icc a b`
-  for every `b ≥ a`.
-* `TauCeti.exists_Icc_subset_uIcc_disjoint` — a point of the open interval between `a` and `b`
-  outside a closed set `s` lies in an open interval `Ioo c d` disjoint from `s`, with
-  `Icc c d ⊆ [[a, b]]`.
-* `IsClosed.exists_Ioo_disjoint_and_lt_iff` — a point outside a closed set `s` lies in an open
-  interval `Ioo a b` disjoint from `s` on which every element lies on the same side of every
-  element of `s` as `x₀`.
-* `TauCeti.exists_Icc_mem_subset_of_mem_nhdsWithin_Icc` — every neighbourhood of `t₀ ∈ [u, v]`
-  (`u < v`) within `[u, v]` contains a nondegenerate closed subinterval `[p, q] ⊆ [u, v]` that is
-  itself a neighbourhood of `t₀` within `[u, v]`.
-* `Filter.Tendsto.eventually_Icc_mem_nhdsWithin_Icc_right` and
-  `Filter.Tendsto.eventually_Icc_mem_nhdsWithin_Icc_left` — varying an endpoint of a closed
+* {forward}`TauCeti.uIcc_mem_nhds_of_ne` — $`\operatorname{uIcc}(a, b)` is a neighbourhood of each
+  of its points other than $`a` and $`b`.
+* {forward}`TauCeti.Icc_eventuallyEq_Ici`, {forward}`TauCeti.Icc_eventuallyEq_Iic` —
+  $`\operatorname{Icc}(a, b)` eventually agrees with $`\operatorname{Ici}(a)` around any $`t < b`,
+  and dually with $`\operatorname{Iic}(b)` around any $`a < t`.
+* {forward}`TauCeti.mem_Ioo_of_mem_Icc_of_not` — a point of $`[a, b]` at which a property holding at
+  $`a` and $`b` fails lies in $`(a, b)`.
+* {forward}`TauCeti.isOpenEmbedding_inclusion_Ioc_Icc`,
+  {forward}`TauCeti.isOpenEmbedding_inclusion_Ioo_Ioc` — the inclusions
+  $`\operatorname{Ioc}(a, b) \to \operatorname{Icc}(a, b)` and
+  $`\operatorname{Ioo}(a, b) \to \operatorname{Ioc}(a, b)` are open embeddings when
+  $`\operatorname{Ioi}(a)`, respectively $`\operatorname{Iio}(b)`, is open.
+* {forward}`ContinuousOn.eventually_continuousAt_and_eventually_of_mem_Ioo` — near a point of
+  $`(a, b)`, a function continuous on $`[a, b]` is continuous and a property holding on $`[a, b]`
+  holds.
+* {forward}`TauCeti.disjoint_frontier_Icc`, {forward}`TauCeti.disjoint_frontier_Ioc` — the frontier
+  of $`[a, b]` or $`(a, b]` avoids a set containing neither $`a` nor $`b`.
+* {forward}`Real.Icc_subset_ball` — in $`\mathbb{R}`, an interval whose endpoints lie within
+  $`\varepsilon` of $`x` is contained in $`\operatorname{ball}(x, \varepsilon)`.
+* {forward}`Set.OrdConnected.uIcc_subset_ball_inter` — in $`\mathbb{R}`, the interval between a
+  point $`x` of an order-connected set $`s` and a point of
+  $`\operatorname{ball}(x, \varepsilon) \cap s` lies in
+  $`\operatorname{ball}(x, \varepsilon) \cap s`.
+* {forward}`Set.OrdConnected.exists_Icc_mem_nhdsWithin` — for points $`a` and $`b` of an
+  order-connected set $`I`, a closed interval in $`I` contains both and is a neighbourhood of $`b`
+  within $`I`.
+* {forward}`Set.OrdConnected.mem_nhds` — an order-connected set is a neighbourhood of every point
+  strictly between two of its points.
+* {forward}`TauCeti.continuousOn_Ici_of_forall_Icc` — continuity on $`\operatorname{Ici}(a)` from
+  continuity on $`\operatorname{Icc}(a, b)` for every $`b \ge a`.
+* {forward}`TauCeti.exists_Icc_subset_uIcc_disjoint` — a point of the open interval between $`a` and
+  $`b` outside a closed set $`s` lies in an open interval $`\operatorname{Ioo}(c, d)` disjoint from
+  $`s`, with $`\operatorname{Icc}(c, d) \subseteq [[a, b]]`.
+* {forward}`IsClosed.exists_Ioo_disjoint_and_lt_iff` — a point outside a closed set $`s` lies in an
+  open interval $`\operatorname{Ioo}(a, b)` disjoint from $`s` on which every element lies on the
+  same side of every element of $`s` as $`x_0`.
+* {forward}`TauCeti.exists_Icc_mem_subset_of_mem_nhdsWithin_Icc` — every neighbourhood of
+  $`t_0 \in [u, v]` ($`u < v`) within $`[u, v]` contains a nondegenerate closed subinterval
+  $`[p, q] \subseteq [u, v]` that is itself a neighbourhood of $`t_0` within $`[u, v]`.
+* {forward}`Filter.Tendsto.eventually_Icc_mem_nhdsWithin_Icc_right` and
+  {forward}`Filter.Tendsto.eventually_Icc_mem_nhdsWithin_Icc_left` — varying an endpoint of a closed
   interval gives eventual relative neighborhoods away from that endpoint.
-* `TauCeti.tendsto_sub_nhdsGT_nhdsWithin_Icc` — the curve `δ ↦ b - δ` tends to `b` within `[a, b]`
-  as `δ → 0⁺`.
-* `TauCeti.continuous_neg_Ioo` — negation maps the symmetric open interval `(-a, a)` continuously
-  to itself.
-* `TauCeti.homeomorphNegIoo`: negation as a homeomorphism of the symmetric open interval
-  `(-a, a)`.
-* `TauCeti.neg_preimage_Ioo_neg_neg`, `TauCeti.Ioo_neg_neg_subset_closure_range_neg` — `-c` takes
-  values in `(-b, -a)` where `c` takes values in `(a, b)`, and its values are dense there when
-  those of `c` are dense in `(a, b)`.
-* `IsCompact.exists_Icc_between` — a nonempty compact subset of `Ioo a b` lies in the interior of
-  a closed interval contained in `Ioo a b`.
-* `IsOpen.exists_Ioo_subset_of_uIcc_subset` — an open set containing `[[a, b]]` contains an open
-  interval around it.
-* `Set.OrdConnected.eq_Ici_or_eq_Iic_or_eq_univ` — classification of closed unbounded
+* {forward}`TauCeti.tendsto_sub_nhdsGT_nhdsWithin_Icc` — the curve $`\delta \mapsto b - \delta`
+  tends to $`b` within $`[a, b]` as $`\delta \to 0^+`.
+* {forward}`TauCeti.continuous_neg_Ioo` — negation maps the symmetric open interval $`(-a, a)`
+  continuously to itself.
+* {forward}`TauCeti.homeomorphNegIoo`: negation as a homeomorphism of the symmetric open interval
+  $`(-a, a)`.
+* {forward}`TauCeti.neg_preimage_Ioo_neg_neg`,
+  {forward}`TauCeti.Ioo_neg_neg_subset_closure_range_neg` — $`-c` takes values in $`(-b, -a)` where
+  $`c` takes values in $`(a, b)`, and its values are dense there when those of $`c` are dense in
+  $`(a, b)`.
+* {forward}`IsCompact.exists_Icc_between` — a nonempty compact subset of $`\operatorname{Ioo}(a, b)`
+  lies in the interior of a closed interval contained in $`\operatorname{Ioo}(a, b)`.
+* {forward}`IsOpen.exists_Ioo_subset_of_uIcc_subset` — an open set containing $`[[a, b]]` contains
+  an open interval around it.
+* {forward}`Set.OrdConnected.eq_Ici_or_eq_Iic_or_eq_univ` — classification of closed unbounded
   order-connected sets.
-* `Set.OrdConnected.injOn_of_forall_lt_or_lt` — a continuous function on an interval which at
-  each point increases strictly across it or decreases strictly across it is injective.
-* `ContinuousOn.apply_ne_apply_of_injOn_Ico` — a continuous function injective on `[a, b)` takes
-  different values at `a` and `b`.
-* `ContinuousOn.strictMonoOn_Icc_of_strictMonoOn_Ioo`,
-  `ContinuousOn.strictAntiOn_Icc_of_strictAntiOn_Ioo` — a function continuous on `[a, b]` and
-  strictly monotone (antitone) on `(a, b)` is strictly monotone (antitone) on `[a, b]`.
-* `ContinuousOn.image_Ici_of_strictMonoOn_of_tendsto` — a continuous strictly increasing map on
-  `Ici p` with a finite limit at `+∞` maps that interval to the half-open interval between its
-  endpoint value and its limit.
-* `ContinuousOn.image_Ioi_eq_Ioi_of_tendsto`, `ContinuousOn.image_Iio_eq_Ioi_of_tendsto` — a
-  continuous function on a half-infinite interval that stays above `v`, tends to `v` at infinity
-  and to `+∞` at the finite endpoint has image `Ioi v`.
-* `TauCeti.exists_continuous_projIcc_inverse` — a continuous strictly increasing function on
-  `[a, b]` has a continuous inverse on its range, clamped to be constant outside it.
-* `IsOpen.exists_first_exit` — a path continuous on `[a, b]` that starts in an open set and leaves
-  it has a first exit time.
+* {forward}`Set.OrdConnected.injOn_of_forall_lt_or_lt` — a continuous function on an interval which
+  at each point increases strictly across it or decreases strictly across it is injective.
+* {forward}`ContinuousOn.apply_ne_apply_of_injOn_Ico` — a continuous function injective on $`[a, b)`
+  takes different values at $`a` and $`b`.
+* {forward}`ContinuousOn.strictMonoOn_Icc_of_strictMonoOn_Ioo`,
+  {forward}`ContinuousOn.strictAntiOn_Icc_of_strictAntiOn_Ioo` — a function continuous on $`[a, b]`
+  and strictly monotone (antitone) on $`(a, b)` is strictly monotone (antitone) on $`[a, b]`.
+* {forward}`ContinuousOn.image_Ici_of_strictMonoOn_of_tendsto` — a continuous strictly increasing
+  map on $`\operatorname{Ici}(p)` with a finite limit at $`+\infty` maps that interval to the
+  half-open interval between its endpoint value and its limit.
+* {forward}`ContinuousOn.image_Ioi_eq_Ioi_of_tendsto`,
+  {forward}`ContinuousOn.image_Iio_eq_Ioi_of_tendsto` — a continuous function on a half-infinite
+  interval that stays above $`v`, tends to $`v` at infinity and to $`+\infty` at the finite endpoint
+  has image $`\operatorname{Ioi}(v)`.
+* {forward}`TauCeti.exists_continuous_projIcc_inverse` — a continuous strictly increasing function
+  on $`[a, b]` has a continuous inverse on its range, clamped to be constant outside it.
+* {forward}`IsOpen.exists_first_exit` — a path continuous on $`[a, b]` that starts in an open set
+  and leaves it has a first exit time.
 -/
 
 public section
@@ -160,11 +170,11 @@ theorem ContinuousOn.piecewise_Iic_Icc {α X : Type*} [LinearOrder α] [Topologi
 
 namespace TauCeti
 
-/-- **Functions strictly monotone at each point of an interval are injective.** A function `h`,
-continuous on an order-connected set `I` of a densely ordered conditionally complete linear order,
-which at each point `t` of `I` increases strictly across `t` or decreases strictly across `t`, is
-injective on `I`: two points with the same value would leave a strict local extremum strictly
-between them. -/
+/-- *Functions strictly monotone at each point of an interval are injective.* A function {lean}`h`,
+continuous on an order-connected set {lean}`I` of a densely ordered conditionally complete linear
+order, which at each point $`t` of {lean}`I` increases strictly across $`t` or decreases strictly
+across $`t`, is injective on {lean}`I`: two points with the same value would leave a strict local
+extremum strictly between them. -/
 theorem _root_.Set.OrdConnected.injOn_of_forall_lt_or_lt {α β : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [LinearOrder β] [TopologicalSpace β] [OrderTopology β] {h : α → β} {I : Set α}
@@ -200,8 +210,8 @@ theorem _root_.Set.OrdConnected.injOn_of_forall_lt_or_lt {α β : Type*}
   obtain ⟨t, ht, hext⟩ := exists_Ioo_extr_on_Icc hlt (hc.mono hsub) hab
   exact hext.elim (hmin t ht) (hmax t ht)
 
-/-- Below the upper endpoint `b`, the closed interval `Icc a b` eventually agrees with the ray
-`Ici a` around `t`. -/
+/-- Below the upper endpoint {lean}`b`, the closed interval {lean}`Icc a b` eventually agrees with
+the ray {lean}`Ici a` around {lean}`t`. -/
 @[to_dual (reorder := a b)
   /-- Above the lower endpoint `a`, the closed interval `Icc a b` eventually agrees with the ray
   `Iic b` around `t`. -/]
@@ -212,8 +222,8 @@ theorem Icc_eventuallyEq_Ici {α : Type*} [TopologicalSpace α] [LinearOrder α]
   filter_upwards [Iio_mem_nhds ht] with x hx
   exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, hx.le⟩⟩
 
-/-- An unordered closed interval `uIcc a b` is a neighbourhood of each of its points other than
-its endpoints `a` and `b`. -/
+/-- An unordered closed interval {lean}`uIcc a b` is a neighbourhood of each of its points other
+than its endpoints {lean}`a` and {lean}`b`. -/
 theorem uIcc_mem_nhds_of_ne {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {a b t : α} (ht : t ∈ uIcc a b) (ha : t ≠ a) (hb : t ≠ b) :
     uIcc a b ∈ 𝓝 t := by
@@ -223,14 +233,14 @@ theorem uIcc_mem_nhds_of_ne {α : Type*} [TopologicalSpace α] [LinearOrder α]
   · rw [uIcc_of_ge hab] at ht ⊢
     exact Icc_mem_nhds (lt_of_le_of_ne ht.1 hb.symm) (lt_of_le_of_ne ht.2 ha)
 
-/-- A point of `[a, b]` at which a property fails, while it holds at both endpoints, lies in
-`(a, b)`. -/
+/-- A point of $`[a, b]` at which a property fails, while it holds at both endpoints, lies in
+$`(a, b)`. -/
 theorem mem_Ioo_of_mem_Icc_of_not {α : Type*} [PartialOrder α] (p : α → Prop) {a b t : α}
     (ha : p a) (hb : p b) (ht : t ∈ Icc a b) (hpt : ¬p t) : t ∈ Ioo a b :=
   ⟨lt_of_le_of_ne ht.1 fun h ↦ hpt (h ▸ ha), lt_of_le_of_ne ht.2 fun h ↦ hpt (h ▸ hb)⟩
 
-/-- The canonical inclusion `Ioc a b → Icc a b` is an open embedding whenever `Set.Ioi a` is
-open. -/
+/-- The canonical inclusion {lean}`Ioc a b → Icc a b` is an open embedding whenever
+{lean}`Set.Ioi a` is open. -/
 theorem isOpenEmbedding_inclusion_Ioc_Icc {α : Type*} [TopologicalSpace α] [Preorder α]
     {a b : α} (ha : IsOpen (Ioi a)) :
     IsOpenEmbedding (Set.inclusion (Ioc_subset_Icc_self : Ioc a b ⊆ Icc a b)) :=
@@ -239,8 +249,8 @@ theorem isOpenEmbedding_inclusion_Ioc_Icc {α : Type*} [TopologicalSpace α] [Pr
     ext x
     simp [x.property.2]
 
-/-- The canonical inclusion `Ioo a b → Ioc a b` is an open embedding whenever `Set.Iio b` is
-open. -/
+/-- The canonical inclusion {lean}`Ioo a b → Ioc a b` is an open embedding whenever
+{lean}`Set.Iio b` is open. -/
 theorem isOpenEmbedding_inclusion_Ioo_Ioc {α : Type*} [TopologicalSpace α] [Preorder α]
     {a b : α} (hb : IsOpen (Iio b)) :
     IsOpenEmbedding (Set.inclusion (Ioo_subset_Ioc_self : Ioo a b ⊆ Ioc a b)) :=
@@ -249,8 +259,8 @@ theorem isOpenEmbedding_inclusion_Ioo_Ioc {α : Type*} [TopologicalSpace α] [Pr
     ext x
     simp [x.property.1]
 
-/-- At a point `t₀` of `(a, b)`, a function continuous on `[a, b]` is continuous at every point
-near `t₀`, and a property holding on `[a, b]` holds at every point near `t₀`. -/
+/-- At a point {lean}`t₀` of $`(a, b)`, a function continuous on $`[a, b]` is continuous at every
+point near {lean}`t₀`, and a property holding on $`[a, b]` holds at every point near {lean}`t₀`. -/
 theorem _root_.ContinuousOn.eventually_continuousAt_and_eventually_of_mem_Ioo {α X : Type*}
     [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α] [TopologicalSpace X] {f : α → X}
     {p : α → Prop} {a b t₀ : α} (hf : ContinuousOn f (Icc a b)) (hp : ∀ t ∈ Icc a b, p t)
@@ -259,7 +269,7 @@ theorem _root_.ContinuousOn.eventually_continuousAt_and_eventually_of_mem_Ioo {�
       hf.continuousAt (Icc_mem_nhds ht.1 ht.2),
     eventually_of_mem (Icc_mem_nhds ht₀.1 ht₀.2) hp⟩
 
-/-- The frontier of `[a, b]` avoids a set containing neither `a` nor `b`. -/
+/-- The frontier of $`[a, b]` avoids a set containing neither {lean}`a` nor {lean}`b`. -/
 theorem disjoint_frontier_Icc {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {a b : α} {s : Set α} (ha : a ∉ s) (hb : b ∉ s) :
     Disjoint (frontier (Icc a b)) s := by
@@ -272,7 +282,7 @@ theorem disjoint_frontier_Icc {α : Type*} [TopologicalSpace α] [LinearOrder α
   rcases hx' with rfl | rfl
   exacts [ha hxs, hb hxs]
 
-/-- The frontier of `(a, b]` avoids a set containing neither `a` nor `b`. -/
+/-- The frontier of $`(a, b]` avoids a set containing neither {lean}`a` nor {lean}`b`. -/
 theorem disjoint_frontier_Ioc {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {a b : α} {s : Set α} (ha : a ∉ s) (hb : b ∉ s) :
     Disjoint (frontier (Ioc a b)) s := by
@@ -287,8 +297,8 @@ theorem disjoint_frontier_Ioc {α : Type*} [TopologicalSpace α] [LinearOrder α
   rcases hx' with rfl | rfl
   exacts [ha hxs, hb hxs]
 
-/-- If `u` tends to `b`, then for any `x < b`, the intervals `Icc a (u n)` are eventually
-neighborhoods of `x` within `Icc a b`. -/
+/-- If {lean}`u` tends to {lean}`b`, then for any $`x < b`, the intervals
+$`\operatorname{Icc}(a, u(n))` are eventually neighborhoods of {lean}`x` within {lean}`Icc a b`. -/
 @[to_dual eventually_Icc_mem_nhdsWithin_Icc_left
   /-- If `u` tends to `b`, then for any `b < x`, the intervals `Icc (u n) a` are eventually
   neighborhoods of `x` within `Icc b a`. -/]
@@ -301,15 +311,16 @@ theorem _root_.Filter.Tendsto.eventually_Icc_mem_nhdsWithin_Icc_right {α ι : T
   rw [← Ici_inter_Iic]
   exact inter_mem ha (nhdsWithin_le_nhds (Iic_mem_nhds hn))
 
-/-- In `ℝ`, an interval whose endpoints lie within `ε` of `x` is contained in the ball of radius
-`ε` about `x`. -/
+/-- In $`\mathbb{R}`, an interval whose endpoints lie within {lean}`ε` of {lean}`x` is contained in
+the ball of radius {lean}`ε` about {lean}`x`. -/
 theorem _root_.Real.Icc_subset_ball {x ε s t : ℝ} (hs : x - ε < s) (ht : t < x + ε) :
     Icc s t ⊆ Metric.ball x ε := by
   rw [Real.ball_eq_Ioo]
   exact Icc_subset_Ioo hs ht
 
-/-- In `ℝ`, the interval between a point `x` of an order-connected set `s` and a point `y` of
-`ball x ε ∩ s` lies in `ball x ε ∩ s`. -/
+/-- In $`\mathbb{R}`, the interval between a point {lean}`x` of an order-connected set {lean}`s` and
+a point {lean}`y` of $`\operatorname{ball}(x, \varepsilon) \cap s` lies in
+$`\operatorname{ball}(x, \varepsilon) \cap s`. -/
 theorem _root_.Set.OrdConnected.uIcc_subset_ball_inter {s : Set ℝ} (hs : s.OrdConnected)
     {x y ε : ℝ} (hx : x ∈ s) (hy : y ∈ Metric.ball x ε ∩ s) :
     uIcc x y ⊆ Metric.ball x ε ∩ s := by
@@ -318,8 +329,9 @@ theorem _root_.Set.OrdConnected.uIcc_subset_ball_inter {s : Set ℝ} (hs : s.Ord
     exact ordConnected_Ioo
   exact (hball.inter hs).uIcc_subset ⟨Metric.mem_ball_self (Metric.pos_of_mem_ball hy.1), hx⟩ hy
 
-/-- For points `a` and `b` of an order-connected set `I`, some closed interval contained in `I`
-contains `a` and `b` and is a neighbourhood of `b` within `I`. -/
+/-- For points {lean}`a` and {lean}`b` of an order-connected set {lean}`I`, some closed interval
+contained in {lean}`I` contains {lean}`a` and {lean}`b` and is a neighbourhood of {lean}`b` within
+{lean}`I`. -/
 theorem _root_.Set.OrdConnected.exists_Icc_mem_nhdsWithin {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderClosedTopology α] {I : Set α} (hI : I.OrdConnected) {a b : α}
     (ha : a ∈ I) (hb : b ∈ I) :
@@ -347,17 +359,17 @@ theorem _root_.Set.OrdConnected.exists_Icc_mem_nhdsWithin {α : Type*} [LinearOr
     mem_nhdsWithin_iff_eventually.mpr
       ((hleft.and hright).mono fun y hy hyI ↦ ⟨hy.1 hyI, hy.2 hyI⟩)⟩
 
-/-- An order-connected set `S` is a neighbourhood of every point strictly between two points of
-`S`. This is the two-sided analogue of `Set.OrdConnected.mem_nhdsGE` and
-`Set.OrdConnected.mem_nhdsLE`, and assumes the closed-ray classes of both. -/
+/-- An order-connected set {lean}`S` is a neighbourhood of every point strictly between two points
+of {lean}`S`. This is the two-sided analogue of {name}`Set.OrdConnected.mem_nhdsGE` and
+{name}`Set.OrdConnected.mem_nhdsLE`, and assumes the closed-ray classes of both. -/
 theorem _root_.Set.OrdConnected.mem_nhds {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [ClosedIicTopology α] [ClosedIciTopology α] {S : Set α} (hS : S.OrdConnected) {x y z : α}
     (hx : x ∈ S) (hz : z ∈ S) (hxy : x < y) (hyz : y < z) : S ∈ 𝓝 y :=
   mem_of_superset ((isOpen_Ioi.inter isOpen_Iio).mem_nhds ⟨hxy, hyz⟩) fun _ hw ↦
     hS.out hx hz ⟨hw.1.le, hw.2.le⟩
 
-/-- A function into a topological space that is continuous on `[a, b]` for every `b ≥ a` is
-continuous on `[a, ∞)`. -/
+/-- A function into a topological space that is continuous on $`[a, b]` for every $`b \ge a` is
+continuous on $`[a, \infty)`. -/
 theorem continuousOn_Ici_of_forall_Icc {α X : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] [TopologicalSpace X] {f : α → X} {a : α}
     (h : ∀ b ≥ a, ContinuousOn f (Icc a b)) : ContinuousOn f (Ici a) :=
@@ -369,8 +381,9 @@ theorem continuousOn_Ici_of_forall_Icc {α X : Type*} [LinearOrder α] [Topologi
     · simp only [not_exists, not_lt] at hb
       exact ⟨univ, isOpen_univ, trivial, (h t (mem_Ici.1 ht)).mono fun _ hr ↦ ⟨hr.1, hb _⟩⟩
 
-/-- Around any point `t` of the open interval between `a` and `b` outside a closed set `s` there
-are `c < t < d` with `Icc c d ⊆ [[a, b]]` and the open interval `Ioo c d` disjoint from `s`. -/
+/-- Around any point {lean}`t` of the open interval between {lean}`a` and {lean}`b` outside a closed
+set {lean}`s` there are $`c < t < d` with $`\operatorname{Icc}(c, d) \subseteq [[a, b]]` and the
+open interval $`\operatorname{Ioo}(c, d)` disjoint from {lean}`s`. -/
 theorem exists_Icc_subset_uIcc_disjoint {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderTopology α] {a b t : α} {s : Set α}
     (hs : IsClosed s) (ht : t ∈ Ioo (min a b) (max a b)) (hts : t ∉ s) :
@@ -385,9 +398,10 @@ theorem exists_Icc_subset_uIcc_disjoint {α : Type*} [LinearOrder α] [Topologic
   exact ⟨l, u, ⟨hlt, htu⟩, fun x hx ↦ ⟨hl.trans hx.1, hx.2.trans hu⟩,
     disjoint_right.mpr fun x hx ↦ (hsub hx).2⟩
 
-/-- Around any point `x₀` outside a closed set `s` in a linearly ordered space with order topology
-and no endpoints, there is an open interval `Ioo a b` containing `x₀` and disjoint from `s` on
-which every element lies on the same side of every `y ∈ s` as `x₀` does (`y < x₀ ↔ y < x`). -/
+/-- Around any point {lean}`x₀` outside a closed set {lean}`s` in a linearly ordered space with
+order topology and no endpoints, there is an open interval $`\operatorname{Ioo}(a, b)` containing
+{lean}`x₀` and disjoint from {lean}`s` on which every element lies on the same side of every
+$`y \in s` as {lean}`x₀` does ($`y < x_0 \leftrightarrow y < x`). -/
 theorem _root_.IsClosed.exists_Ioo_disjoint_and_lt_iff {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [NoMinOrder α] [NoMaxOrder α]
     {s : Set α} (hs : IsClosed s) {x₀ : α} (hx₀ : x₀ ∉ s) :
@@ -402,9 +416,9 @@ theorem _root_.IsClosed.exists_Ioo_disjoint_and_lt_iff {α : Type*} [LinearOrder
   · exact iff_of_true (hya.trans_lt hx₀_mem.1) (hya.trans_lt hx.1)
   · exact iff_of_false (hx₀_mem.2.trans_le hby).not_gt (hx.2.trans_le hby).not_gt
 
-/-- Every neighbourhood of `t₀ ∈ [u, v]` (with `u < v`) within `[u, v]` contains a nondegenerate
-closed subinterval `[p, q] ⊆ [u, v]` around `t₀` that is itself a neighbourhood of `t₀` within
-`[u, v]`. -/
+/-- Every neighbourhood of $`t_0 \in [u, v]` (with $`u < v`) within $`[u, v]` contains a
+nondegenerate closed subinterval $`[p, q] \subseteq [u, v]` around {lean}`t₀` that is itself a
+neighbourhood of {lean}`t₀` within $`[u, v]`. -/
 theorem exists_Icc_mem_subset_of_mem_nhdsWithin_Icc {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] {u v t₀ : α} {s : Set α}
     (huv : u < v) (ht₀ : t₀ ∈ Icc u v) (hs : s ∈ 𝓝[Icc u v] t₀) :
@@ -434,8 +448,10 @@ theorem exists_Icc_mem_subset_of_mem_nhdsWithin_Icc {α : Type*} [LinearOrder α
         (hsub ⟨hpt.le.trans htq.le, le_rfl⟩).2.2.le, ⟨hpt.le, htq.le⟩,
         nhdsWithin_le_nhds (Icc_mem_nhds hpt htq), hsub.trans inter_subset_left⟩
 
-/-- A nonempty compact subset `K` of an open interval `Ioo a b` lies in the interior `Ioo c d` of
-a closed interval `Icc c d ⊆ Ioo a b`. This is the interval form of `exists_compact_between`. -/
+/-- A nonempty compact subset {lean}`K` of an open interval {lean}`Ioo a b` lies in the interior
+$`\operatorname{Ioo}(c, d)` of a closed interval
+$`\operatorname{Icc}(c, d) \subseteq \operatorname{Ioo}(a, b)`. This is the interval form of
+{name}`exists_compact_between`. -/
 theorem _root_.IsCompact.exists_Icc_between {α : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] [DenselyOrdered α] {K : Set α} {a b : α} (hK : IsCompact K)
     (hne : K.Nonempty) (hKs : K ⊆ Ioo a b) :
@@ -447,8 +463,8 @@ theorem _root_.IsCompact.exists_Icc_between {α : Type*} [LinearOrder α] [Topol
   exact ⟨c, d, fun x hx ↦ ⟨hcm.trans_le (hm hx), (hM hx).trans_lt hMd⟩,
     fun x hx ↦ ⟨hac.trans_le hx.1, hx.2.trans_lt hdb⟩⟩
 
-/-- An open set `s` containing the unordered closed interval `[[a, b]]` contains an open interval
-`Ioo c d` around `[[a, b]]`. -/
+/-- An open set {lean}`s` containing the unordered closed interval $`[[a, b]]` contains an open
+interval $`\operatorname{Ioo}(c, d)` around $`[[a, b]]`. -/
 theorem _root_.IsOpen.exists_Ioo_subset_of_uIcc_subset {α : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [NoMinOrder α] [NoMaxOrder α] {s : Set α}
     (hs : IsOpen s) {a b : α} (h : uIcc a b ⊆ s) :
@@ -495,8 +511,8 @@ theorem _root_.Set.OrdConnected.eq_Ici_or_eq_Iic_or_eq_univ
       obtain ⟨z, hz, hxz⟩ := not_bddAbove_iff.1 habove x
       exact hs.out hy hz ⟨hyx.le, hxz.le⟩
 
-/-- **A continuous strictly increasing map sends a half-line to a half-open interval.** The finite
-limit at `+∞` is approached but is not attained. -/
+/-- *A continuous strictly increasing map sends a half-line to a half-open interval.* The finite
+limit at $`+\infty` is approached but is not attained. -/
 theorem _root_.ContinuousOn.image_Ici_of_strictMonoOn_of_tendsto
     {α β : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
     [DenselyOrdered α] [NoMaxOrder α]
@@ -513,9 +529,10 @@ theorem _root_.ContinuousOn.image_Ici_of_strictMonoOn_of_tendsto
     eventually_atTop.2 ⟨y, fun z hz ↦ hdmono.monotoneOn hy (hy.trans hz) hz⟩
   exact ⟨hdmono.monotoneOn self_mem_Ici hx hx, (hdmono hx hy hxy).trans_le hyD⟩
 
-/-- A continuous strictly increasing function `f` on `[a, b]` has a continuous inverse `τ` on its
-range `[c, d]`, extended to the whole codomain by being constant outside `[c, d]` (that is, `τ` is
-the inverse composed with the clamp `projIcc c d`, whose value is `max c (min d r)`). -/
+/-- A continuous strictly increasing function {lean}`f` on $`[a, b]` has a continuous inverse
+$`\tau` on its range $`[c, d]`, extended to the whole codomain by being constant outside $`[c, d]`
+(that is, $`\tau` is the inverse composed with the clamp {lean}`projIcc c d`, whose value is
+$`\max(c, \min(d, r))`). -/
 theorem exists_continuous_projIcc_inverse {α β : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [LinearOrder β] [TopologicalSpace β]
     [OrderTopology β] {f : α → β} {a b : α} {c d : β} (hab : a ≤ b)
@@ -549,9 +566,9 @@ theorem exists_continuous_projIcc_inverse {α β : Type*} [ConditionallyComplete
       Subtype.ext (by rw [hF, projIcc_of_mem]; exact (F ⟨s, hs⟩).property)
     simp only [this, Homeomorph.symm_apply_apply]
 
-/-- **First exit from an open set.** A path continuous on `[a, b]` that starts in an open set `V`
-and leaves it has a first exit time `T > a`: the path stays in `V` on `[a, T)`, and `γ T` lies in
-the closure of `V` but not in `V`. -/
+/-- *First exit from an open set.* A path continuous on $`[a, b]` that starts in an open set
+{lean}`V` and leaves it has a first exit time $`T > a`: the path stays in {lean}`V` on $`[a, T)`,
+and $`\gamma T` lies in the closure of {lean}`V` but not in {lean}`V`. -/
 theorem _root_.IsOpen.exists_first_exit {α X : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [TopologicalSpace X] {V : Set X}
     (hV : IsOpen V) {γ : α → X} {a b : α} (hγ : ContinuousOn γ (Icc a b)) (ha : γ a ∈ V)
@@ -573,7 +590,8 @@ theorem _root_.IsOpen.exists_first_exit {α X : Type*} [ConditionallyCompleteLin
   exact ⟨T, hTA.1, hTpos, hTA.2, mem_closure_of_tendsto htend
     (eventually_nhdsWithin_of_forall fun t ht ↦ hbefore t ⟨ht.1.le, ht.2⟩), hbefore⟩
 
-/-- The curve `δ ↦ b - δ` tends to `b` within `[a, b]` as `δ → 0⁺`. -/
+/-- The curve $`\delta \mapsto b - \delta` tends to {lean}`b` within $`[a, b]` as $`\delta \to 0^+`.
+-/
 theorem tendsto_sub_nhdsGT_nhdsWithin_Icc {G : Type*} [AddCommGroup G] [LinearOrder G]
     [IsOrderedAddMonoid G] [TopologicalSpace G] [OrderTopology G] {a b : G} (hab : a < b) :
     Tendsto (fun δ : G ↦ b - δ) (𝓝[>] 0) (𝓝[Icc a b] b) := by
@@ -583,14 +601,15 @@ theorem tendsto_sub_nhdsGT_nhdsWithin_Icc {G : Type*} [AddCommGroup G] [LinearOr
   · filter_upwards [Ioo_mem_nhdsGT (sub_pos.2 hab)] with δ hδ
     exact ⟨le_sub_comm.1 hδ.2.le, sub_le_self _ hδ.1.le⟩
 
-/-- Negation `v ↦ -v` maps the symmetric open interval `(-a, a)` continuously to itself. -/
+/-- Negation $`v \mapsto -v` maps the symmetric open interval $`(-a, a)` continuously to itself. -/
 theorem continuous_neg_Ioo {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
     [TopologicalSpace G] [ContinuousNeg G] (a : G) :
     Continuous fun v : Ioo (-a) a ↦
       (⟨-v, neg_lt_neg v.property.2, neg_lt.1 v.property.1⟩ : Ioo (-a) a) :=
   continuous_subtypeVal.neg.subtype_mk _
 
-/-- Negation `v ↦ -v` as an involutive homeomorphism of the symmetric open interval `(-a, a)`. -/
+/-- Negation $`v \mapsto -v` as an involutive homeomorphism of the symmetric open interval
+$`(-a, a)`. -/
 def homeomorphNegIoo {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
     [TopologicalSpace G] [ContinuousNeg G] (a : G) : Ioo (-a) a ≃ₜ Ioo (-a) a where
   toFun v := ⟨-v, neg_lt_neg v.property.2, neg_lt.1 v.property.1⟩
@@ -600,17 +619,18 @@ def homeomorphNegIoo {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAdd
   continuous_toFun := continuous_neg_Ioo a
   continuous_invFun := continuous_neg_Ioo a
 
-/-- `TauCeti.homeomorphNegIoo` negates the underlying point. -/
+/-- {name}`TauCeti.homeomorphNegIoo` negates the underlying point. -/
 @[simp] theorem coe_homeomorphNegIoo_apply {G : Type*} [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] [TopologicalSpace G] [ContinuousNeg G] (a : G) (v : Ioo (-a) a) :
     (homeomorphNegIoo a v : G) = -(v : G) := (rfl)
 
-/-- `TauCeti.homeomorphNegIoo` is its own inverse. -/
+/-- {name}`TauCeti.homeomorphNegIoo` is its own inverse. -/
 @[simp] theorem homeomorphNegIoo_symm {G : Type*} [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] [TopologicalSpace G] [ContinuousNeg G] (a : G) :
     (homeomorphNegIoo a).symm = homeomorphNegIoo a := (rfl)
 
-/-- The indices at which `-c` lies in `(-b, -a)` are those at which `c` lies in `(a, b)`. -/
+/-- The indices at which $`-c` lies in $`(-b, -a)` are those at which {lean}`c` lies in $`(a, b)`.
+-/
 theorem neg_preimage_Ioo_neg_neg {ι G : Type*} [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] (c : ι → G) (a b : G) :
     (-c) ⁻¹' Ioo (-b) (-a) = c ⁻¹' Ioo a b := by
@@ -618,14 +638,15 @@ theorem neg_preimage_Ioo_neg_neg {ι G : Type*} [AddCommGroup G] [PartialOrder G
   simp only [mem_preimage, mem_Ioo, Pi.neg_apply, neg_lt_neg_iff]
   exact and_comm
 
-/-- If the values of `c` are dense in `(a, b)`, the values of `-c` are dense in `(-b, -a)`. -/
+/-- If the values of {lean}`c` are dense in $`(a, b)`, the values of $`-c` are dense in $`(-b, -a)`.
+-/
 theorem Ioo_neg_neg_subset_closure_range_neg {ι G : Type*} [AddCommGroup G] [PartialOrder G]
     [IsOrderedAddMonoid G] [TopologicalSpace G] [ContinuousNeg G] {c : ι → G} {a b : G}
     (h : Ioo a b ⊆ closure (range c)) : Ioo (-b) (-a) ⊆ closure (range (-c)) := by
   have h' := neg_subset_neg.2 h
   rwa [neg_Ioo, neg_closure, neg_range] at h'
 
-/-- A continuous function on `[a, b]` that is injective on `[a, b)` takes different values at the
+/-- A continuous function on $`[a, b]` that is injective on $`[a, b)` takes different values at the
 two endpoints. -/
 theorem _root_.ContinuousOn.apply_ne_apply_of_injOn_Ico {α δ : Type*}
     [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
@@ -660,8 +681,8 @@ theorem _root_.ContinuousOn.apply_ne_apply_of_injOn_Ico {α δ : Type*}
   have hsm : s = m := le_antisymm hs.2 (hst ▸ ht.1)
   exact hvm (hsv.symm.trans (congrArg f hsm))
 
-/-- A function continuous on `[a, b]` and strictly monotone on `(a, b)` is strictly monotone on
-`[a, b]`. -/
+/-- A function continuous on $`[a, b]` and strictly monotone on $`(a, b)` is strictly monotone on
+$`[a, b]`. -/
 theorem _root_.ContinuousOn.strictMonoOn_Icc_of_strictMonoOn_Ioo {α β : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [LinearOrder β]
     [TopologicalSpace β] [OrderClosedTopology β] {f : α → β} {a b : α}
@@ -687,8 +708,8 @@ theorem _root_.ContinuousOn.strictMonoOn_Icc_of_strictMonoOn_Ioo {α β : Type*}
   exact (hmono hx (Ioo_subset_Icc_self hs) hxs.le).trans_lt
     ((h hs ht hst).trans_le (hmono (Ioo_subset_Icc_self ht) hy hty.le))
 
-/-- A function continuous on `[a, b]` and strictly antitone on `(a, b)` is strictly antitone on
-`[a, b]`. -/
+/-- A function continuous on $`[a, b]` and strictly antitone on $`(a, b)` is strictly antitone on
+$`[a, b]`. -/
 theorem _root_.ContinuousOn.strictAntiOn_Icc_of_strictAntiOn_Ioo {α β : Type*} [LinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [LinearOrder β]
     [TopologicalSpace β] [OrderClosedTopology β] {f : α → β} {a b : α}
@@ -696,8 +717,8 @@ theorem _root_.ContinuousOn.strictAntiOn_Icc_of_strictAntiOn_Ioo {α β : Type*}
     StrictAntiOn f (Icc a b) :=
   ContinuousOn.strictMonoOn_Icc_of_strictMonoOn_Ioo (β := βᵒᵈ) hf h
 
-/-- A continuous function on `Ioi p` that is above `v`, tends to `v` at `+∞` and to `+∞` at `p⁺`
-has image `Ioi v`. -/
+/-- A continuous function on {lean}`Ioi p` that is above {lean}`v`, tends to {lean}`v` at $`+\infty`
+and to $`+\infty` at $`p^+` has image {lean}`Ioi v`. -/
 theorem _root_.ContinuousOn.image_Ioi_eq_Ioi_of_tendsto {α β : Type*}
     [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [NoMaxOrder α]
@@ -708,8 +729,8 @@ theorem _root_.ContinuousOn.image_Ioi_eq_Ioi_of_tendsto {α β : Type*}
     (isPreconnected_Ioi.intermediate_value_Ioi (le_principal_iff.mpr (Ioi_mem_atTop p))
       (le_principal_iff.mpr self_mem_nhdsWithin) hcont htop hp)
 
-/-- A continuous function on `Iio p` that is above `v`, tends to `v` at `-∞` and to `+∞` at `p⁻`
-has image `Ioi v`. -/
+/-- A continuous function on {lean}`Iio p` that is above {lean}`v`, tends to {lean}`v` at $`-\infty`
+and to $`+\infty` at $`p^-` has image {lean}`Ioi v`. -/
 theorem _root_.ContinuousOn.image_Iio_eq_Ioi_of_tendsto {α β : Type*}
     [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] [NoMinOrder α]

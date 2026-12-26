@@ -9,6 +9,8 @@ public import TauCeti.Order.PointSelection
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Controlled point selection on metric spaces
 

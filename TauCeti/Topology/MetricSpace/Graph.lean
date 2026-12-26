@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The graph metric
 
-`TauCeti.MetricSpace.graphMetric` pulls back the `ℓ¹` product metric along the graph of a function.
-Its topology is `TauCeti.MetricSpace.graphMetric_topology`, the infimum of the original topology
-and the topology induced by the function.
+{forward}`TauCeti.MetricSpace.graphMetric` pulls back the $`\mathcal{l}^1` product metric along the
+graph of a function. Its topology is {forward}`TauCeti.MetricSpace.graphMetric_topology`, the
+infimum of the original topology and the topology induced by the function.
 -/
 
 public section
@@ -24,7 +27,7 @@ variable {X Y : Type*}
 
 variable [MetricSpace X] [PseudoMetricSpace Y]
 
-/-- The metric induced on the domain by the function’s graph in the `ℓ¹` product. -/
+/-- The metric induced on the domain by the function’s graph in the $`\mathcal{l}^1` product. -/
 @[instance_reducible] noncomputable def graphMetric (f : X → Y) : MetricSpace X :=
   let g := fun x ↦ toLp 1 (x, f x)
   { PseudoMetricSpace.induced g inferInstance with
@@ -43,7 +46,8 @@ variable [MetricSpace X] [PseudoMetricSpace Y]
       simpa only [ENNReal.toReal_one, Real.rpow_one, div_one, toLp_fst, toLp_snd] using
         WithLp.prod_dist_eq_add (p := 1) (by simp) (toLp 1 (x, f x)) (toLp 1 (y, f y))
 
-/-- The graph topology is the infimum of the original topology and the topology induced by `f`. -/
+/-- The graph topology is the infimum of the original topology and the topology induced by
+{lean}`f`. -/
 theorem graphMetric_topology (f : X → Y) :
     (graphMetric f).toUniformSpace.toTopologicalSpace =
       (inferInstance : TopologicalSpace X) ⊓ TopologicalSpace.induced f inferInstance := by

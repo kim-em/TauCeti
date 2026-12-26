@@ -6,6 +6,9 @@ Authors: Axel Delaval, Zhiyuan Zhang, Leheng Chen
 module
 
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.Correspondence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked Gromov–Hausdorff convergence
@@ -15,16 +18,18 @@ of distinguished points. Allowing its distortion to tend to zero expresses marke
 
 ## Main results
 
-* `MarkedGHConverges.tendsto_ghDist`: marked convergence of nonempty compact metric spaces
-  implies Gromov–Hausdorff convergence of the underlying spaces.
-* `exists_common_subseq_markedGHConverges`: countably many sequences with given compact
-  Gromov–Hausdorff limits admit marked limits along one common subsequence.
-* `exists_common_subseq_markedGHConverges_of_totallyBounded`: the same conclusion holds when
-  each sequence has totally bounded image in Gromov–Hausdorff space.
+* {forward (full := TauCeti.MarkedGHConverges.tendsto_ghDist)}`MarkedGHConverges.tendsto_ghDist`:
+  marked convergence of nonempty compact metric spaces implies Gromov–Hausdorff convergence of the
+  underlying spaces.
+* {forward (full := TauCeti.exists_common_subseq_markedGHConverges)}`exists_common_subseq_markedGHConverges`:
+  countably many sequences with given compact Gromov–Hausdorff limits admit marked limits along one
+  common subsequence.
+* {forward (full := TauCeti.exists_common_subseq_markedGHConverges_of_totallyBounded)}`exists_common_subseq_markedGHConverges_of_totallyBounded`:
+  the same conclusion holds when each sequence has totally bounded image in Gromov–Hausdorff space.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 5.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -89,7 +94,7 @@ section CompactExtraction
 
 /-- For countably many sequences of compact spaces with given unmarked GH limits, one common
 subsequence converges with marks on every limit. Each limit retains its given compact carrier.
-The index `i` can record the radii of compact closed balls. -/
+The index $`i` can record the radii of compact closed balls. -/
 theorem exists_common_subseq_markedGHConverges
     {B : ℕ → ℕ → Type*} {C : ℕ → Type*}
     [∀ i n, MetricSpace (B i n)] [∀ i n, CompactSpace (B i n)]

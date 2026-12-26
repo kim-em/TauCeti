@@ -11,34 +11,41 @@ public import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.StoppingWords
 
 import TauCeti.Analysis.SpecialFunctions.Pow.MoranEquation
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bounds for the dimensions of an attractor
 
-Let `F : TauCeti.IFS ι X` be an iterated function system with finitely many maps, `K` an attractor
-of `F` and `s` a real number with `∑ i, F.ratio i ^ s = 1`. No similarity or separation is assumed:
-the maps are arbitrary contractions with Lipschitz bounds `F.ratio i`. Then the upper box-counting
-dimension of `K` is at most `s` (`TauCeti.IFS.IsAttractor.upperBoxDim_le`), and so is its Hausdorff
-dimension (`TauCeti.IFS.IsAttractor.dimH_le`); its `s`-dimensional Hausdorff measure is at most
-`(diam K) ^ s` (`TauCeti.IFS.IsAttractor.hausdorffMeasure_le`), hence finite.
+Let $`F`, an iterated function system ({name}`TauCeti.IFS`) indexed by $`\iota` on $`X` be an
+iterated function system with finitely many maps, $`K` an attractor of $`F` and $`s` a real number
+with $`\sum_i \operatorname{ratio}(F, i)^s = 1`. No similarity or separation is assumed: the maps
+are arbitrary contractions with Lipschitz bounds $`\operatorname{ratio}(F, i)` (see
+{name}`TauCeti.IFS.ratio`). Then the upper box-counting dimension of $`K` is at most $`s`
+({forward}`TauCeti.IFS.IsAttractor.upperBoxDim_le`), and so is its Hausdorff dimension
+({forward}`TauCeti.IFS.IsAttractor.dimH_le`); its $`s`-dimensional Hausdorff measure is at most
+$`(\operatorname{diam} K)^s` ({forward}`TauCeti.IFS.IsAttractor.hausdorffMeasure_le`), hence finite.
 
-For the box-counting dimension, the images of `K` under the stopping words at scale `ρ`
-(`TauCeti.IFS.stoppingWords`) cover `K` by sets of diameter at most `ρ · diam K`
-(`TauCeti.IFS.IsAttractor.coveringNumber_le_encard_stoppingWords`), and there are at most
-`(ρ · min rᵢ)^(-s)` of them (`TauCeti.IFS.encard_stoppingWords_le`), so that
-`N(ρ · diam K, K) ≤ (ρ · min rᵢ)^(-s)`. For the Hausdorff measure, the
-images of `K` under the words of length `n` cover `K` by sets of diameter at most
-`(max rᵢ)ⁿ · diam K` with `∑ (diam)^s ≤ (diam K)^s`.
+For the box-counting dimension, the images of $`K` under the stopping words at scale $`\rho`
+({name}`TauCeti.IFS.stoppingWords`) cover $`K` by sets of diameter at most
+$`\rho \cdot \operatorname{diam} K`
+({forward}`TauCeti.IFS.IsAttractor.coveringNumber_le_encard_stoppingWords`), and there are at most
+$`(\rho \cdot \min r_i)^{-s}` of them ({name}`TauCeti.IFS.encard_stoppingWords_le`), so that
+$`N(\rho \cdot \operatorname{diam} K, K) \le (\rho \cdot \min r_i)^{-s}`. For the Hausdorff measure,
+the images of $`K` under the words of length $`n` cover $`K` by sets of diameter at most
+$`(\max r_i)^n \cdot \operatorname{diam} K` with
+$`\sum (\operatorname{diam})^s \le (\operatorname{diam} K)^s`.
 
 For a similarity system under the open set condition the dimension bounds are attained (the
-theorem of Moran and Hutchinson): `s` is then the Hausdorff dimension and both box-counting
-dimensions of `K`, and `0 < μH[s] K`.
+theorem of Moran and Hutchinson): $`s` is then the Hausdorff dimension and both box-counting
+dimensions of $`K`, and $`0 < \mu_H[s](K)`.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   5.1(4)(i).
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, proof of Theorem 2.2.2(ii).
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, proof of Theorem 2.2.2(ii).
 -/
 
 public section
@@ -50,8 +57,9 @@ namespace TauCeti.IFS.IsAttractor
 
 variable {ι X : Type*} [MetricSpace X] {F : IFS ι X} {K : Set X}
 
-/-- For `0 < ρ < 1`, the covering number of an attractor `K` at a radius `ε ≥ ρ · diam K` is at
-most the number of stopping words at scale `ρ`, whose images cover `K`. -/
+/-- For $`0 < \rho < 1`, the covering number of an attractor {lean}`K` at a radius
+$`\varepsilon \ge \rho \cdot \operatorname{diam} K` is at most the number of stopping words at scale
+{lean}`ρ`, whose images cover {lean}`K`. -/
 theorem coveringNumber_le_encard_stoppingWords [Finite ι] (hK : F.IsAttractor K) {ρ ε : ℝ≥0}
     (hρ₀ : 0 < ρ) (hρ₁ : ρ < 1) (hε : ρ * ediam K ≤ ε) :
     coveringNumber ε K ≤ (F.stoppingWords ρ).encard :=
@@ -60,9 +68,9 @@ theorem coveringNumber_le_encard_stoppingWords [Finite ι] (hK : F.IsAttractor K
       grw [ENNReal.coe_le_coe.2 (mem_stoppingWords.1 hw).1]
       exact hε
 
-/-- **Upper bound for the box-counting dimension of an attractor.** If `K` is an attractor of a
-system with finitely many maps and `∑ i, F.ratio i ^ s = 1`, then the upper box-counting dimension
-of `K` is at most `s` (Hutchinson 1981, 5.1(4)(i)). -/
+/-- *Upper bound for the box-counting dimension of an attractor.* If {lean}`K` is an attractor of a
+system with finitely many maps and {lean}`∑ i, F.ratio i ^ s = 1`, then the upper box-counting
+dimension of {lean}`K` is at most {lean}`s` (Hutchinson 1981, 5.1(4)(i)). -/
 theorem upperBoxDim_le [Fintype ι] (hK : F.IsAttractor K) {s : ℝ}
     (hs : ∑ i, F.ratio i ^ s = 1) : upperBoxDim K ≤ ENNReal.ofReal s := by
   have hs₀ : 0 ≤ s := NNReal.nonneg_of_sum_rpow_eq_one F.ratio_lt_one hs
@@ -97,9 +105,9 @@ theorem upperBoxDim_le [Fintype ι] (hK : F.IsAttractor K) {s : ℝ}
         rw [Real.coe_toNNReal _ hs₀, h]
         simp [ENNReal.coe_rpow_of_nonneg _ hs₀, ENNReal.coe_inv hε₀.ne']
 
-/-- **Upper bound for the Hausdorff measure of an attractor.** If `K` is an attractor of a system
-with finitely many maps and `∑ i, F.ratio i ^ s = 1`, then `μH[s] K ≤ (diam K) ^ s`
-(Hutchinson 1981, 5.1(4)(i)). -/
+/-- *Upper bound for the Hausdorff measure of an attractor.* If {lean}`K` is an attractor of a
+system with finitely many maps and {lean}`∑ i, F.ratio i ^ s = 1`, then
+$`\mu_H[s](K) \le (\operatorname{diam} K)^s` (Hutchinson 1981, 5.1(4)(i)). -/
 theorem hausdorffMeasure_le [Fintype ι] [MeasurableSpace X] [BorelSpace X]
     (hK : F.IsAttractor K) {s : ℝ} (hs : ∑ i, F.ratio i ^ s = 1) :
     μH[s] K ≤ ediam K ^ s := by
@@ -130,15 +138,16 @@ theorem hausdorffMeasure_le [Fintype ι] [MeasurableSpace X] [BorelSpace X]
           (Eventually.of_forall hcover)
     _ ≤ ediam K ^ s := (liminf_le_liminf (Eventually.of_forall hsum)).trans_eq (liminf_const _)
 
-/-- If `K` is an attractor of a system with finitely many maps and `∑ i, F.ratio i ^ s = 1`, then
-the `s`-dimensional Hausdorff measure of `K` is finite. -/
+/-- If {lean}`K` is an attractor of a system with finitely many maps and
+{lean}`∑ i, F.ratio i ^ s = 1`, then the {lean}`s`-dimensional Hausdorff measure of {lean}`K` is
+finite. -/
 theorem hausdorffMeasure_lt_top [Fintype ι] [MeasurableSpace X] [BorelSpace X]
     (hK : F.IsAttractor K) {s : ℝ} (hs : ∑ i, F.ratio i ^ s = 1) : μH[s] K < ∞ :=
   (hK.hausdorffMeasure_le hs).trans_lt (ENNReal.rpow_lt_top_of_nonneg
     (NNReal.nonneg_of_sum_rpow_eq_one F.ratio_lt_one hs) hK.isCompact.isBounded.ediam_ne_top)
 
-/-- If `K` is an attractor of a system with finitely many maps and `∑ i, F.ratio i ^ s = 1`, then
-the Hausdorff dimension of `K` is at most `s`. -/
+/-- If {lean}`K` is an attractor of a system with finitely many maps and
+{lean}`∑ i, F.ratio i ^ s = 1`, then the Hausdorff dimension of {lean}`K` is at most {lean}`s`. -/
 theorem dimH_le [Fintype ι] (hK : F.IsAttractor K) {s : ℝ} (hs : ∑ i, F.ratio i ^ s = 1) :
     dimH K ≤ ENNReal.ofReal s :=
   (dimH_le_upperBoxDim K).trans (hK.upperBoxDim_le hs)

@@ -10,20 +10,23 @@ public import TauCeti.Topology.MetricSpace.Annulus
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.Correspondence
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Rescaled annuli and radial annuli in the asymptotic cone
 
 When rays approximate points uniformly at large scale, the uniform limit of the
 rescaled ray distances gives correspondences with small distortion on closed radial annuli.
 For a convergent family of related cone points at nonnegative scales, the normalized source
-radii converge to the radius of the limit point. For a fixed cone radius `s` and based ray `η`,
-cone points related to the source ray at radius `s * L` for positive scales `L` converge to
-`asymptoticConeRayProjection hcomparison (s, η)` as the relation errors tend to zero.
+radii converge to the radius of the limit point. For a fixed cone radius $`s` and based ray $`\eta`,
+cone points related to the source ray at radius $`s \cdot L` for positive scales $`L` converge to
+the ray projection of $`(s, \eta)` given by hcomparison as the relation errors tend to zero.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2, Case 2, and Appendix G.
-* `exists_closedBallConeRelation_approximation_of_metricComplete` in the Poincaré formalization.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2, Case 2, and Appendix G.
+* the source's existence lemma for closed-ball cone relation approximations of metrically complete
+  spaces in the Poincaré formalization.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -72,10 +75,11 @@ theorem isCompact_asymptoticConeClosedAnnulus [CompactSpace (basedMinimizingRays
     exact NNReal.coe_le_coe.mp
       (((mem_asymptoticConeClosedAnnulus hcomparison).mp hz).2.trans (Real.le_coe_toNNReal b))
 
-/-- For rescaling factor `L` and allowed rescaled error `τ`, the relation holds when some
-based minimizing ray `γ` projects to `z` at radius `(dist p x / L).toNNReal` and satisfies
-`dist x (rayExtension γ (dist p x)) / L < τ`. For positive `L` the projected radius is
-`dist p x / L`. -/
+/-- For rescaling factor {lean}`L` and allowed rescaled error {lean}`τ`, the relation holds when
+some based minimizing ray $`\gamma` projects to {lean}`z` at radius {lean}`(dist p x / L).toNNReal`
+and satisfies
+$`\operatorname{dist}(x, \operatorname{rayExtension}(\gamma, \operatorname{dist}(p, x))) / L < \tau`.
+For positive {lean}`L` the projected radius is {lean}`dist p x / L`. -/
 def annulusConeRelation (hcomparison : RayComparison p) (L τ : ℝ)
     (x : X) (z : AsymptoticCone p hcomparison) : Prop :=
   ∃ γ : basedMinimizingRays p,
@@ -332,9 +336,9 @@ private theorem distortion_asymptoticConeAnnulusCorrespondence_le (hcomparison :
 radius-preserving correspondences of arbitrarily small distortion at sufficiently large
 scales, provided the inner radius is positive or a based ray exists.
 
-For closed balls, use `(a := 0)` and `Or.inr inferInstance` with a nonempty based ray space.
-The two carrier equalities are `rescaledClosedAnnulus_zero_eq_closedBall` and
-`asymptoticConeClosedAnnulus_zero_eq_closedBall`. -/
+For closed balls, use $`a = 0` and {name}`Or.inr` applied to {name}`inferInstance` with a nonempty
+based ray space. The two carrier equalities are {name}`rescaledClosedAnnulus_zero_eq_closedBall` and
+{name}`asymptoticConeClosedAnnulus_zero_eq_closedBall`. -/
 theorem exists_asymptoticConeAnnulusCorrespondence
     [CompactSpace (basedMinimizingRays p)]
     (hcomparison : RayComparison p)

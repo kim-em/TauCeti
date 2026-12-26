@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.RayDistance
 
+set_option doc.verso true
+
 /-!
 # The compact asymptotic unit link
 

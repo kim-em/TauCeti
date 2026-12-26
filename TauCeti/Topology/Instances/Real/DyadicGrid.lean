@@ -8,28 +8,32 @@ module
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic grids of a closed real interval
 
-The dyadic grid of level `n` of `[a, b]` consists of the points `a + k * ((b - a) / 2 ^ n)` for
-`k ≤ 2 ^ n`. The grids are nested, and their points of all levels are dense in `[a, b]`.
+The dyadic grid of level $`n` of $`[a, b]` consists of the points $`a + k \cdot ((b - a) / 2^n)` for
+$`k \le 2^n`. The grids are nested, and their points of all levels are dense in $`[a, b]`.
 
 ## Main results
 
-* `TauCeti.dyadicNode`: the real-valued grid, with natural indices and arbitrary endpoints.
-* `TauCeti.dyadicTime`: the dyadic grid of `[0, T]` as nonnegative times.
-* `TauCeti.dyadicPoint`: the finite-indexed dyadic grid as points of the closed interval.
-* `TauCeti.exists_dyadicPoint_eq_of_le`: the finite-indexed dyadic grids are nested.
-* `TauCeti.dense_iUnion_range_dyadicPoint`: the union of the finite-indexed grids is dense
-  for `a ≤ b`, including the singleton interval `a = b`.
-* `TauCeti.exists_eq_add_mul_div_two_pow_of_le`: a point of the dyadic grid of level `m` lies on
-  the dyadic grids of all levels `n ≥ m`.
-* `TauCeti.dense_setOfPred_eq_add_mul_div_two_pow`: the points of the dyadic grids of `[a, b]`,
-  of all levels, are dense in `[a, b]` for `a ≤ b`.
-* `TauCeti.dist_dyadicTime_succ`: consecutive dyadic times of level `n` are `T / 2 ^ n` apart.
-* `TauCeti.exists_dyadicTime_mem_open`: every open set of `ℝ≥0` meeting `[0, T]` contains a
-  dyadic time.
+* {forward}`TauCeti.dyadicNode`: the real-valued grid, with natural indices and arbitrary endpoints.
+* {forward}`TauCeti.dyadicTime`: the dyadic grid of $`[0, T]` as nonnegative times.
+* {forward}`TauCeti.dyadicPoint`: the finite-indexed dyadic grid as points of the closed interval.
+* {forward}`TauCeti.exists_dyadicPoint_eq_of_le`: the finite-indexed dyadic grids are nested.
+* {forward}`TauCeti.dense_iUnion_range_dyadicPoint`: the union of the finite-indexed grids is dense
+  for $`a \le b`, including the singleton interval $`a = b`.
+* {forward}`TauCeti.exists_eq_add_mul_div_two_pow_of_le`: a point of the dyadic grid of level $`m`
+  lies on the dyadic grids of all levels $`n \ge m`.
+* {forward}`TauCeti.dense_setOfPred_eq_add_mul_div_two_pow`: the points of the dyadic grids of
+  $`[a, b]`, of all levels, are dense in $`[a, b]` for $`a \le b`.
+* {forward}`TauCeti.dist_dyadicTime_succ`: consecutive dyadic times of level $`n` are $`T / 2^n`
+  apart.
+* {forward}`TauCeti.exists_dyadicTime_mem_open`: every open set of $`\mathbb{R}\ge0` meeting
+  $`[0, T]` contains a dyadic time.
 -/
 
 public section
@@ -39,21 +43,22 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The `k`-th node `s + k (t - s) / 2 ^ n` of the dyadic partition of `[s, t]` into `2 ^ n`
-pieces, for arbitrary real `s`, `t` and natural `k`. For `s ≤ t` and `k ≤ 2 ^ n` this is the real
-coordinate of `TauCeti.dyadicPoint`, which is bundled as a point of `Set.Icc s t`. -/
+/-- The {lean}`k`-th node $`s + k (t - s) / 2^n` of the dyadic partition of $`[s, t]` into $`2^n`
+pieces, for arbitrary real {lean}`s`, {lean}`t` and natural {lean}`k`. For $`s \le t` and
+$`k \le 2^n` this is the real coordinate of {forward}`TauCeti.dyadicPoint`, which is bundled as a
+point of {lean}`Set.Icc s t`. -/
 noncomputable def dyadicNode (s t : ℝ) (n k : ℕ) : ℝ :=
   s + k * (t - s) / 2 ^ n
 
 theorem dyadicNode_def (s t : ℝ) (n k : ℕ) : dyadicNode s t n k = s + k * (t - s) / 2 ^ n :=
   (rfl)
 
-/-- The first dyadic node of `[s, t]` is `s`. -/
+/-- The first dyadic node of $`[s, t]` is {lean}`s`. -/
 @[simp]
 theorem dyadicNode_zero (s t : ℝ) (n : ℕ) : dyadicNode s t n 0 = s := by
   simp [dyadicNode_def]
 
-/-- The last dyadic node of `[s, t]` at level `n` is `t`. -/
+/-- The last dyadic node of $`[s, t]` at level {lean}`n` is {lean}`t`. -/
 @[simp]
 theorem dyadicNode_two_pow (s t : ℝ) (n : ℕ) : dyadicNode s t n (2 ^ n) = t := by
   rw [dyadicNode_def]
@@ -61,14 +66,14 @@ theorem dyadicNode_two_pow (s t : ℝ) (n : ℕ) : dyadicNode s t n (2 ^ n) = t 
   field_simp
   ring
 
-/-- Consecutive dyadic nodes of `[s, t]` at level `n` are `(t - s) / 2 ^ n` apart. -/
+/-- Consecutive dyadic nodes of $`[s, t]` at level {lean}`n` are $`(t - s) / 2^n` apart. -/
 theorem dyadicNode_succ (s t : ℝ) (n k : ℕ) :
     dyadicNode s t n (k + 1) = dyadicNode s t n k + (t - s) / 2 ^ n := by
   rw [dyadicNode_def, dyadicNode_def]
   push_cast
   ring
 
-/-- For `s ≤ t` the dyadic nodes of `[s, t]` increase. -/
+/-- For $`s \le t` the dyadic nodes of $`[s, t]` increase. -/
 theorem monotone_dyadicNode {s t : ℝ} (hst : s ≤ t) (n : ℕ) : Monotone (dyadicNode s t n) :=
   fun i j hij ↦ by
     have : (i : ℝ) ≤ j := by exact_mod_cast hij
@@ -76,13 +81,14 @@ theorem monotone_dyadicNode {s t : ℝ} (hst : s ≤ t) (n : ℕ) : Monotone (dy
     rw [dyadicNode_def, dyadicNode_def]
     gcongr
 
-/-- For `s ≤ t` the dyadic nodes `k ≤ 2 ^ n` of `[s, t]` lie in `[s, t]`. -/
+/-- For $`s \le t` the dyadic nodes $`k \le 2^n` of $`[s, t]` lie in $`[s, t]`. -/
 theorem dyadicNode_mem_Icc {s t : ℝ} (hst : s ≤ t) {n k : ℕ} (hk : k ≤ 2 ^ n) :
     dyadicNode s t n k ∈ Set.Icc s t :=
   ⟨(dyadicNode_zero s t n).symm.trans_le (monotone_dyadicNode hst n k.zero_le),
     (monotone_dyadicNode hst n hk).trans_eq (dyadicNode_two_pow s t n)⟩
 
-/-- The `k`th point of the level-`n` dyadic grid on `[a,b]`, including both endpoints. -/
+/-- The {lean}`k`th point of the level-{lean}`n` dyadic grid on $`[a,b]`, including both endpoints.
+-/
 noncomputable def dyadicPoint {a b : ℝ} (hab : a ≤ b) (n : ℕ) (k : Fin (2 ^ n + 1)) : Icc a b :=
   ⟨dyadicNode a b n k, dyadicNode_mem_Icc hab k.is_le⟩
 
@@ -92,8 +98,8 @@ theorem coe_dyadicPoint {a b : ℝ} (hab : a ≤ b) (n : ℕ) (k : Fin (2 ^ n + 
     (dyadicPoint hab n k : ℝ) = dyadicNode a b n k :=
   (rfl)
 
-/-- A point of the dyadic grid of level `m` of `[a, b]` lies on the dyadic grids of all levels
-`n ≥ m`. -/
+/-- A point of the dyadic grid of level {lean}`m` of $`[a, b]` lies on the dyadic grids of all
+levels $`n \ge m`. -/
 lemma exists_eq_add_mul_div_two_pow_of_le {K : Type*} [DivisionRing K] [NeZero (2 : K)]
     {a b t : K} {m n k : ℕ} (hk : k ≤ 2 ^ m) (ht : t = a + k * ((b - a) / 2 ^ m)) (hmn : m ≤ n) :
     ∃ j : ℕ, j ≤ 2 ^ n ∧ t = a + j * ((b - a) / 2 ^ n) := by
@@ -117,7 +123,7 @@ theorem exists_dyadicPoint_eq_of_le {a b : ℝ} (hab : a ≤ b) {m n : ℕ}
   refine ⟨⟨j, Nat.lt_succ_of_le hj⟩, Subtype.ext ?_⟩
   simpa only [coe_dyadicPoint, dyadicNode_def, mul_div_assoc, Fin.val_mk] using heq
 
-/-- The points of the dyadic grids of `[a, b]`, of all levels, are dense in `[a, b]`, including
+/-- The points of the dyadic grids of $`[a, b]`, of all levels, are dense in $`[a, b]`, including
 for a singleton interval. -/
 theorem dense_setOfPred_eq_add_mul_div_two_pow {a b : ℝ} (hab : a ≤ b) :
     Dense {t : Icc a b | ∃ n k : ℕ, k ≤ 2 ^ n ∧ (t : ℝ) = a + k * ((b - a) / 2 ^ n)} := by
@@ -154,12 +160,13 @@ theorem dense_iUnion_range_dyadicPoint {a b : ℝ} (hab : a ≤ b) :
   refine mem_iUnion.2 ⟨n, ⟨⟨k, Nat.lt_succ_of_le hk⟩, Subtype.ext ?_⟩⟩
   simpa only [coe_dyadicPoint, dyadicNode_def, mul_div_assoc, Fin.val_mk] using ht.symm
 
-/-- The `k`th level-`n` dyadic time `k T / 2 ^ n` of the horizon `[0, T]`, as a time of a
-process indexed by `ℝ≥0`. Its real value is that of `dyadicPoint T.coe_nonneg n k`. -/
+/-- The {lean}`k`th level-{lean}`n` dyadic time $`k T / 2^n` of the horizon $`[0, T]`, as a time of
+a process indexed by $`\mathbb{R}\ge0`. Its real value is that of
+{lean}`dyadicPoint T.coe_nonneg n k`. -/
 noncomputable def dyadicTime (T : ℝ≥0) (n : ℕ) (k : Fin (2 ^ n + 1)) : ℝ≥0 :=
   ⟨dyadicPoint T.coe_nonneg n k, (dyadicPoint T.coe_nonneg n k).property.1⟩
 
-/-- The real value of a dyadic time is that of the corresponding point of `[0, T]`. -/
+/-- The real value of a dyadic time is that of the corresponding point of $`[0, T]`. -/
 theorem coe_dyadicTime_eq_coe_dyadicPoint (T : ℝ≥0) (n : ℕ) (k : Fin (2 ^ n + 1)) :
     (dyadicTime T n k : ℝ) = dyadicPoint T.coe_nonneg n k :=
   (rfl)
@@ -205,36 +212,37 @@ theorem dyadicTime_strictMono {T : ℝ≥0} (hT : 0 < T) (n : ℕ) :
   rw [← NNReal.coe_lt_coe, coe_dyadicTime, coe_dyadicTime]
   exact mul_lt_mul_of_pos_right (by exact_mod_cast hij) (by positivity)
 
-/-- A dyadic time of level `m` is also a dyadic time of every finer level. -/
+/-- A dyadic time of level {lean}`m` is also a dyadic time of every finer level. -/
 theorem exists_dyadicTime_eq_of_le (T : ℝ≥0) {m n : ℕ} (k : Fin (2 ^ m + 1)) (hmn : m ≤ n) :
     ∃ j, dyadicTime T m k = dyadicTime T n j := by
   obtain ⟨j, hj⟩ := exists_dyadicPoint_eq_of_le T.coe_nonneg k hmn
   exact ⟨j, NNReal.eq (by rw [coe_dyadicTime_eq_coe_dyadicPoint,
     coe_dyadicTime_eq_coe_dyadicPoint, hj])⟩
 
-/-- Every dyadic time of the degenerate horizon `0` is `0`. -/
+/-- Every dyadic time of the degenerate horizon $`0` is $`0`. -/
 @[simp] theorem dyadicTime_zero_left (n : ℕ) (k : Fin (2 ^ n + 1)) : dyadicTime 0 n k = 0 := by
   ext; simp
 
-/-- Consecutive dyadic times of level `n` on `[0, T]` differ by `T / 2 ^ n` in `ℝ≥0`. -/
+/-- Consecutive dyadic times of level {lean}`n` on $`[0, T]` differ by $`T / 2^n` in
+$`\mathbb{R}\ge0`. -/
 @[simp] theorem dyadicTime_succ_sub_castSucc (T : ℝ≥0) (n : ℕ) (k : Fin (2 ^ n)) :
     dyadicTime T n k.succ - dyadicTime T n k.castSucc = T / 2 ^ n := by
   ext; rw [NNReal.coe_sub (dyadicTime_monotone T n k.castSucc_le_succ)]
   simp only [coe_dyadicTime, Fin.val_succ, Fin.val_castSucc, NNReal.coe_div, NNReal.coe_pow,
     NNReal.coe_ofNat]; push_cast; ring
 
-/-- Consecutive dyadic times of level `n` on `[0, T]` are at distance `T / 2 ^ n`. -/
+/-- Consecutive dyadic times of level {lean}`n` on $`[0, T]` are at distance $`T / 2^n`. -/
 @[simp] theorem dist_dyadicTime_succ (T : ℝ≥0) (n : ℕ) (k : Fin (2 ^ n)) :
     dist (dyadicTime T n k.succ) (dyadicTime T n k.castSucc) = (T : ℝ) / 2 ^ n := by
   rw [NNReal.dist_eq, ← NNReal.coe_sub (dyadicTime_monotone T n k.castSucc_le_succ),
     dyadicTime_succ_sub_castSucc, abs_of_nonneg (NNReal.coe_nonneg _)]; simp
 
-/-- Forward-indexed distance between consecutive dyadic times of level `n` on `[0, T]`. -/
+/-- Forward-indexed distance between consecutive dyadic times of level {lean}`n` on $`[0, T]`. -/
 @[simp] theorem dist_dyadicTime_castSucc_succ (T : ℝ≥0) (n : ℕ) (k : Fin (2 ^ n)) :
     dist (dyadicTime T n k.castSucc) (dyadicTime T n k.succ) = (T : ℝ) / 2 ^ n :=
   (dist_comm _ _).trans (dist_dyadicTime_succ T n k)
 
-/-- Any open set of `ℝ≥0` meeting `[0, T]` contains a dyadic time of `[0, T]`. -/
+/-- Any open set of $`\mathbb{R}\ge0` meeting $`[0, T]` contains a dyadic time of $`[0, T]`. -/
 theorem exists_dyadicTime_mem_open {T s : ℝ≥0} (hsT : s ≤ T) {U : Set ℝ≥0} (hU : IsOpen U)
     (hs : s ∈ U) : ∃ n : ℕ, ∃ k : Fin (2 ^ n + 1), dyadicTime T n k ∈ U := by
   obtain ⟨x, hx_grid, hxU⟩ := (dense_iUnion_range_dyadicPoint T.coe_nonneg).exists_mem_open

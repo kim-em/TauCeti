@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+
 /-!
 # Properness is local on the target
 
@@ -20,11 +22,11 @@ fibre of a restriction. In particular, this argument does not require local comp
 compactly generated target, as a characterization using compact preimages alone would.
 
 The continuity hypothesis is essential: continuity of restrictions over an open cover of the
-*target* does not, by itself, imply continuity of the original map.
+_target_ does not, by itself, imply continuity of the original map.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapter I, §10 (proper mappings).
+* N. Bourbaki, _General Topology_, Chapter I, §10 (proper mappings).
 -/
 
 public section

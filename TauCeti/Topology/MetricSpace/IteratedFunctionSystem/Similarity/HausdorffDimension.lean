@@ -19,41 +19,47 @@ import TauCeti.MeasureTheory.Covering.HausdorffDensity
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.CodingMap
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.DimensionUpperBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theorem of Moran and Hutchinson
 
-Let `F : TauCeti.IFS ι E` be a similarity system (`TauCeti.IFS.IsSimilarity`) with finitely many
-maps on a finite-dimensional real normed space `E`, satisfying the open set condition
-(`TauCeti.IFS.OpenSetCondition`), let `K` be an attractor of `F`, and let `s` be a real number with
-`∑ i, F.ratio i ^ s = 1`. Then `K` has positive `s`-dimensional Hausdorff measure
-(`TauCeti.IFS.IsAttractor.hausdorffMeasure_pos_of_openSetCondition`), and its Hausdorff dimension
-and both box-counting dimensions equal `s` (`TauCeti.IFS.IsAttractor.dimH_eq_of_openSetCondition`,
-`TauCeti.IFS.IsAttractor.lowerBoxDim_eq_of_openSetCondition`,
-`TauCeti.IFS.IsAttractor.upperBoxDim_eq_of_openSetCondition`). The upper bounds hold for every
-system (`TauCeti.IFS.IsAttractor.upperBoxDim_le`); this file supplies the lower bound.
+Let $`F`, a {name}`TauCeti.IFS` with index type $`\iota` on $`E`, be a similarity system
+({name}`TauCeti.IFS.IsSimilarity`) with finitely many maps on a finite-dimensional real normed space
+$`E`, satisfying the open set condition ({name}`TauCeti.IFS.OpenSetCondition`), let $`K` be an
+attractor of $`F`, and let $`s` be a real number with $`\sum_i \operatorname{ratio}(F, i)^s = 1`,
+where {name}`TauCeti.IFS.ratio` gives the ratios of $`F`. Then $`K` has positive $`s`-dimensional
+Hausdorff measure ({forward}`TauCeti.IFS.IsAttractor.hausdorffMeasure_pos_of_openSetCondition`), and
+its Hausdorff dimension and both box-counting dimensions equal $`s`
+({forward}`TauCeti.IFS.IsAttractor.dimH_eq_of_openSetCondition`,
+{forward}`TauCeti.IFS.IsAttractor.lowerBoxDim_eq_of_openSetCondition`,
+{forward}`TauCeti.IFS.IsAttractor.upperBoxDim_eq_of_openSetCondition`). The upper bounds hold for
+every system ({name}`TauCeti.IFS.IsAttractor.upperBoxDim_le`); this file supplies the lower bound.
 
 The proof follows Hutchinson and Bishop and Peres. The open set condition holds with a bounded open
-set `U` whose closure contains `K`. Volume is the Hausdorff measure `μH[n]`, `n = dim E`, which is a
-Haar measure and is multiplied by `r ^ n` under a similarity of ratio `r`. For `0 < ρ < 1` the
-images of `U` under the stopping words at scale `ρ` (`TauCeti.IFS.stoppingWords`) are pairwise
-disjoint and each has volume at least `(ρ · min rᵢ) ^ n` times that of `U`, while those whose image
-of `K` meets a closed ball of radius `ρ` lie in a ball of radius `(1 + diam U) · ρ`. So at most a
-constant number of them meet the ball, independently of its centre and of `ρ` (Bishop and Peres,
+set $`U` whose closure contains $`K`. Volume is the Hausdorff measure $`\mu_H[n]`, $`n = \dim E`,
+which is a Haar measure and is multiplied by $`r^n` under a similarity of ratio $`r`. For
+$`0 < \rho < 1` the images of $`U` under the stopping words at scale $`\rho`
+({name}`TauCeti.IFS.stoppingWords`) are pairwise disjoint and each has volume at least
+$`(\rho \cdot \min r_i)^n` times that of $`U`, while those whose image of $`K` meets a closed ball
+of radius $`\rho` lie in a ball of radius $`(1 + \operatorname{diam} U) \cdot \rho`. So at most a
+constant number of them meet the ball, independently of its centre and of $`\rho` (Bishop and Peres,
 Lemma 2.2.5).
 
-The measure is the image under a coding map of the product measure on `ℕ → ι` with marginal
-weights `rᵢ ^ s`; it gives `K` mass one. The sequences whose stopping word has an image of `K`
-meeting a closed ball of radius `ρ` cover the preimage of the ball, and their cylinders have mass
-`r_w ^ s ≤ ρ ^ s`, so the ball has mass at most a constant times `ρ ^ s`. The mass distribution
-principle (`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`) then bounds `μH[s] K` from
-below.
+The measure is the image under a coding map of the product measure on $`\mathbb{N} \to \iota` with
+marginal weights $`r_i^s`; it gives $`K` mass one. The sequences whose stopping word has an image of
+$`K` meeting a closed ball of radius $`\rho` cover the preimage of the ball, and their cylinders
+have mass $`r_w^s \le \rho^s`, so the ball has mass at most a constant times $`\rho^s`. The mass
+distribution principle ({name}`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`) then bounds
+$`\mu_H[s](K)` from below.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   5.3(1).
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Theorem 2.2.2 and
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Theorem 2.2.2 and
   Lemma 2.2.5.
 -/
 
@@ -68,9 +74,9 @@ section Metric
 
 variable {ι X : Type*} [MetricSpace X] {F : IFS ι X} {K U : Set X}
 
-/-- If the composite of a word of ratio at most `ρ` of a similarity system sends a point of the
-closure of a bounded set `U` within distance `ρ` of `x`, it sends `U` into the closed ball of radius
-`ρ * (1 + diam U)` about `x`. -/
+/-- If the composite of a word of ratio at most {lean}`ρ` of a similarity system sends a point of
+the closure of a bounded set {lean}`U` within distance {lean}`ρ` of {lean}`x`, it sends {lean}`U`
+into the closed ball of radius {lean}`ρ * (1 + diam U)` about {lean}`x`. -/
 private theorem IsSimilarity.wordMap_image_subset_closedBall (hF : F.IsSimilarity)
     (hUb : Bornology.IsBounded U) {w : List ι} {ρ : ℝ≥0} (hw : F.wordRatio w ≤ ρ) {k x : X}
     (hk : k ∈ closure U) (hkx : dist (F.wordMap w k) x ≤ ρ) :
@@ -88,8 +94,9 @@ private theorem IsSimilarity.wordMap_image_subset_closedBall (hF : F.IsSimilarit
 variable [MeasurableSpace ι] {s : ℝ} {P : Measure ι}
   [IsProbabilityMeasure P]
 
-/-- Under the product of a probability measure on `ι` giving each `i` mass `F.ratio i ^ s`, the
-sequences beginning with a word `w` have mass `F.wordRatio w ^ s`. -/
+/-- Under the product of a probability measure on {lean}`ι` giving each $`i` mass
+$`\operatorname{ratio}(F, i)^s`, the sequences beginning with a word {lean}`w` have mass
+{lean}`F.wordRatio w ^ s`. -/
 private theorem infinitePi_wordCylinder_eq_wordRatio_rpow (hP : ∀ i, P {i} = (F.ratio i ^ s : ℝ≥0))
     (w : List ι) :
     Measure.infinitePi (fun _ : ℕ ↦ P) (PiNat.wordCylinder w) = (F.wordRatio w ^ s : ℝ≥0) := by
@@ -97,10 +104,11 @@ private theorem infinitePi_wordCylinder_eq_wordRatio_rpow (hP : ∀ i, P {i} = (
   exact (congrArg List.prod (List.map_map ..)).symm.trans
     (map_list_prod ENNReal.ofNNRealHom _).symm
 
-/-- Let `π` be a coding map and `P` the probability measure on `ι` giving each `i` mass
-`F.ratio i ^ s`. If at most `C` stopping words at each scale `ρ` send a point of the attractor
-within distance `ρ` of a point `x`, then the image under `π` of the product measure `P ^ ℕ` gives
-every closed ball of radius `r < 1` mass at most `C * r ^ s`. -/
+/-- Let {lean}`π` be a coding map and {lean}`P` the probability measure on {lean}`ι` giving each
+$`i` mass {lean}`F.ratio` $`i` to the power {lean}`s`. If at most {lean}`C` stopping words at each
+scale $`\rho` send a point of the attractor within distance $`\rho` of a point {lean}`x`, then the
+image under {lean}`π` of the product measure $`P^{\mathbb{N}}` gives every closed ball of radius
+$`r < 1` mass at most $`C \cdot r^s`. -/
 private theorem IsCodingMap.map_infinitePi_closedBall_le [Finite ι] [TopologicalSpace ι]
     [MeasurableSpace X] [BorelSpace X] {π : (ℕ → ι) → X} (hπ : F.IsCodingMap π)
     (hπm : Measurable π) (hK : F.IsAttractor K) (hs₀ : 0 ≤ s)
@@ -153,10 +161,10 @@ section Borel
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Counting lemma** (Bishop and Peres, Lemma 2.2.5). For a similarity system and a bounded open
-set `U` witnessing the open set condition with `K ⊆ closure U`, there is a constant `C` such that,
-for every `ρ > 0` and every point `x`, at most `C` stopping words at scale `ρ` send a point of `K`
-within distance `ρ` of `x`. -/
+/-- *Counting lemma* (Bishop and Peres, Lemma 2.2.5). For a similarity system and a bounded open set
+{lean}`U` witnessing the open set condition with {lean}`K ⊆ closure U`, there is a constant $`C`
+such that, for every $`\rho > 0` and every point $`x`, at most $`C` stopping words at scale $`\rho`
+send a point of {lean}`K` within distance $`\rho` of $`x`. -/
 private theorem exists_card_le_of_openSetCondition [Nonempty ι] [Finite ι] (hF : F.IsSimilarity)
     (hUo : IsOpen U) (hUb : Bornology.IsBounded U) (hU₀ : U.Nonempty) (hKU : K ⊆ closure U)
     (hU : ∀ i, MapsTo (F i) U U) (hdisj : Pairwise (Disjoint on fun i ↦ F i '' U)) :
@@ -203,8 +211,8 @@ private theorem exists_card_le_of_openSetCondition [Nonempty ι] [Finite ι] (hF
   exact (ENNReal.mul_le_mul_iff_right (by simp [hρ.ne']) (by simp)).1 key
 
 /-- The ball estimate behind the theorem of Moran and Hutchinson: under its hypotheses there is a
-measure giving the attractor mass one and every closed ball of radius `r < 1` mass at most a
-constant times `r ^ s`. -/
+measure giving the attractor mass one and every closed ball of radius $`r < 1` mass at most a
+constant times $`r^s`. -/
 private theorem IsAttractor.exists_measure_closedBall_le [Fintype ι] (hK : F.IsAttractor K)
     (hF : F.IsSimilarity) (h : F.OpenSetCondition) {s : ℝ} (hs : ∑ i, F.ratio i ^ s = 1) :
     ∃ μ : Measure E, μ K = 1 ∧ ∃ C : ℝ≥0∞, C ≠ ∞ ∧
@@ -234,11 +242,11 @@ private theorem IsAttractor.exists_measure_closedBall_le [Fintype ι] (hK : F.Is
   rw [Measure.map_apply hπm hK.isCompact.isClosed.measurableSet,
     preimage_eq_univ_iff.2 (range_subset_iff.2 (hπ.apply_mem hK)), measure_univ]
 
-/-- **The theorem of Moran and Hutchinson: positive measure.** Let `F` be a similarity system with
-finitely many maps on a finite-dimensional real normed space, satisfying the open set condition,
-`K` an attractor of `F` and `s` a real number with `∑ i, F.ratio i ^ s = 1`. Then the
-`s`-dimensional Hausdorff measure of `K` is positive (Hutchinson 1981, 5.3(1)(ii); Bishop and Peres,
-Theorem 2.2.2). -/
+/-- *The theorem of Moran and Hutchinson: positive measure.* Let {lean}`F` be a similarity system
+with finitely many maps on a finite-dimensional real normed space, satisfying the open set
+condition, {lean}`K` an attractor of {lean}`F` and {lean}`s` a real number with
+{lean}`∑ i, F.ratio i ^ s = 1`. Then the {lean}`s`-dimensional Hausdorff measure of {lean}`K` is
+positive (Hutchinson 1981, 5.3(1)(ii); Bishop and Peres, Theorem 2.2.2). -/
 theorem IsAttractor.hausdorffMeasure_pos_of_openSetCondition [Fintype ι] {s : ℝ}
     (hK : F.IsAttractor K) (hF : F.IsSimilarity) (h : F.OpenSetCondition)
     (hs : ∑ i, F.ratio i ^ s = 1) : 0 < μH[s] K := by
@@ -263,10 +271,10 @@ namespace IsAttractor
 
 variable [Fintype ι] {s : ℝ}
 
-/-- **The theorem of Moran and Hutchinson: Hausdorff dimension.** Under the open set condition, the
+/-- *The theorem of Moran and Hutchinson: Hausdorff dimension.* Under the open set condition, the
 attractor of a similarity system with finitely many maps on a finite-dimensional real normed space
-has Hausdorff dimension `s`, where `∑ i, F.ratio i ^ s = 1` (Hutchinson 1981, 5.3(1)(ii); Bishop and
-Peres, Theorem 2.2.2). -/
+has Hausdorff dimension {lean}`s`, where {lean}`∑ i, F.ratio i ^ s = 1` (Hutchinson 1981,
+5.3(1)(ii); Bishop and Peres, Theorem 2.2.2). -/
 theorem dimH_eq_of_openSetCondition (hK : F.IsAttractor K) (hF : F.IsSimilarity)
     (h : F.OpenSetCondition) (hs : ∑ i, F.ratio i ^ s = 1) : dimH K = ENNReal.ofReal s := by
   borelize E
@@ -276,8 +284,8 @@ theorem dimH_eq_of_openSetCondition (hK : F.IsAttractor K) (hF : F.IsSimilarity)
   exact (hK.hausdorffMeasure_pos_of_openSetCondition hF h hs).ne'
 
 /-- Under the open set condition, the upper box-counting dimension of the attractor of a similarity
-system with finitely many maps on a finite-dimensional real normed space is `s`, where
-`∑ i, F.ratio i ^ s = 1`. -/
+system with finitely many maps on a finite-dimensional real normed space is {lean}`s`, where
+{lean}`∑ i, F.ratio i ^ s = 1`. -/
 theorem upperBoxDim_eq_of_openSetCondition (hK : F.IsAttractor K) (hF : F.IsSimilarity)
     (h : F.OpenSetCondition) (hs : ∑ i, F.ratio i ^ s = 1) :
     upperBoxDim K = ENNReal.ofReal s :=
@@ -285,8 +293,8 @@ theorem upperBoxDim_eq_of_openSetCondition (hK : F.IsAttractor K) (hF : F.IsSimi
     ((hK.dimH_eq_of_openSetCondition hF h hs).symm.trans_le (dimH_le_upperBoxDim K))
 
 /-- Under the open set condition, the lower box-counting dimension of the attractor of a similarity
-system with finitely many maps on a finite-dimensional real normed space is `s`, where
-`∑ i, F.ratio i ^ s = 1`. -/
+system with finitely many maps on a finite-dimensional real normed space is {lean}`s`, where
+{lean}`∑ i, F.ratio i ^ s = 1`. -/
 theorem lowerBoxDim_eq_of_openSetCondition (hK : F.IsAttractor K) (hF : F.IsSimilarity)
     (h : F.OpenSetCondition) (hs : ∑ i, F.ratio i ^ s = 1) :
     lowerBoxDim K = ENNReal.ofReal s :=

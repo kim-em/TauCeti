@@ -11,24 +11,27 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.LocallyClosed
 
 import Mathlib.Topology.Homeomorph.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally closed sets
 
 A locally closed set is nowhere dense exactly when its interior is empty
-(`IsLocallyClosed.isNowhereDense_iff`). Since finite unions of nowhere dense sets are nowhere dense,
-a nonempty space covered by finitely many locally closed sets has one of them with nonempty
-interior (`TauCeti.nonempty_interior_of_iUnion_of_isLocallyClosed`). This is the finite analogue
-of the Baire category argument `nonempty_interior_of_iUnion_of_closed`, valid in every
-topological space.
+({forward}`IsLocallyClosed.isNowhereDense_iff`). Since finite unions of nowhere dense sets are
+nowhere dense, a nonempty space covered by finitely many locally closed sets has one of them with
+nonempty interior ({forward}`TauCeti.nonempty_interior_of_iUnion_of_isLocallyClosed`). This is the
+finite analogue of the Baire category argument {name}`nonempty_interior_of_iUnion_of_closed`, valid
+in every topological space.
 
 A set with empty interior need not be nowhere dense: the rationals have empty interior and are
 dense in the real line. They are not locally closed.
 
 A locally compact subspace of a Hausdorff space is locally closed
-(`TauCeti.isLocallyClosed_of_locallyCompactSpace`), the converse of
-`IsLocallyClosed.locallyCompactSpace`. So is the range of an embedding of a locally compact space
-into a Hausdorff space (`Topology.IsEmbedding.isLocallyClosed_range`).
+({forward}`TauCeti.isLocallyClosed_of_locallyCompactSpace`), the converse of
+{name}`IsLocallyClosed.locallyCompactSpace`. So is the range of an embedding of a locally compact
+space into a Hausdorff space ({forward}`Topology.IsEmbedding.isLocallyClosed_range`).
 -/
 
 public section
@@ -55,8 +58,8 @@ theorem IsLocallyClosed.isNowhereDense_iff (hs : IsLocallyClosed s) :
 
 namespace TauCeti
 
-/-- **A locally compact subspace of a Hausdorff space is locally closed.** This is the converse of
-`IsLocallyClosed.locallyCompactSpace`. -/
+/-- *A locally compact subspace of a Hausdorff space is locally closed.* This is the converse of
+{name}`IsLocallyClosed.locallyCompactSpace`. -/
 theorem isLocallyClosed_of_locallyCompactSpace [T2Space X] [LocallyCompactSpace s] :
     IsLocallyClosed s := by
   rw [isLocallyClosed_iff_isLocallyClosedAt]
@@ -71,7 +74,7 @@ theorem isLocallyClosed_of_locallyCompactSpace [T2Space X] [LocallyCompactSpace 
   obtain ⟨z, -, rfl⟩ := closure_minimal h1 hKcl (isOpen_interior.inter_closure hy)
   exact z.property
 
-/-- **Finite covers by locally closed sets.** If a nonempty space is the union of finitely many
+/-- *Finite covers by locally closed sets.* If a nonempty space is the union of finitely many
 locally closed sets, one of them has nonempty interior. -/
 theorem nonempty_interior_of_iUnion_of_isLocallyClosed [Nonempty X] [Finite ι] {f : ι → Set X}
     (hf : ∀ i, IsLocallyClosed (f i)) (hU : ⋃ i, f i = univ) :
@@ -84,9 +87,9 @@ theorem nonempty_interior_of_iUnion_of_isLocallyClosed [Nonempty X] [Finite ι] 
 
 end TauCeti
 
-/-- **An embedding of a locally compact space into a Hausdorff space has locally closed range.**
+/-- *An embedding of a locally compact space into a Hausdorff space has locally closed range.*
 The range is homeomorphic to the source, hence locally compact
-(`TauCeti.isLocallyClosed_of_locallyCompactSpace`). -/
+({name}`TauCeti.isLocallyClosed_of_locallyCompactSpace`). -/
 theorem Topology.IsEmbedding.isLocallyClosed_range {Y : Type*} [TopologicalSpace Y]
     [LocallyCompactSpace Y] [T2Space X] {f : Y → X} (hf : IsEmbedding f) :
     IsLocallyClosed (range f) :=

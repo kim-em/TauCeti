@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of right inverses of a family of antilipschitz maps
@@ -15,8 +18,8 @@ right inverse on any covered subset of the base-value product. Only the base dep
 each fixed parameter needs to be continuous on the base set.
 
 Signed increment bounds on a real subset provide the fibrewise antilipschitz estimate via
-`TauCeti.antilipschitzWith_domRestrict_of_sub_le_mul_sub` in
-`TauCeti.Topology.MetricSpace.Antilipschitz.Basic`.
+{name}`TauCeti.antilipschitzWith_domRestrict_of_sub_le_mul_sub` in
+{module}`TauCeti.Topology.MetricSpace.Antilipschitz.Basic`.
 -/
 
 public section
@@ -26,10 +29,11 @@ open scoped NNReal ENNReal Topology
 
 namespace TauCeti
 
-/-- Suppose each fixed-parameter map `x ↦ v t x`, for `t ∈ I`, is continuous on `S`, and
-`t ↦ v t x` is uniformly antilipschitz on `I` for every `x ∈ S`. A selected right inverse
-`T` taking values in `I` on a covered set `D ⊆ X × Y`, whose first projection lies in `S`,
-is continuous on `D`. Taking `D = S ×ˢ H` gives continuity on a common product of values. -/
+/-- Suppose each fixed-parameter map $`x \mapsto v t x`, for $`t \in I`, is continuous on {lean}`S`,
+and $`t \mapsto v t x` is uniformly antilipschitz on {lean}`I` for every $`x \in S`. A selected
+right inverse {lean}`T` taking values in {lean}`I` on a covered set $`D \subseteq X \times Y`, whose
+first projection lies in {lean}`S`, is continuous on {lean}`D`. Taking {forward_lean}`D = S ×ˢ H`
+gives continuity on a common product of values. -/
 theorem continuousOn_rightInvOn_family_of_antilipschitzWith
     {X A Y : Type*} [TopologicalSpace X] [PseudoEMetricSpace A] [PseudoEMetricSpace Y]
     {S : Set X} {I : Set A} {D : Set (X × Y)} {v : A → X → Y} {T : X × Y → A} {K : ℝ≥0}

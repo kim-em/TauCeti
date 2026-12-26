@@ -8,32 +8,38 @@ module
 public import TauCeti.Topology.LocallyConstant.CompactSupport
 public import TauCeti.Topology.Sets.CompactOpens
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back locally constant functions with compact support
 
-Let `f : X → Y` be a cocompact map, a continuous map along which preimages of compact closed sets
-are compact, for instance a proper continuous map or a homeomorphism. The pullback `g ∘ f` of a
-locally constant function `g : Y → M` with compact support is again locally constant with compact
-support, so pullback is an `R`-linear map `C_c^∞(Y, M) → C_c^∞(X, M)`
-(`LocallyConstant.compactlySupported.comapₗ R M f`), contravariantly functorial in `f`. It sends
-the indicator `1_K • m` of a compact open set to the indicator of the preimage `f⁻¹(K)`.
+Let $`f : X \to Y` be a cocompact map, a continuous map along which preimages of compact closed sets
+are compact, for instance a proper continuous map or a homeomorphism. The pullback $`g \circ f` of a
+locally constant function $`g : Y \to M` with compact support is again locally constant with compact
+support, so pullback is an $`R`-linear map $`C_c^{\infty}(Y, M) \to C_c^{\infty}(X, M)`
+({forward}`LocallyConstant.compactlySupported.comapₗ` applied to $`R`, $`M` and $`f`),
+contravariantly functorial in $`f`. It sends the indicator $`1_K \cdot m` of a compact open set to
+the indicator of the preimage $`f^{-1}(K)`.
 
-The pushforward of distributions along a proper map (`TauCeti.CompactOpensAddContent.pushforward`)
-is the transpose of this pullback: a distribution `L` on `X` pushes forward to `g ↦ L(g ∘ f)` on
-`Y`.
+The pushforward of distributions along a proper map
+({name (scope := "TauCeti.MeasureTheory.Measure.CompactOpensAddContent.Pushforward")}`TauCeti.CompactOpensAddContent.pushforward`)
+is the transpose of this pullback: a distribution $`L` on $`X` pushes forward to
+$`g \mapsto L(g \circ f)` on $`Y`.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupported.comapₗ R M f`: pullback `g ↦ g ∘ f` along a cocompact map,
-  as an `R`-linear map `C_c^∞(Y, M) → C_c^∞(X, M)`.
+* {forward}`LocallyConstant.compactlySupported.comapₗ` applied to $`R`, $`M` and $`f`: pullback
+  $`g \mapsto g \circ f` along a cocompact map, as an $`R`-linear map
+  $`C_c^{\infty}(Y, M) \to C_c^{\infty}(X, M)`.
 
 ## Main results
 
-* `LocallyConstant.compactlySupported.comapₗ_id`, `LocallyConstant.compactlySupported.comapₗ_comp`:
-  functoriality.
-* `LocallyConstant.compactlySupported.comapₗ_compactOpenIndicator`: the pullback of `1_K • m` is
-  `1_{f⁻¹(K)} • m`.
+* {forward}`LocallyConstant.compactlySupported.comapₗ_id`,
+  {forward}`LocallyConstant.compactlySupported.comapₗ_comp`: functoriality.
+* {forward}`LocallyConstant.compactlySupported.comapₗ_compactOpenIndicator`: the pullback of
+  $`1_K \cdot m` is $`1_{f^{-1}(K)} \cdot m`.
 -/
 
 public section
@@ -46,8 +52,8 @@ variable {R X Y Z M : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Topologi
   [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R M) in
-/-- **Pullback of test functions** along a cocompact map `f : X → Y`: the `R`-linear map
-`C_c^∞(Y, M) → C_c^∞(X, M)`, `g ↦ g ∘ f`. -/
+/-- *Pullback of test functions* along a cocompact map $`f : X \to Y`: the {lean}`R`-linear map
+$`C_c^{\infty}(Y, M) \to C_c^{\infty}(X, M)`, $`g \mapsto g \circ f`. -/
 noncomputable def compactlySupported.comapₗ (f : CocompactMap X Y) :
     compactlySupported R Y M →ₗ[R] compactlySupported R X M :=
   (LocallyConstant.comapₗ R f.toContinuousMap).restrict fun _ hg =>
@@ -69,8 +75,8 @@ theorem compactlySupported.comapₗ_comp (g : CocompactMap Y Z) (f : CocompactMa
       compactlySupported.comapₗ R M f ∘ₗ compactlySupported.comapₗ R M g :=
   LinearMap.ext fun _ => compactlySupported.ext fun _ => rfl
 
-/-- The pullback of the indicator `1_K • m` of a compact open set `K` along a cocompact map `f` is
-the indicator `1_{f⁻¹(K)} • m` of its preimage. -/
+/-- The pullback of the indicator $`1_K \cdot m` of a compact open set {lean}`K` along a cocompact
+map {lean}`f` is the indicator $`1_{f^{-1}(K)} \cdot m` of its preimage. -/
 @[simp]
 theorem compactlySupported.comapₗ_compactOpenIndicator [T2Space X] [T2Space Y]
     (f : CocompactMap X Y) (K : CompactOpens Y) (m : M) :

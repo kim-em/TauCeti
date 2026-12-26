@@ -12,36 +12,47 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.GroupTheory.GroupAction.Defs
 import TauCeti.Topology.Homeomorph.Semiconj
 import Mathlib.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping tori and fibering over the circle
 
-For a homeomorphism `φ : F ≃ₜ F`, the mapping torus identifies `(φ x, t + 1)` with
-`(x, t)`. The quotient model below is deliberately topological: manifold charts are separate
+For a homeomorphism $`\varphi : F \simeq_{t} F`, the mapping torus identifies $`(\varphi x, t + 1)`
+with $`(x, t)`. The quotient model below is deliberately topological: manifold charts are separate
 geometric input. Local product charts for the circle projection are constructed in
-`TauCeti.Topology.MappingTorus.LocalProduct`. `MappingTorusPresentation`
-stores the fibre and monodromy, while `FibersOverCircle` asserts that such a presentation
-exists.
+{module -checked}`TauCeti.Topology.MappingTorus.LocalProduct`.
+{forward (full := TauCeti.MappingTorusPresentation)}`MappingTorusPresentation` stores the fibre and
+monodromy, while {forward (full := TauCeti.FibersOverCircle)}`FibersOverCircle` asserts that such a
+presentation exists.
 
-Functions on the cylinder `F × ℝ` invariant under the integer action descend to the mapping torus
-through `MappingTorus.lift`, its universal property as a quotient.
+Functions on the cylinder $`F \times \mathbb{R}` invariant under the integer action descend to the
+mapping torus through {forward (full := TauCeti.MappingTorus.lift)}`MappingTorus.lift`, its
+universal property as a quotient.
 
-The quotient projection to `UnitAddCircle` records the circle coordinate of each orbit; the fibre
-over `0` is `MappingTorus.fiber`, the image of the inclusion `MappingTorus.incl`.
-The map `MappingTorus.incl` includes the fibre at height zero.  Moving once around the cylinder
-gives `MappingTorus.monodromyHomotopy`, a homotopy from this inclusion after the monodromy to the
-inclusion itself.
+The quotient projection to {name}`UnitAddCircle` records the circle coordinate of each orbit; the
+fibre over $`0` is {forward (full := TauCeti.MappingTorus.fiber)}`MappingTorus.fiber`, the image of
+the inclusion {forward (full := TauCeti.MappingTorus.incl)}`MappingTorus.incl`. The map
+{forward (full := TauCeti.MappingTorus.incl)}`MappingTorus.incl` includes the fibre at height zero.
+Moving once around the cylinder gives
+{forward (full := TauCeti.MappingTorus.monodromyHomotopy)}`MappingTorus.monodromyHomotopy`, a
+homotopy from this inclusion after the monodromy to the inclusion itself.
 
-A continuous map `g : F → G` intertwining monodromies `φ` and `ψ` induces
-`MappingTorus.map φ ψ g h : C(MappingTorus φ, MappingTorus ψ)`, acting on cylinder representatives
-by `g` in the fibre coordinate and the identity in the height coordinate. These induced maps lie
-over the circle (`MappingTorus.proj_comp_map`), restrict to `g` on the fibres at height zero
-(`MappingTorus.map_comp_incl`), and are functorial (`MappingTorus.map_id`,
-`MappingTorus.map_comp`). They are the maps needed to state naturality of constructions on mapping
-tori under commuting squares of monodromies.
+A continuous map $`g : F \to G` intertwining monodromies $`\varphi` and $`\psi` induces
+{forward (full := TauCeti.MappingTorus.map)}`MappingTorus.map` φ ψ g h, a continuous map
+C(MappingTorus φ, MappingTorus ψ) from the mapping torus of $`\varphi` to that of $`\psi`, acting on
+cylinder representatives by $`g` in the fibre coordinate and the identity in the height coordinate.
+These induced maps lie over the circle
+({forward (full := TauCeti.MappingTorus.proj_comp_map)}`MappingTorus.proj_comp_map`), restrict to
+$`g` on the fibres at height zero
+({forward (full := TauCeti.MappingTorus.map_comp_incl)}`MappingTorus.map_comp_incl`), and are
+functorial ({forward (full := TauCeti.MappingTorus.map_id)}`MappingTorus.map_id`,
+{forward (full := TauCeti.MappingTorus.map_comp)}`MappingTorus.map_comp`). They are the maps needed
+to state naturality of constructions on mapping tori under commuting squares of monodromies.
 
 The construction follows the standard mapping-torus model, e.g. Hatcher,
-*Algebraic Topology*, Section 2.2.
+_Algebraic Topology_, Section 2.2.
 -/
 
 universe u
@@ -106,7 +117,7 @@ theorem mk_vadd (φ : F ≃ₜ F) (n : ℤ) (x : F) (t : ℝ) :
   exact AddAction.orbitRel_apply.mpr ⟨n, rfl⟩
 
 /-- The quotient identifies φ x at height t + 1 with x at height t: the simp-normal form of
-`mk_vadd` at `n = 1`. -/
+{name}`mk_vadd` at $`n = 1`. -/
 @[simp]
 theorem mk_apply_add_one (φ : F ≃ₜ F) (x : F) (t : ℝ) : mk φ (φ x) (t + 1) = mk φ x t := by
   simpa using mk_vadd φ 1 x t
@@ -148,14 +159,14 @@ theorem isOpenMap_mk (φ : F ≃ₜ F) :
   rfl
 
 /-- The mapping torus of a homeomorphism of a path-connected space is path-connected, as the image
-of the path-connected cylinder `F × ℝ`. -/
+of the path-connected cylinder $`F \times \mathbb{R}`. -/
 instance pathConnectedSpace [PathConnectedSpace F] (φ : F ≃ₜ F) :
     PathConnectedSpace (MappingTorus φ) :=
   (mk_surjective φ).pathConnectedSpace (continuous_mk φ)
 
-/-- **The universal property of the mapping torus.** A function on the cylinder `F × ℝ` which is
-invariant under the integer action, `f ((φ ^ n) x, t + n) = f (x, t)`, descends to the mapping
-torus. -/
+/-- *The universal property of the mapping torus.* A function on the cylinder $`F \times \mathbb{R}`
+which is invariant under the integer action, $`f ((\varphi^n) x, t + n) = f (x, t)`, descends to the
+mapping torus. -/
 def lift {β : Sort*} (φ : F ≃ₜ F) (f : F × ℝ → β)
     (hf : ∀ (n : ℤ) (x : F) (t : ℝ), f ((φ ^ n) x, t + n) = f (x, t)) : MappingTorus φ → β :=
   letI : AddAction ℤ (F × ℝ) := MappingTorus.action φ
@@ -285,22 +296,22 @@ theorem continuous_proj (φ : F ≃ₜ F) : Continuous (proj φ) := by
     ((isQuotientMap_quotient_mk' (s := AddAction.orbitRel ℤ (F × ℝ))).continuous_iff.mpr
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd))
 
-/-- The fibre of a mapping torus over `0` in the circle. It is the image of the fibre inclusion
-`MappingTorus.incl` (`MappingTorus.range_incl`). -/
+/-- The fibre of a mapping torus over $`0` in the circle. It is the image of the fibre inclusion
+{name}`MappingTorus.incl` ({forward}`MappingTorus.range_incl`). -/
 def fiber (φ : F ≃ₜ F) : Set (MappingTorus φ) := proj φ ⁻¹' {0}
 
 @[simp]
 lemma mem_fiber_iff (φ : F ≃ₜ F) {z : MappingTorus φ} : z ∈ fiber φ ↔ proj φ z = 0 := Iff.rfl
 
-/-- The fibre over `0` is closed. -/
+/-- The fibre over $`0` is closed. -/
 theorem isClosed_fiber (φ : F ≃ₜ F) : IsClosed (fiber φ) :=
   isClosed_singleton.preimage (continuous_proj φ)
 
-/-- The fibre inclusion lands in the fibre over `0`. -/
+/-- The fibre inclusion lands in the fibre over $`0`. -/
 lemma incl_mem_fiber (φ : F ≃ₜ F) (x : F) : incl φ x ∈ fiber φ := by
   simp
 
-/-- The fibre over `0` is exactly the image of the fibre inclusion. -/
+/-- The fibre over $`0` is exactly the image of the fibre inclusion. -/
 @[simp]
 theorem range_incl (φ : F ≃ₜ F) : Set.range (incl φ) = fiber φ := by
   refine Set.Subset.antisymm (Set.range_subset_iff.2 (incl_mem_fiber φ)) fun z hz ↦ ?_

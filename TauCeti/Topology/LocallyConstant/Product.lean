@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.LocallyConstant.Algebra
 import TauCeti.Topology.LocallyConstant.Compact
 
+set_option doc.verso true
+
 /-!
 # Currying locally constant functions
 

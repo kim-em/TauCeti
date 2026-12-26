@@ -7,31 +7,41 @@ module
 
 public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity and surjectivity of pullback on locally constant functions
 
-For any continuous map `φ : C(Y, X)` with dense range, pullback `LocallyConstant.comap φ` is
-injective (`LocallyConstant.comap_injective_of_denseRange`).
+For any continuous map $`\varphi : C(Y, X)` with dense range, pullback
+{name}`LocallyConstant.comap` along $`\varphi` is injective
+({forward}`LocallyConstant.comap_injective_of_denseRange`).
 
-When `Y` is compact, surjectivity of pullback `LocallyConstant.comap φ` is controlled by whether
-every clopen subset of `Y` is the preimage of a clopen subset of `X`:
+When $`Y` is compact, surjectivity of pullback {name}`LocallyConstant.comap` along $`\varphi` is
+controlled by whether every clopen subset of $`Y` is the preimage of a clopen subset of $`X`:
 
-* `LocallyConstant.comap_injective_of_denseRange`: if `φ : C(Y, X)` has dense range, then
-  `LocallyConstant.comap φ` is injective for any target type `α`.
-* `LocallyConstant.comap_surjective_of_forall_isClopen_preimage`: if `Y` is compact and every
-  clopen subset of `Y` is the preimage under `φ` of a clopen subset of `X`, then
-  `LocallyConstant.comap φ` is surjective for any nonempty target type `α`.
-* `LocallyConstant.comap_surjective_iff_forall_isClopen_preimage`: for compact `Y` and any
-  nontrivial target type `α`, surjectivity of `LocallyConstant.comap φ` is equivalent to clopen
-  lifting along `φ`.
+* {forward}`LocallyConstant.comap_injective_of_denseRange`: if $`\varphi : C(Y, X)` has dense range,
+  then {name}`LocallyConstant.comap` along $`\varphi` is injective for any target type $`\alpha`.
+* {forward}`LocallyConstant.comap_surjective_of_forall_isClopen_preimage`: if $`Y` is compact and
+  every clopen subset of $`Y` is the preimage under $`\varphi` of a clopen subset of $`X`, then
+  {name}`LocallyConstant.comap` along $`\varphi` is surjective for any nonempty target type
+  $`\alpha`.
+* {forward}`LocallyConstant.comap_surjective_iff_forall_isClopen_preimage`: for compact $`Y` and any
+  nontrivial target type $`\alpha`, surjectivity of {name}`LocallyConstant.comap` along $`\varphi`
+  is equivalent to clopen lifting along $`\varphi`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.comapAddMonoidHom_surjective_of_isComparableRing` in
-`src/Lib/PadicComparison/Descent/TestCategory.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on surjectivity of pullback of additive monoid
+homomorphisms for comparable rings in
+[src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,8 +50,8 @@ namespace LocallyConstant
 
 variable {X Y α : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- If `φ : C(Y, X)` has dense range, then pullback along `φ` is injective on locally constant
-functions valued in any type `α`. -/
+/-- If $`\varphi : C(Y, X)` has dense range, then pullback along {lean}`φ` is injective on locally
+constant functions valued in any type {lean}`α`. -/
 theorem comap_injective_of_denseRange (φ : C(Y, X)) (hφ : DenseRange φ) :
     Function.Injective (comap φ : LocallyConstant X α → LocallyConstant Y α) :=
   let _ : TopologicalSpace α := ⊥
@@ -49,9 +59,9 @@ theorem comap_injective_of_denseRange (φ : C(Y, X)) (hφ : DenseRange φ) :
   fun g₁ g₂ h ↦ LocallyConstant.coe_injective
     (hφ.equalizer g₁.continuous g₂.continuous (congrArg DFunLike.coe h))
 
-/-- If `Y` is compact and every clopen subset of `Y` is the preimage under `φ : C(Y, X)` of a
-clopen subset of `X`, then pullback along `φ` is surjective on locally constant functions valued in
-any nonempty type `α`. -/
+/-- If {lean}`Y` is compact and every clopen subset of {lean}`Y` is the preimage under
+$`\varphi : C(Y, X)` of a clopen subset of {lean}`X`, then pullback along {lean}`φ` is surjective on
+locally constant functions valued in any nonempty type {lean}`α`. -/
 theorem comap_surjective_of_forall_isClopen_preimage [CompactSpace Y] [Nonempty α] (φ : C(Y, X))
     (hclopen : ∀ U : Set Y, IsClopen U → ∃ V : Set X, IsClopen V ∧ φ ⁻¹' V = U) :
     Function.Surjective (comap φ : LocallyConstant X α → LocallyConstant Y α) := by
@@ -87,9 +97,10 @@ theorem comap_surjective_of_forall_isClopen_preimage [CompactSpace Y] [Nonempty 
   exact hlift g.isLocallyConstant.range_finite.toFinset g
     fun y ↦ g.isLocallyConstant.range_finite.mem_toFinset.mpr ⟨y, rfl⟩
 
-/-- For a continuous map `φ : C(Y, X)` out of a compact space `Y` and any nontrivial target `α`,
-pullback along `φ` is surjective on `α`-valued locally constant functions if and only if every
-clopen subset of `Y` is the preimage under `φ` of a clopen subset of `X`. -/
+/-- For a continuous map $`\varphi : C(Y, X)` out of a compact space {lean}`Y` and any nontrivial
+target {lean}`α`, pullback along {lean}`φ` is surjective on {lean}`α`-valued locally constant
+functions if and only if every clopen subset of {lean}`Y` is the preimage under {lean}`φ` of a
+clopen subset of {lean}`X`. -/
 theorem comap_surjective_iff_forall_isClopen_preimage [CompactSpace Y] [Nontrivial α]
     (φ : C(Y, X)) :
     Function.Surjective (comap φ : LocallyConstant X α → LocallyConstant Y α) ↔

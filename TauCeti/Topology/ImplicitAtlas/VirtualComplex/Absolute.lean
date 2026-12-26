@@ -9,40 +9,45 @@ public import TauCeti.Topology.ImplicitAtlas.PartialComplex.Absolute
 public import TauCeti.Topology.ImplicitAtlas.VirtualComplex.Basic
 import Mathlib.Data.Finset.Interval
 import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute virtual cochain complex of an implicit atlas with boundary
 
-Let `𝒜` be an implicit atlas with boundary of virtual dimension `d` on `X`
-(`TauCeti.ImplicitAtlasWithBoundary`), and let `B` be a finite set of indices, with
-`m_B = dim E_B`. Its virtual cochain complex `C_vir(K rel ∂; B)`
-(`TauCeti.ImplicitAtlas.Core.virtualComplex`) is the flag total of the interval diagram of the
-relative partial complexes `R_IJ(K)`, and computes the virtual cohomology of `X` relative to its
-boundary. Pardon's **absolute virtual cochain complex** `C_vir(K; B)` is the flag total of the
-interval diagram of the absolute partial complexes `cone (i_*)_IJ(K)`
-(`TauCeti.ImplicitAtlasWithBoundary.absolutePartialVirtualDiagram`), the mapping cones of the
+Let $`\mathcal{A}` be an implicit atlas with boundary of virtual dimension $`d` on $`X`
+({name}`TauCeti.ImplicitAtlasWithBoundary`), and let $`B` be a finite set of indices, with
+$`m_B = \dim E_B`. Its virtual cochain complex $`C_{\mathrm{vir}}(K \operatorname{rel} \partial; B)`
+({name}`TauCeti.ImplicitAtlas.Core.virtualComplex`) is the flag total of the interval diagram of the
+relative partial complexes $`R_{IJ}(K)`, and computes the virtual cohomology of $`X` relative to its
+boundary. Pardon's *absolute virtual cochain complex* $`C_{\mathrm{vir}}(K; B)` is the flag total of
+the interval diagram of the absolute partial complexes $`\operatorname{cone}(i_*)_{IJ}(K)`
+({name}`TauCeti.ImplicitAtlasWithBoundary.absolutePartialVirtualDiagram`), the mapping cones of the
 inclusions of the chains on the physical boundary:
 
-`C_vir(K; B)^q = ⨁ₚ ⨁_{I₀ ⊊ ⋯ ⊊ Iₚ ⊆ B} cone (i_*)_(I₀, Iₚ)(K)^(q + p)`.
+$`C_{\mathrm{vir}}(K; B)^q = \bigoplus_p \bigoplus_{I_0 \subsetneq \cdots \subsetneq I_p \subseteq B} \operatorname{cone}(i_*)_{(I_0, I_p)}(K)^{q + p}`.
 
-As for the relative complex, the absolute partial complexes for `B` are concentrated in cochain
-degrees `q ≤ d + m_B`, so the total is formed in the chain degrees `d + m_B - q` and extended back
-to `ℤ` (`TopCat.KPresheaf.intervalDiagramTotal`).
+As for the relative complex, the absolute partial complexes for $`B` are concentrated in cochain
+degrees $`q \le d + m_B`, so the total is formed in the chain degrees $`d + m_B - q` and extended
+back to $`\mathbb{Z}` ({name}`TopCat.KPresheaf.intervalDiagramTotal`).
 
-* `TauCeti.ImplicitAtlasWithBoundary.absoluteVirtualComplex`: the K-presheaf of cochain complexes
-  `K ↦ C_vir(K; B)`.
-* `TauCeti.ImplicitAtlasWithBoundary.virtualComplexToAbsolute`: the restriction
-  `C_vir(K rel ∂; B) ⟶ C_vir(K; B)` from the relative to the absolute virtual complex, induced on
-  the totals by the restrictions `R_IJ ⟶ cone (i_*)_IJ` of Pardon's (4.2.6).
-* **Atlases without boundary.** When the thickenings `X_J`, `J ⊆ B`, have empty boundary, the
-  restriction is an isomorphism
-  (`TauCeti.ImplicitAtlasWithBoundary.isIso_virtualComplexToAbsolute_app_of_boundary_eq_empty`):
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.absoluteVirtualComplex`: the K-presheaf of cochain
+  complexes $`K \mapsto C_{\mathrm{vir}}(K; B)`.
+* {forward}`TauCeti.ImplicitAtlasWithBoundary.virtualComplexToAbsolute`: the restriction
+  $`C_{\mathrm{vir}}(K \operatorname{rel} \partial; B) \longrightarrow C_{\mathrm{vir}}(K; B)` from
+  the relative to the absolute virtual complex, induced on the totals by the restrictions
+  $`R_{IJ} \longrightarrow \operatorname{cone}(i_*)_{IJ}` of Pardon's (4.2.6).
+* *Atlases without boundary.* When the thickenings $`X_J`, $`J \subseteq B`, have empty boundary,
+  the restriction is an isomorphism
+  ({forward}`TauCeti.ImplicitAtlasWithBoundary.isIso_virtualComplexToAbsolute_app_of_boundary_eq_empty`):
   for an atlas without boundary the relative and absolute virtual complexes agree.
-* **Homotopy K-sheaf.** On a locally compact Hausdorff space, and for coefficients in which the
-  orders of the isotropy groups are units, `C_vir(−; B)` is a homotopy K-sheaf
-  (`TauCeti.ImplicitAtlasWithBoundary.isHomotopyKSheaf_absoluteVirtualComplex`), by Pardon's
-  Lemma A.8.1 (`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`), since the absolute
-  partial complexes are homotopy K-sheaves concentrated in the cochain degrees `≤ d + m_B`.
+* *Homotopy K-sheaf.* On a locally compact Hausdorff space, and for coefficients in which the orders
+  of the isotropy groups are units, $`C_{\mathrm{vir}}(-; B)` is a homotopy K-sheaf
+  ({forward}`TauCeti.ImplicitAtlasWithBoundary.isHomotopyKSheaf_absoluteVirtualComplex`), by
+  Pardon's Lemma A.8.1 ({name}`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`), since the
+  absolute partial complexes are homotopy K-sheaves concentrated in the cochain degrees
+  $`\le d + m_B`.
 
 ## References
 
@@ -77,21 +82,22 @@ variable {A : Type u} [DecidableEq A] {Γ : A → Type u} [∀ α, Group (Γ α)
 
 -- The body is exposed so that the values and restrictions are definitionally the extended totals
 -- (`absoluteVirtualComplex_obj`, `absoluteVirtualComplex_map`).
-/-- **The absolute virtual cochain complex** `C_vir(−; B)` of an implicit atlas with boundary of
-virtual dimension `d`, for a finite set `B` of indices (Pardon, Definition 4.2.6): the K-presheaf of
-cochain complexes on `X` whose value on a compact set `K` is the flag total of the interval diagram
-of absolute partial virtual complexes `cone (i_*)_IJ(K)`, `I ⊆ J ⊆ B`, with the weighted interval
-arrows. The total is formed in the chain degrees `d + m_B - q` and extended to the cochain degrees
-`q ∈ ℤ`, so that a flag of length `p` lowers the cochain degree by `p`
-(`TopCat.KPresheaf.intervalDiagramTotal`). -/
+/-- *The absolute virtual cochain complex* $`C_{\mathrm{vir}}(-; B)` of an implicit atlas with
+boundary of virtual dimension {lean}`d`, for a finite set {lean}`B` of indices (Pardon, Definition
+4.2.6): the K-presheaf of cochain complexes on {lean}`X` whose value on a compact set $`K` is the
+flag total of the interval diagram of absolute partial virtual complexes
+$`\operatorname{cone}(i_*)_{IJ}(K)`, $`I \subseteq J \subseteq B`, with the weighted interval
+arrows. The total is formed in the chain degrees $`d + m_B - q` and extended to the cochain degrees
+$`q \in \mathbb{Z}`, so that a flag of length $`p` lowers the cochain degree by $`p`
+({name}`TopCat.KPresheaf.intervalDiagramTotal`). -/
 @[expose]
 def absoluteVirtualComplex (B : Finset A) :
     TopCat.KPresheaf (CochainComplex (ModuleCat.{u} k) ℤ) (TopCat.of X) :=
   TopCat.KPresheaf.intervalDiagramTotal (𝒜.absolutePartialVirtualDiagram k hΓ B)
     (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))
 
-/-- The absolute virtual cochain complex of a compact set `K` is the total of the diagram of
-absolute partial virtual complexes of `K` in chain degrees, extended to cochain degrees. -/
+/-- The absolute virtual cochain complex of a compact set {lean}`K` is the total of the diagram of
+absolute partial virtual complexes of {lean}`K` in chain degrees, extended to cochain degrees. -/
 @[simp]
 theorem absoluteVirtualComplex_obj (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.absoluteVirtualComplex k hΓ B).obj K =
@@ -113,16 +119,17 @@ theorem absoluteVirtualComplex_map (B : Finset A) {K L : (Compacts (TopCat.of X)
 
 /-! ### The restriction from the relative to the absolute virtual complex -/
 
-/-- **The restriction from the relative to the absolute virtual complex**
-`C_vir(K rel ∂; B) ⟶ C_vir(K; B)`, the map of K-presheaves induced on the flag totals by the
-restrictions `R_IJ ⟶ cone (i_*)_IJ` of Pardon's (4.2.6), which commute with the interval
-arrows. -/
+/-- *The restriction from the relative to the absolute virtual complex*
+$`C_{\mathrm{vir}}(K \operatorname{rel} \partial; B) \longrightarrow C_{\mathrm{vir}}(K; B)`, the
+map of K-presheaves induced on the flag totals by the restrictions
+$`R_{IJ} \longrightarrow \operatorname{cone}(i_*)_{IJ}` of Pardon's (4.2.6), which commute with the
+interval arrows. -/
 def virtualComplexToAbsolute (B : Finset A) :
     𝒜.virtualComplex k hΓ d B ⟶ 𝒜.absoluteVirtualComplex k hΓ B :=
   TopCat.KPresheaf.intervalDiagramTotalMap _ (𝒜.partialVirtualDiagramToAbsolute k hΓ B)
 
-/-- On a compact set `K`, the restriction from the relative to the absolute virtual complex is the
-map of extended totals induced by the restrictions of the partial complexes of `K`. -/
+/-- On a compact set {lean}`K`, the restriction from the relative to the absolute virtual complex is
+the map of extended totals induced by the restrictions of the partial complexes of {lean}`K`. -/
 theorem virtualComplexToAbsolute_app (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplexToAbsolute k hΓ B).app K =
       HomologicalComplex.extendMap
@@ -131,11 +138,13 @@ theorem virtualComplexToAbsolute_app (B : Finset A) (K : (Compacts (TopCat.of X)
         (ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))) :=
   TopCat.KPresheaf.intervalDiagramTotalMap_app _ _ K
 
-/-- **For an empty boundary the relative and absolute virtual complexes agree.** If the boundaries
-`∂X_J` of the thickenings vanish for all `J ⊆ B`, as for an implicit atlas without boundary, the
-restriction `C_vir(K rel ∂; B) ⟶ C_vir(K; B)` is an isomorphism on every compact set `K`, since
-every restriction `R_IJ(K) ⟶ cone (i_*)_IJ(K)` is
-(`isIso_partialVirtualComplexToAbsolute_app_of_boundary_eq_empty`). -/
+/-- *For an empty boundary the relative and absolute virtual complexes agree.* If the boundaries
+$`\partial X_J` of the thickenings vanish for all $`J \subseteq B`, as for an implicit atlas without
+boundary, the restriction
+$`C_{\mathrm{vir}}(K \operatorname{rel} \partial; B) \longrightarrow C_{\mathrm{vir}}(K; B)` is an
+isomorphism on every compact set {lean}`K`, since every restriction
+$`R_{IJ}(K) \longrightarrow \operatorname{cone}(i_*)_{IJ}(K)` is
+({name}`isIso_partialVirtualComplexToAbsolute_app_of_boundary_eq_empty`). -/
 theorem isIso_virtualComplexToAbsolute_app_of_boundary_eq_empty (B : Finset A)
     (hB : ∀ J ⊆ B, 𝒜.boundary J = ∅) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     IsIso ((𝒜.virtualComplexToAbsolute k hΓ B).app K) :=
@@ -147,13 +156,13 @@ theorem isIso_virtualComplexToAbsolute_app_of_boundary_eq_empty (B : Finset A)
 /-! ### The absolute virtual complex is a homotopy K-sheaf -/
 
 include hΓ in
-/-- **The absolute virtual cochain complex is a homotopy K-sheaf** (Pardon, Lemma A.8.1). For an
+/-- *The absolute virtual cochain complex is a homotopy K-sheaf* (Pardon, Lemma A.8.1). For an
 implicit atlas with boundary on a locally compact Hausdorff space and coefficients in a commutative
 ring in which the orders of the isotropy groups are units, the absolute virtual cochain complex
-`K ↦ C_vir(K; B)` of a finite set `B` of indices is a homotopy K-sheaf: it is the flag total of the
-interval diagram of the absolute partial virtual complexes, which are homotopy K-sheaves
-(`isHomotopyKSheaf_absolutePartialVirtualComplex`) concentrated in the cochain degrees
-`≤ d + m_B`, as mapping cones of complexes that are. -/
+$`K \mapsto C_{\mathrm{vir}}(K; B)` of a finite set {lean}`B` of indices is a homotopy K-sheaf: it
+is the flag total of the interval diagram of the absolute partial virtual complexes, which are
+homotopy K-sheaves ({name}`isHomotopyKSheaf_absolutePartialVirtualComplex`) concentrated in the
+cochain degrees $`\le d + m_B`, as mapping cones of complexes that are. -/
 theorem isHomotopyKSheaf_absoluteVirtualComplex [T2Space X] [LocallyCompactSpace X]
     (B : Finset A) : (𝒜.absoluteVirtualComplex k hΓ B).IsHomotopyKSheaf := by
   refine TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal _ _

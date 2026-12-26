@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions for open partial homeomorphisms
@@ -14,41 +17,47 @@ An open partial homeomorphism restricts to a chart on a subtype when membership 
 detected by a parametrized coordinate slice. This file packages that topological construction;
 zero-slice subgroup charts use it after translating an ambient chart. Continuous maps that are
 inverse on open sets also give an open partial homeomorphism on their mutual restrictions
-(`ContinuousOn.toOpenPartialHomeomorph`). Composing with an open partial homeomorphism preserves
-open embeddings whose ranges lie in its source (`OpenPartialHomeomorph.isOpenEmbedding_comp`).
-An open embedding of a nonempty open subset extends to an open partial homeomorphism with that
-source (`OpenPartialHomeomorph.exists_source_eq_of_isOpenEmbedding`); a homeomorphism of nonempty
+({forward}`ContinuousOn.toOpenPartialHomeomorph`). Composing with an open partial homeomorphism
+preserves open embeddings whose ranges lie in its source
+({forward}`OpenPartialHomeomorph.isOpenEmbedding_comp`). An open embedding of a nonempty open subset
+extends to an open partial homeomorphism with that source
+({forward}`OpenPartialHomeomorph.exists_source_eq_of_isOpenEmbedding`); a homeomorphism of nonempty
 open subsets extends to one with that source and target
-(`OpenPartialHomeomorph.exists_source_eq_target_eq_of_homeomorph`).
-Finite products of open partial homeomorphisms commute with inverses and composition
-(`OpenPartialHomeomorph.pi_symm`, `OpenPartialHomeomorph.pi_trans`), as for partial equivalences.
+({forward}`OpenPartialHomeomorph.exists_source_eq_target_eq_of_homeomorph`). Finite products of open
+partial homeomorphisms commute with inverses and composition
+({forward}`OpenPartialHomeomorph.pi_symm`, {forward}`OpenPartialHomeomorph.pi_trans`), as for
+partial equivalences.
 
 ## Main definitions
 
-* `ContinuousOn.toOpenPartialHomeomorph` constructs an open partial homeomorphism from continuous
-  maps inverse on their mutual restrictions.
+* {forward}`ContinuousOn.toOpenPartialHomeomorph` constructs an open partial homeomorphism from
+  continuous maps inverse on their mutual restrictions.
 
-* `OpenPartialHomeomorph.subtypeCoord` restricts an open partial homeomorphism to a subtype and
-  reads its coordinates through a retraction onto the parametrized slice.
+* {forward}`OpenPartialHomeomorph.subtypeCoord` restricts an open partial homeomorphism to a subtype
+  and reads its coordinates through a retraction onto the parametrized slice.
 
-* `OpenPartialHomeomorph.slice` restricts an open partial homeomorphism of products `P × X` and
-  `P × Y` that preserves the first coordinate to the slice over one point of `P`.
+* {forward}`OpenPartialHomeomorph.slice` restricts an open partial homeomorphism of products
+  $`P \times X` and $`P \times Y` that preserves the first coordinate to the slice over one point of
+  $`P`.
 
-* `OpenPartialHomeomorph.subtypeFst` restricts an open partial homeomorphism with values in a
-  product `Y × W` to the subtype it reads as `t × W`, for a subset `t` of the first factor.
+* {forward}`OpenPartialHomeomorph.subtypeFst` restricts an open partial homeomorphism with values in
+  a product $`Y \times W` to the subtype it reads as $`t \times W`, for a subset $`t` of the first
+  factor.
 
-* `OpenPartialHomeomorph.subtypeProd` combines open partial homeomorphisms of subspaces `s` of `X`
-  and `t` of `Y` into one of the subspace `s ×ˢ t` of `X × Y`.
+* {forward}`OpenPartialHomeomorph.subtypeProd` combines open partial homeomorphisms of subspaces
+  $`s` of $`X` and $`t` of $`Y` into one of the subspace {forward_lean}`s ×ˢ t` of $`X \times Y`.
 
-* `Homeomorph.liftCodTransition` lifts an open partial homeomorphism of `Y` along a homeomorphism
-  `L : X ≃ₜ Y × Z` by acting as the identity on `Z`.
+* {forward}`Homeomorph.liftCodTransition` lifts an open partial homeomorphism of $`Y` along a
+  homeomorphism $`L : X \simeq_{t} Y \times Z` by acting as the identity on $`Z`.
 
 ## References
 
 This construction abstracts the concrete subtype charts in the following Tau Ceti formalizations:
 
-* `boundaryChart` in `TauCeti/Geometry/Manifold/Boundary/OfHomeomorph.lean`.
-* `TauCeti.levelSetChart` in `TauCeti/Analysis/Fredholm/LevelSet/Basic.lean`.
+* {name (scope := "TauCeti.Geometry.Manifold.Boundary.OfHomeomorph")}`TauCeti.boundaryChart` in
+  {module -checked}`TauCeti.Geometry.Manifold.Boundary.OfHomeomorph`.
+* {name (scope := "TauCeti.Analysis.Fredholm.LevelSet.Basic")}`TauCeti.levelSetChart` in
+  {module -checked}`TauCeti.Analysis.Fredholm.LevelSet.Basic`.
 -/
 
 public section
@@ -68,9 +77,9 @@ theorem isOpenEmbedding_comp (e : OpenPartialHomeomorph X Y) {g : Z → X}
     .of_isEmbedding_isOpenMap (hg.isEmbedding.codRestrict _ _) (hg.isOpenMap.codRestrict _)
   simpa only [Set.domRestrict_comp_codRestrict] using e.isOpenEmbedding_restrict.comp hgc
 
-/-- An open embedding of a nonempty open subset `U` of `X` into `Y` is the restriction of an open
-partial homeomorphism of `X` into `Y` with source `U`, obtained from
-`OpenPartialHomeomorph.liftOpenEmbedding`. -/
+/-- An open embedding of a nonempty open subset {lean}`U` of {lean}`X` into {lean}`Y` is the
+restriction of an open partial homeomorphism of {lean}`X` into {lean}`Y` with source {lean}`U`,
+obtained from {name}`OpenPartialHomeomorph.liftOpenEmbedding`. -/
 theorem exists_source_eq_of_isOpenEmbedding {U : Set X} (hU : IsOpen U) {g : U → Y}
     (hg : IsOpenEmbedding g) (x : U) :
     ∃ c : OpenPartialHomeomorph X Y, c.source = U ∧ ∀ y : U, c y = g y := by
@@ -79,8 +88,8 @@ theorem exists_source_eq_of_isOpenEmbedding {U : Set X} (hU : IsOpen U) {g : U �
   have hi := hU.isOpenEmbedding_subtypeVal
   exact ⟨(hg.toOpenPartialHomeomorph g).liftOpenEmbedding hi, by simp, fun y ↦ by simp⟩
 
-/-- A homeomorphism between nonempty open subsets `U` of `X` and `V` of `Y` is the restriction of an
-open partial homeomorphism with source `U` and target `V`. -/
+/-- A homeomorphism between nonempty open subsets {lean}`U` of {lean}`X` and {lean}`V` of {lean}`Y`
+is the restriction of an open partial homeomorphism with source {lean}`U` and target {lean}`V`. -/
 theorem exists_source_eq_target_eq_of_homeomorph {U : Set X} {V : Set Y} (hU : IsOpen U)
     (hV : IsOpen V) (e : U ≃ₜ V) (x : U) :
     ∃ c : OpenPartialHomeomorph X Y, c.source = U ∧ c.target = V ∧ ∀ y : U, c y = e y := by
@@ -94,12 +103,12 @@ open scoped Classical in
 /-- Restrict an open partial homeomorphism to a subtype represented by a parametrized coordinate
 slice.
 
-The map `ι : Z → Y` parametrizes the slice and `π : Y → Z` reads its coordinates. The hypotheses
-say that ambient inverse images of slice points belong to `s`, that points of `s` visible in the
-source lie on the slice, and that `π` is a left inverse of `ι` wherever the slice meets the target.
-Only continuity of `π` where the parametrized slice meets the target is needed. Outside the target,
-the inverse uses the canonical choice supplied by `Nonempty s`; its value there is irrelevant to an
-open partial homeomorphism. -/
+The map $`\iota : Z \to Y` parametrizes the slice and $`\pi : Y \to Z` reads its coordinates. The
+hypotheses say that ambient inverse images of slice points belong to {lean}`s`, that points of
+{lean}`s` visible in the source lie on the slice, and that {lean}`π` is a left inverse of {lean}`ι`
+wherever the slice meets the target. Only continuity of {lean}`π` where the parametrized slice meets
+the target is needed. Outside the target, the inverse uses the canonical choice supplied by
+{lean}`Nonempty s`; its value there is irrelevant to an open partial homeomorphism. -/
 noncomputable def subtypeCoord (e : OpenPartialHomeomorph X Y) (s : Set X) (hs : Nonempty s)
     (ι : Z → Y) (π : Y → Z)
     (hι : ∀ {z}, ι z ∈ e.target → e.symm (ι z) ∈ s)
@@ -143,24 +152,24 @@ variable (e : OpenPartialHomeomorph X Y) (s : Set X) (hs : Nonempty s) (ι : Z �
   (hπι : Set.LeftInvOn π ι (ι ⁻¹' e.target)) (hιc : Continuous ι)
   (hπc : ContinuousOn π (e.target ∩ Set.range ι))
 
-/-- The source of `subtypeCoord` is the part of the subtype in the ambient source. -/
+/-- The source of {name}`subtypeCoord` is the part of the subtype in the ambient source. -/
 @[simp]
 theorem subtypeCoord_source :
     (e.subtypeCoord s hs ι π hι hslice hπι hιc hπc).source = Subtype.val ⁻¹' e.source := (rfl)
 
-/-- The target of `subtypeCoord` is the preimage of the ambient target under the slice
+/-- The target of {name}`subtypeCoord` is the preimage of the ambient target under the slice
 parametrization. -/
 @[simp]
 theorem subtypeCoord_target :
     (e.subtypeCoord s hs ι π hι hslice hπι hιc hπc).target = ι ⁻¹' e.target := (rfl)
 
-/-- `subtypeCoord` reads a subtype point using the ambient map followed by the coordinate
+/-- {name}`subtypeCoord` reads a subtype point using the ambient map followed by the coordinate
 retraction. -/
 @[simp]
 theorem subtypeCoord_apply (x : s) :
     e.subtypeCoord s hs ι π hι hslice hπι hιc hπc x = π (e x.val) := (rfl)
 
-/-- On its source, `subtypeCoord` recovers the ambient coordinate after applying the slice
+/-- On its source, {name}`subtypeCoord` recovers the ambient coordinate after applying the slice
 parametrization. -/
 theorem subtypeCoord_parametrization_apply {x : s}
     (hx : x ∈ (e.subtypeCoord s hs ι π hι hslice hπι hιc hπc).source) :
@@ -168,7 +177,7 @@ theorem subtypeCoord_parametrization_apply {x : s}
   rw [subtypeCoord_apply]
   exact hslice (by simpa only [subtypeCoord_source, Set.mem_preimage] using hx) x.property
 
-/-- On its target, the inverse of `subtypeCoord` is the ambient inverse evaluated on the
+/-- On its target, the inverse of {name}`subtypeCoord` is the ambient inverse evaluated on the
 parametrized slice. -/
 @[simp]
 theorem coe_subtypeCoord_symm_apply {z : Z} (hz : ι z ∈ e.target) :
@@ -183,7 +192,8 @@ variable {W : Type*} [TopologicalSpace W] (e : OpenPartialHomeomorph X (Y × W))
   {t : Set Y} (h : ∀ x ∈ e.source, x ∈ s ↔ (e x).1 ∈ t)
 
 include h in
-/-- On the target of `e`, the inverse of `e` sends the part of `t × W` into `s`. -/
+/-- On the target of {lean}`e`, the inverse of {lean}`e` sends the part of $`t \times W` into
+{lean}`s`. -/
 private theorem symm_prodMap_mem_of_mem_target {z : t × W}
     (hz : Prod.map Subtype.val id z ∈ e.target) : e.symm (Prod.map Subtype.val id z) ∈ s :=
   (h _ (e.map_target hz)).2 (by rw [e.right_inv hz]; exact z.1.property)
@@ -192,7 +202,7 @@ variable [Nonempty t]
 
 include h in
 open Classical in
-/-- On the source of `e`, a point of `s` is read in `t × W` without moving it. -/
+/-- On the source of {lean}`e`, a point of {lean}`s` is read in $`t \times W` without moving it. -/
 private theorem prodMap_dite_eq {x : X} (hx : x ∈ e.source) (hxs : x ∈ s) :
     Prod.map Subtype.val id
       (if hp : (e x).1 ∈ t then (⟨(e x).1, hp⟩ : t) else Classical.arbitrary t, (e x).2) = e x := by
@@ -201,9 +211,10 @@ private theorem prodMap_dite_eq {x : X} (hx : x ∈ e.source) (hxs : x ∈ s) :
 variable [Nonempty s]
 
 open Classical in
-/-- An open partial homeomorphism `e` of `X` with values in `Y × W` restricts to one of a nonempty
-subset `s` of `X` with values in `t × W`, for a nonempty subset `t` of `Y`, when, on the source of
-`e`, a point lies in `s` exactly when its first coordinate lies in `t`. -/
+/-- An open partial homeomorphism {lean}`e` of {lean}`X` with values in $`Y \times W` restricts to
+one of a nonempty subset {lean}`s` of {lean}`X` with values in $`t \times W`, for a nonempty subset
+{lean}`t` of {lean}`Y`, when, on the source of {lean}`e`, a point lies in {lean}`s` exactly when its
+first coordinate lies in {lean}`t`. -/
 noncomputable def subtypeFst : OpenPartialHomeomorph s (t × W) :=
   e.subtypeCoord s inferInstance (Prod.map Subtype.val id)
     (fun p ↦ (if hp : p.1 ∈ t then ⟨p.1, hp⟩ else Classical.arbitrary t, p.2))
@@ -218,29 +229,29 @@ noncomputable def subtypeFst : OpenPartialHomeomorph s (t × W) :=
       obtain ⟨z, rfl⟩ := hp.2
       simp)
 
-/-- The source of `subtypeFst` is the part of `s` in the source of `e`. -/
+/-- The source of {name}`subtypeFst` is the part of {lean}`s` in the source of {lean}`e`. -/
 @[simp]
 theorem subtypeFst_source : (e.subtypeFst h).source = Subtype.val ⁻¹' e.source :=
   (rfl)
 
-/-- The target of `subtypeFst` is the part of `t × W` in the target of `e`. -/
+/-- The target of {name}`subtypeFst` is the part of $`t \times W` in the target of {lean}`e`. -/
 @[simp]
 theorem subtypeFst_target :
     (e.subtypeFst h).target = Prod.map Subtype.val id ⁻¹' e.target :=
   (rfl)
 
-/-- On the source of `e`, `subtypeFst` reads a point of `s` through `e`. -/
+/-- On the source of {lean}`e`, {name}`subtypeFst` reads a point of {lean}`s` through {lean}`e`. -/
 theorem subtypeFst_apply {y : s} (hy : (y : X) ∈ e.source) :
     e.subtypeFst h y = (⟨(e y).1, (h _ hy).1 y.property⟩, (e y).2) := by
   rw [subtypeFst, subtypeCoord_apply]
   simp [(h _ hy).1 y.property]
 
-/-- The second coordinate of `subtypeFst` is that of `e`. -/
+/-- The second coordinate of {name}`subtypeFst` is that of {lean}`e`. -/
 @[simp]
 theorem snd_subtypeFst_apply (y : s) : (e.subtypeFst h y).2 = (e y).2 :=
   (rfl)
 
-/-- On its target, the inverse of `subtypeFst` is the inverse of `e`. -/
+/-- On its target, the inverse of {name}`subtypeFst` is the inverse of {lean}`e`. -/
 @[simp]
 theorem coe_subtypeFst_symm_apply {z : t × W} (hz : Prod.map Subtype.val id z ∈ e.target) :
     ((e.subtypeFst h).symm z : X) = e.symm (Prod.map Subtype.val id z) := by
@@ -249,8 +260,8 @@ theorem coe_subtypeFst_symm_apply {z : t × W} (hz : Prod.map Subtype.val id z �
 
 variable (c : OpenPartialHomeomorph t Z)
 
-/-- The source of `subtypeFst` composed with a chart `c` of the first factor is the part of `s` in
-the source of `e` whose first coordinate `c` reads. -/
+/-- The source of {name}`subtypeFst` composed with a chart {lean}`c` of the first factor is the part
+of {lean}`s` in the source of {lean}`e` whose first coordinate {lean}`c` reads. -/
 theorem mem_subtypeFst_trans_prod_refl_source {y : s} :
     y ∈ ((e.subtypeFst h).trans (c.prod (OpenPartialHomeomorph.refl W))).source ↔
       ∃ hy : (y : X) ∈ e.source, (⟨(e y).1, (h _ hy).1 y.property⟩ : t) ∈ c.source := by
@@ -260,8 +271,8 @@ theorem mem_subtypeFst_trans_prod_refl_source {y : s} :
   · rwa [subtypeFst_apply _ _ hy] at hc
   · rwa [subtypeFst_apply _ _ hy]
 
-/-- `subtypeFst` composed with a chart `c` of the first factor reads a point through `e` and then
-`c` in the first factor. -/
+/-- {name}`subtypeFst` composed with a chart {lean}`c` of the first factor reads a point through
+{lean}`e` and then {lean}`c` in the first factor. -/
 theorem subtypeFst_trans_prod_refl_apply {y : s} (hy : (y : X) ∈ e.source) :
     (e.subtypeFst h).trans (c.prod (OpenPartialHomeomorph.refl W)) y =
       (c ⟨(e y).1, (h _ hy).1 y.property⟩, (e y).2) := by
@@ -275,14 +286,15 @@ section SubtypeProd
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {s : Set X} {t : Set Y}
   (e : OpenPartialHomeomorph s M) (f : OpenPartialHomeomorph t N)
 
-/-- Open partial homeomorphisms `e` of a subspace `s` of `X` and `f` of a subspace `t` of `Y`
-combine into an open partial homeomorphism of the subspace `s ×ˢ t` of `X × Y` with values in
-`M × N`, reading the two coordinates of a point through `e` and `f`. -/
+/-- Open partial homeomorphisms {lean}`e` of a subspace {lean}`s` of {lean}`X` and {lean}`f` of a
+subspace {lean}`t` of {lean}`Y` combine into an open partial homeomorphism of the subspace
+{lean}`s ×ˢ t` of $`X \times Y` with values in $`M \times N`, reading the two coordinates of a point
+through {lean}`e` and {lean}`f`. -/
 def subtypeProd : OpenPartialHomeomorph (s ×ˢ t : Set (X × Y)) (M × N) :=
   (Homeomorph.Set.prod s t).toOpenPartialHomeomorph.trans (e.prod f)
 
-/-- A point of `s ×ˢ t` lies in the source of `subtypeProd` when its coordinates lie in the sources
-of the two factors. -/
+/-- A point of {lean}`s ×ˢ t` lies in the source of {name}`subtypeProd` when its coordinates lie in
+the sources of the two factors. -/
 @[simp]
 theorem mem_subtypeProd_source {y : (s ×ˢ t : Set (X × Y))} :
     y ∈ (e.subtypeProd f).source ↔
@@ -291,19 +303,20 @@ theorem mem_subtypeProd_source {y : (s ×ˢ t : Set (X × Y))} :
   -- so it is instantiated at `y`.
   simp [subtypeProd, Homeomorph.Set.prod_apply s t y]
 
-/-- `subtypeProd` reads the two coordinates of a point of `s ×ˢ t` through `e` and `f`. -/
+/-- {name}`subtypeProd` reads the two coordinates of a point of {lean}`s ×ˢ t` through {lean}`e` and
+{lean}`f`. -/
 @[simp]
 theorem subtypeProd_apply (y : (s ×ˢ t : Set (X × Y))) :
     e.subtypeProd f y = (e ⟨y.val.1, y.property.1⟩, f ⟨y.val.2, y.property.2⟩) := by
   simp [subtypeProd, Homeomorph.Set.prod_apply s t y]
 
-/-- The target of `subtypeProd` is the product of the targets of the two factors. -/
+/-- The target of {name}`subtypeProd` is the product of the targets of the two factors. -/
 @[simp]
 theorem subtypeProd_target : (e.subtypeProd f).target = e.target ×ˢ f.target := by
   simp [subtypeProd]
 
-/-- The inverse of `subtypeProd` reads the two coordinates of a point of `M × N` through the
-inverses of `e` and `f`. -/
+/-- The inverse of {name}`subtypeProd` reads the two coordinates of a point of $`M \times N` through
+the inverses of {lean}`e` and {lean}`f`. -/
 @[simp]
 theorem coe_subtypeProd_symm_apply (z : M × N) :
     ((e.subtypeProd f).symm z : X × Y) = ((e.symm z.1 : X), (f.symm z.2 : Y)) := by
@@ -344,10 +357,10 @@ its inverse preserves it on the target. -/
 theorem fst_symm_of_fst_eq {q : P × Y} (hq : q ∈ e.target) : (e.symm q).1 = q.1 := by
   rw [← he _ (e.map_target hq), e.right_inv hq]
 
-/-- The slice at `s` of an open partial homeomorphism of products that preserves the first
-coordinate on its source (hence also its inverse on the target, `fst_symm_of_fst_eq`):
-`x ↦ (e (s, x)).2`, with inverse `y ↦ (e⁻¹ (s, y)).2`, from
-`{x | (s, x) ∈ e.source}` onto `{y | (s, y) ∈ e.target}`. -/
+/-- The slice at {lean}`s` of an open partial homeomorphism of products that preserves the first
+coordinate on its source (hence also its inverse on the target, {name}`fst_symm_of_fst_eq`):
+{lean}`fun x ↦ (e (s, x)).2`, with inverse $`y \mapsto (e^{-1}(s, y))_2`, from
+{lean}`{x | (s, x) ∈ e.source}` onto {lean}`{y | (s, y) ∈ e.target}`. -/
 def slice : OpenPartialHomeomorph X Y where
   toFun x := (e (s, x)).2
   invFun y := (e.symm (s, y)).2
@@ -374,21 +387,21 @@ def slice : OpenPartialHomeomorph X Y where
   continuousOn_invFun := continuous_snd.comp_continuousOn
     (e.continuousOn_symm.comp (Continuous.prodMk_right s).continuousOn fun _ hy ↦ hy)
 
-/-- The slice evaluates as the second component of `e` at `(s, x)`. -/
+/-- The slice evaluates as the second component of {lean}`e` at $`(s, x)`. -/
 @[simp]
 theorem slice_apply (x : X) : e.slice he s x = (e (s, x)).2 := by
   rfl
 
-/-- The inverse of the slice evaluates as the second component of `e⁻¹` at `(s, y)`. -/
+/-- The inverse of the slice evaluates as the second component of $`e^{-1}` at $`(s, y)`. -/
 @[simp]
 theorem slice_symm_apply (y : Y) : (e.slice he s).symm y = (e.symm (s, y)).2 := by
   rfl
 
-/-- As a function, the slice is the second component of `e` along `x ↦ (s, x)`. -/
+/-- As a function, the slice is the second component of {lean}`e` along $`x \mapsto (s, x)`. -/
 theorem coe_slice : (e.slice he s : X → Y) = fun x ↦ (e (s, x)).2 := (rfl)
 
-/-- As a function, the inverse of the slice is the second component of `e⁻¹` along
-`y ↦ (s, y)`. -/
+/-- As a function, the inverse of the slice is the second component of $`e^{-1}` along
+$`y \mapsto (s, y)`. -/
 theorem coe_slice_symm : ((e.slice he s).symm : Y → X) = fun y ↦ (e.symm (s, y)).2 := (rfl)
 
 /-- The source of the slice is the slice of the source. -/
@@ -429,22 +442,24 @@ def toOpenPartialHomeomorph : OpenPartialHomeomorph X Y where
   continuousOn_toFun := hf.mono inter_subset_left
   continuousOn_invFun := hg.mono inter_subset_left
 
-/-- The forward map of `toOpenPartialHomeomorph` is the given map. -/
+/-- The forward map of {name}`toOpenPartialHomeomorph` is the given map. -/
 @[simp]
 theorem coe_toOpenPartialHomeomorph :
     ⇑(hf.toOpenPartialHomeomorph hg hU hV hgf hfg) = f := (rfl)
 
-/-- The inverse map of `toOpenPartialHomeomorph` is the given inverse. -/
+/-- The inverse map of {name}`toOpenPartialHomeomorph` is the given inverse. -/
 @[simp]
 theorem coe_toOpenPartialHomeomorph_symm :
     ⇑(hf.toOpenPartialHomeomorph hg hU hV hgf hfg).symm = g := (rfl)
 
-/-- The source of `toOpenPartialHomeomorph` consists of points of `U` mapped into `V`. -/
+/-- The source of {name}`toOpenPartialHomeomorph` consists of points of {lean}`U` mapped into
+{lean}`V`. -/
 @[simp]
 theorem toOpenPartialHomeomorph_source :
     (hf.toOpenPartialHomeomorph hg hU hV hgf hfg).source = U ∩ f ⁻¹' V := (rfl)
 
-/-- The target of `toOpenPartialHomeomorph` consists of points of `V` mapped into `U`. -/
+/-- The target of {name}`toOpenPartialHomeomorph` consists of points of {lean}`V` mapped into
+{lean}`U`. -/
 @[simp]
 theorem toOpenPartialHomeomorph_target :
     (hf.toOpenPartialHomeomorph hg hU hV hgf hfg).target = V ∩ g ⁻¹' U := (rfl)
@@ -457,30 +472,30 @@ section LiftCodTransition
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- Lift a partial homeomorphism `σ` of `Y` along a homeomorphism `L : X ≃ₜ Y × Z` by acting as
-the identity on `Z`. -/
+/-- Lift a partial homeomorphism {lean}`σ` of {lean}`Y` along a homeomorphism {lean}`L : X ≃ₜ Y × Z`
+by acting as the identity on {lean}`Z`. -/
 def liftCodTransition (L : X ≃ₜ Y × Z) (σ : OpenPartialHomeomorph Y Y) :
     OpenPartialHomeomorph X X :=
   (L.transOpenPartialHomeomorph
     (σ.prod (OpenPartialHomeomorph.refl Z))).transHomeomorph L.symm
 
-/-- A point `u` lies in `(L.liftCodTransition σ).source` if and only if `(L u).1` lies in
-`σ.source`. -/
+/-- A point {lean}`u` lies in {lean}`(L.liftCodTransition σ).source` if and only if {lean}`(L u).1`
+lies in {lean}`σ.source`. -/
 @[simp]
 theorem mem_liftCodTransition_source_iff (L : X ≃ₜ Y × Z)
     (σ : OpenPartialHomeomorph Y Y) (u : X) :
     u ∈ (L.liftCodTransition σ).source ↔ (L u).1 ∈ σ.source := by
   simp [liftCodTransition]
 
-/-- A point `u` lies in `(L.liftCodTransition σ).target` if and only if `(L u).1` lies in
-`σ.target`. -/
+/-- A point {lean}`u` lies in {lean}`(L.liftCodTransition σ).target` if and only if {lean}`(L u).1`
+lies in {lean}`σ.target`. -/
 @[simp]
 theorem mem_liftCodTransition_target_iff (L : X ≃ₜ Y × Z)
     (σ : OpenPartialHomeomorph Y Y) (u : X) :
     u ∈ (L.liftCodTransition σ).target ↔ (L u).1 ∈ σ.target := by
   simp [liftCodTransition]
 
-/-- The inverse of `L.liftCodTransition σ` is `L.liftCodTransition σ.symm`. -/
+/-- The inverse of {lean}`L.liftCodTransition σ` is {lean}`L.liftCodTransition σ.symm`. -/
 @[simp]
 theorem liftCodTransition_symm (L : X ≃ₜ Y × Z) (σ : OpenPartialHomeomorph Y Y) :
     (L.liftCodTransition σ).symm = L.liftCodTransition σ.symm := by
@@ -489,13 +504,15 @@ theorem liftCodTransition_symm (L : X ≃ₜ Y × Z) (σ : OpenPartialHomeomorph
   ext u
   simp [mem_liftCodTransition_source_iff, mem_liftCodTransition_target_iff]
 
-/-- Application formula for `L.liftCodTransition` in terms of `L`, `σ`, and `L.symm`. -/
+/-- Application formula for {lean}`L.liftCodTransition` in terms of {lean}`L`, {lean}`σ`, and
+{lean}`L.symm`. -/
 @[simp]
 theorem liftCodTransition_apply (L : X ≃ₜ Y × Z) (σ : OpenPartialHomeomorph Y Y) (u : X) :
     L.liftCodTransition σ u = L.symm (σ (L u).1, (L u).2) := by
   simp [liftCodTransition]
 
-/-- Applying `L` to `L.liftCodTransition σ u` gives `σ (L u).1` in the first component. -/
+/-- Applying {lean}`L` to {lean}`L.liftCodTransition σ u` gives {lean}`σ (L u).1` in the first
+component. -/
 theorem liftCodTransition_apply_fst (L : X ≃ₜ Y × Z) (σ : OpenPartialHomeomorph Y Y) (u : X) :
     (L (L.liftCodTransition σ u)).1 = σ (L u).1 := by
   simp

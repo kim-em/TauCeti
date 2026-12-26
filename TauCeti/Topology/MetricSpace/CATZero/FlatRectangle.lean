@@ -6,29 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.CATZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat rectangles in CAT(0) spaces
 
-Let `γ` be a geodesic segment from `x` to `u` and `η` a geodesic segment from `y` to `v` in a
-CAT(0) pseudometric space. Opposite sides of the quadrilateral `x u v y` are equal,
-`d(x, y) = d(u, v) = δ` and `d(x, u) = d(y, v) = h`, and both diagonals satisfy Pythagoras's
-relation, `d(x, v)² = d(y, u)² = δ² + h²`. Then the two segments span a flat Euclidean rectangle:
-`d(γ s, η t)² = δ² + (s - t)² h²` for all `s, t ∈ [0, 1]`.
+Let $`\gamma` be a geodesic segment from $`x` to $`u` and $`\eta` a geodesic segment from $`y` to
+$`v` in a CAT(0) pseudometric space. Opposite sides of the quadrilateral $`x u v y` are equal,
+$`d(x, y) = d(u, v) = \delta` and $`d(x, u) = d(y, v) = h`, and both diagonals satisfy Pythagoras's
+relation, $`d(x, v)^2 = d(y, u)^2 = \delta^2 + h^2`. Then the two segments span a flat Euclidean
+rectangle: $`d(\gamma s, \eta t)^2 = \delta^2 + (s - t)^2 h^2` for all $`s, t \in [0, 1]`.
 
 Under these hypotheses Reshetnyak's quadruple inequality
-`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` is an equality for `(x, u, v, y)`. In a CAT(0)
-space such an equality passes to the quadrilateral `(x, γ a, η c, y)` for all `a, c ∈ [0, 1]`;
-the proof uses this step for the rectangle.
+{name}`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` is an equality for $`(x, u, v, y)`. In a
+CAT(0) space such an equality passes to the quadrilateral $`(x, \gamma a, \eta c, y)` for all
+$`a, c \in [0, 1]`; the proof uses this step for the rectangle.
 
 ## Main statements
 
-* `TauCeti.IsGeodesicSegment.dist_sq_eq_of_isCATZeroSpace`: the flat rectangle theorem,
-  `d(γ s, η t)² = d(x, y)² + (s - t)² d(x, u)²` for `s, t ∈ [0, 1]`.
+* {forward}`TauCeti.IsGeodesicSegment.dist_sq_eq_of_isCATZeroSpace`: the flat rectangle theorem,
+  $`d(\gamma s, \eta t)^2 = d(x, y)^2 + (s - t)^2 d(x, u)^2` for $`s, t \in [0, 1]`.
 
 ## References
 
-* S. R. B. Poulsen, *A gentle introduction to CAT(0) spaces*, arXiv:2406.09883v2, Thm 3.4.6 (the
+* S. R. B. Poulsen, _A gentle introduction to CAT(0) spaces_, arXiv:2406.09883v2, Thm 3.4.6 (the
   same fact in the form with angles).
 -/
 
@@ -40,11 +43,11 @@ open Set
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X] {γ η : ℝ → X} {x y u v : X}
 
-/-- **Equality in Reshetnyak's inequality passes to sub-quadrilaterals.** Let `γ` be a geodesic
-segment from `x` to `u` and `η` one from `y` to `v` in a CAT(0) space. If Reshetnyak's inequality
-is an equality for `(x, u, v, y)`, that is
-`d(x, v)² + d(y, u)² = d(x, y)² + d(u, v)² + 2 d(x, u) d(y, v)`, then for `a, c ∈ [0, 1]`,
-`d(x, η c)² + d(γ a, y)² = d(x, y)² + d(γ a, η c)² + 2 a c d(x, u) d(y, v)`. -/
+/-- *Equality in Reshetnyak's inequality passes to sub-quadrilaterals.* Let {lean}`γ` be a geodesic
+segment from {lean}`x` to {lean}`u` and {lean}`η` one from {lean}`y` to {lean}`v` in a CAT(0) space.
+If Reshetnyak's inequality is an equality for $`(x, u, v, y)`, that is
+$`d(x, v)^2 + d(y, u)^2 = d(x, y)^2 + d(u, v)^2 + 2 d(x, u) d(y, v)`, then for $`a, c \in [0, 1]`,
+$`d(x, \eta c)^2 + d(\gamma a, y)^2 = d(x, y)^2 + d(\gamma a, \eta c)^2 + 2 a c d(x, u) d(y, v)`. -/
 private theorem IsGeodesicSegment.dist_sq_add_dist_sq_eq_of_dist_sq_add_dist_sq_eq
     (hγ : IsGeodesicSegment γ x u) (hη : IsGeodesicSegment η y v)
     (h : dist x v ^ 2 + dist y u ^ 2 = dist x y ^ 2 + dist u v ^ 2 + 2 * dist x u * dist y v)
@@ -68,8 +71,8 @@ private theorem IsGeodesicSegment.dist_sq_add_dist_sq_eq_of_dist_sq_add_dist_sq_
   apply le_antisymm <;> linarith
 
 omit [IsCATZeroSpace X] in
-/-- If opposite sides of `(x, u, v, y)` are equal and both diagonals satisfy Pythagoras's relation,
-then Reshetnyak's inequality is an equality for `(x, u, v, y)`. -/
+/-- If opposite sides of $`(x, u, v, y)` are equal and both diagonals satisfy Pythagoras's relation,
+then Reshetnyak's inequality is an equality for $`(x, u, v, y)`. -/
 private theorem dist_sq_add_dist_sq_eq_of_dist_eq_of_dist_sq_eq (hxy : dist x y = dist u v)
     (hxu : dist x u = dist y v) (hxv : dist x v ^ 2 = dist x y ^ 2 + dist x u ^ 2)
     (hyu : dist y u ^ 2 = dist x y ^ 2 + dist x u ^ 2) :
@@ -77,9 +80,10 @@ private theorem dist_sq_add_dist_sq_eq_of_dist_eq_of_dist_sq_eq (hxy : dist x y 
   rw [hxv, hyu, ← hxy, ← hxu]
   ring
 
-/-- Let `γ` be a geodesic segment from `x` to `u` and `η` one from `y` to `v` in a CAT(0) space,
-with `d(x, y) = d(u, v)`, `d(x, u) = d(y, v)` and `d(x, v)² = d(y, u)² = d(x, y)² + d(x, u)²`.
-Then `d(γ a, y)² = d(x, η a)² = d(x, y)² + a² d(x, u)²` for `a ∈ [0, 1]`. -/
+/-- Let {lean}`γ` be a geodesic segment from {lean}`x` to {lean}`u` and {lean}`η` one from {lean}`y`
+to {lean}`v` in a CAT(0) space, with $`d(x, y) = d(u, v)`, $`d(x, u) = d(y, v)` and
+$`d(x, v)^2 = d(y, u)^2 = d(x, y)^2 + d(x, u)^2`. Then
+$`d(\gamma a, y)^2 = d(x, \eta a)^2 = d(x, y)^2 + a^2 d(x, u)^2` for $`a \in [0, 1]`. -/
 private theorem IsGeodesicSegment.dist_sq_apply_eq_and_dist_sq_apply_eq_of_isCATZeroSpace
     (hγ : IsGeodesicSegment γ x u) (hη : IsGeodesicSegment η y v)
     (hxy : dist x y = dist u v) (hxu : dist x u = dist y v)
@@ -106,10 +110,11 @@ private theorem IsGeodesicSegment.dist_sq_apply_eq_and_dist_sq_apply_eq_of_isCAT
   rw [hxv, ← hxu] at hηx
   constructor <;> linarith
 
-/-- **Flat rectangles in a CAT(0) space.** Let `γ` be a geodesic segment from `x` to `u` and `η`
-one from `y` to `v`. If opposite sides are equal, `d(x, y) = d(u, v)` and `d(x, u) = d(y, v)`,
-and both diagonals satisfy Pythagoras's relation, `d(x, v)² = d(y, u)² = d(x, y)² + d(x, u)²`,
-then `d(γ s, η t)² = d(x, y)² + (s - t)² d(x, u)²` for all `s, t ∈ [0, 1]`. -/
+/-- *Flat rectangles in a CAT(0) space.* Let {lean}`γ` be a geodesic segment from {lean}`x` to
+{lean}`u` and {lean}`η` one from {lean}`y` to {lean}`v`. If opposite sides are equal,
+$`d(x, y) = d(u, v)` and $`d(x, u) = d(y, v)`, and both diagonals satisfy Pythagoras's relation,
+$`d(x, v)^2 = d(y, u)^2 = d(x, y)^2 + d(x, u)^2`, then
+$`d(\gamma s, \eta t)^2 = d(x, y)^2 + (s - t)^2 d(x, u)^2` for all $`s, t \in [0, 1]`. -/
 theorem IsGeodesicSegment.dist_sq_eq_of_isCATZeroSpace (hγ : IsGeodesicSegment γ x u)
     (hη : IsGeodesicSegment η y v) (hxy : dist x y = dist u v) (hxu : dist x u = dist y v)
     (hxv : dist x v ^ 2 = dist x y ^ 2 + dist x u ^ 2)

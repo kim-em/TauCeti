@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.KrullDimension.ClosedCover
 
+set_option doc.verso true
+
 /-!
 # Dimensions of image closures
 

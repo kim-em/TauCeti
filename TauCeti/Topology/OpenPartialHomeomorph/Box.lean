@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open embeddings from open partial homeomorphisms with box target
 
-An open partial homeomorphism `ψ : M → F × G` into a product with a seminormed real normed space
-`G` whose target is a box `u ×ˢ ball 0 r` gives an open embedding of `u × G` into `M`, extending
-the inverse of `ψ` on the zero slice
-(`OpenPartialHomeomorph.exists_isOpenEmbedding_prod_symm_zero`). The open ball is identified with
-the whole space `G` by `OpenPartialHomeomorph.univBall`.
+An open partial homeomorphism $`\psi : M \to F \times G` into a product with a seminormed real
+normed space $`G` whose target is a box {forward_lean (ns := Metric)}`u ×ˢ ball 0 r` gives an open
+embedding of $`u \times G` into $`M`, extending the inverse of $`\psi` on the zero slice
+({forward}`OpenPartialHomeomorph.exists_isOpenEmbedding_prod_symm_zero`). The open ball is
+identified with the whole space $`G` by {name}`OpenPartialHomeomorph.univBall`.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace OpenPartialHomeomorph
 variable {M F G : Type*} [TopologicalSpace M] [TopologicalSpace F] [SeminormedAddCommGroup G]
   [NormedSpace ℝ G]
 
-/-- An open partial homeomorphism whose target is a box `u ×ˢ ball 0 r` gives an open embedding of
-`u × G` into the domain space, restricting to the inverse on the zero slice. -/
+/-- An open partial homeomorphism whose target is a box {lean}`u ×ˢ ball 0 r` gives an open
+embedding of $`u \times G` into the domain space, restricting to the inverse on the zero slice. -/
 theorem exists_isOpenEmbedding_prod_symm_zero {ψ : OpenPartialHomeomorph M (F × G)}
     {u : Set F} {r : ℝ} (hr : 0 < r) (hψt : ψ.target = u ×ˢ ball (0 : G) r) :
     ∃ σ : u × G → M, IsOpenEmbedding σ ∧ ∀ v : u, σ (v, 0) = ψ.symm ((v : F), (0 : G)) := by

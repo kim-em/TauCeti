@@ -11,39 +11,43 @@ import Mathlib.Analysis.Normed.Group.Bounded
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Topology.Instances.Real.Periodic
 import TauCeti.Topology.MetricSpace.CoboundedImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-maps of the strip commuting with the deck translations
 
-Let `S = ℝ × [0, 1]` be the closed strip, on which `ℤ` acts by the deck translations
-`(x, y) ↦ (x + k, y)`; its quotient is the closed annulus `(ℝ / ℤ) × [0, 1]`. A continuous map of
-the plane commuting with the deck translations moves points of the strip a bounded horizontal
-distance, so it maps the strip onto a closed set. If moreover it fixes both boundary lines `y = 0`
-and `y = 1` pointwise and maps the strip injectively into itself, then it maps the strip onto
-itself: it maps the open strip `ℝ × (0, 1)` onto a subset of itself which is open, by invariance
-of domain, and closed in it.
+Let $`S = \mathbb{R} \times [0, 1]` be the closed strip, on which $`\mathbb{Z}` acts by the deck
+translations $`(x, y) \mapsto (x + k, y)`; its quotient is the closed annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`. A continuous map of the plane commuting with the deck
+translations moves points of the strip a bounded horizontal distance, so it maps the strip onto a
+closed set. If moreover it fixes both boundary lines $`y = 0` and $`y = 1` pointwise and maps the
+strip injectively into itself, then it maps the strip onto itself: it maps the open strip
+$`\mathbb{R} \times (0, 1)` onto a subset of itself which is open, by invariance of domain, and
+closed in it.
 
-If such a map also fixes the segment `{0} × [0, 1]` pointwise, it fixes every segment
-`{k} × [0, 1]`, `k ∈ ℤ`, and maps the square `[0, 1] × [0, 1]` onto itself. The points `(x, y)` of
-the strip with `0 < x < 1` form a connected set which, by injectivity, is not sent onto the
-segments, so it is sent between two consecutive segments, which by continuity are `{0} × [0, 1]`
-and `{1} × [0, 1]`. The square is then a fundamental domain of the deck translations on which the
-map restricts to a bijection fixing the boundary of the square pointwise: this is where a
-diffeomorphism of the annulus fixing its boundary and a radial arc becomes a diffeomorphism of the
-square.
+If such a map also fixes the segment $`\{0\} \times [0, 1]` pointwise, it fixes every segment
+$`\{k\} \times [0, 1]`, $`k \in \mathbb{Z}`, and maps the square $`[0, 1] \times [0, 1]` onto
+itself. The points $`(x, y)` of the strip with $`0 < x < 1` form a connected set which, by
+injectivity, is not sent onto the segments, so it is sent between two consecutive segments, which by
+continuity are $`\{0\} \times [0, 1]` and $`\{1\} \times [0, 1]`. The square is then a fundamental
+domain of the deck translations on which the map restricts to a bijection fixing the boundary of the
+square pointwise: this is where a diffeomorphism of the annulus fixing its boundary and a radial arc
+becomes a diffeomorphism of the square.
 
 ## Main results
 
-* `TauCeti.isClosed_image_univ_prod_Icc_of_add_int`: a continuous map commuting with the deck
-  translations maps the strip onto a closed set.
-* `TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`: a continuous map commuting with the deck
-  translations, fixing both boundary lines and injective on the strip maps the strip bijectively
-  onto itself.
-* `TauCeti.apply_intCast_mk_of_add_int`: a map commuting with the deck translations and fixing the
-  segment `{0} × [0, 1]` pointwise fixes every segment `{k} × [0, 1]`.
-* `TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn`: a continuous map commuting with the deck
-  translations, fixing the segment `{0} × [0, 1]` and mapping the strip bijectively onto itself
-  maps the square `[0, 1] × [0, 1]` bijectively onto itself.
+* {forward}`TauCeti.isClosed_image_univ_prod_Icc_of_add_int`: a continuous map commuting with the
+  deck translations maps the strip onto a closed set.
+* {forward}`TauCeti.bijOn_univ_prod_Icc_of_add_int_of_injOn`: a continuous map commuting with the
+  deck translations, fixing both boundary lines and injective on the strip maps the strip
+  bijectively onto itself.
+* {forward}`TauCeti.apply_intCast_mk_of_add_int`: a map commuting with the deck translations and
+  fixing the segment $`\{0\} \times [0, 1]` pointwise fixes every segment $`\{k\} \times [0, 1]`.
+* {forward}`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn`: a continuous map commuting with the
+  deck translations, fixing the segment $`\{0\} \times [0, 1]` and mapping the strip bijectively
+  onto itself maps the square $`[0, 1] \times [0, 1]` bijectively onto itself.
 -/
 
 public section
@@ -52,8 +56,8 @@ open Set Filter
 
 namespace TauCeti
 
-/-- A continuous map of the plane commuting with the deck translations `(x, y) ↦ (x + k, y)`,
-`k ∈ ℤ`, maps the strip `ℝ × [0, 1]` onto a closed set. -/
+/-- A continuous map of the plane commuting with the deck translations $`(x, y) \mapsto (x + k, y)`,
+$`k \in \mathbb{Z}`, maps the strip $`\mathbb{R} \times [0, 1]` onto a closed set. -/
 theorem isClosed_image_univ_prod_Icc_of_add_int {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0)) :
     IsClosed (f '' (univ ×ˢ Icc 0 1)) := by
@@ -79,9 +83,10 @@ theorem isClosed_image_univ_prod_Icc_of_add_int {f : ℝ × ℝ → ℝ × ℝ} 
   rw [Real.norm_eq_abs] at h1
   cases abs_cases (f p).1 <;> cases abs_cases p.1 <;> linarith
 
-/-- **Maps of the strip onto itself.** A continuous map of the plane commuting with the deck
-translations, fixing both boundary lines `y = 0` and `y = 1` of the strip `ℝ × [0, 1]` pointwise
-and mapping the strip injectively into itself, maps the strip bijectively onto itself. -/
+/-- *Maps of the strip onto itself.* A continuous map of the plane commuting with the deck
+translations, fixing both boundary lines $`y = 0` and $`y = 1` of the strip
+$`\mathbb{R} \times [0, 1]` pointwise and mapping the strip injectively into itself, maps the strip
+bijectively onto itself. -/
 theorem bijOn_univ_prod_Icc_of_add_int_of_injOn {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (h₀ : ∀ x : ℝ, f (x, 0) = (x, 0)) (h₁ : ∀ x : ℝ, f (x, 1) = (x, 1))
@@ -125,16 +130,17 @@ theorem bijOn_univ_prod_Icc_of_add_int_of_injOn {f : ℝ × ℝ → ℝ × ℝ} 
   · exact image_mono hUS (hsurjU hqU)
   · exact ⟨q, hq, hfix q hq hqU⟩
 
-/-- A map of the strip commuting with the deck translations and fixing the segment `{0} × [0, 1]`
-pointwise fixes every segment `{k} × [0, 1]`, `k ∈ ℤ`, pointwise. -/
+/-- A map of the strip commuting with the deck translations and fixing the segment
+$`\{0\} \times [0, 1]` pointwise fixes every segment $`\{k\} \times [0, 1]`, $`k \in \mathbb{Z}`,
+pointwise. -/
 theorem apply_intCast_mk_of_add_int {f : ℝ × ℝ → ℝ × ℝ}
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y)) (k : ℤ) {y : ℝ} (hy : y ∈ Icc (0 : ℝ) 1) :
     f ((k : ℝ), y) = ((k : ℝ), y) := by
   simpa [hseg y hy] using hper (0, y) k
 
-/-- An injective map of the strip fixing the segments `ℤ × [0, 1]` pointwise sends no point off
-these segments onto them. -/
+/-- An injective map of the strip fixing the segments $`\mathbb{Z} \times [0, 1]` pointwise sends no
+point off these segments onto them. -/
 private theorem fst_eq_of_apply_fst_eq {f : ℝ × ℝ → ℝ × ℝ}
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y))
@@ -145,7 +151,7 @@ private theorem fst_eq_of_apply_fst_eq {f : ℝ × ℝ → ℝ × ℝ}
   have := hbij.injOn hp hq (by rw [apply_intCast_mk_of_add_int hper hseg k hfp, ← hk])
   rw [this]
 
-/-- No point `(x, y)` with `0 < x < 1` lies on an integer vertical line. -/
+/-- No point $`(x, y)` with $`0 < x < 1` lies on an integer vertical line. -/
 private theorem fst_ne_intCast_of_mem_Ioo {p : ℝ × ℝ} (hp : p.1 ∈ Ioo (0 : ℝ) 1) (k : ℤ) :
     p.1 ≠ k := by
   intro h
@@ -154,10 +160,10 @@ private theorem fst_ne_intCast_of_mem_Ioo {p : ℝ × ℝ} (hp : p.1 ∈ Ioo (0 
   have : k < 1 := by exact_mod_cast hp.2
   omega
 
-/-- A map of the strip as in `TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` maps the points
-`(x, y)` of the strip with `0 < x < 1` to points whose first coordinate lies between two
-consecutive integers: by injectivity it avoids the segments `ℤ × [0, 1]`, which `f` fixes, and the
-set of these points is connected. -/
+/-- A map of the strip as in {forward}`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` maps the
+points $`(x, y)` of the strip with $`0 < x < 1` to points whose first coordinate lies between two
+consecutive integers: by injectivity it avoids the segments $`\mathbb{Z} \times [0, 1]`, which
+{lean}`f` fixes, and the set of these points is connected. -/
 private theorem exists_forall_fst_apply_mem_Ioo {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y))
@@ -180,8 +186,8 @@ private theorem exists_forall_fst_apply_mem_Ioo {f : ℝ × ℝ → ℝ × ℝ} 
     lt_of_not_ge fun hle ↦ hnot _ (hA.Icc_subset h₀ ha ⟨(Int.lt_floor_add_one _).le, hle⟩)
       (⌊(f (1 / 2, 0)).1⌋ + 1) (by push_cast; rfl)⟩
 
-/-- A map of the strip as in `TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` maps the points
-`(x, y)` of the strip with `0 < x < 1` to points with the same property. -/
+/-- A map of the strip as in {forward}`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` maps the
+points $`(x, y)` of the strip with $`0 < x < 1` to points with the same property. -/
 private theorem fst_apply_mem_Ioo_of_bijOn {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y))
@@ -214,9 +220,9 @@ private theorem fst_apply_mem_Ioo_of_bijOn {f : ℝ × ℝ → ℝ × ℝ} (hf :
   intro p hp
   simpa [hk0] using hk p hp
 
-/-- A map of the strip fixing the segments `ℤ × [0, 1]` pointwise fixes the points of the square
-`[0, 1] × [0, 1]` off `(0, 1) × [0, 1]`, which lie on the segments `{0} × [0, 1]` and
-`{1} × [0, 1]`. -/
+/-- A map of the strip fixing the segments $`\mathbb{Z} \times [0, 1]` pointwise fixes the points of
+the square $`[0, 1] \times [0, 1]` off $`(0, 1) \times [0, 1]`, which lie on the segments
+$`\{0\} \times [0, 1]` and $`\{1\} \times [0, 1]`. -/
 private theorem apply_eq_self_of_mem_Icc_prod_Icc_of_notMem {f : ℝ × ℝ → ℝ × ℝ}
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y)) {p : ℝ × ℝ}
@@ -232,8 +238,8 @@ private theorem apply_eq_self_of_mem_Icc_prod_Icc_of_notMem {f : ℝ × ℝ → 
   rcases this with h | h <;> simp only at h <;> rw [h] <;>
     exact apply_intCast_mk_of_add_int hper hseg _ hy
 
-/-- A map of the strip as in `TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` sends no point of
-the strip outside the square `[0, 1] × [0, 1]` into `(0, 1) × [0, 1]`. -/
+/-- A map of the strip as in {forward}`TauCeti.bijOn_Icc_prod_Icc_of_add_int_of_bijOn` sends no
+point of the strip outside the square $`[0, 1] \times [0, 1]` into $`(0, 1) \times [0, 1]`. -/
 private theorem mem_Icc_prod_Icc_of_apply_mem {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y))
@@ -265,10 +271,10 @@ private theorem mem_Icc_prod_Icc_of_apply_mem {f : ℝ × ℝ → ℝ × ℝ} (h
   refine ⟨Ioo_subset_Icc_self ?_, hp.2⟩
   simpa [hj0] using hp'.1
 
-/-- **Maps of the strip preserve the unit square.** A continuous map of the plane commuting with
-the deck translations `(x, y) ↦ (x + k, y)`, fixing the segment `{0} × [0, 1]` pointwise and
-mapping the strip `ℝ × [0, 1]` bijectively onto itself, maps the square `[0, 1] × [0, 1]`
-bijectively onto itself. -/
+/-- *Maps of the strip preserve the unit square.* A continuous map of the plane commuting with the
+deck translations $`(x, y) \mapsto (x + k, y)`, fixing the segment $`\{0\} \times [0, 1]` pointwise
+and mapping the strip $`\mathbb{R} \times [0, 1]` bijectively onto itself, maps the square
+$`[0, 1] \times [0, 1]` bijectively onto itself. -/
 theorem bijOn_Icc_prod_Icc_of_add_int_of_bijOn {f : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), f (p + ((k : ℝ), 0)) = f p + ((k : ℝ), 0))
     (hseg : ∀ y ∈ Icc (0 : ℝ) 1, f (0, y) = (0, y))

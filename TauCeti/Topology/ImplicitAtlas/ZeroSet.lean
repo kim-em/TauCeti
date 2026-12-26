@@ -15,57 +15,66 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import TauCeti.Analysis.Normed.Operator.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-set atlas of a smooth map
 
-Let `s : V → F` be a `C¹` map on an open subset `U` of a finite-dimensional real vector space
-`V`, with values in a finite-dimensional space `F`: a section of the trivial bundle `U × F`. Its
-zero set `X = {b ∈ U | s b = 0}` carries Pardon's *zero-set implicit atlas* (Pardon,
-Definition 5.3.1), of virtual dimension `dim V - dim F`, built from a family of *thickening data*
-(`TauCeti.ImplicitAtlas.ThickeningData`): for every index `α` an open set `V_α ⊆ V`, a
-finite-dimensional space `E_α` and a `C¹` family `λ_α : V → (E_α →L F)` of linear maps on `V_α`.
+Let $`s : V \to F` be a $`C^1` map on an open subset $`U` of a finite-dimensional real vector space
+$`V`, with values in a finite-dimensional space $`F`: a section of the trivial bundle $`U \times F`.
+Its zero set $`X = \{b \in U \mid s(b) = 0\}` carries Pardon's _zero-set implicit atlas_ (Pardon,
+Definition 5.3.1), of virtual dimension $`\dim V - \dim F`, built from a family of _thickening data_
+({forward}`TauCeti.ImplicitAtlas.ThickeningData`): for every index $`\alpha` an open set
+$`V_{\alpha} \subseteq V`, a finite-dimensional space $`E_{\alpha}` and a $`C^1` family
+$`\lambda_{\alpha}`, from $`V` to the continuous linear maps from $`E_{\alpha}` to $`F`, of linear
+maps on $`V_{\alpha}`.
 
-* The thickening at a finite set `I` of indices is the zero set
-  (`TauCeti.ImplicitAtlas.ThickeningData.thickening`)
-  `X_I = {(b, e) ∈ (U ∩ ⋂_(α ∈ I) V_α) × E_I | s b + ∑_(α ∈ I) λ_α(b)(e_α) = 0}`
-  of the *thickened section* `s_I` (`TauCeti.ImplicitAtlas.ThickeningData.thickenedSection`) on
-  `V × E_I`, `E_I = ∏_(α ∈ I) E_α`, with trivial isotropy groups.
-* The Kuranishi map `s_α : X_I → E_α` is the coordinate `e_α`.
-* The footprint map `ψ_IJ : Z_IJ → X_I` forgets the coordinates `e_(J \ I)`, which vanish on
-  `Z_IJ`. It is a homeomorphism onto the open set of points of `X_I` lying over
-  `⋂_(α ∈ J) V_α` (`TauCeti.ImplicitAtlas.ThickeningData.range_footprintMap`), with inverse the
-  extension of `e` by zero. On `V × E_J` these coordinate maps are the continuous linear maps
-  `TauCeti.ImplicitAtlas.ThickeningData.forgetL`, `TauCeti.ImplicitAtlas.ThickeningData.extendL`
-  and the extra obstruction `TauCeti.ImplicitAtlas.ThickeningData.sdiffL`, `(b, e) ↦ e_(J \ I)`.
-* The regular locus `X_I^reg` (`TauCeti.ImplicitAtlas.ThickeningData.regLocus`) is the set of
-  points at which the derivative `V × E_I → F` of the thickened section is surjective, the trace
-  on `X_I` of the open domain of regularity
-  (`TauCeti.ImplicitAtlas.ThickeningData.regularDomain`) of the thickened section. By the
-  implicit function theorem, near a point of `Z_IJ` lying over `X_I^reg` the thickening `X_J` is
-  a manifold of dimension `dim V - dim F + dim E_I` times `E_(J \ I)`, the second factor being the
-  extra obstruction `s_(J \ I)`
-  (`TauCeti.ImplicitAtlas.ThickeningData.exists_openPartialHomeomorph_zeroSet`).
+* The thickening at a finite set $`I` of indices is the zero set
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.thickening`)
+  $`X_I = \{(b, e) \in (U \cap \bigcap_{\alpha \in I} V_{\alpha}) \times E_I \mid s(b) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(e_{\alpha}) = 0\}`
+  of the _thickened section_ $`s_I`
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.thickenedSection`) on $`V \times E_I`,
+  $`E_I = \prod_{\alpha \in I} E_{\alpha}`, with trivial isotropy groups.
+* The Kuranishi map $`s_{\alpha} : X_I \to E_{\alpha}` is the coordinate $`e_{\alpha}`.
+* The footprint map $`\psi_{IJ} : Z_{IJ} \to X_I` forgets the coordinates $`e_{J \setminus I}`,
+  which vanish on $`Z_{IJ}`. It is a homeomorphism onto the open set of points of $`X_I` lying over
+  $`\bigcap_{\alpha \in J} V_{\alpha}`
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.range_footprintMap`), with inverse the extension
+  of $`e` by zero. On $`V \times E_J` these coordinate maps are the continuous linear maps
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.forgetL`,
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.extendL` and the extra obstruction
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.sdiffL`, $`(b, e) \mapsto e_{J \setminus I}`.
+* The regular locus $`X_I^{\mathrm{reg}}` ({forward}`TauCeti.ImplicitAtlas.ThickeningData.regLocus`)
+  is the set of points at which the derivative $`V \times E_I \to F` of the thickened section is
+  surjective, the trace on $`X_I` of the open domain of regularity
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.regularDomain`) of the thickened section. By the
+  implicit function theorem, near a point of $`Z_{IJ}` lying over $`X_I^{\mathrm{reg}}` the
+  thickening $`X_J` is a manifold of dimension $`\dim V - \dim F + \dim E_I` times
+  $`E_{J \setminus I}`, the second factor being the extra obstruction $`s_{J \setminus I}`
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.exists_openPartialHomeomorph_zeroSet`).
 
-If the regular footprints cover `X`, these data form an implicit atlas
-(`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlas`). At a point `(b, 0)` the derivative of the
-thickened section is `(v, ε) ↦ ds_b(v) + ∑_(α ∈ I) λ_α(b)(ε_α)`
-(`TauCeti.ImplicitAtlas.ThickeningData.fderiv_thickenedSection_zero_apply`), so the covering
-condition asks that at every zero `b` the derivative of `s` and the maps `λ_α(b)` of some finite
-set of data defined at `b` together span `F`
-(`TauCeti.ImplicitAtlas.ThickeningData.surjective_fderiv_thickenedSection_zero_iff`). This is the
-case for the *standard thickening* `E = F`, `λ = id` over `V_α = V`
-(`TauCeti.ImplicitAtlas.ThickeningData.standard`), so every `C¹` map has a zero-set atlas
-(`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlasStandard`). At a zero where the derivative of
-`s` is surjective, the empty index set is regular
-(`TauCeti.ImplicitAtlas.ThickeningData.mem_regLocus_empty_iff`), so where `s` is transverse to
-zero the atlas is regular without thickening.
+If the regular footprints cover $`X`, these data form an implicit atlas
+({forward}`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlas`). At a point $`(b, 0)` the derivative
+of the thickened section is
+$`(v, \varepsilon) \mapsto ds_b(v) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(\varepsilon_{\alpha})`
+({forward}`TauCeti.ImplicitAtlas.ThickeningData.fderiv_thickenedSection_zero_apply`), so the
+covering condition asks that at every zero $`b` the derivative of $`s` and the maps
+$`\lambda_{\alpha}(b)` of some finite set of data defined at $`b` together span $`F`
+({forward}`TauCeti.ImplicitAtlas.ThickeningData.surjective_fderiv_thickenedSection_zero_iff`). This
+is the case for the _standard thickening_ $`E = F`, $`\lambda = \operatorname{id}` over
+$`V_{\alpha} = V` ({forward}`TauCeti.ImplicitAtlas.ThickeningData.standard`), so every $`C^1` map
+has a zero-set atlas ({forward}`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlasStandard`). At a
+zero where the derivative of $`s` is surjective, the empty index set is regular
+({forward}`TauCeti.ImplicitAtlas.ThickeningData.mem_regLocus_empty_iff`), so where $`s` is
+transverse to zero the atlas is regular without thickening.
 
-Only a trivial bundle over an open subset of a vector space is treated here, without boundary.
-For smooth `s` and `λ_α` the regular loci carry a smooth enhancement of the atlas, constructed in
-`TauCeti.Topology.ImplicitAtlas.ZeroSet.Smooth`. The zero-set atlas of a section of a vector bundle
-over a manifold, with or without boundary, and the comparison of its virtual class with the Euler
-class are not constructed here.
+Only a trivial bundle over an open subset of a vector space is treated here, without boundary. For
+smooth $`s` and $`\lambda_{\alpha}` the regular loci carry a smooth enhancement of the atlas,
+constructed in {module -checked}`TauCeti.Topology.ImplicitAtlas.ZeroSet.Smooth`. The zero-set atlas
+of a section of a vector bundle over a manifold, with or without boundary, and the comparison of its
+virtual class with the Euler class are not constructed here.
 
 ## References
 
@@ -84,17 +93,19 @@ variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [∀ α, NormedSpace ℝ (E α)]
 
 variable (V F E) in
-/-- A family of **thickening data** for the zero-set atlas of a map `s : V → F` (Pardon,
-Definition 5.3.1): for every index `α`, an open set `V_α ⊆ V` (`domain α`) and a family
-`λ_α : V → (E_α →L F)` of linear maps (`map α`) which is `C¹` on `V_α`. Only the values of
-`λ_α` on `V_α` enter the thickenings, so `λ_α` is normalised to vanish off `V_α`, and a datum is
-determined by its sets `V_α` and its maps on them. -/
+/-- A family of *thickening data* for the zero-set atlas of a map $`s : V \to F` (Pardon, Definition
+5.3.1): for every index $`\alpha`, an open set $`V_{\alpha} \subseteq V`
+($`\operatorname{domain}(\alpha)`) and a family $`\lambda_{\alpha}`, from $`V` to the continuous
+linear maps from $`E_{\alpha}` to $`F`, of linear maps ($`\operatorname{map}(\alpha)`) which is
+$`C^1` on $`V_{\alpha}`. Only the values of $`\lambda_{\alpha}` on $`V_{\alpha}` enter the
+thickenings, so $`\lambda_{\alpha}` is normalised to vanish off $`V_{\alpha}`, and a datum is
+determined by its sets $`V_{\alpha}` and its maps on them. -/
 @[ext]
 structure ThickeningData where
-  /-- The open set `V_α` over which the datum `α` thickens. -/
+  /-- The open set $`V_{\alpha}` over which the datum $`\alpha` thickens. -/
   domain : A → Set V
   isOpen_domain : ∀ α, IsOpen (domain α)
-  /-- The linear maps `λ_α(b) : E_α → F`, for `b ∈ V_α`. -/
+  /-- The linear maps $`\lambda_{\alpha}(b) : E_{\alpha} \to F`, for $`b \in V_{\alpha}`. -/
   map : ∀ α, V → E α →L[ℝ] F
   contDiffOn_map : ∀ α, ContDiffOn ℝ 1 (map α) (domain α)
   map_eq_zero_of_notMem : ∀ α, ∀ b ∉ domain α, map α b = 0
@@ -103,26 +114,29 @@ namespace ThickeningData
 
 variable (D : ThickeningData V F E) (U : Set V) (s : V → F)
 
-/-- The **thickened section** `s_I(b, e) = s b + ∑_(α ∈ I) λ_α(b)(e_α)` on `V × E_I`. -/
+/-- The *thickened section*
+$`s_I(b, e) = s(b) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(e_{\alpha})` on $`V \times E_I`. -/
 def thickenedSection (I : Finset A) (p : V × ((α : I) → E α)) : F :=
   s p.1 + ∑ α : I, D.map α p.1 (p.2 α)
 
-/-- The thickened section at `(b, e)` is `s b + ∑_(α ∈ I) λ_α(b)(e_α)`. -/
+/-- The thickened section at $`(b, e)` is
+$`s(b) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(e_{\alpha})`. -/
 theorem thickenedSection_apply (I : Finset A) (p : V × ((α : I) → E α)) :
     D.thickenedSection s I p = s p.1 + ∑ α : I, D.map α p.1 (p.2 α) :=
   (rfl)
 
-/-- The open domain `(U ∩ ⋂_(α ∈ I) V_α) × E_I` of the thickening at `I`. -/
+/-- The open domain $`(U \cap \bigcap_{\alpha \in I} V_{\alpha}) \times E_I` of the thickening at
+{lean}`I`. -/
 def thickeningDomain (I : Finset A) : Set (V × ((α : I) → E α)) :=
   {p | p.1 ∈ U ∧ ∀ α : I, p.1 ∈ D.domain α}
 
-/-- The **thickening** `X_I`: the zero set of the thickened section on its domain. -/
+/-- The *thickening* $`X_I`: the zero set of the thickened section on its domain. -/
 def thickening (I : Finset A) : Set (V × ((α : I) → E α)) :=
   {p | p ∈ D.thickeningDomain U I ∧ D.thickenedSection s I p = 0}
 
 variable {D U} in
-/-- A point lies in the domain of the thickening when its base point lies in `U` and in every
-`V_α`, `α ∈ I`. -/
+/-- A point lies in the domain of the thickening when its base point lies in {lean}`U` and in every
+$`V_{\alpha}`, $`\alpha \in I`. -/
 @[simp]
 theorem mem_thickeningDomain {I : Finset A} {p : V × ((α : I) → E α)} :
     p ∈ D.thickeningDomain U I ↔ p.1 ∈ U ∧ ∀ α : I, p.1 ∈ D.domain α :=
@@ -136,18 +150,19 @@ theorem mem_thickening {I : Finset A} {p : V × ((α : I) → E α)} :
     p ∈ D.thickening U s I ↔ p ∈ D.thickeningDomain U I ∧ D.thickenedSection s I p = 0 :=
   Iff.rfl
 
-/-- The Kuranishi map `s_α : X_I → E_α` of the zero-set atlas, the coordinate `e_α`. -/
+/-- The Kuranishi map $`s_{\alpha} : X_I \to E_{\alpha}` of the zero-set atlas, the coordinate
+$`e_{\alpha}`. -/
 def kuranishi (J : Finset A) (α : J) (x : D.thickening U s J) : E α :=
   x.val.2 α
 
-/-- The Kuranishi map `s_α` is the coordinate `e_α`. -/
+/-- The Kuranishi map $`s_{\alpha}` is the coordinate $`e_{\alpha}`. -/
 @[simp]
 theorem kuranishi_apply (J : Finset A) (α : J) (x : D.thickening U s J) :
     D.kuranishi U s J α x = x.val.2 α :=
   (rfl)
 
-/-- The **regular locus** of the zero-set atlas: the points of the thickening at which the
-derivative `V × E_I → F` of the thickened section is surjective. -/
+/-- The *regular locus* of the zero-set atlas: the points of the thickening at which the
+derivative $`V \times E_I \to F` of the thickened section is surjective. -/
 def regLocus (I : Finset A) : Set (D.thickening U s I) :=
   {x | Surjective (fderiv ℝ (D.thickenedSection s I) x.val)}
 
@@ -159,7 +174,8 @@ theorem mem_regLocus {I : Finset A} {x : D.thickening U s I} :
 
 variable {D U s}
 
-/-- The domain of the thickening is open: the sets `U` and `V_α` are, and `I` is finite. -/
+/-- The domain of the thickening is open: the sets {lean}`U` and $`V_{\alpha}` are, and {lean}`I` is
+finite. -/
 theorem isOpen_thickeningDomain (hU : IsOpen U) (I : Finset A) :
     IsOpen (D.thickeningDomain U I) := by
   have : D.thickeningDomain U I = Prod.fst ⁻¹' (U ∩ ⋂ α : I, D.domain α) := by
@@ -169,8 +185,9 @@ theorem isOpen_thickeningDomain (hU : IsOpen U) (I : Finset A) :
   exact (hU.inter (isOpen_iInter_of_finite fun α : I ↦ D.isOpen_domain α)).preimage
     continuous_fst
 
-/-- The thickened section is `C^n` near every point of the domain of the thickening when `s` and
-the maps `λ_α` are `C^n`; for `n = 1` the maps are `C¹` by `ThickeningData.contDiffOn_map`. -/
+/-- The thickened section is $`C^n` near every point of the domain of the thickening when {lean}`s`
+and the maps $`\lambda_{\alpha}` are $`C^n`; for $`n = 1` the maps are $`C^1` by
+{name}`ThickeningData.contDiffOn_map`. -/
 theorem contDiffAt_thickenedSection {n : WithTop ℕ∞} (hU : IsOpen U) (hs : ContDiffOn ℝ n s U)
     (hmap : ∀ α, ContDiffOn ℝ n (D.map α) (D.domain α)) {I : Finset A}
     {p : V × ((α : I) → E α)} (hp : p ∈ D.thickeningDomain U I) :
@@ -183,8 +200,9 @@ theorem contDiffAt_thickenedSection {n : WithTop ℕ∞} (hU : IsOpen U) (hs : C
         contDiff_snd).contDiffAt
 
 variable (D U s) in
-/-- The **domain of regularity** of the thickened section: the set of `V × E_I` where `s_I` is
-defined and has surjective derivative. The regular locus `X_I^reg` is the zero set of `s_I` in it.
+/-- The *domain of regularity* of the thickened section: the set of $`V \times E_I` where $`s_I` is
+defined and has surjective derivative. The regular locus $`X_I^{\mathrm{reg}}` is the zero set of
+$`s_I` in it.
 -/
 def regularDomain (I : Finset A) : Set (V × ((α : I) → E α)) :=
   {p | p ∈ D.thickeningDomain U I ∧ Surjective (fderiv ℝ (D.thickenedSection s I) p)}
@@ -198,7 +216,7 @@ theorem mem_regularDomain {I : Finset A} {p : V × ((α : I) → E α)} :
   Iff.rfl
 
 /-- The domain of regularity is open: the derivative of the thickened section is continuous, and
-surjectivity onto the finite-dimensional space `F` is an open condition. -/
+surjectivity onto the finite-dimensional space {lean}`F` is an open condition. -/
 theorem isOpen_regularDomain [FiniteDimensional ℝ F] (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (I : Finset A) : IsOpen (D.regularDomain U s I) := by
   have hcd : ContDiffOn ℝ 1 (D.thickenedSection s I) (D.thickeningDomain U I) :=
@@ -206,7 +224,8 @@ theorem isOpen_regularDomain [FiniteDimensional ℝ F] (hU : IsOpen U) (hs : Con
   exact (hcd.continuousOn_fderiv_of_isOpen (isOpen_thickeningDomain hU I)
     le_rfl).isOpen_inter_preimage (isOpen_thickeningDomain hU I) isOpen_setOf_surjective
 
-/-- The regular locus `X_I^reg` is the trace of the domain of regularity on the thickening. -/
+/-- The regular locus $`X_I^{\mathrm{reg}}` is the trace of the domain of regularity on the
+thickening. -/
 theorem regLocus_eq_preimage_regularDomain (I : Finset A) :
     D.regLocus U s I = Subtype.val ⁻¹' D.regularDomain U s I :=
   Set.ext fun x ↦ by simp [mem_regLocus, (mem_thickening.1 x.property).1]
@@ -218,10 +237,11 @@ theorem isOpen_regLocus [FiniteDimensional ℝ F] (hU : IsOpen U) (hs : ContDiff
   rw [regLocus_eq_preimage_regularDomain]
   exact (isOpen_regularDomain hU hs I).preimage continuous_subtypeVal
 
-/-- **The derivative of the thickened section along the zero obstruction.** At a point `(b, 0)`
-of the domain of the thickening, the derivative of `s_I` is
-`(v, ε) ↦ ds_b(v) + ∑_(α ∈ I) λ_α(b)(ε_α)`: the variation of the maps `λ_α` does not contribute,
-since they are applied to `0`. -/
+/-- *The derivative of the thickened section along the zero obstruction.* At a point $`(b, 0)` of
+the domain of the thickening, the derivative of $`s_I` is
+$`(v, \varepsilon) \mapsto ds_b(v) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(\varepsilon_{\alpha})`:
+the variation of the maps $`\lambda_{\alpha}` does not contribute, since they are applied to $`0`.
+-/
 theorem fderiv_thickenedSection_zero_apply (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     {I : Finset A} {b : V} (hb : (b, 0) ∈ D.thickeningDomain U I) (v : V)
     (ε : (α : I) → E α) :
@@ -239,8 +259,9 @@ theorem fderiv_thickenedSection_zero_apply (hU : IsOpen U) (hs : ContDiffOn ℝ 
     simp [thickenedSection, Finset.sum_apply])).fderiv]
   simp [p]
 
-/-- At a point `(b, 0)`, the derivative of the thickened section is surjective exactly when the
-derivative of `s` at `b` and the maps `λ_α(b)`, `α ∈ I`, together span `F`. -/
+/-- At a point $`(b, 0)`, the derivative of the thickened section is surjective exactly when the
+derivative of {lean}`s` at {lean}`b` and the maps $`\lambda_{\alpha}(b)`, $`\alpha \in I`, together
+span {lean}`F`. -/
 theorem surjective_fderiv_thickenedSection_zero_iff (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     {I : Finset A} {b : V} (hb : (b, 0) ∈ D.thickeningDomain U I) :
     Surjective (fderiv ℝ (D.thickenedSection s I) (b, 0)) ↔
@@ -251,9 +272,9 @@ theorem surjective_fderiv_thickenedSection_zero_iff (hU : IsOpen U) (hs : ContDi
   · obtain ⟨v, ε, hvε⟩ := h f
     exact ⟨(v, ε), (fderiv_thickenedSection_zero_apply hU hs hb v ε).trans hvε⟩
 
-/-- **The empty index set is regular where `s` is transverse to zero.** A point `b` of the zero
-set lies in the regular locus of the thickening at `∅` exactly when the derivative of `s` at `b`
-is surjective. -/
+/-- *The empty index set is regular where {lean}`s` is transverse to zero.* A point $`b` of the zero
+set lies in the regular locus of the thickening at {lean}`(∅ : Finset A)` exactly when the
+derivative of {lean}`s` at $`b` is surjective. -/
 theorem mem_regLocus_empty_iff (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (x : D.thickening U s ∅) :
     x ∈ D.regLocus U s ∅ ↔ Surjective (fderiv ℝ s x.val.1) := by
@@ -280,8 +301,8 @@ theorem thickenedSection_extendByZero₂ [DecidableEq A] {I J : Finset A} (h : I
     simp [Finset.extendByZero₂_of_notMem e α hαI]
   · simp
 
-/-- Forgetting the coordinates `e_(J \ I)` of a point of `X_J` at which they vanish gives a
-point of `X_I`. -/
+/-- Forgetting the coordinates $`e_{J \setminus I}` of a point of $`X_J` at which they vanish gives
+a point of $`X_I`. -/
 theorem restrict₂_mem_thickening {I J : Finset A} (h : I ⊆ J) {p : V × ((α : J) → E α)}
     (hp : p ∈ D.thickening U s J) (hz : ∀ α : J, α.val ∉ I → p.2 α = 0) :
     (p.1, Finset.restrict₂ (π := E) h p.2) ∈ D.thickening U s I := by
@@ -295,24 +316,25 @@ private theorem extendByZero₂_mem_thickening [DecidableEq A] {I J : Finset A} 
     (q.1, Finset.extendByZero₂ J q.2) ∈ D.thickening U s J :=
   ⟨⟨hq.1.1, hJ⟩, (thickenedSection_extendByZero₂ D s h q.1 q.2).trans hq.2⟩
 
-/-! ### Coordinates on `V × E_J` -/
+/-! ### Coordinates on $`V \times E_J` -/
 
 section Coordinates
 
 variable {I J : Finset A}
 
-/-- Forgetting the coordinates `e_(J \ I)` of a point of `V × E_J`. -/
+/-- Forgetting the coordinates $`e_{J \setminus I}` of a point of $`V \times E_J`. -/
 def forgetL (h : I ⊆ J) : (V × ((α : J) → E α)) →L[ℝ] V × ((α : I) → E α) :=
   (ContinuousLinearMap.id ℝ V).prodMap (Finset.restrict₂L ℝ h)
 
-/-- Forgetting the coordinates `e_(J \ I)` keeps the base point and the coordinates `e_I`. -/
+/-- Forgetting the coordinates $`e_{J \setminus I}` keeps the base point and the coordinates $`e_I`.
+-/
 @[simp]
 theorem forgetL_apply (h : I ⊆ J) (p : V × ((α : J) → E α)) :
     forgetL h p = (p.1, Finset.restrict₂ (π := E) h p.2) :=
   Prod.ext rfl (Finset.restrict₂L_apply ℝ h _)
 
-/-- Forgetting the coordinates `e_(J \ I)` maps the domain of the thickening at `J` into the one
-at `I`. -/
+/-- Forgetting the coordinates $`e_{J \setminus I}` maps the domain of the thickening at {lean}`J`
+into the one at {lean}`I`. -/
 theorem forgetL_mem_thickeningDomain (h : I ⊆ J) {w : V × ((α : J) → E α)}
     (hw : w ∈ D.thickeningDomain U J) : forgetL h w ∈ D.thickeningDomain U I := by
   rw [forgetL_apply]
@@ -322,17 +344,18 @@ theorem forgetL_mem_thickeningDomain (h : I ⊆ J) {w : V × ((α : J) → E α)
 variable [DecidableEq A]
 
 variable (I J) in
-/-- The extra obstruction `(b, e) ↦ e_(J \ I)` on `V × E_J`, the coordinates indexed by `J \ I`. -/
+/-- The extra obstruction $`(b, e) \mapsto e_{J \setminus I}` on $`V \times E_J`, the coordinates
+indexed by {lean}`J \ I`. -/
 def sdiffL : (V × ((α : J) → E α)) →L[ℝ] (α : ↥(J \ I)) → E α :=
   (Finset.restrict₂L ℝ Finset.sdiff_subset).comp (ContinuousLinearMap.snd ℝ V ((α : J) → E α))
 
-/-- The extra obstruction of `(b, e)` is the restriction of `e` to `J \ I`. -/
+/-- The extra obstruction of $`(b, e)` is the restriction of $`e` to {lean}`J \ I`. -/
 @[simp]
 theorem sdiffL_apply (p : V × ((α : J) → E α)) :
     sdiffL I J p = Finset.restrict₂ (π := E) Finset.sdiff_subset p.2 :=
   Finset.restrict₂L_apply ℝ _ _
 
-/-- The extra obstruction vanishes exactly when the coordinates `e_(J \ I)` do. -/
+/-- The extra obstruction vanishes exactly when the coordinates $`e_{J \setminus I}` do. -/
 theorem sdiffL_eq_zero_iff {p : V × ((α : J) → E α)} :
     sdiffL I J p = 0 ↔ ∀ α : J, α.val ∉ I → p.2 α = 0 := by
   refine ⟨fun hp α hα ↦ ?_, fun hp ↦ funext fun α ↦ ?_⟩
@@ -340,23 +363,24 @@ theorem sdiffL_eq_zero_iff {p : V × ((α : J) → E α)} :
   · simpa using hp _ (Finset.mem_sdiff.1 α.property).2
 
 variable (J) in
-/-- Extending the obstruction coordinates of a point of `V × E_I` by zero to `V × E_J`. -/
+/-- Extending the obstruction coordinates of a point of $`V \times E_I` by zero to $`V \times E_J`.
+-/
 def extendL : (V × ((α : I) → E α)) →L[ℝ] V × ((α : J) → E α) :=
   (ContinuousLinearMap.id ℝ V).prodMap (Finset.extendByZero₂L ℝ J)
 
-/-- Extending by zero keeps the base point and extends the coordinates `e_I` by zero. -/
+/-- Extending by zero keeps the base point and extends the coordinates $`e_I` by zero. -/
 @[simp]
 theorem extendL_apply (p : V × ((α : I) → E α)) :
     extendL J p = (p.1, Finset.extendByZero₂ J p.2) :=
   Prod.ext rfl (Finset.extendByZero₂L_apply ℝ J _)
 
-/-- Extending by zero after forgetting the coordinates `e_(J \ I)` recovers a point at which they
-vanish. -/
+/-- Extending by zero after forgetting the coordinates $`e_{J \setminus I}` recovers a point at
+which they vanish. -/
 theorem extendL_forgetL (h : I ⊆ J) {w : V × ((α : J) → E α)} (hw : sdiffL I J w = 0) :
     extendL J (forgetL h w) = w := by
   rw [extendL_apply, forgetL_apply, Finset.extendByZero₂_restrict₂ h (sdiffL_eq_zero_iff.1 hw)]
 
-/-- Forgetting the coordinates `e_(J \ I)` after extending by zero is the identity. -/
+/-- Forgetting the coordinates $`e_{J \setminus I}` after extending by zero is the identity. -/
 theorem forgetL_extendL (h : I ⊆ J) (p : V × ((α : I) → E α)) :
     forgetL h (extendL J p) = p := by
   rw [extendL_apply, forgetL_apply, Finset.restrict₂_extendByZero₂ h p.2]
@@ -372,14 +396,14 @@ end Coordinates
 /-! ### The footprint maps -/
 
 variable (D U s) in
-/-- The footprint map `ψ_IJ : Z_IJ → X_I` of the zero-set atlas, forgetting the coordinates
-`e_(J \ I)`, which vanish on `Z_IJ`. -/
+/-- The footprint map $`\psi_{IJ} : Z_{IJ} \to X_I` of the zero-set atlas, forgetting the
+coordinates $`e_{J \setminus I}`, which vanish on $`Z_{IJ}`. -/
 def footprintMap {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet (D.kuranishi U s) I J) : D.thickening U s I :=
   ⟨(x.val.val.1, Finset.restrict₂ (π := E) h x.val.val.2),
     restrict₂_mem_thickening h x.val.property fun α hα ↦ mem_kuranishiZeroSet.1 x.property α hα⟩
 
-/-- The footprint map keeps the base point and the coordinates `e_I`. -/
+/-- The footprint map keeps the base point and the coordinates $`e_I`. -/
 @[simp]
 theorem coe_footprintMap {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet (D.kuranishi U s) I J) :
@@ -396,8 +420,8 @@ theorem continuous_footprintMap {I J : Finset A} (h : I ⊆ J) :
   exact (hc.fst.prodMk (continuous_pi fun α ↦
     (continuous_apply (⟨α.val, h α.property⟩ : J)).comp hc.snd)).subtype_mk _
 
-/-- The image `U_IJ` of the footprint map `ψ_IJ` is the set of points of `X_I` lying over
-`⋂_(α ∈ J) V_α`. -/
+/-- The image $`U_{IJ}` of the footprint map $`\psi_{IJ}` is the set of points of $`X_I` lying over
+$`\bigcap_{\alpha \in J} V_{\alpha}`. -/
 theorem range_footprintMap {I J : Finset A} (h : I ⊆ J) :
     range (D.footprintMap U s h) = {y | ∀ α : J, y.val.1 ∈ D.domain α} := by
   classical
@@ -409,7 +433,7 @@ theorem range_footprintMap {I J : Finset A} (h : I ⊆ J) :
       mem_kuranishiZeroSet.2 fun α hα ↦ Finset.extendByZero₂_of_notMem _ α hα⟩, ?_⟩
     exact Subtype.ext (Prod.ext rfl (Finset.restrict₂_extendByZero₂ h _))
 
-/-- The image `U_IJ` of the footprint map is open. -/
+/-- The image $`U_{IJ}` of the footprint map is open. -/
 theorem isOpen_range_footprintMap {I J : Finset A} (h : I ⊆ J) :
     IsOpen (range (D.footprintMap U s h)) := by
   rw [range_footprintMap h]
@@ -421,7 +445,7 @@ theorem isOpen_range_footprintMap {I J : Finset A} (h : I ⊆ J) :
   exact (isOpen_iInter_of_finite fun α : J ↦ D.isOpen_domain α).preimage
     continuous_subtypeVal.fst
 
-/-- `U_IJ₁ ∩ U_IJ₂ = U_I(J₁ ∪ J₂)` for the zero-set atlas. -/
+/-- $`U_{IJ_1} \cap U_{IJ_2} = U_{I(J_1 \cup J_2)}` for the zero-set atlas. -/
 theorem range_footprintMap_inter [DecidableEq A] {I J₁ J₂ : Finset A} (h₁ : I ⊆ J₁) (h₂ : I ⊆ J₂) :
     range (D.footprintMap U s h₁) ∩ range (D.footprintMap U s h₂) =
       range (D.footprintMap U s (h₁.trans (Finset.subset_union_left (s₂ := J₂)))) := by
@@ -431,14 +455,14 @@ theorem range_footprintMap_inter [DecidableEq A] {I J₁ J₂ : Finset A} (h₁ 
   exact ⟨fun h α hα ↦ hα.elim (h.1 α) (h.2 α), fun h ↦
     ⟨fun α hα ↦ h α (Or.inl hα), fun α hα ↦ h α (Or.inr hα)⟩⟩
 
-/-- `ψ_IJ⁻¹(U_IK) = U_JK ∩ Z_IJ` for the zero-set atlas. -/
+/-- $`\psi_{IJ}^{-1}(U_{IK}) = U_{JK} \cap Z_{IJ}` for the zero-set atlas. -/
 theorem footprintMap_mem_range_iff {I J K : Finset A} (hIJ : I ⊆ J) (hJK : J ⊆ K)
     (x : kuranishiZeroSet (D.kuranishi U s) I J) :
     D.footprintMap U s hIJ x ∈ range (D.footprintMap U s (hIJ.trans hJK)) ↔
       x.val ∈ range (D.footprintMap U s hJK) := by
   simp only [range_footprintMap, mem_ofPred_eq, coe_footprintMap]
 
-/-- The footprint map `ψ_IJ` is injective: the coordinates it forgets vanish on `Z_IJ`. -/
+/-- The footprint map $`\psi_{IJ}` is injective: the coordinates it forgets vanish on $`Z_{IJ}`. -/
 theorem footprintMap_injective {I J : Finset A} (h : I ⊆ J) :
     Injective (D.footprintMap U s h) := by
   classical
@@ -471,8 +495,8 @@ theorem isQuotientMap_footprintMap {I J : Finset A} (h : I ⊆ J) :
     (continuous_footprintMap h).rangeFactorization
     fun _ ↦ Subtype.ext (Subtype.ext (Prod.ext rfl (Finset.restrict₂_extendByZero₂ h _)))
 
-/-- At a point of `Z_IJ`, the derivative of `s_I` at its footprint is the derivative of `s_J`
-restricted to `V × E_I` along the extension by zero. -/
+/-- At a point of $`Z_{IJ}`, the derivative of $`s_I` at its footprint is the derivative of $`s_J`
+restricted to $`V \times E_I` along the extension by zero. -/
 private theorem fderiv_footprintMap_eq_comp [DecidableEq A] (hU : IsOpen U)
     (hs : ContDiffOn ℝ 1 s U) {I J : Finset A} (h : I ⊆ J)
     (x : kuranishiZeroSet (D.kuranishi U s) I J) :
@@ -490,8 +514,8 @@ private theorem fderiv_footprintMap_eq_comp [DecidableEq A] (hU : IsOpen U)
   rw [← hcomp, fderiv_comp _ hd (extendL (V := V) (E := E) J).differentiableAt,
     (extendL (V := V) (E := E) J).fderiv, hpx]
 
-/-- A point of `Z_IJ` over the regular locus of `X_I` is in the regular locus of `X_J`: the
-derivative of `s_J` at it restricts to that of `s_I` on `V × E_I`. -/
+/-- A point of $`Z_{IJ}` over the regular locus of $`X_I` is in the regular locus of $`X_J`: the
+derivative of $`s_J` at it restricts to that of $`s_I` on $`V \times E_I`. -/
 theorem mem_regLocus_of_footprintMap_mem (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     {I J : Finset A} (h : I ⊆ J) (x : kuranishiZeroSet (D.kuranishi U s) I J)
     (hx : D.footprintMap U s h x ∈ D.regLocus U s I) : x.val ∈ D.regLocus U s J := by
@@ -505,8 +529,8 @@ theorem mem_regLocus_of_footprintMap_mem (hU : IsOpen U) (hs : ContDiffOn ℝ 1 
 
 variable [DecidableEq A]
 
-/-- At a point of `Z_IJ` over the regular locus of `X_I`, the derivative of the thickened section
-`s_J` together with the extra obstruction `E_J → E_(J \ I)` is surjective. -/
+/-- At a point of $`Z_{IJ}` over the regular locus of $`X_I`, the derivative of the thickened
+section $`s_J` together with the extra obstruction $`E_J \to E_{J \setminus I}` is surjective. -/
 theorem surjective_fderiv_prod_sdiffL (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     {I J : Finset A} (h : I ⊆ J) (x : kuranishiZeroSet (D.kuranishi U s) I J)
     (hx : D.footprintMap U s h x ∈ D.regLocus U s I) :
@@ -526,8 +550,8 @@ theorem surjective_fderiv_prod_sdiffL (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U
   · -- The extension by zero of `E_I` is killed by the extra obstruction.
     rw [ContinuousLinearMap.prod_apply, map_add (sdiffL I J), sdiffL_extendL, add_zero, hw]
 
-/-- The dimension count of the local product model: the kernel of the derivative of `s_J`
-together with the extra obstruction has dimension `dim V - dim F + dim E_I`. -/
+/-- The dimension count of the local product model: the kernel of the derivative of $`s_J`
+together with the extra obstruction has dimension $`\dim V - \dim F + \dim E_I`. -/
 private theorem finrank_ker_eq [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     [∀ α, FiniteDimensional ℝ (E α)] {I J : Finset A} (h : I ⊆ J)
     (G : (V × ((α : J) → E α)) →L[ℝ] F × ((α : ↥(J \ I)) → E α)) (hG : Surjective G) :
@@ -542,11 +566,11 @@ private theorem finrank_ker_eq [FiniteDimensional ℝ V] [FiniteDimensional ℝ 
     Nat.cast_sum I _
   omega
 
-/-- **The local product model of the zero-set atlas.** Near a point of `Z_IJ` lying over the
-regular locus of `X_I`, the thickening `X_J` is homeomorphic to an open subset of
-`ℝ^n × E_(J \ I)`, `n = dim V - dim F + dim E_I`, by a homeomorphism whose second component is
-the extra obstruction `s_(J \ I)`. This is the implicit function theorem for the thickened section
-`s_J` together with `s_(J \ I)`. -/
+/-- *The local product model of the zero-set atlas.* Near a point of $`Z_{IJ}` lying over the
+regular locus of $`X_I`, the thickening $`X_J` is homeomorphic to an open subset of
+$`\mathbb{R}^n \times E_{J \setminus I}`, $`n = \dim V - \dim F + \dim E_I`, by a homeomorphism
+whose second component is the extra obstruction $`s_{J \setminus I}`. This is the implicit function
+theorem for the thickened section $`s_J` together with $`s_{J \setminus I}`. -/
 theorem exists_openPartialHomeomorph_zeroSet [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     [∀ α, FiniteDimensional ℝ (E α)] (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     {I J : Finset A} (h : I ⊆ J) (x : kuranishiZeroSet (D.kuranishi U s) I J)
@@ -595,7 +619,7 @@ theorem exists_openPartialHomeomorph_zeroSet [FiniteDimensional ℝ V] [FiniteDi
 /-! ### The atlas -/
 
 omit [DecidableEq A] in
-/-- The thickening at the empty index set is the zero set of `s` in `U`. -/
+/-- The thickening at the empty index set is the zero set of {lean}`s` in {lean}`U`. -/
 noncomputable def baseHomeomorph :
     D.thickening U s ∅ ≃ₜ {b | b ∈ U ∧ s b = 0} where
   toFun p := ⟨p.val.1, p.property.1.1, by simpa [thickenedSection] using p.property.2⟩
@@ -607,14 +631,16 @@ noncomputable def baseHomeomorph :
   continuous_invFun := (continuous_subtypeVal.prodMk continuous_const).subtype_mk _
 
 omit [DecidableEq A] in
-/-- The identification of `X_∅` with the zero set keeps the base point. -/
+/-- The identification of $`X_{\emptyset}` with the zero set keeps the base point. -/
 @[simp]
 theorem coe_baseHomeomorph_apply (p : D.thickening U s ∅) :
     (baseHomeomorph p : V) = p.val.1 :=
   (rfl)
 
 omit [DecidableEq A] in
-/-- The inverse identification of the zero set with `X_∅` puts the zero obstruction over `b`. -/
+/-- The inverse identification of the zero set with $`X_{\emptyset}` puts the zero obstruction over
+{lean}`b`.
+-/
 @[simp]
 theorem coe_baseHomeomorph_symm_apply (b : {b | b ∈ U ∧ s b = 0}) :
     ((baseHomeomorph (D := D)).symm b : V × ((α : (∅ : Finset A)) → E α)) = (b.val, 0) :=
@@ -658,10 +684,11 @@ noncomputable def toCore [FiniteDimensional ℝ F] [∀ α, FiniteDimensional �
       hreg, rfl⟩
     simpa [thickenedSection] using y.property.2
 
-/-- **The zero-set atlas** of a `C¹` map `s : V → F` on an open set `U` (Pardon, Definition
-5.3.1): an implicit atlas of virtual dimension `dim V - dim F` on the zero set `{b ∈ U | s b = 0}`
-with trivial isotropy groups, whose thickening at `I` is the zero set of the thickened section
-`s_I(b, e) = s b + ∑_(α ∈ I) λ_α(b)(e_α)`, given that the regular footprints cover the zero set. -/
+/-- *The zero-set atlas* of a $`C^1` map $`s : V \to F` on an open set {lean}`U` (Pardon, Definition
+5.3.1): an implicit atlas of virtual dimension $`\dim V - \dim F` on the zero set
+{lean}`{b ∈ U | s b = 0}` with trivial isotropy groups, whose thickening at $`I` is the zero set of
+the thickened section $`s_I(b, e) = s(b) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(e_{\alpha})`,
+given that the regular footprints cover the zero set. -/
 noncomputable def zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     [∀ α, FiniteDimensional ℝ (E α)] (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (hcover : ∀ b ∈ U, s b = 0 → ∃ I : Finset A, (∀ α ∈ I, b ∈ D.domain α) ∧
@@ -681,7 +708,7 @@ theorem regLocus_zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimensional ℝ F
     (D.zeroSetAtlas hU hs hcover).regLocus I = D.regLocus U s I :=
   (rfl)
 
-/-- The Kuranishi map `s_α` of the zero-set atlas is the coordinate `e_α`. -/
+/-- The Kuranishi map $`s_{\alpha}` of the zero-set atlas is the coordinate $`e_{\alpha}`. -/
 @[simp]
 theorem kuranishi_zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     [∀ α, FiniteDimensional ℝ (E α)] (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
@@ -691,7 +718,7 @@ theorem kuranishi_zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimensional ℝ 
     (D.zeroSetAtlas hU hs hcover).kuranishi J α x = x.val.2 α :=
   (rfl)
 
-/-- The footprint map of the zero-set atlas keeps the base point and the coordinates `e_I`. -/
+/-- The footprint map of the zero-set atlas keeps the base point and the coordinates $`e_I`. -/
 @[simp]
 theorem coe_footprintMap_zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     [∀ α, FiniteDimensional ℝ (E α)] (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
@@ -703,8 +730,8 @@ theorem coe_footprintMap_zeroSetAtlas [FiniteDimensional ℝ V] [FiniteDimension
   (rfl)
 
 variable (V F) in
-/-- The **standard thickening** of maps `V → F`: a single index, with obstruction space `F`
-itself, `V_α = V` and `λ_α(b) = id`. -/
+/-- The *standard thickening* of maps $`V \to F`: a single index, with obstruction space {lean}`F`
+itself, $`V_{\alpha} = V` and $`\lambda_{\alpha}(b) = \operatorname{id}`. -/
 def standard : ThickeningData V F (fun _ : Unit ↦ F) where
   domain _ := univ
   isOpen_domain _ := isOpen_univ
@@ -712,19 +739,19 @@ def standard : ThickeningData V F (fun _ : Unit ↦ F) where
   contDiffOn_map _ := contDiffOn_const
   map_eq_zero_of_notMem _ _ hb := absurd (mem_univ _) hb
 
-/-- Every datum of the standard thickening is defined over all of `V`. -/
+/-- Every datum of the standard thickening is defined over all of {lean}`V`. -/
 @[simp]
 theorem standard_domain (α : Unit) : (standard V F).domain α = univ :=
   (rfl)
 
-/-- Every map of the standard thickening is the identity of `F`. -/
+/-- Every map of the standard thickening is the identity of {lean}`F`. -/
 @[simp]
 theorem standard_map (α : Unit) (b : V) :
     (standard V F).map α b = ContinuousLinearMap.id ℝ F :=
   (rfl)
 
-/-- The regular footprints of the standard thickening cover the zero set: at every zero `b`,
-the obstruction `e ∈ F` alone already spans `F`. -/
+/-- The regular footprints of the standard thickening cover the zero set: at every zero {lean}`b`,
+the obstruction $`e \in F` alone already spans {lean}`F`. -/
 theorem standard_cover (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U) :
     ∀ b ∈ U, s b = 0 → ∃ I : Finset Unit, (∀ α ∈ I, b ∈ (standard V F).domain α) ∧
       Surjective (fderiv ℝ ((standard V F).thickenedSection s I) (b, 0)) := by
@@ -733,8 +760,9 @@ theorem standard_cover (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U) :
   rw [surjective_fderiv_thickenedSection_zero_iff hU hs ⟨hb, fun _ ↦ mem_univ b⟩]
   exact fun f ↦ ⟨0, fun _ ↦ f, by simp⟩
 
-/-- **Every `C¹` map has a zero-set atlas**: the zero-set atlas of the standard thickening, of
-virtual dimension `dim V - dim F`, on the zero set of a `C¹` map `s : V → F` on an open set `U`. -/
+/-- *Every $`C^1` map has a zero-set atlas*: the zero-set atlas of the standard thickening, of
+virtual dimension $`\dim V - \dim F`, on the zero set of a $`C^1` map $`s : V \to F` on an open set
+{lean}`U`. -/
 noncomputable def zeroSetAtlasStandard [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
     (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U) :
     ImplicitAtlas (fun _ : Unit ↦ Unit) (fun _ ↦ F) (fun _ ↦ 1)

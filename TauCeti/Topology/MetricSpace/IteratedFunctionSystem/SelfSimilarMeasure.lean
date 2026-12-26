@@ -15,52 +15,58 @@ import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-similar measures of an iterated function system
 
-Let `F : TauCeti.IFS ι X` be an iterated function system with a finite index type on a metric space
-`X` with its Borel σ-algebra, and let `p : ι → ℝ≥0∞` be a family of weights. A measure `μ` on `X`
-is *self-similar* for `F` with weights `p` (`TauCeti.IFS.IsSelfSimilarMeasure`) when
-`∑ i, p i • μ.map (F i) = μ`, that is, `μ A = ∑ i, p i * μ ((F i)⁻¹' A)` for every measurable
-set `A` (`TauCeti.IFS.isSelfSimilarMeasure_iff`).
+Let $`F`, a {name}`TauCeti.IFS` with index type $`\iota` on $`X`, be an iterated function system
+with a finite index type on a metric space $`X` with its Borel σ-algebra, and let
+$`p : \iota \to \mathbb{R}\ge0\infty` be a family of weights. A measure $`\mu` on $`X` is
+_self-similar_ for $`F` with weights $`p` ({forward}`TauCeti.IFS.IsSelfSimilarMeasure`) when
+$`\sum_i p(i) \cdot \operatorname{map}(F(i), \mu) = \mu`, that is,
+$`\mu(A) = \sum_i p(i) \cdot \mu(F(i)^{-1}(A))` for every measurable set $`A`
+({forward}`TauCeti.IFS.isSelfSimilarMeasure_iff`).
 
 The main results are the measure half of Hutchinson's theorem.
 
-* *Existence.* If `π` is a coding map of `F` and `ρ` a probability measure on `ι`, the image under
-  `π` of the product measure `ρ^ℕ` on `ℕ → ι` is self-similar with weights `fun i ↦ ρ {i}`
-  (`TauCeti.IFS.IsCodingMap.isSelfSimilarMeasure_map_infinitePi`): the product measure splits as
-  the product of its first coordinate and the shifted sequence, and the coding equation turns
-  this splitting into the invariance equation.
-* *Uniqueness.* Two self-similar probability measures with the same weights are equal
-  (`TauCeti.IFS.IsSelfSimilarMeasure.unique`), in every metric space: no completeness and no
-  attractor is needed. The operator `g ↦ ∑ i, p i * g ∘ F i` preserves the integral of a bounded
-  continuous function against a self-similar probability measure, and multiplies Lipschitz
-  constants by at most the largest ratio. Its iterates therefore make every bounded Lipschitz
-  function asymptotically constant, with the same integral against both measures. This is
-  Hutchinson's contraction argument for the distance between measures dual to Lipschitz
-  functions (Hutchinson 1981, 4.4(1)), run on bounded Lipschitz functions, which determine a
-  finite Borel measure (`MeasureTheory.ext_of_forall_integral_eq_of_lipschitzWith`), so that no
+* _Existence._ If $`\pi` is a coding map of $`F` and $`\rho` a probability measure on $`\iota`, the
+  image under $`\pi` of the product measure $`\rho^{\mathbb{N}}` on $`\mathbb{N} \to \iota` is
+  self-similar with weights $`i \mapsto \rho(\{i\})`
+  ({forward}`TauCeti.IFS.IsCodingMap.isSelfSimilarMeasure_map_infinitePi`): the product measure
+  splits as the product of its first coordinate and the shifted sequence, and the coding equation
+  turns this splitting into the invariance equation.
+* _Uniqueness._ Two self-similar probability measures with the same weights are equal
+  ({forward}`TauCeti.IFS.IsSelfSimilarMeasure.unique`), in every metric space: no completeness and
+  no attractor is needed. The operator $`g \mapsto \sum_i p(i) \cdot g \circ F(i)` preserves the
+  integral of a bounded continuous function against a self-similar probability measure, and
+  multiplies Lipschitz constants by at most the largest ratio. Its iterates therefore make every
+  bounded Lipschitz function asymptotically constant, with the same integral against both measures.
+  This is Hutchinson's contraction argument for the distance between measures dual to Lipschitz
+  functions (Hutchinson 1981, 4.4(1)), run on bounded Lipschitz functions, which determine a finite
+  Borel measure ({name}`MeasureTheory.ext_of_forall_integral_eq_of_lipschitzWith`), so that no
   assumption on the supports is needed.
-* *Mass on the attractor.* A self-similar probability measure gives an attractor mass one
-  (`TauCeti.IFS.IsAttractor.measure_eq_one`): the thickening of the attractor by `δ` has at most
-  the mass of its thickening by `max rᵢ · δ`, and the thickenings by large `δ` exhaust `X`.
-  The weights are arbitrary here; evaluating the invariance equation on `X` shows that they sum
-  to `1` (`TauCeti.IFS.IsSelfSimilarMeasure.sum_eq_one`).
-  When the image `F i '' K` is disjoint from the other images, a set `A` that meets the attractor
-  `K` only inside `F i '' K` has mass `p i * μ.map (F i) A`
-  (`TauCeti.IFS.IsAttractor.measure_eq_mul_map_apply`).
+* _Mass on the attractor._ A self-similar probability measure gives an attractor mass one
+  ({forward}`TauCeti.IFS.IsAttractor.measure_eq_one`): the thickening of the attractor by $`\delta`
+  has at most the mass of its thickening by $`\max r_i \cdot \delta`, and the thickenings by large
+  $`\delta` exhaust $`X`. The weights are arbitrary here; evaluating the invariance equation on $`X`
+  shows that they sum to $`1` ({forward}`TauCeti.IFS.IsSelfSimilarMeasure.sum_eq_one`). When the
+  image $`F(i)(K)` is disjoint from the other images, a set $`A` that meets the attractor $`K` only
+  inside $`F(i)(K)` has mass $`p(i) \cdot \operatorname{map}(F(i), \mu)(A)`
+  ({forward}`TauCeti.IFS.IsAttractor.measure_eq_mul_map_apply`).
 
-Consequently a system with an attractor has, for every family of weights summing to `1`, exactly
-one self-similar probability measure (`TauCeti.IFS.IsAttractor.existsUnique_isSelfSimilarMeasure`),
-and so does every system on a nonempty complete metric space
-(`TauCeti.IFS.existsUnique_isSelfSimilarMeasure`).
+Consequently a system with an attractor has, for every family of weights summing to $`1`, exactly
+one self-similar probability measure
+({forward}`TauCeti.IFS.IsAttractor.existsUnique_isSelfSimilarMeasure`), and so does every system on
+a nonempty complete metric space ({forward}`TauCeti.IFS.existsUnique_isSelfSimilarMeasure`).
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   section 4.4.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Theorem 2.1.1(ii).
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Theorem 2.1.1(ii).
 -/
 
 public section
@@ -72,8 +78,8 @@ namespace TauCeti.IFS
 
 variable {ι X : Type*} [MetricSpace X] [MeasurableSpace X]
 
-/-- A self-similar measure of an iterated function system `F` with weights `p`: a measure `μ`
-with `∑ i, p i • μ.map (F i) = μ`. -/
+/-- A self-similar measure of an iterated function system {lean}`F` with weights {lean}`p`: a
+measure {lean}`μ` with {lean}`∑ i, p i • μ.map (F i) = μ`. -/
 structure IsSelfSimilarMeasure [Fintype ι] (F : IFS ι X) (p : ι → ℝ≥0∞) (μ : Measure X) :
     Prop where
   /-- The invariance equation of a self-similar measure. -/
@@ -85,8 +91,8 @@ section Fintype
 
 variable [Fintype ι]
 
-/-- A measure is self-similar with weights `p` exactly when `μ A = ∑ i, p i * μ ((F i)⁻¹' A)` for
-every measurable set `A`. -/
+/-- A measure is self-similar with weights {lean}`p` exactly when
+$`\mu(A) = \sum_i p(i) \cdot \mu(F(i)^{-1}(A))` for every measurable set $`A`. -/
 theorem isSelfSimilarMeasure_iff :
     F.IsSelfSimilarMeasure p μ ↔ ∀ A, MeasurableSet A → μ A = ∑ i, p i * μ (F i ⁻¹' A) := by
   have h (A : Set X) (hA : MeasurableSet A) :
@@ -102,12 +108,12 @@ theorem measure_eq (hμ : F.IsSelfSimilarMeasure p μ) {A : Set X} (hA : Measura
     μ A = ∑ i, p i * μ (F i ⁻¹' A) :=
   isSelfSimilarMeasure_iff.1 hμ A hA
 
-/-- The weights of a self-similar probability measure sum to `1`. -/
+/-- The weights of a self-similar probability measure sum to $`1`. -/
 theorem sum_eq_one [IsProbabilityMeasure μ] (hμ : F.IsSelfSimilarMeasure p μ) : ∑ i, p i = 1 := by
   simpa using (hμ.measure_eq MeasurableSet.univ).symm
 
-/-- A constant multiple `c • μ` of a self-similar measure `μ` is self-similar with the same
-weights. -/
+/-- A constant multiple $`c \cdot \mu` of a self-similar measure {lean}`μ` is self-similar with the
+same weights. -/
 protected theorem smul (hμ : F.IsSelfSimilarMeasure p μ) (c : ℝ≥0∞) :
     F.IsSelfSimilarMeasure p (c • μ) := by
   have h (i : ι) : p i • (c • μ).map (F i) = c • (p i • μ.map (F i)) := by
@@ -124,8 +130,8 @@ namespace IsAttractor
 
 variable [Fintype ι] {K : Set X}
 
-/-- Under the invariance equation with weights summing to `1`, the thickening of an attractor by
-`δ` has at most the mass of its thickening by `F.maxRatio * δ`. -/
+/-- Under the invariance equation with weights summing to $`1`, the thickening of an attractor by
+{lean}`δ` has at most the mass of its thickening by {lean}`F.maxRatio * δ`. -/
 private theorem measure_thickening_le_mul [IsProbabilityMeasure μ] (hK : F.IsAttractor K)
     (hμ : F.IsSelfSimilarMeasure p μ) (δ : ℝ) :
     μ (thickening δ K) ≤ μ (thickening (F.maxRatio * δ) K) := by
@@ -180,9 +186,9 @@ private theorem measure_thickening_eq_one [IsProbabilityMeasure μ] (hK : F.IsAt
     _ ≤ μ (thickening ε K) := iSup_le fun n ↦ by
         simpa [mul_div_cancel₀ _ (pow_pos hr₀ n).ne'] using hle n (ε / r ^ n)
 
-/-- **A self-similar measure is carried by the attractor.** If `K` is an attractor of `F` and `μ` a
-probability measure with `∑ i, p i • μ.map (F i) = μ`, then `μ K = 1`, for arbitrary weights `p`
-(Hutchinson 1981, 4.4(4)). -/
+/-- *A self-similar measure is carried by the attractor.* If {lean}`K` is an attractor of {lean}`F`
+and {lean}`μ` a probability measure with {lean}`∑ i, p i • μ.map (F i) = μ`, then {lean}`μ K = 1`,
+for arbitrary weights {lean}`p` (Hutchinson 1981, 4.4(4)). -/
 theorem measure_eq_one [IsProbabilityMeasure μ] (hK : F.IsAttractor K)
     (hμ : F.IsSelfSimilarMeasure p μ) : μ K = 1 :=
   -- The thickening masses tend to `μ K`, and they are all `1`.
@@ -190,10 +196,10 @@ theorem measure_eq_one [IsProbabilityMeasure μ] (hK : F.IsAttractor K)
     hK.isCompact.isClosed) (tendsto_const_nhds.congr' (eventually_mem_nhdsWithin.mono
       fun _ hε ↦ (hK.measure_thickening_eq_one hμ hε).symm))
 
-/-- **Mass of a set inside one image.** Let `K` be an attractor of `F` and `μ` a self-similar
-probability measure with weights `p`. If the image `F i '' K` is disjoint from the other images
-and a set `A` meets `K` only inside `F i '' K`, then `μ A = p i * μ.map (F i) A`: the other terms
-of the invariance equation vanish. -/
+/-- *Mass of a set inside one image.* Let {lean}`K` be an attractor of {lean}`F` and {lean}`μ` a
+self-similar probability measure with weights {lean}`p`. If the image {lean}`F i '' K` is disjoint
+from the other images and a set {lean}`A` meets {lean}`K` only inside {lean}`F i '' K`, then
+{lean}`μ A = p i * μ.map (F i) A`: the other terms of the invariance equation vanish. -/
 theorem measure_eq_mul_map_apply [IsProbabilityMeasure μ] (hK : F.IsAttractor K)
     (hμ : F.IsSelfSimilarMeasure p μ) {i : ι} (hd : ∀ j, j ≠ i → Disjoint (F i '' K) (F j '' K))
     {A : Set X} (hAi : A ∩ K ⊆ F i '' K) : μ A = p i * μ.map (F i) A := by
@@ -219,12 +225,13 @@ section Uniqueness
 
 variable [Fintype ι]
 
-/-- The transfer operator `g ↦ ∑ i, p i * g ∘ F i`, dual to the invariance equation. -/
+/-- The transfer operator $`g \mapsto \sum_i p(i) \cdot g \circ F(i)`, dual to the invariance
+equation. -/
 private noncomputable def transfer (F : IFS ι X) (p : ι → ℝ≥0∞) (g : X → ℝ) (x : X) : ℝ :=
   ∑ i, (p i).toReal * g (F i x)
 
 omit [MeasurableSpace X] [BorelSpace X] in
-/-- The transfer operator preserves the bound `|g| ≤ 1`. -/
+/-- The transfer operator preserves the bound $`|g| \le 1`. -/
 private theorem abs_transfer_le (hp : ∑ i, p i = 1) {g : X → ℝ} (hg : ∀ x, |g x| ≤ 1) (x : X) :
     |transfer F p g x| ≤ 1 := by
   simpa only [transfer, PMF.ofFintype_apply] using
@@ -271,8 +278,8 @@ private theorem integral_transfer [IsProbabilityMeasure μ] (hμ : F.IsSelfSimil
   rw [integral_smul_measure, integral_map (F.continuous i).aemeasurable
     hgc.aestronglyMeasurable, integral_const_mul, smul_eq_mul]
 
-/-- Against a self-similar probability measure, the integral of a bounded `1`-Lipschitz function
-differs from its `n`-th transfer at a point `x₀` by an amount tending to `0` with `n`. -/
+/-- Against a self-similar probability measure, the integral of a bounded $`1`-Lipschitz function
+differs from its $`n`-th transfer at a point {lean}`x₀` by an amount tending to $`0` with $`n`. -/
 private theorem tendsto_integral_sub_transfer_iterate [IsProbabilityMeasure μ]
     (hμ : F.IsSelfSimilarMeasure p μ) {g : X → ℝ} (hgl : LipschitzWith 1 g)
     (hg : ∀ x, |g x| ≤ 1) (x₀ : X) :
@@ -312,7 +319,7 @@ private theorem tendsto_integral_sub_transfer_iterate [IsProbabilityMeasure μ]
     integral_const, hinv n]
   simp
 
-/-- **Uniqueness of self-similar measures.** Two self-similar probability measures of an iterated
+/-- *Uniqueness of self-similar measures.* Two self-similar probability measures of an iterated
 function system with finitely many maps and the same weights are equal. No completeness and no
 attractor is needed (compare Hutchinson 1981, 4.4(1), and Bishop and Peres, Theorem 2.1.1(ii),
 where uniqueness is among measures of bounded support or on the attractor). -/
@@ -333,10 +340,10 @@ section Existence
 
 variable [Fintype ι]
 
-/-- **The self-similar measure as the image of a product measure.** If `π` is a coding map of `F`
-and `ρ` a probability measure on the finite index type `ι`, the image under `π` of the product
-measure `ρ^ℕ` on `ℕ → ι` is self-similar with weights `fun i ↦ ρ {i}`
-(Hutchinson 1981, 4.4(4)(i)). -/
+/-- *The self-similar measure as the image of a product measure.* If {lean}`π` is a coding map of
+{lean}`F` and {lean}`ρ` a probability measure on the finite index type {lean}`ι`, the image under
+{lean}`π` of the product measure $`\rho^{\mathbb{N}}` on $`\mathbb{N} \to \iota` is self-similar
+with weights {lean}`fun i ↦ ρ {i}` (Hutchinson 1981, 4.4(4)(i)). -/
 theorem IsCodingMap.isSelfSimilarMeasure_map_infinitePi [TopologicalSpace ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] {π : (ℕ → ι) → X} (hπ : F.IsCodingMap π)
     (ρ : Measure ι) [IsProbabilityMeasure ρ] :
@@ -363,9 +370,10 @@ theorem IsCodingMap.isSelfSimilarMeasure_map_infinitePi [TopologicalSpace ι] [M
   rw [mul_comm, Measure.map_apply hπm ((F.continuous i).measurable hA)]
   simp only [preimage_preimage]
 
-/-- **Existence and uniqueness of the self-similar measure, given an attractor.** If `F` has an
-attractor and `p` is a family of weights summing to `1`, there is exactly one probability measure
-`μ` with `∑ i, p i • μ.map (F i) = μ`. No completeness is needed. -/
+/-- *Existence and uniqueness of the self-similar measure, given an attractor.* If {lean}`F` has an
+attractor and {lean}`p` is a family of weights summing to $`1`, there is exactly one probability
+measure $`\mu` with $`\sum_i p(i) \cdot \operatorname{map}(F(i), \mu) = \mu`. No completeness is
+needed. -/
 theorem IsAttractor.existsUnique_isSelfSimilarMeasure {K : Set X} (hK : F.IsAttractor K)
     (hp : ∑ i, p i = 1) :
     ∃! μ : Measure X, IsProbabilityMeasure μ ∧ F.IsSelfSimilarMeasure p μ := by
@@ -383,10 +391,10 @@ theorem IsAttractor.existsUnique_isSelfSimilarMeasure {K : Set X} (hK : F.IsAttr
   exact ⟨_, ⟨inferInstance, h⟩, fun μ ⟨_, hμ⟩ ↦ hμ.unique h⟩
 
 variable (F) in
-/-- **Existence and uniqueness of the self-similar measure** (Hutchinson 1981, 4.4(1); Bishop and
+/-- *Existence and uniqueness of the self-similar measure* (Hutchinson 1981, 4.4(1); Bishop and
 Peres, Theorem 2.1.1(ii)). For an iterated function system with finitely many maps on a nonempty
-complete metric space and a family of weights `p` summing to `1`, there is exactly one probability
-measure `μ` with `∑ i, p i • μ.map (F i) = μ`. -/
+complete metric space and a family of weights {lean}`p` summing to $`1`, there is exactly one
+probability measure $`\mu` with $`\sum_i p(i) \cdot \operatorname{map}(F(i), \mu) = \mu`. -/
 theorem existsUnique_isSelfSimilarMeasure [CompleteSpace X] [Nonempty X] (hp : ∑ i, p i = 1) :
     ∃! μ : Measure X, IsProbabilityMeasure μ ∧ F.IsSelfSimilarMeasure p μ := by
   have : Nonempty ι := by

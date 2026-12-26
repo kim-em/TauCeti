@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.MetricSpace.Arclength.Basic
 public import TauCeti.Analysis.ConstantSpeed
 
+set_option doc.verso true
+
 /-!
 # Arclength parametrization of simple closed curves
 
@@ -21,13 +23,13 @@ Together with the increasing arclength homeomorphism, this permits transporting 
 constructions on simple closed curves to a Lipschitz parameter without losing their orientation
 or introducing repeated points.
 
-The construction uses Mathlib's `naturalParameterization` and its unit-speed theorem,
-together with `HasConstantSpeedOnWith.lipschitzOnWith`; there is no additional curve or
+The construction uses Mathlib's {name}`naturalParameterization` and its unit-speed theorem,
+together with {name}`HasConstantSpeedOnWith.lipschitzOnWith`; there is no additional curve or
 length carrier.
 
 ## References
 
-* L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows*, second edition, §1.1
+* L. Ambrosio, N. Gigli, G. Savaré, _Gradient Flows_, second edition, §1.1
   (arclength parametrization of metric curves).
 -/
 
@@ -41,7 +43,7 @@ namespace BoundedVariationOn
 variable {X : Type*} [MetricSpace X] {γ : ℝ → X} {a b : ℝ}
 
 /-- Half-open injectivity of a continuous rectifiable curve passes to its natural
-parameterization on `[0, L)`. -/
+parameterization on $`[0, L)`. -/
 theorem injOn_naturalParameterization_Ico
     (hγ : BoundedVariationOn γ (Icc a b)) (hcont : ContinuousOn γ (Icc a b))
     (hinj : InjOn γ (Ico a b)) (hab : a ≤ b) :

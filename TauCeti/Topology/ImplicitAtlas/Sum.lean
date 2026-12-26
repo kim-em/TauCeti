@@ -8,42 +8,49 @@ module
 public import TauCeti.Topology.Constructions.SumProd
 public import TauCeti.Topology.ImplicitAtlas.Prod
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions of implicit atlases
 
-Let `𝒜₁` be an implicit atlas of virtual dimension `d` on `X₁`, indexed by `A₁`, and `𝒜₂` one of
-the same virtual dimension `d` on `X₂`, indexed by `A₂`. Their *disjoint union* `𝒜₁.sum 𝒜₂` is
-an implicit atlas of virtual dimension `d` on `X₁ ⊕ X₂`, indexed by `A₁ ⊕ A₂` (Pardon,
-Lemma 5.2.3). A finite set `I ⊆ A₁ ⊕ A₂` has a left part `I₁ = I.toLeft ⊆ A₁` and a right part
-`I₂ = I.toRight ⊆ A₂`, and at `I` the disjoint union atlas has:
+Let $`\mathcal{A}_1` be an implicit atlas of virtual dimension $`d` on $`X_1`, indexed by $`A_1`,
+and $`\mathcal{A}_2` one of the same virtual dimension $`d` on $`X_2`, indexed by $`A_2`. Their
+_disjoint union_ ({forward}`TauCeti.ImplicitAtlas.Core.sum` applied to $`\mathcal{A}_1` and
+$`\mathcal{A}_2`) is an implicit atlas of virtual dimension $`d` on $`X_1 \oplus X_2`, indexed by
+$`A_1 \oplus A_2` (Pardon, Lemma 5.2.3). A finite set $`I \subseteq A_1 \oplus A_2` has a left part
+$`I_1 \subseteq A_1` (given by {name}`Finset.toLeft` of $`I`) and a right part $`I_2 \subseteq A_2`
+(given by {name}`Finset.toRight` of $`I`), and at $`I` the disjoint union atlas has:
 
-* the groups `Γ_α` and obstruction representations `E_α` of the atlas that `α` comes from
-  (`Sum.elim Γ₁ Γ₂`, `Sum.elim E₁ E₂` and `TauCeti.ImplicitAtlas.sumElimRep ρ₁ ρ₂`, as for the
-  product atlas);
-* the thickening `X₁_(I₁)` if `I` has no right indices, `X₂_(I₂)` if it has no left indices, and
-  the empty space if it has both (`TauCeti.ImplicitAtlas.SumThickening`); at `I = ∅` it is
-  `X₁_∅ ⊕ X₂_∅ ≅ X₁ ⊕ X₂`;
-* on the summand `X₁_(I₁)` the action, Kuranishi maps, regular locus and footprint maps of `𝒜₁`,
-  and on `X₂_(I₂)` those of `𝒜₂`.
+* the groups $`\Gamma_{\alpha}` and obstruction representations $`E_{\alpha}` of the atlas that
+  $`\alpha` comes from ({forward_lean}`Sum.elim Γ₁ Γ₂`, {forward_lean}`Sum.elim E₁ E₂` and
+  $`\operatorname{sumElimRep}(\rho_1, \rho_2)`, as for the product atlas);
+* the thickening $`{X_1}_{I_1}` if $`I` has no right indices, $`{X_2}_{I_2}` if it has no left
+  indices, and the empty space if it has both ({forward}`TauCeti.ImplicitAtlas.SumThickening`); at
+  $`I = \emptyset` it is $`{X_1}_\emptyset \oplus {X_2}_\emptyset \cong X_1 \oplus X_2`;
+* on the summand $`{X_1}_{I_1}` the action, Kuranishi maps, regular locus and footprint maps of
+  $`\mathcal{A}_1`, and on $`{X_2}_{I_2}` those of $`\mathcal{A}_2`.
 
-The thickening at an index set with indices from both atlases must be empty. Taking `X₁_(I₁)`
-there instead would let the group `Γ₂_(I₂)` act trivially over the regular locus, against the
-freeness axiom when it is nontrivial, and the extra obstruction `s_(J \ I)` would have no
-component in the directions of `E₂_(J₂ \ I₂)`, against the local product model.
+The thickening at an index set with indices from both atlases must be empty. Taking $`{X_1}_{I_1}`
+there instead would let the group $`{\Gamma_2}_{I_2}` act trivially over the regular locus, against
+the freeness axiom when it is nontrivial, and the extra obstruction $`s_{J \setminus I}` would have
+no component in the directions of $`{E_2}_{J_2 \setminus I_2}`, against the local product model.
 
-Every axiom of `TauCeti.ImplicitAtlas.Core` holds summand by summand
-(`TauCeti.ImplicitAtlas.Core.sum`). The zero sets `Z_IJ` split into those of the two atlases
-(`TauCeti.ImplicitAtlas.inl_mem_kuranishiZeroSet_sumKuranishi`,
-`TauCeti.ImplicitAtlas.inr_mem_kuranishiZeroSet_sumKuranishi`), and the footprint maps of the
-two atlases are open maps (`TauCeti.ImplicitAtlas.Core.isOpenMap_footprintMap`), so the footprint
-maps of the disjoint union are again quotient maps onto their images. The regular footprint of
-the disjoint union at `I` is the copy of `V₁_(I₁)` in `X₁` when `I₂ = ∅` together with the copy
-of `V₂_(I₂)` in `X₂` when `I₁ = ∅` (`TauCeti.ImplicitAtlas.Core.inl_mem_footprint_sum`,
-`TauCeti.ImplicitAtlas.Core.inr_mem_footprint_sum`), so these footprints cover `X₁ ⊕ X₂`. A local
-product model of `𝒜₁` is one of the disjoint union on the first summand
-(`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inl`): when `J₂ = ∅` the extra
-obstruction space `E_(J \ I)` is `E₁_(J₁ \ I₁)`. Symmetrically for `𝒜₂`.
+Every axiom of {name}`TauCeti.ImplicitAtlas.Core` holds summand by summand
+({forward}`TauCeti.ImplicitAtlas.Core.sum`). The zero sets $`Z_{IJ}` split into those of the two
+atlases ({forward}`TauCeti.ImplicitAtlas.inl_mem_kuranishiZeroSet_sumKuranishi`,
+{forward}`TauCeti.ImplicitAtlas.inr_mem_kuranishiZeroSet_sumKuranishi`), and the footprint maps of
+the two atlases are open maps ({name}`TauCeti.ImplicitAtlas.Core.isOpenMap_footprintMap`), so the
+footprint maps of the disjoint union are again quotient maps onto their images. The regular
+footprint of the disjoint union at $`I` is the copy of $`{V_1}_{I_1}` in $`X_1` when
+$`I_2 = \emptyset` together with the copy of $`{V_2}_{I_2}` in $`X_2` when $`I_1 = \emptyset`
+({forward}`TauCeti.ImplicitAtlas.Core.inl_mem_footprint_sum`,
+{forward}`TauCeti.ImplicitAtlas.Core.inr_mem_footprint_sum`), so these footprints cover
+$`X_1 \oplus X_2`. A local product model of $`\mathcal{A}_1` is one of the disjoint union on the
+first summand ({forward}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inl`): when
+$`J_2 = \emptyset` the extra obstruction space $`E_{J \setminus I}` is $`{E_1}_{J_1 \setminus I_1}`.
+Symmetrically for $`\mathcal{A}_2`.
 
 A moduli space that splits into open and closed pieces gets an atlas from atlases on the pieces
 in this way, and the disjoint union atlas is the one on which the virtual class of a disjoint
@@ -51,27 +58,28 @@ union is to be compared with the classes of its pieces.
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.SumThickening`: the thickenings of a disjoint union atlas.
-* `TauCeti.ImplicitAtlas.sumAct`: the actions on the thickenings of a disjoint union atlas.
-* `TauCeti.ImplicitAtlas.sumKuranishi`: the Kuranishi maps of a disjoint union atlas.
-* `TauCeti.ImplicitAtlas.Core.sum`: the disjoint union of the data and axioms of two implicit
-  atlases other than their local product models.
-* `TauCeti.ImplicitAtlas.sum`: the disjoint union of two implicit atlases of the same virtual
-  dimension.
+* {forward}`TauCeti.ImplicitAtlas.SumThickening`: the thickenings of a disjoint union atlas.
+* {forward}`TauCeti.ImplicitAtlas.sumAct`: the actions on the thickenings of a disjoint union atlas.
+* {forward}`TauCeti.ImplicitAtlas.sumKuranishi`: the Kuranishi maps of a disjoint union atlas.
+* {forward}`TauCeti.ImplicitAtlas.Core.sum`: the disjoint union of the data and axioms of two
+  implicit atlases other than their local product models.
+* {forward}`TauCeti.ImplicitAtlas.sum`: the disjoint union of two implicit atlases of the same
+  virtual dimension.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inl`,
-  `TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inr`: the thickenings of the two atlases
-  are the open summands of the thickenings of the disjoint union.
-* `TauCeti.ImplicitAtlas.Core.footprintMap_sum_inl`,
-  `TauCeti.ImplicitAtlas.Core.footprintMap_sum_inr`: the footprint maps of the disjoint union.
-* `TauCeti.ImplicitAtlas.Core.inl_mem_footprint_sum`,
-  `TauCeti.ImplicitAtlas.Core.inr_mem_footprint_sum`: the regular footprints of the disjoint
+* {forward}`TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inl`,
+  {forward}`TauCeti.ImplicitAtlas.isOpenEmbedding_sumThickening_inr`: the thickenings of the two
+  atlases are the open summands of the thickenings of the disjoint union.
+* {forward}`TauCeti.ImplicitAtlas.Core.footprintMap_sum_inl`,
+  {forward}`TauCeti.ImplicitAtlas.Core.footprintMap_sum_inr`: the footprint maps of the disjoint
   union.
-* `TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inl`,
-  `TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inr`: local product models of the two
-  atlases are local product models of the disjoint union.
+* {forward}`TauCeti.ImplicitAtlas.Core.inl_mem_footprint_sum`,
+  {forward}`TauCeti.ImplicitAtlas.Core.inr_mem_footprint_sum`: the regular footprints of the
+  disjoint union.
+* {forward}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inl`,
+  {forward}`TauCeti.ImplicitAtlas.exists_openPartialHomeomorph_sum_inr`: local product models of the
+  two atlases are local product models of the disjoint union.
 
 ## References
 
@@ -93,9 +101,10 @@ variable {A₁ A₂ : Type*}
 
 /-! ### The data of a disjoint union atlas -/
 
-/-- The thickening at `I ⊆ A₁ ⊕ A₂` of the disjoint union of atlases with thickenings `T₁` and
-`T₂`: the thickening `T₁ I.toLeft` of the first atlas if `I` has no right indices, the thickening
-`T₂ I.toRight` of the second if `I` has no left indices, and empty if `I` has both. -/
+/-- The thickening at $`I \subseteq A_1 \oplus A_2` of the disjoint union of atlases with
+thickenings {lean}`T₁` and {lean}`T₂`: the thickening {lean}`T₁ I.toLeft` of the first atlas if
+{lean}`I` has no right indices, the thickening {lean}`T₂ I.toRight` of the second if {lean}`I` has
+no left indices, and empty if {lean}`I` has both. -/
 abbrev SumThickening (T₁ : Finset A₁ → Type*) (T₂ : Finset A₂ → Type*) (I : Finset (A₁ ⊕ A₂)) :=
   {_x : T₁ I.toLeft // I.toRight = ∅} ⊕ {_y : T₂ I.toRight // I.toLeft = ∅}
 
@@ -105,9 +114,11 @@ variable {Γ₁ : A₁ → Type u} {Γ₂ : A₂ → Type u} [∀ a, Group (Γ�
   {T₁ : Finset A₁ → Type*} {T₂ : Finset A₂ → Type*} [∀ I, TopologicalSpace (T₁ I)]
   [∀ I, TopologicalSpace (T₂ I)]
 
-/-- The action of `Γ_I = Γ₁_(I.toLeft) × Γ₂_(I.toRight)` on the thickening
-`TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union atlas: `Γ₁_(I.toLeft)` acts on
-the first summand and `Γ₂_(I.toRight)` on the second. -/
+/-- The action of
+$`\Gamma_I = {\Gamma_1}_{\operatorname{toLeft}(I)} \times {\Gamma_2}_{\operatorname{toRight}(I)}` on
+the thickening {lean}`TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union atlas:
+$`{\Gamma_1}_{\operatorname{toLeft}(I)}` acts on the first summand and
+$`{\Gamma_2}_{\operatorname{toRight}(I)}` on the second. -/
 def sumAct (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T₁ I ≃ₜ T₁ I))
     (act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)) (I : Finset (A₁ ⊕ A₂)) :
     ((α : I) → Sum.elim Γ₁ Γ₂ α) →* (SumThickening T₁ T₂ I ≃ₜ SumThickening T₁ T₂ I) where
@@ -136,7 +147,8 @@ def sumAct (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T₁ I ≃
     · exact (congrArg (fun p ↦ act₂ I.toRight p.2 y.val) h).trans
         (DFunLike.congr_fun (map_mul (act₂ I.toRight) (e g).2 (e g').2) y.val)
 
-/-- On the first summand, `Γ_I` acts through its left part `Γ₁_(I.toLeft)`. -/
+/-- On the first summand, $`\Gamma_I` acts through its left part
+$`{\Gamma_1}_{\operatorname{toLeft}(I)}`. -/
 @[simp]
 theorem sumAct_inl (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T₁ I ≃ₜ T₁ I))
     (act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)) (I : Finset (A₁ ⊕ A₂))
@@ -146,7 +158,8 @@ theorem sumAct_inl (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T�
         x.property⟩ :=
   (rfl)
 
-/-- On the second summand, `Γ_I` acts through its right part `Γ₂_(I.toRight)`. -/
+/-- On the second summand, $`\Gamma_I` acts through its right part
+$`{\Gamma_2}_{\operatorname{toRight}(I)}`. -/
 @[simp]
 theorem sumAct_inr (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T₁ I ≃ₜ T₁ I))
     (act₂ : ∀ I : Finset A₂, ((b : I) → Γ₂ b) →* (T₂ I ≃ₜ T₂ I)) (I : Finset (A₁ ⊕ A₂))
@@ -156,9 +169,9 @@ theorem sumAct_inr (act₁ : ∀ I : Finset A₁, ((a : I) → Γ₁ a) →* (T�
         y.property⟩ :=
   (rfl)
 
-/-- If `I` has no right indices, the thickening `X₁_(I₁)` of the first atlas is an open subspace
-of the thickening `TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union atlas: its
-first summand. -/
+/-- If {lean}`I` has no right indices, the thickening $`{X_1}_{I_1}` of the first atlas is an open
+subspace of the thickening {lean}`TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union
+atlas: its first summand. -/
 theorem isOpenEmbedding_sumThickening_inl {I : Finset (A₁ ⊕ A₂)} (hI : I.toRight = ∅) :
     IsOpenEmbedding fun x : T₁ I.toLeft ↦ (.inl ⟨x, hI⟩ : SumThickening T₁ T₂ I) :=
   IsOpenEmbedding.inl.comp
@@ -170,9 +183,9 @@ theorem isOpenEmbedding_sumThickening_inl {I : Finset (A₁ ⊕ A₂)} (hI : I.t
        continuous_invFun := continuous_subtypeVal } :
       T₁ I.toLeft ≃ₜ {_x : T₁ I.toLeft // I.toRight = ∅}).isOpenEmbedding
 
-/-- If `I` has no left indices, the thickening `X₂_(I₂)` of the second atlas is an open subspace
-of the thickening `TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union atlas: its
-second summand. -/
+/-- If {lean}`I` has no left indices, the thickening $`{X_2}_{I_2}` of the second atlas is an open
+subspace of the thickening {lean}`TauCeti.ImplicitAtlas.SumThickening T₁ T₂ I` of a disjoint union
+atlas: its second summand. -/
 theorem isOpenEmbedding_sumThickening_inr {I : Finset (A₁ ⊕ A₂)} (hI : I.toLeft = ∅) :
     IsOpenEmbedding fun y : T₂ I.toRight ↦ (.inr ⟨y, hI⟩ : SumThickening T₁ T₂ I) :=
   IsOpenEmbedding.inr.comp
@@ -190,9 +203,9 @@ section Kuranishi
 
 variable {T₁ : Finset A₁ → Type*} {T₂ : Finset A₂ → Type*} {E₁ : A₁ → Type v} {E₂ : A₂ → Type v}
 
-/-- The Kuranishi maps of a disjoint union atlas: for `α ∈ J`, the Kuranishi map `s_α` of the atlas
-that `α` comes from, on the summand of that atlas. On the other summand, which is empty since `J`
-then has indices from both atlases, its value is `0`. -/
+/-- The Kuranishi maps of a disjoint union atlas: for $`\alpha \in J`, the Kuranishi map
+$`s_{\alpha}` of the atlas that {lean}`α` comes from, on the summand of that atlas. On the other
+summand, which is empty since {lean}`J` then has indices from both atlases, its value is $`0`. -/
 def sumKuranishi [∀ a, Zero (E₁ a)] [∀ b, Zero (E₂ b)]
     (s₁ : ∀ (J : Finset A₁) (a : J), T₁ J → E₁ a) (s₂ : ∀ (J : Finset A₂) (b : J), T₂ J → E₂ b) :
     ∀ (J : Finset (A₁ ⊕ A₂)) (α : J), SumThickening T₁ T₂ J → Sum.elim E₁ E₂ α
@@ -223,8 +236,8 @@ end Zero
 
 variable [∀ a, NormedAddCommGroup (E₁ a)] [∀ b, NormedAddCommGroup (E₂ b)]
 
-/-- A point of the first summand lies in the zero set `Z_IJ` of the disjoint union exactly when it
-lies in the zero set `Z₁_(I₁J₁)` of the first atlas. -/
+/-- A point of the first summand lies in the zero set $`Z_{IJ}` of the disjoint union exactly when
+it lies in the zero set $`{Z_1}_{I_1J_1}` of the first atlas. -/
 @[simp high]
 theorem inl_mem_kuranishiZeroSet_sumKuranishi {I J : Finset (A₁ ⊕ A₂)}
     (x : {_x : T₁ J.toLeft // J.toRight = ∅}) :
@@ -237,8 +250,8 @@ theorem inl_mem_kuranishiZeroSet_sumKuranishi {I J : Finset (A₁ ⊕ A₂)}
   · exact hx ⟨α, mem_toLeft.2 hα⟩ (by simpa using hαI)
   · rfl
 
-/-- A point of the second summand lies in the zero set `Z_IJ` of the disjoint union exactly when
-it lies in the zero set `Z₂_(I₂J₂)` of the second atlas. -/
+/-- A point of the second summand lies in the zero set $`Z_{IJ}` of the disjoint union exactly when
+it lies in the zero set $`{Z_2}_{I_2J_2}` of the second atlas. -/
 @[simp high]
 theorem inr_mem_kuranishiZeroSet_sumKuranishi {I J : Finset (A₁ ⊕ A₂)}
     (y : {_y : T₂ J.toRight // J.toLeft = ∅}) :
@@ -273,7 +286,7 @@ namespace Core
 
 variable (𝒜₁ : ImplicitAtlas.Core Γ₁ E₁ ρ₁ T₁ act₁ X₁) (𝒜₂ : ImplicitAtlas.Core Γ₂ E₂ ρ₂ T₂ act₂ X₂)
 
-/-- The footprint map of a disjoint union atlas on the points of `Z_IJ` in the first summand. -/
+/-- The footprint map of a disjoint union atlas on the points of $`Z_{IJ}` in the first summand. -/
 private def sumFootprintMapInl {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : {x : {_x : T₁ J.toLeft // J.toRight = ∅} // (.inl x : SumThickening T₁ T₂ J) ∈
       kuranishiZeroSet (sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J}) :
@@ -282,7 +295,7 @@ private def sumFootprintMapInl {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
       ⟨x.val.val, (inl_mem_kuranishiZeroSet_sumKuranishi _ _ _).1 x.property⟩,
     subset_empty.1 (x.val.property ▸ toRight_subset_toRight h)⟩
 
-/-- The footprint map of a disjoint union atlas on the points of `Z_IJ` in the second summand. -/
+/-- The footprint map of a disjoint union atlas on the points of $`Z_{IJ}` in the second summand. -/
 private def sumFootprintMapInr {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (y : {y : {_y : T₂ J.toRight // J.toLeft = ∅} // (.inr y : SumThickening T₁ T₂ J) ∈
       kuranishiZeroSet (sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J}) :
@@ -291,8 +304,8 @@ private def sumFootprintMapInr {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
       ⟨y.val.val, (inr_mem_kuranishiZeroSet_sumKuranishi _ _ _).1 y.property⟩,
     subset_empty.1 (y.val.property ▸ toLeft_subset_toLeft h)⟩
 
-/-- The footprint map `ψ_IJ` of a disjoint union atlas: `ψ₁_(I₁J₁)` on the first summand and
-`ψ₂_(I₂J₂)` on the second. -/
+/-- The footprint map $`\psi_{IJ}` of a disjoint union atlas: $`{\psi_1}_{I_1J_1}` on the first
+summand and $`{\psi_2}_{I_2J_2}` on the second. -/
 private def sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J) :
     kuranishiZeroSet (sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J → SumThickening T₁ T₂ I :=
   Sum.map (sumFootprintMapInl 𝒜₁ 𝒜₂ h) (sumFootprintMapInr 𝒜₁ 𝒜₂ h) ∘ Homeomorph.subtypeSum
@@ -327,9 +340,9 @@ private theorem continuous_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I
     (((𝒜₂.continuous_footprintMap _).comp (by fun_prop)).subtype_mk _)).comp
       Homeomorph.subtypeSum.continuous
 
-/-- The footprint map of a disjoint union atlas is an open map. If `J` has no right indices, the
-points of `Z_IJ` in the first summand form a copy of `Z₁_(I₁J₁)`, on which it is `ψ₁_(I₁J₁)`;
-otherwise there are none. -/
+/-- The footprint map of a disjoint union atlas is an open map. If {lean}`J` has no right indices,
+the points of $`Z_{IJ}` in the first summand form a copy of $`{Z_1}_{I_1J_1}`, on which it is
+$`{\psi_1}_{I_1J_1}`; otherwise there are none. -/
 private theorem isOpenMap_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J) :
     IsOpenMap (sumFootprintMap 𝒜₁ 𝒜₂ h) := by
   refine (IsOpenMap.sumMap ?_ ?_).comp Homeomorph.subtypeSum.isOpenMap
@@ -364,8 +377,9 @@ private theorem isOpenMap_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I 
         ⟨fun y ↦ hJ y.val.property⟩
       exact fun U _ ↦ by simp [Set.eq_empty_of_isEmpty U]
 
-/-- A point of the first summand of `X_I` lies in the image `U_IJ` of the footprint map of a
-disjoint union atlas exactly when `J` has no right indices and the point lies in `U₁_(I₁J₁)`. -/
+/-- A point of the first summand of $`X_I` lies in the image $`U_{IJ}` of the footprint map of a
+disjoint union atlas exactly when {lean}`J` has no right indices and the point lies in
+$`{U_1}_{I_1J_1}`. -/
 private theorem inl_mem_range_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : {_x : T₁ I.toLeft // I.toRight = ∅}) :
     .inl x ∈ range (sumFootprintMap 𝒜₁ 𝒜₂ h) ↔
@@ -380,8 +394,9 @@ private theorem inl_mem_range_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h 
       rw [sumFootprintMap_inl]
       exact congrArg Sum.inl (Subtype.ext hzx)⟩
 
-/-- A point of the second summand of `X_I` lies in the image `U_IJ` of the footprint map of a
-disjoint union atlas exactly when `J` has no left indices and the point lies in `U₂_(I₂J₂)`. -/
+/-- A point of the second summand of $`X_I` lies in the image $`U_{IJ}` of the footprint map of a
+disjoint union atlas exactly when {lean}`J` has no left indices and the point lies in
+$`{U_2}_{I_2J_2}`. -/
 private theorem inr_mem_range_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (y : {_y : T₂ I.toRight // I.toLeft = ∅}) :
     .inr y ∈ range (sumFootprintMap 𝒜₁ 𝒜₂ h) ↔
@@ -396,9 +411,9 @@ private theorem inr_mem_range_sumFootprintMap {I J : Finset (A₁ ⊕ A₂)} (h 
       rw [sumFootprintMap_inr]
       exact congrArg Sum.inr (Subtype.ext hzy)⟩
 
-/-- `U_IJ₁ ∩ U_IJ₂ = U_I(J₁ ∪ J₂)` for the footprint maps of a disjoint union atlas: on each summand
-this is the same identity for the atlas of that summand, and `J₁ ∪ J₂` has no right (left)
-indices exactly when `J₁` and `J₂` have none. -/
+/-- $`U_{IJ_1} \cap U_{IJ_2} = U_{I(J_1 \cup J_2)}` for the footprint maps of a disjoint union
+atlas: on each summand this is the same identity for the atlas of that summand, and $`J_1 \cup J_2`
+has no right (left) indices exactly when {lean}`J₁` and {lean}`J₂` have none. -/
 private theorem range_sumFootprintMap_inter {I J₁ J₂ : Finset (A₁ ⊕ A₂)} (h₁ : I ⊆ J₁)
     (h₂ : I ⊆ J₂) :
     range (sumFootprintMap 𝒜₁ 𝒜₂ h₁) ∩ range (sumFootprintMap 𝒜₁ 𝒜₂ h₂) =
@@ -418,9 +433,10 @@ private theorem range_sumFootprintMap_inter {I J₁ J₂ : Finset (A₁ ⊕ A₂
       ← h₁₂']
     tauto
 
-/-- The fibres of the footprint map `ψ_IJ` of a disjoint union atlas are the orbits of
-`Γ_(J \ I)`: on the first summand `J` has no right indices, so `Γ_(J \ I)` is `Γ₁_(J₁ \ I₁)` and
-the fibres are those of `ψ₁_(I₁J₁)`, and symmetrically on the second summand. -/
+/-- The fibres of the footprint map $`\psi_{IJ}` of a disjoint union atlas are the orbits of
+$`\Gamma_{J \setminus I}`: on the first summand {lean}`J` has no right indices, so
+$`\Gamma_{J \setminus I}` is $`{\Gamma_1}_{J_1 \setminus I_1}` and the fibres are those of
+$`{\psi_1}_{I_1J_1}`, and symmetrically on the second summand. -/
 private theorem sumFootprintMap_eq_sumFootprintMap_iff {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x y : kuranishiZeroSet (sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J) :
     sumFootprintMap 𝒜₁ 𝒜₂ h x = sumFootprintMap 𝒜₁ 𝒜₂ h y ↔
@@ -455,9 +471,10 @@ private theorem sumFootprintMap_eq_sumFootprintMap_iff {I J : Finset (A₁ ⊕ A
       rw [sumAct_inr, Sum.inr.injEq] at hgy
       exact ⟨(e g).2, ((restrict₂_eq_one_iff_piFinsetSum h g).1 hg).2, congrArg Subtype.val hgy⟩
 
-/-- `Γ_(J \ I)` acts freely on the points of `Z_IJ` of a disjoint union atlas over the regular
-locus of `X_I`: on the first summand `J` has no right indices, so `Γ_(J \ I)` is `Γ₁_(J₁ \ I₁)`,
-which acts freely there, and symmetrically on the second summand. -/
+/-- $`\Gamma_{J \setminus I}` acts freely on the points of $`Z_{IJ}` of a disjoint union atlas over
+the regular locus of $`X_I`: on the first summand {lean}`J` has no right indices, so
+$`\Gamma_{J \setminus I}` is $`{\Gamma_1}_{J_1 \setminus I_1}`, which acts freely there, and
+symmetrically on the second summand. -/
 private theorem eq_one_of_sumAct_eq {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : kuranishiZeroSet (sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi) I J)
     (hx : sumFootprintMap 𝒜₁ 𝒜₂ h x ∈ {z | Sum.elim (fun x ↦ x.val ∈ 𝒜₁.regLocus I.toLeft)
@@ -480,11 +497,12 @@ private theorem eq_one_of_sumAct_eq {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     exact Prod.ext (Subsingleton.elim _ _)
       (𝒜₂.eq_one_of_act_eq (toRight_subset_toRight h) ⟨x.val, _⟩ hx _ hg₂ hgx)
 
-/-- The **disjoint union** of the data and axioms, other than the local product models, of
-implicit atlases `𝒜₁` on `X₁` and `𝒜₂` on `X₂`, indexed by `A₁ ⊕ A₂`. At a finite
-`I ⊆ A₁ ⊕ A₂` its thickening is `X₁_(I.toLeft)` if `I` has no right indices, `X₂_(I.toRight)` if
-it has no left indices, and empty otherwise; on each summand its Kuranishi maps, regular locus and
-footprint maps are those of the atlas the summand comes from. -/
+/-- The *disjoint union* of the data and axioms, other than the local product models, of implicit
+atlases {lean}`𝒜₁` on {lean}`X₁` and {lean}`𝒜₂` on {lean}`X₂`, indexed by $`A_1 \oplus A_2`. At a
+finite $`I \subseteq A_1 \oplus A_2` its thickening is $`{X_1}_{\operatorname{toLeft}(I)}` if $`I`
+has no right indices, $`{X_2}_{\operatorname{toRight}(I)}` if it has no left indices, and empty
+otherwise; on each summand its Kuranishi maps, regular locus and footprint maps are those of the
+atlas the summand comes from. -/
 def sum : ImplicitAtlas.Core (Sum.elim Γ₁ Γ₂) (Sum.elim E₁ E₂) (sumElimRep ρ₁ ρ₂)
     (SumThickening T₁ T₂) (sumAct act₁ act₂) (X₁ ⊕ X₂) where
   -- `T₁ (∅.toLeft)` is `T₁ ∅` by definition, since `Finset.toLeft ∅` is `∅` by `rfl`.
@@ -647,8 +665,8 @@ theorem baseHomeomorph_sum_symm_inr (y : X₂) :
 theorem kuranishi_sum : (𝒜₁.sum 𝒜₂).kuranishi = sumKuranishi 𝒜₁.kuranishi 𝒜₂.kuranishi :=
   (rfl)
 
-/-- A point of the first summand lies in the zero set `Z_IJ` of the disjoint union exactly when it
-lies in the zero set `Z₁_(I₁J₁)` of the first atlas. -/
+/-- A point of the first summand lies in the zero set $`Z_{IJ}` of the disjoint union exactly when
+it lies in the zero set $`{Z_1}_{I_1J_1}` of the first atlas. -/
 theorem inl_mem_kuranishiZeroSet_sum {I J : Finset (A₁ ⊕ A₂)}
     (x : {_x : T₁ J.toLeft // J.toRight = ∅}) :
     .inl x ∈ kuranishiZeroSet (𝒜₁.sum 𝒜₂).kuranishi I J ↔
@@ -656,8 +674,8 @@ theorem inl_mem_kuranishiZeroSet_sum {I J : Finset (A₁ ⊕ A₂)}
   rw [kuranishi_sum]
   exact inl_mem_kuranishiZeroSet_sumKuranishi _ _ x
 
-/-- A point of the second summand lies in the zero set `Z_IJ` of the disjoint union exactly when
-it lies in the zero set `Z₂_(I₂J₂)` of the second atlas. -/
+/-- A point of the second summand lies in the zero set $`Z_{IJ}` of the disjoint union exactly when
+it lies in the zero set $`{Z_2}_{I_2J_2}` of the second atlas. -/
 theorem inr_mem_kuranishiZeroSet_sum {I J : Finset (A₁ ⊕ A₂)}
     (y : {_y : T₂ J.toRight // J.toLeft = ∅}) :
     .inr y ∈ kuranishiZeroSet (𝒜₁.sum 𝒜₂).kuranishi I J ↔
@@ -665,21 +683,22 @@ theorem inr_mem_kuranishiZeroSet_sum {I J : Finset (A₁ ⊕ A₂)}
   rw [kuranishi_sum]
   exact inr_mem_kuranishiZeroSet_sumKuranishi _ _ y
 
-/-- A point of the first summand of `X_I` is regular for the disjoint union exactly when it is
+/-- A point of the first summand of $`X_I` is regular for the disjoint union exactly when it is
 regular for the first atlas. -/
 @[simp]
 theorem inl_mem_regLocus_sum {I : Finset (A₁ ⊕ A₂)} (x : {_x : T₁ I.toLeft // I.toRight = ∅}) :
     .inl x ∈ (𝒜₁.sum 𝒜₂).regLocus I ↔ x.val ∈ 𝒜₁.regLocus I.toLeft :=
   Iff.rfl
 
-/-- A point of the second summand of `X_I` is regular for the disjoint union exactly when it is
+/-- A point of the second summand of $`X_I` is regular for the disjoint union exactly when it is
 regular for the second atlas. -/
 @[simp]
 theorem inr_mem_regLocus_sum {I : Finset (A₁ ⊕ A₂)} (y : {_y : T₂ I.toRight // I.toLeft = ∅}) :
     .inr y ∈ (𝒜₁.sum 𝒜₂).regLocus I ↔ y.val ∈ 𝒜₂.regLocus I.toRight :=
   Iff.rfl
 
-/-- On the first summand, the footprint map `ψ_IJ` of the disjoint union is `ψ₁_(I₁J₁)`. -/
+/-- On the first summand, the footprint map $`\psi_{IJ}` of the disjoint union is
+$`{\psi_1}_{I_1J_1}`. -/
 @[simp]
 theorem footprintMap_sum_inl {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : {_x : T₁ J.toLeft // J.toRight = ∅})
@@ -690,7 +709,9 @@ theorem footprintMap_sum_inl {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
         subset_empty.1 (x.property ▸ toRight_subset_toRight h)⟩ :=
   sumFootprintMap_inl 𝒜₁ 𝒜₂ h x hx
 
-/-- On the second summand, the footprint map `ψ_IJ` of the disjoint union is `ψ₂_(I₂J₂)`. -/
+/-- On the second summand, the footprint map $`\psi_{IJ}` of the disjoint union is
+$`{\psi_2}_{I_2J_2}`.
+-/
 @[simp]
 theorem footprintMap_sum_inr {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (y : {_y : T₂ J.toRight // J.toLeft = ∅})
@@ -701,8 +722,9 @@ theorem footprintMap_sum_inr {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
         subset_empty.1 (y.property ▸ toLeft_subset_toLeft h)⟩ :=
   sumFootprintMap_inr 𝒜₁ 𝒜₂ h y hy
 
-/-- A point of the first summand of `X_I` lies in the image `U_IJ` of the footprint map of the
-disjoint union exactly when `J` has no right indices and the point lies in `U₁_(I₁J₁)`. -/
+/-- A point of the first summand of $`X_I` lies in the image $`U_{IJ}` of the footprint map of the
+disjoint union exactly when {lean}`J` has no right indices and the point lies in $`{U_1}_{I_1J_1}`.
+-/
 @[simp high]
 theorem inl_mem_range_footprintMap_sum {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (x : {_x : T₁ I.toLeft // I.toRight = ∅}) :
@@ -710,8 +732,9 @@ theorem inl_mem_range_footprintMap_sum {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆
       J.toRight = ∅ ∧ x.val ∈ range (𝒜₁.footprintMap (toLeft_subset_toLeft h)) :=
   inl_mem_range_sumFootprintMap 𝒜₁ 𝒜₂ h x
 
-/-- A point of the second summand of `X_I` lies in the image `U_IJ` of the footprint map of the
-disjoint union exactly when `J` has no left indices and the point lies in `U₂_(I₂J₂)`. -/
+/-- A point of the second summand of $`X_I` lies in the image $`U_{IJ}` of the footprint map of the
+disjoint union exactly when {lean}`J` has no left indices and the point lies in $`{U_2}_{I_2J_2}`.
+-/
 @[simp high]
 theorem inr_mem_range_footprintMap_sum {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆ J)
     (y : {_y : T₂ I.toRight // I.toLeft = ∅}) :
@@ -719,8 +742,8 @@ theorem inr_mem_range_footprintMap_sum {I J : Finset (A₁ ⊕ A₂)} (h : I ⊆
       J.toLeft = ∅ ∧ y.val ∈ range (𝒜₂.footprintMap (toRight_subset_toRight h)) :=
   inr_mem_range_sumFootprintMap 𝒜₁ 𝒜₂ h y
 
-/-- The regular footprint `V_I` of the disjoint union meets `X₁` in the regular footprint
-`V₁_(I₁)` of the first atlas when `I` has no right indices, and not at all otherwise. -/
+/-- The regular footprint $`V_I` of the disjoint union meets {lean}`X₁` in the regular footprint
+$`{V_1}_{I_1}` of the first atlas when {lean}`I` has no right indices, and not at all otherwise. -/
 @[simp high]
 theorem inl_mem_footprint_sum {I : Finset (A₁ ⊕ A₂)} {y : X₁} :
     .inl y ∈ (𝒜₁.sum 𝒜₂).footprint I ↔ I.toRight = ∅ ∧ y ∈ 𝒜₁.footprint I.toLeft := by
@@ -737,8 +760,8 @@ theorem inl_mem_footprint_sum {I : Finset (A₁ ⊕ A₂)} {y : X₁} :
         rw [footprintMap_sum_inl, baseHomeomorph_sum_inl]
         exact congrArg Sum.inl hxy⟩
 
-/-- The regular footprint `V_I` of the disjoint union meets `X₂` in the regular footprint
-`V₂_(I₂)` of the second atlas when `I` has no left indices, and not at all otherwise. -/
+/-- The regular footprint $`V_I` of the disjoint union meets {lean}`X₂` in the regular footprint
+$`{V_2}_{I_2}` of the second atlas when {lean}`I` has no left indices, and not at all otherwise. -/
 @[simp high]
 theorem inr_mem_footprint_sum {I : Finset (A₁ ⊕ A₂)} {y : X₂} :
     .inr y ∈ (𝒜₁.sum 𝒜₂).footprint I ↔ I.toLeft = ∅ ∧ y ∈ 𝒜₂.footprint I.toRight := by
@@ -762,12 +785,13 @@ end Core
 omit [∀ a, NormedSpace ℝ (E₁ a)] [∀ a, FiniteDimensional ℝ (E₁ a)]
   [∀ I, T2Space (T₁ I)] [∀ b, NormedSpace ℝ (E₂ b)] [∀ b, FiniteDimensional ℝ (E₂ b)]
   [∀ I, T2Space (T₂ I)] in
-/-- **Charts of a disjoint union on the first summand.** If `J` has no right indices, a chart `e₁`
-of `X₁_(J₁)` with values in `M × E₁_(J₁ \ I₁)`, whose second coordinate is the extra obstruction
-of the first atlas, is a chart of the thickening `X_J` of the disjoint union with values in
-`M × E_(J \ I)`, whose second coordinate is the extra obstruction of the disjoint union: as `J`
-has no right indices, neither has `J \ I`, and `E_(J \ I)` is `E₁_(J₁ \ I₁)`. Its source is the
-copy of `e₁.source` in the first summand, and its first coordinate is that of `e₁`. -/
+/-- *Charts of a disjoint union on the first summand.* If {lean}`J` has no right indices, a chart
+{lean}`e₁` of $`{X_1}_{J_1}` with values in $`M \times {E_1}_{J_1 \setminus I_1}`, whose second
+coordinate is the extra obstruction of the first atlas, is a chart of the thickening $`X_J` of the
+disjoint union with values in $`M \times E_{J \setminus I}`, whose second coordinate is the extra
+obstruction of the disjoint union: as {lean}`J` has no right indices, neither has {lean}`J \ I`, and
+$`E_{J \setminus I}` is $`{E_1}_{J_1 \setminus I_1}`. Its source is the copy of {lean}`e₁.source` in
+the first summand, and its first coordinate is that of {lean}`e₁`. -/
 theorem exists_openPartialHomeomorph_sum_inl {I J : Finset (A₁ ⊕ A₂)} (hJ : J.toRight = ∅)
     {s₁ : ∀ (J : Finset A₁) (a : J), T₁ J → E₁ a} {s₂ : ∀ (J : Finset A₂) (b : J), T₂ J → E₂ b}
     {M : Type*} [TopologicalSpace M] [Nonempty M]
@@ -814,11 +838,12 @@ theorem exists_openPartialHomeomorph_sum_inl {I J : Finset (A₁ ⊕ A₂)} (hJ 
 omit [∀ a, NormedSpace ℝ (E₁ a)] [∀ a, FiniteDimensional ℝ (E₁ a)]
   [∀ I, T2Space (T₁ I)] [∀ b, NormedSpace ℝ (E₂ b)] [∀ b, FiniteDimensional ℝ (E₂ b)]
   [∀ I, T2Space (T₂ I)] in
-/-- **Charts of a disjoint union on the second summand.** If `J` has no left indices, a chart `e₂`
-of `X₂_(J₂)` with values in `M × E₂_(J₂ \ I₂)`, whose second coordinate is the extra obstruction
-of the second atlas, is a chart of the thickening `X_J` of the disjoint union with values in
-`M × E_(J \ I)`, whose second coordinate is the extra obstruction of the disjoint union. Its source
-is the copy of `e₂.source` in the second summand, and its first coordinate is that of `e₂`. -/
+/-- *Charts of a disjoint union on the second summand.* If {lean}`J` has no left indices, a chart
+{lean}`e₂` of $`{X_2}_{J_2}` with values in $`M \times {E_2}_{J_2 \setminus I_2}`, whose second
+coordinate is the extra obstruction of the second atlas, is a chart of the thickening $`X_J` of the
+disjoint union with values in $`M \times E_{J \setminus I}`, whose second coordinate is the extra
+obstruction of the disjoint union. Its source is the copy of {lean}`e₂.source` in the second
+summand, and its first coordinate is that of {lean}`e₂`. -/
 theorem exists_openPartialHomeomorph_sum_inr {I J : Finset (A₁ ⊕ A₂)} (hJ : J.toLeft = ∅)
     {s₁ : ∀ (J : Finset A₁) (a : J), T₁ J → E₁ a} {s₂ : ∀ (J : Finset A₂) (b : J), T₂ J → E₂ b}
     {M : Type*} [TopologicalSpace M] [Nonempty M]
@@ -865,11 +890,12 @@ theorem exists_openPartialHomeomorph_sum_inr {I J : Finset (A₁ ⊕ A₂)} (hJ 
 
 variable {d : ℤ}
 
-/-- The **disjoint union** of implicit atlases `𝒜₁` on `X₁`, indexed by `A₁`, and `𝒜₂` on `X₂`,
-indexed by `A₂`, both of virtual dimension `d`: an implicit atlas of virtual dimension `d` on
-`X₁ ⊕ X₂`, indexed by `A₁ ⊕ A₂` (Pardon, Lemma 5.2.3). Its data and all axioms but the local
-product models are `TauCeti.ImplicitAtlas.Core.sum`; its local product models are those of `𝒜₁`
-on the first summand and those of `𝒜₂` on the second. -/
+/-- The *disjoint union* of implicit atlases {lean}`𝒜₁` on {lean}`X₁`, indexed by {lean}`A₁`, and
+{lean}`𝒜₂` on {lean}`X₂`, indexed by {lean}`A₂`, both of virtual dimension {lean}`d`: an implicit
+atlas of virtual dimension {lean}`d` on $`X_1 \oplus X_2`, indexed by $`A_1 \oplus A_2` (Pardon,
+Lemma 5.2.3). Its data and all axioms but the local product models are
+{name}`TauCeti.ImplicitAtlas.Core.sum`; its local product models are those of {lean}`𝒜₁` on the
+first summand and those of {lean}`𝒜₂` on the second. -/
 noncomputable def sum (𝒜₁ : ImplicitAtlas Γ₁ E₁ ρ₁ T₁ act₁ X₁ d)
     (𝒜₂ : ImplicitAtlas Γ₂ E₂ ρ₂ T₂ act₂ X₂ d) :
     ImplicitAtlas (Sum.elim Γ₁ Γ₂) (Sum.elim E₁ E₂) (sumElimRep ρ₁ ρ₂) (SumThickening T₁ T₂)

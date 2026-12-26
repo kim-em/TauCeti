@@ -15,34 +15,39 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
 import TauCeti.Topology.UniformSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-Lipschitz maps
 
-A map `f` between metric spaces is *log-Lipschitz* with constant `C` if
+A map $`f` between metric spaces is _log-Lipschitz_ with constant $`C` if
 
-`dist (f x) (f y) ≤ C ℓ(dist x y)` whenever `dist x y ≤ 1`, with `ℓ(r) = r (1 - log r)`.
+$`\operatorname{dist}(f(x), f(y)) \le C \ell(\operatorname{dist}(x, y))` whenever
+$`\operatorname{dist} x y \le 1`, with $`\mathcal{l}(r) = r(1 - \log r)`.
 
-This is weaker than being `C`-Lipschitz, since `r ≤ ℓ(r)` on `[0, 1]`, and implies Hölder
-continuity at small scales with every exponent below `1`. It is the regularity of the velocity
-field of a planar incompressible flow with bounded integrable vorticity. Because
-`∫₀¹ dr / ℓ(r) = ∞`, the differential equation of a log-Lipschitz field still has unique
-solutions.
+This is weaker than being $`C`-Lipschitz, since $`r \le \mathcal{l}(r)` on $`[0, 1]`, and implies
+Hölder continuity at small scales with every exponent below $`1`. It is the regularity of the
+velocity field of a planar incompressible flow with bounded integrable vorticity. Because
+$`\int_0^1 \frac{dr}{\ell(r)} = \infty`, the differential equation of a log-Lipschitz field still
+has unique solutions.
 
-The condition restricts `f` at distances at most `1` only. On a normed space it bounds the
-growth of `f` at all distances (`TauCeti.LogLipschitzWith.dist_le_mul_add_one`), because a segment
-can be cut into pieces of length at most `1`.
+The condition restricts $`f` at distances at most $`1` only. On a normed space it bounds the growth
+of $`f` at all distances ({forward}`TauCeti.LogLipschitzWith.dist_le_mul_add_one`), because a
+segment can be cut into pieces of length at most $`1`.
 
 ## Main declarations
 
-* `TauCeti.LogLipschitzWith`: log-Lipschitz maps.
-* `LipschitzWith.logLipschitzWith`: a `C`-Lipschitz map is log-Lipschitz with constant `C`.
-* `TauCeti.LogLipschitzWith.dist_le_mul_one_add_posLog_inv`: the defining bound with the modulus
-  written as `r (1 + log⁺ r⁻¹)`.
-* `TauCeti.LogLipschitzWith.uniformEquicontinuous`: the log-Lipschitz maps with a given constant
-  are uniformly equicontinuous; in particular each of them is uniformly continuous.
-* `TauCeti.LogLipschitzWith.dist_le_mul_add_one`: on a normed space,
-  `dist (f x) (f y) ≤ C (dist x y + 1)` for all `x` and `y`.
+* {forward}`TauCeti.LogLipschitzWith`: log-Lipschitz maps.
+* {forward}`LipschitzWith.logLipschitzWith`: a $`C`-Lipschitz map is log-Lipschitz with constant
+  $`C`.
+* {forward}`TauCeti.LogLipschitzWith.dist_le_mul_one_add_posLog_inv`: the defining bound with the
+  modulus written as $`r (1 + \log^+ r^{-1})`.
+* {forward}`TauCeti.LogLipschitzWith.uniformEquicontinuous`: the log-Lipschitz maps with a given
+  constant are uniformly equicontinuous; in particular each of them is uniformly continuous.
+* {forward}`TauCeti.LogLipschitzWith.dist_le_mul_add_one`: on a normed space,
+  $`\operatorname{dist}(f(x), f(y)) \le C(\operatorname{dist}(x, y) + 1)` for all $`x` and $`y`.
 
 ## References
 
@@ -59,18 +64,19 @@ namespace TauCeti
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {C : ℝ≥0} {f : X → Y}
 
-/-- `f` is *log-Lipschitz* with constant `C` if `dist (f x) (f y) ≤ C r (1 - log r)` for all `x`
-and `y` at distance `r = dist x y ≤ 1`. -/
+/-- {lean}`f` is _log-Lipschitz_ with constant {lean}`C` if
+$`\operatorname{dist}(f(x), f(y)) \le C r (1 - \log r)` for all $`x` and $`y` at distance
+$`r = \operatorname{dist} x y \le 1`. -/
 def LogLipschitzWith (C : ℝ≥0) (f : X → Y) : Prop :=
   ∀ x y, dist x y ≤ 1 → dist (f x) (f y) ≤ C * (dist x y * (1 - Real.log (dist x y)))
 
-/-- The definition of `LogLipschitzWith`, as a rewriting rule. -/
+/-- The definition of {name}`LogLipschitzWith`, as a rewriting rule. -/
 theorem logLipschitzWith_iff :
     LogLipschitzWith C f ↔
       ∀ x y, dist x y ≤ 1 → dist (f x) (f y) ≤ C * (dist x y * (1 - Real.log (dist x y))) :=
   (Iff.rfl)
 
-/-- A `C`-Lipschitz map is log-Lipschitz with constant `C`. -/
+/-- A {lean}`C`-Lipschitz map is log-Lipschitz with constant {lean}`C`. -/
 theorem _root_.LipschitzWith.logLipschitzWith (hf : LipschitzWith C f) : LogLipschitzWith C f := by
   refine fun x y hxy ↦ (hf.dist_le_mul x y).trans ?_
   gcongr
@@ -83,8 +89,9 @@ theorem dist_le (hf : LogLipschitzWith C f) {x y : X} (hxy : dist x y ≤ 1) :
     dist (f x) (f y) ≤ C * (dist x y * (1 - Real.log (dist x y))) :=
   hf x y hxy
 
-/-- The defining bound of a log-Lipschitz map, with the modulus written as `r (1 + log⁺ r⁻¹)`:
-a `C`-log-Lipschitz map moves points at distance `r ≤ 1` by at most `C r (1 + log⁺ r⁻¹)`. -/
+/-- The defining bound of a log-Lipschitz map, with the modulus written as $`r (1 + \log^+ r^{-1})`:
+a {lean}`C`-log-Lipschitz map moves points at distance $`r \le 1` by at most
+$`C r (1 + \log^+ r^{-1})`. -/
 theorem dist_le_mul_one_add_posLog_inv (hf : LogLipschitzWith C f) {x y : X}
     (hxy : dist x y ≤ 1) :
     dist (f x) (f y) ≤ C * (dist x y * (1 + log⁺ (dist x y)⁻¹)) := by
@@ -96,7 +103,8 @@ theorem weaken (hf : LogLipschitzWith C f) {C' : ℝ≥0} (h : C ≤ C') : LogLi
   refine fun x y hxy ↦ (hf.dist_le hxy).trans (mul_le_mul_of_nonneg_right h ?_)
   exact mul_nonneg dist_nonneg (by linarith [Real.log_nonpos dist_nonneg hxy])
 
-/-- Over distances at most `r ≤ 1`, a log-Lipschitz map varies by at most `C r (1 - log r)`. -/
+/-- Over distances at most $`r \le 1`, a log-Lipschitz map varies by at most
+{lean}`C * (r * (1 - Real.log r))`. -/
 theorem dist_le_of_dist_le (hf : LogLipschitzWith C f) {x y : X} {r : ℝ} (hxy : dist x y ≤ r)
     (hr : r ≤ 1) : dist (f x) (f y) ≤ C * (r * (1 - Real.log r)) :=
   (hf.dist_le (hxy.trans hr)).trans <| mul_le_mul_of_nonneg_left
@@ -126,15 +134,17 @@ theorem uniformContinuous (hf : LogLipschitzWith C f) : UniformContinuous f :=
 protected theorem continuous (hf : LogLipschitzWith C f) : Continuous f :=
   hf.uniformContinuous.continuous
 
-/-- If the maps `F t`, for `t ∈ S`, are log-Lipschitz with the same constant and `F t x` is
-continuous in `t ∈ S` for every `x`, then `F` is jointly continuous on `S ×ˢ univ`. -/
+/-- If the maps $`F(t)`, for $`t \in S`, are log-Lipschitz with the same constant and $`F(t, x)` is
+continuous in $`t \in S` for every {lean}`x`, then {lean}`F` is jointly continuous on
+{lean}`S ×ˢ univ`. -/
 theorem continuousOn_uncurry {T : Type*} [TopologicalSpace T] {S : Set T} {F : T → X → Y}
     (hF : ∀ t ∈ S, LogLipschitzWith C (F t)) (hc : ∀ x, ContinuousOn (F · x) S) :
     ContinuousOn (Function.uncurry F) (S ×ˢ univ) :=
   (uniformEquicontinuous fun t : S ↦ hF t t.property).equicontinuous.continuousOn_uncurry hc
 
 /-- On a normed space a log-Lipschitz map grows at most linearly:
-`dist (f x) (f y) ≤ C (dist x y + 1)` for all `x` and `y`. -/
+$`\operatorname{dist}(f(x), f(y)) \le C(\operatorname{dist}(x, y) + 1)` for all {lean}`x` and
+{lean}`y`. -/
 theorem dist_le_mul_add_one {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {f : E → Y}
     (hf : LogLipschitzWith C f) (x y : E) : dist (f x) (f y) ≤ C * (dist x y + 1) := by
   -- Cut the segment from `x` to `y` into `n` pieces of length at most `1`.

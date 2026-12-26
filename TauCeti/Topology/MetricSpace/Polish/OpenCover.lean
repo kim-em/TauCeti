@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Polish
 import Mathlib.Topology.UniformSpace.Completion
 import Mathlib.Topology.MetricSpace.Completion
 import TauCeti.Topology.MetricSpace.Polish.GDelta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally completely metrizable spaces
@@ -24,26 +27,27 @@ group admitting continuous local sections over open sets with Polish ranges.
 
 ## Main results
 
-* `TauCeti.isCompletelyMetrizableSpace_of_iUnion_eq_univ`: a countable open cover by completely
-  metrizable subspaces makes a metrizable space completely metrizable.
-* `TauCeti.isCompletelyMetrizableSpace_of_forall_exists_isOpen`: the same for a metrizable
+* {forward}`TauCeti.isCompletelyMetrizableSpace_of_iUnion_eq_univ`: a countable open cover by
+  completely metrizable subspaces makes a metrizable space completely metrizable.
+* {forward}`TauCeti.isCompletelyMetrizableSpace_of_forall_exists_isOpen`: the same for a metrizable
   Lindelöf space in which every point has a completely metrizable open neighbourhood.
-* `TauCeti.polishSpace_of_forall_exists_isOpen`: the Polish version for second countable spaces.
+* {forward}`TauCeti.polishSpace_of_forall_exists_isOpen`: the Polish version for second countable
+  spaces.
 
 ## Implementation notes
 
-Embed `X` in the completion `Y` of a compatible metric. Each piece `U i` is `X ∩ V i` for an
-open `V i ⊆ Y`, and, being completely metrizable, is a Gδ subset of `Y`
-(`TauCeti.isGδ_of_isCompletelyMetrizableSpace`). Then
-`X = (⋃ i, V i) ∩ ⋂ i, ((V i)ᶜ ∪ U i)` is a Gδ subset of the complete metric space `Y`, hence
-completely metrizable (`IsGδ.isCompletelyMetrizableSpace`). The countability of the cover is what
-makes the intersection countable. For metrizable spaces the conclusion holds for arbitrary open
-covers, by a paracompactness argument which is not formalized here; the countable and Lindelöf forms
-are the ones needed for second countable spaces.
+Embed $`X` in the completion $`Y` of a compatible metric. Each piece $`U i` is $`X \cap V i` for an
+open $`V i \subseteq Y`, and, being completely metrizable, is a Gδ subset of $`Y`
+({name}`TauCeti.isGδ_of_isCompletelyMetrizableSpace`). Then
+$`X = (\bigcup i, V i) \cap \bigcap i, ((V i)^c \cup U i)` is a Gδ subset of the complete metric
+space $`Y`, hence completely metrizable ({name}`IsGδ.isCompletelyMetrizableSpace`). The countability
+of the cover is what makes the intersection countable. For metrizable spaces the conclusion holds
+for arbitrary open covers, by a paracompactness argument which is not formalized here; the countable
+and Lindelöf forms are the ones needed for second countable spaces.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995, Theorem 3.11.
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995, Theorem 3.11.
 -/
 
 public section

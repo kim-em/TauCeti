@@ -10,20 +10,25 @@ public import Mathlib.Topology.TietzeExtension
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Topology.GDelta.MetrizableSpace
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Tietze extension
 
-Let `e : X₁ → X` be a closed embedding into a pseudo-metrizable space and `f : ℝ → X₁ → Y` a jointly
-continuous family, `T`-periodic in the real variable, with values in a space `Y` satisfying the
-Tietze extension property, such as a finite-dimensional real normed space. Then `f` extends along
-`e` to a jointly continuous family `g : ℝ → X → Y`, still `T`-periodic in the real variable
-(`Topology.IsClosedEmbedding.exists_continuous_periodic_extension`).
+Let $`e : X_1 \to X` be a closed embedding into a pseudo-metrizable space and
+$`f : \mathbb{R} \to X_1 \to Y` a jointly continuous family, $`T`-periodic in the real variable,
+with values in a space $`Y` satisfying the Tietze extension property, such as a finite-dimensional
+real normed space. Then $`f` extends along $`e` to a jointly continuous family
+$`g : \mathbb{R} \to X \to Y`, still $`T`-periodic in the real variable
+({forward}`Topology.IsClosedEmbedding.exists_continuous_periodic_extension`).
 
-A periodic family is a continuous function on `AddCircle T × X₁`, because the quotient map
-`ℝ × X₁ → AddCircle T × X₁` is an open quotient map. The Tietze extension theorem extends it along
-the closed embedding `AddCircle T × X₁ → AddCircle T × X`, whose target is metrizable and hence
-normal.
+A periodic family is a continuous function on $`\operatorname{AddCircle}(T) \times X_1`, because the
+quotient map $`\mathbb{R} \times X_1 \to \operatorname{AddCircle}(T) \times X_1` is an open quotient
+map. The Tietze extension theorem extends it along the closed embedding
+$`\operatorname{AddCircle}(T) \times X_1 \to \operatorname{AddCircle}(T) \times X`, whose target is
+metrizable and hence normal.
 
 A typical use is a time-dependent vector field on a closed submanifold of a vector space, pushed
 forward to the ambient space: extending it to a continuous periodic field on the whole space
@@ -43,10 +48,10 @@ variable {X₁ : Type*} {X : Type u} {Y : Type v} [TopologicalSpace X₁] [Topol
   [TopologicalSpace.PseudoMetrizableSpace X] [TopologicalSpace Y] [TietzeExtension.{u} Y]
   {e : X₁ → X} {T : ℝ}
 
-/-- **Periodic Tietze extension.** A jointly continuous family `f t x`, `T`-periodic in `t`, with
-values in a `TietzeExtension` space `Y`, on a closed subspace of a pseudo-metrizable space,
-embedded by `e`, extends to a jointly continuous family on the whole space, still `T`-periodic in
-`t`. -/
+/-- *Periodic Tietze extension.* A jointly continuous family {lean}`fun t x ↦ f t x`,
+{lean}`T`-periodic in $`t`, with values in a {name}`TietzeExtension` space {lean}`Y`, on a closed
+subspace of a pseudo-metrizable space, embedded by {lean}`e`, extends to a jointly continuous family
+on the whole space, still {lean}`T`-periodic in $`t`. -/
 theorem exists_continuous_periodic_extension (he : IsClosedEmbedding e) {f : ℝ → X₁ → Y}
     (hf : Continuous (uncurry f)) (hper : ∀ x, Periodic (fun t ↦ f t x) T) :
     ∃ g : ℝ → X → Y, Continuous (uncurry g) ∧ (∀ v, Periodic (fun t ↦ g t v) T) ∧

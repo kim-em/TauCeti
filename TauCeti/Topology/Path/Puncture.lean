@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Puncturing a path at a simple point
@@ -21,7 +24,7 @@ path may coincide.
 
 ## Main result
 
-* `Path.isPreconnected_range_union_sdiff_singleton` -- the range of a path together with a
+* {forward}`Path.isPreconnected_range_union_sdiff_singleton` -- the range of a path together with a
   preconnected set meeting the path both before and after a point visited only once by the path,
   and missing that point, stays preconnected when the point is removed.
 -/
@@ -34,12 +37,13 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-/-- **Puncturing a path at a simple point.** Let `γ` be a path that visits `γ t` only at the
-parameter `t`, and let `C` be a preconnected set that misses `γ t` but meets the path both at a
-parameter before `t` and at a parameter after `t`. Then `(range γ ∪ C) \ {γ t}` is preconnected.
+/-- *Puncturing a path at a simple point.* Let {lean}`γ` be a path that visits {lean}`γ t` only at
+the parameter {lean}`t`, and let {lean}`C` be a preconnected set that misses {lean}`γ t` but meets
+the path both at a parameter before {lean}`t` and at a parameter after {lean}`t`. Then
+{lean}`(range γ ∪ C) \ {γ t}` is preconnected.
 
-The typical `C` contains both endpoints of `γ`, which are then visited at the parameters `0 < t`
-and `t < 1`. -/
+The typical {lean}`C` contains both endpoints of {lean}`γ`, which are then visited at the parameters
+$`0 < t` and $`t < 1`. -/
 theorem isPreconnected_range_union_sdiff_singleton (γ : Path x y) {t : unitInterval}
     (hγt : ∀ s, γ s = γ t → s = t) {C : Set X} (hC : IsPreconnected C)
     (hlt : ∃ s < t, γ s ∈ C) (hgt : ∃ s, t < s ∧ γ s ∈ C) (htC : γ t ∉ C) :

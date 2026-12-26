@@ -8,26 +8,30 @@ module
 public import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Topology.Algebra.GroupWithZero
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of families of contractions
 
 For a uniformly contracting family on a nonempty complete metric space,
-`TauCeti.fixedPointMap` sends each parameter to the unique fixed point of its slice.
+{forward}`TauCeti.fixedPointMap` sends each parameter to the unique fixed point of its slice.
 
-Let `T r`, for `r` in a set `S` of a pseudometric space, be maps sending a complete nonempty set
-`s` into itself, contracting on `s` with a common constant `K < 1`, and depending
-Lipschitz-continuously on `r` with constant `C`, uniformly on `s`. By the Banach fixed-point theorem
-each `T r` has a unique fixed point `y r` in `s`, and `r ↦ y r` is Lipschitz on `S` with constant
-`C / (1 - K)` (`TauCeti.exists_lipschitzOnWith_forall_fixedPt`).
+Let $`T(r)`, for $`r` in a set $`S` of a pseudometric space, be maps sending a complete nonempty set
+$`s` into itself, contracting on $`s` with a common constant $`K < 1`, and depending
+Lipschitz-continuously on $`r` with constant $`C`, uniformly on $`s`. By the Banach fixed-point
+theorem each $`T(r)` has a unique fixed point $`y(r)` in $`s`, and $`r \mapsto y r` is Lipschitz on
+$`S` with constant $`C / (1 - K)` ({forward}`TauCeti.exists_lipschitzOnWith_forall_fixedPt`).
 
-If instead a family of maps `F a`, for `a` in a set `S` of a topological space, contracts one set
-`s` with one constant `K`, and `a ↦ F a y` is merely continuous on `S` for every `y ∈ s`, then the
-fixed points of the maps `F a` depend continuously on `a`
-(`TauCeti.continuousOn_of_forall_contractingWith`). The proof uses Mathlib's a posteriori estimate
-`ContractingWith.dist_le_of_fixedPoint`. Mathlib's `ContractingWith.fixedPoint_lipschitz_in_map`
-compares the fixed points of two contractions of a complete space; here the maps are restricted to
-`s` and the family is indexed by a topological space.
+If instead a family of maps $`F(a)`, for $`a` in a set $`S` of a topological space, contracts one
+set $`s` with one constant $`K`, and $`a \mapsto F a y` is merely continuous on $`S` for every
+$`y \in s`, then the fixed points of the maps $`F(a)` depend continuously on $`a`
+({forward}`TauCeti.continuousOn_of_forall_contractingWith`). The proof uses Mathlib's a posteriori
+estimate {name}`ContractingWith.dist_le_of_fixedPoint`. Mathlib's
+{name}`ContractingWith.fixedPoint_lipschitz_in_map` compares the fixed points of two contractions of
+a complete space; here the maps are restricted to $`s` and the family is indexed by a topological
+space.
 -/
 
 public section
@@ -66,10 +70,13 @@ theorem eq_fixedPointMap_iff {t : P} {x : X} :
 
 end FixedPointMap
 
-/-- **Fixed points of a Lipschitz family of contractions.** Let `T r`, for `r ∈ S`, send a complete
-nonempty set `s` into itself, with `dist (T r x) (T r y) ≤ K * dist x y` on `s` for a common
-`K < 1`, and `dist (T r x) (T r' x) ≤ C * dist r r'` on `s`. Then each `T r` has a unique fixed
-point `y r` in `s`, and `y` is Lipschitz on `S` with constant `C / (1 - K)`. -/
+/-- *Fixed points of a Lipschitz family of contractions.* Let $`T(r)`, for $`r \in S`, send a
+complete nonempty set {lean}`s` into itself, with
+$`\operatorname{dist}(T(r, x), T(r, y)) \le K \cdot \operatorname{dist}(x, y)` on {lean}`s` for a
+common $`K < 1`, and
+$`\operatorname{dist}(T(r, x), T(r', x)) \le C \cdot \operatorname{dist}(r, r')` on {lean}`s`. Then
+each $`T(r)` has a unique fixed point $`y(r)` in {lean}`s`, and $`y` is Lipschitz on {lean}`S` with
+constant $`C / (1 - K)`. -/
 theorem exists_lipschitzOnWith_forall_fixedPt {α P : Type*} [MetricSpace α]
     [PseudoMetricSpace P] {s : Set α} (hs : IsComplete s) (hsne : s.Nonempty) {S : Set P}
     {T : P → α → α} {K : ℝ≥0} {C : ℝ} (hK : K < 1) (hmaps : ∀ r ∈ S, MapsTo (T r) s s)
@@ -101,11 +108,12 @@ theorem exists_lipschitzOnWith_forall_fixedPt {α P : Type*} [MetricSpace α]
   · exact congrArg Subtype.val ((hcontr r hr).fixedPoint_unique' (x := ⟨v, hv⟩)
       (y := ⟨y r, (hy r hr).1⟩) (Subtype.ext hfv) (Subtype.ext (hy r hr).2))
 
-/-- **The fixed points of a uniformly contracting family depend continuously on the parameter.**
-If every map `F a`, for `a ∈ S`, maps `s` to itself as a contraction with one constant `K` and
-fixes a point `v a` of `s`, and `a ↦ F a y` is continuous on `S` for every `y ∈ s`, then `v` is
-continuous on `S`: by the a posteriori estimate `ContractingWith.dist_le_of_fixedPoint`,
-`dist (v a) (v a')` is at most `dist (F a (v a')) (F a' (v a')) / (1 - K)`. -/
+/-- *The fixed points of a uniformly contracting family depend continuously on the parameter.* If
+every map $`F(a)`, for $`a \in S`, maps {lean}`s` to itself as a contraction with one constant
+{lean}`K` and fixes a point $`v(a)` of {lean}`s`, and $`a \mapsto F a y` is continuous on {lean}`S`
+for every $`y \in s`, then {lean}`v` is continuous on {lean}`S`: by the a posteriori estimate
+{name}`ContractingWith.dist_le_of_fixedPoint`, $`\operatorname{dist}(v(a), v(a'))` is at most
+$`\operatorname{dist}(F(a, v(a')), F(a', v(a'))) / (1 - K)`. -/
 theorem continuousOn_of_forall_contractingWith {α X : Type*} [TopologicalSpace α]
     [MetricSpace X] {S : Set α} {s : Set X} {F : α → X → X} {v : α → X} {K : ℝ≥0}
     (hmaps : ∀ a ∈ S, MapsTo (F a) s s)

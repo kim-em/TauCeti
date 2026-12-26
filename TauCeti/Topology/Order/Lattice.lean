@@ -8,25 +8,29 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Topology.Order.Lattice
 import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of indexed suprema and infima
 
 In a conditionally complete lattice with continuous binary suprema, the pointwise supremum
-`x ↦ ⨆ i, f i x` of a finite family of continuous functions is continuous, and dually for
-infima. An empty family has the constant supremum `sSup ∅`. These are the indexed-supremum
-forms of Mathlib's `Continuous.finset_sup'_apply` and `Continuous.finset_inf'_apply`, convenient
-when the supremum is written with `⨆` over a finite type, such as a `Finset` coerced to a type.
+$`x \mapsto \sup_i f(i, x)` of a finite family of continuous functions is continuous, and dually for
+infima. An empty family has the constant supremum $`\operatorname{sSup}(\emptyset)`. These are the
+indexed-supremum forms of Mathlib's {name}`Continuous.finset_sup'_apply` and
+{name}`Continuous.finset_inf'_apply`, convenient when the supremum is written with {name}`iSup` over
+a finite type, such as a {name}`Finset` coerced to a type.
 
 For arbitrary index types, a family that is pointwise bounded above and eventually dominated
 outside a nonempty finite index set reduces to that finite supremum
-(`TauCeti.ciSup_eq_ciSup_of_notMem_le`) and therefore has a continuous pointwise supremum
-(`TauCeti.continuous_ciSup_of_eventually_le`).
+({forward}`TauCeti.ciSup_eq_ciSup_of_notMem_le`) and therefore has a continuous pointwise supremum
+({forward}`TauCeti.continuous_ciSup_of_eventually_le`).
 
-In a conditionally complete linear order, near a point at which a finite family is continuous,
-only the indices attaining the supremum at that point can attain it
-(`TauCeti.eventually_forall_eq_ciSup_imp_eq_ciSup`); this localizes the supremum to the active
-indices, as in the computation of generalized derivatives of a pointwise maximum.
+In a conditionally complete linear order, near a point at which a finite family is continuous, only
+the indices attaining the supremum at that point can attain it
+({forward}`TauCeti.eventually_forall_eq_ciSup_imp_eq_ciSup`); this localizes the supremum to the
+active indices, as in the computation of generalized derivatives of a pointwise maximum.
 -/
 
 public section
@@ -51,8 +55,9 @@ theorem continuous_ciInf_of_finite [Finite ι] [TopologicalSpace L] [ContinuousI
     {f : ι → X → L} (hf : ∀ i, Continuous (f i)) : Continuous fun x ↦ ⨅ i, f i x :=
   continuous_ciSup_of_finite (L := Lᵒᵈ) hf
 
-/-- If a bounded-above family `f : ι → L` is dominated outside a nonempty finite set `I : Finset ι`
-by the finite supremum `⨆ i : I, f i`, then its supremum `⨆ i, f i` equals `⨆ i : I, f i`. -/
+/-- If a bounded-above family $`f : \iota \to L` is dominated outside a nonempty finite set
+{lean}`I : Finset ι` by the finite supremum {lean}`⨆ i : I, f i`, then its supremum {lean}`⨆ i, f i`
+equals {lean}`⨆ i : I, f i`. -/
 theorem ciSup_eq_ciSup_of_notMem_le {f : ι → L} (hbdd : BddAbove (range f))
     {I : Finset ι} (hIne : I.Nonempty) (hI : ∀ j ∉ I, f j ≤ ⨆ i : I, f i) :
     ⨆ i, f i = ⨆ i : I, f i := by
@@ -76,8 +81,9 @@ theorem continuous_ciSup_of_eventually_le [TopologicalSpace L] [ContinuousSup L]
   exact (TauCeti.continuous_ciSup_of_finite fun i : I ↦ hf i.val).continuousAt.congr
     (hI.mono fun x hx ↦ (ciSup_eq_ciSup_of_notMem_le (hbdd x) hIne hx).symm)
 
-/-- Near a point `x` at which a finite family of functions into a conditionally complete linear
-order is continuous, every index attaining the supremum of the family also attains it at `x`. -/
+/-- Near a point {lean}`x` at which a finite family of functions into a conditionally complete
+linear order is continuous, every index attaining the supremum of the family also attains it at
+{lean}`x`. -/
 theorem eventually_forall_eq_ciSup_imp_eq_ciSup {α : Type*} [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderClosedTopology α] [Finite ι] {f : ι → X → α} {x : X}
     (hc : ∀ i, ContinuousAt (f i) x) :

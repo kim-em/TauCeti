@@ -9,6 +9,8 @@ public import TauCeti.Topology.UniformSpace.UniformConvergence.Range
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact limits of approximate isometries
 
@@ -16,7 +18,7 @@ Uniformly vanishing distortion upgrades pointwise to uniform convergence on a
 compact source. Compactness of the target extracts simultaneous isometric chart
 limits, preserving cross-chart distances and coverage by approximating images.
 
-Reference: Kleiner–Lott, *Notes on Perelman's papers*, corrected 2013 version,
+Reference: Kleiner–Lott, _Notes on Perelman's papers_, corrected 2013 version,
 Theorem 41.2, Case 2.
 
 Public formalization references:

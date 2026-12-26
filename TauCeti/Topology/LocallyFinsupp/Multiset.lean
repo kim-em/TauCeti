@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.LocallyFinsupp
 import Mathlib.Data.Finsupp.Multiset
 
+set_option doc.verso true
+
 /-!
 # Multisets representing nonnegative divisors
 

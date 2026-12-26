@@ -10,42 +10,46 @@ public import Mathlib.Topology.Semicontinuity.Defs
 
 import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz's rising sun lemma
 
-Let `G` be a continuous function on a closed interval `[a, b]`. A point `x ∈ (a, b)` is
-*shadowed* if some `y ∈ (x, b]` has `G x < G y`: seen from a sun rising at the far right, the
-graph at `x` lies in the shadow of the graph at `y`. F. Riesz's rising sun lemma says that the set
-`E` of shadowed points is open, and that on every interval `(c, d) ⊆ E` with `c < d` whose
-endpoints are not in `E` one has `G c ≤ G d`, with `G c = G d` when `a < c`.
+Let $`G` be a continuous function on a closed interval $`[a, b]`. A point $`x \in (a, b)` is
+_shadowed_ if some $`y \in (x, b]` has $`G(x) < G(y)`: seen from a sun rising at the far right, the
+graph at $`x` lies in the shadow of the graph at $`y`. F. Riesz's rising sun lemma says that the set
+$`E` of shadowed points is open, and that on every interval $`(c, d) \subseteq E` with $`c < d`
+whose endpoints are not in $`E` one has $`G c \le G d`, with $`G(c) = G(d)` when $`a < c`.
 
-The statements hold for functions from a densely ordered linear order with an order-closed
-topology, on a compact closed interval, to a linear order in which the closed rays are closed sets;
-the classical case is `ℝ → ℝ`. The maximum property holds for a preordered codomain and under the
-weaker assumption `G x ≤ G y` on the shadowing point, and the openness of the shadowed set only
-needs `G` to be upper semicontinuous.
+The statements hold for functions from a densely ordered linear order with an order-closed topology,
+on a compact closed interval, to a linear order in which the closed rays are closed sets; the
+classical case is $`\mathbb{R} \to \mathbb{R}`. The maximum property holds for a preordered codomain
+and under the weaker assumption $`G x \le G y` on the shadowing point, and the openness of the
+shadowed set only needs $`G` to be upper semicontinuous.
 
 ## Main results
 
-* `UpperSemicontinuousOn.isOpen_setOf_mem_and_exists_mem_lt_and_lt`: for `G` upper
-  semicontinuous on an open set `s`, the points `x ∈ s` with `G x < G y` for some `y ∈ t` with
-  `x < y` form an open set; in particular the set of shadowed points is open.
-* `ContinuousOn.isMaxOn_Icc_of_forall_exists_mem_Ioc_le`: if `[c, d]` is compact, `G` is
-  continuous on `[c, d]`, every point `x` of `(c, d)` has a point `y ∈ (x, b]` with
-  `G x ≤ G y`, and `G y ≤ G d` for every `y ∈ (d, b]`, then `G x ≤ G d` for every `x ∈ [c, d]`.
-* `ContinuousOn.risingSun`: **the rising sun lemma**.
+* {forward}`UpperSemicontinuousOn.isOpen_setOf_mem_and_exists_mem_lt_and_lt`: for $`G` upper
+  semicontinuous on an open set $`s`, the points $`x \in s` with $`G(x) < G(y)` for some $`y \in t`
+  with $`x < y` form an open set; in particular the set of shadowed points is open.
+* {forward}`ContinuousOn.isMaxOn_Icc_of_forall_exists_mem_Ioc_le`: if $`[c, d]` is compact, $`G` is
+  continuous on $`[c, d]`, every point $`x` of $`(c, d)` has a point $`y \in (x, b]` with
+  $`G x \le G y`, and $`G y \le G d` for every $`y \in (d, b]`, then $`G x \le G d` for every
+  $`x \in [c, d]`.
+* {forward}`ContinuousOn.risingSun`: *the rising sun lemma*.
 
 ## References
 
-* F. Riesz, *Sur un théorème de maximum de MM. Hardy et Littlewood*, J. London Math. Soc. 7
+* F. Riesz, _Sur un théorème de maximum de MM. Hardy et Littlewood_, J. London Math. Soc. 7
   (1932), 10–13.
-* E. M. Stein and R. Shakarchi, *Real Analysis: Measure Theory, Integration, and Hilbert Spaces*,
+* E. M. Stein and R. Shakarchi, _Real Analysis: Measure Theory, Integration, and Hilbert Spaces_,
   Princeton Lectures in Analysis III, Princeton University Press, 2005, Lemma 3.5, p. 121, and
   Corollary 3.6, p. 122.
 
-The proof of the maximum property is adapted from `CKMA/Analysis/Real/RisingSun.lean` of
-B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>).
+The proof of the maximum property is adapted from the file CKMA/Analysis/Real/RisingSun.lean of
+B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`).
 -/
 
 public section
@@ -54,9 +58,9 @@ namespace ContinuousOn
 
 open Set Filter Topology
 
-/-- If `G` is upper semicontinuous on an open set `s`, then the set of points `x ∈ s` with
-`G x < G y` for some `y ∈ t` with `x < y` is open. For `s = (a, b)` and `t = (-∞, b]` these are
-the points of `(a, b)` shadowed in the rising sun lemma. -/
+/-- If {lean}`G` is upper semicontinuous on an open set {lean}`s`, then the set of points $`x \in s`
+with $`G(x) < G(y)` for some $`y \in t` with $`x < y` is open. For $`s = (a, b)` and
+$`t = (-\infty, b]` these are the points of $`(a, b)` shadowed in the rising sun lemma. -/
 theorem _root_.UpperSemicontinuousOn.isOpen_setOf_mem_and_exists_mem_lt_and_lt {α β : Type*}
     [LinearOrder α] [TopologicalSpace α] [ClosedIciTopology α] [Preorder β] {G : α → β}
     {s t : Set α} (hs : IsOpen s) (hG : UpperSemicontinuousOn G s) :
@@ -76,9 +80,9 @@ theorem _root_.UpperSemicontinuousOn.isOpen_setOf_mem_and_exists_mem_lt_and_lt {
 variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
   [DenselyOrdered α] [TopologicalSpace β]
 
-/-- If `[c, d]` is compact, `G` is continuous on `[c, d]`, every point `x` of `(c, d)` has a point
-`y ∈ (x, b]` with `G x ≤ G y`, and `G y ≤ G d` for every `y ∈ (d, b]`, then `G ≤ G d` on
-`[c, d]`. -/
+/-- If $`[c, d]` is compact, {lean}`G` is continuous on $`[c, d]`, every point $`x` of $`(c, d)` has
+a point $`y \in (x, b]` with $`G x \le G y`, and $`G y \le G d` for every $`y \in (d, b]`, then
+$`G \le G d` on $`[c, d]`. -/
 theorem isMaxOn_Icc_of_forall_exists_mem_Ioc_le [Preorder β] [ClosedIicTopology β]
     [ClosedIciTopology β] {G : α → β} {b c d : α} (hK : IsCompact (Icc c d))
     (hG : ContinuousOn G (Icc c d))
@@ -119,11 +123,10 @@ theorem isMaxOn_Icc_of_forall_exists_mem_Ioc_le [Preorder β] [ClosedIicTopology
   · rw [hxd]
   · exact hopen x ⟨hcx, hxd⟩
 
-/-- **The rising sun lemma** (F. Riesz). Let `[a, b]` be compact, let `G` be continuous on `[a, b]`
-and let `E` be the set
-of points `x ∈ (a, b)` with `G x < G y` for some `y ∈ (x, b]`. Then `E` is open, and for every
-interval `(c, d) ⊆ E` with `c < d` whose endpoints are not in `E` one has `G c ≤ G d`, with
-`G c = G d` when `a < c`. -/
+/-- *The rising sun lemma* (F. Riesz). Let $`[a, b]` be compact, let {lean}`G` be continuous on
+$`[a, b]` and let {lean}`E` be the set of points $`x \in (a, b)` with $`G(x) < G(y)` for some
+$`y \in (x, b]`. Then {lean}`E` is open, and for every interval $`(c, d) \subseteq E` with $`c < d`
+whose endpoints are not in {lean}`E` one has $`G c \le G d`, with $`G(c) = G(d)` when $`a < c`. -/
 theorem risingSun [LinearOrder β] [ClosedIicTopology β] [ClosedIciTopology β] {G : α → β}
     {a b : α} (hK : IsCompact (Icc a b)) (hG : ContinuousOn G (Icc a b)) (E : Set α)
     (hE : E = {x ∈ Ioo a b | ∃ y ∈ Ioc x b, G x < G y}) :

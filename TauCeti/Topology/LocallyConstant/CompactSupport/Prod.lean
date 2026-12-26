@@ -10,47 +10,55 @@ public import TauCeti.Topology.LocallyConstant.CompactSupport
 public import TauCeti.Topology.Sets.CompactOpens
 import TauCeti.Topology.LocallyConstant.Compact
 import TauCeti.Topology.LocallyConstant.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices and exchange of factors for locally constant functions with compact support
 
-For topological spaces `X`, `Y` and an `R`-module `M`, a locally constant function
-`f : X × Y → M` with compact support has slices `y ↦ f (x, y)` and `x ↦ f (x, y)` that are again
-locally constant with compact support, and so is `(y, x) ↦ f (x, y)`. This file packages these
-operations as `R`-linear maps between the modules `C_c^∞(·, M)`, and computes them on the
-indicators `1_K • m` of compact open sets, whose slices are the indicators of the slices `K_x`.
+For topological spaces $`X`, $`Y` and an $`R`-module $`M`, a locally constant function
+$`f : X \times Y \to M` with compact support has slices $`y \mapsto f (x, y)` and
+$`x \mapsto f (x, y)` that are again locally constant with compact support, and so is
+$`(y, x) \mapsto f (x, y)`. This file packages these operations as $`R`-linear maps between the
+modules $`C_c^{\infty}(\cdot, M)`, and computes them on the indicators $`1_K \cdot m` of compact
+open sets, whose slices are the indicators of the slices $`K_x`.
 
-Conversely, the slices `x ↦ f (x, y)` are locally constant in the parameter `y` and vanish for `y`
-outside a compact set, and every family of locally constant compactly supported functions on `X`
-with these two properties is the family of slices of a unique `f`.
+Conversely, the slices $`x \mapsto f (x, y)` are locally constant in the parameter $`y` and vanish
+for $`y` outside a compact set, and every family of locally constant compactly supported functions
+on $`X` with these two properties is the family of slices of a unique $`f`.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupported.sliceRight R M x`: `C_c^∞(X × Y, M) → C_c^∞(Y, M)`,
-  `f ↦ (y ↦ f (x, y))`.
-* `LocallyConstant.compactlySupported.sliceLeft R M y`: `C_c^∞(X × Y, M) → C_c^∞(X, M)`,
-  `f ↦ (x ↦ f (x, y))`.
-* `LocallyConstant.compactlySupported.swap R M`: `C_c^∞(X × Y, M) → C_c^∞(Y × X, M)`,
-  `f ↦ ((y, x) ↦ f (x, y))`.
-* `LocallyConstant.compactlySupported.ofSliceLeft`: the function `(x, y) ↦ G y x` glued from a
-  locally constant compactly supported family `G` of elements of `C_c^∞(X, M)`.
+* {forward}`LocallyConstant.compactlySupported.sliceRight` applied to $`R`, $`M` and $`x`:
+  $`C_c^{\infty}(X \times Y, M) \to C_c^{\infty}(Y, M)`, $`f \mapsto (y \mapsto f (x, y))`.
+* {forward}`LocallyConstant.compactlySupported.sliceLeft` applied to $`R`, $`M` and $`y`:
+  $`C_c^{\infty}(X \times Y, M) \to C_c^{\infty}(X, M)`, $`f \mapsto (x \mapsto f (x, y))`.
+* {forward}`LocallyConstant.compactlySupported.swap` applied to $`R` and $`M`:
+  $`C_c^{\infty}(X \times Y, M) \to C_c^{\infty}(Y \times X, M)`,
+  $`f \mapsto ((y, x) \mapsto f (x, y))`.
+* {forward}`LocallyConstant.compactlySupported.ofSliceLeft`: the function $`(x, y) \mapsto G y x`
+  glued from a locally constant compactly supported family $`G` of elements of
+  $`C_c^{\infty}(X, M)`.
 
 ## Main results
 
-* `LocallyConstant.compactlySupported.sliceRight_compactOpenIndicator`: the slice of `1_K • m` at
-  `x` is `1_{K_x} • m`.
-* `LocallyConstant.compactlySupported.sliceLeft_compactOpenIndicator`: the slice of `1_K • m` at
-  `y` in the first variable is `1_{K^y} • m`, where `K^y = K.swap.slice y`.
-* `LocallyConstant.compactlySupported.swap_compactOpenIndicator`: exchanging the variables of
-  `1_K • m` gives `1_{K.swap} • m`.
-* `LocallyConstant.compactlySupported.sliceRight_swap`,
-  `LocallyConstant.compactlySupported.sliceLeft_swap`: slicing `f ∘ swap` in one variable is
-  slicing `f` in the other.
-* `LocallyConstant.compactlySupported.isLocallyConstant_sliceLeft`,
-  `LocallyConstant.compactlySupported.hasCompactSupport_sliceLeft`: the slices `x ↦ f (x, y)` are
-  locally constant in `y`, with compact support.
-* `LocallyConstant.compactlySupported.sliceLeft_ofSliceLeft`,
-  `LocallyConstant.compactlySupported.ofSliceLeft_sliceLeft`: slicing and gluing are inverse.
+* {forward}`LocallyConstant.compactlySupported.sliceRight_compactOpenIndicator`: the slice of
+  $`1_K \cdot m` at $`x` is $`1_{K_x} \cdot m`.
+* {forward}`LocallyConstant.compactlySupported.sliceLeft_compactOpenIndicator`: the slice of
+  $`1_K \cdot m` at $`y` in the first variable is $`1_{K^y} \cdot m`, where
+  $`K^y = \operatorname{slice}(\operatorname{swap}(K), y)`.
+* {forward}`LocallyConstant.compactlySupported.swap_compactOpenIndicator`: exchanging the variables
+  of $`1_K \cdot m` gives $`1_{\operatorname{swap}(K)} \cdot m`.
+* {forward}`LocallyConstant.compactlySupported.sliceRight_swap`,
+  {forward}`LocallyConstant.compactlySupported.sliceLeft_swap`: slicing
+  $`f \circ \operatorname{swap}` in one variable is slicing $`f` in the other.
+* {forward}`LocallyConstant.compactlySupported.isLocallyConstant_sliceLeft`,
+  {forward}`LocallyConstant.compactlySupported.hasCompactSupport_sliceLeft`: the slices
+  $`x \mapsto f (x, y)` are locally constant in $`y`, with compact support.
+* {forward}`LocallyConstant.compactlySupported.sliceLeft_ofSliceLeft`,
+  {forward}`LocallyConstant.compactlySupported.ofSliceLeft_sliceLeft`: slicing and gluing are
+  inverse.
 -/
 
 public section
@@ -63,8 +71,8 @@ variable {R X Y M : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Semiring R
   [AddCommMonoid M] [Module R M]
 
 variable (R M) in
-/-- The **slice** `y ↦ f (x, y)` of a locally constant function `f` on `X × Y` with compact
-support, an element of `C_c^∞(Y, M)`, as an `R`-linear map in `f`. -/
+/-- The *slice* $`y \mapsto f (x, y)` of a locally constant function $`f` on $`X \times Y` with
+compact support, an element of $`C_c^{\infty}(Y, M)`, as an {lean}`R`-linear map in $`f`. -/
 noncomputable def sliceRight (x : X) :
     compactlySupported R (X × Y) M →ₗ[R] compactlySupported R Y M where
   toFun f := ⟨(f : LocallyConstant (X × Y) M).comap ⟨Prod.mk x, .prodMk_right x⟩,
@@ -78,8 +86,8 @@ theorem sliceRight_apply (x : X) (f : compactlySupported R (X × Y) M) (y : Y) :
   (rfl)
 
 variable (R M) in
-/-- The **slice** `x ↦ f (x, y)` of a locally constant function `f` on `X × Y` with compact
-support, an element of `C_c^∞(X, M)`, as an `R`-linear map in `f`. -/
+/-- The *slice* $`x \mapsto f (x, y)` of a locally constant function $`f` on $`X \times Y` with
+compact support, an element of $`C_c^{\infty}(X, M)`, as an {lean}`R`-linear map in $`f`. -/
 noncomputable def sliceLeft (y : Y) :
     compactlySupported R (X × Y) M →ₗ[R] compactlySupported R X M where
   toFun f := ⟨(f : LocallyConstant (X × Y) M).comap ⟨(·, y), .prodMk_left y⟩,
@@ -93,7 +101,8 @@ theorem sliceLeft_apply (y : Y) (f : compactlySupported R (X × Y) M) (x : X) :
   (rfl)
 
 variable (R M) in
-/-- Exchanging the variables of a function in `C_c^∞(X × Y, M)`: `f ↦ ((y, x) ↦ f (x, y))`. -/
+/-- Exchanging the variables of a function in $`C_c^{\infty}(X \times Y, M)`:
+$`f \mapsto ((y, x) \mapsto f (x, y))`. -/
 noncomputable def swap : compactlySupported R (X × Y) M →ₗ[R] compactlySupported R (Y × X) M :=
   (compactlySupported.congrLeftₗ R M (Homeomorph.prodComm X Y)).toLinearMap
 
@@ -107,14 +116,16 @@ theorem swap_apply (f : compactlySupported R (X × Y) M) (p : Y × X) :
 theorem swap_swap (f : compactlySupported R (X × Y) M) : swap R M (swap R M f) = f :=
   compactlySupported.ext fun p ↦ by rw [swap_apply, swap_apply, Prod.swap_swap]
 
-/-- Slicing `(y, x) ↦ f (x, y)` at `y` is slicing `f` at `y` in the other variable. -/
+/-- Slicing $`(y, x) \mapsto f (x, y)` at {lean}`y` is slicing {lean}`f` at {lean}`y` in the other
+variable. -/
 @[simp]
 theorem sliceRight_swap (y : Y) (f : compactlySupported R (X × Y) M) :
     sliceRight R M y (swap R M f) = sliceLeft R M y f :=
   compactlySupported.ext fun x ↦ by rw [sliceRight_apply, swap_apply, sliceLeft_apply,
     Prod.swap_prod_mk]
 
-/-- Slicing `(y, x) ↦ f (x, y)` at `x` in the first variable is slicing `f` at `x`. -/
+/-- Slicing $`(y, x) \mapsto f (x, y)` at {lean}`x` in the first variable is slicing {lean}`f` at
+{lean}`x`. -/
 @[simp]
 theorem sliceLeft_swap (x : X) (f : compactlySupported R (X × Y) M) :
     sliceLeft R M x (swap R M f) = sliceRight R M x f :=
@@ -123,8 +134,9 @@ theorem sliceLeft_swap (x : X) (f : compactlySupported R (X × Y) M) :
 
 section Glue
 
-/-- The slices `x ↦ f (x, y)` of a locally constant function `f` on `X × Y` with compact support
-are locally constant in `y`: near every `y₀`, the slice at `y` is the slice at `y₀`. -/
+/-- The slices $`x \mapsto f (x, y)` of a locally constant function {lean}`f` on $`X \times Y` with
+compact support are locally constant in $`y`: near every $`y_0`, the slice at $`y` is the slice at
+$`y_0`. -/
 theorem isLocallyConstant_sliceLeft (f : compactlySupported R (X × Y) M) :
     IsLocallyConstant fun y ↦ sliceLeft R M y f := by
   set F : X × Y → M := ⇑(f : LocallyConstant (X × Y) M)
@@ -141,8 +153,8 @@ theorem isLocallyConstant_sliceLeft (f : compactlySupported R (X × Y) M) :
     simp only [sliceLeft_apply]
     exact (h₀ y).trans (h₀ y₀).symm
 
-/-- The slices `x ↦ f (x, y)` of a locally constant function `f` on `X × Y` with compact support
-vanish for `y` outside a compact set. -/
+/-- The slices $`x \mapsto f (x, y)` of a locally constant function {lean}`f` on $`X \times Y` with
+compact support vanish for $`y` outside a compact set. -/
 theorem hasCompactSupport_sliceLeft (f : compactlySupported R (X × Y) M) :
     HasCompactSupport fun y ↦ sliceLeft R M y f := by
   refine (isLocallyConstant_sliceLeft f).hasCompactSupport_of_support_subset
@@ -152,10 +164,10 @@ theorem hasCompactSupport_sliceLeft (f : compactlySupported R (X × Y) M) :
     exact hy (compactlySupported.ext h)
   exact ⟨(x, y), subset_tsupport _ hx, rfl⟩
 
-/-- **Gluing slices.** A family `G` of locally constant compactly supported functions on `X`,
-locally constant in the parameter `y ∈ Y` and vanishing for `y` outside a compact set, is the
-family of slices of the locally constant compactly supported function `(x, y) ↦ G y x` on
-`X × Y` (`sliceLeft_ofSliceLeft`). -/
+/-- *Gluing slices.* A family {lean}`G` of locally constant compactly supported functions on
+{lean}`X`, locally constant in the parameter $`y \in Y` and vanishing for $`y` outside a compact
+set, is the family of slices of the locally constant compactly supported function
+$`(x, y) \mapsto G y x` on $`X \times Y` ({forward}`sliceLeft_ofSliceLeft`). -/
 noncomputable def ofSliceLeft (G : Y → compactlySupported R X M) (hG : IsLocallyConstant G)
     (hGc : HasCompactSupport G) : compactlySupported R (X × Y) M := by
   let F : LocallyConstant (X × Y) M :=
@@ -186,7 +198,7 @@ theorem sliceLeft_ofSliceLeft (G : Y → compactlySupported R X M) (hG : IsLocal
     (hGc : HasCompactSupport G) (y : Y) : sliceLeft R M y (ofSliceLeft G hG hGc) = G y :=
   compactlySupported.ext fun _ ↦ by simp
 
-/-- A locally constant compactly supported function on `X × Y` is glued from its slices. -/
+/-- A locally constant compactly supported function on $`X \times Y` is glued from its slices. -/
 @[simp]
 theorem ofSliceLeft_sliceLeft (f : compactlySupported R (X × Y) M) :
     ofSliceLeft (fun y ↦ sliceLeft R M y f) (isLocallyConstant_sliceLeft f)
@@ -199,24 +211,25 @@ section Indicator
 
 variable [T2Space X] [T2Space Y]
 
-/-- The slice at `x` of the indicator `1_K • m` of a compact open `K ⊆ X × Y` is the indicator of
-the slice `K_x`. -/
+/-- The slice at {lean}`x` of the indicator $`1_K \cdot m` of a compact open
+$`K \subseteq X \times Y` is the indicator of the slice $`K_x`. -/
 theorem sliceRight_compactOpenIndicator (K : CompactOpens (X × Y)) (m : M) (x : X) :
     sliceRight R M x ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ =
       ⟨compactOpenIndicator (K.slice x) m, compactOpenIndicator_mem_compactlySupported _ m⟩ :=
   compactlySupported.ext fun y ↦ by
     by_cases h : (x, y) ∈ K <;> simp [h]
 
-/-- The slice at `y` of the indicator `1_K • m` of a compact open `K ⊆ X × Y`, in the first
-variable, is the indicator of the slice `K^y = {x | (x, y) ∈ K}`, that is of `K.swap.slice y`. -/
+/-- The slice at {lean}`y` of the indicator $`1_K \cdot m` of a compact open
+$`K \subseteq X \times Y`, in the first variable, is the indicator of the slice
+$`K^y` = {lean}`{x | (x, y) ∈ K}`, that is of {lean}`K.swap.slice y`. -/
 theorem sliceLeft_compactOpenIndicator (K : CompactOpens (X × Y)) (m : M) (y : Y) :
     sliceLeft R M y ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ =
       ⟨compactOpenIndicator (K.swap.slice y) m, compactOpenIndicator_mem_compactlySupported _ m⟩ :=
   compactlySupported.ext fun x ↦ by
     by_cases h : (x, y) ∈ K <;> simp [h]
 
-/-- Exchanging the variables of the indicator `1_K • m` of a compact open `K ⊆ X × Y` gives the
-indicator of `K.swap`. -/
+/-- Exchanging the variables of the indicator $`1_K \cdot m` of a compact open
+$`K \subseteq X \times Y` gives the indicator of {lean}`K.swap`. -/
 theorem swap_compactOpenIndicator (K : CompactOpens (X × Y)) (m : M) :
     swap R M ⟨compactOpenIndicator K m, compactOpenIndicator_mem_compactlySupported K m⟩ =
       ⟨compactOpenIndicator K.swap m, compactOpenIndicator_mem_compactlySupported _ m⟩ :=

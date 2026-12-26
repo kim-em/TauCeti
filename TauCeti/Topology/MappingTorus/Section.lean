@@ -13,54 +13,64 @@ public import TauCeti.Topology.PathSpace.Seamed.Basic
 import TauCeti.Algebra.AddCircle
 import TauCeti.Topology.Instances.AddCircle.UnitInterval
 import TauCeti.Topology.MappingSpace.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a mapping torus and seamed paths
 
-A point `z` of the mapping torus of `φ : F ≃ₜ F` lying over `(t : UnitAddCircle)` has a unique
-representative `mk φ x t` at height `t` (`TauCeti.MappingTorus.existsUnique_mk_eq`). Its fibre
-coordinate `x = TauCeti.MappingTorus.fiberCoord φ z t` depends continuously on the pair `(z, t)`
-(`TauCeti.MappingTorus.continuousOn_fiberCoord`), because over an interval of heights of length one
-the mapping torus is a product.
+A point $`z` of the mapping torus of $`\varphi : F \simeq_{t} F` lying over
+{forward_lean}`(t : UnitAddCircle)` has a unique representative $`mk \varphi x t` at height $`t`
+({forward}`TauCeti.MappingTorus.existsUnique_mk_eq`). Its fibre coordinate
+$`x = \operatorname{fiberCoord}(\varphi, z, t)` depends continuously on the pair $`(z, t)`
+({forward}`TauCeti.MappingTorus.continuousOn_fiberCoord`), because over an interval of heights of
+length one the mapping torus is a product.
 
-A `φ`-seamed path `γ`, with `γ 1 = φ (γ 0)`, traces the section `t ↦ mk φ (γ t) t` of the
-projection of the mapping torus to the circle: the seam is exactly the identification of
-`(γ 0, 0)` with `(φ (γ 0), 1)`. Conversely the fibre coordinates of a section form a seamed path.
-This identifies the seamed path space with the space of sections, as topological spaces
-(`TauCeti.SeamedPath.sectionHomeomorph`). Through it, a loop of seamed paths is a loop of
-sections, which sweeps a torus in the mapping torus rather than in `F`. Read on the unit circle, a
-section is a free loop in the mapping torus (`TauCeti.SeamedPath.sectionLoop`), so a loop of seamed
-paths is a loop of free loops of the mapping torus.
+A $`\varphi`-seamed path $`\gamma`, with $`\gamma 1 = \varphi (\gamma 0)`, traces the section
+$`t \mapsto \operatorname{mk}(\varphi, \gamma(t), t)` of the projection of the mapping torus to the
+circle: the seam is exactly the identification of $`(\gamma 0, 0)` with $`(\varphi (\gamma 0), 1)`.
+Conversely the fibre coordinates of a section form a seamed path. This identifies the seamed path
+space with the space of sections, as topological spaces
+({forward}`TauCeti.SeamedPath.sectionHomeomorph`). Through it, a loop of seamed paths is a loop of
+sections, which sweeps a torus in the mapping torus rather than in $`F`. Read on the unit circle, a
+section is a free loop in the mapping torus ({forward}`TauCeti.SeamedPath.sectionLoop`), so a loop
+of seamed paths is a loop of free loops of the mapping torus.
 
-More generally, a family of sections `s : K × UnitAddCircle → MappingTorus φ`, with `s (k, θ)`
-over `θ`, sweeps the mapping torus of the identity of `K`, which is `K × UnitAddCircle`
-(`TauCeti.MappingTorus.reflHomeomorph`), into the mapping torus of `φ`. Read on the infinite
-cyclic covers, through the fibre coordinates, it is the map of cylinders
-`TauCeti.MappingTorus.sectionCylinderMap`, `(k, t) ↦ (x, t)` with `mk φ x t = s (k, t)`. Since the
-fibre coordinate one sheet up is the image under `φ` (`TauCeti.MappingTorus.fiberCoord_add_one`),
-this map intertwines the deck transformations, and the swept map is the map of mapping tori
-descended from it (`TauCeti.MappingTorus.descend_sectionCylinderMap`). A family of seamed paths
-`ℓ : K → SeamedPath φ` is such a family of sections (`TauCeti.SeamedPath.sectionFamily`).
+More generally, a family of sections
+$`s : K \times \operatorname{UnitAddCircle} \to \operatorname{MappingTorus}(\varphi)`, with
+$`s (k, \theta)` over $`\theta`, sweeps the mapping torus of the identity of $`K`, which is
+{forward_lean}`K × UnitAddCircle` ({name}`TauCeti.MappingTorus.reflHomeomorph`), into the mapping
+torus of $`\varphi`. Read on the infinite cyclic covers, through the fibre coordinates, it is the
+map of cylinders {forward}`TauCeti.MappingTorus.sectionCylinderMap`, $`(k, t) \mapsto (x, t)` with
+$`mk \varphi x t = s (k, t)`. Since the fibre coordinate one sheet up is the image under $`\varphi`
+({forward}`TauCeti.MappingTorus.fiberCoord_add_one`), this map intertwines the deck transformations,
+and the swept map is the map of mapping tori descended from it
+({forward}`TauCeti.MappingTorus.descend_sectionCylinderMap`). A family of seamed paths
+$`\ell : K \to \operatorname{SeamedPath}(\varphi)` is such a family of sections
+({forward}`TauCeti.SeamedPath.sectionFamily`).
 
 ## Main definitions
 
-* `TauCeti.MappingTorus.fiberCoord φ z t`: the fibre coordinate at height `t` of a point `z` over
-  `(t : UnitAddCircle)`.
-* `TauCeti.SeamedPath.sectionHomeomorph φ`: the homeomorphism from the `φ`-seamed paths to the
-  continuous sections of the projection `MappingTorus φ → UnitAddCircle`.
-* `TauCeti.MappingTorus.sectionCylinderMap φ s hs`: a family of sections, read on the cylinders.
-* `TauCeti.SeamedPath.sectionFamily φ ℓ`: the family of sections of a family of seamed paths.
-* `TauCeti.SeamedPath.sectionLoop φ`: the section of a seamed path as a free loop of the mapping
-  torus, parametrized by the unit circle.
+* $`\operatorname{fiberCoord}(\varphi, z, t)`: the fibre coordinate at height $`t` of a point $`z`
+  over {forward_lean}`(t : UnitAddCircle)`.
+* {forward}`TauCeti.SeamedPath.sectionHomeomorph` of $`\varphi`: the homeomorphism from the
+  $`\varphi`-seamed paths to the continuous sections of the projection
+  $`\operatorname{MappingTorus}(\varphi) \to \operatorname{UnitAddCircle}`.
+* $`\operatorname{sectionCylinderMap}(\varphi, s, hs)`: a family of sections, read on the cylinders.
+* $`\operatorname{sectionFamily}(\varphi, \ell)`: the family of sections of a family of seamed
+  paths.
+* {forward}`TauCeti.SeamedPath.sectionLoop` of $`\varphi`: the section of a seamed path as a free
+  loop of the mapping torus, parametrized by the unit circle.
 
 ## Main results
 
-* `TauCeti.SeamedPath.reflFiberProj_comp_sectionLoop`: the free loop of the section of a seamed
-  path of the identity projects to the free loop of the path.
+* {forward}`TauCeti.SeamedPath.reflFiberProj_comp_sectionLoop`: the free loop of the section of a
+  seamed path of the identity projects to the free loop of the path.
 
 ## References
 
-* S. Dostoglou and D. A. Salamon, *Self-dual instantons and holomorphic curves*, Ann. of Math. 139
+* S. Dostoglou and D. A. Salamon, _Self-dual instantons and holomorphic curves_, Ann. of Math. 139
   (1994), 581–640.
 -/
 
@@ -76,14 +86,15 @@ variable {F : Type*} [TopologicalSpace F] (φ : F ≃ₜ F)
 
 namespace MappingTorus
 
-/-- Shifting a representative at height `s` to a height `t` with the same image in the circle. -/
+/-- Shifting a representative at height {lean}`s` to a height {lean}`t` with the same image in the
+circle. -/
 private theorem mk_zpow_round_sub {s t : ℝ} (h : (s : UnitAddCircle) = t) (x : F) :
     mk φ ((φ ^ round (t - s)) x) t = mk φ x s := by
   obtain ⟨n, hn⟩ := AddCircle.coe_eq_coe_iff_exists_zsmul.1 h.symm
   replace hn : s + n = t := by rw [zsmul_eq_mul, mul_one] at hn; linarith
   rw [← hn, add_sub_cancel_left, round_intCast, mk_vadd]
 
-/-- **A point over `(t : UnitAddCircle)` has a unique representative at height `t`.** -/
+/-- *A point over {lean}`(t : UnitAddCircle)` has a unique representative at height {lean}`t`.* -/
 theorem existsUnique_mk_eq {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) :
     ∃! x, mk φ x t = z := by
   obtain ⟨⟨y, s⟩, rfl⟩ := mk_surjective φ z
@@ -92,13 +103,14 @@ theorem existsUnique_mk_eq {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) :
   obtain ⟨m, hm, hmt⟩ := (mk_eq_iff φ).1 hx
   rw [← hm, ← hmt, add_sub_cancel_left, round_intCast]
 
-/-- The fibre coordinate at height `t` of a point `z` of the mapping torus: when `z` lies over
-`(t : UnitAddCircle)`, the unique `x` with `mk φ x t = z` (`TauCeti.MappingTorus.mk_fiberCoord`).
-Otherwise its value is not meaningful. -/
+/-- The fibre coordinate at height {lean}`t` of a point {lean}`z` of the mapping torus: when
+{lean}`z` lies over {lean}`(t : UnitAddCircle)`, the unique $`x` with $`mk \varphi x t = z`
+({forward}`TauCeti.MappingTorus.mk_fiberCoord`). Otherwise its value is not meaningful. -/
 def fiberCoord (z : MappingTorus φ) (t : ℝ) : F :=
   (φ ^ round (t - (mk_surjective φ z).choose.2)) (mk_surjective φ z).choose.1
 
-/-- The fibre coordinate of a point over `(t : UnitAddCircle)` represents it at height `t`. -/
+/-- The fibre coordinate of a point over {lean}`(t : UnitAddCircle)` represents it at height
+{lean}`t`. -/
 theorem mk_fiberCoord {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) :
     mk φ (fiberCoord φ z t) t = z := by
   have hp : mk φ (mk_surjective φ z).choose.1 (mk_surjective φ z).choose.2 = z :=
@@ -108,22 +120,22 @@ theorem mk_fiberCoord {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) :
   rw [← hp, proj_mk] at h
   rw [mk_zpow_round_sub φ h, hp]
 
-/-- The fibre coordinate at height `t` of the point `mk φ x t` is `x`. -/
+/-- The fibre coordinate at height {lean}`t` of the point {lean}`mk φ x t` is {lean}`x`. -/
 @[simp]
 theorem fiberCoord_mk (x : F) (t : ℝ) : fiberCoord φ (mk φ x t) t = x :=
   (existsUnique_mk_eq φ (proj_mk φ x t)).unique (mk_fiberCoord φ (proj_mk φ x t)) rfl
 
-/-- The fibre coordinate of a point over `(t : UnitAddCircle)` is characterized by representing
-it at height `t`. -/
+/-- The fibre coordinate of a point over {lean}`(t : UnitAddCircle)` is characterized by
+representing it at height {lean}`t`. -/
 theorem fiberCoord_eq_iff {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) {x : F} :
     fiberCoord φ z t = x ↔ mk φ x t = z where
   mp hx := hx ▸ mk_fiberCoord φ h
   mpr hx := hx ▸ fiberCoord_mk φ x t
 
-/-- **The fibre coordinate is continuous** on the pairs `(z, t)` with `z` over
-`(t : UnitAddCircle)`. Near such a pair the mapping torus is the product of `F` with an interval of
-heights of length one (`TauCeti.MappingTorus.isOpenEmbedding_mk_Ioo`), and the fibre coordinate is
-the first coordinate of the inverse chart. -/
+/-- *The fibre coordinate is continuous* on the pairs $`(z, t)` with $`z` over
+{forward_lean}`(t : UnitAddCircle)`. Near such a pair the mapping torus is the product of {lean}`F`
+with an interval of heights of length one ({name}`TauCeti.MappingTorus.isOpenEmbedding_mk_Ioo`), and
+the fibre coordinate is the first coordinate of the inverse chart. -/
 theorem continuousOn_fiberCoord :
     ContinuousOn (fun p : MappingTorus φ × ℝ ↦ fiberCoord φ p.1 p.2)
       {p | proj φ p.1 = p.2} := by
@@ -150,7 +162,8 @@ theorem continuousOn_fiberCoord :
   simp [he hp hpS]
 
 /-- The fibre coordinate one sheet up is the image under the monodromy:
-`fiberCoord φ z (t + 1) = φ (fiberCoord φ z t)` for `z` over `(t : UnitAddCircle)`. -/
+{lean}`fiberCoord φ z (t + 1) = φ (fiberCoord φ z t)` for {lean}`z` over
+{lean}`(t : UnitAddCircle)`. -/
 theorem fiberCoord_add_one {z : MappingTorus φ} {t : ℝ} (h : proj φ z = t) :
     fiberCoord φ z (t + 1) = φ (fiberCoord φ z t) :=
   (fiberCoord_eq_iff φ (h.trans (AddCircle.coe_add_period 1 t).symm)).2
@@ -161,9 +174,10 @@ section SectionFamily
 variable {K : Type*} [TopologicalSpace K] (s : C(K × UnitAddCircle, MappingTorus φ))
   (hs : ∀ k θ, proj φ (s (k, θ)) = θ)
 
-/-- **A family of sections, read on the cylinders.** For a family of sections
-`s : K × UnitAddCircle → MappingTorus φ`, with `s (k, θ)` over `θ`, the map of cylinders
-`(k, t) ↦ (x, t)`, where `x` is the fibre coordinate of `s (k, t)` at height `t`. -/
+/-- *A family of sections, read on the cylinders.* For a family of sections
+{lean}`s : K × UnitAddCircle → MappingTorus φ`, with $`s (k, \theta)` over $`\theta`, the map of
+cylinders $`(k, t) \mapsto (x, t)`, where $`x` is the fibre coordinate of $`s(k, t)` at height $`t`.
+-/
 def sectionCylinderMap : C(K × ℝ, F × ℝ) where
   toFun p := (fiberCoord φ (s (p.1, p.2)) p.2, p.2)
   continuous_toFun := ((continuousOn_fiberCoord φ).comp_continuous
@@ -176,17 +190,17 @@ theorem sectionCylinderMap_apply (p : K × ℝ) :
     sectionCylinderMap φ s hs p = (fiberCoord φ (s (p.1, p.2)) p.2, p.2) :=
   (rfl)
 
-/-- A family of sections, read on the cylinders, intertwines the deck transformation of the
-identity of `K` with that of `φ`: one sheet up, the fibre coordinate is moved by `φ`. -/
+/-- A family of sections, read on the cylinders, intertwines the deck transformation of the identity
+of {lean}`K` with that of {lean}`φ`: one sheet up, the fibre coordinate is moved by {lean}`φ`. -/
 theorem semiconj_sectionCylinderMap_deck :
     Function.Semiconj (sectionCylinderMap φ s hs) (deck (Homeomorph.refl K)) (deck φ) :=
   fun p ↦ by
     simp only [sectionCylinderMap_apply, deck_apply, Homeomorph.refl_apply, id_eq,
       AddCircle.coe_add_period, fiberCoord_add_one φ (hs _ _)]
 
-/-- **The swept map of a family of sections descends from the cylinders.** The map of mapping tori
-descended from `sectionCylinderMap φ s hs` is `s`, read on the mapping torus of the identity of
-`K` through `MappingTorus.reflHomeomorph`. -/
+/-- *The swept map of a family of sections descends from the cylinders.* The map of mapping tori
+descended from {lean}`sectionCylinderMap φ s hs` is {lean}`s`, read on the mapping torus of the
+identity of {lean}`K` through {name}`MappingTorus.reflHomeomorph`. -/
 theorem descend_sectionCylinderMap :
     descend (Homeomorph.refl K) φ (sectionCylinderMap φ s hs)
         (semiconj_sectionCylinderMap_deck φ s hs) =
@@ -274,9 +288,10 @@ private theorem sweepHomeomorph_apply (γ : SeamedPath φ) (t : I) :
     (sweepHomeomorph φ γ).val.val t = sweep φ γ t :=
   (rfl)
 
-/-- **Seamed paths are sections of the mapping torus.** A `φ`-seamed path `γ` gives the section
-`(t : UnitAddCircle) ↦ mk φ (γ t) t` of the projection of the mapping torus to the circle, and
-every continuous section arises from a unique seamed path, its fibre coordinates. -/
+/-- *Seamed paths are sections of the mapping torus.* A {lean}`φ`-seamed path $`\gamma` gives the
+section $`(t : \operatorname{UnitAddCircle}) \mapsto \operatorname{mk}(\varphi, \gamma(t), t)` of
+the projection of the mapping torus to the circle, and every continuous section arises from a unique
+seamed path, its fibre coordinates. -/
 def sectionHomeomorph :
     SeamedPath φ ≃ₜ {s : C(UnitAddCircle, MappingTorus φ) // ∀ θ, proj φ (s θ) = θ} :=
   (sweepHomeomorph φ).trans
@@ -286,13 +301,13 @@ def sectionHomeomorph :
         obtain ⟨t, rfl⟩ := AddCircle.surjective_ofUnitInterval (p := 1) θ
         simpa using h t⟩).symm
 
-/-- The section of a seamed path passes through `mk φ (γ t) t` at time `t`. -/
+/-- The section of a seamed path passes through {lean}`mk φ (γ.val t) t` at time {lean}`t`. -/
 @[simp]
 theorem sectionHomeomorph_apply (γ : SeamedPath φ) (t : I) :
     (sectionHomeomorph φ γ).val (t : ℝ) = mk φ (γ.val t) t := by
   simp [sectionHomeomorph]
 
-/-- The section of a seamed path is a section: it lies over `θ` at every `θ`. -/
+/-- The section of a seamed path is a section: it lies over {lean}`θ` at every {lean}`θ`. -/
 @[simp]
 theorem proj_sectionHomeomorph_apply (γ : SeamedPath φ) (θ : UnitAddCircle) :
     proj φ ((sectionHomeomorph φ γ).val θ) = θ :=
@@ -317,9 +332,9 @@ section SectionFamily
 
 variable {K : Type*} [TopologicalSpace K]
 
-/-- **The family of sections of a family of seamed paths.** For `ℓ : K → SeamedPath φ`, the map
-`(k, θ) ↦ s_k θ`, where `s_k` is the section of the mapping torus traced by `ℓ k`
-(`TauCeti.SeamedPath.sectionHomeomorph`). -/
+/-- *The family of sections of a family of seamed paths.* For {lean}`ℓ : K → SeamedPath φ`, the map
+$`(k, \theta) \mapsto s_k \theta`, where $`s_k` is the section of the mapping torus traced by
+$`\mathcal{l} k` ({name}`TauCeti.SeamedPath.sectionHomeomorph`). -/
 def sectionFamily (ℓ : C(K, SeamedPath φ)) : C(K × UnitAddCircle, MappingTorus φ) :=
   ContinuousMap.uncurry
     ⟨fun k ↦ (sectionHomeomorph φ (ℓ k)).val,
@@ -338,9 +353,10 @@ theorem sectionFamily_zero (ℓ : C(K, SeamedPath φ)) (k : K) :
 
 end SectionFamily
 
-/-- **The free loop of a seamed path**: the section `t ↦ mk φ (γ t) t` of a `φ`-seamed path `γ`,
-read on the unit circle through `t ↦ exp (2πit)` (`TauCeti.unitToCircle`). A loop of seamed paths is
-thereby a loop of free loops of the mapping torus, which sweeps out a torus there. -/
+/-- *The free loop of a seamed path*: the section
+$`t \mapsto \operatorname{mk}(\varphi, \gamma(t), t)` of a {lean}`φ`-seamed path $`\gamma`, read on
+the unit circle through $`t \mapsto \exp(2\pi i t)` ({name}`TauCeti.unitToCircle`). A loop of seamed
+paths is thereby a loop of free loops of the mapping torus, which sweeps out a torus there. -/
 def sectionLoop : C(SeamedPath φ, C(Circle, MappingTorus φ)) where
   toFun γ := (AddCircle.homeomorphCircle one_ne_zero).arrowCongr (Homeomorph.refl _)
     (sectionHomeomorph φ γ).val
@@ -348,22 +364,23 @@ def sectionLoop : C(SeamedPath φ, C(Circle, MappingTorus φ)) where
     (Homeomorph.refl _)).continuous.comp
       (continuous_subtypeVal.comp (sectionHomeomorph φ).continuous)
 
-/-- The free loop of a seamed path `γ` is its section read through the inverse of
-`AddCircle.homeomorphCircle`. -/
+/-- The free loop of a seamed path {lean}`γ` is its section read through the inverse of
+{name}`AddCircle.homeomorphCircle`. -/
 theorem sectionLoop_apply (γ : SeamedPath φ) (z : Circle) :
     sectionLoop φ γ z =
       (sectionHomeomorph φ γ).val ((AddCircle.homeomorphCircle one_ne_zero).symm z) :=
   (rfl)
 
-/-- The free loop of a seamed path `γ` passes through `mk φ (γ t) t` at `exp (2πit)`. -/
+/-- The free loop of a seamed path {lean}`γ` passes through {lean}`mk φ (γ.val t) t` at
+$`\exp(2\pi i t)`. -/
 @[simp]
 theorem sectionLoop_unitToCircle (γ : SeamedPath φ) (t : I) :
     sectionLoop φ γ (unitToCircle t) = mk φ (γ.val t) t := by
   rw [sectionLoop_apply, homeomorphCircle_symm_unitToCircle, sectionHomeomorph_apply]
 
-/-- **The section of a seamed path of the identity projects to the path**: the free loop
-`exp (2πit) ↦ [γ t, t]` of the mapping torus `F × S¹`, projected to `F`, is the free loop
-`exp (2πit) ↦ γ t`. -/
+/-- *The section of a seamed path of the identity projects to the path*: the free loop
+$`\exp(2\pi i t) \mapsto [\gamma(t), t]` of the mapping torus $`F \times S^1`, projected to
+{lean}`F`, is the free loop $`\exp(2\pi i t) \mapsto \gamma(t)`. -/
 theorem reflFiberProj_comp_sectionLoop (γ : SeamedPath ⇑(Homeomorph.refl F)) :
     MappingTorus.reflFiberProj.comp (sectionLoop (Homeomorph.refl F) γ) =
       reflFreeLoopHomeomorph F γ := by

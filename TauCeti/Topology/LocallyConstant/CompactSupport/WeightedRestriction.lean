@@ -9,22 +9,30 @@ public import TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.Logic.Equiv.Set
 import TauCeti.Topology.LocallyConstant.CompactSupport.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted restriction of compactly supported locally constant functions
 
-Suppose the translates `e i '' U` of a clopen set `U` partition a space `X`. A test function can be
-cut into finitely many pieces on these translates. Pulling the pieces back to `U` (by
-`compactlySupported.congrLeftₗ`) and summing them with weights gives another test function on `U`
-(`weightedSumRestrict`). When `X` is Hausdorff, so that test functions on `U` extend by zero, a
-linear map `Λ` into any `R`-module with `w i • Λ (f ∘ e i) = Λ f` therefore factors through this
-weighted restriction (`comp_weightedSumRestrict_of_equivariant`).
+Suppose the translates $`e_i(U)` of a clopen set $`U` partition a space $`X`. A test function can be
+cut into finitely many pieces on these translates. Pulling the pieces back to $`U` (by
+{name (full := LocallyConstant.compactlySupported.congrLeftₗ)}`compactlySupported.congrLeftₗ`) and
+summing them with weights gives another test function on $`U`
+({forward (full := LocallyConstant.compactlySupported.weightedSumRestrict)}`weightedSumRestrict`).
+When $`X` is Hausdorff, so that test functions on $`U` extend by zero, a linear map $`\Lambda` into
+any $`R`-module with $`w(i) \cdot \Lambda(f \circ e(i)) = \Lambda(f)` therefore factors through this
+weighted restriction
+({forward (full := LocallyConstant.compactlySupported.comp_weightedSumRestrict_of_equivariant)}`comp_weightedSumRestrict_of_equivariant`).
 
-For theta integrals the pieces are the translates of the integral unimodular frames inside
-the split frames. This is the clopen decomposition in the same-section factorization
-`New.sameSectionPairs.exists_linear_factor` in
-`grh/src/New/Determinant/Exchange/MatchingPartners.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+For theta integrals the pieces are the translates of the integral unimodular frames inside the split
+frames. This is the clopen decomposition in the same-section factorization lemma in
+[grh/src/New/Determinant/Exchange/MatchingPartners.lean][MatchingPartners] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
 The Lean code is adapted from Tau Ceti pull request #51018 by sqrt-of-2.
+
+[MatchingPartners]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
 -/
 
 public noncomputable section
@@ -42,8 +50,9 @@ variable [Semiring R] [Module R M] {U : Set X} (hU : IsClopen U) (e : ι → X �
   (hcover : ∀ x : X, ∃ i, x ∈ e i '' U)
 
 include hdisj in
-/-- For `i ≠ j`, the inverse of the `j`th translation sends no point of `e i '' U` into `U`: the
-case of `Equiv.symm_apply_notMem_of_disjoint_image` for the family of homeomorphisms. -/
+/-- For $`i \ne j`, the inverse of the {lean}`j`th translation sends no point of {lean}`e i '' U`
+into {lean}`U`: the case of {name}`Equiv.symm_apply_notMem_of_disjoint_image` for the family of
+homeomorphisms. -/
 private theorem symm_apply_notMem_of_ne {i j : ι} (hij : i ≠ j) {u : X} (hu : u ∈ U) :
     (e j).symm (e i u) ∉ U := by
   simpa only [Homeomorph.coe_symm_toEquiv] using Equiv.symm_apply_notMem_of_disjoint_image
@@ -84,8 +93,8 @@ private theorem hasFiniteSupport_congrLeftₗ_extendByZero_restrict (f : compact
     mem_support.mpr fun h ↦ hi (by simp [h])
 
 include hdisj hcover in
-/-- Reassemble a test function from its restrictions to the disjoint translates. On each
-translate extend the corresponding restriction by zero, transporting the extension from `U`. -/
+/-- Reassemble a test function from its restrictions to the disjoint translates. On each translate
+extend the corresponding restriction by zero, transporting the extension from {lean}`U`. -/
 theorem finsum_congrLeftₗ_extendByZero_restrict (f : compactlySupported R X M) :
     (∑ᶠ i, congrLeftₗ R M (e i) (extendByZero R M hU.isOpen
       (restrict R M hU.isClosed (congrLeftₗ R M (e i).symm f)))) = f := by
@@ -106,7 +115,7 @@ variable [CommSemiring R] [Module R M] {U : Set X} (hU : IsClopen U) (e : ι →
   (hdisj : Pairwise fun i j ↦ Disjoint (e i '' U) (e j '' U))
   (hcover : ∀ x : X, ∃ i, x ∈ e i '' U)
 
-/-- Restrict to each translate, pull back to `U`, and sum with the supplied weights.
+/-- Restrict to each translate, pull back to {lean}`U`, and sum with the supplied weights.
 The sum uses only the translates meeting the support of the input. -/
 def weightedSumRestrict (w : ι → R) :
     compactlySupported R X M →ₗ[R] compactlySupported R U M where
@@ -146,8 +155,8 @@ section Hausdorff
 
 variable [T2Space X]
 
-/-- The weighted restriction of a function extended by zero from the `i`th translate is its
-original value on `U`, scaled by the `i`th weight. -/
+/-- The weighted restriction of a function extended by zero from the {lean}`i`th translate is its
+original value on {lean}`U`, scaled by the {lean}`i`th weight. -/
 @[simp] theorem weightedSumRestrict_congrLeftₗ_extendByZero (w : ι → R) (i : ι)
     (g : compactlySupported R U M) :
     weightedSumRestrict hU e hdisj hcover w
@@ -160,8 +169,8 @@ original value on `U`, scaled by the `i`th weight. -/
 variable {A : Type*} [AddCommMonoid A] [Module R A]
 
 /-- Factorization through weighted restriction is equivalent to a weighted agreement on test
-functions extended from individual translates: on the extension of `g` to the `i`th translate,
-`Λ` takes the value `w i • L g`. -/
+functions extended from individual translates: on the extension of $`g` to the $`i`th translate,
+{lean}`Λ` takes the value $`w i \cdot L g`. -/
 theorem comp_weightedSumRestrict_eq_iff (w : ι → R) (L : compactlySupported R U M →ₗ[R] A)
     (Λ : compactlySupported R X M →ₗ[R] A) :
     L.comp (weightedSumRestrict hU e hdisj hcover w) = Λ ↔
@@ -176,9 +185,10 @@ theorem comp_weightedSumRestrict_eq_iff (w : ι → R) (L : compactlySupported R
     LinearMap.comp_apply, weightedSumRestrict_eq_finsum, map_finsum L hw]
   simp only [map_smul, hΛ]
 
-/-- A linear map into any `R`-module satisfying `w i • Λ (f ∘ e i) = Λ f` factors through weighted
-restriction, for `X` Hausdorff. The map on the clopen set is `Λ` applied after extension by zero,
-which uses the Hausdorff hypothesis. -/
+/-- A linear map into any {lean}`R`-module satisfying
+$`w(i) \cdot \Lambda(f \circ e(i)) = \Lambda(f)` factors through weighted restriction, for {lean}`X`
+Hausdorff. The map on the clopen set is {lean}`Λ` applied after extension by zero, which uses the
+Hausdorff hypothesis. -/
 theorem comp_weightedSumRestrict_of_equivariant (w : ι → R)
     (Λ : compactlySupported R X M →ₗ[R] A)
     (hΛ : ∀ i f, w i • Λ (congrLeftₗ R M (e i).symm f) = Λ f) :

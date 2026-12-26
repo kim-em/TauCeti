@@ -10,6 +10,8 @@ public import TauCeti.Topology.MetricSpace.Length.Ray
 import TauCeti.Topology.MetricSpace.Length.CompactLimit
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Rays and lines calibrated by Busemann functions
 
@@ -19,7 +21,7 @@ a point, the corresponding rays through that point form a line oriented by the o
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §2.1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §2.1.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -129,8 +131,8 @@ private theorem busemann_eq_sub_of_calibrated_of_add_le_zero {x : X}
   rw [hr] at hhi
   linarith
 
-/-- When the Busemann functions of opposite orientations of a line sum to zero at `x`,
-there is a minimizing line through `x` along which they vary with slopes `1` and `-1`.
+/-- When the Busemann functions of opposite orientations of a line sum to zero at {lean}`x`,
+there is a minimizing line through {lean}`x` along which they vary with slopes $`1` and $`-1`.
 Only equality at the starting point is assumed. -/
 theorem _root_.Isometry.exists_line_busemann_eq_add_of_add_reverse_eq_zero
     [ProperSpace X] [IsGeodesicSpace X]

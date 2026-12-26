@@ -9,6 +9,8 @@ public import Mathlib.Topology.MetricSpace.Basic
 import TauCeti.Topology.Compactness.Injectivity
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Minimal equal-image pairs on compact pseudometric sets
 
@@ -20,7 +22,7 @@ for a pseudometric domain, because locally injective maps separate zero-distance
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

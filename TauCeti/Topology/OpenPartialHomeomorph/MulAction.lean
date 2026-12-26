@@ -10,25 +10,29 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import TauCeti.Logic.Equiv.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a monoid action by an open partial homeomorphism
 
-Let a monoid `G` act on a space `X` and let `χ : X → E` be an open partial homeomorphism, for
-instance a chart. In the coordinates of `χ`, an element `g` acts by the conjugated map
-`χ ∘ (g • ·) ∘ χ.symm`. This file records that, near a point, conjugation is compatible with
-the monoid structure: the identity acts as the identity
-(`OpenPartialHomeomorph.conj_one_smul_eventuallyEq`), and a product acts as the composite of the
-conjugates (`OpenPartialHomeomorph.conj_mul_smul_eventuallyEq`). These are the local identities
-behind the chain-rule computation of the derivative representation at a fixed point.
+Let a monoid $`G` act on a space $`X` and let $`\chi : X \to E` be an open partial homeomorphism,
+for instance a chart. In the coordinates of $`\chi`, an element $`g` acts by the conjugated map
+$`\chi \circ (g \cdot {-}) \circ \chi^{-1}`. This file records that, near a point, conjugation is
+compatible with the monoid structure: the identity acts as the identity
+({forward}`OpenPartialHomeomorph.conj_one_smul_eventuallyEq`), and a product acts as the composite
+of the conjugates ({forward}`OpenPartialHomeomorph.conj_mul_smul_eventuallyEq`). These are the local
+identities behind the chain-rule computation of the derivative representation at a fixed point.
 
-`OpenPartialHomeomorph.restrInvariant` restricts a chart to the largest invariant open subset
-of its source for a finite monoid action. An equivariant chart with invariant source also has
-invariant target and equivariant inverse (`OpenPartialHomeomorph.symm_map_smul_of_map_smul`, a
-special case of `PartialEquiv.symm_map_of_intertwines`), and
-invariant restriction preserves equivariance (`OpenPartialHomeomorph.restrInvariant_map_smul`).
-For a jointly continuous action, the pairs `(w, g)` for which `χ (g • χ.symm w)` is defined form
-an open set (`OpenPartialHomeomorph.isOpen_setOf_mem_target_smul_symm_mem_source`).
+{forward}`OpenPartialHomeomorph.restrInvariant` restricts a chart to the largest invariant open
+subset of its source for a finite monoid action. An equivariant chart with invariant source also has
+invariant target and equivariant inverse
+({forward}`OpenPartialHomeomorph.symm_map_smul_of_map_smul`, a special case of
+{name}`PartialEquiv.symm_map_of_intertwines`), and invariant restriction preserves equivariance
+({forward}`OpenPartialHomeomorph.restrInvariant_map_smul`). For a jointly continuous action, the
+pairs $`(w, g)` for which $`\chi(g \cdot \chi^{-1}(w))` is defined form an open set
+({forward}`OpenPartialHomeomorph.isOpen_setOf_mem_target_smul_symm_mem_source`).
 -/
 
 public section
@@ -41,16 +45,16 @@ namespace OpenPartialHomeomorph
 variable {G X E : Type*} [Monoid G] [TopologicalSpace X] [TopologicalSpace E] [MulAction G X]
   (χ : OpenPartialHomeomorph X E)
 
-/-- Near a point of the target of `χ`, the conjugate by `χ` of the action of the identity is the
-identity. -/
+/-- Near a point of the target of {lean}`χ`, the conjugate by {lean}`χ` of the action of the
+identity is the identity. -/
 theorem conj_one_smul_eventuallyEq {z : E} (hz : z ∈ χ.target) :
     χ ∘ ((1 : G) • ·) ∘ χ.symm =ᶠ[𝓝 z] id := by
   filter_upwards [χ.eventually_right_inverse hz] with w hw
   simp [hw]
 
-/-- Let `x` be a point of the source of `χ` such that `h • x` also lies in the source. Near `χ x`,
-the conjugate by `χ` of the action of `g * h` is the composite of the conjugates of the actions
-of `g` and of `h`. -/
+/-- Let {lean}`x` be a point of the source of {lean}`χ` such that $`h \cdot x` also lies in the
+source. Near {lean}`χ x`, the conjugate by {lean}`χ` of the action of $`g \cdot h` is the composite
+of the conjugates of the actions of {lean}`g` and of {lean}`h`. -/
 theorem conj_mul_smul_eventuallyEq [ContinuousConstSMul G X] {x : X} (hx : x ∈ χ.source) {h : G}
     (hhx : h • x ∈ χ.source) (g : G) :
     χ ∘ ((g * h) • ·) ∘ χ.symm =ᶠ[𝓝 (χ x)] (χ ∘ (g • ·) ∘ χ.symm) ∘ (χ ∘ (h • ·) ∘ χ.symm) := by
@@ -70,9 +74,10 @@ theorem symm_map_smul_of_map_smul {M : Type*} [SMul M X] [SMul M E]
     g • z ∈ e.target ∧ e.symm (g • z) = g • e.symm z :=
   e.toPartialEquiv.symm_map_of_intertwines (f := (g • ·)) (A := (g • ·)) (hequiv g) hz
 
-/-- Under a jointly continuous action, the pairs `(w, g)` for which the action of `g` is defined
-in the coordinates of a partial homeomorphism `e`, that is `w ∈ e.target` and
-`g • e.symm w ∈ e.source`, form an open set. -/
+/-- Under a jointly continuous action, the pairs $`(w, g)` for which the action of $`g` is defined
+in the coordinates of a partial homeomorphism {lean}`e`, that is $`w` lies in {lean}`e.target` and
+$`g \cdot e^{-1}(w)` lies in {lean}`e.source`, where $`e^{-1}` is {lean}`e.symm`, form an open set.
+-/
 theorem isOpen_setOf_mem_target_smul_symm_mem_source {M Y : Type*} [SMul M X]
     [TopologicalSpace M] [TopologicalSpace Y] [ContinuousSMul M X]
     (e : OpenPartialHomeomorph X Y) :
@@ -87,7 +92,7 @@ section InvariantRestriction
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- Restrict a chart to the largest `G`-invariant open subset of its source. -/
+/-- Restrict a chart to the largest {lean}`G`-invariant open subset of its source. -/
 noncomputable def restrInvariant (e : OpenPartialHomeomorph X Y) (G : Type*) [Monoid G] [Finite G]
     [MulAction G X] [ContinuousConstSMul G X] : OpenPartialHomeomorph X Y :=
   e.restrOpen (⋂ g : G, (g • ·) ⁻¹' e.source)

@@ -8,31 +8,36 @@ module
 public import Mathlib.Order.Filter.EventuallyConst
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and punctured neighbourhoods under open partial homeomorphisms
 
 An open partial homeomorphism identifies a neighbourhood of a point of its source with a
 neighbourhood of its image. Being injective there, it maps the punctured neighbourhood filter of a
-point of its source onto that of the image (`OpenPartialHomeomorph.map_nhdsNE_eq`, with the
-one-sided forms `OpenPartialHomeomorph.tendsto_nhdsNE` and
-`OpenPartialHomeomorph.tendsto_symm_nhdsNE`). So a point of the source is not isolated
-as soon as its image is not (`OpenPartialHomeomorph.nhdsNE_neBot`). For instance, no point in the
-source of a chart into a nontrivially normed field is isolated. A function `k` has a limit along
-the punctured neighbourhoods of `x` exactly when its representative `k ∘ e.symm` has the same
-limit along those of `e x` (`OpenPartialHomeomorph.tendsto_comp_symm_nhdsNE_iff`). Eventual
-constancy of a map `f` near `x` is likewise detected by its chart representative
-`e' ∘ f ∘ e.symm` near `e x` (`OpenPartialHomeomorph.not_eventuallyConst_comp_symm`).
+point of its source onto that of the image ({forward}`OpenPartialHomeomorph.map_nhdsNE_eq`, with the
+one-sided forms {forward}`OpenPartialHomeomorph.tendsto_nhdsNE` and
+{forward}`OpenPartialHomeomorph.tendsto_symm_nhdsNE`). So a point of the source is not isolated as
+soon as its image is not ({forward}`OpenPartialHomeomorph.nhdsNE_neBot`). For instance, no point in
+the source of a chart into a nontrivially normed field is isolated. A function $`k` has a limit
+along the punctured neighbourhoods of $`x` exactly when its representative $`k \circ e^{-1}` has the
+same limit along those of $`e(x)` ({forward}`OpenPartialHomeomorph.tendsto_comp_symm_nhdsNE_iff`).
+Eventual constancy of a map $`f` near $`x` is likewise detected by its chart representative
+$`e' \circ f \circ e^{-1}` near $`e(x)`
+({forward}`OpenPartialHomeomorph.not_eventuallyConst_comp_symm`).
 
-A function continuous on the target that is constant on the target off a compact subset of it,
-read through the open partial homeomorphism on its source and extended by that constant, is
-continuous on a Hausdorff domain (`OpenPartialHomeomorph.continuous_ite_source_of_eq_off_compact`).
-This transplants a compactly supported function on a chart to the whole space.
+A function continuous on the target that is constant on the target off a compact subset of it, read
+through the open partial homeomorphism on its source and extended by that constant, is continuous on
+a Hausdorff domain ({forward}`OpenPartialHomeomorph.continuous_ite_source_of_eq_off_compact`). This
+transplants a compactly supported function on a chart to the whole space.
 
-For `u` continuous on `s` and a map `g` continuous on `t`, the coordinate expression
-`g ∘ u ∘ e.symm` is continuous on the part `e.target ∩ e.symm ⁻¹' (s ∩ u ⁻¹' t)` of the target
-(`OpenPartialHomeomorph.continuousOn_comp_comp_symm`), which is open when `s` and `t` are
-(`OpenPartialHomeomorph.isOpen_inter_preimage_symm_inter_preimage`).
+For $`u` continuous on $`s` and a map $`g` continuous on $`t`, the coordinate expression
+$`g \circ u \circ e^{-1}` is continuous on the part
+$`e.\mathrm{target} \cap (e^{-1})^{-1}(s \cap u^{-1}(t))` of the target
+({forward}`OpenPartialHomeomorph.continuousOn_comp_comp_symm`), which is open when $`s` and $`t` are
+({forward}`OpenPartialHomeomorph.isOpen_inter_preimage_symm_inter_preimage`).
 -/
 
 public section
@@ -43,8 +48,8 @@ namespace OpenPartialHomeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The parametrization `z ↦ φ.symm (φ x + z)` of the source of a chart `φ` around `x` is
-continuous at `0`. -/
+/-- The parametrization {lean}`fun z : F ↦ φ.symm (φ x + z)` of the source of a chart {lean}`φ`
+around {lean}`x` is continuous at $`0`. -/
 theorem continuousAt_symm_add {F : Type*} [TopologicalSpace F] [AddCommGroup F]
     [IsTopologicalAddGroup F] {φ : OpenPartialHomeomorph X F} {x : X} (hxφ : x ∈ φ.source) :
     ContinuousAt (fun z : F ↦ φ.symm (φ x + z)) 0 := by
@@ -67,7 +72,7 @@ theorem tendsto_symm_nhdsNE (e : OpenPartialHomeomorph X Y) {x : X} (hx : x ∈ 
 
 /-- An open partial homeomorphism maps the punctured neighbourhood filter of a point of its source
 onto the punctured neighbourhood filter of its image. This is the analogue of Mathlib's
-`Homeomorph.map_punctured_nhds_eq`. -/
+{name}`Homeomorph.map_punctured_nhds_eq`. -/
 @[simp]
 theorem map_nhdsNE_eq (e : OpenPartialHomeomorph X Y) {x : X} (hx : x ∈ e.source) :
     map e (𝓝[≠] x) = 𝓝[≠] (e x) :=
@@ -84,9 +89,9 @@ theorem nhdsNE_neBot (e : OpenPartialHomeomorph X Y) {x : X} (hx : x ∈ e.sourc
   rw [← map_neBot_iff e, e.map_nhdsNE_eq hx]
   infer_instance
 
-/-- A function `k` tends to `l` along the punctured neighbourhoods of a point `x` of the source of
-`e` exactly when its representative `k ∘ e.symm` does along the punctured neighbourhoods of
-`e x`. -/
+/-- A function {lean}`k` tends to {lean}`l` along the punctured neighbourhoods of a point {lean}`x`
+of the source of {lean}`e` exactly when its representative {lean}`k ∘ e.symm` does along the
+punctured neighbourhoods of {lean}`e x`. -/
 theorem tendsto_comp_symm_nhdsNE_iff (e : OpenPartialHomeomorph X Y) {x : X} (hx : x ∈ e.source)
     {α : Type*} {k : X → α} {l : Filter α} :
     Tendsto (k ∘ e.symm) (𝓝[≠] (e x)) l ↔ Tendsto k (𝓝[≠] x) l := by
@@ -94,9 +99,10 @@ theorem tendsto_comp_symm_nhdsNE_iff (e : OpenPartialHomeomorph X Y) {x : X} (hx
   exact tendsto_congr' <| ((e.eventually_left_inverse hx).filter_mono nhdsWithin_le_nhds).mono
     fun y hy ↦ congrArg k hy
 
-/-- A function `g` that is continuous on the target of `e` and equal to `c` at the points of the
-target off a compact subset `K` of the target, read through `e` on its source and extended by `c`,
-is continuous when the domain is Hausdorff. Only the values of `g` on the target matter. -/
+/-- A function {lean}`g` that is continuous on the target of {lean}`e` and equal to {lean}`c` at the
+points of the target off a compact subset {lean}`K` of the target, read through {lean}`e` on its
+source and extended by {lean}`c`, is continuous when the domain is Hausdorff. Only the values of
+{lean}`g` on the target matter. -/
 theorem continuous_ite_source_of_eq_off_compact [T2Space X] (e : OpenPartialHomeomorph X Y)
     [∀ z, Decidable (z ∈ e.source)] {Z : Type*} [TopologicalSpace Z] {g : Y → Z}
     (hg : ContinuousOn g e.target) {K : Set Y} (hK : IsCompact K) (hKt : K ⊆ e.target) {c : Z}
@@ -118,16 +124,16 @@ theorem continuous_ite_source_of_eq_off_compact [T2Space X] (e : OpenPartialHome
       exact (hgK _ (e.map_source hws) fun hK => hw ⟨e w, hK, e.left_inv hws⟩).symm
     · simp [hws]
 
-/-- If `u` is continuous on an open set `s` and `t` is open, then the points of the target of `e`
-sent by `e.symm` into `s ∩ u ⁻¹' t` form an open set. -/
+/-- If {lean}`u` is continuous on an open set {lean}`s` and {lean}`t` is open, then the points of
+the target of {lean}`e` sent by {lean}`e.symm` into {lean}`s ∩ u ⁻¹' t` form an open set. -/
 theorem isOpen_inter_preimage_symm_inter_preimage (e : OpenPartialHomeomorph X Y) {Z : Type*}
     [TopologicalSpace Z] {u : X → Z} {s : Set X} {t : Set Z} (hu : ContinuousOn u s)
     (hs : IsOpen s) (ht : IsOpen t) : IsOpen (e.target ∩ e.symm ⁻¹' (s ∩ u ⁻¹' t)) :=
   e.isOpen_inter_preimage_symm (hu.isOpen_inter_preimage hs ht)
 
-/-- If `u` is continuous on `s` and `g` is continuous on `t`, then the coordinate expression
-`g ∘ u ∘ e.symm` is continuous on the points of the target of `e` sent by `e.symm` into
-`s ∩ u ⁻¹' t`. -/
+/-- If {lean}`u` is continuous on {lean}`s` and {lean}`g` is continuous on {lean}`t`, then the
+coordinate expression {lean}`g ∘ u ∘ e.symm` is continuous on the points of the target of {lean}`e`
+sent by {lean}`e.symm` into {lean}`s ∩ u ⁻¹' t`. -/
 theorem continuousOn_comp_comp_symm (e : OpenPartialHomeomorph X Y) {Z W : Type*}
     [TopologicalSpace Z] [TopologicalSpace W] {u : X → Z} {g : Z → W} {s : Set X} {t : Set Z}
     (hg : ContinuousOn g t) (hu : ContinuousOn u s) :
@@ -135,9 +141,9 @@ theorem continuousOn_comp_comp_symm (e : OpenPartialHomeomorph X Y) {Z W : Type*
   hg.comp (hu.comp (e.continuousOn_symm.mono inter_subset_left) fun _ hz ↦ hz.2.1)
     fun _ hz ↦ hz.2.2
 
-/-- If `f` is not eventually constant near `x`, then its chart representative `e' ∘ f ∘ e.symm`
-is not eventually constant near `e x`, provided `f ∘ e.symm` maps a neighbourhood of `e x` into
-the source of `e'`. -/
+/-- If {lean}`f` is not eventually constant near {lean}`x`, then its chart representative
+{lean}`e' ∘ f ∘ e.symm` is not eventually constant near {lean}`e x`, provided {lean}`f ∘ e.symm`
+maps a neighbourhood of {lean}`e x` into the source of {lean}`e'`. -/
 theorem not_eventuallyConst_comp_symm {Z W : Type*} [TopologicalSpace Z] [TopologicalSpace W]
     {f : X → Y} {x : X} (e : OpenPartialHomeomorph X Z) {e' : OpenPartialHomeomorph Y W}
     (hx : x ∈ e.source)

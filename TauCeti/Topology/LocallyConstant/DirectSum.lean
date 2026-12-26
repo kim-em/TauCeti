@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijectivity at points for families of locally constant functions
 
-On a compact space `X`, an additive map `ψ` out of finite families of locally constant functions
-is bijective as soon as it is bijective on values at each point and its zero sets at points are
-open and detect `0` (`LocallyConstant.bijective_of_forall_bijective`).
+On a compact space $`X`, an additive map $`\psi` out of finite families of locally constant
+functions is bijective as soon as it is bijective on values at each point and its zero sets at
+points are open and detect $`0` ({forward}`LocallyConstant.bijective_of_forall_bijective`).
 -/
 
 public section
@@ -22,10 +25,11 @@ open DirectSum
 
 namespace LocallyConstant
 
-/-- Let `ψ` take families of locally constant functions on a compact space `X` to `Y`, and
-`res P : Y →+ T P` be restrictions to the points, such that `res P ∘ ψ` is a bijection `E P` of
-the values at `P`. If the zero set of `res · y` is open for every `y` and is all of `X` only for
-`y = 0`, then `ψ` is bijective. -/
+/-- Let {lean}`ψ` take families of locally constant functions on a compact space {lean}`X` to
+{lean}`Y`, and {lean}`fun P => (res P : Y →+ T P)` be restrictions to the points, such that
+$`\operatorname{res}(P) \circ \psi` is a bijection {lean}`E` at $`P` of the values at $`P`. If the
+zero set of $`P \mapsto \operatorname{res}(P)(y)` is open for every $`y` and is all of {lean}`X`
+only for $`y = 0`, then {lean}`ψ` is bijective. -/
 theorem bijective_of_forall_bijective {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {Λ : Type*} [AddCommGroup Λ] {I : Type*} {Y : Type*} [AddCommGroup Y] {T : X → Type*}
     [∀ P, AddCommGroup (T P)] (ψ : (⨁ _ : I, LocallyConstant X Λ) →+ Y) (res : ∀ P, Y →+ T P)

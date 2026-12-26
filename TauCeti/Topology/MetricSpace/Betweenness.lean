@@ -9,37 +9,40 @@ public import Mathlib.Data.List.Chain
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Data.Set.Card
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing pairs of points at points between them
 
-A point `z` of a metric space lies *between* `x` and `y`, in the sense of Menger, when
-`dist x z + dist z y = dist x y`.
+A point $`z` of a metric space lies _between_ $`x` and $`y`, in the sense of Menger, when
+$`\operatorname{dist}(x, z) + \operatorname{dist}(z, y) = \operatorname{dist}(x, y)`.
 
-Let `E` be a relation on a finite metric space such that every pair of distinct points either
-satisfies `E` or has a point between them distinct from both. Splitting a pair at such a point
+Let $`E` be a relation on a finite metric space such that every pair of distinct points either
+satisfies $`E` or has a point between them distinct from both. Splitting a pair at such a point
 strictly shrinks the set of points between the two ends, so repeated splitting terminates. Hence
-every pair of points is joined by a chain of `E`-pairs along which the distances add up to the
-distance of the pair. In induction form: a relation that holds on the diagonal and on `E`, and
-that passes from `(x, z)` and `(z, y)` to `(x, y)` for every point `z` between `x` and `y`, holds
+every pair of points is joined by a chain of $`E`-pairs along which the distances add up to the
+distance of the pair. In induction form: a relation that holds on the diagonal and on $`E`, and that
+passes from $`(x, z)` and $`(z, y)` to $`(x, y)` for every point $`z` between $`x` and $`y`, holds
 for all pairs.
 
 This is the combinatorial input of path coupling for Markov chains: a bound on the distance between
-the transitions from the pairs of `E`, linear in the distance of the pair, extends to all pairs by
-the triangle inequality. The typical `E` is the set of edges of a connected graph with the path
+the transitions from the pairs of $`E`, linear in the distance of the pair, extends to all pairs by
+the triangle inequality. The typical $`E` is the set of edges of a connected graph with the path
 metric, where a pair that is not an edge has an interior vertex on a shortest path between them.
 
 ## Main statements
 
-* `TauCeti.induction_on_dist_add_dist_eq`: the induction principle above.
-* `TauCeti.exists_isChain_sum_zipWith_dist_eq`: every pair `x`, `y` is joined by a chain of
-  `E`-pairs whose distances add up to `dist x y`.
+* {forward}`TauCeti.induction_on_dist_add_dist_eq`: the induction principle above.
+* {forward}`TauCeti.exists_isChain_sum_zipWith_dist_eq`: every pair $`x`, $`y` is joined by a chain
+  of $`E`-pairs whose distances add up to $`\operatorname{dist}(x, y)`.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Section 14.2.
-* R. Bubley and M. Dyer, *Path coupling: a technique for proving rapid mixing in Markov chains*,
+* R. Bubley and M. Dyer, _Path coupling: a technique for proving rapid mixing in Markov chains_,
   Proceedings of the 38th Annual Symposium on Foundations of Computer Science, 1997, 223–231.
 -/
 
@@ -49,11 +52,11 @@ namespace TauCeti
 
 variable {S : Type*} [MetricSpace S]
 
-/-- **Induction along points between.** In a finite metric space, let `E` be a relation such that
-every pair of distinct points satisfies `E` or has a point between them distinct from both. Then a
-relation `motive` holds for all pairs if it holds on the diagonal and on `E`, and passes from
-`(x, z)` and `(z, y)` to `(x, y)` for every point `z ≠ x, y` with
-`dist x z + dist z y = dist x y`. -/
+/-- *Induction along points between.* In a finite metric space, let {lean}`E` be a relation such
+that every pair of distinct points satisfies {lean}`E` or has a point between them distinct from
+both. Then a relation {lean}`motive` holds for all pairs if it holds on the diagonal and on
+{lean}`E`, and passes from $`(x, z)` and $`(z, y)` to $`(x, y)` for every point $`z \ne x, y` with
+$`\operatorname{dist}(x, z) + \operatorname{dist}(z, y) = \operatorname{dist}(x, y)`. -/
 theorem induction_on_dist_add_dist_eq [Finite S] {E motive : S → S → Prop} (x y : S)
     (hE : ∀ x y, x ≠ y → E x y ∨ ∃ z, z ≠ x ∧ z ≠ y ∧ dist x z + dist z y = dist x y)
     (refl : ∀ x, motive x x) (base : ∀ x y, E x y → motive x y)
@@ -83,7 +86,8 @@ theorem induction_on_dist_add_dist_eq [Finite S] {E motive : S → S → Prop} (
     rw [← h, Set.mem_ofPred_eq] at hx
     exact hzx (dist_eq_zero.1 (by linarith [dist_comm z x, dist_nonneg (x := z) (y := x)]))
 
-/-- Joining two chains of `E`-pairs at a common point adds their sums of consecutive distances. -/
+/-- Joining two chains of {lean}`E`-pairs at a common point adds their sums of consecutive
+distances. -/
 private theorem isChain_append_and_sum_zipWith_dist {E : S → S → Prop} {z : S} {l₂ : List S}
     (h₂ : (z :: l₂).IsChain E) :
     ∀ {x : S} {l₁ : List S}, (x :: l₁).IsChain E → (x :: l₁).getLast (List.cons_ne_nil x l₁) = z →
@@ -105,10 +109,10 @@ private theorem isChain_append_and_sum_zipWith_dist {E : S → S → Prop} {z : 
     · simp only [List.cons_append, List.zipWith_cons_cons, List.sum_cons] at hs ⊢
       rw [hs, add_assoc]
 
-/-- **Chains along points between.** In a finite metric space, let `E` be a relation such that
-every pair of distinct points satisfies `E` or has a point between them distinct from both. Then
-every pair `x`, `y` is joined by a chain `x = z₀, z₁, …, zₙ = y` of `E`-pairs whose distances add up
-to `dist x y`; for `x = y` the chain is `[x]`. -/
+/-- *Chains along points between.* In a finite metric space, let {lean}`E` be a relation such that
+every pair of distinct points satisfies {lean}`E` or has a point between them distinct from both.
+Then every pair {lean}`x`, {lean}`y` is joined by a chain $`x = z_0, z_1, \ldots, z_n = y` of
+{lean}`E`-pairs whose distances add up to {lean}`dist x y`; for $`x = y` the chain is $`[x]`. -/
 theorem exists_isChain_sum_zipWith_dist_eq [Finite S] {E : S → S → Prop}
     (hE : ∀ x y, x ≠ y → E x y ∨ ∃ z, z ≠ x ∧ z ≠ y ∧ dist x z + dist z y = dist x y)
     (x y : S) :

@@ -7,19 +7,26 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric distance on separation quotients
 
-The separation quotient `SeparationQuotient X` of a pseudometric space `X` carries the metric
-satisfying `dist (mk x) (mk y) = dist x y`, with `mk : X → SeparationQuotient X` surjective.
-Hence `SeparationQuotient X` is ultrametric if and only if `X` is ultrametric.
+The separation quotient {forward_lean (ns := SeparationQuotient)}`SeparationQuotient X` of a
+pseudometric space $`X` carries the metric satisfying
+{forward_lean (ns := SeparationQuotient)}`dist (mk x) (mk y) = dist x y`, with
+{name}`SeparationQuotient.mk` : $`X \to \operatorname{SeparationQuotient}(X)` surjective.
+Hence {forward_lean (ns := SeparationQuotient)}`SeparationQuotient X`
+is ultrametric if and only if $`X` is ultrametric.
 
 ## Main results
 
-* `SeparationQuotient.isUltrametricDist_iff`: `SeparationQuotient X` is ultrametric iff `X` is
-  ultrametric.
-* `SeparationQuotient.instIsUltrametricDist`: the separation quotient of an ultrametric
+* {forward}`SeparationQuotient.isUltrametricDist_iff`:
+  {forward_lean (ns := SeparationQuotient)}`SeparationQuotient X` is ultrametric iff
+  $`X` is ultrametric.
+* {forward}`SeparationQuotient.instIsUltrametricDist`: the separation quotient of an ultrametric
   pseudometric space is ultrametric.
 -/
 

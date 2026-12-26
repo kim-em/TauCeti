@@ -11,6 +11,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global lower bounds from local lower bounds
@@ -21,7 +24,7 @@ interpolating points need not lie on a geodesic or on a single curve.
 
 ## Main results
 
-* `TauCeti.iInf_ne_bot_of_eventually_le`: positive-modulus interpolation turns a local real
+* {forward}`TauCeti.iInf_ne_bot_of_eventually_le`: positive-modulus interpolation turns a local real
   lower bound at a finite anchor into a global lower bound.
 -/
 
@@ -34,8 +37,8 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- The real arithmetic behind the lower bound: if
-`L ≤ (1 - t) a + t b - (κ / 2) t (1 - t) R²` at the scale `t = δ / (2 R)`, where `0 < δ ≤ R` and
-`κ > 0`, then `a - 4 (a - L)² / (κ δ²) ≤ b`. -/
+$`L \le (1 - t) a + t b - (\kappa / 2) t (1 - t) R^2` at the scale $`t = \delta / (2 R)`, where
+$`0 < \delta \le R` and $`\kappa > 0`, then $`a - 4 (a - L)^2 / (\kappa \delta^2) \le b`. -/
 private theorem sub_le_of_le_interpolation {κ δ R a b L : ℝ} (hκ : 0 < κ) (hδ : 0 < δ)
     (hR : δ ≤ R) (hmid : L ≤ (1 - δ / (2 * R)) * a + δ / (2 * R) * b -
       κ / 2 * (δ / (2 * R)) * (1 - δ / (2 * R)) * R ^ 2) :
@@ -60,14 +63,13 @@ private theorem sub_le_of_le_interpolation {κ δ R a b L : ℝ} (hκ : 0 < κ) 
       _ = κ / 2 * (1 - t) * R ^ 2 := by ring
   linarith
 
-/-- **Global lower bound from local boundedness below and `κ`-convex interpolation**
-(cf. Ambrosio–Gigli–Savaré, Lemma 2.4.8). Let `Ψ : X → EReal` be finite at a point `x₀` and
-bounded below by a real constant near `x₀`, and let `κ > 0`. Suppose that every point `z`
-with `Ψ z ≠ ⊤` can be interpolated towards `x₀` at some scale `R : ℝ` so that for every
-`t ∈ [0, 1]` there is a point `y` at distance
-at most `t R` from `x₀` satisfying
-`Ψ y ≤ (1 - t) Ψ x₀ + t Ψ z - (κ / 2) t (1 - t) R ^ 2`.
-Then `Ψ` is bounded below by a real constant; in particular `⨅ z, Ψ z ≠ ⊥`. -/
+/-- *Global lower bound from local boundedness below and {lean}`κ`-convex interpolation* (cf.
+Ambrosio–Gigli–Savaré, Lemma 2.4.8). Let {lean}`Ψ : X → EReal` be finite at a point {lean}`x₀` and
+bounded below by a real constant near {lean}`x₀`, and let $`\kappa > 0`. Suppose that every point
+$`z` with $`\Psi z \ne \top` can be interpolated towards {lean}`x₀` at some scale $`R : \mathbb{R}`
+so that for every $`t \in [0, 1]` there is a point $`y` at distance at most $`t R` from {lean}`x₀`
+satisfying $`\Psi y \le (1 - t) \Psi x_0 + t \Psi z - (\kappa / 2) t (1 - t) R^2`. Then {lean}`Ψ` is
+bounded below by a real constant; in particular {lean}`⨅ z, Ψ z ≠ ⊥`. -/
 theorem iInf_ne_bot_of_eventually_le {Ψ : X → EReal} {x₀ : X} {κ L : ℝ}
     (hΨ : ∀ᶠ y in 𝓝 x₀, (L : EReal) ≤ Ψ y) (htop : Ψ x₀ ≠ ⊤) (hκ : 0 < κ)
     (hinterp : ∀ z, Ψ z ≠ ⊤ → ∃ R : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, ∃ y, dist x₀ y ≤ t * R ∧

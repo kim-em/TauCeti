@@ -16,97 +16,108 @@ public import TauCeti.Topology.Algebra.IsOpenUnits
 public import TauCeti.Topology.PiCurry
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological properties of matrices
 
-Mathlib gives `Matrix m n α` the product topology of `m → n → α`, so for countable index types it
-is pseudo-metrizable whenever `α` is. This makes metrizable-codomain results, such as measurability
-of pointwise limits of measurable maps, available for matrix-valued functions without choosing a
-matrix norm.
+Mathlib gives {forward_lean}`Matrix m n α` the product topology of $`m \to n \to \alpha`, so for
+countable index types it is pseudo-metrizable whenever $`\alpha` is. This makes metrizable-codomain
+results, such as measurability of pointwise limits of measurable maps, available for matrix-valued
+functions without choosing a matrix norm.
 
 Matrices with countably many rows and columns are second countable when their entries are, and
-matrices with finitely many rows and columns are σ-compact, respectively locally compact, when
-their entries are. Matrices over a compact space are compact, matrices over an `R1Space` form an
-`R1Space`, and matrices over a totally disconnected space are totally disconnected.
+matrices with finitely many rows and columns are σ-compact, respectively locally compact, when their
+entries are. Matrices over a compact space are compact, matrices over an {name}`R1Space` form an
+{name}`R1Space`, and matrices over a totally disconnected space are totally disconnected.
 
-Square matrices act jointly continuously on column vectors by `Matrix.mulVec`, the action of
-`Mathlib.LinearAlgebra.Matrix.Action`; through the unit group, so does `GL n R`
-(`Units.continuousSMul`).
+Square matrices act jointly continuously on column vectors by {name}`Matrix.mulVec`, the action of
+{module}`Mathlib.LinearAlgebra.Matrix.Action`; through the unit group, so does
+$`\operatorname{GL}(n, R)` ({name}`Units.continuousSMul`).
 
 A matrix-valued function is continuous on a set when each of its entries is
-(`TauCeti.continuousOn_matrix`). Left and right multiplication by a constant matrix preserve
-continuity under continuous addition and separately continuous multiplication
-(`Continuous.matrix_const_mul`, `Continuous.matrix_mul_const`), and the product of two
-matrix-valued functions continuous on a set is continuous there (`ContinuousOn.matrix_mul`). The
-Vandermonde matrix varies continuously with its nodes (`Continuous.matrix_vandermonde`).
+({forward}`TauCeti.continuousOn_matrix`). Left and right multiplication by a constant matrix
+preserve continuity under continuous addition and separately continuous multiplication
+({forward}`Continuous.matrix_const_mul`, {forward}`Continuous.matrix_mul_const`), and the product of
+two matrix-valued functions continuous on a set is continuous there
+({forward}`ContinuousOn.matrix_mul`). The Vandermonde matrix varies continuously with its nodes
+({forward}`Continuous.matrix_vandermonde`).
 
 The same product topology gives entrywise control of a matrix-valued map into any pseudo-metric
 space near a point of continuity, again without a matrix norm
-(`ContinuousAt.exists_ball_subset_forall_dist_lt`), and the product uniformity gives the
-uniform version for uniformly continuous maps (`UniformContinuous.exists_pos_forall_dist_lt`).
+({forward}`ContinuousAt.exists_ball_subset_forall_dist_lt`), and the product uniformity gives the
+uniform version for uniformly continuous maps
+({forward}`UniformContinuous.exists_pos_forall_dist_lt`).
 
-Over a topological field, the inverse of a matrix-valued function that is continuous at a point
-with invertible value is continuous there (`ContinuousAt.matrix_inv`), and so are its entries
-(`ContinuousAt.matrix_inv_apply`). For an everywhere invertible family, inversion preserves
-continuity (`Continuous.matrix_inv`).
+Over a topological field, the inverse of a matrix-valued function that is continuous at a point with
+invertible value is continuous there ({forward}`ContinuousAt.matrix_inv`), and so are its entries
+({forward}`ContinuousAt.matrix_inv_apply`). For an everywhere invertible family, inversion preserves
+continuity ({forward}`Continuous.matrix_inv`).
 
-Square matrices over a commutative topological ring `R` with open units again have open units
-(`Matrix.instIsOpenUnits`). The invertible matrices are the preimage of the open set of units of
-`R` under the continuous determinant, and the inverse `A⁻¹ = (det A)⁻¹ • adj A` is continuous on
-them because the inverse of the determinant is. Over a nonarchimedean local field `E`, which has
-open units because it is a Hausdorff topological field, this says that `GL_n(E)` with the
-topology of the unit group is the open subspace `{det ≠ 0}` of the matrices `M_n(E)`. The
-hypothesis on `R` cannot be dropped: over the adeles, inversion is not continuous on the units
-for the subspace topology, already for `n = 1`.
+Square matrices over a commutative topological ring $`R` with open units again have open units
+({forward}`Matrix.instIsOpenUnits`). The invertible matrices are the preimage of the open set of
+units of $`R` under the continuous determinant, and the inverse
+$`A^{-1} = (\det A)^{-1} \cdot \operatorname{adj}(A)` is continuous on them because the inverse of
+the determinant is. Over a nonarchimedean local field $`E`, which has open units because it is a
+Hausdorff topological field, this says that $`\operatorname{GL}_n(E)` with the topology of the unit
+group is the open subspace $`\{\det \ne 0\}` of the matrices $`M_n(E)`. The hypothesis on $`R`
+cannot be dropped: over the adeles, inversion is not continuous on the units for the subspace
+topology, already for $`n = 1`.
 
 Each characteristic coefficient is continuous over a commutative topological ring
-(`Matrix.continuous_charpoly_coeff`). The proof uses Mathlib's universal characteristic polynomial
-`Matrix.charpoly.univ`, whose coefficients are multivariate polynomials in the matrix entries;
-so is each coefficient of the reversed characteristic polynomial `det (1 - X A)`
-(`Matrix.continuous_charpolyRev_coeff`), and over a Hausdorff ring the matrices with a given
-characteristic polynomial form a closed set (`Matrix.isClosed_setOf_charpoly_eq`).
-Hence two continuous maps `ρ ρ' : Γ → Mₙ(A)` into a Hausdorff topological ring whose
-characteristic polynomials agree on a dense subset of `Γ` have the same characteristic polynomial
-everywhere (`Matrix.charpoly_eq_of_dense`). In size two the characteristic polynomial is
-determined by the trace and the determinant (`Matrix.charpoly_eq_charpoly_iff_fin_two`), so for
-maps `ρ ρ' : Γ → M₂(A)`, such as continuous representations `Γ → GL₂(A)` composed with
-`Units.val`, it suffices that the traces and determinants agree on the dense subset
-(`Matrix.charpoly_eq_of_dense_fin_two`).
+({forward}`Matrix.continuous_charpoly_coeff`). The proof uses Mathlib's universal characteristic
+polynomial {name}`Matrix.charpoly.univ`, whose coefficients are multivariate polynomials in the
+matrix entries; so is each coefficient of the reversed characteristic polynomial $`\det(1 - X(A))`
+({forward}`Matrix.continuous_charpolyRev_coeff`), and over a Hausdorff ring the matrices with a
+given characteristic polynomial form a closed set ({forward}`Matrix.isClosed_setOf_charpoly_eq`).
+Hence two continuous maps $`\rho \rho' : \Gamma \to M_n(A)` into a Hausdorff topological ring whose
+characteristic polynomials agree on a dense subset of $`\Gamma` have the same characteristic
+polynomial everywhere ({forward}`Matrix.charpoly_eq_of_dense`). In size two the characteristic
+polynomial is determined by the trace and the determinant
+({name}`Matrix.charpoly_eq_charpoly_iff_fin_two`), so for maps $`\rho \rho' : \Gamma \to M_2(A)`,
+such as continuous representations $`\Gamma \to \operatorname{GL}_2(A)` composed with
+{name}`Units.val`, it suffices that the traces and determinants agree on the dense subset
+({forward}`Matrix.charpoly_eq_of_dense_fin_two`).
 
-The Kronecker map (`Continuous.matrix_kroneckerMap`) and in particular the Kronecker product
-(`Continuous.matrix_kronecker`) of two continuously varying matrices are continuous in the product
-topology. In particular the ⋆-algebra homomorphisms `A ↦ A ⊗ₖ 1` and `B ↦ 1 ⊗ₖ B` are continuous.
-So are both partial traces of a continuously varying matrix on a product index.
+The Kronecker map ({forward}`Continuous.matrix_kroneckerMap`) and in particular the Kronecker
+product ({forward}`Continuous.matrix_kronecker`) of two continuously varying matrices are continuous
+in the product topology. In particular the ⋆-algebra homomorphisms $`A \mapsto A \otimes_k 1` and
+$`B \mapsto 1 \otimes_k B` are continuous. So are both partial traces of a continuously varying
+matrix on a product index.
 
 A matrix-valued function converges exactly when each of its entries does
-(`Matrix.tendsto_iff_tendsto_apply`), and exactly when its products with all column vectors do
-(`Matrix.tendsto_iff_forall_tendsto_mulVec`). In particular, Gram matrices of sesquilinear forms in
-any pair of finite bases converge exactly when the forms converge on all pairs of basis vectors
-(`LinearMap.tendsto_toMatrix₂_iff`). Square matrices tending to a matrix with nonzero determinant
-eventually have nonzero determinant (`Filter.Tendsto.eventually_matrix_det_ne_zero`), and over an
-ordered ring the matrices close to the identity have `det (1 + Q) > 0`
-(`Matrix.eventually_det_one_add_pos`), as do the matrices close to a `2 × 2` matrix `P` of
-determinant one without the eigenvalue `-1` some nonzero power of which has the eigenvalue `1`
-(`Matrix.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`), in particular the matrices close
-to a `2 × 2` matrix of determinant one with the eigenvalue `1`
-(`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`). The matrices with nonnegative
-diagonal form a closed set (`Matrix.isClosed_setOfPred_nonneg_diag`), and over a T₁ space so do the
-matrices with prescribed entries at the positions satisfying a predicate
-(`Matrix.isClosed_setOfPred_forall_apply_eq`).
+({forward}`Matrix.tendsto_iff_tendsto_apply`), and exactly when its products with all column vectors
+do ({forward}`Matrix.tendsto_iff_forall_tendsto_mulVec`). In particular, Gram matrices of
+sesquilinear forms in any pair of finite bases converge exactly when the forms converge on all pairs
+of basis vectors ({forward}`LinearMap.tendsto_toMatrix₂_iff`). Square matrices tending to a matrix
+with nonzero determinant eventually have nonzero determinant
+({forward}`Filter.Tendsto.eventually_matrix_det_ne_zero`), and over an ordered ring the matrices
+close to the identity have $`\det (1 + Q) > 0` ({forward}`Matrix.eventually_det_one_add_pos`), as do
+the matrices close to a $`2 \times 2` matrix $`P` of determinant one without the eigenvalue $`-1`
+some nonzero power of which has the eigenvalue $`1`
+({forward}`Matrix.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`), in particular the
+matrices close to a $`2 \times 2` matrix of determinant one with the eigenvalue $`1`
+({forward}`Matrix.eventually_det_one_add_pos_of_det_one_sub_eq_zero`). The matrices with nonnegative
+diagonal form a closed set ({forward}`Matrix.isClosed_setOfPred_nonneg_diag`), and over a T₁ space
+so do the matrices with prescribed entries at the positions satisfying a predicate
+({forward}`Matrix.isClosed_setOfPred_forall_apply_eq`).
 
-The matrices whose entries all lie in a dense set are dense (`Dense.matrix`), the dense
-counterpart of Mathlib's `IsOpen.matrix`.
+The matrices whose entries all lie in a dense set are dense ({forward}`Dense.matrix`), the dense
+counterpart of Mathlib's {name}`IsOpen.matrix`.
 
-`Matrix.replicateColHomeomorph` bundles `Matrix.replicateCol` as a homeomorphism from vectors to
-matrices with a single column, whose inverse reads that column. Flattening a family of matrices
-`(i : ι) → Matrix (κ i) (μ i) α` to `(Σ i, κ i × μ i) → α` is a homeomorphism for the entrywise
-product topologies (`TauCeti.piMatrixHomeomorph`), matching `TauCeti.piMatrixLinearEquiv` as a
-bijection and yielding continuity of `piMatrixLinearEquiv` and its inverse.
+{forward}`Matrix.replicateColHomeomorph` bundles {name}`Matrix.replicateCol` as a homeomorphism from
+vectors to matrices with a single column, whose inverse reads that column. Flattening a family of
+matrices $`(i : \iota) \to \operatorname{Matrix}(\kappa(i), \mu(i), \alpha)` to
+$`(\Sigma i, \kappa i \times \mu i) \to \alpha` is a homeomorphism for the entrywise product
+topologies ({forward}`TauCeti.piMatrixHomeomorph`), matching {name}`TauCeti.piMatrixLinearEquiv` as
+a bijection and yielding continuity of {forward_lean (ns := TauCeti)}`piMatrixLinearEquiv` and its
+inverse.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   §3, pp. 3–4.
 -/
 
@@ -154,7 +165,7 @@ instance {m n α : Type*} [TopologicalSpace α] [CompactSpace α] :
     CompactSpace (Matrix m n α) :=
   inferInstanceAs (CompactSpace (m → n → α))
 
-/-- Matrices over an `R1Space` form an `R1Space`. -/
+/-- Matrices over an {name}`R1Space` form an {name}`R1Space`. -/
 instance {m n α : Type*} [TopologicalSpace α] [R1Space α] : R1Space (Matrix m n α) :=
   inferInstanceAs (R1Space (m → n → α))
 
@@ -163,13 +174,13 @@ instance {m n α : Type*} [TopologicalSpace α] [TotallyDisconnectedSpace α] :
     TotallyDisconnectedSpace (Matrix m n α) :=
   inferInstanceAs (TotallyDisconnectedSpace (m → n → α))
 
-/-- Square matrices act jointly continuously on column vectors by `Matrix.mulVec`. -/
+/-- Square matrices act jointly continuously on column vectors by {name}`Matrix.mulVec`. -/
 instance {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R] [TopologicalSpace R]
     [ContinuousAdd R] [ContinuousMul R] : ContinuousSMul (Matrix n n R) (n → R) :=
   ⟨continuous_fst.matrix_mulVec continuous_snd⟩
 
 /-- A matrix-valued function is continuous on a set when each of its entries is, the
-`ContinuousOn` counterpart of Mathlib's `continuous_matrix`. -/
+{name}`ContinuousOn` counterpart of Mathlib's {name}`continuous_matrix`. -/
 theorem continuousOn_matrix {X m n R : Type*} [TopologicalSpace X] [TopologicalSpace R]
     {f : X → Matrix m n R} {s : Set X} (h : ∀ i j, ContinuousOn (fun x => f x i j) s) :
     ContinuousOn f s :=
@@ -192,11 +203,11 @@ def replicateColHomeomorph (m ι α : Type*) [Unique ι] [TopologicalSpace α] :
   continuous_toFun := continuous_id.matrix_replicateCol
   continuous_invFun := continuous_pi fun i ↦ continuous_id.matrix_elem i default
 
-/-- `Matrix.replicateColHomeomorph` is `Matrix.replicateCol`. -/
+/-- {name}`Matrix.replicateColHomeomorph` is {name}`Matrix.replicateCol`. -/
 @[simp] theorem coe_replicateColHomeomorph (m ι α : Type*) [Unique ι] [TopologicalSpace α] :
     ⇑(replicateColHomeomorph m ι α) = replicateCol ι := (rfl)
 
-/-- The inverse of `Matrix.replicateColHomeomorph` reads the single column of a matrix. -/
+/-- The inverse of {name}`Matrix.replicateColHomeomorph` reads the single column of a matrix. -/
 @[simp] theorem replicateColHomeomorph_symm_apply {m ι α : Type*} [Unique ι] [TopologicalSpace α]
     (M : Matrix m ι α) : (replicateColHomeomorph m ι α).symm M = fun i ↦ M i default := (rfl)
 
@@ -208,8 +219,8 @@ section MatrixCoordinates
 
 variable {ι : Type*} (κ μ : ι → Type*) (α : Type*) [TopologicalSpace α]
 
-/-- Flatten a family of matrices `(i : ι) → Matrix (κ i) (μ i) α` to a single coordinate tuple
-indexed by `Σ i, κ i × μ i`, as a homeomorphism for the entrywise product topologies. -/
+/-- Flatten a family of matrices {lean}`(i : ι) → Matrix (κ i) (μ i) α` to a single coordinate tuple
+indexed by {lean}`Σ i, κ i × μ i`, as a homeomorphism for the entrywise product topologies. -/
 def piMatrixHomeomorph :
     ((i : ι) → Matrix (κ i) (μ i) α) ≃ₜ ((p : Σ i, κ i × μ i) → α) :=
   (Homeomorph.piCongrRight fun _ ↦
@@ -226,20 +237,21 @@ theorem piMatrixHomeomorph_symm_apply (a : (p : Σ i, κ i × μ i) → α) (i :
     (piMatrixHomeomorph κ μ α).symm a i j k = a ⟨i, j, k⟩ := by
   simp [piMatrixHomeomorph, Function.curry]
 
-/-- As an underlying equivalence, `TauCeti.piMatrixHomeomorph` agrees with
-`TauCeti.piMatrixLinearEquiv`. -/
+/-- As an underlying equivalence, {name}`TauCeti.piMatrixHomeomorph` agrees with
+{name}`TauCeti.piMatrixLinearEquiv`. -/
 theorem piMatrixHomeomorph_toEquiv (R : Type*) [Semiring R] [AddCommMonoid α] [Module R α] :
     (piMatrixHomeomorph κ μ α).toEquiv = (piMatrixLinearEquiv R κ μ α).toEquiv := by
   ext A p; simp
 
-/-- The forward map of `TauCeti.piMatrixHomeomorph` agrees with `TauCeti.piMatrixLinearEquiv`. -/
+/-- The forward map of {name}`TauCeti.piMatrixHomeomorph` agrees with
+{name}`TauCeti.piMatrixLinearEquiv`. -/
 theorem coe_piMatrixHomeomorph_eq_piMatrixLinearEquiv (R : Type*) [Semiring R]
     [AddCommMonoid α] [Module R α] :
     ⇑(piMatrixHomeomorph κ μ α) = ⇑(piMatrixLinearEquiv R κ μ α) := by
   ext A p; simp
 
-/-- The inverse map of `TauCeti.piMatrixHomeomorph` agrees with the inverse of
-`TauCeti.piMatrixLinearEquiv`. -/
+/-- The inverse map of {name}`TauCeti.piMatrixHomeomorph` agrees with the inverse of
+{name}`TauCeti.piMatrixLinearEquiv`. -/
 theorem coe_piMatrixHomeomorph_symm_eq_piMatrixLinearEquiv_symm (R : Type*) [Semiring R]
     [AddCommMonoid α] [Module R α] :
     ⇑(piMatrixHomeomorph κ μ α).symm = ⇑(piMatrixLinearEquiv R κ μ α).symm := by
@@ -247,14 +259,14 @@ theorem coe_piMatrixHomeomorph_symm_eq_piMatrixLinearEquiv_symm (R : Type*) [Sem
 
 variable {κ μ α}
 
-/-- The linear equivalence `TauCeti.piMatrixLinearEquiv` is continuous for the entrywise product
-topologies. -/
+/-- The linear equivalence {name}`TauCeti.piMatrixLinearEquiv` is continuous for the entrywise
+product topologies. -/
 @[continuity, fun_prop]
 theorem continuous_piMatrixLinearEquiv {R : Type*} [Semiring R] [AddCommMonoid α] [Module R α] :
     Continuous (piMatrixLinearEquiv R κ μ α) :=
   coe_piMatrixHomeomorph_eq_piMatrixLinearEquiv κ μ α R ▸ (piMatrixHomeomorph κ μ α).continuous
 
-/-- The inverse of `TauCeti.piMatrixLinearEquiv` is continuous for the entrywise product
+/-- The inverse of {name}`TauCeti.piMatrixLinearEquiv` is continuous for the entrywise product
 topologies. -/
 @[continuity, fun_prop]
 theorem continuous_piMatrixLinearEquiv_symm {R : Type*} [Semiring R]
@@ -271,9 +283,10 @@ namespace ContinuousAt
 open Filter Metric
 open scoped Topology
 
-/-- If a matrix-valued map `a` between pseudo-metric spaces is continuous at `x`, then for every
-neighbourhood `s` of `x` and every `ε > 0` there is a ball `B(x, r) ⊆ s` on which every entry of
-`a` stays within distance strictly less than `ε` of its value at `x`. -/
+/-- If a matrix-valued map {lean}`a` between pseudo-metric spaces is continuous at {lean}`x`, then
+for every neighbourhood {lean}`s` of {lean}`x` and every $`\varepsilon > 0` there is a ball
+$`B(x, r) \subseteq s` on which every entry of {lean}`a` stays within distance strictly less than
+{lean}`ε` of its value at {lean}`x`. -/
 theorem exists_ball_subset_forall_dist_lt {X α m n : Type*} [PseudoMetricSpace X]
     [PseudoMetricSpace α] [Finite m] [Finite n] {a : X → Matrix m n α} {x : X}
     (hcont : ContinuousAt a x) {s : Set X} (hs : s ∈ 𝓝 x) {ε : ℝ} (hε : 0 < ε) :
@@ -291,9 +304,9 @@ namespace UniformContinuous
 open Filter Metric
 open scoped Uniformity
 
-/-- If a matrix-valued map `a` between pseudo-metric spaces is uniformly continuous, then for every
-`ε > 0` there is `r > 0` such that every entry of `a` varies by strictly less than `ε` between any
-two points at distance less than `r`. -/
+/-- If a matrix-valued map {lean}`a` between pseudo-metric spaces is uniformly continuous, then for
+every $`\varepsilon > 0` there is $`r > 0` such that every entry of {lean}`a` varies by strictly
+less than {lean}`ε` between any two points at distance less than $`r`. -/
 theorem exists_pos_forall_dist_lt {X α m n : Type*} [PseudoMetricSpace X] [PseudoMetricSpace α]
     [Finite m] [Finite n] {a : X → Matrix m n α} (ha : UniformContinuous a) {ε : ℝ}
     (hε : 0 < ε) :
@@ -351,16 +364,20 @@ theorem continuous_charpoly_coeff (k : ℕ) :
     Equiv.apply_symm_apply] using h
 
 /-- Over a Hausdorff topological ring, the matrices with a given characteristic polynomial form a
-closed set. Adapted from `New.isClosed_setOf_charpoly_eq` in grh-lean
+closed set. Adapted from [New.isClosed\_setOf\_charpoly\_eq][grhLemma] in grh-lean
 (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean`. -/
+[grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors].
+
+[CoprimeFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
+[grhLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean#L379
+-/
 theorem isClosed_setOf_charpoly_eq [T2Space R] (P : Polynomial R) :
     IsClosed {A : Matrix n n R | A.charpoly = P} := by
   simp only [AddMonoidAlgebra.ext_iff, DFunLike.ext_iff, Set.ofPred_forall]
   exact isClosed_iInter fun k ↦ isClosed_eq (continuous_charpoly_coeff k) continuous_const
 
-/-- Every coefficient of the reversed characteristic polynomial `det (1 - X A)` is continuous for
+/-- Every coefficient of the reversed characteristic polynomial $`\det(1 - X(A))` is continuous for
 the entrywise matrix topology. -/
 @[continuity, fun_prop]
 theorem continuous_charpolyRev_coeff (k : ℕ) :
@@ -370,9 +387,9 @@ theorem continuous_charpolyRev_coeff (k : ℕ) :
   simp_rw [← reverse_charpoly, Polynomial.coeff_reverse, charpoly_natDegree_eq_dim]
   exact continuous_charpoly_coeff _
 
-/-- **Recognition on a dense subset.** Two continuous matrix-valued maps `ρ ρ' : Γ → Mₙ(A)` into a
-Hausdorff topological ring whose characteristic polynomials agree on a dense subset of `Γ` have
-the same characteristic polynomial at every point. -/
+/-- *Recognition on a dense subset.* Two continuous matrix-valued maps
+$`\rho \rho' : \Gamma \to M_n(A)` into a Hausdorff topological ring whose characteristic polynomials
+agree on a dense subset of {lean}`Γ` have the same characteristic polynomial at every point. -/
 theorem charpoly_eq_of_dense [T2Space R] {Γ : Type*} [TopologicalSpace Γ]
     {ρ ρ' : Γ → Matrix n n R} (hρ : Continuous ρ) (hρ' : Continuous ρ') {S : Set Γ}
     (hS : Dense S) (h : ∀ g ∈ S, (ρ g).charpoly = (ρ' g).charpoly) (g : Γ) :
@@ -381,10 +398,11 @@ theorem charpoly_eq_of_dense [T2Space R] {Γ : Type*} [TopologicalSpace Γ]
   exact congrFun (((continuous_charpoly_coeff k).comp hρ).ext_on hS
     ((continuous_charpoly_coeff k).comp hρ') fun x hx ↦ by simp [h x hx]) g
 
-/-- **Recognition on a dense subset in rank two.** Two continuous maps `ρ ρ' : Γ → M₂(A)` into a
-Hausdorff topological ring, such as continuous representations into `GL₂(A)` composed with
-`Units.val`, whose traces and determinants agree on a dense subset of `Γ` have the same
-characteristic polynomial at every point. -/
+/-- *Recognition on a dense subset in rank two.* Two continuous maps
+$`\rho \rho' : \Gamma \to M_2(A)` into a Hausdorff topological ring, such as continuous
+representations into $`\operatorname{GL}_2(A)` composed with {name}`Units.val`, whose traces and
+determinants agree on a dense subset of {lean}`Γ` have the same characteristic polynomial at every
+point. -/
 theorem charpoly_eq_of_dense_fin_two [T2Space R] {Γ : Type*} [TopologicalSpace Γ]
     {ρ ρ' : Γ → Matrix (Fin 2) (Fin 2) R} (hρ : Continuous ρ) (hρ' : Continuous ρ') {S : Set Γ}
     (hS : Dense S) (htr : ∀ g ∈ S, (ρ g).trace = (ρ' g).trace)
@@ -434,7 +452,7 @@ theorem Continuous.matrix_mul_const {X l m n R : Type*} [TopologicalSpace X] [To
     continuous_finsetSum _ fun k _ ↦ (hA.matrix_elem i k).mul_const (M k j)
 
 /-- The product of two matrix-valued functions that are continuous on a set is continuous there,
-the `ContinuousOn` counterpart of Mathlib's `Continuous.matrix_mul`. -/
+the {name}`ContinuousOn` counterpart of Mathlib's {name}`Continuous.matrix_mul`. -/
 @[fun_prop]
 theorem ContinuousOn.matrix_mul {X l m n R : Type*} [TopologicalSpace X] [TopologicalSpace R]
     [Fintype m] [Mul R] [AddCommMonoid R] [ContinuousAdd R] [ContinuousMul R]
@@ -504,16 +522,16 @@ section KroneckerStarAlgHom
 variable {R α m n : Type*} [CommSemiring R] [Semiring α] [StarRing α] [Algebra R α]
   [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] [TopologicalSpace α]
 
-/-- Tensoring by the identity on the right (`A ↦ A ⊗ₖ 1`) is continuous for the entrywise matrix
-topology. -/
+/-- Tensoring by the identity on the right ($`A \mapsto A \otimes_k 1`) is continuous for the
+entrywise matrix topology. -/
 @[continuity, fun_prop]
 theorem continuous_kroneckerOneStarAlgHom :
     Continuous (kroneckerOneStarAlgHom R (α := α) (m := m) n) :=
   (continuous_pi fun _ ↦ continuous_id).matrix_blockDiagonal.congr fun A ↦
     (kronecker_one A).symm.trans (kroneckerOneStarAlgHom_apply A).symm
 
-/-- Tensoring by the identity on the left (`B ↦ 1 ⊗ₖ B`) is continuous for the entrywise matrix
-topology. -/
+/-- Tensoring by the identity on the left ($`B \mapsto 1 \otimes_k B`) is continuous for the
+entrywise matrix topology. -/
 @[continuity, fun_prop]
 theorem continuous_oneKroneckerStarAlgHom :
     Continuous (oneKroneckerStarAlgHom R (α := α) (m := m) n) :=
@@ -544,8 +562,8 @@ theorem tendsto_iff_forall_tendsto_mulVec {α m n R : Type*} [Fintype n] [NonAss
   · simpa [mulVec_single_one] using tendsto_pi_nhds.1 (h (Pi.single j 1)) i
 
 open Filter Topology in
-/-- Over a linearly ordered ring, the matrices `Q` close to the identity have `det (1 + Q) > 0`,
-since `det (1 + 1) = 2 ^ n`. -/
+/-- Over a linearly ordered ring, the matrices $`Q` close to the identity have $`\det (1 + Q) > 0`,
+since $`\det (1 + 1) = 2^n`. -/
 theorem eventually_det_one_add_pos {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [ClosedIicTopology R] : ∀ᶠ Q in 𝓝 (1 : Matrix n n R), 0 < (1 + Q).det := by
@@ -556,11 +574,12 @@ theorem eventually_det_one_add_pos {n R : Type*} [Fintype n] [DecidableEq n] [Co
     (eventually_gt_nhds hpos)
 
 open Filter Topology in
-/-- **`det (1 + Q) > 0` near a matrix with a power of eigenvalue `1`.** Let `P` be a `2 × 2` matrix
-of determinant one over a linearly ordered ring with `det (1 - P ^ n) = 0` for some `n ≠ 0`. Then
-`|trace P| ≤ 2`, so `det (1 + P) = 2 + trace P ≥ 0`
-(`Matrix.det_one_add_nonneg_of_det_one_sub_pow_eq_zero`), and if `-1` is not an eigenvalue of `P`,
-then `det (1 + Q) > 0` for every `Q` close to `P`. -/
+/-- *$`\det (1 + Q) > 0` near a matrix with a power of eigenvalue $`1`.* Let {lean}`P` be a
+$`2 \times 2` matrix of determinant one over a linearly ordered ring with
+{lean}`det (1 - P ^ n) = 0` for some $`n \ne 0`. Then {lean}`|trace P| ≤ 2`, so
+$`\det(1 + P) = 2 + \operatorname{trace}(P) \ge 0`
+({name}`Matrix.det_one_add_nonneg_of_det_one_sub_pow_eq_zero`), and if $`-1` is not an eigenvalue of
+{lean}`P`, then $`\det (1 + Q) > 0` for every $`Q` close to {lean}`P`. -/
 theorem eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [ClosedIicTopology R] {P : Matrix (Fin 2) (Fin 2) R} (hdet : P.det = 1) {n : ℕ} (hn : n ≠ 0)
@@ -569,11 +588,12 @@ theorem eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero {R : Type*} [CommR
     (det_one_add_nonneg_of_det_one_sub_pow_eq_zero hdet hn h).lt_of_ne hP.symm
 
 open Filter Topology in
-/-- **`det (1 + Q) > 0` near a determinant-one matrix with eigenvalue `1`.** If a `2 × 2` matrix `P`
-over a linearly ordered ring has determinant one and eigenvalue `1`, so that `det (1 - P) = 0`,
-then `trace P = 2` and `det (1 + P) = 4` (`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`),
-and `det (1 + Q) > 0` for every `Q` close to `P`: the case `n = 1` of
-`Matrix.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`. -/
+/-- *$`\det (1 + Q) > 0` near a determinant-one matrix with eigenvalue $`1`.* If a $`2 \times 2`
+matrix {lean}`P` over a linearly ordered ring has determinant one and eigenvalue $`1`, so that
+{lean}`det (1 - P) = 0`, then {lean}`trace P = 2` and {lean}`det (1 + P) = 4`
+({name}`Matrix.det_one_add_eq_four_of_det_one_sub_eq_zero`), and $`\det (1 + Q) > 0` for every $`Q`
+close to {lean}`P`: the case $`n = 1` of
+{name}`Matrix.eventually_det_one_add_pos_of_det_one_sub_pow_eq_zero`. -/
 theorem eventually_det_one_add_pos_of_det_one_sub_eq_zero {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [ClosedIicTopology R] {P : Matrix (Fin 2) (Fin 2) R} (hdet : P.det = 1)
@@ -587,8 +607,8 @@ theorem isClosed_setOfPred_nonneg_diag {n R : Type*} [TopologicalSpace R] [Zero 
   simp only [Set.ofPred_forall]
   exact isClosed_iInter fun i ↦ isClosed_le continuous_const (continuous_id.matrix_elem i i)
 
-/-- **The matrices with prescribed entries at the positions satisfying `p` form a closed set**: the
-matrices `M` with `M i j = A i j` whenever `p i j`, over a T₁ space. -/
+/-- *The matrices with prescribed entries at the positions satisfying {lean}`p` form a closed set*:
+the matrices $`M` with $`M(i, j) = A(i, j)` whenever $`p(i, j)`, over a T₁ space. -/
 theorem isClosed_setOfPred_forall_apply_eq {m n R : Type*} [TopologicalSpace R] [T1Space R]
     (p : m → n → Prop) (A : Matrix m n R) :
     IsClosed {M : Matrix m n R | ∀ i j, p i j → M i j = A i j} := by
@@ -623,7 +643,7 @@ theorem tendsto_toMatrix₂_iff {R M₁ M₂ N₂ n m α : Type*} [CommSemiring 
 
 end LinearMap
 
-/-- The matrices whose entries all lie in a dense set `S` form a dense set. -/
+/-- The matrices whose entries all lie in a dense set {lean}`S` form a dense set. -/
 theorem Dense.matrix {m n R : Type*} [TopologicalSpace R] {S : Set R} (hS : Dense S) :
     Dense (S.matrix : Set (Matrix m n R)) := by
   rw [Set.matrix_eq_pi]

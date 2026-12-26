@@ -11,20 +11,24 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts straightening the labelled faces of a corner domain
 
-Let `ρ : ι → M → ℝ` be finitely many functions on a space `M`, continuous at a point `x` of the
-corner domain `{y | ∀ i, 0 ≤ ρ i y}`, and let `s` be a set of labels active at `x`. The labelled
-face of `s` is `{y | (∀ i, 0 ≤ ρ i y) ∧ ∀ i ∈ s, ρ i y = 0}`.
+Let $`\rho : \iota \to M \to \mathbb{R}` be finitely many functions on a space $`M`, continuous at a
+point $`x` of the corner domain $`\{y \mid \forall i,\ 0 \le \rho(i, y)\}`, and let $`s` be a set of
+labels active at $`x`. The labelled face of $`s` is
+$`\{y \mid (\forall i,\ 0 \le \rho(i, y)) \land \forall i \in s,\ \rho(i, y) = 0\}`.
 
-Suppose a chart `χ` centred at `x` reads the labels active at `x` as the coordinates of a
-continuous linear map `q`. Then near `0`, the inverse of `χ` maps the cone on which `q` is
-nonnegative, inside the kernel of the coordinates labelled by `s`, into the face of `s`
-(`OpenPartialHomeomorph.tendsto_symm_nhdsWithin_face`). The labels inactive at `x` stay positive
-near `x` and do not constrain the face there. So a germ condition on the face pulls back along
-the chart to a germ condition on a cone in a linear subspace, where linear algebra applies.
+Suppose a chart $`\chi` centred at $`x` reads the labels active at $`x` as the coordinates of a
+continuous linear map $`q`. Then near $`0`, the inverse of $`\chi` maps the cone on which $`q` is
+nonnegative, inside the kernel of the coordinates labelled by $`s`, into the face of $`s`
+({forward}`OpenPartialHomeomorph.tendsto_symm_nhdsWithin_face`). The labels inactive at $`x` stay
+positive near $`x` and do not constrain the face there. So a germ condition on the face pulls back
+along the chart to a germ condition on a cone in a linear subspace, where linear algebra applies.
 -/
 
 public section
@@ -36,10 +40,10 @@ namespace OpenPartialHomeomorph
 variable {E M ι : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [TopologicalSpace M] [Finite ι]
 
-/-- Near `x`, the inverse of a chart centred at `x` in which the defining functions active at `x`
-are the coordinates `q` maps the cone of `ker qs` on which `q` is nonnegative into the face of
-`s`. Here `qs` collects the coordinates labelled by `s`, and the inactive defining functions stay
-positive near `x`. -/
+/-- Near {lean}`x`, the inverse of a chart centred at {lean}`x` in which the defining functions
+active at {lean}`x` are the coordinates {lean}`q` maps the cone of $`\ker q_s` on which {lean}`q` is
+nonnegative into the face of {lean}`s`. Here $`q_s` collects the coordinates labelled by {lean}`s`,
+and the inactive defining functions stay positive near {lean}`x`. -/
 theorem tendsto_symm_nhdsWithin_face (χ : OpenPartialHomeomorph M E) {x : M}
     (hxχ : x ∈ χ.source) (hχx : χ x = 0) {ρ : ι → M → ℝ} (hρ : ∀ i, ContinuousAt (ρ i) x)
     {s : Set ι} (hxD : ∀ i, 0 ≤ ρ i x) (hxs : ∀ i ∈ s, ρ i x = 0)

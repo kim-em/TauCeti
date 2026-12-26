@@ -9,24 +9,26 @@ public import TauCeti.Topology.MetricSpace.PointPicking.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Point picking on the real line
 
 The constant function and the absolute value give explicit maxima for
-`pointPickingWeight 0 1 f` on `[-1, 1]`. The absolute value example also shows that the local
-factor two cannot in general be replaced by one. Unnamed examples check the values, level
-sets, radii, local bounds, and the zero weight at the boundary.
+$`\operatorname{pointPickingWeight}(0, 1, f)` on $`[-1, 1]`. The absolute value example also shows
+that the local factor two cannot in general be replaced by one. Unnamed examples check the values,
+level sets, radii, local bounds, and the zero weight at the boundary.
 
 ## References
 
-* O. Chodosh, *Introduction to Minimal Surfaces*, proof of Lemma 29.1.
+* O. Chodosh, _Introduction to Minimal Surfaces_, proof of Lemma 29.1.
 -/
 
 public noncomputable section
 
 namespace TauCeti.PointPicking
 
-/-- The constant-one weight on `[-1, 1]` is maximal at the origin. -/
+/-- The constant-one weight on $`[-1, 1]` is maximal at the origin. -/
 theorem isMaxOn_pointPickingWeight_one_Icc :
     IsMaxOn (pointPickingWeight (0 : ℝ) 1 (fun _ : ℝ ↦ 1))
       (Set.Icc (-1 : ℝ) 1) 0 := by
@@ -61,7 +63,7 @@ private theorem pointPickingWeight_abs_le (q : ℝ) :
   rw [pointPickingWeight_apply, Real.dist_eq, sub_zero]
   nlinarith [sq_nonneg (|q| - 1 / 2)]
 
-/-- The absolute-value weight on `[-1, 1]` is maximal at `1 / 2`. -/
+/-- The absolute-value weight on $`[-1, 1]` is maximal at $`1 / 2`. -/
 theorem isMaxOn_pointPickingWeight_abs_Icc :
     IsMaxOn (pointPickingWeight (0 : ℝ) 1 (fun q : ℝ ↦ |q|))
       (Set.Icc (-1 : ℝ) 1) (1 / 2) := by
@@ -70,7 +72,7 @@ theorem isMaxOn_pointPickingWeight_abs_Icc :
   norm_num [pointPickingWeight_apply, Real.dist_eq] at hq ⊢
   exact hq
 
-/-- The absolute-value weight on `[-1, 1]` is also maximal at `-1 / 2`. -/
+/-- The absolute-value weight on $`[-1, 1]` is also maximal at $`-1 / 2`. -/
 theorem isMaxOn_pointPickingWeight_abs_Icc_neg_one_div_two :
     IsMaxOn (pointPickingWeight (0 : ℝ) 1 (fun q : ℝ ↦ |q|))
       (Set.Icc (-1 : ℝ) 1) (-1 / 2) := by

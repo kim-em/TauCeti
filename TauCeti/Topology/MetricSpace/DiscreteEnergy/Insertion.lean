@@ -11,6 +11,8 @@ import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Geodesic insertion in discrete paths
 
@@ -19,10 +21,10 @@ constant-speed minimizing segment along each coarse edge. This operation retains
 vertices and preserves discrete energy exactly. A continuous choice of the segments gives
 continuous maps between the strict energy sublevels, with vertex-forgetting as a left inverse.
 
-J. Milnor, *Morse Theory*, §16 models broken minimizing geodesics as subspaces of
+J. Milnor, _Morse Theory_, §16 models broken minimizing geodesics as subspaces of
 the ambient path space. Representing these carriers by vertex tuples turns coarse-to-fine
 inclusion across refinements into the explicit insertion map here. Energy is normalized
-by a factor of `½`.
+by a factor of $`\frac{1}{2}`.
 -/
 
 public section
@@ -47,9 +49,9 @@ private theorem insertionBlock_spec (r : Fin (m + 2) ↪o Fin (n + 2))
   (exists_mem_Icc_castSucc_succ (a := (r : Fin (m + 2) → Fin (n + 2))) (x := j)
     (by omega) ⟨by rw [h0]; exact Fin.zero_le _, by rw [hlast]; exact Fin.le_last _⟩).choose_spec
 
-/-- Read each coarse-edge curve `γ i` on `[0, 1]` and sample it at the normalized fine
-time `(t j - t (r i.castSucc)) / (t (r i.succ) - t (r i.castSucc))`. The endpoint
-conditions say that the selection `r` retains the first and last time. -/
+/-- Read each coarse-edge curve $`\gamma i` on $`[0, 1]` and sample it at the normalized fine time
+{lean}`fun i : Fin (m + 1) => (t j - t (r i.castSucc)) / (t (r i.succ) - t (r i.castSucc))`. The
+endpoint conditions say that the selection {lean}`r` retains the first and last time. -/
 noncomputable def discreteEnergyInsert (t : Fin (n + 2) → ℝ)
     (r : Fin (m + 2) ↪o Fin (n + 2)) (h0 : r 0 = 0)
     (hlast : r (Fin.last (m + 1)) = Fin.last (n + 1))
@@ -58,7 +60,7 @@ noncomputable def discreteEnergyInsert (t : Fin (n + 2) → ℝ)
   γ i ((t j - t (r i.castSucc)) / (t (r i.succ) - t (r i.castSucc)))
 
 /-- Insertion varies continuously with a parameter whenever each chosen segment does,
-at each fixed time in `[0, 1]`. Joint continuity of the segment family implies this hypothesis. -/
+at each fixed time in $`[0, 1]`. Joint continuity of the segment family implies this hypothesis. -/
 @[fun_prop]
 theorem continuous_discreteEnergyInsert {A : Type*} [TopologicalSpace A] [TopologicalSpace M]
     {t : Fin (n + 2) → ℝ} (ht : Monotone t)
@@ -72,7 +74,7 @@ theorem continuous_discreteEnergyInsert {A : Type*} [TopologicalSpace A] [Topolo
     (sub_div_sub_mem_Icc ⟨ht (insertionBlock_spec r h0 hlast j).1,
       ht (insertionBlock_spec r h0 hlast j).2⟩)
 
-/-- Insertion depends only on the curves restricted to their parameter interval `[0, 1]`. -/
+/-- Insertion depends only on the curves restricted to their parameter interval $`[0, 1]`. -/
 theorem discreteEnergyInsert_congr {t : Fin (n + 2) → ℝ} (ht : Monotone t)
     (r : Fin (m + 2) ↪o Fin (n + 2)) (h0 : r 0 = 0)
     (hlast : r (Fin.last (m + 1)) = Fin.last (n + 1))
@@ -218,7 +220,7 @@ section Metric
 variable [PseudoMetricSpace M]
 
 /-- Subdividing a constant-speed minimizing segment preserves its energy on a finite
-interval of strictly increasing times. The sum omits the normalization `½`. -/
+interval of strictly increasing times. The sum omits the normalization $`\frac{1}{2}`. -/
 theorem IsGeodesicSegment.sum_Ico_dist_sq_div_eq {γ : ℝ → M} {x y : M}
     (hγ : IsGeodesicSegment γ x y) (t : ℕ → ℝ) {a b : ℕ} (hab : a ≤ b)
     (ht : StrictMonoOn t (Set.Icc a b)) :
@@ -400,7 +402,7 @@ theorem discreteEnergy_cons_snoc_discreteEnergyInsertMap
   rw [cons_snoc_discreteEnergyInsertMap]
   exact discreteEnergy_discreteEnergyInsert ht r h0 hlast _ (γ x) (hγ x)
 
-/-- Sublevel insertion depends only on the chosen segments on `[0, 1]`. -/
+/-- Sublevel insertion depends only on the chosen segments on $`[0, 1]`. -/
 theorem discreteEnergyInsertMap_congr
     (γ₂ : discreteEnergyStrictSublevel (t ∘ r) p q c → Fin (m + 1) → ℝ → M)
     (hγ₂ : ∀ x i, IsGeodesicSegment (γ₂ x i)

@@ -7,16 +7,21 @@ module
 
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composite open partial homeomorphisms along paths
 
-Given a family `T : ι → OpenPartialHomeomorph X X` of open partial homeomorphisms on a topological
-space `X`, a signed word `w : List (ι × Bool)` defines a composite open partial homeomorphism
-`pathOpenPartialHomeomorph T w`, formed right-to-left. This file provides its characteristic
-`nil`/`cons` equations, concatenation and formal-inverse (`FreeGroup.invRev`) laws, finite-family
-common domains `commonPathDomain`, and nonemptiness of path and common domains on irreducible
-spaces.
+Given a family $`T : \iota \to {}` {name}`OpenPartialHomeomorph` $`X\ X` of open partial
+homeomorphisms on a topological space $`X`, a signed word $`w : {}` {name}`List` $`(\iota \times {}`
+{name}`Bool`$`)` defines a composite open partial homeomorphism
+{forward}`TauCeti.pathOpenPartialHomeomorph` applied to $`T` and $`w`, formed right-to-left. This
+file provides its characteristic {name (full := List.nil)}`nil`/{name (full := List.cons)}`cons`
+equations, concatenation and formal-inverse ({name}`FreeGroup.invRev`) laws, finite-family common
+domains {forward (full := TauCeti.commonPathDomain)}`commonPathDomain`, and nonemptiness of path and
+common domains on irreducible spaces.
 -/
 
 public section
@@ -108,7 +113,8 @@ def commonPathDomain (T : ι → OpenPartialHomeomorph X X)
     (S : Finset (List (ι × Bool))) : Set X :=
   ⋂ w ∈ S, (pathOpenPartialHomeomorph T w).source
 
-/-- Membership in `commonPathDomain T S` means lying in the source of every path in `S`. -/
+/-- Membership in {lean}`commonPathDomain T S` means lying in the source of every path in {lean}`S`.
+-/
 @[simp]
 theorem mem_commonPathDomain {T : ι → OpenPartialHomeomorph X X}
     {S : Finset (List (ι × Bool))} {x : X} :

@@ -10,20 +10,23 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Basic.Sign.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of a nowhere-vanishing continuous function
 
-A continuous function `g` that vanishes nowhere, with values in a linear order carrying the order
-topology such as `ℝ`, has a locally constant sign (`Continuous.isLocallyConstant_sign`): it keeps
-one sign on each connected component. For a real function on a compact space, `|g|` is moreover
-bounded below by a positive constant, so multiplying `g` by a suitable nonzero constant on each of
-the sets where its sign is constant makes it exceed any given bound
-(`Continuous.exists_isLocallyConstant_lt_mul`).
+A continuous function $`g` that vanishes nowhere, with values in a linear order carrying the order
+topology such as $`\mathbb{R}`, has a locally constant sign
+({forward}`Continuous.isLocallyConstant_sign`): it keeps one sign on each connected component. For a
+real function on a compact space, $`|g|` is moreover bounded below by a positive constant, so
+multiplying $`g` by a suitable nonzero constant on each of the sets where its sign is constant makes
+it exceed any given bound ({forward}`Continuous.exists_isLocallyConstant_lt_mul`).
 
-This is the rescaling by which a form `β` with the kernel of a nowhere-vanishing form `α` on a
-compact manifold, multiplied by a locally constant factor, becomes `f α` with `f` above any given
-bound.
+This is the rescaling by which a form $`\beta` with the kernel of a nowhere-vanishing form $`\alpha`
+on a compact manifold, multiplied by a locally constant factor, becomes $`f \alpha` with $`f` above
+any given bound.
 -/
 
 public section
@@ -40,9 +43,10 @@ theorem isLocallyConstant_sign {α : Type*} [Zero α] [TopologicalSpace α] [Lin
   (IsLocallyConstant.iff_continuous _).2 <| continuous_iff_continuousAt.2 fun x ↦
     (continuousAt_sign_of_ne_zero (h₀ x)).comp hg.continuousAt
 
-/-- **Making a nowhere-vanishing function large by a locally constant factor.** On a compact
-space, a continuous real function `g` that vanishes nowhere becomes larger than any given bound `a`
-after multiplication by a suitable locally constant function `c` that vanishes nowhere. -/
+/-- *Making a nowhere-vanishing function large by a locally constant factor.* On a compact space, a
+continuous real function {lean}`g` that vanishes nowhere becomes larger than any given bound
+{lean}`a` after multiplication by a suitable locally constant function $`c` that vanishes nowhere.
+-/
 theorem exists_isLocallyConstant_lt_mul [CompactSpace X] {g : X → ℝ} (hg : Continuous g)
     (h₀ : ∀ x, g x ≠ 0) (a : ℝ) :
     ∃ c : X → ℝ, IsLocallyConstant c ∧ (∀ x, c x ≠ 0) ∧ ∀ x, a < c x * g x := by

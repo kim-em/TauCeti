@@ -16,6 +16,9 @@ import TauCeti.Analysis.Convex.SimplicialComplex.Neighborhood
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Topology.PL.Compact
 import TauCeti.Topology.PL.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear maps on geometric simplicial complexes
@@ -25,28 +28,29 @@ geometric simplicial complex is piecewise linear. Local finiteness is needed onl
 the subset on which the map is being considered. The target can be any real topological
 vector space.
 
-This connects simplicial presentations of maps with the local polyhedral predicate `IsPLOn`
-used for PL transition maps. Simplices of every dimension, including those of positive
-codimension in the ambient space, are legitimate polyhedral cells.
+This connects simplicial presentations of maps with the local polyhedral predicate
+{name (full := TauCeti.IsPLOn)}`IsPLOn` used for PL transition maps. Simplices of every dimension,
+including those of positive codimension in the ambient space, are legitimate polyhedral cells.
 
-Conversely, a PL map on the polyhedron of a finite complex `K` is affine on every simplex of
-some finite subdivision of `K` (`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): its finitely many
-affine pieces live on convex polyhedra, and `K` is subdivided so that each simplex lies in a
+Conversely, a PL map on the polyhedron of a finite complex $`K` is affine on every simplex of some
+finite subdivision of $`K` ({forward}`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): its finitely many
+affine pieces live on convex polyhedra, and $`K` is subdivided so that each simplex lies in a
 polyhedron its open simplex meets
-(`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`). So a map
-on a compact polyhedron is PL exactly when it is simplicial for some triangulation
-(`Geometry.SimplicialComplex.isPLOn_space_iff_exists_isSubdivision`). With an injective map this
-triangulates its image (`Geometry.SimplicialComplex.map`), and every left inverse of an injective
-PL map on a compact polyhedron is piecewise affine on the image
-(`Geometry.SimplicialComplex.isPiecewiseAffineOn_image_of_leftInvOn`): it is affine on the image
-of each simplex of such a subdivision.
+({name}`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`). So a
+map on a compact polyhedron is PL exactly when it is simplicial for some triangulation
+({forward}`Geometry.SimplicialComplex.isPLOn_space_iff_exists_isSubdivision`). With an injective map
+this triangulates its image ({forward}`Geometry.SimplicialComplex.map`), and every left inverse of
+an injective PL map on a compact polyhedron is piecewise affine on the image
+({forward}`Geometry.SimplicialComplex.isPiecewiseAffineOn_image_of_leftInvOn`): it is affine on the
+image of each simplex of such a subdivision.
 
 Locally the same subdivision argument applies to a germ. Near a point, a map PL within a convex
-polyhedron `P` agrees with an affine map on each of finitely many simplices contained in `P`,
-which cover `P` near the point (`TauCeti.IsPLWithinAt.exists_simplex_cover`). These simplices
-come from subdividing a small simplex around the point along `P` and the cells of the map.
+polyhedron $`P` agrees with an affine map on each of finitely many simplices contained in $`P`,
+which cover $`P` near the point ({forward}`TauCeti.IsPLWithinAt.exists_simplex_cover`). These
+simplices come from subdividing a small simplex around the point along $`P` and the cells of the
+map.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapters 1--2.
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapters 1--2.
 -/
 
 public section
@@ -76,9 +80,9 @@ theorem isPLOn_of_locallyFinite (K : SimplicialComplex ℝ E) {f : E → F} {s :
 
 variable {K : SimplicialComplex ℝ E} {f : E → F}
 
-/-- **A PL map is affine on the simplices of a subdivision.** A map which is piecewise linear on
-the polyhedron of a finite geometric simplicial complex `K` agrees with a continuous affine map on
-each simplex of some finite subdivision of `K`. -/
+/-- *A PL map is affine on the simplices of a subdivision.* A map which is piecewise linear on the
+polyhedron of a finite geometric simplicial complex {lean}`K` agrees with a continuous affine map on
+each simplex of some finite subdivision of {lean}`K`. -/
 theorem _root_.TauCeti.IsPLOn.exists_isSubdivision_eqOn (hf : IsPLOn f K.space)
     (hK : K.faces.Finite) :
     ∃ K' : SimplicialComplex ℝ E, K'.IsSubdivision K ∧ K'.faces.Finite ∧
@@ -96,9 +100,9 @@ theorem _root_.TauCeti.IsPLOn.exists_isSubdivision_eqOn (hf : IsPLOn f K.space)
   obtain ⟨j, hj⟩ := mem_iUnion.1 (hcov (hsK (intrinsicInterior_subset hx)))
   exact ⟨A j, (heq j).mono (subset_inter hsK (hsub s hs j ⟨x, hx, hj⟩))⟩
 
-/-- **PL maps on a compact polyhedron are the simplicial ones.** A map on the polyhedron of a
-finite geometric simplicial complex `K` is piecewise linear exactly when it agrees with a
-continuous affine map on each simplex of some finite subdivision of `K`. -/
+/-- *PL maps on a compact polyhedron are the simplicial ones.* A map on the polyhedron of a
+finite geometric simplicial complex {lean}`K` is piecewise linear exactly when it agrees with a
+continuous affine map on each simplex of some finite subdivision of {lean}`K`. -/
 theorem isPLOn_space_iff_exists_isSubdivision (hK : K.faces.Finite) :
     IsPLOn f K.space ↔ ∃ K' : SimplicialComplex ℝ E, K'.IsSubdivision K ∧ K'.faces.Finite ∧
       ∀ s ∈ K'.faces, ∃ A : E →ᴬ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E)) := by
@@ -113,10 +117,10 @@ section Inverse
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {f : E → G} {g : G → E}
 
-/-- **The inverse of an injective PL map of a compact polyhedron is PL.** If `f` is piecewise
-linear on the polyhedron of a finite geometric simplicial complex `K` and `g` is a left inverse of
-`f` there, then `g` is piecewise affine on the image `f '' |K|`. No continuity of `g` and no
-dimension condition on `K` are needed. -/
+/-- *The inverse of an injective PL map of a compact polyhedron is PL.* If {lean}`f` is piecewise
+linear on the polyhedron of a finite geometric simplicial complex {lean}`K` and {lean}`g` is a left
+inverse of {lean}`f` there, then {lean}`g` is piecewise affine on the image $`f '' |K|`. No
+continuity of {lean}`g` and no dimension condition on {lean}`K` are needed. -/
 theorem isPiecewiseAffineOn_image_of_leftInvOn (hK : K.faces.Finite) (hf : IsPLOn f K.space)
     (hgf : LeftInvOn g f K.space) : IsPiecewiseAffineOn g (f '' K.space) := by
   obtain ⟨K', hK'K, hK'fin, hA⟩ := hf.exists_isSubdivision_eqOn hK
@@ -140,10 +144,10 @@ namespace TauCeti
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] {P : Set E} {x : E}
 
-/-- **Simplexwise affine germs.** Let `f` be piecewise linear within a convex polyhedron `P` at
-`x`. Then near `x`, inside any prescribed neighbourhood `O`, the polyhedron `P` is covered by
-finitely many simplices contained in `P`, on each of which `f` agrees with a continuous affine
-map. -/
+/-- *Simplexwise affine germs.* Let {lean}`f` be piecewise linear within a convex polyhedron
+{lean}`P` at {lean}`x`. Then near {lean}`x`, inside any prescribed neighbourhood {lean}`O`, the
+polyhedron {lean}`P` is covered by finitely many simplices contained in {lean}`P`, on each of which
+{lean}`f` agrees with a continuous affine map. -/
 theorem IsPLWithinAt.exists_simplex_cover {f : E → G} (hP : IsConvexPolyhedron P)
     (hf : IsPLWithinAt f P x) {O : Set E} (hO : O ∈ 𝓝 x) :
     ∃ T : Set (Finset E), T.Finite ∧ ⋃ s ∈ T, convexHull ℝ (s : Set E) ∈ 𝓝[P] x ∧

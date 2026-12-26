@@ -7,23 +7,29 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant families of finitely supported functions as linear maps
 
-Let `ι` be a finite discrete space and `X` a topological space. A locally constant function
-`X → (ι →₀ R)` is the same as an `R`-linear map `LocallyConstant ι R →ₗ[R] LocallyConstant X R`:
-a family `φ` sends `f` to `x ↦ ∑ i, φ x i * f i`, and a linear map `L` is recovered from its
-values on the indicator functions of the points of `ι`
-(`TauCeti.locallyConstantFinsuppLinearEquiv`). The index type of the finitely supported functions
-is allowed to differ from `ι` by an equivalence, so that it can be a universe lift of `ι`.
-The equivalence is natural in `X` (`TauCeti.locallyConstantFinsuppLinearEquiv_comap`) and in
-`ι` (`TauCeti.locallyConstantFinsuppLinearEquiv_map_mapDomain`).
+Let $`\iota` be a finite discrete space and $`X` a topological space. A locally constant function
+from $`X` to the finitely supported functions from $`\iota` to $`R` is the same as an $`R`-linear
+map from the locally constant functions $`\iota \to R` to the locally constant functions $`X \to R`:
+a family $`\varphi` sends $`f` to $`x \mapsto \sum_i \varphi(x)(i) \cdot f(i)`, and a linear map
+$`L` is recovered from its values on the indicator functions of the points of $`\iota`
+({forward}`TauCeti.locallyConstantFinsuppLinearEquiv`). The index type of the finitely supported
+functions is allowed to differ from $`\iota` by an equivalence, so that it can be a universe lift of
+$`\iota`. The equivalence is natural in $`X`
+({forward}`TauCeti.locallyConstantFinsuppLinearEquiv_comap`) and in $`\iota`
+({forward}`TauCeti.locallyConstantFinsuppLinearEquiv_map_mapDomain`).
 
-When `X` is compact Hausdorff and `T` is a finite set, the left-hand side is the module of
-sections over `X` of the discrete condensed module `R[T]`. The equivalence thus identifies `R[T]`
-with the dual of the locally constant functions on `T`, which is the finite case of the
-description of `Condensed.profiniteSolid R` (informally `R[S]^solid`) on profinite sets `S`.
+When $`X` is compact Hausdorff and $`T` is a finite set, the left-hand side is the module of
+sections over $`X` of the discrete condensed module $`R[T]`. The equivalence thus identifies $`R[T]`
+with the dual of the locally constant functions on $`T`, which is the finite case of the description
+of {name (scope := "Mathlib.Condensed.Solid")}`Condensed.profiniteSolid` applied to $`R` (informally
+$`R[S]^{\mathrm{solid}}`) on profinite sets $`S`.
 -/
 
 public section
@@ -35,10 +41,11 @@ open LocallyConstant
 variable (R : Type*) [CommSemiring R] (X : Type*) [TopologicalSpace X]
   {ι κ : Type*} [TopologicalSpace ι] [DiscreteTopology ι] [Finite κ] (e : κ ≃ ι)
 
-/-- For a finite discrete space `ι` and an equivalence `e : κ ≃ ι`, locally constant maps
-`X → (κ →₀ R)` are the same as `R`-linear maps `LocallyConstant ι R →ₗ[R] LocallyConstant X R`.
-A family `φ` sends `f` to `x ↦ ∑ k, φ x k * f (e k)`; the inverse records the values of a linear
-map on the indicator functions of the points of `ι`. -/
+/-- For a finite discrete space {lean}`ι` and an equivalence $`e : \kappa \simeq \iota`, locally
+constant maps {lean}`X → (κ →₀ R)` are the same as {lean}`R`-linear maps
+{lean}`LocallyConstant ι R →ₗ[R] LocallyConstant X R`. A family $`\varphi` sends $`f` to
+$`x \mapsto \sum_k \varphi(x)(k) \cdot f(e(k))`; the inverse records the values of a linear map on
+the indicator functions of the points of {lean}`ι`. -/
 noncomputable def locallyConstantFinsuppLinearEquiv :
     LocallyConstant X (κ →₀ R) ≃ₗ[R] (LocallyConstant ι R →ₗ[R] LocallyConstant X R) where
   toFun φ :=
@@ -77,8 +84,8 @@ lemma locallyConstantFinsuppLinearEquiv_apply_apply (φ : LocallyConstant X (κ 
     locallyConstantFinsuppLinearEquiv R X e φ f = φ.map (Finsupp.linearCombination R (f ∘ e)) :=
   (rfl)
 
-/-- The `k`-th coefficient at `x` of the family corresponding to a linear map `L` is the value at
-`x` of `L` on the indicator function of the point `e k`. -/
+/-- The {lean}`k`-th coefficient at {lean}`x` of the family corresponding to a linear map {lean}`L`
+is the value at {lean}`x` of {lean}`L` on the indicator function of the point {lean}`e k`. -/
 @[simp]
 lemma locallyConstantFinsuppLinearEquiv_symm_apply_apply_apply
     (L : LocallyConstant ι R →ₗ[R] LocallyConstant X R) (x : X) (k : κ) :
@@ -86,8 +93,8 @@ lemma locallyConstantFinsuppLinearEquiv_symm_apply_apply_apply
       L (charFn R (isClopen_discrete {e k})) x :=
   (rfl)
 
-/-- `locallyConstantFinsuppLinearEquiv` is natural in `X`: pulling a family back along
-`g : X → Y` postcomposes the corresponding linear map with the pullback along `g`. -/
+/-- {name}`locallyConstantFinsuppLinearEquiv` is natural in {lean}`X`: pulling a family back along
+$`g : X \to Y` postcomposes the corresponding linear map with the pullback along {lean}`g`. -/
 lemma locallyConstantFinsuppLinearEquiv_comap {Y : Type*} [TopologicalSpace Y] (g : C(X, Y))
     (φ : LocallyConstant Y (κ →₀ R)) (f : LocallyConstant ι R) :
     locallyConstantFinsuppLinearEquiv R X e (φ.comap g) f =
@@ -95,9 +102,9 @@ lemma locallyConstantFinsuppLinearEquiv_comap {Y : Type*} [TopologicalSpace Y] (
   ext x
   simp
 
-/-- `locallyConstantFinsuppLinearEquiv` is natural in `ι`: if `h : κ → κ'` covers a continuous
-map `g : ι → ι'`, pushing the coefficients of a family forward along `h` precomposes the
-corresponding linear map with the pullback along `g`. -/
+/-- {name}`locallyConstantFinsuppLinearEquiv` is natural in {lean}`ι`: if $`h : \kappa \to \kappa'`
+covers a continuous map $`g : \iota \to \iota'`, pushing the coefficients of a family forward along
+{lean}`h` precomposes the corresponding linear map with the pullback along {lean}`g`. -/
 lemma locallyConstantFinsuppLinearEquiv_map_mapDomain {ι' κ' : Type*} [TopologicalSpace ι']
     [DiscreteTopology ι'] [Finite κ'] (e' : κ' ≃ ι') (h : κ → κ') (g : C(ι, ι'))
     (hg : ∀ k, e' (h k) = g (e k)) (φ : LocallyConstant X (κ →₀ R)) (f : LocallyConstant ι' R) :

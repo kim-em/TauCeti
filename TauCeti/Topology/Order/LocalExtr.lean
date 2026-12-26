@@ -7,26 +7,33 @@ module
 
 public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Topology.Order.LocalExtr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local extrema, sublevel and superlevel sets, and touching functions
 
-For a function into a total preorder, `x` lies in the closure of `{y | u x < u y}` exactly when
-`u` has no local maximum at `x` (`TauCeti.mem_closure_setOfPred_lt_iff_not_isLocalMax`). For a
-linearly ordered target this gives criteria for the closure and frontier of a strict superlevel
-set (`TauCeti.closure_setOfPred_lt_eq_iff` and `TauCeti.frontier_setOfPred_lt_eq_iff`).
+For a function into a total preorder, $`x` lies in the closure of $`\{y \mid u(x) < u(y)\}` exactly
+when $`u` has no local maximum at $`x`
+({forward}`TauCeti.mem_closure_setOfPred_lt_iff_not_isLocalMax`). For a linearly ordered target this
+gives criteria for the closure and frontier of a strict superlevel set
+({forward}`TauCeti.closure_setOfPred_lt_eq_iff` and
+{forward}`TauCeti.frontier_setOfPred_lt_eq_iff`).
 
 The corresponding criteria for strict sublevel sets use local minima
-(`TauCeti.mem_closure_setOfPred_gt_iff_not_isLocalMin`, `TauCeti.closure_setOfPred_gt_eq_iff` and
-`TauCeti.frontier_setOfPred_gt_eq_iff`).
+({forward}`TauCeti.mem_closure_setOfPred_gt_iff_not_isLocalMin`,
+{forward}`TauCeti.closure_setOfPred_gt_eq_iff` and {forward}`TauCeti.frontier_setOfPred_gt_eq_iff`).
 
-If `(x, s)` minimizes `q` over `K × S` and `x` lies in the interior of `K`, then `x` is a local
-minimum of `y ↦ q y (γ y)` for every local section `γ` of `S` through `s`
-(`TauCeti.isLocalMin_of_isMinOn_prod`). This is how a lower envelope `x ↦ min_{s ∈ S} q x s`,
-which is in general not differentiable, is tested by smooth functions at its minimum.
+If $`(x, s)` minimizes $`q` over $`K \times S` and $`x` lies in the interior of $`K`, then $`x` is a
+local minimum of $`y \mapsto q(y, \gamma(y))` for every local section $`\gamma` of $`S` through $`s`
+({forward}`TauCeti.isLocalMin_of_isMinOn_prod`). This is how a lower envelope
+$`x \mapsto \min_{s \in S} q x s`, which is in general not differentiable, is tested by smooth
+functions at its minimum.
 
-Upper and lower contact give local extrema of a difference. For instance, if `u ≤ φ` near `x`
-and `φ x = u x`, then `u - φ` has a local maximum at `x` (`TauCeti.isLocalMax_sub_of_eventuallyLE`).
+Upper and lower contact give local extrema of a difference. For instance, if $`u \le \varphi` near
+$`x` and $`\varphi x = u x`, then $`u - \varphi` has a local maximum at $`x`
+({forward}`TauCeti.isLocalMax_sub_of_eventuallyLE`).
 -/
 
 public section
@@ -35,8 +42,8 @@ namespace TauCeti
 
 open Set Filter Topology
 
-/-- For a function into a total preorder, values strictly above `u x` occur arbitrarily close
-to `x` exactly when `x` is not a local maximum of `u`. -/
+/-- For a function into a total preorder, values strictly above {lean}`u x` occur arbitrarily close
+to {lean}`x` exactly when {lean}`x` is not a local maximum of {lean}`u`. -/
 theorem mem_closure_setOfPred_lt_iff_not_isLocalMax {X α : Type*} [TopologicalSpace X]
     [Preorder α] [@Std.Total α (· ≤ ·)] {u : X → α} {x : X} :
     x ∈ closure {y | u x < u y} ↔ ¬ IsLocalMax u x := by
@@ -45,8 +52,8 @@ theorem mem_closure_setOfPred_lt_iff_not_isLocalMax {X α : Type*} [TopologicalS
 
 -- State the dual explicitly so both criteria take totality of ≤. The to_dual attribute
 -- would reverse the relation in the Std.Total instance as well.
-/-- For a function into a total preorder, values strictly below `u x` occur arbitrarily close
-to `x` exactly when `x` is not a local minimum of `u`. -/
+/-- For a function into a total preorder, values strictly below {lean}`u x` occur arbitrarily close
+to {lean}`x` exactly when {lean}`x` is not a local minimum of {lean}`u`. -/
 theorem mem_closure_setOfPred_gt_iff_not_isLocalMin {X α : Type*} [TopologicalSpace X]
     [Preorder α] [@Std.Total α (· ≤ ·)] {u : X → α} {x : X} :
     x ∈ closure {y | u y < u x} ↔ ¬ IsLocalMin u x := by
@@ -57,8 +64,9 @@ section LevelSets
 
 variable {X α : Type*} [TopologicalSpace X] [LinearOrder α] {u : X → α} {t : α}
 
-/-- The closure of the strict superlevel set `{x | t < u x}` is `{x | t ≤ u x}` if and only if
-`{x | t ≤ u x}` is closed and no point of the level `{x | u x = t}` is a local maximum of `u`. -/
+/-- The closure of the strict superlevel set {lean}`{x | t < u x}` is {lean}`{x | t ≤ u x}` if and
+only if {lean}`{x | t ≤ u x}` is closed and no point of the level {lean}`{x | u x = t}` is a local
+maximum of {lean}`u`. -/
 theorem closure_setOfPred_lt_eq_iff :
     closure {x | t < u x} = {x | t ≤ u x} ↔
       IsClosed {x | t ≤ u x} ∧ ∀ x, u x = t → ¬ IsLocalMax u x := by
@@ -74,8 +82,9 @@ theorem closure_setOfPred_lt_eq_iff :
     · rw [heq, mem_closure_setOfPred_lt_iff_not_isLocalMax]
       exact hmax x heq.symm
 
-/-- The closure of the strict sublevel set `{x | u x < t}` is `{x | u x ≤ t}` if and only if
-`{x | u x ≤ t}` is closed and no point of the level `{x | u x = t}` is a local minimum of `u`. -/
+/-- The closure of the strict sublevel set {lean}`{x | u x < t}` is {lean}`{x | u x ≤ t}` if and
+only if {lean}`{x | u x ≤ t}` is closed and no point of the level {lean}`{x | u x = t}` is a local
+minimum of {lean}`u`. -/
 @[to_dual existing closure_setOfPred_lt_eq_iff]
 theorem closure_setOfPred_gt_eq_iff :
     closure {x | u x < t} = {x | u x ≤ t} ↔
@@ -86,9 +95,9 @@ theorem closure_setOfPred_gt_eq_iff :
     ← mem_closure_setOfPred_gt_iff_not_isLocalMin] using
     closure_setOfPred_lt_eq_iff (u := OrderDual.toDual ∘ u) (t := OrderDual.toDual t)
 
-/-- The frontier of the strict superlevel set `{x | t < u x}` is `{x | u x = t}` if and only if
-`{x | t < u x}` is open, `{x | t ≤ u x}` is closed, and no point of the level `{x | u x = t}` is a
-local maximum of `u`. -/
+/-- The frontier of the strict superlevel set {lean}`{x | t < u x}` is {lean}`{x | u x = t}` if and
+only if {lean}`{x | t < u x}` is open, {lean}`{x | t ≤ u x}` is closed, and no point of the level
+{lean}`{x | u x = t}` is a local maximum of {lean}`u`. -/
 @[to_dual frontier_setOfPred_gt_eq_iff
 /-- The frontier of the strict sublevel set `{x | u x < t}` is `{x | u x = t}` if and only if
 `{x | u x < t}` is open, `{x | u x ≤ t}` is closed, and no point of the level `{x | u x = t}` is a
@@ -112,9 +121,9 @@ theorem frontier_setOfPred_lt_eq_iff :
 
 end LevelSets
 
-/-- **The minimum test for a lower envelope.** If `(x, s)` minimizes `q` over `K × S` and `x` lies
-in the interior of `K`, then `x` is a local minimum of `y ↦ q y (γ y)` for every local section `γ`
-of `S` through `s`. -/
+/-- *The minimum test for a lower envelope.* If $`(x, s)` minimizes {lean}`q` over $`K \times S` and
+{lean}`x` lies in the interior of {lean}`K`, then {lean}`x` is a local minimum of
+$`y \mapsto q(y, \gamma(y))` for every local section {lean}`γ` of {lean}`S` through {lean}`s`. -/
 theorem isLocalMin_of_isMinOn_prod {X ι β : Type*} [TopologicalSpace X] [Preorder β] {K : Set X}
     {S : Set ι} {q : X → ι → β} {x : X} {s : ι} {γ : X → ι} (hx : x ∈ interior K)
     (hmin : IsMinOn (fun p : X × ι ↦ q p.1 p.2) (K ×ˢ S) (x, s)) (hγx : γ x = s)
@@ -129,13 +138,13 @@ section Touching
 variable {X A : Type*} [TopologicalSpace X] [AddCommGroup A] [PartialOrder A] [IsOrderedAddMonoid A]
   {u φ : X → A} {x : X}
 
-/-- A non-strict upper contact makes `u - φ` locally maximal. -/
+/-- A non-strict upper contact makes $`u - \varphi` locally maximal. -/
 theorem isLocalMax_sub_of_eventuallyLE (hφu : φ x = u x) (hle : u ≤ᶠ[𝓝 x] φ) :
     IsLocalMax (fun y ↦ u y - φ y) x := by
   filter_upwards [hle] with y hy
   simpa only [hφu, sub_self, sub_nonpos] using hy
 
-/-- A non-strict lower contact makes `u - φ` locally minimal. -/
+/-- A non-strict lower contact makes $`u - \varphi` locally minimal. -/
 theorem isLocalMin_sub_of_eventuallyLE (hφu : φ x = u x) (hle : φ ≤ᶠ[𝓝 x] u) :
     IsLocalMin (fun y ↦ u y - φ y) x := by
   filter_upwards [hle] with y hy

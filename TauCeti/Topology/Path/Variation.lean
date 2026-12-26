@@ -10,11 +10,13 @@ import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Topology.Subpath
 public import TauCeti.Topology.Homotopy.Path
 
+set_option doc.verso true
+
 /-!
 # Total variation of paths
 
-The length of a bundled path is its existing `eVariationOn` on the unit interval. This agrees
-with the variation of `Path.extend` on the real interval `[0, 1]`, so length statements for
+The length of a bundled path is its existing {name}`eVariationOn` on the unit interval. This agrees
+with the variation of {name}`Path.extend` on the real interval $`[0, 1]`, so length statements for
 real-parameter curves apply to bundled paths as well.
 
 Binary and finite concatenations add lengths, and restriction to a subpath recovers the variation
@@ -46,7 +48,7 @@ theorem eVariationOn_extend_image (γ : Path x y) (s : Set I) :
     (fun _ _ _ _ h ↦ h)]
   exact eVariationOn.eq_of_eqOn fun t _ ↦ γ.extend_extends' t
 
-/-- The variation of a path's real extension on `[0, 1]` is its intrinsic length. -/
+/-- The variation of a path's real extension on $`[0, 1]` is its intrinsic length. -/
 @[simp]
 theorem eVariationOn_extend (γ : Path x y) :
     eVariationOn γ.extend (Icc 0 1) = eVariationOn γ univ := by

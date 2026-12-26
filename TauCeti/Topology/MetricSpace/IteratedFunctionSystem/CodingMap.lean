@@ -11,47 +11,57 @@ public import Mathlib.Topology.ContinuousMap.Compact
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.UniformSpace.CompactConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coding map of an iterated function system
 
-Let `F : TauCeti.IFS ι X` be an iterated function system with a finite index type `ι`, carrying the
-discrete topology, so that the space `ℕ → ι` of sequences of indices, with the product topology, is
-compact. A *coding map* of `F` (`TauCeti.IFS.IsCodingMap`) is a continuous map
-`π : (ℕ → ι) → X` with `π ω = F (ω 0) (π (σ ω))` for every sequence `ω`, where
-`σ ω = fun n ↦ ω (n + 1)` is the shifted sequence; equivalently, `π ∘ Stream'.cons i = F i ∘ π`
-for every index `i` (`TauCeti.IFS.IsCodingMap.apply_cons`, `TauCeti.IFS.IsCodingMap.comp_cons`).
-Iterating the equation, `π ω = f_(ω|n) (π (σⁿ ω))`, where `ω|n` is the word
-`[ω 0, …, ω (n - 1)]` and `f_w` is `F.wordMap w` (`TauCeti.IFS.IsCodingMap.apply_eq_wordMap`).
+Let $`F`, a {name}`TauCeti.IFS` over $`\iota` and $`X`, be an iterated function system with a finite
+index type $`\iota`, carrying the discrete topology, so that the space $`\mathbb{N} \to \iota` of
+sequences of indices, with the product topology, is compact. A _coding map_ of $`F`
+({forward}`TauCeti.IFS.IsCodingMap`) is a continuous map $`\pi : (\mathbb{N} \to \iota) \to X` with
+$`\pi(\omega) = F(\omega(0))(\pi(\sigma(\omega)))` for every sequence $`\omega`, where
+$`\sigma(\omega) = (n \mapsto \omega(n + 1))` is the shifted sequence; equivalently,
+$`\pi \circ \operatorname{cons}(i) = F(i) \circ \pi`, with $`\operatorname{cons}` the map
+{name}`Stream'.cons` for every index $`i` ({forward}`TauCeti.IFS.IsCodingMap.apply_cons`,
+{forward}`TauCeti.IFS.IsCodingMap.comp_cons`). Iterating the equation,
+$`\pi(\omega) = f_{\omega|n}(\pi(\sigma^n(\omega)))`, where $`\omega|n` is the word
+$`[\omega 0, \ldots, \omega (n - 1)]` and $`f_w` is {name}`TauCeti.IFS.wordMap` of $`F` applied to
+$`w` ({forward}`TauCeti.IFS.IsCodingMap.apply_eq_wordMap`).
 
 The main results are these.
 
 * A system has at most one coding map, in every metric space
-  (`TauCeti.IFS.IsCodingMap.unique`): the supremum distance between two coding maps is at most the
-  largest ratio times itself.
+  ({forward}`TauCeti.IFS.IsCodingMap.unique`): the supremum distance between two coding maps is at
+  most the largest ratio times itself.
 * On a nonempty complete metric space there is exactly one coding map
-  (`TauCeti.IFS.existsUnique_isCodingMap`), the map `F.codingMap`: it is the fixed point of the
-  operator `g ↦ (ω ↦ F (ω 0) (g (σ ω)))` on the complete metric space `C(ℕ → ι, X)`, a contraction
-  with constant the largest ratio.
+  ({forward}`TauCeti.IFS.existsUnique_isCodingMap`), the map {forward}`TauCeti.IFS.codingMap` of
+  $`F`: it is the fixed point of the operator
+  $`g \mapsto (\omega \mapsto F(\omega(0))(g(\sigma(\omega))))` on the complete metric space
+  $`C(\mathbb{N} \to \iota, X)`, a contraction with constant the largest ratio.
 * A system with an attractor has a coding map, with no completeness assumption
-  (`TauCeti.IFS.IsAttractor.exists_isCodingMap`): the attractor is compact, hence complete, and
-  invariant, and the coding map of the restricted system on it is a coding map of `F`.
-* The range of a coding map is the attractor (`TauCeti.IFS.IsCodingMap.range_eq`): it is a
+  ({forward}`TauCeti.IFS.IsAttractor.exists_isCodingMap`): the attractor is compact, hence complete,
+  and invariant, and the coding map of the restricted system on it is a coding map of $`F`.
+* The range of a coding map is the attractor ({forward}`TauCeti.IFS.IsCodingMap.range_eq`): it is a
   nonempty compact invariant set. More precisely, a coding map sends the cylinder of sequences
-  beginning with `ω|n` onto `f_(ω|n)(K)` (`TauCeti.IFS.IsCodingMap.image_cylinder`), and
-  `{π ω} = ⋂ n, f_(ω|n)(K)` (`TauCeti.IFS.IsCodingMap.iInter_wordMap_image`).
-* `π ω` is the limit of `f_(ω|n)(x)` for every point `x`
-  (`TauCeti.IFS.IsCodingMap.tendsto_wordMap`), and two sequences agreeing in their first `n` terms
-  have images at distance at most `diam K · (max rᵢ)ⁿ`
-  (`TauCeti.IFS.IsCodingMap.dist_le_of_mem_cylinder`).
-* A coding map is injective exactly when the images `F i '' K` of the attractor are pairwise
-  disjoint and every map is injective on `K` (`TauCeti.IFS.IsCodingMap.injective_iff`).
+  beginning with $`\omega|n` onto $`f_{\omega|n}(K)`
+  ({forward}`TauCeti.IFS.IsCodingMap.image_cylinder`), and
+  $`\{\pi(\omega)\} = \bigcap_n f_{\omega|n}(K)`
+  ({forward}`TauCeti.IFS.IsCodingMap.iInter_wordMap_image`).
+* $`\pi \omega` is the limit of $`f_{\omega|n}(x)` for every point $`x`
+  ({forward}`TauCeti.IFS.IsCodingMap.tendsto_wordMap`), and two sequences agreeing in their first
+  $`n` terms have images at distance at most $`\operatorname{diam} K \cdot (\max r_i)^n`
+  ({forward}`TauCeti.IFS.IsCodingMap.dist_le_of_mem_cylinder`).
+* A coding map is injective exactly when the images $`F(i)(K)` of the attractor are pairwise
+  disjoint and every map is injective on $`K` ({forward}`TauCeti.IFS.IsCodingMap.injective_iff`).
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   section 3.1(3), items (iii) to (vii).
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, proof of Theorem 2.1.1.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, proof of Theorem 2.1.1.
 -/
 
 public section
@@ -67,7 +77,7 @@ section Ratio
 
 variable (F : IFS ι X)
 
-/-- The ratio of the word of the first `n` terms of a sequence is at most `(max rᵢ)ⁿ`. -/
+/-- The ratio of the word of the first {lean}`n` terms of a sequence is at most $`(\max r_i)^n`. -/
 private theorem coe_wordRatio_ofFn_le (ω : ℕ → ι) (n : ℕ) :
     (F.wordRatio (List.ofFn fun k : Fin n ↦ ω k) : ℝ) ≤ F.maxRatio ^ n := by
   simpa using NNReal.coe_le_coe.2 (F.wordRatio_le_maxRatio_pow (List.ofFn fun k : Fin n ↦ ω k))
@@ -76,8 +86,9 @@ end Ratio
 
 variable [TopologicalSpace ι] (F : IFS ι X)
 
-/-- A coding map of an iterated function system `F`: a continuous map `π : (ℕ → ι) → X` with
-`π ω = F (ω 0) (π (fun n ↦ ω (n + 1)))` for every sequence `ω` of indices. -/
+/-- A coding map of an iterated function system {lean}`F`: a continuous map
+$`\pi : (\mathbb{N} \to \iota) \to X` with {lean}`∀ ω, π ω = F (ω 0) (π (fun n ↦ ω (n + 1)))` for
+every sequence $`\omega` of indices. -/
 structure IsCodingMap (π : (ℕ → ι) → X) : Prop where
   /-- A coding map is continuous. -/
   continuous : Continuous π
@@ -94,8 +105,8 @@ namespace IsCodingMap
 
 variable {π : (ℕ → ι) → X}
 
-/-- Iterating the coding equation: `π ω = f_(ω|n) (π (σⁿ ω))`, where `ω|n` is the word of the first
-`n` terms of `ω`. -/
+/-- Iterating the coding equation: $`\pi(\omega) = f_{\omega|n}(\pi(\sigma^n(\omega)))`, where
+$`\omega|n` is the word of the first {lean}`n` terms of {lean}`ω`. -/
 theorem apply_eq_wordMap (hπ : F.IsCodingMap π) (ω : ℕ → ι) (n : ℕ) :
     π ω = F.wordMap (List.ofFn fun k : Fin n ↦ ω k) (π fun m ↦ ω (m + n)) := by
   induction n generalizing ω with
@@ -104,13 +115,13 @@ theorem apply_eq_wordMap (hπ : F.IsCodingMap π) (ω : ℕ → ι) (n : ℕ) :
     rw [hπ.apply_eq ω, ih, List.ofFn_succ, wordMap_cons]
     simp [add_assoc]
 
-/-- A coding map sends the sequence `i` followed by `η` to `F i (π η)`. -/
+/-- A coding map sends the sequence {lean}`i` followed by {lean}`η` to {lean}`F i (π η)`. -/
 theorem apply_cons (hπ : F.IsCodingMap π) (i : ι) (η : ℕ → ι) :
     π (Stream'.cons i η) = F i (π η) :=
   -- `Stream'.cons i η` has first term `i` and shift `η` by definition
   hπ.apply_eq _
 
-/-- The coding equation in composition form: `π ∘ Stream'.cons i = F i ∘ π`. -/
+/-- The coding equation in composition form: {lean}`π ∘ Stream'.cons i = F i ∘ π`. -/
 theorem comp_cons (hπ : F.IsCodingMap π) (i : ι) : π ∘ Stream'.cons i = F i ∘ π :=
   funext (hπ.apply_cons i)
 
@@ -134,8 +145,8 @@ section Operator
 
 variable (F) [DiscreteTopology ι]
 
-/-- The operator `g ↦ (ω ↦ F (ω 0) (g (σ ω)))` on continuous maps `(ℕ → ι) → X`, whose fixed points
-are the coding maps. -/
+/-- The operator $`g \mapsto (\omega \mapsto F(\omega(0))(g(\sigma(\omega))))` on continuous maps
+$`(\mathbb{N} \to \iota) \to X`, whose fixed points are the coding maps. -/
 private def codingStep (g : C(ℕ → ι, X)) : C(ℕ → ι, X) where
   toFun ω := F (ω 0) (g fun n ↦ ω (n + 1))
   continuous_toFun :=
@@ -149,8 +160,8 @@ private theorem codingStep_apply (g : C(ℕ → ι, X)) (ω : ℕ → ι) :
 
 variable [Finite ι]
 
-/-- The operator `g ↦ (ω ↦ F (ω 0) (g (σ ω)))` contracts the supremum distance by the largest
-ratio. -/
+/-- The operator $`g \mapsto (\omega \mapsto F(\omega(0))(g(\sigma(\omega))))` contracts the
+supremum distance by the largest ratio. -/
 private theorem contractingWith_codingStep : ContractingWith F.maxRatio F.codingStep := by
   refine ⟨F.maxRatio_lt_one, LipschitzWith.of_dist_le_mul fun g h ↦ ?_⟩
   refine (ContinuousMap.dist_le (by positivity)).2 fun ω ↦ ?_
@@ -188,7 +199,8 @@ section Complete
 variable (F) [CompleteSpace X] [Nonempty X]
 
 /-- The coding map of an iterated function system with a finite index type on a nonempty complete
-metric space: the unique continuous map `π : (ℕ → ι) → X` with `π ω = F (ω 0) (π (σ ω))`. -/
+metric space: the unique continuous map $`\pi : (\mathbb{N} \to \iota) \to X` with
+$`\pi(\omega) = F(\omega(0))(\pi(\sigma(\omega)))`. -/
 noncomputable def codingMap : (ℕ → ι) → X :=
   -- a point of `X` makes `C(ℕ → ι, X)` nonempty, as the contraction mapping theorem requires
   have : Inhabited X := Classical.inhabited_of_nonempty ‹_›
@@ -205,13 +217,14 @@ theorem codingMap_apply (ω : ℕ → ι) :
     F.codingMap ω = F (ω 0) (F.codingMap fun n ↦ ω (n + 1)) :=
   F.isCodingMap_codingMap.apply_eq ω
 
-/-- The coding map sends the sequence `i` followed by `η` to `F i (F.codingMap η)`. -/
+/-- The coding map sends the sequence {lean}`i` followed by {lean}`η` to
+{lean}`F i (F.codingMap η)`. -/
 @[simp]
 theorem codingMap_cons (i : ι) (η : ℕ → ι) :
     F.codingMap (Stream'.cons i η) = F i (F.codingMap η) :=
   F.isCodingMap_codingMap.apply_cons i η
 
-/-- The coding equation of `F.codingMap` in composition form. -/
+/-- The coding equation of {lean}`F.codingMap` in composition form. -/
 theorem codingMap_comp_cons (i : ι) : F.codingMap ∘ Stream'.cons i = F i ∘ F.codingMap :=
   F.isCodingMap_codingMap.comp_cons i
 
@@ -222,9 +235,10 @@ theorem IsCodingMap.eq_codingMap {π : (ℕ → ι) → X} (hπ : F.IsCodingMap 
 theorem isCodingMap_iff_eq_codingMap {π : (ℕ → ι) → X} : F.IsCodingMap π ↔ π = F.codingMap :=
   ⟨IsCodingMap.eq_codingMap, fun h ↦ h ▸ F.isCodingMap_codingMap⟩
 
-/-- **The coding map.** An iterated function system with a finite index type on a nonempty complete
-metric space has exactly one continuous map `π : (ℕ → ι) → X` with `π ω = F (ω 0) (π (σ ω))` for
-every `ω` (Hutchinson 1981, 3.1(3)(iii); Bishop and Peres, proof of Theorem 2.1.1). -/
+/-- *The coding map.* An iterated function system with a finite index type on a nonempty complete
+metric space has exactly one continuous map $`\pi : (\mathbb{N} \to \iota) \to X` with
+$`\pi(\omega) = F(\omega(0))(\pi(\sigma(\omega)))` for every $`\omega` (Hutchinson 1981,
+3.1(3)(iii); Bishop and Peres, proof of Theorem 2.1.1). -/
 theorem existsUnique_isCodingMap : ∃! π : (ℕ → ι) → X, F.IsCodingMap π :=
   ⟨F.codingMap, F.isCodingMap_codingMap, fun _ hπ ↦ hπ.eq_codingMap⟩
 
@@ -249,7 +263,7 @@ namespace IsCodingMap
 
 variable {π : (ℕ → ι) → X} {K : Set X}
 
-/-- **The range of a coding map is the attractor** (Hutchinson 1981, 3.1(3)(vii)): it is compact,
+/-- *The range of a coding map is the attractor* (Hutchinson 1981, 3.1(3)(vii)): it is compact,
 nonempty and invariant, and an attractor is unique. -/
 theorem range_eq (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) : range π = K := by
   have := hK.nonempty_index
@@ -259,8 +273,8 @@ theorem range_eq (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) : range π = K 
 theorem apply_mem (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) (ω : ℕ → ι) : π ω ∈ K :=
   hπ.range_eq hK ▸ mem_range_self ω
 
-/-- A coding map sends the cylinder of sequences beginning with the word `ω|n` onto the image of the
-attractor under that word (Hutchinson 1981, 3.1(3)(vi)). -/
+/-- A coding map sends the cylinder of sequences beginning with the word $`\omega|n` onto the image
+of the attractor under that word (Hutchinson 1981, 3.1(3)(vi)). -/
 theorem image_cylinder (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) (ω : ℕ → ι) (n : ℕ) :
     π '' cylinder ω n = F.wordMap (List.ofFn fun k : Fin n ↦ ω k) '' K := by
   refine Subset.antisymm ?_ ?_
@@ -277,8 +291,8 @@ theorem image_cylinder (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) (ω : ℕ
     ext m
     simpa [add_comm] using prependWord_apply_length_add (List.ofFn fun k : Fin n ↦ ω k) η m
 
-/-- Two sequences agreeing in their first `n` terms have images at distance at most
-`(max rᵢ)ⁿ · diam K` under a coding map. -/
+/-- Two sequences agreeing in their first {lean}`n` terms have images at distance at most
+$`(\max r_i)^n \cdot \operatorname{diam} K` under a coding map. -/
 theorem dist_le_of_mem_cylinder (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) {ω ω' : ℕ → ι}
     {n : ℕ} (h : ω' ∈ cylinder ω n) :
     dist (π ω) (π ω') ≤ F.maxRatio ^ n * diam K := by
@@ -290,7 +304,7 @@ theorem dist_le_of_mem_cylinder (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) 
   exact (hK.diam_wordMap_image_le w).trans
     (mul_le_mul_of_nonneg_right (F.coe_wordRatio_ofFn_le ω n) diam_nonneg)
 
-/-- `π ω` is the limit of the points `f_(ω|n)(x)`, for every starting point `x`
+/-- {lean}`π ω` is the limit of the points $`f_{\omega|n}(x)`, for every starting point {lean}`x`
 (Hutchinson 1981, 3.1(3)(iii)). -/
 theorem tendsto_wordMap (hπ : F.IsCodingMap π) (ω : ℕ → ι) (x : X) :
     Tendsto (fun n ↦ F.wordMap (List.ofFn fun k : Fin n ↦ ω k) x) atTop (𝓝 (π ω)) := by
@@ -305,8 +319,8 @@ theorem tendsto_wordMap (hπ : F.IsCodingMap π) (ω : ℕ → ι) (x : X) :
     _ ≤ F.maxRatio ^ n * r := mul_le_mul (F.coe_wordRatio_ofFn_le ω n)
         (mem_closedBall'.1 (hr (mem_range_self _))) dist_nonneg (by positivity)
 
-/-- The point `π ω` is the intersection of the images of the attractor under the words `ω|n`
-(Hutchinson 1981, 3.1(3)(iii)). -/
+/-- The point {lean}`π ω` is the intersection of the images of the attractor under the words
+$`\omega|n` (Hutchinson 1981, 3.1(3)(iii)). -/
 theorem iInter_wordMap_image (hπ : F.IsCodingMap π) (hK : F.IsAttractor K) (ω : ℕ → ι) :
     ⋂ n, F.wordMap (List.ofFn fun k : Fin n ↦ ω k) '' K = {π ω} := by
   refine Subset.antisymm (fun y hy ↦ ?_) (singleton_subset_iff.2 (mem_iInter.2 fun n ↦

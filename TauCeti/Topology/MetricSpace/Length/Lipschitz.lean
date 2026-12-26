@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Topology.MetricSpace.Length
 import TauCeti.Topology.MetricSpace.Arclength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz paths in length spaces
 
-In a length space, two points at distance less than `r` are joined by a path on the unit interval
-that is `r`-Lipschitz (`TauCeti.IsLengthSpace.exists_lipschitz_path`). The length space provides a
-joining curve of length `L < r`, and its arclength factorization
-`BoundedVariationOn.exists_arclength_factorization` reparametrizes it at constant speed `L`
-on `[0, 1]`.
+In a length space, two points at distance less than $`r` are joined by a path on the unit interval
+that is $`r`-Lipschitz ({forward}`TauCeti.IsLengthSpace.exists_lipschitz_path`). The length space
+provides a joining curve of length $`L < r`, and its arclength factorization
+{name}`BoundedVariationOn.exists_arclength_factorization` reparametrizes it at constant speed $`L`
+on $`[0, 1]`.
 
-These paths split distances approximately (`TauCeti.IsLengthSpace.exists_dist_le_of_dist_le_add`):
-a point within `s + t` of `p` is within `t + ε` of a point within `s` of `p`, for nonnegative
-`s` and `t` and positive `ε`. This is an input for compactness of complete balls.
+These paths split distances approximately
+({forward}`TauCeti.IsLengthSpace.exists_dist_le_of_dist_le_add`): a point within $`s + t` of $`p` is
+within $`t + \varepsilon` of a point within $`s` of $`p`, for nonnegative $`s` and $`t` and positive
+$`\varepsilon`. This is an input for compactness of complete balls.
 
 Such uniformly Lipschitz paths form compact families in a proper space, which is how minimizing
 paths are obtained as limits of nearly minimizing ones.
 
 ## References
 
-* D. Burago, Y. Burago, and S. Ivanov, *A Course in Metric Geometry*, AMS, 2001, Section 2.5.
-* Riccardo Brasca, *ColdingMinicozziTheory*,
+* D. Burago, Y. Burago, and S. Ivanov, _A Course in Metric Geometry_, AMS, 2001, Section 2.5.
+* Riccardo Brasca, _ColdingMinicozziTheory_,
   [complete-ball proof](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/afd6c6c8).
 -/
 
@@ -40,8 +44,8 @@ namespace TauCeti
 
 variable {X : Type*} [MetricSpace X]
 
-/-- In a length space, two points at distance less than `r` are joined by an `r`-Lipschitz path on
-the unit interval. -/
+/-- In a length space, two points at distance less than {lean}`r` are joined by an
+{lean}`r`-Lipschitz path on the unit interval. -/
 theorem IsLengthSpace.exists_lipschitz_path [IsLengthSpace X] {x y : X} {r : ℝ}
     (hr : dist x y < r) :
     ∃ f : C(I, X), f 0 = x ∧ f 1 = y ∧ LipschitzWith r.toNNReal f := by
@@ -69,8 +73,8 @@ theorem IsLengthSpace.exists_lipschitz_path [IsLengthSpace X] {x y : X} {r : ℝ
       variationOnFromTo.eq_of_le _ _ zero_le_one, inter_self, hγ.target, mul_one] using
       hfactor (right_mem_Icc.2 zero_le_one)
 
-/-- In a length space, a point at distance at most `s + t` from `p` lies within `t + ε` of a
-point at distance at most `s` from `p`. -/
+/-- In a length space, a point at distance at most $`s + t` from {lean}`p` lies within
+$`t + \varepsilon` of a point at distance at most {lean}`s` from {lean}`p`. -/
 theorem IsLengthSpace.exists_dist_le_of_dist_le_add [IsLengthSpace X] {p x : X} {s t ε : ℝ}
     (hs : 0 ≤ s) (ht : 0 ≤ t) (hε : 0 < ε) (hx : dist p x ≤ s + t) :
     ∃ y, dist p y ≤ s ∧ dist y x ≤ t + ε := by

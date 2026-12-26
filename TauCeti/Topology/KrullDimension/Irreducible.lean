@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Topology.KrullDimension
 public import TauCeti.Order.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of closed subsets containing no irreducible component
 
-If `Y` is an irreducible topological space and `Z ⊆ Y` is a closed subset different from `Y`,
-then `topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. Every chain of irreducible closed
-subsets of `Z` is a chain of irreducible closed subsets of `Y` whose members lie in `Z`, and the
-whole space `Y`, which is irreducible and closed, strictly contains all of them, so it extends
-the chain by one. When the Krull dimension of `Z` is finite this is the strict inequality
-`topologicalKrullDim Z < topologicalKrullDim Y`; this holds in particular when the Krull
-dimension of `Y` is finite.
+If $`Y` is an irreducible topological space and $`Z \subseteq Y` is a closed subset different from
+$`Y`, then $`\operatorname{topologicalKrullDim}(Z) + 1 \le \operatorname{topologicalKrullDim}(Y)`.
+Every chain of irreducible closed subsets of $`Z` is a chain of irreducible closed subsets of $`Y`
+whose members lie in $`Z`, and the whole space $`Y`, which is irreducible and closed, strictly
+contains all of them, so it extends the chain by one. When the Krull dimension of $`Z` is finite
+this is the strict inequality
+$`\operatorname{topologicalKrullDim}(Z) < \operatorname{topologicalKrullDim}(Y)`; this holds in
+particular when the Krull dimension of $`Y` is finite.
 
-The argument only uses that the closure of the image of `Z` is not all of `Y`, so it is stated
-for an inducing map `f : X → Y` with non-dense range. The set-level form concerns a closed subset
-`Z` of an ambient space strictly contained in an irreducible subset `Y`. Irreducibility of `Y` is
-not needed either: for an arbitrary space `Y`, it is enough that the closure of the range of `f`
-contain no irreducible component of `Y`, since the closure of the image of the last member of a
+The argument only uses that the closure of the image of $`Z` is not all of $`Y`, so it is stated
+for an inducing map $`f : X \to Y` with non-dense range. The set-level form concerns a closed subset
+$`Z` of an ambient space strictly contained in an irreducible subset $`Y`. Irreducibility of $`Y` is
+not needed either: for an arbitrary space $`Y`, it is enough that the closure of the range of $`f`
+contain no irreducible component of $`Y`, since the closure of the image of the last member of a
 chain lies in some irreducible component, which then extends the chain. This is the form that
 applies to a closed subset of a reducible space containing no generic point of an irreducible
 component, such as the centre of a modification of a locally Noetherian scheme. A nowhere dense
@@ -32,35 +36,37 @@ nowhere dense. On a quasi-sober space the condition can be checked pointwise: a 
 contains no irreducible component as soon as each of its points is a specialization of a point
 outside it.
 
-In the other extreme, an irreducible `T₀` space has Krull dimension zero exactly when it has at
+In the other extreme, an irreducible $`T_0` space has Krull dimension zero exactly when it has at
 most one point: in dimension zero the closure of every point is a maximal irreducible closed
-subset, hence the whole space, and in a `T₀` space two points with the same closure coincide.
+subset, hence the whole space, and in a $`T_0` space two points with the same closure coincide.
 
 ## Main declarations
 
-* `Topology.IsInducing.topologicalKrullDim_add_one_le_of_forall_not_subset`: if `f : X → Y` is
-  inducing and no irreducible component of `Y` lies in the closure of its range, then
-  `topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`.
-* `Topology.IsInducing.topologicalKrullDim_add_one_le`: if `f : X → Y` is inducing with
-  non-dense range and `Y` is irreducible, then `topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`.
-* `Topology.IsInducing.topologicalKrullDim_lt`: the strict inequality for such a map, when the
-  Krull dimension of the source is finite.
-* `IsClosed.topologicalKrullDim_add_one_le`: a proper closed subset `Z` of an
-  irreducible space `Y` satisfies `topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`.
-* `IsClosed.topologicalKrullDim_lt`: the strict inequality, when the Krull dimension
-  of `Z` is finite.
-* `IsIrreducible.topologicalKrullDim_add_one_le`, `IsIrreducible.topologicalKrullDim_lt`: the
-  same statements for a closed subset strictly contained in an irreducible subset of an ambient
-  space.
-* `IsClosed.topologicalKrullDim_add_one_le_of_forall_exists_specializes`: a closed subset `Z` of
-  a quasi-sober space `Y` each of whose points has a generalization outside `Z` satisfies
-  `topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`.
-* `TauCeti.topologicalKrullDim_eq_zero_iff_subsingleton`: an irreducible `T₀` space has Krull
-  dimension zero if and only if it is a subsingleton.
+* {forward}`Topology.IsInducing.topologicalKrullDim_add_one_le_of_forall_not_subset`: if
+  $`f : X \to Y` is inducing and no irreducible component of $`Y` lies in the closure of its range,
+  then $`\operatorname{topologicalKrullDim}(X) + 1 \le \operatorname{topologicalKrullDim}(Y)`.
+* {forward}`Topology.IsInducing.topologicalKrullDim_add_one_le`: if $`f : X \to Y` is inducing with
+  non-dense range and $`Y` is irreducible, then
+  $`\operatorname{topologicalKrullDim}(X) + 1 \le \operatorname{topologicalKrullDim}(Y)`.
+* {forward}`Topology.IsInducing.topologicalKrullDim_lt`: the strict inequality for such a map, when
+  the Krull dimension of the source is finite.
+* {forward}`IsClosed.topologicalKrullDim_add_one_le`: a proper closed subset $`Z` of an irreducible
+  space $`Y` satisfies
+  $`\operatorname{topologicalKrullDim}(Z) + 1 \le \operatorname{topologicalKrullDim}(Y)`.
+* {forward}`IsClosed.topologicalKrullDim_lt`: the strict inequality, when the Krull dimension
+  of $`Z` is finite.
+* {forward}`IsIrreducible.topologicalKrullDim_add_one_le`,
+  {forward}`IsIrreducible.topologicalKrullDim_lt`: the same statements for a closed subset strictly
+  contained in an irreducible subset of an ambient space.
+* {forward}`IsClosed.topologicalKrullDim_add_one_le_of_forall_exists_specializes`: a closed subset
+  $`Z` of a quasi-sober space $`Y` each of whose points has a generalization outside $`Z` satisfies
+  $`\operatorname{topologicalKrullDim}(Z) + 1 \le \operatorname{topologicalKrullDim}(Y)`.
+* {forward}`TauCeti.topologicalKrullDim_eq_zero_iff_subsingleton`: an irreducible $`T_0` space has
+  Krull dimension zero if and only if it is a subsingleton.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter I, Exercise 1.10(d).
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter I, Exercise 1.10(d).
 -/
 
 public section
@@ -71,10 +77,10 @@ namespace Topology.IsInducing
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- If `f : X → Y` is inducing and the closure of its range contains no irreducible component of
-`Y`, then `topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`: the closure of the image of an
-irreducible closed subset of `X` lies in an irreducible component of `Y`, which is strictly
-larger. -/
+/-- If $`f : X \to Y` is inducing and the closure of its range contains no irreducible component of
+{lean}`Y`, then {lean}`topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`: the closure of the image
+of an irreducible closed subset of {lean}`X` lies in an irreducible component of {lean}`Y`, which is
+strictly larger. -/
 theorem topologicalKrullDim_add_one_le_of_forall_not_subset {f : X → Y} (hf : IsInducing f)
     (hf' : ∀ C ∈ irreducibleComponents Y, ¬C ⊆ closure (range f)) :
     topologicalKrullDim X + 1 ≤ topologicalKrullDim Y := by
@@ -88,8 +94,8 @@ theorem topologicalKrullDim_add_one_le_of_forall_not_subset {f : X → Y} (hf : 
   rw [IrreducibleCloseds.coe_mk, IrreducibleCloseds.coe_map] at hCT
   exact hf' C hC (hCT.trans (closure_mono (image_subset_range f T)))
 
-/-- If `f : X → Y` is inducing with non-dense range and `Y` is irreducible, then
-`topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`. -/
+/-- If $`f : X \to Y` is inducing with non-dense range and {lean}`Y` is irreducible, then
+{lean}`topologicalKrullDim X + 1 ≤ topologicalKrullDim Y`. -/
 theorem topologicalKrullDim_add_one_le [IrreducibleSpace Y] {f : X → Y} (hf : IsInducing f)
     (hf' : ¬DenseRange f) : topologicalKrullDim X + 1 ≤ topologicalKrullDim Y := by
   refine hf.topologicalKrullDim_add_one_le_of_forall_not_subset fun C hC hCf ↦ hf' ?_
@@ -97,8 +103,8 @@ theorem topologicalKrullDim_add_one_le [IrreducibleSpace Y] {f : X → Y} (hf : 
   rw [DenseRange, dense_iff_closure_eq, ← univ_subset_iff, ← hC]
   exact hCf
 
-/-- If `f : X → Y` is inducing with non-dense range, `Y` is irreducible and `X` has finite
-Krull dimension, then `topologicalKrullDim X < topologicalKrullDim Y`. -/
+/-- If $`f : X \to Y` is inducing with non-dense range, {lean}`Y` is irreducible and {lean}`X` has
+finite Krull dimension, then {lean}`topologicalKrullDim X < topologicalKrullDim Y`. -/
 theorem topologicalKrullDim_lt [IrreducibleSpace Y] {f : X → Y} (hf : IsInducing f)
     (hf' : ¬DenseRange f) (hX : topologicalKrullDim X ≠ ⊤) :
     topologicalKrullDim X < topologicalKrullDim Y := by
@@ -118,15 +124,15 @@ namespace IsClosed
 
 variable {Y : Type*} [TopologicalSpace Y] [IrreducibleSpace Y] {Z : Set Y}
 
-/-- A proper closed subset `Z` of an irreducible space `Y` satisfies
-`topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. -/
+/-- A proper closed subset {lean}`Z` of an irreducible space {lean}`Y` satisfies
+{lean}`topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. -/
 theorem topologicalKrullDim_add_one_le (hZ : IsClosed Z) (hZY : Z ≠ univ) :
     topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y :=
   IsInducing.subtypeVal.topologicalKrullDim_add_one_le fun h ↦
     hZY <| hZ.closure_eq ▸ dense_iff_closure_eq.mp (denseRange_subtypeVal.mp h)
 
-/-- A proper closed subset `Z` of an irreducible space `Y` has strictly smaller Krull dimension
-than `Y`, provided the Krull dimension of `Z` is finite. -/
+/-- A proper closed subset {lean}`Z` of an irreducible space {lean}`Y` has strictly smaller Krull
+dimension than {lean}`Y`, provided the Krull dimension of {lean}`Z` is finite. -/
 theorem topologicalKrullDim_lt (hZ : IsClosed Z) (hZY : Z ≠ univ)
     (hZd : topologicalKrullDim Z ≠ ⊤) : topologicalKrullDim Z < topologicalKrullDim Y :=
   IsInducing.subtypeVal.topologicalKrullDim_lt (fun h ↦
@@ -138,17 +144,18 @@ namespace IsIrreducible
 
 variable {X : Type*} [TopologicalSpace X] {Y Z : Set X}
 
-/-- A closed subset `Z` of a topological space strictly contained in an irreducible subset `Y`
-satisfies `topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. The set `Y` need not be closed. -/
+/-- A closed subset {lean}`Z` of a topological space strictly contained in an irreducible subset
+{lean}`Y` satisfies {lean}`topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. The set {lean}`Y`
+need not be closed. -/
 theorem topologicalKrullDim_add_one_le (hY : IsIrreducible Y) (hZ : IsClosed Z) (hZY : Z ⊂ Y) :
     topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y :=
   haveI := Subtype.irreducibleSpace hY
   (IsEmbedding.inclusion hZY.subset).isInducing.topologicalKrullDim_add_one_le fun h ↦
     hZY.not_subset <| hZ.closure_eq ▸ (denseRange_inclusion_iff _).mp h
 
-/-- A closed subset `Z` of a topological space strictly contained in an irreducible subset `Y`
-has strictly smaller Krull dimension than `Y`, provided the Krull dimension of `Z` is finite. The
-set `Y` need not be closed. -/
+/-- A closed subset {lean}`Z` of a topological space strictly contained in an irreducible subset
+{lean}`Y` has strictly smaller Krull dimension than {lean}`Y`, provided the Krull dimension of
+{lean}`Z` is finite. The set {lean}`Y` need not be closed. -/
 theorem topologicalKrullDim_lt (hY : IsIrreducible Y) (hZ : IsClosed Z) (hZY : Z ⊂ Y)
     (hZd : topologicalKrullDim Z ≠ ⊤) : topologicalKrullDim Z < topologicalKrullDim Y :=
   haveI := Subtype.irreducibleSpace hY
@@ -161,10 +168,11 @@ namespace IsClosed
 
 variable {Y : Type*} [TopologicalSpace Y] [QuasiSober Y] {Z : Set Y}
 
-/-- A closed subset `Z` of a quasi-sober space `Y` each of whose points is a specialization of a
-point outside `Z` satisfies `topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. Such a `Z`
-contains no irreducible component of `Y`: the generic point of a component inside `Z` would
-have a generalization outside `Z`, whose closure is a strictly larger irreducible set. -/
+/-- A closed subset {lean}`Z` of a quasi-sober space {lean}`Y` each of whose points is a
+specialization of a point outside {lean}`Z` satisfies
+{lean}`topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y`. Such a {lean}`Z` contains no irreducible
+component of {lean}`Y`: the generic point of a component inside {lean}`Z` would have a
+generalization outside {lean}`Z`, whose closure is a strictly larger irreducible set. -/
 theorem topologicalKrullDim_add_one_le_of_forall_exists_specializes (hZ : IsClosed Z)
     (h : ∀ z ∈ Z, ∃ y ∉ Z, y ⤳ z) : topologicalKrullDim Z + 1 ≤ topologicalKrullDim Y := by
   refine IsInducing.subtypeVal.topologicalKrullDim_add_one_le_of_forall_not_subset
@@ -183,7 +191,7 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [IrreducibleSpace X]
 
-/-- An irreducible `T₀` space has Krull dimension zero if and only if it has at most one point. -/
+/-- An irreducible $`T_0` space has Krull dimension zero if and only if it has at most one point. -/
 theorem topologicalKrullDim_eq_zero_iff_subsingleton [T0Space X] :
     topologicalKrullDim X = 0 ↔ Subsingleton X := by
   let top : IrreducibleCloseds X := ⟨univ, IrreducibleSpace.isIrreducible_univ X, isClosed_univ⟩

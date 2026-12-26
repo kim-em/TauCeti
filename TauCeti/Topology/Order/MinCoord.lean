@@ -8,11 +8,14 @@ module
 public import Mathlib.Topology.Order.Lattice
 public import TauCeti.Order.MinCoord
 
+set_option doc.verso true
+
 /-!
 # Continuity of the smallest and the largest coordinate
 
-For a nonempty finite type `ι` and a linear order `α` with closed order relation, the smallest and
-the largest coordinate `TauCeti.minCoord`, `TauCeti.maxCoord : (ι → α) → α` are continuous.
+For a nonempty finite type $`\iota` and a linear order $`\alpha` with closed order relation, the
+smallest and the largest coordinate {name}`TauCeti.minCoord`, {name}`TauCeti.maxCoord`, as functions
+$`(\iota \to \alpha) \to \alpha`, are continuous.
 -/
 
 public section

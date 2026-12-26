@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Topology.Order.Cadlag
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform limits of càdlàg functions
 
-The main declarations are `TendstoLocallyUniformly.isCadlag` and its càglàd counterpart
-`TendstoLocallyUniformly.isCaglad`: a locally uniform limit of functions which are frequently
-càdlàg (respectively, càglàd) along the convergence filter is càdlàg (respectively, càglàd).
-Right continuity follows from uniform convergence on the strict right-neighborhood filter.
+The main declarations are {forward}`TendstoLocallyUniformly.isCadlag` and its càglàd counterpart
+{forward}`TendstoLocallyUniformly.isCaglad`: a locally uniform limit of functions which are
+frequently càdlàg (respectively, càglàd) along the convergence filter is càdlàg (respectively,
+càglàd). Right continuity follows from uniform convergence on the strict right-neighborhood filter.
 Completeness supplies left limits after a Cauchy-filter argument using a uniformly close càdlàg
 approximant; order duality gives the corresponding left continuity and right limits.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley, 1986,
   Chapter 3, Theorem 5.6, pp. 121–122.
-* I. Kortchemski, *random-trees-lean* v1.0.1,
-  github.com/igor-kortchemski/random-trees-lean,
-  `BGW/Skorokhod/CompleteMetricUniform.lean` (`isCadlag_of_tendstoUniformly`).
+* I. Kortchemski, _random-trees-lean_ v1.0.1, github.com/igor-kortchemski/random-trees-lean,
+  [BGW/Skorokhod/CompleteMetricUniform.lean][CompleteMetricUniform] (the source's lemma that a
+  uniform limit of càdlàg functions is càdlàg).
+
+[CompleteMetricUniform]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/Skorokhod/CompleteMetricUniform.lean
 -/
 public section
 
@@ -35,7 +40,7 @@ namespace TendstoLocallyUniformly
 
 /-- A locally uniform limit of functions which are frequently càdlàg along the convergence filter
 is càdlàg when the target uniform space is complete. Its càglàd counterpart is
-`TendstoLocallyUniformly.isCaglad`. -/
+{forward}`TendstoLocallyUniformly.isCaglad`. -/
 @[to_dual (dont_translate := Y)
 /-- A locally uniform limit of functions which are frequently càglàd along the convergence filter
 is càglàd when the target uniform space is complete. Its càdlàg counterpart is

@@ -10,46 +10,54 @@ public import Mathlib.Algebra.Exact.Basic
 import Mathlib.Topology.Separation.Regular
 import TauCeti.Topology.Sets.CompactOpens
 import TauCeti.Topology.Spectral.Prespectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open-closed exact sequence of locally constant functions with compact support
 
-Let `X` be a topological space, `U ⊆ X` an open subset with closed complement `Z = X ∖ U`, and `M`
-an `R`-module. This file constructs the two maps of the open-closed sequence
-`0 → C_c^∞(U, M) → C_c^∞(X, M) → C_c^∞(Z, M) → 0`:
+Let $`X` be a topological space, $`U \subseteq X` an open subset with closed complement
+$`Z = X \setminus U`, and $`M` an $`R`-module. This file constructs the two maps of the open-closed
+sequence $`0 \to C_c^{\infty}(U, M) \to C_c^{\infty}(X, M) \to C_c^{\infty}(Z, M) \to 0`:
 
-* `LocallyConstant.compactlySupported.extendByZero R M hU`: for `X` Hausdorff, extension by zero
-  from the open subset `U`. Off `U` the extension vanishes on the complement of the compact, hence
-  closed, support, so it is again locally constant.
-* `LocallyConstant.compactlySupported.restrict R M hZ`: restriction to a closed subset `Z`.
+* {forward}`LocallyConstant.compactlySupported.extendByZero` applied to $`R`, $`M` and $`hU`: for
+  $`X` Hausdorff, extension by zero from the open subset $`U`. Off $`U` the extension vanishes on
+  the complement of the compact, hence closed, support, so it is again locally constant.
+* {forward}`LocallyConstant.compactlySupported.restrict` applied to $`R`, $`M` and $`hZ`:
+  restriction to a closed subset $`Z`.
 
-The sequence is exact at `C_c^∞(U, M)` and `C_c^∞(X, M)` for every Hausdorff `X`. Restriction is
-surjective when `X` is an *l-space* (Hausdorff, locally compact and totally disconnected): such a
-space is prespectral, so a compact open subset `K` of `Z` is cut out of `Z` by a compact open subset
-of `X` (`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`), every indicator
-`1_K • m` extends, and these indicators span `C_c^∞(Z, M)`.
+The sequence is exact at $`C_c^{\infty}(U, M)` and $`C_c^{\infty}(X, M)` for every Hausdorff $`X`.
+Restriction is surjective when $`X` is an _l-space_ (Hausdorff, locally compact and totally
+disconnected): such a space is prespectral, so a compact open subset $`K` of $`Z` is cut out of $`Z`
+by a compact open subset of $`X`
+({name}`TopologicalSpace.CompactOpens.exists_subset_preimage_subtypeVal_eq`), every indicator
+$`1_K \cdot m` extends, and these indicators span $`C_c^{\infty}(Z, M)`.
 
 ## Main definitions
 
-* `LocallyConstant.extendByZero hU f hf`: the extension by zero of a compactly supported locally
-  constant function on an open subset.
-* `LocallyConstant.compactlySupported.extendByZero`, `LocallyConstant.compactlySupported.restrict`:
-  the two maps of the sequence, as `R`-linear maps.
+* {forward}`LocallyConstant.extendByZero` applied to $`hU`, $`f` and $`hf`: the extension by zero of
+  a compactly supported locally constant function on an open subset.
+* {forward}`LocallyConstant.compactlySupported.extendByZero`,
+  {forward}`LocallyConstant.compactlySupported.restrict`: the two maps of the sequence, as
+  $`R`-linear maps.
 
 ## Main results
 
-* `LocallyConstant.compactlySupported.extendByZero_injective`: exactness at `C_c^∞(U, M)`.
-* `LocallyConstant.compactlySupported.exact_extendByZero_restrict`: exactness at `C_c^∞(X, M)`.
-* `LocallyConstant.compactlySupported.restrict_surjective`: exactness at `C_c^∞(Z, M)` for an
-  l-space `X`.
-* `LocallyConstant.compactlySupported.restrict_extendByZero`: restricting an extension by zero to
-  the complement gives `0`.
-* `LocallyConstant.compactlySupported.extendByZero_restrict_of_support_subset`: restricting to a
-  clopen set and extending by zero fixes the functions supported in it.
+* {forward}`LocallyConstant.compactlySupported.extendByZero_injective`: exactness at
+  $`C_c^{\infty}(U, M)`.
+* {forward}`LocallyConstant.compactlySupported.exact_extendByZero_restrict`: exactness at
+  $`C_c^{\infty}(X, M)`.
+* {forward}`LocallyConstant.compactlySupported.restrict_surjective`: exactness at
+  $`C_c^{\infty}(Z, M)` for an l-space $`X`.
+* {forward}`LocallyConstant.compactlySupported.restrict_extendByZero`: restricting an extension by
+  zero to the complement gives $`0`.
+* {forward}`LocallyConstant.compactlySupported.extendByZero_restrict_of_support_subset`: restricting
+  to a clopen set and extending by zero fixes the functions supported in it.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.2, Proposition 2, p. 8.
 -/
 
@@ -65,9 +73,10 @@ section ExtendByZero
 
 variable [Zero M] [T2Space X] {U : Set X}
 
-/-- Extension by zero of a compactly supported locally constant function `f` on an open subset `U`
-of a Hausdorff space: the function equal to `f` on `U` and to `0` off `U`. It is locally constant
-off `U` because it vanishes off the compact, hence closed, image of the support of `f`. -/
+/-- Extension by zero of a compactly supported locally constant function {lean}`f` on an open subset
+{lean}`U` of a Hausdorff space: the function equal to {lean}`f` on {lean}`U` and to $`0` off
+{lean}`U`. It is locally constant off {lean}`U` because it vanishes off the compact, hence closed,
+image of the support of {lean}`f`. -/
 noncomputable def extendByZero (hU : IsOpen U) (f : LocallyConstant U M)
     (hf : HasCompactSupport f) : LocallyConstant X M where
   toFun := extend Subtype.val f 0
@@ -92,8 +101,8 @@ namespace compactlySupported
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Two compactly supported locally constant functions on `X` agree if they agree on a set `U` and
-off it. -/
+/-- Two compactly supported locally constant functions on {lean}`X` agree if they agree on a set
+{lean}`U` and off it. -/
 private theorem ext_of_mem_of_notMem {U : Set X} {f g : compactlySupported R X M}
     (h₁ : ∀ x : U, (f : LocallyConstant X M) x = (g : LocallyConstant X M) x)
     (h₂ : ∀ x, x ∉ U → (f : LocallyConstant X M) x = (g : LocallyConstant X M) x) : f = g :=
@@ -107,8 +116,8 @@ section ExtendByZero
 variable [T2Space X] {U : Set X} (hU : IsOpen U)
 
 variable (R M) in
-/-- Extension by zero `C_c^∞(U, M) → C_c^∞(X, M)` from an open subset `U` of a Hausdorff space,
-as an `R`-linear map. -/
+/-- Extension by zero $`C_c^{\infty}(U, M) \to C_c^{\infty}(X, M)` from an open subset {lean}`U` of
+a Hausdorff space, as an {lean}`R`-linear map. -/
 noncomputable def extendByZero :
     compactlySupported R U M →ₗ[R] compactlySupported R X M where
   toFun f := ⟨LocallyConstant.extendByZero hU f (mem_compactlySupported.1 f.property),
@@ -127,7 +136,7 @@ theorem extendByZero_apply_of_notMem (f : compactlySupported R U M) {x : X} (hx 
     (extendByZero R M hU f : LocallyConstant X M) x = 0 :=
   LocallyConstant.extendByZero_apply_of_notMem hU _ (mem_compactlySupported.1 f.property) hx
 
-/-- Extension by zero is injective: the sequence is exact at `C_c^∞(U, M)`. -/
+/-- Extension by zero is injective: the sequence is exact at $`C_c^{\infty}(U, M)`. -/
 theorem extendByZero_injective : Injective (extendByZero R M hU) := fun _ _ h =>
   compactlySupported.coeFn_injective <| extend_injective Subtype.val_injective (0 : X → M) <|
     congr_arg (fun F : compactlySupported R X M => ⇑(F : LocallyConstant X M)) h
@@ -139,7 +148,8 @@ section Restrict
 variable {Z : Set X} (hZ : IsClosed Z)
 
 variable (R M) in
-/-- Restriction `C_c^∞(X, M) → C_c^∞(Z, M)` to a closed subset `Z`, as an `R`-linear map. -/
+/-- Restriction $`C_c^{\infty}(X, M) \to C_c^{\infty}(Z, M)` to a closed subset {lean}`Z`, as an
+{lean}`R`-linear map. -/
 def restrict : compactlySupported R X M →ₗ[R] compactlySupported R Z M :=
   (LocallyConstant.comapₗ R ⟨Subtype.val, continuous_subtypeVal⟩).restrict fun _ hf =>
     mem_compactlySupported.2 ((mem_compactlySupported.1 hf).comp_isClosedEmbedding
@@ -151,8 +161,8 @@ theorem restrict_apply (f : compactlySupported R X M) (z : Z) :
   simp only [restrict, LinearMap.restrict_apply, comapₗ_apply_apply, ContinuousMap.coe_mk]
 
 /-- In an l-space, restriction to a closed subset is surjective: the sequence is exact at
-`C_c^∞(Z, M)`. Every compact open subset of `Z` is cut out by a compact open subset of `X`, so the
-spanning indicators `1_K • m` of `C_c^∞(Z, M)` are restrictions. -/
+$`C_c^{\infty}(Z, M)`. Every compact open subset of {lean}`Z` is cut out by a compact open subset of
+{lean}`X`, so the spanning indicators $`1_K \cdot m` of $`C_c^{\infty}(Z, M)` are restrictions. -/
 theorem restrict_surjective [T2Space X] [WeaklyLocallyCompactSpace X]
     [TotallyDisconnectedSpace X] : Surjective (restrict R M hZ) := by
   have : PrespectralSpace X := .of_locallyCompactSpace_of_zeroDimensionalSpace
@@ -164,9 +174,10 @@ theorem restrict_surjective [T2Space X] [WeaklyLocallyCompactSpace X]
 
 end Restrict
 
-/-- **The open-closed exact sequence**, exactness at `C_c^∞(X, M)`: for an open subset `U` of a
-Hausdorff space `X`, a compactly supported locally constant function on `X` vanishes on the closed
-complement of `U` exactly when it is the extension by zero of one on `U`. -/
+/-- *The open-closed exact sequence*, exactness at $`C_c^{\infty}(X, M)`: for an open subset
+{lean}`U` of a Hausdorff space {lean}`X`, a compactly supported locally constant function on
+{lean}`X` vanishes on the closed complement of {lean}`U` exactly when it is the extension by zero of
+one on {lean}`U`. -/
 theorem exact_extendByZero_restrict [T2Space X] {U : Set X} (hU : IsOpen U) :
     Exact (extendByZero R M hU) (restrict R M hU.isClosed_compl) := by
   intro f
@@ -186,14 +197,15 @@ theorem exact_extendByZero_restrict [T2Space X] {U : Set X} (hU : IsOpen U) :
   · rintro ⟨g, rfl⟩
     exact compactlySupported.ext fun x => by simp [extendByZero_apply_of_notMem _ _ x.property]
 
-/-- Restricting an extension by zero from an open set `U` to its complement gives `0`. -/
+/-- Restricting an extension by zero from an open set {lean}`U` to its complement gives $`0`. -/
 @[simp]
 theorem restrict_extendByZero [T2Space X] {U : Set X} (hU : IsOpen U)
     (f : compactlySupported R U M) :
     restrict R M hU.isClosed_compl (extendByZero R M hU f) = 0 :=
   (exact_extendByZero_restrict hU).apply_apply_eq_zero f
 
-/-- Restricting to a clopen set `K` and extending by zero fixes every function supported in `K`. -/
+/-- Restricting to a clopen set {lean}`K` and extending by zero fixes every function supported in
+{lean}`K`. -/
 theorem extendByZero_restrict_of_support_subset [T2Space X] {K : Set X} (hK : IsClopen K)
     {f : compactlySupported R X M} (hf : support (f : LocallyConstant X M) ⊆ K) :
     extendByZero R M hK.isOpen (restrict R M hK.isClosed f) = f :=

@@ -9,43 +9,52 @@ public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Algebra.Support
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports inside an open interval and a strip
 
-A function on `ℝ` whose topological support is contained in `(0, R)` has its support inside
-`(0, R')` for some `R' < R`: the support is closed and the interval is a ball in a proper space.
+A function on $`\mathbb{R}` whose topological support is contained in $`(0, R)` has its support
+inside $`(0, R')` for some $`R' < R`: the support is closed and the interval is a ball in a proper
+space.
 
-A function on a strip `ℝ × X` vanishing whenever the first coordinate lies outside `(a, b)` has
-its topological support in the closed strip `[a, b] × X`, so it vanishes near every point outside
-that strip. A function on `T × (ℝ × Y)` supported where the outer coordinates lie in closed sets
-`A` and `B` has every point of its topological support translated by an integer in the middle
-coordinate into `A × [0, 1] × B`, one period of the support. Conversely, a function with compact
-support in the image of a half-strip `(R, ∞) × X`, along which a continuous function grows strictly
-with the first coordinate, vanishes on the half-strip beyond some `b`.
+A function on a strip $`\mathbb{R} \times X` vanishing whenever the first coordinate lies outside
+$`(a, b)` has its topological support in the closed strip $`[a, b] \times X`, so it vanishes near
+every point outside that strip. A function on $`T \times (\mathbb{R} \times Y)` supported where the
+outer coordinates lie in closed sets $`A` and $`B` has every point of its topological support
+translated by an integer in the middle coordinate into $`A \times [0, 1] \times B`, one period of
+the support. Conversely, a function with compact support in the image of a half-strip
+$`(R, \infty) \times X`, along which a continuous function grows strictly with the first coordinate,
+vanishes on the half-strip beyond some $`b`.
 
-A function whose positive closed support `tsupport f ∩ Ioi 0` is compact has that support inside
-an interval `[a, b]` with `0 < a`, and the reflection `y ↦ f y⁻¹` again has compact positive
-closed support. Such a function vanishes eventually at `∞` and on a right neighbourhood of `0`.
+A function whose positive closed support {forward_lean}`tsupport (f : ℝ → ℝ) ∩ Set.Ioi 0` is compact
+has that support inside an interval $`[a, b]` with $`0 < a`, and the reflection
+$`y \mapsto f y^{-1}` again has compact positive closed support. Such a function vanishes eventually
+at $`\infty` and on a right neighbourhood of $`0`.
 
 ## Main results
 
-* `TauCeti.exists_lt_tsupport_subset_Ioo`: the support shrinks to `(0, R')` with `R' < R`.
-* `TauCeti.eventuallyEq_zero_of_forall_notMem_Ioo_of_fst_notMem_Icc`: a function on `ℝ × X`
-  vanishing for `s ∉ (a, b)` vanishes near every point whose first coordinate is outside `[a, b]`.
-* `TauCeti.exists_add_zsmul_mem_of_mem_tsupport`: a point of the topological support of a function
-  on `T × (ℝ × Y)` supported in `A × ℝ × B`, for closed `A` and `B`, is moved by an integer
-  translation of the middle coordinate into `A × [0, 1] × B`.
-* `HasCompactSupport.exists_forall_notMem_Ioo_comp_eq_zero`: a function with compact support in
-  the image `ψ ((R, ∞) × X)` of a map along which a continuous function grows strictly with the
-  first coordinate vanishes along `ψ` outside a band `(R, b) × X`.
-* `IsCompact.exists_pos_tsupport_inter_Ioi_subset_Icc`: a compact positive closed support lies in
-  some `[a, b]` with `0 < a`.
-* `IsCompact.eventuallyEq_zero_atTop_of_tsupport_inter_Ioi`,
-  `IsCompact.eventuallyEq_zero_nhdsGT_of_tsupport_inter_Ioi`: such a function vanishes
-  eventually at `∞` and on a right neighbourhood of `0`.
-* `IsCompact.tsupport_comp_inv_inter_Ioi`: reflecting by `y ↦ y⁻¹` preserves compactness
-  of the positive closed support.
+* {forward}`TauCeti.exists_lt_tsupport_subset_Ioo`: the support shrinks to $`(0, R')` with
+  $`R' < R`.
+* {forward}`TauCeti.eventuallyEq_zero_of_forall_notMem_Ioo_of_fst_notMem_Icc`: a function on
+  $`\mathbb{R} \times X` vanishing for $`s \notin (a, b)` vanishes near every point whose first
+  coordinate is outside $`[a, b]`.
+* {forward}`TauCeti.exists_add_zsmul_mem_of_mem_tsupport`: a point of the topological support of a
+  function on $`T \times (\mathbb{R} \times Y)` supported in $`A \times \mathbb{R} \times B`, for
+  closed $`A` and $`B`, is moved by an integer translation of the middle coordinate into
+  $`A \times [0, 1] \times B`.
+* {forward}`HasCompactSupport.exists_forall_notMem_Ioo_comp_eq_zero`: a function with compact
+  support in the image $`\psi ((R, \infty) \times X)` of a map along which a continuous function
+  grows strictly with the first coordinate vanishes along $`\psi` outside a band $`(R, b) \times X`.
+* {forward}`IsCompact.exists_pos_tsupport_inter_Ioi_subset_Icc`: a compact positive closed support
+  lies in some $`[a, b]` with $`0 < a`.
+* {forward}`IsCompact.eventuallyEq_zero_atTop_of_tsupport_inter_Ioi`,
+  {forward}`IsCompact.eventuallyEq_zero_nhdsGT_of_tsupport_inter_Ioi`: such a function vanishes
+  eventually at $`\infty` and on a right neighbourhood of $`0`.
+* {forward}`IsCompact.tsupport_comp_inv_inter_Ioi`: reflecting by $`y \mapsto y^{-1}` preserves
+  compactness of the positive closed support.
 -/
 
 public section
@@ -57,7 +66,8 @@ open scoped Topology
 
 variable {R : ℝ} {F : Type*} [Zero F]
 
-/-- A test function `ψ` supported in `(0, R)` is supported in some `(0, R')` with `R' < R`. -/
+/-- A test function {lean}`ψ` supported in $`(0, R)` is supported in some $`(0, R')` with $`R' < R`.
+-/
 lemma exists_lt_tsupport_subset_Ioo (hR : 0 < R) {ψ : ℝ → F}
     (hψs : tsupport ψ ⊆ Ioo 0 R) : ∃ R', 0 < R' ∧ R' < R ∧ tsupport ψ ⊆ Ioo 0 R' := by
   have hball : Ioo (0 : ℝ) R = ball (R / 2) (R / 2) := by
@@ -69,8 +79,8 @@ lemma exists_lt_tsupport_subset_Ioo (hR : 0 < R) {ψ : ℝ → F}
   exact ⟨R / 2 + r, by linarith [hr.1], by linarith [hr.2],
     hψr.trans (Ioo_subset_Ioo (by linarith [hr.2]) le_rfl)⟩
 
-/-- A function on `ℝ × X` vanishing for `s ∉ (a, b)` vanishes near every point with `s ∉ [a, b]`,
-outside the closed strip `[a, b] × X` containing its support. -/
+/-- A function on $`\mathbb{R} \times X` vanishing for $`s \notin (a, b)` vanishes near every point
+with $`s \notin [a, b]`, outside the closed strip $`[a, b] \times X` containing its support. -/
 theorem eventuallyEq_zero_of_forall_notMem_Ioo_of_fst_notMem_Icc {X : Type*} [TopologicalSpace X]
     {f : ℝ × X → F} {a b : ℝ} (hf : ∀ s x, s ∉ Ioo a b → f (s, x) = 0) {z : ℝ × X}
     (hz : z.1 ∉ Icc a b) : f =ᶠ[𝓝 z] 0 :=
@@ -78,11 +88,13 @@ theorem eventuallyEq_zero_of_forall_notMem_Ioo_of_fst_notMem_Icc {X : Type*} [To
     closure_minimal (t := Prod.fst ⁻¹' Icc a b) (Function.support_subset_iff'.2 fun w hw ↦
       hf w.1 w.2 fun h ↦ hw (Ioo_subset_Icc_self h)) (isClosed_Icc.preimage continuous_fst) h
 
-/-- Let `f` be a function on `T × (ℝ × Y)` whose support lies in `A × ℝ × B` for closed sets `A`
-and `B`. Then every point of its topological support is moved by an integer translation of the
-middle coordinate into `A × [0, 1] × B`, one period of the support. For a function periodic in the
-middle coordinate this is the support hypothesis of
-`Function.Periodic.exists_lipschitzWith_of_isCompact`. -/
+/-- Let {lean}`f` be a function on $`T \times (\mathbb{R} \times Y)` whose support lies in
+$`A \times \mathbb{R} \times B` for closed sets {lean}`A` and {lean}`B`. Then every point of its
+topological support is moved by an integer translation of the middle coordinate into
+$`A \times [0, 1] \times B`, one period of the support. For a function periodic in the middle
+coordinate this is the support hypothesis of
+{name (scope := "TauCeti.Analysis.Calculus.PeriodicDeriv")}`TauCeti.Function.Periodic.exists_lipschitzWith_of_isCompact`.
+-/
 theorem exists_add_zsmul_mem_of_mem_tsupport {T Y : Type*} [TopologicalSpace T] [AddGroup T]
     [TopologicalSpace Y] [AddGroup Y] {f : T × (ℝ × Y) → F} {A : Set T} {B : Set Y}
     (hA : IsClosed A) (hB : IsClosed B) (hf : Function.support f ⊆ A ×ˢ (univ ×ˢ B))
@@ -92,10 +104,10 @@ theorem exists_add_zsmul_mem_of_mem_tsupport {T Y : Type*} [TopologicalSpace T] 
   refine ⟨-⌊q.2.1⌋, by simpa using h₁, ?_, by simpa using h₂⟩
   simpa using fst_add_neg_floor_mem q.2
 
-/-- Let a continuous function `g` read along a map `ψ : ℝ × X → Y` as a strictly increasing
-function `h` of the first coordinate. A function with compact support in `ψ ((R, ∞) × X)`, on whose
-support `g` stays below some value of `h`, vanishes along `ψ` for first coordinates outside an
-interval `(R, b)`. -/
+/-- Let a continuous function {lean}`g` read along a map $`\psi : \mathbb{R} \times X \to Y` as a
+strictly increasing function {lean}`h` of the first coordinate. A function with compact support in
+$`\psi ((R, \infty) \times X)`, on whose support {lean}`g` stays below some value of {lean}`h`,
+vanishes along {lean}`ψ` for first coordinates outside an interval $`(R, b)`. -/
 theorem _root_.HasCompactSupport.exists_forall_notMem_Ioo_comp_eq_zero {X Y : Type*}
     [TopologicalSpace Y] {ψ : ℝ × X → Y} {g : Y → ℝ} (hg : Continuous g) {h : ℝ → ℝ}
     (hh : StrictMono h) (hgψ : ∀ s x, g (ψ (s, x)) = h s) {f : Y → F} (hf : HasCompactSupport f)
@@ -118,8 +130,8 @@ theorem _root_.HasCompactSupport.exists_forall_notMem_Ioo_comp_eq_zero {X Y : Ty
     rw [hgψ] at h'
     exact (not_lt.2 h') (hb.trans_le (hh.monotone hbs))
 
-/-- A compact positive closed support `tsupport f ∩ Ioi 0` lies in an interval `[a, b]` with
-`0 < a`. -/
+/-- A compact positive closed support {lean}`tsupport f ∩ Ioi 0` lies in an interval $`[a, b]` with
+$`0 < a`. -/
 theorem _root_.IsCompact.exists_pos_tsupport_inter_Ioi_subset_Icc {f : ℝ → F}
     (hc : IsCompact (tsupport f ∩ Ioi 0)) : ∃ a b : ℝ, 0 < a ∧ tsupport f ∩ Ioi 0 ⊆ Icc a b := by
   rcases (tsupport f ∩ Ioi 0).eq_empty_or_nonempty with he | hne
@@ -128,7 +140,7 @@ theorem _root_.IsCompact.exists_pos_tsupport_inter_Ioi_subset_Icc {f : ℝ → F
     obtain ⟨b, hb⟩ := hc.bddAbove
     exact ⟨a, b, ha, fun t ht ↦ ⟨hmin ht, hb ht⟩⟩
 
-/-- A function with compact positive closed support vanishes eventually at `∞`. -/
+/-- A function with compact positive closed support vanishes eventually at $`\infty`. -/
 theorem _root_.IsCompact.eventuallyEq_zero_atTop_of_tsupport_inter_Ioi {f : ℝ → F}
     (hc : IsCompact (tsupport f ∩ Ioi 0)) : f =ᶠ[Filter.atTop] 0 := by
   obtain ⟨a, b, -, hab⟩ := hc.exists_pos_tsupport_inter_Ioi_subset_Icc
@@ -137,14 +149,15 @@ theorem _root_.IsCompact.eventuallyEq_zero_atTop_of_tsupport_inter_Ioi {f : ℝ 
   exact (lt_of_le_of_lt (le_max_left b 0) ht).not_ge
     (hab ⟨h, lt_of_le_of_lt (le_max_right b 0) ht⟩).2
 
-/-- A function with compact positive closed support vanishes on a right neighbourhood of `0`. -/
+/-- A function with compact positive closed support vanishes on a right neighbourhood of $`0`. -/
 theorem _root_.IsCompact.eventuallyEq_zero_nhdsGT_of_tsupport_inter_Ioi {f : ℝ → F}
     (hc : IsCompact (tsupport f ∩ Ioi 0)) : f =ᶠ[𝓝[>] 0] 0 := by
   obtain ⟨a, b, ha, hab⟩ := hc.exists_pos_tsupport_inter_Ioi_subset_Icc
   filter_upwards [Ioo_mem_nhdsGT ha] with t ht
   exact image_eq_zero_of_notMem_tsupport fun h ↦ ht.2.not_ge (hab ⟨h, ht.1⟩).1
 
-/-- Reflecting a function by `y ↦ y⁻¹` preserves compactness of its positive closed support. -/
+/-- Reflecting a function by $`y \mapsto y^{-1}` preserves compactness of its positive closed
+support. -/
 theorem _root_.IsCompact.tsupport_comp_inv_inter_Ioi {f : ℝ → F}
     (hc : IsCompact (tsupport f ∩ Ioi 0)) : IsCompact (tsupport (fun y ↦ f y⁻¹) ∩ Ioi 0) := by
   set K : Set ℝ := Inv.inv '' (tsupport f ∩ Ioi 0)

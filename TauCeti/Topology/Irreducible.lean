@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components: preimages, images and the component through a point
@@ -15,27 +18,28 @@ taking preimages, a bijection between the irreducible components of the target a
 source. Over a field, this recognises base changes along which every irreducible component stays
 irreducible, that is, geometrically irreducible components.
 
-A homeomorphism `h` induces a bijection `Homeomorph.irreducibleComponentsEquiv h` between
-irreducible components that sends a component to its image under `h`.
+A homeomorphism $`h` induces a bijection {forward}`Homeomorph.irreducibleComponentsEquiv` of $`h`
+between irreducible components that sends a component to its image under $`h`.
 
-Mathlib's `irreducibleComponent x` is a maximal irreducible set containing `x`. We bundle it as
-an element `irreducibleComponentOf x` of `irreducibleComponents α`, giving a map from points to
-irreducible components. When every point lies on a unique irreducible component, as in a scheme
-whose stalks are integral domains, this map sends a point to the component containing it, and
-`Homeomorph.irreducibleComponentsEquiv h` carries the component through `x` to the component
-through `h x`.
+Mathlib's $`\operatorname{irreducibleComponent}(x)` is a maximal irreducible set containing $`x`. We
+bundle it as an element {forward}`irreducibleComponentOf` applied to $`x` of
+$`\operatorname{irreducibleComponents}(\alpha)`, giving a map from points to irreducible components.
+When every point lies on a unique irreducible component, as in a scheme whose stalks are integral
+domains, this map sends a point to the component containing it, and
+{forward}`Homeomorph.irreducibleComponentsEquiv` of $`h` carries the component through $`x` to the
+component through $`h(x)`.
 
 An irreducible component has nonempty interior when there are only finitely many components, and
 more generally when it meets an open subset with finitely many components.
 
 A map sending components onto components by closure of image induces a map
-`TauCeti.irreducibleComponentsMap`. The identity induces the identity on components, and
+{forward}`TauCeti.irreducibleComponentsMap`. The identity induces the identity on components, and
 vertex maps compose when the outer map is continuous.
 
 Under a map with discrete fibres, a preirreducible set is a single point at most exactly when its
-image is (`IsPreirreducible.subsingleton_image_iff`). A space is preirreducible when it injects
-into a space in which the image of every nonempty open set has dense interior
-(`Function.Injective.isPreirreducible_univ_of_dense_interior_image`).
+image is ({forward}`IsPreirreducible.subsingleton_image_iff`). A space is preirreducible when it
+injects into a space in which the image of every nonempty open set has dense interior
+({forward}`Function.Injective.isPreirreducible_univ_of_dense_interior_image`).
 -/
 
 public section
@@ -72,9 +76,9 @@ theorem IsOpen.nonempty_interior_of_mem_irreducibleComponents {U : Set X} (hU : 
   exact ⟨y, interior_mono (image_preimage_subset _ C)
     (hU.isOpenMap_subtypeVal.image_interior_subset _ (mem_image_of_mem _ hy))⟩
 
-/-- If `f` is a continuous surjection and the preimage of every irreducible component of `Y` is
-irreducible, then `Z ↦ f ⁻¹' Z` maps the irreducible components of `Y` bijectively onto those
-of `X`. -/
+/-- If {lean}`f` is a continuous surjection and the preimage of every irreducible component of
+{lean}`Y` is irreducible, then {lean}`fun Z ↦ f ⁻¹' Z` maps the irreducible components of {lean}`Y`
+bijectively onto those of {lean}`X`. -/
 theorem Function.Surjective.bijOn_preimage_irreducibleComponents {f : X → Y}
     (hf : Function.Surjective f) (hc : Continuous f)
     (h : ∀ Z ∈ irreducibleComponents Y, IsIrreducible (f ⁻¹' Z)) :
@@ -91,10 +95,10 @@ theorem Function.Surjective.bijOn_preimage_irreducibleComponents {f : X → Y}
   have hle : T ⊆ f ⁻¹' Z := image_subset_iff.mp (subset_closure.trans hTZ)
   exact ⟨Z, hZ, subset_antisymm (hT.2 (hmaps hZ).1 hle) hle⟩
 
-/-- A homeomorphism `h : X ≃ₜ Y` induces a bijection of irreducible components, sending a
-component to its image under `h` (`Homeomorph.coe_irreducibleComponentsEquiv_apply`). It is the
-inverse of Mathlib's `irreducibleComponentsEquivOfIsPreirreducibleFiber` for `h`, whose fibres are
-singletons. -/
+/-- A homeomorphism {lean}`h : X ≃ₜ Y` induces a bijection of irreducible components, sending a
+component to its image under {lean}`h` ({forward}`Homeomorph.coe_irreducibleComponentsEquiv_apply`).
+It is the inverse of Mathlib's {name}`irreducibleComponentsEquivOfIsPreirreducibleFiber` for
+{lean}`h`, whose fibres are singletons. -/
 def Homeomorph.irreducibleComponentsEquiv (h : X ≃ₜ Y) :
     irreducibleComponents X ≃ irreducibleComponents Y :=
   (irreducibleComponentsEquivOfIsPreirreducibleFiber h h.continuous h.isOpenMap
@@ -109,7 +113,7 @@ theorem Homeomorph.coe_irreducibleComponentsEquiv_apply (h : X ≃ₜ Y) (c : ir
   (rfl)
 
 /-- The inverse of the bijection of irreducible components induced by a homeomorphism sends a
-component to its image under `h.symm`. -/
+component to its image under {lean}`h.symm`. -/
 @[simp]
 theorem Homeomorph.coe_irreducibleComponentsEquiv_symm_apply (h : X ≃ₜ Y)
     (c : irreducibleComponents Y) :
@@ -120,18 +124,18 @@ namespace TauCeti
 
 variable {α : Type*} [TopologicalSpace α]
 
-/-- An irreducible component containing the point `x`, namely Mathlib's
-`irreducibleComponent x`, as an element of `irreducibleComponents α`. -/
+/-- An irreducible component containing the point {lean}`x`, namely Mathlib's
+{lean}`irreducibleComponent x`, as an element of {lean}`irreducibleComponents α`. -/
 noncomputable def irreducibleComponentOf (x : α) : irreducibleComponents α :=
   ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
 
-/-- The carrier of `irreducibleComponentOf x` is Mathlib's `irreducibleComponent x`. -/
+/-- The carrier of {lean}`irreducibleComponentOf x` is Mathlib's {lean}`irreducibleComponent x`. -/
 @[simp]
 theorem coe_irreducibleComponentOf (x : α) :
     (irreducibleComponentOf x : Set α) = irreducibleComponent x :=
   (rfl)
 
-/-- A point lies on the irreducible component `irreducibleComponentOf x`. -/
+/-- A point lies on the irreducible component {lean}`irreducibleComponentOf x`. -/
 theorem mem_irreducibleComponentOf (x : α) : x ∈ (irreducibleComponentOf x : Set α) :=
   mem_irreducibleComponent
 
@@ -141,15 +145,15 @@ theorem nonempty_irreducibleComponents_iff :
   ⟨fun ⟨Z⟩ ↦ Z.property.1.nonempty.to_subtype.map Subtype.val,
     fun h ↦ h.map irreducibleComponentOf⟩
 
-/-- When `x` lies on exactly one irreducible component, `irreducibleComponentOf x` is the
-irreducible component containing `x`. -/
+/-- When {lean}`x` lies on exactly one irreducible component, {lean}`irreducibleComponentOf x` is
+the irreducible component containing {lean}`x`. -/
 theorem irreducibleComponentOf_eq_iff_of_existsUnique {x : α}
     (h : ∃! c : irreducibleComponents α, x ∈ (c : Set α)) {c : irreducibleComponents α} :
     irreducibleComponentOf x = c ↔ x ∈ (c : Set α) :=
   ⟨fun hc ↦ hc ▸ mem_irreducibleComponentOf x, h.unique (mem_irreducibleComponentOf x)⟩
 
-/-- A homeomorphism carries the irreducible component through `x` to the irreducible component
-through `h x`, when `h x` lies on exactly one irreducible component. -/
+/-- A homeomorphism carries the irreducible component through {lean}`x` to the irreducible component
+through {lean}`h x`, when {lean}`h x` lies on exactly one irreducible component. -/
 theorem _root_.Homeomorph.irreducibleComponentsEquiv_irreducibleComponentOf (h : X ≃ₜ Y) {x : X}
     (hx : ∃! c : irreducibleComponents Y, h x ∈ (c : Set Y)) :
     h.irreducibleComponentsEquiv (irreducibleComponentOf x) = irreducibleComponentOf (h x) :=
@@ -161,9 +165,9 @@ section Maps
 
 variable {Z : Type*} [TopologicalSpace Z]
 
-/-- The map on irreducible components induced by a map `f` for which the closure of the image of
-every irreducible component is an irreducible component: it sends a component `C` to
-`closure (f '' C)`. -/
+/-- The map on irreducible components induced by a map {lean}`f` for which the closure of the image
+of every irreducible component is an irreducible component: it sends a component $`C` to
+$`\operatorname{closure}(f '' C)`. -/
 def irreducibleComponentsMap (f : X → Y)
     (hf : MapsTo (fun C ↦ closure (f '' C)) (irreducibleComponents X) (irreducibleComponents Y)) :
     irreducibleComponents X → irreducibleComponents Y :=
@@ -213,8 +217,8 @@ theorem irreducibleComponentsMap_id :
   funext fun C ↦ Subtype.ext <| by
     simp [(isClosed_of_mem_irreducibleComponents _ C.property).closure_eq]
 
-/-- If `f` and a continuous `g` send components onto components by closure of image, then so
-does `g ∘ f`. -/
+/-- If {lean}`f` and a continuous {lean}`g` send components onto components by closure of image,
+then so does $`g \circ f`. -/
 theorem _root_.Continuous.mapsTo_closure_image_irreducibleComponents_comp {f : X → Y} {g : Y → Z}
     (hg : Continuous g)
     (hgc : MapsTo (fun C ↦ closure (g '' C)) (irreducibleComponents Y) (irreducibleComponents Z))

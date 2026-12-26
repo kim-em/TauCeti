@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 
+set_option doc.verso true
+
 /-!
 # Ultrametric distance on binary products
 
-The product `X × Y` of two pseudometric spaces carries the sup distance
-`dist x y = max (dist x.1 y.1) (dist x.2 y.2)`. When both factors are ultrametric, their binary
-product is again ultrametric, complementing Mathlib's `Pi.instIsUltrametricDist` for finite
-dependent products.
+The product $`X \times Y` of two pseudometric spaces carries the sup distance
+{lean}`∀ {X Y : Type} [PseudoMetricSpace X] [PseudoMetricSpace Y] (x y : X × Y), dist x y = max (dist x.1 y.1) (dist x.2 y.2)`.
+When both factors are ultrametric, their binary product is again ultrametric, complementing
+Mathlib's {name (scope := "Mathlib.Topology.MetricSpace.Ultra.Pi")}`Pi.instIsUltrametricDist` for
+finite dependent products.
 -/
 
 public section

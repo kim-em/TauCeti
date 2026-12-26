@@ -8,17 +8,20 @@ module
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping spaces into topological groups
 
-For a pointed space `(X, x)` and a topological group `G`, the compact-open mapping space
-`C(X, G)` is homeomorphic to the product of `G` with the based mapping space
-`{f : C(X, G) // f x = 1}`. The homeomorphism sends `(g, f)` to `g * f`; its inverse sends
-`f` to `(f x, (f x)⁻¹ * f)`. Thus evaluation at `x` is the projection of a trivial product,
-and constant maps give its canonical section. No compactness or separation hypothesis is
-needed on either space. When the based mapping space is contractible, evaluation at `x` is
-therefore a homotopy equivalence `C(X, G) ≃ₕ G`, with homotopy inverse the constant maps.
+For a pointed space $`(X, x)` and a topological group $`G`, the compact-open mapping space
+$`C(X, G)` is homeomorphic to the product of $`G` with the based mapping space
+$`\{f \in C(X, G) \mid f(x) = 1\}`. The homeomorphism sends $`(g, f)` to $`g \cdot f`; its inverse
+sends $`f` to $`(f(x), f(x)^{-1} \cdot f)`. Thus evaluation at $`x` is the projection of a trivial
+product, and constant maps give its canonical section. No compactness or separation hypothesis is
+needed on either space. When the based mapping space is contractible, evaluation at $`x` is
+therefore a homotopy equivalence $`C(X, G) \simeq_h G`, with homotopy inverse the constant maps.
 
 For sphere sources this identifies free sphere maps into a topological group with a group
 coordinate and a based sphere map. The construction uses left multiplication, so it also
@@ -26,12 +29,16 @@ applies to noncommutative groups.
 
 ## Main declarations
 
-* `TauCeti.mappingSpaceGroupHomeomorph`: `G × {f : C(X, G) // f x = 1} ≃ₜ C(X, G)`, with its
-  action `_apply` and the coordinates `_symm_fst`, `_symm_snd_val` of its inverse.
-* `TauCeti.mappingSpaceGroupHomotopyEquiv`: evaluation at `x` is a homotopy equivalence
-  `C(X, G) ≃ₕ G` when `{f : C(X, G) // f x = 1}` is contractible.
-* `TauCeti.mappingSpaceGroupHomeomorph_symm_comp`,
-  `TauCeti.mappingSpaceGroupHomeomorph_symm_postcomp`: naturality under precomposition by a
+* {forward}`TauCeti.mappingSpaceGroupHomeomorph`: a homeomorphism
+  $`G \times \{f \in C(X, G) \mid f(x) = 1\} \simeq_t C(X, G)`, with its action
+  {forward}`TauCeti.mappingSpaceGroupHomeomorph_apply` and the coordinates
+  {forward}`TauCeti.mappingSpaceGroupHomeomorph_symm_fst` and
+  {forward}`TauCeti.mappingSpaceGroupHomeomorph_symm_snd_val`
+  of its inverse.
+* {forward}`TauCeti.mappingSpaceGroupHomotopyEquiv`: evaluation at $`x` is a homotopy equivalence
+  $`C(X, G) \simeq_h G` when $`\{f \in C(X, G) \mid f(x) = 1\}` is contractible.
+* {forward}`TauCeti.mappingSpaceGroupHomeomorph_symm_comp`,
+  {forward}`TauCeti.mappingSpaceGroupHomeomorph_symm_postcomp`: naturality under precomposition by a
   pointed map and under postcomposition by a continuous group homomorphism.
 
 ## References
@@ -51,7 +58,7 @@ variable {X G : Type*} [TopologicalSpace X] [TopologicalSpace G]
 
 /-- The product decomposition of maps into a topological group: multiply a based map on
 the left by a constant. The inverse records the value at the basepoint and translates the
-map to take the value `1` there. -/
+map to take the value $`1` there. -/
 def mappingSpaceGroupHomeomorph (x : X) :
     G × {f : C(X, G) // f x = 1} ≃ₜ C(X, G) where
   toFun p := ContinuousMap.const X p.1 * p.2.val
@@ -67,29 +74,29 @@ def mappingSpaceGroupHomeomorph (x : X) :
         (continuous_prodMk_const.comp
           ((continuous_eval_const x).inv.prodMk continuous_id))).subtype_mk (fun f ↦ by simp))
 
-/-- The decomposition sends `(g, f)` to the product of the constant map `g` and `f`. -/
+/-- The decomposition sends $`(g, f)` to the product of the constant map $`g` and $`f`. -/
 @[simp]
 theorem mappingSpaceGroupHomeomorph_apply (x : X)
     (p : G × {f : C(X, G) // f x = 1}) :
     mappingSpaceGroupHomeomorph x p = ContinuousMap.const X p.1 * p.2.val :=
   (rfl)
 
-/-- The group coordinate of the decomposition of `f` is its value at the basepoint. -/
+/-- The group coordinate of the decomposition of {lean}`f` is its value at the basepoint. -/
 @[simp]
 theorem mappingSpaceGroupHomeomorph_symm_fst (x : X) (f : C(X, G)) :
     ((mappingSpaceGroupHomeomorph x).symm f).1 = f x :=
   (rfl)
 
-/-- The based coordinate of the decomposition of `f` is the translate `(f x)⁻¹ * f`. -/
+/-- The based coordinate of the decomposition of {lean}`f` is the translate $`f(x)^{-1} \cdot f`. -/
 @[simp]
 theorem mappingSpaceGroupHomeomorph_symm_snd_val (x : X) (f : C(X, G)) :
     ((mappingSpaceGroupHomeomorph x).symm f).2.val =
       ContinuousMap.const X (f x)⁻¹ * f :=
   (rfl)
 
-/-- **Evaluation is a homotopy equivalence when the based mapping space is contractible.** If
-`{f : C(X, G) // f x = 1}` is contractible, evaluation at `x` is a homotopy equivalence
-`C(X, G) ≃ₕ G`, with homotopy inverse the constant maps. -/
+/-- *Evaluation is a homotopy equivalence when the based mapping space is contractible.* If
+{lean}`{f : C(X, G) // f x = 1}` is contractible, evaluation at {lean}`x` is a homotopy equivalence
+{lean}`C(X, G) ≃ₕ G`, with homotopy inverse the constant maps. -/
 def mappingSpaceGroupHomotopyEquiv (x : X) [ContractibleSpace {f : C(X, G) // f x = 1}] :
     C(X, G) ≃ₕ G where
   toFun := ⟨fun f ↦ f x, continuous_eval_const x⟩
@@ -114,14 +121,14 @@ def mappingSpaceGroupHomotopyEquiv (x : X) [ContractibleSpace {f : C(X, G) // f 
     ext g
     simp
 
-/-- `TauCeti.mappingSpaceGroupHomotopyEquiv` is evaluation at the basepoint. -/
+/-- {name}`TauCeti.mappingSpaceGroupHomotopyEquiv` is evaluation at the basepoint. -/
 @[simp]
 theorem mappingSpaceGroupHomotopyEquiv_apply (x : X)
     [ContractibleSpace {f : C(X, G) // f x = 1}] (f : C(X, G)) :
     mappingSpaceGroupHomotopyEquiv x f = f x :=
   (rfl)
 
-/-- The homotopy inverse of `TauCeti.mappingSpaceGroupHomotopyEquiv` sends a point to the
+/-- The homotopy inverse of {name}`TauCeti.mappingSpaceGroupHomotopyEquiv` sends a point to the
 constant map. -/
 @[simp]
 theorem mappingSpaceGroupHomotopyEquiv_symm_apply (x : X)

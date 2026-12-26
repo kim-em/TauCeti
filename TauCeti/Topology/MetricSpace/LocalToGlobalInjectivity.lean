@@ -8,21 +8,23 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Global injectivity of close maps from local injectivity
 
-Let `f` be a continuous injection from a compact space into a metric space, and fix an open
+Let $`f` be a continuous injection from a compact space into a metric space, and fix an open
 cover of the source. Every sufficiently uniformly close map that is injective on each cover
 member is globally injective. No continuity of the approximating map is needed.
 
 This separates the two issues in proving that an approximation remains an embedding: local
 injectivity on fixed patches and exclusion of collisions between distant patches. In secant
 approximation of a finite complex the patches can be vertex stars. On the compact set of pairs
-not lying together in any patch, the images under `f` have a positive minimum separation.
+not lying together in any patch, the images under $`f` have a positive minimum separation.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966),
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966),
   Chapter II, Section 9 (local and global control in secant approximation).
 -/
 

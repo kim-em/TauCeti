@@ -9,6 +9,9 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.Trans
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore loop components and the fundamental group
@@ -16,18 +19,18 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 The path components of the Moore loop space identify with the fundamental group. The map on
 loops is multiplicative when a loop is sent to the inverse of its fixed-interval homotopy class:
 Mathlib multiplies endomorphisms by reversed categorical composition
-(`FundamentalGroup.mul_def`), while Moore loops concatenate in traversal order.
+({name}`FundamentalGroup.mul_def`), while Moore loops concatenate in traversal order.
 
 The component identification uses the Moore/fixed-interval homotopy equivalence and
-`HomotopyGroup.zerothHomotopyLoopSpaceEquivFundamentalGroup`. This convention gives the
-multiplicative comparison needed for the degree-zero Pontryagin algebra.
-In particular, Moore loops are path connected exactly when the fundamental group is trivial.
-The multiplicative class is natural under based maps
-(`TauCeti.MooreLoopSpace.fundamentalGroupHom_map`), and so are the values of a family of characters
-of the fundamental groups (`TauCeti.MooreLoopSpace.apply_fundamentalGroupHom_congr_map`).
+{name}`HomotopyGroup.zerothHomotopyLoopSpaceEquivFundamentalGroup`. This convention gives the
+multiplicative comparison needed for the degree-zero Pontryagin algebra. In particular, Moore loops
+are path connected exactly when the fundamental group is trivial. The multiplicative class is
+natural under based maps ({forward}`TauCeti.MooreLoopSpace.fundamentalGroupHom_map`), and so are the
+values of a family of characters of the fundamental groups
+({forward}`TauCeti.MooreLoopSpace.apply_fundamentalGroupHom_congr_map`).
 
-See W. S. Massey, *Singular Homology Theory*, Chapter VII, and
-Barraud--Damian--Humilière--Oancea, *Floer homology with DG coefficients*, §2.2,
+See W. S. Massey, _Singular Homology Theory_, Chapter VII, and
+Barraud--Damian--Humilière--Oancea, _Floer homology with DG coefficients_, §2.2,
 https://arxiv.org/html/2404.07953v3#S2.SS2.
 -/
 
@@ -69,7 +72,7 @@ theorem fundamentalGroupHom_apply (γ : MooreLoopSpace X x) :
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ.toPath)) :=
   (rfl)
 
-/-- A Moore loop whose fixed-interval reparametrization stays at the base point has class `1`. -/
+/-- A Moore loop whose fixed-interval reparametrization stays at the base point has class $`1`. -/
 theorem fundamentalGroupHom_eq_one_of_toPath_eq {γ : MooreLoopSpace X x}
     (h : ∀ s, γ.toPath s = x) : fundamentalGroupHom x γ = 1 := by
   have h' : γ.toPath = (1 : MooreLoopSpace X x).toPath := by
@@ -103,7 +106,7 @@ theorem apply_fundamentalGroupHom_congr {G : Type*} [MulOneClass G]
   rw [MooreLoopSpace.ext h]
 
 /-- Path components of Moore loops identify with the fundamental group, in the multiplicative
-convention of `fundamentalGroupHom`. -/
+convention of {name}`fundamentalGroupHom`. -/
 def zerothHomotopyEquivFundamentalGroup (x : X) :
     ZerothHomotopy (MooreLoopSpace X x) ≃ FundamentalGroup X x :=
   ({ toFun := Quotient.map toPath (fun _ _ h ↦ h.map continuous_toPath)
@@ -170,10 +173,10 @@ theorem fundamentalGroupHom_map (f : C(X, Y)) (hf : f x = y) (γ : MooreLoopSpac
   ext t
   simp [toPath_apply, Path.cast_coe, toMoorePath_map, MoorePath.map_apply]
 
-/-- **Characters of Moore loops are natural under maps.** For a family `χ` of homomorphisms out of
-the fundamental groups of `Y` and a map `f : X → Y`, the value of `χ` on a Moore loop `α` with the
-same underlying Moore path as the image of a loop `β` at `x` is the value at `β` of the pulled-back
-character `χ (f x) ∘ f_*`. -/
+/-- *Characters of Moore loops are natural under maps.* For a family {lean}`χ` of homomorphisms out
+of the fundamental groups of {lean}`Y` and a map $`f : X \to Y`, the value of {lean}`χ` on a Moore
+loop {lean}`α` with the same underlying Moore path as the image of a loop {lean}`β` at {lean}`x` is
+the value at {lean}`β` of the pulled-back character `χ (f x) ∘ f_*`. -/
 theorem apply_fundamentalGroupHom_congr_map {G : Type*} [MulOneClass G]
     (χ : ∀ y : Y, FundamentalGroup Y y →* G) (f : C(X, Y)) {α : MooreLoopSpace Y y}
     {β : MooreLoopSpace X x}

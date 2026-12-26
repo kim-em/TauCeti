@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 
+set_option doc.verso true
+
 /-!
 # Gromov–Hausdorff compactness of a family with finite covers
 
@@ -16,7 +18,7 @@ have compact closure.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.28.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.28.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

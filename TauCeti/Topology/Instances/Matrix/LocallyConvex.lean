@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over a locally convex space are locally convex
 
-Mathlib gives `Matrix m n α` the product topology of `m → n → α`, and products of locally convex
-spaces are locally convex (`Pi.locallyConvexSpace`). Since `Matrix m n α` is a type synonym, this
-instance is not found for matrices automatically; this file transfers it. For instance, the
-matrices over `ℝ` or `ℂ` form a real locally convex space.
+Mathlib gives {forward_lean}`Matrix m n α` the product topology of $`m \to n \to \alpha`, and
+products of locally convex spaces are locally convex ({name}`Pi.locallyConvexSpace`). Since
+{forward_lean}`Matrix m n α` is a type synonym, this instance is not found for matrices
+automatically; this file transfers it. For instance, the matrices over $`\mathbb{R}` or
+$`\mathbb{C}` form a real locally convex space.
 -/
 
 public section

@@ -10,40 +10,46 @@ public import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.StoppingWords
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.CodingMap
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open set condition
 
-An iterated function system `F : TauCeti.IFS ι X` satisfies the *open set condition*
-(`TauCeti.IFS.OpenSetCondition`) if there is a nonempty open set `U` that each map sends into
-itself and whose images `F i '' U` are pairwise disjoint. This is the separation hypothesis under
-which the attractor of a similarity system has positive Hausdorff measure in its similarity
+An iterated function system $`F` (a {name}`TauCeti.IFS`) satisfies the _open set condition_
+({forward}`TauCeti.IFS.OpenSetCondition`) if there is a nonempty open set $`U` that each map sends
+into itself and whose images $`F_i(U)` are pairwise disjoint. This is the separation hypothesis
+under which the attractor of a similarity system has positive Hausdorff measure in its similarity
 dimension (the theorem of Moran and Hutchinson).
 
 This file proves the facts about the condition that hold in every metric space.
 
 * Each map sends every thickening of an attractor into itself
-  (`TauCeti.IFS.IsAttractor.mapsTo_thickening`), since the maps are `1`-Lipschitz.
-* A nonempty set `U` that each map sends into itself has an attractor in its closure
-  (`TauCeti.IFS.IsAttractor.subset_closure_of_mapsTo`): along every sequence of indices, the images
-  of a point of `U` stay in `U` and converge to the point of the attractor that the sequence codes.
-* If the open set condition holds and the system has an attractor, it holds with a bounded open
-  set (`TauCeti.IFS.IsAttractor.exists_isBounded_of_openSetCondition`), namely the part of `U`
-  within distance `1` of the attractor.
-* If the maps are injective on `U`, the images of `U` under two words neither of which is a
-  prefix of the other are disjoint (`TauCeti.IFS.disjoint_wordMap_image`). In particular the images
-  of `U` under the stopping words of a scale are pairwise disjoint
-  (`TauCeti.IFS.pairwiseDisjoint_stoppingWords_wordMap_image`): this is the family of images of
-  comparable size on which the volume argument of the theorem of Moran and Hutchinson runs.
-* If the images `F i '' K` of an attractor are pairwise disjoint (the strong separation condition),
-  the open set condition holds (`TauCeti.IFS.IsAttractor.openSetCondition_of_pairwise_disjoint`):
-  a small open neighbourhood of `K` serves as `U`.
+  ({forward}`TauCeti.IFS.IsAttractor.mapsTo_thickening`), since the maps are $`1`-Lipschitz.
+* A nonempty set $`U` that each map sends into itself has an attractor in its closure
+  ({forward}`TauCeti.IFS.IsAttractor.subset_closure_of_mapsTo`): along every sequence of indices,
+  the images of a point of $`U` stay in $`U` and converge to the point of the attractor that the
+  sequence codes.
+* If the open set condition holds and the system has an attractor, it holds with a bounded open set
+  ({forward}`TauCeti.IFS.IsAttractor.exists_isBounded_of_openSetCondition`), namely the part of $`U`
+  within distance $`1` of the attractor.
+* If the maps are injective on $`U`, the images of $`U` under two words neither of which is a prefix
+  of the other are disjoint ({forward}`TauCeti.IFS.disjoint_wordMap_image`). In particular the
+  images of $`U` under the stopping words of a scale are pairwise disjoint
+  ({forward}`TauCeti.IFS.pairwiseDisjoint_stoppingWords_wordMap_image`): this is the family of
+  images of comparable size on which the volume argument of the theorem of Moran and Hutchinson
+  runs.
+* If the images $`F_i(K)` of an attractor are pairwise disjoint (the strong separation condition),
+  the open set condition holds
+  ({forward}`TauCeti.IFS.IsAttractor.openSetCondition_of_pairwise_disjoint`): a small open
+  neighbourhood of $`K` serves as $`U`.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   5.2(1) and 5.2(2)(a).
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Definition 2.2.1.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Definition 2.2.1.
 -/
 
 public section
@@ -56,9 +62,9 @@ namespace TauCeti.IFS
 variable {ι X : Type*} [MetricSpace X] {F : IFS ι X} {K U : Set X}
 
 variable (F) in
-/-- An iterated function system satisfies the *open set condition* if some nonempty open set `U`
-is sent into itself by every map, with pairwise disjoint images `F i '' U` (Hutchinson 1981,
-5.2(1); Bishop and Peres, Definition 2.2.1, where `U` is also bounded). -/
+/-- An iterated function system satisfies the _open set condition_ if some nonempty open set $`U`
+is sent into itself by every map, with pairwise disjoint images $`F_i(U)` (Hutchinson 1981,
+5.2(1); Bishop and Peres, Definition 2.2.1, where $`U` is also bounded). -/
 def OpenSetCondition : Prop :=
   ∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ (∀ i, MapsTo (F i) U U) ∧
     Pairwise (Disjoint on fun i ↦ F i '' U)
@@ -68,9 +74,9 @@ theorem openSetCondition_iff :
       Pairwise (Disjoint on fun i ↦ F i '' U) :=
   Iff.rfl
 
-/-- If every map is injective on `U` and sends it into itself, with pairwise disjoint images
-`F i '' U`, then the images of `U` under two words neither of which is a prefix of the other are
-disjoint. -/
+/-- If every map is injective on {lean}`U` and sends it into itself, with pairwise disjoint images
+$`F_i(U)`, then the images of {lean}`U` under two words neither of which is a prefix of the other
+are disjoint. -/
 theorem disjoint_wordMap_image (hinj : ∀ i, InjOn (F i) U) (hU : ∀ i, MapsTo (F i) U U)
     (hdisj : Pairwise (Disjoint on fun i ↦ F i '' U)) {v w : List ι} (hvw : ¬v <+: w)
     (hwv : ¬w <+: v) : Disjoint (F.wordMap v '' U) (F.wordMap w '' U) := by
@@ -90,8 +96,9 @@ theorem disjoint_wordMap_image (hinj : ∀ i, InjOn (F i) U) (hU : ∀ i, MapsTo
       · exact (hdisj hij).mono (image_mono (F.mapsTo_wordMap hU v).image_subset)
           (image_mono (F.mapsTo_wordMap hU w).image_subset)
 
-/-- If every map is injective on `U` and sends it into itself, with pairwise disjoint images
-`F i '' U`, then at every scale the images of `U` under the stopping words are pairwise disjoint. -/
+/-- If every map is injective on {lean}`U` and sends it into itself, with pairwise disjoint images
+$`F_i(U)`, then at every scale the images of {lean}`U` under the stopping words are pairwise
+disjoint. -/
 theorem pairwiseDisjoint_stoppingWords_wordMap_image (hinj : ∀ i, InjOn (F i) U)
     (hU : ∀ i, MapsTo (F i) U U) (hdisj : Pairwise (Disjoint on fun i ↦ F i '' U)) (ρ : ℝ≥0) :
     (F.stoppingWords ρ).PairwiseDisjoint fun w ↦ F.wordMap w '' U := fun _ hv _ hw hvw ↦
@@ -100,16 +107,16 @@ theorem pairwiseDisjoint_stoppingWords_wordMap_image (hinj : ∀ i, InjOn (F i) 
 
 namespace IsAttractor
 
-/-- Each map sends every thickening of an attractor into itself, since it is `1`-Lipschitz. -/
+/-- Each map sends every thickening of an attractor into itself, since it is $`1`-Lipschitz. -/
 theorem mapsTo_thickening (hK : F.IsAttractor K) (i : ι) (δ : ℝ) :
     MapsTo (F i) (thickening δ K) (thickening δ K) :=
   mapsTo_iff_image_subset.2 <|
     ((F.lipschitz i).image_thickening_subset (F.ratio_le_one i) δ K).trans
       (thickening_subset_of_subset δ (hK.image_subset i))
 
-/-- **An attractor lies in the closure of every nonempty invariant set.** If every map of a system
-with finitely many maps sends a nonempty set `U` into itself, then every attractor lies in the
-closure of `U`. -/
+/-- *An attractor lies in the closure of every nonempty invariant set.* If every map of a system
+with finitely many maps sends a nonempty set {lean}`U` into itself, then every attractor lies in the
+closure of {lean}`U`. -/
 theorem subset_closure_of_mapsTo [Finite ι] (hK : F.IsAttractor K) (hU₀ : U.Nonempty)
     (hU : ∀ i, MapsTo (F i) U U) : K ⊆ closure U := by
   let : TopologicalSpace ι := ⊥
@@ -122,9 +129,9 @@ theorem subset_closure_of_mapsTo [Finite ι] (hK : F.IsAttractor K) (hU₀ : U.N
   exact mem_closure_of_tendsto (hπ.tendsto_wordMap ω u)
     (Eventually.of_forall fun n ↦ F.mapsTo_wordMap hU _ hu)
 
-/-- **The open set condition with a bounded set.** If a system with finitely many maps and an
-attractor `K` satisfies the open set condition, it does so with a bounded open set whose closure
-contains `K`. -/
+/-- *The open set condition with a bounded set.* If a system with finitely many maps and an
+attractor {lean}`K` satisfies the open set condition, it does so with a bounded open set whose
+closure contains {lean}`K`. -/
 theorem exists_isBounded_of_openSetCondition [Finite ι] (hK : F.IsAttractor K)
     (h : F.OpenSetCondition) :
     ∃ U : Set X, IsOpen U ∧ Bornology.IsBounded U ∧ K ⊆ closure U ∧ (∀ i, MapsTo (F i) U U) ∧
@@ -145,9 +152,9 @@ theorem exists_isBounded_of_openSetCondition [Finite ι] (hK : F.IsAttractor K)
     fun i j hij ↦ (hdisj hij).mono (image_mono inter_subset_left)
       (image_mono inter_subset_left)⟩
 
-/-- **The strong separation condition implies the open set condition.** If the images `F i '' K`
+/-- *The strong separation condition implies the open set condition.* If the images $`F_i(K)`
 of an attractor under a system with finitely many maps are pairwise disjoint, the open set
-condition holds, with a small open neighbourhood of `K` as the open set (Hutchinson 1981,
+condition holds, with a small open neighbourhood of {lean}`K` as the open set (Hutchinson 1981,
 5.2(2)(a)). -/
 theorem openSetCondition_of_pairwise_disjoint [Finite ι] (hK : F.IsAttractor K)
     (hdisj : Pairwise (Disjoint on fun i ↦ F i '' K)) : F.OpenSetCondition := by

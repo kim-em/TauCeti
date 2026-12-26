@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Topology.Algebra.Module.Homogeneous
 public import TauCeti.Topology.PL.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The germ of a piecewise-linear map is conical
 
-Near a point `x`, a piecewise-linear map `f` is the cone on its values near `x`: it is affine
-along every segment from `x` to a nearby point. Indeed, only the finitely many cells of a
-piecewise-affine decomposition that contain `x` meet a small neighbourhood of `x`, and each of
-them is convex, so it contains the whole segment from `x` to any of its points; on that segment
-`f` agrees with one affine map (`TauCeti.IsPLWithinAt.eventually_apply_lineMap`).
+Near a point $`x`, a piecewise-linear map $`f` is the cone on its values near $`x`: it is affine
+along every segment from $`x` to a nearby point. Indeed, only the finitely many cells of a
+piecewise-affine decomposition that contain $`x` meet a small neighbourhood of $`x`, and each of
+them is convex, so it contains the whole segment from $`x` to any of its points; on that segment
+$`f` agrees with one affine map ({forward}`TauCeti.IsPLWithinAt.eventually_apply_lineMap`).
 
-When `f` is piecewise linear on a neighbourhood of `x`, this local structure is a single global
-object. Near `x` a convex polyhedron containing `x` is the translate of a polyhedral cone
-(`TauCeti.IsConvexPolyhedron.exists_cone`), and the linear parts of the affine pieces of `f` on
-these cones assemble into one map `L : E → F` which is
+When $`f` is piecewise linear on a neighbourhood of $`x`, this local structure is a single global
+object. Near $`x` a convex polyhedron containing $`x` is the translate of a polyhedral cone
+({name}`TauCeti.IsConvexPolyhedron.exists_cone`), and the linear parts of the affine pieces of $`f`
+on these cones assemble into one map $`L : E \to F` which is
 
 * piecewise affine on the whole space, with finitely many polyhedral cones as cells;
-* positively homogeneous, `L (c • v) = c • L v` for `c ≥ 0`;
-* the germ of `f` at `x`, in the sense that `f y = f x + L (y - x)` for `y` near `x`
+* positively homogeneous, $`L (c \cdot v) = c \cdot L v` for $`c \ge 0`;
+* the germ of $`f` at $`x`, in the sense that $`f(y) = f(x) + L(y - x)` for $`y` near $`x`
 
-(`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`). If `f` is injective near `x`, then
-`L` is injective (`TauCeti.injective_of_eventually_eq_add`).
+({forward}`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`). If $`f` is injective near
+$`x`, then $`L` is injective ({name}`TauCeti.injective_of_eventually_eq_add`).
 
-Rourke and Sanderson *define* a PL map as one that is conical on a star of each point; these
-results show that the cell-by-cell notion `TauCeti.IsPLOn` has that property. Near `x`, the image
-of `f` is the cone with vertex `f x` on the image of a small sphere about `x` under `L`.
+Rourke and Sanderson _define_ a PL map as one that is conical on a star of each point; these results
+show that the cell-by-cell notion {name}`TauCeti.IsPLOn` has that property. Near $`x`, the image of
+$`f` is the cone with vertex $`f(x)` on the image of a small sphere about $`x` under $`L`.
 
-When `E` is a finite-dimensional real normed space, `F` is a real normed space and `L` vanishes
-only at the origin (for example when `f` is injective near `x`, so that `L` is injective), the
-radial normalization `Continuous.exists_homeomorph_norm_eq` of the source turns `L` into the cone
-over a map of unit spheres, the link of `f` at `x`. This is the local model that reduces questions
-about PL embeddings near a point, such as their local flatness, to questions about cones. Without
-these hypotheses no such normalization exists: a constant PL map has `L = 0`.
+When $`E` is a finite-dimensional real normed space, $`F` is a real normed space and $`L` vanishes
+only at the origin (for example when $`f` is injective near $`x`, so that $`L` is injective), the
+radial normalization
+{name (scope := "TauCeti.Analysis.Normed.Module.Homogeneous")}`Continuous.exists_homeomorph_norm_eq`
+of the source turns $`L` into the cone over a map of unit spheres, the link of $`f` at $`x`. This is
+the local model that reduces questions about PL embeddings near a point, such as their local
+flatness, to questions about cones. Without these hypotheses no such normalization exists: a
+constant PL map has $`L = 0`.
 
 ## Main results
 
-* `TauCeti.IsPLWithinAt.eventually_apply_lineMap`: a map PL within a set star-shaped about `x` is
-  affine along the segments from `x` to the points of the set near `x`.
-* `TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`: the germ at `x` of a map PL on a
-  neighbourhood of `x` is that of `y ↦ f x + L (y - x)`, for a positively homogeneous map `L`
-  piecewise affine on the whole space.
+* {forward}`TauCeti.IsPLWithinAt.eventually_apply_lineMap`: a map PL within a set star-shaped about
+  $`x` is affine along the segments from $`x` to the points of the set near $`x`.
+* {forward}`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`: the germ at $`x` of a map PL
+  on a neighbourhood of $`x` is that of $`y \mapsto f x + L (y - x)`, for a positively homogeneous
+  map $`L` piecewise affine on the whole space.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, 1.1 (stars and links of points of polyhedra) and 1.4 (PL maps as the maps which are
   conical on a star of each point).
 -/
@@ -66,10 +71,11 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
   {f : E → F} {s : Set E} {x : E}
 
-/-- **A piecewise-linear map is affine along the segments from a point.** If `f` is piecewise
-linear within `s` at `x`, and `s` is star-shaped about `x`, then for every `y ∈ s` close enough
-to `x`, `f` is affine on the segment from `x` to `y`:
-`f (lineMap x y t) = lineMap (f x) (f y) t` for `t ∈ [0, 1]`. -/
+/-- *A piecewise-linear map is affine along the segments from a point.* If {lean}`f` is piecewise
+linear within {lean}`s` at {lean}`x`, and {lean}`s` is star-shaped about {lean}`x`, then for every
+$`y \in s` close enough to {lean}`x`, {lean}`f` is affine on the segment from {lean}`x` to $`y`:
+$`f(\operatorname{lineMap}(x, y, t)) = \operatorname{lineMap}(f(x), f(y), t)` for $`t \in [0, 1]`.
+-/
 theorem IsPLWithinAt.eventually_apply_lineMap (hf : IsPLWithinAt f s x) (hs : StarConvex ℝ x s) :
     ∀ᶠ y in 𝓝[s] x, ∀ t ∈ Icc (0 : ℝ) 1,
       f (AffineMap.lineMap x y t) = AffineMap.lineMap (f x) (f y) t := by
@@ -98,13 +104,13 @@ theorem IsPLWithinAt.eventually_apply_lineMap (hf : IsPLWithinAt f s x) (hs : St
 
 variable [IsTopologicalAddGroup F]
 
-/-- **The germ of a piecewise-linear map is conical.** If `f` is piecewise linear within a
-neighbourhood `s` of `x`, then there is a map `L : E → F`, piecewise affine on the whole space
-and positively homogeneous, with `f y = f x + L (y - x)` for all `y` near `x`.
+/-- *The germ of a piecewise-linear map is conical.* If {lean}`f` is piecewise linear within a
+neighbourhood {lean}`s` of {lean}`x`, then there is a map $`L : E \to F`, piecewise affine on the
+whole space and positively homogeneous, with $`f(y) = f(x) + L(y - x)` for all $`y` near {lean}`x`.
 
-The cells of `L` are polyhedral cones, one for each cell of a piecewise-affine decomposition of
-`f` near `x` that contains `x`, and on each of them `L` is the linear part of the affine piece of
-`f` on that cell. -/
+The cells of $`L` are polyhedral cones, one for each cell of a piecewise-affine decomposition of
+{lean}`f` near {lean}`x` that contains {lean}`x`, and on each of them $`L` is the linear part of the
+affine piece of {lean}`f` on that cell. -/
 theorem IsPLWithinAt.exists_eventually_eq_add_homogeneous (hf : IsPLWithinAt f s x)
     (hs : s ∈ 𝓝 x) :
     ∃ L : E → F, IsPiecewiseAffineOn L univ ∧ (∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v) ∧

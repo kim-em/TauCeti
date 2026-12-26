@@ -7,44 +7,48 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesically convex sets
 
-A set `C` of a pseudometric space is *geodesically convex* when it contains, for any two of its
-points `x, y`, every geodesic segment from `x` to `y` on the parameter interval `[0, 1]`. This is
-the metric counterpart of Mathlib's `Convex ℝ`, which needs a vector space: in a real seminormed
-space every geodesically convex set is convex, because affine segments are geodesic segments, and
-in a strictly convex real normed space the two notions agree, because there every geodesic segment
-is affine. Without strict convexity a convex set need not be geodesically convex: in `ℝ²` with the
-sup norm the segment from `(0, 0)` to `(2, 0)` is convex, but a geodesic segment between its ends
-passes through `(1, 1)`.
+A set $`C` of a pseudometric space is _geodesically convex_ when it contains, for any two of its
+points $`x, y`, every geodesic segment from $`x` to $`y` on the parameter interval $`[0, 1]`. This
+is the metric counterpart of Mathlib's {name}`Convex` over {lean}`ℝ`, which needs a vector space: in
+a real seminormed space every geodesically convex set is convex, because affine segments are
+geodesic segments, and in a strictly convex real normed space the two notions agree, because there
+every geodesic segment is affine. Without strict convexity a convex set need not be geodesically
+convex: in $`\mathbb{R}^2` with the sup norm the segment from $`(0, 0)` to $`(2, 0)` is convex, but
+a geodesic segment between its ends passes through $`(1, 1)`.
 
 Geodesically convex sets are the natural domains for minimizing convex functions on geodesic
 spaces, such as distance functions and barycentric energies in CAT(0) spaces. In a geodesic space
 a geodesically convex set contains a midpoint of any two of its points
-(`TauCeti.IsGeodesicallyConvexSet.exists_dist_eq_half`), which is what midpoint convexity
+({forward}`TauCeti.IsGeodesicallyConvexSet.exists_dist_eq_half`), which is what midpoint convexity
 arguments use.
 
 ## Main definitions
 
-* `TauCeti.IsGeodesicallyConvexSet C`: every geodesic segment between two points of `C` stays in
-  `C` on `[0, 1]`.
+* {forward}`TauCeti.IsGeodesicallyConvexSet` of $`C`: every geodesic segment between two points of
+  $`C` stays in $`C` on $`[0, 1]`.
 
 ## Main results
 
-* `TauCeti.IsGeodesicallyConvexSet.exists_dist_eq_half`: in a geodesic space, two points of a
-  geodesically convex set have a metric midpoint in the set.
-* `TauCeti.isGeodesicallyConvexSet_iInter`, `TauCeti.isGeodesicallyConvexSet_sInter`: geodesic
-  convexity is stable under intersections.
-* `TauCeti.IsGeodesicallyConvexSet.convex`: in a real seminormed space a geodesically convex set
-  is convex.
-* `TauCeti.isGeodesicallyConvexSet_iff_convex`: in a strictly convex real normed space geodesic
-  convexity is convexity.
+* {forward}`TauCeti.IsGeodesicallyConvexSet.exists_dist_eq_half`: in a geodesic space, two points of
+  a geodesically convex set have a metric midpoint in the set.
+* {forward}`TauCeti.isGeodesicallyConvexSet_iInter`,
+  {forward}`TauCeti.isGeodesicallyConvexSet_sInter`: geodesic convexity is stable under
+  intersections.
+* {forward}`TauCeti.IsGeodesicallyConvexSet.convex`: in a real seminormed space a geodesically
+  convex set is convex.
+* {forward}`TauCeti.isGeodesicallyConvexSet_iff_convex`: in a strictly convex real normed space
+  geodesic convexity is convexity.
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat Kernels
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat Kernels
   and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003), 357--390;
   Def 1.4.
 -/
@@ -59,8 +63,9 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] {C D : Set X} {γ : ℝ → X} {x y : X} {t : ℝ}
 
-/-- A set `C` is *geodesically convex* when, for any two points `x, y ∈ C`, every geodesic segment
-`γ` from `x` to `y` satisfies `γ t ∈ C` for `t ∈ [0, 1]` (Sturm, Def 1.4). -/
+/-- A set {lean}`C` is _geodesically convex_ when, for any two points $`x, y \in C`, every geodesic
+segment $`\gamma` from $`x` to $`y` satisfies $`\gamma t \in C` for $`t \in [0, 1]` (Sturm, Def
+1.4). -/
 def IsGeodesicallyConvexSet (C : Set X) : Prop :=
   ∀ ⦃x⦄, x ∈ C → ∀ ⦃y⦄, y ∈ C → ∀ ⦃γ : ℝ → X⦄, IsGeodesicSegment γ x y →
     ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ C
@@ -72,13 +77,13 @@ theorem isGeodesicallyConvexSet_def :
   Iff.rfl
 
 /-- A geodesic segment between two points of a geodesically convex set stays in the set on
-`[0, 1]`. -/
+$`[0, 1]`. -/
 theorem IsGeodesicallyConvexSet.apply_mem (hC : IsGeodesicallyConvexSet C) (hx : x ∈ C)
     (hy : y ∈ C) (hγ : IsGeodesicSegment γ x y) (ht : t ∈ Icc (0 : ℝ) 1) : γ t ∈ C :=
   hC hx hy hγ t ht
 
 /-- In a geodesic space two points of a geodesically convex set have a metric midpoint in the
-set: a point `m ∈ C` with `d(x, m) = d(m, y) = d(x, y) / 2`. -/
+set: a point $`m \in C` with $`d(x, m) = d(m, y) = d(x, y) / 2`. -/
 theorem IsGeodesicallyConvexSet.exists_dist_eq_half [IsGeodesicSpace X]
     (hC : IsGeodesicallyConvexSet C) (hx : x ∈ C) (hy : y ∈ C) :
     ∃ m ∈ C, dist x m = dist x y / 2 ∧ dist m y = dist x y / 2 := by
@@ -129,9 +134,9 @@ theorem IsGeodesicallyConvexSet.convex {E : Type*} [SeminormedAddCommGroup E] [N
     rintro _ ⟨t, ht, rfl⟩
     exact hC.apply_mem hx hy (isGeodesicSegment_lineMap x y) ht
 
-/-- In a strictly convex real normed space a set is geodesically convex if and only if it is
-convex, since every geodesic segment is affine there. Strict convexity is needed: in `ℝ²` with the
-sup norm the segment from `(0, 0)` to `(2, 0)` is convex, but not geodesically convex. -/
+/-- In a strictly convex real normed space a set is geodesically convex if and only if it is convex,
+since every geodesic segment is affine there. Strict convexity is needed: in $`\mathbb{R}^2` with
+the sup norm the segment from $`(0, 0)` to $`(2, 0)` is convex, but not geodesically convex. -/
 theorem isGeodesicallyConvexSet_iff_convex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [StrictConvexSpace ℝ E] {C : Set E} : IsGeodesicallyConvexSet C ↔ Convex ℝ C :=
   ⟨IsGeodesicallyConvexSet.convex, fun hC _ hx _ hy _ hγ _ ht ↦

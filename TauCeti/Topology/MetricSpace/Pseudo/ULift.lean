@@ -9,17 +9,22 @@ public import Mathlib.Algebra.Group.ULift
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls in a universe lift
 
-The distance on `ULift X` is the distance of the underlying points, so `Homeomorph.ulift`
-restricts to a homeomorphism from the closed ball of `ULift X` about `x` onto the closed ball of
-`X` about `x.down` (`Homeomorph.uliftClosedBall`). It moves a disk such as the closed unit ball
-of `Fin n → ℝ` to a higher universe without changing it as a space.
+The distance on {forward_lean}`ULift X` is the distance of the underlying points, so
+{name}`Homeomorph.ulift` restricts to a homeomorphism from the closed ball of
+{forward_lean}`ULift X` about $`x` onto the closed ball of $`X` about {name}`ULift.down` of $`x`
+({forward}`Homeomorph.uliftClosedBall`). It moves a disk such as the closed unit ball of
+{forward_lean}`Fin n → ℝ` to a higher universe without changing it as a space.
 
-`TauCeti.closedBallOnePoint c hc` is the point `(c)` of the lifted closed unit ball of `ℝ¹`, for
-`|c| ≤ 1`; it depends continuously on `c` (`TauCeti.continuous_closedBallOnePoint`).
+{forward}`TauCeti.closedBallOnePoint` applied to $`c` and $`hc` is the point $`(c)` of the lifted
+closed unit ball of $`\mathbb{R}^1`, for $`|c| \le 1`; it depends continuously on $`c`
+({forward}`TauCeti.continuous_closedBallOnePoint`).
 -/
 
 public section
@@ -32,8 +37,8 @@ namespace Homeomorph
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The closed ball of `ULift X` about `x` is homeomorphic to the closed ball of `X` about
-`x.down` of the same radius, by forgetting the universe lift. -/
+/-- The closed ball of {lean}`ULift X` about {lean}`x` is homeomorphic to the closed ball of
+{lean}`X` about {lean}`x.down` of the same radius, by forgetting the universe lift. -/
 def uliftClosedBall (x : ULift X) (r : ℝ) : closedBall x r ≃ₜ closedBall x.down r :=
   Homeomorph.ulift.subtype fun _ ↦ Iff.rfl
 
@@ -51,20 +56,20 @@ end Homeomorph
 
 namespace TauCeti
 
-/-- The point `(c)` of the closed unit ball of `ℝ¹`, lifted to the universe `u`. -/
+/-- The point $`(c)` of the closed unit ball of $`\mathbb{R}^1`, lifted to the universe $`u`. -/
 def closedBallOnePoint (c : ℝ) (hc : |c| ≤ 1) : closedBall (0 : ULift.{u} (Fin 1 → ℝ)) 1 :=
   ⟨ULift.up fun _ ↦ c, by
     rw [mem_closedBall, ULift.dist_eq, ULift.zero_down, Pi.zero_def, dist_pi_const,
       Real.dist_0_eq_abs]
     exact hc⟩
 
-/-- The coordinate of `closedBallOnePoint c hc` is the constant `c`. -/
+/-- The coordinate of {lean}`closedBallOnePoint c hc` is the constant {lean}`c`. -/
 @[simp]
 lemma closedBallOnePoint_down (c : ℝ) (hc : |c| ≤ 1) :
     ((closedBallOnePoint.{u} c hc : ULift.{u} (Fin 1 → ℝ))).down = fun _ ↦ c :=
   (rfl)
 
-/-- `closedBallOnePoint` depends continuously on its coordinate. -/
+/-- {name}`closedBallOnePoint` depends continuously on its coordinate. -/
 @[fun_prop]
 lemma continuous_closedBallOnePoint {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) (h : ∀ x, |f x| ≤ 1) :

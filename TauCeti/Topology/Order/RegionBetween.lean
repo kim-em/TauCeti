@@ -10,45 +10,52 @@ public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import TauCeti.Topology.ContinuousOn.ClosedGraph
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures of bands and band interpolation maps
 
-A *band* over a set `s ⊆ X` is the region between two real functions on `s`: Mathlib's open
-`regionBetween φ φ' s`, and its closed counterpart `TauCeti.closedRegionBetween φ φ' s`. Bands
-and graphs over the simplices of a base triangulation are the cells of the prismatic
-decomposition in Łojasiewicz's triangulation of semianalytic sets. This file develops the
-elementary endpoint calculus which glues the cell maps of that construction.
+A _band_ over a set $`s \subseteq X` is the region between two real functions on $`s`: Mathlib's
+open {forward_lean}`regionBetween φ φ' s`, and its closed counterpart
+{forward_lean}`TauCeti.closedRegionBetween φ φ' s`. Bands and graphs over the simplices of a base
+triangulation are the cells of the prismatic decomposition in Łojasiewicz's triangulation of
+semianalytic sets. This file develops the elementary endpoint calculus which glues the cell maps of
+that construction.
 
-* `TauCeti.closure_regionBetween`: if `φ < φ'` on `s` and both are continuous on `closure s`, then
-  the closure of the open band over `s` is the closed band over `closure s`.
-  `TauCeti.closure_regionBetween_of_closure_graphOn_eq` states this, following Łojasiewicz, for
-  endpoint functions whose graph closures are bounded single-valued functions on `closure s`.
-* `TauCeti.regionBetweenMap g φ φ' ψ ψ'`: over a base map `g`, the map interpolating affinely
-  between the fibres `[φ x, φ' x]` and `[ψ (g x), ψ' (g x)]`, lower endpoint to lower endpoint.
-  A collapsed fibre `φ x = φ' x` is sent to `(g x, ψ (g x))`, so for ordered endpoints a source
-  fibre is mapped onto its target fibre when it is nondegenerate, or when both fibres collapse.
+* {forward}`TauCeti.closure_regionBetween`: if $`\varphi < \varphi'` on $`s` and both are continuous
+  on $`\operatorname{closure}(s)`, then the closure of the open band over $`s` is the closed band
+  over $`\operatorname{closure}(s)`. {forward}`TauCeti.closure_regionBetween_of_closure_graphOn_eq`
+  states this, following Łojasiewicz, for endpoint functions whose graph closures are bounded
+  single-valued functions on $`\operatorname{closure}(s)`.
+* {forward_lean}`TauCeti.regionBetweenMap g φ φ' ψ ψ'`: over a base map $`g`, the map interpolating
+  affinely between the fibres $`[\varphi x, \varphi' x]` and $`[\psi(g(x)), \psi'(g(x))]`, lower
+  endpoint to lower endpoint. A collapsed fibre $`\varphi x = \varphi' x` is sent to
+  $`(g(x), \psi(g(x)))`, so for ordered endpoints a source fibre is mapped onto its target fibre
+  when it is nondegenerate, or when both fibres collapse.
 * Graph and restriction compatibility: the band map restricts to the graph maps of its endpoints
-  (`TauCeti.image_regionBetweenMap_graphOn_lower`, `TauCeti.image_regionBetweenMap_graphOn_upper`)
-  and depends only on the data over the points it is evaluated at
-  (`TauCeti.eqOn_regionBetweenMap`). It maps closed bands to closed bands and open bands to open
-  bands, and the band map of an inverse base map is its inverse
-  (`TauCeti.bijOn_regionBetweenMap`, `TauCeti.bijOn_regionBetweenMap_regionBetween`).
-* `TauCeti.continuousOn_regionBetweenMap`: the band map is continuous on the closed band whenever
-  the base and endpoint maps are continuous and every collapsed source fibre lies over a collapsed
-  target fibre.
-* `TauCeti.isPreconnected_regionBetween`, `TauCeti.isConnected_regionBetween`: over a preconnected
-  (connected) base with continuous, strictly ordered endpoints the open band is preconnected
-  (connected), being the image of `s × (0, 1)` under the band map.
-* `PartialHomeomorph.regionBetween`: when the base map is a partial homeomorphism and the
+  ({forward}`TauCeti.image_regionBetweenMap_graphOn_lower`,
+  {forward}`TauCeti.image_regionBetweenMap_graphOn_upper`) and depends only on the data over the
+  points it is evaluated at ({forward}`TauCeti.eqOn_regionBetweenMap`). It maps closed bands to
+  closed bands and open bands to open bands, and the band map of an inverse base map is its inverse
+  ({forward}`TauCeti.bijOn_regionBetweenMap`,
+  {forward}`TauCeti.bijOn_regionBetweenMap_regionBetween`).
+* {forward}`TauCeti.continuousOn_regionBetweenMap`: the band map is continuous on the closed band
+  whenever the base and endpoint maps are continuous and every collapsed source fibre lies over a
+  collapsed target fibre.
+* {forward}`TauCeti.isPreconnected_regionBetween`, {forward}`TauCeti.isConnected_regionBetween`:
+  over a preconnected (connected) base with continuous, strictly ordered endpoints the open band is
+  preconnected (connected), being the image of $`s \times (0, 1)` under the band map.
+* {forward}`PartialHomeomorph.regionBetween`: when the base map is a partial homeomorphism and the
   continuous endpoints are strictly ordered, interpolation is a partial homeomorphism between the
   open bands. Its inverse uses the inverse base map with the endpoint pairs exchanged.
-  `OpenPartialHomeomorph.regionBetween` is the same map for open partial homeomorphisms, between
-  open bands.
+  {forward}`OpenPartialHomeomorph.regionBetween` is the same map for open partial homeomorphisms,
+  between open bands.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) **18**
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Ann. Scuola Norm. Sup. Pisa (3) *18*
   (1964), 449–474, §2, Lemmas 11, 12 and 14.
 -/
 
@@ -62,8 +69,9 @@ section closedRegionBetween
 
 variable {α : Type*}
 
-/-- The closed region between two real-valued functions on a set: the points `(x, t)` with
-`x ∈ s` and `f x ≤ t ≤ g x`. This is the closed counterpart of `regionBetween f g s`. -/
+/-- The closed region between two real-valued functions on a set: the points $`(x, t)` with
+$`x \in s` and $`f x \le t \le g x`. This is the closed counterpart of {lean}`regionBetween f g s`.
+-/
 def closedRegionBetween (f g : α → ℝ) (s : Set α) : Set (α × ℝ) :=
   {p : α × ℝ | p.1 ∈ s ∧ p.2 ∈ Icc (f p.1) (g p.1)}
 
@@ -83,16 +91,16 @@ theorem closedRegionBetween_self (f : α → ℝ) (s : Set α) :
   ext ⟨x, t⟩
   simp [le_antisymm_iff, and_comm]
 
-/-- The closed region between two constant functions over a set `s` is the prism
-`s ×ˢ Icc y₁ y₂`. -/
+/-- The closed region between two constant functions over a set {lean}`s` is the prism
+{lean}`s ×ˢ Icc y₁ y₂`. -/
 @[simp]
 theorem closedRegionBetween_const (s : Set α) (y₁ y₂ : ℝ) :
     closedRegionBetween (Function.const α y₁) (Function.const α y₂) s = s ×ˢ Icc y₁ y₂ := by
   ext ⟨x, t⟩
   simp
 
-/-- The open region between two constant functions over a set `s` is the prism
-`s ×ˢ Ioo y₁ y₂`. -/
+/-- The open region between two constant functions over a set {lean}`s` is the prism
+{lean}`s ×ˢ Ioo y₁ y₂`. -/
 @[simp]
 theorem regionBetween_const (s : Set α) (y₁ y₂ : ℝ) :
     regionBetween (Function.const α y₁) (Function.const α y₂) s = s ×ˢ Ioo y₁ y₂ := by
@@ -144,9 +152,9 @@ theorem isClosed_closedRegionBetween [TopologicalSpace α] {f g : α → ℝ} {s
     and_true, Function.comp_apply]
   tauto
 
-/-- **Łojasiewicz's band closure lemma**, for endpoints continuous on the closure of the base:
-if `f < g` on `s`, then the closure of the open band between `f` and `g` over `s` is the closed
-band over `closure s`. -/
+/-- *Łojasiewicz's band closure lemma*, for endpoints continuous on the closure of the base: if
+$`f < g` on {lean}`s`, then the closure of the open band between {lean}`f` and {lean}`g` over
+{lean}`s` is the closed band over {lean}`closure s`. -/
 theorem closure_regionBetween [TopologicalSpace α] {f g : α → ℝ} {s : Set α}
     (hf : ContinuousOn f (closure s)) (hg : ContinuousOn g (closure s))
     (hfg : ∀ x ∈ s, f x < g x) :
@@ -182,10 +190,10 @@ theorem closure_regionBetween [TopologicalSpace α] {f g : α → ℝ} {s : Set 
     · simp [H, ← hfgx, le_antisymm hft (hfgx ▸ htg)]
     · simp [H, div_mul_cancel₀ _ (sub_pos.mpr hfgx).ne']
 
-/-- **Łojasiewicz's band closure lemma**: if `f < g` on `s` and the closures of the graphs of
-`f` and `g` over `s` are the graphs over `closure s` of bounded functions `F` and `G`, then the
-closure of the open band between `f` and `g` over `s` is the closed band between `F` and `G` over
-`closure s`. -/
+/-- *Łojasiewicz's band closure lemma*: if $`f < g` on {lean}`s` and the closures of the graphs of
+{lean}`f` and {lean}`g` over {lean}`s` are the graphs over {lean}`closure s` of bounded functions
+{lean}`F` and {lean}`G`, then the closure of the open band between {lean}`f` and {lean}`g` over
+{lean}`s` is the closed band between {lean}`F` and {lean}`G` over {lean}`closure s`. -/
 theorem closure_regionBetween_of_closure_graphOn_eq [TopologicalSpace α] {f g F G : α → ℝ}
     {s : Set α} (hF : closure (s.graphOn f) = (closure s).graphOn F)
     (hG : closure (s.graphOn g) = (closure s).graphOn G)
@@ -210,13 +218,14 @@ section regionBetweenMap
 
 variable {X Y : Type*}
 
-/-- The band interpolation map over a base map `g : X → Y`, from the band between `φ` and `φ'`
-to the band between `ψ` and `ψ'`. It sends `(x, t)` to `(g x, s)` where
-`s = ψ (g x) + (t - φ x) / (φ' x - φ x) * (ψ' (g x) - ψ (g x))`. If `φ x < φ' x` and
-`ψ (g x) ≤ ψ' (g x)`, it maps the fibre `[φ x, φ' x]` affinely onto `[ψ (g x), ψ' (g x)]`. When the
-source endpoints coincide, the quotient is `0` and the point is sent to `(g x, ψ (g x))`
-(`regionBetweenMap_of_eq`), so a collapsed source fibre is mapped onto its target fibre only when
-that collapses too. -/
+/-- The band interpolation map over a base map $`g : X \to Y`, from the band between {lean}`φ` and
+{lean}`φ'` to the band between {lean}`ψ` and {lean}`ψ'`. It sends $`(x, t)` to $`(g(x), s)` where
+$`s = \psi(g(x)) + (t - \varphi(x)) / (\varphi'(x) - \varphi(x)) \cdot (\psi'(g(x)) - \psi(g(x)))`.
+If $`\varphi x < \varphi' x` and $`\psi(g(x)) \le \psi'(g(x))`, it maps the fibre
+$`[\varphi x, \varphi' x]` affinely onto $`[\psi(g(x)), \psi'(g(x))]`. When the source endpoints
+coincide, the quotient is $`0` and the point is sent to $`(g(x), \psi(g(x)))`
+({forward}`regionBetweenMap_of_eq`), so a collapsed source fibre is mapped onto its target fibre
+only when that collapses too. -/
 noncomputable def regionBetweenMap (g : X → Y) (φ φ' : X → ℝ) (ψ ψ' : Y → ℝ) (p : X × ℝ) :
     Y × ℝ :=
   (g p.1, ψ (g p.1) + (p.2 - φ p.1) / (φ' p.1 - φ p.1) * (ψ' (g p.1) - ψ (g p.1)))
@@ -239,7 +248,7 @@ theorem regionBetweenMap_snd (p : X × ℝ) :
       ψ (g p.1) + (p.2 - φ p.1) / (φ' p.1 - φ p.1) * (ψ' (g p.1) - ψ (g p.1)) :=
   (rfl)
 
-/-- Over a collapsed fibre `φ x = φ' x`, the band map is the graph map of the lower target
+/-- Over a collapsed fibre {lean}`φ x = φ' x`, the band map is the graph map of the lower target
 endpoint. -/
 @[simp]
 theorem regionBetweenMap_of_eq {x : X} (h : φ x = φ' x) (r : ℝ) :
@@ -261,20 +270,20 @@ theorem regionBetweenMap_upper {x : X} (h : φ x = φ' x → ψ (g x) = ψ' (g x
   · simp [regionBetweenMap_apply, div_self (sub_ne_zero.mpr (Ne.symm hx))]
 
 /-- On the graph of the lower source endpoint, the band map is the graph map of the lower target
-endpoint over `g`. -/
+endpoint over {lean}`g`. -/
 theorem image_regionBetweenMap_graphOn_lower (g : X → Y) (φ φ' : X → ℝ) (ψ ψ' : Y → ℝ)
     (s : Set X) : regionBetweenMap g φ φ' ψ ψ' '' s.graphOn φ = (g '' s).graphOn ψ := by
   simp only [graphOn, image_image, regionBetweenMap_lower]
 
 /-- On the graph of the upper source endpoint, the band map is the graph map of the upper target
-endpoint over `g`, provided collapsed source fibres lie over collapsed target fibres. -/
+endpoint over {lean}`g`, provided collapsed source fibres lie over collapsed target fibres. -/
 theorem image_regionBetweenMap_graphOn_upper
     (h : ∀ x ∈ s, φ x = φ' x → ψ (g x) = ψ' (g x)) :
     regionBetweenMap g φ φ' ψ ψ' '' s.graphOn φ' = (g '' s).graphOn ψ' := by
   simp only [graphOn, image_image]
   exact image_congr fun x hx ↦ regionBetweenMap_upper (h x hx)
 
-/-- **Restriction compatibility**: over a set `s` on which two sets of base and endpoint data
+/-- *Restriction compatibility*: over a set {lean}`s` on which two sets of base and endpoint data
 agree, their band maps agree. -/
 theorem eqOn_regionBetweenMap {g₁ g₂ : X → Y} {φ₁ φ₁' φ₂ φ₂' : X → ℝ} {ψ₁ ψ₁' ψ₂ ψ₂' : Y → ℝ}
     (hg : EqOn g₁ g₂ s) (hφ : EqOn φ₁ φ₂ s) (hφ' : EqOn φ₁' φ₂' s) (hψ : EqOn ψ₁ ψ₂ (g₁ '' s))
@@ -285,7 +294,7 @@ theorem eqOn_regionBetweenMap {g₁ g₂ : X → Y} {φ₁ φ₁' φ₂ φ₂' :
   simp only [regionBetweenMap_apply, ← hg hx, hφ hx, hφ' hx, hψ (mem_image_of_mem g₁ hx),
     hψ' (mem_image_of_mem g₁ hx)]
 
-/-- The band map sends the closed band over `s` into the closed band over `t`. -/
+/-- The band map sends the closed band over {lean}`s` into the closed band over {lean}`t`. -/
 theorem mapsTo_regionBetweenMap_closedRegionBetween (hg : MapsTo g s t)
     (hψ : ∀ y ∈ t, ψ y ≤ ψ' y) :
     MapsTo (regionBetweenMap g φ φ' ψ ψ') (closedRegionBetween φ φ' s)
@@ -298,7 +307,7 @@ theorem mapsTo_regionBetweenMap_closedRegionBetween (hg : MapsTo g s t)
   · simp only [regionBetweenMap_apply]
     nlinarith
 
-/-- The band map sends the open band over `s` into the open band over `t`. -/
+/-- The band map sends the open band over {lean}`s` into the open band over {lean}`t`. -/
 theorem mapsTo_regionBetweenMap_regionBetween (hg : MapsTo g s t) (hψ : ∀ y ∈ t, ψ y < ψ' y) :
     MapsTo (regionBetweenMap g φ φ' ψ ψ') (regionBetween φ φ' s) (regionBetween ψ ψ' t) := by
   rintro ⟨x, r⟩ ⟨hx, hφr, hrφ⟩
@@ -312,9 +321,9 @@ theorem mapsTo_regionBetweenMap_regionBetween (hg : MapsTo g s t) (hψ : ∀ y �
   · simp only [regionBetweenMap_apply]
     nlinarith
 
-/-- The band map over a left inverse `g'` of `g`, with source and target endpoints exchanged,
-undoes the band map over `g` on the fibre over `x`, provided the source fibre over `x` collapses
-whenever the target fibre over `g x` does. -/
+/-- The band map over a left inverse {lean}`g'` of {lean}`g`, with source and target endpoints
+exchanged, undoes the band map over {lean}`g` on the fibre over {lean}`x`, provided the source fibre
+over {lean}`x` collapses whenever the target fibre over {lean}`g x` does. -/
 theorem regionBetweenMap_regionBetweenMap {x : X} {r : ℝ} (hx : g' (g x) = x)
     (hcollapse : ψ (g x) = ψ' (g x) → φ x = φ' x) (hr : r ∈ Icc (φ x) (φ' x)) :
     regionBetweenMap g' ψ ψ' φ φ' (regionBetweenMap g φ φ' ψ ψ' (x, r)) = (x, r) := by
@@ -326,9 +335,9 @@ theorem regionBetweenMap_regionBetweenMap {x : X} {r : ℝ} (hx : g' (g x) = x)
     field_simp
     ring
 
-/-- If `g'` and `g` are inverse on `s` and `t`, `g'` maps `t` to `s`, and a source fibre collapses
-exactly when the target fibre over it does, then the band maps over `g` and `g'` are inverse on
-the closed bands. -/
+/-- If {lean}`g'` and {lean}`g` are inverse on {lean}`s` and {lean}`t`, {lean}`g'` maps {lean}`t` to
+{lean}`s`, and a source fibre collapses exactly when the target fibre over it does, then the band
+maps over {lean}`g` and {lean}`g'` are inverse on the closed bands. -/
 theorem invOn_regionBetweenMap (h : InvOn g' g s t) (hg' : MapsTo g' t s)
     (hcollapse : ∀ x ∈ s, φ x = φ' x ↔ ψ (g x) = ψ' (g x)) :
     InvOn (regionBetweenMap g' ψ ψ' φ φ') (regionBetweenMap g φ φ' ψ ψ')
@@ -340,9 +349,9 @@ theorem invOn_regionBetweenMap (h : InvOn g' g s t) (hg' : MapsTo g' t s)
   rw [(h.2 hy : g (g' y) = y)] at hy'
   exact hy'.mp
 
-/-- If `g` is a bijection from `s` to `t` with inverse `g'`, the endpoints are ordered, and a
-source fibre collapses exactly when the target fibre over it does, then the band map is a
-bijection between the closed bands. -/
+/-- If {lean}`g` is a bijection from {lean}`s` to {lean}`t` with inverse {lean}`g'`, the endpoints
+are ordered, and a source fibre collapses exactly when the target fibre over it does, then the band
+map is a bijection between the closed bands. -/
 theorem bijOn_regionBetweenMap (h : InvOn g' g s t) (hg : MapsTo g s t) (hg' : MapsTo g' t s)
     (hφ : ∀ x ∈ s, φ x ≤ φ' x) (hψ : ∀ y ∈ t, ψ y ≤ ψ' y)
     (hcollapse : ∀ x ∈ s, φ x = φ' x ↔ ψ (g x) = ψ' (g x)) :
@@ -352,8 +361,8 @@ theorem bijOn_regionBetweenMap (h : InvOn g' g s t) (hg : MapsTo g s t) (hg' : M
     (mapsTo_regionBetweenMap_closedRegionBetween hg hψ)
     (mapsTo_regionBetweenMap_closedRegionBetween hg' hφ)
 
-/-- If `g` is a bijection from `s` to `t` with inverse `g'` and the endpoints are strictly
-ordered, then the band map is a bijection between the open bands. -/
+/-- If {lean}`g` is a bijection from {lean}`s` to {lean}`t` with inverse {lean}`g'` and the
+endpoints are strictly ordered, then the band map is a bijection between the open bands. -/
 theorem bijOn_regionBetweenMap_regionBetween (h : InvOn g' g s t) (hg : MapsTo g s t)
     (hg' : MapsTo g' t s) (hφ : ∀ x ∈ s, φ x < φ' x) (hψ : ∀ y ∈ t, ψ y < ψ' y) :
     BijOn (regionBetweenMap g φ φ' ψ ψ') (regionBetween φ φ' s) (regionBetween ψ ψ' t) :=
@@ -390,7 +399,7 @@ theorem regionBetweenMap_comp {Z : Type*} (g : X → Y) (h : Y → Z)
 
 variable [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **Continuity of the closed-band map**: if the base map and the endpoints are continuous and
+/-- *Continuity of the closed-band map*: if the base map and the endpoints are continuous and
 every collapsed source fibre lies over a collapsed target fibre, then the band map is continuous on
 the closed band. -/
 theorem continuousOn_regionBetweenMap (hg : ContinuousOn g s) (hφ : ContinuousOn φ s)
@@ -442,7 +451,7 @@ theorem isOpen_regionBetween {X : Type*} [TopologicalSpace X] {s : Set X}
     ((isOpen_lt continuous_fst (continuous_fst.comp continuous_snd)).inter
       (isOpen_lt (continuous_fst.comp continuous_snd) (continuous_snd.comp continuous_snd)))
 
-/-- **The open band over a preconnected base is preconnected**, when its endpoints are continuous
+/-- *The open band over a preconnected base is preconnected*, when its endpoints are continuous
 and strictly ordered. -/
 theorem isPreconnected_regionBetween {X : Type*} [TopologicalSpace X] {s : Set X}
     {φ φ' : X → ℝ} (hs : IsPreconnected s) (hφ : ContinuousOn φ s) (hφ' : ContinuousOn φ' s)
@@ -460,7 +469,7 @@ theorem isPreconnected_regionBetween {X : Type*} [TopologicalSpace X] {s : Set X
   rw [regionBetween_const]
   exact hs.prod isPreconnected_Ioo
 
-/-- **The open band over a connected base is connected**, when its endpoints are continuous and
+/-- *The open band over a connected base is connected*, when its endpoints are continuous and
 strictly ordered. -/
 theorem isConnected_regionBetween {X : Type*} [TopologicalSpace X] {s : Set X}
     {φ φ' : X → ℝ} (hs : IsConnected s) (hφ : ContinuousOn φ s) (hφ' : ContinuousOn φ' s)
@@ -541,7 +550,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Affine interpolation between strictly ordered continuous endpoints lifts an open partial
 homeomorphism of the bases to an open partial homeomorphism of their open bands. It is
-`PartialHomeomorph.regionBetween` together with the openness of the bands. -/
+{name}`PartialHomeomorph.regionBetween` together with the openness of the bands. -/
 noncomputable def regionBetween (e : OpenPartialHomeomorph X Y) (φ φ' : X → ℝ) (ψ ψ' : Y → ℝ)
     (hφ : ContinuousOn φ e.source) (hφ' : ContinuousOn φ' e.source)
     (hψ : ContinuousOn ψ e.target) (hψ' : ContinuousOn ψ' e.target)

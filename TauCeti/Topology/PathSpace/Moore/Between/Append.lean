@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Topology.PathSpace.Moore.Between.Equiv
 
+set_option doc.verso true
+
 /-!
 # Left-equivariant concatenation equivalences of Moore path spaces
 
-Appending a chosen path from `b` to `c` identifies paths from `a` to `b` with paths from
-`a` to `c` up to homotopy. Both maps and both inverse homotopies commute strictly with the
-left action of Moore loops at `a`. In particular, paths from `a` to `b` are left-equivariantly
-homotopy equivalent to loops at `a`.
+Appending a chosen path from $`b` to $`c` identifies paths from $`a` to $`b` with paths from
+$`a` to $`c` up to homotopy. Both maps and both inverse homotopies commute strictly with the
+left action of Moore loops at $`a`. In particular, paths from $`a` to $`b` are left-equivariantly
+homotopy equivalent to loops at $`a`.
 
 This is the left-module counterpart of the prepending equivalence. The left variance matters
 for free resolutions over loop chains: the free left loop module maps to path chains by
@@ -22,7 +24,7 @@ a reversed path is only an inverse up to homotopy, not under strict Moore concat
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, Chapter III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/
@@ -134,7 +136,7 @@ theorem loopAppendHomotopyEquiv_symm_smul (γ : MoorePathBetween X a b)
   simp [MoorePath.trans_assoc]
 
 /-- For the constant path of length zero, the inverse loop-to-path equivalence is the
-identification of paths from `a` to itself with loops at `a`. -/
+identification of paths from {lean}`a` to itself with loops at {lean}`a`. -/
 @[simp]
 theorem loopAppendHomotopyEquiv_loopHomeomorph_one_symm_apply (δ : MoorePathBetween X a a) :
     (loopAppendHomotopyEquiv (loopHomeomorph a 1)).symm δ = (loopHomeomorph a).symm δ :=

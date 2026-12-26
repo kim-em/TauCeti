@@ -11,44 +11,50 @@ public import TauCeti.Topology.MetricSpace.BoxCountingDimension
 
 import TauCeti.Analysis.SpecialFunctions.Pow.MoranEquation
 import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.Similarity.HausdorffDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimensions of sets with restricted digits
 
-Let `m ≥ 2`, `n ≥ 0`, and let `D` be a set of digit vectors in `{0, …, m - 1}ⁿ`. A nonempty compact
-set `K ⊆ ℝⁿ` with `K = ⋃_{d ∈ D} m⁻¹ • (K + d)` is the set of points of the unit cube whose base-`m`
-expansions can be chosen with every digit vector in `D`. This file proves that its Hausdorff
-dimension and both of its box-counting dimensions equal `log (#D) / log m`, and deduces the
-dimensions `log 8 / log 3` of the Sierpiński carpet and `log 20 / log 3` of the Menger sponge.
+Let $`m \ge 2`, $`n \ge 0`, and let $`D` be a set of digit vectors in $`\{0, \ldots, m - 1\}^n`. A
+nonempty compact set $`K \subseteq \mathbb{R}^n` with $`K = \bigcup_{d \in D} m^{-1} \cdot (K + d)`
+is the set of points of the unit cube whose base-$`m` expansions can be chosen with every digit
+vector in $`D`. This file proves that its Hausdorff dimension and both of its box-counting
+dimensions equal $`\log(\#D) / \log m`, and deduces the dimensions $`\log 8 / \log 3` of the
+Sierpiński carpet and $`\log 20 / \log 3` of the Menger sponge.
 
 ## Main statements
 
-* `TauCeti.dimH_digitRestricted`, `TauCeti.lowerBoxDim_digitRestricted`,
-  `TauCeti.upperBoxDim_digitRestricted`: the three dimensions of `K` are `log (#D) / log m`, for the
-  supremum norm of `Fin n → ℝ`.
-* `TauCeti.dimH_digitRestricted_euclideanSpace`: the same Hausdorff dimension for the Euclidean
-  norm, that is, for a set `K ⊆ EuclideanSpace ℝ (Fin n)` with the same invariance.
-* `TauCeti.dimH_sierpinskiCarpet`: the case `n = 2`, `m = 3`, with `D` every digit vector except
-  `(1, 1)`, has dimension `log 8 / log 3`.
-* `TauCeti.dimH_mengerSponge`: the case `n = 3`, `m = 3`, with `D` the digit vectors having at most
-  one coordinate equal to `1`, has dimension `log 20 / log 3`.
+* {forward}`TauCeti.dimH_digitRestricted`, {forward}`TauCeti.lowerBoxDim_digitRestricted`,
+  {forward}`TauCeti.upperBoxDim_digitRestricted`: the three dimensions of $`K` are
+  $`\log(\#D) / \log m`, for the supremum norm of {forward_lean}`Fin n → ℝ`.
+* {forward}`TauCeti.dimH_digitRestricted_euclideanSpace`: the same Hausdorff dimension for the
+  Euclidean norm, that is, for a set
+  $`K \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(n))` with the same
+  invariance.
+* {forward}`TauCeti.dimH_sierpinskiCarpet`: the case $`n = 2`, $`m = 3`, with $`D` every digit
+  vector except $`(1, 1)`, has dimension $`\log 8 / \log 3`.
+* {forward}`TauCeti.dimH_mengerSponge`: the case $`n = 3`, $`m = 3`, with $`D` the digit vectors
+  having at most one coordinate equal to $`1`, has dimension $`\log 20 / \log 3`.
 
 ## Implementation notes
 
-The set `K` is the attractor of the system of maps `x ↦ m⁻¹ • (x + d)`, `d ∈ D`, which are
-similarities of ratio `m⁻¹` for the supremum norm. They satisfy the open set condition with the open
-unit cube: the map of `d` sends it onto the open cube with lower corner `m⁻¹ • d` and side `m⁻¹`,
-and two such cubes for different digit vectors are disjoint. The exponent `s = log (#D) / log m`
-solves the Moran equation `#D · (m⁻¹) ^ s = 1`, so the theorem of Moran and Hutchinson
-(`TauCeti.IFS.IsAttractor.dimH_eq_of_openSetCondition`) gives the dimensions. The set `D` is
-nonempty, since otherwise the invariance equation would force `K` to be empty. The Euclidean form
-follows by transporting `K` along the linear equivalence `EuclideanSpace.equiv`, which preserves the
-Hausdorff dimension.
+The set $`K` is the attractor of the system of maps $`x \mapsto m^{-1} \cdot (x + d)`, $`d \in D`,
+which are similarities of ratio $`m^{-1}` for the supremum norm. They satisfy the open set condition
+with the open unit cube: the map of $`d` sends it onto the open cube with lower corner
+$`m^{-1} \cdot d` and side $`m^{-1}`, and two such cubes for different digit vectors are disjoint.
+The exponent $`s = \log(\#D) / \log m` solves the Moran equation $`\#D \cdot (m^{-1})^s = 1`, so the
+theorem of Moran and Hutchinson ({name}`TauCeti.IFS.IsAttractor.dimH_eq_of_openSetCondition`) gives
+the dimensions. The set $`D` is nonempty, since otherwise the invariance equation would force $`K`
+to be empty. The Euclidean form follows by transporting $`K` along the linear equivalence
+{name}`EuclideanSpace.equiv`, which preserves the Hausdorff dimension.
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Example 1.3.4.
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Example 1.3.4.
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   5.3(1).
 -/
 
@@ -61,13 +67,13 @@ namespace TauCeti
 
 variable {n m : ℕ}
 
-/-- The map `x ↦ m⁻¹ • (x + v)` multiplies distances by `m⁻¹`. -/
+/-- The map $`x \mapsto m^{-1} \cdot (x + v)` multiplies distances by $`m^{-1}`. -/
 private theorem dist_inv_natCast_smul_add (v x y : Fin n → ℝ) :
     dist ((m : ℝ)⁻¹ • (x + v)) ((m : ℝ)⁻¹ • (y + v)) = (m : ℝ)⁻¹ * dist x y := by
   rw [dist_smul₀, dist_add_right, norm_inv, Real.norm_natCast]
 
-/-- The similarity system of the digit vectors `D` in base `m` on `Fin n → ℝ`: the map of the
-digit vector `d` is `x ↦ m⁻¹ • (x + d)`, and every ratio is `m⁻¹`. -/
+/-- The similarity system of the digit vectors {lean}`D` in base {lean}`m` on {lean}`Fin n → ℝ`: the
+map of the digit vector $`d` is $`x \mapsto m^{-1} \cdot (x + d)`, and every ratio is $`m^{-1}`. -/
 private noncomputable def digitIFS (hm : 2 ≤ m) (D : Finset (Fin n → Fin m)) :
     IFS D (Fin n → ℝ) where
   toFun d x := (m : ℝ)⁻¹ • (x + fun j ↦ ((d.val j : ℕ) : ℝ))
@@ -92,7 +98,7 @@ private theorem digitIFS_isSimilarity (hm : 2 ≤ m) (D : Finset (Fin n → Fin 
     simp
 
 /-- A nonempty compact set satisfying the digit invariance equation is an attractor of
-`digitIFS`. -/
+{name}`digitIFS`. -/
 private theorem isAttractor_digitIFS (hm : 2 ≤ m) {D : Finset (Fin n → Fin m)}
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ D, (fun x : Fin n → ℝ ↦ (m : ℝ)⁻¹ • (x + fun j ↦ ((d j : ℕ) : ℝ))) '' K = K) :
@@ -109,7 +115,7 @@ private theorem card_pos_of_digitRestricted {D : Finset (Fin n → Fin m)} {K : 
   simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty] at hinv
   exact hne.ne_empty hinv.symm
 
-/-- The exponent `log (#D) / log m` solves the Moran equation of `digitIFS`. -/
+/-- The exponent $`\log(\#D) / \log m` solves the Moran equation of {name}`digitIFS`. -/
 private theorem sum_digitIFS_ratio_rpow (hm : 2 ≤ m) {D : Finset (Fin n → Fin m)}
     (hD : 0 < D.card) :
     ∑ d, (digitIFS hm D).ratio d ^ (Real.log D.card / Real.log m) = 1 := by
@@ -119,7 +125,7 @@ private theorem sum_digitIFS_ratio_rpow (hm : 2 ≤ m) {D : Finset (Fin n → Fi
     ((digitIFS hm D).ratio_lt_one ⟨d, hd⟩) (digitIFS_ratio hm D)]
   simp [digitIFS_ratio]
 
-/-- `digitIFS` satisfies the open set condition with the open unit cube. -/
+/-- {name}`digitIFS` satisfies the open set condition with the open unit cube. -/
 private theorem openSetCondition_digitIFS (hm : 2 ≤ m) (D : Finset (Fin n → Fin m)) :
     (digitIFS hm D).OpenSetCondition := by
   have hm₀ : (0 : ℝ) < m := Nat.cast_pos.2 (by omega)
@@ -146,10 +152,11 @@ private theorem openSetCondition_digitIFS (hm : 2 ≤ m) (D : Finset (Fin n → 
     have h₂ : ((d'.val j : ℕ) : ℝ) < (d.val j : ℕ) + 1 := by linarith [hx j, hy j]
     exact_mod_cast (Nat.lt_succ_iff.1 (mod_cast h₁)).antisymm (Nat.lt_succ_iff.1 (mod_cast h₂))
 
-/-- **The Hausdorff dimension of a set with restricted digits.** Let `m ≥ 2` and let `D` be a set
-of base-`m` digit vectors of length `n`. A nonempty compact set `K ⊆ Fin n → ℝ` equal to the union
-of its images under the maps `x ↦ m⁻¹ • (x + d)`, `d ∈ D`, has Hausdorff dimension
-`log (#D) / log m` (Bishop and Peres, Example 1.3.4). -/
+/-- *The Hausdorff dimension of a set with restricted digits.* Let $`m \ge 2` and let {lean}`D` be a
+set of base-{lean}`m` digit vectors of length {lean}`n`. A nonempty compact set
+{lean}`(K : Set (Fin n → ℝ))` equal to the union of its images under the maps
+$`x \mapsto m^{-1} \cdot (x + d)`, $`d \in D`, has Hausdorff dimension $`\log(\#D) / \log m` (Bishop
+and Peres, Example 1.3.4). -/
 theorem dimH_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m))
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ D, (fun x : Fin n → ℝ ↦ (m : ℝ)⁻¹ • (x + fun j ↦ ((d j : ℕ) : ℝ))) '' K = K) :
@@ -158,10 +165,11 @@ theorem dimH_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m))
     (openSetCondition_digitIFS hm D)
     (sum_digitIFS_ratio_rpow hm (card_pos_of_digitRestricted hne hinv))
 
-/-- **The upper box-counting dimension of a set with restricted digits.** Let `m ≥ 2` and let `D`
-be a set of base-`m` digit vectors of length `n`. A nonempty compact set `K ⊆ Fin n → ℝ` equal to
-the union of its images under the maps `x ↦ m⁻¹ • (x + d)`, `d ∈ D`, has upper box-counting
-dimension `log (#D) / log m`. -/
+/-- *The upper box-counting dimension of a set with restricted digits.* Let $`m \ge 2` and let
+{lean}`D` be a set of base-{lean}`m` digit vectors of length {lean}`n`. A nonempty compact set
+{lean}`(K : Set (Fin n → ℝ))` equal to the union of its images under the maps
+$`x \mapsto m^{-1} \cdot (x + d)`, $`d \in D`, has upper box-counting dimension
+$`\log(\#D) / \log m`. -/
 theorem upperBoxDim_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m))
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ D, (fun x : Fin n → ℝ ↦ (m : ℝ)⁻¹ • (x + fun j ↦ ((d j : ℕ) : ℝ))) '' K = K) :
@@ -170,10 +178,11 @@ theorem upperBoxDim_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m)
     (digitIFS_isSimilarity hm D) (openSetCondition_digitIFS hm D)
     (sum_digitIFS_ratio_rpow hm (card_pos_of_digitRestricted hne hinv))
 
-/-- **The lower box-counting dimension of a set with restricted digits.** Let `m ≥ 2` and let `D`
-be a set of base-`m` digit vectors of length `n`. A nonempty compact set `K ⊆ Fin n → ℝ` equal to
-the union of its images under the maps `x ↦ m⁻¹ • (x + d)`, `d ∈ D`, has lower box-counting
-dimension `log (#D) / log m`. -/
+/-- *The lower box-counting dimension of a set with restricted digits.* Let $`m \ge 2` and let
+{lean}`D` be a set of base-{lean}`m` digit vectors of length {lean}`n`. A nonempty compact set
+{lean}`(K : Set (Fin n → ℝ))` equal to the union of its images under the maps
+$`x \mapsto m^{-1} \cdot (x + d)`, $`d \in D`, has lower box-counting dimension
+$`\log(\#D) / \log m`. -/
 theorem lowerBoxDim_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m))
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ D, (fun x : Fin n → ℝ ↦ (m : ℝ)⁻¹ • (x + fun j ↦ ((d j : ℕ) : ℝ))) '' K = K) :
@@ -182,10 +191,11 @@ theorem lowerBoxDim_digitRestricted (hm : 2 ≤ m) (D : Finset (Fin n → Fin m)
     (digitIFS_isSimilarity hm D) (openSetCondition_digitIFS hm D)
     (sum_digitIFS_ratio_rpow hm (card_pos_of_digitRestricted hne hinv))
 
-/-- **The Hausdorff dimension of a set with restricted digits, for the Euclidean norm.** Let
-`m ≥ 2` and let `D` be a set of base-`m` digit vectors of length `n`. A nonempty compact set
-`K ⊆ EuclideanSpace ℝ (Fin n)` equal to the union of its images under the maps
-`x ↦ m⁻¹ • (x + d)`, `d ∈ D`, has Hausdorff dimension `log (#D) / log m`. -/
+/-- *The Hausdorff dimension of a set with restricted digits, for the Euclidean norm.* Let
+$`m \ge 2` and let {lean}`D` be a set of base-{lean}`m` digit vectors of length {lean}`n`. A
+nonempty compact set $`K \subseteq` {lean}`EuclideanSpace ℝ (Fin n)` equal to the union of its
+images under the maps $`x \mapsto m^{-1} \cdot (x + d)`, $`d \in D`, has Hausdorff dimension
+$`\log(\#D) / \log m`. -/
 theorem dimH_digitRestricted_euclideanSpace (hm : 2 ≤ m) (D : Finset (Fin n → Fin m))
     {K : Set (EuclideanSpace ℝ (Fin n))} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ D, (fun x : EuclideanSpace ℝ (Fin n) ↦
@@ -198,9 +208,10 @@ theorem dimH_digitRestricted_euclideanSpace (hm : 2 ≤ m) (D : Finset (Fin n �
   simp_rw [image_iUnion₂, image_image]
   exact iUnion₂_congr fun d _ ↦ image_congr fun x _ ↦ by simp [e, PiLp.coe_continuousLinearEquiv]
 
-/-- **The Hausdorff dimension of the Sierpiński carpet.** A nonempty compact set
-`K ⊆ Fin 2 → ℝ` equal to the union of its images under the eight maps `x ↦ 3⁻¹ • (x + d)`, for the
-digit vectors `d ∈ {0, 1, 2}²` other than `(1, 1)`, has Hausdorff dimension `log 8 / log 3`. -/
+/-- *The Hausdorff dimension of the Sierpiński carpet.* A nonempty compact set
+{lean}`(K : Set (Fin 2 → ℝ))` equal to the union of its images under the eight maps
+$`x \mapsto 3^{-1} \cdot (x + d)`, for the digit vectors $`d \in \{0, 1, 2\}^2` other than
+$`(1, 1)`, has Hausdorff dimension $`\log 8 / \log 3`. -/
 theorem dimH_sierpinskiCarpet {K : Set (Fin 2 → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ ({![1, 1]}ᶜ : Finset (Fin 2 → Fin 3)),
       (fun x : Fin 2 → ℝ ↦ (3 : ℝ)⁻¹ • (x + fun j ↦ ((d j : ℕ) : ℝ))) '' K = K) :
@@ -209,10 +220,10 @@ theorem dimH_sierpinskiCarpet {K : Set (Fin 2 → ℝ)} (hK : IsCompact K) (hne 
   have h := dimH_digitRestricted (m := 3) (by norm_num) _ hK hne (by simpa only [Nat.cast_ofNat])
   rwa [hcard, Nat.cast_ofNat, Nat.cast_ofNat] at h
 
-/-- **The Hausdorff dimension of the Menger sponge.** A nonempty compact set `K ⊆ Fin 3 → ℝ` equal
-to the union of its images under the twenty maps `x ↦ 3⁻¹ • (x + d)`, for the digit vectors
-`d ∈ {0, 1, 2}³` with at most one coordinate equal to `1`, has Hausdorff dimension
-`log 20 / log 3`. -/
+/-- *The Hausdorff dimension of the Menger sponge.* A nonempty compact set
+{lean}`(K : Set (Fin 3 → ℝ))` equal to the union of its images under the twenty maps
+$`x \mapsto 3^{-1} \cdot (x + d)`, for the digit vectors $`d \in \{0, 1, 2\}^3` with at most one
+coordinate equal to $`1`, has Hausdorff dimension $`\log 20 / \log 3`. -/
 theorem dimH_mengerSponge {K : Set (Fin 3 → ℝ)} (hK : IsCompact K) (hne : K.Nonempty)
     (hinv : ⋃ d ∈ ({d | (Finset.univ.filter fun j ↦ d j = 1).card ≤ 1} :
         Finset (Fin 3 → Fin 3)),

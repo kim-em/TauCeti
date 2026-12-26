@@ -11,54 +11,59 @@ public import Mathlib.Geometry.Euclidean.Triangle
 public import TauCeti.Analysis.Convex.Midpoint.Basic
 public import TauCeti.Topology.MetricSpace.CATZero
 public import TauCeti.Topology.MetricSpace.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of nonnegative curvature in the sense of Alexandrov
 
-A geodesic space has *curvature bounded below by `0`*, or is *CBB(0)*, when its geodesic triangles
+A geodesic space has _curvature bounded below by $`0`_, or is _CBB(0)_, when its geodesic triangles
 are no thinner than their Euclidean comparison triangles. This file uses the two-point form of the
-condition: every midpoint `m` of two points `x, y` satisfies the *reverse CN inequality*
+condition: every midpoint $`m` of two points $`x, y` satisfies the _reverse CN inequality_
 
-`d(z, m)² ≥ (d(z, x)² + d(z, y)²) / 2 - d(x, y)² / 4` for every `z`.
+$`d(z, m)^2 \ge (d(z, x)^2 + d(z, y)^2) / 2 - d(x, y)^2 / 4` for every $`z`.
 
 In a Euclidean space this is an equality, Apollonius's theorem, so the inequality says that
 distances to a midpoint are at least their Euclidean values. It is the inequality of
-`TauCeti.IsCATZeroSpace` reversed; the lower and the upper curvature bound are separate classes.
+{name}`TauCeti.IsCATZeroSpace` reversed; the lower and the upper curvature bound are separate
+classes.
 
 The inequality propagates from midpoints to the whole of a geodesic segment. Along a geodesic
-segment `γ` from `x` to `y` the function `t ↦ d(z, γ t)² - d(x, y)² t²` is concave, which gives the
-*point-on-side comparison*: the distance from `z` to the point at time `t` is at least the
-corresponding distance in the Euclidean comparison triangle. Testing this comparison against a
-second geodesic segment shows that geodesics cannot branch.
+segment $`\gamma` from $`x` to $`y` the function $`t \mapsto d(z, \gamma t)^2 - d(x, y)^2 t^2` is
+concave, which gives the _point-on-side comparison_: the distance from $`z` to the point at time
+$`t` is at least the corresponding distance in the Euclidean comparison triangle. Testing this
+comparison against a second geodesic segment shows that geodesics cannot branch.
 
 ## Main definitions
 
-* `TauCeti.IsCBBZeroSpace X` — `X` is a geodesic space satisfying the reverse CN inequality at
-  every midpoint.
+* {forward}`TauCeti.IsCBBZeroSpace` of $`X` — $`X` is a geodesic space satisfying the reverse CN
+  inequality at every midpoint.
 
 ## Main results
 
-* `TauCeti.IsGeodesicSegment.concaveOn_dist_sq_sub` — along a geodesic segment `γ` from `x` to `y`
-  in a CBB(0) space, `t ↦ d(z, γ t)² - d(x, y)² t²` is concave on `[0, 1]`.
-* `TauCeti.IsGeodesicSegment.le_dist_sq` — the point-on-side comparison
-  `(1 - t) d(z, x)² + t d(z, y)² - t (1 - t) d(x, y)² ≤ d(z, γ t)²`.
-* `TauCeti.IsGeodesicSegment.eqOn_of_apply_eq` — geodesics do not branch: two geodesic segments
-  from the same point that meet at a positive time agree from then on.
-* `TauCeti.IsCBBZeroSpace.of_isometry` and `TauCeti.IsCBBZeroSpace.of_isometryEquiv` — a geodesic
-  space embedding isometrically in a CBB(0) space is CBB(0); in particular the condition is
-  invariant under isometries.
-* `TauCeti.IsGeodesicSegment.dist_sq_eq` — in a space that is both CAT(0) and CBB(0), the
+* {forward}`TauCeti.IsGeodesicSegment.concaveOn_dist_sq_sub` — along a geodesic segment $`\gamma`
+  from $`x` to $`y` in a CBB(0) space, $`t \mapsto d(z, \gamma t)^2 - d(x, y)^2 t^2` is concave on
+  $`[0, 1]`.
+* {forward}`TauCeti.IsGeodesicSegment.le_dist_sq` — the point-on-side comparison
+  $`(1 - t) d(z, x)^2 + t d(z, y)^2 - t (1 - t) d(x, y)^2 \le d(z, \gamma t)^2`.
+* {forward}`TauCeti.IsGeodesicSegment.eqOn_of_apply_eq` — geodesics do not branch: two geodesic
+  segments from the same point that meet at a positive time agree from then on.
+* {forward}`TauCeti.IsCBBZeroSpace.of_isometry` and
+  {forward}`TauCeti.IsCBBZeroSpace.of_isometryEquiv` — a geodesic space embedding isometrically in a
+  CBB(0) space is CBB(0); in particular the condition is invariant under isometries.
+* {forward}`TauCeti.IsGeodesicSegment.dist_sq_eq` — in a space that is both CAT(0) and CBB(0), the
   comparison with Euclidean triangles is an equality.
-* `TauCeti.IsCBBZeroSpace.of_normedAddTorsor` and `TauCeti.instIsCBBZeroSpace` — real inner product
-  spaces, and Euclidean affine spaces over them, are CBB(0).
-* `TauCeti.not_isCBBZeroSpace_real_prod` — the plane `ℝ × ℝ` with its sup metric is a geodesic
-  space that is not CBB(0), because its geodesics branch.
+* {forward}`TauCeti.IsCBBZeroSpace.of_normedAddTorsor` and {forward}`TauCeti.instIsCBBZeroSpace` —
+  real inner product spaces, and Euclidean affine spaces over them, are CBB(0).
+* {forward}`TauCeti.not_isCBBZeroSpace_real_prod` — the plane $`\mathbb{R} \times \mathbb{R}` with
+  its sup metric is a geodesic space that is not CBB(0), because its geodesics branch.
 
 ## References
 
-* D. Burago, Yu. Burago and S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in
+* D. Burago, Yu. Burago and S. Ivanov, _A Course in Metric Geometry_, Graduate Studies in
   Mathematics 33, AMS, 2001, Chapter 4 and Chapter 10.
-* S. Alexander, V. Kapovitch and A. Petrunin, *Alexandrov Geometry: Foundations*, Graduate Studies
+* S. Alexander, V. Kapovitch and A. Petrunin, _Alexandrov Geometry: Foundations_, Graduate Studies
   in Mathematics 236, AMS, 2024.
 -/
 
@@ -68,13 +73,13 @@ namespace TauCeti
 
 open Set
 
-/-- A *CBB(0) space*, or space of nonnegative curvature in the sense of Alexandrov: a geodesic
-space in which every midpoint `m` of two points `x, y` satisfies the reverse CN inequality
-`(d(z, x)² + d(z, y)²) / 2 - d(x, y)² / 4 ≤ d(z, m)²` for every `z`. The point-on-side comparison
-along whole geodesic segments, the comparison-triangle form of the condition, follows:
-`TauCeti.IsGeodesicSegment.le_dist_sq`. -/
+/-- A _CBB(0) space_, or space of nonnegative curvature in the sense of Alexandrov: a geodesic space
+in which every midpoint $`m` of two points $`x, y` satisfies the reverse CN inequality
+$`(d(z, x)^2 + d(z, y)^2) / 2 - d(x, y)^2 / 4 \le d(z, m)^2` for every $`z`. The point-on-side
+comparison along whole geodesic segments, the comparison-triangle form of the condition, follows:
+{forward}`TauCeti.IsGeodesicSegment.le_dist_sq`. -/
 class IsCBBZeroSpace (X : Type*) [PseudoMetricSpace X] : Prop extends IsGeodesicSpace X where
-  /-- The reverse CN inequality at a midpoint `m` of `x` and `y`. -/
+  /-- The reverse CN inequality at a midpoint {lean}`m` of {lean}`x` and {lean}`y`. -/
   le_dist_sq_of_dist_eq_half {x y m : X} (hx : dist x m = dist x y / 2)
     (hy : dist m y = dist x y / 2) (z : X) :
     (dist z x ^ 2 + dist z y ^ 2) / 2 - dist x y ^ 2 / 4 ≤ dist z m ^ 2
@@ -83,8 +88,9 @@ section PseudoMetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCBBZeroSpace X] {γ : ℝ → X} {x y : X}
 
-/-- **Semiconcavity of the squared distance in a CBB(0) space.** Along a geodesic segment `γ` from
-`x` to `y`, the function `t ↦ d(z, γ t)² - d(x, y)² t²` is concave on `[0, 1]`. -/
+/-- *Semiconcavity of the squared distance in a CBB(0) space.* Along a geodesic segment {lean}`γ`
+from {lean}`x` to {lean}`y`, the function $`t \mapsto d(z, \gamma t)^2 - d(x, y)^2 t^2` is concave
+on $`[0, 1]`. -/
 theorem IsGeodesicSegment.concaveOn_dist_sq_sub (hγ : IsGeodesicSegment γ x y) (z : X) :
     ConcaveOn ℝ (Icc 0 1) fun t => dist z (γ t) ^ 2 - dist x y ^ 2 * t ^ 2 := by
   rw [← neg_convexOn_iff]
@@ -101,10 +107,11 @@ theorem IsGeodesicSegment.concaveOn_dist_sq_sub (hγ : IsGeodesicSegment γ x y)
   simp only [Pi.neg_apply, hm]
   linear_combination hcn
 
-/-- **The point-on-side comparison in a CBB(0) space.** If `γ` is a geodesic segment from `x` to
-`y`, then for every `z` and `t ∈ [0, 1]`,
-`(1 - t) d(z, x)² + t d(z, y)² - t (1 - t) d(x, y)² ≤ d(z, γ t)²`: the distance from `z` to `γ t`
-is at least the corresponding distance in the Euclidean comparison triangle. -/
+/-- *The point-on-side comparison in a CBB(0) space.* If {lean}`γ` is a geodesic segment from
+{lean}`x` to {lean}`y`, then for every {lean}`z` and $`t \in [0, 1]`,
+$`(1 - t) d(z, x)^2 + t d(z, y)^2 - t (1 - t) d(x, y)^2 \le d(z, \gamma t)^2`: the distance from
+{lean}`z` to {lean}`γ t` is at least the corresponding distance in the Euclidean comparison
+triangle. -/
 theorem IsGeodesicSegment.le_dist_sq (hγ : IsGeodesicSegment γ x y) (z : X) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     (1 - t) * dist z x ^ 2 + t * dist z y ^ 2 - t * (1 - t) * dist x y ^ 2 ≤
@@ -116,7 +123,7 @@ theorem IsGeodesicSegment.le_dist_sq (hγ : IsGeodesicSegment γ x y) (z : X) {t
 
 /-- A geodesic space that embeds isometrically in a CBB(0) space is CBB(0): the reverse CN
 inequality only involves distances, and an isometry sends midpoints to midpoints. The embedding
-need not be onto; the geodesics of `Y` are assumed. -/
+need not be onto; the geodesics of {lean}`Y` are assumed. -/
 theorem IsCBBZeroSpace.of_isometry {Y : Type*} [PseudoMetricSpace Y] [IsGeodesicSpace Y]
     {f : Y → X} (hf : Isometry f) : IsCBBZeroSpace Y where
   toIsGeodesicSpace := ‹_›
@@ -131,12 +138,12 @@ theorem IsCBBZeroSpace.of_isometryEquiv {Y : Type*} [PseudoMetricSpace Y] (e : X
   have := IsGeodesicSpace.of_isometryEquiv e
   of_isometry e.symm.isometry
 
-/-- **Flat comparison along a geodesic segment.** In a space that is both CAT(0) and CBB(0) the two
-comparison inequalities `TauCeti.IsGeodesicSegment.dist_sq_le` and
-`TauCeti.IsGeodesicSegment.le_dist_sq` meet: if `γ` is a geodesic segment from `x` to `y`, then
-for every `z` and `t ∈ [0, 1]`,
-`d(z, γ t)² = (1 - t) d(z, x)² + t d(z, y)² - t (1 - t) d(x, y)²`, exactly as in a Euclidean
-space. -/
+/-- *Flat comparison along a geodesic segment.* In a space that is both CAT(0) and CBB(0) the two
+comparison inequalities {name}`TauCeti.IsGeodesicSegment.dist_sq_le` and
+{name}`TauCeti.IsGeodesicSegment.le_dist_sq` meet: if {lean}`γ` is a geodesic segment from {lean}`x`
+to {lean}`y`, then for every {lean}`z` and $`t \in [0, 1]`,
+$`d(z, \gamma t)^2 = (1 - t) d(z, x)^2 + t d(z, y)^2 - t (1 - t) d(x, y)^2`, exactly as in a
+Euclidean space. -/
 theorem IsGeodesicSegment.dist_sq_eq [IsCATZeroSpace X] (hγ : IsGeodesicSegment γ x y) (z : X)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     dist z (γ t) ^ 2 =
@@ -145,9 +152,9 @@ theorem IsGeodesicSegment.dist_sq_eq [IsCATZeroSpace X] (hγ : IsGeodesicSegment
 
 end PseudoMetricSpace
 
-/-- **Geodesics do not branch in a CBB(0) space.** Two geodesic segments `γ` and `σ` starting at
-the same point `x` that pass through the same point at a time `s ∈ (0, 1]` agree at every time in
-`[s, 1]`; in particular they end at the same point. -/
+/-- *Geodesics do not branch in a CBB(0) space.* Two geodesic segments {lean}`γ` and {lean}`σ`
+starting at the same point {lean}`x` that pass through the same point at a time $`s \in (0, 1]`
+agree at every time in $`[s, 1]`; in particular they end at the same point. -/
 theorem IsGeodesicSegment.eqOn_of_apply_eq {X : Type*} [MetricSpace X] [IsCBBZeroSpace X]
     {γ σ : ℝ → X} {x y y' : X} (hγ : IsGeodesicSegment γ x y) (hσ : IsGeodesicSegment σ x y')
     {s : ℝ} (hs : s ∈ Ioc (0 : ℝ) 1) (h : γ s = σ s) : EqOn γ σ (Icc s 1) := by
@@ -182,9 +189,9 @@ theorem IsGeodesicSegment.eqOn_of_apply_eq {X : Type*} [MetricSpace X] [IsCBBZer
   exact (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hD')).symm
 
 /-- A Euclidean affine space, a metric torsor over a real inner product space, is CBB(0): the
-reverse CN inequality is Apollonius's theorem. This is a theorem rather than an instance because
-the acting space `V` cannot be found from the torsor; see `TauCeti.instIsCBBZeroSpace` for the case
-of an inner product space acting on itself. -/
+reverse CN inequality is Apollonius's theorem. This is a theorem rather than an instance because the
+acting space {lean}`V` cannot be found from the torsor; see {forward}`TauCeti.instIsCBBZeroSpace`
+for the case of an inner product space acting on itself. -/
 theorem IsCBBZeroSpace.of_normedAddTorsor {V P : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] : IsCBBZeroSpace P where
   toIsGeodesicSpace := IsGeodesicSpace.of_normedAddTorsor (V := V)
@@ -199,10 +206,10 @@ instance instIsCBBZeroSpace {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
     IsCBBZeroSpace E :=
   IsCBBZeroSpace.of_normedAddTorsor (V := E)
 
-/-- The plane `ℝ × ℝ` with its sup metric is a geodesic space that is not CBB(0). The horizontal
-segment from `(0, 0)` to `(1, 0)` and the segment that leaves it at `(1 / 2, 0)` to rise towards
-`(1, 1 / 2)` are both geodesic segments of length `1`, so they branch, contradicting
-`TauCeti.IsGeodesicSegment.eqOn_of_apply_eq`. -/
+/-- The plane $`\mathbb{R} \times \mathbb{R}` with its sup metric is a geodesic space that is not
+CBB(0). The horizontal segment from $`(0, 0)` to $`(1, 0)` and the segment that leaves it at
+$`(1 / 2, 0)` to rise towards $`(1, 1 / 2)` are both geodesic segments of length $`1`, so they
+branch, contradicting {name}`TauCeti.IsGeodesicSegment.eqOn_of_apply_eq`. -/
 theorem not_isCBBZeroSpace_real_prod : ¬ IsCBBZeroSpace (ℝ × ℝ) := by
   intro _
   have hγ : IsGeodesicSegment (fun t : ℝ => (t, (0 : ℝ))) 0 (1, 0) :=

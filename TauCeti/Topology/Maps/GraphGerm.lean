@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 -- Private: used only inside proofs.
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local parametrized graph images
@@ -24,12 +27,13 @@ Adapted from the local-image step of Ayush Khaitan's curved-coordinate immersed 
 
 ## Gluing two arcs parametrized by a real coordinate
 
-A set `c '' T` of pairs with `(c t).1 = t` is the graph of `t ↦ (c t).2` over `T`
-(`TauCeti.image_eq_graphOn_of_fst_eq`). If a set `Z ⊆ ℝ × X` agrees with `Sm` at nonpositive first
-coordinates and with `Sp` at nonnegative ones, and near a point `(0, v) ∈ Z` both `Sm` and `Sp` are
-such graphs over open sets of reals, then near `(0, v)` the set `Z` is a single graph over an
-interval `(-ε, ε)`, following the first graph for `t ≤ 0` and the second for `t ≥ 0`
-(`TauCeti.exists_inter_eq_image_of_arcs`).
+A set $`c '' T` of pairs with $`(c(t))_1 = t` is the graph of $`t \mapsto (c(t))_2` over $`T`
+({forward}`TauCeti.image_eq_graphOn_of_fst_eq`). If a set $`Z \subseteq \mathbb{R} \times X` agrees
+with $`S_m` at nonpositive first coordinates and with $`S_p` at nonnegative ones, and near a point
+$`(0, v) \in Z` both $`S_m` and $`S_p` are such graphs over open sets of reals, then near $`(0, v)`
+the set $`Z` is a single graph over an interval $`(-\varepsilon, \varepsilon)`, following the first
+graph for $`t \le 0` and the second for $`t \ge 0`
+({forward}`TauCeti.exists_inter_eq_image_of_arcs`).
 -/
 
 public section
@@ -43,10 +47,11 @@ variable {E F A₁ A₂ : Type*} [TopologicalSpace E] [TopologicalSpace A₁] [T
   {f₁ : A₁ → E × F} {f₂ : A₂ → E × F}
   {V₁ : Set A₁} {V₂ : Set A₂} {D₁ D₂ : Set E} {u₁ u₂ : E → F}
 
-/-- Suppose `f₁` and `f₂` map open patches `V₁` and `V₂` onto `graphOn u₁ D₁` and
-`graphOn u₂ D₂`, with continuous horizontal components. If the base sets and heights agree
-near the common horizontal coordinate of marked points `a₁ ∈ V₁` and `a₂ ∈ V₂`, there are
-open neighborhoods `W₁ ⊆ V₁` of `a₁` and `W₂ ⊆ V₂` of `a₂` with identical images. -/
+/-- Suppose {lean}`f₁` and {lean}`f₂` map open patches {lean}`V₁` and {lean}`V₂` onto
+{lean}`graphOn u₁ D₁` and {lean}`graphOn u₂ D₂`, with continuous horizontal components. If the base
+sets and heights agree near the common horizontal coordinate of marked points $`a_1 \in V_1` and
+$`a_2 \in V_2`, there are open neighborhoods $`W_1 \subseteq V_1` of {lean}`a₁` and
+$`W_2 \subseteq V_2` of {lean}`a₂` with identical images. -/
 theorem exists_open_image_eq_of_eventuallyEq_graphOn
     (h₁ : f₁ '' V₁ = graphOn u₁ D₁) (h₂ : f₂ '' V₂ = graphOn u₂ D₂)
     (hV₁ : IsOpen V₁) (hV₂ : IsOpen V₂)
@@ -74,18 +79,19 @@ section Arcs
 
 variable {α X : Type*}
 
-/-- An arc `c '' T` parametrized by its first coordinate is the graph over `T` of the second
-coordinate of `c`. -/
+/-- An arc $`c '' T` parametrized by its first coordinate is the graph over {lean}`T` of the second
+coordinate of {lean}`c`. -/
 theorem image_eq_graphOn_of_fst_eq {T : Set α} {c : α → α × X} (hfst : ∀ t ∈ T, (c t).1 = t) :
     c '' T = graphOn (fun t ↦ (c t).2) T :=
   image_congr fun t ht ↦ Prod.ext (hfst t ht) rfl
 
 variable [TopologicalSpace X]
 
-/-- **Gluing two arcs at a real coordinate zero.** Let `Z` agree with `Sm` at nonpositive first
-coordinates and with `Sp` at nonnegative ones, and let `Sm` and `Sp` be, near `(0, v) ∈ Z`, arcs
-parametrized by the first coordinate. Then near `(0, v)` the set `Z` is an arc `t ↦ (t, γ t)`,
-`-ε < t < ε`, following the first arc for `t ≤ 0` and the second for `t ≥ 0`. -/
+/-- *Gluing two arcs at a real coordinate zero.* Let {lean}`Z` agree with {lean}`Sm` at nonpositive
+first coordinates and with {lean}`Sp` at nonnegative ones, and let {lean}`Sm` and {lean}`Sp` be,
+near $`(0, v) \in Z`, arcs parametrized by the first coordinate. Then near $`(0, v)` the set
+{lean}`Z` is an arc $`t \mapsto (t, \gamma t)`, $`-\varepsilon < t < \varepsilon`, following the
+first arc for $`t \le 0` and the second for $`t \ge 0`. -/
 theorem exists_inter_eq_image_of_arcs {Z Sm Sp Um Up : Set (ℝ × X)} {Tm Tp : Set ℝ}
     {cm cp : ℝ → ℝ × X} {v : X} (hZm : ∀ y : ℝ × X, y.1 ≤ 0 → (y ∈ Z ↔ y ∈ Sm))
     (hZp : ∀ y : ℝ × X, 0 ≤ y.1 → (y ∈ Z ↔ y ∈ Sp)) (hUm : IsOpen Um) (hUp : IsOpen Up)

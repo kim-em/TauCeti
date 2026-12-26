@@ -9,126 +9,137 @@ import TauCeti.Topology.Circle.Arc
 public import TauCeti.Topology.Circle.Metric
 public import TauCeti.Topology.JordanCurve.Separation
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two nearby points cut a small arc off a Jordan curve
 
-`TauCeti/Topology/JordanCurve/Separation.lean` cuts a Jordan curve at two of its points into two
-arcs. That cutting is purely qualitative: it says nothing about the *size* of the two pieces. This
-file adds the quantitative statement, for a Jordan curve in a metric space: **as the two cut points
-approach each other, one of the two arcs shrinks**. Given `ε > 0` there is a `δ > 0` such that any
-two points of the curve at distance less than `δ` cut off an arc of diameter at most `ε`.
+{module}`TauCeti.Topology.JordanCurve.Separation` cuts a Jordan curve at two of its points into two
+arcs. That cutting is purely qualitative: it says nothing about the _size_ of the two pieces. This
+file adds the quantitative statement, for a Jordan curve in a metric space: *as the two cut points
+approach each other, one of the two arcs shrinks*. Given $`\varepsilon > 0` there is a $`\delta > 0`
+such that any two points of the curve at distance less than $`\delta` cut off an arc of diameter at
+most $`\varepsilon`.
 
 The statement is not a formality — it is exactly where compactness of the curve enters. Two points
-of a Jordan curve that are close in the ambient space need not be close *along* the curve for any
+of a Jordan curve that are close in the ambient space need not be close _along_ the curve for any
 individual pair; what makes them close along the curve is that the parametrization by the circle is
 a homeomorphism of a compact space, hence uniformly continuous in both directions.
 
 ## Use in the Carathéodory boundary correspondence
 
 Carathéodory's boundary correspondence for a Jordan domain runs, in its analytic half, the
-length–area method on circular crosscuts (`TauCeti/Analysis/Complex/Conformal/Crosscut/Basic.lean`):
-a crosscut of the disc at a boundary point is mapped by the Riemann map to a crosscut of `Ω` whose
-*endpoints* on `∂Ω` are close, by the length–area estimate
-`TauCeti.exists_diam_image_ball_inter_sphere_le`. To convert that into the collar bound
-`TauCeti.exists_continuousOn_closedBall_eqOn` asks for, one needs the *region* the image crosscut
-cuts off to be small, and that region is bounded by the crosscut together with one of the two arcs
-into which its endpoints cut `∂Ω`. So the geometric input needed is precisely that two nearby
-points of the Jordan curve `∂Ω` cut off an arc of small diameter — which is what this file
-supplies, at the generality of an arbitrary Jordan curve in a metric space.
+length–area method on circular crosscuts
+({module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Basic`): a crosscut of the disc at a
+boundary point is mapped by the Riemann map to a crosscut of $`\Omega` whose _endpoints_ on
+$`\partial\Omega` are close, by the length–area estimate
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ShortCrosscut")}`TauCeti.exists_diam_image_ball_inter_sphere_le`.
+To convert that into the collar bound
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.Basic")}`TauCeti.exists_continuousOn_closedBall_eqOn`
+asks for, one needs the _region_ the image crosscut cuts off to be small, and that region is bounded
+by the crosscut together with one of the two arcs into which its endpoints cut $`\partial\Omega`. So
+the geometric input needed is precisely that two nearby points of the Jordan curve $`\partial\Omega`
+cut off an arc of small diameter — which is what this file supplies, at the generality of an
+arbitrary Jordan curve in a metric space.
 
 ## The argument
 
 Everything is transported from the model curve, and the transport is quantitative, so the comparison
 of the chord with the arc on the circle comes first. It is not specific to Jordan curves and lives
-in `TauCeti/Topology/Circle/Metric.lean`: the chord is at most the arc
-(`TauCeti.diam_circleExp_image_Icc_le`), and conversely the *shorter* of the two arc lengths
-`Circle.angleDiff` separating two points is at most `π / 2` times their chord
-(`TauCeti.min_angleDiff_le_pi_div_two_mul_dist`). The converse bound is the one that matters here:
-it is what turns a hypothesis about the ambient distance into a bound on an arc.
+in {module}`TauCeti.Topology.Circle.Metric`: the chord is at most the arc
+({name}`TauCeti.diam_circleExp_image_Icc_le`), and conversely the _shorter_ of the two arc lengths
+{name}`Circle.angleDiff` separating two points is at most $`\pi / 2` times their chord
+({name}`TauCeti.min_angleDiff_le_pi_div_two_mul_dist`). The converse bound is the one that matters
+here: it is what turns a hypothesis about the ambient distance into a bound on an arc.
 
-Together these give `TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`: two points
-of the circle (when they coincide the short piece is empty) cut it into two preconnected pieces, the
-first of which stays of diameter at most `π / 2` times their distance after the cut points are put
-back. The two pieces are Mathlib's open arcs `Circle.path z w '' Set.Ioo 0 1` and
-`Circle.path w z '' Set.Ioo 0 1`, whose covering of the cut circle is
-`Circle.compl_range_path` together with `Circle.range_path_inter_range_path`, and each of them with
-its two endpoints lies in the closed arc `Circle.range_path`, a `Circle.exp` image of an interval of
-angles, on which the diameter bound is immediate. Only preconnectedness of the pieces is recorded,
-not the openness and path-connectedness of
-`TauCeti.exists_isOpen_isPathConnected_union_eq_compl_pair_circle`; that is all the transport below
-consumes.
+Together these give {forward}`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`: two
+points of the circle (when they coincide the short piece is empty) cut it into two preconnected
+pieces, the first of which stays of diameter at most $`\pi / 2` times their distance after the cut
+points are put back. The two pieces are Mathlib's open arcs
+{forward_lean}`Circle.path z w '' Set.Ioo 0 1` and {forward_lean}`Circle.path w z '' Set.Ioo 0 1`,
+whose covering of the cut circle is {name}`Circle.compl_range_path` together with
+{name}`Circle.range_path_inter_range_path`, and each of them with its two endpoints lies in the
+closed arc {name}`Circle.range_path`, a {name}`Circle.exp` image of an interval of angles, on which
+the diameter bound is immediate. Only preconnectedness of the pieces is recorded, not the openness
+and path-connectedness of {name}`TauCeti.exists_isOpen_isPathConnected_union_eq_compl_pair_circle`;
+that is all the transport below consumes.
 
-The transport then runs both uniform continuities of the parametrization `TauCeti.jordanParam` of
-`TauCeti/Topology/JordanCurve/Basic.lean` at once: one converts "the two points are close in
-`X`" into "their parameters are close on the circle", the other converts "the parameter arc is
+The transport then runs both uniform continuities of the parametrization {name}`TauCeti.jordanParam`
+of {module}`TauCeti.Topology.JordanCurve.Basic` at once: one converts "the two points are close in
+$`X`" into "their parameters are close on the circle", the other converts "the parameter arc is
 short" into "its image has small diameter". That transport is carried out in one step, which
-*builds* a small arc. The main statement below then only has to *locate* that arc inside an
+_builds_ a small arc. The main statement below then only has to _locate_ that arc inside an
 arbitrary separating decomposition; that part is set-theoretic except for its closing step, which
 compares diameters and so still needs the curve to be bounded.
 
 ## Identifying the arcs
 
-The conclusion is stated so that it constrains *any* decomposition of `C \ {p, q}` into two arcs,
-rather than only the one this file happens to build:
-`TauCeti.IsJordanCurve.exists_pos_forall_diam_le`
-says that for `A` and `B` disjoint with union `C \ {p, q}` and separating preconnected sets — the
-exact conclusion of `TauCeti.IsJordanCurve.exists_isPathConnected_union_eq_sdiff_pair` — one of
-`A ∪ {p, q}`, `B ∪ {p, q}` has diameter at most `ε`. That works because the separating property
-applied to the two transported pieces pins each of them inside `A` or inside `B`, and a piece that
-swallows both makes the other one empty. Feeding it the arcs of that theorem gives the packaged form
-`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`, in which the *first* arc is the small one.
+The conclusion is stated so that it constrains _any_ decomposition of $`C \setminus \{p, q\}` into
+two arcs, rather than only the one this file happens to build:
+{forward}`TauCeti.IsJordanCurve.exists_pos_forall_diam_le` says that for $`A` and $`B` disjoint with
+union $`C \setminus \{p, q\}` and separating preconnected sets — the exact conclusion of
+{name}`TauCeti.IsJordanCurve.exists_isPathConnected_union_eq_sdiff_pair` — one of
+$`A \cup \{p, q\}`, $`B \cup \{p, q\}` has diameter at most $`\varepsilon`. That works because the
+separating property applied to the two transported pieces pins each of them inside $`A` or inside
+$`B`, and a piece that swallows both makes the other one empty. Feeding it the arcs of that theorem
+gives the packaged form {forward}`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`, in which
+the _first_ arc is the small one.
 
 The two cut points are kept in the set whose diameter is bounded because that is the set a consumer
-needs: the small arc is used as a boundary curve, joined to a crosscut ending at `p` and `q`, so the
-endpoints must lie in the small set. It is also the stronger statement, `Metric.diam A ≤ ε`
-following by `Metric.diam_mono`. No incidence statement such as `p ∈ closure A` can be added at this
-generality, since `A = ∅` and `B = C \ {p, q}` satisfy every hypothesis.
+needs: the small arc is used as a boundary curve, joined to a crosscut ending at $`p` and $`q`, so
+the endpoints must lie in the small set. It is also the stronger statement,
+$`\operatorname{diam}(A) \le \varepsilon` following by {name}`Metric.diam_mono`. No incidence
+statement such as $`p \in \operatorname{closure}(A)` can be added at this generality, since
+$`A = \emptyset` and $`B = C \setminus \{p, q\}` satisfy every hypothesis.
 
 ## Generality
 
-Unlike `TauCeti/Topology/JordanCurve/Separation.lean`, whose statements are for an arbitrary
-topological space, the results here need a metric on the ambient space to speak of `Metric.diam` and
-of two points being close, so `X` carries a `PseudoMetricSpace` instance. Nothing else is assumed:
-in particular the curve is not required to lie in `ℂ`, so `∂Ω` may be met at whatever generality a
-consumer has it.
+Unlike {module}`TauCeti.Topology.JordanCurve.Separation`, whose statements are for an arbitrary
+topological space, the results here need a metric on the ambient space to speak of
+{name}`Metric.diam` and of two points being close, so $`X` carries a {name}`PseudoMetricSpace`
+instance. Nothing else is assumed: in particular the curve is not required to lie in $`\mathbb{C}`,
+so $`\partial\Omega` may be met at whatever generality a consumer has it.
 
 ## Joining the two points by an injective path
 
-A consumer that *joins* the small arc to another one — gluing two arcs along their two common
+A consumer that _joins_ the small arc to another one — gluing two arcs along their two common
 endpoints into a closed curve — needs it as a path rather than as a set, and needs that path
 injective, since a path-connected set carries paths with arbitrary repetitions. The last two
 statements below supply exactly that, and nothing more: an injective path with the two prescribed
 endpoints, running inside the curve, whose range is of small diameter. They relate its range to
 neither of the two arcs of the cut above.
 
-Their witness on the circle is Mathlib's arc `Circle.path`, injective by
-`Circle.path_injective_of_ne` and reversed by `Path.symm` when the counterclockwise direction is the
-long way round; transporting it along the parametrization, which is injective and continuous, gives
-an injective path along the curve. Its diameter is bounded by the same two uniform continuities,
-which are recorded here once and spent by both transports.
+Their witness on the circle is Mathlib's arc {name}`Circle.path`, injective by
+{name}`Circle.path_injective_of_ne` and reversed by {name}`Path.symm` when the counterclockwise
+direction is the long way round; transporting it along the parametrization, which is injective and
+continuous, gives an injective path along the curve. Its diameter is bounded by the same two uniform
+continuities, which are recorded here once and spent by both transports.
 
 ## Main results
 
-* `TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le` — two points cut the
-  circle into two preconnected arcs, the first of which is of diameter at most `π / 2` times their
-  distance even after the two points are put back, and
-  `TauCeti.exists_path_injective_diam_range_le_circle` — two distinct points of the circle are the
-  endpoints of an injective path whose range has diameter at most `π / 2` times their distance.
-* `TauCeti.IsJordanCurve.exists_pos_forall_diam_le` — **the main statement**: for every `ε > 0`
-  there is a `δ > 0` such that two points `p`, `q` of a Jordan curve at distance less than
-  `δ` cut it into two arcs one of which has diameter at most `ε` together with `p` and `q`.
-* `TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le` — the same packaged with the cutting
-  itself, producing the two arcs with the small one named first.
-* `TauCeti.IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le` — two nearby points of a
-  Jordan curve are the endpoints of an injective path along it whose range is of diameter at
-  most `ε`.
+* {forward}`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le` — two points cut the
+  circle into two preconnected arcs, the first of which is of diameter at most $`\pi / 2` times
+  their distance even after the two points are put back, and
+  {forward}`TauCeti.exists_path_injective_diam_range_le_circle` — two distinct points of the circle
+  are the endpoints of an injective path whose range has diameter at most $`\pi / 2` times their
+  distance.
+* {forward}`TauCeti.IsJordanCurve.exists_pos_forall_diam_le` — *the main statement*: for every
+  $`\varepsilon > 0` there is a $`\delta > 0` such that two points $`p`, $`q` of a Jordan curve at
+  distance less than $`\delta` cut it into two arcs one of which has diameter at most $`\varepsilon`
+  together with $`p` and $`q`.
+* {forward}`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le` — the same packaged with the
+  cutting itself, producing the two arcs with the small one named first.
+* {forward}`TauCeti.IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le` — two nearby
+  points of a Jordan curve are the endpoints of an injective path along it whose range is of
+  diameter at most $`\varepsilon`.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
 -/
 
 public section
@@ -141,11 +152,11 @@ open scoped Real
 
 /-! ## Cutting the circle into a short arc and a long one -/
 
-/-- **Two points cut the circle into a short arc and a long one.** The complement of
-`{z, w}` is the union of two preconnected sets, the first of which stays of diameter at most
-`π / 2 * dist z w` even after the two cut points are put back: it is `P ∪ {z, w}`, the *closed*
-short arc, that is bounded. For `z = w` the open piece `P` is empty and the closed short arc is
-the singleton `{z}`. -/
+/-- *Two points cut the circle into a short arc and a long one.* The complement of
+{lean}`({z, w} : Set Circle)` is the union of two preconnected sets, the first of which stays of
+diameter at most {lean}`π / 2 * dist z w` even after the two cut points are put back: it is
+{forward_lean}`(P ∪ {z, w} : Set Circle)`, the _closed_ short arc, that is bounded. For $`z = w` the
+open piece $`P` is empty and the closed short arc is the singleton {lean}`({z} : Set Circle)`. -/
 theorem exists_isPreconnected_union_eq_compl_pair_circle_diam_le {z w : Circle} :
     ∃ P Q : Set Circle, IsPreconnected P ∧ IsPreconnected Q ∧
       P ∪ Q = ({z, w} : Set Circle)ᶜ ∧ Metric.diam (P ∪ {z, w}) ≤ π / 2 * dist z w := by
@@ -175,19 +186,20 @@ theorem exists_isPreconnected_union_eq_compl_pair_circle_diam_le {z w : Circle} 
     rw [pair_comm z w]
     exact (hdiam w z).trans ((le_min_iff.mpr ⟨hle, le_rfl⟩).trans hmin)
 
-/-- **Two points of the circle are joined by a short injective path.** Two distinct points of the
-circle are the endpoints of an injective path whose range has diameter at most `π / 2` times their
-distance.
+/-- *Two points of the circle are joined by a short injective path.* Two distinct points of the
+circle are the endpoints of an injective path whose range has diameter at most $`\pi / 2` times
+their distance.
 
-The witness is Mathlib's arc `Circle.path z w`, injective by `Circle.path_injective_of_ne`, taken in
-the direction in which `Circle.angleDiff` is smaller, and its reverse otherwise; reversing changes
-neither the range (`Path.symm_range`) nor injectivity. Only the endpoints, the injectivity and the
-diameter bound are recorded: nothing is stated relating the range to either piece of the cut of
-`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`.
+The witness is Mathlib's arc {lean}`Circle.path z w`, injective by
+{name}`Circle.path_injective_of_ne`, taken in the direction in which {name}`Circle.angleDiff` is
+smaller, and its reverse otherwise; reversing changes neither the range ({name}`Path.symm_range`)
+nor injectivity. Only the endpoints, the injectivity and the diameter bound are recorded: nothing is
+stated relating the range to either piece of the cut of
+{name}`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`.
 
-The diameter bound is `TauCeti.diam_range_circlePath_le` — the arc bounds the chords across it —
-fed the comparison `TauCeti.min_angleDiff_le_pi_div_two_mul_dist` of the shorter arc with the chord,
-which is the comparison that bounds the short arc there too. -/
+The diameter bound is {name}`TauCeti.diam_range_circlePath_le` — the arc bounds the chords across it
+— fed the comparison {name}`TauCeti.min_angleDiff_le_pi_div_two_mul_dist` of the shorter arc with
+the chord, which is the comparison that bounds the short arc there too. -/
 theorem exists_path_injective_diam_range_le_circle {z w : Circle} (hzw : z ≠ w) :
     ∃ γ : Path z w, Function.Injective γ ∧ Metric.diam (range γ) ≤ π / 2 * dist z w := by
   have hmin := min_angleDiff_le_pi_div_two_mul_dist z w
@@ -201,18 +213,18 @@ theorem exists_path_injective_diam_range_le_circle {z w : Circle} (hzw : z ≠ w
     · rw [Path.symm_range]
       exact (diam_range_circlePath_le w z).trans ((le_min_iff.mpr ⟨hle, le_rfl⟩).trans hmin)
 
-/-- The scaling shared by the two `δ`-`η` forms below: a distance smaller than `2 / π * η` has
-`π / 2` times it smaller than `η`, which is how a bound stated as a multiple of the chord becomes a
-bound below a prescribed tolerance. -/
+/-- The scaling shared by the two $`\delta`-{lean}`η` forms below: a distance smaller than
+$`2 / \pi \cdot \eta` has $`\pi / 2` times it smaller than {lean}`η`, which is how a bound stated as
+a multiple of the chord becomes a bound below a prescribed tolerance. -/
 private lemma pi_div_two_mul_lt {η d : ℝ} (hη : 0 < η) (hd : d < 2 / π * η) : π / 2 * d < η := by
   calc π / 2 * d < π / 2 * (2 / π * η) := mul_lt_mul_of_pos_left hd (by positivity)
     _ = η := by field_simp
 
-/-- **Two nearby points cut a short arc off the circle**: the `δ`-`η` form of
-`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`, in which the bound on the
+/-- *Two nearby points cut a short arc off the circle*: the $`\delta`-{lean}`η` form of
+{name}`TauCeti.exists_isPreconnected_union_eq_compl_pair_circle_diam_le`, in which the bound on the
 diameter of the short arc no longer mentions the distance of the two cut points. This is the form
 the transport to a Jordan curve consumes, since what arrives there is a hypothesis of the shape
-`dist z w < δ`. -/
+$`\operatorname{dist} z w < \delta`. -/
 private theorem exists_pos_forall_isPreconnected_union_eq_compl_pair_circle_diam_lt {η : ℝ}
     (hη : 0 < η) :
     ∃ δ > 0, ∀ ⦃z w : Circle⦄, dist z w < δ →
@@ -223,9 +235,9 @@ private theorem exists_pos_forall_isPreconnected_union_eq_compl_pair_circle_diam
     exists_isPreconnected_union_eq_compl_pair_circle_diam_le (z := z) (w := w)
   exact ⟨P, Q, hPc, hQc, hunion, hPd.trans_lt (pi_div_two_mul_lt hη hd)⟩
 
-/-- **Two nearby points of the circle are joined by a short injective path**: the `δ`-`η` form of
-`TauCeti.exists_path_injective_diam_range_le_circle`, in the shape the transport to a Jordan curve
-consumes. -/
+/-- *Two nearby points of the circle are joined by a short injective path*: the $`\delta`-{lean}`η`
+form of {name}`TauCeti.exists_path_injective_diam_range_le_circle`, in the shape the transport to a
+Jordan curve consumes. -/
 private theorem exists_pos_forall_exists_path_injective_diam_range_lt_circle {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ ⦃z w : Circle⦄, z ≠ w → dist z w < δ →
       ∃ γ : Path z w, Function.Injective γ ∧ Metric.diam (range γ) < η := by
@@ -237,13 +249,13 @@ private theorem exists_pos_forall_exists_path_injective_diam_range_lt_circle {η
 
 variable {X : Type*} [PseudoMetricSpace X] {C : Set X} {ε : ℝ}
 
-/-- **Uniform continuity of the parametrization**, in the form the two transports below spend it:
-for every `ε > 0` there is an `η > 0` such that a set of parameters of diameter less than `η` is
-carried by `TauCeti.jordanParam e` to a set of diameter at most `ε`.
+/-- *Uniform continuity of the parametrization*, in the form the two transports below spend it: for
+every $`\varepsilon > 0` there is an $`\eta > 0` such that a set of parameters of diameter less than
+$`\eta` is carried by {lean}`TauCeti.jordanParam e` to a set of diameter at most {lean}`ε`.
 
 The circle is compact, so the parametrization is uniformly continuous, and
-`Metric.dist_le_diam_of_mem` — the circle being bounded — reads the hypothesis on the diameter as a
-bound on the distance between any two of the parameters. -/
+{name}`Metric.dist_le_diam_of_mem` — the circle being bounded — reads the hypothesis on the diameter
+as a bound on the distance between any two of the parameters. -/
 private theorem exists_pos_forall_diam_image_jordanParam_le (e : C ≃ₜ Circle) (hε : 0 < ε) :
     ∃ η > 0, ∀ s : Set Circle, Metric.diam s < η → Metric.diam (jordanParam e '' s) ≤ ε := by
   obtain ⟨η, hη₀, hη⟩ := Metric.uniformContinuous_iff.mp
@@ -253,10 +265,10 @@ private theorem exists_pos_forall_diam_image_jordanParam_le (e : C ≃ₜ Circle
   exact (hη ((Metric.dist_le_diam_of_mem
     ((isCompact_univ (X := Circle)).isBounded.subset (subset_univ _)) hu hv).trans_lt hs)).le
 
-/-- **Uniform continuity of the inverse of the parametrization**, in the form the two transports
-below spend it: for every `δ₀ > 0` there is a `δ > 0` such that two points of the curve at distance
-less than `δ` are named by parameters at distance less than `δ₀`. The curve is compact, being
-homeomorphic to the circle. -/
+/-- *Uniform continuity of the inverse of the parametrization*, in the form the two transports below
+spend it: for every $`\delta_0 > 0` there is a $`\delta > 0` such that two points of the curve at
+distance less than $`\delta` are named by parameters at distance less than {lean}`δ₀`. The curve is
+compact, being homeomorphic to the circle. -/
 private theorem exists_pos_forall_dist_apply_lt (e : C ≃ₜ Circle) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     ∃ δ > 0, ∀ p (hp : p ∈ C), ∀ q (hq : q ∈ C), dist p q < δ →
       dist (e ⟨p, hp⟩) (e ⟨q, hq⟩) < δ₀ := by
@@ -265,10 +277,11 @@ private theorem exists_pos_forall_dist_apply_lt (e : C ≃ₜ Circle) {δ₀ : �
     (CompactSpace.uniformContinuous_of_continuous e.continuous) δ₀ hδ₀
   exact ⟨δ, hδpos, fun p hp q hq hpq => hδ (by simpa [Subtype.dist_eq] using hpq)⟩
 
-/-- The set-theoretic content of locating the two transported arcs, applied symmetrically to the
-two sides of the cut in `TauCeti.IsJordanCurve.exists_pos_forall_diam_le`: if the disjoint sets `A`
-and `B` are covered by `U` and `V` with `U ⊆ A`, then either `V ⊆ B`, and then `A` is no larger
-than `U`, or `V ⊆ A` as well, and then `B` is empty. -/
+/-- The set-theoretic content of locating the two transported arcs, applied symmetrically to the two
+sides of the cut in {forward}`TauCeti.IsJordanCurve.exists_pos_forall_diam_le`: if the disjoint sets
+{lean}`A` and {lean}`B` are covered by {lean}`U` and {lean}`V` with $`U \subseteq A`, then either
+$`V \subseteq B`, and then {lean}`A` is no larger than {lean}`U`, or $`V \subseteq A` as well, and
+then {lean}`B` is empty. -/
 private lemma subset_or_eq_empty_of_union_eq_union {α : Type*} {A B U V : Set α}
     (hcover : U ∪ V = A ∪ B) (hdisj : Disjoint A B) (hU : U ⊆ A) (hV : V ⊆ A ∨ V ⊆ B) :
     A ⊆ U ∨ B = ∅ := by
@@ -280,17 +293,18 @@ private lemma subset_or_eq_empty_of_union_eq_union {α : Type*} {A B U V : Set �
     have hmem : x ∈ U ∪ V := by rw [hcover]; exact mem_union_left B hx
     exact hmem.elim id fun h => absurd (hdisj.le_bot ⟨hx, hVB h⟩) id
 
-/-- **Two nearby points cut a small arc off a Jordan curve**, in the form that *builds* the small
-arc: for every `ε > 0` there is a `δ > 0` such that if `p` and `q` are two points of the
-curve at distance less than `δ`, then `C \ {p, q}` is covered by two preconnected sets, the first of
-which has diameter at most `ε` once the two cut points are put back.
+/-- *Two nearby points cut a small arc off a Jordan curve*, in the form that _builds_ the small arc:
+for every $`\varepsilon > 0` there is a $`\delta > 0` such that if $`p` and $`q` are two points of
+the curve at distance less than $`\delta`, then $`C \setminus \{p, q\}` is covered by two
+preconnected sets, the first of which has diameter at most {lean}`ε` once the two cut points are put
+back.
 
-This is the analytic half of `TauCeti.IsJordanCurve.exists_pos_forall_diam_le`: it transports the
-cut of the circle along the parametrization, running both uniform continuities at once. The other
-half — passing from this one cover to an arbitrary separating decomposition — is set-theoretic
-apart from its closing diameter comparison, which still uses boundedness of the curve. Only the
-cover is recorded, not the disjointness of the two pieces, since that is all the identification
-below consumes. -/
+This is the analytic half of {forward}`TauCeti.IsJordanCurve.exists_pos_forall_diam_le`: it
+transports the cut of the circle along the parametrization, running both uniform continuities at
+once. The other half — passing from this one cover to an arbitrary separating decomposition — is
+set-theoretic apart from its closing diameter comparison, which still uses boundedness of the curve.
+Only the cover is recorded, not the disjointness of the two pieces, since that is all the
+identification below consumes. -/
 private theorem IsJordanCurve.exists_pos_forall_exists_isPreconnected_diam_union_pair_le
     (h : IsJordanCurve C) (hε : 0 < ε) :
     ∃ δ > 0, ∀ ⦃p : X⦄, p ∈ C → ∀ ⦃q : X⦄, q ∈ C → dist p q < δ →
@@ -322,23 +336,25 @@ private theorem IsJordanCurve.exists_pos_forall_exists_isPreconnected_diam_union
   exact ⟨g '' P, g '' Q, hPc.image _ hgc.continuousOn, hQc.image _ hgc.continuousOn,
     himg, hclosed ▸ hη _ hPd⟩
 
-/-- **Two nearby points cut a small arc off a Jordan curve.** For every `ε > 0` there is a `δ > 0`
-with the following property: if `p` and `q` are two points of a Jordan curve `C` at
-distance less than `δ`, then in any splitting of `C \ {p, q}` into two disjoint pieces `A` and `B`
-that separate it — that is, such that every preconnected subset of `C \ {p, q}` lies in one of
-them — one of the two pieces has diameter at most `ε` *together with the two cut points*: the bound
-is on `A ∪ {p, q}` or on `B ∪ {p, q}`, the corresponding **closed** arc.
+/-- *Two nearby points cut a small arc off a Jordan curve.* For every $`\varepsilon > 0` there is a
+$`\delta > 0` with the following property: if $`p` and $`q` are two points of a Jordan curve
+{lean}`C` at distance less than $`\delta`, then in any splitting of $`C \setminus \{p, q\}` into two
+disjoint pieces $`A` and $`B` that separate it — that is, such that every preconnected subset of
+$`C \setminus \{p, q\}` lies in one of them — one of the two pieces has diameter at most {lean}`ε`
+_together with the two cut points_: the bound is on $`A \cup \{p, q\}` or on $`B \cup \{p, q\}`, the
+corresponding *closed* arc.
 
 Bounding the closed arc rather than the open one is what a consumer needs: the small arc is used as
-a boundary curve joined to a crosscut ending at `p` and `q`, so the endpoints have to be inside the
-set that is small. It is also strictly stronger, `Metric.diam A ≤ ε` following by
-`Metric.diam_mono`. Note that no incidence statement such as `p ∈ closure A` can be added at this
-generality: `A = ∅`, `B = C \ {p, q}` satisfies every hypothesis.
+a boundary curve joined to a crosscut ending at $`p` and $`q`, so the endpoints have to be inside
+the set that is small. It is also strictly stronger, $`\operatorname{diam}(A) \le \varepsilon`
+following by {name}`Metric.diam_mono`. Note that no incidence statement such as
+$`p \in \operatorname{closure}(A)` can be added at this generality: $`A = \emptyset`,
+$`B = C \setminus \{p, q\}` satisfies every hypothesis.
 
-The hypotheses on `A` and `B` are exactly the conclusion of
-`TauCeti.IsJordanCurve.exists_isPathConnected_union_eq_sdiff_pair`, so the statement constrains that
-cutting without having to reproduce it; `TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`
-records the combination. -/
+The hypotheses on $`A` and $`B` are exactly the conclusion of
+{name}`TauCeti.IsJordanCurve.exists_isPathConnected_union_eq_sdiff_pair`, so the statement
+constrains that cutting without having to reproduce it;
+{forward}`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le` records the combination. -/
 theorem IsJordanCurve.exists_pos_forall_diam_le (h : IsJordanCurve C) (hε : 0 < ε) :
     ∃ δ > 0, ∀ ⦃p : X⦄, p ∈ C → ∀ ⦃q : X⦄, q ∈ C → dist p q < δ →
       ∀ A B : Set X, A ∪ B = C \ {p, q} → Disjoint A B →
@@ -370,16 +386,16 @@ theorem IsJordanCurve.exists_pos_forall_diam_le (h : IsJordanCurve C) (hε : 0 <
   · exact hside A B hAB hdisj hPA hQ
   · exact (hside B A (by rw [union_comm]; exact hAB) hdisj.symm hPB hQ.symm).symm
 
-/-- **Two nearby points cut a small arc off a Jordan curve**, in packaged form: for every `ε > 0`
-there is a `δ > 0` such that two distinct points of a Jordan curve at distance less than `δ` cut it
-into two arcs, the first of which has diameter at most `ε` *once its two endpoints are put back*,
-that is, `A ∪ {p, q}` is small.
+/-- *Two nearby points cut a small arc off a Jordan curve*, in packaged form: for every
+$`\varepsilon > 0` there is a $`\delta > 0` such that two distinct points of a Jordan curve at
+distance less than $`\delta` cut it into two arcs, the first of which has diameter at most {lean}`ε`
+_once its two endpoints are put back_, that is, $`A \cup \{p, q\}` is small.
 
-This is the form the Carathéodory boundary argument consumes: the small *closed* arc `A ∪ {p, q}`,
-together with the crosscut whose endpoints are `p` and `q`, bounds the region that has to be shown
-to have small diameter, so the endpoints must be inside the set that is bounded. For the form that
-instead constrains an arbitrary separating decomposition, see
-`TauCeti.IsJordanCurve.exists_pos_forall_diam_le`. -/
+This is the form the Carathéodory boundary argument consumes: the small _closed_ arc
+$`A \cup \{p, q\}`, together with the crosscut whose endpoints are $`p` and $`q`, bounds the region
+that has to be shown to have small diameter, so the endpoints must be inside the set that is
+bounded. For the form that instead constrains an arbitrary separating decomposition, see
+{name}`TauCeti.IsJordanCurve.exists_pos_forall_diam_le`. -/
 theorem IsJordanCurve.exists_pos_forall_exists_diam_le (h : IsJordanCurve C) (hε : 0 < ε) :
     ∃ δ > 0, ∀ ⦃p : X⦄, p ∈ C → ∀ ⦃q : X⦄, q ∈ C → p ≠ q → dist p q < δ →
       ∃ A B : Set X, IsPathConnected A ∧ IsPathConnected B ∧ Disjoint A B ∧
@@ -397,26 +413,27 @@ theorem IsJordanCurve.exists_pos_forall_exists_diam_le (h : IsJordanCurve C) (h�
 
 /-! ## Joining the two points by an injective path -/
 
-/-- **Two nearby points of a Jordan curve are joined by a small injective path along it.** For every
-`ε > 0` there is a `δ > 0` such that two distinct points `p`, `q` of a Jordan curve `C` at distance
-less than `δ` are the endpoints of an injective path whose range lies on `C` and has diameter at
-most `ε`.
+/-- *Two nearby points of a Jordan curve are joined by a small injective path along it.* For every
+$`\varepsilon > 0` there is a $`\delta > 0` such that two distinct points $`p`, $`q` of a Jordan
+curve {lean}`C` at distance less than $`\delta` are the endpoints of an injective path whose range
+lies on {lean}`C` and has diameter at most {lean}`ε`.
 
 Injectivity is what a consumer joining this path to a second one needs — gluing two arcs along their
 common endpoints into a closed curve is a statement about paths — and it is not available from the
-path-connectedness of the arcs of `TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`, which
-yields a path but no control of its repetitions.
+path-connectedness of the arcs of {name}`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`,
+which yields a path but no control of its repetitions.
 
 The transport is that of
-`TauCeti.IsJordanCurve.exists_pos_forall_exists_isPreconnected_diam_union_pair_le`, run on the
-circle statement `TauCeti.exists_path_injective_diam_range_le_circle` instead of on the cut into two
-arcs: the parametrization `TauCeti.jordanParam e` is injective and continuous, so it carries the
-injective path of parameters to an injective path along `C`, and both uniform continuities are spent
-exactly as before.
+{name}`TauCeti.IsJordanCurve.exists_pos_forall_exists_isPreconnected_diam_union_pair_le`, run on the
+circle statement {name}`TauCeti.exists_path_injective_diam_range_le_circle` instead of on the cut
+into two arcs: the parametrization {name}`TauCeti.jordanParam` of $`e` is injective and continuous,
+so it carries the injective path of parameters to an injective path along {lean}`C`, and both
+uniform continuities are spent exactly as before.
 
-Nothing is claimed here about the two arcs of `C \ {p, q}`: neither which of them the path
-traverses, nor that its range is one of them together with the endpoints. What the conclusion offers
-is a subset of `C` containing `p` and `q`, of diameter at most `ε`, traversed injectively. -/
+Nothing is claimed here about the two arcs of $`C \setminus \{p, q\}`: neither which of them the
+path traverses, nor that its range is one of them together with the endpoints. What the conclusion
+offers is a subset of {lean}`C` containing $`p` and $`q`, of diameter at most {lean}`ε`, traversed
+injectively. -/
 theorem IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le (h : IsJordanCurve C)
     (hε : 0 < ε) :
     ∃ δ > 0, ∀ ⦃p : X⦄, p ∈ C → ∀ ⦃q : X⦄, q ∈ C → p ≠ q → dist p q < δ →
@@ -438,11 +455,11 @@ theorem IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le (h : IsJor
   · rw [range_comp]
     exact hη _ hdiam
 
-/-- **A Jordan curve has, near any of its points, a compact preconnected arc
-missing that point whose complement lies in a given ball around it.**  The
-compact arc `S` is the image of a closed circle arc under the Jordan
-parametrization, chosen small enough that its complement `C \ S` — the open
-window through `a` — stays inside `ball a r`. For a point `a` off the curve, `S = C` works. -/
+/-- *A Jordan curve has, near any of its points, a compact preconnected arc missing that point whose
+complement lies in a given ball around it.* The compact arc $`S` is the image of a closed circle arc
+under the Jordan parametrization, chosen small enough that its complement $`C \setminus S` — the
+open window through {lean}`a` — stays inside {lean}`ball a r`. For a point {lean}`a` off the curve,
+$`S = C` works. -/
 theorem IsJordanCurve.exists_isCompact_isPreconnected_notMem_sdiff_subset_ball
     (hJ : IsJordanCurve C) {a : X} {r : ℝ} (hr : 0 < r) :
     ∃ S ⊆ C, IsCompact S ∧ IsPreconnected S ∧ a ∉ S ∧ C \ S ⊆ ball a r := by

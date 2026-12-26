@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Convex.Polyhedron.Pi.Neighborhood
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Finite PL decompositions on compact sets
 
@@ -20,9 +22,9 @@ compact subset of a finite-dimensional real normed space, read in linear
 coordinates.
 
 In particular, coning a PL map with compact base can use a finite decomposition
-at the apex, even though `IsPLOn` is defined using local decompositions.
+at the apex, even though {name}`TauCeti.IsPLOn` is defined using local decompositions.
 
-Reference: Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*,
+Reference: Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_,
 Springer (1972), Example 1.5(4), p. 5, and Corollary 2.3, p. 12.
 -/
 

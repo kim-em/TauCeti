@@ -8,39 +8,45 @@ module
 public import Mathlib.Topology.EMetricSpace.Diam
 public import Mathlib.Topology.MetricSpace.Perfect
 public import TauCeti.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect sets in metric spaces
 
 A Polish space has at most continuum many points
-(`TauCeti.mk_le_continuum_of_secondCountableTopology`). A nonempty perfect subset of a completely
-metrizable space contains a copy of Cantor space, so it has at least continuum many points.
-Together these give the cardinality of a nonempty perfect subset of a Polish space: exactly `𝔠`.
+({name}`TauCeti.mk_le_continuum_of_secondCountableTopology`). A nonempty perfect subset of a
+completely metrizable space contains a copy of Cantor space, so it has at least continuum many
+points. Together these give the cardinality of a nonempty perfect subset of a Polish space: exactly
+$`\mathfrak{c}`.
 
 In a perfect extended metric space, a nonempty open set also splits into two disjoint nonempty
 open sets of small diameter whose closures stay inside it: the open-set counterpart of Mathlib's
-`Perfect.small_diam_splitting`, used to build Cantor schemes of open sets.
+{name}`Perfect.small_diam_splitting`, used to build Cantor schemes of open sets.
 
-The same split holds for an open set with uncountable image under a continuous map `f` from a
+The same split holds for an open set with uncountable image under a continuous map $`f` from a
 second countable extended pseudometric space into a Hausdorff space, with uncountable and disjoint
 images: the points with a neighbourhood of countable image have countable image by second
-countability, so the open set contains two condensation points of `f` with distinct values. This
+countability, so the open set contains two condensation points of $`f` with distinct values. This
 is the step of the perfect set theorem for analytic sets.
 
 ## Main results
 
-* `Perfect.continuum_le_mk`: a nonempty perfect subset of a completely metrizable space has at
-  least `𝔠` points.
-* `Perfect.mk_eq_continuum`: a nonempty perfect subset of a Polish space has exactly `𝔠` points.
-* `IsOpen.exists_disjoint_closure_subset`: in a perfect extended metric space, a nonempty open set
-  contains two disjoint nonempty open sets of small diameter, with closures inside it.
-* `Continuous.exists_split_of_not_countable_image`: for a continuous map from a second countable
-  extended pseudometric space into a Hausdorff space, an open set with uncountable image contains
-  two open sets of small diameter, with closures inside it, with uncountable and disjoint images.
+* {forward}`Perfect.continuum_le_mk`: a nonempty perfect subset of a completely metrizable space has
+  at least $`\mathfrak{c}` points.
+* {forward}`Perfect.mk_eq_continuum`: a nonempty perfect subset of a Polish space has exactly
+  $`\mathfrak{c}` points.
+* {forward}`IsOpen.exists_disjoint_closure_subset`: in a perfect extended metric space, a nonempty
+  open set contains two disjoint nonempty open sets of small diameter, with closures inside it.
+* {forward}`Continuous.exists_split_of_not_countable_image`: for a continuous map from a second
+  countable extended pseudometric space into a Hausdorff space, an open set with uncountable image
+  contains two open sets of small diameter, with closures inside it, with uncountable and disjoint
+  images.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 6.2 and Corollary 6.3.
 -/
 
@@ -53,8 +59,8 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X] {C : Set X}
 
-/-- **A nonempty perfect set in a completely metrizable space has at least continuum many
-points**: it contains the range of a continuous injection of Cantor space. -/
+/-- *A nonempty perfect set in a completely metrizable space has at least continuum many
+points*: it contains the range of a continuous injection of Cantor space. -/
 theorem Perfect.continuum_le_mk [IsCompletelyMetrizableSpace X] (hC : Perfect C)
     (hne : C.Nonempty) : 𝔠 ≤ #C := by
   let := upgradeIsCompletelyMetrizable X
@@ -63,7 +69,7 @@ theorem Perfect.continuum_le_mk [IsCompletelyMetrizableSpace X] (hC : Perfect C)
     hf (congrArg Subtype.val hxy)
   simpa using lift_mk_le_lift_mk_of_injective hinj
 
-/-- **A nonempty perfect set in a Polish space has cardinality continuum.** -/
+/-- *A nonempty perfect set in a Polish space has cardinality continuum.* -/
 theorem Perfect.mk_eq_continuum [PolishSpace X] (hC : Perfect C) (hne : C.Nonempty) :
     #C = 𝔠 :=
   le_antisymm (TauCeti.mk_le_continuum_of_secondCountableTopology C) (hC.continuum_le_mk hne)
@@ -72,8 +78,9 @@ section Split
 
 variable {X : Type*} [EMetricSpace X]
 
-/-- **Splitting a nonempty open set** in a perfect extended metric space: a nonempty open set `V`
-contains two disjoint nonempty open sets of diameter at most `ε`, with closures inside `V`. -/
+/-- *Splitting a nonempty open set* in a perfect extended metric space: a nonempty open set
+{lean}`V` contains two disjoint nonempty open sets of diameter at most {lean}`ε`, with closures
+inside {lean}`V`. -/
 theorem IsOpen.exists_disjoint_closure_subset [PerfectSpace X] {V : Set X} (hV : IsOpen V)
     (hne : V.Nonempty) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ W : Bool → Set X, (∀ b, IsOpen (W b)) ∧ (∀ b, (W b).Nonempty) ∧
@@ -115,10 +122,11 @@ section SplitImage
 
 variable {Y : Type*}
 
-/-- **Splitting an open set with uncountable image**: an open set `U` with uncountable image
-under a continuous map `f` from a second countable extended pseudometric space into a Hausdorff
-space contains two open sets of diameter at most `ε`, with closures inside `U`, with uncountable
-images under `f`, and whose images under `f` are disjoint. -/
+/-- *Splitting an open set with uncountable image*: an open set {lean}`U` with uncountable image
+under a continuous map {lean}`f` from a second countable extended pseudometric space into a
+Hausdorff space contains two open sets of diameter at most {lean}`ε`, with closures inside
+{lean}`U`, with uncountable images under {lean}`f`, and whose images under {lean}`f` are disjoint.
+-/
 theorem Continuous.exists_split_of_not_countable_image [PseudoEMetricSpace Y]
     [SecondCountableTopology Y] [T2Space X] {f : Y → X} (hf : Continuous f) {U : Set Y}
     (hU : IsOpen U) (hfU : ¬(f '' U).Countable) {ε : ℝ≥0∞} (hε : 0 < ε) :

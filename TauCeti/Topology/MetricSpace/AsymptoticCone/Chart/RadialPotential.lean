@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.Topology.MetricSpace.AsymptoticCone.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Radial potentials in isometric Euclidean cone charts
 

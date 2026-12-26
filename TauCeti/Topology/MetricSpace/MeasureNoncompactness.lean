@@ -10,14 +10,16 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Analysis.Normed.Group.Uniform
 
+set_option doc.verso true
+
 /-!
 # The ball-cover measure of noncompactness
 
-`Set.ballMeasureNoncompactness s` is the infimum of the radii of finite covers of `s`
-by balls with centres anywhere in the ambient space. It takes values in `ℝ≥0∞`, so
-unbounded sets have value `∞`. Closed balls and radius zero are allowed in the
-infimum; the strict-radius characterization also identifies it with the infimum
-using positive radii and open balls.
+{forward}`Set.ballMeasureNoncompactness` of $`s` is the infimum of the radii of finite covers of
+$`s` by balls with centres anywhere in the ambient space. It takes values in
+$`\mathbb{R}\ge0\infty`, so unbounded sets have value $`\infty`. Closed balls and radius zero are
+allowed in the infimum; the strict-radius characterization also identifies it with the infimum using
+positive radii and open balls.
 
 The measure vanishes precisely on totally bounded sets, hence on relatively compact
 sets in a complete metric space. The measure of an image under a Lipschitz map is
@@ -27,11 +29,11 @@ unchanged by addition of a nonempty totally bounded set. Scalar multiplication
 scales it by the norm of the scalar. These are the set-level
 estimates used in essential spectral radius arguments.
 
-The definition uses Mathlib's `Metric.externalCoveringNumber` and `Metric.IsCover`.
+The definition uses Mathlib's {name}`Metric.externalCoveringNumber` and {name}`Metric.IsCover`.
 The ball-cover convention and set-level estimates follow H. Hennion, *Quasi-compacité.
 Cas des noyaux lipschitziens et des noyaux markoviens*, Publications mathématiques et
 informatiques de Rennes (1995), fascicule 2, pp. 1–50, §5, Définition 5.1 and Proposition 5.1,
-pp. 19–20. <https://www.numdam.org/item/PSMIR_1995___2_A6_0.pdf>
+pp. 19–20. {url}`https://www.numdam.org/item/PSMIR_1995___2_A6_0.pdf`
 -/
 
 public section
@@ -44,7 +46,7 @@ namespace Set
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
   {s t : Set X} {r : ℝ≥0} {a : ℝ≥0∞}
 
-/-- The infimum of radii admitting a finite external ball cover. The value is `∞`
+/-- The infimum of radii admitting a finite external ball cover. The value is $`\infty`
 when there is no finite-radius cover. -/
 noncomputable def ballMeasureNoncompactness (s : Set X) : ℝ≥0∞ :=
   ⨅ (r : ℝ≥0) (_ : externalCoveringNumber r s ≠ ⊤), (r : ℝ≥0∞)
@@ -138,7 +140,8 @@ theorem ballMeasureNoncompactness_lt_iff_exists_eball_cover :
   rw [isCover_iff_subset_iUnion_closedEBall] at hc ⊢
   exact closure_minimal hc (hN.isClosed_biUnion fun _ _ ↦ isClosed_closedEBall)
 
-/-- The image under a `K`-Lipschitz map has measure at most `K` times the original measure. -/
+/-- The image under a {lean}`K`-Lipschitz map has measure at most {lean}`K` times the original
+measure. -/
 theorem _root_.LipschitzWith.ballMeasureNoncompactness_image_le {K : ℝ≥0} {f : X → Y}
     (hf : LipschitzWith K f) (s : Set X) :
     (f '' s).ballMeasureNoncompactness ≤ K * s.ballMeasureNoncompactness := by

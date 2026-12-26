@@ -8,28 +8,30 @@ module
 public import TauCeti.Topology.IsLocalHomeomorph.Lifting
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact continuation of interval lifts
 
-Let `f : X → Y` be locally homeomorphic on a compact set `K` inside an open set `U`, with
-`Y` preregular. A curve on a closed interval lifts from `q ∈ U` if every lifted initial segment
-staying in `U` has endpoint
-in one fixed compact set `K ⊆ U`. The resulting lift stays in `K` throughout the interval.
+Let $`f : X \to Y` be locally homeomorphic on a compact set $`K` inside an open set $`U`, with
+$`Y` preregular. A curve on a closed interval lifts from $`q \in U` if every lifted initial segment
+staying in $`U` has endpoint
+in one fixed compact set $`K \subseteq U`. The resulting lift stays in $`K` throughout the interval.
 Neither space needs to be complete.
 
 The limit-time theorem extends lifts from every proper initial segment to the closed interval
-and retains a point of `K` inseparable from its terminal value. This gives membership in `K`
-when `X` is T₀, and closure membership without a separation assumption on `X`. A compact set
-can omit points inseparable from its members, so arbitrary-source terminal membership in `K`
+and retains a point of $`K` inseparable from its terminal value. This gives membership in $`K`
+when $`X` is T₀, and closure membership without a separation assumption on $`X`. A compact set
+can omit points inseparable from its members, so arbitrary-source terminal membership in $`K`
 cannot follow from proper-prefix confinement alone. Combined with right continuation, this
 limit theorem gives full-interval lifting by Mathlib's continuous induction.
 
-The Riemannian exponential-map consumer in `Geodesic.Lifting` derives the compact confinement
-from the polar length inequality on a nonsingular tangent ball.
+The Riemannian exponential-map consumer in the geodesic lifting module derives the compact
+confinement from the polar length inequality on a nonsingular tangent ball.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -84,11 +86,12 @@ private theorem exists_chart_tail
   exact ⟨e, heU, he, hterminal, t, ht, hsrc,
     fun _ hz ↦ hsub ⟨hut.1.trans_le hz.1, hz.2⟩⟩
 
-/-- Suppose `a < T` and the curve is continuous on `[a, T]`. If every proper initial segment
-has a lift in `U` starting at `q` whose endpoint is in a fixed compact set `K ⊆ U`, then the
-curve lifts on `[a, T]` in `U`. Its terminal value is inseparable from a point of `K`, hence
-belongs to `K` when `X` is T₀. Without a separation assumption on `X`, it still belongs to
-`closure K`. Local homeomorphism is required only at points of `K`. -/
+/-- Suppose $`a < T` and the curve is continuous on $`[a, T]`. If every proper initial segment has a
+lift in {lean}`U` starting at {lean}`q` whose endpoint is in a fixed compact set $`K \subseteq U`,
+then the curve lifts on $`[a, T]` in {lean}`U`. Its terminal value is inseparable from a point of
+{lean}`K`, hence belongs to {lean}`K` when {lean}`X` is T₀. Without a separation assumption on
+{lean}`X`, it still belongs to {lean}`closure K`. Local homeomorphism is required only at points of
+{lean}`K`. -/
 theorem exists_lift_Icc_of_isCompact_of_forall_lt
     {α X Y : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α]
     [TopologicalSpace X] [TopologicalSpace Y] [R1Space Y]
@@ -119,9 +122,9 @@ theorem exists_lift_Icc_of_isCompact_of_forall_lt
   exact ⟨l', hl', (heq ⟨le_rfl, ht.1⟩).trans (h0 t ht), hp', hm',
     (hbranch ⟨ht.2.le, le_rfl⟩).symm ▸ hterminal⟩
 
-/-- A curve continuous on `[a, b]` lifts from `q ∈ U` through a map locally homeomorphic on a
-compact set `K ⊆ U`, where `U` is open, if every lifted initial segment in `U` has endpoint in
-`K`. The lift stays in `K` on the whole interval. -/
+/-- A curve continuous on $`[a, b]` lifts from $`q \in U` through a map locally homeomorphic on a
+compact set $`K \subseteq U`, where {lean}`U` is open, if every lifted initial segment in {lean}`U`
+has endpoint in {lean}`K`. The lift stays in {lean}`K` on the whole interval. -/
 theorem exists_lift_Icc_of_isCompact
     {α X Y : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
     [OrderTopology α] [DenselyOrdered α] [TopologicalSpace X] [TopologicalSpace Y] [R1Space Y]

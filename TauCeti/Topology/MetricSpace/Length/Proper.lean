@@ -9,28 +9,32 @@ public import TauCeti.Topology.MetricSpace.GeodesicPath
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.MetricSpace.Length.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper length spaces are geodesic
 
-In a length space, let the closed ball of radius `R` about `x` be compact and let
-`dist x y < R`. For `r` slightly larger than `dist x y`, the points `x` and `y` are joined by an
-`r`-Lipschitz path on the unit interval (`TauCeti.IsLengthSpace.exists_lipschitz_path`). These
-paths stay in the compact ball, so by the Arzelà–Ascoli theorem a subsequence converges uniformly
-as `r` decreases to `dist x y`. The limit is a `dist x y`-Lipschitz path from `x` to `y`, hence a
-geodesic segment. In particular, a proper length space is a geodesic space. No completeness
-beyond the compactness of one closed ball is needed.
+In a length space, let the closed ball of radius $`R` about $`x` be compact and let
+$`\operatorname{dist}(x, y) < R`. For $`r` slightly larger than $`\operatorname{dist}(x, y)`, the
+points $`x` and $`y` are joined by an $`r`-Lipschitz path on the unit interval
+({name}`TauCeti.IsLengthSpace.exists_lipschitz_path`). These paths stay in the compact ball, so by
+the Arzelà–Ascoli theorem a subsequence converges uniformly as $`r` decreases to
+$`\operatorname{dist}(x, y)`. The limit is a $`\operatorname{dist}(x, y)`-Lipschitz path from $`x`
+to $`y`, hence a geodesic segment. In particular, a proper length space is a geodesic space. No
+completeness beyond the compactness of one closed ball is needed.
 
 ## Main results
 
-* `TauCeti.exists_isGeodesicSegment_of_isCompact_closedBall`: in a length space, a point of the
-  open ball of radius `R` about `x` is joined to `x` by a geodesic segment when the closed ball of
-  radius `R` about `x` is compact.
-* `TauCeti.isGeodesicSpace_of_properSpace`: a proper length space is a geodesic space.
+* {forward}`TauCeti.exists_isGeodesicSegment_of_isCompact_closedBall`: in a length space, a point of
+  the open ball of radius $`R` about $`x` is joined to $`x` by a geodesic segment when the closed
+  ball of radius $`R` about $`x` is compact.
+* {forward}`TauCeti.isGeodesicSpace_of_properSpace`: a proper length space is a geodesic space.
 
 ## References
 
-* D. Burago, Y. Burago, and S. Ivanov, *A Course in Metric Geometry*, AMS, 2001, Section 2.5.
+* D. Burago, Y. Burago, and S. Ivanov, _A Course in Metric Geometry_, AMS, 2001, Section 2.5.
 -/
 
 public section
@@ -42,8 +46,9 @@ namespace TauCeti
 
 variable {X : Type*} [MetricSpace X] [IsLengthSpace X]
 
-/-- In a length space, if the closed ball of radius `R` about `x` is compact, then every point at
-distance less than `R` from `x` is joined to `x` by a geodesic segment. -/
+/-- In a length space, if the closed ball of radius {lean}`R` about {lean}`x` is compact, then every
+point at distance less than {lean}`R` from {lean}`x` is joined to {lean}`x` by a geodesic segment.
+-/
 theorem exists_isGeodesicSegment_of_isCompact_closedBall {x y : X} {R : ℝ}
     (hR : IsCompact (Metric.closedBall x R)) (hxy : dist x y < R) :
     ∃ γ : ℝ → X, IsGeodesicSegment γ x y := by
@@ -78,7 +83,7 @@ theorem exists_isGeodesicSegment_of_isCompact_closedBall {x y : X} {R : ℝ}
   rw [← exists_mem_geodesicPaths_iff]
   exact ⟨g, mem_geodesicPaths_of_lipschitzWith hgLip, hg0, hg1⟩
 
-/-- **A proper length space is a geodesic space.** -/
+/-- *A proper length space is a geodesic space.* -/
 theorem isGeodesicSpace_of_properSpace [ProperSpace X] : IsGeodesicSpace X :=
   ⟨fun x y ↦ exists_isGeodesicSegment_of_isCompact_closedBall
     (isCompact_closedBall x (dist x y + 1)) (lt_add_one _)⟩

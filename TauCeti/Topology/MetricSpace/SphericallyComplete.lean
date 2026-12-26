@@ -9,53 +9,56 @@ public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spherically complete spaces
 
-A pseudometric space is *spherically complete* if every decreasing sequence of closed balls has a
+A pseudometric space is _spherically complete_ if every decreasing sequence of closed balls has a
 common point. Unlike completeness, the radii are not required to tend to zero. For a
 nonarchimedean field this is the hypothesis of the nonarchimedean Hahn–Banach theorem, and
 Bhatt and Scholze use it to show that bounded lattices saturated with respect to the maximal
 ideal are finite free.
 
-Every proper space, for instance every locally compact nonarchimedean field such as `ℚ_p`, is
-spherically complete. So is every complete ultrapseudometric space whose nonzero distances are
-powers of a fixed real number greater than one, even without local compactness. The field `ℂ_p`
-is complete but not spherically complete.
+Every proper space, for instance every locally compact nonarchimedean field such as $`\mathbb{Q}_p`,
+is spherically complete. So is every complete ultrapseudometric space whose nonzero distances are
+powers of a fixed real number greater than one, even without local compactness. The field
+$`\mathbb{C}_p` is complete but not spherically complete.
 
 ## Main definitions
 
-* `TauCeti.SphericallyCompleteSpace α`: every decreasing sequence of closed balls in `α` with
-  nonnegative radii has nonempty intersection.
+* {forward}`TauCeti.SphericallyCompleteSpace` α: every decreasing sequence of closed balls in
+  $`\alpha` with nonnegative radii has nonempty intersection.
 
 ## Main results
 
-* `Isometry.sphericallyCompleteSpace_iff`: spherical completeness is invariant under surjective
-  isometries.
-* `TauCeti.SphericallyCompleteSpace.completeSpace`: every spherically complete pseudometric space
-  is complete.
-* `TauCeti.sphericallyCompleteSpace_iff_nonempty_sInter_isChain_closedBall`: an ultrapseudometric
-  space is spherically complete iff every nonempty chain of nonempty closed balls has nonempty
-  intersection.
-* `TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_inter_nonempty` and
-  `TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max`: in a spherically
-  complete ultrapseudometric space, every pairwise-intersecting family of closed balls has a
-  common point.
-* `TauCeti.sphericallyCompleteSpace_of_dist_eq_zpow`: completeness implies spherical
+* {forward}`Isometry.sphericallyCompleteSpace_iff`: spherical completeness is invariant under
+  surjective isometries.
+* {forward}`TauCeti.SphericallyCompleteSpace.completeSpace`: every spherically complete pseudometric
+  space is complete.
+* {forward}`TauCeti.sphericallyCompleteSpace_iff_nonempty_sInter_isChain_closedBall`: an
+  ultrapseudometric space is spherically complete iff every nonempty chain of nonempty closed balls
+  has nonempty intersection.
+* {forward}`TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_inter_nonempty` and
+  {forward}`TauCeti.SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max`: in a
+  spherically complete ultrapseudometric space, every pairwise-intersecting family of closed balls
+  has a common point.
+* {forward}`TauCeti.sphericallyCompleteSpace_of_dist_eq_zpow`: completeness implies spherical
   completeness when nonzero distances lie in a discrete geometric progression.
-* `TauCeti.SphericallyCompleteSpace.exists_forall_mem_of_dist_le`: in a spherically complete
-  ultrametric space `X`, let `A n` be sets of families `ι → X` and `r` an antitone sequence of
-  nonnegative radii. Suppose that each `A n` contains the closed polydisc of radius `r n` about
-  each of its points, that every point of `A n` is within `r n` of a point of `A (n + 1)`, and
-  that `A 0` is nonempty. Then the sets `A n` have a common point.
+* {forward}`TauCeti.SphericallyCompleteSpace.exists_forall_mem_of_dist_le`: in a spherically
+  complete ultrametric space $`X`, let $`A(n)` be sets of families $`\iota \to X` and $`r` an
+  antitone sequence of nonnegative radii. Suppose that each $`A(n)` contains the closed polydisc of
+  radius $`r(n)` about each of its points, that every point of $`A(n)` is within $`r(n)` of a point
+  of $`A(n + 1)`, and that $`A(0)` is nonempty. Then the sets $`A(n)` have a common point.
 
 ## References
 
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §9.
-* C. Perez-Garcia and W. H. Schikhof, *Locally convex spaces over non-Archimedean valued fields*,
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §9.
+* C. Perez-Garcia and W. H. Schikhof, _Locally convex spaces over non-Archimedean valued fields_,
   Cambridge Studies in Advanced Mathematics 119, Cambridge University Press, 2010, §2.4.
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Lemma 6.14.
 -/
 
@@ -65,7 +68,7 @@ open Metric
 
 namespace TauCeti
 
-/-- A pseudometric space is *spherically complete* if every decreasing sequence of closed balls
+/-- A pseudometric space is _spherically complete_ if every decreasing sequence of closed balls
 with nonnegative radii has a common point. The radii need not tend to zero. -/
 class SphericallyCompleteSpace (α : Type*) [PseudoMetricSpace α] : Prop where
   /-- Every decreasing sequence of closed balls with nonnegative radii has a common point. -/
@@ -80,10 +83,10 @@ instance (priority := 100) SphericallyCompleteSpace.of_properSpace (α : Type*)
       (fun n ↦ h (Nat.le_succ n)) (fun n ↦ nonempty_closedBall.2 (hr n))
       (isCompact_closedBall _ _) fun _ ↦ isClosed_closedBall
 
-/-- In a spherically complete ultrametric space `X`, let `A n` be sets of families `ι → X` such
-that `A n` contains the closed polydisc of radius `r n` about each of its points, and every point
-of `A n` is within `r n` of some point of `A (n + 1)`. If the radii decrease and `A 0` is
-nonempty, the sets `A n` have a common point. -/
+/-- In a spherically complete ultrametric space {lean}`X`, let $`A(n)` be sets of families
+$`\iota \to X` such that $`A(n)` contains the closed polydisc of radius $`r(n)` about each of its
+points, and every point of $`A(n)` is within $`r(n)` of some point of $`A(n + 1)`. If the radii
+decrease and {lean}`A 0` is nonempty, the sets $`A(n)` have a common point. -/
 theorem SphericallyCompleteSpace.exists_forall_mem_of_dist_le {X ι : Type*} [PseudoMetricSpace X]
     [IsUltrametricDist X] [SphericallyCompleteSpace X] {A : ℕ → Set (ι → X)} {r : ℕ → ℝ}
     (hr : Antitone r) (h0 : (A 0).Nonempty)
@@ -110,8 +113,8 @@ theorem SphericallyCompleteSpace.exists_forall_mem_of_dist_le {X ι : Type*} [Ps
   choose t ht using hball'
   exact ⟨t, fun n ↦ hball n (c n) (hcA n) t fun i ↦ Set.mem_iInter.1 (ht i) n⟩
 
-/-- If the nonzero distances of `X` are integer powers of a real number `b`, they are integer
-powers of some real number greater than `1`. -/
+/-- If the nonzero distances of {lean}`X` are integer powers of a real number {lean}`b`, they are
+integer powers of some real number greater than $`1`. -/
 private theorem exists_one_lt_forall_dist_eq_zpow {X : Type*} [PseudoMetricSpace X] {b : ℝ}
     (hdiscrete : ∀ x y : X, dist x y ≠ 0 → ∃ k : ℤ, dist x y = b ^ k) :
     ∃ b : ℝ, 1 < b ∧ ∀ x y : X, dist x y ≠ 0 → ∃ k : ℤ, dist x y = b ^ k := by
@@ -185,8 +188,8 @@ theorem sphericallyCompleteSpace_of_dist_eq_zpow {X : Type*} [PseudoMetricSpace 
       exact (hj.trans_le (zpow_le_zpow_right₀ hb.le hjk)).trans
         (hklo.trans ((ciInf_le hbounded n).trans (hsle n)))
 
-/-- Spherical completeness is invariant under surjective isometries: the closed balls of `α` are
-exactly the preimages of the closed balls of `β`. -/
+/-- Spherical completeness is invariant under surjective isometries: the closed balls of {lean}`α`
+are exactly the preimages of the closed balls of {lean}`β`. -/
 theorem _root_.Isometry.sphericallyCompleteSpace_iff {α β : Type*} [PseudoMetricSpace α]
     [PseudoMetricSpace β] {f : α → β} (hf : Isometry f) (hsurj : Function.Surjective f) :
     SphericallyCompleteSpace α ↔ SphericallyCompleteSpace β := by
@@ -206,7 +209,7 @@ theorem _root_.Isometry.sphericallyCompleteSpace_iff {α β : Type*} [PseudoMetr
     simpa only [Set.preimage_iInter, hpre] using hne
 
 /-- Every spherically complete pseudometric space is complete. Not an instance to avoid adding a
-`SphericallyCompleteSpace` branch to every `CompleteSpace` typeclass search. -/
+{name}`SphericallyCompleteSpace` branch to every {name}`CompleteSpace` typeclass search. -/
 theorem SphericallyCompleteSpace.completeSpace (α : Type*) [PseudoMetricSpace α]
     [SphericallyCompleteSpace α] : CompleteSpace α := by
   refine Metric.complete_of_convergent_controlled_sequences (fun n ↦ (1 / 2 : ℝ) ^ (n + 1))
@@ -324,7 +327,8 @@ theorem SphericallyCompleteSpace.nonempty_iInter_closedBall_of_inter_nonempty {�
   rwa [Set.sInter_range] at hne
 
 /-- In a spherically complete ultrapseudometric space, any nonempty family of closed balls
-`closedBall (c i) (r i)` with `dist (c i) (c j) ≤ max (r i) (r j)` has a common point. -/
+$`\operatorname{closedBall}(c(i), r(i))` with
+$`\operatorname{dist}(c(i), c(j)) \le \max(r(i), r(j))` has a common point. -/
 theorem SphericallyCompleteSpace.nonempty_iInter_closedBall_of_dist_le_max {α ι : Type*}
     [PseudoMetricSpace α] [IsUltrametricDist α] [SphericallyCompleteSpace α] [Nonempty ι]
     {c : ι → α} {r : ι → ℝ} (h : ∀ i j, dist (c i) (c j) ≤ max (r i) (r j)) :

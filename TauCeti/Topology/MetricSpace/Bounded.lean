@@ -8,38 +8,43 @@ module
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import TauCeti.Topology.EMetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded sets in metric spaces: diameters and balls far away
 
-Any two points of a bounded set are within its diameter (`Metric.edist_le_diam_of_mem`), and in
-a bounded space any two points are within the diameter of the whole space
-(`Metric.edist_le_diam_univ`), in the extended form used by Mathlib's Hölder bounds.
+Any two points of a bounded set are within its diameter ({forward}`Metric.edist_le_diam_of_mem`),
+and in a bounded space any two points are within the diameter of the whole space
+({forward}`Metric.edist_le_diam_univ`), in the extended form used by Mathlib's Hölder bounds.
 
-Closed balls of a fixed radius `r` leave every bounded set as their centre does: as `x` tends to
-infinity in the cobounded filter, `closedBall x r` is eventually contained in every set whose
-complement is bounded (`Metric.tendsto_closedBall_cobounded_smallSets`). So a property holding
-near infinity eventually holds on whole balls of radius `r`, which is the form in which local
-estimates on balls, such as mean-value inequalities, are applied near infinity. In particular a
-property holding near infinity holds on a neighbourhood of each point near infinity
-(`Metric.eventually_cobounded_eventually_nhds`).
+Closed balls of a fixed radius $`r` leave every bounded set as their centre does: as $`x` tends to
+infinity in the cobounded filter, $`\operatorname{closedBall}(x, r)` is eventually contained in
+every set whose complement is bounded ({forward}`Metric.tendsto_closedBall_cobounded_smallSets`). So
+a property holding near infinity eventually holds on whole balls of radius $`r`, which is the form
+in which local estimates on balls, such as mean-value inequalities, are applied near infinity. In
+particular a property holding near infinity holds on a neighbourhood of each point near infinity
+({forward}`Metric.eventually_cobounded_eventually_nhds`).
 
 A nonempty compact set attains its diameter at some pair of its points
-(`IsCompact.exists_mem_diam_eq_dist`), the real form of `IsCompact.exists_mem_ediam_eq_edist`.
+({forward}`IsCompact.exists_mem_diam_eq_dist`), the real form of
+{name}`IsCompact.exists_mem_ediam_eq_edist`.
 
 In a proper space the frontier of a bounded set is compact
-(`Bornology.IsBounded.isCompact_frontier`), as a closed subset of its compact closure.
+({forward}`Bornology.IsBounded.isCompact_frontier`), as a closed subset of its compact closure.
 
-The distances from a point to the points of a bounded set `S` are bounded above
-(`Bornology.IsBounded.bddAbove_range_dist`), and when `S` is also nonempty its *circumradius*
-`x ↦ ⨆ a : S, dist x a` is `1`-Lipschitz (`Bornology.IsBounded.lipschitzWith_iSup_dist`).
+The distances from a point to the points of a bounded set $`S` are bounded above
+({forward}`Bornology.IsBounded.bddAbove_range_dist`), and when $`S` is also nonempty its
+_circumradius_ $`x \mapsto \sup_{a \in S} \operatorname{dist}(x, a)` is $`1`-Lipschitz
+({forward}`Bornology.IsBounded.lipschitzWith_iSup_dist`).
 
 In a proper pseudometric space, closed balls are compact and hence totally bounded, so any
 function whose distance from a base point is uniformly bounded has totally bounded range
-(`Metric.totallyBounded_range_of_dist_le`).
+({forward}`Metric.totallyBounded_range_of_dist_le`).
 
-Finitely many points converging to a common limit have diameter tending to `0`
-(`Metric.tendsto_diam_image_finset_of_tendsto`).
+Finitely many points converging to a common limit have diameter tending to $`0`
+({forward}`Metric.tendsto_diam_image_finset_of_tendsto`).
 -/
 
 public section
@@ -62,9 +67,9 @@ theorem edist_le_diam_univ [BoundedSpace X] (x y : X) :
   edist_le_diam_of_mem (Bornology.isBounded_univ.2 inferInstance) (Set.mem_univ x)
     (Set.mem_univ y)
 
-/-- Closed balls of a fixed radius tend to infinity with their centres: as `x` tends to infinity
-in the cobounded filter, `closedBall x r` is eventually contained in each set whose complement is
-bounded. -/
+/-- Closed balls of a fixed radius tend to infinity with their centres: as $`x` tends to infinity in
+the cobounded filter, $`\operatorname{closedBall}(x, r)` is eventually contained in each set whose
+complement is bounded. -/
 theorem tendsto_closedBall_cobounded_smallSets (r : ℝ) :
     Filter.Tendsto (fun x : X ↦ closedBall x r) (Bornology.cobounded X)
       (Bornology.cobounded X).smallSets := by
@@ -92,7 +97,7 @@ theorem totallyBounded_range_of_dist_le [ProperSpace X] {ι : Type*} {f : ι →
   (isCompact_closedBall c M).totallyBounded.subset
     (Set.range_subset_iff.2 fun i ↦ mem_closedBall.2 (hM i))
 
-/-- Finitely many points converging to a common limit have diameter tending to `0`. -/
+/-- Finitely many points converging to a common limit have diameter tending to $`0`. -/
 theorem tendsto_diam_image_finset_of_tendsto {ι β : Type*} {l : Filter β} {z : ι → β → X}
     {T : Finset ι} {z₀ : X} (hz : ∀ k ∈ T, Filter.Tendsto (z k) l (𝓝 z₀)) :
     Filter.Tendsto (fun n ↦ diam ((z · n) '' T)) l (𝓝 0) := by
@@ -125,7 +130,9 @@ theorem Bornology.IsBounded.bddAbove_range_dist {X : Type*} [PseudoMetricSpace X
   obtain ⟨r, hr⟩ := hS.subset_closedBall x
   exact ⟨r, by rintro _ ⟨a, rfl⟩; exact Metric.mem_closedBall'.1 (hr a.property)⟩
 
-/-- The circumradius `x ↦ ⨆ a : S, dist x a` of a nonempty bounded set `S` is `1`-Lipschitz. -/
+/-- The circumradius $`x \mapsto \sup_{a \in S} \operatorname{dist}(x, a)` of a nonempty bounded set
+{lean}`S` is $`1`-Lipschitz.
+-/
 theorem Bornology.IsBounded.lipschitzWith_iSup_dist {X : Type*} [PseudoMetricSpace X]
     {S : Set X} (hS : Bornology.IsBounded S) (hne : S.Nonempty) :
     LipschitzWith 1 fun x : X ↦ ⨆ a : S, dist x a := by

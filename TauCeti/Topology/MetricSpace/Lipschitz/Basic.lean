@@ -7,52 +7,57 @@ module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic Lipschitz estimates
 
-This file collects elementary `LipschitzWith` facts and bounded-gauge estimates:
+This file collects elementary {name}`LipschitzWith` facts and bounded-gauge estimates:
 
-* The shifted positive part `t ↦ max (t - k) 0` is `1`-Lipschitz on the real line.
-* The plateau `x ↦ max (min t (ρ - dist x x₀)) 0` is a `1`-Lipschitz function with values in
-  `[0, t]`, equal to `t` near `x₀` and vanishing at distance at least `ρ` from `x₀`.
+* The shifted positive part $`t \mapsto \max (t - k) 0` is $`1`-Lipschitz on the real line.
+* The plateau $`x \mapsto \max(\min(t, \rho - \operatorname{dist}(x, x_0)), 0)` is a $`1`-Lipschitz
+  function with values in $`[0, t]`, equal to $`t` near $`x_0` and vanishing at distance at least
+  $`\rho` from $`x_0`.
 * The pointwise maximum of a nonempty finite family of Lipschitz functions has Lipschitz
   constant at most the maximum of their constants.
-* Pointwise infima `x ↦ sInf ((F x) '' S)` of uniformly `K`-Lipschitz families bounded below at
-  each point are `K`-Lipschitz.
-* A `K`-Lipschitz map with `1 ≤ K` scales the bounded-metric gauge `d / (1 + d)` by at most `K`,
-  and a `K`-Lipschitz binary map on a product pseudometric space bounds the output gauge by `K`
-  times the sum of the component gauges.
-* The positive part `ENNReal.ofReal ∘ h` of a real `K`-Lipschitz function satisfies the extended
-  Lipschitz bound `ENNReal.ofReal (h x) ≤ ENNReal.ofReal (h y) + K * edist x y`.
-* A function `f : ℝ → ℝ` whose increments have slopes in `[a, b]`, that is, `x ↦ f x - a x` and
-  `x ↦ b x - f x` are monotone, is `max (-a) b`-Lipschitz; conversely a `K`-Lipschitz `f` has
-  slopes in `[-K, K]`.
+* Pointwise infima $`x \mapsto \inf\, F(x)(S)` of uniformly $`K`-Lipschitz families bounded below at
+  each point are $`K`-Lipschitz.
+* A $`K`-Lipschitz map with $`1 \le K` scales the bounded-metric gauge $`d / (1 + d)` by at most
+  $`K`, and a $`K`-Lipschitz binary map on a product pseudometric space bounds the output gauge by
+  $`K` times the sum of the component gauges.
+* The positive part {forward_lean}`ENNReal.ofReal ∘ h` of a real $`K`-Lipschitz function satisfies
+  the extended Lipschitz bound
+  $`\operatorname{ofReal}(h(x)) \le \operatorname{ofReal}(h(y)) + K \cdot \operatorname{edist}(x, y)`.
+* A function $`f : \mathbb{R} \to \mathbb{R}` whose increments have slopes in $`[a, b]`, that is,
+  $`x \mapsto f x - a x` and $`x \mapsto b x - f x` are monotone, is
+  {forward_lean}`max (-a) b`-Lipschitz; conversely a $`K`-Lipschitz $`f` has slopes in $`[-K, K]`.
 
 ## Main results
 
-* `TauCeti.lipschitzWith_iff_of_dist_eq_mul`: the least Lipschitz constant of a distance-scaling map
-  on a nontrivial metric space is its scaling factor.
+* {forward}`TauCeti.lipschitzWith_iff_of_dist_eq_mul`: the least Lipschitz constant of a
+  distance-scaling map on a nontrivial metric space is its scaling factor.
 
-* `TauCeti.lipschitzWith_max_sub_const_zero`: the shifted positive part is `1`-Lipschitz.
-* `TauCeti.exists_lipschitzWith_one_plateau`: a `1`-Lipschitz plateau of height `t ≤ 1` about
-  a point, vanishing off a ball.
-* `TauCeti.lipschitzWith_sInf_image`: pointwise infimum over an index set `S` preserves a uniform
-  Lipschitz constant `K` when each slice `(F x) '' S` is bounded below.
-* `LipschitzWith.dist_div_one_add_dist_le_mul`: bounded-gauge estimate for a `K`-Lipschitz map
-  with `1 ≤ K`.
-* `LipschitzWith.dist_div_one_add_dist_prod_le`: bounded-gauge estimate for a `K`-Lipschitz binary
-  map `α × β → γ` with `1 ≤ K`.
-* `LipschitzWith.ofReal_le_ofReal_add_mul_edist`: the extended Lipschitz bound for the positive
-  part of a real Lipschitz function.
-* `TauCeti.lipschitzWith_of_monotone_sub_mul`: slopes in `[a, b]` give the Lipschitz constant
-  `max (-a) b`.
-* `LipschitzWith.monotone_add_mul`, `LipschitzWith.monotone_mul_sub`: a real `K`-Lipschitz
-  function `f` makes `x ↦ f x + K x` and `x ↦ K x - f x` monotone.
+* {forward}`TauCeti.lipschitzWith_max_sub_const_zero`: the shifted positive part is $`1`-Lipschitz.
+* {forward}`TauCeti.exists_lipschitzWith_one_plateau`: a $`1`-Lipschitz plateau of height $`t \le 1`
+  about a point, vanishing off a ball.
+* {forward}`TauCeti.lipschitzWith_sInf_image`: pointwise infimum over an index set $`S` preserves a
+  uniform Lipschitz constant $`K` when each slice $`F(x)(S)` is bounded below.
+* {forward}`LipschitzWith.dist_div_one_add_dist_le_mul`: bounded-gauge estimate for a $`K`-Lipschitz
+  map with $`1 \le K`.
+* {forward}`LipschitzWith.dist_div_one_add_dist_prod_le`: bounded-gauge estimate for a
+  $`K`-Lipschitz binary map $`\alpha \times \beta \to \gamma` with $`1 \le K`.
+* {forward}`LipschitzWith.ofReal_le_ofReal_add_mul_edist`: the extended Lipschitz bound for the
+  positive part of a real Lipschitz function.
+* {forward}`TauCeti.lipschitzWith_of_monotone_sub_mul`: slopes in $`[a, b]` give the Lipschitz
+  constant {forward_lean}`max (-a) b`.
+* {forward}`LipschitzWith.monotone_add_mul`, {forward}`LipschitzWith.monotone_mul_sub`: a real
+  $`K`-Lipschitz function $`f` makes $`x \mapsto f x + K x` and $`x \mapsto K x - f x` monotone.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Springer (1969), Section 2.2.7.
+* H. Federer, _Geometric Measure Theory_, Springer (1969), Section 2.2.7.
 -/
 
 public section
@@ -61,8 +66,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- A map that scales all distances by `r` has `r` as its least Lipschitz constant, provided
-its domain is nontrivial. -/
+/-- A map that scales all distances by {lean}`r` has {lean}`r` as its least Lipschitz constant,
+provided its domain is nontrivial. -/
 theorem lipschitzWith_iff_of_dist_eq_mul {α β : Type*} [MetricSpace α] [Nontrivial α]
     [PseudoMetricSpace β] {f : α → β} {r K : ℝ≥0}
     (h : ∀ x y, dist (f x) (f y) = (r : ℝ) * dist x y) :
@@ -73,17 +78,18 @@ theorem lipschitzWith_iff_of_dist_eq_mul {α β : Type*} [MetricSpace α] [Nontr
   obtain ⟨x, y, hxy⟩ := exists_pair_ne α
   exact_mod_cast le_of_mul_le_mul_right (hK x y) (dist_pos.mpr hxy)
 
-/-- The shifted positive part `t ↦ max (t - k) 0` is `1`-Lipschitz on the real line. -/
+/-- The shifted positive part $`t \mapsto \max (t - k) 0` is $`1`-Lipschitz on the real line. -/
 theorem lipschitzWith_max_sub_const_zero (k : ℝ) :
     LipschitzWith 1 (fun t : ℝ => max (t - k) 0) :=
   LipschitzWith.of_dist_le_mul fun x y => by
     simpa only [NNReal.coe_one, one_mul, Real.dist_eq, sub_sub_sub_cancel_right] using
       abs_max_sub_max_le_abs (x - k) (y - k) 0
 
-/-- **A Lipschitz plateau.** For `0 ≤ t ≤ 1`, a centre `x₀` and a radius `ρ`, there is a
-`1`-Lipschitz function `g` with values in `[0, t]`, equal to `t` within `ρ - t` of `x₀` and to `0`
-at distance at least `ρ` from `x₀`, namely `max (min t (ρ - dist x x₀)) 0`. It is a test function
-for the bounded-Lipschitz distance that separates a ball from the complement of a larger one. -/
+/-- *A Lipschitz plateau.* For $`0 \le t \le 1`, a centre {lean}`x₀` and a radius {lean}`ρ`, there
+is a $`1`-Lipschitz function $`g` with values in $`[0, t]`, equal to {lean}`t` within $`\rho - t` of
+{lean}`x₀` and to $`0` at distance at least {lean}`ρ` from {lean}`x₀`, namely
+$`\max(\min(t, \rho - \operatorname{dist}(x, x_0)), 0)`. It is a test function for the
+bounded-Lipschitz distance that separates a ball from the complement of a larger one. -/
 theorem exists_lipschitzWith_one_plateau {X : Type*} [PseudoMetricSpace X] {t : ℝ} (ht₀ : 0 ≤ t)
     (ht₁ : t ≤ 1) (x₀ : X) (ρ : ℝ) :
     ∃ g : X → ℝ, LipschitzWith 1 g ∧ (∀ x, 0 ≤ g x ∧ g x ≤ t) ∧ (∀ x, |g x| ≤ 1) ∧
@@ -99,8 +105,8 @@ theorem exists_lipschitzWith_one_plateau {X : Type*} [PseudoMetricSpace X] {t : 
     rw [min_eq_left (by linarith), max_eq_left ht₀]
   · exact max_eq_right ((min_le_right _ _).trans (by linarith))
 
-/-- Pointwise infimum over `S` preserves a uniform Lipschitz constant `K` when each slice is
-bounded below. -/
+/-- Pointwise infimum over {lean}`S` preserves a uniform Lipschitz constant {lean}`K` when each
+slice is bounded below. -/
 theorem lipschitzWith_sInf_image {α ι : Type*} [PseudoMetricSpace α] {S : Set ι}
     {F : α → ι → ℝ} {K : NNReal} (hbdd : ∀ x, BddBelow ((F x) '' S))
     (hlip : ∀ i ∈ S, LipschitzWith K (fun x ↦ F x i)) :
@@ -118,8 +124,8 @@ theorem lipschitzWith_sInf_image {α ι : Type*} [PseudoMetricSpace α] {S : Set
     rw [abs_sub_le_iff]
     exact ⟨by linarith [hle x y], by linarith [dist_comm x y ▸ hle y x]⟩
 
-/-- A real function whose increments have slopes in `[a, b]`, that is, such that
-`x ↦ f x - a x` and `x ↦ b x - f x` are monotone, is `max (-a) b`-Lipschitz. -/
+/-- A real function whose increments have slopes in $`[a, b]`, that is, such that
+$`x \mapsto f x - a x` and $`x \mapsto b x - f x` are monotone, is {lean}`max (-a) b`-Lipschitz. -/
 theorem lipschitzWith_of_monotone_sub_mul {f : ℝ → ℝ} {a b : ℝ}
     (ha : Monotone fun x => f x - a * x) (hb : Monotone fun x => b * x - f x) :
     LipschitzWith (max (-a) b).toNNReal f := by
@@ -164,8 +170,9 @@ theorem dist_pair {α β γ : Type*} [PseudoMetricSpace α] [PseudoMetricSpace �
   · intro x
     simpa only [one_mul, Function.comp_def] using (LipschitzWith.dist_right (f x)).comp hg
 
-/-- For a `K`-Lipschitz map `f : α → β` with `1 ≤ K`, the bounded-metric gauge `d / (1 + d)`
-satisfies `dist (f x) (f y) / (1 + dist (f x) (f y)) ≤ K * (dist x y / (1 + dist x y))`. -/
+/-- For a {lean}`K`-Lipschitz map $`f : \alpha \to \beta` with $`1 \le K`, the bounded-metric gauge
+$`d / (1 + d)` satisfies
+{lean}`dist (f x) (f y) / (1 + dist (f x) (f y)) ≤ K * (dist x y / (1 + dist x y))`. -/
 theorem dist_div_one_add_dist_le_mul {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     {K : ℝ≥0} {f : α → β} (hf : LipschitzWith K f) (hK : 1 ≤ K) (x y : α) :
     dist (f x) (f y) / (1 + dist (f x) (f y)) ≤
@@ -173,8 +180,8 @@ theorem dist_div_one_add_dist_le_mul {α β : Type*} [PseudoMetricSpace α] [Pse
   (TauCeti.div_one_add_mono dist_nonneg (hf.dist_le_mul x y)).trans
     (TauCeti.mul_div_one_add_mul_le (NNReal.one_le_coe.mpr hK) dist_nonneg)
 
-/-- For a `K`-Lipschitz binary map `f : α × β → γ` with `1 ≤ K`, the bounded-metric gauge of `f`
-is bounded by `K` times the sum of the component gauges. -/
+/-- For a {lean}`K`-Lipschitz binary map $`f : \alpha \times \beta \to \gamma` with $`1 \le K`, the
+bounded-metric gauge of {lean}`f` is bounded by {lean}`K` times the sum of the component gauges. -/
 theorem dist_div_one_add_dist_prod_le {α β γ : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     [PseudoMetricSpace γ] {K : ℝ≥0} {f : α × β → γ} (hf : LipschitzWith K f) (hK : 1 ≤ K)
     (p q : α × β) :
@@ -196,8 +203,8 @@ theorem dist_div_one_add_dist_prod_le {α β γ : Type*} [PseudoMetricSpace α] 
     _ = (K : ℝ) * (dist p.1 q.1 / (1 + dist p.1 q.1)) +
           (K : ℝ) * (dist p.2 q.2 / (1 + dist p.2 q.2)) := mul_add _ _ _
 
-/-- The positive part of a real `K`-Lipschitz function satisfies the extended Lipschitz bound
-`ENNReal.ofReal (h x) ≤ ENNReal.ofReal (h y) + K * edist x y`. -/
+/-- The positive part of a real {lean}`K`-Lipschitz function satisfies the extended Lipschitz bound
+{lean}`ENNReal.ofReal (h x) ≤ ENNReal.ofReal (h y) + K * edist x y`. -/
 theorem ofReal_le_ofReal_add_mul_edist {α : Type*} [PseudoMetricSpace α] {K : ℝ≥0} {h : α → ℝ}
     (hh : LipschitzWith K h) (x y : α) :
     ENNReal.ofReal (h x) ≤ ENNReal.ofReal (h y) + K * edist x y :=
@@ -207,14 +214,16 @@ theorem ofReal_le_ofReal_add_mul_edist {α : Type*} [PseudoMetricSpace α] {K : 
       rw [edist_dist, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul K.coe_nonneg]
       exact ENNReal.ofReal_add_le
 
-/-- A `K`-Lipschitz real function `f` has slopes at least `-K`: `x ↦ f x + K x` is monotone. -/
+/-- A {lean}`K`-Lipschitz real function {lean}`f` has slopes at least $`-K`: $`x \mapsto f x + K x`
+is monotone. -/
 theorem monotone_add_mul {K : ℝ≥0} {f : ℝ → ℝ} (hf : LipschitzWith K f) :
     Monotone fun x => f x + (K : ℝ) * x := fun s t hst => by
   have h := hf.dist_le_mul t s
   rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg (sub_nonneg.2 hst)] at h
   linarith [neg_abs_le (f t - f s)]
 
-/-- A `K`-Lipschitz real function `f` has slopes at most `K`: `x ↦ K x - f x` is monotone. -/
+/-- A {lean}`K`-Lipschitz real function {lean}`f` has slopes at most {lean}`K`:
+$`x \mapsto K x - f x` is monotone. -/
 theorem monotone_mul_sub {K : ℝ≥0} {f : ℝ → ℝ} (hf : LipschitzWith K f) :
     Monotone fun x => (K : ℝ) * x - f x := fun s t hst => by
   have h := hf.dist_le_mul t s

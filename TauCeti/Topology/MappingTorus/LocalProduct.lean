@@ -8,26 +8,32 @@ module
 public import TauCeti.Topology.MappingTorus.Basic
 public import Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local products for mapping tori
 
-The projection of the mapping torus of a homeomorphism `φ : F ≃ₜ F` to the circle is
-locally a product with fibre `F`. Cutting the circle at the class of `a : ℝ` chooses the
-unique representative of each remaining height in `(a, a + 1)`. The corresponding open
+The projection of the mapping torus of a homeomorphism $`\varphi : F \simeq_{t} F` to the circle is
+locally a product with fibre $`F`. Cutting the circle at the class of $`a : \mathbb{R}` chooses the
+unique representative of each remaining height in $`(a, a + 1)`. The corresponding open
 cylinder embeds in the mapping torus and covers precisely the inverse image of the cut circle.
 
-`MappingTorus.localProduct` identifies that inverse image with the cut circle times `F`,
-commuting with the projections. Thus mapping-torus presentations supply actual local product
-charts for fibering over the circle, for arbitrary topological fibres and monodromies.
+{forward (full := TauCeti.MappingTorus.localProduct)}`MappingTorus.localProduct` identifies that
+inverse image with the cut circle times $`F`, commuting with the projections. Thus mapping-torus
+presentations supply actual local product charts for fibering over the circle, for arbitrary
+topological fibres and monodromies.
 
-The fibre inclusion `MappingTorus.incl` factors through such an open cylinder, so it is an
-embedding (`MappingTorus.isEmbedding_incl`) and a homeomorphism onto the fibre over `0`
-(`MappingTorus.fiberHomeomorph`).
+The fibre inclusion {name (full := TauCeti.MappingTorus.incl)}`MappingTorus.incl` factors through
+such an open cylinder, so it is an embedding
+({forward (full := TauCeti.MappingTorus.isEmbedding_incl)}`MappingTorus.isEmbedding_incl`) and a
+homeomorphism onto the fibre over $`0`
+({forward (full := TauCeti.MappingTorus.fiberHomeomorph)}`MappingTorus.fiberHomeomorph`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the mapping-torus construction).
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the mapping-torus construction).
 -/
 
 public section
@@ -59,8 +65,8 @@ theorem isOpenEmbedding_mk_Ioo (φ : F ≃ₜ F) (a : ℝ) :
   · simpa using hn.symm
   · exact Subtype.ext ht
 
-/-- The cylinder over `(a, a + 1)` covers precisely the part of the mapping torus lying over the
-circle cut at `a`. -/
+/-- The cylinder over $`(a, a + 1)` covers precisely the part of the mapping torus lying over the
+circle cut at {lean}`a`. -/
 theorem range_mk_Ioo (φ : F ≃ₜ F) (a : ℝ) :
     range (fun p : F × Ioo a (a + 1) => mk φ p.1 p.2) =
       (((proj φ) ⁻¹' {(a : UnitAddCircle)})ᶜ : Set (MappingTorus φ)) := by
@@ -88,14 +94,14 @@ theorem range_mk_Ioo (φ : F ≃ₜ F) (a : ℝ) :
     rw [hst, mk_vadd]
 
 /-- The fibre inclusion at height zero is an embedding: it factors through the open cylinder over
-`(-1/2, 1/2)`. -/
+$`(-1/2, 1/2)`. -/
 theorem isEmbedding_incl (φ : F ≃ₜ F) : IsEmbedding (incl φ) := by
   have h : ⇑(incl φ) = (fun p : F × Ioo (-1 / 2 : ℝ) (-1 / 2 + 1) => mk φ p.1 p.2) ∘
       fun x ↦ (x, ⟨0, by norm_num, by norm_num⟩) := funext (incl_apply φ)
   rw [h]
   exact (isOpenEmbedding_mk_Ioo φ _).isEmbedding.comp (isEmbedding_prodMkLeft _)
 
-/-- The fibre inclusion `MappingTorus.incl` is a homeomorphism onto the fibre over `0`. -/
+/-- The fibre inclusion {name}`MappingTorus.incl` is a homeomorphism onto the fibre over $`0`. -/
 def fiberHomeomorph (φ : F ≃ₜ F) : F ≃ₜ fiber φ :=
   (isEmbedding_incl φ).toHomeomorph.trans (Homeomorph.setCongr (range_incl φ))
 
@@ -103,8 +109,8 @@ def fiberHomeomorph (φ : F ≃ₜ F) : F ≃ₜ fiber φ :=
 theorem coe_fiberHomeomorph_apply (φ : F ≃ₜ F) (x : F) :
     (fiberHomeomorph φ x : MappingTorus φ) = incl φ x := (rfl)
 
-/-- The cylinder over `(a, a + 1)` is homeomorphic to the part of the mapping torus
-lying over the circle cut at `a`. -/
+/-- The cylinder over $`(a, a + 1)` is homeomorphic to the part of the mapping torus
+lying over the circle cut at {lean}`a`. -/
 private def cylinderHomeomorph (φ : F ≃ₜ F) (a : ℝ) :
     F × Ioo a (a + 1) ≃ₜ (((proj φ) ⁻¹' {(a : UnitAddCircle)})ᶜ : Set (MappingTorus φ)) :=
   (isOpenEmbedding_mk_Ioo φ a).isEmbedding.toHomeomorph.trans
@@ -115,8 +121,8 @@ private theorem cylinderHomeomorph_apply (φ : F ≃ₜ F) (a : ℝ)
     (p : F × Ioo a (a + 1)) :
     (cylinderHomeomorph φ a p : MappingTorus φ) = mk φ p.1 p.2 := (rfl)
 
-/-- A local product chart for the mapping-torus projection on the circle cut at `a`.
-The inverse inserts the unique height representative in `(a, a + 1)`. -/
+/-- A local product chart for the mapping-torus projection on the circle cut at {lean}`a`.
+The inverse inserts the unique height representative in $`(a, a + 1)`. -/
 def localProduct (φ : F ≃ₜ F) (a : ℝ) :
     (((proj φ) ⁻¹' {(a : UnitAddCircle)})ᶜ : Set (MappingTorus φ)) ≃ₜ
       ({(a : UnitAddCircle)}ᶜ : Set UnitAddCircle) × F :=
@@ -140,7 +146,7 @@ def localProduct (φ : F ≃ₜ F) (a : ℝ) :
   exact (proj_mk φ p.1 p.2).symm.trans
     (congrArg (proj φ) (cylinderHomeomorph_apply φ a p)).symm
 
-/-- The inverse local product chart uses the representative in `(a, a + 1)` and leaves
+/-- The inverse local product chart uses the representative in $`(a, a + 1)` and leaves
 the fibre coordinate unchanged. -/
 @[simp] theorem localProduct_symm_apply (φ : F ≃ₜ F) (a : ℝ)
     (p : ({(a : UnitAddCircle)}ᶜ : Set UnitAddCircle) × F) :
@@ -176,7 +182,8 @@ lies in the chosen interval. -/
         Homeomorph.trans_apply]
       rfl
 
-/-- Over the cut circle, the mapping-torus projection is a trivial fibre bundle with fibre `F`. -/
+/-- Over the cut circle, the mapping-torus projection is a trivial fibre bundle with fibre
+{lean}`F`. -/
 theorem isHomeomorphicTrivialFiberBundle_proj (φ : F ≃ₜ F) (a : ℝ) :
     IsHomeomorphicTrivialFiberBundle F
       (fun z : (((proj φ) ⁻¹' {(a : UnitAddCircle)})ᶜ : Set (MappingTorus φ)) =>

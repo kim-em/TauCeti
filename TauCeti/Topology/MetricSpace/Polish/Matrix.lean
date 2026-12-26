@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over a Polish space
 
-Mathlib gives `Matrix m n α` the product topology of `m → n → α`. A countable product of Polish
-spaces is Polish, so matrices with countably many rows and columns over a Polish space form a
-Polish space. Through `Units.instPolishSpace`, so does the general linear group `GL n R` of a
-Polish topological ring `R` for finite `n`.
+Mathlib gives {forward_lean}`Matrix m n α` the product topology of $`m \to n \to \alpha`. A
+countable product of Polish spaces is Polish, so matrices with countably many rows and columns over
+a Polish space form a Polish space. Through
+{name (scope := "TauCeti.Topology.Algebra.Group.Units")}`Units.instPolishSpace`, so does the general
+linear group $`\operatorname{GL}(n, R)` of a Polish topological ring $`R` for finite $`n`.
 -/
 
 public section

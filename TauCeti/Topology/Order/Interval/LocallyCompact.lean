@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Order.IsLocallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness of intervals
 
-In a locally compact linear order whose lower rays `Iic a` are closed, the interval `(a, b]` is
-locally compact, being locally closed, and in a locally compact preorder with closed order so is
-`(a, b)`, being the closed interval `[a, b]` minus the closed sets `Iic a` and `Ici b`.
+In a locally compact linear order whose lower rays {name (full := Set.Iic)}`Iic` $`a` are closed,
+the interval $`(a, b]` is locally compact, being locally closed, and in a locally compact preorder
+with closed order so is $`(a, b)`, being the closed interval $`[a, b]` minus the closed sets
+{name (full := Set.Iic)}`Iic` $`a` and {name (full := Set.Ici)}`Ici` $`b`.
 
 ## Main declarations
 
-* `TauCeti.locallyCompactSpace_Ioc`, `TauCeti.locallyCompactSpace_Ioo`: the intervals `(a, b]`
-  and `(a, b)` are locally compact.
+* {forward}`TauCeti.locallyCompactSpace_Ioc`, {forward}`TauCeti.locallyCompactSpace_Ioo`: the
+  intervals $`(a, b]` and $`(a, b)` are locally compact.
 -/
 
 public section
@@ -26,14 +30,14 @@ open Set
 
 namespace TauCeti
 
-/-- A half-open interval `(a, b]` of a locally compact linear order with closed lower rays
-`Iic a` is locally compact, being locally closed. -/
+/-- A half-open interval $`(a, b]` of a locally compact linear order with closed lower rays
+{lean}`Iic a` is locally compact, being locally closed. -/
 instance locallyCompactSpace_Ioc {α : Type*} [TopologicalSpace α] [LinearOrder α]
     [ClosedIicTopology α] [LocallyCompactSpace α] (a b : α) : LocallyCompactSpace (Ioc a b) :=
   isLocallyClosed_Ioc.locallyCompactSpace
 
-/-- An open interval `(a, b)` of a locally compact preorder with closed order is locally compact,
-being the closed interval `[a, b]` minus the closed sets `Iic a` and `Ici b`. -/
+/-- An open interval $`(a, b)` of a locally compact preorder with closed order is locally compact,
+being the closed interval $`[a, b]` minus the closed sets {lean}`Iic a` and {lean}`Ici b`. -/
 instance locallyCompactSpace_Ioo {α : Type*} [TopologicalSpace α] [Preorder α]
     [OrderClosedTopology α] [LocallyCompactSpace α] (a b : α) : LocallyCompactSpace (Ioo a b) := by
   have h : Ioo a b = Icc a b ∩ ((Iic a)ᶜ ∩ (Ici b)ᶜ) := by

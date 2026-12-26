@@ -15,6 +15,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import TauCeti.Topology.SeparatedMap
 
 import Mathlib.Data.Set.Card.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homeomorphisms: path-connectedness, local inverses, fiber sums, products, base change
@@ -25,63 +28,68 @@ closed map that sends the preimage of an open set bijectively onto it restricts 
 there, so it is a local homeomorphism on that preimage; this is how the local degree of a map of
 spheres is read at a point with a single preimage nearby.
 
-A local homeomorphism `p : E → B` identifies a neighbourhood of each point of `E` with an open
-subset of `B`, so `E` inherits any property of `B` that is local and stable under passing to open
+A local homeomorphism $`p : E \to B` identifies a neighbourhood of each point of $`E` with an open
+subset of $`B`, so $`E` inherits any property of $`B` that is local and stable under passing to open
 subspaces. This file records that for local path-connectedness.
 
 The intended use is a covering map, whose total space is therefore locally path-connected as soon
 as the base is; this is what lets the covers built over a locally path-connected base be fed back
 into results that require a locally path-connected source, such as the lifting criterion.
 
-A local inverse `L` of `p` composed with `p` is a local deck transformation of `p`. Near a point
-`z` it agrees with every local deck transformation of `p` that is continuous at `z` and sends `z`
-into the target of `L`. This is what identifies the transition maps of charts pushed forward along
-`p` with deck transformations.
+A local inverse $`L` of $`p` composed with $`p` is a local deck transformation of $`p`. Near a point
+$`z` it agrees with every local deck transformation of $`p` that is continuous at $`z` and sends
+$`z` into the target of $`L`. This is what identifies the transition maps of charts pushed forward
+along $`p` with deck transformations.
 
 The fibers of a local homeomorphism are discrete, so their compact subsets are finite
-(`IsLocallyInjective.finite_preimage_singleton_inter` in `TauCeti.Topology.SeparatedMap`). Let
-`E` and `B` be Hausdorff with `B` weakly locally compact. If the support of `f : E → M` meets the
-preimage of each compact set in a compact set, then summing `f` over the fibers of `p` gives a
-function on `B` which near each point is a finite sum of `f` composed with local sections of `p`.
-This is how the regularity of such fiber sums is controlled, as for the source map of an étale
-groupoid.
+({name}`IsLocallyInjective.finite_preimage_singleton_inter` in
+{module}`TauCeti.Topology.SeparatedMap`). Let $`E` and $`B` be Hausdorff with $`B` weakly locally
+compact. If the support of $`f : E \to M` meets the preimage of each compact set in a compact set,
+then summing $`f` over the fibers of $`p` gives a function on $`B` which near each point is a finite
+sum of $`f` composed with local sections of $`p`. This is how the regularity of such fiber sums is
+controlled, as for the source map of an étale groupoid.
 
 ## Main results
 
-* `IsLocalHomeomorphOn.isOpen_image`: a local homeomorphism on an open set maps it to an open
-  set.
-* `IsLocalHomeomorphOn.isLocalHomeomorph_domRestrict`: a local homeomorphism on an open set
+* {forward}`IsLocalHomeomorphOn.isOpen_image`: a local homeomorphism on an open set maps it to an
+  open set.
+* {forward}`IsLocalHomeomorphOn.isLocalHomeomorph_domRestrict`: a local homeomorphism on an open set
   restricts to a local homeomorphism on that set.
-* `IsLocalHomeomorphOn.congr_of_eventuallyEq`: being a local homeomorphism at a point depends only
-  on the germ of the map there.
-* `IsClosedMap.isLocalHomeomorphOn_preimage`: a continuous closed map that sends the preimage of
-  an open set bijectively onto it is a local homeomorphism on that preimage.
-* `IsLocalHomeomorphOn.exists_ncard_inter_preimage_eq`: a local homeomorphism has one preimage
-  nearby.
-* `IsClosedMap.eventually_ncard_preimage_eq_finsum`: for a closed map with finite fibres, the local
-  preimage counts at the points of a fibre add up to the number of preimages of nearby points.
-* `IsLocalHomeomorph.locallyPathConnectedSpace`: the domain of a local homeomorphism into a
+* {forward}`IsLocalHomeomorphOn.congr_of_eventuallyEq`: being a local homeomorphism at a point
+  depends only on the germ of the map there.
+* {forward}`IsClosedMap.isLocalHomeomorphOn_preimage`: a continuous closed map that sends the
+  preimage of an open set bijectively onto it is a local homeomorphism on that preimage.
+* {forward}`IsLocalHomeomorphOn.exists_ncard_inter_preimage_eq`: a local homeomorphism has one
+  preimage nearby.
+* {forward}`IsClosedMap.eventually_ncard_preimage_eq_finsum`: for a closed map with finite fibres,
+  the local preimage counts at the points of a fibre add up to the number of preimages of nearby
+  points.
+* {forward}`IsLocalHomeomorph.locallyPathConnectedSpace`: the domain of a local homeomorphism into a
   locally path-connected space is locally path-connected.
-* `IsLocalHomeomorph.localInverseAt_comp_eventuallyEq`: near `z`, a local inverse composed with
-  `p` agrees with any continuous local deck transformation sending `z` into the target of that
-  local inverse.
-* `IsLocalHomeomorph.continuousOn_of_comp`: a function on the base is continuous on a subset of the
-  range as soon as its composite with the local homeomorphism is continuous on the preimage.
-* `IsLocalHomeomorph.eventually_finsum_mem_preimage_singleton_eq_sum`: if the support of `f`
-  meets the preimage of each compact set in a compact set, then near each point of the base the
-  sum of `f` over the fibers is a fixed finite sum of `f` composed with local sections.
-* `IsLocalHomeomorph.prodMap`: the product of two local homeomorphisms is a local homeomorphism.
-* `IsLocalHomeomorph.pullback_snd`: the base change of a local homeomorphism along a continuous
-  map is a local homeomorphism.
-* `IsLocalHomeomorph.of_isEmbedding_of_range_eq`: a local homeomorphism restricts to one along a
-  pullback square of embeddings, such as the restriction to the full preimage of any subspace.
-* `IsLocalHomeomorph.of_comp_of_surjective`: if `g ∘ f` and a surjective `f` are local
-  homeomorphisms, so is `g`.
-* `IsLocalHomeomorph.isClosedEmbedding_of_injective`: an injective local homeomorphism with closed
-  range is a closed embedding. `IsLocalHomeomorph.isClosedEmbedding_of_isCompl_range` gets the
-  closed range from an open map with complementary range.
-* `TauCeti.isLocalHomeomorph_of_discreteTopology`: every map between discrete spaces is a local
+* {forward}`IsLocalHomeomorph.localInverseAt_comp_eventuallyEq`: near $`z`, a local inverse composed
+  with $`p` agrees with any continuous local deck transformation sending $`z` into the target of
+  that local inverse.
+* {forward}`IsLocalHomeomorph.continuousOn_of_comp`: a function on the base is continuous on a
+  subset of the range as soon as its composite with the local homeomorphism is continuous on the
+  preimage.
+* {forward}`IsLocalHomeomorph.eventually_finsum_mem_preimage_singleton_eq_sum`: if the support of
+  $`f` meets the preimage of each compact set in a compact set, then near each point of the base the
+  sum of $`f` over the fibers is a fixed finite sum of $`f` composed with local sections.
+* {forward}`IsLocalHomeomorph.prodMap`: the product of two local homeomorphisms is a local
   homeomorphism.
+* {forward}`IsLocalHomeomorph.pullback_snd`: the base change of a local homeomorphism along a
+  continuous map is a local homeomorphism.
+* {forward}`IsLocalHomeomorph.of_isEmbedding_of_range_eq`: a local homeomorphism restricts to one
+  along a pullback square of embeddings, such as the restriction to the full preimage of any
+  subspace.
+* {forward}`IsLocalHomeomorph.of_comp_of_surjective`: if $`g \circ f` and a surjective $`f` are
+  local homeomorphisms, so is $`g`.
+* {forward}`IsLocalHomeomorph.isClosedEmbedding_of_injective`: an injective local homeomorphism with
+  closed range is a closed embedding.
+  {forward}`IsLocalHomeomorph.isClosedEmbedding_of_isCompl_range` gets the closed range from an open
+  map with complementary range.
+* {forward}`TauCeti.isLocalHomeomorph_of_discreteTopology`: every map between discrete spaces is a
+  local homeomorphism.
 -/
 
 public section
@@ -92,21 +100,22 @@ namespace IsLocalHomeomorph
 
 variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B]
 
-/-- The inverse branch through a chosen lift of `x` contains `x` in its domain. -/
+/-- The inverse branch through a chosen lift of {lean}`x` contains {lean}`x` in its domain. -/
 theorem mem_localInverseAt_surjInv_source {p : E → B} (hp : IsLocalHomeomorph p)
     (hs : Function.Surjective p) (x : B) :
     x ∈ (hp.localInverseAt (Function.surjInv hs x)).source := by
   simpa only [Function.surjInv_eq hs x] using
     hp.apply_self_mem_localInverseAt_source (x := Function.surjInv hs x)
 
-/-- The inverse branch through a chosen lift of `x` sends `x` to that lift. -/
+/-- The inverse branch through a chosen lift of {lean}`x` sends {lean}`x` to that lift. -/
 theorem localInverseAt_surjInv_apply_self {p : E → B} (hp : IsLocalHomeomorph p)
     (hs : Function.Surjective p) (x : B) :
     hp.localInverseAt (Function.surjInv hs x) x = Function.surjInv hs x := by
   simpa only [Function.surjInv_eq hs x] using
     hp.localInverseAt_apply_self (x := Function.surjInv hs x)
 
-/-- If an inverse branch is defined at `x`, so is the branch through its value at `x`. -/
+/-- If an inverse branch is defined at {lean}`x`, so is the branch through its value at {lean}`x`.
+-/
 theorem mem_localInverseAt_localInverseAt_source {p : E → B} (hp : IsLocalHomeomorph p)
     {e : E} {x : B} (hx : x ∈ (hp.localInverseAt e).source) :
     x ∈ (hp.localInverseAt (hp.localInverseAt e x)).source := by
@@ -127,7 +136,7 @@ theorem _root_.IsLocalHomeomorphOn.isLocalHomeomorph_domRestrict {f : E → B} {
     hf.comp hs.isOpenEmbedding_subtypeVal.isLocalHomeomorph.isLocalHomeomorphOn
       fun x _ ↦ x.property
 
-/-- Being a local homeomorphism at the points of `s` only depends on the germs of the map at
+/-- Being a local homeomorphism at the points of {lean}`s` only depends on the germs of the map at
 those points. -/
 theorem _root_.IsLocalHomeomorphOn.congr_of_eventuallyEq {f g : E → B} {s : Set E}
     (hf : IsLocalHomeomorphOn f s) (hfg : ∀ x ∈ s, f =ᶠ[𝓝 x] g) : IsLocalHomeomorphOn g s := by
@@ -138,11 +147,11 @@ theorem _root_.IsLocalHomeomorphOn.congr_of_eventuallyEq {f g : E → B} {s : Se
   rw [OpenPartialHomeomorph.restrOpen_source] at hz
   rw [← hfgU z hz.2, he, OpenPartialHomeomorph.coe_restrOpen]
 
-/-- **A closed map is a local homeomorphism over an open set it covers bijectively.** If a
-continuous closed map `f` sends the preimage of an open set `V` bijectively onto `V`, then it
-restricts to a homeomorphism `f⁻¹(V) ≃ₜ V`, so it is a local homeomorphism at every point of
-`f⁻¹(V)`. Every continuous map from a compact space to a Hausdorff space is closed, so for such a
-map it suffices that each point of `V` have exactly one preimage. -/
+/-- *A closed map is a local homeomorphism over an open set it covers bijectively.* If a continuous
+closed map {lean}`f` sends the preimage of an open set {lean}`V` bijectively onto {lean}`V`, then it
+restricts to a homeomorphism $`f^{-1}(V) \simeq_{t} V`, so it is a local homeomorphism at every
+point of $`f^{-1}(V)`. Every continuous map from a compact space to a Hausdorff space is closed, so
+for such a map it suffices that each point of {lean}`V` have exactly one preimage. -/
 theorem _root_.IsClosedMap.isLocalHomeomorphOn_preimage {f : E → B} (hf : Continuous f)
     (hcl : IsClosedMap f) {V : Set B} (hV : IsOpen V) (hbij : Set.BijOn f (f ⁻¹' V) V) :
     IsLocalHomeomorphOn f (f ⁻¹' V) := by
@@ -156,11 +165,13 @@ theorem _root_.IsClosedMap.isLocalHomeomorphOn_preimage {f : E → B} (hf : Cont
     ⟨f ⁻¹' V, (hV.preimage hf).mem_nhds hx, hV.isOpenEmbedding_subtypeVal.comp e.isOpenEmbedding⟩
 
 open Set in
-/-- **A local homeomorphism has one preimage nearby.** If `f` is a local homeomorphism at every
-point of `s` and `x ∈ s`, then inside any neighbourhood `N` of `x` there is an open neighbourhood
-`V` of `x` such that every point close enough to `f x` has exactly one preimage in `V`. This is the
-count of `TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq` with exponent `1`, and it needs no
-chart into `ℂ`, so it also applies at boundary points of surfaces. -/
+/-- *A local homeomorphism has one preimage nearby.* If {lean}`f` is a local homeomorphism at every
+point of {lean}`s` and $`x \in s`, then inside any neighbourhood {lean}`N` of {lean}`x` there is an
+open neighbourhood $`V` of {lean}`x` such that every point close enough to {lean}`f x` has exactly
+one preimage in $`V`. This is the count of
+{name (scope := "TauCeti.Topology.Covering.LocalPower")}`TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`
+with exponent $`1`, and it needs no chart into $`\mathbb{C}`, so it also applies at boundary points
+of surfaces. -/
 theorem _root_.IsLocalHomeomorphOn.exists_ncard_inter_preimage_eq {f : E → B} {s : Set E}
     {x : E} (hf : IsLocalHomeomorphOn f s) (hx : x ∈ s) {N : Set E} (hN : N ∈ 𝓝 x) :
     ∃ V ⊆ N, IsOpen V ∧ x ∈ V ∧ ∀ᶠ y in 𝓝 (f x), (V ∩ f ⁻¹' {y}).ncard = 1 := by
@@ -174,14 +185,15 @@ theorem _root_.IsLocalHomeomorphOn.exists_ncard_inter_preimage_eq {f : E → B} 
   · exact singleton_subset_iff.2 ⟨hx', hx'y⟩
 
 open Filter Set in
-/-- **Local preimage counts add up over a finite fibre.** Let `p : X → Y` be a closed map with
-finite fibres, `X` Hausdorff. Suppose that every point `x` of the fibre over `y` has arbitrarily
-small open neighbourhoods `V` in which every point `y' ≠ y` close enough to `y` has exactly `e x`
-preimages, as `TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq` provides at a local power map
-of exponent `e x`. Then every point `y' ≠ y` close enough to `y` has exactly `∑ᶠ x ∈ p ⁻¹' {y}, e x`
-preimages: closedness of `p` puts all of them in disjoint such neighbourhoods of the points over
-`y`. This is how the local degrees over a fibre of a branched cover add up to the number of sheets
-nearby. -/
+/-- *Local preimage counts add up over a finite fibre.* Let $`p : X \to Y` be a closed map with
+finite fibres, {lean}`X` Hausdorff. Suppose that every point $`x` of the fibre over {lean}`y` has
+arbitrarily small open neighbourhoods $`V` in which every point $`y' \ne y` close enough to
+{lean}`y` has exactly $`e(x)` preimages, as
+{name (scope := "TauCeti.Topology.Covering.LocalPower")}`TauCeti.IsLocalPowerAt.exists_ncard_inter_preimage_eq`
+provides at a local power map of exponent $`e(x)`. Then every point $`y' \ne y` close enough to
+{lean}`y` has exactly {lean}`∑ᶠ x ∈ p ⁻¹' {y}, e x` preimages: closedness of {lean}`p` puts all of
+them in disjoint such neighbourhoods of the points over {lean}`y`. This is how the local degrees
+over a fibre of a branched cover add up to the number of sheets nearby. -/
 theorem _root_.IsClosedMap.eventually_ncard_preimage_eq_finsum {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space X] {p : X → Y} (hp : IsClosedMap p)
     (hfin : ∀ y, (p ⁻¹' {y}).Finite) {e : X → ℕ} {y : Y}
@@ -207,8 +219,8 @@ theorem _root_.IsClosedMap.eventually_ncard_preimage_eq_finsum {X Y : Type*} [To
     (hUdisj.mono_on fun x hx => inter_subset_left.trans (hVU x hx))]
   exact finsum_mem_congr rfl hy'V
 
-/-- **A local homeomorphism with locally path-connected codomain has locally path-connected
-domain.** In particular the total space of a covering of a locally path-connected space is
+/-- *A local homeomorphism with locally path-connected codomain has locally path-connected
+domain.* In particular the total space of a covering of a locally path-connected space is
 locally path-connected. -/
 theorem locallyPathConnectedSpace [LocallyPathConnectedSpace B]
     {p : E → B} (hp : IsLocalHomeomorph p) : LocallyPathConnectedSpace E := by
@@ -223,14 +235,15 @@ theorem locallyPathConnectedSpace [LocallyPathConnectedSpace B]
   exact .of_bases hb fun e _ ⟨_, hs, hsub⟩ ↦
     hs.image' ((hp.localInverseAt e).continuousOn.mono hsub)
 
-/-- A point in the target of the local inverse of `p` at `e` is sent by `p` into its source. -/
+/-- A point in the target of the local inverse of {lean}`p` at {lean}`e` is sent by {lean}`p` into
+its source. -/
 theorem apply_mem_localInverseAt_source_of_mem_target {p : E → B} (hp : IsLocalHomeomorph p)
     {e y : E} (h : y ∈ (hp.localInverseAt e).target) : p y ∈ (hp.localInverseAt e).source := by
   simpa only [localInverseAt_symm] using (hp.localInverseAt e).map_target h
 
-/-- Let `L` be a local inverse of a local homeomorphism `p` at `e`. If `φ` is continuous at `z`,
-satisfies `p ∘ φ = p` near `z`, and sends `z` into the target of `L`, then `L ∘ p` agrees with `φ`
-near `z`. -/
+/-- Let $`L` be a local inverse of a local homeomorphism {lean}`p` at {lean}`e`. If {lean}`φ` is
+continuous at {lean}`z`, satisfies $`p \circ \varphi = p` near {lean}`z`, and sends {lean}`z` into
+the target of $`L`, then $`L \circ p` agrees with {lean}`φ` near {lean}`z`. -/
 theorem localInverseAt_comp_eventuallyEq {p : E → B}
     (hp : IsLocalHomeomorph p) {e z : E} {φ : E → E} (hφ : ContinuousAt φ z)
     (hφz : φ z ∈ (hp.localInverseAt e).target) (hpφ : p ∘ φ =ᶠ[𝓝 z] p) :
@@ -241,9 +254,10 @@ theorem localInverseAt_comp_eventuallyEq {p : E → B}
   simpa using (hp.localInverseAt e).right_inv hw
 
 open Set in
-/-- **Continuity descends along a local homeomorphism.** Let `p : E → B` be a local homeomorphism
-and let `s` lie in the range of `p`. If `g ∘ p` is continuous on `p⁻¹(s)`, then `g` is continuous
-on `s`: near each point of `s` it is `g ∘ p` composed with a local inverse of `p`. -/
+/-- *Continuity descends along a local homeomorphism.* Let $`p : E \to B` be a local homeomorphism
+and let {lean}`s` lie in the range of {lean}`p`. If $`g \circ p` is continuous on $`p^{-1}(s)`, then
+{lean}`g` is continuous on {lean}`s`: near each point of {lean}`s` it is $`g \circ p` composed with
+a local inverse of {lean}`p`. -/
 theorem continuousOn_of_comp {X : Type*} [TopologicalSpace X] {p : E → B}
     (hp : IsLocalHomeomorph p) {g : B → X} {s : Set B} (hs : s ⊆ range p)
     (hg : ContinuousOn (g ∘ p) (p ⁻¹' s)) : ContinuousOn g s := by
@@ -261,12 +275,12 @@ theorem continuousOn_of_comp {X : Type*} [TopologicalSpace X] {p : E → B}
 
 section FiberSum
 
-/-- **Sums over the fibers of a local homeomorphism are locally finite sums.** Let `p : E → B`
-be a local homeomorphism of Hausdorff spaces with weakly locally compact base, and let `f` be a
+/-- *Sums over the fibers of a local homeomorphism are locally finite sums.* Let $`p : E \to B` be a
+local homeomorphism of Hausdorff spaces with weakly locally compact base, and let {lean}`f` be a
 function whose topological support meets the preimage of each compact set in a compact set. Let
-`σ e` be a section of `p` near `p e` through `e`, continuous at `p e`. Then near each `b₀`, the
-sum of `f` over the fiber of `p` is the sum of `f ∘ σ e` over a fixed finite set of points `e` of
-the fiber over `b₀`. -/
+$`\sigma e` be a section of {lean}`p` near $`p(e)` through $`e`, continuous at $`p(e)`. Then near
+each {lean}`b₀`, the sum of {lean}`f` over the fiber of {lean}`p` is the sum of $`f \circ \sigma e`
+over a fixed finite set of points $`e` of the fiber over {lean}`b₀`. -/
 theorem eventually_finsum_mem_preimage_singleton_eq_sum
     [T2Space E] [T2Space B] [WeaklyLocallyCompactSpace B] {M : Type*} [AddCommMonoid M]
     {p : E → B} (hp : IsLocalHomeomorph p) {f : E → M}
@@ -352,7 +366,7 @@ section Prod
 variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   [TopologicalSpace W]
 
-/-- **The product of two local homeomorphisms is a local homeomorphism**, with the product of
+/-- *The product of two local homeomorphisms is a local homeomorphism*, with the product of
 local charts as local charts. -/
 theorem prodMap {f : X → Y} {g : Z → W} (hf : IsLocalHomeomorph f)
     (hg : IsLocalHomeomorph g) : IsLocalHomeomorph (Prod.map f g) := by
@@ -367,10 +381,11 @@ section Pullback
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- **Local homeomorphisms are stable under base change.** If `f : X → Y` is a local
-homeomorphism and `g : Z → Y` is continuous, the projection from the fiber product `X ×_Y Z` to
-`Z` is a local homeomorphism. Over a local chart `e` of `f`, the fiber product is identified with
-`g⁻¹ e.target` by `(x, z) ↦ z`, with inverse `z ↦ (e.symm (g z), z)`. -/
+/-- *Local homeomorphisms are stable under base change.* If $`f : X \to Y` is a local homeomorphism
+and $`g : Z \to Y` is continuous, the projection from the fiber product $`X \times_Y Z` to {lean}`Z`
+is a local homeomorphism. Over a local chart $`e` of {lean}`f`, the fiber product is identified with
+the preimage under $`g` of the target of $`e` by $`(x, z) \mapsto z`, with inverse
+$`z \mapsto (e^{-1}(g(z)), z)`. -/
 theorem pullback_snd {f : X → Y} {g : Z → Y} (hf : IsLocalHomeomorph f)
     (hg : Continuous g) : IsLocalHomeomorph (Function.Pullback.snd : f.Pullback g → Z) := by
   refine isLocalHomeomorph_iff_isOpenEmbedding_restrict.mpr fun q ↦ ?_
@@ -401,11 +416,12 @@ theorem pullback_snd {f : X → Y} {g : Z → Y} (hf : IsLocalHomeomorph f)
   refine ⟨U, (e.open_source.preimage hfst).mem_nhds he, ?_⟩
   exact ((e.open_target.preimage hg).isOpenEmbedding_subtypeVal.comp φ.isOpenEmbedding :)
 
-/-- **Local homeomorphisms restrict along pullback squares of embeddings.** Let `i : X' → X` and
-`j : Y' → Y` be embeddings with `f ∘ i = j ∘ f'`, and suppose the range of `i` is the whole
-preimage under `f` of the range of `j`. If `f` is a local homeomorphism, so is `f'`. Neither range
-needs to be open or closed. This is the local-homeomorphism analogue of
-`IsProperMap.of_isEmbedding_of_range_eq`. -/
+/-- *Local homeomorphisms restrict along pullback squares of embeddings.* Let $`i : X' \to X` and
+$`j : Y' \to Y` be embeddings with $`f \circ i = j \circ f'`, and suppose the range of {lean}`i` is
+the whole preimage under {lean}`f` of the range of {lean}`j`. If {lean}`f` is a local homeomorphism,
+so is {lean}`f'`. Neither range needs to be open or closed. This is the local-homeomorphism analogue
+of {name (scope := "TauCeti.Topology.Maps.Proper.Basic")}`IsProperMap.of_isEmbedding_of_range_eq`.
+-/
 theorem _root_.IsLocalHomeomorph.of_isEmbedding_of_range_eq {X' Y' : Type*}
     [TopologicalSpace X'] [TopologicalSpace Y'] {f : X → Y} {f' : X' → Y'} {i : X' → X}
     {j : Y' → Y} (hf : IsLocalHomeomorph f) (hi : IsEmbedding i) (hj : IsEmbedding j)

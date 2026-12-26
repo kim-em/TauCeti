@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Topology.MetricSpace.MetricRegularity
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lyusternik–Graves perturbation theorem
 
-Let `X` be a complete pseudometric space, `G` a seminormed additive group, and `F : X → Set G`
-metrically regular at `x₀` for `y₀` with modulus `κ`, with graph locally closed at `(x₀, y₀)`.
-If `g : X → G` is Lipschitz with constant `μ` near `x₀` and `κ μ < 1`, then the map
-`x ↦ g x + F x = {y | y - g x ∈ F x}` is metrically regular at `x₀` for `g x₀ + y₀` with every
-modulus `κ' > κ / (1 - κ μ)` (`TauCeti.MetricallyRegularAt.add_lipschitzOnWith`).
+Let $`X` be a complete pseudometric space, $`G` a seminormed additive group, and
+$`F : X \to \operatorname{Set}(G)` metrically regular at $`x_0` for $`y_0` with modulus $`\kappa`,
+with graph locally closed at $`(x_0, y_0)`. If $`g : X \to G` is Lipschitz with constant $`\mu` near
+$`x_0` and $`\kappa \mu < 1`, then the map $`x \mapsto g(x) + F(x) = \{y \mid y - g(x) \in F(x)\}`
+is metrically regular at $`x_0` for $`g x_0 + y_0` with every modulus
+$`\kappa' > \kappa / (1 - \kappa \mu)` ({forward}`TauCeti.MetricallyRegularAt.add_lipschitzOnWith`).
 
-The proof is the iteration of Dontchev and Rockafellar. To solve `y ∈ g x + F x` near `x`, move
-from `x_k` to a solution `x_{k+1}` of `y - g x_k ∈ F x'`, chosen by the metric regularity of `F`
-at distance at most about `κ` times the residual `d(y - g x_k, F x_k)`; the residual at `x_{k+1}`
-is then at most `‖g x_k - g x_{k+1}‖ ≤ μ d(x_k, x_{k+1})`. The steps decrease geometrically with
-ratio about `κ μ`, the sequence converges in the complete space `X`, and the local closedness of
-the graph puts its limit in the solution set, within about `κ / (1 - κ μ)` times the initial
-residual of `x`. When the residual is too large for the iteration to stay near `x₀`, the iteration
-from `x₀` itself bounds the distance to the solution set.
+The proof is the iteration of Dontchev and Rockafellar. To solve $`y \in g x + F x` near $`x`, move
+from $`x_k` to a solution $`x_{k+1}` of $`y - g x_k \in F x'`, chosen by the metric regularity of
+$`F` at distance at most about $`\kappa` times the residual $`d(y - g x_k, F x_k)`; the residual at
+$`x_{k+1}` is then at most $`\|g x_k - g x_{k+1}\| \le \mu d(x_k, x_{k+1})`. The steps decrease
+geometrically with ratio about $`\kappa \mu`, the sequence converges in the complete space $`X`, and
+the local closedness of the graph puts its limit in the solution set, within about
+$`\kappa / (1 - \kappa \mu)` times the initial residual of $`x`. When the residual is too large for
+the iteration to stay near $`x_0`, the iteration from $`x_0` itself bounds the distance to the
+solution set.
 
-Taking for `F` a surjective continuous linear map `A` with a nonlinear right inverse `A'`, which
-is metrically regular with modulus the bound of `A'`, and for `g` the remainder `f - A` of a map
-`f` with strict derivative `A` at `x₀`, whose Lipschitz constant near `x₀` is arbitrarily small,
-gives the Lyusternik–Graves theorem: `f` is metrically regular at `x₀` with every modulus larger
-than the bound of `A'`.
+Taking for $`F` a surjective continuous linear map $`A` with a nonlinear right inverse $`A'`, which
+is metrically regular with modulus the bound of $`A'`, and for $`g` the remainder $`f - A` of a map
+$`f` with strict derivative $`A` at $`x_0`, whose Lipschitz constant near $`x_0` is arbitrarily
+small, gives the Lyusternik–Graves theorem: $`f` is metrically regular at $`x_0` with every modulus
+larger than the bound of $`A'`.
 
 ## Main results
 
-* `TauCeti.MetricallyRegularAt.add_lipschitzOnWith`: the Lyusternik–Graves perturbation theorem.
-* `ContinuousLinearMap.NonlinearRightInverse.metricallyRegularAt`: a continuous linear map with
-  a nonlinear right inverse is metrically regular.
-* `TauCeti.metricallyRegularAt_of_hasStrictFDerivAt`: the Lyusternik–Graves theorem for maps with
-  surjective strict derivative.
+* {forward}`TauCeti.MetricallyRegularAt.add_lipschitzOnWith`: the Lyusternik–Graves perturbation
+  theorem.
+* {forward}`ContinuousLinearMap.NonlinearRightInverse.metricallyRegularAt`: a continuous linear map
+  with a nonlinear right inverse is metrically regular.
+* {forward}`TauCeti.metricallyRegularAt_of_hasStrictFDerivAt`: the Lyusternik–Graves theorem for
+  maps with surjective strict derivative.
 
 ## References
 
 * A. L. Dontchev and R. T. Rockafellar, *Implicit Functions and Solution Mappings: A View from
   Variational Analysis*, Springer, 2009, Theorem 5E.1, p. 280 (the perturbation theorem), and
   Theorem 5D.2, p. 276 (maps with surjective strict derivative).
-* A. D. Ioffe, *Variational Analysis of Regular Mappings: Theory and Applications*, Springer,
+* A. D. Ioffe, _Variational Analysis of Regular Mappings: Theory and Applications_, Springer,
   2017, Theorem 1.20, p. 11.
 -/
 
@@ -58,11 +64,12 @@ namespace TauCeti
 
 variable {X G : Type*} [PseudoMetricSpace X] [SeminormedAddCommGroup G]
 
-/-- The sequence of the Lyusternik–Graves iteration. On the closed ball `closedBall x₀ a`, suppose
-that every residual `dist v w < t` of `v ∈ V` against `F u` can be removed by moving `u` less than
-`k t`, that `g` is `μ`-Lipschitz, and that `y - g u ∈ V`. If `μ k < q < 1` and the residual of
-`x` is less than `t₀`, with room `dist x x₀ + k t₀ / (1 - q) ≤ a`, then there is a sequence from
-`x` in the ball whose steps solve `y - g (s n) ∈ F (s (n + 1))` and shrink geometrically. -/
+/-- The sequence of the Lyusternik–Graves iteration. On the closed ball {lean}`closedBall x₀ a`,
+suppose that every residual $`\operatorname{dist}(v, w) < t` of $`v \in V` against $`F(u)` can be
+removed by moving $`u` less than $`k t`, that {lean}`g` is {lean}`μ`-Lipschitz, and that
+$`y - g u \in V`. If $`\mu k < q < 1` and the residual of {lean}`x` is less than {lean}`t₀`, with
+room $`\operatorname{dist} x x_0 + k t_0 / (1 - q) \le a`, then there is a sequence from {lean}`x`
+in the ball whose steps solve $`y - g(s(n)) \in F(s(n + 1))` and shrink geometrically. -/
 private theorem exists_seq_of_iterate {F : X → Set G} {g : X → G}
     {x₀ x : X} {y : G} {V : Set G} {a k q t₀ : ℝ} {μ : ℝ≥0}
     (hreg : ∀ u ∈ closedBall x₀ a, ∀ v ∈ V, ∀ t > 0, (∃ w ∈ F u, dist v w < t) →
@@ -123,8 +130,8 @@ private theorem exists_seq_of_iterate {F : X → Set G} {g : X → G}
   exact ⟨(hinv n).1, hF', hd'.le.trans_eq (by ring)⟩
 
 /-- The limit of the Lyusternik–Graves iteration. Under the hypotheses of the sequence of the
-iteration, and if moreover the graph of `F` is closed over the ball and `V`, then some `x'` with
-`y - g x' ∈ F x'` lies within `k t₀ / (1 - q)` of `x`. -/
+iteration, and if moreover the graph of {lean}`F` is closed over the ball and {lean}`V`, then some
+$`x'` with $`y - g x' \in F x'` lies within $`k t_0 / (1 - q)` of {lean}`x`. -/
 private theorem exists_solution_of_iterate [CompleteSpace X] {F : X → Set G} {g : X → G}
     {x₀ x : X} {y : G} {V : Set G} {T : Set (X × G)} {a k q t₀ : ℝ} {μ : ℝ≥0}
     (hreg : ∀ u ∈ closedBall x₀ a, ∀ v ∈ V, ∀ t > 0, (∃ w ∈ F u, dist v w < t) →
@@ -152,12 +159,14 @@ private theorem exists_solution_of_iterate [CompleteSpace X] {F : X → Set G} {
     ⟨(hs n).2.1, hT ⟨(hs (n + 1)).1, hyV _ (hs n).1⟩⟩)
   exact ⟨x', hmem.1, hdist⟩
 
-/-- The two cases of the Lyusternik–Graves estimate. Suppose that from every start `x₁` with
-residual less than `t₀` against `y` and with room `dist x₁ x₀ + L t₀ ≤ a`, some solution of
-`y - g x' ∈ F x'` lies within `L t₀` of `x₁`. If `x` is within `a / 4` of `x₀`, `y` is within
-`a / (4 L)` of `g x₀ + y₀` with `y₀ ∈ F x₀`, and `L < κ'`, then the distance from `x` to the
-solutions is at most `κ'` times the residual `infEDist y (g x + F x)`. A small residual is
-handled by the iteration from `x`, a large one by the iteration from `x₀`. -/
+/-- The two cases of the Lyusternik–Graves estimate. Suppose that from every start $`x_1` with
+residual less than $`t_0` against {lean}`y` and with room
+$`\operatorname{dist} x_1 x_0 + L t_0 \le a`, some solution of $`y - g x' \in F x'` lies within
+$`L t_0` of $`x_1`. If {lean}`x` is within $`a / 4` of {lean}`x₀`, {lean}`y` is within $`a / (4 L)`
+of {lean}`g x₀ + y₀` with {lean}`y₀ ∈ F x₀`, and $`L < \kappa'`, then the distance from {lean}`x` to
+the solutions is at most {lean}`κ'` times the residual $`\operatorname{infEDist}(y, g(x) + F(x))`. A
+small residual is handled by the iteration from {lean}`x`, a large one by the iteration from
+{lean}`x₀`. -/
 private theorem infEDist_le_of_iterate {F : X → Set G} {g : X → G} {x₀ x : X} {y₀ y : G}
     {a L : ℝ} {κ' : ℝ≥0} (ha : 0 < a) (hL : 0 < L) (hLκ : L < κ') (hy₀ : y₀ ∈ F x₀)
     (hx : dist x x₀ < a / 4) (hy : dist y (g x₀ + y₀) < a / (4 * L))
@@ -211,14 +220,15 @@ private theorem infEDist_le_of_iterate {F : X → Set G} {g : X → G} {x₀ x :
           nlinarith
       _ ≤ κ' * D := by gcongr
 
-/-- The constant `κ / (1 - κ μ)` of the Lyusternik–Graves theorem, compared in `ℝ≥0` and in
-`ℝ`. -/
+/-- The constant $`\kappa / (1 - \kappa \mu)` of the Lyusternik–Graves theorem, compared in
+$`\mathbb{R}\ge0` and in $`\mathbb{R}`. -/
 private theorem div_one_sub_mul_lt_iff {κ μ κ' : ℝ≥0} (h : κ * μ < 1) :
     κ / (1 - κ * μ) < κ' ↔ (κ : ℝ) / (1 - κ * μ) < κ' := by
   rw [← NNReal.coe_lt_coe, NNReal.coe_div, NNReal.coe_sub h.le, NNReal.coe_one, NNReal.coe_mul]
 
-/-- Slack in the Lyusternik–Graves constants: if `κ μ < 1` and `κ / (1 - κ μ) < κ'`, then some
-`k > κ` and `q < 1` with `μ k < q` still satisfy `k / (1 - q) < κ'`. -/
+/-- Slack in the Lyusternik–Graves constants: if $`\kappa \mu < 1` and
+$`\kappa / (1 - \kappa \mu) < \kappa'`, then some $`k > \kappa` and $`q < 1` with $`\mu k < q` still
+satisfy $`k / (1 - q) < \kappa'`. -/
 private theorem exists_lt_constants {κ μ κ' : ℝ} (hκμ : κ * μ < 1)
     (hκ' : κ / (1 - κ * μ) < κ') :
     ∃ k q : ℝ, κ < k ∧ μ * k < q ∧ q < 1 ∧ k / (1 - q) < κ' := by
@@ -235,10 +245,11 @@ private theorem exists_lt_constants {κ μ κ' : ℝ} (hκμ : κ * μ < 1)
   obtain ⟨ε, hε, hε1, hε2⟩ := (h1.and h2).exists_gt
   exact ⟨κ + ε, μ * (κ + ε) + ε, lt_add_of_pos_right _ hε, lt_add_of_pos_right _ hε, hε2, hε1⟩
 
-/-- **Lyusternik–Graves perturbation theorem.** If `F` is metrically regular at `x₀` for `y₀`
-with modulus `κ`, its graph is closed near `(x₀, y₀)`, and `g` is `μ`-Lipschitz near `x₀` with
-`κ μ < 1`, then `x ↦ g x + F x` is metrically regular at `x₀` for `g x₀ + y₀` with every modulus
-`κ' > κ / (1 - κ μ)`. -/
+/-- *Lyusternik–Graves perturbation theorem.* If {lean}`F` is metrically regular at {lean}`x₀` for
+{lean}`y₀` with modulus {lean}`κ`, its graph is closed near $`(x_0, y_0)`, and {lean}`g` is
+{lean}`μ`-Lipschitz near {lean}`x₀` with $`\kappa \mu < 1`, then $`x \mapsto g x + F x` is
+metrically regular at {lean}`x₀` for {lean}`g x₀ + y₀` with every modulus
+$`\kappa' > \kappa / (1 - \kappa \mu)`. -/
 theorem MetricallyRegularAt.add_lipschitzOnWith [CompleteSpace X] {F : X → Set G} {x₀ : X}
     {y₀ : G} {κ μ : ℝ≥0} (hF : MetricallyRegularAt F x₀ y₀ κ)
     (hcl : ∃ r > 0, IsClosed ({p : X × G | p.2 ∈ F p.1} ∩ closedBall (x₀, y₀) r))
@@ -300,8 +311,8 @@ section StrictFDeriv
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A continuous linear map with a nonlinear right inverse `A'` is metrically regular at every
-point, with modulus the bound of `A'`: the point `x + A' (y - A x)` solves `A x' = y`. -/
+/-- A continuous linear map with a nonlinear right inverse {lean}`A'` is metrically regular at every
+point, with modulus the bound of {lean}`A'`: the point $`x + A'(y - A(x))` solves $`A(x') = y`. -/
 theorem ContinuousLinearMap.NonlinearRightInverse.metricallyRegularAt {A : E →L[𝕜] F}
     (A' : A.NonlinearRightInverse) (x₀ : E) :
     TauCeti.MetricallyRegularAt (fun x => ({A x} : Set F)) x₀ (A x₀) A'.nnNorm := by
@@ -316,9 +327,9 @@ theorem ContinuousLinearMap.NonlinearRightInverse.metricallyRegularAt {A : E →
 
 namespace TauCeti
 
-/-- **Lyusternik–Graves theorem.** A map with surjective strict derivative `A` at `x₀`, given
-through a nonlinear right inverse `A'`, is metrically regular at `x₀` with every modulus larger
-than the bound of `A'`. -/
+/-- *Lyusternik–Graves theorem.* A map with surjective strict derivative {lean}`A` at {lean}`x₀`,
+given through a nonlinear right inverse {lean}`A'`, is metrically regular at {lean}`x₀` with every
+modulus larger than the bound of {lean}`A'`. -/
 theorem metricallyRegularAt_of_hasStrictFDerivAt [CompleteSpace E] {f : E → F}
     {A : E →L[𝕜] F} {x₀ : E} (hf : HasStrictFDerivAt f A x₀) (A' : A.NonlinearRightInverse)
     {κ : ℝ≥0} (hκ : A'.nnNorm < κ) :

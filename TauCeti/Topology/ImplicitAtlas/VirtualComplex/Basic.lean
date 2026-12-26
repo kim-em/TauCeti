@@ -11,66 +11,77 @@ public import TauCeti.Algebra.Homology.Embedding.Extend
 public import TauCeti.Topology.ImplicitAtlas.PartialComplex.HomotopyKSheaf
 public import TauCeti.Topology.Sheaves.KSheaf.IntervalDiagram
 import Mathlib.Data.Finset.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The virtual cochain complex of an implicit atlas
 
-Let `𝒜` be an implicit atlas of virtual dimension `d` on `X`, with or without boundary, through
-its core `TauCeti.ImplicitAtlas.Core`, and let `B` be a finite set of
-indices, with `m_B = dim E_B`. The partial virtual complexes `R_IJ(K)`, for `I ⊆ J ⊆ B` and compact
-`K ⊆ X`, together with the interval arrows weighted by `|Γ_(J ∖ J')|⁻¹`, form an interval diagram on
-the subsets of `B` (`TauCeti.ImplicitAtlas.Core.partialVirtualDiagram`). Pardon's **virtual cochain
-complex** `C_vir(K; B)` is its flag total:
+Let $`\mathcal{A}` be an implicit atlas of virtual dimension $`d` on $`X`, with or without boundary,
+through its core {name}`TauCeti.ImplicitAtlas.Core`, and let $`B` be a finite set of indices, with
+$`m_B = \dim E_B`. The partial virtual complexes $`R_{IJ}(K)`, for $`I \subseteq J \subseteq B` and
+compact $`K \subseteq X`, together with the interval arrows weighted by
+$`|\Gamma_{J \setminus J'}|^{-1}`, form an interval diagram on the subsets of $`B`
+({name}`TauCeti.ImplicitAtlas.Core.partialVirtualDiagram`). Pardon's *virtual cochain complex*
+$`C_{\mathrm{vir}}(K; B)` is its flag total:
 
-`C_vir(K; B)^q = ⨁ₚ ⨁_{I₀ ⊊ ⋯ ⊊ Iₚ ⊆ B} R_(I₀, Iₚ)(K)^(q + p)`,
+$`C_{\mathrm{vir}}(K; B)^q = \bigoplus_p \bigoplus_{I_0 \subsetneq \cdots \subsetneq I_p \subseteq B} R_{I_0, I_p}(K)^{q + p}`,
 
-with differential the alternating sum of the interval arrows deleting one `Iᵢ` plus `(-1)ᵖ` times
-the internal differential (`TauCeti.IntervalDiagram.total`). A flag of length `p` lowers the
-cochain degree by `p`. The cohomology of `C_vir(X; B)` is, for a locally orientable atlas, the Čech
-cohomology of `X` with coefficients in its virtual orientation sheaf, and the virtual fundamental
-class of `𝒜` is read off from it in degree `d`.
+with differential the alternating sum of the interval arrows deleting one $`I_i` plus $`(-1)^p`
+times the internal differential ({name}`TauCeti.IntervalDiagram.total`). A flag of length $`p`
+lowers the cochain degree by $`p`. The cohomology of $`C_{\mathrm{vir}}(X; B)` is, for a locally
+orientable atlas, the Čech cohomology of $`X` with coefficients in its virtual orientation sheaf,
+and the virtual fundamental class of $`\mathcal{A}` is read off from it in degree $`d`.
 
-Every partial complex for the set `B` is concentrated in cochain degrees `q ≤ d + m_B`: it is a
-complex of chains in degrees `d + m_B - q`, extended to `ℤ` along
-`ComplexShape.embeddingUpIntLE (d + m_B)`. The total is formed in these chain degrees and extended
-back (`TopCat.KPresheaf.intervalDiagramTotal`):
+Every partial complex for the set $`B` is concentrated in cochain degrees $`q \le d + m_B`: it is a
+complex of chains in degrees $`d + m_B - q`, extended to $`\mathbb{Z}` along
+{name}`ComplexShape.embeddingUpIntLE` at $`d + m_B`. The total is formed in these chain degrees and
+extended back ({name}`TopCat.KPresheaf.intervalDiagramTotal`):
 
-* `TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagram`: for each compact `K`, the interval
-  diagram of the `R_IJ(K)` restricted to chain degrees, as a presheaf on the compact sets;
-* `TauCeti.ImplicitAtlas.Core.virtualComplex`: the K-presheaf of cochain complexes
-  `K ↦ C_vir(K; B)`, the extension to `ℤ` of the totals of these diagrams, with the restrictions
-  induced by those of the partial complexes.
+* {forward}`TauCeti.ImplicitAtlas.Core.partialVirtualChainDiagram`: for each compact $`K`, the
+  interval diagram of the $`R_{IJ}(K)` restricted to chain degrees, as a presheaf on the compact
+  sets;
+* {forward}`TauCeti.ImplicitAtlas.Core.virtualComplex`: the K-presheaf of cochain complexes
+  $`K \mapsto C_{\mathrm{vir}}(K; B)`, the extension to $`\mathbb{Z}` of the totals of these
+  diagrams, with the restrictions induced by those of the partial complexes.
 
-The one-vertex flag of the top interval `(B, B)` gives the inclusion
-`R_BB ⟶ C_vir(−; B)` of K-presheaves (`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`). This file
-also proves the first checks of the construction.
+The one-vertex flag of the top interval $`(B, B)` gives the inclusion
+$`R_{BB} \longrightarrow C_{\mathrm{vir}}(-; B)` of K-presheaves
+({forward}`TauCeti.ImplicitAtlas.Core.virtualComplexTopι`). This file also proves the first checks
+of the construction.
 
-* **The empty set of indices.** For `B = ∅` the only interval is `(∅, ∅)`, so the inclusion
-  `R_∅∅(K) ⟶ C_vir(K; ∅)` is a quasi-isomorphism
-  (`TauCeti.ImplicitAtlas.Core.quasiIso_virtualComplexTopι_app_empty`), by Pardon's Lemma A.7.3
-  (`TauCeti.IntervalDiagram.quasiIso_vertexι_top`). Here the deformation space `D_(∅,∅,∅)` is the
-  regular locus `X_∅^reg` (`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_empty_iff`), so
-  `R_∅∅(K)` is the complex of relative chains `C_(d - •)(X_∅^reg, X_∅^reg ∖ K)`; for the manifold
-  atlas of a compact `d`-manifold these are the relative chains `C_(d - •)(X, X ∖ K)`.
-* **The empty compact set.** `C_vir(∅; B)` is zero
-  (`TauCeti.ImplicitAtlas.Core.isZero_virtualComplex_obj_of_coe_eq_empty`), because every partial
-  complex of `∅` is (`TauCeti.ImplicitAtlas.Core.isZero_partialVirtualComplex_obj_of_coe_eq_empty`).
-  In particular every virtual complex of an atlas on the empty space is zero
-  (`TauCeti.ImplicitAtlas.Core.isZero_virtualComplex_obj_of_isEmpty`).
+* *The empty set of indices.* For $`B = \emptyset` the only interval is $`(\emptyset, \emptyset)`,
+  so the inclusion $`R_{\emptyset\emptyset}(K) \longrightarrow C_{\mathrm{vir}}(K; \emptyset)` is a
+  quasi-isomorphism ({forward}`TauCeti.ImplicitAtlas.Core.quasiIso_virtualComplexTopι_app_empty`),
+  by Pardon's Lemma A.7.3 ({name}`TauCeti.IntervalDiagram.quasiIso_vertexι_top`). Here the
+  deformation space $`D_{\emptyset,\emptyset,\emptyset}` is the regular locus
+  $`X_\emptyset^{\mathrm{reg}}` ({name}`TauCeti.ImplicitAtlas.Core.mem_deformationSpace_empty_iff`),
+  so $`R_{\emptyset\emptyset}(K)` is the complex of relative chains
+  $`C_{d - \bullet}(X_\emptyset^{\mathrm{reg}}, X_\emptyset^{\mathrm{reg}} \setminus K)`; for the
+  manifold atlas of a compact $`d`-manifold these are the relative chains
+  $`C_{d - \cdot}(X, X \setminus K)`.
+* *The empty compact set.* $`C_{\mathrm{vir}}(\emptyset; B)` is zero
+  ({forward}`TauCeti.ImplicitAtlas.Core.isZero_virtualComplex_obj_of_coe_eq_empty`), because every
+  partial complex of $`\emptyset` is
+  ({name}`TauCeti.ImplicitAtlas.Core.isZero_partialVirtualComplex_obj_of_coe_eq_empty`). In
+  particular every virtual complex of an atlas on the empty space is zero
+  ({forward}`TauCeti.ImplicitAtlas.Core.isZero_virtualComplex_obj_of_isEmpty`).
 
-* **Homotopy K-sheaf.** On a locally compact Hausdorff space, `C_vir(−; B)` is a homotopy
-  K-sheaf (`TauCeti.ImplicitAtlas.Core.isHomotopyKSheaf_virtualComplex`), by Pardon's Lemma A.8.1
-  (`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`): the partial complexes are homotopy
-  K-sheaves (`TauCeti.ImplicitAtlas.Core.isHomotopyKSheaf_partialVirtualComplex`) concentrated in
-  the cochain degrees `≤ d + m_B`.
-  Together with the purity of the partial complexes, which is not treated here, this is the input
-  of the comparison of the virtual cohomology with Čech cohomology.
+* *Homotopy K-sheaf.* On a locally compact Hausdorff space, $`C_{\mathrm{vir}}(-; B)` is a homotopy
+  K-sheaf ({forward}`TauCeti.ImplicitAtlas.Core.isHomotopyKSheaf_virtualComplex`), by Pardon's Lemma
+  A.8.1 ({name}`TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal`): the partial complexes are
+  homotopy K-sheaves ({name}`TauCeti.ImplicitAtlas.Core.isHomotopyKSheaf_partialVirtualComplex`)
+  concentrated in the cochain degrees $`\le d + m_B`. Together with the purity of the partial
+  complexes, which is not treated here, this is the input of the comparison of the virtual
+  cohomology with Čech cohomology.
 
-The complexes are built from the core of an atlas (`TauCeti.ImplicitAtlas.Core`), with the virtual
-dimension `d` as a parameter. For an implicit atlas without boundary the relative and absolute
-virtual complexes of Pardon coincide. For an atlas with boundary
-(`TauCeti.ImplicitAtlasWithBoundary`) this is the relative virtual complex `C_vir(K rel ∂; B)`; the
-absolute one is in `TauCeti.Topology.ImplicitAtlas.VirtualComplex.Absolute`.
+The complexes are built from the core of an atlas ({name}`TauCeti.ImplicitAtlas.Core`), with the
+virtual dimension $`d` as a parameter. For an implicit atlas without boundary the relative and
+absolute virtual complexes of Pardon coincide. For an atlas with boundary
+({name (scope := "TauCeti.Topology.ImplicitAtlas.Boundary.Basic")}`TauCeti.ImplicitAtlasWithBoundary`)
+this is the relative virtual complex $`C_{\mathrm{vir}}(K \operatorname{rel} \partial; B)`; the
+absolute one is in {module -checked}`TauCeti.Topology.ImplicitAtlas.VirtualComplex.Absolute`.
 
 ## References
 
@@ -107,20 +118,21 @@ variable (𝒜 : ImplicitAtlas.Core Γ E ρ T act X) (k : Type u) [CommRing k]
 -- The body is exposed so that the values and maps are definitionally the restricted partial
 -- complexes and interval arrows: the statements of `partialVirtualChainDiagram_obj_obj` and its
 -- companions typecheck only then.
-/-- **The partial virtual complexes in chain degrees.** For a finite set `B` of indices and a
-compact set `K`, the interval diagram on the subsets of `B` whose value on `I ⊆ J` is the partial
-virtual complex `R_IJ(K)` restricted along `ComplexShape.embeddingUpIntLE (d + m_B)`, that is the
-complex of invariant relative chains `C_•(D_(I,J,B), D_(I,J,B) ∖ Z_K; o_(E_B)^∨)^(Γ_B)` in its
-homological grading, with the weighted interval arrows. It is a presheaf on the compact sets of
-`X`, through the restrictions of the partial complexes. -/
+/-- *The partial virtual complexes in chain degrees.* For a finite set {lean}`B` of indices and a
+compact set $`K`, the interval diagram on the subsets of {lean}`B` whose value on $`I \subseteq J`
+is the partial virtual complex $`R_{IJ}(K)` restricted along {name}`ComplexShape.embeddingUpIntLE`
+at $`d + m_B`, that is the complex of invariant relative chains
+$`C_\bullet(D_{I,J,B}, D_{I,J,B} \setminus Z_K; o_{E_B}^\vee)^{\Gamma_B}` in its homological
+grading, with the weighted interval arrows. It is a presheaf on the compact sets of {lean}`X`,
+through the restrictions of the partial complexes. -/
 @[expose]
 def partialVirtualChainDiagram (B : Finset A) :
     (Compacts (TopCat.of X))ᵒᵖ ⥤ IntervalDiagram (Set.Iic B) (ChainComplex (ModuleCat.{u} k) ℕ) :=
   TopCat.KPresheaf.intervalDiagramRestriction (𝒜.partialVirtualDiagram k hΓ d B)
     (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))
 
-/-- The value of the diagram of `K` on an interval `I ⊆ J` is the partial virtual complex `R_IJ(K)`
-in chain degrees. -/
+/-- The value of the diagram of {lean}`K` on an interval $`I \subseteq J` is the partial virtual
+complex $`R_{IJ}(K)` in chain degrees. -/
 @[simp]
 theorem partialVirtualChainDiagram_obj_obj (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ)
     (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
@@ -129,7 +141,7 @@ theorem partialVirtualChainDiagram_obj_obj (B : Finset A) (K : (Compacts (TopCat
         (ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))) :=
   (rfl)
 
-/-- The arrows of the diagram of `K` are the weighted interval arrows in chain degrees. -/
+/-- The arrows of the diagram of {lean}`K` are the weighted interval arrows in chain degrees. -/
 theorem partialVirtualChainDiagram_obj_map (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ)
     {x y : (NonemptyInterval (Set.Iic B))ᵒᵖ} (f : x ⟶ y) :
     ((𝒜.partialVirtualChainDiagram k hΓ d B).obj K).map f =
@@ -137,8 +149,8 @@ theorem partialVirtualChainDiagram_obj_map (B : Finset A) (K : (Compacts (TopCat
         (ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))) :=
   (rfl)
 
-/-- For `K ⊆ L`, the map of diagrams from `L` to `K` is the restriction of the partial virtual
-complexes on every interval. -/
+/-- For $`K \subseteq L`, the map of diagrams from {lean}`L` to {lean}`K` is the restriction of the
+partial virtual complexes on every interval. -/
 theorem partialVirtualChainDiagram_map_app (B : Finset A) {K L : (Compacts (TopCat.of X))ᵒᵖ}
     (h : K ⟶ L) (x : (NonemptyInterval (Set.Iic B))ᵒᵖ) :
     ((𝒜.partialVirtualChainDiagram k hΓ d B).map h).app x =
@@ -149,20 +161,21 @@ theorem partialVirtualChainDiagram_map_app (B : Finset A) {K L : (Compacts (TopC
 
 -- The body is exposed so that the values and restrictions are definitionally the extended totals
 -- (`virtualComplex_obj`, `virtualComplex_map`).
-/-- **The virtual cochain complex** `C_vir(−; B)` of an implicit atlas of virtual dimension `d`,
-for a finite set `B` of indices (Pardon, Definition 4.2.6): the K-presheaf of cochain complexes on
-`X` whose value on a compact set `K` is the flag total of the interval diagram of partial virtual
-complexes `R_IJ(K)`, `I ⊆ J ⊆ B`, with the weighted interval arrows. The total is formed in the
-chain degrees `d + m_B - q` of the partial complexes and extended to the cochain degrees `q ∈ ℤ`,
-so that a flag of length `p` lowers the cochain degree by `p`. -/
+/-- *The virtual cochain complex* $`C_{\mathrm{vir}}(-; B)` of an implicit atlas of virtual
+dimension {lean}`d`, for a finite set {lean}`B` of indices (Pardon, Definition 4.2.6): the
+K-presheaf of cochain complexes on {lean}`X` whose value on a compact set $`K` is the flag total of
+the interval diagram of partial virtual complexes $`R_{IJ}(K)`, $`I \subseteq J \subseteq B`, with
+the weighted interval arrows. The total is formed in the chain degrees $`d + m_B - q` of the partial
+complexes and extended to the cochain degrees $`q \in \mathbb{Z}`, so that a flag of length $`p`
+lowers the cochain degree by $`p`. -/
 @[expose]
 def virtualComplex (B : Finset A) :
     TopCat.KPresheaf (CochainComplex (ModuleCat.{u} k) ℤ) (TopCat.of X) :=
   TopCat.KPresheaf.intervalDiagramTotal (𝒜.partialVirtualDiagram k hΓ d B)
     (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))
 
-/-- The virtual cochain complex of a compact set `K` is the total of the diagram of partial
-virtual complexes of `K` in chain degrees, extended to cochain degrees. -/
+/-- The virtual cochain complex of a compact set {lean}`K` is the total of the diagram of partial
+virtual complexes of {lean}`K` in chain degrees, extended to cochain degrees. -/
 @[simp]
 theorem virtualComplex_obj (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplex k hΓ d B).obj K =
@@ -181,10 +194,10 @@ theorem virtualComplex_map (B : Finset A) {K L : (Compacts (TopCat.of X))ᵒᵖ}
 
 /-! ### The top partial complex -/
 
-/-- **The inclusion of the top partial complex** `R_BB ⟶ C_vir(−; B)`, as the summand of the
-one-vertex flag `(B)` (`TauCeti.IntervalDiagram.vertexι`), read in cochain degrees through the
-isomorphism of `R_BB(K)` with the extension of its restriction to chain degrees
-(`HomologicalComplex.πStupidTrunc`). -/
+/-- *The inclusion of the top partial complex* $`R_{BB} \longrightarrow C_{\mathrm{vir}}(-; B)`, as
+the summand of the one-vertex flag $`(B)` ({name}`TauCeti.IntervalDiagram.vertexι`), read in cochain
+degrees through the isomorphism of $`R_{BB}(K)` with the extension of its restriction to chain
+degrees ({name}`HomologicalComplex.πStupidTrunc`). -/
 def virtualComplexTopι (B : Finset A) :
     𝒜.partialVirtualComplex k d B (subset_refl B) ⟶ 𝒜.virtualComplex k hΓ d B where
   app K := ((𝒜.partialVirtualComplex k d B (subset_refl B)).obj K).πStupidTrunc
@@ -204,7 +217,7 @@ def virtualComplexTopι (B : Finset A) :
     exact (HomologicalComplex.πStupidTrunc_naturality_assoc _ _ _).symm.trans <|
       (_ ≫= hTop.symm).trans (Category.assoc _ _ _).symm
 
-/-- The component of the inclusion of the top partial complex at `K`. -/
+/-- The component of the inclusion of the top partial complex at {lean}`K`. -/
 theorem virtualComplexTopι_app (B : Finset A) (K : (Compacts (TopCat.of X))ᵒᵖ) :
     (𝒜.virtualComplexTopι k hΓ d B).app K =
       ((𝒜.partialVirtualComplex k d B (subset_refl B)).obj K).πStupidTrunc
@@ -213,10 +226,10 @@ theorem virtualComplexTopι_app (B : Finset A) (K : (Compacts (TopCat.of X))ᵒ�
           (ComplexShape.embeddingUpIntLE (d + ∑ α ∈ B, (finrank ℝ (E α) : ℤ))) :=
   (rfl)
 
-/-- **The virtual complex for the empty set of indices.** For `B = ∅` the only interval is
-`(∅, ∅)`, and the inclusion
-`R_∅∅(K) ⟶ C_vir(K; ∅)` of the top partial complex is a quasi-isomorphism, by Pardon's
-Lemma A.7.3. -/
+/-- *The virtual complex for the empty set of indices.* For $`B = \emptyset` the only interval is
+$`(\emptyset, \emptyset)`, and the inclusion
+$`R_{\emptyset\emptyset}(K) \longrightarrow C_{\mathrm{vir}}(K; \emptyset)` of the top partial
+complex is a quasi-isomorphism, by Pardon's Lemma A.7.3. -/
 theorem quasiIso_virtualComplexTopι_app_empty (K : (Compacts (TopCat.of X))ᵒᵖ) :
     QuasiIso ((𝒜.virtualComplexTopι k hΓ d ∅).app K) := by
   have : Subsingleton (Set.Iic (∅ : Finset A)) :=
@@ -238,8 +251,8 @@ theorem quasiIso_virtualComplexTopι_app_empty (K : (Compacts (TopCat.of X))ᵒ�
 
 /-! ### The empty compact set -/
 
-/-- **The virtual complex of the empty set is zero**, since all its partial complexes are
-(`isZero_partialVirtualComplex_obj_of_coe_eq_empty`). -/
+/-- *The virtual complex of the empty set is zero*, since all its partial complexes are
+({name}`isZero_partialVirtualComplex_obj_of_coe_eq_empty`). -/
 theorem isZero_virtualComplex_obj_of_coe_eq_empty (B : Finset A)
     {K : (Compacts (TopCat.of X))ᵒᵖ} (hK : (K.unop : Set X) = ∅) :
     IsZero ((𝒜.virtualComplex k hΓ d B).obj K) := by
@@ -250,7 +263,7 @@ theorem isZero_virtualComplex_obj_of_coe_eq_empty (B : Finset A)
   exact (ComplexShape.embeddingUpIntLE _).restrictionFunctor _ |>.map_isZero <|
     isZero_partialVirtualComplex_obj_of_coe_eq_empty _ hK
 
-/-- **The virtual complexes of an atlas on the empty space are zero.** -/
+/-- *The virtual complexes of an atlas on the empty space are zero.* -/
 theorem isZero_virtualComplex_obj_of_isEmpty [IsEmpty X] (B : Finset A)
     (K : (Compacts (TopCat.of X))ᵒᵖ) : IsZero ((𝒜.virtualComplex k hΓ d B).obj K) :=
   𝒜.isZero_virtualComplex_obj_of_coe_eq_empty k hΓ d B (Set.eq_empty_of_isEmpty _)
@@ -258,12 +271,12 @@ theorem isZero_virtualComplex_obj_of_isEmpty [IsEmpty X] (B : Finset A)
 /-! ### The virtual complex is a homotopy K-sheaf -/
 
 include hΓ in
-/-- **The virtual cochain complex is a homotopy K-sheaf** (Pardon, Lemma A.8.1). For an implicit
-atlas on a locally compact Hausdorff space and coefficients in a commutative ring in which the
-orders of the isotropy groups are units, the virtual cochain complex `K ↦ C_vir(K; B)` of a finite
-set `B` of indices is a homotopy K-sheaf: it is the flag total of the interval diagram of the
-partial virtual complexes, which are homotopy K-sheaves concentrated in the cochain degrees
-`≤ d + m_B`. -/
+/-- *The virtual cochain complex is a homotopy K-sheaf* (Pardon, Lemma A.8.1). For an implicit atlas
+on a locally compact Hausdorff space and coefficients in a commutative ring in which the orders of
+the isotropy groups are units, the virtual cochain complex $`K \mapsto C_{\mathrm{vir}}(K; B)` of a
+finite set {lean}`B` of indices is a homotopy K-sheaf: it is the flag total of the interval diagram
+of the partial virtual complexes, which are homotopy K-sheaves concentrated in the cochain degrees
+$`\le d + m_B`. -/
 theorem isHomotopyKSheaf_virtualComplex [T2Space X] [LocallyCompactSpace X] (B : Finset A) :
     (𝒜.virtualComplex k hΓ d B).IsHomotopyKSheaf := by
   exact TopCat.KPresheaf.isHomotopyKSheaf_intervalDiagramTotal _ _

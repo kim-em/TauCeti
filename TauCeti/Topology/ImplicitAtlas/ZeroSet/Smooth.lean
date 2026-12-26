@@ -13,54 +13,65 @@ public import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth enhancement of the zero-set atlas
 
-Let `s : V → F` be a smooth map on an open subset `U` of a finite-dimensional real vector space,
-and let `D` be a family of thickening data whose maps `λ_α` are smooth. The zero-set atlas
-`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlas` of `s` (Pardon, Definition 5.3.1) has as
-regular locus `X_I^reg` the points of the thickening `X_I = s_I⁻¹(0)` at which the derivative of the
-thickened section `s_I(b, e) = s b + ∑_(α ∈ I) λ_α(b)(e_α)` is surjective. This file shows that the
-regular-level structures of these loci form a smooth enhancement of the atlas (Pardon, Definition
-3.1.3), so that the zero-set atlas is a smooth implicit atlas.
+Let $`s : V \to F` be a smooth map on an open subset $`U` of a finite-dimensional real vector space,
+and let $`D` be a family of thickening data whose maps $`\lambda_{\alpha}` are smooth. The zero-set
+atlas {name}`TauCeti.ImplicitAtlas.ThickeningData.zeroSetAtlas` of $`s` (Pardon, Definition 5.3.1)
+has as regular locus $`X_I^{\mathrm{reg}}` the points of the thickening $`X_I = s_I^{-1}(0)` at
+which the derivative of the thickened section
+$`s_I(b, e) = s(b) + \sum_{\alpha \in I} \lambda_{\alpha}(b)(e_{\alpha})` is surjective. This file
+shows that the regular-level structures of these loci form a smooth enhancement of the atlas
+(Pardon, Definition 3.1.3), so that the zero-set atlas is a smooth implicit atlas.
 
-* **The smooth structure.** `X_I^reg` is a regular level of `s_I` on the open set of
-  `V × E_I` where `s_I` is defined and has surjective derivative. It carries the regular-level
-  atlas of `TauCeti.regularLevelOnChartedSpace`, remodelled on `ℝ^(N I)` for
-  `N I = dim V + dim E_I - dim F`
-  (`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`,
-  `TauCeti.ImplicitAtlas.ThickeningData.regLocusDim`). For this structure `X_I^reg` is a smooth
-  manifold and its inclusion into `V × E_I` is smooth and tests smoothness of maps into it
-  (`TauCeti.ImplicitAtlas.ThickeningData.contMDiff_coe_regLocus`,
-  `TauCeti.ImplicitAtlas.ThickeningData.contMDiffAt_regLocus_iff`).
-* **The footprint maps in local normal form.** Near a point `x` of `Z_IJ` over `X_I^reg`, the
-  inverse function theorem for `q ↦ ((s_J q, e_(J \ I)), π q)`, with `π` a projection onto the
-  kernel `K` of its derivative at `x`, straightens `X_J` to the slice `{0} × E_(J \ I) × K`, with
-  `Z_IJ` going to `{0} × {0} × K`. In these coordinates let `τ : X_J^reg → X_I^reg` send a point
-  to the footprint of the point of `Z_IJ` with the same kernel coordinate. Then `τ` agrees with
-  `ψ_IJ` on `Z_IJ`, and `y ↦ (τ y, s_(J \ I) y)` is a local diffeomorphism at `x`, whose inverse
-  sends `(z, e')` to the point with coordinates `((0, e'), k)` for the kernel coordinate `k` of
-  the extension of `z` by zero.
+* *The smooth structure.* $`X_I^{\mathrm{reg}}` is a regular level of $`s_I` on the open set of
+  $`V \times E_I` where $`s_I` is defined and has surjective derivative. It carries the
+  regular-level atlas of {name}`TauCeti.regularLevelOnChartedSpace`, remodelled on
+  $`\mathbb{R}^{N I}` for $`N I = \dim V + \dim E_I - \dim F`
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`,
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.regLocusDim`). For this structure
+  $`X_I^{\mathrm{reg}}` is a smooth manifold and its inclusion into $`V \times E_I` is smooth and
+  tests smoothness of maps into it
+  ({forward}`TauCeti.ImplicitAtlas.ThickeningData.contMDiff_coe_regLocus`,
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.contMDiffAt_regLocus_iff`).
+* *The footprint maps in local normal form.* Near a point $`x` of $`Z_{IJ}` over
+  $`X_I^{\mathrm{reg}}`, the inverse function theorem for
+  $`q \mapsto ((s_J(q), e_{J \setminus I}), \pi(q))`, with $`\pi` a projection onto the kernel $`K`
+  of its derivative at $`x`, straightens $`X_J` to the slice
+  $`\{0\} \times E_{J \setminus I} \times K`, with $`Z_{IJ}` going to
+  $`\{0\} \times \{0\} \times K`. In these coordinates let
+  $`\tau : X_J^{\mathrm{reg}} \to X_I^{\mathrm{reg}}` send a point to the footprint of the point of
+  $`Z_{IJ}` with the same kernel coordinate. Then $`\tau` agrees with $`\psi_{IJ}` on $`Z_{IJ}`, and
+  $`y \mapsto (\tau(y), s_{J \setminus I}(y))` is a local diffeomorphism at $`x`, whose inverse
+  sends $`(z, e')` to the point with coordinates $`((0, e'), k)` for the kernel coordinate $`k` of
+  the extension of $`z` by zero.
 
 The isotropy groups of the zero-set atlas are trivial and its Kuranishi maps are coordinate
 projections, so the remaining axioms are immediate, and the structures form a smooth enhancement
-(`TauCeti.ImplicitAtlas.ThickeningData.isSmoothEnhancement_zeroSetAtlas`).
+({forward}`TauCeti.ImplicitAtlas.ThickeningData.isSmoothEnhancement_zeroSetAtlas`).
 
 ## Main definitions
 
-* `TauCeti.ImplicitAtlas.ThickeningData.regLocusDim`: the dimension `dim V + dim E_I - dim F`.
-* `TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`: the smooth structure of `X_I^reg`.
+* {forward}`TauCeti.ImplicitAtlas.ThickeningData.regLocusDim`: the dimension
+  $`\dim V + \dim E_I - \dim F`.
+* {forward}`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`: the smooth structure of
+  $`X_I^{\mathrm{reg}}`.
 
 ## Main results
 
-* `TauCeti.ImplicitAtlas.ThickeningData.isManifold_regLocus`: `X_I^reg` is a smooth manifold.
-* `TauCeti.ImplicitAtlas.ThickeningData.contMDiff_coe_regLocus`,
-  `TauCeti.ImplicitAtlas.ThickeningData.contMDiffAt_regLocus_iff`: the inclusion
-  `X_I^reg → V × E_I` is smooth, and smoothness of maps into `X_I^reg` is tested after composing
-  with it.
-* `TauCeti.ImplicitAtlas.ThickeningData.isSmoothEnhancement_zeroSetAtlas`: the zero-set atlas of a
-  smooth map is a smooth implicit atlas.
+* {forward}`TauCeti.ImplicitAtlas.ThickeningData.isManifold_regLocus`: $`X_I^{\mathrm{reg}}` is a
+  smooth manifold.
+* {forward}`TauCeti.ImplicitAtlas.ThickeningData.contMDiff_coe_regLocus`,
+  {forward}`TauCeti.ImplicitAtlas.ThickeningData.contMDiffAt_regLocus_iff`: the inclusion
+  $`X_I^{\mathrm{reg}} \to V \times E_I` is smooth, and smoothness of maps into
+  $`X_I^{\mathrm{reg}}` is tested after composing with it.
+* {forward}`TauCeti.ImplicitAtlas.ThickeningData.isSmoothEnhancement_zeroSetAtlas`: the zero-set
+  atlas of a smooth map is a smooth implicit atlas.
 
 ## References
 
@@ -84,32 +95,33 @@ variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
 section Structure
 
 variable (D U s) in
-/-- The regular locus `X_I^reg` as a subtype of `V × E_I`: the zero set of the thickened section
-in its domain of regularity. -/
+/-- The regular locus $`X_I^{\mathrm{reg}}` as a subtype of $`V \times E_I`: the zero set of the
+thickened section in its domain of regularity. -/
 private abbrev RegLevel (I : Finset A) : Type _ :=
   {p : V × ((α : I) → E α) // p ∈ D.thickening U s I ∧
     Surjective (fderiv ℝ (D.thickenedSection s I) p)}
 
 variable (V F E) in
-/-- The dimension `N I = dim V + dim E_I - dim F` of the regular loci `X_I^reg` of zero-set atlases
-of maps `V → F` with obstruction spaces `E_α`. -/
+/-- The dimension $`N I = \dim V + \dim E_I - \dim F` of the regular loci $`X_I^{\mathrm{reg}}` of
+zero-set atlases of maps $`V \to F` with obstruction spaces $`E_{\alpha}`. -/
 noncomputable def regLocusDim (I : Finset A) : ℕ :=
   finrank ℝ (V × ((α : I) → E α)) - finrank ℝ F
 
 variable (V F E) in
-/-- The dimension of the regular loci is `dim (V × E_I) - dim F`, truncated at zero. -/
+/-- The dimension of the regular loci is $`\dim (V \times E_I) - \dim F`, truncated at zero. -/
 theorem regLocusDim_def (I : Finset A) :
     regLocusDim V F E I = finrank ℝ (V × ((α : I) → E α)) - finrank ℝ F :=
   (rfl)
 
-/-- The points of `X_I^reg` are the zeros of `s_I` in its domain of regularity. -/
+/-- The points of $`X_I^{\mathrm{reg}}` are the zeros of $`s_I` in its domain of regularity. -/
 private theorem mem_regLevel_iff (I : Finset A) (p : V × ((α : I) → E α)) :
     (p ∈ D.thickening U s I ∧ Surjective (fderiv ℝ (D.thickenedSection s I) p)) ↔
       p ∈ D.regularDomain U s I ∧ D.thickenedSection s I p = 0 := by
   rw [mem_thickening, mem_regularDomain]
   exact ⟨fun ⟨⟨h₁, h₂⟩, h₃⟩ ↦ ⟨⟨h₁, h₃⟩, h₂⟩, fun ⟨⟨h₁, h₃⟩, h₂⟩ ↦ ⟨⟨h₁, h₂⟩, h₃⟩⟩
 
-/-- The thickened section is `C^n` at the points of `X_I^reg` when `s` and the maps `λ_α` are. -/
+/-- The thickened section is $`C^n` at the points of $`X_I^{\mathrm{reg}}` when {lean}`s` and the
+maps $`\lambda_{\alpha}` are. -/
 private theorem contMDiffAt_thickenedSection_of_regLevel {n : WithTop ℕ∞} (hU : IsOpen U)
     (hs : ContDiffOn ℝ n s U) (hmap : ∀ α, ContDiffOn ℝ n (D.map α) (D.domain α))
     (I : Finset A) (p : V × ((α : I) → E α))
@@ -117,7 +129,7 @@ private theorem contMDiffAt_thickenedSection_of_regLevel {n : WithTop ℕ∞} (h
     ContMDiffAt 𝓘(ℝ, V × ((α : I) → E α)) 𝓘(ℝ, F) n (D.thickenedSection s I) p :=
   (contDiffAt_thickenedSection hU hs hmap (mem_thickening.1 hp.1).1).contMDiffAt
 
-/-- The thickened section has a regular point at each point of `X_I^reg`. -/
+/-- The thickened section has a regular point at each point of $`X_I^{\mathrm{reg}}`. -/
 private theorem isRegularPoint_thickenedSection (I : Finset A) (p : V × ((α : I) → E α))
     (hp : p ∈ D.thickening U s I ∧ Surjective (fderiv ℝ (D.thickenedSection s I) p)) :
     IsRegularPoint 𝓘(ℝ, V × ((α : I) → E α)) 𝓘(ℝ, F) (D.thickenedSection s I) p :=
@@ -126,14 +138,15 @@ private theorem isRegularPoint_thickenedSection (I : Finset A) (p : V × ((α : 
 variable [DecidableEq A] [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
   [∀ α, FiniteDimensional ℝ (E α)]
 
-/-- The cover condition of the zero-set atlas: at every zero of `s`, the derivative of `s` and the
-maps `λ_α` of some finite set of data defined there together span `F`. -/
+/-- The cover condition of the zero-set atlas: at every zero of {lean}`s`, the derivative of
+{lean}`s` and the maps $`\lambda_{\alpha}` of some finite set of data defined there together span
+{lean}`F`. -/
 private abbrev CoverCondition (D : ThickeningData V F E) (U : Set V) (s : V → F) : Prop :=
   ∀ b ∈ U, s b = 0 → ∃ I : Finset A, (∀ α ∈ I, b ∈ D.domain α) ∧
     Surjective (fderiv ℝ (D.thickenedSection s I) (b, 0))
 
-/-- The regular locus `X_I^reg` of the zero-set atlas, a subtype of the thickening `X_I`, is
-homeomorphic to the same set of points of `V × E_I`. -/
+/-- The regular locus $`X_I^{\mathrm{reg}}` of the zero-set atlas, a subtype of the thickening
+$`X_I`, is homeomorphic to the same set of points of $`V \times E_I`. -/
 private def regLocusHomeomorph (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (hcover : CoverCondition D U s) (I : Finset A) :
     (D.zeroSetAtlas hU hs hcover).regLocus I ≃ₜ D.RegLevel U s I where
@@ -144,14 +157,15 @@ private def regLocusHomeomorph (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- The identification of `X_I^reg` with a subtype of `V × E_I` does not move points. -/
+/-- The identification of $`X_I^{\mathrm{reg}}` with a subtype of $`V \times E_I` does not move
+points. -/
 private theorem coe_regLocusHomeomorph_apply (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (hcover : CoverCondition D U s) (I : Finset A) (x : (D.zeroSetAtlas hU hs hcover).regLocus I) :
     (regLocusHomeomorph hU hs hcover I x : V × ((α : I) → E α)) = x.val.val :=
   (rfl)
 
-/-- The regular-level atlas of `X_I^reg`, as a subtype of `V × E_I`, modelled on `ℝ^(N I)` written
-as `Fin (N I) → ℝ`. -/
+/-- The regular-level atlas of $`X_I^{\mathrm{reg}}`, as a subtype of $`V \times E_I`, modelled on
+$`\mathbb{R}^{N I}` written as $`\operatorname{Fin}(N I) \to \mathbb{R}`. -/
 @[instance_reducible]
 private noncomputable def regLevelChartedSpace (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (I : Finset A) :
@@ -160,15 +174,16 @@ private noncomputable def regLevelChartedSpace (hU : IsOpen U) (hs : ContDiffOn 
     (c := 0) (contMDiffAt_thickenedSection_of_regLevel hU hs D.contDiffOn_map I)
     (mem_regLevel_iff I) (isRegularPoint_thickenedSection I) rfl
 
-/-- The model space `ℝ^n` written as `Fin n → ℝ` is diffeomorphic to the Euclidean model. -/
+/-- The model space $`\mathbb{R}^n` written as {lean}`Fin n → ℝ` is diffeomorphic to the Euclidean
+model. -/
 private noncomputable abbrev euclideanModelDiffeomorph (n : ℕ) :
     (Fin n → ℝ) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin n) :=
   (EuclideanSpace.equiv (Fin n) ℝ).symm.toDiffeomorph
 
-/-- **The smooth structure of the regular locus** `X_I^reg` of the zero-set atlas: the
-regular-level atlas of the zero set of the thickened section `s_I` in its domain of regularity
-(`TauCeti.regularLevelOnChartedSpace`), read on `X_I^reg` and modelled on the Euclidean space
-`ℝ^(N I)`, `N I = dim V + dim E_I - dim F`. -/
+/-- *The smooth structure of the regular locus* $`X_I^{\mathrm{reg}}` of the zero-set atlas: the
+regular-level atlas of the zero set of the thickened section $`s_I` in its domain of regularity
+({name}`TauCeti.regularLevelOnChartedSpace`), read on $`X_I^{\mathrm{reg}}` and modelled on the
+Euclidean space $`\mathbb{R}^{N I}`, $`N I = \dim V + \dim E_I - \dim F`. -/
 @[instance_reducible]
 noncomputable def regLocusChartedSpace (hU : IsOpen U) (hs : ContDiffOn ℝ 1 s U)
     (hcover : ∀ b ∈ U, s b = 0 → ∃ I : Finset A, (∀ α ∈ I, b ∈ D.domain α) ∧
@@ -194,7 +209,8 @@ variable [DecidableEq A] [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
 
 omit [DecidableEq A] in
 include hmap in
-/-- `X_I^reg`, as a subtype of `V × E_I`, is a smooth manifold for its regular-level atlas. -/
+/-- $`X_I^{\mathrm{reg}}`, as a subtype of $`V \times E_I`, is a smooth manifold for its
+regular-level atlas. -/
 private theorem isManifold_regLevel (I : Finset A) :
     let := regLevelChartedSpace (D := D) hU (hs.of_le (by simp)) I
     IsManifold 𝓘(ℝ, Fin (regLocusDim V F E I) → ℝ) ∞ (D.RegLevel U s I) :=
@@ -204,7 +220,8 @@ private theorem isManifold_regLevel (I : Finset A) :
 
 omit [DecidableEq A] in
 include hmap in
-/-- The inclusion of `X_I^reg`, as a subtype of `V × E_I`, is a smooth embedding. -/
+/-- The inclusion of $`X_I^{\mathrm{reg}}`, as a subtype of $`V \times E_I`, is a smooth embedding.
+-/
 private theorem isSmoothEmbedding_regLevel (I : Finset A) :
     let := regLevelChartedSpace (D := D) hU (hs.of_le (by simp)) I
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin (regLocusDim V F E I) → ℝ) 𝓘(ℝ, V × ((α : I) → E α)) ∞
@@ -215,8 +232,8 @@ private theorem isSmoothEmbedding_regLevel (I : Finset A) :
     (mem_regLevel_iff I) (isRegularPoint_thickenedSection I) rfl
 
 include hmap hcover in
-/-- **The regular locus is a smooth manifold** of dimension `N I = dim V + dim E_I - dim F` for
-`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`. -/
+/-- *The regular locus is a smooth manifold* of dimension $`N I = \dim V + \dim E_I - \dim F` for
+{name}`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`. -/
 theorem isManifold_regLocus (I : Finset A) :
     let := D.regLocusChartedSpace hU (hs.of_le (by simp)) hcover I
     IsManifold (𝓡 (regLocusDim V F E I)) ∞
@@ -230,9 +247,9 @@ theorem isManifold_regLocus (I : Finset A) :
   exact (euclideanModelDiffeomorph _).isManifold_chartedSpaceComp _
 
 include hmap hcover in
-/-- **The inclusion of the regular locus is smooth**: the map `X_I^reg → V × E_I` forgetting that a
-point is regular and lies in the thickening is smooth for
-`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`. -/
+/-- *The inclusion of the regular locus is smooth*: the map $`X_I^{\mathrm{reg}} \to V \times E_I`
+forgetting that a point is regular and lies in the thickening is smooth for
+{name}`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace`. -/
 theorem contMDiff_coe_regLocus (I : Finset A) :
     let := D.regLocusChartedSpace hU (hs.of_le (by simp)) hcover I
     ContMDiff (𝓡 (regLocusDim V F E I)) 𝓘(ℝ, V × ((α : I) → E α)) ∞
@@ -247,8 +264,8 @@ theorem contMDiff_coe_regLocus (I : Finset A) :
       ((regLocusHomeomorph hU (hs.of_le (by simp)) hcover I).pullbackDiffeomorph _ ∞).contMDiff
 
 include hmap hcover in
-/-- **Smooth maps into the regular locus**: a map into `X_I^reg` is smooth at a point exactly when
-its composite with the inclusion `X_I^reg → V × E_I` is. -/
+/-- *Smooth maps into the regular locus*: a map into $`X_I^{\mathrm{reg}}` is smooth at a point
+exactly when its composite with the inclusion $`X_I^{\mathrm{reg}} \to V \times E_I` is. -/
 theorem contMDiffAt_regLocus_iff {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {M' : Type*} [TopologicalSpace M']
     [ChartedSpace H' M'] {I : Finset A}
@@ -281,10 +298,11 @@ section LocalNormalForm
 variable [DecidableEq A] [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
   [∀ α, FiniteDimensional ℝ (E α)] {I J : Finset A}
 
-/-- **Straightening the thickening `X_J`.** Near a point `q₀` where `s_J` and `s_I ∘ forget` are
-regular and `(ds_J, e_(J \ I))` is onto, the map `q ↦ ((s_J q, e_(J \ I)), π q)`, with `π` a
-projection onto the kernel of that derivative, restricts to an open partial homeomorphism which is
-smooth with smooth inverse, by the inverse function theorem. -/
+/-- *Straightening the thickening $`X_J`.* Near a point {lean}`q₀` where $`s_J` and
+$`s_I \circ \operatorname{forget}` are regular and $`(ds_J, e_{J \setminus I})` is onto, the map
+$`q \mapsto ((s_J(q), e_{J \setminus I}), \pi(q))`, with $`\pi` a projection onto the kernel of that
+derivative, restricts to an open partial homeomorphism which is smooth with smooth inverse, by the
+inverse function theorem. -/
 private theorem exists_straightening (hU : IsOpen U) (hs : ContDiffOn ℝ ∞ s U)
     (hmap : ∀ α, ContDiffOn ℝ ∞ (D.map α) (D.domain α)) (h : I ⊆ J) {q₀ : V × ((α : J) → E α)}
     (hq₀ : q₀ ∈ D.regularDomain U s J ∩ forgetL h ⁻¹' D.regularDomain U s I)
@@ -333,7 +351,7 @@ variable (hU : IsOpen U) (hs : ContDiffOn ℝ ∞ s U)
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [∀ α, FiniteDimensional ℝ (E α)] in
 include hΘ in
-/-- The straightened coordinates of the point `Θ⁻¹ t`. -/
+/-- The straightened coordinates of the point $`\Theta^{-1} t`. -/
 private theorem straighten_symm {t : (F × ((α : ↥(J \ I)) → E α)) × G} (ht : t ∈ Θ.target) :
     (D.thickenedSection s J (Θ.symm t), sdiffL I J (Θ.symm t)) = t.1 ∧
       π (Θ.symm t) = t.2 := by
@@ -343,8 +361,8 @@ private theorem straighten_symm {t : (F × ((α : ↥(J \ I)) → E α)) × G} (
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [∀ α, FiniteDimensional ℝ (E α)] in
 include hΘ hsrc in
-/-- A point of the target of the straightening with vanishing `F`-coordinate comes from a point
-of `X_J^reg`. -/
+/-- A point of the target of the straightening with vanishing {lean}`F`-coordinate comes from a
+point of $`X_J^{\mathrm{reg}}`. -/
 private theorem symm_mem_thickening {t : (F × ((α : ↥(J \ I)) → E α)) × G} (ht : t ∈ Θ.target)
     (ht0 : t.1.1 = 0) :
     Θ.symm t ∈ D.thickening U s J ∧
@@ -356,8 +374,9 @@ private theorem symm_mem_thickening {t : (F × ((α : ↥(J \ I)) → E α)) × 
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [∀ α, FiniteDimensional ℝ (E α)] in
 include hΘ hsrc in
-/-- A point of the target of the straightening with vanishing `F × E_(J \ I)`-coordinate comes
-from a point of `Z_IJ` whose footprint lies in `X_I^reg`. -/
+/-- A point of the target of the straightening with vanishing
+$`F \times E_{J \setminus I}`-coordinate comes from a point of $`Z_{IJ}` whose footprint lies in
+$`X_I^{\mathrm{reg}}`. -/
 private theorem forgetL_symm_mem_thickening {t : (F × ((α : ↥(J \ I)) → E α)) × G}
     (ht : t ∈ Θ.target) (ht0 : t.1 = 0) :
     forgetL h (Θ.symm t) ∈ D.thickening U s I ∧
@@ -373,9 +392,10 @@ private theorem forgetL_symm_mem_thickening {t : (F × ((α : ↥(J \ I)) → E 
 
 open scoped Classical in
 include hΘ hsrc in
-/-- The map `τ : X_J^reg → X_I^reg` of the local normal form: a point `y` with straightened
-coordinates `((0, e'), k)` goes to the footprint of the point of `Z_IJ` with coordinates
-`((0, 0), k)`, and points off the straightened region go to `x₀`. -/
+/-- The map $`\tau : X_J^{\mathrm{reg}} \to X_I^{\mathrm{reg}}` of the local normal form: a point
+{lean}`y` with straightened coordinates $`((0, e'), k)` goes to the footprint of the point of
+$`Z_{IJ}` with coordinates $`((0, 0), k)`, and points off the straightened region go to {lean}`x₀`.
+-/
 private noncomputable def straightTau
     (x₀ : (smoothAtlas hU hs hcover).regLocus I)
     (y : (smoothAtlas hU hs hcover).regLocus J) :
@@ -388,8 +408,8 @@ private noncomputable def straightTau
 
 open scoped Classical in
 include hΘ hsrc in
-/-- The inverse of the local normal form: `(z, e')` goes to the point of `X_J` with straightened
-coordinates `((0, e'), k)`, where `k` is that of the extension of `z` by zero. -/
+/-- The inverse of the local normal form: $`(z, e')` goes to the point of $`X_J` with straightened
+coordinates $`((0, e'), k)`, where $`k` is that of the extension of {lean}`z` by zero. -/
 private noncomputable def straightInv
     (y₀ : (smoothAtlas hU hs hcover).regLocus J)
     (z : (smoothAtlas hU hs hcover).regLocus I × ((α : ↥(J \ I)) → E α)) :
@@ -418,7 +438,7 @@ private theorem coe_straightInv {y₀ : (smoothAtlas hU hs hcover).regLocus J}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [∀ α, FiniteDimensional ℝ (E α)] in
 include hΘ in
-/-- The straightened coordinates of a point of `X_J`. -/
+/-- The straightened coordinates of a point of $`X_J`. -/
 private theorem straighten_of_mem_thickening {q : V × ((α : J) → E α)}
     (hq : q ∈ D.thickening U s J) :
     Θ q = ((0, sdiffL I J q), π q) := by
@@ -426,14 +446,15 @@ private theorem straighten_of_mem_thickening {q : V × ((α : J) → E α)}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ F] [∀ α, FiniteDimensional ℝ (E α)] in
 include h hΘ in
-/-- The extension by zero of a point of `X_I` has straightened coordinates `((0, 0), k)`. -/
+/-- The extension by zero of a point of $`X_I` has straightened coordinates $`((0, 0), k)`. -/
 private theorem straighten_extendL (z : D.thickening U s I) :
     Θ (extendL J z.val) = ((0, 0), π (extendL J z.val)) := by
   have h₁ : D.thickenedSection s J (extendL J z.val) = 0 := by
     simpa [h] using (mem_thickening.1 z.property).2
   rw [hΘ, h₁, sdiffL_extendL]
 
-/-- The extra obstruction of the zero-set atlas is the coordinate projection `e ↦ e_(J \ I)`. -/
+/-- The extra obstruction of the zero-set atlas is the coordinate projection
+$`e \mapsto e_{J \setminus I}`. -/
 private theorem kuranishiSdiff_zeroSetAtlas (y : D.thickening U s J) :
     kuranishiSdiff (smoothAtlas hU hs hcover).kuranishi I J y = sdiffL I J y.val := by
   funext α
@@ -501,8 +522,8 @@ private theorem contMDiffAt_straightInv (y₀ : (smoothAtlas hU hs hcover).regLo
   exact coe_straightInv hU hs hcover h hΘ hsrc hz'
 
 include hΘ hsrc in
-/-- At a point `y` of the source of the local normal form, `τ y` extended by zero is the point
-`Θ⁻¹((0, 0), k)` of `Z_IJ` with the kernel coordinate `k` of `y`. -/
+/-- At a point {lean}`y` of the source of the local normal form, $`\tau y` extended by zero is the
+point $`\Theta^{-1}((0, 0), k)` of $`Z_{IJ}` with the kernel coordinate $`k` of {lean}`y`. -/
 private theorem extendL_straightTau (x₀ : (smoothAtlas hU hs hcover).regLocus I)
     {y : (smoothAtlas hU hs hcover).regLocus J}
     (hy : ((0, 0), π y.val.val) ∈ Θ.target) :
@@ -513,7 +534,8 @@ private theorem extendL_straightTau (x₀ : (smoothAtlas hU hs hcover).regLocus 
   exact ⟨extendL_forgetL h (congrArg Prod.snd hst.1), hst.2⟩
 
 include hΘ in
-/-- The straightened coordinates of a point `y` of `X_J^reg` are `((0, s_(J \ I) y), π y)`. -/
+/-- The straightened coordinates of a point {lean}`y` of $`X_J^{\mathrm{reg}}` are
+$`((0, s_{J \setminus I}(y)), \pi(y))`. -/
 private theorem straighten_regLocus (y : (smoothAtlas hU hs hcover).regLocus J) :
     Θ y.val.val =
       ((0, kuranishiSdiff (smoothAtlas hU hs hcover).kuranishi I J y.val), π y.val.val) := by
@@ -578,8 +600,8 @@ private theorem straightTau_straightInv (x₀ : (smoothAtlas hU hs hcover).regLo
         (congrArg Prod.snd hst.1))
 
 include hmap hΘ hsrc hsymm in
-/-- **The local normal form of the footprint maps**, given a straightening `Θ` of `X_J` around
-a point `x` of `Z_IJ` over `X_I^reg`. -/
+/-- *The local normal form of the footprint maps*, given a straightening {lean}`Θ` of $`X_J` around
+a point {lean}`x` of $`Z_{IJ}` over $`X_I^{\mathrm{reg}}`. -/
 private theorem exists_isLocalDiffeomorphAt_of_straightening
     (x : kuranishiZeroSet (smoothAtlas hU hs hcover).kuranishi I J)
     (hx : (smoothAtlas hU hs hcover).footprintMap h x ∈ (smoothAtlas hU hs hcover).regLocus I)
@@ -657,11 +679,11 @@ section Enhancement
 variable [DecidableEq A] [FiniteDimensional ℝ V] [FiniteDimensional ℝ F]
   [∀ α, FiniteDimensional ℝ (E α)]
 
-/-- **The zero-set atlas of a smooth map is a smooth implicit atlas.** If `s` and the maps `λ_α`
-of the thickening data are smooth, the structures
-`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace` on the regular loci `X_I^reg`, of
-dimension `dim V + dim E_I - dim F`, form a smooth enhancement of the zero-set atlas (Pardon,
-Definition 3.1.3). -/
+/-- *The zero-set atlas of a smooth map is a smooth implicit atlas.* If {lean}`s` and the maps
+$`\lambda_{\alpha}` of the thickening data are smooth, the structures
+{name}`TauCeti.ImplicitAtlas.ThickeningData.regLocusChartedSpace` on the regular loci
+$`X_I^{\mathrm{reg}}`, of dimension $`\dim V + \dim E_I - \dim F`, form a smooth enhancement of the
+zero-set atlas (Pardon, Definition 3.1.3). -/
 theorem isSmoothEnhancement_zeroSetAtlas (hU : IsOpen U) (hs : ContDiffOn ℝ ∞ s U)
     (hmap : ∀ α, ContDiffOn ℝ ∞ (D.map α) (D.domain α))
     (hcover : ∀ b ∈ U, s b = 0 → ∃ I : Finset A, (∀ α ∈ I, b ∈ D.domain α) ∧

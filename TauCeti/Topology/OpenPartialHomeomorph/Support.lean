@@ -8,36 +8,39 @@ module
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports of functions read in a chart
 
-For an open partial homeomorphism `e` from `M` to `H` and a function `g` on `H` with values in a
-type with a zero, `e.source.indicator (g ∘ e)` is `g` read in `e` and extended by `0` off the source
-of `e`. This file relates its support to that of `g`, with no separation axiom on `M` except where
-stated:
+For an open partial homeomorphism $`e` from $`M` to $`H` and a function $`g` on $`H` with values in
+a type with a zero, $`\operatorname{indicator}(\operatorname{source}(e), g \circ e)` is $`g` read in
+$`e` and extended by $`0` off the source of $`e`. This file relates its support to that of $`g`,
+with no separation axiom on $`M` except where stated:
 
-* `OpenPartialHomeomorph.eq_indicator_comp_of_support_subset`: a function supported in the source
-  that is `g` read in `e` on the target is this extension;
-* `OpenPartialHomeomorph.notMem_tsupport_indicator_comp`: a point of the source at whose image `g`
-  vanishes nearby lies outside the closed support of the extension;
-* `OpenPartialHomeomorph.tsupport_indicator_comp_mono`: the closed support of the extension shrinks
-  with the support of `g`;
-* `OpenPartialHomeomorph.hasCompactSupport_indicator_comp`: the extension of a compactly supported
-  `g` whose closed support lies in the target is compactly supported, when the closed support of
-  the extension lies in the source;
-* `OpenPartialHomeomorph.isCompact_symm_image_tsupport_of_hasCompactSupport`: the image under
-  `e⁻¹` of the closed support of a compactly supported `g` inside the target is compact;
-* `OpenPartialHomeomorph.tsupport_indicator_comp_subset_image`,
-  `OpenPartialHomeomorph.continuous_indicator_comp`: on a Hausdorff `M`, the extension of a
-  continuous `g` with compact support in the target is continuous, with closed support in the image
-  of that of `g`.
+* {forward}`OpenPartialHomeomorph.eq_indicator_comp_of_support_subset`: a function supported in the
+  source that is $`g` read in $`e` on the target is this extension;
+* {forward}`OpenPartialHomeomorph.notMem_tsupport_indicator_comp`: a point of the source at whose
+  image $`g` vanishes nearby lies outside the closed support of the extension;
+* {forward}`OpenPartialHomeomorph.tsupport_indicator_comp_mono`: the closed support of the extension
+  shrinks with the support of $`g`;
+* {forward}`OpenPartialHomeomorph.hasCompactSupport_indicator_comp`: the extension of a compactly
+  supported $`g` whose closed support lies in the target is compactly supported, when the closed
+  support of the extension lies in the source;
+* {forward}`OpenPartialHomeomorph.isCompact_symm_image_tsupport_of_hasCompactSupport`: the image
+  under $`e^{-1}` of the closed support of a compactly supported $`g` inside the target is compact;
+* {forward}`OpenPartialHomeomorph.tsupport_indicator_comp_subset_image`,
+  {forward}`OpenPartialHomeomorph.continuous_indicator_comp`: on a Hausdorff $`M`, the extension of
+  a continuous $`g` with compact support in the target is continuous, with closed support in the
+  image of that of $`g`.
 
-Read backwards, `e.target.indicator (g ∘ e.symm)` is the sum of a function `g` supported in the
-source over the fibres of any map `f` agreeing with `e` on its source
-(`OpenPartialHomeomorph.finsum_mem_preimage_singleton_eq_indicator`): the only point of the fibre
-above `y` where `g` can be nonzero is `e.symm y`. This is the sum of `g` over the fibres of a local
-homeomorphism, localized to one of its sheets.
+Read backwards, $`\operatorname{indicator}(\operatorname{target}(e), g \circ e^{-1})` is the sum of
+a function $`g` supported in the source over the fibres of any map $`f` agreeing with $`e` on its
+source ({forward}`OpenPartialHomeomorph.finsum_mem_preimage_singleton_eq_indicator`): the only point
+of the fibre above $`y` where $`g` can be nonzero is $`e^{-1}(y)`. This is the sum of $`g` over the
+fibres of a local homeomorphism, localized to one of its sheets.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace OpenPartialHomeomorph
 variable {M H β : Type*} [TopologicalSpace M] [TopologicalSpace H] [Zero β]
   {e : OpenPartialHomeomorph M H}
 
-/-- A function `u` supported in the source of `e`, which is `g` read in `e` on the target, is
-`g ∘ e` on the source and `0` off it. -/
+/-- A function {lean}`u` supported in the source of {lean}`e`, which is {lean}`g` read in {lean}`e`
+on the target, is $`g \circ e` on the source and $`0` off it. -/
 theorem eq_indicator_comp_of_support_subset {u : M → β} {g : H → β} (hu : support u ⊆ e.source)
     (hug : ∀ z ∈ e.target, u (e.symm z) = g z) : u = e.source.indicator (g ∘ e) := by
   ext x
@@ -59,16 +62,18 @@ theorem eq_indicator_comp_of_support_subset {u : M → β} {g : H → β} (hu : 
   · rw [indicator_of_notMem hx]
     exact notMem_support.1 fun h ↦ hx (hu h)
 
-/-- If `g` vanishes near `e x` for a point `x` of the source of `e`, then `g` read in `e` and
-extended by `0` vanishes near `x`, so `x` lies outside its closed support. -/
+/-- If {lean}`g` vanishes near {lean}`e x` for a point {lean}`x` of the source of {lean}`e`, then
+{lean}`g` read in {lean}`e` and extended by $`0` vanishes near {lean}`x`, so {lean}`x` lies outside
+its closed support. -/
 theorem notMem_tsupport_indicator_comp {g : H → β} {x : M} (hx : x ∈ e.source)
     (hg : g =ᶠ[𝓝 (e x)] 0) : x ∉ tsupport (e.source.indicator (g ∘ e)) := by
   refine notMem_tsupport_iff_eventuallyEq.2 ?_
   filter_upwards [e.open_source.mem_nhds hx, e.continuousAt hx hg] with y hy hyg
   rw [indicator_of_mem hy, comp_apply, hyg, Pi.zero_apply, Pi.zero_apply]
 
-/-- If the support of `g` lies in that of `g'`, then the closed support of `g` read in `e` and
-extended by `0` lies in that of `g'` read in `e` and extended by `0`. -/
+/-- If the support of {lean}`g` lies in that of {lean}`g'`, then the closed support of {lean}`g`
+read in {lean}`e` and extended by $`0` lies in that of {lean}`g'` read in {lean}`e` and extended by
+$`0`. -/
 theorem tsupport_indicator_comp_mono {γ : Type*} [Zero γ] {g : H → β} {g' : H → γ}
     (h : support g ⊆ support g') :
     tsupport (e.source.indicator (g ∘ e)) ⊆ tsupport (e.source.indicator (g' ∘ e)) := by
@@ -77,14 +82,15 @@ theorem tsupport_indicator_comp_mono {γ : Type*} [Zero γ] {g : H → β} {g' :
   rw [mem_support, indicator_of_mem hxs] at hx ⊢
   exact h hx
 
-/-- The image under `e⁻¹` of the closed support of a compactly supported function `g` on `H` whose
-closed support lies in the target of `e` is compact. -/
+/-- The image under $`e^{-1}` of the closed support of a compactly supported function {lean}`g` on
+{lean}`H` whose closed support lies in the target of {lean}`e` is compact. -/
 theorem isCompact_symm_image_tsupport_of_hasCompactSupport {g : H → β} (hg : HasCompactSupport g)
     (hgt : tsupport g ⊆ e.target) : IsCompact (e.symm '' tsupport g) :=
   hg.isCompact.image_of_continuousOn (e.continuousOn_symm.mono hgt)
 
-/-- `g` read in `e` and extended by `0` has compact support when `g` has compact support inside the
-target of `e` and the closed support of the extension lies in the source of `e`. -/
+/-- {lean}`g` read in {lean}`e` and extended by $`0` has compact support when {lean}`g` has compact
+support inside the target of {lean}`e` and the closed support of the extension lies in the source of
+{lean}`e`. -/
 theorem hasCompactSupport_indicator_comp {g : H → β} (hg : HasCompactSupport g)
     (hgt : tsupport g ⊆ e.target) (hs : tsupport (e.source.indicator (g ∘ e)) ⊆ e.source) :
     HasCompactSupport (e.source.indicator (g ∘ e)) := by
@@ -94,8 +100,9 @@ theorem hasCompactSupport_indicator_comp {g : H → β} (hg : HasCompactSupport 
   by_contra h
   exact notMem_tsupport_indicator_comp (hs hx) (notMem_tsupport_iff_eventuallyEq.1 h) hx
 
-/-- On a Hausdorff `M`, `g` read in `e` and extended by `0` has closed support in the image under
-`e.symm` of the closed support of `g`, when `g` has compact support inside the target of `e`. -/
+/-- On a Hausdorff {lean}`M`, {lean}`g` read in {lean}`e` and extended by $`0` has closed support in
+the image under {lean}`e.symm` of the closed support of {lean}`g`, when {lean}`g` has compact
+support inside the target of {lean}`e`. -/
 theorem tsupport_indicator_comp_subset_image [T2Space M] {g : H → β} (hg : HasCompactSupport g)
     (hgt : tsupport g ⊆ e.target) :
     tsupport (e.source.indicator (g ∘ e)) ⊆ e.symm '' tsupport g := by
@@ -105,8 +112,8 @@ theorem tsupport_indicator_comp_subset_image [T2Space M] {g : H → β} (hg : Ha
   rw [mem_support, indicator_of_mem hxs] at hx
   exact ⟨e x, subset_tsupport g hx, e.left_inv hxs⟩
 
-/-- On a Hausdorff `M`, `g` read in `e` and extended by `0` is continuous when `g` is continuous
-with compact support inside the target of `e`. -/
+/-- On a Hausdorff {lean}`M`, {lean}`g` read in {lean}`e` and extended by $`0` is continuous when
+{lean}`g` is continuous with compact support inside the target of {lean}`e`. -/
 theorem continuous_indicator_comp [T2Space M] [TopologicalSpace β] {g : H → β} (hg : Continuous g)
     (hgc : HasCompactSupport g) (hgt : tsupport g ⊆ e.target) :
     Continuous (e.source.indicator (g ∘ e)) := by
@@ -115,9 +122,10 @@ theorem continuous_indicator_comp [T2Space M] [TopologicalSpace β] {g : H → �
       (image_subset_iff.2 fun _ hz ↦ e.map_target (hgt hz)))
   exact (hg.comp_continuousOn e.continuousOn).congr fun x hx ↦ indicator_of_mem hx _
 
-/-- Let `f` agree with `e` on its source. The sum of a function `g` supported in the source of `e`
-over the fibre of `f` above `y` is `g ∘ e.symm` at `y` for `y` in the target of `e`, and `0` off
-it: the only point of the fibre where `g` can be nonzero is `e.symm y`. -/
+/-- Let {lean}`f` agree with {lean}`e` on its source. The sum of a function {lean}`g` supported in
+the source of {lean}`e` over the fibre of {lean}`f` above {lean}`y` is {lean}`g ∘ e.symm` at
+{lean}`y` for {lean}`y` in the target of {lean}`e`, and $`0` off it: the only point of the fibre
+where {lean}`g` can be nonzero is {lean}`e.symm y`. -/
 theorem finsum_mem_preimage_singleton_eq_indicator {γ : Type*} [AddCommMonoid γ] {f : M → H}
     (hfe : EqOn f e e.source) {g : M → γ} (hge : support g ⊆ e.source) (y : H) :
     ∑ᶠ z ∈ f ⁻¹' {y}, g z = e.target.indicator (g ∘ e.symm) y := by

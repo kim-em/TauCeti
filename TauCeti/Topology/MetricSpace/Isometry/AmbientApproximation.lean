@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso true
+
 /-!
 # Isometric approximation in varying ambient spaces
 
@@ -18,7 +20,7 @@ compactness, Hausdorff-distance bounds and chart-limit extraction are not requir
 
 These estimates apply to common-ambient realizations of pointed metric approximations.
 
-Reference: Kleiner–Lott, *Notes on Perelman's papers*, corrected 2013 version,
+Reference: Kleiner–Lott, _Notes on Perelman's papers_, corrected 2013 version,
 Theorem 41.2, Case 2.
 
 Public formalization references:

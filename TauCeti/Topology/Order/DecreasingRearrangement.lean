@@ -10,6 +10,9 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decreasing rearrangements of nonnegative null families
@@ -25,16 +28,16 @@ of initial terms. This supplies ordered bounds for determinants with arbitrarily
 bounds the sum of a family by the sum of its rearrangement.
 
 The positive superlevel sets of a null family are finite
-(`TauCeti.finite_setOf_le_of_tendsto_cofinite_zero`).
-A nonnegative family whose positive superlevel sets are finite attains its maximum off every
-finite set with nonempty complement (`TauCeti.exists_notMem_forall_le_of_finite_superlevel`), so a
-positive such family has a decreasing enumeration, padded by zeros
-(`TauCeti.exists_antitone_enumeration`): an injection `c : ℕ ↪ ι ⊕ ℕ` whose range contains every
-`Sum.inl i`, along which `Sum.elim a 0` is antitone. Unlike the rearrangement it keeps track of
-the original indices, as needed to list the eigenvectors of a compact positive operator
-(F. Riesz and B. Sz.-Nagy, *Functional Analysis*, Ungar, 1955, §§ 93–97). The last two results are
-adapted from B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>),
-`CKMA/Analysis/IntegralEquation/Mercer.lean`.
+({forward}`TauCeti.finite_setOf_le_of_tendsto_cofinite_zero`). A nonnegative family whose positive
+superlevel sets are finite attains its maximum off every finite set with nonempty complement
+({forward}`TauCeti.exists_notMem_forall_le_of_finite_superlevel`), so a positive such family has a
+decreasing enumeration, padded by zeros ({forward}`TauCeti.exists_antitone_enumeration`): an
+injection $`c : \mathbb{N} \hookrightarrow \iota \oplus \mathbb{N}` whose range contains every
+{forward_lean}`Sum.inl i`, along which {forward_lean}`Sum.elim a (0 : ℕ → ℝ)` is antitone. Unlike
+the rearrangement it keeps track of the original indices, as needed to list the eigenvectors of a
+compact positive operator (F. Riesz and B. Sz.-Nagy, _Functional Analysis_, Ungar, 1955, §§ 93–97).
+The last two results are adapted from B. Braams, lean-CKMA
+({url}`https://github.com/bjbraams/lean-CKMA`), file CKMA/Analysis/IntegralEquation/Mercer.lean.
 -/
 
 public section
@@ -49,7 +52,7 @@ private def rearrangementBounds (r : ι → ℝ) (n : ℕ) : Set ℝ :=
   insert 0 {a | ∃ s : Finset ι, s.card = n + 1 ∧ ∀ i ∈ s, a ≤ r i}
 
 /-- The decreasing rearrangement of a bounded nonnegative family, padded by zeros.
-The term at `n` is the supremum of the lower bounds on `n + 1` distinct entries, together
+The term at {lean}`n` is the supremum of the lower bounds on $`n + 1` distinct entries, together
 with zero. For a null family, a positive rearranged term is attained by an entry. -/
 noncomputable def decreasingRearrangement (r : ι → ℝ) (n : ℕ) : ℝ :=
   sSup (rearrangementBounds r n)
@@ -96,7 +99,7 @@ theorem decreasingRearrangement_eq_zero_of_not_bddAbove
 theorem decreasingRearrangement_nonneg (n : ℕ) : 0 ≤ decreasingRearrangement r n :=
   Real.sSup_nonneg' ⟨0, Set.mem_insert _ _, le_rfl⟩
 
-/-- A lower bound on `n + 1` distinct entries is bounded by the `n`-th rearranged entry. -/
+/-- A lower bound on $`n + 1` distinct entries is bounded by the {lean}`n`-th rearranged entry. -/
 theorem le_decreasingRearrangement (hr : BddAbove (Set.range r))
     {n : ℕ} {s : Finset ι} (hs : s.card = n + 1) {a : ℝ} (ha : ∀ i ∈ s, a ≤ r i) :
     a ≤ decreasingRearrangement r n :=
@@ -115,7 +118,7 @@ theorem antitone_decreasingRearrangement : Antitone (decreasingRearrangement r) 
     rw [decreasingRearrangement_eq_zero_of_not_bddAbove hr,
       decreasingRearrangement_eq_zero_of_not_bddAbove hr]
 
-/-- A finite set containing every entry larger than `a` bounds the rearrangement from its
+/-- A finite set containing every entry larger than {lean}`a` bounds the rearrangement from its
 cardinality onward. In particular finite support gives zero padding. -/
 theorem decreasingRearrangement_le_of_card_le {a : ℝ} (ha : 0 ≤ a)
     {s : Finset ι} {n : ℕ} (hs : s.card ≤ n) (hr : ∀ i ∉ s, r i ≤ a) :
@@ -152,7 +155,7 @@ theorem lt_decreasingRearrangement_iff (hr : BddAbove (Set.range r)) {a : ℝ}
     refine ⟨s.inf' hne r, Set.mem_insert_of_mem _ ⟨s, hs, fun i hi ↦ inf'_le _ hi⟩, ?_⟩
     exact (lt_inf'_iff hne).mpr hsa
 
-/-- At most `n` entries exceed the `n`-th rearranged entry. -/
+/-- At most {lean}`n` entries exceed the {lean}`n`-th rearranged entry. -/
 theorem card_le_of_forall_decreasingRearrangement_lt (hr : BddAbove (Set.range r)) {n : ℕ}
     {s : Finset ι} (hs : ∀ i ∈ s, decreasingRearrangement r n < r i) : s.card ≤ n := by
   by_contra! h
@@ -191,8 +194,8 @@ theorem setOf_lt_decreasingRearrangement {a : ℝ}
     obtain ⟨s, hsub, hs⟩ := exists_subset_card_eq (Nat.succ_le_of_lt hn)
     exact ⟨s, hs, fun i hi ↦ hfin.mem_toFinset.mp (hsub hi)⟩
 
-/-- Discarding entries that are not positive does not change the rearrangement: restricting `r`
-to a set of indices containing every positive entry has the same rearrangement. -/
+/-- Discarding entries that are not positive does not change the rearrangement: restricting
+{lean}`r` to a set of indices containing every positive entry has the same rearrangement. -/
 theorem decreasingRearrangement_comp_subtypeVal {S : Set ι}
     (hS : ∀ i, 0 < r i → i ∈ S) (n : ℕ) :
     decreasingRearrangement (fun i : S ↦ r i) n = decreasingRearrangement r n := by
@@ -333,10 +336,11 @@ theorem exists_notMem_forall_le_of_finite_superlevel {b : ι → ℝ} (hb : ∀ 
     obtain ⟨i, hi⟩ := hs
     exact ⟨i, hi, fun j hj ↦ (h j hj).trans (hb i)⟩
 
-/-- **Decreasing enumeration.** The terms of a positive real family `a : ι → ℝ` with finite
-positive superlevel sets (such as a null or a summable family), padded with zeros indexed by `ℕ`,
-can be enumerated in decreasing order: there is an injection `c : ℕ ↪ ι ⊕ ℕ` meeting every
-`Sum.inl i` along which `Sum.elim a 0` is antitone. -/
+/-- *Decreasing enumeration.* The terms of a positive real family $`a : \iota \to \mathbb{R}` with
+finite positive superlevel sets (such as a null or a summable family), padded with zeros indexed by
+$`\mathbb{N}`, can be enumerated in decreasing order: there is an injection
+$`c : \mathbb{N} \hookrightarrow \iota \oplus \mathbb{N}` meeting every {forward_lean}`Sum.inl i`
+along which {lean}`Sum.elim a 0` is antitone. -/
 theorem exists_antitone_enumeration (a : ι → ℝ) (ha : ∀ i, 0 < a i)
     (hfin : ∀ t, 0 < t → {i | t ≤ a i}.Finite) :
     ∃ c : ℕ ↪ ι ⊕ ℕ, (∀ i, Sum.inl i ∈ Set.range c) ∧ Antitone (Sum.elim a (fun _ ↦ 0) ∘ c) := by

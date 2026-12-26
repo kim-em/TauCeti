@@ -10,6 +10,9 @@ public import TauCeti.Topology.MappingSpace.FreeLoop
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
 public import TauCeti.Topology.PathSpace.Moore.FreeLoop
 public import TauCeti.Topology.Homotopy.HomotopyEquiv.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing Moore and circle-mapping free loop spaces
@@ -17,56 +20,70 @@ public import TauCeti.Topology.Homotopy.HomotopyEquiv.PathComponent
 The free Moore loop space `MooreFreeLoopSpace X` (`𝓛X`) compares with the circle-mapping free loop
 space `C(Circle, X)` by factoring through the closed unit-interval paths `ClosedUnitPath X`:
 
-* `MooreFreeLoopSpace.toCircleMap` reparametrizes a free Moore loop `γ` to the closed unit-interval
-  path `γ.toMoorePath.toUnitPath` and descends along `unitToCircle : I → Circle`;
-* `MooreFreeLoopSpace.ofCircleMap` precomposes a circle map with `unitToCircle` and regards the
-  resulting closed unit-interval path as a Moore loop of duration one;
-* `toCircleMap ∘ ofCircleMap` is the identity on the nose (`toCircleMap_ofCircleMap`), while
-  `ofCircleMap ∘ toCircleMap` is homotopic to the identity through basepoint-preserving maps via
-  `MoorePath.unitHomotopy` (`MooreFreeLoopSpace.unitHomotopy`).
+* {forward (full := TauCeti.MooreFreeLoopSpace.toCircleMap)}`MooreFreeLoopSpace.toCircleMap`
+  reparametrizes a free Moore loop $`\gamma` to the closed unit-interval path
+  `γ.toMoorePath.toUnitPath` and descends along `unitToCircle : I → Circle`;
+* {forward (full := TauCeti.MooreFreeLoopSpace.ofCircleMap)}`MooreFreeLoopSpace.ofCircleMap`
+  precomposes a circle map with {forward_lean (ns := TauCeti.MooreFreeLoopSpace)}`unitToCircle` and
+  regards the resulting closed unit-interval path as a Moore loop of duration one;
+* `toCircleMap ∘ ofCircleMap` is the identity on the nose
+  ({forward (full := TauCeti.MooreFreeLoopSpace.toCircleMap_ofCircleMap)}`toCircleMap_ofCircleMap`),
+  while `ofCircleMap ∘ toCircleMap` is homotopic to the identity through basepoint-preserving maps
+  via {name (full := TauCeti.MoorePath.unitHomotopy)}`MoorePath.unitHomotopy`
+  ({forward (full := TauCeti.MooreFreeLoopSpace.unitHomotopy)}`MooreFreeLoopSpace.unitHomotopy`).
 
-Accordingly `MooreFreeLoopSpace.fiberHomotopyEquivCircleMap` is a fibre homotopy equivalence over
-`X` between `basepoint : 𝓛X → X` and evaluation at `1 ∈ Circle`, compatible with the based loop
-comparison `MooreLoopSpace X x ≃ₕ Path x x ≃ₜ BasedMap Circle X 1 x` (`toCircleMap_toFreeLoop`,
-`ofCircleMap_coe_basedMap`). Forward comparison sends constant Moore loops of duration zero to
-constant circle loops (`toCircleMap_const`), and `constCircleHomotopy` shrinks the duration-one
-image of constant circle loops back to duration zero over `X`. The forward comparison is natural:
-it sends the free loop map of `f` to postcomposition with `f` (`toCircleMap_map`).
+Accordingly
+{forward (full := TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivCircleMap)}`MooreFreeLoopSpace.fiberHomotopyEquivCircleMap`
+is a fibre homotopy equivalence over $`X` between `basepoint : 𝓛X → X` and evaluation at
+`1 ∈ Circle`, compatible with the based loop comparison
+`MooreLoopSpace X x ≃ₕ Path x x ≃ₜ BasedMap Circle X 1 x`
+({forward (full := TauCeti.MooreFreeLoopSpace.toCircleMap_toFreeLoop)}`toCircleMap_toFreeLoop`,
+{forward (full := TauCeti.MooreFreeLoopSpace.ofCircleMap_coe_basedMap)}`ofCircleMap_coe_basedMap`).
+Forward comparison sends constant Moore loops of duration zero to constant circle loops
+({forward (full := TauCeti.MooreFreeLoopSpace.toCircleMap_const)}`toCircleMap_const`), and
+{forward (full := TauCeti.MooreFreeLoopSpace.constCircleHomotopy)}`constCircleHomotopy` shrinks the
+duration-one image of constant circle loops back to duration zero over $`X`. The forward comparison
+is natural: it sends the free loop map of $`f` to postcomposition with $`f`
+({forward (full := TauCeti.MooreFreeLoopSpace.toCircleMap_map)}`toCircleMap_map`).
 
-Both comparison maps and `unitHomotopy` preserve the subspaces of contractible free loops, yielding
-`MooreFreeLoopSpace.fiberHomotopyEquivContractibleLoops` over `X` between
-`MooreFreeLoopSpace.contractibleLoops X` and `TauCeti.contractibleLoops X`, again compatible with
-constant sections (`toCircleMapContractible_constContractible`, `constContractibleHomotopy`).
+Both comparison maps and {forward (full := TauCeti.MooreFreeLoopSpace.unitHomotopy)}`unitHomotopy`
+preserve the subspaces of contractible free loops, yielding
+{forward (full := TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivContractibleLoops)}`MooreFreeLoopSpace.fiberHomotopyEquivContractibleLoops`
+over $`X` between `MooreFreeLoopSpace.contractibleLoops X` and `TauCeti.contractibleLoops X`, again
+compatible with constant sections
+({forward (full := TauCeti.MooreFreeLoopSpace.toCircleMapContractible_constContractible)}`toCircleMapContractible_constContractible`,
+{forward (full := TauCeti.MooreFreeLoopSpace.constContractibleHomotopy)}`constContractibleHomotopy`).
 
 A homotopy equivalence restricts to path components
-(`ContinuousMap.HomotopyEquiv.pathComponent`), so each path component of `𝓛X` is homotopy
-equivalent to the corresponding path component of `C(Circle, X)`. For a path-connected
-topological group `G` whose contractible loops at `1` form a contractible space, such as the
-circle, every path component of `𝓛G` is therefore homotopy equivalent to `G` through evaluation at
-the base point (`MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`).
+({name}`ContinuousMap.HomotopyEquiv.pathComponent`), so each path component of `𝓛X` is homotopy
+equivalent to the corresponding path component of `C(Circle, X)`. For a path-connected topological
+group $`G` whose contractible loops at $`1` form a contractible space, such as the circle, every
+path component of `𝓛G` is therefore homotopy equivalent to $`G` through evaluation at the base point
+({forward (full := TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv)}`MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`).
 
 ## Main declarations
 
-* `TauCeti.MooreFreeLoopSpace.toCircleMap`, `TauCeti.MooreFreeLoopSpace.ofCircleMap`: comparison
-  maps between `MooreFreeLoopSpace X` and `C(Circle, X)`.
-* `TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivCircleMap`,
-  `TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`: fibre homotopy equivalence over `X` and
-  underlying homotopy equivalence `MooreFreeLoopSpace X ≃ₕ C(Circle, X)`.
-* `TauCeti.MooreFreeLoopSpace.constCircleHomotopy`: basepoint-preserving homotopy comparing the
-  constant-loop sections.
-* `TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivContractibleLoops`,
-  `TauCeti.MooreFreeLoopSpace.homotopyEquivContractibleLoops`,
-  `TauCeti.MooreFreeLoopSpace.constContractibleHomotopy`: restricted comparison on contractible
-  free loops `𝓛₀X`.
-* `TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`: every path component of the free
-  Moore loop space of a path-connected topological group `G` with contractible `Ω₀G` is homotopy
-  equivalent to `G` through evaluation at the base point.
+* {forward}`TauCeti.MooreFreeLoopSpace.toCircleMap`,
+  {forward}`TauCeti.MooreFreeLoopSpace.ofCircleMap`: comparison maps between `MooreFreeLoopSpace X`
+  and `C(Circle, X)`.
+* {forward}`TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivCircleMap`,
+  {forward}`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`: fibre homotopy equivalence over $`X`
+  and underlying homotopy equivalence `MooreFreeLoopSpace X ≃ₕ C(Circle, X)`.
+* {forward}`TauCeti.MooreFreeLoopSpace.constCircleHomotopy`: basepoint-preserving homotopy comparing
+  the constant-loop sections.
+* {forward}`TauCeti.MooreFreeLoopSpace.fiberHomotopyEquivContractibleLoops`,
+  {forward}`TauCeti.MooreFreeLoopSpace.homotopyEquivContractibleLoops`,
+  {forward}`TauCeti.MooreFreeLoopSpace.constContractibleHomotopy`: restricted comparison on
+  contractible free loops $`\mathcal{L}_0X`.
+* {forward}`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv`: every path component of the
+  free Moore loop space of a path-connected topological group $`G` with contractible $`\Omega_0G` is
+  homotopy equivalent to $`G` through evaluation at the base point.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.2 and §7.1.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 -/
 
 public noncomputable section
@@ -121,7 +138,7 @@ theorem toClosedUnitPath_ofClosedUnitPath (p : ClosedUnitPath X) :
     toClosedUnitPath (ofClosedUnitPath p) = p :=
   Subtype.ext (MoorePath.toUnitPath_ofUnitPath p.val)
 
-/-- Send a free Moore loop to a circle map via `toClosedUnitPath` and
+/-- Send a free Moore loop to a circle map via {name}`toClosedUnitPath` and
 `circleMapHomeomorphClosedUnitPath.symm`. -/
 def toCircleMap : C(MooreFreeLoopSpace X, C(Circle, X)) :=
   (circleMapHomeomorphClosedUnitPath (Q := X)).symm.toContinuousMap.comp
@@ -149,8 +166,8 @@ theorem toCircleMap_comp_constMap :
     (toCircleMap (X := X)).comp (constMap X) = ContinuousMap.const' :=
   ContinuousMap.ext fun x ↦ by simp
 
-/-- The circle map of the image of a free loop under `f` is the circle map of the loop followed by
-`f`. -/
+/-- The circle map of the image of a free loop under {lean}`f` is the circle map of the loop
+followed by {lean}`f`. -/
 @[simp]
 theorem toCircleMap_map {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) (γ : MooreFreeLoopSpace X) :
     toCircleMap (map f γ) = f.comp (toCircleMap γ) := by
@@ -158,7 +175,8 @@ theorem toCircleMap_map {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) (γ : Moo
   obtain ⟨t, rfl⟩ := unitToCircle_surjective z
   simp
 
-/-- Regard a circle map as a free Moore loop of duration one by precomposing with `unitToCircle`. -/
+/-- Regard a circle map as a free Moore loop of duration one by precomposing with
+{name}`unitToCircle`. -/
 def ofCircleMap : C(C(Circle, X), MooreFreeLoopSpace X) :=
   ofClosedUnitPath.comp
     (circleMapHomeomorphClosedUnitPath (Q := X)).toContinuousMap
@@ -176,8 +194,8 @@ theorem basepoint_ofCircleMap (f : C(Circle, X)) : (ofCircleMap f).basepoint = f
 theorem toCircleMap_ofCircleMap (f : C(Circle, X)) : toCircleMap (ofCircleMap f) = f := by
   simp [toCircleMap, ofCircleMap]
 
-/-- On the based Moore loop fibre over `x`, `toCircleMap` agrees with `MooreLoopSpace.toPath`
-composed with `(basedMapCircleOneHomeomorphPath x).symm`. -/
+/-- On the based Moore loop fibre over {lean}`x`, {name}`toCircleMap` agrees with
+{name}`MooreLoopSpace.toPath` composed with {lean}`(basedMapCircleOneHomeomorphPath x).symm`. -/
 theorem toCircleMap_toFreeLoop (x : X) (γ : MooreLoopSpace X x) :
     toCircleMap γ.toFreeLoop = ((basedMapCircleOneHomeomorphPath x).symm γ.toPath).val := by
   ext z
@@ -185,19 +203,20 @@ theorem toCircleMap_toFreeLoop (x : X) (γ : MooreLoopSpace X x) :
   rw [toCircleMap_unitToCircle, basedMapCircleOneHomeomorphPath_symm_unitToCircle]
   simp
 
-/-- For a based Moore loop `γ`, `toCircleMap γ.toFreeLoop` agrees with `γ.toPath.toCircle`. -/
+/-- For a based Moore loop {lean}`γ`, {lean}`toCircleMap γ.toFreeLoop` agrees with
+{lean}`γ.toPath.toCircle`. -/
 theorem toCircleMap_toFreeLoop_eq_toCircle (x : X) (γ : MooreLoopSpace X x) :
     toCircleMap γ.toFreeLoop = γ.toPath.toCircle :=
   (toCircleMap_toFreeLoop x γ).trans (coe_basedMapCircleOneHomeomorphPath_symm x γ.toPath)
 
-/-- A free Moore loop `γ`, as a circle map, is the circle map of the loop `γ.toMooreLoop.toPath` at
-its base point. -/
+/-- A free Moore loop {lean}`γ`, as a circle map, is the circle map of the loop
+{lean}`γ.toMooreLoop.toPath` at its base point. -/
 theorem toCircleMap_eq_toCircle (γ : MooreFreeLoopSpace X) :
     toCircleMap γ = γ.toMooreLoop.toPath.toCircle := by
   rw [← toCircleMap_toFreeLoop_eq_toCircle, toFreeLoop_toMooreLoop]
 
-/-- On the based circle-map fibre over `x`, `ofCircleMap` agrees with
-`basedMapCircleOneHomeomorphPath x` followed by `Path.toMooreLoop` and `toFreeLoop`. -/
+/-- On the based circle-map fibre over {lean}`x`, {name}`ofCircleMap` agrees with
+{lean}`basedMapCircleOneHomeomorphPath x` followed by {name}`Path.toMooreLoop` and `toFreeLoop`. -/
 theorem ofCircleMap_coe_basedMap (x : X) (f : BasedMap Circle X 1 x) :
     ofCircleMap f.val = (basedMapCircleOneHomeomorphPath x f).toMooreLoop.toFreeLoop := by
   apply ext
@@ -209,8 +228,8 @@ theorem ofCircleMap_coe_basedMap (x : X) (f : BasedMap Circle X 1 x) :
 
 /-! ### Basepoint-preserving homotopy equivalence -/
 
-/-- `ofCircleMap ∘ toCircleMap` is homotopic to the identity of `MooreFreeLoopSpace X` through
-maps preserving `basepoint`, by restricting `MoorePath.unitHomotopy`. -/
+/-- `ofCircleMap ∘ toCircleMap` is homotopic to the identity of {lean}`MooreFreeLoopSpace X` through
+maps preserving {name}`basepoint`, by restricting {name}`MoorePath.unitHomotopy`. -/
 def unitHomotopy :
     ContinuousMap.HomotopyWith ((ofCircleMap (X := X)).comp toCircleMap)
       (ContinuousMap.id (MooreFreeLoopSpace X))
@@ -244,7 +263,7 @@ theorem basepoint_unitHomotopy (s : I) (γ : MooreFreeLoopSpace X) :
   (unitHomotopy (X := X)).prop s γ
 
 variable (X) in
-/-- **Free Moore loops and circle maps are fibre homotopy equivalent over `X`.** -/
+/-- *Free Moore loops and circle maps are fibre homotopy equivalent over {lean}`X`.* -/
 def fiberHomotopyEquivCircleMap :
     FiberHomotopyEquiv (basepointMap X) (mappingSpaceEval (X := X) (1 : Circle)) where
   toFun := toCircleMap
@@ -271,7 +290,7 @@ theorem fiberHomotopyEquivCircleMap_invFun :
   (rfl)
 
 variable (X) in
-/-- **Free Moore loops and circle maps are homotopy equivalent.** -/
+/-- *Free Moore loops and circle maps are homotopy equivalent.* -/
 def homotopyEquivCircleMap : MooreFreeLoopSpace X ≃ₕ C(Circle, X) :=
   (fiberHomotopyEquivCircleMap X).toHomotopyEquiv
 
@@ -285,8 +304,8 @@ theorem homotopyEquivCircleMap_symm_apply (f : C(Circle, X)) :
     (homotopyEquivCircleMap X).symm f = ofCircleMap f := by
   simp [homotopyEquivCircleMap]
 
-/-- Shrinking duration from `1` to `0` compares `ofCircleMap ∘ const` with the duration-zero
-constant free Moore loop section `constMap X` through sections of `basepoint`. -/
+/-- Shrinking duration from $`1` to $`0` compares `ofCircleMap ∘ const` with the duration-zero
+constant free Moore loop section {lean}`constMap X` through sections of {name}`basepoint`. -/
 def constCircleHomotopy :
     ContinuousMap.HomotopyWith ((ofCircleMap (X := X)).comp ContinuousMap.const') (constMap X)
       (fun h ↦ ∀ x, (h x).basepoint = x) where
@@ -306,7 +325,7 @@ theorem toMoorePath_constCircleHomotopy (s : I) (x : X) :
 
 /-! ### Contractible free loops -/
 
-/-- `toCircleMap` sends contractible free Moore loops to contractible circle loops. -/
+/-- {name}`toCircleMap` sends contractible free Moore loops to contractible circle loops. -/
 theorem toCircleMap_mem_contractibleLoops {γ : MooreFreeLoopSpace X}
     (hγ : γ ∈ contractibleLoops X) :
     toCircleMap γ ∈ TauCeti.contractibleLoops X := by
@@ -316,7 +335,7 @@ theorem toCircleMap_mem_contractibleLoops {γ : MooreFreeLoopSpace X}
   rw [toCircleMap_const] at hc
   exact TauCeti.mem_contractibleLoops_iff.2 ⟨x, hc⟩
 
-/-- `ofCircleMap` sends contractible circle loops to contractible free Moore loops. -/
+/-- {name}`ofCircleMap` sends contractible circle loops to contractible free Moore loops. -/
 theorem ofCircleMap_mem_contractibleLoops {f : C(Circle, X)}
     (hf : f ∈ TauCeti.contractibleLoops X) :
     ofCircleMap f ∈ contractibleLoops X := by
@@ -328,7 +347,7 @@ theorem ofCircleMap_mem_contractibleLoops {f : C(Circle, X)}
   exact mem_contractibleLoops.2 ⟨x, hconst.trans (hx.symm.map ofCircleMap.continuous)⟩
 
 -- Not `@[simp]`: `TauCeti.mem_contractibleLoops_iff` already simplifies the left-hand side.
-/-- `toCircleMap` detects contractibility of free Moore loops. -/
+/-- {name}`toCircleMap` detects contractibility of free Moore loops. -/
 theorem toCircleMap_mem_contractibleLoops_iff {γ : MooreFreeLoopSpace X} :
     toCircleMap γ ∈ TauCeti.contractibleLoops X ↔ γ ∈ contractibleLoops X where
   mp h := by
@@ -337,13 +356,13 @@ theorem toCircleMap_mem_contractibleLoops_iff {γ : MooreFreeLoopSpace X} :
     exact mem_contractibleLoops_of_joined h0 ⟨(unitHomotopy (X := X)).toHomotopy.evalAt γ⟩
   mpr := toCircleMap_mem_contractibleLoops
 
-/-- `ofCircleMap` detects contractibility of circle loops. -/
+/-- {name}`ofCircleMap` detects contractibility of circle loops. -/
 @[simp]
 theorem ofCircleMap_mem_contractibleLoops_iff {f : C(Circle, X)} :
     ofCircleMap f ∈ contractibleLoops X ↔ f ∈ TauCeti.contractibleLoops X := by
   rw [← toCircleMap_mem_contractibleLoops_iff, toCircleMap_ofCircleMap]
 
-/-- `unitHomotopy` stays inside `contractibleLoops X` at every intermediate time. -/
+/-- {name}`unitHomotopy` stays inside {lean}`contractibleLoops X` at every intermediate time. -/
 theorem unitHomotopy_mem_contractibleLoops (s : I) {γ : MooreFreeLoopSpace X}
     (hγ : γ ∈ contractibleLoops X) :
     unitHomotopy (s, γ) ∈ contractibleLoops X := by
@@ -390,7 +409,7 @@ theorem toCircleMapContractible_comp_constContractibleMap :
   ContinuousMap.ext fun x ↦ by simp
 
 /-- `ofCircleMapContractible ∘ toCircleMapContractible` is homotopic to the identity of
-`contractibleLoops X` through maps preserving `basepointContractible X`. -/
+{lean}`contractibleLoops X` through maps preserving {lean}`basepointContractible X`. -/
 def unitHomotopyContractible :
     ContinuousMap.HomotopyWith ((ofCircleMapContractible (X := X)).comp toCircleMapContractible)
       (ContinuousMap.id (contractibleLoops X))
@@ -403,8 +422,8 @@ def unitHomotopyContractible :
   prop' s γ := by simp
 
 variable (X) in
-/-- **Contractible free Moore loops and contractible circle loops are fibre homotopy equivalent
-over `X`.** -/
+/-- *Contractible free Moore loops and contractible circle loops are fibre homotopy equivalent
+over {lean}`X`.* -/
 def fiberHomotopyEquivContractibleLoops :
     FiberHomotopyEquiv (basepointContractible X) (basepointContractibleLoop (Q := X)) where
   toFun := toCircleMapContractible
@@ -432,7 +451,7 @@ theorem fiberHomotopyEquivContractibleLoops_invFun :
   (rfl)
 
 variable (X) in
-/-- **Contractible free Moore loops and contractible circle loops are homotopy equivalent.** -/
+/-- *Contractible free Moore loops and contractible circle loops are homotopy equivalent.* -/
 def homotopyEquivContractibleLoops : contractibleLoops X ≃ₕ TauCeti.contractibleLoops X :=
   (fiberHomotopyEquivContractibleLoops X).toHomotopyEquiv
 
@@ -446,7 +465,8 @@ theorem homotopyEquivContractibleLoops_symm_apply (f : TauCeti.contractibleLoops
     (homotopyEquivContractibleLoops X).symm f = ofCircleMapContractible f := by
   simp [homotopyEquivContractibleLoops]
 
-/-- `constCircleHomotopy` stays inside `contractibleLoops X` at every intermediate time. -/
+/-- {name}`constCircleHomotopy` stays inside {lean}`contractibleLoops X` at every intermediate time.
+-/
 theorem constCircleHomotopy_mem_contractibleLoops (s : I) (x : X) :
     constCircleHomotopy (s, x) ∈ contractibleLoops X := by
   have hI : PathConnectedSpace I :=
@@ -456,8 +476,8 @@ theorem constCircleHomotopy_mem_contractibleLoops (s : I) (x : X) :
   simp only [Function.comp_apply, constCircleHomotopy.apply_one, constMap_apply] at hxs
   exact mem_contractibleLoops_of_joined (const_mem_contractibleLoops x) hxs
 
-/-- Shrinking duration from `1` to `0` compares `ofCircleMapContractible ∘ constContractibleLoop`
-with `constContractibleMap X` through sections of `basepointContractible X`. -/
+/-- Shrinking duration from $`1` to $`0` compares `ofCircleMapContractible ∘ constContractibleLoop`
+with {lean}`constContractibleMap X` through sections of {lean}`basepointContractible X`. -/
 def constContractibleHomotopy :
     ContinuousMap.HomotopyWith
       ((ofCircleMapContractible (X := X)).comp constContractibleLoop)
@@ -481,24 +501,25 @@ section TopologicalGroup
 variable {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [PathConnectedSpace G]
   [ContractibleSpace (pathComponent (Path.refl (1 : G)))]
 
-/-- **Every path component of the free Moore loop space of a path-connected topological group `G`
-is homotopy equivalent to `G` when `Ω₀G` is contractible.** On the path component of a free Moore
-loop `γ`, evaluation at the base point is a homotopy equivalence onto `G`, with homotopy inverse
-sending `g` to the circle loop `t ↦ γ(t) g` read as a Moore loop of duration one. It is the
-comparison `𝓛G ≃ₕ C(S¹, G)` restricted to path components, followed by the circle-map statement
-`TauCeti.pathComponentGroupHomotopyEquiv`. -/
+/-- *Every path component of the free Moore loop space of a path-connected topological group
+{lean}`G` is homotopy equivalent to {lean}`G` when $`\Omega_0G` is contractible.* On the path
+component of a free Moore loop {lean}`γ`, evaluation at the base point is a homotopy equivalence
+onto {lean}`G`, with homotopy inverse sending $`g` to the circle loop $`t \mapsto \gamma(t) g` read
+as a Moore loop of duration one. It is the comparison `𝓛G ≃ₕ C(S¹, G)` restricted to path
+components, followed by the circle-map statement {name}`TauCeti.pathComponentGroupHomotopyEquiv`. -/
 def pathComponentGroupHomotopyEquiv (γ : MooreFreeLoopSpace G) : pathComponent γ ≃ₕ G :=
   ((homotopyEquivCircleMap G).pathComponent (homotopyEquivCircleMap_apply γ)).trans
     (TauCeti.pathComponentGroupHomotopyEquiv (toCircleMap γ))
 
-/-- `TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv` is evaluation at the base point. -/
+/-- {name}`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv` is evaluation at the base
+point. -/
 @[simp]
 theorem pathComponentGroupHomotopyEquiv_apply (γ : MooreFreeLoopSpace G) (δ : pathComponent γ) :
     pathComponentGroupHomotopyEquiv γ δ = (δ : MooreFreeLoopSpace G).basepoint := by
   simp [pathComponentGroupHomotopyEquiv, toCircleMap_one]
 
-/-- The homotopy inverse of `TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv` sends `g`
-to the circle loop `t ↦ γ(t) g`, read as a Moore loop of duration one. -/
+/-- The homotopy inverse of {name}`TauCeti.MooreFreeLoopSpace.pathComponentGroupHomotopyEquiv` sends
+{lean}`g` to the circle loop $`t \mapsto \gamma(t) g`, read as a Moore loop of duration one. -/
 @[simp]
 theorem coe_pathComponentGroupHomotopyEquiv_symm_apply (γ : MooreFreeLoopSpace G) (g : G) :
     ((pathComponentGroupHomotopyEquiv γ).symm g : MooreFreeLoopSpace G) =

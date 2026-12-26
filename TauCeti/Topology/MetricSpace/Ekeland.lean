@@ -9,32 +9,37 @@ public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Data.EReal.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ekeland's variational principle
 
-Let `φ` be a lower semicontinuous real function, bounded below, on a complete metric space, and
-let `ε > 0`. **Ekeland's variational principle** produces, from any starting point `x`, a point
-`y` with `φ y + ε * dist y x ≤ φ x` which is the strict global minimum of the perturbed function
-`z ↦ φ z + ε * dist z y`.
+Let $`\varphi` be a lower semicontinuous real function, bounded below, on a complete metric space,
+and let $`\varepsilon > 0`. *Ekeland's variational principle* produces, from any starting point
+$`x`, a point $`y` with $`\varphi(y) + \varepsilon \cdot \operatorname{dist}(y, x) \le \varphi(x)`
+which is the strict global minimum of the perturbed function
+$`z \mapsto \varphi(z) + \varepsilon \cdot \operatorname{dist}(z, y)`.
 
 In Banach space theory this is the device behind the Bishop–Phelps theorem: applied to minus the
 real part of a functional on a closed set, it produces a point admitting a supporting cone.
 
 ## Main results
 
-* `LowerSemicontinuous.exists_add_mul_dist_le_and_lt_add_mul_dist`: Ekeland's variational
+* {forward}`LowerSemicontinuous.exists_add_mul_dist_le_and_lt_add_mul_dist`: Ekeland's variational
   principle.
-* `LowerSemicontinuous.exists_add_mul_dist_le_and_le_add_mul_dist`: the non-strict form, on a
-  complete pseudometric space.
-* `LowerSemicontinuous.exists_dist_le_and_le_add_mul_dist`: the form for an `ε`-minimizer of an
-  extended-real function on a complete pseudometric space: within distance `r` of it lies a
-  minimum of `φ + (ε / r) * dist · z`.
+* {forward}`LowerSemicontinuous.exists_add_mul_dist_le_and_le_add_mul_dist`: the non-strict form, on
+  a complete pseudometric space.
+* {forward}`LowerSemicontinuous.exists_dist_le_and_le_add_mul_dist`: the form for an
+  $`\varepsilon`-minimizer of an extended-real function on a complete pseudometric space: within
+  distance $`r` of it lies a minimum of
+  $`\varphi + (\varepsilon / r) \cdot \operatorname{dist} \cdot z`.
 
 ## References
 
-* I. Ekeland, *On the variational principle*, J. Math. Anal. Appl. 47 (1974), 324–353.
-* R. R. Phelps, *Convex Functions, Monotone Operators and Differentiability*, 2nd ed.,
+* I. Ekeland, _On the variational principle_, J. Math. Anal. Appl. 47 (1974), 324–353.
+* R. R. Phelps, _Convex Functions, Monotone Operators and Differentiability_, 2nd ed.,
   Lecture Notes in Mathematics 1364, Springer, 1993, Chapter 3.
 -/
 
@@ -48,9 +53,11 @@ section MetricSpace
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X] {φ : X → ℝ}
 
-/-- **Ekeland's variational principle.** Let `φ` be a lower semicontinuous function, bounded below,
-on a complete metric space, and let `ε > 0`. For every `x` there is a point `y` such that
-`φ y + ε * dist y x ≤ φ x` and `y` is the strict global minimum of `z ↦ φ z + ε * dist z y`. -/
+/-- *Ekeland's variational principle.* Let {lean}`φ` be a lower semicontinuous function, bounded
+below, on a complete metric space, and let $`\varepsilon > 0`. For every {lean}`x` there is a point
+$`y` such that $`\varphi(y) + \varepsilon \cdot \operatorname{dist}(y, x) \le \varphi(x)` and $`y`
+is the strict global minimum of
+$`z \mapsto \varphi(z) + \varepsilon \cdot \operatorname{dist}(z, y)`. -/
 theorem exists_add_mul_dist_le_and_lt_add_mul_dist (hφ : LowerSemicontinuous φ)
     (hbdd : BddBelow (range φ)) {ε : ℝ} (hε : 0 < ε) (x : X) :
     ∃ y, φ y + ε * dist y x ≤ φ x ∧ ∀ z, z ≠ y → φ y < φ z + ε * dist z y := by
@@ -107,10 +114,11 @@ end MetricSpace
 
 variable {X : Type*} [PseudoMetricSpace X] [CompleteSpace X]
 
-/-- **Ekeland's variational principle, non-strict form.** Let `φ` be a lower semicontinuous
-function, bounded below, on a complete pseudometric space, and let `ε > 0`. For every `x` there is
-a point `y` such that `φ y + ε * dist y x ≤ φ x` and `y` is a global minimum of
-`z ↦ φ z + ε * dist z y`. -/
+/-- *Ekeland's variational principle, non-strict form.* Let {lean}`φ` be a lower semicontinuous
+function, bounded below, on a complete pseudometric space, and let $`\varepsilon > 0`. For every
+{lean}`x` there is a point $`y` such that
+$`\varphi(y) + \varepsilon \cdot \operatorname{dist}(y, x) \le \varphi(x)` and $`y` is a global
+minimum of $`z \mapsto \varphi(z) + \varepsilon \cdot \operatorname{dist}(z, y)`. -/
 theorem exists_add_mul_dist_le_and_le_add_mul_dist {φ : X → ℝ} (hφ : LowerSemicontinuous φ)
     (hbdd : BddBelow (range φ)) {ε : ℝ} (hε : 0 < ε) (x : X) :
     ∃ y, φ y + ε * dist y x ≤ φ x ∧ ∀ z, φ y ≤ φ z + ε * dist z y := by
@@ -133,10 +141,12 @@ theorem exists_add_mul_dist_le_and_le_add_mul_dist {φ : X → ℝ} (hφ : Lower
     simp [hsep z y h, Metric.inseparable_iff.1 h]
   · simpa [ψ, SeparationQuotient.dist_mk] using (hymin _ h).le
 
-/-- **Ekeland's variational principle for extended-real functions.** Let `φ` be a lower
-semicontinuous function to `EReal` on a complete pseudometric space, and let `x₀` be an
-`ε`-minimizer of `φ`: `φ x₀ ≤ φ x + ε` for every `x`. For every `r > 0` there is a point `z` with
-`dist z x₀ ≤ r` and `φ z ≤ φ x₀` which is a global minimum of `w ↦ φ w + (ε / r) * dist w z`. -/
+/-- *Ekeland's variational principle for extended-real functions.* Let {lean}`φ` be a lower
+semicontinuous function to {name}`EReal` on a complete pseudometric space, and let {lean}`x₀` be an
+{lean}`ε`-minimizer of {lean}`φ`: $`\varphi x_0 \le \varphi x + \varepsilon` for every $`x`. For
+every $`r > 0` there is a point $`z` with $`\operatorname{dist} z x_0 \le r` and
+$`\varphi z \le \varphi x_0` which is a global minimum of
+$`w \mapsto \varphi(w) + (\varepsilon / r) \cdot \operatorname{dist}(w, z)`. -/
 theorem exists_dist_le_and_le_add_mul_dist {φ : X → EReal} (hφ : LowerSemicontinuous φ)
     {x₀ : X} {ε r : ℝ} (hr : 0 < r) (hmin : ∀ x, φ x₀ ≤ φ x + ε) :
     ∃ z, dist z x₀ ≤ r ∧ φ z ≤ φ x₀ ∧ ∀ w, φ z ≤ φ w + ((ε / r * dist w z : ℝ) : EReal) := by

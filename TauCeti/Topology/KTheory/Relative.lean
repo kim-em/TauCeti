@@ -9,66 +9,76 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.Relative
 public import TauCeti.Topology.KTheory.Basic
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.HomotopyInvariance
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative topological `K⁰` group of a pair
+# The relative topological $`K^0` group of a pair
 
-For a topological space `X`, a subset `Y ⊆ X` and a nontrivially normed field `𝕜`,
-`TauCeti.RelativeTopologicalKZero 𝕜 X Y`, written `K(X, Y)`, is the group of relative triples
-`(E, F, σ)`: two finite-rank bundles `E` and `F` over `X` together with an isomorphism
-`σ : E|_Y ≅ F|_Y` of their restrictions to `Y`. The isomorphism is part of the data. Classes of
-triples are subject to
+For a topological space $`X`, a subset $`Y \subseteq X` and a nontrivially normed field
+$`\mathbb{k}`, {forward}`TauCeti.RelativeTopologicalKZero` applied to 𝕜, $`X` and $`Y`, written
+$`K(X, Y)`, is the group of relative triples $`(E, F, \sigma)`: two finite-rank bundles $`E` and
+$`F` over $`X` together with an isomorphism $`\sigma : E|_Y \cong F|_Y` of their restrictions to
+$`Y`. The isomorphism is part of the data. Classes of triples are subject to
 
-* isomorphism invariance, along bundle isomorphisms over `X` that intertwine the two `σ`;
-* the direct-sum relation `[E ⊕ E', F ⊕ F', σ ⊕ σ'] = [E, F, σ] + [E', F', σ']`;
-* the composition relation `[E, G, τ ∘ σ] = [E, F, σ] + [F, G, τ]`;
-* homotopy invariance: `[E, F, σ₀] = [E, F, σ₁]` when `σ₀` and `σ₁` are joined by a continuous
-  path of isomorphisms over `Y` (`CategoryTheory.Iso.FiniteRankAtlasHomotopic`).
+* isomorphism invariance, along bundle isomorphisms over $`X` that intertwine the two $`\sigma`;
+* the direct-sum relation
+  $`[E \oplus E', F \oplus F', \sigma \oplus \sigma'] = [E, F, \sigma] + [E', F', \sigma']`;
+* the composition relation $`[E, G, \tau \circ \sigma] = [E, F, \sigma] + [F, G, \tau]`;
+* homotopy invariance: $`[E, F, \sigma_0] = [E, F, \sigma_1]` when $`\sigma_0` and $`\sigma_1` are
+  joined by a continuous path of isomorphisms over $`Y`
+  ({name}`CategoryTheory.Iso.FiniteRankAtlasHomotopic`).
 
-Consequently a degenerate triple, whose isomorphism is the restriction of an isomorphism over
-all of `X`, has class `0`, so adding a triple `(G, G, id)` does not change a class, and
-`[F, E, σ⁻¹] = -[E, F, σ]`. The first three relations present Weibel's relative group
-`TauCeti.RelativeK0` of the restriction functor from bundles over `X` to bundles over `Y`, and
-`K(X, Y)` is its quotient by homotopy. No compactness or closedness is assumed here; the
-identification with the reduced group of the quotient `X/Y` for a compact Hausdorff `X` and a
-closed `Y` (Karoubi, II.2.35) is not part of this file.
+Consequently a degenerate triple, whose isomorphism is the restriction of an isomorphism over all of
+$`X`, has class $`0`, so adding a triple $`(G, G, \operatorname{id})` does not change a class, and
+$`[F, E, \sigma^{-1}] = -[E, F, \sigma]`. The first three relations present Weibel's relative group
+{name}`TauCeti.RelativeK0` of the restriction functor from bundles over $`X` to bundles over $`Y`,
+and $`K(X, Y)` is its quotient by homotopy. No compactness or closedness is assumed here; the
+identification with the reduced group of the quotient $`X/Y` for a compact Hausdorff $`X` and a
+closed $`Y` (Karoubi, II.2.35) is not part of this file.
 
-The difference map `K(X, Y) → K⁰(X)`, `[E, F, σ] ↦ [E] - [F]`, is an isomorphism when `Y` is
-empty (`TauCeti.RelativeTopologicalKZero.toTopologicalKZeroEquivOfIsEmpty`), and `K(X, X) = 0`.
+The difference map $`K(X, Y) \to K^0(X)`, $`[E, F, \sigma] \mapsto [E] - [F]`, is an isomorphism
+when $`Y` is empty ({forward}`TauCeti.RelativeTopologicalKZero.toTopologicalKZeroEquivOfIsEmpty`),
+and $`K(X, X) = 0`.
 
-A bundle morphism `f : E ⟶ F` over `X` that is bijective on every fibre over `Y` restricts to an
-isomorphism over `Y`, and so has a relative class `TauCeti.RelativeTopologicalKZero.ofHom f`. This
-is how symbols of elliptic operators, which are invertible off the zero section of the cotangent
-bundle, define relative classes. The class of a morphism is unchanged along a homotopy of
-morphisms over `X × [0, 1]` that stays bijective over `Y`.
+A bundle morphism $`f : E \longrightarrow F` over $`X` that is bijective on every fibre over $`Y`
+restricts to an isomorphism over $`Y`, and so has a relative class
+{forward}`TauCeti.RelativeTopologicalKZero.ofHom` of $`f`. This is how symbols of elliptic
+operators, which are invertible off the zero section of the cotangent bundle, define relative
+classes. The class of a morphism is unchanged along a homotopy of morphisms over $`X \times [0, 1]`
+that stays bijective over $`Y`.
 
 ## Main definitions
 
-* `TauCeti.RelativeTopologicalKZero 𝕜 X Y`: the relative group `K(X, Y)`, with the class
-  `TauCeti.RelativeTopologicalKZero.of` of a triple.
-* `TauCeti.RelativeTopologicalKZero.lift`: the universal property, for homotopy-invariant
+* {forward}`TauCeti.RelativeTopologicalKZero` applied to 𝕜, $`X` and $`Y`: the relative group
+  $`K(X, Y)`, with the class {forward}`TauCeti.RelativeTopologicalKZero.of` of a triple.
+* {forward}`TauCeti.RelativeTopologicalKZero.lift`: the universal property, for homotopy-invariant
   additive invariants of triples.
-* `TauCeti.RelativeTopologicalKZero.toTopologicalKZero`: the difference map `K(X, Y) → K⁰(X)`.
-* `TauCeti.RelativeTopologicalKZero.ofHom`: the class of a bundle morphism bijective over `Y`.
+* {forward}`TauCeti.RelativeTopologicalKZero.toTopologicalKZero`: the difference map
+  $`K(X, Y) \to K^0(X)`.
+* {forward}`TauCeti.RelativeTopologicalKZero.ofHom`: the class of a bundle morphism bijective over
+  $`Y`.
 
 ## Main results
 
-* `TauCeti.RelativeTopologicalKZero.of_eq_of_finiteRankAtlasHomotopic`: homotopy invariance of
-  classes.
-* `TauCeti.RelativeTopologicalKZero.of_mapIso`: degenerate triples have class `0`.
-* `TauCeti.RelativeTopologicalKZero.toTopologicalKZeroEquivOfIsEmpty`: `K(X, ∅) ≃ K⁰(X)`.
-* `TauCeti.RelativeTopologicalKZero.instSubsingletonUniv`: `K(X, X) = 0`.
-* `TauCeti.RelativeTopologicalKZero.ofHom_comp`,
-  `TauCeti.RelativeTopologicalKZero.ofHom_eq_of_homotopy`: the class of a morphism is additive
-  under composition and invariant under homotopy.
+* {forward}`TauCeti.RelativeTopologicalKZero.of_eq_of_finiteRankAtlasHomotopic`: homotopy invariance
+  of classes.
+* {forward}`TauCeti.RelativeTopologicalKZero.of_mapIso`: degenerate triples have class $`0`.
+* {forward}`TauCeti.RelativeTopologicalKZero.toTopologicalKZeroEquivOfIsEmpty`:
+  $`K(X, \emptyset) \simeq K^0(X)`.
+* {forward}`TauCeti.RelativeTopologicalKZero.instSubsingletonUniv`: $`K(X, X) = 0`.
+* {forward}`TauCeti.RelativeTopologicalKZero.ofHom_comp`,
+  {forward}`TauCeti.RelativeTopologicalKZero.ofHom_eq_of_homotopy`: the class of a morphism is
+  additive under composition and invariant under homotopy.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. **87** (1968),
-  484–530, §2, for `K(X, Y)` through triples `(E, F, σ)` and the classes of elliptic symbols.
-* M. Karoubi, *K-Theory: An Introduction*, Grundlehren **226**, Springer (1978), §II.2, for the
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. *87* (1968),
+  484–530, §2, for $`K(X, Y)` through triples $`(E, F, \sigma)` and the classes of elliptic symbols.
+* M. Karoubi, _K-Theory: An Introduction_, Grundlehren *226*, Springer (1978), §II.2, for the
   relative group of a functor with the composition, sum and homotopy relations.
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS **34** (1968), 129–151, §3.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS *34* (1968), 129–151, §3.
 -/
 
 public section
@@ -85,8 +95,9 @@ open FiniteRankAtlas
 
 namespace RelativeTopologicalKZero
 
-/-- The homotopy relations `[E, F, σ₀] - [E, F, σ₁]` for `σ₀` homotopic to `σ₁` through
-isomorphisms over `Y`, as a subgroup of the relative group of the restriction functor. -/
+/-- The homotopy relations $`[E, F, \sigma_0] - [E, F, \sigma_1]` for $`\sigma_0` homotopic to
+$`\sigma_1` through isomorphisms over {lean}`Y`, as a subgroup of the relative group of the
+restriction functor. -/
 noncomputable def homotopySubgroup (Y : Set X) :
     AddSubgroup (RelativeK0.{max u v} (restrictFunctor 𝕜 X Y)) :=
   AddSubgroup.closure {z | ∃ (A D : FiniteRankAtlas 𝕜 X)
@@ -96,10 +107,11 @@ noncomputable def homotopySubgroup (Y : Set X) :
 end RelativeTopologicalKZero
 
 variable (𝕜 X) in
-/-- The relative topological `K⁰` group `K(X, Y)` of a pair: the abelian group generated by the
-triples `(E, F, σ)` of finite-rank bundles over `X` and an isomorphism `σ : E|_Y ≅ F|_Y`, modulo
-isomorphism of triples, the direct-sum relation, the composition relation
-`[E, G, τ ∘ σ] = [E, F, σ] + [F, G, τ]` and homotopy of `σ` through isomorphisms over `Y`. -/
+/-- The relative topological $`K^0` group $`K(X, Y)` of a pair: the abelian group generated by the
+triples $`(E, F, \sigma)` of finite-rank bundles over {lean}`X` and an isomorphism
+$`\sigma : E|_Y \cong F|_Y`, modulo isomorphism of triples, the direct-sum relation, the composition
+relation $`[E, G, \tau \circ \sigma] = [E, F, \sigma] + [F, G, \tau]` and homotopy of $`\sigma`
+through isomorphisms over {lean}`Y`. -/
 def RelativeTopologicalKZero (Y : Set X) : Type (max u v) :=
   RelativeK0.{max u v} (restrictFunctor 𝕜 X Y) ⧸ RelativeTopologicalKZero.homotopySubgroup Y
 
@@ -110,7 +122,7 @@ variable {Y : Set X}
 noncomputable instance : AddCommGroup (RelativeTopologicalKZero 𝕜 X Y) :=
   inferInstanceAs (AddCommGroup (RelativeK0 (restrictFunctor 𝕜 X Y) ⧸ homotopySubgroup Y))
 
-/-- The quotient map from the relative group of the restriction functor to `K(X, Y)`. -/
+/-- The quotient map from the relative group of the restriction functor to $`K(X, Y)`. -/
 noncomputable def mk :
     RelativeK0.{max u v} (restrictFunctor 𝕜 X Y) →+ RelativeTopologicalKZero 𝕜 X Y :=
   QuotientAddGroup.mk' (homotopySubgroup Y)
@@ -118,7 +130,7 @@ noncomputable def mk :
 theorem mk_surjective : Function.Surjective (mk : RelativeK0 (restrictFunctor 𝕜 X Y) → _) :=
   QuotientAddGroup.mk'_surjective _
 
-/-- The class `[E, F, σ]` of a relative triple, given as an object of the categorical pullback
+/-- The class $`[E, F, \sigma]` of a relative triple, given as an object of the categorical pullback
 of the restriction functor along itself. -/
 noncomputable def of (x : (restrictFunctor 𝕜 X Y) ⊡ (restrictFunctor 𝕜 X Y)) :
     RelativeTopologicalKZero 𝕜 X Y :=
@@ -139,34 +151,34 @@ theorem of_tripleBiprod (x y : (restrictFunctor 𝕜 X Y) ⊡ (restrictFunctor �
     of (RelativeK0.tripleBiprod _ x y) = of x + of y := by
   rw [of, RelativeK0.of_tripleBiprod, map_add, mk_of, mk_of]
 
-/-- The composition relation `[E, G, τ ∘ σ] = [E, F, σ] + [F, G, τ]`. -/
+/-- The composition relation $`[E, G, \tau \circ \sigma] = [E, F, \sigma] + [F, G, \tau]`. -/
 theorem of_trans {A D G : FiniteRankAtlas 𝕜 X}
     (σ : (restrictFunctor 𝕜 X Y).obj A ≅ (restrictFunctor 𝕜 X Y).obj D)
     (τ : (restrictFunctor 𝕜 X Y).obj D ≅ (restrictFunctor 𝕜 X Y).obj G) :
     of ⟨A, G, σ ≪≫ τ⟩ = of ⟨A, D, σ⟩ + of ⟨D, G, τ⟩ := by
   rw [of, RelativeK0.of_trans, map_add, mk_of, mk_of]
 
-/-- The triple `(E, E, id)` has class `0`. -/
+/-- The triple $`(E, E, \operatorname{id})` has class $`0`. -/
 @[simp]
 theorem of_refl (A : FiniteRankAtlas 𝕜 X) :
     of ⟨A, A, Iso.refl _⟩ = (0 : RelativeTopologicalKZero 𝕜 X Y) := by
   rw [of, RelativeK0.of_refl, map_zero]
 
-/-- The inverse triple has the opposite class: `[F, E, σ⁻¹] = -[E, F, σ]`. -/
+/-- The inverse triple has the opposite class: $`[F, E, \sigma^{-1}] = -[E, F, \sigma]`. -/
 @[simp]
 theorem of_symm {A D : FiniteRankAtlas 𝕜 X}
     (σ : (restrictFunctor 𝕜 X Y).obj A ≅ (restrictFunctor 𝕜 X Y).obj D) :
     of ⟨D, A, σ.symm⟩ = -of ⟨A, D, σ⟩ := by
   rw [of, RelativeK0.of_symm, map_neg, mk_of]
 
-/-- A degenerate triple, whose isomorphism over `Y` is the restriction of an isomorphism over
-`X`, has class `0`. -/
+/-- A degenerate triple, whose isomorphism over {lean}`Y` is the restriction of an isomorphism over
+{lean}`X`, has class $`0`. -/
 @[simp]
 theorem of_mapIso {A D : FiniteRankAtlas 𝕜 X} (γ : A ≅ D) :
     of ⟨A, D, (restrictFunctor 𝕜 X Y).mapIso γ⟩ = 0 := by
   rw [of, RelativeK0.of_mapIso, map_zero]
 
-/-- **Homotopy invariance.** Triples whose isomorphisms over `Y` are homotopic through
+/-- *Homotopy invariance.* Triples whose isomorphisms over {lean}`Y` are homotopic through
 isomorphisms have the same class. -/
 theorem of_eq_of_finiteRankAtlasHomotopic {A D : FiniteRankAtlas 𝕜 X}
     {σ₀ σ₁ : (restrictFunctor 𝕜 X Y).obj A ≅ (restrictFunctor 𝕜 X Y).obj D}
@@ -174,7 +186,7 @@ theorem of_eq_of_finiteRankAtlasHomotopic {A D : FiniteRankAtlas 𝕜 X}
   rw [of, of, ← sub_eq_zero, ← map_sub]
   exact (QuotientAddGroup.eq_zero_iff _).2 (AddSubgroup.subset_closure ⟨A, D, σ₀, σ₁, h, rfl⟩)
 
-/-- Induction on `K(X, Y)` through the classes of triples. -/
+/-- Induction on $`K(X, Y)` through the classes of triples. -/
 @[elab_as_elim]
 theorem induction_on {motive : RelativeTopologicalKZero 𝕜 X Y → Prop}
     (z : RelativeTopologicalKZero 𝕜 X Y) (zero : motive 0)
@@ -187,13 +199,13 @@ theorem induction_on {motive : RelativeTopologicalKZero 𝕜 X Y → Prop}
   | add a b ha hb => simpa using add _ _ ha hb
   | neg a ha => simpa using neg _ ha
 
-/-- Every element of `K(X, Y)` is the class of a single triple. -/
+/-- Every element of $`K(X, Y)` is the class of a single triple. -/
 theorem exists_eq_of (z : RelativeTopologicalKZero 𝕜 X Y) : ∃ x, z = of x := by
   obtain ⟨z, rfl⟩ := mk_surjective z
   obtain ⟨x, rfl⟩ := RelativeK0.exists_eq_of z
   exact ⟨x, rfl⟩
 
-/-- Homomorphisms out of `K(X, Y)` agreeing on classes of triples are equal. -/
+/-- Homomorphisms out of $`K(X, Y)` agreeing on classes of triples are equal. -/
 theorem hom_ext {G : Type*} [AddMonoid G] {f g : RelativeTopologicalKZero 𝕜 X Y →+ G}
     (h : ∀ x, f (of x) = g (of x)) : f = g := by
   refine AddMonoidHom.ext fun z ↦ ?_
@@ -201,7 +213,7 @@ theorem hom_ext {G : Type*} [AddMonoid G] {f g : RelativeTopologicalKZero 𝕜 X
   exact h x
 
 /-- The universal property: an additive invariant of relative triples that takes the same value
-on triples whose isomorphisms are homotopic induces a homomorphism out of `K(X, Y)`. -/
+on triples whose isomorphisms are homotopic induces a homomorphism out of $`K(X, Y)`. -/
 noncomputable def lift {G : Type*} [AddCommGroup G]
     (a : RelativeK0.AdditiveInvariant (restrictFunctor 𝕜 X Y) G)
     (ha : ∀ (A D : FiniteRankAtlas 𝕜 X)
@@ -231,11 +243,11 @@ theorem lift_mk {G : Type*} [AddCommGroup G]
     (z : RelativeK0.{max u v} (restrictFunctor 𝕜 X Y)) : lift a ha (mk z) = RelativeK0.lift a z :=
   (rfl)
 
-/-! ### The difference map to `K⁰(X)` -/
+/-! ### The difference map to $`K^0(X)` -/
 
 variable (𝕜 X Y) in
-/-- The difference map `K(X, Y) → K⁰(X)`, sending the class of a triple `(E, F, σ)` to
-`[E] - [F]`. -/
+/-- The difference map $`K(X, Y) \to K^0(X)`, sending the class of a triple $`(E, F, \sigma)` to
+$`[E] - [F]`. -/
 noncomputable def toTopologicalKZero : RelativeTopologicalKZero 𝕜 X Y →+ TopologicalKZero 𝕜 X :=
   QuotientAddGroup.lift _ (RelativeK0.toSplitK0 _) <| by
     refine (AddSubgroup.closure_le _).2 ?_
@@ -253,7 +265,7 @@ theorem toTopologicalKZero_mk (z : RelativeK0.{max u v} (restrictFunctor 𝕜 X 
 
 /-! ### Empty and full subsets -/
 
-/-- Over the empty subset the difference map `K(X, ∅) → K⁰(X)` is bijective. -/
+/-- Over the empty subset the difference map $`K(X, \emptyset) \to K^0(X)` is bijective. -/
 theorem bijective_toTopologicalKZero_of_isEmpty [IsEmpty Y] :
     Function.Bijective (toTopologicalKZero 𝕜 X Y) := by
   let e : RelativeK0.{max u v} (restrictFunctor 𝕜 X Y) ≃+ TopologicalKZero 𝕜 X :=
@@ -268,7 +280,7 @@ theorem bijective_toTopologicalKZero_of_isEmpty [IsEmpty Y] :
 
 variable (𝕜 X Y) in
 /-- Over the empty subset a triple carries no isomorphism, and the difference map is an
-isomorphism `K(X, ∅) ≃+ K⁰(X)`. -/
+isomorphism $`K(X, \emptyset) \simeq_{+} K^0(X)`. -/
 noncomputable def toTopologicalKZeroEquivOfIsEmpty [IsEmpty Y] :
     RelativeTopologicalKZero 𝕜 X Y ≃+ TopologicalKZero 𝕜 X :=
   AddEquiv.ofBijective (toTopologicalKZero 𝕜 X Y) bijective_toTopologicalKZero_of_isEmpty
@@ -278,15 +290,15 @@ theorem toTopologicalKZeroEquivOfIsEmpty_apply [IsEmpty Y] (z : RelativeTopologi
     toTopologicalKZeroEquivOfIsEmpty 𝕜 X Y z = toTopologicalKZero 𝕜 X Y z :=
   AddEquiv.ofBijective_apply _ _ z
 
-/-- Over all of `X` every triple is degenerate, so `K(X, X) = 0`. -/
+/-- Over all of {lean}`X` every triple is degenerate, so $`K(X, X) = 0`. -/
 instance instSubsingletonUniv : Subsingleton (RelativeTopologicalKZero 𝕜 X Set.univ) := by
   have := RelativeK0.subsingleton_of_fullyFaithful (fullyFaithfulRestrictFunctorUniv 𝕜 X)
   exact (QuotientAddGroup.mk'_surjective _).subsingleton
 
-/-! ### Classes of bundle morphisms bijective over `Y` -/
+/-! ### Classes of bundle morphisms bijective over $`Y` -/
 
-/-- The class `[E, F, f|_Y]` of a bundle morphism `f : E ⟶ F` over `X` that is bijective on every
-fibre over `Y`, so that its restriction to `Y` is an isomorphism. -/
+/-- The class $`[E, F, f|_Y]` of a bundle morphism $`f : E \longrightarrow F` over {lean}`X` that is
+bijective on every fibre over {lean}`Y`, so that its restriction to {lean}`Y` is an isomorphism. -/
 noncomputable def ofHom {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D)
     (hf : ∀ y ∈ Y, Function.Bijective (f.fiberMap y)) : RelativeTopologicalKZero 𝕜 X Y :=
   of ⟨A, D, pullbackIsoOfBijective _ f fun y ↦ hf y y.property⟩
@@ -301,7 +313,7 @@ theorem toTopologicalKZero_ofHom {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D)
     toTopologicalKZero 𝕜 X Y (ofHom f hf) = SplitK0.of A - SplitK0.of D :=
   toTopologicalKZero_of _
 
-/-- The class of an isomorphism over `X` is `0`. -/
+/-- The class of an isomorphism over {lean}`X` is $`0`. -/
 @[simp]
 theorem ofHom_eq_zero_of_isIso {A D : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) [IsIso f]
     (hf : ∀ y ∈ Y, Function.Bijective (f.fiberMap y)) : ofHom f hf = 0 := by
@@ -321,9 +333,10 @@ theorem ofHom_comp {A D G : FiniteRankAtlas 𝕜 X} (f : A ⟶ D) (g : D ⟶ G)
     congrArg₂ (· ≫ ·) (pullbackIsoOfBijective_hom _ _ _).symm
       (pullbackIsoOfBijective_hom _ _ _).symm
 
-/-- **Homotopy invariance of the class of a morphism.** If `F` is a bundle morphism over
-`X × [0, 1]` from the pullback of `A` to that of `D`, bijective on every fibre over `Y × [0, 1]`,
-whose ends at `0` and `1` are `f₀` and `f₁`, then `f₀` and `f₁` have the same class. -/
+/-- *Homotopy invariance of the class of a morphism.* If {lean}`F` is a bundle morphism over
+$`X \times [0, 1]` from the pullback of {lean}`A` to that of {lean}`D`, bijective on every fibre
+over $`Y \times [0, 1]`, whose ends at $`0` and $`1` are {lean}`f₀` and {lean}`f₁`, then {lean}`f₀`
+and {lean}`f₁` have the same class. -/
 theorem ofHom_eq_of_homotopy {A D : FiniteRankAtlas 𝕜 X} {f₀ f₁ : A ⟶ D}
     (F : A.pullback (ContinuousMap.fst : C(X × unitInterval, X)) ⟶ D.pullback ContinuousMap.fst)
     (hF : ∀ y ∈ Y, ∀ t, Function.Bijective (F.fiberMap (y, t)))

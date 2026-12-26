@@ -11,41 +11,52 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.ContinuousMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quotient map from `d → ℝ` onto the unit torus
+# The quotient map from $`d \to \mathbb{R}` onto the unit torus
 
-The unit torus `UnitAddTorus d = (ℝ / ℤ)^d` is the image of `d → ℝ` under the map
-`x ↦ fun i ↦ (x i : UnitAddCircle)` reducing each coordinate modulo one. This file records that
-this map is a surjective open quotient map whose fibres are the cosets of the integer vectors, so
-that functions on the torus are the same as `ℤ^d`-periodic functions on `d → ℝ`, and continuous
-functions on the torus are the same as continuous `ℤ^d`-periodic functions on `d → ℝ`. For the
-two-dimensional torus it also records the same map read on pairs, `(u, v) ↦ ([u], [v])` from
-`ℝ × ℝ`, which is how curves and regions drawn in the plane are carried to the torus.
+The unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` is the image of
+$`d \to \mathbb{R}` under the map {forward_lean}`fun (x : d → ℝ) ↦ fun i ↦ (x i : UnitAddCircle)`
+reducing each coordinate modulo one. This file records that this map is a surjective open quotient
+map whose fibres are the cosets of the integer vectors, so that functions on the torus are the same
+as $`\mathbb{Z}^d`-periodic functions on $`d \to \mathbb{R}`, and continuous functions on the torus
+are the same as continuous $`\mathbb{Z}^d`-periodic functions on $`d \to \mathbb{R}`. For the
+two-dimensional torus it also records the same map read on pairs, $`(u, v) \mapsto ([u], [v])` from
+$`\mathbb{R} \times \mathbb{R}`, which is how curves and regions drawn in the plane are carried to
+the torus.
 
 ## Main definitions
 
-* `TauCeti.UnitAddTorus.ofProd`: the point `([u], [v])` of the two-dimensional torus.
+* {forward}`TauCeti.UnitAddTorus.ofProd`: the point $`([u], [v])` of the two-dimensional torus.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.surjective_coe`: every point of the torus comes from a point of `d → ℝ`.
-* `TauCeti.UnitAddTorus.isOpenQuotientMap_coe`: the map `d → ℝ → UnitAddTorus d` is an open
-  quotient map.
-* `TauCeti.UnitAddTorus.coe_eq_coe_iff`: two points have the same image exactly when they differ by
-  an integer vector.
-* `TauCeti.UnitAddTorus.coe_add_single`: translating by a coordinate vector does not move a point
-  of the torus.
-* `TauCeti.UnitAddTorus.periodic_comp_coe`: the lift of a function on the torus is `ℤ^d`-periodic.
-* `TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq`: a continuous `ℤ^d`-periodic function on
-  `d → ℝ` descends to a continuous function on the torus.
-* `TauCeti.UnitAddTorus.ofProd_add`, `TauCeti.UnitAddTorus.ofProd_add_intCast`: the map
-  `ℝ × ℝ → UnitAddTorus (Fin 2)` is additive, and translating by a pair of integers does not move
-  a point.
-* `TauCeti.UnitAddTorus.isOpenMap_ofProd`, `TauCeti.UnitAddTorus.surjOn_ofProd_Ico_prod_Ico`: the
-  map `ℝ × ℝ → UnitAddTorus (Fin 2)` is open, and every point has a lift in `[0, 1) × [0, 1)`.
-* `TauCeti.UnitAddTorus.injOn_ofProd_Ico_prod_Ico`: the map `ℝ × ℝ → UnitAddTorus (Fin 2)` is
-  injective on every product of two half-open intervals of length one.
+* {forward}`TauCeti.UnitAddTorus.surjective_coe`: every point of the torus comes from a point of
+  $`d \to \mathbb{R}`.
+* {forward}`TauCeti.UnitAddTorus.isOpenQuotientMap_coe`: the map
+  {forward_lean}`d → ℝ → UnitAddTorus d` is an open quotient map.
+* {forward}`TauCeti.UnitAddTorus.coe_eq_coe_iff`: two points have the same image exactly when they
+  differ by an integer vector.
+* {forward}`TauCeti.UnitAddTorus.coe_add_single`: translating by a coordinate vector does not move a
+  point of the torus.
+* {forward}`TauCeti.UnitAddTorus.periodic_comp_coe`: the lift of a function on the torus is
+  $`\mathbb{Z}^d`-periodic.
+* {forward}`TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq`: a continuous
+  $`\mathbb{Z}^d`-periodic function on $`d \to \mathbb{R}` descends to a continuous function on the
+  torus.
+* {forward}`TauCeti.UnitAddTorus.ofProd_add`, {forward}`TauCeti.UnitAddTorus.ofProd_add_intCast`:
+  the map {lean}`ℝ × ℝ → UnitAddTorus (Fin 2)` is additive, and translating by a pair of integers
+  does not move a point.
+* {forward}`TauCeti.UnitAddTorus.isOpenMap_ofProd`,
+  {forward}`TauCeti.UnitAddTorus.surjOn_ofProd_Ico_prod_Ico`: the map
+  {lean}`ℝ × ℝ → UnitAddTorus (Fin 2)` is open, and every point has a lift in
+  $`[0, 1) \times [0, 1)`.
+* {forward}`TauCeti.UnitAddTorus.injOn_ofProd_Ico_prod_Ico`: the map
+  {lean}`ℝ × ℝ → UnitAddTorus (Fin 2)` is injective on every product of two half-open intervals of
+  length one.
 -/
 
 public section
@@ -54,23 +65,25 @@ namespace TauCeti.UnitAddTorus
 
 variable {d : Type*}
 
-/-- Every point of the torus is the image of a point of `d → ℝ`. -/
+/-- Every point of the torus is the image of a point of $`d \to \mathbb{R}`. -/
 theorem surjective_coe :
     Function.Surjective fun x : d → ℝ ↦ fun i ↦ (x i : UnitAddCircle) := fun z ↦
   ⟨fun i ↦ (z i).out, by ext i; simp⟩
 
-/-- Reducing each coordinate modulo one is an open quotient map from `d → ℝ` onto the torus. -/
+/-- Reducing each coordinate modulo one is an open quotient map from $`d \to \mathbb{R}` onto the
+torus. -/
 theorem isOpenQuotientMap_coe :
     IsOpenQuotientMap fun x : d → ℝ ↦ fun i ↦ (x i : UnitAddCircle) :=
   IsOpenQuotientMap.piMap fun _ ↦ QuotientAddGroup.isOpenQuotientMap_mk
 
-/-- A function on the torus is continuous exactly when its lift to `d → ℝ` is continuous. -/
+/-- A function on the torus is continuous exactly when its lift to $`d \to \mathbb{R}` is
+continuous. -/
 theorem continuous_comp_coe_iff {X : Type*} [TopologicalSpace X] {f : UnitAddTorus d → X} :
     Continuous (fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) ↔ Continuous f :=
   isOpenQuotientMap_coe.isQuotientMap.continuous_iff.symm
 
-/-- Two points of `d → ℝ` have the same image on the torus exactly when they differ by an integer
-vector. -/
+/-- Two points of $`d \to \mathbb{R}` have the same image on the torus exactly when they differ by
+an integer vector. -/
 theorem coe_eq_coe_iff {x y : d → ℝ} :
     ((fun i ↦ (x i : UnitAddCircle)) : UnitAddTorus d) = (fun i ↦ (y i : UnitAddCircle)) ↔
       ∃ m : d → ℤ, y = x + fun i ↦ (m i : ℝ) := by
@@ -86,20 +99,21 @@ theorem coe_eq_coe_iff {x y : d → ℝ} :
     ext i
     simp
 
-/-- Translating a point of `d → ℝ` by a coordinate vector does not move its image on the torus. -/
+/-- Translating a point of $`d \to \mathbb{R}` by a coordinate vector does not move its image on the
+torus. -/
 theorem coe_add_single [DecidableEq d] (x : d → ℝ) (i : d) :
     ((fun j ↦ ((x + Pi.single i 1 : d → ℝ) j : UnitAddCircle)) : UnitAddTorus d) =
       fun j ↦ (x j : UnitAddCircle) :=
   (coe_eq_coe_iff.2 ⟨Pi.single i 1, funext fun j ↦ by
     by_cases h : j = i <;> simp [Pi.single_apply, h]⟩).symm
 
-/-- The lift `x ↦ f (fun i ↦ (x i : UnitAddCircle))` of a function on the torus is periodic with
-every integer vector as a period. -/
+/-- The lift {lean}`fun x : d → ℝ ↦ f (fun i ↦ (x i : UnitAddCircle))` of a function on the torus is
+periodic with every integer vector as a period. -/
 theorem periodic_comp_coe {X : Type*} (f : UnitAddTorus d → X) (m : d → ℤ) :
     Function.Periodic (fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) fun i ↦ (m i : ℝ) :=
   fun _ ↦ congrArg f (coe_eq_coe_iff.2 ⟨m, rfl⟩).symm
 
-/-- A continuous function on `d → ℝ` with every integer vector as a period descends to a
+/-- A continuous function on $`d \to \mathbb{R}` with every integer vector as a period descends to a
 continuous function on the torus. -/
 theorem exists_continuous_comp_coe_eq {X : Type*} [TopologicalSpace X] {G : (d → ℝ) → X}
     (hG : Continuous G) (hper : ∀ m : d → ℤ, Function.Periodic G fun i ↦ (m i : ℝ)) :
@@ -113,14 +127,15 @@ theorem exists_continuous_comp_coe_eq {X : Type*} [TopologicalSpace X] {G : (d �
     fun x ↦ ?_⟩
   exact DFunLike.congr_fun (hq.lift_comp (f := ⟨_, hq.continuous⟩) ⟨G, hG⟩ hfac) x
 
-/-! ### The two-dimensional torus as a quotient of `ℝ × ℝ` -/
+/-! ### The two-dimensional torus as a quotient of $`\mathbb{R} \times \mathbb{R}` -/
 
-/-- The point `([u], [v])` of the two-dimensional torus `(ℝ / ℤ)²`, for `(u, v) ∈ ℝ × ℝ`: the
-quotient map reducing both coordinates modulo one, read on pairs. -/
+/-- The point $`([u], [v])` of the two-dimensional torus $`(\mathbb{R} / \mathbb{Z})^2`, for
+$`(u, v) \in \mathbb{R} \times \mathbb{R}`: the quotient map reducing both coordinates modulo one,
+read on pairs. -/
 def ofProd (q : ℝ × ℝ) : UnitAddTorus (Fin 2) :=
   ![(q.1 : UnitAddCircle), (q.2 : UnitAddCircle)]
 
-/-- The point `TauCeti.UnitAddTorus.ofProd q` of the torus is `([q.1], [q.2])`. -/
+/-- The point {lean}`TauCeti.UnitAddTorus.ofProd q` of the torus is {lean}`([q.1], [q.2])`. -/
 theorem ofProd_def (q : ℝ × ℝ) : ofProd q = ![(q.1 : UnitAddCircle), (q.2 : UnitAddCircle)] :=
   (rfl)
 
@@ -140,7 +155,7 @@ theorem ofProd_eq_ofProd_iff {p q : ℝ × ℝ} :
   fin_cases i
   exacts [h₀, h₁]
 
-/-- The map `(u, v) ↦ ([u], [v])` is additive. -/
+/-- The map $`(u, v) \mapsto ([u], [v])` is additive. -/
 theorem ofProd_add (p q : ℝ × ℝ) : ofProd (p + q) = ofProd p + ofProd q := by
   ext i
   fin_cases i <;> simp [ofProd_def]
@@ -151,21 +166,23 @@ theorem ofProd_add_intCast (p : ℝ × ℝ) (m n : ℤ) : ofProd (p + ((m : ℝ)
   ext i
   fin_cases i <;> simp
 
-/-- Translating the first coordinate by one does not move the point `([u], [v])`. -/
+/-- Translating the first coordinate by one does not move the point $`([u], [v])`. -/
 theorem ofProd_mk_add_one_left (u v : ℝ) : ofProd (u + 1, v) = ofProd (u, v) := by
   simpa using ofProd_add_intCast (u, v) 1 0
 
-/-- Translating the second coordinate by one does not move the point `([u], [v])`. -/
+/-- Translating the second coordinate by one does not move the point $`([u], [v])`. -/
 theorem ofProd_mk_add_one_right (u v : ℝ) : ofProd (u, v + 1) = ofProd (u, v) := by
   simpa using ofProd_add_intCast (u, v) 0 1
 
-/-- The map `(u, v) ↦ ([u], [v])` from `ℝ × ℝ` to the torus is continuous. -/
+/-- The map $`(u, v) \mapsto ([u], [v])` from $`\mathbb{R} \times \mathbb{R}` to the torus is
+continuous. -/
 @[fun_prop]
 theorem continuous_ofProd : Continuous ofProd := by
   unfold ofProd
   fun_prop
 
-/-- The map `(u, v) ↦ ([u], [v])` from `ℝ × ℝ` to the torus is open. -/
+/-- The map $`(u, v) \mapsto ([u], [v])` from $`\mathbb{R} \times \mathbb{R}` to the torus is open.
+-/
 theorem isOpenMap_ofProd : IsOpenMap ofProd := by
   have h : ofProd = (fun v : Fin 2 → ℝ ↦ fun i ↦ (v i : UnitAddCircle)) ∘
       (Homeomorph.finTwoArrow (X := ℝ)).symm := by
@@ -174,7 +191,7 @@ theorem isOpenMap_ofProd : IsOpenMap ofProd := by
   rw [h]
   exact isOpenQuotientMap_coe.isOpenMap.comp (Homeomorph.isOpenMap _)
 
-/-- Every point of the torus is `([u], [v])` for some `0 ≤ u < 1` and `0 ≤ v < 1`. -/
+/-- Every point of the torus is $`([u], [v])` for some $`0 \le u < 1` and $`0 \le v < 1`. -/
 theorem surjOn_ofProd_Ico_prod_Ico :
     Set.SurjOn ofProd (Set.Ico (0 : ℝ) 1 ×ˢ Set.Ico (0 : ℝ) 1) Set.univ := fun p _ ↦ by
   obtain ⟨u, hu, hu'⟩ := AddCircle.eq_coe_Ico (p 0)
@@ -184,7 +201,7 @@ theorem surjOn_ofProd_Ico_prod_Ico :
   fin_cases i
   exacts [hu', hv']
 
-/-- The map `(u, v) ↦ ([u], [v])` is injective on every product of two half-open intervals of
+/-- The map $`(u, v) \mapsto ([u], [v])` is injective on every product of two half-open intervals of
 length one. -/
 theorem injOn_ofProd_Ico_prod_Ico (a b : ℝ) :
     Set.InjOn ofProd (Set.Ico a (a + 1) ×ˢ Set.Ico b (b + 1)) := by

@@ -9,11 +9,13 @@ public import TauCeti.Topology.Cone
 public import TauCeti.Topology.PL.Compact
 import TauCeti.Analysis.Convex.Polyhedron.Homogenization
 
+set_option doc.verso true
+
 /-!
 # Coning piecewise-affine maps
 
-The geometric cone on `s ⊆ E` is the apex together with the rays `(t • x, t)`,
-where `x ∈ s` and `t > 0`. A map of bases extends by preserving the height and
+The geometric cone on $`s \subseteq E` is the apex together with the rays $`(t \cdot x, t)`,
+where $`x \in s` and $`t > 0`. A map of bases extends by preserving the height and
 scaling its value by that height. A finite piecewise-affine decomposition on any
 subset of a real topological vector space extends to a finite piecewise-linear
 one on the entire cone, including the apex. In particular, a PL map on a compact
@@ -21,12 +23,12 @@ base extends to a PL map on its cone.
 
 This supplies the PL regularity needed when extending maps of links to maps of
 vertex stars. The PL extension assumes a compact base in a real coordinate product.
-The affine map `coneToJoin b` reads a cone point as a point of the join of the base with a
-point `b`, placing the apex at `b`.
+The affine map {name}`TauCeti.coneToJoin` at a point $`b` reads a cone point as a point of the
+join of the base with $`b`, placing the apex at $`b`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*,
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_,
   Springer (1972), Chapter 1, “Joins and Cones”, pp. 1–2,
   Example 1.5(4), p. 5, and Chapter 2, “Pseudo-Radial Projection”, pp. 20–21.
 -/
@@ -49,7 +51,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
 -- Use Mathlib's continuous-affine decomposition and continuous-linear product combinators.
 /-- The homogeneous affine piece associated to a base piece. It includes the height coordinate
-so that it has the same codomain as `coneMap`. -/
+so that it has the same codomain as {name}`coneMap`. -/
 private def coneAffinePiece (A : E →ᴬ[ℝ] F) :
     (E × ℝ) →ᴬ[ℝ] (F × ℝ) :=
   (A.homogenize.prod (ContinuousLinearMap.snd ℝ E ℝ)).toContinuousAffineMap
@@ -112,9 +114,10 @@ variable {ι : Type*}
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
   {s : Set (ι → ℝ)} {f : (ι → ℝ) → F}
 
-/-- The affine map `(p, t) ↦ p - t • b + b` from cone coordinates to the join with `b`. It sends
-the apex to `b` and the ray point `(t • x, t)` to `t • x + (1 - t) • b`, so the cone point at
-height `t` over `x` goes to the point at parameter `1 - t` on the segment from `x` to `b`. -/
+/-- The affine map $`(p, t) \mapsto p - t \cdot b + b` from cone coordinates to the join with
+{lean}`b`. It sends the apex to {lean}`b` and the ray point $`(t \cdot x, t)` to
+$`t \cdot x + (1 - t) \cdot b`, so the cone point at height $`t` over $`x` goes to the point at
+parameter $`1 - t` on the segment from $`x` to {lean}`b`. -/
 def coneToJoin (b : F) : (F × ℝ) →ᴬ[ℝ] F :=
   (ContinuousLinearMap.fst ℝ F ℝ -
       (ContinuousLinearMap.snd ℝ F ℝ).smulRight b).toContinuousAffineMap +

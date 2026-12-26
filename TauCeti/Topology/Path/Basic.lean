@@ -10,39 +10,42 @@ public import Mathlib.Topology.Subpath
 import Mathlib.Data.Fintype.Pi
 import TauCeti.Data.Set.Function
 import TauCeti.Topology.UnitInterval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about paths
 
 ## Main declarations
 
-* `Path.trans_mem_of_mem`: a concatenation of two paths lying in a set lies in that set.
-* `Path.image_Ioo_eq_range_sdiff_endpoints`: an injective path carries `(0, 1)` onto its range
-  minus its endpoints.
-* `Path.injective_symm_iff`: reversing a path preserves injectivity.
-* `Path.injective_trans`: concatenating two injective paths that meet only at their shared endpoint
-  yields an injective path.
-* `Path.injective_trans_trans`: concatenating three injective paths whose adjacent pairs meet only
-  at their shared endpoints and whose outer ranges are disjoint yields an injective path.
-* `Path.injective_subpath`: a subpath of an injective path between distinct parameters is
+* {forward}`Path.trans_mem_of_mem`: a concatenation of two paths lying in a set lies in that set.
+* {forward}`Path.image_Ioo_eq_range_sdiff_endpoints`: an injective path carries $`(0, 1)` onto its
+  range minus its endpoints.
+* {forward}`Path.injective_symm_iff`: reversing a path preserves injectivity.
+* {forward}`Path.injective_trans`: concatenating two injective paths that meet only at their shared
+  endpoint yields an injective path.
+* {forward}`Path.injective_trans_trans`: concatenating three injective paths whose adjacent pairs
+  meet only at their shared endpoints and whose outer ranges are disjoint yields an injective path.
+* {forward}`Path.injective_subpath`: a subpath of an injective path between distinct parameters is
   injective.
-* `Path.firstHalf`, `Path.secondHalf`: the two halves of a path, cut at its midpoint, with
-  `Path.firstHalf_trans_secondHalf`: their concatenation is the path itself.
-* `Path.exists_last_mem_of_isClosed`: if a path meets a closed set, there is a last parameter in
-  that set and every later parameter avoids it.
-* `Path.exists_first_mem_of_isClosed`: if a path meets a closed set, there is a first parameter in
-  that set and every earlier parameter avoids it.
-* `Path.exists_injective_path_range_subset_inter_eq_singleton`: an injective path that starts
-  outside a closed set and meets it admits an injective path from the same source with range
+* {forward}`Path.firstHalf`, {forward}`Path.secondHalf`: the two halves of a path, cut at its
+  midpoint, with {forward}`Path.firstHalf_trans_secondHalf`: their concatenation is the path itself.
+* {forward}`Path.exists_last_mem_of_isClosed`: if a path meets a closed set, there is a last
+  parameter in that set and every later parameter avoids it.
+* {forward}`Path.exists_first_mem_of_isClosed`: if a path meets a closed set, there is a first
+  parameter in that set and every earlier parameter avoids it.
+* {forward}`Path.exists_injective_path_range_subset_inter_eq_singleton`: an injective path that
+  starts outside a closed set and meets it admits an injective path from the same source with range
   contained in the original range and meeting the closed set only at its endpoint.
-* `Path.exists_injective_path_range_subset_of_mem_range`: two distinct points of the range of an
-  injective path are joined by an injective path inside that range.
-* `Path.exists_injective_path_of_chain`: a chain of injective paths in which consecutive ones meet
-  only at their common end and the others do not meet concatenates to an injective path whose
-  range is the union of their ranges. Mathlib's `Path.concat` starts with a constant path, so it
-  is never injective, and the statement is existential.
-* `Homeomorph.exists_injective_path_range_eq`: a subset homeomorphic to the unit interval is the
-  range of an injective path.
+* {forward}`Path.exists_injective_path_range_subset_of_mem_range`: two distinct points of the range
+  of an injective path are joined by an injective path inside that range.
+* {forward}`Path.exists_injective_path_of_chain`: a chain of injective paths in which consecutive
+  ones meet only at their common end and the others do not meet concatenates to an injective path
+  whose range is the union of their ranges. Mathlib's {name}`Path.concat` starts with a constant
+  path, so it is never injective, and the statement is existential.
+* {forward}`Homeomorph.exists_injective_path_range_eq`: a subset homeomorphic to the unit interval
+  is the range of an injective path.
 -/
 
 public section
@@ -67,7 +70,7 @@ theorem ofLine_apply {f : ℝ → X} (hf : ContinuousOn f unitInterval)
     (h₀ : f 0 = x) (h₁ : f 1 = y) (t : unitInterval) : ofLine hf h₀ h₁ t = f t :=
   rfl
 
-/-- The image of the open unit interval `(0, 1)` under an injective path is its range minus its
+/-- The image of the open unit interval $`(0, 1)` under an injective path is its range minus its
 endpoints. -/
 theorem image_Ioo_eq_range_sdiff_endpoints {γ : Path x y} (hγ : Injective γ) :
     γ '' Ioo 0 1 = range γ \ {x, y} := by
@@ -113,7 +116,7 @@ theorem injective_trans_trans {a b c d : X} {α : Path a b} {β : Path b c} {γ 
   refine injective_trans (injective_trans hα hβ hαβ) hγ ?_
   rwa [Path.trans_range, union_inter_distrib_right, hαγ.inter_eq, empty_union]
 
-/-- **Subarcs.** The subpath of an injective path between two distinct parameters is injective. -/
+/-- *Subarcs.* The subpath of an injective path between two distinct parameters is injective. -/
 theorem injective_subpath {γ : Path x y} (hγ : Injective γ) {s t : unitInterval} (hst : s ≠ t) :
     Injective (γ.subpath s t) :=
   hγ.comp (Set.Icc.convexComb_injective hst)
@@ -122,9 +125,10 @@ section Halves
 
 variable {a b m : X}
 
-/-- The first half of a path `γ`, ending at its midpoint `m`: at time `t` it is `γ (t / 2)`. Unlike
-`Path.subpath`, it has the prescribed endpoint `m`, and it concatenates with `Path.secondHalf` to
-`γ` itself rather than to a path homotopic to `γ`. -/
+/-- The first half of a path {lean}`γ`, ending at its midpoint {lean}`m`: at time $`t` it is
+$`\gamma (t / 2)`. Unlike {name}`Path.subpath`, it has the prescribed endpoint {lean}`m`, and it
+concatenates with {forward}`Path.secondHalf` to {lean}`γ` itself rather than to a path homotopic to
+{lean}`γ`. -/
 noncomputable def firstHalf (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by norm_num⟩ = m) :
     Path a m where
   toFun t := γ ⟨(t : ℝ) / 2, by have := t.property.1; positivity,
@@ -137,8 +141,8 @@ noncomputable def firstHalf (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by n
   target' := by
     convert hm using 2
 
-/-- The second half of a path `γ`, starting at its midpoint `m`: at time `t` it is
-`γ ((1 + t) / 2)`. -/
+/-- The second half of a path {lean}`γ`, starting at its midpoint {lean}`m`: at time $`t` it is
+$`\gamma ((1 + t) / 2)`. -/
 noncomputable def secondHalf (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by norm_num⟩ = m) :
     Path m b where
   toFun t := γ ⟨(1 + (t : ℝ)) / 2, by have := t.property.1; positivity,
@@ -153,7 +157,7 @@ noncomputable def secondHalf (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by 
     ext
     norm_num
 
-/-- The first half of `γ` at time `t` is `γ` at time `t / 2`. -/
+/-- The first half of {lean}`γ` at time {lean}`t` is {lean}`γ` at time $`t / 2`. -/
 @[simp]
 theorem firstHalf_apply (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by norm_num⟩ = m)
     (t : unitInterval) :
@@ -161,7 +165,7 @@ theorem firstHalf_apply (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by norm_
       γ ⟨(t : ℝ) / 2, by have := t.property.1; positivity, by have := t.property.2; linarith⟩ :=
   (rfl)
 
-/-- The second half of `γ` at time `t` is `γ` at time `(1 + t) / 2`. -/
+/-- The second half of {lean}`γ` at time {lean}`t` is {lean}`γ` at time $`(1 + t) / 2`. -/
 @[simp]
 theorem secondHalf_apply (γ : Path a b) (hm : γ ⟨1 / 2, by norm_num, by norm_num⟩ = m)
     (t : unitInterval) :
@@ -204,8 +208,8 @@ theorem exists_last_mem_of_isClosed (γ : Path x y) {s : Set X} (hs : IsClosed s
   obtain ⟨t, hts, htmax⟩ := hcomp.exists_isMaxOn hne' continuous_id.continuousOn
   exact ⟨t, hts, fun r hr hrs => not_le_of_gt hr (htmax hrs)⟩
 
-/-- If `γ` meets a closed set `s`, there is a first parameter whose image lies in `s`.
-Every parameter earlier than this one maps outside `s`. -/
+/-- If {lean}`γ` meets a closed set {lean}`s`, there is a first parameter whose image lies in
+{lean}`s`. Every parameter earlier than this one maps outside {lean}`s`. -/
 theorem exists_first_mem_of_isClosed (γ : Path x y) {s : Set X} (hs : IsClosed s)
     (hne : (range γ ∩ s).Nonempty) :
     ∃ t : unitInterval, γ t ∈ s ∧ ∀ r : unitInterval, r < t → γ r ∉ s := by
@@ -219,8 +223,9 @@ theorem exists_first_mem_of_isClosed (γ : Path x y) {s : Set X} (hs : IsClosed 
       simpa only [unitInterval.symm_symm] using unitInterval.symm_lt_symm.mpr hr
     simpa only [symm_apply, comp_apply, unitInterval.symm_symm] using hlast _ hr_rev
 
-/-- If an injective path `γ` starts outside a closed set `s` and meets it, there is an injective
-path from `x` to some `z ∈ s` whose range lies in the range of `γ` and meets `s` only at `z`. -/
+/-- If an injective path {lean}`γ` starts outside a closed set {lean}`s` and meets it, there is an
+injective path from {lean}`x` to some $`z \in s` whose range lies in the range of {lean}`γ` and
+meets {lean}`s` only at $`z`. -/
 theorem exists_injective_path_range_subset_inter_eq_singleton {γ : Path x y} (hγ : Injective γ)
     {s : Set X} (hs : IsClosed s) (hx : x ∉ s) (hne : (range γ ∩ s).Nonempty) :
     ∃ z ∈ s, ∃ δ : Path x z, Injective δ ∧ range δ ⊆ range γ ∧ range δ ∩ s = {z} := by
@@ -245,8 +250,8 @@ theorem exists_injective_path_range_subset_inter_eq_singleton {γ : Path x y} (h
 
 /-! ### Subarcs and chains of arcs
 
-An *arc* from `x` to `y` is given by an injective path `γ : Path x y`, and its underlying set is
-`Set.range γ`. -/
+An _arc_ from $`x` to $`y` is given by an injective path $`\gamma` from $`x` to $`y` (a term of
+{name}`Path`), and its underlying set is {forward_lean}`Set.range γ`. -/
 
 /-- Two distinct points of an arc are joined by an arc inside it: a subpath of the arc. -/
 theorem exists_injective_path_range_subset_of_mem_range {γ : Path x y} (hγ : Injective γ)
@@ -258,11 +263,11 @@ theorem exists_injective_path_range_subset_of_mem_range {γ : Path x y} (hγ : I
   rw [range_subpath]
   exact image_subset_range _ _
 
-/-- **Chains of arcs.** Let `γ 0, …, γ n` be injective paths, `γ i` from `c i` to `c (i + 1)`,
-such that two consecutive ones meet exactly at their common end and two others do not meet. Then
-there is an injective path from `c 0` to `c (n + 1)` whose range is the union of the ranges of the
-`γ i`. The statement is existential because Mathlib's concatenation `Path.concat` starts with a
-constant path, so it is never injective. -/
+/-- *Chains of arcs.* Let $`\gamma 0, \ldots, \gamma n` be injective paths, $`\gamma i` from $`c(i)`
+to $`c(i + 1)`, such that two consecutive ones meet exactly at their common end and two others do
+not meet. Then there is an injective path from {lean}`c 0` to $`c(n + 1)` whose range is the union
+of the ranges of the $`\gamma i`. The statement is existential because Mathlib's concatenation
+{name}`Path.concat` starts with a constant path, so it is never injective. -/
 theorem exists_injective_path_of_chain {n : ℕ} (c : Fin (n + 2) → X)
     (γ : ∀ i : Fin (n + 1), Path (c i.castSucc) (c i.succ)) (hγ : ∀ i, Injective (γ i))
     (hmeet : ∀ i j : Fin (n + 1), i < j →
@@ -301,9 +306,9 @@ theorem exists_injective_path_of_chain {n : ℕ} (c : Fin (n + 2) → X)
 
 end Path
 
-/-- **A copy of the unit interval is an arc.** A subset `A` homeomorphic to the unit interval is
-the range of an injective path between the points corresponding to `0` and `1`, namely
-`t ↦ e.symm t`. No separation hypothesis is needed. -/
+/-- *A copy of the unit interval is an arc.* A subset {lean}`A` homeomorphic to the unit interval is
+the range of an injective path between the points corresponding to $`0` and $`1`, namely
+{lean}`fun t ↦ (e.symm t : X)`. No separation hypothesis is needed. -/
 theorem Homeomorph.exists_injective_path_range_eq {X : Type*} [TopologicalSpace X] {A : Set X}
     (e : A ≃ₜ unitInterval) :
     ∃ γ : Path (e.symm 0 : X) (e.symm 1), Injective γ ∧ range γ = A :=

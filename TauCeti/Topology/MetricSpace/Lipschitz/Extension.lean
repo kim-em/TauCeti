@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Range-preserving real Lipschitz extension
 
-`LipschitzOnWith.extend_real_mem_Icc` extends real Lipschitz data on an arbitrary subset
+{forward}`LipschitzOnWith.extend_real_mem_Icc` extends real Lipschitz data on an arbitrary subset
 while retaining prescribed lower and upper bounds. It applies to empty subsets and singleton
 target intervals as well. This is useful before mollification, since truncation of an extension
 does not increase its Lipschitz constant.
 
-The construction uses Mathlib's McShane extension `LipschitzOnWith.extend_real`, followed
+The construction uses Mathlib's McShane extension {name}`LipschitzOnWith.extend_real`, followed
 by projection onto the target interval.
 -/
 

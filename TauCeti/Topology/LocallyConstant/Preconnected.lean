@@ -10,30 +10,34 @@ public import Mathlib.Topology.Connected.Clopen
 
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant functions on a preconnected set
 
-A function that is locally constant along a preconnected set takes the same value everywhere on
-it. Mathlib's `IsLocallyConstant.apply_eq_of_preconnectedSpace` says this for a locally constant
-function on a preconnected *space*; the statement below is the relative form, for a preconnected
-subset `s` of an ambient space, with local constancy expressed by the `𝓝[s]` neighbourhood filter
-rather than by passing to the subtype.
+A function that is locally constant along a preconnected set takes the same value everywhere on it.
+Mathlib's
+{name (scope := "Mathlib.Topology.LocallyConstant.Basic")}`IsLocallyConstant.apply_eq_of_preconnectedSpace`
+says this for a locally constant function on a preconnected _space_; the statement below is the
+relative form, for a preconnected subset $`s` of an ambient space, with local constancy expressed by
+the $`\mathcal{N}[s]` neighbourhood filter rather than by passing to the subtype.
 
 ## Main declarations
 
-* `IsPreconnected.apply_eq_of_eventually_eq`: a function whose value is locally constant along a
-  preconnected set is constant along it.
-* `Dense.rel_of_forall_mem_nhds`: on a preconnected space, a transitive relation that holds
+* {forward}`IsPreconnected.apply_eq_of_eventually_eq`: a function whose value is locally constant
+  along a preconnected set is constant along it.
+* {forward}`Dense.rel_of_forall_mem_nhds`: on a preconnected space, a transitive relation that holds
   between the values of a function at the points of a dense set near every point holds between
   its values at any two points of the dense set.
-* `TauCeti.apply_eq_of_forall_sub_lt`: a function on `[a, b] ⊆ ℝ` that agrees at the ends of every
-  short subinterval agrees at `a` and `b`.
+* {forward}`TauCeti.apply_eq_of_forall_sub_lt`: a function on $`[a, b] \subseteq \mathbb{R}` that
+  agrees at the ends of every short subinterval agrees at $`a` and $`b`.
 
-The example at the end of the file spells the statement out on the interval `[0, 1] ⊆ ℝ`, where it
-says that a map into a discrete space continuous on `[0, 1]` cannot take two different values
-there. That is the obstruction to extending a discrete-valued map off a closed subspace of a
-space that is not totally disconnected.
+The example at the end of the file spells the statement out on the interval
+$`[0, 1] \subseteq \mathbb{R}`, where it says that a map into a discrete space continuous on
+$`[0, 1]` cannot take two different values there. That is the obstruction to extending a
+discrete-valued map off a closed subspace of a space that is not totally disconnected.
 -/
 
 public section
@@ -46,8 +50,10 @@ variable {X : Type*} [TopologicalSpace X] {s : Set X}
 
 /-- A function that is locally constant along a preconnected set is constant along it.
 
-This is `IsLocallyConstant.apply_eq_of_preconnectedSpace` transported to the subspace `s`, and
-the special case of `IsPreconnected.induction₂` for the relation `f y = f x`. -/
+This is
+{name (scope := "Mathlib.Topology.LocallyConstant.Basic")}`IsLocallyConstant.apply_eq_of_preconnectedSpace`
+transported to the subspace {lean}`s`, and the special case of {name}`IsPreconnected.induction₂` for
+the relation {lean}`fun (x y : X) => f y = f x`. -/
 theorem apply_eq_of_eventually_eq {Y : Type*} {f : X → Y} (hs : IsPreconnected s)
     (hf : ∀ t ∈ s, ∀ᶠ u in 𝓝[s] t, f u = f t) {a b : X} (ha : a ∈ s) (hb : b ∈ s) :
     f a = f b :=
@@ -60,15 +66,17 @@ namespace Dense
 
 variable {X Y : Type*} [TopologicalSpace X] {S : Set X}
 
-/-- **A relation that holds locally on a dense set holds globally on a preconnected space.** Let
-`S` be dense in a preconnected space `X`, `r` a transitive relation and `f : X → Y`. Suppose that
-every point of `X`, whether or not it lies in `S`, has a neighbourhood `W` such that
-`r (f y) (f z)` for all `y, z ∈ S ∩ W`. Then `r (f a) (f b)` for all `a, b ∈ S`.
+/-- *A relation that holds locally on a dense set holds globally on a preconnected space.* Let
+{lean}`S` be dense in a preconnected space {lean}`X`, {lean}`r` a transitive relation and
+$`f : X \to Y`. Suppose that every point of {lean}`X`, whether or not it lies in {lean}`S`, has a
+neighbourhood $`W` such that $`r(f(y), f(z))` for all $`y, z \in S \cap W`. Then
+{lean}`r (f a) (f b)` for all $`a, b \in S`.
 
-Typically `S` is a dense set of regular parameters, on which `f` is defined by a construction
-that does not extend to the other parameters, and the hypothesis at a point outside `S` compares
-the regular parameters on the two sides of an event. Density cannot be dropped: on `[0, 1]` with
-`S = {0, 1}`, the hypothesis for equality holds near every point for every `f`. -/
+Typically {lean}`S` is a dense set of regular parameters, on which {lean}`f` is defined by a
+construction that does not extend to the other parameters, and the hypothesis at a point outside
+{lean}`S` compares the regular parameters on the two sides of an event. Density cannot be dropped:
+on $`[0, 1]` with $`S = \{0, 1\}`, the hypothesis for equality holds near every point for every
+{lean}`f`. -/
 theorem rel_of_forall_mem_nhds [PreconnectedSpace X] (hS : Dense S) {r : Y → Y → Prop}
     [IsTrans Y r] {f : X → Y} (h : ∀ x, ∃ W ∈ 𝓝 x, ∀ y ∈ S ∩ W, ∀ z ∈ S ∩ W, r (f y) (f z))
     {a b : X} (ha : a ∈ S) (hb : b ∈ S) : r (f a) (f b) := by
@@ -89,9 +97,10 @@ end Dense
 
 namespace TauCeti
 
-/-- A function that takes the same value at the two ends of every subinterval of `[a, b] ⊆ ℝ` of
-length less than a fixed `δ > 0` takes the same value at `a` and at `b`. This is the gluing step
-for a quantity that is known to be unchanged across short subintervals. -/
+/-- A function that takes the same value at the two ends of every subinterval of
+$`[a, b] \subseteq \mathbb{R}` of length less than a fixed $`\delta > 0` takes the same value at
+{lean}`a` and at {lean}`b`. This is the gluing step for a quantity that is known to be unchanged
+across short subintervals. -/
 theorem apply_eq_of_forall_sub_lt {Y : Type*} {f : ℝ → Y} {a b δ : ℝ} (hab : a ≤ b)
     (hδ : 0 < δ) (hf : ∀ ⦃p q⦄, a ≤ p → p ≤ q → q ≤ b → q - p < δ → f p = f q) : f a = f b := by
   refine isPreconnected_Icc.apply_eq_of_eventually_eq (fun t ht ↦ ?_) (Set.left_mem_Icc.2 hab)

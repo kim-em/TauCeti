@@ -11,15 +11,17 @@ public import TauCeti.Topology.JordanCurve.Separation
 public import TauCeti.Topology.JordanCurve.SmallArc
 public import TauCeti.Topology.JordanCurve.Subcontinuum
 
+set_option doc.verso true
+
 /-!
 # Jordan curves
 
-This module re-exports the Jordan-curve API: the predicate `TauCeti.IsJordanCurve` together with
-its transfer lemmas (`TauCeti.Topology.JordanCurve.Basic`), the criterion recognizing the range of
-a simple closed path as a Jordan curve (`TauCeti.Topology.JordanCurve.Path`), the cutting of a
-Jordan curve at one or two of its points (`TauCeti.Topology.JordanCurve.Separation`), the fact that
-two nearby points cut off an arc of small diameter (`TauCeti.Topology.JordanCurve.SmallArc`), and
-the classification of the compact connected subsets of a curve
-(`TauCeti.Topology.JordanCurve.Subcontinuum`). It declares
-nothing of its own.
+This module re-exports the Jordan-curve API: the predicate {name}`TauCeti.IsJordanCurve` together
+with its transfer lemmas ({module}`TauCeti.Topology.JordanCurve.Basic`), the criterion recognizing
+the range of a simple closed path as a Jordan curve ({module}`TauCeti.Topology.JordanCurve.Path`),
+the cutting of a Jordan curve at one or two of its points
+({module}`TauCeti.Topology.JordanCurve.Separation`), the fact that two nearby points cut off an arc
+of small diameter ({module}`TauCeti.Topology.JordanCurve.SmallArc`), and the classification of the
+compact connected subsets of a curve ({module}`TauCeti.Topology.JordanCurve.Subcontinuum`). It
+declares nothing of its own.
 -/

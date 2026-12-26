@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 public import Mathlib.Topology.Order.MonotoneConvergence
 
+set_option doc.verso true
+
 /-!
 # Homogeneous distance limits along minimizing rays
 
@@ -22,7 +24,7 @@ of positive radial multiples. The cosine rule gives homogeneous rescaled distanc
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 and Appendix G.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 and Appendix G.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -34,8 +36,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The cosine of the Euclidean comparison angle for radii `a` and `b` and opposite side
-`dist (γ a) (η b)`. -/
+/-- The cosine of the Euclidean comparison angle for radii {lean}`a` and {lean}`b` and opposite side
+{lean}`dist (γ a) (η b)`. -/
 def segmentComparisonCosine {X : Type*} [PseudoMetricSpace X] (γ η : ℝ → X) (a b : ℝ) : ℝ :=
   (a ^ 2 + b ^ 2 - dist (γ a) (η b) ^ 2) / (2 * a * b)
 

@@ -7,50 +7,58 @@ module
 
 public import TauCeti.Topology.PartitionOfUnity.Basic
 import TauCeti.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-subset gaps of a partition of unity and their countable recolouring
 
-Let `ρ` be a partition of unity with weights `(ρ i)_{i ∈ ι}`, where `ι` may be uncountable. For a
-finite set `E` of indices, the *gap* of `E` at `x` is
-`ρ.gap E x = max 0 (min_{i ∈ E} ρ i x - sup_{i ∉ E} ρ i x)`,
-with the supremum of an empty family read as `0`; the gap of `∅` is `0`.
+Let $`\rho` be a partition of unity with weights $`(\rho i)_{i \in \iota}`, where $`\iota` may be
+uncountable. For a finite set $`E` of indices, the _gap_ of $`E` at $`x` is
+$`\operatorname{gap}_\rho(E, x) = \max(0, \min_{i \in E} \rho_i(x) - \sup_{i \notin E} \rho_i(x))`,
+with the supremum of an empty family read as $`0`; the gap of $`\emptyset` is $`0`.
 
-A positive gap at `x` means that `E` is a strict top segment of the weights at `x`: every weight
-in `E` is positive and strictly exceeds every weight outside `E`. Consequently the sets with a
+A positive gap at $`x` means that $`E` is a strict top segment of the weights at $`x`: every weight
+in $`E` is positive and strictly exceeds every weight outside $`E`. Consequently the sets with a
 positive gap at a point form a chain, so at most one of them has any prescribed cardinality.
-Informally, if the positive weights at `x` are listed with multiplicity as `a₁ ≥ ⋯ ≥ aₘ > 0` and
-`aₘ₊₁ = 0`, the set of the first `n` indices has gap `aₙ - aₙ₊₁`, and ties give gap zero. The
-basic identity is that the gaps of the sets containing a fixed index `j` add up to `ρ j x`;
-summing over `j` gives `∑ᶠ E, #E * ρ.gap E x = ∑ᶠ i, ρ i x`.
+Informally, if the positive weights at $`x` are listed with multiplicity as
+$`a_1 \ge \cdots \ge a_m > 0` and $`a_{m+1} = 0`, the set of the first $`n` indices has gap
+$`a_n - a_{n+1}`, and ties give gap zero. The basic identity is that the gaps of the sets containing
+a fixed index $`j` add up to $`\rho j x`; summing over $`j` gives
+$`\sum_E \#E \cdot \operatorname{gap}_\rho(E, x) = \sum_i \rho_i(x)` (finite sums).
 
-Each gap is continuous: near any point only finitely many weights are nonzero, and there the gap
-is a finite expression in continuous functions. Grouping the gaps by cardinality, the functions
-`n * ∑ᶠ_{#E = n} ρ.gap E` form a partition of unity indexed by `ℕ`, on the same set as `ρ`. Thus
-any partition of unity, indexed by an arbitrary type, gives a countable one, and wherever the
-`n`-th new weight is positive it is carried by a single set `E` of size `n` all of whose original
-weights are positive. When `ρ` is subordinate to a cover `U`, this means that `x ∈ U i` for all
-`i ∈ E`.
+Each gap is continuous: near any point only finitely many weights are nonzero, and there the gap is
+a finite expression in continuous functions. Grouping the gaps by cardinality, the functions
+$`n \cdot \sum_{\#E = n} \operatorname{gap}_\rho(E)` form a partition of unity indexed by
+$`\mathbb{N}`, on the same set as $`\rho`. Thus any partition of unity, indexed by an arbitrary
+type, gives a countable one, and wherever the $`n`-th new weight is positive it is carried by a
+single set $`E` of size $`n` all of whose original weights are positive. When $`\rho` is subordinate
+to a cover $`U`, this means that $`x \in U i` for all $`i \in E`.
 
 This is the countable colouring used to build classifying maps of numerable bundles into
-Grassmannians of `ℕ →₀ 𝕜`: on the region where a set `E` of size `n` has positive gap, a chart
-of any index in `E` provides a local frame, and the `n`-th colour weights these frames. The
-positivity sets of the gaps are the open sets used in the proof of Lemma 5.9 of Milnor–Stasheff,
-*Characteristic classes*, to refine a locally finite trivializing cover to a countable one.
+Grassmannians of the finitely supported functions from $`\mathbb{N}` to $`\Bbbk`: on the region
+where a set $`E` of size $`n` has positive gap, a chart of any index in $`E` provides a local frame,
+and the $`n`-th colour weights these frames. The positivity sets of the gaps are the open sets used
+in the proof of Lemma 5.9 of Milnor–Stasheff, _Characteristic classes_, to refine a locally finite
+trivializing cover to a countable one.
 
 ## Main definitions and results
 
-* `PartitionOfUnity.gap`: the gap of a finite set of indices.
-* `PartitionOfUnity.continuous_gap`: each gap is continuous.
-* `PartitionOfUnity.gap_pos_iff`: `E` has positive gap exactly when it is a nonempty strict top
-  segment of positive weights.
-* `PartitionOfUnity.eq_of_gap_pos_of_card_eq`: two sets of equal size with positive gaps at the
-  same point coincide.
-* `PartitionOfUnity.finsum_mem_gap`: the gaps of the sets containing `j` sum to `ρ j x`.
-* `PartitionOfUnity.finsum_card_mul_gap`: `∑ᶠ E, #E * ρ.gap E x = ∑ᶠ i, ρ i x`.
-* `PartitionOfUnity.gapPartition`: the partition of unity indexed by `ℕ` grouping gaps by size.
-* `PartitionOfUnity.gapPartition_card_eq`: where `E` has positive gap, the colour of size `#E`
-  is `#E * ρ.gap E x`.
+* {forward}`PartitionOfUnity.gap`: the gap of a finite set of indices.
+* {forward}`PartitionOfUnity.continuous_gap`: each gap is continuous.
+* {forward}`PartitionOfUnity.gap_pos_iff`: $`E` has positive gap exactly when it is a nonempty
+  strict top segment of positive weights.
+* {forward}`PartitionOfUnity.eq_of_gap_pos_of_card_eq`: two sets of equal size with positive gaps at
+  the same point coincide.
+* {forward}`PartitionOfUnity.finsum_mem_gap`: the gaps of the sets containing $`j` sum to
+  $`\rho j x`.
+* {forward}`PartitionOfUnity.finsum_card_mul_gap`:
+  $`\sum_E \#E \cdot \operatorname{gap}_\rho(E, x) = \sum_i \rho_i(x)` (finite sums).
+* {forward}`PartitionOfUnity.gapPartition`: the partition of unity indexed by $`\mathbb{N}` grouping
+  gaps by size.
+* {forward}`PartitionOfUnity.gapPartition_card_eq`: where $`E` has positive gap, the colour of size
+  $`\#E` is $`\#E \cdot \operatorname{gap}_\rho(E, x)`.
 -/
 
 public section
@@ -61,13 +69,13 @@ namespace PartitionOfUnity
 
 variable {ι X : Type*} [TopologicalSpace X] {s : Set X} (ρ : PartitionOfUnity ι X s)
 
-/-- The gap of a finite set `E` of indices of a partition of unity at `x`: the excess of the
-smallest weight in `E` over the largest weight outside `E`, truncated below at `0`. The supremum
-over an empty complement is `0`, and the gap of `∅` is `0`. -/
+/-- The gap of a finite set {lean}`E` of indices of a partition of unity at {lean}`x`: the excess of
+the smallest weight in {lean}`E` over the largest weight outside {lean}`E`, truncated below at $`0`.
+The supremum over an empty complement is $`0`, and the gap of $`\emptyset` is $`0`. -/
 noncomputable def gap (E : Finset ι) (x : X) : ℝ :=
   max 0 ((⨅ i : E, ρ i x) - ⨆ i : {i // i ∉ E}, ρ i x)
 
-/-- The defining equation of `PartitionOfUnity.gap`. -/
+/-- The defining equation of {name}`PartitionOfUnity.gap`. -/
 theorem gap_def (E : Finset ι) (x : X) :
     ρ.gap E x = max 0 ((⨅ i : E, ρ i x) - ⨆ i : {i // i ∉ E}, ρ i x) :=
   (rfl)
@@ -110,8 +118,8 @@ private theorem iSup_compl_eq_zero {E : Finset ι} {x : X} (h : ∀ i ∉ E, ρ 
     ⨆ i : {i // i ∉ E}, ρ i x = 0 :=
   le_antisymm (Real.iSup_le (fun i ↦ (h i i.property).le) le_rfl) (iSup_compl_nonneg E x)
 
-/-- Where all weights outside a finite set `I` vanish, the supremum over the complement of `E`
-is the supremum over the finite set `I \ E`. -/
+/-- Where all weights outside a finite set {lean}`I` vanish, the supremum over the complement of
+{lean}`E` is the supremum over the finite set {lean}`I \ E`. -/
 private theorem iSup_compl_eq_iSup_sdiff [DecidableEq ι] {I E : Finset ι} {x : X}
     (hI : support (ρ · x) ⊆ I) :
     ⨆ i : {i // i ∉ E}, ρ i x = ⨆ i : (I \ E : Finset ι), ρ i x := by
@@ -132,18 +140,20 @@ private theorem iSup_lt_iInf_of_gap_pos {E : Finset ι} {x : X} (h : 0 < ρ.gap 
   rw [gap, lt_max_iff] at h
   exact sub_pos.1 (h.resolve_left (lt_irrefl 0))
 
-/-- If `E` has positive gap at `x`, every weight in `E` strictly exceeds every weight outside
-`E`. -/
+/-- If {lean}`E` has positive gap at {lean}`x`, every weight in {lean}`E` strictly exceeds every
+weight outside {lean}`E`. -/
 theorem lt_of_gap_pos {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) {i j : ι} (hi : i ∈ E)
     (hj : j ∉ E) : ρ j x < ρ i x :=
   (le_iSup_compl hj x).trans_lt <| (iSup_lt_iInf_of_gap_pos h).trans_le (iInf_le_of_mem hi x)
 
-/-- If `E` has positive gap at `x`, every weight in `E` is positive at `x`. -/
+/-- If {lean}`E` has positive gap at {lean}`x`, every weight in {lean}`E` is positive at {lean}`x`.
+-/
 theorem pos_of_gap_pos {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) {i : ι} (hi : i ∈ E) :
     0 < ρ i x :=
   (iSup_compl_nonneg E x).trans_lt <| (iSup_lt_iInf_of_gap_pos h).trans_le (iInf_le_of_mem hi x)
 
-/-- A set with positive gap at `x` consists of indices whose weights are nonzero at `x`. -/
+/-- A set with positive gap at {lean}`x` consists of indices whose weights are nonzero at {lean}`x`.
+-/
 theorem subset_finsupport_of_gap_pos {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) :
     E ⊆ ρ.finsupport x := fun _ hi ↦
   (ρ.mem_finsupport x).2 (pos_of_gap_pos h hi).ne'
@@ -152,8 +162,8 @@ theorem subset_finsupport_of_gap_pos {E : Finset ι} {x : X} (h : 0 < ρ.gap E x
 theorem gap_pos_iff_ne_zero {E : Finset ι} {x : X} : 0 < ρ.gap E x ↔ ρ.gap E x ≠ 0 :=
   (ρ.gap_nonneg E x).lt_iff_ne'
 
-/-- A set with positive gap at `x` contains every index whose weight at `x` is at least the
-weight of one of its members. -/
+/-- A set with positive gap at {lean}`x` contains every index whose weight at {lean}`x` is at least
+the weight of one of its members. -/
 theorem mem_of_gap_pos_of_le {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) {i j : ι} (hj : j ∈ E)
     (hji : ρ j x ≤ ρ i x) : i ∈ E := by
   by_contra hi
@@ -163,8 +173,8 @@ theorem mem_of_gap_pos_of_le {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) {i j :
 theorem gap_empty (x : X) : ρ.gap ∅ x = 0 := by
   rw [gap, Real.iInf_of_isEmpty, zero_sub, max_eq_left (neg_nonpos.2 (iSup_compl_nonneg _ x))]
 
-/-- A finite set has positive gap at `x` exactly when it is nonempty, its weights at `x` are
-positive, and they strictly exceed every weight outside it. -/
+/-- A finite set has positive gap at {lean}`x` exactly when it is nonempty, its weights at {lean}`x`
+are positive, and they strictly exceed every weight outside it. -/
 theorem gap_pos_iff {E : Finset ι} {x : X} :
     0 < ρ.gap E x ↔ E.Nonempty ∧ (∀ i ∈ E, 0 < ρ i x) ∧ ∀ i ∈ E, ∀ j ∉ E, ρ j x < ρ i x := by
   classical
@@ -199,16 +209,16 @@ theorem eq_of_gap_pos_of_card_eq {E F : Finset ι} {x : X} (hE : 0 < ρ.gap E x)
   · exact Finset.eq_of_subset_of_card_le h hcard.ge
   · exact (Finset.eq_of_subset_of_card_le h hcard.le).symm
 
-/-- If `ρ` is subordinate to `U` and `E` has positive gap at `x`, then `x` lies in `U i` for
-every `i ∈ E`. -/
+/-- If {lean}`ρ` is subordinate to {lean}`U` and {lean}`E` has positive gap at {lean}`x`, then
+{lean}`x` lies in {lean}`U i` for every $`i \in E`. -/
 theorem IsSubordinate.mem_of_gap_pos {U : ι → Set X} (hU : ρ.IsSubordinate U) {E : Finset ι}
     {x : X} (h : 0 < ρ.gap E x) {i : ι} (hi : i ∈ E) : x ∈ U i :=
   hU.setOf_pos_subset i (pos_of_gap_pos h hi)
 
 /-! ### Continuity -/
 
-/-- Near a point where all weights outside `I` vanish, the gap is a finite expression in the
-weights indexed by `I`. -/
+/-- Near a point where all weights outside {lean}`I` vanish, the gap is a finite expression in the
+weights indexed by {lean}`I`. -/
 private theorem gap_eq_of_support_subset [DecidableEq ι] {I : Finset ι} (E : Finset ι) {x : X}
     (hI : support (ρ · x) ⊆ I) :
     ρ.gap E x = max 0 ((⨅ i : E, ρ i x) - ⨆ i : (I \ E : Finset ι), ρ i x) := by
@@ -227,7 +237,8 @@ theorem continuous_gap (E : Finset ι) : Continuous (ρ.gap E) := by
 
 /-! ### The gap identities -/
 
-/-- Pointwise, the gap is supported on subsets of a finite set `I` carrying all nonzero weights. -/
+/-- Pointwise, the gap is supported on subsets of a finite set {lean}`I` carrying all nonzero
+weights. -/
 private theorem support_gap_subset {I : Finset ι} {x : X}
     (hI : support (ρ · x) ⊆ I) : support (ρ.gap · x) ⊆ I.powerset := fun _ hE ↦
   Finset.mem_coe.2 <| Finset.mem_powerset.2 fun _ hi ↦
@@ -239,16 +250,17 @@ theorem finite_support_gap (x : X) : (support (ρ.gap · x)).Finite := by
   exact (ρ.finsupport x).powerset.finite_toSet.subset
     (support_gap_subset (ρ.coe_finsupport x).superset)
 
-/-! The identity `finsum_mem_gap` is proved on the finite support `T` of the weights at `x`, by
-strong induction on the number of weights in `T` strictly below `ρ j x`. If there are none, only
-`T` itself contributes. Otherwise, if `k` carries the largest weight below `ρ j x`, the sets
-containing `j` with positive gap are the up-set of `j`, with gap `ρ j x - ρ k x`, and the sets
-containing `k` with positive gap. -/
+/-! The identity {forward}`finsum_mem_gap` is proved on the finite support $`T` of the weights at
+$`x`, by strong induction on the number of weights in $`T` strictly below $`\rho j x`. If there are
+none, only $`T` itself contributes. Otherwise, if $`k` carries the largest weight below $`\rho j x`,
+the sets containing $`j` with positive gap are the up-set of $`j`, with gap $`\rho j x - \rho k x`,
+and the sets containing $`k` with positive gap. -/
 
 private theorem notMem_finsupport_iff {x : X} {i : ι} : i ∉ ρ.finsupport x ↔ ρ i x = 0 := by
   simp
 
-/-- The base case: if `ρ j x` is the smallest nonzero weight, only the full support contributes. -/
+/-- The base case: if {lean}`ρ j x` is the smallest nonzero weight, only the full support
+contributes. -/
 private theorem sum_gap_filter_mem_of_forall_le [DecidableEq ι] {x : X} {j : ι}
     (hj : j ∈ ρ.finsupport x) (hmin : ∀ i ∈ ρ.finsupport x, ρ j x ≤ ρ i x) :
     ∑ E ∈ (ρ.finsupport x).powerset.filter (j ∈ ·), ρ.gap E x = ρ j x := by
@@ -264,8 +276,8 @@ private theorem sum_gap_filter_mem_of_forall_le [DecidableEq ι] {x : X} {j : ι
   exact hET (Finset.Subset.antisymm (Finset.mem_powerset.1 hET') fun i hi ↦
     mem_of_gap_pos_of_le (gap_pos_iff_ne_zero.2 hne) hjE (hmin i hi))
 
-/-- The inductive step: if `k` carries the largest nonzero weight strictly below `ρ j x`, the sum
-for `j` exceeds the sum for `k` by `ρ j x - ρ k x`. -/
+/-- The inductive step: if {lean}`k` carries the largest nonzero weight strictly below
+{lean}`ρ j x`, the sum for {lean}`j` exceeds the sum for {lean}`k` by {lean}`ρ j x - ρ k x`. -/
 private theorem sum_gap_filter_mem_eq [DecidableEq ι] {x : X} {j k : ι}
     (hj : j ∈ ρ.finsupport x) (hkj : ρ k x < ρ j x)
     (hmax : ∀ i ∈ ρ.finsupport x, ρ i x < ρ j x → ρ i x ≤ ρ k x) :
@@ -306,7 +318,7 @@ private theorem sum_gap_filter_mem_eq [DecidableEq ι] {x : X} {j k : ι}
   rw [← Finset.sum_filter_ne_zero, hfilter, Finset.sum_insert hUnot, Finset.sum_filter_ne_zero,
     hgapU]
 
-/-- The finite form of `finsum_mem_gap`, summing over subsets of the finite support. -/
+/-- The finite form of {forward}`finsum_mem_gap`, summing over subsets of the finite support. -/
 private theorem sum_gap_filter_mem [DecidableEq ι] (x : X) (j : ι) :
     ∑ E ∈ (ρ.finsupport x).powerset.filter (j ∈ ·), ρ.gap E x = ρ j x := by
   set T := ρ.finsupport x
@@ -332,7 +344,8 @@ private theorem sum_gap_filter_mem [DecidableEq ι] (x : X) (j : ι) :
   rw [sum_gap_filter_mem_eq hjT hkj fun i hi hij ↦ hkmax i (Finset.mem_filter.2 ⟨hi, hij⟩),
     ih _ hcard k hkT rfl, sub_add_cancel]
 
-/-- The gaps of the finite sets containing a fixed index `j` sum to the weight `ρ j x`. -/
+/-- The gaps of the finite sets containing a fixed index {lean}`j` sum to the weight {lean}`ρ j x`.
+-/
 theorem finsum_mem_gap (x : X) (j : ι) : ∑ᶠ (E : Finset ι) (_ : j ∈ E), ρ.gap E x = ρ j x := by
   classical
   rw [← sum_gap_filter_mem x j]
@@ -343,7 +356,8 @@ theorem finsum_mem_gap (x : X) (j : ι) : ∑ᶠ (E : Finset ι) (_ : j ∈ E), 
   exact ⟨fun ⟨hjE, hne⟩ ↦ ⟨⟨subset_finsupport_of_gap_pos (gap_pos_iff_ne_zero.2 hne), hjE⟩, hne⟩,
     fun ⟨⟨_, hjE⟩, hne⟩ ↦ ⟨hjE, hne⟩⟩
 
-/-- The finite form of `finsum_card_mul_gap`, summing over subsets of the finite support. -/
+/-- The finite form of {forward}`finsum_card_mul_gap`, summing over subsets of the finite support.
+-/
 private theorem sum_card_mul_gap (x : X) :
     ∑ E ∈ (ρ.finsupport x).powerset, (E.card : ℝ) * ρ.gap E x =
       ∑ i ∈ ρ.finsupport x, ρ i x := by
@@ -412,11 +426,12 @@ private theorem finsum_card_mul_finsum_gap (x : X) :
   rw [Finset.mul_sum, ← Finset.powersetCard_eq_filter]
   exact Finset.sum_congr rfl fun E hE ↦ by rw [(Finset.mem_powersetCard.1 hE).2]
 
-/-- The countable partition of unity obtained from a partition of unity `ρ` by grouping its gaps
-by cardinality: its `n`-th weight is `n * ∑ᶠ_{#E = n} ρ.gap E`. The `0`-th weight vanishes. It is
-a partition of unity on the same set as `ρ`, whatever the cardinality of the index type of `ρ`.
-At each point at most one set of size `n` has positive gap (`eq_of_gap_pos_of_card_eq`), so where
-the `n`-th weight is positive it is carried by a single set; see `gapPartition_card_eq`. -/
+/-- The countable partition of unity obtained from a partition of unity {lean}`ρ` by grouping its
+gaps by cardinality: its $`n`-th weight is $`n \cdot \sum_{\#E = n} \operatorname{gap}_\rho(E)`. The
+$`0`-th weight vanishes. It is a partition of unity on the same set as {lean}`ρ`, whatever the
+cardinality of the index type of {lean}`ρ`. At each point at most one set of size $`n` has positive
+gap ({name}`eq_of_gap_pos_of_card_eq`), so where the $`n`-th weight is positive it is carried by a
+single set; see {forward}`gapPartition_card_eq`. -/
 noncomputable def gapPartition : PartitionOfUnity ℕ X s where
   toFun n := ⟨fun x ↦ (n : ℝ) * ∑ᶠ (E : Finset ι) (_ : E.card = n), ρ.gap E x,
     continuous_card_mul_finsum_gap n⟩
@@ -447,8 +462,8 @@ theorem gapPartition_apply (n : ℕ) (x : X) :
 theorem gapPartition_zero (x : X) : ρ.gapPartition 0 x = 0 := by
   simp [gapPartition_apply]
 
-/-- Where a set `E` has positive gap, the weight of `gapPartition` indexed by its size is carried
-by `E` alone. -/
+/-- Where a set {lean}`E` has positive gap, the weight of {name}`gapPartition` indexed by its size
+is carried by {lean}`E` alone. -/
 theorem gapPartition_card_eq {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) :
     ρ.gapPartition E.card x = E.card * ρ.gap E x := by
   classical
@@ -460,8 +475,8 @@ theorem gapPartition_card_eq {E : Finset ι} {x : X} (h : 0 < ρ.gap E x) :
   exact hFE (eq_of_gap_pos_of_card_eq (gap_pos_iff_ne_zero.2 hne) h
     (Finset.mem_powersetCard.1 hF).2)
 
-/-- A positive weight of `gapPartition` at `x` is carried by a set of indices of that size with
-positive gap at `x`. -/
+/-- A positive weight of {name}`gapPartition` at {lean}`x` is carried by a set of indices of that
+size with positive gap at {lean}`x`. -/
 theorem exists_gap_pos_of_gapPartition_pos {n : ℕ} {x : X} (h : 0 < ρ.gapPartition n x) :
     ∃ E : Finset ι, E.card = n ∧ 0 < ρ.gap E x := by
   by_contra! hE

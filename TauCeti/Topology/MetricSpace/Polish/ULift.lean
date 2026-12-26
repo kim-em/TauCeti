@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe lifts of Polish spaces
 
-`ULift X` carries the topology induced by `ULift.down`, a closed embedding onto `X`, so it is
-Polish whenever `X` is. This moves a Polish space to a higher
-universe, as when a statement quantifies over Polish spaces of one fixed universe.
+{forward_lean}`ULift X` carries the topology induced by {name}`ULift.down`, a closed embedding onto
+$`X`, so it is Polish whenever $`X` is. This moves a Polish space to a higher universe, as when a
+statement quantifies over Polish spaces of one fixed universe.
 -/
 
 public section

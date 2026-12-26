@@ -8,38 +8,42 @@ module
 public import TauCeti.Topology.LocallyConstant.CompactSupport
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of locally constant functions with compact support
 
-For a topological space `X`, a point `x : X` and an `R`-module `M`, evaluation at `x` is an
-`R`-linear map `C_c^∞(X, M) → M` (`LocallyConstant.compactlySupported.evalₗ R M x`). For `M = R`
-it is the Dirac functional `δ_x` on the test functions `C_c^∞(X, R)`.
+For a topological space $`X`, a point $`x : X` and an $`R`-module $`M`, evaluation at $`x` is an
+$`R`-linear map $`C_c^{\infty}(X, M) \to M`
+({forward}`LocallyConstant.compactlySupported.evalₗ`). For $`M = R` it is the Dirac functional
+$`\delta_x` on the test functions $`C_c^{\infty}(X, R)`.
 
-A functional that vanishes on every test function vanishing at `x` is a multiple of `δ_x`: the
-annihilator of the kernel of `δ_x` is the line `R ∙ δ_x`
-(`LocallyConstant.compactlySupported.dualAnnihilator_ker_evalₗ`). This holds with no hypothesis on
-`X`. When some test function does not vanish at `x`, the indicator of its support, a compact clopen
-set, is a test function equal to `1` at `x`, so `δ_x` is surjective and its kernel is a hyperplane;
-otherwise `δ_x = 0` and its kernel is everything. On an l-space, for instance a nonarchimedean
-local field, the test functions vanishing at `x` are those supported in `X ∖ {x}`, so this
-classifies the distributions supported at a point.
+A functional that vanishes on every test function vanishing at $`x` is a multiple of $`\delta_x`:
+the annihilator of the kernel of $`\delta_x` is the line $`R \cdot \delta_x`
+({forward}`LocallyConstant.compactlySupported.dualAnnihilator_ker_evalₗ`). This holds with no
+hypothesis on $`X`. When some test function does not vanish at $`x`, the indicator of its support, a
+compact clopen set, is a test function equal to $`1` at $`x`, so $`\delta_x` is surjective and its
+kernel is a hyperplane; otherwise $`\delta_x = 0` and its kernel is everything. On an l-space, for
+instance a nonarchimedean local field, the test functions vanishing at $`x` are those supported in
+$`X \setminus \{x\}`, so this classifies the distributions supported at a point.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupported.evalₗ R M x`: evaluation at `x` on `C_c^∞(X, M)`.
+* {forward}`LocallyConstant.compactlySupported.evalₗ`: evaluation at $`x` on $`C_c^{\infty}(X, M)`.
 
 ## Main results
 
-* `LocallyConstant.compactlySupported.exists_evalₗ_eq_one`: if some test function does not vanish
-  at `x`, some test function equals `1` at `x`.
-* `LocallyConstant.compactlySupported.dualAnnihilator_ker_evalₗ`: the functionals vanishing on the
-  test functions vanishing at `x` are the multiples of `δ_x`.
+* {forward}`LocallyConstant.compactlySupported.exists_evalₗ_eq_one`: if some test function does not
+  vanish at $`x`, some test function equals $`1` at $`x`.
+* {forward}`LocallyConstant.compactlySupported.dualAnnihilator_ker_evalₗ`: the functionals vanishing
+  on the test functions vanishing at $`x` are the multiples of $`\delta_x`.
 
 ## References
 
-* S. S. Kudla, *Tate's thesis*, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
-  Langlands Program*, §3, p. 113, case (i) of the distributions supported at `0`.
+* S. S. Kudla, _Tate's thesis_, in J. Bernstein and S. Gelbart, eds., *An Introduction to the
+  Langlands Program*, §3, p. 113, case (i) of the distributions supported at $`0`.
 -/
 
 public section
@@ -55,8 +59,8 @@ section Semiring
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R M) in
-/-- **Evaluation at a point** `x`, as an `R`-linear map `C_c^∞(X, M) → M`. For `M = R` it is the
-Dirac functional `δ_x` on the test functions `C_c^∞(X, R)`. -/
+/-- *Evaluation at a point* {lean}`x`, as an {lean}`R`-linear map $`C_c^{\infty}(X, M) \to M`. For
+$`M = R` it is the Dirac functional $`\delta_x` on the test functions $`C_c^{\infty}(X, R)`. -/
 def evalₗ (x : X) : compactlySupported R X M →ₗ[R] M :=
   FunLike.evalLinearMap R (LocallyConstant X M) x ∘ₗ (compactlySupported R X M).subtype
 
@@ -65,8 +69,8 @@ theorem evalₗ_apply (x : X) (f : compactlySupported R X M) :
     evalₗ R M x f = (f : LocallyConstant X M) x :=
   (rfl)
 
-/-- If some scalar test function does not vanish at `x`, then the indicator of its support, a
-compact clopen set, is a test function equal to `1` at `x`. -/
+/-- If some scalar test function does not vanish at {lean}`x`, then the indicator of its support, a
+compact clopen set, is a test function equal to $`1` at {lean}`x`. -/
 theorem exists_evalₗ_eq_one {x : X} {f : compactlySupported R X R} (hf : evalₗ R R x f ≠ 0) :
     ∃ g : compactlySupported R X R, evalₗ R R x g = 1 := by
   have hK := (f : LocallyConstant X R).isClopen_support
@@ -81,9 +85,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **Functionals supported at a point.** A functional on the test functions `C_c^∞(X, R)` vanishes
-on every test function vanishing at `x` exactly when it is a multiple of the Dirac functional
-`δ_x`. -/
+/-- *Functionals supported at a point.* A functional on the test functions $`C_c^{\infty}(X, R)`
+vanishes on every test function vanishing at {lean}`x` exactly when it is a multiple of the Dirac
+functional $`\delta_x`. -/
 theorem dualAnnihilator_ker_evalₗ (x : X) :
     (LinearMap.ker (evalₗ R R x)).dualAnnihilator = R ∙ evalₗ R R x := by
   by_cases h : ∃ f : compactlySupported R X R, evalₗ R R x f ≠ 0

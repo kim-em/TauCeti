@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary extrema on compact sets
@@ -17,22 +20,23 @@ interior local extrema are excluded. On a connected noncompact space, transferri
 frontier upper bound to the whole compact set also gives a maximum on the frontier, assuming
 continuity there.
 
-A sequence of continuous functions on a compact set is uniformly bounded above as soon as each
-point has a neighbourhood on which the functions are eventually bounded above
-(`IsCompact.exists_forall_le_of_eventually_nhds`): finitely many such neighbourhoods cover the set,
-and each of the finitely many earlier functions is bounded on the compact set. Likewise, bounds on
-a subset of a compact set that hold for all large indices extend to all indices
-(`IsCompact.exists_forall_le_of_eventually`). A finite family of
-functions continuous on a compact set has a common upper bound
-(`IsCompact.exists_forall_le_of_finite_continuousOn`).
+A sequence of continuous functions on a compact set is uniformly bounded above as soon as each point
+has a neighbourhood on which the functions are eventually bounded above
+({forward}`IsCompact.exists_forall_le_of_eventually_nhds`): finitely many such neighbourhoods cover
+the set, and each of the finitely many earlier functions is bounded on the compact set. Likewise,
+bounds on a subset of a compact set that hold for all large indices extend to all indices
+({forward}`IsCompact.exists_forall_le_of_eventually`). A finite family of functions continuous on a
+compact set has a common upper bound ({forward}`IsCompact.exists_forall_le_of_finite_continuousOn`).
 
-A function continuous on an open set containing the product `K × S` of two compact sets and
-strictly above `a` on it stays strictly above some `b > a` on a whole tube `U × S` around it
-(`IsCompact.exists_isOpen_forall_lt_of_forall_lt`): a minimum over the compact product separates
-it from `a`, and the tube lemma `generalized_tube_lemma` widens `K` to an open set `U`.
+A function continuous on an open set containing the product $`K \times S` of two compact sets and
+strictly above $`a` on it stays strictly above some $`b > a` on a whole tube $`U \times S` around it
+({forward}`IsCompact.exists_isOpen_forall_lt_of_forall_lt`): a minimum over the compact product
+separates it from $`a`, and the tube lemma {name}`generalized_tube_lemma` widens $`K` to an open set
+$`U`.
 
 A compactly supported function on a linear order without maximum vanishes eventually along
-`atTop` (`HasCompactSupport.eventuallyEq_zero_atTop`), since `atTop ≤ cocompact`.
+{name}`Filter.atTop` ({forward}`HasCompactSupport.eventuallyEq_zero_atTop`), since
+{lean}`∀ {α : Type} [Preorder α] [TopologicalSpace α], (Filter.atTop : Filter α) ≤ Filter.cocompact α`.
 -/
 
 public section
@@ -83,9 +87,10 @@ theorem IsCompact.exists_mem_frontier_isMaxOn_of_le_frontier {X β : Type*} [Top
   obtain ⟨z, hzfr, hzmax⟩ := hfrcompact.exists_isMaxOn hfrne hcont
   exact ⟨z, hzfr, fun y hyK => hbound (fun w hw => hzmax hw) hyK⟩
 
-/-- **Local eventual bounds on a compact set give one bound.** If each `g n` is continuous on the
-compact set `C`, and each point of `C` has a neighbourhood on which the `g n` are eventually
-bounded above by a common bound, then a single bound holds for all `g n` on all of `C`. -/
+/-- *Local eventual bounds on a compact set give one bound.* If each $`g(n)` is continuous on the
+compact set {lean}`C`, and each point of {lean}`C` has a neighbourhood on which the $`g(n)` are
+eventually bounded above by a common bound, then a single bound holds for all $`g(n)` on all of
+{lean}`C`. -/
 theorem IsCompact.exists_forall_le_of_eventually_nhds {X β : Type*} [TopologicalSpace X]
     [LinearOrder β] [TopologicalSpace β] [ClosedIciTopology β] [Nonempty β] {C : Set X}
     (hC : IsCompact C) {g : ℕ → X → β} (hg : ∀ n, ContinuousOn (g n) C)
@@ -105,10 +110,10 @@ theorem IsCompact.exists_forall_le_of_eventually_nhds {X β : Type*} [Topologica
   · obtain ⟨x, hxT, hyx⟩ := mem_iUnion₂.1 (hCT hy)
     exact ((hN n hn x hxT y hyx).trans (hA (mem_image_of_mem _ hxT))).trans (le_max_left _ _)
 
-/-- **Eventual bounds extend to all indices.** If finitely many families `g n i`, `i ∈ s`, of
-functions continuous on a compact set `L` are bounded above on a subset `K ⊆ L` by a common bound
-for all large `n`, then a single bound holds on `K` for every `n`: each of the finitely many earlier
-functions is bounded on `L`. -/
+/-- *Eventual bounds extend to all indices.* If finitely many families $`g(n, i)`, $`i \in s`, of
+functions continuous on a compact set {lean}`L` are bounded above on a subset $`K \subseteq L` by a
+common bound for all large $`n`, then a single bound holds on {lean}`K` for every $`n`: each of the
+finitely many earlier functions is bounded on {lean}`L`. -/
 theorem IsCompact.exists_forall_le_of_eventually {X ι β : Type*} [TopologicalSpace X]
     [LinearOrder β] [TopologicalSpace β] [ClosedIciTopology β] [Nonempty β] {K L : Set X}
     (hL : IsCompact L) (hKL : K ⊆ L) {s : Set ι} (hs : s.Finite) {g : ℕ → ι → X → β}
@@ -133,9 +138,9 @@ theorem IsCompact.exists_forall_le_of_finite_continuousOn {X ι α : Type*} [Top
   obtain ⟨M, hM⟩ := (isCompact_iUnion fun i ↦ hK.image_of_continuousOn (hf i)).bddAbove
   exact ⟨M, fun x hx i ↦ hM (mem_iUnion.2 ⟨i, mem_image_of_mem (f i) hx⟩)⟩
 
-/-- **The tube lemma for a strict lower bound.** If `f` is continuous on an open set `D` and
-`a < f` on `K × S ⊆ D`, for compact `K` and `S`, there are an open set `U ⊇ K` and `b > a` such
-that `b < f (x, s)` for every `x ∈ U` and `s ∈ S`. -/
+/-- *The tube lemma for a strict lower bound.* If {lean}`f` is continuous on an open set {lean}`D`
+and $`a < f` on $`K \times S \subseteq D`, for compact {lean}`K` and {lean}`S`, there are an open
+set $`U \supseteq K` and $`b > a` such that $`b < f(x, s)` for every $`x \in U` and $`s \in S`. -/
 theorem IsCompact.exists_isOpen_forall_lt_of_forall_lt {Y Z α : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] [LinearOrder α] [TopologicalSpace α] [ClosedIicTopology α]
     [DenselyOrdered α] [NoMaxOrder α] {K : Set Y} {S : Set Z} (hK : IsCompact K)
@@ -151,7 +156,7 @@ theorem IsCompact.exists_isOpen_forall_lt_of_forall_lt {Y Z α : Type*} [Topolog
   exact ⟨U, hU, hKU, b, hab, fun x hx s hs ↦ (hUS' (mk_mem_prod hx (hSS' hs))).2⟩
 
 /-- A compactly supported function on a linear order with no maximum vanishes eventually along
-`atTop`. -/
+{name}`atTop`. -/
 theorem HasCompactSupport.eventuallyEq_zero_atTop {α M : Type*} [TopologicalSpace α]
     [LinearOrder α] [ClosedIciTopology α] [NoMaxOrder α] [Zero M] {f : α → M}
     (hf : HasCompactSupport f) : f =ᶠ[atTop] 0 :=

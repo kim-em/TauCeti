@@ -7,50 +7,58 @@ module
 
 public import TauCeti.Topology.MetricSpace.RealTree.Basic
 import TauCeti.GroupTheory.LambdaTree.GromovProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four-point characterization of real trees
 
-A nonempty geodesic metric space is a real tree if and only if it satisfies the four-point
-condition `d(x, y) + d(z, w) ≤ max (d(x, z) + d(y, w)) (d(x, w) + d(y, z))`. Real trees satisfy it
-by `TauCeti.IsRealTree.fourPointCondition`; this file proves the converse. This is the criterion
+A nonempty geodesic metric space is a real tree if and only if it satisfies the four-point condition
+$`d(x, y) + d(z, w) \le \max (d(x, z) + d(y, w)) (d(x, w) + d(y, z))`. Real trees satisfy it by
+{name}`TauCeti.IsRealTree.fourPointCondition`; this file proves the converse. This is the criterion
 by which a space given by a distance formula, such as the tree coded by a continuous function, is
 shown to be a real tree: the four-point condition is checked on the formula, and the segments are
 constructed directly.
 
 ## Main results
 
-* `TauCeti.FourPointCondition.eq_of_mem_treeSegment`: under the four-point condition, two points of
-  `treeSegment a b` at the same distance from `a` coincide.
-* `TauCeti.FourPointCondition.range_eq_treeSegment`: under the four-point condition, the range of
-  an isometry from `[0, d(a, b)]` sending `0` to `a` and `d(a, b)` to `b` is `treeSegment a b`.
-* `TauCeti.FourPointCondition.range_eq_treeSegment_of_injective`: in a geodesic space with the
-  four-point condition, every injective path from `a` to `b` has range `treeSegment a b`.
-* `TauCeti.FourPointCondition.isRealTree` and `TauCeti.isRealTree_iff_fourPointCondition`: a
-  nonempty geodesic space is a real tree if and only if it satisfies the four-point condition.
-* `TauCeti.fourPointCondition_real`, `TauCeti.isRealTree_real` and `TauCeti.isRealTree_Icc`: `ℝ`
-  and its nonempty closed intervals are real trees.
+* {forward}`TauCeti.FourPointCondition.eq_of_mem_treeSegment`: under the four-point condition, two
+  points of $`\operatorname{treeSegment}(a, b)` at the same distance from $`a` coincide.
+* {forward}`TauCeti.FourPointCondition.range_eq_treeSegment`: under the four-point condition, the
+  range of an isometry from $`[0, d(a, b)]` sending $`0` to $`a` and $`d(a, b)` to $`b` is
+  $`\operatorname{treeSegment}(a, b)`.
+* {forward}`TauCeti.FourPointCondition.range_eq_treeSegment_of_injective`: in a geodesic space with
+  the four-point condition, every injective path from $`a` to $`b` has range
+  $`\operatorname{treeSegment}(a, b)`.
+* {forward}`TauCeti.FourPointCondition.isRealTree` and
+  {forward}`TauCeti.isRealTree_iff_fourPointCondition`: a nonempty geodesic space is a real tree if
+  and only if it satisfies the four-point condition.
+* {forward}`TauCeti.fourPointCondition_real`, {forward}`TauCeti.isRealTree_real` and
+  {forward}`TauCeti.isRealTree_Icc`: $`\mathbb{R}` and its nonempty closed intervals are real trees.
 
 ## Implementation notes
 
-The four-point condition at `x, y, a, b`, for two points `x, y` of `treeSegment a b` at the same
-distance from `a`, gives `d(x, y) ≤ 0`. This gives the uniqueness of segments and identifies the
-range of each segment with `treeSegment a b`. An injective path `q` from `a` to `b` contains
-`treeSegment a b`, since preconnected sets contain the segments between their points
-(`TauCeti.FourPointCondition.treeSegment_subset_of_isPreconnected`). Conversely, if `q` passed
-through a point `p` off `treeSegment a b`, the point `c` of `treeSegment a b` at distance
-`(p | b)_a` from `a` would lie on `treeSegment a p` and on `treeSegment p b` by the four-point
-condition at `a, b, c, p`, so `q` would pass through `c ≠ p` both before and after `p`.
+The four-point condition at $`x, y, a, b`, for two points $`x, y` of
+$`\operatorname{treeSegment}(a, b)` at the same distance from $`a`, gives $`d(x, y) \le 0`. This
+gives the uniqueness of segments and identifies the range of each segment with
+$`\operatorname{treeSegment}(a, b)`. An injective path $`q` from $`a` to $`b` contains
+$`\operatorname{treeSegment}(a, b)`, since preconnected sets contain the segments between their
+points ({name}`TauCeti.FourPointCondition.treeSegment_subset_of_isPreconnected`). Conversely, if
+$`q` passed through a point $`p` off $`\operatorname{treeSegment}(a, b)`, the point $`c` of
+$`\operatorname{treeSegment}(a, b)` at distance $`(p | b)_a` from $`a` would lie on
+$`\operatorname{treeSegment}(a, p)` and on $`\operatorname{treeSegment}(p, b)` by the four-point
+condition at $`a, b, c, p`, so $`q` would pass through $`c \ne p` both before and after $`p`.
 
 ## References
 
-* I. Kortchemski, *random-trees-lean* v1.0.1, github.com/igor-kortchemski/random-trees-lean,
-  module `BGW.ContinuumTrees.RealTree`, theorem `isRealTree_of_fourPoint`: an earlier
+* I. Kortchemski, _random-trees-lean_ v1.0.1, github.com/igor-kortchemski/random-trees-lean,
+  module BGW.ContinuumTrees.RealTree, theorem isRealTree\_of\_fourPoint: an earlier
   formalization of a four-point criterion for real trees, for complete spaces with midpoints and
-  paths on `[0, 1]`. The converse here assumes a geodesic space instead and follows the references
+  paths on $`[0, 1]`. The converse here assumes a geodesic space instead and follows the references
   below.
-* J.-F. Le Gall, *Random trees and applications*, Probability Surveys 2 (2005), 245–311.
-* J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, Clay
+* J.-F. Le Gall, _Random trees and applications_, Probability Surveys 2 (2005), 245–311.
+* J.-F. Le Gall and G. Miermont, _Scaling limits of random trees and planar maps_, Clay
   Mathematics Proceedings 15 (2012), Remark 3.4.
 * R. Abraham, J.-F. Delmas and P. Hoscheit, *A note on the Gromov-Hausdorff-Prokhorov distance
   between (locally) compact metric measure spaces*, Electron. J. Probab. 18 (2013), equation (7).
@@ -69,8 +77,8 @@ namespace FourPointCondition
 variable (h : FourPointCondition T)
 include h
 
-/-- Under the four-point condition, two points of `treeSegment a b` at the same distance from `a`
-coincide. -/
+/-- Under the four-point condition, two points of {lean}`treeSegment a b` at the same distance from
+{lean}`a` coincide. -/
 theorem eq_of_mem_treeSegment {a b x y : T} (hx : x ∈ treeSegment a b)
     (hy : y ∈ treeSegment a b) (hxy : dist a x = dist a y) : x = y := by
   have h4 := h.dist_add_dist_le_max x y a b
@@ -78,8 +86,8 @@ theorem eq_of_mem_treeSegment {a b x y : T} (hx : x ∈ treeSegment a b)
   rw [← dist_le_zero]
   rcases le_max_iff.1 h4 with h' | h' <;> linarith [dist_comm x a, dist_comm y a]
 
-/-- Under the four-point condition, the range of an isometry `f : [0, d(a, b)] → T` from `a` to
-`b` is `treeSegment a b`. -/
+/-- Under the four-point condition, the range of an isometry $`f : [0, d(a, b)] \to T` from
+{lean}`a` to {lean}`b` is {lean}`treeSegment a b`. -/
 theorem range_eq_treeSegment {a b : T} {f : Icc (0 : ℝ) (dist a b) → T} (hf : Isometry f)
     (hf0 : f ⟨0, left_mem_Icc.2 dist_nonneg⟩ = a)
     (hf1 : f ⟨dist a b, right_mem_Icc.2 dist_nonneg⟩ = b) :
@@ -89,8 +97,8 @@ theorem range_eq_treeSegment {a b : T} {f : Icc (0 : ℝ) (dist a b) → T} (hf 
   exact ⟨s, h.eq_of_mem_treeSegment (hf.range_subset_treeSegment hf0 hf1 (mem_range_self s)) hx
     (hf.dist_apply_of_apply_zero hf0 s)⟩
 
-/-- In a geodesic space with the four-point condition, every injective path from `a` to `b` has
-range `treeSegment a b`. -/
+/-- In a geodesic space with the four-point condition, every injective path from {lean}`a` to
+{lean}`b` has range {lean}`treeSegment a b`. -/
 theorem range_eq_treeSegment_of_injective [IsGeodesicSpace T] {a b : T} (q : Path a b)
     (hq : Function.Injective q) : range q = treeSegment a b := by
   refine Subset.antisymm ?_ (h.treeSegment_subset_of_isPreconnected
@@ -128,7 +136,7 @@ theorem range_eq_treeSegment_of_injective [IsGeodesicSpace T] {a b : T} (q : Pat
   have hs : s₁ = s := le_antisymm hs₁.2 (h₁₂ ▸ hs₂.1)
   exact hcs (hq₁.symm.trans (congrArg q hs))
 
-/-- **The four-point condition gives a real tree.** A nonempty geodesic space satisfying the
+/-- *The four-point condition gives a real tree.* A nonempty geodesic space satisfying the
 four-point condition is a real tree. -/
 theorem isRealTree [Nonempty T] [IsGeodesicSpace T] : IsRealTree T where
   nonempty := ‹_›
@@ -151,7 +159,7 @@ theorem isRealTree [Nonempty T] [IsGeodesicSpace T] : IsRealTree T where
 
 end FourPointCondition
 
-/-- **The four-point characterization of real trees.** A nonempty geodesic space is a real tree
+/-- *The four-point characterization of real trees.* A nonempty geodesic space is a real tree
 if and only if it satisfies the four-point condition. -/
 theorem isRealTree_iff_fourPointCondition [Nonempty T] [IsGeodesicSpace T] :
     IsRealTree T ↔ FourPointCondition T :=
@@ -169,7 +177,7 @@ theorem fourPointCondition_real : FourPointCondition ℝ where
 theorem isRealTree_real : IsRealTree ℝ :=
   fourPointCondition_real.isRealTree
 
-/-- A nonempty closed interval of `ℝ` is a real tree. -/
+/-- A nonempty closed interval of $`\mathbb{R}` is a real tree. -/
 theorem isRealTree_Icc {a b : ℝ} (hab : a ≤ b) : IsRealTree (Icc a b) :=
   isRealTree_real.subtype isPreconnected_Icc (nonempty_Icc.2 hab)
 

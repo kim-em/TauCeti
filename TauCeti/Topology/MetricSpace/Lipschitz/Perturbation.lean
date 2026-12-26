@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FiniteDimensional
 import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso true
+
 /-!
 # Extending small perturbations to ambient homeomorphisms
 
@@ -18,7 +20,7 @@ Lipschitz perturbation of an antilipschitz map with compact image is induced by 
 homeomorphism fixing the complement of any prescribed open neighbourhood of its image.
 
 The construction extends the displacement by zero on the fixed set, then uses Mathlib's
-`ApproximatesLinearOn.exists_homeomorph_extension`. The latter uses the finite-dimensional
+{name}`ApproximatesLinearOn.exists_homeomorph_extension`. The latter uses the finite-dimensional
 Lipschitz extension theorem and the contraction mapping theorem. No smoothness of the
 perturbation is required.
 -/
@@ -32,9 +34,9 @@ namespace LipschitzOnWith
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A sufficiently small Lipschitz displacement on `s` extends to an ambient homeomorphism
-fixing `t`, if its norm is bounded by the same constant times the distance to every point of
-`t`. The sets may intersect; the distance bound forces the displacement to vanish there. -/
+/-- A sufficiently small Lipschitz displacement on {lean}`s` extends to an ambient homeomorphism
+fixing {lean}`t`, if its norm is bounded by the same constant times the distance to every point of
+{lean}`t`. The sets may intersect; the distance bound forces the displacement to vanish there. -/
 theorem exists_homeomorph_eqOn_add_eqOn {u : E → E} {s t : Set E} {c : ℝ≥0}
     (hu : LipschitzOnWith c u s) (hc : lipschitzExtensionConstant E * c < 1)
     (ht : ∀ x ∈ s, ∀ y ∈ t, ‖u x‖ ≤ c * dist x y) :

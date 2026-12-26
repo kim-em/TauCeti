@@ -8,33 +8,36 @@ module
 public import TauCeti.Topology.MetricSpace.Length
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection principle in length spaces
 
-Let `f` be a continuous real function on a geodesic space `X`. A geodesic segment from `x` to `y`
-with `f x` and `f y` of opposite signs crosses the level set `f = 0`, at a point `m` with
-`d(x, m) + d(m, y) = d(x, y)`.
+Let $`f` be a continuous real function on a geodesic space $`X`. A geodesic segment from $`x` to
+$`y` with $`f(x)` and $`f(y)` of opposite signs crosses the level set $`f = 0`, at a point $`m` with
+$`d(x, m) + d(m, y) = d(x, y)`.
 
-More generally, let `X` be a length space and `τ` a `1`-Lipschitz map fixing the level set `f = 0`
-pointwise, as a reflection fixes its mirror. Then `d(p, τ w) ≤ d(p, w)` whenever
-`f p * f w ≤ 0`: apply `τ` to the part of a joining curve after it crosses the mirror, and let
-the curve's length approach the distance. For instance, rotating a point of a surface of revolution
-towards `p` about the axis does not increase its distance to `p`.
+More generally, let $`X` be a length space and $`\tau` a $`1`-Lipschitz map fixing the level set
+$`f = 0` pointwise, as a reflection fixes its mirror. Then $`d(p, \tau w) \le d(p, w)` whenever
+$`f(p) \cdot f(w) \le 0`: apply $`\tau` to the part of a joining curve after it crosses the mirror,
+and let the curve's length approach the distance. For instance, rotating a point of a surface of
+revolution towards $`p` about the axis does not increase its distance to $`p`.
 
 ## Main statements
 
-* `TauCeti.IsCurveJoining.exists_apply_eq_zero`: a continuous joining curve crosses the zero set
-  of a continuous function changing sign along it.
-* `TauCeti.IsGeodesicSegment.exists_apply_eq_zero`: a geodesic segment crosses the zero set of a
-  continuous function changing sign along it, with exact distance additivity at the crossing.
-* `LipschitzWith.edist_apply_le_of_mul_nonpos`: the reflection principle in an extended length
-  space.
-* `LipschitzWith.dist_apply_le_of_mul_nonpos`: the metric form of the reflection principle.
+* {forward}`TauCeti.IsCurveJoining.exists_apply_eq_zero`: a continuous joining curve crosses the
+  zero set of a continuous function changing sign along it.
+* {forward}`TauCeti.IsGeodesicSegment.exists_apply_eq_zero`: a geodesic segment crosses the zero set
+  of a continuous function changing sign along it, with exact distance additivity at the crossing.
+* {forward}`LipschitzWith.edist_apply_le_of_mul_nonpos`: the reflection principle in an extended
+  length space.
+* {forward}`LipschitzWith.dist_apply_le_of_mul_nonpos`: the metric form of the reflection principle.
 
 ## References
 
-* M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Springer (1999),
+* M. R. Bridson, A. Haefliger, _Metric Spaces of Non-Positive Curvature_, Springer (1999),
   Chapter I.1 (geodesic spaces).
 -/
 
@@ -58,9 +61,10 @@ theorem IsCurveJoining.exists_apply_eq_zero [TopologicalSpace X] {γ : ℝ → X
   · exact intermediate_value_Icc' zero_le_one hg ⟨by rwa [h1], by rwa [h0]⟩
   · exact intermediate_value_Icc zero_le_one hg ⟨by rwa [h0], by rwa [h1]⟩
 
-/-- **A geodesic segment crosses the zero set of a function changing sign along it.** If `γ` is a
-geodesic segment from `x` to `y` and `f` is continuous with `f x * f y ≤ 0`, then some point
-`m = γ t` with `t ∈ [0, 1]` has `f m = 0` and `d(x, m) + d(m, y) = d(x, y)`. -/
+/-- *A geodesic segment crosses the zero set of a function changing sign along it.* If {lean}`γ` is
+a geodesic segment from {lean}`x` to {lean}`y` and {lean}`f` is continuous with
+{lean}`f x * f y ≤ 0`, then some point $`m = \gamma t` with $`t \in [0, 1]` has $`f(m) = 0` and
+$`d(x, m) + d(m, y) = d(x, y)`. -/
 theorem IsGeodesicSegment.exists_apply_eq_zero [PseudoMetricSpace X] {γ : ℝ → X} {x y : X}
     (hγ : IsGeodesicSegment γ x y)
     {f : X → ℝ} (hf : Continuous f) (hxy : f x * f y ≤ 0) :
@@ -70,9 +74,9 @@ theorem IsGeodesicSegment.exists_apply_eq_zero [PseudoMetricSpace X] {γ : ℝ �
   rw [hγ.dist_source_apply ht, hγ.dist_apply_target ht]
   ring
 
-/-- **The reflection principle in extended length spaces.** A `1`-Lipschitz map fixing the zero
-set of a continuous real function cannot increase the extended distance from `p` to `w` when
-`f p * f w ≤ 0`. -/
+/-- *The reflection principle in extended length spaces.* A $`1`-Lipschitz map fixing the zero set
+of a continuous real function cannot increase the extended distance from {lean}`p` to {lean}`w` when
+{lean}`f p * f w ≤ 0`. -/
 theorem _root_.LipschitzWith.edist_apply_le_of_mul_nonpos [PseudoEMetricSpace X] [IsLengthSpace X]
     {τ : X → X} (hτ : LipschitzWith 1 τ)
     {f : X → ℝ} (hf : Continuous f) (hfix : ∀ m, f m = 0 → τ m = m) {p w : X}
@@ -93,8 +97,9 @@ theorem _root_.LipschitzWith.edist_apply_le_of_mul_nonpos [PseudoEMetricSpace X]
     _ = eVariationOn γ (Icc 0 1) := by
       simpa only [univ_inter] using eVariationOn.Icc_add_Icc γ ht.1 ht.2 (mem_univ t)
 
-/-- **The reflection principle.** In a length space, a `1`-Lipschitz map fixing the zero set of
-a continuous real function cannot increase the distance from `p` to `w` when `f p * f w ≤ 0`. -/
+/-- *The reflection principle.* In a length space, a $`1`-Lipschitz map fixing the zero set of a
+continuous real function cannot increase the distance from {lean}`p` to {lean}`w` when
+{lean}`f p * f w ≤ 0`. -/
 theorem _root_.LipschitzWith.dist_apply_le_of_mul_nonpos [PseudoMetricSpace X] [IsLengthSpace X]
     {τ : X → X} (hτ : LipschitzWith 1 τ)
     {f : X → ℝ} (hf : Continuous f) (hfix : ∀ m, f m = 0 → τ m = m) {p w : X}

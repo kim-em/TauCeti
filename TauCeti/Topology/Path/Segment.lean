@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straight-line paths in a real topological vector space
 
-Mathlib's `Path.segment a b` is the straight-line path from `a` to `b` in a real topological vector
-space. This file records that the segments between continuously varying end points form a
-continuous family of paths (`Path.segment_continuous_family`), in the form used by Mathlib's
-`Path.trans_continuous_family` and `Path.symm_continuous_family`, and that the segment from `a` to
-`b` is the concatenation of its two halves (`Path.segment_trans_segment_midpoint`).
+Mathlib's {name}`Path.segment` from $`a` to $`b` is the straight-line path from $`a` to $`b` in a
+real topological vector space. This file records that the segments between continuously varying end
+points form a continuous family of paths ({forward}`Path.segment_continuous_family`), in the form
+used by Mathlib's {name}`Path.trans_continuous_family` and {name}`Path.symm_continuous_family`, and
+that the segment from $`a` to $`b` is the concatenation of its two halves
+({forward}`Path.segment_trans_segment_midpoint`).
 
-It also shows that the space `Path a b` of paths from `a` to `b` is contractible
-(`Path.contractibleSpace_of_module`): the straight-line homotopy from a path `γ` to the segment
-`Path.segment a b` fixes the end points at all times. For `a = b` this is the contractibility of
-the loop space `Ω E a`.
+It also shows that the space {name}`Path` between $`a` and $`b` of paths from $`a` to $`b` is
+contractible ({forward}`Path.contractibleSpace_of_module`): the straight-line homotopy from a path
+$`\gamma` to the segment {name}`Path.segment` from $`a` to $`b` fixes the end points at all times.
+For $`a = b` this is the contractibility of the loop space $`\Omega E a`.
 
 ## Main declarations
 
-* `Path.segment_continuous_family`: segments between continuously varying end points form a
+* {forward}`Path.segment_continuous_family`: segments between continuously varying end points form a
   continuous family of paths.
-* `Path.segment_trans_segment_midpoint`: the segment from `a` to `b` is the segment from `a` to
-  their midpoint followed by the segment from the midpoint to `b`.
-* The instance `Path.contractibleSpace_of_module`: the space `Path a b` of paths in a real
-  topological vector space is contractible; in particular so is the loop space `Ω E e`.
+* {forward}`Path.segment_trans_segment_midpoint`: the segment from $`a` to $`b` is the segment from
+  $`a` to their midpoint followed by the segment from the midpoint to $`b`.
+* The instance {forward}`Path.contractibleSpace_of_module`: the space {forward_lean}`Path a b` of
+  paths in a real topological vector space is contractible; in particular so is the loop space
+  $`\Omega E e`.
 -/
 
 public section
@@ -50,8 +55,8 @@ theorem segment_continuous_family {Y : Type*} [TopologicalSpace Y] {f g : Y → 
   simp only [Path.segment_apply, AffineMap.lineMap_apply_module]
   fun_prop
 
-/-- The segment from `a` to `b` is the segment from `a` to their midpoint followed by the segment
-from the midpoint to `b`. -/
+/-- The segment from {lean}`a` to {lean}`b` is the segment from {lean}`a` to their midpoint followed
+by the segment from the midpoint to {lean}`b`. -/
 theorem segment_trans_segment_midpoint (a b : E) :
     (Path.segment a (midpoint ℝ a b)).trans (Path.segment (midpoint ℝ a b) b) =
       Path.segment a b := by
@@ -63,8 +68,8 @@ theorem segment_trans_segment_midpoint (a b : E) :
 variable {a b : E}
 
 /-- The paths between two points of a real topological vector space are contractible, through
-the straight-line homotopy onto the segment between them, which fixes the end points. For `a = b`
-this is the contractibility of the loop space `Ω E a`. -/
+the straight-line homotopy onto the segment between them, which fixes the end points. For $`a = b`
+this is the contractibility of the loop space $`\Omega E a`. -/
 instance contractibleSpace_of_module : ContractibleSpace (Path a b) := by
   -- At time `s`, the point `(1 - s) γ + s [a, b]` of the straight line from `γ` to the segment.
   let K : C(I × Path a b, Path a b) :=

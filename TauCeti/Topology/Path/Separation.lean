@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Path
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation by a path
@@ -21,11 +24,11 @@ and a topological embedding preserves the relation.
 
 ## Main declarations
 
-* `Path.SeparatesIn` -- a path separates two points inside a set.
-* `Path.separatesIn_symm` -- reversing the path does not change separation.
-* `Path.exists_separatesIn_iff_not_isPreconnected` -- a path separates some pair of points exactly
-  when the cut set is not preconnected.
-* `Path.separatesIn_map_iff` -- separation is invariant under topological embeddings.
+* {forward}`Path.SeparatesIn` -- a path separates two points inside a set.
+* {forward}`Path.separatesIn_symm` -- reversing the path does not change separation.
+* {forward}`Path.exists_separatesIn_iff_not_isPreconnected` -- a path separates some pair of points
+  exactly when the cut set is not preconnected.
+* {forward}`Path.separatesIn_map_iff` -- separation is invariant under topological embeddings.
 -/
 
 public section
@@ -39,8 +42,8 @@ universe u v
 variable {X : Type u} [TopologicalSpace X] {x y : X}
   (γ : Path x y) (U : Set X) (z w : X)
 
-/-- A path separates two points in `U` when both points lie in `U \ range γ` and belong to
-different connected components of that cut set. -/
+/-- A path separates two points in {lean}`U` when both points lie in {lean}`U \ range γ` and belong
+to different connected components of that cut set. -/
 def SeparatesIn : Prop :=
   z ∈ U \ range γ ∧ w ∈ U \ range γ ∧
     connectedComponentIn (U \ range γ) z ≠ connectedComponentIn (U \ range γ) w
@@ -62,8 +65,8 @@ theorem separatesIn_comm : γ.SeparatesIn U z w ↔ γ.SeparatesIn U w z := by
 theorem not_separatesIn_self : ¬ γ.SeparatesIn U z z := by
   simp [SeparatesIn]
 
-/-- A path separates some pair of points in `U` exactly when removing its range from `U` leaves a
-set that is not preconnected. -/
+/-- A path separates some pair of points in {lean}`U` exactly when removing its range from {lean}`U`
+leaves a set that is not preconnected. -/
 theorem exists_separatesIn_iff_not_isPreconnected :
     (∃ z w, γ.SeparatesIn U z w) ↔ ¬ IsPreconnected (U \ range γ) := by
   constructor
@@ -83,8 +86,8 @@ theorem exists_separatesIn_iff_not_isPreconnected :
 theorem separatesIn_symm : γ.symm.SeparatesIn U z w ↔ γ.SeparatesIn U z w := by
   simp only [SeparatesIn, Path.symm_range]
 
-/-- A topological embedding preserves separation by a path. For an ambient homeomorphism `e`, use
-`e.isEmbedding`. -/
+/-- A topological embedding preserves separation by a path. For an ambient homeomorphism $`e`, use
+{name}`Homeomorph.isEmbedding` (applied to $`e`). -/
 @[simp]
 theorem separatesIn_map_iff {Y : Type v} [TopologicalSpace Y] {f : X → Y} (hf : IsEmbedding f) :
     (γ.map hf.continuous).SeparatesIn (f '' U) (f z) (f w) ↔ γ.SeparatesIn U z w := by

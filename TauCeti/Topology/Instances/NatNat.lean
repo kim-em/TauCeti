@@ -8,30 +8,35 @@ module
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures of images of bounded cylinders of Baire space
 
-For coordinate bounds `N : ℕ → ℕ`, the subsets `{β | ∀ k < n, β k ≤ N k}` of Baire space `ℕ → ℕ`
-decrease to the compact box `Iic N`. Their images under a continuous map `f` into a Hausdorff
-space need not be closed, but the intersection of the closures of these images is still contained
-in `f '' Iic N`. The proof refines the filters of points with bounded initial coordinates whose
-images approach a given point to an ultrafilter; every coordinate eventually lies in a finite set,
-so the ultrafilter converges in `ℕ → ℕ`, and uniqueness of limits identifies the image.
+For coordinate bounds $`N : \mathbb{N} \to \mathbb{N}`, the subsets
+$`\{\beta \mid \forall k < n,\ \beta(k) \le N(k)\}` of Baire space $`\mathbb{N} \to \mathbb{N}`
+decrease to the compact box $`\operatorname{Iic}(N)`. Their images under a continuous map $`f` into
+a Hausdorff space need not be closed, but the intersection of the closures of these images is still
+contained in $`f(\operatorname{Iic}(N))`. The proof refines the filters of points with bounded
+initial coordinates whose images approach a given point to an ultrafilter; every coordinate
+eventually lies in a finite set, so the ultrafilter converges in $`\mathbb{N} \to \mathbb{N}`, and
+uniqueness of limits identifies the image.
 
 This is the compactness step of the capacity argument proving that analytic sets are universally
 measurable: it needs neither a metric nor separability on the target.
 
 ## Main results
 
-* `TauCeti.iInter_closure_image_subset_image_Iic`: a point in the closure of every finite-stage
-  image is the image of a point of `Iic N`.
+* {forward}`TauCeti.iInter_closure_image_subset_image_Iic`: a point in the closure of every
+  finite-stage image is the image of a point of $`\operatorname{Iic}(N)`.
 
 ## Provenance
 
 The statement adapts the closure lemma of Daniel Lyng's Apache-2.0 Econlib development,
-`Econlib/Math/MeasureTheory/AnalyticNullMeasurable.lean`, commit
-`003655ccf010cdf44c4f67d6675167b54ce0e9df`, which assumed a metrizable target; the ultrafilter
+the file Econlib/Math/MeasureTheory/AnalyticNullMeasurable.lean, commit
+003655ccf010cdf44c4f67d6675167b54ce0e9df, which assumed a metrizable target; the ultrafilter
 proof removes that assumption.
 -/
 
@@ -41,8 +46,8 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- For continuous `f` on Baire space and coordinate bounds `N`, a point in all the finite-stage
-image closures is already the image of a point satisfying every coordinate bound. -/
+/-- For continuous {lean}`f` on Baire space and coordinate bounds {lean}`N`, a point in all the
+finite-stage image closures is already the image of a point satisfying every coordinate bound. -/
 theorem iInter_closure_image_subset_image_Iic
     {X : Type*} [TopologicalSpace X] [T2Space X] {f : (ℕ → ℕ) → X} (hf : Continuous f)
     (N : ℕ → ℕ) :

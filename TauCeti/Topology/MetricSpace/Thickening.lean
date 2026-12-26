@@ -18,85 +18,95 @@ import Mathlib.Topology.Order.DenselyOrdered
 import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thickenings
 
 Compact pairwise disjoint sets in a finite family in an extended metric space admit pairwise
-disjoint thickenings of one common positive radius. This supplies uniformly separated
-neighborhoods, all of the same metric size. A locally finite family of pairwise disjoint compact
-sets still admits pairwise disjoint closed thickenings, with radii depending on the member
-(`LocallyFinite.exists_cthickenings_pairwiseDisjoint`). In a proper space, closed thickenings of
-the members of a locally finite family by bounded radii again form a locally finite family
-(`LocallyFinite.cthickening`).
+disjoint thickenings of one common positive radius. This supplies uniformly separated neighborhoods,
+all of the same metric size. A locally finite family of pairwise disjoint compact sets still admits
+pairwise disjoint closed thickenings, with radii depending on the member
+({forward}`LocallyFinite.exists_cthickenings_pairwiseDisjoint`). In a proper space, closed
+thickenings of the members of a locally finite family by bounded radii again form a locally finite
+family ({forward}`LocallyFinite.cthickening`).
 
-For a finite extended radius `δ`, the open `δ.toReal`-thickening of a set consists of the points
-at extended distance less than `δ` from some point of the set
-(`TauCeti.thickening_toReal_eq_setOf_exists_edist_lt`). In a pseudometric space, the closed
-`δ`-thickening of a nonempty set, for `δ ≥ 0`, consists of the points at distance at most `δ`
-from it (`TauCeti.mem_cthickening_iff_infDist_le`). This is the closed counterpart of Mathlib's
-`Metric.mem_thickening_iff_infDist_lt`, and describes closed
-thickenings as sublevel sets of the distance function, and their complements as strict
-superlevel sets (`TauCeti.compl_cthickening_eq_setOf_lt_infDist`). If the Hausdorff extended
-distance between `s` and `t` is at most `η ≥ 0`, the closed `r`-thickening of `s` lies in the closed
-`(r + η)`-thickening of `t` for every `r ≥ 0`
-(`TauCeti.cthickening_subset_cthickening_add_of_hausdorffEDist_le`). If a compact set does not meet
-the closed `δ`-thickening of a set `t`, its own closed `δ`-thickening does not meet `t`
-(`IsCompact.disjoint_cthickening_left`). A point is not in the closed `δ`-thickening of the
-complement of a ball around it of larger radius (`TauCeti.notMem_cthickening_compl_ball`). A ball
-`B(y, r)` meeting a set has the concentric ball `B(y, ρ)` in its `δ`-thickening when `ρ + r ≤ δ`
-(`TauCeti.ball_subset_thickening_of_inter_nonempty`). If `g = 1` on the topological support of
-`f` and `h = 1` on the closed `R`-thickening of the topological support of `g`, then `h = 1` on
-the topological support of `f` (`TauCeti.forall_mem_tsupport_eq_one_of_cthickening`). In a proper
-space, the closed `δ`-thickening of a compact set is compact
-(`TopologicalSpace.Compacts.cthickening`). If balls of radius `η` cover a set `T`, the closed
-balls of radius `η` meeting `T` among them lie in the closed `2 η`-thickening of `T`, so their
-union contains `T` and has extended diameter at most `ediam T + 4 η`
-(`TauCeti.exists_subset_biUnion_closedBall_and_ediam_le`).
+For a finite extended radius $`\delta`, the open
+{forward_lean (ns := TauCeti)}`(δ : ENNReal).toReal`-thickening of a set consists of the points at
+extended distance less than $`\delta` from some point of the set
+({forward}`TauCeti.thickening_toReal_eq_setOf_exists_edist_lt`). In a pseudometric space, the closed
+$`\delta`-thickening of a nonempty set, for $`\delta \ge 0`, consists of the points at distance at
+most $`\delta` from it ({forward}`TauCeti.mem_cthickening_iff_infDist_le`). This is the closed
+counterpart of Mathlib's {name}`Metric.mem_thickening_iff_infDist_lt`, and describes closed
+thickenings as sublevel sets of the distance function, and their complements as strict superlevel
+sets ({forward}`TauCeti.compl_cthickening_eq_setOf_lt_infDist`). If the Hausdorff extended distance
+between $`s` and $`t` is at most $`\eta \ge 0`, the closed $`r`-thickening of $`s` lies in the
+closed $`(r + \eta)`-thickening of $`t` for every $`r \ge 0`
+({forward}`TauCeti.cthickening_subset_cthickening_add_of_hausdorffEDist_le`). If a compact set does
+not meet the closed $`\delta`-thickening of a set $`t`, its own closed $`\delta`-thickening does not
+meet $`t` ({forward}`IsCompact.disjoint_cthickening_left`). A point is not in the closed
+$`\delta`-thickening of the complement of a ball around it of larger radius
+({forward}`TauCeti.notMem_cthickening_compl_ball`). A ball $`B(y, r)` meeting a set has the
+concentric ball $`B(y, \rho)` in its $`\delta`-thickening when $`\rho + r \le \delta`
+({forward}`TauCeti.ball_subset_thickening_of_inter_nonempty`). If $`g = 1` on the topological
+support of $`f` and $`h = 1` on the closed $`R`-thickening of the topological support of $`g`, then
+$`h = 1` on the topological support of $`f`
+({forward}`TauCeti.forall_mem_tsupport_eq_one_of_cthickening`). In a proper space, the closed
+$`\delta`-thickening of a compact set is compact ({forward}`TopologicalSpace.Compacts.cthickening`).
+If balls of radius $`\eta` cover a set $`T`, the closed balls of radius $`\eta` meeting $`T` among
+them lie in the closed $`2 \eta`-thickening of $`T`, so their union contains $`T` and has extended
+diameter at most $`\operatorname{ediam}(T) + 4 \eta`
+({forward}`TauCeti.exists_subset_biUnion_closedBall_and_ediam_le`).
 
-A closed set in a pseudometric space is the intersection of an antitone sequence of open sets
-inside any set whose interior contains it, namely the intersections of that interior with
-thickenings of radii `1 / (n + 1)` (`IsClosed.exists_antitone_isOpen_iInter_eq`). In a locally
-compact, locally connected pseudometrizable space, a compact set has an antitone basis of open
-neighbourhoods, each with compact closure inside the previous one and with every connected
-component meeting the set (`IsCompact.exists_hasAntitoneBasis_nhdsSet`). Holomorphic germs along
-a compact subset of `ℂⁿ` are the inductive limit of the bounded holomorphic functions on such a
-basis, whose restriction maps are then compact and injective.
-If the `δ`-thickenings of two sets are disjoint, every point of the first is at distance at least
-`δ / 2` from the closed `δ / 2`-thickening of the second
-(`Disjoint.half_le_dist_of_mem_cthickening`).
+A closed set in a pseudometric space is the intersection of an antitone sequence of open sets inside
+any set whose interior contains it, namely the intersections of that interior with thickenings of
+radii $`1 / (n + 1)` ({forward}`IsClosed.exists_antitone_isOpen_iInter_eq`). In a locally compact,
+locally connected pseudometrizable space, a compact set has an antitone basis of open
+neighbourhoods, each with compact closure inside the previous one and with every connected component
+meeting the set ({forward}`IsCompact.exists_hasAntitoneBasis_nhdsSet`). Holomorphic germs along a
+compact subset of $`\mathbb{C}^n` are the inductive limit of the bounded holomorphic functions on
+such a basis, whose restriction maps are then compact and injective. If the $`\delta`-thickenings of
+two sets are disjoint, every point of the first is at distance at least $`\delta / 2` from the
+closed $`\delta / 2`-thickening of the second ({forward}`Disjoint.half_le_dist_of_mem_cthickening`).
 
-On the real line, the terms of an injective two-sided sequence tending to `-∞` and `+∞` at its two
-ends have pairwise disjoint closed intervals around them forming a locally finite family
-(`TauCeti.exists_closedBall_pairwiseDisjoint_locallyFinite`). An open subset of `X × ℝ` containing
-a vertical line contains a tube around it, whose radius is locally bounded below by positive
-constants (`IsOpen.exists_tube_subset`). An open subset of `ℝ × X` invariant under the integer
-translations of the first coordinate and containing `ℝ × K`, for a compact `K`, contains a band
-`ℝ × thickening δ K` (`IsCompact.exists_univ_prod_thickening_subset_open`). So a continuous
-function on `ℝ × X`, `1`-periodic in the first coordinate and positive on `ℝ × K`, is bounded below
-by a positive constant on such a band (`IsCompact.exists_pos_forall_le_of_periodic`). The
-`δ`-thickening of a nonempty closed interval `[a, b]` is the open interval `(a - δ, b + δ)`
-(`Real.thickening_Icc`).
+On the real line, the terms of an injective two-sided sequence tending to $`-\infty` and $`+\infty`
+at its two ends have pairwise disjoint closed intervals around them forming a locally finite family
+({forward}`TauCeti.exists_closedBall_pairwiseDisjoint_locallyFinite`). An open subset of
+$`X \times \mathbb{R}` containing a vertical line contains a tube around it, whose radius is locally
+bounded below by positive constants ({forward}`IsOpen.exists_tube_subset`). An open subset of
+$`\mathbb{R} \times X` invariant under the integer translations of the first coordinate and
+containing $`\mathbb{R} \times K`, for a compact $`K`, contains a band
+$`\mathbb{R} \times \operatorname{thickening}(\delta, K)`
+({forward}`IsCompact.exists_univ_prod_thickening_subset_open`). So a continuous function on
+$`\mathbb{R} \times X`, $`1`-periodic in the first coordinate and positive on
+$`\mathbb{R} \times K`, is bounded below by a positive constant on such a band
+({forward}`IsCompact.exists_pos_forall_le_of_periodic`). The $`\delta`-thickening of a nonempty
+closed interval $`[a, b]` is the open interval $`(a - \delta, b + \delta)`
+({forward}`Real.thickening_Icc`).
 
-For an open set `s` with nonempty complement and `δ → 0`, the sets `{y | δ < infDist y sᶜ}`
-exhaust `s` from the inside, eventually containing a ball around each point of `s`
-(`IsOpen.exists_eventually_closedBall_subset_setOf_lt_infDist`). If `s` is moreover bounded in a
-proper space, a function continuous on `closure s` and at most `m` on `frontier s` is below
-`m + η` near the complement of `s` (`IsOpen.exists_pos_forall_lt_add_of_infDist_lt`).
-A compact subset `K` of an open set `U` has a radius `δ > 0` such that the closed `δ`-balls
-around the points of `cthickening δ K` stay in `U`
-(`IsCompact.exists_forall_closedBall_subset_of_isOpen`).
-In a proper space, a compact subset of an open set `Ω` has an open neighbourhood with compact
-closure inside `Ω` containing all closed balls of small enough radius about its points
-(`IsCompact.exists_isOpen_closedBall_subset`).
-A function continuous on an open set `Ω` containing a compact set `K` is bounded in norm on some
-thickening of `K` that still lies in `Ω`
-(`IsCompact.exists_thickening_subset_and_norm_le_of_continuousOn`).
-Under a `K`-Lipschitz map, the `R / K`-thickening of a preimage lies in the preimage of the
-`R`-thickening (`LipschitzWith.thickening_preimage_subset_preimage_thickening`), and likewise for
-closed thickenings (`LipschitzWith.cthickening_preimage_subset_preimage_cthickening`). A map that
-is `K`-Lipschitz with `K ≤ 1` sends the `δ`-thickening of a set into the `δ`-thickening of its image
-(`LipschitzWith.image_thickening_subset`).
+For an open set $`s` with nonempty complement and $`\delta \to 0`, the sets
+$`\{y \mid \delta < \operatorname{infDist}(y, s^c)\}` exhaust $`s` from the inside, eventually
+containing a ball around each point of $`s`
+({forward}`IsOpen.exists_eventually_closedBall_subset_setOf_lt_infDist`). If $`s` is moreover
+bounded in a proper space, a function continuous on $`\operatorname{closure}(s)` and at most $`m` on
+$`\operatorname{frontier}(s)` is below $`m + \eta` near the complement of $`s`
+({forward}`IsOpen.exists_pos_forall_lt_add_of_infDist_lt`). A compact subset $`K` of an open set
+$`U` has a radius $`\delta > 0` such that the closed $`\delta`-balls around the points of
+$`\operatorname{cthickening}(\delta, K)` stay in $`U`
+({forward}`IsCompact.exists_forall_closedBall_subset_of_isOpen`). In a proper space, a compact
+subset of an open set $`\Omega` has an open neighbourhood with compact closure inside $`\Omega`
+containing all closed balls of small enough radius about its points
+({forward}`IsCompact.exists_isOpen_closedBall_subset`). A function continuous on an open set
+$`\Omega` containing a compact set $`K` is bounded in norm on some thickening of $`K` that still
+lies in $`\Omega` ({forward}`IsCompact.exists_thickening_subset_and_norm_le_of_continuousOn`). Under
+a $`K`-Lipschitz map, the $`R / K`-thickening of a preimage lies in the preimage of the
+$`R`-thickening ({forward}`LipschitzWith.thickening_preimage_subset_preimage_thickening`), and
+likewise for closed thickenings
+({forward}`LipschitzWith.cthickening_preimage_subset_preimage_cthickening`). A map that is
+$`K`-Lipschitz with $`K \le 1` sends the $`\delta`-thickening of a set into the $`\delta`-thickening
+of its image ({forward}`LipschitzWith.image_thickening_subset`).
 -/
 
 public section
@@ -108,7 +118,7 @@ namespace TauCeti
 
 /-- A finite family of pairwise disjoint compact sets in an extended metric space admits pairwise
 disjoint thickenings of one common positive radius. This extends Mathlib's two-set result
-`Disjoint.exists_thickenings`. -/
+{name}`Disjoint.exists_thickenings`. -/
 theorem exists_thickenings_pairwiseDisjoint
     {X ι : Type*} [EMetricSpace X] [Finite ι]
     (K : ι → Set X) (hK : ∀ i, IsCompact (K i))
@@ -124,14 +134,15 @@ theorem exists_thickenings_pairwiseDisjoint
   have hpos : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ := self_mem_nhdsWithin
   exact (hpos.and h).exists
 
-/-- For `δ ≥ 0`, a point lies in the closed `δ`-thickening of a nonempty set exactly when its
-distance to the set is at most `δ`. -/
+/-- For $`\delta \ge 0`, a point lies in the closed {lean}`δ`-thickening of a nonempty set exactly
+when its distance to the set is at most {lean}`δ`. -/
 theorem mem_cthickening_iff_infDist_le {X : Type*} [PseudoMetricSpace X] {s : Set X}
     (hs : s.Nonempty) {δ : ℝ} (hδ : 0 ≤ δ) {x : X} : x ∈ cthickening δ s ↔ infDist x s ≤ δ := by
   rw [mem_cthickening_iff, ENNReal.le_ofReal_iff_toReal_le (infEDist_ne_top hs) hδ, infDist]
 
-/-- For a finite extended radius `δ`, the open `δ.toReal`-thickening of `A` consists of the
-points whose extended distance from some point of `A` is less than `δ`. -/
+/-- For a finite extended radius {lean}`δ`, the open {lean}`δ.toReal`-thickening of {lean}`A`
+consists of the points whose extended distance from some point of {lean}`A` is less than {lean}`δ`.
+-/
 theorem thickening_toReal_eq_setOf_exists_edist_lt {X : Type*} [PseudoEMetricSpace X]
     {δ : ℝ≥0∞} (hδ : δ ≠ ∞) (A : Set X) :
     thickening δ.toReal A = {y | ∃ x ∈ A, edist y x < δ} := by
@@ -139,15 +150,16 @@ theorem thickening_toReal_eq_setOf_exists_edist_lt {X : Type*} [PseudoEMetricSpa
   rw [mem_thickening_iff_exists_edist_lt, ENNReal.ofReal_toReal hδ]
   rfl
 
-/-- For `δ ≥ 0`, the complement of the closed `δ`-thickening of a nonempty set consists of the
-points at distance more than `δ` from it. -/
+/-- For $`\delta \ge 0`, the complement of the closed {lean}`δ`-thickening of a nonempty set
+consists of the points at distance more than {lean}`δ` from it. -/
 theorem compl_cthickening_eq_setOf_lt_infDist {X : Type*} [PseudoMetricSpace X] {s : Set X}
     (hs : s.Nonempty) {δ : ℝ} (hδ : 0 ≤ δ) : (cthickening δ s)ᶜ = {x | δ < infDist x s} := by
   ext x
   simp [mem_cthickening_iff_infDist_le hs hδ]
 
-/-- If the Hausdorff extended distance between `s` and `t` is at most `η ≥ 0`, then for `r ≥ 0`
-the closed `r`-thickening of `s` lies in the closed `(r + η)`-thickening of `t`. -/
+/-- If the Hausdorff extended distance between {lean}`s` and {lean}`t` is at most $`\eta \ge 0`,
+then for $`r \ge 0` the closed {lean}`r`-thickening of {lean}`s` lies in the closed
+$`(r + \eta)`-thickening of {lean}`t`. -/
 theorem cthickening_subset_cthickening_add_of_hausdorffEDist_le {X : Type*}
     [PseudoEMetricSpace X] {s t : Set X} {r η : ℝ} (hr : 0 ≤ r) (hη : 0 ≤ η)
     (h : hausdorffEDist s t ≤ ENNReal.ofReal η) : cthickening r s ⊆ cthickening (r + η) t :=
@@ -155,9 +167,10 @@ theorem cthickening_subset_cthickening_add_of_hausdorffEDist_le {X : Type*}
     rw [ENNReal.ofReal_add hr hη]
     exact add_le_add (mem_cthickening_iff.1 hx) h
 
-/-- If the open balls `ball p η`, `p ∈ J`, cover a set `T`, then `T` lies in the union of the closed
-balls `closedBall p η` about the centres `p ∈ J` whose balls meet `T`, and this union has extended
-diameter at most `ediam T + 4 η`: it lies in the closed `2 η`-thickening of `T`. -/
+/-- If the open balls $`\operatorname{ball}(p, \eta)`, $`p \in J`, cover a set {lean}`T`, then
+{lean}`T` lies in the union of the closed balls $`\operatorname{closedBall}(p, \eta)` about the
+centres $`p \in J` whose balls meet {lean}`T`, and this union has extended diameter at most
+$`\operatorname{ediam}(T) + 4 \eta`: it lies in the closed $`2 \eta`-thickening of {lean}`T`. -/
 theorem exists_subset_biUnion_closedBall_and_ediam_le {X : Type*} [PseudoMetricSpace X]
     {J : Set X} {η : ℝ} (hη : 0 ≤ η) {T : Set X} (hT : T ⊆ ⋃ p ∈ J, ball p η) :
     ∃ I ⊆ J, T ⊆ ⋃ p ∈ I, closedBall p η ∧
@@ -176,9 +189,10 @@ theorem exists_subset_biUnion_closedBall_and_ediam_le {X : Type*} [PseudoMetricS
     ← ENNReal.ofReal_mul zero_le_two]
   ring_nf
 
-/-- If a compact set `s` does not meet the closed `δ`-thickening of `t`, then the closed
-`δ`-thickening of `s` does not meet `t`: a point of `t` within `δ` of `s` is within `δ` of a
-point of `s`, since the distance to the compact set `s` is attained. -/
+/-- If a compact set {lean}`s` does not meet the closed {lean}`δ`-thickening of {lean}`t`, then the
+closed {lean}`δ`-thickening of {lean}`s` does not meet {lean}`t`: a point of {lean}`t` within
+{lean}`δ` of {lean}`s` is within {lean}`δ` of a point of {lean}`s`, since the distance to the
+compact set {lean}`s` is attained. -/
 theorem _root_.IsCompact.disjoint_cthickening_left {X : Type*} [PseudoMetricSpace X]
     {s t : Set X} (hs : IsCompact s) {δ : ℝ} (h : Disjoint s (cthickening δ t)) :
     Disjoint (cthickening δ s) t := by
@@ -187,8 +201,8 @@ theorem _root_.IsCompact.disjoint_cthickening_left {X : Type*} [PseudoMetricSpac
   refine fun x hx ↦ Set.disjoint_left.2 fun y hy hyt ↦ Set.disjoint_left.1 h hx ?_
   exact mem_cthickening_of_dist_le x y _ t hyt (by rw [dist_comm]; exact mem_closedBall.1 hy)
 
-/-- A point does not lie in the closed `δ`-thickening of the complement of an open ball around it
-of radius `r > δ`. -/
+/-- A point does not lie in the closed {lean}`δ`-thickening of the complement of an open ball around
+it of radius $`r > \delta`. -/
 theorem notMem_cthickening_compl_ball {X : Type*} [PseudoMetricSpace X] {x : X} {δ r : ℝ}
     (hδr : δ < r) (hr : 0 < r) : x ∉ cthickening δ (ball x r)ᶜ := by
   rw [mem_cthickening_iff, not_le]
@@ -197,8 +211,8 @@ theorem notMem_cthickening_compl_ball {X : Type*} [PseudoMetricSpace X] {x : X} 
   rw [edist_dist]
   exact ENNReal.ofReal_le_ofReal (not_lt.1 fun h ↦ hy (mem_ball'.2 h))
 
-/-- A ball `B(y, r)` that meets `s` has its concentric ball `B(y, ρ)` in the `δ`-thickening of `s`
-when `ρ + r ≤ δ`. -/
+/-- A ball $`B(y, r)` that meets {lean}`s` has its concentric ball $`B(y, \rho)` in the
+{lean}`δ`-thickening of {lean}`s` when $`\rho + r \le \delta`. -/
 theorem ball_subset_thickening_of_inter_nonempty {X : Type*} [PseudoMetricSpace X] {s : Set X}
     {y : X} {r ρ δ : ℝ} (hy : (ball y r ∩ s).Nonempty) (h : ρ + r ≤ δ) :
     ball y ρ ⊆ thickening δ s := by
@@ -207,7 +221,8 @@ theorem ball_subset_thickening_of_inter_nonempty {X : Type*} [PseudoMetricSpace 
   rw [dist_comm]
   linarith [mem_ball.1 hxy]
 
-/-- The closed `δ`-thickening of a compact set in a proper pseudometric space, as a compact set. -/
+/-- The closed {lean}`δ`-thickening of a compact set in a proper pseudometric space, as a compact
+set. -/
 def _root_.TopologicalSpace.Compacts.cthickening {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
     (δ : ℝ) (K : TopologicalSpace.Compacts X) : TopologicalSpace.Compacts X :=
   ⟨Metric.cthickening δ K, K.isCompact.cthickening⟩
@@ -218,8 +233,8 @@ theorem _root_.TopologicalSpace.Compacts.coe_cthickening {X : Type*} [PseudoMetr
     (K.cthickening δ : Set X) = Metric.cthickening δ K :=
   (rfl)
 
-/-- Under a `K`-Lipschitz map, the `R / K`-thickening of a preimage lies in the preimage of the
-`R`-thickening. -/
+/-- Under a {lean}`K`-Lipschitz map, the $`R / K`-thickening of a preimage lies in the preimage of
+the {lean}`R`-thickening. -/
 theorem _root_.LipschitzWith.thickening_preimage_subset_preimage_thickening
     {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y} {K : ℝ≥0} {R : ℝ}
     (hf : LipschitzWith K f) (S : Set Y) : thickening (R / K) (f ⁻¹' S) ⊆ f ⁻¹' thickening R S := by
@@ -231,8 +246,8 @@ theorem _root_.LipschitzWith.thickening_preimage_subset_preimage_thickening
   calc (K : ℝ) * dist y z < K * (R / K) := by gcongr
     _ = R := by field_simp
 
-/-- Under a `K`-Lipschitz map, the closed `R / K`-thickening of a preimage lies in the preimage of
-the closed `R`-thickening. -/
+/-- Under a {lean}`K`-Lipschitz map, the closed $`R / K`-thickening of a preimage lies in the
+preimage of the closed {lean}`R`-thickening. -/
 theorem _root_.LipschitzWith.cthickening_preimage_subset_preimage_cthickening
     {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y} {K : ℝ≥0} {R : ℝ}
     (hf : LipschitzWith K f) (S : Set Y) :
@@ -261,8 +276,8 @@ theorem _root_.LipschitzWith.cthickening_preimage_subset_preimage_cthickening
   rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul K.coe_nonneg,
     mul_div_cancel₀ _ (by simpa using hK)]
 
-/-- A `K`-Lipschitz map with `K ≤ 1` sends the `δ`-thickening of a set into the `δ`-thickening of
-its image. -/
+/-- A {lean}`K`-Lipschitz map with $`K \le 1` sends the {lean}`δ`-thickening of a set into the
+{lean}`δ`-thickening of its image. -/
 theorem _root_.LipschitzWith.image_thickening_subset
     {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y} {K : ℝ≥0}
     (hf : LipschitzWith K f) (hK : K ≤ 1) (δ : ℝ) (A : Set X) :
@@ -274,9 +289,9 @@ theorem _root_.LipschitzWith.image_thickening_subset
     _ ≤ 1 * dist x a := by gcongr; exact_mod_cast hK
     _ < δ := by rwa [one_mul]
 
-/-- If `g` is equal to `1` on the topological support of `f` and `h` is equal to `1` on the closed
-`R`-thickening of the topological support of `g`, then `h` is equal to `1` on the topological
-support of `f`. -/
+/-- If {lean}`g` is equal to $`1` on the topological support of {lean}`f` and {lean}`h` is equal to
+$`1` on the closed {lean}`R`-thickening of the topological support of {lean}`g`, then {lean}`h` is
+equal to $`1` on the topological support of {lean}`f`. -/
 theorem forall_mem_tsupport_eq_one_of_cthickening {X β γ δ : Type*} [PseudoEMetricSpace X]
     [Zero β] [Zero γ] [One γ] [NeZero (1 : γ)] [One δ] {f : X → β} {g : X → γ} {h : X → δ}
     {R : ℝ} (hfg : ∀ x ∈ tsupport f, g x = 1)
@@ -287,8 +302,8 @@ theorem forall_mem_tsupport_eq_one_of_cthickening {X β γ δ : Type*} [PseudoEM
 
 end TauCeti
 
-/-- If the `δ`-thickenings of `A` and `s` are disjoint, every point of `A` is at distance at least
-`δ / 2` from the closed `δ / 2`-thickening of `s`. -/
+/-- If the {lean}`δ`-thickenings of {lean}`A` and {lean}`s` are disjoint, every point of {lean}`A`
+is at distance at least $`\delta / 2` from the closed $`\delta / 2`-thickening of {lean}`s`. -/
 theorem Disjoint.half_le_dist_of_mem_cthickening {X : Type*} [PseudoMetricSpace X]
     {A s : Set X} {δ : ℝ} (h : Disjoint (thickening δ A) (thickening δ s)) (hδ : 0 < δ)
     {x y : X} (hx : x ∈ A) (hy : y ∈ cthickening (δ / 2) s) : δ / 2 ≤ dist x y := by
@@ -297,8 +312,9 @@ theorem Disjoint.half_le_dist_of_mem_cthickening {X : Type*} [PseudoMetricSpace 
     (mem_thickening_iff.2 ⟨x, hx, ((dist_comm _ _).trans_lt hxy).trans (half_lt_self hδ)⟩)
     (cthickening_subset_thickening' hδ (half_lt_self hδ) s hy)
 
-/-- A closed set `K` in a pseudometric space contained in the interior of a set `L` is the
-intersection of an antitone sequence of open sets `W n` with `K ⊆ W n ⊆ L`. -/
+/-- A closed set {lean}`K` in a pseudometric space contained in the interior of a set {lean}`L` is
+the intersection of an antitone sequence of open sets $`W(n)` with $`K \subseteq W n \subseteq L`.
+-/
 theorem IsClosed.exists_antitone_isOpen_iInter_eq {X : Type*} [PseudoMetricSpace X]
     {K L : Set X} (hK : IsClosed K) (hKL : K ⊆ interior L) :
     ∃ W : ℕ → Set X, (∀ n, IsOpen (W n)) ∧ (∀ n, W n ⊆ L) ∧ (∀ n, K ⊆ W n) ∧ Antitone W ∧
@@ -316,10 +332,11 @@ theorem IsClosed.exists_antitone_isOpen_iInter_eq {X : Type*} [PseudoMetricSpace
   obtain ⟨y, hy, hxy⟩ := mem_thickening_iff.1 (mem_iInter.1 hx n).2
   exact ⟨y, hy, hxy.trans hn⟩
 
-/-- **A shrinking neighbourhood basis of a compact set.** In a locally compact, locally connected
-pseudometrizable space, a compact set `K` inside an open set `W` has an antitone basis of open
-neighbourhoods `U n` with compact closures, such that `closure (U 0) ⊆ W`,
-`closure (U (n + 1)) ⊆ U n`, and every connected component of every `U n` meets `K`. -/
+/-- *A shrinking neighbourhood basis of a compact set.* In a locally compact, locally connected
+pseudometrizable space, a compact set {lean}`K` inside an open set {lean}`W` has an antitone basis
+of open neighbourhoods $`U(n)` with compact closures, such that
+$`\operatorname{closure}(U(0)) \subseteq W`, $`\operatorname{closure}(U(n + 1)) \subseteq U(n)`, and
+every connected component of every $`U(n)` meets {lean}`K`. -/
 theorem IsCompact.exists_hasAntitoneBasis_nhdsSet {X : Type*} [TopologicalSpace X]
     [TopologicalSpace.PseudoMetrizableSpace X]
     [LocallyCompactSpace X] [LocallyConnectedSpace X] {K W : Set X} (hK : IsCompact K)
@@ -374,7 +391,7 @@ variable {ι X : Type*}
 
 /-- A locally finite family of pairwise disjoint compact sets in an extended metric space admits
 pairwise disjoint closed thickenings, of positive radii depending on the member. This extends
-Mathlib's two-set result `Disjoint.exists_cthickenings`. -/
+Mathlib's two-set result {name}`Disjoint.exists_cthickenings`. -/
 theorem exists_cthickenings_pairwiseDisjoint [EMetricSpace X] {K : ι → Set X}
     (hK : ∀ i, IsCompact (K i)) (hdisj : Pairwise (Disjoint on K)) (hlf : LocallyFinite K) :
     ∃ δ : ι → ℝ, (∀ i, 0 < δ i) ∧ Pairwise (Disjoint on fun i ↦ cthickening (δ i) (K i)) := by
@@ -417,9 +434,9 @@ open Filter
 
 namespace TauCeti
 
-/-- Around the terms of an injective two-sided sequence of reals tending to `-∞` and to `+∞` at
-its two ends, there are closed intervals of positive radii at most `1` which are pairwise disjoint
-and form a locally finite family. -/
+/-- Around the terms of an injective two-sided sequence of reals tending to $`-\infty` and to
+$`+\infty` at its two ends, there are closed intervals of positive radii at most $`1` which are
+pairwise disjoint and form a locally finite family. -/
 theorem exists_closedBall_pairwiseDisjoint_locallyFinite (x : ℤ → ℝ) (hx : Injective x)
     (htop : Tendsto x atTop atTop) (hbot : Tendsto x atBot atBot) :
     ∃ ε : ℤ → ℝ, (∀ ν, 0 < ε ν ∧ ε ν ≤ 1) ∧
@@ -440,8 +457,8 @@ theorem exists_closedBall_pairwiseDisjoint_locallyFinite (x : ℤ → ℝ) (hx :
 
 end TauCeti
 
-/-- The `δ`-thickening of a nonempty closed interval `[a, b]` of the real line, for `δ > 0`, is the
-open interval `(a - δ, b + δ)`. -/
+/-- The {lean}`δ`-thickening of a nonempty closed interval $`[a, b]` of the real line, for
+$`\delta > 0`, is the open interval $`(a - \delta, b + \delta)`. -/
 theorem Real.thickening_Icc {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) :
     thickening δ (Icc a b) = Ioo (a - δ) (b + δ) := by
   ext y
@@ -453,9 +470,10 @@ theorem Real.thickening_Icc {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) :
     refine ⟨max a (min y b), ⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩, ?_, ?_⟩ <;>
       simp only [max_def, min_def] <;> split_ifs <;> linarith
 
-/-- **Tubes around a vertical line.** An open subset `W` of `X × ℝ` containing the vertical line
-through `c` contains a tube `{(u, t) | dist u c ≤ γ t}` around that line, whose radius `γ` is
-locally bounded below by positive constants. -/
+/-- *Tubes around a vertical line.* An open subset {lean}`W` of $`X \times \mathbb{R}` containing
+the vertical line through {lean}`c` contains a tube
+$`\{(u, t) \mid \operatorname{dist}(u, c) \le \gamma(t)\}` around that line, whose radius $`\gamma`
+is locally bounded below by positive constants. -/
 theorem IsOpen.exists_tube_subset {X : Type*} [PseudoMetricSpace X] {c : X}
     {W : Set (X × ℝ)} (hW : IsOpen W) (hcW : ∀ t, (c, t) ∈ W) :
     ∃ γ : ℝ → ℝ, (∀ x, ∃ r > 0, ∀ᶠ y in 𝓝 x, r ≤ γ y) ∧
@@ -481,10 +499,12 @@ theorem IsOpen.exists_tube_subset {X : Type*} [PseudoMetricSpace X] {c : X}
     rw [Prod.dist_eq, dist_self, max_eq_left dist_nonneg]
     exact hut.trans_lt (half_lt_self (hδ _))
 
-/-- **Thickening a periodic band.** If an open subset `W` of `ℝ × X` is invariant under the
-translations `(x, y) ↦ (x + k, y)`, `k ∈ ℤ`, and contains `ℝ × K` for a compact set `K`, then it
-contains `ℝ × thickening δ K` for some `δ > 0`. This is the periodic counterpart, for the
-noncompact band `ℝ × K`, of `IsCompact.exists_thickening_subset_open`. -/
+/-- *Thickening a periodic band.* If an open subset {lean}`W` of $`\mathbb{R} \times X` is invariant
+under the translations $`(x, y) \mapsto (x + k, y)`, $`k \in \mathbb{Z}`, and contains
+$`\mathbb{R} \times K` for a compact set {lean}`K`, then it contains
+$`\mathbb{R} \times \operatorname{thickening}(\delta, K)` for some $`\delta > 0`. This is the
+periodic counterpart, for the noncompact band $`\mathbb{R} \times K`, of
+{name}`IsCompact.exists_thickening_subset_open`. -/
 theorem IsCompact.exists_univ_prod_thickening_subset_open {X : Type*} [PseudoMetricSpace X]
     {K : Set X} (hK : IsCompact K) {W : Set (ℝ × X)} (hW : IsOpen W)
     (hper : ∀ (x : ℝ) (y : X) (k : ℤ), (x, y) ∈ W → (x + k, y) ∈ W) (hKW : univ ×ˢ K ⊆ W) :
@@ -501,9 +521,10 @@ theorem IsCompact.exists_univ_prod_thickening_subset_open {X : Type*} [PseudoMet
       exact hyz⟩
   simpa using hper _ _ ⌊x⌋ h
 
-/-- **A positive lower bound on a periodic band.** A continuous function on `ℝ × X`, `1`-periodic in
-the first coordinate and positive on `ℝ × K` for a compact set `K`, is bounded below by a positive
-constant on a band `ℝ × thickening δ K` for some `δ > 0`. -/
+/-- *A positive lower bound on a periodic band.* A continuous function on $`\mathbb{R} \times X`,
+$`1`-periodic in the first coordinate and positive on $`\mathbb{R} \times K` for a compact set
+{lean}`K`, is bounded below by a positive constant on a band
+$`\mathbb{R} \times \operatorname{thickening}(\delta, K)` for some $`\delta > 0`. -/
 theorem IsCompact.exists_pos_forall_le_of_periodic {X : Type*} [PseudoMetricSpace X]
     {K : Set X} (hK : IsCompact K) {g : ℝ × X → ℝ} (hg : Continuous g)
     (hper : ∀ x y, g (x + 1, y) = g (x, y)) (hpos : ∀ x, ∀ y ∈ K, 0 < g (x, y)) :
@@ -526,9 +547,9 @@ theorem IsCompact.exists_pos_forall_le_of_periodic {X : Type*} [PseudoMetricSpac
     fun p hp ↦ by rw [mem_ofPred_eq]; linarith [hstrip p.1 p.2 hp.2]
   exact ⟨g p₀ / 2, half_pos hp₀pos, δ, hδ, fun x y hy ↦ le_of_lt (hsub ⟨mem_univ _, hy⟩)⟩
 
-/-- **Interior exhaustion by the distance to the complement.** If `δ` tends to `0`, then every
-point `z` of an open set `s` with nonempty complement has a closed ball around it which eventually
-lies in `{y | δ i < infDist y sᶜ}`. -/
+/-- *Interior exhaustion by the distance to the complement.* If {lean}`δ` tends to $`0`, then every
+point {lean}`z` of an open set {lean}`s` with nonempty complement has a closed ball around it which
+eventually lies in $`\{y \mid \delta(i) < \operatorname{infDist}(y, s^c)\}`. -/
 theorem IsOpen.exists_eventually_closedBall_subset_setOf_lt_infDist {X ι : Type*}
     [PseudoMetricSpace X] {s : Set X} (hs : IsOpen s) (hc : sᶜ.Nonempty) {l : Filter ι}
     {δ : ι → ℝ} (hδ : Tendsto δ l (𝓝 0)) {z : X} (hz : z ∈ s) :
@@ -541,9 +562,10 @@ theorem IsOpen.exists_eventually_closedBall_subset_setOf_lt_infDist {X ι : Type
   simp only [mem_ofPred_eq]
   linarith [mem_closedBall.1 hw]
 
-/-- **Values near the frontier.** Let `f` be continuous on the closure of a bounded open set `s`
-with nonempty complement in a proper space, and at most `m` on the frontier of `s`. Then for every
-`η > 0`, `f < m + η` at the points of `s` close enough to the complement of `s`. -/
+/-- *Values near the frontier.* Let {lean}`f` be continuous on the closure of a bounded open set
+{lean}`s` with nonempty complement in a proper space, and at most {lean}`m` on the frontier of
+{lean}`s`. Then for every $`\eta > 0`, $`f < m + \eta` at the points of {lean}`s` close enough to
+the complement of {lean}`s`. -/
 theorem IsOpen.exists_pos_forall_lt_add_of_infDist_lt {X : Type*} [PseudoMetricSpace X]
     [ProperSpace X] {s : Set X} (hs : IsOpen s) (hb : Bornology.IsBounded s) (hc : sᶜ.Nonempty)
     {f : X → ℝ} (hf : ContinuousOn f (closure s)) {m : ℝ} (hm : ∀ z ∈ frontier s, f z ≤ m)
@@ -562,8 +584,9 @@ theorem IsOpen.exists_pos_forall_lt_add_of_infDist_lt {X : Type*} [PseudoMetricS
   refine (le_infDist hc).2 fun w hw => le_of_not_gt fun hwz => hw (hδK ?_)
   exact mem_cthickening_of_dist_le w z δ K ⟨subset_closure hz, hzη⟩ (dist_comm w z ▸ hwz.le)
 
-/-- **Uniform balls around a closed thickening.** A compact set `K` inside an open set `U` has a
-radius `δ > 0` such that the closed `δ`-balls around the points of `cthickening δ K` lie in `U`. -/
+/-- *Uniform balls around a closed thickening.* A compact set {lean}`K` inside an open set {lean}`U`
+has a radius $`\delta > 0` such that the closed $`\delta`-balls around the points of
+$`\operatorname{cthickening}(\delta, K)` lie in {lean}`U`. -/
 theorem IsCompact.exists_forall_closedBall_subset_of_isOpen {X : Type*} [PseudoMetricSpace X]
     {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ δ > 0, ∀ z ∈ cthickening δ K, closedBall z δ ⊆ U := by
@@ -572,9 +595,9 @@ theorem IsCompact.exists_forall_closedBall_subset_of_isOpen {X : Type*} [PseudoM
   exact ⟨δ₀ / 2, hδ, fun z hz => (closedBall_subset_cthickening hz _).trans <|
     (cthickening_cthickening_subset hδ.le hδ.le _).trans <| by rw [add_halves]; exact hδ₀U⟩
 
-/-- A compact subset `K` of an open set `Ω` in a proper space has an open neighbourhood `U` with
-compact closure inside `Ω` that contains the closed balls of radius at most some `δ > 0` about the
-points of `K`. -/
+/-- A compact subset {lean}`K` of an open set {lean}`Ω` in a proper space has an open neighbourhood
+$`U` with compact closure inside {lean}`Ω` that contains the closed balls of radius at most some
+$`\delta > 0` about the points of {lean}`K`. -/
 theorem IsCompact.exists_isOpen_closedBall_subset {X : Type*} [PseudoMetricSpace X]
     [ProperSpace X] {K Ω : Set X} (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) :
     ∃ U : Set X, IsOpen U ∧ ∃ δ > 0, IsCompact (closure U) ∧ closure U ⊆ Ω ∧
@@ -586,9 +609,9 @@ theorem IsCompact.exists_isOpen_closedBall_subset {X : Type*} [PseudoMetricSpace
     fun z hz r hr => (closedBall_subset_ball (hr.trans_lt (half_lt_self hδ))).trans
       (ball_subset_thickening hz δ)⟩
 
-/-- **A uniform bound near a compact set.** If `g` is continuous on an open set `Ω` containing a
-compact set `K`, then there are `δ > 0` and a constant `M` such that the `δ`-thickening of `K` lies
-in `Ω` and `‖g‖ ≤ M` on it. -/
+/-- *A uniform bound near a compact set.* If {lean}`g` is continuous on an open set {lean}`Ω`
+containing a compact set {lean}`K`, then there are $`\delta > 0` and a constant $`M` such that the
+$`\delta`-thickening of {lean}`K` lies in {lean}`Ω` and $`\|g\| \le M` on it. -/
 theorem IsCompact.exists_thickening_subset_and_norm_le_of_continuousOn {X F : Type*}
     [PseudoMetricSpace X] [SeminormedAddGroup F] {K Ω : Set X} {g : X → F} (hK : IsCompact K)
     (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hg : ContinuousOn g Ω) :

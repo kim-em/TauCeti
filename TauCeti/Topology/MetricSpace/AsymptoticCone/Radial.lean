@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Topology.Homotopy.Path
 
+set_option doc.verso true
+
 /-!
 # Radial geometry of asymptotic cone segments
 
@@ -22,11 +24,13 @@ unit points at positive radius normalizes to a path in the unit slice.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Lemma 41.4.
-* `radial_sq_eq_of_minimizing_between` and `radial_sq_interpolation_of_minimizing_segment`
-  from `RadialQuadratic.lean`, adapted upstream from `QuadraticIdentity.lean`.
-* `asymptoticConeRadius_sq_on_metric_segment`, `asymptoticConeRadius_lower_bound_on_unit_segment`,
-  and `exists_normalized_path_of_metric_segment` from `AngularPaths.lean`.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Lemma 41.4.
+* the source's lemma on the squared radius between the endpoints of a minimizing segment and its
+  lemma on radial square interpolation along a minimizing segment from the source file
+  RadialQuadratic.lean, adapted upstream from the source file QuadraticIdentity.lean.
+* the source's lemma on the squared asymptotic cone radius along a metric segment, the source's
+  lower bound for the asymptotic cone radius on a unit segment, and the source's existence lemma
+  for a normalized path along a metric segment, from the source file AngularPaths.lean.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

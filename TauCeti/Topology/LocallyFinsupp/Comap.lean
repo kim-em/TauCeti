@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.LocallyFinsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back functions with locally finite support along injective continuous maps
 
-If `e : X' → X` is continuous and injective and `D : X → Y` has locally finite support, then
-`D ∘ e` has locally finite support: a neighbourhood of `e x'` meeting finitely many points of the
-support of `D` pulls back to a neighbourhood of `x'`, and injectivity keeps the intersection with
-the support of `D ∘ e` finite. This is `Function.locallyFinsupp.comap`.
+If $`e : X' \to X` is continuous and injective and $`D : X \to Y` has locally finite support, then
+$`D \circ e` has locally finite support: a neighbourhood of $`e(x')` meeting finitely many points of
+the support of $`D` pulls back to a neighbourhood of $`x'`, and injectivity keeps the intersection
+with the support of $`D \circ e` finite. This is {forward}`Function.locallyFinsupp.comap`.
 
 For an open or closed immersion of schemes it restricts an algebraic cycle to the subscheme.
 -/
@@ -30,8 +33,8 @@ section Zero
 
 variable [Zero Y]
 
-/-- The pullback `D ∘ e` of a function with locally finite support along an injective continuous
-map. -/
+/-- The pullback $`D \circ e` of a function with locally finite support along an injective
+continuous map. -/
 noncomputable def comap (e : X' → X) (he : Continuous e) (he' : Injective e)
     (D : locallyFinsupp X Y) : locallyFinsupp X' Y where
   toFun := D ∘ e

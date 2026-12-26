@@ -8,19 +8,24 @@ module
 public import Mathlib.Topology.InductiveDimension.Classes
 
 import Mathlib.Topology.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of zero-dimensional spaces
 
-A product of zero-dimensional spaces, over an arbitrary index type, is zero-dimensional: the
-basic open sets of the product topology, finite products of clopen sets of the factors, are
-clopen. Mathlib provides zero-dimensionality for discrete spaces, for countable completely regular
-spaces and for locally compact Hausdorff totally disconnected spaces; the product instance covers
-spaces such as Baire space `ℕ → ℕ`, which is neither discrete, countable nor locally compact.
+A product of zero-dimensional spaces, over an arbitrary index type, is zero-dimensional: the basic
+open sets of the product topology, finite products of clopen sets of the factors, are clopen.
+Mathlib provides zero-dimensionality for discrete spaces, for countable completely regular spaces
+and for locally compact Hausdorff totally disconnected spaces; the product instance covers spaces
+such as Baire space $`\mathbb{N} \to \mathbb{N}`, which is neither discrete, countable nor locally
+compact.
 
 ## Main results
 
-* `TauCeti.zeroDimensionalSpace_pi`: a product of zero-dimensional spaces is zero-dimensional.
+* {forward}`TauCeti.zeroDimensionalSpace_pi`: a product of zero-dimensional spaces is
+  zero-dimensional.
 -/
 
 public section
@@ -29,8 +34,8 @@ open Set TopologicalSpace
 
 namespace TauCeti
 
-/-- **A product of zero-dimensional spaces is zero-dimensional.** In particular Baire space
-`ℕ → ℕ` is zero-dimensional. -/
+/-- *A product of zero-dimensional spaces is zero-dimensional.* In particular Baire space
+$`\mathbb{N} \to \mathbb{N}` is zero-dimensional. -/
 instance zeroDimensionalSpace_pi {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     [∀ i, ZeroDimensionalSpace (X i)] : ZeroDimensionalSpace (∀ i, X i) := by
   refine ZeroDimensionalSpace.of_isTopologicalBasis ?_

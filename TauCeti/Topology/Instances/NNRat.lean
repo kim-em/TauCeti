@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Metric coercions from `ℚ≥0` into `ℝ≥0` and `ℝ`
+# Metric coercions from $`\mathbb{Q}\ge0` into $`\mathbb{R}\ge0` and $`\mathbb{R}`
 
-The canonical coercions `ℚ≥0 → ℝ≥0` and `ℚ≥0 → ℝ` are isometries, and hence preserve `dist`,
-`nndist`, and `edist`. The coercion `ℚ≥0 → ℝ≥0` has dense range, so two continuous functions on
-`ℝ≥0` that agree at nonnegative rationals are equal.
+The canonical coercions $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` and $`\mathbb{Q}\ge0 \to \mathbb{R}`
+are isometries, and hence preserve {name}`dist`, {name}`nnDist`, and {name}`edist`. The coercion
+$`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` has dense range, so two continuous functions on
+$`\mathbb{R}\ge0` that agree at nonnegative rationals are equal.
 
 ## Main results
 
-* `NNRat.isometry_cast_nnreal` and `NNRat.isometry_cast_real`: the coercions `ℚ≥0 → ℝ≥0` and
-  `ℚ≥0 → ℝ` are isometries.
-* `NNRat.dist_cast_nnreal`, `NNRat.nndist_cast_nnreal`, `NNRat.edist_cast_nnreal`: metric
-  preservation under `ℚ≥0 → ℝ≥0`.
-* `NNRat.dist_cast_real`, `NNRat.nndist_cast_real`, `NNRat.edist_cast_real`: metric preservation
-  under `ℚ≥0 → ℝ`.
-* `NNRat.denseRange_cast_nnreal`: the coercion `ℚ≥0 → ℝ≥0` has dense range.
+* {forward}`NNRat.isometry_cast_nnreal` and {forward}`NNRat.isometry_cast_real`: the coercions
+  $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` and $`\mathbb{Q}\ge0 \to \mathbb{R}` are isometries.
+* {forward}`NNRat.dist_cast_nnreal`, {forward}`NNRat.nndist_cast_nnreal`,
+  {forward}`NNRat.edist_cast_nnreal`: metric preservation under
+  $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0`.
+* {forward}`NNRat.dist_cast_real`, {forward}`NNRat.nndist_cast_real`,
+  {forward}`NNRat.edist_cast_real`: metric preservation under $`\mathbb{Q}\ge0 \to \mathbb{R}`.
+* {forward}`NNRat.denseRange_cast_nnreal`: the coercion $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` has
+  dense range.
 -/
 
 public section
@@ -32,7 +38,7 @@ open scoped NNReal
 
 namespace NNRat
 
-/-- The coercion `ℚ≥0 → ℝ≥0` is an isometry. -/
+/-- The coercion $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` is an isometry. -/
 theorem isometry_cast_nnreal : Isometry ((↑) : ℚ≥0 → ℝ≥0) := by
   intro r s
   rw [edist_dist, edist_dist, NNRat.dist_eq, Rat.dist_eq, NNReal.dist_eq]
@@ -40,7 +46,7 @@ theorem isometry_cast_nnreal : Isometry ((↑) : ℚ≥0 → ℝ≥0) := by
     (map_nnratCast NNReal.toRealHom q).trans (map_nnratCast (Rat.castHom ℝ) q).symm
   rw [hcast r, hcast s]
 
-/-- The coercion `ℚ≥0 → ℝ` is an isometry. -/
+/-- The coercion $`\mathbb{Q}\ge0 \to \mathbb{R}` is an isometry. -/
 theorem isometry_cast_real : Isometry ((↑) : ℚ≥0 → ℝ) := by
   have hcomp : ((↑) : ℚ≥0 → ℝ) = ((↑) : ℝ≥0 → ℝ) ∘ ((↑) : ℚ≥0 → ℝ≥0) := by
     ext q
@@ -48,41 +54,43 @@ theorem isometry_cast_real : Isometry ((↑) : ℚ≥0 → ℝ) := by
   rw [hcomp]
   exact NNReal.isometry_coe.comp isometry_cast_nnreal
 
-/-- Distance in `ℝ≥0` between coerced nonnegative rationals equals their distance in `ℚ≥0`. -/
+/-- Distance in $`\mathbb{R}\ge0` between coerced nonnegative rationals equals their distance in
+$`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem dist_cast_nnreal (x y : ℚ≥0) : dist (x : ℝ≥0) (y : ℝ≥0) = dist x y :=
   isometry_cast_nnreal.dist_eq x y
 
-/-- Nonnegative distance in `ℝ≥0` between coerced nonnegative rationals equals their `nndist` in
-`ℚ≥0`. -/
+/-- Nonnegative distance in $`\mathbb{R}\ge0` between coerced nonnegative rationals equals their
+{name}`nnDist` in $`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem nndist_cast_nnreal (x y : ℚ≥0) : nnDist (x : ℝ≥0) (y : ℝ≥0) = nnDist x y :=
   isometry_cast_nnreal.nnDist_eq x y
 
-/-- Extended distance in `ℝ≥0` between coerced nonnegative rationals equals their `edist` in
-`ℚ≥0`. -/
+/-- Extended distance in $`\mathbb{R}\ge0` between coerced nonnegative rationals equals their
+{name}`edist` in $`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem edist_cast_nnreal (x y : ℚ≥0) : edist (x : ℝ≥0) (y : ℝ≥0) = edist x y :=
   isometry_cast_nnreal.edist_eq x y
 
-/-- Distance in `ℝ` between coerced nonnegative rationals equals their distance in `ℚ≥0`. -/
+/-- Distance in $`\mathbb{R}` between coerced nonnegative rationals equals their distance in
+$`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem dist_cast_real (x y : ℚ≥0) : dist (x : ℝ) (y : ℝ) = dist x y :=
   isometry_cast_real.dist_eq x y
 
-/-- Nonnegative distance in `ℝ` between coerced nonnegative rationals equals their `nndist` in
-`ℚ≥0`. -/
+/-- Nonnegative distance in $`\mathbb{R}` between coerced nonnegative rationals equals their
+{name}`nnDist` in $`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem nndist_cast_real (x y : ℚ≥0) : nnDist (x : ℝ) (y : ℝ) = nnDist x y :=
   isometry_cast_real.nnDist_eq x y
 
-/-- Extended distance in `ℝ` between coerced nonnegative rationals equals their `edist` in
-`ℚ≥0`. -/
+/-- Extended distance in $`\mathbb{R}` between coerced nonnegative rationals equals their
+{name}`edist` in $`\mathbb{Q}\ge0`. -/
 @[norm_cast, simp]
 theorem edist_cast_real (x y : ℚ≥0) : edist (x : ℝ) (y : ℝ) = edist x y :=
   isometry_cast_real.edist_eq x y
 
-/-- The coercion `ℚ≥0 → ℝ≥0` has dense range. -/
+/-- The coercion $`\mathbb{Q}\ge0 \to \mathbb{R}\ge0` has dense range. -/
 theorem denseRange_cast_nnreal : DenseRange ((↑) : ℚ≥0 → ℝ≥0) := by
   refine dense_of_exists_between fun a b hab ↦ ?_
   obtain ⟨q, hq, haq, hqb⟩ := (NNReal.lt_iff_exists_rat_btwn a b).1 hab

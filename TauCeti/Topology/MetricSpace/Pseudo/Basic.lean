@@ -11,27 +11,31 @@ import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 import TauCeti.Topology.EMetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence, Cauchy and separation criteria from distance bounds
 
-A family of functions into a pseudometric space whose distance to a limit function on `s` is
-eventually bounded by a quantity tending to `0` converges uniformly on `s`
-(`TauCeti.tendstoUniformlyOn_of_dist_le`). Likewise, an eventually vanishing uniform bound on the
-pairwise distances `dist (F p.1 x) (F p.2 x)` along `l ×ˢ l` implies `UniformCauchySeqOn F l s`
-(`TauCeti.uniformCauchySeqOn_of_dist_le`), and uniform convergence transfers between two families
-whose uniform distance on `s` is eventually bounded by a quantity tending to `0`
-(`TendstoUniformlyOn.congr_dist_le`).
+A family of functions into a pseudometric space whose distance to a limit function on $`s` is
+eventually bounded by a quantity tending to $`0` converges uniformly on $`s`
+({forward}`TauCeti.tendstoUniformlyOn_of_dist_le`). Likewise, an eventually vanishing uniform bound
+on the pairwise distances $`\operatorname{dist}(F(p_1, x), F(p_2, x))` along {forward_lean}`l ×ˢ l`
+implies $`\operatorname{UniformCauchySeqOn}(F, l, s)`
+({forward}`TauCeti.uniformCauchySeqOn_of_dist_le`), and uniform convergence transfers between two
+families whose uniform distance on $`s` is eventually bounded by a quantity tending to $`0`
+({forward}`TendstoUniformlyOn.congr_dist_le`).
 
 A family whose pairwise distances are bounded by those of a Cauchy family along the same filter
-is Cauchy (`Cauchy.map_of_dist_le`).
+is Cauchy ({forward}`Cauchy.map_of_dist_le`).
 
 For families with varying index types, multiplication by a convergent factor preserves uniform
-convergence to a constant (`Filter.Tendsto.eventually_dist_mul_le`).
+convergence to a constant ({forward}`Filter.Tendsto.eventually_dist_mul_le`).
 
 A family of maps into a pseudometric space separates points through some entourage exactly when
 it separates them through some positive distance
-(`TauCeti.exists_separating_entourage_iff_exists_pos_dist`).
+({forward}`TauCeti.exists_separating_entourage_iff_exists_pos_dist`).
 -/
 
 public section
@@ -53,8 +57,9 @@ theorem _root_.Cauchy.map_of_dist_le {γ : Type*} [PseudoMetricSpace γ] {f : ι
   exact squeeze_zero (fun _ ↦ dist_nonneg) (fun p ↦ h p.1 p.2)
     (tendsto_uniformity_iff_dist_tendsto_zero.mp hlim)
 
-/-- If, eventually along `l`, the distance from `F i` to `f` on `s` is at most `u i`, and `u`
-tends to `0` along `l`, then `F` converges to `f` uniformly on `s`. -/
+/-- If, eventually along {lean}`l`, the distance from $`F(i)` to {lean}`f` on {lean}`s` is at most
+$`u(i)`, and {lean}`u` tends to $`0` along {lean}`l`, then {lean}`F` converges to {lean}`f`
+uniformly on {lean}`s`. -/
 theorem tendstoUniformlyOn_of_dist_le (hu : Tendsto u l (𝓝 0))
     (h : ∀ᶠ i in l, ∀ x ∈ s, dist (F i x) (f x) ≤ u i) : TendstoUniformlyOn F f l s := by
   have hmajorant : Tendsto (fun i ↦ ENNReal.ofReal (u i)) l (𝓝 0) := by
@@ -65,8 +70,9 @@ theorem tendstoUniformlyOn_of_dist_le (hu : Tendsto u l (𝓝 0))
   rw [edist_dist]
   exact ENNReal.ofReal_le_ofReal (hi x hx)
 
-/-- If, eventually along `l ×ˢ l`, the distance between `F p.1` and `F p.2` on `s` is at most
-`u p`, and `u` tends to `0` along `l ×ˢ l`, then `F` is uniformly Cauchy on `s`. -/
+/-- If, eventually along {lean}`l ×ˢ l`, the distance between $`F(p_1)` and $`F(p_2)` on {lean}`s`
+is at most $`u(p)`, and {lean}`u` tends to $`0` along {lean}`l ×ˢ l`, then {lean}`F` is uniformly
+Cauchy on {lean}`s`. -/
 theorem uniformCauchySeqOn_of_dist_le {u : ι × ι → ℝ} (hu : Tendsto u (l ×ˢ l) (𝓝 0))
     (h : ∀ᶠ p in l ×ˢ l, ∀ x ∈ s, dist (F p.1 x) (F p.2 x) ≤ u p) :
     UniformCauchySeqOn F l s := by
@@ -76,9 +82,10 @@ theorem uniformCauchySeqOn_of_dist_le {u : ι × ι → ℝ} (hu : Tendsto u (l 
   rw [Real.dist_eq, sub_zero] at hpu
   exact hεV ((hp x hx).trans_lt ((le_abs_self _).trans_lt hpu))
 
-/-- Suppose `a` converges along `l`. If, eventually along `l ×ˢ l`, the bound
-`dist (F p.1 x) (F p.2 x) ≤ C * dist (a p.1) (a p.2)` holds simultaneously for every
-`x ∈ s` with a fixed constant `C`, then `F` is uniformly Cauchy on `s`. -/
+/-- Suppose {lean}`a` converges along {lean}`l`. If, eventually along {lean}`l ×ˢ l`, the bound
+{lean}`∀ (p : ι × ι) (x : α), dist (F p.1 x) (F p.2 x) ≤ C * dist (a p.1) (a p.2)` holds
+simultaneously for every $`x \in s` with a fixed constant {lean}`C`, then {lean}`F` is uniformly
+Cauchy on {lean}`s`. -/
 theorem uniformCauchySeqOn_of_dist_le_mul_dist {γ : Type*} [PseudoMetricSpace γ]
     {a : ι → γ} {z : γ} (ha : Tendsto a l (𝓝 z)) (C : ℝ)
     (h : ∀ᶠ p in l ×ˢ l, ∀ x ∈ s,
@@ -88,8 +95,9 @@ theorem uniformCauchySeqOn_of_dist_le_mul_dist {γ : Type*} [PseudoMetricSpace �
   simpa only [Function.comp_apply, dist_self, mul_zero] using tendsto_const_nhds.mul
     ((ha.comp tendsto_fst).dist (ha.comp tendsto_snd))
 
-/-- If `F` converges uniformly to `f` on `s`, and eventually along `l` the distance between `F i`
-and `G i` on `s` is at most `u i` with `u → 0`, then `G` also converges uniformly to `f` on `s`. -/
+/-- If {lean}`F` converges uniformly to {lean}`f` on {lean}`s`, and eventually along {lean}`l` the
+distance between $`F(i)` and $`G(i)` on {lean}`s` is at most $`u(i)` with $`u \to 0`, then {lean}`G`
+also converges uniformly to {lean}`f` on {lean}`s`. -/
 theorem _root_.TendstoUniformlyOn.congr_dist_le {G : ι → α → β}
     (hF : TendstoUniformlyOn F f l s) (hu : Tendsto u l (𝓝 0))
     (h : ∀ᶠ i in l, ∀ x ∈ s, dist (F i x) (G i x) ≤ u i) :
@@ -123,10 +131,10 @@ theorem _root_.Filter.Tendsto.eventually_dist_mul_le {ι β : Type*} [PseudoMetr
   rw [eventually_comap] at h
   exact h.mono fun i hi a ↦ hi ⟨i, a⟩ rfl
 
-/-- A family `g` of maps from a type `α` into a pseudometric space `β` separates points through
-some entourage exactly when it separates them through some distance `δ > 0`: two points are equal
-as soon as all their images are `U`-close, if and only if distinct points have images more than `δ`
-apart. -/
+/-- A family {lean}`g` of maps from a type {lean}`α` into a pseudometric space {lean}`β` separates
+points through some entourage exactly when it separates them through some distance $`\delta > 0`:
+two points are equal as soon as all their images are $`U`-close, if and only if distinct points have
+images more than $`\delta` apart. -/
 theorem exists_separating_entourage_iff_exists_pos_dist (g : ι → α → β) :
     (∃ U ∈ 𝓤 β, ∀ x y : α, (∀ i, (g i x, g i y) ∈ U) → x = y) ↔
       ∃ δ > 0, ∀ x y : α, x ≠ y → ∃ i, δ < dist (g i x) (g i y) := by

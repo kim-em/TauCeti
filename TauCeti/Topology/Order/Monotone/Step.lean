@@ -9,6 +9,8 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 
+set_option doc.verso true
+
 /-!
 # Bounds from monotonicity under unit steps
 
@@ -17,9 +19,9 @@ decreasing under unit steps on a half-line and converging at infinity, is
 bounded below by its limit there. This lets recurrence relations give bounds even without
 monotonicity between consecutive steps, for example in estimates for special functions.
 
-The argument is adapted from `nonneg_of_antitone_step_of_tendsto` in
-`DLMF/Gamma/Inequalities.lean` of B. Braams' lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0).
+The argument is adapted from the source's lemma that an antitone step function tending to a limit is
+nonnegative in the file DLMF/Gamma/Inequalities.lean of B. Braams' lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0).
 -/
 
 public section
@@ -28,8 +30,8 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- The value at `x` of a function from the reals to a preorder with an order-closed topology,
-decreasing under unit steps on `[x, ∞)`, bounds its limit at infinity from above. -/
+/-- The value at {lean}`x` of a function from the reals to a preorder with an order-closed topology,
+decreasing under unit steps on $`[x, \infty)`, bounds its limit at infinity from above. -/
 theorem le_of_add_one_le_of_tendsto {α : Type*} [TopologicalSpace α] [Preorder α]
     [OrderClosedTopology α] {f : ℝ → α} {x : ℝ} {l : α}
     (hstep : ∀ y, x ≤ y → f (y + 1) ≤ f y) (hlim : Tendsto f atTop (𝓝 l)) : l ≤ f x := by

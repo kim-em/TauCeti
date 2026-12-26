@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed images of closed sets under maps that are proper on a larger set
@@ -14,16 +17,17 @@ The image of a closed set on which a map is continuous is closed, provided the s
 whose intersection with every preimage of a compact set is compact. The target is a Hausdorff
 compactly coherent space.
 
-For a map continuous on a set `N` whose intersection with every preimage of a compact set is
-compact, a property holding near the points of `N` over `y₀` holds at the points of `N` over every
-point near `y₀` (`ContinuousOn.eventually_nhds_fiber_of_isCompact_inter_preimage`): the
-restriction to `N` is proper, hence closed.
+For a map continuous on a set $`N` whose intersection with every preimage of a compact set is
+compact, a property holding near the points of $`N` over $`y_0` holds at the points of $`N` over
+every point near $`y_0` ({forward}`ContinuousOn.eventually_nhds_fiber_of_isCompact_inter_preimage`):
+the restriction to $`N` is proper, hence closed.
 -/
 
 public section
 
-/-- The image of a closed set `S` on which `f` is continuous is closed, provided `S` lies in a set
-`N` whose intersection with every preimage `f ⁻¹' K` of a compact set is compact. -/
+/-- The image of a closed set {lean}`S` on which {lean}`f` is continuous is closed, provided
+{lean}`S` lies in a set {lean}`N` whose intersection with every preimage {forward_lean}`f ⁻¹' K` of
+a compact set is compact. -/
 theorem _root_.IsClosed.image_of_isCompact_inter_preimage {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] [CompactlyCoherentSpace Y] {f : X → Y} {S N : Set X}
     (hS : IsClosed S) (hcont : ContinuousOn f S) (hSN : S ⊆ N)
@@ -45,10 +49,10 @@ theorem _root_.IsClosed.image_of_isCompact_inter_preimage {X Y : Type*} [Topolog
   rwa [Set.image_univ, Set.range_domRestrict] at himgclosed
 
 open Filter Topology in
-/-- If `f` is continuous on `N`, the points of `N` over every compact set form a compact set, and
-`p` holds near every point of `N` over `y₀`, then for `y` close enough to `y₀`, `p` holds at every
-point of `N` over `y`: the restriction of `f` to `N` is a proper map, hence closed
-(`IsClosedMap.eventually_nhds_fiber`). -/
+/-- If {lean}`f` is continuous on {lean}`N`, the points of {lean}`N` over every compact set form a
+compact set, and {lean}`p` holds near every point of {lean}`N` over {lean}`y₀`, then for $`y` close
+enough to {lean}`y₀`, {lean}`p` holds at every point of {lean}`N` over $`y`: the restriction of
+{lean}`f` to {lean}`N` is a proper map, hence closed ({name}`IsClosedMap.eventually_nhds_fiber`). -/
 theorem _root_.ContinuousOn.eventually_nhds_fiber_of_isCompact_inter_preimage {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] [CompactlyCoherentSpace Y] {f : X → Y}
     {N : Set X} (hf : ContinuousOn f N)

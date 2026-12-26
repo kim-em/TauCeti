@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.GromovHausdorff.MetricCoupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov–Hausdorff distance through metric couplings
 
 The Gromov–Hausdorff distance between compact nonempty metric spaces, possibly in independent
-universes and read in `ℝ≥0∞` as `ENNReal.ofReal (ghDist X Y)`, is computed by the Hausdorff terms of
-their metric couplings. The
-Gromov–Hausdorff distance is at most the Hausdorff term of every metric coupling: for every radius
-strictly above that term, the strict sublevel is a correspondence of distortion at most twice the
-radius. Conversely, a correspondence gives a coupling whose Hausdorff term is at most half its
-distortion.
+universes and read in $`\mathbb{R}\ge0\infty` as {name}`ENNReal.ofReal` applied to
+{name (full := GromovHausdorff.ghDist)}`ghDist` $`X` $`Y`, is computed by the Hausdorff terms of
+their metric couplings. The Gromov–Hausdorff distance is at most the Hausdorff term of every metric
+coupling: for every radius strictly above that term, the strict sublevel is a correspondence of
+distortion at most twice the radius. Conversely, a correspondence gives a coupling whose Hausdorff
+term is at most half its distortion.
 
 ## Main results
 
-* `TauCeti.IsMetricCoupling.ofReal_ghDist_le_hausdorffEDist`: a coupling-wise upper bound.
-* `TauCeti.ofReal_ghDist_eq_iInf_hausdorffEDist`: the infimum formula over metric couplings.
+* {forward}`TauCeti.IsMetricCoupling.ofReal_ghDist_le_hausdorffEDist`: a coupling-wise upper bound.
+* {forward}`TauCeti.ofReal_ghDist_eq_iInf_hausdorffEDist`: the infimum formula over metric
+  couplings.
 
 ## References
 
 * S. N. Evans, J. Pitman and A. Winter, *Rayleigh processes, real trees, and root growth with
   re-grafting*, Probab. Theory Related Fields 134 (2006), 81–126, arXiv:math/0402293v2,
   (2.12)–(2.13), p. 12, for the strict-sublevel correspondence.
-* G. Miermont, *Tessellations of random maps of arbitrary genus*, Ann. Sci. Éc. Norm. Supér. 42
+* G. Miermont, _Tessellations of random maps of arbitrary genus_, Ann. Sci. Éc. Norm. Supér. 42
   (2009), 725–781, arXiv:0712.3688v2, proof of Proposition 6, pp. 39–40.
-* D. Burago, Y. Burago and S. Ivanov, *A Course in Metric Geometry*, AMS, 2001, Theorem 7.3.25,
+* D. Burago, Y. Burago and S. Ivanov, _A Course in Metric Geometry_, AMS, 2001, Theorem 7.3.25,
   for the distortion formula, and Remark 7.3.12, p. 255, for the infimum over metrics on the
   disjoint union.
 * R. Abraham, J.-F. Delmas and P. Hoscheit, *A note on the Gromov–Hausdorff–Prokhorov distance
@@ -64,7 +68,8 @@ theorem IsMetricCoupling.ofReal_ghDist_le_hausdorffEDist {f : X → Y → ℝ≥
   exact ENNReal.div_le_of_le_mul ((iInf₂_le _ hC).trans (hD.trans_eq (mul_comm _ _)))
 
 variable (X Y) in
-/-- `ENNReal.ofReal (ghDist X Y)` is the infimum of the Hausdorff terms of all metric couplings. -/
+/-- {name}`ENNReal.ofReal` applied to {name (full := GromovHausdorff.ghDist)}`ghDist` $`X` $`Y` is
+the infimum of the Hausdorff terms of all metric couplings. -/
 theorem ofReal_ghDist_eq_iInf_hausdorffEDist :
     ENNReal.ofReal (GromovHausdorff.ghDist X Y) =
       ⨅ (f : X → Y → ℝ≥0∞) (hf : IsMetricCoupling f),

@@ -8,36 +8,41 @@ module
 public import TauCeti.RingTheory.Ideal.Pure
 public import TauCeti.Topology.LocallyConstant.CharFn
 public import TauCeti.Topology.LocallyConstant.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal of compactly supported locally constant functions
 
-For a topological space `X` and a semiring `R`, the locally constant functions `X → R` with compact
-support form an ideal `C_c(X, R)` of the ring `C(X, R) = LocallyConstant X R`
-(`LocallyConstant.compactlySupportedIdeal`): the product of any locally constant function with a
-compactly supported one is compactly supported. Over a commutative semiring `R`, its underlying
-`R`-module is the module `C_c^∞(X, R)` of test functions
-(`LocallyConstant.restrictScalars_compactlySupportedIdeal`).
+For a topological space $`X` and a semiring $`R`, the locally constant functions $`X \to R` with
+compact support form an ideal $`C_c(X, R)` of the ring $`C(X, R)` =
+{forward_lean (ns := LocallyConstant)}`LocallyConstant X R`
+({forward}`LocallyConstant.compactlySupportedIdeal`): the product of any locally constant function
+with a compactly supported one is compactly supported. Over a commutative semiring $`R`, its
+underlying $`R`-module is the module $`C_c^{\infty}(X, R)` of test functions
+({forward}`LocallyConstant.restrictScalars_compactlySupportedIdeal`).
 
-Every `f ∈ C_c(X, R)` is fixed by the characteristic function of its support, which is a compact
-clopen set, so this characteristic function lies in `C_c(X, R)` as well
-(`LocallyConstant.charFn_support_mul`). By the elementwise criterion for pure ideals
-(`Ideal.pure_iff_forall_exists_eq_mul`), the ideal `C_c(X, R)` of a commutative ring `R` is pure:
-`C(X, R) ⧸ C_c(X, R)` is flat over `C(X, R)`. Equivalently, `C_c(X, R) ⊗ M → M` is injective for
-every `C(X, R)`-module `M`. This is what makes `C_c(X, R) ⊗ M` the smooth part of `M` when `X` is a
-locally profinite set.
+Every $`f \in C_c(X, R)` is fixed by the characteristic function of its support, which is a compact
+clopen set, so this characteristic function lies in $`C_c(X, R)` as well
+({forward}`LocallyConstant.charFn_support_mul`). By the elementwise criterion for pure ideals
+({name}`Ideal.pure_iff_forall_exists_eq_mul`), the ideal $`C_c(X, R)` of a commutative ring $`R` is
+pure: $`C(X, R) / C_c(X, R)` is flat over $`C(X, R)`. Equivalently, $`C_c(X, R) \otimes M \to M` is
+injective for every $`C(X, R)`-module $`M`. This is what makes $`C_c(X, R) \otimes M` the smooth
+part of $`M` when $`X` is a locally profinite set.
 
 ## Main definitions
 
-* `LocallyConstant.compactlySupportedIdeal X R`: the ideal `C_c(X, R)` of `C(X, R)`.
+* {forward}`LocallyConstant.compactlySupportedIdeal` applied to $`X` and $`R`: the ideal
+  $`C_c(X, R)` of $`C(X, R)`.
 
 ## Main results
 
-* `LocallyConstant.charFn_support_mul`: a locally constant function is fixed by multiplication with
-  the characteristic function of its support.
-* `LocallyConstant.exists_charFn_mul_eq_of_mem_compactlySupportedIdeal`: in a Hausdorff space,
-  every `f ∈ C_c(X, R)` is fixed by `1_U` for some compact open set `U`.
-* `LocallyConstant.instPureCompactlySupportedIdeal`: the ideal `C_c(X, R)` is pure.
+* {forward}`LocallyConstant.charFn_support_mul`: a locally constant function is fixed by
+  multiplication with the characteristic function of its support.
+* {forward}`LocallyConstant.exists_charFn_mul_eq_of_mem_compactlySupportedIdeal`: in a Hausdorff
+  space, every $`f \in C_c(X, R)` is fixed by $`1_U` for some compact open set $`U`.
+* {forward}`LocallyConstant.instPureCompactlySupportedIdeal`: the ideal $`C_c(X, R)` is pure.
 
 ## References
 
@@ -58,7 +63,7 @@ section Semiring
 variable [Semiring R]
 
 variable (X R) in
-/-- The ideal `C_c(X, R)` of the ring `C(X, R)` of locally constant functions, consisting of the
+/-- The ideal $`C_c(X, R)` of the ring $`C(X, R)` of locally constant functions, consisting of the
 locally constant functions with compact support. -/
 def compactlySupportedIdeal : Ideal (LocallyConstant X R) where
   carrier := {f | HasCompactSupport f}
@@ -86,15 +91,15 @@ theorem charFn_support_mul (f : LocallyConstant X R) : charFn R f.isClopen_suppo
   · simp [hx]
   · simp [coe_charFn, Set.indicator_of_mem (show x ∈ support f from hx)]
 
-/-- In a Hausdorff space, the characteristic function `1_U` of a compact open set `U` has compact
-support. -/
+/-- In a Hausdorff space, the characteristic function $`1_U` of a compact open set {lean}`U` has
+compact support. -/
 theorem _root_.TopologicalSpace.CompactOpens.charFn_mem_compactlySupportedIdeal [T2Space X]
     (U : CompactOpens X) : U.charFn R ∈ compactlySupportedIdeal X R := by
   rw [CompactOpens.charFn_def]
   exact LocallyConstant.charFn_mem_compactlySupportedIdeal _ U.isCompact
 
-/-- In a Hausdorff space, every `f ∈ C_c(X, R)` is fixed by `1_U` for some compact open `U`, for
-instance its support. -/
+/-- In a Hausdorff space, every $`f \in C_c(X, R)` is fixed by $`1_U` for some compact open $`U`,
+for instance its support. -/
 theorem exists_charFn_mul_eq_of_mem_compactlySupportedIdeal [T2Space X] {f : LocallyConstant X R}
     (hf : f ∈ compactlySupportedIdeal X R) : ∃ U : CompactOpens X, U.charFn R * f = f := by
   let U : CompactOpens X :=
@@ -105,15 +110,16 @@ theorem exists_charFn_mul_eq_of_mem_compactlySupportedIdeal [T2Space X] {f : Loc
 
 end Semiring
 
-/-- Over a commutative semiring `R`, the `R`-module underlying the ideal `C_c(X, R)` is the module
-`C_c^∞(X, R)` of locally constant functions with compact support. -/
+/-- Over a commutative semiring {lean}`R`, the {lean}`R`-module underlying the ideal $`C_c(X, R)` is
+the module $`C_c^{\infty}(X, R)` of locally constant functions with compact support. -/
 theorem restrictScalars_compactlySupportedIdeal [CommSemiring R] :
     (compactlySupportedIdeal X R).restrictScalars R = compactlySupported R X R :=
   Submodule.ext fun _ => by
     rw [Submodule.restrictScalars_mem, mem_compactlySupportedIdeal, mem_compactlySupported]
 
-/-- For a commutative ring `R`, the ideal `C_c(X, R)` is pure: `C(X, R) ⧸ C_c(X, R)` is flat over
-`C(X, R)`. Equivalently, each `f ∈ C_c(X, R)` is `f * g` for some `g ∈ C_c(X, R)`. -/
+/-- For a commutative ring {lean}`R`, the ideal $`C_c(X, R)` is pure: $`C(X, R) / C_c(X, R)` is flat
+over $`C(X, R)`. Equivalently, each $`f \in C_c(X, R)` is $`f \cdot g` for some $`g \in C_c(X, R)`.
+-/
 instance instPureCompactlySupportedIdeal [CommRing R] : (compactlySupportedIdeal X R).Pure :=
   (Ideal.pure_iff_forall_exists_eq_mul _).2 fun f hf =>
     ⟨charFn R f.isClopen_support,

@@ -9,6 +9,8 @@ public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Locally ordering the distinct values of a finite family
 
@@ -47,10 +49,10 @@ theorem isOpen_setOf_strictAnti {ι Y : Type*} [Finite ι] [Preorder ι] [Linear
   rw [h]
   exact isOpen_iInter_of_finite fun _ ↦ isOpen_lt (continuous_apply _) (continuous_apply _)
 
-/-- A finite family converging along a filter `l`, whose members with equal limits eventually
-coincide along `l`, admits a fixed selection of labels whose values eventually enumerate its
+/-- A finite family converging along a filter {lean}`l`, whose members with equal limits eventually
+coincide along {lean}`l`, admits a fixed selection of labels whose values eventually enumerate its
 range in strictly increasing order. Only pairs with equal limits need an equality hypothesis.
-For `l = 𝓝 x₀` and a family continuous at `x₀`, the limits are the central values. -/
+For $`l = \mathcal{N} x_0` and a family continuous at $`x_0`, the limits are the central values. -/
 theorem exists_eventually_strictMono_range_eq {B Y ι : Type*} [LinearOrder Y]
     [TopologicalSpace Y] [OrderClosedTopology Y] [Finite ι] {f : ι → B → Y} {l : Filter B}
     {a : ι → Y} (hf : ∀ i, Tendsto (f i) l (𝓝 (a i)))
@@ -83,9 +85,10 @@ theorem exists_eventually_strictMono_range_eq {B Y ι : Type*} [LinearOrder Y]
   exact ⟨fun _ _ hij ↦ hx _ _ hij,
     Subset.antisymm (range_subset_iff.2 fun i ↦ mem_range_self (e i)) (range_subset_iff.2 hm)⟩
 
-/-- On a preconnected space, a finite set `G` of continuous functions into a linear
-order, no two of which take the same value at any point, can be listed as `θ₀, θ₁, …, θₖ₋₁`
-with `θ₀ x < θ₁ x < ⋯ < θₖ₋₁ x` at every point `x`. -/
+/-- On a preconnected space, a finite set {lean}`G` of continuous functions into a linear order, no
+two of which take the same value at any point, can be listed as
+$`\theta_0, \theta_1, \ldots, \theta_{k-1}` with
+$`\theta_0 x < \theta_1 x < \cdots < \theta_{k-1} x` at every point $`x`. -/
 theorem exists_strictMono_range_eq {B Y : Type*} [TopologicalSpace B] [PreconnectedSpace B]
     [LinearOrder Y] [TopologicalSpace Y] [OrderClosedTopology Y] {G : Set (B → Y)}
     (hG : G.Finite) (hc : ∀ g ∈ G, Continuous g) (hne : G.Pairwise fun f g ↦ ∀ x, f x ≠ g x) :

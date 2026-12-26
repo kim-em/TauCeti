@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Topology.KTheory.Ring
 public import TauCeti.Topology.VectorBundle.FiniteRank.Atlas.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary topological K-theory of disjoint unions
 
-Restriction induces a ring isomorphism `TopologicalKZero.sigmaRingEquiv` from the ordinary
-`K⁰` of a disjoint union to the product of the `K⁰` rings of its summands. This includes
-complex and real K-theory, with no finiteness assumption on the indexing type.
+Restriction induces a ring isomorphism
+{forward (full := TauCeti.TopologicalKZero.sigmaRingEquiv)}`TopologicalKZero.sigmaRingEquiv` from
+the ordinary $`K^0` of a disjoint union to the product of the $`K^0` rings of its summands. This
+includes complex and real K-theory, with no finiteness assumption on the indexing type.
 
 Every family of virtual bundles has a global representative obtained by pasting the two
 bundles in each difference separately. Equality of two classes is also detected on the
 summands. The key point is that the common stabilizing bundles in
-`TauCeti.SplitK0.of_eq_of_iff` can themselves be pasted, even for unbounded ranks.
+{name}`TauCeti.SplitK0.of_eq_of_iff` can themselves be pasted, even for unbounded ranks.
 The resulting stable isomorphisms glue by full faithfulness of
-`TauCeti.FiniteRankAtlas.sigmaRestrictFunctor`.
+{name}`TauCeti.FiniteRankAtlas.sigmaRestrictFunctor`.
 
 For a discrete space, viewed as a disjoint union of points,
-`TopologicalKZero.rankRingEquivOfDiscrete` identifies the ring with all integer-valued
-functions, without a boundedness or finite-support condition.
+{forward (full := TauCeti.TopologicalKZero.rankRingEquivOfDiscrete)}`TopologicalKZero.rankRingEquivOfDiscrete`
+identifies the ring with all integer-valued functions, without a boundedness or finite-support
+condition.
 -/
 
 public section
@@ -60,7 +65,7 @@ theorem eq_of_forall_pullback_sigmaMk_eq {a b : TopologicalKZero 𝕜 (Σ i, X i
     biprod.mapIso (Iso.refl _) (eqToIso hG.symm)
 
 variable (𝕜 X) in
-/-- Ordinary `K⁰` takes any disjoint union to the full product of the rings of its summands,
+/-- Ordinary $`K^0` takes any disjoint union to the full product of the rings of its summands,
 by pullback along the inclusions. -/
 noncomputable def sigmaRingEquiv :
     TopologicalKZero 𝕜 (Σ i, X i) ≃+* ∀ i, TopologicalKZero 𝕜 (X i) :=
@@ -119,8 +124,8 @@ theorem rankHom_injective_of_discreteTopology : Function.Injective (rankHom 𝕜
     congrArg (pullback 𝕜 s) hp
 
 variable (𝕜 Y) in
-/-- Ordinary `K⁰` of a discrete space is the ring of all integer-valued functions, via rank.
-For example, on `ℕ` the ranks `0, 1, 2, …` occur together in a single class. -/
+/-- Ordinary $`K^0` of a discrete space is the ring of all integer-valued functions, via rank.
+For example, on $`\mathbb{N}` the ranks $`0, 1, 2, \ldots` occur together in a single class. -/
 noncomputable def rankRingEquivOfDiscrete : TopologicalKZero 𝕜 Y ≃+* (Y → ℤ) where
   __ := (FunLike.coeRingHom (LocallyConstant Y ℤ)).comp (rankRingHom 𝕜 Y)
   invFun f := trivialHom 𝕜 Y ⟨f, .of_discrete f⟩

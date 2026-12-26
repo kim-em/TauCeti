@@ -8,43 +8,55 @@ module
 public import Mathlib.Topology.PartitionOfUnity
 import TauCeti.Topology.Algebra.InfiniteSum.Order
 import TauCeti.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing locally finite positive families and shrinking supports of partitions of unity
 
-A locally finite family of nonnegative continuous functions `(f i)_{i ∈ ι}` on a topological space
-`X` that is positive at each point normalizes to a partition of unity `PartitionOfUnity.ofExistsPos`
-with weights `f i x / ∑ᶠ j, f j x` and the same open and closed supports as `f`.
+A locally finite family of nonnegative continuous functions $`(f i)_{i \in \iota}` on a topological
+space $`X` that is positive at each point normalizes to a partition of unity
+{forward}`PartitionOfUnity.ofExistsPos` with weights $`f(i, x) / \sum_j f(j, x)` and the same open
+and closed supports as $`f`.
 
-Applying this normalization to the truncated weights `max 0 (ρ i x - (⨆ j, ρ j x) / 2)` of any
-partition of unity `ρ : PartitionOfUnity ι X` yields a shrunken partition of unity `ρ.shrink` whose
-closed supports lie inside the open supports of `ρ`: `tsupport (ρ.shrink i) ⊆ support (ρ i)`. In
-particular, if every open support `support (ρ i)` lies in `U i`, then `ρ.shrink` is subordinate to
-`U` in the closed-support sense (`PartitionOfUnity.IsSubordinate`). Neither separation nor normality
-of `X`, nor openness of the sets `U i`, is used.
+Applying this normalization to the truncated weights
+$`\max(0, \rho(i, x) - (\sup_j \rho(j, x)) / 2)` of any partition of unity $`\rho`, a
+{name}`PartitionOfUnity` on $`X` indexed by $`\iota` yields a shrunken partition of unity
+$`\operatorname{shrink}(\rho)` ({forward}`PartitionOfUnity.shrink`) whose closed supports lie inside
+the open supports of $`\rho`:
+$`\operatorname{tsupport}(\operatorname{shrink}(\rho)(i)) \subseteq \operatorname{support}(\rho(i))`.
+In particular, if every open support $`\operatorname{support}(\rho(i))` lies in $`U(i)`, then
+$`\operatorname{shrink}(\rho)` ({forward}`PartitionOfUnity.shrink`) is subordinate to $`U` in the
+closed-support sense ({name}`PartitionOfUnity.IsSubordinate`). Neither separation nor normality of
+$`X`, nor openness of the sets $`U(i)`, is used.
 
 ## Main definitions and results
 
-* `PartitionOfUnity.ofExistsPos`: normalize a locally finite nonnegative family positive at every
-  point into a partition of unity.
-* `TauCeti.halfThresholdTrunc` and `PartitionOfUnity.shrinkOfThreshold`: truncate a family of
-  continuous weights below half of a continuous positive function `m` (such as their pointwise
-  maximum) and normalize when the truncated supports are locally finite.
-* `TauCeti.continuous_ciSup_of_hasSum_one` and
-  `TauCeti.locallyFinite_support_halfThresholdTrunc_of_hasSum_one`: continuity of the pointwise
-  supremum and local finiteness after truncation for any family of continuous nonnegative weights
-  summing pointwise to `1`.
-* `PartitionOfUnity.shrink`: shrink the closed supports of a partition of unity on `X` inside its
-  open supports, with weights given by `PartitionOfUnity.shrink_apply`.
-* `PartitionOfUnity.shrink_pos_iff` and `PartitionOfUnity.support_shrink`: `ρ.shrink i` is positive
-  (equivalently, supported) at `x` precisely when `(⨆ j, ρ j x) / 2 < ρ i x`.
-* `PartitionOfUnity.tsupport_shrink_subset_support`: `tsupport (ρ.shrink i) ⊆ support (ρ i)`.
-* `PartitionOfUnity.isSubordinate_shrink`: open-support subordination `∀ i, support (ρ i) ⊆ U i`
-  upgrades to `ρ.shrink.IsSubordinate U`.
+* {forward}`PartitionOfUnity.ofExistsPos`: normalize a locally finite nonnegative family positive at
+  every point into a partition of unity.
+* {forward}`TauCeti.halfThresholdTrunc` and {forward}`PartitionOfUnity.shrinkOfThreshold`: truncate
+  a family of continuous weights below half of a continuous positive function $`m` (such as their
+  pointwise maximum) and normalize when the truncated supports are locally finite.
+* {forward}`TauCeti.continuous_ciSup_of_hasSum_one` and
+  {forward}`TauCeti.locallyFinite_support_halfThresholdTrunc_of_hasSum_one`: continuity of the
+  pointwise supremum and local finiteness after truncation for any family of continuous nonnegative
+  weights summing pointwise to $`1`.
+* {forward}`PartitionOfUnity.shrink`: shrink the closed supports of a partition of unity on $`X`
+  inside its open supports, with weights given by {forward}`PartitionOfUnity.shrink_apply`.
+* {forward}`PartitionOfUnity.shrink_pos_iff` and {forward}`PartitionOfUnity.support_shrink`:
+  $`\operatorname{shrink}(\rho)(i)` is positive (equivalently, supported) at $`x` precisely when
+  $`(\sup_j \rho(j, x)) / 2 < \rho(i, x)`.
+* {forward}`PartitionOfUnity.tsupport_shrink_subset_support`:
+  $`\operatorname{tsupport}(\operatorname{shrink}(\rho)(i)) \subseteq \operatorname{support}(\rho(i))`.
+* {forward}`PartitionOfUnity.isSubordinate_shrink`: open-support subordination
+  $`\forall i,\ \operatorname{support}(\rho(i)) \subseteq U(i)` upgrades to
+  $`\operatorname{shrink}(\rho)` being subordinate to $`U`
+  ({name}`PartitionOfUnity.IsSubordinate`).
 
 ## References
 
-* A. Dold, *Partitions of unity in the theory of fibrations*, Ann. of Math. (2) 78 (1963),
+* A. Dold, _Partitions of unity in the theory of fibrations_, Ann. of Math. (2) 78 (1963),
   223–255, §2.
 -/
 
@@ -59,7 +71,7 @@ namespace PartitionOfUnity
 section OfExistsPos
 
 /-- Normalize a locally finite family of nonnegative continuous functions that is positive at every
-point into a partition of unity on `X`. -/
+point into a partition of unity on {lean}`X`. -/
 noncomputable def ofExistsPos (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i ↦ support (f i))
     (hnn : ∀ i x, 0 ≤ f i x) (hpos : ∀ x, ∃ i, 0 < f i x) : PartitionOfUnity ι X where
   toFun i := ⟨fun x ↦ f i x / ∑ᶠ j, f j x,
@@ -74,22 +86,22 @@ noncomputable def ofExistsPos (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i 
     simp only [ContinuousMap.coe_mk, div_eq_mul_inv]
     rw [← finsum_mul, mul_inv_cancel₀ (finsum_pos (hnn · x) (hpos x) (hlf.point_finite x)).ne']
 
-/-- Each weight of `PartitionOfUnity.ofExistsPos` is `f i x` divided by the finite sum
-`∑ᶠ j, f j x`. -/
+/-- Each weight of {name}`PartitionOfUnity.ofExistsPos` is {lean}`f i x` divided by the finite sum
+{lean}`∑ᶠ j, f j x`. -/
 @[simp]
 theorem ofExistsPos_apply (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i ↦ support (f i))
     (hnn : ∀ i x, 0 ≤ f i x) (hpos : ∀ x, ∃ i, 0 < f i x) (i : ι) (x : X) :
     ofExistsPos f hlf hnn hpos i x = f i x / ∑ᶠ j, f j x :=
   (rfl)
 
-/-- A normalized weight of `PartitionOfUnity.ofExistsPos` is positive if and only if the original
-weight is positive. -/
+/-- A normalized weight of {name}`PartitionOfUnity.ofExistsPos` is positive if and only if the
+original weight is positive. -/
 theorem ofExistsPos_pos_iff (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i ↦ support (f i))
     (hnn : ∀ i x, 0 ≤ f i x) (hpos : ∀ x, ∃ i, 0 < f i x) (i : ι) (x : X) :
     0 < ofExistsPos f hlf hnn hpos i x ↔ 0 < f i x :=
   div_pos_iff_of_pos_right (finsum_pos (hnn · x) (hpos x) (hlf.point_finite x))
 
-/-- Normalization via `PartitionOfUnity.ofExistsPos` preserves open supports. -/
+/-- Normalization via {name}`PartitionOfUnity.ofExistsPos` preserves open supports. -/
 @[simp]
 theorem support_ofExistsPos (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i ↦ support (f i))
     (hnn : ∀ i x, 0 ≤ f i x) (hpos : ∀ x, ∃ i, 0 < f i x) (i : ι) :
@@ -99,7 +111,7 @@ theorem support_ofExistsPos (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i �
   exact ⟨fun h h0 ↦ h (by simp [h0]),
     fun h ↦ div_ne_zero h (finsum_pos (hnn · x) (hpos x) (hlf.point_finite x)).ne'⟩
 
-/-- Normalization via `PartitionOfUnity.ofExistsPos` preserves closed supports. -/
+/-- Normalization via {name}`PartitionOfUnity.ofExistsPos` preserves closed supports. -/
 @[simp]
 theorem tsupport_ofExistsPos (f : ι → C(X, ℝ)) (hlf : LocallyFinite fun i ↦ support (f i))
     (hnn : ∀ i x, 0 ≤ f i x) (hpos : ∀ x, ∃ i, 0 < f i x) (i : ι) :
@@ -114,41 +126,43 @@ namespace TauCeti
 
 section HalfThresholdTrunc
 
-/-- Truncate a continuous weight `f i` below half of `m`: `x ↦ max 0 (f i x - m x / 2)`. -/
+/-- Truncate a continuous weight {lean}`f i` below half of {lean}`m`:
+$`x \mapsto \max 0 (f i x - m x / 2)`. -/
 noncomputable def halfThresholdTrunc (f : ι → C(X, ℝ)) (m : C(X, ℝ)) (i : ι) : C(X, ℝ) :=
   ⟨fun x ↦ max 0 (f i x - m x / 2),
     continuous_const.max ((f i).continuous.sub (m.continuous.div_const 2))⟩
 
-/-- Pointwise formula for `TauCeti.halfThresholdTrunc`. -/
+/-- Pointwise formula for {name}`TauCeti.halfThresholdTrunc`. -/
 @[simp]
 theorem halfThresholdTrunc_apply (f : ι → C(X, ℝ)) (m : C(X, ℝ)) (i : ι) (x : X) :
     halfThresholdTrunc f m i x = max 0 (f i x - m x / 2) :=
   (rfl)
 
-/-- Each truncated weight `TauCeti.halfThresholdTrunc` is nonnegative. -/
+/-- Each truncated weight {name}`TauCeti.halfThresholdTrunc` is nonnegative. -/
 theorem halfThresholdTrunc_nonneg (f : ι → C(X, ℝ)) (m : C(X, ℝ)) (i : ι) (x : X) :
     0 ≤ halfThresholdTrunc f m i x :=
   le_max_left _ _
 
-/-- A truncated weight `TauCeti.halfThresholdTrunc f m i x` is positive iff `m x / 2 < f i x`. -/
+/-- A truncated weight {lean}`TauCeti.halfThresholdTrunc f m i x` is positive iff
+{lean}`m x / 2 < f i x`. -/
 theorem halfThresholdTrunc_pos_iff {f : ι → C(X, ℝ)} {m : C(X, ℝ)} {i : ι} {x : X} :
     0 < halfThresholdTrunc f m i x ↔ m x / 2 < f i x := by
   rw [halfThresholdTrunc_apply, lt_max_iff, or_iff_right (lt_irrefl 0), sub_pos]
 
-/-- A point `x` lies in the open support of `TauCeti.halfThresholdTrunc f m i` iff
-`m x / 2 < f i x`. -/
+/-- A point {lean}`x` lies in the open support of {lean}`TauCeti.halfThresholdTrunc f m i` iff
+{lean}`m x / 2 < f i x`. -/
 theorem mem_support_halfThresholdTrunc_iff {f : ι → C(X, ℝ)} {m : C(X, ℝ)} {i : ι} {x : X} :
     x ∈ support (halfThresholdTrunc f m i) ↔ m x / 2 < f i x :=
   (halfThresholdTrunc_nonneg f m i x).lt_iff_ne'.symm.trans halfThresholdTrunc_pos_iff
 
-/-- When `m` is positive everywhere, the open support of `halfThresholdTrunc f m i` lies in
-`support (f i)`. -/
+/-- When {lean}`m` is positive everywhere, the open support of {lean}`halfThresholdTrunc f m i` lies
+in {lean}`support (f i)`. -/
 theorem support_halfThresholdTrunc_subset {f : ι → C(X, ℝ)} {m : C(X, ℝ)} (hm : ∀ x, 0 < m x)
     (i : ι) : support (halfThresholdTrunc f m i) ⊆ support (f i) :=
   fun x hx ↦ ((half_pos (hm x)).trans (mem_support_halfThresholdTrunc_iff.mp hx)).ne'
 
-/-- When `m` is continuous and positive everywhere, the closed support of `halfThresholdTrunc f m i`
-lies in the open support `support (f i)`. -/
+/-- When {lean}`m` is continuous and positive everywhere, the closed support of
+{lean}`halfThresholdTrunc f m i` lies in the open support {lean}`support (f i)`. -/
 theorem tsupport_halfThresholdTrunc_subset {f : ι → C(X, ℝ)} {m : C(X, ℝ)} (hm : ∀ x, 0 < m x)
     (i : ι) : tsupport (halfThresholdTrunc f m i) ⊆ support (f i) := by
   intro x hx
@@ -195,8 +209,8 @@ private theorem eventually_tail_lt_and_half_lt_finSup_of_hasSum_one (f : ι → 
   dsimp at hx1
   linarith
 
-/-- For a family of continuous nonnegative functions summing pointwise to `1`, the pointwise
-supremum `x ↦ ⨆ i, f i x` is continuous. -/
+/-- For a family of continuous nonnegative functions summing pointwise to $`1`, the pointwise
+supremum {lean}`fun x ↦ ⨆ i, f i x` is continuous. -/
 theorem continuous_ciSup_of_hasSum_one (f : ι → C(X, ℝ)) (hnn : ∀ i x, 0 ≤ f i x)
     (hsum : ∀ x, HasSum (fun i ↦ f i x) 1) :
     Continuous fun x ↦ ⨆ i, f i x := by
@@ -206,8 +220,8 @@ theorem continuous_ciSup_of_hasSum_one (f : ι → C(X, ℝ)) (hnn : ∀ i x, 0 
   have hm₀ : 0 ≤ ⨆ i, f i x₀ := Real.iSup_nonneg fun i ↦ hnn i x₀
   exact ⟨I, hIne, eventually_of_mem hW fun x hx j hj ↦ by linarith [(h x hx).1 j hj, (h x hx).2]⟩
 
-/-- For a family of continuous nonnegative functions summing pointwise to `1`, truncating below
-half of their pointwise supremum `m` yields a locally finite family of supports. -/
+/-- For a family of continuous nonnegative functions summing pointwise to $`1`, truncating below
+half of their pointwise supremum {lean}`m` yields a locally finite family of supports. -/
 theorem locallyFinite_support_halfThresholdTrunc_of_hasSum_one (f : ι → C(X, ℝ))
     (hnn : ∀ i x, 0 ≤ f i x) (hsum : ∀ x, HasSum (fun i ↦ f i x) 1)
     {m : C(X, ℝ)} (hm : ∀ x, m x = ⨆ i, f i x) :
@@ -233,17 +247,17 @@ open TauCeti
 
 section ShrinkOfThreshold
 
-/-- Shrink a family of continuous weights `f` using a continuous function `m` (such as their
-pointwise maximum) such that at every point some `f i x` exceeds `m x / 2` and the truncated
-supports `support (TauCeti.halfThresholdTrunc f m i)` are locally finite. -/
+/-- Shrink a family of continuous weights {lean}`f` using a continuous function {lean}`m` (such as
+their pointwise maximum) such that at every point some $`f(i, x)` exceeds $`m(x) / 2` and the
+truncated supports {lean}`fun i ↦ support (TauCeti.halfThresholdTrunc f m i)` are locally finite. -/
 noncomputable def shrinkOfThreshold (f : ι → C(X, ℝ)) (m : C(X, ℝ))
     (hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i))
     (hm_att : ∀ x, ∃ i, m x / 2 < f i x) : PartitionOfUnity ι X :=
   ofExistsPos (halfThresholdTrunc f m) hlf (halfThresholdTrunc_nonneg f m)
     fun x ↦ let ⟨i, hi⟩ := hm_att x; ⟨i, halfThresholdTrunc_pos_iff.mpr hi⟩
 
-/-- Each weight of `PartitionOfUnity.shrinkOfThreshold` is the truncated excess
-`max 0 (f i x - m x / 2)` divided by the finite sum of those truncated excesses. -/
+/-- Each weight of {name}`PartitionOfUnity.shrinkOfThreshold` is the truncated excess
+{lean}`max 0 (f i x - m x / 2)` divided by the finite sum of those truncated excesses. -/
 theorem shrinkOfThreshold_apply (f : ι → C(X, ℝ)) (m : C(X, ℝ))
     (hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i))
     (hm_att : ∀ x, ∃ i, m x / 2 < f i x) (i : ι) (x : X) :
@@ -251,14 +265,16 @@ theorem shrinkOfThreshold_apply (f : ι → C(X, ℝ)) (m : C(X, ℝ))
       max 0 (f i x - m x / 2) / ∑ᶠ k, max 0 (f k x - m x / 2) :=
   (rfl)
 
-/-- A weight of `PartitionOfUnity.shrinkOfThreshold` is positive iff `m x / 2 < f i x`. -/
+/-- A weight of {name}`PartitionOfUnity.shrinkOfThreshold` is positive iff {lean}`m x / 2 < f i x`.
+-/
 theorem shrinkOfThreshold_pos_iff {f : ι → C(X, ℝ)} {m : C(X, ℝ)}
     {hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i)}
     {hm_att : ∀ x, ∃ i, m x / 2 < f i x} {i : ι} {x : X} :
     0 < shrinkOfThreshold f m hlf hm_att i x ↔ m x / 2 < f i x := by
   rw [shrinkOfThreshold, ofExistsPos_pos_iff, halfThresholdTrunc_pos_iff]
 
-/-- The open support of `shrinkOfThreshold f m hlf hm_att i` is `{x | m x / 2 < f i x}`. -/
+/-- The open support of {lean}`shrinkOfThreshold f m hlf hm_att i` is {lean}`{x | m x / 2 < f i x}`.
+-/
 theorem support_shrinkOfThreshold (f : ι → C(X, ℝ)) (m : C(X, ℝ))
     (hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i))
     (hm_att : ∀ x, ∃ i, m x / 2 < f i x) (i : ι) :
@@ -267,24 +283,24 @@ theorem support_shrinkOfThreshold (f : ι → C(X, ℝ)) (m : C(X, ℝ))
   ext x
   exact mem_support_halfThresholdTrunc_iff
 
-/-- Every open support of `PartitionOfUnity.shrinkOfThreshold` lies in `support (f i)` when `m` is
-positive everywhere. -/
+/-- Every open support of {name}`PartitionOfUnity.shrinkOfThreshold` lies in {lean}`support (f i)`
+when {lean}`m` is positive everywhere. -/
 theorem support_shrinkOfThreshold_subset {f : ι → C(X, ℝ)} {m : C(X, ℝ)}
     {hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i)}
     (hm_pos : ∀ x, 0 < m x) {hm_att : ∀ x, ∃ i, m x / 2 < f i x} (i : ι) :
     support (shrinkOfThreshold f m hlf hm_att i) ⊆ support (f i) :=
   (support_ofExistsPos _ _ _ _ i).subset.trans (support_halfThresholdTrunc_subset hm_pos i)
 
-/-- Every closed support of `PartitionOfUnity.shrinkOfThreshold` lies in `support (f i)` when `m` is
-continuous and positive everywhere. -/
+/-- Every closed support of {name}`PartitionOfUnity.shrinkOfThreshold` lies in {lean}`support (f i)`
+when {lean}`m` is continuous and positive everywhere. -/
 theorem tsupport_shrinkOfThreshold_subset_support {f : ι → C(X, ℝ)} {m : C(X, ℝ)}
     {hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i)}
     (hm_pos : ∀ x, 0 < m x) {hm_att : ∀ x, ∃ i, m x / 2 < f i x} (i : ι) :
     tsupport (shrinkOfThreshold f m hlf hm_att i) ⊆ support (f i) :=
   (tsupport_ofExistsPos _ _ _ _ i).subset.trans (tsupport_halfThresholdTrunc_subset hm_pos i)
 
-/-- If every open support `support (f i)` lies in `U i` and `m` is continuous and positive
-everywhere, then `PartitionOfUnity.shrinkOfThreshold` is subordinate to `U`. -/
+/-- If every open support {lean}`support (f i)` lies in {lean}`U i` and {lean}`m` is continuous and
+positive everywhere, then {name}`PartitionOfUnity.shrinkOfThreshold` is subordinate to {lean}`U`. -/
 theorem isSubordinate_shrinkOfThreshold {f : ι → C(X, ℝ)} {m : C(X, ℝ)}
     {hlf : LocallyFinite fun i ↦ support (halfThresholdTrunc f m i)}
     (hm_pos : ∀ x, 0 < m x) {hm_att : ∀ x, ∃ i, m x / 2 < f i x}
@@ -330,45 +346,45 @@ private theorem exists_half_maxWeight_lt (ρ : PartitionOfUnity ι X) (x : X) :
   haveI : Nonempty ι := ⟨i₀⟩
   exists_lt_of_lt_ciSup (half_lt_self (hi₀.trans_le (le_maxWeight ρ i₀ x)))
 
-/-- Shrink a partition of unity `ρ` on `X` by truncating each weight below half of the pointwise
-maximum weight and renormalizing, so that every closed support lies in the corresponding open
-support of `ρ`. -/
+/-- Shrink a partition of unity {lean}`ρ` on {lean}`X` by truncating each weight below half of the
+pointwise maximum weight and renormalizing, so that every closed support lies in the corresponding
+open support of {lean}`ρ`. -/
 noncomputable def shrink (ρ : PartitionOfUnity ι X) : PartitionOfUnity ι X :=
   shrinkOfThreshold (ρ ·) (maxWeightCont ρ)
     (ρ.locallyFinite.subset (support_halfThresholdTrunc_subset (maxWeight_pos ρ)))
     (exists_half_maxWeight_lt ρ)
 
-/-- Each weight of `ρ.shrink` is the truncated excess `max 0 (ρ i x - (⨆ j, ρ j x) / 2)` divided
-by the finite sum of those truncated excesses. -/
+/-- Each weight of {lean}`ρ.shrink` is the truncated excess {lean}`max 0 (ρ i x - (⨆ j, ρ j x) / 2)`
+divided by the finite sum of those truncated excesses. -/
 theorem shrink_apply (ρ : PartitionOfUnity ι X) (i : ι) (x : X) :
     ρ.shrink i x =
       max 0 (ρ i x - (⨆ j, ρ j x) / 2) / ∑ᶠ k, max 0 (ρ k x - (⨆ j, ρ j x) / 2) :=
   (rfl)
 
-/-- A shrunken weight `ρ.shrink i x` is positive if and only if `ρ i x` strictly exceeds half of
-the pointwise supremum `⨆ j, ρ j x`. -/
+/-- A shrunken weight {lean}`ρ.shrink i x` is positive if and only if {lean}`ρ i x` strictly exceeds
+half of the pointwise supremum {lean}`⨆ j, ρ j x`. -/
 theorem shrink_pos_iff {ρ : PartitionOfUnity ι X} {i : ι} {x : X} :
     0 < ρ.shrink i x ↔ (⨆ j, ρ j x) / 2 < ρ i x :=
   shrinkOfThreshold_pos_iff
 
-/-- The open support of `ρ.shrink i` is the set of points where `ρ i` strictly exceeds half of the
-pointwise supremum `⨆ j, ρ j x`. -/
+/-- The open support of {lean}`ρ.shrink i` is the set of points where {lean}`ρ i` strictly exceeds
+half of the pointwise supremum {lean}`fun x ↦ ⨆ j, ρ j x`. -/
 theorem support_shrink (ρ : PartitionOfUnity ι X) (i : ι) :
     support (ρ.shrink i) = {x | (⨆ j, ρ j x) / 2 < ρ i x} :=
   support_shrinkOfThreshold (ρ ·) (maxWeightCont ρ) _ _ i
 
-/-- Every open support of `ρ.shrink` is contained in the open support of `ρ`. -/
+/-- Every open support of {lean}`ρ.shrink` is contained in the open support of {lean}`ρ`. -/
 theorem support_shrink_subset (ρ : PartitionOfUnity ι X) (i : ι) :
     support (ρ.shrink i) ⊆ support (ρ i) :=
   support_shrinkOfThreshold_subset (maxWeight_pos ρ) i
 
-/-- Every closed support of `ρ.shrink` is contained in the open support of `ρ`. -/
+/-- Every closed support of {lean}`ρ.shrink` is contained in the open support of {lean}`ρ`. -/
 theorem tsupport_shrink_subset_support (ρ : PartitionOfUnity ι X) (i : ι) :
     tsupport (ρ.shrink i) ⊆ support (ρ i) :=
   tsupport_shrinkOfThreshold_subset_support (maxWeight_pos ρ) i
 
-/-- If every open support `support (ρ i)` lies in `U i`, then `ρ.shrink` is subordinate to `U` in
-the closed-support sense. -/
+/-- If every open support {lean}`support (ρ i)` lies in {lean}`U i`, then {lean}`ρ.shrink` is
+subordinate to {lean}`U` in the closed-support sense. -/
 theorem isSubordinate_shrink {ρ : PartitionOfUnity ι X} {U : ι → Set X}
     (hU : ∀ i, support (ρ i) ⊆ U i) :
     ρ.shrink.IsSubordinate U :=

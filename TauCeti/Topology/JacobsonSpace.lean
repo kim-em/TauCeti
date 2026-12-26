@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.JacobsonSpace
 public import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points of Jacobson spaces
 
-For a continuous map from a Jacobson space, every point with locally closed singleton in its
-image, in particular every closed point, has a closed lift. Indeed, its nonempty locally closed
-fiber contains a closed point by `nonempty_inter_closedPoints`. This is the topological input for
+For a continuous map from a Jacobson space, every point with locally closed singleton in its image,
+in particular every closed point, has a closed lift. Indeed, its nonempty locally closed fiber
+contains a closed point by {name}`nonempty_inter_closedPoints`. This is the topological input for
 closed-point lifting along morphisms locally of finite type into Jacobson schemes.
 
 A locally closed subset of a Jacobson space with only finitely many closed points is finite, since
@@ -22,14 +25,15 @@ this reduces the finiteness of a closed subset, such as a fibre of a morphism, t
 closed points.
 
 Since the closed points of a Jacobson space are dense, the image of the closed points under a
-continuous map has the same closure as the whole image: `Continuous.closure_image_closedPoints`,
-the case of `Continuous.closure_image_of_dense` for the dense set of closed points.
+continuous map has the same closure as the whole image:
+{forward}`Continuous.closure_image_closedPoints`, the case of
+{name}`Continuous.closure_image_of_dense` for the dense set of closed points.
 
 A locally closed subset of a Jacobson space lies in an open set as soon as its closed points do
-(`IsLocallyClosed.subset_iff_inter_closedPoints_subset`). This is how pointwise properties of
-sheaves that hold on open sets, such as the vanishing of a germ, propagate from the closed points.
-In particular, the closed points in each open of a Jacobson space determine inclusion and equality
-of opens.
+({forward}`IsLocallyClosed.subset_iff_inter_closedPoints_subset`). This is how pointwise properties
+of sheaves that hold on open sets, such as the vanishing of a germ, propagate from the closed
+points. In particular, the closed points in each open of a Jacobson space determine inclusion and
+equality of opens.
 -/
 
 public section
@@ -56,7 +60,7 @@ theorem closure_image_closedPoints (hf : Continuous f) :
 
 end Continuous
 
-/-- **A locally closed subset of a Jacobson space with finitely many closed points is finite**: it
+/-- *A locally closed subset of a Jacobson space with finitely many closed points is finite*: it
 lies in the closure of its closed points, and a finite set of closed points is closed. -/
 theorem IsLocallyClosed.finite_of_finite_inter_closedPoints {X : Type*} [TopologicalSpace X]
     [JacobsonSpace X] {Z : Set X} (hZ : IsLocallyClosed Z) (h : (Z ∩ closedPoints X).Finite) :
@@ -67,7 +71,7 @@ theorem IsLocallyClosed.finite_of_finite_inter_closedPoints {X : Type*} [Topolog
   refine h.subset (subset_closure.trans ?_)
   rw [← JacobsonSpace.closure_inter_closedPoints_eq_closure hZ, hc.closure_eq]
 
-/-- **A locally closed subset of a Jacobson space lies in an open set if its closed points do.** -/
+/-- *A locally closed subset of a Jacobson space lies in an open set if its closed points do.* -/
 theorem IsLocallyClosed.subset_iff_inter_closedPoints_subset {X : Type*} [TopologicalSpace X]
     [JacobsonSpace X] {Z V : Set X} (hZ : IsLocallyClosed Z) (hV : IsOpen V) :
     Z ⊆ V ↔ Z ∩ closedPoints X ⊆ V := by

@@ -17,9 +17,10 @@ set_option doc.verso true
 
 For a topological space $`M`, the self-homeomorphisms of $`M` isotopic to the identity, in the sense
 of {name}`TauCeti.Isotopic` (homotopies through topological embeddings), form a normal subgroup
-`TauCeti.isotopicToIdSubgroup M` of the homeomorphism group `{forward_lean (ns := TauCeti)}`M ≃ₜ M``. The *topological mapping
-class group* `TauCeti.MappingClassGroupFull M` is the quotient: the group of isotopy classes of
-self-homeomorphisms of $`M`, no condition being imposed on the boundary or on orientations.
+{forward}`TauCeti.isotopicToIdSubgroup` of $`M` of the homeomorphism group $`M \simeq_t M`. The
+_topological mapping class group_ {forward}`TauCeti.MappingClassGroupFull` of $`M` is the
+quotient: the group of isotopy classes of self-homeomorphisms of $`M`, no condition being imposed
+on the boundary or on orientations.
 
 The subgroup laws are the closure of isotopy under composition with homeomorphisms
 ({name}`TauCeti.Isotopic.precomp_homeomorph`, {name}`TauCeti.Isotopic.postcomp_homeomorph`). If $`F`
@@ -30,21 +31,24 @@ embedding, and no continuity of $`(t, x) \mapsto F_t^{-1} x` is needed, which ca
 spaces.
 
 The boundary of a manifold is allowed to move, unlike in the smooth mapping class group
-`{name (scope := "TauCeti.Geometry.Diffeomorphism.MappingClassGroup")}`TauCeti.MappingClassGroup``, whose diffeomorphisms and isotopies fix it pointwise. The forgetful
-homomorphism from the smooth group is `TauCeti.MappingClassGroup.toMappingClassGroupFull`.
+{name (scope := "TauCeti.Geometry.Diffeomorphism.MappingClassGroup")}`TauCeti.MappingClassGroup`,
+whose diffeomorphisms and isotopies fix it pointwise. The forgetful homomorphism from the smooth
+group is
+{name (scope := "TauCeti.Geometry.Diffeomorphism.MappingClassGroup")}`TauCeti.MappingClassGroup.toMappingClassGroupFull`
 
 ## Main definitions
 
-* `{forward}`TauCeti.isotopicToIdSubgroup` $`M``: the normal subgroup of homeomorphisms isotopic to the
-  identity.
-* `{forward}`TauCeti.MappingClassGroupFull` $`M``: the topological mapping class group, the quotient of
-  `$`M \simeq_t M`` by `{forward}`TauCeti.isotopicToIdSubgroup` $`M``.
-* `{forward}`TauCeti.MappingClassGroupFull.mk` $`M``: the quotient homomorphism
-  `(M ≃ₜ M) →* MappingClassGroupFull M`.
-* {forward}`TauCeti.MappingClassGroupFull.lift`: a homomorphism out of `$`M \simeq_t M`` trivial on every
-  homeomorphism isotopic to the identity descends to `{forward}`TauCeti.MappingClassGroupFull` $`M``.
-* `TauCeti.MappingClassGroupFull.congr e`: the isomorphism of mapping class groups induced by a
-  homeomorphism `{forward_lean (ns := TauCeti)}`(e : M ≃ₜ N)``, conjugating representatives by $`e`.
+* {forward}`TauCeti.isotopicToIdSubgroup` of $`M`: the normal subgroup of homeomorphisms isotopic to
+  the identity.
+* {forward}`TauCeti.MappingClassGroupFull` of $`M`: the topological mapping class group, the
+  quotient of $`M \simeq_t M` by {forward}`TauCeti.isotopicToIdSubgroup` of $`M`.
+* {forward}`TauCeti.MappingClassGroupFull.mk` of $`M`: the quotient homomorphism from
+  $`M \simeq_t M` to {forward}`TauCeti.MappingClassGroupFull` of $`M`.
+* {forward}`TauCeti.MappingClassGroupFull.lift`: a homomorphism out of $`M \simeq_t M` trivial on
+  every homeomorphism isotopic to the identity descends to
+  {forward}`TauCeti.MappingClassGroupFull` of $`M`.
+* {forward}`TauCeti.MappingClassGroupFull.congr` of $`e`: the isomorphism of mapping class groups
+  induced by a homeomorphism $`e : M \simeq_t N`, conjugating representatives by $`e`.
 
 ## Main results
 
@@ -203,8 +207,8 @@ theorem lift_comp_mk (φ : (M ≃ₜ M) →* G)
     (lift φ hφ).comp (mk M) = φ :=
   MonoidHom.ext (lift_mk φ hφ)
 
-/-- Two homomorphisms out of the mapping class group agreeing on every class `mk M f` are
-equal. -/
+/-- Two homomorphisms out of the mapping class group agreeing on the class
+{lean}`mk M` $`f` of every homeomorphism $`f` are equal. -/
 @[ext]
 theorem hom_ext {ψ ψ' : MappingClassGroupFull M →* G} (h : ψ.comp (mk M) = ψ'.comp (mk M)) :
     ψ = ψ' :=

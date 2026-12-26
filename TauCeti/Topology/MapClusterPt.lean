@@ -9,21 +9,24 @@ public import Mathlib.Topology.ClusterPt
 public import Mathlib.Topology.Separation.Hausdorff
 public import TauCeti.Topology.Continuum
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of cluster points
 
 For a map converging along a nontrivial filter in a Hausdorff space,
-`Filter.Tendsto.mapClusterPt_iff_eq` characterizes its cluster points, and
-`Filter.Tendsto.setOf_mapClusterPt_eq_singleton` gives their set.
-For a map eventually taking values in a compact set,
-`IsCompact.exists_mapClusterPt_of_comp` lifts cluster points through continuous postcomposition.
-If a relation `p x i` frequently holds along a filter for some point `x` of a compact set `K`,
-`IsCompact.exists_forall_mem_nhds_frequently_exists_mem` finds a point of `K` at which these
-points `x` accumulate: near it the relation still frequently holds.
-`Filter.HasBasis.isConnected_setOf_mapClusterPt`
-proves connectedness for maps continuous on a preconnected basis and eventually contained in
-a compact set, using `TauCeti.isConnected_iInter_of_directed` for the closures of basis images.
+{forward}`Filter.Tendsto.mapClusterPt_iff_eq` characterizes its cluster points, and
+{forward}`Filter.Tendsto.setOf_mapClusterPt_eq_singleton` gives their set. For a map eventually
+taking values in a compact set, {forward}`IsCompact.exists_mapClusterPt_of_comp` lifts cluster
+points through continuous postcomposition. If a relation $`p(x, i)` frequently holds along a filter
+for some point $`x` of a compact set $`K`,
+{forward}`IsCompact.exists_forall_mem_nhds_frequently_exists_mem` finds a point of $`K` at which
+these points $`x` accumulate: near it the relation still frequently holds.
+{forward}`Filter.HasBasis.isConnected_setOf_mapClusterPt` proves connectedness for maps continuous
+on a preconnected basis and eventually contained in a compact set, using
+{name}`TauCeti.isConnected_iInter_of_directed` for the closures of basis images.
 -/
 
 public section
@@ -42,16 +45,17 @@ theorem Filter.Tendsto.mapClusterPt_iff_eq {ι X : Type*}
   · rintro rfl
     exact h.mapClusterPt
 
-/-- If `u` converges to `p` along the nontrivial filter `f` in a Hausdorff space, then its set
-of cluster points along `f` is exactly `{p}`. -/
+/-- If {lean}`u` converges to {lean}`p` along the nontrivial filter {lean}`f` in a Hausdorff space,
+then its set of cluster points along {lean}`f` is exactly {lean}`({p} : Set X)`. -/
 theorem Filter.Tendsto.setOf_mapClusterPt_eq_singleton {ι X : Type*}
     [TopologicalSpace X] [T2Space X] {u : ι → X} {f : Filter ι} [NeBot f] {p : X}
     (h : Tendsto u f (𝓝 p)) : {q | MapClusterPt q f u} = {p} := by
   ext q
   exact h.mapClusterPt_iff_eq.trans mem_singleton_iff.symm
 
-/-- Every cluster point of `g ∘ u` lifts to a cluster point of `u` in the compact set `K`,
-provided `u` eventually takes values in `K` and `g` is continuous on `K` with Hausdorff codomain. -/
+/-- Every cluster point of $`g \circ u` lifts to a cluster point of {lean}`u` in the compact set
+{lean}`K`, provided {lean}`u` eventually takes values in {lean}`K` and {lean}`g` is continuous on
+{lean}`K` with Hausdorff codomain. -/
 theorem IsCompact.exists_mapClusterPt_of_comp {ι X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {u : ι → X} {g : X → Y}
     {f : Filter ι} {K : Set X} {y : Y}
@@ -63,10 +67,11 @@ theorem IsCompact.exists_mapClusterPt_of_comp {ι X Y : Type*}
   have hUz' := tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within u hUz huU
   exact ⟨z, hzK, hUz.mapClusterPt.mono hUf, tendsto_nhds_unique ((hg z hzK).tendsto.comp hUz') hUy⟩
 
-/-- **Accumulation within a compact set.** Let `p x i` relate the points `x` of a compact set `K`
-to the indices `i` of a filter `l`. If, frequently along `l`, the relation `p x i` holds for some
-`x ∈ K`, then there is a point `a ∈ K` such that for every neighbourhood `s` of `a`, frequently
-along `l`, the relation `p x i` holds for some `x ∈ s`. -/
+/-- *Accumulation within a compact set.* Let $`p(x, i)` relate the points $`x` of a compact set
+{lean}`K` to the indices $`i` of a filter {lean}`l`. If, frequently along {lean}`l`, the relation
+$`p(x, i)` holds for some $`x \in K`, then there is a point $`a \in K` such that for every
+neighbourhood $`s` of $`a`, frequently along {lean}`l`, the relation $`p(x, i)` holds for some
+$`x \in s`. -/
 theorem IsCompact.exists_forall_mem_nhds_frequently_exists_mem {ι X : Type*} [TopologicalSpace X]
     {K : Set X} (hK : IsCompact K) {l : Filter ι} {p : X → ι → Prop}
     (h : ∃ᶠ i in l, ∃ x ∈ K, p x i) : ∃ a ∈ K, ∀ s ∈ 𝓝 a, ∃ᶠ i in l, ∃ x ∈ s, p x i := by

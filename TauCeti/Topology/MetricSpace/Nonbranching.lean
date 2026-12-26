@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.MetricSpace.GeodesicPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonbranching families of geodesics
 
-A family of constant-speed geodesics is *nonbranching* if two members that agree for a positive
+A family of constant-speed geodesics is _nonbranching_ if two members that agree for a positive
 initial interval agree everywhere. This is a property of a family of paths, rather than of the
 ambient space: measure-theoretic applications only require almost every path of a transport plan
 to belong to one nonbranching family.
@@ -22,15 +25,16 @@ nonbranching of reference measures on such spaces.
 
 ## Main definitions and results
 
-* `Set.IsNonbranchingGeodesics`: a set of geodesic paths in which agreement on a positive initial
-  interval forces equality;
-* `Set.IsNonbranchingGeodesics.mono`: every subfamily of a nonbranching family is nonbranching;
-* `TauCeti.isNonbranchingGeodesics_geodesicPaths`: all geodesics in a strictly convex normed
-  space form a nonbranching family.
+* {forward}`Set.IsNonbranchingGeodesics`: a set of geodesic paths in which agreement on a positive
+  initial interval forces equality;
+* {forward}`Set.IsNonbranchingGeodesics.mono`: every subfamily of a nonbranching family is
+  nonbranching;
+* {forward}`TauCeti.isNonbranchingGeodesics_geodesicPaths`: all geodesics in a strictly convex
+  normed space form a nonbranching family.
 
 ## References
 
-* F. Cavalletti and A. Mondino, *Optimal maps in essentially non-branching spaces*, Commun.
+* F. Cavalletti and A. Mondino, _Optimal maps in essentially non-branching spaces_, Commun.
   Contemp. Math. 19 (2017), 1750007, Definition 2.1.
 -/
 
@@ -43,9 +47,9 @@ namespace Set
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- A set `Γ` of paths is a **nonbranching family of geodesics** if every member is a
+/-- A set {lean}`Γ` of paths is a *nonbranching family of geodesics* if every member is a
 constant-speed geodesic and two members that agree throughout some positive initial interval are
-equal. The time witnessing agreement may be `1`; that case already says the paths agree
+equal. The time witnessing agreement may be $`1`; that case already says the paths agree
 everywhere and does not change the notion. -/
 def IsNonbranchingGeodesics (Γ : Set C(I, X)) : Prop :=
   Γ ⊆ TauCeti.geodesicPaths X ∧

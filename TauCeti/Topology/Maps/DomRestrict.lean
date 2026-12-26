@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions of maps that are open
 
-The restriction `s.domRestrict f` of a map `f : X → Y` to a subset `s ⊆ X` is an open map exactly
-when, for each point `x ∈ s`, the image under `f` of every neighbourhood of `x` in `s` is a
-neighbourhood of `f x` (`TauCeti.isOpenMap_domRestrict_iff`). The relatively open subsets of `s`
-are the traces `t ∩ s` of open sets of `X`, so this is a pointwise test that does not mention the
-subtype topology. When `f` is the projection of a cylinder to its base, it describes the sets whose
+The restriction {lean}`fun {X Y : Type} (s : Set X) (f : X → Y) => s.domRestrict f` of a map
+$`f : X \to Y` to a subset $`s \subseteq X` is an open map exactly when, for each point $`x \in s`,
+the image under $`f` of every neighbourhood of $`x` in $`s` is a neighbourhood of $`f(x)`
+({forward}`TauCeti.isOpenMap_domRestrict_iff`). The relatively open subsets of $`s` are the traces
+$`t \cap s` of open sets of $`X`, so this is a pointwise test that does not mention the subtype
+topology. When $`f` is the projection of a cylinder to its base, it describes the sets whose
 projection is open on every relatively open subset.
 -/
 
@@ -26,8 +30,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The restriction of `f` to `s` is an open map if and only if, for every `x ∈ s` and every
-neighbourhood `t` of `x`, the image `f '' (t ∩ s)` is a neighbourhood of `f x`. -/
+/-- The restriction of {lean}`f` to {lean}`s` is an open map if and only if, for every $`x \in s`
+and every neighbourhood $`t` of $`x`, the image $`f '' (t \cap s)` is a neighbourhood of $`f(x)`. -/
 theorem isOpenMap_domRestrict_iff {f : X → Y} {s : Set X} :
     IsOpenMap (s.domRestrict f) ↔ ∀ x ∈ s, ∀ t ∈ 𝓝 x, f '' (t ∩ s) ∈ 𝓝 (f x) := by
   refine ⟨fun h x hx t ht ↦ ?_, fun h V hV ↦ ?_⟩

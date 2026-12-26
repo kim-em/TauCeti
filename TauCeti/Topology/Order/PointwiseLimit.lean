@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Topology.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-! # Pointwise convergence of additive maps on the positive cone -/
 
 public section

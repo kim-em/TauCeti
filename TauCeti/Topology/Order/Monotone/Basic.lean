@@ -9,12 +9,14 @@ public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity and discontinuities of monotone functions
 
 If a monotone function on a linearly ordered space with an order-closed topology takes the same
-value at two points surrounding `y`, then it is constant on an open interval around `y` and hence
-continuous at `y`. Consequently, a monotone function can be discontinuous at at most two points
+value at two points surrounding $`y`, then it is constant on an open interval around $`y` and hence
+continuous at $`y`. Consequently, a monotone function can be discontinuous at at most two points
 within any single fiber, and a monotone function into a locally finite order has only finitely many
 discontinuities on each closed bounded interval (without assuming right- or left-continuity).
 -/
@@ -26,7 +28,7 @@ open Filter Set
 namespace Monotone
 
 /-- If a monotone function on a linearly ordered space with an order-closed topology takes equal
-values strictly to the left and right of `y`, then it is continuous at `y`. -/
+values strictly to the left and right of {lean}`y`, then it is continuous at {lean}`y`. -/
 theorem continuousAt_of_lt_of_eq {α β : Type*} [LinearOrder α] [TopologicalSpace α]
     [OrderClosedTopology α] [PartialOrder β] [TopologicalSpace β] {f : α → β}
     (hf : Monotone f) {x y z : α} (hxy : x < y) (hyz : y < z) (hxz : f x = f z) :
@@ -38,7 +40,7 @@ theorem continuousAt_of_lt_of_eq {α β : Type*} [LinearOrder α] [TopologicalSp
     ((hf hw.2.le).trans_eq (hxz.symm.trans hxy'))
 
 /-- A monotone function on a linearly ordered space with an order-closed topology has only finitely
-many discontinuities (in fact at most two) in each fiber `f ⁻¹' {c}`. -/
+many discontinuities (in fact at most two) in each fiber {lean}`f ⁻¹' {c}`. -/
 theorem finite_setOf_not_continuousAt_and_eq {α β : Type*}
     [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [PartialOrder β]
     [TopologicalSpace β] {f : α → β} (hf : Monotone f) (c : β) :

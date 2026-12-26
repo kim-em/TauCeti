@@ -11,19 +11,22 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.MeasureTheory.Measure.Haar.Hausdorff
 import TauCeti.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz-parametrizable sets
 
-A set is Lipschitz parametrizable in dimension `d` when finitely many Lipschitz images of the
-unit `d`-cube cover it.  This is the boundary regularity condition used in lattice-point counting:
+A set is Lipschitz parametrizable in dimension $`d` when finitely many Lipschitz images of the
+unit $`d`-cube cover it.  This is the boundary regularity condition used in lattice-point counting:
 a codimension-one parametrization gives quantitative control on how many lattice cells can meet a
 boundary.
 
 This file supplies the elementary API needed to assemble parametrizations: the property is
 monotone in the set, is preserved by Lipschitz images, by locally Lipschitz images, by products
 and by finite unions, and holds for finite sets.
-It also supplies the way in from smoothness: a map that is `C¹` on the compact cube is Lipschitz
+It also supplies the way in from smoothness: a map that is $`C^1` on the compact cube is Lipschitz
 there, so the image of a cube of the right dimension is a single chart.
 It also records the basic dimension consequence.  A Lipschitz-parametrizable subset of a
 finite-dimensional real normed space has additive Haar measure zero whenever the parameter
@@ -31,46 +34,53 @@ dimension is strictly smaller than the ambient dimension.  The proof compares ad
 measure with Hausdorff measure and uses the fact that Lipschitz maps do not increase Hausdorff
 dimension.
 
-It also records the quantitative form of a single chart: cutting the unit `d`-cube into `m ^ d`
-subcubes of side `1 / m` covers a Lipschitz image of it by `m ^ d` pieces of diameter `C / m`.
+It also records the quantitative form of a single chart: cutting the unit $`d`-cube into $`m^d`
+subcubes of side $`1 / m` covers a Lipschitz image of it by $`m^d` pieces of diameter $`C / m`.
 That is what turns a parametrization in a given dimension into a count.
 
 ## Main declarations
 
-* `TauCeti.IsLipschitzParametrizable`: finite Lipschitz parametrizability by a
+* {forward}`TauCeti.IsLipschitzParametrizable`: finite Lipschitz parametrizability by a
   unit cube;
-* `TauCeti.isLipschitzParametrizable_iff`: the finite-chart characterization of the predicate;
-* `TauCeti.IsLipschitzParametrizable.union`: closure under binary unions;
-* `TauCeti.IsLipschitzParametrizable.image`: closure under Lipschitz images;
-* `TauCeti.IsLipschitzParametrizable.image_of_locallyLipschitz`: closure under locally Lipschitz
-  images, which is what a chart-by-chart compactness argument buys over `image`;
-* `TauCeti.IsLipschitzParametrizable.iUnion`: closure under unions over a finite index type;
-* `TauCeti.IsLipschitzParametrizable.prod`: a product is parametrized in the sum of the
+* {forward}`TauCeti.isLipschitzParametrizable_iff`: the finite-chart characterization of the
+  predicate;
+* {forward}`TauCeti.IsLipschitzParametrizable.union`: closure under binary unions;
+* {forward}`TauCeti.IsLipschitzParametrizable.image`: closure under Lipschitz images;
+* {forward}`TauCeti.IsLipschitzParametrizable.image_of_locallyLipschitz`: closure under locally
+  Lipschitz images, which is what a chart-by-chart compactness argument buys over
+  {forward (full := TauCeti.IsLipschitzParametrizable.image)}`image`;
+* {forward}`TauCeti.IsLipschitzParametrizable.iUnion`: closure under unions over a finite index
+  type;
+* {forward}`TauCeti.IsLipschitzParametrizable.prod`: a product is parametrized in the sum of the
   dimensions;
-* `TauCeti.IsLipschitzParametrizable.image_unitCube_of_contDiffOn`: a unit cube's image under a
-  map that is `C¹` on it is parametrized by that cube;
-* `TauCeti.IsLipschitzParametrizable.of_isBounded`: a bounded subset of a finite-dimensional real
-  normed space is parametrized in the ambient dimension;
-* `TauCeti.IsLipschitzParametrizable.of_isBounded_of_subset_ker`: a bounded subset of a hyperplane
-  is parametrized in codimension one;
-* `TauCeti.IsLipschitzParametrizable.measure_zero`: a parametrized set has
+* {forward}`TauCeti.IsLipschitzParametrizable.image_unitCube_of_contDiffOn`: a unit cube's image
+  under a map that is $`C^1` on it is parametrized by that cube;
+* {forward}`TauCeti.IsLipschitzParametrizable.of_isBounded`: a bounded subset of a
+  finite-dimensional real normed space is parametrized in the ambient dimension;
+* {forward}`TauCeti.IsLipschitzParametrizable.of_isBounded_of_subset_ker`: a bounded subset of a
+  hyperplane is parametrized in codimension one;
+* {forward}`TauCeti.IsLipschitzParametrizable.measure_zero`: a parametrized set has
   additive Haar measure zero below the ambient dimension;
-* `LipschitzOnWith.exists_cover_image_unitCube`: a Lipschitz image of the unit `d`-cube is
-  covered by `m ^ d` pieces of arbitrarily small diameter.
+* {forward}`LipschitzOnWith.exists_cover_image_unitCube`: a Lipschitz image of the unit $`d`-cube is
+  covered by $`m^d` pieces of arbitrarily small diameter.
 
 ## References
 
-* S. Lang, *Algebraic Number Theory*, Chapter VI, Section 2, which the definition and its use in
+* S. Lang, _Algebraic Number Theory_, Chapter VI, Section 2, which the definition and its use in
   the lattice-point estimate follow.
-* C. Birkbeck, [*AINTLIB*](https://github.com/CBirkbeck/AINTLIB) at commit
-  `db14b34cc5e3d79603e67c205dfa86b7b989000c` (Apache-2.0),
-  `projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean`, whose
-  `exists_lipschitz_cube_cover_hyperplane_slab` is the concrete precursor of
-  `of_isBounded` and `of_isBounded_of_subset_ker`: it covers a bounded slab of a coordinate
-  hyperplane of `ι → ℝ` by a single chart, through the same affine rescaling
-  `c ↦ 2 * M * c - M` of the unit cube onto the box `[-M, M]`. The two lemmas here say the
-  same thing without reference to coordinates, for any finite-dimensional real normed space
-  and any hyperplane in it.
+* C. Birkbeck, [_AINTLIB_](https://github.com/CBirkbeck/AINTLIB) at commit
+  [db14b34cc5e3d79603e67c205dfa86b7b989000c][AINTLIB-db14b34] (Apache-2.0),
+  [projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean][IdealCongruenceCount],
+  whose auxiliary lemma covering a hyperplane slab by Lipschitz cubes is the concrete precursor of
+  {forward (full := TauCeti.IsLipschitzParametrizable.of_isBounded)}`of_isBounded` and
+  {forward (full := TauCeti.IsLipschitzParametrizable.of_isBounded_of_subset_ker)}`of_isBounded_of_subset_ker`:
+  it covers a bounded slab of a coordinate hyperplane of $`\iota \to \mathbb{R}` by a single chart,
+  through the same affine rescaling $`c \mapsto 2 \cdot M \cdot c - M` of the unit cube onto the box
+  $`[-M, M]`. The two lemmas here say the same thing without reference to coordinates, for any
+  finite-dimensional real normed space and any hyperplane in it.
+
+[AINTLIB-db14b34]: https://github.com/CBirkbeck/AINTLIB/tree/db14b34cc5e3d79603e67c205dfa86b7b989000c
+[IdealCongruenceCount]: https://github.com/CBirkbeck/AINTLIB/blob/db14b34cc5e3d79603e67c205dfa86b7b989000c/projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean
 -/
 
 public section
@@ -79,14 +89,14 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- A set is Lipschitz parametrizable in dimension `d` if it is covered by finitely many
-Lipschitz images of the unit cube in `Fin d → ℝ`. -/
+/-- A set is Lipschitz parametrizable in dimension {lean}`d` if it is covered by finitely many
+Lipschitz images of the unit cube in {lean}`Fin d → ℝ`. -/
 def IsLipschitzParametrizable {E : Type*} [PseudoEMetricSpace E] (d : ℕ) (S : Set E) : Prop :=
   ∃ (n : ℕ) (C : NNReal) (f : Fin n → (Fin d → ℝ) → E),
     (∀ i, LipschitzOnWith C (f i) (Icc (0 : Fin d → ℝ) 1)) ∧
       S ⊆ ⋃ i, f i '' Icc (0 : Fin d → ℝ) 1
 
-/-- A set is Lipschitz parametrizable in dimension `d` if and only if finitely many unit-cube
+/-- A set is Lipschitz parametrizable in dimension {lean}`d` if and only if finitely many unit-cube
 charts, all Lipschitz with a common constant on the unit cube, cover it. -/
 theorem isLipschitzParametrizable_iff {E : Type*} [PseudoEMetricSpace E] {d : ℕ} {S : Set E} :
     IsLipschitzParametrizable d S ↔
@@ -157,8 +167,8 @@ theorem biUnion_finset {I : Type*} (s : Finset I) {A : I → Set E}
       exact (hA i (Finset.mem_insert_self i s)).union
         (ih fun j hj ↦ hA j (Finset.mem_insert_of_mem hj))
 
-/-- A union over a finite index type of sets parametrized in dimension `d` is Lipschitz
-parametrizable in dimension `d`. -/
+/-- A union over a finite index type of sets parametrized in dimension {lean}`d` is Lipschitz
+parametrizable in dimension {lean}`d`. -/
 theorem iUnion {I : Type*} [Finite I] {A : I → Set E}
     (hA : ∀ i, IsLipschitzParametrizable d (A i)) :
     IsLipschitzParametrizable d (⋃ i, A i) := by
@@ -214,9 +224,9 @@ theorem image {g : E → F} {K : NNReal} (hg : LipschitzWith K g)
   obtain ⟨i, z, hz, rfl⟩ := Set.mem_iUnion.1 (hSf hx)
   exact Set.mem_iUnion.2 ⟨i, z, hz, rfl⟩
 
-/-- The image of the unit cube of `ι → ℝ` under a map that is `C¹` on that cube is Lipschitz
-parametrizable in dimension `#ι`. The cube is indexed by an arbitrary finite type `ι` of
-cardinality `d`, not by `Fin d` itself. -/
+/-- The image of the unit cube of $`\iota \to \mathbb{R}` under a map that is $`C^1` on that cube is
+Lipschitz parametrizable in dimension {lean}`Fintype.card ι`. The cube is indexed by an arbitrary
+finite type {lean}`ι` of cardinality {lean}`d`, not by {lean}`Fin d` itself. -/
 theorem image_unitCube_of_contDiffOn {ι G : Type*} [Fintype ι] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {d : ℕ} (hd : Fintype.card ι = d) {f : (ι → ℝ) → G}
     (hf : ContDiffOn ℝ 1 f (Icc 0 1)) :
@@ -238,9 +248,9 @@ theorem image_unitCube_of_contDiffOn {ι G : Type*} [Fintype ι] [NormedAddCommG
   exact Set.image_mono fun y hy ↦ ⟨fun j ↦ y (e.symm j),
     ⟨fun j ↦ hy.1 _, fun j ↦ hy.2 _⟩, funext fun i ↦ congrArg y (e.symm_apply_apply i)⟩
 
-/-- **A bounded subset of a finite-dimensional real normed space is Lipschitz parametrizable in
-the ambient dimension.** Linear coordinates carry the set into a box, and a box is the image of
-the unit cube under an affine — hence `C¹` — map, so one chart suffices.
+/-- *A bounded subset of a finite-dimensional real normed space is Lipschitz parametrizable in
+the ambient dimension.* Linear coordinates carry the set into a box, and a box is the image of
+the unit cube under an affine — hence $`C^1` — map, so one chart suffices.
 
 This is the trivial bound on the dimension: it is useful only for pieces of a set that are
 genuinely lower dimensional for another reason, such as a bounded piece of a hyperplane. -/
@@ -273,9 +283,10 @@ theorem of_isBounded {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fin
     funext i
     rw [mul_div_cancel₀ _ (by positivity : (2 * M : ℝ) ≠ 0), add_sub_cancel_right]
 
-/-- **A bounded subset of a hyperplane is Lipschitz parametrizable in codimension one.** The
+/-- *A bounded subset of a hyperplane is Lipschitz parametrizable in codimension one.* The
 hyperplane is the kernel of a nonzero linear functional, a subspace of dimension
-`finrank ℝ E - 1`; inside it the set is still bounded, because the inclusion is an isometry. -/
+$`\operatorname{finrank}(\mathbb{R}, E) - 1`; inside it the set is still bounded, because the
+inclusion is an isometry. -/
 theorem of_isBounded_of_subset_ker {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {f : E →ₗ[ℝ] ℝ} (hf : f ≠ 0) {S : Set E} (hS : Bornology.IsBounded S)
     (hSf : S ⊆ LinearMap.ker f) : IsLipschitzParametrizable (Module.finrank ℝ E - 1) S := by
@@ -303,8 +314,8 @@ theorem image_of_locallyLipschitz {E F : Type*} [PseudoMetricSpace E] [PseudoMet
   obtain ⟨i, z, hz, rfl⟩ := Set.mem_iUnion.1 (hSf hx)
   exact Set.mem_iUnion.2 ⟨i, z, hz, rfl⟩
 
-/-- A set Lipschitz parametrized in dimension `d` has zero additive Haar measure in a
-real normed space of dimension strictly larger than `d` (so in particular finite-dimensional).
+/-- A set Lipschitz parametrized in dimension {lean}`d` has zero additive Haar measure in a
+real normed space of dimension strictly larger than {lean}`d` (so in particular finite-dimensional).
 
 This statement is formulated for an arbitrary additive Haar measure, so it applies directly to
 the volume normalization used by a lattice and is invariant under later linear coordinate
@@ -336,9 +347,9 @@ namespace LipschitzOnWith
 
 variable {E : Type*} [PseudoMetricSpace E]
 
-/-- A map that is Lipschitz with constant `C` on the unit cube `Icc 0 1` of `Fin d → ℝ` carries
-that cube into a union of `m ^ d` pieces — one for each subcube of side `1 / m` — each of
-diameter at most `C / m`.
+/-- A map that is Lipschitz with constant {lean}`C` on the unit cube {lean}`Icc 0 1` of
+{lean}`Fin d → ℝ` carries that cube into a union of $`m^d` pieces — one for each subcube of side
+$`1 / m` — each of diameter at most $`C / m`.
 
 This is the quantitative content of a chart of a Lipschitz parametrization: cutting the cube
 finely enough covers the image by a prescribed number of arbitrarily small pieces, which is what

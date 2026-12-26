@@ -8,6 +8,8 @@ module
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 import Mathlib.Topology.LocallyFinite
 
+set_option doc.verso true
+
 /-!
 # Continuity of order statistics
 

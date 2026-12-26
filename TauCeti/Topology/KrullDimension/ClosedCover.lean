@@ -9,6 +9,8 @@ public import TauCeti.Topology.KrullDimension.Irreducible
 public import TauCeti.Topology.KrullDimension.Basic
 public import Mathlib.Topology.LocallyClosed
 
+set_option doc.verso true
+
 /-!
 # Krull dimension and closed covers
 
@@ -20,8 +22,10 @@ In a nonempty Noetherian space of finite dimension, the complement of a dense op
 has strictly smaller dimension. This is the topological dimension estimate used for
 boundaries of locally closed algebraic orbits, including orbits of disconnected groups.
 
-The chain restriction argument uses Mathlib's `IrreducibleCloseds` and `Order.LTSeries`.
-The strict estimate uses `IsIrreducible.topologicalKrullDim_lt`.
+The chain restriction argument uses Mathlib's
+{name (full := TopologicalSpace.IrreducibleCloseds)}`IrreducibleCloseds` and
+{name (scope := "Mathlib.Order.RelSeries")}`LTSeries`. The strict estimate uses
+{name}`IsIrreducible.topologicalKrullDim_lt`.
 -/
 
 public section

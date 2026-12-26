@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Analysis.Convex.BddAbove
 public import TauCeti.Topology.MetricSpace.CATZero.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat strip theorem
 
-A geodesic line of a pseudometric space `X` is an isometry `c : ℝ → X`. In a CAT(0) space, let
-`c, c'` be two geodesic lines whose distance `t ↦ d(c t, c' t)` is bounded. The flat strip theorem
-says that the two lines bound a flat Euclidean strip: after a shift `a` of the parameter of `c'`
-there is a width `D ≥ 0` with
+A geodesic line of a pseudometric space $`X` is an isometry $`c : \mathbb{R} \to X`. In a CAT(0)
+space, let $`c, c'` be two geodesic lines whose distance $`t \mapsto d(c t, c' t)` is bounded. The
+flat strip theorem says that the two lines bound a flat Euclidean strip: after a shift $`a` of the
+parameter of $`c'` there is a width $`D \ge 0` with
 
-`d(c s, c' (t + a))² = D² + (s - t)²` for all `s, t`,
+$`d(c s, c' (t + a))^2 = D^2 + (s - t)^2` for all $`s, t`,
 
-which are the distances between the points `(s, 0)` and `(t, D)` of the plane. In particular the
+which are the distances between the points $`(s, 0)` and $`(t, D)` of the plane. In particular the
 two lines are parallel lines of a Euclidean plane as far as their mutual distances go.
 
 The distance between two geodesic lines is a convex function of the parameter
-(`Isometry.convexOn_dist_of_isCATZeroSpace`), and a convex function on `ℝ` bounded above is
-constant, so lines at bounded distance are equidistant
-(`Isometry.dist_eq_dist_of_bddAbove_of_isCATZeroSpace`).
-Shifting the parameter of `c'` to minimize that distance makes `c t` a nearest point of `c` to
-`c' (t + a)`, and the Pythagoras inequality for nearest points on a geodesic line
-(`Isometry.dist_sq_add_sq_le_of_isMinOn`) bounds `d(c s, c' (t + a))²` below by `D² + (s - t)²`.
-Reshetnyak's quadruple inequality `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` for the
-quadrilateral `(c s, c t, c' (t + a), c' (s + a))` gives the matching upper bound for the sum of the
-two diagonals. No angles are used.
+({name}`Isometry.convexOn_dist_of_isCATZeroSpace`), and a convex function on $`\mathbb{R}` bounded
+above is constant, so lines at bounded distance are equidistant
+({forward}`Isometry.dist_eq_dist_of_bddAbove_of_isCATZeroSpace`). Shifting the parameter of $`c'` to
+minimize that distance makes $`c(t)` a nearest point of $`c` to $`c'(t + a)`, and the Pythagoras
+inequality for nearest points on a geodesic line ({name}`Isometry.dist_sq_add_sq_le_of_isMinOn`)
+bounds $`d(c s, c' (t + a))^2` below by $`D^2 + (s - t)^2`. Reshetnyak's quadruple inequality
+{name}`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` for the quadrilateral
+$`(c(s), c(t), c'(t + a), c'(s + a))` gives the matching upper bound for the sum of the two
+diagonals. No angles are used.
 
 ## Main statements
 
-* `Isometry.dist_eq_dist_of_bddAbove_of_isCATZeroSpace`: two geodesic lines at bounded distance
-  in a CAT(0) space are at constant distance.
-* `Isometry.exists_dist_sq_eq_of_bddAbove_of_isCATZeroSpace`: the flat strip theorem.
+* {forward}`Isometry.dist_eq_dist_of_bddAbove_of_isCATZeroSpace`: two geodesic lines at bounded
+  distance in a CAT(0) space are at constant distance.
+* {forward}`Isometry.exists_dist_sq_eq_of_bddAbove_of_isCATZeroSpace`: the flat strip theorem.
 
 ## References
 
-* M. R. Bridson and A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Grundlehren der
+* M. R. Bridson and A. Haefliger, _Metric Spaces of Non-Positive Curvature_, Grundlehren der
   mathematischen Wissenschaften 319, Springer, 1999, Chapter II.2, Theorem 2.13.
-* S. R. B. Poulsen, *A gentle introduction to CAT(0) spaces*, arXiv:2406.09883v2, Thm 3.4.7.
+* S. R. B. Poulsen, _A gentle introduction to CAT(0) spaces_, arXiv:2406.09883v2, Thm 3.4.7.
 -/
 
 public section
@@ -51,15 +54,16 @@ open Set Filter TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X] {c c' : ℝ → X}
 
-/-- **Geodesic lines at bounded distance are equidistant.** In a CAT(0) space, if two geodesic
-lines `c, c' : ℝ → X` have `t ↦ d(c t, c' t)` bounded above, then this distance is constant. -/
+/-- *Geodesic lines at bounded distance are equidistant.* In a CAT(0) space, if two geodesic lines
+$`c, c' : \mathbb{R} \to X` have $`t \mapsto d(c t, c' t)` bounded above, then this distance is
+constant. -/
 theorem Isometry.dist_eq_dist_of_bddAbove_of_isCATZeroSpace (hc : Isometry c)
     (hc' : Isometry c') (hb : BddAbove (range fun t ↦ dist (c t) (c' t))) (s t : ℝ) :
     dist (c s) (c' s) = dist (c t) (c' t) :=
   (hc.convexOn_dist_of_isCATZeroSpace hc').eq_of_bddAbove hb s t
 
-/-- Two geodesic lines at bounded distance in a CAT(0) space stay at bounded distance after a
-shift of the parameter of one of them, so `d(c s, c' (s + a)) = d(c 0, c' a)` for all `s`. -/
+/-- Two geodesic lines at bounded distance in a CAT(0) space stay at bounded distance after a shift
+of the parameter of one of them, so $`d(c(s), c'(s + a)) = d(c(0), c'(a))` for all {lean}`s`. -/
 private theorem Isometry.dist_apply_add_eq_of_bddAbove_of_isCATZeroSpace (hc : Isometry c)
     (hc' : Isometry c') (hb : BddAbove (range fun t ↦ dist (c t) (c' t))) (a s : ℝ) :
     dist (c s) (c' (s + a)) = dist (c 0) (c' a) := by
@@ -74,11 +78,12 @@ private theorem Isometry.dist_apply_add_eq_of_bddAbove_of_isCATZeroSpace (hc : I
     linarith [hB (mem_range_self t), dist_triangle (c t) (c' t) (c' (t + a))]
   simpa using hc.dist_eq_dist_of_bddAbove_of_isCATZeroSpace hca hba s 0
 
-/-- **The flat strip theorem.** In a CAT(0) space, let `c, c' : ℝ → X` be geodesic lines
-(isometries) with `t ↦ d(c t, c' t)` bounded above. Then there are a shift `a` and a width `D ≥ 0`
-with `d(c s, c' (t + a))² = D² + (s - t)²` for all `s, t`: the points of the two lines are at the
-distances of the points `(s, 0)` and `(t, D)` of the Euclidean plane (Bridson–Haefliger,
-Theorem II.2.13; Poulsen, Thm 3.4.7). The width may be `0`, for instance when `c' = c`. -/
+/-- *The flat strip theorem.* In a CAT(0) space, let $`c, c' : \mathbb{R} \to X` be geodesic lines
+(isometries) with $`t \mapsto d(c t, c' t)` bounded above. Then there are a shift $`a` and a width
+$`D \ge 0` with $`d(c s, c' (t + a))^2 = D^2 + (s - t)^2` for all $`s, t`: the points of the two
+lines are at the distances of the points $`(s, 0)` and $`(t, D)` of the Euclidean plane
+(Bridson–Haefliger, Theorem II.2.13; Poulsen, Thm 3.4.7). The width may be $`0`, for instance when
+$`c' = c`. -/
 theorem Isometry.exists_dist_sq_eq_of_bddAbove_of_isCATZeroSpace (hc : Isometry c)
     (hc' : Isometry c') (hb : BddAbove (range fun t ↦ dist (c t) (c' t))) :
     ∃ a D, 0 ≤ D ∧ ∀ s t, dist (c s) (c' (t + a)) ^ 2 = D ^ 2 + (s - t) ^ 2 := by

@@ -9,31 +9,40 @@ public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Basic
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
 public import TauCeti.Topology.PathSpace.Moore.Between.Basic
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing path spaces with constrained endpoints
 
-The space of Moore paths starting in `A` and ending in `B` is fibre homotopy equivalent to the
-corresponding space of paths on the unit interval, by restricting `MoorePath.toUnitPath`,
-`MoorePath.ofUnitPath`, and `MoorePath.unitHomotopy`. Both comparison maps preserve endpoints,
-and the homotopy of the Moore composite to the identity fixes each endpoint throughout.
-The bundled `MoorePath.fiberHomotopyEquivPathsBetween` compares the endpoint evaluation maps
-and restricts to a homotopy equivalence of each endpoint fibre, including when `A` or `B`
-is a singleton. No closedness or separation assumptions on the subsets or space are needed.
+The space of Moore paths starting in $`A` and ending in $`B` is fibre homotopy equivalent to the
+corresponding space of paths on the unit interval, by restricting
+{name (full := TauCeti.MoorePath.toUnitPath)}`MoorePath.toUnitPath`,
+{name (full := TauCeti.MoorePath.ofUnitPath)}`MoorePath.ofUnitPath`, and
+{name (full := TauCeti.MoorePath.unitHomotopy)}`MoorePath.unitHomotopy`. Both comparison maps
+preserve endpoints, and the homotopy of the Moore composite to the identity fixes each endpoint
+throughout. The bundled
+{forward (full := TauCeti.MoorePath.fiberHomotopyEquivPathsBetween)}`MoorePath.fiberHomotopyEquivPathsBetween`
+compares the endpoint evaluation maps and restricts to a homotopy equivalence of each endpoint
+fibre, including when $`A` or $`B` is a singleton. No closedness or separation assumptions on the
+subsets or space are needed.
 
-Constant unit-interval paths become Moore paths of duration one, whereas the Moore constant
-section has duration zero. The explicit `constantBetweenHomotopy` compares these sections by
-shrinking the duration while keeping the path constant. This supplies compatibility with
-constant sections when transporting constructions between the two path models.
+Constant unit-interval paths become Moore paths of duration one, whereas the Moore constant section
+has duration zero. The explicit
+{forward (full := TauCeti.MoorePath.constantBetweenHomotopy)}`constantBetweenHomotopy` compares
+these sections by shrinking the duration while keeping the path constant. This supplies
+compatibility with constant sections when transporting constructions between the two path models.
 
-A Moore path from `a` to `b` reparametrizes to a path on the unit interval from `a` to `b`
-(`TauCeti.MoorePathBetween.toPath`), compatibly with reversal
-(`TauCeti.MoorePathBetween.toPath_symm`). So two points are joined by a Moore path exactly when
-they are joined by a path on the unit interval (`TauCeti.nonempty_moorePathBetween_iff`).
+A Moore path from $`a` to $`b` reparametrizes to a path on the unit interval from $`a` to $`b`
+({forward}`TauCeti.MoorePathBetween.toPath`), compatibly with reversal
+({forward}`TauCeti.MoorePathBetween.toPath_symm`). So two points are joined by a Moore path exactly
+when they are joined by a path on the unit interval
+({forward}`TauCeti.nonempty_moorePathBetween_iff`).
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter III.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
 -/
@@ -47,8 +56,8 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] (A B : Set X)
 
-/-- Unit-interval paths starting in `A` and ending in `B`, with the compact-open subspace
-topology. -/
+/-- Unit-interval paths starting in {lean}`A` and ending in {lean}`B`, with the compact-open
+subspace topology. -/
 def unitPathsBetween : Set C(I, X) := {p | p 0 ∈ A ∧ p 1 ∈ B}
 
 @[simp]
@@ -82,7 +91,7 @@ theorem coe_ofUnitPathBetween (p : unitPathsBetween A B) :
     (ofUnitPathBetween A B p : MoorePath X) = ofUnitPath p.val :=
   (rfl)
 
-/-- Endpoint evaluation on the unit-interval path space, taking values in `A × B`. -/
+/-- Endpoint evaluation on the unit-interval path space, taking values in $`A \times B`. -/
 def unitEndpointsBetween : C(unitPathsBetween A B, A × B) where
   toFun p := (⟨p.val 0, ((mem_unitPathsBetween A B).mp p.property).1⟩,
     ⟨p.val 1, ((mem_unitPathsBetween A B).mp p.property).2⟩)
@@ -117,7 +126,7 @@ theorem toUnitPathBetween_ofUnitPathBetween (p : unitPathsBetween A B) :
     toUnitPathBetween A B (ofUnitPathBetween A B p) = p :=
   Subtype.ext (toUnitPath_ofUnitPath p.val)
 
-/-- The Moore composite is homotopic to the identity through maps over `A × B`. -/
+/-- The Moore composite is homotopic to the identity through maps over $`A \times B`. -/
 def unitHomotopyBetween :
     ContinuousMap.HomotopyWith ((ofUnitPathBetween A B).comp (toUnitPathBetween A B))
       (ContinuousMap.id (pathsBetween A B))
@@ -147,7 +156,7 @@ theorem endpointsBetween_unitHomotopyBetween (s : I) (γ : pathsBetween A B) :
   (unitHomotopyBetween A B).prop s γ
 
 /-- Moore paths and unit-interval paths between subsets are fibre homotopy equivalent over
-endpoint evaluation. Restrict to any endpoint fibre with `FiberHomotopyEquiv.fiber`.
+endpoint evaluation. Restrict to any endpoint fibre with {name}`FiberHomotopyEquiv.fiber`.
 The comparison remains valid for arbitrary subsets, including empty subsets. -/
 def fiberHomotopyEquivPathsBetween :
     FiberHomotopyEquiv (endpointsBetween A B) (unitEndpointsBetween A B) where
@@ -177,7 +186,7 @@ theorem fiberHomotopyEquivPathsBetween_invFun :
 
 /-! ### Compatibility with constant sections -/
 
-/-- The constant unit-interval paths, parametrized by `A ∩ B`. -/
+/-- The constant unit-interval paths, parametrized by $`A \cap B`. -/
 def unitConstantBetween : C(↥(A ∩ B), unitPathsBetween A B) where
   toFun x := ⟨ContinuousMap.const I x.val, (mem_unitPathsBetween A B).mpr x.property⟩
   continuous_toFun := (ContinuousMap.continuous_const'.comp continuous_subtypeVal).subtype_mk _
@@ -226,17 +235,19 @@ namespace MoorePathBetween
 
 variable {a b : X}
 
-/-- A Moore path from `a` to `b`, reparametrized to a path on the unit interval from `a` to `b`. -/
+/-- A Moore path from {lean}`a` to {lean}`b`, reparametrized to a path on the unit interval from
+{lean}`a` to {lean}`b`. -/
 def toPath (γ : MoorePathBetween X a b) : Path a b :=
   γ.toMoorePath.toPath.cast γ.source.symm γ.target.symm
 
-/-- The value of `toPath γ` at `s` is `γ (γ.length * s)`. -/
+/-- The value of {lean}`toPath γ` at {lean}`s` is
+{lean}`γ.toMoorePath (γ.toMoorePath.length * toNNReal s)`. -/
 @[simp]
 theorem toPath_apply (γ : MoorePathBetween X a b) (s : I) :
     γ.toPath s = γ.toMoorePath (γ.toMoorePath.length * toNNReal s) := by
   simp [toPath]
 
-/-- `MoorePathBetween.toPath` is continuous. -/
+/-- {name}`MoorePathBetween.toPath` is continuous. -/
 @[fun_prop]
 theorem continuous_toPath : Continuous (toPath : MoorePathBetween X a b → Path a b) :=
   continuous_induced_rng.2 <| (MoorePath.continuous_toUnitPath.comp continuous_toMoorePath).congr

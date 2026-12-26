@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 
+set_option doc.verso true
+
 /-!
 # Gromov–Hausdorff approximations
 
@@ -30,8 +32,8 @@ theorem ghDist_nonneg : 0 ≤ ghDist X Y := by
   rw [ghDist]
   exact dist_nonneg
 
-/-- If the Gromov–Hausdorff distance is less than `ε`, there is a map with distortion less
-than `2ε` and `2ε`-dense image. -/
+/-- If the Gromov–Hausdorff distance is less than {lean}`ε`, there is a map with distortion less
+than $`2\varepsilon` and $`2\varepsilon`-dense image. -/
 theorem exists_approximation_of_ghDist_lt {ε : ℝ} (h : ghDist X Y < ε) :
     ∃ f : X → Y, (∀ x y, |dist (f x) (f y) - dist x y| < 2 * ε) ∧
       ∀ y, ∃ x, dist (f x) y < 2 * ε := by

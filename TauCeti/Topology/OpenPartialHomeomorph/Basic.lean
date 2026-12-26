@@ -11,6 +11,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Sets.Compacts
 public import TauCeti.Topology.PartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of open partial homeomorphisms
@@ -18,42 +21,46 @@ public import TauCeti.Topology.PartialHomeomorph.Basic
 This file collects elementary topological facts about open partial homeomorphisms that are not
 in Mathlib.
 
-A chart of a manifold is an open partial homeomorphism `φ : M → E`, and subsets of `M` are often
-built by pulling back sets from the model space, as `φ.symm '' K` for some `K ⊆ φ.target`. When
-`K` is compact and `M` is Hausdorff, such a pulled-back set is closed in all of `M`, not just in
-`φ.source`. This lets arguments that need closed subsets of `M` (for instance, the relative
-Mayer–Vietoris sequence for the local homology groups `Hₖ(M, M ∖ A)`, whose complements must be
-open) be applied to compact convex pieces of a chart.
+A chart of a manifold is an open partial homeomorphism $`\varphi : M \to E`, and subsets of $`M` are
+often built by pulling back sets from the model space, as $`\varphi^{-1}(K)` (the image of $`K`
+under {name}`OpenPartialHomeomorph.symm` of $`\varphi`) for some $`K` contained in the target of
+$`\varphi` ({name}`PartialEquiv.target`). When $`K` is compact and $`M` is Hausdorff, such a
+pulled-back set is closed in all of $`M`, not just in the source of $`\varphi`
+({name}`PartialEquiv.source`). This lets arguments that need closed subsets of $`M` (for instance,
+the relative Mayer–Vietoris sequence for the local homology groups $`H_k(M, M \setminus A)`, whose
+complements must be open) be applied to compact convex pieces of a chart.
 
 The two closed-image statements hold for partial homeomorphisms whose source and target need not be
-open, and are proved in that generality in `TauCeti.Topology.PartialHomeomorph.Basic`. They are
-restated here in terms of the coercion and inverse of an open partial homeomorphism. Because the
-source and target of an open partial homeomorphism are open, locally closed subsets of the source
-or target are also sent to locally closed subsets of the ambient space.
+open, and are proved in that generality in {module}`TauCeti.Topology.PartialHomeomorph.Basic`. They
+are restated here in terms of the coercion and inverse of an open partial homeomorphism. Because the
+source and target of an open partial homeomorphism are open, locally closed subsets of the source or
+target are also sent to locally closed subsets of the ambient space.
 
 ## Main statements
 
-* `OpenPartialHomeomorph.isClosed_image_symm_of_isCompact`: the inverse of an open partial
+* {forward}`OpenPartialHomeomorph.isClosed_image_symm_of_isCompact`: the inverse of an open partial
   homeomorphism from a Hausdorff space maps compact subsets of its target to closed sets.
-* `OpenPartialHomeomorph.isClosed_image_of_closure_subset_target`: the image of a closed subset
-  of the source is closed if its closure stays inside the target, without a compactness assumption.
-* `OpenPartialHomeomorph.isLocallyClosed_image_of_subset_source`,
-  `OpenPartialHomeomorph.isLocallyClosed_image_symm_of_subset_target`: an open partial homeomorphism
-  and its inverse preserve locally closed subsets contained in their source or target.
-* `OpenPartialHomeomorph.mem_source_and_apply_eq_of_eqOn_symm`: if the inverses of two open
-  partial homeomorphisms agree on a subset `s` of the second target, a point of the first source
-  mapped into `s` lies in the second source, with the same image.
-* `OpenPartialHomeomorph.sourceRestrict`: the restriction of an open partial homeomorphism to its
-  source, as a continuous map.
-* `OpenPartialHomeomorph.imageCompact`: the compact image of a compact subset of the source.
-* `OpenPartialHomeomorph.isOpenEmbedding_domRestrict`: its restriction to an open subset of the
-  source is an open embedding.
-* `OpenPartialHomeomorph.exists_isOpenEmbedding_range_eq`: its inverse, on the image of an open
-  subset `U` of the source, is an open embedding of an open subset of the target space with range
-  `U`.
-* `Topology.IsOpenEmbedding.of_continuousOn_inverse`: a continuous map with a continuous inverse
-  on an open set containing its range is an open embedding, being an open partial homeomorphism
-  with source the whole space.
+* {forward}`OpenPartialHomeomorph.isClosed_image_of_closure_subset_target`: the image of a closed
+  subset of the source is closed if its closure stays inside the target, without a compactness
+  assumption.
+* {forward}`OpenPartialHomeomorph.isLocallyClosed_image_of_subset_source`,
+  {forward}`OpenPartialHomeomorph.isLocallyClosed_image_symm_of_subset_target`: an open partial
+  homeomorphism and its inverse preserve locally closed subsets contained in their source or target.
+* {forward}`OpenPartialHomeomorph.mem_source_and_apply_eq_of_eqOn_symm`: if the inverses of two open
+  partial homeomorphisms agree on a subset $`s` of the second target, a point of the first source
+  mapped into $`s` lies in the second source, with the same image.
+* {forward}`OpenPartialHomeomorph.sourceRestrict`: the restriction of an open partial homeomorphism
+  to its source, as a continuous map.
+* {forward}`OpenPartialHomeomorph.imageCompact`: the compact image of a compact subset of the
+  source.
+* {forward}`OpenPartialHomeomorph.isOpenEmbedding_domRestrict`: its restriction to an open subset of
+  the source is an open embedding.
+* {forward}`OpenPartialHomeomorph.exists_isOpenEmbedding_range_eq`: its inverse, on the image of an
+  open subset $`U` of the source, is an open embedding of an open subset of the target space with
+  range $`U`.
+* {forward}`Topology.IsOpenEmbedding.of_continuousOn_inverse`: a continuous map with a continuous
+  inverse on an open set containing its range is an open embedding, being an open partial
+  homeomorphism with source the whole space.
 -/
 
 public section
@@ -70,8 +77,8 @@ theorem isOpen_snd_image_source_inter {Z : Type*} [TopologicalSpace Z]
   rw [Set.image_comp]
   exact isOpenMap_snd _ (φ.isOpen_image_source_inter hs)
 
-/-- The image under `e.symm` of a compact subset of `e.target` is closed when the source space
-is Hausdorff. -/
+/-- The image under {lean}`e.symm` of a compact subset of {lean}`e.target` is closed when the source
+space is Hausdorff. -/
 lemma isClosed_image_symm_of_isCompact [T2Space X] {t : Set Y} (ht : IsCompact t)
     (hte : t ⊆ e.target) : IsClosed (e.symm '' t) :=
   e.toPartialHomeomorph.isClosed_image_symm_of_isCompact ht hte
@@ -91,8 +98,8 @@ theorem isLocallyClosed_image_of_subset_source {s : Set X} (hs : IsLocallyClosed
   exact (hs.preimage continuous_subtypeVal).image e.isOpenEmbedding_restrict.isInducing
     e.isOpenEmbedding_restrict.isOpen_range.isLocallyClosed
 
-/-- The image under `e.symm` of a locally closed subset of `e.target` is locally closed in the
-ambient source space. -/
+/-- The image under {lean}`e.symm` of a locally closed subset of {lean}`e.target` is locally closed
+in the ambient source space. -/
 theorem isLocallyClosed_image_symm_of_subset_target {s : Set Y} (hs : IsLocallyClosed s)
     (hst : s ⊆ e.target) : IsLocallyClosed (e.symm '' s) :=
   e.symm.isLocallyClosed_image_of_subset_source hs hst
@@ -101,9 +108,10 @@ theorem isLocallyClosed_image_symm_of_subset_target {s : Set Y} (hs : IsLocallyC
 theorem mem_refl_source (x : X) : x ∈ (OpenPartialHomeomorph.refl X).source :=
   Set.mem_univ x
 
-/-- **Charts with the same inverse on a set.** If the inverses of `e₁` and `e₂` agree on a subset
-`s` of the target of `e₂`, a point of the source of `e₁` mapped into `s` by `e₁` lies in the source
-of `e₂`, and `e₂` maps it to the same point. -/
+/-- *Charts with the same inverse on a set.* If the inverses of {lean}`e₁` and {lean}`e₂` agree on a
+subset {lean}`s` of the target of {lean}`e₂`, a point of the source of {lean}`e₁` mapped into
+{lean}`s` by {lean}`e₁` lies in the source of {lean}`e₂`, and {lean}`e₂` maps it to the same point.
+-/
 theorem mem_source_and_apply_eq_of_eqOn_symm {e₁ e₂ : OpenPartialHomeomorph X Y} {s : Set Y}
     (hs : s ⊆ e₂.target) (h : Set.EqOn e₁.symm e₂.symm s) {x : X} (hx : x ∈ e₁.source)
     (hxs : e₁ x ∈ s) :
@@ -133,13 +141,13 @@ theorem isOpenEmbedding_domRestrict {U : Set X} (hU : IsOpen U) (hUs : U ⊆ e.s
   e.isOpenEmbedding_restrict.comp
     (Topology.IsOpenEmbedding.inclusion hUs (hU.preimage continuous_subtypeVal))
 
-/-- A point of the source is the only point of the source that `e` sends to its image. -/
+/-- A point of the source is the only point of the source that {lean}`e` sends to its image. -/
 theorem sourceRestrict_preimage {a : X} (ha : a ∈ e.source) :
     e.sourceRestrict ⁻¹' {e a} ⊆ ContinuousMap.subtypeVal e.source ⁻¹' {a} :=
   fun x hx ↦ e.injOn x.property ha hx
 
-/-- The inverse of an open partial homeomorphism, on the image of an open subset `U` of its source,
-is an open embedding of an open subset of the target space with range `U`. -/
+/-- The inverse of an open partial homeomorphism, on the image of an open subset {lean}`U` of its
+source, is an open embedding of an open subset of the target space with range {lean}`U`. -/
 theorem exists_isOpenEmbedding_range_eq {U : Set X} (hU : IsOpen U) (hUs : U ⊆ e.source) :
     ∃ (Ω : TopologicalSpace.Opens Y) (ι : Ω → X), Topology.IsOpenEmbedding ι ∧
       Set.range ι = U := by
@@ -148,7 +156,7 @@ theorem exists_isOpenEmbedding_range_eq {U : Set X} (hU : IsOpen U) (hUs : U ⊆
     hU.isOpenEmbedding_subtypeVal.comp h.symm.isOpenEmbedding, ?_⟩
   rw [Set.range_comp, h.symm.surjective.range_eq, Set.image_univ, Subtype.range_coe]
 
-/-- The compact image of a compact subset of `e.source` under `e`. -/
+/-- The compact image of a compact subset of {lean}`e.source` under {lean}`e`. -/
 def imageCompact {K : TopologicalSpace.Compacts X} (hK : (K : Set X) ⊆ e.source) :
     TopologicalSpace.Compacts Y :=
   ⟨e '' (K : Set X), K.isCompact.image_of_continuousOn (e.continuousOn.mono hK)⟩
@@ -159,7 +167,7 @@ theorem coe_imageCompact {K : TopologicalSpace.Compacts X} (hK : (K : Set X) ⊆
     (e.imageCompact hK : Set Y) = e '' K :=
   (rfl)
 
-/-- The compact image of a compact subset of `e.source` lies in `e.target`. -/
+/-- The compact image of a compact subset of {lean}`e.source` lies in {lean}`e.target`. -/
 theorem imageCompact_subset_target {K : TopologicalSpace.Compacts X}
     (hK : (K : Set X) ⊆ e.source) :
     (e.imageCompact hK : Set Y) ⊆ e.target :=
@@ -171,9 +179,10 @@ namespace Topology.IsOpenEmbedding
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A continuous map `f : X → Y` is an open embedding if it maps into an open set `W` on which a
-map `g` is continuous and inverse to `f`: `g ∘ f = id` and `f ∘ g = id` on `W`. Then `f` is an
-open partial homeomorphism with source `X` and target `W`. -/
+/-- A continuous map $`f : X \to Y` is an open embedding if it maps into an open set {lean}`W` on
+which a map {lean}`g` is continuous and inverse to {lean}`f`: $`g \circ f = id` and
+$`f \circ g = id` on {lean}`W`. Then {lean}`f` is an open partial homeomorphism with source
+{lean}`X` and target {lean}`W`. -/
 theorem of_continuousOn_inverse {f : X → Y} {g : Y → X} {W : Set Y} (hf : Continuous f)
     (hW : IsOpen W) (hg : ContinuousOn g W) (hfW : ∀ x, f x ∈ W) (hgf : ∀ x, g (f x) = x)
     (hfg : ∀ y ∈ W, f (g y) = y) : IsOpenEmbedding f :=

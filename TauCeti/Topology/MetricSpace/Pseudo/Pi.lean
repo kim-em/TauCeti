@@ -8,27 +8,33 @@ module
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Cast.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sup distance on finite products
 
-For a product of pseudometric spaces over a one-point index type, the sup distance is the
-distance of the only coordinates (`Pi.dist_unique`), so balls, closed balls and spheres are
-detected on that coordinate (`Pi.mem_ball_unique`, `Pi.mem_closedBall_unique` and
-`Pi.mem_sphere_unique`), and balls and closed balls are preimages under evaluation at that
-coordinate (`Pi.ball_unique` and `Pi.closedBall_unique`). This is the pointwise form of
-`IsometryEquiv.funUnique`, stated for dependent families.
+For a product of pseudometric spaces over a one-point index type, the sup distance is the distance
+of the only coordinates ({forward}`Pi.dist_unique`), so balls, closed balls and spheres are detected
+on that coordinate ({forward}`Pi.mem_ball_unique`, {forward}`Pi.mem_closedBall_unique` and
+{forward}`Pi.mem_sphere_unique`), and balls and closed balls are preimages under evaluation at that
+coordinate ({forward}`Pi.ball_unique` and {forward}`Pi.closedBall_unique`). This is the pointwise
+form of {name (scope := "Mathlib.Topology.MetricSpace.Isometry")}`IsometryEquiv.funUnique`, stated
+for dependent families.
 
-Over any finite index type, the sup distance controls weighted sums of squared coordinate
-distances `∑ᵢ wᵢ dist(xᵢ, pᵢ)²` with nonnegative weights: outside the ball of nonnegative radius
-`ρ` around `p` such a sum is at least `c ρ²` for any common lower bound `c` of the weights
-(`TauCeti.mul_sq_le_sum_mul_dist_sq_of_notMem_ball`), and on the closed ball of radius `δ` it is
-at most `(∑ᵢ wᵢ) δ²` (`TauCeti.sum_mul_dist_sq_le_mul_sq_of_mem_closedBall`). On `ι → ℝ` these
-are the weighted sums of squares `∑ᵢ wᵢ (xᵢ - pᵢ)²`, by `Real.dist_eq` and `sq_abs`.
+Over any finite index type, the sup distance controls weighted sums of squared coordinate distances
+$`\sum_i w_i \operatorname{dist}(x_i, p_i)^2` with nonnegative weights: outside the ball of
+nonnegative radius $`\rho` around $`p` such a sum is at least $`c \rho^2` for any common lower bound
+$`c` of the weights ({forward}`TauCeti.mul_sq_le_sum_mul_dist_sq_of_notMem_ball`), and on the closed
+ball of radius $`\delta` it is at most $`(\sum_i w_i) \delta^2`
+({forward}`TauCeti.sum_mul_dist_sq_le_mul_sq_of_mem_closedBall`). On $`\iota \to \mathbb{R}` these
+are the weighted sums of squares $`\sum_i w_i (x_i - p_i)^2`, by {name}`Real.dist_eq` and
+{name}`sq_abs`.
 
-Over a finite index type, the product of the balls of radii `r i` around `c i` is the increasing
-union of the concentric product balls of radii `r i - 1 / (k + 1)`
-(`TauCeti.exists_polyradius_exhaustion`).
+Over a finite index type, the product of the balls of radii $`r(i)` around $`c(i)` is the increasing
+union of the concentric product balls of radii $`r(i) - 1 / (k + 1)`
+({forward}`TauCeti.exists_polyradius_exhaustion`).
 -/
 
 public section
@@ -79,8 +85,9 @@ namespace TauCeti
 
 variable {w : ι → ℝ} {x p : ∀ i, X i}
 
-/-- Outside the ball of nonnegative radius `ρ` around `p`, a weighted sum of squared coordinate
-distances `∑ᵢ wᵢ dist(xᵢ, pᵢ)²` with nonnegative weights `wᵢ ≥ c` is at least `c ρ²`. -/
+/-- Outside the ball of nonnegative radius {lean}`ρ` around {lean}`p`, a weighted sum of squared
+coordinate distances $`\sum_i w_i \operatorname{dist}(x_i, p_i)^2` with nonnegative weights
+$`w_i \ge c` is at least $`c \rho^2`. -/
 theorem mul_sq_le_sum_mul_dist_sq_of_notMem_ball {c ρ : ℝ} (hρ : 0 ≤ ρ) (hw : ∀ i, 0 ≤ w i)
     (hc : ∀ i, c ≤ w i) (hx : x ∉ ball p ρ) :
     c * ρ ^ 2 ≤ ∑ i, w i * dist (x i) (p i) ^ 2 := by
@@ -97,8 +104,9 @@ theorem mul_sq_le_sum_mul_dist_sq_of_notMem_ball {c ρ : ℝ} (hρ : 0 ≤ ρ) (
     _ ≤ ∑ j, w j * dist (x j) (p j) ^ 2 :=
         Finset.single_le_sum (f := fun j ↦ w j * dist (x j) (p j) ^ 2) hnn (Finset.mem_univ i)
 
-/-- On the closed ball of radius `δ` around `p`, a weighted sum of squared coordinate distances
-`∑ᵢ wᵢ dist(xᵢ, pᵢ)²` with nonnegative weights is at most `(∑ᵢ wᵢ) δ²`. -/
+/-- On the closed ball of radius {lean}`δ` around {lean}`p`, a weighted sum of squared coordinate
+distances $`\sum_i w_i \operatorname{dist}(x_i, p_i)^2` with nonnegative weights is at most
+$`(\sum_i w_i) \delta^2`. -/
 theorem sum_mul_dist_sq_le_mul_sq_of_mem_closedBall {δ : ℝ} (hw : ∀ i, 0 ≤ w i)
     (hx : x ∈ closedBall p δ) :
     ∑ i, w i * dist (x i) (p i) ^ 2 ≤ (∑ i, w i) * δ ^ 2 := by
@@ -107,9 +115,9 @@ theorem sum_mul_dist_sq_le_mul_sq_of_mem_closedBall {δ : ℝ} (hw : ∀ i, 0 �
   exact pow_le_pow_left₀ dist_nonneg ((dist_le_pi_dist x p i).trans (mem_closedBall.1 hx)) 2
 
 omit [Fintype ι] in
-/-- There are polyradii `s k` with `s k i < r i` (namely `s k i = r i - 1 / (k + 1)`) that
-increase strictly in `k`, so the concentric product balls of radii `s k i` around `c` form an
-increasing family exhausting the product of the balls of radii `r i`. -/
+/-- There are polyradii $`s(k)` with $`s(k, i) < r(i)` (namely $`s(k, i) = r(i) - 1 / (k + 1)`) that
+increase strictly in $`k`, so the concentric product balls of radii $`s(k, i)` around {lean}`c` form
+an increasing family exhausting the product of the balls of radii $`r(i)`. -/
 theorem exists_polyradius_exhaustion [Finite ι] (c : ∀ i, X i) (r : ι → ℝ) :
     ∃ s : ℕ → ι → ℝ, (∀ k i, s k i < s (k + 1) i) ∧ Monotone s ∧ (∀ k i, s k i < r i) ∧
       ∀ z ∈ Set.univ.pi fun i ↦ ball (c i) (r i),

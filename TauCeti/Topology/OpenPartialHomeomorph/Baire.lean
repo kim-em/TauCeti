@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Baire.BaireMeasurable
 
+set_option doc.verso true
+
 /-!
 # Meagre sets in local coordinates
 

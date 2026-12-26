@@ -10,58 +10,65 @@ public import TauCeti.Topology.MetricSpace.DiscreteEnergy.Insertion
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete energy of closed metric chains
 
-A closed broken path with `n + 1` breaks in a metric space `X` is recorded by its vertices
-`(q₀, …, qₙ)`, read cyclically, together with the time steps `(τ₀, …, τₙ)` of its edges. As in
-Abouzaid's distance cut `TauCeti.cyclicDistanceCut`, the edge `i` joins `q (i - 1)` to `q i`, with
-`i - 1` computed in `Fin (n + 1)`, so the edge `0` is the closing edge from `qₙ` back to `q₀`. Its
-**cyclic discrete energy** (`TauCeti.cyclicDiscreteEnergy`) is
+A closed broken path with $`n + 1` breaks in a metric space $`X` is recorded by its vertices
+$`(q_0, \ldots, q_n)`, read cyclically, together with the time steps $`(\tau_0, \ldots, \tau_n)` of
+its edges. As in Abouzaid's distance cut {name}`TauCeti.cyclicDistanceCut`, the edge $`i` joins
+$`q(i - 1)` to $`q(i)`, with $`i - 1` computed in {forward_lean}`Fin (n + 1)`, so the edge $`0` is
+the closing edge from $`q_n` back to $`q_0`. Its *cyclic discrete energy*
+({forward}`TauCeti.cyclicDiscreteEnergy`) is
 
-`E(q) = ½ ∑ᵢ dist(q (i - 1), q i)² / τᵢ`.
+$`E(q) = \frac{1}{2} \sum_i \operatorname{dist}(q(i - 1), q(i))^2 / \tau_i`.
 
 It is defined on all tuples, before any geodesic interpolation is chosen. When consecutive vertices
 are joined by minimizing geodesic segments, each run at constant speed during its step, it is the
-energy `½ ∫ |γ'|²` of the resulting closed broken geodesic. This file develops it as the
-closed-loop analogue of the fixed-endpoint discrete energy `TauCeti.discreteEnergy`.
+energy $`\frac{1}{2} \int |\gamma'|^2` of the resulting closed broken geodesic. This file develops
+it as the closed-loop analogue of the fixed-endpoint discrete energy {name}`TauCeti.discreteEnergy`.
 
-* **Cutting open at the base vertex.** The cyclic energy of `q` is the fixed-endpoint energy of the
-  chain `(q₀, q₁, …, qₙ, q₀)` at any times whose steps are the cyclic steps, the closing step last
-  (`TauCeti.cyclicDiscreteEnergy_eq_discreteEnergy_snoc`); in other words, the cyclic energy of
-  the first `n + 1` vertices of a chain whose last vertex repeats its first is the energy of the
-  whole chain (`TauCeti.cyclicDiscreteEnergy_init_eq_discreteEnergy`). It does not depend on which
-  vertex is called the base vertex (`TauCeti.cyclicDiscreteEnergy_rotate`).
-* **Estimates.** For positive steps, Cauchy–Schwarz bounds the total edge length by
-  `√(2 T E)`, with `T = ∑ τᵢ` the period, so every vertex lies within `√(2 T E)` of `q₀`; each
-  edge satisfies `dist(q (i - 1), q i)² ≤ 2 E τᵢ`. So a closed chain of energy at most `c` lies in
-  the distance cut with cut-offs `δᵢ` as soon as `2 c τᵢ ≤ δᵢ²`
-  (`TauCeti.mem_cyclicDistanceCut_of_cyclicDiscreteEnergy_le`): a fine time mesh forces the
+* *Cutting open at the base vertex.* The cyclic energy of $`q` is the fixed-endpoint energy of the
+  chain $`(q_0, q_1, \ldots, q_n, q_0)` at any times whose steps are the cyclic steps, the closing
+  step last ({forward}`TauCeti.cyclicDiscreteEnergy_eq_discreteEnergy_snoc`); in other words, the
+  cyclic energy of the first $`n + 1` vertices of a chain whose last vertex repeats its first is the
+  energy of the whole chain ({forward}`TauCeti.cyclicDiscreteEnergy_init_eq_discreteEnergy`). It
+  does not depend on which vertex is called the base vertex
+  ({forward}`TauCeti.cyclicDiscreteEnergy_rotate`).
+* *Estimates.* For positive steps, Cauchy–Schwarz bounds the total edge length by $`\sqrt{2 T E}`,
+  with $`T = \sum_i \tau_i` the period, so every vertex lies within $`\sqrt{2 T E}` of $`q_0`; each
+  edge satisfies $`\operatorname{dist}(q (i - 1), q i)^2 \le 2 E \tau_i`. So a closed chain of
+  energy at most $`c` lies in the distance cut with cut-offs $`\delta_i` as soon as
+  $`2 c \tau_i \le \delta_i^2`
+  ({forward}`TauCeti.mem_cyclicDistanceCut_of_cyclicDiscreteEnergy_le`): a fine time mesh forces the
   vertices of an energy sublevel into the domain where short geodesics join consecutive vertices.
-* **Energy carriers.** The strict energy sublevels
-  (`TauCeti.cyclicDiscreteEnergyStrictSublevel`) are open in `Xⁿ⁺¹`, contain the constant loops for
-  a positive cut-off, and their closed sublevels are compact when `X` is compact, or, in a proper
-  space, once the base vertex is confined to a closed ball.
-* **Subdivision.** Repeating the base vertex, the embedding `ιⁿ` of the distance cuts
-  (`TauCeti.cyclicDistanceCutRepeatFirst`), preserves the energy for any step of the new edge of
-  length zero (`TauCeti.cyclicDiscreteEnergy_cons_self`), and so maps energy carriers into each
-  other by an embedding (`TauCeti.cyclicDiscreteEnergyRepeatFirst`), closed when `X` is Hausdorff
-  (`TauCeti.isClosedEmbedding_cyclicDiscreteEnergyRepeatFirst`). Forgetting vertices, with the
-  steps of the coarse edges the sums of the fine steps they span, does not increase the energy
-  (`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le`), the induced maps of carriers
-  compose (`TauCeti.cyclicDiscreteEnergyForgetMap_trans`). Conversely, sampling constant-speed
-  minimizing segments along the edges inserts vertices without changing the energy
-  (`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyInsert`), so in a geodesic space every
-  coarse closed chain is the image of a fine one of the same energy
-  (`TauCeti.exists_cyclicDiscreteEnergyForget_eq_and_cyclicDiscreteEnergy_eq`), and a continuous
-  choice of segments gives a continuous insertion map of carriers with forgetting as a left
-  inverse (`TauCeti.cyclicDiscreteEnergyForgetMap_comp_cyclicDiscreteEnergyInsertMap`).
+* *Energy carriers.* The strict energy sublevels
+  ({forward}`TauCeti.cyclicDiscreteEnergyStrictSublevel`) are open in $`X^{n+1}`, contain the
+  constant loops for a positive cut-off, and their closed sublevels are compact when $`X` is
+  compact, or, in a proper space, once the base vertex is confined to a closed ball.
+* *Subdivision.* Repeating the base vertex, the embedding $`\iota^n` of the distance cuts
+  ({name}`TauCeti.cyclicDistanceCutRepeatFirst`), preserves the energy for any step of the new edge
+  of length zero ({forward}`TauCeti.cyclicDiscreteEnergy_cons_self`), and so maps energy carriers
+  into each other by an embedding ({forward}`TauCeti.cyclicDiscreteEnergyRepeatFirst`), closed when
+  $`X` is Hausdorff ({forward}`TauCeti.isClosedEmbedding_cyclicDiscreteEnergyRepeatFirst`).
+  Forgetting vertices, with the steps of the coarse edges the sums of the fine steps they span, does
+  not increase the energy ({forward}`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le`),
+  the induced maps of carriers compose ({forward}`TauCeti.cyclicDiscreteEnergyForgetMap_trans`).
+  Conversely, sampling constant-speed minimizing segments along the edges inserts vertices without
+  changing the energy ({forward}`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyInsert`), so in a
+  geodesic space every coarse closed chain is the image of a fine one of the same energy
+  ({forward}`TauCeti.exists_cyclicDiscreteEnergyForget_eq_and_cyclicDiscreteEnergy_eq`), and a
+  continuous choice of segments gives a continuous insertion map of carriers with forgetting as a
+  left inverse
+  ({forward}`TauCeti.cyclicDiscreteEnergyForgetMap_comp_cyclicDiscreteEnergyInsertMap`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton, 1963, §16.
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton, 1963, §16.
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry
   and topology*, IRMA Lect. Math. Theor. Phys. 24 (2015), §11.2.
 -/
 
@@ -76,9 +83,10 @@ variable {X : Type*} [PseudoMetricSpace X] {m n : ℕ}
 
 /-! ### The cyclic discrete energy -/
 
-/-- **The cyclic discrete energy** of a closed chain `(q₀, …, qₙ)` with time steps
-`(τ₀, …, τₙ)`: half the sum over the edges `(q (i - 1), q i)`, read cyclically, of the squared
-edge length divided by the step `τ i`. The edge `0` is the closing edge from `qₙ` to `q₀`. -/
+/-- *The cyclic discrete energy* of a closed chain $`(q_0, \ldots, q_n)` with time steps
+$`(\tau_0, \ldots, \tau_n)`: half the sum over the edges $`(q(i - 1), q(i))`, read cyclically, of
+the squared edge length divided by the step $`\tau i`. The edge $`0` is the closing edge from $`q_n`
+to $`q_0`. -/
 noncomputable def cyclicDiscreteEnergy (τ : Fin (n + 1) → ℝ) (q : Fin (n + 1) → X) : ℝ :=
   (1 / 2) * ∑ i, dist (q i) (q (i - 1)) ^ 2 / τ i
 
@@ -109,8 +117,8 @@ theorem cyclicDiscreteEnergy_nonneg {τ : Fin (n + 1) → ℝ} (hτ : 0 ≤ τ) 
     0 ≤ cyclicDiscreteEnergy τ q :=
   mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ ↦ cyclicDiscreteEnergy_summand_nonneg hτ q i)
 
-/-- **The cyclic energy does not depend on the base vertex.** Rotating the vertices and the
-steps together, so that the vertex `k` becomes the base vertex, does not change the energy. -/
+/-- *The cyclic energy does not depend on the base vertex.* Rotating the vertices and the
+steps together, so that the vertex {lean}`k` becomes the base vertex, does not change the energy. -/
 theorem cyclicDiscreteEnergy_rotate (τ : Fin (n + 1) → ℝ) (q : Fin (n + 1) → X)
     (k : Fin (n + 1)) :
     cyclicDiscreteEnergy (fun i ↦ τ (i + k)) (fun i ↦ q (i + k)) = cyclicDiscreteEnergy τ q := by
@@ -118,10 +126,11 @@ theorem cyclicDiscreteEnergy_rotate (τ : Fin (n + 1) → ℝ) (q : Fin (n + 1) 
   congr 1
   exact Equiv.sum_comp (Equiv.addRight k) fun i ↦ dist (q i) (q (i - 1)) ^ 2 / τ i
 
-/-- **Cutting a closed chain open at its base vertex.** The cyclic energy of `(q₀, …, qₙ)` is the
-fixed-endpoint discrete energy of the chain `(q₀, q₁, …, qₙ, q₀)` at any times `t` whose steps are
-the cyclic steps: the step from the vertex `k` to the vertex `k + 1` of the chain is `τ (k + 1)`,
-so the last step, back to `q₀`, is the step `τ 0` of the closing edge. -/
+/-- *Cutting a closed chain open at its base vertex.* The cyclic energy of $`(q_0, \ldots, q_n)` is
+the fixed-endpoint discrete energy of the chain $`(q_0, q_1, \ldots, q_n, q_0)` at any times
+{lean}`t` whose steps are the cyclic steps: the step from the vertex $`k` to the vertex $`k + 1` of
+the chain is $`\tau (k + 1)`, so the last step, back to $`q_0`, is the step {lean}`τ 0` of the
+closing edge. -/
 theorem cyclicDiscreteEnergy_eq_discreteEnergy_snoc {τ : Fin (n + 1) → ℝ}
     {t : Fin (n + 2) → ℝ} (ht : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     (q : Fin (n + 1) → X) :
@@ -132,9 +141,10 @@ theorem cyclicDiscreteEnergy_eq_discreteEnergy_snoc {τ : Fin (n + 1) → ℝ}
   rw [Equiv.coe_addRight, add_sub_cancel_right, Fin.snoc_castSucc, Fin.snoc_self_zero_succ, ht,
     dist_comm]
 
-/-- **A closed chain whose last vertex repeats its first.** For vertices `(q₀, …, qₙ₊₁)` with
-`qₙ₊₁ = q₀`, the cyclic energy of `(q₀, …, qₙ)` is the fixed-endpoint discrete energy of
-`(q₀, …, qₙ₊₁)` at any times whose steps are the cyclic steps, the closing step last. -/
+/-- *A closed chain whose last vertex repeats its first.* For vertices $`(q_0, \ldots, q_{n+1})`
+with $`q_{n+1} = q_0`, the cyclic energy of $`(q_0, \ldots, q_n)` is the fixed-endpoint discrete
+energy of $`(q_0, \ldots, q_{n+1})` at any times whose steps are the cyclic steps, the closing step
+last. -/
 theorem cyclicDiscreteEnergy_init_eq_discreteEnergy {τ : Fin (n + 1) → ℝ}
     {t : Fin (n + 2) → ℝ} (ht : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     {q : Fin (n + 2) → X} (hq : q (Fin.last (n + 1)) = q 0) :
@@ -157,8 +167,8 @@ theorem dist_le_sum_dist_sub_one (q : Fin (n + 1) → X) (j : Fin (n + 1)) :
   refine le_add_of_le_of_nonneg (Finset.sum_le_sum fun i _ ↦ ?_) dist_nonneg
   rw [Fin.succ_sub_one_eq_castSucc, dist_comm]
 
-/-- **The discrete Cauchy–Schwarz inequality for closed chains**, in squared form: the square
-of the total edge length is at most twice the period `∑ τᵢ` times the cyclic energy. -/
+/-- *The discrete Cauchy–Schwarz inequality for closed chains*, in squared form: the square
+of the total edge length is at most twice the period $`\sum_i \tau_i` times the cyclic energy. -/
 theorem sq_sum_dist_le_cyclicDiscreteEnergy (hτ : ∀ i, 0 < τ i) (q : Fin (n + 1) → X) :
     (∑ i, dist (q i) (q (i - 1))) ^ 2 ≤ 2 * (∑ i, τ i) * cyclicDiscreteEnergy τ q := by
   have hT : 0 < ∑ i, τ i := Finset.sum_pos (fun i _ ↦ hτ i) Finset.univ_nonempty
@@ -167,13 +177,15 @@ theorem sq_sum_dist_le_cyclicDiscreteEnergy (hτ : ∀ i, 0 < τ i) (q : Fin (n 
   calc _ ≤ _ := h
     _ = _ := by rw [cyclicDiscreteEnergy_def]; ring
 
-/-- The total edge length of a closed chain is at most `√(2 T E)`, with `T = ∑ τᵢ` the period. -/
+/-- The total edge length of a closed chain is at most $`\sqrt{2 T E}`, with $`T = \sum_i \tau_i`
+the period.
+-/
 theorem sum_dist_le_sqrt_cyclicDiscreteEnergy (hτ : ∀ i, 0 < τ i) (q : Fin (n + 1) → X) :
     ∑ i, dist (q i) (q (i - 1)) ≤ √(2 * (∑ i, τ i) * cyclicDiscreteEnergy τ q) :=
   Real.le_sqrt_of_sq_le (sq_sum_dist_le_cyclicDiscreteEnergy hτ q)
 
-/-- Every vertex of a closed chain lies within `√(2 T E)` of the base vertex, with `T = ∑ τᵢ` the
-period. -/
+/-- Every vertex of a closed chain lies within $`\sqrt{2 T E}` of the base vertex, with
+$`T = \sum_i \tau_i` the period. -/
 theorem dist_le_sqrt_cyclicDiscreteEnergy (hτ : ∀ i, 0 < τ i) (q : Fin (n + 1) → X)
     (j : Fin (n + 1)) :
     dist (q 0) (q j) ≤ √(2 * (∑ i, τ i) * cyclicDiscreteEnergy τ q) :=
@@ -200,8 +212,9 @@ theorem dist_sq_le_cyclicDiscreteEnergy_mul_step (hτ : 0 ≤ τ) {i : Fin (n + 
   calc _ ≤ _ := h
     _ = _ := by rw [cyclicDiscreteEnergy_def]; ring
 
-/-- **Energy sublevels lie in distance cuts.** A closed chain of energy at most `c` lies in
-Abouzaid's distance cut with nonnegative cut-offs `δ` as soon as `2 c τᵢ ≤ δᵢ²` for every edge. -/
+/-- *Energy sublevels lie in distance cuts.* A closed chain of energy at most {lean}`c` lies in
+Abouzaid's distance cut with nonnegative cut-offs {lean}`δ` as soon as $`2 c \tau_i \le \delta_i^2`
+for every edge. -/
 theorem mem_cyclicDistanceCut_of_cyclicDiscreteEnergy_le (hτ : ∀ i, 0 < τ i)
     {δ : Fin (n + 1) → ℝ} (hδ : 0 ≤ δ) {c : ℝ} (hcδ : ∀ i, 2 * c * τ i ≤ δ i ^ 2)
     {q : Fin (n + 1) → X} (hq : cyclicDiscreteEnergy τ q ≤ c) : q ∈ cyclicDistanceCut δ := by
@@ -215,8 +228,8 @@ end Estimates
 
 /-! ### Energy carriers -/
 
-/-- **The energy carrier of closed chains**: the cyclic tuples whose cyclic discrete energy with
-steps `τ` is strictly less than `c`. -/
+/-- *The energy carrier of closed chains*: the cyclic tuples whose cyclic discrete energy with
+steps {lean}`τ` is strictly less than {lean}`c`. -/
 def cyclicDiscreteEnergyStrictSublevel (τ : Fin (n + 1) → ℝ) (c : ℝ) : Set (Fin (n + 1) → X) :=
   {q | cyclicDiscreteEnergy τ q < c}
 
@@ -241,8 +254,9 @@ theorem const_mem_cyclicDiscreteEnergyStrictSublevel (τ : Fin (n + 1) → ℝ) 
     (x : X) : (fun _ ↦ x) ∈ cyclicDiscreteEnergyStrictSublevel τ c := by
   simpa using hc
 
-/-- **Energy carriers lie in distance cuts.** For positive steps and nonnegative cut-offs with
-`2 c τᵢ ≤ δᵢ²`, the energy carrier with cut-off `c` lies in the distance cut with cut-offs `δ`. -/
+/-- *Energy carriers lie in distance cuts.* For positive steps and nonnegative cut-offs with
+$`2 c \tau_i \le \delta_i^2`, the energy carrier with cut-off {lean}`c` lies in the distance cut
+with cut-offs {lean}`δ`. -/
 theorem cyclicDiscreteEnergyStrictSublevel_subset_cyclicDistanceCut {τ : Fin (n + 1) → ℝ}
     (hτ : ∀ i, 0 < τ i) {δ : Fin (n + 1) → ℝ} (hδ : 0 ≤ δ) {c : ℝ}
     (hcδ : ∀ i, 2 * c * τ i ≤ δ i ^ 2) :
@@ -254,8 +268,8 @@ theorem isClosed_setOf_cyclicDiscreteEnergy_le (τ : Fin (n + 1) → ℝ) (a : �
     IsClosed {q : Fin (n + 1) → X | cyclicDiscreteEnergy τ q ≤ a} :=
   isClosed_le (continuous_cyclicDiscreteEnergy τ) continuous_const
 
-/-- In a proper space, the closed chains of energy at most `a` whose base vertex lies in a closed
-ball form a compact set: every vertex lies within `√(2 T a)` of the base vertex. -/
+/-- In a proper space, the closed chains of energy at most {lean}`a` whose base vertex lies in a
+closed ball form a compact set: every vertex lies within $`\sqrt{2 T a}` of the base vertex. -/
 theorem isCompact_setOf_cyclicDiscreteEnergy_le_and_dist_le [ProperSpace X]
     {τ : Fin (n + 1) → ℝ} (hτ : ∀ i, 0 < τ i) (a : ℝ) (x : X) (r : ℝ) :
     IsCompact {q : Fin (n + 1) → X | cyclicDiscreteEnergy τ q ≤ a ∧ dist (q 0) x ≤ r} := by
@@ -276,8 +290,8 @@ theorem isCompact_setOf_cyclicDiscreteEnergy_le [CompactSpace X] (τ : Fin (n + 
     IsCompact {q : Fin (n + 1) → X | cyclicDiscreteEnergy τ q ≤ a} :=
   (isClosed_setOf_cyclicDiscreteEnergy_le τ a).isCompact
 
-/-- In a compact space, for `a < c`, the closed energy sublevel `{E ≤ a}` is compact as a subset
-of the energy carrier with cut-off `c`. -/
+/-- In a compact space, for $`a < c`, the closed energy sublevel $`\{E \le a\}` is compact as a
+subset of the energy carrier with cut-off {lean}`c`. -/
 theorem isCompact_cyclicDiscreteEnergyStrictSublevel_le [CompactSpace X]
     (τ : Fin (n + 1) → ℝ) {a c : ℝ} (hac : a < c) :
     IsCompact {q : cyclicDiscreteEnergyStrictSublevel (X := X) τ c |
@@ -287,10 +301,10 @@ theorem isCompact_cyclicDiscreteEnergyStrictSublevel_le [CompactSpace X]
 
 /-! ### Repeating the base vertex -/
 
-/-- **Repeating the base vertex preserves the cyclic energy.** The tuple `(q₀, q₀, q₁, …, qₙ)`
-has the closing edge of `q` at the vertex `0`, with the same step `τ 0`, a new edge of length zero
-at the vertex `1`, with an arbitrary step `s`, and the edge of `q` at the vertex `i` at the vertex
-`i + 1`, with the same step. -/
+/-- *Repeating the base vertex preserves the cyclic energy.* The tuple
+$`(q_0, q_0, q_1, \ldots, q_n)` has the closing edge of {lean}`q` at the vertex $`0`, with the same
+step {lean}`τ 0`, a new edge of length zero at the vertex $`1`, with an arbitrary step {lean}`s`,
+and the edge of {lean}`q` at the vertex $`i` at the vertex $`i + 1`, with the same step. -/
 theorem cyclicDiscreteEnergy_cons_self (τ : Fin (n + 1) → ℝ) (s : ℝ) (q : Fin (n + 1) → X) :
     cyclicDiscreteEnergy (Fin.cons (τ 0) (Fin.cons s (Fin.tail τ)) : Fin (n + 2) → ℝ)
       (Fin.cons (q 0) q) = cyclicDiscreteEnergy τ q := by
@@ -304,10 +318,10 @@ theorem cyclicDiscreteEnergy_cons_self (τ : Fin (n + 1) → ℝ) (s : ℝ) (q :
   simp only [Fin.cons_succ, Fin.tail]
   ring
 
-/-- **The embedding `ιⁿ` of energy carriers**, `(q₀, …, qₙ) ↦ (q₀, q₀, q₁, …, qₙ)`, repeating the
-base vertex. The new edge of length zero gets the step `s`, and every other edge keeps its step.
-On underlying tuples it is the embedding `TauCeti.cyclicDistanceCutRepeatFirst` of distance
-cuts. -/
+/-- *The embedding $`\iota^n` of energy carriers*,
+$`(q_0, \ldots, q_n) \mapsto (q_0, q_0, q_1, \ldots, q_n)`, repeating the base vertex. The new edge
+of length zero gets the step {lean}`s`, and every other edge keeps its step. On underlying tuples it
+is the embedding {name}`TauCeti.cyclicDistanceCutRepeatFirst` of distance cuts. -/
 def cyclicDiscreteEnergyRepeatFirst (τ : Fin (n + 1) → ℝ) (s c : ℝ) :
     C(cyclicDiscreteEnergyStrictSublevel (X := X) τ c,
       cyclicDiscreteEnergyStrictSublevel (X := X)
@@ -370,10 +384,11 @@ section Forget
 
 variable {t : Fin (n + 2) → ℝ} {τ : Fin (n + 1) → ℝ} {τ' : Fin (m + 1) → ℝ}
 
-/-- **Forgetting vertices of a closed chain.** For an order embedding `r` of the vertex slots
-`0, …, m + 1` of the coarse chain cut open at its base vertex into those `0, …, n + 1` of the fine
-one, the coarse closed chain keeps the fine vertices in the selected slots. Retaining the first and
-last slots, imposed by the theorems that use this map, makes the base vertex retained. -/
+/-- *Forgetting vertices of a closed chain.* For an order embedding {lean}`r` of the vertex slots
+$`0, \ldots, m + 1` of the coarse chain cut open at its base vertex into those $`0, \ldots, n + 1`
+of the fine one, the coarse closed chain keeps the fine vertices in the selected slots. Retaining
+the first and last slots, imposed by the theorems that use this map, makes the base vertex retained.
+-/
 def cyclicDiscreteEnergyForget (r : Fin (m + 2) ↪o Fin (n + 2)) (q : Fin (n + 1) → X) :
     Fin (m + 1) → X :=
   fun j ↦ (Fin.snoc q (q 0) : Fin (n + 2) → X) (r j.castSucc)
@@ -431,10 +446,10 @@ theorem cyclicDiscreteEnergyForget_trans {l : ℕ} (r : Fin (m + 2) ↪o Fin (n 
   rw [cyclicDiscreteEnergyForget_apply, ← hk, Fin.snoc_castSucc, cyclicDiscreteEnergyForget_apply,
     cyclicDiscreteEnergyForget_apply, RelEmbedding.trans_apply, ← hk]
 
-/-- **Forgetting vertices does not increase the cyclic energy.** Let the fine steps `τ` be those
-of the times `t`, and the coarse steps `τ'` those of the selected times `t ∘ r`, the steps of the
-cut-open chains in both cases. Then the coarse closed chain retaining the selected vertices has at
-most the energy of the fine closed chain. -/
+/-- *Forgetting vertices does not increase the cyclic energy.* Let the fine steps {lean}`τ` be those
+of the times {lean}`t`, and the coarse steps {lean}`τ'` those of the selected times $`t \circ r`,
+the steps of the cut-open chains in both cases. Then the coarse closed chain retaining the selected
+vertices has at most the energy of the fine closed chain. -/
 theorem cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le (ht : StrictMono t)
     (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     {r : Fin (m + 2) ↪o Fin (n + 2)} (h0 : r 0 = 0)
@@ -446,9 +461,9 @@ theorem cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le (ht : StrictMono t)
     cyclicDiscreteEnergy_eq_discreteEnergy_snoc hτ, snoc_cyclicDiscreteEnergyForget h0 hlast]
   exact discreteEnergy_comp_le ht _ r
 
-/-- **Forgetting vertices maps energy carriers into each other**, for the steps of the times `t`
-and of the selected times `t ∘ r`, as in
-`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le`. -/
+/-- *Forgetting vertices maps energy carriers into each other*, for the steps of the times {lean}`t`
+and of the selected times $`t \circ r`, as in
+{name}`TauCeti.cyclicDiscreteEnergy_cyclicDiscreteEnergyForget_le`. -/
 def cyclicDiscreteEnergyForgetMap (ht : StrictMono t)
     (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     {r : Fin (m + 2) ↪o Fin (n + 2)} (h0 : r 0 = 0)
@@ -501,11 +516,11 @@ theorem cyclicDiscreteEnergyForgetMap_trans {l : ℕ} {τ'' : Fin (l + 1) → �
   exact cyclicDiscreteEnergyForget_trans r s q.val
 
 omit [PseudoMetricSpace X] in
-/-- **Inserting vertices into a closed chain.** For a selection `r` retaining the first and last
-slots, sample the curves `γ i` along the coarse edges at the fine times `t`, as in
-`TauCeti.discreteEnergyInsert`, and drop the last slot of the sampled tuple. When the times are
-strictly increasing and the last curve ends where the first one starts, that slot repeats the base
-vertex (`TauCeti.snoc_cyclicDiscreteEnergyInsert`). -/
+/-- *Inserting vertices into a closed chain.* For a selection {lean}`r` retaining the first and last
+slots, sample the curves $`\gamma i` along the coarse edges at the fine times {lean}`t`, as in
+{name}`TauCeti.discreteEnergyInsert`, and drop the last slot of the sampled tuple. When the times
+are strictly increasing and the last curve ends where the first one starts, that slot repeats the
+base vertex ({forward}`TauCeti.snoc_cyclicDiscreteEnergyInsert`). -/
 noncomputable def cyclicDiscreteEnergyInsert (t : Fin (n + 2) → ℝ)
     (r : Fin (m + 2) ↪o Fin (n + 2)) (h0 : r 0 = 0)
     (hlast : r (Fin.last (m + 1)) = Fin.last (n + 1)) (γ : Fin (m + 1) → ℝ → X) :
@@ -523,7 +538,7 @@ theorem cyclicDiscreteEnergyInsert_apply (t : Fin (n + 2) → ℝ)
 
 omit [PseudoMetricSpace X] in
 /-- Closed-chain insertion varies continuously with a parameter whenever each chosen segment does,
-at each fixed time in `[0, 1]`. -/
+at each fixed time in $`[0, 1]`. -/
 @[fun_prop]
 theorem continuous_cyclicDiscreteEnergyInsert {A : Type*} [TopologicalSpace A]
     [TopologicalSpace X] (ht : Monotone t) (r : Fin (m + 2) ↪o Fin (n + 2)) (h0 : r 0 = 0)
@@ -535,7 +550,7 @@ theorem continuous_cyclicDiscreteEnergyInsert {A : Type*} [TopologicalSpace A]
 
 omit [PseudoMetricSpace X] in
 /-- Closed-chain insertion depends only on the curves restricted to their parameter interval
-`[0, 1]`. -/
+$`[0, 1]`. -/
 theorem cyclicDiscreteEnergyInsert_congr (ht : Monotone t) (r : Fin (m + 2) ↪o Fin (n + 2))
     (h0 : r 0 = 0) (hlast : r (Fin.last (m + 1)) = Fin.last (n + 1))
     {γ₁ γ₂ : Fin (m + 1) → ℝ → X} (hγ : ∀ i, EqOn (γ₁ i) (γ₂ i) (Icc 0 1)) :
@@ -589,9 +604,10 @@ theorem cyclicDiscreteEnergyForget_cyclicDiscreteEnergyInsert (ht : StrictMono t
   | last => rw [Fin.succ_last, Fin.snoc_last]
   | cast i => rw [Fin.succ_castSucc, Fin.snoc_castSucc, htarget]
 
-/-- **Geodesic insertion preserves the cyclic energy.** Sampling constant-speed minimizing segments
-along the edges of a closed chain, the closing edge included, at the fine times `t`, gives a fine
-closed chain of the same energy, for the steps of `t` and of the selected times `t ∘ r`. -/
+/-- *Geodesic insertion preserves the cyclic energy.* Sampling constant-speed minimizing segments
+along the edges of a closed chain, the closing edge included, at the fine times {lean}`t`, gives a
+fine closed chain of the same energy, for the steps of {lean}`t` and of the selected times
+$`t \circ r`. -/
 theorem cyclicDiscreteEnergy_cyclicDiscreteEnergyInsert (ht : StrictMono t)
     (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     {r : Fin (m + 2) ↪o Fin (n + 2)} (h0 : r 0 = 0)
@@ -608,11 +624,11 @@ theorem cyclicDiscreteEnergy_cyclicDiscreteEnergyInsert (ht : StrictMono t)
       (fun i ↦ by simpa only [Fin.snoc_castSucc, Fin.snoc_self_zero_succ] using hγ i),
     cyclicDiscreteEnergy_eq_discreteEnergy_snoc (t := t ∘ r) hτ']
 
-/-- **Geodesic insertion for closed chains.** In a geodesic space, for times `t` and a selection
-`r` retaining the first and last slots, every coarse closed chain is obtained by forgetting
-vertices of a fine closed chain with the same energy, for the steps of `t ∘ r` and of `t`: insert,
-along each coarse edge, the points of a constant-speed minimizing segment at the intermediate
-times. No continuous choice of segments is asserted. -/
+/-- *Geodesic insertion for closed chains.* In a geodesic space, for times {lean}`t` and a selection
+{lean}`r` retaining the first and last slots, every coarse closed chain is obtained by forgetting
+vertices of a fine closed chain with the same energy, for the steps of $`t \circ r` and of
+{lean}`t`: insert, along each coarse edge, the points of a constant-speed minimizing segment at the
+intermediate times. No continuous choice of segments is asserted. -/
 theorem exists_cyclicDiscreteEnergyForget_eq_and_cyclicDiscreteEnergy_eq [IsGeodesicSpace X]
     (ht : StrictMono t) (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc = τ (k + 1))
     {r : Fin (m + 2) ↪o Fin (n + 2)} (h0 : r 0 = 0)
@@ -638,12 +654,12 @@ variable (ht : StrictMono t) (hτ : ∀ k : Fin (n + 1), t k.succ - t k.castSucc
   (hγ : ∀ p i, IsGeodesicSegment (γ p i) (p.val i) (p.val (i + 1)))
   (hcont : ∀ i u, u ∈ Icc (0 : ℝ) 1 → Continuous (fun p ↦ γ p i u))
 
-/-- **Geodesic insertion maps energy carriers into each other.** Choose constant-speed minimizing
-segments `γ p i` along the edges of each closed chain `p` in the strict sublevel below `c` for the
-steps `τ'` of the selected times `t ∘ r`, such that for each edge `i` and each parameter `u` in
-`[0, 1]` the point `γ p i u` depends continuously on `p`. Insertion is then a continuous map into
-the strict sublevel below the same `c` for the steps `τ` of `t`. The choice is needed only on the
-coarse sublevel. -/
+/-- *Geodesic insertion maps energy carriers into each other.* Choose constant-speed minimizing
+segments $`\gamma p i` along the edges of each closed chain $`p` in the strict sublevel below
+{lean}`c` for the steps {lean}`τ'` of the selected times $`t \circ r`, such that for each edge $`i`
+and each parameter $`u` in $`[0, 1]` the point $`\gamma p i u` depends continuously on $`p`.
+Insertion is then a continuous map into the strict sublevel below the same {lean}`c` for the steps
+{lean}`τ` of {lean}`t`. The choice is needed only on the coarse sublevel. -/
 noncomputable def cyclicDiscreteEnergyInsertMap :
     C(cyclicDiscreteEnergyStrictSublevel (X := X) τ' c,
       cyclicDiscreteEnergyStrictSublevel (X := X) τ c) where
@@ -660,7 +676,7 @@ theorem coe_cyclicDiscreteEnergyInsertMap_apply
       cyclicDiscreteEnergyInsert t r h0 hlast (γ p) :=
   (rfl)
 
-/-- Insertion of closed chains depends only on the chosen segments on `[0, 1]`. -/
+/-- Insertion of closed chains depends only on the chosen segments on $`[0, 1]`. -/
 theorem cyclicDiscreteEnergyInsertMap_congr
     (γ₂ : cyclicDiscreteEnergyStrictSublevel (X := X) τ' c → Fin (m + 1) → ℝ → X)
     (hγ₂ : ∀ p i, IsGeodesicSegment (γ₂ p i) (p.val i) (p.val (i + 1)))

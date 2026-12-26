@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Topology.LocallyFinsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported functions as functions with locally finite support
 
-A finitely supported function `X →₀ Y` has finite, hence locally finite, support, so it is a
-function with locally finite support on `X`. `Function.locallyFinsupp.ofFinsupp` is this inclusion,
-as an additive monoid homomorphism. Composed with `Finsupp.embDomain`, it extends a finitely
-supported function on a subset of `X` by zero, as for the cycles supported on a given set of points
-of a scheme.
+A finitely supported function $`X \to_0 Y` has finite, hence locally finite, support, so it is a
+function with locally finite support on $`X`. {forward}`Function.locallyFinsupp.ofFinsupp` is this
+inclusion, as an additive monoid homomorphism. Composed with {name}`Finsupp.embDomain`, it extends a
+finitely supported function on a subset of $`X` by zero, as for the cycles supported on a given set
+of points of a scheme.
 -/
 
 public section

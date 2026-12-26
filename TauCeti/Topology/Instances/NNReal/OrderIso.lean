@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Extending order isomorphisms of the nonnegative half-line
 
@@ -16,7 +18,7 @@ convergence to the identity on bounded intervals into uniform convergence on the
 while eventually preserving the maps on each bounded interval.
 
 The extension follows S. N. Ethier and T. G. Kurtz,
-*Markov Processes: Characterization and Convergence*, Wiley, 1986, Chapter 3,
+_Markov Processes: Characterization and Convergence_, Wiley, 1986, Chapter 3,
 Proposition 5.3, (5.18), pp. 119–120.
 -/
 
@@ -29,8 +31,8 @@ namespace OrderIso
 
 variable {ι : Type*} {l : Filter ι} {r : ι → ℝ≥0 ≃o ℝ≥0}
 
-/-- A time change can be modified beyond `T` so its distance from the identity remains
-constant from `T` onwards. -/
+/-- A time change can be modified beyond {lean}`T` so its distance from the identity remains
+constant from {lean}`T` onwards. -/
 theorem exists_eqOn_Iic_edist_eq (e : ℝ≥0 ≃o ℝ≥0) (T : ℝ≥0) :
     ∃ m : ℝ≥0 ≃o ℝ≥0, EqOn m e (Iic T) ∧ ∀ t, edist (m t) t = edist (e (min t T)) (min t T) := by
   let f (r : ℝ≥0 ≃o ℝ≥0) (c t : ℝ≥0) := r (min t c) + (t - c)

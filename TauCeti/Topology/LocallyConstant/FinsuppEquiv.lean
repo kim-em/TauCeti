@@ -7,25 +7,31 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant families of finitely supported functions on a finite set
 
-Let `Y` be a finite discrete space, `T` a topological space and `R` a ring. A locally constant
-family `v : T → (Y →₀ R)` pairs with an integer valued function `φ : Y → ℤ` to the locally
-constant function `t ↦ ∑ y, v t y * φ y`. This pairing identifies `LocallyConstant T (Y →₀ R)`
-with the `R`-module of additive maps `LocallyConstant Y ℤ →+ LocallyConstant T R`
-(`TauCeti.locallyConstantFinsuppEquiv`); the inverse sends `ψ` to `t ↦ ∑ y, single y (ψ 𝟙_{y} t)`.
+Let $`Y` be a finite discrete space, $`T` a topological space and $`R` a ring. A locally constant
+family $`v : T \to (Y \to_0 R)` pairs with an integer valued function $`\varphi : Y \to \mathbb{Z}`
+to the locally constant function $`t \mapsto \sum_{y} v(t, y) \cdot \varphi(y)`. This pairing
+identifies $`\operatorname{LocallyConstant}(T, Y \to_0 R)` with the $`R`-module of additive maps
+from $`\operatorname{LocallyConstant}(Y, \mathbb{Z})` to $`\operatorname{LocallyConstant}(T, R)`
+({forward}`TauCeti.locallyConstantFinsuppEquiv`); the inverse sends $`\psi` to
+$`t \mapsto \sum_{y} \operatorname{single}(y, \psi(\mathbb{1}_{y})(t))`.
 
-The identification is natural in `Y` (pushforward of finitely supported functions against
-pullback of integer valued functions) and in `T` (pullback on both sides). It computes the
-sections of free condensed modules on finite sets: for a finite set `Y`, the free condensed
-`R`-module on `Y` has sections `LocallyConstant T (Y →₀ R)` over a compact Hausdorff space `T`,
-and this equivalence rewrites them as `Hom(ℤ^Y, C(T, R))`. Passing to the limit over finite
-quotients of a profinite set is how the free solid module on a profinite set is computed.
+The identification is natural in $`Y` (pushforward of finitely supported functions against pullback
+of integer valued functions) and in $`T` (pullback on both sides). It computes the sections of free
+condensed modules on finite sets: for a finite set $`Y`, the free condensed $`R`-module on $`Y` has
+sections $`\operatorname{LocallyConstant}(T, Y \to_0 R)` over a compact Hausdorff space $`T`, and
+this equivalence rewrites them as $`\operatorname{Hom}(\mathbb{Z}^Y, C(T, R))`. Passing to the limit
+over finite quotients of a profinite set is how the free solid module on a profinite set is
+computed.
 
-`Y` enters through `ULift Y` so that the coefficients may live in a larger universe, as they do
-for condensed modules.
+$`Y` enters through {forward_lean}`ULift Y` so that the coefficients may live in a larger universe,
+as they do for condensed modules.
 -/
 
 public section
@@ -36,9 +42,9 @@ universe u
 
 variable (R : Type*) [Ring R] (Y : Type u) [TopologicalSpace Y] (T : Type*) [TopologicalSpace T]
 
-/-- The pairing of a locally constant family of finitely supported functions `v : T → (Y →₀ R)`
-with an integer valued locally constant function `φ` on `Y`: the locally constant function
-`t ↦ ∑ y, v t y * φ y`. -/
+/-- The pairing of a locally constant family of finitely supported functions
+$`v : T \to (Y \to_0 R)` with an integer valued locally constant function $`\varphi` on {lean}`Y`:
+the locally constant function $`t \mapsto \sum_{y} v(t, y) \cdot \varphi(y)`. -/
 private noncomputable def locallyConstantFinsuppPairing :
     LocallyConstant T (ULift.{u'} Y →₀ R) →ₗ[R] (LocallyConstant Y ℤ →+ LocallyConstant T R) where
   toFun v :=
@@ -53,7 +59,7 @@ private theorem locallyConstantFinsuppPairing_apply_apply
     locallyConstantFinsuppPairing R Y T v φ t = (v t).sum fun y r ↦ r * (φ y.down : R) := by
   simp [locallyConstantFinsuppPairing, Finsupp.linearCombination_apply]
 
-/-- Pairing against the characteristic function of a point `y` evaluates at `y`. -/
+/-- Pairing against the characteristic function of a point {lean}`y` evaluates at {lean}`y`. -/
 private theorem locallyConstantFinsuppPairing_charFn [DiscreteTopology Y]
     (v : LocallyConstant T (ULift.{u'} Y →₀ R)) (y : Y) (t : T) :
     locallyConstantFinsuppPairing R Y T v (LocallyConstant.charFn ℤ (isClopen_discrete {y})) t =
@@ -65,9 +71,11 @@ private theorem locallyConstantFinsuppPairing_charFn [DiscreteTopology Y]
 
 variable [DiscreteTopology Y] [Fintype Y]
 
-/-- For a finite discrete space `Y`, locally constant families `v : T → (Y →₀ R)` are the same as
-additive maps `LocallyConstant Y ℤ →+ LocallyConstant T R`: `v` corresponds to the map sending
-`φ` to `t ↦ ∑ y, v t y * φ y` (`locallyConstantFinsuppEquiv_apply_apply`). -/
+/-- For a finite discrete space {lean}`Y`, locally constant families $`v : T \to (Y \to_0 R)` are
+the same as additive maps {lean}`LocallyConstant Y ℤ →+ LocallyConstant T R`: $`v` corresponds to
+the map sending $`\varphi` to $`t \mapsto \sum_{y} v(t, y) \cdot \varphi(y)`
+({forward}`locallyConstantFinsuppEquiv_apply_apply`).
+-/
 noncomputable def locallyConstantFinsuppEquiv :
     LocallyConstant T (ULift.{u'} Y →₀ R) ≃ₗ[R] (LocallyConstant Y ℤ →+ LocallyConstant T R) where
   __ := locallyConstantFinsuppPairing R Y T
@@ -98,8 +106,8 @@ theorem locallyConstantFinsuppEquiv_symm_apply (ψ : LocallyConstant Y ℤ →+ 
         (Finsupp.single (ULift.up y)) :=
   (rfl)
 
-/-- `locallyConstantFinsuppEquiv` is natural in `Y`: pushing a family forward along `k : Y → Y'`
-corresponds to pulling integer valued functions back along `k`. -/
+/-- {name}`locallyConstantFinsuppEquiv` is natural in {lean}`Y`: pushing a family forward along
+$`k : Y \to Y'` corresponds to pulling integer valued functions back along {lean}`k`. -/
 theorem locallyConstantFinsuppEquiv_map {Y' : Type u} [TopologicalSpace Y'] [DiscreteTopology Y']
     [Fintype Y'] (k : C(Y, Y')) (v : LocallyConstant T (ULift.{u'} Y →₀ R)) :
     locallyConstantFinsuppEquiv R Y' T (v.map (Finsupp.mapDomain (ULift.map k))) =
@@ -107,8 +115,8 @@ theorem locallyConstantFinsuppEquiv_map {Y' : Type u} [TopologicalSpace Y'] [Dis
   ext φ t
   simp [Finsupp.sum_mapDomain_index, add_mul, ULift.map]
 
-/-- `locallyConstantFinsuppEquiv` is natural in `T`: it commutes with pullback along
-`g : T' → T`. -/
+/-- {name}`locallyConstantFinsuppEquiv` is natural in {lean}`T`: it commutes with pullback along
+$`g : T' \to T`. -/
 theorem locallyConstantFinsuppEquiv_comap {T' : Type*} [TopologicalSpace T'] (g : C(T', T))
     (v : LocallyConstant T (ULift.{u'} Y →₀ R)) (φ : LocallyConstant Y ℤ) :
     locallyConstantFinsuppEquiv R Y T' (v.comap g) φ =

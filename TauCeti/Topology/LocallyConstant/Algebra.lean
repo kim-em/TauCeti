@@ -9,24 +9,29 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.DiscreteQuotient
 public import Mathlib.Topology.LocallyConstant.Algebra
 import Mathlib.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar towers and precomposition for locally constant functions
 
-Mathlib equips `LocallyConstant X Y` with the pointwise actions on `Y`. This file
-records that the pointwise actions inherit scalar towers and commuting actions from `Y`, which
-is what makes `LocallyConstant X N` a target for linear maps out of tensor products such as
-`N ⊗[R] M` with its `S`-module structure, and that evaluation commutes with finite sums
-(`LocallyConstant.finsetSum_apply`). A finite product of locally constant functions is locally
-constant (`IsLocallyConstant.finsetProd`). On a finite discrete space every locally constant
-function is a combination of characteristic functions of points (`LocallyConstant.sum_smul_charFn`).
+Mathlib equips {name}`LocallyConstant` $`X` $`Y` with the pointwise actions on $`Y`. This file
+records that the pointwise actions inherit scalar towers and commuting actions from $`Y`, which is
+what makes {name}`LocallyConstant` $`X` $`N` a target for linear maps out of tensor products such as
+$`N \otimes_{R} M` with its $`S`-module structure, and that evaluation commutes with finite sums
+({forward}`LocallyConstant.finsetSum_apply`). A finite product of locally constant functions is
+locally constant ({forward}`IsLocallyConstant.finsetProd`). On a finite discrete space every locally
+constant function is a combination of characteristic functions of points
+({forward}`LocallyConstant.sum_smul_charFn`).
 
-It also packages precomposition with a locally constant map `π : X → Y` as a linear map
-`IsLocallyConstant.funLeft` from all functions on `Y` to locally constant functions on `X`, the
-analogue of `LinearMap.funLeft`. The typical choice of `π` is the projection of `X` to a discrete
-quotient: every locally constant function is pulled back from the discrete quotient by its fibres
-(`LocallyConstant.funLeft_lift`). On a discrete space, `LocallyConstant.linearEquivFnOfDiscrete`
-identifies `LocallyConstant X M` with `X → M`.
+It also packages precomposition with a locally constant map $`\pi : X \to Y` as a linear map
+{forward}`IsLocallyConstant.funLeft` from all functions on $`Y` to locally constant functions on
+$`X`, the analogue of {name}`LinearMap.funLeft`. The typical choice of $`\pi` is the projection of
+$`X` to a discrete quotient: every locally constant function is pulled back from the discrete
+quotient by its fibres ({forward}`LocallyConstant.funLeft_lift`). On a discrete space,
+{forward}`LocallyConstant.linearEquivFnOfDiscrete` identifies {name}`LocallyConstant` $`X` $`M` with
+$`X \to M`.
 -/
 
 public section
@@ -60,7 +65,7 @@ theorem sum_smul_charFn [Fintype X] [DiscreteTopology X] [Semiring Y] (f : Local
   ext y
   simp [coe_charFn, Set.indicator_apply]
 
-/-- An integer cast into `LocallyConstant X Y` is the corresponding constant function. -/
+/-- An integer cast into {lean}`LocallyConstant X Y` is the corresponding constant function. -/
 theorem intCast_eq_const [IntCast Y] (n : ℤ) : (n : LocallyConstant X Y) = const X (n : Y) :=
   (rfl)
 
@@ -88,8 +93,8 @@ section FunLeft
 
 variable {X Y : Type*} [TopologicalSpace X] {π : X → Y}
 
-/-- Precomposition with a locally constant map `π : X → Y`, as a linear map from all functions on
-`Y` to locally constant functions on `X`. -/
+/-- Precomposition with a locally constant map $`\pi : X \to Y`, as a linear map from all functions
+on {lean}`Y` to locally constant functions on {lean}`X`. -/
 def IsLocallyConstant.funLeft (hπ : IsLocallyConstant π) (A M : Type*) [Semiring A]
     [AddCommMonoid M] [Module A M] : (Y → M) →ₗ[A] LocallyConstant X M where
   toFun g := ⟨g ∘ π, hπ.comp g⟩
@@ -108,13 +113,14 @@ theorem IsLocallyConstant.funLeft_injective (hπ : IsLocallyConstant π)
   hsurj.injective_comp_right (by simpa using congrArg DFunLike.coe h)
 
 /-- Precomposition with an injective locally constant map is surjective: a locally constant
-function on `X` extends by zero off the image of `π`. -/
+function on {lean}`X` extends by zero off the image of {lean}`π`. -/
 theorem IsLocallyConstant.funLeft_surjective (hπ : IsLocallyConstant π)
     (hinj : Function.Injective π) (A M : Type*) [Semiring A] [AddCommMonoid M] [Module A M] :
     Function.Surjective (hπ.funLeft A M) := fun f ↦
   ⟨Function.extend π f 0, LocallyConstant.ext fun x ↦ by simp [hinj.extend_apply]⟩
 
-/-- Precomposing with `π` after precomposing with `g` is precomposing with `g ∘ π`. -/
+/-- Precomposing with {lean}`π` after precomposing with {lean}`g` is precomposing with
+$`g \circ \pi`. -/
 theorem IsLocallyConstant.funLeft_comp {Z : Type*} (hπ : IsLocallyConstant π) (g : Y → Z)
     (A M : Type*) [Semiring A] [AddCommMonoid M] [Module A M] :
     (hπ.comp g).funLeft A M = hπ.funLeft A M ∘ₗ LinearMap.funLeft A M g :=
@@ -134,8 +140,8 @@ namespace LocallyConstant
 
 variable {X M : Type*} [TopologicalSpace X] [DiscreteTopology X]
 
-/-- On a discrete space every function is locally constant, so `DFunLike.coe` is a linear
-equivalence `LocallyConstant X M ≃ₗ[A] (X → M)`. -/
+/-- On a discrete space every function is locally constant, so {name}`DFunLike.coe` is a linear
+equivalence {lean}`LocallyConstant X M ≃ₗ[A] (X → M)`. -/
 def linearEquivFnOfDiscrete (A : Type*) [Semiring A] [AddCommMonoid M] [Module A M] :
     LocallyConstant X M ≃ₗ[A] (X → M) where
   __ := FunLike.coeLinearMap A (LocallyConstant X M)

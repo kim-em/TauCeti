@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Topology.MetricSpace.CATZero.Geodesic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractibility of CAT(0) spaces
 
 A nonempty CAT(0) space is contractible: moving every point along a geodesic segment to a base
 point is a homotopy from the identity to a constant map, and Busemann convexity
-`TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` makes it continuous.
+{name}`TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` makes it continuous.
 
 ## Main statements
 
-* `TauCeti.IsCATZeroSpace.contractibleSpace`: a nonempty CAT(0) space is contractible (an
+* {forward}`TauCeti.IsCATZeroSpace.contractibleSpace`: a nonempty CAT(0) space is contractible (an
   instance).
 
 ## References
 
-* K.-T. Sturm, *Probability measures on metric spaces of nonpositive curvature*, in *Heat
+* K.-T. Sturm, _Probability measures on metric spaces of nonpositive curvature_, in *Heat
   Kernels and Analysis on Manifolds, Graphs, and Metric Spaces*, Contemp. Math. 338 (2003),
   357--390; consequence (iii) of Cor 2.5, p. 8 (page numbers of the author's preprint on his web
   page).
@@ -36,7 +39,7 @@ open Set
 
 variable {X : Type*} [PseudoMetricSpace X] [IsCATZeroSpace X]
 
-/-- **A nonempty CAT(0) space is contractible** (Sturm, consequence (iii) of Cor 2.5). -/
+/-- *A nonempty CAT(0) space is contractible* (Sturm, consequence (iii) of Cor 2.5). -/
 instance (priority := 100) IsCATZeroSpace.contractibleSpace [Nonempty X] :
     ContractibleSpace X := by
   inhabit X
